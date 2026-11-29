@@ -33,10 +33,14 @@ cada opción (las trampas). Los ejemplos del libro no repiten los de la explicac
 - Colores (`zuka-texto.sty`): azul noche `#060D1A` (tinta y títulos), azul `#0B5ED7` (temas, definiciones, ejemplos), hielo
   `#6FD3FF` (fondos, número de capítulo), coral `#E5484D` (estructura y «Solución»), verde `#12A594` (comentarios), ámbar
   `#E8890C` (procedimientos), violeta `#6E56CF` (cuarta serie en gráficas).
-- **Portadas** (`zuka-portadas.tex`), dos conceptos para elegir: **A «Noche»** (azul noche a sangre, motivo de líneas finas que
-  brillan, logo en blanco) y **B «Papel»** (blanco con la columna azul noche y el número grande). Cada libro tiene su acento:
-  Matemáticas hielo, Lectura coral, Sociales ámbar, Ciencias verde menta, Inglés violeta; y su motivo en vectores (familia de
-  curvas, renglones unidos, red de lugares, órbitas y onda, globos de diálogo).
+- **Portadas** (`zuka-portadas.tex`), **claras** (pedido del 2026-11-29, segunda ronda) con los **colores institucionales** del tema
+  claro: azul `#0045FA`, cian `#0270D0`, turquesa `#00AE8D`, menta `#12C650`, lima `#5EE004` y tinta `#002454`, y el **logo
+  nuevo en degradado** (`zuka-logo-color.tex`: `\zukamarkc`, `\zukaverc`, `\zukahorc`; vectorial, con los contornos de
+  `zuka-logo.tex` y el degradado de `brand/logo-*.svg`). Dos conceptos: **A «Luz»** (papel blanco, velo suave del degradado,
+  franja de degradado en el lomo) y **B «Columna»** (columna teñida muy clara del color del libro, logo vertical y número grande).
+  Un color institucional por libro: Matemáticas azul, Lectura cian, Sociales turquesa, Ciencias menta, Inglés lima.
+- La nota **«En la app»** va en estilo claro (fondo hielo muy suave, borde fino y filete azul arriba, logo en degradado), no en
+  caja oscura. El pie de página lleva el cerebro en degradado.
 
 ## Archivos
 

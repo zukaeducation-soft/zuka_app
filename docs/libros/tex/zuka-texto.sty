@@ -67,7 +67,7 @@
   \mdseries\zcaps{Capítulo \thecapitulo}\enspace{\let\\\space\zcaps{\zcaptit}}\fi}
 \fancyhead[R]{\ifodd\value{page}\zsf\footnotesize\thesubsec\enspace\zcaps{\zsectit}\quad\textcolor{zcoral}{\textbullet}\quad
   \bfseries\thepage\fi}
-\fancyfoot[L]{\color{zgris}\zsf\scriptsize\raisebox{-.5mm}{\zukamark[zgris]{3.2mm}}\enspace Preicfes Saber 11
+\fancyfoot[L]{\color{zgris}\zsf\scriptsize\raisebox{-.6mm}{\zukamarkc{3.4mm}}\enspace Preicfes Saber 11
   \enspace·\enspace\zlibro}
 \fancypagestyle{apertura}{\fancyhf{}\fancyfoot[R]{\zsf\footnotesize\bfseries\thepage}}
 \newcommand{\thesubsec}{\thecapitulo.\theseccion}
@@ -149,8 +149,9 @@
   \zsf\scriptsize\textbf{\color{znoche}\zcaps{Figura \thesubsec.\thezfig}}\enspace\color{zgris}#2\par}\vspace{3mm}}
 % nota al margen «En la app»
 \newcommand{\enlaapp}[1]{\marginpar{\vspace{0pt}\raggedright\zsf\scriptsize
-  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,frame hidden,colback=znoche,coltext=white,left=2.5mm,right=2.5mm,top=2mm,bottom=2.2mm]
-  {\color{zhielo}\zukamark[zhielo]{3.4mm}\enspace\bfseries\zcaps{En la app}}\par\vspace{1mm}#1\end{tcolorbox}}}
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=.5pt,colframe=zhielo!70!zazul,colback=zhielo!12,coltext=ztinta,
+    left=2.5mm,right=2.5mm,top=2mm,bottom=2.2mm,borderline north={1.2pt}{0pt}{zazul}]
+  {\raisebox{-.6mm}{\zukamarkc{3.6mm}}\enspace\color{zazul}\bfseries\zcaps{En la app}}\par\vspace{1mm}#1\end{tcolorbox}}}
 % notas azules con flecha encima de una fórmula
 \newcommand{\anota}[2]{\overset{\substack{\text{\zsf\scriptsize\color{zazul}#1}\\[-1pt]\textcolor{zazul}{\downarrow}}}{#2}}
 \newcommand{\anotab}[2]{\underset{\substack{\textcolor{zazul}{\uparrow}\\[-1pt]\text{\zsf\scriptsize\color{zazul}#1}}}{#2}}
@@ -186,4 +187,5 @@
 % ---------- logo ----------
 \colorlet{zink}{znoche}
 \input{zuka-logo.tex}
+\input{zuka-logo-color.tex}
 \endinput

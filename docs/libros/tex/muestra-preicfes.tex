@@ -14,25 +14,30 @@
 
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
-  \fill[zhielo!10] (current page.south west) rectangle (current page.north east);
-  \node[anchor=north west,inner sep=0,font=\zsf\zligera\fontsize{22}{26}\selectfont,text=znoche] at ([shift={(18,-18)}]current page.north west) {Las dos propuestas de portada, en la serie completa};
+  \fill[zhielo!8] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north west,inner sep=0,font=\zsf\zligera\fontsize{22}{26}\selectfont,text=zukatinta] at ([shift={(18,-18)}]current page.north west) {Las dos propuestas de portada, en la serie completa};
   \node[anchor=north west,inner sep=0,font=\zsf\small,text=zgris,text width=172mm] at ([shift={(18,-30)}]current page.north west)
-    {Cada libro tiene su color de acento (para reconocerlo en el estante) y un dibujo de su área hecho en vectores. Los colores
-    de base son los de la marca: azul noche \texttt{\#060D1A}, azul \texttt{\#0B5ED7} y hielo \texttt{\#6FD3FF}.};
-  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-48)}]current page.north west) {A · NOCHE};
-  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0] at ([shift={({18+(\n-1)*35.5},-55)}]current page.north west)
+    {Portadas claras con el logo nuevo y los colores institucionales. Cada libro lleva uno de ellos para reconocerlo en el
+    estante, y un dibujo de su área hecho en vectores.};
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=zukatinta] at ([shift={(18,-46)}]current page.north west) {A · LUZ};
+  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0,draw=zlinea,line width=.4pt] at ([shift={({18+(\n-1)*35.5},-52)}]current page.north west)
     {\resizebox{32mm}{!}{\cubiertaA{\n}}};}
-  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-110)}]current page.north west) {B · PAPEL};
-  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0] at ([shift={({18+(\n-1)*35.5},-117)}]current page.north west)
-    {\fbox{\resizebox{31mm}{!}{\cubiertaB{\n}}}};}
-  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-172)}]current page.north west) {LOS COLORES DEL LIBRO POR DENTRO};
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=zukatinta] at ([shift={(18,-104)}]current page.north west) {B · COLUMNA};
+  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0,draw=zlinea,line width=.4pt] at ([shift={({18+(\n-1)*35.5},-110)}]current page.north west)
+    {\resizebox{32mm}{!}{\cubiertaB{\n}}};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=zukatinta] at ([shift={(18,-164)}]current page.north west) {COLORES INSTITUCIONALES · PORTADAS Y LOGO};
+  \foreach \c/\t/\u [count=\i] in {zinst1/Azul/\#0045FA · libro 1,zinst2/Cian/\#0270D0 · libro 2,zinst3/Turquesa/\#00AE8D · libro 3,
+      zinst4/Menta/\#12C650 · libro 4,zinst6/Lima/\#5EE004 · libro 5,zukatinta/Tinta/\#002454 · letra}{%
+    \fill[\c] ([shift={({18+(\i-1)*29},-170)}]current page.north west) rectangle ++(26,-11);
+    \node[anchor=north west,inner sep=0,font=\zsf\scriptsize,text=zukatinta,text width=27mm,align=left] at ([shift={({18+(\i-1)*29},-183.5)}]current page.north west) {\textbf{\t}\\\color{zgris}\u};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=zukatinta] at ([shift={(18,-199)}]current page.north west) {LOS COLORES DEL LIBRO POR DENTRO};
   \foreach \c/\t/\u [count=\i] in {znoche/Azul noche/títulos y tinta,zazul/Azul/temas y definiciones,zhielo/Hielo/fondos y números,
       zcoral/Coral/estructura y solución,zverde/Verde/comentarios,zambar/Ámbar/procedimientos,zviol/Violeta/cuarta serie de las gráficas}{%
-    \fill[\c] ([shift={({18+(\i-1)*24.5},-180)}]current page.north west) rectangle ++(21,-14);
-    \node[anchor=north west,inner sep=0,font=\zsf\scriptsize,text=znoche,text width=22mm,align=left] at ([shift={({18+(\i-1)*24.5},-197)}]current page.north west) {\textbf{\t}\\\color{zgris}\u};}
-  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-218)}]current page.north west) {LA LETRA};
-  \node[anchor=north west,inner sep=0,text width=172mm,align=left] at ([shift={(18,-226)}]current page.north west)
-    {{\zsf\zligera\fontsize{20}{24}\selectfont\color{znoche}FIRA SANS · títulos y rótulos}\par\vspace{2mm}
+    \fill[\c] ([shift={({18+(\i-1)*24.5},-205)}]current page.north west) rectangle ++(21,-11);
+    \node[anchor=north west,inner sep=0,font=\zsf\scriptsize,text=zukatinta,text width=22mm,align=left] at ([shift={({18+(\i-1)*24.5},-218.5)}]current page.north west) {\textbf{\t}\\\color{zgris}\u};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=zukatinta] at ([shift={(18,-238)}]current page.north west) {LA LETRA};
+  \node[anchor=north west,inner sep=0,text width=172mm,align=left] at ([shift={(18,-245)}]current page.north west)
+    {{\zsf\zligera\fontsize{20}{24}\selectfont\color{zukatinta}FIRA SANS · títulos y rótulos}\par\vspace{2mm}
      {\fontsize{13}{16}\selectfont XCharter · el texto corrido, hecho para leer largo, con su matemática: $\bar{x}=\dfrac{1}{n}\sum_{i=1}^{n}x_i$}\par\vspace{3mm}
      {\zsf\small\color{zgris}El fucsia del curso no se usa en los libros: en la app solo sirve para distinguir los cursos.}};
 \end{tikzpicture}\null\clearpage

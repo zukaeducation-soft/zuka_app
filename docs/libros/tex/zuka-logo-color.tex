@@ -1,0 +1,23 @@
+% zuka-logo-color.tex — el logo nuevo (2026-11-28, spec 2026-11-28-logo-color): el cerebro con el degradado institucional
+% (azul, cian, turquesa, menta, lima) y la palabra ZUKA en tinta #002454 (o blanca sobre fondo oscuro). Vectorial: usa los
+% mismos contornos de zuka-logo.tex; junta todo el cerebro en un solo camino, recorta con él y pinta el degradado detrás.
+% Va después de \input{zuka-logo.tex}. Comandos: \zukamarkc{alto}, \zukaverc[color palabra]{alto}, \zukahorc[color palabra]{alto}.
+\definecolor{zinst1}{HTML}{0045FA}\definecolor{zinst2}{HTML}{0270D0}\definecolor{zinst3}{HTML}{00AE8D}
+\definecolor{zinst4}{HTML}{12C650}\definecolor{zinst5}{HTML}{58E106}\definecolor{zinst6}{HTML}{5EE004}
+\definecolor{zukatinta}{HTML}{002454}
+\pgfdeclarehorizontalshading{zukagrad}{300bp}{color(0bp)=(zinst1); color(50bp)=(zinst1); color(70bp)=(zinst2); color(97bp)=(zinst3);
+  color(113bp)=(zinst4); color(132bp)=(zinst5); color(150bp)=(zinst6); color(200bp)=(zinst6)}
+\makeatletter
+\newcommand{\zuka@gradmark}{\begin{pgfscope}%
+  \let\zuka@up\pgfusepath\let\pgfusepath\@gobble\zuka@dibmark\let\pgfusepath\zuka@up
+  \pgfusepath{clip}%
+  \pgfinterruptboundingbox
+  \pgftransformshift{\pgfpoint{48mm}{-48mm}}\pgftransformrotate{42}\pgftransformscale{1.5}%
+  \pgftext{\pgfuseshading{zukagrad}}%
+  \endpgfinterruptboundingbox
+  \end{pgfscope}}
+\newcommand{\zukamarkc}[1]{\resizebox{!}{#1}{\begin{pgfpicture}\zuka@gradmark\end{pgfpicture}}}
+\newcommand{\zukaverc}[2][zukatinta]{\resizebox{!}{#2}{\begin{pgfpicture}\zuka@gradmark\color{#1}\zuka@dibword\end{pgfpicture}}}
+\newcommand{\zukahorc}[2][zukatinta]{\resizebox{!}{#2}{\begin{pgfpicture}\zuka@gradmark
+  \begin{pgfscope}\color{#1}\pgftransformshift{\pgfpoint{54mm}{123.8mm}}\pgftransformscale{2}\zuka@dibword\end{pgfscope}\end{pgfpicture}}}
+\makeatother
