@@ -55,7 +55,7 @@
 % ---------- estado ----------
 \newcounter{capitulo}\newcounter{seccion}[capitulo]
 \newcounter{zdef}[seccion]\newcounter{zprop}[seccion]\newcounter{zej}[seccion]\newcounter{zfig}[seccion]\newcounter{zecu}[seccion]
-\def\zcaptit{}\def\zsectit{}\def\zlibro{}\def\zlibronum{}
+\def\zcaptit{}\def\zsectit{}\def\zsecnum{}\def\zlibro{}\def\zlibronum{}
 \newcommand{\libro}[2]{\def\zlibronum{#1}\def\zlibro{#2}}
 \renewcommand{\theequation}{\arabic{equation}}
 
@@ -65,7 +65,7 @@
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\ifodd\value{page}\else\zsf\footnotesize\bfseries\thepage\quad\textcolor{zcoral}{\textbullet}\quad
   \mdseries\zcaps{Capítulo \thecapitulo}\enspace{\let\\\space\zcaps{\zcaptit}}\fi}
-\fancyhead[R]{\ifodd\value{page}\zsf\footnotesize\thesubsec\enspace\zcaps{\zsectit}\quad\textcolor{zcoral}{\textbullet}\quad
+\fancyhead[R]{\ifodd\value{page}\zsf\footnotesize\zsecnum\enspace\zcaps{\zsectit}\quad\textcolor{zcoral}{\textbullet}\quad
   \bfseries\thepage\fi}
 \fancyfoot[L]{\color{zgris}\zsf\scriptsize\raisebox{-.6mm}{\zukamarkc{3.4mm}}\enspace Preicfes Saber 11
   \enspace·\enspace\zlibro}
@@ -76,6 +76,7 @@
 % \capitulo{Título en dos renglones}{\item … lista}{figura tikz}{texto de entrada}
 \newcommand{\capitulo}[4]{%
   \clearpage\stepcounter{capitulo}\setcounter{equation}{0}\def\zcaptit{#1}\thispagestyle{apertura}%
+  \zuka@tocentry{\string\ztoccap{\thecapitulo}{\unexpanded{#1}}{\zuka@pgref}{\unexpanded{#3}}}%
   \begin{tikzpicture}[remember picture,overlay]
     \coordinate (A) at ([yshift=-30mm]current page.north west);
     \draw[zcoral,line width=.6pt] (A) -- ++(\paperwidth,0);
@@ -96,7 +97,8 @@
 % ---------- sección ----------
 % \seccion{Título}  — abre con la franja del número y deja el entorno «entrada»
 \newcommand{\seccion}[1]{%
-  \clearpage\stepcounter{seccion}\def\zsectit{#1}\setcounter{equation}{0}%
+  \par\Needspace{80mm}\vspace{9mm}\stepcounter{seccion}\def\zsectit{#1}\def\zsecnum{\thesubsec}\setcounter{equation}{0}%
+  \zuka@tocentry{\string\ztocsec{\thesubsec}{\unexpanded{#1}}{\zuka@pgref}}%
   \noindent\begin{tikzpicture}[overlay]
     \coordinate (B) at (-47mm,4mm);
     \draw[zcoral,line width=.6pt] (B) -- ++(\textwidth+47mm,0) -- ++(0,-12mm) -- ++(-\textwidth-47mm,0);
@@ -107,8 +109,8 @@
   \end{tikzpicture}\par\vspace{15mm}}
 % la entrada de la sección, con la línea vertical que la abraza
 \newtcolorbox{entrada}{enhanced,breakable=false,frame hidden,colback=white,boxrule=0pt,sharp corners,
-  left=0mm,right=0mm,top=0mm,bottom=2mm,boxsep=0mm,enlarge left by=-7mm,width=\textwidth+7mm,left skip=7mm,
-  overlay={\draw[zcoral,line width=.6pt] ([xshift=-7mm,yshift=8mm]frame.north west) -- ([xshift=-7mm]frame.south west) -- ++(9mm,0);}}
+  left=0mm,right=0mm,top=0mm,bottom=2mm,boxsep=0mm,grow to left by=7mm,left=7mm,
+  overlay={\draw[zcoral,line width=.6pt] ([yshift=8mm]frame.north west) -- (frame.south west) -- ++(9mm,0);}}
 \newenvironment{repaso}{\par\noindent\textcolor{zcoral}{\zsf\bfseries\zcaps{Repaso de material}}\par\vspace{1mm}%
   \begin{itemize}[label={\textcolor{zcoral}{\textbullet}},leftmargin=4mm,itemsep=0pt,topsep=0pt]\small}{\end{itemize}\vspace{3mm}}
 \newcommand{\introduccion}{\noindent\textcolor{zcoral}{\zsf\bfseries\zcaps{Introducción}}\quad}
@@ -143,7 +145,7 @@
 
 % ---------- figuras al margen ----------
 % \figmargen{dibujo}{pie}
-\newcommand{\figmargen}[2]{\refstepcounter{zfig}\marginpar{\vspace{0pt}\centering #1\par\vspace{1.5mm}
+\newcommand{\figmargen}[2]{\refstepcounter{zfig}\marginpar{\vspace{0pt}\centering\adjustbox{max width=\marginparwidth}{#1}\par\vspace{1.5mm}
   \raggedright\zsf\scriptsize\textbf{\color{znoche}\zcaps{Figura \thesubsec.\thezfig}}\enspace\color{zgris}#2\par}}
 \newcommand{\figura}[2]{\refstepcounter{zfig}\par\vspace{3mm}{\centering #1\par\vspace{1.5mm}
   \zsf\scriptsize\textbf{\color{znoche}\zcaps{Figura \thesubsec.\thezfig}}\enspace\color{zgris}#2\par}\vspace{3mm}}
@@ -170,7 +172,8 @@
 \newcommand{\trampa}[2]{\par\vspace{1mm}\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\footnotesize\color{#1}\ifx zverde#1\ding{51}\else\ding{55}\fi}{\small #2}}
 
 % ---------- ejercicios ----------
-\newcommand{\ejercicios}[1]{\restartlist{probs}\par\vspace{15mm}\noindent\begin{tikzpicture}[overlay]
+\newcommand{\ejercicios}[1][Las respuestas a los problemas con número impar están al final del libro.]{\setcounter{zprob}{0}%
+  \immediate\write\zuka@res{\string\resecc{Ejercicios \thesubsec}}\par\vspace{15mm}\noindent\begin{tikzpicture}[overlay]
     \fill[zhielo!45] (-47mm,0) rectangle (9mm,9mm);
     \draw[zazul,line width=.5pt] (9mm,0) -- (\textwidth,0);
     \node[anchor=west,font=\zsf\zligera\fontsize{19}{19}\selectfont,text=znoche] at (-40mm,4.5mm) {\zcaps{Ejercicios \thesubsec}};
@@ -180,12 +183,158 @@
 \newcommand{\grupo}[1]{\par\vspace{2mm}\noindent #1\par\vspace{1mm}}
 \newcommand{\subtitulo}[1]{\par\vspace{3mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\vspace{1mm}}
 \newlist{probs}{enumerate}{1}
-\setlist[probs]{label={\zsf\bfseries\arabic*.},leftmargin=7mm,labelsep=2mm,itemsep=2.5pt,topsep=2pt,resume}
+\newcounter{zprob}
+\setlist[probs]{label={\zsf\bfseries\arabic*.},leftmargin=7mm,labelsep=2mm,itemsep=2.5pt,topsep=2pt,
+  start=\numexpr\value{zprob}+1\relax,after={\setcounter{zprob}{\value{probsi}}}}
 \newcommand{\iniciaprobs}{}
+\newcommand{\abc}[3]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1\textbf{B.}~#2\textbf{C.}~#3\end{tabularx}}
 \newcommand{\abcd}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1&\textbf{B.}~#2\\\textbf{C.}~#3&\textbf{D.}~#4\end{tabularx}}
 
 % ---------- logo ----------
 \colorlet{zink}{znoche}
 \input{zuka-logo.tex}
 \input{zuka-logo-color.tex}
+
+% =====================================================================
+% Piezas para los libros completos
+% =====================================================================
+\RequirePackage{needspace,adjustbox}
+\RequirePackage[modulo]{lineno}
+\makeatletter
+% ---------- contenido automático ----------
+% cada entrada se escribe de inmediato en \jobname.ztc (abierto al primer capítulo, después de leer el de la vuelta anterior);
+% la página sale de una etiqueta, así que hacen falta dos compilaciones
+\newwrite\zuka@toc\newif\ifzuka@tocopen\newcounter{ztoc}
+\def\zuka@pgref{\string\pageref{ztoc\the\value{ztoc}}}
+\newcommand{\zuka@tocentry}[1]{\ifzuka@tocopen\else\immediate\openout\zuka@toc=\jobname.ztc\global\zuka@tocopentrue\fi
+  \stepcounter{ztoc}\label{ztoc\the\value{ztoc}}\immediate\write\zuka@toc{#1}}
+\newcommand{\ztoccap}[4]{\par\vspace{5mm}\Needspace{38mm}\noindent\hspace*{-47mm}\begin{minipage}{\dimexpr\textwidth+47mm}
+  \begin{tikzpicture}
+    \fill[zcoral] (0,0) rectangle (5mm,-5mm); \node[font=\zsf\bfseries\footnotesize,text=white] at (2.5mm,-2.5mm) {#1};
+    \node[anchor=west,font=\zsf\small,text=znoche] at (7mm,-2.5mm) {{\let\\\space\zcaps{#2}}};
+    \draw[zcoral,line width=.4pt] (0,-5mm)--(\linewidth,-5mm);
+    \node[anchor=east,font=\zsf\small\bfseries,text=znoche] at (\linewidth,-2.5mm) {#3};
+  \end{tikzpicture}\par\vspace{2mm}
+  \noindent\begin{minipage}[t]{40mm}\vspace{0pt}\centering\resizebox{!}{17mm}{#4}\end{minipage}\hspace{7mm}%
+  \begin{minipage}[t]{\dimexpr\linewidth-47mm}\vspace{0pt}\zsf\small\zuka@tocsecs\end{minipage}\end{minipage}\par}
+% las secciones del capítulo se juntan y se imprimen junto a la miniatura
+\def\zuka@tocsecs{}
+\newcommand{\ztocsec}[3]{}
+\renewcommand{\tableofcontents}{\begingroup
+  \def\ztoccap##1##2##3##4{\zuka@flushcap\gdef\zuka@cap{{##1}{##2}{##3}{##4}}\gdef\zuka@tocsecs{}}%
+  \def\ztocsec##1##2##3{\g@addto@macro\zuka@tocsecs{\noindent\makebox[9mm][l]{\bfseries ##1}##2\dotfill ##3\par}}%
+  \def\ztocfin##1##2{\zuka@flushcap\par\vspace{5mm}\noindent\hspace*{-47mm}\begin{minipage}{\dimexpr\textwidth+47mm}\zsf\small
+    \textcolor{zazul}{\bfseries\zcaps{##1}}\dotfill\textbf{##2}\end{minipage}\par}%
+  \gdef\zuka@cap{}%
+  \thispagestyle{empty}%
+  \noindent\hspace*{-47mm}\begin{tikzpicture}
+    \draw[zcoral,line width=.6pt] (0,0)--(\textwidth+47mm,0) (0,-11mm)--(\textwidth+47mm,-11mm);
+    \fill[zhielo!45] (17mm,0) rectangle (33mm,-11mm);
+    \node[anchor=west,font=\zsf\zligera\fontsize{20}{20}\selectfont,text=znoche] at (37mm,-5.5mm) {\zcaps{Contenido}};
+  \end{tikzpicture}\par\vspace{6mm}
+  \InputIfFileExists{\jobname.ztc}{}{}\zuka@flushcap
+  \endgroup\clearpage}
+\def\zuka@flushcap{\ifx\zuka@cap\empty\else\expandafter\zuka@printcap\zuka@cap\gdef\zuka@cap{}\fi}
+\def\zuka@printcap#1#2#3#4{\ztoccapreal{#1}{#2}{#3}{#4}}
+\let\ztoccapreal\ztoccap
+% ---------- respuestas de los impares ----------
+\newwrite\zuka@res
+\AtBeginDocument{\immediate\openout\zuka@res=\jobname.res}
+% \res{respuesta} dentro de un problema: se guarda solo si el número del problema es impar
+\newcommand{\res}[1]{\ifodd\value{probsi}\immediate\write\zuka@res{\string\resitem{\the\value{probsi}}{\unexpanded{#1}}}\fi}
+% \resp{respuesta}: se guarda siempre (para el repaso del capítulo, donde van todas)
+\newcommand{\resp}[1]{\immediate\write\zuka@res{\string\resitem{\the\value{probsi}}{\unexpanded{#1}}}}
+\newcommand{\resitem}[2]{\noindent\textbf{#1.}~#2\par\vspace{1.1mm}}
+\newcommand{\resecc}[1]{\par\vspace{2.5mm}\Needspace{12mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\vspace{1mm}}
+\newcommand{\respuestas}{\clearpage\immediate\closeout\zuka@res
+  \zuka@tocentry{\string\ztocfin{Respuestas a los problemas impares}{\zuka@pgref}}%
+  \def\zcaptit{Respuestas}\def\zsectit{Respuestas}\def\zsecnum{}%
+  \noindent\begin{tikzpicture}[overlay]
+    \fill[zhielo!45] (-47mm,0) rectangle (9mm,11mm);
+    \draw[zcoral,line width=.6pt] (-47mm,11mm)--(\textwidth,11mm) (-47mm,0)--(\textwidth,0);
+    \node[anchor=west,font=\zsf\zligera\fontsize{19}{19}\selectfont,text=znoche] at (-40mm,5.5mm) {\zcaps{Respuestas a los problemas impares}};
+  \end{tikzpicture}\par\vspace{8mm}
+  \begin{multicols}{2}\small\setlength{\parindent}{0pt}\raggedright\@input{\jobname.res}\end{multicols}}
+% ---------- repaso del capítulo ----------
+\newcommand{\repasocapitulo}[1][Las respuestas a todos los problemas están al final del libro.]{\par\Needspace{60mm}\vspace{9mm}%
+  \setcounter{zprob}{0}\edef\zsectit{Repaso del capítulo \thecapitulo}\def\zsecnum{}%
+  \immediate\write\zuka@res{\string\resecc{Repaso del capítulo \thecapitulo}}%
+  \noindent\begin{tikzpicture}[overlay]
+    \fill[zcoral!12] (-47mm,0) rectangle (\textwidth,11mm);
+    \fill[zcoral] (-47mm,0) rectangle (-45.6mm,11mm);
+    \node[anchor=west,font=\zsf\zligera\fontsize{19}{19}\selectfont,text=znoche] at (-40mm,5.5mm) {\zcaps{Repaso del capítulo \thecapitulo}};
+    \node[anchor=east,font=\rmfamily\itshape\scriptsize,text=zgris,text width=60mm,align=right] at (\textwidth-3mm,5.5mm) {#1};
+  \end{tikzpicture}\par\vspace{8mm}}
+% ---------- textos para leer, con renglones numerados ----------
+% \begin{lectura}{Título}{Fuente o «Texto original»} párrafos … \end{lectura}; \linelabel{x} marca un renglón y \lineref{x} lo cita.
+\newenvironment{lectura}[2]{\par\vspace{4mm}\Needspace{30mm}\noindent
+  {\color{zazul}\rule[.6ex]{\linewidth}{.5pt}}\par\vspace{1mm}\noindent{\zsf\bfseries\color{znoche}#1}\hfill{\zsf\scriptsize\color{zgris}#2}\par\vspace{2mm}
+  \begingroup\small\setlength{\parindent}{5mm}\renewcommand\linenumberfont{\normalfont\zsf\tiny\color{zgris}}%
+  \setlength{\linenumbersep}{4mm}\modulolinenumbers[5]\resetlinenumber\begin{linenumbers}}
+  {\end{linenumbers}\endgroup\par\vspace{1mm}\noindent{\color{zazul}\rule[.6ex]{\linewidth}{.5pt}}\par\vspace{3mm}}
+\newcommand{\renglon}[1]{renglón~\lineref{#1}}
+% ---------- portada, portadilla, créditos, guía y contraportada ----------
+% \libro{N}{Componente} ya existe; \portadalibro{N}{Título en un renglón} arma portada A, portadilla, créditos, guía y contenido
+\newcommand{\portadalibro}[2]{%
+  \paginacubierta{\cubiertaA{#1}}%
+  \thispagestyle{empty}\null\vspace{40mm}
+  \noindent\hspace*{-47mm}\begin{minipage}{\dimexpr\textwidth+47mm}
+    {\zsf\small\color{zgris}\textls[160]{PREICFES SABER 11 · LIBRO #1 DE 5}}\par\vspace{6mm}
+    {\zsf\zligera\fontsize{34}{40}\selectfont\color{zukatinta}#2\par}\vspace{4mm}
+    {\zsf\large\color{zazul}\zlibro\par}\vspace{30mm}
+    \zukahorc{10mm}\par\vspace{3mm}{\zsf\small\color{zgris}Zuka Educación · Medellín}
+  \end{minipage}\clearpage
+  \thispagestyle{empty}\null\vfill
+  {\small\zsf\color{ztinta}\textbf{Zuka Preicfes Saber 11 · Libro #1 de 5 · \zlibro}\par\vspace{4pt}
+  \color{zgris}Una publicación de Zuka Educación para acompañar el curso Preicfes Saber 11 de la aplicación Zuka. Las
+  explicaciones, los ejemplos, los textos, las figuras y los problemas son originales y siguen los temas y el estilo de la
+  prueba; ninguno está copiado ni transformado de un examen ni de otro libro.\par\vspace{4pt}
+  Primera edición, Medellín, 2026.\par\vspace{4pt}
+  Prohibida la reproducción total o parcial sin permiso escrito de Zuka Educación.\par}\clearpage
+  \zguia
+  \tableofcontents}
+\newcommand{\zguia}{\thispagestyle{empty}%
+  \noindent\hspace*{-47mm}\begin{tikzpicture}
+    \draw[zcoral,line width=.6pt] (0,0)--(\textwidth+47mm,0) (0,-11mm)--(\textwidth+47mm,-11mm);
+    \fill[zhielo!45] (17mm,0) rectangle (33mm,-11mm);
+    \node[anchor=west,font=\zsf\zligera\fontsize{20}{20}\selectfont,text=znoche] at (37mm,-5.5mm) {\zcaps{Cómo está hecho este libro}};
+  \end{tikzpicture}\par\vspace{8mm}
+  Este libro acompaña al curso de la app y va más lejos: en la app construyes cada idea con las manos; aquí la
+  encuentras explicada con calma, escrita con su notación, demostrada cuando vale la pena y practicada con muchos
+  problemas. Cada capítulo corresponde a un mundo de la app y cada sección a una de sus lecciones.\par\vspace{4mm}
+  \begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize\color{zcoral}}p{33mm}X@{}}
+  REPASO DE MATERIAL & Lo que conviene saber antes de empezar la sección, y dónde está en el libro.\\[3pt]
+  INTRODUCCIÓN & Una situación y la pregunta que la sección va a responder.\\[3pt]
+  {\color{zazul}DEFINICIÓN} & Las ideas centrales, dichas con precisión, en recuadro azul. Las propiedades llevan el mismo recuadro.\\[3pt]
+  {\color{zazul}EJEMPLO} & Problemas resueltos paso a paso; la \textcolor{zcoral}{\zsf\bfseries SOLUCIÓN} explica también el porqué y el error típico.\\[3pt]
+  {\color{znoche}FIGURA} & Dibujos numerados en la columna de la izquierda, junto al texto que explican.\\[3pt]
+  {\color{zambar!85!black}PROCEDIMIENTO} & Los pasos o criterios para decidir, reunidos en un recuadro ámbar.\\[3pt]
+  {\color{zverde!85!black}COMENTARIOS} & Advertencias, casos especiales y relaciones con otras secciones.\\[3pt]
+  {\color{znoche}ASÍ LO PREGUNTA EL EXAMEN} & Una pregunta como las de la prueba, con el porqué de cada opción: dónde están las trampas.\\[3pt]
+  {\color{zazul}EN LA APP} & Qué lección de la app acompaña la sección.\\[3pt]
+  {\color{znoche}EJERCICIOS} & Problemas agrupados por tipo: para practicar, de aplicación, como en el examen y para pensar. Las respuestas de los impares están al final.\\[3pt]
+  {\color{zcoral}REPASO DEL CAPÍTULO} & Problemas que mezclan todo el capítulo, con todas sus respuestas al final.\\
+  \end{tabularx}\par\vspace{6mm}
+  {\small\color{zgris}Una recomendación: lee con lápiz. Antes de mirar la solución de un ejemplo, intenta resolverlo; antes de
+  mirar una respuesta, decide si la tuya tiene sentido.\par}\clearpage}
+\newcommand{\contraportada}[1]{\clearpage\thispagestyle{empty}\libdat{#1}%
+  \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+    \node[anchor=south west,inner sep=0] at (current page.south west) {\begin{tikzpicture}[x=1mm,y=1mm]
+      \fill[white] (0,0) rectangle (210,297);
+      \begin{scope}\clip (0,0) rectangle (210,297);
+        \fill[zinst3,opacity=.07] (0,0) circle (120); \fill[zinst6,opacity=.08] (-30,50) circle (70);\end{scope}
+      \pgftext[at=\pgfpoint{207.5mm}{148.5mm}]{\pgfuseshading{zukalomo}}
+      \pgftext[left,at=\pgfpoint{20mm}{231.4mm}]{\pgfuseshading{zukabarra}}
+      \node[anchor=north west,inner sep=0,text width=150mm,align=left,font=\zsf\zligera\fontsize{24}{29}\selectfont,text=zukatinta] at (20,224)
+        {Primero la idea.\\Después, úsala.};
+      \node[anchor=north west,inner sep=0,text width=150mm,align=left,font=\small,text=zukatinta] at (20,192)
+        {Cinco libros y una aplicación para preparar el examen Saber 11, uno por cada prueba. Cada capítulo explica a fondo un mundo
+        de la app: las ideas con su porqué, ejemplos resueltos paso a paso, figuras, las trampas típicas del examen y cientos de
+        problemas con sus respuestas.};
+      \foreach \q/\t in {1/Matemáticas,2/Lectura Crítica,3/Sociales y Ciudadanas,4/Ciencias Naturales,5/Inglés}{%
+        \node[anchor=west,inner sep=0,font=\zsf\small,text=zukatinta] at (20,{130-\q*8}) {{\color{acT\q}\bfseries Libro \q}\quad \t};}
+      \node[anchor=south west,inner sep=0] at (20,24) {\zukaverc{30mm}};
+    \end{tikzpicture}};
+  \end{tikzpicture}\null}
+\makeatother
 \endinput

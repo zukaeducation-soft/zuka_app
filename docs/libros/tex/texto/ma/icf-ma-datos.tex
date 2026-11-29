@@ -1,0 +1,873 @@
+% Capítulo «Datos y gráficas» (mundo icf-ma-datos de la app). Libro 1, Matemáticas. CAPÍTULO MODELO del formato libro de texto.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Datos y\\gráficas}{%
+  \lista{1.1}{Leer tablas y gráficas}
+  \lista{1.2}{Promedio, mediana y moda}
+  \lista{1.3}{Muestras y conclusiones}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \x/\h in {0/9,9/17,18/29,27/38,36/33,45/24,54/14,63/7,72/3}{\fill[zazul!14] (\x,0) rectangle ++(8,\h); \draw[zazul!70,line width=.45pt] (\x,0) rectangle ++(8,\h);}
+    \draw[zcoral,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{38*exp(-((\x-34)/17)^2)});
+    \draw[zverde,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{26*exp(-((\x-46)/12)^2)});
+    \draw[zambar,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{19*exp(-((\x-22)/9)^2)+6*exp(-((\x-60)/7)^2)});
+    \draw[ztinta,line width=.5pt] (-3,0)--(84,0);
+    \draw[znoche,line width=.6pt,dashed] (34,-3)--(34,44); \node[font=\zsf\scriptsize,text=znoche,anchor=south] at (34,44) {un número que resume};
+  \end{tikzpicture}}{%
+  Todos los días nos llegan números en montón: las notas de un curso, los precios de una semana, los minutos que tarda el bus,
+  las respuestas de una encuesta. Un montón de números, por sí solo, no dice nada. Este capítulo trata de cómo hacerlos hablar.
+
+  Primero aprenderás a leer lo que ya está organizado: tablas, barras, tortas y líneas, y a calcular bien un porcentaje y un
+  cambio porcentual. Después verás cómo resumir muchos datos en uno solo ---el promedio, la mediana o la moda--- y, sobre todo,
+  cuál de los tres conviene en cada caso. Al final pasarás de los datos a las conclusiones: cuándo una muestra representa a
+  todos, cuándo una gráfica engaña y cuándo una afirmación va más allá de lo que los datos permiten decir.
+
+  En el examen estas preguntas no piden cuentas largas. Piden \emph{leer bien} y \emph{decidir}: qué número resume mejor, qué
+  conclusión se sigue y cuál no. Por eso aquí cada idea viene con su porqué, y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{Leer tablas y gráficas}
+\begin{entrada}
+\begin{repaso}
+  \item Fracciones y decimales: $\tfrac{3}{4} = 0.75$.
+  \item Multiplicar y dividir decimales.
+  \item Ángulos: una vuelta completa mide $360^\circ$.
+\end{repaso}
+\introduccion Un periódico publica: «Las ventas de bicicletas crecieron un $40\,\%$». Al lado aparece una gráfica en la que
+la barra de este año es tres veces más alta que la del año pasado. ¿Cuál de las dos cosas es verdad? ¿Pueden serlo las dos?
+Antes de opinar sobre lo que dicen unos datos hay que saber leerlos. Esta sección enseña a hacerlo con las cuatro formas en
+que casi siempre llegan: la tabla, las barras, la torta y la línea.
+\end{entrada}
+
+\enlaapp{Lección 1.1 de Matemáticas. En la app arrastras barras, abres sectores y comparas cambios; aquí están las
+definiciones, las fórmulas y los casos que más se confunden.}
+
+\tema{La tabla de doble entrada} Una tabla de doble entrada clasifica cada dato por dos características a la vez. Una
+característica va en las filas y la otra en las columnas; cada dato vive en una \emph{casilla}, donde se cruzan su fila y su
+columna.
+
+\begin{definicion}{Tabla de doble entrada y totales}
+En una \textbf{tabla de doble entrada} cada casilla cuenta los casos que tienen a la vez la característica de su fila y la de
+su columna. La última columna suma cada fila (\textbf{total de la fila}), la última fila suma cada columna (\textbf{total de la
+columna}) y la casilla de la esquina es el \textbf{total general}.
+\end{definicion}
+
+La utilidad de los totales aparece cuando se pregunta por un porcentaje, porque un porcentaje siempre es \emph{de algo}: de
+una fila, de una columna o de todos. Es la trampa más frecuente de las tablas.
+
+\begin{ejemplo}{¿Porcentaje de quién?}
+Se preguntó a $200$ estudiantes de dos jornadas cómo llegan al colegio.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|ccc|c@{}}\toprule
+ & Bus & Bicicleta & A pie & Total \\ \midrule
+Mañana & 60 & 24 & 36 & 120 \\
+Tarde & 28 & 32 & 20 & 80 \\ \midrule
+Total & 88 & 56 & 56 & 200 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué porcentaje de los estudiantes de la tarde llega en bicicleta? (b) ¿Qué porcentaje de los que llegan en bicicleta son
+de la tarde? (c) ¿Qué porcentaje de todos llega en bicicleta y es de la tarde?
+
+\solucion Las tres preguntas usan la misma casilla, $32$, pero la comparan con totales distintos.
+\begin{align*}
+\text{(a)}\quad & \frac{32}{\anotab{total de la fila «Tarde»}{80}} = 0.40 = 40\,\% \\[2pt]
+\text{(b)}\quad & \frac{32}{\anotab{total de la columna «Bicicleta»}{56}} \approx 0.571 = 57.1\,\% \\[2pt]
+\text{(c)}\quad & \frac{32}{\anotab{total general}{200}} = 0.16 = 16\,\%
+\end{align*}
+La frase que sigue a «de» dice cuál es el total: «de los estudiantes de la tarde», «de los que llegan en bicicleta», «de
+todos». \fin
+\end{ejemplo}
+
+\tema{Qué es un porcentaje} «Por ciento» significa «de cada cien». Decir que el $40\,\%$ de un grupo llega en bicicleta es
+decir que, si el grupo tuviera $100$ personas, $40$ llegarían en bicicleta.
+
+\begin{definicion}{Porcentaje}
+El \textbf{porcentaje} $p\,\%$ es la fracción $\dfrac{p}{100}$. Si una parte $P$ de un total $T$ representa el $p\,\%$, entonces
+\[ \frac{P}{T} = \frac{p}{100}, \qquad\text{es decir,}\qquad P = \frac{p}{100}\cdot T \qquad\text{y}\qquad p = \frac{P}{T}\cdot 100 . \]
+\end{definicion}
+
+Las tres cantidades $P$, $T$ y $p$ están amarradas por una sola igualdad: conociendo dos se halla la tercera.
+
+\begin{ejemplo}{Las tres preguntas del porcentaje}
+(a) ¿Cuánto es el $35\,\%$ de $240$? (b) ¿Qué porcentaje de $160$ es $56$? (c) $90$ es el $15\,\%$ de un número. ¿Cuál es?
+
+\solucion (a) $P = 0.35 \cdot 240 = 84$. \quad (b) $p = \frac{56}{160}\cdot 100 = 35\,\%$. \quad (c) De $90 = 0.15\,T$ se
+despeja $T = \frac{90}{0.15} = 600$. Compruebe siempre al revés: el $15\,\%$ de $600$ es $90$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.42mm]
+  \foreach \v in {0,25,50,75,100}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \foreach \x/\h/\c in {4/60/zazul,13/85/zazul,22/40/zazul,31/95/zazul}{\fill[\c!22] (\x,0) rectangle ++(6,\h); \draw[\c,line width=.45pt] (\x,0) rectangle ++(6,\h);}
+  \foreach \x/\t in {7/A,16/B,25/C,34/D}{\node[font=\zsf\tiny,text=ztinta] at (\x,-6) {\t};}
+  \draw[zcoral,line width=.6pt,dashed] (13,85)--(-1,85); \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=south west] at (13,86) {85};
+\end{tikzpicture}}{Las líneas van de 25 en 25. La barra B pasa la línea de 75 y sube dos quintos del camino hacia 100: vale 85.}
+
+\tema{Primero, la escala} En una gráfica de barras la altura de cada barra representa un número. Para leerlo hay que saber
+cuánto vale cada línea de la cuadrícula y en qué número empieza el eje. Esa información es la \textbf{escala}.
+
+\begin{ejemplo}{Leer una barra entre dos líneas}
+En la figura 1.1.1 las líneas del eje vertical van de $25$ en $25$. ¿Cuánto vale cada barra?
+
+\solucion Entre dos líneas hay $25$ unidades. La barra A llega a $60$: pasa la línea de $50$ y sube $10$ más, dos quintos del
+espacio. La B llega a $85$ (figura), la C a $40$ y la D a $95$. Quien cuenta «líneas» en vez de leer valores diría que B tiene
+«tres líneas y media», $3.5$, un número que no significa nada. \fin
+\end{ejemplo}
+
+\tema{El cambio porcentual} Cuando una cantidad pasa de un valor a otro, el cambio se puede decir en unidades («subió $20$») o
+en porcentaje («subió un $25\,\%$»). El porcentaje siempre se calcula sobre el valor \emph{de antes}.
+
+\begin{definicion}{Cambio porcentual}
+Si una cantidad pasa de un valor inicial $V_i$ a un valor final $V_f$, su \textbf{cambio porcentual} es
+\[ \frac{V_f - V_i}{V_i}\cdot 100\,\% . \]
+Si el resultado es positivo hubo un aumento; si es negativo, una disminución.
+\end{definicion}
+
+\begin{ejemplo}{Subir y bajar no se cancelan}
+Un canal tenía $200$ suscriptores. En un mes subió un $30\,\%$ y al mes siguiente bajó un $30\,\%$. ¿Volvió a $200$?
+
+\solucion Subir un $30\,\%$ es multiplicar por $1.30$: $200 \cdot 1.30 = 260$. Bajar un $30\,\%$ es multiplicar por $0.70$, y
+se aplica sobre los $260$ que hay ahora:
+\[ 260 \cdot 0.70 = 182 . \]
+No vuelve a $200$: termina con $18$ suscriptores menos, un $9\,\%$ menos que al principio, porque
+$1.30 \cdot 0.70 = 0.91$. El $30\,\%$ de bajada se tomó sobre una cantidad más grande que el $30\,\%$ de subida. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Cambios seguidos se multiplican}
+Un aumento del $a\,\%$ multiplica la cantidad por $1 + \tfrac{a}{100}$, y una disminución del $d\,\%$ la multiplica por
+$1 - \tfrac{d}{100}$. Varios cambios seguidos equivalen a multiplicar por el producto de esos factores.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[scale=.95]
+  \def\r{1.45}
+  \fill[zazul!30] (0,0) -- (90:\r) arc (90:-54:\r) -- cycle;
+  \fill[zverde!30] (0,0) -- (-54:\r) arc (-54:-144:\r) -- cycle;
+  \fill[zambar!30] (0,0) -- (-144:\r) arc (-144:-198:\r) -- cycle;
+  \fill[zviol!25] (0,0) -- (-198:\r) arc (-198:-270:\r) -- cycle;
+  \foreach \a in {90,-54,-144,-198}{\draw[white,line width=1pt] (0,0) -- (\a:\r);}
+  \draw[zlinea,line width=.4pt] (0,0) circle (\r);
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (18:.85) {Fútbol\\$144^\circ$};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (-99:.9) {Balonc.\\$90^\circ$};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (-171:.92) {Nat.\\$54^\circ$};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (-234:.9) {Otros\\$72^\circ$};
+\end{tikzpicture}}{Cada sector es la misma fracción de la vuelta que su grupo es del total.}
+
+\tema{La gráfica circular} En una torta el total es la vuelta completa, $360^\circ$. Cada parte ocupa un sector cuyo ángulo es
+la misma fracción de $360^\circ$ que la parte es del total:
+\begin{equation}
+  \text{ángulo del sector} = \frac{\text{parte}}{\text{total}}\cdot 360^\circ .
+\end{equation}
+Como $1\,\%$ de la vuelta es $3.6^\circ$, también se puede pasar del porcentaje al ángulo multiplicando por $3.6$.
+
+\begin{ejemplo}{Armar una torta}
+De $240$ estudiantes, $96$ prefieren fútbol, $60$ baloncesto, $36$ natación y $48$ otros deportes. Halle el ángulo de cada
+sector.
+
+\solucion Por (1): fútbol $\frac{96}{240}\cdot 360^\circ = 0.4 \cdot 360^\circ = 144^\circ$; baloncesto
+$0.25 \cdot 360^\circ = 90^\circ$; natación $0.15 \cdot 360^\circ = 54^\circ$; otros $0.2 \cdot 360^\circ = 72^\circ$
+(figura 1.1.2). Compruebe que suman la vuelta: $144 + 90 + 54 + 72 = 360$. \fin
+\end{ejemplo}
+
+\tema{La gráfica de línea} Cuando los datos siguen el tiempo, se unen con segmentos. La inclinación de cada segmento muestra
+el cambio en unidades; para saber el cambio en porcentaje hay que dividir entre el valor de partida de ese tramo.
+
+\figmargen{\begin{tikzpicture}[x=9mm,y=.38mm]
+  \foreach \v in {40,60,80}{\draw[zlinea,line width=.3pt] (.6,\v)--(4.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (.55,\v) {\v};}
+  \draw[zazul,line width=.9pt] (1,50)--(2,60)--(3,75)--(4,80);
+  \foreach \x/\y in {1/50,2/60,3/75,4/80}{\fill[white] (\x,\y) circle (1.1pt); \draw[zazul,line width=.6pt] (\x,\y) circle (1.1pt);}
+  \foreach \x/\t in {1/T1,2/T2,3/T3,4/T4}{\node[font=\zsf\tiny,text=ztinta] at (\x,32) {\t};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (2.55,68) {$+25\,\%$};
+  \node[font=\zsf\tiny,text=zverde,anchor=north west] at (1.45,53) {$+20\,\%$};
+\end{tikzpicture}}{El tramo más empinado (T2 a T3) es el que más sube en unidades, y aquí también en porcentaje.}
+
+\begin{ejemplo}{¿Cuándo creció más?}
+Una cooperativa vendió $50$, $60$, $75$ y $80$ toneladas en cuatro trimestres (figura 1.1.3). ¿En qué tramo creció más en
+unidades y en cuál en porcentaje?
+
+\solucion Los cambios son $+10$, $+15$ y $+5$ toneladas; en porcentaje,
+$\frac{10}{50} = 20\,\%$, $\frac{15}{60} = 25\,\%$ y $\frac{5}{75} \approx 6.7\,\%$. El segundo tramo gana en las dos formas.
+No siempre pasa: un mismo aumento de $15$ habría sido del $30\,\%$ si se partía de $50$, y solo del $15\,\%$ si se partía de
+$100$. Cuanto más grande el punto de partida, menos porcentaje vale cada unidad. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer cualquier gráfica}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el título y las unidades: ¿qué se cuenta y en qué se mide (personas, miles de pesos, toneladas)?
+  \item Mire la escala: cuánto vale cada línea y en qué número empieza el eje.
+  \item Lea los valores que necesita, no las alturas a ojo.
+  \item Haga la operación que pide la pregunta y fíjese \emph{sobre qué total} se calcula cada porcentaje.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Aumentó $20$ puntos porcentuales» no es lo mismo que «aumentó un $20\,\%$». Si la aprobación de un plan pasa del
+    $40\,\%$ al $60\,\%$, subió $20$ puntos porcentuales, que es un aumento del $50\,\%$ sobre el $40\,\%$ de antes.
+  \item Una torta solo sirve para partes de un mismo total. Las temperaturas de cinco ciudades no se reparten una vuelta:
+    para ellas se usan barras.
+  \item En la sección 1.3 se verá qué pasa cuando el eje de una gráfica de barras no empieza en cero.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una panadería vendió $80$ tortas en enero, $100$ en febrero y $90$ en marzo. ¿Cuál afirmación es correcta?
+\par\vspace{2mm}
+\opc{A}{De febrero a marzo las ventas bajaron un $10\,\%$.}
+\opc{B}{De enero a febrero las ventas subieron un $20\,\%$.}
+\opc{C}{En marzo se vendió un $10\,\%$ más que en enero.}
+\opc{D}{Febrero fue la cuarta parte de las ventas de los tres meses.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Bajaron $10$ tortas sobre las $100$ de febrero: $\frac{10}{100} = 10\,\%$.}
+\trampa{zcoral}{\textbf{B} divide entre $100$ (el valor de después). Subieron $20$ sobre $80$: un $25\,\%$.}
+\trampa{zcoral}{\textbf{C} confunde unidades con porcentaje: $10$ tortas más sobre $80$ son un $12.5\,\%$.}
+\trampa{zcoral}{\textbf{D}: el total es $270$ y $\frac{100}{270} \approx 37\,\%$, más de la cuarta parte.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la tabla: bebida preferida por los estudiantes de dos jornadas.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}l|ccc|c@{}}\toprule
+ & Jugo & Gaseosa & Agua & Total \\ \midrule
+Mañana & 45 & 30 & 25 & 100 \\ Tarde & 28 & 42 & 10 & 80 \\ \midrule Total & 73 & 72 & 35 & 180 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿Cuántos estudiantes de la tarde prefieren gaseosa? \res{$42$.}
+  \item ¿Cuántos estudiantes hay en total?
+  \item ¿Qué porcentaje de la jornada de la mañana prefiere agua? \res{$\frac{25}{100} = 25\,\%$.}
+  \item ¿Qué porcentaje de los que prefieren agua son de la mañana?
+  \item ¿En cuál jornada es mayor la proporción de estudiantes que prefiere gaseosa? \res{En la tarde: $\frac{42}{80} = 52.5\,\%$, frente a $30\,\%$ en la mañana.}
+  \item ¿Qué porcentaje del total prefiere jugo?
+\end{probs}
+\grupo{En los problemas 7 a 12 calcule.}
+\begin{probs}
+  \item El $35\,\%$ de $260$. \res{$91$.}
+  \item ¿Qué porcentaje de $72$ es $18$?
+  \item Un precio pasa de $\$64\,000$ a $\$80\,000$. ¿Cuál es el cambio porcentual? \res{$+25\,\%$: subió $16\,000$ sobre $64\,000$.}
+  \item Un pueblo pasa de $2\,500$ a $2\,200$ habitantes. ¿Cuál es el cambio porcentual?
+  \item Un artículo de $\$50\,000$ sube un $20\,\%$ y luego baja un $20\,\%$. ¿Cuánto cuesta al final? \res{$\$48\,000$, un $4\,\%$ menos que al principio.}
+  \item Tras un aumento del $15\,\%$ una matrícula vale $\$230\,000$. ¿Cuánto valía antes?
+\end{probs}
+\grupo{En los problemas 13 a 16 una familia gasta $\$1\,200\,000$ al mes: arriendo $480\,000$, comida $360\,000$, transporte $180\,000$ y otros $180\,000$.}
+\begin{probs}
+  \item ¿Cuánto mide el sector del arriendo en una gráfica circular? \res{$\frac{480}{1200}\cdot 360^\circ = 144^\circ$.}
+  \item ¿Qué porcentaje del gasto es la comida?
+  \item Un sector mide $54^\circ$. ¿Cuánto dinero representa? \res{$\frac{54}{360} = 15\,\%$: $\$180\,000$.}
+  \item ¿Cuánto suman los ángulos de transporte y otros?
+\end{probs}
+\grupo{En los problemas 17 a 20 use la gráfica: bicicletas alquiladas en una semana.}
+{\centering\begin{tikzpicture}[x=6.5mm,y=.33mm]
+  \foreach \v in {0,20,40,60}{\draw[zlinea,line width=.3pt] (.4,\v)--(5.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (.35,\v) {\v};}
+  \foreach \v in {10,30,50,70}{\draw[zlinea!50,line width=.2pt,dashed] (.4,\v)--(5.6,\v);}
+  \foreach \x/\h/\t in {1/35/Lu,2/50/Ma,3/45/Mi,4/65/Ju,5/25/Vi}{\fill[zazul!22] (\x-.3,0) rectangle (\x+.3,\h); \draw[zazul,line width=.4pt] (\x-.3,0) rectangle (\x+.3,\h); \node[font=\zsf\tiny,text=ztinta] at (\x,-6) {\t};}
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuántas bicicletas se alquilaron el miércoles? \res{$45$.}
+  \item ¿Qué día tuvo el mayor aumento respecto al día anterior, en unidades?
+  \item ¿En qué porcentaje bajaron los alquileres del jueves al viernes? \res{Bajaron $40$ sobre $65$: cerca del $61.5\,\%$.}
+  \item ¿Qué porcentaje del total de la semana corresponde al jueves?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una ciudad de $400\,000$ habitantes crece un $5\,\%$ cada año. ¿Cuántos tendrá dentro de dos años? \res{$400\,000 \cdot 1.05^2 = 441\,000$.}
+  \item En una encuesta, $3$ de cada $8$ personas prefieren el cine. Si se encuestaron $1\,200$, ¿cuántas lo prefieren?
+  \item Un paquete de $650$~g dice «$30\,\%$ más que el normal». ¿Cuántos gramos trae el normal? \res{$650 \div 1.30 = 500$~g.}
+  \item La tienda A pasó de $120$ a $150$ ventas y la B de $300$ a $360$. ¿Cuál creció más en unidades? ¿Y en porcentaje?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una fábrica produjo $50$, $60$ y $54$ máquinas en tres meses. Es correcto afirmar que
+    \abcd{del segundo al tercer mes la producción bajó un $10\,\%$}{del primero al segundo subió un $10\,\%$}{el tercer mes produjo un $4\,\%$ más que el primero}{el segundo mes produjo la mitad del total}
+    \res{A. Bajó $6$ sobre $60$, un $10\,\%$. (B: subió $10$ sobre $50$, un $20\,\%$; C: $4$ sobre $50$ es un $8\,\%$.)}
+  \item En una torta, un sector de $90^\circ$ representa $45$ personas. ¿Cuántas personas hay en total?
+    \abcd{$180$}{$90$}{$135$}{$360$}
+  \item Un precio sube un $10\,\%$ y después otro $10\,\%$. En total subió
+    \abcd{$20\,\%$}{$21\,\%$}{$11\,\%$}{$100\,\%$}
+    \res{B. $1.1 \cdot 1.1 = 1.21$.}
+  \item De $200$ estudiantes, $80$ son de undécimo y $20$ de ellos juegan ajedrez. ¿Qué porcentaje de undécimo juega ajedrez?
+    \abcd{$10\,\%$}{$25\,\%$}{$40\,\%$}{$20\,\%$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un aumento porcentual ser mayor que $100\,\%$? ¿Y una disminución? Explique. \res{Un aumento sí: cuando la cantidad final pasa del doble. Una disminución de una cantidad que no puede ser negativa no pasa del $100\,\%$: quitar el $100\,\%$ ya la deja en cero.}
+  \item ¿Por qué no tiene sentido hacer una gráfica circular con las temperaturas de cinco ciudades?
+  \item Si A es un $25\,\%$ mayor que B, ¿en qué porcentaje es B menor que A? \res{$B = \frac{A}{1.25} = 0.8A$: un $20\,\%$ menor.}
+  \item Un noticiero dice: «Los robos en el barrio subieron un $50\,\%$». Después se sabe que pasaron de $2$ a $3$. ¿Qué le faltaba a la noticia?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Promedio, mediana y moda}
+\begin{entrada}
+\begin{repaso}
+  \item Sumar, restar y dividir números decimales.
+  \item Ordenar números de menor a mayor, también negativos.
+  \item Leer una tabla de frecuencias (sección 1.1).
+  \item Porcentajes como fracciones: $30\,\% = 0.3$ (sección 2.2).
+\end{repaso}
+\introduccion El profesor entra al salón con los resultados del simulacro y dice: «El curso promedió $3.4$». Son treinta y
+ocho notas distintas, y sin embargo un solo número pretende hablar por todas. ¿Qué tan bien lo hace? ¿Habría sido mejor decir
+la nota del centro, o la que más se repitió? Esta sección responde una pregunta que aparece en todo el capítulo:
+\begin{center}\itshape ¿Qué número representa mejor a un grupo de datos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.2 de Matemáticas. La explicación interactiva construye estas ideas con fichas y barras; este libro las
+lleva más lejos, con notación, propiedades y más problemas.}
+
+\tema{Repartir parejo} Suponga que un grupo de personas junta todo lo que tiene y lo reparte en partes iguales. Lo que le toca
+a cada una es el \textbf{promedio}. Esa imagen ---juntar y repartir--- es la definición entera; lo demás es notación.
+
+Cuando hay $n$ datos se les llama $x_1, x_2, \dots, x_n$: el subíndice solo dice qué lugar ocupa cada dato en la lista.
+Para no escribir sumas largas se usa la letra griega $\Sigma$ (sigma), que se lee «la suma de»:
+\[
+  \sum_{i=1}^{n} x_i \;=\; x_1 + x_2 + \dots + x_n .
+\]
+
+\begin{definicion}{Media aritmética (promedio)}
+La \textbf{media aritmética} de los datos $x_1, x_2, \dots, x_n$ es el número
+\[ \bar{x} \;=\; \frac{x_1 + x_2 + \dots + x_n}{n} \;=\; \frac{1}{n}\sum_{i=1}^{n} x_i . \]
+En palabras: se suman todos los datos y la suma se divide entre la cantidad de datos.
+\end{definicion}
+
+El símbolo $\bar{x}$ se lee «equis barra». En el examen y en la vida diaria «promedio» quiere decir exactamente esto.
+
+\begin{ejemplo}{Los ceros también cuentan}
+Una estación registró la lluvia de seis días: $12$, $0$, $7$, $0$, $3$ y $8$ milímetros. ¿Cuál fue la lluvia promedio por día?
+
+\solucion Hay $n = 6$ datos. Su suma es $12 + 0 + 7 + 0 + 3 + 8 = 30$, así que
+\[ \bar{x} \;=\; \frac{30}{\anotab{6 días, también los secos}{6}} \;=\; 5 \text{ mm por día.} \]
+El error típico es dividir entre $4$ porque «solo llovió cuatro días»: eso daría $7.5$~mm, que es el promedio de los
+\emph{días con lluvia}, otra pregunta distinta. Un dato igual a cero es un dato. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0)--(12,0);
+  \foreach \t in {0,3,5,7,8,12}{\draw[ztinta,line width=.4pt] (\t,-.8)--(\t,.8);}
+  \foreach \t in {0,3,7,8,12}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \node[font=\zsf\tiny\bfseries,text=zcoral] at (5,-3) {5};
+  \foreach \t/\k in {0/1,0/2,3/1,7/1,8/1,12/1}{\fill[zazul] (\t,\k*3) circle[radius=1.15mm];}
+  \fill[zcoral] (5,-.4)--(4.3,-6.5)--(5.7,-6.5)--cycle;
+  \draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (5,13)--(0,13); \node[font=\zsf\tiny,text=zverde,anchor=south] at (2.5,13.4) {$-5,-5$};
+  \draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (5,17)--(3,17); \node[font=\zsf\tiny,text=zverde,anchor=south] at (4,17.4) {$-2$};
+  \draw[zambar,-{Stealth[length=1.6mm]},line width=.6pt] (5,13)--(12,13); \node[font=\zsf\tiny,text=zambar,anchor=south] at (9.3,13.4) {$+2,+3,+7$};
+\end{tikzpicture}}{La media es el punto donde la regla se equilibra: lo que falta de un lado sobra del otro.}
+
+\tema{La media como punto de equilibrio} Ponga los seis datos del ejemplo 1 como fichas iguales sobre una regla (figura
+1.2.1). Si se apoya la regla en $5$, se queda quieta. La razón es que las distancias de los datos a la media, contadas con
+signo, se cancelan:
+\[ (0-5) + (0-5) + (3-5) + (7-5) + (8-5) + (12-5) \;=\; -12 + 12 \;=\; 0. \]
+No es casualidad del ejemplo: pasa siempre.
+
+\begin{propiedad}{Las desviaciones suman cero}
+Para cualquier lista de datos con media $\bar{x}$,
+\[ \sum_{i=1}^{n} \left(x_i - \bar{x}\right) \;=\; 0 . \]
+\end{propiedad}
+
+\noindent La prueba cabe en un renglón: $\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$, porque
+$\sum x_i = n\bar{x}$ es la definición de media despejada. Esa igualdad, \emph{el total es $n$ veces la media}, es la
+herramienta más útil de esta sección:
+\begin{equation}
+  \text{total} \;=\; n \cdot \bar{x} .
+\end{equation}
+
+\begin{ejemplo}{El dato que falta}
+Una tienda vendió $12$, $15$, $9$ y $14$ morrales de lunes a jueves. ¿Cuántos debe vender el viernes para que el promedio
+de los cinco días sea $13$?
+
+\solucion Por (1), cinco días con promedio $13$ deben sumar $5 \cdot 13 = 65$ morrales. Ya se vendieron
+$12 + 15 + 9 + 14 = 50$. Faltan
+\[ 65 - 50 \;=\; 15 \text{ morrales.} \]
+Compruebe: $(50 + 15) \div 5 = 13$. \fin
+\end{ejemplo}
+
+\tema{La mediana} La media usa el valor de todos los datos. Hay otra forma de resumir que solo usa su \emph{orden}:
+alinear los datos de menor a mayor y quedarse con el del centro.
+
+\begin{definicion}{Mediana}
+La \textbf{mediana} $Me$ de una lista es el valor que queda en el centro cuando los datos se ordenan de menor a mayor.
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Si $n$ es impar, es el dato que ocupa el lugar $\tfrac{n+1}{2}$.
+  \item Si $n$ es par, es el promedio de los dos datos centrales, los de los lugares $\tfrac{n}{2}$ y $\tfrac{n}{2}+1$.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Un número par de datos}
+Ocho estudiantes anotaron cuántos minutos tardan en llegar al colegio: $25$, $10$, $40$, $15$, $20$, $35$, $15$ y $30$.
+Halle la mediana y compárela con la media.
+
+\solucion Primero se ordenan (figura 1.2.2):
+\figmargen{\begin{tikzpicture}[x=4.4mm,y=1mm]
+  \foreach \v [count=\i] in {10,15,15,20,25,30,35,40}{%
+    \pgfmathsetmacro{\c}{(\i==4||\i==5)?"zverde":"zazul"}
+    \fill[\c!14] (\i-.45,0) rectangle (\i+.45,7); \draw[\c,line width=.5pt] (\i-.45,0) rectangle (\i+.45,7);
+    \node[font=\zsf\scriptsize,text=ztinta] at (\i,3.5) {\v}; \node[font=\zsf\tiny,text=zgris] at (\i,-2.6) {\i.º};}
+  \draw[zverde,decorate,decoration={brace,amplitude=1.4mm},line width=.6pt] (3.55,8.5)--(5.45,8.5);
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (4.5,11) {$Me = \tfrac{20+25}{2} = 22.5$};
+\end{tikzpicture}}{Con ocho datos no hay uno solo en el centro: la mediana es el promedio de los dos centrales.}
+\[ 10,\; 15,\; 15,\; \underbrace{20,\; 25}_{\text{lugares 4.º y 5.º}},\; 30,\; 35,\; 40 . \]
+Como $n = 8$ es par, la mediana es el promedio de los datos de los lugares $4$ y $5$:
+$Me = \frac{20 + 25}{2} = 22.5$ minutos. La media es $\bar{x} = 190 \div 8 = 23.75$ minutos. Los dos números son parecidos:
+cuando los datos están repartidos sin valores raros, media y mediana casi coinciden. \fin
+\end{ejemplo}
+
+Observe que la mediana $22.5$ no es ninguno de los datos. Pasa lo mismo con la media: un promedio de $1.25$ hermanos
+por familia es un número perfectamente útil, aunque ninguna familia tenga un hermano y cuarto.
+
+\tema{La moda} La tercera medida es la más sencilla de todas.
+
+\begin{definicion}{Moda}
+La \textbf{moda} $Mo$ de una lista es el dato que más se repite. Una lista puede tener una moda, varias (si empatan) o
+ninguna (si todos los datos aparecen el mismo número de veces).
+\end{definicion}
+
+En el ejemplo 3 la moda es $15$ minutos. La moda tiene una ventaja que no tienen las otras dos: sirve para datos que no son
+números. Si una tienda vende camisetas talla S, M, M, L, M, S, no tiene sentido «sumar tallas», pero sí decir que la talla
+más vendida es la M. Por eso, cuando los datos son categorías ---colores, marcas, opiniones---, la moda es la única de las
+tres que se puede usar.
+
+\tema{Un dato extremo} La media y la mediana responden distinto cuando aparece un valor muy alejado de los demás.
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=2.6mm]
+  \foreach \i in {1,...,5}{\fill[zazul!18] (\i-.4,0) rectangle (\i+.4,1.5); \draw[zazul,line width=.45pt] (\i-.4,0) rectangle (\i+.4,1.5);}
+  \fill[zambar!22] (5.6,0) rectangle (6.4,12); \draw[zambar,line width=.45pt] (5.6,0) rectangle (6.4,12);
+  \draw[ztinta,line width=.4pt] (.4,0)--(6.8,0);
+  \draw[zcoral,line width=.8pt] (.5,3.25)--(6.7,3.25); \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (.5,3.4) {media $3.25$};
+  \draw[zverde,line width=.8pt,dashed] (.5,1.5)--(6.7,1.5); \node[font=\zsf\tiny,text=zverde,anchor=north west] at (.5,1.3) {mediana $1.5$};
+  \node[font=\zsf\tiny,text=zambar,anchor=south] at (6,12) {12};
+\end{tikzpicture}}{Salarios mensuales en millones. Un solo valor alto arrastra la media hacia arriba; la mediana no se mueve.}
+
+\begin{ejemplo}{¿Cuánto se gana en la empresa?}
+En una empresa pequeña cinco empleados ganan $1.5$ millones de pesos al mes y la dueña gana $12$ millones. Un aviso dice:
+«En nuestra empresa el salario promedio es de más de $3$ millones». ¿Es verdad? ¿Describe bien lo que gana un empleado?
+
+\solucion La media es
+\[ \bar{x} = \frac{5(1.5) + 12}{6} = \frac{19.5}{6} = 3.25 \text{ millones,} \]
+así que el aviso dice la verdad. Pero con los datos ordenados,
+\[ 1.5,\; 1.5,\; \underbrace{1.5,\; 1.5}_{\text{centro}},\; 1.5,\; 12, \]
+la mediana es
+$Me = 1.5$ millones: eso es lo que gana cinco de cada seis personas. El salario de la dueña \emph{jala} la media hacia
+arriba (figura 1.2.3); a la mediana no la mueve, porque solo le importa el orden. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger la medida}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{25mm}X@{}}
+Media & Cuando los datos son números y no hay valores extremos. Usa toda la información. \\[2pt]
+Mediana & Cuando hay uno o pocos datos muy alejados (salarios, precios de vivienda, tiempos con un trancón). \\[2pt]
+Moda & Cuando los datos son categorías, o cuando interesa lo más frecuente (la talla que hay que volver a pedir). \\
+\end{tabularx}
+\end{procedimiento}
+
+\tema{Cuando no todos pesan igual} En muchas notas del colegio cada evaluación vale un porcentaje distinto. Entonces cada
+dato se multiplica por su peso antes de sumar.
+
+\begin{definicion}{Media ponderada}
+Si los datos $x_1, \dots, x_n$ tienen pesos $w_1, \dots, w_n$, su \textbf{media ponderada} es
+\[ \bar{x}_w \;=\; \frac{w_1 x_1 + w_2 x_2 + \dots + w_n x_n}{w_1 + w_2 + \dots + w_n} . \]
+Si los pesos son porcentajes que suman $100\,\%$, el denominador vale $1$ y basta sumar los productos.
+\end{definicion}
+
+\begin{ejemplo}{La nota del periodo}
+Los talleres valen el $20\,\%$, el parcial el $30\,\%$ y el examen final el $50\,\%$. Sofía sacó $4.5$, $3.0$ y $3.6$.
+¿Cuál es su nota del periodo?
+
+\solucion Cada nota aporta su parte:
+\[ \anota{talleres}{0.2(4.5)} + \anota{parcial}{0.3(3.0)} + \anota{final}{0.5(3.6)} \;=\; 0.9 + 0.9 + 1.8 \;=\; 3.6 . \]
+Si se hubiera hecho el promedio simple, $(4.5 + 3.0 + 3.6) \div 3 = 3.7$, la nota saldría más alta de lo que es: el $4.5$
+de los talleres pesaría lo mismo que el final, y solo vale una quinta parte. \fin
+\end{ejemplo}
+
+\tema{Juntar dos grupos} La media ponderada resuelve una pregunta que en el examen aparece disfrazada de muchas maneras:
+¿cuál es el promedio de dos grupos juntos?
+
+\begin{propiedad}{Media de grupos combinados}
+Si un grupo de $n_1$ datos tiene media $\bar{x}_1$ y otro de $n_2$ datos tiene media $\bar{x}_2$, los dos juntos tienen media
+\[ \bar{x} \;=\; \frac{n_1\bar{x}_1 + n_2\bar{x}_2}{n_1 + n_2} . \]
+Es una media ponderada: cada grupo pesa según cuántos datos tiene.
+\end{propiedad}
+
+\begin{ejemplo}{Dos cursos, un promedio}
+El grado 11A tiene $30$ estudiantes y promedió $3.2$ en el simulacro; el 11B tiene $20$ y promedió $3.7$. ¿Cuál es el
+promedio de los $50$?
+
+\solucion Por (1), los totales de puntos son $30(3.2) = 96$ y $20(3.7) = 74$. Juntos suman $170$ puntos entre $50$
+estudiantes:
+\[ \bar{x} = \frac{96 + 74}{50} = \frac{170}{50} = 3.4 . \]
+La respuesta \emph{no} es el punto medio $\frac{3.2 + 3.7}{2} = 3.45$: el 11A tiene más estudiantes y arrastra el promedio
+hacia su lado (figura 1.2.4). Las dos medias solo se promedian así cuando los grupos tienen el mismo tamaño. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1.6mm,y=9mm]
+  \fill[zazul!16] (0,0) rectangle (30,3.2); \draw[zazul,line width=.5pt] (0,0) rectangle (30,3.2);
+  \fill[zambar!18] (30,0) rectangle (50,3.7); \draw[zambar,line width=.5pt] (30,0) rectangle (50,3.7);
+  \draw[zcoral,line width=.9pt] (-1,3.4)--(51,3.4); \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (51,3.4) {$3.4$};
+  \node[font=\zsf\scriptsize,text=zazul] at (15,1.4) {11A: $30 \times 3.2 = 96$};
+  \node[font=\zsf\scriptsize,text=zambar!80!black] at (40,1.4) {11B: $20 \times 3.7 = 74$};
+  \draw[ztinta,line width=.4pt] (-1,0)--(51,0);
+  \foreach \v in {0,1,2,3}{\draw[ztinta,line width=.4pt] (-1,\v)--(-.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-1.2,\v) {\v};}
+\end{tikzpicture}}{Cada curso es un rectángulo: el ancho es la cantidad de estudiantes y el alto su promedio; el área es el total de
+puntos. El promedio de todos es la altura a la que quedaría el agua si los dos tanques se unieran.}
+
+\tema{Datos en una tabla} Cuando los datos se repiten mucho, vienen en una tabla de frecuencias: cada valor $x$ con el
+número $f$ de veces que aparece. La suma se hace multiplicando cada valor por su frecuencia.
+
+\begin{ejemplo}{Hermanos por estudiante}
+Se preguntó a $20$ estudiantes cuántos hermanos tienen. Halle la media, la mediana y la moda.
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|cccc|c@{}}\toprule
+Hermanos $x$ & 0 & 1 & 2 & 3 & Total \\ \midrule
+Estudiantes $f$ & 4 & 9 & 5 & 2 & 20 \\
+$x \cdot f$ & 0 & 9 & 10 & 6 & 25 \\
+Frecuencia acumulada & 4 & 13 & 18 & 20 & \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion \textit{Media.} La fila $x \cdot f$ suma todos los hermanos: $\bar{x} = 25 \div 20 = 1.25$.
+\textit{Mediana.} Con $n = 20$ los datos centrales ocupan los lugares $10$ y $11$. La frecuencia acumulada dice que los
+lugares $5$ a $13$ tienen el valor $1$; por tanto los dos centrales valen $1$ y $Me = 1$.
+\textit{Moda.} El valor con mayor frecuencia es $1$ (nueve estudiantes): $Mo = 1$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La media nunca es menor que el dato más pequeño ni mayor que el más grande. Si una cuenta le da un promedio fuera de
+    ese rango, hay un error.
+  \item Un dato extremo mueve mucho la media y casi nada la mediana. Por eso las noticias económicas suelen informar la
+    mediana de los salarios o del precio de la vivienda.
+  \item Sumar el mismo número a todos los datos suma ese número a la media, a la mediana y a la moda. Multiplicar todos los
+    datos por un número multiplica las tres por ese número. Los problemas 25 y 31 lo usan.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un curso de $25$ estudiantes la nota media de una prueba fue $3.0$. Después la profesora notó que había escrito $0.5$
+donde debía decir $5.0$. ¿Cuál es la media correcta?
+\par\vspace{2mm}
+\opc{A}{$3.18$}\quad\opc{B}{$3.09$}\quad\opc{C}{$7.50$}\quad\opc{D}{$3.20$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El total sube $5.0 - 0.5 = 4.5$ puntos; repartidos entre $25$ estudiantes son
+  $4.5 \div 25 = 0.18$. La media pasa de $3.0$ a $3.18$.}
+\trampa{zcoral}{\textbf{B} divide la corrección entre $50$, como si fueran dos notas cambiadas.}
+\trampa{zcoral}{\textbf{C} suma los $4.5$ puntos a la media sin repartirlos: un error grande que se descarta solo, porque
+  una nota media no puede pasar de $5.0$.}
+\trampa{zcoral}{\textbf{D} suma la nota nueva, $5.0 \div 25 = 0.2$, pero olvida quitar la nota equivocada.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la media, la mediana y la moda de los datos.}
+\begin{probs}
+  \item $7,\; 3,\; 9,\; 3,\; 8$ \res{$\bar{x} = 6$, $Me = 7$, $Mo = 3$.}
+  \item $12,\; 15,\; 11,\; 15,\; 18,\; 13$
+  \item $2.5,\; 4.0,\; 3.5,\; 4.0,\; 3.0,\; 4.5,\; 3.5$ \res{$\bar{x} = 25 \div 7 \approx 3.57$, $Me = 3.5$; dos modas: $3.5$ y $4.0$.}
+  \item $0,\; 0,\; 5,\; 1,\; 0,\; 2,\; 3,\; 1$
+  \item $-4,\; 2,\; -1,\; 5,\; -2$ \res{$\bar{x} = 0$, $Me = -1$, no hay moda.}
+  \item $150$, $160$, $155$, $158$, $162$, $150$, $165$, $160$
+\end{probs}
+\grupo{En los problemas 7 a 10 use que el total es $n$ veces la media.}
+\begin{probs}
+  \item Las notas $3.2$, $4.1$ y $x$ tienen media $3.5$. Halle $x$. \res{$x = 3.2$.}
+  \item Cinco números tienen media $12$. Cuatro de ellos son $10$, $14$, $9$ y $15$. ¿Cuál es el quinto?
+  \item La media de seis datos es $20$. Se quita uno y la media de los cinco que quedan es $18$. ¿Qué dato se quitó? \res{$6 \cdot 20 - 5 \cdot 18 = 30$.}
+  \item La media de ocho datos es $15$. Si se agrega el dato $24$, ¿cuál es la nueva media?
+\end{probs}
+\grupo{En los problemas 11 a 14 use la media ponderada.}
+\begin{probs}
+  \item Talleres $25\,\%$, quices $25\,\%$ y examen final $50\,\%$. Andrés sacó $4.0$, $3.0$ y $2.8$. ¿Cuál es su nota? \res{$1.0 + 0.75 + 1.4 = 3.15$.}
+  \item Lleva $3.5$ en el $60\,\%$ del curso. ¿Qué nota necesita en el $40\,\%$ restante para terminar con $3.0$?
+  \item Un grupo de $15$ jóvenes tiene edad media de $16$ años y otro de $10$ tiene media de $17$. ¿Cuál es la edad media de los $25$? \res{$(240 + 170) \div 25 = 16.4$ años.}
+  \item Un café vendió $40$ tintos a $\$2\,000$ y $10$ capuchinos a $\$5\,000$. ¿Cuál fue el precio medio por bebida?
+\end{probs}
+\grupo{En los problemas 15 a 18 use la tabla: libros leídos en el año por $30$ estudiantes.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}c|ccccc@{}}\toprule
+Libros & 0 & 1 & 2 & 3 & 4 \\ \midrule Estudiantes & 3 & 7 & 10 & 6 & 4 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item Halle la media. \res{$61 \div 30 \approx 2.03$ libros.}
+  \item Halle la mediana.
+  \item Halle la moda. \res{$Mo = 2$ libros.}
+  \item ¿Qué porcentaje de los estudiantes leyó más libros que la media?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Seis empleados ganan $1.8$ millones al mes y el gerente $9$ millones. Halle la media y la mediana. ¿Cuál describe
+    mejor el salario de un empleado? \res{$\bar{x} = 19.8 \div 7 \approx 2.83$ millones y $Me = 1.8$ millones; la mediana, porque el salario del gerente jala la media.}
+  \item Un bus tardó $18$, $22$, $20$, $45$ y $19$ minutos en cinco días; el de $45$ fue por un trancón. Compare la media y la
+    mediana y explique la diferencia.
+  \item Un ciclista recorre $60$~km a $20$~km/h y luego otros $60$~km a $30$~km/h. ¿Cuál fue su velocidad media en todo el
+    recorrido? (Ayuda: no es $25$~km/h.) \res{Tarda $3 + 2 = 5$ horas en $120$~km: $24$~km/h. Pesa más el tramo lento porque dura más tiempo.}
+  \item Una zapatería vendió en una mañana las tallas $37, 38, 38, 39, 38, 40, 41, 38, 39$. ¿Qué medida le dice qué talla
+    pedir de nuevo? ¿Cuánto vale?
+  \item El promedio de un curso de $40$ estudiantes es $3.6$. Si $10$ de ellos sacaron $4.5$, ¿cuál es el promedio de los
+    otros $30$? \res{$(144 - 45) \div 30 = 3.3$.}
+  \item La temperatura media de lunes a sábado fue $21\,^{\circ}$C. Con el domingo, la media de la semana subió a
+    $22\,^{\circ}$C. ¿Qué temperatura hubo el domingo?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un conjunto de datos tiene media $40$ y mediana $38$. Si se suman $5$ puntos a cada dato, la nueva media y la nueva
+    mediana son
+    \abcd{$45$ y $43$}{$45$ y $38$}{$40$ y $43$}{$45$ y $45$} \res{A. Sumar $5$ a cada dato suma $5$ a la media y a la mediana.}
+  \item En una familia de cuatro personas la edad media es $20$ años. Nace un bebé. La edad media de la familia pasa a ser
+    \abcd{$16$ años}{$20$ años}{$25$ años}{$19$ años}
+  \item Para los datos $3, 5, 5, 7, 30$ es correcto afirmar que
+    \abcd{la media es mayor que la mediana}{la moda es mayor que la media}{la mediana es $7$}{quitar el $30$ no cambia la media} \res{A. $\bar{x} = 10$ y $Me = 5$: el $30$ jala la media.}
+  \item La sede Norte tiene $30$ estudiantes con media $70$ y la sede Sur $70$ con media $60$. La media de las dos sedes es
+    \abcd{$63$}{$65$}{$67$}{$130$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la media de una lista ser mayor que todos sus datos? Explique por qué. \res{No. Si todos los datos son menores o iguales que el mayor, $M$, la suma es a lo sumo $nM$ y la media a lo sumo $M$; solo es igual a $M$ cuando todos los datos son iguales.}
+  \item Escriba cinco números enteros que tengan media $6$, mediana $4$ y moda $4$.
+  \item ¿Qué les pasa a la media, la mediana y la moda si cada dato se multiplica por $3$? \res{Las tres quedan multiplicadas por $3$.}
+  \item Pedro afirma: «Si la media de un curso es $3.0$, la mitad del curso sacó más de $3.0$». Dé un contraejemplo.
+\end{probs}
+\end{problemas}
+
+
+% =====================================================================
+\seccion{Muestras y conclusiones}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentajes y cambio porcentual (sección 1.1).
+  \item Media y proporción de un grupo (sección 1.2).
+\end{repaso}
+\introduccion Antes de unas elecciones, una encuestadora pregunta a $1\,200$ personas y anuncia que un candidato tiene el
+$38\,\%$ de la intención de voto de un país con millones de votantes. ¿Cómo pueden mil doscientas respuestas decir algo sobre
+millones? ¿Y por qué otras encuestas, con muchas más respuestas, se equivocan por completo? Esta sección trata de qué se puede
+concluir a partir de unos datos y qué no.
+\end{entrada}
+
+\enlaapp{Lección 1.3 de Matemáticas. En la app bajas el piso de un eje engañoso y armas muestras parecidas a la población;
+aquí están los tipos de muestreo, los sesgos y cómo estimar.}
+
+\tema{Población y muestra} Para saber si una olla de sopa está bien de sal no hace falta tomársela entera: basta una cucharada,
+siempre que antes se haya revuelto. La olla es la población; la cucharada, la muestra; revolver es lo que hace que la muestra
+se parezca a todo.
+
+\begin{definicion}{Población y muestra}
+La \textbf{población} es el conjunto completo de personas u objetos sobre el que se quiere saber algo. Una \textbf{muestra} es
+la parte de la población que de verdad se observa o se pregunta.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=2.8mm,y=2.8mm]
+  \pgfmathsetseed{4}
+  \foreach \i in {0,...,11}{\foreach \j in {0,...,7}{%
+    \pgfmathsetmacro{\r}{rnd}
+    \ifdim\r pt<0.17pt \fill[zcoral] (\i,\j) circle (.32); \else \draw[zazul!60,line width=.35pt] (\i,\j) circle (.32);\fi}}
+  \draw[zlinea,line width=.4pt,rounded corners=2pt] (-.8,-.8) rectangle (11.8,7.8);
+\end{tikzpicture}}{Muestra aleatoria: los puntos llenos salieron sorteados y están repartidos por toda la población.}
+
+Lo que se calcula en la muestra (un porcentaje, una media) es un dato \emph{seguro} sobre los encuestados y una
+\emph{estimación} sobre la población. Que la estimación sea buena depende de cómo se escogió la muestra, mucho más que de su
+tamaño.
+
+\begin{definicion}{Muestra aleatoria y muestra representativa}
+Una muestra es \textbf{aleatoria} cuando se escoge por sorteo y cualquier miembro de la población tiene la misma oportunidad de
+salir. Una muestra es \textbf{representativa} cuando se parece a la población en lo que importa para la pregunta. Una muestra
+aleatoria suficientemente grande tiende a ser representativa.
+\end{definicion}
+
+\tema{Muestras con sesgo} Una muestra tiene \textbf{sesgo} cuando la forma de escogerla favorece a un tipo de personas. El sesgo
+no se arregla preguntando a más gente: solo se agranda el mismo error.
+
+\begin{ejemplo}{Tres muestras que fallan}
+Se quiere saber cuántas horas de deporte hacen a la semana los jóvenes de una ciudad. Explique qué falla en cada muestra:
+(a) $500$ jóvenes entrevistados a la salida de un gimnasio; (b) una encuesta en la página de una revista deportiva que responde
+quien quiera; (c) la pregunta «¿Verdad que deberías hacer más deporte?».
+
+\solucion (a) \textbf{Sesgo de selección}: quien sale de un gimnasio hace más deporte que el joven típico; los que no van al
+gimnasio no pueden salir en la muestra. (b) \textbf{Autoselección}: responden solo los que leen esa revista y quieren
+responder, casi siempre los más interesados en el tema. (c) \textbf{Pregunta tendenciosa}: la forma de preguntar empuja hacia
+una respuesta. En los tres casos, aunque se preguntara a diez veces más personas, el resultado seguiría desviado. \fin
+\end{ejemplo}
+
+\tema{La muestra por estratos} Cuando la población tiene grupos que pueden responder distinto (zonas, jornadas, edades), se
+sortea dentro de cada grupo una cantidad proporcional a su tamaño. Así la muestra tiene la misma mezcla que la población.
+
+\begin{ejemplo}{Repartir una muestra}
+Un municipio tiene $18\,000$ habitantes en la cabecera, $9\,000$ en zonas rurales y $3\,000$ en un corregimiento. Se quiere una
+muestra de $200$ con la misma mezcla. ¿Cuántos se sortean en cada zona?
+
+\solucion La población total es $30\,000$. Las fracciones son $\frac{18\,000}{30\,000} = 60\,\%$,
+$\frac{9\,000}{30\,000} = 30\,\%$ y $\frac{3\,000}{30\,000} = 10\,\%$. En la muestra:
+\[ 0.6 \cdot 200 = 120, \qquad 0.3 \cdot 200 = 60, \qquad 0.1 \cdot 200 = 20 , \]
+que suman $200$. Dentro de cada zona las personas se escogen por sorteo. \fin
+\end{ejemplo}
+
+\tema{Estimar a partir de una muestra} Si la muestra es buena, el porcentaje que se observa en ella se usa como estimación del
+porcentaje en la población.
+
+\begin{procedimiento}{Cómo estimar una cantidad en la población}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Revise que la muestra sea aleatoria o representativa. Si no lo es, no hay estimación que valga.
+  \item Calcule la proporción en la muestra: $\hat{p} = \dfrac{\text{casos en la muestra}}{\text{tamaño de la muestra}}$.
+  \item Multiplique por el tamaño de la población: $\text{estimación} = \hat{p} \cdot N$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{¿Cuántos peces hay en la laguna?}
+Unos biólogos capturan $60$ peces de una laguna, los marcan y los devuelven. Una semana después capturan $80$ y $12$ de ellos
+tienen marca. Estime cuántos peces hay en la laguna.
+
+\solucion La segunda captura es una muestra: en ella, la proporción de peces marcados es $\frac{12}{80} = 0.15$. Si la muestra
+representa a la laguna, en toda la laguna los $60$ marcados también son el $15\,\%$:
+\[ \anota{marcados en la laguna}{60} = 0.15\,N \qquad\Longrightarrow\qquad N = \frac{60}{0.15} = 400 \text{ peces.} \]
+Es el mismo procedimiento al revés: en lugar de buscar la parte se busca el total. \fin
+\end{ejemplo}
+
+\tema{Comparar grupos de distinto tamaño} Para comparar grupos que no tienen el mismo número de miembros no sirve comparar
+cantidades: hay que comparar proporciones.
+
+\begin{ejemplo}{¿Cuál colegio aprobó más?}
+En el colegio A aprobaron $54$ de $90$ estudiantes y en el B, $70$ de $125$. ¿Cuál tuvo mejor resultado?
+
+\solucion B tiene más aprobados, $70$ contra $54$, pero también tiene más estudiantes. Las proporciones son
+$\frac{54}{90} = 60\,\%$ y $\frac{70}{125} = 56\,\%$. Proporcionalmente, A aprobó más. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \draw[zlinea,line width=.3pt] (0,0)--(16,0); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,0) {80};
+    \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,24) {88}; \draw[zlinea,line width=.3pt] (0,24)--(16,24);
+    \fill[zcoral!25] (2,0) rectangle (7,6); \draw[zcoral,line width=.4pt] (2,0) rectangle (7,6);
+    \fill[zcoral!25] (9,0) rectangle (14,24); \draw[zcoral,line width=.4pt] (9,0) rectangle (14,24);
+    \node[font=\zsf\tiny,text=zcoral] at (8,-4) {eje desde 80};
+  \end{scope}
+  \begin{scope}[shift={(22,0)}]
+    \draw[zlinea,line width=.3pt] (0,0)--(16,0); \node[font=\zsf\tiny,text=zgris,anchor=west] at (16,0) {0};
+    \node[font=\zsf\tiny,text=zgris,anchor=west] at (16,26.4) {88}; \draw[zlinea,line width=.3pt] (0,26.4)--(16,26.4);
+    \fill[zverde!25] (2,0) rectangle (7,24.6); \draw[zverde,line width=.4pt] (2,0) rectangle (7,24.6);
+    \fill[zverde!25] (9,0) rectangle (14,26.4); \draw[zverde,line width=.4pt] (9,0) rectangle (14,26.4);
+    \node[font=\zsf\tiny,text=zverde] at (8,-4) {eje desde 0};
+  \end{scope}
+\end{tikzpicture}}{Los mismos datos, 82 y 88. Con el eje recortado una barra parece cuatro veces la otra; desde cero se ven casi iguales.}
+
+\tema{El eje que engaña} Una gráfica de barras compara alturas. Si el eje vertical no empieza en cero, las alturas ya no son
+proporcionales a los valores y las diferencias se ven más grandes de lo que son.
+
+\begin{ejemplo}{Cuatro veces más alta}
+Dos marcas de celular tienen una satisfacción de $82$ y $88$ puntos. Un anuncio dibuja las barras con el eje desde $80$
+(figura 1.3.2). ¿Cuántas veces más alta se ve la barra de la segunda marca? ¿Cuánto mayor es de verdad?
+
+\solucion Desde $80$, las barras miden $82 - 80 = 2$ y $88 - 80 = 8$: la segunda se ve $4$ veces más alta. De verdad,
+$\frac{88}{82} \approx 1.07$: es apenas un $7\,\%$ mayor. Antes de comparar barras, mire dónde empieza el eje. \fin
+\end{ejemplo}
+
+\tema{Lo que se puede concluir} Los datos dicen \emph{cuántos} y \emph{cuánto}; casi nunca dicen \emph{por qué}. Que dos cosas
+aparezcan juntas no prueba que una cause la otra.
+
+\begin{ejemplo}{Más bomberos, más incendios}
+Un estudio encuentra que en las ciudades con más bomberos hay más incendios al año. ¿Se puede concluir que los bomberos causan
+incendios?
+
+\solucion No. Hay una tercera cantidad que explica las dos: el tamaño de la ciudad. Una ciudad grande tiene más edificios, y por
+eso más incendios, y también más bomberos. Los datos muestran una \emph{asociación}, no una \emph{causa}. Para probar una causa
+haría falta un experimento en el que solo cambie la cantidad que se sospecha. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo evaluar una conclusión}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿De qué población se habla en la conclusión, y es la misma de la que salió la muestra?
+  \item ¿La muestra se escogió al azar o tiene un sesgo?
+  \item ¿Se comparan proporciones o cantidades de grupos de distinto tamaño?
+  \item ¿La conclusión habla de una causa cuando los datos solo muestran una asociación?
+  \item Si hay gráfica, ¿dónde empieza el eje?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una muestra aleatoria también puede fallar por azar, pero ese error se achica al aumentar el tamaño. El sesgo, en
+    cambio, no se achica: $10\,000$ respuestas de una encuesta en línea pueden representar peor que $500$ sorteadas.
+  \item Una conclusión sobre la muestra («el $60\,\%$ de los encuestados…») siempre vale; una sobre la población («el $60\,\%$
+    de los colombianos…») solo vale si la muestra la representa.
+  \item Hay casos en los que un grupo gana en cada subgrupo y pierde en el total, porque los subgrupos tienen tamaños muy
+    distintos. Por eso, al comparar, conviene mirar también cómo están repartidos los grupos.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una aplicación de música preguntó a sus usuarios cuántas horas al día escuchan música; el $85\,\%$ dijo que más de dos. La
+aplicación concluye que el $85\,\%$ de los colombianos escucha más de dos horas de música al día. Esta conclusión es
+\par\vspace{2mm}
+\opc{A}{válida, porque el porcentaje es muy alto.}
+\opc{B}{válida, porque respondieron muchísimas personas.}
+\opc{C}{no válida, porque los usuarios de la aplicación no representan a todos los colombianos.}
+\opc{D}{no válida, porque el $15\,\%$ no respondió.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Quien usa una aplicación de música escucha más música que el promedio: la muestra
+  tiene sesgo de selección.}
+\trampa{zcoral}{\textbf{A}: que un porcentaje sea alto no dice nada sobre si la muestra representa a la población.}
+\trampa{zcoral}{\textbf{B}: el tamaño no corrige el sesgo.}
+\trampa{zcoral}{\textbf{D}: el $15\,\%$ sí respondió; dijo que escucha dos horas o menos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga cuál es la población y cuál la muestra.}
+\begin{probs}
+  \item Para saber cuánto tiempo pasan en redes los $900$ estudiantes de un colegio se sortean $60$. \res{Población: los $900$ estudiantes. Muestra: los $60$ sorteados.}
+  \item Una fábrica revisa $50$ bombillos de un lote de $10\,000$.
+  \item Un candidato pregunta a $1\,000$ votantes de su ciudad por quién piensan votar. \res{Población: los votantes de la ciudad. Muestra: los $1\,000$ consultados.}
+  \item Se pesa a $30$ recién nacidos de un hospital para conocer el peso al nacer en el departamento.
+\end{probs}
+\grupo{En los problemas 5 a 10 diga si la muestra sirve para la pregunta y por qué.}
+\begin{probs}
+  \item ¿Qué deporte prefieren los jóvenes de la ciudad? Se pregunta en la entrada de un estadio de fútbol. \res{No: quien va al estadio prefiere el fútbol más que el joven típico (sesgo de selección).}
+  \item ¿Cuánto duermen los estudiantes de un colegio? Se sortean $100$ nombres de la lista de matrícula.
+  \item ¿Qué opinan los habitantes del país sobre una ley? Responde quien quiera en la página de un periódico. \res{No: autoselección; responden los lectores de ese periódico que quieren opinar.}
+  \item Se pregunta: «¿No le parece que el alcalde ha hecho un pésimo trabajo?».
+  \item ¿Cuánto gastan en transporte los trabajadores de una ciudad? Se sortean trabajadores en cada barrio, en proporción a cuántos viven allí. \res{Sí: es una muestra aleatoria por estratos.}
+  \item ¿Cuál es la estatura media de los estudiantes? Se mide al equipo de baloncesto.
+\end{probs}
+\grupo{En los problemas 11 a 14 estime.}
+\begin{probs}
+  \item Una ciudad tiene $48\,000$ hogares. En una muestra aleatoria de $400$, $92$ tienen mascota. ¿Cuántos hogares tienen mascota? \res{$\frac{92}{400} = 23\,\%$: unos $11\,040$ hogares.}
+  \item Se marcan $45$ aves de una isla. Después se capturan $60$ y $9$ tienen marca. ¿Cuántas aves hay?
+  \item En una muestra aleatoria de $250$ estudiantes de un colegio de $1\,800$, el $40\,\%$ llega en bus. ¿Cuántos estudiantes llegan en bus? \res{Unos $0.4 \cdot 1\,800 = 720$.}
+  \item Un colegio tiene $600$ estudiantes de sexto a noveno y $400$ de décimo y undécimo. ¿Cuántos de cada grupo van en una muestra por estratos de $50$?
+\end{probs}
+\grupo{En los problemas 15 a 18 compare.}
+\begin{probs}
+  \item En el barrio A reciclan $63$ de $90$ hogares y en el B, $84$ de $140$. ¿Dónde se recicla más, proporcionalmente? \res{En A: $70\,\%$ frente a $60\,\%$.}
+  \item Una gráfica de barras con el eje desde $70$ muestra dos valores, $75$ y $90$. ¿Cuántas veces más alta se ve la segunda barra? ¿Cuánto mayor es de verdad?
+  \item La tienda P pasó de $40$ a $50$ clientes y la Q de $400$ a $450$. ¿Cuál creció más en unidades? ¿Y en porcentaje? \res{Q en unidades ($50$ contra $10$); P en porcentaje ($25\,\%$ contra $12.5\,\%$).}
+  \item Con el tratamiento X, $30$ de $200$ pacientes tuvieron complicaciones; con el Y, $18$ de $90$. ¿Cuál tuvo la tasa más baja?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En una muestra aleatoria de $300$ habitantes de una ciudad de $90\,000$, $60$ usan la bicicleta a diario. La mejor estimación de cuántos habitantes la usan es
+    \abcd{$18\,000$}{$60$}{$20\,000$}{$1\,800$}
+    \res{A. $\frac{60}{300} = 20\,\%$ y el $20\,\%$ de $90\,000$ es $18\,000$.}
+  \item Una gráfica tiene el eje desde $100$ y dos barras, de $110$ y $130$. Es correcto afirmar que
+    \abcd{la segunda es el triple de la primera}{la segunda es $30\,\%$ mayor}{la segunda es cerca de $18\,\%$ mayor}{la segunda es $20\,\%$ mayor}
+  \item Un colegio tiene $300$ estudiantes en la mañana y $200$ en la tarde. En una muestra por estratos de $40$, ¿cuántos son de la tarde?
+    \abcd{$16$}{$20$}{$24$}{$13$}
+    \res{A. La tarde es el $40\,\%$: $0.4 \cdot 40 = 16$.}
+  \item En las ciudades donde se venden más helados hay más ahogados en piscinas. Lo más razonable es concluir que
+    \abcd{los helados causan ahogamientos}{hay un factor común, como el calor}{los ahogados comen helado}{los datos están mal}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una muestra muy grande puede ser peor que una pequeña? \res{Porque el tamaño no corrige el sesgo: muchas respuestas de una encuesta en línea siguen siendo de quienes quisieron responder, mientras que unas pocas sorteadas entre todos representan mejor.}
+  \item Explique la diferencia entre «el $70\,\%$ de los encuestados» y «el $70\,\%$ de la población».
+  \item Invente un ejemplo de dos cantidades que aumentan juntas sin que una cause la otra. \res{Por ejemplo, la venta de paraguas y la de botas de caucho: las dos suben en temporada de lluvias.}
+  \item ¿Qué preguntaría antes de creer una gráfica que muestra que un producto es «el doble de eficaz»?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle la media, la mediana y la moda de $4, 8, 6, 8, 9, 7$. \resp{$\bar{x} = 7$, $Me = 7.5$, $Mo = 8$.}
+  \item Nueve datos tienen media $10$. Se agrega el dato $30$. ¿Cuál es la nueva media? \resp{$(90 + 30) \div 10 = 12$.}
+  \item Las ventas pasaron de $250$ a $200$. ¿Cuál fue el cambio porcentual? \resp{$-20\,\%$.}
+  \item En una gráfica circular de $450$ personas, un sector mide $72^\circ$. ¿Cuántas personas representa? \resp{$\frac{72}{360} = 20\,\%$: $90$ personas.}
+  \item En una muestra aleatoria de $120$ de los $6\,000$ trabajadores de una empresa, $18$ van en bicicleta. Estime cuántos trabajadores van en bicicleta. \resp{$15\,\%$: unos $900$.}
+  \item Una nota tiene dos partes: $40\,\%$ con $3.5$ y $60\,\%$ con $4.0$. ¿Cuál es la nota final? \resp{$1.4 + 2.4 = 3.8$.}
+  \item Un grupo de $12$ personas promedia $70$~kg y otro de $28$ promedia $80$~kg. ¿Cuál es el promedio de las $40$? \resp{$(840 + 2\,240) \div 40 = 77$~kg.}
+  \item Una gráfica con el eje desde $40$ muestra barras de $50$ y $60$. ¿Cuántas veces más alta se ve la segunda? ¿Cuánto mayor es de verdad? \resp{Se ve el doble ($20$ contra $10$); de verdad es un $20\,\%$ mayor.}
+  \item ¿Qué medida usaría para describir los precios de vivienda de una ciudad, y por qué? \resp{La mediana: unas pocas viviendas muy caras jalan la media hacia arriba.}
+  \item ¿Por qué no sirve una encuesta hecha a la salida de un gimnasio para saber cuánto ejercicio hace la gente? \resp{Tiene sesgo de selección: quien va al gimnasio hace más ejercicio que la persona típica.}
+  \item Un precio baja un $25\,\%$ y luego sube un $25\,\%$. ¿Cuál es el cambio total? \resp{$0.75 \cdot 1.25 = 0.9375$: bajó un $6.25\,\%$.}
+  \item De $150$ personas, $90$ son mujeres; $54$ de ellas usan lentes, y $20$ de los hombres también. ¿Qué porcentaje de las mujeres usa lentes? ¿Qué porcentaje de quienes usan lentes son mujeres? \resp{$\frac{54}{90} = 60\,\%$; $\frac{54}{74} \approx 73\,\%$.}
+  \item Un curso de $30$ estudiantes tiene media $3.2$. Se retira un estudiante que tenía $4.7$. ¿Cuál es la nueva media? \resp{$(96 - 4.7) \div 29 \approx 3.15$.}
+  \item Una ciudad pasó de $50\,000$ a $60\,000$ habitantes y otra de $200\,000$ a $220\,000$. ¿Cuál creció más en porcentaje? \resp{La primera: $20\,\%$ frente a $10\,\%$.}
+  \item Los valores $1, 2, 3, 4$ tienen frecuencias $5, 8, 4, 3$. Halle la media y la mediana. \resp{$\bar{x} = 45 \div 20 = 2.25$; $Me = 2$ (lugares $10$ y $11$).}
+  \item «El $80\,\%$ de los premios de la lotería se vendieron en esta tienda». ¿Se puede concluir que comprar allí da más suerte? \resp{No: lo más probable es que allí se vendan muchos más billetes; habría que comparar premios por billete vendido.}
+\end{probs}
+\end{problemas}

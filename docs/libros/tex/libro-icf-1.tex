@@ -1,0 +1,13 @@
+% Libro 1 de 5 del Preicfes Saber 11 · Matemáticas, en formato «libro de texto» (spec 2026-11-29-libros-preicfes-formato-texto).
+% Compilar: sh docs/libros/build-texto.sh 1   (dos pasadas: el contenido y las páginas salen de la primera)
+\documentclass[10pt]{article}
+\usepackage{zuka-texto}
+\input{zuka-portadas.tex}
+\libro{1}{Matemáticas}
+\begin{document}
+\portadalibro{1}{Pensar con números}
+\setcounter{page}{1}
+\input{texto/capitulos-ma.tex}
+\respuestas
+\contraportada{1}
+\end{document}

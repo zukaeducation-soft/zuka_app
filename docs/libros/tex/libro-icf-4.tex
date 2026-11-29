@@ -1,0 +1,13 @@
+% Libro 4 de 5 del Preicfes Saber 11 · Ciencias Naturales, en formato «libro de texto» (spec 2026-11-29-libros-preicfes-formato-texto).
+% Compilar: sh docs/libros/build-texto.sh 4
+\documentclass[10pt]{article}
+\usepackage{zuka-texto}
+\input{zuka-portadas.tex}
+\libro{4}{Ciencias Naturales}
+\begin{document}
+\portadalibro{4}{Mirar como científico}
+\setcounter{page}{1}
+\input{texto/capitulos-cn.tex}
+\respuestas
+\contraportada{4}
+\end{document}
