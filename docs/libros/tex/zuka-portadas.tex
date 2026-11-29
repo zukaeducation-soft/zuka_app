@@ -1,0 +1,105 @@
+% zuka-portadas.tex — portadas de los libros del Preicfes (muestras). Dos conceptos:
+%   A «Noche»: azul noche de la marca a sangre, motivo de líneas finas que brillan, logo en blanco.
+%   B «Papel»: blanco con la columna azul noche de la marca, motivo a tinta.
+% Cada libro tiene su color de acento (para distinguirlos en el estante) y un motivo de su área, todo en vectores.
+\definecolor{acA1}{HTML}{6FD3FF}\definecolor{acA2}{HTML}{FF7A7E}\definecolor{acA3}{HTML}{F5B13D}
+\definecolor{acA4}{HTML}{3DD6B5}\definecolor{acA5}{HTML}{A58BFF}
+\definecolor{acB1}{HTML}{0B5ED7}\definecolor{acB2}{HTML}{D93A40}\definecolor{acB3}{HTML}{C97A06}
+\definecolor{acB4}{HTML}{0E9C85}\definecolor{acB5}{HTML}{6E56CF}
+\definecolor{noche2}{HTML}{0D1A33}
+\newcommand{\libdat}[1]{\ifcase#1\or
+  \def\lcomp{Matemáticas}\def\ltit{Pensar con\\números}\def\lsub{Datos, proporciones, probabilidad, áreas, funciones, triángulos, ecuaciones, finanzas y estadística.}\or
+  \def\lcomp{Lectura Crítica}\def\ltit{Leer, entender\\y evaluar}\def\lsub{Lo que dice un texto, cómo se arma, tesis y argumentos; literatura, filosofía, textos discontinuos.}\or
+  \def\lcomp{Sociales y Ciudadanas}\def\ltit{Pensar el país\\y el mundo}\def\lsub{Constitución y Estado, participación, fuentes, historia, territorio y economía.}\or
+  \def\lcomp{Ciencias Naturales}\def\ltit{Mirar como\\científico}\def\lsub{Indagación, célula, movimiento, materia, energía, átomo, herencia, ondas y electricidad.}\or
+  \def\lcomp{Inglés}\def\ltit{Read, understand,\\answer}\def\lsub{Avisos, conversaciones, gramática, textos cortos y largos e inferencias: las siete partes de la prueba.}\fi}
+
+% ---------- motivos (en una caja de 150 × 110 mm; \mlin = color de la línea base, \mac = acento) ----------
+\tikzset{brillo/.style={line width=2.6pt,opacity=.16},fino/.style={line width=.55pt},nodo/.style={line width=.6pt}}
+\newcommand{\mtrazo}[2]{\draw[#1,brillo] #2; \draw[#1,fino] #2;}
+\newcommand{\motivo}[1]{\begin{scope}[x=1mm,y=1mm]\ifcase#1\or
+  % 1 Matemáticas: ejes y una familia de curvas
+  \draw[\mlin,opacity=.35,line width=.4pt] (0,55)--(150,55) (75,0)--(75,110);
+  \foreach \k in {-3,...,3}{\draw[\mlin,opacity=.35,line width=.4pt] (75+\k*20,54)--(75+\k*20,56);}
+  \foreach \a/\c in {1.0/\mac,0.6/zcoral,0.3/zambar,-0.3/zverde,-0.6/zviol}{%
+    \mtrazo{\c}{plot[domain=2:148,samples=90,smooth] (\x,{55+22*\a*sin(2.4*(\x-75))+0.0045*\a*(\x-75)^2*(\x>75?1:-1)})}}
+  \mtrazo{\mac}{plot[domain=12:138,samples=60,smooth] (\x,{100-0.0098*(\x-75)^2*1.15})}
+  \foreach \p in {(75,55),(29.3,55),(120.7,55)}{\fill[\mbg] \p circle (2.2); \draw[\mac,nodo] \p circle (2.2);}
+  \or
+  % 2 Lectura: renglones de texto con palabras unidas
+  \foreach \y/\l in {104/128,94/140,84/112,74/136,64/96,54/141,44/120,34/132,24/104,14/138,4/80}{%
+    \draw[\mlin,opacity=.30,line width=3pt,line cap=round] (6,\y)--(6+\l,\y);}
+  \foreach \x/\y/\l/\c in {40/94/30/\mac,92/74/34/zambar,18/54/26/zverde,70/34/40/\mac,104/14/30/zviol}{%
+    \draw[\c,line width=7pt,opacity=.16,line cap=round] (\x,\y)--(\x+\l,\y); \draw[\c,line width=3pt,line cap=round] (\x,\y)--(\x+\l,\y);}
+  \mtrazo{\mac}{(55,94) .. controls (60,84) and (100,84) .. (109,74)}
+  \mtrazo{zambar}{(109,74) .. controls (90,64) and (40,64) .. (31,54)}
+  \mtrazo{zverde}{(31,54) .. controls (40,44) and (80,44) .. (90,34)}
+  \mtrazo{\mac}{(90,34) .. controls (100,24) and (112,24) .. (119,14)}
+  \foreach \p in {(55,94),(109,74),(31,54),(90,34),(119,14)}{\fill[\mbg] \p circle (1.9); \draw[\mac,nodo] \p circle (1.9);}
+  \or
+  % 3 Sociales: una red de lugares (rejilla movida, cada nodo unido a sus vecinos, tres rutas resaltadas)
+  \pgfmathsetseed{11}
+  \foreach \i in {0,...,7}{\foreach \j in {0,...,4}{%
+    \pgfmathsetmacro{\px}{6+\i*19.5+7*(rnd-.5)+(mod(\j,2)*9)}\pgfmathsetmacro{\py}{8+\j*23.5+8*(rnd-.5)}
+    \coordinate (s-\i-\j) at (\px,\py);}}
+  \foreach \i in {0,...,7}{\foreach \j in {0,...,4}{%
+    \ifnum\i<7 \draw[\mlin,opacity=.28,line width=.45pt] (s-\i-\j)--(s-\the\numexpr\i+1\relax-\j);\fi
+    \ifnum\j<4 \draw[\mlin,opacity=.28,line width=.45pt] (s-\i-\j)--(s-\i-\the\numexpr\j+1\relax);\fi}}
+  \mtrazo{\mac}{(s-0-1)--(s-1-1)--(s-2-1)--(s-2-2)--(s-3-2)--(s-4-2)--(s-4-3)--(s-5-3)}
+  \mtrazo{zambar}{(s-1-4)--(s-1-3)--(s-2-3)--(s-3-3)--(s-3-4)}
+  \mtrazo{zverde}{(s-5-0)--(s-6-0)--(s-6-1)--(s-7-1)--(s-7-2)}
+  \foreach \i in {0,...,7}{\foreach \j in {0,...,4}{\fill[\mbg] (s-\i-\j) circle (1.2); \draw[\mlin,opacity=.55,nodo] (s-\i-\j) circle (1.2);}}
+  \foreach \q/\c in {0-1/\mac,5-3/\mac,4-2/\mac,1-4/zambar,3-4/zambar,5-0/zverde,7-2/zverde}{\fill[\mbg] (s-\q) circle (2.4); \draw[\c,nodo] (s-\q) circle (2.4);}
+  \or
+  % 4 Ciencias: órbitas y una onda
+  \foreach \r/\c in {0/\mac,60/zverde,120/zambar}{\begin{scope}[shift={(75,62)},rotate=\r]\mtrazo{\c}{(0,0) ellipse (58 and 19)}\end{scope}}
+  \foreach \r in {16,26}{\draw[\mlin,opacity=.3,line width=.4pt] (75,62) circle (\r);}
+  \fill[\mbg] (75,62) circle (5.5); \draw[\mac,nodo] (75,62) circle (5.5); \fill[\mac] (75,62) circle (1.6);
+  \foreach \a/\c in {20/\mac,140/zverde,260/zambar}{\fill[\mbg] ($(75,62)+(\a:40)$) circle (1.8); \draw[\c,nodo] ($(75,62)+(\a:40)$) circle (1.8);}
+  \mtrazo{zcoral}{plot[domain=0:150,samples=120,smooth] (\x,{8+5*sin(12*\x)*exp(-((\x-75)/45)^2)})}
+  \or
+  % 5 Inglés: globos de diálogo y una onda de voz
+  \mtrazo{\mac}{[rounded corners=9mm] (8,58) rectangle (88,104)}\mtrazo{\mac}{(26,58)--(20,46)--(38,58)}
+  \mtrazo{zviol}{[rounded corners=9mm] (62,18) rectangle (142,62)}\mtrazo{zviol}{(124,18)--(132,6)--(112,18)}
+  \foreach \x/\l in {20/30,20/44,20/22}{}
+  \foreach \y/\l in {92/48,82/60,72/34}{\draw[\mlin,opacity=.35,line width=3pt,line cap=round] (20,\y)--(20+\l,\y);}
+  \foreach \y/\l in {50/56,40/42,30/62}{\draw[\mlin,opacity=.35,line width=3pt,line cap=round] (74,\y)--(74+\l,\y);}
+  \foreach \i in {0,...,22}{\pgfmathsetmacro{\h}{2+9*abs(sin(\i*37))*exp(-((\i-11)/7)^2)}\draw[zambar,line width=1.3pt,line cap=round] (10+\i*2.6,30-\h)--(10+\i*2.6,30+\h);}
+  \fi\end{scope}}
+
+% ---------- concepto A: Noche ----------
+\newcommand{\cubiertaA}[1]{\libdat{#1}\begin{tikzpicture}[x=1mm,y=1mm]
+  \shade[bottom color=noche2,top color=znoche] (0,0) rectangle (210,297);
+  \fill[acA#1] (0,0) rectangle (5,297);
+  \node[anchor=north west,inner sep=0] at (20,279) {\zukahor[white]{11mm}};
+  \node[anchor=north east,inner sep=0,align=right,font=\zsf\footnotesize,text=white] at (190,277)
+    {{\color{acA#1}\textls[160]{PREICFES SABER 11}}\\[1.5mm]\textls[100]{LIBRO #1 DE 5}};
+  \begin{scope}[shift={(30,128)}]\def\mlin{white}\def\mac{acA#1}\def\mbg{znoche}\motivo{#1}\end{scope}
+  \fill[acA#1] (20,107) rectangle ++(18,-1.2);
+  \node[anchor=north west,inner sep=0,align=left,font=\zsf\small,text=acA#1] at (20,100) {\textls[140]{\MakeUppercase{\lcomp}}};
+  \node[anchor=north west,inner sep=0,align=left,font=\zsf\zligera\fontsize{42}{46}\selectfont,text=white] at (19,91) {\ltit};
+  \node[anchor=north west,inner sep=0,text width=120mm,align=left,font=\zsf\small,text=white!72] at (20,48) {\lsub};
+  \draw[white,opacity=.25,line width=.4pt] (20,24)--(190,24);
+  \node[anchor=west,inner sep=0,font=\zsf\scriptsize,text=white!65] at (20,17) {Explicaciones · ejemplos resueltos · ejercicios · preguntas tipo examen};
+  \node[anchor=east,inner sep=0,font=\zsf\scriptsize,text=white!65] at (190,17) {Acompaña al curso de la app};
+\end{tikzpicture}}
+
+% ---------- concepto B: Papel ----------
+\newcommand{\cubiertaB}[1]{\libdat{#1}\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[white] (0,0) rectangle (210,297);
+  \fill[znoche] (0,0) rectangle (58,297);
+  \node[anchor=north west,inner sep=0] at (14,281) {\zukaver[white]{24mm}};
+  \node[anchor=south west,inner sep=0,font=\zsf\zligera\fontsize{96}{96}\selectfont,text=acA#1] at (11,30) {0#1};
+  \node[anchor=south west,inner sep=0,font=\zsf\scriptsize,text=white!75,align=left] at (14,22) {\textls[120]{LIBRO #1 DE 5}};
+  \node[anchor=north west,inner sep=0,font=\zsf\footnotesize,text=znoche] at (72,279) {\textls[160]{PREICFES SABER 11}};
+  \fill[acB#1] (72,252) rectangle ++(18,-1.2);
+  \node[anchor=north west,inner sep=0,font=\zsf\small,text=acB#1] at (72,245) {\textls[140]{\MakeUppercase{\lcomp}}};
+  \node[anchor=north west,inner sep=0,align=left,font=\zsf\zligera\fontsize{36}{40}\selectfont,text=znoche] at (71,236) {\ltit};
+  \node[anchor=north west,inner sep=0,text width=118mm,align=left,font=\zsf\small,text=zgris] at (72,196) {\lsub};
+  \begin{scope}[shift={(66,40)},scale=.9]\def\mlin{znoche}\def\mac{acB#1}\def\mbg{white}\motivo{#1}\end{scope}
+  \node[anchor=west,inner sep=0,font=\zsf\scriptsize,text=zgris] at (72,17) {Explicaciones · ejemplos resueltos · ejercicios · preguntas tipo examen};
+\end{tikzpicture}}
+
+% página completa
+\newcommand{\paginacubierta}[1]{\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]
+  \node[anchor=south west,inner sep=0] at (current page.south west) {#1};\end{tikzpicture}\null\clearpage}

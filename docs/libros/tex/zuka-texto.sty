@@ -1,0 +1,189 @@
+% zuka-texto.sty — formato «libro de texto» de los libros del Preicfes (spec 2026-11-29-libros-preicfes-formato-texto).
+% Toma la estructura de un texto universitario clásico (apertura de capítulo con su lista y su figura, sección con «Repaso de
+% material» e «Introducción», títulos en línea, definiciones y propiedades numeradas, ejemplos con «Solución», figuras al margen
+% numeradas, comentarios, ejercicios agrupados a dos columnas y respuestas de los impares) con los colores de la marca Zuka.
+% Se compila con pdflatex. Colores: azul noche (marca), azul y hielo (marca), y colores de función: coral (estructura y
+% «Solución»), verde (comentarios), ámbar (procedimientos). El fucsia del curso NO se usa: solo distingue cursos en la app.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zuka-texto}[2026/11/29 Zuka libro de texto]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[spanish,es-noshorthands,es-tabla]{babel}
+\newcommand{\zpct}{\ifmmode\mbox{\char37}\else\char37\relax\fi}
+\addto\extrasspanish{\let\%\zpct}\AtBeginDocument{\let\%\zpct}
+\RequirePackage{amsmath}
+\RequirePackage{XCharter}
+\RequirePackage[xcharter,vvarbb]{newtxmath}
+\RequirePackage[sfdefault=false,scaled=.92]{FiraSans}
+\renewcommand{\familydefault}{\rmdefault}
+\RequirePackage[protrusion=true,expansion=true,tracking=true]{microtype}
+\RequirePackage{geometry}
+\geometry{a4paper,left=64mm,right=20mm,top=26mm,bottom=24mm,marginparwidth=40mm,marginparsep=7mm,headsep=9mm,headheight=14pt,footskip=11mm}
+\reversemarginpar
+\RequirePackage{xcolor,graphicx,tikz,pgfplots,multicol,enumitem,fancyhdr,tabularx,booktabs,array,calc,pifont,ragged2e}
+\RequirePackage[most]{tcolorbox}
+\usetikzlibrary{calc,arrows.meta,positioning,decorations.pathreplacing,patterns}
+\pgfplotsset{compat=1.18}
+\RequirePackage[hidelinks]{hyperref}
+
+% ---------- colores ----------
+\definecolor{znoche}{HTML}{060D1A}   % azul noche de la marca
+\definecolor{ztinta}{HTML}{1B2238}   % texto
+\definecolor{zgris}{HTML}{5B6584}
+\definecolor{zazul}{HTML}{0B5ED7}    % azul de la marca (tema claro)
+\definecolor{zhielo}{HTML}{6FD3FF}   % hielo de la marca (tema oscuro)
+\definecolor{zcoral}{HTML}{E5484D}   % estructura, «Solución»
+\definecolor{zverde}{HTML}{12A594}   % comentarios
+\definecolor{zambar}{HTML}{E8890C}   % procedimientos
+\definecolor{zviol}{HTML}{6E56CF}    % cuarto color de las gráficas
+\colorlet{zfondo}{zhielo!16}
+\colorlet{zlinea}{znoche!22}
+\color{ztinta}
+
+% ---------- letra ----------
+\newcommand{\zsf}{\sffamily}
+\newcommand{\zcaps}[1]{\textls[70]{\MakeUppercase{#1}}}
+\newcommand{\zligera}{\fontseries{l}\selectfont}
+\newcommand{\zsemi}{\fontseries{sb}\selectfont}
+\linespread{1.06}
+\setlength{\parindent}{5mm}
+\setlength{\parskip}{0pt}
+\frenchspacing
+\clubpenalty=9000 \widowpenalty=9000
+
+% ---------- estado ----------
+\newcounter{capitulo}\newcounter{seccion}[capitulo]
+\newcounter{zdef}[seccion]\newcounter{zprop}[seccion]\newcounter{zej}[seccion]\newcounter{zfig}[seccion]\newcounter{zecu}[seccion]
+\def\zcaptit{}\def\zsectit{}\def\zlibro{}\def\zlibronum{}
+\newcommand{\libro}[2]{\def\zlibronum{#1}\def\zlibro{#2}}
+\renewcommand{\theequation}{\arabic{equation}}
+
+% ---------- encabezado y pie ----------
+\pagestyle{fancy}\fancyhf{}
+\fancyhfoffset[L]{47mm}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\ifodd\value{page}\else\zsf\footnotesize\bfseries\thepage\quad\textcolor{zcoral}{\textbullet}\quad
+  \mdseries\zcaps{Capítulo \thecapitulo}\enspace{\let\\\space\zcaps{\zcaptit}}\fi}
+\fancyhead[R]{\ifodd\value{page}\zsf\footnotesize\thesubsec\enspace\zcaps{\zsectit}\quad\textcolor{zcoral}{\textbullet}\quad
+  \bfseries\thepage\fi}
+\fancyfoot[L]{\color{zgris}\zsf\scriptsize\raisebox{-.5mm}{\zukamark[zgris]{3.2mm}}\enspace Preicfes Saber 11
+  \enspace·\enspace\zlibro}
+\fancypagestyle{apertura}{\fancyhf{}\fancyfoot[R]{\zsf\footnotesize\bfseries\thepage}}
+\newcommand{\thesubsec}{\thecapitulo.\theseccion}
+
+% ---------- apertura de capítulo ----------
+% \capitulo{Título en dos renglones}{\item … lista}{figura tikz}{texto de entrada}
+\newcommand{\capitulo}[4]{%
+  \clearpage\stepcounter{capitulo}\setcounter{equation}{0}\def\zcaptit{#1}\thispagestyle{apertura}%
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (A) at ([yshift=-30mm]current page.north west);
+    \draw[zcoral,line width=.6pt] (A) -- ++(\paperwidth,0);
+    \draw[zcoral,line width=.6pt] ([yshift=-27mm]A) -- ++(\paperwidth,0);
+    \draw[zcoral,line width=.6pt] ([xshift=58mm]A) -- ([xshift=58mm,yshift=-\paperheight+30mm]A);
+    \fill[zhielo!45] ([xshift=30mm,yshift=10mm]A) rectangle ++(22mm,-37mm);
+    \node[anchor=south,font=\zsf\zligera\fontsize{66}{66}\selectfont,text=zazul,inner sep=0] at ([xshift=41mm,yshift=-24mm]A) {\thecapitulo};
+    \node[anchor=west,text width=125mm,font=\zsf\zligera\fontsize{25}{29}\selectfont,text=znoche,align=left]
+      at ([xshift=66mm,yshift=-13.5mm]A) {\zcaps{#1}};
+  \end{tikzpicture}%
+  \par\vspace*{30mm}%
+  {\zsf\small\begin{itemize}[label={},leftmargin=0pt,itemsep=1pt]#2\item\textcolor{zazul}{\bfseries\zcaps{Repaso del capítulo \thecapitulo}}\end{itemize}}%
+  \vspace{8mm}{\centering #3\par}\vspace{9mm}%
+  #4\par\clearpage}
+% renglón de la lista de secciones
+\newcommand{\lista}[2]{\item{\bfseries #1}\enspace #2}
+
+% ---------- sección ----------
+% \seccion{Título}  — abre con la franja del número y deja el entorno «entrada»
+\newcommand{\seccion}[1]{%
+  \clearpage\stepcounter{seccion}\def\zsectit{#1}\setcounter{equation}{0}%
+  \noindent\begin{tikzpicture}[overlay]
+    \coordinate (B) at (-47mm,4mm);
+    \draw[zcoral,line width=.6pt] (B) -- ++(\textwidth+47mm,0) -- ++(0,-12mm) -- ++(-\textwidth-47mm,0);
+    \fill[zhielo!45] ([xshift=6mm]B) rectangle ++(17mm,-12mm);
+    \draw[zcoral,line width=.6pt] ([xshift=6mm]B) -- ++(0,-12mm) ([xshift=23mm]B) -- ++(0,-12mm);
+    \node[font=\zsf\bfseries\Large,text=znoche] at ([xshift=14.5mm,yshift=-6mm]B) {\thesubsec};
+    \node[anchor=west,font=\zsf\zligera\fontsize{19}{22}\selectfont,text=znoche] at ([xshift=-2mm,yshift=-6.2mm]0,4mm) {\zcaps{#1}};
+  \end{tikzpicture}\par\vspace{15mm}}
+% la entrada de la sección, con la línea vertical que la abraza
+\newtcolorbox{entrada}{enhanced,breakable=false,frame hidden,colback=white,boxrule=0pt,sharp corners,
+  left=0mm,right=0mm,top=0mm,bottom=2mm,boxsep=0mm,enlarge left by=-7mm,width=\textwidth+7mm,left skip=7mm,
+  overlay={\draw[zcoral,line width=.6pt] ([xshift=-7mm,yshift=8mm]frame.north west) -- ([xshift=-7mm]frame.south west) -- ++(9mm,0);}}
+\newenvironment{repaso}{\par\noindent\textcolor{zcoral}{\zsf\bfseries\zcaps{Repaso de material}}\par\vspace{1mm}%
+  \begin{itemize}[label={\textcolor{zcoral}{\textbullet}},leftmargin=4mm,itemsep=0pt,topsep=0pt]\small}{\end{itemize}\vspace{3mm}}
+\newcommand{\introduccion}{\noindent\textcolor{zcoral}{\zsf\bfseries\zcaps{Introducción}}\quad}
+
+% ---------- títulos en línea ----------
+\newcommand{\tema}[1]{\par\vspace{4mm plus 1mm}\noindent\textcolor{zazul}{\zsf\bfseries\zcaps{#1}}\quad}
+
+% ---------- definiciones y propiedades ----------
+\tcbset{zcaja/.style={enhanced,breakable,sharp corners,boxrule=.5pt,colframe=zazul,colback=zfondo,
+  left=4mm,right=4mm,top=2.5mm,bottom=3mm,before skip=5mm,after skip=5mm,
+  attach boxed title to top left={yshift=0mm,xshift=0mm},boxed title style={sharp corners,boxrule=.5pt,colframe=zazul,colback=white,
+  left=0mm,right=3mm,top=1.2mm,bottom=1.2mm},
+  coltitle=zazul,fonttitle=\zsf}}
+\newcommand{\zcab}[2]{\tikz[baseline=-0.7ex]\fill[zhielo!60](0,-1.9mm) rectangle (4.4mm,2.6mm);\hspace{2.5mm}\zcaps{#1}\enspace{\rmfamily\bfseries\color{ztinta}#2}}
+\newenvironment{definicion}[1]{\refstepcounter{zdef}\begin{tcolorbox}[zcaja,title={\zcab{Definición \thesubsec.\thezdef}{#1}}]}{\end{tcolorbox}}
+\newenvironment{propiedad}[1]{\refstepcounter{zprop}\begin{tcolorbox}[zcaja,title={\zcab{Propiedad \thesubsec.\thezprop}{#1}}]}{\end{tcolorbox}}
+% procedimiento (ámbar)
+\newenvironment{procedimiento}[1]{\begin{tcolorbox}[enhanced,breakable,sharp corners,boxrule=.6pt,colframe=zambar,colback=zambar!6,
+  left=4mm,right=4mm,top=2mm,bottom=2.5mm,before skip=5mm,after skip=5mm,
+  title={\zsf\bfseries\zcaps{#1}},coltitle=zambar!80!black,colbacktitle=zambar!18,toptitle=1mm,bottomtitle=1mm]}{\end{tcolorbox}}
+
+% ---------- ejemplos ----------
+\newenvironment{ejemplo}[1]{\refstepcounter{zej}\par\vspace{5mm}\noindent
+  \begin{tikzpicture}[baseline=(t.base)]
+    \node[anchor=west,inner sep=0,font=\zsf\zligera\Large,text=zazul] (t) at (3.2mm,0) {\zcaps{Ejemplo \thezej}};
+    \node[anchor=base west,inner sep=0,font=\bfseries\color{ztinta}] at ([xshift=4mm]t.base east) {#1};
+    \fill[zazul] (0,-3.4mm) rectangle (1.3mm,4.2mm);
+    \draw[zazul,line width=.5pt] (0,-3.4mm) -- (\linewidth,-3.4mm);
+  \end{tikzpicture}\par\vspace{3mm}\noindent\ignorespaces}{\par}
+\newcommand{\solucion}{\par\vspace{2.5mm}\noindent\textcolor{zcoral}{\zsf\bfseries\zcaps{Solución}}\quad}
+\newcommand{\fin}{{\unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfil\textcolor{zazul}{\rule{2.1mm}{2.1mm}}\parfillskip=0pt\finalhyphendemerits=0\par}}
+
+% ---------- figuras al margen ----------
+% \figmargen{dibujo}{pie}
+\newcommand{\figmargen}[2]{\refstepcounter{zfig}\marginpar{\vspace{0pt}\centering #1\par\vspace{1.5mm}
+  \raggedright\zsf\scriptsize\textbf{\color{znoche}\zcaps{Figura \thesubsec.\thezfig}}\enspace\color{zgris}#2\par}}
+\newcommand{\figura}[2]{\refstepcounter{zfig}\par\vspace{3mm}{\centering #1\par\vspace{1.5mm}
+  \zsf\scriptsize\textbf{\color{znoche}\zcaps{Figura \thesubsec.\thezfig}}\enspace\color{zgris}#2\par}\vspace{3mm}}
+% nota al margen «En la app»
+\newcommand{\enlaapp}[1]{\marginpar{\vspace{0pt}\raggedright\zsf\scriptsize
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,frame hidden,colback=znoche,coltext=white,left=2.5mm,right=2.5mm,top=2mm,bottom=2.2mm]
+  {\color{zhielo}\zukamark[zhielo]{3.4mm}\enspace\bfseries\zcaps{En la app}}\par\vspace{1mm}#1\end{tcolorbox}}}
+% notas azules con flecha encima de una fórmula
+\newcommand{\anota}[2]{\overset{\substack{\text{\zsf\scriptsize\color{zazul}#1}\\[-1pt]\textcolor{zazul}{\downarrow}}}{#2}}
+\newcommand{\anotab}[2]{\underset{\substack{\textcolor{zazul}{\uparrow}\\[-1pt]\text{\zsf\scriptsize\color{zazul}#1}}}{#2}}
+
+% ---------- comentarios ----------
+\newenvironment{comentarios}{\begin{tcolorbox}[enhanced,unbreakable,sharp corners,boxrule=0pt,frame hidden,colback=zverde!7,
+  borderline west={1.4mm}{0pt}{zverde},left=5mm,right=4mm,top=2.5mm,bottom=3mm,before skip=6mm,after skip=5mm]
+  {\zsf\bfseries\color{zverde!85!black}\zcaps{Comentarios}}\par\vspace{1.5mm}\small}{\end{tcolorbox}}
+
+% ---------- así lo pregunta el examen ----------
+\newenvironment{asiexamen}{\begin{tcolorbox}[enhanced,unbreakable,sharp corners,boxrule=.6pt,colframe=znoche,colback=white,
+  left=4mm,right=4mm,top=2.5mm,bottom=3mm,before skip=6mm,after skip=5mm,
+  title={\zsf\bfseries\zcaps{Así lo pregunta el examen}\hfill\mdseries\footnotesize Una pregunta con sus trampas},
+  colbacktitle=znoche,coltitle=white,toptitle=1.2mm,bottomtitle=1.2mm]}{\end{tcolorbox}}
+\newcommand{\opc}[3][]{\par\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\color{\ifx\relax#1\relax znoche\else zverde\fi}#2.}#3}
+\newcommand{\trampa}[2]{\par\vspace{1mm}\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\footnotesize\color{#1}\ifx zverde#1\ding{51}\else\ding{55}\fi}{\small #2}}
+
+% ---------- ejercicios ----------
+\newcommand{\ejercicios}[1]{\restartlist{probs}\par\vspace{15mm}\noindent\begin{tikzpicture}[overlay]
+    \fill[zhielo!45] (-47mm,0) rectangle (9mm,9mm);
+    \draw[zazul,line width=.5pt] (9mm,0) -- (\textwidth,0);
+    \node[anchor=west,font=\zsf\zligera\fontsize{19}{19}\selectfont,text=znoche] at (-40mm,4.5mm) {\zcaps{Ejercicios \thesubsec}};
+    \node[anchor=east,font=\rmfamily\itshape\scriptsize,text=zgris,text width=60mm,align=right] at (\textwidth,4.5mm) {#1};
+  \end{tikzpicture}\par\vspace{5mm}}
+\newenvironment{problemas}{\begin{multicols}{2}\setlength{\columnsep}{7mm}\small\raggedcolumns}{\end{multicols}}
+\newcommand{\grupo}[1]{\par\vspace{2mm}\noindent #1\par\vspace{1mm}}
+\newcommand{\subtitulo}[1]{\par\vspace{3mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\vspace{1mm}}
+\newlist{probs}{enumerate}{1}
+\setlist[probs]{label={\zsf\bfseries\arabic*.},leftmargin=7mm,labelsep=2mm,itemsep=2.5pt,topsep=2pt,resume}
+\newcommand{\iniciaprobs}{}
+\newcommand{\abcd}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1&\textbf{B.}~#2\\\textbf{C.}~#3&\textbf{D.}~#4\end{tabularx}}
+
+% ---------- logo ----------
+\colorlet{zink}{znoche}
+\input{zuka-logo.tex}
+\endinput

@@ -1,0 +1,554 @@
+% muestra-preicfes.tex — muestras del rediseño de los libros del Preicfes (spec 2026-11-29-libros-preicfes-formato-texto).
+% Compilar: cd docs/libros/tex && pdflatex muestra-preicfes.tex (dos veces). Contenido original.
+\documentclass[10pt]{article}
+\usepackage{zuka-texto}
+\input{zuka-portadas.tex}
+\libro{1}{Matemáticas}
+\begin{document}
+
+% =====================================================================
+% PORTADAS
+% =====================================================================
+\paginacubierta{\cubiertaA{1}}
+\paginacubierta{\cubiertaB{1}}
+
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \fill[zhielo!10] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north west,inner sep=0,font=\zsf\zligera\fontsize{22}{26}\selectfont,text=znoche] at ([shift={(18,-18)}]current page.north west) {Las dos propuestas de portada, en la serie completa};
+  \node[anchor=north west,inner sep=0,font=\zsf\small,text=zgris,text width=172mm] at ([shift={(18,-30)}]current page.north west)
+    {Cada libro tiene su color de acento (para reconocerlo en el estante) y un dibujo de su área hecho en vectores. Los colores
+    de base son los de la marca: azul noche \texttt{\#060D1A}, azul \texttt{\#0B5ED7} y hielo \texttt{\#6FD3FF}.};
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-48)}]current page.north west) {A · NOCHE};
+  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0] at ([shift={({18+(\n-1)*35.5},-55)}]current page.north west)
+    {\resizebox{32mm}{!}{\cubiertaA{\n}}};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-110)}]current page.north west) {B · PAPEL};
+  \foreach \n in {1,...,5}{\node[anchor=north west,inner sep=0] at ([shift={({18+(\n-1)*35.5},-117)}]current page.north west)
+    {\fbox{\resizebox{31mm}{!}{\cubiertaB{\n}}}};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-172)}]current page.north west) {LOS COLORES DEL LIBRO POR DENTRO};
+  \foreach \c/\t/\u [count=\i] in {znoche/Azul noche/títulos y tinta,zazul/Azul/temas y definiciones,zhielo/Hielo/fondos y números,
+      zcoral/Coral/estructura y solución,zverde/Verde/comentarios,zambar/Ámbar/procedimientos,zviol/Violeta/cuarta serie de las gráficas}{%
+    \fill[\c] ([shift={({18+(\i-1)*24.5},-180)}]current page.north west) rectangle ++(21,-14);
+    \node[anchor=north west,inner sep=0,font=\zsf\scriptsize,text=znoche,text width=22mm,align=left] at ([shift={({18+(\i-1)*24.5},-197)}]current page.north west) {\textbf{\t}\\\color{zgris}\u};}
+  \node[anchor=north west,inner sep=0,font=\zsf\bfseries\small,text=znoche] at ([shift={(18,-218)}]current page.north west) {LA LETRA};
+  \node[anchor=north west,inner sep=0,text width=172mm,align=left] at ([shift={(18,-226)}]current page.north west)
+    {{\zsf\zligera\fontsize{20}{24}\selectfont\color{znoche}FIRA SANS · títulos y rótulos}\par\vspace{2mm}
+     {\fontsize{13}{16}\selectfont XCharter · el texto corrido, hecho para leer largo, con su matemática: $\bar{x}=\dfrac{1}{n}\sum_{i=1}^{n}x_i$}\par\vspace{3mm}
+     {\zsf\small\color{zgris}El fucsia del curso no se usa en los libros: en la app solo sirve para distinguir los cursos.}};
+\end{tikzpicture}\null\clearpage
+
+% =====================================================================
+% CONTENIDO (con miniaturas, como el libro de referencia)
+% =====================================================================
+\thispagestyle{empty}
+\noindent\hspace*{-47mm}\begin{minipage}{\dimexpr\textwidth+47mm}
+\begin{tikzpicture}
+  \draw[zcoral,line width=.6pt] (-17mm,0)--(\linewidth,0) (-17mm,-11mm)--(\linewidth,-11mm);
+  \fill[zhielo!45] (0,0) rectangle (16mm,-11mm);
+  \node[anchor=west,font=\zsf\zligera\fontsize{20}{20}\selectfont,text=znoche] at (20mm,-5.5mm) {\zcaps{Contenido}};
+\end{tikzpicture}
+
+\vspace{8mm}
+\newcommand{\indcap}[5]{%
+  \noindent\begin{tikzpicture}
+    \fill[zcoral] (0,0) rectangle (5mm,-5mm); \node[font=\zsf\bfseries\footnotesize,text=white] at (2.5mm,-2.5mm) {#1};
+    \node[anchor=west,font=\zsf\small,text=znoche] at (7mm,-2.5mm) {\zcaps{#2}};
+    \draw[zcoral,line width=.4pt] (0,-5mm)--(\linewidth,-5mm);
+    \node[anchor=east,font=\zsf\small\bfseries,text=znoche] at (\linewidth,-2.5mm) {#3};
+  \end{tikzpicture}\par\vspace{2mm}
+  \noindent\begin{minipage}[t]{40mm}\vspace{0pt}#4\end{minipage}\hspace{7mm}%
+  \begin{minipage}[t]{\dimexpr\linewidth-47mm}\vspace{0pt}\zsf\small #5\end{minipage}\par\vspace{7mm}}
+\newcommand{\inds}[3]{\noindent\makebox[9mm][l]{\bfseries #1}#2\dotfill #3\par}
+\newcommand{\indr}[2]{\noindent\textcolor{zazul}{\bfseries\zcaps{#1}}\dotfill #2\par}
+
+\indcap{1}{Datos y gráficas}{1}{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\h in {0/8,6/14,12/20,18/16,24/10,30/5}{\fill[zazul!25] (\x,0) rectangle ++(5,\h); \draw[zazul,line width=.4pt] (\x,0) rectangle ++(5,\h);}
+  \draw[zcoral,line width=.7pt] plot[smooth,domain=0:36] (\x,{19*exp(-((\x-15)/9)^2)});
+  \draw[ztinta,line width=.4pt] (-1,0)--(37,0);\end{tikzpicture}}{%
+  \inds{1.1}{Leer tablas y gráficas}{2}\inds{1.2}{Promedio, mediana y moda}{12}\inds{1.3}{Muestras y conclusiones}{26}\indr{Repaso del capítulo 1}{36}}
+\indcap{2}{Proporciones y porcentajes}{39}{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,...,9}{\foreach \j in {0,...,4}{\pgfmathsetmacro{\c}{(\i+10*\j)<17?"zverde":"zverde!18"}\fill[\c] (\i*3.6,\j*3.6) rectangle ++(3,3);}}
+  \end{tikzpicture}}{%
+  \inds{2.1}{Razones y escalas}{40}\inds{2.2}{Porcentajes y cambios}{52}\inds{2.3}{Regla de tres directa e inversa}{64}\inds{2.4}{Tasas: velocidad, precio y moneda}{74}\indr{Repaso del capítulo 2}{84}}
+\indcap{3}{Conteo y probabilidad}{87}{\begin{tikzpicture}[x=1mm,y=1mm,level distance=9mm,sibling distance=11mm,
+    every node/.style={circle,draw=zambar,fill=white,inner sep=1pt,minimum size=2.4mm},edge from parent/.style={draw=zambar,line width=.5pt}]
+  \node {} child {node {} child {node{}} child{node{}}} child {node {} child {node{}} child{node{}}};\end{tikzpicture}}{%
+  \inds{3.1}{Sumar o multiplicar casos}{88}\inds{3.2}{Permutaciones y combinaciones}{98}\inds{3.3}{Probabilidad simple}{110}\inds{3.4}{Tablas y eventos dependientes}{120}\indr{Repaso del capítulo 3}{130}}
+\indcap{4}{Áreas y volúmenes}{133}{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zviol,line width=.6pt,fill=zviol!12] (0,0) rectangle (16,12); \draw[zviol,line width=.6pt,fill=zviol!12] (22,6) circle (6);
+  \draw[zazul,line width=.6pt] (30,0)--(38,0)--(38,8)--(30,8)--cycle (30,8)--(33,11)--(41,11)--(38,8) (38,0)--(41,3)--(41,11);\end{tikzpicture}}{%
+  \inds{4.1}{Perímetro y área}{134}\inds{4.2}{Figuras compuestas y círculos}{144}\inds{4.3}{Volumen y capacidad}{156}\indr{Repaso del capítulo 4}{166}}
+\indcap{5}{Funciones lineales}{169}{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.4pt,->] (0,0)--(38,0); \draw[ztinta,line width=.4pt,->] (2,-2)--(2,16);
+  \draw[zazul,line width=.7pt] (2,3)--(36,14); \draw[zcoral,line width=.7pt] (2,9)--(36,11); \fill[zverde] (21.8,9.4) circle (1);\end{tikzpicture}}{%
+  \inds{5.1}{Pendiente como razón de cambio}{170}\inds{5.2}{De la situación a la ecuación}{180}\inds{5.3}{Comparar planes}{190}\indr{Repaso del capítulo 5}{200}}
+\end{minipage}
+\clearpage
+
+% =====================================================================
+% APERTURA DEL CAPÍTULO 1
+% =====================================================================
+\setcounter{page}{1}
+\capitulo{Datos y\\gráficas}{%
+  \lista{1.1}{Leer tablas y gráficas}
+  \lista{1.2}{Promedio, mediana y moda}
+  \lista{1.3}{Muestras y conclusiones}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \x/\h in {0/9,9/17,18/29,27/38,36/33,45/24,54/14,63/7,72/3}{\fill[zazul!14] (\x,0) rectangle ++(8,\h); \draw[zazul!70,line width=.45pt] (\x,0) rectangle ++(8,\h);}
+    \draw[zcoral,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{38*exp(-((\x-34)/17)^2)});
+    \draw[zverde,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{26*exp(-((\x-46)/12)^2)});
+    \draw[zambar,line width=1pt] plot[smooth,domain=0:80,samples=60] (\x,{19*exp(-((\x-22)/9)^2)+6*exp(-((\x-60)/7)^2)});
+    \draw[ztinta,line width=.5pt] (-3,0)--(84,0);
+    \draw[znoche,line width=.6pt,dashed] (34,-3)--(34,44); \node[font=\zsf\scriptsize,text=znoche,anchor=south] at (34,44) {un número que resume};
+  \end{tikzpicture}}{%
+  Todos los días nos llegan números en montón: las notas de un curso, los precios de una semana, los minutos que tarda el bus,
+  las respuestas de una encuesta. Un montón de números, por sí solo, no dice nada. Este capítulo trata de cómo hacerlos hablar.
+
+  Primero aprenderás a leer lo que ya está organizado: tablas, barras, tortas y líneas, y a no dejarte engañar por una escala
+  mal puesta. Después verás cómo resumir muchos datos en uno solo ---el promedio, la mediana o la moda--- y, sobre todo, cuál
+  de los tres conviene en cada caso. Al final pasarás de los datos a las conclusiones: cuándo una muestra representa a todos
+  y cuándo una afirmación va más allá de lo que los datos permiten decir.
+
+  En el examen estas preguntas no piden cuentas largas. Piden \emph{leer bien} y \emph{decidir}: qué número resume mejor, qué
+  conclusión se sigue y cuál no. Por eso aquí cada idea viene con su porqué, y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+% SECCIÓN 1.2
+% =====================================================================
+\setcounter{seccion}{1}\setcounter{page}{12}
+\seccion{Promedio, mediana y moda}
+\begin{entrada}
+\begin{repaso}
+  \item Sumar, restar y dividir números decimales.
+  \item Ordenar números de menor a mayor, también negativos.
+  \item Leer una tabla de frecuencias (sección 1.1).
+  \item Porcentajes como fracciones: $30\,\% = 0.3$ (sección 2.2).
+\end{repaso}
+\introduccion El profesor entra al salón con los resultados del simulacro y dice: «El curso promedió $3.4$». Son treinta y
+ocho notas distintas, y sin embargo un solo número pretende hablar por todas. ¿Qué tan bien lo hace? ¿Habría sido mejor decir
+la nota del centro, o la que más se repitió? Esta sección responde una pregunta que aparece en todo el capítulo:
+\begin{center}\itshape ¿Qué número representa mejor a un grupo de datos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.2 de Matemáticas. La explicación interactiva construye estas ideas con fichas y barras; este libro las
+lleva más lejos, con notación, propiedades y más problemas.}
+
+\tema{Repartir parejo} Suponga que un grupo de personas junta todo lo que tiene y lo reparte en partes iguales. Lo que le toca
+a cada una es el \textbf{promedio}. Esa imagen ---juntar y repartir--- es la definición entera; lo demás es notación.
+
+Cuando hay $n$ datos se les llama $x_1, x_2, \dots, x_n$: el subíndice solo dice qué lugar ocupa cada dato en la lista.
+Para no escribir sumas largas se usa la letra griega $\Sigma$ (sigma), que se lee «la suma de»:
+\[
+  \sum_{i=1}^{n} x_i \;=\; x_1 + x_2 + \dots + x_n .
+\]
+
+\begin{definicion}{Media aritmética (promedio)}
+La \textbf{media aritmética} de los datos $x_1, x_2, \dots, x_n$ es el número
+\[ \bar{x} \;=\; \frac{x_1 + x_2 + \dots + x_n}{n} \;=\; \frac{1}{n}\sum_{i=1}^{n} x_i . \]
+En palabras: se suman todos los datos y la suma se divide entre la cantidad de datos.
+\end{definicion}
+
+El símbolo $\bar{x}$ se lee «equis barra». En el examen y en la vida diaria «promedio» quiere decir exactamente esto.
+
+\begin{ejemplo}{Los ceros también cuentan}
+Una estación registró la lluvia de seis días: $12$, $0$, $7$, $0$, $3$ y $8$ milímetros. ¿Cuál fue la lluvia promedio por día?
+
+\solucion Hay $n = 6$ datos. Su suma es $12 + 0 + 7 + 0 + 3 + 8 = 30$, así que
+\[ \bar{x} \;=\; \frac{30}{\anotab{6 días, también los secos}{6}} \;=\; 5 \text{ mm por día.} \]
+El error típico es dividir entre $4$ porque «solo llovió cuatro días»: eso daría $7.5$~mm, que es el promedio de los
+\emph{días con lluvia}, otra pregunta distinta. Un dato igual a cero es un dato. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0)--(12,0);
+  \foreach \t in {0,3,5,7,8,12}{\draw[ztinta,line width=.4pt] (\t,-.8)--(\t,.8);}
+  \foreach \t in {0,3,7,8,12}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \node[font=\zsf\tiny\bfseries,text=zcoral] at (5,-3) {5};
+  \foreach \t/\k in {0/1,0/2,3/1,7/1,8/1,12/1}{\fill[zazul] (\t,\k*3) circle[radius=1.15mm];}
+  \fill[zcoral] (5,-.4)--(4.3,-6.5)--(5.7,-6.5)--cycle;
+  \draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (5,13)--(0,13); \node[font=\zsf\tiny,text=zverde,anchor=south] at (2.5,13.4) {$-5,-5$};
+  \draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (5,17)--(3,17); \node[font=\zsf\tiny,text=zverde,anchor=south] at (4,17.4) {$-2$};
+  \draw[zambar,-{Stealth[length=1.6mm]},line width=.6pt] (5,13)--(12,13); \node[font=\zsf\tiny,text=zambar,anchor=south] at (9.3,13.4) {$+2,+3,+7$};
+\end{tikzpicture}}{La media es el punto donde la regla se equilibra: lo que falta de un lado sobra del otro.}
+
+\tema{La media como punto de equilibrio} Ponga los seis datos del ejemplo 1 como fichas iguales sobre una regla (figura
+1.2.1). Si se apoya la regla en $5$, se queda quieta. La razón es que las distancias de los datos a la media, contadas con
+signo, se cancelan:
+\[ (0-5) + (0-5) + (3-5) + (7-5) + (8-5) + (12-5) \;=\; -12 + 12 \;=\; 0. \]
+No es casualidad del ejemplo: pasa siempre.
+
+\begin{propiedad}{Las desviaciones suman cero}
+Para cualquier lista de datos con media $\bar{x}$,
+\[ \sum_{i=1}^{n} \left(x_i - \bar{x}\right) \;=\; 0 . \]
+\end{propiedad}
+
+\noindent La prueba cabe en un renglón: $\sum (x_i - \bar{x}) = \sum x_i - n\bar{x} = n\bar{x} - n\bar{x} = 0$, porque
+$\sum x_i = n\bar{x}$ es la definición de media despejada. Esa igualdad, \emph{el total es $n$ veces la media}, es la
+herramienta más útil de esta sección:
+\begin{equation}
+  \text{total} \;=\; n \cdot \bar{x} .
+\end{equation}
+
+\begin{ejemplo}{El dato que falta}
+Una tienda vendió $12$, $15$, $9$ y $14$ morrales de lunes a jueves. ¿Cuántos debe vender el viernes para que el promedio
+de los cinco días sea $13$?
+
+\solucion Por (1), cinco días con promedio $13$ deben sumar $5 \cdot 13 = 65$ morrales. Ya se vendieron
+$12 + 15 + 9 + 14 = 50$. Faltan
+\[ 65 - 50 \;=\; 15 \text{ morrales.} \]
+Compruebe: $(50 + 15) \div 5 = 13$. \fin
+\end{ejemplo}
+
+\tema{La mediana} La media usa el valor de todos los datos. Hay otra forma de resumir que solo usa su \emph{orden}:
+alinear los datos de menor a mayor y quedarse con el del centro.
+
+\begin{definicion}{Mediana}
+La \textbf{mediana} $Me$ de una lista es el valor que queda en el centro cuando los datos se ordenan de menor a mayor.
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Si $n$ es impar, es el dato que ocupa el lugar $\tfrac{n+1}{2}$.
+  \item Si $n$ es par, es el promedio de los dos datos centrales, los de los lugares $\tfrac{n}{2}$ y $\tfrac{n}{2}+1$.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Un número par de datos}
+Ocho estudiantes anotaron cuántos minutos tardan en llegar al colegio: $25$, $10$, $40$, $15$, $20$, $35$, $15$ y $30$.
+Halle la mediana y compárela con la media.
+
+\solucion Primero se ordenan (figura 1.2.2):
+\figmargen{\begin{tikzpicture}[x=4.4mm,y=1mm]
+  \foreach \v [count=\i] in {10,15,15,20,25,30,35,40}{%
+    \pgfmathsetmacro{\c}{(\i==4||\i==5)?"zverde":"zazul"}
+    \fill[\c!14] (\i-.45,0) rectangle (\i+.45,7); \draw[\c,line width=.5pt] (\i-.45,0) rectangle (\i+.45,7);
+    \node[font=\zsf\scriptsize,text=ztinta] at (\i,3.5) {\v}; \node[font=\zsf\tiny,text=zgris] at (\i,-2.6) {\i.º};}
+  \draw[zverde,decorate,decoration={brace,amplitude=1.4mm},line width=.6pt] (3.55,8.5)--(5.45,8.5);
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (4.5,11) {$Me = \tfrac{20+25}{2} = 22.5$};
+\end{tikzpicture}}{Con ocho datos no hay uno solo en el centro: la mediana es el promedio de los dos centrales.}
+\[ 10,\; 15,\; 15,\; \underbrace{20,\; 25}_{\text{lugares 4.º y 5.º}},\; 30,\; 35,\; 40 . \]
+Como $n = 8$ es par, la mediana es el promedio de los datos de los lugares $4$ y $5$:
+$Me = \frac{20 + 25}{2} = 22.5$ minutos. La media es $\bar{x} = 190 \div 8 = 23.75$ minutos. Los dos números son parecidos:
+cuando los datos están repartidos sin valores raros, media y mediana casi coinciden. \fin
+\end{ejemplo}
+
+Observe que la mediana $22.5$ no es ninguno de los datos. Pasa lo mismo con la media: un promedio de $1.25$ hermanos
+por familia es un número perfectamente útil, aunque ninguna familia tenga un hermano y cuarto.
+
+\tema{La moda} La tercera medida es la más sencilla de todas.
+
+\begin{definicion}{Moda}
+La \textbf{moda} $Mo$ de una lista es el dato que más se repite. Una lista puede tener una moda, varias (si empatan) o
+ninguna (si todos los datos aparecen el mismo número de veces).
+\end{definicion}
+
+En el ejemplo 3 la moda es $15$ minutos. La moda tiene una ventaja que no tienen las otras dos: sirve para datos que no son
+números. Si una tienda vende camisetas talla S, M, M, L, M, S, no tiene sentido «sumar tallas», pero sí decir que la talla
+más vendida es la M. Por eso, cuando los datos son categorías ---colores, marcas, opiniones---, la moda es la única de las
+tres que se puede usar.
+
+\tema{Un dato extremo} La media y la mediana responden distinto cuando aparece un valor muy alejado de los demás.
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=2.6mm]
+  \foreach \i in {1,...,5}{\fill[zazul!18] (\i-.4,0) rectangle (\i+.4,1.5); \draw[zazul,line width=.45pt] (\i-.4,0) rectangle (\i+.4,1.5);}
+  \fill[zambar!22] (5.6,0) rectangle (6.4,12); \draw[zambar,line width=.45pt] (5.6,0) rectangle (6.4,12);
+  \draw[ztinta,line width=.4pt] (.4,0)--(6.8,0);
+  \draw[zcoral,line width=.8pt] (.5,3.25)--(6.7,3.25); \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (.5,3.4) {media $3.25$};
+  \draw[zverde,line width=.8pt,dashed] (.5,1.5)--(6.7,1.5); \node[font=\zsf\tiny,text=zverde,anchor=north west] at (.5,1.3) {mediana $1.5$};
+  \node[font=\zsf\tiny,text=zambar,anchor=south] at (6,12) {12};
+\end{tikzpicture}}{Salarios mensuales en millones. Un solo valor alto arrastra la media hacia arriba; la mediana no se mueve.}
+
+\begin{ejemplo}{¿Cuánto se gana en la empresa?}
+En una empresa pequeña cinco empleados ganan $1.5$ millones de pesos al mes y la dueña gana $12$ millones. Un aviso dice:
+«En nuestra empresa el salario promedio es de más de $3$ millones». ¿Es verdad? ¿Describe bien lo que gana un empleado?
+
+\solucion La media es
+\[ \bar{x} = \frac{5(1.5) + 12}{6} = \frac{19.5}{6} = 3.25 \text{ millones,} \]
+así que el aviso dice la verdad. Pero con los datos ordenados,
+\[ 1.5,\; 1.5,\; \underbrace{1.5,\; 1.5}_{\text{centro}},\; 1.5,\; 12, \]
+la mediana es
+$Me = 1.5$ millones: eso es lo que gana cinco de cada seis personas. El salario de la dueña \emph{jala} la media hacia
+arriba (figura 1.2.3); a la mediana no la mueve, porque solo le importa el orden. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger la medida}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{25mm}X@{}}
+Media & Cuando los datos son números y no hay valores extremos. Usa toda la información. \\[2pt]
+Mediana & Cuando hay uno o pocos datos muy alejados (salarios, precios de vivienda, tiempos con un trancón). \\[2pt]
+Moda & Cuando los datos son categorías, o cuando interesa lo más frecuente (la talla que hay que volver a pedir). \\
+\end{tabularx}
+\end{procedimiento}
+
+\tema{Cuando no todos pesan igual} En muchas notas del colegio cada evaluación vale un porcentaje distinto. Entonces cada
+dato se multiplica por su peso antes de sumar.
+
+\begin{definicion}{Media ponderada}
+Si los datos $x_1, \dots, x_n$ tienen pesos $w_1, \dots, w_n$, su \textbf{media ponderada} es
+\[ \bar{x}_w \;=\; \frac{w_1 x_1 + w_2 x_2 + \dots + w_n x_n}{w_1 + w_2 + \dots + w_n} . \]
+Si los pesos son porcentajes que suman $100\,\%$, el denominador vale $1$ y basta sumar los productos.
+\end{definicion}
+
+\begin{ejemplo}{La nota del periodo}
+Los talleres valen el $20\,\%$, el parcial el $30\,\%$ y el examen final el $50\,\%$. Sofía sacó $4.5$, $3.0$ y $3.6$.
+¿Cuál es su nota del periodo?
+
+\solucion Cada nota aporta su parte:
+\[ \anota{talleres}{0.2(4.5)} + \anota{parcial}{0.3(3.0)} + \anota{final}{0.5(3.6)} \;=\; 0.9 + 0.9 + 1.8 \;=\; 3.6 . \]
+Si se hubiera hecho el promedio simple, $(4.5 + 3.0 + 3.6) \div 3 = 3.7$, la nota saldría más alta de lo que es: el $4.5$
+de los talleres pesaría lo mismo que el final, y solo vale una quinta parte. \fin
+\end{ejemplo}
+
+\tema{Juntar dos grupos} La media ponderada resuelve una pregunta que en el examen aparece disfrazada de muchas maneras:
+¿cuál es el promedio de dos grupos juntos?
+
+\begin{propiedad}{Media de grupos combinados}
+Si un grupo de $n_1$ datos tiene media $\bar{x}_1$ y otro de $n_2$ datos tiene media $\bar{x}_2$, los dos juntos tienen media
+\[ \bar{x} \;=\; \frac{n_1\bar{x}_1 + n_2\bar{x}_2}{n_1 + n_2} . \]
+Es una media ponderada: cada grupo pesa según cuántos datos tiene.
+\end{propiedad}
+
+\begin{ejemplo}{Dos cursos, un promedio}
+El grado 11A tiene $30$ estudiantes y promedió $3.2$ en el simulacro; el 11B tiene $20$ y promedió $3.7$. ¿Cuál es el
+promedio de los $50$?
+
+\solucion Por (1), los totales de puntos son $30(3.2) = 96$ y $20(3.7) = 74$. Juntos suman $170$ puntos entre $50$
+estudiantes:
+\[ \bar{x} = \frac{96 + 74}{50} = \frac{170}{50} = 3.4 . \]
+La respuesta \emph{no} es el punto medio $\frac{3.2 + 3.7}{2} = 3.45$: el 11A tiene más estudiantes y arrastra el promedio
+hacia su lado (figura 1.2.4). Las dos medias solo se promedian así cuando los grupos tienen el mismo tamaño. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1.6mm,y=9mm]
+  \fill[zazul!16] (0,0) rectangle (30,3.2); \draw[zazul,line width=.5pt] (0,0) rectangle (30,3.2);
+  \fill[zambar!18] (30,0) rectangle (50,3.7); \draw[zambar,line width=.5pt] (30,0) rectangle (50,3.7);
+  \draw[zcoral,line width=.9pt] (-1,3.4)--(51,3.4); \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (51,3.4) {$3.4$};
+  \node[font=\zsf\scriptsize,text=zazul] at (15,1.4) {11A: $30 \times 3.2 = 96$};
+  \node[font=\zsf\scriptsize,text=zambar!80!black] at (40,1.4) {11B: $20 \times 3.7 = 74$};
+  \draw[ztinta,line width=.4pt] (-1,0)--(51,0);
+  \foreach \v in {0,1,2,3}{\draw[ztinta,line width=.4pt] (-1,\v)--(-.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-1.2,\v) {\v};}
+\end{tikzpicture}}{Cada curso es un rectángulo: el ancho es la cantidad de estudiantes y el alto su promedio; el área es el total de
+puntos. El promedio de todos es la altura a la que quedaría el agua si los dos tanques se unieran.}
+
+\tema{Datos en una tabla} Cuando los datos se repiten mucho, vienen en una tabla de frecuencias: cada valor $x$ con el
+número $f$ de veces que aparece. La suma se hace multiplicando cada valor por su frecuencia.
+
+\begin{ejemplo}{Hermanos por estudiante}
+Se preguntó a $20$ estudiantes cuántos hermanos tienen. Halle la media, la mediana y la moda.
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|cccc|c@{}}\toprule
+Hermanos $x$ & 0 & 1 & 2 & 3 & Total \\ \midrule
+Estudiantes $f$ & 4 & 9 & 5 & 2 & 20 \\
+$x \cdot f$ & 0 & 9 & 10 & 6 & 25 \\
+Frecuencia acumulada & 4 & 13 & 18 & 20 & \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion \textit{Media.} La fila $x \cdot f$ suma todos los hermanos: $\bar{x} = 25 \div 20 = 1.25$.
+\textit{Mediana.} Con $n = 20$ los datos centrales ocupan los lugares $10$ y $11$. La frecuencia acumulada dice que los
+lugares $5$ a $13$ tienen el valor $1$; por tanto los dos centrales valen $1$ y $Me = 1$.
+\textit{Moda.} El valor con mayor frecuencia es $1$ (nueve estudiantes): $Mo = 1$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La media nunca es menor que el dato más pequeño ni mayor que el más grande. Si una cuenta le da un promedio fuera de
+    ese rango, hay un error.
+  \item Un dato extremo mueve mucho la media y casi nada la mediana. Por eso las noticias económicas suelen informar la
+    mediana de los salarios o del precio de la vivienda.
+  \item Sumar el mismo número a todos los datos suma ese número a la media, a la mediana y a la moda. Multiplicar todos los
+    datos por un número multiplica las tres por ese número. Los problemas 25 y 31 lo usan.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un curso de $25$ estudiantes la nota media de una prueba fue $3.0$. Después la profesora notó que había escrito $0.5$
+donde debía decir $5.0$. ¿Cuál es la media correcta?
+\par\vspace{2mm}
+\opc{A}{$3.18$}\quad\opc{B}{$3.09$}\quad\opc{C}{$7.50$}\quad\opc{D}{$3.20$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El total sube $5.0 - 0.5 = 4.5$ puntos; repartidos entre $25$ estudiantes son
+  $4.5 \div 25 = 0.18$. La media pasa de $3.0$ a $3.18$.}
+\trampa{zcoral}{\textbf{B} divide la corrección entre $50$, como si fueran dos notas cambiadas.}
+\trampa{zcoral}{\textbf{C} suma los $4.5$ puntos a la media sin repartirlos: un error grande que se descarta solo, porque
+  una nota media no puede pasar de $5.0$.}
+\trampa{zcoral}{\textbf{D} suma la nota nueva, $5.0 \div 25 = 0.2$, pero olvida quitar la nota equivocada.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\ejercicios{Las respuestas a los problemas con número impar están al final del libro.}
+\begin{problemas}
+\iniciaprobs
+\grupo{En los problemas 1 a 6 halle la media, la mediana y la moda de los datos.}
+\begin{probs}
+  \item $7,\; 3,\; 9,\; 3,\; 8$
+  \item $12,\; 15,\; 11,\; 15,\; 18,\; 13$
+  \item $2.5,\; 4.0,\; 3.5,\; 4.0,\; 3.0,\; 4.5,\; 3.5$
+  \item $0,\; 0,\; 5,\; 1,\; 0,\; 2,\; 3,\; 1$
+  \item $-4,\; 2,\; -1,\; 5,\; -2$
+  \item $150,\; 160,\; 155,\; 158,\; 162,\; 150,\; 165,\; 160$
+\end{probs}
+\grupo{En los problemas 7 a 10 use que el total es $n$ veces la media.}
+\begin{probs}
+  \item Las notas $3.2$, $4.1$ y $x$ tienen media $3.5$. Halle $x$.
+  \item Cinco números tienen media $12$. Cuatro de ellos son $10$, $14$, $9$ y $15$. ¿Cuál es el quinto?
+  \item La media de seis datos es $20$. Se quita uno y la media de los cinco que quedan es $18$. ¿Qué dato se quitó?
+  \item La media de ocho datos es $15$. Si se agrega el dato $24$, ¿cuál es la nueva media?
+\end{probs}
+\grupo{En los problemas 11 a 14 use la media ponderada.}
+\begin{probs}
+  \item Talleres $25\,\%$, quices $25\,\%$ y examen final $50\,\%$. Andrés sacó $4.0$, $3.0$ y $2.8$. ¿Cuál es su nota?
+  \item Lleva $3.5$ en el $60\,\%$ del curso. ¿Qué nota necesita en el $40\,\%$ restante para terminar con $3.0$?
+  \item Un grupo de $15$ jóvenes tiene edad media de $16$ años y otro de $10$ tiene media de $17$. ¿Cuál es la edad media de los $25$?
+  \item Un café vendió $40$ tintos a $\$2\,000$ y $10$ capuchinos a $\$5\,000$. ¿Cuál fue el precio medio por bebida?
+\end{probs}
+\grupo{En los problemas 15 a 18 use la tabla: libros leídos en el año por $30$ estudiantes.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}c|ccccc@{}}\toprule
+Libros & 0 & 1 & 2 & 3 & 4 \\ \midrule Estudiantes & 3 & 7 & 10 & 6 & 4 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item Halle la media.
+  \item Halle la mediana.
+  \item Halle la moda.
+  \item ¿Qué porcentaje de los estudiantes leyó más libros que la media?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Seis empleados ganan $1.8$ millones al mes y el gerente $9$ millones. Halle la media y la mediana. ¿Cuál describe
+    mejor el salario de un empleado?
+  \item Un bus tardó $18$, $22$, $20$, $45$ y $19$ minutos en cinco días; el de $45$ fue por un trancón. Compare la media y la
+    mediana y explique la diferencia.
+  \item Un ciclista recorre $60$~km a $20$~km/h y luego otros $60$~km a $30$~km/h. ¿Cuál fue su velocidad media en todo el
+    recorrido? (Ayuda: no es $25$~km/h.)
+  \item Una zapatería vendió en una mañana las tallas $37, 38, 38, 39, 38, 40, 41, 38, 39$. ¿Qué medida le dice qué talla
+    pedir de nuevo? ¿Cuánto vale?
+  \item El promedio de un curso de $40$ estudiantes es $3.6$. Si $10$ de ellos sacaron $4.5$, ¿cuál es el promedio de los
+    otros $30$?
+  \item La temperatura media de lunes a sábado fue $21\,^{\circ}$C. Con el domingo, la media de la semana subió a
+    $22\,^{\circ}$C. ¿Qué temperatura hubo el domingo?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un conjunto de datos tiene media $40$ y mediana $38$. Si se suman $5$ puntos a cada dato, la nueva media y la nueva
+    mediana son
+    \abcd{$45$ y $43$}{$45$ y $38$}{$40$ y $43$}{$45$ y $45$}
+  \item En una familia de cuatro personas la edad media es $20$ años. Nace un bebé. La edad media de la familia pasa a ser
+    \abcd{$16$ años}{$20$ años}{$25$ años}{$19$ años}
+  \item Para los datos $3, 5, 5, 7, 30$ es correcto afirmar que
+    \abcd{la media es mayor que la mediana}{la moda es mayor que la media}{la mediana es $7$}{quitar el $30$ no cambia la media}
+  \item La sede Norte tiene $30$ estudiantes con media $70$ y la sede Sur $70$ con media $60$. La media de las dos sedes es
+    \abcd{$63$}{$65$}{$67$}{$130$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la media de una lista ser mayor que todos sus datos? Explique por qué.
+  \item Escriba cinco números enteros que tengan media $6$, mediana $4$ y moda $4$.
+  \item ¿Qué les pasa a la media, la mediana y la moda si cada dato se multiplica por $3$?
+  \item Pedro afirma: «Si la media de un curso es $3.0$, la mitad del curso sacó más de $3.0$». Dé un contraejemplo.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+% MUESTRA DE LECTURA CRÍTICA
+% =====================================================================
+\clearpage\libro{2}{Lectura Crítica}
+\setcounter{capitulo}{1}\def\zcaptit{Lo que dice el texto}\setcounter{seccion}{0}\setcounter{page}{4}
+\seccion{Datos e ideas del texto}
+\begin{entrada}
+\begin{repaso}
+  \item Qué es un párrafo y dónde empieza cada uno.
+  \item Sinónimos: la misma idea dicha con otras palabras.
+\end{repaso}
+\introduccion Muchas preguntas del examen no piden opinar ni adivinar: piden encontrar lo que el texto \emph{dice}. Parece lo
+más fácil, y es donde más puntos se pierden, porque las opciones repiten palabras del texto con el sentido cambiado. Esta
+sección enseña a ubicar un dato, a separarlo de la idea principal y a reconocerlo cuando aparece con otras palabras.
+\end{entrada}
+
+\tema{Un texto para trabajar} Lea el texto con lápiz en la mano. Los números de la izquierda cuentan los renglones: en el
+examen no aparecen, pero aquí sirven para señalar dónde está cada cosa.
+
+\newcounter{renglon}
+\newcommand{\rg}[1]{\stepcounter{renglon}\noindent\llap{\makebox[8mm][l]{\zsf\tiny\color{zgris}\ifnum\numexpr\value{renglon}-(\value{renglon}/5)*5\relax=0 \therenglon\fi}}#1\par}
+\begin{tcolorbox}[enhanced,sharp corners,boxrule=0pt,frame hidden,colback=zhielo!8,borderline west={.6pt}{0pt}{zazul},left=9mm,right=4mm,top=3mm,bottom=3mm]
+{\zsf\bfseries\color{znoche}La sombra que enfría}\par\vspace{2mm}\small\setlength{\parskip}{0pt}
+\rg{En una tarde de marzo, dos calles del mismo barrio pueden estar a}
+\rg{temperaturas muy distintas. La diferencia no está en el sol, que es el}
+\rg{mismo para ambas, sino en lo que hay en el andén. Una calle con árboles}
+\rg{grandes puede estar hasta cuatro grados más fresca que otra cubierta}
+\rg{solo de cemento y asfalto.}
+\rg{\hspace*{5mm}El árbol enfría de dos maneras. La primera es evidente: su copa}
+\rg{detiene la luz antes de que llegue al pavimento, que de otro modo la}
+\rg{guardaría como calor y la devolvería durante la noche. La segunda se ve}
+\rg{menos. Las hojas sueltan agua al aire, y para evaporarse esa agua toma}
+\rg{calor del entorno, como el sudor sobre la piel.}
+\rg{\hspace*{5mm}Por eso no da igual cualquier árbol. Una palma ofrece poca sombra;}
+\rg{un guayacán joven tarda años en dar la que promete. Quienes planean una}
+\rg{ciudad no eligen solo por la belleza de la flor, sino por el tamaño de}
+\rg{la copa y el agua que la especie necesita para seguir viva en temporada}
+\rg{seca.}
+\end{tcolorbox}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\l/\c in {24/36/zgris,20/36/zgris,16/30/zverde,12/36/zgris,8/24/zambar,4/36/zgris}{\draw[\c!60,line width=1.6pt,line cap=round] (0,\y)--(\l,\y);}
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (31,16) {idea};
+  \node[font=\zsf\tiny,text=zambar,anchor=west] at (25,8) {dato};
+\end{tikzpicture}}{En cada párrafo hay una frase que lo resume y otras que la apoyan con datos.}
+
+\begin{definicion}{Dato explícito}
+Un \textbf{dato explícito} es una información que el texto escribe con todas sus letras: una cifra, un nombre, una causa
+o una característica. Se puede señalar con el dedo en uno o dos renglones.
+\end{definicion}
+
+\begin{definicion}{Idea principal de un párrafo}
+La \textbf{idea principal} de un párrafo es la afirmación que las demás frases explican, apoyan o ilustran. Si se borra,
+el párrafo queda como una lista de datos sueltos.
+\end{definicion}
+
+\begin{ejemplo}{Ubicar un dato y su idea}
+Según el texto, ¿por qué las hojas de un árbol ayudan a bajar la temperatura?
+
+\solucion La pregunta dice «según el texto»: la respuesta está escrita, no hay que suponerla. La palabra «hojas» lleva al
+segundo párrafo, renglones 9 y 10: las hojas \emph{sueltan agua al aire} y esa agua \emph{toma calor del entorno} al
+evaporarse. Ese es el dato. La idea principal del párrafo es otra, la del renglón 6: «el árbol enfría de dos maneras»; el
+dato de las hojas es la segunda de esas dos maneras.
+
+Una opción tramposa diría «porque las hojas detienen la luz del sol». Usa palabras del texto, pero esa es la \emph{primera}
+manera y la hace la copa, no el agua de las hojas. Antes de marcar, vuelva al renglón y compare palabra por palabra. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En el examen la opción correcta casi nunca copia el texto: lo dice con otras palabras. Desconfíe de la opción que
+    repite una frase exacta pero la pega a otra pregunta.
+  \item «Hasta cuatro grados» (renglón 4) no es lo mismo que «cuatro grados»: es un máximo. Los cuantificadores (siempre,
+    hasta, casi, algunos) son el lugar favorito de las trampas.
+\end{enumerate}
+\end{comentarios}
+
+% =====================================================================
+% RESPUESTAS
+% =====================================================================
+\clearpage\libro{1}{Matemáticas}\setcounter{capitulo}{1}\def\zcaptit{Datos y gráficas}\setcounter{seccion}{2}\def\zsectit{Respuestas}
+\setcounter{page}{401}
+\noindent\begin{tikzpicture}[overlay]
+  \fill[zhielo!45] (-47mm,0) rectangle (9mm,11mm);
+  \draw[zcoral,line width=.6pt] (-47mm,11mm)--(\textwidth,11mm) (-47mm,0)--(\textwidth,0);
+  \node[anchor=west,font=\zsf\zligera\fontsize{19}{19}\selectfont,text=znoche] at (-40mm,5.5mm) {\zcaps{Respuestas a los problemas impares}};
+\end{tikzpicture}\par\vspace{17mm}
+\begin{multicols}{2}\small\setlength{\parindent}{0pt}
+{\zsf\bfseries\color{zazul}Ejercicios 1.2, página 22}\par\vspace{1mm}
+\newcommand{\rs}[2]{\textbf{#1.}~#2\par\vspace{1.2mm}}
+\rs{1}{$\bar{x} = 6$, $Me = 7$, $Mo = 3$}
+\rs{3}{$\bar{x} = 25 \div 7 \approx 3.57$, $Me = 3.5$; dos modas: $3.5$ y $4.0$}
+\rs{5}{$\bar{x} = 0$, $Me = -1$, no hay moda}
+\rs{7}{$x = 3.2$}
+\rs{9}{$120 - 90 = 30$}
+\rs{11}{$1.0 + 0.75 + 1.4 = 3.15$}
+\rs{13}{$(240 + 170) \div 25 = 16.4$ años}
+\rs{15}{$61 \div 30 \approx 2.03$ libros}
+\rs{17}{$Mo = 2$ libros}
+\rs{19}{$\bar{x} = 19.8 \div 7 \approx 2.83$ millones y $Me = 1.8$ millones; la mediana, porque el salario del gerente jala la media.}
+\rs{21}{Tarda $3 + 2 = 5$ horas en $120$~km: $24$~km/h. Pesa más el tramo lento porque dura más tiempo.}
+\rs{23}{$(144 - 45) \div 30 = 3.3$}
+\rs{25}{A. Sumar $5$ a cada dato suma $5$ a la media y a la mediana.}
+\rs{27}{A. $\bar{x} = 10$ y $Me = 5$: el $30$ jala la media.}
+\rs{29}{No. Si todos los datos son menores o iguales que el mayor, $M$, la suma es a lo sumo $nM$ y la media a lo sumo $M$.
+  Solo es igual a $M$ cuando todos los datos son iguales.}
+\rs{31}{Las tres quedan multiplicadas por $3$.}
+\end{multicols}
+
+\end{document}
