@@ -239,7 +239,7 @@ function ruta() {
   scrollTo(0, 0);
 }
 // Los filtros viven en la dirección (#estudiantes?estado=pago&q=ana): al recargar o compartir el enlace se ve lo mismo.
-const FILTROS = () => ({ estudiantes: [fil, { orden: 'reciente' }], codigos: [filC, {}] });
+const FILTROS = () => ({ estudiantes: [fil, { orden: 'reciente' }], codigos: [filC, { ver: 'inst' }] });
 function filtrosDeUrl(name, qs) {
   const [f, def] = FILTROS()[name] || []; if (!f || qs == null) return;
   const p = new URLSearchParams(qs); for (const k of Object.keys(f)) f[k] = p.get(k) ?? def[k] ?? '';
@@ -466,39 +466,92 @@ function dlgCodigo(pre = {}, hecho) {
     };
   });
 }
-const filC = { q: '', estado: '' };
+const filC = { ver: 'inst', q: '', estado: '', inst: '', curso: '', desde: '', hasta: '' };
+// Los códigos van separados (spec 2026-11-30-codigos-separados): por institución, los de clientes y los demás (admin/codigos.js).
+async function codCarga() {
+  const [ks, lista, pagos, mapa] = await Promise.all([admin('codigos'), instAdm('lista').catch(() => null), admin('pagos').catch(() => null),
+    sb.rpc('codigos_de_institucion').then(x => x, error => ({ error })), base()]);
+  const is = (lista || {}).instituciones || [], completo = !mapa.error && Array.isArray(mapa.data);
+  let insts = completo ? codInstituciones(is, mapa.data) : null;
+  // Mientras la consulta nueva no esté en la base: los estudiantes salen del panel que ve el gestor, institución por institución.
+  if (!insts) insts = await Promise.all(is.map(async i => { const r = await sb.rpc('institucion', { p_accion: 'panel', p: { institucion: i.id } }).then(x => x, error => ({ error })); return { id: i.id, nombre: i.nombre, ciudad: i.ciudad, gestores: i.gestores, estudiantes: r.error ? null : r.data.estudiantes }; }));
+  const sin = insts.filter(i => !i.estudiantes).map(i => i.nombre);
+  return { ks, insts, completo, pagos: pagos || [], falta: [!lista && 'las instituciones', !pagos && 'las compras', sin.length && `los estudiantes de ${sin.join(', ')}`].filter(Boolean) };
+}
+// Al guardar en un diálogo se vuelve a cargar y se queda donde estaba.
+let codY = 0;
+const codRecarga = () => { codY = scrollY; vCodigos(); };
 function vCodigos() {
-  carga(() => admin('codigos'), ks => {
+  carga(codCarga, ({ ks, insts, pagos, falta, completo }) => {
     const est = k => (k.bloqueado || k.usado_bloqueado ? 'pausa' : k.usado_por ? 'usado' : 'libre');
     const E = { libre: ['ok', 'Sin estrenar'], usado: ['', 'En uso'], pausa: ['bad', 'En pausa'] };
-    view.innerHTML = `<div class="pn-head"><h1>Códigos</h1><button class="btn main" type="button" data-gen>Crear código</button></div>
-      <p class="pn-count">El código es la cuenta: para vender, activa el curso en el código que la persona ya tiene. Así conserva su avance.</p>
-      <div class="pn-filters dos"><label class="fld"><span>Buscar</span><input type="search" name="q" placeholder="Código, nombre, celular o nota" value="${esc(filC.q)}"></label><label class="fld"><span>Estado</span><select name="estado"><option value="">Todos</option>${Object.entries(E).map(([i, v]) => `<option value="${i}"${filC.estado === i ? ' selected' : ''}>${v[1]}</option>`).join('')}</select></label></div><div class="pn-list"></div>`;
+    const S = codSeparar(ks, insts, pagos), nInst = S.inst.reduce((t, i) => t + i.gestor.length + i.docente.length + i.estudiante.length, 0), hoy = codDia(new Date().toISOString());
+    if (!['inst', 'clientes', 'otros'].includes(filC.ver)) filC.ver = 'inst';
+    if (filC.inst && !S.inst.some(i => i.id === filC.inst)) filC.inst = '';
+    if (filC.curso && !CURSOS.some(c => c.id === filC.curso)) filC.curso = '';
+    const VER = [['inst', 'Instituciones', nInst], ['clientes', 'Clientes', S.clientes.length], ['otros', 'Otros', S.otros.length]];
+    const NOTA = { inst: 'Códigos que entregó cada institución, separados por papel.', clientes: 'Quienes compraron un curso por su cuenta. Arriba, lo más reciente.', otros: 'Sin compra y fuera de una institución: pruebas y códigos aún sin curso.' };
+    const sel = (nombre, rot, xs, actual) => `<label class="fld"><span>${rot}</span><select name="${nombre}">${xs.map(([v, t]) => `<option value="${esc(v)}"${actual === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+    const filtros = () => `<div class="pn-filters ${filC.ver === 'clientes' ? 'cod-5' : filC.ver === 'inst' ? 'tres' : 'dos'}"><label class="fld"><span>Buscar</span><input type="search" name="q" placeholder="Código, nombre, celular o nota" value="${esc(filC.q)}"></label>
+      ${filC.ver === 'inst' ? sel('inst', 'Institución', [['', 'Todas'], ...S.inst.map(i => [i.id, i.nombre])], filC.inst) : ''}${filC.ver === 'clientes' ? `${sel('curso', 'Curso', [['', 'Todos los cursos'], ...CURSOS.map(c => [c.id, c.nombre])], filC.curso)}<label class="fld"><span>Desde</span><input type="date" name="desde" value="${esc(filC.desde)}" max="${hoy}"></label><label class="fld"><span>Hasta</span><input type="date" name="hasta" value="${esc(filC.hasta)}" max="${hoy}"></label>` : ''}
+      ${sel('estado', 'Estado', [['', 'Todos'], ...Object.entries(E).map(([i, v]) => [i, v[1]])], filC.estado)}</div>
+      ${filC.ver === 'clientes' ? `<div class="cod-atajos" role="group" aria-label="Fecha de compra">${[['todo', 'Todo'], ['7', 'Últimos 7 días'], ['30', 'Últimos 30 días'], ['mes', 'Este mes']].map(([a, t]) => { const r = codRango(a, hoy), on = r.desde === filC.desde && r.hasta === filC.hasta; return `<button type="button" data-rango="${a}" aria-pressed="${on}">${t}</button>`; }).join('')}</div>` : ''}`;
+    const cumple = x => { const k = x.k, q = filC.q.trim().toLowerCase(), c = limpiaCodigo(q); return (!filC.estado || est(k) === filC.estado) && (!q || `${x.persona} ${x.grupo} ${k.nombre} ${k.usado_nombre || ''} ${k.celular} ${k.nota}`.toLowerCase().includes(q) || (c.length >= 3 && k.codigo.includes(c))); };
     const conc = k => (k.usado_por ? k.accesos.map(a => pillAcceso(a)).join('') : k.concede.map(x => `<span class="pill ${x.tipo === 'pago' ? 'ok' : 'warn'}">${esc(curso(x.curso).nombre)}: ${x.tipo === 'pago' ? diasTexto(x.dias) : `prueba${x.dias ? ` ${diasTexto(x.dias)}` : ''}`}</span>`).join(''));
-    const pinta = () => {
-      const q = filC.q.trim().toLowerCase(), c = limpiaCodigo(q);
-      const rows = ks.filter(k => (!filC.estado || est(k) === filC.estado) && (!q || `${k.nombre} ${k.usado_nombre || ''} ${k.celular} ${k.nota}`.toLowerCase().includes(q) || (c.length >= 3 && k.codigo.includes(c))));
-      $('.pn-list', view).innerHTML = tabla([{ t: 'Código' }, { t: 'Estado' }, { t: 'Para' }, { t: 'Cursos' }, { t: 'Creado' }, { t: '' }], rows.map(k => `<tr><td class="pn-main"><span class="pn-code">${muestraCodigo(k.codigo)}</span></td>${td('Estado', `<span class="pill ${E[est(k)][0]}">${E[est(k)][1]}</span>`)}
-        ${td('Para', `${k.usado_por ? `<a href="#estudiante/${k.usado_por}">${esc(k.usado_nombre || 'Sin nombre')}</a>` : esc(k.nombre || '—')}${k.celular || k.nota ? `<span class="pn-sub">${esc([k.celular, k.nota].filter(Boolean).join(', '))}</span>` : ''}`)}${td('Cursos', `<span class="pn-pills">${conc(k) || '—'}</span>`)}${td('Creado', fechaCorta(k.creado_en))}
-        ${td('', `<span class="pn-acc"><button class="btn small ghost" type="button" data-act="${k.codigo}">Activar</button><button class="btn small ghost" type="button" data-copy="${k.codigo}">Copiar</button>${k.usado_por ? '' : waA(k.celular, WA.envio({ nombre: k.nombre, codigo: k.codigo, cursos: nombres(k.concede.map(x => x.curso)), prueba: k.concede.every(x => x.tipo === 'prueba'), dias: (k.concede[0] || {}).dias, url: APP }), 'Enviar')}<button class="btn small ghost" type="button" data-mas="${k.codigo}" aria-label="Más opciones de ${muestraCodigo(k.codigo)}">Más</button></span>`, 'pn-num')}</tr>`), ks.length ? 'Ningún código coincide.' : 'Aún no hay códigos. Crea el primero.');
-      const de = c2 => ks.find(k => k.codigo === c2);
-      $$('[data-copy]', view).forEach(b => { b.onclick = () => copiar(muestraCodigo(b.dataset.copy)); });
-      $$('[data-act]', view).forEach(b => { b.onclick = () => { const k = de(b.dataset.act); dlgActivar({ codigo: k.usado_por ? '' : k.codigo, usuarios: k.usado_por ? [k.usado_por] : [], nombre: k.usado_nombre || k.nombre, celular: k.celular, sel: k.concede.map(x => x.curso).slice(0, 1), titulo: 'Activar en este código' }, vCodigos); }; });
-      $$('[data-mas]', view).forEach(b => { b.onclick = () => dlgMas(de(b.dataset.mas)); });
+    // Una fila. inst: de una institución (no se activan cursos sueltos ni se envía el mensaje de venta).
+    const fila = (x, { inst = false, grupo = false } = {}) => { const k = x.k; return `<tr><td class="pn-main"><span class="pn-code">${muestraCodigo(k.codigo)}</span></td>${td('Estado', `<span class="pill ${E[est(k)][0]}">${E[est(k)][1]}</span>`)}
+        ${td(inst ? 'Persona' : 'Para', `${k.usado_por ? `<a href="#estudiante/${k.usado_por}">${esc(x.persona || 'Sin nombre')}</a>` : esc(x.persona || '—')}${!inst && (k.celular || k.nota) ? `<span class="pn-sub">${esc([k.celular, k.nota].filter(Boolean).join(', '))}</span>` : ''}`)}${grupo ? td('Grupo', esc(x.grupo || '—')) : ''}${inst ? '' : td('Cursos', `<span class="pn-pills">${conc(k) || (x.cursos.map(c => `<span class="pill">${esc(curso(c).nombre)}</span>`).join('') || '—')}</span>`)}${td(filC.ver === 'clientes' ? 'Compra' : 'Creado', fechaCorta(x.fecha))}
+        ${td('', `<span class="pn-acc">${inst ? '' : `<button class="btn small ghost" type="button" data-act="${k.codigo}">Activar</button>`}<button class="btn small ghost" type="button" data-copy="${k.codigo}">Copiar</button>${inst || k.usado_por ? '' : waA(k.celular, WA.envio({ nombre: k.nombre, codigo: k.codigo, cursos: nombres(k.concede.map(c => c.curso)), prueba: k.concede.every(c => c.tipo === 'prueba'), dias: (k.concede[0] || {}).dias, url: APP }), 'Enviar')}<button class="btn small ghost" type="button" data-mas="${k.codigo}" aria-label="Más opciones de ${muestraCodigo(k.codigo)}">Más</button></span>`, 'pn-num')}</tr>`; };
+    const ROLES = [['gestor', 'Gestor', 'gestor'], ['docente', 'Docentes', 'docentes'], ['estudiante', 'Estudiantes', 'estudiantes']];
+    const deInst = () => {
+      const hayFiltro = filC.q.trim() || filC.estado;
+      const cajas = S.inst.filter(i => !filC.inst || i.id === filC.inst).map(i => {
+        const ver = Object.fromEntries(ROLES.map(([r]) => [r, i[r].filter(cumple)])), n = ROLES.reduce((t, [r]) => t + ver[r].length, 0), libres = ROLES.reduce((t, [r]) => t + ver[r].filter(x => est(x.k) === 'libre').length, 0);
+        if (hayFiltro && !n) return '';
+        return `<details class="cod-inst" data-inst="${esc(i.id)}"${codCerradas.has(i.id) && !hayFiltro ? '' : ' open'}><summary><span><b>${esc(i.nombre)}</b><small>${esc(i.ciudad || 'Sin ciudad')}</small></span><span class="cod-n">${n} ${n === 1 ? 'código' : 'códigos'}${libres ? `, ${libres} sin estrenar` : ''}</span></summary>
+          ${ROLES.map(([r, t, plural]) => `<section class="cod-rol"><h3>${t}<span>${ver[r].length}</span></h3>${r === 'estudiante' && i.sinEstudiantes ? '<p class="pn-state bad">No se pudieron cargar sus estudiantes. Vuelve a entrar en un momento.</p>' : tabla([{ t: 'Código' }, { t: 'Estado' }, { t: 'Persona' }, ...(r === 'gestor' ? [] : [{ t: r === 'docente' ? 'Grupos' : 'Grupo' }]), { t: 'Creado' }, { t: '' }], ver[r].map(x => fila(x, { inst: true, grupo: r !== 'gestor' })), `Sin códigos de ${plural}${hayFiltro ? ' con estos filtros' : ''}.`)}</section>`).join('')}</details>`;
+      }).join('');
+      return cajas || `<p class="pn-state">${S.inst.length ? 'Ningún código coincide.' : 'Aún no hay instituciones.'}</p>`;
     };
-    $$('.pn-filters [name]', view).forEach(x => { x.oninput = () => { filC[x.name] = x.value; filtrosAUrl('codigos'); pinta(); }; }); filtrosAUrl('codigos');
-    $('[data-gen]', view).onclick = () => dlgCodigo({}, vCodigos);
-    pinta();
+    const lista = () => {
+      if (filC.ver === 'inst') return deInst();
+      const filas = (filC.ver === 'clientes' ? codClientes(S.clientes, filC) : S.otros).filter(cumple);
+      return `<p class="pn-count" role="status">${filas.length} ${filas.length === 1 ? 'código' : 'códigos'}</p>${tabla([{ t: 'Código' }, { t: 'Estado' }, { t: 'Para' }, { t: 'Cursos' }, { t: filC.ver === 'clientes' ? 'Compra' : 'Creado' }, { t: '' }], filas.map(x => fila(x)), 'Ningún código coincide.')}`;
+    };
+    const de = c2 => ks.find(k => k.codigo === c2);
+    const pinta = () => {
+      $('.pn-list', view).innerHTML = lista();
+      $$('[data-copy]', view).forEach(b => { b.onclick = () => copiar(muestraCodigo(b.dataset.copy)); });
+      $$('[data-act]', view).forEach(b => { b.onclick = () => { const k = de(b.dataset.act); dlgActivar({ codigo: k.usado_por ? '' : k.codigo, usuarios: k.usado_por ? [k.usado_por] : [], nombre: k.usado_nombre || k.nombre, celular: k.celular, sel: k.concede.map(x => x.curso).slice(0, 1), titulo: 'Activar en este código' }, codRecarga); }; });
+      $$('[data-mas]', view).forEach(b => { b.onclick = () => dlgMas(de(b.dataset.mas)); });
+      $$('.cod-inst', view).forEach(d => { d.ontoggle = () => codCerradas[d.open ? 'delete' : 'add'](d.dataset.inst); });
+    };
+    const arma = () => {
+      view.innerHTML = `<div class="pn-head"><h1>Códigos</h1><button class="btn main" type="button" data-gen>Crear código</button></div>
+        <p class="pn-count">El código es la cuenta: para vender, activa el curso en el código que la persona ya tiene. Así conserva su avance.</p>
+        ${falta.length ? `<p class="pn-state bad">No se pudieron cargar ${falta.join(' ni ')}: la separación puede estar incompleta. Vuelve a entrar en un momento.</p>` : ''}
+        <div class="cod-ver" role="group" aria-label="Qué códigos ver">${VER.map(([v, t, n]) => `<button type="button" data-ver="${v}" aria-pressed="${filC.ver === v}">${t}<b>${n}</b></button>`).join('')}</div>
+        <p class="pn-count">${NOTA[filC.ver]}${filC.ver === 'inst' && !completo ? ' Por ahora, los códigos de estudiantes retirados, en pausa o con cuenta propia salen en «Clientes» u «Otros».' : ''}</p>${filtros()}<div class="pn-list"></div>`;
+      $$('[data-ver]', view).forEach(b => { b.onclick = () => { filC.ver = b.dataset.ver; filtrosAUrl('codigos'); arma(); $(`[data-ver="${filC.ver}"]`, view).focus(); }; });
+      $$('.pn-filters [name]', view).forEach(x => { x.oninput = () => { filC[x.name] = x.value; filtrosAUrl('codigos'); marcaRango(); pinta(); }; });
+      $$('[data-rango]', view).forEach(b => { b.onclick = () => { Object.assign(filC, codRango(b.dataset.rango, hoy)); filtrosAUrl('codigos'); $('[name=desde]', view).value = filC.desde; $('[name=hasta]', view).value = filC.hasta; marcaRango(); pinta(); }; });
+      $('[data-gen]', view).onclick = () => dlgCodigo({}, codRecarga);
+      pinta();
+    };
+    const marcaRango = () => $$('[data-rango]', view).forEach(b => { const r = codRango(b.dataset.rango, hoy); b.setAttribute('aria-pressed', r.desde === filC.desde && r.hasta === filC.hasta); });
+    filtrosAUrl('codigos'); arma();
+    if (codY) { scrollTo(0, codY); codY = 0; }
   });
 }
+const codCerradas = new Set();   // instituciones que se plegaron: siguen así al repintar
 function dlgMas(k) {
   ventana(`<form class="pn-form1"><h2 class="pn-code">${muestraCodigo(k.codigo)}</h2><label class="fld"><span>Nombre</span><input name="nombre" maxlength="80" value="${esc(k.nombre)}"></label><label class="fld"><span>Celular</span><input name="celular" maxlength="30" value="${esc(k.celular)}"></label><label class="fld"><span>Nota</span><input name="nota" maxlength="200" value="${esc(k.nota)}"></label>
     <div class="pn-acc"><button class="btn small ghost" type="button" data-p>${k.bloqueado ? 'Reanudar código' : 'Pausar código'}</button><button class="btn small ghost" type="button" data-r>Cambiar código</button>${k.usado_por ? '' : '<button class="btn small ghost danger" type="button" data-b>Eliminar código</button>'}</div>
     <div class="pn-pie"><button class="btn ghost" type="button" data-cerrar>Cerrar</button><button class="btn main" type="submit">Guardar</button></div></form>`, d => {
-    $('form', d).onsubmit = e => { e.preventDefault(); ocupado($('[type=submit]', d), async () => { await admin('codigo_editar', { codigo: k.codigo, ...Object.fromEntries(new FormData(e.target)) }); d.close(); toast('Guardado'); vCodigos(); }); };
-    $('[data-p]', d).onclick = e => ocupado(e.currentTarget, async () => { await admin('codigo_editar', { codigo: k.codigo, bloqueado: !k.bloqueado }); d.close(); toast(k.bloqueado ? 'Código reanudado' : 'Código en pausa'); vCodigos(); });
-    $('[data-r]', d).onclick = e => { const b = e.currentTarget; renovar(b, k.codigo, { nombre: k.usado_nombre || k.nombre, telefono: k.celular }, () => { d.close(); vCodigos(); }); };
-    $('[data-b]', d)?.addEventListener('click', async e => { const b = e.currentTarget; if (await confirma({ titulo: '¿Eliminar este código?', texto: 'Nadie lo ha estrenado. Si ya lo enviaste, dejará de servir.', ok: 'Eliminar', peligro: true })) ocupado(b, async () => { await admin('codigo_borrar', { codigo: k.codigo }); d.close(); toast('Código eliminado'); vCodigos(); }); });
+    $('form', d).onsubmit = e => { e.preventDefault(); ocupado($('[type=submit]', d), async () => { await admin('codigo_editar', { codigo: k.codigo, ...Object.fromEntries(new FormData(e.target)) }); d.close(); toast('Guardado'); codRecarga(); }); };
+    $('[data-p]', d).onclick = e => ocupado(e.currentTarget, async () => { await admin('codigo_editar', { codigo: k.codigo, bloqueado: !k.bloqueado }); d.close(); toast(k.bloqueado ? 'Código reanudado' : 'Código en pausa'); codRecarga(); });
+    $('[data-r]', d).onclick = e => { const b = e.currentTarget; renovar(b, k.codigo, { nombre: k.usado_nombre || k.nombre, telefono: k.celular }, () => { d.close(); codRecarga(); }); };
+    $('[data-b]', d)?.addEventListener('click', async e => { const b = e.currentTarget; if (await confirma({ titulo: '¿Eliminar este código?', texto: 'Nadie lo ha estrenado. Si ya lo enviaste, dejará de servir.', ok: 'Eliminar', peligro: true })) ocupado(b, async () => { await admin('codigo_borrar', { codigo: k.codigo }); d.close(); toast('Código eliminado'); codRecarga(); }); });
   });
 }
 
