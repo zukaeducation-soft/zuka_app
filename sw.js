@@ -17,7 +17,7 @@ const VERSION = 'zuka-v474';
 // al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
 // y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.2601c02614.js","js/paquetes/zuka-a2.f1eb11b5eb.js","js/paquetes/zuka-a3.f44580c9bd.js","js/paquetes/zuka-a4.d67f040993.js","js/paquetes/zuka-a5.8834bf6636.js","js/paquetes/zuka-a6.4536cd4a3d.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.2601c02614.js","js/paquetes/zuka-a2.f1eb11b5eb.js","js/paquetes/zuka-a3.f44580c9bd.js","js/paquetes/zuka-a4.d67f040993.js","js/paquetes/zuka-a5.7275baf642.js","js/paquetes/zuka-a6.3021a74a7c.js"];
 const DIFERIDOS = ["js/paquetes/zuka-comun.6541d9be89.js","js/paquetes/zuka-comun2.2a21c65417.js","js/paquetes/zuka-algebra.78846c9153.js","js/paquetes/zuka-trig.40c8618f02.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.49b8864a1b.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.041da13091.js","js/paquetes/zuka-preicfes.0d77e2c769.js","js/paquetes/zuka-preicfes2.66a48c8da1.js","js/paquetes/zuka-preicfes3.5217b545b9.js"];
 const DATOS = ["js/paquetes/zuka-d-algebra.c04c36e771.js","js/paquetes/zuka-d-trig.26a1bc95f0.js","js/paquetes/zuka-d-calc.b7dc879e32.js","js/paquetes/zuka-d-geo.2a8dddbdb3.js","js/paquetes/zuka-d-euc.1a169c5355.js","js/paquetes/zuka-d-preuda.31acf2ccd4.js","js/paquetes/zuka-d-preicfes.c1bc14c3bd.js","js/paquetes/zuka-d-otros.c2122b90ab.js"];
 // </paquetes>

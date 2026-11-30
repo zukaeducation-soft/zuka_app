@@ -76,15 +76,17 @@ function sbCalor(horas, grupos) {
 }
 
 // ---------------------------------------------------------------- datos
+// Con p.meta es un cambio: si falla, se lanza el error y el tablero queda como estaba.
 async function cargaSaber(p = {}) {
-  SB = null;
+  const cambia = 'meta' in p;
+  if (!cambia) SB = null;
   if (!D.cursos.some(c => c.id === 'preicfes')) return;
   try {
     let r;
     if (DEMO) r = await (await demo)('saber', p);
     else { const x = await sb.rpc('inst_saber', { p: INST ? { ...p, institucion: INST } : p }); if (x.error) throw x.error; r = x.data; }
     if (r) SB = { ...r, nacional: saberNacional(r.nacional), u: sbUltimos(r.resultados || []) };
-  } catch (e) { if (!/PGRST202|42883/.test(e.code || '')) console.error(e); }   // sin la migración (o si falla), el portal sigue como antes
+  } catch (e) { if (cambia) throw e; if (!/PGRST202|42883/.test(e.code || '')) console.error(e); }   // sin la migración (o si falla), el portal sigue como antes
 }
 const sbTitulo = prueba => SB.titulos?.[prueba] || (prueba === 'icf-diag' ? 'Prueba diagnóstica' : prueba.replace(/^icf-sim-(\d+)$/, 'Simulacro $1'));
 
@@ -95,7 +97,7 @@ const sbPromedios = gente => Object.fromEntries(SB_TODAS.map(c => [c, sbMedia(ge
 function sbPerfilH(id, comps, nombre) {
   const u = SB.u.get(id) || {}, suyos = comps.filter(c => u[c]), nal = SB.nacional, col = SB.colegio || {};
   const quien = nombre.split(' ')[0], todas = comps.length === 5, gl = todas ? sbGlobal(u) : null;
-  const colGl = todas ? sbMedia([...SB.u.values()].map(sbGlobal).filter(v => v != null)) : null;
+  const colGl = todas ? saberGlobal(col) : null;
   const radar = saberRadar(comps, [{ n: quien, v: sbValores(u), tipo: 'yo' }, { n: 'Promedio del colegio', v: col, tipo: 'colegio' }, { n: 'Promedio nacional', v: nal, tipo: 'pais' }]);
   const dif = (a, b) => (a == null || b == null ? '' : `<small class="${a >= b ? 'up' : 'dn'}">${a >= b ? '+' : '−'}${Math.abs(Math.round(a - b))}</small>`);
   return `<section class="pn-card sb-perfil"><div class="pn-head"><div><h2>Perfil por competencias</h2><p class="pn-count">${esc(quien)} frente al promedio del colegio y al nacional (${nal.anio}). Escala de 0 a 100.</p></div></div>
@@ -109,12 +111,12 @@ const sbCaja = (cls, tit, sub, cuerpo, der = '') => `<section class="bx-c sb-c $
 const sbMin = () => { const m = new Map(); D.uso.forEach(u => m.set(u[0], (m.get(u[0]) || 0) + u[2] / 60)); return m; };
 const sbHoras = m => (m < 60 ? `${Math.round(m)} min` : `${Math.round(m / 60)} h`);
 function sbRankingH(a) {
-  const todas = a.comps.length === 5, filas = sbRanking(a.gente, SB.u, { comps: a.comps, orden: SBV.orden, min: sbMin(), q: SBV.q }), top = filas.slice(0, 10);
+  const todas = a.comps.length === 5, area = a.comp || a.comps[0], filas = sbRanking(a.gente, SB.u, { comps: todas ? a.comps : [area], orden: SBV.orden, min: sbMin(), q: SBV.q }), top = filas.slice(0, 10);
   if (!top.length) return '<p class="bi-vacio">No hay estudiantes con ese nombre.</p>';
-  return `<div class="bi-tabla"><table class="bi-rk sb-rk"><thead><tr><th>#</th><th>Estudiante</th><th>Curso</th>${SABER_PRUEBAS.filter(p => a.comps.includes(p[0])).map(p => `<th class="bi-num" title="${p[1]}">${todas ? `<abbr title="${p[1]}">${p[2].slice(0, 5)}.</abbr>` : p[2]}</th>`).join('')}${todas ? '<th class="bi-num">Global</th>' : '<th>Nivel</th>'}<th>Progreso</th><th class="bi-num">Horas</th></tr></thead><tbody>${top.map((x, k) => { const n = todas ? null : saberNivel(a.comps[0], x.vals[a.comps[0]]); return `<tr><td>${k + 1}</td><td><span class="gs-per">${avatar(x.e.nombre)}<a href="#${a.ficha}/${x.e.id}">${esc(x.e.nombre)}</a></span></td><td><span class="bi-chip">${esc(gNom(x.e.grupo))}</span></td>${SABER_PRUEBAS.filter(p => a.comps.includes(p[0])).map(p => `<td class="bi-num">${x.vals[p[0]] ?? '—'}</td>`).join('')}${todas ? `<td class="bi-num"><span class="bi-chip sb-g">${x.puntaje ?? '—'}</span></td>` : `<td>${n ? `<span class="pd-nota n${n.n}">${n.t}</span>` : '—'}</td>`}<td><span class="bi-av">${bxBar(x.avance)}<small>${pc(x.avance)}</small></span></td><td class="bi-num">${sbHoras(x.min)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  return `<div class="bi-tabla"><table class="bi-rk sb-rk"><thead><tr><th>#</th><th>Estudiante</th><th>Curso</th>${SABER_PRUEBAS.filter(p => a.comps.includes(p[0])).map(p => `<th class="bi-num" title="${p[1]}">${todas ? `<abbr title="${p[1]}">${p[2].slice(0, 5)}.</abbr>` : p[2]}</th>`).join('')}${todas ? '<th class="bi-num">Global</th>' : '<th>Nivel</th>'}<th>Progreso</th><th class="bi-num">Horas</th></tr></thead><tbody>${top.map((x, k) => { const n = todas ? null : saberNivel(area, x.vals[area]); return `<tr><td>${k + 1}</td><td><span class="gs-per">${avatar(x.e.nombre)}<a href="#${a.ficha}/${x.e.id}">${esc(x.e.nombre)}</a></span></td><td><span class="bi-chip">${esc(gNom(x.e.grupo))}</span></td>${SABER_PRUEBAS.filter(p => a.comps.includes(p[0])).map(p => `<td class="bi-num">${x.vals[p[0]] ?? '—'}</td>`).join('')}${todas ? `<td class="bi-num"><span class="bi-chip sb-g">${x.puntaje ?? '—'}</span></td>` : `<td>${n ? `<span class="pd-nota n${n.n}">${n.t}</span>` : '—'}</td>`}<td><span class="bi-av">${bxBar(x.avance)}<small>${pc(x.avance)}</small></span></td><td class="bi-num">${sbHoras(x.min)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 // a: { gente (filas de instCalcula), comps (áreas que ve esta persona), comp (null: puntaje global), ficha ('estudiante' | 'alumno'),
-//      grupo (el filtrado, o ''), dentro (va dentro de otra rejilla .bx) }
+//      grupo (el filtrado, o ''), dentro (va dentro de otra rejilla .bx), sufijo (para los títulos) }
 function sbTablero(a) {
   const ids = new Set(a.gente.map(e => e.id)), comp = a.comp, nal = SB.nacional;
   if (!a.comps.includes(SBV.area)) SBV.area = a.comps.includes('matematicas') ? 'matematicas' : a.comps[0];
@@ -134,10 +136,12 @@ function sbTablero(a) {
     ${sbCaja('s8', 'Horarios de mayor uso', 'Intensidad de conexión por día y hora, últimos 90 días', cal.max ? `<div style="--cols:${cal.horas.length}">${biCalor(cal.horas.map(h => `${h}h`), cal.filas.map(f => ({ t: f.t, c: f.c.map(x => ({ v: x.min / cal.max, t: `${f.t} ${x.h}:00|${x.min} min de estudio` })) })))}</div><p class="pn-count">${cal.pico}</p>` : '<p class="bi-vacio">Los horarios se empiezan a registrar con el uso de la app.</p>')}
     ${sbCaja('s4', 'Alertas tempranas', 'Estudiantes que requieren acompañamiento', al.length ? `<ul class="bi-alertas">${al.slice(0, 6).map(x => `<li>${avatar(x.e.nombre)}<span><a href="#${a.ficha}/${x.e.id}">${esc(x.e.nombre)}</a><small>${esc(gNom(x.e.grupo))} · ${esc(x.por)}</small></span>${x.v != null ? `<span class="bi-chip mal">${x.v}</span>` : ''}</li>`).join('')}</ul>${al.length > 6 ? `<p class="pn-count">Y ${al.length - 6} más.</p>` : ''}` : '<p class="bi-vacio">Todos van bien.</p>')}
     ${sbCaja('s12', 'Ranking de estudiantes', `Los diez primeros según lo que elijas · ${con.length} de ${a.gente.length} con puntaje`, `<div data-sb-rk>${sbRankingH(a)}</div>`, `<div class="sb-filtro"><label><span class="pn-oculto">Buscar estudiante</span><input type="search" data-sb-q placeholder="Buscar estudiante…" value="${esc(SBV.q)}"></label><label class="gs-sel"><span class="pn-oculto">Ordenar por</span><select data-sb-orden>${[['puntaje', comp ? 'Puntaje' : 'Puntaje global'], ['horas', 'Horas de estudio'], ['avance', 'Progreso']].map(([v, t]) => `<option value="${v}"${SBV.orden === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label></div>`)}`;
-  return a.dentro ? cajas : `<div class="bx sb-tablero">${cajas}</div>`;   // dentro de otro tablero, las cajas van sueltas en su rejilla
+  const todas = a.sufijo ? cajas.replace(/<\/h2>/g, `${a.sufijo}</h2>`) : cajas;   // junto a las generales, se dice que son del Preicfes
+  return a.dentro ? todas : `<div class="bx sb-tablero">${todas}</div>`;   // dentro de otro tablero, las cajas van sueltas en su rejilla
 }
 // repinta: vuelve a dibujar la vista. El comparativo por curso lo liga cada vista (cambia su filtro de grupo).
-function sbLiga(a, repinta) {
+// cablea: false si la vista ya puso los globos en todo (para no ponerlos dos veces).
+function sbLiga(a, repinta, cablea = true) {
   const raiz = view; if (!$('.sb-c', view)) return;
   const otra = (q, k) => { const s = $(q, raiz); if (s) s.onchange = () => { SBV[k] = s.value; const y = scrollY; repinta(); scrollTo(0, y); $(q, view)?.focus({ preventScroll: true }); }; };
   otra('[data-sb-area]', 'area');
@@ -148,5 +152,5 @@ function sbLiga(a, repinta) {
   if (m) m.onclick = () => ventana(`<form class="pn-form1" novalidate><h2>Meta de puntaje global</h2><p>Se dibuja en la evolución de los simulacros. Déjala vacía para quitarla.</p><label class="fld"><span>Puntaje de 100 a 500</span><input name="meta" type="number" min="100" max="500" inputmode="numeric" value="${SB.meta || ''}"></label><div class="pn-pie"><button class="btn ghost" type="button" data-cerrar>Cancelar</button><button class="btn main" type="submit">Guardar</button></div></form>`, d => {
     const f = $('form', d); f.onsubmit = ev => { ev.preventDefault(); const t = f.meta.value.trim(), v = t ? Math.round(+t) : null; if (t && !(v >= 100 && v <= 500)) return toast('Escribe un puntaje entre 100 y 500', true); ocupado($('[type=submit]', d), async () => { await cargaSaber({ meta: v }); d.close(); repinta(); toast('Meta guardada'); }); };
   });
-  $$('.sb-c', raiz).filter(x => x.querySelector('[data-tip]')).forEach(x => biWire(x));
+  if (cablea) $$('.sb-c', raiz).filter(x => x.querySelector('[data-tip]')).forEach(x => biWire(x));
 }

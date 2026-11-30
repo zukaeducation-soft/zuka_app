@@ -78,6 +78,14 @@ test('diagnóstico: cinco áreas de 8 preguntas originales, 12 minutos cada una'
   assert.equal(A('simMin')(D, 'lectura'), 12);
 });
 
+test('diagnóstico: ni el puesto ni el largo delatan la respuesta', () => {
+  const D = A('PI_DIAG'), L = PR.flatMap(p => D.pruebas[p]);
+  assert.equal(new Set(PR.map(p => D.pruebas[p].map(q => q.r).join())).size, 5, 'cada área con su propio orden');
+  assert.ok(new Set(PR.map(p => D.pruebas[p][0].r)).size > 1);
+  const larga = L.filter(q => q.o.every((o, j) => j === q.r || o.length < q.o[q.r].length)).length;
+  assert.ok(larga <= 14, `la correcta es la más larga en ${larga} de 40`);
+});
+
 test('se guarda el primer intento y el diagnóstico no se repite', () => {
   const S = {}; app.S = S; app.save = () => {};
   const D = A('PI_DIAG'), cal = A('simIcfCalifica'), s = A('PI_SIMULACROS')[0];
@@ -97,6 +105,7 @@ test('los resultados suben a la nube, se juntan y sobreviven a «Reiniciar progr
   const a = { simIcf: { 'icf-sim-1': { lectura: res(70, 20, 40, 10) } } }, b = { simIcf: { 'icf-sim-1': { lectura: res(90, 30, 55, 5), ingles: res(50, 7) } }, reinicio: 99 };
   const m = mez(a, b).simIcf['icf-sim-1'];
   assert.equal(m.lectura.first.pct, 55); assert.equal(m.lectura.last.pct, 90); assert.equal(m.lectura.best, 90); assert.equal(m.ingles.best, 50);
+  assert.equal(mez({ simIcf: { 'icf-diag': { lectura: null } } }, { simIcf: { 'icf-diag': { lectura: res(50, 3) } } }).simIcf['icf-diag'].lectura.best, 50, 'un área vacía no rompe la mezcla');
   assert.match(read('js/app.js'), /const RESET_KEEP = \[[^\]]*'simIcf'/);
   assert.match(read('js/estado.js'), /delete S\.simIcfCurso/, 'otra cuenta no hereda una prueba en curso');
 });

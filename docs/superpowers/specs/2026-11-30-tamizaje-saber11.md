@@ -45,6 +45,14 @@ niveles, comparativo por curso, horarios de uso, alertas y ranking.
   horarios de uso (día × hora), alertas tempranas y ranking con buscador (puntaje, horas, avance).
 - Alertas: sin entrar o 7 días o más sin estudiar; global bajo 250 (gestor) o por debajo del nivel 3 del área (vista de componente).
 
+## Límites conocidos
+
+- Los puntajes del diagnóstico y de los simulacros del estudiante **los escribe su propio dispositivo** (`estado_app`): alguien con
+  conocimientos podría alterarlos. Sirven para orientar, no para calificar. Calificar en el servidor queda pendiente.
+- La app del estudiante usa el promedio nacional del código (`SABER_NACIONAL`); la fila de `ajustes` solo cambia el portal.
+- El docente con varios componentes ve en el resumen un área a la vez (la del selector de niveles).
+- Con otros cursos en el contrato y sin filtrar por curso, el resumen muestra las gráficas del Preicfes y además las generales.
+
 ## Fuera de alcance
 
 Puntaje con modelo estadístico (Rasch), percentiles, y detalle por competencia dentro de cada prueba.

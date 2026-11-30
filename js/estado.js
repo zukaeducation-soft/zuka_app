@@ -14,6 +14,7 @@ const estadoDia = d => Math.round(Date.parse(`${d}T00:00:00Z`) / 86400000);
 function estadoSimulacros(a, b) {
   const r = {};
   [b, a].forEach(x => Object.entries(x || {}).forEach(([id, areas]) => Object.entries(areas || {}).forEach(([pr, v]) => {
+    if (!v || typeof v !== 'object') return;
     const y = (r[id] ||= {})[pr];
     if (!y) { r[id][pr] = v; return; }
     const primero = [y.first || y.last, v.first || v.last].filter(Boolean).sort((p, q) => (p.at || 0) - (q.at || 0))[0];
