@@ -1092,13 +1092,13 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 .exam-rules li { position: relative; padding-left: 18px; }
 .exam-rules li::before { content: ''; position: absolute; left: 2px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .exam-dots { flex: 1; display: flex; gap: 5px; justify-content: center; min-width: 0; }
-.exam-dots i { flex: 1; max-width: 26px; height: 10px; border-radius: 6px; background: var(--card2); transition: background .2s; }
-.exam-dots i.cur { background: var(--c); }
+.exam-dots i { flex: 1; max-width: 26px; height: 10px; margin: 0; border-radius: 6px; background: var(--card2); transition: background .2s; }   /* margin: 0 porque .hint (la pista) lleva margen */
+.exam-dots i.cur { background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) var(--halo), transparent); }
 .exam-dots i.done { background: color-mix(in srgb, var(--c) 45%, var(--card2)); }
 .exam-dots i.skip { box-shadow: inset 0 0 0 2px var(--mute); }
 .exam-dots i.blank { background: var(--line); }
 .exam-dots i.ok { background: var(--ok); } .exam-dots i.hint { background: var(--gold); } .exam-dots i.bad { background: var(--bad); }
-.exam-clock { display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 12px; background: var(--card2); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.exam-clock { border: 1px solid var(--line); display: flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 12px; background: var(--card2); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .exam-clock .i { width: 16px; height: 16px; }
 .exam-clock.low { background: color-mix(in srgb, var(--bad) 22%, var(--card2)); color: var(--bad); animation: pulse 1s ease-in-out infinite; }
 .exam-foot { display: flex; gap: 10px; }
@@ -1116,21 +1116,23 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 .er-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .er-ring circle { fill: none; stroke-width: 12; }
 .er-track { stroke: var(--card2); }
-.er-val { stroke: var(--ok); stroke-linecap: round; }
+.er-val { stroke: var(--ok); stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1); }
 .lv-mid .er-val { stroke: var(--gold); } .lv-low .er-val { stroke: var(--bad); }
-.er-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; font-weight: 600; }
+.er-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.exam-report .fin-eyebrow { margin-bottom: 4px; }
+.exam-report h2 { font-family: var(--display); }
 .er-sec { width: 100%; margin-top: 18px; text-align: left; }
 .er-sec h3 { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 16px; font-weight: 600; }
 .er-sec h3 .i { width: 20px; height: 20px; color: var(--c-ink); }
 .er-good h3 .i { color: var(--ok); } .er-rev h3 .i { color: var(--gold); }
 .er-sec small { display: block; font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--mute); }
 .er-good ul { list-style: none; display: grid; gap: 8px; }
-.er-good li { padding: 10px 12px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 10%, var(--card)); font-size: 14px; font-weight: 600; }
-.er-card { margin-bottom: 10px; padding: 12px 14px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--gold) 50%, var(--line)); background: var(--card); }
+.er-good li { padding: 10px 12px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--ok) 45%, transparent); background: color-mix(in srgb, var(--ok) 10%, var(--card)); font-size: 14px; font-weight: 600; }
+.er-card { margin-bottom: 10px; padding: 12px 14px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--line)); background: var(--card); }
 .er-card > p b { display: block; font-size: 14.5px; }
 .er-card ul { margin: 8px 0 12px 18px; font-size: 14px; line-height: 1.45; }
 .er-card li + li { margin-top: 4px; }
-.er-q { margin-bottom: 8px; border-radius: 14px; border: 1.5px solid var(--line); background: var(--card); }
+.er-q { margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
 .er-q summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; }
 .er-q summary::-webkit-details-marker { display: none; }
 .er-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--mute); color: #fff; font-weight: 600; }
@@ -1139,6 +1141,8 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 .er-q-body { padding: 0 12px 12px; font-size: 14px; line-height: 1.45; }
 .er-q-body > p:first-child { margin-bottom: 10px; }
 .er-again { margin-top: 18px; }
+.exam-entra { margin: -6px 0 16px; font-size: 13px; line-height: 1.45; color: var(--mute); }
+.exam-entra b { color: var(--ink); font-weight: 600; }
 
 /* ---------- diálogo propio (ask() en js/ui.js; reemplaza confirm() del navegador) ---------- */
 .dialog { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 24px 16px; }

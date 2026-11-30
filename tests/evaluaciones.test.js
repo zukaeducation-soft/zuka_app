@@ -139,3 +139,24 @@ test('la app carga exam.js y pone la evaluación al final del camino del mundo',
   assert.match(app, /openExamSheet\(/);
   assert.match(app, /exams: \{\}/, 'S.exams en DEFAULTS');
 });
+
+test('el informe no se cae con juegos que evalúan el estado: examSolution pide la solución sin estado', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'js/exam.js'), 'utf8');
+  const fn = src.slice(src.indexOf('function examSolution(ex) {'), src.indexOf('const examUnlocked'));
+  const GAMES = { xg: { grade: (s, p) => ({ ok: !!s && s.v.every(Boolean), solution: 'la buena' }) },
+    viejo: { grade: s => ({ ok: false, solution: s.algo === undefined ? 'del viejo' : '' }) },
+    roto: { grade: () => { throw new Error('x'); } } };
+  const examSolution = eval(`(${fn.trim()})`);
+  assert.equal(examSolution({ type: 'play', game: 'xg', params: {} }), 'la buena');
+  assert.equal(examSolution({ type: 'play', game: 'viejo', params: {} }), 'del viejo');
+  assert.equal(examSolution({ type: 'play', game: 'roto', params: {} }), '');
+});
+
+test('la evaluación va en el color de su mundo: hoja con lámina y plato, prueba e informe', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'js/exam.js'), 'utf8');
+  assert.match(src, /class="ls ls-leccion exam-sheet" style="--c:\$\{examColor\(c, u\)\}"/);
+  assert.match(src, /<span class="node exam ls-plato/);
+  assert.match(src, /style="--c:\$\{neutra \? examColor\(c, u\) : c\.color\}"/);
+  assert.match(src, /class="fin-stats"/);
+  assert.match(src, /Nivel \$\{worldNo\(c, c\.units\.indexOf\(uu\)\)\}/, 'número del mundo dentro de su componente');
+});

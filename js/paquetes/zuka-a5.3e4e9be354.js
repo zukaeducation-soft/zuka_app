@@ -7800,25 +7800,35 @@ const fmtClock = s => { s = Math.max(0, Math.ceil(s)); return `${Math.floor(s / 
 
 // Respuesta correcta de una pregunta, sin necesidad de haberla mostrado.
 function examSolution(ex) {
-  if (ex.type === 'play') return GAMES[ex.game]?.grade({}, ex.params).solution || '';
+  if (ex.type === 'play') {   // sin estado (null) los juegos con escena no evalúan y solo dan el texto; {} para los viejos de p5
+    for (const st of [null, {}]) { try { const sol = GAMES[ex.game]?.grade(st, ex.params)?.solution; if (sol) return sol; } catch { /* sigue */ } }
+    return '';
+  }
   if (ex.type === 'input') return ex.answerText || `$${ex.answer}$${ex.suffix ? ' ' + ex.suffix : ''}`;
   if (ex.type === 'mc') return ex.options[ex.answer];
   return ex.answerText || '';
 }
 
 const examUnlocked = u => S.unlockAll || u.lessons.every(isDone);
+// Color de la evaluación: el de su mundo (mundoColor, js/app.js); los simulacros, que juntan varios mundos, el acento de la app.
+const examColor = (c, u) => { const ui = c.units.indexOf(u); return ui >= 0 && typeof mundoColor === 'function' ? mundoColor(c, ui) : 'var(--brand)'; };
 
 function openExamSheet(c, u) {
-  const E = u.exam, best = S.exams[E.id]?.best, open = examUnlocked(u);
-  openSheet(`<div class="ls exam-sheet" style="--c:${c.color}">
-    <p class="eyebrow">Evaluación del mundo</p><h3>${esc(E.title)}</h3>
-    <p class="ls-meta"><span>${ICON.clock} ${E.minutes} min</span><span>${ICON.target} ${E.items.length} preguntas</span>${best != null ? `<span>${ICON.trophy} Mejor: ${best}%</span>` : ''}</p>
-    <ul class="exam-rules">
-      <li>No verás si aciertas hasta el final: ahí recibes tu informe.</li>
-      <li>Puedes saltar una pregunta y volver a ella después.</li>
-      <li>Cada pregunta tiene pista, pero si la usas esa pregunta vale la mitad.</li>
-      <li>Cuando se acaba el tiempo, la evaluación se entrega sola.</li>
+  const E = u.exam, best = S.exams[E.id]?.best, open = examUnlocked(u), ui = c.units.indexOf(u);
+  const w = (ui >= 0 && WORLDS[u.world]) || {}, n = E.items.length;
+  const entran = [...new Set(E.items.map(it => it.lesson))].map(id => findLesson(id)?.l.title).filter(Boolean);
+  openSheet(`<div class="ls ls-leccion exam-sheet" style="--c:${examColor(c, u)}">
+    ${w.art ? `<div class="ls-banda" aria-hidden="true"><span class="world-art">${w.art}</span></div>` : ''}
+    <div class="ls-cab"><span class="node exam ls-plato ${open ? 'current' : 'locked'}" aria-hidden="true">${plato(open ? ICON.trophy : ICON.lock)}</span>
+      <div><p class="eyebrow">Evaluación${ui >= 0 ? ` · Mundo ${worldNo(c, ui)}` : ''}</p><h3>${esc(w.name || E.title)}</h3></div></div>
+    ${best != null ? `<p class="ls-hecha">${ICON.trophy} Tu mejor resultado: ${best}%. Puedes mejorarlo.</p>` : ''}
+    <ul class="ls-pasos">
+      <li><i>${ICON.clock}</i><span><b>${E.minutes} min · ${n} preguntas</b><small>Si se acaba el tiempo, se entrega sola</small></span></li>
+      <li><i>${ICON.target}</i><span><b>Sabrás cómo te fue al final</b><small>Recibes un informe pregunta por pregunta</small></span></li>
+      <li><i>${ICON.right}</i><span><b>Puedes saltar</b><small>Y volver a esa pregunta después</small></span></li>
+      <li><i>${ICON.bulb}</i><span><b>Hay pista</b><small>Pero si la usas, esa pregunta vale la mitad</small></span></li>
     </ul>
+    ${entran.length ? `<p class="exam-entra"><b>Entra:</b> ${entran.map(esc).join(' · ')}</p>` : ''}
     ${open ? `<button class="btn" data-go>${best != null ? 'Repetir evaluación' : 'Empezar evaluación'}</button>`
       : '<p class="muted">Completa todas las lecciones del mundo para abrir la evaluación.</p><button class="btn" disabled>Bloqueada</button>'}
   </div>`, sh => sh.querySelector('[data-go]')?.addEventListener('click', () => { closeSheet(false); startExam(c, u); }));
@@ -7835,7 +7845,7 @@ function startExam(c, u) {
 
   const ov = $('#overlay');
   const neutra = typeof lecNeutra === 'function' && lecNeutra(c);   // paleta de lección (js/app.js)
-  ov.innerHTML = `<div class="lesson exam${neutra ? ' lx' : ''}" style="${neutra ? '--c:var(--brand)' : `--c:${c.color}`}">
+  ov.innerHTML = `<div class="lesson exam${neutra ? ' lx' : ''}" style="--c:${neutra ? examColor(c, u) : c.color}">
     <div class="lesson-top">
       <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
       <div class="exam-dots" aria-hidden="true">${E.items.map(() => '<i></i>').join('')}</div>
@@ -7921,7 +7931,7 @@ function startExam(c, u) {
     S.exams[E.id] = { best: Math.max(prev?.best ?? 0, rep.pct), last: rep.pct, at: Date.now() };
     addXP(xp); markStreak(); save();
     const title = id => findLesson(id)?.l.title || id;
-    const lessonNo = id => { const uu = c.units.find(x => x.lessons.some(l => l.id === id)) || u, k = uu.lessons.findIndex(l => l.id === id); return k >= 0 ? `Nivel ${c.units.indexOf(uu) + 1}-${k + 1}` : ''; };   // en los simulacros, u junta lecciones de varios mundos
+    const lessonNo = id => { const uu = c.units.find(x => x.lessons.some(l => l.id === id)) || u, k = uu.lessons.findIndex(l => l.id === id); return k >= 0 ? `Nivel ${worldNo(c, c.units.indexOf(uu))}-${k + 1}` : ''; };   // en los simulacros, u junta lecciones de varios mundos
     const ICONS = { ok: ICON.check, hint: '½', bad: ICON.x, blank: '–' };
     const LABEL = { ok: 'Correcta', hint: 'Correcta con pista', bad: 'Incorrecta', blank: 'Sin responder' };
     const R = 54, L = 2 * Math.PI * R;
@@ -7931,14 +7941,15 @@ function startExam(c, u) {
     body.innerHTML = `<div class="exam-report lv-${rep.level.key}">
       ${rep.pct >= 70 ? '<canvas class="confetti"></canvas>' : ''}
       ${timeUp ? `<p class="er-timeup">${ICON.clock} Se acabó el tiempo: lo que faltaba cuenta como sin responder.</p>` : ''}
+      ${c.units.includes(u) ? `<p class="fin-eyebrow">Evaluación · Mundo ${worldNo(c, c.units.indexOf(u))} · ${esc((WORLDS[u.world] || {}).name || u.title)}</p>` : ''}
       <div class="er-ring" role="img" aria-label="Resultado: ${rep.pct}%">
         <svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="${R}" class="er-track"/><circle cx="64" cy="64" r="${R}" class="er-val"
           stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - rep.pct / 100)}"/></svg><b>${rep.pct}%</b></div>
       <h2>${rep.level.title}</h2><p class="muted">${rep.level.msg}</p>
-      <div class="done-stats">
-        <div class="ds acc"><small>Correctas</small><b>${rep.correct}/${rep.n}</b></div>
-        <div class="ds time"><small>Tiempo</small><b>${fmtClock(used)}</b></div>
-        <div class="ds xp"><small>XP</small><b>${ICON.bolt}+${xp}</b></div>
+      <div class="fin-stats">
+        <div class="fs acc"><i>${ICON.check}</i><b>${rep.correct}/${rep.n}</b><small>Correctas</small></div>
+        <div class="fs time"><i>${ICON.clock}</i><b>${fmtClock(used)}</b><small>de ${E.minutes} min</small></div>
+        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>${prev?.best != null ? `Antes: ${prev.best}%` : 'XP'}</small></div>
       </div>
       ${rep.mastered.length ? `<section class="er-sec er-good"><h3>${ICON.check} Lo que dominas</h3><ul>
         ${rep.mastered.map(id => `<li><small>${lessonNo(id)}</small>${esc(title(id))}</li>`).join('')}</ul></section>` : ''}
