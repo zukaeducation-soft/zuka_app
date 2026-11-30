@@ -2204,7 +2204,8 @@ const BOCETO = (() => {
 
   let obs = null;
   const vivo = svg => { const l = svg.closest('.lesson[data-leccion]'); return !!l && B.aplica(l.dataset.leccion); };
-  const procesa = svg => { if (vivo(svg)) { try { pinta(svg); } catch (e) { /* sin boceto: queda el dibujo de siempre */ } } };
+  const liso = svg => typeof VIVA !== 'undefined' && VIVA.vivo(svg);   // las explicaciones vivas van de trazo plano
+  const procesa = svg => { if (vivo(svg) && !liso(svg)) { try { pinta(svg); } catch (e) { /* sin boceto: queda el dibujo de siempre */ } } };
   const todos = () => { document.querySelectorAll('.lesson[data-leccion] svg.xd').forEach(procesa); obs?.takeRecords(); };
   function mira(recs) {
     const por = new Set();

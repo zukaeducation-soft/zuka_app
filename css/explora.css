@@ -202,6 +202,44 @@
   .xp-dots i { transition: none; }
 }
 
+/* ---- explicaciones vivas (spec 2026-11-30-explicaciones-vivas): Matemáticas y Ciencias del Preicfes, con el trazo plano y el
+   movimiento de los laboratorios. js/explora-viva.js hace que las piezas entren y cambien sin parpadear. */
+.xlab-plano { display: none; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-fondo, .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-borde { display: none; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-plano { display: inline; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-plano rect { fill: color-mix(in srgb, var(--ink) 4%, var(--card)); stroke: var(--line); stroke-width: 1; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-plano.xlab-p-agua rect { fill: color-mix(in srgb, #3b9fd6 24%, var(--card)); }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-plano.xlab-p-noche rect { fill: color-mix(in srgb, #121a2b 80%, var(--card)); }
+
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab-suelo { stroke: var(--mute); }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#2f3539"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#3b4247"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#2b2f33"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#3e464c"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#4a5258"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [fill="#59626a"] { fill: var(--mute); }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#2f3539"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#3b4247"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#2b2f33"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#3e464c"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#4a5258"], .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .xlab [stroke="#59626a"] { stroke: var(--mute); }
+[data-xv] { transform-box: fill-box; transform-origin: center; }
+/* Lo que siempre se mueve */
+.xv-flota { animation: xv-flota 3.2s ease-in-out infinite; animation-delay: var(--xd, 0s); }
+@keyframes xv-flota { 50% { translate: 0 -5px; } }
+.xv-late { transform-box: fill-box; transform-origin: center; animation: xv-late 1.5s ease-in-out infinite; }
+@keyframes xv-late { 50% { scale: 1.14; } }
+.xd .xv-fluye { stroke-dasharray: 7 6; animation: xv-fluye .75s linear infinite; }
+@keyframes xv-fluye { to { stroke-dashoffset: -13; } }
+.xv-gira { transform-box: fill-box; transform-origin: center; animation: xv-gira var(--t, 5s) linear infinite; }
+@keyframes xv-gira { to { rotate: 360deg; } }
+.xv-orbita { transform-box: view-box; animation: xv-gira var(--t, 6s) linear infinite; animation-delay: var(--xd, 0s); }   /* gira alrededor del punto de su transform-origin */
+.xv-vibra { animation: xv-vibra var(--t, .16s) linear infinite alternate; animation-delay: var(--xd, 0s); }
+@keyframes xv-vibra { from { translate: -1.4px .6px; } to { translate: 1.4px -.6px; } }
+.xv-p { animation: xv-p var(--t, 1.6s) ease-in-out infinite alternate; animation-delay: var(--xd, 0s); }
+@keyframes xv-p { to { translate: var(--dx) var(--dy); } }
+/* Los pasos de texto y de fichas entran uno tras otro */
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p { animation: xv-sube .45s cubic-bezier(.2,.8,.2,1) backwards; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p:nth-child(2) { animation-delay: .08s; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p:nth-child(3) { animation-delay: .16s; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p:nth-child(4) { animation-delay: .24s; }
+.lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p:nth-child(n+5) { animation-delay: .32s; }
+@keyframes xv-sube { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) {
+  .xv-flota, .xv-late, .xd .xv-fluye, .xv-gira, .xv-orbita, .xv-vibra, .xv-p, .lesson .hj-mira .hj-p { animation: none; }
+}
+
 /* ---- escena «conjunto» (alg-0a): membrana y fichas que se arrastran ---- */
 .xc { position: relative; width: 100%; max-width: 440px; height: 196px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   transition: height .35s cubic-bezier(.2,.8,.2,1); }

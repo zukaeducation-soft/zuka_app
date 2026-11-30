@@ -11,7 +11,7 @@
       `<rect x="${xm(0) - 2}" y="70" width="4" height="80" fill="#5b646a"/><rect x="${xm(0) - 18}" y="62" width="36" height="14" rx="2" fill="#2f7d4a"/>` + txt(xm(0), 72, 'esquina', '#ffffff', 8);
     for (let m = 0; m <= 50; m += 10) s += `<rect x="${n(xm(m) - 1)}" y="166" width="2" height="8" fill="#ffffff"/>` + txt(xm(m), 186, `${m} m`, '#ffffff', 9);
     s += X.persona(xm(p), 150, 0.95, '#c0392b') + X.cronometro(296, 46, 22, v.c || '00:00');
-    if (v.r) s += X.rot(Math.max(76, xm(p)), 40, v.r, 'oscuro');
+    if (v.r) s += X.rot(Math.min(212, Math.max(76, xm(p))), 40, v.r, 'oscuro');
     return X.foto(s, 200, 'campo', 166);
   };
   // Gráfica de velocidad contra tiempo: m = 1 horizontal en 10, 2 sube, 3 pegada al cero.
@@ -25,6 +25,19 @@
     return h;
   };
 
+  // El libro quieto sobre la mesa y la Tierra: dos fuerzas en equilibrio y el par del peso.
+  const clip = x => Math.max(0, Math.min(1, x));
+  const libro = (v, K) => {
+    let h = `<circle class="xf fo" cx="170" cy="372" r="180"/>` + K.t(170, 222, 'Tierra', 's to') +
+      K.r(96, 98, 148, 8, 'fc', 3) + K.l(112, 106, 112, 193, 'lm') + K.l(228, 106, 228, 193, 'lm') + K.r(122, 78, 96, 20, 'fa', 4) + K.t(170, 93, 'libro', 's');
+    h += K.f(v.f, VV.flecha(146, 80, 146, 80 + 58 * clip(v.f), 'lf gr') + K.t(138, 132, 'peso', 's tf', 'end') +
+      VV.flecha(194, 78, 194, 78 - 58 * clip(v.f), 'la gr') + K.t(202, 32, 'la mesa', 's ta', 'start'));
+    h += K.f(v.e, VV.chip(60, 34, 'iguales', 'fc'));
+    h += K.f(v.q, `<ellipse class="xl lg d" cx="170" cy="88" rx="70" ry="22"/>` + VV.chip(292, 68, 'mismo', 'fg') + VV.chip(292, 98, 'cuerpo', 'fg'));
+    h += K.f(v.d, K.t(52, 158, 'par: en dos', 's') + K.t(52, 174, 'cuerpos', 's'));
+    h += K.f(v.p, VV.flecha(146, 214, 146, 214 - 58 * clip(v.p), 'lf gr', { fluye: true }) + VV.chip(262, 150, 'el par', 'ff') + K.t(262, 180, 'libro ↔ Tierra', 's tf'));
+    return h;
+  };
   xpAmplia('icf-cn-movimiento-1', {
     conecta: 'icf-cn-indaga-2',
     desde: [
@@ -86,12 +99,12 @@
     ],
     despues: [
       ['Más difícil: equilibrio no es acción y reacción',
-        xpMira('hoja', 'Una confusión que el examen aprovecha: dos fuerzas iguales y contrarias **no siempre** son un par de acción y reacción.', { paras: [['Un libro está quieto sobre la mesa.'], ['La Tierra lo hala hacia abajo: su peso.'], ['La mesa lo empuja hacia arriba con la misma fuerza.'], ['Las dos actúan sobre el libro: es equilibrio.'], ['La pareja del peso es el libro halando a la Tierra.']] }, [
-          ['Sobre el libro hay dos fuerzas: peso y empuje de la mesa.', { luz: [1, 2] }],
-          ['Son iguales y contrarias, y el libro sigue quieto.', { luz: [2], nota: { 2: 'iguales' } }],
-          ['Pero las dos están sobre el mismo cuerpo: eso es equilibrio.', { luz: [3], nota: { 3: 'equilibrio' } }],
-          ['Un par de acción y reacción actúa sobre cuerpos distintos.', { luz: [4] }],
-          ['La Tierra hala al libro y el libro hala a la Tierra: ese es el par.', { luz: [4], nota: { 4: 'par' } }],
+        xpMira('dibujo', 'Una confusión que el examen aprovecha: dos fuerzas iguales y contrarias **no siempre** son un par de acción y reacción.', { dib: libro, v: { f: 0, e: 0, q: 0, d: 0, p: 0 }, alto: 232 }, [
+          ['Sobre el libro hay dos fuerzas: peso y empuje de la mesa.', { f: 1 }],
+          ['Son iguales y contrarias, y el libro sigue quieto.', { e: 1 }],
+          ['Pero las dos están sobre el mismo cuerpo: eso es equilibrio.', { q: 1 }],
+          ['Un par de acción y reacción actúa sobre cuerpos distintos.', { d: 1 }],
+          ['La Tierra hala al libro y el libro hala a la Tierra: ese es el par.', { p: 1 }],
         ], 'Equilibrio: fuerzas sobre el mismo cuerpo. Par: entre dos cuerpos, una sobre cada uno.'),
         xpHaz('hoja', 'Una lámpara cuelga quieta de un cable. Subraya la pareja de acción y reacción del **peso** de la lámpara.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El cable hala la lámpara hacia arriba.'], ['La lámpara hala a la Tierra hacia arriba.'], ['El techo sostiene el cable.']], pista: 'El peso es entre la Tierra y la lámpara. Su pareja debe ser entre esos mismos dos.' }, 'Si la Tierra hala la lámpara, la lámpara hala a la Tierra.')],
     ],

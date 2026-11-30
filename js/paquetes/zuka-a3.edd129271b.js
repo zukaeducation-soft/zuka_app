@@ -1120,7 +1120,7 @@ XPD.dibujo = (stage, p, s, api) => {
       if (teclas && ms[foco] === m) h += `<circle class="xl la" cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r + 4}"/>`;
       h += `<g class="xp-tok"><circle cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r}"/>${t ? `<text x="${XPK.n(x)}" y="${XPK.n(y + 5)}"${t.length > 3 ? ' style="font-size:11px"' : ''}>${t}</text>` : ''}</g>`;
     });
-    svg.innerHTML = h;
+    if (!(typeof VIVA !== 'undefined' && VIVA.pinta(svg, h))) svg.innerHTML = h;   // vivo: cambia solo lo que cambió
   }
   const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
   function pon(m, raw, vivo) {
@@ -1233,7 +1233,7 @@ XPD.fichas = (stage, p, s, api) => {
     });
     if (vuela) h += ficha(vuela.x, vuela.y, vuela.f, 'in', '');
     if (arr?.mov) h += ficha(arr.x, arr.y, arr.f, 'drag', '');
-    svg.innerHTML = h;
+    if (!(typeof VIVA !== 'undefined' && VIVA.pinta(svg, h))) svg.innerHTML = h;   // vivo: cambia solo lo que cambió
     if (mira) return;
     if (foco) { svg.querySelector(foco)?.focus?.(); foco = null; }
     svg.querySelectorAll('.xfi-ch[tabindex]').forEach(g => { g.onkeydown = e => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); foco = '.xfi-ch[tabindex]'; toca(g.dataset); }; });
@@ -1345,7 +1345,7 @@ XPD.rejilla = (stage, p, s, api) => {
     }
     if (p.sobre) h += p.sobre(XPK, { x: c => x0 + c * cw, y: r => y0 + r * ch, cw, ch }, v, s.c);
     if (p.pie) h += XPK.t(W / 2, H - 4, p.pie, 's tm');
-    svg.innerHTML = h;
+    if (!(typeof VIVA !== 'undefined' && VIVA.pinta(svg, h))) svg.innerHTML = h;   // vivo: cambia solo lo que cambió
   }
   const celda = e => {
     const b = svg.getBoundingClientRect(), x = (e.clientX - b.left) * W / b.width - x0, y = (e.clientY - b.top) * H / b.height - y0;
