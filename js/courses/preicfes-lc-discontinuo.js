@@ -1,20 +1,30 @@
 // Preicfes · Lectura Crítica · mundo 6 «Textos Discontinuos» (spec 2026-11-25-preicfes-estructura). Infografías, cómics y mezclas originales.
+// Los textos se ven dibujados (spec 2026-11-30-discontinuos-dibujados, js/games/discontinuo-kit.js): cada párrafo es una pieza
+// { t: tipo, f: [lo que se lee], alt: lo que se ve }.
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+  // Los párrafos del texto son lo que se lee en cada pieza.
+  const dibujado = (d, piezas) => ({ ...d, piezas, paras: piezas.map(z => z.f.map(t => (/[.!?…:»]$/.test(t) ? t : `${t}.`)).join(' ')) });
 
-  const AGUA = {
+  const AGUA = dibujado({
     id: 'icf-ducha', title: 'Infografía: ¿En qué se va el agua de tu casa?',
     ficha: { autor: 'Acueducto de Monteclaro', fuente: 'Afiche para las estaciones de bus', fecha: 'Marzo de 2026' },
-    paras: [
-      'RECUADRO CENTRAL. Dibujo de una casa partida por la mitad. Dentro de cada cuarto hay una gota; mientras más grande la gota, más agua se gasta allí. La del baño ocupa casi todo el cuarto. Debajo se lee: «Una persona de Monteclaro usa, en promedio, 140 litros al día. Con 50 se puede vivir bien».',
-      'TABLA A LA DERECHA, «Litros por persona al día». Ducha: 56. Sanitario: 42. Lavar ropa: 21. Cocina y platos: 14. Otros: 7. Nota al pie de la tabla: «Datos de 300 casas con contador, estratos 1 a 6, medidos durante dos meses. No incluye fincas ni industrias».',
-      'FLECHA DESDE LA DUCHA. «Una ducha de ocho minutos gasta 56 litros. Si la cierras mientras te enjabonas, gasta 28». Al lado hay un reloj de arena y una cara sonriente. La flecha es azul y gruesa, y termina en un balde con la frase: «Lo que ahorras en un mes llena 84 baldes de diez litros».',
-      'RECUADRO INFERIOR, fondo rojo. «¿Sabías que una llave que gotea pierde hasta 30 litros al día?». Dibujo de una llave con una gota colgando y, junto a ella, un calendario en el que todos los días están tachados. En letra más grande: «Llámanos: la reparación es gratis para los estratos 1 y 2».',
-      'ETIQUETA EN LA ESQUINA. Copia de la etiqueta de un sanitario: «Consumo: 4.8 litros por descarga. Los modelos anteriores a 1995 gastan entre 12 y 20. Categoría A, la de mayor ahorro». Una lupa señala la palabra «descarga».',
-      'PIE DEL AFICHE. Logotipo del acueducto, número de teléfono y una frase en letra pequeña: «El 35 % del agua que sale de nuestra planta se pierde en tuberías viejas antes de llegar a las casas. Plan de cambio de redes: 2026 a 2034». Va en letra gris y no lleva color ni recuadro.',
-      'CÓDIGO QR junto al teléfono, con la invitación: «Mide tu consumo y compárate con tu cuadra». Al abrirlo, la página pide la dirección, el número de personas y las lecturas de dos meses seguidos. Con esos datos dibuja dos barras, la tuya y la del promedio de tus vecinos, sin mostrar el nombre de nadie.',
-    ],
-  };
+  }, [
+    { t: 'casa', f: ['Una casa de Monteclaro', 'Una persona usa, en promedio, 140 litros al día.', 'Con 50 se puede vivir bien.'], cuartos: [['Baño', 98], ['Ropas', 21], ['Cocina', 14], ['Otros', 7]],
+      alt: 'Dibujo de una casa partida por la mitad, con una gota en cada cuarto: la del baño es mucho más grande que las demás.' },
+    { t: 'tabla', n: 5, f: ['Litros por persona al día', 'Ducha: 56', 'Sanitario: 42', 'Lavar ropa: 21', 'Cocina y platos: 14', 'Otros: 7', 'Nota: datos de 300 casas con contador, estratos 1 a 6, medidos durante dos meses.', 'No incluye fincas ni industrias.'],
+      alt: 'Tabla con los litros que gasta cada uso y, debajo, una nota en letra menor.' },
+    { t: 'ducha', f: ['Tu ducha', 'Una ducha de ocho minutos gasta 56 litros.', 'Si la cierras mientras te enjabonas, gasta 28.', 'Lo que ahorras en un mes llena 84 baldes de diez litros.'],
+      alt: 'Dibujo de una regadera, un reloj de arena y una cara sonriente; una flecha azul y gruesa baja hasta un balde.' },
+    { t: 'alerta', f: ['¿Sabías que una llave que gotea pierde hasta 30 litros al día?', 'Llámanos: la reparación es gratis para los estratos 1 y 2.'],
+      alt: 'Recuadro de fondo rojo con una llave que gotea y un calendario con todos los días tachados.' },
+    { t: 'etiqueta', lupa: 'descarga', f: ['Sanitario ahorrador', 'Consumo: 4.8 litros por descarga.', 'Los modelos anteriores a 1995 gastan entre 12 y 20.', 'Categoría A, la de mayor ahorro.'],
+      alt: 'Etiqueta junto al dibujo de un sanitario, con una lupa sobre la palabra «descarga».' },
+    { t: 'pie', f: ['Acueducto de Monteclaro', 'Teléfono: 604 000 14 14', 'El 35 % del agua que sale de nuestra planta se pierde en tuberías viejas antes de llegar a las casas.', 'Plan de cambio de redes: 2026 a 2034.'],
+      alt: 'Pie del afiche: el logotipo y el teléfono; lo demás va en letra pequeña y gris, sin recuadro.' },
+    { t: 'qr', f: ['Mide tu consumo y compárate con tu cuadra.', 'Escribe tu dirección, cuántas personas son y las lecturas de dos meses seguidos.', 'Verás dos barras: la tuya y el promedio de tus vecinos.', 'Nadie ve el nombre de nadie.'],
+      alt: 'Un código QR junto a un celular que muestra dos barras: la tuya y la de tu cuadra.' },
+  ]);
   const l1 = leccion('icf-lc-discontinuo-1', 'Infografías, tablas y etiquetas', guion(
     ['No se lee en fila', 'Primero el título y la imagen grande; después las partes.'],
     ['Cada parte hace algo', 'La tabla da datos, la flecha explica, el recuadro avisa.'],
@@ -22,24 +32,24 @@ PI_MUNDOS.push((() => {
     ['Nota al pie', 'Dice de dónde salen los datos y qué dejan por fuera.']), [
     x('antes-de-leer', 'El texto está tapado. Con sus bordes, completa la apuesta. Sobran fichas.', { doc: AGUA, frase: 'Es [0] que hace [1] para [2].', rot: ['¿qué tipo de texto?', '¿quién lo hace?', '¿para qué?'],
       ...F(['una infografía', 0, 'Lee la primera palabra del título.'], ['un acueducto', 1, 'Mira quién aparece en la ficha.'], ['informar del consumo', 2, 'Vuelve a la pregunta del título.'], ['un cuento', null, 'El título dice qué es.'], ['una fábrica de duchas', null, 'La ficha dice quién lo hizo.'], ['vender una casa', null, 'La pregunta del título es otra.']),
-      luz: [[1, 'mientras más grande la gota'], [2, 'Litros por persona al día']], bien: 'Título y ficha bastan para la apuesta.' },
+      luz: [[1, '#gotas'], [2, 'Litros por persona al día']], bien: 'Título y ficha bastan para la apuesta.' },
       'El título dice «infografía» y pregunta por el agua; la ficha dice quién la hizo.', 'Lee por separado la primera palabra, la ficha y la pregunta.'),
     x('donde-mirar', 'Lleva cada pregunta a la parte del afiche donde la buscarías.', { doc: AGUA,
       ...F(['¿De cuántas casas salen los datos?', 1, 'Busca la parte que trae números en filas.'], ['¿A qué teléfono se llama?', 5, 'Busca la parte de abajo del todo.'], ['¿Cuánto gasta cada descarga?', 4, 'Busca la parte copiada de un aparato.'], ['¿Cómo me comparo con mis vecinos?', 6, 'Busca la parte que se abre con el celular.']),
-      luz: [[2, '300 casas'], [6, 'número de teléfono'], [5, '4.8 litros por descarga'], [7, 'compárate con tu cuadra']], bien: 'Tabla, pie, etiqueta y código.' },
-      'Las casas están en la nota de la tabla; el teléfono, en el pie; la descarga, en la etiqueta; la comparación, en el código.', 'Lee solo las mayúsculas con que empieza cada parte.'),
+      luz: [[2, '300 casas'], [6, 'Teléfono'], [5, '4.8 litros por descarga'], [7, 'compárate con tu cuadra']], bien: 'Tabla, pie, etiqueta y código.' },
+      'Las casas están en la nota de la tabla; el teléfono, en el pie; la descarga, en la etiqueta; la comparación, en el código.', 'Mira la forma de cada parte: una tabla, un recuadro, una etiqueta o un código.'),
     x('pista-tipo', 'Ata cada función a su parte del afiche.', { doc: AGUA, lineas: ['la tabla', 'la flecha', 'el recuadro rojo', 'la nota al pie de la tabla'],
       ...T(['da las cantidades', 0, '¿Cuál ordena números?'], ['muestra cómo ahorrar y cuánto', 1, '¿Cuál une la ducha con un balde?'], ['alerta y ofrece ayuda', 2, '¿Cuál usa un color de aviso?'], ['dice de dónde salen los datos', 3, '¿Cuál habla de casas con contador?']), bien: 'Cantidades, ahorro, alerta y origen.' },
       'La tabla cuantifica, la flecha muestra el ahorro, el rojo alerta y la nota da el origen.', 'Pregunta para qué está cada parte y no solo qué dice.'),
     x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: AGUA, nums: [2, 3], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
       ...F(['La ducha gasta 56 litros por persona al día.', 0, 'Búscala en la tabla.'], ['En la ducha se va el 40 % del agua de una persona.', 1, 'Compara 56 con el total del día.'], ['La frase de los 84 baldes supone una ducha diaria.', 1, 'Reparte los litros de un mes entre los días.'], ['Las industrias gastan más que las casas.', 2, '¿La tabla incluye industrias?']),
       luz: [[2, 'Ducha: 56'], [3, '84 baldes'], [2, 'No incluye fincas ni industrias']], bien: 'Los números también se deducen.' },
-      '56 está en la tabla; 56 de 140 es 40 %; ahorrar 28 por 30 días son 840 litros, 84 baldes; de industrias no hay datos.', 'Usa el total del recuadro central y el ahorro de la flecha.'),
+      '56 está en la tabla; 56 de 140 es 40 %; ahorrar 28 por 30 días son 840 litros, 84 baldes; de industrias no hay datos.', 'Usa el total que va debajo de la casa, en la parte 1, y el ahorro de la ducha.'),
     x('voz-de-la-fuente', 'Ata cada recurso a lo que logra.', { ayuda: 'Tira un hilo desde cada efecto hasta su recurso.', doc: AGUA, portadas: [['Gotas de distinto tamaño', 'recurso'], ['Fondo rojo', 'recurso'], ['Letra pequeña sin dibujo', 'recurso'], ['Lupa sobre una palabra', 'recurso']],
       ...T(['comparar de un vistazo', 0, '¿Qué cambia de un cuarto a otro?'], ['que parezca urgente', 1, '¿Qué color suele avisar?'], ['que pase casi sin verse', 2, '¿Qué llama menos la atención?'], ['que te fijes en el detalle', 3, '¿Qué señala algo exacto?']), bien: 'La forma también dice.' },
       'El tamaño compara, el rojo urge, la letra pequeña esconde y la lupa señala.', 'Piensa qué mirarías primero y qué último.'),
     x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: AGUA, nums: [1, 2, 6], pregunta: 'Queda en pie', queda: 'El acueducto también pierde agua.',
-      ...T(['Se necesitan 140 litros para vivir bien.', 5, 'Busca con cuánto se puede vivir bien.'], ['Los datos incluyen las industrias.', 13, 'Busca lo que la tabla deja por fuera.'], ['Toda el agua de la planta llega a las casas.', 15, 'Busca qué pasa en las tuberías.']), bien: 'Números y letra pequeña.' },
+      ...T(['Se necesitan 140 litros para vivir bien.', 2, 'Busca con cuánto se puede vivir bien.'], ['Los datos incluyen las industrias.', 10, 'Busca lo que la tabla deja por fuera.'], ['Toda el agua de la planta llega a las casas.', 13, 'Busca qué pasa en las tuberías.']), bien: 'Números y letra pequeña.' },
       'Con 50 se vive bien, la tabla no incluye industrias y el 35 % se pierde antes de llegar.', 'Busca la palabra clave: vivir, industrias, planta.'),
     x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo que permite el afiche.', { doc: AGUA, filas: [{ antes: 'Los datos sirven para', topes: ['todo el país', 'las casas medidas de Monteclaro', 'las fincas'], va: 1 }, { antes: 'Una llave que gotea pierde', topes: ['siempre 30 litros', 'más de 30 litros', 'hasta 30 litros'], va: 2 }, { antes: 'La reparación es gratis para', topes: ['los estratos 1 y 2', 'todos', 'nadie'], va: 0 }], mira: ['Relee la nota de la tabla.', 'Fíjate en la palabra que va antes del número.', 'Relee la letra grande del recuadro rojo.'], luz: [[2, '300 casas con contador'], [4, 'hasta 30 litros'], [4, 'gratis para los estratos 1 y 2']], bien: 'Cada dato con su alcance.' },
       'Los datos son de las casas medidas, «hasta» pone un tope y la reparación es para dos estratos.', 'Busca en el afiche la palabra que limita cada frase.'),
@@ -48,19 +58,25 @@ PI_MUNDOS.push((() => {
       'La letra pequeña y los dibujos apoyan la crítica; otro afiche la debilitaría; el color no pesa.', 'Mira qué se destaca en el afiche y qué se esconde.'),
   ]);
 
-  const COMIC = {
+  const COMIC = dibujado({
     id: 'icf-robot', title: 'Cómic: El robot que quería ayudar',
     ficha: { autor: 'Guion y dibujo: Samuel Ospina', fuente: 'Revista «Viñeta Sur»', fecha: 'Abril de 2026' },
-    paras: [
-      'VIÑETA 1. Plano general de una cocina. Una abuela, doña Rosa, amasa arepas. En la puerta, su nieto sostiene una caja enorme con un moño. Globo del nieto: «¡Feliz día, abuela! Le traje un robot para que no trabaje más». La abuela mira las arepas, no la caja. En la pared hay un reloj: las seis de la mañana.',
-      'VIÑETA 2. Primer plano del robot, con ojos redondos y una sonrisa pintada. Globo con bordes cuadrados: «BUENOS DÍAS, ROSA. DETECTO UNA TAREA REPETITIVA». Detrás, muy pequeña, la mano de la abuela levanta el rodillo como si fuera a defenderse. Onomatopeya sobre el rodillo: «¡ejem!».',
-      'VIÑETA 3. El robot amasa a toda velocidad; líneas de movimiento llenan el cuadro. Onomatopeya gigante: «¡PAM, PAM, PAM!». A la derecha, una torre de arepas idénticas toca el techo. La abuela está sentada en un butaco, con las manos quietas sobre el delantal. Cartela: «Cuarenta segundos después…».',
-      'VIÑETA 4. Sin globos. La abuela mira por la ventana. Afuera, tres vecinas con canastos hacen fila, como todos los días. Una levanta la mano para saludar. El reloj marca las seis y un minuto. Es la única viñeta en blanco y negro, y ocupa el ancho de toda la página.',
-      'VIÑETA 5. Las vecinas frente a la puerta. El robot les entrega las arepas sin mirarlas. Globo del robot: «TRANSACCIÓN COMPLETA. SIGUIENTE». Globo de pensamiento de una vecina: un corazón partido y, dentro, el dibujo de dos tazas de café. La fila avanza tan rápido que las figuras salen borrosas.',
-      'VIÑETA 6. Noche. La abuela, con unas gafas en la punta de la nariz, tiene un destornillador en la mano y el robot abierto sobre la mesa. Globo: «A ver, mijo, dónde es que se le pone la conversa». El nieto, en la sombra, se tapa la boca para no reírse.',
-      'VIÑETA 7. Seis de la mañana otra vez, a todo color. La abuela amasa. A su lado, el robot sostiene una taza y le dice a una vecina, con un globo de bordes redondos: «¿Y cómo sigue la rodilla, doña Nelly?». La torre de arepas es pequeña y cada arepa tiene una forma distinta. Cartela final: «Cuarenta minutos después…».',
-    ],
-  };
+  }, [
+    { t: 'vineta', esc: 'regalo', g: ['liso:der'], f: ['¡Feliz día, abuela! Le traje un robot para que no trabaje más.'],
+      alt: 'Una abuela amasa arepas en su cocina y no mira a su nieto, que está en la puerta con una caja enorme con un moño. El reloj marca las seis.' },
+    { t: 'vineta', esc: 'robot', g: ['cuadrado:izq', 'ono:der'], f: ['BUENOS DÍAS, ROSA. DETECTO UNA TAREA REPETITIVA.', '¡ejem!'],
+      alt: 'El robot en primer plano, de ojos redondos y sonrisa pintada, habla en un globo de bordes cuadrados; detrás, pequeña, la abuela levanta el rodillo.' },
+    { t: 'vineta', esc: 'amasa', g: ['cartela', 'ono:izq'], f: ['Cuarenta segundos después…', '¡PAM, PAM, PAM!'],
+      alt: 'El robot amasa entre líneas de movimiento; una torre de arepas idénticas llega al techo y la abuela, sentada, tiene las manos quietas.' },
+    { t: 'vineta', esc: 'ventana', bn: true, g: ['cartela'], f: ['Como todos los días…'],
+      alt: 'Viñeta en blanco y negro y sin globos: la abuela mira por la ventana a tres vecinas con canastos en fila; una saluda. Son las seis y un minuto.' },
+    { t: 'vineta', esc: 'fila', g: ['cuadrado:izq'], f: ['TRANSACCIÓN COMPLETA. SIGUIENTE.'],
+      alt: 'El robot entrega arepas en la puerta sin mirar a las vecinas, que pasan borrosas; una piensa en un corazón partido y dos tazas de café.' },
+    { t: 'vineta', esc: 'noche', g: ['liso:izq'], f: ['A ver, mijo, dónde es que se le pone la conversa.'],
+      alt: 'De noche, la abuela, con gafas y un destornillador, tiene el robot abierto sobre la mesa; el nieto, en la sombra, se tapa la boca.' },
+    { t: 'vineta', esc: 'conversa', g: ['redondo:centro', 'cartela:abajo'], f: ['¿Y cómo sigue la rodilla, doña Nelly?', 'Cuarenta minutos después…'],
+      alt: 'Son las seis, otra vez a color: la abuela amasa pocas arepas distintas y el robot, con una taza y un globo redondo, conversa con una vecina.' },
+  ]);
   const l2 = leccion('icf-lc-discontinuo-2', 'Cómics y caricaturas', guion(
     ['Viñetas y cartelas', 'La viñeta es el cuadro; la cartela, la voz que narra.'],
     ['Globos', 'El borde dice cómo suena: cuadrado, de máquina; nube, pensamiento.'],
@@ -76,15 +92,15 @@ PI_MUNDOS.push((() => {
       'El regalo y la rodilla están en globos; las manos quietas y las tazas se dibujan.', 'Busca si hay un globo con texto o solo una imagen.'),
     x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: COMIC, nums: [4, 5, 7], rot: ['se ve o se lee', 'se deduce', 'ni se ve ni se deduce'],
       ...F(['Las vecinas hacen fila como todos los días.', 0, 'Búscala en la viñeta 4.'], ['A las vecinas les importaba más conversar que comprar rápido.', 1, '¿Qué piensa la vecina de la viñeta 5?'], ['La abuela cambió cómo funciona el robot.', 1, 'Compara cómo habla antes y después.'], ['El nieto devolvió el robot a la tienda.', 2, '¿Aparece alguna tienda?']),
-      luz: [[4, 'como todos los días'], [5, 'dos tazas de café'], [7, 'una taza']], bien: 'El lector completa entre viñetas.' },
+      luz: [[4, 'Como todos los días'], [5, '#tazas'], [7, '#taza']], bien: 'El lector completa entre viñetas.' },
       'La fila se lee; la conversa y el cambio se deducen; la tienda no aparece.', 'Compara cómo atiende el robot en la viñeta 5 y en la 7.'),
     x('talla-idea', 'Tres mensajes del cómic: pon cada uno en su talla.', { doc: COMIC, p: 7, rot: ['se queda en un detalle', 'justo', 'dice de más'],
       ...F(['Las arepas tienen formas distintas.', 0, 'Es cierto, pero ¿qué quiere decir?'], ['La tecnología ayuda cuando respeta lo que nos une.', 1, 'Compárala con lo que cambia del robot.'], ['Los robots deberían prohibirse.', 2, '¿El robot desaparece al final?']),
-      luz: [[7, '¿Y cómo sigue la rodilla'], [7, 'La abuela amasa']], bien: 'El robot se queda, pero conversa.' },
+      luz: [[7, '¿Y cómo sigue la rodilla'], [7, '#amasa']], bien: 'El robot se queda, pero conversa.' },
       'Las formas son un detalle, no se prohíbe nada y el final une al robot con la conversa.', 'Mira qué se queda y qué cambia en la última viñeta.'),
-    x('cambia-palabra', 'Pon en cada hueco lo que dice lo mismo. Sobran dos.', { doc: COMIC, frases: [[3, 'una torre de arepas ', 'idénticas', ' toca el techo'], [5, '«TRANSACCIÓN ', 'COMPLETA', '. SIGUIENTE»'], [6, 'dónde es que se le pone ', 'la conversa', '»']],
-      ...F(['todas iguales', 0, '¿Cómo salen de una máquina?'], ['terminada', 1, '¿Cómo queda la venta para el robot?'], ['el hablar con la gente', 2, '¿Qué le falta al robot, según ella?'], ['muy ricas', null, 'Nadie las prueba en esa viñeta.'], ['la batería', null, 'El robot ya funciona.']), bien: 'El contexto las explica.' },
-      'Idénticas son iguales, completa es terminada y la conversa es hablar con la gente.', 'Mira qué pasa en la viñeta de cada palabra.'),
+    x('cambia-palabra', 'Pon en cada hueco lo que dice lo mismo. Sobran dos.', { doc: COMIC, frases: [[2, 'DETECTO UNA TAREA ', 'REPETITIVA', ''], [5, 'TRANSACCIÓN ', 'COMPLETA', ''], [6, 'dónde es que se le pone ', 'la conversa', '']],
+      ...F(['que se hace igual una y otra vez', 0, 'Piensa en lo que hace la abuela cada mañana.'], ['terminada', 1, '¿Cómo queda la venta para el robot?'], ['el hablar con la gente', 2, '¿Qué le falta al robot, según ella?'], ['muy difícil', null, 'Nada muestra que a la abuela le cueste.'], ['la batería', null, 'El robot ya funciona.']), bien: 'El contexto las explica.' },
+      'Repetitiva es la que se hace igual una y otra vez, completa es terminada y la conversa es hablar con la gente.', 'Mira qué pasa en la viñeta de cada palabra.'),
     x('tira-referente', 'Ata cada palabra a aquello a lo que apunta.', { doc: COMIC, texto: '|La abuela| abrió |el robot| de noche. Él no conversaba, y ella lo arregló.',
       ...T(['«Él»', 1, 'Pon en su lugar lo que ataste: ¿quién no conversaba?'], ['«ella»', 0, 'Pon en su lugar lo que ataste: ¿quién lo arregló?']), bien: 'El robot y la abuela.' },
       'Quien no conversaba es el robot; quien lo arregla, la abuela.', 'Comprueba género y sentido en la oración.'),
@@ -92,18 +108,23 @@ PI_MUNDOS.push((() => {
       'El moño y la puerta son detalles del dibujo; lo demás es la historia.', 'Deja lo que contarías sin mostrar los dibujos.'),
   ]);
 
-  const MIXTO = {
+  const MIXTO = dibujado({
     id: 'icf-mercado', title: 'Los domingos sin carro',
     ficha: { autor: 'Redacción de «El Pedal»', fuente: 'Página doble de un periódico local', fecha: 'Mayo de 2026' },
-    paras: [
-      'TITULAR: «La calle es de todos, al menos seis horas». Desde hace un año, la carrera décima de Villaluz se cierra a los carros los domingos de siete a una. Se puede caminar, montar en bicicleta o sentarse en la mitad. Muchos comerciantes se opusieron: sin carros, decían, no habría clientes. Esta página intenta responder si tenían razón, con datos, voces y un mapa que cada lector puede comparar por su cuenta.',
-      'GRÁFICA DE BARRAS, «Ventas de los domingos en 40 locales de la décima (en millones)». Antes del cierre: 60. Primer mes: 45. Sexto mes: 66. Un año: 78. La barra del primer mes es roja; las demás, verdes. Nota: «Datos entregados por los comerciantes. Doce locales no respondieron».',
-      'RECUADRO DE OPINIÓN, con foto. «Yo fui la primera en pelear contra esto», cuenta Amparo Nieto, dueña de una panadería. «El primer mes casi cierro. Después puse dos mesas afuera. Ahora el domingo es mi mejor día y contraté a dos muchachos del barrio para que me ayuden a atender». Debajo de la foto se lee: «A los de repuestos no les fue igual».',
-      'CARTA DE UN LECTOR. «Vendo llantas desde hace veinte años. Mi local no está en la gráfica, porque cerré. Un cliente no compra una llanta en bicicleta. No digo que abran la calle; digo que alguien debió sentarse con los que vendemos para carros, y digo que la página de ustedes no me cuenta». Firma: Hernando Pabón.',
-      'MAPA. Una línea verde muestra la calle cerrada; dos rojas, las paralelas por donde pasan los carros ese día. Sobre las rojas, una nube gris y el dato: «Ruido: 78 decibeles, seis más que antes». Sobre la verde, un árbol: «58 decibeles, quince menos».',
-      'CONCLUSIÓN DE LA REDACCIÓN. «El cierre le sirvió a la mayoría de los locales que respondieron, a quienes pasean y a los pulmones de la décima. No les sirvió a todos, y parte del ruido se mudó a las cuadras vecinas. Antes de extenderlo, convendría preguntarles a ellas. Y a Hernando».',
-    ],
-  };
+  }, [
+    { t: 'portada', medio: 'El Pedal', f: ['La calle es de todos, al menos seis horas', 'Desde hace un año, la carrera décima de Villaluz se cierra a los carros los domingos de siete a una.', 'Se puede caminar, montar en bicicleta o sentarse en la mitad.', 'Muchos comerciantes se opusieron: sin carros, decían, no habría clientes.', 'Esta página intenta responder si tenían razón, con datos, voces y un mapa que cada lector puede comparar por su cuenta.'],
+      alt: 'Portada del periódico, con el titular y un dibujo de la calle: gente caminando y una bicicleta.' },
+    { t: 'barras', v: [60, 45, 66, 78], c: ['bien', 'mal', 'bien', 'bien'], f: ['Ventas de los domingos en 40 locales de la décima (en millones)', 'Antes del cierre: 60', 'Primer mes: 45', 'Sexto mes: 66', 'Un año: 78', 'Datos entregados por los comerciantes. Doce locales no respondieron.'],
+      alt: 'Gráfica de barras: la del primer mes es roja y la más corta; las otras tres son verdes.' },
+    { t: 'opinion', f: ['«Yo fui la primera en pelear contra esto», cuenta Amparo Nieto, dueña de una panadería.', '«El primer mes casi cierro.', 'Después puse dos mesas afuera.', 'Ahora el domingo es mi mejor día y contraté a dos muchachos del barrio para que me ayuden a atender».', 'A los de repuestos no les fue igual.'],
+      alt: 'Recuadro con la foto de Amparo ante su panadería, con dos mesas afuera, y una frase debajo de la foto.' },
+    { t: 'carta', v: 'papel', cab: true, firma: true, f: ['Carta de un lector', 'Vendo llantas desde hace veinte años.', 'Mi local no está en la gráfica, porque cerré.', 'Un cliente no compra una llanta en bicicleta.', 'No digo que abran la calle; digo que alguien debió sentarse con los que vendemos para carros, y digo que la página de ustedes no me cuenta.', 'Hernando Pabón'],
+      alt: 'Carta de un lector, en una columna aparte y firmada.' },
+    { t: 'mapa', f: ['Calle cerrada: la décima', 'Ruido: 58 decibeles, quince menos.', 'Paralelas: por aquí pasan los carros ese día.', 'Ruido: 78 decibeles, seis más que antes.'],
+      alt: 'Mapa: en la mitad, la calle cerrada, en verde y con un árbol; a los lados, dos paralelas en rojo: en una se ven carros y en la otra, una nube gris.' },
+    { t: 'carta', v: 'redaccion', cab: true, f: ['Conclusión de la redacción', 'El cierre le sirvió a la mayoría de los locales que respondieron, a quienes pasean y a los pulmones de la décima.', 'No les sirvió a todos, y parte del ruido se mudó a las cuadras vecinas.', 'Antes de extenderlo, convendría preguntarles a ellas.', 'Y a Hernando.'],
+      alt: 'Recuadro final, firmado por la redacción del periódico.' },
+  ]);
   const l3 = leccion('icf-lc-discontinuo-3', 'Textos que mezclan formatos', guion(
     ['Varias piezas, un tema', 'Titular, gráfica, foto, carta y mapa hablan de lo mismo.'],
     ['Se completan o se contradicen', 'Una carta puede mostrar lo que una gráfica deja fuera.'],
@@ -111,7 +132,7 @@ PI_MUNDOS.push((() => {
     ['La conclusión', 'Debe tener en cuenta todas las piezas.']), [
     x('mapa-margen', 'Lleva al margen qué hace cada pieza. Sobra una nota.', { doc: MIXTO,
       ...F(['plantea la pregunta', 0, 'Busca lo que la página intenta responder.'], ['da las ventas en números', 1, 'Busca las barras.'], ['trae una voz que cambió de idea', 2, 'Busca a quien peleaba antes.'], ['trae una voz que falta en los datos', 3, 'Busca a quien cerró.'], ['ubica el efecto en la ciudad', 4, 'Busca las líneas de colores.'], ['junta todo con sus límites', 5, 'Busca la opinión de la redacción.'], ['vende bicicletas', null, 'Ninguna pieza vende.']),
-      luz: [[1, 'intenta responder'], [2, 'Ventas de los domingos'], [3, 'la primera en pelear'], [4, 'no está en la gráfica'], [5, 'Una línea verde'], [6, 'No les sirvió a todos']], bien: 'Pregunta, números, voces, lugar y conclusión.' },
+      luz: [[1, 'intenta responder'], [2, 'Ventas de los domingos'], [3, 'la primera en pelear'], [4, 'no está en la gráfica'], [5, '#verde'], [6, 'No les sirvió a todos']], bien: 'Pregunta, números, voces, lugar y conclusión.' },
       'El titular pregunta, la gráfica cuantifica, dos voces opinan, el mapa ubica y la redacción concluye.', 'Mira qué aporta cada pieza que las otras no tienen.'),
     x('genero-o-cita', '¿Es un **dato** medido o una **opinión**?', { doc: MIXTO, rot: ['dato', 'opinión'],
       ...F(['El ruido subió seis decibeles', 0, '¿Se midió o se piensa?'], ['La calle es de todos', 1, '¿Se midió o se piensa?'], ['Doce locales no respondieron', 0, '¿Se contó o se piensa?'], ['La página no me cuenta', 1, '¿Se midió o es lo que alguien siente?']), bien: 'Medir y opinar conviven.' },
@@ -134,17 +155,20 @@ PI_MUNDOS.push((() => {
       'La posición de la foto y el color de la nube son detalles; lo demás responde la pregunta.', 'Deja lo que ayuda a contestar si tenían razón.'),
   ]);
 
-  const BIBLIO = {
-    id: 'icf-cartel', title: 'Campaña «Devuélvelo»',
-    paras: [
-      'CARTEL EN LA PUERTA DE LA BIBLIOTECA. Dibujo de un libro con piernas y una maleta, parado bajo la lluvia. Globo: «¿Ya puedo volver a casa?». Abajo, en letras amarillas: «1 240 libros están perdidos. Uno puede estar debajo de tu cama. Devuélvelo en mayo: sin multa y sin preguntas».',
-      'TABLA PEGADA AL LADO, «Libros sin devolver por tipo». Novelas: 520. Cómics: 310. Cocina: 180. Escolares: 160. Poesía: 70. Nota: «Total de la colección: 31 000. La biblioteca tiene 9 000 novelas y 1 000 cómics».',
-      'CARTA DE UNA USUARIA, en el tablero de corcho. «Me da pena entrar. Saqué un libro de cocina hace muchos años, cuando mi mamá estaba enferma, y aprendí sus recetas. Después ella murió y no fui capaz de soltarlo. Está manchado de salsa. ¿Todavía lo reciben?». Sin firma.',
-      'RESPUESTA DE LA BIBLIOTECARIA, en un papel azul, pegada debajo. «Claro que sí. Y si quiere, cópienos una receta en la última página antes de entregarlo. Un libro manchado es un libro que sirvió. Si prefiere quedárselo, tráiganos otro a cambio: también vale. Aquí nadie le va a preguntar por qué se demoró».',
-      'GRÁFICA, puesta en junio sobre el cartel. Línea de devoluciones por semana en mayo: primera, 30; segunda, 45; tercera, 210; cuarta, 380. Una flecha señala el comienzo de la tercera semana y dice: «Aquí se pegó la carta». Al pie: «Total: 665. Gracias».',
-      'ÚLTIMO PAPEL, escrito a mano, sin fecha. «Devolví seis. Uno no era de aquí, pero llovía y me dio pesar dejarlo afuera». Alguien dibujó al lado el mismo libro con piernas, ahora sin maleta, sentado junto a una ventana. Debajo, en letra de niño: «¿Y el que está debajo de mi cama?». La bibliotecaria contestó con una flecha que apunta hacia la puerta y una sola palabra: «Tráelo». Al día siguiente la flecha tenía un corazón.',
-    ],
-  };
+  const BIBLIO = dibujado({ id: 'icf-cartel', title: 'Campaña «Devuélvelo»' }, [
+    { t: 'cartel', f: ['¿Ya puedo volver a casa?', '1 240 libros están perdidos.', 'Uno puede estar debajo de tu cama.', 'Devuélvelo en mayo: sin multa y sin preguntas.'],
+      alt: 'Cartel en la puerta de la biblioteca: un libro con piernas y una maleta, parado bajo la lluvia, y letras amarillas.' },
+    { t: 'tabla', n: 5, f: ['Libros sin devolver por tipo', 'Novelas: 520', 'Cómics: 310', 'Cocina: 180', 'Escolares: 160', 'Poesía: 70', 'Total de la colección: 31 000.', 'La biblioteca tiene 9 000 novelas y 1 000 cómics.'],
+      alt: 'Tabla pegada al lado del cartel, con una nota al pie.' },
+    { t: 'carta', v: 'corcho', cab: true, mancha: true, f: ['Carta de una usuaria', 'Me da pena entrar.', 'Saqué un libro de cocina hace muchos años, cuando mi mamá estaba enferma, y aprendí sus recetas.', 'Después ella murió y no fui capaz de soltarlo.', 'Está manchado de salsa.', '¿Todavía lo reciben?'],
+      alt: 'Carta sin firma, clavada en el tablero de corcho, con una mancha de salsa.' },
+    { t: 'carta', v: 'azul', cab: true, firma: true, f: ['Respuesta de la bibliotecaria', 'Claro que sí.', 'Y si quiere, cópienos una receta en la última página antes de entregarlo.', 'Un libro manchado es un libro que sirvió.', 'Si prefiere quedárselo, tráiganos otro a cambio: también vale.', 'Aquí nadie le va a preguntar por qué se demoró.', 'La bibliotecaria'],
+      alt: 'Respuesta escrita en un papel azul y pegada debajo de la carta.' },
+    { t: 'linea', v: [30, 45, 210, 380], f: ['Libros devueltos en mayo, por semana', 'Semana 1: 30', 'Semana 2: 45', 'Semana 3: 210', 'Semana 4: 380', 'Aquí se pegó la carta', 'Total: 665.', 'Gracias.'],
+      alt: 'Gráfica de línea puesta en junio sobre el cartel: sube poco al comienzo y mucho al final; una flecha señala el comienzo de la tercera semana.' },
+    { t: 'notita', f: ['Devolví seis.', 'Uno no era de aquí, pero llovía y me dio pesar dejarlo afuera.', '¿Y el que está debajo de mi cama?', 'Tráelo.'],
+      alt: 'Papel escrito a mano, con el mismo libro con piernas, ya sin maleta, junto a una ventana; en letra de niño, una pregunta; la respuesta es una flecha hacia la puerta, que luego tuvo un corazón.' },
+  ]);
   const Q = preg(BIBLIO, 'lectura');
   return mundo('icf-lc-discontinuo', 'Textos Discontinuos', 'lectura', [l1, l2, l3], [
     ['icf-lc-discontinuo-1', 'En una tabla, mira también la nota al pie.', Q('Según la tabla y su nota, el tipo con mayor **proporción** de libros sin devolver, entre novelas y cómics, es:', ['Las novelas, porque son 520', 'Los cómics: 310 de 1 000', 'Son iguales', 'No se puede saber'], 1, '520 de 9 000 es menos del 6 %; 310 de 1 000 es 31 %.', 'Compara cada número con el total de su tipo.')],

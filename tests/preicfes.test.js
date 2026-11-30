@@ -13,7 +13,7 @@ const html = read('index.html'), sw = require('./load').shell();
 const all = require('./load').enRepo(html).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|acceso|conceptos|gimnasio/.test(f));
 const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces/.test(f));
 const ctx = loadScripts(['js/art.js', ...all, ...exp]);
-const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), HOJA = get(ctx, 'HOJA'), EXPLORA = get(ctx, 'EXPLORA'), EXQ = get(ctx, 'EXQ'), WORLDS = get(ctx, 'WORLDS');
+const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), HOJA = get(ctx, 'HOJA'), DIB = get(ctx, 'DIB'), EXPLORA = get(ctx, 'EXPLORA'), EXQ = get(ctx, 'EXQ'), WORLDS = get(ctx, 'WORLDS');
 const COURSES = get(ctx, 'COURSES'), DONE = get(ctx, 'PI_HECHOS');
 const C = COURSES.find(c => c.id === 'preicfes');
 const BLOCKS = ['matematicas', 'lectura', 'sociales', 'ciencias', 'ingles'];
@@ -108,8 +108,10 @@ test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distinto
     }
     if (diez) continue;
     const main = ex[0].params.doc; assert.ok(main, `${l.id}: empieza sin texto`);
-    const n = words(main), [lo, hi] = u.block === 'ingles' ? [180, 420] : [330, 560];
+    // Un texto dibujado (spec 2026-11-30-discontinuos-dibujados) dice menos con palabras: solo se leen sus letreros.
+    const n = words(main), [lo, hi] = main.piezas ? [40, 560] : u.block === 'ingles' ? [180, 420] : [330, 560];
     assert.ok(n >= lo && n <= hi, `${l.id}: ${n} palabras`);
+    if (main.piezas) assert.equal(main.piezas.length, main.paras.length, l.id);
     assert.ok(main.paras.length >= 4 && main.paras.length <= 7, l.id);
     assert.ok(ex.filter(e => e.params.doc?.id === main.id).length >= 7, `${l.id}: el texto no acompaña la lección`);
   }
@@ -118,7 +120,7 @@ test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distinto
 // Lo mismo se le pide a una lección y a un paso del gimnasio.
 function revisa(id, e) {
   const g = GAMES[e.game], p = e.params, P = n => p.doc.paras[n - 1] || '';
-  for (const [n, t] of p.luz || []) assert.ok(P(n).includes(t), `${id}: «${t}» no está en ¶${n}`);
+  for (const [n, t] of p.luz || []) assert.ok(t.startsWith('#') ? DIB.marcas(p.doc.piezas[n - 1]).includes(t.slice(1)) : P(n).includes(t), `${id}: «${t}» no está en ¶${n}`);
   for (const [n, a, w, b] of p.frases || []) assert.ok(P(n).includes(a + w + b), `${id}: «${a}${w}${b}»`);
   const k = p.fichas || p.tarjetas || p.lineas;
   if (['zonas', 'hilos', 'pinta'].includes(g.tipo)) {
@@ -232,7 +234,7 @@ test('evaluaciones: un juego de cada clase por lección en los mundos de diez; p
       assert.equal(new Set(g).size, g.length, `${u.world}: juego repetido en la evaluación`);
     } else {
       const d = u.exam.items[0].ex.params.doc;
-      assert.ok(words(d) >= (u.block === 'ingles' ? 150 : 300), `${u.world}: texto de evaluación corto`);
+      assert.ok(words(d) >= (d.piezas ? 120 : u.block === 'ingles' ? 150 : 300), `${u.world}: texto de evaluación corto`);
     }
   }
 });

@@ -1,0 +1,171 @@
+/* ---- textos discontinuos dibujados (spec 2026-11-30-discontinuos-dibujados; js/games/discontinuo-kit.js) ----
+   Las tablas, portadas y fichas toman los colores del tema; las viñetas, fotos, papeles y letreros de color son «imágenes»
+   con colores propios, iguales en los dos temas. Ninguna letra baja de 12 px. */
+.dib { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; min-width: 0; font-size: 15px; line-height: 1.4; text-align: left; overflow-wrap: break-word; }
+.dib p, .dib ul, .dib figure, .dib blockquote { margin: 0; padding: 0; }
+.dib ul { list-style: none; }
+.dib-alt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dib-art { display: block; width: 100%; height: auto; }
+.dib .dib-tit { font: 600 16px/1.3 var(--display, var(--font)); }
+.dib .dib-txt { font-size: 15px; }
+.dib .dib-cifra { font: 600 17px/1.35 var(--display, var(--font)); text-align: center; }
+.dib .dib-grande { font: 600 16px/1.4 var(--font); }
+.dib .dib-nota { font-size: 13px; line-height: 1.45; color: var(--mute); }
+.dib .dib-gris { font-size: 12px; line-height: 1.5; color: var(--mute); }
+.dib .dib-enormidad { font: 600 30px/1.15 var(--display, var(--font)); text-align: center; text-wrap: balance; }
+.dib .dib-grito { font: 600 17px/1.35 var(--font); text-align: center; }
+.dib .dib-cabeza { font: 600 21px/1.2 Georgia, 'Times New Roman', serif; text-wrap: balance; }
+.dib-tabla, .dib-barras, .dib-casa, .dib-ducha, .dib-qr, .dib-portada, .dib-opinion, .dib-linea, .dib-etiqueta, .dib-dato, .dib-titular, .dib-menuda, .dib-flecha, .dib-anuncio { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); }
+/* la casa y sus gotas */
+.dib-techo { height: 26px; margin: 0 4px -7px; background: #c4563b; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.dib-cuartos { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2px; padding: 2px; border-radius: 4px; background: var(--ink); }
+.dib-cuarto { display: grid; justify-items: center; align-content: center; padding: 3px; background: var(--card); }
+.dib-cuarto.c0 { grid-row: 1 / span 3; }
+.dib-cuarto .dib-gota { width: var(--g); max-width: 126px; height: auto; }
+.dib-cuarto small { margin: 0; font-size: 12px; color: var(--ink); }
+/* tablas y barras */
+.dib-filas li { display: flow-root; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.dib-filas li:first-child { border-top: 2px solid var(--ink); }
+.dib-num { float: right; padding-left: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dib-escala { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.dib-escala span { padding: 3px 0; border-radius: 4px; border: 2px solid transparent; color: #10131f; font: 600 12px/1.3 var(--font); text-align: center; }
+.dib-escala .e0 { background: #4fc26b; } .dib-escala .e1 { background: #8fd05a; } .dib-escala .e2 { background: #cfdc4c; } .dib-escala .e3 { background: #ffd23f; }
+.dib-escala .e4 { background: #ffaa3f; } .dib-escala .e5 { background: #ff8450; } .dib-escala .e6 { background: #ff6b6b; }
+.dib-escala span.on { border-color: var(--ink); transform: scale(1.14); }
+.dib-medidas { display: grid; gap: 8px; }
+.dib-medidas li { display: grid; gap: 3px; }
+.dib-barra { display: block; width: var(--w); min-width: 8px; height: 13px; border-radius: 0 7px 7px 0; }
+.dib-barra.bien { background: #2fa66a; } .dib-barra.mal { background: #e5484d; } .dib-barra.gris { background: #8a93a8; }
+/* ducha, alerta, etiqueta, pie y código */
+.dib-flechota { width: 62%; margin: 0 auto; }
+.dib-balde { display: flex; align-items: center; gap: 10px; }
+.dib-balde svg { flex: none; width: 70px; }
+.dib-alerta { padding: 12px; border-radius: 10px; background: #a4161a; color: #fff; }
+.dib-alerta .dib-grande { font-size: 20px; text-align: center; }
+.dib-aparato { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.dib-aparato > svg { flex: none; width: 84px; }
+.dib-sticker { display: grid; flex: 1 1 170px; gap: 5px; min-width: 0; padding: 9px 11px; border: 2px solid #14203a; border-radius: 10px; background: #fff; color: #14203a; }
+.dib-lupa { display: inline-block; position: relative; margin-right: 6px; padding: 0 8px; border: 3px solid #0f6fb5; border-radius: 999px; background: #e4f2ff; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.dib-lupa::after { content: ''; position: absolute; right: -9px; bottom: -6px; width: 13px; height: 4px; border-radius: 2px; background: #0f6fb5; transform: rotate(42deg); }
+.dib-pie { padding: 4px 2px; }
+.dib-marca { display: flex; align-items: center; gap: 10px; }
+.dib-marca > svg { flex: none; width: 40px; height: 40px; }
+.dib-movil { display: flex; align-items: flex-end; justify-content: center; gap: 16px; }
+.dib-codigo { flex: none; width: 96px; height: 96px; }
+.dib-tel { display: flex; align-items: flex-end; gap: 10px; height: 104px; padding: 8px 10px 4px; border: 2px solid var(--ink); border-radius: 12px; }
+.dib-tel span { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; height: 100%; }
+.dib-tel i { align-self: end; width: 26px; height: var(--h); border-radius: 4px 4px 0 0; background: #2f86d6; }
+.dib-tel span + span i { background: #ffb020; }
+.dib-tel small { margin: 0; font-size: 12px; }
+/* cómic */
+.dib-vineta { padding: 8px; border: 2.5px solid #161b2c; border-radius: 6px; background: #fbf6ea; color: #161b2c; }
+.dib-vineta.bn { background: #f1f1f1; }
+.dib-vineta.bn .dib-art, .dib-vineta.bn .dib-cartela { filter: grayscale(1); }
+.dib .dib-cartela { justify-self: start; padding: 3px 10px; border: 1.5px solid #161b2c; background: #ffe58a; color: #161b2c; font: 600 14px/1.35 var(--font); }
+.dib-globos { display: grid; gap: 12px; margin-bottom: 4px; }
+.dib .dib-g { position: relative; justify-self: start; max-width: 94%; padding: 7px 13px; border: 2px solid #161b2c; border-radius: 16px; background: #fff; color: #161b2c; font: 500 14px/1.35 var(--font); }
+.dib .dib-g.der { justify-self: end; }
+.dib-g::after { content: ''; position: absolute; left: 24px; bottom: -8px; width: 12px; height: 12px; border-right: 2px solid #161b2c; border-bottom: 2px solid #161b2c; background: #fff; transform: rotate(45deg); }
+.dib-g.der::after { left: auto; right: 24px; }
+.dib .dib-g.centro { justify-self: center; }
+.dib-g.centro::after { left: calc(50% - 6px); }
+.dib .dib-g.cuadrado { border-width: 3px; border-radius: 0; font: 600 13px/1.45 ui-monospace, Consolas, monospace; }
+.dib .dib-g.redondo { padding: 9px 20px; border-radius: 999px; }
+.dib .dib-g.nube { padding: 10px 18px; border-radius: 46% 54% 50% 50% / 62% 56% 44% 38%; }
+.dib-g.nube::after { bottom: -13px; width: 9px; height: 9px; border: 2px solid #161b2c; border-radius: 50%; }
+.dib .dib-g.grito { padding: 19px 26px; border: 0; border-radius: 0; background: #161b2c; font: 600 16px/1.3 var(--font); text-align: center; isolation: isolate;
+  clip-path: polygon(0 18%, 12% 20%, 16% 0, 30% 15%, 43% 2%, 54% 15%, 70% 0, 76% 17%, 94% 7%, 90% 32%, 100% 48%, 90% 62%, 98% 88%, 77% 82%, 70% 100%, 56% 85%, 42% 98%, 32% 83%, 14% 96%, 12% 76%, 0 70%, 8% 48%); }
+.dib-g.grito::before { content: ''; position: absolute; inset: 2.5px; z-index: -1; background: #fff; clip-path: inherit; }
+.dib-g.grito::after { display: none; }
+.dib .dib-g.encima { z-index: 1; justify-self: stretch; max-width: none; margin: -41px 0 0 30px; padding: 27px 22px; font-size: 18px; }
+.dib-g.grito.hj-luz.on { background: var(--ok); }
+.dib-escena { position: relative; }
+.dib-escena .dib-art { border: 1.5px solid #161b2c; border-radius: 4px; }
+.dib .dib-ono { position: absolute; top: 7px; color: #b8163c; font: 700 19px/1.1 var(--display, var(--font)); text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 4px #fff; transform: rotate(-6deg); }
+.dib-ono.der { right: 8px; } .dib-ono.izq { left: 8px; }
+.dib .dib-letrero { position: absolute; top: 9px; max-width: 36%; padding: 4px 6px; text-wrap: balance; border: 2px solid #6b4a2b; border-radius: 3px; background: #fff8dc; color: #161b2c; font: 600 12px/1.35 var(--font); text-align: center; }
+.dib-letrero.der { right: 8px; } .dib-letrero.izq { left: 8px; }
+/* periódico, foto con voz y cartas */
+.dib-cabecera { padding-bottom: 4px; border-bottom: 3px double var(--ink); text-align: center; }
+.dib-cabecera span { font: 600 19px/1.4 Georgia, 'Times New Roman', serif; letter-spacing: .14em; text-transform: uppercase; }
+.dib-retrato figcaption { padding-top: 4px; color: var(--mute); font-size: 13px; font-style: italic; text-align: center; }
+.dib-opinion blockquote { padding-left: 10px; border-left: 3px solid var(--c-ink); }
+.dib-carta { padding: 12px; border: 1px solid #cbb98a; border-radius: 6px; background: #fbf3dc; color: #1e2436; }
+.dib-hojita { position: relative; display: grid; gap: 7px; }
+.dib .dib-firma { font-weight: 600; font-style: italic; text-align: right; }
+.dib-carta.corcho { padding: 17px 9px 10px; border-color: #8a5a30; background: #b9834f; }
+.dib-carta.corcho .dib-hojita { padding: 14px 11px 12px; border-radius: 3px; background: #fffdf5; }
+.dib-pin { position: absolute; top: -9px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border: 2px solid #7d1620; border-radius: 50%; background: #d8404c; }
+.dib-mancha { position: absolute; right: 12px; bottom: 4px; width: 46px; height: 32px; border-radius: 48% 52% 60% 40%; background: rgba(196, 66, 20, .34); box-shadow: -30px 8px 0 -12px rgba(196, 66, 20, .34); pointer-events: none; }
+.dib-carta.azul { border-color: #6f9fe0; background: #cfe3ff; }
+.dib-carta.redaccion { border: 2px solid var(--ink); background: var(--bg2); color: var(--ink); }
+/* mapa */
+.dib-plano { display: grid; gap: 4px; padding: 7px; border-radius: 8px; background: #e9e4d8; color: #1c2233; }
+.dib-calle { display: flex; align-items: center; gap: 8px; padding: 8px; border-block: 3px solid; }
+.dib-manzanas { display: block; height: 12px; background: repeating-linear-gradient(90deg, #c4b8a0 0 38px, transparent 38px 48px); }
+.dib-calle.roja { border-color: #c8303c; background: #f8d3ce; }
+.dib-calle.verde { border-color: #25814a; background: #cdeed5; }
+.dib-calle > p, .dib-calle > div { flex: 1; min-width: 0; }
+.dib .dib-calle p { font-size: 14px; }
+.dib .dib-autos { flex: none; width: 68px; }
+.dib .dib-arbolito { flex: none; width: 36px; }
+.dib .dib-nube { flex: none; width: 52px; }
+/* cartel, gráfica de línea y papel escrito a mano */
+.dib-poster { display: grid; gap: 9px; padding: 12px; border: 6px solid #8a5a34; border-radius: 6px; background: #13233f; color: #ffd84a; text-align: center; }
+.dib .dib-amarillo { color: #ffd84a; font: 600 17px/1.35 var(--display, var(--font)); }
+.dib .dib-aviso { padding-left: 24%; color: var(--bad-ink, var(--bad)); font-size: 14px; font-weight: 600; text-align: center; }
+.dib-semanas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; font-size: 13px; text-align: center; }
+.dib .dib-hojita.mano { gap: 9px; padding: 12px; border: 1px dashed #a48d55; border-radius: 4px; background: #fffdf0; color: #1e2436; font-family: 'Segoe Print', 'Bradley Hand', cursive; font-size: 14px; }
+.dib .dib-nino { color: #1d4fa8; font-size: 17px; font-weight: 600; transform: rotate(-1.5deg); }
+.dib-respuesta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.dib-respuesta .dib-art { width: 130px; }
+.dib .dib-respuesta .dib-tit { color: #b4232c; font: 600 19px/1.3 'Segoe Print', 'Bradley Hand', cursive; }
+/* piezas de la explicación */
+.dib-quien { display: flex; align-items: flex-end; gap: 10px; }
+.dib-quien > svg { flex: none; width: 44px; height: 48px; }
+.dib-quien > div { display: grid; flex: 1; min-width: 0; padding-bottom: 8px; }
+.dib-quien .dib-g::after { left: -7px; bottom: 9px; transform: rotate(135deg); }
+.dib-quien .dib-g.nube::after { left: -9px; bottom: -4px; transform: none; }
+.dib-marco { display: grid; gap: 4px; }
+.dib-marco .dib-art { border-radius: 8px; }
+.dib-marco figcaption { font-size: 13px; font-style: italic; text-align: center; }
+.dib-rojo { padding: 14px; border-radius: 10px; background: #a4161a; color: #fff; text-align: center; }
+.dib-enorme .dib-enormidad { font-size: 38px; }
+.dib .dib-chat { justify-self: start; max-width: 92%; padding: 8px 13px; border-radius: 14px 14px 14px 3px; background: #d9f5ca; color: #14210f; }
+.dib-causa { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; text-align: center; }
+.dib-causa svg { flex: none; width: 52px; }
+.dib-envase { display: grid; justify-items: center; gap: 6px; text-align: center; }
+.dib-envase .dib-art { max-width: 320px; }
+.dib-yogur .dib-art { max-width: 210px; }
+.dib-grupo { gap: 9px; }
+/* lo que se enciende: una parte dibujada */
+.dib .dib-m.hj-luz { outline: 3px solid transparent; outline-offset: 2px; transition: outline-color .6s var(--d, 0ms), filter .6s var(--d, 0ms); }
+.dib .dib-m.hj-luz.on { outline-color: var(--ok); }
+.dib svg .dib-m.hj-luz.on { outline: 0; filter: drop-shadow(0 0 3px var(--ok)) drop-shadow(0 0 5px var(--ok)); }
+.dib-g.dib-m.grito.hj-luz { outline: 0; }
+/* la pieza dentro de la hoja: el número va encima para darle todo el ancho */
+.hj-hoja.dibujada { padding: 14px 10px; }
+.hj-hoja.dibujada .hj-p { padding-inline: 0; }
+.hj-hoja.dibujada .hj-p + .hj-p { margin-top: 10px; }
+.hj-hoja.dibujada .hj-n { position: static; display: inline-block; margin: 0 0 3px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; text-align: center; }
+.hj-fig { display: grid; gap: 10px; margin-bottom: 12px; }
+.hj-t.dib-t { display: block; padding: 3px; border: 2px solid transparent; border-radius: 13px; background: none; transition: border-color .25s, background-color .25s, opacity .3s; }
+.hj-subraya .hj-t.dib-t[role=button], .hj-tacha .hj-t.dib-t[role=button] { border: 2px dashed color-mix(in srgb, var(--mute) 60%, transparent); text-decoration: none; }
+.hj-toca .hj-t.dib-t.on[role=button], .hj-mira .hj-t.dib-t.on { border: 2px solid var(--c-ink); background: color-mix(in srgb, var(--c) 28%, transparent); }
+.hj-tacha .hj-t.dib-t.on[role=button], .hj-mira .hj-t.dib-t.tachado { position: relative; border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, transparent); opacity: .55; }
+.hj-tacha .hj-t.dib-t.on[role=button]::after, .hj-mira .hj-t.dib-t.tachado::after { content: ''; position: absolute; left: 4%; right: 4%; top: 50%; height: 3px; background: var(--bad); transform: rotate(-7deg); }
+.lec-dib { margin: 0 0 12px; }
+.lec-dib > .lec-pn { margin-bottom: 4px; }
+/* en la explicación la hoja tiene que caber: dibujos más bajos y menos aire */
+.hj-mira .dib { gap: 5px; }
+.hj-mira .dib :is(.dib-escena, .dib-marco, .dib-envase) > .dib-art, .hj-mira .dib-titular > .dib-art { width: min(100%, 224px); margin-inline: auto; }
+.hj-mira .dib-casa, .hj-mira .dib-tabla, .hj-mira .dib-barras, .hj-mira .dib-dato, .hj-mira .dib-titular, .hj-mira .dib-menuda, .hj-mira .dib-flecha { padding: 7px 9px; }
+.hj-mira .dib-vineta { padding: 5px; }
+.hj-mira .dib-filas li { padding-block: 3px; }
+.hj-mira .dib-medidas { gap: 4px; }
+.hj-mira .hj-hoja.dibujada { padding-block: 10px; }
+.hj-mira .hj-hoja.dibujada .hj-p { padding-block: 2px; }
+.hj-mira .hj-hoja.dibujada .hj-p + .hj-p { margin-top: 5px; }
+.hj-mira .hj-hoja.dibujada .hj-n { margin-bottom: 1px; line-height: 1.35; }
+.hj-mira .hj-fig { gap: 6px; margin-bottom: 8px; }
+

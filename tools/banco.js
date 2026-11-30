@@ -12,7 +12,9 @@ function banco() {
   const textos = [], vT = new Map(), preguntas = [], vP = new Set();
   const texto = p => {
     const ds = p.docs || (p.doc ? [p.doc] : []); if (!ds.length) return null;
-    const t = { title: ds.map(d => d.title).join(' · '), paras: ds.flatMap((d, i) => (ds.length > 1 ? [`**Texto ${i + 1}. ${d.title}**`, ...d.paras] : d.paras)) }, k = JSON.stringify(t);
+    // El banco es solo texto: de un texto dibujado va primero qué se ve en cada pieza y luego lo que se lee.
+    const parrafos = d => (d.piezas ? d.paras.map((x, i) => `${d.piezas[i].alt} ${x}`) : d.paras);
+    const t = { title: ds.map(d => d.title).join(' · '), paras: ds.flatMap((d, i) => (ds.length > 1 ? [`**Texto ${i + 1}. ${d.title}**`, ...parrafos(d)] : parrafos(d))) }, k = JSON.stringify(t);
     if (!vT.has(k)) { vT.set(k, textos.length); textos.push(t); }
     return vT.get(k);
   };

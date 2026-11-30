@@ -91,7 +91,7 @@ mandan un juego al gimnasio.
    dinamómetro, Punnett, pirámide del 10 %, gráfica x-y que reemplace a `mayor-tramo`); en Sociales organigrama del Estado, mapa de
    Colombia en SVG, línea de tiempo y oferta/demanda; en Inglés la respuesta al globo de un diálogo y la forma del verbo al hueco;
    en Matemáticas un juego en movimiento propio por lección con `XG.tiros` y su escena.
-3. **Discontinuos dibujados** en Lectura (infografía, cómic, cartel como SVG tocable), poema en versos, comparar con dos hojas.
+3. En Lectura, poema en versos y comparar con dos hojas. Los **discontinuos ya se dibujan** (`2026-11-30-discontinuos-dibujados`).
 4. **Cambiar los «Subraya A/B/C»** de los «Tu turno» por acciones sobre la escena.
 5. **Código de color fijo** por componente, en los dos temas (masa/fuerza/energía; ramas del poder; idea principal/detalle/conector;
    sujeto/verbo/tiempo; «lo de antes»/«la parte»/«el cambio»).

@@ -22,7 +22,8 @@ const LEC = (() => {
     const ficha = d.ficha ? `<p class="lec-ficha">${[d.ficha.autor, d.ficha.fuente, d.ficha.fecha].filter(Boolean).map(esc).join(' · ')}</p>` : '';
     const body = o.hideBody
       ? `<p class="lec-hidden">${esc(o.hideMsg || 'El texto se abre cuando termines de anticipar.')}</p>`
-      : d.paras.map((p, i) => `<p class="lec-p"><span class="lec-pn" aria-label="párrafo ${i + 1}">${i + 1}</span>${fmt(p)}</p>`).join('');
+      // Un texto dibujado (discontinuo-kit.js) se ve: cada párrafo es su pieza.
+      : d.paras.map((p, i) => { const n = `<span class="lec-pn" aria-label="párrafo ${i + 1}">${i + 1}</span>`; return d.piezas ? `<div class="lec-p lec-dib">${n}${DIB.pieza(d.piezas[i])}</div>` : `<p class="lec-p">${n}${fmt(p)}</p>`; }).join('');
     return `<details class="lec-doc"${o.closed ? '' : ' open'}><summary><span class="lec-dk">${esc(o.label || 'Texto')}</span><span class="lec-dt">${esc(d.title)}</span></summary>${ficha}<div class="lec-body">${body}</div></details>`;
   }
   const docs = (p, o) => p.docs ? p.docs.map((d, i) => doc(d, { ...o, label: ['Texto Uno', 'Texto Dos'][i], closed: i > 0 })).join('') : doc(p.doc, o);

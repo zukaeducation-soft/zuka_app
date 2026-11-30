@@ -20,7 +20,9 @@ const plano = s => tex(String(s).replace(/\[\[(.+?)\]\]/g, '$1'));
 const opciones = o => `\\begin{zopc}${o.map((t, i) => `\n\\item[\\op{${L[i]}}] ${tex(t)}`).join('')}\n\\end{zopc}`;
 const textoDoc = d => {
   const f = d.ficha ? [d.ficha.autor, d.ficha.fuente, d.ficha.fecha].filter(Boolean).join(' · ') : 'Texto original escrito para este libro';
-  return `\\begin{texto}{${tex(d.title || '')}}{${tex(f)}}\n${d.paras.map(p => `\\pa ${tex(p)}`).join('\n\n')}\n\\end{texto}`;
+  // De un texto dibujado, en papel va primero qué se ve en cada pieza y luego lo que se lee.
+  const paras = d.piezas ? d.paras.map((p, i) => `${d.piezas[i].alt} ${p}`) : d.paras;
+  return `\\begin{texto}{${tex(d.title || '')}}{${tex(f)}}\n${paras.map(p => `\\pa ${tex(p)}`).join('\n\n')}\n\\end{texto}`;
 };
 const PAPEL = ['opcion-examen', 'pregunta-examen'];
 const nombreDe = id => C.units.flatMap(u => u.lessons).find(l => l.id === id);

@@ -22,7 +22,13 @@
   // Solo se ve el comienzo de cada párrafo; al comprobar se abren los párrafos.
   zonas('donde-mirar', {
     rot: (p, i) => `párrafo ${i + 1}`,
-    escena: p => `<article class="hj-hoja velada">${cabeza(p.doc)}${p.doc.paras.map((t, i) => { const a = primera(p, i + 1), l = p.luz.find(x => x[0] === i + 1); return HOJA.parr(i + 1, `${fmt(a)} <span class="hj-velo">${HOJA.luzDe(t.slice(a.length).trim(), i + 1, l ? [l] : [])}</span>`, { antes: `<span class="hj-marg">${zona(i, '', '', `párrafo ${i + 1}`)}</span>` }); }).join('')}</article>`,
+    escena: p => `<article class="hj-hoja velada${p.doc.piezas ? ' dibujada' : ''}">${cabeza(p.doc)}${p.doc.paras.map((t, i) => {
+      const n = i + 1, l = p.luz.find(x => x[0] === n), antes = `<span class="hj-marg">${zona(i, '', '', `párrafo ${n}`)}</span>`, z = p.doc.piezas?.[i];
+      // En una pieza dibujada se ven la forma y su primer letrero; los demás quedan tapados.
+      if (z) return HOJA.parr(n, DIB.pieza(z, k => { const h = HOJA.luzDe(z.f[k], n, l ? [l] : []); return k ? `<span class="hj-velo">${h}</span>` : h; }, { alt: false, luz: DIB.deLuz(l ? [l] : [], n) }), { antes, dib: true });
+      const a = primera(p, n);
+      return HOJA.parr(n, `${fmt(a)} <span class="hj-velo">${HOJA.luzDe(t.slice(a.length).trim(), n, l ? [l] : [])}</span>`, { antes });
+    }).join('')}</article>`,
     ayuda: 'Solo se ven los comienzos. Lleva cada pregunta al margen del párrafo donde la buscarías.',
     final: root => root.querySelector('.hj-hoja').classList.remove('velada'),
   });
@@ -34,7 +40,7 @@
   // Una frase suelta de cada texto: de qué fuente salió.
   hilos('voz-de-la-fuente', {
     destinos: p => p.portadas.length, rot: (p, i) => p.portadas[i][0],
-    escena: p => `<div class="hj-estante">${p.portadas.map((t, i) => tarjeta(t, i, `data-t="${i}" tabindex="0" role="button"`)).join('')}</div>`,
+    escena: p => `<div class="hj-estante">${p.portadas.map((t, i) => tarjeta(t, i, `data-t="${i}" tabindex="0" role="button"`)).join('')}</div>${HOJA.dibujo(p)}`,
     ayuda: 'Tira un hilo desde cada frase hasta la fuente de donde salió, o toca la frase y luego la fuente.',
   });
   const suya = (p, n, T) => hoja(p, { nums: n, trozo: (k, i, t) => T(`${k}.${i}`, t) });
@@ -101,7 +107,7 @@
   // Cada opción falsa cae cuando se ata a la oración que la desmiente; queda en pie la respuesta.
   hilos('descarta-prueba', {
     destinos: p => p.nums.reduce((n, k) => n + oraciones(p, k).length, 0), rot: (p, i) => `«${p.nums.flatMap(n => oraciones(p, n))[i].split(' ').slice(0, 7).join(' ')}…»`,
-    escena: p => { let k = 0; return `${hoja(p, { nums: p.nums, trozo: (n, i, t) => `<span class="hj-t2" data-t="${k++}" tabindex="0" role="button">${fmt(t)}</span>` })}<p class="hj-queda"><small>${esc(p.pregunta)}</small><span>${esc(p.queda)}</span></p>`; },
+    escena: p => `${hoja(p, { nums: p.nums, trozo: (n, i, t) => `<span class="hj-t2" data-t="${HOJA.indice(p, n, i)}" tabindex="0" role="button">${fmt(t)}</span>` })}<p class="hj-queda"><small>${esc(p.pregunta)}</small><span>${esc(p.queda)}</span></p>`,
     ayuda: 'Tira un hilo desde cada opción falsa hasta la oración que la desmiente.',
     final: root => root.querySelector('.hj-queda').classList.add('on'),
   });

@@ -4,6 +4,8 @@
   const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-i-${id}`, after, level, title, strategy, problem, answer, wrap,
     steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
   const D = (id, title, paras) => ({ id: `gym-icf-${id}`, title, paras });
+  // Un texto que se ve (spec 2026-11-30-discontinuos-dibujados): sus párrafos son lo que se lee en cada pieza.
+  const V = (id, title, piezas) => ({ ...D(id, title, piezas.map(z => z.f.map(t => (/[.!?…:»]$/.test(t) ? t : `${t}.`)).join(' '))), piezas });
 
   reto('forma-1', ['icf-ma-forma-1', 'icf-ma-forma-2'], 2, 'La carpa y el mástil', 'Ángulos, cierre y cuadrados', 'Un grupo arma una carpa y levanta un mástil.', [
     ['Las varillas', 'Entre la resta y la suma.', 'tercer-lado', 'Dos varillas miden **6** y **9**. ¿Entre qué enteros puede medir la tercera para que **cierre**?', { a: 6, b: 9, max: 16 }, 'Más que 3 y menos que 15: de 4 a 14.', ['Compara con la resta y con la suma de las dos.', 'Los extremos no sirven: quedaría una línea.'], 'Más que 3, menos que 15: de 4 a 14'],
@@ -14,21 +16,23 @@
     ['Las razones', 'Nombra los lados desde θ.', 'razones-tres', 'Opuesto 12, adyacente 35, hipotenusa 37. Pon cada razón de θ.', { et: ['sen', 'cos', 'tan'], metas: ['12/37', '35/37', '12/35'], fichas: ['12/37', '35/37', '12/35', '37/12', '35/12'], mira: ['Opuesto sobre hipotenusa.', 'Adyacente sobre hipotenusa.', 'Opuesto sobre adyacente.'], trampas: {}, ok: 'Cada razón con sus dos lados.', t: { co: '12', ca: '35', hi: '37' } }, 'Seno 12/37, coseno 35/37 y tangente 12/35.', ['Dos de ellas llevan abajo el lado más largo.', 'La tangente usa los dos catetos.'], 'sen op/hip, cos ady/hip, tan op/ady']],
     'El mural mide 8 m; 12/37, 35/37 y 12/35.', 'Sombras: mismo factor. Razones: nombra los lados.');
 
-  const NEVERA = D('nevera', 'Etiqueta de una nevera', [
-    'TÍTULO, en grande: «¡Ahorra como nunca!». Dibujo de una alcancía feliz.',
-    'TABLA. Consumo al mes: 40 kilovatios. Modelo anterior: 65. Categoría: B, de A a G.',
-    'NOTA, en letra pequeña: «Medido con la puerta cerrada, a 20 °C. El precio de la energía cambia según la ciudad».']);
+  const NEVERA = V('nevera', 'Etiqueta de una nevera', [
+    { t: 'anuncio', f: ['¡Ahorra como nunca!'], alt: 'Título en letras muy grandes, con el dibujo de una alcancía feliz.' },
+    { t: 'tabla', n: 3, escala: 'B', f: ['Etiqueta de energía', 'Consumo al mes (kilovatios): 40', 'Modelo anterior: 65', 'Categoría: B, de A a G'], alt: 'Tabla de consumo con una escala de colores de la A a la G, y la B marcada.' },
+    { t: 'menuda', f: ['Medido con la puerta cerrada, a 20 °C.', 'El precio de la energía cambia según la ciudad.'], alt: 'Nota al final de la etiqueta, en letra pequeña y gris.' },
+  ]);
   reto('disco-1', ['icf-lc-discontinuo-1'], 2, 'La etiqueta', 'Cada parte y su oficio', 'Una etiqueta corta. Di qué hace cada parte y qué permite concluir.', [
     ['Qué hace cada parte', 'No es lo que dice: es para qué está.', 'pista-tipo', 'Ata cada función a su parte.', { doc: NEVERA, lineas: ['título y dibujo', 'tabla', 'nota'], ...T(['atraer al comprador', 0, '¿Cuál usa una cara feliz?'], ['dar cantidades', 1, '¿Cuál tiene números en orden?'], ['poner límites', 2, '¿Cuál va en letra pequeña?']), bien: 'Atraer, cuantificar y limitar.' }, 'El título atrae, la tabla da números y la nota limita.', ['Mira cuál se ve primero.', 'La letra pequeña suele poner condiciones.'], 'Título: atraer. Tabla: números. Nota: límites'],
     ['Lo que se puede decir', 'Compara con los datos.', 'ajusta-alcance', 'Mueve cada perilla hasta que diga lo que permite la etiqueta.', { doc: NEVERA, filas: [{ antes: 'Comparada con el modelo anterior, gasta', topes: ['más', 'igual', 'menos'], va: 2 }, { antes: 'Es de la categoría de mayor ahorro:', topes: ['sí', 'no', 'no se sabe'], va: 1 }], mira: ['Compara 40 con 65.', 'Mira cuál es la primera letra de la escala.'], luz: [[2, 'Modelo anterior: 65'], [2, 'B, de A a G']], bien: 'Gasta menos, pero no es A.' }, 'Gasta menos que la anterior y es B, no A.', ['Busca los dos consumos en la tabla.', 'La escala empieza en A.'], 'Menos; no']],
     'Atrae, informa y limita; gasta menos, pero no es A.', 'Di para qué está cada parte y qué dice la letra pequeña.');
-  const TIRA = D('tira', 'Tira: La reunión', [
-    'VIÑETA 1. Diez personas en una mesa larga. Globo liso del jefe: «Todas las ideas son bienvenidas».',
-    'VIÑETA 2. Una mujer levanta la mano. Globo: «Podríamos…». Sobre ella, el globo enorme del jefe le tapa las palabras: «¡SIGUIENTE PUNTO!».',
-    'VIÑETA 3. Nube de pensamiento, compartida por los diez: un reloj. En la pared, un cartel: «Aquí nos escuchamos».']);
+  const TIRA = V('tira', 'Tira: La reunión', [
+    { t: 'vineta', esc: 'reunion', g: ['liso:der'], f: ['Todas las ideas son bienvenidas.'], alt: 'Diez personas en una mesa larga; el jefe, de pie en la cabecera, habla en un globo liso.' },
+    { t: 'vineta', esc: 'tapa', tapa: 1, g: ['liso:izq', 'grito:der'], f: ['Podríamos…', '¡SIGUIENTE PUNTO!'], alt: 'Una mujer levanta la mano y empieza a hablar; el globo enorme y con puntas del jefe le tapa las palabras.' },
+    { t: 'vineta', esc: 'nube', g: ['letrero:der'], f: ['Aquí nos escuchamos.'], alt: 'Los diez comparten una sola nube de pensamiento con un reloj; en la pared cuelga un letrero.' },
+  ]);
   reto('disco-2', ['icf-lc-discontinuo-2', 'icf-lc-discontinuo-3'], 3, 'La reunión', 'Lo que se dice y lo que se muestra', 'Una tira de tres viñetas. Busca el choque.', [
     ['Los recursos', 'El borde y el tamaño hablan.', 'voz-de-la-fuente', 'Ata cada efecto a su recurso.', { ayuda: 'Tira un hilo desde cada efecto hasta su recurso.', doc: TIRA, portadas: [['Globo que tapa a otro', 'viñeta 2'], ['Nube compartida', 'viñeta 3'], ['Cartel de la pared', 'viñeta 3']], ...T(['interrumpir', 0, '¿Cuál no deja leer otro?'], ['que todos piensan lo mismo', 1, '¿Cuál es un pensamiento?'], ['ironía', 2, '¿Cuál dice lo contrario de lo que pasa?']), bien: 'Tapar, compartir y contradecir.' }, 'El globo tapa, la nube une y el cartel es irónico.', ['Mira qué globo tapa a cuál.', 'El cartel no coincide con la escena.'], 'Tapar; pensar igual; ironía'],
-    ['El mensaje', 'Busca el choque entre frase y escena.', 'talla-idea', 'Pon cada mensaje en su talla.', { doc: TIRA, p: 2, rot: ['se queda en un detalle', 'justo', 'dice de más'], ...F(['La mesa es larga.', 0, 'Es cierto, pero ¿qué critica?'], ['Se dice que se escucha, pero no se deja hablar.', 1, 'Compara la frase de la viñeta 1 con la 2.'], ['Toda reunión es inútil.', 2, '¿La tira habla de todas?']), luz: [[2, 'le tapa las palabras'], [2, '¡SIGUIENTE PUNTO!']], bien: 'Decir y hacer no coinciden.' }, 'La mesa es un detalle, «toda» dice de más y el choque es la crítica.', ['Compara lo que dice el jefe con lo que hace.', 'Cuidado con «toda».'], 'Detalle, justo y de más']],
+    ['El mensaje', 'Busca el choque entre frase y escena.', 'talla-idea', 'Pon cada mensaje en su talla.', { doc: TIRA, p: 2, rot: ['se queda en un detalle', 'justo', 'dice de más'], ...F(['La mesa es larga.', 0, 'Es cierto, pero ¿qué critica?'], ['Se dice que se escucha, pero no se deja hablar.', 1, 'Compara la frase de la viñeta 1 con la 2.'], ['Toda reunión es inútil.', 2, '¿La tira habla de todas?']), luz: [[2, '#tapa'], [2, '¡SIGUIENTE PUNTO!']], bien: 'Decir y hacer no coinciden.' }, 'La mesa es un detalle, «toda» dice de más y el choque es la crítica.', ['Compara lo que dice el jefe con lo que hace.', 'Cuidado con «toda».'], 'Detalle, justo y de más']],
     'El cartel es irónico: dicen escuchar y no dejan hablar.', 'Busca dónde chocan la palabra y el dibujo.');
 
   const PALEN = D('hist-linea', 'Cuatro momentos', [
