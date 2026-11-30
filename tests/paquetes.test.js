@@ -217,7 +217,8 @@ const KB = l => l.reduce((n, f) => n + archivos[f].length, 0) / 1024;
 test('el arranque pesa la mitad que antes (9.75 MB) y no lleva juegos ni explicaciones, salvo los kits que usan los datos', () => {
   // 2026-11-27: +450 KB de datos de Geometría Vectorial (lecciones, simulacros y gimnasio). Pendiente: diferir por curso los datos
   // de las lecciones (hoy solo se difieren juegos y explicaciones).
-  assert.ok(KB(lista.arranque) < 5800, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
+  // 2026-11-30: +15 KB con el mundo base del Preicfes (Operar sin Miedo).
+  assert.ok(KB(lista.arranque) < 5850, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
   const dentro = lista.arranque.flatMap(dentroDe).filter(f => f.startsWith('js/games/') || /^js\/explora/.test(f));
   assert.deepEqual(dentro.sort(), [...EN_ARRANQUE].sort());
   assert.ok(dentro.reduce((n, f) => n + lee(f).length, 0) < 300 * 1024, 'los kits del arranque pasan de 300 KB');

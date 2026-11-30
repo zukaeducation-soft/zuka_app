@@ -1480,6 +1480,11 @@ const WORLDS = (() => {
       ${C(30, 34, 9, TEAL, 1.1)}${L('M24 40l12-12', TEAL, 1.3)}
       ${T(130, 30, 'word', INK, 6)}${A(130, 36, 130, 46, TEAL, .9)}${T(130, 56, 'meaning', INK, 5)}`) },
     // ---------- segundos mundos (spec 2026-11-25-preicfes-estructura) ----------
+    'icf-ma-base': { name: 'Operar sin Miedo', art: plate('icf-ma-base', TEAL, `
+      ${L('M44 40h72', INK, .9)}${[52, 64, 76, 88, 100, 112].map(x => L(`M${x} 37v6`, INK, .7)).join('')}${L('M80 34v12', TEAL, 1.3)}
+      ${D(64, 40, 1.8, TEAL)}${A(64, 32, 100, 32, TEAL, .9)}${T(82, 28, '+ 3', TEAL, 5.5)}
+      ${L('M58 52h44v8H58z', INK, .8)}${F('M58 52h33v8H58z', TEAL, .3)}${L('M69 52v8M80 52v8M91 52v8', INK, .5)}
+      ${T(30, 44, '−2', INK, 8)}${T(132, 44, '¾', TEAL, 9)}`) },
     'icf-ma-proporcion': { name: 'Proporciones y Porcentajes', art: plate('icf-ma-proporcion', TEAL, `
       ${L('M50 24h60v12H50z', INK, 1)}${F('M50 24h24v12H50z', TEAL, .4)}${L('M74 24v12', TEAL, 1.3)}${L('M50 50h60v12H50z', INK, .8)}${F('M50 50h36v12H50z', TEAL, .25)}${L('M86 50v12', TEAL, 1)}
       ${T(62, 45, '40 %', TEAL, 6)}${T(98, 45, '60 %', INK, 6)}${T(28, 42, '2 : 3', INK, 8)}${T(134, 42, '× 1.25', TEAL, 7)}`) },

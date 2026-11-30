@@ -4854,6 +4854,1009 @@ GAMES['caza-error'] = EXQ.caza;
 // con los otros dos formatos «como en el examen»: comparten el rótulo, el estilo (css/examen.css) y el arrastre de fichas.
 GAMES['opcion-examen'] = EXQ.opcion;
 ;
+//#archivo js/games/recta-muda.js
+// Recta muda (spec 2026-11-24-ejercicios-explora): una recta que solo trae dos números escritos. Se cuelga cada expresión
+// donde vive. params = { min, max, rotulos, fichas: [{ t: TeX, v }] }   state = { en: [posición | null] }
+// cuelga-porcientos y cuelga-decimales: lo mismo en una recta de 0 a 1 partida en `den` marcas (v se da en marcas).
+for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.juego(name, {
+  ini: p => ({ en: p.fichas.map(() => null) }),
+  listo: s => s.en.every(v => v != null),
+  ok: (s, p) => p.fichas.every((f, i) => s.en[i] === f.v),
+  sol: p => ({ en: p.fichas.map(f => f.v) }),
+  texto: p => [...p.fichas].sort((a, b) => a.v - b.v).map(f => `$${f.t} = ${p.den ? (name === 'cuelga-porcientos' ? `${f.v * 100 / p.den}\\,\\%` : f.v / p.den) : f.v}$`).join(', '),
+  monta(stage, p, ui) {
+    const W = 340, H = 258, Y = 214, et = v => (!p.den ? XG.menos(v) : name === 'cuelga-porcientos' ? `${v * 100 / p.den} %` : `${v / p.den}`);
+    stage.innerHTML = '<div class="xg-muda" data-drop><div class="xg-lona"></div></div><div class="xp-tray" data-drop data-tray></div>';
+    const lona = stage.querySelector('.xg-lona'), muda = stage.firstChild, tray = stage.lastChild;
+    const R = XG.recta(lona, { min: p.min, max: p.max, rotulos: p.rotulos, et, alto: H, y: Y });
+    let estado = null;   // al comprobar: 'bien' o 'mal' por ficha
+    const chip = i => {
+      const v = ui.s.en[i], cls = estado ? ` ${estado[i]}` : '';
+      return `<button type="button" class="xp-chip xg-col${cls}" data-i="${i}" ${v != null && ui.locked ? `title="en ${et(v)}"` : ''}>${tex(`$${p.fichas[i].t}$`)}</button>`;
+    };
+    // Cuatro alturas para que las fichas cercanas no se encimen.
+    const niveles = () => {
+      const orden = p.fichas.map((_, i) => i).filter(i => ui.s.en[i] != null).sort((a, b) => ui.s.en[a] - ui.s.en[b]), out = {}, fin = [-999, -999, -999, -999], sep = 80 * W / (lona.clientWidth || 300);
+      for (const i of orden) {
+        let n = fin.findIndex(x => R.X(ui.s.en[i]) - x > sep);
+        if (n < 0) n = fin.indexOf(Math.min(...fin));
+        out[i] = n; fin[n] = R.X(ui.s.en[i]);
+      }
+      return out;
+    };
+    const orden = en => en.filter(v => v != null).sort((a, b) => a - b);
+    function draw() {
+      const nv = niveles();
+      tray.innerHTML = p.fichas.map((_, i) => i).filter(i => ui.s.en[i] == null).map(chip).join('');
+      tray.hidden = !tray.children.length && ui.locked;
+      muda.querySelectorAll('.xg-col').forEach(e => e.remove());
+      let h = '';
+      for (const i in nv) {
+        const x = R.X(ui.s.en[i]), top = 26 + 50 * (3 - nv[i]);
+        const cls = estado ? (estado[i] === 'bien' ? ' good' : ' bad') : '';
+        h += `<line class="xg-hilo${cls}" x1="${x}" y1="${top}" x2="${x}" y2="${Y}"/><circle class="xp-anc xg-pin${cls}" cx="${x}" cy="${Y}" r="5"/>`;
+        // En una recta de 0 a 1 los rótulos van en dos filas para no pisarse; el que ya está escrito no se repite.
+        const fila = p.den ? orden(ui.s.en).indexOf(ui.s.en[i]) % 2 : 0, cerca = p.den && p.rotulos.some(r => r !== ui.s.en[i] && Math.abs(r - ui.s.en[i]) < 3);
+        if (ui.locked && !(p.den && p.rotulos.includes(ui.s.en[i]))) h += `<text class="xp-lb-on" x="${x}" y="${Y + (fila || cerca ? 40 : 24)}">${et(ui.s.en[i])}</text>`;
+        muda.insertAdjacentHTML('beforeend', chip(+i));
+        const b = muda.lastElementChild;
+        b.style.left = `${XG.clamp(x, 44, W - 44) / W * 100}%`; b.style.top = `${top / H * 100}%`;
+      }
+      R.din.innerHTML = h;
+    }
+    const pon = (i, v) => {
+      const en = [...ui.s.en], otro = en.indexOf(v);
+      if (v != null && otro >= 0 && otro !== i) en[otro] = null;   // en un lugar solo cabe una
+      en[i] = v; ui.set({ en }); XS.pop(); xpTick(); draw();
+      stage.querySelector(`[data-i="${i}"]`)?.focus({ preventScroll: true });
+    };
+    let x = 0;
+    ui.limpia((f => { window.addEventListener('pointermove', f); window.addEventListener('pointerup', f); return () => { window.removeEventListener('pointermove', f); window.removeEventListener('pointerup', f); }; })(e => {
+      x = e.clientX;
+      // Mientras se arrastra, se enciende la marca donde caería.
+      const r = muda.getBoundingClientRect(), v = XG.clamp(Math.round(R.at(e)), p.min, p.max);
+      const va = e.type === 'pointermove' && !ui.locked && stage.querySelector('.lift') && e.clientY > r.top && e.clientY < r.bottom;
+      R.bajo.innerHTML = va ? `<line class="xg-hilo" x1="${R.X(v)}" y1="16" x2="${R.X(v)}" y2="${Y}"/><circle class="xp-ring" cx="${R.X(v)}" cy="${Y}" r="11"/>` : '';
+    }));
+    XG.arrastra(ui, stage, '.xg-col', {
+      onDrop(el, over) {
+        if (over === tray) return pon(+el.dataset.i, null);
+        pon(+el.dataset.i, XG.clamp(Math.round(R.at({ clientX: x, clientY: 0 })), p.min, p.max));
+      },
+      onTap(el) {
+        const i = +el.dataset.i;
+        if (ui.s.en[i] != null) return pon(i, null);
+        const medio = Math.round((p.min + p.max) / 2), libre = [0, 4, -4, 2, -2, 6, 1, -1, 3].map(d => medio + d).find(v => !ui.s.en.includes(v) && !p.fichas.some(f => f.v === v));
+        pon(i, libre);
+      },
+    });
+    stage.onkeydown = e => {
+      const b = e.target.closest('.xg-col'), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!b || !k || ui.locked) return;
+      e.preventDefault(); e.stopPropagation();
+      const i = +b.dataset.i;
+      let v = ui.s.en[i] == null ? Math.round((p.min + p.max) / 2) : ui.s.en[i] + k;
+      while (ui.s.en.some((y, j) => j !== i && y === v)) v += k;
+      if (v >= p.min && v <= p.max) pon(i, v);
+    };
+    draw(); ui.nota(p.pie || 'Cada marca es un número entero.');
+    return ok => {
+      estado = p.fichas.map((f, i) => (ui.s.en[i] === f.v ? 'bien' : 'mal'));
+      draw();
+      ui.nota(ok ? 'Cada una en su lugar.' : 'Las rojas se van a su lugar.');
+      if (!ok) ui.espera(1100, () => { ui.muestra({ en: p.fichas.map(f => f.v) }); estado = estado.map(() => 'bien'); XS.merge(); draw(); });
+    };
+  },
+});
+;
+//#archivo js/games/dos-radares.js
+// Dos radares (spec 2026-11-24-ejercicios-explora): cada radar dice a qué distancia está el barco, pero no de qué lado.
+// Se deja el barco donde los dos tienen razón. params = { min, max, desde, radares: [{ v, d }] }   state = { v, movido }
+XG.juego('dos-radares', {
+  ini: p => ({ v: p.desde, movido: false }),
+  listo: s => !!s.movido,
+  ok: (s, p) => p.radares.every(r => Math.abs(s.v - r.v) === r.d),
+  sol(p) { for (let v = p.min; v <= p.max; v++) if (p.radares.every(r => Math.abs(v - r.v) === r.d)) return { v, movido: true }; return null; },
+  texto(p) { const { v } = this.solve(p); return `$${v}$: ` + p.radares.map(r => `$|{${v}} - ${XG.par(r.v)}| = ${r.d}$`).join(' y '); },
+  monta(stage, p, ui) {
+    stage.innerHTML = `<div class="xg-tags">${p.radares.map((r, k) => `<span class="xg-tag r${k}"><i></i>Radar en ${XG.menos(r.v)}: a <b>${r.d}</b> pasos</span>`).join('')}</div><div class="xg-lona"></div>`;
+    const R = XG.recta(stage.lastChild, { min: p.min, max: p.max, rotulos: [p.min, 0, p.max, ...p.radares.map(r => r.v)], alto: 190, y: 120 });
+    let c = p.desde, tocado = false, dedo = null, stop = null;
+    const radar = (r, k) => `<path class="xg-radar r${k}" d="M${R.X(r.v)} ${R.y - 4} l-9 -20 h18 z"/><circle class="xg-radar r${k}" cx="${R.X(r.v)}" cy="${R.y}" r="4.5"/>`;
+    R.bajo.innerHTML = p.radares.map(radar).join('');
+    R.svg.setAttribute('tabindex', '0'); R.svg.setAttribute('role', 'slider'); R.svg.setAttribute('aria-label', 'Posición del barco'); R.svg.setAttribute('aria-valuemin', p.min); R.svg.setAttribute('aria-valuemax', p.max);
+    const barco = () => `${tocado || ui.locked ? '' : `<circle class="xp-halo" cx="${R.X(c)}" cy="${R.y}" r="15"/>`}<g class="xp-tok"><circle cx="${R.X(c)}" cy="${R.y}" r="15"/>`
+      + `<path class="xg-vela" d="M${R.X(c) - 8} ${R.y + 3} h16 l-4 5 h-8 z M${R.X(c) - 1} ${R.y + 1} v-11 l8 10 z"/></g>`;
+    let extra = '';
+    const draw = () => { R.din.innerHTML = extra + barco(); R.svg.setAttribute('aria-valuenow', ui.s.v); };
+    const pon = v => { v = XG.clamp(v, p.min, p.max); if (v !== ui.s.v) { XS.tick(v); xpTick(); } ui.set({ v, movido: true }); };
+    const mueve = e => { c = XG.clamp(R.at(e), p.min, p.max); if (Math.round(c) !== ui.s.v) pon(Math.round(c)); draw(); };
+    R.svg.onpointerdown = e => { if (ui.locked || dedo != null) return; dedo = e.pointerId; tocado = true; stop?.(); try { R.svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ } R.svg.classList.add('drag'); mueve(e); };
+    R.svg.onpointermove = e => { if (e.pointerId === dedo && !ui.locked) mueve(e); };
+    R.svg.onpointerup = R.svg.onpointercancel = e => { if (e.pointerId !== dedo) return; dedo = null; R.svg.classList.remove('drag'); if (ui.locked) return; pon(Math.round(c)); stop = xpSpring(c, ui.s.v, x => { c = x; draw(); }); };
+    R.svg.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k || ui.locked) return; e.preventDefault(); e.stopPropagation(); tocado = true; stop?.(); pon(ui.s.v + k); c = ui.s.v; draw(); };
+    ui.limpia(() => stop?.());
+    draw(); ui.nota('Arrastra el barco. Los radares no dicen de qué lado está.');
+    return ok => {
+      const { v } = GAMES['dos-radares'].solve(p);
+      stop?.(); c = ui.s.v; ui.nota('Cada radar marca sus dos lugares.');
+      const rama = (r, k, t) => [-1, 1].map(s => {
+        const x1 = R.X(r.v), x2 = R.X(r.v + s * r.d * t);
+        return XG.arco(x1, x2, R.y, 12 + 7 * k, `xp-arc xg-ar r${k}`) + (t >= 1 ? `<circle class="xp-ring xg-ar r${k}" cx="${x2}" cy="${R.y}" r="${18 - 3 * k}"/><text class="xp-lb-on" x="${x2}" y="${R.y + 40}">${XG.menos(r.v + s * r.d)}</text>` : '');
+      }).join('');
+      let fijo = '';
+      (function radarK(k) {
+        if (k >= p.radares.length) {
+          extra = fijo + `<circle class="xp-ring good" cx="${R.X(v)}" cy="${R.y}" r="22"/>`;
+          ui.nota(ok ? 'Un radar solo deja dos lugares; juntos, uno.' : `Solo el ${XG.menos(v)} está en las dos parejas.`);
+          if (ok) return draw();
+          return ui.tween(c, v, 900, x => { c = x; draw(); }, () => XS.merge());
+        }
+        XS.hop(k * 3);
+        ui.tween(0, 1, 800, t => { extra = fijo + rama(p.radares[k], k, t); draw(); }, () => { fijo += rama(p.radares[k], k, 1); ui.espera(350, () => radarK(k + 1)); });
+      })(0);
+      ui.lee(p.radares.map(r => `$|{${ui.s.v}} - ${XG.par(r.v)}| = ${Math.abs(ui.s.v - r.v)}$`).join(' $\\;$ '));
+    };
+  },
+});
+;
+//#archivo js/games/arma-viaje.js
+// Arma el viaje (spec 2026-11-24-ejercicios-explora): con dos cartas de sumar o restar se va de `desde` a `meta`. La ficha no
+// se mueve hasta comprobar. params = { min, max, desde, meta, cartas: [{ t: '- (-8)', d: 8 }] }   state = { en: [carta | null, …] }
+XG.juego('arma-viaje', {
+  ini: () => ({ en: [null, null] }),
+  listo: s => s.en.every(i => i != null),
+  ok: (s, p) => s.en.every(i => i != null) && s.en[0] !== s.en[1] && p.desde + s.en.reduce((t, i) => t + p.cartas[i].d, 0) === p.meta,
+  sol(p) {
+    for (let i = 0; i < p.cartas.length; i++) for (let j = i + 1; j < p.cartas.length; j++) if (p.desde + p.cartas[i].d + p.cartas[j].d === p.meta) return { en: [i, j] };
+    return null;
+  },
+  texto(p) { const [i, j] = this.solve(p).en; return `$${p.desde} ${p.cartas[i].t} ${p.cartas[j].t} = ${p.meta}$`; },
+  monta(stage, p, ui) {
+    stage.innerHTML = '<div class="xg-lona"></div><div class="xg-frase"></div><div class="xp-tray" data-drop data-tray></div>';
+    const [lona, frase, tray] = stage.children;
+    const R = XG.recta(lona, { min: p.min, max: p.max, alto: 142, y: 98 });
+    const meta = `<circle class="xp-goal" cx="${R.X(p.meta)}" cy="${R.y}" r="18"/>`;
+    R.bajo.innerHTML = meta; R.din.innerHTML = XG.ficha(R.X(p.desde), R.y, p.desde);
+    const carta = i => `$${p.cartas[i].t}$`;
+    function draw() {
+      frase.innerHTML = `<b>${XG.menos(p.desde)}</b>` + ui.s.en.map((i, k) => `<button type="button" class="xp-slot${i != null ? ' full' : ''}" data-drop data-k="${k}" aria-label="casilla ${k + 1}">${i != null ? tex(carta(i)) : ''}</button>`).join('') + `<span>=</span><b class="xg-meta">${XG.menos(p.meta)}</b>`;
+      tray.innerHTML = p.cartas.map((_, i) => (ui.s.en.includes(i) ? '' : `<button type="button" class="xp-chip" data-i="${i}">${tex(carta(i))}</button>`)).join('');
+    }
+    const pon = (i, k) => { const en = ui.s.en.map(x => (x === i ? null : x)); if (k != null) en[k] = i; ui.set({ en }); XS.pop(); xpTick(); draw(); stage.querySelector(k != null ? `[data-k="${k}"]` : `[data-i="${i}"]`)?.focus({ preventScroll: true }); };
+    XG.arrastra(ui, stage, '.xp-chip, .xp-slot.full', {
+      onDrop(el, over) {
+        const i = el.dataset.i != null ? +el.dataset.i : ui.s.en[+el.dataset.k];
+        pon(i, over.dataset.k != null ? +over.dataset.k : null);
+      },
+      onTap(el) {
+        if (el.dataset.k != null) return pon(ui.s.en[+el.dataset.k], null);
+        const k = ui.s.en.indexOf(null);
+        if (k >= 0) pon(+el.dataset.i, k);
+      },
+    });
+    draw(); ui.nota('Elige dos cartas. La ficha caminará cuando compruebes.');
+    return ok => {
+      const corre = (en, despues) => {
+        let t = `${p.desde}`;
+        ui.lee(`$${t}$`);
+        XG.camina(ui, R, p.desde, en.map(i => p.cartas[i]), { cada: (k, x) => { t += ` ${p.cartas[en[k - 1]].t}`; ui.lee(`$${t} = ${x}$`); }, fin: despues });
+      };
+      frase.hidden = tray.hidden = true;
+      ui.nota('');
+      corre(ui.s.en, (x, fuera) => {
+        if (ok) return ui.nota('Llegó justo al aro.');
+        ui.nota(fuera ? 'Con esas cartas se sale de la recta. Mira las que sí sirven.' : `Con esas cartas llega a ${XG.menos(x)}. Mira las que sí sirven.`);
+        ui.espera(1500, () => corre(GAMES['arma-viaje'].solve(p).en, () => XS.merge()));
+      });
+    };
+  },
+});
+;
+//#archivo js/games/taller-saltos.js
+// Taller de saltos (spec 2026-11-24-ejercicios-explora): se fija cuánto mide el salto y cuántas veces se repite para caer en
+// el aro con la cadena volteada (veces negativas). La cadena no se ve hasta comprobar.
+// params = { min, max, cada, tope, meta }   state = { a, b }
+XG.juego('taller-saltos', {
+  ini: () => ({ a: 1, b: 0 }),
+  listo: s => s.a !== 0 && s.b !== 0,
+  ok: (s, p) => s.b < 0 && s.a * s.b === p.meta,
+  sol(p) { for (let b = -2; b >= -p.tope; b--) if (p.meta % b === 0 && Math.abs(p.meta / b) <= p.tope) return { a: p.meta / b, b }; return null; },
+  texto(p) { const { a, b } = this.solve(p); return `$${XG.par(a)} \\cdot ${XG.par(b)} = ${p.meta}$`; },
+  monta(stage, p, ui) {
+    stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
+    const R = XG.recta(stage.firstChild, { min: p.min, max: p.max, cada: p.cada, alto: 146 });
+    R.bajo.innerHTML = `<circle class="xp-goal" cx="${R.X(p.meta)}" cy="${R.y}" r="13"/>`;
+    const salto = (a, k, dir) => XG.arco(R.X(a * k * dir), R.X(a * (k + 1) * dir), R.y, 9 + Math.abs(a), `xp-hop${dir < 0 ? ' flip' : ''}`) + `<circle class="xp-land${dir < 0 ? ' flip' : ''}" cx="${R.X(a * (k + 1) * dir)}" cy="${R.y}" r="3.2"/>`;
+    const punto = (x, cls = '') => `<g class="xp-tok ${cls}"><circle cx="${R.X(x)}" cy="${R.y}" r="9"/></g>`;
+    const draw = () => { R.din.innerHTML = (ui.s.a ? salto(ui.s.a, 0, 1) : '') + punto(0); };
+    const pa = XG.perilla(ui, stage.lastChild, { et: 'Cada salto mide', min: -p.tope, max: p.tope, v: ui.s.a, lee: v => XG.menos(v), on: a => { ui.set({ ...ui.s, a }); draw(); } });
+    const pb = XG.perilla(ui, stage.lastChild, { et: 'Veces que se repite', min: -p.tope, max: p.tope, v: ui.s.b, lee: v => `${XG.menos(v)} ${Math.abs(v) === 1 ? 'vez' : 'veces'}`, on: b => ui.set({ ...ui.s, b }) });
+    draw(); ui.nota('Se ve un solo salto: imagina la cadena completa.');
+    // Arma la cadena de |b| saltos y, si b es negativo, la voltea en el 0.
+    function corre(a, b, fin) {
+      const n = Math.abs(b), dentro = x => x >= p.min && x <= p.max;
+      let k = 0, h = '';
+      (function paso() {
+        if (k < n && dentro(a * (k + 1))) { h += salto(a, k, 1); k++; R.din.innerHTML = h + punto(a * k); XS.hop(k); return ui.espera(330, paso); }
+        if (k < n) { R.din.innerHTML = h + punto(a * k); ui.lee(`$${XG.par(a)} \\cdot ${XG.par(b)} = ${a * b}$`); return fin('La cadena se sale de la recta.'); }
+        const cierra = () => { ui.lee(`$${XG.par(a)} \\cdot ${XG.par(b)} = ${a * b}$`); fin(''); };
+        if (b > 0) return cierra();
+        ui.nota('Veces negativas: la cadena da la vuelta en el 0.');
+        ui.espera(450, () => {
+          XS.flip();
+          ui.tween(1, -1, 900, t => {   // gira alrededor del 0
+            R.din.innerHTML = `<g transform="translate(${R.X(0)} 0) scale(${t || 0.001} 1) translate(${-R.X(0)} 0)">${t > 0 ? h : h.replace(/xp-hop|xp-land/g, '$& flip')}</g>` + punto(a * n * t, t < 0 ? 'flip' : '');
+          }, cierra);
+        });
+      })();
+    }
+    return ok => {
+      const { a, b } = ui.s;
+      corre(a, b, aviso => {
+        if (ok) return ui.nota('Saltos negativos, veces negativas: dos menos, y cae del lado positivo.');
+        const g = GAMES['taller-saltos'].solve(p);
+        ui.nota(aviso || (a * b === p.meta ? 'Cae en el aro, pero sin dar la vuelta. Mira una que sí la da.' : `Cae en ${XG.menos(a * b)}. Mira una que sí llega.`));
+        ui.espera(1700, () => { pa.set(g.a); pb.set(g.b); ui.lee(''); corre(g.a, g.b, () => ui.nota('Saltos negativos, veces negativas: cae del lado positivo.')); });
+      });
+    };
+  },
+});
+;
+//#archivo js/games/signos-condiciones.js
+// Signos con dos condiciones (spec 2026-11-24-ejercicios-explora): se voltean los signos para que el PRODUCTO sea positivo y
+// la SUMA negativa a la vez, dejando al menos un número positivo. Los resultados quedan tapados hasta comprobar.
+// params = { factores }   state = { neg: [bool], tocado }
+XG.juego('signos-condiciones', {
+  ini: p => ({ neg: p.factores.map(() => false), tocado: false }),
+  listo: s => !!s.tocado,
+  vals: (s, p) => p.factores.map((f, i) => (s.neg[i] ? -f : f)),
+  ok(s, p) { const v = p.factores.map((f, i) => (s.neg[i] ? -f : f)); return v.reduce((a, b) => a * b, 1) > 0 && v.reduce((a, b) => a + b, 0) < 0 && v.some(x => x > 0); },
+  sol(p) {
+    for (let m = 1; m < (1 << p.factores.length) - 1; m++) {
+      const v = p.factores.map((f, i) => (m >> i & 1 ? -f : f));
+      if (v.reduce((a, b) => a * b, 1) > 0 && v.reduce((a, b) => a + b, 0) < 0) return { neg: p.factores.map((_, i) => !!(m >> i & 1)), tocado: true };
+    }
+    return null;
+  },
+  texto(p) {
+    const v = this.vals(this.solve(p), p);
+    return `Por ejemplo, $${v.map(XG.par).join(' \\cdot ')} = ${v.reduce((a, b) => a * b, 1)}$ y $${v.map(XG.par).join(' + ')} = ${v.reduce((a, b) => a + b, 0)}$`;
+  },
+  monta(stage, p, ui) {
+    const G = GAMES['signos-condiciones'];
+    stage.innerHTML = `<div class="xp-fact">${p.factores.map((_, i) => `<button type="button" class="xp-f" data-i="${i}"></button>`).join('')}</div>
+      <div class="xg-dos"><div class="xp-coin"><small>Producto</small><b>?</b><em>positivo</em></div><div class="xp-coin"><small>Suma</small><b>?</b><em>negativa</em></div></div>`;
+    const bs = [...stage.querySelectorAll('.xp-f')], coins = [...stage.querySelectorAll('.xp-coin')];
+    const draw = () => bs.forEach((b, i) => {
+      const n = ui.s.neg[i], v = n ? -p.factores[i] : p.factores[i];
+      b.classList.toggle('neg', n); b.textContent = XG.menos(v); b.setAttribute('aria-label', `${v}: cambiar el signo`);
+    });
+    stage.onclick = e => {
+      const b = e.target.closest('.xp-f');
+      if (!b || ui.locked) return;
+      const i = +b.dataset.i;
+      ui.set({ neg: ui.s.neg.map((x, k) => (k === i ? !x : x)), tocado: true });
+      XS.flip(); xpTick(); draw();
+      if (!xpStill()) b.animate([{ transform: 'rotateY(90deg)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    };
+    draw(); ui.nota('Toca un número para cambiarle el signo. Deja al menos uno positivo.');
+    function destapa(c, v, bien) {
+      c.classList.toggle('neg', v < 0); c.classList.add(bien ? 'good' : 'bad'); c.classList.remove(bien ? 'bad' : 'good');
+      c.querySelector('b').textContent = v > 0 ? `+${v}` : XG.menos(v);
+      XS.flip();
+      if (!xpStill()) c.animate([{ transform: 'rotateX(90deg) scale(.9)' }, { transform: 'none' }], { duration: 360, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    }
+    function muestra(fin) {
+      const v = G.vals(ui.s, p), prod = v.reduce((a, b) => a * b, 1), sum = v.reduce((a, b) => a + b, 0), n = ui.s.neg.filter(Boolean).length;
+      destapa(coins[0], prod, prod > 0);
+      ui.nota(`${n} ${n === 1 ? 'signo menos' : 'signos menos'}: ${n % 2 ? 'impar, producto negativo' : 'par, producto positivo'}.`);
+      ui.espera(1300, () => {
+        destapa(coins[1], sum, sum < 0);
+        ui.lee(`$${v.map(XG.par).join(' + ')} = ${sum}$`);
+        fin?.(v);
+      });
+    }
+    return ok => {
+      muestra(v => {
+        if (ok) return;
+        const todos = v.every(x => x < 0);
+        ui.espera(1500, () => {
+          if (todos) ui.nota('Cumple las dos, pero faltó dejar un número positivo. Así sí:');
+          ui.espera(todos ? 1800 : 0, () => {
+            ui.muestra(G.solve(p)); draw(); ui.lee('');
+            coins.forEach(c => { c.classList.remove('good', 'bad', 'neg'); c.querySelector('b').textContent = '?'; });
+            muestra();
+          });
+        });
+      });
+    };
+  },
+});
+;
+//#archivo js/games/parentesis-justo.js
+// Paréntesis justo (spec 2026-11-24-ejercicios-explora): se arrastra el dedo sobre la cuenta, del primer número al último que
+// van dentro, para poner el paréntesis que la hace dar `meta`. No se calcula nada hasta comprobar.
+// params = { expr: '5 - 8 * 3 - 1', meta }   state = { a, b } (número en que abre y número en que cierra)
+(() => {
+  const calc = { '+': (a, b) => a + b, '-': (a, b) => a - b, '*': (a, b) => a * b, '/': (a, b) => a / b };
+  const lista = p => p.expr.split(' ');
+  function toks(s, p) {
+    let k = -1;
+    const out = [];
+    for (const t of lista(p)) {
+      if (!/\d/.test(t)) { out.push(t); continue; }
+      k++;
+      if (s && k === s.a) out.push('(');
+      out.push(t);
+      if (s && k === s.b) out.push(')');
+    }
+    return out;
+  }
+  // Índice de la operación que sigue: dentro del paréntesis, × ÷ primero, de izquierda a derecha.
+  function sigue(t) {
+    const hi = t.indexOf(')'), a = hi < 0 ? 0 : t.lastIndexOf('(', hi) + 1, b = hi < 0 ? t.length : hi;
+    for (const ops of ['*/', '+-']) for (let i = a; i < b; i++) if (t[i].length === 1 && ops.includes(t[i]) && i > a) return i;
+    return -1;
+  }
+  function aplica(t, i) {
+    const r = [...t];
+    r.splice(i - 1, 3, String(calc[t[i]](+t[i - 1], +t[i + 1])));
+    if (r[i - 2] === '(' && r[i] === ')') r.splice(i - 2, 3, r[i - 1]);
+    return r;
+  }
+  const valor = t => { let x = [...t]; while (x.length > 1) x = aplica(x, sigue(x)); return +x[0]; };
+  const numeros = p => lista(p).filter(t => /\d/.test(t)).length;
+  const sol = p => { for (let a = 0; a < numeros(p); a++) for (let b = a + 1; b < numeros(p); b++) if (valor(toks({ a, b }, p)) === p.meta) return { a, b }; return null; };
+  const SIM = { '*': '×', '/': '÷', '-': '−' };
+  const linda = t => t.map((x, i) => (/^-\d/.test(x) && i && t[i - 1] !== '(' ? `(${x.replace('-', '−')})` : SIM[x] || x.replace('-', '−')));
+
+  XG.juego('parentesis-justo', {
+    toks, valor,
+    ini: () => ({ a: -1, b: -1 }),
+    listo: s => s.a >= 0 && s.b > s.a,
+    ok: (s, p) => s.a >= 0 && s.b > s.a && valor(toks(s, p)) === p.meta,
+    sol,
+    texto: p => `$${toks(sol(p), p).join(' ').replace(/\*/g, '\\cdot').replace(/\//g, '\\div')} = ${p.meta}$`,
+    monta(stage, p, ui) {
+      stage.innerHTML = `<div class="xp-expr xg-sel"></div><p class="xg-igual">debe dar <b>${XG.menos(p.meta)}</b></p>`;
+      const ex = stage.firstChild;
+      let ancla = -1, dedo = null, pos = [];
+      function draw() {
+        const s = ui.s, hay = s.a >= 0;
+        let k = -1, h = '';
+        for (const t of lista(p)) {
+          const num = /\d/.test(t);
+          if (num) k++;
+          const dentro = hay && (num ? k >= s.a && k <= s.b : k >= s.a && k < s.b);
+          if (num && hay && k === s.a) h += `<span class="xp-par on">(</span>`;
+          h += num ? `<button type="button" class="xp-n xg-num${dentro ? ' in' : ''}" data-n="${k}" aria-pressed="${dentro}">${t}</button>` : `<span class="xg-op${dentro ? ' in' : ''}">${SIM[t] || t}</span>`;
+          if (num && hay && k === s.b) h += `<span class="xp-par on">)</span>`;
+        }
+        ex.innerHTML = h;
+      }
+      // Las posiciones se miden una vez por gesto: al aparecer el paréntesis la fila se corre y el dedo no debe saltar de número.
+      const mide = () => { pos = [...ex.querySelectorAll('.xg-num')].map(b => { const r = b.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
+      const cerca = e => {
+        let best = -1, d = 1e9;
+        pos.forEach(([x, y], n) => { const k = Math.hypot(e.clientX - x, (e.clientY - y) * 1.5); if (k < d) { d = k; best = n; } });
+        return best;
+      };
+      const pon = n => {
+        const s = { a: Math.min(ancla, n), b: Math.max(ancla, n) };
+        if (s.a === ui.s.a && s.b === ui.s.b) return;
+        ui.set(s); XS.tick(n); xpTick(); draw();
+        ui.nota(s.a === s.b ? 'Sigue arrastrando hasta el último número que va adentro.' : '');
+      };
+      ex.onpointerdown = e => { if (ui.locked || dedo != null) return; dedo = e.pointerId; try { ex.setPointerCapture(dedo); } catch (er) { /* sin captura */ } mide(); const n = cerca(e);
+        // Con un solo número marcado, tocar otro cierra ahí (sin arrastrar).
+        if (!(ui.s.a >= 0 && ui.s.a === ui.s.b && n !== ui.s.a)) ancla = n;
+        pon(n); };
+      ex.onpointermove = e => { if (e.pointerId === dedo && !ui.locked) pon(cerca(e)); };
+      ex.onpointerup = ex.onpointercancel = e => { if (e.pointerId === dedo) dedo = null; };
+      ex.onkeydown = e => {
+        const b = e.target.closest('.xg-num');
+        if (!b || ui.locked || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault(); e.stopPropagation();
+        const n = +b.dataset.n;
+        if (!(ui.s.a >= 0 && ui.s.a === ui.s.b && n !== ui.s.a)) ancla = n;
+        pon(n); ex.querySelector(`[data-n="${n}"]`).focus({ preventScroll: true });
+      };
+      draw(); ui.nota('Pasa el dedo del primer número al último que van dentro del paréntesis.');
+      function corre(s, fin) {
+        let t = toks(s, p);
+        const pinta = (i, nuevo) => {
+          ex.innerHTML = linda(t).map((x, k) => `<span class="${/\d/.test(t[k]) ? `xp-n${k === nuevo ? ' new' : ''}` : t[k] === '(' || t[k] === ')' ? 'xp-par on' : `xg-op${k === i ? ' now' : ''}`}">${x}</span>`).join('');
+        };
+        pinta();
+        (function paso() {
+          if (t.length === 1) { ex.classList.add('done'); return fin(+t[0]); }
+          const i = sigue(t);
+          ui.espera(550, () => { pinta(i); XS.pop(); ui.espera(650, () => { const par = t[i - 2] === '(' && t[i + 2] === ')'; t = aplica(t, i); pinta(-1, par ? i - 2 : i - 1); XS.merge(); paso(); }); });
+        })();
+      }
+      return ok => {
+        ui.nota('');
+        corre(ui.s, v => {
+          if (ok) return ui.nota('Primero el paréntesis; después, lo de afuera.');
+          ui.nota(`Ahí da ${XG.menos(v)}. Mira dónde iba.`);
+          ui.espera(1500, () => { ex.classList.remove('done'); corre(sol(p), () => {}); });
+        });
+      };
+    },
+  });
+})();
+;
+//#archivo js/games/lanza-ficha.js
+// Lanza la ficha (spec 2026-11-24-ejercicios-explora; en movimiento): sale una operación y la ficha espera en su primer número.
+// Se estira el impulso (sentido y número de pasos) y al soltar la ficha sale saltando. Tres tiros; se perdona un fallo.
+// params = { min, max, tope, tiros: [{ t: '-5 - (-9)', desde, d }] }   state = { n: tiros hechos, fallos }
+// lanza-fraccion: lo mismo con `den`: cada marca es 1/den (desde y d se dan en marcas).
+(() => {
+  const MAXF = 2;
+  const mcd = (a, b) => (b ? mcd(b, a % b) : Math.abs(a));
+  const val = (x, p) => { if (!p.den) return `${x}`; const g = mcd(x, p.den) || 1, n = x / g, d = p.den / g; return d === 1 ? `${n}` : `\\tfrac{${n}}{${d}}`; };
+  for (const name of ['lanza-ficha', 'lanza-fraccion', 'lanza-porciento', 'lanza-potencia']) XG.juego(name, {
+    ini: () => ({ n: 0, fallos: 0 }),
+    listo: (s, p) => s.n >= p.tiros.length || s.fallos >= MAXF,
+    ok: (s, p) => s.n >= p.tiros.length && s.fallos < MAXF,
+    sol: p => ({ n: p.tiros.length, fallos: 0 }),
+    tira(s, k, p) {
+      if (s.n >= p.tiros.length || s.fallos >= MAXF) return s;
+      return k === p.tiros[s.n].d ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
+    },
+    texto: p => p.tiros.map(t => `$${t.t} = ${t.res || val(t.desde + t.d, p)}$`).join(', '),
+    monta(stage, p, ui) {
+      const G = GAMES[name], cara = x => (p.den ? '' : x);
+      stage.innerHTML = '<div class="xg-op-grande"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const [op, dots, lona, per] = stage.children;
+      const R = XG.recta(lona, { min: p.min, max: p.max, alto: 150, ...(p.marcas ? { rotulos: Object.keys(p.marcas).map(Number), et: v => p.marcas[v] } : p.cada ? { cada: p.cada } : p.den ? { rotulos: [0, p.den / 2, p.den, p.den * 1.5], et: v => ({ 0: '0', [p.den / 2]: '1/2', [p.den]: '1', [p.den * 1.5]: '3/2' })[v] } : {}) });
+      let vuela = false;
+      const tiro = () => p.tiros[Math.min(ui.s.n, p.tiros.length - 1)];
+      const quieta = (x, cls) => { R.din.innerHTML = XG.ficha(R.X(x), R.y, cara(x), cls); };
+      const pone = () => {
+        dots.innerHTML = p.tiros.map((_, k) => `<i class="${k < ui.s.n ? 'done' : k === ui.s.n ? 'now' : ''}"></i>`).join('');
+        op.innerHTML = tex(`$${tiro().t}$`); quieta(tiro().desde); pe?.set(0);
+      };
+      let pe = null;
+      pe = XG.perilla(ui, per, { et: 'Impulso', min: p.piso ?? -p.tope, max: p.tope, v: 0, quieta: () => vuela || G.listo(ui.s, p),
+        lee: v => (v ? `${Math.abs(v)} ${p.den ? (Math.abs(v) === 1 ? p.unidad[0] : p.unidad[1]) : Math.abs(v) === 1 ? 'paso' : 'pasos'} a la ${v > 0 ? 'derecha' : 'izquierda'}` : 'estira y suelta'), on() {}, suelta: lanza });
+      function lanza(k) {
+        if (!k || vuela || G.listo(ui.s, p)) return;
+        vuela = true;
+        const t = tiro(), dir = Math.sign(k), n = Math.abs(k);
+        let i = 0, estela = '';
+        ui.nota('');
+        (function brinco() {
+          const a = t.desde + dir * i, b = a + dir;
+          if (i >= n || b < p.min || b > p.max) return cae(t.desde + dir * i, i < n);
+          i++;
+          ui.tween(0, 1, 170, u => {
+            const x = R.X(a) + (R.X(b) - R.X(a)) * u, y = R.y - 26 * 4 * u * (1 - u);
+            R.din.innerHTML = estela + XG.ficha(x, y, cara(u < 0.5 ? a : b), dir < 0 ? 'flip' : '');
+          }, () => { estela += XG.arco(R.X(a), R.X(b), R.y, 11, `xp-hop${dir < 0 ? ' flip' : ''}`); XS.hop(i); brinco(); });
+        })();
+        function cae(x, fuera) {
+          const antes = ui.s, s = G.tira(antes, k, p), bien = s.n > antes.n;
+          ui.set(s);
+          R.din.innerHTML = estela + `<circle class="xp-ring${bien ? ' good' : ' bad'}" cx="${R.X(x)}" cy="${R.y}" r="20"/>` + XG.ficha(R.X(x), R.y, cara(x));
+          bien ? XS.merge() : XS.nope();
+          ui.lee(bien ? `$${t.t} = ${t.res || val(x, p)}$` : '');
+          const sentido = Math.sign(t.d) !== dir;
+          ui.nota(bien ? (s.n >= p.tiros.length ? 'Ya están todos. Comprueba.' : 'Ahí es.')
+            : fuera ? 'Se salió de la recta.' : sentido ? 'Era hacia el otro lado.' : n < Math.abs(t.d) ? `Faltaron ${p.unidad?.[1] || 'pasos'}.` : `Sobraron ${p.unidad?.[1] || 'pasos'}.`, !bien);
+          if (!bien && s.fallos >= MAXF) ui.espera(1500, () => !ui.locked && ui.nota('Se acabaron los intentos. Comprueba para ver cómo era.', true));
+          if (G.listo(s, p)) { vuela = false; dots.innerHTML = p.tiros.map((_, j) => `<i class="${j < s.n ? 'done' : ''}"></i>`).join(''); return; }
+          ui.espera(1700, () => { vuela = false; ui.lee(''); ui.nota(bien ? 'Siguiente tiro.' : 'Otra vez: ya no puedes fallar más.'); pone(); });
+        }
+      }
+      pone(); ui.nota(p.pie || 'Estira el impulso hacia donde va la operación y suelta.');
+      return ok => {
+        ui.nota(ok ? 'Todos en su lugar.' : 'Mira cómo era.');
+        if (ok) return;
+        const t = tiro();
+        ui.espera(400, () => { ui.lee(`$${t.t} = ${t.res || val(t.desde + t.d, p)}$`); XG.camina(ui, R, t.desde, [t], { cara }); });
+      };
+    },
+  });
+})();
+;
+//#archivo js/games/fracciones-escena.js
+// Ejercicios de fracciones con la escena de barras de la explicación (pu-cm-2; spec 2026-11-24-ejercicios-explora). Kit en
+// js/games/explora-kit.js. Mientras se responde no se dibuja la barra de la respuesta; al comprobar se dibuja y se compara.
+//   corta-iguales     correr los cortes hasta que las partes sean iguales y tomar las que se piden.   state { c: [cortes], t: [partes tomadas] }
+//   fraccion-gemela   armar una fracción que mida lo mismo, con más partes.                           state { n, d }
+//   entre-fracciones  armar una fracción que caiga entre dos.                                         state { n, d }
+//   piezas-exactas    escoger tres pedazos que llenen justo lo pedido.                                 state { en: [pieza | null] }
+//   resta-falta       armar lo que salió para que quede lo que quedó.                                 state { n, d }
+//   parte-de-parte    marcar en un terreno una parte de otra parte.                                   state { w, h }
+//   total-escondido   de una parte, reconstruir el total.                                             state { parte, n }
+(() => {
+  const tf = (n, d) => (d === 1 ? `${n}` : `\\tfrac{${n}}{${d}}`);
+  const W = 340, X0 = 20, BW = 300;
+  // Barra cortada en d partes con n llenas (la escena «barras»). f: fracción llena si va a medias de una animación.
+  const barra = (y, h, n, d, o = {}) => {
+    const x = o.x ?? X0, w = o.w ?? BW, f = o.f ?? n / d;
+    let s = `<rect class="xb-out" x="${x}" y="${y}" width="${w}" height="${h}" rx="7"/>`;
+    if (f > 0) s += `<rect class="xb-fill ${o.cls || ''}" x="${x}" y="${y}" width="${w * Math.min(1, f)}" height="${h}" rx="7"/>`;
+    if (d <= 30) for (let k = 1; k < d; k++) s += `<line class="xb-cut" x1="${x + w * k / d}" y1="${y}" x2="${x + w * k / d}" y2="${y + h}"/>`;
+    if (o.et) s += `<text class="xp-tag" x="${x + w / 2}" y="${y - 8}">${o.et}</text>`;
+    return s;
+  };
+  const lienzo = (box, alto) => { box.innerHTML = `<svg class="xp-svg xb" viewBox="0 0 ${W} ${alto}" role="img" aria-label="Barras de fracciones"></svg>`; return box.firstChild; };
+  // Dos perillas: arriba y abajo de la fracción que se arma; el renglón la escribe.
+  function armaFraccion(ui, box, max) {
+    const lee = () => ui.lee(ui.s.n ? `$\\dfrac{${ui.s.n}}{${ui.s.d}}$` : '');
+    const a = XG.perilla(ui, box, { et: 'Numerador', min: 0, max, v: 0, lee: () => '', on: n => { ui.set({ ...ui.s, n }); lee(); } });
+    const b = XG.perilla(ui, box, { et: 'Denominador', min: 1, max, v: 1, lee: () => '', on: d => { ui.set({ ...ui.s, d }); lee(); } });
+    return { pon(n, d) { a.set(n); b.set(d); ui.lee(`$\\dfrac{${n}}{${d}}$`); } };
+  }
+  const iniF = () => ({ n: 0, d: 1 });
+  const busca = (max, f) => { for (let d = 1; d <= max; d++) for (let n = 1; n <= max; n++) if (f(n, d)) return { n, d }; return null; };
+  const igual = (n, d, [a, b]) => n * b === a * d;
+
+  // ---------------------------------------------------------------------------------------------------- corta-iguales
+  const partes = (s, p) => { const c = [0, ...s.c, p.ticks]; return c.slice(1).map((x, i) => x - c[i]); };
+  XG.juego('corta-iguales', {
+    ini: p => ({ c: [...p.ini], t: Array(p.n).fill(false) }),
+    listo: s => s.t.some(Boolean),
+    ok: (s, p) => partes(s, p).every(x => x === p.ticks / p.n) && s.t.filter(Boolean).length === p.toma,
+    sol: p => ({ c: p.ini.map((_, i) => (i + 1) * p.ticks / p.n), t: Array.from({ length: p.n }, (_, i) => i < p.toma) }),
+    texto: p => `${p.n} partes iguales de ${p.ticks / p.n} cm y ${p.toma} tomadas: $${tf(p.toma, p.n)}$`,
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona xg-libre"></div>';
+      const svg = lienzo(stage.firstChild, 150), X = v => X0 + v / p.ticks * BW, Y = 44, H = 52;
+      let arr = -1, dedo = null, mal = false;
+      const draw = () => {
+        const c = [0, ...ui.s.c, p.ticks], bien = p.ticks / p.n;
+        let h = `<rect class="xb-out" x="${X0}" y="${Y}" width="${BW}" height="${H}" rx="7"/>`;
+        ui.s.t.forEach((t, i) => {
+          h += `<rect class="${t ? 'xb-fill' : 'xg-hueco'}${mal && c[i + 1] - c[i] !== bien ? ' bad' : ''}" x="${X(c[i]) + 1}" y="${Y}" width="${X(c[i + 1]) - X(c[i]) - 2}" height="${H}" rx="5" data-p="${i}" role="button" tabindex="${ui.locked ? -1 : 0}" aria-pressed="${t}" aria-label="Parte ${i + 1}"/>`;
+          if (ui.locked) h += `<text class="xp-tag${t ? ' xg-sobre' : ''}" x="${(X(c[i]) + X(c[i + 1])) / 2}" y="${Y + 32}">${c[i + 1] - c[i]}</text>`;
+        });
+        for (let k = 0; k <= p.ticks; k++) h += `<line class="xb-tk" x1="${X(k)}" y1="${Y + H + 6}" x2="${X(k)}" y2="${Y + H + (k % 5 ? 11 : 15)}"/>`;
+        ui.s.c.forEach((v, i) => { h += `<g class="xg-corte${i === arr ? ' on' : ''}" tabindex="${ui.locked ? -1 : 0}" role="slider" aria-label="Corte ${i + 1}" aria-valuemin="1" aria-valuemax="${p.ticks - 1}" aria-valuenow="${v}" data-c="${i}"><line x1="${X(v)}" y1="${Y - 14}" x2="${X(v)}" y2="${Y + H + 6}"/><circle cx="${X(v)}" cy="${Y - 18}" r="11"/><path d="M${X(v) - 4} ${Y - 18} h8"/></g>`; });
+        svg.innerHTML = h;
+      };
+      const pon = (i, v) => {
+        const c = ui.s.c, lo = (c[i - 1] ?? 0) + 1, hi = (c[i + 1] ?? p.ticks) - 1;
+        v = XG.clamp(v, lo, hi);
+        if (v === c[i]) return;
+        ui.set({ ...ui.s, c: c.map((x, k) => (k === i ? v : x)) }); XS.tick(v); xpTick(); draw();
+      };
+      const toma = i => { ui.set({ ...ui.s, t: ui.s.t.map((t, k) => (k === i ? !t : t)) }); XS.pop(); xpTick(); draw(); };
+      const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * 150 / r.height]; };
+      svg.onpointerdown = e => {
+        if (ui.locked || dedo != null) return;
+        const [x, y] = at(e);
+        const corte = e.target.closest?.('[data-c]');
+        if (y > Y - 2 && !corte) {   // tocar una parte la toma o la suelta
+          const b = e.target.closest?.('[data-p]');
+          if (b) toma(+b.dataset.p);
+          return;
+        }
+        arr = corte ? +corte.dataset.c : ui.s.c.reduce((m, v, i) => (Math.abs(X(v) - x) < Math.abs(X(ui.s.c[m]) - x) ? i : m), 0);
+        if (!corte && Math.abs(X(ui.s.c[arr]) - x) > 24) { arr = -1; return; }
+        dedo = e.pointerId;
+        try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ }
+        draw();
+      };
+      svg.onpointermove = e => { if (e.pointerId === dedo && !ui.locked) pon(arr, Math.round((at(e)[0] - X0) / BW * p.ticks)); };
+      svg.onpointerup = svg.onpointercancel = e => { if (e.pointerId === dedo) { dedo = null; arr = -1; draw(); } };
+      svg.onkeydown = e => {
+        const b = e.target.closest('[data-p]');
+        if (b && !ui.locked && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); const i = +b.dataset.p; toma(i); svg.querySelector(`[data-p="${i}"]`)?.focus({ preventScroll: true }); return; }
+        const g = e.target.closest('[data-c]'), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (!g || !k || ui.locked) return;
+        e.preventDefault(); e.stopPropagation();
+        const i = +g.dataset.c; pon(i, ui.s.c[i] + k); svg.querySelector(`[data-c="${i}"]`)?.focus({ preventScroll: true });
+      };
+      draw(); ui.nota('Arrastra las manijas de arriba. Toca una parte para tomarla.');
+      return ok => {
+        mal = !ok; draw();
+        const tam = partes(ui.s, p), par = tam.every(x => x === tam[0]);
+        ui.nota(ok ? 'Todas miden lo mismo: ahora sí tiene nombre.' : !par ? `Las partes miden ${tam.join(', ')} cm: no son iguales.` : 'Son iguales, pero no tomaste las que se pedían.');
+        if (!ok) ui.espera(2600, () => { ui.muestra(GAMES['corta-iguales'].solve(p)); mal = false; XS.merge(); draw(); });
+        else ui.lee(`$${tf(p.toma, p.n)}$`);
+      };
+    },
+  });
+
+  // -------------------------------------------------------------------------------------------------- fraccion-gemela
+  XG.juego('fraccion-gemela', {
+    ini: iniF,
+    listo: s => s.n > 0 && s.d > 1,
+    ok: (s, p) => s.d > p.a[1] && s.n > 0 && igual(s.n, s.d, p.a),
+    sol: p => busca(p.max, (n, d) => d > p.a[1] && igual(n, d, p.a)),
+    texto(p) { const s = this.solve(p); return `Por ejemplo, $${tf(p.a[0], p.a[1])} = ${tf(s.n, s.d)}$`; },
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const svg = lienzo(stage.firstChild, 126), arma = (n, d, f) => { svg.innerHTML = barra(22, 36, ...p.a, { et: p.a.join('/') }) + (n ? barra(78, 36, n, d, { f, cls: 'b' }) : `<rect class="xg-tapada" x="${X0}" y="78" width="${BW}" height="36" rx="7"/><text class="xp-tag" x="170" y="102">?</text>`); };
+      arma();
+      const pf = armaFraccion(ui, stage.lastChild, p.max);
+      ui.nota('Tu barra se dibuja al comprobar.');
+      const corre = (n, d, fin) => ui.tween(0, n / d, 1100, f => arma(n, d, f), fin);
+      return ok => {
+        const { n, d } = ui.s;
+        ui.nota('');
+        corre(n, d, () => {
+          if (ok) return ui.nota(`Termina en el mismo punto, con ${d} partes más pequeñas.`);
+          ui.nota(igual(n, d, p.a) ? `Mide lo mismo, pero ${d} no es más de ${p.a[1]}.` : n > d ? 'La tuya pasa de la barra entera.' : n / d > p.a[0] / p.a[1] ? 'La tuya es más larga.' : 'La tuya es más corta.');
+          ui.espera(2000, () => { const s = GAMES['fraccion-gemela'].solve(p); pf.pon(s.n, s.d); corre(s.n, s.d, () => ui.nota('Esta sí termina en el mismo punto.')); });
+        });
+      };
+    },
+  });
+
+  // ------------------------------------------------------------------------------------------------- entre-fracciones
+  XG.juego('entre-fracciones', {
+    ini: iniF,
+    listo: s => s.n > 0 && s.d > 1,
+    ok: (s, p) => s.n * p.lo[1] > p.lo[0] * s.d && s.n * p.hi[1] < p.hi[0] * s.d,
+    sol: p => busca(p.max, (n, d) => n * p.lo[1] > p.lo[0] * d && n * p.hi[1] < p.hi[0] * d),
+    texto(p) { const s = this.solve(p); return `Por ejemplo, $${tf(...p.lo)} < ${tf(s.n, s.d)} < ${tf(...p.hi)}$`; },
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const svg = lienzo(stage.firstChild, 118), Y = 74, X = v => X0 + Math.min(1.05, v) * BW;
+      const pinta = (m = '') => {
+        let h = `<rect class="xg-franja" x="${X(p.lo[0] / p.lo[1])}" y="${Y - 30}" width="${X(p.hi[0] / p.hi[1]) - X(p.lo[0] / p.lo[1])}" height="38" rx="4"/><line class="xp-ax" x1="${X0}" y1="${Y}" x2="${X0 + BW}" y2="${Y}"/>`;
+        for (const [v, t] of [[0, '0'], [1, '1']]) h += `<line class="xp-tk z" x1="${X(v)}" y1="${Y - 6}" x2="${X(v)}" y2="${Y + 6}"/><text class="xp-lb z" x="${X(v)}" y="${Y + 24}">${t}</text>`;
+        [p.lo, p.hi].forEach((f, k) => { h += `<line class="xg-hilo" x1="${X(f[0] / f[1])}" y1="${Y - 34}" x2="${X(f[0] / f[1])}" y2="${Y + 8}"/><text class="xp-tag" x="${X(f[0] / f[1]) + (k ? 12 : -12)}" y="${Y - 42}">${f.join('/')}</text>`; });
+        svg.innerHTML = h + m;
+      };
+      pinta();
+      const pf = armaFraccion(ui, stage.lastChild, p.max);
+      ui.nota('Tu fracción cae en la recta al comprobar.');
+      const corre = (n, d, fin) => ui.tween(0, Math.min(1.05, n / d), 1200, v => pinta(`<line class="xp-trail" x1="${X0}" y1="${Y}" x2="${X(v)}" y2="${Y}"/><g class="xp-tok"><circle cx="${X(v)}" cy="${Y}" r="9"/></g>`), fin);
+      return ok => {
+        const { n, d } = ui.s, v = n / d, a = p.lo[0] / p.lo[1], b = p.hi[0] / p.hi[1];
+        ui.nota('');
+        corre(n, d, () => {
+          if (ok) return ui.nota('Cae entre las dos.');
+          ui.nota(v === a || v === b ? 'Vale lo mismo que una de las dos: no queda en medio.' : v < a ? `Queda antes de ${p.lo.join('/')}.` : v > 1 ? 'Pasa del 1.' : `Queda después de ${p.hi.join('/')}.`);
+          ui.espera(2000, () => { const s = GAMES['entre-fracciones'].solve(p); pf.pon(s.n, s.d); corre(s.n, s.d, () => ui.nota('Esta sí cae entre las dos.')); });
+        });
+      };
+    },
+  });
+
+  // --------------------------------------------------------------------------------------------------- piezas-exactas
+  const suma = (en, p) => en.reduce((t, i) => t + p.den * p.piezas[i][0] / p.piezas[i][1], 0);   // en partes de 1/den
+  XG.juego('piezas-exactas', {
+    ini: p => ({ en: Array(p.k).fill(null) }),
+    listo: s => s.en.every(i => i != null),
+    ok: (s, p) => s.en.every(i => i != null) && new Set(s.en).size === p.k && suma(s.en, p) === p.den * p.meta[0] / p.meta[1],
+    sol(p) {
+      const n = p.piezas.length;
+      for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) if (suma([a, b, c], p) === p.den * p.meta[0] / p.meta[1]) return { en: [a, b, c] };
+      return null;
+    },
+    texto(p) { return `$${this.solve(p).en.map(i => tf(...p.piezas[i])).join(' + ')} = ${tf(...p.meta)}$`; },
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-frase"></div><div class="xp-tray" data-drop data-tray></div>';
+      const [lona, frase, tray] = stage.children, svg = lienzo(lona, 92), Y = 34, H = 42, BW = 280, xm = X0 + BW * p.meta[0] / p.meta[1];
+      const pinta = (m = '') => { svg.innerHTML = `<rect class="xb-out" x="${X0}" y="${Y}" width="${BW}" height="${H}" rx="7"/>${m}<line class="xg-marca" x1="${xm}" y1="${Y - 10}" x2="${xm}" y2="${Y + H + 8}"/><text class="xp-tag xg-ok" x="${xm - 4}" y="${Y - 14}">${p.meta.join('/')}</text>`; };
+      const cara = i => tex(`$${tf(...p.piezas[i])}$`);
+      const draw = () => {
+        frase.innerHTML = ui.s.en.map((i, k) => `${k ? '<span>+</span>' : ''}<button type="button" class="xp-slot xg-ch${i != null ? ' full' : ''}" data-drop data-k="${k}" aria-label="casilla ${k + 1}">${i != null ? cara(i) : ''}</button>`).join('');
+        tray.innerHTML = p.piezas.map((_, i) => (ui.s.en.includes(i) ? '' : `<button type="button" class="xp-chip" data-i="${i}">${cara(i)}</button>`)).join('');
+      };
+      const pon = (i, k) => { const en = ui.s.en.map(x => (x === i ? null : x)); if (k != null) en[k] = i; ui.set({ en }); XS.pop(); xpTick(); draw(); stage.querySelector(k != null ? `[data-k="${k}"]` : `[data-i="${i}"]`)?.focus({ preventScroll: true }); };
+      XG.arrastra(ui, stage, '.xp-chip, .xp-slot.full', {
+        onDrop(el, over) { pon(el.dataset.i != null ? +el.dataset.i : ui.s.en[+el.dataset.k], over.dataset.k != null ? +over.dataset.k : null); },
+        onTap(el) { if (el.dataset.k != null) return pon(ui.s.en[+el.dataset.k], null); const k = ui.s.en.indexOf(null); if (k >= 0) pon(+el.dataset.i, k); },
+      });
+      pinta(); draw(); ui.nota('Los pedazos se ponen en la barra al comprobar.');
+      const corre = (en, fin) => {
+        let x = 0, h = '', k = 0;
+        (function pieza() {
+          if (k >= en.length) return fin(x);
+          const [a, b] = p.piezas[en[k]], w = a / b, x0 = x, cls = ['', ' b', ' c'][k % 3];
+          const r = (f, t) => `<rect class="xb-fill xg-pz${cls}" x="${X0 + x0 * BW}" y="${Y}" width="${Math.max(0, BW * f - 2)}" height="${H}" rx="5"/>${t ? `<text class="xp-tag xg-sobre" x="${X0 + (x0 + w / 2) * BW}" y="${Y + 27}">${a}/${b}</text>` : ''}`;
+          ui.tween(0, w, 650, f => pinta(h + r(f)), () => { h += r(w, true); x += w; k++; XS.hop(k * 2); pinta(h); ui.espera(250, pieza); });
+        })();
+      };
+      // Con la marca por denominador si todas caben; si no, con uno más fino.
+      const cuenta = en => { const d = en.every(i => p.meta[1] % p.piezas[i][1] === 0) ? p.meta[1] : p.den; ui.lee(`$${en.map(i => tf(d * p.piezas[i][0] / p.piezas[i][1], d)).join(' + ')} = ${tf(suma(en, p) * d / p.den, d)}$`); };
+      return ok => {
+        tray.hidden = true; ui.nota('');
+        corre(ui.s.en, x => {
+          cuenta(ui.s.en);
+          if (ok) return ui.nota('Justo hasta la marca.');
+          ui.nota(x > p.meta[0] / p.meta[1] ? 'Se pasa de la marca.' : 'No alcanza la marca.');
+          ui.espera(2000, () => { const s = GAMES['piezas-exactas'].solve(p); ui.muestra(s); draw(); tray.hidden = true; ui.lee(''); corre(s.en, () => { cuenta(s.en); ui.nota('Estas tres sí.'); }); });
+        });
+      };
+    },
+  });
+
+  // ------------------------------------------------------------------------------------------------------ resta-falta
+  XG.juego('resta-falta', {
+    ini: iniF,
+    listo: s => s.n > 0 && s.d > 1,
+    ok: (s, p) => s.n > 0 && (p.de[0] * s.d - s.n * p.de[1]) * p.queda[1] === p.queda[0] * p.de[1] * s.d,
+    sol: p => busca(p.max, (n, d) => (p.de[0] * d - n * p.de[1]) * p.queda[1] === p.queda[0] * p.de[1] * d),
+    texto(p) { const s = this.solve(p); return `$${tf(...p.de)} - ${tf(s.n, s.d)} = ${tf(...p.queda)}$`; },
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const svg = lienzo(stage.firstChild, 140), y = 26;
+      const pinta = (quita = 0) => {
+        const a = p.de[0] / p.de[1], q = p.queda[0] / p.queda[1], v = Math.max(0, a - quita);
+        svg.innerHTML = barra(y, 34, 0, 1, { f: v, et: `antes: ${p.de.join('/')}` }) + (quita ? `<rect class="xg-quita" x="${X0 + BW * v}" y="${y}" width="${BW * (a - v)}" height="34" rx="4"/>` : '')
+          + barra(96, 34, ...p.queda, { et: `después: ${p.queda.join('/')}`, cls: 'b' }) + `<line class="xg-hilo" x1="${X0 + BW * q}" y1="${y - 4}" x2="${X0 + BW * q}" y2="130"/>`;
+      };
+      pinta();
+      const pf = armaFraccion(ui, stage.lastChild, p.max);
+      ui.nota('El gasto se descuenta al comprobar.');
+      const corre = (n, d, fin) => ui.tween(0, n / d, 1200, pinta, fin);
+      return ok => {
+        const { n, d } = ui.s, queda = p.de[0] / p.de[1] - n / d, q = p.queda[0] / p.queda[1];
+        ui.nota('');
+        corre(n, d, () => {
+          if (ok) return ui.nota('Queda justo lo que marca ahora.');
+          ui.nota(queda > q ? `Así quedaría más de ${p.queda.join('/')}: se gastó más.` : queda < 0 ? 'Es más de lo que había en el tanque.' : `Así quedaría menos de ${p.queda.join('/')}: se gastó menos.`);
+          ui.espera(2000, () => { const s = GAMES['resta-falta'].solve(p); pf.pon(s.n, s.d); corre(s.n, s.d, () => ui.nota('Esta es.')); });
+        });
+      };
+    },
+  });
+
+  // --------------------------------------------------------------------------------------------------- parte-de-parte
+  const celdas = p => p.cols * p.filas * p.de[0] * p.parte[0] / (p.de[1] * p.parte[1]);
+  XG.juego('parte-de-parte', {
+    ini: () => ({ w: 0, h: 0 }),
+    listo: s => s.w > 0 && s.h > 0,
+    ok: (s, p) => s.w * s.h === celdas(p),
+    sol: p => ({ w: p.cols * p.de[0] / p.de[1], h: p.filas * p.parte[0] / p.parte[1] }),
+    texto: p => `$${tf(...p.parte)} \\cdot ${tf(...p.de)} = ${tf(p.de[0] * p.parte[0], p.de[1] * p.parte[1])}$: ${celdas(p)} de los ${p.cols * p.filas} lotes`,
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona xg-libre"></div>';
+      const C = 40, H = p.filas * C + 12, x0 = (W - p.cols * C) / 2, svg = lienzo(stage.firstChild, H);
+      let dedo = null, guia = 0, tocado = false;
+      const draw = () => {
+        let h = '';
+        for (let f = 0; f < p.filas; f++) for (let c = 0; c < p.cols; c++) h += `<rect class="xg-lote${guia && c < p.cols * p.de[0] / p.de[1] ? ' de' : ''}" x="${x0 + c * C + 1.5}" y="${6 + f * C + 1.5}" width="${C - 3}" height="${C - 3}" rx="6"/>`;
+        if (ui.s.w) h += `<rect class="xg-siembra${guia === 2 ? ' good' : ''}" x="${x0 + 1.5}" y="7.5" width="${ui.s.w * C - 3}" height="${ui.s.h * C - 3}" rx="7"/>`;
+        const ex = x0 + Math.max(0.5, ui.s.w) * C, ey = 6 + Math.max(0.5, ui.s.h) * C;
+        if (!ui.locked) h += (tocado ? '' : `<circle class="xp-halo" cx="${ex}" cy="${ey}" r="11"/>`) + `<g class="xp-tok"><circle cx="${ex}" cy="${ey}" r="10"/></g>`;
+        svg.innerHTML = h;
+      };
+      const pon = (w, h) => { w = XG.clamp(w, 1, p.cols); h = XG.clamp(h, 1, p.filas); tocado = true; if (w !== ui.s.w || h !== ui.s.h) { ui.set({ w, h }); XS.tick(w * h % 9); xpTick(); svg.setAttribute('aria-valuenow', w * h); } draw(); };
+      const mueve = e => { const r = svg.getBoundingClientRect(); pon(Math.round(((e.clientX - r.left) * W / r.width - x0) / C), Math.round(((e.clientY - r.top) * H / r.height - 6) / C)); };
+      svg.setAttribute('tabindex', '0'); svg.setAttribute('role', 'slider'); svg.setAttribute('aria-label', 'Terreno: mueve la esquina con las flechas'); svg.setAttribute('aria-valuemin', '0'); svg.setAttribute('aria-valuemax', p.cols * p.filas); svg.setAttribute('aria-valuenow', '0');
+      svg.onpointerdown = e => { if (ui.locked || dedo != null) return; dedo = e.pointerId; try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ } mueve(e); };
+      svg.onpointermove = e => { if (e.pointerId === dedo && !ui.locked) mueve(e); };
+      svg.onpointerup = svg.onpointercancel = e => { if (e.pointerId === dedo) dedo = null; };
+      svg.onkeydown = e => {
+        const k = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key];
+        if (!k || ui.locked) return;
+        e.preventDefault(); e.stopPropagation(); pon(ui.s.w + k[0], ui.s.h + k[1]);
+      };
+      draw(); ui.nota('Arrastra la esquina para marcar los lotes.');
+      return ok => {
+        const n = ui.s.w * ui.s.h;
+        ui.lee(`$${n}\\text{ de }${p.cols * p.filas}$`);
+        ui.nota(ok ? 'Justo esa parte del terreno.' : `Marcaste ${n} de ${p.cols * p.filas} lotes.`);
+        guia = ok ? 2 : 0; draw();
+        if (!ok) ui.espera(1800, () => {
+          guia = 1; draw(); XS.pop(); ui.nota('Primero, lo sembrado.');
+          ui.espera(1600, () => { ui.muestra(GAMES['parte-de-parte'].solve(p)); guia = 2; XS.merge(); draw(); ui.nota('Después, la parte de eso.'); ui.lee(`$${celdas(p)}\\text{ de }${p.cols * p.filas}$`); });
+        });
+      };
+    },
+  });
+
+  // -------------------------------------------------------------------------------------------------- total-escondido
+  XG.juego('total-escondido', {
+    ini: () => ({ parte: 1, n: 1 }),
+    listo: s => s.n > 1 && s.parte > 1,
+    ok: (s, p) => s.n === p.frac[1] && s.parte * p.frac[0] === p.vale,
+    sol: p => ({ n: p.frac[1], parte: p.vale / p.frac[0] }),
+    texto: p => `Cada parte vale $${p.vale} \\div ${p.frac[0]} = ${p.vale / p.frac[0]}$ y son ${p.frac[1]} partes: $${p.vale / p.frac[0] * p.frac[1]}$`,
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const svg = lienzo(stage.firstChild, 104), Y = 36;
+      const pinta = (parte, n, f = 1) => {
+        const w = Math.min(44, BW / Math.max(n, 1)), x = X0 + (BW - w * n) / 2;
+        let h = `<text class="xp-tag" x="170" y="18">${p.frac.join('/')} del total = ${p.vale}</text>`;
+        for (let k = 0; k < n * f; k++) h += `<rect class="${k < p.frac[0] ? 'xb-fill' : 'xb-out'}" x="${x + k * w + 1}" y="${Y}" width="${w - 2}" height="38" rx="5"/>` + (parte ? `<text class="xp-tag${k < p.frac[0] ? ' xg-sobre' : ''}" x="${x + (k + 0.5) * w}" y="${Y + 25}">${parte}</text>` : '');
+        if (!n) h += `<rect class="xg-tapada" x="${X0}" y="${Y}" width="${BW}" height="38" rx="7"/><text class="xp-tag" x="170" y="${Y + 25}">?</text>`;
+        svg.innerHTML = h;
+      };
+      pinta(0, 0);
+      const pa = XG.perilla(ui, stage.lastChild, { et: 'Cada parte vale', min: 1, max: 12, v: 1, lee: () => '', on: parte => ui.set({ ...ui.s, parte }) });
+      const pb = XG.perilla(ui, stage.lastChild, { et: 'Partes del total', min: 1, max: 10, v: 1, lee: () => '', on: n => ui.set({ ...ui.s, n }) });
+      ui.nota('Decide en cuántas partes va el total y cuánto vale cada una.');
+      const corre = (parte, n, fin) => ui.tween(0, 1, 250 * n, f => pinta(parte, n, f), () => { pinta(parte, n); ui.lee(`$${n < p.frac[0] ? '' : `${p.frac[0]} \\cdot ${parte} = ${p.frac[0] * parte} \\quad `}${n} \\cdot ${parte} = ${n * parte}$`); fin(); });
+      return ok => {
+        const { parte, n } = ui.s;
+        ui.nota('');
+        corre(parte, n, () => {
+          if (ok) return ui.nota('De la parte al total: primero una parte, después todas.');
+          ui.nota(n !== p.frac[1] ? `El total no va en ${n} partes: mira el denominador.` : `${p.frac[0]} partes de ${parte} no suman ${p.vale}.`);
+          ui.espera(2200, () => { const s = GAMES['total-escondido'].solve(p); pa.set(s.parte); pb.set(s.n); corre(s.parte, s.n, () => ui.nota('Así sí cuadra.')); });
+        });
+      };
+    },
+  });
+})();
+;
+//#archivo js/games/porcentajes-escena.js
+// Ejercicios de decimales y porcentajes con las escenas de la explicación (pu-cm-3; spec 2026-11-24-ejercicios-explora). Kit en
+// js/games/explora-kit.js. La escena no dice el resultado mientras se responde; al comprobar ejecuta la respuesta.
+//   rejilla-otra        pintar un porcentaje en una rejilla que no es de 100.            state { k }
+//   que-porcentaje      decir qué porcentaje es una parte.                               state { v } (de 5 en 5)
+//   pedazos-porciento   escoger tres pedazos del total que suman el porcentaje pedido.   state { en }
+//   etiqueta-vieja      hallar el precio de antes de un descuento.                       state { v } (de 5 en 5)
+//   vuelta-al-precio    cuánto bajar para deshacer un aumento.                           state { v } (de 5 en 5)
+//   factor-final        qué queda tras dos cambios seguidos.                             state { v }
+(() => {
+  const W = 340, X0 = 20, BW = 300;
+  const num = x => String(Math.round(x * 100) / 100).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const lienzo = (box, alto) => { box.innerHTML = `<svg class="xp-svg xb" viewBox="0 0 ${W} ${alto}" role="img" aria-label="Escena del porcentaje"></svg>`; return box.firstChild; };
+  // Barra de ancho proporcional a v (max es el valor del ancho completo) con rótulo arriba.
+  const barra = (y, v, max, cls, et) => `<rect class="xb-fill ${cls}" x="${X0}" y="${y}" width="${Math.max(0, BW * v / max)}" height="30" rx="6"/>${et ? `<text class="xg-et" x="${X0}" y="${y - 7}">${et}</text>` : ''}`;
+
+  // ------------------------------------------------------------------------------------------------------ rejilla-otra
+  const meta = p => p.cols * p.filas * p.pct / 100;
+  XG.juego('rejilla-otra', {
+    ini: () => ({ k: 0 }),
+    listo: s => s.k > 0,
+    ok: (s, p) => s.k === meta(p),
+    sol: p => ({ k: meta(p) }),
+    texto: p => `${meta(p)} de las ${p.cols * p.filas} sillas: $${p.pct / 100} \\cdot ${p.cols * p.filas} = ${meta(p)}$`,
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div>';
+      const C = 32, H = p.filas * C + 12, x0 = (W - p.cols * C) / 2, svg = lienzo(stage.firstChild, H), tot = p.cols * p.filas;
+      let dedo = null, marca = 0;
+      const draw = () => {
+        let h = '';
+        for (let i = 0; i < tot; i++) h += `<rect class="xg-lote${i < ui.s.k ? ' on' : ''}${marca && i < marca ? ' de' : ''}" x="${x0 + (i % p.cols) * C + 2}" y="${6 + Math.floor(i / p.cols) * C + 2}" width="${C - 4}" height="${C - 4}" rx="7"/>`;
+        svg.innerHTML = h; svg.setAttribute('aria-valuenow', ui.s.k);
+      };
+      const pon = k => { k = XG.clamp(k, 0, tot); if (k === ui.s.k) return; ui.set({ k }); XS.tick(k % 12); xpTick(); draw(); };
+      const mueve = e => {
+        const r = svg.getBoundingClientRect(), f = XG.clamp(Math.floor(((e.clientY - r.top) * H / r.height - 6) / C), 0, p.filas - 1);
+        pon(f * p.cols + XG.clamp(Math.ceil(((e.clientX - r.left) * W / r.width - x0) / C), 0, p.cols));
+      };
+      for (const [a, v] of [['tabindex', '0'], ['role', 'slider'], ['aria-label', 'Sillas pintadas'], ['aria-valuemin', 0], ['aria-valuemax', tot]]) svg.setAttribute(a, v);
+      svg.onpointerdown = e => { if (ui.locked || dedo != null) return; dedo = e.pointerId; try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ } mueve(e); };
+      svg.onpointermove = e => { if (e.pointerId === dedo && !ui.locked) mueve(e); };
+      svg.onpointerup = svg.onpointercancel = e => { if (e.pointerId === dedo) dedo = null; };
+      svg.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: p.cols, ArrowUp: -p.cols }[e.key]; if (!k || ui.locked) return; e.preventDefault(); e.stopPropagation(); pon(ui.s.k + k); };
+      draw(); ui.nota('Arrastra sobre las sillas para pintarlas.');
+      return ok => {
+        ui.lee(`$\\dfrac{${ui.s.k}}{${tot}} = ${num(100 * ui.s.k / tot)}\\,\\%$`);
+        ui.nota(ok ? 'Esa es la parte pedida, aunque no sean 100 sillas.' : ui.s.k === p.pct ? `${p.pct} sillas no son el ${p.pct} %: el porcentaje es de cada 100.` : `Pintaste el ${num(100 * ui.s.k / tot)} %.`);
+        if (!ok) ui.espera(2400, () => { ui.muestra({ k: meta(p) }); marca = meta(p); XS.merge(); draw(); ui.nota('Esta es la parte pedida.'); ui.lee(`$\\dfrac{${meta(p)}}{${tot}} = ${p.pct}\\,\\%$`); });
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------------------------------------------- que-porcentaje
+  XG.conPerillas('que-porcentaje', {
+    campos: p => [{ k: 'v', et: 'Porcentaje', min: 0, max: 20, ini: 0, cara: v => v * 5, lee: v => `${v * 5} %` }],
+    listo: s => s.v > 0,
+    ok: (s, p) => s.v * 5 * p.todo === 100 * p.parte,
+    sol: p => ({ v: 20 * p.parte / p.todo }),
+    texto: p => `$${p.parte} \\div ${p.todo} = ${p.parte / p.todo}$: el ${100 * p.parte / p.todo} %`,
+    alto: 120,
+    quieta: (p, K) => `<text class="xp-tag" x="170" y="22">${p.parte} de ${p.todo}</text><rect class="xg-tapada" x="20" y="44" width="300" height="34" rx="7"/><text class="xp-tag" x="170" y="67">?</text>`,
+    cuadro(s, p, f) {
+      const a = p.parte / p.todo, b = s.v / 20;
+      let h = `<rect class="xb-out" x="20" y="30" width="300" height="30" rx="7"/>` + barra(30, a * f, 1, '', `${p.parte} de ${p.todo}`) + `<rect class="xb-out" x="20" y="84" width="300" height="30" rx="7"/>` + barra(84, b * f, 1, 'b', `${s.v * 5} %`);
+      for (let k = 1; k < 10; k++) h += `<line class="xb-cut" x1="${20 + 30 * k}" y1="84" x2="${20 + 30 * k}" y2="114"/>`;
+      return h;
+    },
+    aviso: (s, p) => (s.v * 5 === p.parte ? `${p.parte} es la cantidad, no el porcentaje.` : s.v * 5 * p.todo > 100 * p.parte ? 'Tu porcentaje es más que la parte.' : 'Tu porcentaje es menos que la parte.'),
+    bien: () => 'Miden lo mismo: es esa parte de cada 100.',
+  });
+
+  // ------------------------------------------------------------------------------------------------- pedazos-porciento
+  const suma = (en, p) => en.reduce((t, i) => t + p.cartas[i], 0);
+  XG.juego('pedazos-porciento', {
+    ini: p => ({ en: Array(p.k).fill(null) }),
+    listo: s => s.en.every(i => i != null),
+    ok: (s, p) => s.en.every(i => i != null) && new Set(s.en).size === p.k && suma(s.en, p) * 100 === p.pct * p.total,
+    sol(p) {
+      const n = p.cartas.length;
+      for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (let c = b + 1; c < n; c++) if (suma([a, b, c], p) * 100 === p.pct * p.total) return { en: [a, b, c] };
+      return null;
+    },
+    texto(p) { const e = this.solve(p).en; return `$${e.map(i => p.cartas[i]).join(' + ')} = ${suma(e, p)}$: ${e.map(i => `${p.cartas[i] * 100 / p.total} %`).join(' + ')} = ${p.pct} %`; },
+    monta(stage, p, ui) {
+      stage.innerHTML = '<div class="xg-lona"></div><div class="xg-frase"></div><div class="xp-tray" data-drop data-tray></div>';
+      const [lona, frase, tray] = stage.children, svg = lienzo(lona, 96), xm = X0 + BW * p.pct / 100;
+      const pinta = (m = '', fin) => { svg.innerHTML = `<rect class="xb-out" x="${X0}" y="36" width="${BW}" height="40" rx="7"/>${m}<text class="xg-et" x="${X0}" y="20">total: ${p.total}</text>` + (fin ? `<line class="xg-marca" x1="${xm}" y1="26" x2="${xm}" y2="86"/><text class="xp-tag xg-ok" x="${xm}" y="22">${p.pct} %</text>` : ''); };
+      const draw = () => {
+        frase.innerHTML = ui.s.en.map((i, k) => `${k ? '<span>+</span>' : ''}<button type="button" class="xp-slot xg-ch${i != null ? ' full' : ''}" data-drop data-k="${k}" aria-label="casilla ${k + 1}">${i != null ? p.cartas[i] : ''}</button>`).join('');
+        tray.innerHTML = p.cartas.map((c, i) => (ui.s.en.includes(i) ? '' : `<button type="button" class="xp-chip" data-i="${i}">${c}</button>`)).join('');
+      };
+      const pon = (i, k) => { const en = ui.s.en.map(x => (x === i ? null : x)); if (k != null) en[k] = i; ui.set({ en }); XS.pop(); xpTick(); draw(); stage.querySelector(k != null ? `[data-k="${k}"]` : `[data-i="${i}"]`)?.focus({ preventScroll: true }); };
+      XG.arrastra(ui, stage, '.xp-chip, .xp-slot.full', {
+        onDrop(el, over) { pon(el.dataset.i != null ? +el.dataset.i : ui.s.en[+el.dataset.k], over.dataset.k != null ? +over.dataset.k : null); },
+        onTap(el) { if (el.dataset.k != null) return pon(ui.s.en[+el.dataset.k], null); const k = ui.s.en.indexOf(null); if (k >= 0) pon(+el.dataset.i, k); },
+      });
+      pinta(); draw(); ui.nota('Cada carta es una cantidad. Piensa qué porcentaje del total es.');
+      const corre = (en, fin) => {
+        let x = 0, h = '', k = 0;
+        (function pieza() {
+          if (k >= en.length) return fin(x);
+          const v = p.cartas[en[k]], w = v / p.total, x0 = x, cls = ['', ' b', ' c'][k % 3];
+          const r = (f, t) => `<rect class="xb-fill xg-pz${cls}" x="${X0 + x0 * BW}" y="36" width="${Math.max(1, BW * f - 1)}" height="40" rx="4"/>${t && w > 0.12 ? `<text class="xp-tag xg-sobre" x="${X0 + (x0 + w / 2) * BW}" y="61">${Math.round(w * 100)} %</text>` : ''}`;
+          ui.tween(0, w, 650, f => pinta(h + r(f), true), () => { h += r(w, true); x += w; k++; XS.hop(k * 2); pinta(h, true); ui.espera(300, pieza); });
+        })();
+        ui.lee(`$${en.map(i => `${Math.round(p.cartas[i] * 100 / p.total)}\\,\\%`).join(' + ')} = ${Math.round(suma(en, p) * 100 / p.total)}\\,\\%$`);
+      };
+      return ok => {
+        tray.hidden = true; ui.nota('');
+        corre(ui.s.en, x => {
+          if (ok) return ui.nota('Justo el porcentaje pedido.');
+          ui.nota(suma(ui.s.en, p) === p.pct ? `Suman ${p.pct}, pero ${p.pct} no es el ${p.pct} % de ${p.total}.` : x * 100 > p.pct ? 'Se pasa.' : 'No alcanza.');
+          ui.espera(2000, () => { const s = GAMES['pedazos-porciento'].solve(p); ui.muestra(s); draw(); corre(s.en, () => ui.nota('Estas tres sí.')); });
+        });
+      };
+    },
+  });
+
+  // ---------------------------------------------------------------------------------------------------- etiqueta-vieja
+  XG.conPerillas('etiqueta-vieja', {
+    campos: p => [{ k: 'v', et: 'Precio de antes', min: 10, max: 40, ini: 10, cara: v => v * 5, lee: v => `${v * 5} mil` }],
+    listo: (s, p) => s.v > 10,
+    ok: (s, p) => s.v * 5 * (100 - p.baja) === 100 * p.queda,
+    sol: p => ({ v: 20 * p.queda / (100 - p.baja) }),
+    texto: p => `$${p.queda} \\div ${(100 - p.baja) / 100} = ${100 * p.queda / (100 - p.baja)}$ mil`,
+    alto: 128,
+    quieta: p => `<rect class="xg-tapada" x="20" y="24" width="300" height="30" rx="7"/><text class="xp-tag" x="170" y="45">antes: ?</text>` + barra(84, p.queda, 200, 'b', `después de bajar ${p.baja} %: ${p.queda} mil`),
+    cuadro(s, p, f) {
+      const v = s.v * 5, cae = v * p.baja / 100 * f;
+      return barra(24, v - cae, 200, '', `antes: ${v} mil`) + `<rect class="xg-quita" x="${X0 + BW * (v - cae) / 200}" y="24" width="${BW * cae / 200}" height="30"/>` + barra(84, p.queda, 200, 'b', `quedó en ${p.queda} mil`) + `<line class="xg-hilo" x1="${X0 + BW * p.queda / 200}" y1="18" x2="${X0 + BW * p.queda / 200}" y2="118"/>`;
+    },
+    lee: (s, p) => `$${s.v * 5} \\cdot ${(100 - p.baja) / 100} = ${num(s.v * 5 * (100 - p.baja) / 100)}$`,
+    aviso: (s, p) => (s.v * 5 * (100 - p.baja) > 100 * p.queda ? 'Quedaría más caro: el precio de antes era menor.' : s.v * 5 <= p.queda ? 'El precio de antes tiene que ser mayor.' : 'Quedaría más barato: el precio de antes era mayor.'),
+    bien: () => 'El descuento se toma del precio de antes, no del que quedó.',
+  });
+
+  // -------------------------------------------------------------------------------------------------- vuelta-al-precio
+  XG.conPerillas('vuelta-al-precio', {
+    campos: p => [{ k: 'v', et: 'Descuento', min: 0, max: 10, ini: 0, cara: v => v * 5, lee: v => `${v * 5} %` }],
+    listo: s => s.v > 0,
+    ok: (s, p) => (100 + p.sube) * (100 - s.v * 5) === 10000,
+    sol: p => ({ v: (100 - 10000 / (100 + p.sube)) / 5 }),
+    texto: p => `$${(100 + p.sube) / 100} \\cdot ${10000 / (100 + p.sube) / 100} = 1$: hay que bajar el ${100 - 10000 / (100 + p.sube)} %`,
+    alto: 120,
+    quieta: p => barra(26, 100, 150, '', 'antes: 100') + barra(82, 100 + p.sube, 150, 'b', `después de subir el ${p.sube} %`),
+    cuadro(s, p, f) {
+      const v = 100 + p.sube, cae = v * s.v * 5 / 100 * f;
+      return barra(26, 100, 150, '', 'antes: 100') + barra(82, v - cae, 150, 'b', `${v} baja ${s.v * 5} %`) + `<rect class="xg-quita" x="${X0 + BW * (v - cae) / 150}" y="82" width="${BW * cae / 150}" height="30"/><line class="xg-hilo" x1="${X0 + BW * 100 / 150}" y1="18" x2="${X0 + BW * 100 / 150}" y2="118"/>`;
+    },
+    lee: (s, p) => `$${100 + p.sube} \\cdot ${num((100 - s.v * 5) / 100)} = ${num((100 + p.sube) * (100 - s.v * 5) / 100)}$`,
+    aviso: (s, p) => (s.v * 5 === p.sube ? 'Queda por debajo: ese porcentaje ahora se toma de un precio más grande.' : (100 + p.sube) * (100 - s.v * 5) < 10000 ? 'Bajó demasiado.' : 'Todavía está por encima.'),
+    bien: () => 'Vuelve justo al precio de antes.',
+  });
+
+  // ------------------------------------------------------------------------------------------------------ factor-final
+  const final = p => p.cambios.reduce((t, c) => t * (100 + c) / 100, 100);
+  XG.conPerillas('factor-final', {
+    campos: p => [{ k: 'v', et: 'Queda, de cada 100', min: p.min, max: p.max, ini: p.ini, lee: v => `${v}` }],
+    listo: (s, p) => s.v !== p.ini,
+    ok: (s, p) => s.v === Math.round(final(p)),
+    sol: p => ({ v: Math.round(final(p)) }),
+    texto: p => `$${p.cambios.map(c => (100 + c) / 100).join(' \\cdot ')} = ${Math.round(final(p)) / 100}$: quedan ${Math.round(final(p))} de cada 100`,
+    alto: 128,
+    quieta: () => barra(24, 100, 125, '', 'al comienzo: 100') + '<rect class="xg-tapada" x="20" y="84" width="300" height="30" rx="7"/><text class="xp-tag" x="170" y="105">al final: ?</text>',
+    cuadro(s, p, f) {
+      const n = p.cambios.length, u = f * n, k = Math.min(n - 1, Math.floor(u));
+      let v = 100; for (let i = 0; i < k; i++) v *= (100 + p.cambios[i]) / 100;
+      v *= 1 + p.cambios[k] / 100 * (u - k);
+      return barra(24, v, 125, '', `${p.cambios[k] < 0 ? 'baja' : 'sube'} ${Math.abs(p.cambios[k])} %: ${num(v)}`) + barra(84, s.v, 125, 'b', `tu respuesta: ${s.v}`) + (f >= 1 ? `<line class="xg-hilo" x1="${X0 + BW * v / 125}" y1="18" x2="${X0 + BW * v / 125}" y2="118"/>` : '');
+    },
+    ms: 2600,
+    aviso: (s, p) => (s.v === 100 + p.cambios.reduce((a, b) => a + b, 0) ? 'Los porcentajes no se suman: el segundo se toma del precio nuevo.' : s.v > final(p) ? 'Queda menos.' : 'Queda más.'),
+    bien: () => 'Los cambios seguidos se multiplican.',
+  });
+})();
+;
 //#archivo js/games/geo-escena-1.js
 // Ejercicios de «Ángulos y paralelas» (pu-ge-1) con la escena de la explicación. Armazones en js/games/figura-kit.js.
 (() => {
@@ -9916,6 +10919,351 @@ EXPLORA['pu-cm-1'] = {
   ],
 };
 ;
+//#archivo js/explora-icf-ma-base.js
+// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): explicación de cada lección, desde
+// cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso). Los «Tu turno» se responden sobre la escena (recta, saltos, signos,
+// barras, cuadrícula de 100, capas, fichas y dibujos con perilla); solo la práctica del examen es A–D. Ejemplos propios, que no
+// salen en los ejercicios de la lección (js/courses/preicfes-ma-base.js).
+{
+  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
+  const ABCD = ['A', 'B', 'C', 'D'];
+
+  // El número n con el punto corrido k lugares (k > 0 a la derecha): las cifras quietas en sus casillas y el punto que se mueve.
+  const corre = (n, k) => {
+    const [e, d = ''] = String(n).split('.'), dig = e + d, pos = e.length + k;
+    let s = pos <= 0 ? `0.${'0'.repeat(-pos)}${dig}` : pos >= dig.length ? dig + '0'.repeat(pos - dig.length) : `${dig.slice(0, pos)}.${dig.slice(pos)}`;
+    if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace(/^0+(?=\d)/, '');
+  };
+  const coma = (v, K) => {
+    const [e, d = ''] = String(v.n).split('.'), W = 26, x0 = 170, y = 66, k = Math.round(v.k);
+    let h = K.t(170, 20, v.t || '', 'b ta');
+    for (let i = -4; i <= 5; i++) {
+      const c = i <= 0 ? e[e.length - 1 + i] : d[i - 1], x = x0 + (i - 0.5) * W;
+      const cero = c == null && ((i > d.length && i <= k) || (i <= -e.length && i >= k));
+      h += K.r(x - 11, y - 18, 22, 30, c != null ? 'fa' : 'fc d', 5);
+      if (c != null) h += K.t(x, y + 4, c, 'b'); else if (cero) h += K.t(x, y + 4, '0', 'b tm');
+    }
+    return h + K.c(x0 + v.k * W, y + 10, 4.6, 'fA');   // el resultado lo dice la cuenta de abajo
+  };
+  // Antes y ahora, en porcentaje del precio de antes. v { b: porcentaje de ahora, t: rótulo }
+  const factor = (v, K) => {
+    const s = 1.4, b = Math.max(0, v.b);
+    return K.r(70, 30, 100 * s, 30, 'fa', 4) + K.t(64, 50, 'antes', 's tm', 'end') + K.t(76 + 100 * s, 50, '100 %', 's', 'start') +
+      K.r(70, 76, b * s, 30, b >= 100 ? 'fA' : 'fg', 4) + K.t(64, 96, 'ahora', 's tm', 'end') + K.t(76 + b * s, 96, `${Math.round(b)} %`, 's', 'start') +
+      K.l(70 + 100 * s, 22, 70 + 100 * s, 114, 'lm d') + K.t(170, 132, v.t || '', 'ta');
+  };
+  // La máquina de un parqueadero: entran horas, sale 3 + 2 · horas (en miles). v { x, s: 0 oculta | 1 muestra la salida, t }
+  const maquina = (v, K) => {
+    const y = 64, x = Math.round(v.x), sale = 3 + 2 * x;
+    return K.t(170, 18, v.t || '', 's ta') + K.c(34, y, 20, 'fc') + K.t(34, y + 6, `${x}`, 'b ta') + K.t(34, y + 38, 'horas', 's tm') +
+      K.l(54, y, 84, y, 'lm') + K.r(84, y - 22, 66, 44, 'fa', 10) + K.t(117, y + 6, '× 2', 'b') +
+      K.l(150, y, 180, y, 'lm') + K.r(180, y - 22, 66, 44, 'fg', 10) + K.t(213, y + 6, '+ 3', 'b') +
+      K.l(246, y, 280, y, 'lm') + K.c(302, y, 22, 'fc') + K.t(302, y + 6, v.s >= 0.5 ? `${sale}` : '?', `b ${v.s >= 0.5 ? 'ta' : 'tm'}`) + K.t(302, y + 40, 'mil', 's tm');
+  };
+  // Balanza: lo de cada plato y, si se quita de un solo lado, se inclina. v { L, R, tilt: 0 derecha | 1 inclinada }
+  const balanza = (v, K) => {
+    const g = (v.tilt || 0) * 12, yl = 74 + g, yr = 74 - g;
+    return K.p([[160, 128], [180, 128], [170, 84]], 'fa') + K.l(70, yl, 270, yr, 'la gr') +
+      K.l(70, yl, 70, yl + 10, 'lm') + K.r(28, yl + 10, 84, 30, 'fc', 8) + K.t(70, yl + 30, v.L || '', 'b') +
+      K.l(270, yr, 270, yr + 10, 'lm') + K.r(228, yr + 10, 84, 30, 'fc', 8) + K.t(270, yr + 30, v.R || '', 'b') +
+      K.t(170, 24, (v.tilt || 0) > 0.5 ? 'se inclinó' : 'derecha', `s ${(v.tilt || 0) > 0.5 ? 'tg' : 'tm'}`);
+  };
+
+  // ------------------------------------------------------------------------------------------- 1 · enteros: deber y tener
+  xpLec('icf-ma-base-1', [
+    ['Subir y bajar',
+      xpMira('recta', 'Sumar es **moverse** por la recta: un positivo lleva a la derecha y un negativo, a la izquierda.', { modo: 'salto', min: -8, max: 8, desde: 2 }, [
+        ['Salimos de 2, como un termómetro que marca 2 grados.', { de: 2, a: 2 }, '$2$'],
+        ['Si la temperatura sube 4, damos 4 pasos a la derecha: llegamos a 6.', { de: 2, a: 6, ms: 1600 }, '$2 + 4 = 6$'],
+        ['Volvamos al 2. Ahora la temperatura baja 7 grados.', { de: 6, a: 2, ms: 1000 }, '$2$'],
+        ['Son 7 pasos a la izquierda: pasamos por el cero y quedamos en −5.', { de: 2, a: -5, ms: 2200 }, '$2 + (-7) = -5$'],
+        ['Con dinero es igual: tener 2 mil y gastar 7 mil deja una deuda de 5 mil.', { de: -5, a: -5 }, '$2 - 7 = -5$'],
+      ], 'Sumar un positivo mueve a la derecha; sumar un negativo, a la izquierda. Al pasar el cero se sigue contando.'),
+      xpHaz('recta', 'Sales de $-3$: arrastra la ficha para sumar $8$.', { modo: 'salto', min: -8, max: 8, desde: -3, suma: 8, meta: 5 }, 'Ocho pasos a la derecha: $-3 + 8 = 5$.'),
+      xpHaz('recta', 'Ahora sales de $1$ y sumas $-6$.', { modo: 'salto', min: -8, max: 8, desde: 1, suma: -6, meta: -5 }, 'Seis pasos a la izquierda: $1 + (-6) = -5$.')],
+    ['Restar es al revés',
+      xpMira('recta', '**Restar** es caminar al revés de sumar. Por eso restar un negativo hace **subir**.', { modo: 'salto', min: -8, max: 8, desde: 4 }, [
+        ['Salimos de 4. Sumar 6 nos llevaría 6 pasos a la derecha.', { de: 4, a: 4 }, '$4$'],
+        ['Restar 6 es ir al revés: 6 pasos a la izquierda. Llegamos a −2.', { de: 4, a: -2, ms: 1800 }, '$4 - 6 = -2$'],
+        ['Volvamos al 4. ¿Qué será restar −3?', { de: -2, a: 4, ms: 1000 }, '$4$'],
+        ['Sumar −3 iría a la izquierda; restarlo va a la derecha. Llegamos a 7.', { de: 4, a: 7, ms: 1500 }, '$4 - (-3) = 7$'],
+        ['Es como si te perdonaran una deuda de 3 mil: tu saldo sube 3.', { de: 7, a: 7 }, '$4 - (-3) = 4 + 3$'],
+      ], 'Restar es sumar el opuesto: restar un negativo sube. Quitar una deuda es ganar.'),
+      xpHaz('recta', 'Haz $5 - 9$ con la ficha.', { modo: 'salto', min: -8, max: 8, desde: 5, resta: 9, meta: -4 }, 'Nueve pasos a la izquierda: $5 - 9 = -4$.'),
+      xpHaz('recta', 'Y ahora $-6 - (-4)$: camina al revés de sumar $-4$.', { modo: 'salto', min: -8, max: 8, desde: -6, resta: -4, meta: -2 }, 'Quitar cuatro deudas sube cuatro: $-6 - (-4) = -6 + 4 = -2$.')],
+    ['Repetir deudas',
+      xpMira('saltos', '**Multiplicar** es repetir el mismo salto. Una deuda repetida crece hacia los negativos.', { a: -2, min: -12, max: 12, meta: 8, desde: 1 }, [
+        ['Este salto mide −2: es deberle 2 mil a un amigo.', { de: -2, a: -2 }, '$(-2) \\cdot 1 = -2$'],
+        ['Si le debes 2 mil a cada uno de 3 amigos, el salto se repite 3 veces.', { de: -2, a: -6, ms: 1800 }, '$(-2) \\cdot 3 = -6$'],
+        ['En total debes 6 mil: una deuda repetida sigue siendo deuda.', { de: -6, a: -6 }, '$(-2) \\cdot 3 = -6$'],
+        ['Si las veces son negativas, toda la cadena da la vuelta en el cero.', { de: -6, a: 6, ms: 2600 }, '$(-2) \\cdot (-3) = 6$'],
+        ['Darle la vuelta a una deuda la vuelve ganancia: menos por menos da más.', { de: 6, a: 6 }, '$(-2)(-3) = 6$'],
+      ], 'Multiplicar es repetir saltos. Si las veces son negativas, la cadena da la vuelta: menos por menos da más.'),
+      xpHaz('saltos', 'Cada salto mide $-3$. Lleva la punta hasta el aro.', { a: -3, min: -15, max: 15, meta: -9 }, 'Tres saltos de $-3$: $(-3) \\cdot 3 = -9$.'),
+      xpMira('signos', 'Con varios factores no hay que pensar mucho: se **cuentan los signos menos**.', { factores: [1, 2, 5], menos: 9 }, [
+        ['Multiplicamos 1 · 2 · 5. Sin signos menos, el producto es positivo: 10.', {}],
+        ['Con un signo menos, el producto da una vuelta y queda negativo.', { i: 0 }],
+        ['Con dos, dos vueltas: una deshace la otra y vuelve a ser positivo.', { i: 1 }],
+        ['Con tres, otra vuelta más: negativo otra vez.', { i: 2 }],
+        ['No importa cuál es negativo, sino cuántos: par da más, impar da menos.', {}],
+      ], 'Número par de signos menos: el producto es positivo. Número impar: negativo.'),
+      xpHaz('signos', 'Toca los factores para volverlos negativos y deja **dos** signos menos.', { factores: [3, 1, 2, 4], menos: 2 }, 'Dos signos menos, par: el producto es positivo.')],
+    ['Ahora sí, un problema',
+      xpHaz('recta', 'Un equipo empezó con $-4$ puntos de sanción y terminó con $3$ puntos. ¿Cuántos subió? Lleva la ficha de $-4$ a $3$ y cuenta.', { modo: 'distancia', min: -8, max: 8, ancla: -4, desde: -4, meta: 3 }, 'De $-4$ a $3$ hay $3 - (-4) = 7$: subió 7 puntos.')],
+  ], 'Sumar mueve, restar va al revés, multiplicar repite y los signos menos se cuentan.');
+
+  xpAmplia('icf-ma-base-1', {
+    conecta: null,
+    desde: [
+      ['Desde cero: deber y tener',
+        xpMira('recta', 'Los números con signo dicen **de qué lado del cero** está algo: tener o deber, arriba o abajo.', { modo: 'llegar', min: -8, max: 8, desde: 0 }, [
+          ['El cero es la frontera: ni tienes ni debes.', { de: 0, a: 0, marcas: [0] }],
+          ['A la derecha están los positivos: tener 1, 2, 3 o 4 mil pesos.', { de: 0, a: 4, ms: 1600, zona: 'pos' }, '$+4$'],
+          ['A la izquierda, los negativos: −3 es deber 3 mil, o estar 3 grados bajo cero.', { de: 4, a: -3, ms: 2400, zona: 'ambas' }, '$-3$'],
+          ['¿Qué es menos, −6 o −2? Deber 6 es peor que deber 2: −6 es menor.', { de: -3, a: -6, ms: 1200, zona: 'ambas', marcas: [-6, -2] }, '$-6 < -2$'],
+          ['La regla: en la recta es menor el que está más a la izquierda.', { de: -6, a: -6, zona: 'ambas' }, '$-6 < -2 < 0 < 4$'],
+        ], 'El signo dice el lado: a la derecha del cero, tener; a la izquierda, deber. Es menor el que está más a la izquierda.'),
+        xpHaz('recta', 'Arrastra la ficha hasta $-4$: deber 4 mil.', { modo: 'llegar', min: -8, max: 8, desde: 2, meta: -4 }, '$-4$ está cuatro pasos a la izquierda del cero.'),
+        xpHaz('fichas', 'En tres pueblos hace $3$ °C, $-1$ °C y $-7$ °C. Ordénalos de la más fría a la más caliente.', { slots: fila('la más fría', 'la del medio', 'la más caliente'), fichas: ['3', '−1', '−7', '7'], meta: ['−7', '−1', '3'], alto: 96, pista: 'La más fría es la que está más a la izquierda del cero en la recta.' }, '$-7 < -1 < 3$: el más frío es el que está más lejos del cero hacia la izquierda.')],
+    ],
+    despues: [
+      ['Más difícil: la distancia entre dos números',
+        xpMira('recta', 'A veces no importa el lado sino **cuánto separa** dos números: cuánto subió una temperatura.', { modo: 'distancia', min: -8, max: 8, ancla: -5, desde: -5 }, [
+          ['De madrugada hacía −5 grados y al mediodía, 2. ¿Cuánto subió?', { de: -5, a: -5 }],
+          ['Caminemos de −5 a 2 y contemos los pasos.', { de: -5, a: 2, ms: 2200 }, '$|2 - (-5)| = 7$'],
+          ['Son 5 pasos hasta el cero y 2 más: 7 grados en total.', { de: 2, a: 2, marcas: [0] }, '$5 + 2 = 7$'],
+          ['La cuenta es el mayor menos el menor: 2 − (−5) = 2 + 5 = 7.', { de: 2, a: 2 }, '$2 - (-5) = 7$'],
+          ['Quien hace 5 − 2 = 3 olvida el tramo que va bajo el cero.', { de: 2, a: 2 }, '$5 - 2 = 3 \\text{ no}$'],
+        ], 'La diferencia es el mayor menos el menor; si cruza el cero, se suman los dos tramos.'),
+        xpHaz('recta', 'Una cava estaba a $-6$ °C y una ventana abierta la dejó en $3$ °C. Lleva la ficha y mide cuánto subió.', { modo: 'distancia', min: -8, max: 8, ancla: -6, desde: -6, meta: 3 }, 'De $-6$ a $3$ hay $3 - (-6) = 9$ grados.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Un minero está a 50 m bajo tierra. Sube 20 m y luego baja dos veces 15 m cada vez. Con respecto a la superficie, queda en:', { letras: ABCD, paras: [['−80 m'], ['−45 m'], ['−60 m'], ['60 m']] }, [
+        ['Escribe todo con signo: bajo tierra es −50; subir suma y bajar resta.', {}, '$-50 + 20 = -30$'],
+        ['La A olvidó la subida: −50 − 30 = −80.', { luz: [0], nota: { 0: 'sin la subida' } }],
+        ['Bajar dos veces 15 es bajar 30. La B baja una sola vez.', { luz: [1], nota: { 1: 'una sola bajada' } }],
+        ['La D olvidó el signo: 60 m sería por encima del suelo.', { luz: [3], nota: { 3: 'sin signo' } }],
+        ['−30 − 30 = −60. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$-50 + 20 - 2 \\cdot 15 = -60$'],
+      ], 'Escribe cada movimiento con su signo y haz uno a la vez; las bajadas repetidas se multiplican.'),
+      xpHaz('hoja', 'Un pez está en $-12$ m. Sube 5 m y luego baja 9 m. Toca dónde queda.', { modo: 'toca', letras: ABCD, meta: [3], paras: [['−26 m'], ['2 m'], ['−8 m'], ['−16 m']], pista: 'Subir acerca al cero y bajar aleja. Haz un movimiento a la vez.' }, '$-12 + 5 = -7$ y $-7 - 9 = -16$ m.')],
+    cierre: 'El signo dice el lado; sumar mueve, restar va al revés, multiplicar repite y una diferencia cuenta los dos tramos.',
+  });
+
+  // ------------------------------------------------------------------------------------------- 2 · fracciones con barras
+  xpLec('icf-ma-base-2', [
+    ['La misma cantidad',
+      xpMira('barras', 'Dos fracciones pueden verse distintas y valer **lo mismo**. Mira las barras.', {}, [
+        ['Una barra partida en 3, con 2 partes tomadas: dos tercios.', { barras: [{ n: 2, d: 3, label: '2/3' }] }, '$\\tfrac23$'],
+        ['Partimos cada tercio en 2: ahora hay 6 partes y tomamos 4.', { barras: [{ n: 2, d: 3, label: '2/3' }, { n: 4, d: 6, label: '4/6' }] }, '$\\tfrac23 = \\tfrac46$'],
+        ['Partiendo cada tercio en 4 quedan 8 de 12. Lo pintado no cambió.', { barras: [{ n: 2, d: 3, label: '2/3' }, { n: 8, d: 12, label: '8/12' }] }, '$\\tfrac23 = \\tfrac{8}{12}$'],
+        ['Multiplicar arriba y abajo por el mismo número no cambia la cantidad.', { barras: [{ n: 2, d: 3, label: '2/3' }, { n: 8, d: 12, label: '8/12' }] }, '$\\tfrac{2 \\cdot 4}{3 \\cdot 4} = \\tfrac{8}{12}$'],
+        ['Al revés se simplifica: 8/12 dividido arriba y abajo entre 4 es 2/3.', { barras: [{ n: 8, d: 12, label: '8/12' }, { n: 2, d: 3, label: '2/3' }] }, '$\\tfrac{8 \\div 4}{12 \\div 4} = \\tfrac23$'],
+      ], 'Multiplicar o dividir arriba y abajo por el mismo número da una fracción equivalente.'),
+      xpHaz('barras', 'Muestra $\\tfrac34$ en una barra de **8** pedazos: córtala con la regla de abajo y llénala.', { meta: [3, 4], d: 4, cortar: true, dpide: 8 }, 'Tres cuartos son seis octavos: $\\tfrac34 = \\tfrac68$.')],
+    ['Pedazos del mismo tamaño',
+      xpMira('barras', 'Para **comparar o sumar** fracciones hay que usar pedazos del mismo tamaño.', {}, [
+        ['¿Qué es más, 3/4 o 2/3? Los pedazos no miden igual y cuesta decidir.', { barras: [{ n: 3, d: 4, label: '3/4' }, { n: 2, d: 3, label: '2/3' }] }],
+        ['Las cortamos en doceavos: 3/4 son 9 pedazos y 2/3 son 8.', { barras: [{ n: 9, d: 12, label: '9/12' }, { n: 8, d: 12, label: '8/12' }] }, '$\\tfrac{9}{12} > \\tfrac{8}{12}$'],
+        ['Con pedazos iguales se compara contando: 3/4 es mayor.', { barras: [{ n: 9, d: 12, label: '9/12' }, { n: 8, d: 12, label: '8/12' }] }, '$\\tfrac34 > \\tfrac23$'],
+        ['Para sumar 1/6 y 1/4 también se pasan a doceavos: 2 y 3 pedazos.', { barras: [{ n: 2, d: 12, label: '2/12' }, { n: 3, d: 12, label: '3/12' }] }, '$\\tfrac{2}{12} + \\tfrac{3}{12}$'],
+        ['Se juntan los pedazos: 5 doceavos. El tamaño del pedazo no cambia.', { barras: [{ n: 5, d: 12, label: '5/12' }] }, '$\\tfrac16 + \\tfrac14 = \\tfrac{5}{12}$'],
+      ], 'Con pedazos del mismo tamaño se compara contando y se suman los de arriba; el de abajo no cambia.'),
+      xpHaz('barras', 'Suma $\\tfrac12$ y $\\tfrac13$: busca un corte donde quepan los dos y llena el resultado.', { meta: [5, 6], d: 2, cortar: true }, 'En sextos: $\\tfrac12 + \\tfrac13 = \\tfrac36 + \\tfrac26 = \\tfrac56$.')],
+    ['La fracción de una cantidad',
+      xpMira('barras', 'Una fracción también sirve para tomar **una parte de una cantidad**.', {}, [
+        ['Hay 30 láminas y quieres dos quintos. ¿Cuántas son?', { barras: [{ n: 0, d: 1, total: 30 }] }],
+        ['Se reparten en 5 grupos iguales: 6 en cada uno.', { barras: [{ n: 0, d: 5, total: 30 }] }, '$30 \\div 5 = 6$'],
+        ['Dos quintos son dos de esos grupos: 12 láminas.', { barras: [{ n: 2, d: 5, total: 30 }] }, '$2 \\cdot 6 = 12$'],
+        ['La regla: divide entre el de abajo y multiplica por el de arriba.', { barras: [{ n: 2, d: 5, total: 30 }] }, '$\\tfrac25 \\text{ de } 30 = 12$'],
+        ['Si fueran tres quintos, serían tres grupos: 18 láminas.', { barras: [{ n: 3, d: 5, total: 30 }] }, '$\\tfrac35 \\text{ de } 30 = 18$'],
+        ['También se saca una fracción de otra fracción: ¿cuánto es la mitad de dos tercios?', { barras: [{ n: 2, d: 3, label: '2/3' }] }, '$\\tfrac12 \\text{ de } \\tfrac23$'],
+        ['Partimos cada tercio en 2: lo pintado son 4 sextos, y su mitad son 2 sextos, un tercio.', { barras: [{ n: 4, d: 6, label: '2/3' }, { n: 2, d: 6, label: '1/3' }] }, '$\\tfrac12 \\cdot \\tfrac23 = \\tfrac26 = \\tfrac13$'],
+      ], 'Fracción de una cantidad: divide entre el de abajo y multiplica por el de arriba. De una fracción: se multiplica.'),
+      xpHaz('barras', 'De un viaje de 28 km ya recorriste tres cuartos. Marca esa parte y descubre cuántos kilómetros llevas.', { meta: [3, 4], d: 4, total: 28 }, 'Cada cuarto son 7 km: $\\tfrac34 \\text{ de } 28 = 21$.')],
+    ['Ahora sí, un problema',
+      xpHaz('barras', 'Una cuerda de 36 m se reparte y Juan se lleva cinco sextos. Corta la cuerda y toma su parte.', { meta: [5, 6], d: 1, cortar: true, total: 36 }, 'Cada sexto son 6 m: $\\tfrac56 \\text{ de } 36 = 30$ m.')],
+  ], 'Fracciones iguales, pedazos del mismo tamaño y la fracción de una cantidad.');
+
+  xpAmplia('icf-ma-base-2', {
+    conecta: 'icf-ma-base-1',
+    desde: [
+      ['Desde cero: qué es una fracción',
+        xpMira('barras', 'Una **fracción** sale de partir algo en partes **iguales** y tomar algunas.', {}, [
+          ['Con los enteros contaste pasos completos. Ahora vamos a partir el entero.', { barras: [{ n: 0, d: 1 }] }],
+          ['Partimos la barra en 5 partes iguales. Ese 5 va abajo: es el denominador.', { barras: [{ n: 0, d: 5 }] }, '$\\tfrac{\\ }{5}$'],
+          ['Tomamos 3 de esas partes. Ese 3 va arriba: es el numerador.', { barras: [{ n: 3, d: 5, label: '3/5' }] }, '$\\tfrac35$'],
+          ['Se lee «tres quintos»: tres partes de cinco iguales.', { barras: [{ n: 3, d: 5, label: '3/5' }] }, '$\\tfrac35$'],
+          ['Si las partes no fueran iguales, no sería una fracción: solo un pedazo.', { barras: [{ n: 3, d: 5, label: '3/5' }] }],
+        ], 'Abajo va en cuántas partes iguales se parte; arriba, cuántas se toman.'),
+        xpHaz('barras', 'Esta barra viene cortada en novenos. Arrastra sobre ella hasta tomar **cuatro**.', { meta: [4, 9], d: 9 }, 'Cuatro de nueve partes iguales: $\\tfrac49$.')],
+    ],
+    despues: [
+      ['Más difícil: la parte de lo que quedó',
+        xpMira('barras', 'Cuidado con «**de lo que queda**»: la segunda fracción no se saca del total.', {}, [
+          ['Hay 40 mil pesos y se gasta un cuarto en un almuerzo.', { barras: [{ n: 0, d: 4, total: 40 }] }, '$40 \\div 4 = 10$'],
+          ['Un cuarto son 10 mil: quedan 30 mil.', { barras: [{ n: 1, d: 4, total: 40 }] }, '$40 - 10 = 30$'],
+          ['Ahora se gasta un tercio de lo que queda: de los 30 mil.', { barras: [{ n: 0, d: 3, total: 30 }] }, '$30 \\div 3 = 10$'],
+          ['Un tercio de 30 son 10: quedan 20 mil.', { barras: [{ n: 1, d: 3, total: 30 }] }, '$30 - 10 = 20$'],
+          ['Sacar el tercio de 40 sería un error: la barra ya había cambiado.', { barras: [{ n: 1, d: 3, total: 30 }] }],
+        ], '«De lo que queda» se saca de lo que quedó, no del total del principio.'),
+        xpHaz('barras', 'Quedaron 24 naranjas y se regalan dos tercios de ellas. Marca lo regalado.', { meta: [2, 3], d: 3, total: 24 }, 'Cada tercio son 8: se regalan $\\tfrac23 \\text{ de } 24 = 16$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pedro tiene 36 000 pesos. Gasta un cuarto en un libro y luego un tercio de lo que le queda en comida. ¿Cuánto le queda?', { letras: ABCD, paras: [['9 000'], ['15 000'], ['18 000'], ['27 000']] }, [
+        ['Un cuarto de 36 000 son 9 000: después del libro quedan 27 000.', {}, '$36\\,000 - 9\\,000 = 27\\,000$'],
+        ['La D se queda ahí: olvidó la comida.', { luz: [3], nota: { 3: 'falta un gasto' } }],
+        ['La B saca el tercio de los 36 000, no de lo que quedaba.', { luz: [1], nota: { 1: 'tercio del total' } }],
+        ['La A es lo que costó la comida, no lo que le queda.', { luz: [0], nota: { 0: 'lo gastado' } }],
+        ['Un tercio de 27 000 son 9 000: quedan 18 000. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$27\\,000 - 9\\,000 = 18\\,000$'],
+      ], 'Haz un gasto a la vez y fíjate de qué cantidad se saca cada fracción.'),
+      xpHaz('hoja', 'Una huerta de 48 m² siembra la mitad con maíz y un tercio de lo que queda con fríjol. Toca cuántos m² tienen fríjol.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['16 m²'], ['8 m²'], ['24 m²'], ['4 m²']], pista: 'El tercio se saca de lo que quedó sin maíz, no de los 48.' }, 'Sin maíz quedan 24 m² y un tercio de 24 son 8 m².')],
+    cierre: 'Una fracción parte en iguales; con pedazos del mismo tamaño se compara y se suma, y «de lo que queda» se saca de lo que quedó.',
+  });
+
+  // ------------------------------------------------------------------------------------------- 3 · decimales y el porcentaje como factor
+  xpLec('icf-ma-base-3', [
+    ['Correr el punto',
+      xpMira('dibujo', 'Multiplicar por **10, 100 o 1 000** corre el punto a la derecha; por **0.1 o 0.01**, a la izquierda.', { dib: coma, v: { k: 0, n: '2.45', t: '2.45' }, alto: 130 }, [
+        ['El número 2.45: dos enteros, cuatro décimas y cinco centésimas.', {}, '$2.45$'],
+        ['Por 10, el punto corre un lugar a la derecha: 24.5.', { k: 1, t: '× 10' }, '$2.45 \\times 10 = 24.5$'],
+        ['Por 100, dos lugares: 245. Corre tantos lugares como ceros hay.', { k: 2, t: '× 100' }, '$2.45 \\times 100 = 245$'],
+        ['Por 0.1 el número se achica: el punto va un lugar a la izquierda.', { k: -1, t: '× 0.1' }, '$2.45 \\times 0.1 = 0.245$'],
+        ['Dividir entre 10 es lo mismo que multiplicar por 0.1.', { k: -1, t: '÷ 10' }, '$2.45 \\div 10 = 0.245$'],
+      ], 'Por 10, 100 o 1 000 el punto corre a la derecha tantos lugares como ceros; por 0.1 o 0.01, a la izquierda.'),
+      xpHaz('dibujo', 'Un lápiz cuesta 1.8 mil. Corre el punto para hallar cuánto cuestan **100** lápices.', { dib: coma, v: { k: 0, n: '1.8', t: '1.8 × 100' }, metas: { k: 2 }, alto: 196,
+        manijas: [{ k: 'k', min: -3, max: 3, paso: 1, et: '← corre el punto →' }], lee: v => `$${corre('1.8', v.k)}$`, dice: v => (v.k > 0 ? 'El número creció.' : v.k < 0 ? 'El número se achicó.' : 'El punto está donde empezó.') }, '$1.8 \\times 100 = 180$ mil: el punto corre dos lugares y se agrega un cero.')],
+    ['De cada cien',
+      xpMira('cien', 'Un **porcentaje** es una cantidad de cada 100, y también se escribe como decimal.', {}, [
+        ['La cuadrícula entera es el 100 %: las 100 casillas.', { k: 0 }],
+        ['Pintamos 40 casillas: es el 40 %, 40 de cada 100.', { k: 40 }, '$40\\,\\% = \\tfrac{40}{100}$'],
+        ['Como decimal son 40 centésimas, 0.40: el punto corre dos lugares a la izquierda.', { k: 40 }, '$40\\,\\% = 0.4$'],
+        ['Para sacar el 40 % de 150 se multiplica por 0.4: da 60.', { k: 40 }, '$0.4 \\cdot 150 = 60$'],
+        ['Ojo: el 8 % es 0.08, no 0.8. Con una sola cifra se pone un cero.', { k: 8 }, '$8\\,\\% = 0.08$'],
+      ], 'Un porcentaje es de cada 100: el 40 % es 0.4 y el 8 % es 0.08. Para sacarlo de algo, se multiplica.'),
+      xpHaz('cien', 'Una caja trae 80 huevos y el 15 % salió roto. Pinta el 15 % y mira cuántos son.', { meta: 15, total: 80 }, '$0.15 \\cdot 80 = 12$ huevos rotos.')],
+    ['El porcentaje como factor',
+      xpMira('dibujo', 'Subir o bajar un porcentaje es **multiplicar por un factor**: el 100 % más o menos el cambio.', { dib: factor, v: { b: 100, t: '' }, alto: 150 }, [
+        ['Un arriendo de 600 mil: es el 100 % del precio.', { t: '600 mil' }],
+        ['Sube 15 %: ahora es el 115 % del precio de antes.', { b: 115, t: '100 % + 15 %' }, '$115\\,\\% = 1.15$'],
+        ['El precio nuevo es 600 por 1.15: 690 mil, en un solo paso.', { b: 115, t: '690 mil' }, '$600 \\cdot 1.15 = 690$'],
+        ['Si en cambio baja 30 %, queda el 70 %: se multiplica por 0.7.', { b: 70, t: '100 % − 30 %' }, '$600 \\cdot 0.7 = 420$'],
+        ['El factor es 1 más el cambio si sube, y 1 menos el cambio si baja.', { b: 70, t: '420 mil' }],
+      ], 'Subir un porcentaje es multiplicar por 1 más el cambio; bajarlo, por 1 menos el cambio.'),
+      xpHaz('dibujo', 'Mueve la barra de ahora hasta el **factor** que baja un precio 25 %.', { dib: factor, v: { b: 100, t: 'baja 25 %' }, metas: { b: 75 }, alto: 190,
+        manijas: [{ k: 'b', min: 50, max: 150, paso: 5, et: 'ahora, en % de antes' }], lee: v => `$\\times ${v.b / 100}$`, dice: v => (v.b > 100 ? 'Así el precio sube.' : v.b < 100 ? 'Así el precio baja.' : 'Así el precio no cambia.') }, 'Bajar 25 % deja el 75 %: el factor es 0.75.')],
+    ['Ahora sí, un problema',
+      xpHaz('cien', 'En un colegio de 300 estudiantes, el 12 % usa gafas. Pinta ese porcentaje y mira cuántos son.', { meta: 12, total: 300 }, '$0.12 \\cdot 300 = 36$ estudiantes.')],
+  ], 'Correr el punto, el porcentaje como decimal y el porcentaje como factor.');
+
+  xpAmplia('icf-ma-base-3', {
+    conecta: 'icf-ma-base-2',
+    desde: [
+      ['Desde cero: décimas y centésimas',
+        xpMira('cien', 'Un **decimal** cuenta partes de 10 y de 100. La cuadrícula de 100 lo muestra.', {}, [
+          ['En las fracciones partiste barras. Esta cuadrícula es un entero partido en 100.', { k: 0 }],
+          ['Una fila es una décima: 10 de 100. Se escribe 0.1.', { k: 10 }, '$\\tfrac{10}{100} = 0.1$'],
+          ['Una casilla sola es una centésima: 0.01.', { k: 1 }, '$\\tfrac{1}{100} = 0.01$'],
+          ['Dos filas y cinco casillas: 25 centésimas, 0.25. Es un cuarto del entero.', { k: 25 }, '$0.25 = \\tfrac{25}{100} = \\tfrac14$'],
+          ['0.5 y 0.50 son lo mismo: 50 casillas. Los ceros al final no cambian nada.', { k: 50 }, '$0.5 = 0.50$'],
+        ], 'Una décima es una fila de 10; una centésima, una casilla. 0.25 son 25 de 100.'),
+        xpHaz('cien', 'Pinta **0.37** del entero.', { meta: 37 }, '$0.37$ son 37 centésimas: tres filas y siete casillas.')],
+    ],
+    despues: [
+      ['Más difícil: volver al precio de antes',
+        xpMira('dibujo', 'Si ya se aplicó un porcentaje, para **volver atrás** se **divide** entre el factor.', { dib: factor, v: { b: 80, t: '' }, alto: 150 }, [
+          ['Con un descuento del 20 %, un abrigo quedó en 160 mil.', { t: 'ahora: 160 mil' }],
+          ['160 no es el 100 %: es el 80 % del precio de antes.', { t: '160 = 80 % de antes' }, '$160 = 0.8 \\cdot \\text{antes}$'],
+          ['Antes por 0.8 dio 160. Para deshacerlo se divide 160 entre 0.8.', { t: '160 ÷ 0.8' }, '$160 \\div 0.8 = 200$'],
+          ['El precio de antes era 200 mil. Comprobación: 200 por 0.8 da 160.', { t: 'antes: 200 mil' }, '$200 \\cdot 0.8 = 160$'],
+          ['Sumarle el 20 % a 160 da 192: no sirve, porque el 20 % era de 200.', { t: '192 no' }],
+        ], 'Para volver al precio de antes se divide entre el factor; sumar el mismo porcentaje no sirve.'),
+        xpHaz('fichas', 'Tras subir 25 %, un pasaje quedó en 5 000. Pon el factor y el precio de antes.', { slots: fila('factor', 'antes'), fichas: ['1.25', '4 000', '0.75', '3 750', '1.025'], meta: ['1.25', '4 000'], alto: 96, pista: 'Subir 25 % es multiplicar por 1.25. Para volver, divide entre ese factor.' }, '$5\\,000 \\div 1.25 = 4\\,000$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Un televisor costaba 1 200 000 pesos y bajó 25 %. ¿Cuál cuenta da el precio nuevo?', { letras: ABCD, paras: [['1 200 000 · 0.25'], ['1 200 000 − 25'], ['1 200 000 · 0.75'], ['1 200 000 · 1.25']] }, [
+        ['Bajar 25 % es quedarse con el 75 % del precio.', {}, '$100\\,\\% - 25\\,\\% = 75\\,\\%$'],
+        ['La A calcula solo el descuento: 300 000.', { luz: [0], nota: { 0: 'solo el descuento' } }],
+        ['La B resta 25 pesos: un porcentaje no se resta como número suelto.', { luz: [1], nota: { 1: 'resta 25' } }],
+        ['La D sube el precio en vez de bajarlo.', { luz: [3], nota: { 3: 'sube' } }],
+        ['La C multiplica por 0.75: 900 000. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$1\\,200\\,000 \\cdot 0.75 = 900\\,000$'],
+      ], 'Bajar un porcentaje es multiplicar por lo que queda; subirlo, por 1 más el cambio.'),
+      xpHaz('hoja', 'Un sueldo de 2 000 000 sube 6 %. Toca el sueldo nuevo.', { modo: 'toca', letras: ABCD, meta: [0], paras: [['2 120 000'], ['2 006 000'], ['120 000'], ['2 600 000']], pista: 'Subir 6 % es multiplicar por 1.06. Ojo: 6 % es 0.06, no 0.6.' }, '$2\\,000\\,000 \\cdot 1.06 = 2\\,120\\,000$.')],
+    cierre: 'Correr el punto multiplica o divide por 10; un porcentaje es un decimal y subir o bajar es multiplicar por un factor.',
+  });
+
+  // ------------------------------------------------------------------------------------------- 4 · orden de operaciones y despeje
+  xpLec('icf-ma-base-4', [
+    ['La cuenta por capas',
+      xpMira('capas', 'En una cuenta larga **el orden importa**: se resuelve por capas.', { expr: '4 + 2 * ( 7 - 3 ) ^ 2' }, [
+        ['Primero lo que está entre paréntesis: 7 − 3 = 4.', {}, '$7 - 3 = 4$'],
+        ['Luego la potencia: 4 al cuadrado es 16.', {}, '$4^2 = 16$'],
+        ['Después multiplicaciones y divisiones: 2 por 16 es 32.', {}, '$2 \\cdot 16 = 32$'],
+        ['Al final sumas y restas: 4 + 32 = 36. Sumar 4 + 2 primero daría otra cosa.', {}, '$4 + 32 = 36$'],
+      ], 'Primero paréntesis, luego potencias, después × y ÷, y al final + y −.'),
+      xpHaz('capas', 'Toca la operación que va primero; sigue hasta que quede un número.', { expr: '10 - 3 * ( 5 - 2 )' }, 'Capa por capa: $10 - 3 \\cdot 3 = 10 - 9 = 1$.'),
+      xpHaz('capas', '× y ÷ van en la misma capa: entre ellas va primero la de la izquierda.', { expr: '24 / 4 * 2 + 1' }, '$24 \\div 4 = 6$, $6 \\cdot 2 = 12$ y $12 + 1 = 13$.')],
+    ['La máquina al revés',
+      xpMira('dibujo', 'Si se sabe lo que **salió**, se halla lo que **entró** deshaciendo los pasos **al revés**.', { dib: maquina, v: { x: 0, s: 0, t: 'salió 17 mil' }, alto: 130 }, [
+        ['El parqueadero cobró 17 mil. ¿Cuántas horas fueron?', {}],
+        ['La máquina primero multiplicó por 2 y después sumó 3.', { t: 'primero × 2, después + 3' }],
+        ['Al revés, lo último se deshace primero: 17 − 3 = 14.', { t: '17 − 3 = 14' }, '$17 - 3 = 14$'],
+        ['Después se deshace la multiplicación: 14 ÷ 2 = 7 horas.', { t: '14 ÷ 2 = 7' }, '$14 \\div 2 = 7$'],
+        ['Comprobación: con 7 horas sale 3 + 2 · 7 = 17. Eran 7.', { x: 7, s: 1, t: 'comprobación' }, '$3 + 2 \\cdot 7 = 17$'],
+      ], 'Para hallar lo que entró se deshacen los pasos en orden inverso: primero se quita lo sumado y luego se divide.'),
+      xpHaz('dibujo', 'El parqueadero cobró **21** mil. Mueve las horas hasta que salga eso.', { dib: maquina, v: { x: 0, s: 1, t: 'debe salir 21' }, metas: { x: 9 }, alto: 170,
+        manijas: [{ k: 'x', min: 0, max: 12, paso: 1, et: 'horas' }], lee: v => `$3 + 2 \\cdot ${v.x} = ${3 + 2 * v.x}$`, dice: v => (3 + 2 * v.x > 21 ? 'Sale más de 21.' : 3 + 2 * v.x < 21 ? 'Sale menos de 21.' : 'Sale justo 21.') }, 'Al revés: $21 - 3 = 18$ y $18 \\div 2 = 9$ horas.')],
+    ['La balanza',
+      xpMira('dibujo', 'Una **ecuación** es una balanza derecha: lo que se haga a un lado se hace al otro.', { dib: balanza, v: { L: '5x + 2', R: '2x + 17', tilt: 0 }, alto: 140 }, [
+        ['La balanza está derecha: 5x + 2 pesa lo mismo que 2x + 17. Hay x en los dos platos.', {}, '$5x + 2 = 2x + 17$'],
+        ['Se quitan 2x de cada plato: las x quedan de un solo lado y sigue derecha.', { L: '3x + 2', R: '17' }, '$3x + 2 = 17$'],
+        ['Se quitan 2 de cada lado para dejar solas las x.', { L: '3x', R: '15' }, '$3x = 15$'],
+        ['Se parte cada lado en 3: una x pesa 5.', { L: 'x', R: '5' }, '$x = 5$'],
+        ['Si se quita de un solo lado, la balanza se inclina: ya no es una igualdad.', { L: '3x', R: '17', tilt: 1 }],
+        ['La regla: lo mismo a los dos lados. Así se despeja.', { L: 'x', R: '5', tilt: 0 }],
+      ], 'Lo que se haga a un lado de la ecuación se hace al otro: así sigue siendo cierta.'),
+      xpHaz('fichas', 'Resuelve $4x + 3 = x + 18$ con la balanza: pon cada renglón.', { slots: fila('sin la x', 'sin el 3', 'repartir'), fichas: ['3x + 3 = 18', '3x = 15', 'x = 5', '5x + 3 = 18', '3x = 21', 'x = 15'], meta: ['3x + 3 = 18', '3x = 15', 'x = 5'], alto: 96, pista: 'Primero quita una x de cada lado; después el 3 y al final reparte entre 3.' }, '$3x + 3 = 18$, $3x = 15$ y $x = 5$.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Un gimnasio cobra 20 mil de matrícula y 30 mil por mes. Alguien pagó 170 mil. Pon la ecuación y los meses.', { slots: fila('ecuación', 'meses'), fichas: ['20 + 30m = 170', '30 + 20m = 170', '50m = 170', '5', '6'], meta: ['20 + 30m = 170', '5'], alto: 96, pista: 'La matrícula se paga una vez; lo del mes se multiplica.' }, '$170 - 20 = 150$ y $150 \\div 30 = 5$ meses.')],
+  ], 'Capas en orden, la máquina al revés y la balanza: lo mismo a los dos lados.');
+
+  xpAmplia('icf-ma-base-4', {
+    conecta: 'icf-ma-base-3',
+    desde: [
+      ['Desde cero: una letra es un número',
+        xpMira('dibujo', 'Una **letra** en una fórmula es un número que todavía no se conoce. **Reemplazar** es ponerle un valor.', { dib: maquina, v: { x: 0, s: 0, t: 'C = 3 + 2h' }, alto: 130 }, [
+          ['Con los porcentajes multiplicaste por un factor. Una fórmula también es una cuenta: C = 3 + 2h.', {}],
+          ['Un parqueadero cobra 3 mil por entrar y 2 mil por hora. La h son las horas.', { t: 'h = horas' }],
+          ['Si son 4 horas, se reemplaza la h por 4.', { x: 4, t: 'C = 3 + 2 · 4' }, '$C = 3 + 2 \\cdot 4$'],
+          ['Primero la multiplicación, 2 por 4 son 8; después la suma: 11 mil.', { x: 4, s: 1, t: '3 + 8 = 11' }, '$3 + 8 = 11$'],
+          ['La fórmula es como una máquina: entra un número y sale otro.', { x: 6, s: 1, t: 'con 6 horas: 15' }, '$3 + 2 \\cdot 6 = 15$'],
+        ], 'Reemplazar es poner el número en lugar de la letra y hacer la cuenta en orden.'),
+        xpHaz('fichas', 'Reemplaza en $C = 3 + 2h$: pon lo que se paga con 2 y con 10 horas.', { slots: fila('2 horas', '10 horas'), fichas: ['7', '23', '10', '25', '13'], meta: ['7', '23'], alto: 96, pista: 'Multiplica las horas por 2 y después suma 3.' }, '$3 + 2 \\cdot 2 = 7$ y $3 + 2 \\cdot 10 = 23$ mil.')],
+    ],
+    despues: [
+      ['Más difícil: del español a la ecuación',
+        xpMira('fichas', 'Muchos problemas vienen **en palabras**: se traducen a una ecuación antes de deshacer.', { slots: fila('el número', 'el doble', 'más 6'), fichas: ['x', '2x', '2x + 6'], alto: 96 }, [
+          ['«El doble de un número, más 6, da 30». El número que falta es x.', { pon: { 0: 'x' } }],
+          ['«El doble de un número» se escribe 2x.', { pon: { 1: '2x' } }],
+          ['«Más 6» va después: 2x + 6. Y eso da 30.', { pon: { 2: '2x + 6' } }, '$2x + 6 = 30$'],
+          ['Ahora se deshace al revés: 30 − 6 = 24 y 24 ÷ 2 = 12.', { marca: [2] }, '$x = 12$'],
+          ['«El doble de la suma de un número y 6» sería distinto: 2(x + 6).', {}, '$2(x + 6) \\ne 2x + 6$'],
+        ], 'Primero se traduce la frase a una ecuación; después se deshace en orden inverso.'),
+        xpHaz('fichas', '«El triple de un número, menos 4, da 26.» Pon la ecuación y el número.', { slots: fila('ecuación', 'número'), fichas: ['3x − 4 = 26', '3(x − 4) = 26', '10', '12', '22'], meta: ['3x − 4 = 26', '10'], alto: 96, pista: 'Primero el triple y después se quitan 4. Para deshacer: suma 4 y reparte entre 3.' }, '$3x - 4 = 26$, $3x = 30$ y $x = 10$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Una tienda cobra 4 000 pesos de domicilio y 2 500 por cada libra de arroz. Un pedido costó 19 000. ¿Cuántas libras se pidieron?', { letras: ABCD, paras: [['7.6'], ['6'], ['9.2'], ['15']] }, [
+        ['La cuenta es 4 000 + 2 500 L = 19 000: el domicilio se paga una sola vez.', {}, '$4\\,000 + 2\\,500L = 19\\,000$'],
+        ['La A divide 19 000 entre 2 500 sin quitar el domicilio.', { luz: [0], nota: { 0: 'sin quitar' } }],
+        ['La C suma el domicilio en vez de quitarlo.', { luz: [2], nota: { 2: 'suma' } }],
+        ['La D quitó el domicilio, pero olvidó repartir entre 2 500.', { luz: [3], nota: { 3: 'sin dividir' } }],
+        ['19 000 − 4 000 = 15 000 y 15 000 ÷ 2 500 = 6. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$L = 6$'],
+      ], 'Escribe la ecuación con lo fijo y lo que se repite; después quita lo fijo y reparte.'),
+      xpHaz('hoja', 'Una academia cobra 50 mil de inscripción y 80 mil por mes. Alguien pagó 370 mil. Toca cuántos meses.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['5'], ['4.6'], ['4'], ['320']], pista: 'Quita primero la inscripción, que se paga una vez; después reparte entre lo de cada mes.' }, '$370 - 50 = 320$ y $320 \\div 80 = 4$ meses.')],
+    cierre: 'Una letra es un número que falta; la cuenta va por capas y para despejar se deshace al revés, igual a los dos lados.',
+  });
+}
+;
 //#archivo js/explora-icf-ma.js
 // Preicfes · Matemáticas, mundo 1 «Datos y Gráficas» (Explora, escenas «dibujo», «fichas» y «hoja»). Los ejemplos no son los de los ejercicios.
 {
@@ -10370,11 +11718,11 @@ EXPLORA['pu-cm-1'] = {
   };
 
   xpAmplia('icf-ma-proporcion-1', {
-    conecta: null,
+    conecta: 'icf-ma-base-2',
     desde: [
       ['Desde cero: comparar restando o dividiendo',
         xpMira('dibujo', 'Hay dos maneras de comparar dos cantidades: **restando** (cuánto más) y **dividiendo** (cuántas veces).', { dib: filas, v: { a: 6, b: 2, ea: 'canicas de Juan', eb: 'canicas de Leo', t: '' }, alto: 150 }, [
-          ['Comparar es preguntar en qué se diferencian dos cantidades. Hay dos formas de hacerlo.', {}],
+          ['Con las fracciones partiste en partes iguales. Ahora vas a comparar dos cantidades: hay dos formas.', {}],
           ['Juan tiene 6 canicas y Leo tiene 2. Restando, Juan tiene 4 más.', { t: '6 − 2 = 4' }, '$6 - 2 = 4$'],
           ['Dividiendo, Juan tiene 3 veces las de Leo. Esa comparación es una razón.', { t: '6 ÷ 2 = 3' }, '$6 \\div 2 = 3$'],
           ['Se escribe 6 : 2 y se lee «6 a 2». Vale lo mismo que 3 : 1.', { t: '6 : 2 = 3 : 1' }, '$6 : 2 = 3 : 1$'],
