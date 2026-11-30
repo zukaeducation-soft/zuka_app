@@ -406,7 +406,7 @@ function renderLearn() {
       <svg class="trail" width="1" height="1" overflow="visible" aria-hidden="true"><path d="${worldTrail(idx.map((_, k) => W_OFFSETS[k % W_OFFSETS.length]), WORLD_STEP, 64)}"/></svg>
       ${idx.map((ui, k) => {
         const u = c.units[ui], { w, wDone, all, closed } = worldInfo(c, u), here = !!cur && u.lessons.includes(cur);
-        return `<div class="wnode-wrap${closed ? ' closed' : ''}${all ? ' complete' : ''}" role="listitem" style="--x:${W_OFFSETS[k % W_OFFSETS.length]}px">
+        return `<div class="wnode-wrap${closed ? ' closed' : ''}${all ? ' complete' : ''}" role="listitem" style="--x:${W_OFFSETS[k % W_OFFSETS.length]}px;--c:${mundoColor(c, ui)}">
           ${here ? '<span class="start-bubble" aria-hidden="true">AQUÍ VAS</span>' : ''}
           <button class="wnode${here ? ' current' : ''}" data-world="${ui}" style="--p:${wDone / u.lessons.length}"
             aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} niveles${here ? ', aquí vas' : ''}">
@@ -437,13 +437,21 @@ function renderLearn() {
   view.scrollTop = 0;   // arriba queda «Sigue aquí»; el mapa de mundos está debajo
 }
 
+// Color de cada mundo (pedido del 2026-11-30): el del curso sirve para reconocer el curso; cada mundo lleva el suyo, que tiñe
+// su lámina, su tarjeta y los platos de sus lecciones. Se turnan por el número del mundo en su componente, así dos vecinos
+// nunca se parecen.
+const MUNDO_TINTAS = ['#4cc9f0', '#9b8cff', '#3ddc97', '#ffb648', '#ff7a90', '#2dd4bf', '#f472b6', '#a3e635', '#fb923c', '#60a5fa'];
+const mundoColor = (c, ui) => MUNDO_TINTAS[(Math.max(1, worldNo(c, ui)) - 1) % MUNDO_TINTAS.length];
+// Plato en 3D de un nivel: canto (debajo) y cara con el ícono.
+const plato = x => `<i class="pl-lado" aria-hidden="true"></i><span class="pl-cara">${x}</span>`;
+
 // Vista de un mundo: su tarjeta y el camino de sus niveles (lecciones).
 function renderWorld(c, ui) {
   const u = c.units[ui], cur = currentLesson(c, u.block);   // la que toca en el componente de este mundo
   const { w, wDone, all, closed } = worldInfo(c, u);
   // El jefe final y la evaluación del mundo (si tiene) son nodos más al final del camino; no cuentan como lecciones.
   const xs = [...u.lessons, ...(u.boss ? [u.boss] : []), ...(u.exam ? [u.exam] : [])].map((_, i) => OFFSETS[i % OFFSETS.length]);
-  view.innerHTML = `<div class="learn cv-world" style="--c:${c.color}">
+  view.innerHTML = `<div class="learn cv-world" style="--c:${mundoColor(c, ui)}">
     <button class="world-back" data-back>${ICON.back}<span>Mundos</span></button>
     <section class="world${closed ? ' closed' : ''}${all ? ' complete' : ''}">
       <header class="world-card">
@@ -461,21 +469,21 @@ function renderWorld(c, ui) {
         const icon = st === 'done' ? ICON.check : st.startsWith('locked') ? ICON.lock : `<b class="node-n">${li + 1}</b>`;
         return `<div class="node-wrap" style="--x:${xs[li]}px">
           ${st === 'current' ? '<span class="start-bubble">EMPIEZA</span>' : ''}
-          <button class="node ${st}" data-id="${l.id}" aria-label="Nivel ${worldNo(c, ui)}-${li + 1}: ${esc(l.title)}">${icon}</button>
+          <button class="node ${st}" data-id="${l.id}" aria-label="Nivel ${worldNo(c, ui)}-${li + 1}: ${esc(l.title)}">${plato(icon)}</button>
           <span class="node-label"><small>Nivel ${worldNo(c, ui)}-${li + 1}</small>${esc(l.title)}${dkLeccionHTML(l)}</span></div>`;
       }).join('')}
         ${u.boss ? (() => {
           const st = planMotivo(u.boss.id) ? 'locked' : isDone(u.boss) ? 'done' : bossUnlocked(u) ? 'open' : 'locked';
           return `<div class="node-wrap" style="--x:${xs[u.lessons.length]}px">
           ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">JEFE FINAL</span>' : ''}
-          <button class="node boss ${st}" data-boss aria-label="Jefe final del mundo ${worldNo(c, ui)}: ${esc(u.boss.title)}">${st === 'locked' ? ICON.lock : ICON.crown}</button>
+          <button class="node boss ${st}" data-boss aria-label="Jefe final del mundo ${worldNo(c, ui)}: ${esc(u.boss.title)}">${plato(st === 'locked' ? ICON.lock : ICON.crown)}</button>
           <span class="node-label"><small>Jefe final</small>${esc(u.boss.title)}</span></div>`;
         })() : ''}
         ${u.exam ? (() => {
           const best = S.exams[u.exam.id]?.best, st = planMotivo(u.exam.id) ? 'locked' : best != null ? 'done' : examUnlocked(u) ? 'open' : 'locked';
           return `<div class="node-wrap" style="--x:${xs[xs.length - 1]}px">
           ${st === 'open' && u.lessons.every(isDone) ? '<span class="start-bubble">EVALÚATE</span>' : ''}
-          <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${st === 'locked' ? ICON.lock : ICON.trophy}</button>
+          <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${plato(st === 'locked' ? ICON.lock : ICON.trophy)}</button>
           <span class="node-label"><small>Evaluación · ${u.exam.minutes} min</small>${best != null ? `Mejor resultado: ${best}%` : 'Pon a prueba el mundo'}</span></div>`;
         })() : ''}</div></section>
     ${summaryOf(u) && planMotivo(`resumen-${u.world}`) ? `<button class="world-summary locked" data-summary-lock type="button">
@@ -490,6 +498,8 @@ function renderWorld(c, ui) {
   $('[data-exam]', view)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
   $('[data-summary-lock]', view)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
   $('[data-boss]', view)?.addEventListener('click', () => openBossSheet(c, u));
+  // Toda la tarjeta (o la etiqueta, en el celular) abre el nivel, como su plato.
+  view.querySelectorAll('.path .node-wrap').forEach(w => w.addEventListener('click', e => { if (!e.target.closest('.node')) w.querySelector('.node')?.click(); }));
   $('[data-back]', view).onclick = () => {
     openWorld = null; renderLearn();
     const wb = view.querySelector(`.wnode[data-world="${ui}"]`);

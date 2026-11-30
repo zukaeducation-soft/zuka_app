@@ -32,7 +32,7 @@ function viaje(c, l, sigue) {
   el.setAttribute('role', 'presentation');
   el.innerHTML = `<canvas class="vj-cielo"></canvas>
     <div class="vj-meta"><small>${esc(w.name || u?.title || c.name)}</small><b>${esc(l.title)}</b></div>
-    <div class="vj-planeta" style="--c:${c.color}"><span class="wnode-art">${w.art || ''}</span></div>
+    <div class="vj-planeta" style="--c:${typeof mundoColor === 'function' ? mundoColor(c, c.units.indexOf(u)) : c.color}"><span class="wnode-art">${w.art || ''}</span></div>
     <div class="vj-orbita" aria-hidden="true"></div>
     ${VIAJE_NAVE}`;
   document.body.appendChild(el);

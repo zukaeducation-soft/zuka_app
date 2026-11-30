@@ -54,11 +54,12 @@ test('sobre el color de marca la tinta es --on-brand, no blanco fijo', () => {
   assert.match(block('.btn.brand'), /color:\s*var\(--on-brand\)/);
 });
 
-test('el camino es una red: nodo con aro, hecho encendido, cerrado apagado y aristas finas', () => {
-  assert.match(block('.node'), /border:\s*1\.5px solid var\(--c\)/);
+test('el camino: cada nivel es un plato en 3D del color del mundo, cerrado en gris, y las aristas son finas', () => {
   assert.match(block('.node'), /border-radius:\s*50%/);
-  assert.match(block('.node.done'), /background:\s*var\(--gold\)/);
-  assert.match(block('.node.locked'), /border-color:\s*var\(--line\)/);
+  assert.match(block('.node'), /--pl:\s*var\(--c\)/, 'el plato toma el color del mundo');
+  assert.match(block('.pl-lado'), /top:\s*8px/, 'el canto asoma debajo de la cara');
+  assert.match(block('.node.done'), /--pl-pozo:/);
+  assert.match(block('.node.locked'), /--pl:\s*color-mix\(in srgb, var\(--locked\)/);
   assert.match(block('.node.locked'), /box-shadow:\s*none/);
   const w = Number((block('.trail path').match(/stroke-width:\s*([\d.]+)/) || [])[1]);
   assert.ok(w > 0 && w <= 2, `arista de ${w}px`);

@@ -199,10 +199,10 @@ body[data-tab=clips] #tabbar button.on .i { color: #fff; background: rgba(255, 2
 /* Láminas de los mundos (js/worlds.js): neón con el color del curso como acento y un toque de ese color en el fondo.
    En tema claro la lámina es de papel: fondo claro, tinta oscura, acento del curso oscurecido y sin halo. */
 .world-art, .wnode-art {
-  --plate-ac: var(--c); --plate-bg0: color-mix(in srgb, var(--c) 16%, #10142a); --plate-bg1: #07080f; --plate-ink: #e6ecff;
+  --plate-ac: var(--c); --plate-bg0: color-mix(in srgb, var(--c) 24%, #10142a); --plate-bg1: #07080f; --plate-ink: #e6ecff;
 }
 :root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art {
-  --plate-ac: color-mix(in srgb, var(--c) 58%, #0a1230); --plate-bg0: #ffffff; --plate-bg1: color-mix(in srgb, var(--c) 12%, #eef1f8); --plate-ink: #0a1230;
+  --plate-ac: color-mix(in srgb, var(--c) 58%, #0a1230); --plate-bg0: #ffffff; --plate-bg1: color-mix(in srgb, var(--c) 24%, #eef1f8); --plate-ink: #0a1230;
 }
 :root[data-theme="light"] svg[data-style="neon"] > g { filter: none; }
 .world-art { position: relative; aspect-ratio: 2 / 1; width: 100%; }
@@ -305,21 +305,39 @@ body[data-tab=clips] #tabbar button.on .i { color: #fff; background: rgba(255, 2
 .trail path { fill: none; stroke: color-mix(in srgb, var(--c) 55%, var(--line)); stroke-width: 1.5; stroke-linecap: round; }
 .node-n { font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1; }
 .node-wrap { position: relative; height: 196px; display: flex; flex-direction: column; align-items: center; transform: translateX(var(--x)); }
-/* Nodo de la red: por hacer = aro fino del color del curso; el que toca, brilla; hecho = encendido; cerrado = apagado. */
+/* Lecciones como platos en 3D (pedido del 2026-11-30): cada nivel es un plato visto en ángulo. La cara elíptica tiene borde y
+   pozo; debajo va el canto, más oscuro, y la sombra en el suelo. --c es el color del mundo. Por hacer = pozo claro con el
+   número; el que toca = pozo encendido, aro y flota; hecho = pozo lleno del color con la marca; cerrado = gris. */
 .node {
-  position: relative; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
-  background: color-mix(in srgb, var(--c) 13%, var(--bg)); color: color-mix(in srgb, var(--c) var(--ink-mix), var(--ink));
-  border: 1.5px solid var(--c); box-shadow: 0 0 0 6px var(--bg); transition: transform .15s cubic-bezier(.2,.8,.2,1);
+  --pl: var(--c); --pl-pozo: color-mix(in srgb, var(--c) 18%, var(--card)); --pl-tinta: var(--c-ink);
+  position: relative; width: 86px; height: 66px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  border: 1.5px solid transparent; background: none; color: var(--pl-tinta); transition: transform .15s cubic-bezier(.2,.8,.2,1);
 }
-.node .i { width: 28px; height: 28px; stroke-width: 2.4; }
-.node:active { transform: scale(.94); }
-.node.current { box-shadow: 0 0 0 6px var(--bg), 0 0 28px color-mix(in srgb, var(--c) var(--halo), transparent); }
-.node.done { background: var(--gold); border-color: var(--gold); color: #0b0d1a; }
-.node.locked { background: var(--bg); color: var(--locked); border-color: var(--line); box-shadow: none; }
+.pl-lado, .pl-cara { position: absolute; border-radius: 50%; pointer-events: none; }
+.pl-lado {
+  left: -1.5px; right: -1.5px; top: 8px; bottom: -11px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--pl) 42%, #000), color-mix(in srgb, var(--pl) 68%, #000) 45%, color-mix(in srgb, var(--pl) 42%, #000));
+  box-shadow: 0 12px 18px -8px rgba(0, 0, 0, .55);
+}
+.pl-cara {
+  inset: -1.5px; display: grid; place-items: center; padding-top: 5px;
+  background:
+    radial-gradient(40% 22% at 36% 20%, rgba(255, 255, 255, .5), transparent 70%),
+    radial-gradient(34% 32% at 50% 56%, var(--pl-pozo) 0 88%, color-mix(in srgb, var(--pl) 55%, #000) 97%, transparent 100%),
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--pl) 55%, #fff), var(--pl) 62%, color-mix(in srgb, var(--pl) 78%, #000));
+}
+:root[data-theme="light"] .pl-lado { box-shadow: 0 12px 16px -9px rgba(10, 18, 48, .35); }
+.node .i { width: 26px; height: 26px; stroke-width: 2.4; }
+.node:active { transform: translateY(4px); }
+.node.current { --pl-pozo: color-mix(in srgb, var(--c) 30%, #fff); --pl-tinta: #0b0d1a; animation: plFlota 2.6s ease-in-out infinite; }
+.node.done { --pl-pozo: color-mix(in srgb, var(--c) 82%, #000); --pl-tinta: #fff; }
+.node.locked { --pl: color-mix(in srgb, var(--locked) 45%, var(--card2)); --pl-pozo: var(--bg); --pl-tinta: var(--locked); box-shadow: none; }
+.node.locked .pl-lado { box-shadow: none; }
 .node.current::after {
-  content: ''; position: absolute; inset: -9px; border-radius: inherit;
+  content: ''; position: absolute; inset: -9px -9px -18px; border-radius: 50%;
   border: 1px solid color-mix(in srgb, var(--c) 70%, transparent); animation: ring 2.2s ease-out 2;
 }
+@keyframes plFlota { 50% { translate: 0 -5px; } }
 .node-label {
   position: relative; margin-top: 10px; padding: 2px 8px; border-radius: 10px; background: var(--bg);
   font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--mute); max-width: 140px; text-align: center;
@@ -1013,12 +1031,12 @@ img.logo { display: block; width: auto; }   /* panel de administración: brand/l
 }
 
 /* ---------- evaluación de fin de mundo (js/exam.js) ---------- */
-.node.exam { width: 78px; height: 78px; border-radius: 24px; }
+.node.exam { width: 100px; height: 76px; }
 /* jefe final del mundo (unit.boss): más grande y de otro color que las lecciones */
-.node.boss { width: 86px; height: 86px; border-radius: 26px; --c: #ff5d6c; }
-.node.boss .i { width: 38px; height: 38px; }
+.node.boss { width: 104px; height: 80px; --c: #ff5d6c; }
+.node.boss .i { width: 34px; height: 34px; }
 .node.boss.done { --c: var(--gold); }
-.node.exam .i { width: 34px; height: 34px; }
+.node.exam .i { width: 30px; height: 30px; }
 .exam-rules { list-style: none; display: grid; gap: 8px; margin: 0 0 18px; font-size: 14px; line-height: 1.4; color: var(--mute); }
 .exam-rules li { position: relative; padding-left: 18px; }
 .exam-rules li::before { content: ''; position: absolute; left: 2px; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }

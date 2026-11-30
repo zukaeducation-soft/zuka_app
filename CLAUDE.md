@@ -88,6 +88,11 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `clipTinta` (`js/player.js`; el feed de Clips sí lleva el color) y el gimnasio `gymColors`. Al entrar a una lección real, `js/viaje.js`
   (después de `app.js`) muestra una nave que viaja al planeta del mundo (su lámina en círculo), menos de 2 s, se salta con un
   toque y no sale con «reducir movimiento» ni con copias sueltas de la lección.
+  **Color por mundo y niveles como platos** (mismo día): cada mundo lleva su color (`MUNDO_TINTAS` y `mundoColor(c, ui)` en
+  `js/app.js`, por su número en el componente) en la tarjeta del mapa, la pantalla del mundo y el planeta del viaje; el del curso
+  queda en la cabecera del curso. Cada nivel, el jefe y la evaluación son un plato en 3D (`plato(icono)`: `.pl-lado` canto y
+  `.pl-cara` cara con pozo; estados por las variables `--pl`, `--pl-pozo`, `--pl-tinta`; el actual flota con `plFlota`). En
+  computador toda la tarjeta del nivel abre la lección (clic en `.node-wrap`).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,
