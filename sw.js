@@ -8,15 +8,15 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v442';
+const VERSION = 'zuka-v443';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
 // DIFERIDOS, los juegos y explicaciones de cada curso (js/carga.js los pide al abrir una lección): se guardan también al
 // instalar, para que todo funcione sin conexión, pero si uno falla no detiene la instalación.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.a89ba6512d.js","js/paquetes/zuka-a2.35dc7bb347.js","js/paquetes/zuka-a3.cf5c70d75d.js","js/paquetes/zuka-a4.7ff8cb5305.js","js/paquetes/zuka-a5.80ebd48313.js","js/paquetes/zuka-a6.e824d6ad77.js"];
-const DIFERIDOS = ["js/paquetes/zuka-comun.97aa1f13ca.js","js/paquetes/zuka-comun2.0feb04625b.js","js/paquetes/zuka-algebra.e64ed10caf.js","js/paquetes/zuka-trig.ef6189aba1.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.b81cc37f12.js","js/paquetes/zuka-euc.66840feb17.js","js/paquetes/zuka-preuda.257aaeebb4.js","js/paquetes/zuka-preicfes.10b474ee1e.js","js/paquetes/zuka-preicfes2.63e3726829.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.6500a04ff4.js","js/paquetes/zuka-a2.35dc7bb347.js","js/paquetes/zuka-a3.a683869f0b.js","js/paquetes/zuka-a4.1d2e9a2275.js","js/paquetes/zuka-a5.80ebd48313.js","js/paquetes/zuka-a6.342baf1342.js"];
+const DIFERIDOS = ["js/paquetes/zuka-comun.089bdada22.js","js/paquetes/zuka-comun2.0feb04625b.js","js/paquetes/zuka-algebra.e64ed10caf.js","js/paquetes/zuka-trig.ef6189aba1.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.b81cc37f12.js","js/paquetes/zuka-euc.66840feb17.js","js/paquetes/zuka-preuda.257aaeebb4.js","js/paquetes/zuka-preicfes.fd460c2252.js","js/paquetes/zuka-preicfes2.445a574ded.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);

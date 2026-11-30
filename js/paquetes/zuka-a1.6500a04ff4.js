@@ -1465,6 +1465,10 @@ const WORLDS = (() => {
       ${L('M50 18h44v46H50z', INK, .9)}${[26, 34, 42, 50].map((y, i) => L(`M56 ${y}h${i === 1 ? 24 : 32}`, i === 1 ? TEAL : INK, i === 1 ? 1.3 : .7)).join('')}
       ${C(102, 44, 9, TEAL, 1.2)}${L('M108.5 50.5l9 9', TEAL, 1.6)}${T(102, 47, '¶', INK, 8)}
       ${T(30, 30, 'dice', INK, 6)}${T(30, 46, '≠', TEAL, 8)}${T(30, 60, 'supone', INK, 5.5)}`) },
+    'icf-sc-bases': { name: 'Tiempo, Mapa y Estado', art: plate('icf-sc-bases', TEAL, `
+      ${L('M40 62h80', INK, .9)}${[52, 72, 92, 112].map(x => L(`M${x} 58v8`, INK, .7)).join('')}${D(72, 62, 2, TEAL)}${T(72, 74, 'XX', TEAL, 6)}
+      ${L('M70 18l10 -6 12 4 6 10 -4 12 -10 6 -12 -4 -4 -12z', INK, .9)}${F('M70 18l10 -6 12 4 6 10 -4 12 -10 6 -12 -4 -4 -12z', TEAL, .2)}
+      ${L('M122 20v14M115 27h14', TEAL, 1)}${T(122, 16, 'N', TEAL, 5)}${T(30, 40, '§', INK, 10)}`) },
     'icf-sc-constitucion': { name: 'Constitución y Estado', art: plate('icf-sc-constitucion', TEAL, `
       ${L('M56 30l24-12 24 12z', INK, 1)}${L('M58 34h44M58 60h44', INK, .9)}
       ${[64, 80, 96].map((x, i) => L(`M${x} 36v22`, i === 1 ? TEAL : INK, i === 1 ? 1.6 : 1)).join('')}

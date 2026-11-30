@@ -1187,6 +1187,254 @@ PI_MUNDOS.push((() => {
   ]);
 })());
 ;
+//#archivo js/courses/preicfes-sc-bases.js
+// Preicfes · Sociales y Ciudadanas · mundo base «Tiempo, Mapa y Estado» (spec 2026-11-30-preicfes-sc-bases): el primero de la
+// ruta del componente, para un estudiante de nivel muy bajo. Contar el tiempo (años, décadas, siglos, líneas de tiempo), leer el
+// mapa de Colombia y entender qué son una norma, una autoridad y el Estado. Cada lección trabaja un texto original con ocho juegos
+// de lectura distintos (siete en la lección, uno en el gimnasio); la evaluación usa otro texto con preguntas A–D.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+
+  const PLAZA = {
+    id: 'icf-plaza-siglos', title: 'Cinco siglos en una plaza',
+    ficha: { autor: 'Casa de la cultura municipal', fuente: 'Folleto para visitantes', fecha: 'Marzo de 2026' },
+    paras: [
+      'La plaza principal de un pueblo boyacense parece quieta, pero guarda cinco siglos de historia. Para recorrerlos sin perderse conviene contar el tiempo como lo cuentan los historiadores: por años, por décadas y por siglos. Un siglo son cien años; una década, diez.',
+      'El primer hecho que recuerda la plaza es la fundación del pueblo, en 1556. Ese año pertenece al siglo XVI, porque los siglos se cuentan desde el año 1: el siglo I va del año 1 al 100, el siglo II del 101 al 200, y así sucesivamente. Por eso el siglo XVI abarca de 1501 a 1600. Un truco sencillo para los años de cuatro cifras: se toman las dos primeras cifras del año y se les suma uno. De 1556 sale 15 más uno: siglo XVI.',
+      'Durante casi tres siglos, el pueblo vivió bajo el gobierno de España: es el periodo que llamamos la Colonia. En 1810, como en muchas ciudades del Nuevo Reino de Granada, los vecinos formaron una junta de gobierno, y en 1819 la Batalla de Boyacá, librada no muy lejos de allí, aseguró la independencia. Entre un hecho y otro pasaron nueve años: basta restar 1819 menos 1810.',
+      'El siglo XX llegó con cambios. En la década de 1930 se construyó la carretera que unió el pueblo con Tunja, y en la de 1960 llegó la luz eléctrica a todas las casas. Decir «la década de 1960» es hablar de los años que van de 1960 a 1969. Más tarde, en 1991, el país estrenó una nueva Constitución, que reemplazó a la de 1886.',
+      'En la casa de la cultura hay una línea de tiempo pintada en la pared: una raya larga con los hechos ordenados de izquierda a derecha, del más antiguo al más reciente. Allí se ve de un vistazo lo que es difícil de imaginar: que entre la fundación y la luz eléctrica pasaron más de cuatro siglos, y que la carretera y la Constitución de 1991 pertenecen al mismo siglo.',
+      'Hoy vivimos en el siglo XXI, que empezó en 2001. Ordenar los hechos, contar cuántos años los separan y ubicarlos en su siglo no es un ejercicio de memoria: es la manera de entender qué vino antes, qué vino después y qué pudo causar qué.',
+    ],
+  };
+
+  const MAPA = {
+    id: 'icf-mapa-hoja', title: 'Un país en una hoja',
+    ficha: { autor: 'Profesor de geografía', fuente: 'Guía de un colegio público', fecha: 'Abril de 2026' },
+    paras: [
+      'Un mapa es un dibujo de la Tierra, o de una parte de ella, visto desde arriba y hecho más pequeño. El de Colombia cabe en una hoja, aunque el país mide más de un millón de kilómetros cuadrados. Para leerlo bien no basta con mirar los colores: hay que fijarse en cuatro elementos que casi todo mapa trae.',
+      'El primero es el título, que dice qué muestra el mapa: los ríos, las regiones, las vías o la población. El segundo es la orientación. Casi siempre el norte queda arriba, y una pequeña rosa de los vientos lo recuerda con las letras N, S, E y O. Así, lo que está a la derecha del mapa queda al oriente, y lo que está abajo, al sur.',
+      'El tercer elemento son las convenciones, el cuadro que explica qué significa cada símbolo: un punto para una ciudad, una estrella para la capital, una línea azul para un río. Sin ellas, un mapa es un dibujo bonito que nadie entiende. El cuarto es la escala, que dice cuánto mide en la realidad cada centímetro del papel. Si un centímetro equivale a cincuenta kilómetros, dos ciudades separadas por tres centímetros están a unos ciento cincuenta kilómetros en línea recta.',
+      'Con esos elementos, el mapa de Colombia empieza a hablar. Al norte, el país tiene costas sobre el mar Caribe, y al occidente, sobre el océano Pacífico: es el único país de Suramérica con costas en los dos. Por tierra, limita con cinco países: Panamá al noroccidente, Venezuela al oriente, Brasil al suroriente, Perú al sur y Ecuador al suroccidente.',
+      'Dentro de sus fronteras, el territorio se divide de dos maneras. Por su naturaleza, en seis regiones: Caribe, Andina, Pacífica, Orinoquía, Amazonía e Insular, que agrupa a San Andrés, Providencia y otras islas. Por su organización política, en treinta y dos departamentos y el Distrito Capital, Bogotá, donde funciona el gobierno nacional.',
+      'Un mapa nunca lo muestra todo: escoge qué mostrar. Por eso, antes de responder cualquier pregunta sobre él, hay que leer el título, ubicar el norte, revisar las convenciones y mirar la escala. Son cuatro pasos que toman un minuto y evitan casi todos los errores.',
+    ],
+  };
+
+  const CANCHA = {
+    id: 'icf-cancha-reglas', title: 'Las reglas de la cancha del barrio',
+    ficha: { autor: 'Personería estudiantil', fuente: 'Cartilla de convivencia', fecha: 'Mayo de 2026' },
+    paras: [
+      'En el barrio San Isidro hay una sola cancha y muchos que quieren usarla. Durante meses hubo peleas: unos llegaban temprano y no la soltaban, otros dejaban basura, y los vecinos se quejaban del ruido en la noche. La solución no llegó con un grito más fuerte, sino con algo más sencillo: reglas que todos conocieran.',
+      'Una norma es una regla que dice cómo comportarse. No todas son iguales. Algunas son normas morales: dependen de la conciencia de cada persona, como no mentirle a un amigo. Otras son normas sociales o de trato: costumbres que el grupo espera, como saludar al llegar; quien las rompe recibe una mala mirada, pero no una multa. Y otras son normas jurídicas: las leyes, los decretos o los acuerdos del concejo, que son obligatorias para todos y que el Estado puede hacer cumplir con una sanción.',
+      'La junta de acción comunal convocó una reunión, y los vecinos acordaron turnos de una hora, la obligación de recoger la basura y un horario que termina a las diez de la noche. Escribieron las reglas en un cartel junto a la cancha. Como las decidieron entre todos y siguiendo los estatutos de la junta, la mayoría las aceptó sin problema.',
+      'Ahí aparece una idea clave: la autoridad. Una autoridad es alguien que tiene el poder reconocido para tomar decisiones y hacer cumplir las reglas. No basta con ser el más fuerte o el que grita más: la autoridad es legítima cuando llega a su cargo por un camino que las reglas aceptan, como una elección, y cuando actúa dentro de lo que esas reglas le permiten. El presidente de la junta, elegido por los vecinos, puede organizar los turnos, pero no puede cobrar por el uso de la cancha si nadie lo aprobó.',
+      'Las reglas de la cancha funcionan dentro de algo más grande: el Estado. Un Estado reúne un territorio, una población y un poder político organizado que toma decisiones para todos. En Colombia, ese poder se ejerce según la Constitución. Por eso, cuando un joven rompió una ventana y se negó a pagarla, la junta no pudo castigarlo por su cuenta: tuvo que acudir a la inspección de policía, una autoridad del Estado.',
+      'Hoy la cancha tiene menos peleas. No es porque todos se hayan vuelto amigos, sino porque hay reglas claras, una autoridad que las hace cumplir sin abusar y un Estado al que se puede acudir cuando el conflicto supera al barrio.',
+    ],
+  };
+
+  // ------------------------------------------------------------------------------- 1 · siglos, décadas y líneas de tiempo
+  const l1 = leccion('icf-sc-bases-1', 'Siglos, décadas y líneas de tiempo', guion(
+    ['Año, década y siglo', 'Una **década** son diez años y un **siglo**, cien. La década de 1960 va de 1960 a 1969; el siglo XX, de 1901 a 2000.'],
+    ['El siglo de un año', 'Para saber el siglo de un año de cuatro cifras se toman sus dos primeras cifras y se les suma uno: 1556 es del siglo XVI y 1991, del siglo XX.'],
+    ['Cuánto tiempo pasó', 'La duración entre dos hechos es una resta: de 1810 a 1819 pasaron nueve años.'],
+    ['La línea de tiempo', 'Una **línea de tiempo** ordena los hechos de izquierda a derecha, del más antiguo al más reciente, y deja ver qué pasó antes y qué después.']), [
+    x('genero-o-cita', 'Lleva cada año del texto a su siglo. Algunos van en el mismo.', { doc: PLAZA, rot: ['siglo XVI', 'siglo XIX', 'siglo XX'],
+      ...F(['1556', 0, 'Dos primeras cifras, 15, más uno.'], ['1810', 1, 'Dos primeras cifras, 18, más uno.'], ['1819', 1, 'Dos primeras cifras, 18, más uno.'], ['1930', 2, 'Dos primeras cifras, 19, más uno.'], ['1991', 2, 'Dos primeras cifras, 19, más uno.']),
+      luz: [[2, 'se les suma uno'], [3, '1810'], [4, 'década de 1930']], bien: 'Las dos primeras cifras más uno.' },
+      '1556 es del siglo XVI; 1810 y 1819, del XIX; 1930 y 1991, del XX. Se toman las dos primeras cifras y se les suma uno.',
+      'Toma las dos primeras cifras de cada año y súmales uno: ese es su siglo.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración diga lo mismo que el texto.', { doc: PLAZA,
+      filas: [{ antes: 'El siglo XVI va', topes: ['de 1500 a 1599', 'de 1501 a 1600', 'de 1600 a 1699'], va: 1 },
+        { antes: 'La década de 1960 va', topes: ['de 1960 a 1969', 'de 1950 a 1960', 'de 1900 a 1999'], va: 0 },
+        { antes: 'Un siglo son', topes: ['diez años', 'mil años', 'cien años'], va: 2 }],
+      mira: ['Relee cómo se cuentan los siglos en el párrafo 2.', 'Relee qué años abarca una década en el párrafo 4.', 'Relee la última oración del párrafo 1.'],
+      luz: [[2, 'el siglo XVI abarca de 1501 a 1600'], [4, 'de 1960 a 1969'], [1, 'Un siglo son cien años']], bien: 'Siglo, década y duración, contados como el texto.' },
+      'El siglo XVI va de 1501 a 1600, la década de 1960 de 1960 a 1969, y un siglo son cien años.',
+      'Los siglos empiezan en un año terminado en 01 y duran cien años; las décadas empiezan en uno terminado en 0.'),
+    x('pasos-del-proceso', 'Ordena los hechos del texto del más antiguo al más reciente. El primero está en su puesto.', { doc: PLAZA, que: 'la línea de tiempo', de: 'Los hechos de la plaza', fija: 1, ini: [0, 3, 1, 5, 2, 4],
+      tiras: ['Se funda el pueblo.', 'Se forma una junta de gobierno.', 'La Batalla de Boyacá asegura la independencia.', 'Se construye la carretera a Tunja.', 'Llega la luz eléctrica a todas las casas.', 'El país estrena una nueva Constitución.'],
+      mira: ['', 'Pasó en 1810.', 'Pasó en 1819, después de la junta.', 'Pasó en la década de 1930.', 'Pasó en la década de 1960.', 'Pasó en 1991.'], bien: '1556, 1810, 1819, década de 1930, década de 1960 y 1991.' },
+      'Del más antiguo al más reciente: la fundación (1556), la junta (1810), Boyacá (1819), la carretera (años 30), la luz (años 60) y la Constitución (1991).',
+      'Busca el año de cada hecho en el texto y ordénalos de menor a mayor.'),
+    x('linea-vida', 'Lleva cada hecho al periodo en que ocurrió.', { doc: PLAZA, rot: ['la Colonia', 'la Independencia', 'el siglo XX'],
+      ...F(['Se funda el pueblo.', 0, 'Fue en 1556, bajo el gobierno de España.'], ['El pueblo vive bajo el gobierno de España.', 0, 'Es lo que define a la Colonia.'], ['Se forma la junta de 1810.', 1, 'Es el comienzo de la independencia.'], ['La Batalla de Boyacá.', 1, 'Aseguró la independencia en 1819.'], ['Se construye la carretera a Tunja.', 2, 'Fue en la década de 1930.'], ['Llega la luz eléctrica.', 2, 'Fue en la década de 1960.']),
+      luz: [[3, 'la Colonia'], [3, 'aseguró la independencia'], [4, 'El siglo XX llegó con cambios']], bien: 'Colonia, Independencia y siglo XX.' },
+      'La fundación y el gobierno español son de la Colonia; la junta y Boyacá, de la Independencia; la carretera y la luz, del siglo XX.',
+      'Busca el año de cada hecho y mira a qué periodo del texto pertenece.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: PLAZA, nums: [3, 4], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['La independencia se aseguró en 1819.', 0, 'Busca la batalla en el párrafo 3.'], ['La carretera llegó antes que la luz eléctrica.', 1, 'Compara las dos décadas del párrafo 4.'], ['La Constitución de 1886 rigió más de cien años.', 1, 'No está escrito: resta 1991 menos 1886.'], ['El pueblo tuvo luz antes que Tunja.', 2, '¿El texto dice algo de la luz de Tunja?']),
+      luz: [[3, 'aseguró la independencia'], [4, 'década de 1930'], [4, 'reemplazó a la de 1886']], bien: 'Escrito, calculado con lo escrito o inventado.' },
+      'La batalla está escrita. Que la carretera fue antes y que la Constitución de 1886 duró 105 años salen de comparar y restar. De la luz de Tunja no se dice nada.',
+      'Busca si está escrito. Si no, mira si sale de comparar o restar años del texto.'),
+    x('comprueba-apuesta', 'Alguien dice que el siglo XXI empezó en el año 2000. Subraya la oración del párrafo 6 que lo **desmiente**.', { doc: PLAZA, nums: [6], apuesta: 'El siglo XXI empezó en el año 2000.',
+      ...S(['6.0'], { '6.1': 'Habla de para qué sirve ordenar los hechos, no de cuándo empezó el siglo.' }), bien: '«Empezó en 2001».' },
+      'La primera oración dice que el siglo XXI empezó en 2001: como el siglo I empezó en el año 1, cada siglo empieza en un año terminado en 01.',
+      'Busca la oración que dice en qué año empezó el siglo en que vivimos.'),
+    x('sella-parrafo', '«Según el texto, en el siglo XX ocurrió todo esto, **EXCEPTO**:» Ata cada opción al párrafo que la cuenta.', { doc: PLAZA,
+      ...T(['Se construyó la carretera a Tunja', [3, 4], 'Busca la década de 1930.'], ['Llegó la luz eléctrica', [3, 4], 'Busca la década de 1960.'], ['El país estrenó una Constitución', [3, 4], 'Busca el año 1991 en el párrafo 4.'], ['Se fundó el pueblo', [1, 4], 'Busca el año de la fundación: ¿es del siglo XX?']),
+      luz: [[2, 'en 1556'], [4, 'década de 1930'], [4, 'en 1991']], bien: 'La fundación es del siglo XVI: esa es la intrusa.' },
+      'La carretera, la luz y la Constitución están en el párrafo 4, el del siglo XX. La fundación está en el párrafo 2 y es de 1556, del siglo XVI.',
+      'Lleva cada opción a su párrafo y mira su año: la que no es del siglo XX es la respuesta.'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: PLAZA,
+      lineas: ['Un siglo son cien años y una década, diez.', 'La plaza tiene bancas de madera.', 'El siglo de un año sale de sumar uno a sus dos primeras cifras.', 'Una línea de tiempo ordena los hechos del más antiguo al más reciente.', 'La casa de la cultura abre los martes.', 'Ordenar y medir el tiempo ayuda a entender qué causó qué.'],
+      ...S([1, 4], { 0: 'Son las medidas del tiempo.', 2: 'Es la regla del siglo.', 3: 'Es la herramienta del texto.', 5: 'Es la conclusión.' }), bien: 'Medidas, regla, herramienta y conclusión.' },
+      'Las bancas y el horario de la casa de la cultura no están en el texto ni ayudan a entenderlo.',
+      'Quita cada oración y pregúntate si el resumen sigue explicando cómo se cuenta el tiempo.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------- 2 · el mapa de Colombia
+  const l2 = leccion('icf-sc-bases-2', 'El mapa de Colombia', guion(
+    ['Cuatro elementos', 'Todo mapa trae **título** (qué muestra), **orientación** (dónde está el norte), **convenciones** (qué significa cada símbolo) y **escala** (cuánto mide de verdad cada centímetro).'],
+    ['Los puntos cardinales', 'Con el norte arriba, la derecha es el **oriente** (este), la izquierda el **occidente** (oeste) y abajo el **sur**.'],
+    ['Colombia en el mapa', 'Tiene costas en el mar Caribe (norte) y el océano Pacífico (occidente) y, por tierra, limita con Panamá, Venezuela, Brasil, Perú y Ecuador.'],
+    ['Regiones y departamentos', 'Seis regiones naturales: Caribe, Andina, Pacífica, Orinoquía, Amazonía e Insular. Treinta y dos departamentos y el Distrito Capital, Bogotá.']), [
+    x('genero-o-cita', '¿Qué elemento del mapa responde cada pregunta? Algunas van en el mismo.', { doc: MAPA, rot: ['el título', 'la orientación', 'las convenciones', 'la escala'],
+      ...F(['¿Qué muestra este mapa?', 0, '¿Qué parte del mapa dice de qué trata?'], ['¿Hacia dónde queda el oriente?', 1, '¿Qué parte dice dónde están los puntos cardinales?'], ['¿Qué significa una estrella?', 2, '¿Qué cuadro explica los símbolos?'], ['¿Cuántos kilómetros hay entre dos ciudades?', 3, '¿Qué parte dice cuánto mide de verdad cada centímetro?'], ['¿Dónde queda el sur?', 1, '¿Qué parte dice dónde están los puntos cardinales?']),
+      luz: [[2, 'El primero es el título'], [2, 'El segundo es la orientación'], [3, 'El tercer elemento son las convenciones'], [3, 'El cuarto es la escala']], bien: 'Título, orientación, convenciones y escala.' },
+      'El título dice qué muestra el mapa, la orientación dónde están los puntos cardinales, las convenciones qué significa cada símbolo y la escala cuánto mide cada centímetro.',
+      'Piensa qué necesitas saber para responder cada pregunta y busca en el texto qué elemento lo dice.'),
+    x('pasos-del-proceso', 'Ordena los pasos para leer un mapa, como los recomienda el texto. El primero está en su puesto.', { doc: MAPA, que: 'los pasos', de: 'Cómo leer un mapa', fija: 1, ini: [0, 2, 3, 1],
+      tiras: ['Leer el título.', 'Ubicar el norte.', 'Revisar las convenciones.', 'Mirar la escala.'], mira: ['', 'Va justo después del título.', 'Va después de ubicar el norte.', 'Es lo último.'], bien: 'Título, norte, convenciones y escala.' },
+      'El último párrafo da el orden: leer el título, ubicar el norte, revisar las convenciones y mirar la escala.',
+      'Busca en el último párrafo la oración que enumera los cuatro pasos.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: MAPA, nums: [4, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Colombia tiene costas en dos mares.', 0, 'Busca el Caribe y el Pacífico.'], ['Desde Colombia se puede salir por barco al Pacífico.', 1, 'No está escrito: ¿qué permite tener costas en ese océano?'], ['Bogotá no se cuenta entre los treinta y dos departamentos.', 1, 'Fíjate en que Bogotá se nombra aparte de los treinta y dos.'], ['La región Andina es la más poblada.', 2, '¿El texto habla de cuánta gente vive en cada región?']),
+      luz: [[4, 'costas sobre el mar Caribe'], [5, 'el Distrito Capital, Bogotá']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'Las costas en dos mares están escritas. Salir por barco al Pacífico y que Bogotá no se cuente entre los 32 departamentos se deducen. La población de las regiones no aparece.',
+      'Si no está escrito, pregúntate si sale de juntar lo que el texto sí dice.'),
+    x('pinta-tipos', 'Pinta cada dato según el elemento del mapa del que habla.', { doc: MAPA, plumas: ['orientación', 'convención', 'escala'],
+      ...P(['El norte queda arriba.', 0, '¿Habla de un punto cardinal, de un símbolo o de una distancia?'], ['Una estrella marca la capital.', 1, '¿Habla de un punto cardinal, de un símbolo o de una distancia?'], ['1 cm equivale a 50 km.', 2, '¿Habla de un punto cardinal, de un símbolo o de una distancia?'], ['Una línea azul es un río.', 1, '¿Habla de un punto cardinal, de un símbolo o de una distancia?'], ['Lo que está abajo queda al sur.', 0, '¿Habla de un punto cardinal, de un símbolo o de una distancia?']),
+      bien: 'Puntos cardinales, símbolos y distancias.' },
+      'El norte arriba y el sur abajo son orientación; la estrella y la línea azul, convenciones; los 50 km por centímetro, escala.',
+      'Pregúntate si el dato habla de hacia dónde, de qué significa un símbolo o de cuánto mide.'),
+    x('sella-parrafo', '«Según el texto, Colombia limita por tierra con todos estos países, **EXCEPTO**:» Ata cada opción al párrafo que la nombra.', { doc: MAPA,
+      ...T(['Panamá', 3, 'Busca los cinco países.'], ['Brasil', 3, 'Busca los cinco países.'], ['Ecuador', 3, 'Busca los cinco países.'], ['Chile', 6, '¿Algún párrafo nombra a Chile?']),
+      luz: [[4, 'limita con cinco países']], bien: 'Chile no aparece: es la intrusa.' },
+      'Panamá, Brasil y Ecuador están en la lista de vecinos del párrafo 4. Chile no aparece en ningún párrafo.',
+      'Lleva cada país al párrafo de los límites y mira si de verdad está en la lista.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración sea cierta según el texto.', { doc: MAPA,
+      filas: [{ antes: 'Si 1 cm equivale a 50 km, 3 cm del mapa son', topes: ['53 km', '15 km', '150 km'], va: 2 },
+        { antes: 'Si 1 cm equivale a 50 km, 4 cm del mapa son', topes: ['200 km', '54 km', '12.5 km'], va: 0 },
+        { antes: 'Con el norte arriba, lo que está a la derecha queda al', topes: ['occidente', 'oriente', 'sur'], va: 1 }],
+      mira: ['Cada centímetro vale 50 km: multiplica.', 'Cuatro veces 50 km.', 'Relee el final del párrafo 2.'],
+      luz: [[3, 'cincuenta kilómetros'], [2, 'a la derecha del mapa queda al oriente']], bien: 'La escala se multiplica y la derecha es el oriente.' },
+      'Con 1 cm = 50 km, 3 cm son 150 km y 4 cm son 200 km. Con el norte arriba, la derecha es el oriente.',
+      'La escala no se suma: se multiplica el número de centímetros por lo que vale cada uno.'),
+    x('todo-o-parte', 'Todas suenan bien. ¿Cuáles **dice el texto** y cuáles no?', { doc: MAPA, rot: ['lo dice el texto', 'solo suena cierto'],
+      fichas: ['Colombia tiene seis regiones naturales.', 'La región Andina es la más fría.', 'Hay treinta y dos departamentos.', 'Todos los mapas tienen el norte arriba.', 'San Andrés pertenece a la región Insular.'], va: [0, 1, 0, 1, 0],
+      mira: ['Busca las regiones en el párrafo 5.', '¿El texto compara temperaturas?', 'Busca cuántos departamentos hay.', 'El texto dice «casi siempre», no «todos».', 'Busca qué agrupa la región Insular.'],
+      luz: [[5, 'en seis regiones'], [5, 'treinta y dos departamentos'], [5, 'San Andrés'], [2, 'Casi siempre el norte queda arriba']], bien: 'Sonar bien no es estar en el texto.' },
+      'Las seis regiones, los 32 departamentos y San Andrés están escritos. El texto no compara temperaturas y dice que el norte va arriba «casi siempre», no siempre.',
+      'Señala la oración que dice cada frase. Fíjate en las palabras como «todos» y «casi siempre».'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: MAPA,
+      lineas: ['Un mapa es un dibujo de la Tierra visto desde arriba.', 'El mapa del salón es de colores.', 'Se lee con su título, su orientación, sus convenciones y su escala.', 'Colombia tiene costas en dos mares y limita con cinco países.', 'El profesor usa gafas.', 'Se divide en seis regiones y en departamentos.'],
+      ...S([1, 4], { 0: 'Es qué es un mapa.', 2: 'Son los cuatro elementos.', 3: 'Es la ubicación de Colombia.', 5: 'Es cómo se divide.' }), bien: 'Qué es, cómo se lee y qué muestra.' },
+      'Los colores del salón y las gafas del profesor no están en el texto ni sirven para leer el mapa.',
+      'Quita cada oración y pregúntate si el resumen sigue diciendo cómo se lee el mapa de Colombia.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------- 3 · norma, autoridad y Estado
+  const l3 = leccion('icf-sc-bases-3', 'Norma, autoridad y Estado', guion(
+    ['Qué es una norma', 'Una **norma** dice cómo comportarse. Las **morales** dependen de la conciencia; las **sociales**, de lo que espera el grupo; las **jurídicas** obligan a todos y el Estado las hace cumplir.'],
+    ['Cómo se hace una norma', 'En una comunidad, las normas que se acuerdan entre todos y siguiendo sus estatutos se aceptan mejor.'],
+    ['La autoridad legítima', 'Una **autoridad** tiene el poder reconocido de decidir. Es **legítima** si llega por un camino aceptado (una elección) y actúa dentro de las reglas.'],
+    ['El Estado', 'El **Estado** reúne un territorio, una población y un poder político organizado. En Colombia ese poder se ejerce según la Constitución.']), [
+    x('genero-o-cita', 'Lleva cada norma a su tipo. Algunas van en el mismo.', { doc: CANCHA, rot: ['norma moral', 'norma social', 'norma jurídica'],
+      ...F(['No mentirle a un amigo', 0, '¿Depende de la conciencia de cada uno?'], ['Saludar al llegar', 1, '¿Si no lo haces, recibes una mala mirada o una multa?'], ['Un acuerdo del concejo', 2, '¿Es obligatorio para todos y el Estado lo hace cumplir?'], ['Un decreto del alcalde', 2, '¿Lo puede hacer cumplir el Estado con una sanción?'], ['Dar las gracias', 1, '¿Es una costumbre que el grupo espera?']),
+      luz: [[2, 'normas morales'], [2, 'normas sociales o de trato'], [2, 'normas jurídicas']], bien: 'Conciencia, costumbre o ley.' },
+      'No mentir depende de la conciencia (moral); saludar y dar las gracias son costumbres (sociales); el acuerdo del concejo y el decreto son jurídicas, porque el Estado las hace cumplir.',
+      'Pregúntate qué pasa si alguien rompe la norma: nada más que su conciencia, una mala mirada o una sanción del Estado.'),
+    x('comprueba-apuesta', 'Alguien dice que a quien no saluda le pueden poner una multa. Subraya la oración del párrafo 2 que lo **desmiente**.', { doc: CANCHA, nums: [2], apuesta: 'A quien no saluda le pueden poner una multa.',
+      ...S(['2.3'], { '2.0': 'Dice qué es una norma, no qué pasa si no se saluda.', '2.1': 'Solo dice que hay varias clases.', '2.2': 'Habla de las normas morales.', '2.4': 'Habla de las normas jurídicas, no del saludo.' }), bien: '«Una mala mirada, pero no una multa».' },
+      'La oración de las normas sociales dice que saludar es una costumbre y que quien no lo hace recibe una mala mirada, pero no una multa.',
+      'Busca la oración donde aparece el saludo y mira qué le pasa a quien no cumple.'),
+    x('pasos-del-proceso', 'Ordena cómo llegaron las reglas a la cancha. El primer paso está en su puesto.', { doc: CANCHA, que: 'el orden', de: 'Las reglas de la cancha', fija: 1, ini: [0, 2, 3, 1],
+      tiras: ['Hubo peleas por la cancha.', 'La junta convocó una reunión.', 'Los vecinos acordaron turnos, basura y horario.', 'Escribieron las reglas en un cartel.'],
+      mira: ['', 'Antes de acordar hay que reunirse.', 'Se acuerda en la reunión.', 'Se escribe lo que ya se acordó.'], bien: 'Problema, reunión, acuerdo y cartel.' },
+      'Primero hubo peleas; luego la junta convocó una reunión, allí se acordaron las reglas y al final se escribieron en un cartel.',
+      'Piensa qué tiene que pasar antes de poder escribir una regla: el problema, la reunión y el acuerdo.'),
+    x('pilares', 'El techo es una idea. Lleva abajo lo que la sostiene y al patio lo que no.', { doc: CANCHA, idea: 'La autoridad del presidente de la junta es legítima',
+      ...F(['Fue elegido por los vecinos.', 0, '¿Llegó por un camino que las reglas aceptan?'], ['Organiza los turnos que se acordaron.', 0, '¿Actúa dentro de lo que le permiten las reglas?'], ['No cobra por la cancha sin aprobación.', 0, '¿Respeta los límites de su cargo?'], ['Es el vecino que grita más fuerte.', 1, '¿Gritar da autoridad, según el texto?'], ['Tiene la casa más grande del barrio.', 1, '¿Tener una casa grande da autoridad?']),
+      bien: 'Elegido y dentro de las reglas: eso la hace legítima.' },
+      'Ser elegido y actuar dentro de las reglas hace legítima una autoridad. Gritar fuerte o tener una casa grande no.',
+      'Busca en el párrafo 4 los dos requisitos de una autoridad legítima y mira qué fichas los cumplen.'),
+    x('pinta-tipos', 'Pinta cada cosa según el elemento del Estado al que pertenece.', { doc: CANCHA, plumas: ['territorio', 'población', 'poder político'],
+      ...P(['Las montañas, los ríos y los mares del país.', 0, '¿Es tierra, gente o quien decide?'], ['Las personas que viven en el país.', 1, '¿Es tierra, gente o quien decide?'], ['Las autoridades que deciden según la Constitución.', 2, '¿Es tierra, gente o quien decide?'], ['Las fronteras con los países vecinos.', 0, '¿Es tierra, gente o quien decide?'], ['Las niñas y los niños de un barrio.', 1, '¿Es tierra, gente o quien decide?']),
+      bien: 'Territorio, población y poder político.' },
+      'Montañas, ríos y fronteras son territorio; las personas, población; las autoridades que deciden según la Constitución, poder político.',
+      'Pregúntate si es el lugar, las personas que viven allí o quienes toman las decisiones.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: CANCHA, nums: [4, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['El presidente de la junta no puede cobrar sin aprobación.', 0, 'Busca el final del párrafo 4.'], ['Romper una ventana es un conflicto que supera al barrio.', 1, 'No está escrito así: ¿por qué la junta tuvo que acudir al Estado?'], ['La inspección de policía es una autoridad del Estado.', 0, 'Busca cómo se presenta la inspección.'], ['El joven pagó la ventana al final.', 2, '¿El texto cuenta cómo terminó lo de la ventana?']),
+      luz: [[4, 'no puede cobrar por el uso de la cancha'], [5, 'una autoridad del Estado']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'Lo del cobro y lo de la inspección están escritos. Que la ventana rota superó al barrio se deduce de que la junta tuvo que acudir al Estado. Cómo terminó lo de la ventana no se dice.',
+      'Busca si está escrito. Si no, pregúntate qué oraciones tendrías que juntar para llegar a ella.'),
+    x('sella-parrafo', '«Según el texto, las reglas de la cancha incluyen todo esto, **EXCEPTO**:» Ata cada opción al párrafo que la dice.', { doc: CANCHA,
+      ...T(['Turnos de una hora', 2, 'Busca lo que acordaron los vecinos.'], ['Recoger la basura', 2, 'Busca lo que acordaron los vecinos.'], ['Terminar a las diez de la noche', 2, 'Busca el horario.'], ['Jugar con uniforme', 6, '¿Algún párrafo habla de uniformes?']),
+      luz: [[3, 'turnos de una hora'], [3, 'recoger la basura'], [3, 'a las diez de la noche']], bien: 'El uniforme no aparece: es la intrusa.' },
+      'Los turnos, la basura y el horario están en el párrafo 3. Ningún párrafo habla de uniformes.',
+      'Lleva cada opción al párrafo del acuerdo y mira si de verdad está.'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: CANCHA,
+      lineas: ['Las peleas por la cancha se resolvieron con reglas.', 'La cancha es de cemento.', 'Hay normas morales, sociales y jurídicas.', 'Una autoridad es legítima si es elegida y respeta las reglas.', 'El balón era nuevo.', 'Cuando el conflicto supera al barrio, se acude al Estado.'],
+      ...S([1, 4], { 0: 'Es el problema y su salida.', 2: 'Son los tipos de normas.', 3: 'Es la idea de autoridad.', 5: 'Es el papel del Estado.' }), bien: 'Problema, normas, autoridad y Estado.' },
+      'El cemento y el balón son detalles que el texto ni siquiera menciona.',
+      'Quita cada oración y pregúntate si el resumen sigue explicando norma, autoridad y Estado.'),
+  ]);
+
+  // ---------------------------------------------------------------------------------------------------- evaluación
+  const FERIA = {
+    id: 'icf-feria-siglo', title: 'La feria que cumple cien años',
+    ficha: { autor: 'Redacción regional', fuente: 'Periódico del sur', fecha: 'Junio de 2026' },
+    paras: [
+      'En 1926, los campesinos de las veredas cercanas empezaron a bajar los sábados al pueblo para vender papa, queso y cebolla en la orilla del río. Lo que comenzó como un encuentro de pocas familias se convirtió en la feria más grande de la zona, que este año cumple un siglo. Hoy llegan más de trescientos vendedores, y algunos son nietos de quienes la empezaron.',
+      'El pueblo queda en la región Andina, al sur de Bogotá, en una montaña a más de dos mil metros de altura. En el mapa del departamento aparece como un punto negro junto a una línea azul, el río, y a tres centímetros de la capital del departamento. Como la escala dice que cada centímetro equivale a diez kilómetros, los compradores de la ciudad viajan unos treinta kilómetros para llegar.',
+      'Durante las primeras décadas, la feria no tenía reglas escritas. Cada quien ponía su puesto donde quería, y las peleas por el mejor lugar eran frecuentes. En la década de 1970, la alcaldía expidió un decreto que organizó la feria por calles y numeró los puestos. Desde entonces, quien no respeta su lugar puede recibir una multa. Muchos vendedores protestaron al principio, pero con los años aceptaron que el orden también los beneficiaba: los compradores encuentran más rápido lo que buscan.',
+      'Junto a esas normas escritas sobreviven otras que nadie escribió. Los vendedores mayores escogen primero dónde descargar, y es costumbre regalar una papa a los niños que ayudan a cargar. Romper esas costumbres no trae multa, pero sí el reproche de los demás.',
+      'Para celebrar el centenario, el concejo municipal aprobó un acuerdo que declara la feria patrimonio del municipio. El alcalde, como autoridad elegida, deberá cuidar que se conserve. Los vendedores esperan que la feria del siglo XXI siga siendo tan suya como la del siglo XX.',
+    ],
+  };
+  const Q = preg(FERIA, 'sociales');
+  return mundo('icf-sc-bases', 'Tiempo, Mapa y Estado', 'sociales', [l1, l2, l3], [
+    ['icf-sc-bases-1', 'El siglo de un año: las dos primeras cifras más uno.',
+      Q('La feria comenzó en el siglo:', ['XIX', 'XX', 'XXI', 'XVIII'], 1,
+        '1926 tiene como primeras cifras 19; 19 más uno es 20: siglo XX. Confundir 19 con el siglo XIX es el error más común.',
+        'Toma las dos primeras cifras de 1926 y súmales uno.')],
+    ['icf-sc-bases-1', 'La duración entre dos hechos es una resta.',
+      Q('Entre el comienzo de la feria y el decreto de la alcaldía pasaron, más o menos:', ['unos cinco años', 'unos quince años', 'unos cincuenta años', 'más de cien años'], 2,
+        'La feria empezó en 1926 y el decreto es de la década de 1970: 1970 − 1926 = 44, unos cincuenta años.',
+        'Resta el año del comienzo al de la década del decreto.')],
+    ['icf-sc-bases-1', 'Una línea de tiempo va del hecho más antiguo al más reciente.',
+      Q('En una línea de tiempo de la feria, el orden correcto es:', ['comienzo de la feria → decreto de la alcaldía → acuerdo del centenario', 'decreto de la alcaldía → comienzo de la feria → acuerdo del centenario', 'acuerdo del centenario → decreto de la alcaldía → comienzo de la feria', 'comienzo de la feria → acuerdo del centenario → decreto de la alcaldía'], 0,
+        'La feria empezó en 1926, el decreto es de los años 70 y el acuerdo es de este año, el del centenario.',
+        'Busca el año o la década de cada hecho y ordénalos de menor a mayor.')],
+    ['icf-sc-bases-2', 'La escala se multiplica: centímetros por lo que vale cada uno.',
+      Q('Si en ese mapa otro pueblo está a 5 cm de la feria, la distancia real es de unos:', ['5 km', '15 km', '50 km', '500 km'], 2,
+        'Cada centímetro equivale a diez kilómetros: 5 × 10 = 50 km. Sumar 5 + 10 daría 15, que no es.',
+        'Busca la escala en el párrafo 2 y multiplica.')],
+    ['icf-sc-bases-2', 'Las convenciones dicen qué significa cada símbolo.',
+      Q('En el mapa del departamento, la línea azul representa:', ['una carretera', 'una frontera', 'la capital', 'el río'], 3,
+        'El texto dice que el pueblo aparece como un punto negro junto a una línea azul, el río.',
+        'Busca en el párrafo 2 qué es la línea azul.')],
+    ['icf-sc-bases-2', 'La ubicación se lee con los puntos cardinales y las regiones.',
+      Q('Según el texto, el pueblo queda:', ['al norte de Bogotá, en la región Caribe', 'al sur de Bogotá, en la región Andina', 'en la costa del Pacífico', 'en la Amazonía, junto a Brasil'], 1,
+        'El párrafo 2 dice que el pueblo está en la región Andina, al sur de Bogotá, en una montaña.',
+        'Busca el punto cardinal y la región en el párrafo 2.')],
+    ['icf-sc-bases-3', 'Una norma jurídica la hace cumplir el Estado con una sanción.',
+      Q('El decreto que organizó la feria es una norma:', ['moral', 'social', 'jurídica', 'religiosa'], 2,
+        'Lo expidió la alcaldía, una autoridad del Estado, y quien no lo cumple puede recibir una multa: es una norma jurídica.',
+        'Pregúntate quién la hizo y qué le pasa a quien no la cumple.')],
+    ['icf-sc-bases-3', 'Romper una norma social trae reproche, no multa.',
+      Q('Regalar una papa a los niños que ayudan es una norma social porque:', ['quien no lo hace recibe el reproche de los demás, pero no una multa', 'la expidió el alcalde', 'depende solo de la conciencia de cada uno', 'está escrita en el acuerdo del concejo'], 0,
+        'El párrafo 4 dice que romper esas costumbres no trae multa, pero sí el reproche de los demás: eso la hace social.',
+        'Busca qué le pasa a quien no cumple esa costumbre.')],
+    ['icf-sc-bases-3', 'Una autoridad legítima llega por un camino aceptado y actúa dentro de las reglas.',
+      Q('El alcalde puede cuidar que se conserve la feria porque:', ['es el vendedor más antiguo', 'tiene la casa más grande del pueblo', 'es el más fuerte del pueblo', 'es una autoridad elegida que actúa según las normas'], 3,
+        'El texto lo llama autoridad elegida, y el acuerdo del concejo le da esa tarea: actúa dentro de las reglas.',
+        'Busca cómo llama el texto al alcalde en el último párrafo.')],
+  ]);
+})());
+;
 //#archivo js/courses/preicfes-ma-datos.js
 // Preicfes · Matemáticas · mundo 1 «Datos y Gráficas» (spec 2026-11-20-curso-preicfes). Es lo que más pregunta la prueba:
 // leer tablas y gráficas con su escala, promedios y qué se puede concluir de una muestra. Estándar de diez: juegos distintos de una
@@ -5365,150 +5613,5 @@ PI_MUNDOS.push((() => {
       opc('En el experimento de la sal, los vasos con 0, 5, 10 y 15 g de sal se congelaron a 0, −3, −6 y −9 °C. La conclusión que mejor se apoya en estos datos es:',
         ['La sal hace que el agua hierva a menor temperatura', 'A más sal disuelta, más baja es la temperatura a la que se congela el agua', 'Con 20 g de sal el agua ya no se congela nunca', 'La sal no tiene ningún efecto sobre el agua'], 1,
         'Cada 5 g de sal bajan 3 °C la temperatura de congelación. Nadie midió la ebullición ni 20 g de sal, y los datos sí muestran un efecto.', 'Quédate con la opción que describe la tendencia de la tabla sin hablar de lo que no se midió.')],
-  ]);
-})());
-;
-//#archivo js/courses/preicfes-cn-celula.js
-// Preicfes · Ciencias Naturales · mundo 2 «Célula y Organismos» (spec 2026-11-25-preicfes-estructura). Experimentos y datos escritos para Zuka.
-PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
-
-  const PAPA = {
-    id: 'icf-papa', title: 'La papa que pesó distinto',
-    ficha: { autor: 'Grupo de biología de grado once', fuente: 'Informe de laboratorio', fecha: 'Febrero de 2026' },
-    paras: [
-      'Toda célula está rodeada por una membrana que deja pasar unas sustancias y otras no. El agua la atraviesa con facilidad; la sal, muy poco. Un grupo quiso ver qué ocurre con las células de una papa en agua con distinta cantidad de sal.',
-      'Cortaron doce cilindros iguales de una misma papa, los pesaron y los repartieron en cuatro vasos: agua destilada y soluciones con 1 %, 3 % y 5 % de sal. A la media hora los secaron con papel y volvieron a pesarlos.',
-      'En agua destilada los cilindros aumentaron su masa 8 %; con 1 % de sal casi no cambiaron; con 3 % perdieron 6 % y con 5 %, 11 %. Los del agua destilada quedaron rígidos; los de 5 %, blandos.',
-      'La explicación es la ósmosis: el agua pasa por la membrana hacia donde hay más sal disuelta. En agua destilada hay más sal dentro de la célula, así que el agua entra. En la solución de 5 % hay más sal afuera, y el agua sale.',
-      'Con 1 % la cantidad de sal era parecida adentro y afuera; por eso entraba tanta agua como salía. Las células vegetales, además, tienen una pared rígida que impide que se revienten cuando se llenan de agua. Un glóbulo rojo, que no la tiene, sí se rompe en agua destilada.',
-      'La ósmosis no gasta energía de la célula. Para mover sustancias en sentido contrario, de donde hay menos a donde hay más, la célula debe usar energía: es el transporte activo.',
-    ],
-  };
-  const l1 = leccion('icf-cn-celula-1', 'Célula y transporte', guion(
-    ['La puerta', 'La membrana decide qué entra y qué sale: el agua pasa fácil; la sal, muy poco.'],
-    ['Ósmosis', 'El agua va hacia donde hay más sal disuelta.'],
-    ['Sin gasto o con gasto', 'Ir a favor no gasta energía; ir en contra, de menos a más, sí: transporte activo.'],
-    ['La pared', 'Las células vegetales tienen pared: se ponen rígidas en vez de reventar.']), [
-    x('comprueba-apuesta', 'Subraya en el párrafo 4 la oración que da la **regla** de la ósmosis.', { doc: PAPA, nums: [4], apuesta: 'El agua se mueve hacia donde hay más sal.', ...S(['4.0'], { '4.1': 'Aplica la regla al agua destilada.', '4.2': 'Aplica la regla a la solución de 5 %.' }), bien: 'Lo demás son casos de la regla.' },
-      'La primera oración enuncia la regla; las otras dos la aplican a cada vaso.', 'Busca la oración que vale para cualquier vaso.'),
-    x('genero-o-cita', '¿Hacia dónde va el agua: **entra** a la célula o **sale**?', { doc: PAPA, rot: ['entra', 'sale'],
-      ...F(['Papa en agua destilada', 0, '¿Dónde hay más sal: adentro o afuera?'], ['Papa en sal al 5 %', 1, '¿Dónde hay más sal: adentro o afuera?'], ['Lechuga salada en la ensalada', 1, '¿Dónde quedó la sal?'], ['Uva pasa en agua pura', 0, '¿Dónde hay más azúcar disuelto?']), bien: 'El agua va hacia donde hay más disuelto.' },
-      'En agua pura hay más soluto dentro y el agua entra; con sal afuera, sale.', 'Compara dónde hay más sustancia disuelta: hacia allá va el agua.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: PAPA, nums: [3, 5, 6], pregunta: 'Queda en pie', queda: 'Con 1 % entraba tanta agua como salía.',
-      ...T(['Con 3 % de sal la masa aumentó.', 0, 'Busca los cambios de masa.'], ['Un glóbulo rojo resiste en agua destilada.', 4, 'Busca qué pasa con los glóbulos.'], ['La ósmosis gasta energía.', 5, 'Busca lo que no gasta la célula.']), bien: 'Los datos y la explicación coinciden.' },
-      'Con 3 % perdieron masa, el glóbulo se rompe y la ósmosis no gasta energía.', 'Busca la palabra clave de cada afirmación en el texto.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo que muestran los datos.', { doc: PAPA, filas: [{ antes: 'Al aumentar la sal de 1 % a 5 %, la masa', topes: ['sube', 'baja', 'no cambia'], va: 1 }, { antes: 'Con 1 % de sal, la masa', topes: ['casi no cambia', 'se duplica', 'se pierde toda'], va: 0 }, { antes: 'La variable que cambió el grupo fue', topes: ['la papa', 'el tiempo', 'la sal'], va: 2 }], mira: ['Compara 1 %, 3 % y 5 % en orden.', 'Relee la primera oración del párrafo 3.', 'Relee en qué se diferenciaban los vasos.'], luz: [[3, 'perdieron 6 %'], [3, 'casi no cambiaron'], [2, '1 %, 3 % y 5 % de sal']], bien: 'Cada frase, con su dato.' },
-      'De 1 % a 5 % la masa baja cada vez más; con 1 % casi no cambia, y lo único distinto era la sal.', 'Lee los datos en orden, de menos sal a más sal.'),
-    x('pista-tipo', 'Ata cada papel a lo que le corresponde en el experimento.', { doc: PAPA, lineas: ['La cantidad de sal del agua', 'El cambio de masa', 'El tamaño de los cilindros', 'El agua pasa hacia donde hay más sal'],
-      ...T(['variable independiente', 0, '¿Qué cambió el grupo a propósito?'], ['variable dependiente', 1, '¿Qué midieron para ver el efecto?'], ['variable controlada', 2, '¿Qué dejaron igual?'], ['explicación', 3, '¿Qué dice por qué ocurre?']), bien: 'Tres papeles y una explicación.' },
-      'La sal se cambia, la masa se mide, el tamaño se controla y la ósmosis explica.', 'Pregunta qué se cambió, qué se midió y qué se dejó igual.'),
-    x('lee-escala', 'En otro experimento, la gráfica muestra cuánta masa **perdieron** unos cilindros (en décimas de %). Pon cada valor y la diferencia entre 5 % y 3 %.', { vals: [60, 110, 80], rot: ['3 %', '5 %', '4 %'], hi: 120, st: 40, et: ['3 %', '5 %', '4 %', '5 % menos 3 %'], ops: ['', '', ''], metas: ['60', '110', '80', '50'], fichas: ['60', '110', '80', '50', '45', '85', '170'],
-      mira: ['Está a mitad de camino entre 40 y 80.', 'Está a tres cuartos del camino entre 80 y 120.', 'Mira en qué línea termina.', 'Resta la de 3 % a la de 5 %.'], trampas: { '0:45': 'Cada línea vale 40: la mitad son 20, no 5.', '1:85': 'Cada línea vale 40: tres cuartos son 30, no 5.', '3:170': 'Eso es la suma.' }, ok: 'La escala manda.' },
-      'Las líneas van de 40 en 40: 60 y 110 no caen en una línea, 80 sí. La diferencia es $110 - 60 = 50$.', 'Mira cuánto vale cada línea y qué parte del espacio alcanza la barra.'),
-    sol('En un vaso con 2 % de sal, un cilindro de papa de 25 g queda en 24 g. ¿Qué porcentaje de su masa perdió y qué ocurrió con el agua?', ['Perdió $25 - 24 =$ [[1]] gramo', 'Es $1 \\div 25 =$ [[0.04]], es decir, el [[4]] %', 'El agua [[salió]] de las células'], ['25', '0.25', 'entró'], 'El cambio se compara con la masa inicial: 4 %. Si perdió masa, salió agua.', 'Divide lo que cambió entre la masa del comienzo.'),
-    err('Un estudiante explica por qué se marchita una lechuga con sal.', ['La sal queda afuera de las células', 'Hay más sal afuera que adentro', 'El agua entra a las células', 'Las células pierden rigidez'], 2, ['El agua sale de las células', 'La sal entra rápido a las células', 'La pared de las células se rompe'], 'El agua va hacia donde hay más sal, que es afuera: sale y la hoja se ablanda.', 'Aplica la regla: ¿hacia dónde va el agua si hay más sal afuera?'),
-    opc('A una persona deshidratada no se le inyecta agua destilada en la sangre, sino suero con una cantidad de sal parecida a la de la sangre. Esto se hace porque con agua destilada:', ['Los glóbulos rojos perderían agua y se arrugarían', 'El agua entraría a los glóbulos rojos y podrían romperse', 'La sal de los glóbulos gastaría energía', 'La membrana de los glóbulos dejaría de existir'], 1, 'Dentro del glóbulo habría más sal que afuera: el agua entra y, como no tiene pared, puede reventar.', 'Decide dónde habría más sal y recuerda que el glóbulo no tiene pared.'),
-  ]);
-
-  const AZUCAR = {
-    id: 'icf-glucosa', title: 'El termostato del azúcar',
-    ficha: { autor: 'Equipo de un hospital universitario', fuente: 'Boletín de salud', fecha: 'Marzo de 2026' },
-    paras: [
-      'Nuestro cuerpo trabaja para que su interior cambie poco aunque afuera cambie mucho. A ese equilibrio se le llama homeostasis. La temperatura, el agua y el azúcar de la sangre se mantienen dentro de ciertos límites gracias a varios sistemas que se avisan unos a otros.',
-      'Después de comer, el sistema digestivo rompe los alimentos en moléculas pequeñas. La glucosa pasa del intestino delgado a la sangre y el sistema circulatorio la reparte. El páncreas, que pertenece al sistema endocrino, detecta que la glucosa subió y libera insulina, una hormona que ayuda a las células a tomarla.',
-      'Para comprobarlo, se midió la glucosa de dos voluntarios antes de un desayuno y cada hora después. En la persona A los valores fueron 90, 130, 105 y 90 miligramos por decilitro. En la persona B, 140, 240, 230 y 210.',
-      'En A la glucosa subió y volvió a su valor inicial: su cuerpo respondió. En B subió mucho más y a las tres horas seguía alta. Los médicos sospecharon que su cuerpo produce poca insulina o no responde bien a ella, como ocurre en la diabetes; para confirmarlo pidieron más exámenes.',
-      'El ejercicio también participa. Al moverse, los músculos gastan glucosa y piden más oxígeno; entonces el corazón late más rápido y la respiración se acelera. El dióxido de carbono que producen las células sale por los pulmones, y el calor sobrante, con el sudor.',
-      'Ningún sistema trabaja solo. Si los riñones fallan, los desechos se acumulan en la sangre aunque el corazón esté sano; si los pulmones fallan, al músculo le falta oxígeno aunque haya glucosa de sobra.',
-    ],
-  };
-  const l2 = leccion('icf-cn-celula-2', 'Sistemas del cuerpo y homeostasis', guion(
-    ['Equilibrio', 'Homeostasis: mantener el interior estable aunque afuera cambie.'],
-    ['El aviso', 'Sube la glucosa, el páncreas libera insulina y las células la toman: la glucosa baja.'],
-    ['Trabajo en equipo', 'Digestivo, circulatorio, respiratorio, excretor y endocrino dependen unos de otros.'],
-    ['Leer la curva', 'Lo importante es si el valor vuelve al punto de partida.']), [
-    x('donde-mirar', 'Lleva cada pregunta al párrafo donde la buscarías.', { doc: AZUCAR,
-      ...F(['¿Qué es la homeostasis?', 0, 'Busca el comienzo que habla de que el interior cambie poco.'], ['¿Quién libera la insulina?', 1, 'Busca el comienzo que habla de comer.'], ['¿Qué hace el cuerpo al moverse?', 4, 'Busca el comienzo que nombra el ejercicio.']),
-      luz: [[1, 'homeostasis'], [2, 'libera insulina'], [5, 'el corazón late más rápido']], bien: 'Equilibrio, comida y ejercicio.' },
-      'El primer párrafo define el equilibrio, el segundo explica la comida y el quinto, el ejercicio.', 'Busca en los comienzos la idea más cercana a la pregunta.'),
-    x('pasos-del-proceso', 'Ordena lo que pasa después de comer. El primer paso está en su puesto.', { que: 'el aviso', de: 'De la comida a la célula', fija: 1, ini: [0, 3, 1, 4, 2], tiras: ['Los alimentos se rompen en moléculas.', 'La glucosa pasa a la sangre.', 'El páncreas detecta que subió.', 'Libera insulina.', 'Las células toman la glucosa.'], mira: ['', 'Pasa a la sangre lo que ya se rompió.', 'Se detecta algo que ya está en la sangre.', 'La hormona responde a un aviso.', 'Las células la toman con ayuda de la hormona.'], bien: 'Digestión, sangre, aviso, hormona y célula.' },
-      'Se digiere, pasa a la sangre, el páncreas lo detecta, libera insulina y las células la toman.', 'Cada paso necesita lo que dejó el anterior.'),
-    x('voz-de-la-fuente', 'Ata cada tarea a su sistema.', { ayuda: 'Tira un hilo desde cada tarea hasta su sistema.', doc: AZUCAR, portadas: [['Digestivo', 'sistema'], ['Circulatorio', 'sistema'], ['Respiratorio', 'sistema'], ['Excretor', 'sistema']],
-      ...T(['Rompe los alimentos', 0, '¿Dónde se vuelve pequeña la comida?'], ['Reparte la glucosa por el cuerpo', 1, '¿Quién lleva cosas a todas partes?'], ['Saca el dióxido de carbono', 2, '¿Por dónde sale ese gas?'], ['Filtra desechos de la sangre', 3, '¿Qué hacen los riñones?']), bien: 'Cada sistema, su tarea.' },
-      'Romper es del digestivo, repartir del circulatorio, sacar el gas del respiratorio y filtrar del excretor.', 'Piensa en el órgano que hace cada tarea y a qué sistema pertenece.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: AZUCAR, nums: [3, 4], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['A volvió a su valor inicial.', 0, 'Léela junto a la primera oración del párrafo 4.'], ['A las tres horas B tenía más que A en su punto más alto.', 1, 'Compara 210 con los valores de A.'], ['Hacen falta más exámenes para confirmar.', 0, 'Léela junto al final del párrafo 4.'], ['B come demasiado dulce.', 2, '¿Se midió lo que come?']),
-      luz: [[4, 'volvió a su valor inicial'], [3, '140, 240, 230 y 210'], [4, 'pidieron más exámenes']], bien: 'Sospechar no es confirmar.' },
-      'El regreso y los exámenes están escritos; comparar 210 con 130 se deduce; la dieta de B no se midió.', 'Revisa los números de las dos personas antes de decidir.'),
-    x('balanza-tesis', 'Hipótesis: el cuerpo de B no regula bien la glucosa. ¿Qué hace cada dato?', { doc: AZUCAR, tesis: 'El cuerpo de B no regula bien la glucosa',
-      ...F(['Tres horas después seguía en 210.', 0, '¿Volvió a su valor inicial?'], ['Otro día, en ayunas, también dio alta.', 0, '¿Apoya que el problema se repite?'], ['El medidor de B estaba dañado.', 1, '¿Se puede confiar en sus valores?'], ['B es más alto que A.', 2, '¿La estatura mide la glucosa?']), bien: 'Un aparato dañado cambia todo.' },
-      'Seguir alta y repetirse apoyan; un medidor dañado debilita; la estatura no pesa.', 'Supón cierto cada dato y mira si creerías más o menos.'),
-    x('mayor-tramo', 'La gráfica muestra las pulsaciones (en decenas) de un corredor: reposo, trote, carrera y pique. Toca el tramo que más creció **en porcentaje**.', { v: [6, 9, 12, 16] },
-      'De 6 a 9 sube 50 %; de 9 a 12 y de 12 a 16, cerca de 33 %. El último sube más pulsaciones, pero no más porcentaje.', 'Divide lo que subió cada tramo entre el valor con que empezó.'),
-    sol('La persona A tenía 90 mg/dL en ayunas y 135 una hora después de una fruta. ¿En qué porcentaje subió?', ['Subió $135 - 90 =$ [[45]]', 'Se compara con el valor de [[antes]]: 90', '$45 \\div 90 = 0.5$: subió el [[50]] %'], ['después', '33', '135'], 'El aumento se compara con el valor inicial: la mitad de 90 es 45, un 50 %.', '¿Con cuál de los dos valores se compara el cambio?'),
-    err('Un estudiante describe qué ocurre cuando alguien corre.', ['Los músculos gastan más glucosa', 'Necesitan más oxígeno', 'El corazón late más despacio para ahorrar energía', 'Sale más dióxido de carbono por los pulmones'], 2, ['El corazón late más rápido para llevar oxígeno', 'El corazón se detiene un momento', 'El corazón deja de llevar glucosa'], 'Si los músculos piden más oxígeno y glucosa, la sangre debe circular más rápido.', 'Piensa cómo llega el oxígeno a los músculos.'),
-    opc('En un día muy caluroso una persona suda y orina menos que en un día fresco, aunque beba lo mismo. La explicación más adecuada es que:', ['Los riñones dejan de funcionar con el calor', 'El sudor se convierte en orina', 'El cuerpo conserva agua por los riñones porque pierde más por la piel', 'La sangre se evapora'], 2, 'Para mantener estable el agua, si se pierde más con el sudor se elimina menos por la orina: homeostasis.', 'Piensa cómo mantiene el cuerpo la misma cantidad de agua.'),
-  ]);
-
-  const ADN = {
-    id: 'icf-proteina', title: 'Una receta copiada con errores',
-    ficha: { autor: 'Profesora de biología molecular', fuente: 'Guía para docentes', fecha: 'Abril de 2026' },
-    paras: [
-      'El ADN guarda las instrucciones para fabricar proteínas. Está escrito con cuatro letras, las bases A, T, C y G, y en las células de las plantas y los animales casi todo permanece en el núcleo. Las proteínas, en cambio, se fabrican fuera de él, en los ribosomas. ¿Cómo llega la receta de un lugar a otro?',
-      'El primer paso se llama transcripción: se abre una parte del ADN y se copia en una molécula más corta, el ARN mensajero. En el ARN no hay T; en su lugar aparece U. Donde el ADN tiene A, el ARN lleva U; donde tiene T, lleva A; donde tiene C, lleva G, y donde tiene G, lleva C.',
-      'El segundo paso es la traducción. El ribosoma lee el ARN mensajero de tres en tres letras. Cada grupo de tres, llamado codón, indica un aminoácido. Los ARN de transferencia traen los aminoácidos y el ribosoma los une en fila: esa fila es la proteína.',
-      'Con cuatro letras se pueden formar 64 codones, pero solo hay unos veinte aminoácidos comunes. Por eso varios codones indican el mismo. Por ejemplo, GAA y GAG indican ácido glutámico, mientras que GUA indica valina.',
-      'Un cambio en una letra del ADN es una mutación. Si el codón nuevo indica el mismo aminoácido, la proteína no cambia. Si indica otro, puede cambiar. Es lo que ocurre en la anemia falciforme: una sola letra distinta pone valina donde iba ácido glutámico, y la hemoglobina se deforma.',
-      'Agregar o quitar una letra suele ser peor, porque desde ese punto todos los grupos de tres se corren. Es como leer una frase con los espacios en el lugar equivocado: las letras son casi las mismas, pero ya no dicen nada.',
-    ],
-  };
-  const l3 = leccion('icf-cn-celula-3', 'Del ADN a la proteína', guion(
-    ['La receta', 'El ADN guarda instrucciones en el núcleo; las proteínas se hacen en los ribosomas.'],
-    ['Transcripción', 'ADN → ARN mensajero: A con U, T con A, C con G, G con C.'],
-    ['Traducción', 'El ribosoma lee de tres en tres: cada codón indica un aminoácido.'],
-    ['Mutación', 'Cambiar una letra puede no cambiar nada; agregar o quitar una corre todos los grupos.']), [
-    x('pasos-del-proceso', 'Ordena el camino del ADN a la proteína. El primer paso está en su puesto.', { doc: ADN, que: 'el proceso', de: 'Del ADN a la proteína', fija: 1, ini: [0, 3, 1, 4, 2], tiras: ['Se abre una parte del ADN.', 'Se copia en ARN mensajero.', 'El ARN llega al ribosoma.', 'El ribosoma lee de tres en tres.', 'Los aminoácidos se unen en fila.'], mira: ['', 'Se copia lo que ya está a la vista.', 'Llega al ribosoma lo que ya se copió.', 'Se lee lo que ya llegó.', 'Se unen según lo que se leyó.'], bien: 'Abrir, copiar, llevar, leer y unir.' },
-      'El ADN se abre y se copia; el ARN llega al ribosoma, que lee codones y une aminoácidos.', 'Distingue lo que pasa en el núcleo de lo que pasa en el ribosoma.'),
-    x('genero-o-cita', '¿Pasa en la **transcripción** o en la **traducción**?', { doc: ADN, rot: ['transcripción', 'traducción'],
-      ...F(['Se forma ARN mensajero', 0, '¿Se copia o se lee?'], ['Se leen codones', 1, '¿Se copia o se lee?'], ['A del ADN se vuelve U', 0, '¿Se copia o se lee?'], ['Se unen aminoácidos', 1, '¿Se copia o se arma la proteína?'], ['Trabaja el ribosoma', 1, '¿Dónde está: en el núcleo o fuera?']), bien: 'Copiar y leer.' },
-      'Copiar el ADN en ARN es transcripción; leer codones y unir aminoácidos, traducción.', 'Pregunta si se está copiando la receta o si ya se está cocinando.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: ADN, nums: [1, 2, 5], pregunta: 'Queda en pie', queda: 'Una letra puede cambiar una proteína.',
-      ...T(['Las proteínas se fabrican en el núcleo.', 2, 'Busca dónde se fabrican.'], ['El ARN usa la letra T.', [5, 6], 'Busca qué aparece en lugar de T.'], ['Toda mutación cambia la proteína.', 8, 'Busca cuándo la proteína no cambia.']), bien: 'Lugar, letra y excepción.' },
-      'Se fabrican en los ribosomas, el ARN lleva U y hay mutaciones que no cambian la proteína.', 'Busca en cada opción la palabra que el texto corrige.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: ADN, filas: [{ antes: 'El ribosoma lee las letras de', topes: ['dos en dos', 'tres en tres', 'cuatro en cuatro'], va: 1 }, { antes: 'Un mismo aminoácido puede tener', topes: ['varios codones', 'ningún codón', 'solo un codón'], va: 0 }, { antes: 'Quitar una letra suele', topes: ['no hacer nada', 'mejorar la proteína', 'correr los grupos'], va: 2 }], mira: ['Relee el párrafo 3: ¿cómo lee?', 'Relee el párrafo 4: GAA y GAG.', 'Relee el párrafo 6: ¿qué pasa desde ese punto?'], luz: [[3, 'de tres en tres letras'], [4, 'varios codones indican el mismo'], [6, 'todos los grupos de tres se corren']], bien: 'Tres reglas del código.' },
-      'Se lee de tres en tres, varios codones indican lo mismo y quitar una letra corre todo.', 'Cada regla está en un párrafo distinto: 3, 4 y 6.'),
-    x('pilares', 'El techo es una afirmación. ¿Qué la sostiene y qué no?', { doc: ADN, idea: 'Una mutación puede no cambiar la proteína',
-      ...F(['GAA y GAG indican lo mismo.', 0, '¿Muestra un cambio de letra sin efecto?'], ['Hay 64 codones y unos 20 aminoácidos.', 0, '¿Explica que sobren codones?'], ['El ADN está en el núcleo.', 1, '¿Dice algo de cambiar letras?'], ['El ARN usa U.', 1, '¿Dice algo de cambiar letras?']), bien: 'Sobran codones: por eso caben cambios sin efecto.' },
-      'Que varios codones indiquen lo mismo sostiene la idea; el lugar del ADN y la U son ciertos, pero no la apoyan.', 'Una oración puede ser cierta y no sostener la idea.'),
-    x('lee-escala', 'La gráfica cuenta proteínas normales en tres muestras. Pon cada valor y cuántas **menos** tiene C que A.', { vals: [80, 60, 30], rot: ['A', 'B', 'C'], hi: 80, st: 20, et: ['A', 'B', 'C', 'A menos C'], ops: ['', '', ''], metas: ['80', '60', '30', '50'], fichas: ['80', '60', '30', '50', '25', '110', '21'],
-      mira: ['Mira en qué línea termina.', 'Mira en qué línea termina.', 'Está a mitad de camino entre 20 y 40.', 'Resta la de C a la de A.'], trampas: { '2:25': 'Cada línea vale 20: la mitad son 10.', '2:21': 'Cada línea vale 20: la mitad son 10.', '3:110': 'Eso es la suma.' }, ok: 'La muestra C es la que menos tiene.' },
-      'Las líneas van de 20 en 20; C queda a mitad entre 20 y 40. La diferencia es $80 - 30 = 50$.', 'Mira cuánto vale cada línea antes de leer la barra de C.'),
-    sol('Un trozo de ADN dice TAC. ¿Cuál es su ARN mensajero?', ['Donde el ADN tiene T, el ARN lleva [[A]]', 'Donde tiene A, lleva [[U]]', 'Donde tiene C, lleva [[G]]', 'El ARN mensajero es [[AUG]]'], ['T', 'ATG', 'C'], 'T con A, A con U y C con G: AUG. El ARN no usa T.', 'Copia letra por letra con la regla y recuerda que el ARN no tiene T.'),
-    err('Alguien traduce un ARN mensajero de 12 letras.', ['El ribosoma lee de tres en tres', 'Son $12 \\div 3 = 4$ codones', 'Cada codón indica un aminoácido', 'La fila tiene 12 aminoácidos'], 3, ['La fila tiene 4 aminoácidos', 'La fila tiene 3 aminoácidos', 'La fila tiene 36 aminoácidos'], 'Un aminoácido por codón: 4 codones, 4 aminoácidos.', '¿Cuántos codones se contaron en el segundo paso?'),
-    opc('En un gen se cambia una letra y el codón pasa de GAA a GAG. Según el texto, la proteína:', ['No cambia, porque los dos codones indican ácido glutámico', 'Pierde todos sus aminoácidos', 'Cambia ácido glutámico por valina', 'Se fabrica en el núcleo'], 0, 'GAA y GAG indican el mismo aminoácido; el cambio a valina ocurre con GUA.', 'Busca en el párrafo 4 qué indica cada codón.'),
-  ]);
-
-  const AGUA = {
-    id: 'icf-pez', title: 'El pez de dos aguas',
-    paras: [
-      'El salmón nace en ríos de agua dulce, vive en el mar y vuelve al río a reproducirse. En cada lugar su cuerpo enfrenta un problema distinto: conservar la misma cantidad de sal y de agua por dentro.',
-      'En el río, el agua de afuera tiene menos sal que su sangre. Por ósmosis entra agua a su cuerpo; el pez casi no bebe y produce mucha orina muy diluida.',
-      'En el mar ocurre lo contrario: afuera hay más sal y el agua tiende a salir. El pez bebe agua de mar, orina poco y elimina el exceso de sal por células de las branquias, que gastan energía para sacarla.',
-      'Un grupo midió la sal en la sangre de salmones pasados del río al mar. El primer día subió de 150 a 190 unidades; al quinto día había bajado a 160 y se mantuvo así. En peces de otra especie, que solo viven en ríos, subió a 260 y murieron.',
-      'Los investigadores encontraron que, antes de salir al mar, los salmones fabrican más de una proteína de las branquias que bombea sal. Esa proteína se produce a partir de un gen que los peces de río también tienen, pero que en ellos se usa poco.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: AGUA, ...p }, e, { hint: h });
-  return mundo('icf-cn-celula', 'Célula y Organismos', 'ciencias', [l1, l2, l3], [
-    ['icf-cn-celula-1', 'El agua va hacia donde hay más sal disuelta.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Por qué entra agua en el río?', [2]], ['¿Cuánto bebe y orina en el mar?', [3]], ['¿Qué pasó con los peces de río?', [4]]] }, 'El río está en el 2, el mar en el 3 y el experimento en el 4.', 'Busca la palabra clave de cada pregunta: río, beber, experimento.')],
-    ['icf-cn-celula-1', 'Ir en contra, de menos a más, gasta energía.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Sacar una sustancia hacia donde ya hay más de ella exige gastar energía.', cards: [['Una célula que mete potasio aunque adentro ya hay más.', true], ['Una raíz que absorbe un mineral del que ya tiene más que el suelo.', true], ['Agua que entra a una pasa en un vaso.', false], ['Oxígeno que pasa de donde hay mucho a donde hay poco.', false]] }, 'Meter potasio o un mineral que ya abunda adentro va en contra y gasta; la pasa y el oxígeno van a favor.', 'Pregunta si va de más a menos (gratis) o de menos a más (con gasto).')],
-    ['icf-cn-celula-1', 'Compara dónde hay más sal antes de decir hacia dónde va el agua.', opc('Si un pez de río se pone en agua de mar, lo primero que ocurre es que:', ['Entra agua a su cuerpo y se hincha', 'Deja de tener membranas', 'Gana agua por la orina', 'Sale agua de su cuerpo por ósmosis'], 3, 'Afuera hay más sal: el agua sale del pez.', 'Decide dónde hay más sal: en su sangre o en el mar.')],
-    ['icf-cn-celula-2', 'Homeostasis: volver a un valor estable después de un cambio.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Al quinto día la sal bajó a 160.', 0], ['El salmón recuperó el equilibrio; el pez de río, no.', 1], ['Los salmones beben agua en el mar.', 0], ['El salmón vive más de diez años.', 2]] }, 'Los 160 y el agua que bebe están escritos; el equilibrio se deduce al comparar; la edad no aparece.', 'Compara lo que pasó con los dos grupos de peces.')],
-    ['icf-cn-celula-2', 'Un sistema puede ajustar lo que entra y lo que sale.', pl('intruso-excepto', 'Pregunta EXCEPTO', { ask: 'En el mar, el salmón hace todo esto, EXCEPTO:', cards: [['Beber agua', [3]], ['Orinar poco', [3]], ['Sacar sal por las branquias', [3, 5]], ['Producir mucha orina diluida', null]] }, 'La orina abundante y diluida es del río, no del mar.', 'Revisa en qué lugar ocurre cada cosa.')],
-    ['icf-cn-celula-2', 'Lo importante de una curva es si vuelve al punto de partida.', opc('Los datos de los salmones muestran que su cuerpo:', ['No reaccionó al cambio', 'Reguló la sal hasta un valor cercano al inicial', 'Aumentó la sal sin límite', 'Cambió de especie'], 1, 'Subió a 190 y volvió a 160, cerca de los 150 iniciales.', 'Compara el primer valor, el más alto y el último.')],
-    ['icf-cn-celula-3', 'Tener un gen no significa usarlo: puede estar casi apagado.', pl('resume-parrafo', 'Cada párrafo en una frase', { paras: [3, 5], options: ['En el mar el pez bebe y gasta energía para sacar sal.', 'Los salmones usan más un gen que otros peces también tienen.', 'Los peces de río no tienen genes para la sal.', 'En el mar el pez no necesita agua.'], key: [0, 1] }, 'El 3 explica qué hace en el mar; el 5, que el gen existe en ambos y se usa distinto.', 'El resumen no puede contradecir el párrafo: mira «también tienen».')],
-    ['icf-cn-celula-3', 'Del gen a la proteína: transcripción y traducción.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { labels: ['plantea el problema', 'explica lo que pasa en el río', 'explica lo que pasa en el mar', 'da los datos de un experimento', 'explica la causa en las proteínas', 'cuenta una leyenda'], key: [0, 1, 2, 3, 4] }, 'Problema, río, mar, datos y explicación; no hay leyenda.', 'Busca las palabras río, mar, midió y proteína.')],
-    ['icf-cn-celula-3', 'Para fabricar más proteína hay que copiar más el gen.', opc('Que los salmones fabriquen más de la proteína que bombea sal implica que en sus branquias:', ['El ADN se convirtió en sal', 'Apareció un gen que no existía', 'Se transcribe y traduce más ese gen', 'Los ribosomas entraron al núcleo'], 2, 'Para tener más proteína, el gen se copia más en ARN y se traduce más. El gen ya existía.', 'Recuerda los dos pasos que llevan del gen a la proteína.')],
   ]);
 })());

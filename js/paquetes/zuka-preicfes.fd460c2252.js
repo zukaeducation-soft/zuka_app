@@ -845,6 +845,59 @@ GAMES['balanza-promedio'] = (() => {
   return Object.assign(game, { answer: r => ({ f: need(r) }) });
 })();
 ;
+//#archivo js/games/mueve-kit.js
+// Kit de los juegos en movimiento por preguntas (Preuniversitario UdeA, razonamiento; spec 2026-11-20-preuda-movimiento).
+// Seis juegos que reciben lo mismo que vuela-precios y rompe-cambios, pero con una mecánica física distinta cada uno:
+// params = { rounds: [{ title, items: [{ ask, options: [...], answer }] }], miss? }. Va después de kit.js.
+// Nada se mueve si no lo mueve el estudiante: lo que avanza solo (un aro en el aire, una carga que baja) se detiene y espera.
+// s = { pick: opción elegida (índice de `options`) o −1, order: orden en pantalla, wrong: posición en pantalla del último
+// error }. ok(s, item) = s.pick === item.answer.
+const MV = (() => {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const orderOf = it => shuffledOrder(it.options.length, it.ask);
+  // Definición para questGame (cada juego hace questGame(MV.quiz({ … }))): el enunciado es la pregunta y la solución,
+  // «pregunta: respuesta».
+  function quiz(def) {
+    return {
+      aspect: 1.3,
+      idle: 'Sin prisa: solo se mueve lo que tú muevas',
+      prompt: it => it.ask,
+      solution: it => `${it.ask}: ${it.options[it.answer]}`,
+      ok: (s, it) => !!s && s.pick === it.answer,
+      answer: it => ({ pick: it.answer }),
+      yes: it => `${it.options[it.answer]}. ¡Bien!`,
+      ...def,
+      init: (it, r, G) => ({ pick: -1, wrong: -1, order: orderOf(it), ...(def.init ? def.init(it, r, G) : {}) }),
+      retry: G => { const w = G.s.wrong, s = def.init ? def.init(G.item, G.round, G) : {}; G.s = { pick: -1, wrong: w, order: G.s.order, ...s }; G._gl = null; },
+    };
+  }
+  // El objeto llegó a la opción de la posición k: se califica. Fallar quita una vida y vuelve todo al inicio.
+  function choose(G, k) {
+    const s = G.s, it = G.item;
+    s.pick = s.order[k]; s.wrong = k;
+    const miss = G.params.miss;
+    return G.submit(`«${it.options[s.pick]}» no es${miss ? `: ${miss}` : ''}`);
+  }
+  // Tono de la opción k: verde al acertar, rojo la del último error.
+  const toneOf = (G, k) => (G.solved && G.s.order[k] === G.item.answer ? G.C.ok : G.s.wrong === k && !G.solved ? G.C.bad : null);
+  // Rótulo de una opción: tarjeta con borde; si no cabe en un renglón, en dos.
+  function tag(p, C, txt, cx, cy, w, h, tone) {
+    drawPracticePanel(p, { x: cx - w / 2, y: cy - h / 2, w, h }, C.card, tone ?? C.line, 8, tone ? 2 : 1);
+    p.noStroke(); p.fill(tone === C.ok ? C.ok : C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD);
+    const s = String(txt);
+    p.textSize(13);
+    if (p.textWidth(s) <= w - 10 || !s.includes(' ') || (typeof formulaWanted === 'function' && formulaWanted(s))) { fitText(p, s, cx, cy + 1, w - 10, 13, h - 4); return; }
+    p.textSize(12);
+    const lines = wrapWords(s, w - 10, t => p.textWidth(t)).slice(0, 2);
+    lines.forEach((ln, i) => fitText(p, ln, cx, cy + 1 + (i - (lines.length - 1) / 2) * 14, w - 8, 12));
+  }
+  // Puntos de un camino para el robot (cajas de tamaño cero, como las de questGame).
+  const pt = (x, y) => ({ x, y, w: 0, h: 0 });
+  // Color con transparencia (0 a 255).
+  const alpha = (p, col, a) => { const c = p.color(col); c.setAlpha(a); return c; };
+  return { clamp, orderOf, quiz, choose, toneOf, tag, pt, alpha };
+})();
+;
 //#archivo js/games/rana-zenon.js
 // La rana que se achica (Álgebra, suma geométrica y suma infinita; juego dinámico de la lección alg-14d): una rana
 // salta sobre una recta numérica y cada salto es el anterior por una misma razón (8, 4, 2, 1…). Cada toque en el estanque
@@ -8101,11 +8154,11 @@ xpLec('icf-sc-constitucion-2', [
     (v.r ? X.rot(170, 194, v.r, 'oscuro') : ''), 204, 'ciudad');
 
   xpAmplia('icf-sc-constitucion-1', {
-    conecta: null,
+    conecta: 'icf-sc-bases-3',
     desde: [
       ['Desde cero: el Estado y su Constitución',
         xpMira('dibujo', 'Antes de las palabras difíciles: un **Estado** es un país organizado, y la **Constitución**, su reglamento más alto.', { dib: plaza, v: {}, alto: 204 }, [
-          ['Un Estado junta tres cosas: un territorio, su gente y unas autoridades.', { cap: 1 }],
+          ['En la lección anterior viste que un Estado junta territorio, gente y autoridades.', { cap: 1 }],
           ['La gente vive en el territorio y elige a muchas de esas autoridades.', { cap: 1, gente: 1 }],
           ['Las reglas más altas del país están escritas en un papel: la Constitución.', { cap: 1, gente: 1, doc: 1 }],
           ['La de Colombia es de 1991 y reemplazó a la de 1886.', { cap: 1, gente: 1, doc: 1, r: 'Constitución de 1991' }],
@@ -8170,6 +8223,285 @@ xpLec('icf-sc-constitucion-2', [
         ], 'En el Sí/No, la conclusión puede ser buena y la razón falsa: revisa las dos.'),
       xpHaz('hoja', 'Una empresa rellena el humedal de un barrio. Un vecino quiere frenarlo. Subraya el mecanismo y su razón.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Tutela, porque el humedal es propiedad del vecino.'], ['Habeas corpus, porque se están llevando algo.'], ['Acción popular, porque el humedal es un derecho colectivo.'], ['Derecho de petición, porque obliga a la empresa a parar.']], pista: 'Pregunta de quién es el humedal. Ojo: pedir información no obliga a nadie a detener una obra.' }, 'El ambiente es de todos: acción popular.')],
     cierre: 'Mira de quién es el derecho, qué se reclama y si hay otro camino: ahí sale la herramienta.',
+  });
+}
+;
+//#archivo js/explora-icf-sc-bases.js
+// Preicfes · Sociales y Ciudadanas · mundo base «Tiempo, Mapa y Estado» (spec 2026-11-30-preicfes-sc-bases): explicación de cada
+// lección, desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso), con ilustraciones XLAB: una línea de tiempo en papel,
+// un mapa esquemático de Colombia y la cancha del barrio. Los «Tu turno» se hacen sobre la escena (mover la marca en la línea,
+// llevar el barco o el punto en el mapa, poner fichas o notas al margen); solo la práctica del examen es A–D.
+{
+  const X = XLAB, ABCD = ['A', 'B', 'C', 'D'];
+  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 92, et: e }));
+  const n = v => Math.round(v * 10) / 10;
+  const T = (x, y, s, c = '#3b2a12', tam = 10, a = 'middle', peso = 600) => `<text x="${n(x)}" y="${n(y)}" fill="${c}" font-size="${tam}" font-weight="${peso}" style="text-anchor:${a};font-family:Jost,system-ui,sans-serif">${s}</text>`;
+  const ROM = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
+
+  // ------------------------------------------------------------------------------------------------ la línea de tiempo
+  // v { lo, hi, cada: años entre marcas, sig: 1 muestra los siglos, y: la marca que se mueve (o null), marcas: [[año, rótulo]],
+  //     k: cuántas marcas se ven, tramo: [a, b] (llave entre dos años), t: rótulo de arriba }
+  const linea = v => {
+    const X0 = 24, X1 = 316, Y = 96, xa = a => X0 + (a - v.lo) / (v.hi - v.lo) * (X1 - X0);
+    let s = `<rect x="10" y="44" width="320" height="96" rx="6" fill="#efe2c2" stroke="#9c7b45"/><line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="#6b4f22" stroke-width="2.4"/>`;
+    for (let a = Math.ceil(v.lo / v.cada) * v.cada; a <= v.hi; a += v.cada) s += `<line x1="${n(xa(a))}" y1="${Y - 5}" x2="${n(xa(a))}" y2="${Y + 5}" stroke="#6b4f22"/>` + T(xa(a), Y + 18, a, '#6b4f22', 9);
+    if (v.sig) for (let c = Math.floor((v.lo - 1) / 100) + 1; (c - 1) * 100 + 1 <= v.hi; c++) {
+      const a = Math.max(v.lo, (c - 1) * 100 + 1), b = Math.min(v.hi, c * 100);
+      if (b - a < 30) continue;
+      s += `<rect x="${n(xa(a))}" y="${Y - 34}" width="${n(xa(b) - xa(a))}" height="14" rx="3" fill="${c % 2 ? '#d9c08a' : '#c9ab6a'}" opacity=".8"/>` + T((xa(a) + xa(b)) / 2, Y - 23, `siglo ${ROM[c] || c}`, '#3b2a12', 9);
+    }
+    (v.marcas || []).slice(0, v.k ?? 99).forEach(([a, r], i) => { s += `<circle cx="${n(xa(a))}" cy="${Y}" r="5" fill="#a3242a"/>` + T(xa(a), i % 2 ? Y + 40 : Y + 30, r, '#3b2a12', 9); });
+    if (v.tramo) { const [a, b] = v.tramo; s += `<path d="M${n(xa(a))} ${Y - 10} L${n(xa(a))} ${Y - 16} L${n(xa(b))} ${Y - 16} L${n(xa(b))} ${Y - 10}" fill="none" stroke="#a3242a" stroke-width="2"/>` + T((xa(a) + xa(b)) / 2, Y - 22, v.dur || '', '#a3242a', 10); }
+    if (v.y != null) s += `<path d="M${n(xa(v.y))} ${Y - 4} l-7 -14 h14 z" fill="#1f5f9e"/>` + (v.mudo ? '' : T(xa(v.y), Y - 22, Math.round(v.y), '#1f5f9e', 11));
+    return X.foto(s + (v.t ? X.rot(170, 24, v.t, 'oscuro') : ''), 160, 'papel');
+  };
+
+  // ------------------------------------------------------------------------------------------------- el mapa de Colombia
+  // Contorno esquemático (longitud, latitud) con la misma escala en los dos ejes; el norte arriba.
+  const COL = [[-71.7, 12.45], [-71.1, 12.1], [-71.3, 11.8], [-72.2, 11.1], [-72.5, 10.0], [-73.0, 9.2], [-72.4, 8.4], [-72.4, 7.4], [-71.9, 7.0], [-70.1, 6.9], [-69.4, 6.1], [-67.8, 6.2],
+    [-67.5, 5.6], [-67.8, 4.5], [-67.3, 3.5], [-67.8, 2.8], [-67.1, 1.8], [-67.1, 1.1], [-69.8, 1.7], [-69.6, 0.6], [-70.0, 0.6], [-70.0, -0.2], [-69.6, -0.5], [-69.4, -1.3], [-69.9, -4.2],
+    [-70.7, -3.8], [-71.7, -2.2], [-72.9, -2.4], [-73.6, -1.3], [-74.8, -0.2], [-75.3, -0.1], [-77.4, 0.4], [-78.1, 0.9], [-78.9, 1.4], [-78.6, 2.5], [-77.6, 3.8], [-77.4, 5.4], [-77.4, 6.7],
+    [-77.9, 7.2], [-77.4, 8.6], [-76.8, 8.0], [-76.3, 8.9], [-75.6, 9.5], [-75.5, 10.4], [-74.8, 11.0], [-74.2, 11.2], [-73.3, 11.3], [-72.6, 11.7]];
+  const MX = lon => 110 + (lon + 79) * 11.5, MY = lat => 12 + (12.6 - lat) * 11.5;
+  const CIU = [['Bogotá', -74.08, 4.6, 1], ['Medellín', -75.57, 6.25], ['Cali', -76.53, 3.45], ['Barranquilla', -74.8, 10.97], ['Leticia', -69.94, -4.15]];
+  const REG = [['Caribe', -74.3, 9.4], ['Andina', -74.6, 6.6], ['Pacífica', -75.9, 5.0], ['Orinoquía', -70.4, 4.6], ['Amazonía', -71.6, 0.2]];
+  const rosa = (x, y) => `<circle cx="${x}" cy="${y}" r="16" fill="#f6efdc" stroke="#6b4f22"/><path d="M${x} ${y - 14} L${x + 4} ${y} L${x} ${y + 14} L${x - 4} ${y} Z" fill="#a3242a"/><path d="M${x - 14} ${y} L${x} ${y - 4} L${x + 14} ${y} L${x} ${y + 4} Z" fill="#6b4f22" opacity=".7"/>` +
+    T(x, y - 19, 'N', '#a3242a', 9) + T(x, y + 27, 'S', '#3b2a12', 9) + T(x + 22, y + 3, 'E', '#3b2a12', 9) + T(x - 22, y + 3, 'O', '#3b2a12', 9);
+  // Un país vecino: su nombre sobre una placa color tierra, para que no se confunda con el mar.
+  const pais = (t, x, y) => `<rect x="${n(x - t.length * 3 - 6)}" y="${n(y - 10)}" width="${n(t.length * 6 + 12)}" height="14" rx="7" fill="#8a7a52" stroke="#5d4a2a"/>` + T(x, y + 1, t, '#fdf6e3', 9);
+  // v { rosa, mares, vecinos, ciu, reg, isla, escala, conv, barco, x, y (punto que se mueve), punto: 1 lo dibuja, t }
+  const mapa = v => {
+    let s = `<polygon points="${COL.map(([a, b]) => `${n(MX(a))},${n(MY(b))}`).join(' ')}" fill="#e9d9a6" stroke="#7a5b2a" stroke-width="1.4"/>`;
+    if (v.mares) s += T(150, 12, 'mar Caribe', '#ffffff', 10, 'middle', 700) + T(62, 116, 'océano', '#ffffff', 10, 'middle', 700) + T(62, 128, 'Pacífico', '#ffffff', 10, 'middle', 700);
+    if (v.vecinos) s += [['Panamá', 84, 66], ['Venezuela', 300, 58], ['Brasil', 292, 166], ['Perú', 168, 212], ['Ecuador', 104, 172]].map(([t, x, y]) => pais(t, x, y)).join('');
+    if (v.reg) s += REG.map(([t, a, b]) => T(MX(a), MY(b), t, '#3b5d2e', 9, 'middle', 700)).join('');
+    if (v.isla) s += `<rect x="14" y="16" width="64" height="40" rx="4" fill="#dcecf5" stroke="#7a9bb0"/><circle cx="34" cy="34" r="3" fill="#e9d9a6" stroke="#7a5b2a"/>` + T(46, 50, 'San Andrés', '#3b2a12', 8) + (v.reg ? T(46, 26, 'Insular', '#3b5d2e', 8, 'middle', 700) : '');
+    if (v.ciu) s += CIU.map(([t, a, b, cap]) => (cap ? `<path d="M${n(MX(a))} ${n(MY(b) - 5)} l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.7 -2.4 3.6 -.4 z" fill="#a3242a"/>` : `<circle cx="${n(MX(a))}" cy="${n(MY(b))}" r="2.6" fill="#2b2b2b"/>`) + T(MX(a) + 5, MY(b) + 3, t, '#2b2b2b', 8, 'start')).join('');
+    if (v.conv) s += `<rect x="252" y="182" width="84" height="34" rx="3" fill="#f6efdc" stroke="#9c7b45"/><circle cx="262" cy="193" r="2.6" fill="#2b2b2b"/>` + T(268, 196, 'ciudad', '#3b2a12', 8, 'start') + `<path d="M262 202 l1.6 3.4 3.6 .4 -2.7 2.4 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.7 -2.4 3.6 -.4 z" fill="#a3242a"/>` + T(268, 210, 'capital', '#3b2a12', 8, 'start');
+    if (v.escala) s += `<line x1="16" y1="206" x2="68" y2="206" stroke="#ffffff" stroke-width="2"/><line x1="16" y1="202" x2="16" y2="210" stroke="#ffffff"/><line x1="68" y1="202" x2="68" y2="210" stroke="#ffffff"/>` + T(42, 200, '500 km', '#ffffff', 8);
+    if (v.rosa) s += rosa(300, 112);
+    if (v.punto && v.x != null) s += v.barco
+      ? `<path d="M${n(v.x - 10)} ${n(v.y)} h20 l-4 6 h-12 z" fill="#8a5a33" stroke="#5b3a1f"/><path d="M${n(v.x)} ${n(v.y - 14)} v13 l9 -2 z" fill="#f4f6f7" stroke="#7a9bb0"/>`
+      : `<circle cx="${n(v.x)}" cy="${n(v.y)}" r="6" fill="#1f5f9e" stroke="#fff" stroke-width="1.5"/>`;
+    return X.foto(s + (v.t ? X.rot(170, 230, v.t, 'oscuro') : ''), 244, 'agua');
+  };
+  // ¿El punto (en el dibujo) cae dentro del contorno de Colombia? Y la Amazonía: dentro, al sur de 2.5° y al oriente de −75.5°.
+  const lonDe = x => (x - 110) / 11.5 - 79, latDe = y => 12.6 - (y - 12) / 11.5;
+  const dentro = (x, y) => { const lo = lonDe(x), la = latDe(y); let ad = false; for (let i = 0, j = COL.length - 1; i < COL.length; j = i++) { const [xi, yi] = COL[i], [xj, yj] = COL[j]; if ((yi > la) !== (yj > la) && lo < (xj - xi) * (la - yi) / (yj - yi) + xi) ad = !ad; } return ad; };
+  const amazonia = v => dentro(v.x, v.y) && latDe(v.y) < 2.5 && lonDe(v.x) > -75.5;
+  const arrastra = [{ k: ['x', 'y'], min: [6, 6], max: [334, 236], paso: [2, 2], r: 12, en: v => [v.x, v.y], de: (a, b) => [a, b] }];
+
+  // --------------------------------------------------------------------------------------------- la cancha del barrio
+  // v { cancha, gente, cartel, lider, grito, plaza, r }
+  const cancha = v => X.foto(
+    (v.plaza ? X.edificio(272, 168, 112, 'capitolio') : '') +
+    (v.cancha ? `<rect x="22" y="128" width="200" height="44" rx="3" fill="#6f9b55" stroke="#fff" stroke-width="1.5"/><line x1="122" y1="128" x2="122" y2="172" stroke="#fff" stroke-width="1.5"/><circle cx="122" cy="150" r="8" fill="none" stroke="#fff" stroke-width="1.5"/>` : '') +
+    (v.cartel ? X.documento(236, 16, 96, 92, ['turnos de 1 hora', 'recoger basura', 'hasta las 10 p. m.'], { titulo: 'Reglas' }) : '') +
+    (v.gente ? X.persona(50, 176, 0.75, '#3f6fb5') + X.persona(90, 178, 0.8, '#3f9b6a') + X.persona(140, 176, 0.78, '#b5873f') : '') +
+    (v.lider ? X.persona(190, 180, 0.85, '#7a4fb5', { cartel: v.lider }) : '') +
+    (v.grito ? X.persona(64, 112, 0.7, '#b5493f', { cartel: v.grito }) : '') +
+    (v.r ? X.rot(170, 24, v.r, 'oscuro') : ''), 204, 'ciudad');
+
+  // Valores de partida de cada dibujo: todo lo que un momento cambia tiene que existir desde el principio.
+  const LV = o => ({ marcas: [], k: 0, t: '', sig: 0, tramo: null, dur: '', y: null, ...o });
+  const MV = o => ({ rosa: 0, mares: 0, vecinos: 0, ciu: 0, reg: 0, isla: 0, escala: 0, conv: 0, barco: 0, punto: 0, x: null, y: null, t: '', ...o });
+  const CV = o => ({ cancha: 0, gente: 0, cartel: 0, lider: '', grito: '', plaza: 0, r: '', ...o });
+
+  // ----------------------------------------------------------------------------- 1 · siglos, décadas y líneas de tiempo
+  xpLec('icf-sc-bases-1', [
+    ['El siglo de un año',
+      xpMira('dibujo', 'Para saber el **siglo** de un año de cuatro cifras: se toman sus dos primeras cifras y se les **suma uno**.', { dib: linea, v: LV({ lo: 1400, hi: 2030, cada: 100, sig: 1, marcas: [], k: 0, t: '' }), alto: 160 }, [
+        ['Los siglos se cuentan desde el año 1: el primer siglo va del 1 al 100.', { t: 'siglo = 100 años' }],
+        ['Por eso el siglo XV va de 1401 a 1500, y el siglo XX de 1901 a 2000.', { t: 'del 01 al 00' }],
+        ['Tomemos 1492: sus dos primeras cifras son 14.', { marcas: [[1492, '1492']], k: 1, t: '14 + 1 = 15' }],
+        ['14 más uno es 15: 1492 es del siglo XV.', { marcas: [[1492, '1492']], k: 1, t: 'siglo XV' }],
+        ['Y 1886: 18 más uno es 19, siglo XIX.', { marcas: [[1492, '1492'], [1886, '1886']], k: 2, t: 'siglo XIX' }],
+      ], 'El siglo de un año: sus dos primeras cifras más uno. 1492 es del XV y 1886, del XIX.'),
+      xpHaz('fichas', 'Pon a cada año su siglo.', { slots: fila('1538', '1945', '2026'), fichas: ['XVI', 'XX', 'XXI', 'XV', 'XIX'], meta: ['XVI', 'XX', 'XXI'], alto: 96, pista: 'Toma las dos primeras cifras de cada año y súmales uno.' }, '15 + 1 = XVI, 19 + 1 = XX y 20 + 1 = XXI.')],
+    ['Cuánto tiempo pasó',
+      xpMira('dibujo', 'Para saber **cuánto tiempo** pasó entre dos hechos, se **resta**: el año más reciente menos el más antiguo.', { dib: linea, v: LV({ lo: 1900, hi: 2030, cada: 20, marcas: [], k: 0, t: '' }), alto: 160 }, [
+        ['En un pueblo llegó la radio en 1940 y la televisión en 1975.', { marcas: [[1940, 'radio'], [1975, 'televisión']], k: 2 }],
+        ['¿Cuántos años pasaron? Se resta 1975 menos 1940.', { marcas: [[1940, 'radio'], [1975, 'televisión']], k: 2, tramo: [1940, 1975], dur: '?' }],
+        ['Pasaron 35 años: la llave muestra ese tramo.', { marcas: [[1940, 'radio'], [1975, 'televisión']], k: 2, tramo: [1940, 1975], dur: '35 años', t: '1975 − 1940 = 35' }],
+        ['Al revés también sirve: 40 años después de 1940 es 1980.', { marcas: [[1940, 'radio']], k: 1, tramo: [1940, 1980], dur: '40 años', t: '1940 + 40 = 1980' }],
+      ], 'Cuánto pasó: el año más reciente menos el más antiguo. Cuándo será: el año más los años que pasan.'),
+      xpHaz('dibujo', 'La radio llegó al pueblo en 1950. Arrastra la marca al año en que cumplió **40 años**.', { dib: linea, v: LV({ lo: 1900, hi: 2030, cada: 20, marcas: [[1950, 'radio']], k: 1, y: 1900, mudo: 1, t: '' }), metas: { y: 1990 }, alto: 200,
+        manijas: [{ k: 'y', min: 1900, max: 2030, paso: 10, et: 'año' }] }, '$1950 + 40 = 1990$.')],
+    ['La línea de tiempo',
+      xpMira('dibujo', 'Una **línea de tiempo** pone los hechos de izquierda a derecha: del más **antiguo** al más **reciente**.', { dib: linea, v: LV({ lo: 1500, hi: 2030, cada: 100, marcas: [[1538, 'Bogotá'], [1819, 'Boyacá'], [1991, 'Constitución']], k: 0, t: '' }), alto: 160 }, [
+        ['Bogotá se fundó en 1538: va a la izquierda, porque es lo más antiguo.', { k: 1, t: '1538' }],
+        ['La Batalla de Boyacá fue en 1819: queda en el medio.', { k: 2, t: '1819' }],
+        ['La Constitución actual es de 1991: va a la derecha.', { k: 3, t: '1991' }],
+        ['De un vistazo se ve qué vino antes y qué después.', { k: 3, t: 'antes → después' }],
+      ], 'En una línea de tiempo los hechos van del más antiguo, a la izquierda, al más reciente, a la derecha.'),
+      xpHaz('dibujo', 'En esta línea de 1800 a 2000, arrastra la marca al año de la **Constitución de 1886**.', { dib: linea, v: LV({ lo: 1800, hi: 2000, cada: 50, marcas: [], k: 0, y: 1800, mudo: 1, t: '' }), metas: { y: 1886 }, alto: 200,
+        manijas: [{ k: 'y', min: 1800, max: 2000, paso: 2, et: 'año' }], lee: v => `$${v.y}$` }, '1886 queda entre 1850 y 1900, más cerca de 1900.')],
+    ['Ahora sí, un problema',
+      xpHaz('dibujo', 'Una abuela nació en 1948. Arrastra la marca al año en que cumplió **50 años**.', { dib: linea, v: LV({ lo: 1940, hi: 2030, cada: 10, marcas: [[1948, 'nace']], k: 1, y: 1940, mudo: 1, t: '' }), metas: { y: 1998 }, alto: 200,
+        manijas: [{ k: 'y', min: 1940, max: 2030, paso: 2, et: 'año' }] }, '$1948 + 50 = 1998$.')],
+  ], 'Siglo: dos primeras cifras más uno. Duración: una resta. Línea de tiempo: del más antiguo al más reciente.');
+
+  xpAmplia('icf-sc-bases-1', {
+    conecta: null,
+    desde: [
+      ['Desde cero: año, década y siglo',
+        xpMira('dibujo', 'Para contar la historia se usan tres medidas: el **año**, la **década** (diez años) y el **siglo** (cien años).', { dib: linea, v: LV({ lo: 1900, hi: 2030, cada: 10, marcas: [], k: 0, t: '' }), alto: 160 }, [
+          ['Cada rayita de esta línea es una década: diez años.', { t: 'una rayita = 10 años' }],
+          ['La década de 1960 son los años de 1960 a 1969.', { tramo: [1960, 1969], dur: 'década de 1960', t: 'década de 1960' }],
+          ['Diez décadas forman un siglo: cien años.', { tramo: [1901, 2000], dur: 'siglo XX', t: '100 años' }],
+          ['El siglo XX va de 1901 a 2000; el XXI empezó en 2001.', { tramo: [1901, 2000], dur: 'siglo XX', marcas: [[2001, 'siglo XXI']], k: 1, t: 'el XXI empezó en 2001' }],
+        ], 'Década: diez años. Siglo: cien años. El siglo XX va de 1901 a 2000.'),
+        xpHaz('fichas', 'Completa: pon cuántos años tiene cada medida.', { slots: fila('una década', 'un siglo', 'medio siglo'), fichas: ['10 años', '100 años', '50 años', '1 000 años', '20 años'], meta: ['10 años', '100 años', '50 años'], alto: 96, pista: 'Una década son diez años; un siglo, diez décadas.' }, 'Una década, 10 años; un siglo, 100; medio siglo, 50.')],
+    ],
+    despues: [
+      ['Más difícil: los años que terminan en 00',
+        xpMira('dibujo', 'El truco de las dos cifras falla en los años que terminan en **00**: esos cierran un siglo, no abren otro.', { dib: linea, v: LV({ lo: 1650, hi: 1750, cada: 25, sig: 1, marcas: [], k: 0, t: '' }), alto: 160 }, [
+          ['El siglo XVII va de 1601 a 1700.', { t: 'siglo XVII: 1601 – 1700' }],
+          ['El año 1700 es el último del siglo XVII.', { marcas: [[1700, '1700']], k: 1, t: '1700 → siglo XVII' }],
+          ['Con el truco daría 17 más uno, siglo XVIII: ¡error!', { marcas: [[1700, '1700']], k: 1, t: 'el truco falla' }],
+          ['Al año siguiente, 1701, sí empieza el siglo XVIII.', { marcas: [[1700, '1700'], [1701, '1701']], k: 2, t: '1701 → siglo XVIII' }],
+        ], 'Un año que termina en 00 es el último de su siglo: 1700 es del XVII y 1701 abre el XVIII.'),
+        xpHaz('fichas', 'Pon a cada año su siglo. ¡Cuidado con los que terminan en 00!', { slots: fila('1800', '1801', '2000'), fichas: ['XVIII', 'XIX', 'XX', 'XXI', 'XVII'], meta: ['XVIII', 'XIX', 'XX'], alto: 96, pista: 'Un año terminado en 00 es el último de su siglo.' }, '1800 cierra el XVIII, 1801 abre el XIX y 2000 cierra el XX.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen, el tiempo se pregunta con siglos, duraciones o el orden de los hechos.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['La Independencia de la Nueva Granada ocurrió entre 1810 y 1819. Eso fue en el siglo:'], ['XVIII'], ['XIX'], ['XX'], ['XVII']] }, [
+        ['Los años son 1810 y 1819: sus primeras cifras son 18.', { luz: [0] }],
+        ['18 más uno es 19: siglo XIX. La B es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+        ['La A usa las dos cifras sin sumar uno: ese es el error común.', { luz: [1], nota: { 1: '18 sin sumar' } }],
+        ['La C se pasa un siglo hacia adelante y la D, dos hacia atrás.', { luz: [3, 4], nota: { 3: 'muy tarde', 4: 'muy temprano' } }],
+      ], 'Antes de elegir, haz la cuenta: dos primeras cifras más uno.'),
+      xpHaz('hoja', 'La rebelión de los Comuneros fue en 1781. Eso fue en el siglo:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['XVII'], ['VIII'], ['XVIII'], ['XIX']], pista: 'Toma las dos primeras cifras de 1781 y súmales uno.' }, '14 más uno es 15: siglo XV.')],
+    cierre: 'Década: diez años; siglo: cien. Siglo de un año: dos primeras cifras más uno (salvo los terminados en 00). Duración: una resta.',
+  });
+
+  // ---------------------------------------------------------------------------------------------- 2 · el mapa de Colombia
+  xpLec('icf-sc-bases-2', [
+    ['Los puntos cardinales',
+      xpMira('dibujo', 'La **rosa de los vientos** dice dónde queda cada punto cardinal. Casi siempre, el **norte** está arriba.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
+        ['La rosa marca el norte con una N: arriba.', { rosa: 1, t: 'N = norte' }],
+        ['Abajo queda el sur.', { rosa: 1, t: 'S = sur' }],
+        ['A la derecha, el oriente o este; a la izquierda, el occidente u oeste.', { rosa: 1, t: 'E = oriente · O = occidente' }],
+        ['Entre dos puntos hay direcciones intermedias: arriba a la derecha es el nororiente.', { rosa: 1, t: 'N + E = nororiente' }],
+      ], 'Con el norte arriba: abajo el sur, a la derecha el oriente y a la izquierda el occidente.'),
+      xpHaz('dibujo', 'Arrastra el barco al océano que queda al **occidente** de Colombia.', { dib: mapa, v: MV({ rosa: 1, punto: 1, barco: 1, x: 200, y: 100 }), cumple: v => v.x <= 112 && v.y >= 76 && v.y <= 158, sol: { x: 80, y: 120 }, alto: 244,
+        manijas: arrastra, dice: v => (v.x <= 112 && v.y >= 76 && v.y <= 158 ? 'Está al occidente, en el mar.' : v.x > 112 ? 'El occidente está a la izquierda.' : 'Busca la costa de la izquierda, a la altura del país.') }, 'El occidente queda a la izquierda: allí está el océano Pacífico.')],
+    ['Colombia en el mapa',
+      xpMira('dibujo', 'Con la rosa de los vientos, el mapa de Colombia dice qué mares y qué países tiene alrededor.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
+        ['Al norte, el mar Caribe.', { rosa: 1, mares: 1, t: 'norte: Caribe' }],
+        ['Al occidente, el océano Pacífico: Colombia tiene costas en los dos.', { rosa: 1, mares: 1, t: 'occidente: Pacífico' }],
+        ['Por tierra: al oriente, Venezuela; al suroriente, Brasil.', { rosa: 1, mares: 1, vecinos: 1, t: 'cinco vecinos' }],
+        ['Al sur, Perú; al suroccidente, Ecuador; al noroccidente, Panamá.', { rosa: 1, mares: 1, vecinos: 1, t: 'Perú, Ecuador y Panamá' }],
+      ], 'Colombia: Caribe al norte, Pacífico al occidente y cinco vecinos alrededor.'),
+      xpHaz('fichas', 'Pon a cada vecino donde queda.', { slots: fila('al oriente', 'al sur', 'al noroccidente'), fichas: ['Venezuela', 'Perú', 'Panamá', 'Chile', 'Bolivia'], meta: ['Venezuela', 'Perú', 'Panamá'], alto: 96, pista: 'Mira el mapa con la rosa: el oriente queda a la derecha.' }, 'Venezuela al oriente, Perú al sur y Panamá al noroccidente.')],
+    ['Regiones y departamentos',
+      xpMira('dibujo', 'Por su naturaleza, Colombia tiene **seis regiones**. Por su organización, **departamentos** y un Distrito Capital.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
+        ['Al norte, la región Caribe; por el centro, la Andina, con sus montañas.', { rosa: 1, reg: 1, t: 'Caribe y Andina' }],
+        ['Junto al Pacífico, la región Pacífica.', { rosa: 1, reg: 1, t: 'Pacífica' }],
+        ['Al oriente, las llanuras de la Orinoquía; al sur, la selva de la Amazonía.', { rosa: 1, reg: 1, t: 'Orinoquía y Amazonía' }],
+        ['Y las islas, como San Andrés, forman la región Insular.', { rosa: 1, reg: 1, isla: 1, t: 'Insular' }],
+        ['Además hay 32 departamentos y Bogotá, el Distrito Capital, marcado con una estrella.', { rosa: 1, ciu: 1, conv: 1, t: 'la estrella es la capital' }],
+      ], 'Seis regiones naturales y 32 departamentos con el Distrito Capital, Bogotá.'),
+      xpHaz('dibujo', 'Arrastra el punto a la región **Amazonía**, la selva del sur del país.', { dib: mapa, v: MV({ rosa: 1, punto: 1, x: 150, y: 60 }), cumple: v => amazonia(v), sol: { x: 192, y: 172 }, alto: 244,
+        manijas: arrastra, dice: v => (amazonia(v) ? 'Está en la Amazonía.' : !dentro(v.x, v.y) ? 'Ese punto quedó fuera de Colombia.' : latDe(v.y) >= 2.5 ? 'La Amazonía queda más al sur.' : 'Más al oriente, lejos de las montañas.') }, 'La Amazonía ocupa el sur del país, junto a Brasil y Perú.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'En un mapa, **1 cm = 100 km**. Bogotá y Medellín están a **2.4 cm**. Pon la distancia real.', { slots: fila('distancia real'), fichas: ['240 km', '24 km', '102.4 km', '2.4 km'], meta: ['240 km'], alto: 96, pista: 'La escala se multiplica: centímetros por lo que vale cada uno.' }, '$2.4 \\cdot 100 = 240$ km, en línea recta.')],
+  ], 'Norte arriba; Caribe al norte, Pacífico al occidente y cinco vecinos; seis regiones; la escala se multiplica.');
+
+  xpAmplia('icf-sc-bases-2', {
+    conecta: 'icf-sc-bases-1',
+    desde: [
+      ['Desde cero: qué es un mapa',
+        xpMira('dibujo', 'Un **mapa** es un dibujo de un territorio visto desde arriba y hecho más pequeño. Trae ayudas para leerlo.', { dib: mapa, v: MV({}), alto: 244 }, [
+          ['La línea de tiempo ordenaba hechos. El mapa ordena lugares.', { t: 'Mapa de Colombia' }],
+          ['Este dibujo es Colombia vista desde arriba: el título dice qué muestra.', { t: 'el título: qué muestra' }],
+          ['La rosa de los vientos dice dónde está el norte.', { rosa: 1, t: 'la orientación' }],
+          ['El cuadro de convenciones explica los símbolos: punto, ciudad; estrella, capital.', { rosa: 1, ciu: 1, conv: 1, t: 'las convenciones' }],
+          ['La escala dice cuánto mide de verdad cada centímetro.', { rosa: 1, ciu: 1, conv: 1, escala: 1, t: 'la escala' }],
+        ], 'Un mapa trae título, orientación, convenciones y escala.'),
+        xpHaz('fichas', 'Pon cada ayuda del mapa en lo que hace.', { slots: fila('dice qué muestra', 'dice dónde está el norte', 'explica los símbolos'), fichas: ['el título', 'la rosa de los vientos', 'las convenciones', 'la escala'], meta: ['el título', 'la rosa de los vientos', 'las convenciones'], alto: 96, pista: 'Una de las cuatro ayudas sobra: piensa qué hace cada una.' }, 'Título, rosa de los vientos y convenciones; la escala mide distancias.')],
+    ],
+    despues: [
+      ['Más difícil: dónde queda una cosa respecto a otra',
+        xpMira('dibujo', 'Las direcciones se dicen **respecto a un lugar**: Leticia está al suroriente de Bogotá, pero al oriente de Ecuador.', { dib: mapa, v: MV({ rosa: 1, ciu: 1 }), alto: 244 }, [
+          ['Pon el dedo en Bogotá, la estrella.', { rosa: 1, ciu: 1, t: 'desde Bogotá' }],
+          ['Leticia está abajo y a la derecha de Bogotá.', { rosa: 1, ciu: 1, t: 'abajo y a la derecha' }],
+          ['Abajo es sur y a la derecha es oriente: Leticia queda al suroriente de Bogotá.', { rosa: 1, ciu: 1, t: 'suroriente' }],
+          ['Barranquilla, en cambio, está arriba: al norte de Bogotá.', { rosa: 1, ciu: 1, t: 'Barranquilla: norte' }],
+        ], 'Para decir dónde queda algo, primero fija desde dónde miras y luego combina norte o sur con oriente u occidente.'),
+        xpHaz('fichas', 'Mirando desde Bogotá, pon dónde queda cada ciudad.', { slots: fila('Barranquilla', 'Leticia', 'Cali'), fichas: ['al norte', 'al suroriente', 'al suroccidente', 'al nororiente'], meta: ['al norte', 'al suroriente', 'al suroccidente'], alto: 96, pista: 'Mira el mapa: arriba es norte, abajo sur, derecha oriente e izquierda occidente.' }, 'Barranquilla al norte, Leticia al suroriente y Cali al suroccidente de Bogotá.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta por direcciones, regiones o distancias con la escala.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['En un mapa, 1 cm equivale a 20 km. Dos pueblos están separados por 6 cm. La distancia real es de:'], ['26 km'], ['120 km'], ['3.3 km'], ['600 km']] }, [
+        ['La escala se multiplica: 6 centímetros por 20 kilómetros.', { luz: [0] }],
+        ['La A suma 6 más 20: ese es el error más común.', { luz: [1], nota: { 1: 'sumó' } }],
+        ['La C divide 20 entre 6 y la D usa 100 en vez de 20.', { luz: [3, 4], nota: { 3: 'dividió', 4: 'otra escala' } }],
+        ['6 por 20 son 120 km. La B es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Con la escala se multiplica: centímetros del mapa por lo que vale cada uno.'),
+      xpHaz('hoja', 'Pasto queda cerca de la frontera con Ecuador. Mirando desde Bogotá, Pasto queda al:', { modo: 'toca', letras: ABCD, meta: [1], paras: [['norte'], ['suroccidente'], ['oriente'], ['nororiente']], pista: 'Ecuador está abajo y a la izquierda de Bogotá en el mapa.' }, 'Pasto queda abajo y a la izquierda de Bogotá: al suroccidente.')],
+    cierre: 'Un mapa se lee con título, orientación, convenciones y escala. Colombia: dos mares, cinco vecinos, seis regiones y 32 departamentos.',
+  });
+
+  // ---------------------------------------------------------------------------------------- 3 · norma, autoridad y Estado
+  xpLec('icf-sc-bases-3', [
+    ['Tres clases de normas',
+      xpMira('hoja', 'No todas las normas son iguales: cambia **quién** las exige y **qué pasa** si se rompen.', { paras: [['Ser sincero con los amigos.'], ['Saludar a los vecinos.'], ['Respetar el semáforo en rojo.']] }, [
+        ['La primera depende de la conciencia: es una norma moral.', { luz: [0], nota: { 0: 'moral' } }],
+        ['La segunda es una costumbre: quien no saluda recibe una mala mirada. Es social.', { luz: [1], nota: { 1: 'social' } }],
+        ['La tercera es una ley: si no se cumple, el Estado pone una multa. Es jurídica.', { luz: [2], nota: { 2: 'jurídica' } }],
+        ['La pregunta clave: ¿qué pasa si alguien la rompe?', {}],
+      ], 'Moral: la conciencia. Social: la mirada del grupo. Jurídica: una sanción del Estado.'),
+      xpHaz('hoja', 'Pon al margen qué clase de norma es cada una.', { modo: 'margen', rotulos: ['jurídica', 'moral', 'social'], meta: [1, 2, 0], paras: [['Decir la verdad aunque nadie se entere.'], ['Dar las gracias cuando te ayudan.'], ['Llevar el SOAT vigente del carro.']], pista: 'Esa no es la clase de esa norma. Pregúntate qué pasa si alguien no la cumple.' }, 'Decir la verdad sin testigos es moral, dar las gracias es social y llevar el SOAT es jurídica.')],
+    ['La autoridad legítima',
+      xpMira('dibujo', 'Una **autoridad** tiene el poder reconocido de decidir. Es **legítima** si llega por un camino aceptado y respeta las reglas.', { dib: cancha, v: CV({ cancha: 1 }), alto: 204 }, [
+        ['En la cancha, alguien tiene que organizar los turnos.', { cancha: 1, gente: 1, r: '¿quién decide?' }],
+        ['El que grita más fuerte no es una autoridad: solo impone.', { cancha: 1, gente: 1, grito: 'yo mando', r: 'imponer no es autoridad' }],
+        ['La presidenta de la junta fue elegida por los vecinos.', { cancha: 1, gente: 1, lider: 'elegida', r: 'llegó por elección' }],
+        ['Y hace cumplir las reglas que se acordaron, sin pasarse de ellas.', { cancha: 1, gente: 1, lider: 'elegida', cartel: 1, r: 'actúa dentro de las reglas' }],
+      ], 'Autoridad legítima: llega por un camino aceptado, como una elección, y actúa dentro de las reglas.'),
+      xpHaz('hoja', 'Pon al margen si cada autoridad es legítima o no.', { modo: 'margen', rotulos: ['no es legítima', 'es legítima'], meta: [1, 0], paras: [['Una rectora nombrada según la ley aplica el manual de convivencia.'], ['Un vecino cobra por usar el parque porque es el más fuerte.']], pista: 'Revisa cómo llegó cada uno y si actúa dentro de las reglas.' }, 'La rectora fue nombrada según la ley y aplica las reglas; el vecino solo impone por la fuerza.')],
+    ['El Estado',
+      xpMira('dibujo', 'Por encima de la junta está el **Estado**: un territorio, una población y un poder político organizado.', { dib: cancha, v: CV({}), alto: 204 }, [
+        ['El Estado tiene un territorio: la tierra, los ríos y los mares del país.', { cancha: 1, r: 'territorio' }],
+        ['Tiene una población: las personas que viven allí.', { cancha: 1, gente: 1, r: 'población' }],
+        ['Y un poder político organizado, que en Colombia sigue la Constitución.', { cancha: 1, gente: 1, plaza: 1, r: 'poder político' }],
+        ['Cuando un conflicto supera al barrio, se acude a una autoridad del Estado.', { cancha: 1, gente: 1, plaza: 1, lider: 'junta', r: 'se acude al Estado' }],
+      ], 'Estado: territorio, población y poder político organizado según la Constitución.'),
+      xpHaz('fichas', 'Pon cada cosa en el elemento del Estado al que pertenece.', { slots: fila('territorio', 'población', 'poder político'), fichas: ['los ríos y las montañas', 'los habitantes', 'el gobierno y las autoridades', 'el himno', 'los equipos de fútbol'], meta: ['los ríos y las montañas', 'los habitantes', 'el gobierno y las autoridades'], alto: 96, pista: 'Piensa en la tierra, en la gente y en quien toma las decisiones.' }, 'Los ríos y montañas son territorio; los habitantes, población; el gobierno, poder político.')],
+    ['Ahora sí, un problema',
+      xpHaz('hoja', 'Un vecino dañó el andén y no quiere arreglarlo. La junta no puede multarlo. Subraya a quién puede **acudir** para que cumpla.', { modo: 'toca', meta: [2], paras: [['El vecino más fuerte de la cuadra'], ['Los jugadores de la cancha'], ['La inspección de policía'], ['El dueño de la tienda']], pista: 'Solo una de estas es una autoridad que puede hacer cumplir una norma.' }, 'La inspección de policía es una autoridad del Estado: puede hacer cumplir la norma.')],
+  ], 'Hay normas morales, sociales y jurídicas; la autoridad es legítima si llega bien y respeta las reglas; el Estado reúne territorio, población y poder.');
+
+  xpAmplia('icf-sc-bases-3', {
+    conecta: 'icf-sc-bases-2',
+    desde: [
+      ['Desde cero: para qué sirven las reglas',
+        xpMira('dibujo', 'Una **norma** es una regla que dice cómo comportarse. Sirve para que muchos puedan compartir algo sin pelear.', { dib: cancha, v: CV({}), alto: 204 }, [
+          ['El mapa mostraba el territorio. Ahora miramos a la gente que vive en él.', { cancha: 1, r: 'una cancha, muchos jugadores' }],
+          ['Sin reglas, todos quieren la cancha a la vez y hay peleas.', { cancha: 1, gente: 1, grito: '¡es mía!', r: 'sin reglas' }],
+          ['Los vecinos se reúnen y acuerdan turnos, basura y horario.', { cancha: 1, gente: 1, r: 'acuerdo' }],
+          ['Escriben las reglas en un cartel: ahora todos las conocen.', { cancha: 1, gente: 1, cartel: 1, r: 'reglas claras' }],
+        ], 'Una norma dice cómo comportarse y permite compartir sin pelear.'),
+        xpHaz('fichas', 'Pon cada regla del cartel en el problema que resuelve.', { slots: fila('nadie suelta la cancha', 'queda basura', 'ruido de noche'), fichas: ['turnos de una hora', 'recoger la basura', 'hasta las diez de la noche', 'usar uniforme'], meta: ['turnos de una hora', 'recoger la basura', 'hasta las diez de la noche'], alto: 96, pista: 'Cada regla responde a una queja. El uniforme no responde a ninguna.' }, 'Turnos contra el acaparamiento, basura contra el desorden y horario contra el ruido.')],
+    ],
+    despues: [
+      ['Más difícil: cuando una autoridad se pasa',
+        xpMira('hoja', 'Una autoridad legítima puede **dejar de actuar bien** si hace algo que las reglas no le permiten.', { paras: [['El rector organiza los horarios del colegio.'], ['El rector cobra una multa que ninguna norma permite.']] }, [
+          ['El rector es una autoridad: fue nombrado según la ley.', {}],
+          ['Organizar horarios está dentro de lo que le permiten las reglas.', { luz: [0], nota: { 0: 'puede' } }],
+          ['Cobrar una multa que ninguna norma permite es pasarse de sus reglas.', { luz: [1], nota: { 1: 'se pasa' } }],
+          ['La legitimidad no es un cheque en blanco: hay que respetar los límites.', {}],
+        ], 'Ser autoridad no permite todo: cada una actúa dentro de lo que las reglas le permiten.'),
+        xpHaz('hoja', 'Pon al margen si cada autoridad actúa dentro de sus reglas o se pasa.', { modo: 'margen', rotulos: ['se pasa de sus reglas', 'actúa dentro de sus reglas'], meta: [1, 0], paras: [['La presidenta de la junta convoca una reunión.'], ['La presidenta vende la cancha sin consultar a nadie.']], pista: 'Pregúntate si alguna regla le permite hacer eso.' }, 'Convocar reuniones es su tarea; vender la cancha sin consultar es pasarse.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta qué hace legítima una autoridad o qué clase de norma es una regla.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['En un conjunto de casas, la administradora, elegida por la asamblea, fijó un horario para la piscina. Su autoridad es legítima porque:'], ['es la vecina más antigua'], ['fue elegida y actúa según las reglas del conjunto'], ['tiene la llave de la piscina'], ['los vecinos le temen']] }, [
+        ['Busca cómo llegó al cargo y si actúa dentro de las reglas.', { luz: [0] }],
+        ['La A y la C hablan de antigüedad o de una llave: eso no da autoridad.', { luz: [1, 3], nota: { 1: 'antigüedad', 3: 'una llave' } }],
+        ['La D habla de miedo: eso es imponer, no autoridad legítima.', { luz: [4], nota: { 4: 'miedo' } }],
+        ['Fue elegida y fija un horario como le permiten las reglas: la B es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'La autoridad legítima viene de un camino aceptado y de actuar dentro de las reglas, no de la fuerza ni del miedo.'),
+      xpHaz('hoja', 'Una norma que obliga a todos y que el Estado hace cumplir con una multa es una norma:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['moral'], ['social'], ['jurídica'], ['de cortesía']], pista: '¿Quién la hace cumplir y con qué?' }, 'La hace cumplir el Estado con una sanción: es jurídica.')],
+    cierre: 'Normas morales, sociales y jurídicas; autoridad legítima por elección y dentro de las reglas; el Estado: territorio, población y poder.',
   });
 }
 ;
@@ -8624,328 +8956,3 @@ xpLec('icf-sc-perspectivas-3', [
     cierre: 'A quién atiende, si choca con algo innegociable, si se puede cumplir y si la acordaron todos.',
   });
 }
-;
-//#archivo js/explora-icf-sc-4.js
-// Preicfes · Sociales y Ciudadanas, mundo 4 «Fuentes y Argumentos» (Explora, escena «hoja»). Casos propios.
-xpLec('icf-sc-fuentes-1', [
-  ['Primaria o secundaria',
-    xpMira('hoja', 'Empecemos por la idea: una fuente **primaria** es de la época; una **secundaria** la estudia después.', { letras: ['A', 'B', 'C', 'D'], paras: [['Un diario de 1948.'], ['Un libro de hoy sobre 1948.'], ['Una foto tomada ese día.'], ['Una película de este año.']] }, [
-      ['El diario lo escribió alguien que estaba allí.', { luz: [0], nota: { 0: 'primaria' } }],
-      ['El libro estudia esa época con otras fuentes.', { luz: [1], nota: { 1: 'secundaria' } }],
-      ['La foto también es de ese momento.', { luz: [2], nota: { 2: 'primaria' } }],
-      ['La película cuenta, pero se hizo mucho después.', { luz: [3], nota: { 3: 'secundaria' } }],
-      ['Ser primaria la hace cercana, no verdadera.', { luz: [0, 2] }],
-    ], 'Primaria: de la época. Secundaria: la estudia. Ninguna es verdad automática.'),
-    xpHaz('hoja', 'Se estudia una epidemia de 1918. Subraya la fuente **primaria**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Un documental de 2020'], ['El registro de un cementerio de 1918'], ['Un artículo de una historiadora actual']], pista: '¿Cuál se hizo mientras ocurría?' }, 'El registro se llenó en 1918.')],
-  ['Quién, para quién, para qué',
-    xpMira('hoja', 'Segunda idea: pregunta **quién** la hizo, **para quién** y **para qué**.', { paras: [['Aviso de 1930: «Compre tierra: aquí no llueve de más».'], ['Carta de 1930: «Otra vez se inundó la cosecha, hermana».'], ['Acta de 1930: «Se aprueban 300 pesos para un dique».']] }, [
-      ['El aviso quiere vender tierra.', { luz: [0], nota: { 0: 'vender' } }],
-      ['La carta le cuenta algo a una hermana.', { luz: [1], nota: { 1: 'contar' } }],
-      ['El acta deja constancia de un gasto.', { luz: [2], nota: { 2: 'constar' } }],
-      ['La carta y el acta desmienten el aviso.', { luz: [1, 2], tacha: [0] }],
-      ['Dos fuentes con fines distintos que coinciden pesan más.', { luz: [1, 2] }],
-    ], 'El propósito explica lo que una fuente muestra y lo que calla.'),
-    xpHaz('hoja', 'Una empresa publica: «Nuestro humo es vapor». Subraya la **mejor razón** para revisarlo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['A la empresa le conviene que se crea.'], ['El aviso tiene letra pequeña.'], ['Las empresas siempre mienten.']], pista: 'Piensa en el propósito, sin exagerar.' }, 'Tiene interés en que se crea: hay que comparar. «Siempre» dice de más.')],
-  ['El contexto y el silencio',
-    xpMira('hoja', 'Tercera idea: ponla en **su contexto** y mira **quién falta**.', { paras: [['1957: las colombianas votan por primera vez.'], ['Periódico de 1954: «La política no es para damas».'], ['Falta: la voz de ellas.']] }, [
-      ['El dato de la época: aún no votaban.', { luz: [0], nota: { 0: 'contexto' } }],
-      ['La frase se entiende en su época.', { luz: [1] }],
-      ['Entenderla no es estar de acuerdo.', { luz: [1], nota: { 1: 'idea de su tiempo' } }],
-      ['Y falta una voz: la de las mujeres.', { luz: [2], nota: { 2: 'silencio' } }],
-      ['Busca una fuente que la traiga.', {}],
-    ], 'Contexto para entender; silencio para saber qué más buscar.'),
-    xpHaz('hoja', 'De una huelga solo se guardan el informe del patrón y el del alcalde. Subraya la voz que **falta**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['La del patrón'], ['La del gobierno local'], ['La de los huelguistas']], pista: '¿Quién hizo la huelga?' }, 'Nadie guardó lo que dijeron los trabajadores.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un mapa de 1890 deja en blanco una selva donde vivían varios pueblos. Subraya lo que muestra ese blanco.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que allí no vivía nadie.'], ['Lo que sus autores no conocían o no tenían en cuenta.'], ['Que el mapa es falso en todo.']], pista: 'El blanco habla de quien dibuja.' }, 'El silencio del mapa dice algo de quienes lo hicieron.')],
-], 'De cuándo es, para qué se hizo, qué pasaba entonces y quién falta.');
-
-xpLec('icf-sc-fuentes-2', [
-  ['Qué mide cada una',
-    xpMira('hoja', 'Empecemos por la idea: cada fuente **mide una cosa**.', { letras: ['A', 'B', 'C'], paras: [['Quejas en la alcaldía: 40.'], ['Encuesta: 6 de cada 10 oyen ruido.'], ['Medidor: 72 decibeles de noche.']] }, [
-      ['Las quejas cuentan a quienes se quejaron.', { luz: [0], nota: { 0: 'quejas' } }],
-      ['La encuesta cuenta lo que la gente dice.', { luz: [1], nota: { 1: 'percepción' } }],
-      ['El medidor cuenta el sonido en un lugar.', { luz: [2], nota: { 2: 'sonido' } }],
-      ['Pocas quejas no prueban que haya silencio.', { luz: [0] }],
-      ['Quizá quejarse sea difícil o inútil.', {}],
-    ], 'Pregunta qué se contó exactamente: solo eso queda probado.'),
-    xpHaz('hoja', '«Bajaron las quejas por basura». Subraya lo que queda **probado**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['La ciudad está más limpia.'], ['La gente está contenta.'], ['Se presentaron menos quejas.']], pista: '¿Qué se contó exactamente?' }, 'Se contaron quejas, no basura ni alegría.')],
-  ['Los límites',
-    xpMira('hoja', 'Segunda idea: toda fuente **deja algo por fuera**.', { paras: [['Encuesta por internet sobre el uso de internet.'], ['100 % dice que se conecta.'], ['Nadie sin conexión pudo responder.'], ['«Toda la ciudad tiene internet».']] }, [
-      ['Mira cómo se hizo la encuesta.', { luz: [0], nota: { 0: 'por internet' } }],
-      ['El resultado parece perfecto: cien por ciento.', { luz: [1] }],
-      ['Pero quienes no tienen red no respondieron.', { luz: [2], nota: { 2: 'por fuera' } }],
-      ['El dato es exacto; la conclusión, falsa.', { luz: [1], tacha: [3] }],
-      ['Busca siempre a quién no se le preguntó.', {}],
-    ], 'Busca a quién deja por fuera la fuente.'),
-    xpHaz('hoja', 'Para saber cuánto lee la ciudad preguntaron a la salida de una librería. Subraya el **límite**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Allí hay más lectores que en el resto.'], ['La librería era pequeña.'], ['Preguntaron en la calle.']], pista: '¿Quiénes salen de una librería?' }, 'La muestra favorece a quienes ya leen.')],
-  ['Comparar y medir las palabras',
-    xpMira('hoja', 'Tercera idea: compara fuentes y **no digas de más**.', { paras: [['Fuente 1: bajaron las multas.'], ['Fuente 2: subieron los choques.'], ['«La gente maneja mejor».'], ['«Bajaron las multas y subieron los choques».']] }, [
-      ['Una fuente apunta a un lado.', { luz: [0] }],
-      ['La otra apunta al lado contrario.', { luz: [1] }],
-      ['Esta conclusión solo mira la primera.', { luz: [2], tacha: [2], nota: { 2: 'dice de más' } }],
-      ['Esta dice lo que se sabe.', { luz: [3], nota: { 3: 'justa' } }],
-      ['Quizá bajaron las multas porque hay menos control.', {}],
-    ], 'Compara, di lo que se sabe y busca otra explicación.'),
-    xpHaz('hoja', 'Un hospital reporta más casos de una enfermedad tras comprar un equipo para detectarla. Subraya la lectura **prudente**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La enfermedad se disparó.'], ['Se detectan más casos, quizá por el equipo.'], ['El equipo causa la enfermedad.']], pista: '¿Qué más cambió además de los casos?' }, 'Detectar más no es lo mismo que haya más.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un colegio dice: «Nuestro plan sirvió: las notas subieron». Ese año también cambiaron los exámenes. Subraya lo que haría falta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Más fotos del plan.'], ['Notas de otro colegio con esos exámenes y sin el plan.'], ['Saber quién lo propuso.']], pista: 'Hay que separar el plan del cambio de exámenes.' }, 'Comparar con quien no tuvo plan separa las dos causas.')],
-], 'Qué mide, a quién deja fuera y qué otra explicación cabe.');
-
-xpLec('icf-sc-fuentes-3', [
-  ['Leer una caricatura',
-    xpMira('hoja', 'Empecemos por la idea: una caricatura **opina** exagerando y con símbolos.', { paras: [['Un puente gigante cortado por la mitad.'], ['Un alcalde corta la cinta, sonriente.'], ['La gente cruza en canoa.']] }, [
-      ['Lo enorme llama la atención: la obra incompleta.', { luz: [0], nota: { 0: 'exageración' } }],
-      ['La cinta es símbolo de inaugurar.', { luz: [1], nota: { 1: 'símbolo' } }],
-      ['La canoa muestra que nada cambió.', { luz: [2], nota: { 2: 'contraste' } }],
-      ['Opina que se inauguran obras sin terminar.', { luz: [1, 2] }],
-      ['Para entenderla hay que saber de qué puente habla.', {}],
-    ], 'Qué agranda, qué simboliza y qué contrasta: ahí está la opinión.'),
-    xpHaz('hoja', 'Dibujo: un árbol pequeño con cien regaderas oficiales encima y la tierra seca. Subraya la opinión.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los árboles necesitan sombra.'], ['Hay que comprar regaderas.'], ['Hay muchos anuncios y poca acción.']], pista: 'Hay regaderas, pero ¿cae agua?' }, 'Cien regaderas y tierra seca: mucho anuncio, nada de agua.')],
-  ['La ironía',
-    xpMira('hoja', 'Segunda idea: la **ironía** dice una cosa para que se entienda otra.', { paras: [['Dibujo: una fila que da la vuelta a la manzana.'], ['Letrero: «Trámite exprés».'], ['Lo que se entiende: es lentísimo.']] }, [
-      ['Esto es lo que se ve en el dibujo.', { luz: [0], nota: { 0: 'se ve' } }],
-      ['Esto es lo que dice el letrero.', { luz: [1], nota: { 1: 'se dice' } }],
-      ['No coinciden: ahí está la ironía.', { luz: [0, 1] }],
-      ['El lector entiende lo contrario.', { luz: [2], nota: { 2: 'se entiende' } }],
-      ['Busca el choque entre la frase y la escena.', {}],
-    ], 'Ironía: la frase choca con la escena.'),
-    xpHaz('hoja', 'Subraya la frase que sería **irónica** sobre un bus repleto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['«El bus va lleno».'], ['«Viaje con toda comodidad».'], ['«Faltan buses».']], pista: 'Debe chocar con lo que se ve.' }, '«Comodidad» choca con un bus repleto.')],
-  ['Leer un discurso',
-    xpMira('hoja', 'Tercera idea: en un discurso, separa **razones** de **recursos**.', { paras: [['«Bajaremos la tarifa 5 %, con ahorro en energía».'], ['«Ellos odian esta ciudad».'], ['«O me apoyan, o se acaba todo».']] }, [
-      ['Aquí hay un dato y cómo se paga: razón.', { luz: [0], nota: { 0: 'razón' } }],
-      ['Aquí ataca a personas, no a ideas.', { luz: [1], nota: { 1: 'ataque' } }],
-      ['Aquí finge que solo hay dos salidas.', { luz: [2], nota: { 2: 'falsa elección' } }],
-      ['Quita los recursos: ¿qué queda?', { tacha: [1, 2] }],
-      ['Lo que queda es lo que se puede revisar.', { luz: [0], tacha: [1, 2] }],
-    ], 'Quita ataques y falsas elecciones: lo que queda se revisa.'),
-    xpHaz('hoja', 'Pon al margen qué es cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['falsa elección', 'razón', 'ataque'], meta: [2, 0, 1], paras: [['«Ese señor no sabe ni hablar».'], ['«O construimos la vía, o el pueblo muere».'], ['«La vía reduce el viaje de tres horas a una».']], pista: 'Alguna no va ahí: ¿habla de la persona, deja solo dos salidas o da un dato?' }, 'Ataca, obliga a elegir y, al final, da una razón.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un cartel muestra un candado sobre una boca y dice: «Participa». Subraya lo que critica.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que se invite a opinar sin dejar hablar.'], ['Que la gente hable demasiado.'], ['Que los candados sean caros.']], pista: 'Compara la imagen con la palabra.' }, 'La imagen calla y la palabra invita: ironía.')],
-], 'Qué exagera, con qué choca y qué queda cuando quitas los recursos.');
-;
-//#archivo js/explora-icf-sc-4-pasos.js
-// Preicfes · Sociales y Ciudadanas, mundo 4 «Fuentes y Argumentos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
-// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
-{
-  const X = XLAB;
-  // Un escritorio de archivo: una carta vieja, un periódico y la lupa.
-  const archivo = v => X.foto((v.doc ? X.documento(14, 16, 140, 112, ['Querida madre:', 'aquí en la mina', 'todo es duro.'], { titulo: 'Carta', fecha: '1885' }) : '') +
-    (v.per ? X.periodico(184, 20, 140, 112, 'Llega el tren', { foto: 1 }) : '') + (v.lupa ? X.lupa(150, 150, 20) : '') +
-    (v.r ? X.rot(250, 172, v.r, 'oscuro') : ''), 196, 'papel');
-  // Un periódico con su titular y la encuesta en que se apoya.
-  const prueba = v => X.foto((v.per ? X.periodico(14, 18, 146, 116, 'Todos quieren ciclorrutas') : '') +
-    (v.doc ? X.documento(190, 18, 136, 104, ['200 personas', 'solo barrio Norte', '70 % dice sí'], { titulo: 'Encuesta' }) : '') +
-    (v.lupa ? X.lupa(176, 150, 20) : '') + (v.r ? X.rot(250, 168, v.r, 'oscuro') : ''), 196, 'papel');
-  // Una caricatura: un político enorme y la gente diminuta.
-  const caricatura = v => X.foto((v.per ? X.periodico(12, 14, 118, 96, 'Opinión', { nombre: 'LA VOZ' }) : '') +
-    (v.big ? X.persona(238, 178, 1.5, '#2b3440') + X.rot(238, 30, 'Lo prometo todo') : '') +
-    (v.chicos ? X.persona(170, 182, 0.42, '#3f9b6a') + X.persona(190, 182, 0.42, '#b5493f') + X.persona(306, 182, 0.42, '#3f6fb5') : '') +
-    (v.r ? X.rot(110, 150, v.r, 'oscuro') : ''), 206, 'ciudad');
-
-  xpAmplia('icf-sc-fuentes-1', {
-    conecta: 'icf-sc-perspectivas-2',
-    desde: [
-      ['Desde cero: qué es una fuente',
-        xpMira('dibujo', 'Desde el principio: una **fuente** es todo lo que nos deja saber algo del pasado. Hay que leerla como a un testigo.', { dib: archivo, v: { doc: 1 }, alto: 196 }, [
-          ['En la lección de cosmovisiones viste que cada quien mira con su lente.', { doc: 1 }],
-          ['Una fuente es toda huella del pasado: cartas, fotos, periódicos, cuentas, objetos.', { doc: 1, per: 1 }],
-          ['Quien la hizo también tenía su lente, y eso queda en lo que escribió.', { doc: 1, per: 1, r: '¿quién la hizo?' }],
-          ['Leerla es como oír un chisme: preguntas quién lo cuenta, cuándo y para qué.', { doc: 1, per: 1, lupa: 1 }],
-          ['Por eso, lo primero que se busca es el autor y la fecha.', { doc: 1, per: 1, lupa: 1, r: 'autor y fecha' }],
-        ], 'Fuente: huella del pasado. Lo primero: quién la hizo, cuándo y desde qué lente.'),
-        xpHaz('hoja', 'Subraya lo que **sí** es una fuente para estudiar la vida en una hacienda del siglo XIX.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El libro de cuentas de la hacienda, escrito en esa época.'], ['Una película de acción estrenada este año.'], ['Tu opinión sobre las haciendas.']], pista: 'Una fuente es una huella que dejó ese tiempo. ¿Cuál viene de entonces?' }, 'El libro de cuentas es una huella de la época.')],
-    ],
-    despues: [
-      ['Más difícil: la misma fuente, dos usos',
-        xpMira('hoja', 'Un paso más: una fuente con interés puede ser mala para un dato y **muy buena** para otra pregunta.', { paras: [['Un afiche oficial de hace 80 años dice: «En nuestro país no hay pobres».'], ['Como prueba de que no había pobres, sirve poco.'], ['Como prueba de cómo quería verse el gobierno, sirve mucho.'], ['Todo depende de la pregunta que le hagas.']] }, [
-          ['El afiche se hizo para convencer, no para informar.', { luz: [0], nota: { 0: 'propaganda' } }],
-          ['Si preguntas si había pobres, no le puedes creer sin más.', { luz: [1], nota: { 1: 'débil' } }],
-          ['Si preguntas qué quería mostrar el gobierno, es una prueba directa.', { luz: [2], nota: { 2: 'fuerte' } }],
-          ['La utilidad de una fuente cambia con la pregunta.', { luz: [3] }],
-          ['Trampa: botar una fuente por tener interés. Hasta lo que exagera dice algo.', {}],
-        ], 'Una fuente interesada puede fallar en un dato y servir para entender a quien la hizo.'),
-        xpHaz('hoja', 'El diario de un capataz dice que «los peones trabajan felices». Subraya para qué **sí** sirve bien.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Para probar que los peones eran felices.'], ['Para saber cómo veía el capataz a los peones.'], ['Para saber cuánto ganan hoy los peones.']], pista: 'El capataz tenía interés en que todo se viera bien. ¿De quién habla mejor su diario?' }, 'El diario muestra la mirada del capataz.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: **¿la fuente le sirve a la investigadora?** con opciones de Sí y No y su porqué.', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque es una fuente primaria de la época.'], ['Sí, porque los registros oficiales siempre dicen la verdad.'], ['No, porque toda fuente vieja es falsa.'], ['No del todo, porque la fuente no registra a las mujeres; habría que buscar otras.']] }, [
-          ['El caso: quiere saber cómo vivían las mujeres de un pueblo minero hacia 1900 y solo tiene la nómina de la mina.', {}],
-          ['Ser de la época no basta: hay que ver si habla del tema.', { luz: [0], nota: { 0: 'no basta' } }],
-          ['«Siempre» y «oficial» son trampa: aceptar por autoridad.', { luz: [1], nota: { 1: 'autoridad' } }],
-          ['«Toda fuente vieja» generaliza: lo viejo no es falso.', { luz: [2], nota: { 2: 'generaliza' } }],
-          ['La nómina solo pagaba a hombres: las mujeres no aparecen. Falta buscar más.', { luz: [3], nota: { 3: 'sirve' } }],
-        ], 'Pregunta si la fuente habla de lo que se investiga y a quién deja por fuera.'),
-      xpHaz('hoja', 'Un historiador quiere saber qué mercancías entraban al puerto de Cartagena hacia 1780. Subraya la fuente que **más** le sirve.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Una novela de piratas escrita hace poco.'], ['Los libros de impuestos del puerto de esa época, que anotaban cada carga.'], ['La opinión de un turista que visita hoy la ciudad.'], ['Un mapa actual de Cartagena.']], pista: 'Busca la fuente que es de ese tiempo y que mide justo lo que él pregunta.' }, 'Es de la época y anota cada carga.')],
-    cierre: 'De cuándo es, quién la hizo y para qué, de quién habla y de quién calla, y qué pregunta le haces.',
-  });
-
-  xpAmplia('icf-sc-fuentes-2', {
-    conecta: 'icf-sc-fuentes-1',
-    desde: [
-      ['Desde cero: qué es una prueba',
-        xpMira('dibujo', 'Desde el principio: una **prueba** es lo que hace más creíble una afirmación. Pero cada fuente prueba poco.', { dib: prueba, v: { per: 1 }, alto: 196 }, [
-          ['En la lección anterior viste que una fuente sirve según la pregunta que le hagas.', { per: 1 }],
-          ['Una prueba es lo que vuelve más creíble una afirmación.', { per: 1, doc: 1 }],
-          ['Pero una fuente solo prueba lo que midió, y donde lo midió.', { per: 1, doc: 1, r: '¿qué midió?' }],
-          ['El titular habla de «todos», y la encuesta fue en un solo barrio.', { per: 1, doc: 1, r: '¿dónde?' }],
-          ['Es como probar la sopa con una cucharada: sirve si la revolviste bien.', { per: 1, doc: 1, lupa: 1 }],
-        ], 'Una fuente prueba lo que midió, donde lo midió: ni un paso más.'),
-        xpHaz('hoja', 'En la encuesta del barrio Norte, el 70 % quiere ciclorrutas. Subraya lo que queda **probado**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que toda la ciudad quiere ciclorrutas.'], ['Que la mayoría de los encuestados del barrio Norte las quiere.'], ['Que las ciclorrutas bajan los accidentes.']], pista: 'Mira a quién preguntaron y qué les preguntaron. No digas más que eso.' }, 'Solo se preguntó en un barrio, y solo por el gusto.')],
-    ],
-    despues: [
-      ['Más difícil: apoya, debilita o no pesa',
-        xpMira('hoja', 'Un paso más: el examen pone una **tesis** y varios datos. Cada dato la apoya, la debilita o no pesa.', { paras: [['Tesis: la ciclorruta bajó los accidentes de la avenida.'], ['Tras abrirla, los accidentes bajaron de 40 a 22 al año.'], ['En otra avenida sin ciclorruta, los accidentes no cambiaron.'], ['Ese mismo año pusieron cámaras de velocidad en la avenida.'], ['A los ciclistas les gusta el color de la ciclorruta.']] }, [
-          ['Pon cada dato junto a la tesis: ¿la deja más firme o más débil?', { luz: [0], nota: { 0: 'tesis' } }],
-          ['Bajar de 40 a 22 apoya la tesis.', { luz: [1], nota: { 1: 'apoya' } }],
-          ['Que la otra avenida no cambiara la apoya más: es una comparación.', { luz: [2], nota: { 2: 'apoya' } }],
-          ['Las cámaras son otra explicación posible: la debilitan.', { luz: [3], nota: { 3: 'debilita' } }],
-          ['El color no dice nada de accidentes: no pesa.', { luz: [4], nota: { 4: 'no pesa' } }],
-          ['Trampa: un dato verdadero no siempre sirve para la tesis.', {}],
-        ], 'Cada dato apoya, debilita o no pesa; otra causa posible siempre debilita.'),
-        xpHaz('hoja', 'Tesis: «el comedor escolar mejoró la asistencia». Subraya el dato que la **debilita**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La asistencia subió del 80 % al 92 %.'], ['Ese mismo año empezó un bus gratis al colegio.'], ['Los niños dicen que la comida es rica.']], pista: 'Busca el dato que ofrece otra explicación para la misma subida.' }, 'El bus también pudo subir la asistencia.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: **¿qué haría falta para sostener la conclusión?** Busca lo que separa las explicaciones.', { letras: ['A', 'B', 'C', 'D'], paras: [['Saber si la gente dejó de denunciar, por ejemplo porque cerraron la estación.'], ['Que el alcalde lo repita en televisión.'], ['Que un 30 % es un número grande.'], ['Nada, porque las cifras oficiales no se discuten.']] }, [
-          ['El caso: las denuncias por robo bajaron 30 % y la alcaldía concluye que hay menos robos.', {}],
-          ['Repetirlo no lo vuelve cierto: es aceptar por autoridad.', { luz: [1], nota: { 1: 'autoridad' } }],
-          ['El tamaño del número no separa las dos explicaciones.', { luz: [2], nota: { 2: 'no pesa' } }],
-          ['Toda cifra se puede revisar: «no se discute» es trampa.', { luz: [3], nota: { 3: 'absoluto' } }],
-          ['Denuncias no son robos: si la gente dejó de denunciar, la conclusión cae.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'Pregunta qué midió la fuente y qué otra cosa pudo producir el mismo número.'),
-      xpHaz('hoja', 'Un estudio halla que quienes desayunan sacan mejores notas. Subraya la lectura **prudente**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Desayunar causa buenas notas en todos.'], ['El estudio es falso porque habla de comida.'], ['Van juntos, pero puede haber otra causa, como el apoyo de la familia.'], ['Hay que obligar a todos a desayunar.']], pista: 'Que dos cosas vayan juntas, ¿prueba cuál causa cuál? Busca la que no dice de más.' }, 'Juntas no es por: falta descartar otras causas.')],
-    cierre: 'Qué mide la fuente, dónde lo midió, si cada dato apoya o debilita y qué otra explicación cabe.',
-  });
-
-  xpAmplia('icf-sc-fuentes-3', {
-    conecta: 'icf-sc-fuentes-1',
-    desde: [
-      ['Desde cero: un dibujo que opina',
-        xpMira('dibujo', 'Desde el principio: una **caricatura** no es una foto. Es un dibujo hecho para dar una opinión.', { dib: caricatura, v: { per: 1 }, alto: 206 }, [
-          ['En la lección de fuentes viste que toda fuente tiene autor, fecha y propósito.', { per: 1 }],
-          ['Una caricatura es un dibujo que opina: no informa, toma partido.', { per: 1, big: 1 }],
-          ['Exagera lo que quiere criticar: aquí, el político es enorme.', { per: 1, big: 1, r: 'exagera' }],
-          ['Y lo compara con algo: la gente se ve diminuta a su lado.', { per: 1, big: 1, chicos: 1 }],
-          ['Leerla es preguntar qué agranda, qué achica y qué quiere que pienses.', { per: 1, big: 1, chicos: 1, r: '¿qué agranda?' }],
-        ], 'La caricatura opina exagerando y comparando: pregunta qué agranda y qué achica.'),
-        xpHaz('hoja', 'En la caricatura hay un político gigante y gente diminuta. Subraya la **opinión**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El político se siente muy por encima de la gente.'], ['El político es muy alto en la vida real.'], ['A la gente le gusta mirar hacia arriba.']], pista: 'La caricatura no mide estaturas: el tamaño es un símbolo. ¿De qué?' }, 'El tamaño simboliza poder y distancia.')],
-    ],
-    despues: [
-      ['Más difícil: qué sostiene un discurso',
-        xpMira('hoja', 'Un paso más: en un discurso se mezclan **datos**, citas famosas y ataques. Solo unos sostienen la propuesta.', { paras: [['«Como dijo un premio Nobel, la educación lo cambia todo».'], ['«El año pasado, 3 de cada 10 jóvenes de las veredas dejaron el colegio».'], ['«Mi rival nunca estudió en un colegio público».'], ['«Por eso propongo transporte escolar gratis en las veredas».']] }, [
-          ['Citar a un famoso adorna, pero no prueba la propuesta.', { luz: [0], nota: { 0: 'autoridad' } }],
-          ['Este es un dato que se puede revisar: sí es una razón.', { luz: [1], nota: { 1: 'dato' } }],
-          ['Esto ataca a la persona; no discute la idea.', { luz: [2], nota: { 2: 'ataque' } }],
-          ['Esta es la propuesta: el dato le da apoyo; la cita y el ataque, no.', { luz: [3], nota: { 3: 'propuesta' } }],
-          ['Trampa: aceptar una idea solo porque la dijo alguien importante.', {}],
-        ], 'Solo los datos revisables apoyan la propuesta; citas famosas y ataques no la prueban.'),
-        xpHaz('hoja', 'Subraya la frase que **sí** da una razón revisable.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['«Un gran pensador estaría de acuerdo conmigo».'], ['«En el barrio hay un solo médico para 9 000 personas».'], ['«Mis rivales son unos mentirosos».']], pista: 'Una razón revisable se puede contar o comprobar. Las otras se apoyan en alguien.' }, 'Médicos y personas se pueden contar.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: **¿qué critica la caricatura?** La respuesta junta la imagen con la frase.', { letras: ['A', 'B', 'C', 'D'], paras: [['Que la publicidad oficial dice lo contrario de lo que se ve.'], ['Que todos los ríos del país están sucios.'], ['Que los carteles de la orilla son feos.'], ['Que la gente no debe bañarse en el río.']] }, [
-          ['La imagen: un río lleno de basura y un cartel que dice «Río limpio, gracias a nosotros».', {}],
-          ['Esta generaliza: el dibujo muestra un río, no todos.', { luz: [1], nota: { 1: 'generaliza' } }],
-          ['Esta se queda en lo literal: no habla del choque.', { luz: [2], nota: { 2: 'literal' } }],
-          ['Esta da un consejo que el dibujo no da.', { luz: [3], nota: { 3: 'fuera' } }],
-          ['La frase choca con la escena: critica la propaganda que no cumple.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'En la caricatura, la crítica está en el choque entre lo que se dice y lo que se ve.'),
-      xpHaz('hoja', 'Un candidato dice: «O aprueban mi plan, o el barrio se hunde en el caos». Subraya la **estrategia** que usa.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Da un dato verificable sobre el barrio.'], ['Presenta solo dos salidas, como si no hubiera otras.'], ['Cita a una autoridad reconocida.'], ['Reconoce los argumentos de su rival.']], pista: 'Cuenta las salidas que deja la frase. ¿Hay de verdad solo esas?' }, 'Es una falsa elección: deja solo dos caminos.')],
-    cierre: 'Qué exagera, con qué choca la frase y qué queda cuando quitas citas famosas y ataques.',
-  });
-}
-;
-//#archivo js/explora-icf-sc-5.js
-// Preicfes · Sociales y Ciudadanas, mundo 5 «Problemas Complejos» (Explora, escena «hoja»). Casos propios.
-xpLec('icf-sc-sistemico-1', [
-  ['Detonante y fondo',
-    xpMira('hoja', 'Empecemos por la idea: algo **dispara** el hecho y algo lo **venía preparando**.', { letras: ['A', 'B', 'C', 'D'], paras: [['Un bombillo se fundió y hubo protesta.'], ['Llevaban un año sin alumbrado en la cuadra.'], ['Hubo tres robos ese mes.'], ['Nadie respondía las cartas.']] }, [
-      ['El bombillo fue lo último: el detonante.', { luz: [0], nota: { 0: 'detonante' } }],
-      ['Un año a oscuras lo venía preparando.', { luz: [1], nota: { 1: 'de fondo' } }],
-      ['Los robos también pesaban.', { luz: [2], nota: { 2: 'de fondo' } }],
-      ['Y que nadie respondiera.', { luz: [3], nota: { 3: 'de fondo' } }],
-      ['Cambiar solo el bombillo no resuelve el fondo.', { luz: [0] }],
-    ], 'El detonante dispara; las causas de fondo explican.'),
-    xpHaz('hoja', 'Una fábrica estalló por una chispa. Subraya la causa **de fondo**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La chispa'], ['Años sin revisar los tanques'], ['El ruido del estallido']], pista: 'Busca lo que venía de tiempo atrás.' }, 'La chispa dispara; la falta de revisión lo preparó.')],
-  ['En cadena y en círculo',
-    xpMira('hoja', 'Segunda idea: una consecuencia puede ser **causa** de otra, y volver al principio.', { paras: [['Baja la venta de una panadería.'], ['Despide a dos personas.'], ['Ellas compran menos en el barrio.'], ['Bajan más las ventas.']] }, [
-      ['Primero baja la venta.', { luz: [0], nota: { 0: 'causa' } }],
-      ['Por eso despide a dos personas.', { luz: [1], nota: { 1: 'consecuencia' } }],
-      ['Y ese despido causa otra cosa.', { luz: [1, 2], nota: { 2: 'y otra más' } }],
-      ['Que vuelve a bajar las ventas: un círculo.', { luz: [3, 0], nota: { 3: 'vuelve al inicio' } }],
-      ['Para romperlo basta con cambiar un punto.', {}],
-    ], 'Sigue las flechas: algunas vuelven al comienzo.'),
-    xpHaz('hoja', 'Pon al margen el orden de la cadena.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['primero', 'segundo', 'tercero'], meta: [2, 0, 1], paras: [['Los niños faltan a clase.'], ['Se daña el puente.'], ['El bus deja de pasar.']], pista: 'Alguna no va ahí: ¿qué tuvo que pasar antes?' }, 'Se daña el puente, el bus no pasa y los niños faltan.')],
-  ['Juntas no es por',
-    xpMira('hoja', 'Tercera idea: que dos cosas pasen **juntas** no prueba que una **cause** la otra.', { paras: [['En enero llegó una familia nueva.'], ['En enero subió el precio del agua.'], ['«El agua subió por ellos».'], ['Ese mes subió en todo el país.']] }, [
-      ['Dos hechos en el mismo mes.', { luz: [0, 1], nota: { 0: 'a la vez' } }],
-      ['Alguien los une sin prueba.', { luz: [2], nota: { 2: 'sin prueba' } }],
-      ['Otro dato muestra otra explicación.', { luz: [3], nota: { 3: 'otra causa' } }],
-      ['Entonces se descarta la acusación.', { tacha: [2], luz: [3] }],
-      ['Busca siempre qué más cambió.', {}],
-    ], 'Antes de culpar, busca qué más cambió y compara casos.'),
-    xpHaz('hoja', '«Desde que pintaron la escuela hay más gripa». Subraya la mejor pregunta para revisarlo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['¿Subió también en escuelas sin pintar?'], ['¿De qué color la pintaron?'], ['¿Quién la pintó?']], pista: 'Compara con un lugar donde no se hizo.' }, 'Si subió en todas, la pintura no es la causa.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Con la sequía bajó el río y hubo pelea por el agua entre dos veredas que llevaban años sin acuerdo de turnos. Subraya la causa **de fondo**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['La pelea'], ['La sequía de este año'], ['No tener acuerdo de turnos']], pista: 'La sequía disparó; ¿qué faltaba desde antes?' }, 'Sin acuerdo, cualquier sequía dispara la pelea.')],
-], 'Separa lo que dispara, sigue la cadena y no confundas junto con por.');
-
-xpLec('icf-sc-sistemico-2', [
-  ['Las dimensiones',
-    xpMira('hoja', 'Empecemos por la idea: un problema tiene varias **dimensiones** a la vez.', { letras: ['A', 'B', 'C', 'D'], paras: [['Da empleo a cien personas.'], ['Seca un humedal.'], ['Tapa un camino sagrado.'], ['Falta un permiso.']] }, [
-      ['Empleo y dinero: económica.', { luz: [0], nota: { 0: 'económica' } }],
-      ['Agua y animales: ambiental.', { luz: [1], nota: { 1: 'ambiental' } }],
-      ['Creencias y costumbres: cultural.', { luz: [2], nota: { 2: 'cultural' } }],
-      ['Permisos y normas: legal.', { luz: [3], nota: { 3: 'legal' } }],
-      ['El mismo proyecto toca las cuatro.', { luz: [0, 1, 2, 3] }],
-    ], 'Económica, ambiental, cultural, legal, política, social.'),
-    xpHaz('hoja', 'Pon al margen la dimensión.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['cultural', 'económica', 'ambiental'], meta: [2, 0, 1], paras: [['El ruido espanta las aves.'], ['Se pierde la fiesta del patrono.'], ['Sube el precio del arriendo.']], pista: 'Alguna no va ahí: ¿naturaleza, costumbres o dinero?' }, 'Aves, fiesta y arriendo: ambiental, cultural y económica.')],
-  ['Chocan',
-    xpMira('hoja', 'Segunda idea: mejorar una dimensión puede **empeorar** otra.', { paras: [['Prohibir vender en la acera:'], ['se camina mejor,'], ['pero veinte familias pierden su ingreso.']] }, [
-      ['La medida parece sencilla.', { luz: [0] }],
-      ['Mejora el uso de la calle.', { luz: [1], nota: { 1: 'mejora lo urbano' } }],
-      ['Y empeora lo económico.', { luz: [2], nota: { 2: 'empeora lo económico' } }],
-      ['No hay un bueno y un malo: hay un choque.', { luz: [1, 2] }],
-      ['Nombrarlo bien ayuda a buscar una salida.', {}],
-    ], 'Di qué mejora y qué empeora: ese es el choque.'),
-    xpHaz('hoja', 'Se cierra un parque de noche: hay menos robos, pero los jóvenes pierden su lugar. Subraya el choque.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Economía contra ambiente'], ['Seguridad contra vida social'], ['Cultura contra ley']], pista: 'Nombra lo que gana y lo que se pierde.' }, 'Gana la seguridad y pierde el encuentro de los jóvenes.')],
-  ['Ceder en cada una',
-    xpMira('hoja', 'Tercera idea: una buena salida **cede un poco** en cada dimensión.', { paras: [['Opción 1: se prohíbe todo.'], ['Opción 2: no se toca nada.'], ['Opción 3: puestos por turnos y una franja libre.']] }, [
-      ['La primera solo cuida la calle.', { luz: [0], nota: { 0: 'solo una' } }],
-      ['La segunda solo cuida el ingreso.', { luz: [1], nota: { 1: 'solo una' } }],
-      ['La tercera cuida algo de las dos.', { luz: [2], nota: { 2: 'cede en ambas' } }],
-      ['Nadie gana todo, pero se puede sostener.', { luz: [2] }],
-      ['Pregunta quién aceptaría cada opción.', {}],
-    ], 'La salida que atiende varias dimensiones dura más.'),
-    xpHaz('hoja', 'Una fábrica contamina, pero da empleo. Subraya la salida que atiende **las dos** cosas.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Cerrarla mañana'], ['Dejarla igual'], ['Darle un plazo para poner filtros']], pista: 'Busca la que cuida el aire y el trabajo.' }, 'El plazo protege el empleo y limpia el aire.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Una vía rápida acorta el viaje, pero parte en dos una reserva y un pueblo. Subraya la propuesta que atiende **más** dimensiones.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Túneles para animales y un puente peatonal'], ['Doble ancho para ir más rápido'], ['Una estatua a la entrada']], pista: 'Cuenta a cuántos afectados ayuda cada una.' }, 'Los túneles cuidan la reserva y el puente, al pueblo.')],
-], 'Nombra las dimensiones, di cuáles chocan y busca ceder en cada una.');
-
-xpLec('icf-sc-sistemico-3', [
-  ['Lo que no se busca',
-    xpMira('hoja', 'Empecemos por la idea: la gente **se acomoda**, y aparecen efectos que nadie quería.', { paras: [['Se paga por cada rata muerta.'], ['Bajan las ratas.'], ['Alguien empieza a criarlas para cobrar.']] }, [
-      ['La medida busca menos ratas.', { luz: [0], nota: { 0: 'medida' } }],
-      ['Al comienzo funciona: efecto buscado.', { luz: [1], nota: { 1: 'buscado' } }],
-      ['Pero alguien se acomoda a la regla.', { luz: [2], nota: { 2: 'no buscado' } }],
-      ['Y el resultado es lo contrario.', { luz: [2] }],
-      ['Pregunta qué hará la gente al día siguiente.', {}],
-    ], 'Efecto no buscado: lo que produce la gente al acomodarse.'),
-    xpHaz('hoja', 'Se regalan bolsas de tela y la gente las bota como si fueran de plástico. Subraya el efecto **no buscado**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Menos bolsas plásticas'], ['Más basura de tela'], ['La gente recibe bolsas']], pista: '¿Para eso se regalaron?' }, 'Nadie quería más basura.')],
-  ['Para quién',
-    xpMira('hoja', 'Segunda idea: la misma regla **pesa distinto** según quién la cargue.', { paras: [['Regla: pagar 50 mil por una cita.'], ['Para Ana es lo de un café.'], ['Para Luis es lo de tres días.'], ['Promedio: «todos pueden pagar».']] }, [
-      ['La regla es igual para los dos.', { luz: [0] }],
-      ['A Ana casi no le pesa.', { luz: [1], nota: { 1: 'pesa poco' } }],
-      ['A Luis le quita tres días de comida.', { luz: [2], nota: { 2: 'pesa mucho' } }],
-      ['El promedio esconde esa diferencia.', { luz: [3], tacha: [3] }],
-      ['Mira siempre los efectos por grupos.', { luz: [1, 2] }],
-    ], 'Pregunta a quién le pesa más y qué esconde el promedio.'),
-    xpHaz('hoja', 'Un trámite solo se puede hacer por internet. Subraya a quién le pesa **más**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['A quien tiene datos en el celular'], ['A quien trabaja con computador'], ['A quien vive en una vereda sin señal']], pista: '¿Quién no puede cumplirla?' }, 'La regla es igual, pero sin señal no se puede cumplir.')],
-  ['Medir y corregir',
-    xpMira('hoja', 'Tercera idea: una buena medida dice **qué va a medir** y se deja corregir.', { paras: [['Meta: menos accidentes.'], ['Se mide: número de multas.'], ['Se mide: heridos por mes.'], ['Si en un año no baja, se cambia.']] }, [
-      ['La meta es tener menos accidentes.', { luz: [0], nota: { 0: 'meta' } }],
-      ['Contar multas no mide accidentes.', { luz: [1], tacha: [1] }],
-      ['Contar heridos sí se acerca.', { luz: [2], nota: { 2: 'mide la meta' } }],
-      ['Y hay una regla para corregir.', { luz: [3], nota: { 3: 'se corrige' } }],
-      ['Mide lo que importa, no lo más fácil.', {}],
-    ], 'Mide la meta y decide antes cuándo corregir.'),
-    xpHaz('hoja', 'Meta: que los niños lean mejor. Subraya lo que **mide** la meta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Cuánto comprenden de un texto nuevo'], ['Cuántos libros se compraron'], ['Cuántas fotos se tomaron']], pista: 'Busca lo que habla de leer, no de comprar.' }, 'Comprar no es leer: se mide la comprensión.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Para bajar el ruido se multó a los bares. Ahora la fiesta se hace en las casas. Subraya lo que **faltó** pensar.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['De qué color era la multa'], ['Qué haría la gente después de la multa'], ['Cuántos bares había antes']], pista: 'Piensa en cómo se acomoda la gente.' }, 'El ruido no desapareció: se mudó.')],
-], 'Qué hará la gente, a quién le pesa y cómo sabremos si sirvió.');

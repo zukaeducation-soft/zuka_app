@@ -14,11 +14,11 @@
     (v.r ? X.rot(170, 194, v.r, 'oscuro') : ''), 204, 'ciudad');
 
   xpAmplia('icf-sc-constitucion-1', {
-    conecta: null,
+    conecta: 'icf-sc-bases-3',
     desde: [
       ['Desde cero: el Estado y su Constitución',
         xpMira('dibujo', 'Antes de las palabras difíciles: un **Estado** es un país organizado, y la **Constitución**, su reglamento más alto.', { dib: plaza, v: {}, alto: 204 }, [
-          ['Un Estado junta tres cosas: un territorio, su gente y unas autoridades.', { cap: 1 }],
+          ['En la lección anterior viste que un Estado junta territorio, gente y autoridades.', { cap: 1 }],
           ['La gente vive en el territorio y elige a muchas de esas autoridades.', { cap: 1, gente: 1 }],
           ['Las reglas más altas del país están escritas en un papel: la Constitución.', { cap: 1, gente: 1, doc: 1 }],
           ['La de Colombia es de 1991 y reemplazó a la de 1886.', { cap: 1, gente: 1, doc: 1, r: 'Constitución de 1991' }],
