@@ -18,11 +18,11 @@
     (v.r ? X.rot(170, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
 
   xpAmplia('icf-sc-participacion-1', {
-    conecta: 'icf-sc-constitucion-2',
+    conecta: 'icf-sc-ciudadania-2',
     desde: [
       ['Desde cero: qué es participar',
         xpMira('dibujo', 'Desde el principio: **participar** es tomar parte en las decisiones que te afectan. Votar es la forma más conocida.', { dib: votacion, v: { cole: 1 }, alto: 206 }, [
-          ['En la lección de derechos viste herramientas para reclamar; participar también es un derecho.', { cole: 1 }],
+          ['Ya viste que la Registraduría organiza las elecciones; votar es la forma más conocida de participar.', { cole: 1 }],
           ['Participar es tomar parte en lo que se decide sobre tu barrio o tu país.', { cole: 1, gente: 1 }],
           ['Votar es lo más conocido: en el colegio del barrio se arma la fila y la urna.', { cole: 1, gente: 1, urna: 1, e: 0.2 }],
           ['Si eliges a quien decide por ti, es democracia representativa.', { cole: 1, gente: 1, urna: 1, e: 1, r: 'representativa' }],

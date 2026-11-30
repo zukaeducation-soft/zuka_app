@@ -8505,6 +8505,241 @@ xpLec('icf-sc-constitucion-2', [
   });
 }
 ;
+//#archivo js/explora-icf-sc-ciudadania.js
+// Preicfes · Sociales y Ciudadanas · mundo base «Derechos y Diversidad» (spec 2026-11-30-preicfes-sc-ciudadania):
+// explicación de cada lección, desde cero y paso a paso, con ilustraciones XLAB (la petición de Camila, los niveles del Estado y la
+// pared de saludos del museo). Los «Tu turno» se hacen sobre la escena (fichas y notas al margen); solo la práctica del examen es
+// A–D. Ejemplos propios, distintos de los de los ejercicios (js/courses/preicfes-sc-ciudadania.js).
+{
+  const X = XLAB, ABCD = ['A', 'B', 'C', 'D'];
+  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 96, et: e }));
+  const n = v => Math.round(v * 10) / 10;
+  const T = (x, y, s, c = '#3b2a12', tam = 10, a = 'middle', peso = 600) => `<text x="${n(x)}" y="${n(y)}" fill="${c}" font-size="${tam}" font-weight="${peso}" style="text-anchor:${a};font-family:Jost,system-ui,sans-serif">${s}</text>`;
+
+  // La ventanilla: el colegio, quien pide, la carta y quien atiende. v { cole, pide, carta, atiende, r }
+  const ventanilla = v => X.foto(
+    (v.cole ? X.edificio(262, 166, 120, v.cole === 'hospital' ? 'hospital' : 'colegio') : '') +
+    (v.carta ? X.documento(14, 14, 120, 88, ['Señores:', 'solicito la', 'copia pedida.'], { titulo: 'Petición' }) : '') +
+    (v.pide ? X.persona(150, 180, 0.85, '#3f6fb5', typeof v.pide === 'string' ? { cartel: v.pide } : {}) : '') +
+    (v.atiende ? X.persona(214, 180, 0.85, '#7a4fb5', typeof v.atiende === 'string' ? { cartel: v.atiende } : {}) : '') +
+    (v.r ? X.rot(170, 196, v.r, 'oscuro') : ''), 210, 'ciudad');
+
+  // Los niveles del Estado: tres franjas que aparecen; en cada una, quien gobierna y quien hace las normas. v { k, nor, r }
+  const NIV = [['Nación', 'presidente', 'Congreso · leyes'], ['Departamento', 'gobernador', 'asamblea · ordenanzas'], ['Municipio', 'alcalde', 'concejo · acuerdos']];
+  const niveles = v => {
+    let s = '';
+    NIV.forEach(([t, a, b], i) => {
+      if (i >= Math.round(v.k)) return;
+      const y = 24 + i * 52, w = 300 - i * 50, x = 170 - w / 2;
+      s += `<rect x="${n(x)}" y="${y}" width="${n(w)}" height="44" rx="6" fill="${['#e9d9a6', '#dcc98f', '#cdb877'][i]}" stroke="#7a5b2a"/>` + T(170, y + 18, t, '#3b2a12', 12, 'middle', 700) +
+        T(170, y + 35, v.nor ? `${a} · ${b}` : a, '#5d4a2a', 10);
+    });
+    return X.foto(s + (v.r ? X.rot(170, 196, v.r, 'oscuro') : ''), 210, 'papel');
+  };
+
+  // La pared de saludos: tarjetas con el nombre de cada lengua y personas que la miran. v { k, gente, r }
+  const LENG = ['castellano', 'wayuunaiki', 'creole', 'palenquero', 'nasa yuwe'];
+  const pared = v => X.foto(
+    LENG.slice(0, Math.round(v.k)).map((t, i) => X.documento(14 + (i % 3) * 106, 14 + Math.floor(i / 3) * 62, 96, 54, ['un saludo'], { titulo: t })).join('') +
+    (v.gente ? X.persona(70, 190, 0.7, '#3f6fb5') + X.persona(160, 192, 0.75, '#b5873f') + X.persona(250, 190, 0.72, '#3f9b6a') : '') +
+    (v.r ? X.rot(170, 200, v.r, 'oscuro') : ''), 214, 'ciudad');
+
+  // Valores de partida: todo lo que un momento cambia existe desde el principio.
+  const VV = o => ({ cole: 0, pide: 0, carta: 0, atiende: 0, r: '', ...o });
+  const NV = o => ({ k: 0, nor: 0, r: '', ...o });
+  const PV = o => ({ k: 0, gente: 0, r: '', ...o });
+
+  // ---------------------------------------------------------------------------------------- 1 · derecho, deber o favor
+  xpLec('icf-sc-ciudadania-1', [
+    ['Derecho, deber o favor',
+      xpMira('hoja', 'Tres palabras que se confunden: **derecho**, **deber** y **favor**. La diferencia está en quién está obligado.', { paras: [['Que el hospital público atienda una urgencia.'], ['Respetar la fila del bus.'], ['Que un amigo te preste su cuaderno.']] }, [
+        ['La urgencia se puede exigir: es un derecho.', { luz: [0], nota: { 0: 'derecho' } }],
+        ['Respetar la fila es una obligación de cada uno: es un deber.', { luz: [1], nota: { 1: 'deber' } }],
+        ['Nadie obliga al amigo a prestar el cuaderno: es un favor.', { luz: [2], nota: { 2: 'favor' } }],
+        ['Un derecho se exige; un deber se cumple; un favor se agradece.', {}],
+        ['Ojo con el lado desde el que miras: lo que te deben es tu derecho; lo que te toca, tu deber.', {}],
+      ], 'Un derecho se exige, un deber se cumple y un favor se agradece.'),
+      xpHaz('hoja', 'Pon al margen qué es cada cosa.', { modo: 'margen', rotulos: ['favor', 'derecho', 'deber'], meta: [1, 2, 0], paras: [['Que el colegio público te reciba.'], ['Cuidar el agua del barrio.'], ['Que tu prima te lleve en su moto.']], pista: 'Pregúntate quién está obligado: tú, alguien contigo o nadie.' }, 'Que te reciban es un derecho, cuidar el agua es un deber y que te lleven es un favor.')],
+    ['Un derecho se exige',
+      xpMira('dibujo', 'Si alguien te niega un derecho, no tienes que pedirlo como favor: lo **reclamas**.', { dib: ventanilla, v: VV({ cole: 'hospital' }), alto: 210 }, [
+        ['Un señor pide en el hospital público la historia clínica de su hija.', { cole: 'hospital', pide: 1, atiende: 1, r: 'pide la historia clínica' }],
+        ['Le responden que vuelva cuando haya tiempo.', { cole: 'hospital', pide: 1, atiende: 'otro día', r: '«vuelva otro día»' }],
+        ['Él no ruega: escribe una petición respetuosa.', { cole: 'hospital', pide: 1, atiende: 1, carta: 1, r: 'derecho de petición' }],
+        ['La entidad está obligada a responder. Si un derecho fundamental sigue en peligro, está la tutela.', { cole: 'hospital', pide: 1, atiende: 1, carta: 1, r: 'responder es su deber' }],
+      ], 'Un derecho se reclama con herramientas como el derecho de petición o la tutela; no se ruega.'),
+      xpHaz('hoja', 'Pon al margen si cada cosa se agradece o se exige.', { modo: 'margen', rotulos: ['se exige', 'se agradece'], meta: [1, 0], paras: [['Que una amiga te comparta su almuerzo.'], ['Recibir respuesta a tu petición.']], pista: 'Si alguien está obligado a hacerlo, se exige.' }, 'Compartir el almuerzo es un favor y se agradece; recibir respuesta es tu derecho y se exige.')],
+    ['Derechos y deberes van juntos',
+      xpMira('hoja', 'A cada derecho le corresponde el **deber** de alguien. Y quien tiene un derecho también tiene deberes.', { paras: [['Derecho a estudiar', '→', 'deber del Estado de dar cupo.'], ['Derecho a un ambiente sano', '→', 'deber de no botar basura al río.']] }, [
+        ['Tu derecho a estudiar obliga al Estado a darte un cupo.', { luz: [0, 2], nota: { 0: 'derecho → deber' } }],
+        ['Tu derecho a un ambiente sano viene con el deber de cuidarlo.', { luz: [3, 5], nota: { 1: 'derecho → deber' } }],
+        ['Por eso no hay derechos sueltos: siempre hay alguien a quien le toca algo.', {}],
+        ['Y quien tiene derechos también tiene deberes con los demás.', {}],
+      ], 'A cada derecho le corresponde un deber, de una autoridad o de cada persona.'),
+      xpHaz('fichas', 'Pon a cada derecho el deber que va con él.', { slots: fila('derecho a un ambiente sano', 'derecho a ser atendido en el hospital'), fichas: ['no botar basura al río', 'atender sin demoras injustas', 'prestar el carro', 'saludar a todos'], meta: ['no botar basura al río', 'atender sin demoras injustas'], alto: 96, pista: 'Piensa qué tiene que hacer alguien para que ese derecho se cumpla.' }, 'El ambiente sano exige no contaminar; ser atendido exige que el hospital atienda.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Clasifica lo que pasó en el barrio.', { slots: fila('derecho', 'deber', 'favor'), fichas: ['recibir respuesta', 'cuidar el parque', 'que un vecino te preste sal', 'botar basura'], meta: ['recibir respuesta', 'cuidar el parque', 'que un vecino te preste sal'], alto: 96, pista: 'Se exige, se cumple o se agradece.' }, 'Recibir respuesta es un derecho, cuidar el parque es un deber y que un vecino preste sal es un favor.')],
+  ], 'Un derecho se exige, un deber se cumple y un favor se agradece; derechos y deberes van juntos.');
+
+  xpAmplia('icf-sc-ciudadania-1', {
+    conecta: 'icf-sc-constitucion-2',
+    desde: [
+      ['Desde cero: qué es un derecho',
+        xpMira('dibujo', 'Un **derecho** es algo que una persona puede **exigir** porque una norma se lo reconoce.', { dib: ventanilla, v: VV({}), alto: 210 }, [
+          ['En la lección de mecanismos viste la petición y la tutela. Aquí veremos qué se puede exigir.', { cole: 1 }],
+          ['Una estudiante va al colegio: tiene derecho a estudiar.', { cole: 1, pide: 1, r: 'derecho a estudiar' }],
+          ['Ese derecho no depende de que alguien sea amable: una norma se lo reconoce.', { cole: 1, pide: 1, atiende: 1, r: 'lo reconoce una norma' }],
+          ['Por eso se puede exigir, incluso por escrito.', { cole: 1, pide: 1, atiende: 1, carta: 1, r: 'se puede exigir' }],
+        ], 'Un derecho es algo que se puede exigir porque una norma lo reconoce.'),
+        xpHaz('fichas', 'Pon en cada lugar lo que corresponde.', { slots: fila('lo puedes exigir', 'lo debes cumplir'), fichas: ['que te atiendan en urgencias', 'respetar a los demás', 'que te regalen un dulce', 'ganar siempre'], meta: ['que te atiendan en urgencias', 'respetar a los demás'], alto: 96, pista: 'Un derecho se exige; un deber se cumple. Un regalo no es ninguno de los dos.' }, 'La atención de urgencias se exige; respetar a los demás se cumple.')],
+    ],
+    despues: [
+      ['Más difícil: los derechos tienen límites',
+        xpMira('hoja', 'Tener un derecho no permite todo: los derechos de una persona **terminan donde empiezan** los de los demás.', { paras: [['Opinar en la asamblea del colegio.'], ['Poner música a todo volumen a medianoche.']] }, [
+          ['Opinar en la asamblea es usar el derecho a expresarse.', { luz: [0], nota: { 0: 'usa su derecho' } }],
+          ['La música a medianoche también parece libertad…', { luz: [1] }],
+          ['…pero pisa el derecho de los vecinos a descansar: se pasa del límite.', { luz: [1], nota: { 1: 'se pasa' } }],
+          ['La pregunta clave: ¿esto afecta el derecho de otra persona?', {}],
+        ], 'Un derecho se usa sin pisar los derechos de los demás.'),
+        xpHaz('hoja', 'Pon al margen si cada persona usa su derecho o se pasa del límite.', { modo: 'margen', rotulos: ['se pasa del límite', 'usa su derecho'], meta: [1, 0], paras: [['Publicar una opinión sobre la tienda del barrio.'], ['Publicar mentiras sobre una compañera para humillarla.']], pista: 'Pregúntate si esa acción daña el derecho de otra persona.' }, 'Opinar es usar el derecho a expresarse; humillar con mentiras pisa los derechos de la compañera.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta si algo es un derecho, un deber o un favor, casi siempre con un caso.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Un funcionario de la alcaldía dice que contestará una petición «cuando pueda, como un favor». Según la Constitución, contestarla es:'], ['un favor que se agradece'], ['un deber de la autoridad'], ['un derecho del funcionario'], ['algo opcional']] }, [
+        ['La petición es un derecho del ciudadano: la autoridad debe responder.', { luz: [0] }],
+        ['La A y la D tratan la respuesta como si fuera voluntaria: no lo es.', { luz: [1, 4], nota: { 1: 'no es favor', 4: 'no es opcional' } }],
+        ['La C confunde a quién le toca: el derecho es del ciudadano.', { luz: [3], nota: { 3: 'al revés' } }],
+        ['Contestar es un deber de la autoridad. La B es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Si alguien está obligado a hacerlo, no es un favor: es su deber.'),
+      xpHaz('hoja', 'Un compañero se queda una hora más para explicarte una tarea. Eso es:', { modo: 'toca', letras: ABCD, meta: [3], paras: [['un derecho tuyo'], ['un deber de él'], ['una norma jurídica'], ['un favor']], pista: '¿Él está obligado a quedarse?' }, 'Nadie lo obliga: es un favor.')],
+    cierre: 'Un derecho se exige, un deber se cumple y un favor se agradece. Derechos y deberes van juntos, y cada derecho tiene un límite.',
+  });
+
+  // ----------------------------------------------------------------- 2 · el Estado completo: niveles, cortes y Registraduría
+  xpLec('icf-sc-ciudadania-2', [
+    ['Quién manda en cada nivel',
+      xpMira('dibujo', 'En cada nivel hay **quien gobierna** y **quien hace las normas**, y cada norma tiene su nombre.', { dib: niveles, v: NV({ k: 3 }), alto: 210 }, [
+        ['En la Nación gobierna el presidente; el Congreso hace las leyes.', { k: 3, nor: 1, r: 'leyes' }],
+        ['En el departamento, el gobernador; la asamblea expide ordenanzas.', { k: 3, nor: 1, r: 'ordenanzas' }],
+        ['En el municipio, el alcalde; el concejo expide acuerdos.', { k: 3, nor: 1, r: 'acuerdos' }],
+        ['Presidente, gobernadores y alcaldes se eligen por voto para cuatro años.', { k: 3, nor: 1, r: 'cuatro años' }],
+      ], 'Ley del Congreso, ordenanza de la asamblea y acuerdo del concejo.'),
+      xpHaz('hoja', 'Pon al margen qué norma expide cada corporación.', { modo: 'margen', rotulos: ['acuerdos', 'leyes', 'ordenanzas'], meta: [1, 2, 0], paras: [['El Congreso de la República'], ['La asamblea departamental'], ['El concejo municipal']], pista: 'Cada corporación tiene su propia clase de norma: recuerda la lista de la explicación.' }, 'El Congreso expide leyes, la asamblea ordenanzas y el concejo acuerdos.')],
+    ['Las altas cortes',
+      xpMira('hoja', 'Entre las **altas cortes**, tres conviene conocer primero: cada una decide un tipo de caso.', { paras: [['Corte Constitucional:', 'cuida la Constitución y revisa tutelas.'], ['Corte Suprema de Justicia:', 'la más alta en lo penal, lo civil y lo laboral.'], ['Consejo de Estado:', 'demandas contra decisiones de las autoridades.']] }, [
+        ['Si una ley parece ir contra la Constitución, decide la Corte Constitucional.', { luz: [0, 1], nota: { 0: 'la Constitución' } }],
+        ['Un delito, un contrato o un despido pueden llegar, al final, a la Corte Suprema.', { luz: [2, 3], nota: { 1: 'justicia ordinaria' } }],
+        ['Si alguien demanda una decisión de una autoridad, decide el Consejo de Estado.', { luz: [4, 5], nota: { 2: 'el Estado es parte' } }],
+        ['Pregúntate de qué se trata el caso antes de pensar en la corte.', {}],
+      ], 'Constitucional: la Constitución. Suprema: lo penal, civil y laboral. Consejo de Estado: demandas contra las autoridades.'),
+      xpHaz('hoja', 'Pon al margen qué alta corte decide cada caso.', { modo: 'margen', rotulos: ['Consejo de Estado', 'Corte Constitucional', 'Corte Suprema de Justicia'], meta: [1, 2, 0], paras: [['Una ley parece ir contra la Constitución.'], ['Un caso de un robo llega a la corte más alta de lo penal.'], ['Alguien demanda una decisión de una gobernación.']], pista: 'Primero mira de qué trata el caso: la Constitución, un delito o una decisión del Estado.' }, 'La ley dudosa va a la Corte Constitucional, el robo a la Corte Suprema y la demanda contra la gobernación al Consejo de Estado.')],
+    ['Las elecciones y los documentos',
+      xpMira('dibujo', 'Para que el voto sea confiable existe la **organización electoral**: la Registraduría y el Consejo Nacional Electoral.', { dib: ventanilla, v: VV({}), alto: 210 }, [
+        ['La Registraduría organiza las elecciones.', { pide: 1, r: 'organiza elecciones' }],
+        ['También expide la tarjeta de identidad y, a los dieciocho años, la cédula.', { pide: 'cédula', r: 'documentos de identidad' }],
+        ['El Consejo Nacional Electoral vigila a los partidos y las campañas.', { pide: 1, atiende: 'partidos', r: 'vigila partidos' }],
+        ['Ojo: las dos son electorales, pero hacen cosas distintas.', { pide: 'cédula', atiende: 'partidos', r: 'dos tareas distintas' }],
+      ], 'La Registraduría organiza elecciones y expide documentos; el Consejo Nacional Electoral vigila partidos y campañas.'),
+      xpHaz('fichas', 'Pon a cada tarea la entidad que la hace.', { slots: fila('expide la tarjeta de identidad', 'vigila a los partidos'), fichas: ['Registraduría', 'Consejo Nacional Electoral', 'Congreso', 'Corte Suprema'], meta: ['Registraduría', 'Consejo Nacional Electoral'], alto: 96, pista: 'Una entidad expide documentos y la otra mira a quienes hacen campaña.' }, 'La Registraduría expide los documentos y el Consejo Nacional Electoral vigila a los partidos.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Pon cada asunto con su autoridad. La segunda es una demanda contra una decisión de la gobernación.', { slots: fila('hueco en la calle', 'decisión demandada', 'nueva tarjeta de identidad'), fichas: ['alcaldía', 'Consejo de Estado', 'Registraduría', 'Congreso'], meta: ['alcaldía', 'Consejo de Estado', 'Registraduría'], alto: 96, pista: 'Pregúntate de qué territorio es cada asunto y de qué tipo es el caso.' }, 'El hueco a la alcaldía, la demanda al Consejo de Estado y la tarjeta a la Registraduría.')],
+  ], 'Tres niveles con su gobierno y sus normas, tres de las altas cortes, y la Registraduría para votar y tener documentos.');
+
+  xpAmplia('icf-sc-ciudadania-2', {
+    conecta: 'icf-sc-ciudadania-1',
+    desde: [
+      ['Desde cero: un Estado por niveles',
+        xpMira('dibujo', 'El Estado no es un solo edificio: está organizado en **tres niveles** territoriales.', { dib: niveles, v: NV({ k: 0 }), alto: 210 }, [
+          ['Ya sabes qué se puede exigir. Ahora veremos a quién se le exige.', { k: 0 }],
+          ['Arriba, la Nación: lo que vale para todo el país.', { k: 1, r: 'todo el país' }],
+          ['En medio, cada departamento, como Antioquia o Nariño.', { k: 2, r: 'un departamento' }],
+          ['Abajo, cada municipio, el más cercano a la gente.', { k: 3, r: 'un municipio' }],
+        ], 'Nación, departamento y municipio: tres niveles con sus propias autoridades.'),
+        xpHaz('fichas', 'Pon a quien gobierna en cada nivel.', { slots: fila('país', 'departamento', 'municipio'), fichas: ['presidente', 'gobernador', 'alcalde', 'rector', 'juez'], meta: ['presidente', 'gobernador', 'alcalde'], alto: 96, pista: 'El rector y el juez no gobiernan un territorio.' }, 'Presidente, gobernador y alcalde.')],
+    ],
+    despues: [
+      ['Más difícil: cada nivel en su asunto',
+        xpMira('dibujo', 'Un mismo problema puede ser de un nivel o de otro según **a quién afecta**.', { dib: niveles, v: NV({ k: 3 }), alto: 210 }, [
+          ['Un parque del barrio afecta a un municipio: va a la alcaldía.', { k: 3, r: 'barrio → alcaldía' }],
+          ['Una vía que une varios municipios puede ser del departamento.', { k: 3, r: 'varios municipios → gobernación' }],
+          ['Una ley para todo el país la hace el Congreso.', { k: 3, nor: 1, r: 'todo el país → Congreso' }],
+        ['Si reclamas en el nivel equivocado, te mandan a otra puerta: pregunta primero a quién afecta.', { k: 3, r: 'primero: ¿a quién afecta?' }],
+        ], 'Pregúntate a qué territorio afecta el asunto para saber a qué nivel acudir.'),
+        xpHaz('hoja', 'Pon al margen a qué autoridad le toca cada asunto.', { modo: 'margen', rotulos: ['gobernación', 'alcaldía'], meta: [1, 0], paras: [['Arreglar el parque del barrio.'], ['Arreglar una vía que une varios municipios del departamento.']], pista: '¿Afecta a un solo municipio o a varios del departamento?' }, 'El parque es del municipio; la vía entre municipios, del departamento.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta qué institución hace qué. Ojo con las que suenan parecido.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Una joven cumple dieciocho años y quiere sacar su cédula para votar. Debe acudir a:'], ['el Consejo Nacional Electoral'], ['la Corte Constitucional'], ['la Registraduría Nacional del Estado Civil'], ['la asamblea departamental']] }, [
+        ['La cédula es un documento de identidad.', { luz: [0] }],
+        ['La A suena electoral, pero vigila partidos: no expide cédulas.', { luz: [1], nota: { 1: 'vigila partidos' } }],
+        ['La B cuida la Constitución y la D expide ordenanzas.', { luz: [2, 4], nota: { 2: 'Constitución', 4: 'ordenanzas' } }],
+        ['La Registraduría expide los documentos. La C es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
+      ], 'Para cada institución, recuerda su tarea: la Registraduría expide documentos y organiza elecciones.'),
+      xpHaz('hoja', 'Un vecino cree que una ley va contra la Constitución. Puede demandarla ante:', { modo: 'toca', letras: ABCD, meta: [0], paras: [['la Corte Constitucional'], ['la Registraduría'], ['el concejo municipal'], ['la alcaldía']], pista: '¿Qué corte cuida la Constitución?' }, 'La Corte Constitucional decide si una ley va contra la Constitución.')],
+    cierre: 'Tres niveles con su gobierno, tres de las altas cortes y la Registraduría para votar y tener documentos.',
+  });
+
+  // -------------------------------------------------------------------------------------------------- 3 · un país diverso
+  xpLec('icf-sc-ciudadania-3', [
+    ['Los grupos étnicos',
+      xpMira('hoja', 'El Estado reconoce **grupos étnicos** con historia, costumbres y, a veces, lengua propias.', { paras: [['Pueblos indígenas,', 'como los wayuu, los nasa o los emberá.'], ['Comunidades negras o afrocolombianas,', 'sobre todo en el Pacífico y el Caribe.'], ['Raizales, palenqueros y pueblo Rrom.']] }, [
+        ['Hay más de cien pueblos indígenas, cada uno con su historia.', { luz: [0, 1], nota: { 0: 'indígenas' } }],
+        ['Las comunidades negras viven en muchas regiones, sobre todo en las costas.', { luz: [2, 3], nota: { 1: 'afrocolombianas' } }],
+        ['Los raizales son del archipiélago, los palenqueros de San Basilio y el pueblo Rrom es el gitano.', { luz: [4], nota: { 2: 'tres grupos más' } }],
+        ['Todos son colombianos y todos tienen los mismos derechos.', { luz: [0, 2, 4] }],
+      ], 'Grupos étnicos: indígenas, afrocolombianos, raizales, palenqueros y pueblo Rrom.'),
+      xpHaz('hoja', 'Pon al margen de qué grupo se habla en cada oración.', { modo: 'margen', rotulos: ['raizales', 'palenqueros', 'pueblos indígenas'], meta: [1, 2, 0], paras: [['Viven en San Basilio de Palenque.'], ['Tienen resguardos, como los wayuu de La Guajira.'], ['Viven en el archipiélago de San Andrés.']], pista: 'Fíjate en el lugar: el archipiélago, San Basilio o un resguardo.' }, 'San Basilio es de los palenqueros, los resguardos de los indígenas y el archipiélago de los raizales.')],
+    ['Las lenguas',
+      xpMira('dibujo', 'En Colombia se hablan muchas lenguas. El **castellano** es oficial en todo el país; las demás, en sus territorios.', { dib: pared, v: PV({ k: 1 }), alto: 214 }, [
+        ['El castellano sirve en todo el país.', { k: 1, r: 'oficial en todo el país' }],
+        ['El wayuunaiki es oficial en el territorio wayuu.', { k: 2, r: 'oficial en su territorio' }],
+        ['El creole en San Andrés y la lengua palenquera en San Basilio.', { k: 4, r: 'creole y palenquero' }],
+        ['Y más de sesenta lenguas indígenas, como el nasa yuwe del Cauca.', { k: 5, gente: 1, r: 'muchas lenguas' }],
+      ], 'El castellano es oficial en todo el país y las lenguas de los grupos étnicos, en sus territorios.'),
+      xpHaz('fichas', 'Pon cada lengua donde es oficial.', { slots: fila('en todo el país', 'solo en su territorio'), fichas: ['castellano', 'nasa yuwe', 'portugués', 'francés'], meta: ['castellano', 'nasa yuwe'], alto: 96, pista: 'El portugués y el francés no son lenguas oficiales de Colombia.' }, 'El castellano en todo el país; el nasa yuwe, en su territorio.')],
+    ['Derechos de los grupos étnicos',
+      xpMira('hoja', 'La diversidad trae **derechos concretos**: territorios colectivos y la **consulta previa**.', { paras: [['Resguardo:', 'territorio indígena de la comunidad, que no se vende.'], ['Título colectivo:', 'tierras de una comunidad negra, de todos.'], ['Consulta previa:', 'se pregunta antes de un proyecto en el territorio.']] }, [
+        ['El resguardo es de toda la comunidad indígena: no se puede vender.', { luz: [0, 1], nota: { 0: 'resguardo' } }],
+        ['Las comunidades negras pueden tener títulos colectivos sobre sus tierras.', { luz: [2, 3], nota: { 1: 'título colectivo' } }],
+        ['Antes de una mina o una represa en su territorio, hay que consultar al grupo.', { luz: [4, 5], nota: { 2: 'consulta previa' } }],
+        ['Son derechos de las comunidades, no favores del gobierno.', {}],
+      ], 'Resguardos, títulos colectivos y consulta previa protegen a los grupos étnicos.'),
+      xpHaz('hoja', 'Pon al margen qué derecho se nombra en cada caso.', { modo: 'margen', rotulos: ['resguardo', 'consulta previa'], meta: [1, 0], paras: [['Antes de una represa en un territorio indígena, se pregunta a la comunidad.'], ['Una tierra que es de toda la comunidad indígena y no se vende.']], pista: '¿Es preguntar antes o es la tierra de la comunidad?' }, 'Preguntar antes de la represa es la consulta previa; la tierra de la comunidad es el resguardo.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Una escuela del Vaupés quiere enseñar a leer en tucano y en castellano. Pon lo que dice la Constitución.', { slots: fila('¿puede hacerlo?'), fichas: ['sí puede', 'no puede', 'solo con permiso del Congreso'], meta: ['sí puede'], alto: 96, pista: 'Recuerda dónde son oficiales las lenguas de los grupos étnicos.' }, 'Sí: el tucano es oficial en su territorio, así que la escuela puede enseñar en las dos lenguas.')],
+  ], 'Colombia es pluriétnica y multicultural: grupos étnicos con lenguas oficiales en sus territorios, tierras colectivas y consulta previa.');
+
+  xpAmplia('icf-sc-ciudadania-3', {
+    conecta: 'icf-sc-ciudadania-2',
+    desde: [
+      ['Desde cero: qué es la diversidad',
+        xpMira('dibujo', 'Colombia es un país **pluriétnico** y **multicultural**: muchos pueblos y muchas formas de vivir en un mismo Estado.', { dib: pared, v: PV({}), alto: 214 }, [
+          ['El Estado tiene niveles e instituciones. Ahora miramos a su gente.', { gente: 1 }],
+          ['Pluriétnico: viven varios pueblos con historias propias.', { gente: 1, r: 'varios pueblos' }],
+          ['Multicultural: conviven muchas formas de vivir, de creer y de hablar.', { gente: 1, k: 3, r: 'muchas culturas' }],
+          ['La Constitución reconoce y protege esa diversidad.', { gente: 1, k: 5, r: 'se reconoce y se protege' }],
+        ], 'Pluriétnico: varios pueblos. Multicultural: muchas formas de vivir. La Constitución protege esa diversidad.'),
+        xpHaz('fichas', 'Pon cada palabra con lo que significa.', { slots: fila('pluriétnico', 'multicultural'), fichas: ['varios pueblos', 'muchas formas de vivir', 'muchas ciudades', 'una sola lengua'], meta: ['varios pueblos', 'muchas formas de vivir'], alto: 96, pista: '«Étnico» habla de pueblos; «cultural», de formas de vivir.' }, 'Pluriétnico: varios pueblos. Multicultural: muchas formas de vivir.')],
+    ],
+    despues: [
+      ['Más difícil: igualdad sin discriminación',
+        xpMira('hoja', 'Reconocer la diversidad también es **no discriminar**: nadie vale menos por su origen, su lengua o su religión.', { paras: [['Un hospital atiende a un anciano en su propia lengua.'], ['Una tienda no contrata a alguien por su acento costeño.']] }, [
+          ['Atender al anciano en su lengua respeta la igualdad.', { luz: [0], nota: { 0: 'respeta' } }],
+          ['No contratar a alguien por su acento es tratarlo peor por su origen.', { luz: [1], nota: { 1: 'discrimina' } }],
+          ['La pregunta clave: ¿se trata distinto a alguien por quién es?', {}],
+          ['La Constitución dice que todas las personas nacen libres e iguales.', { luz: [0, 1] }],
+        ], 'Discriminar es tratar peor a alguien por su origen, su lengua o su religión; la Constitución lo prohíbe.'),
+        xpHaz('hoja', 'Pon al margen si cada caso respeta la igualdad o discrimina.', { modo: 'margen', rotulos: ['discrimina', 'respeta la igualdad'], meta: [1, 0], paras: [['Un colegio ofrece clases en castellano y en la lengua de la comunidad.'], ['Un bus no deja subir a una familia por su ropa tradicional.']], pista: '¿Alguien recibe un trato peor por quién es?' }, 'Las clases en dos lenguas respetan la igualdad; negar el bus por la ropa tradicional discrimina.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta por los derechos de los grupos étnicos y por la igualdad.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Una empresa quiere construir una represa que inundaría parte de un territorio afrocolombiano. Antes de hacerlo debe:'], ['pedir permiso solo al alcalde'], ['consultar previamente a la comunidad'], ['comprar las tierras a una persona'], ['avisar después de construir']] }, [
+        ['El proyecto afecta a un grupo étnico en su territorio.', { luz: [0] }],
+        ['La A deja por fuera a la comunidad y la D llega tarde.', { luz: [1, 4], nota: { 1: 'sin la comunidad', 4: 'tarde' } }],
+        ['La C olvida que esas tierras son colectivas.', { luz: [3], nota: { 3: 'son colectivas' } }],
+        ['Hay que consultar antes. La B es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Si un proyecto afecta a un grupo étnico en su territorio, se le consulta antes.'),
+      xpHaz('hoja', 'Que en el resguardo se pueda estudiar en la lengua de la comunidad se explica porque:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['el castellano está prohibido'], ['lo decide cada profesor'], ['las lenguas étnicas son oficiales en sus territorios'], ['así lo ordena la Registraduría']], pista: '¿Dónde son oficiales las lenguas de los grupos étnicos?' }, 'Las lenguas de los grupos étnicos son oficiales en sus territorios.')],
+    cierre: 'Colombia es pluriétnica y multicultural: lenguas oficiales en sus territorios, tierras colectivas, consulta previa e igualdad.',
+  });
+}
+;
 //#archivo js/explora-icf-sc-2.js
 // Preicfes · Sociales, mundo 2 «Participación y Control» (Explora, escena «hoja»). Casos cortos propios.
 xpLec('icf-sc-participacion-1', [
@@ -8624,11 +8859,11 @@ xpLec('icf-sc-participacion-3', [
     (v.r ? X.rot(170, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
 
   xpAmplia('icf-sc-participacion-1', {
-    conecta: 'icf-sc-constitucion-2',
+    conecta: 'icf-sc-ciudadania-2',
     desde: [
       ['Desde cero: qué es participar',
         xpMira('dibujo', 'Desde el principio: **participar** es tomar parte en las decisiones que te afectan. Votar es la forma más conocida.', { dib: votacion, v: { cole: 1 }, alto: 206 }, [
-          ['En la lección de derechos viste herramientas para reclamar; participar también es un derecho.', { cole: 1 }],
+          ['Ya viste que la Registraduría organiza las elecciones; votar es la forma más conocida de participar.', { cole: 1 }],
           ['Participar es tomar parte en lo que se decide sobre tu barrio o tu país.', { cole: 1, gente: 1 }],
           ['Votar es lo más conocido: en el colegio del barrio se arma la fila y la urna.', { cole: 1, gente: 1, urna: 1, e: 0.2 }],
           ['Si eliges a quien decide por ti, es democracia representativa.', { cole: 1, gente: 1, urna: 1, e: 1, r: 'representativa' }],
@@ -8729,230 +8964,5 @@ xpLec('icf-sc-participacion-3', [
         ], 'Un buen argumento explica el porqué sin absolutos ni motivos inventados.'),
       xpHaz('hoja', 'Se quiere cambiar un artículo por **referendo**. Subraya lo correcto.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['El presidente lo decide solo, sin votación.'], ['El Congreso lo aprueba por ley y luego la gente vota el texto.'], ['Lo aprueba un juez en diez días.'], ['Basta con reunir firmas, sin votación.']], pista: 'En un referendo siempre vota la gente. Antes, alguien tiene que aprobar llevarlo a las urnas.' }, 'Ley del Congreso y voto de la gente.')],
     cierre: 'La Constitución manda; se reforma por tres caminos exigentes, y reformar no es reemplazar.',
-  });
-}
-;
-//#archivo js/explora-icf-sc-3.js
-// Preicfes · Sociales, mundo 3 «Perspectivas e Intereses» (Explora, escena «hoja»). Casos cortos propios.
-xpLec('icf-sc-perspectivas-1', [
-  ['Posición e interés',
-    xpMira('hoja', 'Empecemos por la idea: una cosa es **lo que se pide** y otra, **para qué**.', { paras: [['«¡Que cierren la discoteca!»', 'Quieren dormir.'], ['«¡Que no la cierren!»', 'Necesitan el empleo.']] }, [
-      ['Unos vecinos piden cerrarla: es su posición.', { luz: [0], nota: { 0: 'posición' } }],
-      ['¿Para qué? Para dormir: es su interés.', { luz: [1] }],
-      ['Los empleados piden lo contrario.', { luz: [2], nota: { 1: 'posición' } }],
-      ['¿Para qué? Para conservar el trabajo.', { luz: [3] }],
-      ['Las posiciones chocan; los intereses quizá no: bajar el volumen.', { luz: [1, 3] }],
-    ], 'Posición: qué pide. Interés: para qué lo pide.'),
-    xpHaz('hoja', 'Subraya el **interés** de fondo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['No al peaje.'], ['Poder llevar la cosecha sin perder plata.'], ['Que se vaya la empresa.']], pista: 'Esa dice qué se pide, no para qué.' }, 'Es la respuesta a «¿para qué?».')],
-  ['Muchos actores',
-    xpMira('hoja', 'Segunda idea: casi nunca hay **solo dos** lados.', { paras: [['Una mina quiere entrar a un pueblo.'], ['Los agricultores: temen por el agua.'], ['Los transportadores: esperan viajes.'], ['La alcaldía: quiere impuestos.'], ['Los que no han nacido: no pueden hablar.']] }, [
-      ['De aquí nace el conflicto.', { luz: [0], nota: { 0: 'de aquí parte' } }],
-      ['Unos temen perder algo.', { luz: [1], nota: { 1: 'agua' } }],
-      ['Otros esperan ganar algo.', { luz: [2], nota: { 2: 'trabajo' } }],
-      ['La autoridad también tiene su interés.', { luz: [3], nota: { 3: 'impuestos' } }],
-      ['Y hay quienes no están en la mesa.', { luz: [4], nota: { 4: 'ausentes' } }],
-    ], 'Pregunta quién gana, quién pierde, quién decide y quién falta.'),
-    xpHaz('hoja', 'Van a mover el mercado. Pon al margen el interés de cada actor.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['comprar cerca', 'vender', 'espacio para buses'], meta: [1, 0, 2], paras: [['Los puestos'], ['Las familias del barrio'], ['La secretaría de transporte']], pista: 'Alguno no va ahí: ¿quién compra, quién vende, quién ordena el tránsito?' }, 'Cada actor quiere algo distinto del mismo lugar.')],
-  ['Mismo lado, distinta razón',
-    xpMira('hoja', 'Tercera idea: se puede **coincidir** por razones distintas, y **diferir** dentro de un grupo.', { paras: [['Una bióloga: no talen, hay aves.'], ['Un hotelero: no talen, vienen turistas.'], ['Un joven: talen, quiero empleo.'], ['Otra joven: no talen, allí crecí.']] }, [
-      ['La bióloga se opone por las aves.', { luz: [0] }],
-      ['El hotelero también, pero por negocio.', { luz: [0, 1], nota: { 1: 'coincide' } }],
-      ['Un joven está a favor.', { luz: [2] }],
-      ['Otra joven, en contra.', { luz: [2, 3], nota: { 3: 'mismo grupo, distinta' } }],
-      ['No digas «los jóvenes quieren»: di cuáles.', {}],
-    ], 'Coincidir no es pensar igual, y un grupo no es una sola voz.'),
-    xpHaz('hoja', 'Subraya la frase que **generaliza** mal.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Algunos comerciantes apoyan.'], ['La mayoría de los padres duda.'], ['Los campesinos se oponen a todo.']], pista: 'Esa dice «algunos» o «la mayoría».' }, '«Los campesinos» y «todo» borran las diferencias.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un colegio prohíbe el celular. La mamá: «lo necesito para saber de él». Subraya una salida que **atienda su interés**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un teléfono en la secretaría para avisar.'], ['Prohibirlo también en la casa.'], ['Que cambie de colegio.']], pista: 'Ella no pide el celular: pide poder saber de él.' }, 'Atiende el «para qué» sin el celular.')],
-], 'Pregunta para qué, mira quiénes son y no los juntes a la fuerza.');
-
-xpLec('icf-sc-perspectivas-2', [
-  ['El lente',
-    xpMira('hoja', 'Empecemos por la idea: cada quien mira con su **cosmovisión**.', { paras: [['Un cerro.'], ['El geólogo: hay oro.'], ['La comunidad indígena: es sagrado.'], ['El alpinista: es un reto.']] }, [
-      ['Todos miran el mismo cerro.', { luz: [0], nota: { 0: 'el mismo lugar' } }],
-      ['Para el geólogo es un recurso.', { luz: [1], nota: { 1: 'recurso' } }],
-      ['Para la comunidad es un ser con el que se convive.', { luz: [2], nota: { 2: 'sagrado' } }],
-      ['Para el alpinista, una meta.', { luz: [3], nota: { 3: 'reto' } }],
-      ['La cosmovisión sale de la fe, el oficio, la edad y lo vivido.', {}],
-    ], 'Cosmovisión: la manera de ver el mundo desde la que se actúa.'),
-    xpHaz('hoja', 'Subraya la conducta que se explica por una **creencia religiosa**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Vende barato al final del día.'], ['No trabaja los sábados, su día santo.'], ['Madruga para evitar el trancón.']], pista: 'Esa se explica por dinero o por tiempo.' }, '«Día santo» muestra la creencia.')],
-  ['Prejuicio',
-    xpMira('hoja', 'Segunda idea: un **prejuicio** juzga a un grupo **antes de conocer**.', { paras: [['Los de ese barrio son peligrosos.'], ['Juan, de ese barrio, robó.'], ['En ese barrio hubo dos robos este año.']] }, [
-      ['Juzga a todos sin un hecho: prejuicio.', { luz: [0], nota: { 0: 'prejuicio' } }],
-      ['Habla de una persona y un hecho.', { luz: [1], nota: { 1: 'un hecho' } }],
-      ['Da un conteo que se puede revisar.', { luz: [2], nota: { 2: 'dato' } }],
-      ['De Juan no se sigue nada sobre los demás.', { luz: [1] }],
-      ['La pregunta: ¿qué dato lo sostiene y de cuántos?', { luz: [0] }],
-    ], 'Todo un grupo, sin conocerlo y sin datos: prejuicio.'),
-    xpHaz('hoja', 'Subraya los **dos** prejuicios.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0, 3], paras: [['Las mujeres manejan mal.'], ['Ayer hubo un choque.'], ['En mayo hubo doce multas.'], ['Los viejos no entienden nada.']], pista: 'Alguna de las subrayadas es un hecho que se puede contar.' }, 'Juzgan a todo un grupo.')],
-  ['La misma acción',
-    xpMira('hoja', 'Tercera idea: una **misma acción** puede tener motivos distintos.', { paras: [['Siembra árboles.'], ['Porque ama el bosque.'], ['Porque le descuentan impuestos.'], ['Porque su abuelo lo hacía.']] }, [
-      ['Tres personas hacen lo mismo.', { luz: [0] }],
-      ['Una, por una convicción.', { luz: [1], nota: { 1: 'ambiental' } }],
-      ['Otra, por un beneficio.', { luz: [2], nota: { 2: 'económico' } }],
-      ['Y otra, por una tradición familiar.', { luz: [3], nota: { 3: 'cultural' } }],
-      ['El examen pregunta por el motivo, no solo por la acción.', {}],
-    ], 'Busca la razón que la persona da, no la que tú supondrías.'),
-    xpHaz('hoja', 'Pon al margen el motivo de no comer carne.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['religioso', 'salud', 'cuidado animal'], meta: [1, 2, 0], paras: [['El médico se lo pidió.'], ['No quiere que sufran.'], ['Es época de ayuno en su fe.']], pista: 'Alguno no va ahí: busca médico, sufrir y fe.' }, 'La misma dieta, tres motivos.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«No lo contrato: los jóvenes son irresponsables». Subraya la mejor **crítica**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los jóvenes son mejores que los viejos.'], ['Él debería vestirse distinto.'], ['Lo juzga por su edad, sin conocer cómo trabaja.']], pista: 'Esa cae en otro prejuicio o cambia de tema.' }, 'Señala el prejuicio sin crear otro.')],
-], 'Todos llevamos lente; el prejuicio es no querer mirar.');
-
-xpLec('icf-sc-perspectivas-3', [
-  ['¿A quién deja por fuera?',
-    xpMira('hoja', 'Empecemos por la idea: toda solución **atiende** unos intereses y deja otros.', { paras: [['Problema: mucho trancón.'], ['Peaje en el centro.'], ['Más buses.'], ['Horarios escalonados.']] }, [
-      ['Un problema, varias salidas.', { luz: [0], nota: { 0: 'el problema' } }],
-      ['El peaje reduce carros, pero pesa a quien gana poco.', { luz: [1], nota: { 1: '¿y el que gana poco?' } }],
-      ['Más buses ayudan a muchos, pero cuestan.', { luz: [2], nota: { 2: '¿y el dinero?' } }],
-      ['Los horarios son baratos, si las empresas aceptan.', { luz: [3], nota: { 3: '¿y las empresas?' } }],
-      ['Para cada una: ¿quién gana y quién queda por fuera?', {}],
-    ], 'No hay solución sin alguien que pierda algo: búscalo.'),
-    xpHaz('hoja', 'Cierran una vía a los carros para dársela a las bicicletas. Subraya a quien **más** puede perjudicar.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Ciclistas'], ['Una ambulancia que usa esa vía'], ['Peatones']], pista: 'Ese gana espacio o seguridad.' }, 'La ambulancia perdería tiempo valioso.')],
-  ['¿Se puede hacer?',
-    xpMira('hoja', 'Segunda idea: una buena idea puede no ser **viable**.', { paras: [['Un hospital en cada vereda.'], ['Una lancha ambulancia.'], ['Un decreto: «prohibido enfermarse».']] }, [
-      ['El hospital ayudaría, pero no alcanza el dinero.', { luz: [0], nota: { 0: 'costo' } }],
-      ['La lancha cuesta menos y llega.', { luz: [1], nota: { 1: 'viable' } }],
-      ['El decreto no se puede cumplir.', { luz: [2], tacha: [2], nota: { 2: 'imposible' } }],
-      ['Mira costo, tiempo y quién la hace cumplir.', {}],
-      ['Viable no es perfecta: es que se puede hacer.', { luz: [1] }],
-    ], 'Viable: alcanza el dinero, el tiempo y hay quién la cumpla.'),
-    xpHaz('hoja', 'Falta agua **hoy** en una escuela. Subraya la salida que sirve **ya**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un carrotanque.'], ['Un acueducto en tres años.'], ['Una campaña para ahorrar el próximo invierno.']], pista: 'Esa sirve, pero más adelante.' }, 'Hoy hace falta agua; lo demás es de largo plazo.')],
-  ['¿La van a cumplir?',
-    xpMira('hoja', 'Tercera idea: se cumple más lo que **se construyó entre todos**.', { paras: [['Una regla impuesta: nadie la cumple.'], ['Una regla acordada: cada quien propuso.'], ['Un registro que todos pueden ver.']] }, [
-      ['Si llega desde arriba, se busca cómo evadirla.', { luz: [0], nota: { 0: 'impuesta' } }],
-      ['Si ayudaste a hacerla, la cuidas.', { luz: [1], nota: { 1: 'acordada' } }],
-      ['Y se cumple si se puede comprobar.', { luz: [2], nota: { 2: 'a la vista' } }],
-      ['Justa, hecha entre todos y comprobable.', { luz: [1, 2] }],
-      ['El examen pregunta quién la aceptaría y por qué.', {}],
-    ], 'Acordada, justa y que se pueda comprobar.'),
-    xpHaz('hoja', 'Hay basura en el parque. Subraya la salida con **más** probabilidad de cumplirse.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Un aviso que dice «prohibido».'], ['Turnos que los vecinos acordaron y publican.'], ['Multas que nadie cobra.']], pista: 'Esa no la acordó nadie o no hay quién la haga cumplir.' }, 'Acordada y a la vista.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Pescadores y bañistas usan la misma playa. Subraya la salida que atiende **a los dos**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Prohibir la pesca.'], ['Cerrar la playa.'], ['Pesca al amanecer y baño de día.']], pista: 'Esa deja por fuera a uno o a ambos.' }, 'Usan el mismo lugar a horas distintas.')],
-], 'A quién atiende, si se puede y si la van a cumplir.');
-;
-//#archivo js/explora-icf-sc-3-pasos.js
-// Preicfes · Sociales y Ciudadanas, mundo 3 «Perspectivas e Intereses», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
-// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
-{
-  const X = XLAB;
-  // Un lote con árboles que unos quieren de parque y otros de parqueadero; la alcaldía decide.
-  const lote = v => X.foto((v.arb ? X.arbol(150, 168, 0.9) + X.arbol(196, 170, 0.75) : '') +
-    (v.a ? X.persona(60, 180, 0.85, '#3f9b6a', { cartel: 'Parque sí' }) : '') + (v.b ? X.persona(250, 180, 0.85, '#b5493f', { cartel: 'Parqueo' }) : '') +
-    (v.al ? X.edificio(306, 166, 60, 'capitolio', { bandera: false }) : '') + (v.r ? X.rot(170, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
-  // Un río visto por dos personas distintas.
-  const lente = v => X.foto((v.rio ? X.rio(188, 16) : '') + (v.arb ? X.arbol(40, 168, 0.8) + X.arbol(300, 166, 0.9) : '') +
-    (v.a ? X.persona(110, 172, 0.85, '#d08a2c', { cartel: 'Represa' }) : '') + (v.b ? X.persona(226, 172, 0.85, '#6b4fa0', { cartel: 'Sagrado' }) : '') +
-    (v.r ? X.rot(170, 26, v.r, 'oscuro') : ''), 206, 'campo');
-  // Un acuerdo entre vecinos, escrito en un acta.
-  const acuerdo = v => X.foto((v.cole ? X.edificio(256, 166, 120, 'colegio') : '') +
-    (v.gente ? X.persona(110, 180, 0.82, '#3f6fb5') + X.persona(150, 182, 0.84, '#b5493f', v.cartel ? { cartel: v.cartel } : {}) : '') +
-    (v.doc ? X.documento(12, 14, 112, 84, ['1. Turnos', '2. Revisión'], { titulo: 'Acta' }) : '') + (v.r ? X.rot(170, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
-
-  xpAmplia('icf-sc-perspectivas-1', {
-    conecta: 'icf-sc-participacion-3',
-    desde: [
-      ['Desde cero: conflicto y actores',
-        xpMira('dibujo', 'Desde el principio: un **conflicto** no es una pelea a golpes. Es cuando lo que unos quieren no cabe con lo que quieren otros.', { dib: lote, v: { arb: 1 }, alto: 208 }, [
-          ['En la lección de reformas viste que las reglas protegen a quien hoy es minoría.', { arb: 1 }],
-          ['Un conflicto aparece cuando dos o más quieren cosas que no caben a la vez.', { arb: 1, a: 1 }],
-          ['Aquí, unos quieren el lote como parque y otros, como parqueadero.', { arb: 1, a: 1, b: 1 }],
-          ['Actor es todo el que gana, pierde o decide algo en el caso, como la alcaldía.', { arb: 1, a: 1, b: 1, al: 1 }],
-          ['Truco: arma en tu cabeza una tabla con tres columnas.', { arb: 1, a: 1, b: 1, al: 1, r: 'actor · qué quiere · por qué' }],
-        ], 'Conflicto: deseos que no caben a la vez. Actor: quien gana, pierde o decide. Tabla: actor, qué quiere, por qué.'),
-        xpHaz('hoja', 'En el caso del lote, subraya un **actor** que cuenta aunque no hable en la reunión.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Los niños que juegan allí cada tarde.'], ['La marca del cemento del andén.'], ['Un turista que pasó una vez.']], pista: 'Actor es quien gana o pierde algo con la decisión. ¿Quién pierde si no hay parque?' }, 'Los niños pierden su lugar de juego: son actores.')],
-    ],
-    despues: [
-      ['Más difícil: la tabla con un actor escondido',
-        xpMira('hoja', 'Un paso más: llena la tabla con un caso de **cuatro** actores y busca al que nadie nombra.', { paras: [['Pescadores: quieren el río limpio, porque viven de la pesca.'], ['Empresa minera: quiere sacar oro, porque es su negocio.'], ['Alcaldía: quiere regalías, porque con ellas hace obras.'], ['Familias río abajo: nadie las invitó a la reunión.']] }, [
-          ['Cada fila responde lo mismo: actor, qué quiere y por qué.', { luz: [0, 1, 2] }],
-          ['Pescadores y minera chocan: unos necesitan el río limpio y la otra lo puede ensuciar.', { luz: [0, 1], nota: { 0: 'choca', 1: 'choca' } }],
-          ['La alcaldía parece neutral, pero también gana con la mina.', { luz: [2], nota: { 2: 'interesada' } }],
-          ['El más fácil de olvidar: quien sufre el efecto y no está en la mesa.', { luz: [3], nota: { 3: 'ausente' } }],
-          ['Trampa común: confundir lo que alguien pide con la razón que lo mueve.', {}],
-        ], 'Con la tabla ves los choques, los intereses escondidos y a quien no está en la mesa.'),
-        xpHaz('hoja', 'Un colegio pasará su jornada a la tarde; solo se reúnen profesores y directivos. Subraya al actor **ausente**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['El rector, que convocó la reunión.'], ['Los profesores, que votaron el cambio.'], ['Las familias que trabajan de tarde y recogen a los niños.']], pista: 'Busca a quien le cambia la vida con la decisión y no estaba sentado allí.' }, 'Las familias cargan el cambio y nadie las oyó.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una pregunta típica: **¿qué actor tendría más razones para oponerse?** Usa la tabla, no tu gusto.', { letras: ['A', 'B', 'C', 'D'], paras: [['Las agencias de turismo, porque ganarían clientes.'], ['Los campesinos que siembran café allí, porque perderían dónde cultivar.'], ['Los turistas, porque les gusta el café.'], ['Todos los habitantes, porque nadie quiere cambios.']] }, [
-          ['El caso: convertir una vereda cafetera en zona de turismo de aventura.', {}],
-          ['Esta invierte el lado: las agencias ganan, así que estarían a favor.', { luz: [0], nota: { 0: 'invertida' } }],
-          ['Esta da una razón que no sale del caso.', { luz: [2], nota: { 2: 'sin razón' } }],
-          ['Esta generaliza con «todos» y «nadie».', { luz: [3], nota: { 3: 'generaliza' } }],
-          ['En la tabla, los cafeteros pierden su tierra de trabajo: ellos se oponen.', { luz: [1], nota: { 1: 'sirve' } }],
-        ], 'Pregunta quién pierde y por qué; descarta lados invertidos y generalizaciones.'),
-      xpHaz('hoja', 'Una ciudad prohíbe las ventas ambulantes en el centro para despejar andenes. Subraya el **conflicto** más probable.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Entre peatones y turistas, porque caminan distinto.'], ['Ninguno, porque la norma ya se aprobó.'], ['Entre vendedores, que pierden su ingreso, y quienes quieren andenes libres.'], ['Entre vendedores y bancos, porque cobran intereses.']], pista: 'Arma la tabla: ¿quién pierde con la norma y quién gana con ella?' }, 'Pierden los vendedores y ganan los que caminan: ahí choca.')],
-    cierre: 'Actor, qué quiere y por qué: así ves quién choca, quién gana escondido y quién falta en la mesa.',
-  });
-
-  xpAmplia('icf-sc-perspectivas-2', {
-    conecta: 'icf-sc-perspectivas-1',
-    desde: [
-      ['Desde cero: el lente de cada uno',
-        xpMira('dibujo', 'Desde el principio: dos personas pueden mirar **el mismo río** y ver cosas distintas.', { dib: lente, v: { rio: 1 }, alto: 206 }, [
-          ['En la lección de actores viste que cada uno quiere algo por una razón.', { rio: 1 }],
-          ['Esa razón sale muchas veces de cómo ve el mundo: su cosmovisión.', { rio: 1, arb: 1 }],
-          ['Para una ingeniera, el río puede ser agua para una represa.', { rio: 1, arb: 1, a: 1 }],
-          ['Para un pueblo indígena, puede ser parte sagrada de su territorio.', { rio: 1, arb: 1, a: 1, b: 1 }],
-          ['Es como unas gafas de color: todos llevamos unas, aunque no las notemos.', { rio: 1, arb: 1, a: 1, b: 1, r: 'cada quien, su lente' }],
-        ], 'Cosmovisión: el lente desde el que alguien ve el mundo y decide qué vale.'),
-        xpHaz('hoja', 'Subraya la frase que muestra una **cosmovisión** sobre la tierra.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El lote mide 300 metros cuadrados.'], ['La tierra es nuestra madre: no se vende.'], ['El bus a la vereda pasa a las seis.']], pista: 'Dos frases solo dan datos. Busca la que dice qué vale la tierra para alguien.' }, 'Ver la tierra como madre es una manera de mirar el mundo.')],
-    ],
-    despues: [
-      ['Más difícil: el prejuicio disfrazado de dato',
-        xpMira('hoja', 'Un paso más: a veces el prejuicio **trae un caso real** para parecer razonable.', { paras: [['«Los del barrio Alto no pagan: no les fíe».'], ['«Tres del barrio Alto me quedaron debiendo».'], ['«El registro dice que el 5 % de los clientes del barrio no pagó».'], ['«Hay que mirar el historial de cada cliente».']] }, [
-          ['Esta juzga a todo un barrio: prejuicio de los clásicos.', { luz: [0], nota: { 0: 'prejuicio' } }],
-          ['Esta trae casos reales, pero tres no hablan por todo un barrio.', { luz: [1], nota: { 1: 'pocos casos' } }],
-          ['Esta mira todo el grupo y muestra lo contrario: casi todos pagan.', { luz: [2], nota: { 2: 'dato' } }],
-          ['Esta juzga a cada persona por lo que hizo, no por su grupo.', { luz: [3], nota: { 3: 'sin prejuicio' } }],
-          ['Trampa: un caso cierto no vuelve justa una generalización.', {}],
-        ], 'El prejuicio se delata cuando salta de unos pocos a todos.'),
-        xpHaz('hoja', 'Subraya la frase que **generaliza** a partir de pocos casos.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['En la encuesta, 8 de cada 10 usuarios calificaron bien el servicio.'], ['Este conductor tiene tres multas por exceso de velocidad.'], ['Dos turistas extranjeros me robaron: los extranjeros son ladrones.']], pista: 'Busca el salto: unos pocos casos y después una frase sobre todo un grupo.' }, 'De dos turistas pasa a «los extranjeros»: generaliza.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una pregunta típica: **¿qué supuesto o prejuicio hay en la frase?** Busca lo que da por cierto sin decirlo.', { letras: ['A', 'B', 'C', 'D'], paras: [['Que los campesinos, como grupo, no valoran el estudio.'], ['Que el colegio cuesta demasiado dinero.'], ['Que el funcionario también es campesino.'], ['Que la vereda queda lejos de la ciudad.']] }, [
-          ['La frase: «Para qué un colegio en la vereda, si los campesinos no quieren estudiar».', {}],
-          ['Esta puede ser cierta en el mundo, pero la frase no lo supone.', { luz: [1], nota: { 1: 'no está' } }],
-          ['Esta inventa un dato que la frase no da.', { luz: [2], nota: { 2: 'inventa' } }],
-          ['Esta es otra idea razonable que no explica la frase.', { luz: [3], nota: { 3: 'otra idea' } }],
-          ['La frase supone algo de todo un grupo, sin preguntarle: ese es el prejuicio.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'El supuesto es lo que la frase necesita creer para sonar lógica.'),
-      xpHaz('hoja', 'Una empresa no contrata mujeres para manejar camiones: «no tienen la fuerza». Subraya la mejor **crítica**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Las mujeres manejan mejor que los hombres.'], ['Juzga a todas por su grupo y no mide la capacidad de cada aspirante.'], ['La empresa debería vender los camiones.'], ['Manejar camiones es un trabajo aburrido.']], pista: 'Una opción responde con otro prejuicio. Busca la que señala el error de juzgar al grupo.' }, 'Señala el prejuicio sin crear otro.')],
-    cierre: 'Todos miramos con un lente; el prejuicio salta de pocos casos a todo un grupo y se ve en lo que da por cierto.',
-  });
-
-  xpAmplia('icf-sc-perspectivas-3', {
-    conecta: 'icf-sc-perspectivas-1',
-    desde: [
-      ['Desde cero: qué es una salida',
-        xpMira('dibujo', 'Desde el principio: una **solución** es una salida que termina o baja un conflicto. Casi nunca deja a todos felices.', { dib: acuerdo, v: { cole: 1 }, alto: 208 }, [
-          ['En la lección de actores viste que cada uno quiere algo por una razón.', { cole: 1 }],
-          ['Una solución es una salida que termina o baja el conflicto.', { cole: 1, gente: 1 }],
-          ['Casi nunca todos ganan todo: cada uno cede algo.', { cole: 1, gente: 1, r: 'cada uno cede algo' }],
-          ['Se cumple más si los actores la discuten y queda por escrito.', { cole: 1, gente: 1, doc: 1 }],
-          ['Como el control del televisor: turnos acordados antes de que empiece la pelea.', { cole: 1, gente: 1, doc: 1, cartel: 'Acuerdo' }],
-        ], 'Solución: salida que baja el conflicto; se cumple más si se acuerda y cada uno cede.'),
-        xpHaz('hoja', 'Dos hermanos pelean por el único computador de la casa. Subraya la salida **acordada**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El papá lo esconde para siempre.'], ['Hacen juntos un horario por turnos y lo pegan en la nevera.'], ['El mayor lo usa porque es el mayor.']], pista: 'Dos salidas las impone alguien. Busca la que hicieron los dos.' }, 'La hicieron los dos y quedó a la vista.')],
-    ],
-    despues: [
-      ['Más difícil: lo que no se negocia',
-        xpMira('hoja', 'Un paso más: una salida es **incompatible** con un grupo si choca con algo que para él no se negocia.', { paras: [['Que la carretera pase por el sitio sagrado, con un pago al resguardo.'], ['Hacer la consulta previa con el resguardo para decidir el trazado.'], ['Que la empresa decida sola, porque es la que paga.'], ['Que no haya carretera ni otro arreglo, sin oír a nadie.']] }, [
-          ['Para el resguardo, el sitio sagrado no tiene precio: pagar no lo arregla.', { luz: [0], nota: { 0: 'incompatible' } }],
-          ['Decidir sin ellos choca con la consulta previa, que es su derecho.', { luz: [2], nota: { 2: 'excluye' } }],
-          ['Cerrarlo todo sin oír a nadie deja sin vía a quienes la necesitan.', { luz: [3], nota: { 3: 'no oye' } }],
-          ['La consulta previa busca un trazado que los dos puedan aceptar.', { luz: [1], nota: { 1: 'compatible' } }],
-          ['Trampa: creer que todo se arregla con dinero. Hay valores que no se venden.', {}],
-        ], 'Una salida es incompatible si choca con lo que un grupo considera innegociable.'),
-        xpHaz('hoja', 'Una comunidad religiosa no trabaja los sábados. Subraya la salida **incompatible** con ella.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Dejar que cambien el turno del sábado por uno del domingo.'], ['Repartir los turnos según lo que cada empleado pueda.'], ['Obligar a todos los empleados a trabajar todos los sábados.']], pista: 'Busca la salida que no le deja ningún espacio a lo que para ellos no se negocia.' }, 'Obligar el sábado choca de frente con su creencia.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: **¿qué propuesta tiene más probabilidad de ser aceptada por los dos grupos?**', { letras: ['A', 'B', 'C', 'D'], paras: [['Cerrar la cancha, porque el descanso es un derecho.'], ['Jugar hasta las 9 p. m., en un horario acordado entre vecinos y jugadores y revisado cada mes.'], ['Dejar todo igual, porque el deporte es sano.'], ['Que los vecinos se muden a otro barrio.']] }, [
-          ['El caso: los vecinos quieren dormir y unos jugadores usan de noche una cancha iluminada.', {}],
-          ['Esta suena justa, pero solo atiende a los vecinos.', { luz: [0], nota: { 0: 'un lado' } }],
-          ['Esta también suena bien, pero solo atiende a los jugadores.', { luz: [2], nota: { 2: 'un lado' } }],
-          ['Esta no se puede cumplir: no es viable.', { luz: [3], nota: { 3: 'inviable' } }],
-          ['Acordada por los dos, con límite y revisión: atiende a ambos.', { luz: [1], nota: { 1: 'sirve' } }],
-        ], 'La salida que dura atiende a los dos lados, se puede cumplir y se revisa.'),
-      xpHaz('hoja', 'En un pueblo turístico falta agua en verano; hoteles y campesinos la necesitan. Subraya la salida que atiende **a los dos**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Darles toda el agua a los hoteles, que traen dinero.'], ['Prohibir el turismo para siempre.'], ['Que cada uno saque lo que pueda.'], ['Cupos y turnos acordados en un comité de hoteles y campesinos.']], pista: 'Descarta las que dejan a un grupo sin nada o que nadie controla.' }, 'Cupos acordados entre los dos grupos.')],
-    cierre: 'A quién atiende, si choca con algo innegociable, si se puede cumplir y si la acordaron todos.',
   });
 }

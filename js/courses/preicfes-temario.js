@@ -35,7 +35,7 @@ const PI_TEMARIO = {
   sociales: [
     ['icf-sc-bases', 'Tiempo, Mapa y Estado', ['Siglos, décadas y líneas de tiempo', 'El mapa de Colombia', 'Norma, autoridad y Estado'], 'pensamiento social'],
     ['icf-sc-constitucion', 'Constitución y Estado', ['Estado social de derecho y ramas del poder', 'Derechos y mecanismos de protección'], 'Pensamiento social'],
-    ['icf-sc-ciudadania', 'Derechos, Deberes y Diversidad', ['Derecho, deber o favor', 'El Estado completo: niveles, cortes y Registraduría', 'Un país diverso'], 'pensamiento social'],
+    ['icf-sc-ciudadania', 'Derechos y Diversidad', ['Derecho, deber o favor', 'El Estado completo: niveles, cortes y Registraduría', 'Un país diverso'], 'pensamiento social'],
     ['icf-sc-participacion', 'Participación y Control', ['Voto y mecanismos de participación', 'Organismos de control', 'Reformar la Constitución'], 'Pensamiento social'],
     ['icf-sc-modelos', 'Modelos para Decidir', ['Conceptos básicos', 'Modelos y decisiones públicas'], 'Pensamiento reflexivo y sistémico'],
     ['icf-sc-geografia', 'Territorio y Ambiente', ['Regiones, mapas y población', 'Recursos, ambiente y desarrollo'], 'Pensamiento social'],

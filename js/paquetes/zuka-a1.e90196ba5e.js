@@ -1504,6 +1504,10 @@ const WORLDS = (() => {
     'icf-lc-estructura': { name: 'Cómo se Arma un Texto', art: plate('icf-lc-estructura', TEAL, `
       ${[16, 32, 48].map((y, i) => L(`M58 ${y}h44v12H58z`, i === 1 ? TEAL : INK, i === 1 ? 1.3 : .9) + L(`M64 ${y + 6}h${i === 1 ? 24 : 32}`, INK, .6)).join('')}
       ${A(80, 28, 80, 32, TEAL, .9)}${A(80, 44, 80, 48, TEAL, .9)}${T(30, 40, 'pero', TEAL, 6.5)}${T(130, 40, 'por eso', INK, 6)}`) },
+    'icf-sc-ciudadania': { name: 'Derechos y Diversidad', art: plate('icf-sc-ciudadania', TEAL, `
+      ${L('M48 24h26v34H48z', INK, .9)}${L('M52 32h18M52 40h18M52 48h12', INK, .5)}${T(61, 20, 'derecho', TEAL, 5)}
+      ${L('M86 58h28M90 50h20M94 42h12', INK, .9)}${F('M86 50h28v8H86z', TEAL, .25)}
+      ${[30, 132].map((x, i) => D(x, 40, 3, i ? TEAL : INK)).join('')}${T(30, 54, 'deber', INK, 5)}${T(132, 54, 'diverso', TEAL, 5)}`) },
     'icf-sc-participacion': { name: 'Participación y Control', art: plate('icf-sc-participacion', TEAL, `
       ${L('M60 36h40v28H60z', INK, 1.1)}${L('M72 36h16', TEAL, 1.6)}${L('M74 18h12v16H74z', TEAL, 1.1)}${L('M77 25l2 3 5-6', TEAL, 1.2)}
       ${C(116, 50, 6, INK, 1)}${D(116, 50, 2, TEAL)}${L('M104 50q12-12 24 0q-12 12-24 0', INK, .8)}${T(34, 46, 'voto', INK, 6.5)}`) },

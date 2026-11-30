@@ -1,145 +1,5 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
-//#archivo js/courses/preuda-l-referencia.js
-// Preuniversitario · Comprensión lectora · mundo 11 «Referencia y cohesión» con textos de verdad (spec
-// 2026-11-19-preuda-lectura-textos): un relato de dos guardianes de faro lleno de «este», «aquel», «esto último» y «lo cual»
-// (pronombres y referentes) y una crónica del aguacate que nombra lo mismo de muchas maneras y omite verbos con comas
-// (sustituciones y elipsis). La evaluación usa un texto sobre un constructor de canoas. Textos escritos para Zuka.
-PU_LEC_JUEGOS.push(({ setLesson, setExam }) => {
-  const FAROS = {
-    id: 'lec-guardianes-faro', title: 'Los guardianes de la bahía',
-    ficha: { autor: 'Relato de una escritora del Caribe', fuente: 'Antología de relatos del mar', fecha: '2024' },
-    paras: [
-      'En la bahía de Taganga hubo durante años dos guardianes de faro: don Eliécer, que cuidaba el faro del morro, y su sobrino Abel, que vigilaba la boya luminosa de la entrada. Este era joven y confiaba en los aparatos; aquel había aprendido el oficio de memoria y desconfiaba de todo lo que tuviera batería.',
-      'Cada noche, don Eliécer subía los ochenta escalones del faro con una linterna, aunque la luz ya se prendía sola desde 1990. Lo hacía por costumbre, decía, pero también porque desde arriba podía ver lo que ningún sensor veía: una lancha sin luces, un pescador que se demoraba demasiado, una nube que anunciaba tormenta. Esto último, según él, no lo enseñaba ningún manual.',
-      'Abel, en cambio, revisaba la boya desde su celular. Una aplicación le avisaba si la batería bajaba o si la luz dejaba de parpadear, lo cual le permitía dormir tranquilo. Su tío se burlaba de él: decía que un guardián que duerme no es guardián, sino inquilino. Abel se reía y le mostraba en la pantalla cuántas horas llevaba encendida la boya sin una sola falla.',
-      'Una noche de octubre, la aplicación dejó de funcionar porque se cayó la señal de todo el pueblo. Abel no se dio cuenta de que la boya se había apagado: dormía con el celular en la mano, esperando un aviso que nunca llegó. Quien sí lo notó fue don Eliécer, que desde lo alto del morro vio un barco de turistas acercarse a las rocas de la entrada. Bajó como pudo, despertó a su sobrino y entre los dos encendieron a mano una lámpara de emergencia que este había dejado olvidada en el bote.',
-      'Al día siguiente, el capitán del barco fue a darles las gracias. Le dijo a Abel que la aplicación era una maravilla, siempre que alguien siguiera mirando el mar. Abel no respondió nada, pero esa noche subió con su tío los ochenta escalones. Desde entonces lo acompaña los jueves, y don Eliécer, a cambio, aprendió a leer los avisos del celular, cosa que nunca pensó que haría.',
-    ],
-  };
-
-  const AGUACATE = {
-    id: 'lec-oro-verde', title: 'El oro verde',
-    ficha: { autor: 'Reportaje de una periodista agraria', fuente: 'Revista de un periódico de Antioquia', fecha: 'Julio de 2025' },
-    paras: [
-      'Hace veinte años, el aguacate hass era casi desconocido en las fincas del oriente antioqueño. Hoy, esta variedad de piel rugosa ocupa miles de hectáreas, y el llamado «oro verde» se exporta a Europa en contenedores refrigerados; cada semana salen de la región decenas de camiones rumbo al puerto. Los productores de papa, muchos de ellos, cambiaron de cultivo; los de leche, unos pocos.',
-      'El fruto tiene ventajas claras para el campesino: se vende en dólares, aguanta bien el viaje y los compradores extranjeros pagan por él más que el mercado local. Por eso muchas familias dejaron sus potreros y sembraron árboles; otras, sus huertas de pancoger. En algunas veredas, el paisaje cambió tanto que los mayores dicen no reconocer las lomas donde crecieron. Los jornaleros, en cambio, encontraron trabajo casi todo el año en la recolección.',
-      'Pero la bonanza tiene un costo. Cada árbol necesita mucha agua, y en algunas veredas los acueductos comunitarios ya han tenido que racionar el líquido en verano. Además, el monocultivo deja al productor en manos de unos pocos compradores: si el precio internacional cae, toda la región cae con él. Eso ya pasó con el café en otras épocas, cuando una caída del precio dejó endeudadas a muchas familias.',
-      'Algunos agrónomos recomiendan no apostarlo todo a la misma fruta. Doña Amparo Gómez, por ejemplo, tiene aguacates en la parte alta de su finca, café en la media y una huerta en la baja. Cuando el precio de los primeros bajó el año pasado, el segundo la salvó; y la tercera, como siempre, le dio la comida. Su finca no es la que más gana en la vereda, dice, pero es la única que nunca ha tenido que venderse.',
-      'El aguacate no es el villano de esta historia ni tampoco el héroe. Es un cultivo, y como todo cultivo conviene sembrarlo con las cuentas claras: cuánta agua hay, cuántos compradores, qué pasa si un año sale mal. Quien hace esas cuentas antes de sembrar no se arrepiente después de haber sembrado.',
-    ],
-  };
-
-  // ---------------- Lección 1 · Pronombres y referentes ----------------
-  setLesson('pu-rf-1', [
-    play('tira-referente', 'Ata cada palabra a aquello a lo que apunta.', { doc: FAROS, texto: 'Hubo dos guardianes: |don Eliécer|, que cuidaba |el faro del morro|, y su sobrino |Abel|, que vigilaba |la boya|. Este era joven; aquel había aprendido el oficio de memoria.', tarjetas: ['«Este»', '«aquel»'], va: [2, 0],
-      mira: ['Es el más cercano de los dos guardianes nombrados.', 'Es el más lejano de los dos guardianes nombrados.'], bien: 'Este, el cercano; aquel, el lejano.' },
-      '«Este» es Abel, el último guardián nombrado; «aquel», don Eliécer, el primero.',
-      { hint: 'Cuenta hacia atrás: ¿cuál de los dos guardianes se nombró más cerca?' }),
-    play('pinta-voces', '¿A quién apunta la palabra en mayúsculas?', { doc: FAROS, plumas: ['don Eliécer', 'Abel'], lineas: ['Don Eliécer despertó a su sobrino y buscó la lámpara que ESTE había dejado en el bote.', 'Abel revisaba el celular; su tío se burlaba de ÉL.', 'Don Eliécer miraba el mar mientras Abel dormía: fue ÉL quien vio el barco.', 'Abel subió los jueves con su tío, y ESTE aprendió a leer los avisos.'], va: [1, 1, 0, 0],
-      mira: ['El más cercano de los dos nombrados.', '¿De quién se burla el tío?', '¿Quién estaba despierto?', 'El más cercano de los dos nombrados.'], bien: 'Lo cercano y el sentido deciden juntos.' },
-      'La lámpara la dejó el más cercano, Abel; el tío se burla de Abel; el que miraba el mar era don Eliécer; y «este», en la última, es el tío, recién nombrado.',
-      { hint: 'Reemplaza la palabra por cada nombre y lee la oración completa.' }),
-    play('cambia-tipo', 'Completa con «este» y «aquel» para que diga eso. Sobran fichas.', { de: 'lo que pasó', antes: 'Luis se quedó y Darío se fue.', frase: 'Vinieron Darío y Luis; [0] se quedó, [1] se fue.', rot: ['¿quién se quedó?', '¿quién se fue?'], fichas: ['este', 'aquel', 'ella', 'esto'], va: [0, 1, null, null],
-      mira: ['Se quedó el que se nombró más cerca.', 'Se fue el que se nombró más lejos.', 'Los dos son hombres.', 'No se reemplaza a una persona con eso.'], bien: 'Luis está cerca; Darío, lejos.' },
-      'Luis se nombró de último: «este». Darío, primero: «aquel».',
-      { hint: 'Mira el orden en que aparecen los dos nombres en la oración.' }),
-    play('ordena-texto', 'Se desordenó el relato. La primera tira está en su puesto.', { doc: { title: FAROS.title, ficha: FAROS.ficha }, fija: 1, ini: [0, 3, 1, 4, 2], tiras: ['En la bahía de Taganga hubo durante años dos guardianes de faro: don Eliécer, que cuidaba el faro del morro, y su sobrino Abel, que vigilaba la boya luminosa de la entrada.', 'Cada noche, don Eliécer subía los ochenta escalones del faro con una linterna, aunque la luz ya se prendía sola desde 1990.', 'Abel, en cambio, revisaba la boya desde su celular.', 'Una noche de octubre, la aplicación dejó de funcionar porque se cayó la señal de todo el pueblo.', 'Al día siguiente, el capitán del barco fue a darles las gracias.'],
-      mira: ['', 'Cuenta lo que hacía uno de los dos guardianes.', '«En cambio» se opone a otro ya contado.', '«La aplicación» ya se había nombrado.', '«Al día siguiente» ¿de qué noche?'], bien: 'Los dos, el tío, el sobrino, la noche y el día después.' },
-      'El tío; «Abel, en cambio»; la noche en que falla «la aplicación»; y «Al día siguiente».',
-      { hint: 'Busca a qué se opone «en cambio», qué aplicación es y después de qué noche.' }),
-    play('pasos-del-proceso', 'Ordena lo que pasó la noche del apagón.', { que: 'lo que cuenta el párrafo 4', de: 'De la señal a la lámpara', fija: 0, ini: [3, 1, 0, 2], tiras: ['Se cae la señal.', 'La aplicación deja de avisar.', 'Don Eliécer ve el barco.', 'Encienden una lámpara a mano.'],
-      mira: ['Es lo que empieza todo.', 'Sin señal no hay aviso.', 'Lo ve porque nadie más se enteró.', 'La encienden por lo que él vio.'], bien: 'Un «porque» y un par de ojos.' },
-      'Sin señal no hay aviso; don Eliécer ve el barco y entre los dos encienden la lámpara.',
-      { hint: 'Busca el «porque» de la primera oración del párrafo 4.' }),
-    play('comprueba-apuesta', 'Subraya en el párrafo 5 la oración que mejor prueba esta conclusión.', { doc: FAROS, nums: [5], n: 1, apuesta: 'El capitán cree que la tecnología sirve, pero no basta.', va: ['5.1'],
-      mira: { '5.0': 'Solo dice a qué fue.', '5.2': 'Habla de lo que hizo Abel.', '5.3': 'Cuenta lo que aprendió cada uno.' }, bien: '«Siempre que alguien siguiera mirando.»' },
-      '«Era una maravilla, siempre que alguien siguiera mirando el mar»: la acepta con una condición.',
-      { hint: 'Busca las palabras del capitán y la condición que pone.' }),
-    play('genero-o-cita', '¿Se cumple la idea: la tecnología ayuda, pero no reemplaza la atención?', { rot: ['se cumple', 'no se cumple'], doc: FAROS, fichas: ['Una piloto mira los instrumentos aunque vuele en automático.', 'Un señor cambia su celular dañado.', 'Un enfermero revisa al paciente aunque la máquina diga que está bien.', 'Una niña aprende a montar en bicicleta.'], va: [0, 1, 0, 1],
-      mira: ['¿Hay máquina y, además, alguien atento?', '¿Hay alguien que siga mirando?', '¿Hay máquina y, además, alguien atento?', '¿Hay alguna máquina en la que se confíe?'], bien: 'Máquina y mirada: las dos piezas.' },
-      'La piloto y el enfermero usan la máquina sin dejar de mirar. En las otras falta una de las piezas.',
-      { hint: 'Busca dos cosas: un aparato que ayuda y una persona que no se confía.' }),
-    play('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a una oración que la desmiente.', { doc: FAROS, nums: [4, 5], pregunta: 'Queda en pie', queda: 'Los dos aprendieron algo del otro.', tarjetas: ['Abel fue quien vio el barco.', 'La luz de emergencia se prendió sola.', 'Abel no volvió a subir al faro.'], va: [[1, 2], 3, [6, 7]],
-      mira: ['Busca «Quien sí lo notó».', 'Busca «a mano».', 'Busca los ochenta escalones.'], bien: 'Cada falsa cae con una oración.' },
-      'Quien lo notó fue don Eliécer; la encendieron «a mano»; y Abel subió esa noche y los jueves.',
-      { hint: 'Busca la oración que habla de lo mismo y mira quién hace qué.' }),
-  ]);
-
-  // ---------------- Lección 2 · Sustituciones y elipsis ----------------
-  setLesson('pu-rf-2', [
-    play('pinta-voces', 'Muchos nombres para lo mismo: pinta cada expresión según lo que nombra.', { doc: AGUACATE, plumas: ['el aguacate', 'el agua', 'el café'], lineas: ['esta variedad de piel rugosa', 'el líquido que se raciona', 'el llamado «oro verde»', 'el segundo cultivo de doña Amparo', 'la misma fruta'], va: [0, 1, 0, 2, 0],
-      mira: ['¿Cuál tiene la piel así?', '¿Qué reparten los acueductos?', '¿Qué se exporta a Europa?', 'Cuenta en orden lo que tiene en su finca.', '¿A cuál no conviene apostarle todo?'], bien: 'Sustituir es nombrar sin repetir.' },
-      'Variedad, oro verde y fruta son el aguacate; el líquido, el agua; y el segundo de la lista, el café.',
-      { hint: 'Busca cada expresión en el texto y mira de qué se venía hablando.' }),
-    play('tira-referente', 'Ata cada palabra a aquello a lo que apunta.', { doc: AGUACATE, texto: 'Doña Amparo tiene |aguacates| en la parte alta, |café| en la media y |una huerta| en la baja. Cuando el precio de los primeros bajó, el segundo la salvó; y la tercera le dio la comida.', tarjetas: ['«los primeros»', '«el segundo»', '«la tercera»'], va: [0, 1, 2],
-      mira: ['Cuenta en orden y mira el plural.', 'Cuenta en orden.', 'Cuenta en orden y mira el femenino.'], bien: 'Se cuenta en el orden en que se nombró.' },
-      'Aguacates, café y huerta: primeros, segundo y tercera, en el orden en que se nombraron.',
-      { hint: 'Numera los tres cultivos en el orden de la primera oración.' }),
-    play('cambia-tipo', 'En «los de leche, unos pocos» se omitió algo. Escríbelo completo. Sobran fichas.', { de: 'con elipsis', antes: 'Los productores de papa, muchos de ellos, cambiaron de cultivo; los de leche, unos pocos.', frase: '[0] de leche, unos pocos, [1].', rot: ['¿quiénes?', '¿qué hicieron?'], fichas: ['Los productores', 'cambiaron de cultivo', 'Los camiones', 'vendieron leche'], va: [0, 1, null, null],
-      mira: ['Es lo mismo que hay antes de «de papa».', 'Es lo que hicieron los de papa.', 'Van al puerto: ¿son «de leche»?', 'Eso no se dijo de los de papa.'], bien: 'La elipsis calla lo que ya se sabe.' },
-      'Se omitieron «productores» y «cambiaron de cultivo», que ya se habían dicho de los de papa.',
-      { hint: 'Mira la primera mitad de la oración: lo que falta en la segunda está allí.' }),
-    play('signo-oficio', 'Ata cada oficio al signo que lo hace.', { doc: AGUACATE, texto: 'Muchas familias dejaron sus potreros; otras|,| sus huertas. El llamado |«oro verde»| se exporta a Europa. Pero la bonanza tiene un costo: |¿cuánta agua hay?|', tarjetas: ['ocupa el lugar de un verbo que no se repite', 'marca un apodo'], va: [0, 1],
-      mira: ['Busca dónde falta «dejaron».', 'Busca un nombre puesto por la gente.'], bien: 'La coma también guarda silencio.' },
-      'La coma de «otras, sus huertas» ocupa el lugar de «dejaron». Las comillas marcan el apodo «oro verde».',
-      { hint: 'Lee en voz alta y busca dónde tendrías que repetir un verbo.' }),
-    play('ordena-texto', 'Se desordenó el reportaje. La primera tira está en su puesto.', { doc: { title: AGUACATE.title, ficha: AGUACATE.ficha }, fija: 1, ini: [0, 3, 1, 4, 2], tiras: ['Hace veinte años, el aguacate hass era casi desconocido en las fincas del oriente antioqueño.', 'El fruto tiene ventajas claras para el campesino: se vende en dólares, aguanta bien el viaje y los compradores extranjeros pagan por él más que el mercado local.', 'Pero la bonanza tiene un costo.', 'Algunos agrónomos recomiendan no apostarlo todo a la misma fruta.', 'El aguacate no es el villano de esta historia ni tampoco el héroe.'],
-      mira: ['', 'Cuenta lo bueno del fruto ya nombrado.', '«Pero» se opone a algo bueno: ¿ya se dijo?', 'Recomiendan por algo malo: ¿ya se dijo?', 'Cierra pesando lo bueno y lo malo.'], bien: 'Auge, ventajas, costo, consejo y balance.' },
-      'El auge; sus ventajas; «Pero» el costo; el consejo; y el balance: ni villano ni héroe.',
-      { hint: 'El «Pero» necesita algo bueno antes, y el balance final, lo bueno y lo malo.' }),
-    play('bisagras', 'Pon en cada hueco la palabra que une las dos ideas. Sobran dos.', { doc: AGUACATE, pares: [['Se vende en dólares;', 'muchos dejaron sus potreros.'], ['Trajo bonanza;', 'gasta mucha agua.'], ['Conviene variar;', 'doña Amparo tiene tres cultivos.']], fichas: ['por eso', 'sin embargo,', 'por ejemplo,', 'es decir,', 'porque'], va: [0, 1, 2, null, null],
-      mira: ['¿Dónde lo segundo resulta?', '¿Dónde lo bueno choca con lo malo?', '¿Dónde lo segundo es un caso?', 'Ninguna segunda idea aclara la primera.', 'Ninguna segunda idea es la causa de la primera.'], bien: 'Resulta, choca e ilustra.' },
-      'Cambiar de cultivo resulta de los dólares; el agua choca con la bonanza; y doña Amparo es un caso.',
-      { hint: 'Pregunta si lo segundo es resultado, obstáculo o caso.' }),
-    play('balanza-tesis', 'Tesis: conviene no depender de un solo cultivo. ¿Qué hace cada dato?', { doc: AGUACATE, tesis: 'Conviene no depender de un solo cultivo', fichas: ['Si el precio cae, toda la región cae.', 'A doña Amparo la salvó el café.', 'Las fincas de un cultivo resisten mejor.', 'El hass tiene la piel rugosa.'], va: [0, 0, 1, 2],
-      mira: ['Si todo cae junto, ¿la tesis gana o pierde?', 'Si otro cultivo salva, ¿la tesis gana o pierde?', 'Si resisten mejor, ¿la tesis gana o pierde?', '¿La piel da o quita razones?'], bien: 'La piel rugosa no pesa.' },
-      'La caída y el café apoyan; resistir mejor con uno solo la debilitaría; la piel no pesa.',
-      { hint: 'Supón que cada dato es cierto y pregunta qué le hace a la tesis.' }),
-    play('tacha-resumen', 'Tacha las tres oraciones que no hacen falta para entender el reportaje.', { doc: AGUACATE, n: 3, lineas: ['El aguacate creció mucho en pocos años.', 'Salen camiones rumbo al puerto.', 'Da ganancias, pero gasta agua y depende de pocos compradores.', 'Los mayores no reconocen las lomas.', 'Conviene variar y sembrar con las cuentas claras.', 'Amparo tiene café en la parte media.'], va: [1, 3, 5],
-      mira: { 0: 'Es el tema del reportaje.', 2: 'Reúne lo bueno y lo malo.', 4: 'Es la recomendación.' }, bien: 'Auge, balance y consejo.' },
-      'Los camiones, las lomas y el café de Amparo ilustran. Quedan el auge, el balance y el consejo.',
-      { hint: 'Guarda qué pasó, qué tiene de bueno y de malo, y qué se aconseja.' }),
-  ]);
-
-  // ---------------- Evaluación: formato real, texto nuevo ----------------
-  const CANOA = {
-    id: 'lec-canoas-tumaco', title: 'Las canoas de don Pastor',
-    paras: [
-      'En el puerto de Tumaco, algunos constructores de canoas todavía trabajan con machete y azuela. Don Pastor Quiñones, el más viejo de ellos, aprendió de su padre, y este, de un abuelo que había llegado del Chocó. Sus canoas se reconocen en todo el puerto: la proa es más alta que la de las demás, lo cual las hace más seguras con oleaje.',
-      'Cada embarcación sale de un solo tronco. El árbol se escoge en el monte, se corta y se arrastra hasta el río; allí, el agua lo lleva hasta el taller. Tallarlo toma dos meses; pintarlo, una semana.',
-      'Los jóvenes prefieren las lanchas de fibra de vidrio, que son más rápidas y no se pudren. Don Pastor no los culpa. Solo les pide que, antes de comprar una, aprendan a hacer la otra.',
-    ],
-  };
-  const Q = (q, options, answer, explain, hint) => play('pregunta-examen', 'Pregunta del examen', { doc: CANOA, q, options, answer }, explain, { hint, kind: 'Comprensión lectora' });
-  setExam('pu-referencia', 'Evaluación · Referencia y cohesión', [
-    ['pu-rf-1', '«Este» señala a lo más cercano de lo que se acaba de nombrar.',
-      Q('En «aprendió de su padre, y este, de un abuelo», la palabra «este» se refiere a:', ['don Pastor', 'el padre de don Pastor', 'el abuelo', 'el Chocó'], 1,
-        '«Este» es el último nombrado antes: el padre, que a su vez aprendió de un abuelo.',
-        'Busca el nombre más cercano antes de «este» y prueba reemplazándolo.')],
-    ['pu-rf-1', '«Lo cual» se refiere a toda una idea dicha antes, no a una sola palabra.',
-      Q('En el párrafo 1, «lo cual» se refiere a:', ['que la proa sea más alta que la de las demás', 'el puerto de Tumaco', 'las demás canoas', 'el oleaje'], 0,
-        'Lo que hace más seguras a las canoas es que su proa sea más alta: «lo cual» recoge esa idea entera.',
-        'Pregúntate qué hace más seguras las canoas con oleaje.')],
-    ['pu-rf-1', 'Un pronombre concuerda en género y número con su referente.',
-      Q('En «Don Pastor no los culpa», «los» se refiere a:', ['las lanchas', 'los troncos', 'los constructores', 'los jóvenes'], 3,
-        'Lo que don Pastor podría reprochar es que los jóvenes prefieran las lanchas: no los culpa a ellos.',
-        'Busca en la oración anterior un grupo, en masculino plural, al que se pueda culpar de algo.')],
-    ['pu-rf-2', 'En la elipsis, la coma ocupa el lugar de una palabra que no se repite.',
-      Q('En «Tallarlo toma dos meses; pintarlo, una semana», la coma después de «pintarlo» ocupa el lugar de:', ['tronco', 'semana', 'toma', 'dos meses'], 2,
-        'La frase completa sería «pintarlo toma una semana»; el verbo se omite para no repetirlo.',
-        'Reconstruye la segunda parte con la palabra que falta.')],
-    ['pu-rf-2', 'Un texto nombra lo mismo de varias maneras para no repetir.',
-      Q('La expresión «Cada embarcación» (párrafo 2) sustituye a:', ['las canoas', 'los troncos', 'las lanchas de fibra', 'los talleres'], 0,
-        'El párrafo 2 sigue hablando de las canoas de don Pastor: cada una sale de un solo tronco.',
-        'Las lanchas de fibra aparecen después. ¿De qué se hablaba al final del párrafo 1?')],
-    ['pu-rf-2', '«El otro» o «la otra» señalan el término de la pareja que no se acaba de mencionar.',
-      Q('En «aprendan a hacer la otra», «la otra» se refiere a:', ['la lancha de fibra de vidrio', 'la canoa de un solo tronco', 'la proa', 'la azuela'], 1,
-        'Frente a la lancha que van a comprar, «la otra» es la canoa tradicional que don Pastor les pide aprender a hacer.',
-        'En el párrafo 3 hay dos tipos de embarcación. Si una es la que se compra, ¿cuál es la otra?')],
-  ]);
-});
-;
 //#archivo js/courses/preuda-l-figurado.js
 // Preuniversitario · Comprensión lectora · mundo 12 «Lenguaje figurado» con textos de verdad (spec
 // 2026-11-19-preuda-lectura-textos): una crónica de Medellín de madrugada llena de metáforas, comparaciones, personificaciones e
@@ -415,7 +275,7 @@ const PI_TEMARIO = {
   sociales: [
     ['icf-sc-bases', 'Tiempo, Mapa y Estado', ['Siglos, décadas y líneas de tiempo', 'El mapa de Colombia', 'Norma, autoridad y Estado'], 'pensamiento social'],
     ['icf-sc-constitucion', 'Constitución y Estado', ['Estado social de derecho y ramas del poder', 'Derechos y mecanismos de protección'], 'Pensamiento social'],
-    ['icf-sc-ciudadania', 'Derechos, Deberes y Diversidad', ['Derecho, deber o favor', 'El Estado completo: niveles, cortes y Registraduría', 'Un país diverso'], 'pensamiento social'],
+    ['icf-sc-ciudadania', 'Derechos y Diversidad', ['Derecho, deber o favor', 'El Estado completo: niveles, cortes y Registraduría', 'Un país diverso'], 'pensamiento social'],
     ['icf-sc-participacion', 'Participación y Control', ['Voto y mecanismos de participación', 'Organismos de control', 'Reformar la Constitución'], 'Pensamiento social'],
     ['icf-sc-modelos', 'Modelos para Decidir', ['Conceptos básicos', 'Modelos y decisiones públicas'], 'Pensamiento reflexivo y sistémico'],
     ['icf-sc-geografia', 'Territorio y Ambiente', ['Regiones, mapas y población', 'Recursos, ambiente y desarrollo'], 'Pensamiento social'],
@@ -1432,6 +1292,253 @@ PI_MUNDOS.push((() => {
       Q('El alcalde puede cuidar que se conserve la feria porque:', ['es el vendedor más antiguo', 'tiene la casa más grande del pueblo', 'es el más fuerte del pueblo', 'es una autoridad elegida que actúa según las normas'], 3,
         'El texto lo llama autoridad elegida, y el acuerdo del concejo le da esa tarea: actúa dentro de las reglas.',
         'Busca cómo llama el texto al alcalde en el último párrafo.')],
+  ]);
+})());
+;
+//#archivo js/courses/preicfes-sc-ciudadania.js
+// Preicfes · Sociales y Ciudadanas · mundo base «Derechos y Diversidad» (spec 2026-11-30-preicfes-sc-ciudadania): el
+// segundo de base de la ruta del componente, después de Constitución y Estado. Distinguir un derecho de un deber y de un favor;
+// conocer el Estado completo (niveles, altas cortes y organización electoral), y entender por qué Colombia es un país pluriétnico y
+// multicultural. Cada lección trabaja un texto original con ocho juegos de lectura distintos (siete en la lección, uno en el
+// gimnasio); la evaluación usa otro texto con preguntas A–D.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+
+  const CERTIFICADO = {
+    id: 'icf-certificado', title: 'Derecho, deber o favor',
+    ficha: { autor: 'Personería estudiantil', fuente: 'Cartilla de ciudadanía', fecha: 'Junio de 2026' },
+    paras: [
+      'Camila llegó a la secretaría del colegio a pedir su certificado de notas. La funcionaria le dijo que volviera otro día, a ver si le hacía «el favor» de buscarlo. Camila se quedó pensando: ¿pedir ese papel era pedir un favor o reclamar algo que le correspondía? Para responder hay que distinguir tres palabras que solemos mezclar: derecho, deber y favor.',
+      'Un derecho es algo que una persona puede exigir porque una norma se lo reconoce. Si la autoridad no lo respeta, se puede reclamar con herramientas como el derecho de petición o, si es un derecho fundamental, la tutela. La Constitución de 1991 reconoce, por ejemplo, el derecho a la vida, a la igualdad, a la educación y a presentar peticiones respetuosas a las autoridades, que deben responder.',
+      'Un deber es algo que una persona está obligada a hacer. La Constitución dice que ejercer los derechos implica responsabilidades, y enumera deberes de todos los colombianos, como participar en la vida política, respetar los derechos de los demás y no abusar de los propios, proteger los recursos naturales y contribuir con los gastos del Estado pagando impuestos.',
+      'Un favor, en cambio, es algo que alguien hace por voluntad propia, sin estar obligado. Si un vecino le presta su bicicleta a Camila, le hace un favor: ella no puede exigírselo ni quejarse ante nadie si un día él dice que no. Lo que distingue a un favor de un derecho es justamente eso: un favor se agradece; un derecho se exige.',
+      'Derechos y deberes van juntos. El derecho de Camila a recibir su certificado viene con el deber de la funcionaria de atenderla, porque ese es su trabajo. Y el derecho de Camila a expresarse viene con su deber de no insultar a nadie al hacerlo: los derechos de una persona terminan donde empiezan los de los demás.',
+      'Al día siguiente, Camila volvió con una petición escrita, y la secretaría le entregó el certificado. No tuvo que pedir ningún favor: le bastó saber que estaba reclamando un derecho.',
+    ],
+  };
+
+  const NIVELES = {
+    id: 'icf-quien-decide', title: 'Quién decide qué en Colombia',
+    ficha: { autor: 'Profesor de ciencias sociales', fuente: 'Guía de clase', fecha: 'Julio de 2026' },
+    paras: [
+      'Cuando se daña un semáforo, se cierra un hospital o se discute una ley, muchas personas no saben a quién acudir. La razón es que el Estado colombiano no es un solo edificio en Bogotá: está organizado en niveles y en instituciones con tareas distintas. Conocer ese mapa ahorra tiempo y reclamos mal dirigidos. Para entenderlo sirven tres criterios: el territorio, la justicia y las elecciones.',
+      'El primer criterio es el nivel territorial. En el nivel nacional, el presidente gobierna todo el país y el Congreso, formado por el Senado y la Cámara de Representantes, hace las leyes. En el nivel departamental, el gobernador dirige el departamento y la asamblea departamental expide ordenanzas. En el nivel municipal, el alcalde gobierna el municipio y el concejo expide acuerdos. Todos ellos se eligen por voto popular para periodos de cuatro años.',
+      'El segundo criterio es la justicia. Los conflictos los resuelven los jueces, y por encima de ellos están las altas cortes. Entre ellas hay tres que conviene conocer primero. La Corte Constitucional cuida que se respete la Constitución: revisa tutelas y decide si una ley va en contra de ella. La Corte Suprema de Justicia es el tribunal más alto en asuntos penales, civiles y laborales. El Consejo de Estado es el máximo tribunal de las demandas contra decisiones de las autoridades, por ejemplo, cuando alguien demanda una decisión de una alcaldía.',
+      'El tercer criterio son las elecciones. Para que el voto sea confiable existe la organización electoral. La Registraduría Nacional del Estado Civil organiza las elecciones y también expide los documentos que prueban quiénes somos: la tarjeta de identidad y la cédula de ciudadanía. El Consejo Nacional Electoral vigila a los partidos y las campañas. Ninguna de las dos depende del gobierno de turno, para que nadie pueda arreglar las elecciones a su favor.',
+      'Con ese mapa, muchas preguntas se responden solas. El semáforo dañado es asunto de la alcaldía; una carretera entre dos municipios puede ser del departamento; una ley que parece violar la Constitución se demanda ante la Corte Constitucional; y quien cumple dieciocho años tramita su cédula en la Registraduría.',
+    ],
+  };
+
+  const VOCES = {
+    id: 'icf-muchas-voces', title: 'Un país de muchas voces',
+    ficha: { autor: 'Museo regional', fuente: 'Guía de la sala de diversidad', fecha: 'Agosto de 2026' },
+    paras: [
+      'En la sala de diversidad del museo hay una pared llena de saludos: en castellano, pero también en wayuunaiki, en el creole de San Andrés y en la lengua palenquera. La pared quiere mostrar algo que la Constitución de 1991 dijo en su artículo 7: el Estado reconoce y protege la diversidad étnica y cultural de la nación colombiana.',
+      'Colombia es un país pluriétnico y multicultural. Pluriétnico quiere decir que en él viven varios pueblos con historias y costumbres propias; multicultural, que conviven muchas formas de vivir, de creer y de hablar. Además de la mayoría mestiza, el Estado reconoce como grupos étnicos a los pueblos indígenas, a las comunidades negras o afrocolombianas, a los raizales del archipiélago de San Andrés, Providencia y Santa Catalina, a los palenqueros de San Basilio de Palenque y al pueblo Rrom o gitano.',
+      'Las lenguas son una muestra de esa variedad. El castellano es el idioma oficial de todo el país, pero la Constitución establece que las lenguas de los grupos étnicos también son oficiales en sus territorios. En Colombia se hablan más de sesenta lenguas indígenas, además del creole raizal, la lengua palenquera y el romaní. Por eso, en muchas escuelas indígenas los niños aprenden a leer en su propia lengua y en castellano.',
+      'Reconocer la diversidad no es solo celebrarla en un museo: trae derechos concretos. Los pueblos indígenas tienen resguardos, territorios que son de la comunidad y no se pueden vender. Las comunidades negras pueden tener títulos colectivos sobre sus tierras. Y cuando un proyecto, como una mina o una carretera, puede afectar a un grupo étnico en su territorio, ese grupo debe ser consultado antes: es la consulta previa.',
+      'La diversidad también tiene que ver con la igualdad. La Constitución dice que todas las personas nacen libres e iguales y que nadie puede ser discriminado por su origen, su lengua o su religión. Burlarse del acento de un compañero o negarle un trabajo a alguien por su color de piel va contra ese principio.',
+      'Al salir de la sala, cada visitante puede escribir un saludo en la lengua de sus abuelos. La pared crece cada semana, como recordatorio de que un país diverso no es un problema que haya que resolver, sino una riqueza que hay que proteger.',
+    ],
+  };
+
+  // -------------------------------------------------------------------------------------------- 1 · derecho, deber o favor
+  const l1 = leccion('icf-sc-ciudadania-1', 'Derecho, deber o favor', guion(
+    ['Tres palabras', 'Un **derecho** se puede exigir; un **deber** es una obligación; un **favor** se hace por voluntad y no se puede exigir.'],
+    ['Un derecho se exige', 'Si una autoridad no respeta un derecho, se reclama con herramientas como el derecho de petición o la tutela. No hay que pedir un favor.'],
+    ['Derechos y deberes van juntos', 'A cada derecho le corresponde un deber de alguien: el derecho a ser atendido viene con el deber del funcionario de atender.'],
+    ['Los límites', 'Los derechos de una persona terminan donde empiezan los de los demás: el derecho a expresarse no permite insultar.']), [
+    x('genero-o-cita', 'Lleva cada cosa a su lugar: ¿es un derecho, un deber o un favor? Algunas van en el mismo.', { doc: CERTIFICADO, rot: ['derecho', 'deber', 'favor'],
+      ...F(['Recibir el certificado de notas', 0, '¿Camila lo puede exigir?'], ['Pagar impuestos', 1, '¿Es algo que la persona está obligada a hacer?'], ['Que un vecino preste su bicicleta', 2, 'Piensa si hay una norma que lo obligue.'], ['Respetar los derechos de los demás', 1, '¿Es una obligación de todos?'], ['Presentar una petición a una autoridad', 0, '¿Se puede exigir que la respondan?']),
+      luz: [[2, 'Un derecho es algo que una persona puede exigir'], [3, 'Un deber es algo que una persona está obligada a hacer'], [4, 'Un favor, en cambio']], bien: 'Se exige, se cumple o se agradece.' },
+      'El certificado y la petición son derechos: se exigen. Pagar impuestos y respetar a los demás son deberes. Que el vecino preste la bicicleta es un favor.',
+      'Pregúntate si se puede exigir (derecho), si la persona está obligada (deber) o si alguien lo hace porque quiere (favor).'),
+    x('pinta-tipos', 'Pinta cada oración según lo que es.', { doc: CERTIFICADO, plumas: ['derecho', 'deber', 'favor'],
+      ...P(['Proteger los recursos naturales.', 1, '¿Se exige, se cumple o se agradece?'], ['Expresarse libremente.', 0, '¿Se exige, se cumple o se agradece?'], ['Que una amiga te espere a la salida.', 2, '¿Se exige, se cumple o se agradece?'], ['Participar en la vida política del país.', 1, '¿Es algo que la Constitución te pide hacer?'], ['Recibir respuesta a tu petición.', 0, 'Desde tu lado: ¿es algo que te deben, que te toca hacer o un gesto?']),
+      bien: 'Derechos, deberes y favores.' },
+      'Expresarse y recibir respuesta a tu petición son derechos; proteger los recursos y participar en la vida política son deberes; que una amiga te espere es un favor.',
+      'Piensa quién está obligado: si nadie lo está, es un favor; si tú lo estás, es un deber; si te lo deben a ti, es un derecho.'),
+    x('comprueba-apuesta', 'La funcionaria dijo que entregar el certificado era un favor. Subraya la oración del párrafo 5 que lo **desmiente**.', { doc: CERTIFICADO, nums: [5], apuesta: 'Entregar el certificado es un favor.',
+      ...S(['5.1'], { '5.0': 'Dice que derechos y deberes van juntos, pero no habla del certificado.', '5.2': 'Habla de expresarse, no del certificado.' }), bien: '«El deber de la funcionaria de atenderla».' },
+      'La segunda oración dice que el derecho de Camila viene con el deber de la funcionaria de atenderla: no es un favor, es su trabajo.',
+      'Busca la oración del párrafo 5 que habla del certificado y de lo que le toca a la funcionaria.'),
+    x('pilares', 'El techo es una idea. Lleva abajo lo que la sostiene y al patio lo que solo adorna.', { doc: CERTIFICADO, idea: 'Recibir el certificado es un derecho de Camila',
+      ...F(['Es algo que ella puede exigir.', 0, '¿Muestra que se puede exigir?'], ['La funcionaria tiene el deber de atenderla.', 0, '¿Muestra que a alguien le toca cumplir?'], ['Si no se lo dan, puede presentar una petición.', 0, '¿Muestra que hay cómo reclamarlo?'], ['La secretaría queda en el primer piso.', 1, 'Si quedara en otro piso, ¿cambiaría la idea?'], ['El certificado se imprime en papel blanco.', 1, 'Si fuera de otro color, ¿cambiaría la idea?']),
+      bien: 'Se exige, a alguien le toca cumplir y se puede reclamar.' },
+      'Que se pueda exigir, que alguien deba cumplirlo y que se pueda reclamar sostienen la idea. El piso y el papel son adornos.',
+      'Quita cada oración y mira si la idea sigue igual de firme. Si no cambia nada, solo adorna.'),
+    x('pasos-del-proceso', 'Ordena lo que le pasó a Camila. El primer paso está en su puesto.', { doc: CERTIFICADO, que: 'la historia', de: 'El certificado de Camila', fija: 1, ini: [0, 2, 3, 1],
+      tiras: ['Camila pide su certificado.', 'Le dicen que vuelva otro día.', 'Vuelve con una petición escrita.', 'Le entregan el certificado.'], mira: ['', 'Es lo que le responde la funcionaria.', 'Es lo que hace al día siguiente.', 'Es el final de la historia.'], bien: 'Pide, la mandan a esperar, reclama por escrito y recibe.' },
+      'Primero pide el certificado; le dicen que vuelva; al día siguiente presenta una petición escrita y se lo entregan.',
+      'Busca el comienzo y el final del texto: el primer párrafo y el último cuentan la historia.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: CERTIFICADO, nums: [4, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Un favor no se puede exigir.', 0, 'Busca qué no puede hacer Camila con el vecino.'], ['La funcionaria no podía negarse a atender a Camila.', 1, 'No está escrito así: ¿qué es lo que le toca a la funcionaria?'], ['El vecino de Camila es muy generoso.', 2, '¿El texto dice cómo es el vecino?'], ['Camila no puede insultar a nadie al expresarse.', 0, 'Busca el deber que viene con expresarse.']),
+      luz: [[4, 'no puede exigírselo'], [5, 'deber de la funcionaria de atenderla'], [5, 'deber de no insultar a nadie']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'Que un favor no se exige y que expresarse no permite insultar están escritos. Que la funcionaria no podía negarse sale de su deber de atender. La generosidad del vecino no se dice.',
+      'Busca primero si está escrito. Si no, pregunta qué oraciones tendrías que juntar para llegar a ella.'),
+    x('sella-parrafo', '«Según el texto, son deberes de los colombianos todos estos, **EXCEPTO**:» Ata cada opción al párrafo que la nombra.', { doc: CERTIFICADO,
+      ...T(['Proteger los recursos naturales', 2, 'Busca la lista de deberes.'], ['Pagar impuestos', 2, 'Busca la lista de deberes.'], ['Respetar los derechos de los demás', 2, 'Busca la lista de deberes.'], ['Que un vecino preste su bicicleta', 3, 'Busca la bicicleta y mira cómo presenta el texto ese gesto.']),
+      luz: [[3, 'proteger los recursos naturales'], [3, 'pagando impuestos'], [4, 'le presta su bicicleta']], bien: 'Prestar la bicicleta es un favor: esa es la intrusa.' },
+      'Los recursos, los impuestos y el respeto están en la lista de deberes del párrafo 3. La bicicleta aparece en el párrafo 4, como ejemplo de favor.',
+      'Lleva cada opción a su párrafo y mira si el texto la presenta como deber.'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: CERTIFICADO,
+      lineas: ['Un derecho se exige, un deber se cumple y un favor se agradece.', 'La secretaría del colegio es pequeña.', 'A cada derecho le corresponde el deber de alguien.', 'Los derechos terminan donde empiezan los de los demás.', 'Camila usa uniforme azul.', 'Camila reclamó su derecho con una petición escrita.'],
+      ...S([1, 4], { 0: 'Son las tres palabras.', 2: 'Es la relación entre derecho y deber.', 3: 'Es el límite de los derechos.', 5: 'Es el final de la historia.' }), bien: 'Las tres palabras, su relación, el límite y el final.' },
+      'El tamaño de la secretaría y el uniforme de Camila no están en el texto ni ayudan a entenderlo.',
+      'Quita cada oración y pregúntate si el resumen sigue explicando qué es un derecho, un deber y un favor.'),
+  ]);
+
+  // ----------------------------------------------------------------- 2 · el Estado completo: niveles, cortes y Registraduría
+  const l2 = leccion('icf-sc-ciudadania-2', 'El Estado completo: niveles, cortes y Registraduría', guion(
+    ['Tres niveles', 'Nacional: presidente y Congreso (leyes). Departamental: gobernador y asamblea (ordenanzas). Municipal: alcalde y concejo (acuerdos).'],
+    ['Las altas cortes', 'Entre las altas cortes, la **Corte Constitucional** cuida la Constitución; la **Corte Suprema** es la más alta en lo penal, civil y laboral; el **Consejo de Estado** decide demandas contra decisiones de las autoridades.'],
+    ['Las elecciones', 'La **Registraduría** organiza las elecciones y expide la tarjeta de identidad y la cédula; el **Consejo Nacional Electoral** vigila a los partidos y las campañas.'],
+    ['A quién acudir', 'Cada asunto tiene su lugar: lo del municipio, a la alcaldía; lo del departamento, a la gobernación; una ley contra la Constitución, a la Corte Constitucional.']), [
+    x('genero-o-cita', 'Lleva cada autoridad a su nivel. Varias van en el mismo.', { doc: NIVELES, rot: ['nacional', 'departamental', 'municipal'],
+      ...F(['El presidente', 0, '¿Gobierna todo el país?'], ['El Congreso', 0, '¿Hace las leyes de todo el país?'], ['El gobernador', 1, '¿Dirige un departamento?'], ['La asamblea', 1, '¿Expide ordenanzas para un departamento?'], ['El alcalde', 2, '¿Gobierna un municipio?'], ['El concejo', 2, '¿Expide acuerdos para un municipio?']),
+      luz: [[2, 'En el nivel nacional'], [2, 'En el nivel departamental'], [2, 'En el nivel municipal']], bien: 'País, departamento y municipio.' },
+      'El presidente y el Congreso son del nivel nacional; el gobernador y la asamblea, del departamental; el alcalde y el concejo, del municipal.',
+      'Pregúntate sobre qué territorio decide cada uno: todo el país, un departamento o un municipio.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración diga lo mismo que el texto.', { doc: NIVELES,
+      filas: [{ antes: 'El concejo municipal expide', topes: ['leyes', 'ordenanzas', 'acuerdos'], va: 2 },
+        { antes: 'La asamblea departamental expide', topes: ['ordenanzas', 'acuerdos', 'sentencias'], va: 0 },
+        { antes: 'Alcaldes, gobernadores y presidente se eligen para', topes: ['dos años', 'cuatro años', 'seis años'], va: 1 }],
+      mira: ['Relee qué expide el concejo en el párrafo 2.', 'Relee qué expide la asamblea en el párrafo 2.', 'Relee la última oración del párrafo 2.'],
+      luz: [[2, 'el concejo expide acuerdos'], [2, 'la asamblea departamental expide ordenanzas'], [2, 'periodos de cuatro años']], bien: 'Acuerdos, ordenanzas y cuatro años.' },
+      'El concejo expide acuerdos, la asamblea expide ordenanzas y los tres cargos se eligen para cuatro años.',
+      'Cada corporación expide su propia clase de norma: relee el párrafo 2.'),
+    x('pinta-tipos', 'Pinta cada tarea con la alta corte que la hace.', { doc: NIVELES, plumas: ['Corte Constitucional', 'Corte Suprema de Justicia', 'Consejo de Estado'],
+      ...P(['Decide si una ley va contra la Constitución.', 0, '¿Es sobre la Constitución, un caso penal, civil o laboral, o una decisión de una autoridad?'], ['Revisa tutelas.', 0, '¿Es sobre la Constitución, un caso penal, civil o laboral, o una decisión de una autoridad?'], ['Es el tribunal más alto en asuntos penales.', 1, '¿Es sobre la Constitución, un caso penal, civil o laboral, o una decisión de una autoridad?'], ['Resuelve una demanda contra una decisión de una alcaldía.', 2, '¿Es sobre la Constitución, un caso penal, civil o laboral, o una decisión de una autoridad?'], ['Es el tribunal más alto en asuntos laborales.', 1, '¿Es sobre la Constitución, un caso penal, civil o laboral, o una decisión de una autoridad?']),
+      bien: 'Constitución, justicia ordinaria y conflictos con el Estado.' },
+      'La Corte Constitucional revisa tutelas y decide sobre las leyes; la Corte Suprema es la más alta en lo penal, civil y laboral; el Consejo de Estado decide demandas contra decisiones de las autoridades.',
+      'Fíjate en el tipo de caso: si es sobre la Constitución, un delito o una decisión de una autoridad.'),
+    x('comprueba-apuesta', 'Alguien dice que la Registraduría vigila a los partidos políticos. Subraya la oración del párrafo 4 que muestra quién lo hace.', { doc: NIVELES, nums: [4], apuesta: 'La Registraduría vigila a los partidos.',
+      ...S(['4.3'], { '4.0': 'Solo anuncia el tema de las elecciones.', '4.1': 'Dice para qué existe la organización electoral, no quién vigila a los partidos.', '4.2': 'Dice lo que hace la Registraduría: organizar elecciones y expedir documentos.', '4.4': 'Dice por qué estas entidades no dependen del gobierno, no quién vigila a los partidos.' }), bien: '«El Consejo Nacional Electoral vigila a los partidos».' },
+      'La última oración dice que es el Consejo Nacional Electoral el que vigila a los partidos y las campañas; la Registraduría organiza las elecciones y expide documentos.',
+      'Busca la oración que nombra a los partidos y mira quién es el sujeto.'),
+    x('donde-mirar', 'De cada párrafo solo ves el comienzo. Lleva cada pregunta al párrafo donde la buscarías.', { doc: NIVELES,
+      ...F(['¿Quién hace las leyes?', 1, 'Busca el comienzo que habla del nivel territorial.'], ['¿Qué corte revisa las tutelas?', 2, 'Busca el comienzo que habla de la justicia.'], ['¿Dónde se tramita la cédula?', [3, 4], 'Busca el comienzo que habla de las elecciones.']),
+      luz: [[2, 'el Congreso'], [3, 'revisa tutelas'], [4, 'la cédula de ciudadanía']], bien: 'Cada pregunta, su criterio.' },
+      'Las leyes están en el párrafo del nivel territorial, las tutelas en el de la justicia y la cédula en el de las elecciones.',
+      'Decide si la pregunta es de gobierno, de justicia o de elecciones y busca el párrafo que empieza con ese criterio.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: NIVELES, nums: [3, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Un semáforo dañado se reclama en la alcaldía.', 0, 'Busca el semáforo en el último párrafo.'], ['La Corte Constitucional puede decidir que una ley no vale.', 1, 'No está escrito así: ¿qué pasa si decide que una ley va contra la Constitución?'], ['Quien demanda una decisión de una alcaldía acude al Consejo de Estado.', 0, 'Busca el ejemplo del Consejo de Estado.'], ['Los magistrados de las cortes se eligen por voto popular.', 2, '¿El texto dice cómo se escoge a los magistrados?']),
+      luz: [[5, 'asunto de la alcaldía'], [3, 'decide si una ley va en contra de ella'], [3, 'demanda una decisión de una alcaldía']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'El semáforo y la demanda contra la alcaldía están escritos. Que la Corte pueda dejar sin valor una ley sale de que decide si va contra la Constitución. Cómo se eligen los magistrados no se dice.',
+      'Busca si está escrito. Si no, mira si sale de lo que el texto dice que hace cada institución.'),
+    x('sella-parrafo', '«Según el texto, se eligen por voto popular todos estos, **EXCEPTO**:» Ata cada opción al párrafo que la nombra.', { doc: NIVELES,
+      ...T(['El presidente', 1, 'Busca el párrafo de los niveles.'], ['El gobernador', 1, 'Busca el párrafo de los niveles.'], ['El alcalde', 1, 'Busca el párrafo de los niveles.'], ['La Corte Constitucional', [2, 4], '¿En qué párrafo se nombra? ¿Ese párrafo habla de votos?']),
+      luz: [[2, 'se eligen por voto popular'], [3, 'La Corte Constitucional']], bien: 'La Corte está en el párrafo de la justicia, no en el de las elecciones.' },
+      'El presidente, el gobernador y el alcalde están en el párrafo 2, que dice que se eligen por voto popular. La Corte Constitucional está en el párrafo 3, el de la justicia.',
+      'Lleva cada opción a su párrafo y mira si ese párrafo dice que se elige por voto.'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: NIVELES,
+      lineas: ['El Estado se organiza en niveles: nacional, departamental y municipal.', 'El edificio del Congreso es de piedra.', 'Las altas cortes resuelven los conflictos más importantes.', 'La Registraduría organiza las elecciones y expide los documentos.', 'Los semáforos de Bogotá son nuevos.', 'Cada asunto tiene una autoridad a la que se acude.'],
+      ...S([1, 4], { 0: 'Son los niveles.', 2: 'Es la justicia.', 3: 'Son las elecciones.', 5: 'Es la conclusión.' }), bien: 'Niveles, justicia, elecciones y a quién acudir.' },
+      'El edificio de piedra y los semáforos nuevos no están en el texto ni ayudan a saber a quién acudir.',
+      'Quita cada oración y pregúntate si el resumen sigue explicando quién decide qué.'),
+  ]);
+
+  // -------------------------------------------------------------------------------------------------- 3 · un país diverso
+  const l3 = leccion('icf-sc-ciudadania-3', 'Un país diverso', guion(
+    ['Pluriétnico y multicultural', 'Colombia es **pluriétnica** (viven varios pueblos con historias propias) y **multicultural** (conviven muchas formas de vivir, creer y hablar).'],
+    ['Los grupos étnicos', 'El Estado reconoce a los pueblos indígenas, las comunidades negras o afrocolombianas, los raizales, los palenqueros y el pueblo Rrom.'],
+    ['Las lenguas', 'El castellano es oficial en todo el país; las lenguas de los grupos étnicos son oficiales en sus territorios.'],
+    ['Derechos y no discriminación', 'Hay resguardos, títulos colectivos y **consulta previa**. Y nadie puede ser discriminado por su origen, su lengua o su religión.']), [
+    x('genero-o-cita', 'Lleva cada dato al grupo étnico del que habla. Algunos van en el mismo.', { doc: VOCES, rot: ['pueblos indígenas', 'raizales', 'palenqueros', 'pueblo Rrom'],
+      ...F(['Hablan wayuunaiki', 0, '¿Es una lengua indígena?'], ['Viven en el archipiélago de San Andrés', 1, '¿Quiénes son del archipiélago?'], ['Viven en San Basilio de Palenque', 2, 'Busca en la lista qué grupo vive en ese lugar.'], ['Hablan romaní', 3, '¿Qué pueblo habla romaní?'], ['Tienen resguardos', 0, '¿De quiénes son los resguardos, según el texto?']),
+      luz: [[2, 'los raizales del archipiélago'], [2, 'los palenqueros de San Basilio de Palenque'], [3, 'el romaní'], [4, 'Los pueblos indígenas tienen resguardos']], bien: 'Cada grupo, con su lugar o su lengua.' },
+      'El wayuunaiki y los resguardos son de los pueblos indígenas; el archipiélago, de los raizales; San Basilio, de los palenqueros; el romaní, del pueblo Rrom.',
+      'Busca en el texto el lugar o la lengua de cada grupo.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración diga lo mismo que el texto.', { doc: VOCES,
+      filas: [{ antes: 'Pluriétnico quiere decir que en el país viven', topes: ['muchas ciudades', 'varios pueblos con historias propias', 'personas de muchas edades'], va: 1 },
+        { antes: 'Multicultural quiere decir que conviven', topes: ['una sola cultura', 'muchas formas de vivir, creer y hablar', 'muchos edificios'], va: 1 },
+        { antes: 'Los raizales son del', topes: ['archipiélago de San Andrés', 'río Amazonas', 'centro de Bogotá'], va: 0 }],
+      mira: ['Relee qué quiere decir pluriétnico en el párrafo 2.', 'Relee qué quiere decir multicultural en el párrafo 2.', 'Relee la lista de grupos étnicos y mira dónde viven los raizales.'],
+      luz: [[2, 'varios pueblos con historias y costumbres propias'], [2, 'conviven muchas formas de vivir, de creer y de hablar'], [2, 'raizales del archipiélago']], bien: 'Varios pueblos, muchas formas de vivir y los raizales en el archipiélago.' },
+      'Pluriétnico es que viven varios pueblos con historias propias, multicultural que conviven muchas formas de vivir, y los raizales son del archipiélago de San Andrés.',
+      'Las tres respuestas están en el párrafo 2: busca cada palabra allí.'),
+    x('comprueba-apuesta', 'Alguien dice que un resguardo se puede vender como cualquier finca. Subraya la oración del párrafo 4 que lo **desmiente**.', { doc: VOCES, nums: [4], apuesta: 'Un resguardo se puede vender como cualquier finca.',
+      ...S(['4.1'], { '4.0': 'Dice que reconocer la diversidad trae derechos, pero no habla de vender.', '4.2': 'Habla de las tierras de las comunidades negras.', '4.3': 'Habla de la consulta previa.' }), bien: '«No se pueden vender».' },
+      'La segunda oración dice que los resguardos son territorios de la comunidad que no se pueden vender.',
+      'Busca la oración del párrafo 4 que habla de los resguardos.'),
+    x('pinta-tipos', 'Pinta cada caso con el derecho que nombra.', { doc: VOCES, plumas: ['resguardo', 'título colectivo', 'consulta previa'],
+      ...P(['Un territorio indígena que no se puede vender.', 0, '¿Es la tierra indígena, la tierra de una comunidad negra o preguntar antes?'], ['Las tierras de una comunidad negra que son de todos.', 1, '¿Es la tierra indígena, la tierra de una comunidad negra o preguntar antes?'], ['Antes de abrir una mina en un territorio étnico, se pregunta a la comunidad.', 2, '¿Es la tierra indígena, la tierra de una comunidad negra o preguntar antes?'], ['Antes de una carretera que afecta a una comunidad, se le pregunta.', 2, '¿Es la tierra indígena, la tierra de una comunidad negra o preguntar antes?'], ['Un territorio que pertenece a toda la comunidad indígena.', 0, '¿Es la tierra indígena, la tierra de una comunidad negra o preguntar antes?']),
+      bien: 'Resguardo, título colectivo y consulta previa.' },
+      'Las tierras indígenas de la comunidad son resguardos; las de las comunidades negras, títulos colectivos; preguntar antes de un proyecto es la consulta previa.',
+      'Fíjate si el caso habla de una tierra indígena, de una tierra de comunidad negra o de preguntar antes de un proyecto.'),
+    x('pilares', 'El techo es una idea. Lleva abajo lo que la sostiene y al patio lo que solo adorna.', { doc: VOCES, idea: 'El Estado protege la diversidad con derechos concretos',
+      ...F(['Las lenguas étnicas son oficiales en sus territorios.', 0, '¿Es una protección que da la ley?'], ['Existe la consulta previa.', 0, '¿Es un derecho de los grupos étnicos?'], ['Los resguardos no se pueden vender.', 0, '¿Es una protección del territorio?'], ['La pared del museo crece cada semana.', 1, '¿Es una norma o un detalle de la sala?'], ['La sala de diversidad tiene muchos saludos.', 1, '¿Es una norma o un detalle de la sala?']),
+      bien: 'Lenguas, consulta y resguardos sostienen la idea.' },
+      'Las lenguas oficiales, la consulta previa y los resguardos son protecciones de la ley. La pared y los saludos son detalles del museo.',
+      'Quita cada oración y pregúntate si la idea de los derechos concretos sigue igual de firme.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: VOCES, nums: [5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Nadie puede ser discriminado por su lengua.', 0, 'Busca qué razones de discriminación nombra la Constitución.'], ['Un colegio no puede rechazar a una niña por hablar una lengua indígena.', 1, 'No está escrito así: ¿qué dice el texto sobre discriminar por la lengua?'], ['Burlarse del acento de un compañero va contra la igualdad.', 0, 'Busca el ejemplo del acento.'], ['Todos los colombianos hablan dos lenguas.', 2, '¿El texto dice algo así?']),
+      luz: [[5, 'nadie puede ser discriminado'], [5, 'Burlarse del acento de un compañero']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'La lengua y el acento están escritos. Que un colegio no pueda rechazar a una niña por su lengua sale de la prohibición de discriminar. Que todos hablen dos lenguas no se dice.',
+      'Busca si está escrito. Si no, pregúntate si sale de la regla de igualdad que da el texto.'),
+    x('sella-parrafo', '«Según el texto, el Estado reconoce como grupos étnicos a todos estos, **EXCEPTO**:» Ata cada opción al párrafo que la nombra.', { doc: VOCES,
+      ...T(['Los raizales', 1, 'Busca la lista de grupos étnicos.'], ['Los palenqueros', 1, 'Busca la lista de grupos étnicos.'], ['El pueblo Rrom', 1, 'Busca la lista de grupos étnicos.'], ['Los habitantes de las ciudades grandes', 6, '¿Algún párrafo los nombra como grupo étnico?']),
+      luz: [[2, 'reconoce como grupos étnicos']], bien: 'Los habitantes de las ciudades no son un grupo étnico.' },
+      'Los raizales, los palenqueros y el pueblo Rrom están en la lista del párrafo 2. Ningún párrafo nombra a los habitantes de las ciudades como grupo étnico.',
+      'Lleva cada opción a la lista del párrafo 2 y mira si de verdad está.'),
+    x('todo-o-parte', 'Todas suenan bien. ¿Cuáles **dice el texto** y cuáles no?', { doc: VOCES, rot: ['lo dice el texto', 'solo suena cierto'],
+      fichas: ['El Estado reconoce la diversidad étnica y cultural.', 'Todas las escuelas enseñan en lengua indígena.', 'En Colombia se hablan más de sesenta lenguas indígenas.', 'La mayoría de los colombianos habla creole.', 'La consulta previa se hace antes del proyecto.'], va: [0, 1, 0, 1, 0],
+      mira: ['Busca el artículo 7 en el párrafo 1.', 'El texto dice «muchas escuelas indígenas», no todas.', 'Busca cuántas lenguas indígenas se hablan.', '¿El texto dice cuántos hablan creole?', 'Busca cuándo se consulta.'],
+      luz: [[1, 'reconoce y protege la diversidad'], [3, 'más de sesenta lenguas indígenas'], [3, 'muchas escuelas indígenas'], [4, 'debe ser consultado antes']], bien: 'Sonar bien no es estar en el texto.' },
+      'El reconocimiento, las sesenta lenguas y la consulta previa están escritos. El texto dice «muchas escuelas indígenas», no todas, y no dice cuántos hablan creole.',
+      'Señala la oración que dice cada frase. Fíjate en palabras como «todas» y «la mayoría».'),
+  ]);
+
+  // ---------------------------------------------------------------------------------------------------- evaluación
+  const JORNADA = {
+    id: 'icf-jornada-documentos', title: 'La jornada de documentos en el resguardo',
+    ficha: { autor: 'Emisora comunitaria', fuente: 'Nota informativa', fecha: 'Septiembre de 2026' },
+    paras: [
+      'El sábado, la Registraduría Nacional del Estado Civil llegó al resguardo indígena de la montaña, un territorio que pertenece a toda la comunidad, con una jornada especial. En un solo día, más de doscientas personas tramitaron su tarjeta de identidad o su cédula de ciudadanía. Para muchos era la primera vez que tenían un documento propio. Algunas familias caminaron más de tres horas desde las veredas más altas para no perder la oportunidad.',
+      'La alcaldía del municipio puso dos buses para llevar a los funcionarios. Algunos habitantes lo agradecieron como si fuera un favor, pero el gobernador indígena les recordó que acercar los servicios del Estado a la comunidad es una obligación de las autoridades, no una gentileza.',
+      'Como muchos mayores hablan nasa yuwe y poco castellano, dos jóvenes del resguardo sirvieron de traductores. La lengua de la comunidad es oficial en su territorio, así que nadie tuvo que renunciar a ella para hacer el trámite. Varios mayores contaron después que fue la primera vez que una oficina del Estado les habló en su propia lengua.',
+      'Tener la cédula también trae responsabilidades. El registrador explicó a los nuevos ciudadanos que con ella podrán votar para elegir al alcalde, al gobernador y al presidente, y que participar en la vida política del país es uno de los deberes que señala la Constitución.',
+      'Los jóvenes que todavía no cumplen dieciocho años recibieron su tarjeta de identidad y la promesa de volver por la cédula. Al final de la jornada quedó un pendiente: la carretera que sube al resguardo, que en invierno se vuelve un barrizal. La comunidad decidió presentar una petición a la gobernación del departamento, que según los líderes es la responsable de esa vía. Si no reciben respuesta, dicen, acudirán a un juez. Mientras tanto, los mayores ya hablan de la próxima jornada, cuando los jóvenes de hoy vuelvan a sacar la cédula.',
+    ],
+  };
+  const Q = preg(JORNADA, 'sociales');
+  return mundo('icf-sc-ciudadania', 'Derechos y Diversidad', 'sociales', [l1, l2, l3], [
+    ['icf-sc-ciudadania-1', 'Lo que una autoridad está obligada a hacer no es un favor.',
+      Q('Para el gobernador indígena, que la alcaldía acercara los servicios a la comunidad fue:', ['un favor que hay que agradecer', 'una obligación de las autoridades', 'un regalo de los funcionarios', 'un deber de la comunidad'], 1,
+        'El gobernador indígena dice que acercar los servicios del Estado es una obligación de las autoridades, no una gentileza.',
+        'Busca en el párrafo 2 lo que dice el gobernador indígena.')],
+    ['icf-sc-ciudadania-1', 'Votar es un derecho y participar en la vida política, también un deber.',
+      Q('Según el texto, participar en la vida política del país es para los nuevos ciudadanos:', ['un favor que le hacen al alcalde', 'algo que solo pueden hacer los mayores', 'uno de los deberes que señala la Constitución', 'una obligación de la Registraduría'], 2,
+        'El registrador explica que participar en la vida política es uno de los deberes que señala la Constitución.',
+        'Busca en el párrafo 4 lo que explica el registrador.')],
+    ['icf-sc-ciudadania-1', 'Un favor se hace por voluntad propia y no se puede exigir.',
+      Q('Si un vecino presta su caballo para bajar al pueblo sin estar obligado, eso es:', ['un derecho de quien lo usa', 'un deber del vecino', 'una norma jurídica', 'un favor'], 3,
+        'Nadie obliga al vecino: lo hace porque quiere. Eso es un favor, que se agradece pero no se puede exigir.',
+        'Pregúntate si el vecino está obligado o lo hace por voluntad propia.')],
+    ['icf-sc-ciudadania-2', 'La Registraduría organiza las elecciones y expide los documentos de identidad.',
+      Q('La entidad que expidió las tarjetas de identidad y las cédulas fue:', ['la Registraduría Nacional del Estado Civil', 'el Consejo de Estado', 'el Congreso de la República', 'la Corte Constitucional'], 0,
+        'El párrafo 1 dice que la Registraduría llegó con una jornada para tramitar tarjetas de identidad y cédulas.',
+        'Busca en el párrafo 1 quién llegó al resguardo.')],
+    ['icf-sc-ciudadania-2', 'Cada nivel del Estado atiende sus asuntos.',
+      Q('La comunidad dirige su petición sobre la carretera a la gobernación porque:', ['según los líderes, la vía es responsabilidad del departamento', 'la gobernación expide las cédulas', 'la gobernación hace las leyes del país', 'el alcalde no puede recibir peticiones'], 0,
+        'El texto dice que, según los líderes, la gobernación del departamento es la responsable de esa vía.',
+        'Busca en el último párrafo por qué escogieron la gobernación.')],
+    ['icf-sc-ciudadania-2', 'Una ley que viola la Constitución se demanda ante la Corte Constitucional.',
+      Q('Si la comunidad creyera que una ley viola la Constitución, debería acudir a:', ['la Registraduría', 'la alcaldía', 'el Consejo Nacional Electoral', 'la Corte Constitucional'], 3,
+        'La Corte Constitucional cuida que se respete la Constitución y decide si una ley va en contra de ella.',
+        'Piensa qué alta corte cuida la Constitución.')],
+    ['icf-sc-ciudadania-3', 'Las lenguas de los grupos étnicos son oficiales en sus territorios.',
+      Q('Que los mayores pudieran hacer el trámite en nasa yuwe muestra que:', ['el castellano no es oficial en Colombia', 'solo los jóvenes hablan castellano', 'las lenguas de los grupos étnicos son oficiales en sus territorios', 'la Registraduría prohíbe el castellano'], 2,
+        'El texto dice que la lengua de la comunidad es oficial en su territorio, así que nadie tuvo que renunciar a ella.',
+        'Busca en el párrafo 3 por qué nadie tuvo que renunciar a su lengua.')],
+    ['icf-sc-ciudadania-3', 'Un resguardo es un territorio de la comunidad indígena que no se puede vender.',
+      Q('Según el texto, el resguardo es:', ['un territorio que pertenece a toda la comunidad', 'una finca de un solo dueño', 'una oficina de la Registraduría', 'un municipio con alcalde indígena'], 0,
+        'El párrafo 1 lo describe como un territorio que pertenece a toda la comunidad.',
+        'Busca cómo describe el texto el resguardo en su primera oración.')],
+    ['icf-sc-ciudadania-3', 'Antes de un proyecto que afecte a un grupo étnico en su territorio, hay consulta previa.',
+      Q('Si una empresa quisiera abrir una mina en el resguardo, primero tendría que:', ['avisarle a la Registraduría', 'hacer una consulta previa con la comunidad', 'comprar el territorio', 'pedirle permiso solo al alcalde'], 1,
+        'Cuando un proyecto puede afectar a un grupo étnico en su territorio, ese grupo debe ser consultado antes: es la consulta previa. Además, un resguardo no se puede vender.',
+        'Piensa en el derecho de los grupos étnicos frente a los proyectos en su territorio.')],
   ]);
 })());
 ;
