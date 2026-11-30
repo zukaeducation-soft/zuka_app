@@ -102,6 +102,10 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   lleva el color de su mundo (`gymUi`, `gymTinta`, `gymDonde`): la lista es una sola rejilla (en celular, tarjetas en fila con «Mundo N»
   y «Tu mundo»), la portada del reto lleva la lámina del mundo con el disco del nivel (`.gym-banda`) y el final, fichas `.fs`
   (estrellas, ayudas, XP). Pruebas en `tests/gimnasio-niveles.test.js`.
+  **Inicio** (`renderHome`, `css/inicio.css`): cada curso es una tarjeta con su figura sobre un plato en 3D (`cursoEscena`, la misma en
+  el Inicio de docentes y gestores); en celular van dos por fila (nombre y lecciones) y los que se están estudiando van primero y
+  ocupan la fila (`.hc-card.mio`, con avance); en computador, hasta cuatro columnas. La semana es una fila de platos con los XP de
+  cada día (`hmDia`). Sigue sin «Continuar» ni juguetes en el Inicio.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

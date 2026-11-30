@@ -189,3 +189,22 @@ test('las páginas nuevas están registradas y respetan «reducir movimiento»',
   assert.ok(html.includes('css/inicio.css'));
   assert.match(read('css/inicio.css'), /prefers-reduced-motion: reduce/);
 });
+
+// ---- rediseño del Inicio (2026-11-30): cursos en platos, compactos en celular, y la semana con sus XP ----
+test('el Inicio: tarjetas con la figura sobre un plato, primero lo que se estudia y la semana con sus XP', () => {
+  const ini = read('js/inicio.js'), css = read('css/inicio.css'), eq = read('js/equipo.js');
+  const home = ini.slice(ini.indexOf('function renderHome'), ini.indexOf('function renderMyCourses'));
+  assert.match(ini, /const cursoEscena = c => [^\n]*class="hc-plato"[^\n]*pl-lado[^\n]*pl-cara/);
+  assert.match(home, /\$\{cursoEscena\(c\)\}/);
+  assert.match(eq, /\$\{cursoEscena\(c\)\}/, 'docentes y gestores usan la misma tarjeta');
+  assert.match(home, /inscrito \? ' mio' : ''/);
+  assert.match(home, /\.sort\(\(x, y\) => mine\.includes\(y\) - mine\.includes\(x\)\)/, 'primero los que estudia');
+  assert.match(home, /hmDia\(x, x\.today \? hoy : \(S\.days \|\| \{\}\)\[x\.k\]\)/);
+  assert.match(css, /\.hm \.home-courses \{ display: grid; grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/, 'dos por fila en celular');
+  assert.match(css, /\.hm \.hc-card\.mio \{ grid-column: 1 \/ -1;/);
+  assert.doesNotMatch(ini + eq + css, /hc-laminas/);
+  const f = loadScripts(['js/inicio.js']); f.ICON = { flame: '<i>llama</i>', book: '' };
+  const dia = get(f, 'hmDia');
+  assert.match(dia({ l: 'L', lit: true, today: true }, 20), /class="lit today"[\s\S]*<b aria-hidden="true">\+20<\/b>[\s\S]*con actividad, 20 XP/);
+  assert.match(dia({ l: 'M', lit: false, today: false }, 0), /<b aria-hidden="true"><\/b><span class="hm-sr">sin actividad/);
+});

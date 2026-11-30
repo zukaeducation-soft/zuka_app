@@ -78,6 +78,13 @@ const hmFecha = d => { const t = d.toLocaleDateString('es-CO', { weekday: 'long'
 const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
 const hmPasa = (c, f) => { const x = HM_FILTROS.find(y => y[0] === f); return !x || !x[2] || x[2].includes(c.id); };
 let hmFiltro = 'todos';
+// Tarjeta de un curso (rediseño del 2026-11-30): su figura sobre un plato en 3D, como los niveles. La usan el Inicio del
+// estudiante y el de docentes y gestores (js/equipo.js).
+const cursoEscena = c => `<span class="hc-esc"><span class="hc-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara"></span></span><span class="hc-art">${courseArt(c, 'xl')}</span></span>`;
+const cursoCifras = (c, n) => `<span class="hc-stats">${ICON.book}${n} lecciones<span class="hc-ex"><span aria-hidden="true">· </span>${courseExercises(c)} ejercicios</span></span>`;
+// Un día de la semana: plato encendido con la llama si hubo actividad, y los XP que se sumaron.
+const hmDia = (x, xp) => `<li class="${x.lit ? 'lit' : ''}${x.today ? ' today' : ''}"${x.today ? ' aria-current="date"' : ''}><small>${x.l}</small><span class="hm-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara">${x.lit ? ICON.flame : ''}</span></span><b aria-hidden="true">${xp ? `+${xp}` : ''}</b><span class="hm-sr">${x.lit ? `con actividad${xp ? `, ${xp} XP` : ''}` : 'sin actividad'}</span></li>`;
+
 // Aro de avance alrededor de una figura.
 const aroHTML = (p, dentro, cls = '') => `<span class="aro ${cls}" style="--p:${Math.max(0, Math.min(1, p)).toFixed(3)}"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" pathLength="1"/><circle class="v" cx="50" cy="50" r="45" pathLength="1"/></svg><span class="aro-in">${dentro}</span></span>`;
 
@@ -87,10 +94,10 @@ function renderHome() {
   const y = $('.hm', view) ? view.scrollTop : 0, sem = dkSemana(dkActive(now), now), b = activeTutorias(S.tutorias, +now)[0], nx = b ? null : nextFree(+now, []);
   const tarjeta = c => {
     const ls = lessonsOf(c), d = ls.filter(isDone).length, inscrito = mine.includes(c);
-    return `<button class="hc-card" data-open="${c.id}" data-inclina style="--c:${c.color}" aria-label="${esc(c.name)}${inscrito ? `, ${d} de ${ls.length} lecciones` : ''}">
-        <span class="hc-esc"><span class="hc-laminas" aria-hidden="true">${c.units.slice(0, 8).map(u => `<span class="world-art">${(WORLDS[u.world] || {}).art || ''}</span>`).join('')}</span><span class="hc-art">${courseArt(c, 'xl')}</span>${inscrito && d ? `<span class="hc-pct">${Math.round((d / ls.length) * 100)} %</span>` : ''}</span>
+    return `<button class="hc-card${inscrito ? ' mio' : ''}" data-open="${c.id}" data-inclina style="--c:${c.color}" aria-label="${esc(c.name)}${inscrito ? `, ${d} de ${ls.length} lecciones` : ''}">
+        ${cursoEscena(c)}
         <span class="hc-body"><b>${esc(c.name)}</b><span class="hc-tag">${esc(c.tagline || '')}</span>
-          <span class="hc-stats">${ICON.book}${ls.length} lecciones<span aria-hidden="true">·</span>${courseExercises(c)} ejercicios</span>
+          ${cursoCifras(c, ls.length)}
           ${inscrito ? `<span class="hc-prog"><span class="mini-bar"><i style="width:${(d / ls.length) * 100}%"></i></span><small>${d}/${ls.length}</small></span>` : ''}
           <span class="hc-go">${inscrito ? 'Entrar' : 'Empezar'} ${ICON.right}</span></span>
       </button>`;
@@ -98,7 +105,7 @@ function renderHome() {
   view.innerHTML = `<div class="home"><div class="hm">
     <section class="hm-hero"><div class="hm-hola"><header class="home-head"><p>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</p><h1>${hmFecha(now)}</h1></header>
         <p class="hm-meta">${goalP >= 1 ? '<b>¡Meta cumplida!</b> Todo lo que sigue es ganancia.' : hoy ? `Te faltan <b>${S.goal - hoy} XP</b> para tu meta de hoy.` : `Tu meta de hoy: <b>${S.goal} XP</b>, más o menos ${Math.ceil(S.goal / 10)} lecciones.`}</p>
-        <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => `<li class="${x.lit ? 'lit' : ''}${x.today ? ' today' : ''}"${x.today ? ' aria-current="date"' : ''}><small>${x.l}</small><span>${x.lit ? ICON.flame : ''}</span><span class="hm-sr">${x.lit ? 'con actividad' : 'sin actividad'}</span></li>`).join('')}</ol>
+        <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => hmDia(x, x.today ? hoy : (S.days || {})[x.k])).join('')}</ol>
         <button class="hm-racha" type="button" data-dk="streak">${ICON.flame}<span>${racha ? `<b>${racha} ${racha === 1 ? 'día' : 'días'}</b> de racha` : 'Empieza tu racha hoy'}</span>${ICON.right}</button></div>
       <button class="hm-aro" type="button" data-dk="streak" data-inclina aria-label="Meta de hoy: ${hoy} de ${S.goal} XP. Ver tu actividad">${aroHTML(goalP, goalP >= 1 ? mascotSVG('cheer', 'm-hello') : mascotSVG('think', 'm-hello'), goalP >= 1 ? 'lleno' : '')}<span class="hm-xp"><b>${hoy}</b> / ${S.goal} XP</span></button></section>
     ${installEvt && !S.hideInstall ? `<section class="install-banner">
@@ -117,7 +124,8 @@ function renderHome() {
   metasBind(view); simulacrosBind(view);
   const pintaCursos = () => {
     if (!cursosVisibles().some(c => hmPasa(c, hmFiltro))) hmFiltro = 'todos';
-    $('.home-courses', view).innerHTML = cursosVisibles().filter(c => hmPasa(c, hmFiltro)).map(tarjeta).join('');
+    // primero los cursos que ya está estudiando (ocupan una fila ancha)
+    $('.home-courses', view).innerHTML = cursosVisibles().filter(c => hmPasa(c, hmFiltro)).sort((x, y) => mine.includes(y) - mine.includes(x)).map(tarjeta).join('');
     view.querySelectorAll('[data-hm]').forEach(k => k.setAttribute('aria-pressed', k.dataset.hm === hmFiltro));
     view.querySelectorAll('[data-open]').forEach(k => k.onclick = () => openCourse(k.dataset.open));
     inclina($('.home-courses', view));

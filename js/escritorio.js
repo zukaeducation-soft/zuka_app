@@ -14,7 +14,7 @@ const dkActive = now => new Set([...Object.keys(S.days || {}), ...streakDays(S.l
 // Los siete días de esta semana (lunes a domingo), con los que tuvieron actividad encendidos. Pura.
 function dkSemana(active, now) {
   const lead = (now.getDay() + 6) % 7;
-  return [...'LMXJVSD'].map((l, i) => ({ l, lit: active.has(dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - lead + i))), today: i === lead }));
+  return [...'LMXJVSD'].map((l, i) => { const k = dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() - lead + i)); return { l, k, lit: active.has(k), today: i === lead }; });
 }
 // Avance por tramos de un curso: por componente si los tiene; si no, los mundos. `hecha(l)`: lección hecha. Pura.
 function dkTramos(c, hecha) {
