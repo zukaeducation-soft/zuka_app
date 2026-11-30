@@ -141,28 +141,42 @@ test('quien ya los lee por su curso no ve el botón de comprar el paquete digita
   Object.assign(T, antes);
 });
 
-// ---- cada componente del Preicfes muestra su libro (pedido del 2026-11-30) ----
-const bloquesIcf = () => get(loadScripts(['js/courses/preicfes-base.js']), 'PI_BLOCKS');
-test('cada componente del Preicfes tiene el libro de su área', () => {
-  const sql = read('supabase/migrations/20261130000001_libros_con_el_curso.sql'), bloques = bloquesIcf();
-  assert.equal(bloques.length, 5);
-  for (const b of bloques) assert.match(sql, new RegExp(`\(${b.libro}, '[^']+', '${b.name}', 'preicfes'\)`), b.name);
+// ---- cada componente muestra sus libros (pedido del 2026-11-30): uno en el Preicfes, dos en el Preuniversitario ----
+test('cada componente del Preicfes tiene el libro de su área y cada uno del Preuniversitario sus dos', () => {
+  const sql = read('supabase/migrations/20261130000001_libros_con_el_curso.sql');
+  const icf = get(loadScripts(['js/courses/preicfes-base.js']), 'PI_BLOCKS');
+  assert.equal(icf.length, 5);
+  for (const b of icf) { assert.equal(b.libros.length, 1); assert.match(sql, new RegExp(`\(${b.libros[0]}, '[^']+', '${b.name}', 'preicfes'\)`), b.name); }
+  const udea = read('js/courses/preuda.js');
+  assert.match(udea, /id: 'razonamiento', libros: \[1, 2\]/); assert.match(udea, /id: 'lectura', libros: \[3, 4\]/);
 });
-test('la tarjeta del componente: leer lo propio, la muestra a quien no lo tiene, y nada si no se puede abrir o es de colegio', () => {
+test('las tarjetas del componente: leer lo propio, la muestra a quien no lo tiene, y nada si no se puede abrir o es de colegio', () => {
   ctx.esc = x => String(x); ctx.cuentaEsAdmin = () => false; ctx.cuentaDeColegio = () => false;
   const T = f('Tienda'), card = f('libroBloqueHTML'), antes = { libros: T.libros, propios: T.propios, mios: T.mios };
   const libro = { id: 5, curso: 'preicfes', titulo: 'Pensar con números', publicado: true, version: 1, paginas: 279, muestra: 8 };
-  const bloque = { id: 'matematicas', name: 'Matemáticas', libro: 5 };
+  const bloque = { id: 'matematicas', name: 'Matemáticas', libros: [5] };
   T.libros = [libro]; T.mios = []; T.propios = [{ curso: 'preicfes', tipo: 'pago', hasta: '2999-01-01T00:00:00Z' }];
   const mio = card(bloque);
-  assert.match(mio, /data-libro="5"/); assert.match(mio, /Libro de Matemáticas/); assert.match(mio, /Pensar con números/); assert.match(mio, />Leer</); assert.match(mio, /279 páginas/);
+  assert.match(mio, /data-leer="5"/); assert.match(mio, /Libro de Matemáticas/); assert.match(mio, /Pensar con números/); assert.match(mio, />Leer</); assert.match(mio, /279 páginas/);
   T.propios = [];
   assert.match(card(bloque), /Ver muestra/); assert.doesNotMatch(card(bloque), />Leer</);
   T.libros = [{ ...libro, publicado: false }]; assert.equal(card(bloque), '', 'sin publicar');
   T.libros = []; assert.equal(card(bloque), '', 'sin cargar');
-  T.libros = [libro]; assert.equal(card({ id: 'razonamiento', name: 'R' }), '', 'componente sin libro'); assert.equal(card(null), '');
+  T.libros = [libro]; assert.equal(card({ id: 'x', name: 'X' }), '', 'componente sin libro'); assert.equal(card(null), '');
   ctx.cuentaDeColegio = () => true; assert.equal(card(bloque), '', 'a un colegio no');
-  Object.assign(T, antes); ctx.cuentaDeColegio = () => false;
+  ctx.cuentaDeColegio = () => false;
+  // dos libros, en su orden; si uno aún no se puede abrir, sale el otro
+  const uno = { ...libro, id: 1, curso: 'preuda', titulo: 'Número y forma' }, dos = { ...libro, id: 2, curso: 'preuda', titulo: 'Orden, lógica y azar' };
+  const udea = { id: 'razonamiento', name: 'Razonamiento lógico', libros: [1, 2] };
+  T.libros = [dos, uno];
+  const html = card(udea);
+  assert.deepEqual([...html.matchAll(/data-leer="(\d)"/g)].map(m => m[1]).join(), '1,2'); assert.equal((html.match(/class="td-del-bloques"/g) || []).length, 1);
+  T.libros = [{ ...uno, publicado: false }, dos]; assert.deepEqual([...card(udea).matchAll(/data-leer="(\d)"/g)].map(m => m[1]).join(), '2');
+  Object.assign(T, antes);
+});
+test('la tarjeta del componente abre el lector, también la muestra del Preuniversitario sin comprar', () => {
+  const js = read('js/tienda.js'), bind = js.slice(js.indexOf('function bindLibros('), js.indexOf('function tiendaFuera('));
+  assert.match(bind, /querySelectorAll\('\[data-leer\]'\)[\s\S]*?openLector\(\+b\.dataset\.leer\)/);
 });
 test('la pantalla del componente pone su libro arriba de los mundos y lo deja tocar', () => {
   const app = read('js/app.js'), pantalla = app.slice(app.indexOf('function renderLearn('), app.indexOf('function renderWorld('));

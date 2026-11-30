@@ -7,8 +7,8 @@ const COURSE_PREUDA = {
   id: 'preuda', level: 'Admisión', name: 'Preuniversitario UdeA', icon: 'pU', color: '#a3e635',
   tagline: 'El examen de admisión: razonamiento lógico y comprensión lectora.',
   blocks: [
-    { id: 'razonamiento', name: 'Razonamiento lógico', desc: '40 preguntas sin calculadora · la mitad del puntaje' },
-    { id: 'lectura', name: 'Comprensión lectora', desc: '40 preguntas sobre dos textos largos · la otra mitad' },
+    { id: 'razonamiento', libros: [1, 2], name: 'Razonamiento lógico', desc: '40 preguntas sin calculadora · la mitad del puntaje' },
+    { id: 'lectura', libros: [3, 4], name: 'Comprensión lectora', desc: '40 preguntas sobre dos textos largos · la otra mitad' },
   ],
   units: [...PU_RAZONAMIENTO, ...PU_LECTURA],
 };

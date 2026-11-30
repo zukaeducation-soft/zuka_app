@@ -70,7 +70,8 @@
 .td-estante h2 { font-family: var(--display); font-weight: 500; font-size: 20px; }
 .td-incluye { color: var(--mute); font-size: 14px; line-height: 1.4; } .td-cont .td-incluye { color: var(--ink); font-weight: 600; }
 .td-fila-libros { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(120px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
-.td-del-bloque { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; width: 100%; max-width: 560px; margin: 0 0 22px; padding: 12px 14px 12px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-align: left; }
+.td-del-bloques { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; margin: 0 0 22px; }
+.td-del-bloque { display: grid; flex: 1 1 290px; grid-template-columns: 72px minmax(0, 1fr); align-items: center; gap: 14px; max-width: 560px; min-width: 0; padding: 12px 14px 12px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); color: var(--ink); text-align: left; }
 .td-del-bloque .td-portada { width: 72px; height: auto; border-radius: 4px; }
 .td-del-bloque > span { display: grid; gap: 4px; justify-items: start; min-width: 0; }
 .td-del-bloque small { color: var(--mute); font-size: 13px; line-height: 1.3; }
