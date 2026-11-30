@@ -15,7 +15,7 @@ const GAMES = get(ctx, 'GAMES'), D = get(ctx, 'DISOL'), LAB = get(ctx, 'LAB'), G
 const C = get(ctx, 'COURSES').find(c => c.id === 'preicfes');
 const U = C.units.find(u => u.world === 'icf-cn-gases');
 const G = () => GAMES['lab-disolucion'];
-const labDe = () => U.labs[0];
+const labDe = () => U.labs.find(l => l.id === 'icf-lab-disolucion');
 const mision = meta => labDe().ex.find(x => x.params.meta === meta).params;
 const sal = (m, w = 100, T = 20) => ({ s: 'sal', m, w, T });
 const nit = (m, w = 100, T = 20) => ({ s: 'nitrato', m, w, T });
@@ -50,7 +50,7 @@ test('prueba justa del calor: las tres temperaturas y en todas queda fondo', () 
 });
 
 test('el laboratorio cuelga de Gases y Disoluciones, con cuatro misiones completas', () => {
-  assert.equal(U.labs.length, 1);
+  assert.equal(U.labs.filter(l => l.id === 'icf-lab-disolucion').length, 1);
   const l = labDe();
   assert.equal(l.id, 'icf-lab-disolucion'); assert.equal(l.lab, true); assert.equal(l.llave, U.lessons[0].id);
   assert.ok(l.title && l.resumen.length > 15);

@@ -1782,6 +1782,11 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-piston'] = [
+  ['drag', 'Arrastra el émbolo para cambiar el volumen y la marca del termómetro para calentar o enfriar.', {}],
+  ['tap', 'Toca «Medir»: la presión se anota sola en el cuaderno.', {}],
+];
+
 GUIDES['lab-disolucion'] = [
   ['drag', 'Arrastra las marcas para poner los gramos de soluto, el agua y la temperatura.', {}],
   ['drag', 'Arrastra el montoncito al vaso, o tócalo, para echarlo: el ensayo se anota solo en el cuaderno.', {}],

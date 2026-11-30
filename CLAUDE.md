@@ -333,7 +333,9 @@ cualquier `L(x) = R(x)`). Reutilizables:
   `js/games/lab-kit.js`: `LAB.juego(nombre, d)` pone estado, calificación, cuaderno, gráfica, conclusión y corrección (misión sin
   `ops` = armar algo, cuenta el último ensayo) y `LAB.asas` los gestos; cada laboratorio pone modelo y aparato (SVG de 340 de
   ancho). Hechos: `lab-pendulo` (Indagación Científica) y `lab-disolucion` (Gases y Disoluciones, plan
-  `2026-11-30-laboratorio-disoluciones`, mismas solubilidades que las lecciones). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
+  `2026-11-30-laboratorio-disoluciones`, mismas solubilidades que las lecciones) y `lab-piston` (también Gases, antes que el de
+  disoluciones; plan `2026-11-30-laboratorio-piston`: gas ideal con P = n·T/(500·V), la presión solo se ve al tocar «Medir»). Un
+  mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
   y desde el 2026-03-29 sus simulaciones no admiten uso comercial sin acuerdo).
 
 ## Evaluaciones de fin de unidad

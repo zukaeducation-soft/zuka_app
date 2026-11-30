@@ -905,3 +905,17 @@
 .lab-calor { fill: var(--gold); }
 .lab-termo.fijo { opacity: .55; }
 .lab-svg .lab-cuanto, .lab-svg .lab-res { font-weight: 600; }
+
+/* pistón de gas */
+.lab-gas { fill: color-mix(in srgb, var(--c) 16%, transparent); }
+.lab-particula { fill: var(--c-ink); }
+.lab-plato { fill: var(--mute); stroke: var(--ink); stroke-width: 1; }
+.lab-vastago { fill: var(--mute); }
+.lab-conducto { fill: none; stroke: var(--mute); stroke-width: 4; stroke-linejoin: round; }
+.lab-dial { fill: var(--card); stroke: var(--mute); stroke-width: 2; }
+.lab-aguja { stroke: var(--gold); stroke-width: 3; stroke-linecap: round; }
+.lab-medir { cursor: pointer; }
+.lab-boton { fill: var(--c); }
+.lab-svg .lab-boton-t { fill: var(--c-on); font-weight: 600; }
+.lab-svg .lab-volumen, .lab-svg .lab-kelvin, .lab-svg .lab-presion { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-presion { font-size: 18px; }

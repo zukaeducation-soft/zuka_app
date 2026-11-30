@@ -5,7 +5,8 @@ const PI_LABS = (() => {
   const mision = (q, params, explain, hint) => ICF.x('lab-pendulo', q, params, explain, hint);
   const disol = (q, params, explain, hint) => ICF.x('lab-disolucion', q, params, explain, hint);
   const sal = { s: 'sal', m: 10, w: 100, T: 20 }, nitrato = { s: 'nitrato', m: 10, w: 100, T: 20 };
-  const tierra = { L: 1, m: 100, g: 'tierra' };
+  const gas = (q, params, explain, hint) => ICF.x('lab-piston', q, params, explain, hint);
+  const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
 
   return [{
     world: 'icf-cn-indaga', id: 'icf-lab-pendulo', lab: true, title: 'El péndulo', resumen: 'Cuatro misiones: ensaya, anota y concluye.',
@@ -26,6 +27,26 @@ const PI_LABS = (() => {
         { meta: 'reloj', usa: ['L', 'm'], ini: { L: 0.6, m: 100, g: 'tierra' }, g: 'tierra', lo: 2.42, hi: 2.58 },
         'En la Tierra solo la cuerda mueve el período: con 1.5 m o 1.6 m el péndulo tarda unos dos segundos y medio, cualquiera que sea la pesa.',
         'Ya viste qué cosa cambia el período y cuál no. Mira si a tu ensayo le faltó o le sobró tiempo y corrige solo eso.'),
+    ],
+  }, {
+    world: 'icf-cn-gases', id: 'icf-lab-piston', lab: true, title: 'El pistón de gas', resumen: 'Cuatro misiones: volumen, temperatura y partículas.',
+    ex: [
+      gas('¿Qué le hace el **volumen** a la presión? Ensaya **3 volúmenes distintos** cambiando **solo el émbolo**; uno debe ser **el doble** de otro.',
+        { meta: 'V', usa: ['V', 'T'], ini: { ...muestra, V: 8 }, frase: 'Con la temperatura fija, si el volumen se reduce a la mitad, la presión', ops: ['se reduce a la mitad', 'no cambia', 'sube, pero menos del doble', 'se duplica'], va: 3 },
+        'A la mitad del volumen las partículas chocan el doble de seguido contra las paredes: la presión se duplica y el producto de presión por volumen no cambia. Es la ley de Boyle.',
+        'Deja quieto el termómetro y mueve solo el émbolo. Mide con cada volumen y compara dos ensayos donde uno tenga el doble de litros que el otro.'),
+      gas('¿Y la **temperatura**? Ensaya **3 temperaturas distintas** cambiando **solo el termómetro**; una, en **kelvin**, debe ser **el doble** de otra.',
+        { meta: 'T', usa: ['V', 'T'], ini: muestra, frase: 'Con el volumen fijo, si los kelvin se duplican, la presión', ops: ['no cambia', 'se duplica', 'sube apenas un poco'], va: 1 },
+        'Con el volumen fijo, la presión sigue a los kelvin: de 300 a 600 K pasa de 2 a 4 atm. Es la ley de Gay-Lussac. En grados Celsius esa proporción no se ve.',
+        'No muevas el émbolo: cambia solo la temperatura. Busca dos ensayos donde uno tenga el doble de kelvin que el otro y compara la última columna.'),
+      gas('¿Importa **cuánto gas** hay? Mide con **las 3 cantidades de partículas** cambiando **solo eso** y completa la conclusión.',
+        { meta: 'n', usa: ['V', 'n', 'T'], ini: { ...muestra, V: 4, n: 10 }, frase: 'Con el mismo volumen y la misma temperatura, con el triple de partículas la presión es', ops: ['la misma', 'la tercera parte', 'el triple'], va: 2 },
+        'Cada partícula que entra suma choques contra las paredes: con el triple de partículas hay el triple de choques y la presión es el triple. Por eso al inflar una llanta sube la presión.',
+        'No toques el émbolo ni el termómetro: escoge una cantidad, mide, y repite con las otras dos. Compara cuántas veces creció cada columna.'),
+      gas('La muestra está a **4 L** y **300 K**, y marca **3 atm**. Caliéntala a **450 K** y deja el émbolo donde vuelva a marcar **3 atm**. Cuenta tu **último ensayo**.',
+        { meta: 'charles', usa: ['V', 'T'], ini: { ...muestra, V: 4 }, T: 450 },
+        'Para que la presión no cambie, el volumen debe crecer en la misma proporción que los kelvin: 450 es una vez y media 300, así que el volumen pasa de 4 a 6 L. Es la ley de Charles.',
+        'Al calentar, las partículas empujan más fuerte. Piensa hacia dónde debe moverse el émbolo para que empujen como antes, y compara cuántas veces crecieron los kelvin.'),
     ],
   }, {
     world: 'icf-cn-gases', id: 'icf-lab-disolucion', lab: true, title: 'Disoluciones', resumen: 'Cuatro misiones: concentración, saturación y calor.',

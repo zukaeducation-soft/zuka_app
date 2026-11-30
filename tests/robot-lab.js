@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas ('disolucion' para el otro)
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -12,15 +12,31 @@ window.__lab = (() => {
     const el = $(sel);
     for (let i = 0; el && i < 40 && +el.getAttribute('aria-valuenow') !== v; i++) tecla(el, +el.getAttribute('aria-valuenow') < v ? mas : menos);
   };
+  // Un segundo Enter «anota ya», solo si el primero no anotó solo (con «reducir movimiento» anota de una vez).
+  const anotaYa = sel => {
+    const filas = () => document.querySelectorAll('.lab-tabla tbody tr').length, antes = filas();
+    tecla($(sel), 'Enter');
+    if (filas() === antes) tecla($(sel), 'Enter');
+  };
   const LABS = {
+    piston: {
+      mundo: 'icf-cn-gases', modelo: () => PISTON,
+      async ensayo(e) {
+        lleva('.lab-embolo.lab-asa', e.V, 'ArrowUp', 'ArrowDown');
+        lleva('.lab-termo.lab-asa', e.T, 'ArrowUp', 'ArrowDown');
+        $(`.lab-cantidad [data-n="${e.n}"]`)?.click();
+        tecla($('.lab-medir'), 'Enter');   // mide y anota
+        await espera(30);
+      },
+      flojos: p => [4, 5, 7].map(V => ({ ...p.ini, V })),
+    },
     pendulo: {
       mundo: 'icf-cn-indaga', modelo: () => PENDULO,
       async ensayo(e) {
         lleva('.lab-tope', e.L, 'ArrowDown', 'ArrowUp');
         tecla($(`.lab-pesa[data-m="${e.m}"]`), 'Enter');
         $(`.lab-lugares [data-g="${e.g}"]`)?.click();
-        tecla($('.lab-bola'), 'Enter');   // suelta
-        tecla($('.lab-bola'), 'Enter');   // anota ya
+        anotaYa('.lab-bola');   // suelta y anota
         await espera(30);
       },
       flojos: p => (p.meta === 'reloj' ? [{ ...p.ini, L: 0.3 }] : PENDULO.solucion(p).ensayos.map((e, i) => ({ ...e, L: [0.4, 0.8, 1.6][i], m: [50, 100, 200][i] }))),
@@ -31,8 +47,7 @@ window.__lab = (() => {
         lleva('.lab-gramos.lab-asa', e.m, 'ArrowUp', 'ArrowDown');
         lleva('.lab-nivel.lab-asa', e.w, 'ArrowUp', 'ArrowDown');
         lleva('.lab-termo.lab-asa', e.T, 'ArrowUp', 'ArrowDown');
-        tecla($('.lab-monton'), 'Enter');   // echa
-        tecla($('.lab-monton'), 'Enter');   // anota ya
+        anotaYa('.lab-monton');   // echa y anota
         await espera(30);
       },
       flojos: p => [10, 20, 30].map(m => ({ ...p.ini, m })),
@@ -50,7 +65,7 @@ window.__lab = (() => {
       nota: $('.xg .xp-nota').textContent, filas: [...document.querySelectorAll('.lab-tabla tbody tr')].map(r => r.innerText.replace(/\s+/g, ' ') + (r.classList.contains('on') ? ' *' : '')) };
   }
   const abre = nombre => {
-    const c = courseById('preicfes'), l = c.units.find(u => u.world === LABS[nombre].mundo).labs[0];
+    const c = courseById('preicfes'), l = c.units.find(u => u.world === LABS[nombre].mundo).labs.find(x => x.id === `icf-lab-${nombre}`);
     lessonClose?.('learn');
     S.unlockAll = true;
     startLesson(c, l);
