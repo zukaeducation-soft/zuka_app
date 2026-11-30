@@ -382,6 +382,15 @@ Spec `2026-11-25-instituciones`, pruebas `tests/instituciones.test.js`. `/instit
 
 **Códigos del panel** (2026-11-30, spec `2026-11-30-codigos-separados`): separados en Instituciones (gestor, docentes, estudiantes), Clientes (filtro por curso y fecha, lo más reciente primero) y Otros; cuentas en `admin/codigos.js`. La consulta `codigos_de_institucion` está en producción desde el 2026-11-30 (respaldo: el panel de cada institución).
 
+## Tamizaje y escala Saber 11
+
+Spec `2026-11-30-tamizaje-saber11`, pruebas `tests/saber11.test.js`. `js/saber11.js` (app y portal): escala 0–100 y global 0–500,
+niveles por prueba (`SABER_CORTES`; los de Inglés no están confirmados en un documento del Icfes), promedio nacional 2025 (se cambia
+con la fila `saber11_nacional` de `ajustes`) y `saberRadar`. Prueba diagnóstica `PI_DIAG` (`js/diagnostico-icf.js`: 8 preguntas por
+área, un intento, sin candado). `S.simIcf` sube en `estado_app`; el colegio ve el **primer intento**. Portal:
+`instituciones/portal/saber.js` (radar por estudiante, evolución, niveles, comparativo, horarios, alertas y ranking; el docente
+solo sus componentes) sobre la función `inst_saber` (migración `20261130000003_saber11.sql`; sin ella el portal sigue como antes).
+
 ## Interfaz compacta en computador
 
 Desde 1000 px la app va con `zoom` en `body` (0.8 desde 1200 px; la landing no; spec `2026-11-25-interfaz-compacta`, pruebas

@@ -285,7 +285,7 @@ function instMide(avisos, mal, todos) {
 }
 
 // ---------- docente responsable y simulacros (spec 2026-11-25-docente-responsable) ----------
-// Nota: porcentaje de aciertos, de 0 a 100. No es un puntaje del examen real.
+// Puntaje estimado en la escala del examen (0 a 100): el porcentaje de aciertos. El examen real usa un modelo estadístico.
 const instNota = (aciertos, n) => (n ? Math.round(100 * aciertos / n) : 0);
 // Elige n preguntas repartidas entre los mundos, primero las que no se han usado; las de un mismo texto quedan seguidas.
 function instElige(preguntas, mundos, n, usadas = new Set(), azar = Math.random) {
@@ -362,10 +362,67 @@ function gvaPruebasBind(root, c) {
   }; });
 }
 ;
+//#archivo js/saber11.js
+// Escala vigente de Saber 11 (spec 2026-11-30-tamizaje-saber11): cada prueba de 0 a 100, global de 0 a 500, niveles de desempeño,
+// promedio del país y la gráfica de perfil por competencias. La usan la app y el portal de instituciones. Sin red: se prueba en Node.
+// El orden es el de la gráfica, en el sentido del reloj desde arriba.
+const SABER_PRUEBAS = [['matematicas', 'Matemáticas', 'Matemáticas'], ['lectura', 'Lectura Crítica', 'Lectura'], ['ciencias', 'Ciencias Naturales', 'Ciencias'], ['sociales', 'Sociales y Ciudadanas', 'Sociales'], ['ingles', 'Inglés', 'Inglés']];
+const SABER_PESO = { matematicas: 3, lectura: 3, ciencias: 3, sociales: 3, ingles: 1 };
+// Puntaje desde el que empiezan el segundo, el tercer y el cuarto nivel. Inglés: cortes de fuentes no oficiales.
+const SABER_CORTES = { lectura: [36, 51, 66], matematicas: [36, 51, 71], ciencias: [41, 56, 71], sociales: [41, 56, 71], ingles: [48, 58, 68] };
+const SABER_INGLES = ['Pre A1', 'A1', 'A2', 'B1'];
+// Colombia, calendario A de 2025. La fila «saber11_nacional» de ajustes los reemplaza.
+const SABER_NACIONAL = { anio: 2025, global: 261, matematicas: 53, lectura: 55, ciencias: 52, sociales: 49, ingles: 53 };
+
+const saberNombre = c => (SABER_PRUEBAS.find(p => p[0] === c) || [c, c])[1];
+function saberNivel(c, p) {
+  if (p == null || !SABER_CORTES[c]) return null;
+  const i = SABER_CORTES[c].filter(x => p >= x).length;
+  return { i, n: i + 1, t: c === 'ingles' ? SABER_INGLES[i] : `Nivel ${i + 1}` };
+}
+function saberGlobal(p) {
+  if (!p || !SABER_PRUEBAS.every(([c]) => p[c] != null)) return null;
+  return Math.round(5 * SABER_PRUEBAS.reduce((t, [c]) => t + SABER_PESO[c] * p[c], 0) / 13);
+}
+function saberNacional(texto) {
+  const r = { ...SABER_NACIONAL };
+  try {
+    const x = JSON.parse(texto) || {};
+    ['anio', 'global', ...SABER_PRUEBAS.map(p => p[0])].forEach(k => {
+      const [a, b] = k === 'anio' ? [2020, 2100] : [0, k === 'global' ? 500 : 100];
+      if (typeof x[k] === 'number' && x[k] >= a && x[k] <= b) r[k] = x[k];
+    });
+  } catch (e) { /* las de siempre */ }
+  return r;
+}
+const saberEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+// Perfil por competencias. comps: áreas que se muestran; series: [{ n, v: { área: 0 a 100 o null }, tipo: 'yo' | 'colegio' | 'pais' }],
+// primero la que se destaca. Con tres áreas o más es un radar; con una o dos (un docente), barras.
+function saberRadar(comps, series) {
+  const ejes = SABER_PRUEBAS.filter(p => comps.includes(p[0]));
+  const val = (s, c) => (s.v && s.v[c] != null ? Math.round(s.v[c]) : null);
+  const dice = ejes.map(([c, t]) => `${t}: ${series.map(s => `${s.n} ${val(s, c) ?? 'sin dato'}`).join(', ')}`).join('; ');
+  const ley = `<ul class="sr-ley">${series.map(s => `<li class="${s.tipo}"><i></i>${saberEsc(s.n)}</li>`).join('')}</ul>`;
+  if (ejes.length < 3) {
+    return `<div class="sr sr-barras">${ejes.map(([c, t]) => `<div class="sr-b"><b>${t}</b>${series.map(s => `<span class="${s.tipo}"><small>${saberEsc(s.n)}</small><i role="img" aria-label="${saberEsc(s.n)}: ${val(s, c) ?? 'sin dato'}"><s style="width:${val(s, c) ?? 0}%"></s></i><em>${val(s, c) ?? '—'}</em></span>`).join('')}</div>`).join('')}</div>`;
+  }
+  const n = ejes.length, CX = 200, CY = 160, R = 110, P = (i, v) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [CX + R * v / 100 * Math.cos(a), CY + R * v / 100 * Math.sin(a)]; };
+  const pts = f => ejes.map((e, i) => P(i, Math.max(0, Math.min(100, f(e[0], i) ?? 0))).map(x => x.toFixed(1)).join(',')).join(' ');
+  const red = [25, 50, 75, 100].map(v => `<polygon class="sr-red" points="${pts(() => v)}"/>`).join('') + ejes.map((_, i) => `<path class="sr-red" d="M${CX} ${CY}L${P(i, 100).map(x => x.toFixed(1)).join(' ')}"/>`).join('');
+  const rot = ejes.map(([c, , corto], i) => {
+    const [x, y] = P(i, 116), a = Math.cos(-Math.PI / 2 + 2 * Math.PI * i / n), yo = val(series[0], c);
+    return `<text x="${x.toFixed(1)}" y="${(y + (i ? 2 : -8)).toFixed(1)}" text-anchor="${a > .3 ? 'start' : a < -.3 ? 'end' : 'middle'}">${corto}<tspan class="sr-v" x="${x.toFixed(1)}" dy="15">${yo ?? '—'}</tspan></text>`;
+  }).join('');
+  // La destacada se dibuja de última para que quede encima.
+  const formas = [...series].reverse().filter(s => ejes.some(([c]) => val(s, c) != null)).map(s => `<polygon class="sr-s ${s.tipo}" points="${pts(c => val(s, c))}"><title>${saberEsc(s.n)}</title></polygon>`).join('');
+  return `<div class="sr"><svg viewBox="0 0 400 318" role="img" aria-label="${saberEsc(dice)}">${red}${formas}${rot}</svg>${ley}</div>`;
+}
+;
 //#archivo js/simulacros.js
 // Simulacros y avisos que pone el docente responsable (spec 2026-11-25-docente-responsable): tarjetas en Inicio y la pantalla para
 // presentarlos. Un intento, con el reloj de la base; lo marcado se guarda solo y califica la base. Va después de metas.js.
 const SIM_COMP = { matematicas: 'Matemáticas', lectura: 'Lectura Crítica', sociales: 'Sociales y Ciudadanas', ciencias: 'Ciencias Naturales', ingles: 'Inglés' };
+const simNivelT = (c, nota) => (typeof saberNivel === 'function' && saberNivel(c, nota) ? ` · ${saberNivel(c, nota).t}` : '');
 const simHora = iso => new Date(iso).toLocaleString('es-CO', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Bogota' });
 // Qué decir y qué botón poner. Pura: se prueba en Node.
 function simTarjeta(s, ahora = Date.now()) {
@@ -376,7 +433,7 @@ function simTarjeta(s, ahora = Date.now()) {
     if (ahora >= cierra) return { t: 'Cerró y no lo presentaste', b: '', hace: '', mal: true, viejo: ahora - cierra > 3 * 864e5 };
     return { t: `Hasta el ${simHora(s.cierra)}`, b: 'Empezar', hace: 'empezar', urge: cierra - ahora < 864e5 };
   }
-  if (s.ver || (s.muestra === 'cerrar' && ahora >= cierra)) return { t: s.aciertos == null ? 'Ya puedes ver tus respuestas' : `Sacaste ${instNota(s.aciertos, s.n)} de 100`, b: 'Ver respuestas', hace: 'revisar', viejo: ahora - cierra > 10 * 864e5 };
+  if (s.ver || (s.muestra === 'cerrar' && ahora >= cierra)) return { t: s.aciertos == null ? 'Ya puedes ver tus respuestas' : `Sacaste ${instNota(s.aciertos, s.n)} de 100${simNivelT(s.componente, instNota(s.aciertos, s.n))}`, b: 'Ver respuestas', hace: 'revisar', viejo: ahora - cierra > 10 * 864e5 };
   return { t: s.muestra === 'nunca' ? 'Entregado. Pregúntale la nota a tu docente' : 'Entregado. Verás tus resultados cuando cierre', b: '', hace: '', viejo: ahora - cierra > 3 * 864e5 };
 }
 function simulacrosHTML() {
@@ -464,7 +521,7 @@ async function simRevisar(s, boton) {
   cleanup?.(); cleanup = null;
   const ov = $('#overlay'), nota = instNota(d.aciertos, d.n), les = new Map(); d.preguntas.forEach((p, i) => { if (p.l && d.respuestas[i] !== p.r) les.set(p.l, (les.get(p.l) || 0) + 1); });
   const rep = [...les].sort((a, b) => b[1] - a[1]).map(x => findLesson(x[0])).filter(Boolean).slice(0, 4);
-  ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(d.titulo)}</b></div><div class="lesson-body"><div class="simu-rev"><div class="simu-nota"><b>${nota}</b><span>de 100<small>${d.aciertos} de ${d.n} preguntas</small></span></div>
+  ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(d.titulo)}</b></div><div class="lesson-body"><div class="simu-rev"><div class="simu-nota"><b>${nota}</b><span>de 100${simNivelT(s.componente, nota).replace(/^ · (.*)$/, ' · <strong>$1</strong>')}<small>${d.aciertos} de ${d.n} preguntas</small></span></div>
     ${rep.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>${rep.map(f => `<button class="btn ghost sm" type="button" data-les="${f.l.id}">${esc(f.l.title)} ${ICON.right}</button>`).join('')}</section>` : ''}
     ${d.preguntas.map((p, i) => { const o = d.respuestas[i], ok = o === p.r; return `<details class="er-q ${ok ? 'ok' : 'bad'}"><summary><span class="er-ic">${ok ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${ok ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null && d.textos[p.d] ? simTexto(d.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol>${p.e ? `<p class="fb-exp">${simMate(p.e)}</p>` : ''}</div></details>`; }).join('')}</div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
@@ -477,17 +534,18 @@ async function simRevisar(s, boton) {
 // Simulacros del Preicfes que el estudiante presenta por su cuenta (spec 2026-11-26-simulacros-preicfes). Cada simulacro tiene las
 // cinco pruebas, de 24 preguntas A–D nuevas; cada prueba se presenta aparte, con reloj, y se revisa con explicaciones. Con las cinco
 // presentadas sale el puntaje global de 0 a 500 (Lectura, Matemáticas, Sociales y Ciencias pesan 3; Inglés, 1). Los datos van en
-// js/simulacro-icf-N.js (PI_SIMULACROS.push(…)); este archivo va después de simulacros.js (usa simTexto, simMate y SIM_L).
+// js/simulacro-icf-N.js (PI_SIMULACROS.push(…)); este archivo va después de simulacros.js (usa simTexto, simMate y SIM_L) y de
+// saber11.js (escala, niveles y perfil). La prueba diagnóstica (js/diagnostico-icf.js, spec 2026-11-30-tamizaje-saber11) usa este
+// mismo motor: un solo intento por área y su propia tarjeta arriba del curso.
 const PI_SIMULACROS = [];
 const SIM_PRUEBAS = [['lectura', 'Lectura Crítica'], ['matematicas', 'Matemáticas'], ['sociales', 'Sociales y Ciudadanas'], ['ciencias', 'Ciencias Naturales'], ['ingles', 'Inglés']];
 const SIM_MIN = 48;   // minutos por prueba: dos por pregunta
 
 // ---------------------------------------------------------------- lógica pura (se prueba en Node)
 const simPuntaje = (aciertos, n) => Math.round(100 * aciertos / n);
-function simGlobal(p) {
-  if (!SIM_PRUEBAS.every(([k]) => p[k] != null)) return null;
-  return Math.round(5 * (3 * (p.lectura + p.matematicas + p.sociales + p.ciencias) + p.ingles) / 13);
-}
+const simGlobal = p => saberGlobal(p);
+// El intento que cuenta para el colegio: el primero (repetir viendo las respuestas infla). Lo guardado antes solo tiene el último.
+const simPrimero = r => r?.first || r?.last || null;
 // Mundos para repasar: los que más errores tuvieron, en orden.
 function simRepaso(items, resp) {
   const n = new Map();
@@ -512,13 +570,17 @@ function simIcfPractica() {
   if (!Object.keys(pruebas).length) return null;
   return { id: `${SIM_PRACTICA}-${C_PREICFES().practicaHuella}`, titulo: 'Práctica de las lecciones', practica: true, textos: {}, pruebas };
 }
-const simIcfDe = id => (id?.startsWith(SIM_PRACTICA) ? (s => (s?.id === id ? s : null))(simIcfPractica()) : PI_SIMULACROS.find(x => x.id === id));
-const simMin = (s, pr) => (s.practica ? 2 * s.pruebas[pr].length : SIM_MIN);
+const simDiag = () => (typeof PI_DIAG === 'undefined' ? null : PI_DIAG);
+const simIcfDe = id => (simDiag() && id === simDiag().id ? simDiag() : id?.startsWith(SIM_PRACTICA) ? (s => (s?.id === id ? s : null))(simIcfPractica()) : PI_SIMULACROS.find(x => x.id === id));
+const simMin = (s, pr) => s.minutos || (s.practica ? 2 * s.pruebas[pr].length : SIM_MIN);
 // Califica y guarda una prueba (al entregar, o si el tiempo se acabó con el estudiante fuera).
 function simIcfCalifica(s, pr, resp) {
   const L = s.pruebas[pr], pct = simPuntaje(resp.filter((o, i) => o === L[i].r).length, L.length), r = simRes(s.id);
-  r[pr] = { best: Math.max(r[pr]?.best ?? 0, pct), last: { pct, resp: resp.slice(), at: Date.now() } };
+  if (s.diag && r[pr]?.last) { delete S.simIcfCurso; save(); return r[pr].last.pct; }   // un solo intento
+  const at = Date.now(), antes = simPrimero(r[pr]);
+  r[pr] = { best: Math.max(r[pr]?.best ?? 0, pct), first: antes ? { pct: antes.pct, at: antes.at } : { pct, at }, last: { pct, resp: resp.slice(), at } };
   delete S.simIcfCurso; save();
+  if (typeof estadoPronto === 'function') estadoPronto();   // el colegio lo ve en cuanto suba
   return pct;
 }
 // Una prueba que se venció mientras el estudiante estaba fuera queda calificada con lo que alcanzó a marcar.
@@ -540,8 +602,36 @@ function simIcfHTML(c) {
   return `<section class="simi" aria-label="Simulacros"><h2 class="comp-title">Simulacros</h2><p class="simi-p">Las cinco pruebas, con preguntas nuevas y reloj: ${SIM_MIN} minutos por prueba. Presenta cada una cuando quieras; con las cinco sale tu puntaje global.</p>
     ${PI_SIMULACROS.map(s => { const nt = simNotas(s), gl = simGlobal(nt), hechas = SIM_PRUEBAS.filter(([k]) => nt[k] != null).length;
       return `<article class="simi-card"><header><b>${esc(s.titulo)}</b><span>${gl != null ? `<strong>${gl}</strong> de 500` : `${hechas} de 5 pruebas`}</span></header>
-      <div class="simi-pr">${SIM_PRUEBAS.map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"${cerrado ? ' data-lock="1"' : ''}><span>${esc(nom)}</span><small>${cerrado ? ICON.lock : S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100` : 'Presentar'}</small></button>`).join('')}</div></article>`; }).join('')}${simIcfPracticaHTML(cerrado)}</section>`;
+      <div class="simi-pr">${SIM_PRUEBAS.map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"${cerrado ? ' data-lock="1"' : ''}><span>${esc(nom)}</span><small>${cerrado ? ICON.lock : S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100 · ${saberNivel(k, nt[k]).t}` : 'Presentar'}</small></button>`).join('')}</div></article>`; }).join('')}${simIcfPracticaHTML(cerrado)}</section>`;
 }
+// ---------------------------------------------------------------- prueba diagnóstica
+const simDiagHechas = () => SIM_PRUEBAS.filter(([k]) => simRes(simDiag().id)[k]?.last).length;
+// Por dónde empezar: el área que quedó más lejos (hacia abajo) del promedio del país.
+const simDiagFlojo = nt => SIM_PRUEBAS.filter(([k]) => nt[k] != null).sort((a, b) => (nt[a[0]] - SABER_NACIONAL[a[0]]) - (nt[b[0]] - SABER_NACIONAL[b[0]]))[0];
+function simDiagPerfilHTML(nt) {
+  const f = simDiagFlojo(nt);
+  return `<p class="diag-gl"><b>${simGlobal(nt)}</b><span>de 500 · puntaje global estimado<small>Promedio del país en ${SABER_NACIONAL.anio}: ${SABER_NACIONAL.global}</small></span></p>
+    ${saberRadar(SIM_PRUEBAS.map(p => p[0]), [{ n: 'Tú', v: nt, tipo: 'yo' }, { n: 'Promedio nacional', v: SABER_NACIONAL, tipo: 'pais' }])}
+    <ul class="diag-niv">${SABER_PRUEBAS.map(([k, nom]) => `<li><span>${nom}</span><b>${nt[k]}</b><em class="n${saberNivel(k, nt[k]).n}">${saberNivel(k, nt[k]).t}</em></li>`).join('')}</ul>
+    <button class="btn main" type="button" data-diag-ir="${f[0]}">Empieza por ${esc(f[1])}</button>`;
+}
+function simDiagHTML(c) {
+  if (c.id !== 'preicfes' || !simDiag()) return '';
+  simIcfVence();
+  const s = simDiag(), nt = simNotas(s), hechas = simDiagHechas(), todo = hechas === SIM_PRUEBAS.length;
+  const botones = `<div class="simi-pr">${SIM_PRUEBAS.map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"><span>${esc(nom)}</span><small>${S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100 · ${saberNivel(k, nt[k]).t}` : `${s.pruebas[k].length} preguntas · ${s.minutos} min`}</small></button>`).join('')}</div>`;
+  return `<section class="diag" aria-label="${s.titulo}"><header><h2 class="comp-title">${s.titulo}</h2><span>${todo ? 'Completa' : `${hechas} de 5 áreas`}</span></header>
+    ${todo ? `${simDiagPerfilHTML(nt)}<details class="diag-mas"><summary>Ver mis respuestas</summary>${botones}</details>`
+      : `<p class="simi-p">Descubre en qué nivel estás: ${s.pruebas.lectura.length} preguntas por área, ${s.minutos} minutos cada una y un solo intento. Puedes hacerla por partes.</p>${botones}`}</section>`;
+}
+// Mientras falte, también se ofrece en Inicio a quien tiene el curso.
+function simDiagInicioHTML() {
+  if (!simDiag() || !C_PREICFES() || !(typeof Cuenta !== 'undefined' && (Cuenta.accesos || []).some(a => a.curso === 'preicfes'))) return '';
+  const n = simDiagHechas();
+  if (n === SIM_PRUEBAS.length) return '';
+  return `<section class="diag diag-aviso"><div><b>${simDiag().titulo} del Preicfes</b><small>${n ? `Llevas ${n} de 5 áreas` : 'Conoce tu nivel antes de empezar'}</small></div><button class="btn main sm" type="button" data-diag-abre>${n ? 'Seguir' : 'Empezar'}</button></section>`;
+}
+
 function simIcfPracticaHTML(cerrado) {
   const s = simIcfPractica(); if (!s) return '';
   const nt = simNotas(s);
@@ -553,6 +643,8 @@ function simIcfBind(root) {
     if (b.dataset.lock) return openBloqueo(simLlave());
     const s = simIcfDe(b.dataset.simi); if (s) simIcfAbre(s, b.dataset.pr);
   }; });
+  root.querySelectorAll('[data-diag-ir]').forEach(b => { b.onclick = () => { openBlock = { course: 'preicfes', id: b.dataset.diagIr }; openWorld = null; renderLearn(); }; });
+  root.querySelectorAll('[data-diag-abre]').forEach(b => { b.onclick = () => openCourse('preicfes'); });
 }
 
 function simIcfAbre(s, pr) {
@@ -568,8 +660,9 @@ function simIcfAbre(s, pr) {
   }
   const nom = SIM_PRUEBAS.find(x => x[0] === pr)[1], r = simRes(s.id)[pr], cur = S.simIcfCurso;
   const sigue = cur && cur.id === s.id && cur.pr === pr && cur.fin > Date.now();
+  if (s.diag && r?.last) return simIcfRevisa(s, pr, r.last.resp || [], r.last.pct);   // ya la presentó: solo se revisa
   openSheet(`<div class="ls exam-sheet"><p class="eyebrow">${esc(s.titulo)}</p><h3>${esc(nom)}</h3><p class="ls-meta"><span>${ICON.clock} ${simMin(s, pr)} min</span><span>${ICON.target} ${s.pruebas[pr].length} preguntas</span></p>
-    <ul class="exam-rules"><li>Preguntas de selección múltiple con una sola respuesta: A, B, C o D.</li><li>El reloj no se detiene si sales; puedes volver mientras quede tiempo.</li><li>Puedes ir y volver entre preguntas. Al entregar verás cada respuesta explicada.</li>${r ? `<li>Tu mejor resultado: ${r.best} de 100. Puedes volver a presentarla.</li>` : ''}</ul>
+    <ul class="exam-rules"><li>Preguntas de selección múltiple con una sola respuesta: A, B, C o D.</li><li>El reloj no se detiene si sales; puedes volver mientras quede tiempo.</li><li>Puedes ir y volver entre preguntas. Al entregar verás cada respuesta explicada.</li>${s.diag ? '<li>Un solo intento: marca lo que de verdad sabes, para que tu punto de partida sea cierto.</li>' : ''}${r ? `<li>Tu mejor resultado: ${r.best} de 100. Puedes volver a presentarla.</li>` : ''}</ul>
     <button class="btn main" type="button" data-go>${sigue ? 'Seguir' : 'Empezar'}</button>${r?.last ? '<button class="btn ghost" type="button" data-rev>Ver mis respuestas</button>' : ''}</div>`, sh => {
     sh.querySelector('[data-go]').onclick = () => { closeSheet(false); simIcfPresenta(s, pr, sigue ? cur : null); };
     const rv = sh.querySelector('[data-rev]'); if (rv) rv.onclick = () => { closeSheet(false); simIcfRevisa(s, pr, r.last.resp, r.last.pct); };
@@ -623,19 +716,100 @@ function simIcfRevisa(s, pr, resp, pct, recien) {
   const nt = simNotas(s), gl = simGlobal(nt), rep = simRepaso(L, resp).slice(0, 4).map(w => ({ w, u: C_PREICFES().units.find(u => u.world === w) })).filter(x => x.u);
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(nom)} · ${esc(s.titulo)}</b></div><div class="lesson-body"><div class="simu-rev">
-    <div class="simu-nota"><b>${pct}</b><span>de 100<small>${ok} de ${L.length} preguntas${recien ? '' : ' · último intento'}</small></span></div>
-    ${s.practica ? '<p class="simi-gl">Práctica con las preguntas tipo examen de tus lecciones: no cuenta para el puntaje global.</p>' : gl != null ? `<p class="simi-gl">Con las cinco pruebas, tu puntaje global en este simulacro es <b>${gl}</b> de 500.</p>` : `<p class="simi-gl">Te ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length === 1 ? 'falta 1 prueba' : `faltan ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length} pruebas`} para tener el puntaje global.</p>`}
+    <div class="simu-nota"><b>${pct}</b><span>de 100 · <strong>${saberNivel(pr, pct).t}</strong><small>${ok} de ${L.length} preguntas${recien || s.diag ? '' : ' · último intento'}</small></span></div>
+    ${s.diag ? (gl != null ? simDiagPerfilHTML(nt) : `<p class="simi-gl">${5 - simDiagHechas() === 1 ? 'Te falta 1 área' : `Te faltan ${5 - simDiagHechas()} áreas`} para ver tu perfil completo y tu puntaje global.</p>`) : s.practica ? '<p class="simi-gl">Práctica con las preguntas tipo examen de tus lecciones: no cuenta para el puntaje global.</p>' : gl != null ? `<p class="simi-gl">Con las cinco pruebas, tu puntaje global en este simulacro es <b>${gl}</b> de 500.</p>` : `<p class="simi-gl">Te ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length === 1 ? 'falta 1 prueba' : `faltan ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length} pruebas`} para tener el puntaje global.</p>`}
     ${rep.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>${rep.map(x => `<button class="btn ghost sm" type="button" data-w="${x.w}">${esc(x.u.title)} ${ICON.right}</button>`).join('')}</section>` : ''}
     ${L.map((p, i) => { const o = resp[i], bien = o === p.r; return `<details class="er-q ${bien ? 'ok' : 'bad'}"><summary><span class="er-ic">${bien ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${bien ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null ? simTextoIcf(s.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol><p class="fb-exp">${simMate(p.e)}</p></div></details>`; }).join('')}
     </div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;
   ov.classList.add('open'); document.body.classList.add('in-lesson');
   const cierra = () => { ov.classList.remove('open'); ov.innerHTML = ''; document.body.classList.remove('in-lesson'); lessonClose = null; go('learn'); };
   lessonClose = cierra; $('[data-close]', ov).onclick = cierra; $('.lesson-foot .btn', ov).onclick = cierra;
+  ov.querySelectorAll('[data-diag-ir]').forEach(b => { b.onclick = () => { cierra(); S.course = 'preicfes'; openBlock = { course: 'preicfes', id: b.dataset.diagIr }; openWorld = null; save(); go('learn'); }; });
   ov.querySelectorAll('[data-w]').forEach(b => { b.onclick = () => {
     const c = C_PREICFES(), i = c.units.findIndex(u => u.world === b.dataset.w); cierra();
     S.course = c.id; openBlock = { course: c.id, id: c.units[i].block }; openWorld = { course: c.id, i }; save(); go('learn');
   }; });
 }
+;
+//#archivo js/diagnostico-icf.js
+// Preicfes · Prueba diagnóstica (spec 2026-11-30-tamizaje-saber11): ocho preguntas A–D originales por área, dos por cada escalón de
+// dificultad (de la primera a la octava, cada vez más exigentes). Usa el motor de js/simulacros-icf.js, que va antes.
+const PI_DIAG = (() => {
+  const P = simP, T = simT;
+  const textos = {
+    recreo: T('El recreo también enseña', [
+      'En algunos colegios, cuando un grupo se atrasa en una materia, la primera medida es quitarle el recreo. La intención parece sensata: más minutos de clase, más aprendizaje. Sin embargo, la cuenta no es tan sencilla.',
+      'Durante el descanso los estudiantes comen, se mueven y conversan sin que nadie les diga de qué. Allí aprenden a pedir un turno, a resolver una pelea pequeña y a volver a concentrarse. Un grupo que pasa cuatro horas seguidas sentado no pone en la quinta la misma atención que en la primera.',
+      'No digo que el horario sea intocable. Digo que, antes de recortar el descanso, el colegio debería preguntarse si lo que falta son minutos o es otra manera de enseñar.',
+    ]),
+    faro: T('La lámpara', [
+      'Mi abuela encendía la lámpara de la ventana aunque ya había llegado todo el mundo. «Es por si acaso», decía, y se ponía a pelar las arvejas debajo de esa luz amarilla.',
+      'Cuando mi hermano se fue a trabajar al puerto, ella no habló del asunto. Esa noche limpió el vidrio de la lámpara dos veces y cambió la mecha, que todavía estaba buena.',
+    ]),
+    ruta: T('Horario de la biblioteca del barrio', ['Consulta el horario antes de ir.'], [
+      ['Día', 'Sala de lectura', 'Computadores'], ['Lunes a viernes', '8:00 a. m. a 6:00 p. m.', '10:00 a. m. a 5:00 p. m.'], ['Sábado', '9:00 a. m. a 1:00 p. m.', 'Cerrado'], ['Domingo', 'Cerrado', 'Cerrado'],
+    ]),
+    ventas: T('Panes vendidos en una panadería', ['La tabla muestra los panes vendidos durante cuatro días.'], [['Día', 'Panes'], ['Lunes', '120'], ['Martes', '180'], ['Miércoles', '90'], ['Jueves', '210']]),
+    message: T('A message from Sofia', [
+      'Hi Dan! I am sorry, I cannot go to the cinema tonight. My little brother is sick and my parents are working late, so I have to stay at home with him. Are you free on Saturday afternoon? The film is still on, and this time I will buy the popcorn. Sofia',
+    ]),
+    bikes: T('Bikes for everyone', [
+      'Last year our town opened a free bicycle service. At first, many people thought nobody would use it, because the streets are steep and it often rains. The first months seemed to prove them right: most bikes stayed in their stations.',
+      'Then the town added more stations near schools and painted safe lanes on the main roads. Today the bikes are hard to find after four o\'clock. Some neighbours still complain about the lanes, since there is less space to park, but few of them say the service is useless.',
+    ]),
+  };
+  const lectura = [
+    P('icf-lc-literal', 'Según el texto, ¿qué hacen algunos colegios cuando un grupo se atrasa en una materia?', ['Le quitan el recreo.', 'Le cambian el docente.', 'Le dan tareas para el fin de semana.', 'Le reducen las horas de clase.'], 0, 'El primer párrafo lo dice de forma directa: «la primera medida es quitarle el recreo».', 'recreo'),
+    P('icf-lc-discontinuo', 'Camila solo puede ir el sábado y necesita usar un computador. Según el horario, ¿qué le pasará?', ['Podrá usarlo de 10:00 a. m. a 5:00 p. m.', 'Podrá usarlo de 9:00 a. m. a 1:00 p. m.', 'No podrá, porque los sábados la sala de computadores está cerrada.', 'No podrá, porque la biblioteca no abre los sábados.'], 2, 'La fila del sábado muestra la sala de lectura abierta, pero los computadores cerrados.', 'ruta'),
+    P('icf-lc-estructura', 'En la expresión «la cuenta no es tan sencilla», el autor usa esa frase para', ['presentar una operación matemática que falta.', 'anunciar que va a discutir la idea que acaba de exponer.', 'aceptar que quitar el recreo es la mejor medida.', 'pedir que se sumen más minutos de clase.'], 1, 'Después de mostrar la idea de «más minutos, más aprendizaje», la frase abre la objeción que desarrolla el párrafo siguiente.', 'recreo'),
+    P('icf-lc-inferir', 'Del segundo párrafo se puede deducir que, para el autor, el descanso', ['es tiempo perdido que conviene acortar.', 'solo sirve para que los estudiantes coman.', 'debería tener actividades dirigidas por un docente.', 'ayuda a que la atención se recupere en las clases siguientes.'], 3, 'Dice que allí aprenden a «volver a concentrarse» y que sin pausas la atención de la quinta hora no es la misma.', 'recreo'),
+    P('icf-lc-literario', '¿Qué revela que la abuela limpie el vidrio dos veces y cambie una mecha que estaba buena?', ['Que está preocupada por el nieto que se fue, aunque no lo diga.', 'Que la lámpara estaba dañada desde hacía tiempo.', 'Que le molesta que su nieto haya conseguido trabajo.', 'Que quiere ahorrar para no comprar otra lámpara.'], 0, 'El relato no nombra el sentimiento: lo muestra con gestos innecesarios la misma noche de la partida, ligados a la luz que espera a los suyos.', 'faro'),
+    P('icf-lc-argumento', '¿Cuál es la tesis del texto sobre el recreo?', ['El horario escolar no se puede modificar por ningún motivo.', 'Los colegios deben eliminar la quinta hora de clase.', 'Antes de recortar el descanso hay que revisar si el problema es de tiempo o de forma de enseñar.', 'Los estudiantes aprenden más en el recreo que en el salón.'], 2, 'El último párrafo reúne la posición: no declara intocable el horario, pide hacerse esa pregunta antes de recortar.', 'recreo'),
+    P('icf-lc-evalua', '¿Cuál de estos hallazgos debilitaría más el argumento del autor?', ['Que a muchos estudiantes les gusta el recreo.', 'Que grupos sin recreo durante un año mantuvieron igual la atención y aprendieron más que grupos parecidos con recreo.', 'Que algunos docentes prefieren clases de una hora.', 'Que en el recreo a veces ocurren peleas.'], 1, 'El argumento descansa en que sin pausa cae la atención y no se gana aprendizaje: una comparación que muestre lo contrario lo ataca en su base.', 'recreo'),
+    P('icf-lc-filosofico', 'Un filósofo escribe: «Quien solo obedece una norma por miedo al castigo no ha decidido ser justo; ha decidido no ser castigado». ¿Qué distingue el autor?', ['Las normas justas de las normas injustas.', 'El castigo leve del castigo severo.', 'La obligación de obedecer de la prohibición de pensar.', 'La conducta correcta del motivo por el que se actúa.'], 3, 'Las dos personas pueden hacer lo mismo; la diferencia está en la razón: querer la justicia o evitar la sanción.'),
+  ];
+  const matematicas = [
+    P('icf-ma-datos', '¿Cuántos panes más se vendieron el jueves que el miércoles?', ['120', '90', '210', '300'], 0, 'Jueves 210 y miércoles 90: la diferencia es 210 − 90 = 120.', 'ventas'),
+    P('icf-ma-proporcion', 'Una camiseta cuesta $40 000 y tiene un descuento del 25 %. ¿Cuánto se paga?', ['$10 000', '$15 000', '$30 000', '$39 975'], 2, 'El 25 % de 40 000 es 10 000; se paga 40 000 − 10 000 = $30 000.'),
+    P('icf-ma-proporcion', 'Tres cuadernos iguales cuestan $13 500. ¿Cuánto cuestan siete de esos cuadernos?', ['$27 000', '$31 500', '$40 500', '$94 500'], 1, 'Cada cuaderno cuesta 13 500 ÷ 3 = 4 500, y siete cuestan 7 × 4 500 = $31 500.'),
+    P('icf-ma-azar', 'En una bolsa hay 5 fichas rojas, 3 azules y 2 verdes. Si se saca una al azar, ¿cuál es la probabilidad de que no sea roja?', ['$\\frac{1}{5}$', '$\\frac{3}{10}$', '$\\frac{5}{8}$', '$\\frac{1}{2}$'], 3, 'No rojas hay 3 + 2 = 5 de un total de 10, así que la probabilidad es 5/10 = 1/2.'),
+    P('icf-ma-lineal', 'Un plan de celular cobra 15 000 pesos fijos más 200 pesos por minuto. Si la cuenta fue de 39 000 pesos, ¿cuántos minutos se usaron?', ['75', '120', '195', '270'], 1, 'Sin el cargo fijo quedan 39 000 − 15 000 = 24 000, y 24 000 ÷ 200 = 120 minutos.'),
+    P('icf-ma-medida', 'Un tanque con forma de caja mide 2 m de largo, 1,5 m de ancho y 1 m de alto. Está lleno al 60 %. ¿Cuántos litros tiene? (1 m³ = 1 000 L)', ['180 L', '1 200 L', '1 800 L', '3 000 L'], 2, 'El volumen es 2 × 1,5 × 1 = 3 m³ y el 60 % son 1,8 m³, es decir, 1 800 L.'),
+    P('icf-ma-dispersion', 'Las notas de Ana son 3, 3, 3 y 3; las de Bruno son 1, 5, 2 y 4. ¿Qué afirmación es verdadera?', ['Ana tiene mayor promedio que Bruno.', 'Bruno tiene mayor promedio porque sacó la nota más alta.', 'Los dos tienen el mismo promedio y sus notas varían igual.', 'Los dos tienen el mismo promedio, pero las notas de Bruno varían más.'], 3, 'Ambos suman 12 en cuatro notas (promedio 3); las de Ana no cambian y las de Bruno van de 1 a 5.'),
+    P('icf-ma-argumenta', 'El precio de un artículo sube un 20 % y luego baja un 20 % sobre el nuevo precio. Comparado con el precio inicial, el precio final', ['es 4 % menor.', 'es igual.', 'es 4 % mayor.', 'es 40 % menor.'], 0, 'Se multiplica por 1,2 y luego por 0,8: 1,2 × 0,8 = 0,96, o sea, 96 % del precio inicial.'),
+  ];
+  const sociales = [
+    P('icf-sc-constitucion', 'En Colombia, ¿cuál rama del poder público tiene como función principal hacer las leyes?', ['La rama legislativa, en cabeza del Congreso.', 'La rama ejecutiva, en cabeza del presidente.', 'La rama judicial, en cabeza de las altas cortes.', 'Los organismos de control, como la Procuraduría.'], 0, 'El Congreso (Senado y Cámara) integra la rama legislativa: hace las leyes y ejerce control político.'),
+    P('icf-sc-ciudadania', 'A una niña le niegan la atención en salud y su vida está en riesgo. ¿Qué mecanismo está pensado para proteger de forma rápida su derecho fundamental?', ['El referendo', 'La acción de tutela', 'El cabildo abierto', 'La moción de censura'], 1, 'La tutela permite pedir a un juez la protección inmediata de derechos fundamentales amenazados o vulnerados.'),
+    P('icf-sc-participacion', 'Un grupo de ciudadanos considera que su alcalde incumplió el programa de gobierno y quiere que, con el voto, deje el cargo. ¿Qué mecanismo deben promover?', ['El plebiscito', 'La consulta popular', 'La revocatoria del mandato', 'La iniciativa legislativa'], 2, 'La revocatoria del mandato permite a los electores terminar anticipadamente el periodo de un alcalde o un gobernador.'),
+    P('icf-sc-economia', 'En un país los precios suben mucho más rápido que los salarios. ¿Cuál es la consecuencia más directa para las familias?', ['Pueden comprar más cosas con el mismo sueldo.', 'Sus deudas desaparecen.', 'Aumenta el empleo de inmediato.', 'Con el mismo sueldo pueden comprar menos cosas.'], 3, 'Si los precios crecen más que los ingresos, cae el poder adquisitivo: cada peso alcanza para menos.'),
+    P('icf-sc-fuentes', 'Una investigadora estudia una huelga ocurrida hace un siglo. ¿Cuál de estas es una fuente primaria?', ['Una novela escrita el año pasado sobre la huelga.', 'Una carta que escribió una huelguista durante esos días.', 'Un manual escolar que resume lo ocurrido.', 'Una conferencia reciente de un historiador.'], 1, 'Es primaria la fuente producida en la época por quien vivió o presenció los hechos; las demás los reconstruyen después.'),
+    P('icf-sc-geografia', 'En la parte alta de una cuenca se talan los bosques para sembrar. ¿Qué efecto es más probable río abajo?', ['Un caudal estable durante todo el año.', 'Menos sedimentos en el cauce.', 'Un clima más frío en la desembocadura.', 'Crecientes más bruscas en lluvias y menos agua en sequía.'], 3, 'El bosque retiene el agua y sujeta el suelo; sin él, la lluvia escurre de golpe, arrastra tierra y queda menos reserva para la sequía.'),
+    P('icf-sc-perspectivas', 'Se propone cerrar al tráfico la calle principal. Un comerciante dice que perderá clientes; una madre, que sus hijos caminarán más seguros. ¿Qué explica mejor el desacuerdo?', ['Uno de los dos no conoce la calle.', 'La norma de tránsito no permite peatones.', 'Cada uno valora la medida según cómo afecta sus intereses y necesidades.', 'Solo el comerciante usa la calle todos los días.'], 2, 'Ambos pueden tener datos ciertos: miran efectos distintos de la misma decisión según su posición.'),
+    P('icf-sc-sistemico', 'Para reducir la congestión, una ciudad restringe los carros particulares según la placa. Al año hay más motos y más carros viejos comprados como segundo vehículo. ¿Qué muestra este caso?', ['Que una medida puede provocar respuestas de la gente que reducen el efecto buscado.', 'Que las restricciones siempre eliminan la congestión.', 'Que la congestión depende solo del número de calles.', 'Que las motos no ocupan espacio en las vías.'], 0, 'La gente se adapta a la regla; esos efectos no previstos deben considerarse al diseñar la política.'),
+  ];
+  const ciencias = [
+    P('icf-cn-materia', '¿Cuál es el método más sencillo para separar la arena que está mezclada con agua?', ['Filtración', 'Destilación', 'Imantación', 'Cromatografía'], 0, 'La arena no se disuelve: el filtro deja pasar el agua y retiene los granos.'),
+    P('icf-cn-celula', '¿Qué estructura de la célula vegetal realiza la fotosíntesis?', ['La mitocondria', 'El núcleo', 'El cloroplasto', 'La pared celular'], 2, 'Los cloroplastos contienen clorofila, que capta la luz para producir azúcares.'),
+    P('icf-cn-movimiento', 'Una ciclista recorre 36 km en 1 hora y 30 minutos. ¿Cuál es su rapidez media?', ['18 km/h', '24 km/h', '36 km/h', '54 km/h'], 1, 'El tiempo es 1,5 h; la rapidez media es 36 ÷ 1,5 = 24 km/h.'),
+    P('icf-cn-ecosistemas', 'En una cadena pasto → saltamontes → rana → culebra, una enfermedad elimina casi todas las ranas. ¿Qué es lo más probable a corto plazo?', ['Que disminuyan los saltamontes.', 'Que aumenten las culebras.', 'Que el pasto crezca sin control.', 'Que aumenten los saltamontes y disminuya el pasto.'], 3, 'Sin ranas, mueren menos saltamontes; al ser más, consumen más pasto, y las culebras pierden alimento.'),
+    P('icf-cn-indaga', 'Para saber si la cantidad de luz afecta el crecimiento de una planta, ¿cuál diseño es adecuado?', ['Cambiar a la vez la luz, el agua y el tipo de suelo.', 'Usar plantas iguales con el mismo suelo y agua, y variar solo las horas de luz.', 'Observar una sola planta durante un día.', 'Regar más las plantas que reciben menos luz.'], 1, 'Para atribuir la diferencia a la luz hay que cambiar solo esa variable y mantener iguales las demás.'),
+    P('icf-cn-herencia', 'En una planta, el color morado (A) domina sobre el blanco (a). Se cruzan dos plantas Aa. ¿Qué probabilidad hay de que un descendiente sea blanco?', ['0', '$\\frac{1}{2}$', '$\\frac{1}{4}$', '$\\frac{3}{4}$'], 2, 'Las combinaciones son AA, Aa, Aa y aa: solo aa es blanca, una de cuatro.'),
+    P('icf-cn-gases', 'Un gas está en un recipiente cerrado de paredes rígidas. Si se calienta, ¿qué ocurre?', ['Sus partículas se mueven más rápido y la presión aumenta.', 'Sus partículas se agrandan y la presión no cambia.', 'Aumenta la masa del gas.', 'El volumen del gas disminuye.'], 0, 'Con volumen fijo, al subir la temperatura las partículas chocan con más energía y frecuencia contra las paredes.'),
+    P('icf-cn-electrico', 'Dos bombillos iguales se conectan en serie a una pila. Después se conectan en paralelo a la misma pila. ¿Qué se observa en paralelo?', ['Brillan menos y, si se quita uno, el otro se apaga.', 'Brillan igual que en serie.', 'Solo uno de los dos enciende.', 'Cada uno brilla más y, si se quita uno, el otro sigue encendido.'], 3, 'En paralelo cada bombillo recibe todo el voltaje de la pila y tiene su propio camino para la corriente.'),
+  ];
+  const ingles = [
+    P('icf-en-base', 'Choose the word for this description: "You use it when it is raining."', ['an umbrella', 'a pillow', 'a spoon', 'a ruler'], 0, 'Un paraguas (umbrella) se usa cuando llueve.'),
+    P('icf-en-avisos', 'Where can you see this notice? "Please keep quiet. People are reading."', ['At a stadium', 'In a library', 'At a bus stop', 'In a swimming pool'], 1, 'Pide silencio porque hay gente leyendo: es el aviso de una biblioteca.'),
+    P('icf-en-dialogos', 'Complete the conversation. A: "I have a terrible headache." B: "___"', ['Congratulations!', 'Yes, I do.', 'I\'m sorry. Do you need anything?', 'It\'s next to the bank.'], 2, 'Ante un malestar se responde con interés: «Lo siento, ¿necesitas algo?».'),
+    P('icf-en-verbos', 'Choose the correct option: "My sister ___ to school by bus every day."', ['go', 'going', 'gone', 'goes'], 3, 'Con he, she o it en presente simple el verbo lleva -es: «she goes».'),
+    P('icf-en-corto', 'Why can\'t Sofia go to the cinema tonight?', ['She does not like the film.', 'She has to look after her brother.', 'She has to work late.', 'She is sick.'], 1, 'Dice que su hermano está enfermo y que debe quedarse en casa con él.', 'message'),
+    P('icf-en-gramatica', 'Choose the correct option: "If it ___ tomorrow, we will stay at home."', ['rains', 'will rain', 'rained', 'would rain'], 0, 'En el primer condicional la parte con «if» va en presente simple, y el resultado con «will».'),
+    P('icf-en-largo', 'What helped people start using the bicycles?', ['The streets became less steep.', 'It stopped raining so often.', 'The town added stations near schools and safe lanes.', 'Parking became easier for everyone.'], 2, 'El segundo párrafo cuenta que se pusieron más estaciones y carriles seguros antes de que se volvieran populares.', 'bikes'),
+    P('icf-en-inferencia', 'What can we conclude from the text about the neighbours who complain?', ['They think nobody uses the bikes.', 'They want the town to close every station.', 'They ride the bikes after four o\'clock.', 'They dislike an effect of the lanes, but most do not deny the service is useful.'], 3, 'Se quejan del espacio para parquear, pero «pocos» dicen que el servicio sea inútil.', 'bikes'),
+  ];
+  return { id: 'icf-diag', titulo: 'Prueba diagnóstica', diag: true, minutos: 12, textos, pruebas: { lectura, matematicas, sociales, ciencias, ingles } };
+})();
 ;
 //#esqueleto simulacros
 // Esqueleto (simulacros): lo saca tools/empaquetar.js de los datos ya armados; el contenido llega con su curso.
@@ -1287,7 +1461,7 @@ function renderComponents(c) {
   view.innerHTML = `<div class="learn cv" style="--c:${c.color}">
     <div class="cv-side">${courseHeadHTML(c)}
     ${cur ? continueCardHTML(c, cur, ls.filter(l => blockOf(c, l) === blockOf(c, cur))) : ''}${accesoAvisoHTML(c)}</div>
-    <div class="cv-main"><h2 class="comp-title">Elige un componente</h2>
+    <div class="cv-main">${simDiagHTML(c)}<h2 class="comp-title">Elige un componente</h2>
     <div class="comp-list">${c.blocks.map((b, k) => {
       const bl = ls.filter(l => blockOf(c, l) === b.id), d = bl.filter(isDone).length, nw = c.units.filter(u => u.block === b.id).length;
       const nxt = currentLesson(c, b.id), here = b.id === last;
@@ -1830,7 +2004,7 @@ function startLesson(c, l) {
 
 // ---- pestaña Perfil ----
 // Lo que «Reiniciar progreso» no toca.
-const RESET_KEEP = ['tourDone', 'carne', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides'];
+const RESET_KEEP = ['tourDone', 'carne', 'simIcf', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides'];
 let profileSub = null;   // 'settings': pantalla de Ajustes dentro de la pestaña Perfil (null = el perfil)
 function renderProfile() {
   if (profileSub === 'settings') return renderSettings();

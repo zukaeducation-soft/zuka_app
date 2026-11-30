@@ -4,19 +4,33 @@
 
 const ESTADO_MAPAS = ['saved', 'likes', 'watched', 'guides'];
 const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak', 'maxStreak', 'lastDay', 'goal', 'course', 'lastLesson', 'misCursos', 'libros',
-  'today', 'tourDone', 'carne', 'days', 'exams', 'gym', ...ESTADO_MAPAS];
+  'today', 'tourDone', 'carne', 'days', 'exams', 'gym', 'simIcf', ...ESTADO_MAPAS];
 
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
 
 const estadoDia = d => Math.round(Date.parse(`${d}T00:00:00Z`) / 86400000);
+// Resultados de diagnóstico y simulacros ({ prueba: { área: { best, first, last } } }): son un registro, así que se juntan siempre,
+// aunque alguien haya reiniciado su progreso. Queda el primer intento más viejo, el último más nuevo y el mejor. Pura.
+function estadoSimulacros(a, b) {
+  const r = {};
+  [b, a].forEach(x => Object.entries(x || {}).forEach(([id, areas]) => Object.entries(areas || {}).forEach(([pr, v]) => {
+    const y = (r[id] ||= {})[pr];
+    if (!y) { r[id][pr] = v; return; }
+    const primero = [y.first || y.last, v.first || v.last].filter(Boolean).sort((p, q) => (p.at || 0) - (q.at || 0))[0];
+    const ultimo = ((v.last || {}).at || 0) >= ((y.last || {}).at || 0) ? v.last : y.last;
+    r[id][pr] = { best: Math.max(y.best || 0, v.best || 0), ...(primero ? { first: { pct: primero.pct, at: primero.at } } : {}), ...(ultimo ? { last: ultimo } : {}) };
+  })));
+  return r;
+}
 // `local` manda en las preferencias; en lo ganado, lo mejor de los dos. Si uno reinició su progreso después, manda ese.
 // Pura.
 function estadoMezcla(local, nube) {
   // Solo los campos de hoy: lo que guardó una versión vieja (p. ej. `tutorias`, que ya vive en la base) no vuelve.
   const solo = x => Object.fromEntries(ESTADO_CAMPOS.filter(k => x && x[k] !== undefined).map(k => [k, x[k]]));
   const a = solo(local), b = solo(nube);
-  if ((a.reinicio || 0) !== (b.reinicio || 0) && nube && local) return (a.reinicio || 0) > (b.reinicio || 0) ? { ...a } : b;
-  const r = { ...b, ...a };
+  const sim = a.simIcf || b.simIcf ? { simIcf: estadoSimulacros(a.simIcf, b.simIcf) } : {};
+  if ((a.reinicio || 0) !== (b.reinicio || 0) && nube && local) return { ...((a.reinicio || 0) > (b.reinicio || 0) ? a : b), ...sim };
+  const r = { ...b, ...a, ...sim };
   const max = k => { const v = Math.max(Number(a[k]) || 0, Number(b[k]) || 0); if (a[k] !== undefined || b[k] !== undefined) r[k] = v; };
   ['xp', 'maxStreak'].forEach(max);
   const mas = (Number(b.answered) || 0) > (Number(a.answered) || 0) ? b : a;   // aciertos y respuestas van juntos
@@ -115,7 +129,7 @@ function estadoJunta(s, otro) {
   if (!otro || ((otro.cuenta || {}).uid || '') !== ((s.cuenta || {}).uid || '')) return false;
   const ra = s.reinicio || 0, rb = otro.reinicio || 0;
   // Reinició allá: lo que allá ya no existe (gimnasio, última lección…) tampoco se queda aquí.
-  if (rb > ra) { s.done = { ...otro.done }; s.secs = { ...otro.secs }; ESTADO_CAMPOS.forEach(k => { if (otro[k] === undefined) delete s[k]; }); }
+  if (rb > ra) { s.done = { ...otro.done }; s.secs = { ...otro.secs }; ESTADO_CAMPOS.forEach(k => { if (k !== 'simIcf' && otro[k] === undefined) delete s[k]; }); }
   else if (rb === ra) {
     s.done = Object.assign(s.done || {}, otro.done);
     s.secs = s.secs || {};
@@ -139,7 +153,7 @@ if (typeof window !== 'undefined' && window.addEventListener) {
 function estadoLimpia() {
   const d = DEFAULTS();
   ESTADO_CAMPOS.forEach(k => { if (k in d) S[k] = d[k]; else delete S[k]; });
-  S.tutorias = []; delete S.libros;
+  S.tutorias = []; delete S.libros; delete S.simIcfCurso;
   estadoSubido = '';
 }
 if (typeof document !== 'undefined' && document.addEventListener) {

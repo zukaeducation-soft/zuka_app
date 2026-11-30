@@ -1,0 +1,45 @@
+/* Resultados en la escala Saber 11 (spec 2026-11-30-tamizaje-saber11). Va después de aspecto.css. */
+.sr { --sr-yo: var(--brand); --sr-colegio: #0f9960; --sr-pais: var(--mute); }
+.sr svg { display: block; width: 100%; max-width: 440px; margin: 0 auto; overflow: visible; }
+.sr-red { fill: none; stroke: var(--line); stroke-width: 1; }
+.sr svg text { fill: var(--mute); font-size: 13px; }
+.sr svg .sr-v { fill: var(--ink); font-weight: 700; font-size: 14px; }
+.sr-s { stroke-width: 2; stroke-linejoin: round; }
+.sr-s.yo { stroke: var(--sr-yo); fill: color-mix(in srgb, var(--sr-yo) 28%, transparent); }
+.sr-s.colegio { stroke: var(--sr-colegio); fill: none; }
+.sr-s.pais { stroke: var(--sr-pais); fill: none; stroke-dasharray: 5 4; stroke-width: 1.5; }
+.sr-ley { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; color: var(--mute); }
+.sr-ley i { display: inline-block; width: 16px; height: 0; border-top: 3px solid var(--sr-yo); vertical-align: middle; margin-right: 6px; }
+.sr-ley .colegio i { border-color: var(--sr-colegio); }
+.sr-ley .pais i { border-top: 2px dashed var(--sr-pais); }
+.sr-b { margin: 12px 0; }
+.sr-b > b { font-size: 14px; color: var(--ink); }
+.sr-b span { display: grid; grid-template-columns: minmax(110px, 38%) 1fr 32px; gap: 8px; align-items: center; margin-top: 7px; }
+.sr-b small { font-size: 12.5px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sr-b i { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--mute) 18%, transparent); overflow: hidden; }
+.sr-b s { display: block; height: 100%; border-radius: 99px; background: var(--sr-yo); }
+.sr-b .colegio s { background: var(--sr-colegio); }
+.sr-b .pais s { background: var(--sr-pais); }
+.sr-b em { font-style: normal; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.sb-perfil { margin-bottom: 16px; }
+.sb-dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: center; }
+.sb-gl { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
+.sb-gl > b { font-size: 40px; line-height: 1; color: var(--ink); }
+.sb-gl span { font-size: 14px; color: var(--ink); }
+.sb-gl > span > small { display: block; color: var(--mute); font-size: 12.5px; }
+.sb-perfil small.up, .sb-gl small .up { color: var(--ok-ink, #0f7a4d); font-weight: 700; }
+.sb-perfil small.dn, .sb-gl small .dn { color: var(--bad-ink, #c0262d); font-weight: 700; }
+@media (max-width: 900px) { .sb-dos { grid-template-columns: minmax(0, 1fr); } }
+
+.sb-tablero { flex-shrink: 0; margin-bottom: 16px; }
+.admin .sb-c { grid-template-columns: minmax(0, 1fr); }
+.admin .sb-c > header { flex-wrap: wrap; gap: 10px; }
+.admin .sb-c > header > div:first-child { flex: 1 1 190px; }
+.sb-c > header .gs-sel select { min-width: 180px; }
+.sb-filtro { display: flex; gap: 8px; flex-wrap: wrap; min-width: 0; max-width: 100%; }
+.sb-filtro input { min-height: 40px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; max-width: 200px; }
+.sb-rk abbr { text-decoration: none; }
+.sb-rk .sb-g { font-weight: 700; color: var(--brand); }
+.bi-area .ref.meta { stroke: #3fae4a; stroke-dasharray: 6 4; }
+.bi-area .rt.meta { fill: #2c8a38; }

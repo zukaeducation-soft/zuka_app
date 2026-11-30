@@ -25,6 +25,7 @@ function portalDemo(B, comoDocente) {
   return async (a, p = {}) => {
     const usados = () => D.estudiantes.filter(e => e.activo).length;
     if (a.startsWith('doc:')) return X.api(a.slice(4), p, comoDocente);
+    if (a === 'saber') return demoSaber(D, X, comoDocente, p);
     if (a === 'panel') { D.institucion.usados = usados(); return structuredClone(D); }
     if (a === 'estudiante') return { nota: de([p.id])[0]?.nota || '', dispositivos: 1, evaluaciones: [{ titulo: 'Evaluación de Conjuntos', curso: 'algebra', nota: 78 }], tiempo: [] };
     if (a === 'alta') { if (usados() + p.lista.length > D.institucion.cupos) err(`No alcanzan los cupos: quedan ${D.institucion.cupos - usados()}`); const nuevos = p.lista.map(x => { const e = { id: 1000 + D.estudiantes.length, ...x, cursos: p.cursos, activo: true, codigo: cod(), alta: hoy, entro: false, ultima: null }; D.estudiantes.push(e); return e; }); return { ok: true, nuevos, repetidos: [] }; }
@@ -37,6 +38,25 @@ function portalDemo(B, comoDocente) {
     if (a === 'grupo_renombrar') D.estudiantes.forEach(e => { if (e.grupo === p.grupo) e.grupo = p.nuevo; });
     return { ok: true };
   };
+}
+// Resultados de ejemplo en la escala Saber 11: diagnóstico y dos simulacros, y minutos por día y hora.
+let demoMeta = 310;
+function demoSaber(D, X, comoDocente, p) {
+  if ('meta' in p) demoMeta = p.meta;
+  let s = 11; const az = () => (s = (s * 16807) % 2147483647) / 2147483647, hoy = D.hoy;
+  const areas = ['matematicas', 'lectura', 'ciencias', 'sociales', 'ingles'], mias = comoDocente ? ['matematicas'] : areas;
+  const resultados = [], col = Object.fromEntries(mias.map(c => [c, []])), horas = [];
+  D.estudiantes.filter(e => e.activo && e.cursos.includes('preicfes') && e.entro).forEach(e => {
+    const base = 38 + az() * 34;
+    [['icf-diag', -55, 0], ['icf-sim-1', -30, 4], ['icf-sim-2', -8, 8]].forEach(([prueba, dia, sube], k) => {
+      if (k && az() < .18 * k) return;
+      mias.forEach((c, j) => { const v = Math.max(8, Math.min(100, Math.round(base + sube + (j - 2) * 2 + (az() - .5) * 22))); resultados.push([e.id, c, prueba, v, instDia(hoy, dia)]); col[c][e.id] = v; });
+    });
+  });
+  const grupos = [...new Set(D.estudiantes.map(e => e.grupo))];
+  grupos.forEach(g => { for (let d = 1; d <= 7; d++) for (let h = 8; h <= 19; h++) { const m = Math.round(az() * (h >= 14 ? 90 : 35) * (d > 5 ? .5 : 1)); if (m) horas.push([g, d, h, m]); } });
+  const colegio = Object.fromEntries(mias.map(c => { const xs = Object.values(col[c]); return [c, xs.length ? Math.round(10 * xs.reduce((t, v) => t + v, 0) / xs.length) / 10 : null]; }));
+  return { resultados, titulos: {}, colegio, horas, meta: demoMeta, nacional: null };
 }
 // Docencia de ejemplo: responsables, dos simulacros presentados, uno abierto, observaciones y avisos.
 function demoDocencia(B, D, az, hoy) {

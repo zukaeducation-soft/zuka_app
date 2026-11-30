@@ -147,7 +147,7 @@ function instMide(avisos, mal, todos) {
 }
 
 // ---------- docente responsable y simulacros (spec 2026-11-25-docente-responsable) ----------
-// Nota: porcentaje de aciertos, de 0 a 100. No es un puntaje del examen real.
+// Puntaje estimado en la escala del examen (0 a 100): el porcentaje de aciertos. El examen real usa un modelo estadístico.
 const instNota = (aciertos, n) => (n ? Math.round(100 * aciertos / n) : 0);
 // Elige n preguntas repartidas entre los mundos, primero las que no se han usado; las de un mismo texto quedan seguidas.
 function instElige(preguntas, mundos, n, usadas = new Set(), azar = Math.random) {

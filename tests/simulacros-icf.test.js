@@ -10,7 +10,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '
 const html = read('index.html');
 const all = require('./load').enRepo(html).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|acceso|conceptos|gimnasio/.test(f));
 const sims = [...html.matchAll(/src="(js\/simulacro-icf-\d+\.js)"/g)].map(m => m[1]);
-const ctx = loadScripts(['js/art.js', ...all, 'js/simulacros-icf.js', ...sims]);
+const ctx = loadScripts(['js/art.js', 'js/saber11.js', ...all, 'js/simulacros-icf.js', ...sims]);
 const g = n => get(ctx, n);
 const C = g('COURSES').find(c => c.id === 'preicfes'), SIMS = g('PI_SIMULACROS');
 const PRUEBAS = ['lectura', 'matematicas', 'sociales', 'ciencias', 'ingles'];

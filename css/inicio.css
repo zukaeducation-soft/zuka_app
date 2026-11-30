@@ -140,3 +140,27 @@
 .simi-pr button:hover, .simi-pr button:focus-visible { border-color: var(--c); } .simi-pr span { font-size: 14px; font-weight: 600; } .simi-pr small { color: var(--mute); font-size: 12.5px; display: flex; align-items: center; gap: 4px; } .simi-pr small svg { width: 14px; height: 14px; }
 .simi-gl { text-align: center; color: var(--mute); font-size: 14.5px; } .simi-gl b { color: var(--ink); font-size: 18px; }
 .simi-tabla { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-size: 14px; } .simi-tabla th, .simi-tabla td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; } .simi-tabla th { color: var(--mute); font-weight: 600; } .simi-tabla td:last-child, .simi-tabla th:last-child { text-align: right; }
+
+/* Prueba diagnóstica y perfil por competencias (spec 2026-11-30-tamizaje-saber11) */
+.diag { border: 1px solid color-mix(in srgb, var(--c, var(--brand)) 55%, var(--line)); border-radius: 18px; padding: 16px; background: var(--card); margin-bottom: 18px; }
+.diag header { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; } .diag header h2 { margin: 0 0 10px; } .diag header span { color: var(--mute); font-size: 13px; }
+.diag .simi-p { margin-top: 0; }
+.diag-gl { display: flex; align-items: center; gap: 14px; margin: 4px 0 6px; } .diag-gl > b { font-family: var(--display); font-size: 46px; font-weight: 600; line-height: 1; } .diag-gl span { font-size: 14px; } .diag-gl small { display: block; color: var(--mute); font-size: 12.5px; }
+.diag-niv { list-style: none; margin: 10px 0 14px; padding: 0; } .diag-niv li { display: grid; grid-template-columns: 1fr auto 76px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; } .diag-niv b { font-variant-numeric: tabular-nums; font-size: 16px; }
+.diag-niv em { font-style: normal; font-size: 12.5px; text-align: center; border-radius: 99px; padding: 3px 8px; border: 1px solid currentColor; }
+.diag-niv .n1 { color: var(--bad-ink); } .diag-niv .n2 { color: var(--fire-ink); } .diag-niv .n3 { color: var(--gold-ink); } .diag-niv .n4 { color: var(--ok-ink); }
+.diag-mas { margin-top: 12px; } .diag-mas summary { cursor: pointer; color: var(--mute); font-size: 14px; padding: 8px 0; }
+.diag-aviso { display: flex; justify-content: space-between; align-items: center; gap: 12px; } .diag-aviso b { display: block; font-size: 15px; } .diag-aviso small { color: var(--mute); font-size: 13px; }
+.sr { --sr-yo: var(--brand); --sr-colegio: #2fbf8f; --sr-pais: var(--mute); }
+.sr svg { display: block; width: 100%; max-width: 420px; margin: 0 auto; overflow: visible; }
+.sr-red { fill: none; stroke: var(--line); stroke-width: 1; }
+.sr svg text { fill: var(--mute); font-size: 13px; } .sr svg .sr-v { fill: var(--ink); font-weight: 600; font-size: 14px; }
+.sr-s { stroke-width: 2; stroke-linejoin: round; }
+.sr-s.yo { stroke: var(--sr-yo); fill: color-mix(in srgb, var(--sr-yo) 28%, transparent); }
+.sr-s.colegio { stroke: var(--sr-colegio); fill: none; }
+.sr-s.pais { stroke: var(--sr-pais); fill: none; stroke-dasharray: 5 4; stroke-width: 1.5; }
+.sr-ley { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; list-style: none; margin: 6px 0 0; padding: 0; font-size: 12.5px; color: var(--mute); }
+.sr-ley i { display: inline-block; width: 16px; height: 0; border-top: 3px solid var(--sr-yo); vertical-align: middle; margin-right: 6px; } .sr-ley .colegio i { border-color: var(--sr-colegio); } .sr-ley .pais i { border-top: 2px dashed var(--sr-pais); }
+.sr-b { margin: 10px 0; } .sr-b > b { font-size: 14px; } .sr-b span { display: grid; grid-template-columns: minmax(90px, 34%) 1fr 32px; gap: 8px; align-items: center; margin-top: 6px; }
+.sr-b small { font-size: 12.5px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sr-b i { height: 10px; border-radius: 99px; background: color-mix(in srgb, var(--mute) 18%, transparent); overflow: hidden; }
+.sr-b s { display: block; height: 100%; border-radius: 99px; background: var(--sr-yo); } .sr-b .colegio s { background: var(--sr-colegio); } .sr-b .pais s { background: var(--sr-pais); } .sr-b em { font-style: normal; font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
