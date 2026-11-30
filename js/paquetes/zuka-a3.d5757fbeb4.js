@@ -1682,6 +1682,208 @@ PI_MUNDOS.push((() => {
   ]);
 })());
 ;
+//#archivo js/courses/preicfes-cn-medir.js
+// Preicfes · Ciencias Naturales · mundo base «Medir y Leer Datos» (spec 2026-11-30-preicfes-cn-medir): el primero de la ruta del
+// componente, para un estudiante de nivel muy bajo. Unidades y prefijos; masa, volumen y peso; gráficas de dos ejes; relaciones
+// directa, inversa y al cuadrado. Siete juegos de concepto o más por lección (los cinco primeros quedan en la lección), uno en
+// movimiento y la zona de examen. Números y contextos propios.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, sol, err, opc, guion } = ICF;
+
+  // ------------------------------------------------------------------------------------------------- 1 · unidades y prefijos
+  const l1 = leccion('icf-cn-medir-1', 'Unidades y prefijos', guion(
+    ['Medir es comparar', 'Medir es contar cuántas veces cabe una **unidad**: metro para el largo, kilogramo para la masa, segundo para el tiempo, litro para el volumen.'],
+    ['Los prefijos', '**Kilo** es mil veces la unidad; **centi**, la centésima parte; **mili**, la milésima. 1 km = 1 000 m; 1 m = 100 cm = 1 000 mm.'],
+    ['Convertir', 'Al pasar a una unidad más pequeña se multiplica (salen más pedacitos); al pasar a una más grande se divide.'],
+    ['Medir bien', 'Se lee desde donde empieza el objeto hasta donde termina: si no empieza en cero, se restan las dos marcas.']), [
+    x('regla-mide', 'Un borrador está puesto sobre la regla y **no empieza en el cero**. ¿Cuánto mide, en centímetros?', { a: 20, b: 67, max: 100, et: 'borrador' },
+      'Empieza en 2 cm y termina en 6.7 cm: mide $6.7 - 2 = 4.7$ cm. Leer solo la marca del final da 6.7, que no es su largo.',
+      'Mira en qué marca empieza y en cuál termina: el largo es lo que hay entre las dos.'),
+    x('elige-unidad', 'Algunas de estas medidas son razonables y otras imposibles. Toca **todas** las razonables.', {
+      casos: [{ t: 'Una puerta mide unos 2 m', si: true }, { t: 'Un lápiz pesa unos 5 kg', si: false, no: 'Un lápiz de 5 kg pesaría como una bolsa grande de arroz.' }, { t: 'Un vaso lleva unos 250 mL', si: true }, { t: 'Una clase dura unos 50 s', si: false, no: 'Una clase de 50 segundos no alcanzaría para empezar.' }, { t: 'Un río mide cientos de km', si: true }],
+      falta: 'Falta una razonable: revísalas una por una.', ok: 'Cada medida con una unidad sensata.' },
+      'Una puerta de 2 m, un vaso de 250 mL y un río de cientos de kilómetros son razonables. Un lápiz de 5 kg sería pesadísimo y una clase de 50 segundos, brevísima.',
+      'Compara con algo conocido: una bolsa de arroz pesa 1 kg y una gaseosa pequeña, unos 350 mL.'),
+    x('escalera-unidades', 'Baja la escalera de unidades: ¿cuánto son **3 km** en cada una?', { escalones: ['km', 'm', 'cm', 'mm'], por: ['×1000', '×100', '×10'], et: ['en m', 'en cm', 'en mm'], metas: ['3 000', '300 000', '3 000 000'],
+      fichas: ['3 000', '300 000', '3 000 000', '300', '30 000', '30'], mira: ['Un kilómetro son mil metros.', 'Cada metro son cien centímetros.', 'Cada centímetro son diez milímetros.'], ok: 'Cada escalón multiplica.' },
+      '$3$ km $= 3\\,000$ m $= 300\\,000$ cm $= 3\\,000\\,000$ mm: cada escalón multiplica por su número.',
+      'Convierte de un escalón al siguiente, sin saltarte ninguno: primero a metros, después a centímetros.'),
+    x('corre-coma', 'Una botella de agua trae **1.5** litros. ¿Cuántos **mililitros** son? Corre el punto.', { n: '1.5', por: 1000 },
+      'Un litro son 1 000 mL: $1.5 \\times 1\\,000 = 1\\,500$ mL, el punto corre tres lugares a la derecha.',
+      'Un litro tiene mil mililitros: la unidad nueva es más pequeña, así que el número crece.'),
+    x('convierte-unidades', 'Convierte cada medida y arrastra el resultado a su lugar.', { et: ['2 km en metros', '450 cm en metros', '3 kg en gramos'], metas: ['2 000', '4.5', '3 000'], fichas: ['2 000', '4.5', '3 000', '200', '45 000', '30'],
+      mira: ['De kilómetro a metro se multiplica por mil.', 'De centímetro a metro se divide entre cien.', 'De kilogramo a gramo se multiplica por mil.'],
+      trampas: { '1:45 000': 'Pasaste a una unidad más grande: el número se achica.' }, ok: 'Multiplicar o dividir según el sentido.' },
+      '$2$ km $= 2\\,000$ m; $450$ cm $= 4.5$ m, porque se divide entre 100; y $3$ kg $= 3\\,000$ g.',
+      'Pregúntate si la unidad nueva es más grande o más pequeña antes de multiplicar o dividir.'),
+    x('llena-probeta', 'Una receta pide **0.35 L** de leche. Llena la probeta con esa cantidad, en mililitros.', { meta: 350, max: 500, paso: 10, pide: '0.35 L' },
+      '$0.35$ L $= 0.35 \\times 1\\,000 = 350$ mL. Quien lee 35 mL corrió el punto solo dos lugares.',
+      'Un litro son mil mililitros: multiplica la cantidad en litros por mil.'),
+    x('sube-medida', 'Convierte y sube el ascensor hasta el resultado. Puedes fallar **una** vez.', { tiros: [
+      { q: '$3.2$ m en centímetros', r: 320, c: '3.2 \\cdot 100' }, { q: '$0.25$ L en mililitros', r: 250, c: '0.25 \\cdot 1000' }, { q: '$4$ cm en milímetros', r: 40, c: '4 \\cdot 10', e: { 400: 'Cada centímetro son diez milímetros, no cien.' } }] },
+      '$3.2$ m $= 320$ cm; $0.25$ L $= 250$ mL; y $4$ cm $= 40$ mm.', 'Mira a qué unidad vas: cada paso multiplica o divide por diez, cien o mil.'),
+    sol('Una cinta de 2 m se corta en pedazos de 25 cm. ¿Cuántos pedazos salen?',
+      ['Los 2 m son [[200]] cm', 'Para repartir se [[divide]] entre 25', 'Salen [[8]] pedazos'], ['20', 'multiplica', '80'],
+      '$2$ m $= 200$ cm y $200 \\div 25 = 8$ pedazos: antes de repartir, las dos medidas van en la misma unidad.',
+      'Pon las dos medidas en centímetros antes de repartir una entre la otra.'),
+    err('Para convertir 75 cm a metros, una persona hace:', ['Un metro tiene 100 cm', 'Como el metro es más grande, multiplica por 100', 'Quedan 7 500 m'], 1,
+      ['Como el metro es más grande, se divide entre 100', 'Como el metro es más grande, se divide entre 10', 'Como el metro es más grande, se suman 100'],
+      'Al pasar a una unidad más grande se divide: $75 \\div 100 = 0.75$ m. Multiplicar daría 7 500 m, que es más de siete kilómetros.',
+      'Imagina la medida: 75 cm es menos que un metro. ¿Qué operación da un número menor que 1?'),
+    opc('Un tanque tiene 2.4 L de agua. Si se reparte en vasos de 200 mL, se llenan:', ['12 vasos', '1.2 vasos', '120 vasos', '48 vasos'], 0,
+      '$2.4$ L $= 2\\,400$ mL y $2\\,400 \\div 200 = 12$ vasos: para dividir, las dos medidas van en mililitros.', 'Antes de dividir, deja las dos medidas en la misma unidad: ¿cuántos mililitros son 2.4 litros?'),
+  ]);
+
+  // --------------------------------------------------------------------------------------------- 2 · masa, volumen y peso
+  const l2 = leccion('icf-cn-medir-2', 'Masa, volumen y peso', guion(
+    ['Tres cosas distintas', '**Masa**: cuánta materia (kg, balanza). **Volumen**: cuánto espacio ocupa (L o cm³, probeta). **Peso**: la fuerza con que la gravedad hala (newton, dinamómetro).'],
+    ['El agua sube', 'Al meter una piedra en agua, el nivel sube justo el volumen de la piedra: se resta el antes del después.'],
+    ['Peso y gravedad', 'El peso es la masa por la gravedad. En la Tierra, 1 kg pesa unos 10 N; en la Luna, mucho menos, aunque la masa es la misma.'],
+    ['Cuidado con las palabras', 'En la calle se dice «pesa 2 kilos», pero en ciencias los kilos miden la masa y los newtons el peso.']), [
+    x('balanza-masa', 'Un morral equilibra la balanza con **tres** pesas de 500 g y una de 250 g. Pon la masa del morral.', { pesas: [500, 500, 500, 250], max: 2000, paso: 50 },
+      '$500 + 500 + 500 + 250 = 1\\,750$ g. Cuando la balanza está derecha, a un lado hay lo mismo que al otro.',
+      'La balanza derecha dice que los dos lados tienen la misma masa: suma las pesas.'),
+    x('que-mide', 'Cada instrumento mide una cosa. Arrastra la magnitud que mide cada uno.', { et: ['la balanza', 'la probeta', 'el dinamómetro'], metas: ['masa', 'volumen', 'peso'], fichas: ['masa', 'volumen', 'peso', 'longitud', 'tiempo'],
+      mira: ['Compara con pesas conocidas.', 'Mira el nivel de un líquido.', 'Tiene un resorte que se estira.'], ok: 'Balanza, probeta y dinamómetro.' },
+      'La balanza compara masas; la probeta mide volúmenes de líquidos; y el dinamómetro, con su resorte, mide el peso en newtons.',
+      'Piensa en qué hace cada uno: comparar con pesas, marcar un nivel o estirar un resorte.'),
+    x('probeta-desplaza', 'Un grupo midió una piedra: la probeta marcaba el agua sola y luego con la piedra adentro. ¿Cuál es su **volumen**?', { antes: 40, despues: 65, max: 100, paso: 5 },
+      '$65 - 40 = 25$ mL: la piedra sube el agua justo lo que ocupa. 65 mL es el nivel, no el volumen de la piedra.',
+      'El agua de antes ya estaba: resta el nivel de antes del nivel con la piedra.'),
+    x('capas-caja', 'La base de una caja tiene **4 por 5** cubitos de 1 cm³. Apila capas hasta tener un volumen de **120** cm³.', { a: 4, b: 5, vol: 120 },
+      'Cada capa tiene $4 \\cdot 5 = 20$ cubitos: $120 \\div 20 = 6$ capas.', 'Cuenta los cubitos de una sola capa y pregunta cuántas capas hacen falta.'),
+    x('peso-planeta', 'Un astronauta lleva una caja de **10 kg** a la **Luna**, donde la gravedad es de 1.6 N por cada kilogramo. ¿Cuánto pesa allí?', { m: 10, g: 1.6, lugar: 'Luna', max: 30, paso: 1 },
+      '$10 \\cdot 1.6 = 16$ N. La masa sigue siendo 10 kg; lo que cambia es el peso.', 'Multiplica la masa por los newtons de cada kilogramo en ese lugar.'),
+    x('convierte-unidades', 'Convierte cada medida de masa o volumen.', { et: ['2.5 kg en gramos', '750 mL en litros', '1 m³ en litros'], metas: ['2 500', '0.75', '1 000'], fichas: ['2 500', '0.75', '1 000', '250', '7.5', '100'],
+      mira: ['De kilogramo a gramo se multiplica por mil.', 'De mililitro a litro se divide entre mil.', 'En un cubo de un metro de lado caben mil litros.'], ok: 'Masa con gramos y volumen con litros.' },
+      '$2.5$ kg $= 2\\,500$ g; $750$ mL $= 0.75$ L; y $1$ m³ $= 1\\,000$ L.', 'Cada conversión es de la misma magnitud: de mil en mil.'),
+    x('sube-medida', 'Calcula y sube el ascensor hasta el resultado. Puedes fallar **una** vez.', { tiros: [
+      { q: 'El peso de **30 kg** en la Tierra, con 10 N por kg', r: 300, c: '30 \\cdot 10', e: { 30: 'Esa es la masa: el peso se multiplica por g.' } },
+      { q: 'El agua pasa de **150** a **210** mL: volumen del objeto', r: 60, c: '210 - 150', e: { 210: 'Falta quitar el agua que ya estaba.' } },
+      { q: 'La masa de **0.4 kg** en gramos', r: 400, c: '0.4 \\cdot 1000' }] },
+      '$30 \\cdot 10 = 300$ N; $210 - 150 = 60$ mL; y $0.4$ kg $= 400$ g.', 'El peso multiplica la masa por g, un volumen desplazado es una resta y las unidades van de mil en mil.'),
+    sol('Una niña tiene una masa de 35 kg. En la Tierra la gravedad es de 10 N por kg y en la Luna, de 1.6 N por kg. ¿Cuánto pesa en cada lugar y qué pasa con su masa?',
+      ['En la Tierra pesa $35 \\cdot 10 =$ [[350]] N', 'En la Luna pesa $35 \\cdot 1.6 =$ [[56]] N', 'Su masa en la Luna es de [[35]] kg: no cambia'], ['3.5', '560', '5.6'],
+      'El peso depende de la gravedad: 350 N en la Tierra y 56 N en la Luna. La masa, 35 kg, es la misma en los dos lugares.',
+      'Multiplica la masa por los newtons por kilogramo de cada lugar y decide si la materia cambia al viajar.'),
+    err('Alguien explica por qué un astronauta salta más alto en la Luna:', ['En la Luna la gravedad es menor', 'Por eso su masa es menor', 'Con la misma fuerza en las piernas salta más alto'], 1,
+      ['Por eso su peso es menor, pero su masa es la misma', 'Por eso su masa es mayor', 'Por eso su volumen es menor'],
+      'La masa es la cantidad de materia y no cambia al viajar. Lo que baja es el peso, porque la gravedad es menor.',
+      '¿Qué cambia al ir a la Luna: la materia del cuerpo o la fuerza con que la jala?'),
+    opc('Una persona dice que «pesa 60 kilos». En ciencias, lo correcto es decir que:', ['su masa es de 60 kg y su peso en la Tierra, unos 600 N', 'su peso es de 60 kg y su masa, 600 N', 'su volumen es de 60 kg', 'su masa es de 60 N'], 0,
+      'Los kilogramos miden la masa. El peso es la fuerza de la gravedad: unos 10 N por kilogramo, o sea 600 N.', 'Recuerda qué unidad va con la materia y cuál con la fuerza de la gravedad.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------ 3 · gráficas de dos ejes
+  const l3 = leccion('icf-cn-medir-3', 'Gráficas de dos ejes', guion(
+    ['Dos ejes', 'El eje de **abajo** lleva lo que se escoge (el tiempo, la cantidad); el de la **izquierda**, lo que se mide como resultado.'],
+    ['Leer un punto', 'Se sube desde el eje de abajo hasta la línea y se mira a la izquierda: esos dos números son el dato.'],
+    ['La forma', 'Si la línea sube, la cantidad crece; si es horizontal, no cambia; si baja, disminuye.'],
+    ['Qué tan rápido', 'Cuánto sube por cada paso a la derecha dice la rapidez del cambio: lo que sube dividido entre lo que avanza.']), [
+    x('toca-ejes', 'Una gráfica muestra cómo cambia la temperatura de una sopa con el tiempo. Toca **todas** las oraciones correctas.', {
+      casos: [{ t: 'El tiempo va en el eje de abajo', si: true }, { t: 'La temperatura va en el eje de la izquierda', si: true }, { t: 'La sopa va en el eje de abajo', si: false, no: 'La sopa no es una cantidad: en los ejes van números con su unidad.' }, { t: 'Cada eje debe decir su unidad', si: true }, { t: 'El título del eje no importa', si: false, no: 'Sin título no se sabe qué muestra el eje.' }],
+      falta: 'Falta una correcta: revisa las que quedaron sin tocar.', ok: 'Lo que se escoge abajo; lo que se mide a la izquierda.' },
+      'El tiempo se escoge y va abajo; la temperatura se mide y va a la izquierda; y cada eje debe decir qué es y en qué unidad.',
+      'Pregunta qué se fija primero (para saber cuándo medir) y qué sale al medir.'),
+    x('pon-dato', 'Un globo sube: en el minuto **6** va a **12 m** de altura. Arrastra el punto al lugar de ese dato.', { xm: 8, ym: 16, sx: 1, sy: 2, ex: 'minuto', ey: 'altura (m)', x: 6, y: 12, otros: [[0, 2], [2, 6], [4, 9]] },
+      'El minuto va en el eje de abajo (6) y la altura en el de la izquierda (12): el punto queda en $(6, 12)$.', 'Primero busca el valor del eje de abajo y después sube hasta la altura.'),
+    x('lee-escala', 'La gráfica muestra las lluvias (en mm) de tres meses. Pon cada una y cuánto **más** llovió en mayo que en marzo.', { vals: [30, 55, 80], rot: ['marzo', 'abril', 'mayo'], hi: 100, st: 20, et: ['marzo', 'abril', 'mayo', 'más'], ops: ['', '', ''], metas: ['30', '55', '80', '50'],
+      fichas: ['30', '55', '80', '50', '35', '110', '25'], mira: ['Cada línea vale 20: mira entre qué líneas cae.', 'Está a tres cuartos del camino entre 40 y 60.', 'Cae justo en una línea.', 'Resta marzo de mayo.'], trampas: { '3:110': 'Eso es una suma.', '1:35': 'No son los mismos pasos: cada línea vale 20.' }, ok: 'Mayo llovió 50 mm más que marzo.' },
+      'Las líneas van de 20 en 20: 30, 55 y 80. De marzo a mayo hay $80 - 30 = 50$ mm más.', 'Mira cuánto vale cada línea antes de leer una barra que queda entre dos.'),
+    x('pasa-tabla', 'En un experimento se contó la altura de tres semillas: A **50** mm, B **70** mm, C **30** mm. Pasa la tabla a la gráfica.', { vals: [50, 70, 30], rot: ['A', 'B', 'C'], hi: 80, st: 20, paso: 10 },
+      'Cada línea vale 20: 50, 70 y 30 caen justo a mitad de camino entre dos líneas.', 'Busca cuánto vale cada línea y cuántas líneas necesita cada barra.'),
+    x('historia-grafica', 'La gráfica muestra la temperatura de un balde de agua en una mañana. Pon lo que pasó en cada tramo.', { xm: 8, ym: 40, sy: 10, ex: 'horas', ey: '°C', q: [[0, 10], [3, 30], [6, 30], [8, 15]], et: ['A', 'B', 'C'], metas: ['se calienta', 'no cambia', 'se enfría'], fichas: ['se calienta', 'no cambia', 'se enfría', 'hierve'],
+      mira: ['Mira si la línea sube, baja o va horizontal.', 'Mira si la línea sube, baja o va horizontal.', 'Mira si la línea sube, baja o va horizontal.'], ok: 'Sube, horizontal y baja.' },
+      'A sube: se calienta. B es horizontal: la temperatura no cambia. C baja: se enfría.', 'El eje de la izquierda es la temperatura: mira cuándo crece y cuándo disminuye.'),
+    x('lee-pendiente', 'La gráfica muestra los litros de un tanque. Entre los puntos marcados, pon cuánto **avanza**, cuánto **sube** y cuántos litros entran por minuto.', { xm: 8, ym: 24, sy: 3, ex: 'minutos', ey: 'litros', q: [[0, 3], [7, 24]], marca: [[2, 9], [5, 18]], et: ['avanza', 'sube', 'por minuto'], metas: ['3', '9', '3'], fichas: ['3', '9', '3', '5', '18', '6'],
+      mira: ['Resta los minutos de los dos puntos.', 'Resta los litros de los dos puntos.', 'Reparte lo que sube entre lo que avanza.'], ok: 'Sube 9 en 3 minutos: 3 por minuto.' },
+      'De 2 a 5 avanza 3 minutos; de 9 a 18 sube 9 litros; $9 \\div 3 = 3$ litros por minuto.', 'Compara los dos puntos marcados: primero en el eje de abajo y después en el de la izquierda.'),
+    x('sube-dato', 'Lee los datos y sube el ascensor hasta el resultado. Puedes fallar **una** vez.', { tiros: [
+      { q: 'Una gráfica pasa por (2 s, 8 m) y (6 s, 24 m). ¿Cuántos metros **sube** entre esos puntos?', r: 16, c: '24 - 8', e: { 4: 'Esos son los segundos que avanza.' } },
+      { q: 'Con los mismos puntos, ¿cuántos metros por segundo recorre?', r: 4, c: '16 \\div 4', e: { 12: 'Divide lo que subió entre lo que avanzó: restar no basta.' } },
+      { q: 'Si sigue igual, ¿cuántos metros marca a los 10 s?', r: 40, c: '4 \\cdot 10' }] },
+      'Sube $24 - 8 = 16$ m en $6 - 2 = 4$ s, o sea 4 m por segundo, y a los 10 s marca 40 m.', 'Primero lo que sube, luego lo que avanza, y reparte lo uno entre lo otro.'),
+    sol('Una gráfica muestra el nivel de un río: a las 6 a. m. marca 2 m y a las 10 a. m., 3.2 m. ¿Cuánto sube por hora?',
+      ['El nivel subió $3.2 - 2 =$ [[1.2]] m', 'Pasaron $10 - 6 =$ [[4]] horas', 'Cada hora sube $1.2 \\div 4 =$ [[0.3]] m'], ['1.6', '5.2', '3'],
+      'Subió 1.2 m en 4 horas, o sea 0.3 m por hora: lo que sube dividido entre lo que avanza.',
+      'Resta los niveles, resta las horas y reparte lo primero entre lo segundo.'),
+    err('Para saber cuánto mide una planta en el día 4, una persona hace:', ['Busca el 4 en el eje de abajo', 'Sube desde allí hasta la línea', 'Lee el número del eje de abajo otra vez'], 2,
+      ['Mira a la izquierda y lee la altura', 'Mira hacia abajo y lee el día', 'Cuenta las líneas del fondo'],
+      'Desde la línea se mira a la izquierda: allí está la altura. El eje de abajo solo dice el día.',
+      '¿En qué eje está la altura que quiere saber?'),
+    opc('En una gráfica de distancia y tiempo, un tramo horizontal significa que:', ['el objeto va cada vez más rápido', 'el objeto está quieto', 'el objeto se devuelve', 'el tiempo se detuvo'], 1,
+      'Horizontal quiere decir que la distancia no cambia mientras pasa el tiempo: el objeto está quieto. Devolverse sería que la línea baje.',
+      'Piensa qué le pasa a la distancia mientras avanza el tiempo en ese tramo.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------- 4 · directa, inversa y al cuadrado
+  const l4 = leccion('icf-cn-medir-4', 'Directa, inversa y al cuadrado', guion(
+    ['Directa', 'Si una se duplica y la otra también, es **directa**: se mantiene el mismo cociente. Más panes, más precio, al mismo precio cada uno.'],
+    ['Inversa', 'Si una se duplica y la otra queda a la mitad, es **inversa**: el producto no cambia. Más obreros, menos días para la misma obra.'],
+    ['Al cuadrado', 'Si una se duplica y la otra se multiplica por cuatro, depende del **cuadrado**: el área de un cuadrado y la distancia de caída crecen así.'],
+    ['Cómo reconocerlas', 'Mira qué pasa al duplicar: por 2 es directa, a la mitad es inversa, por 4 es al cuadrado.']), [
+    x('tabla-directa', 'Las manzanas se venden al mismo precio cada una. Completa la tabla.', { k: 1.5, x: [4, 10, 6, 1], ex: 'manzanas', ey: 'precio (miles)', huecos: [['y', 1], ['x', 2], ['y', 3]], fichas: ['15', '6', '1.5', '9', '12', '4'] },
+      'Cada manzana vale 1.5: diez valen 15; con 9 mil se compran seis; y una vale 1.5.', 'Con la primera columna puedes saber cuánto vale una sola manzana.'),
+    x('precio-unidad', '**3** kilos de arroz cuestan 12 mil. Estira el precio de **7** kilos al mismo precio.', { x1: 3, y1: 12, x2: 7, ex: 'kilos', max: 40, paso: 1 },
+      'Un kilo vale $12 \\div 3 = 4$ mil; siete kilos, 28 mil. En una relación directa el precio de una unidad no cambia.',
+      'Halla cuánto vale un solo kilo y después multiplica por siete.'),
+    x('crece-o-baja', 'Toca **todas** las parejas en las que, si una se **duplica**, la otra queda a la **mitad**.', { casos: [{ t: 'obreros iguales y días de una obra', inv: true }, { t: 'kilos de papa y lo que se paga', inv: false }, { t: 'invitados y porción de un mismo pastel', inv: true }, { t: 'horas de trabajo y lo que se gana', inv: false }, { t: 'rapidez y tiempo de un mismo viaje', inv: true }] },
+      'Son inversas las que reparten algo fijo: la obra, el pastel y el viaje. La papa y las horas de trabajo crecen junto con lo que se paga.', 'En cada pareja pregunta si hay algo fijo que se está repartiendo.'),
+    x('rectangulo-trabajo', '**8** personas pintan un mural en **6** días. Con **4** personas iguales, ¿cuántos días tardan?', { a1: 8, b1: 6, a2: 4, ea: 'personas', eb: 'días', max: 16 },
+      'El trabajo es $8 \\cdot 6 = 48$ días de una persona; con 4 personas, $48 \\div 4 = 12$ días.', 'El producto de personas por días no cambia: es el trabajo total.'),
+    x('caida-cuadrado', 'Una pelota se suelta desde arriba. En 1 s cae 5 m y en 2 s, 20 m. ¿Cuántos metros cae en **3 segundos**?', { k: 5, t: 3, max: 80, paso: 5 },
+      'La distancia crece con el cuadrado del tiempo: $5 \\cdot 3^2 = 45$ m. Sumar 15 cada segundo daría 35 m, pero no suma lo mismo cada vez.',
+      'Mira cuánto es la distancia dividida entre el tiempo por sí mismo: siempre sale el mismo número.'),
+    x('tipo-relacion', 'Cada tabla muestra una relación. Arrastra cómo se relacionan.', { et: ['5→10; 10→20', '4→10; 8→5', '1→5; 2→20'], metas: ['directa', 'inversa', 'al cuadrado'], fichas: ['directa', 'inversa', 'al cuadrado', 'ninguna', 'suma'],
+      mira: ['Al duplicar la primera, ¿qué pasa con la segunda?', 'Al duplicar la primera, ¿qué pasa con la segunda?', 'Al duplicar la primera, la segunda se multiplica por…'], ok: 'Por 2, a la mitad y por 4.' },
+      'En la primera el cociente es 2: directa. En la segunda el producto es 40: inversa. En la tercera, al duplicar se multiplica por 4: al cuadrado.', 'Duplica la primera cantidad y mira qué le hizo a la segunda.'),
+    x('cuadrado-justo', 'Un patio cuadrado de **3 m** de lado necesita 9 baldosas. ¿Cuánto debe medir el lado para que use **16 veces** esas baldosas?', { lado: 3, veces: 16, max: 8 },
+      'El área crece con el cuadrado del lado: para 16 veces más área, el lado se multiplica por 4, porque $4^2 = 16$: 12 m.', 'Busca qué número por sí mismo da las veces pedidas.'),
+    x('lanza-regla', 'Llena el balde con la cantidad justa. Puedes fallar **una** vez.', { tiros: [
+      { q: 'Directa: 2 cajas pesan 14 kg. ¿Y 5 cajas?', r: 35, c: '5 \\cdot 7' },
+      { q: 'Inversa: 6 llaves llenan en 10 min. ¿En cuántos min llenan 3 llaves?', r: 20, c: '6 \\cdot 10 \\div 3', e: { 5: 'Con menos llaves se tarda más, no menos.' } },
+      { q: 'Al cuadrado: lado 2, área 4. Con lado 6, ¿el área?', r: 36, c: '6^2', e: { 12: 'El área crece con el cuadrado, no con el doble.' } }] },
+      '$5 \\cdot 7 = 35$ kg; con la mitad de llaves, el doble de tiempo: 20 min; y $6^2 = 36$.', 'Antes de calcular, di si es directa, inversa o al cuadrado.'),
+    sol('Un carro a 40 km/h necesita 8 m para frenar. La distancia de frenado crece con el cuadrado de la rapidez. ¿Cuánto necesita a 80 km/h?',
+      ['La rapidez se multiplica por $80 \\div 40 =$ [[2]]', 'La distancia se multiplica por $2^2 =$ [[4]]', 'Necesita $4 \\cdot 8 =$ [[32]] m'], ['16', '8', '64'],
+      'Al duplicar la rapidez, la distancia de frenado se multiplica por cuatro: 32 m, y no 16.', 'Halla cuántas veces creció la rapidez y eleva ese número al cuadrado.'),
+    err('Para saber cuántos días tardan 3 obreros si 6 obreros tardan 4 días, una persona hace:', ['Menos obreros deberían tardar más', 'Divide 4 entre 2, porque hay la mitad de obreros', 'Tardan 2 días'], 1,
+      ['Multiplica 4 por 2, porque hay la mitad de obreros', 'Suma 3 días a los 4', 'Divide 4 entre 3'],
+      'Es una relación inversa: con la mitad de obreros se tarda el doble, $4 \\cdot 2 = 8$ días. Dividir daría menos tiempo con menos gente.',
+      'Comprueba si la respuesta tiene sentido: ¿menos obreros terminan antes o después?'),
+    opc('Si el lado de un cuadrado se multiplica por 4, su área:', ['se multiplica por 4', 'se multiplica por 8', 'se multiplica por 16', 'queda igual'], 2,
+      'El área es lado por lado: con el lado por 4, el área queda por $4 \\cdot 4 = 16$.', 'Dibuja el cuadrado nuevo: cuántos cuadros viejos caben en él a lo largo y a lo ancho.'),
+  ]);
+
+  return mundo('icf-cn-medir', 'Medir y Leer Datos', 'ciencias', [l1, l2, l3, l4], [
+    ['icf-cn-medir-1', 'El largo es la diferencia entre la marca del final y la del comienzo.', x('regla-mide', 'Un clip está puesto sobre la regla y empieza en 4.5 cm. ¿Cuánto mide, en centímetros?', { a: 45, b: 82, max: 100, et: 'clip' },
+      '$8.2 - 4.5 = 3.7$ cm: final menos comienzo.', 'Mira dónde empieza y dónde termina y resta las dos marcas.')],
+    ['icf-cn-medir-1', 'A una unidad más pequeña se multiplica; a una más grande se divide.', x('corre-coma', 'Una ruta mide **4 500** metros. ¿Cuántos **kilómetros** son? Corre el punto.', { n: '4500', por: 0.001 },
+      '$4\\,500 \\times 0.001 = 4.5$ km.', 'El kilómetro es más grande: el número se achica.')],
+    ['icf-cn-medir-1', 'Antes de dividir, las medidas deben estar en la misma unidad.', opc('Un jarabe trae 0.12 L y cada dosis es de 15 mL. Alcanza para:', ['8 dosis', '80 dosis', '12 dosis', '0.8 dosis'], 0,
+      '$0.12$ L $= 120$ mL y $120 \\div 15 = 8$.', 'Convierte primero los litros a mililitros.')],
+    ['icf-cn-medir-2', 'El volumen de un objeto sumergido es lo que sube el nivel.', x('probeta-desplaza', 'La probeta marcaba el agua sola y luego con un tornillo. ¿Cuál es el **volumen** del tornillo?', { antes: 30, despues: 42, max: 50, paso: 2 },
+      '$42 - 30 = 12$ mL: lo que sube el agua es el volumen.', 'Resta el nivel de antes del nivel con el objeto.')],
+    ['icf-cn-medir-2', 'El peso es la masa por la gravedad.', x('peso-planeta', 'Un bulto de **10 kg** está en **Marte**, donde la gravedad es de 3.7 N por kg. ¿Cuánto pesa allí?', { m: 10, g: 3.7, lugar: 'Marte', max: 50, paso: 1 },
+      '$10 \\cdot 3.7 = 37$ N.', 'Multiplica la masa por los newtons de cada kilogramo.')],
+    ['icf-cn-medir-2', 'La masa no cambia de lugar; el peso sí.', opc('Un astronauta de 70 kg viaja a la Luna. Allí:', ['su masa baja y su peso sigue igual', 'su masa y su peso suben', 'su masa sigue en 70 kg y su peso baja', 'su masa y su peso quedan iguales'], 2,
+      'La masa es la materia y se conserva; la gravedad lunar es menor, así que pesa menos.', 'Separa la materia del cuerpo de la fuerza con que la Luna lo jala.')],
+    ['icf-cn-medir-3', 'El valor de abajo y el de la izquierda forman el punto.', x('pon-dato', 'A las **4** horas la temperatura era de **18 °C**. Arrastra el punto a ese dato.', { xm: 6, ym: 24, sx: 1, sy: 3, ex: 'hora', ey: '°C', x: 4, y: 18, otros: [[0, 9], [2, 12]] },
+      'La hora va abajo (4) y la temperatura a la izquierda (18).', 'Primero busca la hora abajo y después sube hasta la temperatura.')],
+    ['icf-cn-medir-3', 'Mira cuánto vale cada línea antes de leer.', x('lee-escala', 'La gráfica muestra la altura (en cm) de tres plantas. Pon cada una y cuánto mide **más** la C que la A.', { vals: [25, 40, 55], rot: ['A', 'B', 'C'], hi: 60, st: 20, et: ['A', 'B', 'C', 'más'], ops: ['', '', ''], metas: ['25', '40', '55', '30'], fichas: ['25', '40', '55', '30', '80', '20', '45'],
+      mira: ['Está a un cuarto del camino entre 20 y 40.', 'Cae justo en una línea.', 'Está a tres cuartos del camino entre 40 y 60.', 'Resta la A de la C.'], trampas: { '3:80': 'Eso es una suma.' }, ok: 'C mide 30 cm más que A.' },
+      '25, 40 y 55: $55 - 25 = 30$ cm.', 'Cada línea vale veinte: fíjate entre cuáles cae cada barra.')],
+    ['icf-cn-medir-3', 'Lo que sube dividido entre lo que avanza dice la rapidez.', opc('En una gráfica, el nivel de un tanque pasa de 20 L a 50 L en 6 minutos. Entran:', ['5 litros por minuto', '30 litros por minuto', '8 litros por minuto', '6 litros por minuto'], 0,
+      '$(50 - 20) \\div 6 = 5$ litros por minuto.', 'Resta los litros y reparte entre los minutos.')],
+    ['icf-cn-medir-4', 'En la directa el cociente se mantiene.', x('tabla-directa', 'Las copias se cobran al mismo precio cada una. Completa la tabla.', { k: 0.5, x: [6, 10, 20, 2], ex: 'copias', ey: 'precio (miles)', huecos: [['y', 1], ['x', 2], ['y', 3]], fichas: ['5', '20', '1', '3', '10', '2'] },
+      'Cada copia vale 0.5: diez valen 5; con 10 mil se hacen veinte; y dos valen 1.', 'Con la primera columna puedes saber cuánto vale una copia.')],
+    ['icf-cn-medir-4', 'En la caída libre la distancia crece con el cuadrado del tiempo.', x('caida-cuadrado', 'En 1 s la pelota cae 5 m, en 2 s 20 m y en 3 s 45 m. ¿Cuánto cae en **4 segundos**?', { k: 5, t: 4, max: 100, paso: 5 },
+      '$5 \\cdot 4^2 = 80$ m.', 'Multiplica el tiempo por sí mismo y por el mismo número de siempre.')],
+    ['icf-cn-medir-4', 'Si una se duplica y la otra queda a la mitad, la relación es inversa.', opc('A velocidad constante, el tiempo de un viaje de 120 km es de 3 horas. Si la velocidad se duplica, tarda:', ['6 horas', '1.5 horas', '3 horas', '9 horas'], 1,
+      'Rapidez por tiempo es la distancia fija: con el doble de rapidez, la mitad del tiempo: 1.5 horas.', 'La distancia no cambia: ¿qué le pasa al tiempo si vas más rápido?')],
+  ]);
+})());
+;
 //#archivo js/courses/preicfes-ma-datos.js
 // Preicfes · Matemáticas · mundo 1 «Datos y Gráficas» (spec 2026-11-20-curso-preicfes). Es lo que más pregunta la prueba:
 // leer tablas y gráficas con su escala, promedios y qué se puede concluir de una muestra. Estándar de diez: juegos distintos de una
@@ -5615,113 +5817,5 @@ PI_MUNDOS.push((() => {
     ['icf-sc-economia-2', 'Promedio alto y reparto desigual.', Q('Los cálculos del estudiante muestran que el municipio:', ['Es más rico y más desigual', 'Es más pobre', 'Reparte todo por igual', 'No ha cambiado'], 0, 'El promedio se duplicó y casi todo quedó en el 10 % de las familias.', 'Une los dos datos del estudiante.')],
     ['icf-sc-economia-3', 'Lo que pasa lejos llega hasta aquí.', Q('Un ejemplo de que la globalización contagia problemas en Alto Brisas es:', ['La compra del camión', 'El letrero en inglés', 'Las asambleas', 'El alza de los fertilizantes por una guerra lejana'], 3, 'Una guerra en otro continente encareció un insumo local.', 'Busca un hecho lejano con efecto en el pueblo.')],
     ['icf-sc-economia-3', 'La puerta se abre en los dos sentidos.', Q('La relación de la cooperativa con el mercado mundial se describe mejor como:', ['Solo beneficios', 'Una oportunidad que también trae riesgos', 'Solo pérdidas', 'Un asunto que no la afecta'], 1, 'Subió el precio que reciben, pero dependen de la bolsa y de los insumos.', 'Compara el final del párrafo 1 con el párrafo 2.')],
-  ]);
-})());
-;
-//#archivo js/courses/preicfes-sc-modelos.js
-// Preicfes · Sociales y Ciudadanas · mundo 10 «Modelos para Decidir» (spec 2026-11-25-preicfes-estructura). Textos escritos para Zuka.
-PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
-
-  const CONCEPTOS = {
-    id: 'icf-conceptos', title: 'Las palabras que ordenan el mundo',
-    ficha: { autor: 'Cuaderno de ciencias sociales', fuente: 'Colección «Ideas»', fecha: 'Febrero de 2026' },
-    paras: [
-      'En una clase, Samir preguntó si Colombia es un Estado, una nación o un país. La profesora contestó que depende de qué se quiera mirar. Un concepto es una herramienta: sirve para ver una parte de la realidad y deja otra en la sombra. Usar uno por otro hace que dos personas discutan sin hablar de lo mismo.',
-      'El Estado es una organización que gobierna un territorio y una población, y que tiene la autoridad para hacer leyes y hacerlas cumplir. Tiene soberanía cuando ningún otro manda sobre él. El gobierno es apenas el grupo de personas que lo dirige por un tiempo: los gobiernos cambian y el Estado continúa.',
-      'La nación es otra cosa: un grupo que se reconoce unido por una historia, una lengua o unas costumbres. Un Estado puede reunir varias naciones, como ocurre en Bolivia, que se define como plurinacional. Y hay naciones sin Estado propio, como el pueblo kurdo, repartido entre varios países.',
-      'Poder es la capacidad de influir en lo que hacen otros. A veces se ejerce por la fuerza; a veces, porque la gente reconoce que quien manda tiene derecho a hacerlo. A eso último se le llama legitimidad. Algo puede ser legal y perder legitimidad: una norma aprobada según las reglas, pero que casi todos consideran injusta.',
-      'La sociedad también se mira por capas. La clase social agrupa según los ingresos, el trabajo o la propiedad; la etnia, según una cultura y un origen compartidos; el género, según lo que una sociedad espera de hombres y mujeres. Una misma persona está en todas a la vez. Cuando es posible subir o bajar de posición, se habla de movilidad social.',
-      'La cultura no es solo arte ni folclor: son los modos de vivir, creer y hacer que se aprenden. Juzgar otra cultura con la medida de la propia es etnocentrismo; tratar de entenderla desde sus propias razones es relativismo cultural. Entender, aclaró la profesora, no obliga a aprobarlo todo: los derechos humanos ponen un límite.',
-    ],
-  };
-  const l1 = leccion('icf-sc-modelos-1', 'Conceptos básicos', guion(
-    ['Para qué un concepto', 'Deja ver una parte de la realidad.'],
-    ['Estado, gobierno y nación', 'Una organización, quienes la dirigen y un grupo que se siente unido.'],
-    ['Poder y legitimidad', 'Influir en otros; y que reconozcan el derecho a mandar.'],
-    ['Sociedad y cultura', 'Clase, etnia, género; y modos de vivir que se aprenden.']), [
-    x('pinta-tipos', 'Pinta cada ejemplo con el concepto que le corresponde.', { doc: CONCEPTOS, plumas: ['Estado', 'gobierno', 'nación'],
-      ...P(['El presidente y sus ministros de este periodo.', 1, '¿Organización, personas o grupo unido?'], ['Un pueblo que comparte lengua e historia, sin país propio.', 2, '¿Organización, personas o grupo unido?'], ['La organización que hace leyes en un territorio.', 0, '¿Organización, personas o grupo unido?'], ['Lo que continúa cuando cambian los gobernantes.', 0, '¿Organización, personas o grupo unido?']), bien: 'Organización, personas y grupo.' },
-      'Los ministros son gobierno, el pueblo es nación y la organización que continúa, Estado.', 'Pregunta si cambia con las elecciones y si depende de sentirse unidos.'),
-    x('genero-o-cita', '¿Es poder por la **fuerza** o por **legitimidad**?', { doc: CONCEPTOS, rot: ['fuerza', 'legitimidad'],
-      ...F(['Obedecen porque los amenazan con armas', 0, '¿Reconocen el derecho a mandar?'], ['Aceptan al alcalde porque lo eligieron', 1, '¿Reconocen el derecho a mandar?'], ['Siguen a la mayora por respeto a su sabiduría', 1, '¿Reconocen el derecho a mandar?'], ['Pagan una «vacuna» por miedo', 0, '¿Reconocen el derecho a mandar?']), bien: 'Miedo o reconocimiento.' },
-      'Armas y miedo son fuerza; la elección y el respeto, legitimidad.', 'Piensa si obedecerían aunque nadie los amenazara.'),
-    x('pista-tipo', 'Ata cada concepto a su caso.', { doc: CONCEPTOS, lineas: ['la hija de un obrero llega a ser jueza', '«qué raro comen ellos, lo normal es lo nuestro»', 'estudiar por qué otro pueblo entierra así a sus muertos', 'ningún otro país decide por este'],
-      ...T(['movilidad social', 0, '¿Dónde cambia la posición?'], ['etnocentrismo', 1, '¿Dónde se juzga con la medida propia?'], ['relativismo cultural', 2, '¿Dónde se intenta entender?'], ['soberanía', 3, '¿Dónde nadie manda de afuera?']), bien: 'Cada caso, su palabra.' },
-      'Subir es movilidad, juzgar es etnocentrismo, entender es relativismo y no recibir órdenes, soberanía.', 'Busca en el texto la explicación que acompaña cada palabra.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: CONCEPTOS, filas: [{ antes: 'Un Estado', topes: ['tiene una sola nación', 'no tiene naciones', 'puede reunir varias naciones'], va: 2 }, { antes: 'Algo legal', topes: ['siempre es legítimo', 'puede perder legitimidad', 'nunca es legítimo'], va: 1 }, { antes: 'Entender otra cultura', topes: ['no obliga a aprobarlo todo', 'obliga a aprobarlo todo', 'es imposible'], va: 0 }], mira: ['Relee el ejemplo de Bolivia.', 'Relee el final del párrafo 4.', 'Relee lo que aclaró la profesora.'], luz: [[3, 'puede reunir varias naciones'], [4, 'puede ser legal y perder legitimidad'], [6, 'no obliga a aprobarlo todo']], bien: 'Varias, puede y no obliga.' },
-      'Puede reunir varias naciones, lo legal puede perder legitimidad y entender no obliga a aprobar.', 'Busca en el texto la oración exacta de cada perilla.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: CONCEPTOS, nums: [2, 3, 6], pregunta: 'Queda en pie', queda: 'El gobierno dirige el Estado por un tiempo.',
-      ...T(['Cuando cambia el gobierno, el Estado termina.', 2, 'Busca qué cambia y qué continúa.'], ['Toda nación tiene su propio Estado.', 5, 'Busca el pueblo kurdo.'], ['La cultura es solo el arte y el folclor.', 6, 'Busca qué no es la cultura solamente.']), bien: 'Continúa, sin Estado y no solo.' },
-      'El Estado continúa, hay naciones sin Estado y la cultura no es solo arte.', 'Saca la palabra clave: termina, toda, solo.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: CONCEPTOS, nums: [3, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['Bolivia se define como plurinacional.', 0, 'Léela junto al ejemplo.'], ['Estado y nación no siempre coinciden.', 1, 'Compara los dos ejemplos del párrafo 3.'], ['Dos personas de la misma clase pueden ser de distinta etnia.', 1, '¿Por qué cosas agrupa cada capa?'], ['El pueblo kurdo tiene treinta lenguas.', 2, '¿Se dice cuántas tiene?']),
-      luz: [[3, 'se define como plurinacional'], [3, 'naciones sin Estado propio'], [5, 'Una misma persona está en todas a la vez']], bien: 'Comparar ejemplos.' },
-      'Lo plurinacional está escrito; que no coinciden y las capas se deducen; las lenguas no aparecen.', 'Une los ejemplos con las definiciones del texto.'),
-    x('balanza-tesis', 'Idea: «en este municipio hay poca movilidad social». ¿Qué hace cada dato?', { doc: CONCEPTOS, tesis: 'Hay poca movilidad social',
-      ...F(['Nueve de cada diez hijos de jornaleros son jornaleros.', 0, '¿Cambian de posición?'], ['La mitad de los hijos de jornaleros terminó la universidad y cambió de oficio.', 1, '¿Cambian de posición?'], ['El municipio tiene un río.', 2, '¿Habla de posiciones?']), bien: 'Subir o quedarse.' },
-      'Que repitan el oficio la apoya; que cambien la debilita; el río no pesa.', 'Recuerda qué significa movilidad social y compara padres e hijos.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: CONCEPTOS, lineas: ['Un concepto deja ver una parte de la realidad.', 'Samir hizo una pregunta en clase.', 'Estado, gobierno y nación son cosas distintas.', 'El poder puede apoyarse en la fuerza o en la legitimidad.', 'Los kurdos viven en varios países.', 'Clase, etnia, género y cultura ayudan a mirar la sociedad.'], ...S([1, 4], { 0: 'Es la idea del comienzo.', 2: 'Es la primera distinción.', 3: 'Es la idea sobre el poder.', 5: 'Son las otras herramientas.' }), bien: 'Herramientas y distinciones.' },
-      'La pregunta de Samir y los kurdos son ejemplos; lo demás resume.', 'Deja lo que serviría para analizar otro país.'),
-  ]);
-
-  const MODELOS = {
-    id: 'icf-rio-manso', title: 'Cuatro maneras de arreglar un pueblo',
-    ficha: { autor: 'Cuaderno de ciencias sociales', fuente: 'Colección «Ideas»', fecha: 'Marzo de 2026' },
-    paras: [
-      'Río Manso tiene un hospital viejo, una escuela llena y poco dinero. El concejo pidió propuestas. Llegaron cuatro, y detrás de cada una había una idea distinta de lo que debe hacer un Estado. A esas ideas simplificadas, que ayudan a comparar, las ciencias sociales les dicen modelos.',
-      'La primera propone bajar impuestos y dejar que empresas privadas compitan por atender a la gente. Confía en la libertad de cada quien y en el mercado: el Estado debe ser pequeño y cuidar las reglas. Es la lógica liberal en lo económico. Sus críticos preguntan qué pasa con quien no puede pagar.',
-      'La segunda propone cobrar más a quienes más tienen y ofrecer salud y escuela gratuitas para todos. Es la lógica del Estado de bienestar, que mantiene el mercado y reparte una parte de lo que produce. Sus críticos preguntan cuánto puede cobrarse antes de que las empresas se vayan.',
-      'La tercera propone que el municipio sea dueño de las principales empresas y decida qué producir. Es la lógica socialista: lo que es de todos debe servir a todos. Sus críticos señalan que, sin competencia ni controles, quien administra puede volverse ineficiente o abusar del poder.',
-      'La cuarta viene de la vereda: que las comunidades decidan en asamblea, según sus costumbres, y que el bienestar no se mida solo en dinero, sino en agua limpia, tiempo y vida en común. Es la lógica comunitaria, cercana a lo que varios pueblos andinos llaman buen vivir. Sus críticos preguntan si funciona para una ciudad de un millón de personas.',
-      'El concejo terminó mezclando: salud pública, un parque industrial privado y presupuesto votado en las veredas. Casi ningún país usa un modelo puro. Reconocerlos sirve para otra cosa: ante una decisión, preguntar qué valor pone primero, si la libertad, la igualdad, la propiedad común o la comunidad; a quién beneficia, y qué deja por fuera. Ningún modelo es neutral; tampoco lo es quien lo critica. Por eso conviene comparar las respuestas que da cada uno y no solo su nombre.',
-    ],
-  };
-  const l2 = leccion('icf-sc-modelos-2', 'Modelos y decisiones públicas', guion(
-    ['Modelo', 'Una idea simplificada que ayuda a comparar.'],
-    ['Cuatro lógicas', 'Liberal, de bienestar, socialista y comunitaria.'],
-    ['Valores', 'Cada una pone primero un valor y recibe críticas.'],
-    ['Mezclas', 'Casi ningún país usa un modelo puro.']), [
-    x('pista-tipo', 'Ata cada medida a la lógica que tiene detrás.', { doc: MODELOS, lineas: ['menos impuestos y más competencia', 'impuesto progresivo para salud gratuita', 'el municipio compra la fábrica de leche', 'la asamblea decide el turno del agua'],
-      ...T(['liberal', 0, '¿Cuál confía en el mercado?'], ['de bienestar', 1, '¿Cuál mantiene el mercado y reparte?'], ['socialista', 2, '¿Cuál vuelve pública la empresa?'], ['comunitaria', 3, '¿Cuál decide en asamblea?']), bien: 'Mercado, reparto, propiedad y asamblea.' },
-      'Competir es liberal, repartir es de bienestar, ser dueños es socialista y la asamblea, comunitaria.', 'Pregunta quién decide y quién es dueño en cada medida.'),
-    x('pinta-tipos', 'Pinta cada frase con el valor que pone primero.', { doc: MODELOS, plumas: ['libertad', 'igualdad', 'comunidad'],
-      ...P(['«Que cada quien escoja su médico y lo pague».', 0, '¿Escoger, repartir o vivir juntos?'], ['«Que nadie se quede sin escuela por ser pobre».', 1, '¿Escoger, repartir o vivir juntos?'], ['«Decidamos juntos, como nos enseñaron los mayores».', 2, '¿Escoger, repartir o vivir juntos?'], ['«El Estado no debe decirme qué vender».', 0, '¿Escoger, repartir o vivir juntos?']), bien: 'Escoger, repartir y juntos.' },
-      'Escoger y vender sin permiso es libertad, la escuela para todos igualdad y decidir juntos, comunidad.', 'Busca la palabra que delata lo que más le importa a quien habla.'),
-    x('voz-de-la-fuente', 'Ata cada crítica a la propuesta que la recibe.', { ayuda: 'Tira un hilo desde cada crítica hasta la propuesta.', doc: MODELOS, portadas: [['Primera: mercado', 'propuesta'], ['Segunda: bienestar', 'propuesta'], ['Tercera: socialista', 'propuesta'], ['Cuarta: comunitaria', 'propuesta']],
-      ...T(['deja por fuera a quien no puede pagar', 0, '¿Cuál depende de pagar?'], ['las empresas podrían irse', 1, '¿Cuál cobra más?'], ['quien administra puede abusar', 2, '¿Cuál concentra la propiedad?'], ['quizás no sirve en una gran ciudad', 3, '¿Cuál se piensa para comunidades?']), bien: 'Cada modelo, su crítica.' },
-      'El mercado excluye a quien no paga, cobrar espanta empresas, concentrar permite abusos y la asamblea es difícil en grande.', 'Busca la última oración del párrafo de cada propuesta.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: MODELOS, filas: [{ antes: 'Los modelos son', topes: ['copias exactas de un país', 'leyes', 'ideas simplificadas'], va: 2 }, { antes: 'El Estado de bienestar', topes: ['elimina el mercado', 'mantiene el mercado', 'no cobra impuestos'], va: 1 }, { antes: 'Un modelo puro lo usa', topes: ['casi ningún país', 'la mitad de los países', 'todo país'], va: 0 }], mira: ['Relee el final del párrafo 1.', 'Relee la segunda propuesta.', 'Relee el párrafo 6.'], luz: [[1, 'ideas simplificadas'], [3, 'mantiene el mercado'], [6, 'Casi ningún país usa un modelo puro']], bien: 'Simplificadas, mantiene y casi ninguno.' },
-      'Son ideas simplificadas, el de bienestar mantiene el mercado y casi ningún país usa uno puro.', 'Busca en el texto la oración exacta de cada perilla.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: MODELOS, nums: [2, 5, 6], pregunta: 'Queda en pie', queda: 'Conviene preguntar a quién beneficia una decisión.',
-      ...T(['Para la lógica liberal, el Estado debe ser grande.', 1, 'Busca cómo debe ser el Estado.'], ['El buen vivir mide el bienestar solo en dinero.', 4, 'Busca en qué más se mide.'], ['El concejo escogió una sola propuesta.', 7, 'Busca qué terminó haciendo.']), bien: 'Pequeño, no solo y mezclando.' },
-      'El Estado debe ser pequeño, el bienestar no se mide solo en dinero y el concejo mezcló.', 'Saca la palabra clave: grande, solo, una sola.'),
-    x('comprueba-apuesta', 'Subraya en el párrafo 1 la oración que **define** qué es un modelo.', { doc: MODELOS, nums: [1], apuesta: 'Una idea simplificada para comparar.', ...S(['1.3'], { '1.0': 'Describe los problemas del pueblo.', '1.1': 'Cuenta lo que hizo el concejo.', '1.2': 'Dice qué había detrás, pero no lo define.' }), bien: 'Ideas simplificadas que ayudan a comparar.' },
-      'La última oración lo define: ideas simplificadas, que ayudan a comparar.', 'Busca la oración que pone el nombre y dice para qué sirve.'),
-    x('balanza-tesis', 'Propuesta: «que una empresa privada maneje el hospital de Río Manso». ¿Qué hace cada dato?', { doc: MODELOS, tesis: 'Que una empresa privada maneje el hospital',
-      ...F(['En un pueblo parecido, la empresa redujo a la mitad las filas sin cobrar más.', 0, '¿Mejoró la atención?'], ['Seis de cada diez habitantes no podrían pagar las tarifas previstas.', 1, '¿A quién deja por fuera?'], ['El hospital está pintado de blanco.', 2, '¿Cambia la decisión?']), bien: 'Eficiencia y acceso.' },
-      'Las filas la apoyan; las tarifas la debilitan; el color no pesa.', 'Pregunta si el dato hace más o menos conveniente la medida para la gente.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: MODELOS, lineas: ['Los modelos son ideas simplificadas sobre lo que debe hacer un Estado.', 'La escuela está llena.', 'Hay lógicas liberal, de bienestar, socialista y comunitaria.', 'Cada una pone primero un valor y recibe críticas.', 'Habrá un parque industrial.', 'Casi siempre se mezclan.'], ...S([1, 4], { 0: 'Es la definición.', 2: 'Son los modelos.', 3: 'Es lo que permite compararlos.', 5: 'Es la conclusión.' }), bien: 'Definición, modelos, valores y mezcla.' },
-      'La escuela y el parque son detalles; lo demás resume.', 'Deja lo que usarías para analizar otra decisión.'),
-  ]);
-
-  const AGUA = {
-    id: 'icf-acueducto-alto', title: 'El agua de Cerro Alto',
-    paras: [
-      'Cerro Alto tiene cuatro mil habitantes y un acueducto construido a mano por sus abuelos. Lo maneja una junta de vecinos elegida cada dos años. Cobra una tarifa baja e igual para todos y, cuando falta plata, se llama a convite: un día de trabajo por familia. «Aquí el agua no es de nadie, por eso la cuidamos todos», dice la fundadora.',
-      'En 2023 la sequía bajó el caudal y los nuevos conjuntos de casas aumentaron el consumo. Hubo semanas con agua un día sí y otro no. La alcaldía, elegida el año anterior con una votación alta, propuso entregar el servicio a una empresa privada por veinte años. La empresa prometió arreglar las tuberías, poner contadores y cobrar según lo que gaste cada casa. «El que gasta más debe pagar más; así nadie desperdicia», explicó su representante.',
-      'El contrato era legal: cumplía todas las normas. Pero en la audiencia casi nadie lo apoyó. «Ustedes fueron elegidos para dirigir, no para entregar lo que hicimos nosotros», dijo un vecino. Una concejala propuso otra salida: que el municipio fuera el dueño y que las casas de mayor valor pagaran una tarifa más alta para subsidiar a las de menor valor. Un grupo de jóvenes recordó que en la vereda de abajo vive una comunidad indígena que considera sagrado el nacimiento y que nadie la había consultado.',
-      'Un profesor hizo un cuadro en el tablero. En cada columna puso una propuesta; en cada fila, una pregunta: quién decide, quién es dueño, quién paga y quién queda por fuera. «No les voy a decir cuál es mejor», advirtió. «Les pido que no comparen los nombres, sino las respuestas».',
-      'Después de cinco meses acordaron que la junta siguiera administrando, con contadores y cobro según el consumo, una tarifa menor para los hogares de menos ingresos y apoyo técnico del municipio. La comunidad indígena quedó con un puesto y con derecho a opinar sobre el nacimiento. El profesor borró el tablero y dejó solo las preguntas. «Esas sirven para el próximo problema», dijo.',
-    ],
-  };
-  const Q = preg(AGUA, 'sociales');
-  return mundo('icf-sc-modelos', 'Modelos para Decidir', 'sociales', [l1, l2], [
-    ['icf-sc-modelos-1', 'Legal y legítimo no son lo mismo.', Q('El contrato con la empresa era legal, pero en la audiencia se mostró que le faltaba:', ['Soberanía', 'Legitimidad', 'Movilidad social', 'Territorio'], 1, 'Cumplía las normas, pero casi nadie lo reconocía como aceptable.', 'Compara lo que dice la norma con lo que aceptó la gente.')],
-    ['icf-sc-modelos-1', 'El gobierno dirige por un tiempo.', Q('La frase «fueron elegidos para dirigir, no para entregar lo que hicimos nosotros» distingue entre:', ['Etnia y género', 'Nación y cultura', 'El gobierno de turno y lo que pertenece a la comunidad', 'La clase alta y la clase baja'], 2, 'El vecino reconoce que pueden dirigir, pero no disponer de lo construido por todos.', 'Pregunta qué les reconoce y qué les niega.')],
-    ['icf-sc-modelos-1', 'La cultura son modos de vivir y creer.', Q('Que la comunidad indígena considere sagrado el nacimiento muestra que:', ['El agua es también un asunto cultural', 'El agua no sirve para beber', 'El acueducto es ilegal', 'La alcaldía es indígena'], 0, 'Un mismo lugar tiene un sentido que viene de los modos de creer de un grupo.', 'Relee qué significa el nacimiento para esa comunidad.')],
-    ['icf-sc-modelos-2', 'Cada lógica responde distinto quién decide y quién paga.', Q('La forma en que la junta manejaba el acueducto al comienzo corresponde sobre todo a una lógica:', ['Liberal', 'De bienestar', 'Colonial', 'Comunitaria'], 3, 'Decisión de vecinos, convite y cuidado común.', 'Mira quién decide y cómo se trabaja.')],
-    ['icf-sc-modelos-2', 'Propiedad pública y subsidio.', Q('La propuesta de la concejala pone primero:', ['La igualdad, porque quien más tiene ayuda a quien menos tiene', 'La libertad de escoger empresa', 'La competencia', 'El lucro del municipio'], 0, 'Las casas de mayor valor subsidian a las de menor valor.', 'Relee quién pagaría más y para qué.')],
-    ['icf-sc-modelos-2', 'Comparar respuestas, no nombres.', Q('El cuadro del profesor sirve para:', ['Mostrar que todas son iguales', 'Escoger la más barata', 'Comparar propuestas con los mismos criterios', 'Defender a la empresa'], 2, 'Las mismas preguntas se aplican a cada propuesta.', 'Mira qué puso en las filas y qué pidió.')],
   ]);
 })());

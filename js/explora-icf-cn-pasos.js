@@ -8,11 +8,11 @@
     (v.preg ? X.rot(170, 26, v.preg, 'oscuro') : ''), 200, 'lab');
 
   xpAmplia('icf-cn-indaga-1', {
-    conecta: null,
+    conecta: 'icf-cn-medir-4',
     desde: [
       ['Desde cero: qué es investigar',
         xpMira('dibujo', 'Antes de las palabras difíciles: **investigar** es hacerle una pregunta a la naturaleza y dejar que ella responda.', { dib: dosPlantas, v: { a: 0 }, alto: 200 }, [
-          ['Todo empieza con algo que te llama la atención.', { lupa: 1 }],
+          ['Ya sabes medir y leer relaciones. Investigar empieza con algo que llama la atención.', { lupa: 1 }],
           ['Por ejemplo: ¿el abono hace crecer más a una planta?', { lupa: 1, preg: '¿el abono ayuda?' }],
           ['Se arma una prueba: dos plantas, solo una recibe abono.', { r: 1, preg: '¿el abono ayuda?' }],
           ['Pasan los días y se mide cuánto crece cada una.', { r: 1, a: 1 }],

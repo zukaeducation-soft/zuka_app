@@ -387,6 +387,11 @@ const WORLDS = (() => {
       ${[64, 80, 96].map((x, i) => L(`M${x} 36v22`, i === 1 ? TEAL : INK, i === 1 ? 1.6 : 1)).join('')}
       ${T(64, 70, 'L', INK, 5.5)}${T(80, 70, 'E', TEAL, 5.5)}${T(96, 70, 'J', INK, 5.5)}
       ${T(28, 34, 'Art. 86', INK, 5.5)}${T(132, 34, 'tutela', TEAL, 6)}${A(118, 42, 104, 48, TEAL, .9)}`) },
+    'icf-cn-medir': { name: 'Medir y Leer Datos', art: plate('icf-cn-medir', TEAL, `
+      ${L('M44 48h72v14H44z', INK, .9)}${[52, 64, 76, 88, 100, 108].map(x => L(`M${x} 48v6`, INK, .7)).join('')}
+      ${L('M52 40V22', TEAL, 1.1)}${L('M52 40h30', TEAL, 1.1)}${L('M52 38l9 -8 8 4 11 -12', TEAL, 1.1)}${D(80, 22, 2, TEAL)}
+      ${L('M112 20v22a8 8 0 0 0 16 0V20', INK, .9)}${F('M112 32v10a8 8 0 0 0 16 0V32z', TEAL, .3)}
+      ${T(30, 40, 'kg', INK, 7)}${T(132, 62, 'x²', TEAL, 8)}`) },
     'icf-cn-indaga': { name: 'Indagación Científica', art: plate('icf-cn-indaga', TEAL, `
       ${L('M70 18h12M73 18v14l-12 24a4 4 0 0 0 4 6h22a4 4 0 0 0 4-6L79 32V18', INK, 1)}${F('M64 50h24l3 6a4 4 0 0 1-4 6H65a4 4 0 0 1-4-6z', TEAL, .35)}
       ${D(72, 54, 1.4, TEAL)}${D(80, 50, 1.1, TEAL)}${H(76, 44, 1.6, TEAL)}

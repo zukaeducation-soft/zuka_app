@@ -152,7 +152,7 @@ test('menú lateral: las iniciales del perfil, el nombre al día y los XP totale
   const src = app.slice(app.indexOf('const inicialesDe = '), app.indexOf('\n', app.indexOf('const inicialesDe = ')));
   const ini = new Function(`${src}; return inicialesDe;`)();
   assert.equal([ini('Norbey Hurtado Cano'), ini('  ana '), ini(''), ini(undefined)].join('|'), 'NH|A||');
-  assert.match(app, /menuLateral\(\);\n\}/, 'renderTop pinta el menú');
+  assert.match(app, /menuLateral\(\);\r?\n\}/, 'renderTop pinta el menú');
   assert.equal((read('js/perfil.js').match(/save\(\); menuLateral\(\);/g) || []).length, 2, 'al cambiar el nombre se actualiza');
   const css = read('css/escritorio.css');
   assert.match(css, /#tabbar button\.on \.yo-ini \.i \{[^}]*color: var\(--on-brand\) !important/, 'el icono del perfil se ve con la pestaña elegida');

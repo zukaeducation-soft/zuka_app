@@ -221,7 +221,8 @@ test('el arranque pesa la mitad que antes (9.75 MB) y no lleva juegos ni explica
   // 2026-11-30: +15 KB con el mundo base del Preicfes (Operar sin Miedo).
   // 2026-11-30: +60 KB con el mundo base de Lectura del Preicfes (Leer por Partes: cinco textos con sus ejercicios).
   // 2026-11-30: +45 KB por mundo base de Sociales (Tiempo, Mapa y Estado; Derechos y Diversidad).
-  assert.ok(KB(lista.arranque) < 6050, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
+  // 2026-11-30: +50 KB con el mundo base de Ciencias (Medir y Leer Datos), sumado al menú y el boceto del mismo día.
+  assert.ok(KB(lista.arranque) < 6100, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
   const dentro = lista.arranque.flatMap(dentroDe).filter(f => f.startsWith('js/games/') || /^js\/explora/.test(f));
   assert.deepEqual(dentro.sort(), [...EN_ARRANQUE].sort());
   assert.ok(dentro.reduce((n, f) => n + lee(f).length, 0) < 300 * 1024, 'los kits del arranque pasan de 300 KB');
