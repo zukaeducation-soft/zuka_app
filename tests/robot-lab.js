@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -19,6 +19,19 @@ window.__lab = (() => {
     if (filas() === antes) tecla($(sel), 'Enter');
   };
   const LABS = {
+    doble: {
+      mundo: 'icf-ma-proporcion', modelo: () => DOBLE,
+      async ensayo(e) {
+        $(`.lab-tiendas [data-t="${e.t}"]`)?.click();
+        // El marcador puede ir de media en media: se lleva con Inicio y las flechas.
+        const asa = $('.lab-dq');
+        tecla(asa, 'Home');
+        for (let i = 0; i < 40 && +asa.getAttribute('aria-valuenow') < e.q; i++) tecla(asa, 'ArrowRight');
+        tecla($('.lab-medir'), 'Enter');   // mide y anota
+        await espera(30);
+      },
+      flojos: p => [1, 3, 5].map(q => ({ ...p.ini, q })),
+    },
     planes: {
       mundo: 'icf-ma-lineal', modelo: () => TARIFAS,
       async ensayo(e) {
