@@ -973,3 +973,28 @@
 .lab-svg .lab-velocidad { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .lab-svg .lab-kg, .lab-svg .lab-fuerza { font-weight: 600; }
 .lab-svg .lab-roce-t { fill: var(--gold-ink); font-weight: 600; }
+
+/* circuitos por casillas */
+.lab-hilo { fill: none; stroke: var(--mute); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lab-hilo.vivo { stroke: var(--gold); stroke-dasharray: 7 5; animation: lab-corre .7s linear infinite; }
+@keyframes lab-corre { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .lab-hilo.vivo { animation: none; } }
+.lab-placa { stroke: var(--ink); stroke-width: 2.4; }
+.lab-placa.gruesa { stroke-width: 6; }
+.lab-switch, .lab-casilla { cursor: pointer; }
+.lab-palanca { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+.lab-borne { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.lab-hueco-c { fill: transparent; stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.lab-casilla.llena { cursor: grab; }
+.lab-casilla.llena .lab-hueco-c { stroke: transparent; }
+.lab-casilla .lab-foco { display: none; }
+.lab-casilla.llena .lab-foco { display: inline; }
+.lab-casilla.llevada .lab-foco, .lab-casilla.llevada .lab-halo { display: none; }
+.lab-halo { fill: var(--gold); pointer-events: none; }
+.lab-vidrio { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.lab-filamento { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.lab-llevado { pointer-events: none; }
+.lab-fuente { cursor: grab; }
+.lab-bandeja { fill: var(--card); stroke: var(--line); stroke-width: 1.4; }
+.lab-svg .lab-voltios, .lab-svg .lab-amperios { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-aviso.mal { fill: var(--bad-ink); font-weight: 600; }

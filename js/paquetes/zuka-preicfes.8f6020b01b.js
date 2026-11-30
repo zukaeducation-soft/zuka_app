@@ -2354,6 +2354,245 @@ LAB.juego('lab-empuje', {
   aparato: EMPUJE.aparato,
 });
 ;
+//#archivo js/games/lab-circuito.js
+// Laboratorio «Circuitos por casillas» (spec 2026-11-30-laboratorios-virtuales-design): una pila y tres ramas en paralelo,
+// cada una con su interruptor y tres casillas en serie. Se arrastran bombillos a las casillas (o se toca la casilla), los
+// bombillos brillan en vivo y al tocar «Medir» se anota la corriente que entrega la pila. Las misiones piden concluir sobre
+// serie, paralelo y voltaje con ensayos justos, o armar un circuito que dé una corriente.
+// Estado: { ensayos: [{ V, on: [b, b, b], s: [[0|1 ×3] ×3] }], concluye }. params: { meta: 'serie' | 'par' | 'V' | 'armar',
+// usa, ini, frase, ops, va }, en 'armar' { n, I }. Va después de lab-kit.js.
+const CIRCUITO = (() => {
+  const R = 4;               // ohmios de cada bombillo
+  const PILAS = [6, 12, 24]; // voltios
+  const RAMAS = [0, 1, 2], CASILLAS = [0, 1, 2];
+  const r2 = v => Math.round(v * 100) / 100;
+  const copia = e => ({ V: e.V, on: [...e.on], s: e.s.map(r => [...r]) });
+
+  // Un circuito a partir del número de bombillos de cada rama cerrada (null o nada = rama abierta).
+  const arma = (V, ramas) => ({ V, on: RAMAS.map(i => ramas[i] != null),
+    s: RAMAS.map(i => CASILLAS.map(j => (j < (ramas[i] || 0) ? 1 : 0))) });
+  const enRama = (e, i) => e.s[i].reduce((a, b) => a + b, 0);
+  const cuenta = e => RAMAS.filter(i => e.on[i]).map(i => enRama(e, i));   // bombillos de cada rama cerrada
+  const corto = e => cuenta(e).includes(0);                                // un camino sin resistencia
+  const bombillos = e => cuenta(e).reduce((a, b) => a + b, 0);
+  const corriente = e => (corto(e) ? null : r2(cuenta(e).reduce((s, n) => s + e.V / (R * n), 0)));
+  // Brillo (0 a 1) de los bombillos de una rama: crece con el voltaje que le toca a cada uno.
+  const brillo = (e, i) => (!e.on[i] || corto(e) || !enRama(e, i) ? 0 : Math.min(1, e.V / enRama(e, i) / PILAS[PILAS.length - 1]));
+  function describe(e) {
+    const c = cuenta(e);
+    if (!c.length) return 'abierto';
+    if (corto(e)) return 'rama sin bombillo';
+    if (c.length === 1) return c[0] === 1 ? '1 bombillo' : `${c[0]} en serie`;
+    if (c.every(n => n === 1)) return `${c.length} en paralelo`;
+    const orden = [...c].sort((a, b) => b - a);
+    return `ramas de ${orden.slice(0, -1).join(', ')} y ${orden.at(-1)}`;
+  }
+
+  // 'serie': una sola rama; 'par': ramas de un bombillo; 'V': el mismo circuito (en cualquier rama) con las tres pilas.
+  function grupo(ensayos, p) {
+    const datos = ensayos.map((e, i) => {
+      const c = cuenta(e), sirve = c.length > 0 && !corto(e);
+      if (p.meta === 'V') return { V: e.V, t: sirve ? [...c].sort().join() : `x${i}` };
+      const vale = sirve && (p.meta === 'serie' ? c.length === 1 : c.every(n => n === 1));
+      return { V: e.V, k: bombillos(e), t: vale ? p.meta : `x${i}` };
+    });
+    return p.meta === 'V' ? LAB.justa(datos, 'V', ['V', 't']) : LAB.justa(datos, 'k', ['k', 'V', 't']);
+  }
+  const justa = (ensayos, p) => !!grupo(ensayos, p);
+
+  const cumple = (e, p) => e.V === p.ini.V && !corto(e) && bombillos(e) === p.n && corriente(e) === p.I;
+  function solucion(p) {
+    const V = p.ini.V;
+    if (p.meta === 'armar') return { ensayos: [arma(V, [1, 2])], concluye: null };
+    const ensayos = p.meta === 'V' ? PILAS.map(v => ({ ...copia(p.ini), V: v }))
+      : (p.meta === 'serie' ? [[1], [2], [3]] : [[1], [1, 1], [1, 1, 1]]).map(r => arma(V, r));
+    return { ensayos, concluye: p.va };
+  }
+  const texto = p => (p.ops ? `${p.frase} ${p.ops[p.va]}.`
+    : `Con una rama de un bombillo y otra de dos en serie, la pila entrega ${corriente(solucion(p).ensayos[0])} A.`);
+  // Qué le faltó al último ensayo de la misión de armar.
+  function fallo(ensayos, p) {
+    const e = ensayos[ensayos.length - 1];
+    const que = e.V !== p.ini.V ? `Se pedía la pila de ${p.ini.V} V.`
+      : corto(e) ? 'Tu último ensayo hizo cortocircuito: una rama cerrada sin bombillo.'
+        : bombillos(e) !== p.n ? `Se pedían ${p.n} bombillos conectados y tu último ensayo tenía ${bombillos(e)}.`
+          : `Tu último ensayo entregó ${corriente(e)} A y se pedían ${p.I} A.`;
+    return `${que} Mira uno que sí cumple.`;
+  }
+
+  const columnas = () => ['pila', 'circuito', 'corriente'];
+  const celdas = (ensayos, i) => {
+    const e = ensayos[i];
+    return [`${e.V} V`, describe(e), corto(e) ? '<b>corto</b>' : `<b>${corriente(e)} A</b>`];
+  };
+  function grafica(ensayos, p) {
+    const enV = p.meta === 'V';
+    const tope = Math.max(3, Math.ceil(Math.max(0, ...ensayos.map(bombillos)) / 3) * 3);
+    const xs = (enV ? [0, ...PILAS] : [0, 1, 2, 3].map(k => k * tope / 3)).map(v => [v, `${v}`]);
+    const puntos = ensayos.map(e => ({ x: enV ? e.V : bombillos(e), y: corriente(e) }));   // un corto no tiene punto
+    const ymax = Math.max(4, Math.ceil(Math.max(0, ...puntos.map(q => q.y || 0)) / 4) * 4);
+    const et = `corriente (A), según ${enV ? 'la pila (V)' : 'los bombillos'}`;
+    return { xs, ymax, et, banda: p.meta === 'armar' ? [p.I - ymax / 50, p.I + ymax / 50] : null, puntos };
+  }
+
+  // El tablero (ancho 340).
+  const W = 340, H = 332, XL = 36, XR = 304, YB = 252;
+  const yRama = i => 52 + i * 68;
+  const casilla = (i, j) => [134 + j * 58, yRama(i)];
+
+  function aparato(mesa, { p, ui, anota, nota }) {
+    const usa = k => p.usa.includes(k);
+    let act = copia(p.ini), medido = false;
+    mesa.innerHTML = `<svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Circuito con una pila y tres ramas"></svg>
+      ${usa('V') ? `<div class="lab-lugares lab-pila">${PILAS.map(v => `<button type="button" class="xp-chip" data-v="${v}" aria-pressed="false"><b>${v} V</b><small>pila</small></button>`).join('')}</div>` : ''}`;
+    const svg = mesa.querySelector('.lab-svg');
+    const foco = (cls, r = 13) => `<g class="${cls}"><circle class="lab-vidrio" r="${r}"/><path class="lab-filamento" d="M-6 -6 L6 6 M6 -6 L-6 6"/></g>`;
+    const rama = i => {
+      const y = yRama(i);
+      return `<path class="lab-hilo lab-hilo-${i}" d="M${XL} ${y} H60 M88 ${y} H${XR}"/>
+        <g class="lab-switch lab-sw-${i}" data-r="${i}" role="switch" tabindex="0" aria-label="Interruptor de la rama ${i + 1}">
+          <rect class="lab-toque lab-toque-llave" x="44" y="${y - 32}" width="58" height="64"/><line class="lab-palanca lab-pal-${i}"/>
+          <circle class="lab-borne" cx="60" cy="${y}" r="3.5"/><circle class="lab-borne" cx="88" cy="${y}" r="3.5"/></g>
+        ${CASILLAS.map(j => { const [x] = casilla(i, j);
+          return `<g class="lab-casilla lab-c-${i}-${j}" data-r="${i}" data-c="${j}" role="button" tabindex="0">
+            <rect class="lab-toque lab-toque-casilla" x="${x - 28}" y="${y - 32}" width="56" height="64"/>
+            <rect class="lab-hueco-c" x="${x - 22}" y="${y - 22}" width="44" height="44" rx="9"/><circle class="lab-halo lab-h-${i}-${j}" cx="${x}" cy="${y}" r="0"/>
+            <g transform="translate(${x} ${y})">${foco('lab-foco')}</g></g>`; }).join('')}`;
+    };
+    svg.innerHTML = `<text class="lab-lb lab-aviso" x="170" y="18"></text>
+      <path class="lab-hilo lab-tronco" d="M${XL} ${yRama(0)} V${YB} H104 M118 ${YB} H214 M266 ${YB} H${XR} V${yRama(0)}"/>
+      <line class="lab-placa" x1="104" y1="${YB - 16}" x2="104" y2="${YB + 16}"/><line class="lab-placa gruesa" x1="118" y1="${YB - 9}" x2="118" y2="${YB + 9}"/>
+      <text class="lab-voltios" x="150" y="${YB - 8}"></text>
+      <path class="lab-hilo lab-tronco-vivo"/>
+      ${RAMAS.map(rama).join('')}
+      <g class="lab-fuente"><rect class="lab-toque" x="24" y="280" width="140" height="50"/><rect class="lab-bandeja" x="30" y="284" width="128" height="42" rx="10"/>
+        <g transform="translate(56 305)">${foco('lab-foco muestra', 12)}</g><text class="lab-lb" x="112" y="310">arrástrame</text></g>
+      <g class="lab-medir" role="button" tabindex="0" aria-label="Medir la corriente de la pila">
+        <rect class="lab-toque" x="196" y="224" width="92" height="104"/><circle class="lab-dial" cx="240" cy="${YB}" r="26"/>
+        <text class="lab-amperios" x="240" y="${YB + 5}"></text><rect class="lab-boton" x="204" y="286" width="72" height="38" rx="19"/>
+        <text class="lab-boton-t" x="240" y="310">Medir</text></g>
+      <g class="lab-llevado" opacity="0">${foco('lab-foco', 14)}</g>`;
+    const q = s => svg.querySelector(s);
+    const llevado = q('.lab-llevado'), amperios = q('.lab-amperios');
+
+    function dibuja() {
+      const mal = corto(act);
+      q('.lab-voltios').textContent = `${act.V} V`;
+      q('.lab-aviso').textContent = mal ? '¡cortocircuito! saltó la protección' : `cada bombillo: ${R} ohmios`;
+      q('.lab-aviso').setAttribute('class', `lab-lb lab-aviso${mal ? ' mal' : ''}`);
+      for (const i of RAMAS) {
+        const y = yRama(i), on = act.on[i], b = brillo(act, i), sw = q(`.lab-sw-${i}`);
+        const palanca = q(`.lab-pal-${i}`);
+        for (const [k, v] of Object.entries({ x1: 60, y1: y, x2: on ? 88 : 83, y2: on ? y : y - 19 })) palanca.setAttribute(k, v);
+        sw.setAttribute('aria-checked', String(on));
+        q(`.lab-hilo-${i}`).setAttribute('class', `lab-hilo lab-hilo-${i}${on && !mal && b > 0 ? ' vivo' : ''}`);
+        for (const j of CASILLAS) {
+          const g = q(`.lab-c-${i}-${j}`), hay = act.s[i][j];
+          g.setAttribute('class', `lab-casilla lab-c-${i}-${j}${hay ? ' llena' : ''}`);
+          g.setAttribute('data-b', hay);
+          g.setAttribute('aria-label', `Rama ${i + 1}, casilla ${j + 1}: ${hay ? 'bombillo' : 'solo cable'}`);
+          q(`.lab-h-${i}-${j}`).setAttribute('r', hay && b ? (15 + 14 * b).toFixed(1) : 0);
+          q(`.lab-h-${i}-${j}`).setAttribute('opacity', (0.15 + 0.75 * b).toFixed(2));
+        }
+      }
+      // La corriente también corre por los cables de la pila y del amperímetro, hasta la rama más alta que conduce.
+      const viva = RAMAS.find(i => brillo(act, i) > 0), tronco = q('.lab-tronco-vivo');
+      tronco.setAttribute('d', viva == null ? '' : `M104 ${YB} H${XL} V${yRama(viva)} M${XR} ${yRama(viva)} V${YB} H266 M214 ${YB} H118`);
+      tronco.setAttribute('class', `lab-hilo lab-tronco-vivo${viva == null ? '' : ' vivo'}`);
+      amperios.textContent = !medido ? '— A' : mal ? 'corto' : `${corriente(act)} A`;
+      mesa.querySelector('.lab-pila')?.querySelectorAll('button').forEach(x => {
+        const on = +x.dataset.v === act.V; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); x.disabled = ui.locked;
+      });
+    }
+    // Todo cambio hace un circuito nuevo (lo anotado no se toca) y borra la lectura.
+    function pon(cambia) {
+      if (ui.locked) return;
+      const e = copia(act);
+      cambia(e); act = e; medido = false; dibuja(); XS.tick(2);
+    }
+    const ranura = ([x, y]) => RAMAS.flatMap(i => CASILLAS.map(j => ({ i, j, d: Math.hypot(x - casilla(i, j)[0], y - casilla(i, j)[1]) })))
+      .filter(c => c.d < 30).sort((a, b) => a.d - b.d)[0] || null;
+    const toque = ([x, y], [x0, y0]) => Math.hypot(x - x0, y - y0) < 12;
+    const dato = el => [+el.dataset.r, +el.dataset.c];
+    const cambiaCasilla = el => { const [i, j] = dato(el); pon(e => { e.s[i][j] = e.s[i][j] ? 0 : 1; }); };
+    const sigue = ([x, y]) => { llevado.setAttribute('transform', `translate(${x.toFixed(0)} ${y.toFixed(0)})`); llevado.setAttribute('opacity', '1'); };
+    const suelta = () => llevado.setAttribute('opacity', '0');
+    const enBandeja = ([x, y]) => x >= 20 && x <= 170 && y >= 268;
+    const ocupada = () => nota('Esa casilla ya tiene bombillo.');
+    const tecla = f => (k, el) => { if (k !== 'Enter' && k !== ' ') return false; f(el); return true; };
+    // Actúan al soltar un toque quieto: apoyar el dedo para desplazar la página no cambia nada.
+    const boton = (sel, f) => ({ sel, suelta: (p1, p0, cancelado, el) => { if (!cancelado && toque(p1, p0)) f(el); }, tecla: tecla(f) });
+
+    function mide() {
+      if (ui.locked) return;
+      medido = true; dibuja();
+      XS.tick(anota(copia(act)).length);
+      nota(corto(act) ? 'Anotado: ¡cortocircuito! Hay una rama cerrada sin bombillo.' : `Anotado: la pila entrega ${corriente(act)} A.`);
+    }
+    LAB.asas(svg, ui, W, H, [
+      { sel: '.lab-fuente', arrastra: true,
+        mueve: sigue,
+        suelta: (p1, p0, cancelado) => {
+          suelta();
+          const c = !cancelado && ranura(p1);
+          if (c) return act.s[c.i][c.j] ? ocupada() : pon(e => { e.s[c.i][c.j] = 1; });
+          if (!cancelado && toque(p1, p0)) nota('Arrastra el bombillo hasta una casilla, o toca la casilla.');
+        } },
+      // Un bombillo puesto: se toca para quitarlo, se lleva a otra casilla o se devuelve a la bandeja. Soltado en cualquier
+      // otro sitio se queda donde estaba (a veces el dedo solo quería desplazar la página).
+      { sel: '.lab-casilla.llena', arrastra: true,
+        mueve: (p1, p0, el) => { if (!toque(p1, p0)) { sigue(p1); el.classList.add('llevada'); } },
+        suelta: (p1, p0, cancelado, el) => {
+          suelta(); el.classList.remove('llevada');
+          if (cancelado) return;
+          if (toque(p1, p0)) return cambiaCasilla(el);
+          const [i, j] = dato(el), c = ranura(p1);
+          if (enBandeja(p1)) return pon(e => { e.s[i][j] = 0; });
+          if (!c || (c.i === i && c.j === j)) return;
+          if (act.s[c.i][c.j]) return ocupada();
+          pon(e => { e.s[i][j] = 0; e.s[c.i][c.j] = 1; });
+        },
+        tecla: tecla(cambiaCasilla) },
+      boton('.lab-casilla', cambiaCasilla),
+      boton('.lab-switch', el => { const i = +el.dataset.r; pon(e => { e.on[i] = !e.on[i]; }); }),
+      boton('.lab-medir', mide),
+    ]);
+    const pilas = mesa.querySelector('.lab-pila');
+    if (pilas) pilas.onclick = ev => { const b = ev.target.closest('button'); if (b && !ui.locked && +b.dataset.v !== act.V) pon(e => { e.V = +b.dataset.v; }); };
+    dibuja();
+
+    return {
+      pon(ensayos, i) { act = copia(ensayos[i]); medido = true; suelta(); dibuja(); },
+      limpia() { medido = false; dibuja(); },
+      cierra() {
+        suelta(); dibuja();
+        svg.querySelectorAll?.('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+        mesa.querySelectorAll?.('.lab-lugares button').forEach(b => { b.disabled = true; });
+      },
+    };
+  }
+
+  return { R, PILAS, arma, cuenta, corto, bombillos, corriente, brillo, describe, casilla, grupo, justa, cumple, solucion, texto, fallo, columnas, celdas, grafica, aparato };
+})();
+
+LAB.juego('lab-circuito', {
+  justa: CIRCUITO.grupo,
+  cumple: CIRCUITO.cumple,
+  solucion: CIRCUITO.solucion,
+  texto: CIRCUITO.texto,
+  columnas: CIRCUITO.columnas,
+  celdas: CIRCUITO.celdas,
+  grafica: CIRCUITO.grafica,
+  injusta: p => ({
+    serie: 'En tu cuaderno no están 1, 2 y 3 bombillos en una sola rama con la misma pila. Mira una prueba justa.',
+    par: 'En tu cuaderno no están 1, 2 y 3 ramas de un bombillo con la misma pila. Mira una prueba justa.',
+    V: 'En tu cuaderno no está el mismo circuito medido con las tres pilas. Mira una prueba justa.',
+  }[p.meta]),
+  bien: () => 'Las corrientes de las dos ramas suman justo lo que se pedía.',
+  fallo: CIRCUITO.fallo,
+  aparato: CIRCUITO.aparato,
+});
+;
 //#archivo js/games/base-escena.js
 // Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): tres juegos dibujados sobre XG.figura.
 // Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
@@ -9472,183 +9711,3 @@ xpLec('icf-lc-evalua-3', [
   ['Ahora sí, un problema',
     xpHaz('hoja', '«Esos edificios viejos son arrugas: se ven mal, pero cuentan quién eres». Subraya lo que valora.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Lo nuevo'], ['La memoria de la ciudad'], ['El ahorro']], pista: '¿Qué dice que cuentan las arrugas?' }, 'Compara lo viejo con lo que cuenta la propia historia.')],
 ], 'Qué pone primero, qué imagen usa y en qué coincide con otros.');
-;
-//#archivo js/explora-icf-lc-7-pasos.js
-// Preicfes · Lectura Crítica, mundo 7 «Evaluar un Texto», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): supuesto, enunciado
-// válido, muestra, valor y visión del mundo desde cero; luego supuesto frente a premisa, la muestra que no representa, la palabra que
-// delata una mirada y las trampas del examen. Textos breves propios.
-{
-  xpAmplia('icf-lc-evalua-1', {
-    conecta: 'icf-lc-argumento-1',
-    desde: [
-      ['Desde cero: lo que se da por hecho',
-        xpMira('hoja', 'Antes de las palabras difíciles: al hablar damos cosas **por hecho**. Si digo «lleva sombrilla», doy por hecho que va a llover.', { paras: [['«Lleva sombrilla».'], ['Lo que se da por hecho: va a llover.'], ['«Apúrate, que cierran».'], ['Lo que se da por hecho: el lugar cierra pronto.']] }, [
-          ['En la lección de tesis viste que una tesis se apoya en razones.', {}],
-          ['Algunas razones no se escriben: se dan por hechas.', {}],
-          ['Nadie dijo «va a llover», pero el consejo lo necesita.', { luz: [0, 1], nota: { 1: 'supuesto' } }],
-          ['Aquí tampoco se dice la hora, pero se supone que es pronto.', { luz: [2, 3], nota: { 3: 'supuesto' } }],
-          ['Eso que se da por hecho y no se escribe es un supuesto.', {}],
-        ], 'Supuesto: una idea que no se escribe, pero que la frase necesita para tener sentido.'),
-        xpHaz('hoja', '«Ponte la chaqueta, que vamos a la finca de la abuela en el páramo». Subraya lo que se **supone**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La finca es grande.'], ['Allá hace frío.'], ['La chaqueta es azul.']], pista: 'Pregunta por qué alguien diría eso: ¿qué tiene que ser cierto?' }, 'Sin frío, el consejo de la chaqueta no tendría sentido.')],
-    ],
-    despues: [
-      ['Más difícil: supuesto frente a premisa',
-        xpMira('hoja', 'Un paso más: el supuesto **no está escrito**. Si la opción ya aparece en el texto, no es el supuesto: es una premisa.', { letras: ['texto', 'a', 'b', 'c'], paras: [['El colegio debe tener psicóloga, porque muchos estudiantes están tristes.'], ['Muchos estudiantes están tristes.'], ['Una psicóloga puede ayudar a quien está triste.'], ['Las psicólogas ganan poco.']] }, [
-          ['Arriba está el argumento completo.', { luz: [0] }],
-          ['La a ya está escrita: es la premisa, no el supuesto.', { luz: [1], nota: { 1: 'premisa' } }],
-          ['La b no está escrita, y sin ella la idea no tiene sentido.', { luz: [2], nota: { 2: 'supuesto' } }],
-          ['Niégala: si no ayudara, ¿para qué pedirla?', { luz: [2] }],
-          ['La c no hace falta para que la idea funcione.', { luz: [3], tacha: [3], nota: { 3: 'no hace falta' } }],
-        ], 'El supuesto no está escrito; la premisa sí. Niega la opción: si la idea se cae, era el supuesto.'),
-        xpHaz('hoja', '«Hay que poner más policías en la plaza, porque ahí roban mucho». Subraya el **supuesto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['En la plaza roban mucho.'], ['Con más policías robarían menos.'], ['La plaza es bonita.']], pista: 'Esa ya está escrita o no hace falta. Niega cada una y mira cuál tumba la idea.' }, 'Si más policías no cambiaran nada, la propuesta se caería.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «El autor da por sentado que…». La trampa es la opción que **ya está escrita** o la que es cierta pero no hace falta.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Para que los jóvenes lean más, la biblioteca debe prestar libros por celular».'], ['La biblioteca tiene libros.'], ['Los jóvenes usan el celular y leerían en él.'], ['Los jóvenes deben leer más.'], ['Todos los jóvenes odian los libros de papel.']] }, [
-        ['La pregunta: ¿qué da por sentado el autor?', { luz: [0] }],
-        ['A es cierta, pero no es lo que la propuesta necesita.', { luz: [1], nota: { 1: 'no hace falta' } }],
-        ['C ya está escrita: es la meta del texto.', { luz: [3], nota: { 3: 'ya está' } }],
-        ['D exagera con «todos» y «odian».', { luz: [4], nota: { 4: 'absoluto' } }],
-        ['B: si no leyeran en el celular, la propuesta se cae.', { luz: [2], nota: { 2: 'supuesto' } }],
-      ], 'Niega cada opción: la que tumba la idea es el supuesto.'),
-      xpHaz('hoja', '«Si el colegio vende fruta en la tienda, los estudiantes comerán más sano». ¿Qué da por sentado el autor?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['La tienda del colegio es pequeña.'], ['Todos los estudiantes odian la fruta.'], ['El colegio tiene tienda.'], ['Si hay fruta a la venta, los estudiantes la comprarán.']], pista: 'Esa opción no hace falta, exagera o ya está escrita. Niega cada una: ¿cuál tumba la idea?' }, 'Si nadie la comprara, vender fruta no cambiaría nada.')],
-    cierre: 'Busca lo que el texto da por hecho, para qué escribe y con qué recursos convence.',
-  });
-
-  xpAmplia('icf-lc-evalua-2', {
-    conecta: 'icf-lc-argumento-2',
-    desde: [
-      ['Desde cero: qué es un enunciado válido',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **enunciado** es una frase que afirma algo. Es **válido** si lo que lo sostiene alcanza.', { paras: [['Enunciado: «Esta panadería hace el mejor pan del barrio».'], ['Respaldo 1: «Me gusta».'], ['Respaldo 2: «Diez vecinos probaron el pan de las cinco panaderías del barrio y ganó esta».']] }, [
-          ['En la lección de fortalecer y debilitar viste que unas razones pesan más.', {}],
-          ['Este es el enunciado: afirma algo.', { luz: [0], nota: { 0: 'enunciado' } }],
-          ['«Me gusta» es un gusto: no alcanza para decir «el mejor».', { luz: [1], nota: { 1: 'no alcanza' } }],
-          ['Comparar todas con varios vecinos sí se acerca.', { luz: [2], nota: { 2: 'alcanza más' } }],
-          ['Válido no es lo mismo que cierto: es bien sostenido.', {}],
-        ], 'Un enunciado es válido cuando su respaldo alcanza para lo que afirma.'),
-        xpHaz('hoja', 'Enunciado: «El río más largo del país es el Magdalena». Subraya el respaldo que **alcanza**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Lo dijo un amigo.'], ['Un mapa oficial compara el largo de todos los ríos del país.'], ['Es un río muy famoso.']], pista: 'Ese respaldo es un rumor o una fama. Busca el que compara.' }, 'Para decir «el más largo» hay que comparar con todos.')],
-    ],
-    despues: [
-      ['Más difícil: la muestra que no representa',
-        xpMira('hoja', 'Un paso más: para hablar de **todos**, los que se preguntan deben parecerse a todos. Si no, la **muestra** no representa.', { paras: [['Se preguntó a 200 personas a la salida de un gimnasio.'], ['El 90 % dijo hacer ejercicio cada semana.'], ['Titular: «Casi todo el país hace ejercicio».']] }, [
-          ['Muestra: el grupo al que se le pregunta.', { luz: [0], nota: { 0: 'muestra' } }],
-          ['¿Dónde se preguntó? A la salida de un gimnasio.', { luz: [0] }],
-          ['Ahí casi todos hacen ejercicio: el resultado era de esperar.', { luz: [1] }],
-          ['El titular salta de ese grupo a todo el país.', { luz: [2], tacha: [2], nota: { 2: 'no representa' } }],
-          ['Pregunta siempre a quién se preguntó y dónde.', {}],
-        ], 'Una muestra representa si se parece al grupo completo; si no, la conclusión dice de más.'),
-        xpHaz('hoja', 'Una encuesta hecha en un concierto de rock concluye que el rock es la música favorita de la ciudad. Subraya el problema.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hubo muchas preguntas.'], ['Solo se preguntó a gente que ya escogió ir al rock.'], ['El rock es ruidoso.']], pista: '¿A quién le preguntaron, y se parece a toda la ciudad?' }, 'Quien va a un concierto de rock no representa a toda la ciudad.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Por qué el enunciado no es válido?». Mira **cuántos**, **quiénes** y con qué se comparó.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Un estudiante usó una aplicación de inglés un mes y subió su nota. Concluye: «La aplicación mejora el inglés de cualquiera».'], ['Porque las aplicaciones son caras.'], ['Porque un solo caso no alcanza para hablar de cualquiera.'], ['Porque el inglés es difícil.'], ['Porque el estudiante mintió.']] }, [
-        ['La pregunta: ¿por qué la conclusión no es válida?', { luz: [0] }],
-        ['A habla del precio: no toca el respaldo.', { luz: [1], nota: { 1: 'no pesa' } }],
-        ['C es una opinión sobre el inglés, no sobre la prueba.', { luz: [3], nota: { 3: 'no pesa' } }],
-        ['D acusa sin pruebas: el texto no dice que mintiera.', { luz: [4], nota: { 4: 'no está' } }],
-        ['B: de un solo caso no se salta a cualquiera.', { luz: [2], nota: { 2: 'correcta' } }],
-      ], 'Un enunciado no es válido si dice de más: pocos casos, muestra rara o sin comparar.'),
-      xpHaz('hoja', '«En mi cuadra, tres familias compraron perro y están más felices. Tener perro hace feliz a toda familia». ¿Por qué no es válido?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Porque los perros comen mucho.'], ['Porque tres familias de una cuadra no alcanzan para toda familia.'], ['Porque las familias mienten.'], ['Porque los gatos son mejores.']], pista: 'Esa razón no toca el respaldo. Mira cuántos casos hay y a quiénes se aplica la conclusión.' }, 'Tres casos de una cuadra no sostienen un «toda familia».')],
-    cierre: 'Mide el respaldo: cuántos, quiénes y comparados con qué. Si no alcanza, el enunciado dice de más.',
-  });
-
-  xpAmplia('icf-lc-evalua-3', {
-    conecta: 'icf-lc-evalua-1',
-    desde: [
-      ['Desde cero: qué es un valor',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **valor** es algo que una persona considera importante: la salud, la familia, la libertad, el dinero.', { paras: [['Ana rechazó un trabajo mejor pagado para cuidar a su mamá.'], ['Pedro cambió de trabajo porque le pagaban el doble.']] }, [
-          ['En la lección de supuestos viste que no todo se escribe.', {}],
-          ['Los valores casi nunca se escriben: se notan en lo que se elige.', {}],
-          ['Ana pone primero a su familia.', { luz: [0], nota: { 0: 'la familia' } }],
-          ['Pedro pone primero el ingreso.', { luz: [1], nota: { 1: 'el dinero' } }],
-          ['Ninguno miente: valoran cosas distintas.', { luz: [0, 1] }],
-        ], 'Valor: lo que alguien pone primero. Se descubre mirando lo que elige.'),
-        xpHaz('hoja', '«Prefiero un barrio con árboles, aunque quede lejos del trabajo». Subraya el valor que pone primero.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La cercanía'], ['La naturaleza'], ['El ahorro']], pista: '¿Qué escoge, aunque le cueste otra cosa?' }, 'Acepta quedar lejos con tal de tener árboles.')],
-    ],
-    despues: [
-      ['Más difícil: la palabra que delata una mirada',
-        xpMira('hoja', 'Un paso más: una sola palabra puede delatar cómo ve el mundo el autor: su **visión del mundo**.', { paras: [['Uno: «El gasto en bibliotecas es muy alto».'], ['Otro: «La inversión en bibliotecas es muy alta».']] }, [
-          ['Los dos hablan de la misma plata.', { luz: [0, 1] }],
-          ['«Gasto» hace pensar en plata que se va.', { luz: [0], nota: { 0: 'se pierde' } }],
-          ['«Inversión» hace pensar en plata que vuelve con ganancia.', { luz: [1], nota: { 1: 'da fruto' } }],
-          ['El primero ve las bibliotecas como una carga.', { luz: [0] }],
-          ['El segundo, como algo que deja beneficios.', { luz: [1] }],
-        ], 'La palabra escogida delata la visión del mundo: qué ve el autor como carga y qué como valor.'),
-        xpHaz('hoja', 'Pon al margen cómo ve cada uno a los vendedores del andén.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['como un problema', 'como trabajadores'], meta: [0, 1], paras: [['«Los invasores del andén volvieron».'], ['«Los vendedores volvieron a su sitio de trabajo».']], pista: 'Alguno no va ahí: mira qué palabra usa cada uno para nombrarlos.' }, '«Invasores» los ve como problema; «sitio de trabajo», como trabajadores.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Qué valor defiende el autor?». La trampa es un valor bonito que el texto **no** pone primero.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Construir el estadio en el humedal sería un error. Las aves y el agua que guarda ese lugar no se reponen con ninguna obra».'], ['La diversión de los hinchas.'], ['La protección de la naturaleza.'], ['El progreso económico de la ciudad.'], ['La justicia entre ricos y pobres.']] }, [
-        ['La pregunta: ¿qué valor defiende el autor?', { luz: [0] }],
-        ['A habla del estadio, pero el autor no la defiende.', { luz: [1], nota: { 1: 'no la pone primero' } }],
-        ['C es lo que el autor está dispuesto a dejar de lado.', { luz: [3], nota: { 3: 'lo deja de lado' } }],
-        ['D es un valor importante, pero el texto no habla de eso.', { luz: [4], nota: { 4: 'no está' } }],
-        ['B: lo que no se repone es lo que más le importa.', { luz: [2], nota: { 2: 'su valor' } }],
-      ], 'El valor del autor es lo que prefiere cuando hay que escoger. Un valor bonito ajeno al texto es trampa.'),
-      xpHaz('hoja', '«No quiero que mi hijo sea el mejor del salón; quiero que ayude al que se queda atrás». ¿Qué valor defiende el autor?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['La competencia'], ['La solidaridad'], ['La obediencia'], ['La riqueza']], pista: 'Esa opción es lo que el autor deja en segundo lugar o algo que no menciona.' }, 'Ayudar al que se queda atrás vale más que ganar.')],
-    cierre: 'Mira qué pone primero el autor, qué palabras escoge y en qué coincide o choca con otros.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-8.js
-// Preicfes · Lectura Crítica, mundo 8 «Comparar Textos» (Explora, escena «hoja»). Parejas cortas propias.
-xpLec('icf-lc-comparar-1', [
-  ['Lo que comparten',
-    xpMira('hoja', 'Empecemos por la idea: primero busca qué **comparten** dos textos.', { letras: ['1', '2', 'sí', 'no'], paras: [['Las bicicletas reducen el ruido y el humo.'], ['Mi bicicleta cruje, pero me lleva.'], ['Los dos hablan de bicicletas.'], ['Los dos hablan del humo.']] }, [
-      ['El primero informa un efecto.', { luz: [0] }],
-      ['El segundo cuenta algo personal.', { luz: [1] }],
-      ['El tema es común.', { luz: [0, 1, 2], nota: { 2: 'vale en los dos' } }],
-      ['El humo solo está en uno.', { luz: [3], tacha: [3] }],
-      ['Para decir «los dos», debe estar en los dos.', {}],
-    ], '«Los dos» exige encontrarlo en cada uno.'),
-    xpHaz('hoja', 'T1: «Leer en voz alta une a la familia». T2: «Mi papá leía y todos callábamos». Subraya lo que vale en **los dos**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Leer es obligatorio.'], ['Leer en voz alta reúne a la gente.'], ['El papá lee mal.']], pista: 'Busca la idea que puedas señalar en ambos.' }, 'Uno lo afirma y el otro lo muestra.')],
-  ['Propósito y tono',
-    xpMira('hoja', 'Segunda idea: el mismo tema puede tener **otro propósito** y **otro tono**.', { paras: [['«Hierva el agua cinco minutos».'], ['«Esa agua, dice mi tía, tiene más bichos que el circo».'], ['«El 30 % de los pozos no es potable».']] }, [
-      ['Aquí se dan instrucciones.', { luz: [0], nota: { 0: 'instruir' } }],
-      ['Aquí, en cambio, se bromea.', { luz: [1], nota: { 1: 'humor' } }],
-      ['Aquí se informa con un dato.', { luz: [2], nota: { 2: 'informar' } }],
-      ['Las tres hablan del agua.', { luz: [0, 1, 2] }],
-      ['Pregunta qué busca cada uno en ti.', {}],
-    ], 'Instruir, informar, divertir, convencer, conmover.'),
-    xpHaz('hoja', 'Pon al margen el propósito de cada texto sobre un volcán.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['advertir', 'informar', 'conmover'], meta: [1, 2, 0], paras: [['Mide 5 321 metros y está activo.'], ['Abuela, tu casa quedó debajo de la ceniza.'], ['Si oye la sirena, salga de inmediato.']], pista: 'Alguna no va ahí: ¿da datos, hace sentir o avisa?' }, 'Datos, emoción y aviso.')],
-  ['Cómo se relacionan',
-    xpMira('hoja', 'Tercera idea: un texto puede **ejemplificar**, **ampliar**, **matizar** o **contradecir** a otro.', { letras: ['T1', 'a', 'b', 'c'], paras: [['Caminar hace bien.'], ['Doña Inés camina y ya no usa bastón.'], ['Caminar hace bien, salvo con calor extremo.'], ['Caminar no sirve para nada.']] }, [
-      ['Esta es la idea del primero.', { luz: [0] }],
-      ['Un caso la muestra.', { luz: [1], nota: { 1: 'ejemplifica' } }],
-      ['Una condición la limita.', { luz: [2], nota: { 2: 'matiza' } }],
-      ['Y esta la niega.', { luz: [3], nota: { 3: 'contradice' } }],
-      ['Matizar no es contradecir: pone un límite.', { luz: [2] }],
-    ], 'Ejemplifica, amplía, matiza o contradice.'),
-    xpHaz('hoja', 'T1: «Las redes informan rápido». T2: «Rápido no siempre es cierto: verifique». Subraya la relación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['T2 ejemplifica a T1.'], ['T2 matiza a T1.'], ['T2 repite a T1.']], pista: '¿Niega que informen rápido o le pone un límite?' }, 'No lo niega: agrega una condición.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'T1: «El mural cubre una pared rota». T2: «Pintar no arregla grietas». Subraya lo que T2 le **objetaría** a T1.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que taparla no resuelve el daño'], ['Que los murales son feos'], ['Que no hay paredes rotas']], pista: 'Usa la idea de T2 sobre lo que cuenta T1.' }, 'Cubrir no es reparar.')],
-], 'Qué comparten, qué busca cada uno y cómo se relacionan.');
-
-xpLec('icf-lc-comparar-2', [
-  ['La tesis de cada uno',
-    xpMira('hoja', 'Empecemos por la idea: di en una frase **qué propone** cada uno.', { letras: ['T1', 'T2', 'mal', 'bien'], paras: [['Cierren la pista: hace ruido.'], ['No la cierren: pónganle horario.'], ['T1 habla de ruido y T2 de horas.'], ['T1 pide cerrar; T2, regular.']] }, [
-      ['El primero propone cerrar.', { luz: [0], nota: { 0: 'cerrar' } }],
-      ['El segundo, poner horario.', { luz: [1], nota: { 1: 'regular' } }],
-      ['Esto nombra temas, no tesis.', { luz: [2], tacha: [2] }],
-      ['Esto sí compara lo que proponen.', { luz: [3], nota: { 3: 'compara tesis' } }],
-      ['El ruido lo reconocen los dos.', { luz: [0, 1] }],
-    ], 'Tesis contra tesis, no tema contra tema.'),
-    xpHaz('hoja', 'T1: «Más tareas, más disciplina». T2: «Más juego, más curiosidad». Subraya la mejor comparación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los dos hablan de niños.'], ['T1 es largo y T2 corto.'], ['T1 valora la disciplina y T2, la curiosidad.']], pista: 'Busca la que dice qué defiende cada uno.' }, 'Compara lo que cada uno pone primero.')],
-  ['Cómo responde',
-    xpMira('hoja', 'Segunda idea: un texto puede **conceder**, **refutar** o **atacar**.', { paras: [['«Es cierto que cuesta».'], ['«Pero ahorra en dos años».'], ['«Usted qué va a saber».'], ['«Su propio dato dice seis años».']] }, [
-      ['Reconoce algo del otro.', { luz: [0], nota: { 0: 'concede' } }],
-      ['Y responde con una razón.', { luz: [1], nota: { 1: 'refuta' } }],
-      ['Esto habla de la persona.', { luz: [2], tacha: [2], nota: { 2: 'ataca' } }],
-      ['Esto usa el dato del otro.', { luz: [3], nota: { 3: 'usa su dato' } }],
-      ['Usar el dato del otro suele ser lo más fuerte.', { luz: [3] }],
-    ], 'Conceder, refutar, atacar o usar su propio dato.'),
-    xpHaz('hoja', 'Pon al margen qué hace cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['refuta', 'ataca', 'concede'], meta: [2, 0, 1], paras: [['Tiene razón en que es lejos.'], ['Pero el bus llega en diez minutos.'], ['Usted siempre se queja.']], pista: 'Alguna no va ahí: ¿acepta, responde o habla de la persona?' }, 'Acepta, responde y habla de la persona.')],
-  ['Lo que nadie contestó',
-    xpMira('hoja', 'Tercera idea: mira qué argumento **quedó sin respuesta**.', { letras: ['A1', 'A2', 'B'], paras: [['A: la obra da empleo.'], ['A: y acorta el viaje.'], ['B: el viaje se acorta solo seis años.']] }, [
-      ['A dio dos razones.', { luz: [0, 1] }],
-      ['B respondió la del viaje.', { luz: [2, 1], nota: { 1: 'respondida' } }],
-      ['La del empleo sigue en pie.', { luz: [0], nota: { 0: 'sin respuesta' } }],
-      ['Eso no prueba que A tenga razón en todo.', {}],
-      ['Pero señala qué le falta a B.', { luz: [0] }],
-    ], 'Pon cada razón con su respuesta: mira cuál quedó sola.'),
-    xpHaz('hoja', 'A: «El perro cuida y acompaña». B: «Una alarma cuida igual». Subraya lo que B **no** respondió.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que cuida'], ['Que acompaña'], ['Que ladra']], pista: 'Empareja cada razón con su respuesta.' }, 'La alarma no acompaña: esa razón quedó en pie.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'T1: «El zoológico educa: vienen mil niños». T2: «Vienen, comen helado y se van». Subraya qué hace T2.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Acepta el dato y niega lo que T1 concluye.'], ['Niega que vengan niños.'], ['Apoya la conclusión de T1.']], pista: '¿Discute que vengan o que aprendan?' }, 'Reconoce que vienen, pero no que eso eduque.')],
-], 'Tesis, respuesta y lo que quedó sin contestar.');

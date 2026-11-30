@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -19,6 +19,23 @@ window.__lab = (() => {
     if (filas() === antes) tecla($(sel), 'Enter');
   };
   const LABS = {
+    circuito: {
+      mundo: 'icf-cn-electrico', modelo: () => CIRCUITO,
+      async ensayo(e) {
+        $(`.lab-pila [data-v="${e.V}"]`)?.click();
+        for (const i of [0, 1, 2]) {
+          const sw = $(`.lab-sw-${i}`);
+          if (sw.getAttribute('aria-checked') !== String(e.on[i])) tecla(sw, 'Enter');
+          for (const j of [0, 1, 2]) {
+            const c = $(`.lab-c-${i}-${j}`);
+            if (+c.getAttribute('data-b') !== e.s[i][j]) tecla(c, 'Enter');
+          }
+        }
+        tecla($('.lab-medir'), 'Enter');   // mide y anota
+        await espera(30);
+      },
+      flojos: p => [CIRCUITO.arma(p.ini.V, [1]), CIRCUITO.arma(p.ini.V, [2]), CIRCUITO.arma(p.ini.V, [1, 1])],
+    },
     empuje: {
       mundo: 'icf-cn-movimiento', modelo: () => EMPUJE,
       async ensayo(e) {

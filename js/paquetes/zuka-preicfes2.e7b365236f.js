@@ -1,5 +1,185 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/explora-icf-lc-7-pasos.js
+// Preicfes · Lectura Crítica, mundo 7 «Evaluar un Texto», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): supuesto, enunciado
+// válido, muestra, valor y visión del mundo desde cero; luego supuesto frente a premisa, la muestra que no representa, la palabra que
+// delata una mirada y las trampas del examen. Textos breves propios.
+{
+  xpAmplia('icf-lc-evalua-1', {
+    conecta: 'icf-lc-argumento-1',
+    desde: [
+      ['Desde cero: lo que se da por hecho',
+        xpMira('hoja', 'Antes de las palabras difíciles: al hablar damos cosas **por hecho**. Si digo «lleva sombrilla», doy por hecho que va a llover.', { paras: [['«Lleva sombrilla».'], ['Lo que se da por hecho: va a llover.'], ['«Apúrate, que cierran».'], ['Lo que se da por hecho: el lugar cierra pronto.']] }, [
+          ['En la lección de tesis viste que una tesis se apoya en razones.', {}],
+          ['Algunas razones no se escriben: se dan por hechas.', {}],
+          ['Nadie dijo «va a llover», pero el consejo lo necesita.', { luz: [0, 1], nota: { 1: 'supuesto' } }],
+          ['Aquí tampoco se dice la hora, pero se supone que es pronto.', { luz: [2, 3], nota: { 3: 'supuesto' } }],
+          ['Eso que se da por hecho y no se escribe es un supuesto.', {}],
+        ], 'Supuesto: una idea que no se escribe, pero que la frase necesita para tener sentido.'),
+        xpHaz('hoja', '«Ponte la chaqueta, que vamos a la finca de la abuela en el páramo». Subraya lo que se **supone**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La finca es grande.'], ['Allá hace frío.'], ['La chaqueta es azul.']], pista: 'Pregunta por qué alguien diría eso: ¿qué tiene que ser cierto?' }, 'Sin frío, el consejo de la chaqueta no tendría sentido.')],
+    ],
+    despues: [
+      ['Más difícil: supuesto frente a premisa',
+        xpMira('hoja', 'Un paso más: el supuesto **no está escrito**. Si la opción ya aparece en el texto, no es el supuesto: es una premisa.', { letras: ['texto', 'a', 'b', 'c'], paras: [['El colegio debe tener psicóloga, porque muchos estudiantes están tristes.'], ['Muchos estudiantes están tristes.'], ['Una psicóloga puede ayudar a quien está triste.'], ['Las psicólogas ganan poco.']] }, [
+          ['Arriba está el argumento completo.', { luz: [0] }],
+          ['La a ya está escrita: es la premisa, no el supuesto.', { luz: [1], nota: { 1: 'premisa' } }],
+          ['La b no está escrita, y sin ella la idea no tiene sentido.', { luz: [2], nota: { 2: 'supuesto' } }],
+          ['Niégala: si no ayudara, ¿para qué pedirla?', { luz: [2] }],
+          ['La c no hace falta para que la idea funcione.', { luz: [3], tacha: [3], nota: { 3: 'no hace falta' } }],
+        ], 'El supuesto no está escrito; la premisa sí. Niega la opción: si la idea se cae, era el supuesto.'),
+        xpHaz('hoja', '«Hay que poner más policías en la plaza, porque ahí roban mucho». Subraya el **supuesto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['En la plaza roban mucho.'], ['Con más policías robarían menos.'], ['La plaza es bonita.']], pista: 'Esa ya está escrita o no hace falta. Niega cada una y mira cuál tumba la idea.' }, 'Si más policías no cambiaran nada, la propuesta se caería.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen: «El autor da por sentado que…». La trampa es la opción que **ya está escrita** o la que es cierta pero no hace falta.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Para que los jóvenes lean más, la biblioteca debe prestar libros por celular».'], ['La biblioteca tiene libros.'], ['Los jóvenes usan el celular y leerían en él.'], ['Los jóvenes deben leer más.'], ['Todos los jóvenes odian los libros de papel.']] }, [
+        ['La pregunta: ¿qué da por sentado el autor?', { luz: [0] }],
+        ['A es cierta, pero no es lo que la propuesta necesita.', { luz: [1], nota: { 1: 'no hace falta' } }],
+        ['C ya está escrita: es la meta del texto.', { luz: [3], nota: { 3: 'ya está' } }],
+        ['D exagera con «todos» y «odian».', { luz: [4], nota: { 4: 'absoluto' } }],
+        ['B: si no leyeran en el celular, la propuesta se cae.', { luz: [2], nota: { 2: 'supuesto' } }],
+      ], 'Niega cada opción: la que tumba la idea es el supuesto.'),
+      xpHaz('hoja', '«Si el colegio vende fruta en la tienda, los estudiantes comerán más sano». ¿Qué da por sentado el autor?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['La tienda del colegio es pequeña.'], ['Todos los estudiantes odian la fruta.'], ['El colegio tiene tienda.'], ['Si hay fruta a la venta, los estudiantes la comprarán.']], pista: 'Esa opción no hace falta, exagera o ya está escrita. Niega cada una: ¿cuál tumba la idea?' }, 'Si nadie la comprara, vender fruta no cambiaría nada.')],
+    cierre: 'Busca lo que el texto da por hecho, para qué escribe y con qué recursos convence.',
+  });
+
+  xpAmplia('icf-lc-evalua-2', {
+    conecta: 'icf-lc-argumento-2',
+    desde: [
+      ['Desde cero: qué es un enunciado válido',
+        xpMira('hoja', 'Antes de las palabras difíciles: un **enunciado** es una frase que afirma algo. Es **válido** si lo que lo sostiene alcanza.', { paras: [['Enunciado: «Esta panadería hace el mejor pan del barrio».'], ['Respaldo 1: «Me gusta».'], ['Respaldo 2: «Diez vecinos probaron el pan de las cinco panaderías del barrio y ganó esta».']] }, [
+          ['En la lección de fortalecer y debilitar viste que unas razones pesan más.', {}],
+          ['Este es el enunciado: afirma algo.', { luz: [0], nota: { 0: 'enunciado' } }],
+          ['«Me gusta» es un gusto: no alcanza para decir «el mejor».', { luz: [1], nota: { 1: 'no alcanza' } }],
+          ['Comparar todas con varios vecinos sí se acerca.', { luz: [2], nota: { 2: 'alcanza más' } }],
+          ['Válido no es lo mismo que cierto: es bien sostenido.', {}],
+        ], 'Un enunciado es válido cuando su respaldo alcanza para lo que afirma.'),
+        xpHaz('hoja', 'Enunciado: «El río más largo del país es el Magdalena». Subraya el respaldo que **alcanza**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Lo dijo un amigo.'], ['Un mapa oficial compara el largo de todos los ríos del país.'], ['Es un río muy famoso.']], pista: 'Ese respaldo es un rumor o una fama. Busca el que compara.' }, 'Para decir «el más largo» hay que comparar con todos.')],
+    ],
+    despues: [
+      ['Más difícil: la muestra que no representa',
+        xpMira('hoja', 'Un paso más: para hablar de **todos**, los que se preguntan deben parecerse a todos. Si no, la **muestra** no representa.', { paras: [['Se preguntó a 200 personas a la salida de un gimnasio.'], ['El 90 % dijo hacer ejercicio cada semana.'], ['Titular: «Casi todo el país hace ejercicio».']] }, [
+          ['Muestra: el grupo al que se le pregunta.', { luz: [0], nota: { 0: 'muestra' } }],
+          ['¿Dónde se preguntó? A la salida de un gimnasio.', { luz: [0] }],
+          ['Ahí casi todos hacen ejercicio: el resultado era de esperar.', { luz: [1] }],
+          ['El titular salta de ese grupo a todo el país.', { luz: [2], tacha: [2], nota: { 2: 'no representa' } }],
+          ['Pregunta siempre a quién se preguntó y dónde.', {}],
+        ], 'Una muestra representa si se parece al grupo completo; si no, la conclusión dice de más.'),
+        xpHaz('hoja', 'Una encuesta hecha en un concierto de rock concluye que el rock es la música favorita de la ciudad. Subraya el problema.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hubo muchas preguntas.'], ['Solo se preguntó a gente que ya escogió ir al rock.'], ['El rock es ruidoso.']], pista: '¿A quién le preguntaron, y se parece a toda la ciudad?' }, 'Quien va a un concierto de rock no representa a toda la ciudad.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen: «¿Por qué el enunciado no es válido?». Mira **cuántos**, **quiénes** y con qué se comparó.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Un estudiante usó una aplicación de inglés un mes y subió su nota. Concluye: «La aplicación mejora el inglés de cualquiera».'], ['Porque las aplicaciones son caras.'], ['Porque un solo caso no alcanza para hablar de cualquiera.'], ['Porque el inglés es difícil.'], ['Porque el estudiante mintió.']] }, [
+        ['La pregunta: ¿por qué la conclusión no es válida?', { luz: [0] }],
+        ['A habla del precio: no toca el respaldo.', { luz: [1], nota: { 1: 'no pesa' } }],
+        ['C es una opinión sobre el inglés, no sobre la prueba.', { luz: [3], nota: { 3: 'no pesa' } }],
+        ['D acusa sin pruebas: el texto no dice que mintiera.', { luz: [4], nota: { 4: 'no está' } }],
+        ['B: de un solo caso no se salta a cualquiera.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Un enunciado no es válido si dice de más: pocos casos, muestra rara o sin comparar.'),
+      xpHaz('hoja', '«En mi cuadra, tres familias compraron perro y están más felices. Tener perro hace feliz a toda familia». ¿Por qué no es válido?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Porque los perros comen mucho.'], ['Porque tres familias de una cuadra no alcanzan para toda familia.'], ['Porque las familias mienten.'], ['Porque los gatos son mejores.']], pista: 'Esa razón no toca el respaldo. Mira cuántos casos hay y a quiénes se aplica la conclusión.' }, 'Tres casos de una cuadra no sostienen un «toda familia».')],
+    cierre: 'Mide el respaldo: cuántos, quiénes y comparados con qué. Si no alcanza, el enunciado dice de más.',
+  });
+
+  xpAmplia('icf-lc-evalua-3', {
+    conecta: 'icf-lc-evalua-1',
+    desde: [
+      ['Desde cero: qué es un valor',
+        xpMira('hoja', 'Antes de las palabras difíciles: un **valor** es algo que una persona considera importante: la salud, la familia, la libertad, el dinero.', { paras: [['Ana rechazó un trabajo mejor pagado para cuidar a su mamá.'], ['Pedro cambió de trabajo porque le pagaban el doble.']] }, [
+          ['En la lección de supuestos viste que no todo se escribe.', {}],
+          ['Los valores casi nunca se escriben: se notan en lo que se elige.', {}],
+          ['Ana pone primero a su familia.', { luz: [0], nota: { 0: 'la familia' } }],
+          ['Pedro pone primero el ingreso.', { luz: [1], nota: { 1: 'el dinero' } }],
+          ['Ninguno miente: valoran cosas distintas.', { luz: [0, 1] }],
+        ], 'Valor: lo que alguien pone primero. Se descubre mirando lo que elige.'),
+        xpHaz('hoja', '«Prefiero un barrio con árboles, aunque quede lejos del trabajo». Subraya el valor que pone primero.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La cercanía'], ['La naturaleza'], ['El ahorro']], pista: '¿Qué escoge, aunque le cueste otra cosa?' }, 'Acepta quedar lejos con tal de tener árboles.')],
+    ],
+    despues: [
+      ['Más difícil: la palabra que delata una mirada',
+        xpMira('hoja', 'Un paso más: una sola palabra puede delatar cómo ve el mundo el autor: su **visión del mundo**.', { paras: [['Uno: «El gasto en bibliotecas es muy alto».'], ['Otro: «La inversión en bibliotecas es muy alta».']] }, [
+          ['Los dos hablan de la misma plata.', { luz: [0, 1] }],
+          ['«Gasto» hace pensar en plata que se va.', { luz: [0], nota: { 0: 'se pierde' } }],
+          ['«Inversión» hace pensar en plata que vuelve con ganancia.', { luz: [1], nota: { 1: 'da fruto' } }],
+          ['El primero ve las bibliotecas como una carga.', { luz: [0] }],
+          ['El segundo, como algo que deja beneficios.', { luz: [1] }],
+        ], 'La palabra escogida delata la visión del mundo: qué ve el autor como carga y qué como valor.'),
+        xpHaz('hoja', 'Pon al margen cómo ve cada uno a los vendedores del andén.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['como un problema', 'como trabajadores'], meta: [0, 1], paras: [['«Los invasores del andén volvieron».'], ['«Los vendedores volvieron a su sitio de trabajo».']], pista: 'Alguno no va ahí: mira qué palabra usa cada uno para nombrarlos.' }, '«Invasores» los ve como problema; «sitio de trabajo», como trabajadores.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen: «¿Qué valor defiende el autor?». La trampa es un valor bonito que el texto **no** pone primero.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Construir el estadio en el humedal sería un error. Las aves y el agua que guarda ese lugar no se reponen con ninguna obra».'], ['La diversión de los hinchas.'], ['La protección de la naturaleza.'], ['El progreso económico de la ciudad.'], ['La justicia entre ricos y pobres.']] }, [
+        ['La pregunta: ¿qué valor defiende el autor?', { luz: [0] }],
+        ['A habla del estadio, pero el autor no la defiende.', { luz: [1], nota: { 1: 'no la pone primero' } }],
+        ['C es lo que el autor está dispuesto a dejar de lado.', { luz: [3], nota: { 3: 'lo deja de lado' } }],
+        ['D es un valor importante, pero el texto no habla de eso.', { luz: [4], nota: { 4: 'no está' } }],
+        ['B: lo que no se repone es lo que más le importa.', { luz: [2], nota: { 2: 'su valor' } }],
+      ], 'El valor del autor es lo que prefiere cuando hay que escoger. Un valor bonito ajeno al texto es trampa.'),
+      xpHaz('hoja', '«No quiero que mi hijo sea el mejor del salón; quiero que ayude al que se queda atrás». ¿Qué valor defiende el autor?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['La competencia'], ['La solidaridad'], ['La obediencia'], ['La riqueza']], pista: 'Esa opción es lo que el autor deja en segundo lugar o algo que no menciona.' }, 'Ayudar al que se queda atrás vale más que ganar.')],
+    cierre: 'Mira qué pone primero el autor, qué palabras escoge y en qué coincide o choca con otros.',
+  });
+}
+;
+//#archivo js/explora-icf-lc-8.js
+// Preicfes · Lectura Crítica, mundo 8 «Comparar Textos» (Explora, escena «hoja»). Parejas cortas propias.
+xpLec('icf-lc-comparar-1', [
+  ['Lo que comparten',
+    xpMira('hoja', 'Empecemos por la idea: primero busca qué **comparten** dos textos.', { letras: ['1', '2', 'sí', 'no'], paras: [['Las bicicletas reducen el ruido y el humo.'], ['Mi bicicleta cruje, pero me lleva.'], ['Los dos hablan de bicicletas.'], ['Los dos hablan del humo.']] }, [
+      ['El primero informa un efecto.', { luz: [0] }],
+      ['El segundo cuenta algo personal.', { luz: [1] }],
+      ['El tema es común.', { luz: [0, 1, 2], nota: { 2: 'vale en los dos' } }],
+      ['El humo solo está en uno.', { luz: [3], tacha: [3] }],
+      ['Para decir «los dos», debe estar en los dos.', {}],
+    ], '«Los dos» exige encontrarlo en cada uno.'),
+    xpHaz('hoja', 'T1: «Leer en voz alta une a la familia». T2: «Mi papá leía y todos callábamos». Subraya lo que vale en **los dos**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Leer es obligatorio.'], ['Leer en voz alta reúne a la gente.'], ['El papá lee mal.']], pista: 'Busca la idea que puedas señalar en ambos.' }, 'Uno lo afirma y el otro lo muestra.')],
+  ['Propósito y tono',
+    xpMira('hoja', 'Segunda idea: el mismo tema puede tener **otro propósito** y **otro tono**.', { paras: [['«Hierva el agua cinco minutos».'], ['«Esa agua, dice mi tía, tiene más bichos que el circo».'], ['«El 30 % de los pozos no es potable».']] }, [
+      ['Aquí se dan instrucciones.', { luz: [0], nota: { 0: 'instruir' } }],
+      ['Aquí, en cambio, se bromea.', { luz: [1], nota: { 1: 'humor' } }],
+      ['Aquí se informa con un dato.', { luz: [2], nota: { 2: 'informar' } }],
+      ['Las tres hablan del agua.', { luz: [0, 1, 2] }],
+      ['Pregunta qué busca cada uno en ti.', {}],
+    ], 'Instruir, informar, divertir, convencer, conmover.'),
+    xpHaz('hoja', 'Pon al margen el propósito de cada texto sobre un volcán.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['advertir', 'informar', 'conmover'], meta: [1, 2, 0], paras: [['Mide 5 321 metros y está activo.'], ['Abuela, tu casa quedó debajo de la ceniza.'], ['Si oye la sirena, salga de inmediato.']], pista: 'Alguna no va ahí: ¿da datos, hace sentir o avisa?' }, 'Datos, emoción y aviso.')],
+  ['Cómo se relacionan',
+    xpMira('hoja', 'Tercera idea: un texto puede **ejemplificar**, **ampliar**, **matizar** o **contradecir** a otro.', { letras: ['T1', 'a', 'b', 'c'], paras: [['Caminar hace bien.'], ['Doña Inés camina y ya no usa bastón.'], ['Caminar hace bien, salvo con calor extremo.'], ['Caminar no sirve para nada.']] }, [
+      ['Esta es la idea del primero.', { luz: [0] }],
+      ['Un caso la muestra.', { luz: [1], nota: { 1: 'ejemplifica' } }],
+      ['Una condición la limita.', { luz: [2], nota: { 2: 'matiza' } }],
+      ['Y esta la niega.', { luz: [3], nota: { 3: 'contradice' } }],
+      ['Matizar no es contradecir: pone un límite.', { luz: [2] }],
+    ], 'Ejemplifica, amplía, matiza o contradice.'),
+    xpHaz('hoja', 'T1: «Las redes informan rápido». T2: «Rápido no siempre es cierto: verifique». Subraya la relación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['T2 ejemplifica a T1.'], ['T2 matiza a T1.'], ['T2 repite a T1.']], pista: '¿Niega que informen rápido o le pone un límite?' }, 'No lo niega: agrega una condición.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'T1: «El mural cubre una pared rota». T2: «Pintar no arregla grietas». Subraya lo que T2 le **objetaría** a T1.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que taparla no resuelve el daño'], ['Que los murales son feos'], ['Que no hay paredes rotas']], pista: 'Usa la idea de T2 sobre lo que cuenta T1.' }, 'Cubrir no es reparar.')],
+], 'Qué comparten, qué busca cada uno y cómo se relacionan.');
+
+xpLec('icf-lc-comparar-2', [
+  ['La tesis de cada uno',
+    xpMira('hoja', 'Empecemos por la idea: di en una frase **qué propone** cada uno.', { letras: ['T1', 'T2', 'mal', 'bien'], paras: [['Cierren la pista: hace ruido.'], ['No la cierren: pónganle horario.'], ['T1 habla de ruido y T2 de horas.'], ['T1 pide cerrar; T2, regular.']] }, [
+      ['El primero propone cerrar.', { luz: [0], nota: { 0: 'cerrar' } }],
+      ['El segundo, poner horario.', { luz: [1], nota: { 1: 'regular' } }],
+      ['Esto nombra temas, no tesis.', { luz: [2], tacha: [2] }],
+      ['Esto sí compara lo que proponen.', { luz: [3], nota: { 3: 'compara tesis' } }],
+      ['El ruido lo reconocen los dos.', { luz: [0, 1] }],
+    ], 'Tesis contra tesis, no tema contra tema.'),
+    xpHaz('hoja', 'T1: «Más tareas, más disciplina». T2: «Más juego, más curiosidad». Subraya la mejor comparación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los dos hablan de niños.'], ['T1 es largo y T2 corto.'], ['T1 valora la disciplina y T2, la curiosidad.']], pista: 'Busca la que dice qué defiende cada uno.' }, 'Compara lo que cada uno pone primero.')],
+  ['Cómo responde',
+    xpMira('hoja', 'Segunda idea: un texto puede **conceder**, **refutar** o **atacar**.', { paras: [['«Es cierto que cuesta».'], ['«Pero ahorra en dos años».'], ['«Usted qué va a saber».'], ['«Su propio dato dice seis años».']] }, [
+      ['Reconoce algo del otro.', { luz: [0], nota: { 0: 'concede' } }],
+      ['Y responde con una razón.', { luz: [1], nota: { 1: 'refuta' } }],
+      ['Esto habla de la persona.', { luz: [2], tacha: [2], nota: { 2: 'ataca' } }],
+      ['Esto usa el dato del otro.', { luz: [3], nota: { 3: 'usa su dato' } }],
+      ['Usar el dato del otro suele ser lo más fuerte.', { luz: [3] }],
+    ], 'Conceder, refutar, atacar o usar su propio dato.'),
+    xpHaz('hoja', 'Pon al margen qué hace cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['refuta', 'ataca', 'concede'], meta: [2, 0, 1], paras: [['Tiene razón en que es lejos.'], ['Pero el bus llega en diez minutos.'], ['Usted siempre se queja.']], pista: 'Alguna no va ahí: ¿acepta, responde o habla de la persona?' }, 'Acepta, responde y habla de la persona.')],
+  ['Lo que nadie contestó',
+    xpMira('hoja', 'Tercera idea: mira qué argumento **quedó sin respuesta**.', { letras: ['A1', 'A2', 'B'], paras: [['A: la obra da empleo.'], ['A: y acorta el viaje.'], ['B: el viaje se acorta solo seis años.']] }, [
+      ['A dio dos razones.', { luz: [0, 1] }],
+      ['B respondió la del viaje.', { luz: [2, 1], nota: { 1: 'respondida' } }],
+      ['La del empleo sigue en pie.', { luz: [0], nota: { 0: 'sin respuesta' } }],
+      ['Eso no prueba que A tenga razón en todo.', {}],
+      ['Pero señala qué le falta a B.', { luz: [0] }],
+    ], 'Pon cada razón con su respuesta: mira cuál quedó sola.'),
+    xpHaz('hoja', 'A: «El perro cuida y acompaña». B: «Una alarma cuida igual». Subraya lo que B **no** respondió.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que cuida'], ['Que acompaña'], ['Que ladra']], pista: 'Empareja cada razón con su respuesta.' }, 'La alarma no acompaña: esa razón quedó en pie.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'T1: «El zoológico educa: vienen mil niños». T2: «Vienen, comen helado y se van». Subraya qué hace T2.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Acepta el dato y niega lo que T1 concluye.'], ['Niega que vengan niños.'], ['Apoya la conclusión de T1.']], pista: '¿Discute que vengan o que aprendan?' }, 'Reconoce que vienen, pero no que eso eduque.')],
+], 'Tesis, respuesta y lo que quedó sin contestar.');
+;
 //#archivo js/explora-icf-lc-8-pasos.js
 // Preicfes · Lectura Crítica, mundo 8 «Comparar Textos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): comparar, propósito y
 // postura desde cero; luego ampliar frente a ejemplificar, qué le respondería un autor al otro y las trampas del examen (matizar no
@@ -8054,148 +8234,5 @@ xpLec('icf-en-vocabulario-2', [
       ], 'Mira qué clase pide el hueco y luego el sentido de la oración.'),
       xpHaz('hoja', '«The test was easy. Everybody finished it ___.» Subraya lo que completa.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['easy'], ['easily'], ['ease'], ['uneasy']], pista: 'Dice cómo lo terminaron: hace falta un adverbio.' }, '«Easily» dice cómo: sin problema.')],
     cierre: 'Clase de palabra, prefijo, final y conector: cada pista dice qué va en el hueco.',
-  });
-}
-;
-//#archivo js/explora-icf-en-7.js
-// Preicfes · Inglés, mundo 7 «Inferir y Opinar» (Explora, escena «hoja»): se explica en español con ejemplos en inglés propios.
-xpLec('icf-en-inferencia-1', [
-  ['Unir dos datos',
-    xpMira('hoja', 'Empecemos por la idea: **inferir** es unir dos datos del texto.', { letras: ['1', '2', 'idea', 'no'], paras: [['Her umbrella is wet.'], ['She is taking off her coat.'], ['It is raining outside.'], ['She is late for work.']] }, [
-      ['Primer dato: la sombrilla está mojada.', { luz: [0] }],
-      ['Segundo: se quita el abrigo, acaba de llegar.', { luz: [1] }],
-      ['Juntos dicen que afuera llueve.', { luz: [0, 1, 2], nota: { 2: 'se deduce' } }],
-      ['Esto no tiene ningún dato.', { luz: [3], tacha: [3] }],
-      ['Si no puedes señalar el dato, es imaginación.', {}],
-    ], 'Dos datos señalados, una idea.'),
-    xpHaz('hoja', '«Tom\'s plate is empty and he is asking for more.» Subraya lo que se deduce.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['He cooked it.'], ['He is ill.'], ['He liked the food.']], pista: '¿Por qué pediría más?' }, 'Plato vacío y pedir más: le gustó.')],
-  ['Los gestos',
-    xpMira('hoja', 'Segunda idea: lo que alguien **hace** dice lo que siente.', { paras: [['She read the letter three times.'], ['He looked at the floor.'], ['They closed the door quietly.']] }, [
-      ['Leerla tres veces: le importa mucho.', { luz: [0], nota: { 0: 'it matters' } }],
-      ['Mirar al piso: siente pena o culpa.', { luz: [1], nota: { 1: 'ashamed' } }],
-      ['Cerrar sin ruido: no quieren molestar.', { luz: [2], nota: { 2: 'careful' } }],
-      ['Nadie escribió la emoción.', {}],
-      ['Pregúntate por qué harías tú ese gesto.', { luz: [0, 1, 2] }],
-    ], 'Gesto, razón, emoción.'),
-    xpHaz('hoja', '«He kept looking at his watch.» Subraya lo que muestra.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['He loves his watch.'], ['He is impatient.'], ['He is asleep.']], pista: '¿Por qué alguien mira la hora muchas veces?' }, 'Mirar la hora muestra impaciencia.')],
-  ['Must, might, can\'t',
-    xpMira('hoja', 'Tercera idea: **must** es casi seguro, **might** es quizá, **can\'t** es imposible.', { paras: [['The lights are off and the car isn\'t there.'], ['They must be out.'], ['They might be at the cinema.'], ['They can\'t be at home.']] }, [
-      ['Los datos: sin luz y sin carro.', { luz: [0] }],
-      ['«Must be out»: casi seguro que salieron.', { luz: [1], nota: { 1: 'casi seguro' } }],
-      ['«Might be at the cinema»: puede ser, no se sabe.', { luz: [2], nota: { 2: 'quizá' } }],
-      ['«Can\'t be at home»: no puede ser.', { luz: [3], nota: { 3: 'imposible' } }],
-      ['Escoge según la fuerza de la pista.', {}],
-    ], 'Must: casi seguro. Might: quizá. Can\'t: imposible.'),
-    xpHaz('hoja', '«He is eating a huge lunch. He ___ be hungry.» Subraya lo que completa.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['must'], ['can\'t'], ['mustn\'t']], pista: 'La pista es fuerte: se come un almuerzo enorme.' }, 'Casi seguro: «must».')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Nina put the photo back in the drawer before her brother came in.» Subraya lo que se deduce.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Her brother took the photo.'], ['She didn\'t want him to see it.'], ['The drawer was broken.']], pista: '¿Por qué la guardó antes de que entrara?' }, 'La guarda a tiempo: no quería que la viera.')],
-], 'Señala los datos, mira los gestos y mide la fuerza.');
-
-xpLec('icf-en-inferencia-2', [
-  ['Fact or opinion',
-    xpMira('hoja', 'Empecemos por la idea: un **hecho** se comprueba; una **opinión** se discute.', { paras: [['The park has 300 trees.'], ['The park should be bigger.'], ['In my opinion, it is dirty.'], ['It opens at six.']] }, [
-      ['Los árboles se cuentan.', { luz: [0], nota: { 0: 'fact' } }],
-      ['«Should» dice lo que alguien cree mejor.', { luz: [1], nota: { 1: 'opinion' } }],
-      ['«In my opinion» lo anuncia.', { luz: [2], nota: { 2: 'opinion' } }],
-      ['La hora se comprueba.', { luz: [3], nota: { 3: 'fact' } }],
-      ['Busca should, I think, best, terrible.', {}],
-    ], 'Contar o comprobar: fact. Should, I think: opinion.'),
-    xpHaz('hoja', 'Subraya el **hecho**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['The bridge is 90 metres long.'], ['The bridge is ugly.'], ['They should paint it.']], pista: '¿Cuál se puede medir?' }, 'La longitud se mide.')],
-  ['Opinion + reason',
-    xpMira('hoja', 'Segunda idea: una opinión vale más con **razones**.', { letras: ['opinion', 'a', 'b', 'c'], paras: [['The library should open on Sundays.'], ['Many people only have free time then.'], ['The door is blue.'], ['In the next town, it is full on Sundays.']] }, [
-      ['Esto es lo que opina.', { luz: [0] }],
-      ['Esto responde por qué.', { luz: [1], nota: { 1: 'reason' } }],
-      ['Esto no responde nada.', { luz: [2], tacha: [2] }],
-      ['Esto es un hecho que la apoya.', { luz: [3], nota: { 3: 'evidence' } }],
-      ['Únelas con «because»: si suena, sirve.', { luz: [0, 1] }],
-    ], 'Opinion + because + reason.'),
-    xpHaz('hoja', 'Opinion: «We shouldn\'t use plastic bags». Subraya la **razón**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['They are white.'], ['I have two bags.'], ['They stay in the sea for years.']], pista: 'Une con «because».' }, 'Solo esa responde por qué.')],
-  ['Agree, disagree, change',
-    xpMira('hoja', 'Tercera idea: alguien puede **aceptar** una parte y **cambiar** de idea.', { paras: [['You are right about the noise.'], ['But I don\'t agree with closing the bar.'], ['After the meeting, I changed my mind.']] }, [
-      ['«You are right»: acepta una parte.', { luz: [0], nota: { 0: 'agrees' } }],
-      ['«But I don\'t agree»: rechaza otra.', { luz: [1], nota: { 1: 'disagrees' } }],
-      ['«Changed my mind»: ya piensa distinto.', { luz: [2], nota: { 2: 'change' } }],
-      ['Aceptar algo no es aceptar todo.', { luz: [0, 1] }],
-      ['Mira qué viene después de «but».', { luz: [1] }],
-    ], 'You are right… but… changed my mind.'),
-    xpHaz('hoja', '«I see your point, but I still think we need the road.» Subraya lo que piensa.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['He doesn\'t want the road.'], ['He wants the road.'], ['He has no opinion.']], pista: '«Still» dice que sigue pensando lo mismo.' }, 'Entiende al otro, pero mantiene su idea.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«The film lasts three hours. I enjoyed every minute, although my brother fell asleep.» Subraya la **opinión**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['It lasts three hours.'], ['It is enjoyable.'], ['Her brother fell asleep.']], pista: '¿En cuál podrían no estar de acuerdo?' }, 'La duración y el sueño son hechos.')],
-], 'Comprueba hechos, pide razones y mira qué cambia.');
-;
-//#archivo js/explora-icf-en-7-pasos.js
-// Preicfes · Inglés, mundo 7 «Inferir y Opinar», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada explicación empieza
-// desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen (inferencia y opinión del autor, A–D).
-{
-  xpAmplia('icf-en-inferencia-1', {
-    conecta: 'icf-en-corto-1',
-    desde: [
-      ['Desde cero: qué es inferir',
-        xpMira('hoja', 'Antes de todo: **inferir** es descubrir lo que el texto no dice, usando lo que sí dice.', { letras: ['dato', 'idea'], paras: [['Sebastián is carrying a towel and a swimsuit.'], ['He is going to swim.']] }, [
-          ['En la lección de mensajes viste que se pueden unir dos datos.', {}],
-          ['Inferir es descubrir algo que el texto no dice, usando lo que sí dice.', {}],
-          ['Como un detective: la toalla y el vestido de baño son pistas.', { luz: [0], nota: { 0: 'pistas' } }],
-          ['Nadie escribió «va a nadar», pero las pistas lo muestran.', { luz: [1], nota: { 1: 'se infiere' } }],
-          ['Si una idea no tiene pistas en el texto, es inventada.', {}],
-        ], 'Inferir: sacar lo que no se dice a partir de lo que sí se dice.'),
-        xpHaz('hoja', '«Valentina has a backpack, a map and hiking boots.» Subraya lo que se infiere.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['She is going to a party.'], ['She is going for a long walk.'], ['She is sleeping.']], pista: 'Une las pistas: el mapa y las botas.' }, 'Mapa y botas de caminar: va de caminata.')],
-    ],
-    despues: [
-      ['Más difícil: la inferencia que se pasa',
-        xpMira('hoja', 'Un paso más: una buena inferencia **no va más allá** de las pistas.', { letras: ['texto', 'a', 'b', 'c'], paras: [['Pablo bought flowers and a cake on Sunday.'], ['Pablo bought something sweet.'], ['It was his mum\'s birthday.'], ['Pablo always buys flowers.']] }, [
-          ['Una inferencia buena no va más allá de las pistas.', { luz: [0] }],
-          ['«Something sweet» sale seguro: un pastel es dulce.', { luz: [1], nota: { 1: 'segura' } }],
-          ['El cumpleaños de la mamá puede ser, pero nada lo dice.', { luz: [2], nota: { 2: 'quizá' } }],
-          ['«Always» exagera: un domingo no es siempre.', { luz: [3], nota: { 3: 'exagera' } }],
-          ['Desconfía de always, never, everybody y nobody.', {}],
-        ], 'La inferencia correcta es la más segura; los absolutos exageran.'),
-        xpHaz('hoja', '«Andrés smiled when he read his test result.» Subraya lo **más seguro**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['He got the best grade in the world.'], ['He was happy with his result.'], ['He never fails.']], pista: 'Una exagera y otra usa «never».' }, 'Sonreír al leerlo: quedó contento, nada más.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen preguntan **qué se puede inferir**: la buena usa todas las pistas.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['When Marta got home, the TV was on, there were two cups on the table and the dog was quiet.'], ['Marta\'s house was empty.'], ['Somebody the dog knows was at home.'], ['A thief came in.'], ['Marta drank two cups of coffee.']] }, [
-        ['Pregunta típica: ¿qué se puede inferir? Las pistas están en el texto.', { luz: [0] }],
-        ['La A choca con los datos: la tele encendida y dos tazas.', { luz: [1], nota: { 1: 'contradice' } }],
-        ['La C asusta, pero el perro tranquilo no apoya un ladrón.', { luz: [3], nota: { 3: 'sin pistas' } }],
-        ['La D usa las tazas, pero Marta apenas acaba de llegar.', { luz: [4], nota: { 4: 'trampa' } }],
-        ['La B une las tres pistas: alguien conocido estaba en casa.', { luz: [2], nota: { 2: 'sirve' } }],
-      ], 'La inferencia buena usa todas las pistas y no choca con ninguna.'),
-      xpHaz('hoja', '«The fridge was empty. Dad wrote a list, took the car keys and two big bags.» Subraya lo que se infiere.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0], paras: [['Dad is going to buy food.'], ['Dad is cleaning the fridge.'], ['Dad sold the car.'], ['The family never eats.']], pista: 'Une la nevera vacía, la lista y las bolsas.' }, 'Va a mercar: nevera vacía, lista y bolsas.')],
-    cierre: 'Pistas señaladas, inferencias seguras y nada de absolutos: así se lee entre líneas.',
-  });
-
-  xpAmplia('icf-en-inferencia-2', {
-    conecta: 'icf-en-largo-2',
-    desde: [
-      ['Desde cero: qué es opinar',
-        xpMira('hoja', 'Antes de todo: **opinar** es decir lo que uno piensa, aunque otro piense distinto.', { paras: [['fact', 'Bogotá is about 2 600 metres high.'], ['opinion', 'Bogotá is the best city to live in.']] }, [
-          ['En la lección del autor y el lector viste que un hecho se comprueba.', {}],
-          ['Opinar es decir lo que uno piensa, aunque otro piense distinto.', {}],
-          ['La altura de Bogotá se mide: es un hecho, «fact».', { luz: [0, 1], nota: { 0: 'se mide' } }],
-          ['«The best city» depende de cada persona: es una opinión.', { luz: [2, 3], nota: { 1: 'se discute' } }],
-          ['Una opinión no es mentira: es una mirada personal.', {}],
-        ], 'Fact se comprueba; opinion es una mirada que se puede discutir.'),
-        xpHaz('hoja', 'Subraya la **opinión**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Medellín has a metro.'], ['Medellín is the most beautiful city.'], ['Medellín is in Antioquia.']], pista: '¿Cuál podría discutir alguien de otra ciudad?' }, '«The most beautiful» depende de quien mira.')],
-    ],
-    despues: [
-      ['Más difícil: de quién es la opinión',
-        xpMira('hoja', 'Un paso más: en un texto puede haber **varias voces**: la del autor y la de otros.', { paras: [['Some parents say that video games are a waste of time.'], ['However, I believe they can teach teamwork.']] }, [
-          ['En un texto puede haber dos opiniones: la del autor y la de otros.', {}],
-          ['«Some parents say» es la opinión de unos padres, no del autor.', { luz: [0], nota: { 0: 'otros' } }],
-          ['«However, I believe» trae la del autor.', { luz: [1], nota: { 1: 'autor' } }],
-          ['La trampa: atribuirle al autor lo que dijeron otros.', { luz: [0] }],
-          ['Busca «I think», «I believe» o «in my view»: ahí habla el autor.', {}],
-        ], 'Say o claim: otros. I think o I believe: el autor.'),
-        xpHaz('hoja', '«Many people claim that cities are too noisy. In my view, the noise shows a city full of life.» Subraya lo que piensa el **autor**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Cities are too noisy.'], ['Noise shows a lively city.'], ['Nobody likes cities.']], pista: 'Su opinión viene después de «in my view».' }, 'Lo suyo va después de «in my view».')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen preguntan qué **opina el autor**: separa su voz de la de los demás.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Some people think school uniforms are boring. I agree they are not very nice. But I think they help students feel equal, so I want to keep them.'], ['Uniforms are boring and should go.'], ['Uniforms are very nice clothes.'], ['Uniforms help students feel equal.'], ['All students hate uniforms.']] }, [
-        ['Pregunta: ¿qué opina el autor? Hay varias voces en el texto.', { luz: [0] }],
-        ['La A es lo que piensan otros: «some people think».', { luz: [1], nota: { 1: 'otros' } }],
-        ['La B dice lo contrario: él acepta que no son bonitos.', { luz: [2], nota: { 2: 'al revés' } }],
-        ['La D exagera con «all»: nadie habló de todos.', { luz: [4], nota: { 4: 'exagera' } }],
-        ['La C sale de «I think»: es la opinión del autor.', { luz: [3], nota: { 3: 'sirve' } }],
-      ], 'Separa las voces: la opinión del autor va con I think o I believe.'),
-      xpHaz('hoja', '«My friends say the new park is too small. I don\'t agree: it is small, but it is safe and clean.» Subraya lo que opina el autor.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['The park is too small to use.'], ['The park is good: it is safe and clean.'], ['All parks are dirty.'], ['The park is very big.']], pista: 'Lo de los amigos no es lo suyo; busca lo que viene después de «I don\'t agree».' }, 'Acepta que es pequeño, pero lo defiende.')],
-    cierre: 'Hecho u opinión, de quién es la opinión y con qué razón la sostiene.',
   });
 }

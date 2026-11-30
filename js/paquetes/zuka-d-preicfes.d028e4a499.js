@@ -94,10 +94,33 @@ const PI_LABS = (() => {
   const sal = { s: 'sal', m: 10, w: 100, T: 20 }, nitrato = { s: 'nitrato', m: 10, w: 100, T: 20 };
   const gas = (q, params, explain, hint) => ICF.x('lab-piston', q, params, explain, hint);
   const empuje = (q, params, explain, hint) => ICF.x('lab-empuje', q, params, explain, hint);
+  const cir = (q, params, explain, hint) => ICF.x('lab-circuito', q, params, explain, hint);
+  // Un circuito de arranque: n bombillos en la primera rama (los datos no pueden usar el juego, que se carga después).
+  const foco = (V, n) => ({ V, on: [true, false, false], s: [[1, 2, 3].map(k => (k <= n ? 1 : 0)), [0, 0, 0], [0, 0, 0]] });
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
   return [{
+    world: 'icf-cn-electrico', id: 'icf-lab-circuito', lab: true, title: 'Circuitos por casillas', resumen: 'Cuatro misiones: serie, paralelo y voltaje.',
+    ex: [
+      cir('¿Qué pasa al poner bombillos **en serie**? Con la **misma pila**, mide con **1, 2 y 3 bombillos** en la **misma rama**, con las otras ramas **abiertas**.',
+        { meta: 'serie', usa: ['V', 'b'], ini: foco(12, 1), frase: 'Si se agregan bombillos en serie, la corriente que entrega la pila', ops: ['aumenta', 'no cambia', 'disminuye'], va: 2 },
+        'En serie hay un solo camino y las resistencias se suman: 4, 8 y 12 ohmios. Con la pila de 12 V la corriente pasa de 3 A a 1.5 A y a 1 A, y cada bombillo brilla menos.',
+        'No cambies la pila. Mide con un bombillo, agrega otro en la misma rama y mide, y luego un tercero. Compara la última columna.'),
+      cir('¿Y **en paralelo**? Con la **misma pila**, mide con **1, 2 y 3 ramas** cerradas, cada una con **un solo bombillo**.',
+        { meta: 'par', usa: ['V', 'b'], ini: foco(12, 1), frase: 'Si se agregan bombillos en paralelo, la corriente que entrega la pila', ops: ['aumenta', 'no cambia', 'disminuye'], va: 0 },
+        'En paralelo cada rama recibe todo el voltaje de la pila: cada bombillo brilla igual y lleva su propia corriente. La pila entrega la suma, así que crece: con 12 V, 3, 6 y 9 A.',
+        'Deja la pila quieta. Pon un bombillo en otra rama, cierra su interruptor y mide; repite con la tercera. Mira también cómo brillan.'),
+      cir('¿Qué hace el **voltaje**? **Sin cambiar los bombillos**, mide con las **3 pilas**.',
+        { meta: 'V', usa: ['V', 'b'], ini: foco(6, 2), frase: 'Si el voltaje se duplica, con el mismo circuito la corriente', ops: ['se duplica', 'no cambia', 'se reduce a la mitad'], va: 0 },
+        'Con la misma resistencia, la corriente sigue al voltaje: con el doble de voltios pasa el doble de amperios. Es la ley de Ohm: voltaje igual a corriente por resistencia.',
+        'No toques los bombillos ni los interruptores: cambia solo la pila y mide cada vez. Compara dos pilas donde una tenga el doble de voltios.'),
+      cir('Con la pila de **12 V** y **exactamente 3 bombillos** conectados, haz que la pila entregue **4.5 A**. Cuenta tu **último ensayo**.',
+        { meta: 'armar', usa: ['b'], ini: foco(12, 1), n: 3, I: 4.5 },
+        'Una rama con un solo bombillo lleva 3 A y otra con dos en serie lleva 1.5 A. En paralelo las corrientes se suman: 4.5 A.',
+        'Mide primero cuánto lleva una sola rama con uno, con dos y con tres bombillos. En paralelo las corrientes de las ramas se suman: busca cuáles dan lo que se pide.'),
+    ],
+  }, {
     world: 'icf-cn-movimiento', id: 'icf-lab-empuje', lab: true, title: 'Empujar y rozar', resumen: 'Cuatro misiones: fuerza neta, roce y aceleración.',
     ex: [
       empuje('La caja **ya se está moviendo**. Cambiando **solo el empuje**, ensaya uno **menor** que el roce, uno **igual** y uno **mayor**.',

@@ -8,7 +8,7 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v467';
+const VERSION = 'zuka-v468';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
@@ -17,9 +17,9 @@ const VERSION = 'zuka-v467';
 // al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
 // y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.2601c02614.js","js/paquetes/zuka-a2.9c3b7ccf73.js","js/paquetes/zuka-a3.edd129271b.js","js/paquetes/zuka-a4.d67f040993.js","js/paquetes/zuka-a5.c26cc72b20.js","js/paquetes/zuka-a6.54b3fee882.js"];
-const DIFERIDOS = ["js/paquetes/zuka-comun.19902caa69.js","js/paquetes/zuka-comun2.00cab9a0f2.js","js/paquetes/zuka-algebra.e64ed10caf.js","js/paquetes/zuka-trig.ef6189aba1.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.b81cc37f12.js","js/paquetes/zuka-euc.66840feb17.js","js/paquetes/zuka-preuda.257aaeebb4.js","js/paquetes/zuka-preicfes.f8820c835f.js","js/paquetes/zuka-preicfes2.6b9a7baed2.js"];
-const DATOS = ["js/paquetes/zuka-d-algebra.c04c36e771.js","js/paquetes/zuka-d-trig.26a1bc95f0.js","js/paquetes/zuka-d-calc.b7dc879e32.js","js/paquetes/zuka-d-geo.2a8dddbdb3.js","js/paquetes/zuka-d-euc.1a169c5355.js","js/paquetes/zuka-d-preuda.31acf2ccd4.js","js/paquetes/zuka-d-preicfes.281311ef78.js","js/paquetes/zuka-d-otros.c2122b90ab.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.2601c02614.js","js/paquetes/zuka-a2.d1f2ffd4c5.js","js/paquetes/zuka-a3.7172243037.js","js/paquetes/zuka-a4.d67f040993.js","js/paquetes/zuka-a5.c26cc72b20.js","js/paquetes/zuka-a6.54b3fee882.js"];
+const DIFERIDOS = ["js/paquetes/zuka-comun.34e0939b93.js","js/paquetes/zuka-comun2.00cab9a0f2.js","js/paquetes/zuka-algebra.e64ed10caf.js","js/paquetes/zuka-trig.ef6189aba1.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.b81cc37f12.js","js/paquetes/zuka-euc.66840feb17.js","js/paquetes/zuka-preuda.257aaeebb4.js","js/paquetes/zuka-preicfes.8f6020b01b.js","js/paquetes/zuka-preicfes2.e7b365236f.js","js/paquetes/zuka-preicfes3.766fd17dd5.js"];
+const DATOS = ["js/paquetes/zuka-d-algebra.c04c36e771.js","js/paquetes/zuka-d-trig.26a1bc95f0.js","js/paquetes/zuka-d-calc.b7dc879e32.js","js/paquetes/zuka-d-geo.2a8dddbdb3.js","js/paquetes/zuka-d-euc.1a169c5355.js","js/paquetes/zuka-d-preuda.31acf2ccd4.js","js/paquetes/zuka-d-preicfes.d028e4a499.js","js/paquetes/zuka-d-otros.c2122b90ab.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);

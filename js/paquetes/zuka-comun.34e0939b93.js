@@ -4847,8 +4847,9 @@ const LAB = (() => {
     const paso = ymax <= 4 ? 1 : ymax <= 8 ? 2 : ymax / 4;
     for (let v = 0; v <= ymax; v += paso) h += `<line class="lab-reja" x1="${X0 - 8}" y1="${Y(v)}" x2="${X1 + 8}" y2="${Y(v)}"/><text class="lab-lb" x="${X0 - 22}" y="${n(Y(v) + 4)}">${v}</text>`;
     for (const [v, t] of xs) h += `<text class="lab-lb" x="${X(v)}" y="${Y0 + 20}">${t}</text>`;
-    for (const p of puntos) h += `<circle class="lab-punto ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(Math.min(p.y, ymax))}" r="5"/>`;
-    return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de ${et} con ${puntos.length} ensayos"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
+    const con = puntos.filter(p => p.y != null);   // un ensayo sin valor (un cortocircuito) no tiene punto
+    for (const p of con) h += `<circle class="lab-punto ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(Math.min(p.y, ymax))}" r="5"/>`;
+    return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de ${et} con ${con.length} ${con.length === 1 ? 'punto' : 'puntos'}"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
   }
 
   // Gestos del aparato (dedo, ratón y teclado) sobre un SVG de ancho W y alto H. Cada asa:
@@ -4881,8 +4882,11 @@ const LAB = (() => {
     svg.onkeydown = ev => {
       if (ui.locked) return;
       // Dejar hundida Enter o la barra no repite la acción de un botón (llenaría el cuaderno); las flechas sí se repiten.
-      if (ev.repeat && (ev.key === 'Enter' || ev.key === ' ')) return ev.preventDefault();
       const [a, el] = cual(ev.target);
+      if (ev.repeat && (ev.key === 'Enter' || ev.key === ' ')) {
+        if (a) ev.stopPropagation();   // que tampoco le llegue a la lección
+        return ev.preventDefault();
+      }
       if (a?.tecla?.(ev.key, el)) { ev.preventDefault(); ev.stopPropagation(); }
     };
   }

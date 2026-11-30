@@ -253,7 +253,7 @@ test('entra a la app: kit común, archivo en orden y guía', () => {
 test('la respuesta de cada misión de los laboratorios se escribe como texto, no como fórmula que no se parte', () => {
   const texify = get(ctx, 'texify');
   const todas = C.units.flatMap(u => u.labs || []).flatMap(l => l.ex);
-  assert.equal(todas.length, 16);
+  assert.ok(todas.length >= 16);
   for (const x of todas) {
     const s = GAMES[x.game].grade(GAMES[x.game].solve(x.params), x.params).solution;
     assert.equal(texify(s), s, `${x.game} ${x.params.meta}: ${s}`);

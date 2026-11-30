@@ -335,7 +335,9 @@ cualquier `L(x) = R(x)`). Reutilizables:
   ancho). Hechos: `lab-pendulo` (Indagación Científica) y `lab-disolucion` (Gases y Disoluciones, plan
   `2026-11-30-laboratorio-disoluciones`, mismas solubilidades que las lecciones) y `lab-piston` (también Gases, antes que el de
   disoluciones; plan `2026-11-30-laboratorio-piston`: gas ideal con P = n·T/(500·V), la presión solo se ve al tocar «Medir») y
-  `lab-empuje` (Movimiento y Fuerzas, plan `2026-11-30-laboratorio-empuje`: roce μ·m·10, se empuja al tocar «Empujar 2 s»).
+  `lab-empuje` (Movimiento y Fuerzas, plan `2026-11-30-laboratorio-empuje`: roce μ·m·10, se empuja al tocar «Empujar 2 s»)
+  y `lab-circuito` (Electricidad, plan `2026-11-30-laboratorio-circuitos`: tres ramas de tres casillas, bombillos de 4 Ω; una
+  rama cerrada sin bombillo es cortocircuito). Con él queda completa la tanda 1 de la spec.
   Un botón del aparato actúa **al soltar un toque quieto** (apoyar el dedo para desplazar no cuenta) y el ensayo se anota de
   una vez; la animación solo muestra. Un
   mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL

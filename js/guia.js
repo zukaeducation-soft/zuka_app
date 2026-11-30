@@ -1785,6 +1785,11 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-circuito'] = [
+  ['drag', 'Lleva bombillos a las casillas (o tócalas) y de vuelta a la bandeja. Toca los interruptores.', {}],
+  ['tap', 'Toca «Medir»: la corriente se anota sola en el cuaderno.', {}],
+];
+
 GUIDES['lab-empuje'] = [
   ['drag', 'Arrastra la bolita de la flecha para el empuje; toca una caja (o un piso, si aparece).', {}],
   ['tap', 'Toca «Empujar 2 s»: el ensayo se anota solo en el cuaderno.', {}],
