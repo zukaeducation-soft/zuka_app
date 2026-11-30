@@ -11,6 +11,9 @@ curso y también se pueden solicitar impresos». La página ya lo anunciaba; fal
   en `privado.libro_del_curso` y en `librosDeCurso`).
 - Lo que ya se vendía aparte (paquetes de 4, libros dados desde el panel) sigue igual.
 
+**Aplicada en producción el 2026-11-30** (comprobado: 3 cuentas con el Preuniversitario pagado leen sus 4 libros, 2 con el Preicfes
+tendrán los 5 cuando se suban y publiquen; ninguna prueba gratuita los abre).
+
 ## Cómo
 
 - Migración `20261130000001_libros_con_el_curso.sql`: `libros.curso`; libros 5–9 del Preicfes (sin páginas ni publicar);
