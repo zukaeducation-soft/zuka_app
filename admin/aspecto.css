@@ -1,0 +1,193 @@
+/* Aspecto de los tableros de administración, gestores y docentes (spec 2026-11-30-tableros-aspecto; referencia: el panel
+   «Seguimiento institucional» que pasó el usuario): menú azul oscuro, fondo claro, tarjetas blancas con borde fino, cifras con
+   icono y tendencia y gráficas suaves. Va de último en las dos páginas; sus colores salen de estas variables. */
+:root body.admin {
+  --bg: #050a14; --bg2: #0a1120; --card: #0d1526; --card2: #14203a; --line: #1c2943; --ink: #e8eefc; --mute: #93a2c4;
+  --brand: #4a92ff; --on-brand: #06122b; --ok-ink: #34d399; --bad-ink: #fb7185; --boton: #e8eefc; --sobre-boton: #0b1530;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .35);
+  /* marca: el degradado del cerebro (tools/marca.js); t1 y t2 son los tonos para letra */
+  --z1: #3d8bff; --z2: #00b5fa; --z3: #00e0d0; --z4: #50f81c; --t1: #00b5fa; --t2: #50f81c; --tinta-grad: #04121f;
+}
+:root[data-theme="light"] body.admin {
+  --bg: #f5f7fb; --bg2: #ffffff; --card: #ffffff; --card2: #f1f4f9; --line: #e4e9f2; --ink: #0f172a; --mute: #5b6880;
+  --brand: #0057f0; --on-brand: #ffffff; --ok-ink: #047857; --bad-ink: #be123c; --boton: #0f172a; --sobre-boton: #ffffff;
+  --sombra: 0 1px 2px rgba(15, 23, 42, .05);
+  --z1: #0057f0; --z2: #0284c7; --z3: #00a184; --z4: #14a84a; --t1: #0050d8; --t2: #00795c; --tinta-grad: #ffffff;
+}
+body.admin { --display: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+body.admin :is(h1, h2, h3) { font-family: var(--display); letter-spacing: -.01em; }
+body.admin h1 { font-weight: 700; }
+
+/* ---- menú lateral: negro azulado en los dos temas, con la marca y el verde institucional en lo elegido ---- */
+body.admin .pn-side { --ink: #ffffff; --mute: #93a5cf; --card: #111c33; --card2: #172644; --line: rgba(255, 255, 255, .09); --brand: #4a92ff; --on-brand: #04121f;
+  background: #060c18; color: #c3cfea; border-color: var(--line); }
+body.admin .pn-brand { display: flex; align-items: center; gap: 11px; }
+.pn-marca { flex: none; width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+.pn-nom { display: grid; min-width: 0; line-height: 1.25; }
+.pn-nom b { font-size: 16px; font-weight: 700; letter-spacing: .22em; color: #fff; }
+body.admin .pn-brand .pn-nom > span { font-size: 12.5px; font-weight: 500; letter-spacing: 0; color: var(--mute); overflow: hidden; text-overflow: ellipsis; }
+body.admin .pn-nav a { color: #c3cfea; border-radius: 10px; }
+body.admin .pn-nav a .pn-i, body.admin .pn-nav a svg { color: currentColor; }
+body.admin .pn-nav a:hover { background: rgba(255, 255, 255, .05); color: #fff; }
+body.admin .pn-nav a.on, body.admin.portal.dentro .pn-nav a.on { background: #14213d; color: #fff; font-weight: 600; box-shadow: inset 3px 0 0 #50f81c; }
+body.admin .pn-nav a.on .pn-i { color: #50f81c; }
+body.admin .pn-nav small { color: var(--mute); }
+body.admin .pn-user .pn-mail { color: var(--mute); }
+body.admin .pn-side .link-btn, body.admin .pn-side .pn-app { color: #c3cfea; }
+/* la línea de la marca arriba de la página */
+body.admin.dentro .pn-view::before { content: ""; position: fixed; z-index: 7; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #0066ff, #00b5fa 30%, #00e0d0 55%, #50f81c); pointer-events: none; }
+.bi-grad { background: linear-gradient(90deg, var(--t1), var(--t2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.admin.portal .pv-hero h1 { width: fit-content; max-width: 100%; background: linear-gradient(90deg, var(--t1), var(--t2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .bi-grad, body.admin.portal .pv-hero h1 { background: none; color: CanvasText; } }
+
+/* ---- tarjetas ---- */
+body.admin .pn-view :is(.bx-c, .pn-card) { background: var(--card); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--sombra); }
+body.admin .pn-view :is(.bx-c, .pn-card) > header { align-items: flex-start; gap: 12px; }
+body.admin .pn-view :is(.bx-c, .pn-card) h2 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+body.admin .pn-view :is(.bx-c, .pn-card) > header small, body.admin .pn-view .bx-c header > div > small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--mute); }
+body.admin .pn-view .bx-c > header a { font-size: 13px; font-weight: 600; white-space: nowrap; }
+
+/* ---- cabecera de la página: antetítulo, título y filtros a la derecha ---- */
+.bi-cab { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.bi-cab > div:first-child { min-width: 0; }
+.bi-cab p { margin: 0 0 2px; font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+.bi-cab h1 { margin: 0; font-size: clamp(22px, 2.4vw, 27px); line-height: 1.2; }
+.bi-cab small { display: block; margin-top: 4px; font-size: 13px; color: var(--mute); }
+.bi-herr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.bi-herr .gs-sel { margin: 0; }
+body.admin .bi-herr select { min-height: 38px; padding: 0 30px 0 12px; border-radius: 10px; border: 1px solid var(--line); background-color: var(--card); color: var(--ink); font-size: 13.5px; font-weight: 600; }
+.bi-exp { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px; border-radius: 10px; background: var(--boton); color: var(--sobre-boton); font-size: 13.5px; font-weight: 600; }
+.bi-exp .pn-i { width: 16px; height: 16px; color: currentColor; }
+.bi-exp:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+body.admin .bi-seg { padding: 3px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+body.admin .bi-seg input:checked + span { background: var(--brand); color: var(--on-brand); box-shadow: none; }
+
+/* ---- cifras ---- */
+body.admin .bi-kpis { grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; }
+body.admin .bi-kpi { isolation: isolate; gap: 3px; padding: 16px 18px; border-radius: 14px; box-shadow: var(--sombra); }
+body.admin .bi-kpi::after { content: ""; position: absolute; z-index: -1; top: -34px; right: -28px; width: 104px; height: 104px; border-radius: 50%; background: color-mix(in srgb, var(--kc) 11%, transparent); }
+.bi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.bi-ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: color-mix(in srgb, var(--kc) 15%, transparent); color: var(--kc); }
+.bi-ico svg { width: 18px; height: 18px; }
+.bi-ico svg, .bi-ks svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body.admin .bi-top .bi-d { padding: 3px 9px; border-radius: 999px; font-size: 12px; background: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+body.admin .bi-top .bi-d.up { background: color-mix(in srgb, #10b981 17%, var(--card)); }
+body.admin .bi-top .bi-d.dn { background: color-mix(in srgb, #f43f5e 15%, var(--card)); }
+body.admin .bi-kt { font-size: 13px; font-weight: 500; }
+body.admin .bi-kt::before { content: none; }
+body.admin .bi-kpi > b { font-size: clamp(24px, calc(2.1 * var(--dvw, 1vw)), 29px); font-weight: 700; }
+body.admin .bi-kpi > b small { font-size: 15px; font-weight: 600; color: var(--mute); }
+body.admin .bi-ks { flex-wrap: nowrap; align-items: center; gap: 6px; }
+.bi-ks svg { flex: none; width: 14px; height: 14px; }
+
+/* ---- gráficas ---- */
+.bi-ley { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; font-size: 12.5px; color: var(--mute); }
+.bi-ley.centro { justify-content: center; }
+.bi-ley li { display: inline-flex; align-items: center; gap: 6px; }
+.bi-ley i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+body.admin .bi-area .ln { stroke-width: 2; }
+body.admin .bi-area .g { stroke-dasharray: none; }
+.bi-area .ref { fill: none; stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.bi-area .rt { fill: var(--mute); font-size: 10.5px; font-weight: 600; text-anchor: end; }
+.bi-pie { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding-top: 14px; border-top: 1px solid var(--line); }
+.bi-pie dt { font-size: 12.5px; color: var(--mute); }
+.bi-pie dd { margin: 2px 0 0; font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bi-radar { display: block; width: 100%; max-width: 400px; height: auto; margin: 0 auto; }
+.bi-radar .red { fill: none; stroke: var(--line); }
+.bi-radar .s { fill: color-mix(in srgb, var(--c) 20%, transparent); stroke: var(--c); stroke-width: 1.8; stroke-linejoin: round; }
+.bi-radar .s.p { fill: none; stroke-dasharray: 5 4; }
+.bi-radar text { fill: var(--mute); font-size: 11.5px; font-weight: 600; }
+.bi-niv { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.bi-niv li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; align-items: baseline; }
+.bi-niv span { font-size: 13px; font-weight: 600; }
+.bi-niv small { font-size: 12.5px; color: var(--mute); font-variant-numeric: tabular-nums; } .bi-niv small b { color: var(--ink); }
+.bi-niv i { grid-column: 1 / -1; display: block; height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 7%, transparent); overflow: hidden; }
+.bi-niv s { display: block; height: 100%; border-radius: 99px; background: var(--c); }
+.bi-frase { margin: 0; padding: 11px 13px; border-radius: 10px; background: var(--card2); font-size: 13px; color: var(--mute); } .bi-frase b { color: var(--ink); }
+.bi-cols { display: flex; align-items: flex-end; gap: 10px; min-height: 200px; overflow-x: auto; padding-top: 4px; }
+.bi-cols .col { flex: 1 0 44px; display: grid; justify-items: center; align-content: end; gap: 6px; min-width: 0; color: var(--ink); }
+.bi-cols b { font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bi-cols i { width: 100%; max-width: 54px; height: calc(var(--h) * 150px + 3px); border-radius: 7px 7px 2px 2px; background: var(--brand); }
+.bi-cols span { font-size: 12.5px; color: var(--mute); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-cols:has(.col.on) .col:not(.on) i { background: color-mix(in srgb, var(--brand) 35%, var(--card)); }
+.bi-cols button.col { cursor: pointer; border-radius: 8px; } .bi-cols button.col:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+body.admin .bi-cr i { aspect-ratio: auto; height: 26px; }
+
+/* ---- listas y tablas ---- */
+.bi-alertas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.bi-alertas li { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.bi-alertas li > span:not(.bi-chip):not(.pn-av) { display: grid; flex: 1; min-width: 0; }
+.bi-alertas a { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-alertas small { font-size: 12.5px; color: var(--mute); }
+.bi-chip { display: inline-block; padding: 3px 9px; border-radius: 8px; background: var(--card2); color: var(--ink); font-size: 12.5px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bi-chip.bien { background: color-mix(in srgb, #10b981 18%, var(--card)); color: var(--ok-ink); }
+.bi-chip.ojo { background: color-mix(in srgb, #f59e0b 20%, var(--card)); }
+.bi-chip.mal { background: color-mix(in srgb, #f43f5e 16%, var(--card)); color: var(--bad-ink); }
+.bi-rk td:first-child { width: 36px; color: var(--mute); font-weight: 700; }
+.bi-rk .gs-per { display: flex; align-items: center; gap: 10px; } .bi-rk a { color: var(--ink); font-weight: 600; }
+.bi-av { display: flex; align-items: center; gap: 8px; min-width: 140px; } .bi-av .bx-bar { flex: 1; }
+
+@media (max-width: 760px) {
+  .bi-herr { width: 100%; } .bi-herr .gs-sel { flex: 1 1 140px; } body.admin .bi-herr select { width: 100%; min-height: 44px; } .bi-exp { min-height: 44px; }
+  .bi-pie { grid-template-columns: minmax(0, 1fr); } .bi-pie > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+}
+
+/* ---- cabecera del componente (docente): la misma cabecera de página, sin la banda de color ---- */
+body.admin.portal .pv-hero { background: none; border-radius: 0; overflow: visible; color: var(--ink); }
+body.admin.portal .pv-arte { display: none; }
+body.admin.portal .pv-h { max-width: none; padding: 0; gap: 8px; }
+body.admin.portal .pv-sobre { font-size: 12px; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+body.admin.portal .pv-hero h1 { font: 700 clamp(22px, 2.4vw, 27px)/1.2 var(--display); letter-spacing: -.01em; }
+body.admin.portal .pv-frase { font-size: 14px; color: var(--mute); } body.admin.portal .pv-frase b { color: var(--ink); }
+body.admin.portal .pv-hero a { color: var(--brand); }
+body.admin.portal .pv-gs span { padding: 7px 15px; font-size: 13.5px; border-color: var(--line); background: var(--card); color: var(--mute); }
+body.admin.portal .pv-gs input:checked + span { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+body.admin.portal .pv-gs input:focus-visible + span { outline-color: var(--brand); }
+body.admin.portal .pv-hero .pd-sel-c select { border: 1px solid var(--line); background-color: var(--card); color: var(--ink); border-radius: 10px; font-size: 13.5px; }
+body.admin.portal .pv-hero option { color: var(--ink); background: var(--card); }
+body.admin.portal .pv-hero .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 13.5px; }
+body.admin.portal .pv-hero .btn.main { border-color: var(--boton); background: var(--boton); color: var(--sobre-boton) !important; }
+body.admin.portal .pv-hero :focus-visible { outline-color: var(--brand); }
+body.admin.portal .pd-vivo { border-radius: 12px; }
+body.admin .pn-view .pv-plano { border-radius: 12px; }
+@media (max-width: 600px) { body.admin.portal .pv-hero .btn { min-height: 44px; } }
+body.admin .bi-cab h1 { font-weight: 700; }
+
+/* ---- colores de la marca en las piezas ---- */
+body.admin .bi-kpi::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--kc), color-mix(in srgb, var(--kc) 25%, var(--z4))); }
+body.admin .bi-exp, body.admin.portal .pv-hero .btn.main { border: 0; background: linear-gradient(95deg, var(--z1), var(--t2)); color: var(--tinta-grad) !important; }
+body.admin .pn-view .btn.main:not(.peligro) { --c: var(--brand); }
+body.admin .bi-cols i { background: linear-gradient(180deg, var(--z2), var(--z1)); }
+body.admin .bi-cols:has(.col.on) .col:not(.on) i { background: color-mix(in srgb, var(--z1) 32%, var(--card)); }
+body.admin .pn-view :is(.bx-bar, .po-bar) > i { background: var(--bc, linear-gradient(90deg, var(--z1), var(--z3))); }
+
+/* ---- administración: portada, cifras en tarjetas y columnas con la marca ---- */
+body.admin .pn-view .ini-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+body.admin .pn-view .ini-hola p:first-child { font-size: 12px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; color: var(--mute); }
+body.admin .pn-view .ini-hola h1 { font: 700 clamp(22px, 2.4vw, 27px)/1.2 var(--display); }
+body.admin .pn-view .ini-ks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 14px; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
+body.admin .pn-view :is(.ini-k, .tb-kpi) { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 3px; align-content: start; justify-items: start; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: var(--sombra); color: var(--ink); text-align: left; }
+body.admin .pn-view :is(.ini-k, .tb-kpi)::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--kc, var(--z1)), color-mix(in srgb, var(--kc, var(--z1)) 25%, var(--z4))); }
+body.admin .pn-view :is(.ini-k, .tb-kpi)::after { content: ""; position: absolute; z-index: -1; top: -34px; right: -28px; width: 104px; height: 104px; border-radius: 50%; background: color-mix(in srgb, var(--kc, var(--z1)) 11%, transparent); }
+body.admin .pn-view .ini-k .bi-ico { margin-bottom: 8px; }
+body.admin .pn-view .ini-k > span { font-size: 13px; font-weight: 500; color: var(--mute); }
+body.admin .pn-view .ini-k > b { font: 700 clamp(22px, calc(1.9 * var(--dvw, 1vw)), 27px)/1.15 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+body.admin .pn-view .ini-k > small { font-size: 12.5px; color: var(--mute); }
+body.admin .pn-view .ini-k.mal > b { color: var(--bad-ink); }
+body.admin .pn-view :is(a.ini-k, .tb-kpi):hover { border-color: color-mix(in srgb, var(--kc, var(--z1)) 55%, var(--line)); }
+body.admin .pn-view .tb-kpi[aria-pressed="true"] { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+body.admin .pn-view .tb-kpi { padding-bottom: 40px; justify-items: start; } body.admin .pn-view .tb-chispa { bottom: 8px; }
+body.admin .pn-view .ini-meses i { background: linear-gradient(180deg, color-mix(in srgb, var(--z2) 45%, var(--card)), color-mix(in srgb, var(--z1) 45%, var(--card))); }
+body.admin .pn-view .ini-meses .h i { background: linear-gradient(180deg, var(--z2), var(--z1)); }
+body.admin .pn-view .pn-head h1 { font: 700 clamp(22px, 2.4vw, 27px)/1.2 var(--display); }
+/* en administración los trazos ocultos de la gráfica (cursor y punto) también se esconden */
+body.admin :is(.bi-area, .bi-area *, .bi-tip)[hidden] { display: none !important; }
+/* celular: las cifras de a dos, y cada selector con su renglón para que se lea entero */
+@media (max-width: 600px) {
+  body.admin .bi-kpis, body.admin .pn-view .ini-ks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body.admin .bi-kpi, body.admin .pn-view .ini-k { padding: 13px 12px; }
+  body.admin .bi-kpi > b { font-size: 23px; white-space: normal; }
+  body.admin .bi-ks { align-items: flex-start; } body.admin .bi-ks svg { margin-top: 2px; }
+  .bi-herr .gs-sel { flex: 1 1 100%; } .bi-herr .bi-seg { flex: 1 1 auto; justify-content: space-between; }
+}
+body.admin a.bi-kpi > b { color: var(--ink); }

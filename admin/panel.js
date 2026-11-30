@@ -260,14 +260,7 @@ function bxBarras(serie, u) {
 }
 // Inicio sobrio (pedido del 2026-11-26: compacto y que no parezca hecho por IA): un solo acento (--brand), color solo para estados
 // (ok, bad, gold), cifras en una franja, «Por atender» como lista junto a la gráfica.
-const iniK = (ir, v, t, sub, cls = '') => `<${ir ? `a href="${ir}"` : 'div'} class="ini-k${cls ? ` ${cls}` : ''}"><span>${t}</span><b>${v}</b><small>${sub}</small></${ir ? 'a' : 'div'}>`;
-// Barras por día con líneas de referencia; la última barra es hoy.
-function iniBarras(serie, u) {
-  const m = Math.max(1, ...serie.map(x => x.v)), p = 10 ** Math.floor(Math.log10(m)), tope = Math.ceil(m / p) * p, medio = serie[Math.floor(serie.length / 2)];
-  return `<div class="ini-graf"><div class="ini-eje" aria-hidden="true"><span>${tope.toLocaleString('es-CO')}</span><span>${(tope / 2).toLocaleString('es-CO')}</span><span>0</span></div>
-    <div class="ini-barras" style="--n:${serie.length}" role="img" aria-label="${serie.map(x => `${x.t}: ${x.v} ${u}`).join('; ')}">${serie.map((x, k) => `<i title="${x.t}: ${x.v.toLocaleString('es-CO')} ${u}" style="--h:${((100 * x.v) / tope).toFixed(1)}%"${k === serie.length - 1 ? ' class="hoy"' : x.v ? '' : ' class="cero"'}></i>`).join('')}</div>
-    <div class="ini-dias" aria-hidden="true"><span>${serie[0]?.t || ''}</span><span>${medio?.t || ''}</span><span>Hoy</span></div></div>`;
-}
+const iniK = (ir, v, t, sub, cls = '', ico2 = '', col = 'var(--z1)') => `<${ir ? `a href="${ir}"` : 'div'} class="ini-k${cls ? ` ${cls}` : ''}" style="--kc:${col}">${ico2 ? `<i class="bi-ico" aria-hidden="true">${biIco(ico2)}</i>` : ''}<span>${t}</span><b>${v}</b><small>${sub}</small></${ir ? 'a' : 'div'}>`;
 function vInicio() {
   carga(async () => { const [r, n, s] = await Promise.all([admin('resumen'), tiendaAdm('conteo').catch(() => null), instAdm('lista').catch(() => null)]); return { r, n, s }; }, ({ r, n, s }) => {
     pendientes(r.solicitudes); if (n) tiendaBadges(n);
@@ -278,20 +271,20 @@ function vInicio() {
     const urgen = atender.filter(x => x[1]).length, conAcceso = r.pago + r.prueba + r.vencidos;
     const tope = Math.max(1, ...r.por_curso.map(c => c.pago + c.prueba)), mesHoy = hoyD.slice(0, 7), meses = Array.from({ length: 6 }, (_, k) => { const d = new Date(Date.UTC(+mesHoy.slice(0, 4), +mesHoy.slice(5) - 6 + k, 1)).toISOString().slice(0, 7); return { mes: d, valor: ((r.ventas_mes || []).find(x => x.mes === d) || {}).valor || 0 }; }), hayVentas = meses.some(x => x.valor), queda = i => Math.max(0, Math.round((Date.parse(`${i.hasta}T00:00:00Z`) - Date.parse(`${hoyD}T00:00:00Z`)) / 864e5));
     const plata = v => (v >= 1e6 ? `$ ${(v / 1e6).toLocaleString('es-CO', { maximumFractionDigits: 1 })} M` : cop(v));
-    view.innerHTML = `<section class="ini-hero"><div class="ini-hola"><p>${saludo}, ${hoy}</p><h1>Así va Zuka hoy</h1><p class="ini-meta"><b>${r.usan_hoy}</b> ${r.usan_hoy === 1 ? 'estudiante entró' : 'estudiantes entraron'} hoy y ${urgen ? `<b>${urgen}</b> ${urgen === 1 ? 'frente' : 'frentes'} por atender` : 'nada por atender'}</p></div>
+    view.innerHTML = `<section class="ini-hero"><div class="ini-hola"><p>${saludo}, ${hoy}</p><h1>Así va <span class="bi-grad">Zuka</span> hoy</h1><p class="ini-meta"><b>${r.usan_hoy}</b> ${r.usan_hoy === 1 ? 'estudiante entró' : 'estudiantes entraron'} hoy y ${urgen ? `<b>${urgen}</b> ${urgen === 1 ? 'frente' : 'frentes'} por atender` : 'nada por atender'}</p></div>
         <div class="pn-acc"><form class="ini-buscar" data-buscar role="search"><svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg><input type="search" placeholder="Buscar estudiante" aria-label="Buscar estudiante"></form>
           <a class="btn ghost" href="#tablero">Tablero completo</a><button class="btn main" type="button" data-gen>Crear código</button></div></section>
       ${falta ? '<a class="pn-aviso" href="#ajustes">Falta el número de WhatsApp: sin él, la app no puede ofrecer pedir códigos ni comprar. Ponlo en Ajustes.</a>' : ''}
       <div class="bx">
         <nav class="ini-ks s12" aria-label="Cifras principales">
-          ${iniK('#estudiantes', r.pago.toLocaleString('es-CO'), 'Con plan activo', conAcceso ? `${pct(r.pago, conAcceso)} de los que tienen acceso` : 'Aún nadie con acceso')}
-          ${iniK('#estudiantes', r.prueba.toLocaleString('es-CO'), 'En prueba', 'Probando sin pagar')}
-          ${iniK('#estudiantes', r.vencidos.toLocaleString('es-CO'), 'Plan vencido', r.vencidos ? 'Para recuperar' : 'Ninguno', r.vencidos ? 'mal' : '')}
-          ${iniK('#ventas', plata(r.ventas_30), 'Ventas en 30 días', `${r.pagos_30} ${r.pagos_30 === 1 ? 'pago' : 'pagos'}`)}
-          ${iniK('#codigos', r.codigos_libres.toLocaleString('es-CO'), 'Códigos sin estrenar', 'Listos para vender')}
-          ${iniK('#tablero', r.usan_hoy.toLocaleString('es-CO'), 'Entraron hoy', `${r.usan_7} en 7 días`)}
+          ${iniK('#estudiantes', r.pago.toLocaleString('es-CO'), 'Con plan activo', conAcceso ? `${pct(r.pago, conAcceso)} de los que tienen acceso` : 'Aún nadie con acceso', '', 'usuarios', 'var(--z1)')}
+          ${iniK('#estudiantes', r.prueba.toLocaleString('es-CO'), 'En prueba', 'Probando sin pagar', '', 'libro', 'var(--z2)')}
+          ${iniK('#estudiantes', r.vencidos.toLocaleString('es-CO'), 'Plan vencido', r.vencidos ? 'Para recuperar' : 'Ninguno', r.vencidos ? 'mal' : '', 'alerta', 'var(--gold)')}
+          ${iniK('#ventas', plata(r.ventas_30), 'Ventas en 30 días', `${r.pagos_30} ${r.pagos_30 === 1 ? 'pago' : 'pagos'}`, '', 'copa', 'var(--z4)')}
+          ${iniK('#codigos', r.codigos_libres.toLocaleString('es-CO'), 'Códigos sin estrenar', 'Listos para vender', '', 'entrar', 'var(--z3)')}
+          ${iniK('#tablero', r.usan_hoy.toLocaleString('es-CO'), 'Entraron hoy', `${r.usan_7} en 7 días`, '', 'reloj', 'var(--z2)')}
         </nav>
-        <section class="bx-c s8"><header><h2>Minutos de estudio por día</h2><small>${r.lecciones_7} lecciones y ${pct(r.aciertos_7, r.ejercicios_7)} de aciertos en 7 días</small></header>${r.serie.some(x => x.minutos) ? iniBarras(r.serie.map(x => ({ t: diaCorto(x.dia), v: x.minutos })), 'min') : '<p class="bx-vacio">Aún no hay tiempo de estudio.</p>'}</section>
+        <section class="bx-c s8"><header><h2>Minutos de estudio por día</h2><small>Últimos ${r.serie.length} días</small></header>${r.serie.some(x => x.minutos) ? `${biArea(r.serie.map(x => ({ k: diaCorto(x.dia), v: x.minutos, t: `${diaCorto(x.dia)}|${x.minutos.toLocaleString('es-CO')} min` })), { nombres: ['Minutos'] })}<dl class="bi-pie"><div><dt>Lecciones en 7 días</dt><dd>${r.lecciones_7.toLocaleString('es-CO')}</dd></div><div><dt>Aciertos en 7 días</dt><dd>${pct(r.aciertos_7, r.ejercicios_7)}</dd></div><div><dt>Entraron en 7 días</dt><dd>${r.usan_7.toLocaleString('es-CO')}</dd></div></dl>` : '<p class="bx-vacio">Aún no hay tiempo de estudio.</p>'}</section>
         <section class="bx-c s4 ini-pend"><header><h2>Por atender</h2><small>${urgen ? `${urgen} con pendientes` : !n ? 'Sin datos de la tienda' : 'Todo al día'}</small></header>
           <ul>${atender.map(([k, c, t, d]) => `<li><a href="#${k}"${c ? ' class="urge"' : ''}><span class="ini-pi">${ico(k)}</span><span><b>${t}</b><small>${d}</small></span><em>${c ?? '—'}</em></a></li>`).join('')}</ul></section>
         <section class="bx-c s8"><header><h2>Instituciones</h2><a href="#instituciones">${vig.length} vigentes de ${is.length}</a></header>${is.length ? `<table class="bx-t"><thead><tr><th>Institución</th><th>Cupos</th><th>Entraron</th><th>Esta semana</th><th>Contrato</th><th></th></tr></thead><tbody>${is.map(i => `<tr><td class="bx-w"><b>${esc(i.nombre)}</b><small>${esc([i.ciudad, nombres(i.cursos)].filter(Boolean).join(', '))}</small></td><td data-l="Cupos">${bxAro(i.cupos ? i.usados / i.cupos : 0, `${i.usados}`)}<small>de ${i.cupos}</small></td><td data-l="Entraron" class="bx-w">${bxBar(i.usados ? i.entraron / i.usados : 0)}<small>${i.entraron} de ${i.usados}</small></td><td data-l="Esta semana">${i.activos_7}</td><td data-l="Contrato"><span class="bx-pill ${i.estado === 'pausa' || i.desde > hoyD || (i.vigente && queda(i) <= 30) ? 'aviso' : i.vigente ? 'ok' : 'mal'}">${i.estado === 'pausa' ? 'En pausa' : i.desde > hoyD ? `Empieza el ${fechaCorta(`${i.desde}T12:00:00-05:00`)}` : i.vigente ? `${queda(i)} días` : 'Vencido'}</span></td><td><a class="btn small ghost" href="../instituciones/portal/?i=${i.id}" target="_blank" rel="noopener">Portal</a></td></tr>`).join('')}</tbody></table>` : `<p class="bx-vacio">Aún no hay instituciones con contrato.${s ? '' : ' (No se pudo consultar.)'}</p>`}</section>
@@ -302,6 +295,7 @@ function vInicio() {
       <p class="pn-count">Las cifras cuentan estudiantes, no cuentas administradoras.</p>`;
     $('[data-gen]', view).onclick = () => dlgCodigo();
     $('[data-buscar]', view).onsubmit = e => { e.preventDefault(); fil.q = $('input', e.target).value.trim(); location.hash = 'estudiantes'; };
+    $$('.bx-c', view).filter(x => x.querySelector('[data-tip]')).forEach(x => biWire(x));
   });
 }
 // Ventas de los últimos seis meses: columnas con su mes; el mes en curso resaltado.

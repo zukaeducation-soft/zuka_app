@@ -10,9 +10,9 @@ const panel = read('admin/panel.js');
 const ini = panel.slice(panel.indexOf('function vInicio'), panel.indexOf('const filas = () =>'));
 const css = read('admin/bento.css');
 
-test('inicio: sin arcoíris de colores ni cuadros de icono rellenos', () => {
-  assert.doesNotMatch(ini, /#[0-9a-f]{6}/i, 'ningún color fijo: el acento es --brand y los estados usan ok / bad / gold');
-  assert.doesNotMatch(ini, /bx-atajos|bxK\(/, 'ni la fila de atajos de colores ni los indicadores con icono de color');
+test('inicio: los colores salen de la marca (variables), nunca fijos, y sin la fila vieja de atajos', () => {
+  assert.doesNotMatch(ini, /#[0-9a-f]{6}/i, 'ningún color fijo: la marca (--z1…) y los estados');
+  assert.doesNotMatch(ini, /bx-atajos|bxK\(/, 'sin la fila de atajos de colores');
 });
 
 test('inicio: las cifras van en una sola franja partida por líneas finas', () => {
@@ -31,8 +31,8 @@ test('inicio: buscador de estudiantes que lleva a la lista con el texto puesto',
   assert.match(ini, /fil\.q = [^;]+; location\.hash = 'estudiantes'/);
 });
 
-test('inicio: la gráfica marca hoy y tiene líneas de referencia', () => {
-  assert.match(panel, /function iniBarras/);
-  assert.match(css, /\.ini-barras i\.hoy/);
-  assert.match(css, /\.ini-graf/);
+test('inicio: los minutos salen en la gráfica suave, con su resumen debajo y la lectura al pasar el puntero', () => {
+  assert.match(ini, /biArea\(/); assert.match(ini, /class="bi-pie"/); assert.match(ini, /biWire\(/);
+  assert.doesNotMatch(panel, /function iniBarras/);
+  assert.equal((ini.match(/'var\(--z[1-4]\)'/g) || []).length >= 4, true, 'cada cifra con un color de la marca');
 });

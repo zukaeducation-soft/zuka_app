@@ -372,6 +372,8 @@ Spec `2026-11-25-instituciones`, pruebas `tests/instituciones.test.js`. `/instit
 `js/instituciones.js`, metas del estudiante en `js/metas.js`. La base es `supabase/migrations/20261125000001_instituciones.sql`
 (aplicada el 2026-11-25; se prueba antes con pglite). El acceso por contrato no se copia a `accesos`: lo mira `privado.puede`.
 
+**Aspecto de los tableros** (2026-11-30, spec `2026-11-30-tableros-aspecto`): administración, gestor y docente usan `admin/aspecto.css` (va de último; menú oscuro con la marca, colores `--z1`…`--z4` en claro y oscuro) y las piezas de `admin/bi.js`. Una pantalla nueva ahí toma el aspecto sola; al cambiar esos archivos, subir su `?v=` en los dos `index.html`.
+
 ## Interfaz compacta en computador
 
 Desde 1000 px la app va con `zoom` en `body` (0.8 desde 1200 px; la landing no; spec `2026-11-25-interfaz-compacta`, pruebas
