@@ -330,8 +330,10 @@ cualquier `L(x) = R(x)`). Reutilizables:
   califica la conclusión **y** que los ensayos sean justos (solo cambia una cosa). No es un ejercicio de lección: `PI_LABS`
   (`js/courses/preicfes-labs.js`) cuelga en `unit.labs`, sale como tarjeta al final del camino del mundo y se abre con `startLesson`
   (`lab: true`, sin video; candado del primer nivel del mundo en `llave`: todo lo que mire candados usa `l.llave || l.id`). Kit
-  `js/games/lab-kit.js` (`LAB.justa`, `ruido`, `cuadernoHTML`, `graficaSVG`); el primero es `lab-pendulo` (mundo Indagación
-  Científica). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
+  `js/games/lab-kit.js`: `LAB.juego(nombre, d)` pone estado, calificación, cuaderno, gráfica, conclusión y corrección (misión sin
+  `ops` = armar algo, cuenta el último ensayo) y `LAB.asas` los gestos; cada laboratorio pone modelo y aparato (SVG de 340 de
+  ancho). Hechos: `lab-pendulo` (Indagación Científica) y `lab-disolucion` (Gases y Disoluciones, plan
+  `2026-11-30-laboratorio-disoluciones`, mismas solubilidades que las lecciones). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
   y desde el 2026-03-29 sus simulaciones no admiten uso comercial sin acuerdo).
 
 ## Evaluaciones de fin de unidad

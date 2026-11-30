@@ -69,7 +69,7 @@ test('el laboratorio cuelga del mundo de Indagación, con cuatro misiones comple
     assert.ok(x.q.length > 30 && x.hint.length > 40 && x.explain.length > 40, x.params.meta);
   }
   for (const u of C.units) for (const les of u.lessons) assert.equal(les.ex.length, 7, les.id);
-  assert.equal(C.units.filter(u => u.labs?.length).length, 1);
+  assert.equal(C.units.flatMap(u => u.labs || []).filter(x => x.id === l.id).length, 1, 'en un solo mundo');
   assert.equal(buildQueue(l).map(t => t.k).join(), 'ex,ex,ex,ex', 'sin video');
 });
 

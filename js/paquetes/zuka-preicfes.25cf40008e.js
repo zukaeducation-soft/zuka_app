@@ -1442,12 +1442,11 @@ GAMES['caso-nuevo'] = LEC.drop('caso-nuevo', {
 // regla, se cuelga una pesa, se hala y se suelta; cada vaivén se anota en el cuaderno y su punto sale en la gráfica. Las
 // misiones piden concluir con ensayos justos (solo cambia una cosa) o armar un péndulo con un período dado.
 // Estado: { ensayos: [{ L, m, g }], concluye: índice | null }. params: { meta: 'm' | 'L' | 'g' | 'reloj', usa, ini, frase,
-// ops, va } y en 'reloj' { lo, hi }. Va después de lab-kit.js.
+// ops, va } y en 'reloj' { g, lo, hi }. Va después de lab-kit.js.
 const PENDULO = (() => {
   const G = { tierra: 9.8, marte: 3.7, luna: 1.6 };
   const LUGAR = { tierra: 'Tierra', marte: 'Marte', luna: 'Luna' };
   const EN = { tierra: 'en la Tierra', marte: 'en Marte', luna: 'en la Luna' };
-  const anota = (ensayos, e) => [...ensayos, { ...e }];   // el cuaderno no borra nada solo
   const LARGOS = Array.from({ length: 19 }, (_, i) => (i + 2) / 10);   // 0.2 a 2.0 m
   const MASAS = [50, 100, 200, 400];
   const ANGULO = 15 * Math.PI / 180;   // siempre se suelta desde aquí
@@ -1479,38 +1478,37 @@ const PENDULO = (() => {
     return `Con una cuerda de ${e.L.toFixed(1)} m ${EN[e.g]} el péndulo tarda ${mide(ensayos, 0).toFixed(2)} s.`;
   };
 
-  return { G, LUGAR, LARGOS, MASAS, ANGULO, COSA, periodo, mide, anota, grupo, justa, enRango, solucion, texto };
-})();
+  const usaG = p => p.usa.includes('g');
+  const columnas = p => ['cuerda', 'pesa', ...(usaG(p) ? ['lugar'] : []), 'período'];
+  const celdas = (ensayos, i, p) => {
+    const e = ensayos[i];
+    return [`${e.L.toFixed(1)} m`, `${e.m} g`, ...(usaG(p) ? [LUGAR[e.g]] : []), `<b>${mide(ensayos, i).toFixed(2)} s</b>`];
+  };
+  function grafica(ensayos, p) {
+    const xs = p.meta === 'm' ? MASAS.map((m, i) => [i, `${m} g`])   // las pesas, a distancias iguales: no se enciman
+      : p.meta === 'g' ? Object.keys(G).map((k, i) => [i, LUGAR[k]]) : [0.2, 0.6, 1, 1.4, 1.8].map(v => [v, `${v.toFixed(1)} m`]);
+    if (p.meta === 'L' || p.meta === 'reloj') xs.push([2, '']);
+    const x = e => (p.meta === 'm' ? MASAS.indexOf(e.m) : p.meta === 'g' ? Object.keys(G).indexOf(e.g) : e.L);
+    return { xs, ymax: usaG(p) ? 8 : 4, et: 'período (s)', banda: p.meta === 'reloj' ? [p.lo, p.hi] : null,
+      puntos: ensayos.map((e, i) => ({ x: x(e), y: mide(ensayos, i) })) };
+  }
 
-XG.juego('lab-pendulo', {
-  ini: () => ({ ensayos: [], concluye: null }),
-  listo: (s, p) => (p.meta === 'reloj' ? s.ensayos.length > 0 : s.ensayos.length >= 3 && s.concluye != null),
-  ok: (s, p) => (p.meta === 'reloj' ? !!s.ensayos.length && PENDULO.enRango(s.ensayos[s.ensayos.length - 1], p)
-    : s.concluye === p.va && PENDULO.justa(s.ensayos, p.meta)),
-  sol: p => PENDULO.solucion(p),
-  texto: p => PENDULO.texto(p),
-  monta(stage, p, ui) {
-    const P = PENDULO, W = 340, H = 262, PX = 176, PY = 20, M = 108, RX = 44;   // M: píxeles por metro
-    const usaG = p.usa.includes('g');
-    const act = { ...p.ini };   // lo que está puesto en el aparato
-    let ang = 0, marcha = null, dedo = null, marcadas = [];
-    stage.innerHTML = `<div class="lab-mesa"><svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Péndulo"></svg></div>
-      ${usaG ? '<div class="lab-lugares" role="group" aria-label="Lugar"></div>' : ''}
-      <div class="lab-cuaderno"><div class="lab-cab"><b>Cuaderno</b><button type="button" class="lab-borra">Borrar</button></div><div class="lab-filas"></div></div>
-      <div class="lab-lamina"></div>
-      ${p.meta === 'reloj' ? '' : '<div class="lab-concluye"></div>'}`;
-    const svg = stage.querySelector('.lab-svg'), lugares = stage.querySelector('.lab-lugares'), filas = stage.querySelector('.lab-filas');
-    const lamina = stage.querySelector('.lab-lamina'), concluye = stage.querySelector('.lab-concluye'), borra = stage.querySelector('.lab-borra');
+  // El aparato: la regla con su marca, las pesas, el lugar y el péndulo que se hala y se suelta.
+  function aparato(mesa, { p, ui, anota, nota }) {
+    const W = 340, H = 262, PX = 176, PY = 20, M = 108, RX = 44;   // M: píxeles por metro
+    const act = { ...p.ini };   // lo que está puesto
+    let ang = 0, marcha = null;
+    mesa.innerHTML = `<svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Péndulo"></svg>
+      ${usaG(p) ? '<div class="lab-lugares" role="group" aria-label="Lugar"></div>' : ''}`;
+    const svg = mesa.querySelector('.lab-svg'), lugares = mesa.querySelector('.lab-lugares');
     // La escena se arma una vez; al moverse solo cambian sus atributos.
-    const tope = (M * 2);
-    let regla = `<line class="lab-regla" x1="${RX}" y1="${PY}" x2="${RX}" y2="${PY + tope}"/>`;
+    let regla = `<line class="lab-regla" x1="${RX}" y1="${PY}" x2="${RX}" y2="${PY + M * 2}"/>`;
     for (let k = 0; k <= 10; k++) {
       const y = PY + k * 0.2 * M;
       regla += `<line class="lab-regla" x1="${RX - (k % 2 ? 3 : 6)}" y1="${y}" x2="${RX}" y2="${y}"/>`;
       if (k && !(k % 2)) regla += `<text class="lab-lb" x="${RX - 20}" y="${y + 4}">${(k * 0.2).toFixed(1)}</text>`;
     }
-    const pesaY = i => 78 + i * 46;
-    const pesas = P.MASAS.map((m, i) => `<g class="lab-pesa" role="button" tabindex="0" data-m="${m}" transform="translate(308 ${pesaY(i)})" aria-label="Colgar la pesa de ${m} gramos">
+    const pesas = MASAS.map((m, i) => `<g class="lab-pesa" role="button" tabindex="0" data-m="${m}" transform="translate(308 ${78 + i * 46})" aria-label="Colgar la pesa de ${m} gramos">
       <rect class="lab-toque" x="-26" y="-22" width="52" height="44"/><path class="lab-hierro" d="M-6 -13 h12 v5 h7 l7 22 h-40 l7 -22 h7 z"/><text x="0" y="9">${m}</text></g>`).join('');
     svg.innerHTML = `<rect class="lab-viga" x="${PX - 62}" y="${PY - 12}" width="124" height="10" rx="3"/>${regla}
       <g class="lab-cuerdaje"><path class="lab-guia"/><circle class="lab-fantasma"/></g>
@@ -1518,7 +1516,7 @@ XG.juego('lab-pendulo', {
       <g class="lab-bola" role="button" tabindex="0"><circle class="lab-toque" r="26"/><circle class="lab-masa"/></g>
       <g class="lab-tope" role="slider" tabindex="0" aria-label="Largo de la cuerda en metros" aria-valuemin="0.2" aria-valuemax="2"><rect class="lab-toque" x="-30" y="-20" width="56" height="40"/><path class="lab-marca" d="M0 0 l9 -9 h22 v18 h-22 z"/></g>
       <text class="lab-largo" x="${RX + 44}" y="0"></text>${pesas}
-      <text class="lab-crono" x="${W - 6}" y="16"></text><text class="lab-unidad" x="308" y="46">pesas (g)</text><text class="lab-unidad" x="${RX + 4}" y="${PY + tope + 20}">cuerda (m)</text>`;
+      <text class="lab-crono" x="${W - 6}" y="16"></text><text class="lab-unidad" x="308" y="46">pesas (g)</text><text class="lab-unidad" x="${RX + 4}" y="${PY + M * 2 + 20}">cuerda (m)</text>`;
     const q = s => svg.querySelector(s);
     const cuerda = q('.lab-cuerda'), bola = q('.lab-bola'), masa = q('.lab-masa'), marca = q('.lab-tope'), largo = q('.lab-largo');
     const guia = q('.lab-guia'), fantasma = q('.lab-fantasma'), crono = q('.lab-crono');
@@ -1529,8 +1527,8 @@ XG.juego('lab-pendulo', {
       cuerda.setAttribute('x2', x); cuerda.setAttribute('y2', y);
       bola.setAttribute('transform', `translate(${x} ${y})`);
     }
-    function aparato() {
-      const [gx, gy] = donde(P.ANGULO), r = radio(act.m), y = PY + act.L * M;
+    function dibuja() {
+      const [gx, gy] = donde(ANGULO), r = radio(act.m), y = PY + act.L * M;
       masa.setAttribute('r', r); fantasma.setAttribute('cx', gx); fantasma.setAttribute('cy', gy); fantasma.setAttribute('r', r);
       guia.setAttribute('d', `M${PX} ${PY - 2} L${gx} ${gy}`);
       marca.setAttribute('transform', `translate(${RX} ${y})`); marca.setAttribute('aria-valuenow', act.L);
@@ -1538,66 +1536,38 @@ XG.juego('lab-pendulo', {
       largo.setAttribute('y', y + 4); largo.textContent = `${act.L.toFixed(1)} m`;
       bola.setAttribute('aria-label', `Soltar el péndulo: pesa de ${act.m} gramos, cuerda de ${act.L.toFixed(1)} metros`);
       svg.querySelectorAll('.lab-pesa').forEach(g => g.classList.toggle('on', +g.dataset.m === act.m));
-      if (lugares) lugares.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.g === act.g); b.setAttribute('aria-pressed', b.dataset.g === act.g); });
+      lugares?.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.g === act.g); b.setAttribute('aria-pressed', b.dataset.g === act.g); });
       mueve();
     }
-    function cuaderno() {
-      const s = ui.s, cols = [['L', 'cuerda'], ['m', 'pesa'], ...(usaG ? [['g', 'lugar']] : []), ['T', 'período']];
-      const T = s.ensayos.map((_, i) => P.mide(s.ensayos, i));
-      filas.innerHTML = LAB.cuadernoHTML(cols, s.ensayos.map((e, i) => ({ cls: marcadas.includes(i) ? 'on' : '',
-        celdas: [`${e.L.toFixed(1)} m`, `${e.m} g`, ...(usaG ? [P.LUGAR[e.g]] : []), `<b>${T[i].toFixed(2)} s</b>`] })));
-      if (!marcadas.length) filas.scrollTop = filas.scrollHeight;
-      const eje = p.meta === 'm' ? P.MASAS.map((m, i) => [i, `${m} g`])   // las pesas, a distancias iguales: no se enciman
-        : p.meta === 'g' ? Object.keys(P.G).map((k, i) => [i, P.LUGAR[k]]) : [0.2, 0.6, 1, 1.4, 1.8].map(v => [v, `${v.toFixed(1)} m`]);
-      if (p.meta === 'L' || p.meta === 'reloj') eje.push([2, '']);
-      const x = e => (p.meta === 'm' ? P.MASAS.indexOf(e.m) : p.meta === 'g' ? Object.keys(P.G).indexOf(e.g) : e.L);
-      lamina.innerHTML = LAB.graficaSVG({ xs: eje, ymax: usaG ? 8 : 4, et: 'período (s)', banda: p.meta === 'reloj' ? [p.lo, p.hi] : null,
-        puntos: s.ensayos.map((e, i) => ({ x: x(e), y: T[i], cls: marcadas.includes(i) ? 'on' : '' })) });
-      borra.hidden = !s.ensayos.length || ui.locked;
-    }
-    // La frase se arma una vez y después solo cambia: así el foco del teclado se queda en la ficha escogida.
-    if (concluye) concluye.innerHTML = `<p>${p.frase} <span class="lab-hueco" aria-live="polite">…</span></p>
-      <div class="lab-opciones">${p.ops.map((o, i) => `<button type="button" class="xp-chip" data-i="${i}" aria-pressed="false">${o}</button>`).join('')}</div>`;
-    function frase() {
-      if (!concluye) return;
-      const c = ui.s.concluye, hueco = concluye.querySelector('.lab-hueco');
-      hueco.textContent = c == null ? '…' : p.ops[c];
-      hueco.classList.toggle('puesto', c != null);
-      concluye.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', c === i); b.setAttribute('aria-pressed', c === i); b.disabled = ui.locked; });
-    }
-    const pinta = () => { cuaderno(); frase(); };
-    const nota = t => ui.nota(t);
     // El vaivén: dos idas y vueltas a su ritmo real; al completar la primera se anota. No hay que atrapar nada.
     const quieto = () => typeof xpStill === 'function' && xpStill();
     function detiene() { if (marcha) cancelAnimationFrame(marcha.id); marcha = null; ang = 0; mueve(); }
-    function anota() {
+    function apunta() {
       if (!marcha || marcha.anotado) return;
       marcha.anotado = true;
-      const ensayos = P.anota(ui.s.ensayos, marcha.e);
-      ui.set({ ...ui.s, ensayos });
-      crono.textContent = `${P.mide(ensayos, ensayos.length - 1).toFixed(2)} s`;
+      const ensayos = anota(marcha.e);
+      crono.textContent = `${mide(ensayos, ensayos.length - 1).toFixed(2)} s`;
       XS.tick(ensayos.length);
       nota('Anotado. Cambia lo que quieras probar y suelta otra vez.');
-      cuaderno();
     }
     function suelta(lado = 1) {   // 1 hacia la derecha, -1 hacia la izquierda
       if (ui.locked || marcha) return;
-      const e = { ...act }, T = P.periodo(e.L, P.G[e.g]);
+      const e = { ...act }, T = periodo(e.L, G[e.g]);
       marcha = { e, anotado: false, id: 0 };
-      if (quieto()) { anota(); return detiene(); }
+      if (quieto()) { apunta(); return detiene(); }
       let t0 = null;
       nota('Midiendo una ida y vuelta… toca la pesa para anotar ya.');
       const paso = t => {
         if (!marcha) return;
         t0 ??= t;
         const s = (t - t0) / 1000;
-        ang = lado * P.ANGULO * Math.cos(2 * Math.PI * s / T); mueve();
+        ang = lado * ANGULO * Math.cos(2 * Math.PI * s / T); mueve();
         if (!marcha.anotado) crono.textContent = `${Math.min(s, T).toFixed(2)} s`;
-        if (s >= T) anota();
+        if (s >= T) apunta();
         if (s >= 2 * T) return detiene();
         marcha.id = requestAnimationFrame(paso);
       };
-      ang = lado * P.ANGULO; mueve();
+      ang = lado * ANGULO; mueve();
       marcha.id = requestAnimationFrame(paso);
     }
     ui.limpia(() => { if (marcha) cancelAnimationFrame(marcha.id); marcha = null; });
@@ -1606,85 +1576,295 @@ XG.juego('lab-pendulo', {
       if (ui.locked) return;
       if (marcha && !marcha.anotado) nota('Cambiaste el péndulo antes de completar la ida y vuelta: ese ensayo no se anotó.');
       detiene();
-      Object.assign(act, cambio); crono.textContent = ''; aparato();
+      Object.assign(act, cambio); crono.textContent = ''; dibuja();
     }
-    // Sobre la escena se puede desplazar la lección; solo al agarrar la marca o la pesa el dedo es del aparato.
-    svg.addEventListener('touchstart', ev => { if (!ui.locked && ev.target.closest('.lab-tope, .lab-bola')) ev.preventDefault(); }, { passive: false });
-    const punto = ev => { const r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
-    const aLargo = y => P.LARGOS[Math.max(0, Math.min(P.LARGOS.length - 1, Math.round((y - PY) / M * 10) - 2))];
-    svg.onpointerdown = ev => {
-      if (ui.locked || dedo) return;
-      const en = ev.target.closest('.lab-tope, .lab-bola, .lab-pesa');
-      if (!en) return;
-      const [x, y] = punto(ev);
-      if (en.classList.contains('lab-pesa')) { ev.preventDefault(); return pon({ m: +en.dataset.m }); }   // sin recuadro de foco al tocar
-      if (en === bola && marcha) { anota(); return detiene(); }
-      dedo = { id: ev.pointerId, en, x, y };
-      try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
-      svg.classList.add('drag'); ev.preventDefault();
-      if (en === marca) pon({});
-    };
-    svg.onpointermove = ev => {
-      if (!dedo || dedo.id !== ev.pointerId || ui.locked) return;
-      const [x, y] = punto(ev);
-      if (dedo.en === marca) { const L = aLargo(y); if (L !== act.L) { pon({ L }); XS.tick(L * 10); } }
-      else { ang = Math.max(-P.ANGULO, Math.min(P.ANGULO, Math.atan2(x - PX, Math.max(8, y - PY)))); mueve(); }
-    };
-    const deja = (ev, cancelado) => {
-      if (!dedo || dedo.id !== ev.pointerId) return;
-      const d = dedo; dedo = null; svg.classList.remove('drag');
-      if (d.en !== bola || ui.locked) return;
-      const [x, y] = punto(ev), lejos = x - d.x;
-      ang = 0; mueve();
-      // Halar hacia un lado, o tocar la pesa sin moverla, suelta desde los 15° de ese lado.
-      if (!cancelado && (Math.abs(lejos) > 6 || Math.hypot(lejos, y - d.y) < 4)) suelta(lejos < -6 ? -1 : 1);
-    };
-    svg.onpointerup = ev => deja(ev, false);
-    svg.onpointercancel = ev => deja(ev, true);
-    svg.onkeydown = ev => {
-      if (ui.locked) return;
-      const en = ev.target.closest('.lab-tope, .lab-bola, .lab-pesa'), tecla = ev.key;
-      if (!en) return;
-      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[tecla], i = P.LARGOS.indexOf(act.L);
-      if (en === marca && k) pon({ L: P.LARGOS[Math.max(0, Math.min(P.LARGOS.length - 1, i + k))] });
-      else if (tecla === 'Enter' || tecla === ' ') { if (en === bola) { if (marcha) { anota(); detiene(); } else suelta(); } else if (en !== marca) pon({ m: +en.dataset.m }); }
-      else return;
-      ev.preventDefault(); ev.stopPropagation();
-    };
+    const aLargo = y => LARGOS[Math.max(0, Math.min(LARGOS.length - 1, Math.round((y - PY) / M * 10) - 2))];
+    const pulsa = key => key === 'Enter' || key === ' ';
+    LAB.asas(svg, ui, W, H, [
+      { sel: '.lab-pesa', abajo: el => { pon({ m: +el.dataset.m }); return false; }, tecla: (k, el) => { if (!pulsa(k)) return false; pon({ m: +el.dataset.m }); return true; } },
+      { sel: '.lab-tope', arrastra: true, abajo: () => pon({}),
+        mueve: ([, y]) => { const L = aLargo(y); if (L !== act.L) { pon({ L }); XS.tick(L * 10); } },
+        tecla: k => {
+          const paso = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[k];
+          if (paso) pon({ L: LARGOS[Math.max(0, Math.min(LARGOS.length - 1, LARGOS.indexOf(act.L) + paso))] });
+          return !!paso;
+        } },
+      { sel: '.lab-bola', arrastra: true, abajo: () => { if (!marcha) return true; apunta(); detiene(); return false; },
+        mueve: ([x, y]) => { ang = Math.max(-ANGULO, Math.min(ANGULO, Math.atan2(x - PX, Math.max(8, y - PY)))); mueve(); },
+        // Halar hacia un lado, o tocar la pesa sin moverla, suelta desde los 15° de ese lado.
+        suelta: ([x, y], [x0, y0], cancelado) => {
+          const lejos = x - x0;
+          ang = 0; mueve();
+          if (!cancelado && (Math.abs(lejos) > 6 || Math.hypot(lejos, y - y0) < 4)) suelta(lejos < -6 ? -1 : 1);
+        },
+        tecla: k => { if (!pulsa(k)) return false; if (marcha) { apunta(); detiene(); } else suelta(); return true; } },
+    ]);
     if (lugares) {
-      lugares.innerHTML = Object.keys(P.G).map(k => `<button type="button" class="xp-chip" data-g="${k}"><b>${P.LUGAR[k]}</b><small>g = ${P.G[k]}</small></button>`).join('');
+      lugares.innerHTML = Object.keys(G).map(k => `<button type="button" class="xp-chip" data-g="${k}"><b>${LUGAR[k]}</b><small>g = ${G[k]}</small></button>`).join('');
       lugares.onclick = ev => { const b = ev.target.closest('button'); if (b) pon({ g: b.dataset.g }); };
     }
-    if (concluye) concluye.onclick = ev => { const b = ev.target.closest('button'); if (!b || ui.locked) return; ui.set({ ...ui.s, concluye: +b.dataset.i }); frase(); };
-    borra.onclick = () => { if (ui.locked) return; detiene(); crono.textContent = ''; ui.set({ ...ui.s, ensayos: [] }); nota('Cuaderno en blanco.'); cuaderno(); };
-    aparato(); pinta();
+    dibuja();
 
-    return ok => {
-      detiene();
-      const s = ui.s, g = p.meta === 'reloj' ? null : P.grupo(s.ensayos, p.meta);
-      marcadas = p.meta === 'reloj' ? [s.ensayos.length - 1] : g || [];
-      pinta();
-      svg.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-      lugares?.querySelectorAll('button').forEach(b => { b.disabled = true; });
-      if (ok) return ui.nota(p.meta === 'reloj' ? 'Tu péndulo cumple el tiempo pedido.' : 'Tus ensayos marcados cambian una sola cosa y sostienen la conclusión.');
-      const buena = P.solucion(p);
-      const muestra = () => {
-        ui.muestra(buena); marcadas = buena.ensayos.map((_, i) => i);
-        Object.assign(act, buena.ensayos[buena.ensayos.length - 1]); aparato(); pinta();
-        crono.textContent = `${P.mide(buena.ensayos, buena.ensayos.length - 1).toFixed(2)} s`;   // el cronómetro, con lo que se muestra
-      };
-      if (p.meta === 'reloj') {
-        ui.nota(`Tu último ensayo marcó ${P.mide(s.ensayos, s.ensayos.length - 1).toFixed(2)} s. Mira uno que sí cumple.`);
-        return ui.espera(2300, muestra);
-      }
-      if (!g) {
-        ui.nota(`En tu cuaderno no hay tres ensayos distintos donde solo cambie ${P.COSA[p.meta]}${p.meta === 'L' ? ' (y el mayor largo sea 4 veces el menor)' : ''}. Mira una prueba justa.`);
-        return ui.espera(2800, muestra);
-      }
-      ui.nota('Tus ensayos sirven. Compara los períodos marcados con la conclusión que escogiste.');
-      ui.espera(2800, () => { ui.muestra({ ...s, concluye: p.va }); frase(); });
+    return {
+      // Lo que enseña la corrección: el aparato y el cronómetro como en ese ensayo.
+      pon(ensayos, i) { Object.assign(act, ensayos[i]); dibuja(); crono.textContent = `${mide(ensayos, i).toFixed(2)} s`; },
+      limpia() { detiene(); crono.textContent = ''; },
+      cierra() {
+        detiene();
+        svg.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+        lugares?.querySelectorAll('button').forEach(b => { b.disabled = true; });
+      },
     };
-  },
+  }
+
+  return { G, LUGAR, LARGOS, MASAS, ANGULO, COSA, periodo, mide, anota: LAB.anota, grupo, justa, enRango, solucion, texto, columnas, celdas, grafica, aparato };
+})();
+
+LAB.juego('lab-pendulo', {
+  justa: (ensayos, p) => PENDULO.grupo(ensayos, p.meta),
+  cumple: PENDULO.enRango,
+  solucion: PENDULO.solucion,
+  texto: PENDULO.texto,
+  columnas: PENDULO.columnas,
+  celdas: PENDULO.celdas,
+  grafica: PENDULO.grafica,
+  injusta: p => `En tu cuaderno no hay tres ensayos distintos donde solo cambie ${PENDULO.COSA[p.meta]}${p.meta === 'L' ? ' (y el mayor largo sea 4 veces el menor)' : ''}. Mira una prueba justa.`,
+  bien: () => 'Tu péndulo cumple el tiempo pedido.',
+  fallo: ensayos => `Tu último ensayo marcó ${PENDULO.mide(ensayos, ensayos.length - 1).toFixed(2)} s. Mira uno que sí cumple.`,
+  aparato: PENDULO.aparato,
+});
+;
+//#archivo js/games/lab-disolucion.js
+// Laboratorio de disoluciones (spec 2026-11-30-laboratorios-virtuales-design): se ponen los gramos de soluto, el agua y la
+// temperatura arrastrando sus marcas y se echa el montoncito al vaso; cada echada (un vaso nuevo) se anota con lo disuelto
+// y lo que queda en el fondo. Las misiones piden preparar una concentración, concluir sobre el tope (saturación y calor) con
+// ensayos justos, o disolver todo con la menor cantidad de agua.
+// Estado: { ensayos: [{ s, m, w, T }], concluye }. params: { meta: 'conc' | 'm' | 'T' | 'agua', usa, ini, frase, ops, va },
+// en 'conc' { muestra: { m, w }, agua } y en 'agua' { T, m }. Va después de lab-kit.js.
+const DISOL = (() => {
+  // Gramos que caben en 100 g de agua (los mismos valores que enseña el curso).
+  const SOL = { sal: { 20: 36, 40: 36.5, 60: 37 }, nitrato: { 20: 32, 40: 64, 60: 110 } };
+  const NOMBRE = { sal: 'sal', nitrato: 'nitrato de potasio' };
+  const MASAS = Array.from({ length: 15 }, (_, i) => 10 + i * 10);   // 10 a 150 g
+  const AGUAS = [50, 100, 150, 200, 250, 300];
+  const TEMPS = [20, 40, 60];
+  const VARS = ['s', 'm', 'w', 'T'];
+
+  const r1 = v => Math.round(v * 10) / 10;
+  const disuelto = e => r1(Math.min(e.m, SOL[e.s][e.T] * e.w / 100));
+  const fondo = e => r1(e.m - disuelto(e));
+  // Concentración como la enseña la lección: porcentaje en masa, el soluto disuelto sobre toda la disolución.
+  const porcentaje = e => r1(disuelto(e) / (disuelto(e) + e.w) * 100);
+  // ¿Se echa? p = donde se suelta el montón y p0 = donde se agarró (unidades del dibujo). El montón se dibuja siempre sobre el
+  // vaso (su x se limita a la boca), así que basta con que quede abajo de la boca; un toque, aunque tiemble, también echa.
+  const cae = ([x, y], [x0, y0]) => y > 84 || Math.hypot(x - x0, y - y0) < 12;
+
+  // El tope se ve al cambiar la cantidad con fondo en dos o más; el efecto del calor, con fondo en las tres temperaturas.
+  function grupo(ensayos, p) {
+    const hayFondo = i => fondo(ensayos[i]) > 0;
+    return LAB.justa(ensayos, p.meta, VARS, (_, pos) => (p.meta === 'T' ? pos.every(hayFondo) : pos.filter(hayFondo).length >= 2));
+  }
+  const justa = (ensayos, p) => !!grupo(ensayos, p);
+
+  const aguaJusta = p => AGUAS.find(w => fondo({ ...p.ini, m: p.m, T: p.T, w }) === 0);
+  const cumple = (e, p) => e.s === p.ini.s && (p.meta === 'conc'
+    ? e.w === p.agua && fondo(e) === 0 && e.m * p.muestra.w === p.muestra.m * e.w
+    : e.T === p.T && e.m === p.m && e.w === aguaJusta(p));
+  function solucion(p) {
+    const con = o => ({ ...p.ini, ...o });
+    if (p.meta === 'conc') return { ensayos: [con({ m: p.muestra.m * p.agua / p.muestra.w, w: p.agua })], concluye: null };
+    if (p.meta === 'agua') return { ensayos: [con({ m: p.m, T: p.T, w: aguaJusta(p) })], concluye: null };
+    const valores = p.meta === 'm' ? [20, 60, 90].map(m => ({ m })) : TEMPS.map(T => ({ m: 120, T }));
+    return { ensayos: valores.map(con), concluye: p.va };
+  }
+  const texto = p => {
+    if (p.ops) return `${p.frase} ${p.ops[p.va]}.`;
+    const e = solucion(p).ensayos[0];
+    return p.meta === 'conc'
+      ? `Con ${e.m} g de ${NOMBRE[e.s]} en ${e.w} g de agua la disolución queda al ${porcentaje(e)} % en masa, como la muestra.`
+      : `La menor cantidad es ${e.w} g de agua: allí los ${e.m} g se disuelven del todo.`;
+  };
+
+  // Qué le faltó al último ensayo de una misión de armar.
+  function fallo(ensayos, p) {
+    const e = ensayos[ensayos.length - 1], f = fondo(e);
+    const que = p.meta === 'conc'
+      ? (e.w !== p.agua ? `Se pedían ${p.agua} g de agua y tu último ensayo usó ${e.w} g.`
+        : f ? `Tu último ensayo dejó ${f} g en el fondo.` : `Tu último ensayo quedó al ${porcentaje(e)} % en masa.`)
+      : (e.m !== p.m || e.T !== p.T ? `Se pedían ${p.m} g a ${p.T} °C; tu último ensayo usó ${e.m} g a ${e.T} °C.`
+        : f ? `Tu último ensayo dejó ${f} g en el fondo.` : 'Tu último ensayo lo disolvió todo, pero con más agua de la necesaria.');
+    return `${que} Mira uno que sí cumple.`;
+  }
+
+  const columnas = p => [p.ini.s, 'agua', ...(p.usa.includes('T') ? ['°C'] : []), ...(p.meta === 'agua' ? [] : ['disuelto']), p.meta === 'conc' ? '% masa' : 'fondo'];
+  const celdas = (ensayos, i, p) => {
+    const e = ensayos[i];
+    return [`${e.m} g`, `${e.w} g`, ...(p.usa.includes('T') ? [`${e.T}`] : []), ...(p.meta === 'agua' ? [] : [`${disuelto(e)} g`]),
+      `<b>${p.meta === 'conc' ? `${porcentaje(e)} %` : `${fondo(e)} g`}</b>`];
+  };
+  function grafica(ensayos, p) {
+    const aguas = AGUAS.map(w => [w, `${w}`]);
+    const [xs, x, y, min, et] = {
+      conc: [aguas, e => e.w, porcentaje, 40, '% en masa, según el agua (g)'],
+      m: [[0, 50, 100, 150].map(m => [m, `${m} g`]), e => e.m, disuelto, 40, 'disuelto (g), según lo echado'],
+      T: [TEMPS.map(T => [T, `${T} °C`]), e => e.T, disuelto, 120, 'disuelto (g), según la temperatura'],
+      agua: [aguas, e => e.w, fondo, 80, 'en el fondo (g), según el agua (g)'],
+    }[p.meta];
+    const puntos = ensayos.map(e => ({ x: x(e), y: y(e) }));
+    const ymax = Math.max(min, Math.ceil(Math.max(0, ...puntos.map(q => q.y)) / 40) * 40);   // el eje crece con los datos
+    const meta = p.meta === 'conc' ? porcentaje({ ...p.ini, ...p.muestra }) : null;
+    return { xs, ymax, et, banda: meta == null ? null : [meta - 0.7, meta + 0.7], puntos };
+  }
+
+  // El aparato: la regla del soluto, el vaso cuyo nivel se sube y se baja, el termómetro y el montoncito que se echa.
+  function aparato(mesa, { p, ui, anota, nota }) {
+    const W = 340, H = 300, RX = 36, FONDO = 268, ALTO = 0.55;   // ALTO: píxeles de vaso por gramo de agua
+    const usa = k => p.usa.includes(k);
+    const act = { ...p.ini };
+    let marcha = null, echado = false;
+    const Ym = m => 236 - (m - 10) / 140 * 180, Yw = w => FONDO - w * ALTO, YT = { 20: 220, 40: 160, 60: 100 };
+    mesa.innerHTML = `<svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Vaso para disolver"></svg>`;
+    const svg = mesa.querySelector('.lab-svg');
+    let regla = `<line class="lab-regla" x1="${RX}" y1="${Ym(150)}" x2="${RX}" y2="${Ym(10)}"/>`;
+    for (const m of MASAS) {
+      const largo = m % 30 === 0;
+      regla += `<line class="lab-regla" x1="${RX - (largo ? 6 : 3)}" y1="${Ym(m)}" x2="${RX}" y2="${Ym(m)}"/>`;
+      if (largo) regla += `<text class="lab-lb" x="${RX - 20}" y="${Ym(m) + 5}">${m}</text>`;
+    }
+    const asa = (cls, nombre, min, max) => (usa(cls === 'lab-gramos' ? 'm' : 'w')
+      ? `class="${cls} lab-asa" role="slider" tabindex="0" aria-label="${nombre}" aria-valuemin="${min}" aria-valuemax="${max}"` : `class="${cls}"`);
+    const termo = `<g ${usa('T') ? 'class="lab-termo lab-asa" role="slider" tabindex="0" aria-label="Temperatura del agua" aria-valuemin="20" aria-valuemax="60"' : 'class="lab-termo fijo"'}>
+      <rect class="lab-toque" x="288" y="76" width="52" height="176"/><rect class="lab-tubo" x="301" y="84" width="12" height="152" rx="6"/>
+      <rect class="lab-calor" x="304" width="6" rx="3"/><circle class="lab-calor" cx="307" cy="242" r="11"/>
+      ${TEMPS.map(T => `<line class="lab-regla" x1="313" y1="${YT[T]}" x2="318" y2="${YT[T]}"/><text class="lab-lb" x="329" y="${YT[T] + 5}">${T}</text>`).join('')}
+      <text class="lab-unidad" x="312" y="72">°C</text></g>`;
+    svg.innerHTML = `${regla}<text class="lab-unidad" x="${RX + 12}" y="270">soluto (g)</text>
+      <rect class="lab-liquido" x="122" width="106"/><g class="lab-dentro"></g><line class="lab-sup" x1="122" x2="228"/>
+      <path class="lab-vaso" d="M118 80 L122 84 V262 Q122 268 128 268 H222 Q228 268 228 262 V84 L232 80"/>
+      <g ${asa('lab-nivel', 'Gramos de agua', 50, 300)}><rect class="lab-toque" x="-4" y="-20" width="62" height="40"/><path class="lab-marca" d="M0 0 l9 -10 h46 v20 h-46 z"/><text x="32" y="5"></text></g>
+      <g ${asa('lab-gramos', 'Gramos de soluto', 10, 150)}><rect class="lab-toque" x="-30" y="-20" width="56" height="40"/><path class="lab-marca" d="M0 0 l9 -9 h22 v18 h-22 z"/></g>
+      <text class="lab-largo" x="${RX + 40}" y="0"></text>
+      <g class="lab-monton lab-asa" role="button" tabindex="0"><rect class="lab-toque" x="-44" y="-36" width="88" height="50"/><path class="lab-polvo"/></g>
+      <text class="lab-cuanto" x="175" y="16"></text>${termo}
+      <text class="lab-res" x="175" y="292"></text>`;
+    const q = s => svg.querySelector(s);
+    const liquido = q('.lab-liquido'), dentro = q('.lab-dentro'), sup = q('.lab-sup'), nivel = q('.lab-nivel'), gramos = q('.lab-gramos');
+    const monton = q('.lab-monton'), polvo = q('.lab-polvo'), largo = q('.lab-largo'), cuanto = q('.lab-cuanto'), res = q('.lab-res');
+    const calor = q('rect.lab-calor'), termoG = q('.lab-termo');
+    const pila = (ancho, alto) => `M${-ancho / 2} 0 Q0 ${-alto * 2} ${ancho / 2} 0 Z`;
+    const reposo = () => monton.setAttribute('transform', 'translate(175 62)');
+    function dibuja() {
+      const yw = Yw(act.w), ym = Ym(act.m);
+      liquido.setAttribute('y', yw); liquido.setAttribute('height', FONDO - yw);
+      sup.setAttribute('y1', yw); sup.setAttribute('y2', yw);
+      nivel.setAttribute('transform', `translate(232 ${yw})`); nivel.querySelector('text').textContent = `${act.w} g`;
+      gramos.setAttribute('transform', `translate(${RX} ${ym})`);
+      largo.setAttribute('y', ym + 5); largo.textContent = `${act.m} g`;
+      polvo.setAttribute('d', pila(26 + act.m * 0.35, 8 + act.m * 0.13));
+      cuanto.textContent = `${act.m} g de ${NOMBRE[act.s]}`;
+      monton.setAttribute('aria-label', `Echar ${act.m} gramos de ${NOMBRE[act.s]} en ${act.w} gramos de agua a ${act.T} grados`);
+      calor.setAttribute('y', YT[act.T]); calor.setAttribute('height', 242 - YT[act.T]);
+      for (const [el, v, t] of [[nivel, act.w, `${act.w} gramos de agua`], [gramos, act.m, `${act.m} gramos`], [termoG, act.T, `${act.T} grados`]]) {
+        if (el.getAttribute('role')) { el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', t); }
+      }
+    }
+    // Lo que se ve dentro del vaso después de echar: puntos disueltos (más, cuanto más concentrada) y el fondo.
+    function contenido(e) {
+      const yw = Yw(e.w), alto = FONDO - yw, f = fondo(e), puntos = Math.min(60, Math.round(disuelto(e) / e.w * 100));
+      let h = '';
+      // Repartidos sin dibujar rayas (sucesión de baja discrepancia), siempre en el mismo sitio.
+      const parte = (i, k) => (0.5 + i * k) % 1;
+      for (let i = 0; i < puntos; i++) h += `<circle class="lab-grano" cx="${Math.round(127 + 96 * parte(i, 0.7548776662))}" cy="${Math.round(yw + 4 + Math.max(0, alto - 9) * parte(i, 0.5698402909))}" r="1.7"/>`;
+      if (f > 0) h += `<path class="lab-fondo" transform="translate(175 ${FONDO - 1})" d="${pila(104, Math.min(alto - 4, 4 + f * 0.22))}"/>`;
+      dentro.innerHTML = h;
+      res.textContent = f > 0 ? `disuelto ${disuelto(e)} g · fondo ${f} g` : `se disolvió todo: ${disuelto(e)} g`;
+    }
+    function vacia() { dentro.innerHTML = ''; res.textContent = ''; monton.removeAttribute('opacity'); reposo(); echado = false; }
+    const quieto = () => typeof xpStill === 'function' && xpStill();
+    function detiene() { if (marcha) cancelAnimationFrame(marcha.id); marcha = null; }
+    function apunta() {
+      if (!marcha) return;
+      const e = marcha.e;
+      detiene(); contenido(e); reposo(); monton.setAttribute('opacity', '.35'); echado = true;
+      const ensayos = anota(e);
+      XS.tick(ensayos.length);
+      nota('Anotado. Para otro ensayo cambia lo que quieras: se usa un vaso nuevo.');
+    }
+    function echa() {
+      if (ui.locked || marcha) return;
+      vacia();
+      marcha = { e: { ...act }, id: 0 };
+      if (quieto()) return apunta();
+      const yw = Yw(marcha.e.w);
+      let t0 = null;
+      nota('Echando y revolviendo… toca el montoncito para anotar ya.');
+      const paso = t => {
+        if (!marcha) return;
+        t0 ??= t;
+        const k = Math.min(1, (t - t0) / 900);
+        monton.setAttribute('transform', `translate(175 ${62 + (yw - 40) * k * k}) scale(${1 - 0.5 * k})`);
+        if (k >= 1) return apunta();
+        marcha.id = requestAnimationFrame(paso);
+      };
+      marcha.id = requestAnimationFrame(paso);
+    }
+    ui.limpia(detiene);
+    function pon(cambio) {
+      if (ui.locked) return;
+      if (marcha) nota('Cambiaste algo antes de que se disolviera: ese ensayo no se anotó.');
+      detiene(); vacia();   // cada ensayo empieza con un vaso nuevo
+      Object.assign(act, cambio); dibuja();
+    }
+    const cerca = (lista, v) => lista.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+    const gira = (k, lista, clave) => {
+      const paso = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[k];
+      if (paso) pon({ [clave]: lista[Math.max(0, Math.min(lista.length - 1, lista.indexOf(act[clave]) + paso))] });
+      return !!paso;
+    };
+    const arrastrable = (sel, clave, lista, de) => ({ sel, arrastra: true,
+      mueve: ([, y]) => { const v = cerca(lista, de(y)); if (v !== act[clave]) { pon({ [clave]: v }); XS.tick(lista.indexOf(v)); } },
+      tecla: k => gira(k, lista, clave) });
+    LAB.asas(svg, ui, W, H, [
+      arrastrable('.lab-gramos.lab-asa', 'm', MASAS, y => 10 + (236 - y) / 180 * 140),
+      arrastrable('.lab-nivel.lab-asa', 'w', AGUAS, y => (FONDO - y) / ALTO),
+      arrastrable('.lab-termo.lab-asa', 'T', TEMPS, y => 20 + (220 - y) / 3),
+      { sel: '.lab-monton', arrastra: true,
+        abajo: () => { if (marcha) { apunta(); return false; } monton.removeAttribute('opacity'); return true; },
+        mueve: ([x, y]) => monton.setAttribute('transform', `translate(${Math.max(122, Math.min(228, x))} ${Math.max(40, Math.min(FONDO - 20, y))})`),
+        // Soltarlo dentro del vaso, o tocarlo, lo echa.
+        suelta: (p1, p0, cancelado) => {
+          reposo();
+          if (!cancelado && cae(p1, p0)) return echa();
+          if (echado) monton.setAttribute('opacity', '.35');
+        },
+        tecla: k => { if (k !== 'Enter' && k !== ' ') return false; if (marcha) apunta(); else echa(); return true; } },
+    ]);
+    reposo(); dibuja();
+
+    return {
+      pon(ensayos, i) { detiene(); Object.assign(act, ensayos[i]); reposo(); dibuja(); contenido(ensayos[i]); },
+      limpia() { detiene(); vacia(); },
+      cierra() { detiene(); reposo(); svg.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex')); },
+    };
+  }
+
+  return { SOL, NOMBRE, MASAS, AGUAS, TEMPS, disuelto, fondo, porcentaje, cae, grupo, justa, aguaJusta, cumple, solucion, texto, fallo, columnas, celdas, grafica, aparato };
+})();
+
+LAB.juego('lab-disolucion', {
+  justa: DISOL.grupo,
+  cumple: DISOL.cumple,
+  solucion: DISOL.solucion,
+  texto: DISOL.texto,
+  columnas: DISOL.columnas,
+  celdas: DISOL.celdas,
+  grafica: DISOL.grafica,
+  injusta: p => (p.meta === 'T'
+    ? 'En tu cuaderno no están las tres temperaturas con todo lo demás igual y fondo en las tres. Mira una prueba justa.'
+    : 'En tu cuaderno no hay tres cantidades distintas con todo lo demás igual y al menos dos con fondo. Mira una prueba justa.'),
+  bien: p => (p.meta === 'conc' ? 'Tienen la misma concentración: la sal creció en la misma proporción que el agua.' : 'Todo disuelto y con el agua justa.'),
+  fallo: DISOL.fallo,
+  aparato: DISOL.aparato,
 });
 ;
 //#archivo js/games/base-escena.js

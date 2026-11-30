@@ -4803,7 +4803,9 @@ GAMES['opcion-examen'] = EXQ.opcion;
 ;
 //#archivo js/games/lab-kit.js
 // Kit de los laboratorios virtuales (spec 2026-11-30-laboratorios-virtuales-design): el error de medida, la regla de la
-// prueba justa, el cuaderno de ensayos y su gráfica. Todo es puro (texto y números). Va después de explora-kit.js.
+// prueba justa, el cuaderno de ensayos y su gráfica (puros: texto y números), los gestos del aparato (LAB.asas) y el juego
+// completo (LAB.juego), con su calificación y su corrección. Cada laboratorio pone su modelo y su aparato.
+// Va después de explora-kit.js.
 const LAB = (() => {
   // Error de medida de ±0.01, fijo para cada `clave`: repetir da lecturas un poco distintas y la calificación no cambia.
   function ruido(clave) {
@@ -4812,8 +4814,10 @@ const LAB = (() => {
     return [-0.01, 0, 0.01][(h >>> 8) % 3];
   }
 
+  const anota = (ensayos, e) => [...ensayos, { ...e }];   // el cuaderno no borra nada solo
+
   // Prueba justa: entre los ensayos hay tres o más con todo igual menos `meta`, con tres valores distintos de `meta` que
-  // además cumplan `cumple(valores)`. Devuelve sus posiciones, o null.
+  // además cumplan `cumple(valores, posiciones)`. Devuelve sus posiciones, o null.
   function justa(ensayos, meta, vars, cumple = () => true) {
     const grupos = new Map();
     ensayos.forEach((e, i) => {
@@ -4821,30 +4825,135 @@ const LAB = (() => {
       if (!grupos.has(k)) grupos.set(k, new Map());
       grupos.get(k).set(e[meta], i);   // de un valor repetido queda el último ensayo
     });
-    for (const g of grupos.values()) if (g.size >= 3 && cumple([...g.keys()])) return [...g.values()].sort((a, b) => a - b);
+    for (const g of grupos.values()) {
+      const pos = [...g.values()].sort((a, b) => a - b);
+      if (g.size >= 3 && cumple([...g.keys()], pos)) return pos;
+    }
     return null;
   }
 
   // cols: [[clave, título]]; filas: [{ celdas: [texto], cls }].
   function cuadernoHTML(cols, filas) {
-    if (!filas.length) return '<p class="lab-vacio">Aún no hay ensayos. Cada vez que sueltes, se anota una fila.</p>';
+    if (!filas.length) return '<p class="lab-vacio">Aún no hay ensayos. Cada ensayo que hagas se anota en una fila.</p>';
     return `<table class="lab-tabla"><thead><tr><th scope="col">#</th>${cols.map(c => `<th scope="col">${c[1]}</th>`).join('')}</tr></thead><tbody>${filas.map((f, i) =>
       `<tr class="${f.cls || ''}"><th scope="row">${i + 1}</th>${f.celdas.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
   // Un punto por ensayo. { xs: [[valor, rótulo]], ymax, puntos: [{ x, y, cls }], et (eje vertical), banda: [lo, hi] }.
   function graficaSVG({ xs, ymax, puntos, et, banda }) {
-    const W = 340, H = 148, X0 = 44, X1 = 312, Y0 = 118, Y1 = 22, vals = xs.map(x => x[0]), lo = Math.min(...vals), hi = Math.max(...vals);
+    const W = 340, H = 156, X0 = 44, X1 = 312, Y0 = 126, Y1 = 32, vals = xs.map(x => x[0]), lo = Math.min(...vals), hi = Math.max(...vals);
     const n = v => Math.round(v * 10) / 10, X = v => n(X0 + (v - lo) / (hi - lo || 1) * (X1 - X0)), Y = v => n(Y0 - v / ymax * (Y0 - Y1));
     let h = banda ? `<rect class="lab-banda" x="${X0 - 8}" y="${Y(banda[1])}" width="${X1 - X0 + 16}" height="${n(Y(banda[0]) - Y(banda[1]))}"/>` : '';
-    const paso = ymax > 4 ? 2 : 1;
-    for (let v = 0; v <= ymax; v += paso) h += `<line class="lab-reja" x1="${X0 - 8}" y1="${Y(v)}" x2="${X1 + 8}" y2="${Y(v)}"/><text class="lab-lb" x="${X0 - 18}" y="${n(Y(v) + 4)}">${v}</text>`;
+    const paso = ymax <= 4 ? 1 : ymax <= 8 ? 2 : ymax / 4;
+    for (let v = 0; v <= ymax; v += paso) h += `<line class="lab-reja" x1="${X0 - 8}" y1="${Y(v)}" x2="${X1 + 8}" y2="${Y(v)}"/><text class="lab-lb" x="${X0 - 22}" y="${n(Y(v) + 4)}">${v}</text>`;
     for (const [v, t] of xs) h += `<text class="lab-lb" x="${X(v)}" y="${Y0 + 20}">${t}</text>`;
     for (const p of puntos) h += `<circle class="lab-punto ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(Math.min(p.y, ymax))}" r="5"/>`;
     return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de ${et} con ${puntos.length} ensayos"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
   }
 
-  return { ruido, justa, cuadernoHTML, graficaSVG };
+  // Gestos del aparato (dedo, ratón y teclado) sobre un SVG de ancho W y alto H. Cada asa:
+  //   { sel, arrastra, abajo(el) → false si ya quedó atendida, mueve(p, d, el), suelta(p, d, cancelado, el), tecla(key, el) → true }
+  // p y d = [x, y] del dedo ahora y al empezar, en unidades del dibujo.
+  function asas(svg, ui, W, H, lista) {
+    let dedo = null;
+    const cual = t => { for (const a of lista) { const el = t.closest(a.sel); if (el) return [a, el]; } return []; };
+    const punto = ev => { const r = svg.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; };
+    // Sobre la escena se puede desplazar la lección; solo al agarrar algo que se arrastra el dedo es del aparato.
+    svg.addEventListener('touchstart', ev => { if (!ui.locked && cual(ev.target)[0]?.arrastra) ev.preventDefault(); }, { passive: false });
+    svg.onpointerdown = ev => {
+      if (ui.locked || dedo) return;
+      const [a, el] = cual(ev.target);
+      if (!a) return;
+      ev.preventDefault();   // sin recuadro de foco al tocar
+      if (a.abajo?.(el) === false) return;
+      dedo = { id: ev.pointerId, a, el, d: punto(ev) };
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+      svg.classList.add('drag');
+    };
+    svg.onpointermove = ev => { if (dedo?.id === ev.pointerId && !ui.locked) dedo.a.mueve?.(punto(ev), dedo.d, dedo.el); };
+    const deja = (ev, cancelado) => {
+      if (dedo?.id !== ev.pointerId) return;
+      const x = dedo; dedo = null; svg.classList.remove('drag');
+      if (!ui.locked) x.a.suelta?.(punto(ev), x.d, cancelado, x.el);
+    };
+    svg.onpointerup = ev => deja(ev, false);
+    svg.onpointercancel = ev => deja(ev, true);
+    svg.onkeydown = ev => {
+      if (ui.locked) return;
+      const [a, el] = cual(ev.target);
+      if (a?.tecla?.(ev.key, el)) { ev.preventDefault(); ev.stopPropagation(); }
+    };
+  }
+
+  // El laboratorio como juego. Estado: { ensayos, concluye }. Una misión con p.ops pide concluir (con ensayos que prueben);
+  // sin p.ops pide armar algo, y cuenta el último ensayo.
+  //   d: { justa(ensayos, p) → posiciones | null, cumple(e, p), solucion(p), texto(p), columnas(p) → [título],
+  //        celdas(ensayos, i, p) → [texto], grafica(ensayos, p) → datos de graficaSVG, injusta(p), bien(p), fallo(ensayos, p),
+  //        aparato(el, { p, ui, anota(e), nota(t) }) → { pon(ensayos, i), limpia(), cierra() } }
+  function juego(name, d) {
+    const arma = p => !p.ops;
+    const ultimo = s => s.ensayos[s.ensayos.length - 1];
+    XG.juego(name, {
+      ini: () => ({ ensayos: [], concluye: null }),
+      listo: (s, p) => (arma(p) ? s.ensayos.length > 0 : s.ensayos.length >= 3 && s.concluye != null),
+      ok: (s, p) => (arma(p) ? s.ensayos.length > 0 && d.cumple(ultimo(s), p) : s.concluye === p.va && !!d.justa(s.ensayos, p)),
+      sol: p => d.solucion(p),
+      texto: p => (arma(p) ? d.texto(p) : `${p.frase} ${p.ops[p.va]}.`),
+      monta(stage, p, ui) {
+        let marcadas = [];
+        stage.innerHTML = `<div class="lab-mesa"></div>
+          <div class="lab-cuaderno"><div class="lab-cab"><b>Cuaderno</b><button type="button" class="lab-borra">Borrar</button></div><div class="lab-filas"></div></div>
+          <div class="lab-lamina"></div>${arma(p) ? '' : '<div class="lab-concluye"></div>'}`;
+        const el = s => stage.querySelector(s);
+        const filas = el('.lab-filas'), lamina = el('.lab-lamina'), concluye = el('.lab-concluye'), borra = el('.lab-borra');
+        const cols = d.columnas(p).map((t, i) => [i, t]);
+        function cuaderno() {
+          const { ensayos } = ui.s;
+          filas.innerHTML = cuadernoHTML(cols, ensayos.map((_, i) => ({ cls: marcadas.includes(i) ? 'on' : '', celdas: d.celdas(ensayos, i, p) })));
+          if (!marcadas.length) filas.scrollTop = filas.scrollHeight;
+          const g = d.grafica(ensayos, p);
+          lamina.innerHTML = graficaSVG({ ...g, puntos: g.puntos.map((q, i) => ({ ...q, cls: marcadas.includes(i) ? 'on' : '' })) });
+          borra.hidden = !ensayos.length || ui.locked;
+        }
+        // La frase se arma una vez y después solo cambia: así el foco del teclado se queda en la ficha escogida.
+        if (concluye) concluye.innerHTML = `<p>${p.frase} <span class="lab-hueco" aria-live="polite">…</span></p>
+          <div class="lab-opciones">${p.ops.map((o, i) => `<button type="button" class="xp-chip" data-i="${i}" aria-pressed="false">${o}</button>`).join('')}</div>`;
+        function frase() {
+          if (!concluye) return;
+          const c = ui.s.concluye, hueco = concluye.querySelector('.lab-hueco');
+          hueco.textContent = c == null ? '…' : p.ops[c];
+          hueco.classList.toggle('puesto', c != null);
+          concluye.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', c === i); b.setAttribute('aria-pressed', c === i); b.disabled = ui.locked; });
+        }
+        const pinta = () => { cuaderno(); frase(); };
+        const nota = t => ui.nota(t);
+        const ap = d.aparato(el('.lab-mesa'), { p, ui, nota,
+          anota(e) { const ensayos = anota(ui.s.ensayos, e); ui.set({ ...ui.s, ensayos }); cuaderno(); return ensayos; } });
+        if (concluye) concluye.onclick = ev => { const b = ev.target.closest('button'); if (!b || ui.locked) return; ui.set({ ...ui.s, concluye: +b.dataset.i }); frase(); };
+        borra.onclick = () => { if (ui.locked) return; ap.limpia(); ui.set({ ...ui.s, ensayos: [] }); nota('Cuaderno en blanco.'); cuaderno(); };
+        pinta();
+
+        return ok => {
+          ap.cierra();
+          const s = ui.s, g = arma(p) ? null : d.justa(s.ensayos, p);
+          marcadas = arma(p) ? [s.ensayos.length - 1] : g || [];
+          pinta();
+          if (ok) return nota(arma(p) ? d.bien(p) : 'Tus ensayos marcados cambian una sola cosa y sostienen la conclusión.');
+          const buena = d.solucion(p);
+          const muestra = () => {
+            ui.muestra(buena); marcadas = buena.ensayos.map((_, i) => i);
+            ap.pon(buena.ensayos, buena.ensayos.length - 1); pinta();
+          };
+          if (arma(p)) { nota(d.fallo(s.ensayos, p)); return ui.espera(2300, muestra); }
+          if (!g) { nota(d.injusta(p)); return ui.espera(2800, muestra); }
+          nota('Tus ensayos sirven. Compara los ensayos marcados con la conclusión que escogiste.');
+          ui.espera(2800, () => { ui.muestra({ ...s, concluye: p.va }); frase(); });
+        };
+      },
+    });
+  }
+
+  return { ruido, anota, justa, cuadernoHTML, graficaSVG, asas, juego };
 })();
 ;
 //#archivo js/games/recta-muda.js
@@ -10748,88 +10857,4 @@ const EXPLORA_VOCES = {
   "pu-cm-2": "voz-d32f237d2c4f.json",
   "pu-cm-3": "voz-a5cfb42918fa.json",
   "pu-cm-4": "voz-cd3065d83bd1.json"
-};
-;
-//#archivo js/explora-pu-cm-2.js
-// Preuniversitario · pu-cm-2 «Fracciones»: explicación interactiva (spec 2026-11-23-explora-leccion-interactiva; escena «barras»
-// en js/explora-numeros.js). Cada capítulo abre explicando, sigue «tu turno» y el problema va al final. Los ejemplos no son los
-// de los ejercicios de la lección (tabla de quintos, 6/9, entre 1/2 y 3/5, 11/12, 7/8 − 1/2, 1/3 de 3/4, 3/5 = 21, 1/4 + 2/3…).
-EXPLORA['pu-cm-2'] = {
-  caps: ['Partes iguales', 'Fracciones equivalentes', 'Comparar y sumar', 'La fracción de una cantidad', 'Ahora sí, un problema'],
-  pasos: [
-    // ---- Partes iguales ----
-    { cap: 0, tipo: 'muestra', escena: 'barras', en: {},
-      texto: 'Mira esta barra: con ella vas a descubrir **qué es una fracción**.',
-      momentos: [
-        { barras: [{ n: 0, d: 1 }], dice: 'Está entera, todavía sin cortar. Una fracción aparece cuando la partimos en pedazos iguales.' },
-        { barras: [{ n: 0, d: 8 }], dice: 'Aquí la cortamos en 8. Ese número se escribe abajo y se llama **denominador**.' },
-        { barras: [{ n: 3, d: 8 }], cuenta: '$\\tfrac38$', dice: 'Si tomamos 3 pedazos, el 3 va arriba: es el **numerador**. Tenemos tres octavos.' },
-        { barras: [{ n: 8, d: 8 }], cuenta: '$\\tfrac88 = 1$', dice: '¿Y si los tomamos todos? Volvemos a la barra completa: ocho octavos son 1.' },
-        { barras: [{ n: 3, d: 8 }], cuenta: '$\\tfrac38$', dice: 'Eso sí, los pedazos deben ser iguales; con uno más grande, no sabríamos cuánto es tres octavos.' },
-      ],
-      idea: 'El denominador dice en cuántas partes **iguales** se corta; el numerador, cuántas se toman.' },
-    { cap: 0, tipo: 'barras', meta: [4, 7], d: 7,
-      texto: '**Tu turno.** Esta barra viene cortada en séptimos. Arrastra sobre ella hasta tomar cuatro.',
-      idea: 'Cuatro de siete partes iguales: $\\tfrac47$.' },
-
-    // ---- Fracciones equivalentes ----
-    { cap: 1, tipo: 'muestra', escena: 'barras', en: {},
-      texto: 'Dos fracciones pueden verse muy distintas y valer **la misma cantidad**. Fíjate.',
-      momentos: [
-        { barras: [{ n: 1, d: 2, label: '1/2' }], cuenta: '$\\tfrac12$', dice: 'Aquí tenemos media barra, o sea, un medio.' },
-        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 2, d: 4, label: '2/4' }], cuenta: '$\\tfrac12 = \\tfrac24$',
-          dice: 'Cortamos cada mitad en dos. Ahora son dos cuartos, pero ¡mide exactamente lo mismo!' },
-        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 2, d: 4, label: '2/4' }, { n: 4, d: 8, label: '4/8' }], cuenta: '$\\tfrac12 = \\tfrac24 = \\tfrac48$',
-          dice: 'Otro corte más y quedan cuatro octavos. Multiplicar arriba y abajo por lo mismo no cambia el valor.' },
-        { barras: [{ n: 10, d: 12, label: '10/12' }, { n: 5, d: 6, label: '5/6' }], cuenta: '$\\tfrac{10}{12} = \\tfrac56$',
-          dice: 'Simplificar es devolverse: si dividimos arriba y abajo entre 2, diez doceavos se vuelven cinco sextos.' },
-      ],
-      idea: 'Multiplicar o dividir arriba y abajo por el mismo número da una fracción **equivalente**: la misma cantidad.' },
-    { cap: 1, tipo: 'barras', meta: [1, 3], d: 3, cortar: true, dpide: 12,
-      texto: '**Tu turno.** ¿Cómo se vería un tercio en una barra de 12 pedazos? Córtala con la regla de abajo y llénala.',
-      idea: 'Un tercio son cuatro doceavos: $\\tfrac13 = \\tfrac{4}{12}$.' },
-
-    // ---- Comparar y sumar ----
-    { cap: 2, tipo: 'muestra', escena: 'barras', en: {},
-      texto: 'Para comparar o sumar fracciones hay un truco: usar **partes del mismo tamaño**.',
-      momentos: [
-        { barras: [{ n: 5, d: 6, label: '5/6' }, { n: 4, d: 5, label: '4/5' }], dice: '¿Cuál es mayor, 5/6 o 4/5? A simple vista cuesta decidir, porque los pedazos no miden igual.' },
-        { barras: [{ n: 25, d: 30, label: '25/30' }, { n: 24, d: 30, label: '24/30' }], cuenta: '$\\tfrac56 = \\tfrac{25}{30} \\quad \\tfrac45 = \\tfrac{24}{30}$',
-          dice: 'Cortemos las dos barras en treinta partes iguales. Ahora basta con contar: 25 contra 24.' },
-        { barras: [{ n: 25, d: 30, label: '25/30' }, { n: 24, d: 30, label: '24/30' }], cuenta: '$\\tfrac56 > \\tfrac45$',
-          dice: 'Gana 5/6, por muy poquito. Un atajo es multiplicar en cruz: 5 por 5 da 25, y 4 por 6 da 24.' },
-        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 1, d: 3, label: '1/3' }], cuenta: '$\\tfrac12 + \\tfrac13$',
-          dice: 'Con la suma ocurre igual: un medio y un tercio no se pueden juntar así, porque son pedazos distintos.' },
-        { barras: [{ n: 3, d: 6, label: '3/6' }, { n: 2, d: 6, label: '2/6' }, { n: 5, d: 6, label: '5/6' }], cuenta: '$\\tfrac36 + \\tfrac26 = \\tfrac56$',
-          dice: 'En sextos sale fácil: tres más dos, cinco sextos. Sumar arriba y abajo daría 2/5, y eso está mal.' },
-      ],
-      idea: 'Para comparar o sumar, primero partes del mismo tamaño (el mismo denominador); luego se cuentan.' },
-    { cap: 2, tipo: 'barras', meta: [7, 10], d: 2, cortar: true,
-      texto: '**Tu turno.** Suma un medio y un quinto. Busca un corte en el que quepan los dos y llena el resultado.',
-      idea: 'En décimos: $\\tfrac12 + \\tfrac15 = \\tfrac{5}{10} + \\tfrac{2}{10} = \\tfrac{7}{10}$.' },
-
-    // ---- La fracción de una cantidad ----
-    { cap: 3, tipo: 'muestra', escena: 'barras', en: {},
-      texto: 'Ahora la barra va a valer algo. Así se calcula **la fracción de una cantidad**.',
-      momentos: [
-        { barras: [{ n: 0, d: 1, total: 20 }], dice: 'Imagina que son 20 dulces y quieres tres cuartos. ¿Cuántos te tocan?' },
-        { barras: [{ n: 0, d: 4, total: 20 }], cuenta: '$20 \\div 4 = 5$', dice: 'Los repartimos en 4 grupos iguales: quedan 5 en cada uno.' },
-        { barras: [{ n: 3, d: 4, total: 20 }], cuenta: '$\\tfrac34 \\text{ de } 20 = 3 \\cdot 5 = 15$',
-          dice: 'Tomas 3 grupos: son 15 dulces. Dividimos entre el de abajo y multiplicamos por el de arriba.' },
-        { barras: [{ n: 3, d: 4, total: 20 }], cuenta: '$\\tfrac34 \\cdot 20 = \\tfrac{60}{4} = 15$',
-          dice: 'Si prefieres, multiplica primero y divide después: llegas al mismo resultado.' },
-      ],
-      idea: 'La fracción de una cantidad: se divide entre el denominador y se multiplica por el numerador.' },
-    { cap: 3, tipo: 'barras', meta: [5, 6], d: 6, total: 42,
-      texto: '**Tu turno.** En un viaje de 42 km ya recorriste cinco sextos. Marca esa parte y descubre cuántos kilómetros llevas.',
-      idea: 'Cada sexto son 7 km: $\\tfrac56 \\text{ de } 42 = 35$.' },
-
-    // ---- Ahora sí, un problema ----
-    { cap: 4, tipo: 'barras', meta: [2, 3], d: 1, cortar: true, total: 24,
-      texto: 'Ana se lleva dos tercios de una cinta de 24 m. Corta la cinta y toma su parte: ¿cuántos metros le tocan?',
-      idea: 'Cada tercio son 8 m: Ana se lleva $\\tfrac23 \\text{ de } 24 = 16$ m.' },
-    { cap: 4, tipo: 'cierre', clave: 'pu-cm-2', real: '',
-      texto: 'Eso es todo lo que construiste. Con estas ideas ya puedes con los ejercicios.',
-      idea: 'Partes iguales, fracciones equivalentes, comparar y sumar con el mismo denominador, y la fracción de una cantidad.' },
-  ],
 };

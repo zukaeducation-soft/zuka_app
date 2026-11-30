@@ -90,6 +90,8 @@ const piPendientes = hechos => Object.entries(PI_TEMARIO).flatMap(([block, l]) =
 // como ejercicios. js/courses/preicfes.js lo cuelga del mundo (unit.labs) y le pone el candado de su primer nivel (llave).
 const PI_LABS = (() => {
   const mision = (q, params, explain, hint) => ICF.x('lab-pendulo', q, params, explain, hint);
+  const disol = (q, params, explain, hint) => ICF.x('lab-disolucion', q, params, explain, hint);
+  const sal = { s: 'sal', m: 10, w: 100, T: 20 }, nitrato = { s: 'nitrato', m: 10, w: 100, T: 20 };
   const tierra = { L: 1, m: 100, g: 'tierra' };
 
   return [{
@@ -111,6 +113,26 @@ const PI_LABS = (() => {
         { meta: 'reloj', usa: ['L', 'm'], ini: { L: 0.6, m: 100, g: 'tierra' }, g: 'tierra', lo: 2.42, hi: 2.58 },
         'En la Tierra solo la cuerda mueve el período: con 1.5 m o 1.6 m el péndulo tarda unos dos segundos y medio, cualquiera que sea la pesa.',
         'Ya viste qué cosa cambia el período y cuál no. Mira si a tu ensayo le faltó o le sobró tiempo y corrige solo eso.'),
+    ],
+  }, {
+    world: 'icf-cn-gases', id: 'icf-lab-disolucion', lab: true, title: 'Disoluciones', resumen: 'Cuatro misiones: concentración, saturación y calor.',
+    ex: [
+      disol('Una muestra tiene **15 g de sal en 100 g de agua**. Prepara en **200 g de agua** una disolución con **esa misma concentración**. Cuenta tu **último ensayo**.',
+        { meta: 'conc', usa: ['m', 'w'], ini: sal, muestra: { m: 15, w: 100 }, agua: 200 },
+        'La concentración compara el soluto con toda la disolución: 15 g en 115 g es un 13 % en masa. Con el doble de agua hace falta el doble de sal: 30 g en 230 g es el mismo 13 %.',
+        'No se trata de echar la misma sal: si el agua se duplica, piensa qué debe pasar con la sal para que la proporción siga igual. Mira el porcentaje.'),
+      disol('¿Qué pasa si echas cada vez más sal? Ensaya **3 cantidades distintas** cambiando **solo la sal**; en **al menos 2** debe quedar sal en el fondo.',
+        { meta: 'm', usa: ['m', 'w'], ini: sal, frase: 'Si se echa más sal cuando ya hay en el fondo, lo disuelto', ops: ['sigue subiendo', 'ya no cambia', 'baja'], va: 1 },
+        'Cuando ya hay fondo, la disolución está saturada: lo disuelto se queda en el máximo (36 g en cada 100 g de agua a 20 °C) y lo que sobra se asienta.',
+        'Deja el agua quieta y sube la cantidad de sal hasta que veas fondo. Después compara la columna de lo disuelto.'),
+      disol('¿El calor cambia cuánto cabe? Con nitrato de potasio, ensaya las **3 temperaturas** cambiando **solo la temperatura**, y que **en las tres** quede fondo.',
+        { meta: 'T', usa: ['m', 'w', 'T'], ini: { ...nitrato, m: 60 }, frase: 'Si el agua está más caliente, de nitrato de potasio cabe', ops: ['más', 'lo mismo', 'menos'], va: 0 },
+        'A 20, 40 y 60 °C caben 32, 64 y 110 g en cada 100 g de agua: el calor cambia mucho cuánto nitrato se disuelve. Con la sal casi no cambia.',
+        'Echa bastante nitrato para que sobre en las tres, no cambies ni la cantidad ni el agua y mueve solo el termómetro.'),
+      disol('A **40 °C**, disuelve **del todo 90 g de nitrato de potasio** usando **la menor cantidad de agua** que marca el vaso. Cuenta tu **último ensayo**.',
+        { meta: 'agua', usa: ['m', 'w', 'T'], ini: nitrato, T: 40, m: 90 },
+        'A 40 °C caben 64 g en cada 100 g de agua. En 100 g no alcanza; en 150 g caben 96, así que los 90 g se disuelven del todo con la menor cantidad.',
+        'Averigua cuánto cabe en 100 g de agua a esa temperatura y piensa con cuánta agua alcanza para todo lo que hay que disolver.'),
     ],
   }];
 })();

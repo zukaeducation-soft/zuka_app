@@ -3845,6 +3845,11 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-disolucion'] = [
+  ['drag', 'Arrastra las marcas para poner los gramos de soluto, el agua y la temperatura.', {}],
+  ['drag', 'Arrastra el montoncito al vaso, o tócalo, para echarlo: el ensayo se anota solo en el cuaderno.', {}],
+];
+
 const guideKey = ex => (ex?.type === 'play' ? ex.game : ex?.type);
 const practiceGuideLines = ex => (ex?.type === 'play' ? GUIDES[ex.game] : GUIDE_TYPES[ex?.type])?.map(([, text]) => text) ?? [];
 
