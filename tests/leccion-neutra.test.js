@@ -61,7 +61,21 @@ test('cada mundo tiene su color (vecinos distintos) y sus niveles son platos', (
   assert.ok(tintas.length >= 8 && new Set(tintas).size === tintas.length);
   assert.match(app, /role="listitem" style="--x:[^"]*;--c:\$\{mundoColor\(c, ui\)\}"/, 'la tarjeta del mapa');
   assert.match(app, /class="learn cv-world" style="--c:\$\{mundoColor\(c, ui\)\}"/, 'la pantalla del mundo');
-  assert.equal((app.match(/\$\{plato\(/g) || []).length, 3, 'nivel, jefe y evaluación');
+  assert.equal((app.match(/\$\{plato\(/g) || []).length, 4, 'nivel, jefe, evaluación y hoja de inicio');
   assert.match(read('js/viaje.js'), /mundoColor\(c, c\.units\.indexOf\(u\)\)/, 'el planeta del viaje');
   assert.match(read('css/styles.css'), /@keyframes plFlota/);
+});
+
+test('la hoja de inicio de una lección: lámina y plato del mundo, qué se va a hacer y cuánto tarda', () => {
+  const app0 = read('js/app.js'), src = app0.slice(app0.indexOf('function lessonPlan(l) {'), app0.indexOf('function openLessonSheet'));
+  const EXPLORA = { a: { pasos: new Array(14).fill({}) } }, clipSecs = () => 20;
+  const plan = eval(`(${src})`);
+  const x = plan({ id: 'a', ex: new Array(7), clip: { scenes: [{ d: 20 }] } });
+  assert.match(x.entiende, /Explicación interactiva de 14 pasos/);
+  assert.equal(x.mins, 10);
+  const app = read('js/app.js');
+  assert.match(app, /class="ls ls-leccion" style="--c:\$\{u \? mundoColor\(c, ui\) : c\.color\}"/, 'el color del mundo, no el del curso');
+  assert.match(app, /<span class="node ls-plato \$\{st\}" aria-hidden="true">\$\{plato\(cara\)\}<\/span>/);
+  assert.match(app, /Primero entiendes[\s\S]*Luego practicas[\s\S]*Cerca de \$\{mins\} min/);
+  assert.match(read('css/styles.css'), /\.ls-banda \{ position: relative; aspect-ratio: 5 \/ 2;/);
 });

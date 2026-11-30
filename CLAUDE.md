@@ -92,7 +92,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `js/app.js`, por su número en el componente) en la tarjeta del mapa, la pantalla del mundo y el planeta del viaje; el del curso
   queda en la cabecera del curso. Cada nivel, el jefe y la evaluación son un plato en 3D (`plato(icono)`: `.pl-lado` canto y
   `.pl-cara` cara con pozo; estados por las variables `--pl`, `--pl-pozo`, `--pl-tinta`; el actual flota con `plFlota`). En
-  computador toda la tarjeta del nivel abre la lección (clic en `.node-wrap`).
+  computador toda la tarjeta del nivel abre la lección (clic en `.node-wrap`). La **hoja de inicio de una lección** (`openLessonSheet`) va en el color del mundo:
+  lámina del mundo, el plato del nivel junto al título, «Primero entiendes / Luego practicas / Cerca de N min» (`lessonPlan`) y
+  «Después: …»; el jefe también toma el color del mundo.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

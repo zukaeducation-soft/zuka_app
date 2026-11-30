@@ -283,16 +283,39 @@ function openStreakSheet() {
   });
 }
 
+// Hoja de inicio de una lección (rediseño del 2026-11-30): la lámina del mundo con el plato del nivel encima, en el color del
+// mundo; qué se va a hacer (entender, practicar, cuánto tarda) y el botón. Sin el color del curso.
+function lessonPlan(l) {
+  const xp = typeof EXPLORA !== 'undefined' && EXPLORA[l.id];
+  const pasos = xp ? xp.pasos.length : 0, secs = clipSecs(l);
+  const entiende = xp ? `Explicación interactiva de ${pasos} ${pasos === 1 ? 'paso' : 'pasos'}`
+    : secs >= 90 ? `Video de ${Math.round(secs / 60)} min` : `Video corto de ${secs} s`;
+  const mins = Math.max(3, Math.round(((xp ? pasos * 18 : secs) + l.ex.length * 50) / 60));
+  return { entiende, mins };
+}
 function openLessonSheet(c, l) {
   if (planMotivo(l.id)) return openBloqueo(l.id);   // candado por plan (js/cuenta.js)
-  const locked = !isUnlocked(c, l);
+  const locked = !isUnlocked(c, l), done = isDone(l);
   clipsOf(l).forEach(k => k.bunny && cuentaVideoBase(k.bunny).catch(() => {}));   // adelanta el enlace del video
-  openSheet(`<div class="ls" style="--c:${c.color}">
-    <p class="eyebrow">${esc(c.name)}</p><h3>${esc(l.title)}</h3>
-    <p class="ls-meta"><span>${ICON.clips} ${clipSecs(l) >= 90 ? `Video de ${Math.round(clipSecs(l) / 60)} min` : `Clip de ${clipSecs(l)} s`}</span><span>${ICON.target} ${l.ex.length} ejercicios</span></p>
+  const ui = c.units.findIndex(u => u.lessons.includes(l)), u = c.units[ui], li = u ? u.lessons.indexOf(l) : 0;
+  const w = (u && WORLDS[u.world]) || {}, { entiende, mins } = lessonPlan(l), next = u?.lessons[li + 1];
+  const st = locked ? 'locked' : done ? 'done' : 'current';
+  const cara = st === 'done' ? ICON.check : st === 'locked' ? ICON.lock : `<b class="node-n">${li + 1}</b>`;
+  openSheet(`<div class="ls ls-leccion" style="--c:${u ? mundoColor(c, ui) : c.color}">
+    ${w.art ? `<div class="ls-banda" aria-hidden="true"><span class="world-art">${w.art}</span></div>` : ''}
+    <div class="ls-cab"><span class="node ls-plato ${st}" aria-hidden="true">${plato(cara)}</span>
+      <div><p class="eyebrow">${u ? `Nivel ${worldNo(c, ui)}-${li + 1} · ${esc(w.name || u.title)}` : esc(c.name)}</p>
+      <h3>${esc(l.title)}</h3></div></div>
+    ${done ? `<p class="ls-hecha">${ICON.check} Ya la completaste. Repasarla también suma.</p>` : ''}
+    <ul class="ls-pasos">
+      <li><i>${ICON.clips}</i><span><b>Primero entiendes</b><small>${entiende}</small></span></li>
+      <li><i>${ICON.target}</i><span><b>Luego practicas</b><small>${l.ex.length} ejercicios, cada uno con su pista</small></span></li>
+      <li><i>${ICON.clock}</i><span><b>Cerca de ${mins} min</b><small>Sin reloj: vas a tu ritmo</small></span></li>
+    </ul>
     ${locked
       ? '<p class="muted">Completa la lección anterior para desbloquear esta.</p><button class="btn" disabled>Bloqueada</button>'
-      : `<button class="btn" data-go>${isDone(l) ? 'Repasar · +5 XP' : 'Empezar · +10 XP'}</button>`}
+      : `<button class="btn" data-go>${done ? 'Repasar · +5 XP' : 'Empezar · +10 XP'}</button>`}
+    ${next && !locked ? `<p class="ls-luego">Después: ${esc(next.title)}</p>` : ''}
   </div>`, sh => sh.querySelector('[data-go]')?.addEventListener('click', () => { closeSheet(false); startLesson(c, l); }));
 }
 
@@ -301,7 +324,7 @@ const bossUnlocked = u => S.unlockAll || u.lessons.every(isDone);
 function openBossSheet(c, u) {
   if (planMotivo(u.boss.id)) return openBloqueo(u.boss.id);
   const b = u.boss, open = bossUnlocked(u);
-  openSheet(`<div class="ls" style="--c:${c.color}">
+  openSheet(`<div class="ls" style="--c:${mundoColor(c, c.units.indexOf(u))}">
     <p class="eyebrow">Jefe final · ${esc((WORLDS[u.world] || {}).name || u.title)}</p><h3>${esc(b.title)}</h3>
     <p class="ls-meta"><span>${ICON.crown} Batalla por turnos</span><span>${ICON.clock} Sin reloj: se gana pensando</span></p>
     ${open
