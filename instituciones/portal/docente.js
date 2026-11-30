@@ -66,6 +66,14 @@ async function abreSim(id) { if (!det.has(id)) det.set(id, await doc('simulacro'
 function atencion(c, comp) {
   return c.filas.map(e => { const ns = notasDe(e.id, comp), u = ns[ns.length - 1], f = faltaron(e.id, comp); return { e, ns, ult: u ? u.nota : null, prom: prom(ns.map(x => x.nota)), faltas: f, por: e.alerta ? e.alerta : u && u.nota < 40 ? { t: `Sacó ${u.nota} en ${u.s.titulo}`, peso: 2.5 } : ns.length > 1 && u.nota <= ns[ns.length - 2].nota - 20 ? { t: `Bajó ${ns[ns.length - 2].nota - u.nota} puntos en ${u.s.titulo}`, peso: 2.6 } : f ? { t: f === 1 ? 'Faltó a un simulacro' : `Faltó a ${f} simulacros`, peso: 3.5 } : null }; });
 }
+// Tablero del docente (spec 2026-11-30-tableros-bi): la actividad del grupo por día y cómo va, con el reparto por zona del salón.
+function biComp(c, zs) {
+  const z = k => zs.filter(x => x.z === k).length, COL = { bien: '#0f9960', fallan: '#c77700', lento: '#2f7cf6', apoyo: '#d0387f', sin: '#94a3b8' };
+  const dona = ZONAS.filter(([k]) => z(k)).map(([k, t]) => ({ t, n: z(k), c: COL[k] }));
+  const area = c.serie.map(s => ({ k: fecha(s.d), v: s.min, t: `${fecha(s.d)}|${s.min} min · ${plural(s.activos, 'estudiante', 'estudiantes')}` }));
+  return `<div class="bx"><section class="bx-c s8"><header><h2>Minutos del grupo por día</h2><small>${plural(c.filas.length, 'estudiante', 'estudiantes')}</small></header>${c.serie.some(s => s.min) ? biArea(area, { col: '#2f7cf6' }) : '<p class="bi-vacio">Sin actividad en este periodo.</p>'}</section>
+    <section class="bx-c s4"><header><h2>Cómo va el grupo</h2></header>${dona.length ? biDona(dona, `${c.filas.length}`, 'estudiantes') : '<p class="bi-vacio">Aún no hay estudiantes aquí.</p>'}</section></div>`;
+}
 function vComponente() {
   ponComp(); const comp = K.comp, cc = compDe(comp), c = calcComp(comp, K.grupo), xs = atencion(c, comp), al = xs.filter(x => x.por).sort((a, b) => a.por.peso - b.por.peso), ms = cc.mundos.filter(m => !m.extra);
   const sims = X.simulacros.filter(s => s.componente === comp && (!K.grupo || s.grupos.includes(K.grupo))), ids = new Set(c.filas.map(e => e.id)), hs = c.hechas;
@@ -78,12 +86,12 @@ function vComponente() {
     ${!c.filas.length ? `<section class="po-vacio">${ico('estudiantes')}<h2>Aún no hay estudiantes con Preicfes aquí</h2><p>${gestor() ? 'Asígnales el curso Preicfes en Estudiantes.' : 'Pídele al gestor que los registre en tus grupos.'}</p></section>` : `
     ${abiertos.map(s => { const t = tocaA(s).filter(e => ids.has(e.id)).length, k = resu(s).filter(r => r[2] === 1 && ids.has(r[1])).length; return `<a class="pd-vivo" href="#simulacro/${s.id}"><span class="pd-punto" aria-hidden="true"></span><span><b>${esc(s.titulo)}</b> está abierto hasta el ${hora(s.cierra)}</span><b>${k} de ${t}</b></a>`; }).join('')}
     <div class="po-kpis"><section class="pn-card po-cupos">${aro(c.prom, pc(c.prom), 'de avance')}<div><p><b>${c.filas.length}</b> estudiantes</p><p><b>${c.entraron}</b> ya entraron</p></div></section><section class="pn-card po-k"><span>Estudiaron (28 días)</span><b>${c.activos}<small> de ${c.filas.length}</small></b><em>${Math.round(c.min / c.filas.length)} min por estudiante, en todo Zuka</em></section><section class="pn-card po-k"><span>Promedio en simulacros</span><b>${conNota.length ? prom(conNota.map(x => x.nota)) : '—'}</b><em>${conNota.length ? `${plural(conNota.length, 'simulacro', 'simulacros')}, sobre 100` : 'Aún no hay'}</em></section><section class="pn-card po-k"><span>Necesitan atención</span><b>${al.length}</b><em>hoy</em></section></div>
-    ${salonH(zs)}
+    ${biComp(c, zs)}${salonH(zs)}
     <div class="pn-dash"><section class="pn-card"><div class="pn-head"><h2>Cómo van en los simulacros</h2></div>${conNota.length ? `<ol class="pd-col">${conNota.slice(-8).map(x => `<li><a href="#simulacro/${x.s.id}" aria-label="${esc(x.s.titulo)}: promedio ${x.nota}, ${x.k} de ${x.n} lo presentaron"><i style="--h:${x.nota}%"><b>${x.nota}</b><s class="${nivel(x.nota)}"></s></i><span>${esc(x.s.titulo)}</span><small>${x.k} de ${x.n}</small></a></li>`).join('')}</ol>` : '<p class="pn-count">Asigna el primero para saber de dónde parten.</p>'}</section>
       <section class="pn-card po-ayuda"><div class="pn-head"><h2>Atención hoy</h2><span class="pn-count">${al.length}</span></div>${al.length ? `<ul>${al.slice(0, 6).map(x => `<li>${avatar(x.e.nombre)}<span><a href="#alumno/${x.e.id}">${esc(x.e.nombre)}</a><small>${esc(x.e.grupo)} · ${esc(x.por.t)}</small></span></li>`).join('')}</ul>${al.length > 6 ? '<button class="link-btn" type="button" data-todos>Ver todos en la lista</button>' : ''}` : '<p class="pn-count">Todos van bien.</p>'}</section></div>
     <section class="pn-card"><div class="pn-head"><h2>Avance por mundo</h2><span class="pn-count">Toca uno para ver quién falta</span></div>${constelaH(ms, av)}</section>
     <section class="pn-card" id="pd-grupo"><div class="pn-head"><h2>El grupo, uno por uno</h2><div class="pd-modo" role="radiogroup" aria-label="Cómo verlo">${[['lista', 'Lista'], ['mapa', 'Mapa por mundo']].map(([v, t]) => `<label><input type="radio" name="modo" value="${v}"${K.modo === v ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></div>${K.modo === 'mapa' ? mapaGrupo(c, ms) : listaGrupo(xs)}</section>`}`;
-  ligaSel(vComponente); ligaHero(); ligaSalon(zs, c.prom, x => fichaRapida(x, comp));
+  biWire(view); ligaSel(vComponente); ligaHero(); ligaSalon(zs, c.prom, x => fichaRapida(x, comp));
   $$('[name=kg]', view).forEach(r => { r.onchange = () => { K.grupo = r.value; vComponente(); $(`[name=kg][value="${CSS.escape(K.grupo)}"]`, view)?.focus(); }; });
   $$('[name=modo]', view).forEach(r => { r.onchange = () => { K.modo = r.value; vComponente(); $(`[name=modo][value=${K.modo}]`, view).focus(); }; });
   const o = $('[data-orden]', view); if (o) o.onchange = () => { K.orden = o.value; vComponente(); $('[data-orden]', view).focus(); };

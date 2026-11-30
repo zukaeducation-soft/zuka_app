@@ -1,0 +1,104 @@
+/* Piezas de tablero tipo Power BI (spec 2026-11-30-tableros-bi; piezas en admin/bi.js). Van después de bento.css: lo que
+   hay aquí manda sobre las tarjetas de .bx-c. Colores de tema claro y oscuro con las variables de la app; nada fijo en el texto. */
+.bi-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+.bi-filtros .bi-seg { flex: 0 1 auto; }
+.bi-filtros .fld { min-width: 150px; }
+.bi-filtros .bi-fin { margin-inline-start: auto; font-size: 13px; color: var(--mute); }
+.bi-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.bi-seg label { position: relative; }
+.bi-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.bi-seg span { display: block; padding: 6px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: var(--mute); cursor: pointer; white-space: nowrap; }
+.bi-seg input:checked + span { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.bi-seg input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* Cifras de arriba: título, número grande, tendencia y línea de fondo. */
+.bi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); gap: 12px; }
+.bi-kpi { position: relative; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; overflow: hidden; }
+.bi-kpi::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--kc); }
+a.bi-kpi:hover { border-color: color-mix(in srgb, var(--kc) 55%, var(--line)); }
+.bi-kt { font-size: 13px; font-weight: 600; color: var(--mute); line-height: 1.25; }
+.bi-kpi > b { font: 600 clamp(24px, calc(2 * var(--dvw, 1vw)), 31px)/1.1 var(--display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bi-ks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 12.5px; color: var(--mute); }
+.bi-ks small { font-size: 12.5px; color: var(--mute); }
+.bi-d { font-style: normal; font-weight: 700; color: var(--mute); }
+.bi-d.up { color: var(--ok-ink); }
+.bi-d.dn { color: var(--bad-ink); }
+.bi-d .pn-sr { position: absolute; }
+.bi-spark { display: block; width: 100%; height: 30px; margin-top: 6px; pointer-events: none; }
+.bi-spark path.l { fill: none; stroke: var(--sc); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.bi-spark path.a { fill: color-mix(in srgb, var(--sc) 14%, transparent); }
+
+/* Gráficas: el relleno es un tono, el trazo es el color del tablero y el globo sigue el puntero. */
+.bi-area { display: block; width: 100%; height: auto; position: relative; overflow: visible; color: var(--mute); }
+.bi-area .g { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+.bi-area .y, .bi-area .x { fill: var(--mute); font-size: 11px; font-weight: 600; }
+.bi-area .y { text-anchor: end; }
+.bi-area .x { text-anchor: middle; }
+.bi-area .ar { fill: color-mix(in srgb, var(--ac, var(--brand)) 16%, transparent); }
+.bi-area .ln { fill: none; stroke: var(--ac, var(--brand)); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.bi-area .cur { stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-dasharray: 4 4; }
+.bi-area .dot { fill: var(--card); stroke: var(--ac, var(--brand)); stroke-width: 2.5; }
+.bi-area .hit { fill: transparent; cursor: crosshair; }
+.bi-area:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; border-radius: 8px; }
+
+.bi-tip { position: absolute; z-index: 5; display: grid; gap: 2px; min-width: 120px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 18%, transparent); pointer-events: none; font-size: 12.5px; }
+.bi-tip b { font-weight: 700; color: var(--ink); }
+.bi-tip span { color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* Anillo con leyenda. */
+.bi-dona { display: grid; grid-template-columns: minmax(120px, 150px) minmax(0, 1fr); gap: 14px 18px; align-items: center; }
+.bi-dona > svg { width: 100%; max-width: 150px; height: auto; transform: rotate(-90deg); }
+.bi-dona .base { fill: none; stroke: color-mix(in srgb, var(--ink) 7%, transparent); stroke-width: 16; }
+.bi-dona .seg { fill: none; stroke-width: 16; transition: stroke-dasharray .6s ease; }
+.bi-dona { position: relative; }
+.bi-dona > svg { grid-row: 1 / span 2; }
+.bi-dc { position: absolute; left: 0; width: 150px; top: 0; height: 150px; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.bi-dc b { font: 600 26px/1 var(--display); font-variant-numeric: tabular-nums; color: var(--ink); }
+.bi-dc small { font-size: 12px; color: var(--mute); margin-top: 4px; }
+.bi-dona ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.bi-dona li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 8px; align-items: center; font-size: 13px; color: var(--ink); }
+.bi-dona li i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+.bi-dona li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-dona li b { font-variant-numeric: tabular-nums; }
+.bi-dona li small { color: var(--mute); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
+
+/* Rankings de barras. */
+.bi-rank { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.bi-rank li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(70px, 1fr) auto; gap: 4px 12px; align-items: center; }
+.bi-rl { display: grid; min-width: 0; }
+.bi-rl b { font-size: 13.5px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-rl small { font-size: 12px; color: var(--mute); }
+.bi-rb { display: block; height: 10px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 7%, transparent); overflow: hidden; }
+.bi-rb i { display: block; height: 100%; width: var(--w); border-radius: 6px; background: var(--c); transition: width .6s ease; }
+.bi-rv { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.bi-vacio { margin: 0; font-size: 13.5px; color: var(--mute); }
+
+/* Mapa de calor: días (filas) por semanas (columnas). */
+.bi-calor { display: grid; gap: 4px; overflow-x: auto; }
+.bi-cf, .bi-cr { display: grid; grid-template-columns: 34px repeat(var(--cols, 12), minmax(12px, 1fr)); gap: 4px; align-items: center; }
+.bi-cf span { font-size: 11px; color: var(--mute); text-align: center; font-variant-numeric: tabular-nums; }
+.bi-cr > span { font-size: 11px; font-weight: 600; color: var(--mute); }
+.bi-cr i { display: block; aspect-ratio: 1 / 1; border-radius: 5px; background: color-mix(in srgb, var(--brand) calc(var(--v) * 100%), color-mix(in srgb, var(--ink) 6%, transparent)); }
+.bi-cr i.no { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.bi-cr i[data-tip] { cursor: default; }
+
+/* Dentro de las tarjetas del tablero: títulos y ayudas de Power BI. */
+.bi-page .bx-c { border-radius: 18px; }
+.bi-page .bx-c > header h2 { font-size: 16px; }
+.bi-page .bx-c > header small { color: var(--mute); }
+.bi-page .bx-ks { gap: 12px; }
+.bi-tabla { overflow-x: auto; }
+.bi-tabla table { width: 100%; border-collapse: collapse; }
+.bi-tabla th { font-size: 12px; text-align: left; color: var(--mute); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.bi-tabla td { font-size: 13.5px; padding: 9px 8px; border-bottom: 1px solid var(--line); color: var(--ink); vertical-align: middle; }
+.bi-tabla tr[data-fila] { cursor: pointer; }
+.bi-tabla tr[data-fila]:hover td { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.bi-tabla tr.on td { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+.bi-tabla .bi-num { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .bi-dona { grid-template-columns: 1fr; justify-items: center; }
+  .bi-dona ul { width: 100%; }
+  .bi-filtros .bi-fin { margin-inline-start: 0; }
+  .bi-cf, .bi-cr { grid-template-columns: 30px repeat(var(--cols, 12), minmax(9px, 1fr)); gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .bi-rb i, .bi-dona .seg { transition: none; } }
