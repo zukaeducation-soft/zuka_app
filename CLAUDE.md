@@ -106,6 +106,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   el Inicio de docentes y gestores); en celular van dos por fila (nombre y lecciones) y los que se están estudiando van primero y
   ocupan la fila (`.hc-card.mio`, con avance); en computador, hasta cuatro columnas. La semana es una fila de platos con los XP de
   cada día (`hmDia`). Sigue sin «Continuar» ni juguetes en el Inicio.
+  **Mis cursos** (`renderMyCourses`): cada curso sobre su plato con avance; el elegido con cifras en fichas; el sendero son platos en
+  el color de cada mundo (el borde se llena con el avance, la lámina va en el pozo) y el detalle del mundo toma su color, con las
+  lecciones numeradas en platos pequeños. En celular, cursos y componentes se deslizan en una fila.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

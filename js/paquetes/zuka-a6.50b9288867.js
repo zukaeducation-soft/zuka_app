@@ -2385,7 +2385,7 @@ function inclina(raiz) {
 // Curso, componente y mundo que se miran: se recuerdan al volver.
 const mcVe = { c: null, b: {}, u: {}, va: '' };   // va: por dónde iba; si avanzó o cambió de curso, se vuelve a lo que toca
 const MC_PASO = 132;   // distancia entre mundos en el sendero
-const mcY = i => 92 + 34 * Math.sin(i * 1.15);   // altura del mundo i (admite decimales, para el trazo)
+const mcY = i => 100 + 30 * Math.sin(i * 1.15);   // con sitio arriba para «Aquí vas» y abajo para «Mundo N»   // altura del mundo i (admite decimales, para el trazo)
 // Trazo del sendero de n mundos. Pura.
 const mcTrazo = n => Array.from({ length: (n - 1) * 10 + 1 }, (_, k) => `${k ? 'L' : 'M'}${(70 + k / 10 * MC_PASO).toFixed(1)} ${mcY(k / 10).toFixed(1)}`).join('');
 // Hasta dónde va encendido: mundos completos seguidos, más la parte del que va a medias. `av`: avance 0–1 de cada mundo. Pura.
@@ -2399,10 +2399,10 @@ function renderMyCourses() {
   if (va !== mcVe.va) Object.assign(mcVe, { c: null, b: {}, u: {}, va });
   if (!mine.some(c => c.id === mcVe.c)) mcVe.c = (mine.find(c => c.id === S.course) || mine[0])?.id || null;
   view.innerHTML = `<div class="mycourses"><div class="mc">
-    <header class="home-head mc-head"><div><h1>Mis cursos</h1><p>${mine.length ? 'Elige un curso y recorre sus mundos.' : cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p></div><button class="btn ${mine.length ? 'ghost' : 'brand'} mc-more" data-home>${mine.length ? 'Comprar más cursos' : 'Ver la tienda'}</button></header>
+    <header class="home-head mc-head"><div><h1>Mis cursos</h1>${mine.length ? '' : `<p>${cuentaDeColegio() ? 'Tu institución aún no te asigna cursos.' : 'Aún no has comprado ningún curso.'}</p>`}</div><button class="btn ${mine.length ? 'ghost' : 'brand'} sm mc-more" data-home${mine.length ? ' aria-label="Comprar más cursos"' : ''}>${mine.length ? '+ Más cursos' : 'Ver la tienda'}</button></header>
     ${mine.length ? `<div class="mc-list${mine.length > 1 ? '' : ' solo'}" role="group" aria-label="Tus cursos">${mine.map(c => {
       const ls = lessonsOf(c), d = ls.filter(isDone).length;
-      return `<button class="mc-row" type="button" data-ve="${c.id}" style="--c:${c.color}">${aroHTML(d / ls.length, courseArt(c, 'lg'))}<span class="mc-body"><b>${esc(c.name)}</b><small>${d} de ${ls.length}</small></span></button>`;
+      return `<button class="mc-row" type="button" data-ve="${c.id}" style="--c:${c.color}">${cursoEscena(c)}<span class="mc-body"><b>${esc(c.name)}</b><small>${d} de ${ls.length}</small><span class="mini-bar" aria-hidden="true"><i style="width:${(d / ls.length) * 100}%"></i></span></span></button>`;
     }).join('')}</div><section class="mc-esc" aria-live="off"></section>`
     : `<div class="m-empty">${mascotSVG('think')}<p>${cuentaDeColegio() ? 'Cuando tu institución te asigne un curso, aparecerá aquí con todos sus mundos.' : cursosConAcceso().length ? 'Tu prueba está en el Inicio. Cuando compres un curso, aparecerá aquí con todos sus mundos.' : 'Cuando compres un curso, aparecerá aquí con todos sus mundos.'}</p></div>`}
   </div></div>`;
@@ -2420,11 +2420,12 @@ function mcPinta(mine, primera = false) {
   const mundos = c.units.filter(u => u.lessons.every(isDone)).length;
   if (c.blocks && !c.blocks.some(b => b.id === mcVe.b[c.id])) mcVe.b[c.id] = (cur && blockOf(c, cur)) || c.blocks[0].id;
   esc0.style.cssText = `--c:${c.color}`;
-  esc0.innerHTML = `<div class="mc-cab"><span class="mc-arte" data-inclina>${aroHTML(d / ls.length, courseArt(c, 'xl'), 'gran')}</span>
-      <div class="mc-info"><h2>${esc(c.name)}</h2><p>${cur ? `${d ? 'Vas en' : 'Comienza por'} <b>${esc((WORLDS[c.units[donde].world] || { name: c.units[donde].title }).name)}</b>: ${esc(cur.title)}` : '¡Curso completado! Puedes repasar cualquier mundo.'}</p>
-        <p class="mc-cifras"><span><b>${Math.round(d / ls.length * 100)} %</b> del curso</span><span><b>${mundos}</b> de ${c.units.length} mundos</span>${est ? `<span><b><i>★</i> ${est}</b> en el gimnasio</span>` : ''}${acc.estado === 'pago' ? `<span class="${acc.dias <= 7 ? 'poco' : ''}"><b>${diasTexto(acc.dias)}</b> de acceso</span>` : ''}</p>
-        <div class="mc-acts"><button class="btn" type="button" data-entra>Entrar al curso ${ICON.right}</button>${acc.estado === 'vencido' ? '<button class="btn ghost" type="button" data-renueva>Renovar</button>' : ''}<button class="mc-mini" type="button" data-gim>${ICON.gym || ICON.bolt}<span>Gimnasio</span></button>${al ? `<button class="mc-mini" type="button" data-tut>${ICON.calendar}<span>Asesoría</span></button>` : ''}</div></div></div>
-    ${c.blocks ? `<div class="mc-comps" role="group" aria-label="Componentes">${dkTramos(c, isDone).map(t => `<button type="button" data-comp="${t.b.id}">${blockArt(c, t.b)}<span><b>${esc(t.name)}</b><small>${t.d} de ${t.n} lecciones</small></span></button>`).join('')}</div>` : ''}
+  const cifra = (v, t, cls = '') => `<span${cls ? ` class="${cls}"` : ''}><b>${v}</b><small>${t}</small></span>`;
+  esc0.innerHTML = `<div class="mc-cab"><span class="mc-arte" data-inclina>${cursoEscena(c)}</span>
+      <div class="mc-info"><h2>${esc(c.name)}</h2><p>${cur ? `${d ? 'Vas en' : 'Comienza por'} <b>${esc((WORLDS[c.units[donde].world] || { name: c.units[donde].title }).name)}</b>: ${esc(cur.title)}` : '¡Curso completado! Puedes repasar cualquier mundo.'}</p></div>
+      <p class="mc-cifras">${cifra(`${Math.round(d / ls.length * 100)} %`, 'del curso')}${cifra(`${mundos}<i>/${c.units.length}</i>`, 'mundos')}${est ? cifra(`<i class="mc-star">★</i>${est}`, 'en el gimnasio') : ''}${acc.estado === 'pago' ? cifra(diasTexto(acc.dias), 'de acceso', acc.dias <= 7 ? 'poco' : '') : ''}</p>
+      <div class="mc-acts"><button class="btn" type="button" data-entra>Entrar al curso ${ICON.right}</button>${acc.estado === 'vencido' ? '<button class="btn ghost" type="button" data-renueva>Renovar</button>' : ''}<button class="mc-mini" type="button" data-gim>${ICON.gym || ICON.bolt}<span>Gimnasio</span></button>${al ? `<button class="mc-mini" type="button" data-tut>${ICON.calendar}<span>Asesoría</span></button>` : ''}</div></div>
+    ${c.blocks ? `<div class="mc-comps" role="group" aria-label="Componentes">${dkTramos(c, isDone).map(t => `<button type="button" data-comp="${t.b.id}">${blockArt(c, t.b)}<span><b>${esc(t.name)}</b><small>${t.d} de ${t.n} lecciones</small><span class="mini-bar" aria-hidden="true"><i style="width:${(t.d / t.n) * 100}%"></i></span></span></button>`).join('')}</div>` : ''}
     <div class="mc-ruta" tabindex="0" role="group" aria-label="Mundos. Desliza de lado para recorrerlos."></div><div class="mc-det" role="status"></div>`;
   $('[data-entra]', esc0).onclick = () => openCourse(c.id);
   const rn = $('[data-renueva]', esc0); if (rn) rn.onclick = () => openComprar(c.id);
@@ -2440,18 +2441,20 @@ function mcRuta(c, cur) {
   if (!idx.includes(mcVe.u[clave])) mcVe.u[clave] = idx.find(i => aqui && c.units[i].lessons.includes(aqui)) ?? idx[0];
   esc0.querySelectorAll('[data-comp]').forEach(b => b.setAttribute('aria-pressed', b.dataset.comp === bid));
   const W = 140 + (idx.length - 1) * MC_PASO, D = mcTrazo(idx.length), lejos = idx.length > 1 ? mcHasta(av) / (idx.length - 1) : 0;
-  ruta.innerHTML = `<div class="mc-lienzo" style="width:${W}px"><svg width="${W}" height="184" aria-hidden="true"><path d="${D}"/><path class="v" d="${D}" pathLength="1" style="--h:${lejos.toFixed(4)}"/></svg>${idx.map((ui, k) => {
+  ruta.innerHTML = `<div class="mc-lienzo" style="width:${W}px"><svg width="${W}" height="210" aria-hidden="true"><path d="${D}"/><path class="v" d="${D}" pathLength="1" style="--h:${lejos.toFixed(4)}"/></svg>${idx.map((ui, k) => {
     const u = c.units[ui], { w, wDone, all, closed } = worldInfo(c, u), here = !!aqui && u.lessons.includes(aqui);
-    return `<button type="button" class="mc-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}${here ? ' aqui' : ''}" data-mu="${ui}" style="left:${70 + k * MC_PASO}px;top:${mcY(k).toFixed(1)}px;--p:${av[k].toFixed(3)}" aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} lecciones${here ? ', aquí vas' : ''}${closed ? ', cerrado' : ''}"><span class="mm-art world-art">${w.art || ''}</span>${all ? `<span class="mm-b">${ICON.star}</span>` : closed ? `<span class="mm-b">${ICON.lock}</span>` : ''}${here ? '<span class="mm-aqui" aria-hidden="true">Aquí vas</span>' : ''}</button>`;
+    return `<button type="button" class="mc-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}${here ? ' aqui' : ''}" data-mu="${ui}" style="left:${70 + k * MC_PASO}px;top:${mcY(k).toFixed(1)}px;--p:${av[k].toFixed(3)};--c:${mundoColor(c, ui)}" aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${u.lessons.length} lecciones${here ? ', aquí vas' : ''}${closed ? ', cerrado' : ''}"><i class="pl-lado" aria-hidden="true"></i><span class="pl-cara"><span class="mm-art world-art">${w.art || ''}</span></span><span class="mm-n" aria-hidden="true">Mundo ${worldNo(c, ui)}</span>${all ? `<span class="mm-b">${ICON.star}</span>` : closed ? `<span class="mm-b">${ICON.lock}</span>` : ''}${here ? '<span class="mm-aqui" aria-hidden="true">Aquí vas</span>' : ''}</button>`;
   }).join('')}</div>`;
   const pon = (ui, foco) => {
     mcVe.u[clave] = ui;
     const u = c.units[ui], { w, wDone, closed } = worldInfo(c, u);
     ruta.querySelectorAll('[data-mu]').forEach(b => { const on = +b.dataset.mu === ui; b.setAttribute('aria-pressed', on); b.classList.toggle('on', on); });
-    $('.mc-det', esc0).innerHTML = `<span class="md-art world-art" aria-hidden="true">${w.art || ''}</span><div><p class="md-n">Mundo ${worldNo(c, ui)} · ${wDone} de ${u.lessons.length} lecciones</p><h3>${esc(w.name)}</h3><ul class="md-lecs">${u.lessons.map(l => `<li class="${isDone(l) ? 'ok' : l === aqui ? 'ya' : ''}">${isDone(l) ? ICON.check : '<i></i>'}<span>${esc(l.title)}</span></li>`).join('')}</ul>${closed ? '<p class="md-c">Se abre al avanzar por los mundos anteriores.</p>' : ''}<button class="btn ghost" type="button" data-ir>Ir a este mundo ${ICON.right}</button></div>`;
+    const det = $('.mc-det', esc0);
+    det.style.setProperty('--c', mundoColor(c, ui));
+    det.innerHTML = `<span class="md-art world-art" aria-hidden="true">${w.art || ''}</span><div><p class="md-n">Mundo ${worldNo(c, ui)} · ${wDone} de ${u.lessons.length} lecciones</p><h3>${esc(w.name)}</h3><ol class="md-lecs">${u.lessons.map((l, i) => `<li class="${isDone(l) ? 'ok' : l === aqui ? 'ya' : ''}"><span class="md-plato" aria-hidden="true"><i class="pl-lado"></i><span class="pl-cara">${isDone(l) ? ICON.check : i + 1}</span></span><span>${esc(l.title)}${isDone(l) ? '<span class="hm-sr"> (hecha)</span>' : l === aqui ? '<span class="hm-sr"> (aquí vas)</span>' : ''}</span></li>`).join('')}</ol>${closed ? '<p class="md-c">Se abre al avanzar por los mundos anteriores.</p>' : ''}<button class="btn" type="button" data-ir>Ir a este mundo ${ICON.right}</button></div>`;
     $('[data-ir]', esc0).onclick = () => { S.course = c.id; enroll(c.id); openBlock = c.blocks ? { course: c.id, id: u.block } : null; openWorld = { course: c.id, i: ui }; save(); go('learn'); };
     const n = $(`[data-mu="${ui}"]`, ruta);
-    ruta.scrollTo({ left: n.offsetLeft - ruta.clientWidth / 2, behavior: foco === 'salto' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    ruta.scrollTo({ left: n.offsetLeft + n.offsetWidth / 2 - ruta.clientWidth / 2, behavior: foco === 'salto' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     if (foco === true) n.focus({ preventScroll: true });
   };
   let id = null, x0 = 0, s0 = 0, movio = false;   // con ratón también se arrastra

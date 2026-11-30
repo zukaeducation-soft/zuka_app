@@ -208,3 +208,23 @@ test('el Inicio: tarjetas con la figura sobre un plato, primero lo que se estudi
   assert.match(dia({ l: 'L', lit: true, today: true }, 20), /class="lit today"[\s\S]*<b aria-hidden="true">\+20<\/b>[\s\S]*con actividad, 20 XP/);
   assert.match(dia({ l: 'M', lit: false, today: false }, 0), /<b aria-hidden="true"><\/b><span class="hm-sr">sin actividad/);
 });
+
+// ---- rediseño de Mis cursos (2026-11-30): cursos y mundos sobre platos, cada mundo en su color ----
+test('Mis cursos: cada curso sobre su plato, los mundos como platos en su color y la lista de lecciones numerada', () => {
+  const ini = read('js/inicio.js'), css = read('css/inicio.css');
+  const mis = ini.slice(ini.indexOf('function renderMyCourses'), ini.indexOf('function courseHeadHTML'));
+  assert.match(mis, /class="mc-row"[^\n]*\$\{cursoEscena\(c\)\}[^\n]*class="mini-bar"/, 'la fila: figura y avance');
+  assert.match(mis, /<span class="mc-arte" data-inclina>\$\{cursoEscena\(c\)\}<\/span>/);
+  assert.match(mis, /class="mc-mundo[^\n]*--c:\$\{mundoColor\(c, ui\)\}[^\n]*pl-lado[^\n]*pl-cara[^\n]*mm-art world-art[^\n]*Mundo \$\{worldNo\(c, ui\)\}/);
+  assert.match(mis, /det\.style\.setProperty\('--c', mundoColor\(c, ui\)\)/, 'el detalle en el color del mundo');
+  assert.match(mis, /<ol class="md-lecs">/);
+  assert.match(mis, /aria-label="Comprar más cursos"/);
+  assert.match(css, /\.mc \.hc-art \{ position: absolute; left: 50%;/, 'la figura centrada sobre su plato');
+  assert.match(css, /\.mc-mundo \.pl-cara \{[^}]*conic-gradient\(var\(--pl\) calc\(var\(--p\) \* 360deg\)/, 'el borde se llena con el avance');
+  assert.match(css, /prefers-reduced-motion: reduce\) \{ \.mc-mundo\.aqui,/);
+  // la ola deja sitio para «Aquí vas» (arriba) y «Mundo N» (abajo) en los 210 px del lienzo, también con el plato elegido y flotando
+  const y = get(ctx, 'mcY'), ys = Array.from({ length: 60 }, (_, i) => y(i));
+  assert.ok(Math.min(...ys) >= 66 && Math.max(...ys) <= 132, `${Math.min(...ys)} ${Math.max(...ys)}`);
+  assert.match(css, /\.mc-lienzo \{ position: relative; height: 210px;/);
+  assert.match(css, /\.hm \.hc-esc \{ height: auto; min-height: 118px; \}/, 'lo angosto del Inicio no toca Mis cursos');
+});

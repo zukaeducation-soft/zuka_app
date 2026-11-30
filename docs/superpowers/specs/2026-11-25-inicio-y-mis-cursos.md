@@ -9,4 +9,6 @@ Pedido: mejorar también la interfaz de Mis cursos y la del Inicio. Estilos en `
   gimnasio, asesoría, renovar). Sus mundos van en un sendero que se recorre de lado y se enciende hasta donde va; tocar uno muestra
   sus lecciones y lleva a ese mundo. Con componentes, se elige cuál.
 - «Sigue aprendiendo» sigue solo dentro de cada curso: aquí ningún botón abre una lección.
+- Rediseño del 2026-11-30: cursos y mundos sobre platos en 3D, cada mundo en su color; las tarjetas del Inicio son compactas en
+  celular (dos por fila) y ya no llevan las láminas inclinadas ni el juguete.
 - Lo elegido se recuerda al volver. Todo funciona con toque, teclado y «reducir movimiento».
