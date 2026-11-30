@@ -69,7 +69,6 @@
 .pz-mancha { position: relative; display: grid; justify-items: center; width: min(100%, 330px); height: 270px; overflow: hidden; border-radius: 58% 42% 46% 54% / 46% 52% 48% 54%; background: #07080f; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
 .pz-celu { display: block; width: 190px; margin-top: 34px; border-radius: 26px; border: 5px solid #2a3150; overflow: hidden; background: #07080f; box-shadow: 0 24px 50px rgb(0 0 0 / .55); }
 .pz-celu img { display: block; width: 100%; height: auto; }
-.pz-lam-libros .pz-mancha { align-items: center; } .pz-est-lam { width: 84%; }
 /* Los controles tienen una franja propia bajo la lámina. */
 .pz-controles { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; padding-block: 10px; }
 .pz-controles::before { content: ''; position: absolute; inset: 0 16px auto; border-top: 1px solid var(--line); }
@@ -248,10 +247,6 @@
 /* libros */
 .pz-libros { align-items: center; }
 .pz-libros-txt { display: grid; gap: 16px; } .pz-libros-txt p { color: var(--mute); font-size: 17px; line-height: 1.55; max-width: 34em; }
-.pz-estante { --rx: 0deg; --ry: 0deg; display: flex; justify-content: center; perspective: 1100px; padding: 10px 0 18px; }
-.pz-estante span { flex: 0 1 27%; max-width: 190px; margin-inline: -1.6%; transform: translateY(calc(var(--i) * var(--i) * 5px)) rotate(calc(var(--i) * 4deg)) rotateX(var(--rx)) rotateY(var(--ry)); }
-.pz-estante img { display: block; width: 100%; height: auto; border-radius: 4px 9px 9px 4px; box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .65); transition: translate .28s var(--sal); }
-@media (hover: hover) and (pointer: fine) { .pz-estante span:hover img { translate: 0 -16px; } }
 @media (min-width: 900px) { .pz-libros { grid-template-columns: 1fr 1.25fr; gap: 56px; } }
 
 /* luz que sigue al puntero (js: pzPuntero) */
@@ -442,7 +437,7 @@
 .pz-programas { padding-top: clamp(72px, 8vw, 120px); } .pz-programas h2 { font-size: clamp(40px, 6vw, 84px) !important; letter-spacing: -.035em !important; line-height: .98 !important; } .pz-programas em { color: var(--brand); }
 .pz-progs { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr); }
 .pz-prog { position: relative; display: grid; grid-template-rows: 250px 1fr; min-width: 0; overflow: hidden; border-radius: 34px; background: var(--card); border: 1px solid var(--line); }
-.pz-prog-art { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--c); } .pz-prog-art > img { transition: scale .7s cubic-bezier(.16, 1, .3, 1); } .pz-prog-art .pz-estante { width: min(88%, 380px); } .pz-prog-art > .cart { width: 130px; height: 130px; } .pz-prog-art .pz-celu { align-self: start; }
+.pz-prog-art { position: relative; display: grid; place-items: center; overflow: hidden; background: var(--c); } .pz-prog-art > img { transition: scale .7s cubic-bezier(.16, 1, .3, 1); } .pz-prog-art > .cart { width: 130px; height: 130px; } .pz-prog-art .pz-celu { align-self: start; }
 .pz-prog-art > img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; position: absolute; inset: 0; } .pz-prog-art > .pz-img-udea { object-position: 72% 30%; } .pz-prog-art > .pz-img-saber { object-position: 50% 52%; }
 .pz-prog-ase .pz-agenda { --line: rgb(255 255 255 / .16); --mute: #c9d0ea; --brand: #ff8a7a; --on-brand: #07080f; width: min(86%, 340px); padding: 18px; border-radius: 22px; background: #0f1424; rotate: -3deg; transition: rotate .4s var(--sal); }
 .pz-prog-txt { display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 10px; align-content: start; padding: 24px; min-width: 0; } .pz-prog-k { justify-self: start; padding: 6px 14px; border-radius: 99px; background: var(--c); color: #07080f; font-weight: 700; font-size: 14px; } .pz-prog h3, .pz-prog-inst h3 { font: 600 clamp(28px, 2.7vw, 40px)/1.02 var(--display); letter-spacing: -.025em; text-wrap: balance; } .pz-prog-f { font-size: 17.5px; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
@@ -698,3 +693,44 @@ section:not(.pz-carril-lleno) .pz-carril-ctl { visibility: hidden; }
   #landing .pz-ruta-txt ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } #landing .pz-ruta-txt li { flex: none; }
   #landing .pz-ep { padding: 14px 16px 16px; gap: 8px; } #landing .pz-ep h3 { font-size: 20px; } #landing .pz-ep p { font-size: 14.5px; line-height: 1.4; }
 }
+
+/* ---- Banners del 2026-11-30: tutorías individuales, fundamentación, libros con el curso y capacitación ---- */
+/* láminas con la foto a la derecha (en computador), para que el panel no tape a las personas */
+@media (min-width: 900px) {
+  #landing .pz-lam-lado .pz-lam-fig { left: 46%; }
+  #landing .pz-lam-lado .pz-lam-in { grid-template-columns: minmax(0, 41%); }
+  #landing .pz-lam-lado .pz-lam-txt { padding-inline: 0; background: none; }
+}
+#landing .pz-lam-tutor .pz-foto img { object-position: 24% 35%; } #landing .pz-lam-libros .pz-foto img { object-position: 34% 40%; }
+
+#landing .pz-tut-g { grid-template-columns: minmax(0, 1fr); align-items: center; }
+.pz-tut-txt { display: grid; gap: clamp(10px, 1.8vh, 16px); min-width: 0; justify-items: start; }
+#landing .pz-tut-txt .pz-lead { color: #dfe7f4; }
+.pz-tut-l { list-style: none; display: grid; gap: 10px; } .pz-tut-l li { position: relative; padding-left: 22px; color: #dfe7f4; font-size: 15.5px; line-height: 1.4; } .pz-tut-l li::before { content: ''; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; background: var(--hz-lima); } .pz-tut-l b { margin-right: 8px; color: #ffffff; }
+.pz-tut-m { display: flex; flex-wrap: wrap; gap: 6px; } .pz-tut-m span { padding: 4px 12px; border: 1.5px solid rgb(255 255 255 / .35); border-radius: 999px; color: #ffffff; font-size: 13.5px; }
+#landing .pz-tut-txt .pz-f-precio { color: #dfe7f4; } #landing .pz-tut-txt .pz-f-precio :is(b, .pz-i) { color: #ffffff; }
+.pz-tut-txt .pz-ctas .btn { flex: 0 0 auto; padding-inline: 28px; }
+.pz-tut-fotos { position: relative; padding-bottom: 22%; min-width: 0; } .pz-tut-fotos img { display: block; width: 86%; height: auto; } .pz-tut-fotos img + img { position: absolute; right: 0; bottom: 0; width: 62%; border: 5px solid var(--hz-noche); }
+@media (min-width: 900px) { #landing .pz-tut-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px; } }
+
+.pz-fa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.pz-fa article { display: grid; gap: 12px; align-content: start; min-width: 0; padding: 18px; border: 2px solid var(--hz-borde); background: var(--bg); }
+#landing .pz-fa h3 { padding-bottom: 10px; border-bottom: 3px solid var(--hz-acento); color: var(--hz-titulo); font: 700 19px/1.2 var(--display); }
+.pz-fa ul { list-style: none; display: grid; gap: 10px; } .pz-fa li { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pz-fa li .cart { flex: none; width: 40px; height: 40px; } .pz-fa li .cart svg { width: 100%; height: 100%; } .pz-fa li > span:last-child { display: grid; min-width: 0; } .pz-fa b { font-size: 15px; font-weight: 600; line-height: 1.25; } .pz-fa small { color: var(--hz-acento); font-size: 13px; font-weight: 600; }
+.pz-fa-i { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border: 2px dashed var(--hz-borde); font: 600 22px var(--display); color: var(--mute); }
+.pz-fa-pronto .cart { filter: grayscale(.7); opacity: .65; } .pz-fa .pz-fa-pronto small { color: var(--mute); }
+.pz-fa-ctas .btn, .pz-libros-txt .pz-ctas .btn { flex: 0 0 auto; padding-inline: 28px; }
+@media (min-width: 600px) { .pz-fa { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1000px) { .pz-fa { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.pz-libros-foto { margin: 0; min-width: 0; } .pz-libros-foto img { display: block; width: 100%; height: auto; }
+.pz-libros-dos { list-style: none; display: grid; gap: 12px; } .pz-libros-dos li { display: grid; padding-left: 14px; border-left: 4px solid var(--hz-acento); } .pz-libros-dos b { color: var(--hz-titulo); font-size: 16.5px; } .pz-libros-dos span { color: var(--mute); font-size: 15px; line-height: 1.4; }
+@media (min-width: 900px) { #landing .pz-libros { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; } }
+
+.pz-capa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: clamp(18px, 3vh, 28px) clamp(18px, 3vw, 34px); border: 2px solid var(--hz-borde); background: var(--bg); }
+.pz-capa > div { flex: 1 1 320px; display: grid; gap: 6px; } #landing .pz-capa h3 { color: var(--hz-titulo); font: 700 22px/1.2 var(--display); } .pz-capa p { color: var(--mute); line-height: 1.45; }
+.pz-capa .btn { width: auto; border-radius: 999px; padding: 14px 26px; }
+.pz-libros-dos small { margin-left: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--hz-borde); color: var(--mute); font-size: 12px; font-weight: 600; }
+/* de 1000 a 1099 px los siete enlaces no caben con «Plataforma virtual»: el camino queda en el pie */
+@media (min-width: 1000px) and (max-width: 1099px) { #landing .pz-nav a[href="#pz-ruta"] { display: none; } }

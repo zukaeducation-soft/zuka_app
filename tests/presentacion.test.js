@@ -154,3 +154,35 @@ test('la pila de instituciones solo se apila si cabe, y colegios es un servicio'
   assert.match(read('instituciones/publico.js'), /classList\.toggle\('apila', ok\)/); assert.doesNotMatch(read('instituciones/publico.css'), /(?<!\.apila )\.pl-hueco \{ position: sticky/);
   assert.ok(html.includes('pz-prog-inst') && html.includes('href="instituciones/"'));
 });
+
+// ---- banners del 2026-11-30: tutorías, fundamentación, libros con el curso y capacitación ----
+test('banners: tutorías individuales con sus fotos, fundamentación (lo que no está, «Muy pronto»), libros y capacitación', () => {
+  const todos = [...cursos, { id: 'calc', name: 'Cálculo Diferencial', color: '#f0f', units: [] }];
+  const h = get(ctx, 'presentacionHTML')(cursos, { todos });
+  for (const id of ['pz-tutorias', 'pz-fundamentacion', 'pz-libros']) assert.ok(h.includes(`id="${id}"`), id);
+  const tut = h.slice(h.indexOf('id="pz-tutorias"'), h.indexOf('id="pz-fundamentacion"'));
+  for (const t of ['Tutorías individuales', 'uno a uno', 'data-que="las tutorías individuales"', 'data-pz-precio="art:asesoria"']) assert.ok(tut.includes(t), t);
+  for (const f of ['tutoria-profe', 'tutoria-profesora', 'libros-estudiantes']) {
+    assert.ok(h.includes(`brand/${f}.webp`), f);
+    assert.ok(fs.statSync(path.join(ROOT, 'brand', `${f}.webp`)).size < 200000, f);
+  }
+  const fund = h.slice(h.indexOf('id="pz-fundamentacion"'), h.indexOf('id="pz-somos"'));
+  for (const t of ['Matemáticas', 'Cálculo', 'Física', 'Estadística']) assert.ok(fund.includes(t), t);
+  assert.match(fund, /class="pz-fa-pronto">[^\n]*?<b>Estadística<\/b><small>Muy pronto/, 'estadística aún no está en la app');
+  assert.match(fund, /class="pz-fa-pronto">[^\n]*?<b>Cálculo Diferencial<\/b><small>Muy pronto/);
+  assert.match(fund, /<li><[^\n]*?<b>Álgebra<\/b><small>3 lecciones/);
+  const lib = h.slice(h.indexOf('id="pz-libros"'), h.indexOf('id="pz-dudas"'));
+  for (const t of ['se incluyen en digital', 'impresos', 'Preuniversitario UdeA', 'Preicfes', 'data-que="los libros impresos"']) assert.ok(lib.includes(t), t);
+  assert.doesNotMatch(h, /Se venden juntos|libros sueltos|Paquete de 4, impresos o digitales/, 'sin el texto viejo del paquete');
+  assert.match(h, /data-que="la capacitación para instituciones en el uso de la plataforma"/);
+  assert.match(h, /<a href="#pz-tutorias">Tutorías<\/a>/);
+});
+
+test('banners: lo que sale de la revisión (libros de cursos no publicados, pie sin repetir, menú de 1000 px)', () => {
+  const lib = html.slice(html.indexOf('id="pz-libros"'), html.indexOf('id="pz-dudas"'));
+  assert.equal((lib.match(/<small>Muy pronto<\/small>/g) || []).length, 2, 'con solo álgebra y trigonometría publicados');
+  const pie = html.slice(html.indexOf('class="pz-foot"'));
+  assert.equal((pie.match(/href="#pz-tutorias"/g) || []).length, 1);
+  assert.doesNotMatch(html, /física y estadística desde cero/);
+  assert.match(read('css/presentacion.css'), /\(max-width: 1099px\) \{ #landing \.pz-nav a\[href="#pz-ruta"\] \{ display: none; \}/);
+});
