@@ -7786,7 +7786,7 @@ if (typeof startLesson === 'function') {
 //#archivo js/boceto.js
 // Boceto: las figuras de las lecciones de matemáticas dibujadas como a mano, con Rough.js (js/vendor/rough.min.js), y del tamaño
 // que merecen. Pedido el 2026-11-30 (spec 2026-11-30-boceto-geometria): primero en Geometría y, al gustar, en todo el componente
-// Razonamiento lógico del Preuniversitario. BOCETO.on = false vuelve al trazo liso; BOCETO.encuadra = false, al tamaño de antes.
+// Razonamiento lógico del Preuniversitario y en Matemáticas del Preicfes. BOCETO.on = false vuelve al trazo liso; BOCETO.encuadra = false, al tamaño de antes.
 // No cambia ningún juego ni escena: mira los SVG `.xd` de una lección de BOCETO.prefijos y, cada vez que se redibujan,
 //  · encuadre (solo en las explicaciones que corren solas): si la figura, sumando todos sus momentos, ocupa poco del lienzo,
 //    el viewBox pasa a ser el de la figura, quieto de principio a fin. Los ejercicios no: su espacio vacío es para arrastrar.
@@ -7798,12 +7798,14 @@ const BOCETO = (() => {
     encuadra: true,
     // Razonamiento lógico del Preuniversitario: sus 16 mundos (la lectura no dibuja figuras).
     prefijos: ['pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-',
-      'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-'],
+      'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-',
+      'icf-ma-'],   // y Matemáticas del Preicfes (pedido del 2026-11-30)
     aplica: id => typeof id === 'string' && B.prefijos.some(p => id.startsWith(p)),
     // Opciones de Rough para una pieza: poca aspereza (que no se vea infantil) y vértices exactos (las rectas se encuentran).
     // `z` es el acercamiento del lienzo: el trazo se adelgaza en la misma medida para que en pantalla mida lo de siempre.
     opciones(grosor, semilla, rayas, z = 1) {
-      return { roughness: 1, bowing: 1, strokeWidth: grosor / z, seed: semilla, preserveVertices: true,
+      const fina = grosor <= 1.3;   // rejillas, ejes y cotas: apenas a mano, para que no ondulen
+      return { roughness: fina ? 0.5 : 1, bowing: fina ? 0.25 : 1, strokeWidth: grosor / z, seed: semilla, preserveVertices: true,
         disableMultiStroke: grosor > 2.6, ...(rayas ? { strokeLineDash: rayas.map(x => x / z) } : {}) };
     },
     semilla(clave) {   // número estable (1 … 2³¹) para una cadena

@@ -46,3 +46,11 @@ enorme, y dijo que en el celular pasaba lo mismo.
   acercarlos con un transform de CSS y las manijas quedaban enormes y la figura se salía al crecer; se descartó.
 - Revisado con capturas a 375 × 760, 820 × 1180 y 1440 × 820 (`pu-ge-2`, `pu-ge-4`, `pu-gr-1`, `pu-es-1`, `pu-ar-1`,
   `pu-pr-1`, `pu-co-1`): en `pu-ge-2` la figura pasó de unos 120 px a unos 330 px en celular.
+
+## Tercera parte: Matemáticas del Preicfes
+
+Pedido del usuario: el mismo estilo en Matemáticas del Preicfes. `BOCETO.prefijos` suma `icf-ma-` (sus 15 mundos); los demás
+componentes del Preicfes no cambian (la prueba lo comprueba con los ids de cada archivo). Sus explicaciones usan sobre todo la
+escena `dibujo`, así que el encuadre también les sirve. En el plano cartesiano las rejillas onduladas se veían descuidadas:
+las líneas finas de apoyo (grosor ≤ 1.3: rejillas, ejes delgados, cotas) van casi rectas (`roughness` 0.5, `bowing` 0.25).
+Revisado en `icf-ma-forma-1`, `-espacio-1`, `-curvas-1`, `-curvas-2`, `-datos-1` y un ejercicio de `-forma-2`, en los tres tamaños.
