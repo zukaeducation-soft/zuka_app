@@ -18,7 +18,8 @@ const html = lee('index.html');
 const plantilla = html.match(/<template id="fuentes">([\s\S]*?)<\/template>/);
 const { archivos, lista } = empaqueta();
 const P = plan();
-const DIFERIDOS = [lista.comun, ...Object.values(lista.cursos).flat()];
+const COMUN = [lista.comun].flat();   // el común, como un curso grande, puede venir en trozos
+const DIFERIDOS = [...COMUN, ...Object.values(lista.cursos).flat()];
 const dentroDe = f => [...lee(f).matchAll(/^\/\/#archivo (\S+)/gm)].map(m => m[1]);
 
 test('los paquetes están al día con los archivos de js/ (si falla: node tools/empaquetar.js)', () => {
@@ -121,7 +122,7 @@ test('SW: un paquete diferido que no llega no detiene la instalación; uno del a
 
 test('SW: al activarse borra las cachés de versiones viejas, conserva la de paquetes y suelta solo los paquetes que ya no usa', async () => {
   const viejo = 'js/paquetes/zuka-comun.0123456789.js';
-  const s = sw({ guardado: { 'zuka-v1': [], 'zuka-paquetes-v1': [lista.arranque[0], lista.comun, viejo], 'zuka-voz-v2': [], 'zuka-cdn-v1': [] } });
+  const s = sw({ guardado: { 'zuka-v1': [], 'zuka-paquetes-v1': [lista.arranque[0], COMUN[0], viejo], 'zuka-voz-v2': [], 'zuka-cdn-v1': [] } });
   await s.corre('activate');
   assert.deepEqual(s.borradas, ['zuka-v1']);
   assert.deepEqual(s.borrados, [['zuka-paquetes-v1', viejo]]);
@@ -129,8 +130,8 @@ test('SW: al activarse borra las cachés de versiones viejas, conserva la de paq
 
 test('SW: un paquete se sirve de su caché sin tocar la red, y si no está se pide y se guarda ahí', async () => {
   const pide = async (s, url) => { let r; s.listeners.fetch({ request: { url, method: 'GET', mode: 'no-cors', headers: { has: () => false } }, respondWith: p => { r = p; }, waitUntil() {} }); return r; };
-  const con = sw({ guardado: { 'zuka-paquetes-v1': [lista.comun] } });
-  assert.equal(await pide(con, `https://zuka.example/${lista.comun}`), 'COPIA');
+  const con = sw({ guardado: { 'zuka-paquetes-v1': [COMUN[0]] } });
+  assert.equal(await pide(con, `https://zuka.example/${COMUN[0]}`), 'COPIA');
   const sin = sw();
   assert.equal((await pide(sin, `https://zuka.example/${lista.cursos.algebra}`)).red, true);
   assert.deepEqual(sin.pedidos, [['zuka-paquetes-v1', lista.cursos.algebra]]);
@@ -229,7 +230,7 @@ test('hay un paquete por curso con juegos propios y uno común; ninguno pasa de 
   for (const c of ['algebra', 'trig', 'calc', 'preuda', 'preicfes']) assert.ok(lista.cursos[c], c);
   assert.ok(lista.comun);
   for (const f of DIFERIDOS) assert.ok(archivos[f].length < 1024 * 1024, `${f}: ${(archivos[f].length / 1024).toFixed(0)} KB`);
-  assert.ok(KB([lista.comun]) < KB(DIFERIDOS) / 3, 'casi todo cayó en el común: el reparto por curso no está sirviendo');
+  assert.ok(KB(COMUN) < KB(DIFERIDOS) / 3, 'casi todo cayó en el común: el reparto por curso no está sirviendo');
 });
 
 // Carga en Node, archivo por archivo, lo que la página tendría con esos paquetes.
@@ -331,6 +332,15 @@ test('carga.js: la primera lección de un curso pide el paquete común y el del 
   assert.deepEqual(k.puestos.map(s => s.src), ['comun.js', 'alg.js', 'trig.js']);
   await k.llega('trig.js');
   assert.deepEqual(k.abiertas, ['leccion alg-2', 'leccion alg-3', 'examen u1']);
+});
+
+test('carga.js: un común en trozos se pide entero y en orden antes que el curso', async () => {
+  const k = cargador({ paquetes: { arranque: ['a.js'], comun: ['comun.js', 'comun2.js'], cursos: { algebra: 'alg.js' }, explora: [] } });
+  k.corre(`startLesson({ id: 'algebra' }, { id: 'alg-2', ex: [${PLAY('uno')}] })`);
+  await k.llega('comun.js');
+  assert.deepEqual(k.puestos.map(s => s.src), ['comun.js', 'comun2.js']);
+  await k.llega('comun2.js'); await k.llega('alg.js');
+  assert.deepEqual(k.abiertas, ['leccion alg-2']);
 });
 
 test('carga.js: un segundo toque mientras llegan los juegos no abre dos lecciones', async () => {

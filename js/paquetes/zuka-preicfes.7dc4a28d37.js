@@ -1510,6 +1510,151 @@ GAMES['caso-nuevo'] = LEC.drop('caso-nuevo', {
   });
 })();
 ;
+//#archivo js/games/potencias-plano-escena.js
+// Preicfes · Matemáticas · mundo base «Potencias, Raíces y Plano» (spec 2026-11-30-preicfes-ma-potencias): cuatro juegos sobre
+// XG.figura. Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
+//   patio-cuadrado  params { n, max, et }                                   v { l }  baldosas por lado de un patio cuadrado
+//   saltos-de-diez  params { a: { t, e, txt }, b: { t, e, txt }, lo, hi }   v { k }  saltos de × 10 para ir del tamaño b al a
+//   ubica-punto     params { P: [x, y], et, otros: [{ t, P }] }             v { x, y }  el lugar de un punto en el plano
+//   mide-tramo      params { A: [x, y], B: [x, y], et: [A, B], u }          v { d }  la distancia entre dos puntos de una misma línea
+(() => {
+  const M = n => String(n).replace('-', '−');
+  const SUP = n => [...String(n)].map(c => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('');
+  const mil = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const milT = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,');
+
+  // ------------------------------------------------------------------------------------------------- patio cuadrado
+  // Un patio cuadrado de l por l baldosas. Al comprobar, las n baldosas entran una tras otra: sobran o faltan.
+  XG.figura('patio-cuadrado', {
+    ini: () => ({ l: 1 }),
+    manijas: p => [{ k: 'l', min: 1, max: p.max, paso: 1, et: `${p.et || 'baldosas'} por lado` }],
+    ok: (v, p) => v.l * v.l === p.n, sol: p => ({ l: Math.round(Math.sqrt(p.n)) }),
+    texto: p => { const r = Math.round(Math.sqrt(p.n)); return `Lado $${r}$, porque $${r} \\cdot ${r} = ${p.n}$`; },
+    alto: () => 236, ms: 1800, pie: 'Mueve la perilla.',
+    dib(v, K, p, f) {
+      const l = Math.round(v.l), c = Math.min(14, 136 / l), x0 = 220 - l * c / 2, y0 = 22, cu = l * l, pon = Math.floor(Math.min(cu, p.n) * Math.min(1, f));
+      // las baldosas que hay, en un montón a la izquierda
+      let h = '';
+      for (let i = 0; i < 5; i++) h += K.r(26 + i * 3, 104 - i * 9, 54, 12, i % 2 ? 'fa' : 'fA', 2);
+      h += K.t(56, 136, `${mil(p.n)}`, 'b ta') + K.t(56, 154, p.et || 'baldosas', 's tm');
+      h += K.r(x0, y0, l * c, l * c, 'fc', 2);
+      for (let i = 1; i < l; i++) h += K.l(x0 + i * c, y0, x0 + i * c, y0 + l * c, 'lr') + K.l(x0, y0 + i * c, x0 + l * c, y0 + i * c, 'lr');
+      for (let i = 0; i < pon; i++) h += K.r(x0 + (i % l) * c + 0.8, y0 + Math.floor(i / l) * c + 0.8, c - 1.6, c - 1.6, Math.floor(i / l) % 2 ? 'fa' : 'fA', 1.5);
+      h += K.t(x0 + l * c / 2, y0 + l * c + 14, `lado ${l}`, 's tm');
+      if (f >= 1) h += cu === p.n ? K.t(220, 190, 'no sobra ni falta ninguna', 's to')
+        : cu < p.n ? K.t(220, 190, `sobran ${mil(p.n - cu)} ${p.et || 'baldosas'}`, 's tg') : K.t(220, 190, `faltan ${mil(cu - p.n)} ${p.et || 'baldosas'}`, 's tg');
+      return h;
+    },
+    lee: v => `$${Math.round(v.l)} \\cdot ${Math.round(v.l)} = ${milT(Math.round(v.l) ** 2)}$`,
+    aviso: (v, p) => (v.l * v.l < p.n ? `Un cuadrado de ese lado es pequeño: sobran ${p.et || 'baldosas'}.` : `Un cuadrado de ese lado es grande: faltan ${p.et || 'baldosas'}.`),
+    bien: (v, p) => `${v.l} por ${v.l} son ${mil(p.n)}: la raíz cuadrada es el lado.`,
+  });
+
+  // ------------------------------------------------------------------------------------------------- saltos de diez
+  // Una escalera de potencias de 10. El tamaño b está marcado; la ficha salta k veces × 10 desde b. Al comprobar aparece a.
+  const X10 = (e, p) => 30 + (e - p.lo) / (p.hi - p.lo) * 280;
+  XG.figura('saltos-de-diez', {
+    ini: () => ({ k: 0 }),
+    manijas: p => [{ k: 'k', min: 0, max: p.hi - p.b.e, paso: 1, et: 'saltos de × 10' }],
+    ok: (v, p) => v.k === p.a.e - p.b.e, sol: p => ({ k: p.a.e - p.b.e }),
+    texto: p => { const d = p.a.e - p.b.e; return `$10^{${p.a.e}} \\div 10^{${p.b.e}} = 10^{${d}}$: ${d} saltos, $${milT(10 ** d)}$ veces`; },
+    alto: () => 214, ms: 1600, pie: 'Mueve la perilla: cada salto multiplica por 10.',
+    dib(v, K, p, f) {
+      const y = 90, k = Math.round(v.k), fin = p.b.e + k;
+      let h = K.r(20, 8, 300, 30, 'fc', 8) + K.t(170, 28, `${p.a.t}: ${p.a.txt}`, 's ta');
+      h += K.l(X10(p.lo, p), y, X10(p.hi, p), y, 'lm');
+      for (let e = p.lo; e <= p.hi; e++) h += K.l(X10(e, p), y - 6, X10(e, p), y + 6, e === 0 ? 'la' : 'lm') + K.t(X10(e, p), y + 24, `10${SUP(e)}`, `s ${e === 0 ? 'ta' : 'tm'}`);
+      h += K.c(X10(p.b.e, p), y, 6, 'fg') + K.t(X10(p.b.e, p), y + 40, p.b.t, 's tg') + K.t(X10(p.b.e, p), y + 54, p.b.txt, 's tm');
+      // los saltos que se piden: arcos de × 10
+      for (let i = 0; i < k; i++) {
+        const a = X10(p.b.e + i, p), b = X10(p.b.e + i + 1, p), on = f > 0 && i < Math.ceil(f * k);
+        h += K.arc((a + b) / 2, y, (b - a) / 2, 0, 180, on ? 'la gr' : 'lm d');
+        if (on) h += K.t((a + b) / 2, y - (b - a) / 2 - 6, '×10', 's ta');
+      }
+      h += K.c(X10(fin, p), y, 7, 'fA');
+      if (f >= 1) h += K.l(X10(p.a.e, p), 40, X10(p.a.e, p), y - 8, `${k === p.a.e - p.b.e ? 'lo' : 'lg'} d`);
+      return h;
+    },
+    lee: (v, p) => `$10^{${p.b.e}} \\cdot 10^{${Math.round(v.k)}} = 10^{${p.b.e + Math.round(v.k)}}$`,
+    aviso: (v, p) => (v.k > p.a.e - p.b.e ? `Te pasaste: ${p.a.txt} es 10${SUP(p.a.e)}.` : `Faltan saltos: ${p.a.txt} es 10${SUP(p.a.e)}.`),
+    bien: (v, p) => `${p.a.e - p.b.e} saltos de × 10: ${mil(10 ** (p.a.e - p.b.e))} veces.`,
+  });
+
+  // ------------------------------------------------------------------------------------------------- el plano
+  const N = 6, U = 17, PX = x => 170 + x * U, PY = y => 112 - y * U;
+  const red = K => {
+    let h = '';
+    for (let i = -N; i <= N; i++) h += K.l(PX(i), PY(-N), PX(i), PY(N), i ? 'lr' : 'lm') + K.l(PX(-N), PY(i), PX(N), PY(i), i ? 'lr' : 'lm');
+    for (const i of [-4, -2, 2, 4]) h += K.t(PX(i), PY(0) + 14, M(i), 's tm') + K.t(PX(0) - 6, PY(i) + 4, M(i), 's tm', 'end');
+    return h + K.t(PX(N) + 2, PY(0) - 6, 'x', 's tm', 'end') + K.t(PX(0) + 6, PY(N) + 10, 'y', 's tm', 'start');
+  };
+  const lugar = (K, t, [x, y], cls = 'fa') => K.r(PX(x) - 5, PY(y) - 5, 10, 10, cls, 2) + K.t(PX(x) + (x < 0 || x > 3 ? -9 : 9), PY(y) - 8, t, 's tm', x < 0 || x > 3 ? 'end' : 'start');
+
+  // Se arrastra el punto a (x, y). Al comprobar, se camina desde el origen: primero de lado (x), luego de alto (y).
+  XG.figura('ubica-punto', {
+    ini: () => ({ x: 0, y: 0 }), alto: () => 224, ms: 1500, pie: 'Arrastra el punto.',
+    manijas: () => [{ k: ['x', 'y'], min: [-N, -N], max: [N, N], paso: 1, r: 10, en: v => [PX(v.x), PY(v.y)], de: (x, y) => [(x - 170) / U, (112 - y) / U] }],
+    ok: (v, p) => v.x === p.P[0] && v.y === p.P[1], sol: p => ({ x: p.P[0], y: p.P[1] }),
+    texto: p => `$(${p.P[0]}, ${p.P[1]})$: ${Math.abs(p.P[0])} a la ${p.P[0] < 0 ? 'izquierda' : 'derecha'} y ${Math.abs(p.P[1])} hacia ${p.P[1] < 0 ? 'abajo' : 'arriba'}`,
+    dib(v, K, p, f) {
+      let h = red(K) + (p.otros || []).map(o => lugar(K, o.t, o.P)).join('') + K.c(PX(0), PY(0), 3.5, 'fF');
+      if (f > 0) {   // la caminata de lo que se eligió: primero de lado, luego de alto
+        const a = Math.min(1, f * 2), b = Math.max(0, f * 2 - 1);
+        h += K.l(PX(0), PY(0), PX(v.x * a), PY(0), 'la gr') + (b > 0 ? K.l(PX(v.x), PY(0), PX(v.x), PY(v.y * b), 'la gr') : '');
+      }
+      if (f >= 1) h += lugar(K, p.et, p.P, 'fA');
+      return h;
+    },
+    lee: v => `$(${v.x}, ${v.y})$`,
+    aviso: (v, p) => (v.x === p.P[1] && v.y === p.P[0] && p.P[0] !== p.P[1] ? 'Cambiaste el orden: el primer número es x, de lado; el segundo es y, de alto.'
+      : Math.abs(v.x) === Math.abs(p.P[0]) && Math.abs(v.y) === Math.abs(p.P[1]) ? 'Mira los signos: x negativa va a la izquierda; y negativa, hacia abajo.' : 'Cuenta desde el origen: primero de lado, después de alto.'),
+    bien: (v, p) => `${p.et} está en (${p.P.join(', ')}).`,
+  });
+
+  // Dos puntos en una misma fila (o columna); la cinta mide de uno a otro. Al comprobar, la cinta se tiende desde A.
+  const largo = p => Math.abs(p.B[0] - p.A[0]) + Math.abs(p.B[1] - p.A[1]);
+  XG.figura('mide-tramo', {
+    ini: () => ({ d: 0 }), alto: () => 260, ms: 1500, pie: 'Mueve la perilla.',
+    manijas: () => [{ k: 'd', min: 0, max: 12, paso: 1, et: 'distancia' }],
+    ok: (v, p) => v.d === largo(p), sol: p => ({ d: largo(p) }),
+    texto: p => { const i = p.A[1] === p.B[1] ? 0 : 1, m = Math.max(p.A[i], p.B[i]), n = Math.min(p.A[i], p.B[i]); return `$${m} - ${n < 0 ? `(${n})` : n} = ${largo(p)}$${p.u ? ` ${p.u}` : ''}`; },
+    dib(v, K, p, f) {
+      const ejes = K.l(PX(-N), PY(0), PX(N), PY(0), 'lm') + K.l(PX(0), PY(-N), PX(0), PY(N), 'lm') + K.t(PX(N) + 2, PY(0) - 6, 'x', 's tm', 'end') + K.t(PX(0) + 6, PY(N) + 10, 'y', 's tm', 'start') + K.t(PX(0) - 4, PY(0) + 14, '0', 's tm', 'end');
+      const pt = (Q, t) => K.c(PX(Q[0]), PY(Q[1]), 5, 'fa') + K.t(PX(Q[0]), PY(Q[1]) - 10, `${t} (${M(Q[0])}, ${M(Q[1])})`, 's ta');
+      let h = ejes + pt(p.A, p.et?.[0] || 'A') + pt(p.B, p.et?.[1] || 'B');
+      if (f > 0) {
+        const hz = p.A[1] === p.B[1], s = Math.sign(hz ? p.B[0] - p.A[0] : p.B[1] - p.A[1]) || 1, L = Math.round(v.d) * Math.min(1, f);
+        const [x1, y1] = [PX(p.A[0]), PY(p.A[1])], [x2, y2] = hz ? [PX(p.A[0] + s * L), y1] : [x1, PY(p.A[1] + s * L)];
+        h += K.l(x1, y1, x2, y2, `${f >= 1 && Math.round(v.d) === largo(p) ? 'lo' : 'la'} gr`);
+        if (f >= 1) h += hz ? K.t((x1 + x2) / 2, y1 + 18, `${Math.round(v.d)}`, 's ta') : K.t(x1 + 10, (y1 + y2) / 2 + 4, `${Math.round(v.d)}`, 's ta', 'start');
+      }
+      return h;
+    },
+    lee: (v, p) => `$${Math.round(v.d)}$ ${p.u || ''}`,
+    aviso: (v, p) => { const i = p.A[1] === p.B[1] ? 0 : 1, cruza = p.A[i] * p.B[i] < 0; return v.d === Math.abs(Math.abs(p.A[i]) - Math.abs(p.B[i])) && cruza ? 'Los puntos están a lados distintos del cero: se suman los dos tramos.' : v.d > largo(p) ? 'La cinta se pasó del punto.' : 'La cinta no alcanza el punto.'; },
+    bien: (v, p) => `De un punto al otro hay ${largo(p)}${p.u ? ` ${p.u}` : ''}.`,
+  });
+
+  // En movimiento: un dron vuela por las calles de A a B (primero de lado, después de alto) con las cuadras que se le den.
+  // tiros [{ q, A, B, r, c, e }]
+  const XD = x => 170 + x * 20, YD = y => 75 - y * 11;
+  XG.tiros('dron-cuadras', {
+    perilla: () => ({ et: 'Cuadras', min: 0, max: 16, lee: v => `${v} ${v === 1 ? 'cuadra' : 'cuadras'}` }), meta: t => t.r, alto: 138, ms: 1700,
+    dib(t, v, K, p, f) {
+      let h = '';
+      for (let i = -6; i <= 6; i++) h += K.l(XD(i), YD(-5), XD(i), YD(5), i ? 'lr' : 'lm');
+      for (let i = -5; i <= 5; i++) h += K.l(XD(-6), YD(i), XD(6), YD(i), i ? 'lr' : 'lm');
+      for (const [Q, s] of [[t.A, 'A'], [t.B, 'B']]) h += K.c(XD(Q[0]), YD(Q[1]), 4.5, 'fa') + K.t(XD(Q[0]) + 7, YD(Q[1]) - 6, s, 's ta', 'start');
+      const dx = Math.abs(t.B[0] - t.A[0]), k = v == null ? 0 : Math.max(0, v * f), a = Math.min(k, dx), b = Math.max(0, k - dx);
+      const sx = Math.sign(t.B[0] - t.A[0]) || 1, sy = Math.sign(t.B[1] - t.A[1]) || 1, x = t.A[0] + sx * a, y = t.A[1] + sy * b;
+      if (k > 0) h += K.l(XD(t.A[0]), YD(t.A[1]), XD(x), YD(t.A[1]), 'la gr') + (b > 0 ? K.l(XD(x), YD(t.A[1]), XD(x), YD(y), 'la gr') : '');
+      const dy = Math.max(10, YD(y) - 12);   // el dron vuela un poco por encima de su camino
+      return h + K.r(XD(x) - 7, dy - 4, 14, 8, 'fA', 3) + K.l(XD(x) - 9, dy - 6, XD(x) - 3, dy - 6, 'la') + K.l(XD(x) + 3, dy - 6, XD(x) + 9, dy - 6, 'la');
+    },
+    falla: (t, v) => t.e?.[v] || (v > t.r ? 'Se pasó del punto B.' : 'No llegó al punto B.'), cuenta: t => `$${t.c} = ${t.r}$`, pie: 'Estira las cuadras y suelta: el dron sale.',
+  });
+})();
+;
 //#archivo js/games/lineal-escena.js
 // Ejercicios de «Funciones Lineales» (Preicfes, icf-ma-lineal; spec 2026-11-25-preicfes-estructura) con el plano y las barras de la
 // explicación. Armazones en figura-kit y conteo-escena. La escena no dice el resultado mientras se responde.
@@ -2746,6 +2891,323 @@ const XLAB = (() => {
   return X;
 })();
 ;
+//#archivo js/explora-icf-ma-potencias.js
+// Preicfes · Matemáticas · mundo base «Potencias, Raíces y Plano» (spec 2026-11-30-preicfes-ma-potencias): explicación de cada
+// lección, desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso). Los «Tu turno» se responden sobre la escena (cuadrados
+// que crecen, exponentes, el punto que se corre, la escalera de × 10, el plano con su punto); solo la práctica del examen es A–D.
+// Ejemplos propios, que no salen en los ejercicios de la lección (js/courses/preicfes-ma-potencias.js).
+{
+  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
+  const ABCD = ['A', 'B', 'C', 'D'];
+  const M = n => String(Math.round(n)).replace('-', '−');
+  const SUP = n => [...String(n)].map(c => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('');
+  const mil = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
+  // El número n con el punto corrido k lugares (k > 0 a la derecha).
+  const corre = (n, k) => {
+    const [e, d = ''] = String(n).split('.'), dig = e + d, pos = e.length + k;
+    let s = pos <= 0 ? `0.${'0'.repeat(-pos)}${dig}` : pos >= dig.length ? dig + '0'.repeat(pos - dig.length) : `${dig.slice(0, pos)}.${dig.slice(pos)}`;
+    if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+    return s.replace(/^0+(?=\d)/, '');
+  };
+  const conEsp = s => { const [e, d] = s.split('.'); return mil(e) + (d ? `.${d}` : ''); };
+  // Cifras quietas en sus casillas y el punto que se mueve. v { n, k, t }
+  const coma = (v, K) => {
+    const [e, d = ''] = String(v.n).split('.'), W = 26, x0 = 170, y = 66, k = Math.round(v.k);
+    let h = K.t(170, 20, v.t || '', 'b ta');
+    for (let i = -6; i <= 4; i++) {
+      const c = i <= 0 ? e[e.length - 1 + i] : d[i - 1], x = x0 + (i - 0.5) * W;
+      const cero = c == null && ((i > d.length && i <= k) || (i <= -e.length && i >= k));
+      if (x < 6 || x > 334) continue;
+      h += K.r(x - 11, y - 18, 22, 30, c != null ? 'fa' : 'fc d', 5);
+      if (c != null) h += K.t(x, y + 4, c, 'b'); else if (cero) h += K.t(x, y + 4, '0', 'b tm');
+    }
+    return h + K.c(x0 + v.k * W, y + 10, 4.6, 'fA');
+  };
+  // (−4)² frente a −4²: dos tarjetas; a y b revelan cada resultado. v { a, b }
+  const signo = (v, K) => {
+    const card = (x, tit, paso, res, on, cls) => K.r(x, 14, 150, 106, 'fc', 10) + K.t(x + 75, 44, tit, 'b ta') + K.t(x + 75, 74, paso, 's') + (on ? K.t(x + 75, 104, res, `b ${cls}`) : '');
+    return card(10, '(−4)²', '(−4) · (−4)', '= 16', v.a >= 0.5, 'ta') + card(180, '−4²', '−(4 · 4)', '= −16', v.b >= 0.5, 'tg');
+  };
+  // Una recta de números con el cuadrado de cada entero encima; la bandera en x. v { x, lo, hi }
+  const encierra = (v, K) => {
+    const lo = v.lo ?? 2, hi = v.hi ?? 7, X = t => 34 + (t - lo) / (hi - lo) * 272, y = 84;
+    let h = K.l(X(lo), y, X(hi), y, 'lm');
+    for (let t = lo; t <= hi; t++) h += K.l(X(t), y - 6, X(t), y + 6, 'lm') + K.t(X(t), y + 24, t, 's') + K.t(X(t), y - 20, `${t * t}`, 's tm');
+    h += K.t(34, 40, 'cuadrados:', 's tm', 'start');
+    if (v.x != null) h += K.l(X(v.x), y - 52, X(v.x), y, 'la') + K.p([[X(v.x), y - 52], [X(v.x) + 20, y - 45], [X(v.x), y - 38]], 'fA');
+    return h + K.t(170, 136, v.t || '', 'ta');
+  };
+  // La escalera de potencias de diez: b marcado y la ficha k saltos más arriba. v { k, b, tb, lo, hi, t }
+  const escalera = (v, K) => {
+    const lo = v.lo, hi = v.hi, X = e => 30 + (e - lo) / (hi - lo) * 280, y = 84, k = Math.round(v.k);
+    let h = K.l(X(lo), y, X(hi), y, 'lm') + K.t(170, 22, v.t || '', 'ta');
+    for (let e = lo; e <= hi; e++) h += K.l(X(e), y - 6, X(e), y + 6, 'lm') + K.t(X(e), y + 24, `10${SUP(e)}`, 's tm');
+    for (let i = 0; i < k; i++) { const a = X(v.b + i), b = X(v.b + i + 1); h += K.arc((a + b) / 2, y, (b - a) / 2, 0, 180, 'la gr') + K.t((a + b) / 2, y - (b - a) / 2 - 6, '×10', 's ta'); }
+    return h + K.c(X(v.b), y, 6, 'fg') + K.t(X(v.b), y + 44, v.tb || '', 's tg') + K.c(X(v.b + v.k), y, 7, 'fA');
+  };
+  // Un número grande y su forma m · 10^k. v { n, m, k }
+  const cient = (v, K) => {
+    const k = Math.round(v.k);
+    return K.t(170, 34, conEsp(v.n), 'B') + K.t(170, 80, `${v.m} · 10${SUP(k)}`, 'B ta') + K.t(170, 110, `= ${conEsp(corre(v.m, k))}`, 's tm');
+  };
+  // Renglones que aparecen uno a uno. v { n, l: [...] }
+  const pasos = (v, K) => v.l.slice(0, Math.round(v.n)).map((s, i) => K.t(170, 30 + i * 32, s, i === v.l.length - 1 ? 'b ta' : 's')).join('');
+
+  // El plano de −5 a 5. v { x, y, pts: [[x, y, rótulo]], cam: [x0, y0] desde donde se camina, ref: 'x' | 'y', oculto, et }
+  const PU = 16, PX = x => 170 + x * PU, PY = y => 96 - y * PU;
+  const plano = (v, K) => {
+    let h = '';
+    for (let i = -5; i <= 5; i++) h += K.l(PX(i), PY(-5), PX(i), PY(5), i ? 'lr' : 'lm') + K.l(PX(-5), PY(i), PX(5), PY(i), i ? 'lr' : 'lm');
+    for (const i of [-4, -2, 2, 4]) h += K.t(PX(i), PY(0) + 13, M(i), 's tm') + K.t(PX(0) - 5, PY(i) + 4, M(i), 's tm', 'end');
+    h += K.t(PX(5) + 4, PY(0) + 4, 'x', 's tm', 'start') + K.t(PX(0), PY(5) - 6, 'y', 's tm');
+    if (v.ref) h += v.ref === 'x' ? K.l(PX(-5), PY(0), PX(5), PY(0), 'lg gr') : K.l(PX(0), PY(-5), PX(0), PY(5), 'lg gr');
+    for (const [x, y, t] of v.pts || []) h += K.c(PX(x), PY(y), 4.5, 'fa') + (t ? K.t(PX(x) + (x > 2 ? -8 : 8), PY(y) - 7, t, 's ta', x > 2 ? 'end' : 'start') : '');
+    if (v.cam) { const [a, b] = v.cam; h += K.l(PX(a), PY(b), PX(v.x), PY(b), 'la gr') + K.l(PX(v.x), PY(b), PX(v.x), PY(v.y), 'la gr'); }
+    if (v.cinta) { const [a, b] = v.cinta; h += K.l(PX(a), PY(b), PX(a + (v.d || 0)), PY(b), 'la gr'); }
+    if (!v.oculto && v.x != null) h += K.c(PX(v.x), PY(v.y), 6, 'fA') + (v.et ? K.t(PX(v.x) + 9, PY(v.y) + 16, v.et, 's ta', 'start') : '');
+    return h;
+  };
+  const pv = o => ({ x: 0, y: 0, cam: null, ref: null, et: '', oculto: 0, d: 0, ...o });
+  const libre = (x, y) => [{ k: ['x', 'y'], min: [-5, -5], max: [5, 5], paso: 1, r: 10, en: v => [PX(v.x), PY(v.y)], de: (a, b) => [(a - 170) / PU, (96 - b) / PU] }];
+
+  // ------------------------------------------------------------------------------------- 1 · cuadrado y raíz cuadrada
+  xpLec('icf-ma-potencias-1', [
+    ['La raíz es el lado',
+      xpMira('potencia', 'La **raíz cuadrada** hace lo contrario del cuadrado: da el área y pregunta por el lado.', { modo: 'lado' }, [
+        ['Un tapete cuadrado tiene 49 cuadritos. ¿Cuánto mide su lado?', { s: 1 }],
+        ['Probemos lados: con 5 hay 25 cuadritos, muy pocos.', { s: 5 }, '$5^2 = 25$'],
+        ['Con 7 hay justo 49: el lado es 7.', { s: 7 }, '$7^2 = 49$'],
+        ['Eso se escribe con el signo de raíz: la raíz de 49 es 7.', { s: 7 }, '$\\sqrt{49} = 7$'],
+        ['La raíz deshace el cuadrado: elevar 7 da 49 y sacar raíz vuelve a 7.', { s: 7 }, '$\\sqrt{7^2} = 7$'],
+      ], 'La raíz cuadrada es el lado del cuadrado que tiene esa área: $\\sqrt{49} = 7$ porque $7 \\cdot 7 = 49$.'),
+      xpHaz('potencia', 'Un tapete cuadrado tiene **81** cuadritos. Arrastra el lado hasta que el cuadrado tenga 81.', { modo: 'lado', meta: 9, max: 12 }, '$\\sqrt{81} = 9$, porque $9 \\cdot 9 = 81$.')],
+    ['El signo y la potencia',
+      xpMira('dibujo', 'Con números negativos hay que mirar **qué toma el cuadrado**: el número con su signo o solo el número.', { dib: signo, v: { a: 0, b: 0 }, alto: 130 }, [
+        ['A la izquierda, el menos está dentro del paréntesis: se multiplica dos veces.', {}],
+        ['Menos por menos da más: el resultado es 16.', { a: 1 }, '$(-4)^2 = 16$'],
+        ['A la derecha no hay paréntesis: el cuadrado solo toma el 4.', { a: 1 }],
+        ['Primero 4 por 4, que es 16, y después el menos: queda −16.', { a: 1, b: 1 }, '$-4^2 = -16$'],
+        ['Primero la potencia y después el signo de afuera.', { a: 1, b: 1 }],
+      ], 'Con paréntesis, el cuadrado toma el signo: $(-4)^2 = 16$. Sin paréntesis, solo el número: $-4^2 = -16$.'),
+      xpHaz('fichas', 'Pon el valor de cada potencia.', { slots: fila('(−7)²', '−7²'), fichas: ['49', '−49', '14', '−14'], meta: ['49', '−49'], alto: 96, pista: 'Mira si el menos está dentro del paréntesis.' }, '$(-7)^2 = 49$ y $-7^2 = -49$.')],
+    ['Raíces que no son exactas',
+      xpMira('dibujo', 'Casi ninguna raíz es exacta. Para estimarla se **encierra** entre dos cuadrados conocidos.', { dib: encierra, v: { x: 2, lo: 2, hi: 7 }, alto: 150 }, [
+        ['¿Cuánto es la raíz de 20? Ningún entero por sí mismo da 20.', { x: 2 }],
+        ['4 por 4 son 16, que se queda corto.', { x: 4 }, '$4^2 = 16$'],
+        ['5 por 5 son 25, que se pasa.', { x: 5 }, '$5^2 = 25$'],
+        ['Como 20 está entre 16 y 25, su raíz está entre 4 y 5.', { x: 4.5 }, '$4 < \\sqrt{20} < 5$'],
+        ['Y está más cerca de 4.5: 4.5 por 4.5 da 20.25.', { x: 4.5 }, '$4.5^2 = 20.25$'],
+      ], 'Una raíz no exacta se encierra entre los dos cuadrados conocidos más cercanos.'),
+      xpHaz('dibujo', 'Arrastra la bandera hasta $\\sqrt{12}$, en décimas: el cuadrado de tu número debe quedar lo más cerca posible de 12.', { dib: encierra, v: { x: 2, lo: 2, hi: 7 }, metas: { x: 3.5 }, alto: 196,
+        manijas: [{ k: 'x', min: 2, max: 7, paso: 0.1, et: 'tu número' }], lee: v => `$${v.x}^2 = ${Math.round(v.x * v.x * 100) / 100}$`, dice: v => (v.x * v.x > 12.25 ? 'Su cuadrado se pasa de 12.' : v.x * v.x < 12.25 ? 'Su cuadrado se queda corto.' : 'Muy cerca de 12.') }, '$9 < 12 < 16$: está entre 3 y 4. Y $3.5^2 = 12.25$ es lo más cerca de 12.')],
+    ['Si el lado crece',
+      xpMira('potencia', 'Cuando el lado de un cuadrado se multiplica, el área crece **mucho más**: por el número al cuadrado.', { modo: 'lado' }, [
+        ['Un cuadrado de lado 3 tiene 9 cuadritos.', { s: 3 }, '$3^2 = 9$'],
+        ['Si el lado se duplica, a 6, el área no se duplica: son 36 cuadritos.', { s: 6 }, '$6^2 = 36$'],
+        ['36 son 4 veces 9: lado por 2, área por 4.', { s: 6 }, '$2^2 = 4$'],
+        ['Si el lado se triplica, a 9, hay 81 cuadritos: 9 veces los de antes.', { s: 9 }, '$3^2 = 9$'],
+      ], 'Si el lado se multiplica por un número, el área se multiplica por ese número al cuadrado.'),
+      xpHaz('potencia', 'Un cuadrado de lado 2 tiene 4 cuadritos. Arrastra el lado hasta uno con **16 veces** esos cuadritos.', { modo: 'lado', meta: 8, max: 10 }, '16 veces 4 son 64: lado 8. El lado creció 4 veces, porque $4^2 = 16$.')],
+    ['Ahora sí, un problema',
+      xpHaz('potencia', 'Una huerta cuadrada tiene **169** matas, una en cada cuadrito. Arrastra el lado hasta que la huerta tenga 169.', { modo: 'lado', meta: 13, max: 15 }, '$\\sqrt{169} = 13$: 13 matas por lado.')],
+  ], 'El cuadrado es un área y la raíz es su lado; el signo depende del paréntesis y las raíces no exactas se encierran.');
+
+  xpAmplia('icf-ma-potencias-1', {
+    conecta: 'icf-ma-base-1',
+    desde: [
+      ['Desde cero: el cuadrado es un área',
+        xpMira('potencia', '**Elevar al cuadrado** es multiplicar un número por sí mismo. Se ve como los cuadritos de un cuadrado.', { modo: 'lado' }, [
+          ['En la lección de enteros multiplicar era repetir. Aquí repetimos el mismo número.', { s: 1 }],
+          ['Un cuadrado de lado 3: 3 filas de 3 cuadritos.', { s: 3 }, '$3 \\cdot 3 = 9$'],
+          ['Eso se escribe con un 2 pequeño arriba: 3 al cuadrado.', { s: 3 }, '$3^2 = 9$'],
+          ['Con lado 5 son 5 filas de 5: 25 cuadritos.', { s: 5 }, '$5^2 = 25$'],
+          ['Ojo: 5 al cuadrado no es 5 por 2. Es 5 por 5.', { s: 5 }, '$5^2 \\neq 10$'],
+        ], 'Elevar al cuadrado es multiplicar un número por sí mismo: $5^2 = 5 \\cdot 5 = 25$, los cuadritos de un cuadrado de lado 5.'),
+        xpHaz('potencia', 'Arrastra el lado hasta un cuadrado de **25** cuadritos.', { modo: 'lado', meta: 5, max: 10 }, '$5^2 = 25$: lado 5.'),
+        xpHaz('fichas', 'Pon el valor de cada cuadrado.', { slots: fila('8²', '10²', '1²'), fichas: ['64', '100', '1', '16', '20', '2'], meta: ['64', '100', '1'], alto: 96, pista: 'Multiplica cada número por sí mismo, no por 2.' }, '$8^2 = 64$, $10^2 = 100$ y $1^2 = 1$.')],
+    ],
+    despues: [
+      ['Más difícil: dos números con el mismo cuadrado',
+        xpMira('recta', 'Si un número al cuadrado da 49, **hay dos respuestas**: una positiva y una negativa.', { modo: 'llegar', min: -8, max: 8, desde: 0 }, [
+          ['¿Qué número multiplicado por sí mismo da 49?', { de: 0, a: 0, marcas: [0] }],
+          ['El 7, porque 7 por 7 es 49.', { de: 0, a: 7 }, '$7 \\cdot 7 = 49$'],
+          ['Pero también el −7: menos por menos da más.', { de: 7, a: -7, marcas: [7, -7] }, '$(-7)(-7) = 49$'],
+          ['Los dos están a 7 pasos del cero, uno a cada lado.', { de: -7, a: -7, marcas: [7, -7] }, '$x^2 = 49 \\Rightarrow x = 7 \\text{ o } x = -7$'],
+          ['El signo de raíz da solo el positivo: la raíz de 49 es 7.', { de: -7, a: 7, marcas: [7, -7] }, '$\\sqrt{49} = 7$'],
+        ], 'Si $x^2 = 49$, x puede ser 7 o −7. El signo de raíz, $\\sqrt{49}$, da solo el 7.'),
+        xpHaz('fichas', 'Pon los **dos** números que al cuadrado dan **100**.', { slots: fila('el positivo', 'el negativo'), fichas: ['10', '−10', '50', '−50'], meta: ['10', '−10'], alto: 96, pista: 'Piensa qué número por sí mismo da 100 y no olvides el negativo.' }, '$10^2 = 100$ y $(-10)^2 = 100$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Un jardín cuadrado tiene un área de 144 m². Para ponerle una cerca alrededor se necesitan:', { letras: ABCD, paras: [['12 m'], ['36 m'], ['48 m'], ['72 m']] }, [
+        ['Primero el lado: qué número por sí mismo da 144.', {}, '$\\sqrt{144} = 12$'],
+        ['La A se queda con un solo lado: la cerca rodea los cuatro.', { luz: [0], nota: { 0: 'un solo lado' } }],
+        ['La B parte el área entre 4: eso no da ningún lado.', { luz: [1], nota: { 1: '144 ÷ 4' } }],
+        ['La D parte el área entre 2: tampoco.', { luz: [3], nota: { 3: '144 ÷ 2' } }],
+        ['Cuatro lados de 12 son 48 m. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$4 \\cdot 12 = 48$'],
+      ], 'El área da el lado con la raíz; la cerca suma los cuatro lados.'),
+      xpHaz('hoja', 'Una baldosa cuadrada tiene 81 cm² de área. Toca su perímetro.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['9 cm'], ['36 cm'], ['20.25 cm'], ['18 cm']], pista: 'Saca primero el lado con la raíz y luego suma los cuatro lados.' }, '$\\sqrt{81} = 9$ y $4 \\cdot 9 = 36$ cm.')],
+    cierre: 'El cuadrado es un área y la raíz, su lado; el signo depende del paréntesis; si el lado se multiplica, el área crece al cuadrado.',
+  });
+
+  // ----------------------------------------------------------------------------------------- 2 · potencias de diez
+  xpLec('icf-ma-potencias-2', [
+    ['Multiplicar potencias de diez',
+      xpMira('potencia', 'Multiplicar potencias de diez es **juntar los ceros**: los exponentes se suman.', { base: 10 }, [
+        ['100 por 1 000: el primero tiene dos dieces y el segundo, tres.', { base: 10, grupos: [2, 3] }],
+        ['Juntos son cinco dieces multiplicados: cinco ceros.', { base: 10, grupos: [2, 3], junta: true }, '$10^2 \\cdot 10^3 = 10^5$'],
+        ['Por eso 100 por 1 000 da 100 000: los ceros se juntan.', { base: 10, grupos: [2, 3], junta: true }, '$100 \\cdot 1\\,000 = 100\\,000$'],
+        ['Con números distintos de 10 se multiplican aparte: 3 000 por 20 son 6 con cuatro ceros.', { base: 10, grupos: [3, 1], junta: true }, '$3 \\cdot 2 \\cdot 10^{3+1} = 60\\,000$'],
+        ['Para estimar, cada número se redondea a una cifra con ceros: 2 800 es casi 3 000.', { base: 10, grupos: [3, 1], junta: true }, '$2\\,800 \\cdot 19 \\approx 3\\,000 \\cdot 20$'],
+      ], 'Al multiplicar potencias de diez se suman los exponentes: $10^2 \\cdot 10^3 = 10^5$.'),
+      xpHaz('fichas', 'Junta los ceros: pon el resultado de cada producto.', { slots: fila('10² · 10⁴', '10⁵ · 10³'), fichas: ['10⁶', '10⁸', '10¹⁵', '10⁹'], meta: ['10⁶', '10⁸'], alto: 96, pista: 'Los exponentes se suman: 2 + 4 y 5 + 3.' }, '$10^{2+4} = 10^6$ y $10^{5+3} = 10^8$.')],
+    ['Hacia lo pequeño',
+      xpMira('dibujo', 'Con **exponente negativo** el número es menor que 1: el punto corre a la izquierda.', { dib: coma, v: { k: 0, n: '1', t: '1' }, alto: 130 }, [
+        ['Empecemos en 1. Dividir entre 10 corre el punto un lugar a la izquierda.', { k: -1, t: '10⁻¹' }, '$10^{-1} = 0.1$'],
+        ['Otra vez: una centésima.', { k: -2, t: '10⁻²' }, '$10^{-2} = 0.01$'],
+        ['Y otra: una milésima. El exponente dice cuántos lugares.', { k: -3, t: '10⁻³' }, '$10^{-3} = 0.001$'],
+        ['Por eso un milímetro es una milésima de metro.', { k: -3, t: '1 mm' }, '$1 \\text{ mm} = 10^{-3} \\text{ m}$'],
+      ], 'Un exponente negativo achica: $10^{-3} = 0.001$, el punto corre tres lugares a la izquierda.'),
+      xpHaz('dibujo', 'Corre el punto para multiplicar **45** por $10^{-2}$.', { dib: coma, v: { k: 0, n: '45', t: '45 × 10⁻²' }, metas: { k: -2 }, alto: 196,
+        manijas: [{ k: 'k', min: -4, max: 3, paso: 1, et: '← corre el punto →' }], lee: v => `$${corre('45', v.k)}$`, dice: v => (v.k > 0 ? 'El número creció.' : v.k < 0 ? 'El número se achicó.' : 'El punto está donde empezó.') }, '$45 \\times 10^{-2} = 0.45$: dos lugares a la izquierda.')],
+    ['Notación científica',
+      xpMira('dibujo', 'La **notación científica** escribe un número muy grande o muy pequeño como un número entre 1 y 10 por una potencia de diez.', { dib: coma, v: { k: 0, n: '52000', t: '52 000' }, alto: 130 }, [
+        ['52 000 tiene muchos ceros. Corramos el punto hasta dejar un solo número antes.', { k: 0 }],
+        ['Cuatro lugares a la izquierda: queda 5.2.', { k: -4, t: '5.2' }, '$5.2$'],
+        ['Para no cambiar el número, se multiplica por diez a la cuatro.', { k: -4, t: '5.2 · 10⁴' }, '$52\\,000 = 5.2 \\cdot 10^4$'],
+        ['Con un número pequeño, como 0.0009, el exponente sale negativo.', { n: '9', k: -4, t: '9 · 10⁻⁴' }, '$0.0009 = 9 \\cdot 10^{-4}$'],
+      ], 'Notación científica: un número entre 1 y 10 por una potencia de diez. Si el número es menor que 1, el exponente es negativo.'),
+      xpHaz('dibujo', 'Escribe **6 300 000** en notación científica: mueve el exponente.', { dib: cient, v: { n: '6300000', m: '6.3', k: 0 }, metas: { k: 6 }, alto: 190,
+        manijas: [{ k: 'k', min: -4, max: 8, paso: 1, et: 'exponente' }], dice: v => (v.k === 6 ? 'Es el mismo número.' : 'No es el mismo número.') }, '$6\\,300\\,000 = 6.3 \\cdot 10^6$.')],
+    ['Cuántas veces más',
+      xpMira('dibujo', 'Para saber **cuántas veces más grande** es algo, se cuentan los saltos de × 10 entre los dos.', { dib: escalera, v: { k: 0, b: 0, lo: -2, hi: 4, tb: 'persona', t: 'una persona: 10⁰ = 1 m' }, alto: 150 }, [
+        ['Una persona mide más o menos 1 m: diez a la cero.', {}],
+        ['Un edificio mide 100 m. Saltemos de 10 en 10.', { k: 2, t: 'un edificio: 10² = 100 m' }, '$10^0 \\cdot 10^2 = 10^2$'],
+        ['Dos saltos de × 10: el edificio es 100 veces más alto.', { k: 2 }, '$10^2 \\div 10^0 = 10^2 = 100$'],
+        ['La cuenta es restar los exponentes: 2 menos 0.', { k: 2 }, '$2 - 0 = 2$'],
+      ], 'Para comparar potencias de diez se restan los exponentes: cada salto de × 10 es diez veces más.'),
+      xpHaz('dibujo', 'Una pulga mide $10^{-3}$ m y un perro, 1 m. Salta desde la pulga hasta el perro.', { dib: escalera, v: { k: 0, b: -3, lo: -4, hi: 2, tb: 'pulga', t: 'un perro: 1 m' }, metas: { k: 3 }, alto: 200,
+        manijas: [{ k: 'k', min: 0, max: 5, paso: 1, et: 'saltos de × 10' }], lee: v => `$10^{-3} \\cdot 10^{${v.k}} = 10^{${v.k - 3}}$` }, 'Tres saltos: el perro es $10^3 = 1\\,000$ veces más largo.')],
+    ['Ahora sí, un problema',
+      xpHaz('potencia', 'Un gigabyte son **mil millones** de bytes. Arrastra el exponente de 10 hasta mil millones.', { base: 10, meta: 9, max: 10 }, '$10^9 = 1\\,000\\,000\\,000$: un uno con nueve ceros.')],
+  ], 'El exponente cuenta los ceros; al multiplicar se suman, al dividir se restan, y un exponente negativo achica.');
+
+  xpAmplia('icf-ma-potencias-2', {
+    conecta: 'icf-ma-potencias-1',
+    desde: [
+      ['Desde cero: un uno con ceros',
+        xpMira('potencia', 'Una **potencia** repite un factor. Con el 10, el exponente cuenta los ceros.', { base: 10 }, [
+          ['Antes elevamos al cuadrado: dos factores iguales. Puede haber más.', { e: 1 }, '$10^1 = 10$'],
+          ['Dos factores de 10: un uno con dos ceros.', { e: 2 }, '$10^2 = 100$'],
+          ['Tres factores: un uno con tres ceros, mil.', { e: 3 }, '$10^3 = 1\\,000$'],
+          ['Seis factores: un millón. No hace falta contar, basta mirar el exponente.', { e: 6 }, '$10^6 = 1\\,000\\,000$'],
+          ['Y sin ningún factor, diez a la cero vale 1.', { e: 0 }, '$10^0 = 1$'],
+        ], 'En una potencia de diez el exponente cuenta los ceros: $10^4 = 10\\,000$, y $10^0 = 1$.'),
+        xpHaz('potencia', 'Arrastra el exponente hasta **10 000**.', { base: 10, meta: 4, max: 7 }, '$10^4 = 10\\,000$: cuatro ceros.')],
+    ],
+    despues: [
+      ['Más difícil: operar en notación científica',
+        xpMira('dibujo', 'Para multiplicar en notación científica, se multiplican **aparte** los números y las potencias.', { dib: pasos, v: { n: 0, l: ['(4 · 10³) · (3 · 10⁵)', '4 · 3 = 12', '10³ · 10⁵ = 10⁸', '12 · 10⁸ = 1.2 · 10⁹'] }, alto: 150 }, [
+          ['Queremos multiplicar 4 por diez a la 3, por 3 por diez a la 5.', { n: 1 }],
+          ['Primero los números: 4 por 3 son 12.', { n: 2 }, '$4 \\cdot 3 = 12$'],
+          ['Después las potencias: los exponentes se suman, 3 más 5.', { n: 3 }, '$10^3 \\cdot 10^5 = 10^8$'],
+          ['12 no está entre 1 y 10: se corre el punto y sube un exponente.', { n: 4 }, '$12 \\cdot 10^8 = 1.2 \\cdot 10^9$'],
+        ], 'Números con números y potencias con potencias; al final se deja un número entre 1 y 10.'),
+        xpHaz('fichas', 'Multiplica $(2 \\cdot 10^4) \\cdot (4 \\cdot 10^6)$: pon cada parte.', { slots: fila('números', 'potencias', 'resultado'), fichas: ['8', '10¹⁰', '8 · 10¹⁰', '6', '10²⁴', '8 · 10²⁴'], meta: ['8', '10¹⁰', '8 · 10¹⁰'], alto: 96, pista: 'Multiplica 2 por 4 y suma los exponentes 4 y 6.' }, '$2 \\cdot 4 = 8$ y $10^{4+6} = 10^{10}$: $8 \\cdot 10^{10}$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'La distancia de la Tierra a Marte, en su punto más cercano, es de unos 55 000 000 km. En notación científica es:', { letras: ABCD, paras: [['55 · 10⁶ km'], ['5.5 · 10⁷ km'], ['5.5 · 10⁶ km'], ['5.5 · 10⁻⁷ km']] }, [
+        ['Corremos el punto hasta dejar un solo número antes: 5.5.', {}, '$5.5$'],
+        ['La A vale lo mismo, pero 55 no está entre 1 y 10.', { luz: [0], nota: { 0: 'no es científica' } }],
+        ['La C contó solo los seis ceros: el punto corrió siete lugares.', { luz: [2], nota: { 2: 'un lugar menos' } }],
+        ['La D tiene el exponente negativo: sería un número pequeñísimo.', { luz: [3], nota: { 3: 'signo' } }],
+        ['Siete lugares: 5.5 por diez a la 7. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$55\\,000\\,000 = 5.5 \\cdot 10^7$'],
+      ], 'Corre el punto hasta dejar un solo número antes y cuenta los lugares; si el número es pequeño, el exponente es negativo.'),
+      xpHaz('hoja', 'Toca cómo se escribe $0.00008$ en notación científica.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['8 · 10⁵'], ['8 · 10⁻⁴'], ['8 · 10⁻⁵'], ['0.8 · 10⁻⁴']], pista: 'Cuenta los lugares que corre el punto hasta quedar después del 8.' }, 'El punto corre 5 lugares: $8 \\cdot 10^{-5}$.')],
+    cierre: 'El exponente cuenta los ceros o los lugares del punto; para comparar, se restan los exponentes.',
+  });
+
+  // ------------------------------------------------------------------------------------------ 3 · el plano cartesiano
+  xpLec('icf-ma-potencias-3', [
+    ['Moverse en el plano',
+      xpMira('dibujo', 'Moverse de lado **cambia la x**; moverse de alto **cambia la y**.', { dib: plano, v: pv({ x: -2, y: 4, et: '(−2, 4)' }), alto: 196 }, [
+        ['Una ficha está en (−2, 4).', {}],
+        ['Va 5 a la derecha: a la x se le suman 5.', { x: 3, cam: [-2, 4], et: '(3, 4)' }, '$-2 + 5 = 3$'],
+        ['Luego baja 3: a la y se le restan 3.', { y: 1, cam: [-2, 4], et: '(3, 1)' }, '$4 - 3 = 1$'],
+        ['Llegó a (3, 1). Derecha y arriba suman; izquierda y abajo restan.', { cam: [-2, 4] }, '$(-2 + 5, 4 - 3) = (3, 1)$'],
+      ], 'A la derecha se suma a la x y a la izquierda se resta; arriba se suma a la y y abajo se resta.'),
+      xpHaz('dibujo', 'Sales de $(1, -2)$. Muévete **3 a la izquierda** y **4 hacia arriba**: arrastra el punto.', { dib: plano, v: pv({ x: 1, y: -2, oculto: 1, pts: [[1, -2, 'salida']] }), metas: { x: -2, y: 2 }, alto: 196,
+        manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '$(1 - 3, -2 + 4) = (-2, 2)$.')],
+    ['Signos y reflejos',
+      xpMira('dibujo', 'Los ejes parten el plano en **cuatro** partes. Los signos dicen en cuál está un punto.', { dib: plano, v: pv({ x: 3, y: 2, et: '(3, 2)' }), alto: 196 }, [
+        ['(3, 2): los dos positivos, arriba a la derecha.', {}],
+        ['Si la x es negativa, el punto pasa a la izquierda: (−3, 2).', { x: -3, et: '(−3, 2)', ref: 'y' }, '$(3, 2) \\to (-3, 2)$'],
+        ['Es su reflejo en el eje y, como en un espejo: igual de lejos, del otro lado.', { ref: 'y' }],
+        ['En el eje x el reflejo cambia la y: (3, 2) pasa a (3, −2).', { x: 3, y: -2, et: '(3, −2)', ref: 'x' }, '$(3, 2) \\to (3, -2)$'],
+      ], 'x negativa, a la izquierda; y negativa, abajo. Reflejar en el eje y cambia el signo de x; en el eje x, el de y.'),
+      xpHaz('dibujo', 'Arrastra el punto al reflejo de $(2, 4)$ en el **eje y**, la línea resaltada.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1, ref: 'y', pts: [[2, 4, '(2, 4)']] }), metas: { x: -2, y: 4 }, alto: 196,
+        manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, 'En el eje y solo cambia el signo de x: $(-2, 4)$.')],
+    ['Las esquinas de un rectángulo',
+      xpMira('dibujo', 'En un **rectángulo**, los lados opuestos se caminan igual. Así se halla una esquina que falta.', { dib: plano, v: pv({ x: 2, y: -2, oculto: 1, pts: [[-3, 1, 'A'], [-3, -2, 'B'], [2, -2, 'C']] }), alto: 196 }, [
+        ['A, B y C son tres esquinas seguidas. Falta la cuarta, D.', {}],
+        ['De B a A se suben 3: la x no cambia.', {}, '$(-3, -2) \\to (-3, 1)$'],
+        ['De C a D también se suben 3: D tiene la x de C.', { x: 2, y: 1, oculto: 0, et: 'D', cam: [2, -2] }, '$(2, -2 + 3)$'],
+        ['D queda en (2, 1): la x de C y la y de A.', { x: 2, y: 1, oculto: 0, et: 'D (2, 1)' }, '$D = (2, 1)$'],
+      ], 'En un rectángulo, la esquina que falta toma la x de una vecina y la y de la otra.'),
+      xpHaz('dibujo', 'A, B y C son tres esquinas seguidas de un rectángulo. Arrastra el punto a la cuarta esquina.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1, pts: [[1, 4, 'A'], [1, -1, 'B'], [-3, -1, 'C']] }), metas: { x: -3, y: 4 }, alto: 196,
+        manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, 'La x de C y la y de A: $(-3, 4)$.')],
+    ['Distancia en una misma línea',
+      xpMira('dibujo', 'Si dos puntos están **a la misma altura**, la distancia es la resta de sus x.', { dib: plano, v: pv({ x: -3, y: -1, oculto: 1, cinta: [-3, -1], d: 0, pts: [[-3, -1, '(−3, −1)'], [4, -1, '(4, −1)']] }), alto: 196 }, [
+        ['Dos puntos con la misma y: −1. ¿Qué tan lejos están?', {}],
+        ['De −3 al cero hay 3 pasos.', { d: 3 }, '$3$'],
+        ['Y del cero al 4, 4 más: 7 en total.', { d: 7 }, '$3 + 4 = 7$'],
+        ['La cuenta es la x mayor menos la menor: 4 − (−3) = 7.', { d: 7 }, '$4 - (-3) = 7$'],
+        ['Quien hace 4 − 3 = 1 olvida el tramo del otro lado del cero.', { d: 7 }, '$4 - 3 = 1 \\text{ no}$'],
+      ], 'Con la misma y, la distancia es la x mayor menos la menor; si cruza el cero, se suman los dos tramos.'),
+      xpHaz('dibujo', 'Mide la distancia de $(-5, 3)$ a $(2, 3)$: arrastra la cinta desde el primero.', { dib: plano, v: pv({ oculto: 1, cinta: [-5, 3], d: 0, pts: [[-5, 3, '(−5, 3)'], [2, 3, '(2, 3)']] }), metas: { d: 7 }, alto: 236,
+        manijas: [{ k: 'd', min: 0, max: 10, paso: 1, et: 'largo de la cinta' }] }, '$2 - (-5) = 7$.')],
+    ['Ahora sí, un problema',
+      xpHaz('dibujo', 'La casa de Ana está en $(-3, -2)$. La de Beto queda **5 a la derecha** y **6 arriba** de la de Ana. Arrastra el punto a la casa de Beto.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1, pts: [[-3, -2, 'Ana']] }), metas: { x: 2, y: 4 }, alto: 196,
+        manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '$(-3 + 5, -2 + 6) = (2, 4)$.')],
+  ], 'Primero x, de lado, y después y, de alto; moverse suma o resta, reflejar cambia un signo y las distancias rectas restan.');
+
+  xpAmplia('icf-ma-potencias-3', {
+    conecta: 'icf-ma-potencias-2',
+    desde: [
+      ['Desde cero: dos números para un lugar',
+        xpMira('dibujo', 'El **plano cartesiano** ubica un lugar con dos números: cuánto ir de lado y cuánto de alto.', { dib: plano, v: pv({ x: 0, y: 0, et: '(0, 0)' }), alto: 196 }, [
+          ['Antes la recta tenía un solo número. Ahora hay dos rectas que se cruzan.', {}],
+          ['El eje x va de lado y el eje y, de alto. Se cruzan en el origen.', {}, '$(0, 0)$'],
+          ['Para ir a (3, 2), primero 3 a la derecha…', { x: 3, cam: [0, 0] }, '$x = 3$'],
+          ['…y después 2 hacia arriba.', { y: 2, cam: [0, 0], et: '(3, 2)' }, '$(3, 2)$'],
+          ['El orden importa: (2, 3) es otro lugar.', { x: 2, y: 3, et: '(2, 3)' }, '$(2, 3) \\neq (3, 2)$'],
+        ], 'En un par (x, y) el primer número va de lado y el segundo, de alto, siempre desde el origen (0, 0).'),
+        xpHaz('dibujo', 'Arrastra el punto hasta $(4, 1)$.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1 }), metas: { x: 4, y: 1 }, alto: 196, manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '4 a la derecha y 1 hacia arriba.'),
+        xpHaz('dibujo', 'Ahora hasta $(-3, -4)$: los negativos van a la izquierda y hacia abajo.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1 }), metas: { x: -3, y: -4 }, alto: 196, manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '3 a la izquierda y 4 hacia abajo.')],
+    ],
+    despues: [
+      ['Más difícil: por las calles y a mitad de camino',
+        xpMira('dibujo', 'Entre dos puntos que no están en la misma línea, se puede ir **por las calles** o buscar el **punto medio**.', { dib: plano, v: pv({ x: -2, y: -1, oculto: 1, pts: [[-2, -1, '(−2, −1)'], [2, 3, '(2, 3)']] }), alto: 196 }, [
+          ['De (−2, −1) a (2, 3). Por las calles se camina de lado y de alto.', {}],
+          ['De lado, de −2 a 2: 4 cuadras.', { x: 2, oculto: 0, cam: [-2, -1] }, '$2 - (-2) = 4$'],
+          ['De alto, de −1 a 3: 4 más. Por las calles son 8.', { y: 3, oculto: 0, cam: [-2, -1] }, '$4 + 4 = 8$'],
+          ['A mitad de camino está el promedio de las x y el de las y.', { x: 0, y: 1, cam: null, et: '(0, 1)' }, '$\\left(\\tfrac{-2 + 2}{2}, \\tfrac{-1 + 3}{2}\\right) = (0, 1)$'],
+        ], 'Por las calles se suman el tramo de lado y el de alto; el punto medio promedia las x y las y.'),
+        xpHaz('dibujo', 'Arrastra el punto al **medio** entre $(-3, 2)$ y $(5, -4)$.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1, pts: [[-3, 2, ''], [5, -4, '']] }), metas: { x: 1, y: -1 }, alto: 196, manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '$\\tfrac{-3 + 5}{2} = 1$ y $\\tfrac{2 - 4}{2} = -1$: $(1, -1)$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En un plano, el punto A = (−2, 3) se traslada 4 unidades a la derecha y 5 hacia abajo. Queda en:', { letras: ABCD, paras: [['(−6, 8)'], ['(2, 8)'], ['(2, −2)'], ['(3, −1)']] }, [
+        ['A la derecha se suma a la x: −2 + 4 = 2.', {}, '$-2 + 4 = 2$'],
+        ['La A movió todo al revés: restó a la x y sumó a la y.', { luz: [0], nota: { 0: 'al revés' } }],
+        ['La B bajó sumando: hacia abajo se resta.', { luz: [1], nota: { 1: 'abajo suma' } }],
+        ['La D mezcló los movimientos: sumó 5 a la x y restó 4 a la y.', { luz: [3], nota: { 3: 'mezcló' } }],
+        ['3 − 5 = −2: queda en (2, −2). La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$(2, -2)$'],
+      ], 'Derecha suma a la x, abajo resta a la y: un movimiento para cada coordenada.'),
+      xpHaz('hoja', 'Toca la distancia entre $(-6, 1)$ y $(2, 1)$.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['4'], ['8'], ['−8'], ['6']], pista: 'Tienen la misma y: resta las x con su signo.' }, '$2 - (-6) = 8$.')],
+    cierre: 'Primero x, de lado; luego y, de alto. Moverse suma o resta, reflejar cambia un signo y una distancia que cruza el cero suma dos tramos.',
+  });
+}
+;
 //#archivo js/explora-icf-ma-3.js
 // Preicfes · Matemáticas, mundo 3 «Conteo y Probabilidad» (Explora, escenas «dibujo», «fichas» y «hoja»). Ejemplos propios.
 {
@@ -3208,11 +3670,11 @@ const XLAB = (() => {
   const caja = (v, K) => K.caja([150, 150], 22, v.a, v.b, v.c, 'fa') + K.t(270, 40, v.t || '', 'ta', 'middle');
 
   xpAmplia('icf-ma-medida-1', {
-    conecta: 'icf-ma-azar-1',
+    conecta: 'icf-ma-potencias-1',
     desde: [
       ['Desde cero: medir con palitos y cuadritos',
         xpMira('dibujo', '**Medir** es contar cuántas veces cabe una unidad. Para un borde la unidad es un palito; para una superficie, un cuadrito.', { dib: malla, v: { k: 0, lado: 0, uno: 0, t: '' }, alto: 180 }, [
-          ['En la lección de conteo viste que 3 filas por 2 columnas son 6 casillas.', {}],
+          ['En la lección de cuadrados viste que filas por columnas cuentan los cuadritos.', {}],
           ['Medir es contar cuántas veces cabe una unidad. Para un borde, un palito de 1 m.', { lado: 1 }],
           ['El lado de abajo mide 5 palitos: 5 metros.', { lado: 1, t: 'borde: metros' }],
           ['Para una superficie, la unidad es un cuadrito de 1 m por 1 m: un metro cuadrado.', { uno: 1, lado: 0, t: '1 m²' }],
@@ -8567,306 +9029,3 @@ xpLec('icf-sc-historia-3', [
     cierre: 'Varias causas y varios actores: tierra, Estado ausente, narcotráfico, víctimas civiles e intentos de paz.',
   });
 }
-;
-//#archivo js/explora-icf-sc-7.js
-// Preicfes · Sociales y Ciudadanas, mundo 7 «Historia del Mundo» (Explora, escena «hoja»).
-xpLec('icf-sc-mundo-1', [
-  ['Dos clases de revolución',
-    xpMira('hoja', 'Empecemos por la idea: unas revoluciones cambian **quién manda**; otra cambió **cómo se produce**.', { letras: ['1', '2', '3', '4'], paras: [['1776: trece colonias se independizan'], ['1789: Francia contra el poder absoluto'], ['1791–1804: Haití'], ['Inglaterra: vapor y fábricas']] }, [
-      ['Aquí se cambia de gobierno.', { luz: [0], nota: { 0: 'política' } }],
-      ['Aquí cae el poder absoluto.', { luz: [1], nota: { 1: 'política' } }],
-      ['Aquí se liberan los esclavizados.', { luz: [2], nota: { 2: 'política' } }],
-      ['Aquí cambia el trabajo.', { luz: [3], nota: { 3: 'industrial' } }],
-      ['Ocurrieron casi a la vez.', {}],
-    ], 'Políticas: quién manda. Industrial: cómo se produce.'),
-    xpHaz('hoja', 'Subraya la que cambió **cómo se produce**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['La de Haití'], ['La francesa'], ['La del vapor en Inglaterra']], pista: 'Busca máquinas.' }, 'El vapor movió telares, trenes y barcos.')],
-  ['¿Derechos para todos?',
-    xpMira('hoja', 'Segunda idea: la palabra era **«todos»**; la práctica, no.', { paras: [['«Todos nacen iguales»'], ['Mujeres: sin voto'], ['Indígenas: sin tierra'], ['Esclavizados: sin libertad'], ['Haití: los esclavizados lo toman en serio']] }, [
-      ['Así decían los papeles.', { luz: [0] }],
-      ['La mitad de la gente quedaba por fuera.', { luz: [1], nota: { 1: 'por fuera' } }],
-      ['Y otros pueblos también.', { luz: [2, 3], nota: { 2: 'por fuera', 3: 'por fuera' } }],
-      ['En Haití hicieron cumplir la palabra.', { luz: [4], nota: { 4: 'la cumplen' } }],
-      ['Pregunta siempre quién entra en «todos».', { luz: [0] }],
-    ], 'Compara lo que se proclama con quién queda por fuera.'),
-    xpHaz('hoja', 'Subraya por qué Haití preocupó a los dueños de esclavos.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Porque vendía azúcar'], ['Porque mostró que los esclavizados podían vencer'], ['Porque era una isla']], pista: '¿Qué podría repetirse en otras partes?' }, 'Era un ejemplo posible para los demás.')],
-  ['Fábricas y nuevas ideas',
-    xpMira('hoja', 'Tercera idea: la fábrica trajo **riqueza**, **obreros** y **nuevas ideas**.', { paras: [['Más productos y ciudades grandes'], ['Jornadas de doce horas, niños obreros'], ['Sindicatos y leyes'], ['Liberalismo y socialismo']] }, [
-      ['Se produce mucho más.', { luz: [0] }],
-      ['Pero quienes trabajan viven mal.', { luz: [1], nota: { 1: 'conflicto' } }],
-      ['Se organizan para pedir derechos.', { luz: [2], nota: { 2: 'respuesta' } }],
-      ['Y se discute cómo repartir.', { luz: [3], nota: { 3: 'ideas' } }],
-      ['El voto se amplía despacio.', {}],
-    ], 'Del conflicto salen sindicatos, leyes e ideas.'),
-    xpHaz('hoja', 'Pon al margen la idea de cada persona.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['liberalismo', 'socialismo'], meta: [1, 0], paras: [['Un obrero: «La fábrica debería ser de todos».'], ['Un dueño: «Que el gobierno no toque mi negocio».']], pista: 'Alguna no va ahí: ¿quién quiere compartir y quién, que no se metan?' }, 'El obrero, socialismo; el dueño, liberalismo.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'En 1789 un panadero francés paga impuestos y un conde no. Subraya qué cuestionó la revolución.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Los privilegios de nacimiento'], ['El precio de los telares'], ['La esclavitud en Haití']], pista: '¿Por qué el conde no paga?' }, 'Los estamentos daban privilegios según el nacimiento.')],
-], 'Qué cambió, para quién y qué lucha quedó abierta.');
-
-xpLec('icf-sc-mundo-2', [
-  ['La chispa y la pólvora',
-    xpMira('hoja', 'Empecemos por la idea: en 1914 un disparo fue la **chispa**; la **pólvora** llevaba años.', { paras: [['Colonias y mercados en disputa'], ['Dos alianzas'], ['Nacionalismo y prestigio'], ['Sarajevo, 1914']] }, [
-      ['Las potencias competían por el mundo.', { luz: [0], nota: { 0: 'de fondo' } }],
-      ['Si una peleaba, arrastraba a las otras.', { luz: [1], nota: { 1: 'de fondo' } }],
-      ['Y cada una quería ser la primera.', { luz: [2], nota: { 2: 'de fondo' } }],
-      ['El atentado lo disparó todo.', { luz: [3], nota: { 3: 'detonante' } }],
-      ['Sin alianzas quizá habría sido un conflicto local.', { luz: [1] }],
-    ], 'Colonias, alianzas y nacionalismo; Sarajevo, la chispa.'),
-    xpHaz('hoja', 'Subraya lo que convirtió un atentado en una guerra de **muchos países**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El arma usada'], ['El sistema de alianzas'], ['El mes de junio']], pista: '¿Qué obligaba a unos a entrar por otros?' }, 'Cada aliado arrastró a los demás.')],
-  ['De una guerra a otra',
-    xpMira('hoja', 'Segunda idea: la paz mal hecha y la **crisis** abonaron la segunda guerra.', { paras: [['1919: Versalles culpa a Alemania'], ['1929: crisis mundial'], ['1933: Hitler, por vías legales'], ['1939: invasión de Polonia'], ['Holocausto: unos seis millones de judíos']] }, [
-      ['Vienen pagos y humillación.', { luz: [0] }],
-      ['Después, desempleo y miedo.', { luz: [1] }],
-      ['Alguien ofrece orden y culpables.', { luz: [2], nota: { 2: 'acaba la democracia' } }],
-      ['Y empieza otra guerra.', { luz: [3] }],
-      ['El racismo se volvió política de Estado.', { luz: [4], nota: { 4: 'genocidio' } }],
-    ], 'Humillación, crisis, dictadura, guerra y genocidio.'),
-    xpHaz('hoja', 'Subraya lo que es **correcto** sobre la llegada de Hitler al poder.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Fue un golpe militar.'], ['Ocurrió antes de Versalles.'], ['Llegó por vías legales y luego acabó la democracia.']], pista: 'Las democracias también se pueden perder desde adentro.' }, 'Usó la ley para llegar y después la destruyó.')],
-  ['Una guerra fría… para ellas',
-    xpMira('hoja', 'Tercera idea: dos **bloques** no se atacan de frente y pelean en otros países.', { paras: [['1945: ONU; 1948: Derechos Humanos'], ['Estados Unidos, capitalista'], ['Unión Soviética, comunista'], ['Corea, Vietnam, Angola, Centroamérica'], ['1989: cae el Muro']] }, [
-      ['Después del horror, reglas para todos.', { luz: [0] }],
-      ['Pero los vencedores se dividen.', { luz: [1, 2] }],
-      ['Con bombas atómicas, pelear de frente sería el fin.', { luz: [1, 2], nota: { 1: 'no se atacan' } }],
-      ['La guerra ocurre en otras tierras.', { luz: [3], nota: { 3: 'muy caliente' } }],
-      ['El Muro cae y, dos años después, la Unión Soviética.', { luz: [4] }],
-    ], 'Fría entre potencias, caliente en otros países.'),
-    xpHaz('hoja', 'Subraya por qué las dos potencias **no** se atacaron directamente.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Podían destruirse mutuamente.'], ['Eran aliadas.'], ['Quedaban muy cerca.']], pista: 'Piensa en las armas que tenían.' }, 'El miedo a la destrucción las frenó.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'En 1973 un militar derroca a un presidente elegido y dice: «Evité el comunismo». Subraya el contexto que lo explica.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La Primera Guerra Mundial'], ['La Guerra Fría en América Latina'], ['La Revolución Industrial']], pista: 'Mira la fecha y la palabra que usa para justificarse.' }, 'El miedo al comunismo justificó golpes.')],
-], 'Chispa y pólvora, crisis y dictadura, dos bloques.');
-
-xpLec('icf-sc-mundo-3', [
-  ['Dejar de ser colonia',
-    xpMira('hoja', 'Empecemos por la idea: en treinta años casi todas las **colonias** fueron países.', { paras: [['Europa, débil tras la guerra'], ['Pueblos que no esperan más'], ['India, 1947: sin violencia'], ['Argelia, 1962: con guerra']] }, [
-      ['Una causa: las potencias estaban débiles.', { luz: [0], nota: { 0: 'causa' } }],
-      ['Otra, más importante: la gente se organizó.', { luz: [1], nota: { 1: 'causa' } }],
-      ['Un camino: desobedecer sin violencia.', { luz: [2] }],
-      ['Otro camino fue la guerra.', { luz: [3] }],
-      ['Los dos tuvieron costos.', { luz: [2, 3] }],
-    ], 'Dos causas y dos caminos.'),
-    xpHaz('hoja', 'Subraya un ejemplo de **desobediencia civil** no violenta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Poner una bomba'], ['Fabricar sal aunque esté prohibido'], ['Cobrar un impuesto']], pista: 'Incumplir una norma injusta sin dañar a nadie.' }, 'Gandhi caminó hasta el mar para hacer sal.')],
-  ['Rayas y leyes',
-    xpMira('hoja', 'Segunda idea: quedaron **fronteras** ajenas y **leyes** que separaban.', { paras: [['Fronteras africanas trazadas en Europa'], ['Pueblos partidos, guerras después'], ['Sudáfrica: apartheid desde 1948'], ['1994: votan todos; Mandela, presidente']] }, [
-      ['Se trazaron con regla y sin preguntar.', { luz: [0] }],
-      ['Muchas guerras nacieron ahí.', { luz: [1], nota: { 1: 'herencia' } }],
-      ['El color decidía dónde vivir.', { luz: [2], nota: { 2: 'segregación' } }],
-      ['Se acabó tras una larga lucha.', { luz: [3], nota: { 3: 'cambio' } }],
-      ['Tener bandera no borra lo heredado.', { luz: [0, 1] }],
-    ], 'La independencia no borra las rayas ni las leyes.'),
-    xpHaz('hoja', 'Subraya lo que era el **apartheid**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Una alianza militar'], ['Un impuesto a la sal'], ['La separación por color hecha ley']], pista: 'Decidía dónde podía estar cada persona.' }, 'Era segregación legal.')],
-  ['Movimientos sociales',
-    xpMira('hoja', 'Tercera idea: un **movimiento social** es gente organizada para cambiar algo injusto.', { paras: [['No es un partido'], ['No es un ejército'], ['Marcha, boicot, huelga, arte, ley'], ['Casi nunca gana todo; a veces cambia lo posible']] }, [
-      ['No busca llegar a gobernar.', { luz: [0] }],
-      ['Ni usa las armas.', { luz: [1] }],
-      ['Estas son sus herramientas.', { luz: [2], nota: { 2: 'herramientas' } }],
-      ['Y así cambia leyes y costumbres.', { luz: [3] }],
-      ['Derechos civiles, mujeres, estudiantes, pueblos indígenas.', {}],
-    ], 'Organizarse, fuera de las instituciones, para cambiar algo.'),
-    xpHaz('hoja', 'Pon al margen la herramienta.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['huelga', 'boicot', 'ley'], meta: [1, 2, 0], paras: [['Nadie compra ese producto'], ['Se presenta un proyecto al Congreso'], ['Los trabajadores paran']], pista: 'Alguna no va ahí: ¿dejar de comprar, de trabajar o ir al Congreso?' }, 'Boicot, ley y huelga.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Unos vecinos dejan de usar un bus que cobra más a los del cerro, hasta que cambian la tarifa. Subraya qué es.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un boicot de un movimiento social'], ['Un golpe de Estado'], ['Una descolonización']], pista: 'Dejan de usar algo para exigir un cambio.' }, 'Como el boicot de los buses de 1955.')],
-], 'Caminos, herencias y gente que se organiza.');
-;
-//#archivo js/explora-icf-sc-7-pasos.js
-// Preicfes · Sociales y Ciudadanas, mundo 7 «Historia del Mundo», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
-// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
-{
-  const X = XLAB;
-  const T = (x, y, s, c = '#1d2328', tam = 11, peso = 600) => `<text x="${x}" y="${y}" fill="${c}" font-size="${tam}" font-weight="${peso}" style="text-anchor:middle;font-family:Jost,system-ui,sans-serif">${s}</text>`;
-  const bola = (x, y, r, c, s) => `<circle cx="${x}" cy="${y + 2}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#3b2a12" stroke-width=".8"/>` + (s ? T(x, y + 4, s, '#fff', r > 20 ? 11 : 8) : '');
-  // La plaza de una revolución: el parlamento, la urna, la gente y la declaración.
-  const plaza = v => X.foto((v.cap ? X.edificio(270, 166, 110, 'capitolio', { bandera: false }) : '') + (v.urna ? X.urna(170, 178, 0.68, v.e || 0) : '') +
-    (v.gente ? X.persona(70, 180, 0.8, '#3f6fb5') + X.persona(104, 182, 0.82, '#b5493f') : '') +
-    (v.doc ? X.documento(12, 12, 128, 88, ['Libres e iguales', 'en derechos'], { titulo: 'Declaración', fecha: '1789' }) : '') +
-    (v.r ? X.rot(220, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
-  // Mapa esquemático sobre una mesa: dos potencias, sus aliados y, al final, los dos bloques.
-  const mapa = v => {
-    const b = v.bloques, A = b ? 'EE. UU.' : 'Potencia 1', B = b ? 'URSS' : 'Potencia 2';
-    let s = `<rect x="14" y="14" width="312" height="172" rx="8" fill="#e9e2cf" stroke="#9c7b45"/>`;
-    if (v.doc && !v.a) s += X.documento(110, 40, 124, 92, ['Si atacan a uno,', 'responden todos'], { titulo: 'Tratado' });
-    if (v.a) {
-      if (v.al) s += [[40, 52], [42, 148], [100, 162]].map(([x, y]) => `<line x1="96" y1="100" x2="${x}" y2="${y}" stroke="#2c5d9a" stroke-width="2" stroke-dasharray="4 3"/>` + bola(x, y, 12, '#7fa6d8')).join('') +
-        [[300, 46], [298, 154], [206, 38]].map(([x, y]) => `<line x1="244" y1="100" x2="${x}" y2="${y}" stroke="#9a3c2c" stroke-width="2" stroke-dasharray="4 3"/>` + bola(x, y, 12, '#d89a8f')).join('');
-      s += bola(96, 100, 36, '#3f6fb5', A) + bola(244, 100, 38, '#b5493f', B);
-      if (b) s += `<line x1="170" y1="56" x2="170" y2="150" stroke="#1d2328" stroke-width="3" stroke-dasharray="6 4"/>` + X.rot(170, 176, 'Guerra Fría', 'oscuro');
-    }
-    return X.foto(s + (v.r ? X.rot(170, 176, v.r, 'oscuro') : ''), 200, 'papel');
-  };
-  // Una marcha pacífica y el periódico que la cuenta.
-  const marcha = v => X.foto((v.per ? X.periodico(12, 12, 124, 92, 'Marcha pacífica') : '') +
-    (v.gente ? X.persona(160, 180, 0.8, '#3f6fb5') + X.persona(196, 182, 0.84, '#7a4fb5', { cartel: 'Iguales' }) + X.persona(250, 180, 0.8, '#3f9b6a') + X.persona(286, 182, 0.84, '#b5493f', { cartel: 'Votar' }) : '') +
-    (v.r ? X.rot(170, 200, v.r, 'oscuro') : ''), 210, 'ciudad');
-
-  xpAmplia('icf-sc-mundo-1', {
-    conecta: 'icf-sc-historia-1',
-    desde: [
-      ['Desde cero: rey, ciudadanos y revolución',
-        xpMira('dibujo', 'Desde el principio: tres palabras para entender las revoluciones de hace más de dos siglos.', { dib: plaza, v: { cap: 1 }, alto: 208 }, [
-          ['En la lección de la independencia viste que llegaban ideas de libertad desde Europa.', { cap: 1 }],
-          ['Monarquía absoluta: un rey que hace las leyes, gobierna y juzga sin rendir cuentas.', { cap: 1, r: 'manda uno solo' }],
-          ['Democracia: el poder sale de los ciudadanos, que votan y eligen.', { cap: 1, r: 'mandan los ciudadanos', gente: 1, urna: 1, e: 1 }],
-          ['Revolución: un cambio grande y rápido que pasa de un orden a otro.', { cap: 1, r: 'revolución', gente: 1, urna: 1, e: 1, doc: 1 }],
-          ['Es como cambiar las reglas del juego, no solo el jugador.', { cap: 1, r: 'otras reglas', gente: 1, urna: 1, e: 1, doc: 1 }],
-        ], 'Monarquía absoluta: uno manda solo. Democracia: mandan los ciudadanos. Revolución: cambiar las reglas.'),
-        xpHaz('hoja', 'Subraya el rasgo de una **monarquía absoluta**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El rey hace las leyes, gobierna y juzga sin rendir cuentas.'], ['Los ciudadanos eligen a sus gobernantes cada cuatro años.'], ['Un congreso puede frenar al gobierno.']], pista: 'En la absoluta nadie le pone límites al rey. ¿Cuál no tiene límites?' }, 'Todo el poder en una sola persona.')],
-    ],
-    despues: [
-      ['Más difícil: revoluciones en cadena',
-        xpMira('hoja', 'Un paso más: las revoluciones se **encadenaron**. Ordénalas y verás quién pudo influir en quién.', { paras: [['1776: trece colonias británicas declaran su independencia.'], ['1789: en Francia cae el orden de privilegios por nacimiento.'], ['1804: Haití se independiza, fundado por antiguos esclavizados.'], ['1810: juntas de gobierno en la América española.']] }, [
-          ['Primero, unas colonias se separan de su rey: un ejemplo posible para otros.', { luz: [0], nota: { 0: 'ejemplo' } }],
-          ['Luego, en Francia, se ataca el privilegio por nacimiento.', { luz: [1], nota: { 1: 'ideas' } }],
-          ['Haití va más lejos: los esclavizados se liberan y fundan un país.', { luz: [2], nota: { 2: 'más lejos' } }],
-          ['Esas noticias e ideas llegan a la América española en 1810.', { luz: [3], nota: { 3: 'aquí' } }],
-          ['Trampa: invertir el orden. Algo no puede influir en lo que pasó antes.', {}],
-        ], 'Las revoluciones se encadenaron: 1776, 1789, 1804 y 1810. Cada una solo influye en las que vienen después.'),
-        xpHaz('hoja', 'Subraya lo que **no** pudo influir en la independencia de las trece colonias, en 1776.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Las ideas de libertad de pensadores ingleses.'], ['La Revolución francesa de 1789.'], ['Los impuestos británicos a las colonias.']], pista: 'Mira los años: una de ellas pasó después de 1776.' }, '1789 es posterior: no pudo influir en 1776.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: una **fuente** y la pregunta por su uso correcto. Cuidado con hacerle decir de más.', { letras: ['A', 'B', 'C', 'D'], paras: [['Muestra las condiciones de trabajo que llevaron a leyes de protección a la infancia.'], ['Prueba que en toda Europa los niños trabajaban 12 horas.'], ['Muestra que la industria no le cambió la vida a nadie.'], ['Prueba que los niños preferían la fábrica a la escuela.']] }, [
-          ['La fuente: un informe inglés de 1833 cuenta que niños de 9 años trabajaban 12 horas en fábricas de algodón.', {}],
-          ['Esta generaliza: un informe inglés no habla por toda Europa.', { luz: [1], nota: { 1: 'generaliza' } }],
-          ['Esta contradice la fuente: la fábrica cambió la vida de esos niños.', { luz: [2], nota: { 2: 'contradice' } }],
-          ['Esta inventa lo que los niños pensaban: la fuente no lo dice.', { luz: [3], nota: { 3: 'inventa' } }],
-          ['Esta usa la fuente para lo que sí muestra: condiciones que pedían leyes.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'Usa la fuente para lo que muestra: ni más lugares, ni más gente, ni pensamientos que no dice.'),
-      xpHaz('hoja', 'En la Francia revolucionaria se proclamó la igualdad, pero para votar había que pagar impuestos. Subraya lo **correcto**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Todos los franceses votaban desde 1789.'], ['La igualdad proclamada convivía con exclusiones en la práctica.'], ['La revolución quitó todos los derechos.'], ['Solo votaban las mujeres.']], pista: 'Compara lo que se dijo con quién podía votar de verdad.' }, 'Se proclamó para todos, pero no todos votaban.')],
-    cierre: 'Qué cambió y para quién, en qué orden pasó y qué lucha quedó abierta.',
-  });
-
-  xpAmplia('icf-sc-mundo-2', {
-    conecta: 'icf-sc-mundo-1',
-    desde: [
-      ['Desde cero: potencias, alianzas y bloques',
-        xpMira('dibujo', 'Desde el principio: para entender las guerras del siglo XX hacen falta tres palabras.', { dib: mapa, v: { doc: 1 }, alto: 200 }, [
-          ['En la lección de las revoluciones viste cómo las ideas cruzaban fronteras.', { doc: 1 }],
-          ['Una potencia es un país con mucho poder militar y económico.', { doc: 1, a: 1 }],
-          ['Una alianza es un pacto: si atacan a uno, los demás lo defienden.', { doc: 1, a: 1, al: 1 }],
-          ['Como un pleito de colegio: un empujón y entran los amigos de cada lado.', { doc: 1, a: 1, al: 1, r: 'un empujón, todos entran' }],
-          ['Después de 1945 quedaron dos bloques: Estados Unidos y la Unión Soviética.', { doc: 1, a: 1, al: 1, r: '', bloques: 1 }],
-        ], 'Potencia: país con mucho poder. Alianza: pacto de defensa. Tras 1945, dos bloques enfrentados.'),
-        xpHaz('hoja', 'Subraya qué es una **alianza**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un pacto entre países para defenderse si atacan a uno.'], ['Una guerra entre dos ciudades.'], ['Un país con mucho petróleo.']], pista: 'Piensa en el pleito del colegio: ¿por qué entran los amigos?' }, 'Un pacto de defensa mutua.')],
-    ],
-    despues: [
-      ['Más difícil: lo que se aprendió de la guerra',
-        xpMira('hoja', 'Un paso más: después de 1945, el mundo creó **reglas nuevas** para que el horror no se repitiera.', { paras: [['1945: termina la guerra y nace la ONU.'], ['1948: Declaración Universal de los Derechos Humanos.'], ['En Núremberg se juzgó a líderes nazis.'], ['La idea: hay crímenes que ofenden a toda la humanidad.']] }, [
-          ['El horror de la guerra empujó a crear la ONU, para resolver conflictos hablando.', { luz: [0], nota: { 0: 'ONU' } }],
-          ['En 1948 se escribieron derechos para toda persona, en cualquier país.', { luz: [1], nota: { 1: 'derechos' } }],
-          ['Por primera vez se juzgó a líderes por crímenes contra la humanidad.', { luz: [2], nota: { 2: 'juicio' } }],
-          ['Cumplir órdenes no sirvió de excusa para un genocidio.', { luz: [3] }],
-          ['Trampa: creer que la ONU acabó con las guerras. Hubo muchas después de 1945.', {}],
-        ], 'Tras la Segunda Guerra nacieron la ONU, los derechos humanos universales y los juicios por crímenes graves.'),
-        xpHaz('hoja', 'Subraya lo que **cambió** con la Declaración de 1948.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Se acabaron todas las guerras del mundo.'], ['Cada país quedó libre de tratar a su gente como quisiera.'], ['Se reconocieron derechos para toda persona, sin importar su país.']], pista: 'Una opción exagera y otra dice lo contrario. Busca la que habla de «toda persona».' }, 'Derechos para toda persona, en cualquier lugar.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: un **hecho de la Guerra Fría** y la pregunta «¿por qué fue tan grave?».', { letras: ['A', 'B', 'C', 'D'], paras: [['Porque podía desatar una guerra nuclear directa entre las dos potencias.'], ['Porque Cuba quería invadir Estados Unidos.'], ['Porque los misiles eran de la Segunda Guerra.'], ['Porque la ONU había prohibido las islas.']] }, [
-          ['El hecho: en 1962 la Unión Soviética puso misiles en Cuba, muy cerca de Estados Unidos.', {}],
-          ['Esta exagera: el peligro no era una invasión cubana.', { luz: [1], nota: { 1: 'exagera' } }],
-          ['Esta mezcla épocas: la Segunda Guerra había terminado en 1945.', { luz: [2], nota: { 2: 'anacronismo' } }],
-          ['Esta no tiene ningún sentido histórico.', { luz: [3], nota: { 3: 'absurda' } }],
-          ['Misiles cerca del rival: las dos potencias quedaron a un paso de chocar de frente.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'Ubica el hecho en su época y pregunta qué ponía en riesgo.'),
-      xpHaz('hoja', 'Un cartel alemán de 1930 culpa a un grupo religioso de la crisis económica. Subraya lo que **muestra** esa fuente.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Que ese grupo causó la crisis de 1929.'], ['Que en Alemania no hubo crisis.'], ['Que la propaganda solo informaba.'], ['Cómo la propaganda buscaba un culpable, preparando la persecución.']], pista: 'El cartel tiene interés en culpar. ¿Prueba lo que acusa o muestra a quien lo hizo?' }, 'Una fuente con interés muestra a quien la hizo, no prueba lo que acusa.')],
-    cierre: 'Chispa y pólvora, crisis y dictaduras, reglas nuevas después de 1945 y dos bloques enfrentados.',
-  });
-
-  xpAmplia('icf-sc-mundo-3', {
-    conecta: 'icf-sc-mundo-2',
-    desde: [
-      ['Desde cero: colonia y movimiento social',
-        xpMira('dibujo', 'Desde el principio: dos ideas para la segunda mitad del siglo XX, cuando muchos pueblos pidieron su lugar.', { dib: marcha, v: { per: 1 }, alto: 210 }, [
-          ['En la lección de la Guerra Fría viste un mundo partido en dos bloques.', { per: 1 }],
-          ['Colonia: territorio gobernado por otro país, que se lleva sus riquezas.', { per: 1, r: 'colonia' }],
-          ['Descolonizar es dejar de ser colonia y volverse un país independiente.', { per: 1, r: 'descolonizar' }],
-          ['Un movimiento social es gente organizada para cambiar algo que ve injusto.', { per: 1, r: 'movimiento social', gente: 1 }],
-          ['Como un salón que se pone de acuerdo para pedir algo juntos, no cada uno solo.', { per: 1, r: 'juntos', gente: 1 }],
-        ], 'Colonia: gobernada por otro país. Descolonizar: independizarse. Movimiento social: gente organizada contra algo injusto.'),
-        xpHaz('hoja', 'Subraya un **movimiento social**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Mujeres que se organizan durante años para conseguir el voto.'], ['Una persona que se queja sola en su casa.'], ['Un partido de fútbol del domingo.']], pista: 'Busca gente organizada, por tiempo largo, para cambiar algo injusto.' }, 'Organizadas y por años: movimiento social.')],
-    ],
-    despues: [
-      ['Más difícil: la ley llega antes que la práctica',
-        xpMira('hoja', 'Un paso más: los logros de un movimiento llegan **por partes**. Mira el caso de Colombia.', { paras: [['1954: en Colombia se reconoce el voto de las mujeres.'], ['1957: votan por primera vez, en un plebiscito.'], ['1991: la Constitución reconoce la diversidad étnica y cultural.'], ['Aun así, la igualdad real sigue siendo una tarea.']] }, [
-          ['Un movimiento puede tardar décadas: el voto femenino llegó aquí en 1954.', { luz: [0], nota: { 0: 'ley' } }],
-          ['Y se usó por primera vez tres años después.', { luz: [1], nota: { 1: 'práctica' } }],
-          ['En 1991 se reconoció que Colombia es un país diverso.', { luz: [2], nota: { 2: 'Constitución' } }],
-          ['Pero una ley escrita no cambia de un día para otro la vida diaria.', { luz: [3], nota: { 3: 'tarea' } }],
-          ['Trampa: creer que el logro legal acabó el problema. Ley y práctica son distintas.', {}],
-        ], 'Los logros de un movimiento llegan por partes: primero la ley, después la práctica.'),
-        xpHaz('hoja', 'Una ley prohíbe pagarles menos a las mujeres por el mismo trabajo. Subraya lo que **no** se puede concluir solo con eso.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que ya no existe ninguna diferencia de salario.'], ['Que pagar menos por eso es ilegal.'], ['Que existe una norma sobre esos salarios.']], pista: 'Una ley dice lo que debe pasar. ¿Dice lo que ya pasa?' }, 'La ley no prueba que la práctica cambió.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pregunta típica: un **caso histórico** y la pregunta «¿qué afirmación es correcta?». Busca la que no generaliza.', { letras: ['A', 'B', 'C', 'D'], paras: [['La descolonización tuvo caminos distintos: unos negociados y otros por guerra.'], ['Todas las colonias se independizaron sin violencia.'], ['Argelia era una colonia británica.'], ['Después de la independencia no quedó ningún problema.']] }, [
-          ['El caso: Argelia se independizó de Francia en 1962, tras una guerra de ocho años.', {}],
-          ['Esta generaliza con «todas»: el caso mismo la desmiente.', { luz: [1], nota: { 1: 'generaliza' } }],
-          ['Esta cambia el dato: la metrópoli era Francia.', { luz: [2], nota: { 2: 'dato falso' } }],
-          ['Esta es absoluta: fronteras y desigualdades siguieron.', { luz: [3], nota: { 3: 'absoluto' } }],
-          ['Hubo independencias pactadas y otras por guerra: esta lo dice sin exagerar.', { luz: [0], nota: { 0: 'sirve' } }],
-        ], 'Descarta lo que generaliza, cambia datos o dice «ningún»; queda la afirmación prudente.'),
-      xpHaz('hoja', 'Unos estudiantes se sientan en silencio en una cafetería que no atiende a personas negras, aunque los saquen. Subraya la **herramienta**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Una huelga, porque dejan de trabajar.'], ['Una sentada: desobediencia civil no violenta.'], ['Una guerra de guerrillas.'], ['Un referendo.']], pista: 'No trabajan allí ni votan nada: ocupan un lugar en paz para mostrar una injusticia.' }, 'Ocupar en paz un lugar injusto: una sentada.')],
-    cierre: 'Caminos distintos para dejar de ser colonia, gente que se organiza y leyes que llegan antes que la práctica.',
-  });
-}
-;
-//#archivo js/explora-icf-sc-8.js
-// Preicfes · Sociales y Ciudadanas, mundo 8 «Territorio y Ambiente» (Explora, escena «hoja»).
-xpLec('icf-sc-geografia-1', [
-  ['Regiones y altura',
-    xpMira('hoja', 'Empecemos por la idea: seis regiones y un clima que depende de la **altura**.', { letras: ['1', '2', '3', '4'], paras: [['Andina: montañas y mucha gente'], ['Caribe y Pacífica: costas; una seca, otra lluviosa'], ['Orinoquía y Amazonía: enormes y poco pobladas'], ['Insular: islas']] }, [
-      ['En la Andina vive la mayoría.', { luz: [0] }],
-      ['Dos costas muy distintas.', { luz: [1], nota: { 1: 'seca y lluviosa' } }],
-      ['Más de la mitad del país, con poca gente.', { luz: [2], nota: { 2: 'baja densidad' } }],
-      ['Y las islas, rodeadas de mar.', { luz: [3] }],
-      ['Cada mil metros que se suben, unos seis grados menos.', {}, '$1\\,000 \\text{ m} \\to 6\\,^\\circ\\text{C menos}$'],
-    ], 'Seis regiones; al subir mil metros, unos seis grados menos.'),
-    xpHaz('hoja', 'Al nivel del mar hay 28 °C. Subraya la temperatura aproximada a 3 000 m.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['28 °C'], ['10 °C'], ['22 °C']], pista: 'Baja unos seis grados por cada mil metros.' }, '$28 - 18 = 10$.')],
-  ['Mapas que escogen',
-    xpMira('hoja', 'Segunda idea: un mapa **escoge** qué mostrar y a qué **escala**.', { paras: [['Político: límites'], ['Físico: relieve y ríos'], ['Temático: un asunto'], ['1 : 1 000 000 → 1 cm son 10 km'], ['1 : 10 000 → 1 cm son 100 m']] }, [
-      ['Este mapa muestra las fronteras.', { luz: [0] }],
-      ['Este, montañas y agua.', { luz: [1] }],
-      ['Este, una sola cosa: lluvias, empleo…', { luz: [2] }],
-      ['Con esta escala cabe un país.', { luz: [3], nota: { 3: 'poco detalle' } }],
-      ['Con esta, un barrio y sus calles.', { luz: [4], nota: { 4: 'mucho detalle' } }],
-    ], 'Qué muestra, qué deja fuera y cuánto redujo.'),
-    xpHaz('hoja', 'En un mapa 1 : 50 000, dos pueblos están a 4 cm. Subraya la distancia real.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['50 km'], ['20 km'], ['2 km']], pista: 'Cada centímetro son 50 000 cm: 500 metros.' }, '$4 \\cdot 500 = 2\\,000$ m.')],
-  ['La población se mueve',
-    xpMira('hoja', 'Tercera idea: la población se **concentra**, se **mueve** y **envejece**.', { paras: [['Densidad: habitantes por km²'], ['Del campo a la ciudad'], ['Por decisión o a la fuerza'], ['Pirámide: base que se encoge, punta que crece']] }, [
-      ['No importa solo cuántos: también en cuánto espacio.', { luz: [0] }],
-      ['Hoy, tres de cada cuatro viven en ciudades.', { luz: [1], nota: { 1: 'migración' } }],
-      ['Unos eligieron; otros huyeron.', { luz: [2] }],
-      ['Nacen menos y se vive más.', { luz: [3], nota: { 3: 'envejece' } }],
-      ['El dibujo anuncia qué hará falta.', { luz: [3] }],
-    ], 'Densidad, migración y pirámide.'),
-    xpHaz('hoja', 'A: 10 000 personas en 50 km². B: 12 000 en 120 km². Subraya el de **mayor densidad**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['A'], ['B'], ['Igual']], pista: 'Divide personas entre kilómetros cuadrados.' }, 'A: 200 por km²; B: 100.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'La pirámide de un municipio tiene la base muy ancha. Subraya lo que más va a necesitar pronto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hogares para ancianos'], ['Cupos en jardines y primaria'], ['Menos maestros']], pista: '¿Qué edades están en la base?' }, 'En la base están los niños.')],
-], 'Altura, mapas y gente que se mueve.');
-
-xpLec('icf-sc-geografia-2', [
-  ['Renovable no es infinito',
-    xpMira('hoja', 'Empecemos por la idea: **renovable** se recupera, si se usa con medida.', { paras: [['Agua, bosque, viento'], ['Petróleo, carbón'], ['Bosque talado más rápido de lo que crece']] }, [
-      ['Estos se recuperan con el tiempo.', { luz: [0], nota: { 0: 'renovables' } }],
-      ['Estos tardan millones de años.', { luz: [1], nota: { 1: 'no renovables' } }],
-      ['Pero este se acaba igual.', { luz: [2], tacha: [2] }],
-      ['Importa la velocidad a la que se usa.', { luz: [2] }],
-      ['Cuidar es no gastar más de lo que vuelve.', {}],
-    ], 'Se recupera si se usa despacio.'),
-    xpHaz('hoja', 'Un río recibe 100 litros por segundo y se sacan 130. Subraya lo que pasará.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Nada: el agua es renovable.'], ['El río irá bajando.'], ['El río crecerá.']], pista: 'Compara lo que entra con lo que sale.' }, 'Sale más de lo que entra.')],
-  ['Tres patas',
-    xpMira('hoja', 'Segunda idea: lo **sostenible** tiene tres patas: economía, sociedad y ambiente.', { paras: [['Da empleo'], ['No expulsa a nadie'], ['Cuida el agua'], ['Da empleo y envenena el río'], ['Cuida el río y expulsa a su gente']] }, [
-      ['Esta es la pata económica.', { luz: [0], nota: { 0: 'económica' } }],
-      ['Esta es la pata social.', { luz: [1], nota: { 1: 'social' } }],
-      ['Y esta es la pata ambiental.', { luz: [2], nota: { 2: 'ambiental' } }],
-      ['Aquí falta una: cojea.', { luz: [3], tacha: [3] }],
-      ['Aquí falta otra: también cojea.', { luz: [4], tacha: [3, 4] }],
-    ], 'Si falla una, no es sostenible.'),
-    xpHaz('hoja', 'Subraya el proyecto **más sostenible**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Hotel que seca la laguna y da empleo'], ['Parque cerrado, sin los que vivían allí'], ['Ecoturismo manejado por la comunidad, con límite de visitas']], pista: 'Revisa las tres patas en cada uno.' }, 'Da ingreso, incluye a la gente y cuida el lugar.')],
-  ['Quién está en la mesa',
-    xpMira('hoja', 'Tercera idea: toda decisión sobre el territorio **reparte** ganancias y pérdidas.', { paras: [['Empresa: gana'], ['Ciudad: gana agua'], ['Campesino: pierde su siembra'], ['Consulta, audiencias, ordenamiento']] }, [
-      ['Primero: alguien gana dinero.', { luz: [0] }],
-      ['Alguien gana un servicio.', { luz: [1] }],
-      ['Alguien pierde su sustento.', { luz: [2], nota: { 2: '¿está en la mesa?' } }],
-      ['Estas reglas buscan que se le oiga.', { luz: [3], nota: { 3: 'que se oiga' } }],
-      ['Un mapa sin casas es peligroso.', { luz: [2] }],
-    ], 'Pregunta quién gana, quién pierde y quién decide.'),
-    xpHaz('hoja', 'Se hará una represa y el plano no muestra viviendas. Subraya la mejor pregunta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['¿Quién vive allí y qué dice?'], ['¿De qué color será?'], ['¿Quién dibujó el plano más bonito?']], pista: 'Piensa qué deja por fuera el plano.' }, 'Hay que oír a quienes viven en el lugar.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'En un país poco industrial, la mayor emisión de gases viene de talar bosques. Subraya la medida que más ayudaría.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Cerrar todas las fábricas'], ['Frenar la deforestación con alternativas para quienes viven de ella'], ['Pintar los techos de verde']], pista: 'Ataca la mayor fuente sin olvidar a la gente.' }, 'Va a la fuente principal y cuida la pata social.')],
-], 'Usar con medida, tres patas y oír a todos.');

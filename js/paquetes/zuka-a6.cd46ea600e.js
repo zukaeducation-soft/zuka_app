@@ -643,6 +643,36 @@
     'El precio vuelve a 100 y el combo trae 8 empanadas.', 'Los porcentajes seguidos se multiplican; una máquina se deshace al revés.');
 }
 ;
+//#archivo js/gimnasio-icf-potencias.js
+// Gimnasio del Preicfes · Matemáticas · mundo base «Potencias, Raíces y Plano» (spec 2026-11-30-preicfes-ma-potencias): un reto
+// de Fuerza y uno de Élite, con escenas. Va después de gimnasio-icf.js.
+{
+  const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-i-${id}`, after, level, title, strategy, problem, answer, wrap,
+    steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
+
+  reto('potencias-1', ['icf-ma-potencias-1', 'icf-ma-potencias-2'], 2, 'La cancha del barrio', 'El lado y los ceros', 'Un barrio arma una cancha cuadrada y calcula cuánta arena necesita.', [
+    ['El piso de la cancha', 'La raíz cuadrada es el lado del cuadrado.', 'patio-cuadrado',
+      'La cancha se cubre con **324** placas de grama, sin que sobre ni falte ninguna, y es **cuadrada**. Mueve el lado hasta que quede justa.',
+      { n: 324, max: 20, et: 'placas' }, '$\\sqrt{324} = 18$, porque $18 \\cdot 18 = 324$.',
+      ['Termina en 4: el lado termina en 2 o en 8.', 'Prueba con 18: $18 \\cdot 18$.'], '√324 = 18'],
+    ['Los granos de arena', 'Para comparar tamaños, cuenta los saltos entre los dos.', 'saltos-de-diez',
+      'Un grano de arena mide **0.001** m y la cancha, $10^{1}$ m de lado. ¿Cuántos granos caben en fila de un lado al otro? Salta desde el grano.',
+      { a: { t: 'lado de la cancha', e: 1, txt: '10¹ m' }, b: { t: 'grano', e: -3, txt: '0.001 m' }, lo: -4, hi: 3 }, '$10^1 \\div 10^{-3} = 10^4$: diez mil granos.',
+      ['Escribe 0.001 como potencia de diez.', 'De −3 a 1 hay 4 saltos.'], '10¹ ÷ 10⁻³ = 10⁴']],
+    'La cancha tiene 18 placas por lado y, en fila, le caben diez mil granos.', 'La raíz da el lado; las potencias de diez se comparan restando exponentes.');
+
+  reto('potencias-2', ['icf-ma-potencias-2', 'icf-ma-potencias-3'], 3, 'El mapa del dron', 'Coordenadas con signo', 'Un dron hace entregas en un barrio dibujado en el plano, con cuadras de 100 m.', [
+    ['La primera entrega', 'Primero de lado, después de alto.', 'ubica-punto',
+      'El dron sale de la base, en el origen. La primera entrega es en $(-5, -2)$. Arrastra el punto hasta allí.',
+      { P: [-5, -2], et: 'entrega', otros: [{ t: 'base', P: [0, 0] }, { t: 'parque', P: [-2, -5] }] }, '5 a la izquierda y 2 hacia abajo: $(-5, -2)$.',
+      ['El primer número va de lado.', 'Los dos son negativos: izquierda y abajo.'], '(−5, −2)'],
+    ['El vuelo recto', 'Con la misma y, resta las x.', 'mide-tramo',
+      'De la entrega en $(-5, -2)$ vuela en línea recta a $(4, -2)$. ¿Cuántas cuadras recorre?',
+      { A: [-5, -2], B: [4, -2], et: ['entrega', 'destino'], u: 'cuadras' }, '$4 - (-5) = 9$ cuadras, 900 m.',
+      ['Mira qué coordenada se repite.', 'Del −5 al 0 hay 5 y del 0 al 4, 4.'], '4 − (−5) = 9']],
+    'La entrega está en (−5, −2) y el vuelo recto mide 9 cuadras.', 'El orden de las coordenadas importa; una distancia que cruza el cero suma los dos tramos.');
+}
+;
 //#archivo js/gimnasio-icf-2.js
 // Gimnasio del Preicfes, segundos mundos (spec 2026-11-25-preicfes-estructura): Fuerza y Élite por mundo. Va después de gimnasio-icf.js.
 {
@@ -7541,17 +7571,17 @@ const CARGA = (() => {
     s.src = src;
     document.head.appendChild(s);
   }));
-  const de = id => (P ? [P.comun, ...[P.cursos[id]].flat()].filter(Boolean) : []);   // un curso grande viene en varios trozos, en orden
+  const de = id => (P ? [P.comun, P.cursos[id]].flat().filter(Boolean) : []);   // el común y un curso grande vienen en trozos, en orden
   const faltan = id => de(id).filter(s => !listos.has(s));
   // De uno en uno: si el común no llega, el del curso no se pide (sin el común se ejecutaría a medias y, ya marcado como
   // cargado, dejaría el curso roto hasta recargar).
   const enFila = lista => lista.filter(s => !listos.has(s)).reduce((antes, s) => (antes ? antes.then(() => pide(s)) : pide(s)), null) || Promise.resolve();
   const curso = id => enFila(de(id));
-  const todo = () => (P ? enFila([P.comun, ...Object.values(P.cursos).flat()]) : Promise.resolve());
+  const todo = () => (P ? enFila([P.comun, ...Object.values(P.cursos)].flat()) : Promise.resolve());
   // Un paquete que no llega puede ser de una versión que ya no está publicada (otra pestaña aceptó la actualización y el
   // service worker soltó los paquetes viejos): si la lista de ahora ya no lo nombra, lo que toca es recargar.
   const caduco = () => (typeof fetch !== 'function' ? Promise.resolve(false)
-    : fetch('js/paquetes/lista.js', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')).then(t => !!t && [P.comun, ...Object.values(P.cursos).flat()].some(s => !t.includes(s.split('/').pop())), () => false));
+    : fetch('js/paquetes/lista.js', { cache: 'no-store' }).then(r => (r.ok ? r.text() : '')).then(t => !!t && [P.comun, ...Object.values(P.cursos)].flat().some(s => !t.includes(s.split('/').pop())), () => false));
 
   // ¿Está todo lo que esta lección necesita? Si el reparto por curso dejó algo fuera, se pide el resto (red de seguridad).
   const completo = n => (n.juegos || []).every(g => typeof GAMES === 'undefined' || GAMES[g]) &&

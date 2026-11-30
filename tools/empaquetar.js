@@ -138,20 +138,21 @@ function empaqueta() {
     partes[Math.min(PARTES - 1, Math.floor(suma / (total / PARTES)))].push(f);
     suma += peso[f];
   }
-  const lista = { arranque: partes.map((x, i) => pon(`a${i + 1}`, x)), comun: pon('comun', p.grupos.comun), cursos: {}, explora: p.explora };
-  // Un curso que pasa de TOPE va en trozos seguidos (`curso`, `curso2`…): la lista lleva entonces un arreglo, en orden.
-  for (const c of p.cursos) {
-    if (!p.grupos[c]) continue;
+  // Un grupo que pasa de TOPE va en trozos seguidos (`clave`, `clave2`…): la lista lleva entonces un arreglo, en orden. Vale para
+  // los cursos grandes y para el común, que crece con los juegos que comparten los cursos.
+  const trocea = (clave, grupo) => {
     const trozos = [[]];
     let suma = 0;
-    for (const f of p.grupos[c]) {
+    for (const f of grupo) {
       const w = lee(f).length + f.length + 16;
       if (suma + w > TOPE && trozos.at(-1).length) { trozos.push([]); suma = 0; }
       trozos.at(-1).push(f); suma += w;
     }
-    const nombres = trozos.map((t, i) => pon(i ? `${c}${i + 1}` : c, t));
-    lista.cursos[c] = nombres.length === 1 ? nombres[0] : nombres;
-  }
+    const nombres = trozos.map((t, i) => pon(i ? `${clave}${i + 1}` : clave, t));
+    return nombres.length === 1 ? nombres[0] : nombres;
+  };
+  const lista = { arranque: partes.map((x, i) => pon(`a${i + 1}`, x)), comun: trocea('comun', p.grupos.comun), cursos: {}, explora: p.explora };
+  for (const c of p.cursos) if (p.grupos[c]) lista.cursos[c] = trocea(c, p.grupos[c]);
   return { archivos, lista };
 }
 
@@ -161,7 +162,7 @@ const textoLista = lista => `// Generado por tools/empaquetar.js: no editar a ma
 // La lista para el service worker, dentro de sw.js: así el propio sw.js cambia cuando cambia un paquete.
 const MARCAS = /\/\/ <paquetes>[\s\S]*?\/\/ <\/paquetes>/;
 function textoSW(sw, lista) {
-  const dif = [lista.comun, ...Object.values(lista.cursos).flat()];
+  const dif = [lista.comun, ...Object.values(lista.cursos)].flat();
   return sw.replace(MARCAS, `// <paquetes> Generado por tools/empaquetar.js: no editar a mano.\nconst ARRANQUE = ${JSON.stringify(lista.arranque)};\nconst DIFERIDOS = ${JSON.stringify(dif)};\n// </paquetes>`);
 }
 
@@ -181,7 +182,7 @@ if (require.main === module) {
   escribe(LISTA, textoLista(lista));
   escribe('sw.js', textoSW(lee('sw.js'), lista));
   const kb = l => (l.reduce((n, f) => n + archivos[f].length, 0) / 1024).toFixed(0);
-  console.log(`arranque ${kb(lista.arranque)} KB; diferido ${kb([lista.comun, ...Object.values(lista.cursos).flat()])} KB`);
+  console.log(`arranque ${kb(lista.arranque)} KB; diferido ${kb([lista.comun, ...Object.values(lista.cursos)].flat())} KB`);
 }
 
 module.exports = { fuentes, plan, empaqueta, textoLista, textoSW, esDiferido, EN_ARRANQUE, PARTES, DIR, LISTA, huella };

@@ -577,7 +577,7 @@ const PI_TEMARIO = {
     ['icf-ma-proporcion', 'Proporciones y Porcentajes', ['Razones y escalas', 'Porcentajes y cambios', 'Regla de tres directa e inversa', 'Tasas: velocidad, precio y moneda'], 'Álgebra y cálculo'],
     ['icf-ma-datos', 'Datos y Gráficas', ['Leer tablas y gráficas', 'Promedio, mediana y moda', 'Muestras y conclusiones'], 'Estadística'],
     ['icf-ma-azar', 'Conteo y Probabilidad', ['Sumar o multiplicar casos', 'Permutaciones y combinaciones', 'Probabilidad simple', 'Tablas y eventos dependientes'], 'Estadística'],
-    ['icf-ma-potencias', 'Potencias, Raíces y el Plano', ['Cuadrado y raíz cuadrada', 'Potencias de diez', 'El plano cartesiano'], 'álgebra y geometría'],
+    ['icf-ma-potencias', 'Potencias, Raíces y Plano', ['Cuadrado y raíz cuadrada', 'Potencias de diez', 'El plano cartesiano'], 'álgebra y geometría'],
     ['icf-ma-medida', 'Áreas y Volúmenes', ['Perímetro y área', 'Figuras compuestas y círculos', 'Volumen y capacidad'], 'Geometría'],
     ['icf-ma-lineal', 'Funciones Lineales', ['Pendiente como razón de cambio', 'De la situación a la ecuación', 'Comparar planes'], 'Álgebra y cálculo'],
     ['icf-ma-forma', 'Triángulos y Semejanza', ['Ángulos y desigualdad triangular', 'Pitágoras', 'Tales y semejanza', 'Razones trigonométricas'], 'Geometría'],
@@ -889,6 +889,164 @@ PI_MUNDOS.push((() => {
       '$20 - (6 - 4) \\cdot 2 = 20 - 2 \\cdot 2 = 16$. Sin paréntesis da $20 - 6 - 8 = 6$.', 'Busca qué resta tendría que hacerse antes de multiplicar.')],
     ['icf-ma-base-4', 'Lo fijo se quita primero; después se reparte.', opc('Para alquilar una bicicleta se pagan 3 000 pesos fijos y 2 000 por cada hora. Con 15 000 pesos se puede alquilar durante:',
       ['7.5 horas', '9 horas', '5 horas', '6 horas'], 3, '$15\\,000 - 3\\,000 = 12\\,000$ y $12\\,000 \\div 2\\,000 = 6$ horas.', 'Quita lo fijo y reparte entre lo que cuesta cada hora.')],
+  ]);
+})());
+;
+//#archivo js/courses/preicfes-ma-potencias.js
+// Preicfes · Matemáticas · mundo base «Potencias, Raíces y Plano» (spec 2026-11-30-preicfes-ma-potencias): el segundo de base de
+// la ruta, antes de Áreas. Cuadrado y raíz cuadrada, potencias de diez y notación científica, el plano cartesiano. Siete juegos de
+// concepto o más por lección (los cinco primeros quedan en la lección), uno en movimiento y la zona de examen. Números propios.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, sol, err, opc, guion } = ICF;
+
+  const l1 = leccion('icf-ma-potencias-1', 'Cuadrado y raíz cuadrada', guion(
+    ['El cuadrado es un área', 'Elevar al cuadrado es multiplicar un número por sí mismo: $5^2 = 5 \\cdot 5 = 25$, los cuadritos de un cuadrado de lado 5.'],
+    ['La raíz es el lado', 'La raíz cuadrada pregunta por el lado: $\\sqrt{49} = 7$ porque $7 \\cdot 7 = 49$. Deshace el cuadrado.'],
+    ['Primero la potencia', 'En $(-4)^2 = 16$ el menos está dentro del paréntesis y se multiplica dos veces. En $-4^2$ el cuadrado solo toma el 4: da $-16$.'],
+    ['Raíces que no son exactas', '$\\sqrt{20}$ queda entre 4 y 5 porque $16 < 20 < 25$. Si el lado se multiplica por 2, el área se multiplica por 4.']), [
+    x('patio-cuadrado', 'Un salón se va a enchapar con **196** baldosas, sin que sobre ni falte ninguna, y el piso es **cuadrado**. Mueve el lado hasta que el piso quede justo.', { n: 196, max: 18, et: 'baldosas' },
+      'El lado es la raíz cuadrada: $\\sqrt{196} = 14$, porque $14 \\cdot 14 = 196$. Con lado 13 sobran 27 baldosas y con lado 15 faltan 29.',
+      'Busca un número que multiplicado por sí mismo dé 196. Prueba con 10, que da 100, y sube de a uno.'),
+    x('recta-muda', 'En esta recta solo quedaron escritos el 0 y el 10. Cuelga cada número donde va.', { min: 0, max: 12, rotulos: [0, 10], fichas: [
+      { t: '3^2', v: 9 }, { t: '\\sqrt{16}', v: 4 }, { t: '\\sqrt{36}', v: 6 }, { t: '\\sqrt{121}', v: 11 }] },
+      '$3^2 = 3 \\cdot 3 = 9$ (no 6). $\\sqrt{16} = 4$, $\\sqrt{36} = 6$ y $\\sqrt{121} = 11$, porque $4 \\cdot 4 = 16$, $6 \\cdot 6 = 36$ y $11 \\cdot 11 = 121$.',
+      'El cuadrado multiplica el número por sí mismo; la raíz busca qué número por sí mismo da el de adentro.'),
+    x('potencia-signo', 'Arma una potencia que valga $-36$ y que lleve un menos **dentro** del paréntesis.', { base: 6, max: 4, meta: -36 },
+      '$(-6)^2 = 36$: los dos menos se cancelan. Para que valga $-36$ hace falta otro menos afuera: $-(-6)^2 = -36$.',
+      'Con el menos adentro, un cuadrado da positivo. ¿Dónde más puedes poner un menos?'),
+    x('raiz-bandera', 'Sin calculadora: ¿cuánto vale $\\sqrt{30}$, en décimas? Pon la bandera.', { n: 30, min: 4, max: 7, tol: 0.05 },
+      '$25 < 30 < 36$, así que $\\sqrt{30}$ está entre 5 y 6. Como $5.5 \\cdot 5.5 = 30.25$, queda muy cerca de 5.5.',
+      'Busca los dos cuadrados exactos que encierran a 30. Después prueba con el punto medio entre sus raíces.'),
+    x('cuadrado-justo', 'Un huerto cuadrado mide **2 m** de lado. Se quiere otro, también cuadrado, con **9 veces** su área. ¿Cuánto debe medir el lado nuevo?', { lado: 2, veces: 9, max: 9 },
+      'Si el lado se multiplica por 3, el área se multiplica por $3^2 = 9$: el lado nuevo mide 6 m y el área, $36 = 9 \\cdot 4$ m². Multiplicar el lado por 9 haría el área 81 veces mayor.',
+      'Si el lado se multiplica por un número, el área se multiplica por ese número al cuadrado. ¿Qué número al cuadrado da 9?'),
+    x('lanza-potencia', 'Sale un cuadrado o una raíz. Lanza la ficha, que espera en el 6, hasta su valor. Puedes fallar **una** vez.', { min: 0, max: 20, cada: 2, tope: 14, pie: 'Estira hacia el lado donde está el valor y suelta.', tiros: [
+      { t: '4^2', desde: 6, d: 10 }, { t: '\\sqrt{64}', desde: 6, d: 2 }, { t: '(-3)^2', desde: 6, d: 3 }] },
+      '$4^2 = 16$ (no 8), $\\sqrt{64} = 8$ y $(-3)^2 = 9$: el menos dentro del paréntesis se multiplica dos veces y se cancela.',
+      'El cuadrado multiplica el número por sí mismo; la raíz busca el lado. Un negativo al cuadrado da positivo.'),
+    sol('Un lote cuadrado tiene un área de 400 m² y se va a cercar con **3 vueltas** de alambre. ¿Cuántos metros de alambre se necesitan?',
+      ['El lado es $\\sqrt{400} =$ [[20]] m', 'Una vuelta recorre los cuatro lados: $4 \\cdot 20 =$ [[80]] m', 'Tres vueltas son $3 \\cdot 80 =$ [[240]] m'], ['200', '100', '1 200'],
+      'Primero el lado: $\\sqrt{400} = 20$, porque $20 \\cdot 20 = 400$. Una vuelta son 80 m y tres vueltas, 240 m. Partir 400 entre 2 o entre 4 no da el lado.',
+      'El área es lado por lado: busca qué número por sí mismo da 400. Una vuelta recorre los cuatro lados.'),
+    err('Para calcular $-5^2 + \\sqrt{36}$, una persona escribe:',
+      ['Primero la potencia: $-5^2 = 25$', 'Después la raíz: $\\sqrt{36} = 6$', 'Total: $25 + 6 = 31$'], 0,
+      ['Primero la potencia: $-5^2 = -25$', 'Primero la potencia: $-5^2 = -10$', 'Primero la potencia: $-5^2 = 10$'],
+      'Sin paréntesis, el cuadrado solo toma el 5: $-5^2 = -(5 \\cdot 5) = -25$, y el total es $-25 + 6 = -19$. Solo $(-5)^2$ vale 25.',
+      '¿El cuadrado toma el 5 solo o el $-5$ completo? Mira si hay paréntesis.'),
+    opc('Un parque cuadrado tiene un área de 2 500 m². Una persona le da una vuelta completa por el borde. Recorre:',
+      ['50 m', '625 m', '200 m', '100 m'], 2,
+      'El lado es $\\sqrt{2\\,500} = 50$ m y una vuelta son los cuatro lados: $4 \\cdot 50 = 200$ m. 50 es un solo lado y 625 sale de partir el área entre 4.',
+      'Primero halla el lado con la raíz; después recorre los cuatro lados.'),
+  ]);
+
+  const l2 = leccion('icf-ma-potencias-2', 'Potencias de diez', guion(
+    ['Un uno con ceros', '$10^4 = 10\\,000$: el exponente cuenta los ceros. Multiplicar $10^2 \\cdot 10^3$ junta los ceros: $10^5$.'],
+    ['Hacia lo pequeño', 'Con exponente negativo el número es menor que 1: $10^{-3} = 0.001$. Multiplicar por $10^{-3}$ corre el punto tres lugares a la izquierda.'],
+    ['Notación científica', 'Un número entre 1 y 10 por una potencia de diez: $52\\,000 = 5.2 \\cdot 10^4$ y $0.0009 = 9 \\cdot 10^{-4}$.'],
+    ['Cuántas veces más', 'Para comparar se dividen las potencias, restando exponentes: $10^{6} \\div 10^{2} = 10^4$, diez mil veces.']), [
+    x('crece-factor', 'Una colonia empieza con **una** bacteria y cada hora el número se multiplica por **10**. ¿En cuántas horas llega a **cien mil**?', { base: 10, meta: 100000, max: 8 },
+      '$10^5 = 100\\,000$: un uno con cinco ceros, así que son 5 horas. Cada hora agrega un cero.',
+      'Cuenta los ceros de cien mil: cada multiplicación por 10 agrega uno.'),
+    x('estima-diez', 'Estima $3\\,900 \\times 210$ redondeando **cada número a una cifra** seguida de ceros. Escribe el resultado como una cifra seguida de ceros.', { x: 3900, y: 210, redondo: [4000, 200], a: 8, e: 5 },
+      '$4\\,000 \\cdot 200 = 4 \\cdot 2 \\cdot 10^3 \\cdot 10^2 = 8 \\cdot 10^5 = 800\\,000$. El valor exacto es $819\\,000$: muy cerca.',
+      'Multiplica las primeras cifras, 4 y 2, y junta los ceros de los dos números.'),
+    x('corre-coma', 'Una moneda pesa **7.5** gramos. Un gramo es $10^{-3}$ kilos, así que se multiplica por **0.001**. Corre el punto para tenerla en kilos.', { n: '7.5', por: 0.001 },
+      'Multiplicar por $10^{-3} = 0.001$ corre el punto tres lugares a la izquierda: $7.5 \\times 0.001 = 0.0075$ kilos.',
+      'Un exponente negativo achica: el punto va a la izquierda tantos lugares como dice el exponente.'),
+    x('coma-cientifica', 'La Luna está a unos **384 000** km de la Tierra. Mueve el exponente para que sea el **mismo número**.', { m: '3.84', et: '384 000', e: 5, lo: -8, hi: 8 },
+      '$384\\,000 = 3.84 \\cdot 10^5$: el punto corre cinco lugares, desde el final hasta después del 3.',
+      'Cuenta cuántos lugares hay que correr el punto para que quede un solo número antes de él.'),
+    x('saltos-de-diez', 'Un grano de arena mide unos **0.001** m y un glóbulo rojo, $10^{-5}$ m. ¿Cuántas veces más grande es el grano? Salta de × 10 en × 10 desde el glóbulo.', {
+      a: { t: 'grano de arena', e: -3, txt: '0.001 m' }, b: { t: 'glóbulo rojo', e: -5, txt: '10⁻⁵ m' }, lo: -7, hi: 1 },
+      '$0.001 = 10^{-3}$. De $10^{-5}$ a $10^{-3}$ hay 2 saltos de × 10: $10^{-3} \\div 10^{-5} = 10^2 = 100$ veces.',
+      'Escribe 0.001 como potencia de diez. Cada salto multiplica por 10: cuenta los saltos de un exponente al otro.'),
+    x('opera-cientifica', 'Resuelve y deja en **notación científica**.', { et: ['(3·10⁴)·(2·10²)', '(8·10⁹) ÷ (4·10³)', '(4·10⁵)·(5·10³)'], metas: ['6·10⁶', '2·10⁶', '2·10⁹'],
+      fichas: ['6·10⁶', '2·10⁶', '2·10⁹', '6·10⁸', '2·10³', '20·10⁸', '2·10¹²'], mira: ['Multiplica los números y suma los exponentes.', 'Divide los números y resta los exponentes.', 'Da 20: ajústalo para que quede entre 1 y 10.'],
+      trampas: { '0:6·10⁸': 'Los exponentes se suman, no se multiplican.', '1:2·10³': 'Al dividir se restan los exponentes: 9 − 3.', '2:20·10⁸': 'Vale lo mismo, pero el número debe quedar entre 1 y 10.' }, ok: 'Los números por un lado y las potencias por el otro.' },
+      '$6 \\cdot 10^6$; $2 \\cdot 10^6$; y $20 \\cdot 10^8 = 2 \\cdot 10^9$.', 'Opera por aparte los números y las potencias de 10.'),
+    x('lanza-ficha', 'En esta recta cada número es un **exponente** de 10. La ficha espera en el exponente del primer número: lánzala al exponente del resultado. Puedes fallar **una** vez.', { min: -6, max: 8, tope: 8, tiros: [
+      { t: '10^4 \\cdot 10^3', desde: 4, d: 3, res: '10^7' }, { t: '10^6 \\div 10^4', desde: 6, d: -4, res: '10^2' }, { t: '10^{-1} \\cdot 10^{-3}', desde: -1, d: -3, res: '10^{-4}' }] },
+      'Al multiplicar se suman los exponentes: $10^{4+3} = 10^7$. Al dividir se restan: $10^{6-4} = 10^2$. Y $10^{-1-3} = 10^{-4}$.',
+      'Multiplicar potencias de diez suma los exponentes; dividir, los resta.'),
+    sol('La Tierra está a unos $1.5 \\cdot 10^8$ km del Sol y la luz recorre $3 \\cdot 10^5$ km cada segundo. ¿Cuántos segundos tarda la luz del Sol en llegar?',
+      ['Se divide la distancia entre lo que la luz recorre en un segundo', 'Los números: $1.5 \\div 3 =$ [[0.5]]', 'Las potencias: $10^8 \\div 10^5$ es diez a la [[3]]', 'Juntos: $0.5 \\cdot 10^3 =$ [[500]] segundos'], ['5', '13', '5 000'],
+      'Se dividen por aparte los números y las potencias: $0.5 \\cdot 10^3 = 500$ segundos, unos 8 minutos. Al dividir potencias los exponentes se restan, no se dividen ni se suman.',
+      'Divide 1.5 entre 3 y, aparte, resta los exponentes de las potencias de 10.'),
+    err('Para escribir $0.00072$ en notación científica, una persona hace:',
+      ['El número entre 1 y 10 es $7.2$', 'El punto corrió 4 lugares a la derecha', 'Entonces $0.00072 = 7.2 \\cdot 10^{4}$'], 2,
+      ['Entonces $0.00072 = 7.2 \\cdot 10^{-4}$', 'Entonces $0.00072 = 7.2 \\cdot 10^{-5}$', 'Entonces $0.00072 = 7.2 \\cdot 10^{3}$'],
+      'Un número menor que 1 lleva exponente negativo: $7.2 \\cdot 10^{-4} = 0.00072$. Con $10^4$ sería 72 000, un número enorme.',
+      '¿El número de partida es mayor o menor que 1? Eso decide el signo del exponente.'),
+    opc('Una bacteria mide $0.000\\,002$ m. En notación científica, su tamaño es:',
+      ['$2 \\cdot 10^{6}$ m', '$2 \\cdot 10^{-5}$ m', '$0.2 \\cdot 10^{-5}$ m', '$2 \\cdot 10^{-6}$ m'], 3,
+      'El punto corre 6 lugares a la derecha hasta quedar después del 2: $2 \\cdot 10^{-6}$, negativo porque el número es menor que 1. Contar solo los 5 ceros da $10^{-5}$, y $0.2$ no está entre 1 y 10.',
+      'Cuenta cuántos lugares corre el punto hasta dejar un solo número, el 2, antes de él.'),
+  ]);
+
+  const l3 = leccion('icf-ma-potencias-3', 'El plano cartesiano', guion(
+    ['Dos números, un lugar', 'En $(3, -2)$ el primer número es x: 3 a la derecha; el segundo es y: 2 hacia abajo. Siempre desde el origen, $(0, 0)$.'],
+    ['Moverse en el plano', 'Ir a la derecha suma a la x y bajar resta a la y: de $(-2, 4)$, 5 a la derecha y 3 abajo, se llega a $(3, 1)$.'],
+    ['Signos y reflejos', 'x negativa, a la izquierda; y negativa, abajo. Reflejar en el eje y cambia el signo de la x; en el eje x, el de la y.'],
+    ['Distancia en una misma línea', 'Si dos puntos tienen la misma y, la distancia es la resta de las x: de $(-3, 2)$ a $(5, 2)$ hay $5 - (-3) = 8$.']), [
+    x('ubica-punto', 'En el plano de un barrio cada cuadro es una cuadra y el origen es la plaza. La biblioteca está en $(-4, 3)$. Arrastra el punto hasta la biblioteca.', { P: [-4, 3], et: 'biblioteca', otros: [{ t: 'colegio', P: [2, 1] }, { t: 'cancha', P: [3, -4] }] },
+      'Desde la plaza, 4 cuadras a la izquierda (x negativa) y 3 hacia arriba: $(-4, 3)$. El orden importa: $(3, -4)$ es otro lugar, la cancha.',
+      'El primer número dice cuánto ir de lado y el segundo, cuánto de alto. Empieza en el origen.'),
+    x('traslada-punto', 'Una figura de un juego de mesa tiene una esquina en **A**. La figura se mueve **5 a la derecha** y **4 hacia abajo**. Arrastra el punto a donde queda **A**.', { A: [-3, 2], otros: [[-1, 2], [-3, 4]], v: [5, -4] },
+      '$(-3 + 5, 2 - 4) = (2, -2)$: ir a la derecha suma a la x y bajar resta a la y.',
+      'Moverse de lado cambia solo la x; moverse de alto, solo la y.'),
+    x('refleja-punto', 'La figura se refleja en el **eje x**, la línea resaltada, como en el agua de un lago. Arrastra el punto a donde queda **A**.', { A: [-4, 3], otros: [[-1, 3], [-4, 1]], eje: 'x' },
+      '$(-4, 3)$ se refleja en el eje x en $(-4, -3)$: la x se queda y la y cambia de signo, porque el reflejo queda igual de lejos, del otro lado.',
+      'En el eje x el reflejo queda igual de lejos, pero del otro lado: ¿qué coordenada cambia?'),
+    x('cuarto-vertice', 'A, B y C son tres esquinas seguidas de un **rectángulo**. Arrastra la cuarta esquina, **D**, a su lugar.', { A: [-4, 3], B: [-4, -1], C: [3, -1] },
+      'De B a A se suben 4; de C a D también: $D = (3, -1 + 4) = (3, 3)$. Tiene la x de C y la y de A.',
+      'Los lados opuestos se caminan igual: lo que se camina de B a A se camina de C a D.'),
+    x('mide-tramo', 'En un mapa por cuadras, la estación está en $(-4, 2)$ y el parque en $(5, 2)$. ¿Cuántas cuadras hay entre los dos? Mueve la perilla.', { A: [-4, 2], B: [5, 2], et: ['estación', 'parque'], u: 'cuadras' },
+      'Tienen la misma y: la distancia es la resta de las x, $5 - (-4) = 9$ cuadras, 4 hasta el eje y 5 más.',
+      'Las dos están a la misma altura. Cuenta de la x de una a la x de la otra, pasando por el cero.'),
+    x('punto-medio', 'Dos amigos viven en **A** y **B** y quieren encontrarse justo a mitad de camino. Arrastra el punto de encuentro al **medio** del segmento.', { A: [-4, -3], B: [2, 5] },
+      '$x = \\tfrac{-4 + 2}{2} = -1$ y $y = \\tfrac{-3 + 5}{2} = 1$: el punto medio es $(-1, 1)$, el promedio de las x y el de las y.',
+      'Promedia las x y promedia las y por separado.'),
+    x('dron-cuadras', 'Un dron de reparto vuela de A a B por encima de las calles: primero de lado y después de alto. Dale las cuadras justas. Puedes fallar **una** vez.', { tiros: [
+      { q: 'De $(-3, 1)$ a $(4, 1)$', A: [-3, 1], B: [4, 1], r: 7, c: '4 - (-3)', e: { 1: 'Restaste sin el signo: −3 está al otro lado del cero.' } },
+      { q: 'De $(2, -3)$ a $(2, 5)$', A: [2, -3], B: [2, 5], r: 8, c: '5 - (-3)', e: { 2: 'Restaste sin el signo: −3 está debajo del cero.' } },
+      { q: 'De $(-2, -1)$ a $(3, 4)$', A: [-2, -1], B: [3, 4], r: 10, c: '5 + 5', e: { 5: 'Esa es solo una parte: falta el tramo de alto.' } }] },
+      'De $-3$ a 4 hay 7 cuadras; de $-3$ a 5, 8; y de $(-2, -1)$ a $(3, 4)$ hay 5 de lado y 5 de alto: 10 por las calles.',
+      'Por las calles se camina de lado y de alto: cuenta cada parte pasando por el cero y súmalas.'),
+    sol('Un lote rectangular tiene esquinas en $(-3, -2)$, $(5, -2)$, $(5, 4)$ y $(-3, 4)$, en metros. ¿Cuánto mide su área?',
+      ['El largo, de x = −3 a x = 5: $5 - (-3) =$ [[8]] m', 'El ancho, de y = −2 a y = 4: $4 - (-2) =$ [[6]] m', 'El área es $8 \\cdot 6 =$ [[48]] m²'], ['2', '28', '24'],
+      'Cada lado cruza el cero, así que se suman los dos tramos: 8 y 6. El área es 48 m². Restar sin el signo daría 2 y 2.',
+      'Mide un lado con las x y el otro con las y; si cruzan el cero, se suman los dos tramos.'),
+    err('Para ubicar el punto $(-2, 5)$, una persona hace:',
+      ['Empieza en el origen, $(0, 0)$', 'Sube 2 y camina 5 a la izquierda', 'Allí marca el punto'], 1,
+      ['Camina 2 a la izquierda y sube 5', 'Camina 2 a la derecha y sube 5', 'Baja 2 y camina 5 a la izquierda'],
+      'El primer número es x, de lado: 2 a la izquierda. El segundo es y, de alto: 5 hacia arriba. Al cambiar el orden quedó en $(-5, 2)$.',
+      '¿Qué dice el primer número del par: de lado o de alto?'),
+    opc('En un plano por cuadras, una tienda está en $(-2, 4)$ y una casa en $(5, 4)$. La distancia entre las dos es:',
+      ['3 cuadras', '7 cuadras', '11 cuadras', '9 cuadras'], 1,
+      'Están a la misma altura, y = 4: la distancia es $5 - (-2) = 7$ cuadras. 3 sale de restar sin el signo, $5 - 2$, y 11 de sumar también la altura.',
+      'Mira cuál coordenada es igual en los dos puntos y resta la otra con su signo.'),
+  ]);
+
+  return mundo('icf-ma-potencias', 'Potencias, Raíces y Plano', 'matematicas', [l1, l2, l3], [
+    ['icf-ma-potencias-1', 'La raíz cuadrada es el lado del cuadrado que tiene esa área.', x('patio-cuadrado', 'Un mural **cuadrado** se arma con **225** fichas, sin que sobre ni falte ninguna. Mueve el lado hasta que el mural quede justo.', { n: 225, max: 18, et: 'fichas' },
+      '$\\sqrt{225} = 15$, porque $15 \\cdot 15 = 225$.', 'Busca un número que por sí mismo dé 225; termina en 5.')],
+    ['icf-ma-potencias-1', 'Una raíz no exacta se encierra entre dos cuadrados conocidos.', x('raiz-bandera', 'Sin calculadora: ¿cuánto vale $\\sqrt{50}$, en décimas? Pon la bandera.', { n: 50, min: 5, max: 9, tol: 0.05 },
+      '$49 < 50 < 64$: $\\sqrt{50}$ está entre 7 y 8, muy cerca de 7. Como $7.1 \\cdot 7.1 = 50.41$, vale 7.1.', 'Busca los dos cuadrados exactos que encierran a 50.')],
+    ['icf-ma-potencias-1', 'Un número negativo al cuadrado también da positivo.', opc('Un número multiplicado por sí mismo da 64. Ese número puede ser:',
+      ['solo 8', '8 o −8', 'solo −8', '32'], 1, '$8 \\cdot 8 = 64$ y también $(-8)(-8) = 64$: hay dos números. 32 es la mitad, no la raíz.', 'Prueba con un número negativo: menos por menos da más.')],
+    ['icf-ma-potencias-2', 'Notación científica: un número entre 1 y 10 por una potencia de diez.', x('coma-cientifica', 'Una gota de agua pesa unos **0.00025** kg. Mueve el exponente para que sea el **mismo número**.', { m: '2.5', et: '0.00025', e: -4, lo: -8, hi: 8 },
+      '$0.00025 = 2.5 \\cdot 10^{-4}$: el punto corre cuatro lugares a la derecha.', 'Un número menor que 1 lleva exponente negativo.')],
+    ['icf-ma-potencias-2', 'Cada salto de × 10 suma uno al exponente.', x('saltos-de-diez', 'Una hormiga mide $10^{-2}$ m y una cancha, **100** m. ¿Cuántas veces más larga es la cancha? Salta desde la hormiga.', {
+      a: { t: 'cancha', e: 2, txt: '100 m' }, b: { t: 'hormiga', e: -2, txt: '10⁻² m' }, lo: -4, hi: 4 },
+      '$100 = 10^2$ y $10^2 \\div 10^{-2} = 10^4$: 4 saltos, diez mil veces.', 'Escribe 100 como potencia de diez y cuenta los saltos.')],
+    ['icf-ma-potencias-2', 'Al multiplicar potencias de diez se suman los exponentes.', opc('El producto $10^3 \\cdot 10^4$ es igual a:',
+      ['$10^{12}$', '$10^{7}$', '$100^{7}$', '$20^{7}$'], 1, 'Se juntan los ceros: tres más cuatro, $10^7$. Multiplicar los exponentes da $10^{12}$, que tiene demasiados ceros.', 'Escribe cuántos ceros tiene cada uno y júntalos.')],
+    ['icf-ma-potencias-3', 'Primero x, de lado; después y, de alto.', x('ubica-punto', 'Un mapa del tesoro tiene el origen en la cabaña. El pozo está en $(3, -5)$. Arrastra el punto hasta el pozo.', { P: [3, -5], et: 'pozo', otros: [{ t: 'árbol', P: [-5, 3] }] },
+      '3 a la derecha y 5 hacia abajo: $(3, -5)$. $(-5, 3)$ es el árbol.', 'El primer número va de lado y el segundo, de alto.')],
+    ['icf-ma-potencias-3', 'Con la misma x, la distancia es la resta de las y.', x('mide-tramo', 'Un ascensor va del punto A al punto B de un edificio dibujado en el plano. ¿Cuántos pisos recorre?', { A: [1, -4], B: [1, 3], et: ['A', 'B'], u: 'pisos' },
+      'Tienen la misma x: $3 - (-4) = 7$ pisos.', 'Cuenta desde la y de A hasta la y de B, pasando por el cero.')],
+    ['icf-ma-potencias-3', 'Moverse a la izquierda resta a la x; subir suma a la y.', opc('El punto $(2, -3)$ se mueve 4 unidades a la izquierda y 6 hacia arriba. Queda en:',
+      ['$(6, 3)$', '$(-2, 3)$', '$(-2, -9)$', '$(8, -7)$'], 1, '$(2 - 4, -3 + 6) = (-2, 3)$. Ir a la izquierda resta a la x y subir suma a la y.', 'Cambia la x con el movimiento de lado y la y con el de alto.')],
   ]);
 })());
 ;

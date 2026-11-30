@@ -17,9 +17,9 @@
     listo: s => s.e > 0,
     ok: (s, p) => p.base ** s.e === p.meta,
     sol: p => ({ e: Math.round(Math.log(p.meta) / Math.log(p.base)) }),
-    texto(p) { const e = this.solve(p).e; return `$${Array(e).fill(p.base).join(' \\cdot ')} = ${p.base}^{${e}} = ${p.meta}$`; },
+    texto(p) { const e = this.solve(p).e; return `$${Array(e).fill(p.base).join(' \\cdot ')} = ${p.base}^{${e}} = ${milT(p.meta)}$`; },
     alto: 130,
-    quieta: p => `<g class="xp-tok"><circle cx="40" cy="62" r="15"/><text x="40" y="67">1</text></g><text class="xp-tag" x="190" y="60">× ${p.base} en cada ronda</text><text class="xg-et" x="130" y="84">hasta ${p.meta}</text>`,
+    quieta: p => `<g class="xp-tok"><circle cx="40" cy="62" r="15"/><text x="40" y="67">1</text></g><text class="xp-tag" x="190" y="60">× ${p.base} en cada ronda</text><text class="xg-et" x="130" y="84">hasta ${mil(p.meta)}</text>`,
     cuadro(s, p, f) {
       const n = Math.max(1, s.e), k = Math.min(s.e, Math.floor(f * n + 0.001)), paso = Math.min(64, 290 / n);
       let h = '';

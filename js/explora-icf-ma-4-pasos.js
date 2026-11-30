@@ -34,11 +34,11 @@
   const caja = (v, K) => K.caja([150, 150], 22, v.a, v.b, v.c, 'fa') + K.t(270, 40, v.t || '', 'ta', 'middle');
 
   xpAmplia('icf-ma-medida-1', {
-    conecta: 'icf-ma-azar-1',
+    conecta: 'icf-ma-potencias-1',
     desde: [
       ['Desde cero: medir con palitos y cuadritos',
         xpMira('dibujo', '**Medir** es contar cuántas veces cabe una unidad. Para un borde la unidad es un palito; para una superficie, un cuadrito.', { dib: malla, v: { k: 0, lado: 0, uno: 0, t: '' }, alto: 180 }, [
-          ['En la lección de conteo viste que 3 filas por 2 columnas son 6 casillas.', {}],
+          ['En la lección de cuadrados viste que filas por columnas cuentan los cuadritos.', {}],
           ['Medir es contar cuántas veces cabe una unidad. Para un borde, un palito de 1 m.', { lado: 1 }],
           ['El lado de abajo mide 5 palitos: 5 metros.', { lado: 1, t: 'borde: metros' }],
           ['Para una superficie, la unidad es un cuadrito de 1 m por 1 m: un metro cuadrado.', { uno: 1, lado: 0, t: '1 m²' }],

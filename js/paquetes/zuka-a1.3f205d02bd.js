@@ -1485,6 +1485,11 @@ const WORLDS = (() => {
       ${D(64, 40, 1.8, TEAL)}${A(64, 32, 100, 32, TEAL, .9)}${T(82, 28, '+ 3', TEAL, 5.5)}
       ${L('M58 52h44v8H58z', INK, .8)}${F('M58 52h33v8H58z', TEAL, .3)}${L('M69 52v8M80 52v8M91 52v8', INK, .5)}
       ${T(30, 44, '−2', INK, 8)}${T(132, 44, '¾', TEAL, 9)}`) },
+    'icf-ma-potencias': { name: 'Potencias, Raíces y Plano', art: plate('icf-ma-potencias', TEAL, `
+      ${L('M48 22h30v30H48z', INK, .9)}${F('M48 22h30v30H48z', TEAL, .22)}${L('M58 22v30M68 22v30M48 32h30M48 42h30', INK, .45)}
+      ${T(63, 64, '√9 = 3', TEAL, 6)}
+      ${L('M86 46h28M100 24v36', INK, .8)}${D(108, 34, 2, TEAL)}${L('M100 34h8M108 34v12', TEAL, .7)}
+      ${T(30, 42, 'x²', INK, 9)}${T(132, 44, '10⁶', TEAL, 7)}`) },
     'icf-ma-proporcion': { name: 'Proporciones y Porcentajes', art: plate('icf-ma-proporcion', TEAL, `
       ${L('M50 24h60v12H50z', INK, 1)}${F('M50 24h24v12H50z', TEAL, .4)}${L('M74 24v12', TEAL, 1.3)}${L('M50 50h60v12H50z', INK, .8)}${F('M50 50h36v12H50z', TEAL, .25)}${L('M86 50v12', TEAL, 1)}
       ${T(62, 45, '40 %', TEAL, 6)}${T(98, 45, '60 %', INK, 6)}${T(28, 42, '2 : 3', INK, 8)}${T(134, 42, '× 1.25', TEAL, 7)}`) },
