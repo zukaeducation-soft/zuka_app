@@ -1,0 +1,985 @@
+% Capítulo «Materia y mezclas» (mundo icf-cn-materia de la app). Libro 4, Ciencias Naturales.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+% Comando local: \icfcnmateriaC escribe «°C».
+\providecommand{\icfcnmateriaC}{\ensuremath{{}^{\circ}\mathrm{C}}}
+\capitulo{Materia\\y mezclas}{%
+  \lista{4.1}{Estados y propiedades}
+  \lista{4.2}{Mezclas y separación}
+  \lista{4.3}{Solubilidad}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % tres cajas de partículas
+    \draw[zazul,line width=.6pt] (0,22) rectangle (22,44); \draw[zazul,line width=.6pt] (29,22) rectangle (51,44); \draw[zazul,line width=.6pt] (58,22) rectangle (80,44);
+    \foreach \i in {0,...,4}{\foreach \j in {0,...,4}{\fill[zazul!70] (3.4+3.8*\i,25.4+3.8*\j) circle (1.4);}}
+    \foreach \p in {(32,25),(35.5,25.4),(39,25),(42.6,25.3),(46.2,25),(33.6,28.4),(37.2,28.8),(40.8,28.3),(44.5,28.6),(48,28.2),(31.8,31.9),(35.4,32.3),(39.3,31.8),(43,32.2),(46.8,31.7),(34,35.6),(38,35.4),(42,35.9)}{\fill[zverde!80] \p circle (1.4);}
+    \foreach \p/\a in {(62,40)/30,(73,39)/200,(66,30)/120,(76,27)/-40,(61,26)/60,(70,34)/250}{\fill[zcoral!80] \p circle (1.4); \draw[zcoral,line width=.4pt,-{Stealth[length=1mm]}] \p -- ++(\a:4);}
+    \node[font=\zsf\scriptsize,text=znoche] at (11,18.5) {sólido}; \node[font=\zsf\scriptsize,text=znoche] at (40,18.5) {líquido}; \node[font=\zsf\scriptsize,text=znoche] at (69,18.5) {gas};
+    % curva de calentamiento
+    \draw[ztinta,line width=.5pt] (0,0)--(80,0);
+    \draw[zambar,line width=1pt] (0,2)--(12,7)--(26,7)--(44,13)--(70,13)--(80,16);
+    \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (19,7.3) {se funde};
+    \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (57,13.3) {hierve};
+  \end{tikzpicture}}{%
+  Todo lo que se puede tocar, pesar o embotellar es materia: el agua del vaso, el aire de una llanta, la sal de la cocina, el
+  acero de un puente. Este capítulo trata de cómo está hecha la materia, de cómo se reconoce una sustancia y de cómo se separan
+  las mezclas, que son casi todo lo que usamos.
+
+  Primero verá el modelo de partículas, que explica con una sola idea por qué existen sólidos, líquidos y gases, por qué la
+  temperatura se queda quieta mientras el hielo se derrite y por qué el aceite flota. Después aprenderá a distinguir elementos,
+  compuestos y mezclas, y a escoger el método para separar cada mezcla según la propiedad en que se diferencian sus
+  componentes. Al final estudiará las disoluciones: cuánto soluto cabe en un solvente, cómo cambia eso con la temperatura y
+  cómo leer una curva de solubilidad.
+
+  En el examen estas preguntas vienen casi siempre con un montaje de laboratorio, una tabla o una gráfica. Piden reconocer qué
+  propiedad se aprovecha, leer un tramo plano o una curva y decidir qué se puede concluir de los datos. Por eso aquí cada idea
+  viene con su experimento, sus unidades y sus trampas.}
+
+% =====================================================================
+\seccion{Estados y propiedades}
+\begin{entrada}
+\begin{repaso}
+  \item Unidades de volumen: $1\ \text{L} = 1\,000\ \text{mL}$ y $1\ \text{mL} = 1\ \text{cm}^3$.
+  \item Unidades de masa: $1\ \text{kg} = 1\,000\ \text{g}$.
+  \item Despejar en una fórmula de la forma $a = b/c$.
+  \item Leer una gráfica de línea con dos ejes.
+\end{repaso}
+\introduccion Saque de la nevera un vaso con agua y hielo y déjelo en la mesa. En pocos minutos el vidrio se cubre por fuera de
+gotitas, aunque no tiene ningún hueco por donde el agua pueda salir. ¿De dónde vienen esas gotas? La respuesta está en el aire,
+que lleva agua invisible, y en una idea que explica casi todo lo que estudiará en este capítulo: la materia está hecha de
+partículas en movimiento.
+\begin{center}\itshape ¿Qué cambia, y qué no, cuando una sustancia pasa de un estado a otro?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.1 de Ciencias Naturales. En la app miras las partículas de cada estado, lees tramos planos y calculas
+densidades; aquí están el modelo de partículas completo, los seis cambios de estado, el calor latente y la evaporación.}
+
+\tema{La materia y sus partículas} Materia es todo lo que tiene masa y ocupa un lugar en el espacio. La luz, el sonido o el
+calor no son materia: son formas de energía. Para explicar cómo se comporta la materia, la ciencia usa un modelo.
+
+\begin{definicion}{Modelo de partículas de la materia}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item Toda la materia está formada por partículas muy pequeñas (átomos o moléculas), con espacio vacío entre ellas.
+  \item Las partículas se mueven sin parar; cuanto mayor es la temperatura, más rápido se mueven.
+  \item Entre las partículas hay fuerzas de atracción, más fuertes cuanto más cerca están.
+\end{itemize}
+Al cambiar de estado no cambian las partículas ni su tamaño: cambian su movimiento y la distancia entre ellas.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x in {0,14,28}{\draw[zazul,line width=.5pt] (\x,0) rectangle ++(12,12);}
+  \foreach \i in {0,...,3}{\foreach \j in {0,...,3}{\fill[zazul!70] (1.8+2.8*\i,1.8+2.8*\j) circle (1.1);}}
+  \foreach \p in {(15.7,1.5),(18.5,1.7),(21.3,1.4),(24.2,1.6),(16.4,4.3),(19.3,4.5),(22.2,4.2),(24.6,4.6),(15.8,7.1),(18.9,7.3),(21.9,7)}{\fill[zverde!80] \p circle (1.1);}
+  \foreach \p/\a in {(30.5,9.5)/20,(37.5,10)/220,(33,5)/130,(38,2.5)/-30,(30,2)/80}{\fill[zcoral!80] \p circle (1.1); \draw[zcoral,line width=.3pt,-{Stealth[length=.8mm]}] \p -- ++(\a:2.6);}
+  \node[font=\zsf\tiny,text=znoche] at (6,-2.5) {sólido}; \node[font=\zsf\tiny,text=znoche] at (20,-2.5) {líquido}; \node[font=\zsf\tiny,text=znoche] at (34,-2.5) {gas};
+\end{tikzpicture}}{Las mismas partículas en los tres estados: en fila y vibrando, juntas y deslizándose, separadas y libres.}
+
+\tema{Los tres estados} Con el modelo se explican las propiedades de cada estado (figura 4.1.1).
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|lll@{}}\toprule
+ & Sólido & Líquido & Gas \\ \midrule
+Partículas & muy juntas, en orden & juntas, en desorden & muy separadas \\
+Movimiento & vibran en su sitio & se deslizan & se mueven libres \\
+Forma & propia & la del recipiente & la del recipiente \\
+Volumen & propio & propio & llena el recipiente \\
+¿Se comprime? & casi nada & casi nada & sí, mucho \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{La jeringa tapada}
+Se llenan dos jeringas, una con aire y otra con agua, se les tapa la punta con el dedo y se empuja el émbolo. El de aire baja
+bastante; el de agua casi no se mueve. Explique la diferencia con el modelo de partículas.
+
+\solucion En el aire las partículas están muy separadas: entre ellas hay mucho espacio vacío, y al empujar se acercan; por eso
+el gas se comprime. En el agua las partículas ya están juntas, casi tocándose, y no queda espacio para acercarlas más. La
+cantidad de partículas no cambia en ninguna de las dos jeringas: en la de aire solo se redujo el espacio entre ellas. \fin
+\end{ejemplo}
+
+\tema{Propiedades de la materia} Para describir y reconocer una sustancia se usan sus propiedades. No todas sirven para lo
+mismo.
+
+\begin{definicion}{Propiedades extensivas e intensivas}
+Una propiedad es \textbf{extensiva} (o general) si depende de la cantidad de materia: masa, volumen, longitud. Es
+\textbf{intensiva} (o específica) si no depende de la cantidad: densidad, temperatura de fusión, temperatura de ebullición,
+color, olor, dureza. Solo las propiedades intensivas sirven para identificar una sustancia.
+\end{definicion}
+
+\begin{ejemplo}{¿Sirve para identificar?}
+Clasifique como extensiva o intensiva: (a) la masa de una moneda; (b) la temperatura a la que hierve el alcohol; (c) el
+volumen de agua de una piscina; (d) la densidad del cobre; (e) el color amarillo del azufre.
+
+\solucion (a) Extensiva: dos monedas pesan el doble. (b) Intensiva: un litro de alcohol y una gota hierven a la misma
+temperatura. (c) Extensiva. (d) Intensiva: un alambre y un lingote de cobre tienen la misma densidad. (e) Intensiva. Con la masa
+o el volumen no se puede saber qué es algo; con la densidad o el punto de ebullición sí. \fin
+\end{ejemplo}
+
+\tema{La densidad} Un kilogramo de plumas y un kilogramo de hierro tienen la misma masa, pero las plumas ocupan muchísimo más
+espacio. La densidad compara la masa con el espacio que ocupa.
+
+\begin{definicion}{Densidad}
+La \textbf{densidad} $\rho$ (ro) de una sustancia es su masa por unidad de volumen:
+\[ \rho = \frac{m}{V} . \]
+En el laboratorio se usa g/cm$^3$ (igual a g/mL); en el SI, kg/m$^3$. Como $1\ \text{g/cm}^3 = 1\,000\ \text{kg/m}^3$, el agua
+tiene $\rho = 1.00\ \text{g/cm}^3 = 1\,000\ \text{kg/m}^3$. Un objeto flota en un líquido si su densidad es menor que la del
+líquido y se hunde si es mayor.
+\end{definicion}
+
+\begin{center}\zsf\small
+\begin{tabular}{@{}lc@{\qquad}lc@{\qquad}lc@{}}\toprule
+Sustancia & $\rho$ (g/cm$^3$) & Sustancia & $\rho$ (g/cm$^3$) & Sustancia & $\rho$ (g/cm$^3$) \\ \midrule
+aire & 0.0012 & agua & 1.00 & hierro & 7.87 \\
+etanol & 0.79 & miel & 1.42 & plata & 10.5 \\
+aceite & 0.92 & aluminio & 2.70 & mercurio & 13.6 \\
+hielo & 0.92 & vidrio & 2.5 & oro & 19.3 \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{¿De qué es el anillo?}
+Un anillo plateado tiene una masa de $26.25$~g. Al echarlo en una probeta con $30.0$~mL de agua, el nivel sube a $32.5$~mL.
+¿De qué metal puede ser?
+
+\solucion El volumen del anillo es el agua que desplaza: $32.5 - 30.0 = 2.5$~mL $= 2.5\ \text{cm}^3$. Entonces
+\[ \rho = \frac{26.25\ \text{g}}{2.5\ \text{cm}^3} = 10.5\ \text{g/cm}^3 , \]
+que coincide con la plata de la tabla. Si fuera de oro, ese mismo volumen tendría una masa de $19.3 \times 2.5 \approx 48$~g. La
+densidad es intensiva: sirve para identificar el metal sin importar el tamaño del anillo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!45] (0,0) rectangle (16,8); \fill[zhielo!45] (0,8) rectangle (16,18); \fill[zambar!15] (0,18) rectangle (16,26);
+  \draw[ztinta,line width=.6pt] (0,30)--(0,0)--(16,0)--(16,30);
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (17,4) {miel $1.42$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (17,13) {agua $1.00$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (17,22) {aceite $0.92$};
+  \fill[zviol!70] (5,9.6) circle (1.6); \node[font=\zsf\tiny,text=zviol,anchor=south] at (5,11.2) {uva};
+  \fill[zambar!80!black] (10,26.4) rectangle (14,28.4); \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (12,28.5) {corcho};
+  \fill[zgris] (9,0.4) rectangle (14,1.4); \node[font=\zsf\tiny,text=white] at (11.5,3.4) {};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (17,-1.5) {tornillo al fondo};
+\end{tikzpicture}}{Una columna de densidades: cada líquido y cada objeto queda donde su densidad lo pone.}
+
+\begin{ejemplo}{Cuánto pesa un litro y cuánto ocupa un kilo}
+(a) ¿Qué masa tiene $1$~L de aceite de cocina? (b) ¿Qué volumen ocupa $1$~kg de hielo? Compárelo con el de $1$~kg de agua
+líquida.
+
+\solucion (a) Despejando $m = \rho\,V = 0.92\ \text{g/cm}^3 \times 1\,000\ \text{cm}^3 = 920$~g: un litro de aceite tiene
+menos masa que un litro de agua, y por eso el aceite flota (figura 4.1.2). (b) $V = m/\rho = 1\,000 \div 0.92 \approx
+1\,087\ \text{cm}^3$, mientras que $1$~kg de agua ocupa $1\,000\ \text{cm}^3$. Al congelarse, el agua aumenta su volumen cerca de
+un $9\,\%$ con la misma masa. El agua es una rareza: en casi todas las sustancias el sólido es más denso que el líquido. \fin
+\end{ejemplo}
+
+\tema{Los cambios de estado} Al calentar o enfriar una sustancia, sus partículas ganan o pierden energía y la sustancia puede
+pasar de un estado a otro. Cada cambio tiene su nombre (figura 4.1.3).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!12,font=\zsf\tiny,minimum width=11mm,minimum height=5mm] (S) at (0,0) {sólido};
+  \node[draw=zverde,fill=zverde!12,font=\zsf\tiny,minimum width=11mm,minimum height=5mm] (L) at (32,0) {líquido};
+  \node[draw=zcoral,fill=zcoral!12,font=\zsf\tiny,minimum width=11mm,minimum height=5mm] (G) at (16,26) {gas};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([yshift=1mm]S.east)--([yshift=1mm]L.west) node[midway,above,font=\zsf\tiny,text=ztinta] {fusión};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([yshift=-1mm]L.west)--([yshift=-1mm]S.east) node[midway,below,font=\zsf\tiny,text=ztinta] {solidificación};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([xshift=1mm]L.north)--([xshift=2mm]G.south east) node[midway,right,font=\zsf\tiny,text=ztinta] {vaporización};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([xshift=-1mm]G.south east)--([xshift=-2mm]L.north) node[midway,left,font=\zsf\tiny,text=ztinta,xshift=1mm,yshift=-1mm] {condens.};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([xshift=-1mm]S.north)--([xshift=-2mm]G.south west) node[midway,left,font=\zsf\tiny,text=ztinta] {sublimación};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] ([xshift=1mm]G.south west)--([xshift=2mm]S.north) node[midway,right,font=\zsf\tiny,text=ztinta,xshift=-1mm,yshift=-1mm] {depos.};
+\end{tikzpicture}}{Los seis cambios de estado. Los de ida (hacia el gas) absorben energía; los de vuelta la liberan.}
+
+Fusión (sólido a líquido), solidificación (líquido a sólido), vaporización (líquido a gas), condensación (gas a líquido),
+sublimación (sólido a gas, sin pasar por líquido) y deposición o sublimación inversa (gas a sólido). Son \textbf{cambios
+físicos}: la sustancia sigue siendo la misma. En un \textbf{cambio químico}, como quemar papel u oxidar un clavo, se forman
+sustancias nuevas.
+
+\begin{ejemplo}{Ponerle nombre al cambio}
+Diga qué cambio ocurre: (a) el «hielo seco» (dióxido de carbono sólido) suelta humo y se va achicando sin dejar charco; (b) en
+una mañana muy fría de páramo aparece escarcha sobre el pasto; (c) el espejo del baño se empaña durante la ducha; (d) una vela
+encendida gotea cera que se endurece en la mesa; (e) se quema una hoja de papel.
+
+\solucion (a) Sublimación. (b) Deposición: el vapor de agua del aire pasa directo a hielo. (c) Condensación: el vapor toca el
+vidrio frío y pasa a líquido. (d) Fusión cerca de la llama y solidificación en la mesa. (e) No es un cambio de estado: es un
+cambio químico, porque se forman ceniza, dióxido de carbono y vapor de agua, sustancias distintas del papel. \fin
+\end{ejemplo}
+
+El «humo» blanco del hielo seco, como la nube que sale de una olla, no es gas: son gotitas de agua líquida que se forman cuando
+el vapor del aire se enfría. El vapor de agua es invisible.
+
+\tema{La curva de calentamiento} Si se calienta un sólido puro con una llama pareja y se anota la temperatura cada minuto, la
+gráfica tiene tramos que suben y tramos planos. Los planos son los cambios de estado.
+
+\begin{propiedad}{La temperatura no sube durante un cambio de estado}
+Mientras una sustancia pura cambia de estado a presión constante, su temperatura no cambia: la energía que recibe se usa en
+separar las partículas, venciendo las fuerzas entre ellas, y no en hacerlas moverse más rápido. La energía que necesita una masa
+$m$ para cambiar de estado es
+\[ Q = m\,L , \]
+donde $L$ es el \textbf{calor latente} de ese cambio. Para el agua: fusión, $L_f = 334$~J/g; vaporización, $L_v = 2\,260$~J/g.
+Para calentar el agua líquida sin cambiar de estado se usa $Q = m\,c\,\Delta T$, con $c = 4.18$~J/(g$\cdot$\icfcnmateriaC).
+\end{propiedad}
+
+\begin{ejemplo}{Identificar una sustancia por su curva}
+Se calienta un sólido blanco y se obtiene la curva de la figura 4.1.4. (a) ¿A qué temperaturas se funde y hierve? (b) ¿En qué
+estado está en cada tramo? (c) Con la tabla, ¿qué sustancia es?
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Sustancia & Fusión (\icfcnmateriaC) & Ebullición (\icfcnmateriaC) \\ \midrule
+agua & 0 & 100 \\ etanol & $-114$ & 78 \\ naftaleno & 80 & 218 \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion (a) Los tramos planos están en $80$ y $218$~\icfcnmateriaC: allí se funde y hierve. (b) De $0$ a $4$~min, sólido; de
+$4$ a $9$~min, sólido y líquido juntos; de $9$ a $16$~min, líquido; de $16$ a $28$~min, líquido y gas; después, gas.
+(c) Naftaleno. Observe que el tramo de ebullición ($12$~min) es más del doble de largo que el de fusión ($5$~min): separar
+del todo las partículas para formar un gas cuesta mucha más energía que soltarlas para formar un líquido. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=3.5mm,y=.15mm]
+  \foreach \v in {0,50,100,150,200,250}{\draw[zlinea,line width=.3pt] (0,\v)--(31,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.2,\v) {\v};}
+  \foreach \t in {0,4,9,16,28}{\draw[zlinea,line width=.2pt,dashed] (\t,0)--(\t,250); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-3) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(31.5,0); \draw[ztinta,line width=.5pt] (0,0)--(0,275);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,275) {$T$ (\icfcnmateriaC)}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (31.6,0) {$t$ (min)};
+  \draw[zambar,line width=1.1pt] (0,20)--(4,80)--(9,80)--(16,218)--(28,218)--(30,250);
+  \node[font=\zsf\tiny,text=zazul] at (1.2,75) {sólido};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (6.5,82) {sólido + líquido};
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (12.8,135) {líquido};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (22,220) {líquido + gas};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (29,250) {gas};
+\end{tikzpicture}}{Curva de calentamiento del ejemplo 6. Los tramos planos son los cambios de estado; los que suben, el calentamiento
+de un solo estado.}
+
+\begin{ejemplo}{Cuánta energía cuesta el tramo plano}
+¿Cuánta energía hace falta para convertir $50$~g de hielo a $0$~\icfcnmateriaC\ en agua a $20$~\icfcnmateriaC?
+
+\solucion Hay dos pasos. Fundir el hielo, sin cambiar la temperatura: $Q_1 = m\,L_f = 50 \times 334 = 16\,700$~J. Calentar el
+agua de $0$ a $20$~\icfcnmateriaC: $Q_2 = m\,c\,\Delta T = 50 \times 4.18 \times 20 = 4\,180$~J. En total,
+\[ Q = 16\,700 + 4\,180 = 20\,880\ \text{J} \approx 21\ \text{kJ}. \]
+Fundir el hielo cuesta cuatro veces más que calentar después el agua $20$ grados. Por eso un trozo de hielo enfría tanto una
+bebida: absorbe mucha energía sin calentarse. \fin
+\end{ejemplo}
+
+\tema{Evaporar no es hervir} Las dos son vaporizaciones, pero ocurren de manera distinta.
+
+\begin{definicion}{Evaporación y ebullición}
+La \textbf{evaporación} ocurre solo en la superficie del líquido y a cualquier temperatura: las partículas más rápidas de la
+superficie escapan al aire. La \textbf{ebullición} ocurre en todo el líquido, con burbujas de vapor que se forman adentro, y solo
+a una temperatura fija, el \textbf{punto de ebullición}, que depende de la presión: a menor presión, menor punto de ebullición.
+\end{definicion}
+
+Al nivel del mar el agua hierve a $100$~\icfcnmateriaC; en una ciudad a unos $2\,600$~m de altura, donde la presión del aire es
+menor, hierve cerca de $92$~\icfcnmateriaC. Una olla a presión hace lo contrario: aumenta la presión y el agua hierve cerca de
+$120$~\icfcnmateriaC, por eso cocina más rápido. Como en la evaporación se van las partículas más rápidas, el líquido que queda
+se enfría: así funciona el sudor.
+
+\begin{ejemplo}{Un experimento de evaporación}
+Un grupo pone $100$~mL de agua en un plato ancho y $100$~mL en un vaso angosto, uno al lado del otro en la misma ventana. A las
+$24$~h el plato tiene $58$~mL y el vaso $95$~mL. (a) ¿Qué variable se cambió y cuáles se controlaron? (b) ¿Qué se concluye?
+(c) ¿Hirvió el agua?
+
+\solucion (a) Se cambió el área de la superficie del agua; se controlaron la cantidad inicial, el lugar (misma temperatura y
+corriente de aire) y el tiempo. (b) El plato perdió $42$~mL y el vaso solo $5$~mL: a mayor superficie, mayor evaporación,
+porque la evaporación ocurre por la superficie. (c) No: el agua estuvo a temperatura ambiente todo el tiempo. Se fue por
+evaporación, sin burbujas ni punto fijo de temperatura. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo identificar una sustancia pura}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mida propiedades intensivas: densidad ($\rho = m/V$), temperatura de fusión y de ebullición.
+  \item Para la densidad de un sólido irregular, mida su volumen por el agua que desplaza en una probeta.
+  \item Busque los tramos planos de la curva de calentamiento: dan los puntos de fusión y de ebullición.
+  \item Compare los valores con una tabla. Si la temperatura no se queda quieta al cambiar de estado, no es una sustancia pura.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las gotas en el vaso frío de la introducción vienen del vapor de agua del aire, que se condensa al tocar el vidrio frío.
+  \item Una mezcla, como el agua con sal, no tiene un tramo plano perfecto: hierve en un intervalo y por encima de
+    $100$~\icfcnmateriaC. Por eso los tramos planos sirven para saber si algo es puro.
+  \item Como el hielo es menos denso que el agua, los lagos se congelan de arriba hacia abajo. La capa de hielo aísla el agua de
+    abajo, donde la vida sigue.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un estudiante calienta $100$~g de un sólido puro con una llama pareja y observa un tramo plano a $60$~\icfcnmateriaC\ que dura
+$5$~min. Si repite el experimento con $200$~g del mismo sólido y la misma llama, lo más probable es que observe un tramo plano
+\par\vspace{2mm}
+\opc{A}{a $60$~\icfcnmateriaC\ que dura unos $10$~min.}
+\opc{B}{a $120$~\icfcnmateriaC\ que dura $5$~min.}
+\opc{C}{a $60$~\icfcnmateriaC\ que dura $5$~min.}
+\opc{D}{a $30$~\icfcnmateriaC\ que dura $10$~min.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El punto de fusión es intensivo: no cambia con la masa. La energía para fundir,
+  $Q = m\,L$, sí: el doble de masa necesita el doble de energía y, con la misma llama, el doble de tiempo.}
+\trampa{zcoral}{\textbf{B} trata la temperatura de fusión como si fuera extensiva.}
+\trampa{zcoral}{\textbf{C} acierta la temperatura pero olvida que hay que fundir el doble de sólido.}
+\trampa{zcoral}{\textbf{D} cambia la temperatura de fusión, que es una propiedad de la sustancia.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la tabla de densidades de esta sección.}
+\begin{probs}
+  \item ¿Qué volumen ocupan $54$~g de aluminio? \res{$54 \div 2.70 = 20\ \text{cm}^3$.}
+  \item Un cubo de $2$~cm de lado tiene una masa de $63$~g. ¿De qué metal puede ser? \res{$63 \div 8 \approx 7.9\ \text{g/cm}^3$: hierro.}
+  \item ¿Qué masa tienen $250\ \text{cm}^3$ de mercurio? \res{$250 \times 13.6 = 3\,400$~g $= 3.4$~kg.}
+  \item ¿Qué masa tienen $500$~mL de etanol? \res{$500 \times 0.79 = 395$~g.}
+  \item Exprese $0.92\ \text{g/cm}^3$ en kg/m$^3$. \res{$920\ \text{kg/m}^3$.}
+  \item Un objeto de $30$~g ocupa $40\ \text{cm}^3$. ¿Flota o se hunde en agua? \res{$\rho = 0.75\ \text{g/cm}^3 < 1$: flota.}
+\end{probs}
+\grupo{En los problemas 7 a 12 diga qué cambio de estado ocurre.}
+\begin{probs}
+  \item La ropa tendida se seca al sol. \res{Vaporización (evaporación).}
+  \item En una noche helada se forma escarcha en la ventana de un carro. \res{Deposición (sublimación inversa).}
+  \item El hierro fundido se endurece en un molde. \res{Solidificación.}
+  \item Unas bolas de naftalina se achican en el armario sin dejar líquido. \res{Sublimación.}
+  \item Se forman gotas en la tapa de una olla. \res{Condensación.}
+  \item Un helado se vuelve líquido en el plato. \res{Fusión.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use la curva de calentamiento de una sustancia X.}
+{\centering\begin{tikzpicture}[x=3mm,y=.3mm]
+  \foreach \v in {-30,-10,10,30,50,70}{\draw[zlinea,line width=.3pt] (0,\v)--(19.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \t in {0,2,...,18}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-31) {\t};}
+  \draw[ztinta,line width=.5pt] (0,-30)--(19.6,-30); \draw[ztinta,line width=.5pt] (0,-30)--(0,78);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,78) {$T$ (\icfcnmateriaC)}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (16,-48) {$t$ (min)};
+  \draw[zambar,line width=1pt] (0,-30)--(2,-10)--(6,-10)--(9,50)--(17,50)--(19,70);
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuál es el punto de fusión de X? \res{$-10$~\icfcnmateriaC.}
+  \item ¿Cuál es su punto de ebullición? \res{$50$~\icfcnmateriaC.}
+  \item ¿En qué estado está X entre los minutos $6$ y $9$? \res{Líquido.}
+  \item ¿Qué hay en el recipiente entre los minutos $10$ y $15$? \res{Líquido y gas a la vez: X está hirviendo.}
+  \item ¿Qué cambio necesita más energía, fundir o hervir? ¿Cómo lo sabe? \res{Hervir: con la misma llama, su tramo plano dura $8$~min y el de fusión $4$~min.}
+  \item Si se enfría X gaseosa, ¿a qué temperatura empieza a condensarse? \res{A $50$~\icfcnmateriaC, la misma temperatura a la que hierve.}
+\end{probs}
+\grupo{En los problemas 19 a 22 use, para el agua, $L_f = 334$~J/g, $L_v = 2\,260$~J/g y $c = 4.18$~J/(g$\cdot$\icfcnmateriaC).}
+\begin{probs}
+  \item ¿Cuánta energía funde $20$~g de hielo a $0$~\icfcnmateriaC? \res{$20 \times 334 = 6\,680$~J.}
+  \item ¿Cuánta energía calienta $100$~g de agua de $20$ a $100$~\icfcnmateriaC? \res{$100 \times 4.18 \times 80 = 33\,440$~J.}
+  \item ¿Cuánta energía convierte en vapor $10$~g de agua a $100$~\icfcnmateriaC? \res{$10 \times 2\,260 = 22\,600$~J.}
+  \item ¿Cuántas veces más energía cuesta vaporizar $10$~g de agua que fundir $10$~g de hielo? \res{$2\,260 \div 334 \approx 6.8$ veces.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una probeta tiene $40.0$~mL de agua. Al echar una piedra de $30$~g, el nivel sube a $52.0$~mL. Halle la densidad de la piedra. \res{$30 \div 12 = 2.5\ \text{g/cm}^3$.}
+  \item El hielo ($0.92\ \text{g/cm}^3$) flota en el agua de mar ($1.03\ \text{g/cm}^3$). ¿Qué fracción de un iceberg queda bajo el agua? \res{$0.92 \div 1.03 \approx 0.89$: cerca del $89\,\%$.}
+  \item ¿Por qué los fríjoles se ablandan más rápido en una olla a presión? \res{La presión mayor sube el punto de ebullición del agua (cerca de $120$~\icfcnmateriaC) y se cocinan a más temperatura.}
+  \item Se dejan tres frascos destapados con $50$~g de alcohol a $15$, $25$ y $35$~\icfcnmateriaC; en una hora pierden $2$, $4$ y $7$~g. Diga la variable independiente, la dependiente y la conclusión. \res{Independiente: la temperatura; dependiente: la masa evaporada. A mayor temperatura, más evaporación.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En la curva de enfriamiento de un líquido puro aparece un tramo horizontal a $60$~\icfcnmateriaC. Ese tramo indica que
+    \abcd{la sustancia se está solidificando}{la sustancia dejó de perder energía}{la sustancia es una mezcla}{las partículas dejaron de moverse}
+    \res{A. La temperatura se queda quieta mientras cambia de estado; la energía sigue saliendo.}
+  \item Un gas se comprime con facilidad y un líquido casi no, porque en el gas
+    \abcd{las partículas son más pequeñas}{hay mucho espacio entre las partículas}{las partículas no tienen masa}{las partículas están quietas}
+    \res{B. Al comprimir se reduce el espacio entre partículas, no su tamaño.}
+  \item Un cubo de $10$~g flota en el agua y se hunde en el etanol. Su densidad puede ser
+    \abcd{$0.6\ \text{g/cm}^3$}{$0.9\ \text{g/cm}^3$}{$1.2\ \text{g/cm}^3$}{$13\ \text{g/cm}^3$}
+    \res{B. Debe estar entre $0.79$ y $1.00\ \text{g/cm}^3$.}
+  \item Al untarse alcohol en la mano se siente frío porque
+    \abcd{el alcohol está más frío que el aire}{al evaporarse se lleva energía de la piel}{el alcohol reacciona con la piel}{el alcohol se solidifica}
+    \res{B. Se escapan las partículas más rápidas y para eso toman energía de la piel.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué los peces de un lago sobreviven a un invierno en que la superficie se congela? \res{El hielo, menos denso, flota y forma una capa que aísla el agua de abajo, que sigue líquida.}
+  \item ¿Es lo mismo el vapor de agua que la nube blanca que sale de una olla? \res{No. El vapor es invisible; la nube son gotitas de agua líquida que se forman cuando el vapor se enfría en el aire.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Mezclas y separación}
+\begin{entrada}
+\begin{repaso}
+  \item Densidad, punto de fusión y punto de ebullición (sección 4.1).
+  \item Porcentajes: la parte entre el todo, por $100$.
+  \item Cambios físicos y químicos (sección 4.1).
+\end{repaso}
+\introduccion El agua que sale por la llave de una casa en la ciudad empezó como agua de río, con hojas, arena, barro, bacterias
+y sales disueltas. En una planta de potabilización pasa por rejas, tanques donde el barro se asienta y lechos de arena que
+la filtran, y al final recibe cloro. Cada paso aprovecha una diferencia entre el agua y lo que trae. Pero ningún paso quita las
+sales disueltas: por eso el agua de la llave no es una sustancia pura, y no hace falta que lo sea.
+\begin{center}\itshape ¿Cómo se separa lo que está mezclado?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.2 de Ciencias Naturales. En la app clasificas mezclas, escoges el aparato de cada separación y ordenas los
+pasos; aquí están las definiciones, los montajes dibujados, la cromatografía y la conservación de la masa.}
+
+\tema{Sustancias puras} Una sustancia pura tiene una composición fija y propiedades fijas: el agua destilada siempre hierve a
+$100$~\icfcnmateriaC\ al nivel del mar y siempre tiene la misma densidad.
+
+\begin{definicion}{Elemento y compuesto}
+Una \textbf{sustancia pura} está formada por un solo tipo de partícula. Es un \textbf{elemento} si está hecha de un solo tipo
+de átomo (oxígeno, hierro, oro) y no se puede descomponer en sustancias más simples. Es un \textbf{compuesto} si está hecha de
+átomos de dos o más elementos \emph{unidos químicamente} en una proporción fija (agua, H$_2$O; sal, NaCl); solo se separa en sus
+elementos con un cambio químico.
+\end{definicion}
+
+\tema{Mezclas} En una mezcla hay dos o más sustancias juntas, pero no unidas: cada una conserva sus propiedades, y las
+proporciones pueden variar. El agua con azúcar puede estar más o menos dulce, y sigue siendo agua con azúcar.
+
+\begin{definicion}{Mezcla homogénea y heterogénea}
+Una \textbf{mezcla} reúne dos o más sustancias que conservan sus propiedades y se pueden separar por métodos físicos. Es
+\textbf{homogénea} (o disolución) si se ve igual en todas sus partes, incluso al microscopio: aire, agua salada, bronce. Es
+\textbf{heterogénea} si se distinguen sus componentes: granito, agua con arena, ensalada.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    caja/.style={draw=#1,fill=#1!12,font=\zsf\scriptsize,text=znoche,rounded corners=1pt,inner sep=1.6mm,align=center}]
+  \node[caja=znoche] (M) at (60,30) {\textbf{Materia}};
+  \node[caja=zazul] (P) at (28,17) {\textbf{Sustancias puras}\\composición fija};
+  \node[caja=zverde] (X) at (92,17) {\textbf{Mezclas}\\se separan por métodos físicos};
+  \node[caja=zazul] (E) at (10,0) {Elementos\\O$_2$, Fe, Au};
+  \node[caja=zazul] (C) at (44,0) {Compuestos\\H$_2$O, NaCl, CO$_2$};
+  \node[caja=zverde] (O) at (76,0) {Homogéneas\\aire, agua salada};
+  \node[caja=zverde] (T) at (110,0) {Heterogéneas\\granito, agua y arena};
+  \foreach \a/\b in {M/P,M/X,P/E,P/C,X/O,X/T}{\draw[ztinta,line width=.5pt] (\a.south)--(\b.north);}
+\end{tikzpicture}}{Cómo se clasifica la materia. Un compuesto solo se separa con un cambio químico; una mezcla, con métodos físicos.}
+
+\begin{ejemplo}{Clasificar}
+Clasifique como elemento, compuesto, mezcla homogénea o mezcla heterogénea: (a) oxígeno; (b) agua destilada; (c) aire limpio;
+(d) granito; (e) bronce (cobre y estaño); (f) sal de mesa, NaCl; (g) jugo de naranja con pulpa.
+
+\solucion (a) Elemento. (b) Compuesto: hidrógeno y oxígeno unidos. (c) Mezcla homogénea de nitrógeno, oxígeno, argón y otros
+gases. (d) Heterogénea: se ven granos de distintos colores. (e) Homogénea: una aleación es una disolución sólida. (f) Compuesto.
+(g) Heterogénea: la pulpa se distingue y se asienta. La pregunta clave es si las partes están unidas químicamente (compuesto) o
+solo juntas (mezcla). \fin
+\end{ejemplo}
+
+\tema{Composición y conservación de la masa} La composición de una mezcla se da casi siempre como porcentaje en masa.
+
+\begin{definicion}{Porcentaje en masa}
+El \textbf{porcentaje en masa} de un componente es
+\[ \%\ \text{en masa} = \frac{\text{masa del componente}}{\text{masa total de la mezcla}} \times 100 . \]
+El total incluye \emph{todos} los componentes; en una disolución, el soluto más el solvente.
+\end{definicion}
+
+\begin{ejemplo}{Sobre el total}
+Se disuelven $15$~g de bicarbonato en $235$~g de agua. ¿Qué porcentaje en masa de bicarbonato tiene la disolución?
+
+\solucion La masa total es $15 + 235 = 250$~g. Entonces $\frac{15}{250} \times 100 = 6\,\%$. El error típico es dividir entre
+la masa del agua: $\frac{15}{235} \times 100 \approx 6.4\,\%$, que no es el porcentaje de la mezcla. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Conservación de la masa}
+En una mezcla, en una separación y en un cambio químico, la masa total no cambia: la masa de lo que se tiene al final es igual a
+la de lo que había al comienzo (en un sistema cerrado, donde nada entra ni sale).
+\end{propiedad}
+
+\begin{ejemplo}{Mezcla o compuesto: hierro y azufre}
+Se mezclan $14$~g de limaduras de hierro (grises, magnéticas) con $8$~g de azufre en polvo (amarillo). (a) ¿Se pueden separar con
+un imán? (b) Se calienta la mezcla en un tubo cerrado y se forma un sólido negro que el imán ya no atrae. ¿Qué masa tiene?
+¿Qué es?
+
+\solucion (a) Sí: en la mezcla el hierro conserva su magnetismo y el imán lo saca. (b) Por la conservación de la masa, el sólido
+negro tiene $14 + 8 = 22$~g. Ya no es una mezcla: es un compuesto nuevo, el sulfuro de hierro (FeS), con propiedades
+distintas a las de sus elementos; por eso el imán no lo separa. Pasar de la mezcla al compuesto fue un cambio químico. \fin
+\end{ejemplo}
+
+\tema{Los métodos de separación} Para separar una mezcla se busca una propiedad en la que sus componentes sean distintos, y se
+escoge el método que la aprovecha.
+\begin{center}\zsf\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Método & Propiedad que aprovecha & Ejemplo \\ \midrule
+Tamizado & tamaño de los granos & arena y piedras \\
+Imantación & magnetismo & limaduras de hierro y arena \\
+Filtración & sólido que no se disuelve & arena y agua \\
+Decantación & densidad, líquidos que no se mezclan & agua y aceite (embudo de decantación) \\
+Centrifugación & densidad (girando muy rápido) & glóbulos y plasma de la sangre \\
+Evaporación & el solvente se evapora, el soluto no & sal disuelta en agua \\
+Destilación & distinto punto de ebullición & alcohol y agua \\
+Cromatografía & qué tanto avanza cada sustancia con un solvente & colorantes de una tinta \\ \bottomrule
+\end{tabularx}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  % filtración
+  \draw[ztinta,line width=.5pt] (0,30)--(7,22)--(7,16) (16,30)--(9,22)--(9,16);
+  \fill[zambar!35] (3,26.6)--(13,26.6)--(8,21.5)--cycle; \node[font=\zsf\tiny,text=zambar!80!black] at (8,32) {arena};
+  \draw[ztinta,line width=.5pt] (2,14)--(2,0)--(14,0)--(14,14); \fill[zhielo!50] (2,0) rectangle (14,7);
+  \node[font=\zsf\tiny,text=zazul] at (8,3.5) {agua};
+  \node[font=\zsf\tiny,text=znoche] at (8,-3) {filtración};
+  % embudo de decantación
+  \draw[ztinta,line width=.5pt] (28,32) .. controls (22,26) and (24,18) .. (30,13) -- (30,8) (34,32) .. controls (40,26) and (38,18) .. (32,13) -- (32,8);
+  \fill[zambar!25] (24.5,24) .. controls (24.5,27) and (26,29.5) .. (28,31) -- (34,31) .. controls (36,29.5) and (37.5,27) .. (37.5,24) -- cycle;
+  \fill[zhielo!50] (24.5,24) .. controls (25,19) and (28,16) .. (30,13.5) -- (32,13.5) .. controls (34,16) and (37,19) .. (37.5,24) -- cycle;
+  \draw[ztinta,line width=.6pt] (29,10)--(33,10);
+  \node[font=\zsf\tiny,text=zambar!80!black] at (31,27) {aceite}; \node[font=\zsf\tiny,text=zazul] at (31,19) {agua};
+  \node[font=\zsf\tiny,text=znoche] at (31,-3) {decantación};
+\end{tikzpicture}}{Filtración: el papel retiene los granos y deja pasar el líquido. Decantación: se abre la llave y sale primero el líquido más denso.}
+
+\begin{ejemplo}{Escoger el método}
+Diga qué método usaría y qué propiedad aprovecha: (a) gasolina y agua; (b) grava y arena fina; (c) alcohol disuelto en agua;
+(d) los colorantes de un marcador negro; (e) la nata y el suero de la leche.
+
+\solucion (a) Embudo de decantación: no se mezclan y la gasolina es menos densa, queda arriba. (b) Tamizado: tamaño de los
+granos. (c) Destilación: el alcohol hierve a $78$~\icfcnmateriaC\ y el agua a $100$~\icfcnmateriaC. Un filtro no sirve, porque
+la mezcla es homogénea. (d) Cromatografía. (e) Centrifugación (o dejar reposar y decantar): diferencia de densidad. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zlinea!40] (0,0) rectangle (16,42); \draw[zgris,line width=.4pt] (0,0) rectangle (16,42);
+  \fill[zhielo!40] (-2,-4) rectangle (18,3); \draw[ztinta,line width=.4pt] (-2,7)--(-2,-4)--(18,-4)--(18,7);
+  \draw[zgris,line width=.4pt,dashed] (0,8)--(16,8); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-2.5,8) {salida};
+  \draw[zverde,line width=.5pt,dashed] (0,40)--(16,40); \node[font=\zsf\tiny,text=zverde!80!black,anchor=east] at (-2.5,40) {frente};
+  \fill[zambar] (8,12) ellipse (2.2 and 1.4); \fill[zcoral] (8,20.8) ellipse (2.2 and 1.4); \fill[zazul] (8,29.6) ellipse (2.2 and 1.4);
+  \draw[ztinta,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (19,8)--(19,40); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (19.5,24) {$8.0$ cm};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=west] at (10.5,12) {2.0}; \node[font=\zsf\tiny,text=zcoral,anchor=west] at (10.5,20.8) {4.4}; \node[font=\zsf\tiny,text=zazul,anchor=west] at (10.5,29.6) {6.8};
+\end{tikzpicture}}{Cromatografía de una tinta: el solvente sube por el papel y arrastra cada colorante hasta una altura distinta.}
+
+\begin{ejemplo}{Un experimento de cromatografía}
+Se pone una gota de tinta negra a $1$~cm del borde de una tira de papel y el borde se mete en alcohol, sin mojar la gota. El
+alcohol sube $8.0$~cm por encima de la gota y la tinta se separa en tres manchas, a $2.0$, $4.4$ y $6.8$~cm (figura 4.2.3). Para
+cada mancha se calcula el \emph{factor de retención}, $R_f = \frac{\text{distancia de la mancha}}{\text{distancia del
+solvente}}$. (a) Calcule los tres $R_f$. (b) Un colorante azul puro, en las mismas condiciones, da $R_f = 0.85$. ¿Está en la
+tinta?
+
+\solucion (a) $R_f = \frac{2.0}{8.0} = 0.25$, $\frac{4.4}{8.0} = 0.55$ y $\frac{6.8}{8.0} = 0.85$. (b) Sí: la tercera mancha
+tiene el mismo $R_f$, con el mismo papel y el mismo solvente. La tinta negra era una mezcla de al menos tres colorantes. El
+$R_f$ es una propiedad del colorante en esas condiciones; por eso sirve para identificarlo, como el punto de ebullición. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (4,10) circle (5); \fill[zhielo!50] (-.6,8) arc (200:340:4.9) -- cycle;
+  \draw[ztinta,line width=.5pt] (2.5,14.6)--(2.5,22) (5.5,14.6)--(5.5,22); \draw[ztinta,line width=.5pt] (2.5,22)--(5.5,22);
+  \draw[zcoral,line width=.6pt] (4,26)--(4,17); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (4,26) {termómetro};
+  \draw[ztinta,line width=.5pt] (5.5,19)--(32,8);
+  \draw[zazul,line width=.5pt] (12,19.5)--(29,12.4) (10,14.8)--(27,7.7);
+  \fill[zazul!15] (12,19.5)--(29,12.4)--(27,7.7)--(10,14.8)--cycle;
+  \node[font=\zsf\tiny,text=zazul,rotate=-22] at (19.5,13.6) {agua fría};
+  \draw[ztinta,line width=.5pt] (29,6)--(29,-2)--(37,-2)--(37,6); \fill[zverde!25] (29,-2) rectangle (37,1.5);
+  \node[font=\zsf\tiny,text=zverde!80!black] at (33,-4.5) {destilado};
+  \fill[zambar] (1,1.5)--(4,6)--(7,1.5)--cycle; \node[font=\zsf\tiny,text=zambar!80!black] at (4,-1) {calor};
+\end{tikzpicture}}{Destilación simple: el vapor sube, se enfría en el condensador y cae como líquido al recipiente.}
+
+\begin{ejemplo}{Leer una destilación}
+Se destilan $100$~mL de una mezcla de agua y alcohol etílico y se anota la temperatura del vapor (figura 4.2.4) según el volumen
+recogido:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccccc@{}}\toprule
+Volumen recogido (mL) & 10 & 20 & 30 & 40 & 50 & 60 \\ \midrule
+Temperatura (\icfcnmateriaC) & 78 & 78 & 79 & 83 & 99 & 100 \\ \bottomrule
+\end{tabular}\end{center}
+¿Qué sale primero? ¿Cuándo conviene cambiar el recipiente? ¿Cuánto alcohol tenía, aproximadamente, la mezcla?
+
+\solucion Mientras el termómetro marca cerca de $78$~\icfcnmateriaC\ sale sobre todo alcohol, el componente que hierve a menor
+temperatura. Cuando la temperatura sube rápido (entre $40$ y $50$~mL) se acabó el alcohol y empieza a salir agua: allí se cambia
+el recipiente. La mezcla tenía unos $40$~mL de alcohol. En la práctica el primer destilado aún lleva algo de agua: con esta
+mezcla, una destilación nunca da alcohol del todo puro. \fin
+\end{ejemplo}
+
+\tema{Separar en varios pasos} Cuando hay varios componentes, el orden importa: primero se saca lo que se separa sin alterar lo
+demás, y lo disuelto se deja para el final.
+
+\begin{ejemplo}{Cuatro componentes}
+Una bolsa contiene $50$~g de una mezcla seca de aserrín, arena, sal y limaduras de hierro. Proponga un orden para recuperar los
+cuatro. Si se recuperan $8$~g de hierro, $5$~g de aserrín y $22$~g de arena, ¿cuánta sal había y qué porcentaje era?
+
+\solucion (1) Imán: saca el hierro. (2) Se echa agua: la sal se disuelve, la arena se va al fondo y el aserrín, menos denso,
+flota y se recoge con un colador. (3) Se filtra: la arena queda en el papel. (4) Se evapora el agua del filtrado y queda la sal.
+Por la conservación de la masa, la sal es $50 - 8 - 5 - 22 = 15$~g, el $\frac{15}{50} \times 100 = 30\,\%$. Si se filtrara
+\emph{antes} de echar el agua, la sal quedaría con la arena; si se echara el agua antes del imán, el hierro se oxidaría. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La planta de potabilización}
+Diga qué método aplica cada etapa de la introducción: (a) rejas a la entrada; (b) tanques donde el barro se asienta; (c) lechos de
+arena; (d) cloro. ¿Por qué el agua sale con sales disueltas?
+
+\solucion (a) Tamizado: retiene ramas y hojas por tamaño. (b) Sedimentación y decantación: el barro, más denso, se va al fondo
+(se le añade una sustancia que junta las partículas finas en grumos más pesados). (c) Filtración. (d) No es una separación: el
+cloro reacciona y mata bacterias, es un tratamiento químico. Las sales están disueltas, forman una mezcla homogénea con el agua y
+atraviesan cualquier filtro; quitarlas exigiría destilar, algo costoso e innecesario para beber. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo planear una separación}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Haga la lista de componentes y, para cada uno, sus propiedades: ¿magnético?, ¿se disuelve en agua?, ¿flota?, ¿a qué
+    temperatura hierve?
+  \item Busque en qué se diferencian y escoja el método de la tabla para cada diferencia.
+  \item Ordene los pasos: primero lo grueso y lo magnético, después lo que no se disuelve, al final lo disuelto.
+  \item Si quiere recuperar el solvente, destile en lugar de evaporar.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un filtro nunca retiene lo que está disuelto: el azúcar, la sal o el colorante de una gaseosa pasan por el papel.
+  \item Evaporar recupera el sólido pero pierde el solvente; destilar recupera los dos.
+  \item Algunas mezclas, como la leche, la gelatina o la niebla, parecen homogéneas pero tienen partículas medianas suspendidas
+    (son \emph{coloides}): un rayo de luz que las atraviesa se ve de lado, cosa que no pasa en el agua con sal.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un estudiante mezcla limaduras de hierro con azufre en polvo y las calienta en un tubo. Se forma un sólido negro que el imán no
+atrae. Es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{se obtuvo una mezcla heterogénea de hierro y azufre.}
+\opc{B}{se formó un compuesto nuevo.}
+\opc{C}{el hierro desapareció.}
+\opc{D}{la masa total disminuyó.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El producto tiene propiedades nuevas (color, ya no es magnético): hubo un cambio
+  químico y se formó un compuesto, el sulfuro de hierro.}
+\trampa{zcoral}{\textbf{A}: en una mezcla el hierro seguiría siendo atraído por el imán.}
+\trampa{zcoral}{\textbf{C}: los átomos de hierro siguen ahí, unidos al azufre.}
+\trampa{zcoral}{\textbf{D}: en un tubo cerrado la masa se conserva.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 8 clasifique como elemento, compuesto, mezcla homogénea o mezcla heterogénea.}
+\begin{probs}
+  \item Oro de $24$ quilates. \res{Elemento.}
+  \item Dióxido de carbono, CO$_2$. \res{Compuesto.}
+  \item Agua con azúcar bien disuelta. \res{Mezcla homogénea.}
+  \item Concreto. \res{Mezcla heterogénea.}
+  \item Acero. \res{Mezcla homogénea (aleación de hierro y carbono).}
+  \item Agua con aceite. \res{Mezcla heterogénea.}
+  \item Nitrógeno gaseoso, N$_2$. \res{Elemento.}
+  \item Cloruro de sodio. \res{Compuesto.}
+\end{probs}
+\grupo{En los problemas 9 a 16 diga qué método usaría.}
+\begin{probs}
+  \item Arena y agua. \res{Filtración (o decantación).}
+  \item Agua y aceite. \res{Embudo de decantación.}
+  \item Alcohol y agua. \res{Destilación.}
+  \item Clavos y aserrín. \res{Imantación.}
+  \item Piedras y arena. \res{Tamizado.}
+  \item Los colorantes de un dulce. \res{Cromatografía.}
+  \item Los glóbulos rojos y el plasma de la sangre. \res{Centrifugación.}
+  \item Recuperar el azúcar de agua azucarada. \res{Evaporación (cristalización) con calor suave.}
+\end{probs}
+\grupo{En los problemas 17 a 21 calcule.}
+\begin{probs}
+  \item Se disuelven $8$~g de sal en $192$~g de agua. ¿Qué porcentaje en masa es sal? \res{$\frac{8}{200} \times 100 = 4\,\%$.}
+  \item ¿Cuántos gramos de soluto hay en $300$~g de una disolución al $5\,\%$ en masa? \res{$15$~g.}
+  \item Un bronce tiene $88\,\%$ de cobre y $12\,\%$ de estaño. ¿Cuánto estaño hay en $250$~g? \res{$30$~g.}
+  \item Se calientan $28$~g de hierro con $16$~g de azufre en un tubo cerrado y reaccionan por completo. ¿Qué masa de sulfuro de hierro se forma? \res{$44$~g.}
+  \item De $80$~g de una mezcla de arena, sal y hierro se recuperan $12$~g de hierro y $44$~g de arena. ¿Cuánta sal había y qué porcentaje era? \res{$24$~g, el $30\,\%$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En una cromatografía el solvente sube $10.0$~cm y una mancha sube $3.5$~cm. Halle su $R_f$. \res{$0.35$.}
+  \item Proponga un orden para recuperar arena, azúcar y bolitas de icopor mezcladas. \res{Agua (el azúcar se disuelve y el icopor flota: se recoge); filtrar (queda la arena); evaporar con calor suave (queda el azúcar).}
+  \item Se destila una mezcla de metanol (hierve a $65$~\icfcnmateriaC) y agua. ¿Qué sale primero y qué marca el termómetro mientras sale? \res{El metanol, con el termómetro cerca de $65$~\icfcnmateriaC.}
+  \item ¿Por qué hervir el agua de la llave mata microbios pero no le quita las sales? \res{Hervir es calentar: las sales no se evaporan y quedan en el agua (incluso más concentradas).}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Se filtra agua con sal disuelta. En el papel de filtro queda
+    \abcd{toda la sal}{la mitad de la sal}{nada de la sal}{agua pura}
+    \res{C. Lo disuelto pasa por el filtro.}
+  \item Es una mezcla homogénea
+    \abcd{el agua con arena}{el aire}{el granito}{la sopa de verduras}
+  \item El embudo de decantación sirve para separar dos líquidos que
+    \abcd{se disuelven entre sí}{hierven a distinta temperatura}{no se mezclan y tienen distinta densidad}{tienen distinto color}
+    \res{C. El más denso queda abajo y sale primero por la llave.}
+  \item Dos líquidos que se disuelven entre sí hierven a $80$~\icfcnmateriaC\ y a $140$~\icfcnmateriaC. Para separarlos conviene
+    \abcd{filtrar}{decantar}{destilar}{usar un imán}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Es el agua de la llave una sustancia pura? Explique. \res{No: es una mezcla homogénea; lleva sales, gases y algo de cloro disueltos.}
+  \item ¿Por qué no se puede separar el agua en hidrógeno y oxígeno con un filtro ni destilándola? \res{Porque el agua es un compuesto: sus elementos están unidos químicamente y solo se separan con un cambio químico, como la electrólisis.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Solubilidad}
+\begin{entrada}
+\begin{repaso}
+  \item Mezclas homogéneas y porcentaje en masa (sección 4.2).
+  \item Modelo de partículas (sección 4.1).
+  \item Leer valores en una gráfica de curvas.
+\end{repaso}
+\introduccion Un frasco de miel olvidado en la alacena amanece con cristales duros en el fondo. Nadie le echó azúcar, y sin
+embargo ahí está. La miel es una disolución de azúcares en muy poca agua: lleva más azúcar disuelta de la que el agua puede
+sostener a esa temperatura, y basta un granito o un poco de frío para que lo que sobra salga como cristal. Calentando el frasco
+al baño de María, los cristales se vuelven a disolver. Esta sección explica cuánto se puede disolver y de qué depende.
+\begin{center}\itshape ¿Hasta cuánto soluto cabe en un solvente?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.3 de Ciencias Naturales. En la app disuelves, saturas y enfrías soluciones y lees curvas; aquí están las
+formas de expresar la concentración, la dilución, las curvas de varias sustancias y la solubilidad de los gases.}
+
+\tema{Soluto, solvente y disolución} Al disolver sal en agua, la sal no desaparece: sus partículas se separan y se reparten,
+rodeadas de partículas de agua, por todo el líquido (figura 4.3.1).
+
+\begin{definicion}{Disolución, soluto y solvente}
+Una \textbf{disolución} (o solución) es una mezcla homogénea. El componente que está en mayor cantidad y disuelve a los otros es
+el \textbf{solvente}; los que se disuelven son los \textbf{solutos}. La masa de la disolución es la suma de las masas del soluto y
+del solvente.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!60] (0,0) circle (2.4); \node[font=\zsf\tiny,text=znoche] at (0,0) {Na$^+$};
+  \foreach \a in {0,60,...,300}{\fill[zazul!35] (\a:5.2) circle (1.6); \fill[zcoral!70] (\a:4.1) circle (.6);}
+  \begin{scope}[shift={(17,0)}]
+  \fill[zverde!55] (0,0) circle (3); \node[font=\zsf\tiny,text=znoche] at (0,0) {Cl$^-$};
+  \foreach \a in {30,90,...,330}{\fill[zazul!35] (\a:5.8) circle (1.6); \fill[zhielo] (\a:4.5) circle (.5);}
+  \end{scope}
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (8.5,-8) {moléculas de agua alrededor};
+\end{tikzpicture}}{Sal disuelta: las partículas de agua rodean a cada ion y lo separan del cristal.}
+
+\begin{ejemplo}{¿Quién disuelve a quién?}
+Diga el soluto y el solvente en: (a) el aire; (b) el suero fisiológico (agua con $0.9\,\%$ de sal); (c) el vinagre (agua con
+cerca de $5\,\%$ de ácido acético); (d) el bronce (cobre con $12\,\%$ de estaño).
+
+\solucion (a) Solvente: nitrógeno, cerca del $78\,\%$; solutos: oxígeno, argón, dióxido de carbono y otros. (b) Solvente: agua;
+soluto: sal. (c) Solvente: agua; soluto: ácido acético. (d) Solvente: cobre; soluto: estaño. Una disolución puede ser gaseosa,
+líquida o sólida; el solvente es siempre el que está en mayor cantidad. \fin
+\end{ejemplo}
+
+\tema{La concentración} Dice cuánto soluto hay en cierta cantidad de disolución. Hay varias maneras de expresarla.
+
+\begin{definicion}{Formas de expresar la concentración}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item \textbf{Porcentaje masa a masa}: $\%\,\text{m/m} = \dfrac{\text{g de soluto}}{\text{g de disolución}} \times 100$.
+  \item \textbf{Porcentaje masa a volumen}: $\%\,\text{m/v} = \dfrac{\text{g de soluto}}{\text{mL de disolución}} \times 100$.
+  \item \textbf{Partes por millón} (ppm), para cantidades muy pequeñas: en agua, $1\ \text{ppm} = 1\ \text{mg}$ de soluto por
+    cada litro de disolución.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Del hospital al tanque}
+(a) ¿Cuánta sal hay en una bolsa de $500$~mL de suero al $0.9\,\%$~m/v? (b) A un tanque de $2\,000$~L de agua se le añaden $3$~g
+de cloro. ¿Cuál es la concentración en ppm?
+
+\solucion (a) $0.9\,\%$~m/v quiere decir $0.9$~g en cada $100$~mL; en $500$~mL hay $5 \times 0.9 = 4.5$~g de sal. (b) $3$~g son
+$3\,000$~mg, repartidos en $2\,000$~L: $\frac{3\,000\ \text{mg}}{2\,000\ \text{L}} = 1.5\ \text{mg/L} = 1.5$~ppm. \fin
+\end{ejemplo}
+
+Al \textbf{diluir} (añadir solvente) la cantidad de soluto no cambia; solo se reparte en más volumen. Por eso
+\begin{equation}
+  C_1\,V_1 = C_2\,V_2 ,
+\end{equation}
+donde $C_1$ y $V_1$ son la concentración y el volumen antes de diluir, y $C_2$ y $V_2$, después.
+
+\begin{ejemplo}{Diluir un concentrado}
+Se tienen $200$~mL de un jarabe al $20\,\%$~m/v y se necesita al $5\,\%$~m/v. ¿Hasta qué volumen hay que completar con agua?
+
+\solucion Por (1), $20 \times 200 = 5 \times V_2$, de donde $V_2 = 800$~mL: hay que añadir $600$~mL de agua. Compruebe: el
+soluto, $0.20 \times 200 = 40$~g, en $800$~mL da $\frac{40}{800} \times 100 = 5\,\%$. \fin
+\end{ejemplo}
+
+\tema{La solubilidad} Si se sigue echando sal a un vaso de agua y revolviendo, llega un momento en que ya no se disuelve más: el
+exceso se queda en el fondo, por mucho que se revuelva.
+
+\begin{definicion}{Solubilidad y saturación}
+La \textbf{solubilidad} de una sustancia es la máxima cantidad que se disuelve en una cantidad dada de solvente a una
+temperatura dada; casi siempre se da en gramos por cada $100$~g de agua. Una disolución es \textbf{insaturada} si tiene menos
+soluto del que admite, \textbf{saturada} si tiene justo el máximo (lo que se añada se queda sin disolver) y
+\textbf{sobresaturada} si, por un tiempo, tiene más del máximo; esta última es inestable y el exceso cristaliza con facilidad.
+\end{definicion}
+
+La solubilidad es proporcional a la cantidad de solvente: si en $100$~g de agua caben $40$~g, en $50$~g caben $20$~g y en $300$~g
+caben $120$~g. Para la mayoría de los sólidos crece con la temperatura, y se dibuja en una \textbf{curva de solubilidad}
+(figura 4.3.2).
+
+\figura{\begin{tikzpicture}[x=1.1mm,y=.25mm]
+  \foreach \v in {0,20,...,180}{\draw[zlinea,line width=.3pt] (0,\v)--(100,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \foreach \t in {0,10,...,100}{\draw[zlinea,line width=.2pt] (\t,0)--(\t,180); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-2) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(101,0); \draw[ztinta,line width=.5pt] (0,0)--(0,188);
+  \node[font=\zsf\tiny,text=zgris,anchor=south,align=center] at (0,188) {g de soluto en $100$~g de agua};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (101,0) {$T$ (\icfcnmateriaC)};
+  \draw[zcoral,line width=1.1pt] plot[smooth] coordinates {(0,73) (10,80) (20,88) (30,96) (40,104) (50,114) (60,124) (70,134) (80,148) (90,163) (100,180)};
+  \draw[zazul,line width=1.1pt] plot[smooth] coordinates {(0,28) (20,34) (40,40) (60,45.5) (80,51) (100,56)};
+  \draw[zverde,line width=1.1pt] plot[smooth] coordinates {(0,35.7) (20,36) (40,36.6) (60,37.3) (80,38.4) (100,39.2)};
+  \node[font=\zsf\scriptsize,text=zcoral,anchor=south east,fill=white,inner sep=1pt] at (68,140) {nitrato de sodio};
+  \node[font=\zsf\scriptsize,text=zazul,anchor=south,fill=white,inner sep=1pt] at (88,58) {cloruro de potasio};
+  \node[font=\zsf\scriptsize,text=zverde!80!black,anchor=north,fill=white,inner sep=1pt] at (88,33) {cloruro de sodio};
+\end{tikzpicture}}{Curvas de solubilidad de tres sales. Cada punto de una curva es una disolución saturada; debajo, insaturada;
+encima, con exceso sin disolver (o sobresaturada).}
+
+\begin{ejemplo}{Leer la curva}
+Con la figura 4.3.2: (a) ¿cuánto nitrato de sodio se disuelve en $100$~g de agua a $40$~\icfcnmateriaC? (b) ¿Y en $250$~g de agua
+a la misma temperatura? (c) ¿Qué sal es más soluble a $20$~\icfcnmateriaC, el cloruro de potasio o el de sodio?
+
+\solucion (a) La curva roja pasa por $104$~g a $40$~\icfcnmateriaC. (b) Con $2.5$ veces el agua cabe $2.5$ veces más:
+$2.5 \times 104 = 260$~g. (c) El cloruro de sodio: $36$~g frente a $34$~g. Pero a $40$~\icfcnmateriaC\ las curvas ya se cruzaron
+y el cloruro de potasio es el más soluble. La respuesta depende de la temperatura. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\h/\f/\t in {0/0/0/insaturada,14/0/0/saturada,28/3/1/con exceso}{%
+    \fill[zhielo!45] (\x,0) rectangle ++(11,12); \draw[ztinta,line width=.5pt] (\x,15)--(\x,0)--++(11,0)--++(0,15);
+    \node[font=\zsf\tiny,text=znoche] at (\x+5.5,-2.5) {\t};}
+  \fill[zambar!70] (28.4,.3) rectangle (38.6,2.4);
+  \foreach \p in {(2,3),(5,7),(8,4),(3,10),(9,9)}{\fill[zambar] \p circle (.45);}
+  \foreach \p in {(15.5,2),(17.5,5),(20,3),(22.5,6),(16,8.5),(19,10),(21.5,9),(23.5,2.5),(18,7)}{\fill[zambar] \p circle (.45);}
+  \foreach \p in {(29.5,4),(31.5,7),(34,5),(36.5,8),(30,10),(33,10.4),(35.5,6.5),(37.5,4),(32,8.6)}{\fill[zambar] \p circle (.45);}
+\end{tikzpicture}}{Con menos soluto del máximo, insaturada; con el máximo, saturada; lo que pasa del máximo se queda en el fondo.}
+
+\begin{ejemplo}{¿Saturada o no?}
+A $60$~\icfcnmateriaC\ se echan en tres vasos con $100$~g de agua cada uno $30$~g, $45.5$~g y $50$~g de cloruro de potasio y se
+revuelve bien. Describa cada vaso.
+
+\solucion A $60$~\icfcnmateriaC\ caben $45.5$~g (figura 4.3.2). Con $30$~g la disolución es insaturada: admite $15.5$~g más. Con
+$45.5$~g está saturada. Con $50$~g se disuelven $45.5$~g, la disolución queda saturada y $50 - 45.5 = 4.5$~g se quedan en el
+fondo (figura 4.3.3). Revolver más no cambia nada: el límite lo pone la temperatura. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Cristalizar enfriando}
+A $80$~\icfcnmateriaC\ se disuelven $140$~g de nitrato de sodio en $100$~g de agua y luego se enfría la disolución hasta
+$20$~\icfcnmateriaC. (a) ¿Estaba saturada a $80$~\icfcnmateriaC? (b) ¿A qué temperatura empiezan a salir cristales? (c) ¿Cuántos
+gramos cristalizan?
+
+\solucion (a) No: a $80$~\icfcnmateriaC\ caben $148$~g y solo hay $140$. (b) Al enfriar, el límite baja. Los cristales aparecen
+cuando el límite llega a $140$~g: según la curva, entre $70$~\icfcnmateriaC\ ($134$~g) y $80$~\icfcnmateriaC\ ($148$~g), cerca de
+$74$~\icfcnmateriaC. (c) A $20$~\icfcnmateriaC\ solo caben $88$~g, así que cristalizan
+\[ 140 - 88 = 52\ \text{g}. \]
+Este método, la \emph{cristalización por enfriamiento}, se usa para purificar sólidos: las impurezas, que son pocas, quedan
+disueltas. \fin
+\end{ejemplo}
+
+\tema{De qué depende la solubilidad} Tres factores cambian cuánto se disuelve; otros dos solo cambian qué tan rápido.
+
+\begin{propiedad}{Factores de la solubilidad}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item \textbf{Temperatura.} En la mayoría de los sólidos, más temperatura, más solubilidad. En los \textbf{gases}, al revés:
+    más temperatura, menos gas disuelto.
+  \item \textbf{Presión.} Casi no afecta a sólidos y líquidos; en los gases, más presión, más gas disuelto.
+  \item \textbf{Naturaleza de las sustancias.} «Lo semejante disuelve a lo semejante»: el agua disuelve sustancias como la sal y
+    el azúcar, pero no grasas ni aceites, que sí se disuelven en gasolina.
+\end{itemize}
+Agitar, moler el sólido o calentar hacen que se disuelva \emph{más rápido}; solo la temperatura cambia \emph{cuánto} cabe.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=.9mm,y=2.2mm]
+  \foreach \v in {6,8,10,12,14}{\draw[zlinea,line width=.3pt] (0,\v)--(41,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \foreach \t in {0,10,20,30,40}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,5.8) {\t};}
+  \draw[ztinta,line width=.5pt] (0,6)--(42,6); \draw[ztinta,line width=.5pt] (0,6)--(0,15.6);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (2,15.6) {O$_2$ (mg/L)}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (36,4.4) {$T$ (\icfcnmateriaC)};
+  \draw[zazul,line width=1pt] plot[smooth] coordinates {(0,14.6) (10,11.3) (20,9.1) (30,7.6) (40,6.4)};
+  \foreach \t/\o in {0/14.6,10/11.3,20/9.1,30/7.6,40/6.4}{\fill[zazul] (\t,\o) circle (1.3pt);}
+\end{tikzpicture}}{Oxígeno disuelto en agua dulce saturada de aire, al nivel del mar. El agua más caliente sostiene menos oxígeno.}
+
+\begin{ejemplo}{El oxígeno de un río}
+La figura 4.3.4 muestra cuánto oxígeno puede tener disuelto el agua dulce en contacto con el aire. Un río a $10$~\icfcnmateriaC,
+saturado de oxígeno, se calienta a $30$~\icfcnmateriaC. ¿Cuánto oxígeno pierde por litro y qué porcentaje es?
+
+\solucion A $10$~\icfcnmateriaC\ caben $11.3$~mg/L y a $30$~\icfcnmateriaC, $7.6$~mg/L. Pierde $11.3 - 7.6 = 3.7$~mg por litro,
+que es $\frac{3.7}{11.3} \times 100 \approx 33\,\%$ de lo que tenía. Los peces respiran el oxígeno disuelto: por eso el agua
+caliente que sale de una industria, aunque no lleve químicos, puede hacerles daño. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un experimento: ¿más rápido o más?}
+En cuatro vasos con $100$~mL de agua a $20$~\icfcnmateriaC\ se echan $5$~g de azúcar y se mide el tiempo hasta que no se ve nada
+sin disolver:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Vaso & A & B & C & D \\ \midrule
+Azúcar & en terrón & en terrón & granulada & granulada \\
+¿Se agita? & no & sí & no & sí \\
+Tiempo (min) & 9 & 3 & 4 & 1 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué vasos comparan el efecto de agitar? ¿Y el de moler? (b) ¿Demuestran los datos que agitar hace que quepa más azúcar?
+
+\solucion (a) Agitar: A con B, y C con D (solo cambia la agitación). Moler: A con C, y B con D (solo cambia el tamaño del grano).
+En los dos casos el tiempo baja: agitar y moler aceleran la disolución. (b) No. En los cuatro vasos se disolvieron los mismos
+$5$~g; el experimento midió la \emph{rapidez}, no el máximo que cabe. Para eso habría que añadir azúcar hasta que sobrara y
+comparar las cantidades disueltas, a la misma temperatura. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo calcular lo que cristaliza}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea en la curva la solubilidad a la temperatura inicial y a la final (en g por $100$~g de agua).
+  \item Si la masa de agua no es $100$~g, multiplique cada solubilidad por $\frac{\text{masa de agua}}{100}$.
+  \item Compare lo que hay disuelto con lo que cabe a la temperatura final: la diferencia es lo que cristaliza.
+  \item Si lo que hay es menor que lo que cabe al final, no cristaliza nada.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Diluida» y «concentrada» no son lo mismo que «insaturada» y «saturada». El yeso es tan poco soluble (unos $0.2$~g por
+    cada $100$~g de agua) que una disolución saturada de yeso es muy diluida.
+  \item Las bolsas de calor reutilizables contienen una disolución sobresaturada: al doblar una pieza metálica se forma el
+    primer cristal, todo el exceso cristaliza de golpe y se libera calor.
+  \item Disolver no es derretir: el azúcar se disuelve en agua fría sin fundirse, y para fundirse necesitaría más de
+    $180$~\icfcnmateriaC.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+A $60$~\icfcnmateriaC\ se prepara una disolución saturada de cloruro de potasio en $200$~g de agua y se enfría a
+$20$~\icfcnmateriaC. Según la figura 4.3.2, la masa de cloruro de potasio que cristaliza es
+\par\vspace{2mm}
+\opc{A}{$23$~g}\quad\opc{B}{$11.5$~g}\quad\opc{C}{$91$~g}\quad\opc{D}{$68$~g}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} En $200$~g de agua caben $2 \times 45.5 = 91$~g a $60$~\icfcnmateriaC\ y
+  $2 \times 34 = 68$~g a $20$~\icfcnmateriaC. Cristalizan $91 - 68 = 23$~g.}
+\trampa{zcoral}{\textbf{B} lee bien la curva pero olvida que hay $200$~g de agua y no $100$~g.}
+\trampa{zcoral}{\textbf{C} es lo que había disuelto al principio, no lo que cristaliza.}
+\trampa{zcoral}{\textbf{D} es lo que queda disuelto a $20$~\icfcnmateriaC.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 identifique o calcule.}
+\begin{probs}
+  \item Diga el soluto y el solvente del agua azucarada. \res{Soluto: azúcar; solvente: agua.}
+  \item Diga el solvente del aire. \res{El nitrógeno.}
+  \item Se disuelven $12$~g de sal hasta completar $300$~g de disolución. ¿Cuál es el $\%$~m/m? \res{$4\,\%$.}
+  \item ¿Cuánto soluto hay en $250$~mL de una disolución al $2\,\%$~m/v? \res{$5$~g.}
+  \item Se disuelven $0.5$~g de una sustancia en $250$~L de agua. ¿Cuántas ppm son? \res{$500\ \text{mg} \div 250\ \text{L} = 2$~ppm.}
+  \item ¿A qué volumen hay que llevar $100$~mL de una disolución al $12\,\%$ para que quede al $4\,\%$? \res{$300$~mL.}
+\end{probs}
+\grupo{En los problemas 7 a 14 use la figura 4.3.2.}
+\begin{probs}
+  \item ¿Cuál es la solubilidad del nitrato de sodio a $60$~\icfcnmateriaC? \res{$124$~g por $100$~g de agua.}
+  \item ¿Cuál es la solubilidad del cloruro de potasio a $20$~\icfcnmateriaC? \res{$34$~g por $100$~g de agua.}
+  \item Se disuelven $100$~g de nitrato de sodio en $100$~g de agua a $40$~\icfcnmateriaC. ¿La disolución es saturada o insaturada? \res{Insaturada: caben $104$~g.}
+  \item Se echan $40$~g de cloruro de potasio en $100$~g de agua a $20$~\icfcnmateriaC. ¿Qué ocurre? \res{Se disuelven $34$~g, queda saturada y $6$~g se quedan en el fondo.}
+  \item ¿Cuánto nitrato de sodio cabe en $50$~g de agua a $20$~\icfcnmateriaC? \res{$44$~g.}
+  \item Una disolución saturada de nitrato de sodio en $100$~g de agua se enfría de $80$ a $40$~\icfcnmateriaC. ¿Cuánto cristaliza? \res{$148 - 104 = 44$~g.}
+  \item Una disolución saturada de cloruro de potasio en $100$~g de agua se enfría de $80$ a $20$~\icfcnmateriaC. ¿Cuánto cristaliza? \res{$51 - 34 = 17$~g.}
+  \item ¿Cuál de las tres sales cambia más su solubilidad con la temperatura? ¿Cuál menos? \res{Más: el nitrato de sodio. Menos: el cloruro de sodio.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use la figura 4.3.4.}
+\begin{probs}
+  \item ¿Cuánto oxígeno disuelto tiene el agua saturada a $20$~\icfcnmateriaC? \res{$9.1$~mg/L.}
+  \item ¿Cuánto oxígeno pierde un litro de agua saturada que pasa de $0$ a $20$~\icfcnmateriaC? \res{$14.6 - 9.1 = 5.5$~mg.}
+  \item ¿Qué porcentaje de su oxígeno pierde el agua saturada que pasa de $0$ a $40$~\icfcnmateriaC? \res{$\frac{8.2}{14.6} \approx 56\,\%$.}
+  \item ¿Por qué salen burbujitas en una olla con agua mucho antes de que hierva? \res{Al calentarse, el agua sostiene menos aire disuelto y el exceso sale como burbujas.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item ¿Por qué se forman cristales en un frasco de miel con el tiempo, y por qué desaparecen al calentarla? \res{La miel está sobresaturada de azúcar: el exceso cristaliza. Al calentar, la solubilidad aumenta y los cristales se disuelven.}
+  \item Un acuario de $60$~L necesita $2$~ppm de un medicamento. ¿Cuántos miligramos hay que añadir? \res{$2 \times 60 = 120$~mg.}
+  \item Alguien afirma que agitando cabe más sal en el agua. Diseñe un experimento para comprobarlo. \res{Dos vasos con la misma agua y temperatura; en uno se agita y en el otro no; se añade sal hasta que sobre y, tras esperar, se compara cuánta se disolvió. Saldrá lo mismo.}
+  \item ¿Por qué una mancha de grasa sale con gasolina blanca y no con agua sola? \res{Lo semejante disuelve a lo semejante: la grasa se parece a la gasolina y no al agua.}
+  \item ¿Cuánto cloruro de potasio se disuelve en $300$~g de agua a $60$~\icfcnmateriaC? \res{$3 \times 45.5 = 136.5$~g.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Al aumentar la temperatura del agua, la cantidad de un gas que puede disolver
+    \abcd{aumenta}{disminuye}{no cambia}{primero aumenta y luego baja}
+    \res{B. Los gases son menos solubles en agua caliente.}
+  \item Según la figura 4.3.2, la solubilidad del cloruro de potasio es $40$~g por $100$~g de agua a
+    \abcd{$20$~\icfcnmateriaC}{$40$~\icfcnmateriaC}{$60$~\icfcnmateriaC}{$80$~\icfcnmateriaC}
+  \item Agitar una mezcla de azúcar y agua
+    \abcd{aumenta la solubilidad}{hace que se disuelva más rápido}{disminuye la solubilidad}{no tiene ningún efecto}
+    \res{B. Acelera, pero no cambia el máximo.}
+  \item A $20$~\icfcnmateriaC\ se echan $30$~g de nitrato de sodio en $25$~g de agua. La disolución queda
+    \abcd{insaturada}{saturada, con $8$~g en el fondo}{saturada, sin nada en el fondo}{saturada, con $22$~g en el fondo}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no basta decir «la solubilidad del azúcar es tanto» sin más datos? \res{Falta la temperatura y la cantidad de solvente: la solubilidad depende de las dos.}
+  \item ¿Puede una disolución diluida estar saturada? \res{Sí, si el soluto es muy poco soluble, como el yeso.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un trozo de metal de $79$~g ocupa $10\ \text{cm}^3$. ¿Cuál es su densidad y qué metal puede ser? \resp{$7.9\ \text{g/cm}^3$: hierro.}
+  \item ¿Por qué se puede comprimir el aire de un balón y no el agua de una botella llena? \resp{En el gas las partículas están muy separadas; en el líquido ya están juntas.}
+  \item Clasifique como cambio físico o químico: (a) hervir agua; (b) oxidarse un clavo; (c) disolver azúcar. \resp{(a) Físico; (b) químico; (c) físico.}
+  \item ¿Qué cambio de estado ocurre cuando la ropa mojada se seca sin hervir? \resp{Evaporación (vaporización por la superficie).}
+  \item ¿Cuánta energía se necesita para fundir $30$~g de hielo a $0$~\icfcnmateriaC\ ($L_f = 334$~J/g)? \resp{$10\,020$~J.}
+  \item En una curva de calentamiento hay tramos planos a $5$ y a $80$~\icfcnmateriaC. ¿Qué indican? \resp{El punto de fusión ($5$~\icfcnmateriaC) y el de ebullición ($80$~\icfcnmateriaC) de la sustancia.}
+  \item ¿Por qué el agua hierve a menos de $100$~\icfcnmateriaC\ en una ciudad alta? \resp{Porque allí la presión del aire es menor, y a menor presión el punto de ebullición baja.}
+  \item Clasifique: (a) aire; (b) agua destilada; (c) arena con limaduras de hierro; (d) cobre. \resp{(a) Mezcla homogénea; (b) compuesto; (c) mezcla heterogénea; (d) elemento.}
+  \item Proponga cómo recuperar limaduras de hierro, arena y sal de una mezcla seca. \resp{Imán (hierro); agua y filtrado (arena); evaporar el filtrado (sal).}
+  \item Se disuelven $25$~g de azúcar en $475$~g de agua. ¿Qué porcentaje en masa es azúcar? \resp{$\frac{25}{500} \times 100 = 5\,\%$.}
+  \item En una cromatografía el solvente sube $6.0$~cm y una mancha $4.5$~cm. Halle el $R_f$. \resp{$0.75$.}
+  \item ¿Cuánta sal hay en $2$~L de una disolución al $3\,\%$~m/v? \resp{$60$~g.}
+  \item Con la figura 4.3.2: se disuelven $120$~g de nitrato de sodio en $100$~g de agua a $60$~\icfcnmateriaC\ y se enfría a $20$~\icfcnmateriaC. ¿Cuánto cristaliza? \resp{$120 - 88 = 32$~g.}
+  \item ¿Cuánto cloruro de potasio cabe en $50$~g de agua a $80$~\icfcnmateriaC? \resp{$25.5$~g.}
+  \item ¿Por qué los peces pueden sufrir cuando el agua de un río se calienta? \resp{El agua caliente disuelve menos oxígeno.}
+  \item ¿Qué diferencia hay entre filtrar y destilar una disolución de sal en agua? \resp{Filtrar no separa nada, porque la sal disuelta pasa; destilar separa el agua (que se recoge) de la sal (que queda).}
+\end{probs}
+\end{problemas}

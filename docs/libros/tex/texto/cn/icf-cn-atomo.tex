@@ -1,0 +1,924 @@
+% Capítulo «Átomo y enlaces» (mundo icf-cn-atomo de la app). Libro 4, Ciencias Naturales.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+% Comandos locales: \icfcnatomoNuc (notación A/Z), \icfcnatomoLado y \icfcnatomoLewis (símbolos de Lewis en TikZ).
+\providecommand{\icfcnatomoNuc}[3]{\ensuremath{{}^{#1}_{\phantom{#1}\llap{$\scriptstyle #2$}}\mathrm{#3}}}
+% \icfcnatomoLado{(centro)}{ángulo}{distancia}{cuántos puntos: 0, 1 o 2}
+\providecommand{\icfcnatomoLado}[4]{%
+  \ifcase#4\or
+    \fill[zcoral] ($#1+(#2:#3)$) circle (.42mm);
+  \or
+    \fill[zcoral] ($#1+(#2:#3)+(#2+90:.8mm)$) circle (.42mm);
+    \fill[zcoral] ($#1+(#2:#3)+(#2-90:.8mm)$) circle (.42mm);
+  \fi}
+% \icfcnatomoLewis{(x,y)}{símbolo}{arriba}{derecha}{abajo}{izquierda}
+\providecommand{\icfcnatomoLewis}[6]{%
+  \node[font=\zsf\small\bfseries,text=znoche,inner sep=0] at #1 {#2};
+  \icfcnatomoLado{#1}{90}{2.5mm}{#3}\icfcnatomoLado{#1}{0}{3.3mm}{#4}%
+  \icfcnatomoLado{#1}{-90}{2.5mm}{#5}\icfcnatomoLado{#1}{180}{3.3mm}{#6}}
+
+\capitulo{Átomo y\\enlaces}{%
+  \lista{7.1}{El átomo y la tabla periódica}
+  \lista{7.2}{Tipos de enlace}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \begin{scope}[shift={(20,22)}]
+      \foreach \r in {7,12.5,18}{\draw[zazul!45,line width=.5pt] (0,0) circle (\r);}
+      \foreach \p/\c in {{(0,0)}/zcoral,{(1.3,.7)}/zgris,{(-1.2,.8)}/zcoral,{(.2,-1.3)}/zgris,{(-.9,-.9)}/zcoral,{(1.1,-.8)}/zgris,{(.1,1.4)}/zgris}{\fill[\c!80] \p circle (.85);}
+      \foreach \a in {90,270}{\fill[zazul] (\a:7) circle (.9);}
+      \foreach \a in {0,45,...,315}{\fill[zazul] (\a+22:12.5) circle (.9);}
+      \fill[zazul] (35:18) circle (.9);
+      \node[font=\zsf\scriptsize,text=zgris] at (0,-21.5) {2, 8, 1: el sodio};
+    \end{scope}
+    \begin{scope}[shift={(46,8)}]
+      \foreach \c in {1,...,8}{\foreach \f in {1,2,3}{%
+        \pgfmathsetmacro{\col}{(\c==1)?"zcoral!30":((\c==7)?"zverde!32":((\c==8)?"zhielo!55":"zazul!10"))}
+        \fill[\col] (\c*4.4-4.4,{(3-\f)*4.4}) rectangle ++(4.1,4.1);}}
+      \foreach \c/\t in {1/1,2/2,3/13,4/14,5/15,6/16,7/17,8/18}{\node[font=\zsf\tiny,text=zgris] at (\c*4.4-2.35,14.6) {\t};}
+      \foreach \f in {1,2,3}{\node[font=\zsf\tiny,text=zgris] at (-2,{(3-\f)*4.4+2.05}) {\the\numexpr\f+1\relax};}
+      \node[font=\zsf\tiny,text=zcoral,anchor=north] at (2,-1) {entregan};
+      \node[font=\zsf\tiny,text=zverde!80!black,anchor=north] at (28.6,-1) {reciben};
+      \node[font=\zsf\scriptsize,text=znoche,anchor=south] at (17.6,18) {grupos y periodos};
+    \end{scope}
+  \end{tikzpicture}}{%
+  Una cuchara, el aire que respira y la tinta de esta página están hechos de lo mismo: átomos. Hay apenas unos cien elementos
+  distintos, y con ellos se arma todo lo que existe. Este capítulo trata de cómo es un átomo por dentro y de por qué los átomos
+  se unen como se unen.
+
+  Primero verá cómo se llegó a saber, experimento tras experimento, que el átomo tiene un núcleo diminuto con protones y
+  neutrones, rodeado de electrones; aprenderá a contar esas partículas, a distinguir un isótopo de un ion y a leer la tabla
+  periódica como un mapa que predice el tamaño de un átomo y su gusto por ganar o perder electrones. Después verá las tres
+  formas en que los átomos se unen ---entregando, compartiendo o juntando electrones--- y cómo reconocer cada enlace por las
+  propiedades de la sustancia.
+
+  En el examen estas preguntas casi nunca piden memorizar la tabla. Dan una casilla, una configuración o una tabla de
+  propiedades medidas y piden \emph{deducir}: cuántas partículas hay, a qué grupo pertenece un elemento, qué enlace explica los
+  datos. Por eso cada idea viene con su porqué y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{El átomo y la tabla periódica}
+\begin{entrada}
+\begin{repaso}
+  \item Notación científica: $10^{-10}~\text{m} = 0.000\,000\,000\,1~\text{m}$.
+  \item Cargas eléctricas: las de igual signo se repelen y las de signo opuesto se atraen.
+  \item Promedio ponderado (libro 1, sección 1.2).
+  \item Un elemento es una sustancia formada por una sola clase de átomo.
+\end{repaso}
+\introduccion Si se acerca a la llama de un mechero un alambre limpio untado con una sal de litio, la llama se vuelve roja; con
+una sal de cobre, verde azulada. Ninguna mezcla de pinturas hace eso: cada elemento tiene su color, como una firma. ¿Qué tiene
+un átomo de litio que no tenga uno de cobre? ¿Y por qué hay elementos que se parecen tanto que forman familias? Esta sección
+responde una pregunta que atraviesa toda la química:
+\begin{center}\itshape ¿Qué hace que un átomo sea de un elemento y no de otro?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.1 de Ciencias Naturales. En la app cuentas partículas con fichas y lees casillas de la tabla; aquí están los
+modelos atómicos con sus experimentos, la configuración electrónica, las tendencias periódicas y muchos más problemas.}
+
+\tema{De la esfera a la nube} Nadie ha visto un átomo a simple vista: un átomo mide alrededor de $10^{-10}$~m, y en el grosor de
+una hoja de papel caben cientos de miles en fila. Lo que se sabe de ellos salió de experimentos. Cada \textbf{modelo atómico}
+explicó lo que el anterior no podía explicar (figura 7.1.1).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}[shift={(9,0)}]
+    \shade[ball color=zazul!45] (0,0) circle (8);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-12) {Dalton, 1808};
+    \node[font=\zsf\tiny,text=zgris] at (0,-15.5) {esfera maciza};
+  \end{scope}
+  \begin{scope}[shift={(35,0)}]
+    \fill[zcoral!18] (0,0) circle (8); \draw[zcoral!60,line width=.4pt] (0,0) circle (8);
+    \foreach \p in {(-4,3),(2,5),(4.5,-1),(-1,-4.5),(-5,-2),(1,1),(5,3.5),(-2,6),(3,-5)}{\fill[zazul] \p circle (.75);}
+    \node[font=\zsf\tiny,text=zcoral] at (-3.2,-0.3) {$+$};\node[font=\zsf\tiny,text=zcoral] at (2.8,2.2) {$+$};\node[font=\zsf\tiny,text=zcoral] at (1.4,-2.6) {$+$};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-12) {Thomson, 1904};
+    \node[font=\zsf\tiny,text=zgris] at (0,-15.5) {carga $+$ repartida};
+  \end{scope}
+  \begin{scope}[shift={(61,0)}]
+    \foreach \a in {0,60,120}{\draw[zazul!50,line width=.4pt,rotate=\a] (0,0) ellipse (8.5 and 3);}
+    \fill[zcoral] (0,0) circle (.9);
+    \fill[zazul] (8.5,0) circle (.75); \fill[zazul] (60:8.5) ++(0,0) circle (.75); \fill[zazul] ($(120:8.5)$) circle (.75);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-12) {Rutherford, 1911};
+    \node[font=\zsf\tiny,text=zgris] at (0,-15.5) {núcleo diminuto};
+  \end{scope}
+  \begin{scope}[shift={(87,0)}]
+    \foreach \r in {3.4,5.9,8.4}{\draw[zazul!50,line width=.4pt] (0,0) circle (\r);}
+    \fill[zcoral] (0,0) circle (.9);
+    \foreach \a in {90,270}{\fill[zazul] (\a:3.4) circle (.7);}
+    \foreach \a in {0,90,180,270}{\fill[zazul] (\a+45:5.9) circle (.7);}
+    \fill[zazul] (20:8.4) circle (.7);
+    \node[font=\zsf\tiny,text=zgris] at (2.6,1.4) {$n{=}1$};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-12) {Bohr, 1913};
+    \node[font=\zsf\tiny,text=zgris] at (0,-15.5) {niveles de energía};
+  \end{scope}
+  \begin{scope}[shift={(113,0)}]
+    \shade[inner color=zazul!55,outer color=white] (0,0) circle (8.6);
+    \fill[zcoral] (0,0) circle (.9);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-12) {Modelo actual, 1926};
+    \node[font=\zsf\tiny,text=zgris] at (0,-15.5) {nube de probabilidad};
+  \end{scope}
+\end{tikzpicture}}{Cinco modelos del átomo. Cada uno se cambió cuando un experimento mostró algo que no podía explicar; los
+dibujos no están a escala: el núcleo real es decenas de miles de veces más pequeño que el átomo.}
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Modelo & Qué observó & Qué propuso \\ \midrule
+Dalton & Los elementos se combinan siempre en proporciones fijas de masa. & Átomos indivisibles; todos los de un elemento, iguales. \\
+Thomson & Los rayos catódicos son partículas negativas, unas dos mil veces más livianas que el átomo más liviano. & El átomo
+tiene electrones metidos en una masa positiva. \\
+Rutherford & Casi todas las partículas alfa atraviesan una lámina de oro; muy pocas rebotan. & Núcleo positivo diminuto con casi
+toda la masa; alrededor, espacio casi vacío. \\
+Bohr & El hidrógeno caliente emite solo ciertos colores, no todos. & Los electrones solo ocupan niveles de energía permitidos. \\
+Actual & Los electrones se comportan como ondas. & Orbitales: zonas donde es más probable hallar el electrón. \\ \bottomrule
+\end{tabularx}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zgris!25] (0,-3) rectangle (6,3); \draw[zgris,line width=.4pt] (0,-3) rectangle (6,3);
+  \node[font=\zsf\tiny,text=zgris,align=center] at (3,-6.5) {fuente\\alfa};
+  \fill[zambar!60] (17.6,-11) rectangle (18.4,11);
+  \node[font=\zsf\tiny,text=zambar!80!black] at (18,13) {oro};
+  \draw[zgris!60,line width=.4pt,dashed] (18,0) circle (16);
+  \foreach \y in {-1.2,-.4,.4,1.2}{\draw[zazul,line width=.45pt,-{Stealth[length=1.3mm]}] (6,\y)--(33,\y);}
+  \draw[zcoral,line width=.45pt,-{Stealth[length=1.3mm]}] (6,2)--(18,2)--(31,9.5);
+  \draw[zcoral,line width=.45pt,-{Stealth[length=1.3mm]}] (6,-2)--(18,-2)--(30.5,-10.5);
+  \draw[zcoral,line width=.6pt,-{Stealth[length=1.3mm]}] (6,2.6)--(17.6,2.6)--(8,8);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (24,-2.8) {casi todas};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (8,8.4) {muy pocas};
+\end{tikzpicture}}{Experimento de la lámina de oro. La pantalla (círculo punteado) muestra dónde llega cada partícula alfa.}
+
+\begin{ejemplo}{El experimento de la lámina de oro}
+Entre 1909 y 1911, en el laboratorio de Rutherford, se lanzaron partículas alfa (pequeñas y con carga positiva) contra una
+lámina de oro muy delgada y se contó dónde llegaban (figura 7.1.2). Se observó que (1) casi todas la atravesaban sin desviarse;
+(2) algunas se desviaban un poco; (3) muy pocas, del orden de una entre varios miles, rebotaban hacia atrás. ¿Qué concluye
+cada observación? ¿Por qué estos datos descartaron el modelo de Thomson?
+
+\solucion (1) Si casi todas pasan derecho, la lámina es casi toda \emph{espacio vacío}. (2) Las que se desvían pasaron cerca de
+algo que las repele: una carga \emph{positiva}, como la de ellas. (3) Para hacer rebotar una partícula tan rápida hace falta una
+carga positiva muy concentrada y con mucha masa; que pase tan rara vez dice que ocupa un volumen diminuto. Eso es el
+\textbf{núcleo}. En el modelo de Thomson la carga positiva estaba repartida por todo el átomo, demasiado diluida para hacer
+rebotar nada: se esperaban solo desviaciones pequeñas. Observe la forma del razonamiento: una predicción del modelo viejo que
+los datos contradicen obliga a cambiar el modelo. \fin
+\end{ejemplo}
+
+\tema{Tres partículas} Hoy se sabe que el núcleo contiene \textbf{protones} y \textbf{neutrones}, y que a su alrededor se
+mueven los \textbf{electrones}. El neutrón fue el último en descubrirse (Chadwick, 1932) justamente porque no tiene carga.
+
+\begin{definicion}{Partículas subatómicas}
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lcccl@{}}\toprule
+Partícula & Símbolo & Carga relativa & Masa (u) & Dónde está \\ \midrule
+Protón & $p^+$ & $+1$ & $1.007$ & núcleo \\
+Neutrón & $n^0$ & $0$ & $1.009$ & núcleo \\
+Electrón & $e^-$ & $-1$ & $0.000\,55$ & alrededor del núcleo \\ \bottomrule
+\end{tabular}\end{center}
+La carga $+1$ equivale a $1.602 \times 10^{-19}$~C, y la unidad de masa atómica es
+$1~\text{u} = 1.661 \times 10^{-27}$~kg. Un protón tiene unas $1\,836$ veces la masa de un electrón.
+\end{definicion}
+
+El núcleo es diminuto aun para un átomo: su diámetro es decenas de miles de veces menor. Si el núcleo midiera $1$~cm, como una
+arveja, el átomo sería una esfera de unos cuantos cientos de metros, y casi todo ese volumen estaría vacío.
+
+\begin{ejemplo}{¿Dónde está la masa?}
+Un átomo de helio~4 tiene $2$ protones, $2$ neutrones y $2$ electrones. ¿Qué porcentaje de su masa está en los electrones?
+
+\solucion Con la tabla de la definición 7.1.1, el núcleo pesa $2(1.007) + 2(1.009) = 4.032$~u y los electrones
+$2(0.000\,55) = 0.001\,1$~u. La fracción de los electrones es
+\[ \frac{0.001\,1}{4.032 + 0.001\,1} \approx 0.000\,27 = 0.027\,\% . \]
+Más del $99.97\,\%$ de la masa está en el núcleo. Por eso la masa de un átomo se cuenta con protones y neutrones, y los
+electrones no se tienen en cuenta. \fin
+\end{ejemplo}
+
+\tema{Número atómico y número de masa} Dos números bastan para describir el núcleo de un átomo.
+
+\begin{definicion}{Número atómico y número de masa}
+El \textbf{número atómico} $Z$ es el número de protones del núcleo y \textbf{decide qué elemento es}. El \textbf{número de masa}
+$A$ es la suma de protones y neutrones. Se escribe $\icfcnatomoNuc{A}{Z}{X}$, donde X es el símbolo del elemento. Así, el número
+de neutrones $N$ y el número de electrones de una especie con carga $q$ son
+\begin{equation}
+  N = A - Z \qquad\qquad \text{electrones} = Z - q .
+\end{equation}
+Un átomo neutro ($q = 0$) tiene tantos electrones como protones.
+\end{definicion}
+
+\begin{ejemplo}{Contar partículas}
+Halle protones, neutrones y electrones de (a) $\icfcnatomoNuc{27}{13}{Al}$, (b) $\icfcnatomoNuc{56}{26}{Fe}^{3+}$ y
+(c) $\icfcnatomoNuc{31}{15}{P}^{3-}$.
+
+\solucion Por (1), en cada caso: protones $= Z$, neutrones $= A - Z$, electrones $= Z - q$.
+\begin{align*}
+\text{(a)}\quad & 13 \text{ protones}, \quad 27 - 13 = 14 \text{ neutrones}, \quad 13 - 0 = 13 \text{ electrones}. \\
+\text{(b)}\quad & 26 \text{ protones}, \quad 56 - 26 = 30 \text{ neutrones}, \quad \anotab{faltan tres}{26 - 3} = 23 \text{ electrones}. \\
+\text{(c)}\quad & 15 \text{ protones}, \quad 31 - 15 = 16 \text{ neutrones}, \quad \anotab{sobran tres}{15 - (-3)} = 18 \text{ electrones}.
+\end{align*}
+El error más común es restar la carga negativa: $15 - 3 = 12$ sería un átomo con \emph{menos} electrones, que tendría carga
+positiva. Una carga negativa quiere decir electrones de más. \fin
+\end{ejemplo}
+
+\tema{Isótopos e iones} Lo único que no puede cambiar sin cambiar el elemento es el número de protones. Los neutrones y los
+electrones sí pueden variar.
+
+\begin{definicion}{Isótopo e ion}
+Los \textbf{isótopos} son átomos del mismo elemento (igual $Z$) con distinto número de neutrones (distinto $A$). Un \textbf{ion}
+es un átomo que ganó o perdió electrones: si los perdió queda con carga positiva y se llama \textbf{catión}; si los ganó queda
+con carga negativa y se llama \textbf{anión}.
+\end{definicion}
+
+\begin{propiedad}{Qué cambia con cada partícula}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Cambiar los protones cambia el elemento. No ocurre en reacciones químicas, solo en procesos nucleares.
+  \item Cambiar los neutrones da un isótopo: cambia la masa, pero el comportamiento químico es casi el mismo.
+  \item Cambiar los electrones da un ion: el elemento es el mismo, pero sus propiedades químicas cambian mucho.
+\end{itemize}
+\end{propiedad}
+
+\begin{ejemplo}{Cinco especies, tres elementos}
+Se tienen cinco especies: Q ($19\,p$, $20\,n$, $19\,e$); R ($19\,p$, $22\,n$, $19\,e$); T ($20\,p$, $20\,n$, $20\,e$);
+U ($19\,p$, $20\,n$, $18\,e$); V ($18\,p$, $22\,n$, $18\,e$). Diga cuáles son del mismo elemento, cuáles son isótopos y cuál es
+un ion.
+
+\solucion Se miran solo los protones para decidir el elemento: Q, R y U tienen $19$ (potasio), T tiene $20$ (calcio) y V tiene
+$18$ (argón). Q y R son \textbf{isótopos} del potasio, de masas $39$ y $41$. U tiene el mismo núcleo que Q, pero un electrón
+menos: es el \textbf{ion} $\mathrm{K}^+$. Dos trampas: Q y T tienen los mismos $20$ neutrones, y T y V tienen la misma masa,
+$40$; nada de eso los hace del mismo elemento. \fin
+\end{ejemplo}
+
+\tema{La masa atómica de la tabla} En la naturaleza casi todos los elementos son una mezcla de isótopos. La masa que aparece en
+la tabla periódica es el promedio de las masas de esos isótopos, ponderado por su abundancia; por eso casi nunca es un número
+entero.
+
+\begin{ejemplo}{La masa del cobre}
+El cobre natural tiene $69.2\,\%$ de cobre~63 y $30.8\,\%$ de cobre~65. Estime su masa atómica.
+
+\solucion Es una media ponderada, con las abundancias como pesos:
+\[ \anota{abundancia}{0.692} \cdot \anota{masa}{63} + 0.308 \cdot 65 = 43.596 + 20.020 \approx 63.6~\text{u} . \]
+La tabla da $63.55$~u porque usa las masas exactas de cada isótopo ($62.93$ y $64.93$~u). El resultado queda más cerca de
+$63$ que de $65$, como debe ser: el cobre~63 es el más abundante. \fin
+\end{ejemplo}
+
+\tema{Niveles de energía} Bohr propuso que los electrones solo pueden estar en ciertos \textbf{niveles de energía},
+numerados $n = 1, 2, 3, \dots$ desde el núcleo hacia afuera. El nivel $n$ admite como máximo $2n^2$ electrones: $2$, $8$, $18$,
+$32$. Un electrón puede subir de nivel si absorbe energía (calor, luz, electricidad) y, al volver a un nivel más bajo, devuelve
+esa energía como luz. Como la diferencia de energía entre niveles es propia de cada elemento, también lo es el color de esa
+luz (figura 7.1.3): esa es la firma de la llama.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \r/\t in {6/1,11/2,16/3}{\draw[zazul!50,line width=.45pt] (0,0) circle (\r); \node[font=\zsf\tiny,text=zgris] at (-\r+1.3,1.6) {\t};}
+  \fill[zcoral] (0,0) circle (1.3);
+  \fill[zazul] (16,0) circle (1); \draw[zazul!60,line width=.4pt,densely dotted] (11,0) circle (1);
+  \draw[zverde,line width=.6pt,-{Stealth[length=1.5mm]}] (15,1.2) .. controls (13.5,3) .. (11.6,1.4);
+  \draw[zambar,line width=.7pt,-{Stealth[length=1.5mm]}] plot[domain=0:12,samples=50] ({14+.707*\x+.42*sin(\x*190)},{6+.707*\x-.42*sin(\x*190)});
+  \node[font=\zsf\tiny,text=zambar!80!black,align=center,anchor=south] at (21,15.5) {luz de un\\color fijo};
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=north] at (13,-2) {baja de 3 a 2};
+\end{tikzpicture}}{Al bajar de un nivel alto a uno más bajo, el electrón emite la diferencia de energía como luz.}
+
+\begin{definicion}{Configuración electrónica}
+Cada nivel se divide en \textbf{subniveles} $s$, $p$, $d$ y $f$, que admiten $2$, $6$, $10$ y $14$ electrones. La
+\textbf{configuración electrónica} dice cómo se reparten los electrones de un átomo; se llenan en el orden de menor energía
+(figura 7.1.4):
+\[ 1s\;\; 2s\;\; 2p\;\; 3s\;\; 3p\;\; 4s\;\; 3d\;\; 4p\;\; 5s\;\; 4d\;\; 5p\;\; 6s \;\dots \]
+Los \textbf{electrones de valencia} son los del último nivel ocupado; son los que participan en los enlaces.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \a/\b/\c/\d in {0/1/0/1,0/2/0/2,1/2/0/3,1/3/0/4,2/3/0/5,2/4/0/6,3/4/0/7,3/5/1/7}{%
+    \draw[zcoral!80,line width=.45pt,-{Stealth[length=1.2mm]}] ($(\a*7,-\b*5)+(2.6,2)$) -- ($(\c*7,-\d*5)+(-2.6,-2)$);}
+  \foreach \n/\m in {1/0,2/1,3/2,4/3,5/3,6/2,7/1}{\foreach \l in {0,...,\m}{%
+    \pgfmathsetmacro{\s}{{"s","p","d","f"}[\l]}
+    \node[font=\zsf\scriptsize,text=znoche,fill=white,inner sep=.6pt] at (\l*7,-\n*5) {\n\s};}}
+\end{tikzpicture}}{Regla de las diagonales: se sigue cada flecha de arriba abajo, empezando por la de arriba.}
+
+\begin{ejemplo}{Tres configuraciones}
+Escriba la configuración electrónica de (a) silicio, $Z = 14$; (b) potasio, $Z = 19$; (c) bromo, $Z = 35$. Diga cuántos
+niveles ocupa cada uno y cuántos electrones de valencia tiene.
+
+\solucion Se llenan los subniveles en orden hasta repartir todos los electrones (los superíndices deben sumar $Z$).
+\begin{align*}
+\text{(a)}\quad & \mathrm{Si}: 1s^2\, 2s^2\, 2p^6\, 3s^2\, 3p^2 && 3 \text{ niveles; } 2 + 2 = 4 \text{ de valencia.} \\
+\text{(b)}\quad & \mathrm{K}: 1s^2\, 2s^2\, 2p^6\, 3s^2\, 3p^6\, 4s^1 && 4 \text{ niveles; } 1 \text{ de valencia.} \\
+\text{(c)}\quad & \mathrm{Br}: 1s^2\, 2s^2\, 2p^6\, 3s^2\, 3p^6\, 4s^2\, 3d^{10}\, 4p^5 && 4 \text{ niveles; } 2 + 5 = 7 \text{ de valencia.}
+\end{align*}
+En (b), el electrón número $19$ entra en $4s$ y no en $3d$, porque $4s$ tiene menos energía. En (c), los $10$ electrones de
+$3d$ no cuentan como de valencia: el último nivel es el $4$, con $4s^2\,4p^5$. Repartido por niveles, el bromo queda
+$2, 8, 18, 7$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El ensayo a la llama}
+Un grupo calienta en la llama un alambre limpio untado con distintas sales y anota el color: litio, rojo carmín; sodio, amarillo
+intenso; potasio, violeta pálido; cobre, verde azulado. Antes de cada prueba pasan el alambre limpio por la llama y no cambia el
+color. Una muestra desconocida da llama amarilla intensa. ¿Qué pueden concluir? ¿Pueden concluir que la muestra \emph{no}
+tiene potasio?
+
+\solucion La prueba con el alambre limpio es el \textbf{control}: muestra que el color viene de la sal y no del alambre ni del
+gas. Como el amarillo intenso es la firma del sodio, la muestra contiene sodio. Pero no pueden descartar el potasio: el amarillo
+del sodio es tan fuerte que tapa el violeta pálido del potasio. (En los laboratorios se mira la llama a través de un vidrio de
+cobalto, que absorbe el amarillo.) Los datos permiten afirmar lo que se vio, no lo que pudo quedar escondido. \fin
+\end{ejemplo}
+
+\tema{La tabla periódica} En 1869 Mendeléiev ordenó los elementos conocidos por su masa y notó que las propiedades se repetían
+cada cierto número de lugares; dejó huecos para elementos que todavía no se conocían y predijo sus propiedades. Hoy la tabla se
+ordena por número atómico (figura 7.1.5).
+
+\figura{\begin{tikzpicture}[x=6.6mm,y=6.6mm]
+  \foreach \s/\z/\c/\r/\k in {H/1/1/1/zverde!22,He/2/18/1/zhielo!55,
+    Li/3/1/2/zcoral!25,Be/4/2/2/zambar!25,B/5/13/2/zviol!22,C/6/14/2/zverde!22,N/7/15/2/zverde!22,O/8/16/2/zverde!22,F/9/17/2/zverde!45,Ne/10/18/2/zhielo!55,
+    Na/11/1/3/zcoral!25,Mg/12/2/3/zambar!25,Al/13/13/3/zazul!14,Si/14/14/3/zviol!22,P/15/15/3/zverde!22,S/16/16/3/zverde!22,Cl/17/17/3/zverde!45,Ar/18/18/3/zhielo!55,
+    K/19/1/4/zcoral!25,Ca/20/2/4/zambar!25,Sc/21/3/4/zgris!15,Ti/22/4/4/zgris!15,V/23/5/4/zgris!15,Cr/24/6/4/zgris!15,Mn/25/7/4/zgris!15,Fe/26/8/4/zgris!15,Co/27/9/4/zgris!15,Ni/28/10/4/zgris!15,Cu/29/11/4/zgris!15,Zn/30/12/4/zgris!15,Ga/31/13/4/zazul!14,Ge/32/14/4/zviol!22,As/33/15/4/zviol!22,Se/34/16/4/zverde!22,Br/35/17/4/zverde!45,Kr/36/18/4/zhielo!55}{%
+    \fill[\k] (\c-.47,-\r-.47) rectangle (\c+.47,-\r+.47);
+    \draw[white,line width=.6pt] (\c-.47,-\r-.47) rectangle (\c+.47,-\r+.47);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (\c,-\r-.08) {\s};
+    \node[font=\zsf\tiny,text=zgris] at (\c-.2,-\r+.3) {\scalebox{.8}{\z}};}
+  \foreach \c in {1,...,18}{\node[font=\zsf\tiny,text=zazul] at (\c,-.3) {\c};}
+  \foreach \r in {1,...,4}{\node[font=\zsf\tiny,text=zazul] at (.25,-\r) {\r};}
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (9.5,0) {grupo};
+  \node[font=\zsf\tiny,text=zazul,rotate=90,anchor=south] at (-.05,-2.5) {periodo};
+  \foreach \k/\t [count=\i] in {zcoral!25/alcalinos,zambar!25/alcalinotérreos,zgris!15/de transición,zazul!14/otros metales,zviol!22/metaloides,zverde!22/no metales,zverde!45/halógenos,zhielo!55/gases nobles}{%
+    \pgfmathsetmacro{\xx}{1+mod(\i-1,4)*4.4}\pgfmathsetmacro{\yy}{-5.15-floor((\i-1)/4)*.62}
+    \fill[\k] (\xx-.25,\yy-.2) rectangle (\xx+.15,\yy+.2); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (\xx+.25,\yy) {\t};}
+\end{tikzpicture}}{Los cuatro primeros periodos de la tabla. El número pequeño de cada casilla es el número atómico. Los
+periodos 5, 6 y 7 siguen la misma forma, con los lantánidos y actínidos aparte.}
+
+\begin{definicion}{Periodo y grupo}
+Una fila de la tabla es un \textbf{periodo} y una columna es un \textbf{grupo}. Todos los elementos de un periodo ocupan el
+mismo número de niveles de energía. Los elementos de un grupo tienen el mismo número de electrones de valencia y por eso
+reaccionan de forma parecida: forman una \textbf{familia}, como los metales alcalinos (grupo 1), los alcalinotérreos (grupo 2),
+los halógenos (grupo 17) y los gases nobles (grupo 18).
+\end{definicion}
+
+\begin{propiedad}{Leer la ubicación}
+Para los grupos 1, 2 y 13 a 18:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item el número del periodo es el número de niveles ocupados;
+  \item los electrones de valencia son $1$ y $2$ en los grupos 1 y 2, y el número del grupo menos $10$ en los grupos 13 a 18.
+\end{itemize}
+La excepción es el helio: está en el grupo 18 porque, como los demás gases nobles, tiene su último nivel lleno, aunque con solo
+$2$ electrones.
+\end{propiedad}
+
+Los \textbf{metales} (a la izquierda y en el centro) tienden a perder sus pocos electrones de valencia y formar cationes; los
+\textbf{no metales} (a la derecha) tienden a ganar electrones y formar aniones; los \textbf{metaloides}, en la frontera, tienen
+propiedades intermedias. Los gases nobles casi no reaccionan: su último nivel ya está lleno.
+
+\tema{Tendencias periódicas} La tabla no solo agrupa a los parecidos: también permite predecir cómo cambian ciertas
+propiedades de un lugar a otro.
+
+\begin{definicion}{Radio, energía de ionización y electronegatividad}
+El \textbf{radio atómico} mide el tamaño del átomo (en picómetros, $1~\text{pm} = 10^{-12}$~m). La \textbf{energía de
+ionización} es la energía necesaria para arrancarle un electrón a un átomo aislado. La \textbf{electronegatividad} mide cuánto
+atrae un átomo los electrones de un enlace; en la escala de Pauling va de $0.7$ a $4.0$, y el flúor es el más electronegativo.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!8] (0,0) rectangle (36,22); \draw[zlinea,line width=.4pt] (0,0) rectangle (36,22);
+  \draw[zcoral,line width=.8pt,-{Stealth[length=1.8mm]}] (3,25)--(33,25);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south,align=center] at (18,25.6) {electronegatividad y\\energía de ionización};
+  \draw[zcoral,line width=.8pt,-{Stealth[length=1.8mm]}] (39,2)--(39,20);
+  \draw[zverde,line width=.8pt,-{Stealth[length=1.8mm]}] (33,-3)--(3,-3);
+  \draw[zverde,line width=.8pt,-{Stealth[length=1.8mm]}] (-3,20)--(-3,2);
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=north] at (18,-3.6) {radio atómico};
+  \node[font=\zsf\tiny\bfseries,text=zcoral] at (32,18.5) {F};
+  \node[font=\zsf\tiny\bfseries,text=zverde!80!black] at (3.5,3) {Cs};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (18,11) {aumenta en el\\sentido de la flecha};
+\end{tikzpicture}}{Hacia arriba y a la derecha crecen la electronegatividad y la energía de ionización; hacia abajo y a la
+izquierda crece el radio.}
+
+\begin{propiedad}{Tendencias en la tabla}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Al bajar por un grupo} el radio aumenta, porque cada periodo añade un nivel de energía. Los electrones de
+    valencia quedan más lejos del núcleo y cuesta menos arrancarlos: la energía de ionización y la electronegatividad bajan.
+  \item \textbf{Al avanzar por un periodo} hacia la derecha el radio disminuye: el número de niveles es el mismo, pero hay más
+    protones que atraen con más fuerza a los electrones. La energía de ionización y la electronegatividad suben.
+\end{itemize}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=4.8mm,y=.12mm]
+  \foreach \v in {0,50,100,150,200}{\draw[zlinea,line width=.3pt] (.4,\v)--(7.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (.35,\v) {\v};}
+  \foreach \x/\h/\t in {1/186/Na,2/160/Mg,3/143/Al,4/117/Si,5/110/P,6/104/S,7/99/Cl}{%
+    \fill[zazul!22] (\x-.32,0) rectangle (\x+.32,\h); \draw[zazul,line width=.4pt] (\x-.32,0) rectangle (\x+.32,\h);
+    \node[font=\zsf\tiny,text=ztinta] at (\x,-14) {\t}; \node[font=\zsf\tiny,text=zazul,anchor=south] at (\x,\h) {\h};}
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (.3,212) {radio (pm)};
+\end{tikzpicture}}{Radios atómicos aproximados del periodo 3, en picómetros.}
+
+\begin{ejemplo}{Los átomos del periodo 3}
+La figura 7.1.7 muestra el radio de los átomos del periodo 3, del sodio al cloro. (a) Describa la tendencia. (b) ¿En qué
+porcentaje es menor el radio del cloro que el del sodio? (c) Explique la tendencia.
+
+\solucion (a) El radio disminuye siempre al avanzar: de $186$~pm en el sodio a $99$~pm en el cloro. (b) Baja
+$186 - 99 = 87$~pm sobre $186$: $\frac{87}{186} \approx 0.47$, es decir, cerca de un $47\,\%$. (c) Los siete átomos tienen
+tres niveles ocupados, pero el número de protones sube de $11$ a $17$. Un núcleo con más carga atrae con más fuerza a los
+mismos niveles y el átomo se encoge. Observe que \emph{más electrones} no quiere decir \emph{átomo más grande}: lo que agranda
+un átomo es un nivel nuevo, y eso solo pasa al bajar de periodo. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo ubicar un elemento y predecir su comportamiento}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Con $Z$, escriba la configuración electrónica (o reparta por niveles: $2, 8, 8, \dots$ hasta el calcio).
+  \item El último nivel ocupado da el periodo; sus electrones, los de valencia.
+  \item Con los electrones de valencia ubique el grupo (1, 2 o 13 a 18).
+  \item Con pocos electrones de valencia (1 a 3) el átomo tiende a perderlos y formar un catión; con muchos (5 a 7), a ganar los
+    que le faltan para ocho y formar un anión.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El número de masa $A$ es entero y es de un isótopo; la masa atómica de la tabla es un promedio y casi nunca es entera.
+    No confunda los dos.
+  \item Al perder electrones, un átomo se achica: el sodio mide unos $186$~pm y el ion $\mathrm{Na}^+$, unos $102$~pm. Al
+    ganarlos, crece: el oxígeno mide unos $73$~pm y el ion $\mathrm{O}^{2-}$, unos $140$~pm.
+  \item El hidrógeno está en el grupo 1 porque tiene un electrón de valencia, pero no es un metal alcalino: es un gas no metálico.
+  \item Especies distintas pueden tener el mismo número de electrones: $\mathrm{O}^{2-}$, $\mathrm{F}^-$, Ne, $\mathrm{Na}^+$ y
+    $\mathrm{Mg}^{2+}$ tienen $10$ cada una. Se llaman \emph{isoelectrónicas} y no son el mismo elemento.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un átomo X tiene sus electrones repartidos así: $2, 8, 2$. Otro átomo Y los tiene así: $2, 8, 8, 2$. Es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{X y Y están en el mismo grupo y Y tiene mayor radio.}
+\opc{B}{X y Y están en el mismo periodo porque tienen los mismos electrones de valencia.}
+\opc{C}{Y tiene mayor energía de ionización que X porque tiene más electrones.}
+\opc{D}{X tiene más electrones de valencia que Y porque es más pequeño.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Los dos tienen $2$ electrones de valencia: grupo 2. Y ocupa un nivel más (periodo 4
+  frente a periodo 3), así que es más grande. Son el magnesio y el calcio.}
+\trampa{zcoral}{\textbf{B} confunde grupo con periodo: los electrones de valencia dan el grupo; el número de niveles, el periodo.}
+\trampa{zcoral}{\textbf{C} invierte la tendencia: el electrón de valencia de Y está más lejos y cuesta menos arrancarlo.}
+\trampa{zcoral}{\textbf{D}: los dos tienen $2$ electrones de valencia; el tamaño no los cambia.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle el número de protones, neutrones y electrones.}
+\begin{probs}
+  \item $\icfcnatomoNuc{23}{11}{Na}$ \res{$11$ protones, $12$ neutrones, $11$ electrones.}
+  \item $\icfcnatomoNuc{40}{18}{Ar}$
+  \item $\icfcnatomoNuc{79}{35}{Br}^{-}$ \res{$35$ protones, $44$ neutrones, $36$ electrones.}
+  \item $\icfcnatomoNuc{24}{12}{Mg}^{2+}$
+  \item $\icfcnatomoNuc{207}{82}{Pb}^{2+}$ \res{$82$ protones, $125$ neutrones, $80$ electrones.}
+  \item $\icfcnatomoNuc{14}{7}{N}^{3-}$
+\end{probs}
+\grupo{En los problemas 7 a 10 identifique la especie o su relación.}
+\begin{probs}
+  \item Un átomo tiene $26$ protones y $30$ neutrones; otro, $26$ protones y $32$ neutrones. ¿Qué relación hay entre ellos? \res{Son isótopos del mismo elemento (hierro), de masas $56$ y $58$.}
+  \item Una especie tiene $12$ protones y $10$ electrones. ¿Qué elemento es y cuál es su carga?
+  \item Una especie tiene $8$ protones, $10$ neutrones y $10$ electrones. Escríbala con su notación completa. \res{$\icfcnatomoNuc{18}{8}{O}^{2-}$.}
+  \item El uranio tiene $Z = 92$. ¿Cuántos neutrones tienen el uranio~235 y el uranio~238?
+\end{probs}
+\grupo{En los problemas 11 a 16 trabaje con configuraciones y ubicación en la tabla.}
+\begin{probs}
+  \item Escriba la configuración electrónica del fósforo ($Z = 15$) y diga su periodo, su grupo y sus electrones de valencia. \res{$1s^2\,2s^2\,2p^6\,3s^2\,3p^3$; periodo 3, grupo 15, $5$ de valencia.}
+  \item Escriba la configuración electrónica del galio ($Z = 31$).
+  \item Un átomo neutro tiene la configuración $1s^2\,2s^2\,2p^6\,3s^2\,3p^4$. ¿Cuál es su número atómico, su periodo y su grupo? \res{$Z = 16$ (azufre), periodo 3, grupo 16.}
+  \item ¿Qué elemento está en el periodo 4 y el grupo 17? ¿Cuántos electrones de valencia tiene?
+  \item ¿Cuántos electrones caben como máximo en el nivel $n = 3$? ¿Y en el $n = 4$? \res{$2(3)^2 = 18$ y $2(4)^2 = 32$.}
+  \item Reparta por niveles los electrones del aluminio ($Z = 13$). ¿Qué ion tiende a formar?
+\end{probs}
+\grupo{En los problemas 17 a 20 use las tendencias periódicas.}
+\begin{probs}
+  \item Ordene de mayor a menor radio: Mg, Cl, Na. \res{$\mathrm{Na} > \mathrm{Mg} > \mathrm{Cl}$: los tres están en el periodo 3 y el radio baja hacia la derecha.}
+  \item ¿Cuál es más electronegativo, el nitrógeno o el oxígeno? ¿Por qué?
+  \item Ordene de menor a mayor energía de ionización: K, Li, Na. \res{$\mathrm{K} < \mathrm{Na} < \mathrm{Li}$: al bajar por el grupo 1 el electrón de valencia queda más lejos.}
+  \item ¿Qué es más grande, un átomo de oxígeno o un ion $\mathrm{O}^{2-}$? Explique.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item El magnesio natural tiene $79\,\%$ de magnesio~24, $10\,\%$ de magnesio~25 y $11\,\%$ de magnesio~26. Estime su masa atómica. \res{$0.79(24) + 0.10(25) + 0.11(26) = 24.32$~u.}
+  \item El galio natural tiene $60\,\%$ de galio~69 y $40\,\%$ de galio~71. Estime su masa atómica.
+  \item En el ensayo a la llama del ejemplo 7, una muestra da una llama verde azulada. ¿Qué metal contiene? ¿Qué prueba de control debe hacerse antes? \res{Cobre. Antes hay que pasar el alambre limpio por la llama y comprobar que no la colorea.}
+  \item La tabla da la primera energía de ionización de cuatro metales del grupo 1. Describa la tendencia y explíquela.\par
+    {\centering\zsf\footnotesize\begin{tabular}{@{}lcccc@{}}\toprule Elemento & Li & Na & K & Rb \\ \midrule kJ/mol & 520 & 496 & 419 & 403 \\ \bottomrule\end{tabular}\par}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un ion $\mathrm{X}^{3+}$ tiene $10$ electrones. El número atómico de X es
+    \abcd{$13$}{$10$}{$7$}{$3$}
+    \res{A. Perdió tres electrones: tenía $10 + 3 = 13$ (es el aluminio). C resta en vez de sumar.}
+  \item Dos isótopos de un mismo elemento se diferencian en
+    \abcd{el número de protones}{el número de neutrones}{el número de electrones}{la carga del núcleo}
+  \item Al bajar por el grupo 17 (flúor, cloro, bromo, yodo) el radio atómico aumenta porque
+    \abcd{cada elemento tiene un nivel de energía más}{la carga del núcleo disminuye}{los átomos pierden electrones}{los neutrones ocupan más espacio}
+    \res{A. Cada periodo añade un nivel; la carga del núcleo, en cambio, aumenta.}
+  \item Si el modelo de Thomson hubiera sido correcto, en el experimento de la lámina de oro se habría esperado que
+    \abcd{muchas partículas rebotaran}{todas las partículas se detuvieran}{casi todas pasaran con desviaciones pequeñas}{las partículas se volvieran negativas}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el número de masa de un átomo es entero y la masa atómica de la tabla no lo es? \res{El número de masa cuenta partículas de un isótopo; la masa de la tabla es el promedio ponderado de las masas de los isótopos naturales.}
+  \item ¿Puede un átomo de hierro convertirse en uno de cobre en una reacción química? Explique.
+  \item El argón~40 y el calcio~40 tienen el mismo número de masa. ¿Son isótopos? \res{No. Los isótopos tienen el mismo número de protones; el argón tiene $18$ y el calcio $20$.}
+  \item El helio tiene $2$ electrones de valencia, como el magnesio. ¿Por qué no está en el grupo 2?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Tipos de enlace}
+\begin{entrada}
+\begin{repaso}
+  \item Electrones de valencia y grupo de la tabla (sección 7.1).
+  \item Cationes y aniones (sección 7.1).
+  \item Electronegatividad y su tendencia en la tabla (sección 7.1).
+  \item Una corriente eléctrica es un movimiento de cargas.
+\end{repaso}
+\introduccion Una cuchara de acero, un cristal de sal y un cubo de hielo son sólidos. Pero la cuchara conduce la electricidad y
+se dobla sin romperse; el cristal de sal se parte en pedacitos de caras planas y aguanta cientos de grados sin fundirse; el
+hielo se derrite en la mano. Las tres diferencias tienen una misma causa: cómo están unidos sus átomos.
+\begin{center}\itshape ¿Qué hacen los átomos con sus electrones para quedar unidos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.2 de Ciencias Naturales. En la app reconoces cada enlace por lo que hacen los electrones y por las
+propiedades de la sustancia; aquí están las estructuras de Lewis, las fórmulas, la polaridad y el diseño de pruebas.}
+
+\tema{Por qué se unen los átomos} Los gases nobles casi no reaccionan: su último nivel está lleno. Los demás átomos, al unirse,
+quedan en una situación de menor energía, más estable, y casi siempre lo logran completando ocho electrones en su último nivel.
+
+\begin{definicion}{Regla del octeto y símbolo de Lewis}
+La \textbf{regla del octeto} dice que, al formar enlaces, los átomos tienden a quedar con ocho electrones en su último nivel,
+como un gas noble. El hidrógeno es la excepción principal: se completa con dos. El \textbf{símbolo de Lewis} de un elemento es
+su símbolo químico rodeado de un punto por cada electrón de valencia (figura 7.2.1).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \icfcnatomoLewis{(0,0)}{Na}{0}{1}{0}{0}
+  \icfcnatomoLewis{(11,0)}{Mg}{0}{1}{0}{1}
+  \icfcnatomoLewis{(22,0)}{Al}{1}{1}{0}{1}
+  \icfcnatomoLewis{(33,0)}{Si}{1}{1}{1}{1}
+  \icfcnatomoLewis{(0,-11)}{P}{2}{1}{1}{1}
+  \icfcnatomoLewis{(11,-11)}{S}{2}{2}{1}{1}
+  \icfcnatomoLewis{(22,-11)}{Cl}{2}{2}{2}{1}
+  \icfcnatomoLewis{(33,-11)}{Ar}{2}{2}{2}{2}
+  \foreach \x/\t in {0/1,11/2,22/13,33/14}{\node[font=\zsf\tiny,text=zgris] at (\x,5) {grupo \t};}
+  \foreach \x/\t in {0/15,11/16,22/17,33/18}{\node[font=\zsf\tiny,text=zgris] at (\x,-16) {grupo \t};}
+\end{tikzpicture}}{Símbolos de Lewis del periodo 3. Cada punto es un electrón de valencia.}
+
+Hay tres maneras principales de llegar al octeto, y cada una deja su huella en las propiedades de la sustancia: entregar
+electrones, compartirlos o juntarlos en un fondo común.
+
+\tema{El enlace iónico} Un metal tiene pocos electrones de valencia y le cuesta poco perderlos; un no metal tiene muchos y
+tiende a ganar los que le faltan. Cuando se encuentran, el metal le entrega electrones al no metal.
+
+\begin{definicion}{Enlace iónico}
+El \textbf{enlace iónico} es la atracción eléctrica entre iones de carga opuesta que se forman cuando un metal entrega
+electrones a un no metal. Los iones no forman moléculas sueltas: se acomodan en una \textbf{red cristalina}, en la que cada
+catión queda rodeado de aniones y cada anión de cationes (figura 7.2.2).
+\end{definicion}
+
+Quién entrega y quién recibe se lee en las tendencias de la sección 7.1: el metal tiene energía de ionización baja y el no
+metal, electronegatividad alta. Por eso los compuestos iónicos típicos unen un elemento de la izquierda de la tabla (grupos 1 y
+2) con uno de la derecha (grupos 16 y 17); cuanto más lejos están en la tabla, más claramente iónico es el enlace.
+
+\begin{propiedad}{La fórmula de un compuesto iónico}
+Un compuesto iónico es eléctricamente neutro: las cargas de sus iones suman cero. Su fórmula indica la proporción más sencilla
+de cationes y aniones que lo logra. Atajo: la carga de cada ion, sin el signo, pasa a ser el subíndice del otro, y después se
+simplifica si se puede.
+\end{propiedad}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \icfcnatomoLewis{(0,0)}{Mg}{0}{1}{0}{1}
+  \node[font=\zsf\small,text=zgris] at (9,0) {$+$};
+  \icfcnatomoLewis{(19,0)}{O}{2}{1}{1}{2}
+  \draw[zazul,line width=.5pt,-{Stealth[length=1.4mm]}] (3.3,1.2) .. controls (8,9) and (13,8) .. (15.8,2.6);
+  \draw[zazul,line width=.5pt,-{Stealth[length=1.4mm]}] (-3.3,-1.2) .. controls (2,-11) and (16,-10) .. (19,-3.4);
+  \draw[zgris,line width=.6pt,-{Stealth[length=1.8mm]}] (27,0)--(36,0);
+  \node[font=\zsf\small\bfseries,text=znoche] at (42,0) {Mg};
+  \draw[zgris,line width=.4pt] (38.5,-4)--(37.8,-4)--(37.8,4)--(38.5,4) (45.5,-4)--(46.2,-4)--(46.2,4)--(45.5,4);
+  \node[font=\zsf\scriptsize,text=zcoral] at (48.8,4.4) {$2+$};
+  \icfcnatomoLewis{(60,0)}{O}{2}{2}{2}{2}
+  \draw[zgris,line width=.4pt] (55,-5)--(54.3,-5)--(54.3,5)--(55,5) (65,-5)--(65.7,-5)--(65.7,5)--(65,5);
+  \node[font=\zsf\scriptsize,text=zcoral] at (68.3,5.4) {$2-$};
+  \node[font=\zsf\tiny,text=zgris] at (19,-14) {$2, 8, 2$ \quad $2, 6$};
+  \node[font=\zsf\tiny,text=zgris] at (55,-14) {$2, 8$ \quad\; $2, 8$};
+  \begin{scope}[shift={(84,-10)}]
+    \foreach \i in {0,...,4}{\foreach \j in {0,...,3}{%
+      \pgfmathtruncatemacro{\pp}{mod(\i+\j,2)}
+      \ifnum\pp=0 \fill[zazul!30] (\i*5,\j*5) circle (1.4); \node[font=\zsf\tiny,text=zazul] at (\i*5,\j*5) {$+$};
+      \else \fill[zcoral!30] (\i*5,\j*5) circle (2.2); \node[font=\zsf\tiny,text=zcoral] at (\i*5,\j*5) {$-$};\fi}}
+    \node[font=\zsf\tiny,text=zgris] at (10,-5) {red cristalina};
+  \end{scope}
+\end{tikzpicture}}{El magnesio entrega sus dos electrones de valencia al oxígeno: los dos quedan con ocho en el último nivel. Los
+iones $\mathrm{Mg}^{2+}$ (pequeños) y $\mathrm{O}^{2-}$ (grandes) se ordenan en una red.}
+
+\begin{ejemplo}{Tres fórmulas}
+Escriba la fórmula del compuesto que forman (a) litio y oxígeno; (b) aluminio y oxígeno; (c) magnesio y nitrógeno.
+
+\solucion Primero se halla el ion de cada elemento con su grupo: el litio (grupo 1) da $\mathrm{Li}^+$; el aluminio (grupo 13),
+$\mathrm{Al}^{3+}$; el magnesio (grupo 2), $\mathrm{Mg}^{2+}$; el oxígeno (grupo 16, le faltan dos), $\mathrm{O}^{2-}$; el
+nitrógeno (grupo 15, le faltan tres), $\mathrm{N}^{3-}$. Luego se iguala la carga:
+\begin{align*}
+\text{(a)}\quad & \mathrm{Li_2O}: \quad 2(+1) + 1(-2) = 0. \\
+\text{(b)}\quad & \mathrm{Al_2O_3}: \quad 2(+3) + 3(-2) = 6 - 6 = 0. \\
+\text{(c)}\quad & \mathrm{Mg_3N_2}: \quad 3(+2) + 2(-3) = 6 - 6 = 0.
+\end{align*}
+En (b) no sirve $\mathrm{AlO}$: daría $+3 - 2 = +1$. Hace falta el mínimo común múltiplo de $3$ y $2$, que es $6$. \fin
+\end{ejemplo}
+
+Las propiedades de las sustancias iónicas salen de la red. Para fundirlas hay que separar iones que se atraen con fuerza, así
+que sus puntos de fusión son altos. Son duras pero \textbf{frágiles}: un golpe corre una capa de la red, quedan enfrentados
+iones de igual carga, se repelen y el cristal se parte. Sólidas no conducen la electricidad porque los iones están fijos;
+\textbf{fundidas o disueltas en agua sí conducen}, porque los iones quedan libres para moverse.
+
+\begin{ejemplo}{¿Por qué funde tan alto?}
+El cloruro de potasio, KCl, funde a $770\,^\circ$C, y el óxido de magnesio, MgO, a $2\,852\,^\circ$C. Los dos son iónicos.
+Explique la diferencia.
+
+\solucion La atracción entre dos iones es más fuerte cuanto mayores son sus cargas y cuanto más cerca quedan sus centros. En el
+KCl las cargas son $+1$ y $-1$; en el MgO, $+2$ y $-2$, y el producto de las cargas es cuatro veces mayor. Además, los iones
+$\mathrm{Mg}^{2+}$ y $\mathrm{O}^{2-}$ son más pequeños que $\mathrm{K}^+$ y $\mathrm{Cl}^-$, así que quedan más cerca. Las dos
+cosas hacen la red del MgO mucho más difícil de deshacer. Por eso el MgO se usa para recubrir el interior de hornos. \fin
+\end{ejemplo}
+
+\tema{El enlace covalente} Entre dos no metales ninguno cede: los dos quieren ganar electrones. La salida es compartir.
+
+\begin{definicion}{Enlace covalente}
+El \textbf{enlace covalente} es la unión de dos átomos que comparten uno o más pares de electrones; cada par compartido cuenta
+para el octeto de los dos. Un par compartido es un enlace \textbf{simple} (se dibuja con una raya), dos pares un enlace
+\textbf{doble} y tres pares un enlace \textbf{triple}. Los pares que no se comparten se llaman \textbf{pares libres}. Las
+sustancias covalentes suelen formar \textbf{moléculas}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  % Cl2
+  \icfcnatomoLewis{(0,0)}{Cl}{2}{0}{2}{2}
+  \icfcnatomoLewis{(11,0)}{Cl}{2}{2}{2}{0}
+  \draw[znoche,line width=.6pt] (3,0)--(8,0);
+  % N2
+  \icfcnatomoLewis{(24,0)}{N}{0}{0}{0}{2}
+  \icfcnatomoLewis{(33,0)}{N}{0}{2}{0}{0}
+  \foreach \d in {-.8,0,.8}{\draw[znoche,line width=.5pt] (26,\d)--(31,\d);}
+  % NH3
+  \icfcnatomoLewis{(8,-15)}{N}{2}{0}{0}{0}
+  \node[font=\zsf\small\bfseries,text=znoche] at (0,-15) {H}; \node[font=\zsf\small\bfseries,text=znoche] at (16,-15) {H}; \node[font=\zsf\small\bfseries,text=znoche] at (8,-23) {H};
+  \draw[znoche,line width=.6pt] (1.8,-15)--(6,-15) (10,-15)--(14.2,-15) (8,-17.2)--(8,-21.2);
+  % CO2
+  \icfcnatomoLewis{(22,-15)}{O}{2}{0}{2}{0}
+  \node[font=\zsf\small\bfseries,text=znoche] at (29,-15) {C};
+  \icfcnatomoLewis{(36,-15)}{O}{2}{0}{2}{0}
+  \foreach \d in {-.6,.6}{\draw[znoche,line width=.5pt] (24,-15+\d)--(27.4,-15+\d) (30.6,-15+\d)--(34,-15+\d);}
+  \node[font=\zsf\tiny,text=zgris] at (5.5,5.5) {$\mathrm{Cl_2}$};
+  \node[font=\zsf\tiny,text=zgris] at (28.5,5.5) {$\mathrm{N_2}$};
+  \node[font=\zsf\tiny,text=zgris] at (8,-27) {$\mathrm{NH_3}$};
+  \node[font=\zsf\tiny,text=zgris] at (29,-22) {$\mathrm{CO_2}$};
+\end{tikzpicture}}{Estructuras de Lewis. Cada raya es un par compartido; los puntos son pares libres.}
+
+\begin{ejemplo}{Dos estructuras de Lewis}
+Dibuje la estructura de Lewis del amoníaco, $\mathrm{NH_3}$, y la del dióxido de carbono, $\mathrm{CO_2}$.
+
+\solucion \textit{Amoníaco.} El nitrógeno aporta $5$ electrones de valencia y cada hidrógeno $1$: en total
+$5 + 3(1) = 8$. El nitrógeno va en el centro con tres enlaces simples, uno con cada hidrógeno ($6$ electrones), y los $2$ que
+sobran quedan como un par libre sobre el nitrógeno. Comprobación: el nitrógeno tiene $3 \cdot 2 + 2 = 8$ y cada hidrógeno $2$.
+
+\textit{Dióxido de carbono.} Hay $4 + 2(6) = 16$ electrones. Con enlaces simples el carbono quedaría con solo $4$; con un enlace
+doble a cada oxígeno ($8$ electrones compartidos) y dos pares libres en cada oxígeno ($8$ más) se usan los $16$ y los tres
+átomos completan ocho (figura 7.2.3). \fin
+\end{ejemplo}
+
+\tema{Polar o apolar} Cuando los dos átomos de un enlace son iguales, como en el $\mathrm{Cl_2}$, comparten los electrones por
+igual. Cuando son distintos, el más electronegativo jala el par hacia su lado: ese extremo queda un poco negativo
+($\delta^-$) y el otro un poco positivo ($\delta^+$).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \shade[left color=zazul!10,right color=zcoral!40] (8,14) ellipse (12 and 5);
+  \node[font=\zsf\small\bfseries,text=znoche] at (2,14) {H}; \node[font=\zsf\small\bfseries,text=znoche] at (15,14) {Cl};
+  \draw[znoche,line width=.6pt] (4,14)--(12.5,14);
+  \node[font=\zsf\scriptsize,text=zazul] at (2,21.5) {$\delta^+$}; \node[font=\zsf\scriptsize,text=zcoral] at (15,21.5) {$\delta^-$};
+  \fill[zverde!30] (0,0) rectangle (4,3); \fill[zambar!30] (4,0) rectangle (17,3); \fill[zcoral!30] (17,0) rectangle (33,3);
+  \foreach \x/\t in {0/0,4/0.4,17/1.7,33/3.3}{\draw[ztinta,line width=.3pt] (\x,0)--(\x,-1); \node[font=\zsf\tiny,text=zgris] at (\x,-2.8) {\t};}
+  \node[font=\zsf\tiny,text=ztinta] at (1.5,6) {apolar};
+  \node[font=\zsf\tiny,text=ztinta] at (10.5,6) {polar};
+  \node[font=\zsf\tiny,text=ztinta] at (27,6) {iónico};
+  \node[font=\zsf\tiny,text=zgris] at (16.5,-6) {diferencia de electronegatividad};
+\end{tikzpicture}}{Arriba, el cloro jala el par compartido. Abajo, la guía para clasificar un enlace (la zona media es una transición).}
+
+\begin{definicion}{Enlace covalente polar y apolar}
+Un enlace covalente es \textbf{apolar} si los electrones se comparten por igual o casi, y \textbf{polar} si el átomo más
+electronegativo los atrae más. Como guía se usa la diferencia de electronegatividad $\Delta EN$ entre los dos átomos: hasta
+cerca de $0.4$, apolar; entre $0.4$ y $1.7$, polar; por encima de $1.7$, entre un metal y un no metal, el enlace es iónico
+(figura 7.2.4).
+\end{definicion}
+
+\begin{ejemplo}{Clasificar enlaces}
+Con las electronegatividades H $2.20$, C $2.55$, N $3.04$, O $3.44$, Br $2.96$ y Ca $1.00$, clasifique los enlaces H--Br,
+C--H, N--N y Ca--O.
+
+\solucion Se resta el menor del mayor:
+\begin{align*}
+\text{H--Br}: &\quad 2.96 - 2.20 = 0.76 && \text{covalente polar; el bromo queda } \delta^-. \\
+\text{C--H}: &\quad 2.55 - 2.20 = 0.35 && \text{covalente, prácticamente apolar.} \\
+\text{N--N}: &\quad 3.04 - 3.04 = 0 && \text{covalente apolar.} \\
+\text{Ca--O}: &\quad 3.44 - 1.00 = 2.44 && \text{iónico: metal y no metal.}
+\end{align*}
+Lo que cuenta es el tamaño de la diferencia, no quién va primero; por eso siempre se resta el menor del mayor. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Enlaces polares, molécula apolar}
+Los enlaces C$=$O del $\mathrm{CO_2}$ son polares ($\Delta EN = 0.89$) y también los N--H del $\mathrm{NH_3}$
+($\Delta EN = 0.84$). Sin embargo, la molécula de $\mathrm{CO_2}$ es apolar y la de $\mathrm{NH_3}$ es polar. ¿Cómo puede ser?
+
+\solucion Una molécula es polar si, en conjunto, tiene un extremo más negativo que otro. El $\mathrm{CO_2}$ es lineal: cada
+oxígeno jala hacia su lado con la misma fuerza y en sentidos opuestos, como dos personas que tiran de una cuerda con la misma
+fuerza; los efectos se cancelan. El $\mathrm{NH_3}$ tiene forma de pirámide, con el par libre arriba: los tres enlaces jalan hacia
+el nitrógeno y no se cancelan, así que el lado del nitrógeno queda negativo. La polaridad de una molécula depende de sus
+enlaces \emph{y} de su forma. \fin
+\end{ejemplo}
+
+\tema{El enlace metálico} En un trozo de metal todos los átomos tienen pocos electrones de valencia y ninguno quiere
+ganar más. La solución es juntarlos.
+
+\begin{definicion}{Enlace metálico}
+En el \textbf{enlace metálico} los átomos de un metal sueltan sus electrones de valencia, que quedan libres de moverse por toda
+la pieza como un \textbf{mar de electrones}. Los cationes que resultan se ordenan en una red y el mar de electrones, con su
+carga negativa, los mantiene unidos (figura 7.2.5).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zhielo!18] (-3,-3) rectangle (33,18); \draw[zlinea,line width=.4pt] (-3,-3) rectangle (33,18);
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,2}{\fill[zazul!30] (\i*7.5,\j*7.5) circle (2.4); \node[font=\zsf\tiny,text=zazul] at (\i*7.5,\j*7.5) {$+$};}}
+  \pgfmathsetseed{7}
+  \foreach \k in {1,...,26}{\fill[zcoral] ({-2+rnd*34},{-2+rnd*19}) circle (.45);}
+  \draw[zcoral,line width=.4pt,-{Stealth[length=1.2mm]}] (12,4)--(16,3);
+  \draw[zcoral,line width=.4pt,-{Stealth[length=1.2mm]}] (20,12)--(24,13);
+\end{tikzpicture}}{Cationes metálicos en un mar de electrones (puntos) que se mueven por toda la pieza.}
+
+El mar de electrones explica las propiedades de los metales. \textbf{Conducen la electricidad en estado sólido}, porque sus
+electrones se mueven libremente, y también conducen bien el calor. Tienen \textbf{brillo}, porque los electrones libres
+reflejan la luz. Son \textbf{maleables} (se aplanan en láminas) y \textbf{dúctiles} (se estiran en alambres): cuando una capa de
+cationes se corre, el mar se acomoda y la pieza sigue unida, en vez de partirse como un cristal iónico. El oro, por ejemplo, se
+puede martillar hasta láminas de menos de una milésima de milímetro. Sus puntos de fusión varían mucho: el mercurio es líquido a
+temperatura ambiente (funde a $-39\,^\circ$C) y el tungsteno de los filamentos funde a $3\,422\,^\circ$C.
+
+\tema{El enlace por sus propiedades} En el laboratorio nadie ve los electrones. Lo que se mide son propiedades, y de ellas se
+deduce el enlace.
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & Iónico & Covalente (moléculas) & Metálico \\ \midrule
+Entre & metal y no metal & no metales & átomos de metal \\
+Partículas & iones en red & moléculas & cationes y mar de electrones \\
+Punto de fusión & alto & casi siempre bajo & muy variable \\
+Conduce sólido & no & no & sí \\
+Conduce fundido o disuelto & sí & casi nunca & sí (fundido) \\
+Al golpearlo & se parte & blando o quebradizo & se deforma \\ \bottomrule
+\end{tabularx}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zgris,line width=.6pt] (0,14)--(0,0)--(20,0)--(20,14);
+  \fill[zhielo!35] (.3,.3) rectangle (19.7,10);
+  \fill[zgris!60] (5,3) rectangle (6.2,16); \fill[zgris!60] (13.8,3) rectangle (15,16);
+  \draw[ztinta,line width=.5pt] (5.6,16)--(5.6,24)--(9,24); \draw[ztinta,line width=.5pt] (14.4,16)--(14.4,24)--(13,24);
+  \draw[ztinta,line width=.9pt] (9,22.5)--(9,25.5); \draw[ztinta,line width=.5pt] (10,23.2)--(10,24.8); \draw[ztinta,line width=.5pt] (10,24)--(11,24);
+  \draw[ztinta,line width=.5pt] (13,24) circle (1.6); \draw[zambar,line width=.4pt] (11.9,22.9)--(14.1,25.1) (11.9,25.1)--(14.1,22.9);
+  \draw[ztinta,line width=.5pt] (11,24)--(11.4,24);
+  \node[font=\zsf\tiny,text=zgris] at (9.5,27.3) {pila};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=west] at (15,26.5) {bombillo};
+  \node[font=\zsf\tiny,text=zgris] at (10,-3) {electrodos en la muestra};
+\end{tikzpicture}}{Montaje para probar si una sustancia, sólida, fundida o disuelta, conduce la electricidad.}
+
+\begin{procedimiento}{Cómo deducir el enlace a partir de las propiedades}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Conduce en estado sólido? Si sí, el enlace es metálico.
+  \item Si no conduce sólido, pruebe fundido o disuelto en agua. Si entonces conduce, tiene iones: es iónico.
+  \item Si no conduce de ninguna forma y funde a temperatura baja, es covalente molecular.
+  \item Use siempre dos pistas, no una: un punto de fusión alto por sí solo no basta para decir «iónico».
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Cuatro sólidos blancos o grises}
+Un grupo estudia cuatro sólidos con el montaje de la figura 7.2.6 y un termómetro de alta temperatura. Antes de disolver cada
+muestra, prueba el agua destilada sola: el bombillo no prende.
+\begin{center}\zsf\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+Sólido & Funde a & Conduce sólido & Disuelto en agua & Conduce disuelto \\ \midrule
+P & $770\,^\circ$C & no & se disuelve & sí \\
+Q & $80\,^\circ$C & no & no se disuelve & --- \\
+R & $1\,710\,^\circ$C & no & no se disuelve & --- \\
+S & $420\,^\circ$C & sí & no se disuelve & --- \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Para qué sirve la prueba del agua destilada sola? (b) ¿Qué enlace tiene cada sólido?
+
+\solucion (a) Es el \textbf{control}: si el agua sola encendiera el bombillo, no se sabría si la corriente viene del sólido
+disuelto o del agua. Como no lo enciende, lo que conduzca después se debe al sólido. (b) S conduce sólido: es
+\textbf{metálico} (podría ser zinc). P no conduce sólido pero sí disuelto: tiene iones fijos que se liberan al disolverse, es
+\textbf{iónico}. Q funde a $80\,^\circ$C y no conduce: \textbf{covalente molecular}. R es la trampa: funde muy alto como un
+iónico, pero no se disuelve y no conduce de ninguna forma; sin la segunda pista no puede llamarse iónico. Es un sólido
+\textbf{covalente en red}, como el cuarzo, en el que todos los átomos están unidos por enlaces covalentes en una sola pieza
+gigante. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El enlace por la ubicación}
+Sin hacer pruebas, prediga el tipo de enlace en (a) $\mathrm{KI}$, (b) $\mathrm{CH_4}$, (c) una barra de hierro, (d)
+$\mathrm{SO_2}$ y (e) $\mathrm{CaCl_2}$.
+
+\solucion Se mira la clase de cada elemento en la tabla. (a) Potasio, metal, y yodo, no metal: iónico. (b) Carbono e hidrógeno,
+no metales: covalente. (c) Solo hierro, un metal: metálico. (d) Azufre y oxígeno, no metales: covalente (polar, porque el
+oxígeno es más electronegativo). (e) Calcio, metal, y cloro, no metal: iónico, con dos $\mathrm{Cl}^-$ por cada
+$\mathrm{Ca}^{2+}$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Los límites de $0.4$ y $1.7$ son una guía, no una ley. El enlace H--F tiene $\Delta EN = 1.78$ y es covalente polar:
+    son dos no metales que comparten.
+  \item No todas las sustancias covalentes funden bajo. En el diamante y el cuarzo los enlaces covalentes forman una red que
+    abarca todo el cristal, y funden a más de $1\,700\,^\circ$C. El grafito, también carbono puro, conduce la electricidad
+    porque algunos de sus electrones se mueven a lo largo de sus capas.
+  \item El agua de la llave conduce un poco porque lleva sales disueltas; el agua destilada casi nada. Por eso los aparatos
+    eléctricos mojados son peligrosos.
+  \item En un compuesto iónico no hay moléculas: la fórmula $\mathrm{Al_2O_3}$ solo dice la proporción de iones en la red.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un elemento M del grupo 2 reacciona con un elemento X del grupo 17. La fórmula y el tipo de enlace del compuesto son
+\par\vspace{2mm}
+\opc{A}{$\mathrm{MX_2}$, iónico.}
+\opc{B}{$\mathrm{MX}$, iónico.}
+\opc{C}{$\mathrm{M_2X}$, covalente.}
+\opc{D}{$\mathrm{MX_2}$, covalente.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} M pierde $2$ electrones ($\mathrm{M}^{2+}$) y X gana $1$ ($\mathrm{X}^-$); hacen falta
+  dos X para que la carga sume cero. Es un metal con un no metal: iónico.}
+\trampa{zcoral}{\textbf{B} une los iones uno a uno y deja carga $+2 - 1 = +1$.}
+\trampa{zcoral}{\textbf{C} invierte los subíndices y además el tipo de enlace: un metal del grupo 2 no comparte con un halógeno.}
+\trampa{zcoral}{\textbf{D} tiene la fórmula bien, pero un metal y un no metal con tanta diferencia de electronegatividad forman
+  iones, no comparten.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 dibuje el símbolo de Lewis.}
+\begin{probs}
+  \item Silicio ($Z = 14$). \res{Si con $4$ puntos, uno por lado.}
+  \item Azufre ($Z = 16$).
+  \item Calcio ($Z = 20$). \res{Ca con $2$ puntos.}
+  \item Yodo (grupo 17).
+\end{probs}
+\grupo{En los problemas 5 a 10 escriba el ion de cada elemento o la fórmula del compuesto iónico.}
+\begin{probs}
+  \item ¿Qué ion forma el potasio? ¿Y el azufre? \res{$\mathrm{K}^+$ y $\mathrm{S}^{2-}$.}
+  \item Sodio y azufre.
+  \item Aluminio y flúor. \res{$\mathrm{AlF_3}$: $+3 + 3(-1) = 0$.}
+  \item Calcio y nitrógeno.
+  \item Bario y oxígeno. \res{$\mathrm{BaO}$: $+2 - 2 = 0$.}
+  \item Potasio y fósforo.
+\end{probs}
+\grupo{En los problemas 11 a 16 clasifique el enlace como covalente apolar, covalente polar o iónico. Electronegatividades: H $2.20$, Li $0.98$, C $2.55$, N $3.04$, O $3.44$, P $2.19$, Cl $3.16$, K $0.82$, Br $2.96$.}
+\begin{probs}
+  \item C--O \res{$\Delta EN = 0.89$: covalente polar.}
+  \item Cl--Cl
+  \item K--Br \res{$\Delta EN = 2.14$: iónico.}
+  \item P--H
+  \item N--H \res{$\Delta EN = 0.84$: covalente polar.}
+  \item Li--Cl
+\end{probs}
+\grupo{En los problemas 17 a 20 dibuje la estructura de Lewis.}
+\begin{probs}
+  \item $\mathrm{CH_4}$ \res{Carbono en el centro con cuatro enlaces simples a los hidrógenos; sin pares libres ($4 + 4 = 8$ electrones).}
+  \item $\mathrm{HCl}$
+  \item $\mathrm{N_2}$ \res{$\mathrm{N{\equiv}N}$: un enlace triple y un par libre en cada nitrógeno ($10$ electrones).}
+  \item $\mathrm{CCl_4}$
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una sustancia funde a $1\,085\,^\circ$C, brilla y conduce la electricidad en estado sólido. ¿Qué enlace tiene? \res{Metálico: conducir en estado sólido es la prueba del mar de electrones.}
+  \item Un sólido funde a más de $1\,700\,^\circ$C, no se disuelve en agua y no conduce ni sólido ni fundido. ¿Por qué no debe concluirse que es iónico?
+  \item ¿Por qué los cables eléctricos son de cobre y van forrados de plástico? Relacione cada material con su enlace. \res{El cobre es metálico y conduce; el plástico está hecho de moléculas covalentes sin cargas libres y aísla.}
+  \item Al probar con el montaje de la figura 7.2.6, el agua de mar enciende el bombillo y el agua destilada no. ¿Qué indica eso del agua de mar? ¿Cuál fue el control?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un sólido se quiebra al golpearlo, funde a $2\,600\,^\circ$C, no conduce sólido y conduce fundido. Su enlace es
+    \abcd{iónico}{metálico}{covalente apolar}{covalente polar}
+    \res{A. No conduce sólido pero sí fundido: iones fijos que se liberan.}
+  \item La molécula de $\mathrm{CO_2}$ es apolar porque
+    \abcd{sus enlaces son apolares}{es lineal y los dos enlaces polares se cancelan}{el carbono no es electronegativo}{tiene enlaces dobles}
+  \item Un elemento del grupo 1 se une con uno del grupo 16. La fórmula del compuesto es
+    \abcd{$\mathrm{MX}$}{$\mathrm{MX_2}$}{$\mathrm{M_2X}$}{$\mathrm{M_2X_3}$}
+    \res{C. $\mathrm{M}^+$ y $\mathrm{X}^{2-}$: hacen falta dos M por cada X.}
+  \item Un alambre metálico conduce la electricidad porque
+    \abcd{sus iones se mueven por el alambre}{tiene electrones que se mueven libremente}{comparte pares de electrones}{está disuelto en agua}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un cristal iónico se parte al golpearlo y una lámina metálica se dobla? \res{En el cristal, correr una capa enfrenta iones de igual carga, que se repelen; en el metal, el mar de electrones se acomoda y mantiene unidos los cationes.}
+  \item Una sal sólida no conduce, pero fundida sí. ¿Qué cambió en ella?
+  \item El diamante y el grafito son carbono puro. ¿Por qué el grafito conduce y el diamante no? \res{En el diamante todos los electrones de valencia están en enlaces fijos; en el grafito algunos se mueven a lo largo de las capas.}
+  \item ¿Tiene sentido hablar de «una molécula de cloruro de potasio»? Explique.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Cuántos protones, neutrones y electrones tiene $\icfcnatomoNuc{66}{30}{Zn}^{2+}$? \resp{$30$ protones, $36$ neutrones y $28$ electrones.}
+  \item Una especie tiene $16$ protones, $18$ neutrones y $16$ electrones. Escríbala con su notación. \resp{$\icfcnatomoNuc{34}{16}{S}$, un isótopo del azufre.}
+  \item ¿Qué tienen en común $\icfcnatomoNuc{12}{6}{C}$ y $\icfcnatomoNuc{13}{6}{C}$, y en qué se diferencian? \resp{Los dos tienen $6$ protones (son carbono); el segundo tiene un neutrón más.}
+  \item El litio natural tiene $7.5\,\%$ de litio~6 y $92.5\,\%$ de litio~7. Estime su masa atómica. \resp{$0.075(6) + 0.925(7) = 6.925 \approx 6.9$~u.}
+  \item Escriba la configuración electrónica del cloro ($Z = 17$) y diga su periodo y su grupo. \resp{$1s^2\,2s^2\,2p^6\,3s^2\,3p^5$; periodo 3, grupo 17.}
+  \item Un elemento está en el periodo 3 y el grupo 2. ¿Cuál es su número atómico y qué ion forma? \resp{$Z = 12$ (magnesio): reparto $2, 8, 2$; forma $\mathrm{Mg}^{2+}$.}
+  \item Ordene de mayor a menor radio: S, O, Se (grupo 16). \resp{$\mathrm{Se} > \mathrm{S} > \mathrm{O}$: el radio crece al bajar.}
+  \item ¿Cuál tiene mayor energía de ionización, el flúor o el yodo? ¿Por qué? \resp{El flúor: su electrón de valencia está mucho más cerca del núcleo.}
+  \item ¿Qué observación del experimento de la lámina de oro llevó a proponer el núcleo? \resp{Que muy pocas partículas alfa rebotaran: indica una carga positiva concentrada en un volumen diminuto.}
+  \item Escriba la fórmula del compuesto entre el sodio y el oxígeno, y la del compuesto entre el aluminio y el azufre. \resp{$\mathrm{Na_2O}$ y $\mathrm{Al_2S_3}$.}
+  \item Clasifique el enlace O--H ($\Delta EN = 1.24$) y el enlace Na--F ($\Delta EN = 3.05$). \resp{O--H covalente polar; Na--F iónico.}
+  \item Dibuje la estructura de Lewis del $\mathrm{H_2S}$. \resp{Azufre en el centro con dos enlaces simples a los hidrógenos y dos pares libres ($8$ electrones).}
+  \item Un sólido no conduce sólido ni fundido y funde a $114\,^\circ$C. ¿Qué enlace tiene? \resp{Covalente molecular (es el caso del yodo).}
+  \item ¿Por qué el agua destilada no enciende el bombillo y el agua con una sal disuelta sí? \resp{La sal disuelta libera iones que llevan la corriente; el agua destilada casi no tiene iones.}
+  \item Un ion tiene carga $-1$ y $18$ electrones. ¿Qué elemento es y en qué grupo está? \resp{Tiene $17$ protones: es cloro, grupo 17.}
+  \item ¿Por qué los elementos del grupo 18 casi no forman enlaces? \resp{Su último nivel ya está lleno; no ganan estabilidad al ganar, perder o compartir electrones.}
+\end{probs}
+\end{problemas}

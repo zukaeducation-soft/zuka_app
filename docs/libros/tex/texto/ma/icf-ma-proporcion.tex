@@ -1,0 +1,1171 @@
+% Capítulo «Proporciones y porcentajes» (mundo icf-ma-proporcion de la app). Libro 1, Matemáticas, capítulo 2.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Proporciones y\\porcentajes}{%
+  \lista{2.1}{Razones y escalas}
+  \lista{2.2}{Porcentajes y cambios}
+  \lista{2.3}{Regla de tres directa e inversa}
+  \lista{2.4}{Tasas: velocidad, precio y moneda}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \k/\c in {3/zcoral,2/zverde,1/zazul}{\fill[\c!14] (0,0) rectangle (21*\k,14*\k); \draw[\c!80,line width=.5pt] (0,0) rectangle (21*\k,14*\k);}
+    \draw[znoche,line width=.6pt,dashed] (0,0)--(72,48);
+    \foreach \k in {1,2,3}{\fill[znoche] (21*\k,14*\k) circle (.7);}
+    \node[font=\zsf\scriptsize,text=zazul,anchor=north west] at (1,13.3) {$14 : 21$};
+    \node[font=\zsf\scriptsize,text=zverde!80!black,anchor=north west] at (1,27.3) {$28 : 42$};
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=north west] at (1,41.3) {$42 : 63$};
+    \draw[ztinta,line width=.5pt] (-3,0)--(66,0);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=west,align=left] at (66,8) {alto : ancho\\$= 2 : 3$\\en los tres};
+  \end{tikzpicture}}{%
+  Una receta para cuatro personas que se convierte en una para doce, un plano de dos hojas que representa un edificio de diez
+  pisos, un descuento que se suma a otro, un viaje que se planea con la velocidad de un bus: detrás de todas estas situaciones
+  hay una sola idea, la de comparar \emph{dividiendo}. Este capítulo trata de esa idea y de sus usos.
+
+  Empezarás por las razones, las proporciones y las escalas: cómo se agranda o se achica algo sin cambiar su forma ni su
+  sabor. Después volverás sobre los porcentajes, ahora como factores que se multiplican: descuentos seguidos, impuestos
+  incluidos en el precio y porcentajes de porcentajes. Verás luego cuándo dos cantidades son directa o inversamente
+  proporcionales y cómo se resuelve una regla de tres, simple o compuesta. Al final llegarás a las tasas: velocidad, precio por
+  unidad, trabajo por hora y cambio de moneda.
+
+  En el examen estos temas aparecen en casi todas las pruebas, y no solo en la de matemáticas. Las preguntas rara vez piden
+  una cuenta larga; piden escoger el procedimiento correcto, reconocer si una relación es directa o inversa y no caer en las
+  trampas de siempre: sumar porcentajes que se multiplican, cruzar una regla de tres que es inversa o olvidar una unidad.}
+
+% =====================================================================
+\seccion{Razones y escalas}
+\begin{entrada}
+\begin{repaso}
+  \item Fracciones equivalentes y simplificar: $\tfrac{12}{18} = \tfrac{2}{3}$.
+  \item Multiplicar y dividir por $10$, $100$ y $1\,000$.
+  \item Porcentaje de un total (sección 1.1).
+\end{repaso}
+\introduccion Mariana quiere pintar su cuarto de un verde que vio en una ferretería. La etiqueta del tarro de muestra dice:
+«$2$ partes de azul por cada $3$ de amarillo». En su casa hay $1.8$ litros de azul. ¿Cuánto amarillo necesita? ¿Y si en
+lugar de eso quisiera preparar exactamente $10$ litros de pintura? Para responder no basta con saber sumar: hay que saber
+\emph{comparar dividiendo}. De eso trata esta sección:
+\begin{center}\itshape ¿Cómo se agranda o se achica algo sin cambiar su forma ni su sabor?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.1 de Matemáticas. En la app mezclas jugos, cortas repartos y estiras distancias de un mapa; aquí están
+la notación, la propiedad de las proporciones, las escalas de áreas y muchos más problemas.}
+
+\tema{Comparar restando o dividiendo} Hay dos maneras de comparar dos cantidades. Se puede \emph{restar}, y la respuesta dice
+cuánto más tiene una que la otra. O se puede \emph{dividir}, y la respuesta dice cuántas veces cabe una en la otra. Las dos
+son correctas, pero responden preguntas distintas.
+
+\begin{definicion}{Razón}
+La \textbf{razón} entre dos cantidades $a$ y $b$, con $b \neq 0$, es el cociente $\dfrac{a}{b}$. Se escribe también $a : b$
+y se lee «$a$ es a $b$». El número $a$ se llama \textbf{antecedente} y $b$, \textbf{consecuente}. Para que la razón tenga
+sentido, las dos cantidades se miden en la misma unidad.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=5.2mm,y=-3.6mm]
+  \foreach \u [count=\i from 0] in {km,hm,dam,m,dm,cm,mm}{%
+    \fill[zazul!14] (\i,\i) rectangle ++(1.6,.9); \draw[zazul,line width=.4pt] (\i,\i) rectangle ++(1.6,.9);
+    \node[font=\zsf\tiny,text=ztinta] at (\i+.8,\i+.45) {\u};}
+  \foreach \i in {0,...,5}{\draw[zcoral,-{Stealth[length=1.2mm]},line width=.45pt] (\i+1.65,\i+.45) to[bend left=40] (\i+1.25,\i+1.0);}
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (0,5.6) {$\times 10$ en cada escalón};
+\end{tikzpicture}}{Al bajar un escalón la unidad es diez veces más pequeña y el número se multiplica por 10; al subir, se divide.}
+El orden importa: la razón de agua a jugo $5 : 1$ no es la misma que la de jugo a agua, $1 : 5$. Y una razón se simplifica
+como una fracción: $45 : 30 = 3 : 2$, porque los dos números se pueden dividir entre $15$.
+
+\Needspace{34mm}\begin{ejemplo}{¿Cuál árbol creció más?}
+En un vivero, un guayacán pasó en un año de $40$~cm a $1$~m de altura, y un yarumo pasó de $1.5$~m a $2.4$~m. ¿Cuál creció
+más?
+
+\solucion Primero, la misma unidad: el guayacán pasó de $40$ a $100$~cm y el yarumo de $150$ a $240$~cm.
+\begin{align*}
+\text{Restando:}\quad & 100 - 40 = 60\text{ cm} \qquad\qquad 240 - 150 = 90\text{ cm} \\[2pt]
+\text{Dividiendo:}\quad & \frac{100}{40} = 2.5 \qquad\qquad\qquad\; \frac{240}{150} = 1.6
+\end{align*}
+Restando gana el yarumo: creció $30$~cm más. Dividiendo gana el guayacán: multiplicó su altura por $2.5$, el yarumo solo
+por $1.6$. Las dos respuestas son ciertas. En el examen, la palabra que decide es la pregunta: «cuántos centímetros más»
+pide restar; «cuántas veces» o «en qué proporción» pide dividir. \fin
+\end{ejemplo}
+
+\tema{Primero, la misma unidad} Las razones con medidas exigen que las dos estén en la misma unidad. En el sistema métrico
+cada unidad es diez veces la siguiente (figura 2.1.1): $1\text{ m} = 100\text{ cm}$, $1\text{ km} = 1\,000\text{ m}$ y
+$1\text{ km} = 100\,000\text{ cm}$. Con el tiempo no pasa lo mismo: una hora tiene $60$ minutos, no $100$.
+
+\Needspace{34mm}\begin{ejemplo}{Razones con unidades}
+Escriba cada razón con números enteros y simplificada: (a) $1.2\text{ m} : 80\text{ cm}$; (b) $45\text{ min} : 1.5\text{ h}$;
+(c) $600\text{ g} : 2.4\text{ kg}$.
+
+\solucion (a) $1.2\text{ m} = 120\text{ cm}$, y $120 : 80 = 3 : 2$ (se divide entre $40$). (b) $1.5\text{ h} = 90\text{ min}$,
+y $45 : 90 = 1 : 2$. Quien escribe $1.5\text{ h} = 150$ minutos cae en la trampa de pensar las horas como si fueran
+decimales. (c) $2.4\text{ kg} = 2\,400\text{ g}$, y $600 : 2\,400 = 1 : 4$. \fin
+\end{ejemplo}
+
+\tema{Proporciones} Cuando dos razones son iguales se dice que forman una proporción. La receta de Mariana, $2 : 3$, es la
+misma razón que $4 : 6$, que $1.8 : 2.7$ o que $10 : 15$: en todas, el amarillo es una vez y media el azul.
+
+\begin{definicion}{Proporción}
+Una \textbf{proporción} es una igualdad entre dos razones,
+\[ \frac{a}{b} = \frac{c}{d} \qquad\text{o bien}\qquad a : b = c : d . \]
+Los números $a$ y $d$ se llaman \textbf{extremos} y $b$ y $c$, \textbf{medios}.
+\end{definicion}
+
+\begin{propiedad}{Propiedad fundamental de las proporciones}
+Si $b \neq 0$ y $d \neq 0$, entonces
+\[ \frac{a}{b} = \frac{c}{d} \qquad\Longleftrightarrow\qquad a \cdot d = b \cdot c . \]
+En palabras: el producto de los extremos es igual al producto de los medios.
+\end{propiedad}
+
+\noindent La prueba es una línea: se multiplican los dos lados de $\frac{a}{b} = \frac{c}{d}$ por $bd$ y queda $ad = bc$; para
+volver, se divide entre $bd$. Esta propiedad es la que permite hallar un término desconocido.
+
+\Needspace{34mm}\begin{ejemplo}{La pintura de Mariana}
+(a) Con $1.8$ litros de azul, ¿cuánto amarillo necesita? (b) ¿Cuánto de cada color necesitaría para $10$ litros de pintura?
+
+\solucion (a) Si $x$ son los litros de amarillo,
+\[ \frac{2}{3} = \frac{1.8}{x} \qquad\Longrightarrow\qquad 2x = 3(1.8) = 5.4 \qquad\Longrightarrow\qquad x = 2.7 \text{ litros.} \]
+(b) Esta pregunta da el \emph{total}, no una parte. La receta tiene $2 + 3 = 5$ partes; cada parte vale $10 \div 5 = 2$ litros:
+$2 \cdot 2 = 4$ litros de azul y $3 \cdot 2 = 6$ de amarillo. Compruebe: $4 : 6 = 2 : 3$ y $4 + 6 = 10$. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Razones equivalentes}
+Si se multiplican o se dividen los dos términos de una razón por el mismo número distinto de cero, la razón no cambia:
+$a : b = ka : kb$. Si se \emph{suma} el mismo número a los dos, en general la razón sí cambia.
+\end{propiedad}
+
+Si Mariana tiene la mezcla $2 : 3$ (dos litros de azul y tres de amarillo) y le echa un litro más de cada color, queda
+$3 : 4$. Como $\frac{2}{3} \approx 0.67$ y $\frac{3}{4} = 0.75$, la pintura ya no es del mismo verde: tiene más azul.
+
+\figmargen{\begin{tikzpicture}[x=4.6mm,y=1mm]
+  \foreach \i in {0,...,6}{\fill[zverde!20] (\i,8) rectangle ++(.92,5); \draw[zverde,line width=.4pt] (\i,8) rectangle ++(.92,5); \node[font=\zsf\tiny,text=ztinta] at (\i+.46,10.5) {9};}
+  \foreach \i in {0,...,3}{\fill[zambar!22] (\i,0) rectangle ++(.92,5); \draw[zambar,line width=.4pt] (\i,0) rectangle ++(.92,5); \node[font=\zsf\tiny,text=ztinta] at (\i+.46,2.5) {9};}
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=south west] at (0,13.4) {naranjos: 7 partes};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=north west] at (0,-.6) {limoneros: 4 partes};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.2mm,mirror},line width=.5pt] (4,-.3)--(6.92,-.3);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (5.46,-3) {diferencia: 3 partes};
+\end{tikzpicture}}{Una razón $7 : 4$ dibujada con partes iguales. Cada caja vale lo mismo; aquí, 9 árboles.}
+
+\tema{Repartir en partes iguales} Una razón $a : b$ también se lee como un reparto: por cada $a$ de una cosa hay $b$ de la
+otra. Si se dibujan cajas iguales, $a$ para una y $b$ para la otra (figura 2.1.2), todos los problemas se resuelven hallando
+cuánto vale \emph{una caja}.
+
+\begin{procedimiento}{Cómo repartir en una razón $a : b : c$}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Sume los números de la razón: el total tiene $a + b + c$ partes iguales.
+  \item Divida el total entre ese número: así sabe cuánto vale una parte.
+  \item Multiplique el valor de una parte por $a$, por $b$ y por $c$.
+  \item Compruebe que las cantidades suman el total.
+\end{enumerate}
+Si en vez del total le dan una de las cantidades, o la diferencia entre dos, divida entre las partes que le corresponden.
+\end{procedimiento}
+
+\Needspace{34mm}\begin{ejemplo}{Tres socios}
+Tres socios pusieron $2$, $3$ y $5$ millones de pesos para un negocio. Al final del año reparten una ganancia de $7.5$ millones
+en proporción a lo que aportó cada uno. ¿Cuánto recibe cada socio?
+
+\solucion La razón es $2 : 3 : 5$, con $2 + 3 + 5 = 10$ partes. Cada parte vale $7.5 \div 10 = 0.75$ millones. Entonces
+\[ 2(0.75) = 1.5, \qquad 3(0.75) = 2.25, \qquad 5(0.75) = 3.75 \text{ millones,} \]
+que suman $7.5$. Observe que el reparto no es «en partes iguales» ($2.5$ millones a cada uno): quien puso más, recibe más. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Cuando se conoce una parte o la diferencia}
+En una finca hay $7$ naranjos por cada $4$ limoneros. (a) Si hay $36$ limoneros, ¿cuántos naranjos hay? (b) En otra finca con
+la misma razón hay $45$ naranjos más que limoneros. ¿Cuántos árboles de cada clase hay? (c) ¿Qué fracción de todos los
+árboles son naranjos?
+
+\solucion (a) Los limoneros son $4$ partes: una parte vale $36 \div 4 = 9$. Los naranjos son $7 \cdot 9 = 63$ (figura 2.1.2).
+(b) La diferencia entre $7$ y $4$ partes es de $3$ partes, que valen $45$: una parte vale $15$. Hay $7 \cdot 15 = 105$ naranjos
+y $4 \cdot 15 = 60$ limoneros; en efecto, $105 - 60 = 45$. (c) En cada grupo de $7 + 4 = 11$ árboles, $7$ son naranjos: son
+$\frac{7}{11}$ del total. La razón $7 : 4$ compara parte con parte; para comparar una parte con el todo hay que sumar. \fin
+\end{ejemplo}
+
+\tema{La escala} Un mapa, un plano o una maqueta son dibujos proporcionales: todas las longitudes se achican en la misma
+razón. Esa razón es la escala.
+
+\begin{definicion}{Escala}
+Una \textbf{escala} $1 : n$ significa que $1$ unidad en el dibujo representa $n$ unidades iguales en la realidad. Por tanto
+\[ \text{real} = n \cdot \text{dibujo}, \qquad\qquad \text{dibujo} = \frac{\text{real}}{n} , \]
+donde «real» y «dibujo» son las medidas de una misma longitud en la realidad y en el dibujo.
+La escala no tiene unidades: vale para centímetros, metros o cualquier otra unidad, siempre que sea la misma arriba y abajo.
+Una escala $k : 1$ con $k > 1$ es una \textbf{ampliación}.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{Del mapa a la carretera}
+En un mapa a escala $1 : 250\,000$, dos pueblos están a $3.2$~cm. ¿Qué distancia los separa en línea recta?
+
+\solucion Cada centímetro del mapa son $250\,000$~cm reales. Entonces
+\[ 3.2 \cdot 250\,000 = 800\,000 \text{ cm} = 8\,000 \text{ m} = 8 \text{ km} . \]
+Para pasar de centímetros a kilómetros se divide entre $100\,000$ (cien para llegar a metros y mil para llegar a kilómetros).
+Revise que el resultado sea razonable: unos pocos centímetros de un mapa regional son unos cuantos kilómetros. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{De la realidad al dibujo, y hallar la escala}
+(a) Un edificio de $42$~m de altura se representa en una maqueta a escala $1 : 500$. ¿Cuánto mide en la maqueta? (b) Un carro
+de juguete mide $15$~cm y el carro real, $4.5$~m. ¿A qué escala está el juguete?
+
+\solucion (a) $42\text{ m} = 4\,200$~cm y $4\,200 \div 500 = 8.4$~cm. (b) La escala es la razón entre el dibujo y la
+realidad, en la misma unidad: $15 : 450$. Dividiendo entre $15$ queda $1 : 30$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=3.4mm]
+  \fill[zazul!25] (0,0) rectangle (1,1); \draw[zazul,line width=.5pt] (0,0) rectangle (1,1);
+  \node[font=\zsf\tiny,text=zgris] at (.5,-.7) {$\times 1$};
+  \begin{scope}[shift={(2.2,0)}]
+    \fill[zverde!18] (0,0) rectangle (2,2); \draw[zverde!60,line width=.3pt] (1,0)--(1,2) (0,1)--(2,1); \draw[zverde,line width=.5pt] (0,0) rectangle (2,2);
+    \node[font=\zsf\tiny,text=zgris] at (1,-.7) {$\times 2$};
+  \end{scope}
+  \begin{scope}[shift={(5.6,0)}]
+    \fill[zcoral!15] (0,0) rectangle (3,3); \draw[zcoral!55,line width=.3pt] (1,0)--(1,3) (2,0)--(2,3) (0,1)--(3,1) (0,2)--(3,2); \draw[zcoral,line width=.5pt] (0,0) rectangle (3,3);
+    \node[font=\zsf\tiny,text=zgris] at (1.5,-.7) {$\times 3$};
+  \end{scope}
+\end{tikzpicture}}{Si cada lado se multiplica por $k$, el área se multiplica por $k^2$: caben $k^2$ copias del cuadrado pequeño.}
+
+\tema{Áreas y volúmenes a escala} Las escalas hablan de longitudes. Cuando se agranda una figura multiplicando cada longitud
+por $k$, el área no se multiplica por $k$ sino por $k \cdot k = k^2$, porque el área es largo por ancho (figura 2.1.3).
+
+\begin{propiedad}{Escala de áreas y volúmenes}
+Si dos figuras son proporcionales y cada longitud de la segunda es $k$ veces la correspondiente de la primera, entonces cada
+área es $k^2$ veces y cada volumen es $k^3$ veces la correspondiente de la primera.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{El área de un plano}
+En un plano a escala $1 : 100$, una habitación rectangular mide $4.2$~cm por $3$~cm. ¿Cuál es su área real?
+
+\solucion \textit{Primera forma.} Se pasa cada lado a la realidad: $4.2 \cdot 100 = 420$~cm $= 4.2$~m y $3 \cdot 100 = 300$~cm
+$= 3$~m. El área es $4.2 \cdot 3 = 12.6$~m$^2$.
+\textit{Segunda forma.} En el plano el área es $4.2 \cdot 3 = 12.6$~cm$^2$, y por la propiedad 2.1.3 la real es
+$12.6 \cdot 100^2 = 126\,000$~cm$^2$. Como $1\text{ m}^2 = 100 \cdot 100 = 10\,000\text{ cm}^2$, son $12.6$~m$^2$. Quien
+multiplica el área del plano solo por $100$ obtiene $1\,260$~cm$^2$, el tamaño de un tapete. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo usar una escala $1 : n$}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Del dibujo a la realidad, multiplique por $n$; de la realidad al dibujo, divida entre $n$. Las dos medidas quedan en
+    la misma unidad.
+  \item Para áreas use $n^2$ y para volúmenes $n^3$, o mejor: pase primero cada lado y calcule después.
+  \item Cambie al final a la unidad que pide la pregunta y pregúntese si el resultado es razonable.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una razón no cambia si se multiplican o dividen sus dos términos por un mismo número; sí cambia si se les suma lo
+    mismo. Por eso «agregar un vaso de cada cosa» cambia el sabor de una mezcla.
+  \item La razón $a : b$ compara dos partes. La fracción del total que es la primera parte es $\frac{a}{a+b}$, no
+    $\frac{a}{b}$.
+  \item Muchos mapas traen una escala gráfica, un segmento rotulado («$2$~cm $\leftrightarrow 5$~km»). Para escribirla como
+    $1 : n$ se pasan las dos medidas a la misma unidad: $2 : 500\,000 = 1 : 250\,000$.
+  \item En una escala $1 : n$, cuanto mayor es $n$, más pequeño sale el dibujo y menos detalle muestra.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una maqueta de una casa está hecha a escala $1 : 40$. El piso de la sala, en la maqueta, tiene un área de $150$~cm$^2$. ¿Cuál
+es el área real del piso de la sala?
+\par\vspace{2mm}
+\opc{A}{$0.6$~m$^2$}\quad\opc{B}{$24$~m$^2$}\quad\opc{C}{$240$~m$^2$}\quad\opc{D}{$6$~m$^2$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Las longitudes se multiplican por $40$ y las áreas por $40^2 = 1\,600$:
+  $150 \cdot 1\,600 = 240\,000$~cm$^2$, que son $240\,000 \div 10\,000 = 24$~m$^2$.}
+\trampa{zcoral}{\textbf{A} multiplica el área solo por $40$: $6\,000$~cm$^2 = 0.6$~m$^2$. La escala se aplica a cada lado.}
+\trampa{zcoral}{\textbf{C} hace bien la escala pero divide entre $1\,000$ para pasar a metros cuadrados; un metro cuadrado
+  tiene $10\,000$~cm$^2$.}
+\trampa{zcoral}{\textbf{D} comete los dos errores a la vez: multiplica por $40$ y divide entre $1\,000$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba la razón con números enteros y simplificada.}
+\begin{probs}
+  \item $36 : 48$ \res{$3 : 4$.}
+  \item $2.5 : 10$ \res{$1 : 4$.}
+  \item $45\text{ min} : 2\text{ h}$ \res{$45 : 120 = 3 : 8$.}
+  \item $80\text{ cm} : 1.2\text{ m}$ \res{$80 : 120 = 2 : 3$.}
+  \item $750\text{ g} : 2\text{ kg}$ \res{$750 : 2\,000 = 3 : 8$.}
+  \item $1\,200\text{ m} : 3\text{ km}$ \res{$1\,200 : 3\,000 = 2 : 5$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 halle $x$ o haga el reparto.}
+\begin{probs}
+  \item $\dfrac{x}{12} = \dfrac{5}{8}$ \res{$8x = 60$: $x = 7.5$.}
+  \item $\dfrac{9}{x} = \dfrac{6}{14}$ \res{$6x = 126$: $x = 21$.}
+  \item $\dfrac{x}{4} = \dfrac{4.5}{6}$ \res{$6x = 18$: $x = 3$.}
+  \item $3 : x = x : 12$, con $x > 0$. \res{$x^2 = 36$: $x = 6$.}
+  \item Reparta $84$ en la razón $2 : 5$. \res{$7$ partes de $12$: $24$ y $60$.}
+  \item Reparta $150$ en la razón $1 : 2 : 3$. \res{$25$, $50$ y $75$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use la escala.}
+\begin{probs}
+  \item En un mapa a escala $1 : 50\,000$ dos puntos están a $4.6$~cm. ¿Cuál es la distancia real? \res{$230\,000$~cm $= 2.3$~km.}
+  \item En un plano a escala $1 : 75$ una pared mide $6$~cm. ¿Cuánto mide de verdad? \res{$450$~cm $= 4.5$~m.}
+  \item Dos ciudades están a $18$~km. ¿A cuántos centímetros quedan en un mapa a escala $1 : 300\,000$? \res{$1\,800\,000 \div 300\,000 = 6$~cm.}
+  \item En una maqueta, una torre de $120$~m mide $40$~cm. ¿Cuál es la escala? \res{$40 : 12\,000 = 1 : 300$.}
+  \item Un tornillo de $6$~mm se dibuja a escala $4 : 1$. ¿Cuánto mide en el dibujo? \res{$24$~mm.}
+  \item En un mapa, un segmento de $2$~cm representa $5$~km. Escriba la escala como $1 : n$. \res{$2 : 500\,000 = 1 : 250\,000$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un concreto lleva cemento, arena y grava en la razón $1 : 2 : 3$. ¿Cuánto de cada material hay en $4.8$~m$^3$ de mezcla? \res{$0.8$, $1.6$ y $2.4$~m$^3$.}
+  \item En un curso de $36$ estudiantes, la razón de los que usan gafas a los que no las usan es $2 : 7$. ¿Cuántos usan gafas? \res{$9$ partes de $4$: $8$.}
+  \item Dos hermanos se reparten una herencia en la razón $5 : 3$. El mayor recibe $12$ millones más que el menor. ¿Cuánto recibe cada uno? \res{$2$ partes son $12$ millones: $30$ y $18$ millones.}
+  \item Un lote de $30$~m por $20$~m se dibuja a escala $1 : 200$. ¿Cuáles son sus medidas y su área en el plano? \res{$15$~cm por $10$~cm; $150$~cm$^2$.}
+  \item Una foto de $10$~cm por $15$~cm se amplía sin deformarla hasta que el lado corto mide $25$~cm. ¿Cuánto mide el lado largo? ¿Por cuánto se multiplicó el área? \res{$k = 2.5$: el lado largo mide $37.5$~cm y el área se multiplicó por $6.25$.}
+  \item Una limonada se prepara con $1$ vaso de jugo por cada $5$ de agua. En una jarra hay $2$ vasos de jugo y $6$ de agua. ¿Cuánta agua hay que agregar? \res{Con $2$ de jugo van $10$ de agua: faltan $4$ vasos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un plano a escala $1 : 200$ una sala mide $3.5$~cm de largo. Su largo real es
+    \abcd{$70$~m}{$0.7$~m}{$7$~m}{$700$~m}
+    \res{C. $3.5 \cdot 200 = 700$~cm, que son $7$~m. (D olvida pasar los centímetros a metros.)}
+  \item En un grupo la razón de hombres a mujeres es $4 : 5$. Si hay $20$ hombres, el grupo tiene en total
+    \abcd{$25$ personas}{$36$ personas}{$45$ personas}{$40$ personas}
+    \res{C. Una parte vale $5$: $9 \cdot 5 = 45$.}
+  \item Si todas las medidas de un dibujo se multiplican por $3$, su área
+    \abcd{se triplica}{se multiplica por $6$}{se multiplica por $27$}{se multiplica por $9$}
+    \res{D. El área se multiplica por $3^2 = 9$; por $27$ se multiplicaría un volumen.}
+  \item Se reparten $96$ en la razón $3 : 4 : 5$. La parte mayor es
+    \abcd{$40$}{$32$}{$48$}{$24$}
+    \res{A. $12$ partes de $8$: $24$, $32$ y $40$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no se obtiene una razón equivalente al sumar el mismo número a los dos términos? Dé un ejemplo. \res{Porque la razón es un cociente: $\frac{1}{2} = 0.5$, pero $\frac{1+1}{2+1} = \frac{2}{3} \approx 0.67$. Solo multiplicar o dividir los dos términos conserva el cociente.}
+  \item De dos mapas de la misma región, uno a escala $1 : 10\,000$ y otro a $1 : 50\,000$, ¿cuál es más grande y cuál muestra más detalle? \res{El de $1 : 10\,000$: cada centímetro representa menos terreno, así que el dibujo es más grande y caben más detalles.}
+  \item Si $a : b = 2 : 3$ y $b : c = 4 : 5$, ¿cuál es la razón $a : c$? \res{$\frac{a}{c} = \frac{a}{b}\cdot\frac{b}{c} = \frac{2}{3}\cdot\frac{4}{5} = \frac{8}{15}$: $a : c = 8 : 15$.}
+  \item Un mapa a escala $1 : 40\,000$ se fotocopia ampliado al doble. ¿Cuál es la escala de la copia? \res{$1 : 20\,000$: un centímetro de la copia es medio centímetro del original.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Porcentajes y cambios}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentaje, cambio porcentual y cambios seguidos (sección 1.1).
+  \item Razones y proporciones (sección 2.1).
+  \item Multiplicar y dividir decimales.
+\end{repaso}
+\introduccion Una tienda de ropa anuncia: «$25\,\%$ de descuento en toda la tienda, y $20\,\%$ adicional si paga con la
+tarjeta de la casa». Muchos clientes entienden que el descuento total es del $45\,\%$. ¿Lo es? ¿Importa el orden en que se
+aplican? En la sección 1.1 se vio qué es un porcentaje y cómo se calcula un cambio. Aquí se dará el paso siguiente: pensar
+cada porcentaje como un \emph{factor} que multiplica. Con esa sola idea se resuelven los descuentos seguidos, los impuestos
+incluidos en un precio y los porcentajes de porcentajes.
+\end{entrada}
+
+\enlaapp{Lección 2.2 de Matemáticas. En la app pintas partes de una barra, estiras precios y vuelves al valor de antes;
+aquí están los factores de cambio, el cálculo mental y los casos que más se confunden.}
+
+\tema{Tres formas de escribir lo mismo} Un porcentaje es una razón con consecuente $100$. Por eso se puede escribir como
+fracción, como decimal o con el signo $\%$, según convenga en la cuenta:
+\[ 35\,\% = \frac{35}{100} = \frac{7}{20} = 0.35 . \]
+Para pasar de porcentaje a decimal se divide entre $100$ (la coma corre dos lugares a la izquierda); para pasar de decimal a
+porcentaje, se multiplica por $100$.
+
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+Porcentaje & $10\,\%$ & $12.5\,\%$ & $20\,\%$ & $25\,\%$ & $33.\overline{3}\,\%$ & $50\,\%$ & $75\,\%$ & $150\,\%$ \\ \midrule
+Fracción & $\tfrac{1}{10}$ & $\tfrac{1}{8}$ & $\tfrac{1}{5}$ & $\tfrac{1}{4}$ & $\tfrac{1}{3}$ & $\tfrac{1}{2}$ & $\tfrac{3}{4}$ & $\tfrac{3}{2}$ \\
+Decimal & $0.1$ & $0.125$ & $0.2$ & $0.25$ & $0.\overline{3}$ & $0.5$ & $0.75$ & $1.5$ \\ \bottomrule
+\end{tabular}\end{center}
+
+\Needspace{34mm}\begin{ejemplo}{Cambiar de forma}
+(a) Escriba $\tfrac{3}{8}$ y $0.065$ como porcentajes. (b) Escriba $140\,\%$ como decimal y como fracción simplificada.
+
+\solucion (a) $\tfrac{3}{8} = 3 \div 8 = 0.375 = 37.5\,\%$, y $0.065 \cdot 100 = 6.5\,\%$. (b) $140\,\% = \tfrac{140}{100} = 1.4
+= \tfrac{7}{5}$. Un porcentaje mayor que $100$ no tiene nada de raro: dice que la parte es más grande que la referencia, como
+cuando un precio de hoy es el $140\,\%$ del de hace cinco años. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.36mm,y=1mm]
+  \draw[zazul,line width=.6pt] (0,6)--(100,6); \draw[zambar,line width=.6pt] (0,0)--(100,0);
+  \foreach \p/\v in {0/0,10/34,50/170,100/340}{\draw[zgris,line width=.3pt] (\p,6)--(\p,0);
+    \node[font=\zsf\tiny,text=zazul,anchor=south] at (\p,6.4) {\p\%};
+    \node[font=\zsf\tiny,text=zambar!80!black,anchor=north] at (\p,-.4) {\v};}
+  \draw[zcoral,line width=.5pt] (15,6)--(15,0); \fill[zcoral] (15,6) circle (.9pt) (15,0) circle (.9pt);
+  \draw[zcoral,line width=.3pt] (15,0)--(22,-6.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (22,-6.5) {$15\,\% \to 34 + 17 = 51$};
+\end{tikzpicture}}{Recta doble: arriba los porcentajes, abajo las cantidades. El $10\,\%$ de 340 es 34 y la mitad de eso, el $5\,\%$, es 17.}
+
+\tema{Cálculo mental con el diez y el uno por ciento} Casi cualquier porcentaje se arma con piezas fáciles: el $10\,\%$ (se
+corre la coma un lugar), el $1\,\%$ (dos lugares), el $50\,\%$ (la mitad) y el $5\,\%$ (la mitad del $10\,\%$). La recta
+doble de la figura 2.2.1 muestra la idea: lo que se hace arriba con los porcentajes se hace abajo con las cantidades.
+
+\begin{propiedad}{El porcentaje se puede voltear}
+Para cualesquiera números $a$ y $b$, el $a\,\%$ de $b$ es igual al $b\,\%$ de $a$, porque
+\[ \frac{a}{100}\cdot b \;=\; \frac{a \cdot b}{100} \;=\; \frac{b}{100}\cdot a . \]
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Sin calculadora}
+Calcule de cabeza: (a) el $15\,\%$ de $340$; (b) el $4\,\%$ de $625$; (c) el $8\,\%$ de $50$.
+
+\solucion (a) El $10\,\%$ de $340$ es $34$ y el $5\,\%$ es la mitad, $17$: en total, $34 + 17 = 51$ (figura 2.2.1). (b) El
+$1\,\%$ de $625$ es $6.25$; cuatro veces eso es $25$. (c) Por la propiedad 2.2.1, el $8\,\%$ de $50$ es el $50\,\%$ de $8$, es
+decir, la mitad de $8$: $4$. \fin
+\end{ejemplo}
+
+\tema{Del pedazo al total} Si se conoce la parte y el porcentaje que representa, el total se halla dividiendo la parte entre el
+porcentaje escrito como decimal: de $P = \frac{p}{100}\,T$ se despeja
+\begin{equation}
+  T = \frac{P}{p/100} .
+\end{equation}
+También se puede pensar con la recta doble: si se sabe cuánto vale el $18\,\%$, se halla el $1\,\%$ y luego el $100\,\%$.
+
+\Needspace{34mm}\begin{ejemplo}{La población de un municipio}
+En un municipio, $2\,340$ personas viven en la zona rural y son el $18\,\%$ de la población. ¿Cuántos habitantes tiene el
+municipio?
+
+\solucion Por (1), $T = \dfrac{2\,340}{0.18} = 13\,000$ habitantes. Con la recta doble: el $1\,\%$ vale $2\,340 \div 18 = 130$
+y el $100\,\%$, $13\,000$. Compruebe: el $18\,\%$ de $13\,000$ es $0.18 \cdot 13\,000 = 2\,340$. El error típico es calcular el
+$18\,\%$ de $2\,340$, que da $421.2$: un número más pequeño que la parte, cuando lo que se busca es el todo. \fin
+\end{ejemplo}
+
+\tema{Los cambios son factores} En la sección 1.1 se vio que subir un $a\,\%$ es multiplicar por $1 + \frac{a}{100}$. Conviene
+darle un nombre a ese número.
+
+\begin{definicion}{Factor de cambio}
+El \textbf{factor de cambio} de un aumento del $p\,\%$ es $1 + \dfrac{p}{100}$, y el de una disminución del $p\,\%$ es
+$1 - \dfrac{p}{100}$. El valor nuevo es el valor de antes multiplicado por el factor:
+\[ \text{valor nuevo} = \text{factor} \cdot \text{valor de antes} . \]
+\end{definicion}
+
+Subir un $19\,\%$ es multiplicar por $1.19$; bajar un $35\,\%$ es multiplicar por $0.65$; subir un $100\,\%$ es multiplicar
+por $2$. Y como el valor nuevo es el de antes por el factor, el de antes es el nuevo \emph{dividido} entre el factor.
+
+\begin{propiedad}{Deshacer un cambio}
+Si un valor $V$ se multiplicó por un factor $f$ y quedó en $N = fV$, el valor de antes es $V = \dfrac{N}{f}$. Para volver al
+valor de antes hay que aplicar el factor $\dfrac{1}{f}$, que en general \emph{no} corresponde al mismo porcentaje del cambio.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{El precio sin IVA}
+Una factura dice: «Total a pagar, IVA del $19\,\%$ incluido: $\$59\,500$». ¿Cuál era el precio antes del impuesto y cuánto se
+pagó de IVA?
+
+\solucion El total es el precio de antes multiplicado por $1.19$. Por la propiedad 2.2.2,
+\[ \text{precio sin IVA} = \frac{59\,500}{1.19} = 50\,000, \qquad \text{IVA} = 59\,500 - 50\,000 = 9\,500 . \]
+Compruebe: el $19\,\%$ de $50\,000$ es $9\,500$. La trampa es calcular el $19\,\%$ de $59\,500$, que da $11\,305$, y
+restarlo: así se obtiene $\$48\,195$, porque el impuesto se calculó sobre un precio que ya lo incluía. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Subir para recuperar}
+Una acción vale $\$80\,000$ y en una semana baja un $20\,\%$. ¿Qué porcentaje tiene que subir para volver a valer
+$\$80\,000$?
+
+\solucion Después de bajar vale $80\,000 \cdot 0.8 = 64\,000$. Para volver, debe multiplicarse por
+\[ \frac{80\,000}{64\,000} = \frac{1}{0.8} = 1.25 , \]
+es decir, subir un $25\,\%$, no un $20\,\%$. La razón es que el $20\,\%$ de bajada se calculó sobre $80\,000$, y la subida se
+calcula sobre $64\,000$, una base más pequeña. Fíjese en que el resultado no depende del precio: siempre que algo baja un
+$20\,\%$, necesita subir un $25\,\%$ para recuperarse. \fin
+\end{ejemplo}
+
+\tema{Cambios seguidos} Cuando un cambio llega después de otro, el segundo porcentaje se calcula sobre el valor que dejó el
+primero. Por eso los factores se multiplican (propiedad 1.1.1) y los porcentajes, en general, no se suman.
+
+\Needspace{34mm}\begin{ejemplo}{La oferta de la tienda}
+Resuelva la pregunta de la introducción: $25\,\%$ de descuento y después $20\,\%$ adicional. ¿Cuál es el descuento total?
+¿Cambia si se aplican en el otro orden?
+
+\solucion Los factores son $0.75$ y $0.80$, y el factor total es
+\[ 0.75 \cdot 0.80 = 0.60 . \]
+\figmargen{\begin{tikzpicture}[x=1mm,y=.3mm]
+  \foreach \x/\h/\c/\t in {2/100/zazul/antes,14/75/zambar/$-25\,\%$,26/60/zverde/$-20\,\%$}{%
+    \fill[\c!22] (\x,0) rectangle ++(8,\h); \draw[\c,line width=.45pt] (\x,0) rectangle ++(8,\h);
+    \node[font=\zsf\tiny,text=ztinta,anchor=south] at (\x+4,\h) {\h};
+    \node[font=\zsf\tiny,text=zgris] at (\x+4,-9) {\t};}
+  \draw[ztinta,line width=.4pt] (0,0)--(36,0);
+  \draw[zcoral,line width=.6pt,dashed] (2,55)--(34,55); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (34,55) {55};
+\end{tikzpicture}}{Dos descuentos seguidos sobre un precio de 100. Se termina en 60, no en 55: el segundo descuento se toma sobre 75.}%
+Se paga el $60\,\%$ del precio: el descuento total es del $40\,\%$, no del $45\,\%$ (figura 2.2.2). Con un precio de
+$\$100\,000$: después del primer descuento quedan $\$75\,000$, y el $20\,\%$ de $75\,000$ es $15\,000$, no $20\,000$. El orden
+no importa, porque $0.80 \cdot 0.75 = 0.75 \cdot 0.80$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=3.2mm]
+  \fill[zazul!16] (0,0) rectangle (4.8,10);
+  \fill[zcoral!18] (4.8,0) rectangle (10,3.5);
+  \fill[zviol!40] (0,0) rectangle (4.8,3.5);
+  \draw[zlinea,line width=.3pt] (0,0) grid (10,10);
+  \draw[znoche,line width=.5pt] (0,0) rectangle (10,10);
+  \draw[zazul,line width=.7pt] (4.8,0)--(4.8,10); \draw[zcoral,line width=.7pt] (0,3.5)--(10,3.5);
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (2.4,10) {mujeres $48\,\%$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west,rotate=90] at (10.6,.2) {deporte $35\,\%$};
+  \node[font=\zsf\tiny\bfseries,text=white] at (2.4,1.75) {$16.8\,\%$};
+\end{tikzpicture}}{El cuadrado es todo el colegio. La franja azul son las mujeres y, dentro de ella, la parte baja son las que hacen deporte: $0.48 \times 0.35$ del cuadrado.}
+
+\tema{El porcentaje de un porcentaje} Cuando un porcentaje se calcula sobre un grupo que ya es un porcentaje de otro, el
+resultado se obtiene multiplicando.
+
+\begin{propiedad}{Porcentaje de un porcentaje}
+El $a\,\%$ del $b\,\%$ de un total es el $\left(\frac{a}{100}\cdot\frac{b}{100}\cdot 100\right)\%$ del total. Por ejemplo, el
+$50\,\%$ del $40\,\%$ es el $0.5 \cdot 0.4 = 0.2$, es decir, el $20\,\%$ del total.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Las deportistas del colegio}
+Un colegio tiene $1\,250$ estudiantes. El $48\,\%$ son mujeres y, de ellas, el $35\,\%$ practica algún deporte en el
+colegio. ¿Cuántas mujeres deportistas hay y qué porcentaje del colegio son?
+
+\solucion Mujeres: $0.48 \cdot 1\,250 = 600$. Deportistas entre ellas: $0.35 \cdot 600 = 210$. Como porcentaje del colegio,
+\[ \frac{210}{1\,250} = 0.168 = 16.8\,\% , \qquad\text{que es}\qquad 0.48 \cdot 0.35 = 0.168 . \]
+La figura 2.2.3 lo muestra como un área: una franja del $48\,\%$ y, dentro de ella, un $35\,\%$. Sumar ($83\,\%$) o restar
+($13\,\%$) los porcentajes no tiene sentido, porque cada uno se calcula sobre un total distinto. \fin
+\end{ejemplo}
+
+\tema{Mezclas} Un porcentaje también describe la composición de una mezcla: un jugo «con $30\,\%$ de fruta» tiene $0.3$
+litros de fruta en cada litro. Al juntar dos mezclas se suman las cantidades de fruta, no los porcentajes.
+
+\Needspace{34mm}\begin{ejemplo}{Dos jugos en una jarra}
+Se mezclan $2$ litros de un jugo con $30\,\%$ de fruta y $3$ litros de otro con $10\,\%$ de fruta. ¿Qué porcentaje de fruta
+tiene la mezcla?
+
+\solucion Fruta en el primero: $0.3 \cdot 2 = 0.6$~L; en el segundo: $0.1 \cdot 3 = 0.3$~L. La mezcla tiene $0.9$~L de fruta
+en $5$~L:
+\[ \frac{0.9}{5} = 0.18 = 18\,\% . \]
+No es el $20\,\%$, el punto medio entre $30$ y $10$: hay más litros del jugo flojo, así que la mezcla se le parece más. Es una
+media ponderada, como la de los dos cursos de la sección 1.2. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo atacar un problema de porcentajes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Pregúntese \emph{de qué} es cada porcentaje: ¿del total, de un grupo, del precio de antes o del de después?
+  \item Si se busca una parte, multiplique; si se conoce la parte y se busca el total, divida entre el porcentaje en decimal.
+  \item Escriba cada aumento o descuento como un factor ($1.19$, $0.75$\ldots) y multiplique los factores de cambios seguidos.
+  \item Para volver al valor de antes, divida entre el factor; no reste el mismo porcentaje.
+  \item Cuando dude, pruebe con un valor inicial de $100$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Si un porcentaje sube del $10\,\%$ al $12\,\%$, subió $2$ \emph{puntos porcentuales}, que es un aumento del $20\,\%$
+    sobre el $10\,\%$ de antes (sección 1.1).
+  \item Un aumento puede pasar del $100\,\%$ (un precio que se triplica sube un $200\,\%$); un descuento sobre un precio no
+    puede pasar del $100\,\%$.
+  \item Dos descuentos porcentuales seguidos dan lo mismo en cualquier orden. Un descuento en pesos y otro en porcentaje, no:
+    no es igual quitar $\$10\,000$ y luego el $10\,\%$ que al revés.
+  \item Si algo sube un $p\,\%$ y luego baja un $p\,\%$, el factor total es $\left(1 + \frac{p}{100}\right)\left(1 -
+    \frac{p}{100}\right) = 1 - \left(\frac{p}{100}\right)^2$, que siempre es menor que $1$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un trabajador gana $\$2\,000\,000$. Le aumentan el salario un $8\,\%$ y, del salario nuevo, le descuentan un $8\,\%$ para
+salud y pensión. ¿Cuánto recibe?
+\par\vspace{2mm}
+\opc{A}{$\$2\,000\,000$}\quad\opc{B}{$\$1\,987\,200$}\quad\opc{C}{$\$1\,840\,000$}\quad\opc{D}{$\$2\,160\,000$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El salario nuevo es $2\,000\,000 \cdot 1.08 = 2\,160\,000$ y se le quita el
+  $8\,\%$ de esa cantidad: $2\,160\,000 \cdot 0.92 = 1\,987\,200$.}
+\trampa{zcoral}{\textbf{A} supone que subir y bajar el mismo porcentaje se cancela; el descuento se toma sobre un salario más
+  grande.}
+\trampa{zcoral}{\textbf{C} descuenta el $8\,\%$ del salario viejo y se olvida del aumento.}
+\trampa{zcoral}{\textbf{D} es el salario con el aumento, antes del descuento.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba cada porcentaje como decimal y como fracción simplificada, o cada número como porcentaje.}
+\begin{probs}
+  \item $35\,\%$ \res{$0.35 = \frac{7}{20}$.}
+  \item $2.5\,\%$ \res{$0.025 = \frac{1}{40}$.}
+  \item $160\,\%$ \res{$1.6 = \frac{8}{5}$.}
+  \item $0.4\,\%$ \res{$0.004 = \frac{1}{250}$.}
+  \item $\frac{7}{8}$ como porcentaje. \res{$0.875 = 87.5\,\%$.}
+  \item $0.035$ como porcentaje. \res{$3.5\,\%$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 calcule, si puede de cabeza.}
+\begin{probs}
+  \item El $15\,\%$ de $460$. \res{$46 + 23 = 69$.}
+  \item El $6\,\%$ de $350$. \res{$21$.}
+  \item El $125\,\%$ de $48$. \res{$48 + 12 = 60$.}
+  \item El $0.5\,\%$ de $12\,000$. \res{$60$.}
+  \item $42$ es el $35\,\%$ de un número. ¿Cuál? \res{$42 \div 0.35 = 120$.}
+  \item ¿Qué porcentaje de $250$ es $90$? \res{$36\,\%$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use factores de cambio.}
+\begin{probs}
+  \item Escriba el factor de una subida del $18\,\%$ y el de una bajada del $7\,\%$. \res{$1.18$ y $0.93$.}
+  \item Un precio de $\$45\,000$ baja un $12\,\%$. ¿Cuánto queda? \res{$45\,000 \cdot 0.88 = \$39\,600$.}
+  \item Después de subir un $15\,\%$, un artículo cuesta $\$92\,000$. ¿Cuánto costaba antes? \res{$92\,000 \div 1.15 = \$80\,000$.}
+  \item Con un descuento del $35\,\%$ se pagan $\$58\,500$. ¿Cuál era el precio sin descuento? \res{$58\,500 \div 0.65 = \$90\,000$.}
+  \item Un descuento del $30\,\%$ y luego otro del $10\,\%$, ¿a qué descuento único equivalen? \res{$0.7 \cdot 0.9 = 0.63$: un $37\,\%$.}
+  \item Un precio sube un $10\,\%$ cada año durante tres años. ¿Cuánto subió en total? \res{$1.1^3 = 1.331$: un $33.1\,\%$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una factura de $\$238\,000$ incluye el IVA del $19\,\%$. ¿Cuál es el valor sin IVA y cuánto es el impuesto? \res{$238\,000 \div 1.19 = \$200\,000$; IVA de $\$38\,000$.}
+  \item De $800$ encuestados, el $65\,\%$ usa redes sociales a diario y, de esos, el $40\,\%$ ha comprado en línea. ¿Cuántos son y qué porcentaje del total representan? \res{$520$ usan redes y $208$ han comprado; $0.65 \cdot 0.4 = 26\,\%$.}
+  \item Una acción baja un $40\,\%$. ¿Qué porcentaje debe subir para volver a su valor? \res{$\frac{1}{0.6} \approx 1.667$: cerca de un $66.7\,\%$.}
+  \item Se mezclan $4$~L de una pintura con $25\,\%$ de blanco y $6$~L de otra con $50\,\%$ de blanco. ¿Qué porcentaje de blanco tiene la mezcla? \res{$(1 + 3) \div 10 = 40\,\%$.}
+  \item Un pueblo tiene $12\,000$ habitantes; el $55\,\%$ es mayor de edad y, de ellos, el $30\,\%$ votó en una consulta. ¿Cuántas personas votaron? \res{$12\,000 \cdot 0.55 \cdot 0.3 = 1\,980$.}
+  \item Un precio sube un $25\,\%$. ¿Qué porcentaje debe bajar después para volver al precio original? \res{$\frac{1}{1.25} = 0.8$: un $20\,\%$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Con un descuento del $20\,\%$, un artículo cuesta $\$64\,000$. Su precio original era
+    \abcd{$\$76\,800$}{$\$80\,000$}{$\$84\,000$}{$\$51\,200$}
+    \res{B. $64\,000 \div 0.8 = 80\,000$. (A suma el $20\,\%$ de $64\,000$, que se calcula sobre el precio equivocado.)}
+  \item El $30\,\%$ del $40\,\%$ de $500$ es
+    \abcd{$60$}{$350$}{$150$}{$200$}
+    \res{A. $0.3 \cdot 0.4 \cdot 500 = 60$.}
+  \item Un precio baja un $20\,\%$ y luego sube un $25\,\%$. Comparado con el inicial, el precio final
+    \abcd{subió un $5\,\%$}{bajó un $5\,\%$}{quedó igual}{bajó un $4\,\%$}
+    \res{C. $0.8 \cdot 1.25 = 1$: quedó igual. (A resta los porcentajes como si se sumaran.)}
+  \item En una ciudad el desempleo pasó del $10\,\%$ al $12\,\%$. Es correcto afirmar que el desempleo
+    \abcd{subió un $2\,\%$}{subió $2$ puntos porcentuales, un $20\,\%$}{subió un $12\,\%$}{subió $20$ puntos porcentuales}
+    \res{B. Dos puntos sobre el $10\,\%$ de antes son un aumento del $20\,\%$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Da lo mismo aplicar primero un descuento del $10\,\%$ y luego uno del $30\,\%$ que hacerlo al revés? ¿Por qué? \res{Sí: los factores son $0.9$ y $0.7$, y el producto no depende del orden.}
+  \item ¿Por qué un precio no puede bajar más del $100\,\%$? ¿Qué significaría? \res{Bajar el $100\,\%$ ya lo deja en cero; bajar más lo haría negativo: el vendedor le pagaría al comprador.}
+  \item Explique por qué el $8\,\%$ de $25$ es fácil de calcular de cabeza. \res{Es el $25\,\%$ de $8$, la cuarta parte de $8$: $2$.}
+  \item Si un precio sube un $p\,\%$ y luego baja un $p\,\%$, ¿siempre termina más bajo que al principio? Explique. \res{Sí, si $p > 0$: el factor es $1 - \left(\frac{p}{100}\right)^2 < 1$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Regla de tres directa e inversa}
+\begin{entrada}
+\begin{repaso}
+  \item Razones, proporciones y la propiedad fundamental (sección 2.1).
+  \item Multiplicar y dividir decimales.
+  \item Leer una gráfica de línea (sección 1.1).
+\end{repaso}
+\introduccion Para la novena del barrio, doña Rosa tiene una receta de natilla para $8$ personas y este año vienen $30$. Al
+mismo tiempo, la junta de acción comunal calcula que $4$ voluntarios tardarían $6$ horas en decorar el salón, y se pregunta
+cuánto tardarían si llegan $8$. Las dos preguntas parecen iguales, pero no lo son: más personas comen \emph{más} natilla y,
+en cambio, más voluntarios tardan \emph{menos}. Antes de hacer cualquier cuenta hay que responder:
+\begin{center}\itshape ¿Cuándo dos cantidades son proporcionales, y de qué manera?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.3 de Matemáticas. En la app hallas lo que vale uno, mueves días y obreros y bajas a «una máquina en una
+hora»; aquí están las definiciones, las gráficas, la regla de tres compuesta y la prueba para saber qué tipo de relación es.}
+
+\tema{Lo que vale uno} Casi todos los problemas de proporción se resuelven con una pregunta: ¿cuánto vale \emph{una} unidad?
+Ese número se llama \textbf{valor unitario}. Conocido, se multiplica por las unidades que se piden.
+
+\Needspace{34mm}\begin{ejemplo}{En la plaza de mercado}
+Siete kilos de papa cuestan $\$12\,600$. ¿Cuánto cuestan $12$ kilos?
+
+\solucion Un kilo vale $12\,600 \div 7 = 1\,800$ pesos. Doce kilos valen $12 \cdot 1\,800 = \$21\,600$. Este razonamiento
+sirve siempre que el precio de cada kilo sea el mismo, compre uno o compre cien. \fin
+\end{ejemplo}
+
+\tema{Magnitudes directamente proporcionales} Dos cantidades que varían juntas son directamente proporcionales cuando su
+cociente no cambia.
+
+\begin{definicion}{Proporcionalidad directa}
+Dos magnitudes $x$ e $y$ son \textbf{directamente proporcionales} si existe un número $k \neq 0$, la \textbf{constante de
+proporcionalidad}, tal que
+\[ \frac{y}{x} = k \qquad\text{es decir}\qquad y = k\,x \]
+para todas las parejas de valores correspondientes. La gráfica de $y$ contra $x$ es una recta que pasa por el origen.
+\end{definicion}
+
+En el ejemplo 1, el precio $y$ y los kilos $x$ cumplen $y = 1\,800\,x$: la constante es el valor unitario. Si $x$ se duplica,
+$y$ se duplica; si $x$ se divide entre $3$, también $y$.
+
+\figmargen{\begin{tikzpicture}[x=6.5mm,y=.28mm]
+  \foreach \v in {40,80,120}{\draw[zlinea,line width=.3pt] (0,\v)--(4.3,\v);}
+  \draw[ztinta,line width=.4pt] (0,0)--(4.4,0) (0,0)--(0,140);
+  \node[font=\zsf\tiny,text=zgris,anchor=south,rotate=90] at (-.1,70) {precio};
+  \fill[ztinta] (0,0) circle (1pt);
+  \foreach \x in {1,2,3,4}{\node[font=\zsf\tiny,text=zgris] at (\x,-7) {\x};}
+  \draw[zazul,line width=.8pt] (0,0)--(4,120);
+  \draw[zcoral,line width=.8pt] (0,35)--(4,135);
+  \foreach \x in {1,2,3,4}{\fill[zazul] (\x,\x*30) circle (1.1pt); \fill[zcoral] (\x,35+\x*25) circle (1.1pt);}
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (2.9,62) {gasolina};
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (1.9,96) {taxi};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (2.2,-11) {galones o kilómetros};
+\end{tikzpicture}}{La recta azul pasa por el origen: es proporcional. La coral arranca en el banderazo: crece, pero no es proporcional.}
+
+\Needspace{34mm}\begin{ejemplo}{¿Proporcional o solo creciente?}
+Decida cuál de estas tablas muestra una proporcionalidad directa (figura 2.3.1).
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{\qquad}lccc@{}}\toprule
+Galones & 2 & 5 & 8 & Kilómetros en taxi & 1 & 2 & 4 \\ \midrule
+Precio & 30\,000 & 75\,000 & 120\,000 & Precio & 6\,000 & 8\,500 & 13\,500 \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion En la gasolina los cocientes son $\frac{30\,000}{2} = \frac{75\,000}{5} = \frac{120\,000}{8} = 15\,000$: la misma
+constante, así que es directamente proporcional. En el taxi, $\frac{6\,000}{1} = 6\,000$, $\frac{8\,500}{2} = 4\,250$ y
+$\frac{13\,500}{4} = 3\,375$: el cociente cambia. El precio crece con los kilómetros, pero no es proporcional, porque incluye
+un cobro fijo (el banderazo, aquí de $\$3\,500$) más $\$2\,500$ por kilómetro. Si se duplican los kilómetros, de $2$ a $4$, el
+precio no se duplica: pasa de $8\,500$ a $13\,500$. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Regla de tres directa}
+Si $x$ e $y$ son directamente proporcionales y a $x_1$ le corresponde $y_1$, entonces a $x_2$ le corresponde
+\[ y_2 = \frac{y_1}{x_1}\cdot x_2 . \]
+Es la proporción $\frac{y_1}{x_1} = \frac{y_2}{x_2}$ con la propiedad fundamental (propiedad 2.1.1).
+\end{propiedad}
+
+\tema{Magnitudes inversamente proporcionales} Hay cantidades que se mueven en sentido contrario: si una se duplica, la otra
+queda a la mitad. Es lo que pasa cuando algo fijo se reparte.
+
+\begin{definicion}{Proporcionalidad inversa}
+Dos magnitudes $x$ e $y$ son \textbf{inversamente proporcionales} si su producto no cambia: existe un número $k \neq 0$ tal que
+\[ x \cdot y = k \qquad\text{es decir}\qquad y = \frac{k}{x} . \]
+El número $k$ es la cantidad fija que se reparte (el trabajo total, la comida total, la distancia\ldots).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=2.6mm,y=2.6mm]
+  \draw[ztinta,line width=.4pt] (0,0)--(13,0) (0,0)--(0,13);
+  \foreach \a/\b/\c in {2/12/zazul,4/6/zverde,8/3/zcoral}{\fill[\c!12] (0,0) rectangle (\a,\b); \draw[\c,line width=.5pt] (0,0) rectangle (\a,\b); \fill[\c] (\a,\b) circle (.22);}
+  \draw[zviol,line width=.7pt,domain=1.85:12.5,samples=40] plot (\x,{24/\x});
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (2.2,12) {$2 \times 12$};
+  \node[font=\zsf\tiny,text=zverde,anchor=south west] at (4.1,6.1) {$4 \times 6$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (8.1,3.1) {$8 \times 3$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (6.5,-.3) {obreros};
+  \node[font=\zsf\tiny,text=zgris,anchor=south,rotate=90] at (-.3,6.5) {días};
+\end{tikzpicture}}{Inversa: todos los rectángulos tienen la misma área, 24. Sus esquinas dibujan una curva que nunca toca los ejes.}
+
+La figura 2.3.2 da una imagen útil: si $x$ es el ancho e $y$ el alto de un rectángulo, la proporcionalidad inversa dice que
+el área no cambia. Un rectángulo más ancho tiene que ser más bajo.
+
+\Needspace{34mm}\begin{ejemplo}{Repartir el trabajo}
+Quince voluntarios reparten los mercados de una campaña en $8$ días. Si trabajan al mismo ritmo, ¿cuántos días tardarían
+$20$ voluntarios?
+
+\solucion Más voluntarios tardan menos: es inversa. Lo fijo es el trabajo total, medido en «días de un voluntario»:
+\[ k = 15 \cdot 8 = 120 \qquad\Longrightarrow\qquad y = \frac{120}{20} = 6 \text{ días.} \]
+Si se hubiera hecho la regla de tres directa, $\frac{8 \cdot 20}{15} \approx 10.7$ días, el resultado diría que con más
+ayuda se tarda más: una señal clara de que se planteó mal. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Regla de tres inversa}
+Si $x$ e $y$ son inversamente proporcionales y a $x_1$ le corresponde $y_1$, entonces a $x_2$ le corresponde
+\[ y_2 = \frac{x_1 \cdot y_1}{x_2} . \]
+\end{propiedad}
+
+\tema{¿Directa, inversa o ninguna?} Antes de la cuenta va la decisión. Que dos cantidades crezcan juntas no basta para que
+sean directamente proporcionales, y que una suba mientras la otra baja no basta para que sean inversas.
+
+\begin{procedimiento}{La prueba del doble}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Imagine que una de las cantidades se duplica y todo lo demás queda igual.
+  \item Si la otra también se duplica, la relación es \textbf{directa}.
+  \item Si la otra queda exactamente a la mitad, es \textbf{inversa}.
+  \item Si cambia de otra manera (o no cambia de forma fija), \textbf{no es proporcional} y la regla de tres no sirve.
+\end{enumerate}
+\end{procedimiento}
+
+\Needspace{34mm}\begin{ejemplo}{Cuatro parejas de cantidades}
+Clasifique: (a) páginas de un documento y tiempo que tarda una impresora en imprimirlas; (b) número de cuotas y valor de cada
+cuota para pagar una deuda fija sin intereses; (c) edad y estatura de una persona; (d) lado de un cuadrado y su área.
+
+\solucion (a) El doble de páginas tarda el doble: directa. (b) Con el doble de cuotas, cada una es la mitad: inversa.
+(c) Una persona de $16$ años no mide el doble que una de $8$: no es proporcional. (d) Si el lado se duplica, el área se
+multiplica por $4$ (figura 2.1.3): el área crece con el lado, pero no es directamente proporcional a él. Este último caso es
+una trampa frecuente del examen. \fin
+\end{ejemplo}
+
+\tema{Regla de tres compuesta} Cuando intervienen tres o más cantidades, el método más seguro es \emph{reducir a la unidad}:
+hallar lo que hace una sola máquina (o persona, o llave) en una sola unidad de tiempo, y después multiplicar.
+
+\begin{propiedad}{Proporcionalidad con varias magnitudes}
+Si una cantidad $y$ es directamente proporcional a $x$ y también a $z$ (cuando la otra queda fija), entonces $y = k\,x\,z$
+para alguna constante $k$: el valor de $y$ cuando $x = 1$ y $z = 1$.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Impresoras y horas}
+Cuatro impresoras iguales imprimen $1\,800$ hojas en $3$ horas. ¿Cuántas hojas imprimen $6$ impresoras en $5$ horas?
+
+\solucion Las hojas son proporcionales a las impresoras y a las horas. Una impresora en una hora imprime
+\[ k = \frac{1\,800}{4 \cdot 3} = 150 \text{ hojas,} \qquad\text{así que}\qquad 6 \cdot 5 \cdot 150 = 4\,500 \text{ hojas.} \]
+Compruebe con la intuición: hay una vez y media más impresoras y algo menos del doble de tiempo; el resultado,
+$2.5$ veces más hojas, es razonable porque $1.5 \cdot \frac{5}{3} = 2.5$. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{¿Cuántos obreros hacen falta?}
+Doce obreros pavimentan $600$~m de vía en $10$ días. ¿Cuántos obreros se necesitan para pavimentar $900$~m en $9$ días?
+
+\solucion Un obrero en un día pavimenta $\frac{600}{12 \cdot 10} = 5$~m. En $9$ días un obrero pavimenta $45$~m, así que para
+$900$~m hacen falta
+\[ \frac{900}{45} = 20 \text{ obreros.} \]
+Aquí hay de los dos tipos: más metros piden más obreros (directa) y menos días piden más obreros (inversa). Reducir a la
+unidad evita tener que decidir cada una por separado. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Cuando algo cambia a mitad de camino}
+Un grupo de $30$ personas tiene comida para $12$ días. Al cabo de $2$ días se van $5$ personas. ¿Para cuántos días más alcanza
+la comida que queda?
+
+\solucion La comida total son $30 \cdot 12 = 360$ raciones diarias. En $2$ días se gastan $30 \cdot 2 = 60$ y quedan $300$.
+Ahora comen $25$ personas: $300 \div 25 = 12$ días más. El truco es contar la cantidad fija (las raciones) y descontar lo que
+ya se gastó antes del cambio. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item No todo lo que crece junto es proporcional. Una tarifa con cargo fijo (taxi, servicios públicos, un plan con
+    «cobro básico») crece con el consumo, pero no es proporcional a él.
+  \item En la regla de tres inversa no se «cruza» como en la directa: se conserva el producto $x \cdot y$.
+  \item En una proporcionalidad directa, las razones entre valores de una misma magnitud son iguales:
+    $\frac{y_2}{y_1} = \frac{x_2}{x_1}$. En la inversa, se invierten: $\frac{y_2}{y_1} = \frac{x_1}{x_2}$.
+  \item Los problemas de obreros, máquinas y llaves suponen que todos trabajan al mismo ritmo y que no se estorban. El
+    examen lo da por hecho aunque no siempre lo diga.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Seis personas empacan un pedido en $10$ horas. Si se suman $4$ personas más, que trabajan al mismo ritmo, ¿cuánto tardan en
+empacar el mismo pedido?
+\par\vspace{2mm}
+\opc{A}{$16.7$ horas}\quad\opc{B}{$14$ horas}\quad\opc{C}{$4$ horas}\quad\opc{D}{$6$ horas}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} Más personas tardan menos: es inversa. El trabajo es $6 \cdot 10 = 60$ horas de
+  una persona, y $60 \div 10 = 6$ horas.}
+\trampa{zcoral}{\textbf{A} plantea una regla de tres directa: $\frac{10 \cdot 10}{6}$. Con más gente no se puede tardar más.}
+\trampa{zcoral}{\textbf{B} suma al tiempo las personas nuevas: mezcla horas con personas.}
+\trampa{zcoral}{\textbf{C} resta las personas nuevas al tiempo; también mezcla magnitudes distintas.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si las magnitudes son directamente proporcionales, inversamente proporcionales o ninguna de las dos.}
+\begin{probs}
+  \item Kilos de arroz y su precio, si cada kilo vale lo mismo. \res{Directamente proporcionales.}
+  \item Número de ganadores y lo que recibe cada uno de un premio fijo. \res{Inversamente proporcionales.}
+  \item Velocidad de un carro y tiempo que tarda en recorrer $100$~km. \res{Inversamente proporcionales.}
+  \item Estatura y peso de una persona. \res{Ninguna de las dos.}
+  \item Radio de un círculo y su área. \res{Ninguna: al duplicar el radio, el área se cuadruplica.}
+  \item Vueltas de una rueda y distancia que recorre. \res{Directamente proporcionales.}
+\end{probs}
+\grupo{En los problemas 7 a 12 resuelva con una regla de tres simple.}
+\begin{probs}
+  \item Con $5$~L de pintura se cubren $30$~m$^2$. ¿Cuántos litros hacen falta para $84$~m$^2$? \res{$6$~m$^2$ por litro: $14$~L.}
+  \item Nueve cuadernos cuestan $\$31\,500$. ¿Cuánto cuestan $14$? \res{$\$3\,500$ cada uno: $\$49\,000$.}
+  \item Ocho grifos iguales llenan un tanque en $9$ horas. ¿Cuánto tardan $12$ grifos? \res{$72 \div 12 = 6$ horas.}
+  \item Una obra dura $15$ días con $24$ trabajadores. ¿Cuánto dura con $18$? \res{$360 \div 18 = 20$ días.}
+  \item Una rueda da $150$ vueltas en $240$~m. ¿Cuántas vueltas da en $1$~km? \res{$1.6$~m por vuelta: $625$ vueltas.}
+  \item A $80$~km/h un viaje dura $4.5$ horas. ¿Cuánto dura a $90$~km/h? \res{$360 \div 90 = 4$ horas.}
+\end{probs}
+\grupo{En los problemas 13 a 18 reduzca a la unidad.}
+\begin{probs}
+  \item Tres bombas sacan $2\,400$~L de agua en $4$ horas. ¿Cuántos litros sacan $5$ bombas en $6$ horas? \res{$200$~L por bomba y hora: $6\,000$~L.}
+  \item Cinco costureras hacen $60$ camisas en $4$ días. ¿Cuántas hacen $8$ costureras en $6$ días? \res{$3$ por costurera y día: $144$ camisas.}
+  \item Diez obreros hacen $400$~m de muro en $8$ días. ¿Cuántos días necesitan $16$ obreros para $960$~m? \res{$5$~m por obrero y día: $960 \div 80 = 12$ días.}
+  \item Cuatro hornos hornean $400$ panes en $5$ horas. ¿Cuántos hornos hacen falta para $720$ panes en $6$ horas? \res{$20$ panes por horno y hora: $720 \div 120 = 6$ hornos.}
+  \item Hay comida para $40$ personas durante $15$ días. A los $3$ días llegan $8$ personas más. ¿Para cuántos días más alcanza? \res{Quedan $480$ raciones para $48$: $10$ días.}
+  \item El agua de un tanque alcanza para $20$ personas durante $9$ días. ¿Para cuántas personas alcanza durante $12$ días? \res{$180 \div 12 = 15$ personas.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una receta para $6$ personas lleva $450$~g de harina. ¿Cuánta harina se necesita para $10$ personas? \res{$75$~g por persona: $750$~g.}
+  \item Una deuda se paga en $18$ cuotas de $\$250\,000$, sin intereses. ¿De cuánto sería cada cuota si se pagara en $15$? \res{$4\,500\,000 \div 15 = \$300\,000$.}
+  \item Un taxi cobra $\$5\,000$ de banderazo más $\$1\,200$ por kilómetro. Calcule el precio de $2$ y de $4$~km. ¿Es el precio proporcional a los kilómetros? \res{$\$7\,400$ y $\$9\,800$; no es proporcional: el doble de kilómetros no cuesta el doble.}
+  \item A cierta hora, un poste de $6$~m proyecta una sombra de $4.5$~m. A la misma hora, la sombra de un árbol mide $7.5$~m. ¿Cuánto mide el árbol? \res{$\frac{6}{4.5} = \frac{h}{7.5}$: $h = 10$~m.}
+  \item Seis pintores pintan un colegio en $20$ días trabajando $6$ horas diarias. ¿Cuántos días tardan $8$ pintores trabajando $5$ horas diarias? \res{$720$ horas de trabajo; $720 \div 40 = 18$ días.}
+  \item Un engranaje de $30$ dientes da $40$ vueltas. ¿Cuántas vueltas da, en el mismo tiempo, otro de $24$ dientes que engrana con él? \res{Dientes por vueltas se conserva: $1\,200 \div 24 = 50$ vueltas.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Con $15$ galones un camión recorre $420$~km. Con el mismo rendimiento, con $25$ galones recorre
+    \abcd{$252$~km}{$700$~km}{$430$~km}{$600$~km}
+    \res{B. Rinde $28$~km por galón: $28 \cdot 25 = 700$. (A hace la regla de tres al revés.)}
+  \item En la tabla $x$: $2$, $3$, $6$ e $y$: $18$, $12$, $6$, las magnitudes $x$ e $y$ son
+    \abcd{directamente proporcionales}{inversamente proporcionales, con $xy = 36$}{no proporcionales}{tales que $y = x + 16$}
+    \res{B. $2 \cdot 18 = 3 \cdot 12 = 6 \cdot 6 = 36$.}
+  \item Diez máquinas iguales hacen un trabajo en $6$ días. Si desde el comienzo $4$ de ellas están dañadas, el trabajo tarda
+    \abcd{$10$ días}{$4$ días}{$3.6$ días}{$9$ días}
+    \res{A. $60$ días de máquina entre $6$ máquinas: $10$ días.}
+  \item Tres kilos de un producto cuestan $\$7\,500$. ¿Cuál expresión da el costo, en pesos, de $n$ kilos?
+    \abcd{$7\,500\,n$}{$2\,500\,n$}{$\frac{n}{2\,500}$}{$\frac{7\,500}{n}$}
+    \res{B. El kilo vale $2\,500$: el costo es $2\,500\,n$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la gráfica de una proporcionalidad directa pasa por el origen? \res{Porque $y = kx$: si $x = 0$, entonces $y = 0$.}
+  \item Si $x$ e $y$ son inversamente proporcionales y $x$ aumenta un $25\,\%$, ¿cuánto cambia $y$? \res{$y$ se multiplica por $\frac{1}{1.25} = 0.8$: baja un $20\,\%$.}
+  \item Dé un ejemplo de dos magnitudes que crecen juntas sin ser proporcionales. \res{El precio de un taxi y los kilómetros (por el banderazo), o la edad y la estatura de un niño.}
+  \item Si $y$ es directamente proporcional a $x^2$, ¿qué le pasa a $y$ cuando $x$ se triplica? \res{Se multiplica por $3^2 = 9$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Tasas: velocidad, precio y moneda}
+\begin{entrada}
+\begin{repaso}
+  \item Valor unitario y regla de tres (sección 2.3).
+  \item Cambio de unidades de longitud (sección 2.1).
+  \item Sumar y restar fracciones: $\tfrac{1}{10} + \tfrac{1}{15} = \tfrac{1}{6}$.
+\end{repaso}
+\introduccion En el supermercado, un aceite viene en botella de $900$~mL por $\$9\,450$ y en garrafa de $3$~L por
+$\$29\,700$. En la carretera, un letrero anuncia que faltan $84$~km para el siguiente pueblo y el bus va a $70$~km/h. En una
+casa de cambio, el dólar se vende a un precio y se compra a otro. Las tres situaciones usan la misma herramienta, que tiene un
+nombre propio: la \emph{tasa}. Esta sección responde:
+\begin{center}\itshape ¿Cómo se comparan cantidades que vienen en unidades distintas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.4 de Matemáticas. En la app pones relojes en el momento del encuentro y cambias pesos por dólares; aquí
+están las definiciones, la velocidad media, los cambios de unidades y los problemas de trabajo conjunto.}
+
+\tema{Qué es una tasa} Una tasa es un valor unitario con nombre propio: dice cuánto de una cosa corresponde a \emph{cada}
+unidad de otra. Se reconoce por la palabra «por»: kilómetros por hora, pesos por kilo, habitantes por kilómetro cuadrado,
+latidos por minuto.
+
+\begin{definicion}{Tasa}
+Una \textbf{tasa} es el cociente entre dos cantidades de distinta clase, con sus unidades:
+\[ \text{tasa} = \frac{\text{cantidad de la primera magnitud}}{\text{cantidad de la segunda magnitud}} . \]
+Se lee con la palabra «por» y se escribe con una barra: km/h, \$/kg, hab/km$^2$. La \textbf{densidad de población} es una
+tasa: habitantes por kilómetro cuadrado.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{El aceite del supermercado}
+¿Cuál presentación del aceite de la introducción es más barata por mililitro?
+
+\solucion La garrafa tiene $3\text{ L} = 3\,000$~mL. Las tasas son
+\[ \frac{9\,450}{900} = 10.5 \text{ pesos por mL} \qquad\text{y}\qquad \frac{29\,700}{3\,000} = 9.9 \text{ pesos por mL} . \]
+La garrafa es más barata por mililitro. Comparar los precios ($9\,450$ contra $29\,700$) no sirve, porque las cantidades son
+distintas: la tasa pone las dos presentaciones en la misma unidad. \fin
+\end{ejemplo}
+
+\tema{Horas y minutos} Las velocidades vienen en kilómetros por hora, pero los relojes cuentan minutos. Una hora tiene $60$
+minutos, así que un minuto es $\frac{1}{60}$ de hora:
+\begin{equation}
+  \text{horas} = \frac{\text{minutos}}{60}, \qquad \text{minutos} = 60 \cdot \text{horas} .
+\end{equation}
+Media hora es $0.5$~h, un cuarto de hora es $0.25$~h y $12$ minutos son $0.2$~h. La notación $1.30$~h \emph{no} significa una
+hora y treinta minutos: significa una hora y $0.3 \cdot 60 = 18$ minutos.
+
+\Needspace{34mm}\begin{ejemplo}{Del reloj a los decimales y de vuelta}
+(a) Escriba $2$~h $36$~min en horas. (b) Escriba $1.85$~h en horas y minutos.
+
+\solucion (a) Por (1), $36$ minutos son $\frac{36}{60} = 0.6$~h: en total, $2.6$~h. (b) La parte decimal, $0.85$~h, son
+$0.85 \cdot 60 = 51$ minutos: $1.85$~h es $1$~h $51$~min. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zazul,line width=.6pt,fill=zazul!8] (0,0)--(36,0)--(18,26)--cycle;
+  \draw[zazul,line width=.5pt] (6.5,9.4)--(29.5,9.4);
+  \draw[zazul,line width=.5pt] (18,0)--(18,9.4);
+  \node[font=\zsf\large\bfseries,text=znoche] at (18,14.5) {$d$};
+  \node[font=\zsf\large\bfseries,text=znoche] at (11.5,4.2) {$v$};
+  \node[font=\zsf\large\bfseries,text=znoche] at (24.5,4.2) {$t$};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (18,-4.5) {tape la que busca: $d = v\,t$, \ $v = d/t$, \ $t = d/v$};
+\end{tikzpicture}}{El triángulo de la velocidad. Lo de arriba se divide entre lo de abajo; lo que está lado a lado se multiplica.}
+
+\tema{Distancia, velocidad y tiempo} La velocidad es la tasa más conocida: kilómetros por cada hora.
+
+\begin{definicion}{Velocidad media}
+Si un móvil recorre una distancia $d$ en un tiempo $t$, su \textbf{velocidad media} es
+\[ v = \frac{d}{t}, \qquad\text{de donde}\qquad d = v\,t \qquad\text{y}\qquad t = \frac{d}{v} . \]
+Las unidades deben concordar: si $v$ está en km/h, $d$ va en kilómetros y $t$ en horas.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{El bus a la costa}
+Un bus recorre $234$~km en $3$~h $15$~min. ¿Cuál fue su velocidad media? Si mantiene esa velocidad, ¿cuánto tarda en los
+$84$~km que faltan?
+
+\solucion El tiempo es $3 + \frac{15}{60} = 3.25$~h, así que $v = \frac{234}{3.25} = 72$~km/h. Para los $84$~km:
+$t = \frac{84}{72} = 1.1\overline{6}$~h, es decir, $1$~h y $0.1\overline{6} \cdot 60 = 10$ minutos. Si se hubiera escrito
+$3$~h $15$~min como $3.15$~h, la velocidad saldría $74.3$~km/h: un error pequeño en apariencia que el examen sí castiga. \fin
+\end{ejemplo}
+
+\begin{propiedad}{La velocidad media no es el promedio de las velocidades}
+La velocidad media de un viaje con varios tramos es
+\[ v_{\text{media}} = \frac{\text{distancia total}}{\text{tiempo total}} . \]
+Solo coincide con el promedio de las velocidades de los tramos cuando los tramos duran \emph{el mismo tiempo}.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Un camión en dos tramos}
+Un camión anda $2$ horas a $60$~km/h y luego $3$ horas a $40$~km/h. ¿Cuál es su velocidad media?
+
+\solucion Distancia: $2 \cdot 60 + 3 \cdot 40 = 120 + 120 = 240$~km. Tiempo: $5$~h. Por la propiedad 2.4.1,
+$v_{\text{media}} = \frac{240}{5} = 48$~km/h, y no $50$~km/h, el promedio de $60$ y $40$. El camión pasó más tiempo a
+$40$~km/h, así que ese tramo pesa más: es una media ponderada por el tiempo, como las de la sección 1.2. \fin
+\end{ejemplo}
+
+\tema{Cambiar las dos unidades} Una tasa tiene dos unidades, la de arriba y la de abajo. Para expresarla en otras hay que
+cambiar las dos. El caso más común en física es pasar de kilómetros por hora a metros por segundo:
+\[ 1\ \frac{\text{km}}{\text{h}} = \frac{1\,000\text{ m}}{3\,600\text{ s}} = \frac{1}{3.6}\ \frac{\text{m}}{\text{s}} . \]
+De km/h a m/s se divide entre $3.6$; de m/s a km/h se multiplica por $3.6$.
+
+\Needspace{34mm}\begin{ejemplo}{Otras unidades para la misma tasa}
+(a) Un carro va a $72$~km/h. ¿Cuántos metros avanza en cada segundo? (b) Una atleta corre a $5$~m/s. ¿Cuál es su velocidad en
+km/h? (c) Una llave echa $15$ litros por minuto. ¿Cuántos litros echa por hora?
+
+\solucion (a) $72 \div 3.6 = 20$~m/s. (b) $5 \cdot 3.6 = 18$~km/h. (c) Una hora son $60$ minutos:
+$15 \cdot 60 = 900$~L/h. En cada caso conviene preguntarse si el resultado tiene sentido: en un segundo un carro avanza unos
+cuantos metros, no cientos. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.7mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0)--(54,0);
+  \foreach \x/\t in {0/0,30/30,54/54}{\draw[ztinta,line width=.4pt] (\x,-1)--(\x,1); \node[font=\zsf\tiny,text=zgris] at (\x,-3.5) {\t};}
+  \fill[zazul] (0,0) circle (1.2pt); \fill[zcoral] (54,0) circle (1.2pt);
+  \draw[zazul,-{Stealth[length=1.6mm]},line width=.7pt] (1,4)--(28,4); \node[font=\zsf\tiny,text=zazul,anchor=south] at (14,4.4) {20 km/h};
+  \draw[zcoral,-{Stealth[length=1.6mm]},line width=.7pt] (53,4)--(32,4); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (43,4.4) {16 km/h};
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (30,-6) {se encuentran en el km 30};
+\end{tikzpicture}}{De frente, cada hora la distancia entre los dos ciclistas se reduce en $20 + 16 = 36$ km.}
+
+\tema{Encuentros y persecuciones} Cuando dos móviles se mueven a la vez, lo que importa es qué tan rápido cambia la distancia
+\emph{entre ellos}.
+
+\begin{propiedad}{Velocidad con la que se acercan}
+Si dos móviles van uno hacia el otro, la distancia entre ellos se reduce a una tasa igual a la \emph{suma} de sus velocidades.
+Si van en el mismo sentido, el de atrás descuenta distancia a una tasa igual a la \emph{diferencia} de sus velocidades. En
+los dos casos,
+\[ \text{tiempo} = \frac{\text{distancia que los separa}}{\text{velocidad con la que se acercan}} . \]
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Dos ciclistas y una persecución}
+(a) Dos ciclistas están a $54$~km y salen al tiempo uno hacia el otro, a $20$ y $16$~km/h. ¿Cuándo y dónde se encuentran?
+(b) Un camión sale de una ciudad a $60$~km/h. Media hora después sale por la misma vía un carro a $80$~km/h. ¿Cuánto tarda el
+carro en alcanzarlo?
+
+\solucion (a) Se acercan a $20 + 16 = 36$~km/h: tardan $\frac{54}{36} = 1.5$~h. En ese tiempo el primero recorre
+$20 \cdot 1.5 = 30$~km y el segundo $16 \cdot 1.5 = 24$~km, que suman los $54$ (figura 2.4.2). (b) En la media hora de
+ventaja, el camión avanza $60 \cdot 0.5 = 30$~km. El carro descuenta $80 - 60 = 20$~km cada hora: lo alcanza en
+$\frac{30}{20} = 1.5$~h. Compruebe: en $1.5$~h el carro recorre $120$~km, y el camión, en sus $2$ horas, también $120$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.25mm,y=1mm]
+  \foreach \i in {0,...,29}{\draw[zlinea,line width=.3pt] (\i,0) rectangle ++(1,4);}
+  \foreach \i in {0,1,2}{\fill[zazul!45] (\i,0) rectangle ++(1,4);}
+  \foreach \i in {3,4}{\fill[zcoral!45] (\i,0) rectangle ++(1,4);}
+  \draw[znoche,line width=.5pt] (0,0) rectangle (30,4);
+  \draw[znoche,line width=.5pt,dashed] (5,-1)--(5,5);
+  \node[font=\zsf\tiny,text=zazul,anchor=south west] at (0,4.3) {A: $\frac{3}{30}$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (9,4.3) {B: $\frac{2}{30}$};
+  \node[font=\zsf\tiny,text=znoche,anchor=north west] at (0,-1) {juntas, en 1 hora: $\frac{5}{30} = \frac{1}{6}$ del tanque};
+\end{tikzpicture}}{El tanque dividido en 30 partes. En una hora la llave A llena 3 y la B, 2: juntas llenan 5, la sexta parte.}
+
+\tema{Trabajar juntos} Si una llave llena un tanque en $10$ horas, su tasa es $\frac{1}{10}$ de tanque por hora. Cuando dos
+llaves trabajan a la vez, lo que se suma no son los tiempos sino las tasas.
+
+\begin{propiedad}{Las tasas de trabajo se suman}
+Si un trabajo lo hace $A$ solo en $a$ horas y $B$ solo en $b$ horas, juntos hacen $\frac{1}{a} + \frac{1}{b}$ del trabajo por
+hora, y lo terminan en
+\[ t = \frac{1}{\frac{1}{a} + \frac{1}{b}} \ \text{horas.} \]
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Dos llaves en un tanque}
+Una llave sola llena un tanque en $10$ horas y otra sola, en $15$. ¿En cuánto tiempo lo llenan juntas?
+
+\solucion En una hora llenan $\frac{1}{10} + \frac{1}{15} = \frac{3}{30} + \frac{2}{30} = \frac{5}{30} = \frac{1}{6}$ del tanque
+(figura 2.4.3): juntas tardan $6$ horas. Dos controles rápidos: el tiempo juntas tiene que ser menor que el de la más rápida
+sola ($6 < 10$), y nunca es el promedio de los tiempos ($12.5$) ni su suma ($25$). \fin
+\end{ejemplo}
+
+\tema{Cambio de moneda} La tasa de cambio dice cuántos pesos vale una unidad de otra moneda. Es una proporcionalidad directa:
+para pasar a pesos se multiplica por la tasa; para pasar de pesos a la otra moneda, se divide.
+
+\Needspace{34mm}\begin{ejemplo}{La casa de cambio}
+Una casa de cambio vende cada euro a $\$4\,600$ y lo compra a $\$4\,400$. (a) ¿Cuántos pesos paga una viajera por
+$200$ euros? (b) Si al volver no los gastó y los vende otra vez a la casa de cambio, ¿cuánto pierde? (c) ¿Cuántos euros
+compraría con $\$1\,380\,000$?
+
+\solucion (a) La casa le \emph{vende} euros: $200 \cdot 4\,600 = \$920\,000$. (b) La casa le \emph{compra} los euros:
+$200 \cdot 4\,400 = \$880\,000$. Pierde $\$40\,000$, la diferencia de $\$200$ por euro: esa diferencia es la ganancia de la casa
+de cambio. (c) $1\,380\,000 \div 4\,600 = 300$ euros. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema con tasas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique la tasa y sus dos unidades (lo que va antes y después del «por»).
+  \item Ponga todos los datos en esas unidades: minutos a horas, gramos a kilos, metros a kilómetros.
+  \item Multiplique la tasa por la cantidad de la unidad de abajo, o divida para hallar esa cantidad.
+  \item En viajes de varios tramos, sume distancias y tiempos por aparte y divida al final.
+  \item En trabajos juntos, sume las tasas, no los tiempos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una pregunta frecuente del examen es «¿qué dato falta?». Escriba la cuenta que haría y mire qué número le falta para
+    hacerla: para un tiempo de viaje hace falta la distancia y la velocidad; la hora de salida sola no basta.
+  \item El precio por unidad decide cuál presentación es más barata, pero no cuál conviene: un paquete grande que se daña
+    antes de usarse no es un ahorro.
+  \item La densidad de población es una tasa media: un municipio de $240$ hab/km$^2$ puede tener una cabecera llena de gente
+    y veredas casi vacías.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un tren recorre $150$~km a $100$~km/h y luego otros $150$~km a $60$~km/h. ¿Cuál es su velocidad media en todo el recorrido?
+\par\vspace{2mm}
+\opc{A}{$80$~km/h}\quad\opc{B}{$37.5$~km/h}\quad\opc{C}{$75$~km/h}\quad\opc{D}{$160$~km/h}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Los tramos duran $\frac{150}{100} = 1.5$~h y $\frac{150}{60} = 2.5$~h. En total,
+  $300$~km en $4$~h: $75$~km/h.}
+\trampa{zcoral}{\textbf{A} promedia las dos velocidades; eso solo vale si los tramos duran lo mismo, y el lento dura más.}
+\trampa{zcoral}{\textbf{B} divide entre las $4$ horas la distancia de un solo tramo.}
+\trampa{zcoral}{\textbf{D} suma las velocidades: así se calcula cómo se acercan dos móviles que van de frente, no la media de
+  uno solo.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 cambie las unidades.}
+\begin{probs}
+  \item $2$~h $45$~min en horas. \res{$2.75$~h.}
+  \item $1.6$~h en horas y minutos. \res{$1$~h $36$~min.}
+  \item $90$~km/h en m/s. \res{$90 \div 3.6 = 25$~m/s.}
+  \item $12$~m/s en km/h. \res{$12 \cdot 3.6 = 43.2$~km/h.}
+  \item Una llave echa $18$~L/min. ¿Cuántos litros echa en $2.5$~h? \res{$150$ minutos: $2\,700$~L.}
+  \item Un corazón late $72$ veces por minuto. ¿Cuántas veces late en una hora? \res{$4\,320$ veces.}
+\end{probs}
+\grupo{En los problemas 7 a 12 resuelva el problema de movimiento.}
+\begin{probs}
+  \item Un carro recorre $255$~km en $3$~h $24$~min. ¿Cuál es su velocidad media? \res{$3.4$~h: $75$~km/h.}
+  \item ¿Cuánto tarda un bus en recorrer $208$~km a $64$~km/h? \res{$3.25$~h, es decir, $3$~h $15$~min.}
+  \item ¿Qué distancia recorre en $40$ minutos un ciclista que va a $15$~km/h? \res{$15 \cdot \frac{2}{3} = 10$~km.}
+  \item Dos trenes están a $450$~km y salen al tiempo uno hacia el otro, a $80$ y $100$~km/h. ¿Cuándo se encuentran? \res{$450 \div 180 = 2.5$~h.}
+  \item Un ciclista sale a $18$~km/h. Una hora después sale otro por la misma vía, a $24$~km/h. ¿Cuánto tarda el segundo en alcanzarlo? \res{Ventaja de $18$~km, descuenta $6$ por hora: $3$~h.}
+  \item Un viaje de ida es de $120$~km a $60$~km/h y el regreso, por la misma vía, a $40$~km/h. ¿Cuál es la velocidad media del viaje completo? \res{$240$~km en $2 + 3 = 5$~h: $48$~km/h.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use precios por unidad, tasas de cambio o tasas de trabajo.}
+\begin{probs}
+  \item Un paquete de $750$~g cuesta $\$6\,600$ y otro de $1.2$~kg, $\$10\,200$. ¿Cuál es más barato por gramo? \res{El de $1.2$~kg: $8.5$ pesos por gramo, contra $8.8$.}
+  \item Si un dólar vale $\$4\,100$, ¿cuántos pesos son $250$ dólares? \res{$\$1\,025\,000$.}
+  \item Si un dólar vale $\$3\,950$, ¿cuántos dólares se compran con $\$2\,370\,000$? \res{$600$ dólares.}
+  \item Una llave llena un tanque en $6$ horas y otra en $12$. ¿Cuánto tardan juntas? \res{$\frac{1}{6} + \frac{1}{12} = \frac{1}{4}$: $4$ horas.}
+  \item Dos llaves juntas llenan un tanque en $6$ horas. La primera sola tarda $10$. ¿Cuánto tarda la segunda sola? \res{$\frac{1}{6} - \frac{1}{10} = \frac{1}{15}$: $15$ horas.}
+  \item Un pintor pinta una casa en $8$ días y su ayudante, en $24$. ¿Cuánto tardan juntos? \res{$\frac{1}{8} + \frac{1}{24} = \frac{1}{6}$: $6$ días.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un municipio de $1\,260$~km$^2$ tiene $189\,000$ habitantes. ¿Cuál es su densidad de población? \res{$150$ habitantes por km$^2$.}
+  \item Un carro recorre $45$~km por galón y el galón cuesta $\$15\,800$. ¿Cuánto cuesta la gasolina para $360$~km? \res{$8$ galones: $\$126\,400$.}
+  \item Una casa de cambio compra el dólar a $\$3\,900$ y lo vende a $\$4\,100$. Una persona compra $300$ dólares y el mismo día los vende de nuevo allí. ¿Cuánto pierde? \res{$300 \cdot 200 = \$60\,000$.}
+  \item Un plan de celular A cuesta $\$45\,000$ por $15$~GB y un plan B, $\$62\,000$ por $25$~GB. ¿Cuál es más barato por gigabyte? \res{B: $\$2\,480$ por GB, contra $\$3\,000$.}
+  \item Un atleta corre $100$~m en $12.5$~s. ¿Cuál es su velocidad en m/s y en km/h? \res{$8$~m/s, que son $28.8$~km/h.}
+  \item Una persona camina a $5$~km/h. ¿Cuántos minutos tarda en recorrer $1.5$~km? \res{$0.3$~h, que son $18$ minutos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un bus sale a las 6:40 y llega a las 10:10, después de recorrer $280$~km. Su velocidad media fue
+    \abcd{$84.8$~km/h}{$80$~km/h}{$70$~km/h}{$93.3$~km/h}
+    \res{B. El viaje dura $3$~h $30$~min $= 3.5$~h: $280 \div 3.5 = 80$. (A toma $3.30$ como si fueran $3.3$~h.)}
+  \item Si un euro vale $\$4\,500$ y un dólar vale $\$4\,000$, un euro equivale a
+    \abcd{$1.125$ dólares}{$0.89$ dólares}{$500$ dólares}{$8.5$ dólares}
+    \res{A. $4\,500 \div 4\,000 = 1.125$.}
+  \item Una llave llena un tanque en $3$ horas y otra, en $6$. Juntas lo llenan en
+    \abcd{$4.5$ horas}{$9$ horas}{$2$ horas}{$3$ horas}
+    \res{C. $\frac{1}{3} + \frac{1}{6} = \frac{1}{2}$ de tanque por hora.}
+  \item Se quiere saber la velocidad media de un viaje que empezó a las 7:00 y terminó a las 9:30. Para calcularla hace falta conocer
+    \abcd{la distancia recorrida}{la hora de la mitad del viaje}{la velocidad máxima}{el número de paradas}
+    \res{A. Con el tiempo ($2.5$~h) y la distancia se divide; ningún otro dato sirve para la cuenta.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la velocidad media de un viaje de ida y vuelta a dos velocidades distintas es menor que el promedio de las dos velocidades? \res{Porque el tramo lento dura más tiempo y pesa más en la media, que se calcula por tiempo y no por tramos.}
+  \item ¿Por qué dos llaves juntas tardan menos que la más rápida sola? \res{Porque la segunda llave añade agua; cualquier ayuda, por lenta que sea, aumenta la tasa total.}
+  \item Un carro va a $72$~km/h. ¿Cuántos metros recorre en el segundo que tarda el conductor en reaccionar ante un peligro? \res{$72 \div 3.6 = 20$~m.}
+  \item Si una presentación es más barata por unidad, ¿siempre conviene comprarla? Dé un ejemplo. \res{No siempre: si el producto se daña antes de usarse todo, o si no se tiene el dinero, conviene la presentación pequeña.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Simplifique la razón $1.5\text{ kg} : 600\text{ g}$. \resp{$1\,500 : 600 = 5 : 2$.}
+  \item Reparta $\$1\,200\,000$ en la razón $3 : 5$. \resp{$8$ partes de $150\,000$: $\$450\,000$ y $\$750\,000$.}
+  \item En una caja hay bolas rojas y azules en la razón $3 : 8$. Si hay $40$ azules más que rojas, ¿cuántas hay de cada color? \resp{$5$ partes son $40$: $24$ rojas y $64$ azules.}
+  \item En un mapa a escala $1 : 80\,000$ un río mide $9.5$~cm. ¿Cuál es su longitud real? \resp{$760\,000$~cm $= 7.6$~km.}
+  \item Una cancha mide $8$~cm por $5$~cm en un plano a escala $1 : 1\,000$. ¿Cuál es su área real? \resp{$80$~m por $50$~m: $4\,000$~m$^2$.}
+  \item ¿Qué porcentaje de $320$ es $56$? \resp{$17.5\,\%$.}
+  \item Un precio de $\$150\,000$ sube un $12\,\%$ y luego baja un $12\,\%$. ¿Cuánto queda? \resp{$150\,000 \cdot 1.12 \cdot 0.88 = \$147\,840$.}
+  \item Con el IVA del $19\,\%$ incluido, un celular cuesta $\$1\,071\,000$. ¿Cuánto cuesta sin IVA? \resp{$1\,071\,000 \div 1.19 = \$900\,000$.}
+  \item El $60\,\%$ de los estudiantes de un colegio usa transporte escolar y, de ellos, el $25\,\%$ vive en zona rural. ¿Qué porcentaje del colegio usa transporte y vive en zona rural? \resp{$0.6 \cdot 0.25 = 15\,\%$.}
+  \item Ocho trabajadores terminan una obra en $21$ días. ¿Cuántos días tardarían $12$? \resp{$168 \div 12 = 14$ días.}
+  \item Seis máquinas producen $900$ piezas en $5$ horas. ¿Cuántas piezas producen $4$ máquinas en $8$ horas? \resp{$30$ por máquina y hora: $960$ piezas.}
+  \item ¿Son directamente proporcionales el número de lados de un polígono regular y la medida de cada uno de sus ángulos? Explique. \resp{No: con más lados el ángulo crece, pero no al doble: el cuadrado tiene ángulos de $90^\circ$ y el octágono, con el doble de lados, de $135^\circ$; y ningún ángulo llega a $180^\circ$.}
+  \item Un bus recorre $153$~km en $2$~h $15$~min. ¿Cuál es su velocidad media? \resp{$153 \div 2.25 = 68$~km/h.}
+  \item Dos personas están a $9$~km y caminan una hacia la otra a $4$ y $5$~km/h. ¿En cuánto tiempo se encuentran? \resp{$9 \div 9 = 1$ hora.}
+  \item Una impresora hace un trabajo en $4$ horas y otra en $12$. ¿Cuánto tardan juntas? \resp{$\frac{1}{4} + \frac{1}{12} = \frac{1}{3}$: $3$ horas.}
+  \item Una persona tiene $350$ dólares y el dólar se compra a $\$4\,000$. Quiere un computador de $\$1\,500\,000$. ¿Le alcanza? ¿Cuánto le sobra o le falta? \resp{Tiene $\$1\,400\,000$: le faltan $\$100\,000$.}
+\end{probs}
+\end{problemas}

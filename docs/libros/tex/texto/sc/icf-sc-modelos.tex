@@ -1,0 +1,609 @@
+% Capítulo «Modelos para decidir» (mundo icf-sc-modelos de la app). Libro 3, Sociales y Ciudadanas.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Modelos para\\decidir}{%
+  \lista{10.1}{Conceptos básicos}
+  \lista{10.2}{Modelos y decisiones públicas}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zazul!8] (0,0) rectangle (80,44);
+    \draw[zlinea,line width=.4pt] (0,0) rectangle (80,44);
+    \draw[ztinta,line width=.5pt,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (4,22)--(76,22);
+    \draw[ztinta,line width=.5pt,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}] (40,3)--(40,41);
+    \node[font=\zsf\tiny,text=zgris,anchor=south west] at (3,22.5) {decide el mercado};
+    \node[font=\zsf\tiny,text=zgris,anchor=south east] at (77,22.5) {decide el Estado};
+    \node[font=\zsf\tiny,text=zgris,anchor=north west] at (40.8,43) {lo común};
+    \node[font=\zsf\tiny,text=zgris,anchor=south west] at (40.8,1) {lo individual};
+    \fill[zcoral] (14,10) circle (1.6mm); \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (16.5,10) {liberal};
+    \fill[zazul] (56,14) circle (1.6mm); \node[font=\zsf\scriptsize,text=zazul,anchor=west] at (58.5,14) {bienestar};
+    \fill[zviol] (66,34) circle (1.6mm); \node[font=\zsf\scriptsize,text=zviol,anchor=east] at (63.5,34) {socialista};
+    \fill[zverde] (24,34) circle (1.6mm); \node[font=\zsf\scriptsize,text=zverde,anchor=west] at (26.5,34) {comunitario};
+  \end{tikzpicture}}{%
+  En una discusión sobre qué hacer con un hospital, un parque o un impuesto, la gente suele hablar al mismo tiempo de poder,
+  de Estado, de igualdad o de libertad, y muchas veces cada uno entiende algo distinto con la misma palabra. Este último
+  capítulo del libro le da las herramientas para que eso no le pase: conceptos precisos y modelos para comparar.
+
+  En la primera sección aprenderá los conceptos con que las ciencias sociales describen la vida en común: el poder y de dónde
+  sale, la diferencia entre lo legal y lo legítimo, qué separa al Estado del gobierno y de la nación, y las capas que forman la
+  identidad de cada persona: su cultura, su clase, su etnia y su género. En la segunda verá qué es un modelo, las cuatro lógicas
+  más conocidas sobre lo que debe hacer un Estado y una manera ordenada de evaluar cualquier decisión pública.
+
+  En el examen estas ideas aparecen en casos: una comunidad, una medida del gobierno, un conflicto. La pregunta pide nombrar el
+  concepto que mejor lo describe o reconocer la crítica que haría una postura. Ninguna postura «gana» en este capítulo:
+  aprender a ver la lógica de cada una es justamente lo que se evalúa.}
+
+% =====================================================================
+\seccion{Conceptos básicos}
+\begin{entrada}
+\begin{repaso}
+  \item La Constitución de 1991 y el Estado social de derecho (capítulo 1).
+  \item Participación ciudadana y elecciones (capítulo 2).
+  \item Diferencia entre describir un hecho y opinar sobre él.
+\end{repaso}
+\introduccion En una vereda nadie firmó un papel que obligue a los vecinos a limpiar la bocatoma del acueducto, y sin embargo
+todos van el primer sábado de cada mes cuando lo pide doña Rubiela, que lleva treinta años en la vereda. A pocos kilómetros, un
+grupo armado ordena cerrar las tiendas a las seis de la tarde y también lo obedecen. En los dos casos alguien logra que otros
+hagan algo. ¿Es lo mismo?
+\begin{center}\itshape ¿De dónde sale el poder, y qué lo hace aceptable?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 10.1 de Sociales. En la app pintas casos con su concepto y ajustas frases sobre el poder y la cultura; aquí están
+las definiciones precisas, los tipos de autoridad, el cuadro de lo legal y lo legítimo y la movilidad social con números.}
+
+\tema{Para qué sirve un concepto} En la vida diaria «Estado», «gobierno» y «país» se usan casi como sinónimos. En las ciencias
+sociales cada palabra nombra algo distinto, y usarlas mal produce discusiones en las que nadie habla de lo mismo. Un concepto es
+como una lente: deja ver con nitidez una parte de la realidad y deja otra fuera de foco. Por eso, ante un caso, la primera
+pregunta del examen casi siempre es: ¿qué lente sirve aquí?
+
+\tema{El poder} Hay poder en una familia, en un salón de clase, en una empresa y en un país. En todos los casos se trata de lo
+mismo.
+
+\begin{definicion}{Poder y autoridad}
+El \textbf{poder} es la capacidad de lograr que otros actúen de cierta manera, aunque no lo quieran. Puede venir de la
+\textbf{fuerza} (la amenaza o el uso de la violencia), de los \textbf{recursos} (dinero, empleo, tierras), del
+\textbf{conocimiento} o de la \textbf{autoridad}: el poder que los demás reconocen como válido y obedecen sin necesidad de
+amenazas.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\c/\t/\s in {30/zcoral/Fuerza/obedecen por miedo,20/zambar/Recursos/obedecen por interés,10/zviol/Conocimiento/obedecen por confianza,0/zverde/Autoridad/obedecen porque la reconocen}{%
+    \fill[\c!18] (0,\y) rectangle (38,\y+8); \draw[\c,line width=.5pt] (0,\y) rectangle (38,\y+8);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche,anchor=west] at (1.5,\y+5.3) {\t};
+    \node[font=\zsf\tiny,text=zgris,anchor=west] at (1.5,\y+2) {\s};}
+\end{tikzpicture}}{Cuatro fuentes del poder. La pregunta que las separa es por qué obedecen los demás.}
+
+\begin{ejemplo}{¿De dónde sale este poder?}
+Diga la fuente del poder en cada caso: (a) una empresa anuncia que se llevará su fábrica si el concejo aprueba un impuesto, y el
+concejo lo retira; (b) los vecinos de la introducción limpian la bocatoma porque lo pide doña Rubiela; (c) un grupo armado
+ordena cerrar las tiendas; (d) el municipio cambia el trazado de una vía porque lo recomiendan los ingenieros.
+
+\solucion La clave es por qué obedecen los demás (figura 10.1.1). (a) Por interés: perder los empleos de la fábrica pesa más
+que el impuesto; es poder de los \textbf{recursos}. (b) Porque la reconocen: es \textbf{autoridad}. (c) Por miedo: es
+\textbf{fuerza}. (d) Por confianza en un saber: es poder del \textbf{conocimiento}. En la vida real las fuentes se mezclan,
+pero casi siempre una pesa más. \fin
+\end{ejemplo}
+
+\tema{Lo legal y lo legítimo} El sociólogo alemán Max Weber se preguntó por qué la gente obedece sin que la obliguen. Su
+respuesta fue que obedece cuando cree que quien manda tiene derecho a hacerlo; a esa creencia la llamó \emph{legitimidad}, y
+distinguió tres tipos de autoridad: la \textbf{tradicional} (se obedece porque siempre ha sido así, como a un consejo de
+mayores), la \textbf{carismática} (se obedece a una persona por sus cualidades extraordinarias) y la \textbf{legal-racional}
+(se obedece a un cargo porque unas reglas lo crearon, como a una alcaldesa elegida).
+
+\begin{definicion}{Legalidad y legitimidad}
+Una decisión o un poder es \textbf{legal} si se ajusta a las normas vigentes: lo tomó quien podía tomarlo, siguiendo los pasos
+que la ley exige. Es \textbf{legítimo} si las personas lo aceptan como justo o correcto y por eso lo obedecen. Las dos cosas
+pueden ir juntas, ir separadas o faltar las dos.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!20] (6,14) rectangle (22,28); \fill[zambar!20] (22,14) rectangle (38,28);
+  \fill[zazul!15] (6,0) rectangle (22,14); \fill[zcoral!20] (22,0) rectangle (38,14);
+  \draw[ztinta,line width=.4pt] (6,0) rectangle (38,28); \draw[ztinta,line width=.4pt] (22,0)--(22,28) (6,14)--(38,14);
+  \node[font=\zsf\tiny\bfseries,text=ztinta] at (14,30.5) {legal}; \node[font=\zsf\tiny\bfseries,text=ztinta] at (30,30.5) {no legal};
+  \node[font=\zsf\tiny\bfseries,text=ztinta,rotate=90] at (3.5,21) {legítimo}; \node[font=\zsf\tiny\bfseries,text=ztinta,rotate=90] at (3.5,7) {no legítimo};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (14,21) {alcaldesa\\elegida y\\respetada};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (30,21) {norma\\propia que\\todos siguen};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (14,7) {ley aprobada\\que casi\\nadie acepta};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (30,7) {orden de un\\grupo armado};
+\end{tikzpicture}}{Las cuatro combinaciones de lo legal y lo legítimo.}
+
+\begin{ejemplo}{Las cuatro casillas}
+Ubique cada caso en el cuadro de la figura 10.1.2. (a) Hasta 1954 la ley colombiana no permitía votar a las mujeres. (b) Un
+concejo aprueba, con todos los pasos que exige la ley, un aumento de sus propios sueldos en medio de una crisis, y hay protestas
+en toda la ciudad. (c) En un barrio sin normas sobre el tema, los vecinos acuerdan turnos para usar el único salón comunal y
+todos los respetan. (d) Una alcaldesa gana las elecciones y su gestión es apoyada por la mayoría.
+
+\solucion (a) Era \textbf{legal}: lo decía la norma vigente. Hoy se considera injusto, y su legitimidad fue cada vez más
+discutida hasta que el Acto Legislativo 3 de 1954 reconoció el voto femenino. (b) Legal y poco legítimo: siguió las reglas, pero
+la mayoría no lo acepta. (c) Legítimo sin estar en ninguna ley: la aceptación viene del acuerdo entre vecinos. (d) Legal y
+legítimo. El caso (a) enseña la idea central: que algo sea legal no prueba que sea justo, y las normas cambian cuando pierden
+legitimidad. \fin
+\end{ejemplo}
+
+\tema{Estado, gobierno y nación} Son las tres palabras que más se confunden en el examen.
+
+\begin{definicion}{Estado, gobierno y nación}
+El \textbf{Estado} es la organización política que ejerce el poder sobre una \textbf{población} en un \textbf{territorio}, con
+\textbf{soberanía} (ningún poder externo manda sobre él) y con instituciones para hacer leyes, aplicarlas y juzgar. Weber
+añadía que el Estado reclama con éxito el monopolio del uso legítimo de la fuerza. El \textbf{gobierno} es el grupo de
+personas que dirige el Estado durante un periodo. La \textbf{nación} es una comunidad que se reconoce unida por una historia,
+una cultura, una lengua o un proyecto común.
+\end{definicion}
+
+La diferencia más útil es de tiempo: los gobiernos pasan y el Estado permanece. La Constitución dice en su artículo 3 que «la
+soberanía reside exclusivamente en el pueblo, del cual emana el poder público», y en su artículo 7 que el Estado «reconoce y
+protege la diversidad étnica y cultural de la Nación colombiana». Por eso el artículo 10 hace oficiales, en sus territorios, las
+lenguas de los grupos étnicos.
+
+\begin{ejemplo}{¿Qué concepto describe cada caso?}
+(a) El pueblo wayuu vive a los dos lados de la frontera entre Colombia y Venezuela y conserva su lengua y su organización
+propias. (b) Un nuevo alcalde nombra a su equipo de secretarios; la alcaldía, sus funcionarios de carrera y sus deudas siguen
+ahí. (c) Un país extranjero pide a Colombia cambiar una ley y el Congreso se niega.
+
+\solucion (a) El pueblo wayuu es una comunidad con identidad propia ---en el sentido de nación--- repartida entre dos Estados:
+nación y Estado no coinciden. (b) Cambia el \textbf{gobierno} del municipio; la institución permanece. (c) Es un ejercicio de
+\textbf{soberanía}: ninguna autoridad externa decide las leyes del país. \fin
+\end{ejemplo}
+
+\tema{Cultura y diversidad} La comida, la manera de saludar, la música, las creencias y hasta la forma de resolver un conflicto
+se aprenden al crecer en un grupo.
+
+\begin{definicion}{Cultura, etnocentrismo y relativismo cultural}
+La \textbf{cultura} es el conjunto de conocimientos, creencias, costumbres, valores y formas de vida que un grupo comparte, que
+se aprende (no se hereda en la sangre) y que cambia con el tiempo. El \textbf{etnocentrismo} es juzgar las demás culturas
+tomando la propia como medida de lo correcto. El \textbf{relativismo cultural} propone entender cada práctica dentro de su
+propio contexto antes de juzgarla.
+\end{definicion}
+
+\begin{ejemplo}{Tres frases sobre una fiesta}
+Un grupo de estudiantes visita las fiestas de un pueblo y comenta. Clasifique cada frase. (a) «Esa música es puro ruido; la
+música de verdad es la nuestra». (b) «Para entender por qué bailan con máscaras hay que conocer la historia del pueblo». (c)
+«Las fiestas cambiaron: ahora tienen tarima con equipo de sonido y tiktokeros».
+
+\solucion (a) Etnocentrismo: toma lo propio como la medida de lo que vale. (b) Relativismo cultural como método: entender antes
+de juzgar. (c) Muestra que la cultura cambia y se mezcla; no es un museo. \fin
+\end{ejemplo}
+
+Hay un debate real sobre los límites del relativismo. Para unos, entender una práctica no significa aprobarla, y hay derechos,
+como la integridad del cuerpo, que valen para todas las culturas. Para otros, esos «derechos universales» también nacieron en
+una cultura particular y no deberían imponerse. El examen no pide escoger un bando, sino reconocer cada argumento.
+
+\tema{Las capas de cada persona} Nadie es solo un estudiante, ni solo una mujer, ni solo un campesino. La posición de cada
+persona en la sociedad tiene varias capas a la vez.
+
+\begin{definicion}{Clase, movilidad social, etnia y género}
+La \textbf{clase social} agrupa a quienes tienen una posición económica parecida (ingresos, propiedades, tipo de trabajo). La
+\textbf{movilidad social} es el paso de una persona o una familia de una posición a otra; es \emph{intergeneracional} si se
+compara a los hijos con sus padres. La \textbf{etnia} es un grupo con una cultura, una historia y a veces una lengua compartidas
+(en Colombia se reconocen, entre otros, los pueblos indígenas, las comunidades negras y afrocolombianas, los raizales, los
+palenqueros y el pueblo rom). El \textbf{género} son los papeles y expectativas que una sociedad asigna a hombres y mujeres;
+se distingue del sexo biológico porque se aprende y cambia con las épocas.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[scale=.92]
+  \fill[zazul!18] (0,.45) circle (.78); \fill[zcoral!18] (-.45,-.3) circle (.78); \fill[zverde!18] (.45,-.3) circle (.78);
+  \draw[zazul,line width=.6pt] (0,.45) circle (.78); \draw[zcoral,line width=.6pt] (-.45,-.3) circle (.78); \draw[zverde,line width=.6pt] (.45,-.3) circle (.78);
+  \node[font=\zsf\tiny,text=zazul] at (0,1.0) {clase}; \node[font=\zsf\tiny,text=zcoral] at (-.85,-.55) {etnia}; \node[font=\zsf\tiny,text=zverde] at (.85,-.55) {género};
+  \fill[znoche] (0,-.05) circle (.07);
+\end{tikzpicture}}{Las capas se cruzan: el punto es una persona que vive las tres a la vez.}
+
+\begin{ejemplo}{Medir la movilidad}
+Un estudio siguió a $200$ jóvenes cuyos padres estaban en el quinto más pobre de la población. De adultos, $90$ seguían en ese
+quinto, $60$ pasaron al segundo, $30$ al tercero, $14$ al cuarto y $6$ al quinto más rico. ¿Qué porcentaje subió al menos un
+escalón? ¿Qué porcentaje llegó arriba?
+
+\solucion Subieron $200 - 90 = 110$ jóvenes, es decir, $\frac{110}{200} = 55\,\%$. Llegaron al quinto más rico
+$\frac{6}{200} = 3\,\%$. Si la sociedad tuviera movilidad completa, el origen no influiría y cada quinto recibiría el $20\,\%$
+de esos jóvenes. Comparar ese $3\,\%$ con el $20\,\%$ y el $45\,\%$ que se quedó abajo ($\frac{90}{200}$) con el mismo $20\,\%$
+muestra cuánto pesa el lugar donde se nace. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Cuando las capas se cruzan}
+En un municipio, a las mujeres les pagan en promedio menos que a los hombres por el mismo trabajo, y a las personas indígenas
+menos que a las no indígenas. ¿Qué se puede esperar de una mujer indígena?
+
+\solucion Es probable que acumule las dos desventajas, y a veces que sufra una mayor que la suma, porque las capas no se viven
+por separado. A esa mirada se le llama \textbf{interseccionalidad}: estudiar cómo se cruzan la clase, la etnia y el género en
+una misma persona (figura 10.1.3). Los promedios por un solo rasgo pueden esconder a quien está en el cruce. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger el concepto en un caso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Si alguien obedece, pregunte por qué: miedo, interés, confianza o reconocimiento.
+  \item Si se habla de una norma, separe dos preguntas: ¿se siguió el procedimiento? (legal) ¿la gente la acepta? (legítimo).
+  \item Si algo permanece cuando cambian las personas, es el Estado; si son las personas que dirigen, es el gobierno; si es un
+    sentimiento de pertenencia, es la nación.
+  \item Si se juzga una costumbre ajena, mire si se toma la propia como medida (etnocentrismo).
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «País» es una palabra del lenguaje común que mezcla territorio, Estado y nación. En el examen, si aparece, busque cuál de
+    los tres conceptos está pidiendo la pregunta.
+  \item En Colombia los estratos (del $1$ al $6$) clasifican las viviendas para cobrar los servicios públicos; no clasifican a
+    las personas. Una familia de estrato $3$ puede tener ingresos muy bajos, y al revés.
+  \item Un Estado puede tener varias naciones (se habla de Estados plurinacionales o multiculturales) y una nación puede vivir
+    repartida en varios Estados.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+La Constitución de un país establece que, además del idioma oficial, las lenguas de los pueblos indígenas son oficiales en sus
+territorios. Esta norma muestra que
+\par\vspace{2mm}
+\opc{A}{cada pueblo indígena es un Estado independiente.}
+\opc{B}{el gobierno de turno decidió favorecer a unos grupos.}
+\opc{C}{el Estado reconoce que en su territorio conviven varias culturas.}
+\opc{D}{el país practica el etnocentrismo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Reconocer varias lenguas oficiales es reconocer la diversidad cultural dentro de un
+  mismo Estado.}
+\trampa{zcoral}{\textbf{A} confunde nación o pueblo con Estado: los pueblos tienen identidad propia, pero no soberanía.}
+\trampa{zcoral}{\textbf{B} confunde Estado con gobierno: es una norma constitucional, no una decisión de un periodo.}
+\trampa{zcoral}{\textbf{D} dice lo contrario: el etnocentrismo impondría una sola lengua como la correcta.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga de dónde sale el poder: fuerza, recursos, conocimiento o autoridad.}
+\begin{probs}
+  \item Una banda cobra una «vacuna» a los comerciantes de una calle. \res{Fuerza: obedecen por miedo.}
+  \item Un banco solo presta a un municipio si este cambia sus normas de construcción. \res{Recursos: el municipio necesita el préstamo.}
+  \item La comunidad acata lo que decide el cabildo indígena, como lo ha hecho por generaciones. \res{Autoridad (tradicional).}
+  \item Un médico convence a un pueblo de hervir el agua durante un brote de diarrea. \res{Conocimiento.}
+\end{probs}
+\grupo{En los problemas 5 a 8 diga qué concepto describe cada caso: Estado, gobierno, nación o soberanía.}
+\begin{probs}
+  \item La organización que tiene la Fiscalía, los jueces y la Contraloría, con funciones fijadas en la Constitución. \res{Estado.}
+  \item El grupo de ministros que un presidente nombra para su periodo. \res{Gobierno.}
+  \item Los raizales de San Andrés, con su lengua creole y su historia propia, se reconocen como un pueblo. \res{Nación (pueblo con identidad propia).}
+  \item Ningún otro país puede aprobar o anular las leyes colombianas. \res{Soberanía.}
+\end{probs}
+\grupo{En los problemas 9 a 11 diga si la situación es legal, legítima, las dos o ninguna.}
+\begin{probs}
+  \item Una ley aprobada con todos los pasos, pero que la gran mayoría rechaza y desobedece. \res{Legal, pero poco legítima.}
+  \item Un grupo toma el poder por las armas y gobierna por decreto sin apoyo de la gente. \res{Ni legal ni legítimo.}
+  \item Un gobernador elegido según la ley y apoyado por la mayoría. \res{Legal y legítimo.}
+\end{probs}
+\grupo{En los problemas 12 y 13 diga si la frase expresa etnocentrismo o relativismo cultural.}
+\begin{probs}
+  \item «En mi tierra sí sabemos cocinar; lo de ellos no es comida». \res{Etnocentrismo.}
+  \item «Antes de criticar ese ritual hay que preguntar qué significa para quienes lo hacen». \res{Relativismo cultural.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item De $300$ hijos de padres del quinto más rico, $150$ siguen en ese quinto de adultos. ¿Qué porcentaje es? ¿Qué diría de una sociedad con movilidad completa? \res{$50\,\%$; con movilidad completa sería cerca del $20\,\%$: el origen pesa mucho.}
+  \item Una política de becas para jóvenes de bajos ingresos no cambia la situación de las jóvenes indígenas de zonas rurales. Explique qué concepto ayuda a entender por qué. \res{La interseccionalidad: se cruzan la clase, la etnia, el género y el lugar, y una política que mira un solo rasgo no las alcanza.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una ley fue aprobada siguiendo todos los trámites, pero miles de personas se niegan a cumplirla porque la consideran injusta. Esto muestra una diferencia entre
+    \abcd{Estado y nación}{legalidad y legitimidad}{gobierno y soberanía}{clase y etnia}
+    \res{B. La ley es legal (se siguieron los trámites), pero no es aceptada como justa.}
+  \item Una familia que vivía de un pequeño negocio lo pierde en una crisis y pasa a vivir de trabajos ocasionales. Es un caso de
+    \abcd{movilidad social}{etnocentrismo}{soberanía}{autoridad carismática}
+    \res{A. Cambia de posición social, en este caso hacia abajo (movilidad descendente).}
+  \item Un líder es obedecido porque sus seguidores creen que tiene cualidades extraordinarias. Según Weber, su autoridad es
+    \abcd{legal-racional}{tradicional}{carismática}{económica}
+    \res{C. Se obedece a la persona por sus cualidades, no a un cargo ni a una costumbre.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un gobierno ser legal y perder su legitimidad? Dé un ejemplo inventado. \res{Sí: un gobierno elegido según las reglas que, por sus decisiones, pierde el apoyo de la mayoría y enfrenta desobediencia generalizada.}
+  \item ¿Por qué cree que la Constitución dice que la soberanía reside en el pueblo y no en el gobierno?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\clearpage
+\seccion{Modelos y decisiones públicas}
+\begin{entrada}
+\begin{repaso}
+  \item Poder, legitimidad, Estado y gobierno (sección 10.1).
+  \item Oferta, demanda, impuestos progresivos y externalidades (sección 9.1).
+  \item Pobreza y desigualdad (sección 9.2).
+\end{repaso}
+\introduccion El concejo de un municipio tiene dinero para un solo proyecto este año. Un grupo pide un puente para sacar las
+cosechas; otro, un puesto de salud en la vereda más alejada; un tercero, bajar el impuesto a los pequeños negocios. Cada grupo
+tiene razones, y detrás de cada propuesta hay una idea distinta de lo que le toca hacer al Estado. Esta sección da herramientas
+para comparar sin quedarse en el «yo opino»:
+\begin{center}\itshape ¿Con qué criterios se compara una decisión pública?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 10.2 de Sociales. En la app atas medidas con su lógica y críticas con su propuesta; aquí están los cuatro
+modelos en una tabla, las tres igualdades, la tragedia de los comunes y una matriz con números para comparar propuestas.}
+
+\tema{Qué es un modelo} Ningún estudio puede abarcar la realidad entera. Por eso las ciencias sociales usan modelos.
+
+\begin{definicion}{Modelo}
+Un \textbf{modelo} es una representación simplificada de una realidad compleja, construida para responder una pregunta. Se basa
+en \textbf{supuestos}: decisiones sobre qué tener en cuenta y qué dejar por fuera. Un buen modelo no es el que lo incluye todo,
+sino el que, con lo que deja, responde bien su pregunta.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,...,22}{\pgfmathsetmacro{\a}{mod(\i*47,37)}\pgfmathsetmacro{\b}{mod(\i*29,17)}\fill[zgris!60] (\a,\b+20) circle (.55);}
+  \draw[zlinea,line width=.4pt] (-1,19) rectangle (38,38);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (18.5,38) {la realidad: muchos detalles};
+  \draw[zazul,line width=.7pt,-{Stealth[length=1.6mm]}] (18.5,18)--(18.5,12);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (19.5,15) {supuestos};
+  \fill[zazul!15] (6,0) rectangle (31,10); \draw[zazul,line width=.5pt] (6,0) rectangle (31,10);
+  \node[font=\zsf\tiny,text=znoche,align=center] at (18.5,5) {modelo: pocas piezas\\que responden una pregunta};
+\end{tikzpicture}}{Un modelo deja por fuera muchos detalles a propósito: los supuestos dicen cuáles.}
+
+\begin{ejemplo}{La oferta y la demanda son un modelo}
+Con el modelo de la sección 9.1 se predice que si sube el costo del café en grano sube el precio del tinto. ¿Qué supuestos hay detrás? ¿En
+qué caso podría fallar la predicción?
+
+\solucion El modelo supone que hay muchos vendedores que compiten, que todo lo demás se mantiene igual (\emph{ceteris paribus})
+y que las personas responden a los precios. Deja por fuera la costumbre, la publicidad y lo que pase en otros mercados. Puede
+fallar si, por ejemplo, la ciudad tiene un solo vendedor que ya cobraba el máximo posible, o si al mismo tiempo la demanda cae
+por otra razón. Que falle a veces no lo vuelve inútil: el pronóstico del tiempo también se equivoca, y aun así sirve para decidir si se sale
+con paraguas. \fin
+\end{ejemplo}
+
+\tema{Cuatro lógicas sobre el Estado} Para comparar propuestas de política se usan modelos de lo que debe hacer el Estado.
+Ningún país aplica uno solo en estado puro; son tipos ideales que ayudan a ordenar la discusión.
+
+\begin{definicion}{Cuatro modelos de organización económica y política}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Liberal} (en lo económico): la propiedad es privada, el mercado decide qué se produce y a qué precio, y el
+    Estado es pequeño: garantiza las reglas, la seguridad y los contratos. Valor central: la libertad individual.
+  \item \textbf{Estado de bienestar}: se conserva el mercado, pero el Estado cobra impuestos progresivos y garantiza salud,
+    educación y pensiones para todos. Valor central: la igualdad con libertad.
+  \item \textbf{Socialista}: los medios de producción (tierras, fábricas) son colectivos o del Estado, que planifica la
+    economía. Valor central: la igualdad de resultados.
+  \item \textbf{Comunitario}: una comunidad administra en común ciertos bienes (tierras, aguas, bosques) y decide en asamblea.
+    Valor central: la comunidad y lo común.
+\end{itemize}
+\end{definicion}
+
+\figura{\begin{tikzpicture}
+  \node[inner sep=0] {\zsf\scriptsize\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}%
+  \begin{tabular}{@{}>{\raggedright\arraybackslash\bfseries}p{22mm}*{4}{>{\raggedright\arraybackslash}p{22mm}}@{}}\toprule
+   & \color{zcoral}Liberal & \color{zazul}Bienestar & \color{zviol}Socialista & \color{zverde}Comunitario \\ \midrule
+  ¿De quién son los medios de producción? & privados & sobre todo privados & colectivos o del Estado & de la comunidad (bienes comunes) \\
+  ¿Quién decide qué se produce? & el mercado & el mercado, con reglas & la planificación & la asamblea \\
+  ¿Cómo se reparte? & según lo que cada uno vende & mercado más impuestos y servicios para todos & según el plan, buscando igualdad & según acuerdos de la comunidad \\
+  Crítica que suele recibir & deja por fuera a quien no puede pagar & puede ser costoso y espantar inversión & concentra el poder y frena la iniciativa & es difícil a gran escala \\ \bottomrule
+  \end{tabular}};
+\end{tikzpicture}}{Cuatro preguntas para comparar los modelos. La última fila resume la crítica que suelen hacerle los demás.}
+
+Estas ideas tienen historia. El escocés Adam Smith defendió en 1776 que la búsqueda del interés propio en mercados libres podía
+servir al bien común; Karl Marx y Friedrich Engels criticaron la propiedad privada de los medios de producción en el
+\emph{Manifiesto comunista} de 1848; varios países europeos construyeron Estados de bienestar después de la Segunda Guerra
+Mundial; y la economista estadounidense Elinor Ostrom recibió el Nobel de Economía en 2009 por mostrar que muchas comunidades
+administran bien sus bienes comunes sin Estado ni mercado.
+
+\begin{ejemplo}{¿Qué lógica hay detrás?}
+Clasifique cada medida: (a) entregar la recolección de basuras a varias empresas privadas que compitan por los barrios; (b)
+cobrar más impuestos a los ingresos altos para dar salud gratuita a todos; (c) que el Estado sea dueño de todas las fábricas
+de cemento y fije cuánto produce cada una; (d) que los pescadores de una ciénaga decidan juntos las épocas de veda.
+
+\solucion (a) Liberal: mercado y competencia. (b) Estado de bienestar: mercado más redistribución. (c) Socialista: propiedad
+estatal y planificación. (d) Comunitaria: la comunidad administra un bien común. Para clasificar, pregunte \emph{quién decide}
+y \emph{quién es dueño}, más que el tema de la medida. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Colombia: una economía mixta}
+Lea dos frases de la Constitución de 1991: «La libre competencia económica es un derecho de todos que supone
+responsabilidades» (artículo 333) y «La dirección general de la economía estará a cargo del Estado» (artículo 334). ¿Qué modelo
+describen?
+
+\solucion Ninguno en estado puro. La primera frase protege el mercado (lógica liberal); la segunda le da al Estado un papel de
+dirección e intervención (lógica de bienestar, reforzada por la fórmula «Estado social de derecho» del artículo 1). Además, la
+Constitución reconoce formas de propiedad colectiva, como los resguardos indígenas y las tierras de las comunidades negras. A
+una combinación así se le llama \textbf{economía mixta}, que es lo que tienen casi todos los países. \fin
+\end{ejemplo}
+
+\tema{Una misma palabra, varias propuestas} Muchos debates se enredan porque dos personas defienden «la igualdad» o «la
+libertad» y piden cosas opuestas. Antes de discutir hay que precisar de qué igualdad se habla.
+
+\begin{definicion}{Tres sentidos de igualdad}
+La \textbf{igualdad ante la ley} pide que las mismas reglas valgan para todos. La \textbf{igualdad de oportunidades} pide que
+todos tengan un punto de partida parecido para competir. La \textbf{igualdad de resultados} pide que las condiciones de vida
+finales no sean muy distintas. La \textbf{equidad} es tratar distinto a quien está en una situación distinta para acercarse a la
+igualdad.
+\end{definicion}
+
+Con la libertad pasa algo parecido. El filósofo Isaiah Berlin distinguió en 1958 la \emph{libertad negativa} (que nadie me
+impida hacer lo que quiero) y la \emph{libertad positiva} (tener los medios reales para hacerlo). Un liberal suele poner primero
+la primera; quien defiende el Estado de bienestar suele insistir en la segunda.
+
+\begin{ejemplo}{Tres maneras de pedir igualdad}
+Tres candidatos a la alcaldía dicen defender la igualdad en la educación. Uno propone que todos los colegios apliquen el mismo
+reglamento y la misma prueba de ingreso a la universidad pública. Otro, computadores, internet y transporte escolar gratuitos
+para los colegios rurales. El tercero, que todos los jóvenes reciban el mismo ingreso mensual mientras estudian. ¿Qué igualdad pide
+cada uno?
+
+\solucion El primero, igualdad ante la ley: las mismas reglas para todos. El segundo, igualdad de oportunidades: corrige el punto
+de partida de quien está en desventaja (es una medida de equidad). El tercero, igualdad de resultados en el ingreso. Los tres
+usan la misma palabra; lo que los distingue es qué proponen. \fin
+\end{ejemplo}
+
+\tema{Evaluar una decisión pública} Toda decisión pública reparte beneficios y costos. Evaluarla bien es hacer explícito ese
+reparto.
+
+\begin{procedimiento}{Cómo evaluar una decisión pública}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué problema quiere resolver y qué valor pone primero (libertad, igualdad, comunidad, eficiencia)?
+  \item ¿Quién gana, quién paga y quién queda por fuera?
+  \item ¿Cuánto cuesta y qué se deja de hacer con ese dinero (costo de oportunidad)?
+  \item ¿Qué efectos no buscados podría tener?
+  \item ¿Es viable: hay recursos, apoyo y capacidad para ejecutarla?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Costo por persona beneficiada}
+Vuelva a la introducción. El puente cuesta $900$ millones de pesos y beneficia a $3\,000$ personas; el puesto de salud cuesta
+$600$ millones y beneficia a $1\,500$. ¿Cuál cuesta menos por persona? ¿Basta ese dato para decidir?
+
+\solucion Por persona, el puente cuesta $\frac{900\,000\,000}{3\,000} = \$300\,000$ y el puesto de salud
+$\frac{600\,000\,000}{1\,500} = \$400\,000$. Con el criterio de eficiencia gana el puente. Pero el dato no lo dice todo: si la
+vereda del puesto de salud está a cuatro horas del hospital y es la más pobre del municipio, el criterio de equidad puede
+inclinar la balanza al revés. Los números ordenan la discusión; no reemplazan la decisión sobre qué valor pesa más. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una matriz de decisión}
+El concejo califica de $1$ a $5$ el puente y el puesto de salud en tres criterios, y les da un peso:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Equidad & Costo & Rapidez \\ \midrule
+Peso & $50\,\%$ & $30\,\%$ & $20\,\%$ \\
+Puente & 2 & 4 & 3 \\
+Puesto de salud & 5 & 2 & 2 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué proyecto gana? (b) ¿Y si los pesos fueran $20\,\%$, $60\,\%$ y $20\,\%$?
+
+\solucion (a) Se multiplica cada nota por su peso y se suma:
+\[ \text{Puente: } 0.5(2) + 0.3(4) + 0.2(3) = 2.8, \qquad \text{Salud: } 0.5(5) + 0.3(2) + 0.2(2) = 3.5 . \]
+Gana el puesto de salud. (b) Con los otros pesos, el puente obtiene $0.2(2) + 0.6(4) + 0.2(3) = 3.4$ y el puesto
+$0.2(5) + 0.6(2) + 0.2(2) = 2.6$: gana el puente. Las notas no cambiaron; cambió \emph{cuánto vale cada criterio}, y esa es una
+decisión de valores que conviene discutir abiertamente. \fin
+\end{ejemplo}
+
+\tema{Los bienes comunes} Hay bienes que nadie es dueño de manera individual y de los que todos pueden sacar algo: un río, un
+banco de peces, un páramo. Con ellos aparece un problema especial.
+
+\begin{definicion}{La tragedia de los comunes}
+Cuando un recurso es de uso común y cada usuario se queda con todo el beneficio de sacar un poco más, pero el daño de agotarlo
+se reparte entre todos, cada uno tiene incentivos para sacar de más y el recurso puede acabarse. El biólogo Garrett Hardin
+llamó a esto, en 1968, la \textbf{tragedia de los comunes}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=2.6mm,y=.0075mm]
+  \foreach \v in {0,1000,2000,3000,4000}{\draw[zlinea,line width=.3pt] (0,\v)--(13,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.2,\v) {\v};}
+  \draw[zcoral,line width=.9pt] (0,4000)--(12,1600);
+  \draw[zverde,line width=.9pt] (0,4000)--(12,4000);
+  \foreach \x in {0,3,6,9,12}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-150) {\x};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=north east] at (12,1500) {$8 \times 100$ kg};
+  \node[font=\zsf\tiny,text=zverde,anchor=south east] at (12,4100) {$8 \times 75$ kg};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (6,-900) {meses};
+\end{tikzpicture}}{Kilos de pescado en la laguna del ejemplo 7 con dos reglas de pesca.}
+
+\begin{ejemplo}{La laguna de los ocho pescadores}
+En una laguna hay $4\,000$ kg de pescado, y cada mes los peces que nacen y crecen reponen $600$ kg (suponga que siempre se repone
+lo mismo). Ocho pescadores sacan cada uno $100$ kg al mes. (a) ¿Qué pasa con la laguna en un año? (b) ¿Cuánto puede sacar cada
+uno para que la laguna no se agote?
+
+\solucion (a) Salen $8 \cdot 100 = 800$ kg y entran $600$: la laguna pierde $200$ kg al mes. En $12$ meses quedan
+$4\,000 - 12 \cdot 200 = 1\,600$ kg (figura 10.2.3), y en $20$ meses la laguna estaría vacía. (b) Para no perder nada, entre
+todos deben sacar a lo sumo $600$ kg: $600 \div 8 = 75$ kg cada uno. A cada pescador le conviene sacar un poco más ---el pescado
+extra es suyo y el daño se reparte---, y ese es el problema. Las cuatro lógicas proponen salidas distintas: repartir la laguna
+en parcelas privadas (liberal), que el Estado fije y vigile cuotas (bienestar o socialista), o que los pescadores se pongan
+reglas y se vigilen entre ellos (comunitaria), la salida que Ostrom documentó en muchos lugares. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las palabras «liberal» o «socialista» de este capítulo describen modelos económicos, no partidos políticos. Un partido
+    puede llevar un nombre y defender ideas de varios modelos.
+  \item Ninguno de los cuatro modelos es «el correcto» para las ciencias sociales: cada uno pone primero un valor distinto y
+    recibe críticas desde los otros. Lo que sí se puede evaluar es si una medida es coherente con el valor que dice defender.
+  \item Un modelo de desarrollo también puede mirar al comercio: en el siglo XX muchos países de América Latina buscaron
+    industrializarse sustituyendo importaciones con aranceles altos, y desde finales de los años ochenta varios, entre ellos
+    Colombia a comienzos de los noventa, hicieron una apertura económica (sección 9.3).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un municipio entrega un subsidio de transporte solo a los estudiantes de los estratos $1$ y $2$, financiado con impuestos. Desde
+la lógica liberal, la crítica más fuerte a esta medida sería que
+\par\vspace{2mm}
+\opc{A}{la decisión no se tomó en una asamblea de la comunidad.}
+\opc{B}{usa los impuestos de todos para favorecer a un grupo y crece el gasto del Estado.}
+\opc{C}{las empresas de transporte deberían pasar a manos del Estado.}
+\opc{D}{deja por fuera a estudiantes pobres que viven en viviendas de estrato $3$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} La lógica liberal desconfía de que el Estado crezca y redistribuya con impuestos.}
+\trampa{zcoral}{\textbf{A} es la crítica de la lógica comunitaria.}
+\trampa{zcoral}{\textbf{C} es una propuesta socialista, no una crítica liberal.}
+\trampa{zcoral}{\textbf{D} es una crítica desde la igualdad: pide ampliar el subsidio, no reducirlo.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga qué lógica hay detrás de cada medida: liberal, de bienestar, socialista o comunitaria.}
+\begin{probs}
+  \item Vender la empresa pública de energía y abrir el mercado a varios competidores. \res{Liberal.}
+  \item Un impuesto progresivo para pagar una pensión básica a todos los adultos mayores. \res{De bienestar.}
+  \item El Estado se hace dueño de las tierras y decide qué cultivar en cada una. \res{Socialista.}
+  \item Los habitantes de una vereda deciden en asamblea cómo repartir el agua de su nacimiento. \res{Comunitaria.}
+\end{probs}
+\grupo{En los problemas 5 a 7 diga qué sentido de igualdad defiende la medida.}
+\begin{probs}
+  \item La misma multa para cualquier conductor que pase un semáforo en rojo. \res{Igualdad ante la ley.}
+  \item Un preuniversitario gratuito para los colegios rurales. \res{Igualdad de oportunidades (medida de equidad).}
+  \item Un ingreso mínimo para que ningún hogar quede por debajo de cierta cantidad. \res{Igualdad de resultados (un piso común).}
+\end{probs}
+\grupo{En los problemas 8 y 9 calcule.}
+\begin{probs}
+  \item Un programa de becas cuesta $450$ millones y atiende a $1\,500$ estudiantes; otro cuesta $240$ millones y atiende a $600$. ¿Cuál cuesta menos por estudiante? \res{El primero: $\$300\,000$ frente a $\$400\,000$ por estudiante.}
+  \item Con pesos de $40\,\%$ (equidad), $40\,\%$ (costo) y $20\,\%$ (sostenibilidad), la opción X tiene notas $4$, $3$ y $5$, y la opción Y, $3$, $5$ y $2$. ¿Cuál gana? \res{X: $1.6 + 1.2 + 1.0 = 3.8$ frente a $1.2 + 2.0 + 0.4 = 3.6$.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Acta del consejo estudiantil}{Texto original}
+El consejo estudiantil se reunió para decidir cómo usar los $\$6\,000\,000$ que el colegio le asignó este año. Se presentaron
+tres propuestas.
+
+Tomás propuso alquilar el salón de juegos a una empresa que cobre la entrada a los estudiantes; con lo que pague el alquiler se
+arreglaría la cancha. «Quien quiera jugar, que pague; así cada uno decide en qué gasta», dijo.\linelabel{modTomas}
+
+Daniela propuso usar todo el dinero en tutorías gratuitas para quienes van perdiendo materias. «La cancha sirve a los que ya están
+bien; las tutorías, a los que se están quedando atrás», dijo.\linelabel{modDaniela}
+
+Mateo propuso repartir el dinero entre los cursos según su número de estudiantes y que cada curso decida en asamblea en qué
+gastar su parte.\linelabel{modMateo} Varios representantes advirtieron que algunas asambleas no reúnen ni a la mitad del curso.
+
+Se acordó votar en la próxima reunión.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 10 a 13 use el acta.}
+\begin{probs}
+  \item ¿Qué lógica hay detrás de cada propuesta? \res{Tomás, liberal (mercado: paga quien usa); Daniela, de bienestar o igualdad de oportunidades; Mateo, comunitaria.}
+  \item ¿Qué crítica le haría Daniela a la propuesta de Tomás, desde la igualdad? \res{Que deja por fuera a quienes no pueden pagar la entrada.}
+  \item ¿Qué dificultad de la lógica comunitaria señalan los representantes después de la propuesta de Mateo (\renglon{modMateo})? \res{Que la decisión en asamblea depende de que la gente participe; con poca asistencia decide una minoría.}
+  \item Si el consejo usara una matriz de decisión, ¿por qué discutir primero los pesos de los criterios? \res{Porque los pesos expresan qué valor importa más, y cambiarlos puede cambiar la propuesta ganadora.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un país, el Estado es dueño de las fábricas y los bancos, y un plan central decide cuánto produce cada uno. Su modelo se acerca más al
+    \abcd{socialista}{liberal}{comunitario}{Estado de bienestar}
+    \res{A. Propiedad estatal de los medios de producción y planificación central.}
+  \item Que los pescadores de un lago acuerden entre ellos cuotas y turnos de pesca, y se vigilen mutuamente, es un ejemplo de
+    \abcd{privatización}{manejo comunitario de un bien común}{planificación central}{libre competencia}
+    \res{B. Los usuarios del lago se ponen reglas y las vigilan, sin Estado ni mercado.}
+  \item Una propuesta da transporte escolar gratuito solo a los niños de veredas lejanas. Busca sobre todo
+    \abcd{igualdad ante la ley}{igualdad de oportunidades}{libertad negativa}{reducir el tamaño del Estado}
+    \res{B. Corrige una desventaja de partida (la distancia) para que puedan estudiar como los demás.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un modelo que deja por fuera muchos detalles puede ser más útil que una descripción completa? \res{Porque al quedarse con pocas piezas permite comparar casos y predecir; una descripción completa sería tan compleja como la realidad misma.}
+  \item Escoja un problema de su municipio y diga qué propondría cada una de las cuatro lógicas.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un comerciante obedece a quien le cobra extorsión. ¿Qué fuente de poder es? \resp{Fuerza: obedece por miedo.}
+  \item ¿Qué diferencia hay entre legal y legítimo? \resp{Legal es lo que se ajusta a las normas; legítimo, lo que la gente acepta como justo.}
+  \item Cambia el gobernador y la gobernación sigue funcionando. ¿Qué concepto se ve? \resp{Que el gobierno cambia y la institución del Estado permanece.}
+  \item Un pueblo conserva su lengua y su historia en un territorio que cruza la frontera de dos países. ¿Qué muestra sobre nación y Estado? \resp{Que no coinciden: una nación puede vivir repartida entre dos Estados.}
+  \item «Ellos comen cosas raras; lo normal es lo nuestro». ¿Qué actitud expresa? \resp{Etnocentrismo.}
+  \item Según Weber, ¿qué tipo de autoridad tiene una juez nombrada por concurso? \resp{Legal-racional.}
+  \item De $400$ hijos de padres del quinto más pobre, $12$ llegan al quinto más rico. ¿Qué porcentaje es? \resp{$3\,\%$.}
+  \item ¿Qué es la interseccionalidad? \resp{Estudiar cómo se cruzan en una misma persona capas como la clase, la etnia y el género.}
+  \item ¿Qué es un modelo y para qué sirve? \resp{Una representación simplificada de algo complejo, basada en supuestos, que sirve para responder una pregunta y comparar.}
+  \item ¿Qué modelo pone el mercado y la libertad individual primero? \resp{El liberal.}
+  \item ¿Qué diferencia al Estado de bienestar del modelo socialista? \resp{El de bienestar conserva la propiedad privada y el mercado y redistribuye con impuestos; el socialista hace colectivos los medios de producción y planifica.}
+  \item Una beca para quienes vienen de colegios con menos recursos, ¿qué igualdad busca? \resp{Igualdad de oportunidades.}
+  \item Un proyecto de $500$ millones beneficia a $2\,000$ personas. ¿Cuánto cuesta por persona? \resp{$\$250\,000$.}
+  \item Con pesos de $60\,\%$ y $40\,\%$, A tiene notas $3$ y $5$, y B, $4$ y $3$. ¿Cuál gana? \resp{A: $1.8 + 2.0 = 3.8$ frente a B: $2.4 + 1.2 = 3.6$.}
+  \item En un bosque se reponen $300$ árboles al año y diez familias cortan $40$ cada una. ¿Qué pasa? ¿Cuántos podría cortar cada familia sin agotarlo? \resp{Se cortan $400$ y se reponen $300$: el bosque pierde $100$ árboles al año. Cada familia podría cortar $30$.}
+  \item ¿Por qué se dice que Colombia tiene una economía mixta? \resp{Porque la Constitución protege la libre competencia (artículo 333) y le da al Estado la dirección general de la economía (artículo 334).}
+\end{probs}
+\end{problemas}

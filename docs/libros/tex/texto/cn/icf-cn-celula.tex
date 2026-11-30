@@ -1,0 +1,1259 @@
+% Capítulo «Célula y organismos» (mundo icf-cn-celula de la app). Libro 4, Ciencias Naturales.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+% Comandos locales: marca numerada de las figuras de células y renglones de la tabla del código genético.
+\providecommand{\icfcncelulaTag}[2]{\node[circle,fill=znoche,text=white,inner sep=.4pt,minimum size=3.1mm,font=\zsf\tiny\bfseries] at #1 {#2};}
+\providecommand{\icfcncelulaFila}[6]{%
+  \foreach \k/\t in {0/#3,1/#4,2/#5,3/#6}{\node[anchor=west,inner sep=0pt,font=\ttfamily\scriptsize,text=ztinta] at (9.5+#2*28.5,38.6-#1*11.5-\k*2.55) {\t};}}
+\capitulo{Célula y\\organismos}{%
+  \lista{2.1}{Célula y transporte}
+  \lista{2.2}{Sistemas del cuerpo y homeostasis}
+  \lista{2.3}{Del ADN a la proteína}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zcoral!7] (40,22) ellipse (38 and 21); \draw[zcoral!80,line width=1pt] (40,22) ellipse (38 and 21);
+    \draw[zcoral!35,line width=.4pt] (40,22) ellipse (36.8 and 19.8);
+    \fill[zviol!14] (36,23) circle (11); \draw[zviol,line width=.8pt] (36,23) circle (11);
+    \foreach \t in {0,...,24}{%
+      \pgfmathsetmacro{\xa}{28+\t*.65}\pgfmathsetmacro{\ya}{23+3.2*sin(\t*45)}\pgfmathsetmacro{\yb}{23-3.2*sin(\t*45)}
+      \ifnum\t<24 \draw[zlinea,line width=.35pt] (\xa,\ya) -- (\xa,\yb);\fi}
+    \draw[zazul,line width=.8pt] plot[smooth,domain=0:24,samples=60] ({28+\x*.65},{23+3.2*sin(\x*45)});
+    \draw[zcoral,line width=.8pt] plot[smooth,domain=0:24,samples=60] ({28+\x*.65},{23-3.2*sin(\x*45)});
+    \begin{scope}[shift={(62,12)},rotate=25]
+      \fill[zambar!25] (0,0) ellipse (7 and 3.4); \draw[zambar,line width=.6pt] (0,0) ellipse (7 and 3.4);
+      \draw[zambar,line width=.45pt] (-5,0) -- (-4,1.8) -- (-2.5,-1.8) -- (-1,1.8) -- (.5,-1.8) -- (2,1.8) -- (3.5,-1.8) -- (5,0);
+    \end{scope}
+    \begin{scope}[shift={(60,31)},rotate=-15]
+      \fill[zverde!25] (0,0) ellipse (6 and 3); \draw[zverde,line width=.6pt] (0,0) ellipse (6 and 3);
+      \foreach \gx in {-3,0,3}{\fill[zverde!70] (\gx-.9,-1.4) rectangle (\gx+.9,1.4);}
+    \end{scope}
+    \foreach \p in {(15,10),(18,34),(12,22),(52,6),(48,38),(70,22),(24,8),(56,24)}{\fill[znoche!70] \p circle (.55);}
+    \node[font=\zsf\scriptsize,text=znoche,anchor=west] at (2,44) {una célula, un libro de instrucciones};
+  \end{tikzpicture}}{%
+  Usted está hecho de unos treinta billones de células, y cada una es una pequeña fábrica: toma materiales del exterior,
+  produce energía, fabrica sus propias piezas y bota sus desechos. Todas comparten el mismo diseño básico: una membrana que
+  escoge qué entra y qué sale, un líquido interior donde ocurren las reacciones y un juego de instrucciones escrito en el ADN.
+
+  El capítulo sube y baja de escala. Empieza en la célula: sus partes, las diferencias entre bacterias, plantas y animales, y
+  la manera en que el agua y las sustancias atraviesan la membrana, con y sin gasto de energía. Sube luego al cuerpo entero:
+  cómo las células forman tejidos, órganos y sistemas, y cómo esos sistemas se coordinan para que el interior se mantenga
+  estable aunque afuera todo cambie. Y termina adentro del núcleo, donde una secuencia de cuatro letras se copia y se traduce
+  en las proteínas que hacen casi todo el trabajo.
+
+  En el examen estas ideas llegan casi siempre dentro de una situación: una hoja que se marchita con sal, un atleta en un día
+  caluroso, una mutación en un gen. Se le pedirá predecir qué pasa y explicar por qué. Por eso cada sección insiste en el
+  mecanismo, no en los nombres sueltos.}
+
+% =====================================================================
+\seccion{Célula y transporte}
+\begin{entrada}
+\begin{repaso}
+  \item Variables y diseño de experimentos (sección 1.1).
+  \item Cambio porcentual: $\frac{\text{final} - \text{inicial}}{\text{inicial}} \cdot 100\,\%$.
+  \item Leer una gráfica y estimar entre dos datos (sección 1.2).
+  \item Prefijos de medida: $1$~mm $= 1\,000$~$\upmu$m (micrómetros).
+\end{repaso}
+\introduccion Mucho antes de que existieran las neveras, la carne se conservaba enterrada en sal y la fruta se volvía
+bocadillo o mermelada, cocinada con muchísimo azúcar. La sal y el azúcar son sustancias muy distintas, y sin embargo hacen lo
+mismo: impiden que crezcan las bacterias y los hongos que dañan la comida. La explicación no está en ninguna propiedad
+especial de la sal ni del azúcar, sino en la membrana que rodea a cada célula y en el camino que sigue el agua a través de
+ella. Esta sección responde
+\begin{center}\itshape ¿Cómo decide una célula qué entra y qué sale, y hacia dónde se mueve el agua?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.1 de Ciencias Naturales. En la app comparas vasos más o menos concentrados y decides hacia dónde va el
+agua; aquí están los organelos, la membrana, los tipos de transporte y experimentos con sus cálculos.}
+
+\tema{La teoría celular} En 1665 Robert Hooke miró una lámina delgada de corcho con un microscopio que él mismo construyó y vio
+pequeñas cavidades, como las celdas de un panal; las llamó \emph{células}. Pasaron casi dos siglos de observaciones antes de
+entender que no eran un rasgo del corcho, sino de todo lo vivo. Matthias Schleiden (1838) lo propuso para las plantas, Theodor
+Schwann (1839) lo extendió a los animales y Rudolf Virchow (1855) añadió que toda célula viene de otra.
+
+\begin{definicion}{Teoría celular}
+\begin{enumerate}[leftmargin=5mm,itemsep=1pt,topsep=0pt,label=\arabic*.]
+  \item Todos los seres vivos están formados por una o más células.
+  \item La célula es la unidad más pequeña que tiene todas las características de la vida: es la unidad de estructura y de
+    función de los organismos.
+  \item Toda célula proviene de otra célula que ya existía.
+\end{enumerate}
+\end{definicion}
+
+Las células son diminutas. Se miden en \textbf{micrómetros} ($\upmu$m): un micrómetro es la milésima parte de un milímetro.
+Una bacteria típica mide entre $1$ y $10$~$\upmu$m; la mayoría de las células de plantas y animales, entre $10$ y $100$~$\upmu$m. Un
+glóbulo rojo humano mide unos $8$~$\upmu$m: en un milímetro cabrían $125$ en fila.
+
+\begin{ejemplo}{Del microscopio al tamaño real}
+En una fotografía tomada con un microscopio a $400$ aumentos, una célula del interior de la mejilla mide $2.4$~cm de largo.
+¿Cuál es su tamaño real? ¿Cuántas de esas células cabrían en fila en un milímetro?
+
+\solucion «$400$ aumentos» significa que la imagen es $400$ veces más grande que el objeto. Primero se pasa a micrómetros:
+$2.4$~cm $= 24$~mm $= 24\,000$~$\upmu$m. Entonces
+\[ \text{tamaño real} = \frac{\text{tamaño en la imagen}}{\text{aumento}} = \frac{24\,000\ \upmu\text{m}}{400} = 60\ \upmu\text{m}. \]
+En un milímetro, $1\,000 \div 60 \approx 16.7$: caben unas $16$ células completas. \fin
+\end{ejemplo}
+
+\tema{Dos grandes tipos de células} Al microscopio electrónico aparece una división profunda entre los seres vivos: las
+células que guardan su ADN dentro de un núcleo y las que no.
+
+\begin{definicion}{Célula procariota y célula eucariota}
+Una \textbf{célula procariota} no tiene núcleo: su ADN está en una región del citoplasma llamada \emph{nucleoide}, y no tiene
+organelos rodeados de membrana. Son procariotas las bacterias y las arqueas. Una \textbf{célula eucariota} tiene núcleo
+rodeado por una doble membrana y muchos organelos membranosos. Son eucariotas las células de animales, plantas, hongos y
+protistas. Las dos tienen membrana celular, citoplasma, ribosomas y ADN.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \let\tag\icfcncelulaTag
+  % ---- célula animal ----
+  \fill[zcoral!7] (21,24) ellipse (20 and 17); \draw[zcoral,line width=.8pt] (21,24) ellipse (20 and 17);
+  \fill[zviol!18] (17,26) circle (6.5); \draw[zviol,line width=.7pt] (17,26) circle (6.5); \draw[zviol!60,line width=.3pt] (17,26) circle (5.9);
+  \fill[zviol!60] (18.5,27.5) circle (1.6);
+  \foreach \k in {0,1,2}{\draw[zazul!70,line width=.5pt] (23.8+\k*1.1,31.5-\k*.4) arc (150:30:3.2 and 1.5);}
+  \foreach \k in {0,1,2,3}{\draw[zverde!80!black,line width=.55pt] (27+\k*.2,13+\k*1.2) arc (200:340:4 and 1.4);}
+  \begin{scope}[shift={(31,22)},rotate=-20]
+    \fill[zambar!28] (0,0) ellipse (4.2 and 2); \draw[zambar,line width=.5pt] (0,0) ellipse (4.2 and 2);
+    \draw[zambar,line width=.35pt] (-3,0) -- (-2.3,1.1) -- (-1.3,-1.1) -- (-.3,1.1) -- (.7,-1.1) -- (1.7,1.1) -- (2.7,-1.1) -- (3.2,0);
+  \end{scope}
+  \fill[zcoral!45] (9,14) circle (1.6); \draw[zcoral,line width=.4pt] (9,14) circle (1.6);
+  \foreach \p in {(7,30),(11,36),(25,9),(14,12),(33,30),(6,22),(29,36),(19,15)}{\fill[znoche!75] \p circle (.45);}
+  \tag{(17,26)}{1} \tag{(31,22)}{2} \tag{(30,10.5)}{3} \tag{(26,35)}{4} \tag{(9,14)}{5} \tag{(7,30)}{6} \tag{(3.6,15)}{7}
+  \node[text=ztinta,font=\zsf\scriptsize\bfseries] at (21,2.5) {célula animal};
+  % ---- célula vegetal ----
+  \begin{scope}[shift={(46,0)}]
+    \fill[zverde!22] (0,7) rectangle (42,41); \draw[zverde!80!black,line width=1.3pt,rounded corners=1.5pt] (0,7) rectangle (42,41);
+    \fill[zverde!5] (1.4,8.4) rectangle (40.6,39.6); \draw[zcoral,line width=.5pt,rounded corners=1pt] (1.4,8.4) rectangle (40.6,39.6);
+    \fill[zhielo!35] (12,11) rectangle (38,37); \draw[zazul!60,line width=.5pt,rounded corners=3pt] (12,11) rectangle (38,37);
+    \fill[zviol!18] (6.5,30) circle (4); \draw[zviol,line width=.6pt] (6.5,30) circle (4); \fill[zviol!60] (7,31) circle (1);
+    \foreach \cx/\cy/\r in {6/17/20,6/11/-15,24/39/5,39/24/80}{%
+      \begin{scope}[shift={(\cx,\cy)},rotate=\r]
+        \fill[zverde!40] (0,0) ellipse (3.2 and 1.6); \draw[zverde!70!black,line width=.45pt] (0,0) ellipse (3.2 and 1.6);
+        \foreach \gx in {-1.6,0,1.6}{\fill[zverde!80!black] (\gx-.5,-.8) rectangle (\gx+.5,.8);}
+      \end{scope}}
+    \begin{scope}[shift={(5,23.5)},rotate=90]
+      \fill[zambar!28] (0,0) ellipse (2.6 and 1.4); \draw[zambar,line width=.45pt] (0,0) ellipse (2.6 and 1.4);
+    \end{scope}
+    \tag{(6.5,30)}{1} \tag{(5,23.5)}{2} \tag{(25,24)}{8} \tag{(6,17)}{9} \tag{(0,40)}{10} \tag{(15,39.2)}{7}
+    \node[text=ztinta,font=\zsf\scriptsize\bfseries] at (21,2.5) {célula vegetal};
+  \end{scope}
+  % ---- bacteria ----
+  \begin{scope}[shift={(103,24)}]
+    \fill[zambar!10] (-8,-5) rectangle (8,5); \fill[zambar!10] (-8,0) circle (5); \fill[zambar!10] (8,0) circle (5);
+    \draw[zambar!80!black,line width=1pt] (-8,5) -- (8,5) arc (90:-90:5) -- (-8,-5) arc (270:90:5);
+    \draw[zcoral,line width=.4pt] (-8,4) -- (8,4) arc (90:-90:4) -- (-8,-4) arc (270:90:4);
+    \draw[zviol,line width=.6pt] plot[smooth] coordinates {(-5,0) (-3.5,1.6) (-1.5,-1.2) (.5,1.6) (2.5,-1) (4.5,1.2) (5.5,-.4)};
+    \foreach \p in {(-10,1),(-7,-2.5),(7,2.5),(9.5,-1),(-2,3),(2,-3)}{\fill[znoche!75] \p circle (.45);}
+    \draw[zambar!80!black,line width=.5pt] plot[smooth] coordinates {(13,0) (15,1.5) (17,-1) (19,1) (21,-.5)};
+    \tag{(0,0)}{11} \tag{(-10,1)}{6} \tag{(17,-4)}{12}
+    \node[text=ztinta,font=\zsf\scriptsize\bfseries] at (0,-21.5) {bacteria};
+    \node[text=zgris] at (0,-10) {(mucho más ampliada)};
+  \end{scope}
+\end{tikzpicture}}{\textbf{1} núcleo, \textbf{2} mitocondria, \textbf{3} retículo endoplasmático, \textbf{4} aparato de
+Golgi, \textbf{5} lisosoma, \textbf{6} ribosomas, \textbf{7} membrana celular, \textbf{8} vacuola central, \textbf{9}
+cloroplasto, \textbf{10} pared celular, \textbf{11} nucleoide (ADN sin núcleo), \textbf{12} flagelo. Las células animales y
+vegetales comparten casi todo; la vegetal añade pared, cloroplastos y una gran vacuola.}
+
+Cada organelo de una célula eucariota tiene un oficio, como las secciones de una fábrica (figura 2.1.1).
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{27mm}X@{}}\toprule
+Núcleo & Guarda el ADN y dirige la célula: allí se copian las instrucciones. \\
+Ribosomas & Fabrican las proteínas. Están libres en el citoplasma o pegados al retículo. \\
+Retículo endoplasmático & Red de membranas. El rugoso (con ribosomas) fabrica proteínas para membranas o para exportar; el liso, lípidos. \\
+Aparato de Golgi & Modifica, empaca y despacha en vesículas las proteínas y los lípidos. \\
+Mitocondrias & Hacen la respiración celular: sacan de la glucosa la energía y la guardan en ATP. \\
+Lisosomas & Vesículas con enzimas que digieren moléculas grandes y partes viejas de la célula. \\
+Cloroplastos & Solo en plantas y algas: hacen la fotosíntesis. \\
+Vacuola central & En plantas: guarda agua y sustancias y empuja la membrana contra la pared. \\
+Pared celular & En plantas (de celulosa), hongos (de quitina) y bacterias: da forma y resistencia. \\ \bottomrule
+\end{tabularx}\end{center}
+
+\tema{Por qué las células son pequeñas} Una célula toma alimento y oxígeno y bota desechos \emph{a través de su superficie},
+pero los gasta y los produce \emph{en todo su volumen}. Cuando una célula crece, su volumen aumenta mucho más rápido que su
+superficie.
+
+\begin{propiedad}{Relación superficie a volumen}
+Para un cubo de lado $L$, la superficie es $6L^2$, el volumen es $L^3$ y
+\[ \frac{\text{superficie}}{\text{volumen}} = \frac{6L^2}{L^3} = \frac{6}{L} . \]
+Al duplicar el lado, la relación superficie a volumen se reduce a la mitad: cada unidad de volumen tiene la mitad de
+membrana para abastecerse.
+\end{propiedad}
+
+\begin{ejemplo}{Tres células cúbicas}
+Compare la relación superficie a volumen de tres células imaginarias en forma de cubo, de $1$, $2$ y $4$~$\upmu$m de lado.
+
+\solucion
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccc@{}}\toprule
+Lado ($\upmu$m) & Superficie ($\upmu$m$^2$) & Volumen ($\upmu$m$^3$) & Superficie / volumen \\ \midrule
+1 & $6$ & $1$ & $6$ \\
+2 & $24$ & $8$ & $3$ \\
+4 & $96$ & $64$ & $1.5$ \\ \bottomrule
+\end{tabular}\end{center}
+Del cubo de $1$ al de $4$~$\upmu$m el volumen se multiplica por $64$, pero la superficie solo por $16$. La célula grande tiene que
+alimentar cada micrómetro cúbico con una cuarta parte de la membrana que tenía la pequeña. Por eso las células se dividen en
+vez de crecer sin límite, y por eso las que absorben mucho ---como las del intestino--- tienen la membrana llena de pliegues. \fin
+\end{ejemplo}
+
+\tema{La membrana celular} La membrana es una película de unos $7$ a $8$ nanómetros de grosor, unas diez mil veces más delgada que un
+cabello. Está hecha sobre todo de \textbf{fosfolípidos}, moléculas con una cabeza que se lleva
+bien con el agua y dos colas que la evitan. En el agua se acomodan en dos capas, con las colas hacia adentro: la
+\textbf{bicapa lipídica}. Entre ellas flotan proteínas que atraviesan la membrana. Como los fosfolípidos y las proteínas se
+desplazan de lado, este modelo se llama \emph{mosaico fluido} (Singer y Nicolson, 1972).
+
+\begin{definicion}{Permeabilidad selectiva}
+La membrana celular es \textbf{selectivamente permeable}: deja pasar libremente unas sustancias y frena otras. Pasan con
+facilidad las moléculas pequeñas y sin carga, como el oxígeno (O$_2$) y el dióxido de carbono (CO$_2$). El agua pasa sobre todo
+por canales de proteína (las \emph{acuaporinas}). Los iones (Na$^+$, K$^+$, Cl$^-$) y las moléculas grandes o con carga, como la
+glucosa, solo cruzan con ayuda de proteínas.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \x in {0,2.3,...,124}{%
+    \draw[zambar!70,line width=.35pt] (\x-.35,18.6) -- (\x-.35,14.6) (\x+.35,18.6) -- (\x+.35,14.6);
+    \draw[zambar!70,line width=.35pt] (\x-.35,8.4) -- (\x-.35,12.4) (\x+.35,8.4) -- (\x+.35,12.4);
+    \fill[zambar!45] (\x,19.4) circle (.95); \fill[zambar!45] (\x,7.6) circle (.95);}
+  \node[text=zgris,anchor=west] at (0,26.5) {AFUERA};
+  \node[text=zgris,anchor=west] at (0,.5) {ADENTRO (citoplasma)};
+  % 1 difusión simple
+  \foreach \px/\py in {9/30,13/27,17/31,11/24,19/25.5}{\fill[zcoral] (\px,\py) circle (.6); \fill[zcoral] (\px+.9,\py+.3) circle (.6);}
+  \fill[zcoral] (14,3) circle (.6); \fill[zcoral] (14.9,3.3) circle (.6);
+  \draw[zcoral,-{Stealth[length=1.5mm]},line width=.7pt] (14,23) -- (14,5.5);
+  \node[text=ztinta,align=center] at (14,-6) {\textbf{difusión simple}\\O$_2$, CO$_2$};
+  % 2 canal
+  \fill[zazul!30] (39,4) rectangle (42.5,23); \fill[zazul!30] (45.5,4) rectangle (49,23);
+  \draw[zazul,line width=.5pt,rounded corners=1pt] (39,4) rectangle (42.5,23); \draw[zazul,line width=.5pt,rounded corners=1pt] (45.5,4) rectangle (49,23);
+  \foreach \y in {28,25.5,13.5} {\fill[zhielo!90!zazul] (44,\y) circle (.7);}
+  \draw[zazul,-{Stealth[length=1.5mm]},line width=.7pt] (44,24) -- (44,1.5);
+  \node[text=ztinta,align=center] at (44,-6) {\textbf{canal}\\agua (acuaporina), iones};
+  % 3 transportadora
+  \fill[zverde!30] (68,4) .. controls (66,10) and (66,18) .. (68,23) -- (78,23) .. controls (80,18) and (80,10) .. (78,4) -- cycle;
+  \draw[zverde!80!black,line width=.5pt] (68,4) .. controls (66,10) and (66,18) .. (68,23) -- (78,23) .. controls (80,18) and (80,10) .. (78,4) -- cycle;
+  \foreach \p in {(70,29),(76,27),(73,13)}{\draw[zverde!80!black,fill=white,line width=.45pt] \p +(0:1.3) -- +(60:1.3) -- +(120:1.3) -- +(180:1.3) -- +(240:1.3) -- +(300:1.3) -- cycle;}
+  \draw[zverde!80!black,-{Stealth[length=1.5mm]},line width=.7pt] (73,25) -- (73,1.5);
+  \node[text=ztinta,align=center] at (73,-6) {\textbf{proteína transportadora}\\glucosa};
+  % 4 bomba
+  \fill[zviol!25] (97,3) rectangle (111,24); \draw[zviol,line width=.6pt,rounded corners=2pt] (97,3) rectangle (111,24);
+  \draw[zviol,-{Stealth[length=1.5mm]},line width=.7pt] (100.5,6) -- (100.5,29); \node[text=zviol,anchor=east] at (99.8,29) {3 Na$^+$};
+  \draw[zviol,-{Stealth[length=1.5mm]},line width=.7pt] (107.5,29) -- (107.5,2); \node[text=zviol,anchor=west] at (108.3,29) {2 K$^+$};
+  \node[draw=zcoral,fill=white,rounded corners=1pt,inner sep=1pt,text=zcoral] at (104,-.8) {ATP};
+  \node[text=ztinta,align=center] at (104,-7.2) {\textbf{bomba}\\gasta energía};
+  % llaves
+  \draw[zverde!80!black,decorate,decoration={brace,amplitude=1.6mm,mirror},line width=.6pt] (4,-11) -- (84,-11);
+  \node[text=zverde!80!black] at (44,-15.5) {transporte pasivo: a favor del gradiente, sin gastar energía};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.6mm,mirror},line width=.6pt] (92,-11) -- (118,-11);
+  \node[text=zcoral] at (105,-15.5) {transporte activo};
+\end{tikzpicture}}{La bicapa lipídica con sus proteínas. En los tres primeros casos las partículas van de donde hay más a
+donde hay menos y no se gasta energía. La bomba de sodio y potasio saca $3$ iones de sodio y mete $2$ de potasio por cada
+molécula de ATP, aunque los dos van \emph{en contra} de su gradiente.}
+
+\tema{Concentración y difusión} Para predecir el movimiento de las sustancias hay que saber qué tan cargada está una mezcla.
+
+\begin{definicion}{Concentración}
+En una solución, el \textbf{soluto} es la sustancia disuelta y el \textbf{solvente} la que disuelve (en los seres vivos, el
+agua). La \textbf{concentración} es la cantidad de soluto por cada unidad de volumen de solución:
+\[ C = \frac{\text{masa de soluto}}{\text{volumen de solución}} \qquad (\text{g/L}). \]
+También se da como porcentaje: $1\,\%$ (masa a volumen) son $1$~g de soluto en $100$~mL de solución, es decir, $10$~g/L.
+\end{definicion}
+
+\begin{ejemplo}{¿Cuál está más concentrada?}
+Se preparan tres soluciones de azúcar: A, $30$~g en $500$~mL; B, $50$~g en $1$~L; C, $12$~g en $200$~mL. Ordénelas de la más
+concentrada a la menos concentrada.
+
+\solucion Se pasan todas a gramos por litro: $C_A = \frac{30}{0.5} = 60$~g/L, $C_B = \frac{50}{1} = 50$~g/L y
+$C_C = \frac{12}{0.2} = 60$~g/L. A y C tienen la misma concentración, $60$~g/L, aunque C tenga menos azúcar en total; B es la
+menos concentrada. Lo que importa no es cuánto soluto hay, sino cuánto hay \emph{en cada porción de agua}. \fin
+\end{ejemplo}
+
+\begin{definicion}{Difusión}
+La \textbf{difusión} es el movimiento neto de las partículas de una sustancia desde donde está más concentrada hacia donde
+está menos concentrada, debido a su movimiento al azar. Ocurre sin gasto de energía y se detiene, en conjunto, cuando la
+concentración se iguala. La diferencia de concentración entre dos lugares se llama \textbf{gradiente}.
+\end{definicion}
+
+Las partículas nunca dejan de moverse; lo que se acaba al igualarse la concentración es el movimiento \emph{neto}: pasan
+tantas en un sentido como en el otro. Así sale el CO$_2$ de las células del músculo hacia la sangre y así entra el oxígeno.
+
+\tema{Ósmosis y tonicidad} El agua también se difunde, pero hay una situación especial: cuando una membrana deja pasar el agua
+y frena al soluto.
+
+\begin{definicion}{Ósmosis}
+La \textbf{ósmosis} es la difusión del agua a través de una membrana selectivamente permeable. El agua se mueve, en neto,
+desde la solución con \emph{menor} concentración de solutos (más agua libre) hacia la de \emph{mayor} concentración de solutos.
+\end{definicion}
+
+Para hablar de una célula se compara su interior con el medio que la rodea. Un medio es \textbf{hipotónico} si tiene menos
+solutos que el interior de la célula (el agua entra), \textbf{isotónico} si tiene los mismos (el agua entra y sale por igual)
+e \textbf{hipertónico} si tiene más (el agua sale).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \x/\t in {0/hipotónico,14/isotónico,28/hipertónico}{\node[text=zgris] at (\x,15) {\t};}
+  \fill[zcoral!35] (0,7) circle (5.2); \draw[zcoral,line width=.5pt] (0,7) circle (5.2);
+  \foreach \a in {0,90,180,270}{\draw[zazul,-{Stealth[length=1.1mm]},line width=.45pt] (\a:9.2) ++(0,7) -- ++(\a+180:2.6);}
+  \fill[zcoral!35] (14,7) ellipse (4.6 and 3.4); \draw[zcoral,line width=.5pt] (14,7) ellipse (4.6 and 3.4); \fill[zcoral!15] (14,7) ellipse (2 and 1.3);
+  \draw[zcoral,line width=.5pt,fill=zcoral!35] plot[smooth cycle] coordinates {(31.5,7) (30.2,8.4) (30.8,10) (28.9,9.6) (28,11) (27,9.6) (25.2,10) (25.7,8.4) (24.5,7) (25.7,5.6) (25.2,4) (27,4.4) (28,3) (28.9,4.4) (30.8,4) (30.2,5.6)};
+  \foreach \a in {0,90,180,270}{\draw[zazul,-{Stealth[length=1.1mm]},line width=.45pt] (\a:4.5) ++(28,7) -- ++(\a:2.6);}
+  \node[text=zcoral] at (0,-.5) {se hincha y revienta}; \node[text=zcoral] at (14,-.5) {normal}; \node[text=zcoral] at (28,-.5) {se arruga};
+  \begin{scope}[shift={(0,-18)}]
+    \foreach \x in {0,14,28}{\draw[zverde!80!black,line width=1pt] (\x-5.5,-6) rectangle (\x+5.5,6);}
+    \fill[zverde!25] (-5,-5.5) rectangle (5,5.5); \fill[zhielo!40] (-3.5,-4) rectangle (3.5,4);
+    \fill[zverde!25] (9.4,-4.6) rectangle (18.6,4.6); \fill[zhielo!40] (11,-3) rectangle (17,3);
+    \fill[zverde!25] (25.5,-2.6) rectangle (30.5,2.6); \fill[zhielo!40] (26.6,-1.4) rectangle (29.4,1.4);
+    \draw[zcoral,line width=.4pt] (-5,-5.5) rectangle (5,5.5) (9.4,-4.6) rectangle (18.6,4.6) (25.5,-2.6) rectangle (30.5,2.6);
+    \node[text=zverde!70!black] at (0,-8.8) {turgente}; \node[text=zverde!70!black] at (14,-8.8) {flácida}; \node[text=zverde!70!black] at (28,-8.8) {plasmolizada};
+  \end{scope}
+\end{tikzpicture}}{Arriba, glóbulos rojos; abajo, células vegetales, en los tres medios. La pared aguanta el empuje del agua:
+la célula vegetal se pone firme pero no revienta.}
+
+La figura 2.1.3 muestra lo que le pasa a una célula en cada medio. Un glóbulo rojo en agua destilada se hincha hasta romperse
+(\emph{hemólisis}); en agua muy salada se arruga. Una célula vegetal en agua pura también gana agua, pero su pared la contiene:
+queda \textbf{turgente}, firme como una llanta inflada, y eso es lo que mantiene erguidas las hojas y los tallos tiernos. En un
+medio hipertónico pierde agua, la membrana se despega de la pared y la célula queda \textbf{plasmolizada}: la planta se
+marchita.
+
+\begin{ejemplo}{El huevo sin cáscara}
+Un huevo crudo se deja dos días en vinagre: el ácido disuelve la cáscara y queda el huevo envuelto solo en su membrana. Pesa
+$72$~g. Se deja $24$ horas en agua de la llave y pesa $84$~g; luego se pasa $24$ horas a un vaso con miel de maíz (casi puro
+azúcar) y pesa $58$~g. Calcule los cambios porcentuales y explique qué pasó.
+
+\solucion En agua: $\frac{84 - 72}{72} \cdot 100\,\% \approx +16.7\,\%$. En la miel, el cambio se calcula sobre la masa de
+antes, $84$~g: $\frac{58 - 84}{84} \cdot 100\,\% \approx -31\,\%$.
+La membrana del huevo deja pasar el agua y casi no las moléculas grandes de la clara (proteínas). Frente al agua de la llave
+el interior del huevo es más concentrado: el agua entra y el huevo se hincha. La miel de maíz es mucho más concentrada que el
+interior del huevo: el agua sale y el huevo se encoge. El azúcar de la miel no entró en cantidad apreciable; lo que cambió de
+lugar, en los dos vasos, fue el agua. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.17mm,y=1.2mm]
+  \foreach \v in {-10,0,10}{\draw[zlinea,line width=.3pt] (0,\v)--(215,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-3,\v) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(215,0); \draw[ztinta,line width=.45pt] (0,-15)--(0,15);
+  \foreach \x in {0,50,100,150,200}{\node[font=\zsf\tiny,text=zgris] at (\x,-17) {\x};}
+  \draw[zazul,line width=.7pt] (0,12)--(50,5)--(100,-2)--(150,-8)--(200,-13);
+  \foreach \x/\y in {0/12,50/5,100/-2,150/-8,200/-13}{\fill[white] (\x,\y) circle (.7mm); \draw[zazul,line width=.5pt] (\x,\y) circle (.7mm);}
+  \fill[zcoral] (86,0) circle (.75mm); \draw[zcoral,line width=.4pt,dashed] (86,0)--(86,9); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (86,9) {$\approx 86$};
+  \node[font=\zsf\tiny,text=zgris] at (107,-21.5) {azúcar (g/L)};
+  \node[font=\zsf\tiny,text=zgris,rotate=90] at (-30,0) {cambio de masa (\%)};
+\end{tikzpicture}}{Cubos de remolacha en soluciones de azúcar. Donde la línea corta el cero, la solución es isotónica con
+las células.}
+
+\begin{ejemplo}{¿Qué tan concentradas son las células de la remolacha?}
+Un grupo corta $15$ cubos iguales de remolacha, los pesa y pone tres en cada una de cinco soluciones de azúcar: $0$, $50$, $100$,
+$150$ y $200$~g/L. Tras dos horas los seca y los pesa de nuevo. Los cambios promedio de masa son $+12$, $+5$, $-2$, $-8$ y
+$-13\,\%$ (figura 2.1.4). Identifique las variables y estime la concentración de las células de la remolacha.
+
+\solucion La variable independiente es la concentración de azúcar; la dependiente, el cambio porcentual de masa;
+controladas: el tamaño de los cubos, la remolacha, el tiempo y la temperatura. Se usa el \emph{porcentaje} y no los gramos
+porque los cubos no pesaban exactamente lo mismo al empezar.
+Donde el cubo no gana ni pierde masa, la solución es isotónica con sus células. Eso ocurre entre $50$~g/L ($+5\,\%$) y
+$100$~g/L ($-2\,\%$). En ese tramo el cambio baja $7$ puntos en $50$~g/L; para bajar los $5$ puntos hasta cero hace falta
+$\frac{5}{7}$ del tramo:
+\[ 50 + \tfrac{5}{7} \cdot 50 \approx 50 + 36 = 86 \text{ g/L}. \]
+Es una interpolación, la manera más confiable de estimar (sección 1.2). Las células de la remolacha tienen solutos
+equivalentes a unos $86$~g de azúcar por litro. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El lavado nasal}
+Para lavar la nariz se usa agua con sal al $0.9\,\%$, que es isotónica con las células del cuerpo. ¿Cuántos gramos de sal se
+necesitan para $250$~mL? ¿Por qué arde lavarse la nariz con agua de la llave?
+
+\solucion $0.9\,\%$ son $0.9$~g en $100$~mL, es decir, $9$~g/L. Para $250$~mL $= 0.25$~L: $9 \cdot 0.25 = 2.25$~g de sal.
+El agua de la llave casi no tiene solutos: es hipotónica para las células que recubren la nariz. El agua entra en ellas, se
+hinchan y se irritan; eso es lo que se siente como ardor. Con la solución isotónica entra tanta agua como sale y las células no
+se alteran. \fin
+\end{ejemplo}
+
+\tema{Transporte pasivo y activo} Todos los movimientos vistos hasta aquí van \emph{a favor} del gradiente, como una pelota
+que rueda cuesta abajo. A veces la célula necesita lo contrario.
+
+\begin{definicion}{Transporte pasivo y transporte activo}
+En el \textbf{transporte pasivo} una sustancia cruza la membrana a favor de su gradiente (de más a menos concentración) sin
+que la célula gaste energía. Incluye la \textbf{difusión simple} (por la bicapa), la \textbf{difusión facilitada} (por canales o
+proteínas transportadoras) y la \textbf{ósmosis}. En el \textbf{transporte activo} una proteína (una \emph{bomba}) mueve una
+sustancia en contra de su gradiente, gastando energía, casi siempre en forma de ATP (figura 2.1.2).
+\end{definicion}
+
+Las partículas muy grandes, como una bacteria entera, no caben por ninguna proteína. La célula las envuelve con un pliegue de
+su membrana y las mete en una vesícula (\textbf{endocitosis}; si es una partícula sólida, \emph{fagocitosis}), o junta una vesícula
+con la membrana para soltar su contenido afuera (\textbf{exocitosis}). Las dos gastan energía.
+
+\begin{ejemplo}{Clasificar el transporte}
+Diga qué tipo de transporte ocurre en cada caso. (a) El oxígeno pasa del aire de los pulmones a la sangre. (b) La glucosa
+entra a un glóbulo rojo a través de una proteína, desde la sangre, donde hay más. (c) Las células de la tiroides acumulan yodo
+hasta tener mucho más que la sangre. (d) Un glóbulo blanco envuelve una bacteria. (e) Las células del páncreas sueltan
+insulina guardada en vesículas.
+
+\solucion (a) Difusión simple: molécula pequeña, a favor del gradiente. (b) Difusión facilitada: a favor del gradiente pero
+con ayuda de una proteína; no gasta energía. (c) Transporte activo: va en contra del gradiente. (d) Endocitosis (fagocitosis).
+(e) Exocitosis. Para decidir, haga dos preguntas: ¿va a favor o en contra del gradiente? ¿Necesita una proteína o una
+vesícula? \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo predecir hacia dónde va el agua}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique la membrana y lo que hay a cada lado: el interior de la célula y el medio.
+  \item Compare la concentración de solutos que \emph{no} cruzan la membrana a los dos lados.
+  \item El agua va, en neto, hacia el lado \emph{más} concentrado. Si son iguales, no hay cambio neto.
+  \item Prediga la consecuencia: la célula gana o pierde agua; una célula animal puede reventar o arrugarse; una vegetal
+    se pone turgente o se plasmoliza.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En ósmosis se mueve el \emph{agua}, no el soluto. Si el soluto también cruza la membrana (como la urea), termina
+    repartiéndose a los dos lados y no produce un movimiento de agua duradero.
+  \item El agua nunca deja de cruzar en los dos sentidos. «Entra agua» quiere decir que entra más de la que sale.
+  \item La sal y el azúcar conservan los alimentos por ósmosis: la carne salada o el bocadillo son medios tan hipertónicos que
+    las bacterias y los hongos que caen en ellos pierden agua y no pueden crecer.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una bolsa de un plástico especial, que deja pasar el agua pero no el azúcar, se llena con una solución de azúcar al $20\,\%$,
+se cierra, se pesa y se sumerge en un vaso con solución de azúcar al $5\,\%$. Una hora después, lo más probable es que
+\par\vspace{2mm}
+\opc{A}{la bolsa pese más, porque entró agua desde el vaso.}
+\opc{B}{la bolsa pese menos, porque el agua salió hacia el vaso.}
+\opc{C}{la bolsa pese menos, porque el azúcar salió hacia el vaso.}
+\opc{D}{la bolsa pese lo mismo, porque la ósmosis solo ocurre en células vivas.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Adentro está más concentrado ($20\,\%$ contra $5\,\%$): el agua entra.}
+\trampa{zcoral}{\textbf{B} invierte el sentido: el agua va hacia lo más concentrado, no hacia lo más diluido.}
+\trampa{zcoral}{\textbf{C} contradice el enunciado: el azúcar no atraviesa ese plástico.}
+\trampa{zcoral}{\textbf{D}: la ósmosis es un fenómeno físico; basta una membrana que deje pasar el agua y no el soluto.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 responda sobre las partes de la célula.}
+\begin{probs}
+  \item ¿Qué organelo produce la mayor parte del ATP de una célula animal? \res{La mitocondria.}
+  \item ¿Dónde se fabrican las proteínas?
+  \item ¿Qué estructuras tiene una célula vegetal que no tiene una animal? \res{Pared celular de celulosa, cloroplastos y una
+    vacuola central grande.}
+  \item Una célula no tiene núcleo, pero tiene membrana, ribosomas, pared y ADN. ¿Qué tipo de célula es?
+  \item ¿Qué hace el aparato de Golgi? \res{Modifica, empaca en vesículas y despacha las proteínas y los lípidos, para usar
+    dentro de la célula o para soltar afuera.}
+  \item ¿Por qué las células del músculo tienen muchas más mitocondrias que las de la piel?
+\end{probs}
+\grupo{En los problemas 7 a 10 calcule.}
+\begin{probs}
+  \item En una foto con aumento de $1\,000$, una bacteria mide $3$~mm. ¿Cuál es su tamaño real? \res{$3$~mm $= 3\,000$~$\upmu$m;
+    $3\,000 \div 1\,000 = 3$~$\upmu$m.}
+  \item Un óvulo humano mide unos $0.1$~mm. ¿Cuántos micrómetros son?
+  \item Halle la relación superficie a volumen de una célula cúbica de $5$~$\upmu$m de lado. \res{$150 \div 125 = 1.2$ por
+    micrómetro ($6/L$ con $L = 5$).}
+  \item Una célula cúbica pasa de $3$ a $6$~$\upmu$m de lado. ¿Por cuánto se multiplican su superficie y su volumen?
+\end{probs}
+\grupo{En los problemas 11 a 16 trabaje con concentración y ósmosis.}
+\begin{probs}
+  \item Se disuelven $45$~g de sal en agua hasta completar $1.5$~L. ¿Cuál es la concentración en g/L? \res{$45 \div 1.5 = 30$~g/L.}
+  \item ¿Cuál es más concentrada: $20$~g de azúcar en $250$~mL o $70$~g en $1$~L?
+  \item Una célula con $0.9\,\%$ de solutos se pone en una solución al $3\,\%$. ¿Cómo es el medio? ¿Hacia dónde va el agua?
+    \res{Hipertónico; el agua sale de la célula.}
+  \item ¿Qué le pasa a un glóbulo rojo en agua destilada? ¿Por qué?
+  \item Una hoja de elodea se pone en agua muy salada y se mira al microscopio. ¿Qué se ve en sus células? \res{Plasmólisis:
+    la vacuola se encoge y la membrana con el citoplasma se despega de la pared.}
+  \item ¿Por qué una mata marchita se endereza un rato después de regarla?
+\end{probs}
+\grupo{En los problemas 17 a 20 diga qué tipo de transporte ocurre.}
+\begin{probs}
+  \item El CO$_2$ sale de una célula del músculo hacia la sangre. \res{Difusión simple.}
+  \item Una ameba envuelve una bacteria y la mete en una vesícula.
+  \item Las raíces toman iones de nitrato del suelo, donde hay menos que dentro de la raíz. \res{Transporte activo: va en
+    contra del gradiente y gasta ATP.}
+  \item Los iones de potasio salen de una neurona por un canal, desde donde hay más hacia donde hay menos.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Cubos de ahuyama de $5.0$~g se dejan en soluciones de azúcar de $0$, $100$ y $200$~g/L y quedan en $5.6$, $5.1$ y
+    $4.4$~g. Calcule los cambios porcentuales y estime la concentración isotónica. \res{$+12\,\%$, $+2\,\%$ y $-12\,\%$. El cero
+    está entre $100$ y $200$~g/L: $100 + \frac{2}{14}\cdot 100 \approx 114$~g/L.}
+  \item Los pepinillos que se guardan en salmuera (agua muy salada) quedan arrugados. Explique por qué.
+  \item Un paramecio de agua dulce tiene una vacuola contráctil que bota agua sin parar. ¿Por qué la necesita? ¿Qué le
+    pasaría si dejara de funcionar? \res{El agua dulce es hipotónica para él: el agua le entra todo el tiempo por ósmosis.
+    Sin la vacuola se hincharía hasta reventar.}
+  \item ¿Cuántos gramos de sal hacen falta para preparar $400$~mL de solución al $0.9\,\%$?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una bolsa que deja pasar el yodo pero no el almidón se llena con almidón y se sumerge en agua con yodo (el yodo pinta
+    el almidón de azul oscuro). Al rato
+    \abcd{el interior de la bolsa se pone azul oscuro}{el agua del vaso se pone azul oscuro}{las dos partes se ponen azules}{nada cambia de color}
+    \res{A. El yodo, pequeño, entra a la bolsa y tiñe el almidón; el almidón, grande, no sale.}
+  \item Una célula vegetal en agua destilada no revienta porque
+    \abcd{no le entra agua}{su pared resiste la presión}{gasta energía para sacar el agua}{su vacuola se vacía}
+  \item ¿Cuál de estos procesos gasta energía de la célula?
+    \abcd{La salida de CO$_2$ de la célula}{La entrada de agua por ósmosis}{La bomba de sodio y potasio}{La entrada de O$_2$}
+    \res{C. Mueve iones en contra de su gradiente y gasta ATP.}
+  \item En la figura 2.1.4, ¿qué cubos ganaron masa?
+    \abcd{Solo los de $200$~g/L}{Los de $0$ y $50$~g/L}{Los de $100$ y $150$~g/L}{Todos}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué echarle sal a una babosa la deshidrata? \res{La sal sobre la piel húmeda forma una solución muy concentrada;
+    el agua sale de las células de la babosa por ósmosis.}
+  \item ¿Por qué beber agua de mar no quita la sed?
+  \item ¿Por qué el bocadillo y la mermelada no se dañan rápido, aunque estén fuera de la nevera? \res{Tienen tanto azúcar que
+    son hipertónicos para las bacterias y los hongos: estos pierden agua por ósmosis y no pueden crecer.}
+  \item Si una célula creciera hasta tener $1$~cm de lado, ¿qué problema tendría para mantenerse viva?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Sistemas del cuerpo y homeostasis}
+\begin{entrada}
+\begin{repaso}
+  \item Organelos y transporte por membrana (sección 2.1).
+  \item Ósmosis: el agua va hacia lo más concentrado (sección 2.1).
+  \item Proporcionalidad y cambio porcentual (sección 1.2).
+\end{repaso}
+\introduccion Una nadadora entra a un río de montaña cuya agua está a $16\,^{\circ}$C. El agua le roba calor muchísimo más rápido
+que el aire, y aun así, al salir media hora después, su temperatura interna sigue cerca de $37\,^{\circ}$C. Al mismo tiempo, sus
+músculos gastaron glucosa y oxígeno, produjeron dióxido de carbono y calor, y su sangre siguió con la misma cantidad de sal.
+Nadie le dio instrucciones a su cuerpo. Esta sección responde
+\begin{center}\itshape ¿Cómo trabajan juntos los sistemas del cuerpo para que el interior siga estable?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.2 de Ciencias Naturales. En la app pones cada cosa en su nivel y armas la cadena aviso, respuesta y
+efecto; aquí están los sistemas uno por uno, la retroalimentación, el riñón y cálculos con el corazón y los pulmones.}
+
+\tema{Niveles de organización} Los seres vivos están organizados como una ciudad: personas que forman equipos, equipos que
+forman empresas, empresas que forman la economía. Cada nivel está hecho de piezas del nivel anterior y tiene propiedades que
+las piezas solas no tienen.
+
+\begin{definicion}{Niveles de organización}
+\textbf{Célula}: la unidad viva. \textbf{Tejido}: un grupo de células parecidas que cumplen la misma función. \textbf{Órgano}:
+una estructura formada por varios tejidos que hace un trabajo concreto. \textbf{Sistema}: un conjunto de órganos que cooperan
+en una función. \textbf{Organismo}: el ser vivo completo. Por debajo de la célula están los organelos y las moléculas.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \x/\t in {0/molécula,21/organelo,42/célula,63/tejido,84/órgano,105/sistema}{\node[text=ztinta,font=\zsf\scriptsize\bfseries] at (\x,-11) {\t};}
+  \foreach \x in {9,30,51,72,93}{\draw[zgris,-{Stealth[length=1.4mm]},line width=.6pt] (\x+.5,0) -- (\x+3.5,0);}
+  % molécula
+  \foreach \p/\c in {(-3,2)/zcoral,(0,4)/zazul,(3,1.5)/zazul,(-1,-1.5)/zverde,(2.5,-3)/zcoral}{\fill[\c!60] \p circle (1.5);}
+  \draw[zgris,line width=.4pt] (-3,2)--(0,4)--(3,1.5)--(-1,-1.5)--(2.5,-3);
+  % organelo
+  \begin{scope}[shift={(21,0)},rotate=20]\fill[zambar!28] (0,0) ellipse (6.5 and 3.4); \draw[zambar,line width=.5pt] (0,0) ellipse (6.5 and 3.4);
+    \draw[zambar,line width=.4pt] (-4.8,0) -- (-3.8,1.8) -- (-2.4,-1.8) -- (-1,1.8) -- (.4,-1.8) -- (1.8,1.8) -- (3.2,-1.8) -- (4.6,0);\end{scope}
+  % célula
+  \fill[zcoral!10] (42,0) ellipse (7.5 and 6.5); \draw[zcoral,line width=.6pt] (42,0) ellipse (7.5 and 6.5); \fill[zviol!40] (41,.5) circle (2.4);
+  % tejido
+  \foreach \i in {0,1,2}{\foreach \j in {0,1,2}{\fill[zcoral!12] (58+\i*3.6,-5.4+\j*3.6) rectangle ++(3.3,3.3); \draw[zcoral,line width=.35pt] (58+\i*3.6,-5.4+\j*3.6) rectangle ++(3.3,3.3); \fill[zviol!45] (59.65+\i*3.6,-3.75+\j*3.6) circle (.6);}}
+  % órgano (estómago)
+  \fill[zcoral!25] (80,6) .. controls (80,1) and (77,-2) .. (80,-5) .. controls (84,-8) and (90,-5) .. (90,0) .. controls (90,4) and (86,4) .. (84,6) -- (83,8) -- (81,8) -- cycle;
+  \draw[zcoral,line width=.6pt] (80,6) .. controls (80,1) and (77,-2) .. (80,-5) .. controls (84,-8) and (90,-5) .. (90,0) .. controls (90,4) and (86,4) .. (84,6) -- (83,8) -- (81,8) -- cycle;
+  % sistema digestivo esquemático
+  \draw[zcoral,line width=.9pt] (105,9) -- (105,4); \fill[zcoral!25] (105,4) circle (2.2); \draw[zcoral,line width=.5pt] (105,4) circle (2.2);
+  \draw[zambar,line width=.9pt] plot[smooth] coordinates {(106.5,2.5) (109,0) (101,-1) (109,-3) (101,-5) (106,-7)};
+  \fill[zverde!40] (100,3.5) ellipse (3 and 1.6);
+  \node[text=zgris,align=center] at (0,-15.5) {ADN, glucosa}; \node[text=zgris] at (21,-15.5) {mitocondria};
+  \node[text=zgris] at (42,-15.5) {célula del estómago}; \node[text=zgris] at (63,-15.5) {epitelio}; \node[text=zgris] at (84,-15.5) {estómago};
+  \node[text=zgris] at (105,-15.5) {sistema digestivo};
+\end{tikzpicture}}{Del más pequeño al más grande. Cada nivel está hecho de piezas del anterior; el siguiente, el organismo, es
+la persona completa.}
+
+En los animales hay cuatro tipos básicos de tejido: \textbf{epitelial} (cubre y recubre: la piel, el interior del intestino),
+\textbf{conectivo} (une y sostiene: hueso, cartílago, grasa y también la sangre), \textbf{muscular} (se contrae) y
+\textbf{nervioso} (lleva señales). Un órgano como el estómago tiene los cuatro.
+
+\begin{ejemplo}{¿En qué nivel va?}
+Clasifique: una neurona, la sangre, el corazón, el sistema nervioso, un ribosoma, la epidermis de la piel y un perro.
+
+\solucion Neurona: célula. Sangre: tejido (conectivo, aunque sea líquido: células en una matriz, el plasma). Corazón: órgano
+(tiene tejido muscular, conectivo, nervioso y epitelial). Sistema nervioso: sistema. Ribosoma: organelo (sin membrana, pero
+con una función propia dentro de la célula). Epidermis: tejido epitelial. Perro: organismo. La trampa más común es la sangre:
+no es un órgano ni un sistema, es un tejido. \fin
+\end{ejemplo}
+
+\tema{Los sistemas y su trabajo} El cuerpo humano tiene unos once sistemas. Los que más aparecen en el examen son estos:
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{21mm}>{\raggedright\arraybackslash}p{33mm}X@{}}\toprule
+Sistema & Órganos principales & Función \\ \midrule
+Digestivo & boca, estómago, intestinos, hígado, páncreas & Romper los alimentos en moléculas pequeñas y absorberlas. \\
+Respiratorio & tráquea, bronquios, pulmones & Tomar O$_2$ del aire y botar CO$_2$. \\
+Circulatorio & corazón, arterias, venas, capilares & Repartir O$_2$, nutrientes y hormonas, y recoger desechos. \\
+Excretor & riñones, uréteres, vejiga & Filtrar la sangre, botar desechos y regular agua y sales. \\
+Nervioso & encéfalo, médula, nervios & Recibir información y coordinar respuestas rápidas. \\
+Endocrino & hipotálamo, hipófisis, tiroides, páncreas & Producir hormonas: mensajes lentos que viajan por la sangre. \\
+Inmune & glóbulos blancos, ganglios, bazo & Defender de microbios y células dañadas. \\ \bottomrule
+\end{tabularx}\end{center}
+
+\begin{propiedad}{Los sistemas dependen unos de otros}
+Ningún sistema trabaja solo. Una célula necesita que el digestivo le consiga glucosa, que el respiratorio le consiga oxígeno,
+que el circulatorio le traiga los dos y se lleve sus desechos, que el excretor limpie la sangre, y que el nervioso y el
+endocrino coordinen a todos. Si uno falla, los demás cambian su trabajo para compensar, hasta donde pueden.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zhielo!30] (-10,22) rectangle (10,30); \draw[zazul,line width=.5pt,rounded corners=2pt] (-10,22) rectangle (10,30); \node[text=zazul] at (0,26) {pulmones};
+  \fill[zambar!15] (-10,-20) rectangle (10,-12); \draw[zambar,line width=.5pt,rounded corners=2pt] (-10,-20) rectangle (10,-12); \node[text=zambar!70!black] at (0,-16) {resto del cuerpo};
+  \fill[zazul!25] (-7,0) rectangle (-.5,10); \fill[zazul!25] (-7,-6) rectangle (-.5,-.8);
+  \fill[zcoral!30] (.5,0) rectangle (7,10); \fill[zcoral!30] (.5,-6) rectangle (7,-.8);
+  \draw[znoche,line width=.5pt] (-7,-6) rectangle (7,10); \draw[znoche,line width=.4pt] (0,-6) -- (0,10) (-7,-.4) -- (7,-.4);
+  \node[text=znoche] at (-3.7,5) {AD}; \node[text=znoche] at (-3.7,-3.4) {VD}; \node[text=znoche] at (3.7,5) {AI}; \node[text=znoche] at (3.7,-3.4) {VI};
+  \draw[zazul,line width=.9pt,-{Stealth[length=1.5mm]}] (-5,-6) -- (-5,-8.5) -- (-13,-8.5) -- (-13,26) -- (-10.3,26);
+  \draw[zcoral,line width=.9pt,-{Stealth[length=1.5mm]}] (10.3,26) -- (13,26) -- (13,8) -- (7.3,8);
+  \draw[zcoral,line width=.9pt,-{Stealth[length=1.5mm]}] (5,-6) -- (5,-9) -- (14.5,-9) -- (14.5,-16) -- (10.3,-16);
+  \draw[zazul,line width=.9pt,-{Stealth[length=1.5mm]}] (-10.3,-16) -- (-15,-16) -- (-15,6) -- (-7.3,6);
+\end{tikzpicture}}{Circulación doble. La sangre pobre en oxígeno (azul) va del lado derecho del corazón a los pulmones; la
+rica en oxígeno (rojo) vuelve al lado izquierdo y sale al cuerpo. A: aurícula; V: ventrículo; D: derecho; I: izquierdo.}
+
+\begin{ejemplo}{El viaje de una molécula de oxígeno}
+Describa el camino de una molécula de oxígeno desde el aire hasta una mitocondria del músculo de la pierna, y el camino de
+vuelta de la molécula de CO$_2$ que se produce allí.
+
+\solucion \textit{Ida.} Entra por la nariz, baja por la tráquea y los bronquios y llega a un \textbf{alvéolo}, una bolsita
+de los pulmones rodeada de capilares (hay cientos de millones, con una superficie total de unos $70$~m$^2$). Cruza por
+\emph{difusión} la pared del alvéolo y la del capilar, porque en el aire del alvéolo hay más oxígeno que en esa sangre, y se
+une a la hemoglobina de un glóbulo rojo. Por las venas pulmonares llega a la aurícula izquierda, pasa al ventrículo
+izquierdo, que lo bombea por la aorta, y por las arterias llega a un capilar del músculo. Allí se suelta y entra por
+difusión a la célula muscular, donde la mitocondria lo usa en la respiración celular. \textit{Vuelta.} El CO$_2$ producido
+sale por difusión a la sangre, va por las venas hasta la vena cava, entra a la aurícula derecha, pasa al ventrículo derecho,
+que lo envía por la arteria pulmonar a los pulmones, y sale por difusión al alvéolo para ser exhalado (figura 2.2.2).
+Intervienen el sistema respiratorio, el circulatorio y, en la célula, la mitocondria. \fin
+\end{ejemplo}
+
+\tema{Cuentas del cuerpo} Muchas preguntas sobre los sistemas se responden con una multiplicación bien entendida.
+
+\begin{definicion}{Gasto cardíaco}
+El \textbf{gasto cardíaco} es el volumen de sangre que bombea cada ventrículo en un minuto:
+\[ \text{gasto cardíaco} = \anotab{latidos por minuto}{\text{frecuencia cardíaca}} \times \anotab{mL por latido}{\text{volumen sistólico}} . \]
+\end{definicion}
+
+\begin{ejemplo}{El corazón en reposo y en carrera}
+En reposo, el corazón de un joven late $70$ veces por minuto y en cada latido cada ventrículo expulsa $70$~mL. Durante una
+carrera late $160$ veces por minuto y expulsa $110$~mL. Calcule el gasto cardíaco en los dos casos. Si el cuerpo tiene unos
+$5$~L de sangre, ¿cuánto tarda en dar la vuelta completa?
+
+\solucion En reposo: $70 \times 70 = 4\,900$~mL/min $\approx 4.9$~L/min. En carrera: $160 \times 110 = 17\,600$~mL/min $= 17.6$~L/min,
+unas $17.6 \div 4.9 \approx 3.6$ veces más. En reposo, $5$~L de sangre pasan por el corazón en unos $5 \div 4.9 \approx 1$
+minuto; en la carrera, en $5 \div 17.6 \approx 0.28$ minutos, unos $17$ segundos. Así llegan más oxígeno y más glucosa a los
+músculos, y se retiran más rápido el CO$_2$ y el calor. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El filtro de los riñones}
+Los riñones filtran unos $180$~L de plasma al día, pero una persona produce unos $1.5$~L de orina. ¿Qué porcentaje del líquido
+filtrado vuelve a la sangre?
+
+\solucion Vuelven $180 - 1.5 = 178.5$~L, que son
+\[ \frac{178.5}{180} \cdot 100\,\% \approx 99.2\,\% . \]
+El riñón filtra casi todo el plasma muchas veces al día (unas $60$ veces, si hay $3$~L de plasma) y después recupera casi toda
+el agua, la glucosa y las sales que sirven, dejando ir solo los desechos y lo que sobra. Ajustando cuánto de ese $0.8\,\%$ deja
+ir, regula el agua y la sal de todo el cuerpo. \fin
+\end{ejemplo}
+
+\tema{Homeostasis y retroalimentación negativa} Las células solo funcionan bien en un ambiente estable: la temperatura, el
+agua, la sal, el pH y la glucosa de la sangre deben quedarse en un intervalo estrecho.
+
+\begin{definicion}{Homeostasis}
+La \textbf{homeostasis} es la capacidad de un organismo de mantener su medio interno dentro de unos límites, alrededor de un
+\emph{valor de referencia}, aunque cambien las condiciones externas. Algunos valores normales en una persona: temperatura
+interna, unos $36.5$ a $37.5\,^{\circ}$C; pH de la sangre, $7.35$ a $7.45$; glucosa en ayunas, $70$ a $100$~mg/dL.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[font=\zsf\tiny,node distance=3.5mm]
+  \node[draw=zcoral,fill=zcoral!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta,text width=19mm] (a) {cambio\\(baja la temperatura)};
+  \node[draw=zazul,fill=zazul!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta,text width=19mm,below=of a] (b) {\textbf{receptor}\\termorreceptores};
+  \node[draw=zviol,fill=zviol!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta,text width=19mm,below=of b] (c) {\textbf{centro de control}\\hipotálamo};
+  \node[draw=zambar,fill=zambar!12,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta,text width=19mm,below=of c] (d) {\textbf{efectores}\\músculos, vasos};
+  \node[draw=zverde,fill=zverde!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta,text width=19mm,below=of d] (e) {respuesta\\(sube la temperatura)};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[zgris,-{Stealth[length=1.3mm]},line width=.5pt] (\u) -- (\v);}
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.6pt] (e.east) -- ++(3.5mm,0) |- (a.east) node[pos=.25,right,text=zcoral] {$-$};
+\end{tikzpicture}}{Retroalimentación negativa: la respuesta contrarresta el cambio, y al desaparecer el cambio se apaga.}
+
+\begin{definicion}{Retroalimentación negativa}
+En la \textbf{retroalimentación negativa} un \textbf{receptor} detecta que una variable se alejó de su valor de referencia,
+un \textbf{centro de control} (el encéfalo o una glándula) compara y ordena, y unos \textbf{efectores} (músculos o glándulas)
+producen una respuesta que lleva la variable en sentido \emph{contrario} al cambio. Cuando la variable vuelve a su valor, la
+señal desaparece y la respuesta se detiene.
+\end{definicion}
+
+\begin{ejemplo}{La nadadora en el río frío}
+Explique, con las partes de la retroalimentación negativa, cómo mantiene su temperatura la nadadora de la introducción.
+
+\solucion \textit{Cambio:} el agua a $16\,^{\circ}$C le quita calor y su temperatura tiende a bajar. \textit{Receptores:} los
+termorreceptores de la piel y de la sangre lo detectan. \textit{Centro de control:} el hipotálamo, en el encéfalo, compara con
+el valor de referencia (cerca de $37\,^{\circ}$C). \textit{Efectores y respuesta:} los vasos sanguíneos de la piel se cierran
+(\emph{vasoconstricción}), y llega menos sangre caliente a la superficie, donde se perdería el calor; los músculos tiritan, y
+cada contracción produce calor; se eriza el vello. \textit{Resultado:} la temperatura interna se recupera, la señal desaparece
+y la tiritera se detiene. Es negativa porque la respuesta (calentar) es contraria al cambio (enfriar). \fin
+\end{ejemplo}
+
+\tema{Dos hormonas que se oponen} La glucosa de la sangre se regula con dos hormonas del páncreas que hacen lo contrario.
+
+\begin{propiedad}{Insulina y glucagón}
+Cuando la glucosa sube (después de comer), las células beta del páncreas liberan \textbf{insulina}: las células del cuerpo
+toman glucosa y el hígado y los músculos la guardan como glucógeno, y la glucosa de la sangre baja. Cuando la glucosa baja
+(en ayunas o durante el ejercicio largo), las células alfa liberan \textbf{glucagón}: el hígado rompe el glucógeno y suelta
+glucosa, y la glucosa de la sangre sube.
+\end{propiedad}
+
+En la \emph{diabetes tipo 1} el sistema inmune destruye las células beta y el páncreas no produce insulina: la persona necesita
+inyectársela. En la \emph{diabetes tipo 2}, la más frecuente, hay insulina pero las células responden mal a ella. En los dos
+casos la glucosa se queda alta, y el exceso daña con los años los vasos, los riñones y los nervios.
+
+\tema{El riñón y el agua} El agua del cuerpo también se regula por retroalimentación negativa. Cuando la sangre se concentra
+(se perdió agua), el hipotálamo lo detecta y la hipófisis libera la \textbf{hormona antidiurética} (ADH): el riñón devuelve más
+agua a la sangre y la orina sale escasa y oscura. Cuando sobra agua, la ADH baja y la orina sale abundante y clara.
+
+\begin{ejemplo}{El balance de agua}
+En un día normal, un joven toma $1.6$~L en bebidas, recibe $0.8$~L en los alimentos y su metabolismo produce $0.3$~L. Pierde
+$0.9$~L por la piel y la respiración y $0.1$~L en las heces. (a) ¿Cuánta orina debe producir para que el balance sea cero?
+(b) Un día bebe $1$~L más que de costumbre, sin cambiar nada más. ¿Qué hacen la ADH y el riñón?
+
+\solucion (a) Entradas: $1.6 + 0.8 + 0.3 = 2.7$~L. Salidas sin la orina: $0.9 + 0.1 = 1.0$~L. La orina debe ser
+$2.7 - 1.0 = 1.7$~L. (b) El agua extra diluye la sangre. El hipotálamo lo detecta, baja la ADH y el riñón devuelve menos agua:
+la orina aumenta a unos $2.7$~L y sale más clara, hasta que la concentración de la sangre vuelve a su valor. \fin
+\end{ejemplo}
+
+\tema{Cuando el cambio se refuerza} Hay unos pocos procesos en los que el cuerpo no corrige un cambio, sino que lo empuja más.
+
+\begin{definicion}{Retroalimentación positiva}
+En la \textbf{retroalimentación positiva} la respuesta va en el \emph{mismo} sentido del cambio y lo refuerza, hasta que un
+evento externo la termina. Ejemplos: durante el parto, la presión del bebé sobre el cuello del útero libera oxitocina, que
+produce contracciones más fuertes, que liberan más oxitocina, hasta el nacimiento; en una herida, las plaquetas activadas
+atraen más plaquetas hasta cerrar el vaso.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=6mm,y=.33mm]
+  \foreach \v in {60,90,120,150}{\draw[zlinea,line width=.3pt] (0,\v)--(5.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,50)--(5.3,50); \draw[ztinta,line width=.45pt] (0,50)--(0,158);
+  \foreach \x in {0,...,5}{\node[font=\zsf\tiny,text=zgris] at (\x,43) {\x};}
+  \draw[zverde,line width=.8pt] (0,150)--(1,120)--(2,95)--(3,80)--(4,72)--(5,70);
+  \draw[zcoral,line width=.8pt] (0,150)--(1,140)--(2,128)--(3,115)--(4,104)--(5,95);
+  \foreach \x/\y in {1/120,2/95,3/80,4/72,5/70}{\fill[zverde] (\x,\y) circle (.6mm);}
+  \foreach \x/\y in {0/150,1/140,2/128,3/115,4/104,5/95}{\fill[zcoral] (\x,\y) circle (.6mm);}
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (5.05,66) {A}; \node[font=\zsf\tiny,text=zcoral,anchor=west] at (5.05,95) {B};
+  \node[font=\zsf\tiny,text=zgris] at (2.6,33) {minutos después de parar};
+  \node[font=\zsf\tiny,text=zgris,rotate=90] at (-1.25,104) {latidos por minuto};
+\end{tikzpicture}}{Recuperación del pulso de dos estudiantes después del mismo ejercicio. A está entrenada; B, no.}
+
+\begin{ejemplo}{¿Quién se recupera mejor?}
+Dos estudiantes, A y B, corren la misma prueba y terminan con $150$ latidos por minuto. Su pulso se mide cada minuto
+después de parar (figura 2.2.4). En reposo, A tiene $68$ y B tiene $78$ latidos por minuto. ¿Quién recupera antes el
+equilibrio? ¿Qué porcentaje de la subida ha recuperado cada uno a los $3$ minutos?
+
+\solucion A baja a $80$ en $3$ minutos y a $70$ en $5$, casi su valor de reposo. B baja a $115$ en $3$ minutos y sigue en $95$
+a los $5$, lejos de sus $78$. A los $3$ minutos, A había subido $150 - 68 = 82$ latidos sobre su reposo y ha bajado
+$150 - 80 = 70$: recuperó $\frac{70}{82} \approx 85\,\%$. B había subido $150 - 78 = 72$ y ha bajado $150 - 115 = 35$: recuperó
+$\frac{35}{72} \approx 49\,\%$. El cuerpo entrenado vuelve más rápido a su valor de referencia: su corazón bombea más sangre en
+cada latido y el oxígeno que deben los músculos se repone antes. Ojo: con dos personas no se puede afirmar que el entrenamiento
+\emph{cause} la diferencia; para eso haría falta un experimento con muchas (sección 1.1). \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar un caso de homeostasis}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué variable se alejó de su valor normal, y hacia dónde (sube o baja)?
+  \item ¿Quién lo detecta (receptor) y quién decide (centro de control)?
+  \item ¿Qué órgano responde (efector) y qué hace?
+  \item ¿La respuesta va en contra del cambio (negativa) o lo refuerza (positiva)?
+  \item ¿Qué otros sistemas intervienen? Casi siempre hay más de uno.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Homeostasis no es «quedarse quieto»: las variables suben y bajan un poco todo el tiempo. Lo que se mantiene es el
+    intervalo.
+  \item La fiebre no es una falla de la homeostasis: ante una infección, el hipotálamo sube su valor de referencia y el cuerpo
+    \emph{produce} calor para alcanzarlo. Por eso, al empezar la fiebre, se siente frío y se tirita.
+  \item Los animales como los lagartos o las ranas no producen suficiente calor propio: su temperatura sigue la del ambiente y
+    la regulan con su conducta (asolearse o buscar sombra).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Durante una carrera de tres horas, los músculos de un atleta gastan mucha glucosa y, sin embargo, la glucosa de su sangre se
+mantiene casi constante. Lo que mejor explica este resultado es que
+\par\vspace{2mm}
+\opc{A}{el páncreas libera glucagón y el hígado suelta la glucosa que tenía guardada.}
+\opc{B}{el páncreas libera más insulina para que la glucosa se quede en la sangre.}
+\opc{C}{los músculos dejan de usar glucosa mientras dura la carrera.}
+\opc{D}{la glucosa que se pierde en el sudor vuelve a la sangre.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La glucosa tiende a bajar; el glucagón hace que el hígado rompa el glucógeno y la
+  reponga: retroalimentación negativa.}
+\trampa{zcoral}{\textbf{B}: la insulina hace lo contrario, saca la glucosa de la sangre hacia las células.}
+\trampa{zcoral}{\textbf{C} contradice el enunciado: los músculos sí gastan glucosa.}
+\trampa{zcoral}{\textbf{D}: el sudor casi no lleva glucosa, y lo que sale por la piel no vuelve a la sangre.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga a qué nivel de organización pertenece cada uno.}
+\begin{probs}
+  \item Un glóbulo rojo. \res{Célula.}
+  \item El estómago.
+  \item El músculo cardíaco. \res{Tejido (muscular).}
+  \item El conjunto de boca, esófago, estómago e intestinos.
+\end{probs}
+\grupo{En los problemas 5 a 10 diga qué sistema cumple la función.}
+\begin{probs}
+  \item Intercambiar O$_2$ y CO$_2$ con el aire. \res{Respiratorio.}
+  \item Producir hormonas que viajan por la sangre.
+  \item Filtrar la sangre y formar la orina. \res{Excretor (urinario).}
+  \item Atacar a los virus y las bacterias que entran al cuerpo.
+  \item Llevar nutrientes, oxígeno y hormonas a todas las células. \res{Circulatorio.}
+  \item Retirar la mano de una olla caliente antes de pensarlo.
+\end{probs}
+\grupo{En los problemas 11 a 16 calcule.}
+\begin{probs}
+  \item Frecuencia cardíaca de $75$ latidos por minuto y volumen sistólico de $70$~mL. ¿Gasto cardíaco? \res{$5\,250$~mL/min
+    $= 5.25$~L/min.}
+  \item En ejercicio, $150$ latidos por minuto y $110$~mL por latido. ¿Cuántas veces el gasto del problema 11?
+  \item Una persona respira $16$ veces por minuto y mueve $0.5$~L en cada respiración. ¿Cuántos litros de aire mueve en una
+    hora? \res{$16 \times 0.5 = 8$~L/min; $480$~L en una hora.}
+  \item El aire tiene $21\,\%$ de oxígeno. ¿Cuántos litros de oxígeno hay en $8$~L de aire?
+  \item Los riñones filtran $125$~mL de plasma por minuto. ¿Cuántos litros al día? \res{$125 \times 1\,440 = 180\,000$~mL
+    $= 180$~L.}
+  \item Si de $180$~L filtrados se forman $1.8$~L de orina, ¿qué porcentaje se reabsorbió?
+\end{probs}
+\grupo{En los problemas 17 a 20 explique la regulación.}
+\begin{probs}
+  \item Al subir la glucosa, el páncreas libera insulina y la glucosa baja. ¿Retroalimentación negativa o positiva?
+    \res{Negativa: la respuesta va en contra del cambio.}
+  \item Durante el parto, las contracciones liberan oxitocina, que produce contracciones más fuertes. ¿Negativa o positiva?
+  \item En el frío, ¿qué les pasa a los vasos sanguíneos de la piel y para qué? \res{Se contraen (vasoconstricción): llega
+    menos sangre a la piel y se pierde menos calor.}
+  \item Una persona bebe $2$~L de agua en media hora. ¿Qué pasa con la ADH y con la orina?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Entradas de agua de un día: bebidas $1.4$~L, alimentos $0.7$~L, metabolismo $0.3$~L. Salidas: piel y pulmones $0.8$~L,
+    heces $0.1$~L. ¿Cuánta orina mantiene el balance en cero? \res{$2.4 - 0.9 = 1.5$~L.}
+  \item Con los datos de la figura 2.2.4, ¿en qué minuto bajó más el pulso de B? ¿Y el de A?
+  \item ¿Por qué una persona con diabetes tipo 1 necesita inyectarse insulina? \res{Su páncreas no la produce (sus células beta
+    fueron destruidas); sin insulina las células no toman la glucosa y esta se queda alta en la sangre.}
+  \item Al subir a una ciudad muy alta, en los primeros días el corazón late más rápido. Explíquelo con el gasto cardíaco.
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Tras doce horas sin comer, la glucosa de una persona sana sigue cerca de $80$~mg/dL. Esto se debe sobre todo a
+    \abcd{la insulina que sigue saliendo del páncreas}{el glucagón, que hace que el hígado suelte glucosa}{que las células
+    dejan de usar glucosa}{la glucosa que fabrican los pulmones}
+    \res{B. El glucagón responde a la baja de glucosa y el hígado repone la que falta.}
+  \item En la regulación de la temperatura, el hipotálamo cumple el papel de
+    \abcd{receptor}{efector}{centro de control}{estímulo}
+  \item Se mide cada hora el sodio de la sangre (en mmol/L) de cuatro personas. Muestra homeostasis la serie
+    \abcd{$140$, $150$, $160$, $170$}{$140$, $141$, $139$, $140$}{$140$, $120$, $100$, $90$}{$140$, $170$, $110$, $180$}
+    \res{B. Se queda cerca de su valor aunque varíe un poco.}
+  \item En una persona con los alvéolos dañados entra menos oxígeno a la sangre. Lo esperable es que
+    \abcd{el corazón lata más despacio}{la respiración y el pulso se aceleren}{los riñones produzcan más orina}{baje la temperatura}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la fiebre se considera un cambio del valor de referencia y no una falla del control? \res{Porque el cuerpo
+    no pierde el control: el hipotálamo sube su valor de referencia y el cuerpo produce calor para alcanzarlo y mantenerlo.}
+  \item ¿Por qué una persona cuyos riñones no funcionan necesita diálisis varias veces por semana?
+  \item ¿Por qué la retroalimentación positiva no sirve para mantener una variable estable? \res{Porque refuerza el cambio en
+    lugar de corregirlo: la variable se aleja cada vez más hasta que algo externo detiene el proceso.}
+  \item La sangre se considera un tejido y no un órgano. ¿Por qué?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Del ADN a la proteína}
+\begin{entrada}
+\begin{repaso}
+  \item Núcleo, ribosomas, retículo y Golgi (sección 2.1).
+  \item Hormonas como la insulina, que son proteínas (sección 2.2).
+  \item Contar y dividir: cuántos grupos de $3$ caben en un número.
+\end{repaso}
+\introduccion En 1910 un médico de Chicago describió en la sangre de un estudiante joven, que sufría crisis de dolor y anemia,
+unos glóbulos rojos extraños: en vez de discos redondos, tenían forma de hoz. Cuatro décadas después se supo que la
+hemoglobina de esas personas era distinta, y en 1957 se encontró la diferencia exacta: un solo aminoácido, entre los $146$ de una
+de sus cadenas. Hoy se sabe que todo se debe a una letra cambiada en el ADN. Esta sección responde
+\begin{center}\itshape ¿Cómo se convierte una secuencia de letras en una proteína, y cómo una letra puede cambiarlo todo?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.3 de Ciencias Naturales. En la app copias tripletas a ARN con fichas y cuentas codones; aquí están la
+estructura del ADN, el código genético completo, la traducción y los tipos de mutación.}
+
+\tema{La molécula de la herencia} El ADN (ácido desoxirribonucleico) es una cadena larguísima de piezas llamadas
+\textbf{nucleótidos}. Cada nucleótido tiene tres partes: un grupo fosfato, un azúcar (la desoxirribosa) y una \textbf{base}
+nitrogenada. Hay cuatro bases: adenina (A), timina (T), guanina (G) y citosina (C). El fosfato y el azúcar forman el
+esqueleto de la cadena; las bases quedan hacia un lado, como los dientes de un peine.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \i/\a/\b in {0/A/T,1/C/G,2/G/C,3/T/A,4/A/T,5/G/C}{%
+    \pgfmathsetmacro{\y}{-\i*6.2}
+    \ifnum\pdfstrcmp{\a}{A}=0 \def\ca{zcoral}\fi \ifnum\pdfstrcmp{\a}{T}=0 \def\ca{zambar}\fi \ifnum\pdfstrcmp{\a}{G}=0 \def\ca{zverde}\fi \ifnum\pdfstrcmp{\a}{C}=0 \def\ca{zazul}\fi
+    \ifnum\pdfstrcmp{\b}{A}=0 \def\cb{zcoral}\fi \ifnum\pdfstrcmp{\b}{T}=0 \def\cb{zambar}\fi \ifnum\pdfstrcmp{\b}{G}=0 \def\cb{zverde}\fi \ifnum\pdfstrcmp{\b}{C}=0 \def\cb{zazul}\fi
+    \fill[\ca!35] (-9,\y-1.8) rectangle (-.6,\y+1.8); \draw[\ca,line width=.4pt] (-9,\y-1.8) rectangle (-.6,\y+1.8);
+    \fill[\cb!35] (.6,\y-1.8) rectangle (9,\y+1.8); \draw[\cb,line width=.4pt] (.6,\y-1.8) rectangle (9,\y+1.8);
+    \node[text=ztinta,font=\zsf\scriptsize\bfseries] at (-4.8,\y) {\a}; \node[text=ztinta,font=\zsf\scriptsize\bfseries] at (4.8,\y) {\b};
+    \fill[zgris] (-11,\y) circle (1.1); \fill[zgris] (11,\y) circle (1.1);}
+  \draw[zgris,line width=1.2pt] (-11,2.5) -- (-11,-33.5); \draw[zgris,line width=1.2pt] (11,2.5) -- (11,-33.5);
+  \node[text=zgris] at (-11,5) {3$'$}; \node[text=zgris] at (-11,-36) {5$'$};
+  \node[text=zgris] at (11,5) {5$'$}; \node[text=zgris] at (11,-36) {3$'$};
+  \node[text=zgris,align=center] at (0,-40.5) {esqueleto de azúcar y fosfato\\a cada lado; bases en el centro};
+\end{tikzpicture}}{La doble hélice «desenrollada»: una escalera. Las hebras van en sentidos opuestos ($5'$ a $3'$), y cada
+peldaño une una base de cada hebra: A con T y G con C.}
+
+En 1953 James Watson y Francis Crick propusieron la estructura del ADN, apoyados en las imágenes de difracción de rayos X que
+había obtenido Rosalind Franklin: dos cadenas enrolladas una sobre otra, la \textbf{doble hélice}, unidas por sus bases como los
+peldaños de una escalera de caracol.
+
+\begin{propiedad}{Complementariedad de las bases}
+En el ADN de doble cadena la adenina siempre se aparea con la timina (con dos puentes de hidrógeno) y la guanina con la
+citosina (con tres). Por eso cada cadena determina la otra, y en cualquier ADN de doble cadena
+\[ \%A = \%T \qquad\text{y}\qquad \%G = \%C . \]
+Las dos cadenas son \emph{antiparalelas}: corren en sentidos opuestos, que se marcan $5'$ y $3'$.
+\end{propiedad}
+
+\begin{ejemplo}{La cadena complementaria}
+Una cadena de ADN dice, de $5'$ a $3'$, \texttt{AGTCCGAT}. Escriba la cadena que se aparea con ella.
+
+\solucion Se cambia cada base por su pareja, A $\leftrightarrow$ T y G $\leftrightarrow$ C, y se escribe debajo:
+\[ \begin{array}{rl}
+5'\ \texttt{AGTCCGAT}\ 3' & \text{(la dada)} \\
+3'\ \texttt{TCAGGCTA}\ 5' & \text{(la complementaria)}
+\end{array} \]
+La complementaria corre en sentido contrario. Si se pide escrita también de $5'$ a $3'$, se lee de derecha a izquierda:
+$5'$~\texttt{ATCGGACT}~$3'$. Escribirla debajo, letra por letra, y marcar sus extremos evita el error más común, que es
+olvidar ese cambio de sentido. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Contar bases}
+En el ADN de cierta bacteria el $22\,\%$ de las bases son guanina. ¿Qué porcentaje es de cada una de las otras?
+
+\solucion Como G se aparea con C, $\%C = \%G = 22\,\%$. Entre G y C suman $44\,\%$; quedan $100 - 44 = 56\,\%$ para A y T, que
+también son iguales: $\%A = \%T = 28\,\%$. Compruebe: $22 + 22 + 28 + 28 = 100$. \fin
+\end{ejemplo}
+
+\tema{Genes y proteínas} Un \textbf{gen} es un tramo de ADN que contiene la información para fabricar una molécula, casi
+siempre una proteína. Las proteínas hacen casi todo el trabajo de la célula: la hemoglobina lleva oxígeno, la insulina da
+órdenes, la queratina forma el pelo, las enzimas aceleran las reacciones, los anticuerpos defienden. Una proteína es una cadena
+de \textbf{aminoácidos} ---hay $20$ tipos---, y el orden de los aminoácidos decide cómo se pliega la cadena y, con ello, qué hace.
+
+El genoma humano tiene unos $3\,200$ millones de pares de bases en cada juego de cromosomas, y solo alrededor del $1.5\,\%$ se
+traduce a proteínas, repartido en unos $20\,000$ genes. Como cada célula tiene dos juegos, uno de cada progenitor, guarda unos
+$6\,400$ millones de pares de bases. Cada par ocupa $0.34$ nanómetros de largo, así que el ADN de una sola célula, estirado,
+mediría $6.4 \times 10^9 \times 0.34 \text{ nm} \approx 2.2 \times 10^9$~nm, unos $2$~m, empacado en un núcleo de unos
+$6$~$\upmu$m.
+
+La información fluye siempre en el mismo orden, que se conoce como el \emph{dogma central} de la biología molecular:
+\[ \text{ADN} \xrightarrow{\ \text{transcripción}\ } \text{ARN mensajero} \xrightarrow{\ \text{traducción}\ } \text{proteína} . \]
+
+\tema{La transcripción} El ADN no sale del núcleo. Lo que sale es una copia de un gen, escrita en otra molécula parecida: el ARN.
+
+\begin{definicion}{Transcripción}
+La \textbf{transcripción} es la síntesis de una molécula de \textbf{ARN mensajero} (ARNm) a partir de una de las cadenas de un
+gen, la \emph{cadena molde}. La hace la enzima ARN polimerasa, en el núcleo. Cada base del ARN es complementaria de la base del
+molde, con una diferencia: el ARN no tiene timina sino \textbf{uracilo} (U). Así, en el molde:
+\[ \texttt{A} \to \texttt{U}, \qquad \texttt{T} \to \texttt{A}, \qquad \texttt{G} \to \texttt{C}, \qquad \texttt{C} \to \texttt{G}. \]
+\end{definicion}
+
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+ & ADN & ARN \\ \midrule
+Azúcar & desoxirribosa & ribosa \\
+Bases & A, T, G, C & A, U, G, C \\
+Cadenas & dos (doble hélice) & una \\
+Dónde está & en el núcleo (y en mitocondrias y cloroplastos) & se forma en el núcleo y sale al citoplasma \\ \bottomrule
+\end{tabular}\end{center}
+
+En los problemas de este libro la cadena molde se escribe de $3'$ a $5'$, de modo que el ARN sale en el mismo orden, de $5'$ a
+$3'$, y se lee de izquierda a derecha.
+
+\begin{ejemplo}{Copiar un gen}
+Un tramo de la cadena molde de un gen dice \texttt{CGT AAA GTC}. Escriba el ARN mensajero.
+
+\solucion Letra por letra: C$\to$G, G$\to$C, T$\to$A; A$\to$U tres veces; G$\to$C, T$\to$A, C$\to$G.
+\[ \begin{array}{rccc}
+\text{molde (ADN):} & \texttt{CGT} & \texttt{AAA} & \texttt{GTC} \\
+\text{ARNm:} & \texttt{GCA} & \texttt{UUU} & \texttt{CAG}
+\end{array} \]
+Observe que el ARN es igual a la \emph{otra} cadena del ADN (la que no se usó de molde, \texttt{GCA TTT CAG}), con U en lugar
+de T. \fin
+\end{ejemplo}
+
+\tema{El código genético} En el citoplasma, los ribosomas leen el ARN mensajero en grupos de tres bases.
+
+\begin{definicion}{Codón y código genético}
+Un \textbf{codón} es un grupo de tres bases consecutivas del ARN mensajero. El \textbf{código genético} es la tabla que dice
+qué aminoácido corresponde a cada codón (figura 2.3.2). Con cuatro bases hay $4^3 = 64$ codones: $61$ indican aminoácidos y
+$3$ (\texttt{UAA}, \texttt{UAG}, \texttt{UGA}) son señales de parada. El codón \texttt{AUG} indica metionina y marca el
+comienzo de la lectura.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=.93mm,y=1mm,font=\zsf\scriptsize]
+  \node[text=zgris,anchor=south] at (62,49.5) {segunda base};
+  \node[text=zgris,rotate=90] at (-6,24) {primera base};
+  \node[text=zgris,rotate=-90] at (123,24) {tercera base};
+  \foreach \c/\b in {0/U,1/C,2/A,3/G}{\node[font=\zsf\small\bfseries,text=zazul] at (14+\c*27.5+13,46.5) {\b};}
+  \foreach \r/\b in {0/U,1/C,2/A,3/G}{\node[font=\zsf\small\bfseries,text=zazul] at (3.5,40.5-\r*11.5-4) {\b};}
+  \foreach \c in {0,1,2,3}{\foreach \r in {0,1,2,3}{\draw[zlinea,line width=.4pt] (8+\c*28.5,41-\r*11.5) rectangle ++(28,-11);}}
+  \foreach \c/\r/\k in {2/0/2,2/0/3,3/0/2}{\fill[zcoral!20] (8.8+\c*28.5,39.7-\r*11.5-\k*2.55) rectangle (35.6+\c*28.5,37.5-\r*11.5-\k*2.55);}
+  \fill[zverde!25] (8.8,39.7-2*11.5-3*2.55) rectangle (35.6,37.5-2*11.5-3*2.55);
+  \let\fila\icfcncelulaFila
+  \fila{0}{0}{UUU Phe}{UUC Phe}{UUA Leu}{UUG Leu}
+  \fila{0}{1}{UCU Ser}{UCC Ser}{UCA Ser}{UCG Ser}
+  \fila{0}{2}{UAU Tyr}{UAC Tyr}{UAA alto}{UAG alto}
+  \fila{0}{3}{UGU Cys}{UGC Cys}{UGA alto}{UGG Trp}
+  \fila{1}{0}{CUU Leu}{CUC Leu}{CUA Leu}{CUG Leu}
+  \fila{1}{1}{CCU Pro}{CCC Pro}{CCA Pro}{CCG Pro}
+  \fila{1}{2}{CAU His}{CAC His}{CAA Gln}{CAG Gln}
+  \fila{1}{3}{CGU Arg}{CGC Arg}{CGA Arg}{CGG Arg}
+  \fila{2}{0}{AUU Ile}{AUC Ile}{AUA Ile}{AUG Met}
+  \fila{2}{1}{ACU Thr}{ACC Thr}{ACA Thr}{ACG Thr}
+  \fila{2}{2}{AAU Asn}{AAC Asn}{AAA Lys}{AAG Lys}
+  \fila{2}{3}{AGU Ser}{AGC Ser}{AGA Arg}{AGG Arg}
+  \fila{3}{0}{GUU Val}{GUC Val}{GUA Val}{GUG Val}
+  \fila{3}{1}{GCU Ala}{GCC Ala}{GCA Ala}{GCG Ala}
+  \fila{3}{2}{GAU Asp}{GAC Asp}{GAA Glu}{GAG Glu}
+  \fila{3}{3}{GGU Gly}{GGC Gly}{GGA Gly}{GGG Gly}
+  \foreach \r in {0,1,2,3}{\foreach \k/\b in {0/U,1/C,2/A,3/G}{\node[text=zgris,font=\zsf\tiny] at (120,38.6-\r*11.5-\k*2.55) {\b};}}
+\end{tikzpicture}}{El código genético, escrito con los codones del ARN mensajero. Ala alanina, Arg arginina, Asn asparagina,
+Asp ácido aspártico, Cys cisteína, Gln glutamina, Glu ácido glutámico, Gly glicina, His histidina, Ile isoleucina, Leu leucina,
+Lys lisina, Met metionina (inicio, en verde), Phe fenilalanina, Pro prolina, Ser serina, Thr treonina, Trp triptófano, Tyr
+tirosina, Val valina; «alto» (en rojo) marca el final.}
+
+\begin{propiedad}{Características del código genético}
+\begin{enumerate}[leftmargin=5mm,itemsep=1pt,topsep=0pt,label=\arabic*.]
+  \item Se lee de tres en tres, sin saltarse ni repetir bases, desde el codón de inicio.
+  \item Es \textbf{redundante}: varios codones indican el mismo aminoácido (la leucina tiene seis). Muchas veces solo cambia
+    la tercera letra.
+  \item Es \textbf{no ambiguo}: cada codón indica un solo aminoácido.
+  \item Es casi \textbf{universal}: bacterias, plantas y personas usan el mismo código, con muy pocas excepciones.
+\end{enumerate}
+\end{propiedad}
+
+\tema{La traducción} La \textbf{traducción} ocurre en los ribosomas. Moléculas de \textbf{ARN de transferencia} (ARNt) traen
+cada una un aminoácido y tienen tres bases, el \emph{anticodón}, que se aparean con un codón del mensajero. El ribosoma avanza
+codón por codón, une cada aminoácido nuevo a la cadena y, al llegar a un codón de parada, suelta la proteína terminada (figura 2.3.3).
+
+\begin{ejemplo}{Leer un mensajero}
+Traduzca el ARNm \texttt{AUG GCU UGG AAA UAG}. ¿Cuántos aminoácidos tiene la cadena? ¿Qué anticodón tiene el ARNt de la
+metionina?
+
+\solucion Con la figura 2.3.2: \texttt{AUG} Met (inicio), \texttt{GCU} Ala, \texttt{UGG} Trp, \texttt{AAA} Lys,
+\texttt{UAG} alto. La cadena es
+\[ \text{Met} - \text{Ala} - \text{Trp} - \text{Lys}, \]
+con $4$ aminoácidos: el codón de parada no trae aminoácido. El anticodón se aparea con \texttt{AUG}: es \texttt{UAC}
+(A con U, U con A, G con C). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Del tamaño del mensaje al tamaño de la proteína}
+Un ARN mensajero tiene $1\,200$ bases que se leen desde \texttt{AUG} hasta el codón de parada, este incluido. ¿Cuántos
+aminoácidos tiene la proteína?
+
+\solucion Son $1\,200 \div 3 = 400$ codones. El último es de parada y no aporta aminoácido: la proteína tiene $399$. (La
+metionina del inicio sí se cuenta, aunque en muchas proteínas se recorta después.) Al revés, una proteína de $146$ aminoácidos
+necesita $147$ codones, $441$ bases de mensaje. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zviol!8] (0,0) rectangle (44,30); \draw[zviol,line width=.7pt,rounded corners=4pt] (0,0) rectangle (44,30);
+  \node[text=zviol,font=\zsf\scriptsize\bfseries,anchor=north west] at (1.5,29) {núcleo};
+  \draw[zazul,line width=.8pt] plot[smooth,domain=0:24,samples=60] ({4+\x*1.45},{17+3*sin(\x*45)});
+  \draw[zcoral,line width=.8pt] plot[smooth,domain=0:24,samples=60] ({4+\x*1.45},{17-3*sin(\x*45)});
+  \node[text=ztinta] at (21,23.5) {ADN (gen)};
+  \draw[zverde!80!black,line width=1.1pt] (10,8) -- (34,8); \node[text=zverde!70!black,anchor=north] at (22,7.2) {ARNm};
+  \draw[zgris,-{Stealth[length=1.4mm]},line width=.6pt] (22,13) -- (22,9.5); \node[text=zgris,anchor=west] at (22.5,11.2) {transcripción};
+  \draw[zverde!80!black,line width=1.1pt,-{Stealth[length=1.6mm]}] (34,8) .. controls (44,8) and (46,10) .. (56,10);
+  \fill[white] (42.5,6.5) rectangle (45.5,11.5);
+  % citoplasma: ribosoma
+  \draw[zverde!80!black,line width=1.1pt] (56,10) -- (118,10);
+  \fill[zambar!25] (75,14.5) ellipse (13 and 6.5); \draw[zambar,line width=.6pt] (75,14.5) ellipse (13 and 6.5);
+  \fill[zambar!25] (75,7.5) ellipse (10 and 3.5); \draw[zambar,line width=.6pt] (75,7.5) ellipse (10 and 3.5);
+  \foreach \i/\t in {0/AUG,1/GCU,2/UGG,3/AAA,4/UAG}{\node[font=\ttfamily\tiny,text=zverde!70!black] at (55+\i*7,8) {\t};}
+  \node[text=zambar!70!black] at (75,1.5) {ribosoma};
+  \foreach \i/\a/\c in {0/Met/zcoral,1/Ala/zazul,2/Trp/zviol}{\node[circle,draw=\c,fill=\c!20,inner sep=.6pt,minimum size=5mm,text=ztinta,font=\zsf\tiny] at (64+\i*6,27+\i*1.2) {\a};}
+  \draw[zgris,line width=.5pt] (66.5,27.6) -- (67.5,27.8) (72.5,28.8) -- (73.5,29);
+  \draw[zviol,line width=.6pt] (76,12) -- (76,24); \node[circle,draw=zviol,fill=zviol!20,inner sep=.6pt,minimum size=5mm,text=ztinta,font=\zsf\tiny] at (76,24.5) {Lys};
+  \node[text=zviol,anchor=west] at (79,19) {ARNt con anticodón \texttt{UUU}};
+  \node[text=ztinta,anchor=west] at (82,29) {proteína que crece};
+  \draw[zgris,-{Stealth[length=1.4mm]},line width=.6pt] (88,4) -- (100,4); \node[text=zgris,anchor=west] at (101,4) {el ribosoma avanza};
+  \node[text=zgris,font=\zsf\scriptsize\bfseries] at (100,24) {citoplasma};
+\end{tikzpicture}}{Del gen a la proteína. En el núcleo se copia el gen en ARN mensajero (transcripción); en el citoplasma, el
+ribosoma lo lee codón por codón y cada ARNt trae el aminoácido que corresponde (traducción).}
+
+\tema{Las mutaciones} El ADN se copia con muchísima exactitud, pero no perfecta; además, la radiación ultravioleta, el humo del
+tabaco y otras sustancias lo dañan. Un cambio en la secuencia del ADN es una \textbf{mutación}.
+
+\begin{definicion}{Tipos de mutación puntual}
+En una \textbf{sustitución} se cambia una base por otra. Puede ser \emph{silenciosa} (el codón nuevo indica el mismo
+aminoácido), \emph{de cambio de sentido} (indica otro aminoácido) o \emph{sin sentido} (se vuelve un codón de parada y la
+proteína sale incompleta). En una \textbf{inserción} o una \textbf{deleción} se añaden o se quitan bases; si no son un múltiplo
+de tres, \emph{corren el marco de lectura} y cambian todos los codones que siguen.
+\end{definicion}
+
+\begin{ejemplo}{La anemia de células falciformes}
+En el gen de la cadena beta de la hemoglobina, el codón del aminoácido número $6$ es, en el ARNm, \texttt{GAG}. En las personas
+con anemia falciforme es \texttt{GUG}. ¿Qué tipo de mutación es y qué le hace a la proteína?
+
+\solucion Cambió una sola base, A por U en el ARNm (A por T en la cadena del ADN que no es molde): es una sustitución.
+\texttt{GAG} indica ácido glutámico (Glu) y \texttt{GUG} indica valina (Val): es de cambio de sentido. La proteína tiene la
+misma longitud, pero en la posición $6$ hay un aminoácido que repele el agua en lugar de uno con carga. Cuando la hemoglobina
+suelta el oxígeno, esas valinas hacen que las moléculas se peguen unas a otras en fibras largas que deforman el glóbulo rojo
+en hoz. Una letra entre miles de millones cambia la forma de una célula y la salud de una persona. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\ttfamily\tiny]
+  \node[anchor=west,text=ztinta] at (0,12) {AUG|CCA|GUU|AAC|GGA};
+  \node[anchor=west,text=zgris,font=\zsf\tiny] at (0,8.8) {Met\,\,Pro\,\,\,Val\,\,\,Asn\,\,Gly};
+  \node[anchor=west,text=ztinta] at (0,2) {AUG|CAG|UUA|ACG|GA\ldots};
+  \node[anchor=west,text=zcoral,font=\zsf\tiny] at (0,-1.2) {Met\,\,Gln\,\,\,Leu\,\,\,Thr\,\,\,\ldots};
+  \draw[zcoral,line width=.5pt] (8.6,14) -- (10.6,10.4);
+  \node[anchor=west,text=zgris,font=\zsf\tiny] at (0,17) {se pierde la C marcada};
+\end{tikzpicture}}{Una deleción corre el marco de lectura: desde ella, todos los codones cambian.}
+
+\begin{ejemplo}{Una letra de menos}
+Un ARNm empieza \texttt{AUG CCA GUU AAC GGA UGA}. (a) Traduzca. (b) Se pierde la primera C (la cuarta base). ¿Cómo queda la
+lectura? (c) ¿Y si en lugar de eso la \texttt{A} inicial de \texttt{AAC} cambiara por \texttt{U}?
+
+\solucion (a) Met--Pro--Val--Asn--Gly y parada (\texttt{UGA}). (b) Sin esa C, el mensaje se vuelve a cortar de tres en tres:
+\texttt{AUG CAG UUA ACG GAU GA\ldots}, que dice Met--Gln--Leu--Thr--Asp\ldots (figura 2.3.4). Todos los aminoácidos desde el
+cambio son otros, y el codón de parada original quedó fuera de su marco: la proteína es inservible. (c) \texttt{AAC} pasa a
+\texttt{UAC}, que es tirosina: cambio de sentido, un solo aminoácido distinto. Si hubiera pasado a \texttt{UAA}, sería una
+mutación sin sentido y la proteína terminaría en la valina, con solo tres aminoácidos. \fin
+\end{ejemplo}
+
+\tema{El mismo ADN, distintas células} Casi todas las células de una persona tienen exactamente el mismo ADN, con los mismos
+genes. Lo que las hace distintas es \emph{cuáles} genes transcriben. El gen de la insulina, por ejemplo, está en las células de
+la piel, del hueso y del ojo, pero solo las células beta del páncreas lo transcriben y fabrican insulina. Cada tipo de célula
+lee las páginas del libro que necesita para su oficio.
+
+\begin{procedimiento}{Cómo ir del ADN a la proteína}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Si le dan la cadena molde, cambie cada base por su complementaria y use U en lugar de A: ese es el ARNm. Si le dan la
+    otra cadena, basta cambiar T por U.
+  \item Separe el ARNm en codones, de tres en tres, desde el codón de inicio.
+  \item Busque cada codón en la tabla del código y escriba su aminoácido.
+  \item Deténgase en el primer codón de parada; no le asigne aminoácido.
+  \item Para una mutación, haga lo mismo con la secuencia nueva y compare codón por codón.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En las células eucariotas el gen tiene trozos que no se traducen (\emph{intrones}); se recortan del ARN antes de que
+    salga del núcleo. Por eso el ARN mensajero maduro es más corto que el gen.
+  \item La redundancia del código protege: muchas sustituciones en la tercera letra de un codón son silenciosas.
+  \item Una mutación solo pasa a los hijos si ocurre en las células que forman óvulos o espermatozoides. Las mutaciones en la
+    piel o el pulmón afectan solo a la persona.
+  \item Como el código es casi universal, una bacteria puede leer un gen humano. Desde los años ochenta, la insulina que usan
+    muchos diabéticos la fabrican bacterias a las que se les insertó el gen humano.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un tramo de la cadena molde de un gen dice \texttt{AAG TGG}. Una mutación cambia la última G del primer triplete por C, y el
+tramo queda \texttt{AAC TGG}. Según el código genético, es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{el primer aminoácido cambia de fenilalanina a leucina.}
+\opc{B}{la proteína no cambia, porque solo cambió una letra.}
+\opc{C}{cambian todos los aminoácidos que siguen a la mutación.}
+\opc{D}{el ARN mensajero tendrá T en el lugar donde antes tenía U.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Antes: \texttt{AAG TGG} $\to$ ARNm \texttt{UUC ACC}, Phe--Thr. Después:
+  \texttt{AAC} $\to$ \texttt{UUG}, que es Leu. Cambia un aminoácido.}
+\trampa{zcoral}{\textbf{B}: una letra no cambia la proteína solo si el codón nuevo es sinónimo; \texttt{UUC} y \texttt{UUG} no lo son.}
+\trampa{zcoral}{\textbf{C} describe una inserción o una deleción; una sustitución no corre el marco.}
+\trampa{zcoral}{\textbf{D}: el ARN nunca lleva T.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 trabaje con el apareamiento de bases.}
+\begin{probs}
+  \item Escriba la cadena de ADN complementaria de \texttt{GATTACA}. \res{\texttt{CTAATGT}.}
+  \item Cadena molde \texttt{GGC ATA}. ¿Cuál es el ARNm?
+  \item Cadena molde \texttt{TTA CGC AAT}. ¿Cuál es el ARNm? \res{\texttt{AAU GCG UUA}.}
+  \item Un ARNm dice \texttt{AUG CCC}. ¿Qué decía la cadena molde del ADN?
+  \item Diga tres diferencias entre el ADN y el ARN. \res{El azúcar (desoxirribosa o ribosa); la base T del ADN es U en el
+    ARN; el ADN tiene dos cadenas y el ARN una.}
+  \item En un ADN el $18\,\%$ de las bases es adenina. ¿Qué porcentaje es de cada una de las otras bases?
+\end{probs}
+\grupo{En los problemas 7 a 12 use el código genético de la figura 2.3.2.}
+\begin{probs}
+  \item Traduzca \texttt{AUG UUU GGC UAA}. ¿Cuántos aminoácidos tiene la cadena? \res{Met--Phe--Gly; $3$ aminoácidos.}
+  \item Traduzca \texttt{GCA GAU CGU}.
+  \item Un ARNm de $450$ bases se lee desde \texttt{AUG}, y su último codón es de parada. ¿Cuántos codones y cuántos aminoácidos
+    tiene? \res{$150$ codones y $149$ aminoácidos.}
+  \item Escriba dos codones distintos que indiquen leucina.
+  \item ¿Qué anticodón tiene el ARNt que trae triptófano? \res{\texttt{ACC} (se aparea con \texttt{UGG}).}
+  \item ¿Cuántos aminoácidos tiene la cadena que se forma con \texttt{AUG UGG UGA GCC AAA}?
+\end{probs}
+\grupo{En los problemas 13 a 18 analice las mutaciones.}
+\begin{probs}
+  \item En \texttt{AUG GGA CAU}, el último codón pasa a \texttt{CAC}. ¿Qué tipo de mutación es? \res{Sustitución silenciosa:
+    \texttt{CAU} y \texttt{CAC} son histidina.}
+  \item En \texttt{AUG UAC AGA}, el segundo codón pasa a \texttt{UAA}. ¿Qué le pasa a la proteína?
+  \item En \texttt{AUG GUU GCA AGC} se inserta una A justo después de \texttt{AUG}. Traduzca antes y después.
+    \res{Antes: Met--Val--Ala--Ser. Después: \texttt{AUG AGU UGC AAG C\ldots}, Met--Ser--Cys--Lys\ldots: cambia todo desde la
+    inserción.}
+  \item Se pierden tres bases seguidas que formaban un codón completo. ¿Qué le pasa a la proteína?
+  \item ¿Por qué una mutación en una célula de la piel no se hereda a los hijos y una en un óvulo sí? \res{Solo las células
+    sexuales pasan su ADN a la siguiente generación; las de la piel mueren con la persona.}
+  \item Ordene de menor a mayor efecto probable: una sustitución silenciosa, una de cambio de sentido y una deleción de una base
+    cerca del inicio del gen.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una proteína tiene $299$ aminoácidos. ¿Cuántas bases tiene la parte de su ARNm que se traduce, contando el codón de
+    parada? \res{$300$ codones: $900$ bases.}
+  \item ¿Tiene una célula del hígado el gen de la insulina? ¿Fabrica insulina? Explique.
+  \item Las bacterias que fabrican insulina humana tienen el gen humano. ¿Por qué pueden leerlo? \res{Porque el código
+    genético es casi universal: los mismos codones indican los mismos aminoácidos en bacterias y en personas.}
+  \item En la anemia falciforme cambia un solo aminoácido de $146$. ¿Por qué un cambio tan pequeño tiene un efecto tan
+    grande?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Si la cadena molde dice \texttt{TGG}, el codón del ARNm y su aminoácido son
+    \abcd{\texttt{ACC}, treonina}{\texttt{UGG}, triptófano}{\texttt{ACC}, triptófano}{\texttt{TGG}, treonina}
+    \res{A. T$\to$A, G$\to$C, G$\to$C: \texttt{ACC}, que es Thr.}
+  \item En el ADN de doble cadena siempre se cumple que
+    \abcd{$\%A = \%G$}{$\%A = \%T$}{$\%A = \%C$}{$\%A + \%T = 50\,\%$}
+  \item Una célula del estómago y una de la retina de la misma persona fabrican proteínas distintas porque
+    \abcd{tienen genes distintos}{transcriben genes distintos del mismo ADN}{usan códigos genéticos distintos}{una tiene
+    ribosomas y la otra no}
+    \res{B. Tienen el mismo ADN, pero cada una lee los genes de su oficio.}
+  \item Una mutación cambia el codón \texttt{UGG} por \texttt{UGA}. La proteína
+    \abcd{no cambia}{cambia el triptófano por otro aminoácido}{queda incompleta}{se alarga}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un código de dos letras por codón no alcanzaría para los aminoácidos? \res{Con $4$ bases habría solo
+    $4^2 = 16$ combinaciones, menos que los $20$ aminoácidos.}
+  \item ¿Por qué la redundancia del código protege contra las mutaciones?
+  \item ¿Qué ventaja tiene que salga del núcleo una copia en ARN y no el ADN mismo? \res{El original queda protegido en el
+    núcleo y se pueden hacer muchas copias del mismo gen, tantas como proteína se necesite.}
+  \item Si el ADN de una célula mide unos $2$~m, ¿cuántas veces más largo es que el núcleo de $6$~$\upmu$m que lo contiene?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué afirma la teoría celular? \resp{Que todos los seres vivos están hechos de células, que la célula es la unidad de
+    estructura y función, y que toda célula viene de otra.}
+  \item Nombre dos estructuras que tienen las bacterias y las células animales, y una que solo tienen las animales.
+    \resp{Membrana, citoplasma, ribosomas o ADN; solo las animales tienen núcleo (y organelos con membrana).}
+  \item Una célula de $40$~$\upmu$m se fotografía a $500$ aumentos. ¿Cuánto mide en la foto? \resp{$20\,000$~$\upmu$m $= 2$~cm.}
+  \item ¿Cuál es la concentración de $18$~g de azúcar en $300$~mL? \resp{$60$~g/L.}
+  \item Una célula animal se pone en un medio hipotónico. ¿Qué le pasa? \resp{Le entra agua por ósmosis: se hincha y puede
+    reventar.}
+  \item ¿En qué se diferencian la difusión facilitada y el transporte activo? \resp{Las dos usan proteínas, pero la difusión
+    facilitada va a favor del gradiente sin gastar energía y el transporte activo va en contra, gastando ATP.}
+  \item Un trozo de papaya de $20$~g queda en $17$~g después de una hora en almíbar. ¿Qué porcentaje perdió y por qué?
+    \resp{$15\,\%$; el almíbar es hipertónico y el agua salió de las células.}
+  \item Ordene de menor a mayor: tejido, célula, sistema, órgano. \resp{Célula, tejido, órgano, sistema.}
+  \item Con $80$ latidos por minuto y $65$~mL por latido, ¿cuál es el gasto cardíaco? \resp{$5\,200$~mL/min $= 5.2$~L/min.}
+  \item Nombre el receptor, el centro de control y un efector cuando la temperatura del cuerpo sube. \resp{Termorreceptores;
+    hipotálamo; glándulas del sudor (o los vasos de la piel, que se dilatan).}
+  \item ¿Qué hormona libera el páncreas cuando baja la glucosa y qué hace? \resp{El glucagón: hace que el hígado rompa el
+    glucógeno y suelte glucosa.}
+  \item ¿Por qué la orina es escasa y oscura después de sudar mucho? \resp{Se perdió agua, la sangre se concentra, sube la ADH
+    y el riñón devuelve más agua a la sangre.}
+  \item En un ADN hay $30\,\%$ de citosina. ¿Cuánta adenina hay? \resp{$20\,\%$: G $= 30\,\%$ y A $=$ T $= (100 - 60) \div 2$.}
+  \item Cadena molde \texttt{AAA CTA ATC}. Escriba el ARNm y tradúzcalo. \resp{\texttt{UUU GAU UAG}: Phe--Asp y parada.}
+  \item ¿Cuántos aminoácidos codifica un ARNm de $90$ bases leído desde \texttt{AUG} si el último codón es de parada?
+    \resp{$30$ codones: $29$ aminoácidos.}
+  \item Explique por qué quitar una base cambia más una proteína que cambiar una base. \resp{Quitar una base corre el marco de
+    lectura y cambia todos los codones siguientes; cambiarla afecta a lo sumo un codón.}
+\end{probs}
+\end{problemas}

@@ -1,0 +1,1007 @@
+% Capítulo «Movimientos y vistas» (mundo icf-ma-espacio de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+% Comando local: \icfmaespacioCabe{título} encoge un título de sección largo para que quepa en su franja.
+\DeclareRobustCommand{\icfmaespacioCabe}[1]{\adjustbox{max width=124mm}{#1}}
+\capitulo{Movimientos\\y vistas}{%
+  \lista{11.1}{Traslación, rotación, reflexión y homotecia}
+  \lista{11.2}{Vistas y desarrollos planos}
+  \lista{11.3}{Coordenadas cartesianas, polares y en 3D}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \x in {0,5,...,45}{\draw[zlinea,line width=.25pt] (\x,0)--(\x,40);}
+    \foreach \y in {0,5,...,40}{\draw[zlinea,line width=.25pt] (0,\y)--(45,\y);}
+    \fill[zazul!25] (6,4)--(16,4)--(6,12)--cycle; \draw[zazul,line width=.8pt] (6,4)--(16,4)--(6,12)--cycle;
+    \fill[zcoral!25] (38,4)--(28,4)--(38,12)--cycle; \draw[zcoral,line width=.8pt] (38,4)--(28,4)--(38,12)--cycle;
+    \draw[znoche,line width=.6pt,dashed] (22,0)--(22,40);
+    \fill[znoche] (4,22) circle (.7);
+    \draw[zambar!80!black,line width=.35pt,dashed] (4,22)--(12,26) (4,22)--(24,26) (4,22)--(12,34);
+    \fill[zambar!20] (8,24)--(14,24)--(8,28)--cycle; \draw[zambar,line width=.7pt] (8,24)--(14,24)--(8,28)--cycle;
+    \fill[zambar!35] (12,26)--(24,26)--(12,34)--cycle; \draw[zambar,line width=.8pt] (12,26)--(24,26)--(12,34)--cycle;
+    \begin{scope}[shift={(60,6)},x={(-4mm,-3mm)},y={(8mm,0mm)},z={(0mm,8mm)}]
+      \draw[zazul,line width=.4pt,dashed] (0,0,0)--(2,0,0) (0,0,0)--(0,2.5,0) (0,0,0)--(0,0,3);
+      \draw[zazul,line width=.8pt] (2,0,0)--(2,2.5,0)--(0,2.5,0)--(0,2.5,3)--(0,0,3)--(2,0,3)--cycle;
+      \draw[zazul,line width=.8pt] (2,2.5,0)--(2,2.5,3)--(2,0,3) (2,2.5,3)--(0,2.5,3);
+      \draw[zviol,line width=1pt] (0,0,0)--(2,2.5,3);
+      \fill[zviol] (0,0,0) circle (.25mm); \fill[zviol] (2,2.5,3) circle (.25mm);
+    \end{scope}
+  \end{tikzpicture}}{%
+  Una baldosa que se repite por todo un piso, el reflejo de una montaña en un lago, la foto que se amplía en la pantalla del
+  celular, la caja de cartón que llega aplanada y se arma en segundos: todo eso es geometría en movimiento. Este capítulo trata
+  de cómo se mueven, se ven y se ubican las figuras.
+
+  Primero aprenderás los cuatro movimientos del plano ---trasladar, reflejar, rotar y ampliar--- y qué les pasa a las
+  coordenadas de cada punto con cada uno. Después pasarás al espacio: cómo se ve un cuerpo de frente, de lado y desde arriba,
+  y cómo se desdobla en un molde plano. Al final verás tres maneras de decir dónde está un punto: con coordenadas cartesianas,
+  con un giro y una distancia (coordenadas polares) y con tres números, en el espacio.
+
+  En el examen estas preguntas premian la imaginación ordenada: no basta «ver» el movimiento, hay que comprobarlo con los
+  números de los puntos. Por eso aquí cada movimiento viene con su regla, y cada regla con la trampa que suele acompañarla.}
+
+% =====================================================================
+\seccion{\icfmaespacioCabe{Traslación, rotación, reflexión y homotecia}}
+\begin{entrada}
+\begin{repaso}
+  \item Ubicar puntos con coordenadas negativas en el plano cartesiano.
+  \item Semejanza y razón de semejanza (sección 6.3).
+  \item Área de rectángulos y triángulos (sección 4.1).
+\end{repaso}
+\introduccion En un videojuego el personaje camina hacia la derecha, da media vuelta, se ve reflejado en un charco y, al
+tomar un poder, se agranda al doble. El computador no «ve» nada de eso: solo cambia los números de los puntos que forman el
+dibujo. ¿Qué operación hace con los números en cada caso? Esta sección responde esa pregunta para los cuatro movimientos
+básicos del plano.
+\end{entrada}
+
+\enlaapp{Lección 11.1 de Matemáticas. En la app arrastras cada punto a su imagen; aquí están las reglas con coordenadas,
+los giros con otro centro y lo que se conserva.}
+
+\tema{Transformaciones} Una \textbf{transformación} del plano lleva cada punto $A$ a otro punto $A'$, su \textbf{imagen}
+(se lee «$A$ prima»). Las que más interesan son las que no deforman las figuras.
+
+\begin{definicion}{Movimiento rígido}
+Un \textbf{movimiento rígido} (o isometría) es una transformación que conserva las distancias: para cualquier par de puntos
+$A$ y $B$, la distancia entre $A'$ y $B'$ es igual a la distancia entre $A$ y $B$. Por eso conserva también los ángulos,
+la forma y el área de las figuras.
+\end{definicion}
+
+Las traslaciones, las reflexiones y las rotaciones son movimientos rígidos. La homotecia, que se verá al final, no lo es: cambia
+el tamaño.
+
+\tema{Trasladar} Trasladar es deslizar la figura sin girarla: todos los puntos se mueven lo mismo, en la misma dirección.
+
+\begin{definicion}{Traslación}
+La \textbf{traslación} según el vector $(a, b)$ lleva cada punto $(x, y)$ a
+\[ (x, y) \;\longmapsto\; (x + a,\; y + b) . \]
+Si $a > 0$ se mueve a la derecha y si $a < 0$, a la izquierda; si $b > 0$ sube y si $b < 0$, baja.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=3.4mm]
+  \foreach \x in {-5,...,5}{\draw[zlinea,line width=.25pt] (\x,-2)--(\x,4);}
+  \foreach \y in {-2,...,4}{\draw[zlinea,line width=.25pt] (-5,\y)--(5,\y);}
+  \draw[ztinta,line width=.45pt] (-5.3,0)--(5.4,0); \draw[ztinta,line width=.45pt] (0,-2.3)--(0,4.4);
+  \fill[zazul!25] (-4,1)--(-1,1)--(-1,3)--cycle; \draw[zazul,line width=.7pt] (-4,1)--(-1,1)--(-1,3)--cycle;
+  \fill[zcoral!25] (1,-1)--(4,-1)--(4,1)--cycle; \draw[zcoral,line width=.7pt] (1,-1)--(4,-1)--(4,1)--cycle;
+  \draw[zverde,line width=.6pt,-{Stealth[length=1.6mm]}] (-4,1)--(1,-1);
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (-4,1) {$P$}; \node[font=\zsf\tiny,text=zazul,anchor=south] at (-1,3) {$R$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (1,-1) {$P'$}; \node[font=\zsf\tiny,text=zcoral,anchor=west] at (4,1) {$R'$};
+\end{tikzpicture}}{Traslación según $(5, -2)$: cada vértice va $5$ a la derecha y $2$ abajo. La flecha es la misma para todos.}
+
+\begin{ejemplo}{Trasladar un triángulo}
+(a) El triángulo de vértices $P(-4, 1)$, $Q(-1, 1)$ y $R(-1, 3)$ se traslada según el vector $(5, -2)$. Halle la imagen.
+(b) Una traslación lleva el punto $(3, -2)$ al punto $(-1, 4)$. ¿Cuál es su vector?
+
+\solucion (a) A cada $x$ se le suma $5$ y a cada $y$ se le resta $2$:
+\[ P'(1, -1), \qquad Q'(4, -1), \qquad R'(4, 1) \]
+(figura 11.1.1). (b) El vector es lo que se suma: $a = -1 - 3 = -4$ y $b = 4 - (-2) = 6$. El vector es $(-4, 6)$: cuatro a
+la izquierda y seis arriba. Siempre es «imagen menos punto original». \fin
+\end{ejemplo}
+
+\tema{Reflejar} Reflejar es lo que hace un espejo: cada punto pasa al otro lado de una recta, el \textbf{eje de reflexión}, a
+la misma distancia y en la perpendicular. Los puntos que están sobre el eje se quedan quietos.
+
+\begin{propiedad}{Reflexiones con coordenadas}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize}p{38mm}X@{}}
+En el eje $x$ & $(x, y) \longmapsto (x, -y)$ \\[1pt]
+En el eje $y$ & $(x, y) \longmapsto (-x, y)$ \\[1pt]
+En la recta $y = x$ & $(x, y) \longmapsto (y, x)$ \\[1pt]
+En la recta vertical $x = c$ & $(x, y) \longmapsto (2c - x, y)$ \\
+\end{tabularx}
+\end{propiedad}
+
+\noindent La última regla dice que el punto y su imagen tienen el eje en su mitad: $\frac{x + (2c - x)}{2} = c$.
+
+\figmargen{\begin{tikzpicture}[x=2.8mm,y=2.8mm]
+  \foreach \x in {-6,...,6}{\draw[zlinea,line width=.2pt] (\x,-6)--(\x,6);}
+  \foreach \y in {-6,...,6}{\draw[zlinea,line width=.2pt] (-6,\y)--(6,\y);}
+  \draw[ztinta,line width=.45pt] (-6.3,0)--(6.3,0); \draw[ztinta,line width=.45pt] (0,-6.3)--(0,6.3);
+  \draw[zviol,line width=.5pt,dashed] (-6,-6)--(6,6); \node[font=\zsf\tiny,text=zviol,anchor=south west] at (5,5.6) {$y = x$};
+  \draw[zambar,line width=.5pt,dashed] (2,-6.3)--(2,6.3); \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (2,6.3) {$x = 2$};
+  \fill[zazul] (3,-5) circle (2.4pt); \node[font=\zsf\tiny\bfseries,text=zazul,anchor=west] at (3.2,-5) {$K$};
+  \fill[zcoral] (3,5) circle (2.4pt); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (3.2,5) {eje $x$};
+  \fill[zcoral] (-3,-5) circle (2.4pt); \node[font=\zsf\tiny,text=zcoral,anchor=east] at (-3.2,-5) {eje $y$};
+  \fill[zviol] (-5,3) circle (2.4pt); \node[font=\zsf\tiny,text=zviol,anchor=south] at (-5,3.2) {$y = x$};
+  \fill[zambar] (1,-5) circle (2.4pt);
+\end{tikzpicture}}{El punto $K(3, -5)$ y sus imágenes en cuatro espejos. La de $x = 2$ (ámbar) queda en $(1, -5)$.}
+
+\begin{ejemplo}{Cuatro espejos}
+Refleje el punto $K(3, -5)$ en el eje $x$, en el eje $y$, en la recta $y = x$ y en la recta $x = 2$.
+
+\solucion Con las reglas de la propiedad 11.1.1:
+\[ (3, 5), \qquad (-3, -5), \qquad (-5, 3), \qquad (2 \cdot 2 - 3,\; -5) = (1, -5) \]
+(figura 11.1.2). En la última, $K$ está $1$ a la derecha del espejo $x = 2$, así que su imagen queda $1$ a la izquierda, en
+$x = 1$. Un error frecuente es reflejar en $x = 2$ como si fuera el eje $y$ y escribir $(-3, -5)$. \fin
+\end{ejemplo}
+
+Un espejo cambia el sentido de las figuras: la imagen de una mano derecha es una mano izquierda, y un letrero reflejado se lee
+al revés. Se dice que la reflexión \textbf{invierte la orientación}.
+
+\tema{Rotar} Rotar es girar la figura alrededor de un punto fijo, el \textbf{centro}, un ángulo dado. Si no se dice otra cosa,
+el giro es en contra de las manecillas del reloj. Cada punto se mueve sobre una circunferencia: su distancia al centro no
+cambia.
+
+\begin{propiedad}{Rotaciones con centro en el origen}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize}p{38mm}X@{}}
+$90^\circ$ en contra del reloj & $(x, y) \longmapsto (-y, x)$ \\[1pt]
+$180^\circ$ (media vuelta) & $(x, y) \longmapsto (-x, -y)$ \\[1pt]
+$90^\circ$ a favor del reloj ($270^\circ$) & $(x, y) \longmapsto (y, -x)$ \\
+\end{tabularx}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=3.4mm]
+  \draw[ztinta,line width=.45pt] (-3.4,0)--(6.2,0); \draw[ztinta,line width=.45pt] (0,-1)--(0,6.2);
+  \draw[zlinea,line width=.5pt,dashed] (21.8:5.385) arc (21.8:111.8:5.385);
+  \draw[zazul,line width=.7pt] (0,0)--(5,2); \draw[zcoral,line width=.7pt] (0,0)--(-2,5);
+  \draw[zazul!70,line width=.4pt,dashed] (5,0)--(5,2); \draw[zcoral!70,line width=.4pt,dashed] (0,5)--(-2,5);
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (2.5,0) {5}; \node[font=\zsf\tiny,text=zazul,anchor=west] at (5,1) {2};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (0,2.5) {5}; \node[font=\zsf\tiny,text=zcoral,anchor=south] at (-1,5) {2};
+  \draw[zambar,line width=.5pt] (21.8:1) arc (21.8:111.8:1); \node[font=\zsf\tiny,text=zambar!80!black] at (66.8:1.6) {$90^\circ$};
+  \fill[zazul] (5,2) circle (1.3pt); \node[font=\zsf\tiny\bfseries,text=zazul,anchor=south west] at (5,2) {$B$};
+  \fill[zcoral] (-2,5) circle (1.3pt); \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=south east] at (-2,5) {$B'$};
+\end{tikzpicture}}{Al girar $90^\circ$, el triángulo de catetos $5$ y $2$ se acuesta de otra forma: el cateto horizontal pasa a ser vertical.}
+
+\noindent La regla de $90^\circ$ se ve en la figura 11.1.3: el punto $B(5, 2)$ está $5$ a la derecha y $2$ arriba; al girar un
+cuarto de vuelta, ese mismo triángulo queda de pie, y el punto termina $2$ a la izquierda y $5$ arriba: $(-2, 5)$. La media
+vuelta es girar $90^\circ$ dos veces: $(x, y) \to (-y, x) \to (-x, -y)$.
+
+\begin{ejemplo}{Tres giros de un punto}
+Gire el punto $B(5, 2)$ alrededor del origen $90^\circ$ en contra del reloj, $180^\circ$ y $90^\circ$ a favor del reloj.
+Compruebe que la distancia al origen no cambia.
+
+\solucion Con la propiedad 11.1.2: $(-2, 5)$, $(-5, -2)$ y $(2, -5)$. La distancia de $B$ al origen es
+$\sqrt{5^2 + 2^2} = \sqrt{29}$, y la de cada imagen también: en las cuatro aparecen los mismos números, $5$ y $2$, con otro
+orden o signo. \fin
+\end{ejemplo}
+
+Cuando el centro no es el origen, se hace en tres pasos: se mira el punto \emph{desde el centro}, se gira y se vuelve a sumar
+el centro.
+
+\begin{ejemplo}{Girar alrededor de otro punto}
+Gire el punto $A(4, 3)$ un ángulo de $90^\circ$, en contra del reloj, alrededor del centro $C(1, 1)$.
+
+\solucion Desde $C$, el punto $A$ está en $(4 - 1,\; 3 - 1) = (3, 2)$: $3$ a la derecha y $2$ arriba. Girando $90^\circ$,
+eso pasa a $(-2, 3)$. Se vuelve a sumar el centro:
+\[ A' = (1 + (-2),\; 1 + 3) = (-1, 4) . \]
+Si se aplica la regla sin restar el centro se obtiene $(-3, 4)$, que es el giro alrededor del origen, no alrededor de $C$. \fin
+\end{ejemplo}
+
+\tema{Ampliar y reducir: la homotecia} Una fotocopiadora que amplía al $150\,\%$ no mueve el dibujo: lo agranda desde un punto,
+estirando todas las distancias por el mismo factor.
+
+\begin{definicion}{Homotecia}
+La \textbf{homotecia} de centro $O$ y factor $k$ lleva cada punto $A$ a un punto $A'$ sobre la recta $OA$, con
+$OA' = |k| \cdot OA$. Si el centro es el origen,
+\[ (x, y) \;\longmapsto\; (kx,\; ky) . \]
+Si $|k| > 1$ amplía; si $|k| < 1$, reduce. Si $k$ es negativo, la imagen queda al otro lado del centro.
+\end{definicion}
+
+\begin{propiedad}{Lo que hace una homotecia de factor $k$}
+Conserva los ángulos, la forma y el paralelismo. Multiplica las longitudes (lados, perímetros) por $|k|$, las áreas por $k^2$
+y, en el espacio, los volúmenes por $|k|^3$.
+\end{propiedad}
+
+\noindent El área se multiplica por $k^2$ porque se multiplican \emph{dos} medidas: un rectángulo de $b \times h$ pasa a
+$kb \times kh$, con área $k^2\,bh$.
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \foreach \x in {0,...,7}{\draw[zlinea,line width=.2pt] (\x,0)--(\x,4);}
+  \foreach \y in {0,...,4}{\draw[zlinea,line width=.2pt] (0,\y)--(7,\y);}
+  \draw[zgris,line width=.4pt,dashed] (0,0)--(7,3.5) (0,0)--(0,4) (0,0)--(7,0);
+  \fill[zcoral!18] (0,0) rectangle (6,3); \draw[zcoral,line width=.7pt] (0,0) rectangle (6,3);
+  \fill[zazul!30] (0,0) rectangle (4,2); \draw[zazul,line width=.7pt] (0,0) rectangle (4,2);
+  \fill[znoche] (0,0) circle (1.3pt); \node[font=\zsf\tiny,text=znoche,anchor=north east] at (0,0) {$O$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south west] at (4,2) {$(4,2)$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (6,3) {$(6,3)$};
+\end{tikzpicture}}{Homotecia de centro $O$ y factor $1.5$. Cada vértice se aleja de $O$ por su propia recta.}
+
+\begin{ejemplo}{Ampliar un rectángulo}
+El rectángulo de vértices $(0, 0)$, $(4, 0)$, $(4, 2)$ y $(0, 2)$ se amplía con una homotecia de centro en el origen y factor
+$1.5$. Halle la imagen, su perímetro y su área.
+
+\solucion Cada coordenada se multiplica por $1.5$: $(0, 0)$, $(6, 0)$, $(6, 3)$ y $(0, 3)$ (figura 11.1.4). El perímetro pasa
+de $12$ a $18$, es decir, se multiplica por $1.5$; el área pasa de $8$ a $18$, es decir, se multiplica por $1.5^2 = 2.25$.
+Observe que el vértice que estaba en el centro, $(0, 0)$, no se mueve. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Del diseño al mural}
+Un diseño de $50$~cm$^2$ se convierte en un mural de $2$~m$^2$ mediante una homotecia. ¿Cuál es el factor? Si un lado del
+diseño mide $8$~cm, ¿cuánto mide en el mural?
+
+\solucion Primero las mismas unidades: $2$~m$^2 = 20\,000$~cm$^2$. El área se multiplicó por $\frac{20\,000}{50} = 400 = k^2$,
+así que $k = 20$. El lado mide $8 \cdot 20 = 160$~cm. Quien toma $400$ como factor de los lados obtendría un lado de $32$~m,
+un mural del tamaño de un edificio. \fin
+\end{ejemplo}
+
+\tema{Dos movimientos seguidos} Cuando se hacen dos movimientos, se aplica el primero y, a su resultado, el segundo. El orden
+importa.
+
+\begin{ejemplo}{El orden cambia el resultado}
+Al punto $(1, 4)$ se le aplican una reflexión en el eje $y$ y una traslación de $3$ unidades a la derecha. Halle el resultado
+si se hacen en ese orden y si se hacen en el orden contrario.
+
+\solucion Reflexión y luego traslación: $(1, 4) \to (-1, 4) \to (2, 4)$. Traslación y luego reflexión:
+$(1, 4) \to (4, 4) \to (-4, 4)$. Los resultados son distintos: la reflexión cambia el signo de lo que encuentre, y en el
+segundo caso encuentra la $x$ ya trasladada. \fin
+\end{ejemplo}
+
+\tema{¿Qué movimiento fue?} El examen suele dar una figura y su imagen y preguntar qué transformación se hizo. La regla de oro
+es comprobarla con \emph{todos} los vértices.
+
+\begin{ejemplo}{Identificar el movimiento}
+El triángulo de vértices $(2, 1)$, $(5, 1)$ y $(2, 3)$ se transforma en el de vértices $(-1, 2)$, $(-1, 5)$ y $(-3, 2)$,
+en ese orden. ¿Qué movimiento se hizo?
+
+\solucion Mirando solo el primer vértice, $(2, 1) \to (-1, 2)$ podría ser una traslación según $(-3, 1)$; pero esa traslación
+llevaría $(5, 1)$ a $(2, 2)$, y la imagen es $(-1, 5)$. Se prueba la rotación de $90^\circ$, $(x, y) \to (-y, x)$:
+\[ (2, 1) \to (-1, 2), \qquad (5, 1) \to (-1, 5), \qquad (2, 3) \to (-3, 2) . \]
+Los tres cumplen: es una rotación de $90^\circ$ en contra del reloj alrededor del origen. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo reconocer un movimiento por las coordenadas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Si a todas las $x$ se les suma lo mismo y a todas las $y$ también: traslación.
+  \item Si una coordenada cambia de signo y la otra no: reflexión en un eje.
+  \item Si las coordenadas se intercambian (con o sin un cambio de signo): reflexión en $y = x$ o rotación de $90^\circ$.
+  \item Si las dos cambian de signo: rotación de $180^\circ$.
+  \item Si las dos se multiplican por el mismo número: homotecia con centro en el origen.
+  \item Compruebe la regla con todos los vértices antes de responder.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La traslación y la rotación conservan la orientación; la reflexión la invierte. Por eso ninguna rotación convierte una
+    mano derecha en una izquierda.
+  \item Reflejar dos veces en la misma recta deja todo como estaba. Reflejar en el eje $x$ y luego en el eje $y$ equivale a
+    una media vuelta.
+  \item La homotecia de factor $-1$ con centro en el origen es lo mismo que la rotación de $180^\circ$.
+  \item En una homotecia, el factor de las áreas es el cuadrado del de los lados: un factor $3$ multiplica el área por $9$,
+    no por $3$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+El cuadrilátero de vértices $A(1, 2)$, $B(4, 2)$, $C(4, 4)$ y $D(1, 4)$ se transforma en el de vértices $A'(2, 4)$,
+$B'(8, 4)$, $C'(8, 8)$ y $D'(2, 8)$. La transformación es
+\par\vspace{2mm}
+\opc{A}{una traslación según el vector $(1, 2)$.}
+\opc{B}{una rotación de $90^\circ$ alrededor del origen.}
+\opc{C}{una homotecia de centro en el origen y factor $2$.}
+\opc{D}{una homotecia de centro en el origen y factor $4$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Cada coordenada de cada vértice se duplica: $(4, 2) \to (8, 4)$, $(4, 4) \to (8, 8)$\dots}
+\trampa{zcoral}{\textbf{A} solo sirve para $A$: esa traslación llevaría $B(4, 2)$ a $(5, 4)$, no a $(8, 4)$.}
+\trampa{zcoral}{\textbf{B}: un giro de $90^\circ$ llevaría $A(1, 2)$ a $(-2, 1)$ y no cambiaría el tamaño.}
+\trampa{zcoral}{\textbf{D} confunde el factor de los lados con el de las áreas: el área sí se multiplicó por $4$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la imagen del punto. Los giros son alrededor del origen.}
+\begin{probs}
+  \item $(-3, 4)$ trasladado según $(6, -1)$. \res{$(3, 3)$.}
+  \item $(2, -7)$ reflejado en el eje $x$. \res{$(2, 7)$.}
+  \item $(-6, -1)$ reflejado en el eje $y$. \res{$(6, -1)$.}
+  \item $(3, 8)$ girado $90^\circ$ en contra del reloj. \res{$(-8, 3)$.}
+  \item $(-2, 6)$ girado $180^\circ$. \res{$(2, -6)$.}
+  \item $(7, -3)$ girado $90^\circ$ a favor del reloj. \res{$(-3, -7)$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 use una homotecia con centro en el origen.}
+\begin{probs}
+  \item Imagen de $(4, -6)$ con factor $\frac{1}{2}$. \res{$(2, -3)$.}
+  \item Imagen de $(-1, 3)$ con factor $4$. \res{$(-4, 12)$.}
+  \item Un triángulo de área $9$~cm$^2$ se amplía con factor $3$. ¿Cuál es el área nueva? \res{$81$~cm$^2$.}
+  \item Un cubo de volumen $5$~cm$^3$ se amplía con factor $2$. ¿Cuál es el volumen nuevo? \res{$40$~cm$^3$.}
+\end{probs}
+\grupo{En los problemas 11 a 14 diga qué movimiento lleva $(5, 2)$ a cada punto (los giros y la homotecia, con centro en el origen).}
+\begin{probs}
+  \item $(5, -2)$ \res{Reflexión en el eje $x$.}
+  \item $(-2, 5)$ \res{Rotación de $90^\circ$ en contra del reloj.}
+  \item $(1, 6)$ \res{Traslación según $(-4, 4)$.}
+  \item $(-10, -4)$ \res{Homotecia de factor $-2$.}
+\end{probs}
+\grupo{En los problemas 15 a 18 aplique los movimientos en el orden dado.}
+\begin{probs}
+  \item $(2, 3)$: reflexión en el eje $y$ y luego traslación de $4$ hacia abajo. \res{$(-2, 3) \to (-2, -1)$.}
+  \item $(-1, 5)$: rotación de $90^\circ$ en contra del reloj y luego reflexión en el eje $x$. \res{$(-5, -1) \to (-5, 1)$.}
+  \item $(4, -2)$: homotecia de factor $2$ y luego traslación según $(-3, 5)$. \res{$(8, -4) \to (5, 1)$.}
+  \item ¿A qué movimiento equivale reflejar en el eje $x$ y después en el eje $y$? \res{A la rotación de $180^\circ$:
+    $(x, y) \to (x, -y) \to (-x, -y)$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un mapa a escala $1 : 50\,000$ un parque es un rectángulo de $3$~cm por $2$~cm. ¿Cuál es su área real en km$^2$?
+    \res{$1.5$~km por $1$~km: $1.5$~km$^2$.}
+  \item Un proyector amplía una diapositiva de $20$~cm por $15$~cm con factor $12$. ¿Qué tamaño tiene la imagen? ¿Cuántas
+    veces es más grande su área? \res{$2.4$~m por $1.8$~m; el área es $144$ veces mayor.}
+  \item Un brazo robótico gira una pieza que está en $(6, 1)$ un ángulo de $90^\circ$ en contra del reloj, alrededor de su base
+    en $(2, 1)$. ¿Dónde queda la pieza? \res{Desde la base está en $(4, 0)$; girada, en $(0, 4)$: queda en $(2, 5)$.}
+  \item Una baldosa triangular de vértices $(0, 0)$, $(2, 0)$ y $(0, 2)$ se refleja en la recta $x = 3$. Halle la imagen.
+    \res{$(6, 0)$, $(4, 0)$ y $(6, 2)$.}
+  \item Una foto de $8$~cm por $12$~cm se reduce al $75\,\%$. ¿Qué medidas tiene y qué porcentaje del área original conserva?
+    \res{$6$~cm por $9$~cm; $\frac{54}{96} = 56.25\,\%$ del área.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Al reflejar el punto $(-4, 7)$ en el eje $y$ se obtiene
+    \abcd{$(-4, -7)$}{$(4, 7)$}{$(4, -7)$}{$(7, -4)$} \res{B. Cambia el signo de la $x$.}
+  \item Una figura de perímetro $18$ se amplía con una homotecia de factor $3$. Su nuevo perímetro es
+    \abcd{$162$}{$21$}{$6$}{$54$} \res{D. Las longitudes se multiplican por $3$; el $162$ sería multiplicar por $9$, como las áreas.}
+  \item En una rotación siempre se conservan
+    \abcd{las longitudes y la orientación}{solo los ángulos}{las coordenadas de los puntos}{la posición de la figura}
+    \res{A. Es un movimiento rígido que no invierte la figura.}
+  \item Una traslación lleva $(2, -3)$ a $(-1, 1)$. Su vector es
+    \abcd{$(3, -4)$}{$(1, -2)$}{$(-3, 4)$}{$(-1, 1)$} \res{C. Imagen menos original: $(-1 - 2,\; 1 + 3)$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una homotecia de factor $2$ no es un movimiento rígido? \res{Porque no conserva las distancias: las duplica.}
+  \item ¿Qué puntos quedan fijos en una rotación de $90^\circ$? ¿Y en una traslación según $(1, 0)$?
+  \item Si al reflejar un punto en el eje $x$ se obtiene el mismo punto, ¿dónde está el punto? \res{Sobre el eje $x$: su
+    $y$ es $0$, y $-0 = 0$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Vistas y desarrollos planos}
+\begin{entrada}
+\begin{repaso}
+  \item Área de rectángulos, triángulos y círculos (secciones 4.1 y 4.2).
+  \item Volumen de prismas (sección 4.3).
+  \item Longitud de la circunferencia: $2\pi r$.
+\end{repaso}
+\introduccion Un carpintero recibe el plano de un mueble: tres dibujos planos, uno de frente, uno de lado y uno desde arriba.
+Con ellos tiene que imaginar el mueble entero y construirlo. Al revés, la fábrica de cajas corta un cartón plano que, doblado,
+se convierte en una caja. Pasar de lo plano a lo sólido y del sólido a lo plano es la habilidad de esta sección.
+\begin{center}\itshape ¿Qué se ve de un cuerpo desde cada lado, y cómo se desdobla?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 11.2 de Matemáticas. En la app tocas vistas, doblas moldes y buscas caras opuestas; aquí están la fórmula
+de Euler, las reglas de los moldes y el área de los desarrollos.}
+
+\tema{Caras, aristas y vértices} Un \textbf{poliedro} es un cuerpo limitado por caras planas que son polígonos. Las
+\textbf{caras} son esos polígonos; las \textbf{aristas}, los segmentos donde se juntan dos caras; los \textbf{vértices}, las
+esquinas donde se juntan tres o más aristas (figura 11.2.1).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \a/\n in {90/a,162/b,234/c,306/d,18/e}{\coordinate (B\n) at ({11*cos(\a)},{4*sin(\a)}); \coordinate (T\n) at ({11*cos(\a)},{4*sin(\a)+16});}
+  \fill[zazul!12] (Tc)--(Td)--(Bd)--(Bc)--cycle; \fill[zazul!22] (Ta)--(Tb)--(Tc)--(Td)--(Te)--cycle;
+  \draw[zazul,line width=.4pt,dashed] (Be)--(Ba)--(Bb) (Ba)--(Ta);
+  \draw[zazul,line width=.7pt] (Bb)--(Bc)--(Bd)--(Be) (Ta)--(Tb)--(Tc)--(Td)--(Te)--cycle;
+  \draw[zazul,line width=.7pt] (Bb)--(Tb) (Bc)--(Tc) (Bd)--(Td) (Be)--(Te);
+  \draw[zcoral,line width=1.1pt] (Bd)--(Td);
+  \fill[zverde] (Te) circle (.9);
+  \node[font=\zsf\tiny,text=zazul!70!black] at (0,9) {cara};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (8,4) {arista};
+  \node[font=\zsf\tiny,text=zverde!70!black,anchor=west] at (11.5,18) {vértice};
+\end{tikzpicture}}{Prisma pentagonal: $7$ caras, $15$ aristas y $10$ vértices. Las líneas punteadas son las aristas que no se ven.}
+
+\begin{propiedad}{Fórmula de Euler}
+En todo poliedro convexo, si $C$ es el número de caras, $A$ el de aristas y $V$ el de vértices,
+\[ C - A + V = 2 . \]
+\end{propiedad}
+
+\begin{ejemplo}{Contar y comprobar}
+Cuente las caras, las aristas y los vértices de un prisma de base pentagonal y de una pirámide de base hexagonal, y compruebe
+la fórmula de Euler.
+
+\solucion \textit{Prisma pentagonal.} Tiene dos bases y una cara lateral por cada lado de la base: $C = 2 + 5 = 7$. Cada
+base tiene $5$ aristas y hay $5$ aristas verticales: $A = 15$. Cada base tiene $5$ vértices: $V = 10$. Entonces
+$7 - 15 + 10 = 2$. \textit{Pirámide hexagonal.} Una base y $6$ triángulos: $C = 7$; $6$ aristas en la base y $6$ que suben a
+la punta: $A = 12$; $6$ vértices en la base y la punta: $V = 7$. Entonces $7 - 12 + 7 = 2$.
+
+En general, un prisma cuya base tiene $n$ lados tiene $n + 2$ caras, $3n$ aristas y $2n$ vértices; una pirámide, $n + 1$
+caras, $2n$ aristas y $n + 1$ vértices. \fin
+\end{ejemplo}
+
+\tema{Las vistas} Una \textbf{vista} es el dibujo plano de lo que se ve de un cuerpo mirándolo de frente a uno de sus lados:
+la \textbf{vista frontal} (de frente), la \textbf{vista lateral} (de lado) y la \textbf{vista superior} o planta (desde
+arriba). En una vista no hay profundidad: lo que está detrás de algo más alto no se ve.
+
+Los cuerpos hechos de cubos iguales se describen con un \textbf{plano de alturas}: el dibujo desde arriba, con un número en
+cada casilla que dice cuántos cubos hay apilados ahí. El frente es el borde de abajo del plano.
+
+\begin{propiedad}{Vistas de un plano de alturas}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item De frente, cada columna se ve tan alta como su torre más alta.
+  \item Desde la izquierda, cada fila se ve tan alta como su torre más alta; la fila de atrás queda a la izquierda del dibujo.
+  \item Desde arriba se ve un cuadrado por cada casilla que tiene al menos un cubo.
+  \item El número total de cubos es la suma de todos los números del plano, también los de cubos que no se ven.
+\end{itemize}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \foreach \c/\r/\v in {0/2/3,1/2/1,2/2/2,0/1/2,1/1/2,2/1/0,0/0/1,1/0/0,2/0/1}{%
+    \ifnum\v>0 \fill[zazul!\the\numexpr 8*\v\relax] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\v};\fi
+    \draw[zazul,line width=.5pt] (\c,\r) rectangle ++(1,1);}
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (1.5,-.05) {frente};
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (1.5,3.05) {plano de alturas};
+  \begin{scope}[shift={(4.2,0)},x=4mm,y=4mm]
+    \foreach \c/\h in {0/3,1/2,2/2}{\foreach \k in {1,...,\h}{\fill[zcoral!22] (\c,\k-1) rectangle ++(1,1); \draw[zcoral,line width=.5pt] (\c,\k-1) rectangle ++(1,1);}}
+    \node[font=\zsf\tiny,text=zgris,anchor=north] at (1.5,-.1) {de frente};
+  \end{scope}
+\end{tikzpicture}}{El plano del ejemplo 2 y su vista de frente: en cada columna manda la torre más alta.}
+
+\begin{ejemplo}{Leer un plano de alturas}
+Un cuerpo de cubos tiene este plano de alturas (fila de atrás arriba): atrás $3, 1, 2$; en medio $2, 2, 0$; adelante
+$1, 0, 1$. Halle la vista de frente, la vista desde la izquierda, cuántos cuadrados tiene la vista desde arriba y cuántos
+cubos hay.
+
+\solucion \textit{De frente} (columnas de izquierda a derecha): la más alta de cada columna es $\max(3, 2, 1) = 3$,
+$\max(1, 2, 0) = 2$ y $\max(2, 0, 1) = 2$: se ven torres de $3$, $2$ y $2$ (figura 11.2.2). \textit{Desde la izquierda}
+(filas de atrás hacia adelante): $3$, $2$ y $1$. \textit{Desde arriba}: hay cubos en $7$ de las $9$ casillas. \textit{Total}:
+$3 + 1 + 2 + 2 + 2 + 0 + 1 + 0 + 1 = 12$ cubos. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Dos vistas, varios cuerpos}
+Un cuerpo de cubos ocupa un plano de $2 \times 2$ casillas. De frente se ven columnas de $2$ y $3$ (izquierda y derecha); desde
+la izquierda, filas de $3$ (atrás) y $1$ (adelante). ¿Cuál es el mayor número de cubos que puede tener? ¿Y el menor?
+
+\solucion \textit{Máximo.} Cada torre puede subir hasta la menor de las dos alturas que la limitan, la de su columna y la de
+su fila: atrás, $\min(2, 3) = 2$ y $\min(3, 3) = 3$; adelante, $\min(2, 1) = 1$ y $\min(3, 1) = 1$. Total: $2 + 3 + 1 + 1 = 7$.
+\textit{Mínimo.} Hace falta una torre de $3$, y solo cabe atrás a la derecha; hace falta una de $2$ en la columna izquierda, y
+solo cabe atrás, porque adelante el tope es $1$; y la fila de adelante necesita al menos un cubo. Total: $3 + 2 + 1 = 6$.
+Las mismas dos vistas corresponden a cuerpos distintos. \fin
+\end{ejemplo}
+
+\tema{Desarrollos planos} El \textbf{desarrollo plano} (o molde) de un cuerpo es la figura que se obtiene al cortarlo por
+algunas aristas y abrirlo sobre el plano, sin que las caras se superpongan. Al doblarlo se vuelve a armar el cuerpo.
+
+Un cubo tiene $11$ desarrollos distintos, todos de seis cuadrados. Pero no toda figura de seis cuadrados es un desarrollo del
+cubo (figura 11.2.3).
+
+\figura{\begin{tikzpicture}[x=5mm,y=5mm]
+  \begin{scope}
+    \foreach \c/\r in {1/2,0/1,1/1,2/1,3/1,1/0}{\fill[zazul!15] (\c,\r) rectangle ++(1,1); \draw[zazul,line width=.6pt] (\c,\r) rectangle ++(1,1);}
+    \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (2,-.6) {(a)};
+  \end{scope}
+  \begin{scope}[shift={(6,.5)}]
+    \foreach \c/\r in {0/0,1/0,2/0,0/1,1/1,2/1}{\fill[zcoral!15] (\c,\r) rectangle ++(1,1); \draw[zcoral,line width=.6pt] (\c,\r) rectangle ++(1,1);}
+    \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (1.5,-1.1) {(b)};
+  \end{scope}
+  \begin{scope}[shift={(11,0)}]
+    \foreach \c/\r/\t in {0/2/a,1/2/b,1/1/c,2/1/d,2/0/e,3/0/f}{\fill[zverde!15] (\c,\r) rectangle ++(1,1); \draw[zverde!70!black,line width=.6pt] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\t};}
+    \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (2,-.6) {(c)};
+  \end{scope}
+  \begin{scope}[shift={(17,.5)}]
+    \foreach \c/\r in {0/1,2/1,0/0,1/0,2/0,3/0}{\fill[zambar!15] (\c,\r) rectangle ++(1,1); \draw[zambar,line width=.6pt] (\c,\r) rectangle ++(1,1);}
+    \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (2,-1.1) {(d)};
+  \end{scope}
+\end{tikzpicture}}{Cuatro figuras de seis cuadrados. Solo (a) y (c) se doblan en un cubo.}
+
+\begin{propiedad}{Reglas de los moldes del cubo}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Un molde del cubo no tiene cinco cuadrados en fila ni un bloque de $2 \times 2$ cuadrados.
+  \item En una fila (o columna) de tres cuadrados seguidos, el primero y el tercero quedan en caras \textbf{opuestas}.
+  \item En una «Z» de cuatro cuadrados (dos pasos en la misma dirección separados por un escalón), los dos extremos quedan en
+    caras opuestas.
+\end{itemize}
+\end{propiedad}
+
+\noindent La primera regla se entiende al doblar: una fila de cuadrados se enrolla alrededor del cubo y da la vuelta completa
+con cuatro; el quinto caería encima del primero. Y cuatro cuadrados en bloque se juntan en una esquina y no pueden cerrarse.
+
+\begin{ejemplo}{¿Cuáles cierran?}
+Decida cuáles figuras de la figura 11.2.3 son desarrollos del cubo.
+
+\solucion (a) Es la cruz: cuatro cuadrados en fila que dan la vuelta y una tapa a cada lado. Cierra. (b) Tiene un bloque de
+$2 \times 2$ (en realidad, dos): no cierra. (c) Es la escalera: cierra, como se comprueba doblando o con las caras opuestas
+del ejemplo siguiente. (d) Tiene cuatro en fila con las dos tapas del mismo lado, sobre el primero y el tercero: al
+enrollar la fila, los cuadrados $1$ y $3$ quedan opuestos, y sus dos tapas caen las dos arriba. Queda un hueco abajo y no
+cierra. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Caras opuestas en la escalera}
+En el molde (c) de la figura 11.2.3, ¿qué letra queda opuesta a cada una?
+
+\solucion $a$, $b$, $c$, $d$ forman una Z: a la derecha, abajo y a la derecha. Por la propiedad 11.2.3, $a$ es opuesta a
+$d$. Del mismo modo $c$, $d$, $e$, $f$ forman otra Z: $c$ es opuesta a $f$. Quedan $b$ y $e$, que también son opuestas (y
+también forman una Z: $b$, $c$, $d$, $e$). Las parejas son $a$--$d$, $b$--$e$ y $c$--$f$. \fin
+\end{ejemplo}
+
+\tema{Otros cuerpos} Cada cuerpo tiene su molde:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item un \textbf{prisma} de base de $n$ lados: dos bases iguales y $n$ rectángulos;
+  \item una \textbf{pirámide} de base de $n$ lados: una base y $n$ triángulos;
+  \item un \textbf{cilindro}: dos círculos y un rectángulo que da la vuelta, cuyo largo es la longitud de la circunferencia;
+  \item un \textbf{cono}: un círculo y un sector circular.
+\end{itemize}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zazul,line width=.6pt] (0,0) ellipse (6 and 2); \draw[zazul,line width=.6pt] (-6,0)--(-6,14) (6,0)--(6,14);
+  \fill[zazul!15] (0,14) ellipse (6 and 2); \draw[zazul,line width=.6pt] (0,14) ellipse (6 and 2);
+  \draw[zcoral,line width=.5pt] (0,14)--(6,14); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (3,14) {$r$};
+  \begin{scope}[shift={(12,0)}]
+    \fill[zverde!12] (0,2) rectangle (25.1,10); \draw[zverde!70!black,line width=.6pt] (0,2) rectangle (25.1,10);
+    \draw[zazul,line width=.6pt] (6,14) circle (4); \draw[zazul,line width=.6pt] (6,-2) circle (4);
+    \node[font=\zsf\tiny,text=zverde!60!black] at (12.5,6) {$2\pi r$};
+    \node[font=\zsf\tiny,text=zverde!60!black,anchor=west] at (25.3,6) {$h$};
+  \end{scope}
+\end{tikzpicture}}{El cilindro y su molde. El rectángulo envuelve la tapa: su largo es la circunferencia $2\pi r$, no el diámetro.}
+
+\begin{ejemplo}{El molde de una lata}
+Una lata cilíndrica tiene $4$~cm de radio y $10$~cm de altura. ¿Qué medidas tiene el rectángulo de su molde? ¿Cuánta lámina
+se necesita para hacerla, con sus dos tapas?
+
+\solucion El rectángulo mide de alto lo que la lata, $10$~cm, y de largo lo que mide el borde de la tapa:
+$2\pi r = 8\pi \approx 25.1$~cm (figura 11.2.4). Las áreas son: tapas $2 \cdot \pi \cdot 4^2 = 32\pi$ y rectángulo
+$8\pi \cdot 10 = 80\pi$. En total,
+\[ 32\pi + 80\pi = 112\pi \approx 351.9 \text{ cm}^2 . \]
+\fin
+\end{ejemplo}
+
+\begin{ejemplo}{El molde de una pirámide}
+Una pirámide tiene base cuadrada de $6$~cm de lado, y cada una de sus caras laterales es un triángulo de $5$~cm de altura.
+Describa su molde y halle su área total.
+
+\solucion El molde es un cuadrado de $6 \times 6$ con un triángulo pegado a cada lado. Área: $36 + 4 \cdot \frac{6 \cdot 5}{2}
+= 36 + 60 = 96$~cm$^2$. Observe que la altura de los triángulos ($5$~cm) no es la altura de la pirámide: la punta queda más
+baja, porque esos triángulos están inclinados. \fin
+\end{ejemplo}
+
+\tema{El cubo pintado} Hay una pregunta clásica que mezcla caras, aristas y vértices sin necesidad de dibujar cada cubito.
+
+\begin{ejemplo}{Cortar un cubo pintado}
+Un cubo de madera de $3 \times 3 \times 3$ se pinta por fuera y se corta en $27$ cubitos iguales. ¿Cuántos cubitos tienen
+tres caras pintadas? ¿Dos? ¿Una? ¿Ninguna?
+
+\solucion \textit{Tres caras}: los de las esquinas, uno por vértice: $8$. \textit{Dos caras}: los que están en una arista
+sin ser esquina: el del medio de cada una de las $12$ aristas, $12$. \textit{Una cara}: el del centro de cada una de las
+$6$ caras, $6$. \textit{Ninguna}: el del centro del cubo, $1$. Comprobación: $8 + 12 + 6 + 1 = 27$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo trabajar con vistas y moldes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Para cada vista, decida desde dónde se mira y qué queda a la izquierda y a la derecha del observador.
+  \item En un plano de alturas, cada vista toma el mayor número de cada columna o de cada fila; el total suma todos.
+  \item En un molde, busque filas de tres y zetas para hallar las caras opuestas; descarte los que tienen cinco en fila o un
+    bloque de $2 \times 2$.
+  \item En el molde de un cilindro, el largo del rectángulo es $2\pi r$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las vistas no siempre determinan el cuerpo: dos o más cuerpos distintos pueden tener las mismas vistas (ejemplo 3).
+  \item En una vista no se cuentan cubos: se ven alturas. Los cubos escondidos detrás de una torre más alta también cuentan en
+    el total.
+  \item Un cuerpo «redondo» se reconoce por sus vistas: el cilindro se ve como rectángulo de frente y círculo desde arriba; el
+    cono, como triángulo y círculo; la esfera, como círculo desde todos lados.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un sólido visto de frente es un rectángulo, visto de lado también es un rectángulo y visto desde arriba es un triángulo. El
+sólido puede ser
+\par\vspace{2mm}
+\opc{A}{una pirámide de base triangular.}
+\opc{B}{un cilindro.}
+\opc{C}{un cono.}
+\opc{D}{un prisma de base triangular, apoyado sobre una de sus bases.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} Desde arriba se ve la base, un triángulo; de frente y de lado se ven sus caras
+  rectangulares.}
+\trampa{zcoral}{\textbf{A}: la pirámide termina en punta; de frente se vería un triángulo.}
+\trampa{zcoral}{\textbf{B}: el cilindro se ve como círculo desde arriba.}
+\trampa{zcoral}{\textbf{C}: el cono se ve como triángulo de frente y como círculo desde arriba.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la fórmula de Euler o cuente.}
+\begin{probs}
+  \item ¿Cuántas caras, aristas y vértices tiene un prisma de base octagonal? \res{$10$ caras, $24$ aristas y $16$ vértices.}
+  \item ¿Y una pirámide de base pentagonal? \res{$6$ caras, $10$ aristas y $6$ vértices.}
+  \item ¿Y una pirámide de base triangular? \res{$4$ caras, $6$ aristas y $4$ vértices.}
+  \item Un poliedro tiene $12$ vértices y $30$ aristas. ¿Cuántas caras tiene? \res{$C = 2 - 12 + 30 = 20$.}
+  \item Un prisma tiene $21$ aristas. ¿Qué base tiene, y cuántas caras y vértices? \res{Base de $7$ lados ($3n = 21$); $9$
+    caras y $14$ vértices.}
+  \item ¿Puede un prisma tener $16$ aristas? \res{No: las aristas de un prisma son $3n$, y $16$ no es múltiplo de $3$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 use el plano de alturas (el frente es el borde de abajo).}
+{\centering\begin{tikzpicture}[x=5mm,y=5mm]
+  \foreach \c/\r/\v in {0/2/2,1/2/3,2/2/1,0/1/1,1/1/0,2/1/2,0/0/4,1/0/1,2/0/1}{%
+    \ifnum\v>0 \fill[zazul!\the\numexpr 7*\v\relax] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\v};\fi
+    \draw[zazul,line width=.5pt] (\c,\r) rectangle ++(1,1);}
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (1.5,-.05) {frente};
+\end{tikzpicture}\par}
+\begin{probs}
+  \item Dé las alturas de la vista de frente, de izquierda a derecha. \res{$4$, $3$ y $2$.}
+  \item Dé las alturas de la vista desde la izquierda, de atrás hacia adelante. \res{$3$, $2$ y $4$.}
+  \item ¿Cuántos cuadrados tiene la vista desde arriba? \res{$8$.}
+  \item ¿Cuántos cubos tiene el cuerpo? \res{$15$.}
+\end{probs}
+\grupo{En los problemas 11 a 14 describa el desarrollo plano.}
+\begin{probs}
+  \item De un prisma de base pentagonal. \res{$2$ pentágonos y $5$ rectángulos.}
+  \item De una pirámide de base hexagonal. \res{$1$ hexágono y $6$ triángulos.}
+  \item De un cilindro de $3$~cm de radio y $8$~cm de altura (dé las medidas del rectángulo). \res{$6\pi \approx 18.85$~cm
+    por $8$~cm, y dos círculos de radio $3$~cm.}
+  \item De un cono. \res{Un círculo y un sector circular.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use los moldes I, II y III.}
+{\centering\begin{tikzpicture}[x=4.2mm,y=4.2mm]
+  \foreach \c/\r/\t in {0/2/P,1/2/Q,1/1/R,2/1/S,3/1/T,3/0/U}{\draw[ztinta,line width=.5pt] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\t};}
+  \node[font=\zsf\scriptsize\bfseries,text=zazul] at (2,-.6) {I};
+  \begin{scope}[shift={(4.8,.5)}]
+    \foreach \c/\r/\t in {0/1/K,1/1/L,2/1/M,2/0/N,3/0/O,4/0/X}{\draw[ztinta,line width=.5pt] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\t};}
+    \node[font=\zsf\scriptsize\bfseries,text=zazul] at (2.5,-1.1) {II};
+  \end{scope}
+\end{tikzpicture}\par\vspace{1mm}
+\begin{tikzpicture}[x=4.2mm,y=4.2mm]
+  \foreach \c/\r/\t in {0/1/A,1/1/B,1/0/C,2/0/D,3/0/E,4/0/F}{\draw[ztinta,line width=.5pt] (\c,\r) rectangle ++(1,1); \node[font=\zsf\scriptsize,text=ztinta] at (\c+.5,\r+.5) {\t};}
+  \node[font=\zsf\scriptsize\bfseries,text=zazul] at (2.5,-.6) {III};
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuál de los tres moldes no se dobla en un cubo? \res{El III. La fila $C$, $D$, $E$, $F$ da la vuelta y $B$ es la tapa
+    de arriba; al doblar $A$ cae encima de $F$ y abajo queda un hueco.}
+  \item En el molde I, ¿qué cara queda opuesta a $P$? \res{$S$ (la Z $P$, $Q$, $R$, $S$).}
+  \item En el molde II, ¿qué cara queda opuesta a $L$? \res{$O$.}
+  \item En el molde I, ¿qué caras tocan a $R$? \res{Todas menos su opuesta, $T$: $P$, $Q$, $S$ y $U$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una caja sin tapa mide $30$~cm de largo, $20$~cm de ancho y $10$~cm de alto. ¿Cuánto cartón se necesita? \res{$600
+    + 2(300) + 2(200) = 1\,600$~cm$^2$.}
+  \item Un cubo de $4 \times 4 \times 4$ se pinta por fuera y se corta en $64$ cubitos. ¿Cuántos tienen exactamente dos caras
+    pintadas? ¿Cuántos ninguna? \res{$12 \cdot 2 = 24$ con dos caras; $2^3 = 8$ sin pintar.}
+  \item Una etiqueta cubre toda la cara curva de una lata de $7$~cm de diámetro y $12$~cm de alto. ¿Qué largo tiene y cuál es
+    su área? \res{$7\pi \approx 22$~cm de largo; $84\pi \approx 263.9$~cm$^2$.}
+  \item Una carpa tiene forma de pirámide de base cuadrada de $4$~m de lado; cada cara lateral es un triángulo de $3$~m de
+    altura. ¿Cuánta lona lleva, sin el piso? \res{$4 \cdot \frac{4 \cdot 3}{2} = 24$~m$^2$.}
+  \item Un cuerpo de cubos en un plano de $3 \times 3$ se ve de frente con columnas de $1$, $2$ y $3$, y desde la izquierda con
+    filas de $3$, $2$ y $1$ (de atrás hacia adelante). ¿Cuántos cubos puede tener como máximo? \res{Cada torre es el menor
+    de sus dos topes: $(1 + 2 + 3) + (1 + 2 + 2) + (1 + 1 + 1) = 14$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un sólido se ve como triángulo de frente y de lado, y como cuadrado desde arriba. El sólido es
+    \abcd{un cono}{una pirámide de base cuadrada}{un prisma triangular}{un cubo} \res{B. La base cuadrada se ve desde arriba y las caras inclinadas, de frente y de lado.}
+  \item Un poliedro tiene $8$ caras y $12$ vértices. ¿Cuántas aristas tiene?
+    \abcd{$18$}{$20$}{$22$}{$16$} \res{A. $A = C + V - 2 = 18$, como el prisma hexagonal.}
+  \item El rectángulo del desarrollo de un cilindro de $5$~cm de radio y $9$~cm de altura mide
+    \abcd{$9$~cm por $5\pi$~cm}{$9$~cm por $10$~cm}{$9$~cm por $10\pi$~cm}{$5$~cm por $9$~cm}
+    \res{C. Su largo es la circunferencia: $2\pi \cdot 5 = 10\pi$.}
+  \item Un cubo de $3 \times 3 \times 3$ pintado por fuera se corta en $27$ cubitos. Los cubitos sin pintar son
+    \abcd{$0$}{$6$}{$8$}{$1$} \res{D. Solo el del centro.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item En el cuerpo de los problemas 7 a 10, ¿cuántos cubos se pueden quitar, como máximo, sin que cambie ninguna de las tres
+    vistas? \res{Uno. Hacen falta un $4$ (adelante a la izquierda), un $3$ (atrás en el medio), un $2$ (en medio a la
+    derecha) y al menos un cubo en las otras cinco casillas: $14$ cubos. Sobra uno de los dos de atrás a la izquierda.}
+  \item ¿Por qué un molde del cubo no puede tener cinco cuadrados en fila?
+  \item ¿Pueden dos cuerpos distintos tener las mismas tres vistas? Dé un ejemplo. \res{Sí. En el ejemplo 3, los cuerpos de
+    $6$ y de $7$ cubos tienen las mismas vistas de frente y de lado; con la misma planta también pasa (problema 28).}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Coordenadas cartesianas, polares y en 3D}
+\begin{entrada}
+\begin{repaso}
+  \item El teorema de Pitágoras (sección 6.2).
+  \item Seno y coseno de cualquier ángulo (sección 10.3).
+  \item Raíces cuadradas: $\sqrt{169} = 13$.
+\end{repaso}
+\introduccion Un dron de reparto sale de una bodega. Se le puede decir adónde ir de tres maneras: «$400$~m al este y $300$~m
+al norte», «$500$~m en la dirección que forma $37^\circ$ con el este» o, si el paquete va a un balcón, «$400$~m al este,
+$300$~m al norte y $20$~m de altura». Las tres describen un lugar con números. ¿Cómo se mide la distancia en cada caso, y cómo
+se pasa de una forma a otra? Esa es la pregunta de esta sección.
+\end{entrada}
+
+\enlaapp{Lección 11.3 de Matemáticas. En la app caminas en escalera, giras y das pasos, y mides en una caja; aquí están las
+fórmulas, las conversiones y los cuadrantes.}
+
+\tema{La distancia entre dos puntos} Para ir de un punto a otro en el plano se puede caminar en escalera: primero en
+horizontal y luego en vertical. Esos dos tramos y el camino recto forman un triángulo rectángulo.
+
+\begin{propiedad}{Distancia en el plano}
+La distancia entre $A(x_1, y_1)$ y $B(x_2, y_2)$ es
+\[ d(A, B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} . \]
+\end{propiedad}
+
+\noindent Los catetos del triángulo miden $|x_2 - x_1|$ y $|y_2 - y_1|$, y por Pitágoras la hipotenusa es la raíz de la suma
+de sus cuadrados. Como se eleva al cuadrado, el orden de la resta y los signos no importan.
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=3.4mm]
+  \foreach \x in {-4,...,6}{\draw[zlinea,line width=.2pt] (\x,-5)--(\x,3);}
+  \foreach \y in {-5,...,3}{\draw[zlinea,line width=.2pt] (-4,\y)--(6,\y);}
+  \draw[ztinta,line width=.45pt] (-4.3,0)--(6.3,0); \draw[ztinta,line width=.45pt] (0,-5.3)--(0,3.3);
+  \draw[zverde!70!black,line width=.6pt] (-3,2)--(-3,-4)--(5,-4);
+  \draw[zcoral,line width=.9pt] (-3,2)--(5,-4);
+  \fill[zazul] (-3,2) circle (1.3pt); \fill[zazul] (5,-4) circle (1.3pt);
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (-3,2) {$A(-3,2)$}; \node[font=\zsf\tiny,text=zazul,anchor=south west] at (5,-4) {$B$};
+  \node[font=\zsf\tiny,text=zverde!60!black,anchor=east] at (-3,-1) {$6$}; \node[font=\zsf\tiny,text=zverde!60!black,anchor=north] at (1,-4) {$8$};
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=south west] at (1,-1) {$10$};
+\end{tikzpicture}}{De $A(-3, 2)$ a $B(5, -4)$: $8$ en horizontal, $6$ en vertical y $10$ en línea recta.}
+
+\begin{ejemplo}{Distancia con negativos}
+Halle la distancia entre $A(-3, 2)$ y $B(5, -4)$.
+
+\solucion En horizontal: $5 - (-3) = 8$; en vertical: $-4 - 2 = -6$ (seis hacia abajo). Entonces
+\[ d = \sqrt{8^2 + (-6)^2} = \sqrt{64 + 36} = \sqrt{100} = 10 \]
+(figura 11.3.1). El error típico es restar mal con los negativos, $5 - 3 = 2$, o sumar los catetos, $8 + 6 = 14$, que es lo
+que se camina en escalera y no en línea recta. \fin
+\end{ejemplo}
+
+\tema{El punto medio} El punto medio de un segmento está a mitad de camino en horizontal y a mitad de camino en vertical:
+sus coordenadas son promedios.
+
+\begin{propiedad}{Punto medio}
+El punto medio del segmento de $A(x_1, y_1)$ a $B(x_2, y_2)$ es
+\[ M = \left( \frac{x_1 + x_2}{2},\; \frac{y_1 + y_2}{2} \right) . \]
+\end{propiedad}
+
+\begin{ejemplo}{El medio y el otro extremo}
+(a) Halle el punto medio de $A(-3, 2)$ y $B(5, -4)$. (b) El punto medio de un segmento es $M(4, 1)$ y uno de sus extremos es
+$P(1, -2)$. Halle el otro extremo.
+
+\solucion (a) $M = \left( \frac{-3 + 5}{2},\; \frac{2 + (-4)}{2} \right) = (1, -1)$. (b) De $P$ a $M$ se avanza $3$ en $x$ y
+$3$ en $y$; del medio al otro extremo se avanza lo mismo: $Q = (4 + 3,\; 1 + 3) = (7, 4)$. Con la fórmula:
+$\frac{1 + x}{2} = 4$ da $x = 7$ y $\frac{-2 + y}{2} = 1$ da $y = 4$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Qué triángulo es?}
+Los vértices de un triángulo son $A(1, 1)$, $B(4, 5)$ y $C(8, 2)$. ¿Es rectángulo? ¿Es isósceles? Halle su perímetro y su
+área.
+
+\solucion Los lados: $AB = \sqrt{3^2 + 4^2} = 5$, $BC = \sqrt{4^2 + (-3)^2} = 5$ y $AC = \sqrt{7^2 + 1^2} = \sqrt{50}$.
+Tiene dos lados iguales: es isósceles. Además $AB^2 + BC^2 = 25 + 25 = 50 = AC^2$, así que por el recíproco de Pitágoras es
+rectángulo, con el ángulo recto en $B$. El perímetro es $10 + \sqrt{50} \approx 17.07$, y el área, con los catetos como base
+y altura, $\frac{5 \cdot 5}{2} = 12.5$. \fin
+\end{ejemplo}
+
+\tema{Coordenadas polares} Otra forma de llegar a un punto desde el origen es girar y caminar: girar un ángulo desde la
+dirección del eje $x$ positivo, en contra del reloj, y avanzar cierta distancia.
+
+\begin{definicion}{Coordenadas polares}
+Un punto tiene \textbf{coordenadas polares} $(r;\, \theta)$ si está a distancia $r$ del origen y el segmento que lo une con el
+origen forma un ángulo $\theta$ con el eje $x$ positivo, medido en contra de las manecillas del reloj. Las cartesianas y las
+polares se relacionan así:
+\[ x = r\cos\theta, \qquad y = r\operatorname{sen}\theta, \qquad r = \sqrt{x^2 + y^2} . \]
+\end{definicion}
+
+Para pasar de cartesianas a polares, el ángulo se halla mirando el cuadrante y el \emph{ángulo de referencia}, el agudo que
+forma el segmento con el eje $x$. Estos valores aparecen todo el tiempo:
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccc@{}}\toprule
+$\theta$ & $30^\circ$ & $45^\circ$ & $60^\circ$ \\ \midrule
+$\operatorname{sen}\theta$ & $0.5$ & $\approx 0.707$ & $\approx 0.866$ \\
+$\cos\theta$ & $\approx 0.866$ & $\approx 0.707$ & $0.5$ \\ \bottomrule
+\end{tabular}\end{center}
+En el segundo cuadrante ($90^\circ$ a $180^\circ$) la $x$ es negativa; en el tercero ($180^\circ$ a $270^\circ$), las dos;
+en el cuarto ($270^\circ$ a $360^\circ$), la $y$.
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=3.2mm]
+  \draw[zlinea,line width=.4pt] (0,0) circle (8);
+  \draw[ztinta,line width=.45pt] (-8.8,0)--(8.8,0); \draw[ztinta,line width=.45pt] (0,-1.5)--(0,8.8);
+  \draw[zambar,line width=.6pt] (2,0) arc (0:120:2); \node[font=\zsf\tiny,text=zambar!80!black] at (60:3.1) {$120^\circ$};
+  \draw[zcoral,line width=.9pt] (0,0)--(120:8); \fill[zcoral] (120:8) circle (1.4pt);
+  \draw[zazul,line width=.45pt,dashed] (120:8)--(-4,0);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (120:8) {$(8;\,120^\circ)$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north east] at (120:4.4) {$8$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (-4,0) {$-4$};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (-4,3.4) {$6.93$};
+\end{tikzpicture}}{El punto $(8;\,120^\circ)$: ocho pasos girando $120^\circ$. Queda $4$ a la izquierda y cerca de $6.93$ arriba.}
+
+\begin{ejemplo}{De polares a cartesianas}
+Pase a cartesianas el punto $(8;\, 120^\circ)$.
+
+\solucion $x = 8\cos 120^\circ$ y $y = 8\operatorname{sen}120^\circ$. El ángulo $120^\circ$ está en el segundo cuadrante, a
+$60^\circ$ del eje $x$ negativo: $\cos 120^\circ = -0.5$ y $\operatorname{sen}120^\circ \approx 0.866$. Entonces
+\[ x = 8(-0.5) = -4, \qquad y \approx 8(0.866) \approx 6.93 \]
+(figura 11.3.2). El punto es $(-4,\; 4\sqrt{3}) \approx (-4,\; 6.93)$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{De cartesianas a polares}
+Pase a polares los puntos (a) $(-5, -5)$ y (b) $(2, -2\sqrt{3})$.
+
+\solucion (a) $r = \sqrt{25 + 25} = \sqrt{50} = 5\sqrt{2} \approx 7.07$. El punto está en el tercer cuadrante y forma
+$45^\circ$ con el eje $x$ negativo (sus dos coordenadas son iguales): $\theta = 180^\circ + 45^\circ = 225^\circ$. Es
+$(5\sqrt{2};\, 225^\circ)$. (b) $r = \sqrt{4 + 12} = 4$. Como $\cos\theta = \frac{2}{4} = 0.5$, el ángulo de referencia es
+$60^\circ$; el punto está en el cuarto cuadrante (abajo a la derecha), así que $\theta = 360^\circ - 60^\circ = 300^\circ$.
+Es $(4;\, 300^\circ)$. \fin
+\end{ejemplo}
+
+Un mismo punto tiene muchas coordenadas polares: dar una vuelta completa más, o una menos, lleva al mismo lugar. Así,
+$(4;\, 300^\circ)$, $(4;\, 660^\circ)$ y $(4;\, -60^\circ)$ son el mismo punto.
+
+\begin{ejemplo}{Dos barcos vistos desde un faro}
+Desde un faro se ven dos barcos: el primero a $10$~km en la dirección $0^\circ$ (el este) y el segundo a $10$~km en la
+dirección $60^\circ$. ¿Qué distancia hay entre los barcos?
+
+\solucion En cartesianas, con el faro en el origen: el primero está en $(10, 0)$ y el segundo en
+$(10\cos 60^\circ,\; 10\operatorname{sen}60^\circ) \approx (5,\; 8.66)$. La distancia es
+\[ \sqrt{(10 - 5)^2 + (0 - 8.66)^2} \approx \sqrt{25 + 75} = \sqrt{100} = 10 \text{ km.} \]
+Tiene sentido: el faro y los dos barcos forman un triángulo con dos lados de $10$ y un ángulo de $60^\circ$ entre ellos, es
+decir, un triángulo equilátero. \fin
+\end{ejemplo}
+
+\tema{Coordenadas en el espacio} Para ubicar un punto en el espacio hacen falta tres números: cuánto se avanza en $x$, cuánto
+en $y$ (los dos sobre el piso) y la altura $z$. Los tres ejes son perpendiculares entre sí y se cortan en el origen. El piso
+es el plano $z = 0$.
+
+\begin{propiedad}{Distancia en el espacio}
+La distancia entre $A(x_1, y_1, z_1)$ y $B(x_2, y_2, z_2)$ es
+\[ d(A, B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2} . \]
+\end{propiedad}
+
+\noindent Se usa Pitágoras dos veces: en el piso, la distancia horizontal $h$ cumple $h^2 = \Delta x^2 + \Delta y^2$; y en el
+triángulo vertical formado por $h$ y la diferencia de alturas, $d^2 = h^2 + \Delta z^2$.
+
+\figmargen{\begin{tikzpicture}[x={(-2.4mm,-1.9mm)},y={(5.2mm,0mm)},z={(0mm,4.6mm)}]
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.4mm]}] (0,0,0)--(7.5,0,0) node[font=\zsf\tiny,text=ztinta,anchor=north east] {$x$};
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.4mm]}] (0,0,0)--(0,3.3,0) node[font=\zsf\tiny,text=ztinta,anchor=west] {$y$};
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.4mm]}] (0,0,0)--(0,0,6.2) node[font=\zsf\tiny,text=ztinta,anchor=south] {$z$};
+  \fill[zazul!10] (6,0,0)--(6,2,0)--(6,2,5)--(6,0,5)--cycle;
+  \draw[zazul,line width=.6pt] (6,0,0)--(6,2,0)--(0,2,0) (6,0,0)--(6,0,5)--(6,2,5)--(6,2,0) (0,0,5)--(6,0,5) (0,0,5)--(0,2,5)--(6,2,5) (0,2,0)--(0,2,5);
+  \draw[zviol,line width=.9pt] (0,0,0)--(6,2,5);
+  \fill[zviol] (6,2,5) circle (1.2pt);
+  \node[font=\zsf\tiny,text=zviol,anchor=west] at (6,2,5) {$(6,2,5)$};
+  \fill[zcoral] (6,2,0) circle (1.2pt); \node[font=\zsf\tiny,text=zcoral,anchor=north west] at (6,2,0) {$(6,2,0)$};
+\end{tikzpicture}}{La caja del ejemplo 7. La diagonal (violeta) va del origen a la esquina opuesta; el punto coral está en el piso.}
+
+\begin{ejemplo}{La diagonal de una caja}
+(a) Una caja mide $8$~cm por $9$~cm por $12$~cm. ¿Cuánto mide el palo más largo que cabe dentro, de una esquina a la
+opuesta? (b) Halle la distancia entre $P(1, -2, 3)$ y $Q(5, 2, 5)$.
+
+\solucion (a) Con una esquina en el origen, la opuesta es $(8, 9, 12)$:
+\[ d = \sqrt{8^2 + 9^2 + 12^2} = \sqrt{64 + 81 + 144} = \sqrt{289} = 17 \text{ cm.} \]
+(b) Las diferencias son $4$, $4$ y $2$: $d = \sqrt{16 + 16 + 4} = \sqrt{36} = 6$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Los vértices de una caja}
+Una caja tiene una esquina en el origen y mide $6$ en $x$, $2$ en $y$ y $5$ en $z$. Escriba sus ocho vértices, diga cuáles
+están en el piso y halle su centro.
+
+\solucion En cada vértice, cada coordenada vale $0$ o la medida de la caja en esa dirección. En el piso ($z = 0$):
+$(0, 0, 0)$, $(6, 0, 0)$, $(6, 2, 0)$ y $(0, 2, 0)$. En el techo ($z = 5$): $(0, 0, 5)$, $(6, 0, 5)$, $(6, 2, 5)$ y
+$(0, 2, 5)$ (figura 11.3.3). El centro es el punto medio de la diagonal, entre $(0, 0, 0)$ y $(6, 2, 5)$:
+$(3,\; 1,\; 2.5)$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo pasar de cartesianas a polares}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Calcule la distancia: $r = \sqrt{x^2 + y^2}$.
+  \item Ubique el cuadrante por los signos de $x$ y de $y$. Si el punto está sobre un eje, el ángulo es $0^\circ$, $90^\circ$,
+    $180^\circ$ o $270^\circ$.
+  \item Halle el ángulo de referencia con $\cos = \frac{|x|}{r}$ (o con la tangente, $\frac{|y|}{|x|}$).
+  \item Ajuste: cuadrante I, el mismo; II, $180^\circ$ menos; III, $180^\circ$ más; IV, $360^\circ$ menos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En navegación, el \emph{rumbo} se mide desde el norte y en el sentido del reloj; en matemáticas, desde el este y en
+    contra del reloj. Lea siempre cuál de los dos usa el problema.
+  \item Una distancia nunca es negativa, y no depende del orden en que se resten los puntos.
+  \item En polares no confunda el orden: en $(r;\, \theta)$ primero va la distancia y después el ángulo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un punto tiene coordenadas polares $(10;\, 210^\circ)$. Sus coordenadas cartesianas, aproximadas, son
+\par\vspace{2mm}
+\opc{A}{$(8.66,\; 5)$}\qquad\opc{B}{$(-5,\; -8.66)$}\qquad\opc{C}{$(-8.66,\; -5)$}\qquad\opc{D}{$(-8.66,\; 5)$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} $210^\circ$ está en el tercer cuadrante, a $30^\circ$ del eje $x$ negativo:
+  $x = 10\cos 210^\circ \approx -8.66$ y $y = 10\operatorname{sen}210^\circ = -5$.}
+\trampa{zcoral}{\textbf{A} usa el ángulo de referencia, $30^\circ$, sin mirar el cuadrante.}
+\trampa{zcoral}{\textbf{B} intercambia el seno y el coseno.}
+\trampa{zcoral}{\textbf{D} olvida que en el tercer cuadrante la $y$ también es negativa.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la distancia y el punto medio (en el 5, el extremo).}
+\begin{probs}
+  \item $(2, -1)$ y $(8, 7)$ \res{$d = 10$; $M(5, 3)$.}
+  \item $(-4, 3)$ y $(1, -9)$ \res{$d = 13$; $M(-1.5, -3)$.}
+  \item $(0, 0)$ y $(-7, 24)$ \res{$d = 25$; $M(-3.5, 12)$.}
+  \item $(3, 3)$ y $(3, -5)$ \res{$d = 8$; $M(3, -1)$.}
+  \item $M(2, -3)$ es el punto medio de $A(-1, 4)$ y $B$. Halle $B$. \res{$B(5, -10)$.}
+  \item $(1, 1)$ y $(4, 4)$ \res{$d = \sqrt{18} \approx 4.24$; $M(2.5, 2.5)$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 use distancias en figuras.}
+\begin{probs}
+  \item Halle el perímetro del triángulo de vértices $(0, 0)$, $(6, 0)$ y $(0, 8)$. \res{$6 + 8 + 10 = 24$.}
+  \item ¿Es rectángulo el triángulo de vértices $(1, 2)$, $(4, 6)$ y $(12, 0)$? \res{Sí: los lados son $5$, $10$ y
+    $\sqrt{125}$, y $25 + 100 = 125$. El ángulo recto está en $(4, 6)$.}
+  \item $A(1, 1)$, $B(5, 2)$ y $C(6, 5)$ son vértices seguidos del paralelogramo $ABCD$. Halle $D$. \res{$D = A + C - B = (2, 4)$.}
+  \item Una circunferencia tiene centro $(2, -1)$ y pasa por $(5, 3)$. ¿Cuál es su radio? \res{$5$.}
+\end{probs}
+\grupo{En los problemas 11 a 17 pase de unas coordenadas a otras.}
+\begin{probs}
+  \item $(7;\, 180^\circ)$ a cartesianas. \res{$(-7, 0)$.}
+  \item $(9;\, 270^\circ)$ a cartesianas. \res{$(0, -9)$.}
+  \item $(12;\, 60^\circ)$ a cartesianas. \res{$(6,\; 6\sqrt{3}) \approx (6,\; 10.39)$.}
+  \item $(8;\, 315^\circ)$ a cartesianas. \res{$(4\sqrt{2},\; -4\sqrt{2}) \approx (5.66,\; -5.66)$.}
+  \item $(3, 3)$ a polares. \res{$(3\sqrt{2};\, 45^\circ) \approx (4.24;\, 45^\circ)$.}
+  \item $(-1, \sqrt{3})$ a polares. \res{$(2;\, 120^\circ)$.}
+  \item Escriba $(5;\, -90^\circ)$ y $(5;\, 450^\circ)$ con un ángulo entre $0^\circ$ y $360^\circ$. \res{$(5;\, 270^\circ)$ y $(5;\, 90^\circ)$.}
+\end{probs}
+\grupo{En los problemas 18 a 21 trabaje en el espacio.}
+\begin{probs}
+  \item Distancia del origen a $(1, 2, 2)$. \res{$3$.}
+  \item Distancia entre $(1, -4, 2)$ y $(3, 6, 13)$. \res{$\sqrt{4 + 100 + 121} = 15$.}
+  \item Punto medio de $(2, 0, -4)$ y $(6, 8, 10)$. \res{$(4, 4, 3)$.}
+  \item Una caja de $10 \times 10 \times 5$ tiene una esquina en el origen. ¿Cuál es la esquina opuesta y cuánto mide la
+    diagonal? \res{$(10, 10, 5)$; $\sqrt{225} = 15$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un barco está $6$~km al este y $8$~km al norte del puerto. ¿A qué distancia está? Dé su posición en polares.
+    \res{$10$~km; $(10;\, \approx 53.1^\circ)$.}
+  \item Un cable de $26$~m sujeta una antena y forma $60^\circ$ con el piso. ¿A qué altura está atado y a qué distancia de la
+    base de la antena está el anclaje? \res{$26\operatorname{sen}60^\circ \approx 22.5$~m de altura; $26\cos 60^\circ = 13$~m.}
+  \item Un dron sube en línea recta desde $(0, 0, 0)$ hasta $(30, 40, 120)$, en metros. ¿Cuánto recorre? \res{$\sqrt{900 +
+    1\,600 + 14\,400} = \sqrt{16\,900} = 130$~m.}
+  \item Una araña está en una esquina del piso de un cuarto de $5 \times 4 \times 3$~m y una mosca en la esquina opuesta del
+    techo. ¿Qué distancia hay entre ellas en línea recta? \res{$\sqrt{25 + 16 + 9} = \sqrt{50} \approx 7.07$~m.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La distancia entre $(-2, 5)$ y $(4, -3)$ es
+    \abcd{$14$}{$10$}{$\sqrt{20}$}{$100$} \res{B. $\sqrt{36 + 64} = 10$.}
+  \item El punto $(-2, -2)$ en coordenadas polares es
+    \abcd{$(2;\, 225^\circ)$}{$(2\sqrt{2};\, 45^\circ)$}{$(2\sqrt{2};\, 225^\circ)$}{$(4;\, 225^\circ)$}
+    \res{C. $r = \sqrt{8} = 2\sqrt{2}$ y el punto está en el tercer cuadrante, a $45^\circ$: $225^\circ$.}
+  \item Una caja tiene una esquina en el origen y la opuesta en $(4, 6, 3)$. El vértice del techo que está justo encima del
+    eje $y$ es
+    \abcd{$(0, 6, 3)$}{$(0, 6, 0)$}{$(4, 0, 3)$}{$(4, 6, 3)$} \res{A. Sobre el eje $y$ tiene $x = 0$, y en el techo, $z = 3$.}
+  \item El punto medio de $(-3, 8)$ y $(7, -2)$ es
+    \abcd{$(5, 5)$}{$(4, 6)$}{$(10, -10)$}{$(2, 3)$} \res{D. $\left(\frac{-3 + 7}{2},\; \frac{8 - 2}{2}\right) = (2, 3)$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un punto tiene muchas coordenadas polares pero una sola pareja de coordenadas cartesianas? \res{Porque
+    sumar o restar vueltas completas de $360^\circ$ al ángulo lleva al mismo lugar; en cartesianas, cada punto tiene una sola
+    $x$ y una sola $y$.}
+  \item Explique por qué la fórmula de la distancia en el espacio necesita usar dos veces el teorema de Pitágoras.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Gire $(3, -2)$ un ángulo de $90^\circ$ en contra del reloj, alrededor del origen. \resp{$(2, 3)$.}
+  \item Refleje $(-5, 1)$ en la recta $y = x$. \resp{$(1, -5)$.}
+  \item Un triángulo de área $12$ se amplía con una homotecia de factor $2.5$. ¿Cuál es su área nueva? \resp{$12 \cdot 6.25 = 75$.}
+  \item ¿Qué traslación lleva $(4, -1)$ a $(-2, 3)$? \resp{La de vector $(-6, 4)$.}
+  \item ¿Cuántas caras, aristas y vértices tiene un prisma de base heptagonal? \resp{$9$ caras, $21$ aristas y $14$ vértices.}
+  \item Un cubo de $5 \times 5 \times 5$ pintado por fuera se corta en $125$ cubitos. ¿Cuántos tienen exactamente una cara
+    pintada? \resp{$6 \cdot 3^2 = 54$.}
+  \item ¿Cuánta lámina lleva una lata cerrada de $2$~cm de radio y $5$~cm de altura? \resp{$8\pi + 20\pi = 28\pi \approx 87.96$~cm$^2$.}
+  \item Un plano de alturas de $2 \times 2$ tiene atrás $3$ y $1$, y adelante $2$ y $2$. Dé la vista de frente, la vista desde
+    la izquierda (de atrás hacia adelante) y el total de cubos. \resp{De frente $3$ y $2$; desde la izquierda $3$ y $2$; $8$ cubos.}
+  \item Halle la distancia entre $(-6, -1)$ y $(2, 14)$. \resp{$\sqrt{64 + 225} = 17$.}
+  \item Halle el punto medio de $(-4, 9)$ y $(10, -3)$. \resp{$(3, 3)$.}
+  \item Pase $(4;\, 240^\circ)$ a cartesianas. \resp{$(-2,\; -2\sqrt{3}) \approx (-2,\; -3.46)$.}
+  \item Pase $(-3\sqrt{3}, 3)$ a polares. \resp{$(6;\, 150^\circ)$.}
+  \item Halle la distancia del origen a $(6, 6, 7)$. \resp{$\sqrt{36 + 36 + 49} = 11$.}
+  \item ¿Qué movimiento lleva cada punto $(a, b)$ a $(-a, -b)$? \resp{La rotación de $180^\circ$ alrededor del origen (que es
+    también la homotecia de factor $-1$).}
+  \item Al punto $(1, 2)$ se le aplica una reflexión en el eje $x$ y después un giro de $90^\circ$ en contra del reloj
+    alrededor del origen. ¿Dónde queda? \resp{$(1, -2) \to (2, 1)$.}
+\end{probs}
+\end{problemas}

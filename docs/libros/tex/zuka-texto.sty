@@ -201,6 +201,11 @@
 \RequirePackage{needspace,adjustbox}
 \RequirePackage[modulo]{lineno}
 \makeatletter
+% \definiciones{lista de capítulos}: antes de la portada lee de cada capítulo solo lo que va antes de \capitulo (sus comandos
+% locales), porque el contenido con miniaturas sale al principio del libro y ya los usa. Por eso un capítulo define sus comandos
+% arriba con \providecommand, \DeclareRobustCommand o \def (nunca \newcommand: se leen dos veces).
+\long\def\zuka@solodef#1#2#3#4{\endinput}
+\newcommand{\definiciones}[1]{\let\zuka@capreal\capitulo\let\capitulo\zuka@solodef\input{#1}\let\capitulo\zuka@capreal}
 % ---------- contenido automático ----------
 % cada entrada se escribe de inmediato en \jobname.ztc (abierto al primer capítulo, después de leer el de la vuelta anterior);
 % la página sale de una etiqueta, así que hacen falta dos compilaciones

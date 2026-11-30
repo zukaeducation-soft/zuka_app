@@ -1,0 +1,735 @@
+% Capítulo «Energía y calor» (mundo icf-cn-energia de la app). Libro 4, Ciencias Naturales, capítulo 6.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Energía\\y calor}{%
+  \lista{6.1}{Energía mecánica}
+  \lista{6.2}{Calor y temperatura}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[ztinta,line width=.8pt] plot[smooth,domain=0:52,samples=50] (\x,{0.06*(\x-26)^2});
+    \fill[zazul] (4,{0.06*22^2+2.2}) circle (2.2);
+    \draw[zazul!50,line width=.5pt,dashed,-{Stealth[length=1.6mm]}] (7,32) to[out=-60,in=180] (24,4);
+    \foreach \x/\p/\c in {4/34/0,26/0/34,48/34/0}{%
+      \fill[zverde!35] ({\x-3.2},-12) rectangle ++(3,{\p*.25}); \draw[zverde,line width=.4pt] ({\x-3.2},-12) rectangle ++(3,{\p*.25});
+      \fill[zcoral!35] ({\x+.2},-12) rectangle ++(3,{\c*.25}); \draw[zcoral,line width=.4pt] ({\x+.2},-12) rectangle ++(3,{\c*.25});}
+    \draw[zlinea,line width=.4pt] (-2,-12) -- (54,-12);
+    \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (0,-16) {potencial};
+    \node[font=\zsf\tiny,text=zcoral,anchor=east] at (52,-16) {cinética};
+    \begin{scope}[shift={(70,-12)}]
+      \draw[ztinta,line width=.6pt,rounded corners=1.5mm] (-2,6) rectangle (2,44);
+      \fill[zcoral] (0,3) circle (3.6);
+      \fill[zcoral] (-.9,3) rectangle (.9,30);
+      \foreach \y in {10,16,...,40}{\draw[ztinta,line width=.35pt] (2,\y) -- (3.4,\y);}
+      \draw[zambar,line width=.8pt,-{Stealth[length=1.8mm]}] (-12,18) -- (-4,18);
+      \draw[zambar,line width=.8pt,-{Stealth[length=1.8mm]}] (-12,24) -- (-4,24);
+      \node[font=\zsf\tiny,text=zambar,anchor=east] at (-12,21) {calor};
+    \end{scope}
+  \end{tikzpicture}}{%
+  Una pelota que rueda, una olla en el fogón, un bombillo encendido y una persona que sube escaleras tienen algo en común: en todos
+  hay algo que cambia de forma sin perderse. Ese algo es la energía. Este capítulo trata de dos de sus caras más importantes: la
+  energía del movimiento y de la altura, y el calor.
+
+  En la primera sección aprenderás a calcular la energía cinética y la potencial, a usar la conservación de la energía para
+  predecir velocidades y alturas sin conocer el camino, y a contar lo que se pierde por el roce. En la segunda distinguirás la
+  temperatura del calor, verás cómo viaja el calor y por qué unas sustancias se calientan más despacio que otras, y calcularás la
+  temperatura final de una mezcla y la energía de un cambio de estado.
+
+  En el examen estos temas aparecen en tablas y gráficas de experimentos, en preguntas de «qué pasa si…» y en cuentas cortas. Casi
+  siempre basta una idea: la energía no se crea ni se destruye, solo cambia de forma, y lo que parece perderse se volvió calor.}
+
+% =====================================================================
+\seccion{Energía mecánica}
+\begin{entrada}
+\begin{repaso}
+  \item Velocidad en m/s; para pasar de km/h a m/s se divide entre $3.6$.
+  \item El peso de un cuerpo de masa $m$ es $mg$, con $g \approx 9.8$~m/s$^2$ en la superficie de la Tierra.
+  \item Potencias y raíces: $3^2 = 9$, $\sqrt{144} = 12$.
+\end{repaso}
+\introduccion El Alto de Letras, entre Caldas y el Tolima, es una de las subidas más largas del ciclismo mundial. Un ciclista que
+llega a la cima, quieto y agotado, puede bajar decenas de kilómetros casi sin pedalear y alcanzar velocidades de autopista; abajo,
+los frenos de su bicicleta están calientes. Algo que tenía arriba se convirtió en rapidez, y algo de esa rapidez se convirtió en
+calor.
+\begin{center}\itshape ¿De dónde sale la rapidez que gana sin pedalear, y adónde va cuando frena?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.1 de Ciencias Naturales. En la app repartes fichas de energía entre altura y rapidez y ves el efecto del
+cuadrado; aquí están las fórmulas con sus unidades, el trabajo, la potencia, la eficiencia y un experimento con sus datos.}
+
+\tema{Qué es la energía} No se ve ni se toca: se nota en lo que puede hacer. Un cuerpo tiene energía cuando puede producir un
+cambio ---mover algo, calentarlo, iluminarlo, deformarlo---. La forma más directa de pasar energía de un cuerpo a otro es empujarlo
+a lo largo de un camino: eso es hacer \emph{trabajo}.
+
+\begin{definicion}{Energía y trabajo}
+La \textbf{energía} es la capacidad de un sistema de producir cambios. Cuando una fuerza constante $F$ empuja un cuerpo a lo largo
+de una distancia $d$ en su misma dirección, le transfiere una energía llamada \textbf{trabajo}:
+\[ W = F \cdot d . \]
+En el Sistema Internacional la energía y el trabajo se miden en \textbf{julios} (J): $1~\text{J} = 1~\text{N} \cdot 1~\text{m} =
+1~\text{kg}\cdot\text{m}^2/\text{s}^2$. Otras unidades: la caloría ($1~\text{cal} = 4.184$~J) y el kilovatio hora
+($1~\text{kWh} = 3.6 \times 10^{6}$~J), que es la que cobra la empresa de energía.
+\end{definicion}
+
+\begin{propiedad}{Conservación de la energía}
+La energía no se crea ni se destruye: solo se transforma de una forma en otra o pasa de un cuerpo a otro. En un sistema aislado la
+energía total es siempre la misma.
+\end{propiedad}
+
+\begin{ejemplo}{Subir una maleta}
+¿Cuánto trabajo hace una persona al subir, a velocidad constante, una maleta de $12$~kg desde el piso hasta un estante a $1.5$~m?
+Use $g = 9.8$~m/s$^2$.
+
+\solucion Para subirla sin acelerar hay que hacer una fuerza igual a su peso: $F = mg = 12 \cdot 9.8 = 117.6$~N. El trabajo es
+\[ W = F \cdot d = 117.6~\text{N} \cdot 1.5~\text{m} = 176.4 \text{ J}. \]
+Esa energía no se pierde: queda guardada en la maleta por estar más alta, y se recupera si la maleta cae. En kilovatios hora son
+$176.4 \div (3.6 \times 10^6) \approx 4.9 \times 10^{-5}$~kWh: el kWh es una unidad enorme comparada con el julio. \fin
+\end{ejemplo}
+
+\tema{La energía del movimiento} Un cuerpo que se mueve puede chocar, empujar, deformar. Cuanto más masa y más rapidez tiene, más
+daño hace al chocar; pero la rapidez pesa mucho más que la masa.
+
+\begin{definicion}{Energía cinética}
+Un cuerpo de masa $m$ que se mueve con rapidez $v$ tiene \textbf{energía cinética}
+\begin{equation}
+  E_c = \tfrac{1}{2}\, m\, v^2 .
+\end{equation}
+Con $m$ en kg y $v$ en m/s, $E_c$ sale en julios. Un cuerpo quieto tiene $E_c = 0$.
+\end{definicion}
+
+\begin{ejemplo}{El bus y la moto}
+Un bus de $12\,000$~kg va a $54$~km/h y una moto de $150$~kg va a $108$~km/h. ¿Cuál tiene más energía cinética, y cuántas veces más?
+
+\solucion Primero las rapideces en m/s: $54 \div 3.6 = 15$~m/s y $108 \div 3.6 = 30$~m/s. Por (1),
+\begin{align*}
+E_{c,\text{bus}} &= \tfrac12 \cdot 12\,000 \cdot 15^2 = 6\,000 \cdot 225 = 1\,350\,000 \text{ J}, \\
+E_{c,\text{moto}} &= \tfrac12 \cdot 150 \cdot 30^2 = 75 \cdot 900 = 67\,500 \text{ J}.
+\end{align*}
+El bus tiene $1\,350\,000 \div 67\,500 = 20$ veces más. La moto va al doble de rapidez, lo que multiplica su energía por $4$, pero
+el bus tiene $80$ veces su masa. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.15mm,y=.075mm]
+  \foreach \v in {0,100,200,300,400}{\draw[zlinea,line width=.3pt] (0,\v)--(32,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=0:31,samples=40] (\x,{0.5*\x*\x});
+  \foreach \x/\t in {10/{$\times 1$},20/{$\times 4$},30/{$\times 9$}}{\fill[zcoral] (\x,{0.5*\x*\x}) circle (.9pt); \draw[zcoral,line width=.3pt,dashed] (\x,0)--(\x,{0.5*\x*\x}); \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (\x,{0.5*\x*\x}) {\t};}
+  \foreach \x in {0,10,20,30}{\node[font=\zsf\tiny,text=zgris] at (\x,-28) {\x};}
+  \node[font=\zsf\tiny,text=zgris] at (16,-62) {$v$ (m/s)};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (0,415) {$E_c$ (kJ), carro de 1\,000 kg};
+\end{tikzpicture}}{La energía cinética crece con el cuadrado de la rapidez: al triplicar $v$, se multiplica por $9$.}
+
+\begin{propiedad}{El cuadrado de la rapidez}
+Si la rapidez de un cuerpo se multiplica por $k$, su energía cinética se multiplica por $k^2$. Si la masa se multiplica por $k$
+(con la misma rapidez), la energía cinética se multiplica solo por $k$.
+\end{propiedad}
+
+\begin{ejemplo}{La distancia de frenado}
+Un carro que va a $30$~km/h frena en $6$~m. Si los frenos hacen siempre la misma fuerza, ¿en cuántos metros frena a $90$~km/h?
+
+\solucion Los frenos quitan la energía cinética haciendo un trabajo $F \cdot d$ en contra del movimiento, así que $F \cdot d = E_c$
+y, con $F$ fija, la distancia es proporcional a $E_c$, es decir, a $v^2$. La rapidez se triplica ($90 \div 30 = 3$), la energía se
+multiplica por $3^2 = 9$ (figura 6.1.1) y la distancia también:
+\[ d = 9 \cdot 6~\text{m} = 54 \text{ m}. \]
+Por eso los límites de velocidad importan tanto: el triple de rapidez necesita nueve veces más espacio para detenerse, sin contar
+el tiempo de reacción del conductor. \fin
+\end{ejemplo}
+
+\tema{La energía de la altura} Un cuerpo en alto tiene energía guardada: si se le deja caer, la gravedad lo acelera. Esa energía
+depende de cuánto pesa y de cuánto puede bajar.
+
+\begin{definicion}{Energía potencial}
+Un cuerpo de masa $m$ a una altura $h$ sobre un nivel de referencia tiene \textbf{energía potencial gravitatoria}
+\begin{equation}
+  E_p = m\, g\, h .
+\end{equation}
+El nivel de referencia ($h = 0$) se escoge libremente: el piso, la mesa, el pie de la montaña; lo que importa son las
+\emph{diferencias} de energía potencial. Un resorte de constante $k$ estirado o comprimido una distancia $x$ guarda
+\textbf{energía potencial elástica} $E_e = \tfrac12\, k\, x^2$.
+\end{definicion}
+
+\begin{ejemplo}{El agua de un embalse}
+En una central hidroeléctrica el agua del embalse está $200$~m por encima de las turbinas. (a) ¿Cuánta energía potencial tiene un
+metro cúbico de agua ($1\,000$~kg) respecto a las turbinas? (b) Si por las tuberías bajan $50$~m$^3$ cada segundo, ¿cuánta energía
+llega por segundo? Use $g = 9.8$~m/s$^2$.
+
+\solucion (a) Por (2): $E_p = 1\,000 \cdot 9.8 \cdot 200 = 1.96 \times 10^{6}$~J por metro cúbico. (b) Cada segundo bajan
+$50$~m$^3$:
+\[ 50 \cdot 1.96 \times 10^{6} = 9.8 \times 10^{7} \text{ J cada segundo}. \]
+La energía por segundo se llama \emph{potencia}; aquí son $98$ millones de vatios, $98$~MW. Una parte se pierde en las tuberías y
+las turbinas, como se verá al final de la sección. Gran parte de la electricidad de Colombia sale así: de energía potencial del
+agua de los ríos andinos. \fin
+\end{ejemplo}
+
+\tema{La conservación de la energía mecánica} Cuando un cuerpo cae, pierde altura y gana rapidez: la energía potencial se
+convierte en cinética. Cuando sube, ocurre lo contrario. Si no hay roce, nada se escapa en el camino.
+
+\begin{propiedad}{Conservación de la energía mecánica}
+La \textbf{energía mecánica} es la suma $E_m = E_c + E_p$. Si sobre un cuerpo no actúan el roce ni otras fuerzas que disipen
+energía, su energía mecánica se conserva:
+\begin{equation}
+  \tfrac12\, m v_i^2 + m g h_i = \tfrac12\, m v_f^2 + m g h_f .
+\end{equation}
+En particular, un cuerpo que parte del reposo y baja una altura $h$ llega con rapidez $v = \sqrt{2 g h}$, sin importar su masa ni
+la forma del camino.
+\end{propiedad}
+
+\begin{ejemplo}{Una piña que cae}
+Una piña de $1.5$~kg se desprende y cae desde $7.2$~m. Sin roce del aire y con $g = 10$~m/s$^2$: (a) ¿cuánta energía tiene arriba?
+(b) ¿Con qué rapidez llega al suelo? (c) ¿Con qué rapidez pasa por la mitad de la altura?
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\h/\p/\c/\t in {0/7.2/108/0/{$h = 7.2$ m},1/3.6/54/54/{$h = 3.6$ m},2/0/0/108/{$h = 0$}}{%
+    \fill[zverde!35] ({\i*13},0) rectangle ++(4.5,{\p*.2}); \draw[zverde,line width=.4pt] ({\i*13},0) rectangle ++(4.5,{\p*.2});
+    \fill[zcoral!35] ({\i*13+5},0) rectangle ++(4.5,{\c*.2}); \draw[zcoral,line width=.4pt] ({\i*13+5},0) rectangle ++(4.5,{\c*.2});
+    \node[font=\zsf\tiny,text=ztinta] at ({\i*13+4.75},-3) {\t};}
+  \draw[zlinea,line width=.4pt] (-1,0)--(36,0);
+  \draw[zgris,line width=.3pt,dashed] (-1,21.6)--(36,21.6); \node[font=\zsf\tiny,text=zgris,anchor=south east] at (36,21.8) {108 J};
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (-1,-7) {$E_p$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (5,-7) {$E_c$};
+\end{tikzpicture}}{La piña al caer: la suma de las dos barras es siempre $108$~J.}
+\solucion (a) Arriba está quieta: $E_m = E_p = 1.5 \cdot 10 \cdot 7.2 = 108$~J. (b) Abajo toda es cinética:
+$\tfrac12 \cdot 1.5 \cdot v^2 = 108$, de donde $v^2 = 144$ y $v = 12$~m/s. Con la fórmula de la propiedad:
+$v = \sqrt{2 \cdot 10 \cdot 7.2} = \sqrt{144} = 12$~m/s. (c) A $3.6$~m le quedan $54$~J de potencial y tiene $54$~J de cinética
+(figura 6.1.2):
+\[ \tfrac12 \cdot 1.5 \cdot v^2 = 54 \quad\Longrightarrow\quad v^2 = 72 \quad\Longrightarrow\quad v \approx 8.5 \text{ m/s}. \]
+A la mitad de la altura lleva la mitad de la energía cinética final, pero \emph{no} la mitad de la rapidez: $8.5$ es más que $6$,
+porque la energía va con el cuadrado de $v$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un experimento con un carrito}
+Un grupo suelta un carrito desde el reposo en una rampa y mide con un sensor su rapidez al llegar abajo. Cambia la altura de
+partida y repite.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Altura $h$ (m) & 0.20 & 0.40 & 0.60 & 0.80 \\
+Rapidez $v$ (m/s) & 1.9 & 2.7 & 3.3 & 3.8 \\ \midrule
+$v^2$ (m$^2$/s$^2$) & 3.61 & 7.29 & 10.89 & 14.44 \\
+$2gh$ (m$^2$/s$^2$) & 3.92 & 7.84 & 11.76 & 15.68 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuáles son las variables independiente, dependiente y controladas? (b) ¿Los datos apoyan la conservación de la energía?
+(c) ¿Qué fracción de la energía se pierde?
+
+\solucion (a) Se cambia la altura (independiente), se mide la rapidez (dependiente) y se mantienen el mismo carrito, la misma rampa
+y la salida desde el reposo (controladas). (b) Si se conservara, $v^2$ sería igual a $2gh$ (con $g = 9.8$). Los valores medidos son
+un poco menores, pero proporcionales: al duplicar la altura ($0.20 \to 0.40$) se duplica $v^2$ ($3.61 \to 7.29$), no $v$, que
+solo pasa de $1.9$ a $2.7$, unas $1.4 \approx \sqrt2$ veces (figura 6.1.3). (c) En cada fila $v^2 / 2gh$ da entre $0.92$ y $0.93$:
+el carrito llega con cerca del $92\,\%$ de la energía que tenía arriba; el $8\,\%$ restante se lo llevó el roce como calor. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=40mm,y=1.9mm]
+  \foreach \v in {0,4,8,12,16}{\draw[zlinea,line width=.3pt] (0,\v)--(.88,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.01,\v) {\v};}
+  \foreach \x in {0,.2,.4,.6,.8}{\node[font=\zsf\tiny,text=zgris] at (\x,-1.6) {\x};}
+  \draw[zgris,line width=.7pt,dashed] (0,0)--(.85,16.66); \node[font=\zsf\tiny,text=zgris,anchor=south east] at (.62,13) {$2gh$};
+  \draw[zazul,line width=.7pt] (0,0)--(.85,15.45);
+  \foreach \x/\y in {.2/3.61,.4/7.29,.6/10.89,.8/14.44}{\fill[zazul] (\x,\y) circle (1.1pt);}
+  \node[font=\zsf\tiny,text=zazul,anchor=north west] at (.5,8.5) {medido};
+  \node[font=\zsf\tiny,text=zgris] at (.44,-3.6) {$h$ (m)};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (0,17) {$v^2$ (m$^2$/s$^2$)};
+\end{tikzpicture}}{Los datos caen sobre una recta que pasa por el origen: $v^2$ es proporcional a $h$, un poco por debajo de $2gh$.}
+
+\tema{Cuando hay roce} En la vida real siempre hay roce: con el aire, con el piso, en los ejes de las ruedas. El roce no destruye
+energía; la convierte en calor, que calienta un poco los cuerpos y el aire. Por eso un columpio se detiene solo y una pelota que
+rebota sube cada vez menos.
+
+\begin{propiedad}{Balance de energía con roce}
+Si hay roce, la energía mecánica disminuye, y lo que falta es exactamente la energía que se convirtió en calor (y sonido):
+\[ E_{m,\text{inicial}} = E_{m,\text{final}} + E_{\text{disipada}} . \]
+La energía total, contando el calor, se sigue conservando.
+\end{propiedad}
+
+\begin{ejemplo}{El ciclista en la bajada}
+Un ciclista con su bicicleta tiene una masa de $80$~kg. Empieza una bajada a $5$~m/s y, después de descender $50$~m de altura sin
+pedalear, va a $15$~m/s. Con $g = 10$~m/s$^2$, ¿cuánta energía se convirtió en calor por el aire, las llantas y los frenos? ¿Con qué
+rapidez llegaría sin roce?
+
+\solucion Tomamos el final de la bajada como $h = 0$.
+\begin{align*}
+E_{m,\text{inicial}} &= \anotab{cinética}{\tfrac12 \cdot 80 \cdot 5^2} + \anotab{potencial}{80 \cdot 10 \cdot 50} = 1\,000 + 40\,000 = 41\,000 \text{ J}, \\[2pt]
+E_{m,\text{final}} &= \tfrac12 \cdot 80 \cdot 15^2 = 9\,000 \text{ J}.
+\end{align*}
+Se disiparon $41\,000 - 9\,000 = 32\,000$~J, casi el $80\,\%$. Sin roce, por (3), $\tfrac12 v^2 = \tfrac12 \cdot 25 + 10 \cdot 50$,
+es decir, $v^2 = 1\,025$ y $v \approx 32$~m/s, unos $115$~km/h. El roce del aire crece con la rapidez y es el que más energía se
+lleva en una bajada larga. \fin
+\end{ejemplo}
+
+\tema{Potencia y eficiencia} Dos personas que suben la misma carga a la misma altura hacen el mismo trabajo, aunque una tarde el
+doble. Lo que las distingue es la rapidez con que transfieren la energía.
+
+\begin{definicion}{Potencia y eficiencia}
+La \textbf{potencia} es la energía transferida o transformada por unidad de tiempo:
+\[ P = \frac{E}{t} . \]
+Se mide en \textbf{vatios} (W): $1~\text{W} = 1$~J/s. Un caballo de fuerza (hp) son unos $746$~W. La \textbf{eficiencia} de una
+máquina es la fracción de la energía que recibe que se convierte en energía útil:
+\[ \text{eficiencia} = \frac{\text{energía útil}}{\text{energía consumida}} \cdot 100\,\% , \]
+y siempre es menor que el $100\,\%$: el resto termina como calor.
+\end{definicion}
+
+\begin{ejemplo}{Un montacargas}
+El motor de un montacargas sube $600$~kg a $30$~m de altura en $20$~s. Si el motor consume $12\,000$~W de la red eléctrica, ¿cuál
+es la potencia útil y cuál la eficiencia? Use $g = 9.8$~m/s$^2$.
+
+\solucion La energía útil es la potencial que gana la carga: $E = 600 \cdot 9.8 \cdot 30 = 176\,400$~J. La potencia útil es
+\[ P = \frac{176\,400~\text{J}}{20~\text{s}} = 8\,820 \text{ W}, \]
+y la eficiencia, $\frac{8\,820}{12\,000} = 0.735 = 73.5\,\%$. El $26.5\,\%$ restante calienta el motor, los cables y las poleas. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de energía}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Pase todo a unidades del SI: kg, m, s (las rapideces en km/h se dividen entre $3.6$).
+  \item Escoja el nivel de referencia ($h = 0$), casi siempre el punto más bajo.
+  \item Escriba la energía mecánica al principio y al final: $E_c + E_p$ en cada punto.
+  \item Sin roce, iguálelas. Con roce, la diferencia es la energía que se volvió calor.
+  \item Revise: una rapidez no puede salir de una raíz negativa, y un cuerpo sin roce nunca sube más alto que de donde partió.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Sin roce, una piedra y una canica soltadas desde la misma altura llegan con la misma rapidez; pero la más pesada llega con
+    más energía, en proporción a su masa.
+  \item La energía potencial cambia si se cambia el nivel de referencia, pero las diferencias no cambian. Por eso el resultado de
+    un problema no depende de dónde se ponga el cero.
+  \item La energía no se «gasta»: se \emph{degrada}. Al final casi toda termina como calor repartido en el ambiente, que ya no se
+    puede aprovechar para mover cosas.
+  \item La rapidez que da la conservación no depende de la forma del camino: una rampa recta y un tobogán curvo de la misma altura,
+    sin roce, dan la misma rapidez abajo (aunque tarden tiempos distintos).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Dos esferas, una de $1$~kg y otra de $3$~kg, se sueltan desde la misma altura. Si no hay roce con el aire, al llegar al suelo
+\par\vspace{2mm}
+\opc{A}{las dos llevan la misma rapidez, y la de $3$~kg tiene el triple de energía cinética.}
+\opc{B}{la de $3$~kg llega más rápido porque pesa más.}
+\opc{C}{las dos tienen la misma energía cinética.}
+\opc{D}{la de $3$~kg tiene nueve veces la energía cinética de la otra.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} $v = \sqrt{2gh}$ no depende de la masa; la energía, $mgh$, sí, y es proporcional a ella.}
+\trampa{zcoral}{\textbf{B} es la intuición equivocada más común: sin aire, todos los cuerpos caen igual.}
+\trampa{zcoral}{\textbf{C}: igual rapidez no es igual energía; la masa multiplica.}
+\trampa{zcoral}{\textbf{D} eleva al cuadrado la masa; el cuadrado es de la rapidez, no de la masa.}
+\end{asiexamen}
+
+\par\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 calcule. Use $g = 10$~m/s$^2$.}
+\begin{probs}
+  \item La energía cinética de una pelota de $2$~kg que va a $3$~m/s. \res{$\tfrac12 \cdot 2 \cdot 9 = 9$~J.}
+  \item La energía cinética de una atleta de $70$~kg que corre a $8$~m/s. \res{$\tfrac12 \cdot 70 \cdot 64 = 2\,240$~J.}
+  \item La energía potencial de una caja de $5$~kg en un estante a $2$~m del piso. \res{$5 \cdot 10 \cdot 2 = 100$~J.}
+  \item La energía potencial de una persona de $60$~kg en un cuarto piso, a $12$~m de la calle. \res{$7\,200$~J.}
+  \item La energía cinética de un carro de $900$~kg que va a $72$~km/h. \res{$v = 20$~m/s: $\tfrac12 \cdot 900 \cdot 400 = 180\,000$~J.}
+  \item Si un cuerpo reduce su rapidez a la mitad, ¿qué le pasa a su energía cinética? \res{Queda en la cuarta parte.}
+\end{probs}
+\grupo{En los problemas 7 a 12 no hay roce. Use $g = 10$~m/s$^2$.}
+\begin{probs}
+  \item Se suelta una piedra desde $20$~m. ¿Con qué rapidez llega al suelo? \res{$\sqrt{2 \cdot 10 \cdot 20} = 20$~m/s.}
+  \item Una pelota se lanza hacia arriba a $15$~m/s. ¿Hasta qué altura sube? \res{$h = \frac{v^2}{2g} = \frac{225}{20} = 11.25$~m.}
+  \item Un vagón de montaña rusa parte del reposo a $45$~m de altura. ¿Con qué rapidez pasa por el punto más bajo, a $0$~m? \res{$\sqrt{900} = 30$~m/s.}
+  \item ¿Con qué rapidez pasa ese vagón por un punto a $25$~m de altura? \res{Ha bajado $20$~m: $20$~m/s.}
+  \item ¿Puede ese vagón pasar por una cima de $50$~m? Explique. \res{No: sin roce solo puede llegar hasta $45$~m, la altura de la que partió.}
+  \item Un cuerpo de $4$~kg está quieto y tiene $200$~J de energía potencial. Cae y, en cierto punto, su energía cinética es $120$~J. ¿Cuánta energía potencial tiene ahí y a qué altura está? \res{$80$~J, a $\frac{80}{4 \cdot 10} = 2$~m.}
+\end{probs}
+\grupo{En los problemas 13 a 16 calcule el trabajo, la potencia o la eficiencia.}
+\begin{probs}
+  \item Una persona empuja una caja $25$~m con una fuerza de $80$~N. ¿Cuánto trabajo hace? \res{$2\,000$~J.}
+  \item Un bombillo de $60$~W pasa $2$ horas encendido. ¿Cuánta energía usa en julios y en kWh? \res{$60 \cdot 7\,200 = 432\,000$~J $= 0.12$~kWh.}
+  \item Un motor sube $200$~kg a $15$~m en $30$~s ($g = 10$~m/s$^2$). ¿Cuál es su potencia útil? \res{$\frac{30\,000}{30} = 1\,000$~W.}
+  \item Un motor recibe $2\,000$~J y entrega $1\,500$~J de trabajo útil. ¿Cuál es su eficiencia? \res{$75\,\%$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un ciclista de $70$~kg (con su bicicleta) parte del reposo, baja $20$~m de altura y llega a $15$~m/s. ¿Cuánta energía se volvió calor? ($g = 10$~m/s$^2$.) \res{$14\,000 - 7\,875 = 6\,125$~J.}
+  \item Un resorte de constante $500$~N/m se comprime $0.20$~m y lanza una bola de $0.10$~kg. ¿Cuánta energía guarda y con qué rapidez sale la bola? \res{$\tfrac12 \cdot 500 \cdot 0.04 = 10$~J; $v = \sqrt{2 \cdot 10 / 0.1} \approx 14.1$~m/s.}
+  \item Por una central caen $20$~m$^3$ de agua por segundo desde $100$~m ($g = 9.8$~m/s$^2$). ¿Qué potencia trae el agua? Si la central tiene una eficiencia del $90\,\%$, ¿cuánta electricidad entrega? \res{$1.96 \times 10^{7}$~W $= 19.6$~MW; entrega unos $17.6$~MW.}
+  \item Un carro frena en $8$~m cuando va a $40$~km/h. Con la misma fuerza de frenado, ¿en cuántos metros frena a $80$~km/h? \res{$4 \cdot 8 = 32$~m.}
+  \item ¿Por qué un ciclista que baja una cuesta larga sin frenar deja de acelerar en algún momento? \res{El roce del aire crece con la rapidez; cuando disipa cada segundo tanta energía como la potencial que pierde, la rapidez ya no aumenta.}
+  \item Una atleta corre a $9$~m/s. Si toda su energía cinética se volviera potencial, ¿cuánto subiría su centro de masa? ($g = 10$~m/s$^2$.) \res{$h = \frac{81}{20} = 4.05$~m.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una pelota se suelta desde $5$~m sin roce. Cuando está a $1$~m del suelo,
+    \abcd{su energía potencial es un quinto de la inicial y la cinética, cuatro quintos}{su energía cinética es un quinto de la inicial}{las dos energías son iguales}{su energía mecánica disminuyó}
+    \res{A. A $1$~m le queda $\frac15$ de la altura; lo demás es cinética.}
+  \item Un carro pasa de $10$ a $30$~m/s. Su energía cinética se multiplica por
+    \abcd{$3$}{$6$}{$9$}{$20$}
+  \item Una bola rueda por una pista en U con roce. Al subir por el otro lado llega
+    \abcd{a la misma altura}{más alto}{menos alto, porque parte de la energía se volvió calor}{a ninguna altura}
+    \res{C. El roce convierte parte de la energía mecánica en calor.}
+  \item Dos estudiantes de igual masa suben la misma escalera, uno en $10$~s y otro en $20$~s. Es correcto que
+    \abcd{el primero hizo el doble de trabajo}{hicieron el mismo trabajo y el primero desarrolló el doble de potencia}{el segundo desarrolló más potencia}{ninguno hizo trabajo}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué se dice que la energía se «degrada» si siempre se conserva? \res{Porque termina como calor repartido en el ambiente, una forma que ya no sirve para producir movimiento.}
+  \item Si la energía potencial depende del nivel de referencia, ¿por qué el resultado de un problema no cambia al escoger otro nivel?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Calor y temperatura}
+\begin{entrada}
+\begin{repaso}
+  \item Energía cinética y conservación de la energía (sección 6.1).
+  \item La materia está hecha de partículas (átomos y moléculas) en movimiento.
+  \item Despejar una incógnita en una ecuación de primer grado.
+\end{repaso}
+\introduccion En Bogotá, a unos $2\,600$~m de altura, el agua de la olla hierve a unos $92\,^{\circ}$C; en Cartagena, a nivel del
+mar, a $100\,^{\circ}$C. Una persona que prepara aguapanela en las dos ciudades gasta distinto gas, espera distinto tiempo y, sin
+embargo, en los dos casos el termómetro se queda quieto mientras el agua hierve, aunque el fogón siga encendido. ¿Adónde va esa
+energía? Para responder hay que separar dos ideas que en la vida diaria se mezclan:
+\begin{center}\itshape ¿Qué diferencia hay entre la temperatura de un cuerpo y el calor que recibe?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.2 de Ciencias Naturales. En la app igualas temperaturas, clasificas los caminos del calor y mezclas agua; aquí
+están las escalas, la fórmula $Q = mc\Delta T$, la calorimetría con sustancias distintas y los cambios de estado.}
+
+\tema{Temperatura} Las partículas de cualquier cuerpo se mueven sin parar: vibran, giran, chocan. Un cuerpo está más caliente
+cuando sus partículas se mueven, en promedio, más rápido.
+
+\begin{definicion}{Temperatura y escalas}
+La \textbf{temperatura} mide la energía cinética promedio de las partículas de un cuerpo. Se mide con termómetros en tres escalas:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Celsius} ($^{\circ}$C): $0\,^{\circ}$C es la fusión del hielo y $100\,^{\circ}$C la ebullición del agua a nivel del mar.
+  \item \textbf{Kelvin} (K), la del SI: $T = t + 273.15$. Su cero, $0$~K $= -273.15\,^{\circ}$C, es el \emph{cero absoluto}: la
+    temperatura más baja posible. Un cambio de $1\,^{\circ}$C es un cambio de $1$~K.
+  \item \textbf{Fahrenheit} ($^{\circ}$F): $t_F = \tfrac{9}{5}\, t + 32$.
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t/\a/\b/\c in {0/{$^{\circ}$C}/{100}/{37}/{0},13/K/{373}/{310}/{273},26/{$^{\circ}$F}/{212}/{98.6}/{32}}{%
+    \draw[ztinta,line width=.5pt,rounded corners=1mm] (\x-1.5,-2) rectangle (\x+1.5,34);
+    \fill[zcoral!70] (\x,-3) circle (2.6); \fill[zcoral!70] (\x-.6,-2) rectangle (\x+.6,16.5);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (\x,38) {\t};
+    \foreach \y/\v in {30/\a,16.5/\b,6/\c}{\draw[ztinta,line width=.3pt] (\x+1.5,\y)--(\x+2.8,\y); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (\x+2.8,\y) {\v};}}
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (-3,30) {hierve};
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (-3,16.5) {cuerpo};
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (-3,6) {hielo};
+\end{tikzpicture}}{Tres escalas para las mismas temperaturas: el agua que hierve, el cuerpo humano y el hielo que se funde.}
+
+\begin{ejemplo}{Cambiar de escala}
+(a) La temperatura media de Bogotá es de unos $14\,^{\circ}$C. ¿Cuánto es en kelvin? (b) El nitrógeno líquido hierve a $77$~K.
+¿Cuánto es en grados Celsius? (c) Un termómetro marca $98.6\,^{\circ}$F. ¿Tiene fiebre la persona?
+
+\solucion (a) $T = 14 + 273.15 = 287.15 \approx 287$~K. (b) $t = 77 - 273.15 = -196.15 \approx -196\,^{\circ}$C.
+(c) Se despeja $t$ de la fórmula de Fahrenheit:
+\[ t = \tfrac{5}{9}\,(t_F - 32) = \tfrac59\,(98.6 - 32) = \tfrac59 \cdot 66.6 = 37\,^{\circ}\text{C}: \]
+es la temperatura normal del cuerpo, no hay fiebre (figura 6.2.1). Observe que en kelvin nunca hay valores negativos. \fin
+\end{ejemplo}
+
+\tema{Calor y equilibrio} Si se juntan dos cuerpos a distinta temperatura, las partículas rápidas del caliente chocan con las lentas
+del frío y les pasan energía. El caliente se enfría y el frío se calienta, hasta que los dos quedan a la misma temperatura.
+
+\begin{definicion}{Calor}
+El \textbf{calor} $Q$ es la energía que pasa de un cuerpo a otro \emph{por causa de una diferencia de temperatura}, siempre del
+cuerpo a mayor temperatura hacia el de menor temperatura. Se mide en julios (o en calorías). Un cuerpo no «tiene» calor: tiene
+temperatura y energía interna; el calor es energía en tránsito.
+\end{definicion}
+
+\begin{propiedad}{Equilibrio térmico}
+Dos cuerpos en contacto intercambian calor hasta llegar a la misma temperatura, llamada temperatura de equilibrio; entonces el
+intercambio se detiene. Si un cuerpo A está en equilibrio con un termómetro y el cuerpo B también, A y B están a la misma
+temperatura (es la \emph{ley cero} de la termodinámica, la que hace posible medir con termómetros).
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=.42mm]
+  \foreach \v in {20,40,60,80}{\draw[zlinea,line width=.3pt] (0,\v)--(10.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=0:10.5,samples=40] (\x,{45+40*exp(-\x/2.4)});
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:10.5,samples=40] (\x,{45-25*exp(-\x/2.4)});
+  \draw[zverde,line width=.5pt,dashed] (0,45)--(10.5,45); \node[font=\zsf\tiny,text=zverde!80!black,anchor=south east] at (10.5,46) {equilibrio};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (.3,84) {caliente};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (.3,16) {frío};
+  \node[font=\zsf\tiny,text=zgris] at (5.2,6) {tiempo};
+\end{tikzpicture}}{Al ponerse en contacto, las dos temperaturas se acercan cada vez más despacio a la de equilibrio.}
+
+La figura 6.2.2 muestra cómo ocurre: al principio, cuando la diferencia es grande, el calor pasa rápido; a medida que las
+temperaturas se acercan, pasa cada vez más despacio. Ninguno de los dos cuerpos cruza la temperatura de equilibrio.
+
+\tema{Unos cuestan más que otros} Para subir un grado la temperatura de $1$~kg de agua hacen falta unos $4\,186$~J; para subir un
+grado $1$~kg de hierro bastan $450$~J. Cada sustancia tiene su propio «precio» por grado.
+
+\begin{definicion}{Calor específico}
+El \textbf{calor específico} $c$ de una sustancia es el calor que necesita $1$~kg de ella para que su temperatura suba $1\,^{\circ}$C.
+El calor que gana (o pierde) un cuerpo de masa $m$ cuando su temperatura cambia $\Delta T = T_f - T_i$ es
+\begin{equation}
+  Q = m\, c\, \Delta T .
+\end{equation}
+$Q$ es positivo si el cuerpo gana calor y negativo si lo pierde. Unidades de $c$: J/(kg$\cdot\,^{\circ}$C).
+\end{definicion}
+
+\begin{center}\zsf\small
+\begin{tabular}{@{}lr@{\hspace{8mm}}lr@{}}\toprule
+Sustancia & $c$ (J/(kg$\cdot\,^{\circ}$C)) & Sustancia & $c$ (J/(kg$\cdot\,^{\circ}$C)) \\ \midrule
+Agua líquida & $4\,186$ & Vidrio & $840$ \\
+Hielo & $2\,100$ & Arena seca & $830$ \\
+Aceite de cocina & $\approx 2\,000$ & Hierro & $450$ \\
+Aire & $1\,000$ & Cobre & $385$ \\
+Aluminio & $900$ & Plomo & $128$ \\ \bottomrule
+\end{tabular}\end{center}
+
+El agua tiene uno de los calores específicos más altos de todas las sustancias comunes: se calienta y se enfría despacio. Por eso
+los mares suavizan el clima de las costas y por eso el cuerpo, que es en su mayor parte agua, no cambia de temperatura con cada
+cambio del ambiente. En los problemas suele redondearse a $c_{\text{agua}} = 4\,200$~J/(kg$\cdot\,^{\circ}$C).
+
+\begin{ejemplo}{La olla de aguapanela}
+En Bogotá se calientan $2.0$~kg de agua de $16\,^{\circ}$C hasta que empiezan a hervir, a $92\,^{\circ}$C, en una olla de aluminio de
+$0.60$~kg. ¿Cuánto calor reciben el agua y la olla? Use $c_{\text{agua}} = 4\,186$ y $c_{\text{Al}} = 900$~J/(kg$\cdot\,^{\circ}$C).
+
+\solucion Los dos suben $\Delta T = 92 - 16 = 76\,^{\circ}$C. Por (1):
+\begin{align*}
+Q_{\text{agua}} &= 2.0 \cdot 4\,186 \cdot 76 = 636\,272 \text{ J}, \\
+Q_{\text{olla}} &= 0.60 \cdot 900 \cdot 76 = 41\,040 \text{ J}.
+\end{align*}
+En total, unos $677\,000$~J $\approx 6.8 \times 10^{5}$~J. La olla se lleva apenas el $6\,\%$: aunque pesa casi un tercio de lo que
+pesa el agua, su calor específico es casi cinco veces menor. El fogón entrega más que eso, porque parte del calor se escapa al
+aire. \fin
+\end{ejemplo}
+
+\tema{Calorimetría} Si dos cuerpos intercambian calor dentro de un recipiente aislado, nada se pierde: todo el calor que sale de uno
+entra en el otro. Esa igualdad permite calcular la temperatura de equilibrio.
+
+\begin{propiedad}{Calor cedido igual a calor ganado}
+En un sistema aislado, el calor que ceden los cuerpos que se enfrían es igual al que ganan los que se calientan:
+\begin{equation}
+  m_1 c_1 \,(T_1 - T_{eq}) = m_2 c_2 \,(T_{eq} - T_2), \qquad T_1 > T_{eq} > T_2 .
+\end{equation}
+Si los dos cuerpos son de la misma sustancia, $c$ se cancela y $T_{eq} = \dfrac{m_1 T_1 + m_2 T_2}{m_1 + m_2}$: un promedio
+ponderado por las masas.
+\end{propiedad}
+
+\begin{ejemplo}{Un trozo de hierro en agua}
+Un trozo de hierro de $0.30$~kg a $200\,^{\circ}$C se sumerge en $1.0$~kg de agua a $20\,^{\circ}$C, dentro de un recipiente aislado.
+¿A qué temperatura quedan? Use $c_{\text{Fe}} = 450$ y $c_{\text{agua}} = 4\,186$~J/(kg$\cdot\,^{\circ}$C).
+
+\solucion Por (2), con $T$ la temperatura de equilibrio:
+\[ \anotab{calor que cede el hierro}{0.30 \cdot 450 \cdot (200 - T)} = \anotab{calor que gana el agua}{1.0 \cdot 4\,186 \cdot (T - 20)} . \]
+Es decir, $135\,(200 - T) = 4\,186\,(T - 20)$, o sea $27\,000 - 135\,T = 4\,186\,T - 83\,720$. Agrupando,
+$110\,720 = 4\,321\,T$ y $T \approx 25.6\,^{\circ}$C. El hierro bajó más de $174$ grados y el agua subió menos de $6$: el agua tiene
+más masa y un calor específico nueve veces mayor. La temperatura de equilibrio no es el punto medio ($110\,^{\circ}$C), sino que
+queda muy cerca de la del agua. \fin
+\end{ejemplo}
+
+\tema{El calor es energía} Hasta el siglo XIX muchos científicos creían que el calor era un fluido invisible, el «calórico». James
+Prescott Joule mostró en la década de 1840 que el trabajo mecánico se convierte en calor siempre en la misma proporción: una caloría
+equivale a unos $4.18$~J. Así se unieron las dos secciones de este capítulo.
+
+\begin{ejemplo}{El experimento de Joule}
+En un aparato como el de Joule, dos pesas de $10$~kg bajan $2$~m y, al bajar, hacen girar unas paletas dentro de $0.50$~kg de agua
+en un recipiente aislado. Se repite la caída $20$ veces. Si toda la energía potencial perdida se convierte en calor del agua,
+¿cuánto sube su temperatura? Use $g = 9.8$~m/s$^2$ y $c = 4\,186$~J/(kg$\cdot\,^{\circ}$C).
+
+\solucion Energía potencial perdida: $E = 2 \cdot 10 \cdot 9.8 \cdot 2 \cdot 20 = 7\,840$~J. Esa energía es el calor $Q$ que recibe el
+agua; por (1),
+\[ \Delta T = \frac{Q}{m c} = \frac{7\,840}{0.50 \cdot 4\,186} \approx 3.7\,^{\circ}\text{C}. \]
+Un aumento pequeño para tanto esfuerzo: hace falta mucho trabajo para calentar un poco de agua. Por eso Joule necesitó termómetros
+muy precisos. \fin
+\end{ejemplo}
+
+\tema{Tres caminos del calor} El calor pasa de un lugar a otro de tres maneras (figura 6.2.3). En la \textbf{conducción} pasa de
+partícula en partícula dentro de un material o entre cuerpos en contacto, sin que la materia se desplace: los metales son buenos
+conductores; la madera, el icopor, la lana y el aire quieto son aislantes. En la \textbf{convección} un líquido o un gas caliente,
+menos denso, sube, y el frío baja a ocupar su lugar: así se forman las corrientes dentro de una olla, las brisas del mar y buena
+parte del clima. En la \textbf{radiación} el calor viaja como ondas electromagnéticas, que no necesitan materia: así llega el calor
+del Sol a través del vacío. Todo cuerpo radia; los oscuros y opacos absorben y emiten mejor que los claros y brillantes.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \shade[left color=zcoral!80,right color=zazul!25] (0,10) rectangle (34,15);
+    \draw[ztinta,line width=.4pt] (0,10) rectangle (34,15);
+    \foreach \x in {2,...,7}{\draw[zcoral,line width=.5pt] (\x*1.2-1.5,2) .. controls (\x*1.2-2.5,5) and (\x*1.2-.5,6) .. (\x*1.2-1.5,9.5);}
+    \foreach \x in {6,12,...,30}{\fill[ztinta] (\x,12.5) circle (.55);}
+    \draw[zcoral,line width=.6pt,-{Stealth[length=1.6mm]}] (8,18) -- (28,18);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (17,24) {Conducción};
+    \node[font=\zsf\tiny,text=zgris,align=center] at (17,-3) {de partícula en partícula;\\la materia no se mueve};
+  \end{scope}
+  \begin{scope}[shift={(46,0)}]
+    \draw[ztinta,line width=.6pt] (0,15) -- (0,3) -- (28,3) -- (28,15);
+    \fill[zazul!12] (.3,3.3) rectangle (27.7,13);
+    \draw[zcoral,line width=.6pt,-{Stealth[length=1.5mm]}] (14,5) -- (14,11.5);
+    \draw[zazul,line width=.6pt,-{Stealth[length=1.5mm]}] (14,11.5) to[out=0,in=90] (24,8) to[out=-90,in=0] (16,4.5);
+    \draw[zazul,line width=.6pt,-{Stealth[length=1.5mm]}] (14,11.5) to[out=180,in=90] (4,8) to[out=-90,in=180] (12,4.5);
+    \foreach \x in {10,14,18}{\draw[zambar,line width=.6pt] (\x,1.5) -- (\x-1,-.5) (\x,1.5) -- (\x+1,-.5);}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (14,24) {Convección};
+    \node[font=\zsf\tiny,text=zgris,align=center] at (14,-3) {el fluido caliente sube\\y el frío baja};
+  \end{scope}
+  \begin{scope}[shift={(90,0)}]
+    \fill[zambar] (3,15) circle (3.2);
+    \foreach \y in {9,13,17}{\draw[zambar,line width=.6pt,-{Stealth[length=1.4mm]}] plot[smooth,domain=7:27,samples=30] (\x,{\y-2+.9*sin(\x*65)});}
+    \fill[ztinta!80] (29,6) rectangle (35,18);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (18,24) {Radiación};
+    \node[font=\zsf\tiny,text=zgris,align=center] at (18,-3) {ondas que cruzan\\incluso el vacío};
+  \end{scope}
+\end{tikzpicture}}{Los tres caminos del calor: por contacto, con el fluido que se mueve y en forma de ondas.}
+
+\begin{ejemplo}{Latas al sol}
+Para saber si el color influye en cuánto se calienta un objeto al sol, un grupo pinta una lata de negro mate y otra de blanco, las
+llena con $300$~mL de agua a $20\,^{\circ}$C y las pone juntas al sol. Mide la temperatura cada $10$ minutos.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Tiempo (min) & 0 & 10 & 20 & 30 \\ \midrule
+Lata negra ($^{\circ}$C) & 20 & 31 & 38 & 42 \\
+Lata blanca ($^{\circ}$C) & 20 & 24 & 27 & 29 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué se cambió, qué se midió y qué se mantuvo igual? (b) ¿Qué concluyen los datos? (c) ¿Por qué cada vez suben más despacio?
+
+\solucion (a) Se cambió el color (variable independiente); se midió la temperatura del agua (dependiente); se mantuvieron iguales
+las latas, la cantidad y la temperatura inicial del agua, el lugar y el tiempo al sol (controladas). (b) En $30$ minutos la negra
+subió $22$ grados y la blanca $9$: la superficie negra absorbe mucho más la radiación del Sol. La conclusión vale para estas latas;
+no dice nada, por ejemplo, del material. (c) Al calentarse, el agua pierde cada vez más calor hacia el aire más frío; la
+temperatura sube hasta que lo que entra iguala a lo que sale. \fin
+\end{ejemplo}
+
+\tema{Los cambios de estado} Cuando el hielo se funde o el agua hierve, el termómetro se detiene aunque se siga dando calor. Esa
+energía no sube la temperatura: se usa en separar las partículas, rompiendo las uniones que las mantenían juntas.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.27mm]
+  \foreach \v in {-20,0,50,100}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \draw[zazul,line width=.9pt] (0,-20) -- (2,0) -- (8,0) -- (14,100) -- (34,100) -- (37,125);
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (5,1) {funde};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (24,101) {hierve};
+  \node[font=\zsf\tiny,text=zgris,anchor=west,rotate=60] at (9.5,22) {calienta};
+  \node[font=\zsf\tiny,text=zgris] at (19,-36) {calor recibido};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (0,128) {$^{\circ}$C};
+\end{tikzpicture}}{Curva de calentamiento del agua a nivel del mar. En los tramos planos el calor cambia el estado, no la temperatura.}
+
+\begin{definicion}{Calor latente}
+El \textbf{calor latente} $L$ es el calor que necesita $1$~kg de una sustancia para cambiar de estado sin cambiar de temperatura.
+Para una masa $m$:
+\begin{equation}
+  Q = m\, L .
+\end{equation}
+Para el agua: fusión, $L_f = 3.34 \times 10^{5}$~J/kg (a $0\,^{\circ}$C); vaporización, $L_v = 2.26 \times 10^{6}$~J/kg (a
+$100\,^{\circ}$C). El mismo calor se devuelve en el cambio contrario (congelación, condensación).
+\end{definicion}
+
+\begin{ejemplo}{Fundir hielo y calentarlo}
+¿Cuánto calor se necesita para convertir $0.50$~kg de hielo a $0\,^{\circ}$C en agua a $20\,^{\circ}$C? Use $c_{\text{agua}} = 4\,186$
+J/(kg$\cdot\,^{\circ}$C).
+
+\solucion Son dos pasos (figura 6.2.4). Fundir, por (3): $Q_1 = 0.50 \cdot 3.34 \times 10^{5} = 167\,000$~J. Calentar el agua de $0$ a
+$20\,^{\circ}$C, por (1): $Q_2 = 0.50 \cdot 4\,186 \cdot 20 = 41\,860$~J. En total,
+\[ Q = 167\,000 + 41\,860 = 208\,860 \text{ J} \approx 2.1 \times 10^{5} \text{ J}. \]
+Solo fundir el hielo cuesta lo mismo que calentar esa agua líquida unos $80$ grados: $167\,000 \div (0.50 \cdot 4\,186) \approx 80$.
+Por eso un trozo de hielo enfría tanto una bebida: al fundirse le quita mucho calor sin calentarse. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El sudor}
+En un partido de fútbol en Barranquilla, un jugador evapora $0.50$~kg de sudor. A la temperatura de la piel, el calor de vaporización
+del agua es de unos $2.4 \times 10^{6}$~J/kg. (a) ¿Cuánto calor le quita el sudor? (b) Si ese calor se quedara en su cuerpo de
+$70$~kg (calor específico del cuerpo, unos $3\,500$~J/(kg$\cdot\,^{\circ}$C)), ¿cuánto subiría su temperatura?
+
+\solucion (a) Por (3): $Q = 0.50 \cdot 2.4 \times 10^{6} = 1.2 \times 10^{6}$~J. (b) Por (1):
+\[ \Delta T = \frac{1.2 \times 10^{6}}{70 \cdot 3\,500} \approx 4.9\,^{\circ}\text{C}. \]
+Sin sudar, el jugador pasaría de $37$ a casi $42\,^{\circ}$C, una temperatura peligrosa. El sudor enfría porque, para evaporarse, el agua
+toma el calor de la piel. Con aire muy húmedo el sudor se evapora poco y refresca menos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de calor}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique quién gana calor y quién lo pierde: siempre va del más caliente al más frío.
+  \item Si cambia la temperatura, use $Q = mc\Delta T$; si cambia el estado, $Q = mL$; si pasan las dos cosas, sume los tramos.
+  \item En una mezcla aislada, iguale el calor cedido con el ganado, escribiendo cada $\Delta T$ como un número positivo.
+  \item Compruebe que la temperatura de equilibrio queda \emph{entre} las dos temperaturas iniciales.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El «frío» no pasa de un cuerpo a otro. Cuando una baldosa se siente fría, es la mano la que le pasa calor.
+  \item Dos objetos que llevan horas en el mismo cuarto están a la misma temperatura aunque al tocarlos uno parezca más frío: el
+    que conduce mejor se lleva más rápido el calor de la mano.
+  \item Un termo frena los tres caminos: el vacío entre sus dos paredes impide la conducción y la convección, y las superficies
+    plateadas reflejan la radiación.
+  \item La temperatura a la que hierve el agua depende de la presión del aire: a más altura, menor presión y menor temperatura de
+    ebullición. Por eso en Bogotá los alimentos tardan más en cocinarse.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+A $1$~kg de agua y a $1$~kg de aceite de cocina, los dos a $20\,^{\circ}$C, se les da la misma cantidad de calor. El agua sube
+$5\,^{\circ}$C. Si el calor específico del aceite es más o menos la mitad del del agua, el aceite sube aproximadamente
+\par\vspace{2mm}
+\opc{A}{$2.5\,^{\circ}$C}\quad\opc{B}{$5\,^{\circ}$C}\quad\opc{C}{$10\,^{\circ}$C}\quad\opc{D}{$25\,^{\circ}$C}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Con el mismo $Q$ y la misma masa, $\Delta T = \frac{Q}{mc}$: la mitad de $c$ da el doble
+  de $\Delta T$.}
+\trampa{zcoral}{\textbf{A} invierte la relación: un calor específico menor hace subir \emph{más} la temperatura, no menos.}
+\trampa{zcoral}{\textbf{B} supone que el mismo calor produce el mismo cambio en cualquier sustancia.}
+\trampa{zcoral}{\textbf{D} suma la temperatura inicial con el cambio del agua; no tiene relación con los calores específicos.}
+\end{asiexamen}
+
+\par\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 trabaje con las escalas de temperatura (use $T = t + 273$).}
+\begin{probs}
+  \item Pase $25\,^{\circ}$C a kelvin. \res{$298$~K.}
+  \item Pase $300$~K a grados Celsius. \res{$27\,^{\circ}$C.}
+  \item Pase $40\,^{\circ}$C a grados Fahrenheit. \res{$\tfrac95 \cdot 40 + 32 = 104\,^{\circ}$F.}
+  \item Pase $50\,^{\circ}$F a grados Celsius. \res{$\tfrac59 \cdot 18 = 10\,^{\circ}$C.}
+  \item Si la temperatura de un horno sube $15\,^{\circ}$C, ¿cuántos kelvin subió? \res{$15$~K.}
+  \item ¿Puede un cuerpo estar a $-300\,^{\circ}$C? Explique. \res{No: la temperatura más baja posible es el cero absoluto, $-273.15\,^{\circ}$C.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use $Q = mc\Delta T$, con $c_{\text{agua}} = 4\,200$~J/(kg$\cdot\,^{\circ}$C) y los demás valores de la tabla.}
+\begin{probs}
+  \item ¿Cuánto calor se necesita para calentar $3$~kg de agua de $20$ a $70\,^{\circ}$C? \res{$3 \cdot 4\,200 \cdot 50 = 630\,000$~J.}
+  \item ¿Cuánto calor necesitan $0.5$~kg de aluminio para pasar de $25$ a $125\,^{\circ}$C? \res{$0.5 \cdot 900 \cdot 100 = 45\,000$~J.}
+  \item Se dan $84\,000$~J a $2$~kg de agua. ¿Cuánto sube su temperatura? \res{$\frac{84\,000}{2 \cdot 4\,200} = 10\,^{\circ}$C.}
+  \item Un bloque de $4$~kg recibe $18\,000$~J y sube $10\,^{\circ}$C. ¿Cuál es su calor específico y de qué material puede ser? \res{$450$~J/(kg$\cdot\,^{\circ}$C): hierro.}
+  \item ¿Cuánto calor cede $1.5$~kg de agua al enfriarse de $80$ a $30\,^{\circ}$C? \res{$1.5 \cdot 4\,200 \cdot 50 = 315\,000$~J.}
+  \item Se mezclan $4$~kg de agua a $15\,^{\circ}$C con $1$~kg de agua a $90\,^{\circ}$C, sin pérdidas. ¿Cuál es la temperatura final? \res{$\frac{4 \cdot 15 + 1 \cdot 90}{5} = 30\,^{\circ}$C.}
+\end{probs}
+\grupo{En los problemas 13 a 16 diga si el calor viaja por conducción, convección o radiación.}
+\begin{probs}
+  \item Una varilla de hierro con un extremo en el fogón se calienta en el otro extremo. \res{Conducción.}
+  \item El aire caliente de un fogón de leña sube y sale por la chimenea. \res{Convección.}
+  \item Se siente en la cara el calor de una hoguera a dos metros. \res{Radiación.}
+  \item De día, en Santa Marta, sopla brisa del mar hacia la tierra. \res{Convección: el aire sobre la tierra, más caliente, sube y el del mar ocupa su lugar.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una pieza de cobre de $0.20$~kg a $100\,^{\circ}$C se echa en $0.50$~kg de agua a $20\,^{\circ}$C en un recipiente aislado. ¿Cuál es la temperatura final? ($c_{\text{Cu}} = 390$.) \res{$78\,(100 - T) = 2\,100\,(T - 20)$: $T \approx 22.9\,^{\circ}$C.}
+  \item ¿Cuánto calor se necesita para fundir $2$~kg de hielo a $0\,^{\circ}$C? \res{$2 \cdot 3.34 \times 10^{5} = 6.68 \times 10^{5}$~J.}
+  \item ¿Cuánto calor se necesita para evaporar $0.5$~kg de agua a $100\,^{\circ}$C? \res{$0.5 \cdot 2.26 \times 10^{6} = 1.13 \times 10^{6}$~J.}
+  \item Una pesa de $5$~kg baja $2$~m, $50$ veces, moviendo unas paletas dentro de $1$~kg de agua aislada. ¿Cuánto sube la temperatura del agua? ($g = 10$~m/s$^2$.) \res{$E = 5\,000$~J; $\Delta T = \frac{5\,000}{4\,200} \approx 1.2\,^{\circ}$C.}
+  \item ¿Por qué un termo tiene doble pared con vacío y superficies plateadas? \res{El vacío frena la conducción y la convección; lo plateado refleja la radiación.}
+  \item El agua de una cascada cae $100$~m. Si toda su energía potencial se volviera calor del agua, ¿cuánto subiría su temperatura? ($g = 10$~m/s$^2$.) \res{$\Delta T = \frac{gh}{c} = \frac{1\,000}{4\,200} \approx 0.24\,^{\circ}$C.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un bloque de cobre y uno de aluminio, de igual masa y a $100\,^{\circ}$C, se ponen cada uno en un baño igual de agua a $20\,^{\circ}$C. Calienta más su baño
+    \abcd{el de cobre, porque conduce mejor}{el de aluminio, porque su calor específico es mayor y cede más calor al enfriarse}{los dos igual, porque estaban a la misma temperatura}{ninguno, porque el agua no cambia}
+    \res{B. Al bajar los mismos grados, el aluminio ($c = 900$) cede más del doble de calor que el cobre ($c = 385$).}
+  \item Un cuerpo A a $70\,^{\circ}$C y uno B a $30\,^{\circ}$C se ponen en contacto, aislados. Es correcto que
+    \abcd{el frío pasa de B a A}{pasa calor de A a B hasta que tengan la misma temperatura}{pasa calor hasta que tengan el mismo calor}{A se queda a $70\,^{\circ}$C}
+  \item Al calentar hielo, la temperatura se queda en $0\,^{\circ}$C un tiempo aunque se siga dando calor, porque
+    \abcd{el termómetro se daña}{el calor se pierde en el aire}{el calor se usa en fundir el hielo}{el hielo no recibe calor}
+    \res{C. Es el calor latente de fusión.}
+  \item Al salir de la piscina se siente frío aunque el aire esté a $28\,^{\circ}$C, porque
+    \abcd{el agua de la piscina está helada}{el agua, al evaporarse de la piel, le quita calor}{el cuerpo produce frío}{el aire le pasa frío a la piel}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un cuerpo recibir calor sin que suba su temperatura? Dé un ejemplo. \res{Sí: mientras cambia de estado, como el agua que hierve.}
+  \item ¿Por qué el agua de una olla tapada hierve antes que la de una olla destapada?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Cuál es la energía cinética de un balón de $0.4$~kg que va a $20$~m/s? \resp{$\tfrac12 \cdot 0.4 \cdot 400 = 80$~J.}
+  \item ¿Cuánta energía potencial gana un niño de $30$~kg que sube a un tobogán de $3$~m? ($g = 10$~m/s$^2$.) \resp{$900$~J.}
+  \item Sin roce, ¿con qué rapidez llega abajo ese niño? \resp{$\sqrt{2 \cdot 10 \cdot 3} = \sqrt{60} \approx 7.7$~m/s.}
+  \item Si llega a $6$~m/s, ¿cuánta energía se volvió calor? \resp{$900 - \tfrac12 \cdot 30 \cdot 36 = 900 - 540 = 360$~J.}
+  \item La rapidez de un camión se multiplica por $4$. ¿Por cuánto se multiplica su energía cinética? \resp{Por $16$.}
+  \item Un motor sube $50$~kg a $8$~m en $5$~s ($g = 10$~m/s$^2$). ¿Cuál es su potencia útil? \resp{$\frac{4\,000}{5} = 800$~W.}
+  \item Una máquina recibe $5\,000$~J y entrega $1\,500$~J útiles. ¿Cuál es su eficiencia y adónde va el resto? \resp{$30\,\%$; el resto se vuelve calor.}
+  \item Pase $-10\,^{\circ}$C a kelvin y $373$~K a grados Celsius. \resp{$263$~K; $100\,^{\circ}$C.}
+  \item ¿Cuánto calor necesitan $5$~kg de agua para subir de $18$ a $28\,^{\circ}$C? ($c = 4\,200$.) \resp{$210\,000$~J.}
+  \item Se mezclan $2$~kg de agua a $10\,^{\circ}$C y $3$~kg a $60\,^{\circ}$C. ¿Temperatura final? \resp{$\frac{20 + 180}{5} = 40\,^{\circ}$C.}
+  \item ¿Cuánto calor se necesita para fundir $0.2$~kg de hielo a $0\,^{\circ}$C? \resp{$0.2 \cdot 3.34 \times 10^{5} = 66\,800$~J.}
+  \item Explique la diferencia entre calor y temperatura en una frase. \resp{La temperatura mide la agitación promedio de las partículas de un cuerpo; el calor es la energía que pasa de un cuerpo a otro por una diferencia de temperatura.}
+  \item ¿Por qué el calor del Sol llega a la Tierra si en el espacio casi no hay materia? \resp{Llega por radiación, que no necesita materia.}
+  \item Un trozo de plomo de $1$~kg ($c = 128$) y uno de aluminio de $1$~kg ($c = 900$) reciben $9\,000$~J cada uno. ¿Cuánto sube cada uno? \resp{Plomo: unos $70\,^{\circ}$C; aluminio: $10\,^{\circ}$C.}
+  \item Un martillo golpea un clavo muchas veces y el clavo se calienta. ¿Qué transformación de energía ocurre? \resp{La energía cinética del martillo se convierte en calor (energía interna) del clavo.}
+\end{probs}
+\end{problemas}

@@ -1,0 +1,960 @@
+% Capítulo «Validar procedimientos» (mundo icf-ma-argumenta de la app). Libro 1, Matemáticas, capítulo 8.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Validar\\procedimientos}{%
+  \lista{8.1}{¿Es correcto el razonamiento?}
+  \lista{8.2}{Contraejemplos}
+  \lista{8.3}{¿Alcanza la información?}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zazul!10] (22,22) ellipse (22 and 18); \draw[zazul,line width=.8pt] (22,22) ellipse (22 and 18);
+    \fill[zcoral!18] (16,19) ellipse (10 and 8); \draw[zcoral,line width=.8pt] (16,19) ellipse (10 and 8);
+    \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (16,19) {P};
+    \node[font=\zsf\scriptsize\bfseries,text=zazul] at (33,32) {Q};
+    \draw[ztinta,line width=.7pt] (34.2,13.2)--(37.8,16.8) (34.2,16.8)--(37.8,13.2);
+    \node[font=\zsf\tiny,text=ztinta,anchor=north] at (36,12.5) {¿y este?};
+    \foreach \y/\t/\c/\m in {38/paso 1/zverde/{\ding{51}},27/paso 2/zverde/{\ding{51}},16/paso 3/zcoral/{\ding{55}},5/paso 4/zgris/{--}}{%
+      \fill[\c!10] (52,\y-3.6) rectangle (74,\y+3.6); \draw[\c,line width=.6pt] (52,\y-3.6) rectangle (74,\y+3.6);
+      \node[font=\zsf\scriptsize,text=ztinta] at (61,\y) {\t};
+      \node[font=\scriptsize,text=\c] at (70,\y) {\m};}
+    \foreach \y in {34.4,23.4,12.4}{\draw[ztinta,-{Stealth[length=1.4mm]},line width=.5pt] (63,\y)--(63,\y-3.6);}
+  \end{tikzpicture}}{%
+  En matemáticas no basta con tener la respuesta: hay que poder decir \emph{por qué} es la respuesta. Un procedimiento que
+  llega al número correcto por un camino equivocado no sirve, y una afirmación que «suena lógica» puede ser falsa. Este
+  capítulo trata de cómo revisar razonamientos, los propios y los ajenos.
+
+  Primero verás cómo funcionan las frases «si\dots, entonces\dots», cuáles conclusiones se siguen de ellas y cuáles no, y qué
+  significa que una condición \emph{baste} o \emph{haga falta}. Después aprenderás a tumbar una afirmación general con un solo
+  caso, el contraejemplo, y a saber cuándo algo pasa siempre, a veces o nunca. Al final decidirás si los datos de un problema
+  alcanzan para responderlo, qué datos sobran y cuáles faltan.
+
+  En el examen estas preguntas casi nunca piden una cuenta nueva. Presentan el razonamiento de alguien y preguntan si es
+  correcto, cuál paso falla, qué caso lo desmiente o qué dato hace falta. Por eso cada sección enseña a mirar la estructura del
+  argumento y termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{¿Es correcto el razonamiento?}
+\begin{entrada}
+\begin{repaso}
+  \item Múltiplos y divisores: $35$ es múltiplo de $7$ porque $35 = 7 \cdot 5$.
+  \item Pares e impares: un par se escribe $2k$ y un impar $2k + 1$, con $k$ entero.
+  \item Porcentajes como multiplicadores (sección 2.2).
+  \item Resolver ecuaciones de primer grado (sección 7.1).
+\end{repaso}
+\introduccion Un aviso dice: «Si usted estudia con nuestro método, aprueba el examen». Mariana aprobó el examen. ¿Se puede
+concluir que estudió con el método? Y si Julián no estudió con el método, ¿se puede concluir que no aprobó? Muchas personas
+responden «sí» a las dos preguntas, y las dos respuestas están mal. Esta sección enseña a distinguir lo que de verdad se
+sigue de una frase de lo que solo parece seguirse.
+\begin{center}\itshape ¿Cuándo una conclusión se sigue de verdad de lo que se sabe?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.1 de Matemáticas. En la app subrayas la conclusión correcta y decides si una condición basta o hace falta;
+aquí están las cuatro formas del condicional, las dos falacias y cómo revisar un procedimiento paso a paso.}
+
+\tema{Afirmaciones y razones} Todo razonamiento parte de frases que se aceptan como ciertas y llega a otra frase, la
+conclusión. Antes de revisar el camino hay que saber qué clase de frases son.
+
+\begin{definicion}{Afirmación}
+Una \textbf{afirmación} (o \textbf{proposición}) es una frase de la que tiene sentido decir que es verdadera o que es falsa,
+pero no las dos cosas a la vez. Una \textbf{razón} o \textbf{justificación} es lo que muestra por qué una afirmación es
+verdadera: una definición, una propiedad ya conocida o una cuenta.
+\end{definicion}
+
+\begin{ejemplo}{¿Afirmación o no?}
+Diga cuáles de estas frases son afirmaciones y, en ese caso, si son verdaderas o falsas.
+(a) $51$ es un número primo. (b) ¿Cuántos lados tiene un pentágono? (c) Los ángulos de un triángulo suman $200^\circ$.
+(d) $x + 4 = 9$.
+
+\solucion (a) Es una afirmación, y falsa: $51 = 3 \cdot 17$. (b) Es una pregunta: no es verdadera ni falsa. (c) Es una
+afirmación falsa (suman $180^\circ$); que sea falsa no le quita ser afirmación. (d) No es una afirmación mientras no se sepa
+cuánto vale $x$: es verdadera si $x = 5$ y falsa para cualquier otro valor. A este tipo de frase se le llama
+\emph{abierta}. \fin
+\end{ejemplo}
+
+\tema{El condicional} La mayoría de las reglas de la matemática y de la vida diaria tienen la forma «si pasa esto, entonces
+pasa aquello».
+
+\begin{definicion}{Condicional}
+Un \textbf{condicional} es una afirmación de la forma «si $P$, entonces $Q$», que se escribe $P \Rightarrow Q$. La parte $P$
+se llama \textbf{hipótesis} (o antecedente) y la parte $Q$, \textbf{conclusión} (o consecuente). El condicional es falso en un
+solo caso: cuando $P$ ocurre y $Q$ no.
+\end{definicion}
+
+Piense en el condicional como una promesa: «si gana el partido, le doy la camiseta». La promesa solo se rompe si gana y no
+recibe la camiseta. Si no gana, la promesa no dijo nada, reciba o no la camiseta.
+\begin{center}\zsf\small
+\begin{tabular}{@{}cc|c@{}}\toprule
+$P$ & $Q$ & $P \Rightarrow Q$ \\ \midrule
+ocurre & ocurre & se cumple \\
+ocurre & no ocurre & \textcolor{zcoral}{\textbf{se rompe}} \\
+no ocurre & ocurre & se cumple \\
+no ocurre & no ocurre & se cumple \\ \bottomrule
+\end{tabular}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!10] (0,0) ellipse (19 and 13); \draw[zazul,line width=.6pt] (0,0) ellipse (19 and 13);
+  \fill[zcoral!20] (-6,-1) ellipse (9 and 7.5); \draw[zcoral,line width=.6pt] (-6,-1) ellipse (9 and 7.5);
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (-6,2.6) {múltiplos\\de 8};
+  \node[font=\zsf\tiny,text=zazul] at (6,10) {múltiplos de 4};
+  \node[font=\zsf\tiny,text=ztinta] at (-10,-3.5) {16}; \node[font=\zsf\tiny,text=ztinta] at (-3,-4.5) {40};
+  \node[font=\zsf\tiny,text=ztinta] at (8,0) {12}; \node[font=\zsf\tiny,text=ztinta] at (10,-6) {28};
+  \node[font=\zsf\tiny,text=zgris] at (0,-16) {afuera: 6, 10, 15, \dots};
+\end{tikzpicture}}{«Si es múltiplo de 8, es múltiplo de 4»: el conjunto de la hipótesis queda dentro del de la conclusión.}
+
+\begin{ejemplo}{Un conjunto dentro de otro}
+Considere el condicional «si un número es múltiplo de $8$, entonces es múltiplo de $4$». ¿Lo contradice el número $12$? ¿Y el
+$10$?
+
+\solucion Todo múltiplo de $8$ es de la forma $8k = 4(2k)$, así que también es múltiplo de $4$: el condicional es verdadero
+y ningún número lo rompe. El $12$ es múltiplo de $4$ y no de $8$: la hipótesis no ocurre, y el condicional no dijo nada
+sobre él. El $10$ no cumple ninguna de las dos partes. Ninguno lo contradice. En conjuntos, los múltiplos de $8$ están
+\emph{dentro} de los múltiplos de $4$ (figura 8.1.1): estar en el pequeño obliga a estar en el grande, pero no al revés. \fin
+\end{ejemplo}
+
+\tema{Recíproco, contrario y contrarrecíproco} A partir de un condicional se pueden armar otros tres intercambiando o negando
+sus partes. Uno de ellos dice exactamente lo mismo; los otros dos, no.
+
+\begin{definicion}{Las cuatro formas}
+Dado el condicional $P \Rightarrow Q$,
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item su \textbf{recíproco} es $Q \Rightarrow P$ (se intercambian las partes);
+  \item su \textbf{contrario} es «si no $P$, entonces no $Q$» (se niegan las partes);
+  \item su \textbf{contrarrecíproco} es «si no $Q$, entonces no $P$» (se intercambian y se niegan).
+\end{itemize}
+\end{definicion}
+
+\begin{propiedad}{El contrarrecíproco dice lo mismo}
+Un condicional y su contrarrecíproco son a la vez verdaderos o a la vez falsos. El recíproco y el contrario pueden ser falsos
+aunque el condicional sea verdadero.
+\end{propiedad}
+
+\noindent La razón: el condicional solo se rompe con un caso en que $P$ ocurre y $Q$ no, y ese mismo caso es el único que
+rompe «si no $Q$, entonces no $P$». El recíproco, en cambio, se rompe con un caso en que $Q$ ocurre y $P$ no, que es otro
+caso distinto.
+
+\begin{ejemplo}{Cuadrados y ángulos rectos}
+Escriba el recíproco, el contrario y el contrarrecíproco de «si un cuadrilátero es un cuadrado, entonces tiene cuatro
+ángulos rectos», y diga cuáles son verdaderos.
+
+\solucion
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=1pt]
+  \item \textit{Recíproco:} si un cuadrilátero tiene cuatro ángulos rectos, es un cuadrado. \emph{Falso}: un rectángulo
+    de $2$ por $7$ tiene cuatro ángulos rectos y no es cuadrado.
+  \item \textit{Contrario:} si un cuadrilátero no es un cuadrado, no tiene cuatro ángulos rectos. \emph{Falso}, con el
+    mismo rectángulo.
+  \item \textit{Contrarrecíproco:} si un cuadrilátero no tiene cuatro ángulos rectos, no es un cuadrado. \emph{Verdadero},
+    como el condicional original.
+\end{itemize}
+Observe que el recíproco y el contrario cayeron con el mismo caso: entre ellos también son contrarrecíprocos. \fin
+\end{ejemplo}
+
+\tema{Dos formas válidas y dos falacias} Cuando se sabe que $P \Rightarrow Q$ es verdadero y se recibe un dato más, hay
+cuatro situaciones posibles. Solo en dos se puede concluir algo.
+
+\begin{propiedad}{Qué se concluye de un condicional}
+Si $P \Rightarrow Q$ es verdadero:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item si ocurre $P$, se concluye $Q$ (forma directa);
+  \item si no ocurre $Q$, se concluye que no ocurre $P$ (forma contrarrecíproca);
+  \item si ocurre $Q$, \textbf{no se sabe} si ocurre $P$ (creer que sí es la falacia de \emph{afirmar la conclusión});
+  \item si no ocurre $P$, \textbf{no se sabe} si ocurre $Q$ (creer que no es la falacia de \emph{negar la hipótesis}).
+\end{itemize}
+\end{propiedad}
+
+Una \textbf{falacia} es un razonamiento que parece válido y no lo es. Las dos de la propiedad son las trampas más frecuentes
+del examen. El aviso de la introducción cae en ellas: que Mariana aprobara no prueba que usara el método (pudo estudiar de
+otra forma), y que Julián no lo usara no prueba que perdiera.
+
+\begin{ejemplo}{La luz de reserva}
+En un carro se cumple: «si el tanque tiene menos de un cuarto de gasolina, se enciende la luz de reserva». ¿Qué se concluye en
+cada caso? (a) El tanque tiene un octavo. (b) La luz está apagada. (c) La luz está encendida. (d) El tanque está lleno.
+
+\solucion (a) Ocurre la hipótesis: la luz está encendida. (b) No ocurre la conclusión: el tanque \emph{no} tiene menos de un
+cuarto. (c) No se sabe: la regla no dice que la luz solo se encienda por eso; podría ser una falla eléctrica. (d) No se sabe
+nada de la luz: la regla no habla de los tanques llenos (aunque, si se encendiera, lo razonable sería revisar el carro). \fin
+\end{ejemplo}
+
+\tema{Cadenas de condicionales} Si $P \Rightarrow Q$ y $Q \Rightarrow R$, entonces $P \Rightarrow R$: las flechas se
+encadenan. Y por la forma contrarrecíproca, negar el último eslabón niega todos los anteriores.
+
+\begin{ejemplo}{El puente abierto}
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    caja/.style={draw=#1,fill=#1!10,line width=.5pt,minimum width=30mm,minimum height=6mm,align=center,font=\zsf\tiny,text=ztinta}]
+  \node[caja=zazul] (a) at (0,24) {llueve en la cuenca};
+  \node[caja=zazul] (b) at (0,13) {el río crece};
+  \node[caja=zazul] (c) at (0,2) {se cierra el puente};
+  \draw[zazul,-{Stealth[length=1.5mm]},line width=.6pt] (a)--(b); \draw[zazul,-{Stealth[length=1.5mm]},line width=.6pt] (b)--(c);
+  \draw[zcoral,-{Stealth[length=1.5mm]},line width=.6pt] (17,2) to[bend right=40] node[right,font=\zsf\tiny,text=zcoral,align=left] {no} (17,13);
+  \draw[zcoral,-{Stealth[length=1.5mm]},line width=.6pt] (17,13) to[bend right=40] node[right,font=\zsf\tiny,text=zcoral,align=left] {no} (17,24);
+\end{tikzpicture}}{La cadena se recorre hacia abajo afirmando y hacia arriba negando.}%
+Se sabe que si llueve en la cuenca, el río crece, y que si el río crece, se cierra el puente. Hoy el puente está abierto. ¿Qué
+se concluye?
+
+\solucion «El puente está abierto» niega el último eslabón (figura 8.1.2). Por la forma contrarrecíproca de la segunda
+regla, el río no creció. Y por la de la primera, no llovió en la cuenca. Al revés no funciona: si el puente estuviera
+cerrado, no se podría saber si llovió, porque el puente pudo cerrarse por otra causa. \fin
+\end{ejemplo}
+
+\tema{Basta o hace falta} La frase «si $P$, entonces $Q$» también se puede decir con otras palabras, y el examen las usa.
+
+\begin{definicion}{Condición suficiente y condición necesaria}
+Si $P \Rightarrow Q$ es verdadero, se dice que $P$ es una \textbf{condición suficiente} para $Q$ (con $P$ basta para
+asegurar $Q$) y que $Q$ es una \textbf{condición necesaria} para $P$ (sin $Q$ no puede haber $P$). Si además
+$Q \Rightarrow P$, cada una es necesaria y suficiente para la otra, y se escribe $P \Leftrightarrow Q$: «$P$ si y solo si
+$Q$».
+\end{definicion}
+
+En la figura 8.1.1, estar en el conjunto pequeño \emph{basta} para estar en el grande, y estar en el grande \emph{hace falta}
+para estar en el pequeño. La condición más exigente es la que basta; la menos exigente, la que hace falta.
+
+\begin{ejemplo}{Para ser múltiplo de 4}
+Para que un número entero sea múltiplo de $4$, diga si cada condición basta, hace falta, ambas cosas o ninguna. (a) Ser
+múltiplo de $8$. (b) Ser par. (c) Que el número formado por sus dos últimas cifras sea múltiplo de $4$. (d) Ser múltiplo de
+$6$.
+
+\solucion (a) Basta (ejemplo 2), pero no hace falta: $12$ es múltiplo de $4$ sin serlo de $8$. (b) Hace falta, porque todo
+múltiplo de $4$ es par, pero no basta: $6$ es par y no es múltiplo de $4$. (c) Basta y hace falta: como $100$ es múltiplo de
+$4$, un número es múltiplo de $4$ si y solo si lo son sus dos últimas cifras ($3\,716$ lo es porque $16$ lo es). (d)
+Ninguna: $6$ es múltiplo de $6$ y no de $4$, y $4$ es múltiplo de $4$ y no de $6$. \fin
+\end{ejemplo}
+
+\tema{Revisar un procedimiento paso a paso} Un procedimiento es una cadena de pasos. Es \textbf{válido} si cada paso se sigue
+del anterior por una regla correcta; basta un paso injustificado para que todo el procedimiento deje de valer, aunque al final
+salga el número correcto.
+
+\begin{ejemplo}{Cuatro caminos para un porcentaje}
+Cuatro estudiantes calcularon el $12\,\%$ de $350$. ¿Cuáles procedimientos son válidos?
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+Ana: & $350 \cdot 0.12 = 42$ \\
+Beto: & el $10\,\%$ es $35$, el $1\,\%$ es $3.5$, el $2\,\%$ es $7$; total $35 + 7 = 42$ \\
+Clara: & $350 \div 12 \approx 29.2$ \\
+Dino: & el $1\,\%$ es $3.5$, y $12 \cdot 3.5 = 42$
+\end{tabular}\end{center}
+
+\solucion Ana usa la definición: el $12\,\%$ es $\frac{12}{100} = 0.12$ veces la cantidad. Beto parte el porcentaje,
+$12\,\% = 10\,\% + 2\,\%$, y cada parte está bien calculada. Dino calcula el $1\,\%$ y lo repite doce veces. Los tres son
+válidos y por eso dan lo mismo. Clara divide entre $12$, lo que da la doceava parte de $350$, no el $12\,\%$: su paso no
+tiene justificación. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El paso que falla}
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t/\c/\m in {30/{$3(x-2)=x+8$}/zverde/{\ding{51}},22/{$3x-2=x+8$}/zcoral/{\ding{55}},14/{$2x=10$}/zgris/{--},6/{$x=5$}/zgris/{--}}{%
+    \fill[\c!8] (0,\y-3.2) rectangle (32,\y+3.2); \draw[\c,line width=.5pt] (0,\y-3.2) rectangle (32,\y+3.2);
+    \node[font=\scriptsize,text=ztinta] at (14,\y) {\t}; \node[font=\scriptsize,text=\c] at (29,\y) {\m};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (-1,-1) {debía ser $3x - 6 = x + 8$};
+\end{tikzpicture}}{El error está en el segundo renglón; los siguientes solo lo arrastran.}%
+Para resolver $3(x - 2) = x + 8$, Felipe escribió: $3x - 2 = x + 8$; luego $2x = 10$; luego $x = 5$. ¿Es correcto?
+
+\solucion Primero se comprueba la respuesta: con $x = 5$, el lado izquierdo vale $3(3) = 9$ y el derecho $13$. No es
+solución. El error está en el primer paso (figura 8.1.3): al quitar el paréntesis el $3$ multiplica a los dos términos,
+$3(x - 2) = 3x - 6$. Los pasos siguientes están bien hechos, pero parten de una igualdad falsa. Corrigiendo,
+\[ 3x - 6 = x + 8 \;\Longrightarrow\; 2x = 14 \;\Longrightarrow\; x = 7, \]
+y la comprobación da $3(5) = 15 = 7 + 8$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo revisar un razonamiento}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Separe lo que se sabe (las hipótesis) de lo que se quiere concluir.
+  \item Si el argumento usa un «si\dots, entonces\dots», mire si va en la forma directa o en la contrarrecíproca, o si cae en
+    una de las dos falacias.
+  \item Revise cada paso: ¿qué regla lo justifica? El primer paso sin justificación es el error.
+  \item Pruebe la conclusión con un número concreto. Si falla, el razonamiento está mal (aunque si funciona, todavía no está
+    probado).
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En la conversación diaria «si\dots, entonces\dots» a veces se usa como «si y solo si» («si termina la tarea, puede
+    salir» suele entenderse también como «si no la termina, no sale»). En matemáticas y en el examen, no: el condicional
+    solo dice lo que dice.
+  \item «$P$ solo si $Q$» significa $P \Rightarrow Q$: $Q$ hace falta para $P$. «Solo se aprueba si se asiste» quiere decir
+    que quien aprobó asistió, no que quien asistió aprobó.
+  \item Un razonamiento inválido puede llegar a una conclusión verdadera por casualidad. El examen pregunta por la validez
+    del razonamiento, no solo por la verdad de la conclusión.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una tienda anuncia: «Si lleva dos chaquetas de $\$90\,000$, la segunda le sale a mitad de precio: es como tener un $25\,\%$
+de descuento en la compra». ¿Es correcto el anuncio?
+\par\vspace{2mm}
+\opc{A}{Sí, porque paga $\$135\,000$ por lo que vale $\$180\,000$, es decir, el $75\,\%$.}
+\opc{B}{Sí, porque el $50\,\%$ de descuento se reparte entre dos chaquetas.}
+\opc{C}{No, porque el descuento es del $50\,\%$.}
+\opc{D}{No, porque solo una de las chaquetas tiene descuento.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Se paga $90\,000 + 45\,000 = 135\,000$ de $180\,000$: $\frac{135}{180} = 0.75$.
+  Pagar el $75\,\%$ es un descuento del $25\,\%$.}
+\trampa{zcoral}{\textbf{B} llega al «sí» con una razón que no demuestra nada: «repartir» un porcentaje no es una regla
+  válida. El examen pide la razón correcta, no solo la decisión.}
+\trampa{zcoral}{\textbf{C}: el $50\,\%$ se aplica a una sola chaqueta, no a toda la compra.}
+\trampa{zcoral}{\textbf{D} describe bien la oferta, pero de ahí no se sigue que el anuncio sea falso.}
+\end{asiexamen}
+
+\Needspace{70mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga si la frase es una afirmación; si lo es, diga si es verdadera o falsa.}
+\begin{probs}
+  \item $91$ es un número primo. \res{Afirmación falsa: $91 = 7 \cdot 13$.}
+  \item ¿Cuánto es $3 + 4$? \res{No es afirmación: es una pregunta.}
+  \item El cuadrado de $-3$ es $-9$. \res{Afirmación falsa: $(-3)^2 = 9$.}
+  \item $2x + 1 = 9$. \res{No es afirmación mientras no se sepa $x$ (es verdadera solo si $x = 4$).}
+\end{probs}
+\grupo{En los problemas 5 a 10 escriba el recíproco y el contrarrecíproco, y diga cuáles son verdaderos.}
+\begin{probs}
+  \item Si un número es múltiplo de $10$, es par. \res{Recíproco: si es par, es múltiplo de $10$ (falso: $4$). Contrarrecíproco: si no es par, no es múltiplo de $10$ (verdadero).}
+  \item Si un triángulo tiene un ángulo recto, no tiene ángulos obtusos. \res{Recíproco: si no tiene obtusos, tiene un recto (falso: el equilátero). Contrarrecíproco: si tiene un obtuso, no tiene recto (verdadero).}
+  \item Si $x = 3$, entonces $x^2 = 9$. \res{Recíproco: si $x^2 = 9$, $x = 3$ (falso: $x = -3$). Contrarrecíproco: si $x^2 \neq 9$, $x \neq 3$ (verdadero).}
+  \item Si un año es bisiesto, tiene $366$ días. \res{Recíproco: si tiene $366$ días, es bisiesto. Contrarrecíproco: si no tiene $366$ días, no es bisiesto. Los dos son verdaderos.}
+  \item Si un número termina en $5$, es impar. \res{Recíproco: si es impar, termina en $5$ (falso: $7$). Contrarrecíproco: si es par, no termina en $5$ (verdadero).}
+  \item Si un rectángulo mide $3$ por $4$, su diagonal mide $5$. \res{Recíproco: si la diagonal mide $5$, mide $3$ por $4$ (falso: $\sqrt{5}$ por $\sqrt{20}$, o $1$ por $\sqrt{24}$). Contrarrecíproco: si la diagonal no mide $5$, no mide $3$ por $4$ (verdadero).}
+\end{probs}
+\grupo{En los problemas 11 a 16 la regla del colegio es: «si un estudiante saca más de $4.0$ en el parcial, queda exento del examen final». ¿Qué se concluye?}
+\begin{probs}
+  \item Lina sacó $4.3$ en el parcial. \res{Queda exenta (forma directa).}
+  \item Pedro no quedó exento. \res{Pedro no sacó más de $4.0$ (forma contrarrecíproca).}
+  \item Rosa quedó exenta. \res{No se sabe qué sacó: pudo quedar exenta por otra razón (sería afirmar la conclusión).}
+  \item Tomás sacó $3.8$. \res{No se sabe si queda exento (sería negar la hipótesis).}
+  \item Un estudiante sacó $4.6$ y no quedó exento. ¿Qué dice este caso de la regla? \res{Que la regla no se cumplió: es justo el caso que la rompe.}
+  \item Un estudiante sacó $3.0$ y quedó exento. ¿Se rompió la regla? \res{No: la regla no habla de quienes sacan $4.0$ o menos.}
+\end{probs}
+\grupo{En los problemas 17 a 20 diga si la condición basta, hace falta, las dos cosas o ninguna para que un entero sea múltiplo de $6$.}
+\begin{probs}
+  \item Ser múltiplo de $12$. \res{Basta, pero no hace falta ($6$ no es múltiplo de $12$).}
+  \item Ser par. \res{Hace falta, pero no basta ($8$).}
+  \item Ser par y múltiplo de $3$. \res{Basta y hace falta.}
+  \item Ser múltiplo de $4$. \res{Ninguna: $4$ no es múltiplo de $6$ y $6$ no es múltiplo de $4$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Para resolver $5 - 2(x + 1) = 9$ alguien escribió: (1) $5 - 2x - 2 = 9$; (2) $3 - 2x = 9$; (3) $-2x = 6$; (4)
+    $x = 3$. ¿Cuál paso está mal? \res{El paso 4: de $-2x = 6$ sale $x = -3$. Comprobación: $5 - 2(-2) = 9$.}
+  \item Para hallar el $18\,\%$ de $250$, Carlos calculó el $10\,\%$, $25$, y el $8\,\%$, $20$, y sumó $45$. ¿Es válido su
+    procedimiento? \res{Sí: $18\,\% = 10\,\% + 8\,\%$ y las dos partes están bien; $0.18 \cdot 250 = 45$.}
+  \item Regla de una biblioteca: «si un libro es de referencia, no se presta». Hay cuatro fichas: un libro de referencia, una
+    novela, un libro prestado y un libro en el estante. ¿Cuáles hay que revisar para saber si se cumple la regla? \res{El de
+    referencia (ver que no esté prestado) y el prestado (ver que no sea de referencia).}
+  \item Sara razona: «$a \cdot b = 0$ y $a = 5$; entonces $b = 0$». ¿Es válido? \res{Sí: si un producto vale cero, algún
+    factor vale cero, y $a$ no lo es.}
+  \item Un vendedor dice: «Si el producto tiene garantía, es original. Este no es original; entonces no tiene garantía».
+    ¿Es válido el razonamiento? \res{Sí: es la forma contrarrecíproca.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item «Si un polígono es un hexágono regular, sus ángulos internos miden $120^\circ$». De un polígono cuyos ángulos internos
+    miden todos $120^\circ$ se puede afirmar que
+    \abcd{es un hexágono regular}{tiene seis lados}{tiene todos sus lados iguales}{no es un hexágono}
+    \res{B. Si tiene $n$ lados, $120n = 180(n - 2)$ da $n = 6$; pero sus lados pueden ser distintos, así que A no se sigue.}
+  \item «Si la alarma está activada, la puerta no abre sin código». Hoy la puerta abrió sin código. Se concluye que
+    \abcd{la alarma no estaba activada}{la alarma estaba activada}{alguien conocía el código}{no se puede concluir nada}
+    \res{A, por la forma contrarrecíproca.}
+  \item Para que un entero sea divisible entre $9$ es necesario que
+    \abcd{sea divisible entre $3$}{sea divisible entre $18$}{termine en $9$}{sea impar}
+    \res{A. Todo múltiplo de $9$ es múltiplo de $3$; B basta pero no hace falta; C y D fallan con $18$.}
+  \item Para calcular el $25\,\%$ de $640$ se proponen: I. $640 \div 4$; II. $640 \cdot 0.25$; III. $640 - 0.75 \cdot 640$;
+    IV. $640 \div 25$. Son correctos
+    \abcd{solo I y II}{I, II y III}{solo IV}{todos}
+    \res{B. I, II y III dan $160$; IV da $25.6$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Dé un ejemplo de la vida diaria de un condicional verdadero cuyo recíproco sea falso. \res{Por ejemplo: «si vive en
+    Medellín, vive en Antioquia» es verdadero; «si vive en Antioquia, vive en Medellín» es falso.}
+  \item Explique por qué un razonamiento puede llegar a una conclusión verdadera y aun así no ser válido. \res{Porque la
+    validez depende de que cada paso se siga del anterior; un paso equivocado puede compensarse por casualidad con otro.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Contraejemplos}
+\begin{entrada}
+\begin{repaso}
+  \item El condicional y sus formas (sección 8.1).
+  \item Números primos: tienen exactamente dos divisores, $1$ y ellos mismos.
+  \item Operaciones con negativos y con fracciones.
+  \item Perímetro y área de rectángulos (sección 4.1).
+\end{repaso}
+\introduccion Una estudiante prueba la expresión $n^2 - n + 41$ con $n = 1, 2, 3, \dots, 10$ y obtiene
+$41, 43, 47, 53, 61, 71, 83, 97, 113$ y $131$: todos primos. Sigue hasta $n = 30$ y todos siguen siendo primos. ¿Puede
+concluir que la expresión siempre da un primo? La respuesta es no, y el ejemplo 2 muestra por qué. Esta sección trata de la
+herramienta más poderosa para revisar una afirmación general.
+\begin{center}\itshape ¿Cuántos casos hacen falta para estar seguro de que algo vale siempre?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.2 de Matemáticas. En la app tocas los números que tumban una afirmación y decides qué pasa siempre; aquí
+están la negación de «todos» y «ninguno», la prueba general con letras y dónde se esconden los contraejemplos.}
+
+\tema{Todos, algunos y ninguno} Las afirmaciones generales llevan palabras que dicen \emph{cuántos} cumplen algo. Se llaman
+cuantificadores.
+
+\begin{definicion}{Cuantificadores}
+Una afirmación \textbf{universal} dice que \emph{todos} los elementos de un grupo cumplen algo («todo múltiplo de $6$ es
+par»). Una afirmación \textbf{existencial} dice que \emph{alguno} (al menos uno) lo cumple («algún primo es par»). «Ninguno
+cumple» quiere decir «todos no cumplen».
+\end{definicion}
+
+\begin{propiedad}{Cómo se niega un cuantificador}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Lo contrario de «todos cumplen» es «\emph{alguno no cumple}» (no es «ninguno cumple»).
+  \item Lo contrario de «ninguno cumple» es «\emph{alguno cumple}».
+  \item Lo contrario de «alguno cumple» es «\emph{ninguno cumple}».
+\end{itemize}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t in {0/todos,13.5/algunos,27/ninguno}{\draw[zlinea,line width=.4pt] (\x,0) rectangle (\x+12,12);
+    \node[font=\zsf\tiny,text=ztinta] at (\x+6,-2.5) {\t};}
+  \fill[zverde!30] (1,1) rectangle (11,11);
+  \foreach \i/\j in {0/0,1/0,2/0,0/1,1/1,2/1,0/2,1/2,2/2}{\fill[zazul] (2.5+\i*3.5,2.5+\j*3.5) circle (.8);}
+  \fill[zverde!30] (14.5,1) rectangle (19.5,11);
+  \foreach \i/\j in {0/0,1/0,2/0,0/1,1/1,2/1,0/2,1/2,2/2}{\fill[zazul] (16+\i*3.5,2.5+\j*3.5) circle (.8);}
+  \foreach \i/\j in {0/0,1/0,2/0,0/1,1/1,2/1,0/2,1/2,2/2}{\fill[zazul] (29.5+\i*3.5,2.5+\j*3.5) circle (.8);}
+\end{tikzpicture}}{La zona verde marca quiénes cumplen. Basta un punto fuera de ella para que «todos» sea falso.}
+
+\begin{ejemplo}{Negar bien}
+Escriba la negación de cada afirmación y diga cuál de las dos es verdadera. (a) Todos los estudiantes del curso aprobaron
+física. (b) Ningún número primo es múltiplo de $7$. (c) Algún cuadrado perfecto termina en $7$.
+
+\solucion (a) «Al menos un estudiante del curso no aprobó física». No es «ningún estudiante aprobó»: para que la primera sea
+falsa basta uno que haya perdido. Sin más datos no se sabe cuál es verdadera. (b) «Algún número primo es múltiplo de $7$»; es
+la verdadera, porque $7$ es primo y múltiplo de sí mismo. (c) «Ningún cuadrado perfecto termina en $7$»; es la verdadera:
+la última cifra de un cuadrado solo depende de la última cifra del número, y $0^2, 1^2, \dots, 9^2$ terminan en $0, 1, 4, 9,
+6, 5, 6, 9, 4, 1$. \fin
+\end{ejemplo}
+
+\tema{El contraejemplo} Para mostrar que una afirmación universal es falsa no hace falta una teoría: hace falta un caso.
+
+\begin{definicion}{Contraejemplo}
+Un \textbf{contraejemplo} de la afirmación «todo elemento que cumple $P$ cumple $Q$» es un elemento que \textbf{cumple $P$} y
+\textbf{no cumple $Q$}.
+\end{definicion}
+
+\begin{propiedad}{Uno basta, muchos no alcanzan}
+Un solo contraejemplo demuestra que una afirmación universal es falsa. En cambio, ninguna cantidad de ejemplos a favor
+demuestra que es verdadera, si no se cubren todos los casos.
+\end{propiedad}
+
+\begin{ejemplo}{La expresión que parecía dar primos}
+Muestre que $n^2 - n + 41$ no siempre da un número primo.
+
+\solucion Hay que buscar un $n$ para el cual la expresión se pueda descomponer. Si $n = 41$, los dos últimos términos se
+cancelan:
+\[ 41^2 - 41 + 41 = 41^2 = 1\,681 = 41 \cdot 41 , \]
+que no es primo. Es un contraejemplo: $n = 41$ es un entero positivo (cumple la condición) y el resultado no es primo (falla
+la conclusión). La expresión da primos para $n = 1, 2, \dots, 40$: cuarenta casos a favor no demostraban nada. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.5mm,y=1.5mm]
+  \draw[zazul,line width=.7pt,fill=zazul!12] (0,0)--(16,0)--(24,13.86)--(8,13.86)--cycle;
+  \foreach \p/\q in {{(8,0)}/{(8,-2.5)},{(20,6.93)}/{(22.5,5.5)},{(16,13.86)}/{(16,16.3)},{(4,6.93)}/{(1.5,8.3)}}{\node[font=\zsf\tiny,text=zazul] at \q {4};}
+  \draw[zcoral,line width=.5pt] (3,0) arc (0:60:3); \node[font=\zsf\tiny,text=zcoral] at (5.4,2.1) {$60^\circ$};
+  \draw[zcoral,line width=.5pt] (13,0) arc (180:120:3); \node[font=\zsf\tiny,text=zcoral] at (11.2,3.4) {$120^\circ$};
+\end{tikzpicture}}{Un rombo: cuatro lados iguales y ningún ángulo recto.}
+
+\begin{ejemplo}{Un contraejemplo en geometría}
+Considere la afirmación «todo cuadrilátero que tiene sus cuatro lados iguales es un cuadrado». ¿Cuál de estas figuras la
+tumba? (a) Un rectángulo de $2$ por $5$. (b) Un cuadrado de lado $4$. (c) Un rombo de lado $4$ con ángulos de $60^\circ$ y
+$120^\circ$.
+
+\solucion El contraejemplo debe tener los cuatro lados iguales y no ser cuadrado. (a) No tiene los lados iguales: no cumple
+la hipótesis y no cuenta. (b) Cumple las dos partes: está a favor de la afirmación. (c) Tiene sus cuatro lados de $4$ y sus
+ángulos no son rectos (figura 8.2.2): es el contraejemplo. \fin
+\end{ejemplo}
+
+\tema{Siempre, a veces o nunca} Muchas preguntas piden clasificar una afirmación sobre números enteros.
+
+\begin{definicion}{Siempre, a veces, nunca}
+Una propiedad se cumple \textbf{siempre} si hay una razón general que vale para todos los casos; \textbf{a veces} si hay al
+menos un caso en que se cumple y al menos uno en que no; y \textbf{nunca} si hay una razón general que impide que se cumpla.
+\end{definicion}
+
+Para «a veces» bastan dos ejemplos, uno de cada lado. Para «siempre» y «nunca» hace falta una razón general, y las letras
+sirven justo para eso: una letra representa a \emph{cualquier} número.
+
+\begin{ejemplo}{Enteros consecutivos}
+Clasifique: (a) la suma de tres enteros consecutivos es múltiplo de $3$; (b) la suma de cuatro enteros consecutivos es
+múltiplo de $4$; (c) el producto de dos enteros consecutivos es múltiplo de $6$.
+
+\solucion (a) Si el del medio es $n$, los tres son $n - 1$, $n$ y $n + 1$, y suman
+\[ (n - 1) + n + (n + 1) = 3n , \]
+que es múltiplo de $3$ para cualquier $n$: \emph{siempre}. (b) Si el primero es $n$, la suma es
+$n + (n + 1) + (n + 2) + (n + 3) = 4n + 6 = 4(n + 1) + 2$, que al dividir entre $4$ deja residuo $2$: \emph{nunca}. (c)
+$2 \cdot 3 = 6$ sí es múltiplo de $6$, pero $1 \cdot 2 = 2$ no: \emph{a veces}. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Pares e impares}
+Par $+$ par y impar $+$ impar dan par; par $+$ impar da impar. Un producto es par si algún factor es par, e impar si todos los
+factores son impares.
+\end{propiedad}
+
+\noindent Por ejemplo, el producto de dos impares $2a + 1$ y $2b + 1$ es
+$(2a + 1)(2b + 1) = 4ab + 2a + 2b + 1 = 2(2ab + a + b) + 1$, un impar. Esa cuenta vale para todos los impares a la vez.
+
+\tema{Dónde se esconden los contraejemplos} Muchas afirmaciones falsas «funcionan» con los números que primero se le ocurren
+a uno: $2$, $3$, $5$, $10$. Fallan con los números especiales.
+
+\begin{ejemplo}{Los negativos}
+¿Es verdad que si $a > b$, entonces $a^2 > b^2$?
+
+\solucion Con positivos funciona: $5 > 3$ y $25 > 9$. Pero con $a = 1$ y $b = -3$ se cumple la hipótesis, $1 > -3$, y falla
+la conclusión: $1^2 = 1$ no es mayor que $(-3)^2 = 9$. La afirmación es falsa. (Sí es verdadera si $a$ y $b$ son positivos.)
+\fin
+\end{ejemplo}
+
+\begin{ejemplo}{Multiplicar no siempre agranda}
+Pruebe la afirmación «al multiplicar un número por otro, el resultado es mayor que el primero» con $8 \cdot 3$,
+$8 \cdot 0.5$, $8 \cdot 1$, $8 \cdot 0$ y $(-3) \cdot 2$.
+
+\solucion $8 \cdot 3 = 24$ está a favor. Los demás son contraejemplos: $8 \cdot 0.5 = 4$ (un factor entre $0$ y $1$
+achica), $8 \cdot 1 = 8$ (igual, no mayor), $8 \cdot 0 = 0$ y $(-3) \cdot 2 = -6$, que es menor que $-3$. Uno solo habría
+bastado; se muestran varios para ver los tipos de números que conviene probar. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!25] (0,12) rectangle (12,24); \fill[zverde!25] (12,0) rectangle (20,12);
+  \fill[zambar!25] (12,12) rectangle (20,24); \fill[zambar!25] (0,0) rectangle (12,12);
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (20,24); \draw[ztinta,line width=.4pt] (12,0)--(12,24) (0,12)--(20,12);
+  \node[font=\scriptsize,text=ztinta] at (6,18) {$a^2$}; \node[font=\scriptsize,text=ztinta] at (16,6) {$b^2$};
+  \node[font=\scriptsize,text=ztinta] at (16,18) {$ab$}; \node[font=\scriptsize,text=ztinta] at (6,6) {$ab$};
+  \node[font=\zsf\tiny,text=zgris] at (6,26) {$a$}; \node[font=\zsf\tiny,text=zgris] at (16,26) {$b$};
+\end{tikzpicture}}{El cuadrado de lado $a + b$ tiene, además de $a^2$ y $b^2$, dos rectángulos $ab$.}
+
+\begin{ejemplo}{Tres reglas falsas del álgebra}
+Muestre con números que son falsas: (a) $(a + b)^2 = a^2 + b^2$; (b) $\sqrt{a + b} = \sqrt{a} + \sqrt{b}$;
+(c) $\dfrac{1}{a + b} = \dfrac{1}{a} + \dfrac{1}{b}$.
+
+\solucion (a) Con $a = 2$ y $b = 3$: $(2 + 3)^2 = 25$, pero $4 + 9 = 13$. Faltan los dos rectángulos de la figura 8.2.3:
+$(a + b)^2 = a^2 + 2ab + b^2$. (b) Con $a = 9$ y $b = 16$: $\sqrt{25} = 5$, pero $3 + 4 = 7$. (c) Con $a = b = 1$:
+$\frac{1}{2}$, pero $1 + 1 = 2$. Cuando se duda de una regla del álgebra, probarla con dos números es la forma más rápida de
+salir de la duda. \fin
+\end{ejemplo}
+
+\tema{Un caso sí prueba un «alguno»} Lo que pasa con «todos» se invierte con «alguno»: para demostrar que \emph{existe} un
+caso basta mostrarlo, y para tumbar un «ninguno» también basta un caso.
+
+\begin{ejemplo}{¿Ningún número es igual a su cuadrado?}
+¿Es verdadera la afirmación «ningún número es igual a su cuadrado»?
+
+\solucion Es falsa: $0^2 = 0$ y $1^2 = 1$. Un solo caso, el $1$, ya bastaba. Lo verdadero es que \emph{solo} esos dos lo
+cumplen, porque $x^2 = x$ equivale a $x(x - 1) = 0$, y un producto es cero solo si un factor es cero. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo buscar un contraejemplo}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba la afirmación en la forma «todo lo que cumple\dots{} cumple\dots».
+  \item Haga la lista de los casos que cumplen la hipótesis: solo esos sirven.
+  \item Pruebe los especiales: $0$, $1$, el $2$ (el único primo par), negativos, fracciones entre $0$ y $1$, números iguales;
+    en geometría, figuras muy alargadas o muy aplastadas.
+  \item Verifique las dos partes: el caso cumple la hipótesis y falla la conclusión.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un caso que no cumple la hipótesis no es contraejemplo, aunque falle la conclusión. Para tumbar «todo rectángulo de
+    área $12$ tiene perímetro $14$» no sirve un triángulo: sirve un rectángulo de $2$ por $6$.
+  \item Cuando el examen pregunta «es correcto afirmar que \emph{siempre}\dots», basta encontrar un caso en contra para
+    descartar una opción.
+  \item Encontrar ejemplos a favor no es inútil: sirve para sospechar que algo es verdadero. Pero la prueba llega con una razón
+    general, como las cuentas con letras de esta sección.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Luis afirma: «Si a un grupo de datos se le agrega un dato mayor que la media, la mediana aumenta». ¿Cuál caso muestra que la
+afirmación es falsa?
+\par\vspace{2mm}
+\opc{A}{Datos $2, 4, 6$; se agrega $8$.}
+\opc{B}{Datos $1, 5, 5, 9$; se agrega $10$.}
+\opc{C}{Datos $3, 3, 3$; se agrega $1$.}
+\opc{D}{Datos $2, 6, 10$; se agrega $12$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} La media es $20 \div 4 = 5$ y $10$ es mayor; la mediana era $5$ y con
+  $1, 5, 5, 9, 10$ sigue siendo $5$.}
+\trampa{zcoral}{\textbf{A} cumple la hipótesis, pero la mediana sube de $4$ a $5$: está a favor.}
+\trampa{zcoral}{\textbf{C} agrega un dato menor que la media: no cumple la hipótesis y no cuenta.}
+\trampa{zcoral}{\textbf{D}: la mediana sube de $6$ a $8$; también está a favor.}
+\end{asiexamen}
+
+\Needspace{70mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba la negación de la afirmación.}
+\begin{probs}
+  \item Todos los buses de la ruta pasan cada diez minutos. \res{Al menos un bus de la ruta no pasa cada diez minutos.}
+  \item Ningún estudiante llegó tarde. \res{Algún estudiante llegó tarde.}
+  \item Algún número par es primo. \res{Ningún número par es primo (esta negación es falsa: el $2$).}
+  \item Todos los múltiplos de $5$ terminan en $5$. \res{Algún múltiplo de $5$ no termina en $5$ (por ejemplo, $10$).}
+  \item Hay un triángulo con dos ángulos rectos. \res{Ningún triángulo tiene dos ángulos rectos.}
+  \item Algunos rectángulos no son cuadrados. \res{Todos los rectángulos son cuadrados.}
+\end{probs}
+\grupo{En los problemas 7 a 14 halle un contraejemplo.}
+\begin{probs}
+  \item Todo número de la forma $2^n - 1$, con $n \geq 2$, es primo. \res{$n = 4$: $2^4 - 1 = 15 = 3 \cdot 5$.}
+  \item Si un número es divisible entre $3$, es impar. \res{$6$.}
+  \item Para todo número $x$, el número $-x$ es negativo. \res{$x = -2$ (da $2$), o $x = 0$.}
+  \item Todo cuadrilátero con las diagonales perpendiculares es un rombo. \res{Una cometa con dos lados de $3$ y dos de $5$.}
+  \item Si $a + b$ es par, entonces $a$ y $b$ son pares. \res{$3 + 5 = 8$.}
+  \item $(a - b)^2 = a^2 - b^2$. \res{$a = 5$, $b = 3$: $4 \neq 16$.}
+  \item La raíz cuadrada de un número positivo es menor que el número. \res{$0.09$: $\sqrt{0.09} = 0.3 > 0.09$ (también el $1$).}
+  \item Dos triángulos con el mismo perímetro tienen la misma área. \res{El de lados $3, 4, 5$ (área $6$) y el equilátero de lado $4$ (área $4\sqrt{3} \approx 6.9$); los dos tienen perímetro $12$.}
+\end{probs}
+\grupo{En los problemas 15 a 20 diga si la afirmación sobre el entero $n$ se cumple siempre, a veces o nunca, y justifique.}
+\begin{probs}
+  \item $n(n + 1)$ es par. \res{Siempre: de dos consecutivos, uno es par.}
+  \item $n^2 + 1$ es par. \res{A veces: con $n = 1$ da $2$; con $n = 2$ da $5$.}
+  \item $2n + 1$ es par. \res{Nunca: $2n$ es par y al sumarle $1$ queda impar.}
+  \item $n^3 - n$ es múltiplo de $6$. \res{Siempre: $n^3 - n = (n - 1)n(n + 1)$ tiene un par y un múltiplo de $3$.}
+  \item La suma de cinco enteros consecutivos es múltiplo de $5$. \res{Siempre: $(n-2) + (n-1) + n + (n+1) + (n+2) = 5n$.}
+  \item Un número que termina en $6$ es múltiplo de $6$. \res{A veces: $36$ sí, $16$ no.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un almacén anuncia: «Todos nuestros clientes quedan satisfechos». ¿Qué basta para mostrar que es falso? \res{Un solo
+    cliente que no haya quedado satisfecho.}
+  \item Muestre con un ejemplo que la media de tres notas puede subir aunque una de ellas baje. \res{De $3, 3, 3$ (media $3$)
+    a $2, 4, 4$ (media $\frac{10}{3} \approx 3.33$).}
+  \item Juliana dice: «Si a un rectángulo le aumento $1$~cm al largo y le quito $1$~cm al ancho, el área no cambia».
+    \res{Falso: $5 \times 3 = 15$ pasa a $6 \times 2 = 12$.}
+  \item Un estudiante comprobó que $1 + 3 = 4$, $1 + 3 + 5 = 9$ y $1 + 3 + 5 + 7 = 16$, y concluyó que la suma de los
+    primeros $n$ impares es $n^2$. ¿Ya está demostrado? \res{No: tres casos no demuestran. Es verdadero, y una razón general es
+    que cada nuevo impar agrega una «L» que convierte un cuadrado de lado $k$ en uno de lado $k + 1$, porque $(k + 1)^2 - k^2 = 2k + 1$.}
+  \item Dos rectángulos tienen área $24$~cm$^2$. ¿Deben tener el mismo perímetro? \res{No: $2 \times 12$ tiene perímetro $28$ y $4 \times 6$, $20$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Es contraejemplo de «todo número que termina en $3$ es primo» el número
+    \abcd{$13$}{$23$}{$33$}{$43$}
+    \res{C. $33 = 3 \cdot 11$; los otros tres son primos.}
+  \item La afirmación «si $x < 1$, entonces $x^2 < 1$» la tumba
+    \abcd{$x = 0.5$}{$x = 0$}{$x = -2$}{$x = 1$}
+    \res{C. $-2 < 1$ y $(-2)^2 = 4$. D no cumple la hipótesis.}
+  \item La negación de «todos los asistentes trajeron su carné» es
+    \abcd{ningún asistente trajo su carné}{algún asistente no trajo su carné}{algunos asistentes trajeron su carné}{todos olvidaron el carné}
+    \res{B.}
+  \item Para mostrar que «ningún número primo es par» es falsa, basta
+    \abcd{ver que $3$, $5$ y $7$ son impares}{el número $2$}{el número $4$}{revisar los primos menores que $100$}
+    \res{B. El $2$ es primo y par; el $4$ es par pero no primo.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un caso que no cumple la hipótesis no sirve como contraejemplo? \res{Porque la afirmación solo habla de los
+    casos que cumplen la hipótesis; de los demás no dice nada, así que no pueden contradecirla.}
+  \item Demuestre con el contrarrecíproco que si $n^2$ es múltiplo de $3$, entonces $n$ es múltiplo de $3$. \res{Si $n$ no es
+    múltiplo de $3$, es $3k + 1$ o $3k + 2$; su cuadrado es $3(3k^2 + 2k) + 1$ o $3(3k^2 + 4k + 1) + 1$, que no son múltiplos de $3$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{¿Alcanza la información?}
+\begin{entrada}
+\begin{repaso}
+  \item Plantear ecuaciones (sección 7.1) y resolver sistemas de dos ecuaciones (sección 7.3).
+  \item El teorema de Pitágoras (sección 6.2).
+  \item Media y total: el total es $n$ veces la media (sección 1.2).
+  \item Contraejemplos (sección 8.2).
+\end{repaso}
+\introduccion La taquilla de un cine vendió $240$ boletas, unas de $\$9\,000$ y otras de $\$12\,000$. El administrador quiere
+saber cuántas se vendieron de cada clase. Por más que se le den vueltas, con esos datos no hay manera de saberlo: podrían
+ser $100$ y $140$, o $200$ y $40$. En cambio, si además se sabe cuánto dinero entró, la respuesta es una sola. En el examen
+muchas preguntas no piden resolver un problema sino decidir algo previo:
+\begin{center}\itshape ¿Alcanzan los datos para dar una sola respuesta?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.3 de Matemáticas. En la app decides si un dato alcanza, tachas lo que sobra y mueves el valor que falta;
+aquí están el método de los dos datos, los sistemas que no alcanzan y los problemas de mínimo y máximo.}
+
+\tema{Una sola respuesta} Un problema tiene una \emph{pregunta} (lo que se quiere saber) y unos \emph{datos} (lo que se
+sabe). La pregunta de esta sección es si los datos fijan la respuesta.
+
+\begin{definicion}{Información suficiente}
+La información de un problema es \textbf{suficiente} (alcanza) si con ella la pregunta tiene una única respuesta. Es
+\textbf{insuficiente} (no alcanza) si hay dos o más respuestas distintas que cumplen todos los datos.
+\end{definicion}
+
+\begin{propiedad}{Para mostrar que no alcanza}
+Basta encontrar dos situaciones que cumplan \emph{todos} los datos y den respuestas distintas. Es la misma idea del
+contraejemplo (sección 8.2): un caso en contra tumba la pretensión de que la respuesta es única.
+\end{propiedad}
+
+\begin{ejemplo}{Las boletas del cine}
+(a) Muestre que los datos de la introducción no alcanzan. (b) Si además se sabe que se recaudaron $\$2\,400\,000$, ¿cuántas
+boletas de cada clase se vendieron?
+
+\solucion (a) $100$ generales y $140$ preferenciales suman $240$, y $200$ y $40$ también. Dos respuestas distintas: no
+alcanza. (b) Si se vendieron $g$ generales, hay $240 - g$ preferenciales y
+\begin{align*}
+9\,000\,g + 12\,000\,(240 - g) &= 2\,400\,000 \\
+2\,880\,000 - 3\,000\,g &= 2\,400\,000 \;\Longrightarrow\; g = 160 .
+\end{align*}
+Se vendieron $160$ generales y $80$ preferenciales. Comprobación: $1\,440\,000 + 960\,000 = 2\,400\,000$. Con el nuevo dato
+la ecuación tiene una sola solución: ahora sí alcanza. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.6mm,y=3.6mm]
+  \draw[zlinea,line width=.4pt,dashed] (10,0) arc (0:180:5);
+  \draw[zazul,line width=.6pt,fill=zazul!12] (0,0)--(10,0)--(3.6,4.8)--cycle;
+  \draw[zcoral,line width=.6pt,fill=zcoral!10] (0,0)--(10,0)--(5,5)--cycle;
+  \draw[ztinta,line width=.6pt] (0,0)--(10,0);
+  \node[font=\zsf\tiny,text=ztinta] at (5,-1.4) {hipotenusa 10};
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (1.6,2.9) {6};
+  \node[font=\zsf\tiny,text=zazul] at (7.4,3.1) {8};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (5,5.2) {$\sqrt{50}$ y $\sqrt{50}$};
+\end{tikzpicture}}{Dos triángulos rectángulos con la misma hipotenusa y áreas distintas.}
+
+\begin{ejemplo}{Solo la hipotenusa}
+De un triángulo rectángulo se sabe que su hipotenusa mide $10$~cm. ¿Alcanza para hallar su área?
+
+\solucion No. Un triángulo de catetos $6$ y $8$ cumple el dato, porque $6^2 + 8^2 = 100 = 10^2$, y su área es
+$\frac{6 \cdot 8}{2} = 24$~cm$^2$. Otro de catetos iguales, $c^2 + c^2 = 100$, tiene $c^2 = 50$ y área
+$\frac{c^2}{2} = 25$~cm$^2$. Los dos están dibujados en la figura 8.3.1: el vértice del ángulo recto puede estar en cualquier
+punto de la semicircunferencia. Con la hipotenusa y un cateto, en cambio, sí alcanza. \fin
+\end{ejemplo}
+
+\tema{Lo que sobra} No todos los datos de un enunciado se necesitan. Algunos están para distraer y otros sirven para otra
+pregunta.
+
+\begin{definicion}{Dato que sobra}
+Un dato \textbf{sobra} para una pregunta si la respuesta no cambia cuando el dato cambia (o se quita).
+\end{definicion}
+
+\Needspace{40mm}
+\begin{ejemplo}{La piscina}
+Una piscina rectangular, pintada de azul, tiene $25$~m de largo, $10$~m de ancho, $1.6$~m de profundidad y $8$ carriles, y
+se llena con $2$ mangueras. ¿Cuántos litros de agua le caben?
+
+\solucion El volumen solo depende de las tres medidas:
+$25 \cdot 10 \cdot 1.6 = 400$~m$^3$, y como $1$~m$^3$ son $1\,000$ litros, le caben $400\,000$ litros. El color, los carriles
+y las mangueras sobran: si la piscina fuera verde, con $6$ carriles y $3$ mangueras, le cabría lo mismo. (Las mangueras sí
+servirían para otra pregunta: cuánto tarda en llenarse, si se supiera su caudal.) \fin
+\end{ejemplo}
+
+\tema{Uno, el otro y los dos} Un formato frecuente da dos datos y pregunta con cuáles se puede responder. Hay que probar en
+orden: el primero solo, el segundo solo y, si ninguno alcanza, los dos juntos.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    pre/.style={draw=zazul,fill=zazul!10,line width=.5pt,minimum width=17mm,minimum height=5mm,font=\zsf\tiny,text=ztinta,align=center},
+    res/.style={font=\zsf\tiny,text=zverde!80!black,align=left,anchor=west}]
+  \node[pre] (a) at (0,30) {¿el 1 solo?}; \node[pre] (b) at (0,20) {¿el 2 solo?}; \node[pre] (c) at (0,10) {¿juntos?};
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.5pt] (a)--node[left,font=\zsf\tiny,text=zgris]{luego} (b);
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.5pt] (b)--node[left,font=\zsf\tiny,text=zgris]{si ninguno} (c);
+  \node[res] at (9.5,25) {uno, otro\\o cada uno};
+  \node[res] at (9.5,10) {juntos sí};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (0,6) {si no: ni juntos};
+\end{tikzpicture}}{El orden para revisar dos datos.}
+
+\begin{procedimiento}{Cómo decidir con dos datos}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Olvide el dato 2 y pregunte si el dato 1 solo da una única respuesta.
+  \item Olvide el dato 1 y haga lo mismo con el dato 2.
+  \item Si los dos alcanzan, la respuesta es «cada uno por separado». Si solo uno, «ese dato solo».
+  \item Si ninguno alcanza solo, júntelos. Si juntos dan una única respuesta: «los dos juntos»; si no: «ni con los dos».
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{El precio del cuaderno}
+¿Cuánto cuesta un cuaderno? Dato 1: tres cuadernos y dos lápices cuestan $\$14\,000$. Dato 2: un cuaderno cuesta $\$2\,000$
+más que un lápiz.
+
+\solucion El dato 1 solo no alcanza: con cuadernos de $\$4\,000$ los lápices costarían $\$1\,000$, y con cuadernos de
+$\$3\,000$, $\$2\,500$. El dato 2 solo tampoco: dice la diferencia, no los precios. Juntos: si el lápiz cuesta $\ell$, el
+cuaderno cuesta $\ell + 2\,000$ y
+\[ 3(\ell + 2\,000) + 2\ell = 14\,000 \;\Longrightarrow\; 5\ell = 8\,000 \;\Longrightarrow\; \ell = 1\,600 . \]
+El cuaderno cuesta $\$3\,600$. Se responde con los dos datos juntos. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un dato alcanza y el otro no}
+¿Es $n$ múltiplo de $4$? Dato 1: $n$ es par. Dato 2: $\frac{n}{2}$ es un número par.
+
+\solucion El dato 1 solo no alcanza: $2$ y $8$ son pares, y uno no es múltiplo de $4$ y el otro sí. El dato 2 solo sí: si
+$\frac{n}{2} = 2k$, entonces $n = 4k$, y la respuesta es «sí». La respuesta es: con el dato 2 solo. Observe que «alcanzar»
+no exige que la respuesta sea «sí»; un dato que asegura «no» también alcanza. \fin
+\end{ejemplo}
+
+\tema{Ecuaciones y sistemas} Cuando las incógnitas son números, contar ecuaciones da una primera idea: una ecuación con dos
+incógnitas casi nunca alcanza; dos ecuaciones suelen alcanzar, pero no siempre.
+
+\begin{propiedad}{Cuándo alcanza un sistema de dos ecuaciones lineales}
+Un sistema de dos ecuaciones lineales con dos incógnitas tiene una única solución si sus rectas se cortan; ninguna si son
+paralelas; e infinitas si son la misma recta, lo que pasa cuando una ecuación es un múltiplo de la otra.
+\end{propiedad}
+
+\figura{\begin{tikzpicture}[x=3.2mm,y=3.2mm]
+  \foreach \s/\t in {0/una solución,13/ninguna,26/infinitas}{\begin{scope}[shift={(\s,0)}]
+    \draw[zlinea,line width=.3pt] (0,0) rectangle (10,8); \node[font=\zsf\scriptsize,text=ztinta] at (5,-1.2) {\t};
+  \end{scope}}
+  \draw[zazul,line width=.8pt] (1,1)--(9,7); \draw[zcoral,line width=.8pt] (1,7)--(9,1); \fill[ztinta] (5,4) circle (.25);
+  \draw[zazul,line width=.8pt] (14,1.5)--(22,5.5); \draw[zcoral,line width=.8pt] (14,3.5)--(22,7.5);
+  \draw[zazul,line width=2pt,opacity=.5] (27,1)--(35,7); \draw[zcoral,line width=.8pt,dashed] (27,1)--(35,7);
+\end{tikzpicture}}{Dos ecuaciones lineales son dos rectas. Solo cuando se cortan en un punto la información alcanza.}
+
+\begin{ejemplo}{Dos ecuaciones que dicen lo mismo}
+¿Alcanzan los datos $x + 2y = 10$ y $2x + 4y = 20$ para hallar $x$ y $y$?
+
+\solucion No. La segunda ecuación es la primera multiplicada por $2$: no agrega información. Las parejas $(10, 0)$,
+$(4, 3)$ y $(0, 5)$ cumplen las dos (figura 8.3.3, a la derecha). Si la segunda fuera $2x + 4y = 15$, las rectas serían
+paralelas y no habría ninguna solución: los datos se contradirían. \fin
+\end{ejemplo}
+
+\tema{El dato escondido} A veces un dato que no está escrito se puede deducir de lo que dice el enunciado o de una propiedad
+conocida, y con él la información alcanza.
+
+\begin{ejemplo}{El triángulo isósceles}
+Un triángulo isósceles tiene un ángulo de $100^\circ$. ¿Alcanza para saber cuánto miden los otros dos? ¿Y si el ángulo
+conocido midiera $50^\circ$?
+
+\solucion En un isósceles hay dos ángulos iguales. Si el de $100^\circ$ fuera uno de los iguales, habría dos de $100^\circ$
+y la suma pasaría de $180^\circ$. Entonces es el ángulo desigual, y los otros miden $\frac{180 - 100}{2} = 40^\circ$ cada
+uno: alcanza, gracias a un dato escondido (la suma de $180^\circ$). Con $50^\circ$ no alcanza: el triángulo puede tener
+ángulos $50^\circ, 50^\circ, 80^\circ$ o $50^\circ, 65^\circ, 65^\circ$. \fin
+\end{ejemplo}
+
+\tema{Cuando no alcanza para el valor, pero sí para un rango} Hay preguntas que no tienen una sola respuesta, pero los datos
+sí dicen \emph{entre qué valores} está. El examen las pregunta con «como mínimo» y «como máximo».
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zlinea,line width=.4pt] (-1,-1) rectangle (35,13); \node[font=\zsf\tiny,text=zgris,anchor=north east] at (35,12.6) {30};
+  \fill[zambar!25] (0,0) rectangle (18,5); \node[font=\zsf\tiny,text=ztinta] at (9,2.5) {café 18};
+  \fill[zverde!25] (10,6.5) rectangle (30,11.5); \node[font=\zsf\tiny,text=ztinta] at (20,9) {té 20};
+  \draw[zcoral,line width=.6pt] (10,-.5)--(10,12); \draw[zcoral,line width=.6pt] (18,-.5)--(18,12);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (14,-1.2) {8 las dos};
+  \foreach \x in {0,30}{\draw[ztinta,line width=.4pt] (\x,-1.5)--(\x,-.5);}
+\end{tikzpicture}}{Si las dos listas se reparten para encimarse lo menos posible, se cruzan en $18 + 20 - 30 = 8$ personas.}
+
+\begin{ejemplo}{Café y té}
+En una reunión de $30$ personas, $18$ toman café y $20$ toman té. ¿Cuántas toman las dos bebidas?
+
+\solucion No alcanza para un número exacto, pero sí para un rango. Si se cuentan las dos listas, $18 + 20 = 38$, se pasa de
+$30$ en $8$: al menos $8$ personas están en las dos listas (figura 8.3.4), y eso ocurre si todos toman alguna. Como mucho
+pueden ser $18$, si todos los que toman café también toman té. La respuesta: entre $8$ y $18$ personas. Si además se supiera
+cuántas no toman ninguna, el número sería exacto. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «La información no alcanza» es una respuesta correcta, no una forma de rendirse. Muchas opciones del examen son de
+    ese tipo.
+  \item No suponga lo que el enunciado no dice. Si tres amigos pagaron una cuenta, nada dice que pagaron partes iguales; si
+    un triángulo es isósceles, nada dice que el ángulo dado sea el desigual hasta que se compruebe.
+  \item Un mismo dato puede sobrar para una pregunta y ser indispensable para otra. Antes de tachar, relea la pregunta.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Se quiere hallar el área de un rombo. Dato 1: su lado mide $5$~cm. Dato 2: una de sus diagonales mide $8$~cm. Se puede
+responder
+\par\vspace{2mm}
+\opc{A}{con el dato 1 solo.}
+\opc{B}{con el dato 2 solo.}
+\opc{C}{con los dos datos juntos, pero no con uno solo.}
+\opc{D}{ni siquiera con los dos datos juntos.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Las diagonales se cortan en ángulo recto y por la mitad: media diagonal es $4$,
+  la otra media es $\sqrt{25 - 16} = 3$, la otra diagonal mide $6$ y el área es $\frac{6 \cdot 8}{2} = 24$~cm$^2$.}
+\trampa{zcoral}{\textbf{A}: con lado $5$ hay rombos casi aplastados (área casi cero) y el cuadrado (área $25$).}
+\trampa{zcoral}{\textbf{B}: con una diagonal de $8$ la otra puede medir cualquier cosa.}
+\trampa{zcoral}{\textbf{D} olvida que en un rombo las diagonales y el lado forman triángulos rectángulos.}
+\end{asiexamen}
+
+\Needspace{70mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la información alcanza. Si alcanza, responda; si no, dé dos respuestas posibles.}
+\begin{probs}
+  \item El perímetro de un cuadrado es $52$~cm. ¿Cuál es su área? \res{Alcanza: lado $13$, área $169$~cm$^2$.}
+  \item Un rectángulo tiene área $40$~m$^2$. ¿Cuál es su perímetro? \res{No alcanza: $4 \times 10$ da $28$~m y $5 \times 8$ da $26$~m.}
+  \item Dos números suman $15$. ¿Cuál es el mayor? \res{No alcanza: $10$ y $5$, o $9$ y $6$.}
+  \item Si a un número se le multiplica por $4$ y se le suma $7$, da $35$. ¿Cuál es? \res{Alcanza: $7$.}
+  \item El producto de dos enteros positivos consecutivos es $72$. ¿Cuáles son? \res{Alcanza: $8$ y $9$.}
+  \item Un triángulo isósceles tiene un ángulo de $70^\circ$. ¿Cuánto miden los otros? \res{No alcanza: $70^\circ$ y $40^\circ$, o $55^\circ$ y $55^\circ$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 responda y diga qué datos sobran.}
+\begin{probs}
+  \item Un taxi cobra $\$4\,200$ de arranque y $\$900$ por kilómetro. Un martes a las $3$~p.\,m. lleva a $3$ pasajeros
+    $8$~km. ¿Cuánto cuesta el viaje? \res{$4\,200 + 8 \cdot 900 = \$11\,400$; sobran el día, la hora y los pasajeros.}
+  \item Una caja de cartón reciclado mide $30 \times 20 \times 15$~cm y pesa $400$~g. ¿Cuál es su volumen? \res{$9\,000$~cm$^3$; sobran el material y el peso.}
+  \item Marta tiene $17$ años, mide $1.62$~m y ahorra $\$15\,000$ por semana desde hace $12$ semanas. ¿Cuánto ha ahorrado?
+    \res{$\$180\,000$; sobran la edad y la estatura.}
+  \item Un ciclista de $64$~kg recorre $42$~km en $1$~h $45$~min en una bicicleta de $9$~kg. ¿Cuál fue su velocidad media?
+    \res{$42 \div 1.75 = 24$~km/h; sobran los dos pesos.}
+\end{probs}
+\grupo{En los problemas 11 a 16 diga si se responde con el dato (1) solo, el (2) solo, cada uno por separado, los dos juntos, o ni con los dos.}
+\begin{probs}
+  \item ¿Cuánto vale $x$? (1) $3x - 4 = 11$. (2) $x^2 = 25$. \res{Con el (1) solo: $x = 5$; el (2) deja $5$ o $-5$.}
+  \item ¿Cuál es el área de un rectángulo? (1) Su largo mide $9$. (2) Su diagonal mide $15$. \res{Juntos: el ancho es $\sqrt{225 - 81} = 12$ y el área $108$.}
+  \item ¿Es positivo el número $a$? (1) $a^2 = 9$. (2) $a^3 = 27$. \res{Con el (2) solo: $a = 3$. El (1) deja $3$ o $-3$.}
+  \item ¿Cuántos estudiantes tiene el curso? (1) En grupos de $4$ no sobra nadie. (2) Son entre $30$ y $34$. \res{Juntos: $32$.}
+  \item ¿Cuánto cuesta una empanada? (1) Cuatro empanadas y dos jugos cuestan $\$18\,000$. (2) Dos empanadas y un jugo
+    cuestan $\$9\,000$. \res{Ni con los dos: el dato (1) es el doble del (2).}
+  \item ¿Qué edad tiene Julián? (1) Dentro de $4$ años tendrá el doble de la edad que tenía hace $4$ años. (2) Es mayor que
+    su hermana de $10$ años. \res{Con el (1) solo: $x + 4 = 2(x - 4)$ da $x = 12$.}
+\end{probs}
+\grupo{En los problemas 17 a 20 halle el mínimo o el máximo que se pide.}
+\begin{probs}
+  \item De $40$ estudiantes, $25$ juegan fútbol y $22$ voleibol. ¿Cuántos juegan los dos, como mínimo y como máximo? \res{Mínimo $25 + 22 - 40 = 7$; máximo $22$.}
+  \item Cuatro enteros positivos distintos suman $30$. ¿Cuánto puede valer el mayor, como máximo? \res{$30 - (1 + 2 + 3) = 24$.}
+  \item En una urna hay fichas de $4$ colores, muchas de cada uno. ¿Cuántas hay que sacar sin mirar, como mínimo, para estar
+    seguro de tener dos del mismo color? \res{$5$: con $4$ podría salir una de cada color.}
+  \item Un triángulo tiene lados enteros; dos de ellos miden $6$ y $10$. ¿Cuánto mide el tercero, como mínimo y como máximo? \res{Debe estar entre $4$ y $16$ sin tocarlos: mínimo $5$, máximo $15$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un parqueadero cobra una tarifa fija por minuto. Un carro estuvo $50$ minutos y pagó $\$4\,000$. Otro pagó
+    $\$6\,400$. ¿Cuánto tiempo estuvo? \res{Alcanza: $\$80$ por minuto, así que estuvo $80$ minutos.}
+  \item Un tanque se llena con dos llaves abiertas a la vez. Se sabe que la primera sola lo llena en $6$ horas. ¿Alcanza
+    para saber cuánto tardan las dos? \res{No: falta saber qué tan rápido llena la segunda.}
+  \item El precio de un producto subió y luego bajó. ¿Quedó más caro o más barato? (1) Subió un $20\,\%$. (2) Bajó un
+    $15\,\%$. \res{Juntos: $1.20 \cdot 0.85 = 1.02$; quedó un $2\,\%$ más caro.}
+  \item En el cine de la introducción, suponga que se recaudaron $\$2\,520\,000$. ¿Cuántas boletas de cada clase se
+    vendieron? \res{$2\,880\,000 - 3\,000g = 2\,520\,000$ da $g = 120$: $120$ de cada clase.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Se sabe que tres camisetas iguales y una gorra cuestan $\$105\,000$. Para saber el precio de una camiseta hace falta
+    conocer
+    \abcd{la talla de las camisetas}{el precio de la gorra}{la tienda donde se compraron}{el total que se pagó}
+    \res{B. Con la gorra a $g$ pesos, la camiseta cuesta $\frac{105\,000 - g}{3}$.}
+  \item «El año pasado Inés tenía la mitad de la edad que tendrá dentro de $13$ años». Con este dato
+    \abcd{se sabe que tiene $15$ años}{se sabe que tiene $13$ años}{no se sabe: falta el año en que nació}{no se sabe: hay muchas edades posibles}
+    \res{A. $x - 1 = \frac{x + 13}{2}$ da $x = 15$.}
+  \item De $50$ personas, $30$ leen el periódico P y $26$ el Q. Sobre las que leen los dos se puede afirmar que son
+    \abcd{exactamente $6$}{como mínimo $6$}{exactamente $56$}{como máximo $6$}
+    \res{B. $30 + 26 - 50 = 6$ como mínimo; pueden ser hasta $26$.}
+  \item Se quiere el área de un triángulo rectángulo. (1) Un cateto mide $5$. (2) La hipotenusa mide $13$. Se responde
+    \abcd{con el (1) solo}{con el (2) solo}{con los dos juntos}{ni con los dos}
+    \res{C. El otro cateto es $\sqrt{169 - 25} = 12$ y el área $30$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique por qué, para mostrar que la información no alcanza, basta encontrar dos situaciones distintas. \res{Porque
+    si dos situaciones cumplen todos los datos y dan respuestas diferentes, los datos no pueden decidir cuál es la verdadera.}
+  \item Invente un problema que tenga un dato que sobra y le falte otro dato. \res{Respuesta abierta. Por ejemplo: «Un bus
+    rojo va de Cali a Buga. ¿Cuánto tarda?» Sobra el color; falta la velocidad (la distancia se puede consultar).}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Escriba el recíproco y el contrarrecíproco de «si un número es múltiplo de $14$, es múltiplo de $7$» y diga cuál es
+    verdadero. \resp{Recíproco: si es múltiplo de $7$, lo es de $14$ (falso: $21$). Contrarrecíproco: si no es múltiplo de $7$, no lo es de $14$ (verdadero).}
+  \item «Si un ángulo es agudo, mide menos de $90^\circ$». Un ángulo mide $120^\circ$. ¿Qué se concluye? \resp{Que no es agudo (forma contrarrecíproca).}
+  \item «Si el semáforo está en rojo, los carros se detienen». Los carros se detuvieron. ¿Estaba en rojo? \resp{No se sabe: concluirlo sería afirmar la conclusión.}
+  \item Para que un número sea múltiplo de $15$, ¿ser múltiplo de $5$ basta o hace falta? \resp{Hace falta, pero no basta ($10$).}
+  \item Niegue la afirmación «todos los ríos de la región están limpios». \resp{Al menos un río de la región no está limpio.}
+  \item Halle un contraejemplo de «si $a \cdot b > 0$, entonces $a > 0$ y $b > 0$». \resp{$a = b = -2$: el producto es $4$.}
+  \item ¿Siempre, a veces o nunca? La suma de dos múltiplos de $5$ es múltiplo de $5$. \resp{Siempre: $5a + 5b = 5(a + b)$.}
+  \item ¿Siempre, a veces o nunca? Si $n$ es entero, $n^2 + n + 1$ es par. \resp{Nunca: $n^2 + n = n(n + 1)$ es par, y al sumar $1$ queda impar.}
+  \item Para resolver $\frac{x}{3} + 2 = 5$, alguien escribió $x + 2 = 15$ y luego $x = 13$. ¿Dónde está el error? \resp{En el primer paso: al multiplicar por $3$ también se multiplica el $2$: $x + 6 = 15$, $x = 9$.}
+  \item Una circunferencia mide $10\pi$~cm. ¿Alcanza para hallar el área del círculo? \resp{Sí: $r = 5$~cm y el área es $25\pi$~cm$^2$.}
+  \item Un ángulo de un paralelogramo mide $65^\circ$. ¿Alcanza para saber los otros tres? \resp{Sí: $115^\circ$, $65^\circ$ y $115^\circ$.}
+  \item ¿Es $x$ mayor que $10$? (1) $x > 8$. (2) $x < 12$. \resp{Ni con los dos: $x = 9$ dice que no y $x = 11$ que sí.}
+  \item De $60$ personas, $35$ tienen carro y $40$ tienen moto. ¿Cuántas tienen las dos cosas, como mínimo? \resp{$35 + 40 - 60 = 15$.}
+  \item Juan probó con $n = 2, 3, 4, 5, 6$ que $n^2 \geq 2n$ y concluyó que vale para todo entero. ¿Tiene razón? \resp{No: con $n = 1$ queda $1 \geq 2$, que es falso.}
+  \item Un número es múltiplo de $7$ y está entre $50$ y $60$. ¿Alcanza para saber cuál es? \resp{Sí: el único es $56$.}
+  \item Para calcular el $40\,\%$ de $85$, Paula sacó la mitad, $42.5$, y le restó el $10\,\%$, $8.5$. ¿Es válido? \resp{Sí: $40\,\% = 50\,\% - 10\,\%$; da $34 = 0.4 \cdot 85$.}
+\end{probs}
+\end{problemas}

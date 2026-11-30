@@ -1,0 +1,893 @@
+% Capítulo «Tesis y argumentos» (mundo icf-lc-argumento de la app). Libro 2, Lectura Crítica.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Todos los textos son originales; no repiten los de la app.
+\capitulo{Tesis y\\argumentos}{%
+  \lista{3.1}{Tesis y razones}
+  \lista{3.2}{Fortalecer y debilitar}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      caja/.style={draw=#1,fill=#1!12,line width=.5pt,font=\zsf\scriptsize,text=znoche,align=center,inner sep=1.5mm}]
+    \node[caja=zazul,minimum width=46mm,minimum height=8mm] (T) at (40,40) {\bfseries Tesis\\[-1pt]{\tiny\mdseries lo que el autor quiere que usted acepte}};
+    \node[caja=zverde,minimum width=15mm] (R1) at (8,20) {razón 1};
+    \node[caja=zverde,minimum width=15mm] (R2) at (28,20) {razón 2};
+    \node[caja=zcoral,minimum width=15mm] (O) at (54,20) {objeción};
+    \node[caja=zambar,minimum width=15mm] (D1) at (8,3) {dato};
+    \node[caja=zambar,minimum width=15mm] (D2) at (28,3) {ejemplo};
+    \node[caja=zviol,minimum width=15mm] (Re) at (74,3) {réplica};
+    \foreach \a/\b in {R1/T,R2/T,D1/R1,D2/R2}{\draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (\a.north) -- (\a.north |- \b.south);}
+    \draw[zcoral,-{Stealth[length=1.6mm]},line width=.6pt,dashed] (O.north) -- (O.north |- T.south);
+    \draw[zviol,-{Stealth[length=1.6mm]},line width=.6pt] (Re.north) |- (O.east);
+    \node[font=\zsf\tiny,text=zcoral,anchor=west] at (55,30) {ataca};
+    \node[font=\zsf\tiny,text=zverde,anchor=east] at (27,30) {sostienen};
+    \node[font=\zsf\tiny,text=zviol,anchor=west] at (75,12) {responde};
+  \end{tikzpicture}}{%
+  Todos los días alguien intenta convencerlo de algo: un anuncio que promete energía, un candidato que pide el voto, un amigo
+  que quiere ir a una película y no a otra, un columnista que critica una obra de la alcaldía. Todos hacen lo mismo, aunque no
+  lo digan: proponen una idea y dan razones para que usted la acepte. Eso es \emph{argumentar}, y este capítulo trata de cómo
+  leer un argumento por dentro.
+
+  Primero aprenderá a encontrar la tesis ---lo que el autor defiende--- aunque llegue al final o no esté escrita, a separarla
+  del tema y de los datos, a distinguir una razón de un adorno y a reconocer cuándo el autor trae la voz de quien no está de
+  acuerdo para contestarle. Después aprenderá a \emph{pesar} las razones: cuál se puede comprobar, qué dato nuevo fortalece un
+  argumento y cuál lo debilita, cuándo una conclusión dice más de lo que prueban sus datos y cuáles son las trampas de
+  razonamiento más comunes.
+
+  En el examen estas preguntas llegan así: «¿Cuál es la tesis del texto?», «¿Qué función cumple el párrafo 3?», «¿Cuál de las
+  siguientes afirmaciones debilita el argumento?». Las opciones equivocadas casi nunca son disparates: suelen ser frases
+  verdaderas que dicen el tema, repiten un dato o hablan del asunto sin tocar el argumento. Aquí aprenderá a reconocerlas.}
+
+% =====================================================================
+\seccion{Tesis y razones}
+\begin{entrada}
+\begin{repaso}
+  \item Idea principal de un párrafo y datos que la apoyan (sección 1.1).
+  \item Función de cada párrafo dentro de un texto (sección 2.1).
+  \item Conectores de causa, consecuencia y contraste: \emph{porque}, \emph{por eso}, \emph{pero} (sección 2.2).
+\end{repaso}
+\introduccion Una estudiante le escribe a su coordinador para pedir que la salida pedagógica sea a un lugar y no a otro; un
+vecino manda una carta al periódico porque van a tumbar unos árboles; un columnista propone una obra. Los tres textos son
+distintos, pero por dentro tienen la misma forma: una idea que se defiende y unas razones que la sostienen. Quien encuentra esa
+forma entiende el texto aunque sea largo, y quien no la encuentra se pierde en los detalles. Esta sección responde la pregunta
+más frecuente de la prueba de lectura crítica:
+\begin{center}\itshape ¿Qué defiende el autor, y con qué lo defiende?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.1 de Lectura Crítica. En la app subrayas tesis, atas cada oración a su papel y tachas lo que no es razón;
+aquí están las definiciones, las señales de la tesis y más textos para practicar.}
+
+\tema{Argumentar es dar razones} Argumentar no es pelear ni gritar más fuerte. Es ofrecer motivos para que otra persona acepte
+una idea que todavía no acepta. Por eso todo argumento tiene dos partes: lo que se quiere que el otro acepte y lo que se le da
+para que lo acepte.
+
+\begin{definicion}{Argumento}
+Un \textbf{argumento} es un conjunto de enunciados en el que uno de ellos, la \textbf{tesis} (o conclusión), se presenta como
+apoyado por los demás, las \textbf{razones} (o premisas). Un texto argumentativo puede contener un argumento principal y
+varios argumentos más pequeños que sostienen sus razones.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \node[draw=zazul,fill=zazul!12,line width=.5pt,text width=33mm,align=center,inner sep=1.3mm,text=znoche] (T) at (19,30) {\textbf{Tesis}\\ la salida debe ser al jardín botánico};
+  \foreach \x/\t/\n in {4/{tema de\\biología}/a,19/{entrada\\gratis}/b,34/{a veinte\\minutos}/c}{%
+    \node[draw=zverde,fill=zverde!12,line width=.5pt,text width=10.5mm,align=center,inner sep=.9mm,text=znoche] (\n) at (\x,9) {\t};
+    \draw[zverde,-{Stealth[length=1.4mm]},line width=.5pt] (\n.north) -- (\n.north |- T.south);}
+  \node[text=zgris,fill=white,inner sep=.6pt] at (26.5,19) {porque};
+\end{tikzpicture}}{Las tres razones del ejemplo 1 sostienen la tesis. Cada flecha se lee «porque».}
+
+\begin{ejemplo}{Una petición con razones}
+Lea el mensaje que el curso 10B le mandó al coordinador:
+\begin{quote}\small
+«Le pedimos que la salida pedagógica de este semestre sea al jardín botánico y no al parque de diversiones. En el jardín
+podemos trabajar el tema de biología que estamos viendo, la entrada es gratis para los colegios públicos y queda a veinte
+minutos, así que no habría que pagar bus.»
+\end{quote}
+¿Cuál es la tesis y cuáles son las razones?
+
+\solucion La tesis es lo que el curso quiere que el coordinador acepte: \emph{que la salida sea al jardín botánico}. Las
+razones son tres: se trabaja el tema de biología, la entrada es gratis y queda cerca (figura 3.1.1). Observe que la última
+razón trae su propia consecuencia («así que no habría que pagar bus»): es un argumento pequeño dentro del grande. Fíjese
+también en lo que el mensaje no hace: no dice «porque queremos» ni «porque sí». Un deseo no es una razón para quien no lo
+comparte. \fin
+\end{ejemplo}
+
+\tema{Tema y tesis} El error más común al buscar la tesis es quedarse con el tema. El tema dice \emph{de qué} se habla; la tesis
+dice \emph{qué se sostiene} sobre eso. Un tema cabe en dos o tres palabras y no se puede discutir; una tesis es una oración
+completa con la que alguien razonable podría no estar de acuerdo.
+
+\begin{definicion}{Tema y tesis}
+El \textbf{tema} de un texto es el asunto del que trata («el ruido en la ciudad»). La \textbf{tesis} es la afirmación que el
+autor defiende sobre ese asunto («la ciudad debería prohibir la música a alto volumen después de las diez»). Una tesis
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item toma partido: afirma, niega, valora o propone algo;
+  \item es discutible: alguien podría sostener lo contrario con razones;
+  \item necesita apoyo: el texto se ocupa de defenderla.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{¿Tema, dato o tesis?}
+Clasifique cada enunciado. (a) «El ruido en los barrios de la ciudad». (b) «En la zona de bares se midieron $78$ decibeles a la
+medianoche». (c) «La ciudad debería prohibir la música a alto volumen después de las diez de la noche en las zonas donde vive
+gente». (d) «El ruido afecta a las personas».
+
+\solucion (a) Es el \emph{tema}: ni siquiera es una oración que afirme algo. (b) Es un \emph{dato}: se puede comprobar con un
+aparato y nadie lo discute; sirve para apoyar una tesis, pero no es una. (c) Es la \emph{tesis}: propone una prohibición, y un
+dueño de bar podría oponerse con sus propias razones. (d) Es la trampa: parece una opinión, pero nadie la negaría. Una afirmación
+tan general que todos aceptan no es una tesis, porque no hay nada que defender. En el examen esta clase de frase aparece como
+opción para quien confunde «suena importante» con «es lo que se defiende». \fin
+\end{ejemplo}
+
+\tema{Las señales de la tesis} Muchas veces la tesis se reconoce por cómo está escrita. Hay palabras que anuncian que el autor
+va a tomar posición y otras que indican que lo que sigue es una conclusión.
+
+\begin{propiedad}{Señales frecuentes de la tesis}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{25mm}X@{}}
+Proponer & \emph{debería}, \emph{hay que}, \emph{es necesario}, \emph{propongo}, \emph{pido que}. \\[2pt]
+Opinar & \emph{creo que}, \emph{sostengo que}, \emph{a mi juicio}, \emph{estoy convencido de que}. \\[2pt]
+Concluir & \emph{por eso}, \emph{por lo tanto}, \emph{en conclusión}, \emph{así que}, \emph{de ahí que}. \\[2pt]
+Valorar & adjetivos que juzgan: \emph{injusto}, \emph{urgente}, \emph{un error}, \emph{lo mejor}. \\
+\end{tabularx}
+Las señales ayudan, pero no bastan: un «debería» puede aparecer en la voz de alguien a quien el autor contradice. La prueba
+final es siempre preguntarse si el resto del texto se dedica a defender esa oración.
+\end{propiedad}
+
+Lea con atención la columna siguiente. Es el texto de trabajo de esta sección: los ejemplos 3, 4 y 7 vuelven a ella.
+
+\begin{lectura}{Un taller para no botar}{Columna de opinión · texto original}
+\linelabel{arg-anec}Hace dos semanas se me dañó la licuadora. En el almacén me ofrecieron cambiarle el motor por casi lo mismo que
+cuesta una nueva, y el vendedor, con una sinceridad que le agradezco, me aconsejó comprarla. Salí con la caja bajo el brazo y
+con la vieja, todavía brillante, rumbo a la basura. \linelabel{arg-diag}Ese día entendí algo que muchos vecinos ya sabían: en este
+municipio arreglar se volvió más caro que botar. \linelabel{arg-tesis}Por eso propongo que la alcaldía abra un taller público de
+reparación, atendido por aprendices del colegio técnico y abierto los fines de semana.
+
+\linelabel{arg-raz1}La primera razón es de bolsillo. Una plancha, un ventilador o una licuadora casi nunca mueren enteros: falla
+una pieza que cuesta poco, y lo caro es la mano de obra. \linelabel{arg-dato}En el piloto que hizo el colegio técnico el año
+pasado, durante seis sábados, los aprendices recibieron 214 aparatos y devolvieron funcionando 151; el arreglo promedio costó lo
+que valían los repuestos.
+
+\linelabel{arg-raz2}La segunda razón tiene que ver con lo que no se ve. Cada aparato que se bota termina en el relleno sanitario,
+que según la propia alcaldía se llenará antes de lo previsto. \linelabel{arg-raz3}Y hay una ganancia más: los aprendices
+practican con daños reales, no con los de un manual, y salen sabiendo un oficio que el barrio necesita.
+
+\linelabel{arg-obj}Se dirá que un taller así les quita clientes a los técnicos del barrio. \linelabel{arg-conc}Es cierto que en la
+carrera Quinta quedan tres talleres pequeños, y nadie quiere verlos cerrar. \linelabel{arg-rep}Pero el piloto mostró lo
+contrario: los aparatos que necesitaban una pieza difícil se remitieron a esos talleres, que recibieron más trabajo que antes.
+El taller público no compite con ellos; les manda lo que antes iba a la basura.
+
+\linelabel{arg-cierre}Una licuadora no es un gran problema. Mil licuadoras al año, sí. Antes de construir otra celda en el
+relleno, la alcaldía podría probar algo más barato: enseñar a arreglar.\linelabel{arg-fin}
+\end{lectura}
+
+\begin{ejemplo}{Encontrar la tesis de la columna}
+¿Cuál es la tesis de «Un taller para no botar»? ¿Por qué no lo es la primera oración?
+
+\solucion El tema es la reparación de aparatos en el municipio. La oración que toma partido sobre ese tema, y que todo lo demás
+defiende, está en el \renglon{arg-tesis}: \emph{la alcaldía debería abrir un taller público de reparación atendido por
+aprendices}. Tiene dos señales: «Por eso», que la presenta como conclusión, y «propongo».
+
+La primera oración (\renglon{arg-anec}) no es la tesis: cuenta un hecho que nadie discute. Tampoco lo es la del
+\renglon{arg-diag}, «arreglar se volvió más caro que botar», aunque está cerca: es el \emph{diagnóstico}, el problema del que
+parte el autor. La tesis es la \emph{propuesta} que se sigue de ese problema, y por eso viene unida a él con «Por eso». \fin
+\end{ejemplo}
+
+\tema{Razones y adornos} No todo lo que hay en un texto argumentativo es una razón. Hay oraciones que ambientan, que cuentan
+una anécdota para atrapar al lector o que dan color a la escritura. No sobran ---hacen el texto más vivo---, pero no sostienen
+la tesis. Para distinguirlas hay una prueba sencilla.
+
+\begin{definicion}{Razón (o premisa)}
+Una \textbf{razón} o \textbf{premisa} es un enunciado que responde a la pregunta «¿por qué habría que aceptar la tesis?».
+Puede ser un dato, un ejemplo, una comparación, una consecuencia o un principio. Un enunciado que no responde esa pregunta es
+un \textbf{adorno} o un elemento de \textbf{contexto}: ambienta, introduce o embellece, pero no apoya.
+\end{definicion}
+
+\begin{propiedad}{La prueba del «porque»}
+Escriba la tesis, agregue la palabra «porque» y luego el enunciado que quiere examinar. Si la frase resultante tiene sentido y
+da un motivo para aceptar la tesis, el enunciado es una razón. Si suena absurda o no explica nada, es un adorno.
+\end{propiedad}
+
+\begin{ejemplo}{¿Razón o adorno?}
+Aplique la prueba del «porque» a estas partes de la columna: (a) «el vendedor, con una sinceridad que le agradezco, me aconsejó
+comprarla»; (b) «la vieja, todavía brillante»; (c) el dato del piloto, en el \renglon{arg-dato}; (d) «Cada aparato que se bota
+termina en el relleno sanitario» (\renglon{arg-raz2}).
+
+\solucion La tesis es «la alcaldía debería abrir un taller público de reparación».
+
+(a) «\ldots debería abrir un taller \emph{porque} el vendedor fue sincero» no tiene sentido: es parte de la anécdota, un adorno.
+(b) «\ldots \emph{porque} la licuadora estaba brillante» tampoco explica nada por sí sola; es un detalle que hace sentir que
+se botó algo que todavía servía. Prepara la emoción, no prueba. (c) «\ldots \emph{porque} en el piloto se devolvieron
+funcionando $151$ de $214$ aparatos a precio de repuesto» sí da un motivo: es una razón apoyada en un \emph{dato}. Siete de
+cada diez aparatos ($151 \div 214 \approx 0.71$) tenían arreglo barato. (d) «\ldots \emph{porque} cada aparato que se bota va al
+relleno, que se está llenando» también es una razón: habla de una consecuencia de no reparar. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \y/\c/\t in {40/zazul/{§1\enspace anécdota $\to$ tesis},31/zverde/{§2\enspace razón 1: el bolsillo (dato)},22/zverde/{§3\enspace razones 2 y 3: relleno y oficio},13/zcoral/{§4\enspace objeción, concesión, réplica},4/zazul/{§5\enspace cierre: vuelve a la tesis}}{%
+    \fill[\c!14] (0,\y) rectangle (38,\y+6.5); \draw[\c,line width=.5pt] (0,\y) rectangle (38,\y+6.5);
+    \fill[\c] (0,\y) rectangle (1.2,\y+6.5);
+    \node[anchor=west,text=znoche] at (2.4,\y+3.25) {\t};}
+\end{tikzpicture}}{El mapa de la columna: qué hace cada párrafo con la tesis.}
+
+\tema{La tesis que llega tarde o no llega} En la columna la tesis aparece al final del primer párrafo, después de una anécdota,
+y los párrafos siguientes la defienden uno por uno (figura 3.1.2).
+Es la disposición más frecuente, pero no la única: hay textos que primero acumulan los hechos y dejan la tesis para la última
+oración, y otros que nunca la escriben y dejan que el lector la saque (figura 3.1.3).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \k/\lab in {0/al comienzo,14/al final,28/implícita}{%
+    \draw[zlinea,line width=.4pt] (\k,0) rectangle ++(11,16);
+    \foreach \y in {13,10.5,8,5.5,3}{\draw[zgris!45,line width=.9pt,line cap=round] (\k+1.6,\y)--(\k+9.4,\y);}
+    \node[font=\zsf\tiny,text=ztinta] at (\k+5.5,-2.6) {\lab};}
+  \draw[zazul,line width=1.5pt,line cap=round] (1.6,13)--(9.4,13);
+  \draw[zazul,line width=1.5pt,line cap=round] (15.6,3)--(23.4,3);
+  \node[draw=zazul,dashed,line width=.5pt,font=\zsf\tiny,text=zazul,inner sep=1pt] at (33.5,20.5) {la saca usted};
+  \draw[zazul,dashed,line width=.4pt] (33.5,18.9)--(33.5,16.4);
+\end{tikzpicture}}{Tres lugares para la tesis. Cuando no está escrita, el lector la formula con sus palabras.}
+
+\begin{ejemplo}{La tesis en la última oración}
+Lea el texto y diga dónde está la tesis.
+\begin{lectura}{Los escalones de La Esperanza}{Carta de un vecino · texto original}
+Para subir del mercado a la vereda La Esperanza hay ciento cuarenta escalones de cemento. Los construyeron los vecinos en un
+convite, hace quince años, y desde entonces nadie los ha arreglado. \linelabel{arg-esc-dat}Hoy a quince les falta el borde,
+tres están partidos por la mitad y en invierno el agua baja por ellos como por una canaleta. Doña Fabiola, que tiene ochenta
+años, ya no baja al mercado: manda a un nieto. El año pasado se cayeron dos personas, una de ellas con un bulto de papa al
+hombro. \linelabel{arg-esc-tes}Ninguna de las obras que la alcaldía tiene en su lista para este año es más urgente que esa
+escalera.
+\end{lectura}
+
+\solucion Todo el texto, salvo la última oración, cuenta hechos: cuántos escalones hay, quién los hizo, en qué estado están, a
+quién perjudican. Esos hechos son las premisas. La tesis está en el \renglon{arg-esc-tes}: \emph{arreglar la escalera es la obra
+más urgente para la alcaldía}. Es una valoración («más urgente») que alguien podría discutir, por ejemplo quien espera que
+primero se arregle el acueducto.
+
+Note que las premisas son de tipos distintos: datos (\renglon{arg-esc-dat}), un caso concreto (doña Fabiola) y un hecho grave
+(las dos caídas). La comparación «como por una canaleta» no es una razón, pero hace \emph{ver} el problema. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una tesis que no está escrita}
+«En el barrio hay doce parques. Once tienen cancha de fútbol y dos, además, gimnasio al aire libre. Ninguno tiene una banca a
+la sombra.» ¿Qué defiende este texto?
+
+\solucion No hay ninguna oración con «debería» ni con «por eso». Pero los datos están escogidos y ordenados para llevar a una
+idea: los parques se pensaron para jugar y hacer ejercicio, y se olvidaron de quien solo quiere sentarse. La tesis implícita
+podría formularse así: \emph{los parques del barrio también deberían tener espacios a la sombra para descansar}, pensando, por
+ejemplo, en los mayores. Una buena formulación de una tesis implícita cumple dos condiciones: se apoya en todo el texto y no
+añade nada que el texto no permita. Decir «la alcaldía roba la plata de las bancas» añadiría algo que nadie escribió. \fin
+\end{ejemplo}
+
+\tema{El otro lado} Un argumento que solo mira su propia orilla convence a quien ya estaba convencido. Los buenos textos
+argumentativos traen la voz de quien no está de acuerdo, le reconocen lo que tenga de razón y luego le responden.
+
+\begin{definicion}{Objeción, concesión y réplica}
+Una \textbf{objeción} (o contraargumento) es una razón contra la tesis que el autor pone en boca de otros («se dirá que»,
+«algunos piensan», «hay quien sostiene»). Una \textbf{concesión} acepta una parte de la objeción («es cierto que», «sin duda»,
+«aunque»). Una \textbf{réplica} (o refutación) responde a la objeción y muestra por qué no derrumba la tesis («pero», «sin
+embargo», «lo que no se dice es»).
+\end{definicion}
+
+\begin{ejemplo}{Objetar, conceder y responder}
+Explique qué hace cada oración del cuarto párrafo de la columna.
+
+\solucion En el \renglon{arg-obj} el autor presenta una \emph{objeción}: el taller público les quitaría clientes a los técnicos
+del barrio. La marca es «Se dirá que»: \emph{no} es lo que el autor piensa, sino lo que espera que le digan. Enseguida, con
+«Es cierto que», hace una \emph{concesión}: acepta que esos talleres existen y que importa que no cierren. En el
+\renglon{arg-rep}, con «Pero», viene la \emph{réplica}: el piloto mostró que los talleres del barrio recibieron más trabajo,
+porque les llegaban los aparatos difíciles.
+
+La réplica es especialmente fuerte porque usa la misma evidencia del texto ---el piloto--- para voltear la objeción: lo que
+parecía un perjuicio resulta un beneficio. La última oración del párrafo la resume con una antítesis: «no compite con ellos;
+les manda lo que antes iba a la basura». \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo encontrar la tesis}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Diga el tema en dos o tres palabras: ¿de qué trata el texto?
+  \item Busque la oración que toma posición sobre ese tema: afirma, valora o propone algo que otro podría negar.
+  \item Mire las señales (\emph{debería}, \emph{propongo}, \emph{creo que}, \emph{por eso}, adjetivos que juzgan) y compruebe que
+    no estén en boca de otro («se dirá que…»).
+  \item Haga la prueba del «porque»: las demás partes importantes del texto deben poder unirse a esa oración con «porque».
+  \item Si no está escrita, formúlela: ¿qué quiere el autor que yo piense o haga después de leer?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La primera oración casi nunca es la tesis: suele ser un gancho (una anécdota, un dato llamativo, una pregunta).
+  \item Una pregunta puede llevar la tesis por dentro. «¿Vamos a seguir aceptando que el bus llegue cuando quiera?» es una
+    \emph{pregunta retórica}: no espera respuesta, afirma que no hay que aceptarlo.
+  \item El error más costoso es tomar la objeción por la tesis. Lo que viene después de «se dirá que» o «algunos creen que» es
+    lo que el autor \emph{rebate}.
+  \item Además de la tesis principal, cada párrafo puede tener su idea; el párrafo 2 de la columna defiende que reparar es
+    barato. Esas ideas parciales son las razones de la tesis principal.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En «Un taller para no botar», ¿cuál de los siguientes enunciados expresa la tesis del autor?
+\par\vspace{2mm}
+\opc{A}{En el municipio se botan muchas licuadoras cada año.}
+\opc{B}{La reparación de electrodomésticos en el municipio.}
+\opc{C}{Un taller público de reparación les quitaría clientes a los técnicos del barrio.}
+\opc{D}{La alcaldía debería abrir un taller público de reparación atendido por aprendices.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} Es la propuesta del \renglon{arg-tesis}, y todo el texto ---el dato del piloto, el
+  relleno, el oficio, la réplica--- se dedica a defenderla.}
+\trampa{zcoral}{\textbf{A} toma una frase del cierre («Mil licuadoras al año») como si fuera un dato. Es un recurso retórico, no
+  lo que se defiende.}
+\trampa{zcoral}{\textbf{B} es el tema: dice de qué se habla, pero no toma posición.}
+\trampa{zcoral}{\textbf{C} es la objeción que el autor presenta para rebatirla en el \renglon{arg-rep}. Dice lo contrario de lo
+  que él piensa.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\Needspace{70mm}
+\ejercicios
+\begin{lectura}{El parque no necesita más cemento}{Carta de una lectora · texto original}
+Señor director:
+
+\linelabel{arg-ea-1}La alcaldía presentó la semana pasada los planos del nuevo parque San Telmo. Hay una plazoleta de concreto
+para eventos, dos canchas con piso duro, un parqueadero para cuarenta carros y una fuente con luces de colores.
+\linelabel{arg-ea-verde}En los planos hay también, dibujados con un verde muy bonito, doce árboles nuevos. Lo que no dicen los
+planos es que para hacer la plazoleta hay que cortar los veintiséis árboles que ya están ahí.
+
+\linelabel{arg-ea-2}Esos árboles tienen más de treinta años. Dan la única sombra del barrio entre las once y las tres, cuando
+los mayores salen a caminar y los niños vuelven del colegio. Además, el prado que los rodea recibe el agua de los aguaceros; el
+concreto la manda a la calle, y la calle de abajo ya se inunda dos o tres veces cada invierno.
+
+\linelabel{arg-ea-obj}Los funcionarios dicen que un parque moderno necesita espacio para eventos. \linelabel{arg-ea-conc}Tienen
+razón en que el barrio no tiene dónde reunirse. \linelabel{arg-ea-rep}Pero una tarima se puede armar sobre el pasto, y una
+plazoleta sin sombra, a mediodía, no la va a usar nadie.
+
+\linelabel{arg-ea-4}No me opongo a que se arregle el parque: las bancas están rotas y de noche no hay luz.
+\linelabel{arg-ea-tes}Pido algo más sencillo: que la remodelación conserve los árboles y la zona verde que ya existen, y que la
+plata de la plazoleta se use en bancas, luces y baños.
+
+Atentamente, una vecina de San Telmo.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la carta «El parque no necesita más cemento».}
+\begin{probs}
+  \item ¿Cuál es el tema de la carta? \res{La remodelación del parque San Telmo y lo que pasará con sus árboles.}
+  \item ¿En qué renglón está la tesis? Escríbala con sus palabras.
+  \item Escriba las dos razones del párrafo 2 en forma de «tesis + porque + razón». \res{Hay que conservar los árboles porque dan
+    la única sombra del barrio en las horas de más calor, y porque el prado recoge el agua de los aguaceros, mientras que el
+    concreto la manda a una calle que ya se inunda.}
+  \item ¿Qué hace la autora en la oración «Tienen razón en que el barrio no tiene dónde reunirse» (renglón
+    \lineref{arg-ea-conc})? ¿Y en la que empieza con «Pero» (renglón \lineref{arg-ea-rep})?
+  \item ¿Qué sugiere la expresión «dibujados con un verde muy bonito» (renglón \lineref{arg-ea-verde})? \res{Es una ironía: los
+    árboles nuevos se ven bien en el papel, pero son doce dibujos frente a veintiséis árboles reales que se cortarán.}
+  \item ¿Para qué escribe la autora «No me opongo a que se arregle el parque» (renglón \lineref{arg-ea-4})?
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Hablemos de los baños}{Discurso de una personera estudiantil · texto original}
+Compañeros, profesores:
+
+\linelabel{arg-eb-1}Hace un mes, a las diez de la mañana, una estudiante de séptimo tuvo que esperar veinte minutos frente a la
+puerta del baño mientras buscaban la llave. Ese día llegó a su casa con fiebre y no volvió en una semana. No cuento esto para
+culpar a nadie. Lo cuento porque no es un caso raro.
+
+\linelabel{arg-eb-dato}En la encuesta que hizo el consejo estudiantil, 312 de los 410 estudiantes que respondieron dijeron que
+alguna vez se habían aguantado las ganas de ir al baño por no pedir la llave. Muchos dijeron que les daba vergüenza explicar en
+voz alta para qué la necesitaban.
+
+\linelabel{arg-eb-conc}Sé que los baños se cerraron porque hubo daños y grafitis, y que alguien tiene que responder por eso.
+\linelabel{arg-eb-rep}Pero cerrar con llave castiga a cuatrocientos por lo que hicieron tres. Hay otras salidas: un turno de
+vigilancia en el pasillo, una cámara en la entrada ---no adentro--- o un registro con nombre y hora.
+
+\linelabel{arg-eb-fin}Una necesidad del cuerpo no debería pedir permiso. ¿Vamos a seguir pidiendo una llave para algo que nadie
+puede aplazar?
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 7 a 11 use el discurso «Hablemos de los baños».}
+\begin{probs}
+  \item ¿Qué papel cumple la historia de la estudiante de séptimo? \res{Es una anécdota que abre el discurso, presenta el problema
+    y busca conmover; prepara la tesis, pero no lo es.}
+  \item Formule la tesis con sus palabras e indique en qué renglones aparece.
+  \item ¿Qué dato apoya la tesis? ¿Qué porcentaje de los que respondieron representa, aproximadamente? \res{$312$ de $410$
+    estudiantes se aguantaron alguna vez por no pedir la llave: $312 \div 410 \approx 0.76$, cerca del $76\,\%$.}
+  \item Señale la concesión y la réplica del párrafo 3.
+  \item ¿Por qué la personera termina con una pregunta? \res{Es una pregunta retórica: no espera respuesta, sino que repite la
+    tesis de otra forma (no se debe pedir llave para ir al baño) para que el público la haga suya.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Formule la tesis implícita: «En la cuadra hay cuatro droguerías, tres panaderías y dos peluquerías. La papelería más
+    cercana queda a veinte cuadras, y en febrero los padres hacen fila allí hasta la noche».
+  \item Tesis: «El colegio debería tener un club de ajedrez». Escriba dos razones que pasen la prueba del «porque» y una objeción
+    con su réplica. \res{Respuesta abierta. Por ejemplo: razones, «porque enseña a planear antes de actuar» y «porque no necesita
+    más que tableros baratos»; objeción, «se dirá que pocos se inscribirán»; réplica, «pero el torneo del año pasado tuvo sesenta
+    inscritos sin ningún club».}
+  \item ¿Cuál de estos enunciados \emph{no} es una razón para la tesis «La ciudad necesita más ciclorrutas»? (a) «Los ciclistas
+    que van por la calzada tienen más accidentes». (b) «Muchos trabajadores no pueden pagar el bus todos los días». (c) «Las
+    bicicletas de colores alegran las calles».
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Leer con los oídos}{Columna de opinión · texto original}
+\linelabel{arg-ec-1}Mi tío Hernando maneja un camión de carga entre la costa y el interior. Hace dos años me contó, muy serio,
+que se había leído una novela de seiscientas páginas en tres viajes. Me reí: la había escuchado en el celular.
+\linelabel{arg-ec-camb}Hoy creo que la risa estaba de más.
+
+\linelabel{arg-ec-obj}Quienes desprecian los audiolibros dicen que oír no exige esfuerzo. No es tan simple. Para seguir una
+historia contada hay que recordar quién es quién, imaginar los lugares y atar lo que pasó en el capítulo dos con lo que pasa en
+el doce. Eso es exactamente lo que hace quien lee con los ojos. \linelabel{arg-ec-conc}Es cierto que con un libro de papel se
+puede volver atrás, subrayar y detenerse; con el audio cuesta más. Pero cuesta más, no es imposible: los reproductores también
+retroceden.
+
+\linelabel{arg-ec-hist}Durante siglos, casi todas las historias se transmitieron de viva voz. Nadie diría que quienes las
+escuchaban junto al fuego no las conocían. \linelabel{arg-ec-tes}Escuchar un libro es una forma de leerlo, y quizá la más
+antigua.
+\end{lectura}
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 15 a 18 use la columna «Leer con los oídos».}
+\begin{probs}
+  \item La tesis del texto es que
+    \abcd{el tío Hernando leyó una novela larga}{escuchar un audiolibro es también una forma de leer}{los libros de papel
+    permiten subrayar}{antes las historias se contaban junto al fuego}
+    \res{B. Es lo que dice el renglón \lineref{arg-ec-tes} y lo que todo el texto defiende. A es la anécdota, C una concesión y D
+    una razón.}
+  \item En «Es cierto que con un libro de papel se puede volver atrás» (renglón \lineref{arg-ec-conc}), el autor
+    \abcd{reconoce una ventaja del papel antes de responder}{cambia de tesis}{presenta un dato estadístico}{se burla de quienes
+    leen en papel}
+  \item La mención de las historias contadas junto al fuego funciona como
+    \abcd{un dato numérico}{la objeción principal}{un ejemplo histórico que apoya la tesis}{el tema del texto}
+    \res{C. Muestra que escuchar fue durante siglos la forma normal de conocer una historia.}
+  \item ¿Qué expresión muestra que el autor cambió de opinión?
+    \abcd{«muy serio»}{«Hoy creo que la risa estaba de más»}{«No es tan simple»}{«quizá la más antigua»}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un texto tener tesis sin escribirla? Explique con un ejemplo propio. \res{Sí. Cuando los datos están escogidos y
+    ordenados para llevar a una idea, la tesis es implícita: por ejemplo, un texto que solo enumera los daños de una vía y las
+    personas que se han caído en ella defiende, sin decirlo, que hay que arreglarla.}
+  \item ¿Por qué un texto que responde objeciones suele convencer más que uno que las ignora?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Fortalecer y debilitar}
+\begin{entrada}
+\begin{repaso}
+  \item Tesis, razones, objeción y réplica (sección 3.1).
+  \item Cuantificadores: \emph{algunos}, \emph{la mayoría}, \emph{todos}, \emph{hasta} (sección 1.1).
+  \item Porcentajes y cambio porcentual: pasar de $5\,000$ a $4\,000$ es bajar un $20\,\%$.
+\end{repaso}
+\introduccion Un concejal dice: «Desde que pusimos cámaras en el parque del centro, los robos bajaron a la mitad. Hay que poner
+cámaras en todos los parques». Suena bien. Pero antes de aplaudir conviene preguntar: ¿en esos mismos meses llegó más
+policía? ¿Bajaron también los robos en los parques sin cámaras? ¿Lo que funcionó en un parque funcionará en todos? Un
+argumento no es verdadero o falso de una vez: se puede \emph{pesar}, y cada dato nuevo puede ponerle o quitarle peso. Esta
+sección enseña a hacerlo.
+\end{entrada}
+
+\enlaapp{Lección 3.2 de Lectura Crítica. En la app pones cada dato en la balanza y ajustas el alcance de una conclusión; aquí
+están los tipos de apoyo, la otra causa, las falacias y más problemas.}
+
+\tema{Una razón se puede pesar} Dos razones pueden apoyar la misma tesis y no valer lo mismo. Piense en una mesa: las razones
+son las patas, y una pata de madera gruesa sostiene más que una de cartón.
+
+\begin{definicion}{Fuerza de una razón}
+Una razón apoya mejor una tesis cuando es
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{pertinente}: habla de lo mismo que afirma la tesis;
+  \item \textbf{comprobable}: se puede verificar (contar, medir, consultar), no es solo un gusto;
+  \item \textbf{suficiente}: alcanza para lo que se concluye (unos pocos casos no alcanzan para «todos»);
+  \item \textbf{de fuente confiable}: viene de quien sabe del asunto y no gana nada con que se le crea.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Tres razones para una misma tesis}
+Tesis: «El colegio debería cambiar las sillas del salón de undécimo». Ordene las razones de la más fuerte a la más débil.
+(a) «Las sillas son feas». (b) «De las $36$ sillas, $14$ tienen el espaldar suelto, según el inventario del almacenista».
+(c) «El vendedor de muebles que visitó el colegio dice que es urgente cambiarlas».
+
+\solucion La más fuerte es (b): es pertinente (habla del estado de las sillas), comprobable (cualquiera puede contar los
+espaldares) y viene de un inventario, una fuente que no gana nada con el cambio. Además es grave: casi cuatro de cada diez
+sillas están dañadas ($14 \div 36 \approx 0.39$). La (c) habla del asunto, pero la fuente tiene interés: el vendedor gana si
+se compran sillas. No significa que mienta; significa que su palabra sola pesa poco. La más débil es (a): es un gusto, y
+alguien podría encontrar las sillas bonitas. \fin
+\end{ejemplo}
+
+\tema{Formas de apoyar} Los autores apoyan sus tesis con materiales distintos. Reconocerlos sirve para saber cuánto pesa cada
+uno y para responder las preguntas del tipo «¿qué recurso usa el autor en el párrafo 2?».
+
+\begin{definicion}{Tipos de apoyo}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{25mm}X@{}}
+Dato & una cifra, una medición o un registro: \emph{«el tomate pasó de $3\,200$ a $2\,400$ pesos»}. \\[2pt]
+Ejemplo o caso & un hecho particular que ilustra: \emph{«doña Fabiola ya no baja al mercado»}. \\[2pt]
+Testimonio & lo que dice alguien que vivió o vio algo. \\[2pt]
+Autoridad & lo que dice un experto o una institución sobre su campo. \\[2pt]
+Analogía & una comparación con otro caso parecido: \emph{«como la sopa: basta una cucharada»}. \\
+\end{tabularx}
+Ninguno es bueno o malo en sí mismo. Un dato mal tomado pesa poco, y un testimonio directo puede pesar mucho.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zazul!25] (0,20) rectangle (38,23.5); \draw[zazul,line width=.5pt] (0,20) rectangle (38,23.5);
+  \node[text=znoche] at (19,21.75) {tesis};
+  \fill[zverde!55] (2,0) rectangle (5.6,20); \node[text=ztinta] at (3.8,-2.6) {dato};
+  \fill[zverde!35] (12.5,0) rectangle (15,20); \node[text=ztinta] at (13.75,-2.6) {experto};
+  \fill[zambar!50] (23.3,0) rectangle (24.7,20); \node[text=ztinta] at (24,-2.6) {anécdota};
+  \fill[zcoral!55] (33.6,0) rectangle (34.4,20); \node[text=ztinta] at (34,-2.6) {imagen};
+  \draw[ztinta,line width=.4pt] (-1,0)--(39,0);
+\end{tikzpicture}}{Una tesis apoyada solo en anécdotas e imágenes cojea. Un dato comprobable sostiene más.}
+
+Lea ahora el texto de trabajo de esta sección.
+
+\begin{lectura}{El mercado de los sábados}{Editorial del boletín de un barrio · texto original}
+Desde marzo, cada sábado, una veintena de familias campesinas de las veredas de arriba vende en el parque de La Floresta.
+Llegan antes de las seis, arman toldos de plástico azul y se van a mediodía, cuando ya no les queda ni un racimo de cilantro.
+\linelabel{arg-m-tes}Este boletín sostiene que el mercado campesino abarató la comida del barrio y que el concejo debería
+volverlo permanente.
+
+\linelabel{arg-m-dato}Los números lo respaldan. La junta de acción comunal anotó cada mes, en las mismas cuatro tiendas, el
+precio de diez productos. \linelabel{arg-m-cif}Entre febrero y junio, la libra de tomate pasó de 3\,200 a 2\,400 pesos y la de
+mora, de 5\,000 a 4\,000. \linelabel{arg-m-mec}Las tiendas, que antes no tenían con quién competir, bajaron sus precios para no
+perder clientes.
+
+\linelabel{arg-m-test}Doña Ermelina, que tiene la tienda de la esquina desde hace treinta años, lo dice sin rodeos: «Me tocó
+ajustarme». \linelabel{arg-m-aut}Y un economista de la universidad, invitado a la última reunión de la junta, explicó que eso es
+lo que suele ocurrir cuando llega un vendedor nuevo a un lugar donde había pocos.
+
+\linelabel{arg-m-obj}Algunos vecinos se quejan de los toldos y del tráfico de los sábados. Tienen razón en que el parque amanece
+sucio; por eso la junta propone que cada puesto pague una cuota para el aseo. \linelabel{arg-m-rep}Pero un parque sucio una
+mañana por semana no pesa más que una canasta más barata los siete días.
+
+El mercado ya demostró lo que vale. Ahora le toca al concejo.
+\end{lectura}
+
+\begin{ejemplo}{Qué apoyo usa cada párrafo}
+Identifique los tipos de apoyo del boletín y diga cuál pesa más.
+
+\solucion En el \renglon{arg-m-cif} hay \emph{datos}: precios de antes y de después, tomados en las mismas tiendas. El tomate
+bajó $800$ pesos sobre $3\,200$, un $25\,\%$, y la mora $1\,000$ sobre $5\,000$, un $20\,\%$. En el \renglon{arg-m-test} hay un
+\emph{testimonio}, y en el \renglon{arg-m-aut}, una \emph{autoridad}: el economista explica por qué un vendedor nuevo hace bajar
+los precios.
+
+El testimonio de doña Ermelina tiene un valor especial: ella es tendera, la competencia del mercado, y aun así reconoce que tuvo
+que bajar los precios. Un testimonio que va \emph{contra el propio interés} de quien lo da pesa más que uno a favor. El
+economista, en cambio, explica lo que \emph{suele} pasar, no lo que midió en este barrio: su aporte es el mecanismo, no la
+prueba. Lo que más pesa son los datos, porque se pueden revisar. \fin
+\end{ejemplo}
+
+\tema{Lo que fortalece y lo que debilita} En el examen no se pregunta si un argumento es verdadero, sino qué le pasaría si se
+supiera algo más. Esa pregunta tiene tres respuestas posibles.
+
+\begin{definicion}{Fortalecer y debilitar}
+Un dato nuevo \textbf{fortalece} un argumento si hace más creíble que las razones lleven a la tesis; lo \textbf{debilita} si lo
+hace menos creíble; y es \textbf{irrelevante} si no cambia nada, aunque hable del mismo tema. Debilitar no es lo mismo que
+refutar: un argumento débil puede tener una tesis verdadera, solo que no la prueba bien.
+\end{definicion}
+
+\begin{ejemplo}{¿Qué hace cada dato nuevo?}
+El boletín afirma que el mercado \emph{causó} la bajada de precios. Diga si cada dato lo fortalece, lo debilita o no lo afecta.
+(a) En el barrio vecino, que no tiene mercado, los mismos productos no bajaron de precio en esos meses. (b) Entre febrero y
+junio hubo una cosecha muy abundante de tomate y de mora en toda la región. (c) Los toldos del mercado son de plástico azul.
+(d) En julio el mercado se suspendió por las lluvias, y ese mes los precios de las tiendas volvieron a subir. (e) En marzo dos
+de las cuatro tiendas cambiaron de proveedor y consiguieron precios más bajos.
+
+\solucion (a) \textbf{Fortalece}: si la bajada hubiera venido de otra parte, se habría notado también donde no hay mercado. El
+dato descarta otra causa. (b) \textbf{Debilita}: ofrece una explicación distinta para el mismo resultado; con mucha cosecha, los
+precios bajan con o sin mercado. (c) \textbf{No afecta}: habla del mercado, pero no de los precios. (d) \textbf{Fortalece}:
+cuando faltó la supuesta causa, desapareció el efecto. (e) \textbf{Debilita}: es otra causa posible, al menos para dos de las
+cuatro tiendas. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny,
+    n/.style={draw=#1,fill=#1!12,line width=.5pt,text=znoche,align=center,inner sep=1.1mm,text width=15mm}]
+  \node[n=zazul] (M) at (8,24) {mercado\\campesino};
+  \node[n=zambar] (C) at (8,4) {cosecha\\abundante};
+  \node[n=zverde] (P) at (31,14) {los precios\\bajan};
+  \draw[zazul,-{Stealth[length=1.5mm]},line width=.6pt] (M.east) -- (P.north west);
+  \draw[zcoral,-{Stealth[length=1.5mm]},line width=.6pt,dashed] (C.east) -- (P.south west);
+  \node[text=zazul,anchor=south] at (23,21) {¿causa?};
+  \node[text=zcoral,anchor=north] at (23,7) {¿otra causa?};
+\end{tikzpicture}}{Si otra causa explica el mismo resultado, el argumento se debilita; si se descarta, se fortalece.}
+
+\begin{propiedad}{Otra causa debilita; descartarla fortalece}
+Cuando un argumento dice que A \emph{causó} B, lo debilita cualquier dato que muestre otra causa posible de B, o que B ocurrió
+también sin A. Lo fortalece cualquier dato que descarte esas otras causas, o que muestre que sin A no hubo B. Que A y B
+ocurran juntos no basta para decir que A causó B: puede haber una tercera cosa detrás de los dos, o ser coincidencia.
+\end{propiedad}
+
+\begin{ejemplo}{Dos productos de diez}
+El boletín dice que la junta anotó el precio de \emph{diez} productos (\renglon{arg-m-dato}), pero solo menciona dos. ¿Qué
+pregunta debería hacerse un lector crítico, y qué dato fortalecería el argumento?
+
+\solucion La pregunta es qué pasó con los otros ocho. Si también bajaron, el boletín se habría quedado corto; si subieron o se
+quedaron igual, escogió los dos que le convenían. Mostrar solo los casos favorables es una forma de \emph{evidencia
+seleccionada}, y debilita la confianza aunque los dos datos sean ciertos. El argumento se fortalecería publicando la tabla
+completa: los diez productos, en las cuatro tiendas, mes por mes. \fin
+\end{ejemplo}
+
+\tema{El alcance de la conclusión} Una conclusión puede estar bien apoyada y, sin embargo, decir demasiado. Es lo que pasa
+cuando de pocos casos se salta a todos, o de un lugar a cualquier lugar, o de lo que ocurrió a lo que ocurrirá siempre.
+
+\begin{definicion}{Generalización apresurada}
+Una \textbf{generalización apresurada} concluye algo sobre todos (o sobre muchos, o sobre siempre) a partir de pocos casos o
+de casos que no representan al conjunto. El \textbf{alcance} de una conclusión es qué tan lejos llega: a quiénes, dónde y
+cuándo. Una buena conclusión no tiene más alcance que sus datos.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \i/\t/\c in {0/algunos/12,1/varios/17,2/la mayoría/22,3/casi todos/27,4/{todos, siempre}/32}{%
+    \fill[zazul!\c] (0,-\i*5.2) rectangle ++(10+\i*7,4.4);
+    \node[anchor=west,text=znoche] at (.8,-\i*5.2+2.2) {\t};}
+  \draw[zcoral,line width=.8pt,dashed] (20,6.5)--(20,-21.5);
+  \node[text=zcoral,anchor=south,align=center] at (20,6.6) {hasta aquí\\llegan los datos};
+\end{tikzpicture}}{Cada barra dice más que la anterior. Una buena conclusión no pasa de la línea hasta donde llegan los datos.}
+
+\begin{ejemplo}{¿Hasta dónde se puede concluir?}
+Con los datos del boletín, ¿cuáles de estas conclusiones dicen más de lo que se probó? (a) «Los mercados campesinos abaratan la
+comida en todas las ciudades del país». (b) «En las cuatro tiendas observadas, el tomate y la mora bajaron de precio entre
+febrero y junio». (c) «Mientras exista el mercado, los precios del barrio nunca volverán a subir». (d) «Es posible que el
+mercado haya contribuido a bajar algunos precios en el barrio».
+
+\solucion (a) dice de más: de un barrio salta a todas las ciudades. (c) también: de cuatro meses salta a «nunca», y los precios
+dependen de muchas cosas más. (b) no dice más que los datos; es casi el dato mismo. (d) es una conclusión prudente: «es
+posible», «haya contribuido» y «algunos» ajustan el alcance a lo que se sabe. En el examen la opción correcta suele parecerse
+a (d): menos llamativa, pero sostenida (figura 3.2.3). \fin
+\end{ejemplo}
+
+\tema{Las trampas del razonamiento} Hay argumentos que convencen sin dar razones. Se apoyan en la emoción, en la fama de alguien
+o en una trampa de lógica. Como aparecen tanto, tienen nombre propio.
+
+\begin{definicion}{Falacia}
+Una \textbf{falacia} es un razonamiento que parece apoyar una tesis pero no la apoya. Las más frecuentes son:
+\par\vspace{1mm}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{25mm}X@{}}
+Ataque a la persona & se descalifica a quien argumenta en lugar de responder su argumento. \\[2pt]
+Falsa autoridad & se cita a alguien famoso que no sabe del tema. \\[2pt]
+Apelación a la mayoría & algo sería cierto o bueno porque mucha gente lo cree o lo hace. \\[2pt]
+Falso dilema & se presentan solo dos opciones cuando hay más. \\[2pt]
+Pendiente resbaladiza & se dice que un paso pequeño llevará sin remedio a una cadena de desastres, sin mostrar por qué. \\
+\end{tabularx}
+\end{definicion}
+
+\begin{lectura}{Calle Real, sin carros los domingos}{Fragmento del acta de una sesión del concejo · texto original}
+\noindent\textbf{Concejal Ortiz:} \linelabel{arg-f-may}Cerrar la calle Real a los carros los domingos es lo que quiere todo el
+mundo: en la encuesta de la emisora votaron más de dos mil personas y casi todas dijeron que sí.
+
+\noindent\textbf{Concejala Peña:} \linelabel{arg-f-per}¿Y quién propone esto? Un señor que ni siquiera tiene carro. ¿Qué va a
+saber él de tráfico?
+
+\noindent\textbf{Concejal Ruiz:} \linelabel{arg-f-dil}O cerramos la calle para siempre o dejamos todo como está; no hay más
+opciones.
+
+\noindent\textbf{Concejala Peña:} \linelabel{arg-f-pen}Si hoy cerramos la calle un domingo, mañana cerrarán todas, y en un año
+los comerciantes del centro estarán quebrados.
+
+\noindent\textbf{Concejal Ortiz:} \linelabel{arg-f-aut}Un famoso cantante dijo en una entrevista que las calles peatonales son
+el futuro.
+
+\noindent\textbf{Concejala Mena:} \linelabel{arg-f-bien}Propongo cerrar la calle tres domingos de prueba y contar cuántos
+clientes entran a los locales, para compararlos con tres domingos normales.
+\end{lectura}
+
+\begin{ejemplo}{Ponerles nombre a las trampas}
+Identifique la falacia de cada intervención del acta, salvo la última.
+
+\solucion Renglón~\lineref{arg-f-may}: \emph{apelación a la mayoría}. Que muchos voten algo no lo hace conveniente; además,
+la encuesta de una emisora la responde quien quiere, así que ni siquiera muestra lo que piensa «todo el mundo».
+Renglón~\lineref{arg-f-per}: \emph{ataque a la persona}. Que el proponente no tenga carro no dice nada sobre si la propuesta es
+buena. Renglón~\lineref{arg-f-dil}: \emph{falso dilema}; hay muchas opciones intermedias, como cerrar solo unas horas o hacer
+una prueba. Renglón~\lineref{arg-f-pen}: \emph{pendiente resbaladiza}; no se muestra por qué un domingo llevaría a cerrar
+todas las calles ni a la quiebra. Renglón~\lineref{arg-f-aut}: \emph{falsa autoridad}; un cantante no es experto en
+movilidad. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El argumento que sí pesa}
+¿Por qué la intervención de la concejala Mena (\renglon{arg-f-bien}) es distinta de las demás?
+
+\solucion Porque no pide creer nada: propone conseguir datos. Comparar tres domingos con la calle cerrada y tres normales mide
+justo lo que preocupa a los comerciantes, y la comparación ayuda a descartar otras causas. Si las ventas bajan en los domingos de
+prueba, la preocupación de la concejala Peña quedaría apoyada por algo más que una predicción; si suben, se debilitaría. Una
+buena manera de responder una falacia es preguntar qué dato resolvería la discusión. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo responder «¿qué debilita (o fortalece) el argumento?»}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Separe la tesis de su razón principal: ¿qué se concluye y a partir de qué?
+  \item Pregúntese qué tiene que ser cierto para que esa razón lleve a la tesis (por ejemplo, que no haya otra causa).
+  \item Para \emph{debilitar}, busque la opción que ataque eso: otra causa, casos que no cumplen, una fuente interesada, una muestra
+    pequeña o escogida.
+  \item Para \emph{fortalecer}, busque lo contrario: descartar otra causa, más casos, una fuente independiente.
+  \item Descarte las opciones que hablan del tema pero no tocan la relación entre la razón y la tesis.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una opción puede ser verdadera y no debilitar nada. «Los toldos son azules» es cierto en el texto y no toca el argumento.
+  \item Atacar a la persona no debilita un argumento; lo que sí puede hacerlo es mostrar que una \emph{fuente} tiene interés en el
+    resultado, porque eso afecta cuánto creerle a su testimonio. La diferencia es sutil: se evalúa la fuente, no se insulta al
+    que argumenta.
+  \item Detrás de muchos argumentos hay un supuesto que no se escribe: el boletín supone que nada más cambió entre febrero y
+    junio. Los supuestos se estudian en la sección 7.1.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+¿Cuál de los siguientes datos debilitaría más el argumento de «El mercado de los sábados»?
+\par\vspace{2mm}
+\opc{A}{Los campesinos pueden vender más barato porque no pagan arriendo de local.}
+\opc{B}{En esos mismos meses, el tomate y la mora bajaron lo mismo en barrios de la ciudad que no tienen mercado.}
+\opc{C}{Algunos vecinos se quejan de que el parque amanece sucio los sábados.}
+\opc{D}{El economista invitado a la reunión no vive en el barrio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Si los precios bajaron igual donde no hay mercado, la bajada se explica por otra
+  causa que afecta a toda la ciudad, y el mercado deja de ser la explicación.}
+\trampa{zcoral}{\textbf{A} explica \emph{cómo} el mercado podría bajar los precios: fortalece, no debilita.}
+\trampa{zcoral}{\textbf{C} es la objeción que el mismo boletín ya contestó; habla del parque, no de los precios.}
+\trampa{zcoral}{\textbf{D} ataca a la persona: dónde vive el economista no cambia lo que sabe de economía.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\Needspace{70mm}
+\ejercicios
+\begin{lectura}{Los murales del paso subterráneo}{Crónica de un periódico local · texto original}
+Durante años, el paso subterráneo de la avenida 30 fue el lugar más rayado de la ciudad. Las paredes cambiaban de firma cada
+semana, y la empresa de aseo gastaba cada mes casi cuatro millones de pesos en pintarlas de gris. En enero, un colectivo de
+artistas del barrio pidió permiso para pintar allí un mural: un río con garzas y pescadores que recorre los ochenta metros del
+túnel.
+
+\linelabel{arg-mu-dato}Seis meses después, el resultado parece claro. Según el registro de la empresa de aseo, entre enero y
+junio solo hubo que borrar dos grafitis, frente a un promedio de treinta y cinco por semestre en los tres años anteriores.
+\linelabel{arg-mu-test}«Nadie raya lo que tiene dueño», dice Mauricio, uno de los pintores. La alcaldía ya anunció que pintará
+murales en los otros once pasos subterráneos.
+
+\linelabel{arg-mu-tes}Los murales, concluyen los artistas, acaban con los grafitis en cualquier lugar donde se pinten.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la crónica «Los murales del paso subterráneo».}
+\begin{probs}
+  \item ¿Cuál es la conclusión de los artistas, y por qué dice más de lo que prueban los datos? \res{Que los murales acaban con
+    los grafitis «en cualquier lugar donde se pinten» (renglón \lineref{arg-mu-tes}). Los datos son de un solo túnel y de seis
+    meses: es una generalización apresurada.}
+  \item ¿Qué tipo de apoyo es la frase de Mauricio? ¿Por qué pesa poco?
+  \item Diga si cada dato fortalece (F), debilita (D) o no afecta (N) la idea de que el mural redujo los grafitis de ese túnel.
+    (a) En febrero se instalaron en el túnel cuatro lámparas nuevas y una cámara. (b) En un túnel parecido de la misma avenida,
+    sin mural ni otros cambios, los grafitis siguieron como siempre. (c) El mural tiene garzas y pescadores. (d) El túnel estuvo
+    cerrado seis semanas del semestre por una obra del acueducto. \res{(a) D: otra causa posible. (b) F: descarta que los
+    grafitis hayan bajado en todas partes. (c) N. (d) D: con menos semanas abierto hubo menos ocasiones de rayar.}
+  \item ¿Qué dato haría falta para comparar en igualdad de condiciones este semestre con los anteriores?
+  \item Reescriba la conclusión para que no diga más que los datos. \res{Por ejemplo: «En el paso de la avenida 30, después del
+    mural, se borraron muchos menos grafitis que en los semestres anteriores».}
+  \item ¿Le parece prudente que la alcaldía pinte de una vez los once túneles? ¿Qué propondría para saber si el mural funciona?
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{¿Cansado? Energix es la respuesta}{Aviso publicitario de un producto inventado · texto original}
+\linelabel{arg-en-1}El 94\,\% de nuestros clientes dice sentirse con más energía desde que toma Energix. (Encuesta realizada en
+nuestra página web.)
+
+\linelabel{arg-en-2}Kevin Ruiz, campeón nacional de motocross, lo toma todas las mañanas: «Con Energix no paro».
+
+\linelabel{arg-en-3}Millones de personas en el mundo ya lo usan. ¿Vas a ser el único que se quede atrás?
+
+\linelabel{arg-en-4}Los médicos que critican Energix son los mismos que viven de recetar medicamentos caros.
+
+\linelabel{arg-en-5}O tomas Energix, o te resignas a vivir cansado.
+
+\linelabel{arg-en-6}Hecho con ingredientes naturales: si es natural, no puede hacer daño.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 7 a 12 use el aviso de Energix.}
+\begin{probs}
+  \item ¿Por qué el dato del $94\,\%$ pesa poco? \res{La encuesta se hizo a clientes en la página de la marca: la responden solo
+    quienes quieren y les interesa el producto; quienes no notaron nada probablemente dejaron de comprarlo y no respondieron.}
+  \item ¿Qué falacia hay en la frase del campeón de motocross?
+  \item Nombre la falacia de «Millones de personas en el mundo ya lo usan» (renglón \lineref{arg-en-3}). \res{Apelación a la
+    mayoría: que mucha gente lo use no prueba que funcione.}
+  \item ¿Qué falacia comete la oración sobre los médicos?
+  \item ¿Por qué «O tomas Energix, o te resignas a vivir cansado» es un falso dilema? \res{Presenta solo dos opciones cuando hay
+    muchas: dormir mejor, comer bien, hacer ejercicio o consultar por qué hay cansancio.}
+  \item ¿Qué falla en «si es natural, no puede hacer daño»?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Tesis: «La nueva ruta de bus redujo el tiempo de viaje de los trabajadores de la vereda». Escriba un dato que la
+    fortalezca y otro que la debilite. \res{Por ejemplo, fortalece: «en la vereda vecina, que no tiene la ruta nueva, el tiempo
+    de viaje no cambió». Debilita: «en esos meses se terminó de pavimentar la carretera, que usan todos los vehículos».}
+  \item Un estudiante dice: «Mis tres primos estudiaron en ese colegio y salieron muy bien preparados; es el mejor colegio de la
+    ciudad». ¿Qué problema tiene el argumento? Corrija la conclusión.
+  \item Escriba un ejemplo de pendiente resbaladiza sobre el uniforme del colegio y explique por qué es débil. \res{Por ejemplo:
+    «Si hoy dejan venir sin corbata, mañana vendrán en chanclas y en un mes nadie respetará a los profesores». Es débil porque no
+    muestra por qué cada paso llevaría al siguiente.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{El bibliobús de El Retiro}{Noticia de una gaceta municipal · texto original}
+Desde agosto del año pasado, un bus convertido en biblioteca visita cada quince días la escuela de la vereda El Retiro.
+\linelabel{arg-bi-dato}La profesora Nubia lleva la cuenta: de septiembre a noviembre, sus veintidós estudiantes se llevaron a
+casa 61 libros; en los mismos meses del año anterior, cuando solo tenían el estante de la escuela, se habían llevado 19.
+\linelabel{arg-bi-tes}«El bibliobús volvió lectores a los niños», escribió en el informe que mandó a la Secretaría de Educación,
+y pidió que el bus visite también las otras ocho escuelas del municipio.
+\end{lectura}
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 16 a 19 use la noticia «El bibliobús de El Retiro».}
+\begin{probs}
+  \item La conclusión de la profesora se debilitaría más si se supiera que
+    \abcd{el bus es de color verde}{ese mismo año la escuela recibió una dotación de doscientos libros nuevos para el
+    estante}{a los niños les gustan más los libros de animales}{el bus tarda una hora en llegar a la vereda}
+  \item ¿Cuál dato la fortalecería?
+    \abcd{la profesora trabaja en la escuela hace veinte años}{muchos municipios tienen bibliobuses}{en una escuela vecina, sin
+    bibliobús ni otros cambios, los préstamos no aumentaron}{el informe se mandó en diciembre}
+    \res{C. Descarta que los préstamos hayan subido en todas las escuelas por otra razón.}
+  \item La frase «El bibliobús volvió lectores a los niños» dice más que los datos porque
+    \abcd{los datos cuentan libros llevados a casa, no libros leídos ni hábitos de lectura}{la profesora no tiene
+    autoridad}{veintidós niños son demasiados}{el bus no visita las otras escuelas}
+  \item El apoyo principal que usa la profesora es
+    \abcd{una analogía}{un testimonio ajeno}{la opinión de un experto}{un dato que compara dos períodos}
+    \res{D. Compara los préstamos de septiembre a noviembre de dos años: $61$ frente a $19$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el testimonio de alguien que habla contra su propio interés suele pesar más que uno a favor?
+  \item ¿Debilitar un argumento es lo mismo que demostrar que su tesis es falsa? Explique con un ejemplo. \res{No. Mostrar que la
+    bajada de precios pudo deberse a la cosecha no prueba que el mercado no ayudó; solo muestra que el argumento no lo demuestra.
+    La tesis puede ser verdadera y estar mal defendida.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{lectura}{Menos tareas, mejores tareas}{Columna de opinión · texto original}
+\linelabel{arg-r-1}Son las nueve y media de la noche y mi hermana, que está en noveno, sigue copiando definiciones de un libro a
+un cuaderno. Lleva así desde las seis. Mañana nadie las va a leer: el profesor revisará que estén, pondrá un sello y pasará a la
+siguiente. \linelabel{arg-r-gen}Esa escena se repite en miles de casas, \linelabel{arg-r-tes}y por eso creo que los colegios
+deberían dejar menos tareas, y mejores.
+
+\linelabel{arg-r-dato}Lo primero es el tiempo. En una encuesta que respondieron 280 estudiantes de mi colegio, el promedio fue
+de tres horas de tareas cada noche entre semana. Tres horas que no son para dormir, leer por gusto, hacer deporte o ayudar en la
+casa.
+
+\linelabel{arg-r-raz2}Lo segundo es que no todas las tareas enseñan. Copiar una definición no es entenderla. Una sola pregunta
+bien pensada ---explicar algo con un ejemplo propio, resolver un problema distinto al de la clase--- obliga a pensar más que
+veinte renglones copiados.
+
+\linelabel{arg-r-obj}Habrá quien diga que sin tareas los estudiantes no estudian. \linelabel{arg-r-rep}No propongo eliminarlas,
+sino escogerlas. Y a quien diga que las tareas largas forman el carácter, le respondo que también lo forma dormir ocho horas.
+
+\linelabel{arg-r-fal}Además, los países con mejores resultados en las pruebas internacionales dejan pocas tareas, así que dejar
+pocas tareas mejora los resultados.
+\end{lectura}
+\begin{problemas}
+\begin{probs}
+  \item La tesis de la columna es que
+    \abcd{las tareas deberían eliminarse}{los colegios deberían dejar menos tareas y de mejor calidad}{la hermana del autor estudia
+    demasiado}{dormir ocho horas forma el carácter}
+    \resp{B. A exagera la tesis (el autor dice que no propone eliminarlas), C es la anécdota y D es parte de una réplica.}
+  \item La oración «No propongo eliminarlas, sino escogerlas» sirve para
+    \abcd{contradecir la tesis}{presentar un dato}{precisar la tesis y responder una objeción}{contar una anécdota}
+    \resp{C. Aclara el alcance de la propuesta frente a quien teme que no haya tareas.}
+  \item ¿Cuál es el tema de la columna? \resp{Las tareas escolares: cuántas se dejan y para qué sirven.}
+  \item Escriba la tesis y diga en qué renglón empieza. \resp{Los colegios deberían dejar menos tareas y mejores; empieza en el
+    renglón \lineref{arg-r-tes}.}
+  \item ¿Qué función cumple la escena de la hermana? \resp{Es una anécdota que abre el texto, atrapa al lector y muestra el
+    problema; no es la tesis ni una prueba.}
+  \item ¿Cuáles son las dos razones de los párrafos 2 y 3? \resp{Que las tareas quitan mucho tiempo (tres horas cada noche) y que
+    no todas enseñan: copiar no es entender.}
+  \item ¿Qué tipo de apoyo es la encuesta, y qué la haría más confiable? \resp{Es un dato. Sería más confiable si se supiera cómo
+    se escogió a los $280$ estudiantes y si es lo que ellos calculan o lo que se midió.}
+  \item Señale la objeción y la réplica del párrafo 4. \resp{Objeción: «sin tareas los estudiantes no estudian» (renglón
+    \lineref{arg-r-obj}); réplica: «No propongo eliminarlas, sino escogerlas».}
+  \item ¿Qué error de razonamiento hay en el último párrafo? \resp{Confunde asociación con causa: que esos países dejen pocas
+    tareas y tengan buenos resultados no prueba que lo uno cause lo otro; puede haber otras causas, como la formación de los
+    profesores.}
+  \item ¿Qué problema tiene «Esa escena se repite en miles de casas»? \resp{Es una generalización apresurada: de un caso se pasa
+    a miles sin dar ningún dato.}
+  \item Escriba un dato que debilite la razón del párrafo 2. \resp{Por ejemplo: «La mayoría de los encuestados dijo que esas tres
+    horas incluyen el tiempo frente al celular».}
+  \item Escriba un dato que fortalezca la razón del párrafo 3. \resp{Por ejemplo: «En un curso que cambió las copias por una
+    pregunta de aplicación, las notas del examen subieron, mientras que en un curso igual que siguió copiando no cambiaron».}
+  \item ¿Qué falacia hay en «No le hagas caso a Juliana cuando habla de reciclar: ella misma llega en moto al colegio»?
+    \resp{Ataque a la persona: lo que haga Juliana no responde a sus razones sobre el reciclaje.}
+  \item Formule la tesis implícita: «La biblioteca del colegio abre de siete de la mañana a doce del día. La jornada de la tarde
+    va de doce y media a seis». \resp{El horario de la biblioteca debería ampliarse para que los estudiantes de la jornada de la
+    tarde también puedan usarla.}
+  \item «Desde que el equipo estrenó uniforme ganó cuatro partidos seguidos; el uniforme trae suerte». Escriba un dato que
+    debilite el argumento. \resp{Por ejemplo: «En esas mismas semanas llegó un entrenador nuevo» o «los cuatro rivales eran los
+    últimos de la tabla».}
+  \item Escriba un argumento de cuatro oraciones sobre un tema de su colegio: tesis, dos razones y una réplica a una objeción.
+    \resp{Respuesta abierta. Debe tener una tesis discutible, dos razones que pasen la prueba del «porque» y una objeción
+    presentada como ajena, seguida de su respuesta.}
+\end{probs}
+\end{problemas}

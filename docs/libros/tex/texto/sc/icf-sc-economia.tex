@@ -1,0 +1,1033 @@
+% Capítulo «Economía y globalización» (mundo icf-sc-economia de la app). Libro 3, Sociales y Ciudadanas.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Economía y\\globalización}{%
+  \lista{9.1}{Mercado, precios e impuestos}
+  \lista{9.2}{Inflación, desempleo y pobreza}
+  \lista{9.3}{Globalización}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \v in {10,20,30,40}{\draw[zlinea,line width=.3pt] (0,\v)--(78,\v);}
+    \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(80,0);
+    \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(0,46);
+    \node[font=\zsf\tiny,text=zgris,anchor=north east] at (80,-.5) {cantidad};
+    \node[font=\zsf\tiny,text=zgris,anchor=south west,rotate=90] at (-1,30) {precio};
+    \draw[zazul,line width=1pt] (8,40)--(72,6);
+    \draw[zazul!60,line width=.8pt,dashed] (18,42)--(78,10);
+    \draw[zcoral,line width=1pt] (8,6)--(72,40);
+    \draw[zgris,line width=.4pt,dashed] (40,0)--(40,23)--(0,23);
+    \fill[znoche] (40,23) circle (1.1mm);
+    \fill[zverde] (46.8,26.6) circle (1.1mm);
+    \draw[zverde,line width=.6pt,-{Stealth[length=1.4mm]}] (41.5,23.8)--(45.3,25.8);
+    \node[font=\zsf\tiny,text=zazul,anchor=west] at (72,6) {demanda};
+    \node[font=\zsf\tiny,text=zcoral,anchor=west] at (72,40) {oferta};
+    \node[font=\zsf\tiny,text=zverde,anchor=south] at (47,29) {nuevo precio};
+  \end{tikzpicture}}{%
+  Cada vez que usted compra un pasaje, paga un arriendo o recibe un salario participa en la economía. Detrás de cada precio
+  hay millones de decisiones de personas que compran y venden, y también reglas que pone el Estado: impuestos, precios
+  máximos, tratados con otros países. Este capítulo enseña las herramientas básicas para entender esas decisiones.
+
+  Primero verá cómo se forma un precio en un mercado ---la oferta, la demanda y su cruce---, qué pasa cuando hay un solo
+  vendedor o cuando varios se ponen de acuerdo, y cómo se clasifican los impuestos. Después aprenderá a leer los números que
+  más se oyen en las noticias: la inflación, el desempleo, la pobreza y la desigualdad, y por qué un promedio puede esconder
+  lo que les pasa a muchos. Al final saldrá del país para ver el comercio internacional, la tasa de cambio y las cadenas que
+  unen a productores de lugares muy lejanos.
+
+  El examen no pide fórmulas de economista. Pide \emph{razonar con un modelo}: qué cambió, hacia dónde se mueve el precio,
+  quién gana y quién arriesga con una medida, y qué dice ---y qué no dice--- un indicador. Las economistas y los economistas no
+  siempre están de acuerdo sobre qué conviene hacer; por eso aquí se presentan los argumentos de las distintas posturas, para
+  que usted los pueda evaluar.}
+
+% =====================================================================
+\seccion{Mercado, precios e impuestos}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentajes: el $p\,\%$ de $T$ es $\tfrac{p}{100}\cdot T$.
+  \item Leer una tabla de valores y una gráfica con dos ejes.
+  \item Diferencia entre lo que dice la ley y lo que de verdad ocurre.
+\end{repaso}
+\introduccion En un pueblo con playa, una habitación de hotel cuesta $\$90\,000$ la noche en septiembre y $\$220\,000$ en
+Semana Santa. Ningún decreto ordenó esa subida y los hoteleros no se reunieron a fijarla: cada uno subió su tarifa porque
+sabía que, aun así, iba a llenar. Cuando pasa la temporada, las tarifas vuelven a bajar solas. Esta sección responde una
+pregunta que parece sencilla:
+\begin{center}\itshape ¿Quién decide el precio de las cosas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.1 de Sociales. En la app subrayas en un texto qué pasa con el precio cuando cambian la oferta o la demanda;
+aquí están las curvas, los precios máximos y mínimos, quién carga un impuesto y cómo se calcula si es progresivo.}
+
+\tema{Qué es un mercado} En el lenguaje diario un mercado es la plaza. En economía la palabra es más amplia: hay mercado de
+celulares, de trabajo, de arriendos, de dólares. Lo que tienen en común es que unos quieren vender, otros quieren comprar y de
+ese encuentro sale un precio.
+
+\begin{definicion}{Mercado, escasez y costo de oportunidad}
+Un \textbf{mercado} es cualquier espacio, físico o virtual, donde compradores y vendedores intercambian un bien o un servicio
+a un precio. La economía estudia cómo se decide con recursos \textbf{escasos}: tiempo, dinero y materiales que no alcanzan
+para todo lo que se quiere. Por eso cada decisión tiene un \textbf{costo de oportunidad}: lo mejor a lo que se renuncia al
+escoger.
+\end{definicion}
+
+\begin{ejemplo}{El sábado de Laura}
+Laura puede trabajar el sábado cuatro horas en una heladería, donde pagan $\$9\,000$ la hora, o quedarse estudiando para el
+simulacro. ¿Cuál es el costo de oportunidad de estudiar?
+
+\solucion Si estudia, renuncia a $4 \cdot 9\,000 = \$36\,000$. Ese es el costo de oportunidad de estudiar, aunque no salga
+un solo peso de su bolsillo. Al revés, el costo de oportunidad de trabajar es la preparación que deja de hacer. La economía no
+dice qué debe escoger Laura; dice que toda elección tiene un precio, aunque no sea en pesos. \fin
+\end{ejemplo}
+
+\tema{La demanda y la oferta} Piense en el mercado de helados de una ciudad en un mes. Si el helado está más barato, la
+gente compra más; si está más caro, compra menos. Los heladeros piensan al revés: con un precio alto les conviene producir más.
+
+\begin{definicion}{Demanda y oferta}
+La \textbf{demanda} de un bien es la cantidad que los compradores quieren y pueden comprar a cada precio. La \textbf{oferta}
+es la cantidad que los vendedores quieren vender a cada precio. Si todo lo demás se mantiene igual,
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item cuando el precio sube, la cantidad demandada baja (\textbf{ley de la demanda});
+  \item cuando el precio sube, la cantidad ofrecida sube (\textbf{ley de la oferta}).
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.3mm]}] (0,0)--(40,0);
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.3mm]}] (0,0)--(0,34);
+  \node[font=\zsf\tiny,text=zgris,anchor=north east] at (40,-.5) {cantidad};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west,rotate=90] at (-1,18) {precio};
+  \draw[zazul,line width=.9pt] (4,30)--(28,6); \node[font=\zsf\tiny,text=zazul,anchor=north] at (28,5.5) {$D$};
+  \draw[zverde,line width=.9pt,dashed] (12,30)--(36,6); \node[font=\zsf\tiny,text=zverde,anchor=north] at (36,5.5) {$D'$};
+  \fill[zazul] (8,26) circle (.8mm); \fill[zazul] (16,18) circle (.8mm);
+  \draw[zazul,line width=.6pt,-{Stealth[length=1.3mm]}] (9.2,24.8)--(14.8,19.2);
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (8,22) {baja el precio};
+  \draw[zverde,line width=.6pt,-{Stealth[length=1.3mm]}] (17.5,18)--(22.5,18);
+  \node[font=\zsf\tiny,text=zverde,anchor=south west] at (17,19) {ola de calor};
+\end{tikzpicture}}{Si cambia el precio, se camina sobre la misma curva $D$. Si cambia otra cosa, la curva entera se corre a $D'$.}
+
+La definición dice «si todo lo demás se mantiene igual» (los economistas usan la expresión latina \emph{ceteris paribus}).
+Cuando cambia algo distinto del precio, ya no se camina sobre la curva: \emph{la curva entera se mueve} (figura 9.1.1).
+
+\begin{itemize}[leftmargin=5mm,itemsep=1pt]
+  \item \textbf{Mueven la demanda}: el ingreso de los compradores, los gustos y las modas, el número de compradores, lo que se
+    espera del futuro y el precio de otros bienes. Dos bienes son \textbf{sustitutos} si uno reemplaza al otro (bus y
+    bicicleta) y \textbf{complementarios} si se usan juntos (impresora y tinta).
+  \item \textbf{Mueven la oferta}: los costos (materias primas, salarios, transporte), la tecnología, el clima, el número de
+    vendedores y los impuestos.
+\end{itemize}
+
+\begin{ejemplo}{¿Cambia la demanda o la cantidad demandada?}
+En el mercado de helados de una ciudad ocurre lo siguiente. Diga en cada caso si se camina sobre la curva o si la curva se
+corre. (a) Una heladería sube sus precios y vende menos. (b) Llega una ola de calor. (c) Suben los salarios en la ciudad.
+
+\solucion (a) Cambió el precio del propio helado: es un movimiento \emph{sobre} la curva; baja la \textbf{cantidad
+demandada}, no la demanda. (b) El calor no es el precio: a cualquier precio la gente quiere más helado, así que la
+\textbf{demanda aumenta} y la curva se corre a la derecha. (c) Con más ingreso se compra más de casi todo: la demanda también
+aumenta. Confundir los dos movimientos es el error más común de esta sección. \fin
+\end{ejemplo}
+
+\tema{El precio de equilibrio} Si se ponen la oferta y la demanda en la misma tabla, hay un precio en el que lo que unos
+quieren comprar coincide con lo que otros quieren vender.
+
+\begin{definicion}{Equilibrio, escasez y excedente}
+El \textbf{precio de equilibrio} es aquel en que la cantidad demandada es igual a la cantidad ofrecida; esa cantidad común es
+la \textbf{cantidad de equilibrio}. A un precio menor hay \textbf{escasez} (se quiere comprar más de lo que se ofrece); a un
+precio mayor hay \textbf{excedente} (se ofrece más de lo que se compra).
+\end{definicion}
+
+\begin{ejemplo}{Leer el equilibrio en una tabla}
+La tabla muestra el mercado semanal de cuadernos en un municipio (precios en miles de pesos, cantidades en cientos).
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Precio & 10 & 20 & 30 & 40 & 50 \\ \midrule
+Cantidad demandada & 100 & 80 & 60 & 40 & 20 \\
+Cantidad ofrecida & 0 & 30 & 60 & 90 & 120 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuál es el equilibrio? (b) ¿Qué pasa si los vendedores cobran $40$? (c) ¿Y si cobran $20$?
+
+\solucion (a) A $30$ las dos cantidades valen $60$: el precio de equilibrio es $30$ mil pesos y se venden $6\,000$ cuadernos.
+(b) A $40$ se ofrecen $90$ y se piden $40$: sobran $90 - 40 = 50$ (excedente). Los vendedores, con bodegas llenas, empiezan a
+bajar el precio. (c) A $20$ se piden $80$ y se ofrecen $30$: faltan $80 - 30 = 50$ (escasez). Los compradores que se quedan
+sin cuaderno están dispuestos a pagar más, y el precio sube. En los dos casos el precio vuelve hacia $30$ (figura 9.1.2). \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=.78mm,y=.82mm]
+  \foreach \v in {10,20,30,40,50}{\draw[zlinea,line width=.3pt] (0,\v)--(125,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-1,\v) {\v};}
+  \foreach \q in {30,40,60,80,90}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\q,-1) {\q};}
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(130,0);
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(0,58);
+  \node[font=\zsf\tiny,text=zgris,anchor=north west] at (100,-4) {cantidad (cientos)};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (1,56) {precio (miles de pesos)};
+  \draw[zazul,line width=1pt] (10,55)--(110,5); \node[font=\zsf\scriptsize,text=zazul,anchor=west] at (110,5) {demanda};
+  \draw[zcoral,line width=1pt] (0,10)--(120,50); \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (120,50) {oferta};
+  \draw[zgris,dashed,line width=.4pt] (60,0)--(60,30);
+  \fill[znoche] (60,30) circle (1.1mm); \node[font=\zsf\scriptsize,text=znoche,anchor=west] at (62,28) {equilibrio $(60,\,30)$};
+  \draw[zverde,line width=.8pt] (0,40)--(100,40); \node[font=\zsf\scriptsize,text=zverde,anchor=west] at (100,41.5) {precio mínimo $40$};
+  \draw[zverde,decorate,decoration={brace,amplitude=1.3mm},line width=.6pt] (40,42.5)--(90,42.5);
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (65,45) {excedente $90-40=50$};
+  \draw[zambar,line width=.8pt] (0,20)--(100,20); \node[font=\zsf\scriptsize,text=zambar!85!black,anchor=west] at (100,18.5) {precio máximo $20$};
+  \draw[zambar!85!black,decorate,decoration={brace,amplitude=1.3mm,mirror},line width=.6pt] (30,17.5)--(80,17.5);
+  \node[font=\zsf\tiny,text=zambar!85!black,anchor=north] at (55,14.5) {escasez $80-30=50$};
+\end{tikzpicture}}{El mercado de cuadernos del ejemplo 3. Por encima del equilibrio sobran cuadernos; por debajo, faltan. Las
+dos líneas horizontales son los precios máximo y mínimo del ejemplo 6.}
+
+\tema{Cuando algo cambia} Las noticias económicas casi siempre cuentan que algo movió la oferta o la demanda. Para predecir
+qué pasa con el precio basta saber cuál curva se corrió y hacia dónde.
+
+\begin{propiedad}{Cómo se mueve el equilibrio}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize}l>{\zsf\footnotesize}X>{\zsf\footnotesize}X@{}}
+ & \zsf\footnotesize\bfseries Precio & \zsf\footnotesize\bfseries Cantidad \\[1pt]
+Aumenta la demanda & sube & sube \\
+Disminuye la demanda & baja & baja \\
+Aumenta la oferta & baja & sube \\
+Disminuye la oferta & sube & baja \\
+\end{tabularx}
+\end{propiedad}
+
+\begin{ejemplo}{Una carretera para la panela}
+Se pavimenta la vía que une varios trapiches con la ciudad y el costo de transporte de la panela baja a la mitad. ¿Qué le pasa
+al precio y a la cantidad de panela en la ciudad?
+
+\solucion Lo que cambió es un costo de los vendedores: con el mismo precio, ahora les conviene llevar más panela. La
+\textbf{oferta aumenta} (se corre a la derecha). Según la propiedad 9.1.1, el precio baja y la cantidad vendida sube. Los
+compradores no cambiaron sus gustos: compran más porque está más barata, es decir, se mueven sobre su misma curva. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Dos cambios al mismo tiempo}
+Una ciudad empieza a exigir casco a quienes usan patineta eléctrica y, en el mismo mes, abren dos importadoras nuevas de
+cascos. ¿Qué se puede afirmar del precio y de la cantidad de cascos?
+
+\solucion La norma \emph{aumenta la demanda} (precio $\uparrow$, cantidad $\uparrow$); las importadoras \emph{aumentan la
+oferta} (precio $\downarrow$, cantidad $\uparrow$). Las dos empujan la cantidad hacia arriba: con seguridad se venderán más
+cascos. Sobre el precio empujan en sentidos opuestos: puede subir, bajar o quedarse, según cuál de los dos cambios sea más
+fuerte. La respuesta correcta es «la cantidad sube y el precio no se puede saber sin más datos». \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar una noticia de mercado}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique el mercado: qué bien, en qué lugar.
+  \item Pregunte a quién afecta primero el hecho: ¿a los que compran (demanda) o a los que venden (oferta)?
+  \item Decida si esa curva aumenta o disminuye.
+  \item Lea en la propiedad 9.1.1 qué pasa con el precio y la cantidad. Si cambian las dos curvas, una de las dos respuestas
+    queda indeterminada.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Precios máximos y mínimos} A veces el Estado no deja que el precio sea el de equilibrio. Lo hace para proteger a los
+compradores (un tope al precio de un medicamento) o a los vendedores (un precio de sustentación para una cosecha).
+
+\begin{definicion}{Precio máximo y precio mínimo}
+Un \textbf{precio máximo} (o techo) es el valor más alto que la ley permite cobrar; solo tiene efecto si está \emph{por debajo}
+del equilibrio. Un \textbf{precio mínimo} (o piso) es el valor más bajo permitido; solo tiene efecto si está \emph{por encima}
+del equilibrio.
+\end{definicion}
+
+\begin{ejemplo}{Topes en el mercado de cuadernos}
+Use la tabla del ejemplo 3. (a) El concejo fija un precio máximo de $20$. (b) En otra época se fijó un precio mínimo de $40$.
+¿Qué pasa en cada caso?
+
+\solucion (a) A $20$ se piden $80$ y se ofrecen solo $30$: hay escasez de $50$ (figura 9.1.2). Los que alcanzan a comprar
+pagan menos, pero muchos se quedan sin cuaderno; aparecen filas y la tentación de venderlos por debajo de cuerda a un precio
+mayor. (b) A $40$ se ofrecen $90$ y se compran $40$: sobran $50$. Los vendedores que venden reciben más, pero quedan bodegas
+llenas. Un tope de $50$ o un piso de $20$, en cambio, no cambiarían nada: el mercado ya está entre los dos. \fin
+\end{ejemplo}
+
+El \textbf{salario mínimo} es un precio mínimo en el mercado de trabajo, y es uno de los debates económicos más antiguos. Unos
+sostienen que un salario mínimo alto hace que las empresas contraten menos trabajadores formales; otros, que protege el poder
+de compra de los que menos ganan y que su efecto sobre el empleo es pequeño. Los estudios no llegan a una sola conclusión, y la
+respuesta depende mucho de cuánto sube y de la situación de cada economía.
+
+\tema{Quién vende: competencia, monopolio y cartel} El modelo de oferta y demanda supone que hay muchos vendedores y ninguno
+puede fijar el precio a su gusto. No siempre es así.
+
+\begin{definicion}{Estructuras de mercado}
+Hay \textbf{competencia} cuando muchos vendedores ofrecen productos parecidos y ninguno controla el precio. Hay
+\textbf{monopolio} cuando un solo vendedor abastece todo el mercado, y \textbf{oligopolio} cuando son unos pocos. Un
+\textbf{cartel} es un acuerdo entre vendedores que deberían competir para fijar precios, repartirse clientes o limitar la
+producción.
+\end{definicion}
+
+La Constitución de 1991 dice en su artículo 333 que «la libre competencia económica es un derecho de todos que supone
+responsabilidades». En Colombia los carteles están prohibidos y la Superintendencia de Industria y Comercio puede investigarlos
+y multarlos. Un monopolio no siempre es ilegal: algunos servicios, como un acueducto, son más baratos con una sola red, y por
+eso el Estado los regula.
+
+Hay costos que el precio no recoge. Si una curtiembre vierte sus residuos en una quebrada, los vecinos que viven aguas abajo
+pagan el daño, aunque nunca compraron cuero. A eso se llama una \textbf{externalidad negativa}: un efecto de una actividad sobre
+terceros que no participan en la compra. También hay externalidades positivas: quien se vacuna protege a quienes lo rodean.
+
+\tema{Los impuestos} Con los impuestos el Estado financia escuelas, hospitales y vías. Para el examen importan dos preguntas:
+\emph{cuándo} se paga y \emph{a quién} le pesa más.
+
+\begin{definicion}{Clases de impuestos}
+Un impuesto es \textbf{directo} si se cobra sobre lo que una persona gana o tiene (renta, predial) e \textbf{indirecto} si se
+cobra al comprar o usar un bien (IVA, impuesto a la gasolina). Según la parte del ingreso que se lleva, es
+\textbf{progresivo} si esa parte crece cuando el ingreso crece, \textbf{proporcional} si es la misma para todos y
+\textbf{regresivo} si es mayor para quien gana menos.
+\end{definicion}
+
+Lo que decide si un impuesto es progresivo no es cuántos pesos paga cada uno, sino \emph{qué porcentaje de su ingreso}:
+\begin{equation}
+  \text{peso del impuesto} \;=\; \frac{\text{impuesto pagado}}{\text{ingreso}}\cdot 100\,\% .
+\end{equation}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=2mm]
+  \foreach \v in {0,5,10}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v\,\%};}
+  \foreach \x/\a/\b/\c/\t in {2/10/5/0/1,14/3.3/5/3.3/3,26/1/5/13/10}{%
+    \fill[zcoral!35] (\x,0) rectangle ++(3,\a); \draw[zcoral,line width=.4pt] (\x,0) rectangle ++(3,\a);
+    \fill[zazul!30] (\x+3.3,0) rectangle ++(3,\b); \draw[zazul,line width=.4pt] (\x+3.3,0) rectangle ++(3,\b);
+    \fill[zverde!35] (\x+6.6,0) rectangle ++(3,\c); \draw[zverde,line width=.4pt] (\x+6.6,0) rectangle ++(3,\c);
+    \node[font=\zsf\tiny,text=ztinta] at (\x+4.8,-1.6) {\t\ M};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (1,12.4) {cuota fija};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (1,14) {$5\,\%$ a todos};
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (1,15.6) {por tramos};
+\end{tikzpicture}}{Parte del ingreso que paga cada persona (1, 3 y 10 millones al mes) con tres impuestos distintos.}
+
+\begin{ejemplo}{Tres maneras de cobrar}
+Tres personas ganan $1$, $3$ y $10$ millones de pesos al mes. Compare tres impuestos: (a) una cuota fija de $\$100\,000$ para
+cada una; (b) el $5\,\%$ del ingreso; (c) un impuesto por tramos: nada por los primeros $2$ millones, el $10\,\%$ por lo que
+pase de $2$ hasta $5$ millones y el $20\,\%$ por lo que pase de $5$ millones.
+
+\solucion (a) La cuota fija pesa $10\,\%$, $3.3\,\%$ y $1\,\%$ del ingreso: es \textbf{regresiva}. (b) El $5\,\%$ cobra
+$\$50\,000$, $\$150\,000$ y $\$500\,000$, siempre la misma parte: es \textbf{proporcional}. (c) Por tramos, cada porcentaje se
+aplica solo a la parte del ingreso que cae en su tramo:
+\begin{align*}
+1 \text{ millón}: &\quad 0 \\
+3 \text{ millones}: &\quad 0 + 0.10\,(3 - 2) = 0.1 \text{ millones} \;\;(3.3\,\%) \\
+10 \text{ millones}: &\quad 0 + \anotab{tramo de 2 a 5}{0.10\,(3)} + \anotab{lo que pasa de 5}{0.20\,(5)} = 1.3 \text{ millones} \;\;(13\,\%)
+\end{align*}
+La parte del ingreso sube con el ingreso: es \textbf{progresivo} (figura 9.1.3). Note que quien gana $10$ millones no paga el
+$20\,\%$ de todo, sino solo de lo que pasa de $5$ millones. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Quién paga de verdad un impuesto?}
+En el mercado de cuadernos del ejemplo 3 se pone un impuesto de $5$ mil pesos por cuaderno que, según la ley, paga el
+vendedor. Con el impuesto, a cada precio los vendedores ofrecen lo que antes ofrecían cobrando $5$ menos. La nueva tabla queda:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{}}\toprule
+Precio que paga el comprador & 30 & 33 & 35 \\ \midrule
+Cantidad demandada & 60 & 54 & 50 \\
+Cantidad ofrecida con el impuesto & 45 & 54 & 60 \\ \bottomrule
+\end{tabular}\end{center}
+¿Quién carga el impuesto?
+
+\solucion El nuevo equilibrio está en $33$, donde las dos cantidades valen $54$. El comprador paga $33$, es decir, $3$ más que
+antes. El vendedor recibe $33$, entrega $5$ al Estado y se queda con $28$: $2$ menos que antes. Aunque la ley diga que paga el
+vendedor, el comprador carga $3$ de los $5$ pesos. En general, el impuesto pesa más sobre el lado del mercado que tiene menos
+alternativas. El Estado recauda $5\,000 \cdot 5\,400 = \$27\,000\,000$ por semana, y se venden $600$ cuadernos menos. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un impuesto indirecto, como el IVA, cobra la misma tarifa a todos, pero puede ser regresivo frente al ingreso: quien
+    gana poco gasta casi todo lo que gana, y quien gana mucho ahorra una parte. Por eso muchas leyes dejan sin IVA algunos
+    alimentos básicos.
+  \item Un \textbf{subsidio} es lo contrario de un impuesto: el Estado paga una parte del precio. Abarata el bien, pero cuesta
+    dinero público que deja de usarse en otra cosa (su costo de oportunidad).
+  \item «Subió el precio» no siempre es culpa de alguien. Puede ser la señal de que algo escasea, y esa señal atrae a nuevos
+    vendedores. Cuando el precio sube porque los vendedores se pusieron de acuerdo, ya no es el mercado: es un cartel.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un estudio muestra que el aguacate ayuda a reducir el colesterol y, al mismo tiempo, una sequía daña parte de los cultivos.
+¿Qué se puede afirmar sobre el mercado del aguacate?
+\par\vspace{2mm}
+\opc{A}{El precio sube; la cantidad vendida puede subir o bajar.}
+\opc{B}{El precio y la cantidad vendida suben.}
+\opc{C}{El precio baja porque la demanda cayó.}
+\opc{D}{No se puede saber qué pasa con el precio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El estudio aumenta la demanda y la sequía disminuye la oferta: los dos cambios
+  suben el precio. Sobre la cantidad se oponen (la demanda la sube, la oferta la baja).}
+\trampa{zcoral}{\textbf{B} solo mira la demanda y olvida la sequía.}
+\trampa{zcoral}{\textbf{C} confunde el sentido: un producto que hace bien a la salud se demanda más, no menos.}
+\trampa{zcoral}{\textbf{D} sería cierta si las dos fuerzas empujaran el precio en sentidos opuestos; aquí empujan hacia el
+  mismo lado.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 diga qué curva cambia (oferta o demanda), hacia dónde, y qué pasa con el precio y la cantidad de equilibrio.}
+\begin{probs}
+  \item Mercado de paraguas: empieza la temporada de lluvias. \res{Aumenta la demanda; el precio y la cantidad suben.}
+  \item Mercado del tinto en una ciudad: el café en grano sube mucho de precio. \res{Disminuye la oferta (sube un costo); el precio sube y la cantidad baja.}
+  \item Mercado de impresoras: la tinta se vuelve mucho más cara. \res{Disminuye la demanda de impresoras (la tinta es su complemento); el precio y la cantidad bajan.}
+  \item Mercado de arepas: una máquina nueva las hace en la mitad del tiempo. \res{Aumenta la oferta; el precio baja y la cantidad sube.}
+  \item Mercado de boletas de un concierto: el organizador baja el precio y se venden más boletas. \res{Ninguna curva cambia: es un movimiento sobre la demanda (aumenta la cantidad demandada).}
+\end{probs}
+\grupo{En los problemas 6 a 8 use la tabla del mercado de almuerzos de un barrio (precio en pesos, almuerzos por semana).}
+{\centering\zsf\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lccccc@{}}\toprule
+Precio (miles) & 2 & 3 & 4 & 5 & 6 \\ \midrule
+Demandada & 900 & 750 & 600 & 450 & 300 \\ Ofrecida & 300 & 450 & 600 & 750 & 900 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿Cuál es el precio de equilibrio y cuántos almuerzos se venden? \res{$\$4\,000$ y $600$ almuerzos.}
+  \item Se fija un precio máximo de $\$3\,000$. ¿Qué pasa? \res{Escasez: se piden $750$ y se ofrecen $450$; faltan $300$ almuerzos.}
+  \item Se fija un precio mínimo de $\$6\,000$. ¿Qué pasa? \res{Excedente: se ofrecen $900$ y se compran $300$; sobran $600$.}
+\end{probs}
+\grupo{En los problemas 9 a 11 diga si el impuesto es directo o indirecto, y si es progresivo, proporcional o regresivo frente al ingreso.}
+\begin{probs}
+  \item Un impuesto sobre la renta con tarifas que suben por tramos. \res{Directo y progresivo.}
+  \item Un cobro de $\$50\,000$ al año a cada adulto, gane lo que gane. \res{Directo y regresivo: pesa más, en proporción, a quien gana menos.}
+  \item Un impuesto del $1\,\%$ sobre el valor de cada vivienda, igual para todas. \res{Directo y proporcional al valor de la vivienda.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Con el impuesto por tramos del ejemplo 7, ¿cuánto paga quien gana $9$ millones y qué parte de su ingreso es? \res{$0.10 \cdot 3 + 0.20 \cdot 4 = 1.1$ millones, cerca del $12.2\,\%$.}
+  \item Una ladrillera quema llantas y el humo enferma a los niños de una escuela vecina. ¿Qué concepto describe la situación y quién paga ese costo?
+    \res{Una externalidad negativa: el costo lo pagan los vecinos (salud, médicos), no quienes compran los ladrillos.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Comunicado a los asociados}{Texto original}
+Estimados asociados: como saben, en los últimos meses llegaron al puerto cuatro empresas nuevas de camiones y los fletes hacia
+el interior bajaron casi a la mitad. Muchos de nosotros estamos trabajando a pérdida. Por eso, en la reunión del viernes, los
+gerentes de las nueve empresas de la asociación acordamos lo siguiente.
+
+Primero, desde el lunes ningún asociado cobrará menos de $\$2\,400\,000$ por viaje a la capital. Segundo, cada empresa
+atenderá solo a los clientes que ya tenía, y quien le quite un cliente a otro asociado deberá
+devolverlo.\linelabel{ecoClientes} Tercero, quien cobre por debajo de la tarifa será retirado de la asociación y no podrá
+cargar en los patios que administramos.
+
+Les pedimos discreción: este acuerdo es solo para los asociados y no debe comentarse con los clientes ni con la
+prensa.\linelabel{ecoDiscrecion} Unidos ganamos todos.
+
+\hfill La junta directiva
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 14 a 16 use el comunicado.}
+\begin{probs}
+  \item ¿Qué práctica describe el comunicado? Justifique con dos acuerdos del texto. \res{Un cartel: empresas que deberían competir acuerdan una tarifa mínima y se reparten los clientes.}
+  \item Según el primer párrafo, ¿por qué habían bajado los fletes? Explíquelo con el vocabulario de la sección. \res{Aumentó la oferta (cuatro empresas nuevas) sin que cambiara la demanda, y el precio bajó.}
+  \item ¿Por qué cree que la junta pide «discreción» (\renglon{ecoDiscrecion})? ¿Quién pierde con el acuerdo? \res{Porque el acuerdo está prohibido y los clientes lo rechazarían; pierden quienes pagan fletes más altos y, al final, los consumidores de lo que se transporta.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Durante una emergencia, el gobierno fija para un combustible un precio máximo menor que el de equilibrio. Lo más probable es que
+    \abcd{sobre combustible en las estaciones}{se formen filas y falte combustible}{los productores ofrezcan más}{la demanda disminuya}
+    \res{B. Un techo por debajo del equilibrio crea escasez: se pide más de lo que se ofrece.}
+  \item Una sola empresa presta el servicio de internet en un municipio y ninguna otra puede entrar. Esta situación es
+    \abcd{un cartel}{competencia}{un monopolio}{una externalidad}
+    \res{C. Hay un solo vendedor; un cartel exige un acuerdo entre varios.}
+  \item Un hogar gana $1$ millón al mes y otro $10$ millones. Un impuesto de $\$50\,000$ a cada hogar es
+    \abcd{progresivo}{proporcional}{regresivo}{indirecto}
+    \res{C. Es el $5\,\%$ del primer ingreso y el $0.5\,\%$ del segundo.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Tiene algún efecto un precio máximo que está por encima del precio de equilibrio? Explique. \res{No: el mercado ya vende a un precio menor que ese tope, así que nadie queda obligado a cambiar.}
+  \item ¿Por qué un precio alto puede ser una buena noticia para la sociedad, y no solo para quien vende? \res{Porque es una señal de escasez: anima a producir más y atrae vendedores nuevos, y con el tiempo eso alivia la escasez.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Inflación, desempleo y pobreza}
+\begin{entrada}
+\begin{repaso}
+  \item Cambio porcentual: $\dfrac{V_f - V_i}{V_i}\cdot 100\,\%$.
+  \item Media y mediana de unos datos.
+  \item Oferta, demanda y precios (sección 9.1).
+\end{repaso}
+\introduccion Su abuelo cuenta que, cuando era joven, con lo que hoy cuesta un pasaje de bus se compraba el almuerzo de una
+semana. ¿Era más rico el país? No necesariamente: lo que cambió es cuánto vale un peso. Las noticias dan cada mes tres números
+que miden cómo le va a la gente ---la inflación, el desempleo y la pobreza--- y casi nunca explican cómo se calculan. Esta
+sección los explica, y muestra lo que cada uno deja por fuera:
+\begin{center}\itshape ¿Qué mide de verdad cada indicador, y qué esconde?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.2 de Sociales. En la app clasificas personas en la cuenta del desempleo y comparas repartos; aquí están las
+fórmulas de cada tasa, el índice de precios, el salario real y la curva de Lorenz.}
+
+\tema{Qué es la inflación} Si sube el precio de un solo producto, eso es un cambio en su mercado (sección 9.1). La inflación es
+otra cosa: es que suben \emph{casi todos} los precios a la vez, y por eso el dinero alcanza para menos.
+
+\begin{definicion}{Inflación, desinflación y deflación}
+La \textbf{inflación} es el aumento generalizado y sostenido de los precios en una economía. Se mide como el cambio porcentual
+de un índice de precios en un periodo, casi siempre un año. Hay \textbf{desinflación} cuando la inflación sigue siendo
+positiva pero es menor que antes, y \textbf{deflación} cuando los precios en general bajan (inflación negativa). Una inflación
+muy alta y descontrolada se llama \textbf{hiperinflación}.
+\end{definicion}
+
+\begin{definicion}{Índice de precios al consumidor}
+El \textbf{índice de precios al consumidor} (IPC) compara el costo de una canasta de bienes y servicios que compran los
+hogares con el costo de esa misma canasta en un periodo base, al que se le asigna el valor $100$:
+\[ \text{IPC} = \frac{\text{costo de la canasta hoy}}{\text{costo de la canasta en el periodo base}}\cdot 100 . \]
+En Colombia lo calcula y lo publica cada mes el DANE.
+\end{definicion}
+
+\begin{ejemplo}{De la canasta a la inflación}
+Una canasta costaba $\$400\,000$ en el año base. Un año después costó $\$428\,000$, y al año siguiente $\$449\,400$. Halle el IPC
+de cada año y la inflación de cada año. ¿Hubo deflación en el tercer año?
+
+\solucion El IPC del año base es $100$. El segundo año es $\frac{428\,000}{400\,000}\cdot 100 = 107$: la inflación fue del
+$7\,\%$. El tercer año es $\frac{449\,400}{400\,000}\cdot 100 = 112.35$; la inflación de ese año se calcula frente al año
+anterior:
+\[ \frac{449\,400 - 428\,000}{428\,000} = \frac{21\,400}{428\,000} = 0.05 = 5\,\% . \]
+La inflación bajó de $7\,\%$ a $5\,\%$, pero los precios \emph{siguieron subiendo}. Eso es desinflación, no deflación
+(figura 9.2.1). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=2.6mm]
+  \foreach \v in {0,3,6,9}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v\,\%};}
+  \foreach \x/\h/\t in {3/9/Año 1,12/6/Año 2,21/4/Año 3,30/3/Año 4}{\fill[zcoral!30] (\x,0) rectangle ++(6,\h); \draw[zcoral,line width=.45pt] (\x,0) rectangle ++(6,\h);
+    \node[font=\zsf\tiny,text=ztinta] at (\x+3,-1) {\t};}
+  \draw[zazul,line width=.8pt,-{Stealth[length=1.4mm]}] (6,9.8)--(15,10.6)--(24,11.2)--(34,11.8);
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (19,11.4) {los precios siguen subiendo};
+\end{tikzpicture}}{Desinflación: la inflación (barras) baja año tras año, pero sigue siendo positiva, así que el nivel de los
+precios (línea) sigue subiendo.}
+
+\tema{Pesos de hoy y pesos de antes} Si el salario sube y los precios también, lo que importa es cuál de los dos sube más.
+
+\begin{definicion}{Valor nominal y valor real}
+Un valor \textbf{nominal} está expresado en los pesos de cada momento: lo que dice el recibo. Un valor \textbf{real} descuenta
+la inflación y mide lo que ese dinero alcanza a comprar. Si un valor nominal cambia un $n\,\%$ y la inflación es del $\pi\,\%$,
+su cambio real es
+\begin{equation}
+  \frac{1 + n/100}{1 + \pi/100} - 1 \;\approx\; n\,\% - \pi\,\% .
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}{¿Le subieron el sueldo de verdad?}
+A Óscar le subieron el sueldo un $10\,\%$ en un año en que la inflación fue del $4\,\%$. A su hermana Inés se lo subieron un
+$3\,\%$ en el mismo año. ¿Cómo cambió el salario real de cada uno?
+
+\solucion Por (1), para Óscar $\frac{1.10}{1.04} - 1 \approx 1.0577 - 1 = 0.058$: su salario real subió cerca del $5.8\,\%$
+(la resta rápida da $6\,\%$, una buena aproximación). Para Inés $\frac{1.03}{1.04} - 1 \approx -0.0096$: aunque recibe más pesos,
+su salario real \emph{bajó} cerca del $1\,\%$. Su recibo dice más, pero con él compra menos. \fin
+\end{ejemplo}
+
+La inflación no afecta a todos por igual. Pierden quienes guardan efectivo y quienes reciben ingresos fijos que no se ajustan.
+Puede favorecer a quien debe dinero a una tasa de interés fija, porque devuelve pesos que valen menos. Lo mismo vale para el
+ahorro: si una cuenta paga el $2\,\%$ al año y la inflación es del $5\,\%$, el ahorro pierde poder de compra, porque
+$\frac{1.02}{1.05} - 1 \approx -2.9\,\%$.
+
+\tema{Por qué suben los precios} Los precios suben en general por dos clases de razones. Si la gente y las empresas quieren
+gastar más de lo que la economía alcanza a producir (mucho crédito, mucho dinero en circulación), la presión viene de la
+demanda. Si suben los costos de producir (combustibles, insumos importados, transporte), la presión viene de la oferta.
+
+\begin{lectura}{El cuaderno de la tienda}{Texto original}
+Llevo veinte años con la tienda en el barrio y anoto todo en un cuaderno. Este año cambié los precios más veces que nunca. En
+marzo el proveedor me subió el aceite y la harina: dice que vienen de afuera y que el dólar está caro.\linelabel{ecoDolar} En
+mayo subió el transporte, porque al camión le cuesta más el combustible, y eso se nota en todo, hasta en las verduras.
+
+Mis clientes no compran más que antes; al contrario, ahora llevan media libra donde antes llevaban una, y algunos me piden que
+les fíe hasta el viernes.\linelabel{ecoFiar} Yo no gano más con los precios altos: me toca reponer la mercancía más cara.
+Lo que sí noté es que la señora que vive de una pensión fija ya no compra queso, y que el muchacho que maneja moto de
+domicilios, al que le subieron el pago por viaje, sigue comprando igual.
+\end{lectura}
+
+\begin{ejemplo}{¿De dónde viene esta inflación?}
+Lea «El cuaderno de la tienda». (a) ¿La presión sobre los precios viene de la demanda o de los costos? (b) ¿Por qué la
+pensionada compra menos y el domiciliario no?
+
+\solucion (a) De los costos: suben productos importados por el dólar caro (\renglon{ecoDolar}) y el transporte por el
+combustible. No viene de la demanda, porque los clientes compran \emph{menos} (\renglon{ecoFiar}). (b) La pensión es un ingreso
+nominal fijo: con precios más altos su valor real baja. Al domiciliario le subieron el pago, y si subió al ritmo de los precios
+su ingreso real se mantiene. La misma inflación pesa distinto según cómo se ajuste el ingreso de cada uno. \fin
+\end{ejemplo}
+
+En Colombia la Constitución encarga al Banco de la República de velar por la capacidad adquisitiva de la moneda (artículo 373).
+Su principal herramienta es la \textbf{tasa de interés} que cobra a los bancos. Si la sube, los créditos se encarecen, se gasta
+menos y la presión sobre los precios cede; el costo es que también se frenan las ventas y el empleo. Si la baja, ocurre lo
+contrario. El efecto tarda meses en notarse, y por eso las decisiones del Banco generan debate: unos piden subir la tasa
+antes, para que la inflación no se salga de control; otros, esperar, para no frenar el empleo.
+
+\tema{Quién cuenta como desempleado} En el lenguaje diario se dice que está «desempleado» cualquiera que no trabaja. En las
+estadísticas oficiales no es así: un estudiante que no busca trabajo no está desempleado.
+
+\begin{definicion}{Las piezas del mercado de trabajo}
+La \textbf{población en edad de trabajar} (PET) se divide en dos grupos. La \textbf{fuerza de trabajo} reúne a los
+\textbf{ocupados} (trabajaron en el periodo de la encuesta, con o sin contrato) y a los \textbf{desocupados} (no trabajaron,
+buscaron trabajo y estaban disponibles). Los demás están \textbf{fuera de la fuerza de trabajo}: estudiantes que no buscan,
+personas dedicadas al hogar, pensionados y quienes dejaron de buscar.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    caja/.style={draw=#1,fill=#1!12,line width=.5pt,rounded corners=1.5pt,font=\zsf\scriptsize,text=znoche,align=center,minimum height=9mm,inner sep=2pt}]
+  \node[caja=zazul,text width=40mm] (pet) at (63,30) {Población en edad de trabajar\\\textbf{50\,000}};
+  \node[caja=zverde,text width=34mm] (ft) at (30,15) {Fuerza de trabajo\\\textbf{32\,000}};
+  \node[caja=zgris,text width=40mm] (fu) at (100,15) {Fuera de la fuerza de trabajo\\\textbf{18\,000}};
+  \node[caja=zverde,text width=22mm] (oc) at (12,0) {Ocupados\\\textbf{28\,000}};
+  \node[caja=zcoral,text width=22mm] (de) at (48,0) {Desocupados\\\textbf{4\,000}};
+  \foreach \a/\b in {pet/ft,pet/fu,ft/oc,ft/de}{\draw[ztinta,line width=.45pt] (\a.south)--(\b.north);}
+  \node[font=\zsf\tiny,text=zgris,align=left,anchor=west] at (78,0) {estudiantes, hogar, pensionados,\\personas que dejaron de buscar};
+\end{tikzpicture}}{Cómo se reparte la población en edad de trabajar de un municipio (ejemplo 4). Solo los desocupados cuentan
+como desempleo, y la tasa se calcula sobre la fuerza de trabajo, no sobre todos.}
+
+Con esas piezas se calculan las tres tasas que publica el DANE:
+\begin{equation}
+\begin{aligned}
+  \text{tasa de desempleo} &= \frac{\text{desocupados}}{\text{fuerza de trabajo}}, \\[2pt]
+  \text{tasa de participación} &= \frac{\text{fuerza de trabajo}}{\text{PET}}, \\[2pt]
+  \text{tasa de ocupación} &= \frac{\text{ocupados}}{\text{PET}} .
+\end{aligned}
+\end{equation}
+
+\begin{ejemplo}{Las tres tasas de un municipio}
+En un municipio hay $50\,000$ personas en edad de trabajar: $28\,000$ ocupadas, $4\,000$ desocupadas y $18\,000$ fuera de la
+fuerza de trabajo (figura 9.2.2). Calcule las tres tasas.
+
+\solucion La fuerza de trabajo es $28\,000 + 4\,000 = 32\,000$. Por (2),
+\[ \text{desempleo} = \tfrac{4\,000}{32\,000} = 12.5\,\%, \quad \text{participación} = \tfrac{32\,000}{50\,000} = 64\,\%, \]
+\[ \text{ocupación} = \tfrac{28\,000}{50\,000} = 56\,\% . \]
+El error típico es dividir los desocupados entre la PET: $\frac{4\,000}{50\,000} = 8\,\%$, un número que no es la tasa de
+desempleo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El desempleo que baja sin que nadie consiga trabajo}
+En el mismo municipio, $1\,000$ de los desocupados se cansan de buscar y dejan de hacerlo. Nadie consigue empleo. ¿Qué pasa con
+la tasa de desempleo?
+
+\solucion Esas $1\,000$ personas salen de la fuerza de trabajo (pasan a ser «desalentadas»). Quedan $3\,000$ desocupados en una
+fuerza de trabajo de $31\,000$:
+\[ \frac{3\,000}{31\,000} \approx 9.7\,\% . \]
+La tasa bajó de $12.5\,\%$ a cerca de $9.7\,\%$ y, sin embargo, hay exactamente las mismas personas trabajando. Por eso una
+baja del desempleo hay que leerla junto con la tasa de ocupación, que aquí sigue en $56\,\%$. \fin
+\end{ejemplo}
+
+Tener empleo tampoco lo dice todo. Un ocupado es \textbf{informal} si trabaja sin contrato ni seguridad social (sin salud,
+pensión ni riesgos laborales), y está \textbf{subempleado} si trabaja menos horas de las que quiere o en algo muy por debajo de
+su formación. Los economistas distinguen además cuatro clases de desempleo: \emph{friccional} (el tiempo normal de cambiar de
+trabajo), \emph{estructural} (los oficios que desaparecen por la tecnología o los cambios de la economía), \emph{cíclico} (los
+despidos cuando la economía se frena) y \emph{estacional} (el que llega cada año en la temporada baja de una actividad).
+
+\tema{Pobreza y desigualdad} Son dos preguntas distintas. La pobreza pregunta \emph{cuánto le falta} a una persona para vivir
+con lo básico; la desigualdad pregunta \emph{cómo se reparte} lo que hay entre todos.
+
+\begin{definicion}{Pobreza monetaria y pobreza multidimensional}
+Una persona está en \textbf{pobreza monetaria} si el ingreso de su hogar, dividido entre sus miembros, es menor que la
+\textbf{línea de pobreza}: el costo de una canasta básica de bienes y servicios. Si no alcanza ni para la comida básica, está
+en \textbf{pobreza extrema}. La \textbf{pobreza multidimensional} no mira el ingreso sino las privaciones: en Colombia el índice
+del DANE revisa la educación del hogar, la niñez y la juventud, la salud, el trabajo y la vivienda con sus servicios públicos.
+\end{definicion}
+
+\begin{ejemplo}{¿Pobre o no pobre?}
+Suponga que la línea de pobreza de una ciudad es de $\$460\,000$ por persona al mes (un valor inventado para el ejemplo). El
+hogar de Yeimi tiene cuatro personas y un ingreso de $\$1\,600\,000$. El de Fabián tiene dos personas y $\$1\,100\,000$. ¿Cuál
+está en pobreza monetaria?
+
+\solucion Se compara el ingreso \emph{por persona}: el de Yeimi es $1\,600\,000 \div 4 = \$400\,000$, menor que la línea, y el
+de Fabián es $1\,100\,000 \div 2 = \$550\,000$, mayor. El hogar de Yeimi está en pobreza monetaria aunque reciba más dinero en
+total. Aun así, el hogar de Fabián podría estar en pobreza multidimensional si, por ejemplo, su vivienda no tiene acueducto. \fin
+\end{ejemplo}
+
+\begin{definicion}{Curva de Lorenz y coeficiente de Gini}
+Si se ordena a la población de menor a mayor ingreso, la \textbf{curva de Lorenz} muestra qué porcentaje del ingreso total
+recibe cada porcentaje acumulado de personas. El \textbf{coeficiente de Gini} mide la distancia entre esa curva y la línea del
+reparto igual: vale $0$ si todos reciben lo mismo y se acerca a $1$ cuando una sola persona se queda con casi todo.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=.34mm,y=.34mm]
+  \fill[zcoral!18] (0,0)--(20,5)--(40,15)--(60,30)--(80,55)--(100,100)--cycle;
+  \draw[zlinea,line width=.3pt] (0,0) rectangle (100,100);
+  \draw[zgris,line width=.6pt,dashed] (0,0)--(100,100);
+  \draw[zcoral,line width=.9pt] (0,0)--(20,5)--(40,15)--(60,30)--(80,55)--(100,100);
+  \foreach \x/\y in {20/5,40/15,60/30,80/55}{\fill[zcoral] (\x,\y) circle (.8mm);}
+  \foreach \v in {0,20,40,60,80,100}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-1) {\v};}
+  \foreach \v in {0,50,100}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (-1,\v) {\v};}
+  \node[font=\zsf\tiny,text=zgris,rotate=45] at (40,48) {reparto igual};
+  \node[font=\zsf\tiny,text=zcoral] at (70,28) {Lorenz};
+\end{tikzpicture}}{Curva de Lorenz del ejemplo 7: \% acumulado de personas (abajo) contra \% acumulado del ingreso. El Gini es la
+zona sombreada dividida entre la mitad del cuadrado.}
+
+\begin{ejemplo}{Calcular un Gini}
+En un país, el $20\,\%$ más pobre recibe el $5\,\%$ del ingreso; el siguiente $20\,\%$, el $10\,\%$; luego $15\,\%$, $25\,\%$ y el
+$20\,\%$ más rico recibe el $45\,\%$. Dibuje la curva de Lorenz y calcule el Gini.
+
+\solucion Los porcentajes acumulados del ingreso son $5$, $15$, $30$, $55$ y $100$ (figura 9.2.3). El área bajo la curva, con
+cinco trapecios de ancho $0.2$, es
+\[ 0.2\left(\tfrac{0 + 0.05}{2} + \tfrac{0.05 + 0.15}{2} + \tfrac{0.15 + 0.30}{2} + \tfrac{0.30 + 0.55}{2} + \tfrac{0.55 + 1}{2}\right)
+   = 0.2 \cdot 1.55 = 0.31 . \]
+Bajo la línea del reparto igual el área es $0.5$. El Gini es $\frac{0.5 - 0.31}{0.5} = 0.38$. Lo que más dice, sin embargo, se
+lee sin cuentas: la quinta parte más rica recibe nueve veces lo que recibe la quinta parte más pobre ($45 \div 5 = 9$). \fin
+\end{ejemplo}
+
+\tema{El promedio que esconde} Una cifra nacional es un promedio, y un promedio puede no parecerse a la experiencia de nadie.
+Si una ciudad tiene nueve hogares que ganan $\$1\,200\,000$ y uno que gana $\$20\,000\,000$, el ingreso promedio es
+$\$3\,080\,000$, pero la mediana ---lo que gana el hogar del centro--- es $\$1\,200\,000$. Lo mismo pasa con la inflación.
+
+\begin{ejemplo}{La inflación de cada hogar}
+En un año los alimentos subieron un $12\,\%$ y todo lo demás un $4\,\%$. El hogar A gasta la mitad de su presupuesto en
+alimentos; el hogar B, solo la quinta parte. ¿Qué inflación vivió cada uno?
+
+\solucion Cada hogar vive un promedio ponderado por lo que compra:
+\[ \text{A: } 0.5(12) + 0.5(4) = 8\,\%, \qquad \text{B: } 0.2(12) + 0.8(4) = 2.4 + 3.2 = 5.6\,\% . \]
+Los hogares que gastan más en comida, que suelen ser los de menos ingresos, sufren una inflación mayor que el promedio cuando
+suben los alimentos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un indicador económico}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué mide exactamente: precios, personas que buscan trabajo, ingreso, privaciones, reparto?
+  \item ¿Sobre qué total se calcula? (La tasa de desempleo, sobre la fuerza de trabajo.)
+  \item ¿Es un valor nominal o real? Si compara pesos de años distintos, descuente la inflación.
+  \item ¿Es un promedio? Pregunte a quién representa y a quién deja por fuera.
+  \item No saque de un solo indicador una conclusión sobre todo el bienestar.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Que los precios bajen puede sonar bien, pero una deflación prolongada suele ser mala noticia: la gente aplaza sus
+    compras esperando precios más bajos, las empresas venden menos y despiden trabajadores.
+  \item El producto interno bruto (PIB) por habitante es un promedio del ingreso del país. Por eso existen otras medidas,
+    como el índice de desarrollo humano, que combina ingreso, salud y educación.
+  \item Un Gini bajo no significa que no haya pobreza: un país donde casi todos tienen poco y por igual tiene un Gini bajo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un año el salario de una trabajadora subió un $9\,\%$ y la inflación fue del $6\,\%$. ¿Cuál afirmación es correcta?
+\par\vspace{2mm}
+\opc{A}{Su salario real bajó, porque los precios subieron.}
+\opc{B}{Su poder de compra no cambió, porque subieron los dos.}
+\opc{C}{Su salario real subió cerca de un $15\,\%$.}
+\opc{D}{Su salario real subió cerca de un $3\,\%$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} $\frac{1.09}{1.06} \approx 1.028$: con su sueldo compra cerca de un $2.8\,\%$ más
+  que antes.}
+\trampa{zcoral}{\textbf{A} olvida comparar: el salario subió más que los precios.}
+\trampa{zcoral}{\textbf{B} supone que dos aumentos se cancelan aunque sean de tamaños distintos.}
+\trampa{zcoral}{\textbf{C} suma los dos porcentajes, cuando hay que restarlos (o dividir los factores).}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 calcule.}
+\begin{probs}
+  \item El IPC pasó de $120$ a $126$. ¿Cuál fue la inflación? \res{$\frac{6}{120} = 5\,\%$.}
+  \item Una canasta pasó de $\$250\,000$ a $\$270\,000$. ¿Cuánto subió en porcentaje? \res{$8\,\%$.}
+  \item Un sueldo sube un $5\,\%$ en un año con inflación del $8\,\%$. ¿Cómo cambió el salario real? \res{$\frac{1.05}{1.08} - 1 \approx -2.8\,\%$: bajó.}
+  \item Un ahorro paga el $9\,\%$ al año y la inflación es del $5\,\%$. ¿Cuál es el rendimiento real? \res{$\frac{1.09}{1.05} - 1 \approx 3.8\,\%$.}
+  \item La inflación fue del $6\,\%$, $4\,\%$ y $3\,\%$ en tres años seguidos. ¿Hubo deflación? ¿Cuánto subieron los precios en total? \res{No: hubo desinflación. En total $1.06 \cdot 1.04 \cdot 1.03 \approx 1.135$: subieron cerca de un $13.5\,\%$.}
+\end{probs}
+\grupo{En los problemas 6 a 10 use los datos de un municipio: $20\,000$ personas en edad de trabajar, $11\,400$ ocupadas, $600$ desocupadas y $8\,000$ fuera de la fuerza de trabajo.}
+\begin{probs}
+  \item Calcule la tasa de desempleo. \res{$\frac{600}{12\,000} = 5\,\%$.}
+  \item Calcule la tasa de participación. \res{$\frac{12\,000}{20\,000} = 60\,\%$.}
+  \item Calcule la tasa de ocupación. \res{$\frac{11\,400}{20\,000} = 57\,\%$.}
+  \item Si $300$ desocupados dejan de buscar trabajo, ¿cuál es la nueva tasa de desempleo? ¿Hay más gente trabajando? \res{$\frac{300}{11\,700} \approx 2.6\,\%$; no: los ocupados siguen siendo $11\,400$.}
+  \item Clasifique: (a) una estudiante que no busca trabajo; (b) un vendedor de jugos en la calle sin contrato; (c) un pensionado; (d) un contador despedido que envía hojas de vida. \res{(a) Fuera de la fuerza de trabajo; (b) ocupado informal; (c) fuera de la fuerza de trabajo; (d) desocupado.}
+\end{probs}
+\grupo{En los problemas 11 y 12 analice el reparto.}
+\begin{probs}
+  \item Cinco personas ganan $1$, $1$, $2$, $2$ y $14$ millones. Halle la media y la mediana. ¿Cuál describe mejor lo que gana una persona típica? \res{Media $4$ millones, mediana $2$ millones; la mediana, porque el $14$ jala la media.}
+  \item El $20\,\%$ más pobre recibe el $4\,\%$ del ingreso y el $20\,\%$ más rico el $50\,\%$. ¿Cuántas veces más recibe la quinta parte más rica? \res{$50 \div 4 = 12.5$ veces.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Los alimentos subieron un $10\,\%$ y lo demás un $3\,\%$. Un hogar gasta el $60\,\%$ en alimentos y otro el $25\,\%$. ¿Qué inflación vive cada uno? \res{$0.6(10) + 0.4(3) = 7.2\,\%$ y $0.25(10) + 0.75(3) = 4.75\,\%$.}
+  \item La línea de pobreza es $\$480\,000$ por persona. Un hogar de cinco personas gana $\$2\,200\,000$. ¿Está en pobreza monetaria? \res{Sí: $2\,200\,000 \div 5 = \$440\,000$, menos que la línea.}
+  \item Diga qué clase de desempleo es: (a) una ingeniera renunció y busca un trabajo mejor; (b) un cajero de peaje fue reemplazado por el cobro electrónico; (c) el personal de un hotel de playa en temporada baja; (d) despidos en las fábricas porque la economía se frenó. \res{(a) Friccional; (b) estructural; (c) estacional; (d) cíclico.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una persona que vende minutos de celular en la calle, sin contrato ni seguridad social, se cuenta como
+    \abcd{desocupada}{fuera de la fuerza de trabajo}{ocupada informal}{desalentada}
+    \res{C. Trabaja, así que está ocupada; sin contrato ni seguridad social, es informal.}
+  \item Si la inflación de un año fue del $5\,\%$ y la del siguiente del $3\,\%$, en el segundo año los precios
+    \abcd{bajaron}{subieron, pero más despacio}{no cambiaron}{bajaron un $2\,\%$}
+    \res{B. Es desinflación: la inflación sigue siendo positiva.}
+  \item Dos países tienen el mismo ingreso promedio por habitante. Para saber en cuál se reparte mejor el ingreso conviene comparar su
+    \abcd{PIB total}{inflación}{coeficiente de Gini}{número de habitantes}
+    \res{C. El Gini mide el reparto; los demás no.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un país tener un Gini bajo y mucha pobreza? Explique. \res{Sí: si casi todos tienen poco y por igual. El Gini mide cómo se reparte, no cuánto hay.}
+  \item ¿Por qué a quien debe un crédito a tasa fija puede convenirle algo de inflación? \res{Porque las cuotas no cambian y los pesos con que paga compran menos: el valor real de su deuda baja.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\clearpage
+\seccion{Globalización}
+\begin{entrada}
+\begin{repaso}
+  \item Costo de oportunidad, oferta y demanda (sección 9.1).
+  \item Impuestos indirectos (sección 9.1) e inflación de costos (sección 9.2).
+  \item Porcentajes y cambio porcentual.
+\end{repaso}
+\introduccion Un martes las noticias anuncian que el dólar subió. Esa noche, en una empresa que vende aguacate a Europa hay
+motivos para celebrar; en una droguería que vende medicamentos importados, preocupación; y una familia que recibe dinero de
+un hijo que trabaja en el exterior hace cuentas felices. La misma noticia, tres reacciones. Esta sección explica por qué lo que
+pasa en otros países llega hasta la casa de cada uno:
+\begin{center}\itshape ¿Quién gana y quién arriesga cuando un país se conecta con el mundo?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.3 de Sociales. En la app clasificas ejemplos según la dimensión de la globalización y quién gana con un
+tratado; aquí están la ventaja comparativa, la tasa de cambio, los aranceles con números y las cadenas globales.}
+
+\tema{Exportar e importar} Los países, como las personas, compran y venden. Lo que Colombia vende afuera son sus
+exportaciones: petróleo, carbón, café, flores, banano, servicios de turismo. Lo que compra afuera son sus importaciones.
+
+\begin{definicion}{Exportación, importación y balanza comercial}
+Una \textbf{exportación} es un bien o servicio que se vende a otro país; una \textbf{importación}, uno que se compra a otro
+país. La \textbf{balanza comercial} es la diferencia entre exportaciones e importaciones en un periodo: hay
+\textbf{superávit} si las exportaciones son mayores y \textbf{déficit} si son menores.
+\end{definicion}
+
+\begin{ejemplo}{La balanza de un año}
+Un país exportó bienes por $4\,200$ millones de dólares en un trimestre e importó por $5\,000$ millones. Al trimestre siguiente
+exportó $4\,600$ e importó $4\,500$. Describa su balanza comercial.
+
+\solucion En el primer trimestre, $4\,200 - 5\,000 = -800$: déficit de $800$ millones de dólares. En el segundo,
+$4\,600 - 4\,500 = 100$: superávit de $100$ millones. Un déficit no es en sí mismo una catástrofe ni un superávit un triunfo:
+un país puede importar mucho porque compra máquinas para producir más. Lo que importa es cómo se financia y para qué se
+importa. \fin
+\end{ejemplo}
+
+\tema{¿Por qué comerciar? La ventaja comparativa} Parece obvio que un país debe comprar afuera lo que otros hacen mejor. Pero
+el economista inglés David Ricardo mostró en 1817 algo menos obvio: dos países pueden ganar comerciando aunque uno de ellos
+sea mejor produciendo \emph{todo}.
+
+\begin{definicion}{Ventaja absoluta y ventaja comparativa}
+Un país tiene \textbf{ventaja absoluta} en un bien si lo produce con menos recursos que otro. Tiene \textbf{ventaja
+comparativa} si lo produce con un \emph{costo de oportunidad} menor, es decir, si renuncia a menos de los otros bienes para
+producirlo.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=4.6mm,y=4.6mm]
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.3mm]}] (0,0)--(7,0);
+  \draw[ztinta,line width=.45pt,-{Stealth[length=1.3mm]}] (0,0)--(0,5);
+  \foreach \v in {2,4,6}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,0) {\v};}
+  \foreach \v in {2,4}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\v) {\v};}
+  \draw[zazul,line width=.9pt] (0,4)--(6,0); \node[font=\zsf\tiny,text=zazul,anchor=south west] at (2.6,2.3) {Andina};
+  \draw[zcoral,line width=.9pt] (0,2)--(2,0); \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (.9,1.1) {Costera};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (5.3,-1) {sacos de cacao};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (.1,4.4) {sillas};
+\end{tikzpicture}}{Lo que produce un trabajador en un día en cada país. Andina hace más de todo, pero en Costera una silla
+cuesta menos cacao: allí la recta es más empinada.}
+
+\begin{ejemplo}{Cacao y sillas}
+En un día, un trabajador de Andina hace $6$ sacos de cacao o $4$ sillas; uno de Costera, $2$ sacos o $2$ sillas (figura
+9.3.1). ¿Qué le conviene producir a cada país?
+
+\solucion Andina tiene ventaja absoluta en los dos bienes. Pero compare los costos de oportunidad:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Una silla cuesta & Un saco cuesta \\ \midrule
+Andina & $6 \div 4 = 1.5$ sacos & $4 \div 6 \approx 0.67$ sillas \\
+Costera & $2 \div 2 = 1$ saco & $2 \div 2 = 1$ silla \\ \bottomrule
+\end{tabular}\end{center}
+Costera renuncia a menos para hacer una silla ($1$ saco contra $1.5$) y Andina renuncia a menos para hacer un saco ($0.67$
+sillas contra $1$). Si Andina se dedica al cacao y Costera a las sillas, y comercian a un precio entre $1$ y $1.5$ sacos por
+silla, los dos consiguen más de lo que conseguirían haciéndolo todo solos. \fin
+\end{ejemplo}
+
+\tema{La tasa de cambio} Para comerciar con otro país casi siempre hay que cambiar de moneda. El precio de esa moneda, como
+cualquier precio, sube y baja con la oferta y la demanda.
+
+\begin{definicion}{Tasa de cambio, devaluación y revaluación}
+La \textbf{tasa de cambio} es el precio de una moneda extranjera en pesos; por ejemplo, cuántos pesos cuesta un dólar. Si el
+dólar sube, el peso se \textbf{devalúa} (vale menos frente al dólar); si el dólar baja, el peso se \textbf{revalúa}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.007mm]
+  \foreach \v in {0,1000,2000,3000,4000}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\pgfmathparse{\v/1000}\pgfmathprintnumber{\pgfmathresult}};}
+  \fill[zazul!25] (4,0) rectangle ++(9,4000); \draw[zazul,line width=.45pt] (4,0) rectangle ++(9,4000);
+  \fill[zverde!30] (22,0) rectangle ++(9,4400); \draw[zverde,line width=.45pt] (22,0) rectangle ++(9,4400);
+  \node[font=\zsf\tiny,text=ztinta] at (8.5,-300) {dólar a 4\,000}; \node[font=\zsf\tiny,text=ztinta] at (26.5,-300) {dólar a 4\,400};
+  \node[font=\zsf\tiny\bfseries,text=zverde,anchor=south] at (26.5,4420) {$+10\,\%$};
+\end{tikzpicture}}{Millones de pesos que recibe un exportador por una venta de $1\,000$ dólares antes y después de que el
+peso se devalúe.}
+
+\begin{ejemplo}{Una misma noticia, tres efectos}
+El dólar pasa de $\$4\,000$ a $\$4\,400$. (a) Una empresa vende $1\,000$ dólares de aguacate. (b) Una droguería compra
+$1\,000$ dólares de un medicamento. (c) Una familia debe $5\,000$ dólares de un crédito. ¿Cómo les afecta?
+
+\solucion El dólar subió $\frac{400}{4\,000} = 10\,\%$. (a) La empresa recibe $4\,400\,000$ pesos en lugar de $4\,000\,000$
+(figura 9.3.2): gana. (b) La droguería paga $400\,000$ pesos más por el mismo lote, y probablemente suba el precio:
+la devaluación alimenta la inflación de costos (sección 9.2). (c) La deuda, en pesos, pasa de $20$ a $22$ millones. Una
+devaluación favorece a quien recibe dólares (exportadores, hoteles con turistas extranjeros, familias con remesas) y perjudica
+a quien los paga (importadores y deudores en dólares). Una revaluación hace lo contrario. \fin
+\end{ejemplo}
+
+\tema{Aranceles y tratados} Un país puede facilitar o dificultar la entrada de productos extranjeros. La herramienta más
+conocida es el arancel.
+
+\begin{definicion}{Arancel, proteccionismo y libre comercio}
+Un \textbf{arancel} es un impuesto que se cobra a un producto cuando entra al país; casi siempre es un porcentaje de su valor.
+El \textbf{proteccionismo} usa aranceles y otras barreras para proteger a los productores nacionales. El \textbf{libre
+comercio} busca reducirlos; un \textbf{tratado de libre comercio} (TLC) es un acuerdo entre países para bajar sus aranceles
+mutuamente.
+\end{definicion}
+
+\begin{ejemplo}{Bicicletas con y sin arancel}
+Una bicicleta importada cuesta $\$800\,000$ en la frontera y una nacional parecida, $\$900\,000$. (a) Con un arancel del
+$20\,\%$, ¿cuál es más barata? (b) ¿Y si un tratado elimina el arancel?
+
+\solucion (a) La importada pasa a costar $800\,000 \cdot 1.20 = \$960\,000$: la nacional es más barata y el fabricante nacional
+vende bien. (b) Sin arancel, la importada cuesta $\$800\,000$, $\$100\,000$ menos que la nacional. Ganan los compradores y los
+importadores; el fabricante nacional debe bajar sus costos, mejorar o arriesgarse a cerrar, y con él sus trabajadores. El
+Estado, además, deja de recaudar el arancel. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar una medida de comercio}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué cambia: entran productos más baratos, salen más fácil, cambia el precio del dólar?
+  \item Haga la tabla de actores: quien compra, quien produce aquí lo mismo, quien exporta, quien importa, quien trabaja en
+    cada sector y el Estado que recauda.
+  \item Para cada actor diga si gana, arriesga o no le cambia nada, y por qué.
+  \item Pregunte por el plazo: lo que se gana o se pierde de inmediato puede no ser lo mismo dentro de diez años.
+\end{enumerate}
+\end{procedimiento}
+
+Desde 1995 la Organización Mundial del Comercio (OMC) reúne a la mayoría de los países para negociar las reglas del comercio y
+resolver disputas, y en 2012 entró en vigor el tratado de libre comercio entre Colombia y Estados Unidos. Los defensores del
+libre comercio destacan los precios más bajos, la variedad de productos y los nuevos mercados para exportar. Sus críticos
+señalan que los sectores que pierden quedan con trabajadores difíciles de reubicar, que se compite con productores que reciben
+subsidios de sus gobiernos y que un país puede quedarse vendiendo solo materias primas. Muchos países combinan las dos
+posturas: abren algunos sectores y protegen otros.
+
+\tema{Más que mercancías} La globalización no es solo comercio. Por las fronteras cruzan también el dinero, las personas, las
+ideas y las reglas.
+
+\begin{definicion}{Dimensiones de la globalización}
+La \textbf{globalización} es la creciente conexión entre los países. Tiene una dimensión \textbf{económica} (comercio,
+\textbf{inversión extranjera directa} ---una empresa de otro país que abre o compra una empresa aquí--- y movimientos de
+capitales), una \textbf{política} (tratados, organismos internacionales, acuerdos sobre derechos humanos o clima), una
+\textbf{cultural} (música, idiomas, costumbres y consumo) y una \textbf{humana} (migraciones y las \textbf{remesas} que los
+migrantes envían a sus familias).
+\end{definicion}
+
+\begin{ejemplo}{¿Qué dimensión es?}
+Clasifique: (a) una empresa extranjera compra una cadena colombiana de supermercados; (b) Colombia firma un acuerdo
+internacional para reducir sus emisiones; (c) en una ciudad colombiana abre un restaurante de comida coreana adaptada al
+gusto local; (d) un enfermero que trabaja en otro país envía dinero cada mes a sus padres.
+
+\solucion (a) Económica: inversión extranjera directa. (b) Política: un acuerdo entre Estados. (c) Cultural; cuando lo global se
+mezcla con lo local se habla de lo \emph{glocal}. (d) Humana y económica: es una remesa, que nace de una migración. \fin
+\end{ejemplo}
+
+\tema{Cadenas globales} Hoy un producto rara vez se hace en un solo país: se diseña en uno, sus piezas se fabrican en otros y
+se arma en un tercero. Eso abarata la producción, pero también hace que un problema lejano se sienta aquí.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    eslabon/.style={draw=#1,fill=#1!12,line width=.5pt,rounded corners=1.5pt,font=\zsf\scriptsize,text=znoche,align=center,text width=18mm,minimum height=11mm}]
+  \node[eslabon=zviol] (a) at (0,0) {Diseño\\\tiny país A};
+  \node[eslabon=zazul] (b) at (26,0) {Materias primas\\\tiny países B y C};
+  \node[eslabon=zverde] (c) at (52,0) {Ensamblaje\\\tiny país D};
+  \node[eslabon=zambar] (d) at (78,0) {Transporte\\\tiny barcos y puertos};
+  \node[eslabon=zcoral] (e) at (104,0) {Venta\\\tiny Colombia};
+  \foreach \x/\y in {a/b,b/c,c/d,d/e}{\draw[ztinta,line width=.6pt,-{Stealth[length=1.6mm]}] (\x.east)--(\y.west);}
+  \draw[zcoral,line width=.8pt] (74,8)--(82,-8) (74,-8)--(82,8);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (78,9) {faltan contenedores};
+  \draw[zcoral,line width=.6pt,-{Stealth[length=1.4mm]},dashed] (82,-7) to[bend right=20] node[font=\zsf\tiny,text=zcoral,below] {el flete se encarece} (102,-7);
+\end{tikzpicture}}{Una cadena global de valor. Si un eslabón falla, el efecto viaja hasta el último: el precio de venta.}
+
+\begin{ejemplo}{El juguete de diciembre}
+Por un problema en los puertos de Asia escasean los contenedores y el flete de un contenedor se triplica. Un importador de
+juguetes trae a Colombia un contenedor con $5\,000$ juguetes; el flete pasa de $3\,000$ a $9\,000$ dólares. Con el dólar a
+$\$4\,000$, ¿cuánto sube el costo de cada juguete por el flete?
+
+\solucion El flete sube $6\,000$ dólares, es decir, $6\,000 \cdot 4\,000 = \$24\,000\,000$. Repartido entre $5\,000$ juguetes
+son $\$4\,800$ más por unidad. Ningún juguetero colombiano hizo nada distinto, pero el precio de diciembre sube: es una
+disminución de la oferta (sección 9.1) que nació a miles de kilómetros (figura 9.3.3). \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La globalización no es nueva: las rutas de la seda o el comercio atlántico unían continentes hace siglos. Lo nuevo es
+    la velocidad y la escala, gracias al contenedor, a internet y a la baja de los aranceles.
+  \item Los países no participan con el mismo peso: los más grandes ponen buena parte de las reglas, y los pequeños dependen
+    más de lo que pase afuera.
+  \item Los problemas también se globalizan: crisis financieras, epidemias y daños ambientales cruzan fronteras, y por eso
+    exigen acuerdos entre países.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Si el peso colombiano se devalúa fuertemente frente al dólar, ¿quién tiene más razones para preocuparse?
+\par\vspace{2mm}
+\opc{A}{Una empresa que exporta café.}
+\opc{B}{Un hotel que recibe sobre todo turistas extranjeros.}
+\opc{C}{Una familia que tiene una deuda en dólares.}
+\opc{D}{Una persona que recibe remesas en dólares.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Su deuda está en dólares y cada dólar cuesta ahora más pesos: debe pagar más.}
+\trampa{zcoral}{\textbf{A}: el exportador recibe dólares, y cada uno se cambia por más pesos.}
+\trampa{zcoral}{\textbf{B}: para el turista extranjero el país se vuelve más barato; pueden llegar más.}
+\trampa{zcoral}{\textbf{D}: las remesas en dólares rinden más pesos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga qué es cada caso para Colombia: exportación, importación, remesa o inversión extranjera directa.}
+\begin{probs}
+  \item Una empresa del Huila vende café especial a un tostador de Japón. \res{Exportación.}
+  \item Una cadena de almacenes compra televisores fabricados en Corea. \res{Importación.}
+  \item Una colombiana que trabaja en España envía dinero a su madre en Pereira. \res{Remesa.}
+  \item Una empresa extranjera construye un centro de distribución en Cundinamarca. \res{Inversión extranjera directa.}
+\end{probs}
+\grupo{En los problemas 5 a 7 calcule.}
+\begin{probs}
+  \item Un país exportó $3\,800$ millones de dólares e importó $4\,500$ millones. ¿Cuál es su balanza comercial? \res{Déficit de $700$ millones de dólares.}
+  \item El dólar baja de $\$4\,200$ a $\$3\,900$. ¿El peso se devaluó o se revaluó? ¿Cuántos pesos menos recibe un exportador por $1\,000$ dólares? \res{Se revaluó; recibe $\$300\,000$ menos ($3\,900\,000$ en lugar de $4\,200\,000$).}
+  \item Una lavadora importada cuesta $\$1\,500\,000$ en la frontera y paga un arancel del $10\,\%$. Una nacional cuesta $\$1\,600\,000$. ¿Cuál es más barata con el arancel y cuál sin él? \res{Con arancel la importada cuesta $\$1\,650\,000$: es más barata la nacional. Sin arancel, la importada ($\$1\,500\,000$).}
+\end{probs}
+\grupo{En los problemas 8 y 9 use los datos: en un día, un trabajador del país P hace $10$ camisas o $5$ mesas; uno del país Q, $4$ camisas o $4$ mesas.}
+\begin{probs}
+  \item ¿Cuál es el costo de oportunidad de una mesa en cada país? ¿Quién tiene ventaja comparativa en mesas? \res{En P, $2$ camisas; en Q, $1$ camisa. Q tiene ventaja comparativa en mesas.}
+  \item ¿Tiene P ventaja absoluta en los dos bienes? ¿Le conviene, aun así, comerciar con Q? \res{Sí tiene ventaja absoluta en los dos; aun así le conviene especializarse en camisas y comprar mesas a Q.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Dos opiniones sobre la ropa importada}{Texto original}
+\textbf{«Nos quieren cerrar el taller».} Tengo un taller de confección con cuarenta trabajadoras, casi todas madres cabeza de
+familia del barrio. Si el gobierno elimina el arancel a la ropa importada, van a llegar camisas a un precio que yo no alcanzo
+ni a pagar en tela. No es que trabajemos mal: es que competimos con fábricas enormes que pagan salarios
+bajísimos.\linelabel{ecoSalarios} Pido que la rebaja sea gradual y que nos ayuden a modernizarnos. \emph{---Dueña de un taller
+de confección.}
+
+\textbf{«La ropa también es comida».} Una familia pobre gasta en vestir a sus hijos una parte de su ingreso mucho mayor que una
+familia rica. Cada peso de arancel lo pagan, al final, los que compran. Bajar el arancel es como subirles un poco el sueldo a
+millones de hogares.\linelabel{ecoSueldo} Además, la competencia obliga a los talleres a mejorar el diseño y la
+calidad. \emph{---Vocero de una asociación de consumidores.}
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 10 a 13 use las dos opiniones.}
+\begin{probs}
+  \item ¿Qué interés defiende cada autor? \res{La dueña, el de los productores y trabajadores nacionales de ropa; el vocero, el de los compradores, sobre todo los de menos ingresos.}
+  \item ¿Por qué dice el vocero que bajar el arancel es «como subirles el sueldo» (\renglon{ecoSueldo})? Use el vocabulario de la sección 9.2. \res{Porque con la ropa más barata el mismo ingreso alcanza para más: sube el ingreso real.}
+  \item ¿Qué propuesta hace la dueña para reducir el daño sin negarse del todo a la rebaja? \res{Que la rebaja sea gradual y que haya apoyo para modernizar los talleres.}
+  \item Nombre un actor que no aparece en ninguna de las dos opiniones y que también se vería afectado. \res{Por ejemplo, los importadores de ropa (ganan) o el Estado, que deja de recaudar el arancel.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Colombia elimina el arancel a los tractores importados, que aquí no se fabrican. Quien más se beneficia de forma directa es
+    \abcd{un agricultor que necesita comprar un tractor}{un fabricante nacional de tractores}{el Estado, que recauda más}{un exportador de flores}
+    \res{A. Paga menos por la máquina; no hay fabricante nacional que pierda, y el Estado recauda menos.}
+  \item Que un problema en los puertos de otro continente encarezca los juguetes en Colombia es un ejemplo de
+    \abcd{ventaja comparativa}{interdependencia en una cadena global}{proteccionismo}{revaluación del peso}
+    \res{B. Un eslabón lejano de la cadena falla y el efecto llega al precio de venta aquí.}
+  \item La afirmación «dos países pueden ganar con el comercio aunque uno produzca todo mejor» corresponde a la idea de
+    \abcd{ventaja absoluta}{balanza comercial}{ventaja comparativa}{arancel}
+    \res{C. Lo que decide es el costo de oportunidad, no quién produce más.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un país que solo exporta un producto, por ejemplo petróleo, es más vulnerable a lo que pasa en el mundo? \res{Porque si baja el precio internacional de ese producto caen de golpe sus ingresos por exportaciones, el valor del peso y los recursos del Estado.}
+  \item Dé un ejemplo de algo cultural que haya llegado a su municipio desde otro país y se haya mezclado con lo local.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Una helada daña los cultivos de fresa. ¿Qué curva cambia y qué pasa con el precio y la cantidad de fresas? \resp{Disminuye la oferta: el precio sube y la cantidad baja.}
+  \item Bajan los salarios de una ciudad y la gente sale menos a restaurantes. ¿Qué pasa con el precio de un almuerzo? \resp{Disminuye la demanda: el precio y la cantidad bajan.}
+  \item En un mercado, a $\$8\,000$ se piden $300$ unidades y se ofrecen $500$. ¿Hay escasez o excedente? ¿Hacia dónde tiende el precio? \resp{Excedente de $200$; el precio tiende a bajar.}
+  \item Un impuesto de $\$20\,000$ al año para cada persona, gane lo que gane, ¿es progresivo o regresivo? \resp{Regresivo: pesa más, en proporción, a quien gana menos.}
+  \item Con un impuesto que cobra $0\,\%$ hasta $2$ millones y $15\,\%$ por lo que pase de $2$ millones, ¿cuánto paga quien gana $6$ millones? \resp{$0.15 \cdot 4 = 0.6$ millones, el $10\,\%$ de su ingreso.}
+  \item Varias farmacéuticas acuerdan en secreto no vender un medicamento por debajo de cierto precio. ¿Qué es? \resp{Un cartel.}
+  \item El IPC pasó de $150$ a $159$. ¿Cuál fue la inflación? \resp{$\frac{9}{150} = 6\,\%$.}
+  \item Un sueldo sube un $4\,\%$ en un año con inflación del $7\,\%$. ¿Qué pasó con el salario real? \resp{Bajó: $\frac{1.04}{1.07} - 1 \approx -2.8\,\%$.}
+  \item En un pueblo hay $9\,000$ ocupados, $1\,000$ desocupados y $6\,000$ personas fuera de la fuerza de trabajo. Halle la tasa de desempleo y la de participación. \resp{$\frac{1\,000}{10\,000} = 10\,\%$ y $\frac{10\,000}{16\,000} = 62.5\,\%$.}
+  \item ¿Por qué puede bajar la tasa de desempleo sin que haya más personas trabajando? \resp{Porque si algunos desocupados dejan de buscar, salen de la fuerza de trabajo y dejan de contarse.}
+  \item Un hogar de tres personas gana $\$1\,350\,000$ y la línea de pobreza es $\$500\,000$ por persona. ¿Es pobre? \resp{Sí: $1\,350\,000 \div 3 = \$450\,000$, menos que la línea.}
+  \item ¿Qué indica un coeficiente de Gini de $0$? \resp{Que todos reciben exactamente el mismo ingreso.}
+  \item El dólar sube de $\$3\,800$ a $\$4\,180$. ¿En qué porcentaje subió? ¿Le conviene a un exportador? \resp{$\frac{380}{3\,800} = 10\,\%$; sí, recibe más pesos por cada dólar.}
+  \item Un queso importado cuesta $\$20\,000$ en la frontera con un arancel del $25\,\%$. ¿Cuánto cuesta con el arancel? ¿Quién pierde si se elimina? \resp{$\$25\,000$; arriesgan los productores nacionales de queso, y el Estado deja de recaudar.}
+  \item En un día, A hace $8$ kilos de queso o $4$ chaquetas y B, $3$ kilos o $3$ chaquetas. ¿Quién tiene ventaja comparativa en chaquetas? \resp{B: una chaqueta le cuesta $1$ kilo de queso; a A le cuesta $2$.}
+  \item Clasifique la dimensión de la globalización: un concierto de un artista coreano transmitido en vivo en Colombia. \resp{Cultural.}
+\end{probs}
+\end{problemas}

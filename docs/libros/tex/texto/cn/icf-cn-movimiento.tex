@@ -1,0 +1,1048 @@
+% Capítulo «Movimiento y fuerzas» (mundo icf-cn-movimiento de la app). Libro 4, Ciencias Naturales.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Movimiento\\y fuerzas}{%
+  \lista{3.1}{Posición, velocidad y aceleración}
+  \lista{3.2}{Fuerzas y equilibrio}
+  \lista{3.3}{Gravedad}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % bola fotografiada cada segundo: cada vez avanza más
+    \draw[zlinea,line width=.5pt] (0,38.9)--(82,38.9);
+    \foreach \t in {0,...,6}{\pgfmathsetmacro{\xx}{2+2.1*\t*\t}\fill[zazul!25] (\xx,40) circle (1.05); \draw[zazul,line width=.5pt] (\xx,40) circle (1.05);}
+    \node[font=\zsf\scriptsize,text=zgris,anchor=west] at (0,46) {una foto cada segundo};
+    % gráfica posición-tiempo con su tangente
+    \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(0,31); \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(56,0);
+    \node[font=\zsf\tiny,text=zgris,anchor=north] at (54,-.5) {$t$}; \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,30) {$x$};
+    \draw[zazul,line width=1pt] plot[smooth,domain=0:50,samples=40] (\x,{0.011*\x*\x});
+    \draw[zcoral,line width=.7pt,dashed] (18,-1.98)--(50,22.66);
+    \fill[zcoral] (34,12.72) circle (1);
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=north west,align=left] at (35,10) {la inclinación\\es la velocidad};
+    % caja con dos fuerzas
+    \fill[zambar!25] (63,4) rectangle (75,16); \draw[zambar,line width=.6pt] (63,4) rectangle (75,16);
+    \draw[ztinta,line width=.5pt] (58,4)--(82,4);
+    \draw[zverde,line width=1.1pt,-{Stealth[length=2.2mm]}] (75,10)--(84,10);
+    \draw[zcoral,line width=1.1pt,-{Stealth[length=2.2mm]}] (63,10)--(58,10);
+    \node[font=\zsf\scriptsize,text=znoche] at (69,21) {$F_{\text{neta}} = m\,a$};
+  \end{tikzpicture}}{%
+  Todo se mueve: el bus que arranca en el paradero, la pelota que cae desde un balcón, la Luna que da vueltas alrededor de
+  la Tierra. Este capítulo trata de cómo describir esos movimientos con números y de qué los causa.
+
+  Primero aprenderá el lenguaje del movimiento: posición, desplazamiento, velocidad y aceleración, y a leerlos en tablas y en
+  dos gráficas que el examen usa todo el tiempo, la de posición contra tiempo y la de velocidad contra tiempo. Después verá
+  las tres leyes de Newton, que responden por qué un objeto cambia su movimiento, y aprenderá a separar dos ideas que se
+  confunden mucho: el equilibrio y el par de acción y reacción. Al final estudiará la gravedad: por qué todo cae igual en el
+  vacío, en qué se diferencian la masa y el peso, y por qué un satélite no se viene al suelo.
+
+  En el examen estas preguntas casi nunca piden fórmulas largas. Piden \emph{leer bien} una gráfica o una tabla de un
+  experimento, reconocer qué fuerzas actúan sobre un cuerpo y decidir qué conclusión se sigue de los datos. Por eso cada idea
+  viene con su porqué, sus unidades del Sistema Internacional y las trampas típicas.}
+
+% =====================================================================
+\seccion{Posición, velocidad y aceleración}
+\begin{entrada}
+\begin{repaso}
+  \item Números con signo en la recta: $-3 < 2$.
+  \item Despejar una letra en una fórmula: si $d = v\,t$, entonces $t = d/v$.
+  \item Equivalencias: $1\ \text{km} = 1\,000\ \text{m}$ y $1\ \text{h} = 60\ \text{min} = 3\,600\ \text{s}$.
+  \item Área de un rectángulo y de un triángulo.
+\end{repaso}
+\introduccion Dos amigas salen a la misma hora de la casa de una de ellas y llegan juntas al colegio, a $1.8$~km. Una camina
+todo el trayecto a paso parejo; la otra va despacio, se detiene a comprar un jugo y al final corre. ¿Se movieron igual? En un
+sentido sí: salieron del mismo punto, llegaron al mismo punto y tardaron lo mismo. En otro, no. Para decir con precisión en qué
+se parecen y en qué se diferencian dos movimientos hacen falta unas pocas magnitudes bien definidas. Esta sección las
+construye.
+\begin{center}\itshape ¿Cómo se describe un movimiento con números?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.1 de Ciencias Naturales. En la app lees tablas de posición, inclinas gráficas y armas la aceleración con
+fichas; aquí están las definiciones con unidades, las ecuaciones del movimiento y la lectura de áreas.}
+
+\tema{Dónde está: la posición} Decir «el perro está a $5$~m» no basta: hay que decir \emph{a $5$~m de qué} y \emph{hacia qué
+lado}. Por eso todo movimiento se describe desde un \textbf{sistema de referencia}: un punto que se toma como origen, una
+dirección que se toma como positiva y un reloj.
+
+\begin{definicion}{Posición, desplazamiento y distancia recorrida}
+La \textbf{posición} $x$ de un objeto que se mueve en línea recta es el número, con signo, que dice dónde está respecto al
+origen; en el Sistema Internacional (SI) se mide en metros (m). Si el objeto pasa de la posición $x_i$ a la posición $x_f$, su
+\textbf{desplazamiento} es
+\[ \Delta x = x_f - x_i . \]
+La \textbf{distancia recorrida} es la longitud total del camino que hizo, sin importar el sentido; nunca es negativa.
+\end{definicion}
+
+La letra griega $\Delta$ (delta) se lee «cambio de»: $\Delta x$ es el cambio de posición. El desplazamiento solo mira el
+principio y el final; la distancia recorrida cuenta cada metro del viaje, también los de ida y vuelta.
+
+\figmargen{\begin{tikzpicture}[x=2.4mm,y=1mm]
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.5mm]}] (-1,0)--(16.5,0);
+  \foreach \t in {0,2,...,16}{\draw[ztinta,line width=.4pt] (\t,-.8)--(\t,.8); \node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (16.6,0) {$x$ (m)};
+  \fill[zambar] (0,0) circle (.9mm); \node[font=\zsf\tiny,text=zambar,anchor=south] at (0,1.5) {poste};
+  \draw[zazul,line width=.7pt,-{Stealth[length=1.6mm]}] (2,5)--(14,5); \node[font=\zsf\tiny,text=zazul,anchor=south] at (8,5.4) {ida: $12$ m};
+  \draw[zcoral,line width=.7pt,-{Stealth[length=1.6mm]}] (14,10)--(6,10); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (10,10.4) {vuelta: $8$ m};
+  \draw[zverde,line width=1pt,-{Stealth[length=1.8mm]}] (2,-7)--(6,-7); \node[font=\zsf\tiny,text=zverde,anchor=west] at (6.4,-7) {$\Delta x = +4$ m};
+\end{tikzpicture}}{El perro del ejemplo 1: recorre $20$~m, pero queda solo $4$~m más allá de donde salió.}
+
+\begin{ejemplo}{Ir y volver}
+Un perro corre por un andén recto. Se toma como origen un poste y como sentido positivo el que va hacia la esquina. El perro
+sale de $x = 2$~m, corre hasta $x = 14$~m y regresa hasta $x = 6$~m (figura 3.1.1). Halle su desplazamiento y la distancia que
+recorrió.
+
+\solucion El desplazamiento solo usa la posición inicial y la final:
+\[ \Delta x = x_f - x_i = 6\ \text{m} - 2\ \text{m} = +4\ \text{m}. \]
+El signo $+$ dice que terminó del lado de la esquina. La distancia recorrida suma los dos tramos: $12$~m de ida
+($14 - 2$) y $8$~m de vuelta ($14 - 6$), en total $20$~m. Las dos cantidades responden preguntas distintas: «¿dónde quedó?»
+y «¿cuánto corrió?». \fin
+\end{ejemplo}
+
+\tema{Qué tan rápido: velocidad y rapidez} La rapidez dice cuánto camino se hace en cada unidad de tiempo; la velocidad dice,
+además, hacia dónde. Las dos se calculan como un cociente: algo que cambió entre el tiempo que tardó en cambiar.
+
+\begin{definicion}{Velocidad media y rapidez media}
+Si un objeto tiene un desplazamiento $\Delta x$ en un intervalo de tiempo $\Delta t$, su \textbf{velocidad media} es
+\[ \bar{v} = \frac{\Delta x}{\Delta t}, \qquad\text{y su}\qquad \textbf{rapidez media} = \frac{\text{distancia recorrida}}{\Delta t}. \]
+En el SI ambas se miden en metros por segundo (m/s). La velocidad lleva signo (el sentido del movimiento); la rapidez no.
+\end{definicion}
+
+En la carretera se usa el kilómetro por hora. Como $1$~km/h $= \frac{1\,000\ \text{m}}{3\,600\ \text{s}}$, para pasar de km/h a
+m/s se divide entre $3.6$, y para volver se multiplica por $3.6$: $72$~km/h $= 72 \div 3.6 = 20$~m/s, y
+$15$~m/s $= 15 \cdot 3.6 = 54$~km/h. El velocímetro de un carro marca la \emph{rapidez instantánea}: la de ese momento, no la
+de todo el viaje.
+
+\begin{ejemplo}{La media mira el viaje completo}
+El perro del ejemplo 1 tardó $10$~s en todo su recorrido. Halle su velocidad media y su rapidez media.
+
+\solucion Con los datos del ejemplo 1,
+\[ \bar{v} = \frac{\anotab{desplazamiento}{+4\ \text{m}}}{10\ \text{s}} = +0.4\ \text{m/s},
+   \qquad \text{rapidez media} = \frac{\anotab{distancia}{20\ \text{m}}}{10\ \text{s}} = 2\ \text{m/s}. \]
+La rapidez media es cinco veces mayor: el perro corrió bastante, pero ganó poco terreno. Si hubiera vuelto al poste, su
+velocidad media sería cero aunque hubiera corrido mucho. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La velocidad media no es el promedio de las velocidades}
+Un bus recorre $90$~km a $60$~km/h y luego otros $90$~km a $90$~km/h, siempre en el mismo sentido. ¿Cuál fue su velocidad
+media en los $180$~km?
+
+\solucion Primero los tiempos: $t_1 = \frac{90}{60} = 1.5$~h y $t_2 = \frac{90}{90} = 1$~h. Por la definición 3.1.2,
+\[ \bar{v} = \frac{180\ \text{km}}{1.5\ \text{h} + 1\ \text{h}} = \frac{180}{2.5} = 72\ \text{km/h}. \]
+No es $75$~km/h, el punto medio entre $60$ y $90$: el bus pasó más \emph{tiempo} en el tramo lento, y ese tramo pesa más en la
+media. La media es siempre «total entre total». \fin
+\end{ejemplo}
+
+\tema{La gráfica de posición contra tiempo} Si se anota la posición en varios instantes y se dibujan los puntos, con el tiempo
+en el eje horizontal y la posición en el vertical, se obtiene la gráfica $x$--$t$. Su forma cuenta el viaje: un tramo que sube
+es un avance, uno horizontal es estar quieto y uno que baja es devolverse.
+
+\begin{propiedad}{La inclinación es la velocidad}
+En una gráfica de posición contra tiempo, la \textbf{pendiente} de un tramo recto,
+\[ \text{pendiente} = \frac{\text{cambio vertical}}{\text{cambio horizontal}} = \frac{\Delta x}{\Delta t}, \]
+es la velocidad en ese tramo. Tramo recto: velocidad constante. Tramo horizontal: velocidad cero. Tramo que baja: velocidad
+negativa. Cuanto más empinado, mayor la rapidez.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=3.5mm,y=2mm]
+  \foreach \v in {0,3,6,9,12}{\draw[zlinea,line width=.3pt] (0,\v)--(10.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.2,\v) {\v};}
+  \foreach \t in {0,2,...,10}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.3) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(10.5,0); \draw[ztinta,line width=.5pt] (0,0)--(0,13.5);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,13.5) {$x$ (m)}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (9,-2.8) {$t$ (s)};
+  \draw[zazul,line width=1pt] (0,0)--(4,12); \draw[zambar,line width=1pt] (4,12)--(7,12); \draw[zcoral,line width=1pt] (7,12)--(10,3);
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (1.7,7) {$+3$ m/s};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (5.5,12.2) {quieto};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (8.6,8.4) {$-3$ m/s};
+\end{tikzpicture}}{Tres tramos: avanza, se queda quieto y se devuelve. La pendiente de cada uno es su velocidad.}
+
+\begin{ejemplo}{Leer un viaje en la gráfica}
+La figura 3.1.2 muestra la posición de un patinador sobre una pista recta. Halle su velocidad en cada tramo, su desplazamiento
+total y la distancia que recorrió en los $10$~s.
+
+\solucion De $0$ a $4$~s la posición pasa de $0$ a $12$~m: $v = \frac{12 - 0}{4 - 0} = 3$~m/s. De $4$ a $7$~s la posición
+sigue en $12$~m: $v = 0$, está quieto. De $7$ a $10$~s pasa de $12$ a $3$~m:
+\[ v = \frac{3 - 12}{10 - 7} = \frac{-9\ \text{m}}{3\ \text{s}} = -3\ \text{m/s}, \]
+se devuelve con la misma rapidez con que avanzó. El desplazamiento total es $3 - 0 = 3$~m y la distancia recorrida es
+$12 + 9 = 21$~m. Observe que el tramo quieto \emph{no} es el más bajo de la gráfica: es el horizontal. \fin
+\end{ejemplo}
+
+\tema{Cambiar de velocidad: la aceleración} Un carro que arranca, uno que frena y uno que toma una curva cambian su velocidad.
+La magnitud que mide qué tan rápido cambia la velocidad es la aceleración.
+
+\begin{definicion}{Aceleración media}
+Si la velocidad de un objeto pasa de $v_i$ a $v_f$ en un intervalo $\Delta t$, su \textbf{aceleración media} es
+\[ a = \frac{\Delta v}{\Delta t} = \frac{v_f - v_i}{\Delta t}. \]
+En el SI se mide en $\text{m/s}^2$ («metros por segundo, cada segundo»): una aceleración de $3\ \text{m/s}^2$ quiere decir que
+la velocidad cambia $3$~m/s en cada segundo.
+\end{definicion}
+
+\begin{ejemplo}{Ganar y perder rapidez}
+(a) Una moto pasa de $4$~m/s a $22$~m/s en $6$~s. (b) Un carro que va a $25$~m/s frena hasta detenerse en $5$~s. Halle la
+aceleración en cada caso.
+
+\solucion (a) $a = \frac{22 - 4}{6} = \frac{18}{6} = +3\ \text{m/s}^2$: cada segundo la moto va $3$~m/s más rápido.
+(b) $a = \frac{0 - 25}{5} = -5\ \text{m/s}^2$: cada segundo el carro va $5$~m/s más despacio. El signo menos, con el carro
+moviéndose en sentido positivo, quiere decir que frena. En física, frenar también es acelerar: la velocidad cambia. \fin
+\end{ejemplo}
+
+Una regla útil para el signo: si la velocidad y la aceleración tienen el \emph{mismo} signo, el objeto gana rapidez; si tienen
+signos \emph{contrarios}, la pierde.
+
+\tema{Las ecuaciones del movimiento} Dos casos aparecen una y otra vez. En el \textbf{movimiento rectilíneo uniforme} (MRU) la
+velocidad no cambia. En el \textbf{movimiento uniformemente acelerado} (MUA) la aceleración no cambia, y la velocidad crece
+(o decrece) lo mismo en cada segundo.
+
+\begin{propiedad}{Ecuaciones del MRU y del MUA}
+Si en $t = 0$ el objeto está en $x_0$ con velocidad $v_0$:
+\begin{align*}
+\text{MRU } (a = 0):&\qquad x = x_0 + v\,t \\
+\text{MUA } (a \text{ constante}):&\qquad v = v_0 + a\,t, \qquad x = x_0 + v_0\,t + \tfrac{1}{2}\,a\,t^2, \\
+&\qquad v^2 = v_0^2 + 2a\,(x - x_0)
+\end{align*}
+En el MUA la velocidad media es el promedio de la inicial y la final: $\bar{v} = \frac{v_0 + v}{2}$.
+\end{propiedad}
+
+\begin{ejemplo}{¿Cuánto recorre mientras acelera?}
+Halle la distancia que recorren la moto y el carro del ejemplo 5 mientras cambian su velocidad.
+
+\solucion \textit{La moto.} Con $v_0 = 4$~m/s, $a = 3\ \text{m/s}^2$ y $t = 6$~s,
+\[ x - x_0 = \anota{con su velocidad inicial}{4(6)} + \anota{lo que gana al acelerar}{\tfrac{1}{2}(3)(6)^2} = 24 + 54 = 78\ \text{m}. \]
+Compruebe con la velocidad media: $\frac{4 + 22}{2} = 13$~m/s durante $6$~s son $78$~m. \textit{El carro.} Su velocidad media
+mientras frena es $\frac{25 + 0}{2} = 12.5$~m/s, y en $5$~s recorre $12.5 \cdot 5 = 62.5$~m. Por eso los carros necesitan
+tanta distancia para detenerse. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=8mm,y=14mm]
+  \foreach \v in {0,0.4,0.8,1.2,1.6}{\draw[zlinea,line width=.3pt] (0,\v)--(4.2,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.05,\v) {\v};}
+  \foreach \t in {0,...,4}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.03) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(4.3,0); \draw[ztinta,line width=.5pt] (0,0)--(0,1.75);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,1.75) {$x$ (m)}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (3.6,-.2) {$t$ (s)};
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:4,samples=30] (\x,{0.1*\x*\x});
+  \foreach \t in {0,...,4}{\fill[white] (\t,{0.1*\t*\t}) circle (1.2pt); \draw[zazul,line width=.6pt] (\t,{0.1*\t*\t}) circle (1.2pt);}
+  \foreach \a/\b/\l in {1/2/0.3,2/3/0.5,3/4/0.7}{\draw[zcoral,line width=.5pt] (\b,{0.1*\a*\a})--(\b,{0.1*\b*\b}); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (\b,{0.05*(\a*\a+\b*\b)}) {\l};}
+\end{tikzpicture}}{La bola del ejemplo 7. La curva se empina cada vez más: en cada segundo avanza $0.2$~m más que en el anterior.}
+
+\begin{ejemplo}{Un experimento con una bola en un riel}
+En el laboratorio se suelta una bola desde el reposo en un riel inclinado y un sensor registra su posición cada segundo.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|ccccc@{}}\toprule
+Tiempo $t$ (s) & 0 & 1 & 2 & 3 & 4 \\ \midrule
+Posición $x$ (m) & 0.00 & 0.10 & 0.40 & 0.90 & 1.60 \\
+Avance en ese segundo (m) & --- & 0.10 & 0.30 & 0.50 & 0.70 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué tipo de movimiento tiene la bola? (b) Halle su aceleración. (c) ¿Qué variables se debieron mantener fijas, y qué
+\emph{no} permiten concluir estos datos?
+
+\solucion (a) Los avances crecen siempre lo mismo, $0.20$~m de un segundo al siguiente: la velocidad aumenta parejo, es un MUA
+(figura 3.1.3). (b) Como sale del reposo, $x = \tfrac{1}{2}\,a\,t^2$. Con $t = 4$~s y $x = 1.60$~m,
+\[ 1.60 = \tfrac{1}{2}\,a\,(4)^2 = 8a \qquad\Longrightarrow\qquad a = 0.20\ \text{m/s}^2. \]
+Los demás datos dan lo mismo; por ejemplo, $\tfrac{1}{2}(0.20)(3)^2 = 0.90$~m. (c) La variable independiente es el tiempo y la
+dependiente, la posición; deben quedar fijas la inclinación del riel, la bola y el punto de salida. Con una sola bola y una sola
+inclinación, los datos no dicen nada sobre cómo influiría la masa de la bola o la inclinación: para eso habría que cambiar una
+de ellas, y solo una, y repetir. \fin
+\end{ejemplo}
+
+\tema{La gráfica de velocidad contra tiempo} Es la gráfica que más se confunde con la anterior. Aquí el eje vertical es la
+velocidad: un tramo horizontal ya no es estar quieto, es ir \emph{siempre con la misma velocidad}. Estar quieto es estar sobre
+el eje, en $v = 0$.
+
+\begin{propiedad}{Pendiente y área en la gráfica $v$--$t$}
+En una gráfica de velocidad contra tiempo:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item la \textbf{pendiente} de un tramo es la aceleración;
+  \item el \textbf{área} entre la gráfica y el eje del tiempo es el desplazamiento (cuenta negativa si queda bajo el eje).
+\end{itemize}
+\end{propiedad}
+
+La razón del área es sencilla: en un tramo de velocidad constante, $\Delta x = v\,\Delta t$, que es base por altura de un
+rectángulo. Si la velocidad cambia parejo, el área es la de un triángulo o un trapecio, y la cuenta coincide con la velocidad
+media por el tiempo.
+
+\begin{ejemplo}{El viaje de un tren entre dos estaciones}
+Un tren sale del reposo y llega a $12$~m/s en $8$~s; sigue a $12$~m/s durante $20$~s y luego frena hasta detenerse en $6$~s
+(figura 3.1.4). Halle la aceleración en cada tramo y la distancia entre las estaciones.
+
+\solucion Las pendientes dan las aceleraciones: $\frac{12}{8} = 1.5\ \text{m/s}^2$, luego $0$, y al final
+$\frac{0 - 12}{6} = -2\ \text{m/s}^2$. Las áreas dan las distancias:
+\[ \anotab{triángulo}{\tfrac{1}{2}(8)(12)} + \anotab{rectángulo}{(20)(12)} + \anotab{triángulo}{\tfrac{1}{2}(6)(12)}
+   = 48 + 240 + 36 = 324\ \text{m}. \]
+La velocidad media del viaje es $\frac{324\ \text{m}}{34\ \text{s}} \approx 9.5$~m/s, menor que los $12$~m/s del tramo
+central, porque arrancar y frenar toman tiempo. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=3mm,y=3mm]
+  \fill[zazul!20] (0,0)--(8,12)--(8,0)--cycle; \fill[zverde!20] (8,0) rectangle (28,12); \fill[zambar!25] (28,0)--(28,12)--(34,0)--cycle;
+  \foreach \v in {0,4,8,12}{\draw[zlinea,line width=.3pt] (0,\v)--(36,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \foreach \t in {0,8,28,34}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.3) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(36.5,0); \draw[ztinta,line width=.5pt] (0,0)--(0,14);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,14) {$v$ (m/s)}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (36.6,0) {$t$ (s)};
+  \draw[znoche,line width=1pt] (0,0)--(8,12)--(28,12)--(34,0);
+  \node[font=\zsf\scriptsize,text=zazul] at (5.6,4) {$48$ m};
+  \node[font=\zsf\scriptsize,text=zverde!80!black] at (18,6) {$20 \times 12 = 240$ m};
+  \node[font=\zsf\scriptsize,text=zambar!80!black] at (30,4) {$36$ m};
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (3.6,7) {$a = 1.5\ \text{m/s}^2$};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=west] at (31.6,7) {$a = -2\ \text{m/s}^2$};
+\end{tikzpicture}}{Gráfica de velocidad del tren del ejemplo 8. La pendiente de cada tramo es la aceleración y el área bajo la
+línea es la distancia: en total, $324$~m.}
+
+\begin{procedimiento}{Cómo leer una gráfica de movimiento}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el eje vertical antes que nada: ¿es posición (m) o velocidad (m/s)?
+  \item En posición: horizontal es quieto, la pendiente es la velocidad y un cruce de dos líneas es estar en el mismo lugar.
+  \item En velocidad: horizontal es velocidad constante, quieto es $v = 0$, la pendiente es la aceleración y el área es el
+    desplazamiento; un cruce es tener la misma velocidad.
+  \item Revise las unidades y la escala de cada eje antes de calcular.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una aceleración negativa no siempre significa frenar. Si el objeto se mueve en sentido negativo y su aceleración también
+    es negativa, gana rapidez.
+  \item Un objeto puede tener velocidad cero y aceleración distinta de cero: una pelota lanzada hacia arriba, en el punto más
+    alto, está quieta un instante pero su velocidad sigue cambiando (sección 3.3).
+  \item En un MUA que sale del reposo, los avances en segundos sucesivos crecen como los impares $1, 3, 5, 7, \dots$ veces el
+    primero. En el ejemplo 7: $0.1$, $0.3$, $0.5$, $0.7$~m.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+La gráfica de velocidad contra tiempo de un carro es una línea horizontal en $20$~m/s entre $t = 0$ y $t = 10$~s. Es correcto
+afirmar que en esos $10$~s el carro
+\par\vspace{2mm}
+\opc{A}{recorrió $200$~m.}
+\opc{B}{estuvo quieto.}
+\opc{C}{tuvo una aceleración de $2\ \text{m/s}^2$.}
+\opc{D}{recorrió $20$~m.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El área bajo la línea es un rectángulo de $10$~s por $20$~m/s: $200$~m.}
+\trampa{zcoral}{\textbf{B} lee la gráfica como si fuera de posición. En una de velocidad, horizontal es ir parejo.}
+\trampa{zcoral}{\textbf{C} divide $20$ entre $10$, pero la velocidad no cambió: la pendiente es cero y $a = 0$.}
+\trampa{zcoral}{\textbf{D} toma el valor de la velocidad como si fuera la distancia.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 cambie de unidades o calcule la rapidez.}
+\begin{probs}
+  \item Exprese $54$~km/h en m/s. \res{$54 \div 3.6 = 15$~m/s.}
+  \item Exprese $25$~m/s en km/h. \res{$25 \cdot 3.6 = 90$~km/h.}
+  \item Un ciclista recorre $1.2$~km en $4$~min. ¿Cuál es su rapidez media en m/s? \res{$1\,200\ \text{m} \div 240\ \text{s} = 5$~m/s.}
+  \item El sonido viaja en el aire a unos $340$~m/s. ¿Cuánto es eso en km/h? \res{$340 \cdot 3.6 = 1\,224$~km/h.}
+\end{probs}
+\grupo{En los problemas 5 a 8 una hormiga camina sobre una regla: sale de la marca de $3$~cm, llega a la de $18$~cm y vuelve a la de $10$~cm. Todo tarda $5$~s.}
+\begin{probs}
+  \item Halle su desplazamiento. \res{$10 - 3 = +7$~cm.}
+  \item Halle la distancia recorrida. \res{$15 + 8 = 23$~cm.}
+  \item Halle su velocidad media. \res{$7 \div 5 = 1.4$~cm/s.}
+  \item Halle su rapidez media. \res{$23 \div 5 = 4.6$~cm/s.}
+\end{probs}
+\grupo{En los problemas 9 a 14 use la gráfica: posición de un robot sobre un riel.}
+{\centering\begin{tikzpicture}[x=5mm,y=1.6mm]
+  \foreach \v in {-8,-4,0,4,8}{\draw[zlinea,line width=.3pt] (0,\v)--(9.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \t in {0,...,9}{\draw[zlinea,line width=.2pt] (\t,-8)--(\t,8); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-8.3) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(9.5,0);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,8.3) {$x$ (m)}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (9.5,-8) {$t$ (s)};
+  \draw[zazul,line width=1pt] (0,0)--(2,8)--(5,8)--(9,-8);
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuál es la velocidad del robot entre $0$ y $2$~s? \res{$8 \div 2 = 4$~m/s.}
+  \item ¿Qué hace el robot entre $2$ y $5$~s? \res{Está quieto en $x = 8$~m: su velocidad es cero.}
+  \item ¿Cuál es su velocidad entre $5$ y $9$~s? \res{$\frac{-8 - 8}{4} = -4$~m/s.}
+  \item ¿En qué instante pasa de regreso por el origen? \res{En $t = 7$~s.}
+  \item Halle el desplazamiento total entre $0$ y $9$~s. \res{$-8 - 0 = -8$~m.}
+  \item Halle la distancia total recorrida. \res{$8 + 16 = 24$~m.}
+\end{probs}
+\grupo{En los problemas 15 a 19 calcule.}
+\begin{probs}
+  \item Un bus pasa de $6$~m/s a $18$~m/s en $8$~s. ¿Cuál es su aceleración? \res{$12 \div 8 = 1.5\ \text{m/s}^2$.}
+  \item Una bicicleta que va a $9$~m/s se detiene en $3$~s. ¿Cuál es su aceleración? \res{$-9 \div 3 = -3\ \text{m/s}^2$.}
+  \item Un objeto sale del reposo con $a = 4\ \text{m/s}^2$. ¿Qué velocidad tiene y cuánto ha recorrido a los $5$~s? \res{$v = 20$~m/s; $x = \frac{1}{2}(4)(25) = 50$~m.}
+  \item Un tren va a $30$~m/s y frena con $a = -1.5\ \text{m/s}^2$. ¿Cuánto tarda en detenerse y qué distancia recorre? \res{$20$~s; $\frac{30 + 0}{2} \cdot 20 = 300$~m.}
+  \item Un carro sale del reposo y recorre $64$~m en $8$~s con aceleración constante. Halle la aceleración. \res{$64 = \frac{1}{2}a(64)$: $a = 2\ \text{m/s}^2$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un conductor va a $30$~m/s y tarda $0.7$~s en reaccionar ante un obstáculo antes de pisar el freno. ¿Cuántos metros recorre en ese tiempo? \res{$30 \cdot 0.7 = 21$~m, a velocidad constante.}
+  \item Se ve un rayo y el trueno se oye $3$~s después. Si el sonido viaja a $340$~m/s (y la luz llega casi al instante), ¿a qué distancia cayó? \res{$340 \cdot 3 = 1\,020$~m.}
+  \item Un carro A sale de $x = 0$ a $20$~m/s y, al mismo tiempo, un carro B sale de $x = 300$~m hacia A a $10$~m/s. ¿Cuándo y dónde se encuentran? \res{$20t = 300 - 10t$: a los $10$~s, en $x = 200$~m.}
+  \item Un sensor midió la velocidad de un carrito cada segundo: $0$, $0.6$, $1.2$ y $1.8$~m/s. Halle la aceleración y la distancia recorrida en los $3$~s. \res{$a = 0.6\ \text{m/s}^2$; $\frac{1}{2}(0.6)(9) = 2.7$~m.}
+  \item Una caminante va $12$~km hasta un mirador a $6$~km/h y vuelve por el mismo camino a $4$~km/h. Halle su rapidez media y su velocidad media en el paseo completo. \res{Tarda $2 + 3 = 5$~h en $24$~km: rapidez media $4.8$~km/h; velocidad media $0$, porque vuelve al punto de partida.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La gráfica de posición contra tiempo de un objeto es una recta que baja. Es correcto afirmar que el objeto
+    \abcd{está frenando}{tiene velocidad negativa y constante}{está quieto}{acelera hacia atrás}
+    \res{B. Recta: pendiente constante, velocidad constante; baja: velocidad negativa.}
+  \item Un objeto parte del reposo con aceleración constante de $3\ \text{m/s}^2$. A los $4$~s su velocidad es
+    \abcd{$24$~m/s}{$12$~m/s}{$7$~m/s}{$0.75$~m/s}
+    \res{B. $v = a\,t = 12$~m/s. ($24$ es la distancia en metros.)}
+  \item En una gráfica de velocidad contra tiempo, el área entre la línea y el eje del tiempo representa
+    \abcd{la aceleración}{la posición inicial}{el desplazamiento}{el tiempo total}
+    \res{C. Velocidad por tiempo es desplazamiento.}
+  \item Las posiciones de un carro en $t = 0$, $1$, $2$ y $3$~s fueron $5$, $5$, $5$ y $5$~m. Es correcto afirmar que el carro
+    \abcd{se movió a $5$~m/s}{recorrió $20$~m}{estuvo quieto}{aceleró}
+    \res{C. La posición no cambió.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un objeto tener velocidad cero y aceleración distinta de cero? Dé un ejemplo. \res{Sí. Una pelota lanzada hacia arriba, en el punto más alto: está quieta un instante, pero su velocidad sigue cambiando.}
+  \item ¿Puede la velocidad media de un viaje ser cero aunque la rapidez media no lo sea? \res{Sí, cuando el viaje termina en el mismo punto donde empezó.}
+  \item Si la aceleración de un objeto es negativa, ¿necesariamente está frenando? Explique. \res{No. Si la velocidad también es negativa, los dos signos coinciden y el objeto gana rapidez.}
+  \item Dos gráficas de velocidad contra tiempo se cruzan en $t = 5$~s. ¿Quiere decir que los dos objetos están en el mismo lugar en ese instante? \res{No: quiere decir que en ese instante tienen la misma velocidad. El mismo lugar se ve en el cruce de las gráficas de posición.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Fuerzas y equilibrio}
+\begin{entrada}
+\begin{repaso}
+  \item Velocidad y aceleración, con sus unidades (sección 3.1).
+  \item Sumar y restar números con signo.
+  \item Teorema de Pitágoras: en un triángulo rectángulo, $c^2 = a^2 + b^2$.
+\end{repaso}
+\introduccion Empuje un carrito de mercado vacío y después el mismo carrito lleno de bultos de arroz, con el mismo empujón. El
+vacío sale disparado; el lleno apenas se mueve. Ahora suelte los dos cuando van rodando: los dos terminan por detenerse, aunque
+nadie los frene a propósito. Detrás de estas experiencias de todos los días hay tres leyes que Isaac Newton publicó en 1687 y que
+siguen siendo la base de la ingeniería. Esta sección responde una pregunta que parece sencilla:
+\begin{center}\itshape ¿Qué hace falta para que un movimiento cambie?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.2 de Ciencias Naturales. En la app juntas fuerzas con perillas y reconoces pares de acción y reacción; aquí
+están las tres leyes de Newton con sus unidades, los diagramas de cuerpo libre y el rozamiento.}
+
+\tema{Qué es una fuerza} Una fuerza es un empujón o un jalón que un cuerpo ejerce sobre otro. Siempre hay \emph{dos} cuerpos:
+el que hace la fuerza y el que la recibe. Una fuerza no es algo que un objeto «tiene» o «lleva consigo».
+
+\begin{definicion}{Fuerza}
+Una \textbf{fuerza} es una interacción entre dos cuerpos que puede cambiar el movimiento o la forma de alguno de ellos. Es una
+magnitud \textbf{vectorial}: tiene tamaño (magnitud), dirección y sentido. En el SI se mide en \textbf{newtons} (N):
+\[ 1\ \text{N} = 1\ \text{kg}\cdot\text{m/s}^2 , \]
+la fuerza que le da a una masa de $1$~kg una aceleración de $1\ \text{m/s}^2$.
+\end{definicion}
+
+Para analizar un problema se dibuja el cuerpo solo, como un punto o una caja, con una flecha por cada fuerza que \emph{recibe}:
+es el \textbf{diagrama de cuerpo libre} (figura 3.2.1). Las fuerzas que aparecen con más frecuencia son el peso (la Tierra
+atrae al cuerpo), la normal (la superficie lo sostiene), el rozamiento (la superficie se opone a que deslice) y la tensión (una
+cuerda lo hala).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!22] (-8,0) rectangle (8,12); \draw[zambar,line width=.6pt] (-8,0) rectangle (8,12);
+  \fill[zlinea] (-20,-2) rectangle (20,0); \draw[ztinta,line width=.5pt] (-20,0)--(20,0);
+  \draw[zverde,line width=1pt,-{Stealth[length=2mm]}] (8,6)--(20,6); \node[font=\zsf\tiny,text=zverde,anchor=south] at (15,6.4) {$F = 60$ N};
+  \draw[zcoral,line width=1pt,-{Stealth[length=2mm]}] (-8,1.5)--(-15,1.5); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (-13,2) {$f = 10$ N};
+  \draw[zazul,line width=1pt,-{Stealth[length=2mm]}] (0,6)--(0,-13); \node[font=\zsf\tiny,text=zazul,anchor=west] at (.6,-10) {peso $P$};
+  \draw[zviol,line width=1pt,-{Stealth[length=2mm]}] (0,12)--(0,25); \node[font=\zsf\tiny,text=zviol,anchor=west] at (.6,22) {normal $N$};
+\end{tikzpicture}}{Diagrama de cuerpo libre de un carrito empujado sobre el piso: cuatro fuerzas, todas hechas por otros cuerpos.}
+
+\tema{La fuerza neta} Cuando sobre un cuerpo actúan varias fuerzas, su efecto conjunto es el de una sola, la \textbf{fuerza
+neta} o resultante, que es su suma \emph{como vectores}:
+\begin{equation}
+  \vec{F}_{\text{neta}} = \vec{F}_1 + \vec{F}_2 + \dots + \vec{F}_n .
+\end{equation}
+Si todas están sobre una misma línea, se escoge un sentido positivo y se suman con signo: las del mismo sentido se suman y las
+de sentido contrario se restan.
+
+\begin{ejemplo}{Tres fuerzas sobre una línea}
+Sobre un trineo actúan tres fuerzas horizontales: $120$~N hacia la derecha, $45$~N hacia la izquierda y $30$~N hacia la
+izquierda. Halle la fuerza neta.
+
+\solucion Con la derecha positiva,
+\[ F_{\text{neta}} = +120 - 45 - 30 = +45\ \text{N}. \]
+La fuerza neta es de $45$~N hacia la derecha. No importa cuántas fuerzas haya: el trineo responde solo a su suma. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.9mm,y=.9mm]
+  \draw[zlinea,line width=.4pt,dashed] (30,0)--(30,40); \draw[zlinea,line width=.4pt,dashed] (0,40)--(30,40);
+  \draw[zazul,line width=1pt,-{Stealth[length=2mm]}] (0,0)--(30,0); \node[font=\zsf\tiny,text=zazul,anchor=north] at (15,-.5) {$30$ N, este};
+  \draw[zverde,line width=1pt,-{Stealth[length=2mm]}] (0,0)--(0,40); \node[font=\zsf\tiny,text=zverde,anchor=east,align=right] at (-.5,20) {$40$ N\\norte};
+  \draw[zcoral,line width=1.2pt,-{Stealth[length=2.2mm]}] (0,0)--(30,40); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (16,22) {$50$ N};
+  \fill[znoche] (0,0) circle (1);
+\end{tikzpicture}}{Dos fuerzas perpendiculares se suman como los lados de un rectángulo: la neta es la diagonal.}
+
+\begin{ejemplo}{Dos fuerzas en ángulo recto}
+Dos personas halan una caja con cuerdas: una con $30$~N hacia el este y la otra con $40$~N hacia el norte. ¿Cuánto vale la
+fuerza neta?
+
+\solucion Las fuerzas no se pueden sumar como números porque no tienen la misma dirección. Se dibujan una a continuación de la
+otra y la neta es la diagonal del rectángulo que forman (figura 3.2.2). Por el teorema de Pitágoras,
+\[ F_{\text{neta}} = \sqrt{30^2 + 40^2} = \sqrt{900 + 1\,600} = \sqrt{2\,500} = 50\ \text{N}, \]
+dirigida entre el norte y el este. Observe que $50 < 30 + 40$: dos fuerzas solo suman sus tamaños cuando van en la misma
+dirección y el mismo sentido. \fin
+\end{ejemplo}
+
+\tema{Primera ley: la inercia} Durante siglos se creyó que para mantener un objeto en movimiento había que empujarlo sin
+parar. Galileo y Newton mostraron que no: un objeto se detiene porque algo lo frena, casi siempre el rozamiento o el aire. Sin
+esas fuerzas, seguiría para siempre.
+
+\begin{propiedad}{Primera ley de Newton (ley de la inercia)}
+Si la fuerza neta sobre un cuerpo es cero, el cuerpo no cambia su velocidad: si estaba quieto, sigue quieto, y si se movía, sigue
+en línea recta con la misma rapidez. A ese estado, $\vec{F}_{\text{neta}} = 0$, se le llama \textbf{equilibrio}.
+\end{propiedad}
+
+La \textbf{inercia} es la tendencia de todo cuerpo a mantener su velocidad. Por inercia los pasajeros de un bus que frena se
+van hacia adelante: nada los frena a ellos con el bus, y siguen con la velocidad que llevaban.
+
+\begin{ejemplo}{Ir rápido sin fuerza neta}
+Un camión va por una carretera recta y plana a $80$~km/h, sin cambiar su velocidad. El piso empuja sus llantas hacia adelante
+con $3\,200$~N. ¿Cuánto suman las fuerzas que lo frenan (el aire y el rozamiento)? ¿Y cuánto vale la normal comparada con el
+peso?
+
+\solucion Velocidad constante en línea recta quiere decir aceleración cero, y por la primera ley la fuerza neta es cero.
+Horizontalmente, las fuerzas que lo frenan suman exactamente $3\,200$~N hacia atrás. Verticalmente, el camión no sube ni baja:
+la normal es igual al peso. El error típico es pensar que «si avanza, la fuerza hacia adelante debe ganar»; eso solo pasa
+mientras el camión acelera. \fin
+\end{ejemplo}
+
+\tema{Segunda ley: fuerza, masa y aceleración} Si la fuerza neta no es cero, la velocidad cambia. Cuánto cambia depende de dos
+cosas: qué tan grande es la fuerza neta y cuánta masa tiene el cuerpo.
+
+\begin{propiedad}{Segunda ley de Newton}
+La aceleración de un cuerpo tiene la dirección de la fuerza neta, es directamente proporcional a ella e inversamente
+proporcional a la masa del cuerpo:
+\[ \vec{a} = \frac{\vec{F}_{\text{neta}}}{m} \qquad\text{o bien}\qquad \vec{F}_{\text{neta}} = m\,\vec{a} . \]
+Con $F$ en newtons y $m$ en kilogramos, $a$ sale en $\text{m/s}^2$.
+\end{propiedad}
+
+\begin{ejemplo}{El carrito de mercado}
+El carrito de la figura 3.2.1 tiene $25$~kg con su carga. Lo empujan con $60$~N y el rozamiento es de $10$~N. Halle su
+aceleración.
+
+\solucion Verticalmente el peso y la normal se cancelan. Horizontalmente,
+\[ F_{\text{neta}} = 60 - 10 = 50\ \text{N}, \qquad a = \frac{F_{\text{neta}}}{m} = \frac{50\ \text{N}}{25\ \text{kg}} = 2\ \text{m/s}^2 . \]
+Si se le pusieran otros $25$~kg de carga, con las mismas fuerzas la aceleración bajaría a la mitad, $1\ \text{m/s}^2$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=4mm]
+  \foreach \v in {0,2,4,6}{\draw[zlinea,line width=.3pt] (0,\v)--(7,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \t in {0,2,4,6}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.1) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(7.1,0); \draw[ztinta,line width=.5pt] (0,0)--(0,7);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,7) {$a$ (m/s$^2$)}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (6.4,-.9) {$m$ (kg)};
+  \draw[zazul!60,line width=.7pt,dashed] plot[smooth,domain=1.75:7,samples=40] (\x,{12/\x});
+  \foreach \m/\a in {2/5.9,3/4.1,4/3.0,6/2.0}{\fill[zcoral] (\m,\a) circle (2pt);}
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (4.3,4.6) {$a = 12/m$};
+\end{tikzpicture}}{Datos del ejemplo 5: con la misma fuerza, el doble de masa da la mitad de aceleración.}
+
+\begin{ejemplo}{Un experimento: ¿cómo influye la masa?}
+En un riel de aire, donde el rozamiento es casi nulo, se hala un carrito siempre con la misma fuerza (un resorte estirado la
+misma longitud) y se le van poniendo pesas. Los resultados:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Masa $m$ (kg) & 2 & 3 & 4 & 6 \\ \midrule
+Aceleración $a$ ($\text{m/s}^2$) & 5.9 & 4.1 & 3.0 & 2.0 \\
+Producto $m \cdot a$ (N) & 11.8 & 12.3 & 12.0 & 12.0 \\ \bottomrule
+\end{tabular}\end{center}
+¿Qué variables se controlaron? ¿Qué relación muestran los datos?
+
+\solucion La variable independiente es la masa, la dependiente es la aceleración y se controlaron la fuerza (el mismo
+estiramiento del resorte) y el rozamiento (riel de aire). El producto $m \cdot a$ es casi constante, unos $12$~N: las pequeñas
+diferencias son errores de medición. Eso es lo que predice la segunda ley con $F = 12$~N: $a = 12/m$, una relación
+\emph{inversamente proporcional} (figura 3.2.3). Al duplicar la masa, de $2$ a $4$~kg, la aceleración se reduce casi a la mitad.
+\fin
+\end{ejemplo}
+
+\begin{ejemplo}{La fuerza de los frenos}
+Un carro de $1\,200$~kg que va a $20$~m/s frena hasta detenerse en $4$~s. ¿Qué fuerza neta actuó sobre él?
+
+\solucion Primero la aceleración: $a = \frac{0 - 20}{4} = -5\ \text{m/s}^2$. Por la segunda ley,
+\[ F_{\text{neta}} = m\,a = (1\,200\ \text{kg})(-5\ \text{m/s}^2) = -6\,000\ \text{N}. \]
+El signo dice que la fuerza apunta hacia atrás, contra el movimiento. Un camión de $12\,000$~kg necesitaría diez veces esa
+fuerza para frenar igual de rápido. \fin
+\end{ejemplo}
+
+\tema{Peso, normal y rozamiento} Tres fuerzas aparecen en casi todos los problemas.
+
+\begin{definicion}{Peso, normal y rozamiento}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item El \textbf{peso} $P$ es la fuerza con que la Tierra atrae a un cuerpo: $P = m\,g$, con $g \approx 9.8\ \text{m/s}^2$
+    cerca de la superficie (sección 3.3). Apunta hacia el centro de la Tierra.
+  \item La \textbf{normal} $N$ es la fuerza con que una superficie empuja a un cuerpo que se apoya en ella; es perpendicular a
+    la superficie.
+  \item El \textbf{rozamiento} $f$ es la fuerza que una superficie ejerce contra el deslizamiento. Mientras el cuerpo desliza
+    vale $f = \mu\,N$, donde $\mu$ (mu), el \emph{coeficiente de rozamiento}, depende de los materiales.
+\end{itemize}
+\end{definicion}
+
+Algunos valores de $\mu$: caucho sobre asfalto seco, cerca de $0.7$; madera sobre madera, entre $0.2$ y $0.4$; acero sobre
+hielo, alrededor de $0.02$. Por eso un carro frena mucho peor sobre una vía mojada o con barro.
+
+\begin{ejemplo}{La báscula en el ascensor}
+Una persona de $60$~kg está de pie sobre una báscula dentro de un ascensor. La báscula marca la normal, la fuerza con que la
+sostiene. Use $g = 9.8\ \text{m/s}^2$ y halle lo que marca cuando (a) el ascensor sube con velocidad constante y (b) arranca
+hacia arriba con $a = 2\ \text{m/s}^2$.
+
+\solucion Sobre la persona actúan su peso, $P = 60 \cdot 9.8 = 588$~N hacia abajo, y la normal $N$ hacia arriba. Con el
+sentido hacia arriba positivo, la segunda ley dice $N - P = m\,a$.
+(a) Velocidad constante: $a = 0$ y $N = P = 588$~N. (b) Con $a = 2\ \text{m/s}^2$,
+\[ N = P + m\,a = 588 + 60(2) = 708\ \text{N}. \]
+La persona «se siente más pesada» mientras el ascensor acelera hacia arriba, pero su peso sigue siendo $588$~N: lo que cambió
+es la normal. \fin
+\end{ejemplo}
+
+\tema{Tercera ley: acción y reacción} Cuando usted empuja una pared, siente que la pared lo empuja a usted. No es una
+impresión: las fuerzas siempre vienen en parejas.
+
+\begin{propiedad}{Tercera ley de Newton (acción y reacción)}
+Si un cuerpo A ejerce una fuerza sobre un cuerpo B, entonces B ejerce sobre A una fuerza de la misma magnitud y del mismo tipo,
+en la misma dirección y en sentido contrario:
+\[ \vec{F}_{\text{A sobre B}} = -\,\vec{F}_{\text{B sobre A}} . \]
+Las dos fuerzas de un par actúan sobre cuerpos \textbf{distintos}; por eso nunca se cancelan entre sí.
+\end{propiedad}
+
+\begin{ejemplo}{Dos patinadores se empujan}
+Dos patinadores, de $50$~kg y $75$~kg, están quietos sobre el hielo y se empujan con las manos. Durante el empujón cada uno
+ejerce $150$~N sobre el otro. Halle la aceleración de cada uno.
+
+\solucion Por la tercera ley las dos fuerzas son iguales, $150$~N, pero actúan sobre cuerpos distintos y con masas distintas:
+\[ a_{50} = \frac{150}{50} = 3\ \text{m/s}^2, \qquad a_{75} = \frac{150}{75} = 2\ \text{m/s}^2 , \]
+en sentidos contrarios. Fuerzas iguales no quieren decir efectos iguales: el más liviano sale más rápido. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!25] (-12,0) rectangle (12,-3); \draw[zambar,line width=.5pt] (-12,0) rectangle (12,-3);
+  \draw[zambar,line width=.8pt] (-10,-3)--(-10,-18) (10,-3)--(10,-18);
+  \fill[zazul!25] (-5,0) rectangle (5,4); \draw[zazul,line width=.5pt] (-5,0) rectangle (5,4);
+  \draw[zcoral,line width=1pt,-{Stealth[length=1.8mm]}] (-2,2)--(-2,-11); \node[font=\zsf\tiny,text=zcoral,anchor=east,align=right] at (-2.5,-9) {Tierra\\sobre libro};
+  \draw[zverde,line width=1pt,-{Stealth[length=1.8mm]}] (2,2)--(2,15); \node[font=\zsf\tiny,text=zverde,anchor=west,align=left] at (2.5,13) {mesa\\sobre libro};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (0,-22) {en equilibrio, no son par};
+\end{tikzpicture}}{Las dos fuerzas sobre el libro son iguales y contrarias porque el libro está en equilibrio, no por la tercera ley.}
+
+\tema{Equilibrio no es acción y reacción} Un libro descansa sobre una mesa (figura 3.2.4). Sobre él actúan dos fuerzas iguales y
+contrarias: el peso (la Tierra hala al libro) y la normal (la mesa empuja al libro). ¿Son un par de acción y reacción?
+\textbf{No}: las dos actúan sobre el mismo cuerpo, el libro, y son iguales porque el libro está en equilibrio. La pareja del peso
+es la fuerza con que el libro hala a la Tierra; la pareja de la normal es la fuerza con que el libro aprieta la mesa. Si alguien
+empujara el libro hacia abajo con la mano, la normal crecería y ya no sería igual al peso; la tercera ley, en cambio, se cumple
+siempre.
+
+\begin{procedimiento}{Cómo resolver un problema de fuerzas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escoja \emph{un} cuerpo y dibuje su diagrama de cuerpo libre: solo las fuerzas que ese cuerpo recibe.
+  \item Escoja un sentido positivo en cada dirección.
+  \item Sume las fuerzas con signo para hallar la fuerza neta en cada dirección.
+  \item Aplique $F_{\text{neta}} = m\,a$: si el cuerpo está quieto o va a velocidad constante, $F_{\text{neta}} = 0$.
+  \item Revise las unidades: newtons, kilogramos y $\text{m/s}^2$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Velocidad constante no quiere decir «sin fuerzas»: quiere decir fuerzas que se cancelan. Y moverse hacia un lado no
+    exige una fuerza neta hacia ese lado; exige una fuerza neta solo si se quiere cambiar la velocidad.
+  \item La masa mide la inercia de un cuerpo: cuánto se resiste a cambiar su velocidad. No cambia de un lugar a otro. El peso,
+    en cambio, es una fuerza y depende del lugar (sección 3.3).
+  \item Un newton es poco: es más o menos el peso de un banano mediano, de unos $100$~g.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una persona arrastra una caja por el piso con una cuerda horizontal, y la caja avanza con velocidad constante. Comparada con
+la fuerza de rozamiento que el piso hace sobre la caja, la fuerza que hace la cuerda es
+\par\vspace{2mm}
+\opc{A}{mayor, porque la caja avanza.}
+\opc{B}{igual, porque la velocidad de la caja no cambia.}
+\opc{C}{menor, porque el rozamiento siempre gana al final.}
+\opc{D}{cero, porque la caja ya está en movimiento.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Velocidad constante es aceleración cero; por la primera ley la fuerza neta es cero
+  y la cuerda iguala al rozamiento.}
+\trampa{zcoral}{\textbf{A} confunde avanzar con acelerar. La cuerda gana solo mientras la caja va cada vez más rápido.}
+\trampa{zcoral}{\textbf{C}: si el rozamiento fuera mayor, la fuerza neta apuntaría hacia atrás y la caja frenaría.}
+\trampa{zcoral}{\textbf{D}: sin la cuerda, el rozamiento quedaría solo y frenaría la caja.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la fuerza neta (magnitud y sentido).}
+\begin{probs}
+  \item $70$~N hacia la derecha y $25$~N hacia la izquierda. \res{$45$~N hacia la derecha.}
+  \item $40$~N hacia la derecha y $40$~N hacia la izquierda. \res{$0$: equilibrio.}
+  \item $15$~N y $20$~N hacia la derecha y $50$~N hacia la izquierda. \res{$15$~N hacia la izquierda.}
+  \item $6$~N hacia el norte y $8$~N hacia el este. \res{$\sqrt{36 + 64} = 10$~N, entre el norte y el este.}
+  \item Sobre un bloque actúan $90$~N hacia la derecha. ¿Qué fuerza hacia la izquierda deja una neta de $35$~N hacia la derecha? \res{$55$~N.}
+  \item En una competencia de cuerda, un equipo hala con $320$~N y el otro con $290$~N. \res{$30$~N hacia el equipo de $320$~N.}
+\end{probs}
+\grupo{En los problemas 7 a 14 use la segunda ley.}
+\begin{probs}
+  \item Fuerza neta de $48$~N sobre una masa de $12$~kg. Halle $a$. \res{$4\ \text{m/s}^2$.}
+  \item ¿Qué fuerza neta da a una masa de $5$~kg una aceleración de $3\ \text{m/s}^2$? \res{$15$~N.}
+  \item Una fuerza neta de $900$~N produce una aceleración de $1.5\ \text{m/s}^2$. ¿Cuál es la masa? \res{$600$~kg.}
+  \item Si se duplica la fuerza neta y la masa se reduce a la mitad, ¿qué pasa con la aceleración? \res{Se multiplica por $4$.}
+  \item Una caja de $40$~kg se empuja con $200$~N y el rozamiento es de $80$~N. Halle su aceleración. \res{$120 \div 40 = 3\ \text{m/s}^2$.}
+  \item Un carro de $1\,500$~kg pasa de $0$ a $18$~m/s en $6$~s. ¿Qué fuerza neta actuó? \res{$a = 3\ \text{m/s}^2$; $F = 4\,500$~N.}
+  \item Un ciclista y su bicicleta tienen $80$~kg y se detienen desde $10$~m/s en $2$~s. ¿Qué fuerza los frenó? \res{$a = -5\ \text{m/s}^2$; $400$~N hacia atrás.}
+  \item La misma fuerza neta actúa sobre una masa de $3$~kg y otra de $9$~kg. Compare sus aceleraciones. \res{La de $3$~kg acelera el triple que la de $9$~kg.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use $g = 9.8\ \text{m/s}^2$.}
+\begin{probs}
+  \item Una lámpara de $2.5$~kg cuelga quieta de un cable. ¿Cuánto vale la tensión del cable? \res{$T = P = 24.5$~N.}
+  \item Una caja de $30$~kg descansa en el piso. ¿Cuánto vale la normal? \res{$294$~N.}
+  \item Una persona de $50$~kg va en un ascensor que sube acelerando a $1\ \text{m/s}^2$. ¿Qué marca la báscula, en newtons? \res{$50(9.8 + 1) = 540$~N.}
+  \item La misma persona, en un ascensor que baja acelerando a $1\ \text{m/s}^2$. \res{$50(9.8 - 1) = 440$~N.}
+\end{probs}
+\grupo{En los problemas 19 a 22 diga cuál es la pareja de la fuerza descrita.}
+\begin{probs}
+  \item Un nadador empuja el agua hacia atrás. \res{El agua empuja al nadador hacia adelante.}
+  \item La Tierra atrae a una manzana. \res{La manzana atrae a la Tierra con la misma fuerza, hacia arriba.}
+  \item Un cohete empuja los gases de su motor hacia abajo. \res{Los gases empujan al cohete hacia arriba.}
+  \item Un libro descansa en una mesa. ¿Son su peso y la normal una pareja de acción y reacción? \res{No: actúan sobre el mismo cuerpo; son iguales porque el libro está en equilibrio.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un experimento se aplican a un carrito fuerzas de $2$, $4$, $6$ y $8$~N y se miden aceleraciones de $0.5$, $1.0$, $1.5$ y $2.0\ \text{m/s}^2$. ¿Qué relación hay entre $F$ y $a$? ¿Cuál es la masa del carrito? \res{Directamente proporcional (al duplicar $F$, se duplica $a$); $m = F/a = 4$~kg.}
+  \item Un camión de $8\,000$~kg choca con un carro de $1\,000$~kg. Compare las fuerzas que cada uno recibe y sus aceleraciones. \res{Fuerzas iguales (tercera ley); la aceleración del carro es $8$ veces la del camión.}
+  \item Una caja de $20$~kg se empuja con $100$~N sobre un piso con $\mu = 0.3$. Halle el rozamiento y la aceleración ($g = 9.8\ \text{m/s}^2$). \res{$N = 196$~N, $f = 58.8$~N; $a = 41.2 \div 20 = 2.06\ \text{m/s}^2$.}
+  \item Un dron de $1.2$~kg se mantiene quieto en el aire. ¿Con qué fuerza lo empujan sus hélices? ¿Y si sube acelerando a $2\ \text{m/s}^2$? ($g = 9.8\ \text{m/s}^2$) \res{$11.76$~N; $1.2(9.8 + 2) = 14.16$~N.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Si la fuerza neta sobre un objeto es cero, es correcto afirmar que el objeto
+    \abcd{está quieto}{mantiene su velocidad}{va frenando}{acelera despacio}
+    \res{B. Puede estar quieto o moverse en línea recta con rapidez constante.}
+  \item Sobre dos carritos actúa la misma fuerza neta; el segundo tiene el doble de masa. Su aceleración es
+    \abcd{el doble}{la misma}{la mitad}{la cuarta parte}
+    \res{C. $a = F/m$: con el doble de masa, la mitad.}
+  \item Un mosquito choca contra el vidrio de un bus. Comparada con la fuerza que el mosquito hace sobre el bus, la que el bus hace sobre el mosquito es
+    \abcd{mayor}{igual}{menor}{cero}
+    \res{B. Por la tercera ley son iguales; el mosquito sufre más porque su masa es mínima.}
+  \item Una caja de $4$~kg recibe $30$~N hacia la derecha y $50$~N hacia la izquierda. Su aceleración es
+    \abcd{$5\ \text{m/s}^2$ a la izquierda}{$20\ \text{m/s}^2$ a la izquierda}{$20\ \text{m/s}^2$ a la derecha}{$5\ \text{m/s}^2$ a la derecha}
+    \res{A. Neta de $20$~N a la izquierda: $20 \div 4 = 5\ \text{m/s}^2$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un pasajero de pie se va hacia adelante cuando el bus frena de golpe? \res{Por inercia: el bus frena, pero nada frena al pasajero al mismo tiempo, y él sigue con la velocidad que llevaba.}
+  \item Si acción y reacción son iguales y contrarias, ¿cómo puede un caballo mover una carreta? \res{Las fuerzas del par actúan sobre cuerpos distintos. La carreta acelera porque el caballo la hala más de lo que la frena el suelo; el caballo avanza porque el suelo lo empuja hacia adelante más de lo que la carreta lo hala hacia atrás.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\Needspace{150mm}
+\seccion{Gravedad}
+\begin{entrada}
+\begin{repaso}
+  \item Peso, masa y segunda ley de Newton (sección 3.2).
+  \item Ecuaciones del movimiento uniformemente acelerado (sección 3.1).
+  \item Notación científica: $6.67 \times 10^{-11} = 0.0000000000667$.
+\end{repaso}
+\introduccion El 2 de agosto de 1971, en la superficie de la Luna, el astronauta David Scott, de la misión Apolo 15, sostuvo un
+martillo en una mano y una pluma de halcón en la otra y los soltó al mismo tiempo frente a la cámara. Los dos llegaron al suelo
+a la vez. En la Tierra la pluma habría flotado mucho después del martillo. ¿Qué tiene de distinto la Luna? ¿Y por qué la propia
+Luna, atraída por la Tierra, no se viene encima? Esta sección trata de la fuerza que mueve los planetas y hace caer las cosas.
+\begin{center}\itshape ¿Por qué caen las cosas, y por qué no cae la Luna?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.3 de Ciencias Naturales. En la app sueltas objetos, comparas masa y peso y lanzas proyectiles desde una
+montaña; aquí están la ley de gravitación, el cálculo de $g$, las ecuaciones de la caída y la velocidad de un satélite.}
+
+\tema{La gravitación universal} Newton entendió que la fuerza que hace caer una manzana es la misma que mantiene a la Luna
+dando vueltas: todos los cuerpos con masa se atraen.
+\figmargen{\begin{tikzpicture}[x=10mm,y=.8mm]
+  \foreach \v/\l in {0/0,9/{$F/4$},36/$F$}{\draw[zlinea,line width=.3pt] (.8,\v)--(3.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (.78,\v) {\l};}
+  \draw[ztinta,line width=.5pt] (.8,0)--(3.7,0); \draw[ztinta,line width=.5pt] (.8,0)--(.8,40);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=1:3.5,samples=40] (\x,{36/(\x*\x)});
+  \foreach \r/\f/\l in {1/36/$r$,2/9/$2r$,3/4/$3r$}{\fill[zcoral] (\r,\f) circle (1.5pt); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\r,-.5) {\l};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (3,4) {$F/9$};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (3.7,0) {distancia};
+\end{tikzpicture}}{La fuerza gravitatoria cae con el cuadrado de la distancia: el doble de lejos, la cuarta parte; el triple, la novena.}%
+Esa atracción es enorme entre un planeta y lo que tiene encima, y
+diminuta entre dos objetos de la vida diaria.
+
+\begin{propiedad}{Ley de gravitación universal}
+Dos cuerpos de masas $m_1$ y $m_2$, separados una distancia $r$ entre sus centros, se atraen con una fuerza
+\[ F = G\,\frac{m_1\,m_2}{r^2}, \qquad G = 6.67 \times 10^{-11}\ \text{N}\cdot\text{m}^2/\text{kg}^2 . \]
+La fuerza es proporcional a cada masa e inversamente proporcional al \emph{cuadrado} de la distancia.
+\end{propiedad}
+
+\begin{ejemplo}{La atracción entre dos personas}
+Dos estudiantes de $60$~kg están sentados a $1$~m de distancia. ¿Con qué fuerza se atraen? Compárela con el peso de uno de
+ellos, $588$~N.
+
+\solucion Con la ley de gravitación,
+\[ F = 6.67 \times 10^{-11} \cdot \frac{60 \cdot 60}{1^2} = 6.67 \times 10^{-11} \cdot 3\,600 \approx 2.4 \times 10^{-7}\ \text{N}. \]
+Es unas $2\,400$ millones de veces menor que su peso. Por eso no notamos la atracción entre personas ni entre muebles: $G$ es
+tan pequeña que la gravedad solo se nota cuando una de las masas es enorme, como la de un planeta. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El cuadrado de la distancia}
+Un satélite se atrae con la Tierra con una fuerza $F$. ¿Qué fuerza tendría si su distancia al centro de la Tierra se triplicara?
+¿Y si se redujera a la mitad?
+
+\solucion La distancia va al cuadrado en el denominador. Si $r$ se triplica, $r^2$ se multiplica por $9$ y la fuerza queda en
+$F/9$ (figura 3.3.1). Si $r$ se reduce a la mitad, $r^2$ queda en la cuarta parte y la fuerza se multiplica por $4$. La trampa
+del examen es responder «la tercera parte» o «el doble», como si la relación fuera simple. \fin
+\end{ejemplo}
+
+\tema{La aceleración de la gravedad} Cerca de un planeta de masa $M$ y radio $R$, un cuerpo de masa $m$ recibe la fuerza
+$G\,M\,m/R^2$. Dividiendo entre $m$ se obtiene la aceleración con que cae, que no depende de $m$.
+
+\begin{definicion}{Aceleración de la gravedad}
+La \textbf{aceleración de la gravedad} en la superficie de un planeta de masa $M$ y radio $R$ es
+\[ g = \frac{G\,M}{R^2} . \]
+En la superficie de la Tierra vale cerca de $9.8\ \text{m/s}^2$ (en muchos problemas del examen se redondea a
+$10\ \text{m/s}^2$). Es la misma para todos los cuerpos que caen en ese lugar, sin importar su masa.
+\end{definicion}
+
+\begin{ejemplo}{Calcular $g$ en la Tierra}
+La masa de la Tierra es $5.97 \times 10^{24}$~kg y su radio medio es $6.37 \times 10^{6}$~m. Calcule $g$.
+
+\solucion Por la definición 3.3.1,
+\[ g = \frac{(6.67 \times 10^{-11})(5.97 \times 10^{24})}{(6.37 \times 10^{6})^2}
+     = \frac{3.98 \times 10^{14}}{4.06 \times 10^{13}} \approx 9.8\ \text{m/s}^2 . \]
+Con el mismo método se obtienen los valores de otros astros:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Lugar & Luna & Marte & Tierra & Júpiter \\ \midrule
+$g$ ($\text{m/s}^2$) & 1.62 & 3.71 & 9.8 & 24.8 \\ \bottomrule
+\end{tabular}\end{center}
+La Luna tiene $g$ unas seis veces menor que la Tierra; Júpiter, unas dos veces y media mayor. \fin
+\end{ejemplo}
+
+\tema{Masa y peso} En la vida diaria se dice «peso $60$ kilos», pero en ciencias masa y peso son cosas distintas, y el examen lo
+pregunta con frecuencia.
+
+\begin{definicion}{Masa y peso}
+La \textbf{masa} $m$ mide la cantidad de materia y la inercia de un cuerpo; se mide en kilogramos (kg) y es la misma en
+cualquier lugar. El \textbf{peso} $P$ es la fuerza con que un astro atrae al cuerpo; se mide en newtons (N) y depende del lugar:
+\[ P = m\,g . \]
+\end{definicion}
+
+\begin{ejemplo}{Una mochila de viaje por el sistema solar}
+Una mochila tiene una masa de $8$~kg. Halle su masa y su peso en la Tierra, en Marte y en la Luna.
+
+\solucion La masa es $8$~kg en los tres lugares: la mochila tiene la misma materia. El peso cambia con $g$:
+\[ P_{\text{Tierra}} = 8(9.8) = 78.4\ \text{N}, \quad P_{\text{Marte}} = 8(3.71) \approx 29.7\ \text{N}, \quad
+   P_{\text{Luna}} = 8(1.62) \approx 13.0\ \text{N}. \]
+En la Luna se sentiría unas seis veces más liviana. Pero costaría lo mismo ponerla en movimiento de lado, porque eso depende de
+la masa, no del peso. \fin
+\end{ejemplo}
+
+\tema{La caída libre} Un cuerpo está en \textbf{caída libre} cuando la única fuerza que actúa sobre él es su peso. Como
+$a = P/m = m\,g/m = g$, todos los cuerpos en caída libre tienen la misma aceleración: un cuerpo de más masa recibe más fuerza,
+pero también tiene más inercia, y las dos cosas se compensan exactamente. Eso es lo que mostró la pluma de la Luna, donde no hay
+aire.
+
+\begin{propiedad}{Ecuaciones de la caída libre}
+Un cuerpo que se suelta desde el reposo, contando las distancias hacia abajo y $t$ desde que se suelta, cumple
+\[ v = g\,t, \qquad d = \tfrac{1}{2}\,g\,t^2, \qquad v^2 = 2\,g\,d . \]
+Si se lanza hacia arriba con velocidad $v_0$, sube frenando $g$ cada segundo y se detiene en $t = v_0/g$, a una altura máxima
+$h = \dfrac{v_0^2}{2g}$.
+\end{propiedad}
+
+\begin{ejemplo}{Una pelota desde una terraza}
+Desde una terraza a $44.1$~m del suelo se deja caer una pelota. Sin contar el aire y con $g = 9.8\ \text{m/s}^2$, ¿cuánto tarda
+en llegar al suelo y con qué velocidad llega?
+
+\solucion Se despeja el tiempo de $d = \tfrac{1}{2} g t^2$:
+\[ t = \sqrt{\frac{2d}{g}} = \sqrt{\frac{2(44.1)}{9.8}} = \sqrt{9} = 3\ \text{s}, \qquad v = g\,t = 9.8(3) = 29.4\ \text{m/s}. \]
+En el primer segundo cae $4.9$~m, en el segundo $14.7$~m y en el tercero $24.5$~m: cada segundo cae más que el anterior porque
+va cada vez más rápido. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=8mm,y=.9mm]
+  \foreach \v in {-19.6,0,19.6}{\draw[zlinea,line width=.3pt] (0,\v)--(4.3,\v);}
+  \foreach \v/\l in {-19.6/$-19.6$,0/0,19.6/$19.6$}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (-.05,\v) {\l};}
+  \draw[ztinta,line width=.5pt] (0,0)--(4.4,0); \draw[ztinta,line width=.5pt] (0,-22)--(0,24);
+  \foreach \t in {1,2,3,4}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.5) {\t};}
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,24) {$v$ (m/s)}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (4.4,0) {$t$ (s)};
+  \fill[zazul!18] (0,0)--(0,19.6)--(2,0)--cycle; \fill[zcoral!18] (2,0)--(4,-19.6)--(4,0)--cycle;
+  \draw[znoche,line width=1pt] (0,19.6)--(4,-19.6);
+  \fill[zcoral] (2,0) circle (1.4pt); \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (2.05,.6) {cima: $v = 0$};
+  \node[font=\zsf\tiny,text=zazul] at (.6,5) {sube};
+  \node[font=\zsf\tiny,text=zcoral] at (3.4,-5) {baja};
+\end{tikzpicture}}{Velocidad de la piedra del ejemplo 6. La pendiente es siempre $-9.8\ \text{m/s}^2$, también en la cima.}
+
+\begin{ejemplo}{Lanzar hacia arriba}
+Se lanza una piedra hacia arriba a $19.6$~m/s. Con $g = 9.8\ \text{m/s}^2$ y sin aire, halle el tiempo de subida, la altura
+máxima y la velocidad con que vuelve a la mano.
+
+\solucion La piedra pierde $9.8$~m/s cada segundo, así que se detiene en $t = 19.6/9.8 = 2$~s. La altura máxima es
+\[ h = \frac{v_0^2}{2g} = \frac{19.6^2}{2(9.8)} = \frac{384.16}{19.6} = 19.6\ \text{m}. \]
+Luego cae desde el reposo los mismos $19.6$~m: tarda otros $2$~s y llega a la mano a $19.6$~m/s, hacia abajo (figura 3.3.2).
+En la cima la velocidad es cero, pero la aceleración \emph{no}: sigue siendo $9.8\ \text{m/s}^2$ hacia abajo. Si fuera cero,
+la piedra se quedaría flotando allá arriba. \fin
+\end{ejemplo}
+
+\tema{Con aire: la velocidad terminal} En el aire, un cuerpo que cae recibe además una fuerza de \textbf{resistencia del aire}
+hacia arriba, que crece con la velocidad y con el área que el cuerpo le presenta al aire. Llega un momento en que la iguala al
+peso.
+
+\begin{definicion}{Velocidad terminal}
+La \textbf{velocidad terminal} es la velocidad constante que alcanza un cuerpo que cae en un fluido cuando la resistencia del
+fluido iguala su peso. Desde ese momento la fuerza neta es cero y el cuerpo baja sin acelerar.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=9mm,y=10mm]
+  \foreach \v in {0,1,2}{\draw[zlinea,line width=.3pt] (0,\v)--(3.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.05,\v) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(3.7,0); \draw[ztinta,line width=.5pt] (0,0)--(0,2.5);
+  \foreach \t in {1,2,3}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\t,-.05) {\t};}
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (0,2.5) {$v$ (m/s)}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (3.3,-.25) {$t$ (s)};
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=0:1.2,samples=30] (\x,{2*tanh(4.9*\x)}) -- (3.5,2);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:0.6,samples=30] (\x,{tanh(9.8*\x)}) -- (3.5,1);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (2.4,2) {4 filtros};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (2.4,1) {1 filtro};
+\end{tikzpicture}}{Velocidad de los filtros del ejemplo 7: crece muy rápido y se vuelve constante. Con más masa, la velocidad terminal es mayor.}
+
+\begin{ejemplo}{Un experimento con filtros de café}
+Un grupo suelta filtros de papel para café, uno solo o varios encajados (misma forma, más masa), y con un video mide la
+velocidad constante a la que bajan:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Número de filtros & 1 & 2 & 3 & 4 \\ \midrule
+Velocidad terminal (m/s) & 1.00 & 1.41 & 1.73 & 2.00 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuáles son las variables? (b) ¿Contradicen estos datos la idea de que «todo cae igual»? (c) ¿Qué relación muestran?
+
+\solucion (a) Independiente: la masa (número de filtros); dependiente: la velocidad terminal; controladas: la forma, el
+tamaño y la altura desde la que se sueltan. (b) No. «Todo cae igual» vale en caída libre, sin aire. Aquí el aire importa: con
+la misma forma, el aire frena igual a la misma velocidad, y un cuerpo más pesado necesita bajar más rápido para que la
+resistencia alcance a igualar su peso (figura 3.3.3). (c) Con $4$ filtros (cuatro veces la masa) la velocidad terminal se
+duplica: $\sqrt{4} = 2$; con $2$ filtros se multiplica por $\sqrt{2} \approx 1.41$. La velocidad terminal crece como la raíz
+cuadrada de la masa, porque esta resistencia crece con el cuadrado de la velocidad. \fin
+\end{ejemplo}
+
+\tema{Orbitar es caer} Imagine un cañón en lo alto de una montaña altísima, por encima del aire, que dispara balas cada vez más
+rápido (figura 3.3.4). Cada bala cae, pero mientras cae avanza de lado, y la superficie de la Tierra, que es curva, también «cae»
+bajo ella. Si la bala va lo bastante rápido, cae siguiendo la curva y nunca toca el suelo: está en \textbf{órbita}. La fuerza
+de gravedad es justo la que hace falta para curvar su camino en un círculo, y de ahí sale la velocidad de una órbita circular
+de radio $r$ alrededor de un astro de masa $M$:
+\begin{equation}
+  v = \sqrt{\frac{G\,M}{r}} .
+\end{equation}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!15] (0,0) circle (14); \draw[zverde,line width=.6pt] (0,0) circle (14);
+  \fill[zambar!50] (-2,13.6)--(0,18)--(2,13.6)--cycle; \fill[znoche] (0,18.3) circle (.8);
+  \draw[zazul,line width=.6pt,-{Stealth[length=1.4mm]}] (0,18.3) .. controls (5,18.3) and (8,15) .. (9.2,10.7);
+  \draw[zazul,line width=.6pt,-{Stealth[length=1.4mm]}] (0,18.3) .. controls (10,18.3) and (16,10) .. (13.6,3.4);
+  \draw[zcoral,line width=.8pt,-{Stealth[length=1.6mm]}] (0,18.3) arc (90:-200:18.3);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (13.5,-13.5) {órbita};
+  \node[font=\zsf\tiny,text=zverde!80!black] at (0,0) {Tierra};
+\end{tikzpicture}}{El cañón de Newton: cuanto más rápida la bala, más lejos cae; con la velocidad justa, cae alrededor de la Tierra.}
+
+\begin{ejemplo}{La Estación Espacial Internacional}
+La Estación Espacial Internacional gira a unos $400$~km sobre la superficie, es decir, a $r = 6.77 \times 10^6$~m del centro de la
+Tierra. Con $G\,M = 3.98 \times 10^{14}\ \text{m}^3/\text{s}^2$ (ejemplo 3), halle su velocidad, el tiempo de una vuelta y el
+valor de $g$ a esa altura.
+
+\solucion Por (1),
+\[ v = \sqrt{\frac{3.98 \times 10^{14}}{6.77 \times 10^{6}}} = \sqrt{5.88 \times 10^{7}} \approx 7\,670\ \text{m/s}, \]
+casi $28\,000$~km/h. Una vuelta mide $2\pi r \approx 4.25 \times 10^7$~m y tarda $\frac{4.25 \times 10^7}{7\,670} \approx 5\,540$~s,
+unos $92$ minutos. A esa altura,
+$g = \frac{3.98 \times 10^{14}}{(6.77 \times 10^{6})^2} \approx 8.7\ \text{m/s}^2$: casi el $90\,\%$ del valor en el suelo. Los
+astronautas flotan dentro de la estación no porque allí no haya gravedad, sino porque ellos y la estación caen juntos, con la
+misma aceleración. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de caída}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Decida si el aire cuenta. Si el enunciado no lo menciona o dice «en el vacío», use caída libre: $a = g$ para todos.
+  \item Escoja el sentido positivo (hacia abajo si solo cae; hacia arriba si se lanza hacia arriba) y respete los signos.
+  \item Use $v = g\,t$ y $d = \frac{1}{2} g t^2$ desde el reposo; para un lanzamiento hacia arriba, la subida dura $v_0/g$ y la
+    altura máxima es $v_0^2/(2g)$.
+  \item Use el valor de $g$ que indique el problema: $9.8$ o $10\ \text{m/s}^2$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una balanza de dos platos compara masas y marca lo mismo en la Luna que en la Tierra; un dinamómetro o una báscula de
+    resorte mide fuerzas, y en la Luna marca unas seis veces menos.
+  \item «Ingravidez» es un nombre engañoso: en órbita la gravedad sigue actuando. Lo que desaparece es la sensación de peso,
+    porque el piso ya no tiene que sostenernos: cae con nosotros.
+  \item En el aire, lo que importa no es solo la masa ni solo la forma, sino las dos a la vez: una hoja arrugada en bola y una
+    hoja extendida tienen la misma masa y caen muy distinto.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Si la distancia entre los centros de la Tierra y un satélite se duplicara, la fuerza de atracción entre ellos
+\par\vspace{2mm}
+\opc{A}{se reduciría a la mitad.}
+\opc{B}{se reduciría a la cuarta parte.}
+\opc{C}{se duplicaría.}
+\opc{D}{no cambiaría, porque las masas son las mismas.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} La distancia va al cuadrado: $2^2 = 4$, y la fuerza queda dividida entre $4$.}
+\trampa{zcoral}{\textbf{A} olvida el cuadrado y trata la relación como inversa simple.}
+\trampa{zcoral}{\textbf{C} confunde el sentido: alejarse debilita la atracción, no la refuerza.}
+\trampa{zcoral}{\textbf{D} mira solo las masas; la distancia también está en la ley.}
+\end{asiexamen}
+
+\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use $g = 9.8\ \text{m/s}^2$ en la Tierra, $1.6\ \text{m/s}^2$ en la Luna y $3.7\ \text{m/s}^2$ en Marte.}
+\begin{probs}
+  \item ¿Cuánto pesa en la Tierra un objeto de $15$~kg? \res{$147$~N.}
+  \item Un objeto pesa $490$~N en la Tierra. ¿Cuál es su masa? \res{$50$~kg.}
+  \item ¿Cuánto pesa en la Luna el objeto de $15$~kg? \res{$24$~N; su masa sigue siendo $15$~kg.}
+  \item Un robot pesa $370$~N en Marte. ¿Cuál es su masa y cuánto pesaría en la Tierra? \res{$100$~kg; $980$~N.}
+  \item ¿Cuántas veces más pesa un objeto en la Tierra que en la Luna? \res{$9.8 \div 1.6 \approx 6$ veces.}
+  \item Un dinamómetro marca $24.5$~N con una bolsa colgada, en la Tierra. ¿Cuál es la masa de la bolsa? \res{$2.5$~kg.}
+\end{probs}
+\grupo{En los problemas 7 a 12 dos cuerpos se atraen con una fuerza $F$. ¿Qué fuerza tienen si…}
+\begin{probs}
+  \item …la distancia se duplica? \res{$F/4$.}
+  \item …una de las masas se triplica? \res{$3F$.}
+  \item …las dos masas se duplican y también la distancia? \res{$F$: $\frac{2 \cdot 2}{2^2} = 1$.}
+  \item …la distancia se reduce a la mitad? \res{$4F$.}
+  \item Halle la fuerza entre dos masas de $1\,000$~kg separadas $10$~m. \res{$6.67 \times 10^{-11} \cdot 10^6 / 100 = 6.67 \times 10^{-7}$~N.}
+  \item Un planeta tiene la misma masa que la Tierra y el doble de radio. ¿Cuánto vale $g$ en su superficie? \res{$9.8 \div 4 = 2.45\ \text{m/s}^2$.}
+\end{probs}
+\grupo{En los problemas 13 a 20 use $g = 10\ \text{m/s}^2$ y no tenga en cuenta el aire.}
+\begin{probs}
+  \item Se deja caer una piedra. ¿Qué velocidad tiene a los $3$~s? \res{$30$~m/s.}
+  \item ¿Cuánto ha caído a los $3$~s? \res{$45$~m.}
+  \item ¿Cuánto tarda en caer desde $80$~m? \res{$\sqrt{2(80)/10} = 4$~s.}
+  \item ¿Con qué velocidad llega al suelo desde $80$~m? \res{$40$~m/s.}
+  \item Se lanza un balón hacia arriba a $25$~m/s. ¿Cuánto tarda en llegar a la cima? \res{$2.5$~s.}
+  \item ¿Qué altura máxima alcanza el balón? \res{$\frac{625}{20} = 31.25$~m.}
+  \item ¿Cuánto vale la aceleración del balón en el punto más alto? \res{$10\ \text{m/s}^2$ hacia abajo.}
+  \item ¿Cuántos metros cae una piedra durante el tercer segundo (entre $t = 2$ y $t = 3$~s)? \res{$45 - 20 = 25$~m.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Para medir la profundidad de un pozo seco se suelta una piedra, que tarda $2$~s en tocar el fondo. ¿Qué profundidad tiene? ($g = 10\ \text{m/s}^2$) \res{$\frac{1}{2}(10)(4) = 20$~m.}
+  \item Un grupo midió el tiempo de caída de una bola desde varias alturas: $0.2$~m en $0.2$~s, $0.8$~m en $0.4$~s, $1.8$~m en $0.6$~s y $3.2$~m en $0.8$~s. ¿Qué valor de $g$ dan los datos? \res{$g = 2d/t^2 = 10\ \text{m/s}^2$ en los cuatro casos.}
+  \item Se sueltan desde la misma altura una hoja arrugada en bola y otra hoja igual, extendida. ¿Qué variable cambió, cuál se mantuvo y qué se concluye? \res{Cambió la forma (el área frente al aire); se mantuvo la masa. La extendida cae más despacio: el aire frena según la forma.}
+  \item ¿Cuánto vale $g$ a una altura sobre la superficie igual al radio de la Tierra? \res{$r = 2R$: $9.8 \div 4 = 2.45\ \text{m/s}^2$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En una cámara de vacío se sueltan al tiempo una bola de bolos y una de ping-pong. Es correcto afirmar que
+    \abcd{la de bolos llega primero}{llegan al tiempo}{la de ping-pong llega primero}{no caen, porque no hay aire}
+    \res{B. Sin aire, todos los cuerpos caen con la aceleración $g$.}
+  \item Un objeto de $30$~kg se lleva de la Tierra a la Luna ($g = 1.6\ \text{m/s}^2$). En la Luna su masa y su peso son
+    \abcd{$30$~kg y $48$~N}{$5$~kg y $48$~N}{$30$~kg y $294$~N}{$5$~kg y $294$~N}
+    \res{A. La masa no cambia; $P = 30 \cdot 1.6 = 48$~N.}
+  \item Una piedra lanzada hacia arriba está en el punto más alto. Allí su aceleración es
+    \abcd{cero}{$g$ hacia arriba}{$g$ hacia abajo}{mayor que $g$}
+    \res{C. La gravedad sigue actuando aunque la velocidad sea cero un instante.}
+  \item La gráfica de velocidad de un objeto que cae en el aire sube y después se vuelve horizontal. En el tramo horizontal
+    \abcd{la fuerza neta es cero}{no actúa el peso}{el aire ya no lo frena}{el objeto está quieto}
+    \res{A. Velocidad terminal: la resistencia del aire iguala al peso.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Si la Tierra atrae a la Luna, ¿por qué la Luna no choca contra ella? \res{Sí cae hacia la Tierra todo el tiempo, pero su velocidad de lado es tan grande que cae siguiendo la curva y da vueltas sin acercarse.}
+  \item Si se pudiera llegar al centro de la Tierra, ¿cuánto pesaría allí un objeto? \res{Casi nada: la masa de la Tierra lo atraería por igual en todas las direcciones y las atracciones se cancelarían.}
+  \item La Tierra atrae a una manzana con la misma fuerza con que la manzana atrae a la Tierra. ¿Por qué vemos caer la manzana y no subir la Tierra? \res{La fuerza es la misma, pero la masa de la Tierra es enorme y su aceleración es inmensamente pequeña.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Exprese $90$~km/h en m/s. \resp{$25$~m/s.}
+  \item Una atleta da una vuelta de $400$~m a una pista en $50$~s y termina donde empezó. Halle su rapidez media y su velocidad media. \resp{$8$~m/s; $0$.}
+  \item Un carro pasa de $0$ a $24$~m/s en $8$~s con aceleración constante. Halle la aceleración y la distancia recorrida. \resp{$3\ \text{m/s}^2$; $\frac{0 + 24}{2} \cdot 8 = 96$~m.}
+  \item ¿Qué indica un tramo horizontal en una gráfica de posición contra tiempo? ¿Y en una de velocidad contra tiempo? \resp{En posición, que el objeto está quieto; en velocidad, que se mueve con velocidad constante.}
+  \item Un objeto va a $10$~m/s durante $5$~s después de acelerar parejo desde el reposo durante otros $5$~s. ¿Qué distancia recorrió en los $10$~s? \resp{Área: $25 + 50 = 75$~m.}
+  \item Sobre una caja de $5$~kg actúan $35$~N hacia la derecha y $20$~N hacia la izquierda. Halle su aceleración. \resp{$15 \div 5 = 3\ \text{m/s}^2$ hacia la derecha.}
+  \item ¿Qué fuerza neta hace falta para dar a un balón de $0.5$~kg una aceleración de $40\ \text{m/s}^2$? \resp{$20$~N.}
+  \item Un camión de $6\,000$~kg frena de $15$~m/s a $0$ en $5$~s. ¿Qué fuerza neta lo frenó? \resp{$a = -3\ \text{m/s}^2$; $18\,000$~N hacia atrás.}
+  \item Un martillo golpea un clavo con $500$~N. ¿Con qué fuerza golpea el clavo al martillo? \resp{Con $500$~N, en sentido contrario (tercera ley).}
+  \item Una canica cae dentro de un frasco de aceite y pronto baja con velocidad constante. Compare las fuerzas que actúan sobre ella. \resp{La fuerza hacia arriba del aceite iguala al peso: la neta es cero.}
+  \item En un experimento con un carrito de $2$~kg se aplican $4$, $8$ y $12$~N. ¿Qué aceleraciones se esperan y qué relación muestran? \resp{$2$, $4$ y $6\ \text{m/s}^2$: la aceleración es directamente proporcional a la fuerza.}
+  \item Halle el peso de una persona de $45$~kg en la Tierra ($g = 9.8$) y en Marte ($g = 3.7\ \text{m/s}^2$). \resp{$441$~N y $166.5$~N; la masa es $45$~kg en los dos.}
+  \item Se deja caer una piedra durante $5$~s ($g = 10\ \text{m/s}^2$). ¿Con qué velocidad llega y cuánto cayó? \resp{$50$~m/s; $125$~m.}
+  \item Se lanza una pelota hacia arriba a $15$~m/s ($g = 10\ \text{m/s}^2$). Halle el tiempo de subida y la altura máxima. \resp{$1.5$~s; $\frac{225}{20} = 11.25$~m.}
+  \item Si las dos masas que se atraen se duplican y la distancia también se duplica, ¿qué pasa con la fuerza? \resp{No cambia: $\frac{2 \cdot 2}{2^2} = 1$.}
+  \item ¿Por qué un astronauta flota dentro de una nave en órbita? \resp{Porque él y la nave caen juntos con la misma aceleración; la gravedad sí actúa sobre ellos.}
+\end{probs}
+\end{problemas}

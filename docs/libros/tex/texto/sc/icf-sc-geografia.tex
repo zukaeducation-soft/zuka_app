@@ -1,0 +1,754 @@
+% Capítulo «Territorio y ambiente» (mundo icf-sc-geografia de la app). Libro 3, Sociales y Ciudadanas.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos, los datos y los
+% textos no repiten los de la app. Comando local: \icfscgeografiaOpc (opciones A–D una debajo de otra, para opciones largas).
+% Los climogramas, pirámides y casos de municipios son ilustrativos (datos inventados y redondeados) y así se dice en el texto.
+\providecommand{\icfscgeografiaOpc}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{~}>{\raggedright\arraybackslash}X@{}}A.&#1\\B.&#2\\C.&#3\\D.&#4\end{tabularx}}
+
+\capitulo{Territorio\\y ambiente}{%
+  \lista{8.1}{Regiones, mapas y población}
+  \lista{8.2}{Recursos, ambiente y desarrollo}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zcoral!10] (0,0) rectangle (80,8); \fill[zambar!12] (0,8) rectangle (80,16); \fill[zverde!12] (0,16) rectangle (80,24);
+    \fill[zviol!10] (0,24) rectangle (80,34); \fill[zhielo!35] (0,34) rectangle (80,44);
+    \foreach \y/\t in {4/cálido,12/templado,20/frío,29/páramo,39/nival}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (80,\y) {\t};}
+    \fill[ztinta!22] (0,0)--(4,0.6)--(9,6)--(13,25)--(15.5,21)--(18,9)--(21,8)--(25,8.4)--(28,22)--(30.5,41)--(33,24)--(37,7)--(40,2.4)--(45,2.6)--(49,15)--(52,22)--(55,21)--(58,22)--(60,27)--(63,15)--(66,4)--(70,2.2)--(74,1.6)--(74,0)--cycle;
+    \draw[ztinta,line width=.6pt] (0,0)--(4,0.6)--(9,6)--(13,25)--(15.5,21)--(18,9)--(21,8)--(25,8.4)--(28,22)--(30.5,41)--(33,24)--(37,7)--(40,2.4)--(45,2.6)--(49,15)--(52,22)--(55,21)--(58,22)--(60,27)--(63,15)--(66,4)--(70,2.2)--(74,1.6);
+    \fill[white] (30.5,41)--(29.6,37)--(31.4,37.6)--cycle;
+    \foreach \x/\y/\t in {13/25/Occidental,30.5/41/Central,60/27/Oriental}{\node[font=\zsf\tiny,text=znoche,anchor=south] at (\x,\y+.6) {\t};}
+    \node[font=\zsf\tiny,text=zazul,anchor=north west] at (0,-.6) {Pacífico};
+    \node[font=\zsf\tiny,text=zazul,anchor=north] at (22.5,-.6) {río Cauca};
+    \node[font=\zsf\tiny,text=zazul,anchor=north] at (42.5,-.6) {río Magdalena};
+    \node[font=\zsf\tiny,text=zazul,anchor=north] at (70,-.6) {Llanos};
+    \draw[ztinta,line width=.4pt] (0,0)--(80,0);
+  \end{tikzpicture}}{%
+  Un mismo día, en Colombia, alguien se abriga con ruana en un páramo y alguien se refresca en el mar a pocas horas de
+  camino. Un país en el que el clima depende más de la altura que de la época del año, en el que la gente se ha ido
+  concentrando en ciudades de montaña y en el que la riqueza natural es, a la vez, una oportunidad y un motivo de conflicto.
+  Este capítulo trata del territorio y de lo que hacemos con él.
+
+  En la primera sección aprenderás a ubicar el país, a reconocer sus regiones y pisos térmicos, a leer climogramas, mapas y
+  escalas, y a describir una población con su densidad, su crecimiento y su pirámide. En la segunda verás qué recursos tiene
+  Colombia, cuándo un recurso se agota aunque sea renovable, qué servicios presta la naturaleza sin cobrar, cómo se mide el
+  desarrollo y quién decide sobre el territorio.
+
+  En el examen estas preguntas casi nunca piden memorizar capitales. Piden \emph{interpretar}: leer un mapa o una gráfica,
+  hacer una cuenta corta con una escala o una densidad, prever el efecto de un cambio en la población o en un ecosistema y
+  reconocer qué intereses chocan en una decisión sobre el territorio.}
+
+% =====================================================================
+\seccion{Regiones, mapas y población}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentajes y cambio porcentual (Matemáticas, sección 1.1).
+  \item Leer tablas y gráficas de barras y de línea (Matemáticas, sección 1.1).
+  \item Ángulos y grados.
+\end{repaso}
+\introduccion Honda, en el Tolima, está a unos 230 metros sobre el nivel del mar y tiene una temperatura media cercana a
+$28\,^{\circ}$C. Bogotá, a menos de 150 kilómetros en línea recta, está a unos 2\,600 metros y su temperatura media ronda los
+$14\,^{\circ}$C. Las dos ciudades están casi a la misma distancia del ecuador y reciben casi el mismo sol. ¿Por qué una es
+calurosa y la otra fría todo el año? Esta sección responde esa y otras preguntas sobre el territorio:
+\begin{center}\itshape ¿Qué explica cómo es un lugar y cómo vive su gente?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.1 de Sociales. En la app relacionas datos de un texto con regiones, mapas y migraciones; aquí están las
+coordenadas, los pisos térmicos, los climogramas, las escalas con sus cuentas y las pirámides de población.}
+
+\tema{Dónde está Colombia} Para ubicar cualquier punto de la Tierra se usan dos medidas en grados.
+
+\begin{definicion}{Coordenadas geográficas}
+La \textbf{latitud} de un punto es su distancia angular al norte o al sur del ecuador, de $0^\circ$ a $90^\circ$ N o S. La
+\textbf{longitud} es su distancia angular al este o al oeste del meridiano de Greenwich, de $0^\circ$ a $180^\circ$ E u O.
+Entre los trópicos de Cáncer y de Capricornio, a unos $23.4^\circ$ a cada lado del ecuador, está la \textbf{zona
+intertropical}: allí el sol del mediodía va alto todo el año y la duración del día casi no cambia.
+\end{definicion}
+
+Colombia está, aproximadamente, entre los $12^\circ$ N y los $4^\circ$ S, y entre los $67^\circ$ y los $79^\circ$ de longitud
+oeste. La línea del ecuador cruza el sur del país, en la Amazonía. Es el único país de América del Sur con costas en el océano
+Pacífico y en el mar Caribe (que es parte del Atlántico).
+
+\begin{ejemplo}{¿Qué tan largo es el país?}
+El punto más al norte de Colombia, en La Guajira, está cerca de los $12.4^\circ$ N; el más al sur, junto al río Amazonas, cerca
+de los $4.2^\circ$ S. Un grado de latitud mide unos $111$~km. ¿Cuál es, aproximadamente, la distancia de norte a sur?
+
+\solucion Como un punto está al norte y el otro al sur del ecuador, las latitudes se \emph{suman}:
+\[ 12.4^\circ + 4.2^\circ = 16.6^\circ, \qquad 16.6 \cdot 111 \text{ km} \approx 1\,840 \text{ km}. \]
+El error típico es restar ($12.4 - 4.2$), como si los dos puntos estuvieran del mismo lado del ecuador. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Por qué aquí no hay invierno?}
+Un estudiante dice: «En diciembre es verano en Colombia, por eso hace calor». ¿Qué tiene de cierto y qué no?
+
+\solucion En los países lejos del ecuador las estaciones (invierno, verano) son cambios de temperatura: la inclinación del sol y la
+duración del día cambian mucho a lo largo del año. En la zona intertropical esos cambios son pequeños, así que la temperatura de un
+lugar casi no varía de un mes a otro. Lo que en Colombia se llama «invierno» y «verano» son en realidad la \textbf{temporada de
+lluvias} y la \textbf{temporada seca}. Si en diciembre hace más calor en un lugar es porque llueve menos y hay menos nubes, no
+porque cambie la estación astronómica. \fin
+\end{ejemplo}
+
+\tema{Relieve y regiones naturales} Los Andes entran a Colombia por el sur. En el nudo de los Pastos (Nariño) se dividen en
+dos ramales, y en el macizo Colombiano uno de ellos se abre en otros dos: así quedan las cordilleras Occidental, Central y
+Oriental. En el macizo nacen ríos como el Magdalena, el Cauca, el Patía y el Caquetá. Entre las cordilleras corren el Cauca y
+el Magdalena, que se unen antes de llegar al Caribe (figura 8.1.1).
+
+\begin{definicion}{Región natural}
+Una \textbf{región natural} es una parte del territorio con rasgos físicos comunes ---relieve, clima, vegetación, suelos y
+ríos--- que la distinguen de las vecinas. En Colombia se suelen reconocer seis: Caribe, Pacífica, Andina, Orinoquía, Amazonía
+e Insular. Sus límites son aproximados: una región natural no coincide con los límites de los departamentos.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=4mm,y=4mm]
+  \fill[zverde!10,draw=ztinta,line width=.5pt,line join=round]
+    (-71.7,12.45)--(-71.1,12.0)--(-71.3,11.8)--(-72.3,11.1)--(-72.9,10.4)--(-73.0,9.3)--(-72.8,9.0)--(-72.4,8.4)--(-72.4,7.5)
+    --(-72.0,7.0)--(-70.7,7.1)--(-69.4,6.1)--(-67.6,6.2)--(-67.8,5.3)--(-67.5,4.3)--(-67.9,2.8)--(-67.2,2.3)--(-66.9,1.2)
+    --(-68.2,1.7)--(-69.4,1.1)--(-69.9,0.6)--(-69.4,-1.1)--(-69.9,-4.2)--(-70.7,-3.8)--(-70.2,-2.6)--(-71.5,-2.3)--(-72.9,-2.4)
+    --(-73.7,-1.3)--(-74.8,-0.2)--(-75.8,0.1)--(-76.9,0.3)--(-77.4,0.8)--(-78.0,1.2)--(-78.85,1.45)--(-78.6,1.9)--(-78.0,2.6)
+    --(-77.4,3.3)--(-77.2,3.9)--(-77.5,4.6)--(-77.4,5.6)--(-77.6,6.5)--(-77.9,7.2)--(-77.4,7.9)--(-77.4,8.7)--(-77.0,8.3)
+    --(-76.8,7.9)--(-76.6,8.6)--(-76.2,9.3)--(-75.6,9.6)--(-75.55,10.4)--(-75.0,10.9)--(-74.8,11.05)--(-74.2,11.25)--(-73.4,11.3)
+    --(-72.9,11.6)--(-72.2,11.9)--cycle;
+  \draw[zgris,line width=.4pt,dashed] (-79.5,0)--(-66.3,0); \node[font=\zsf\tiny,text=zgris,anchor=west] at (-66.3,0) {ecuador};
+  \draw[zazul,line width=.7pt] (-76.4,1.9)--(-75.6,2.6)--(-74.9,4.4)--(-74.7,6.0)--(-74.4,8.0)--(-74.4,9.2)--(-74.8,10.1)--(-74.85,11.0);
+  \draw[zazul,line width=.6pt] (-76.6,2.2)--(-76.3,3.5)--(-75.9,5.0)--(-75.6,6.6)--(-75.1,8.4)--(-74.6,9.0);
+  \foreach \c in {zcoral}{%
+    \draw[\c,line width=1.6pt,line cap=round,opacity=.75] (-77.3,1.2)--(-76.9,3.0)--(-76.3,5.0)--(-76.1,7.0)--(-75.9,8.0);
+    \draw[\c,line width=1.6pt,line cap=round,opacity=.75] (-77.0,1.3)--(-76.6,1.9)--(-75.8,4.0)--(-75.4,6.0)--(-75.1,7.4);
+    \draw[\c,line width=1.6pt,line cap=round,opacity=.75] (-76.4,1.9)--(-75.1,3.1)--(-74.0,4.6)--(-73.0,6.2)--(-72.7,7.4)--(-72.9,9.4);}
+  \fill[zcoral,opacity=.75] (-73.7,10.85) circle (.35);
+  \fill[znoche] (-74.07,4.71) circle (.17); \node[font=\zsf\tiny,text=znoche,anchor=west] at (-73.9,4.85) {Bogotá};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black] at (-73.7,9.85) {CARIBE};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black,rotate=78] at (-77.0,4.9) {PACÍFICA};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black] at (-75.0,5.6) {ANDINA};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black] at (-70.2,4.6) {ORINOQUÍA};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black] at (-71.4,0.6) {AMAZONÍA};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!60!black,align=left,anchor=west] at (-81.2,11.7) {INSULAR};
+  \node[font=\zsf\tiny,text=zgris,align=left,anchor=north west] at (-81.2,11.15) {San Andrés,\\Providencia y\\Santa Catalina};
+  \fill[zverde!40] (-81.7,12.55) circle (.12); \fill[zverde!40] (-81.37,13.35) circle (.1);
+  \begin{scope}[shift={(-65.5,9)}]
+    \draw[zcoral,line width=1.6pt,opacity=.75] (0,0)--(1.2,0); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,0) {cordilleras};
+    \fill[zcoral,opacity=.75] (.6,-1.1) circle (.35); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,-1.1) {Sierra Nevada de Santa Marta};
+    \draw[zazul,line width=.7pt] (0,-2.2)--(1.2,-2.2); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,-2.2) {ríos Magdalena y Cauca};
+    \node[font=\zsf\tiny,text=zgris,anchor=west,align=left] at (0,-4) {Esquema sin escala exacta.\\Las islas no están en su\\posición real.};
+  \end{scope}
+\end{tikzpicture}}{Esquema de Colombia con sus seis regiones naturales, las tres cordilleras y los dos grandes ríos andinos.}
+
+La Andina es la región más poblada; la Orinoquía y la Amazonía, las más extensas y las menos pobladas. La región Insular reúne
+el archipiélago de San Andrés, Providencia y Santa Catalina, en el Caribe, y las islas del Pacífico, como Gorgona y Malpelo.
+Fuera de los Andes se levanta la Sierra Nevada de Santa Marta, un macizo aislado que pasa de la playa a las nieves en menos de
+50 kilómetros.
+
+\tema{La altura manda} En la zona intertropical, lo que más cambia la temperatura de un lugar a otro no es la época del año
+sino la altura sobre el nivel del mar. El aire que sube se expande y se enfría.
+
+\begin{propiedad}{Gradiente térmico}
+En promedio, la temperatura media del aire baja unos $0.6\,^{\circ}$C por cada $100$~m de ascenso (unos $6\,^{\circ}$C por
+kilómetro). Por tanto, entre dos lugares cercanos,
+\begin{equation}
+  \text{diferencia de temperatura} \approx 0.6 \cdot \frac{\text{diferencia de altura en metros}}{100} .
+\end{equation}
+\end{propiedad}
+
+\begin{ejemplo}{Temperatura y altura}
+(a) En la costa de una región la temperatura media es $27\,^{\circ}$C. ¿Cuál será, aproximadamente, la de un pueblo de la misma
+región a $2\,500$~m? (b) Si a nivel del mar hay $28\,^{\circ}$C, ¿a qué altura la temperatura media será de $15\,^{\circ}$C?
+
+\solucion (a) Por (1), la temperatura baja $0.6 \cdot \frac{2\,500}{100} = 0.6 \cdot 25 = 15\,^{\circ}$C. Queda
+$27 - 15 = 12\,^{\circ}$C. (b) Debe bajar $28 - 15 = 13\,^{\circ}$C. Cada $100$~m bajan $0.6\,^{\circ}$C, así que hacen falta
+\[ \frac{13}{0.6} \approx 21.7 \text{ tramos de } 100 \text{ m} \;\approx\; 2\,170 \text{ m}. \]
+Compruebe con Honda y Bogotá: $0.6 \cdot \frac{2\,600 - 230}{100} \approx 14\,^{\circ}$C de diferencia, justo lo que muestran sus
+temperaturas medias. \fin
+\end{ejemplo}
+
+\begin{definicion}{Piso térmico}
+Un \textbf{piso térmico} es una franja de altitud con una temperatura media, una vegetación y unos cultivos característicos. En
+Colombia se suelen distinguir cinco:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Piso & Altitud aproximada & Ejemplos de cultivos o vegetación \\ \midrule
+Cálido & 0 a 1\,000 m & plátano, cacao, arroz, caña \\
+Templado & 1\,000 a 2\,000 m & café, frutales \\
+Frío & 2\,000 a 3\,000 m & papa, hortalizas, ganado de leche \\
+Páramo & 3\,000 a unos 4\,500 m & frailejones, pajonales \\
+Nival & más de unos 4\,500 m & nieve y hielo \\ \bottomrule
+\end{tabular}\end{center}
+Los límites son aproximados y cambian según la fuente y la región.
+\end{definicion}
+
+\tema{Tiempo, clima y lluvias} El \textbf{tiempo atmosférico} es el estado del aire en un lugar y un momento (hoy llueve, hoy
+hace sol). El \textbf{clima} es el comportamiento promedio del tiempo durante muchos años. En Colombia, lo que más cambia a lo
+largo del año es la lluvia. Una franja de nubes y lluvias cercana al ecuador, la zona de convergencia intertropical, se mueve
+hacia el norte y hacia el sur siguiendo al sol y pasa dos veces al año sobre buena parte del país. Por eso en gran parte de la
+región Andina hay \emph{dos} temporadas de lluvias, hacia marzo--mayo y septiembre--noviembre, mientras que en otras regiones,
+como el Caribe, la temporada seca principal llega a comienzos del año.
+
+\figmargen{\begin{tikzpicture}[x=3mm,y=.2mm]
+  \foreach \v in {0,50,100,150}{\draw[zlinea,line width=.3pt] (0,\v)--(12,\v); \node[font=\zsf\tiny,text=zazul,anchor=east] at (-.1,\v) {\v};}
+  \foreach \m/\l [count=\i from 0] in {40/E,50/F,90/M,120/A,110/M,60/J,45/J,50/A,80/S,130/O,110/N,60/D}{%
+    \fill[zazul!25] (\i+.15,0) rectangle (\i+.85,\m); \draw[zazul,line width=.35pt] (\i+.15,0) rectangle (\i+.85,\m);
+    \node[font=\zsf\tiny,text=zgris] at (\i+.5,-9) {\l};}
+  \draw[zcoral,line width=.8pt] plot coordinates {(.5,98) (1.5,99.4) (2.5,100.8) (3.5,101.5) (4.5,100.8) (5.5,98) (6.5,96.6) (7.5,97.3) (8.5,98.7) (9.5,99.4) (10.5,100.1) (11.5,98.7)};
+  \foreach \t in {0,10,20}{\pgfmathsetmacro{\yy}{\t*7}\node[font=\zsf\tiny,text=zcoral,anchor=west] at (12.1,\yy) {\t};}
+  \node[font=\zsf\tiny,text=zazul,anchor=south west] at (-1.8,152) {mm};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (11.6,152) {$^\circ$C};
+\end{tikzpicture}}{Climograma de un municipio andino (datos ilustrativos). Barras: lluvia de cada mes. Línea: temperatura media.}
+
+\begin{ejemplo}{Leer un climograma}
+La figura 8.1.2 es el climograma de un municipio andino. (a) ¿En qué meses llueve más? (b) ¿Cuánto cambia la temperatura media
+en el año? (c) ¿Cuánto llueve en total? (d) ¿Qué conclusión sobre el clima se puede sacar?
+
+\solucion (a) Hay dos máximos: abril ($120$~mm) y octubre ($130$~mm). (b) La línea casi no se mueve: entre $13.8$ y
+$14.5\,^{\circ}$C, menos de $1\,^{\circ}$C de diferencia. (c) Sumando las barras:
+$40 + 50 + 90 + 120 + 110 + 60 + 45 + 50 + 80 + 130 + 110 + 60 = 945$~mm al año. (d) Es un clima frío de montaña
+(alrededor de $14\,^{\circ}$C), con temperatura casi constante y lluvia en dos temporadas: el patrón típico de los Andes
+intertropicales. Lo que marca el calendario agrícola aquí es la lluvia, no el frío o el calor. \fin
+\end{ejemplo}
+
+El clima también cambia de un año a otro. Durante \textbf{El Niño}, el calentamiento de las aguas del Pacífico ecuatorial
+suele traer menos lluvias a las regiones Andina y Caribe: sequías, incendios y embalses bajos, como en el racionamiento de
+energía de 1992. Durante \textbf{La Niña} suele llover más; la de 2010 y 2011 trajo inundaciones que afectaron a millones de
+personas.
+
+\tema{Mapas y escalas} Un mapa es una representación reducida y simplificada del territorio. Siempre escoge qué mostrar y a qué
+tamaño. Para leer distancias se usa la escala.
+
+\begin{definicion}{Escala}
+La \textbf{escala numérica} $1 : n$ indica que una unidad medida en el mapa equivale a $n$ unidades iguales en la realidad. La
+\textbf{escala gráfica} es una regla dibujada con la distancia real que representa cada tramo. Una escala es \textbf{más
+grande} cuanto menor es $n$: muestra menos territorio con más detalle.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,1,2,3}{\pgfmathsetmacro{\c}{mod(\i,2)==0?"znoche":"white"}\fill[\c] (\i*8,0) rectangle (\i*8+8,2); }
+  \draw[znoche,line width=.4pt] (0,0) rectangle (32,2);
+  \foreach \i/\t in {0/0,1/5,2/10,3/15,4/20}{\node[font=\zsf\tiny,text=ztinta] at (\i*8,-2.4) {\t};}
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (32.8,-2.4) {km};
+  \node[font=\zsf\tiny,text=zgris] at (16,5) {cada tramo de 8 mm son 5 km};
+\end{tikzpicture}}{Una escala gráfica. Si el mapa se amplía o se reduce en una fotocopia, la regla cambia con él y sigue siendo correcta; la escala numérica, no.}
+
+\begin{ejemplo}{De centímetros a kilómetros}
+(a) En un mapa a escala $1 : 250\,000$ dos pueblos están a $3.2$~cm. ¿Qué distancia real los separa? (b) Dos ciudades están a
+$15$~km. ¿A cuántos centímetros quedan en un mapa $1 : 500\,000$?
+
+\solucion (a) $3.2 \cdot 250\,000 = 800\,000$~cm. Como $1$~km $= 100\,000$~cm, son $8$~km. (b) $15$~km $= 1\,500\,000$~cm, y
+$\frac{1\,500\,000}{500\,000} = 3$~cm. Un atajo útil: en una escala $1 : n$, un centímetro equivale a $\frac{n}{100\,000}$
+kilómetros (en $1 : 250\,000$, a $2.5$~km). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Las áreas no se escalan igual}
+En un plano a escala $1 : 20\,000$ un parque es un rectángulo de $5$~cm por $3$~cm. ¿Cuál es su área real?
+
+\solucion Cada lado se convierte por separado: $5 \cdot 20\,000 = 100\,000$~cm $= 1$~km y $3 \cdot 20\,000 = 60\,000$~cm $=
+0.6$~km. El área es $1 \cdot 0.6 = 0.6$~km$^2$. El error típico es convertir el área del mapa ($15$~cm$^2$) multiplicando por
+$20\,000$ una sola vez: en el área la escala actúa dos veces, una por cada lado. \fin
+\end{ejemplo}
+
+Ningún mapa plano del mundo es fiel en todo, porque la Tierra es casi una esfera. La proyección de Mercator, por ejemplo,
+conserva las formas pequeñas y las direcciones, pero agranda las tierras lejanas del ecuador: en ella Groenlandia parece tan
+grande como África, que en realidad es unas catorce veces mayor.
+
+\tema{La población: cuánta, dónde y cómo cambia} Colombia tenía unos 48 millones de habitantes según el censo de 2018 (cifra
+ajustada por el DANE), repartidos de forma muy desigual.
+
+\begin{definicion}{Densidad, crecimiento natural y saldo migratorio}
+La \textbf{densidad de población} es el número de habitantes por kilómetro cuadrado. El \textbf{crecimiento natural} es la
+diferencia entre nacimientos y defunciones; dividida entre la población, da la tasa de crecimiento natural (se suele dar por
+mil, ‰). El \textbf{saldo migratorio} es la diferencia entre las personas que llegan a vivir a un lugar y las que se van. El
+cambio total de la población es la suma de los dos.
+\end{definicion}
+
+\begin{ejemplo}{La densidad de un país y la de sus partes}
+La superficie continental de Colombia es de unos $1\,141\,700$~km$^2$. ¿Cuál era su densidad con $48$ millones de habitantes?
+¿Qué esconde ese número?
+
+\solucion
+\[ \frac{48\,000\,000}{1\,141\,700} \approx 42 \text{ habitantes por km}^2. \]
+Es un promedio que no describe a casi ningún lugar: en las grandes ciudades andinas hay miles de habitantes por kilómetro
+cuadrado, y en departamentos de la Amazonía, menos de uno. Como pasa con la media de unos datos con valores extremos, la
+densidad nacional sirve para comparar países, no para describir cómo vive la gente en cada parte. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Cuánto creció el municipio?}
+Un municipio de $50\,000$ habitantes tuvo en un año $900$ nacimientos y $350$ defunciones; llegaron a vivir $1\,200$ personas y
+se fueron $700$. Halle el crecimiento natural, el saldo migratorio y el crecimiento total en porcentaje.
+
+\solucion Crecimiento natural: $900 - 350 = 550$ personas, es decir $\frac{550}{50\,000} = 11$‰. Saldo migratorio:
+$1\,200 - 700 = 500$. Crecimiento total: $550 + 500 = 1\,050$ personas, que son $\frac{1\,050}{50\,000} = 2.1\,\%$. Casi la
+mitad del crecimiento viene de la migración: sin saberlo, un plan que solo mirara los nacimientos se quedaría corto. \fin
+\end{ejemplo}
+
+Las personas migran por \emph{factores de expulsión} del lugar de origen (falta de empleo, violencia, desastres) y \emph{factores
+de atracción} del lugar de destino (trabajo, estudio, servicios, familia). La migración es \textbf{interna} si ocurre dentro del
+país y \textbf{externa} si cruza fronteras; es \textbf{forzada} cuando la persona no tuvo opción de quedarse. En Colombia el
+conflicto armado ha desplazado de manera forzada a millones de personas, y desde finales de la década de 2010 el país recibió a
+millones de migrantes de Venezuela.
+
+\figura{\begin{tikzpicture}[x=1.6mm,y=3.2mm]
+  \begin{scope}
+    \foreach \e/\h/\m [count=\i from 0] in {0--9/13/13,10--19/11/11,20--29/9/9,30--39/7/7,40--49/5/5,50--59/3/3,60--69/1.5/1.5,70\,+/.5/.5}{%
+      \fill[zazul!35] (-\h,\i) rectangle (0,\i+.85); \fill[zcoral!35] (0,\i) rectangle (\m,\i+.85);
+      \draw[zazul,line width=.35pt] (-\h,\i) rectangle (0,\i+.85); \draw[zcoral,line width=.35pt] (0,\i) rectangle (\m,\i+.85);
+      \node[font=\zsf\tiny,text=zgris] at (-15.5,\i+.42) {\e};}
+    \draw[ztinta,line width=.4pt] (-14,0)--(14,0);
+    \foreach \v in {-10,-5,5,10}{\draw[ztinta,line width=.3pt] (\v,0)--(\v,-.25); \pgfmathtruncatemacro{\a}{abs(\v)}\node[font=\zsf\tiny,text=zgris] at (\v,-.7) {\a};}
+    \node[font=\zsf\tiny,text=zgris] at (0,-.7) {0};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,9.2) {Municipio A};
+    \node[font=\zsf\tiny,text=zazul,anchor=east] at (-1,8.4) {hombres};
+    \node[font=\zsf\tiny,text=zcoral,anchor=west] at (1,8.4) {mujeres};
+  \end{scope}
+  \begin{scope}[shift={(40,0)}]
+    \foreach \h [count=\i from 0] in {5,5.5,6.5,7,7.5,7,6.5,5}{%
+      \fill[zazul!35] (-\h,\i) rectangle (0,\i+.85); \fill[zcoral!35] (0,\i) rectangle (\h,\i+.85);
+      \draw[zazul,line width=.35pt] (-\h,\i) rectangle (0,\i+.85); \draw[zcoral,line width=.35pt] (0,\i) rectangle (\h,\i+.85);}
+    \draw[ztinta,line width=.4pt] (-14,0)--(14,0);
+    \foreach \v in {-10,-5,5,10}{\draw[ztinta,line width=.3pt] (\v,0)--(\v,-.25); \pgfmathtruncatemacro{\a}{abs(\v)}\node[font=\zsf\tiny,text=zgris] at (\v,-.7) {\a};}
+    \node[font=\zsf\tiny,text=zgris] at (0,-.7) {0};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,9.2) {Municipio B};
+  \end{scope}
+  \node[font=\zsf\tiny,text=zgris] at (20,-1.6) {porcentaje de la población total en cada grupo de edad y sexo};
+\end{tikzpicture}}{Dos pirámides de población (datos ilustrativos). La de A, de base ancha, es progresiva: muchos niños y pocos
+mayores. La de B, de base estrecha y parte alta ancha, es regresiva: una población envejecida.}
+
+\begin{ejemplo}{Dos pirámides, dos futuros}
+Use la figura 8.1.3. (a) ¿Qué porcentaje de la población de cada municipio tiene menos de 20 años? (b) ¿Y 60 años o más?
+(c) ¿Qué servicio públicos tendrá que ampliar cada uno en los próximos años?
+
+\solucion Cada barra es un porcentaje de la población total, y hay que sumar hombres y mujeres. (a) En A:
+$2(13 + 11) = 48\,\%$; en B: $2(5 + 5.5) = 21\,\%$. (b) En A: $2(1.5 + 0.5) = 4\,\%$; en B: $2(6.5 + 5) = 23\,\%$. (c) A
+necesitará más cupos en colegios y, pronto, empleo para muchos jóvenes que llegan a la edad de trabajar. B necesitará más salud
+para mayores, cuidado y pensiones, y menos aulas de primaria. Una pirámide es una predicción: los niños de hoy son los adultos de
+dentro de veinte años. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un mapa o una gráfica del territorio}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el título, la fecha y la fuente: ¿qué muestra, de cuándo es y quién lo hizo?
+  \item Identifique el tipo: político (límites), físico (relieve y ríos) o temático (un solo asunto).
+  \item Revise la escala y la leyenda: cuánto vale cada centímetro y qué significa cada color o símbolo.
+  \item Haga la cuenta que pide la pregunta (distancia, área, densidad, porcentaje) con las unidades correctas.
+  \item Pregúntese qué deja por fuera el mapa: lo que no está dibujado no significa que no exista.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La altura no es lo único que cambia la temperatura: también influyen la cercanía al mar, los vientos y la vegetación.
+    El gradiente de $0.6\,^{\circ}$C por cada $100$~m es un promedio útil, no una ley exacta.
+  \item Densidad alta no quiere decir pobreza ni densidad baja riqueza: hay barrios densos y prósperos, y zonas rurales vacías
+    y pobres. La densidad mide cómo se reparte la gente, no cómo vive.
+  \item En una pirámide de población cada barra puede ser un número de personas o un porcentaje; antes de comparar dos
+    pirámides, compruebe cuál de los dos usa cada una.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En una ciudad la temperatura media de cada mes varía menos de $1\,^{\circ}$C a lo largo del año, y la lluvia tiene dos máximos,
+uno hacia abril y otro hacia octubre. Lo más probable es que la ciudad
+\par\vspace{2mm}
+\opc{A}{tenga cuatro estaciones marcadas.}
+\opc{B}{esté cerca de uno de los polos.}
+\opc{C}{esté en la zona intertropical, en una zona de montaña andina.}
+\opc{D}{no reciba lluvias en los meses de julio y agosto.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} La temperatura casi constante es propia de la zona intertropical, y las dos
+  temporadas de lluvias, de buena parte de los Andes colombianos.}
+\trampa{zcoral}{\textbf{A}: con cuatro estaciones la temperatura cambiaría mucho entre el verano y el invierno.}
+\trampa{zcoral}{\textbf{B}: cerca de los polos la diferencia de temperatura entre estaciones es enorme.}
+\trampa{zcoral}{\textbf{D} exagera: que llueva menos a mitad de año no quiere decir que no llueva nada.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 use que un grado de latitud mide unos $111$~km.}
+\begin{probs}
+  \item ¿Qué distancia separa, de norte a sur, un punto a $6^\circ$ N de otro a $2^\circ$ N? \res{$4 \cdot 111 = 444$~km.}
+  \item ¿Y un punto a $3^\circ$ N de otro a $1^\circ$ S? \res{$4 \cdot 111 = 444$~km: las latitudes a lados distintos del ecuador se suman.}
+  \item ¿Por qué en la zona intertropical la temperatura casi no cambia en el año? \res{Porque el sol del mediodía va alto todo el año y la duración del día casi no cambia.}
+  \item ¿Qué se llama «invierno» en el habla de Colombia? \res{La temporada de lluvias.}
+\end{probs}
+\grupo{En los problemas 5 a 8 use el gradiente de $0.6\,^{\circ}$C por cada $100$~m.}
+\begin{probs}
+  \item A $500$~m hay $25\,^{\circ}$C. ¿Qué temperatura habrá a $2\,000$~m? \res{Baja $0.6 \cdot 15 = 9\,^{\circ}$C: unos $16\,^{\circ}$C.}
+  \item Un pueblo está a $1\,800$~m y otro a $3\,000$~m. ¿Cuántos grados más frío es el segundo? \res{$0.6 \cdot 12 = 7.2\,^{\circ}$C.}
+  \item A nivel del mar hay $27\,^{\circ}$C. ¿A qué altura habrá $18\,^{\circ}$C? \res{Debe bajar $9\,^{\circ}$C: $\frac{9}{0.6} \cdot 100 = 1\,500$~m.}
+  \item ¿En qué piso térmico se cultiva más probablemente la papa: en uno a $300$~m o en uno a $2\,700$~m? \res{A $2\,700$~m, en el piso frío.}
+\end{probs}
+\grupo{En los problemas 9 a 12 trabaje con escalas.}
+\begin{probs}
+  \item En un mapa $1 : 100\,000$ un camino mide $7$~cm. ¿Cuánto mide en realidad? \res{$700\,000$~cm $= 7$~km.}
+  \item En un mapa $1 : 2\,000\,000$, ¿cuántos kilómetros representa un centímetro? \res{$20$~km.}
+  \item Una finca mide $4$~cm por $2.5$~cm en un plano $1 : 10\,000$. ¿Cuál es su área real en hectáreas ($1$~ha $= 10\,000$~m$^2$)? \res{$400$~m por $250$~m: $100\,000$~m$^2 = 10$~ha.}
+  \item ¿Cuál escala es más grande, $1 : 25\,000$ o $1 : 500\,000$? ¿Cuál mostraría las calles de un pueblo? \res{$1 : 25\,000$, la de $n$ menor; es la que muestra más detalle.}
+\end{probs}
+\grupo{En los problemas 13 y 14 calcule.}
+\begin{probs}
+  \item Un municipio de $360$~km$^2$ tiene $27\,000$ habitantes. ¿Cuál es su densidad? \res{$75$ habitantes por km$^2$.}
+  \item Una ciudad de $200\,000$ habitantes tuvo $2\,800$ nacimientos y $1\,200$ defunciones en un año, y un saldo migratorio de $-400$. ¿Cuánto cambió su población, en porcentaje? \res{$1\,600 - 400 = 1\,200$ personas: $0.6\,\%$.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{La familia que llegó en diciembre}{Texto original: crónica imaginada}
+Hernán llegó primero, solo, en marzo. En la vereda la cosecha de café se había pagado mal dos años seguidos y la escuela se
+había quedado sin maestra.\linelabel{expulsion} Un primo le consiguió trabajo en una obra en la ciudad, a cuatro horas de bus.
+
+Vivió ocho meses en una pieza alquilada. Ahorró, buscó un apartamento en un barrio del borde y en diciembre llegaron su esposa
+y sus tres hijos, de cuatro, nueve y doce años.\linelabel{familia} En el barrio casi todas las familias vienen de algún pueblo;
+los mayores conservan el acento, los niños ya hablan como en la ciudad.
+
+El colegio del barrio no tenía cupo para el mayor. Lo matricularon en otro, a cuarenta minutos a pie.\linelabel{cupo} La
+esposa de Hernán, que en la vereda cuidaba gallinas y una huerta, consiguió trabajo cosiendo en un taller.
+
+«Aquí todo cuesta», dice ella. «Allá teníamos la comida, pero no había futuro para los muchachos».\linelabel{atraccion} Los
+abuelos se quedaron en la vereda. Hernán dice que algún día volverá; los niños no lo dicen.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 15 a 18 use la crónica.}
+\begin{probs}
+  \item ¿Es una migración interna o externa? ¿Voluntaria o forzada? \res{Interna (dentro del país) y por decisión, sin amenaza que los obligara.}
+  \item Nombre un factor de expulsión y uno de atracción que aparezcan en el texto. \res{Expulsión: café mal pagado o escuela sin maestra (\renglon{expulsion}). Atracción: trabajo en la obra o futuro para los hijos.}
+  \item ¿Qué efecto de la llegada de familias jóvenes sobre la ciudad muestra el \renglon{cupo}? \res{Falta de cupos escolares: la demanda de colegios crece en los barrios que reciben migrantes.}
+  \item ¿Qué le pasará, probablemente, a la pirámide de la vereda si muchas familias jóvenes hacen lo mismo? \res{Se estrechará en la base y en las edades de trabajar; quedarán sobre todo personas mayores.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un municipio tiene una pirámide de base muy ancha y punta muy estrecha. La necesidad que más crecerá en los próximos quince años es
+    \icfscgeografiaOpc{hogares geriátricos}{empleo y educación para jóvenes}{pensiones}{cementerios}
+    \res{B. Los muchos niños de hoy serán jóvenes que estudian y buscan trabajo.}
+  \item En un mapa $1 : 50\,000$ un lote cuadrado mide $2$~cm de lado. Su área real es
+    \icfscgeografiaOpc{$1$~km$^2$}{$100\,000$~m$^2$}{$2$~km$^2$}{$10\,000$~m$^2$}
+    \res{A. Cada lado mide $100\,000$~cm $= 1$~km; el área es $1$~km$^2$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un mapa hecho por una comunidad puede mostrar cosas que no muestra un mapa oficial del mismo lugar? \res{Porque cada mapa escoge qué mostrar según para qué se hace; la comunidad conoce usos, nombres y caminos que a otros no les interesaron o no conocían.}
+  \item Un país tiene densidad baja y, sin embargo, sus ciudades están congestionadas. ¿Cómo es posible?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Recursos, ambiente y desarrollo}
+\begin{entrada}
+\begin{repaso}
+  \item Pisos térmicos y regiones naturales (sección 8.1).
+  \item Los derechos colectivos y la acción de tutela (sección 1.2).
+  \item Causas y consecuencias encadenadas (sección 5.1).
+\end{repaso}
+\introduccion Durante diez años un municipio de los Llanos vivió de las regalías del petróleo: pavimentó calles, construyó un
+coliseo y amplió el acueducto. Un día los pozos empezaron a producir menos y el presupuesto se redujo a la mitad. Los concejales
+se preguntaron qué había quedado de esa riqueza. La pregunta no es solo de ese municipio; es la del desarrollo sostenible:
+\begin{center}\itshape ¿Cómo usar hoy la naturaleza sin quitarles a otros, aquí o mañana, lo que necesitan?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.2 de Sociales. En la app clasificas recursos y efectos, y pruebas propuestas sobre un texto; aquí están el
+modelo de un recurso que se agota, los servicios de la naturaleza, los bienes comunes, cómo se mide el desarrollo y qué dice la
+Constitución.}
+
+\tema{Recursos que se reponen y recursos que se acaban} Todo lo que la gente toma de la naturaleza para vivir o producir es un
+recurso natural. La pregunta clave es a qué ritmo se repone.
+
+\begin{definicion}{Recursos renovables y no renovables}
+Un \textbf{recurso natural renovable} se repone por procesos naturales en un tiempo comparable al de una vida humana (el agua de
+un río, un bosque, la pesca, el suelo bien cuidado); puede agotarse si se usa más rápido de lo que se repone. Un \textbf{recurso
+no renovable} existe en cantidades fijas o tarda millones de años en formarse (el petróleo, el carbón, el oro, el níquel): todo
+lo que se extrae se pierde para siempre. Algunos, como la luz del sol o el viento, se consideran \textbf{inagotables}.
+\end{definicion}
+
+\begin{propiedad}{El límite de un recurso renovable}
+Si un recurso renovable se repone una cantidad $R$ cada año, se puede usar indefinidamente siempre que lo que se extrae cada
+año no pase de $R$. Si se extrae más, la reserva disminuye año tras año, y como una reserva menor suele reponerse menos, la
+caída tiende a acelerarse.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=6.4mm,y=1.45mm]
+  \foreach \v in {0,10,20}{\draw[zlinea,line width=.3pt] (0,\v)--(5.2,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v\,000};}
+  \foreach \x in {0,...,5}{\node[font=\zsf\tiny,text=zgris] at (\x,-2.2) {\x};}
+  \draw[zverde,line width=.8pt] (0,20)--(5,20);
+  \draw[zcoral,line width=.8pt] plot coordinates {(0,20) (1,19) (2,17.85) (3,16.53) (4,15.01) (5,13.26)};
+  \foreach \x/\y in {1/19,2/17.85,3/16.53,4/15.01,5/13.26}{\fill[zcoral] (\x,\y) circle (.6pt);}
+  \node[font=\zsf\tiny,text=zverde!70!black,anchor=south] at (2.5,20.4) {se pescan 3\,000};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north east] at (5,12.5) {se pescan 4\,000};
+  \node[font=\zsf\tiny,text=zgris] at (2.5,-5) {años};
+\end{tikzpicture}}{Peces en el lago del ejemplo 1 (modelo simplificado). Pescar lo que se repone mantiene la reserva; pescar un poco más la hunde cada año más rápido.}
+
+\begin{ejemplo}{El lago y la cuota de pesca}
+En un lago viven $20\,000$ peces y, en un modelo simplificado, la población crece un $15\,\%$ al año antes de la pesca.
+(a) ¿Cuántos peces se pueden pescar al año sin que la población baje? (b) ¿Qué pasa en cinco años si se pescan $4\,000$ al año?
+
+\solucion (a) El crecimiento es $0.15 \cdot 20\,000 = 3\,000$ peces. Si se pescan $3\,000$, la población vuelve cada año a
+$20\,000$. (b) Año a año: $20\,000 \cdot 1.15 - 4\,000 = 19\,000$; luego $19\,000 \cdot 1.15 - 4\,000 = 17\,850$; luego
+$16\,527.5$; luego $\approx 15\,007$; luego $\approx 13\,258$ (figura 8.2.1). En cinco años se pierde un tercio de la reserva,
+y la caída de cada año es mayor que la del anterior ($1\,000$, $1\,150$, $1\,322$\ldots) porque cada vez hay menos peces que se
+reproduzcan. Pescar solo un tercio más de lo que se repone no es «un poquito más»: es el camino a vaciar el lago. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Renovable en teoría}
+Clasifique y explique: (a) el agua de un acuífero profundo que se recarga en miles de años; (b) el suelo fértil de una ladera,
+que tarda siglos en formar unos pocos centímetros; (c) el viento de La Guajira.
+
+\solucion (a) En teoría es renovable, pero a escala humana se comporta como \textbf{no renovable}: si se bombea, en la práctica
+no vuelve. (b) Igual: el suelo se forma tan despacio que una ladera erosionada en una década no se recupera en la vida de
+quien la perdió. (c) El viento es \textbf{inagotable}: usarlo hoy no deja menos para mañana. La lección: la etiqueta
+«renovable» no basta; hay que comparar el ritmo de uso con el ritmo de reposición. \fin
+\end{ejemplo}
+
+\tema{Los recursos de Colombia} Colombia tiene petróleo (sobre todo en los Llanos), carbón (en La Guajira y el Cesar), níquel (en
+Córdoba), oro, esmeraldas (en Boyacá), mucha agua y una biodiversidad excepcional: es uno de los países megadiversos y el que
+tiene más especies de aves registradas en el mundo. El petróleo y el carbón han sido por años sus principales productos de
+exportación.
+
+\begin{definicion}{Regalía}
+La \textbf{regalía} es el pago que recibe el Estado por permitir la explotación de un recurso natural no renovable, que según la
+Constitución (artículo 360) le pertenece. Las regalías se reparten entre la Nación, los departamentos y los municipios mediante
+el Sistema General de Regalías.
+\end{definicion}
+
+Como los recursos no renovables se acaban, la pregunta sobre las regalías no es solo cuánto entra sino en qué se invierte: en
+algo que siga produciendo cuando el pozo se seque (educación, vías, otras actividades económicas) o en gastos que se agotan con
+él. Es la pregunta de los concejales de la introducción.
+
+\tema{Lo que la naturaleza hace sin cobrar} Un bosque no solo da madera. Regula el agua, retiene el suelo, guarda carbono y
+alberga a los polinizadores de los cultivos vecinos. Nada de eso aparece en una factura, y por eso es fácil destruirlo sin
+notarlo.
+
+\begin{definicion}{Servicios ecosistémicos y externalidad}
+Los \textbf{servicios ecosistémicos} son los beneficios que la gente obtiene de los ecosistemas: de \emph{provisión} (agua,
+alimento, madera), de \emph{regulación} (clima, inundaciones, polinización, calidad del aire) y \emph{culturales} (recreación,
+valor espiritual). Una \textbf{externalidad} es el efecto de una actividad sobre personas que no participan en ella y que no
+se paga ni se cobra en el precio: puede ser negativa (contaminación) o positiva.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    caja/.style={draw=#1,fill=#1!10,line width=.5pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=16mm,align=center,inner sep=1.3pt,minimum height=9mm}]
+  \node[caja=zambar] (a) at (-9.5,0) {finca A:\\fumiga sin control};
+  \node[caja=zverde] (b) at (9.5,0) {finca B:\\café en flor};
+  \node[caja=zcoral] (c) at (0,-14) {menos abejas en la zona};
+  \draw[ztinta,-{Stealth[length=1.2mm]},line width=.45pt] (a.south)--(c.north west);
+  \draw[ztinta,-{Stealth[length=1.2mm]},line width=.45pt] (c.north east)--(b.south);
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (9.5,-7.5) {menos\\cosecha};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (0,-21) {B paga un costo que no\\aparece en las cuentas de A};
+\end{tikzpicture}}{Una externalidad negativa: el daño cae sobre quien no tomó la decisión.}
+
+\begin{ejemplo}{Las abejas del vecino}
+La finca A cultiva hortalizas y fumiga con un insecticida fuerte; la finca B, al lado, tiene café. En dos años las abejas casi
+desaparecen de la zona y la cosecha de B baja (figura 8.2.2). ¿Qué servicio ecosistémico se perdió? ¿Por qué A no tiene en
+cuenta ese daño al decidir?
+
+\solucion Se perdió un servicio de \textbf{regulación}: la polinización. A no lo tiene en cuenta porque el costo no le llega a
+ella sino a B: es una \textbf{externalidad negativa}. Mientras nadie se la cobre, a A le sale «barato» fumigar así. Las
+soluciones posibles son de varios tipos: normas sobre plaguicidas, acuerdos entre vecinos, cobros o incentivos para prácticas
+que cuiden a los polinizadores. \fin
+\end{ejemplo}
+
+Los grandes problemas ambientales de Colombia tienen esta misma forma: alguien gana y otros pagan. La \textbf{deforestación},
+concentrada sobre todo en el arco amazónico (Caquetá, Meta, Guaviare, Putumayo), avanza por la ganadería extensiva, el
+acaparamiento de tierras, los cultivos de uso ilícito, la minería ilegal y las vías abiertas sin planificación. La
+\textbf{minería ilegal} contamina ríos con mercurio. Y el \textbf{cambio climático} ha reducido mucho los pocos glaciares que
+quedan en las cumbres más altas del país.
+
+\tema{Los bienes comunes} Algunos recursos no son de nadie en particular, o son de muchos a la vez: un pastizal comunal, una
+zona de pesca, un acuífero, el aire.
+
+\begin{ejemplo}{El potrero de todos}
+Diez familias comparten un potrero que alimenta bien a $60$ vacas; cada familia tiene $6$. Una familia piensa: «Si meto una vaca
+más, gano toda su leche, y el potrero apenas se nota». ¿Qué pasa si todas piensan lo mismo?
+
+\solucion Para cada familia, la vaca extra trae una ganancia completa, mientras que el daño ---un pasto un poco más gastado---
+se reparte entre las diez. Por eso a cada una, sola, le conviene meter la vaca. Pero si las diez lo hacen, hay $70$ vacas en un
+potrero para $60$: el pasto se agota y todas pierden. El biólogo Garrett Hardin llamó a esto, en 1968, la \textbf{tragedia de
+los comunes}. Años después, la economista Elinor Ostrom (premio Nobel de Economía en 2009) estudió muchas comunidades que
+evitan la tragedia con reglas propias: cupos, turnos, vigilancia entre vecinos y sanciones acordadas. La salida no es siempre
+privatizar ni que decida el Estado: a veces es que la comunidad se organice. \fin
+\end{ejemplo}
+
+\tema{Cómo se mide el desarrollo} Durante mucho tiempo se midió el desarrollo de un país solo por su producción por habitante.
+Hoy se usan medidas más amplias.
+
+\begin{definicion}{Desarrollo humano y desarrollo sostenible}
+El \textbf{índice de desarrollo humano} (IDH), que publica el Programa de las Naciones Unidas para el Desarrollo desde 1990,
+combina tres dimensiones: una vida larga y saludable (esperanza de vida), el conocimiento (años de escolaridad) y un nivel de
+vida digno (ingreso por habitante); va de $0$ a $1$. El \textbf{desarrollo sostenible}, según el informe \emph{Nuestro futuro
+común} (1987), es el que satisface las necesidades del presente sin comprometer la capacidad de las generaciones futuras de
+satisfacer las suyas; exige atender a la vez lo económico, lo social y lo ambiental.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar,opacity=.18] (-5.5,3) circle (9.5); \fill[zazul,opacity=.18] (5.5,3) circle (9.5); \fill[zverde,opacity=.18] (0,-6.5) circle (9.5);
+  \draw[zambar,line width=.5pt] (-5.5,3) circle (9.5); \draw[zazul,line width=.5pt] (5.5,3) circle (9.5); \draw[zverde,line width=.5pt] (0,-6.5) circle (9.5);
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black] at (-8.5,7.5) {económico};
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (8.5,7.5) {social};
+  \node[font=\zsf\tiny\bfseries,text=zverde!70!black] at (0,-12) {ambiental};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (0,-.3) {soste-\\nible};
+\end{tikzpicture}}{Un proyecto es sostenible solo en la zona donde se cruzan las tres dimensiones, y no por un año sino con el tiempo.}
+
+\begin{ejemplo}{¿Cuál municipio está mejor?}
+Compare dos municipios imaginarios de tamaño parecido:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lcc@{}}\toprule
+Indicador & Municipio P & Municipio Q \\ \midrule
+Ingreso por habitante (millones de pesos al año) & 28 & 16 \\
+Esperanza de vida (años) & 71 & 77 \\
+Años promedio de escolaridad de los adultos & 6 & 9 \\
+Hogares con acueducto & $62\,\%$ & $94\,\%$ \\
+Bosque perdido en diez años & $30\,\%$ & $5\,\%$ \\ \bottomrule
+\end{tabular}\end{center}
+P tiene una mina grande. ¿Cuál está «más desarrollado»?
+
+\solucion Depende de qué se mida. Por ingreso, P gana: casi el doble. Pero en salud, educación y servicios gana Q, y Q conserva
+su bosque. Un índice como el IDH, que pesa también salud y educación, probablemente pondría a Q por encima. Además, el ingreso
+de P es un \emph{promedio}: no dice cómo se reparte, y puede venir casi todo de la mina, que se acabará. La pregunta «¿cuál está
+mejor?» siempre necesita otra: «¿mejor en qué, para quién y por cuánto tiempo?». \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un hotel en una isla}
+Una isla tiene una planta que produce $1\,500$~m$^3$ de agua potable al día; sus habitantes usan $1\,400$. Un inversionista
+propone un hotel de $400$ habitaciones, con dos huéspedes en promedio por habitación y un consumo de $250$ litros por huésped al
+día. Daría $300$ empleos. ¿Es sostenible tal como está propuesto?
+
+\solucion El hotel necesitaría $400 \cdot 2 \cdot 250 = 200\,000$~L $= 200$~m$^3$ al día. Con él, la demanda total sería
+$1\,400 + 200 = 1\,600$~m$^3$, $100$ más de lo que produce la planta. En lo económico el proyecto tiene una pata fuerte (los
+empleos), pero en lo ambiental y en lo social cojea: o los huéspedes o los habitantes quedarían sin agua. Antes de decidir habría
+que resolver la fuente de agua (otra planta, reúso, ahorro), quién la paga y cómo se garantiza que los empleos sean para la
+gente de la isla. \fin
+\end{ejemplo}
+
+\tema{Quién decide sobre el territorio} La Constitución de 1991 dedica varios artículos al ambiente. El artículo 79 dice:
+«Todas las personas tienen derecho a gozar de un ambiente sano. La ley garantizará la participación de la comunidad en las
+decisiones que puedan afectarlo». El artículo 80 le encarga al Estado planificar el uso de los recursos naturales para
+garantizar su desarrollo sostenible. La Ley 99 de 1993 creó el Ministerio del Medio Ambiente y el Sistema Nacional Ambiental, y
+los proyectos grandes necesitan una \textbf{licencia ambiental}. Los ciudadanos cuentan con la \textbf{acción popular}
+(artículo 88), que protege derechos colectivos como el ambiente, y, cuando hay un derecho fundamental en riesgo, con la tutela
+(sección 1.2).
+
+\begin{ejemplo}{¿Qué mecanismo usar?}
+Una curtiembre vierte sus desechos al río del que toman agua tres veredas, y muchos vecinos se enferman. ¿Qué mecanismo
+judicial protege mejor a la comunidad?
+
+\solucion El daño afecta un derecho \textbf{colectivo} ---el ambiente sano y la salubridad pública de tres veredas---, así que el
+mecanismo más adecuado es la \textbf{acción popular} (artículo 88), que puede presentar cualquier persona y busca detener el
+daño y restablecer el derecho de todos. Si una persona concreta ve en riesgo un derecho fundamental (por ejemplo, su salud o su
+vida, por falta de agua potable), puede acudir además a la tutela. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo evaluar una decisión sobre el territorio}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué recurso usa, y lo usa más rápido de lo que se repone?
+  \item ¿Qué gana cada actor y quién paga los costos, aquí o en otro lugar (río abajo, al lado, en el futuro)?
+  \item ¿Atiende a la vez lo económico, lo social y lo ambiental, y por cuánto tiempo?
+  \item ¿Quién participó en la decisión y quién no? ¿Qué mecanismos tienen los afectados?
+  \item ¿Hay alternativas que reduzcan el daño sin perder los beneficios?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Los modelos de este capítulo (el lago, el potrero) son simplificados: sirven para ver la idea, no para fijar una cuota
+    real, que depende de muchos datos.
+  \item Cuidar el ambiente y producir no siempre están en contra: el turismo de naturaleza, la pesca con cuotas o el agua de
+    un bosque protegido son economía que depende de conservar.
+  \item En las preguntas sobre ambiente, desconfíe de las opciones extremas («prohibir todo», «permitir todo»): casi nunca
+    atienden a la vez a la gente y al ecosistema.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En diez años el ingreso por habitante de un municipio se duplicó gracias a la explotación de petróleo. Un concejal concluye: «La
+calidad de vida de los habitantes se duplicó». La conclusión es
+\par\vspace{2mm}
+\opc{A}{correcta, porque el ingreso es la mejor medida del bienestar.}
+\opc{B}{apresurada, porque el promedio no dice cómo se reparte el ingreso ni cómo están la salud, la educación y el ambiente.}
+\opc{C}{correcta, porque el petróleo es un recurso renovable.}
+\opc{D}{falsa, porque el petróleo nunca trae beneficios a un municipio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Un ingreso promedio puede subir aunque la mayoría siga igual, y la calidad de vida
+  incluye salud, educación y ambiente.}
+\trampa{zcoral}{\textbf{A}: el ingreso es una dimensión entre varias; el IDH existe justamente porque no basta.}
+\trampa{zcoral}{\textbf{C}: el petróleo es no renovable, y eso tampoco diría nada de la calidad de vida.}
+\trampa{zcoral}{\textbf{D} es extrema: las regalías pueden financiar mejoras reales si se invierten bien.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 clasifique el recurso como renovable, no renovable o inagotable.}
+\begin{probs}
+  \item El carbón de una mina. \res{No renovable.}
+  \item La energía del sol. \res{Inagotable.}
+  \item La madera de un bosque manejado. \res{Renovable, si se corta menos de lo que crece.}
+  \item El níquel. \res{No renovable.}
+  \item Los camarones de una bahía. \res{Renovable, si se pesca menos de lo que se reproducen.}
+  \item El agua de un acuífero que se recarga en miles de años. \res{Renovable en teoría, pero a escala humana se comporta como no renovable.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga qué tipo de servicio ecosistémico es: de provisión, de regulación o cultural.}
+\begin{probs}
+  \item Un humedal que absorbe el agua de los aguaceros y evita inundaciones. \res{De regulación.}
+  \item Los peces que se pescan en una ciénaga. \res{De provisión.}
+  \item Un lago sagrado para un pueblo indígena. \res{Cultural.}
+  \item Los murciélagos que se comen los insectos de un cultivo. \res{De regulación (control de plagas).}
+\end{probs}
+\grupo{En los problemas 11 a 13 haga las cuentas.}
+\begin{probs}
+  \item Un bosque tiene $50\,000$ árboles aprovechables y crecen $4\,\%$ al año. ¿Cuántos se pueden cortar cada año sin reducirlo? \res{$2\,000$.}
+  \item En el lago del ejemplo 1, ¿cuántos peces quedarían después de un año si se pescaran $5\,000$? \res{$23\,000 - 5\,000 = 18\,000$.}
+  \item Un barrio de $3\,000$ personas usa $120$ litros por persona al día. ¿Cuántos metros cúbicos al día necesita? \res{$360\,000$~L $= 360$~m$^3$.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{¿Cuánto vale un árbol en pie?}{Texto original: columna de opinión imaginada}
+En la vereda donde crecí, un árbol en pie no valía nada y un árbol tumbado valía un potrero. Así lo aprendió mi abuelo y así lo
+repite don Aurelio, que tiene doscientas reses y dice, con razón, que el ganado es lo único que le ha dado de comer a su
+familia.\linelabel{aurelio}
+
+La semana pasada vino a la escuela una bióloga. Midió la quebrada en el tramo con monte y en el tramo con potrero. Donde hay
+árboles, el agua bajaba clara aun en sequía; donde no, en verano casi desaparece y en invierno baja con barro.\linelabel{quebrada}
+Contó también los pájaros: tres veces más especies en el monte.
+
+Los dos tienen razón en algo. Don Aurelio necesita un ingreso este año; la quebrada necesita el monte todos los
+años.\linelabel{ambos} La pregunta no es si el ganado o el bosque, sino cómo pagarle a quien conserva lo que todos usamos. En
+otros municipios ya existen pagos a los campesinos que cuidan los nacimientos de agua, y potreros con árboles que dan sombra al
+ganado y no secan la tierra.\linelabel{propuesta}
+
+Un árbol en pie vale el agua de la escuela. Falta que alguien lo ponga en la cuenta.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 14 a 17 use la columna.}
+\begin{probs}
+  \item ¿Qué servicio ecosistémico muestran las mediciones de la bióloga (\renglon{quebrada})? \res{La regulación del agua: el bosque mantiene el caudal en sequía y evita que baje con barro.}
+  \item ¿Qué interés defiende don Aurelio y por qué el autor dice que tiene razón? \res{Su ingreso: el ganado es lo que ha mantenido a su familia.}
+  \item ¿Cuál es la tesis del autor? \res{Que hay que pagarle a quien conserva el bosque, porque su valor (el agua) no aparece en las cuentas.}
+  \item ¿Qué quiere decir la última frase: «falta que alguien lo ponga en la cuenta»? \res{Que el beneficio del bosque es una externalidad positiva que nadie le paga al dueño.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Según la columna, la propuesta del \renglon{propuesta} busca sobre todo
+    \icfscgeografiaOpc{prohibir la ganadería en toda la vereda}{que el Estado compre todas las fincas}{conciliar el ingreso del campesino con la conservación del agua}{aumentar el número de reses}
+    \res{C. Combina un pago por conservar y prácticas que mantienen la producción.}
+  \item Un río contaminado por una empresa afecta a toda una comunidad. El mecanismo más adecuado para proteger ese derecho colectivo es
+    \icfscgeografiaOpc{la acción popular}{el voto en blanco}{la revocatoria del mandato}{el derecho de petición a otra empresa}
+    \res{A. La acción popular protege derechos colectivos como el ambiente sano.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una actividad dar mucho empleo y, aun así, no ser sostenible? Dé un ejemplo. \res{Sí: una mina que emplea a cientos de personas pero contamina el agua de la región y se acaba en veinte años.}
+  \item ¿Por qué la tragedia de los comunes no ocurre siempre que un recurso es compartido? \res{Porque muchas comunidades acuerdan reglas de uso (cupos, turnos, vigilancia, sanciones) que hacen que a cada uno le convenga cuidar el recurso.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Por qué en Colombia se habla de temporadas de lluvia y no de estaciones? \resp{Porque está en la zona intertropical: la temperatura casi no cambia en el año y lo que varía es la lluvia.}
+  \item A $1\,000$~m hay $22\,^{\circ}$C. ¿Qué temperatura habrá, aproximadamente, a $3\,500$~m? \resp{Baja $0.6 \cdot 25 = 15\,^{\circ}$C: unos $7\,^{\circ}$C.}
+  \item Nombre las tres cordilleras de Colombia y los dos ríos que corren entre ellas. \resp{Occidental, Central y Oriental; el Cauca y el Magdalena.}
+  \item ¿Qué distancia de norte a sur hay entre un punto a $8^\circ$ N y otro a $2^\circ$ S? \resp{$10 \cdot 111 = 1\,110$~km.}
+  \item En un mapa $1 : 200\,000$ una carretera mide $6.5$~cm. ¿Cuánto mide en realidad? \resp{$1\,300\,000$~cm $= 13$~km.}
+  \item Un terreno mide $3$~cm por $3$~cm en un plano $1 : 5\,000$. ¿Cuál es su área real? \resp{$150$~m por $150$~m: $22\,500$~m$^2$.}
+  \item Un departamento de $24\,000$~km$^2$ tiene $1\,080\,000$ habitantes. ¿Cuál es su densidad? \resp{$45$ habitantes por km$^2$.}
+  \item Un municipio de $80\,000$ habitantes tuvo $1\,000$ nacimientos, $400$ defunciones y un saldo migratorio de $+200$. ¿Cuánto creció en porcentaje? \resp{$800$ personas: $1\,\%$.}
+  \item ¿Qué indica una pirámide de población de base estrecha y parte alta ancha? \resp{Una población envejecida, con pocos nacimientos y muchas personas mayores (pirámide regresiva).}
+  \item ¿Por qué un recurso renovable puede agotarse? \resp{Porque si se usa más rápido de lo que se repone, la reserva baja año tras año.}
+  \item Un lago tiene $10\,000$ peces que crecen $20\,\%$ al año. ¿Cuál es la pesca máxima sin reducir la reserva? \resp{$2\,000$ peces al año.}
+  \item ¿Qué es una externalidad negativa? Dé un ejemplo. \resp{Un costo que una actividad impone a terceros sin pagarlo; por ejemplo, una fábrica que contamina el río de un pueblo vecino.}
+  \item ¿Qué tres dimensiones combina el IDH? \resp{Salud (esperanza de vida), educación (años de escolaridad) e ingreso por habitante.}
+  \item ¿Qué derecho reconoce el artículo 79 de la Constitución? \resp{El derecho de todas las personas a gozar de un ambiente sano, con participación de la comunidad en las decisiones que puedan afectarlo.}
+  \item ¿Qué propuso Elinor Ostrom frente a la tragedia de los comunes? \resp{Que muchas comunidades la evitan con reglas propias de uso, vigilancia y sanciones, sin privatizar ni depender solo del Estado.}
+\end{probs}
+\end{problemas}

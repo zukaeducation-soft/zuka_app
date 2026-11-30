@@ -26,7 +26,11 @@ propiedades numeradas, ejemplos con «Solución», figuras al margen, comentario
 - Escribe **un archivo por mundo**: `docs/libros/tex/texto/<ma|lc|sc|cn|en>/<mundo>.tex` (crea la carpeta si no existe).
 - **No toques** ningún otro archivo (ni `zuka-texto.sty`, ni `zuka-portadas.tex`, ni `libro-icf-*.tex`, ni `capitulos-*.tex`,
   ni el capítulo de otro). No hagas commit. Si te falta un comando, defínelo dentro de tu archivo con un nombre que empiece por
-  el id del mundo sin guiones (p. ej. `\icfmaazarArbol`) y dilo en tu informe.
+  el id del mundo sin guiones (p. ej. `\icfmaazarArbol`) y dilo en tu informe. Los comandos van **arriba, antes de
+  `\capitulo`**, y con `\providecommand`, `\DeclareRobustCommand` o `\def`, **nunca `\newcommand`**: el libro lee esa parte dos
+  veces (`\definiciones`), porque el contenido con miniaturas del principio ya usa los comandos de los títulos y las figuras.
+  `probar-capitulo.sh` compila el capítulo solo y no lo detecta; al terminar, compila también el libro entero
+  (`sh docs/libros/build-texto.sh <libro>`).
 - Compila con: `sh docs/libros/probar-capitulo.sh <libro> <mundo> <número de capítulo> <carpeta de imágenes>`
   (libro 1 Matemáticas, 2 Lectura Crítica, 3 Sociales, 4 Ciencias, 5 Inglés; el número de capítulo es la posición del mundo en
   `docs/libros/tex/texto/capitulos-<área>.tex`). Debe decir «compila bien» y **ninguna caja que se salga más de 5 pt**, sin

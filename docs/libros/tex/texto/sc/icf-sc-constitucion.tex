@@ -1,0 +1,727 @@
+% Capítulo «Constitución y Estado» (mundo icf-sc-constitucion de la app). Libro 3, Sociales y Ciudadanas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los casos y textos no repiten los de la app.
+% Comando local: \icfscconstitucionOpc{A}{B}{C}{D} pone cuatro opciones largas una debajo de otra.
+\providecommand{\icfscconstitucionOpc}[4]{\par\vspace{1pt}{\raggedright\parindent=0pt
+  \hangindent=4mm\hangafter=1\textbf{A.}~#1\par\hangindent=4mm\hangafter=1\textbf{B.}~#2\par
+  \hangindent=4mm\hangafter=1\textbf{C.}~#3\par\hangindent=4mm\hangafter=1\textbf{D.}~#4\par}}
+% Comando local: \icfscconstitucionCabe{título} encoge un título de sección largo para que quepa en su franja (en el
+% encabezado y en el contenido, donde la letra es pequeña, no cambia nada).
+\DeclareRobustCommand{\icfscconstitucionCabe}[1]{\adjustbox{max width=124mm}{#1}}
+
+\capitulo{Constitución\\y Estado}{%
+  \lista{1.1}{Estado social de derecho y ramas del poder}
+  \lista{1.2}{Derechos y mecanismos de protección}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zazul!14] (0,31)--(80,31)--(40,45)--cycle; \draw[zazul,line width=.6pt] (0,31)--(80,31)--(40,45)--cycle;
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (40,35.2) {CONSTITUCIÓN};
+    \fill[zazul!8] (3,27) rectangle (77,31); \draw[zazul,line width=.5pt] (3,27) rectangle (77,31);
+    \foreach \x/\c/\t in {12/zcoral/Legislativa,40/zambar/Ejecutiva,68/zverde/Judicial}{%
+      \fill[\c!18] (\x-5,6) rectangle (\x+5,27); \draw[\c,line width=.6pt] (\x-5,6) rectangle (\x+5,27);
+      \foreach \k in {-2.5,0,2.5}{\draw[\c!60,line width=.3pt] (\x+\k,7.5)--(\x+\k,25.5);}
+      \node[font=\zsf\scriptsize\bfseries,text=\c!80!black,rotate=90] at (\x,16.5) {\t};}
+    \foreach \x in {26,54}{\draw[zviol,line width=.6pt] (\x-3.2,17) .. controls (\x-1,19.4) and (\x+1,19.4) .. (\x+3.2,17)
+        .. controls (\x+1,14.6) and (\x-1,14.6) .. (\x-3.2,17); \fill[zviol] (\x,17) circle (.9);}
+    \node[font=\zsf\tiny,text=zviol,align=center] at (26,11.5) {órganos\\de control};
+    \node[font=\zsf\tiny,text=zviol,align=center] at (54,11.5) {órganos\\de control};
+    \fill[znoche!8] (0,0) rectangle (80,6); \draw[znoche,line width=.5pt] (0,0) rectangle (80,6);
+    \node[font=\zsf\scriptsize,text=znoche] at (40,3) {la soberanía reside en el pueblo};
+  \end{tikzpicture}}{%
+  Un país no es solo un territorio con gente adentro. Es también un acuerdo sobre quién manda, hasta dónde puede mandar y qué
+  le debe a cada persona. En Colombia ese acuerdo está escrito en la Constitución Política de 1991, la norma que está por encima
+  de todas las demás. Este capítulo trata de ese acuerdo: cómo está armado el Estado y qué puede hacer usted cuando el Estado, o
+  alguien con poder, no cumple.
+
+  Primero verá qué significa que Colombia sea un \emph{Estado social de derecho}, por qué el poder se reparte entre tres ramas y
+  quiénes vigilan desde afuera de ellas. Después estudiará los derechos ---de qué tipo son y de quién son--- y las herramientas que
+  la Constitución da para reclamarlos: el derecho de petición, la tutela, el habeas corpus y las acciones de cumplimiento,
+  popular y de grupo.
+
+  En el examen estas preguntas casi nunca piden recitar un artículo. Presentan un caso ---una propuesta, un conflicto, una
+  decisión--- y preguntan qué principio está en juego, qué autoridad debe actuar o qué mecanismo sirve. Por eso aquí cada idea
+  viene con el criterio para reconocerla en un caso nuevo, y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{\icfscconstitucionCabe{Estado social de derecho y ramas del poder}}
+\begin{entrada}
+\begin{repaso}
+  \item Qué es una norma: una regla que obliga y cuyo incumplimiento tiene consecuencias.
+  \item Los niveles del territorio: la nación, los departamentos y los municipios.
+  \item Leer un organigrama: las cajas son cargos o entidades y las líneas, relaciones.
+\end{repaso}
+\introduccion Una ciudad lleva semanas sin lluvia. El alcalde, preocupado, anuncia por la radio tres medidas: cortará el agua
+por sectores, multará a quien lave carros en la calle y, para ahorrar tiempo, contratará los carrotanques sin ningún trámite.
+Las tres medidas buscan lo mismo y suenan razonables. Sin embargo, no tienen la misma suerte: una puede ser legal, otra
+necesita que una norma la permita y la tercera choca con reglas que existen justamente para estos momentos. ¿Cómo se decide
+cuál es cuál? Esta sección responde una pregunta que atraviesa todo el libro:
+\begin{center}\itshape ¿Qué hace que una decisión del Estado sea válida, y quién la puede frenar?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.1 de Sociales. En la app sigues paso a paso una obra pública y marcas qué rama actúa en cada momento; aquí
+están las definiciones precisas, la historia de 1991, los pesos y contrapesos y muchos más casos.}
+
+\tema{El Estado y su norma más alta} En la vida diaria se dice «el Estado» para hablar del gobierno, pero la palabra es más
+amplia. El Estado incluye al Congreso que hace las leyes, a los jueces que las aplican, a la alcaldía de su municipio y a la
+Registraduría que expide su cédula.
+
+\begin{definicion}{Estado}
+Un \textbf{Estado} es una comunidad política organizada que reúne tres elementos: una \textbf{población}, un
+\textbf{territorio} y un \textbf{poder público} que toma decisiones obligatorias para todos y que no depende de ningún poder
+externo (\textbf{soberanía}).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zgris,line width=.6pt] (3,0)--(3,45);
+  \foreach \y/\a/\t/\c in {45/1886/{Constitución centralista; rige 105 años}/zgris,
+      37/1910/{nace la acción pública de inconstitucionalidad}/zazul,
+      29/1936/{reforma: la propiedad tiene una función social}/zazul,
+      21/1957/{plebiscito; votan por primera vez las mujeres}/zazul,
+      13/1990/{la «séptima papeleta» pide una Asamblea Constituyente}/zambar,
+      5/1991/{nueva Constitución, proclamada el 4 de julio}/zcoral}{%
+    \fill[white] (3,\y) circle (1.3); \draw[\c,line width=.7pt] (3,\y) circle (1.3);
+    \node[font=\zsf\tiny\bfseries,text=\c!85!black,anchor=west] at (6,\y+1.6) {\a};
+    \node[font=\zsf\tiny,text=ztinta,anchor=north west,text width=30mm,inner sep=0pt] at (6,\y-.2) {\t};}
+\end{tikzpicture}}{Algunos momentos del camino hacia la Constitución de 1991.}
+Ese poder no flota en el aire: alguien lo organiza y lo limita. En Colombia esa tarea la cumple la Constitución, que en su
+artículo 4 dice: «La Constitución es norma de normas». Si una ley, un decreto o un acuerdo municipal la contradicen, se
+aplica la Constitución.
+
+\begin{definicion}{Constitución Política}
+La \textbf{Constitución} es la norma jurídica superior del Estado. Organiza el poder público (qué autoridades existen, cómo se
+eligen y qué pueden hacer), reconoce los derechos y deberes de las personas y establece los mecanismos para protegerlos.
+Ninguna otra norma puede contradecirla.
+\end{definicion}
+
+\tema{De 1886 a 1991} Durante más de un siglo Colombia tuvo la Constitución de 1886, que se reformó muchas veces. A finales de
+los años ochenta el país vivía una crisis de violencia y desconfianza en las instituciones. En 1990 un movimiento estudiantil
+propuso que en las elecciones se depositara una papeleta adicional ---la «séptima papeleta»--- para pedir una reforma de fondo.
+Ese mismo año se eligió una Asamblea Nacional Constituyente, en la que participaron partidos tradicionales, movimientos nuevos
+y grupos que acababan de dejar las armas, y el 4 de julio de 1991 se proclamó la nueva Constitución (figura 1.1.1).
+
+\begin{ejemplo}{¿Qué cambió en 1991?}
+La tabla compara algunos rasgos de las dos constituciones. ¿Qué idea general muestra el cambio?
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{30mm}p{42mm}p{42mm}@{}}\toprule
+ & Constitución de 1886 & Constitución de 1991 \\ \midrule
+Religión & la católica era la de la nación & libertad de cultos e igualdad de las confesiones \\
+Diversidad & no se reconocía & el Estado protege la diversidad étnica y cultural \\
+Gobernadores & los nombraba el presidente & se eligen por voto popular \\
+Proteger derechos & sin un mecanismo rápido y general & acción de tutela \\
+Control de las leyes & a cargo de la Corte Suprema & se crea la Corte Constitucional \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion En casi todas las filas el poder pasa de unos pocos a muchos, o de lo uniforme a lo diverso: se reconocen varias
+religiones y culturas, la gente elige a más autoridades y cualquier persona tiene una herramienta para defender sus derechos.
+La Constitución de 1991 se presenta a sí misma como \emph{participativa} y \emph{pluralista}, dos palabras que aparecen en su
+primer artículo. Observe que la tabla no dice que todo haya funcionado mejor desde entonces: dice qué cambió en las reglas. \fin
+\end{ejemplo}
+
+\tema{Estado social de derecho} El artículo 1 de la Constitución define al Estado colombiano en una sola frase:
+
+\begin{center}\begin{minipage}{.9\linewidth}\small\itshape
+«Colombia es un Estado social de derecho, organizado en forma de República unitaria, descentralizada, con autonomía de sus
+entidades territoriales, democrática, participativa y pluralista, fundada en el respeto de la dignidad humana, en el trabajo y
+la solidaridad de las personas que la integran y en la prevalencia del interés general.»
+\end{minipage}\end{center}
+
+\noindent La expresión central tiene dos mitades, y cada una responde una pregunta distinta.
+
+\begin{definicion}{Estado social de derecho}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{De derecho}: todas las autoridades están sometidas a la Constitución y a la ley. El poder tiene límites y quien
+    lo ejerce responde si los pasa.
+  \item \textbf{Social}: el Estado no se limita a no estorbar; tiene el deber de actuar para que todas las personas tengan
+    condiciones de vida digna (salud, educación, servicios públicos, trabajo), con prioridad para quienes están en desventaja.
+\end{itemize}
+\end{definicion}
+
+Una forma de recordarlo: la mitad «de derecho» \emph{frena} al Estado; la mitad «social» lo \emph{obliga a moverse}.
+
+\begin{ejemplo}{¿Límite o deber?}
+Diga qué mitad del Estado social de derecho se ve en cada caso. (a) Un tribunal ordena dejar sin efecto el nombramiento de
+un funcionario que no cumplía los requisitos de ley. (b) El Estado paga una parte de la tarifa de energía de los hogares de
+menores ingresos. (c) Una persona capturada debe ser puesta a disposición de un juez dentro de un plazo corto que fija la
+Constitución.
+
+\solucion (a) \emph{De derecho}: una decisión de la autoridad se anula porque no siguió la ley. (b) \emph{Social}: el Estado
+destina recursos para que una necesidad básica esté al alcance de quien tiene menos. (c) \emph{De derecho}: el poder de la
+policía para retener a alguien tiene un límite de tiempo y un control judicial. Para distinguirlos, pregunte si la
+situación \emph{frena} una actuación del poder o le \emph{exige} una prestación. \fin
+\end{ejemplo}
+
+\tema{El principio de legalidad} La mitad «de derecho» tiene una consecuencia que el examen pregunta mucho, y que funciona al
+revés para particulares y para funcionarios.
+
+\begin{propiedad}{Principio de legalidad}
+Los particulares solo responden ante las autoridades por infringir la Constitución y las leyes: pueden hacer todo lo que no
+esté prohibido. Los servidores públicos responden por eso mismo y, además, por omisión o extralimitación en sus funciones
+(artículo 6). Como dice el artículo 121, ninguna autoridad puede ejercer funciones distintas de las que le atribuyen la
+Constitución y la ley: \textbf{el funcionario solo puede hacer lo que una norma le permite}.
+\end{propiedad}
+
+\begin{ejemplo}{«Nada me lo prohíbe»}
+Una funcionaria de una secretaría de tránsito decide cobrar \$20\,000 por expedir un certificado que la ley ordena entregar
+gratis. Cuando le reclaman, responde: «Ninguna norma me prohíbe cobrarlo». ¿Tiene razón?
+
+\solucion No. El argumento «nada me lo prohíbe» sirve para un particular: un vecino puede pintar su casa de verde aunque
+ninguna norma lo autorice. Pero la funcionaria actúa como autoridad, y para ella la regla es la inversa: necesita una norma
+que le \emph{permita} cobrar. Como no la hay, se extralimita en sus funciones y puede responder por ello. Además, los tributos
+y tasas solo pueden fijarlos los cuerpos de elección popular (el Congreso, las asambleas y los concejos), o la autoridad a la
+que ellos autoricen. \fin
+\end{ejemplo}
+
+\tema{Las tres ramas} Si una sola persona hiciera las leyes, las aplicara y juzgara a quien las incumple, nadie podría
+frenarla. Por eso, desde las revoluciones del siglo \textsc{xviii}, las constituciones reparten el poder. La colombiana lo hace
+en su artículo 113:
+
+\begin{center}\begin{minipage}{.9\linewidth}\small\itshape
+«Son Ramas del Poder Público, la legislativa, la ejecutiva, y la judicial. Además de los órganos que las integran existen
+otros, autónomos e independientes, para el cumplimiento de las demás funciones del Estado. Los diferentes órganos del Estado
+tienen funciones separadas pero colaboran armónicamente para la realización de sus fines.»
+\end{minipage}\end{center}
+
+\begin{definicion}{Separación de poderes y colaboración armónica}
+El poder público se divide en ramas con \textbf{funciones separadas}: la \textbf{legislativa} hace las leyes (y controla
+políticamente al gobierno), la \textbf{ejecutiva} gobierna y ejecuta las leyes, y la \textbf{judicial} resuelve los
+conflictos aplicando el derecho. Las ramas no están aisladas: \textbf{colaboran} entre sí y se \textbf{controlan}
+mutuamente.
+\end{definicion}
+
+Para reconocer la rama en un caso, el verbo ayuda más que el nombre de la entidad: \emph{aprobar una ley} es legislativo;
+\emph{expedir un decreto, contratar, prestar un servicio} es ejecutivo; \emph{fallar, condenar, anular, absolver} es
+judicial. Las tres ramas existen en el nivel nacional, pero solo la ejecutiva tiene jefes en cada departamento y municipio.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    cab/.style={draw=#1,fill=#1!16,line width=.6pt,text width=27mm,align=center,font=\zsf\scriptsize\bfseries,text=#1!75!black,minimum height=8mm,inner sep=1mm},
+    lis/.style={draw=#1!60,line width=.4pt,text width=27mm,align=left,font=\zsf\tiny,text=ztinta,inner sep=1.4mm,anchor=north}]
+  \node[draw=znoche,fill=znoche!8,line width=.6pt,font=\zsf\scriptsize\bfseries,text=znoche,minimum width=70mm,minimum height=7mm] (C) at (63,30) {Constitución Política (norma de normas)};
+  \node[font=\zsf\tiny,text=zgris] at (63,37) {el pueblo, titular de la soberanía, la ejerce directamente o por medio de sus representantes};
+  \foreach \x/\c/\t/\n in {15/zcoral/{Rama legislativa}/L,47/zambar/{Rama ejecutiva}/E,79/zverde/{Rama judicial}/J,111/zviol/{Órganos autónomos\\e independientes}/O}{%
+    \node[cab=\c] (\n) at (\x,14) {\t}; \draw[zgris,line width=.4pt] (C.south) -- ++(0,-3.5) -| (\n.north);}
+  \node[lis=zcoral] at (15,9) {\textbf{Congreso}: Senado y Cámara de Representantes.\\[2pt]\textit{Hace las leyes, puede reformar la Constitución y ejerce control político.}};
+  \node[lis=zambar] at (47,9) {\textbf{Presidente}: jefe de Estado, de Gobierno y suprema autoridad administrativa; ministerios y departamentos administrativos; gobernaciones y alcaldías.\\[2pt]\textit{Gobierna y ejecuta las leyes.}};
+  \node[lis=zverde] at (79,9) {Corte Constitucional, Corte Suprema de Justicia, Consejo de Estado, Comisión Nacional de Disciplina Judicial, Fiscalía, tribunales y jueces; jurisdicciones especiales.\\[2pt]\textit{Resuelve conflictos aplicando el derecho.}};
+  \node[lis=zviol] at (111,9) {\textbf{Control}: Ministerio Público (Procuraduría, Defensoría, personerías) y Contraloría. \textbf{Electoral}: Consejo Nacional Electoral y Registraduría. Banco de la República y otros.\\[2pt]\textit{Vigilan y cumplen otras funciones.}};
+\end{tikzpicture}}{La estructura del Estado según la Constitución de 1991, simplificada. En los departamentos y municipios, el
+gobernador y el alcalde encabezan la rama ejecutiva; las asambleas y los concejos son corporaciones político-administrativas
+de elección popular.}
+
+\begin{ejemplo}{La vida de una ley}
+El Congreso discute un proyecto que crea un apoyo económico para jóvenes que estudian en instituciones técnicas. Ordene lo que
+sigue y diga qué rama actúa en cada paso: (1) un estudiante a quien le niegan el apoyo reclama ante un juez; (2) el Senado
+y la Cámara aprueban el proyecto; (3) el Ministerio de Educación abre las inscripciones y paga; (4) el Presidente sanciona la
+ley y expide el decreto que la reglamenta.
+
+\solucion El orden es (2), (4), (3), (1).
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}clp{62mm}@{}}\toprule
+Paso & Rama & Por qué \\ \midrule
+(2) & legislativa & aprobar una ley es la función propia del Congreso \\
+(4) & ejecutiva & el Presidente la sanciona y la reglamenta para poder aplicarla \\
+(3) & ejecutiva & un ministerio ejecuta la ley: inscribe y paga \\
+(1) & judicial & un juez decide un conflicto entre una persona y el Estado \\ \bottomrule
+\end{tabular}\end{center}
+Las dos ramas que intervienen al comienzo \emph{colaboran}: sin la ley no hay apoyo y sin el gobierno la ley se queda en el
+papel. Y la tercera puede \emph{corregir} a la segunda si aplicó mal la ley. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    r/.style={circle,draw=#1,fill=#1!16,line width=.6pt,minimum size=9mm,font=\zsf\tiny\bfseries,text=#1!80!black,inner sep=0pt},
+    a/.style={-{Stealth[length=1.5mm]},line width=.45pt,#1}]
+  \node[r=zcoral] (L) at (22,46) {Legisl.};
+  \node[r=zambar] (E) at (2,6) {Ejec.};
+  \node[r=zverde] (J) at (42,6) {Judic.};
+  \draw[a=zambar] (E) to[bend left=22] node[font=\zsf\tiny,text=zambar!80!black,pos=.5,sloped,above] {objeta proyectos} (L);
+  \draw[a=zcoral] (L) -- node[font=\zsf\tiny,text=zcoral,pos=.5,sloped,below] {moción de censura} (E);
+  \draw[a=zverde] (J) to[bend right=22] node[font=\zsf\tiny,text=zverde!80!black,pos=.5,sloped,above] {declara leyes inexequibles} (L);
+  \draw[a=zcoral] (L) -- node[font=\zsf\tiny,text=zcoral,pos=.5,sloped,below] {elige magistrados} (J);
+  \draw[a=zverde] (J) to[bend left=22] node[font=\zsf\tiny,text=zverde!80!black,below] {anula decretos} (E);
+  \draw[a=zambar] (E) -- node[font=\zsf\tiny,text=zambar!80!black,above] {presenta ternas} (J);
+\end{tikzpicture}}{Algunos frenos y contrapesos: cada rama puede detener o condicionar a las otras.}
+
+\tema{Frenos y contrapesos} La separación no basta si cada rama hace lo que quiere dentro de su terreno. Por eso la
+Constitución da a cada una herramientas para \emph{frenar} a las otras (figura 1.1.3): el Presidente puede objetar un proyecto
+de ley; el Congreso puede aprobar una moción de censura contra un ministro y separarlo del cargo; la Corte Constitucional puede
+declarar que una ley es contraria a la Constitución (\emph{inexequible}); el Consejo de Estado puede anular decretos del
+gobierno; el Senado elige a los magistrados de la Corte Constitucional a partir de ternas, una de las cuales presenta el
+Presidente.
+
+\begin{ejemplo}{¿Quién controla un decreto de emergencia?}
+Ante un desastre natural, el Presidente declara un estado de emergencia y, con la firma de todos sus ministros, expide decretos
+con fuerza de ley. Un ciudadano teme que esos decretos vayan más allá de lo necesario. ¿Hay algún control?
+
+\solucion Sí, y de dos ramas distintas. La Constitución exige que el gobierno envíe esos decretos a la Corte Constitucional al
+día siguiente de expedirlos, para que decida si se ajustan a ella; es un control \emph{automático}, que no espera a que alguien
+demande. Además, el Congreso ejerce control político sobre el uso de esas facultades. Es el mismo principio de siempre:
+incluso cuando el ejecutivo recibe poderes extraordinarios, otros órganos lo vigilan. \fin
+\end{ejemplo}
+
+\tema{Los órganos autónomos} El artículo 113 dice que, además de las ramas, existen órganos «autónomos e independientes». No
+reciben órdenes de ninguna rama, para que puedan cumplir funciones que perderían sentido si dependieran del gobierno de turno:
+vigilar a los funcionarios, contar los votos o cuidar el valor de la moneda.
+
+\begin{definicion}{Órganos de control}
+Según el artículo 117, son \textbf{órganos de control} el \textbf{Ministerio Público} ---dirigido por el Procurador General
+de la Nación; incluye la Defensoría del Pueblo y las personerías municipales--- y la \textbf{Contraloría General de la
+República}. En términos generales, la \textbf{Contraloría} vigila el uso del dinero y los bienes públicos, la
+\textbf{Procuraduría} vigila la conducta de los servidores públicos y la \textbf{Defensoría} promueve y defiende los derechos
+humanos. Ninguno de ellos juzga delitos.
+\end{definicion}
+
+\begin{ejemplo}{¿Rama u órgano autónomo?}
+Clasifique: (a) la Fiscalía General de la Nación; (b) la Registraduría Nacional del Estado Civil; (c) el Ministerio de Salud;
+(d) la Junta Directiva del Banco de la República.
+
+\solucion (a) \emph{Rama judicial}. Es la trampa más común: la Fiscalía investiga delitos y acusa a los presuntos responsables
+ante los jueces, y por eso muchos la creen un órgano de control. No lo es; forma parte de la rama judicial, aunque quien
+condena o absuelve es el juez. (b) \emph{Órgano autónomo}: con el Consejo Nacional Electoral forma la organización electoral.
+(c) \emph{Rama ejecutiva}: los ministerios son parte del gobierno. (d) \emph{Órgano autónomo}: es la autoridad monetaria,
+cambiaria y crediticia, y la Constitución la protege de las órdenes del gobierno para que la política monetaria no dependa de
+cálculos electorales. La sección 2.2 estudia en detalle los órganos de control. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo identificar quién actúa en un caso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque el verbo: aprobar una norma general, ejecutar o administrar, resolver un conflicto, vigilar.
+  \item Mire el nivel: nacional (Congreso, Presidente, altas cortes) o territorial (gobernador, alcalde, asamblea, concejo).
+  \item Pregunte si quien actúa tiene una norma que le asigne esa función; si no la tiene, se extralimita.
+  \item Si el caso pregunta quién puede frenar una decisión, busque la rama u órgano que tiene esa herramienta: un juez para
+    anularla, un órgano de control para investigar, el Congreso para el control político.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En sentido estricto, la rama legislativa es solo el Congreso. Las asambleas departamentales y los concejos municipales
+    no hacen leyes: expiden \emph{ordenanzas} y \emph{acuerdos}. Aun así, frente al gobernador y al alcalde cumplen un papel
+    parecido al del Congreso frente al Presidente: aprueban el presupuesto y ejercen control político.
+  \item «República unitaria y descentralizada» quiere decir que hay una sola Constitución y unas solas leyes para todo el país,
+    pero que departamentos y municipios eligen a sus autoridades y manejan sus propios asuntos dentro de esas leyes.
+  \item Separar los poderes hace más lento decidir. Para unos, esa lentitud es un costo que frena soluciones urgentes; para
+    otros, es el precio de impedir abusos. La Constitución optó por la separación, pero permite medidas excepcionales con
+    controles, como se vio en el ejemplo 5.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un grupo propone que el Presidente pueda nombrar y retirar libremente, en cualquier momento, a los magistrados de la Corte
+Constitucional. De aprobarse, el principio que más se debilitaría es
+\par\vspace{2mm}
+\opc{A}{la independencia de la rama judicial frente a la ejecutiva.}
+\opc{B}{el carácter social del Estado, porque disminuiría el gasto público.}
+\opc{C}{la descentralización, porque los departamentos perderían autonomía.}
+\opc{D}{la participación ciudadana, porque los magistrados no se eligen por voto popular.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Un juez que puede ser retirado por el Presidente difícilmente fallará contra él:
+  la Corte dejaría de ser un freno para el gobierno.}
+\trampa{zcoral}{\textbf{B} no tiene relación con la propuesta: nada en ella toca prestaciones ni presupuesto.}
+\trampa{zcoral}{\textbf{C} confunde niveles: la Corte es un órgano nacional; la propuesta no cambia nada entre la nación y los
+  departamentos.}
+\trampa{zcoral}{\textbf{D} parte de un dato cierto (los magistrados no se eligen por voto popular), pero eso ya es así hoy; no
+  es lo que cambia la propuesta.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga a qué rama del poder pertenece quien actúa, o si es un órgano autónomo.}
+\begin{probs}
+  \item El Senado aprueba en último debate un proyecto de ley. \res{Rama legislativa.}
+  \item El Consejo de Estado anula un decreto del gobierno nacional. \res{Rama judicial.}
+  \item El Ministerio de Agricultura entrega semillas a pequeños productores. \res{Rama ejecutiva.}
+  \item La Registraduría organiza la elección de concejales. \res{Órgano autónomo (organización electoral).}
+  \item La Fiscalía acusa ante un juez a una persona por un robo. \res{Rama judicial: la Fiscalía forma parte de ella, aunque no dicta sentencias.}
+  \item La Junta Directiva del Banco de la República sube la tasa de interés. \res{Órgano autónomo.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga si el caso muestra la mitad «de derecho» (un límite al poder) o la mitad «social» (un
+deber de prestación) del Estado social de derecho.}
+\begin{probs}
+  \item Por regla general, la policía necesita una orden escrita de un juez para registrar una vivienda. \res{De derecho: limita al poder.}
+  \item El Estado financia comedores en los colegios públicos. \res{Social.}
+  \item Un ministro no puede crear un impuesto por su cuenta: en tiempo de paz, solo el Congreso, las asambleas y los concejos
+    pueden imponer contribuciones. \res{De derecho.}
+  \item Una persona sin ingresos recibe atención de urgencias aunque no pueda pagarla. \res{Social.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Racionamiento en Santa Inés}{Crónica original para este libro; el municipio es imaginario}
+En marzo, el embalse que surte de agua al municipio de Santa Inés bajó a su nivel más bajo en veinte años. La alcaldesa firmó
+un decreto que dividió el casco urbano en cuatro sectores y cortó el servicio a cada uno durante doce horas, por turnos. El
+mismo decreto ordenó multar con cinco salarios mínimos a quien llenara una piscina.
+
+El concejo, por su parte, aprobó un acuerdo que destinó parte del presupuesto a llevar carrotanques a las veredas altas y a
+descontar en la factura una parte del consumo básico de los hogares de menores ingresos. «El agua no es un lujo: es la
+condición de todo lo demás», dijo una concejala durante el debate.
+
+Un comerciante demandó la multa. Su abogada sostuvo que ninguna ley autorizaba a la alcaldía a fijar esa sanción y que nadie
+puede ser castigado con una pena que una norma superior no haya previsto. El juez administrativo le dio la razón y anuló ese
+artículo del decreto; el racionamiento por sectores siguió vigente.\linelabel{icfscconstitucionSanta}
+
+Meses después, la contraloría departamental revisó los contratos de los carrotanques. Encontró que se pagaron viajes que no
+aparecen en los registros de entrega y abrió un proceso para establecer si hubo un daño al patrimonio público.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 11 a 16 use la crónica «Racionamiento en Santa Inés».}
+\begin{probs}
+  \item ¿Quién ordenó el racionamiento y a qué rama pertenece? \res{La alcaldesa; rama ejecutiva, en el nivel municipal.}
+  \item ¿Qué mitad del Estado social de derecho se ve en el segundo párrafo? Explique.
+  \item ¿Qué principio invocó la abogada del comerciante? \res{El principio de legalidad: una autoridad solo puede imponer las sanciones que una norma le permite.}
+  \item ¿Por qué el juez no anuló todo el decreto (párrafo que termina en el \renglon{icfscconstitucionSanta})? ¿Qué muestra eso sobre el papel de los jueces?
+  \item ¿Qué debe establecer la contraloría y qué asunto no le corresponde decidir? \res{Si hubo daño al patrimonio público y quién debe responder por él; no le corresponde decidir si alguien cometió un delito (eso es de la Fiscalía y los jueces).}
+  \item En el caso aparecen al menos tres ramas u órganos distintos. Nómbrelos y diga qué hizo cada uno.
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Según el principio de legalidad, un servidor público puede
+    \icfscconstitucionOpc{hacer todo lo que ninguna norma le prohíba.}{hacer solo lo que la Constitución y la ley le asignan.}{dejar de aplicar una ley si la considera injusta.}{asumir funciones nuevas si su jefe lo autoriza por escrito.}
+    \res{B. Para los servidores públicos la regla es la inversa que para los particulares: solo pueden lo que una norma les atribuye.}
+  \item El Congreso aprueba un proyecto de ley, el Presidente lo objeta por considerarlo contrario a la Constitución y las
+    cámaras insisten en aprobarlo. Quien decide en ese caso es
+    \abcd{el Presidente}{la Corte Constitucional}{el Consejo de Estado}{el Senado}
+  \item Una ciudadana afirma: «En Colombia el alcalde hace parte de la rama legislativa porque firma acuerdos con el concejo».
+    La afirmación es
+    \icfscconstitucionOpc{correcta, porque el alcalde participa en la aprobación de normas municipales.}{correcta, porque todos los cargos de elección popular son legislativos.}{incorrecta, porque el alcalde es la cabeza de la rama ejecutiva en el municipio.}{incorrecta, porque el alcalde es un órgano de control del concejo.}
+    \res{C. El alcalde gobierna y ejecuta; que se elija por voto popular no lo vuelve legislador.}
+  \item Un órgano que vigila el uso del dinero público debe ser independiente del gobierno principalmente porque
+    \icfscconstitucionOpc{así puede gastar más recursos.}{nadie vigila bien a quien le da órdenes.}{el gobierno no maneja dinero público.}{la Constitución prohíbe que el gobierno contrate.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un Estado ser «de derecho» sin ser «social»? Describa cómo sería y qué le faltaría a una persona pobre en él.
+    \res{Sí: respetaría la ley y los límites al poder, pero no tendría el deber de garantizar salud, educación o servicios; quien no pudiera pagarlos quedaría sin ellos aunque nadie violara la ley.}
+  \item La separación de poderes hace más lento gobernar. Dé un argumento a favor de esa lentitud y uno en contra.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{\icfscconstitucionCabe{Derechos y mecanismos de protección}}
+\begin{entrada}
+\begin{repaso}
+  \item Estado social de derecho y principio de legalidad (sección 1.1).
+  \item Las ramas del poder y los jueces (sección 1.1).
+  \item Días hábiles: de lunes a viernes, sin contar los festivos.
+\end{repaso}
+\introduccion Don Ernesto tiene 79 años y vive solo de su pensión. Un mes la pensión no llega; el siguiente, tampoco. En la
+entidad que la paga le dicen que «hay un problema con el sistema» y que espere. A dos cuadras, un empresario lleva meses
+esperando que una entidad pública le pague un contrato. Los dos tienen razón en reclamar. ¿Pueden usar la misma herramienta?
+Esta sección enseña a responder en cada caso:
+\begin{center}\itshape ¿De quién es el derecho, qué se reclama y cuál es el camino adecuado?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.2 de Sociales. En la app emparejas casos con herramientas; aquí están las tres familias de derechos, la
+tutela con sus condiciones exactas, los plazos y los casos en que una herramienta no sirve.}
+
+\tema{Qué es un derecho} Un derecho no es un favor que alguien concede cuando quiere. Es algo que se le \emph{debe} a una
+persona, y por eso se puede exigir. A cada derecho le corresponde una obligación de alguien: del Estado, de los particulares o
+de ambos.
+
+\begin{definicion}{Derecho y deber}
+Un \textbf{derecho} es una facultad que el orden jurídico reconoce a una persona o a un grupo y que otros están obligados a
+respetar o a garantizar. Un \textbf{deber} es una obligación que la Constitución impone a todas las personas, como respetar
+los derechos ajenos, obrar con solidaridad, proteger los recursos naturales o contribuir al financiamiento del Estado
+(artículo 95).
+\end{definicion}
+
+\begin{ejemplo}{¿Derecho o favor?}
+Un hombre llega herido a la sala de urgencias de una clínica privada. El portero le dice: «Usted no está afiliado aquí;
+si lo atienden, es por hacerle un favor». ¿Es un favor?
+
+\solucion No. La ley obliga a todas las instituciones de salud a prestar la atención inicial de urgencias a cualquier
+persona, sin exigir afiliación ni autorizaciones previas. Atenderlo no es un acto de caridad de la clínica sino el
+cumplimiento de una obligación. La forma de saberlo es preguntar si existe una norma que \emph{obligue} a alguien: si la hay,
+quien recibe la prestación tiene un derecho y puede exigirlo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    f/.style={draw=#1,fill=#1!14,line width=.55pt,text width=34mm,align=left,font=\zsf\tiny,text=ztinta,inner sep=1.5mm,anchor=north west}]
+  \node[f=zcoral] (a) at (0,60) {\textbf{\color{zcoral!80!black}Fundamentales} (capítulo 1)\\vida, igualdad, libertad de expresión y de cultos, intimidad, debido proceso, petición\dots};
+  \node[f=zambar] (b) at (0,40) {\textbf{\color{zambar!80!black}Económicos, sociales y culturales} (capítulo 2)\\familia, seguridad social, vivienda, trabajo, educación, cultura\dots};
+  \node[f=zverde] (c) at (0,20) {\textbf{\color{zverde!80!black}Colectivos y del ambiente} (capítulo 3)\\ambiente sano, espacio público, derechos de los consumidores\dots};
+  \node[font=\zsf\tiny,text=zgris,anchor=north west] at (0,4) {Título II de la Constitución};
+\end{tikzpicture}}{Las tres familias de derechos del título II. La lista de cada caja es solo una muestra.}
+
+\tema{Tres familias de derechos} El título II de la Constitución agrupa los derechos en tres capítulos (figura 1.2.1). La
+pregunta que los distingue es práctica: ¿de quién es el derecho y qué se le pide al Estado?
+
+\begin{definicion}{Derechos fundamentales, sociales y colectivos}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Fundamentales}: pertenecen a cada persona por el hecho de serlo y son la base de su dignidad y su libertad.
+  \item \textbf{Económicos, sociales y culturales}: exigen que el Estado preste servicios y destine recursos para garantizar
+    condiciones de vida digna; su cumplimiento suele ser progresivo.
+  \item \textbf{Colectivos y del ambiente}: pertenecen a toda la comunidad a la vez; nadie es su dueño en particular y
+    cualquiera puede defenderlos.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Clasificar derechos}
+Diga a qué familia pertenece el derecho afectado en cada caso. (a) Un colegio privado obliga a un estudiante a asistir a una
+ceremonia religiosa que no es la suya. (b) Una urbanizadora tala un bosque que protege el nacimiento de agua de una región.
+(c) Un trabajador lleva años sin que su empleador lo afilie a la seguridad social.
+
+\solucion (a) \emph{Fundamental}: la libertad de cultos y de conciencia de una persona concreta. (b) \emph{Colectivo}: el
+ambiente sano es de todos los habitantes de la región, no de uno en especial. (c) \emph{Social}: la seguridad social está en
+el capítulo de derechos económicos y sociales. Este último caso muestra algo importante: la línea entre familias no es un
+muro. Si la falta de afiliación deja a alguien sin atención médica en una enfermedad grave, puede estar en juego también un
+derecho fundamental, como la vida o la salud. \fin
+\end{ejemplo}
+
+Esa última observación tiene historia. Durante años la Corte Constitucional protegió algunos derechos sociales cuando su
+desconocimiento ponía en peligro un derecho fundamental, y en 2015 una ley estatutaria reconoció la salud como derecho
+fundamental autónomo. Además, según el artículo 93, los tratados de derechos humanos ratificados por Colombia prevalecen en el
+orden interno: los derechos no están solo en el texto de la Constitución.
+
+\tema{Cuando dos derechos chocan} Los derechos tienen límites, y el límite de uno suele ser el derecho de otro. Cuando chocan,
+los jueces no eligen un ganador absoluto: buscan la solución que proteja lo más posible a ambos. A eso se le llama
+\textbf{ponderar}.
+
+\begin{ejemplo}{Expresión frente a buen nombre}
+En una red social, una vecina publica que el dueño de una panadería del barrio «vende pan con harina vencida», sin ninguna
+prueba. Él dice que pierde clientes. Ella responde que tiene libertad de expresión. ¿Qué derecho pesa más?
+
+\solucion Están en juego dos derechos fundamentales: la libertad de expresión de ella y el buen nombre de él. La libertad de
+expresión es muy amplia para las opiniones, pero cuando alguien \emph{informa} un hecho concreto que perjudica a otro, se le
+exige que sea veraz e imparcial. Por eso la Constitución garantiza también el derecho a la \emph{rectificación} en condiciones
+de equidad. Una solución ponderada no es prohibirle opinar sobre el pan, sino exigirle rectificar la afirmación que no puede
+sostener. \fin
+\end{ejemplo}
+
+\tema{Las herramientas} Un derecho sin herramienta para reclamarlo es una promesa. La Constitución de 1991 creó o fortaleció
+varias, cada una para un tipo de problema.
+
+\begin{definicion}{Derecho de petición}
+Toda persona puede presentar peticiones respetuosas a las autoridades ---y, en ciertos casos, a particulares--- por motivos de
+interés general o particular, y obtener pronta resolución (artículo 23). Según la ley vigente, la regla general es responder
+de fondo en \textbf{15 días hábiles}; las solicitudes de documentos o de información, en \textbf{10}; las consultas, en
+\textbf{30}. No requiere abogado ni formato especial.
+\end{definicion}
+
+\begin{ejemplo}{Contar el plazo}
+Una estudiante pide a la gobernación copia de un informe. Radica la solicitud un lunes y en esas dos semanas no hay festivos.
+¿Cuál es el último día que tiene la gobernación para entregarlo?
+
+\solucion Es una solicitud de documentos: el plazo es de $10$ días hábiles, contados desde el día siguiente a la recepción.
+Martes, miércoles, jueves y viernes son los días $1$ a $4$; el lunes siguiente es el $5$; martes a viernes, del $6$ al $9$, y
+el lunes de la tercera semana es el día $10$. El plazo vence el lunes dos semanas después de radicar. Los sábados y domingos
+no cuentan. \fin
+\end{ejemplo}
+
+La figura 1.2.2 resume todas las herramientas. Fíjese en la primera columna: casi siempre basta preguntar \emph{qué se
+reclama}.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    r/.style={draw=zazul!60,fill=zazul!6,line width=.45pt,font=\zsf\scriptsize,text=ztinta,align=left,text width=60mm,inner sep=1.3mm,minimum height=6.4mm,anchor=west},
+    m/.style={draw=#1,fill=#1!16,line width=.6pt,font=\zsf\scriptsize,text=ztinta,align=left,text width=40mm,inner sep=1.3mm,minimum height=6.4mm,anchor=west},
+    a/.style={-{Stealth[length=1.4mm]},line width=.5pt,zgris}]
+  \node[draw=znoche,fill=znoche!8,line width=.6pt,font=\zsf\scriptsize\bfseries,text=znoche,align=center,text width=14mm,minimum height=10mm] (Q) at (8,26) {¿Qué se\\reclama?};
+  \foreach \y/\t/\c/\h/\w [count=\i] in {
+      52/{una respuesta, un documento o información}/zviol/{Derecho de petición}/{ante la autoridad o el particular},
+      43.5/{que una autoridad cumpla una ley o un acto administrativo}/zviol/{Acción de cumplimiento}/{ante el juez administrativo},
+      35/{que se retire una ley contraria a la Constitución}/zviol/{Acción de inconstitucionalidad}/{ante la Corte Constitucional},
+      26.5/{proteger un derecho colectivo, de todos}/zverde/{Acción popular}/{ante el juez},
+      18/{reparar el daño causado a muchas personas}/zambar/{Acción de grupo}/{ante el juez},
+      9.5/{la libertad física de una persona detenida ilegalmente}/zcoral/{Habeas corpus}/{ante cualquier autoridad judicial},
+      1/{otro derecho fundamental de una persona, si no hay otro medio eficaz}/zcoral/{Tutela}/{ante cualquier juez}}{%
+    \node[r] (R\i) at (20,\y) {\t};
+    \node[m=\c] (M\i) at (84,\y) {\textbf{\h}\\[-1pt]{\tiny\color{zgris}\w}};
+    \draw[a] (R\i.east) -- (M\i.west);
+    \draw[zgris,line width=.45pt] (Q.east) -- ++(2,0) |- (R\i.west);}
+\end{tikzpicture}}{Un mapa para escoger la herramienta: cada cosa que se reclama tiene su camino. La tutela, además, exige que
+no haya otro medio eficaz (propiedad 1.2.1).}
+
+
+\tema{La tutela} De todas las herramientas, la más usada es la acción de tutela. El artículo 86 empieza así:
+
+\begin{center}\begin{minipage}{.9\linewidth}\small\itshape
+«Toda persona tendrá acción de tutela para reclamar ante los jueces, en todo momento y lugar, mediante un procedimiento
+preferente y sumario, por sí misma o por quien actúe a su nombre, la protección inmediata de sus derechos constitucionales
+fundamentales, cuando quiera que éstos resulten vulnerados o amenazados por la acción o la omisión de cualquier autoridad
+pública.»
+\end{minipage}\end{center}
+
+\begin{definicion}{Acción de tutela}
+La \textbf{tutela} es una acción que cualquier persona puede presentar ante cualquier juez, sin abogado, para pedir la
+protección inmediata de un \textbf{derecho fundamental} vulnerado o amenazado por una autoridad o, en los casos que fija la
+ley, por un particular (quien presta un servicio público, o alguien frente a quien el afectado está subordinado o
+indefenso). Entre la solicitud y el fallo no pueden pasar más de \textbf{diez días}, y el fallo se cumple de inmediato.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    p/.style={draw=#1,fill=#1!14,line width=.5pt,font=\zsf\tiny,text=ztinta,align=center,text width=30mm,inner sep=1.1mm},
+    a/.style={-{Stealth[length=1.3mm]},line width=.45pt,zgris}]
+  \node[p=zcoral] (1) at (18,60) {Solicitud ante un juez};
+  \node[p=zcoral] (2) at (18,46) {Fallo: a más tardar\\en \textbf{10 días}};
+  \node[p=zambar] (3) at (18,32) {Impugnación (si una\\parte no está de acuerdo)};
+  \node[p=zambar] (4) at (18,18) {Decisión del juez\\de segunda instancia};
+  \node[p=zverde] (5) at (18,4) {Posible revisión por la\\Corte Constitucional};
+  \foreach \i/\j in {1/2,2/3,3/4,4/5}{\draw[a] (\i) -- (\j);}
+\end{tikzpicture}}{El camino de una tutela. La Corte Constitucional escoge unos pocos fallos para revisarlos y fijar criterios.}
+
+La tutela es rápida e informal, pero tiene una condición que el examen pregunta casi siempre.
+
+\begin{propiedad}{Subsidiariedad de la tutela}
+La tutela solo procede cuando el afectado \textbf{no dispone de otro medio de defensa judicial}, salvo que se use como
+mecanismo transitorio para \textbf{evitar un perjuicio irremediable}. Si existe otro camino y es eficaz para el caso, debe
+usarse ese camino.
+\end{propiedad}
+
+\begin{ejemplo}{La pensión y el contrato}
+Vuelva a la introducción. ¿Procede la tutela para don Ernesto? ¿Y para el empresario a quien le deben un contrato?
+
+\solucion \textit{Don Ernesto.} Para reclamar una pensión existe un proceso ordinario ante los jueces laborales, de modo que en
+principio hay otro medio. Pero él tiene 79 años y la pensión es su único ingreso: mientras dura un proceso ordinario se queda
+sin con qué comer. Están en juego su mínimo vital y su vida digna, y la espera le causaría un perjuicio irremediable. La
+tutela procede. \textit{El empresario.} Reclama una deuda contractual, un asunto de dinero que tiene su propio juez y su propio
+proceso, y no muestra que la espera le cause un daño irremediable a un derecho fundamental. La tutela no es el camino. La
+diferencia no está en quién tiene la razón, sino en qué está en juego y si hay otra vía que sirva a tiempo. \fin
+\end{ejemplo}
+
+\tema{Las otras acciones} El \textbf{habeas corpus} protege la libertad física: quien está privado de ella y cree estarlo
+ilegalmente puede invocarlo ante cualquier autoridad judicial, en todo tiempo, y debe resolverse en \textbf{36 horas}. La
+\textbf{acción de cumplimiento} sirve para exigir que una autoridad cumpla una ley o un acto administrativo; antes de
+presentarla hay que pedirle a la autoridad que cumpla, y no procede para exigir normas que ordenan gastos.
+
+\begin{definicion}{Acción popular y acción de grupo}
+La \textbf{acción popular} protege los \textbf{derechos e intereses colectivos} (ambiente, espacio público, seguridad y
+salubridad públicas, moralidad administrativa, derechos de los consumidores\dots). Cualquier persona puede presentarla, y sirve
+para evitar un daño, hacer cesar una amenaza o restituir las cosas a su estado anterior. La \textbf{acción de grupo} busca que
+se \textbf{indemnice} a un conjunto de personas ---según la ley, al menos veinte--- que sufrieron un daño por una misma causa.
+\end{definicion}
+
+\begin{ejemplo}{¿Popular o de grupo?}
+Una obra pública dejó mal tapada una excavación en una avenida. (a) Varios vecinos quieren que la tapen antes de que alguien
+caiga. (b) Meses antes, la misma excavación inundó treinta locales comerciales y sus dueños quieren que les paguen las
+pérdidas. ¿Qué acción corresponde a cada pretensión?
+
+\solucion (a) \emph{Acción popular}: se protege la seguridad pública, que es de todos los que pasan por la avenida, y se busca
+\emph{evitar} un daño. No hace falta que alguien ya haya caído. (b) \emph{Acción de grupo}: son treinta personas
+identificables, con un daño ya ocurrido por la misma causa, que piden \emph{indemnización}. La pregunta que separa las dos es
+si se quiere prevenir o hacer cesar una amenaza a todos, o reparar el daño de muchos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger la herramienta}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué se reclama: una respuesta, una libertad, el cumplimiento de una norma, la protección de un derecho, una
+    indemnización o retirar una ley?
+  \item Si es un derecho, ¿de quién es: de una persona o de todos?
+  \item Si es un derecho fundamental de una persona, ¿se trata de la libertad física (habeas corpus) o de otro (tutela)?
+  \item Para la tutela, compruebe la condición: ¿hay otro medio eficaz? Si lo hay, ¿esperar causaría un perjuicio
+    irremediable?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El derecho de petición es, él mismo, un derecho fundamental. Si una autoridad no responde a tiempo, o responde sin
+    resolver de fondo, la persona puede acudir a la tutela para que se le ordene contestar.
+  \item La tutela se presenta contra quien vulnera el derecho, no contra «el Estado» en abstracto: hay que identificar la
+    autoridad o el particular responsable.
+  \item Hay opiniones distintas sobre el uso masivo de la tutela. Para unos, recarga a los jueces y se usa para casos que
+    tienen otro camino; para otros, muestra que las instituciones no responden y que la tutela es la única puerta que funciona
+    para mucha gente. El examen puede pedirle reconocer los dos argumentos sin tomar partido.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+A Julián lo detuvo la policía un viernes en la noche, sin orden judicial, y el domingo sigue detenido sin que lo hayan llevado
+ante un juez. Su hermana quiere presentar una tutela. ¿Es la herramienta adecuada?
+\par\vspace{2mm}
+\opc{A}{No, porque para proteger la libertad física existe el habeas corpus, que debe resolverse en 36 horas.}
+\opc{B}{Sí, porque la tutela protege cualquier derecho fundamental sin ninguna condición.}
+\opc{C}{No, porque solo Julián puede presentar acciones a su favor.}
+\opc{D}{Sí, porque la tutela debe resolverse en 36 horas.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Hay un mecanismo específico y más rápido para la libertad; como existe otro medio
+  eficaz, la tutela no es el camino.}
+\trampa{zcoral}{\textbf{B} olvida la subsidiariedad: la tutela solo procede si no hay otro medio de defensa eficaz.}
+\trampa{zcoral}{\textbf{C} es falsa: tanto la tutela como el habeas corpus pueden presentarse por otra persona.}
+\trampa{zcoral}{\textbf{D} mezcla los plazos: $36$ horas son del habeas corpus; la tutela tiene hasta diez días.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga a qué familia pertenece el derecho: fundamental, económico-social-cultural o colectivo.}
+\begin{probs}
+  \item La libertad de cultos. \res{Fundamental.}
+  \item La vivienda digna. \res{Económico, social y cultural.}
+  \item El ambiente sano. \res{Colectivo.}
+  \item El debido proceso. \res{Fundamental.}
+  \item La seguridad social. \res{Económico, social y cultural.}
+  \item El espacio público. \res{Colectivo.}
+\end{probs}
+\grupo{En los problemas 7 a 12 escoja la herramienta adecuada y explique por qué.}
+\begin{probs}
+  \item Un periodista quiere saber cuánto gastó la gobernación en publicidad el año pasado. \res{Derecho de petición: pide información a una autoridad.}
+  \item Una ley obliga a los municipios a adoptar un plan de gestión del riesgo, y el de su municipio no lo ha hecho aunque se le pidió por escrito. \res{Acción de cumplimiento.}
+  \item A un joven lo capturan y pasan tres días sin que lo pongan a disposición de un juez. \res{Habeas corpus.}
+  \item Un edificio público abandonado amenaza con derrumbarse sobre una calle muy transitada. \res{Acción popular: protege la seguridad pública, que es colectiva.}
+  \item A un trabajador con una enfermedad grave lo despiden y queda sin ingresos ni atención para su tratamiento. \res{Tutela: están en juego su salud y su mínimo vital, y esperar un proceso ordinario le causaría un perjuicio irremediable.}
+  \item Una ciudadana cree que una ley recién aprobada viola la igualdad que garantiza la Constitución. \res{Acción pública de inconstitucionalidad ante la Corte Constitucional.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Dos miradas sobre la tutela}{Testimonios originales para este libro}
+\textit{Habla una jueza municipal.} Cada mañana encuentro en el despacho veinte o treinta tutelas nuevas. Muchas son de salud:
+una cita que no se asigna, un medicamento que no se entrega. Tengo diez días para fallar cada una, así que los procesos
+ordinarios esperan. No me quejo de la tutela; me preocupa que se haya vuelto la manera normal de conseguir lo que debería
+llegar sin pleito. Si una entidad sabe que solo cumple cuando un juez se lo ordena, el problema no es la tutela.\linelabel{icfscconstitucionJueza}
+
+\textit{Habla un líder comunal.} En mi vereda nadie tenía abogado ni plata para pagarlo. La tutela fue la primera vez que
+vimos a un juez ordenarle algo a una entidad grande. La escribimos a mano, en una hoja de cuaderno, y funcionó. Cuando oigo
+decir que hay demasiadas tutelas, pienso que lo que hay son demasiados derechos sin cumplir. Quitarla o ponerle trabas sería
+cerrarnos la única puerta que se nos abrió.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 13 a 16 use los testimonios «Dos miradas sobre la tutela».}
+\begin{probs}
+  \item ¿Qué consecuencia del uso masivo de la tutela señala la jueza en su testimonio (hasta el \renglon{icfscconstitucionJueza})? \res{Que los procesos ordinarios se retrasan, porque las tutelas deben fallarse en diez días.}
+  \item ¿Qué característica de la tutela destaca el líder comunal cuando cuenta que la escribieron a mano?
+  \item ¿En qué están de acuerdo los dos, aunque partan de lugares distintos? \res{En que la causa del problema es que las entidades no cumplen los derechos sin una orden judicial.}
+  \item Una propuesta exige abogado para presentar tutelas. ¿Cuál de los dos la apoyaría con más probabilidad y por qué?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Treinta familias perdieron sus enseres en una inundación causada por una obra pública mal hecha y quieren que se les
+    pague el daño. La acción más adecuada es
+    \abcd{la tutela}{la acción de grupo}{el habeas corpus}{el derecho de petición}
+    \res{B. Varias personas con un mismo daño ya causado piden indemnización.}
+  \item Una persona presenta una tutela para que una empresa privada le pague una factura vencida de un contrato comercial. Lo
+    más probable es que el juez
+    \icfscconstitucionOpc{la niegue, porque es un asunto de dinero que tiene su propio proceso y no hay un derecho fundamental en riesgo.}{la conceda, porque la tutela procede contra cualquier particular.}{la conceda, porque toda deuda afecta el mínimo vital.}{la remita a la Corte Constitucional para que decida.}
+  \item Un municipio no ha aplicado una ley que le ordena publicar el horario de sus trámites, aunque un ciudadano ya se lo
+    pidió por escrito. El ciudadano puede usar
+    \abcd{la acción de cumplimiento}{el habeas corpus}{la acción de grupo}{la acción de inconstitucionalidad}
+    \res{A. Se exige que se cumpla una norma que ya existe, y ya se le pidió a la autoridad.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la Constitución exige que la tutela se resuelva en diez días y no en el plazo de un proceso ordinario?
+    \res{Porque protege derechos fundamentales amenazados o vulnerados ahora; una protección que llega años después puede ser inútil.}
+  \item Si la tutela sirviera para todo, ¿qué pasaría con los demás jueces y procesos? Relacione su respuesta con la
+    subsidiariedad.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Cuáles son los tres elementos de un Estado? \resp{Población, territorio y poder público soberano.}
+  \item ¿Qué significa que la Constitución sea «norma de normas»? \resp{Que está por encima de todas las demás normas: si una la contradice, se aplica la Constitución.}
+  \item Explique con un ejemplo propio la diferencia entre la mitad «de derecho» y la mitad «social» del Estado. \resp{Respuesta abierta. Por ejemplo: que un juez anule una multa sin base legal es «de derecho»; que el Estado subsidie el transporte escolar rural es «social».}
+  \item ¿Por qué el argumento «nada me lo prohíbe» no sirve a un funcionario público? \resp{Porque los servidores públicos solo pueden hacer lo que la Constitución y la ley les atribuyen (principio de legalidad).}
+  \item ¿A qué rama pertenecen el Consejo de Estado, un gobernador y la Cámara de Representantes? \resp{Judicial, ejecutiva y legislativa, en ese orden.}
+  \item ¿La Fiscalía es un órgano de control? Explique. \resp{No: forma parte de la rama judicial; investiga delitos y acusa ante los jueces.}
+  \item Dé dos ejemplos de frenos entre ramas del poder. \resp{Por ejemplo: el Presidente objeta proyectos de ley; la Corte Constitucional declara inexequibles leyes; el Congreso aprueba mociones de censura contra ministros.}
+  \item ¿Qué controla la Contraloría y qué la Procuraduría? \resp{La Contraloría, el uso del dinero y los bienes públicos; la Procuraduría, la conducta de los servidores públicos.}
+  \item ¿Qué diferencia un derecho colectivo de uno fundamental? \resp{El fundamental es de cada persona; el colectivo es de toda la comunidad a la vez, y cualquiera puede defenderlo.}
+  \item ¿En qué plazo debe responderse, por regla general, un derecho de petición? ¿Y una solicitud de documentos? \resp{En 15 días hábiles; los documentos, en 10.}
+  \item ¿Cuál es la condición de subsidiariedad de la tutela y cuál su excepción? \resp{Procede solo si no hay otro medio de defensa judicial, salvo que se use como mecanismo transitorio para evitar un perjuicio irremediable.}
+  \item Una persona está detenida sin orden y sin ser llevada ante un juez. ¿Qué herramienta usa y en cuánto tiempo debe resolverse? \resp{Habeas corpus; en 36 horas.}
+  \item Un grupo de vecinos quiere impedir que una empresa siga contaminando el aire del barrio. ¿Qué acción usa? \resp{Acción popular: el ambiente sano es un derecho colectivo.}
+  \item ¿Ante quién se presenta la acción pública de inconstitucionalidad y para qué sirve? \resp{Ante la Corte Constitucional, para que retire del orden jurídico una ley contraria a la Constitución.}
+  \item Una autoridad no responde un derecho de petición después de vencido el plazo. ¿Qué puede hacer el ciudadano? \resp{Presentar una tutela, porque el derecho de petición es fundamental y se está vulnerando.}
+  \item En un caso, una alcaldía contrata una obra, un juez suspende el contrato y la Contraloría revisa los pagos. Diga qué rama u órgano es cada uno. \resp{Alcaldía: rama ejecutiva; juez: rama judicial; Contraloría: órgano de control.}
+\end{probs}
+\end{problemas}

@@ -1,0 +1,1015 @@
+% Capítulo «Evaluar un texto» (mundo icf-lc-evalua de la app). Libro 2, Lectura Crítica.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Textos originales; ni los textos ni los ejemplos repiten los de la app.
+\capitulo{Evaluar\\un texto}{%
+  \lista{7.1}{Supuestos e intención}
+  \lista{7.2}{Validez de un enunciado}
+  \lista{7.3}{Valores y visión del mundo}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zazul!9] (0,0) rectangle (84,27);
+    \fill[zhielo!35] (27,27) -- (17,15) -- (23,2) -- (61,3) -- (69,16) -- (58,27) -- cycle;
+    \draw[zazul!45,line width=.4pt] (27,27) -- (17,15) -- (23,2) -- (61,3) -- (69,16) -- (58,27);
+    \draw[zazul!70,line width=.6pt] plot[smooth,domain=0:84,samples=50] (\x,{27+.6*sin(\x*28)});
+    \fill[white] (31,28) rectangle (54,45); \draw[znoche,line width=.5pt] (31,28) rectangle (54,45);
+    \foreach \y/\l in {41/19,38/17,35/19,32/12}{\draw[zgris!70,line width=1.3pt,line cap=round] (33,\y)--(33+\l,\y);}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (43,21) {supuestos};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (43,14.5) {intención};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (43,8) {valores};
+    \draw[zcoral,-{Stealth[length=1.6mm]},line width=.6pt] (64,40) -- (55.5,38);
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (64,40) {lo que dice};
+    \draw[zcoral,-{Stealth[length=1.6mm]},line width=.6pt] (75,10) -- (66,12);
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=north] at (75,9.5) {lo que no dice};
+  \end{tikzpicture}}{%
+  Hasta aquí ha aprendido a leer lo que un texto dice, cómo está armado y qué defiende. Este capítulo da el paso que más pesa
+  en Lectura Crítica: \emph{evaluar}. Evaluar no es decir si el texto le gusta, sino preguntarle con calma qué da por hecho,
+  qué quiere lograr en usted, si lo que afirma está bien sostenido y desde qué valores mira el mundo.
+
+  Primero verá los supuestos ---las ideas que el autor no escribe pero necesita--- y la intención con que escribe, junto con
+  los recursos que usa para convencer. Después aprenderá a medir si un enunciado está bien respaldado: cuántos casos, cuáles,
+  comparados con qué y dichos por quién, y a reconocer las trampas que se disfrazan de razones. Al final leerá lo que está
+  debajo de todo: los valores que un autor pone primero y la visión del mundo que delatan sus palabras.
+
+  En el examen estas preguntas empiezan casi siempre igual: «el autor da por sentado que…», «la intención del texto es…»,
+  «el enunciado no es válido porque…», «el autor valora…». Las opciones falsas suelen ser verdades que el texto sí dice pero
+  que no responden la pregunta. Por eso cada sección termina mostrando cómo se separa una cosa de la otra.}
+
+% =====================================================================
+\seccion{Supuestos e intención}
+\begin{entrada}
+\begin{repaso}
+  \item Dato explícito e idea principal (sección 1.1).
+  \item Conectores de contraste: \emph{pero}, \emph{sin embargo}, \emph{aunque} (sección 2.2).
+  \item Tesis y razones de un argumento (sección 3.1).
+\end{repaso}
+\introduccion En la portería de un edificio aparece un letrero: «Por favor, no dejen las bicicletas en el pasillo. El
+viernes doña Rosa casi se cae». El letrero no dice que el pasillo sea angosto, ni que doña Rosa tropezara con una bicicleta,
+ni que los vecinos lean la portería; todo eso lo da por hecho. Y tampoco dice qué quiere, aunque está claro: que usted saque
+su bicicleta. Esta sección enseña a leer esas dos cosas que casi nunca se escriben:
+\begin{center}\itshape ¿Qué da por hecho un texto, y qué quiere lograr en quien lo lee?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.1 de Lectura Crítica. En la app subrayas supuestos e intenciones en frases cortas y en una columna; aquí
+están las definiciones, la prueba de la negación y textos más largos con todas sus preguntas.}
+
+\tema{Un texto para trabajar} Toda la sección usa la carta que sigue. Léala completa antes de seguir; los números de la
+izquierda cuentan los renglones.
+
+\begin{lectura}{La cancha con candado}{Carta a la cartelera comunal · texto original}
+Hace dos meses la junta de acción comunal le puso candado a la cancha del barrio. Desde las seis de la tarde la reja se
+cierra y las luces se apagan. La razón que se dio en la cartelera fue breve: «para evitar desórdenes». \linelabel{cc-ironia}Desde
+entonces, el candado es el jugador más disciplinado del barrio: nunca falta a un partido y nunca se cansa.
+
+Lo que no dice la cartelera es adónde se fueron los muchachos. Yo lo sé, porque los veo desde mi ventana: se fueron a la
+calle. \linelabel{cc-calle}Arman el arco con dos piedras frente a la panadería y juegan entre los carros que suben.
+\linelabel{cc-taxi}El martes pasado un taxi frenó a medio metro de mi hijo. El conductor gritó, los muchachos se apartaron y
+el partido siguió como si nada.
+
+\linelabel{cc-plata}La cancha se construyó con plata de todos, y las luces que se instalaron hace tres años casi nunca se
+han prendido. \linelabel{cc-pregunta}¿Para qué tenemos un lugar seguro si lo cerramos justo a la hora en que más se necesita?
+
+\linelabel{cc-reconozco}Reconozco que una cancha abierta hace ruido, y que a los vecinos de la esquina les toca la peor
+parte. \linelabel{cc-nose}Tampoco sé si abrirla hasta las diez acabará con las peleas que preocupan a la junta; puede que no.
+\linelabel{cc-mudo}Pero el desorden no desapareció con el candado: solo se mudó a la calle, donde hay carros.
+
+\linelabel{cc-propongo}Propongo algo sencillo: abrir hasta las diez de la noche, con un vecino responsable cada día.
+\linelabel{cc-ofrezco}Yo me ofrezco para los miércoles. El sábado, en la asamblea, se vota. \linelabel{cc-espero}Los espero.
+
+\hfill\textit{Marcela Ospina, vecina del barrio}
+\end{lectura}
+
+\tema{Lo que no se escribe} Ningún texto lo dice todo. Si lo hiciera, sería interminable: para pedir que abran la cancha
+habría que explicar qué es una cancha, qué es un carro y por qué un carro es peligroso. El autor confía en que el lector
+pone por su cuenta lo que falta. Lo que pone el lector sin que se lo digan es lo que llamamos supuesto.
+
+\begin{definicion}{Supuesto}
+Un \textbf{supuesto} (o \textbf{presupuesto}) es una idea que el texto \emph{no escribe}, pero que necesita para que lo que
+dice tenga sentido o para que su razonamiento funcione. El autor la da por hecha y espera que el lector también la dé por
+hecha.
+\end{definicion}
+
+Hay supuestos que viven dentro de una sola palabra. «Vuelva a llamar» supone que ya llamó; «ya no fuma» supone que fumaba;
+«esta vez sí ganamos» supone que la vez anterior no. Y hay supuestos más grandes, que sostienen un argumento entero: los que
+unen la razón con la conclusión.
+
+\begin{ejemplo}{El supuesto de una frase}
+Escriba lo que cada frase da por hecho.
+(a) «Vuelve a llamar a tu tía: hoy sí está en la casa.»
+(b) «Si de verdad quieres pasar el examen, apaga el celular mientras estudias.»
+(c) «Nuestro candidato es el único que nunca ha salido en las noticias por un escándalo. Vote por él.»
+
+\solucion (a) Las palabras «vuelve» y «hoy sí» suponen que ya la llamaron antes y que esa vez no estaba. (b) El consejo solo
+tiene sentido si el celular estorba para estudiar: si no distrajera, apagarlo no ayudaría a pasar. (c) La frase da por
+hecho dos cosas. Una está casi escrita: que los demás candidatos sí han tenido escándalos («el único»). La otra sostiene el
+argumento y no aparece por ningún lado: que no tener escándalos basta para ser un buen gobernante. Ese segundo supuesto es
+el más importante, porque es el puente entre la razón («no ha tenido escándalos») y la petición («vote por él»). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!16] (0,0) rectangle (11,16); \draw[zazul,line width=.5pt] (0,0) rectangle (11,16);
+  \fill[zverde!16] (29,0) rectangle (40,16); \draw[zverde,line width=.5pt] (29,0) rectangle (40,16);
+  \node[font=\zsf\tiny,text=znoche,align=center] at (5.5,8) {juegan\\en la\\calle};
+  \node[font=\zsf\tiny,text=znoche,align=center] at (34.5,8) {abrir\\la\\cancha};
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (5.5,18.5) {razón};
+  \node[font=\zsf\tiny\bfseries,text=zverde] at (34.5,18.5) {conclusión};
+  \draw[zcoral,line width=1.2pt,dash pattern=on 2pt off 1.2pt] (11,15.4)--(29,15.4);
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (20,10.5) {si abre,\\vuelven};
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (20,22) {supuesto};
+\end{tikzpicture}}{El supuesto es el tablón del puente que nadie dibujó: sin él, la razón no llega a la conclusión.}
+
+\tema{La prueba de la negación} ¿Cómo saber si una idea es un supuesto del texto o una ocurrencia nuestra? Hay una prueba
+sencilla y casi infalible: negarla y ver qué le pasa al argumento.
+
+\begin{propiedad}{Prueba de la negación}
+Una idea es un supuesto de un argumento si, al \emph{negarla}, el argumento se cae: la razón deja de llevar a la conclusión.
+Si al negarla el argumento sigue en pie, el texto no la necesitaba, aunque sea verdadera.
+\end{propiedad}
+
+\begin{ejemplo}{¿Qué da por sentado la autora?}
+¿Cuál de estas ideas da por sentada la autora de «La cancha con candado»? (i) Si la cancha abre de noche, los muchachos
+volverán a jugar en ella. (ii) Un taxi frenó cerca de su hijo. (iii) La cancha se construyó con plata de todos. (iv) El fútbol
+es el mejor deporte para los jóvenes.
+
+\solucion Primero se descartan las ideas que están escritas: (ii) está en el \renglon{cc-taxi} y (iii) en el
+\renglon{cc-plata}. No son supuestos, porque el texto las dice. Quedan dos, y se niegan:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item Negación de (i): «aunque la cancha abra, los muchachos seguirán jugando en la calle». Entonces abrir la cancha no los
+    saca del peligro y la razón más fuerte de la carta se cae. Es el supuesto (figura 7.1.1).
+  \item Negación de (iv): «el fútbol no es el mejor deporte». No cambia nada: la autora no compara deportes. No es un supuesto.
+\end{itemize}
+La respuesta es (i). \fin
+\end{ejemplo}
+
+\tema{Supuesto y premisa} En el ejemplo anterior hubo que separar dos clases de ideas que sostienen un argumento: las que el
+autor escribe y las que calla. Las primeras tienen nombre propio.
+
+\begin{definicion}{Premisa}
+Una \textbf{premisa} es una razón que el texto \emph{sí escribe} para apoyar su tesis. Las premisas se pueden señalar en
+uno o varios renglones; los supuestos no se pueden señalar, porque no están escritos.
+\end{definicion}
+
+\begin{ejemplo}{Escrito o callado}
+Diga si cada idea es una premisa o un supuesto de la carta. (a) El desorden no se acabó, se trasladó a la calle. (b) Habrá
+un vecino dispuesto a cuidar la cancha cada noche. (c) Las luces de la cancha todavía funcionan. (d) La junta cerró la
+cancha para evitar desórdenes.
+
+\solucion (a) Premisa: está en el \renglon{cc-mudo}, con otras palabras. (b) Supuesto: la propuesta
+(\renglon{cc-propongo}) pide un responsable \emph{cada día}, pero la autora solo se ofrece para los miércoles
+(\renglon{cc-ofrezco}); da por hecho que aparecerán los otros seis. Si nadie más se ofrece, la propuesta no se puede
+cumplir. (c) Supuesto: la carta dice que las luces se instalaron y casi no se han prendido, pero no dice que sirvan.
+Niéguelo: si las luces están dañadas, abrir hasta las diez es abrir a oscuras, y la propuesta se debilita. (d) Ni lo uno ni
+lo otro: es un dato del texto, pero es la razón de la \emph{junta}, no de la autora. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo encontrar un supuesto}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba en una frase la conclusión del texto y, en otra, la razón que da.
+  \item Pregúntese qué tendría que ser cierto para que esa razón lleve a esa conclusión: ese es el puente.
+  \item Descarte las opciones que están escritas (son premisas) y las que, aunque sean ciertas, no hacen falta.
+  \item Niegue la que queda. Si el argumento se cae, es el supuesto.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Para qué escribe} Un texto no solo dice cosas: hace algo con quien lo lee. Lo informa, lo convence, lo conmueve, lo
+pone en guardia. Eso que busca es su intención, y casi nunca se anuncia con todas las letras.
+
+\begin{definicion}{Intención comunicativa}
+La \textbf{intención comunicativa} de un texto es el efecto que el autor quiere producir en el lector: \emph{informar}
+(que sepa algo), \emph{explicar} (que entienda por qué), \emph{convencer} (que piense o haga algo), \emph{conmover} (que
+sienta algo), \emph{advertir} (que se cuide), \emph{criticar} (que desapruebe algo), \emph{instruir} (que siga unos pasos) o
+\emph{entretener}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\a/\b in {0/informar/sabe algo,1/explicar/entiende,2/convencer/piensa o actúa,3/conmover/siente,4/advertir/se cuida,5/instruir/sigue pasos}{%
+    \pgfmathsetmacro{\yy}{-\i*6}
+    \node[font=\zsf\tiny\bfseries,text=zazul,anchor=east] at (15,\yy) {\a};
+    \draw[zgris,-{Stealth[length=1.2mm]},line width=.4pt] (16,\yy)--(21,\yy);
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (22,\yy) {\b};}
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (15,5) {el autor quiere};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (22,5) {el lector};
+\end{tikzpicture}}{Para hallar la intención, imagine al lector que quedó convencido: ¿qué sabe, siente o hace ahora?}
+
+Un mismo texto puede hacer varias cosas a la vez. La carta de la cancha informa (cuenta lo del candado) y conmueve (el
+taxi); pero informa y conmueve \emph{para} otra cosa. La intención principal es aquella a la que sirven las demás.
+
+\begin{ejemplo}{La intención principal}
+¿Cuál es la intención principal de «La cancha con candado»? (A) Informar que la cancha tiene candado. (B) Contar un
+accidente de tránsito. (C) Convencer a los vecinos de votar en la asamblea a favor de abrir la cancha de noche. (D) Burlarse
+de la junta de acción comunal.
+
+\solucion El final de un texto suele decir para qué se escribió. Aquí los renglones \lineref{cc-propongo} a
+\lineref{cc-espero} hacen una propuesta, anuncian una votación y cierran con «Los espero»: la autora pide algo. Imagine a un
+vecino al que la carta convenció: iría a la asamblea del sábado, votaría por abrir la cancha y quizá se ofrecería para una
+noche. Eso es (C) (figura 7.1.2).
+
+(A) es verdad, pero es el punto de partida, no la meta: todos los vecinos ya saben lo del candado. (B) confunde el texto con
+una de sus partes: el taxi es una anécdota que sirve a la propuesta. (D) exagera: hay una ironía (\renglon{cc-ironia}),
+pero la autora no quiere ridiculizar a la junta, sino ganarle una votación. \fin
+\end{ejemplo}
+
+\tema{Con qué convence} Para lograr su intención el autor escoge herramientas: un caso que se vea, una cifra, una pregunta,
+una ironía. Cada una produce un efecto distinto en el lector, y el examen pregunta mucho por ese efecto.
+
+\begin{definicion}{Recurso argumentativo}
+Un \textbf{recurso argumentativo} es un procedimiento que el autor usa para que su idea convenza. Los más comunes son la
+\emph{anécdota} (un caso concreto que se ve), el \emph{dato} (una cifra o un hecho comprobable), la \emph{pregunta
+retórica} (una pregunta que no espera respuesta porque la respuesta parece obvia), la \emph{ironía} (decir lo contrario de lo
+que se piensa para criticar), la \emph{comparación}, la \emph{cita de autoridad}, la \emph{concesión} (aceptar un punto
+del contrario) y el \emph{reconocimiento de un límite} (admitir lo que no se sabe).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\l/\c/\t in {30/34/zviol/ironía,24/38/zcoral/anécdota,18/26/zazul/pregunta retórica,12/36/zverde/concesión y límite,6/30/zambar/propuesta y llamado}{%
+    \draw[\c!55,line width=2.4pt,line cap=round] (0,\y)--(\l*.55,\y);
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (\l*.55+1.5,\y) {\t};}
+  \foreach \y/\n in {30/1,24/2,18/3,12/4,6/5}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (-1,\y) {§\n};}
+\end{tikzpicture}}{Mapa de la carta: cada párrafo usa un recurso distinto, y todos empujan hacia el último.}
+
+\begin{ejemplo}{Recurso y efecto}
+Diga qué recurso usa la autora en cada lugar y qué efecto busca: (a) \renglon{cc-ironia}; (b) \renglon{cc-taxi};
+(c) \renglon{cc-pregunta}; (d) \renglon{cc-ofrezco}.
+
+\solucion (a) \textit{Ironía.} Llamar al candado «el jugador más disciplinado» es decir lo contrario de lo que se piensa:
+la cancha no tiene jugadores, solo un candado. Critica la medida con humor y sin insultar a nadie. (b) \textit{Anécdota.}
+«Los muchachos están en peligro» es una idea abstracta; un taxi que frena a medio metro de un niño es una imagen que el lector
+no olvida. (c) \textit{Pregunta retórica.} Nadie tiene que responderla: está hecha para que el lector concluya, por su cuenta,
+que cerrar de noche es absurdo. Una conclusión a la que el lector llega solo convence más que una impuesta. (d)
+\textit{Ejemplo propio.} Al ofrecerse, la autora muestra que no pide a otros lo que ella no hace; gana credibilidad
+(figura 7.1.3). \fin
+\end{ejemplo}
+
+\tema{Reconocer los límites} Hay un recurso que parece ir contra el autor y casi siempre lo favorece: admitir lo que su
+propuesta no resuelve. Un texto que reconoce límites se ve honesto, y el lector baja la guardia.
+
+\begin{ejemplo}{Ceder un poco para ganar mucho}
+¿Para qué escribe la autora «Tampoco sé si abrirla hasta las diez acabará con las peleas que preocupan a la junta; puede que
+no» (\renglon{cc-nose})?
+
+\solucion No es para retirar la propuesta: el renglón siguiente empieza con «Pero» (\renglon{cc-mudo}), y un \emph{pero}
+después de una concesión anuncia que viene lo importante. La autora cede un punto pequeño (no sabe si se acabarán las peleas)
+para defender uno grande (con el candado las peleas no se acabaron, solo se mudaron a donde hay carros). Lo mismo hace en el
+\renglon{cc-reconozco} con el ruido. El efecto es doble: muestra honestidad y se adelanta a la objeción que haría la junta.
+\fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un supuesto no es un defecto: todo texto da cosas por hecho. Se vuelve una debilidad cuando es dudoso. Que aparezcan
+    seis vecinos voluntarios es dudoso; que los carros sean peligrosos, no. En la sección 7.2 se verá cómo medir eso.
+  \item Las palabras que más supuestos cargan son pequeñas: \emph{otra vez, todavía, ya no, dejar de, también, incluso,
+    esta vez sí}. «Ya no hay robos en la cancha» supone que antes los hubo.
+  \item Cuidado con la opción que es verdadera pero no hace falta. «La autora supone que los carros son peligrosos» es cierto,
+    pero tan obvio que casi nunca es la respuesta: busque el supuesto del que depende \emph{este} argumento.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+«La biblioteca del municipio debería prestar también herramientas: taladros, escaleras, sierras. Un taladro casero se usa
+unos pocos minutos al año; el resto del tiempo duerme en un cajón. Si la biblioteca los prestara, cada familia se ahorraría
+lo que cuesta comprar uno.» El autor da por sentado que
+\par\vspace{2mm}
+\opc{A}{un taladro casero se usa muy poco.}
+\opc{B}{la biblioteca ya presta libros.}
+\opc{C}{las familias estarían dispuestas a pedir herramientas prestadas en lugar de comprarlas.}
+\opc{D}{las herramientas prestadas se dañarían pronto.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Niéguela: si nadie pidiera prestado, nadie se ahorraría nada y la propuesta se
+  cae.}
+\trampa{zcoral}{\textbf{A} está escrita: es una premisa, no un supuesto.}
+\trampa{zcoral}{\textbf{B} es cierta («también»), pero el argumento no depende de ella.}
+\trampa{zcoral}{\textbf{D} es una objeción a la propuesta, lo contrario de algo que el autor necesite creer.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 escriba el supuesto de cada frase: lo que hay que dar por hecho para que tenga sentido.}
+\begin{probs}
+  \item «Esta vez llegue puntual a la reunión.» \res{Que la persona llegó tarde antes («esta vez»).}
+  \item «Si quieres que te contesten, no escribas el mensaje todo en mayúsculas.»
+  \item «Contraten a Daniela para la recepción del hotel: habla tres idiomas.» \res{Que en ese trabajo sirve hablar varios idiomas (llegan huéspedes de otros países).}
+  \item «Desde enero ya no vendemos fiado.»
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Que el bus no reciba billetes}{Columna de opinión · texto original}
+\linelabel{mb-drama}Cada mañana, en la ruta 14, se repite el mismo drama: un pasajero sube con un billete de cincuenta mil y
+el conductor no tiene cambio. El bus se queda quieto, la fila crece en el paradero y alguien pita atrás. Mientras se cuentan
+monedas, la ciudad entera espera.
+
+\linelabel{mb-salida}Hay una salida fácil: que los buses solo acepten la tarjeta recargable. Las tarjetas se recargan en las
+tiendas del barrio y en el celular, cuestan menos que un almuerzo y no se pierden por un bolsillo roto.
+\linelabel{mb-otras}En las ciudades que ya hicieron el cambio, según sus propias alcaldías, los buses ganaron minutos en cada
+parada.
+
+\linelabel{mb-conductor}Los conductores también lo agradecerían. Hoy manejan, cobran, dan vueltas y cuidan una caja con plata,
+todo a la vez. Un conductor que no cuenta monedas mira la vía.
+
+\linelabel{mb-algunos}Algunos dirán que la medida es injusta con quienes no tienen tarjeta. \linelabel{mb-nadie}Pero nadie
+nace con tarjeta: se compra una vez y dura años. Lo verdaderamente injusto es que cuarenta personas pierdan diez minutos por
+un billete.
+
+\linelabel{mb-concejo}Al Concejo le pido valentía. El efectivo tuvo su época; en los buses, esa época ya pasó.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 5 a 11 use el texto «Que el bus no reciba billetes».}
+\begin{probs}
+  \item Escriba la tesis del texto en una frase. \res{Que los buses de la ciudad dejen de recibir efectivo y solo acepten la tarjeta recargable.}
+  \item ¿Cuál es la intención principal del texto y a quién se dirige? ¿En qué renglón se ve?
+  \item ¿Qué supuesto hay en la frase «nadie nace con tarjeta: se compra una vez y dura años» (\renglon{mb-nadie})? \res{Que cualquiera puede comprar y recargar la tarjeta sin dificultad: que tiene el dinero y un lugar donde recargarla cuando lo necesita.}
+  \item ¿Qué recurso usa el primer párrafo y qué efecto busca en el lector?
+  \item ¿Qué hace el autor en el \renglon{mb-algunos}? \res{Presenta una objeción a su propuesta para responderla enseguida, con «Pero».}
+  \item El texto supone que el tiempo perdido en los buses se debe sobre todo al cambio de billetes. Aplique la prueba de la negación a ese supuesto.
+  \item ¿Reconoce el autor algún límite de su propuesta? Justifique. \res{No. Responde la objeción del \renglon{mb-algunos} sin conceder nada; no dice qué haría quien no tenga con qué recargar ese día.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba tres renglones dirigidos a la autora de «La cancha con candado» que le señalen un supuesto dudoso de su propuesta. \res{Por ejemplo: «Usted da por hecho que habrá un vecino responsable cada noche, pero solo se ofreció para los miércoles. ¿Quién cuidará la cancha los otros seis días?».}
+  \item Reescriba el \renglon{mb-nadie} para que el autor reconozca un límite de la medida sin abandonar su tesis.
+  \item Cambie el último párrafo de «Que el bus no reciba billetes» para que la intención del texto sea informar y no convencer. \res{Por ejemplo: «El Concejo estudiará la medida el próximo mes. Si se aprueba, el cambio empezaría en las rutas del centro».}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Una feria sin podio}{Editorial del periódico escolar · texto original}
+Este año la feria de la ciencia del colegio no tendrá primero, segundo ni tercer puesto. Lo decidimos los estudiantes del
+comité, después de una discusión larga.
+
+\linelabel{fs-datos}El año pasado, de cuarenta proyectos, tres se llevaron medalla y treinta y siete se llevaron a la casa
+una cartelera enrollada. \linelabel{fs-volver}Varios compañeros nos contaron que no piensan volver a participar.
+\linelabel{fs-agua}No eran malos proyectos: uno de ellos midió durante dos meses cuánta agua se pierde por las llaves del
+colegio, y nadie lo premió porque no «brillaba».
+
+\linelabel{fs-jurado}Sin podio, cada grupo recibirá comentarios escritos de dos jurados. \linelabel{fs-extranar}Puede que
+algunos extrañen la emoción del anuncio final; nosotros también la vamos a extrañar. \linelabel{fs-cuarenta}Pero preferimos
+una feria a la que vuelvan los cuarenta.
+
+Los invitamos a recorrerla el viernes 14 de mayo, desde las ocho de la mañana.
+
+\hfill\textit{Comité estudiantil de ciencias}
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La decisión del comité da por sentado que
+    \abcd{el año pasado hubo cuarenta proyectos}{los jurados del año pasado fueron injustos}{varios estudiantes dejaron de participar por no ganar premio}{la ciencia no debe evaluarse}
+    \res{C. Si dejaron de participar por otra razón, quitar el podio no los haría volver. A está escrita (\renglon{fs-datos}); B no hace falta; D choca con los comentarios de los jurados (\renglon{fs-jurado}).}
+  \item La frase «nosotros también la vamos a extrañar» (\renglon{fs-extranar}) sirve para
+    \abcd{anunciar que la decisión se puede cambiar}{reconocer un costo de la decisión y acercarse al lector}{criticar a quienes ganaron el año pasado}{informar la fecha de la feria}
+  \item El ejemplo del proyecto del agua (\renglon{fs-agua}) se usa principalmente para
+    \abcd{informar cuánta agua se pierde en el colegio}{denunciar que el colegio desperdicia agua}{probar que las medallas son costosas}{mostrar que proyectos valiosos quedaban sin reconocimiento}
+    \res{D. El dato del agua no es el tema: es un caso que apoya la decisión. A y B confunden el ejemplo con el propósito.}
+  \item La intención principal del editorial es
+    \abcd{informar quiénes ganaron la feria}{explicar y defender una decisión, e invitar a la feria}{pedir que vuelvan los premios}{quejarse de los profesores}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un texto no tener ningún supuesto? Explique con un ejemplo. \res{No: hasta una frase sencilla da cosas por hecho (que el lector entiende el idioma, que las palabras significan lo de siempre). Lo que varía es si el supuesto es obvio o dudoso.}
+  \item ¿Por qué reconocer un límite puede hacer más convincente un texto?
+  \item Un letrero dice: «Por su seguridad, este local tiene cámaras». ¿Cuál es su intención más probable? ¿A quién se dirige de verdad? \res{Advertir y disuadir: se dirige sobre todo a quien pensara robar, aunque esté escrito como un servicio al cliente.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Validez de un enunciado}
+\enlaapp{Lección 7.2 de Lectura Crítica. En la app ajustas con perillas lo que de verdad se puede afirmar y atas cada trampa a
+su frase; aquí están el alcance, las preguntas del respaldo, las trampas con su nombre y una noticia para evaluar.}
+\begin{entrada}
+\begin{repaso}
+  \item Supuestos de un argumento (sección 7.1).
+  \item Fortalecer y debilitar un argumento (sección 3.2).
+  \item Muestras y conclusiones (sección 1.3 del libro de Matemáticas).
+\end{repaso}
+\introduccion A la entrada de un pueblo hay una valla enorme: «Bienvenidos al municipio más feliz de Colombia». Suena
+bien. Pero ¿quién lo midió? ¿A cuántas personas les preguntaron, y a cuáles? ¿Comparado con qué otros municipios? ¿Y quién
+pagó la valla? La frase puede ser verdad; la pregunta es si alguien tiene con qué sostenerla. Esta sección enseña a responder:
+\begin{center}\itshape ¿Alcanza lo que se presenta como prueba para decir lo que se dice?\end{center}
+\end{entrada}
+
+\tema{Un texto para trabajar} Esta noticia, inventada para este libro, sirve para toda la sección.
+
+\begin{lectura}{¿La ciclovía espanta a los ladrones?}{Noticia · texto original}
+\linelabel{cv-boletin}«La ciclovía nocturna redujo los robos en un 30\,\%», anunció el lunes la Secretaría de Gobierno en un
+boletín de prensa. Desde abril, la avenida del Río se cierra a los carros los martes y jueves de siete a diez de la noche, y
+miles de personas la recorren en bicicleta, en patines o a pie. \linelabel{cv-ciudad}El boletín concluye: «La ciclovía hace
+más segura a toda la ciudad».
+
+\linelabel{cv-datos}Los datos de la Policía confirman la primera parte. En los barrios que rodean la avenida se denunciaron
+40 robos entre enero y marzo, y 28 entre abril y junio. \linelabel{cv-resto}Pero en el resto de la ciudad, donde no hay
+ciclovía, los robos también bajaron en esos meses: de 600 a 450. \linelabel{cv-patrullas}Además, en abril la Policía asignó
+dos patrullas nuevas a la zona de la avenida.
+
+\linelabel{cv-encuesta}En la página de internet de la Alcaldía, el 85\,\% de quienes respondieron una encuesta dijo
+sentirse más seguro con la ciclovía. \linelabel{cv-tendero}Don Hernando Gil, que tiene una tienda frente al puente, lo
+resume así: «Desde que hay ciclovía vendo más, y a mí no me han vuelto a robar».
+
+Consultado por este diario, el secretario de Gobierno defendió el programa. \linelabel{cv-ataque}«Los que critican la
+ciclovía son los mismos que se oponen a todo lo que hace esta administración», dijo. \linelabel{cv-dilema}Y agregó: «O
+llenamos las calles de gente, o se las dejamos a los ladrones».
+
+\linelabel{cv-experta}Lucía Barrera, investigadora en seguridad urbana de una universidad pública, es más cautelosa. «Es
+posible que la ciclovía ayude: una calle con gente tiene más ojos. \linelabel{cv-tres}Pero tres meses son poco tiempo, y con
+patrullas nuevas al mismo tiempo no hay manera de saber qué causó qué. \linelabel{cv-comparar}Habría que comparar con
+avenidas parecidas que no tengan ciclovía.»
+
+\linelabel{cv-elecciones}La Alcaldía presentará el balance completo del programa en octubre, un mes antes de las
+elecciones locales.
+\end{lectura}
+
+\tema{Lo que el enunciado promete} Antes de juzgar si un enunciado está bien sostenido hay que saber exactamente cuánto
+afirma. «Algunos vecinos se sienten más seguros» y «la ciudad es más segura» hablan del mismo tema, pero la segunda promete
+muchísimo más.
+
+\begin{definicion}{Enunciado y alcance}
+Un \textbf{enunciado} es una oración que afirma algo que puede ser verdadero o falso. Su \textbf{alcance} es cuánto afirma:
+\emph{a quiénes} abarca (uno, algunos, la mayoría, todos), \emph{con qué fuerza} (es posible, es probable, es seguro) y
+\emph{qué relación} establece (describe un hecho, compara, o dice que una cosa \emph{causa} otra).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\t in {0/(a) algunos{,} dos colegios,1/(d) la mayoría{,} dos colegios,2/(b) los jóvenes del país,3/(c) las vacaciones causan}{%
+    \fill[zazul!\the\numexpr 12+\i*12\relax] (\i*9,0) rectangle (\i*9+9,\i*7+7);
+    \draw[zazul,line width=.4pt] (\i*9,0) rectangle (\i*9+9,\i*7+7);}
+  \foreach \i/\t in {0/a,1/d,2/b,3/c}{\node[font=\zsf\scriptsize\bfseries,text=znoche] at (\i*9+4.5,\i*7+3.5) {\t};}
+  \draw[zcoral,-{Stealth[length=1.6mm]},line width=.6pt] (0,33)--(36,33);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (18,33.5) {más alcance, más respaldo necesario};
+\end{tikzpicture}}{Cada escalón afirma más que el anterior y necesita una prueba más fuerte.}
+
+\begin{ejemplo}{Ordenar por alcance}
+Ordene estos enunciados de menor a mayor alcance. (a) «En dos colegios de Tunja, algunos estudiantes dijeron que leen más en
+vacaciones.» (b) «Los jóvenes colombianos leen más en vacaciones.» (c) «Las vacaciones hacen que los jóvenes lean más.» (d)
+«En dos colegios de Tunja, la mayoría de los encuestados dijo que lee más en vacaciones.»
+
+\solucion (a) y (d) hablan del mismo grupo pequeño, pero «la mayoría» afirma más que «algunos»: (a) va primero. (b) salta de
+dos colegios a todo un país. (c) es la que más promete: no solo habla de todos los jóvenes, sino que dice que las vacaciones
+\emph{causan} la lectura. El orden es (a), (d), (b), (c) (figura 7.2.1). Note que los cuatro podrían salir de la misma
+encuesta; lo que cambia es cuánto se atreve a decir quien la cita. \fin
+\end{ejemplo}
+
+\tema{¿Alcanza el respaldo?} Ahora sí se puede juzgar. Un enunciado no se evalúa preguntando «¿será verdad?», sino «¿lo que
+me muestran alcanza para decir eso?».
+
+\begin{definicion}{Enunciado válido}
+En Lectura Crítica, un enunciado es \textbf{válido} (está bien sustentado) cuando el respaldo que lo acompaña ---datos,
+casos, estudios, testimonios--- alcanza para lo que afirma. Si el enunciado dice más de lo que su respaldo permite, \emph{dice
+de más} y no es válido, aunque por casualidad resulte verdadero.
+\end{definicion}
+
+\begin{propiedad}{Cuatro preguntas al respaldo}
+Para saber si un respaldo alcanza, pregunte:
+\begin{enumerate}[leftmargin=6mm,itemsep=0pt,topsep=2pt,label=\textbf{\arabic*.}]
+  \item \emph{¿Cuántos?} ¿Son suficientes casos para lo que se afirma?
+  \item \emph{¿Quiénes?} ¿Cómo se escogieron? ¿Se parecen al grupo del que se habla?
+  \item \emph{¿Comparado con qué?} ¿Hay un grupo o un momento con el cual comparar?
+  \item \emph{¿Quién lo dice?} ¿Tiene interés en que el enunciado sea cierto?
+\end{enumerate}
+\end{propiedad}
+
+\begin{ejemplo}{Lo que el dato sí dice}
+¿Es válido el enunciado del boletín, «la ciclovía nocturna redujo los robos en un 30\,\%» (\renglon{cv-boletin})?
+
+\solucion Separe la cifra de la causa. La cifra está bien: de 40 a 28 robos (\renglon{cv-datos}) es una baja de
+$12$ sobre $40$, es decir, $\tfrac{12}{40} = 30\,\%$. Pero el enunciado no dice «los robos bajaron un 30\,\%»; dice que la
+ciclovía los \emph{redujo}. Para eso hay que responder la tercera pregunta, ¿comparado con qué?, y la noticia la responde en
+contra: en el resto de la ciudad, sin ciclovía, los robos bajaron de 600 a 450 (\renglon{cv-resto}), un $25\,\%$. Casi todo
+el descenso habría ocurrido de todos modos. El dato alcanza para «en los barrios de la avenida los robos bajaron un 30\,\%»,
+no para atribuírselo a la ciclovía. \fin
+\end{ejemplo}
+
+\tema{La muestra} Cuando un enunciado habla de muchos a partir de unos pocos, la pregunta clave es la segunda: ¿quiénes son
+esos pocos?
+
+\begin{definicion}{Muestra representativa}
+Una \textbf{muestra} es el grupo de casos que se observó o se consultó. Es \textbf{representativa} cuando se parece al grupo
+completo del que se quiere hablar. Si la muestra se escogió sola (quien quiso responder) o se escogió entre los más
+interesados, la conclusión sobre todos dice de más.
+\end{definicion}
+
+\begin{ejemplo}{La encuesta y el tendero}
+¿Qué permiten afirmar la encuesta de la Alcaldía (\renglon{cv-encuesta}) y el testimonio de don Hernando
+(\renglon{cv-tendero})?
+
+\solucion La encuesta tiene dos problemas de muestra. Respondieron quienes visitan la página de la Alcaldía y quisieron
+contestar: personas cercanas a la administración y, seguramente, aficionadas a la ciclovía. Además, se preguntó si se
+\emph{sienten} más seguros, no si los robaron menos. El $85\,\%$ vale para «quienes respondieron en la página», no para los
+habitantes de la ciudad.
+
+Don Hernando es un solo caso, y un caso interesado: si vende más, le conviene que la ciclovía siga. Su testimonio muestra que
+a él no lo han vuelto a robar; no muestra nada sobre el barrio. Un caso sirve para ilustrar una idea, nunca para probarla.
+\fin
+\end{ejemplo}
+
+\tema{Trampas que parecen razones} Algunos argumentos fallan siempre de la misma manera, tantas veces que sus fallas tienen
+nombre. Conocerlos permite señalarlos rápido.
+
+\begin{definicion}{Falacia}
+Una \textbf{falacia} es un razonamiento que parece apoyar una conclusión pero no la apoya. Las más frecuentes en el examen
+están en la tabla de abajo.
+\end{definicion}
+
+\begin{procedimiento}{Las falacias más frecuentes}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{29mm}X@{}}
+Ataque a la persona & Se descalifica a quien argumenta en lugar de responder su argumento. \\[2pt]
+Falso dilema & Se presentan solo dos salidas cuando hay más. \\[2pt]
+Generalización apresurada & Se concluye sobre todos a partir de pocos casos o de casos escogidos. \\[2pt]
+Causa falsa & Como B ocurrió después de A, se dice que A causó B. \\[2pt]
+Apelación a la costumbre & Algo es bueno porque siempre se ha hecho así. \\[2pt]
+Apelación a la ignorancia & Algo es cierto porque nadie ha probado que sea falso. \\[2pt]
+Pendiente resbaladiza & Un paso pequeño llevará, sin remedio, a una cadena de desastres. \\[2pt]
+Autoridad fuera de lugar & Se cita a alguien famoso o importante en un tema que no es el suyo. \\
+\end{tabularx}
+\end{procedimiento}
+
+\begin{ejemplo}{Las frases del secretario}
+¿Qué falacia hay en cada frase del secretario de Gobierno (renglones \lineref{cv-ataque} y \lineref{cv-dilema})?
+
+\solucion En el \renglon{cv-ataque} el secretario no responde ninguna crítica: dice quiénes son los críticos («los mismos que
+se oponen a todo»). Aunque fuera cierto, eso no dice nada sobre si la ciclovía reduce los robos. Es un \emph{ataque a la
+persona}. En el \renglon{cv-dilema} ofrece solo dos caminos: ciclovía o calles para los ladrones. Pero hay muchas otras
+maneras de llenar las calles o de hacerlas seguras (alumbrado, patrullas, comercio abierto). Es un \emph{falso dilema}. \fin
+\end{ejemplo}
+
+\tema{Antes y después no es causa} La falacia más común en las noticias es la \emph{causa falsa}: algo cambió después de
+otra cosa, y se concluye que la primera causó el cambio. Para atribuir una causa no basta el orden en el tiempo; hay que
+descartar las otras explicaciones.
+
+\begin{ejemplo}{Dos explicaciones en competencia}
+Según la noticia, ¿qué otras explicaciones hay para la baja de los robos cerca de la avenida, y qué haría falta para saber si
+fue la ciclovía?
+
+\solucion La noticia da dos.
+\figmargen{\begin{tikzpicture}[x=1mm,y=.25mm]
+  \foreach \v in {0,50,100}{\draw[zlinea,line width=.3pt] (0,\v)--(38,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \fill[zazul!20] (3,0) rectangle (9,100); \draw[zazul,line width=.4pt] (3,0) rectangle (9,100);
+  \fill[zazul!50] (10,0) rectangle (16,70); \draw[zazul,line width=.4pt] (10,0) rectangle (16,70);
+  \fill[zgris!20] (22,0) rectangle (28,100); \draw[zgris,line width=.4pt] (22,0) rectangle (28,100);
+  \fill[zgris!50] (29,0) rectangle (35,75); \draw[zgris,line width=.4pt] (29,0) rectangle (35,75);
+  \node[font=\zsf\tiny,text=zazul] at (13,80) {70};
+  \node[font=\zsf\tiny,text=zgris] at (32,85) {75};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (9.5,-22) {con\\ciclovía};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (28.5,-22) {resto de\\la ciudad};
+\end{tikzpicture}}{Robos antes (barra clara = 100) y después de abril. Las dos zonas bajaron casi lo mismo: la diferencia que
+podría deberse a la ciclovía es pequeña.}
+Primera: los robos bajaron en toda la ciudad (\renglon{cv-resto}), de modo que algo general
+---la temporada, otra medida--- explica la mayor parte del cambio: $25\,\%$ en el resto frente a $30\,\%$ en la avenida
+(figura 7.2.2). Segunda: en el mismo mes llegaron dos patrullas nuevas (\renglon{cv-patrullas}); si la vigilancia aumentó a
+la vez que empezó la ciclovía, no se puede separar el efecto de una y otra. La investigadora dice qué haría falta: más tiempo
+de observación (\renglon{cv-tres}) y comparar con avenidas parecidas sin ciclovía (\renglon{cv-comparar}). \fin
+\end{ejemplo}
+
+\tema{¿Quién lo dice?} La cuarta pregunta no decide por sí sola si un enunciado es falso: alguien interesado puede decir la
+verdad. Pero obliga a pedirle más pruebas a quien gana algo si le creen.
+
+\begin{ejemplo}{Dos fuentes, dos intereses}
+Compare la confianza que merecen el boletín de la Secretaría y la investigadora Lucía Barrera.
+
+\solucion La Secretaría organiza el programa y presentará su balance un mes antes de las elecciones
+(\renglon{cv-elecciones}): tiene un interés claro en que la ciclovía parezca un éxito. Eso no hace falso su dato ---la cifra
+del 30\,\% es correcta---, pero explica por qué salta a una conclusión tan grande («toda la ciudad», \renglon{cv-ciudad}). La
+investigadora no gana nada con un resultado u otro, reconoce lo que no se sabe y propone cómo averiguarlo. Dice menos, y por
+eso mismo es más confiable: su enunciado («es posible que la ciclovía ayude») cabe en su respaldo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Ajustar el enunciado}
+Reescriba la conclusión del boletín (\renglon{cv-ciudad}) para que sea válida con los datos de la noticia.
+
+\solucion Hay que recortar el alcance en los tres frentes: el lugar (no «toda la ciudad», sino los barrios de la avenida),
+la fuerza (no «hace», sino «podría haber contribuido») y la causa (mencionar las otras explicaciones). Por ejemplo: «Entre
+abril y junio los robos en los barrios de la avenida bajaron un 30\,\%, algo más que en el resto de la ciudad. La ciclovía
+pudo contribuir, pero en esos meses también llegaron patrullas nuevas, y tres meses no bastan para saberlo». Es menos
+vistoso, y es lo que los datos permiten decir. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Válido no es lo mismo que verdadero. «Mañana va a llover porque soñé con agua» puede resultar verdadero, y sigue
+    siendo un enunciado sin respaldo.
+  \item Las palabras que inflan un enunciado son \emph{todos, nadie, siempre, nunca, comprobado, demostrado, el único, el más}.
+    Cuando aparezcan, busque si el respaldo alcanza para tanto.
+  \item Que una fuente tenga interés no es una falacia de quien lo señala; descalificar su argumento \emph{solo} por eso, sin
+    mirar los datos, sí lo es.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una academia de ajedrez anuncia: «El ajedrez mejora las notas de matemáticas: los 25 estudiantes de nuestra academia
+subieron su promedio este semestre». El enunciado no es válido principalmente porque
+\par\vspace{2mm}
+\opc{A}{el ajedrez y las matemáticas no tienen ninguna relación.}
+\opc{B}{se basa en pocos estudiantes de la propia academia y no los compara con quienes no juegan.}
+\opc{C}{veinticinco estudiantes son demasiados para un estudio.}
+\opc{D}{un semestre es demasiado tiempo para medir un cambio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Fallan tres preguntas: pocos casos, escogidos por quien vende las clases y sin
+  grupo de comparación (quizá todos los estudiantes del país subieron ese semestre).}
+\trampa{zcoral}{\textbf{A} es una opinión que el texto no permite sostener; podría haber relación, solo que este respaldo no la
+  muestra.}
+\trampa{zcoral}{\textbf{C} y \textbf{D} invierten el problema: la falla es tener pocos casos y poco tiempo, no muchos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga qué falacia de la tabla hay en cada frase.}
+\begin{probs}
+  \item «Mi abuelo fumó toda la vida y llegó a los noventa años: el cigarrillo no hace tanto daño.» \res{Generalización apresurada: un solo caso no dice nada sobre lo que le pasa a la mayoría de los fumadores.}
+  \item «Nunca se ha demostrado que este amuleto no funcione; por tanto, funciona.»
+  \item «¿Vas a creerle a la profesora de biología sobre las vacunas? Si ni siquiera sabe manejar.» \res{Ataque a la persona: manejar no tiene que ver con lo que ella sabe de vacunas.}
+  \item «Desde que el equipo estrenó camiseta ganó tres partidos seguidos: la camiseta trae suerte.»
+  \item «Si dejamos que los estudiantes escojan una materia, después querrán escoger el horario, luego a los profesores y al final nadie estudiará nada.» \res{Pendiente resbaladiza.}
+  \item «La novena de aguinaldos siempre se ha rezado en la casa de la abuela; no hay por qué hacerla en otra parte.»
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Los jóvenes ya no saben escribir}{Columna de opinión · texto original}
+Hace una semana mi sobrino de quince años me escribió: «k mas tia nos vemos el sabdo». \linelabel{jv-sobrino}Ni una tilde,
+ni una mayúscula, y al sábado le faltaba una letra. Ese mensaje confirmó lo que vengo pensando hace tiempo: los jóvenes de
+hoy no saben escribir.
+
+\linelabel{jv-celular}La culpa la tiene el celular. Antes, cuando escribíamos cartas, cuidábamos cada palabra, porque el
+papel costaba y el correo tardaba. \linelabel{jv-yo}Yo aprendí a escribir así, y nunca he cometido una falta de ortografía en
+un documento.
+
+\linelabel{jv-profe}Una amiga, profesora de lenguaje, me lo confirmó: «Cada año los cuadernos llegan peor».
+\linelabel{jv-pruebas}Es cierto que en las pruebas nacionales los resultados de escritura de este año fueron parecidos a los
+de hace diez años, pero las pruebas no miden lo que uno ve en la vida real.
+
+\linelabel{jv-dilema}O volvemos a las cartas, o dentro de veinte años nadie sabrá redactar un contrato. Yo ya le compré a mi
+sobrino un paquete de sobres.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 7 a 12 use el texto «Los jóvenes ya no saben escribir».}
+\begin{probs}
+  \item ¿Cuál es el enunciado central del texto y cuál es su alcance? \res{«Los jóvenes de hoy no saben escribir»: habla de todos los jóvenes, sin excepción, y lo afirma como un hecho seguro.}
+  \item ¿Qué respaldo da el primer párrafo y por qué no alcanza?
+  \item ¿Qué relación causal afirma el \renglon{jv-celular}? ¿Qué haría falta para sostenerla? \res{Que el celular hace que los jóvenes escriban mal. Haría falta comparar, con la misma prueba, a jóvenes que usan mucho el celular con otros que lo usan poco.}
+  \item ¿Qué dato del propio texto debilita la tesis? ¿Cómo lo trata el autor?
+  \item ¿Qué falacia hay en el \renglon{jv-dilema}? \res{Falso dilema: hay muchas maneras de aprender a escribir además de las cartas.}
+  \item ¿Por qué el testimonio de la profesora (\renglon{jv-profe}) es un respaldo débil, aunque venga de una experta?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Reescriba la tesis de «Los jóvenes ya no saben escribir» para que sea válida con el respaldo que trae el texto. \res{Por ejemplo: «Mi sobrino escribe sus mensajes sin tildes ni mayúsculas, y una profesora que conozco cree que los cuadernos llegan peor cada año».}
+  \item Describa cómo comprobaría si la ciclovía de la avenida del Río reduce los robos.
+  \item El empaque de una crema dice «Recomendada por dermatólogos». Escriba tres preguntas que haría antes de creerlo. \res{¿Cuántos dermatólogos? ¿Cómo se escogieron y si la empresa les pagó? ¿Comparada con qué otras cremas?}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{El horario de la basura}{Nota de radio · texto original}
+\linelabel{eb-llamaron}La emisora La Voz del Valle preguntó a sus oyentes, durante el programa de las siete de la mañana, si
+estaban de acuerdo con el nuevo horario de recolección de basuras, que pasó a ser de noche. Llamaron 120 personas: 96 dijeron
+que no, 18 que sí y 6 que no sabían. \linelabel{eb-locutor}Al día siguiente el locutor anunció: «El pueblo rechaza el horario
+nocturno: el 80\,\% de la gente está en contra».
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item El enunciado del locutor (\renglon{eb-locutor}) no es válido principalmente porque
+    \abcd{96 de 120 no es el 80\,\%}{las emisoras no deberían opinar}{quienes llaman a una emisora en la mañana no representan a todo el pueblo}{el horario nocturno es mejor}
+    \res{C. Es una muestra que se escogió sola. A es falsa: $\tfrac{96}{120} = 0.8 = 80\,\%$; la cuenta está bien y el problema es la muestra.}
+  \item Con los datos de la emisora se puede afirmar que
+    \abcd{el pueblo rechaza el horario}{el 80\,\% de quienes llamaron estaba en contra}{el horario nocturno es malo}{solo 18 personas del pueblo lo apoyan}
+  \item En «¿La ciclovía espanta a los ladrones?», el dato que más debilita la conclusión del boletín es que
+    \abcd{miles de personas recorren la avenida}{la ciclovía funciona martes y jueves}{don Hernando vende más}{en el resto de la ciudad, sin ciclovía, los robos también bajaron}
+    \res{D. Muestra que la baja ocurrió también donde no hay ciclovía (\renglon{cv-resto}).}
+  \item La frase del secretario en el \renglon{cv-ataque} es una trampa porque
+    \abcd{responde a quienes critican y no a sus razones}{presenta solo dos salidas}{generaliza a partir de un caso}{confunde el orden con la causa}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un enunciado ser verdadero y no estar bien sustentado? Dé un ejemplo. \res{Sí. «Va a ganar el equipo azul porque tengo un presentimiento» puede resultar cierto, pero el presentimiento no es respaldo.}
+  \item ¿Por qué la investigadora de la noticia es más confiable que el boletín, aunque afirme menos?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Valores y visión del mundo}
+\begin{entrada}
+\begin{repaso}
+  \item Intención y recursos de un texto (sección 7.1).
+  \item Voces del texto: quién habla y a quién cita (sección 2.3).
+  \item Figuras literarias: metáfora y comparación (sección 4.2).
+\end{repaso}
+\introduccion Dos vecinos miran el mismo lote vacío junto a la quebrada. Uno dice: «Ahí cabe un parqueadero que deja
+plata». La otra: «Ahí cabe la huerta del colegio». Ninguno miente sobre el lote; los dos lo miden con una vara distinta. Esa
+vara ---lo que cada uno considera importante--- casi nunca se escribe en un texto, pero se nota en lo que elige, en las
+palabras que usa y en las imágenes con que compara. Esta sección enseña a leerla:
+\begin{center}\itshape ¿Qué considera importante el autor, y cómo se nota aunque no lo diga?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.3 de Lectura Crítica. En la app pintas cada idea con su voz y atas cada imagen a lo que revela; aquí están
+las definiciones, la prueba de lo que se sacrifica y una columna completa para analizar.}
+
+\tema{Un texto para trabajar} La columna que sigue acompaña toda la sección.
+
+\begin{lectura}{La última cajera}{Columna de opinión · texto original}
+El supermercado de la esquina amaneció el lunes con seis máquinas de autopago y una sola cajera. \linelabel{uc-gerente}El
+gerente me explicó, orgulloso, que ahora la fila avanza el doble de rápido. Le creo. Yo mismo pasé un paquete de arroz por el
+lector, oí el pitido y pagué en menos de un minuto. \linelabel{uc-nadie}Nadie me miró.
+
+\linelabel{uc-plaza}Durante veinte años la fila de la caja fue la plaza del barrio. Ahí supe que el hijo de la señora Elvira
+se había graduado, que iban a pavimentar la calle de atrás, que el panadero estaba enfermo. \linelabel{uc-gladys}Gladys, la
+cajera de la tarde, se sabía el nombre de medio barrio y le guardaba a mi madre bolsas de papel, porque las de plástico le
+cortaban los dedos.
+
+\linelabel{uc-moderniza}A esto lo llaman «modernización». La palabra suena a futuro, pero lo que describe es más sencillo:
+\linelabel{uc-gratis}ahora el cliente hace gratis el trabajo que antes se pagaba. \linelabel{uc-usuario}Ya no somos vecinos
+que hacen mercado; somos «usuarios» que escanean.
+
+\linelabel{uc-concedo}No soy enemigo de las máquinas. Uso el cajero automático, pago los servicios por el celular y
+agradezco no hacer fila en el banco. \linelabel{uc-rapidez}Pero no todo lo que se puede hacer más rápido debe hacerse más
+rápido. \linelabel{uc-demora}Hay lugares donde la demora es el servicio.
+
+\linelabel{uc-traslado}Le pregunté al gerente por Gladys. Me dijo que la habían trasladado a otra sede, lejos.
+\linelabel{uc-final}Las máquinas no se enferman ni piden vacaciones, es verdad. Tampoco preguntan por nadie.
+
+\hfill\textit{Rodrigo Saldarriaga}
+\end{lectura}
+
+\tema{Lo que alguien pone primero} Todos queremos muchas cosas a la vez: rapidez y conversación, ahorro y calidad,
+seguridad y libertad. Mientras no haya que escoger, no se sabe cuál pesa más. Los valores se revelan en el momento de escoger.
+
+\begin{definicion}{Valor}
+Un \textbf{valor} es algo que una persona o un grupo considera importante y digno de proteger: la salud, la libertad, la
+igualdad, la tradición, la eficiencia, la seguridad, la solidaridad, la naturaleza, el trabajo, la familia. En un texto, el
+valor de un autor se descubre por lo que \emph{prefiere} cuando no puede tenerlo todo: lo que está dispuesto a sacrificar dice
+cuánto le importa lo otro.
+\end{definicion}
+
+\begin{ejemplo}{Lo que se sacrifica}
+Diga qué valor pone primero quien habla y qué sacrifica por él.
+(a) «Compro en la tienda de doña Rosa aunque me cobre un poco más: me fía cuando estoy sin plata y me pregunta por mi mamá.»
+(b) «Aunque me paguen el doble, no trabajo los domingos: es el único día en que almorzamos todos.»
+(c) «Prefiero que me digas la verdad, aunque me duela.»
+
+\solucion Busque el «aunque»: separa lo que se gana de lo que se pierde. (a) Pone primero la confianza y el trato personal;
+sacrifica el ahorro. (b) Pone primero la familia; sacrifica el dinero. (c) Pone primero la sinceridad; sacrifica la
+comodidad de no oír lo que duele. En los tres casos el valor no está nombrado: nadie dice «yo valoro la familia». Se deduce de
+la elección. \fin
+\end{ejemplo}
+
+\tema{Valores en tensión} Un texto de opinión casi siempre nace de un choque: dos cosas buenas que no caben juntas. Leer los
+valores de un texto es encontrar ese choque y ver de qué lado se pone el autor.
+
+\begin{definicion}{Conflicto de valores}
+Hay un \textbf{conflicto de valores} cuando dos cosas valiosas no se pueden tener a la vez y hay que escoger entre ellas. El
+orden en que un autor las pone es su \textbf{jerarquía de valores}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.6pt] (20,0)--(20,14); \fill[ztinta] (17,0) rectangle (23,1);
+  \draw[ztinta,line width=.7pt] (4,19)--(36,9);
+  \draw[zgris,line width=.4pt] (6,18.4)--(3,13) (6,18.4)--(9,13); \draw[zgris,line width=.4pt] (34,9.6)--(31,4) (34,9.6)--(37,4);
+  \fill[zazul!20] (2,11) rectangle (10,13); \draw[zazul] (2,11) rectangle (10,13);
+  \fill[zcoral!25] (30,2) rectangle (38,4); \draw[zcoral] (30,2) rectangle (38,4);
+  \node[font=\zsf\tiny,text=zazul,align=center] at (6,7) {rapidez};
+  \node[font=\zsf\tiny,text=zcoral,align=center,anchor=north] at (34,1.5) {trato humano};
+  \node[font=\zsf\tiny,text=zgris] at (20,24) {para el columnista};
+\end{tikzpicture}}{La balanza del columnista: reconoce la rapidez, pero pesa más el trato entre las personas.}
+
+\begin{ejemplo}{El choque de «La última cajera»}
+¿Qué valores chocan en la columna y de qué lado se pone el autor?
+
+\solucion De un lado está la rapidez: el gerente está orgulloso de que la fila avance el doble (\renglon{uc-gerente}), y el
+autor no lo niega («Le creo»). Del otro lado está el trato entre las personas: la fila donde uno se enteraba de la vida del
+barrio (\renglon{uc-plaza}) y la cajera que conocía a los clientes por su nombre (\renglon{uc-gladys}). El autor escoge el
+segundo, y lo dice en el \renglon{uc-rapidez}: «no todo lo que se puede hacer más rápido debe hacerse más rápido». Hay un
+tercer valor, más escondido, en el \renglon{uc-gratis}: el trabajo de las personas, que la máquina no elimina sino que pasa,
+sin pago, al cliente (figura 7.3.1). \fin
+\end{ejemplo}
+
+\tema{Palabras con carga} Una misma cosa se puede nombrar de varias maneras, y casi ninguna es neutral. Quien llama
+«inversión» a lo que otro llama «gasto» ya tomó partido antes de dar una sola razón.
+
+\begin{definicion}{Léxico valorativo}
+El \textbf{léxico valorativo} son las palabras que, además de nombrar algo, lo juzgan. «Terco» y «perseverante» describen
+la misma conducta: no rendirse; la primera la reprocha y la segunda la elogia. Esa carga extra de una palabra se llama su
+\textbf{connotación}.
+\end{definicion}
+
+\begin{ejemplo}{Las comillas y los nombres}
+¿Qué revelan sobre el autor las palabras «modernización» (\renglon{uc-moderniza}) y «usuarios» (\renglon{uc-usuario})?
+
+\solucion Las dos van entre comillas, y en un texto de opinión las comillas suelen querer decir «así lo llaman otros, no
+yo». «Modernización» es una palabra con buena connotación: suena a futuro y a mejora. El autor la pone en duda y la traduce a
+su manera: el cliente trabaja gratis (\renglon{uc-gratis}). Con «usuarios» pasa algo parecido: un usuario es alguien que
+\emph{usa} un sistema; un vecino es alguien que pertenece a un lugar. Al contraponer las dos palabras, el autor muestra lo
+que siente que se perdió: la relación entre personas que se conocen. \fin
+\end{ejemplo}
+
+\tema{Imágenes que ordenan el mundo} Las comparaciones no solo adornan. Cada imagen destaca ciertos rasgos de una cosa y deja
+otros en la sombra; por eso, elegir una imagen es elegir qué mirar.
+
+\begin{propiedad}{Lo que destaca y lo que oculta una imagen}
+Toda metáfora o comparación \emph{destaca} los rasgos en que las dos cosas se parecen y \emph{oculta} aquellos en que se
+diferencian. Preguntar qué oculta una imagen es una manera de descubrir el punto de vista de quien la usa.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!10,font=\zsf\tiny,minimum width=17mm,minimum height=6mm] (a) at (0,0) {la fila};
+  \node[draw=zverde,fill=zverde!12,font=\zsf\tiny,minimum width=17mm,minimum height=6mm] (b) at (22,0) {la plaza};
+  \draw[zgris,line width=.5pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (a)--(b);
+  \node[font=\zsf\tiny\bfseries,text=zverde,anchor=west] at (-8,-8) {destaca};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west,align=left] at (-8,-13) {encuentro, noticias,\\conocerse};
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=west] at (-8,-20) {oculta};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west,align=left] at (-8,-25) {la espera, el cansancio,\\el apuro de quien trabaja};
+\end{tikzpicture}}{Llamar «plaza» a una fila es mirarla como lugar de encuentro y no como pérdida de tiempo.}
+
+\begin{ejemplo}{La fila como plaza}
+¿Qué destaca y qué oculta la imagen del \renglon{uc-plaza}, «la fila de la caja fue la plaza del barrio»?
+
+\solucion Una plaza es el lugar donde la gente se encuentra y se entera de las cosas; la imagen destaca justamente eso de la
+fila: las noticias del hijo graduado, la calle pavimentada, el panadero enfermo. Lo que oculta es lo que una fila tiene de
+fila: la espera, el cansancio, la prisa de quien tiene que volver al trabajo (figura 7.3.2). El gerente usaría otra imagen
+---la fila como un tubo tapado, por ejemplo---, y con ella vería solo la demora. La imagen elegida ya es un argumento a favor
+de la conversación. \fin
+\end{ejemplo}
+
+\tema{La visión del mundo} Si se juntan los valores de un autor, sus palabras y sus imágenes, aparece algo más amplio: una
+manera de entender cómo es el mundo y cómo debería ser.
+
+\begin{definicion}{Visión del mundo}
+La \textbf{visión del mundo} de un autor es el conjunto de creencias de fondo desde las que escribe: qué entiende por
+progreso, qué es lo valioso de una persona, qué es justo, qué relación debe haber entre la gente y las cosas. Rara vez se
+enuncia; se deduce de lo que el autor valora, de cómo nombra y de lo que elige contar.
+\end{definicion}
+
+\begin{ejemplo}{Deducir la visión del mundo}
+¿Cuál de estas ideas expresa mejor la visión del mundo del columnista? (A) La tecnología empeora la vida de las personas. (B)
+El progreso no se mide solo por la rapidez: también cuenta lo que pasa entre las personas. (C) Los supermercados deberían
+prohibir las máquinas. (D) Lo mejor es volver a como se vivía hace veinte años.
+
+\solucion (A), (C) y (D) caen en la trampa del extremo, y el texto la desarma él mismo: «No soy enemigo de las máquinas»
+(\renglon{uc-concedo}); usa el cajero, paga por el celular. Tampoco pide prohibir nada ni volver al pasado. (B) recoge lo que
+dicen juntos el \renglon{uc-rapidez} y el \renglon{uc-demora}: hay cosas que valen por lo que tienen de lento y de humano. Una
+visión del mundo es una idea general y moderada que explica todo el texto, no la frase más fuerte que uno se imagina. \fin
+\end{ejemplo}
+
+\tema{Hecho, valor y propuesta} Dos personas pueden estar de acuerdo en lo que pasa y en desacuerdo en lo que vale. Separar
+esas capas evita muchas confusiones, y prepara el capítulo 8, donde se comparan textos.
+
+\begin{propiedad}{Tres capas de una postura}
+En toda postura se pueden separar tres capas: el \emph{hecho} (lo que pasa), el \emph{valor} (lo que importa) y la
+\emph{propuesta} (lo que hay que hacer). Dos textos pueden coincidir en una capa y chocar en otra.
+\end{propiedad}
+
+\begin{ejemplo}{El gerente responde}
+Suponga que el gerente responde: «Las máquinas redujeron la fila a la mitad, y nuestros clientes tienen poco tiempo. Los que
+quieran conversar pueden seguir pasando por la caja de siempre». ¿En qué coincide con el columnista y en qué choca?
+
+\solucion Separe las capas.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|>{\raggedright\arraybackslash}p{40mm}|>{\raggedright\arraybackslash}p{44mm}@{}}\toprule
+ & Gerente & Columnista \\ \midrule
+Hecho & la fila es más rápida & la fila es más rápida («Le creo») \\
+Valor & el tiempo del cliente & el trato entre las personas \\
+Propuesta & máquinas y una caja & que no todo se acelere \\ \bottomrule
+\end{tabular}\end{center}
+Coinciden en el hecho: ninguno discute que la fila avanza más rápido. Chocan en el valor (qué importa más) y, por eso, en la
+propuesta. Note además que el gerente no responde lo de Gladys ni lo del trabajo gratis: en el capítulo 8 se verá que lo que
+un texto deja sin responder también se evalúa. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La trampa más común del examen es el \emph{valor bonito}: una opción como «la solidaridad» o «la honestidad» que suena
+    bien, pero que el texto no pone primero. Pregunte siempre: ¿qué elige el autor cuando hay que escoger?
+  \item Los textos informativos también tienen valores. Se ven en qué deciden contar, a quién citan y con qué palabras
+    nombran las cosas.
+  \item Reconocer los valores de un autor no es estar de acuerdo con él. Se puede describir con exactitud una visión del
+    mundo que uno no comparte.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En «La última cajera», la frase «Las máquinas no se enferman ni piden vacaciones, es verdad. Tampoco preguntan por nadie»
+(\renglon{uc-final}) sugiere que el autor
+\par\vspace{2mm}
+\opc{A}{cree que los trabajadores no deberían tener vacaciones.}
+\opc{B}{quiere que el supermercado compre más máquinas.}
+\opc{C}{piensa que Gladys estaba enferma.}
+\opc{D}{admite una ventaja de las máquinas, pero valora más lo que solo una persona puede dar.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} «Es verdad» concede la ventaja del gerente; «Tampoco» introduce lo que la máquina
+  no tiene y el autor echa de menos.}
+\trampa{zcoral}{\textbf{A} lee al revés: la frase no critica las vacaciones, sino que reconoce el punto de vista de la empresa
+  para responderlo.}
+\trampa{zcoral}{\textbf{B} contradice todo el texto.}
+\trampa{zcoral}{\textbf{C} confunde a Gladys con el panadero, que es quien estaba enfermo (\renglon{uc-plaza}).}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga qué valor pone primero quien habla y qué sacrifica por él.}
+\begin{probs}
+  \item «Mi hija quiere estudiar música. Le digo que estudie lo que la haga feliz, aunque gane menos.» \res{Pone primero la vocación y la felicidad de su hija; sacrifica el dinero.}
+  \item «No me importa que el puente quede feo; lo importante es que no se caiga.»
+  \item «Que la plaza tenga más bancas y menos parqueaderos, aunque llegar en carro sea más difícil.» \res{Pone primero el encuentro de la gente a pie; sacrifica la comodidad de quien llega en carro.}
+  \item «Prefiero un equipo que pierda jugando limpio a uno que gane haciendo trampa.»
+\end{probs}
+\grupo{En los problemas 5 a 8 diga qué juzga cada palabra sobre la misma cosa.}
+\begin{probs}
+  \item «gasto en cultura» y «inversión en cultura» \res{«Gasto» la presenta como dinero que se va; «inversión», como dinero que vuelve en beneficios.}
+  \item «un joven terco» y «un joven perseverante»
+  \item «el ruido del mercado» y «la música del mercado» \res{«Ruido» lo presenta como molestia; «música», como algo agradable que da vida al lugar.}
+  \item «resistencia al cambio» y «defensa de lo propio»
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{A mi nieta, que se va a la ciudad}{Carta · texto original}
+Mañana te vas a Medellín a estudiar enfermería, y yo no sé escribir cartas largas. Te escribo esta para que la leas en el
+bus, cuando ya no me veas en la puerta.
+
+\linelabel{nt-orgullo}Todo el pueblo dice que eres la primera de la familia que va a la universidad, y lo dicen como si fuera
+una medalla. Yo no lo veo así. \linelabel{nt-semilla}Una semilla no se va del árbol: se lo lleva adentro. A donde vayas
+llevas este patio, la cocina de leña y las manos de tu abuelo, que sembró café cuarenta años sin quejarse.
+
+\linelabel{nt-plata}Allá vas a conocer gente con más plata que nosotros. No te avergüences de tus botas ni de tu manera de
+hablar. \linelabel{nt-saber}Saber muchas cosas no hace a nadie mejor que otro; lo que hace mejor a una persona es lo que hace
+con lo que sabe.
+
+\linelabel{nt-vuelve}Si un día quieres volver, el pueblo necesita una enfermera. Si no vuelves, cuida a los de allá como
+cuidaste a tu abuelo los últimos meses. \linelabel{nt-mismo}Las dos cosas valen lo mismo.
+
+\hfill\textit{Tu abuela, Aurora}
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 9 a 14 use la carta «A mi nieta, que se va a la ciudad».}
+\begin{probs}
+  \item ¿Qué valor pone primero la abuela en el \renglon{nt-saber}? \res{Usar lo que se sabe para el bien de otros, por encima del prestigio de saber mucho.}
+  \item ¿Qué es lo que la abuela no comparte con el pueblo cuando dice «Yo no lo veo así» (\renglon{nt-orgullo})?
+  \item Explique la imagen de la semilla (\renglon{nt-semilla}): ¿qué destaca y qué oculta? \res{Destaca que irse no es separarse: el origen viaja dentro de la persona. Oculta la distancia y la nostalgia de quien se queda.}
+  \item ¿Qué visión de la riqueza y de la dignidad muestra el tercer párrafo?
+  \item ¿Por qué, para la abuela, volver o quedarse «valen lo mismo» (\renglon{nt-mismo})? ¿Qué valor revela? \res{Porque lo que importa no es el lugar sino cuidar a otros; revela que pone el servicio por encima del lugar y del éxito.}
+  \item ¿Cuál es la intención principal de la carta (sección 7.1)?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Reescriba la primera oración de «La última cajera» desde el punto de vista del gerente, con palabras que muestren sus valores. \res{Por ejemplo: «Desde el lunes, nuestros clientes pagan en un minuto gracias a seis modernas cajas de autopago».}
+  \item Escriba dos maneras de nombrar a Gladys que delaten dos visiones distintas de su trabajo, y explique cada una.
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Cuando el autor de «La última cajera» escribe «modernización» entre comillas (\renglon{uc-moderniza}), sugiere que
+    \abcd{no conoce bien la palabra}{duda de que el cambio sea un progreso de verdad}{cita al gerente con admiración}{el supermercado es moderno}
+    \res{B. Las comillas toman distancia: es la palabra de otros, que el autor traduce enseguida como trabajo gratis del cliente.}
+  \item El valor que más defiende el autor de «La última cajera» es
+    \abcd{la tecnología}{el ahorro de los clientes}{el trato entre las personas}{las ganancias del supermercado}
+  \item Al escribir «No soy enemigo de las máquinas» (\renglon{uc-concedo}), el autor busca
+    \abcd{cambiar de opinión al final}{elogiar al gerente}{anunciar que dejará el celular}{evitar que lo lean como alguien que rechaza toda tecnología}
+    \res{D. Es una concesión: protege su argumento del ataque más fácil.}
+  \item La abuela y el pueblo coinciden en que la nieta va a la universidad, pero difieren en que
+    \abcd{el pueblo lo ve como un logro que da prestigio; la abuela, como algo que vale por lo que se haga con lo aprendido}{la abuela no quiere que estudie}{el pueblo quiere que estudie café}{la abuela cree que estudiar es inútil}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una noticia, que solo quiere informar, revelar valores? Explique. \res{Sí: se notan en qué hechos escoge contar, a quién cita y con qué palabras nombra a las personas y las cosas.}
+  \item ¿Se puede describir con justicia la visión del mundo de un autor con la que uno no está de acuerdo? ¿Por qué importa en el examen?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{lectura}{La quebrada no es una alcantarilla}{Carta a la Alcaldía · texto original}
+La Alcaldía quiere cubrir con cemento la quebrada La Honda para construir encima una vía de dos carriles.
+\linelabel{qh-olor}Dice que la quebrada huele mal y que los vecinos lo piden. Es verdad que huele mal: desde hace diez años le
+caen las aguas negras de tres barrios.
+
+\linelabel{qh-tapete}Pero tapar una quebrada sucia es como barrer la basura debajo del tapete: el problema sigue ahí, solo
+que ya no se ve. \linelabel{qh-ciudades}Varias ciudades que cubrieron sus quebradas hace cuarenta años hoy gastan fortunas en
+destaparlas.
+
+\linelabel{qh-firmas}Los vecinos no pedimos una vía: pedimos que dejen de echarle aguas negras. Tengo en mi mesa 340 firmas
+que lo dicen. \linelabel{qh-ingenieros}Los ingenieros de la Alcaldía saben construir vías, y lo hacen bien; no sé si saben lo
+que es una tarde de niños buscando renacuajos.
+
+\linelabel{qh-pido}Pido que el dinero de la vía se use primero en los colectores. Después, si la quebrada sigue estorbando,
+hablamos.
+
+\hfill\textit{Amparo Restrepo}
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 11 use la carta «La quebrada no es una alcantarilla».}
+\begin{probs}
+  \item Escriba la tesis de la carta. \resp{Que no se cubra la quebrada y que el dinero se use primero en los colectores, para que dejen de caerle aguas negras.}
+  \item ¿Cuál es la intención de la carta y a quién se dirige? \resp{Convencer a la Alcaldía de cambiar su plan; se dirige a la Alcaldía.}
+  \item ¿Qué supuesto necesita la propuesta del \renglon{qh-pido}? \resp{Que, con los colectores, la quebrada dejará de recibir aguas negras y de oler mal.}
+  \item ¿Qué recurso usa el \renglon{qh-tapete} y qué efecto busca? \resp{Una comparación: hace ver que cubrir la quebrada esconde el problema en vez de resolverlo.}
+  \item ¿Por qué es débil el respaldo del \renglon{qh-ciudades}? \resp{Porque no dice qué ciudades ni cuánto gastan: «varias ciudades» y «fortunas» no se pueden comprobar.}
+  \item Señale dos concesiones de la autora. \resp{«Es verdad que huele mal» (\renglon{qh-olor}) y «lo hacen bien» (\renglon{qh-ingenieros}).}
+  \item ¿Las 340 firmas alcanzan para decir «los vecinos no pedimos una vía» (\renglon{qh-firmas})? \resp{Depende de cuántos vecinos haya: 340 firmas muestran que muchos piensan así, no que todos; tampoco se sabe qué decía exactamente lo que firmaron.}
+  \item ¿Es el \renglon{qh-ingenieros} una respuesta a los argumentos de la Alcaldía? Explique. \resp{No del todo: no discute ningún dato técnico; insinúa que los ingenieros no valoran la quebrada como lugar de vida. Se acerca a hablar de las personas más que de sus razones.}
+  \item ¿Qué valores chocan en la carta y cuál pone primero la autora? \resp{La movilidad (la vía) contra la naturaleza y la vida del barrio; la autora pone primero la quebrada y lo que significa para los vecinos.}
+  \item ¿Qué revela el título sobre la visión de la autora? \resp{Que ve la quebrada como un ser vivo y parte del barrio, no como un tubo para sacar el agua sucia.}
+  \item ¿Qué visión de cómo se resuelven los problemas muestra la carta? \resp{Que un problema se resuelve en su causa y no escondiéndolo.}
+\end{probs}
+\grupo{En los problemas 12 a 16 responda.}
+\begin{probs}
+  \item ¿Qué supone la frase «Vote otra vez por nosotros: esta vez sí cumpliremos»? \resp{Que la vez anterior no cumplieron.}
+  \item ¿Qué falacia hay en «Si cubrimos esta quebrada, después cubrirán todas y la ciudad será un desierto de cemento»? \resp{Pendiente resbaladiza.}
+  \item Un aviso dice: «El 95\,\% de nuestros clientes recomienda este banco», según una encuesta a quienes abrieron una cuenta este mes. ¿Por qué no es válido como prueba de que el banco es bueno? \resp{La muestra no representa a todos los clientes: los que acaban de abrir cuenta aún no han tenido problemas, y la encuesta la hizo el propio banco.}
+  \item ¿Qué juzgan «subsidio» y «limosna» sobre la misma ayuda del Estado? \resp{«Subsidio» la presenta como un derecho o una política; «limosna», como algo humillante que se da por lástima.}
+  \item Un texto termina: «Antes de compartir esta noticia, busque si otro medio la publicó». ¿Cuál es su intención? \resp{Instruir y advertir: que el lector verifique antes de reenviar.}
+\end{probs}
+\end{problemas}

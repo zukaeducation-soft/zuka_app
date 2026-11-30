@@ -1,0 +1,912 @@
+% Capítulo «Dispersión y comparación» (mundo icf-ma-dispersion de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Dispersión y\\comparación}{%
+  \lista{12.1}{Rango, varianza y desviación}
+  \lista{12.2}{Percentiles y cajas}
+  \lista{12.3}{Correlación}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % dos grupos con el mismo promedio
+    \draw[ztinta,line width=.4pt] (0,30)--(46,30); \draw[ztinta,line width=.4pt] (0,14)--(46,14);
+    \foreach \x in {19,21,22,23,24,25,27}{\fill[zazul] (\x,32) circle (1.1);}
+    \foreach \x in {3,8,15,23,31,38,43}{\fill[zcoral] (\x,16) circle (1.1);}
+    \draw[znoche,dashed,line width=.5pt] (23,10)--(23,38);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=south] at (23,38) {mismo promedio};
+    \draw[zazul,line width=.6pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (19,26)--(27,26);
+    \draw[zcoral,line width=.6pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (3,10)--(43,10);
+    % una caja
+    \draw[zverde,line width=.6pt] (4,2)--(12,2); \draw[zverde,line width=.6pt] (30,2)--(42,2);
+    \fill[zverde!18] (12,-1) rectangle (30,5); \draw[zverde,line width=.6pt] (12,-1) rectangle (30,5);
+    \draw[zverde,line width=1pt] (21,-1)--(21,5);
+    % una nube con su tendencia
+    \foreach \x/\y in {54/4,57/9,59/7,62/13,64/12,67/18,69/16,72/22,75/24,77/27,79/31}{\fill[zviol] (\x,\y) circle (1);}
+    \draw[zambar,line width=.8pt] (52,2)--(82,32);
+    \draw[ztinta,line width=.4pt] (50,0)--(84,0); \draw[ztinta,line width=.4pt] (50,0)--(50,36);
+    \node[font=\zsf\scriptsize,text=zviol,anchor=south] at (66,36) {dos datos a la vez};
+  \end{tikzpicture}}{%
+  Dos cursos sacan el mismo promedio en un simulacro. En uno, casi todos quedaron cerca de ese promedio; en el otro hay notas
+  altísimas y notas muy bajas. El promedio no ve la diferencia, y sin embargo los dos cursos no se parecen en nada. Este
+  capítulo trata de lo que el promedio no cuenta.
+
+  Primero medirás qué tan \emph{regados} están unos datos: el rango, la varianza y la desviación estándar, y qué les pasa cuando
+  todos los datos se corren o se estiran. Después aprenderás a ubicar un dato dentro de su grupo con los percentiles, y a leer y
+  comparar diagramas de caja. Al final mirarás dos cantidades a la vez: cuándo van juntas, qué tan fuerte, cómo predecir con una
+  línea de tendencia y por qué ir juntas no es lo mismo que causar.
+
+  En el examen casi nunca piden calcular una varianza larga. Piden \emph{interpretar}: qué grupo es más parejo, qué dice un
+  percentil, qué se puede asegurar con una caja y qué conclusión permite una nube de puntos. Por eso cada idea viene con su
+  significado y con las trampas que más se repiten.}
+
+% =====================================================================
+\seccion{Rango, varianza y desviación}
+\begin{entrada}
+\begin{repaso}
+  \item Media aritmética (sección 1.2).
+  \item Las desviaciones respecto a la media suman cero (propiedad 1.2.1).
+  \item Cuadrados y raíces cuadradas: $1.2^2 = 1.44$, $\sqrt{1.44} = 1.2$.
+\end{repaso}
+\introduccion Dos ciudades tienen la misma temperatura media en el año: $20\,^{\circ}$C. En la primera casi todos los días
+amanecen a $18$ y llegan a $22$ grados; en la segunda las madrugadas bajan a $8$ y las tardes suben a $32$. Si usted solo
+conociera el promedio, empacaría la misma ropa para las dos, y en la segunda pasaría frío y calor el mismo día. Hace falta un
+segundo número que diga qué tan lejos del promedio suelen caer los datos:
+\begin{center}\itshape ¿Cómo se mide qué tan regados están unos datos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 12.1 de Matemáticas. En la app equilibras una regla, estiras el rango y armas la varianza paso a paso; aquí
+están las definiciones, la fórmula corta, el efecto de correr y estirar los datos y muchos más problemas.}
+
+\tema{Mismo promedio, otra historia} El primer intento de medir la dispersión es el más sencillo: mirar de dónde a dónde van
+los datos.
+
+\begin{definicion}{Rango}
+El \textbf{rango} de una lista de datos es la diferencia entre el dato mayor y el dato menor:
+\[ \text{rango} = x_{\text{máx}} - x_{\text{mín}} . \]
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=11mm,y=1mm]
+  \foreach \t in {2,3,4,5}{\draw[zlinea,line width=.3pt] (\t,-1)--(\t,19); \node[font=\zsf\tiny,text=zgris] at (\t,-3.5) {\t.0};}
+  \draw[ztinta,line width=.4pt] (1.8,0)--(5.2,0);
+  \foreach \v in {3.0,3.2,3.4,3.6,3.8}{\fill[zazul] (\v,13) circle (.95mm);}
+  \foreach \v in {2.0,2.4,3.2,4.6,4.8}{\fill[zcoral] (\v,5) circle (.95mm);}
+  \draw[znoche,dashed,line width=.5pt] (3.4,1)--(3.4,18);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (1.75,17) {Laura};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (1.75,9) {Mateo};
+  \node[font=\zsf\tiny,text=znoche,anchor=west] at (3.45,18) {$\bar{x}=3.4$};
+\end{tikzpicture}}{Las dos listas tienen promedio $3.4$, pero los puntos de Mateo están mucho más regados.}
+
+\begin{ejemplo}{Dos estudiantes con el mismo promedio}
+En cinco quices, Laura sacó $3.0$, $3.2$, $3.4$, $3.6$ y $3.8$; Mateo sacó $2.0$, $4.8$, $2.4$, $4.6$ y $3.2$. Halle el promedio y
+el rango de cada uno.
+
+\solucion Las sumas son $17.0$ en los dos casos, así que los dos promedian $17.0 \div 5 = 3.4$. Los rangos son
+\[ \text{Laura: } 3.8 - 3.0 = 0.8, \qquad \text{Mateo: } 4.8 - 2.0 = 2.8 . \]
+Con el mismo promedio, las notas de Mateo ocupan un tramo tres veces y media más ancho (figura 12.1.1). Laura es predecible;
+con Mateo, el siguiente quiz puede salir en cualquier parte. \fin
+\end{ejemplo}
+
+El rango es fácil, pero tiene un defecto: solo usa dos datos, el mayor y el menor. Todo lo que pasa en medio no le importa. Para
+usar todos los datos hay que mirar la distancia de cada uno al promedio.
+
+\tema{La desviación de cada dato} Cada dato se aparta del promedio una cierta cantidad, hacia arriba o hacia abajo.
+
+\begin{definicion}{Desviación de un dato}
+La \textbf{desviación} del dato $x_i$ respecto a la media $\bar{x}$ es la diferencia $x_i - \bar{x}$. Es positiva si el dato
+queda por encima de la media y negativa si queda por debajo; su valor absoluto es la distancia del dato a la media.
+\end{definicion}
+
+Lo natural sería promediar las desviaciones, pero eso siempre da cero: en la sección 1.2 se vio que las desviaciones con signo
+se cancelan. Los que se pasan por arriba compensan exactamente a los que se quedan por abajo. Para que no se cancelen, antes de
+sumar se \emph{elevan al cuadrado}: un número al cuadrado nunca es negativo, y los datos más lejanos pesan más.
+
+\tema{La varianza} Ese promedio de cuadrados tiene nombre propio.
+
+\begin{definicion}{Varianza}
+La \textbf{varianza} de los datos $x_1, x_2, \dots, x_n$, con media $\bar{x}$, es el promedio de los cuadrados de sus
+desviaciones:
+\begin{equation}
+  \sigma^2 \;=\; \frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2}{n}
+  \;=\; \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2 .
+\end{equation}
+En palabras: \emph{restar} la media a cada dato, \emph{elevar} al cuadrado y \emph{promediar}.
+\end{definicion}
+
+La letra $\sigma$ es la sigma minúscula griega; $\sigma^2$ se lee «sigma al cuadrado».
+
+\begin{ejemplo}{La varianza de Laura y la de Mateo}
+Halle la varianza de las notas del ejemplo 1.
+
+\solucion Con $\bar{x} = 3.4$ se arma una tabla de tres columnas: el dato, su desviación y el cuadrado de la desviación.
+\begin{center}\zsf\small
+\begin{tabular}{@{}ccc@{}}\toprule
+\multicolumn{3}{c}{Laura} \\ \midrule
+$x_i$ & $x_i - \bar{x}$ & $(x_i - \bar{x})^2$ \\ \midrule
+3.0 & $-0.4$ & 0.16 \\ 3.2 & $-0.2$ & 0.04 \\ 3.4 & $0$ & 0 \\ 3.6 & $0.2$ & 0.04 \\ 3.8 & $0.4$ & 0.16 \\ \midrule
+ & suma $0$ & $0.40$ \\ \bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}ccc@{}}\toprule
+\multicolumn{3}{c}{Mateo} \\ \midrule
+$x_i$ & $x_i - \bar{x}$ & $(x_i - \bar{x})^2$ \\ \midrule
+2.0 & $-1.4$ & 1.96 \\ 4.8 & $1.4$ & 1.96 \\ 2.4 & $-1.0$ & 1.00 \\ 4.6 & $1.2$ & 1.44 \\ 3.2 & $-0.2$ & 0.04 \\ \midrule
+ & suma $0$ & $6.40$ \\ \bottomrule
+\end{tabular}\end{center}
+La columna del medio suma cero en los dos casos, como se esperaba. Por (1),
+\[ \sigma^2_{\text{Laura}} = \frac{0.40}{5} = 0.08, \qquad \sigma^2_{\text{Mateo}} = \frac{6.40}{5} = 1.28 . \]
+La varianza de Mateo es dieciséis veces la de Laura. \fin
+\end{ejemplo}
+
+\tema{La desviación estándar} La varianza tiene un problema de unidades. Si los datos son notas, las desviaciones son notas y
+sus cuadrados son «notas al cuadrado», algo que no significa nada. Para volver a las unidades de los datos se saca la raíz.
+
+\begin{definicion}{Desviación estándar}
+La \textbf{desviación estándar} es la raíz cuadrada de la varianza:
+\[ \sigma = \sqrt{\sigma^2} = \sqrt{\frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})^2} . \]
+Se mide en las mismas unidades de los datos y se puede leer como la \textbf{distancia típica} de un dato al promedio.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.4pt] (0,0)--(38,0);
+  \draw[znoche,dashed,line width=.5pt] (19,-2)--(19,24); \node[font=\zsf\tiny,text=znoche,anchor=south] at (19,24) {$\bar{x}$};
+  \fill[zcoral!22] (19,0) rectangle (5,14); \draw[zcoral,line width=.4pt] (19,0) rectangle (5,14);
+  \fill[zcoral!22] (19,0) rectangle (33,14); \draw[zcoral,line width=.4pt] (19,0) rectangle (33,14);
+  \fill[zazul!25] (19,0) rectangle (17,2); \draw[zazul,line width=.4pt] (19,0) rectangle (17,2);
+  \fill[zazul] (5,0) circle (.8); \fill[zazul] (33,0) circle (.8); \fill[zazul] (17,0) circle (.8);
+  \node[font=\zsf\tiny,text=zcoral] at (12,7) {$1.96$}; \node[font=\zsf\tiny,text=zcoral] at (26,7) {$1.96$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (17.5,-1) {$0.04$};
+\end{tikzpicture}}{Cada desviación es el lado de un cuadrado. Los datos lejanos dan cuadrados enormes: la varianza es el área promedio.}
+
+En el ejemplo 2, $\sigma_{\text{Laura}} = \sqrt{0.08} \approx 0.28$ y $\sigma_{\text{Mateo}} = \sqrt{1.28} \approx 1.13$. Dicho
+con palabras: una nota de Laura suele caer a unas tres décimas de su promedio; una de Mateo, a más de un punto. La figura 12.1.2
+muestra de dónde sale la diferencia: los cuadrados de los datos lejanos son los que inflan la varianza.
+
+\begin{ejemplo}{¿Cuál proveedor?}
+Una fábrica de sillas compra tornillos de $40$~mm. Un tornillo sirve si mide entre $39.5$ y $40.5$~mm. El proveedor A entrega
+tornillos con media $40.0$~mm y desviación estándar $0.1$~mm; el B, con media $40.0$~mm y desviación $0.6$~mm. ¿A cuál le
+compraría?
+
+\solucion Las medias son iguales, así que la media no decide. Lo que decide es la desviación. Para quedar fuera de la medida, un
+tornillo tiene que alejarse más de $0.5$~mm del promedio (figura 12.1.3).
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item En A, $0.5$~mm son cinco veces la distancia típica ($0.5 \div 0.1 = 5$): casi ningún tornillo se aleja tanto.
+  \item En B, $0.5$~mm es menos que la distancia típica ($0.6$~mm): muchos tornillos se salen de la medida.
+\end{itemize}
+Conviene el proveedor A. Note que la respuesta no dice que los tornillos de A sean «más grandes» ni «mejores» en promedio:
+dice que son \emph{más parejos}. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=24mm,y=1mm]
+  \fill[zverde!14] (-.5,0) rectangle (.5,26);
+  \draw[zverde,line width=.4pt] (-.5,0)--(-.5,26) (.5,0)--(.5,26);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=-.75:.75,samples=60] (\x,{24*exp(-(\x/.1)^2/2)});
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=-.75:.75,samples=60] (\x,{4*exp(-(\x/.6)^2/2)});
+  \draw[ztinta,line width=.4pt] (-.78,0)--(.78,0);
+  \foreach \t/\l in {-.5/39.5,0/40,.5/40.5}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\l};}
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (.08,20) {A};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (.65,4) {B};
+\end{tikzpicture}}{La franja verde es la medida aceptada. La curva de A cabe casi entera en ella; la de B se desborda.}
+
+\tema{Datos que se repiten} Si los datos vienen en una tabla de frecuencias, cada cuadrado se multiplica por el número de veces
+que aparece su dato, igual que en la media (sección 1.2).
+
+\begin{ejemplo}{Goles por partido}
+Un equipo juvenil marcó en diez partidos la cantidad de goles de la tabla. Halle la media y la desviación estándar.
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|cccc|c@{}}\toprule
+Goles $x$ & 0 & 1 & 2 & 3 & Total \\ \midrule
+Partidos $f$ & 2 & 3 & 4 & 1 & 10 \\
+$x - \bar{x}$ & $-1.4$ & $-0.4$ & $0.6$ & $1.6$ & \\
+$f\,(x - \bar{x})^2$ & 3.92 & 0.48 & 1.44 & 2.56 & 8.40 \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion La media es $\bar{x} = (0 + 3 + 8 + 3) \div 10 = 1.4$ goles. Con ella se llenan las dos últimas filas: por ejemplo,
+$(-1.4)^2 = 1.96$ y, como hubo dos partidos sin goles, aportan $2 \cdot 1.96 = 3.92$. La varianza es
+$\sigma^2 = 8.40 \div 10 = 0.84$ y la desviación estándar $\sigma = \sqrt{0.84} \approx 0.92$ goles. \fin
+\end{ejemplo}
+
+\tema{Una fórmula más corta} Cuando la media no es un número redondo, restarla a cada dato es incómodo. Hay un atajo.
+
+\begin{propiedad}{La varianza como diferencia}
+La varianza es la media de los cuadrados menos el cuadrado de la media:
+\begin{equation}
+  \sigma^2 \;=\; \frac{x_1^2 + x_2^2 + \dots + x_n^2}{n} \;-\; \bar{x}^{\,2} .
+\end{equation}
+\end{propiedad}
+
+\noindent La prueba sale de desarrollar cada cuadrado: $(x_i - \bar{x})^2 = x_i^2 - 2\bar{x}x_i + \bar{x}^2$. Al sumar las $n$
+filas queda $\sum x_i^2 - 2\bar{x}\sum x_i + n\bar{x}^2 = \sum x_i^2 - 2n\bar{x}^2 + n\bar{x}^2 = \sum x_i^2 - n\bar{x}^2$,
+porque $\sum x_i = n\bar{x}$. Al dividir entre $n$ se obtiene (2).
+
+\begin{ejemplo}{Dos caminos, un resultado}
+Halle la varianza de $2$, $3$, $7$ y $8$ con la fórmula (2) y compruébela con la (1).
+
+\solucion La media es $20 \div 4 = 5$. La media de los cuadrados es $(4 + 9 + 49 + 64) \div 4 = 126 \div 4 = 31.5$. Por (2),
+\[ \sigma^2 = \anota{media de los cuadrados}{31.5} - \anota{cuadrado de la media}{5^2} = 31.5 - 25 = 6.5 . \]
+Con (1): las desviaciones son $-3$, $-2$, $2$ y $3$, sus cuadrados suman $9 + 4 + 4 + 9 = 26$ y $26 \div 4 = 6.5$. Coinciden.
+La desviación estándar es $\sqrt{6.5} \approx 2.55$. \fin
+\end{ejemplo}
+
+\tema{Correr y estirar los datos} ¿Qué pasa con la dispersión si a todos los datos se les suma lo mismo? Imagine una fila de
+personas que da un paso al frente al mismo tiempo: la fila entera se corre, pero nadie queda más lejos de nadie. En cambio, si
+cada distancia se duplica, la fila se estira.
+
+\begin{propiedad}{Efecto de sumar y de multiplicar}
+Si a cada dato se le suma un número $c$, la media aumenta en $c$ y la desviación estándar no cambia. Si cada dato se multiplica
+por un número positivo $k$, la media y la desviación estándar quedan multiplicadas por $k$, y la varianza por $k^2$.
+\end{propiedad}
+
+\begin{ejemplo}{De grados Celsius a Fahrenheit}
+Las temperaturas de un mes en una ciudad tienen media $15\,^{\circ}$C y desviación estándar $4\,^{\circ}$C. Para pasar a grados
+Fahrenheit se usa $F = 1.8\,C + 32$. Halle la media y la desviación estándar en grados Fahrenheit.
+
+\solucion Multiplicar por $1.8$ estira todo: la media pasa a $1.8 \cdot 15 = 27$ y la desviación a $1.8 \cdot 4 = 7.2$. Sumar
+$32$ corre todo sin separar: la media pasa a $27 + 32 = 59\,^{\circ}$F y la desviación se queda en $7.2\,^{\circ}$F. El error
+típico es sumarle $32$ también a la desviación. \fin
+\end{ejemplo}
+
+\tema{El rango engaña} El rango solo mira los extremos. Dos listas pueden tener el mismo rango y estar regadas de manera muy
+distinta.
+
+\begin{ejemplo}{El mismo rango, distinta dispersión}
+Compare las listas $A$: $0, 10, 10, 10, 20$ y $B$: $0, 0, 10, 20, 20$.
+
+\solucion Las dos tienen media $10$ y rango $20 - 0 = 20$. Pero en $A$ tres datos están justo en la media, mientras que en $B$
+cuatro datos están en los extremos. Las varianzas lo muestran:
+\[ \sigma^2_A = \frac{100 + 0 + 0 + 0 + 100}{5} = 40, \qquad \sigma^2_B = \frac{100 + 100 + 0 + 100 + 100}{5} = 80 . \]
+Las desviaciones son $\sigma_A \approx 6.32$ y $\sigma_B \approx 8.94$. El rango dice que son iguales; la desviación, que no. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo hallar la desviación estándar}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Calcule la media $\bar{x}$.
+  \item Reste la media a cada dato. Compruebe que las desviaciones suman cero.
+  \item Eleve cada desviación al cuadrado (si hay frecuencias, multiplique por ellas) y sume.
+  \item Divida entre el número de datos: es la varianza. Saque la raíz: es la desviación estándar.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La varianza y la desviación nunca son negativas, y valen cero solo cuando todos los datos son iguales.
+  \item Menor desviación quiere decir \emph{más parejo}, no \emph{mejor}. Un atleta con tiempos muy parejos puede ser
+    parejamente lento.
+  \item Algunos libros y calculadoras dividen entre $n - 1$ en lugar de $n$ cuando los datos son una muestra. Con muchos datos la
+    diferencia es pequeña; en este libro se divide entre $n$.
+  \item En datos con forma de campana, como los de la figura 12.1.3, cerca de dos de cada tres datos quedan a menos de una
+    desviación estándar de la media. Es una guía aproximada, no una ley para cualquier lista.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un conjunto de datos tiene desviación estándar $4$. Si cada dato se multiplica por $3$ y después se le suma $10$, la nueva
+desviación estándar es
+\par\vspace{2mm}
+\opc{A}{$12$}\quad\opc{B}{$22$}\quad\opc{C}{$4$}\quad\opc{D}{$144$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Multiplicar por $3$ estira las distancias: $3 \cdot 4 = 12$. Sumar $10$ corre todos
+  los datos juntos y no los separa.}
+\trampa{zcoral}{\textbf{B} le suma el $10$ a la desviación, como si fuera la media.}
+\trampa{zcoral}{\textbf{C} cree que ninguna de las dos operaciones cambia la dispersión.}
+\trampa{zcoral}{\textbf{D} es la nueva \emph{varianza}: $3^2 \cdot 4^2 = 144$. La pregunta pide la desviación.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle el rango, la varianza y la desviación estándar.}
+\begin{probs}
+  \item $3,\; 6,\; 9$ \res{Rango $6$; $\sigma^2 = 18 \div 3 = 6$; $\sigma = \sqrt{6} \approx 2.45$.}
+  \item $10,\; 14,\; 16,\; 20$
+  \item $1,\; 2,\; 3,\; 4,\; 5$ \res{Rango $4$; $\sigma^2 = 10 \div 5 = 2$; $\sigma \approx 1.41$.}
+  \item $7,\; 7,\; 7,\; 7$
+  \item $0,\; 4,\; 4,\; 8,\; 9$ \res{Media $5$; rango $9$; $\sigma^2 = 52 \div 5 = 10.4$; $\sigma \approx 3.22$.}
+  \item $-3,\; -1,\; 0,\; 2,\; 7$
+\end{probs}
+\grupo{En los problemas 7 a 10 un conjunto tiene media $20$ y desviación estándar $5$.}
+\begin{probs}
+  \item Halle la media y la desviación si a cada dato se le suma $7$. \res{Media $27$; desviación $5$.}
+  \item Halle la media, la desviación y la varianza si cada dato se multiplica por $4$.
+  \item Halle la media y la desviación si a cada dato se le resta $20$. \res{Media $0$; desviación $5$.}
+  \item Halle la media y la desviación si cada dato se divide entre $5$.
+\end{probs}
+\grupo{En los problemas 11 a 14 use la fórmula corta (2).}
+\begin{probs}
+  \item Halle la varianza de $1, 3, 4, 8$. \res{$90 \div 4 - 4^2 = 22.5 - 16 = 6.5$.}
+  \item Halle la varianza de los datos $1$, $2$ y $3$ con frecuencias $3$, $4$ y $3$.
+  \item Diez datos tienen suma $50$ y la suma de sus cuadrados es $290$. Halle la desviación estándar. \res{$29 - 5^2 = 4$, así que $\sigma = 2$.}
+  \item La media de cinco datos es $6$ y la media de sus cuadrados es $45$. Halle la varianza.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un repartidor A tardó $20$, $22$, $24$, $26$ y $28$ minutos en cinco entregas; uno B, $14$, $18$, $24$, $30$ y $34$. ¿Cuál es más predecible? Justifique con la desviación. \res{Los dos promedian $24$; $\sigma_A \approx 2.83$ y $\sigma_B \approx 7.38$: A es más predecible.}
+  \item En una ciudad las temperaturas tienen media $12\,^{\circ}$C y desviación $3\,^{\circ}$C. Halle la media y la desviación en grados Fahrenheit ($F = 1.8C + 32$).
+  \item Dos lotes de bolsas de arroz de $1\,000$~g tienen la misma media. El lote A tiene desviación $4$~g y el B, $15$~g. Se rechaza una bolsa que se aleje más de $10$~g. ¿Qué lote tendrá más bolsas rechazadas? \res{El B: $10$~g es menos que su distancia típica; en A son dos y media distancias típicas.}
+  \item Las edades de cinco primos son $4, 6, 9, 12, 14$. Halle la desviación estándar. ¿Cuál será dentro de diez años?
+  \item Un profesor sube $0.5$ a todas las notas de un examen. ¿Cambia la desviación estándar del curso? \res{No: sumar lo mismo a todos corre las notas sin separarlas.}
+  \item En una empresa todos los salarios suben un $10\,\%$. ¿Qué pasa con la desviación estándar de los salarios?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item ¿Cuál lista tiene la mayor desviación estándar?
+    \abcd{$10, 20, 30$}{$19, 20, 21$}{$0, 20, 40$}{$20, 20, 20$}
+    \res{C. Las cuatro tienen media $20$; en C los extremos se alejan $20$ de ella.}
+  \item Dos grupos tienen la misma media, $60$; la desviación de A es $5$ y la de B, $12$. Es correcto afirmar que
+    \abcd{A obtuvo mejores resultados}{las notas de A son más parejas}{B tiene la mayor nota}{B tiene más estudiantes}
+  \item Si todos los datos de una lista son iguales, su desviación estándar es
+    \abcd{$0$}{$1$}{igual a los datos}{imposible de calcular}
+    \res{A. Ningún dato se aparta de la media.}
+  \item La varianza de unos datos es $16$. Si cada dato se duplica, la nueva varianza es
+    \abcd{$32$}{$64$}{$16$}{$8$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la varianza ser negativa? Explique. \res{No: es un promedio de cuadrados, y ningún cuadrado es negativo.}
+  \item ¿Por qué no sirve medir la dispersión con el promedio de las desviaciones con signo?
+  \item A una lista se le agrega un dato igual a su media. ¿Qué pasa con la varianza? \res{Baja (o se queda en cero): la suma de cuadrados no cambia, pero ahora se divide entre un dato más.}
+  \item Escriba dos listas de cuatro datos con media $10$ y rango $8$, una con desviación pequeña y otra grande.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Percentiles y cajas}
+\begin{entrada}
+\begin{repaso}
+  \item Mediana: el dato del centro de la lista ordenada (sección 1.2).
+  \item Porcentaje de una cantidad (sección 1.1).
+  \item Rango (sección 12.1).
+\end{repaso}
+\introduccion Le llegan los resultados de una prueba de admisión: «Puntaje: $312$. Percentil: $88$». El puntaje solo no dice
+mucho, porque no se sabe si $312$ es alto o bajo para esa prueba. El percentil, en cambio, dice algo muy concreto: dónde quedó
+usted dentro de la fila de todos los que la presentaron. Esta sección enseña a leer esa fila: los percentiles, los cuartiles y
+el dibujo que los resume, el diagrama de caja.
+\begin{center}\itshape ¿En qué lugar de la fila quedó un dato?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 12.2 de Matemáticas. En la app ordenas fichas, partes la fila en cuartos y comparas cajas; aquí están las
+definiciones, el método para hallar los cuartiles, los datos atípicos y más problemas.}
+
+\tema{Ordenar primero} Todo en esta sección empieza igual: poner los datos en fila, de menor a mayor. La mediana parte esa fila
+en dos mitades con la misma cantidad de datos.
+
+\begin{ejemplo}{La carrera del barrio}
+Nueve corredores terminaron una carrera de $5$~km en estos tiempos, en minutos: $31$, $27$, $35$, $24$, $29$, $40$, $26$, $33$ y
+$28$. Halle la mediana.
+
+\solucion Ordenados: $24, 26, 27, 28, \mathbf{29}, 31, 33, 35, 40$. Con $n = 9$ datos, el del centro ocupa el lugar
+$\tfrac{9+1}{2} = 5$: la mediana es $29$ minutos. Hay cuatro tiempos por debajo y cuatro por encima (figura 12.2.1). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=4.2mm,y=1mm]
+  \foreach \v [count=\i] in {24,26,27,28,29,31,33,35,40}{%
+    \pgfmathsetmacro{\c}{(\i==5)?"zverde":"zazul"}
+    \fill[\c!14] (\i-.43,0) rectangle (\i+.43,6); \draw[\c,line width=.45pt] (\i-.43,0) rectangle (\i+.43,6);
+    \node[font=\zsf\tiny,text=ztinta] at (\i,3) {\v};}
+  \draw[zcoral,line width=.7pt] (2.5,-1.5)--(2.5,7.5); \draw[zcoral,line width=.7pt] (7.5,-1.5)--(7.5,7.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (2.5,-1.7) {$Q_1 = 26.5$};
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (5,7.5) {$Me = 29$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (7.5,-1.7) {$Q_3 = 34$};
+\end{tikzpicture}}{La mediana parte la fila en dos; el medio de cada mitad da los cuartiles.}
+
+\tema{El percentil} La mediana deja la mitad de los datos por debajo. El percentil generaliza esa idea a cualquier porcentaje.
+
+\begin{definicion}{Percentil}
+Un dato está en el \textbf{percentil} $p$ de su grupo cuando aproximadamente el $p\,\%$ de los datos del grupo queda por debajo de
+él (y el resto queda en su mismo valor o por encima). El percentil es un \emph{lugar en la fila}, no una nota ni un porcentaje de
+aciertos.
+\end{definicion}
+
+\begin{ejemplo}{Del percentil a las personas, y al revés}
+(a) En un concurso de $1\,200$ participantes, Camila quedó en el percentil $85$. ¿Cuántos participantes quedaron por debajo de
+ella? (b) En otro concurso de $480$ participantes, Andrés superó a $336$. ¿En qué percentil está?
+
+\solucion (a) Por debajo queda el $85\,\%$ de $1\,200$: $0.85 \cdot 1\,200 = 1\,020$ participantes. Los otros
+$1\,200 - 1\,020 = 180$ quedaron en su puntaje o por encima. (b) La fracción que queda por debajo es
+$\frac{336}{480} = 0.70$: Andrés está en el percentil $70$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Pocos aciertos, percentil alto}
+En una olimpiada de matemáticas Valentina contestó bien solo el $45\,\%$ de las preguntas y quedó en el percentil $93$. ¿Es una
+contradicción?
+
+\solucion No. El $45\,\%$ compara a Valentina con la prueba: cuántas preguntas respondió bien. El percentil $93$ la compara con
+los demás: el $93\,\%$ de los participantes sacó menos que ella. Las dos cosas son ciertas a la vez si la prueba fue muy
+difícil para todos. \fin
+\end{ejemplo}
+
+\tema{Los cuartiles} Tres percentiles tienen nombre propio porque parten la fila en cuatro tramos con la misma cantidad de datos.
+
+\begin{definicion}{Cuartiles}
+El \textbf{primer cuartil} $Q_1$ es el percentil $25$; el \textbf{segundo cuartil} $Q_2$ es el percentil $50$, la mediana; el
+\textbf{tercer cuartil} $Q_3$ es el percentil $75$. La diferencia $Q_3 - Q_1$ se llama \textbf{rango intercuartílico} (RIC): es
+el ancho del tramo donde está la mitad central de los datos.
+\end{definicion}
+
+\begin{procedimiento}{Cómo hallar los cuartiles}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Ordene los datos de menor a mayor y halle la mediana.
+  \item Separe la mitad de abajo y la mitad de arriba. Si el número de datos es impar, la mediana no entra en ninguna mitad.
+  \item $Q_1$ es la mediana de la mitad de abajo y $Q_3$ la mediana de la mitad de arriba.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{Cuartiles con $n$ impar y con $n$ par}
+(a) Halle los cuartiles de los tiempos de la carrera del ejemplo 1. (b) Halle los cuartiles y el RIC de $12, 15, 15, 18, 20,
+22, 25, 27, 30, 41$.
+
+\solucion (a) La mediana, $29$, se deja aparte. La mitad de abajo es $24, 26, 27, 28$ y su mediana es
+$Q_1 = \frac{26 + 27}{2} = 26.5$; la de arriba es $31, 33, 35, 40$ y $Q_3 = \frac{33 + 35}{2} = 34$ (figura 12.2.1).
+
+(b) Hay $10$ datos: la mediana es el promedio de los lugares $5$ y $6$, $Me = \frac{20 + 22}{2} = 21$. Ninguna mitad pierde
+datos: abajo quedan $12, 15, \mathbf{15}, 18, 20$, con $Q_1 = 15$; arriba, $22, 25, \mathbf{27}, 30, 41$, con $Q_3 = 27$. El
+rango intercuartílico es $27 - 15 = 12$. \fin
+\end{ejemplo}
+
+\tema{El diagrama de caja} Cinco números resumen una lista entera: el mínimo, $Q_1$, la mediana, $Q_3$ y el máximo. El diagrama
+de caja los dibuja sobre una recta.
+
+\begin{definicion}{Diagrama de caja}
+En un \textbf{diagrama de caja} se dibuja una caja desde $Q_1$ hasta $Q_3$ con una línea en la mediana, y dos segmentos, los
+\textbf{bigotes}, que van de la caja al mínimo y al máximo. Cada uno de los cuatro tramos (bigote, mitad de caja, mitad de caja,
+bigote) guarda aproximadamente la cuarta parte de los datos.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=.78mm,y=1mm]
+  \draw[ztinta,line width=.4pt] (11,0)--(61,0);
+  \foreach \t/\h in {14/-3,19/-6.2,23/-3,31/-6.2,58/-3}{\draw[zgris,line width=.3pt,densely dotted] (\t,0)--(\t,4); \draw[ztinta,line width=.3pt] (\t,-.8)--(\t,.8); \node[font=\zsf\tiny,text=ztinta] at (\t,\h) {\t};}
+  \draw[zazul,line width=.6pt] (14,8)--(19,8); \draw[zazul,line width=.6pt] (31,8)--(58,8);
+  \draw[zazul,line width=.6pt] (14,6)--(14,10); \draw[zazul,line width=.6pt] (58,6)--(58,10);
+  \fill[zazul!16] (19,4) rectangle (31,12); \draw[zazul,line width=.6pt] (19,4) rectangle (31,12);
+  \draw[zcoral,line width=1pt] (23,4)--(23,12);
+  \foreach \a/\b/\h in {14/19/15.5,19/23/19.5,23/31/15.5,31/58/15.5}{\node[font=\zsf\tiny,text=zverde] at ({(\a+\b)/2},\h) {60};}
+\end{tikzpicture}}{Edades de los $240$ asistentes a un concierto. Cada tramo guarda unas $60$ personas, sea corto o largo.}
+
+\begin{ejemplo}{Leer una caja}
+La figura 12.2.2 resume las edades de los $240$ asistentes a un concierto. (a) ¿Cuántos tienen $23$ años o menos? (b) ¿Cuántos
+tienen entre $19$ y $31$ años? (c) ¿Hay menos personas entre $14$ y $19$ años que entre $31$ y $58$, porque ese tramo es más
+corto?
+
+\solucion (a) $23$ es la mediana: la mitad, unas $120$ personas. (b) Ese es el tramo de la caja, de $Q_1$ a $Q_3$: la mitad
+central, otras $120$ personas. (c) No. Cada tramo guarda la cuarta parte, unas $60$ personas. El tramo de $14$ a $19$ es corto
+porque esas $60$ edades están \emph{apretadas}; el de $31$ a $58$ es largo porque sus $60$ edades están \emph{regadas}. Lo largo
+de un tramo dice dispersión, no cantidad. \fin
+\end{ejemplo}
+
+\tema{Comparar dos cajas} En el examen las cajas casi siempre vienen de a dos. Se comparan tres cosas: la posición (la mediana),
+la dispersión central (el largo de la caja) y la dispersión total (de bigote a bigote).
+
+\figura{\begin{tikzpicture}[x=1.15mm,y=1mm]
+  \foreach \t in {0,10,...,100}{\draw[zlinea,line width=.3pt] (\t,-1)--(\t,25); \node[font=\zsf\tiny,text=zgris] at (\t,-3.5) {\t};}
+  \draw[ztinta,line width=.4pt] (0,-1)--(100,-1);
+  \draw[zazul,line width=.6pt] (20,18)--(45,18) (70,18)--(95,18) (20,16)--(20,20) (95,16)--(95,20);
+  \fill[zazul!16] (45,14) rectangle (70,22); \draw[zazul,line width=.6pt] (45,14) rectangle (70,22); \draw[zazul,line width=1.1pt] (55,14)--(55,22);
+  \node[font=\zsf\scriptsize\bfseries,text=zazul,anchor=east] at (18,18) {A};
+  \draw[zambar,line width=.6pt] (35,6)--(50,6) (65,6)--(80,6) (35,4)--(35,8) (80,4)--(80,8);
+  \fill[zambar!18] (50,2) rectangle (65,10); \draw[zambar,line width=.6pt] (50,2) rectangle (65,10); \draw[zambar,line width=1.1pt] (60,2)--(60,10);
+  \node[font=\zsf\scriptsize\bfseries,text=zambar,anchor=east] at (33,6) {B};
+\end{tikzpicture}}{Puntajes de dos cursos en una prueba de $0$ a $100$. A: $20$, $45$, $55$, $70$, $95$. B: $35$, $50$, $60$, $65$,
+$80$.}
+
+\begin{ejemplo}{Dos cursos, dos cajas}
+Con la figura 12.2.3, decida: (a) ¿cuál curso tiene mayor mediana? (b) ¿Cuál es más disperso en la mitad central? (c) ¿Qué
+porcentaje del curso B sacó $50$ o más? (d) ¿Se puede asegurar que el promedio de B es mayor que el de A?
+
+\solucion (a) B: su mediana es $60$ y la de A, $55$. (b) A: su caja mide $70 - 45 = 25$ y la de B, $65 - 50 = 15$. (c) $50$ es
+el primer cuartil de B, así que al menos el $75\,\%$ de B sacó $50$ o más. (d) No: la caja muestra la mediana, no la media. Un
+curso puede tener mayor mediana y menor promedio si tiene unos pocos datos muy bajos. \fin
+\end{ejemplo}
+
+\tema{Datos atípicos} Un dato muy alejado del resto se llama \emph{atípico}. Los cuartiles dan una regla para decidir cuándo lo
+es, y tienen una ventaja: no se dejan arrastrar por él.
+
+\begin{definicion}{Dato atípico}
+Un dato es \textbf{atípico} si queda más de $1.5$ veces el rango intercuartílico por debajo de $Q_1$ o por encima de $Q_3$; es
+decir, si es menor que $Q_1 - 1.5\,\text{RIC}$ o mayor que $Q_3 + 1.5\,\text{RIC}$.
+\end{definicion}
+
+\begin{ejemplo}{Un dato que se escapa}
+En la lista (b) del ejemplo 4, cambie el último dato, $41$, por $52$. ¿Cambian los cuartiles? ¿Es $52$ un dato atípico?
+
+\solucion Los cuartiles no cambian: siguen siendo $Q_1 = 15$, $Me = 21$ y $Q_3 = 27$, porque el último dato sigue siendo el
+último y solo importa su lugar. El RIC es $12$ y el límite superior es
+\[ Q_3 + 1.5\,\text{RIC} = 27 + 1.5 \cdot 12 = 27 + 18 = 45 . \]
+Como $52 > 45$, el $52$ es atípico. En cambio, el $41$ de antes no lo era. La media, por su parte, sí sube con el cambio: de
+$22.5$ a $23.6$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Hay varias convenciones para hallar los cuartiles (incluir o no la mediana en las mitades, interpolar). Dan resultados
+    un poco distintos con pocos datos e iguales en la práctica con muchos. En el examen la caja suele venir dibujada.
+  \item Una caja no muestra la media ni cuántos datos hay. Con una caja no se puede afirmar nada sobre el promedio.
+  \item «Cada tramo guarda la cuarta parte» es exacto solo cuando los datos son muchos; con pocos datos es aproximado.
+  \item Estar en el percentil $60$ no es haber respondido bien el $60\,\%$: es haber superado al $60\,\%$ del grupo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Los tiempos de espera en un banco, en minutos, se resumen en una caja con mínimo $2$, $Q_1 = 6$, mediana $8$, $Q_3 = 15$ y
+máximo $20$. Es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{la mitad de los tiempos está entre $6$ y $15$ minutos.}
+\opc{B}{hay más tiempos entre $8$ y $15$ que entre $6$ y $8$.}
+\opc{C}{el tiempo promedio de espera es $8$ minutos.}
+\opc{D}{el $75\,\%$ de los clientes esperó más de $15$ minutos.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} De $Q_1$ a $Q_3$ está la mitad central de los datos.}
+\trampa{zcoral}{\textbf{B} confunde largo con cantidad: los dos tramos guardan la cuarta parte; el de $6$ a $8$ está más
+  apretado.}
+\trampa{zcoral}{\textbf{C}: $8$ es la mediana. La caja no muestra el promedio.}
+\trampa{zcoral}{\textbf{D} lo dice al revés: el $75\,\%$ esperó $15$ minutos o \emph{menos}.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la mediana, los cuartiles y el rango intercuartílico.}
+\begin{probs}
+  \item $3, 5, 6, 8, 10, 11, 14$ \res{$Me = 8$, $Q_1 = 5$, $Q_3 = 11$, RIC $= 6$.}
+  \item $21, 18, 30, 25, 27, 19, 24, 22$
+  \item $40, 52, 47, 61, 38, 55, 49, 44, 58$ \res{Ordenados: $38, 40, 44, 47, 49, 52, 55, 58, 61$. $Me = 49$, $Q_1 = 42$, $Q_3 = 56.5$, RIC $= 14.5$.}
+  \item $1.2, 1.5, 1.5, 1.8, 2.0, 2.4$
+  \item $7, 7, 7, 9, 12, 15, 15, 20, 26, 31, 33$ \res{$Me = 15$, $Q_1 = 7$, $Q_3 = 26$, RIC $= 19$.}
+  \item $100, 90, 85, 120, 95, 110$
+\end{probs}
+\grupo{En los problemas 7 a 12 trabaje con percentiles.}
+\begin{probs}
+  \item De $900$ aspirantes, Julián quedó en el percentil $64$. ¿Cuántos quedaron por debajo de él? \res{$0.64 \cdot 900 = 576$.}
+  \item En un grupo de $360$ estudiantes, $270$ obtuvieron menos puntaje que Sofía. ¿En qué percentil está?
+  \item De $1\,500$ participantes, Ana está en el percentil $92$. ¿Cuántos quedaron en su puntaje o por encima? \res{$1\,500 - 1\,380 = 120$.}
+  \item En una prueba de $500$ estudiantes, Pedro está en el percentil $40$ y Luisa en el $70$. ¿Cuántos estudiantes, aproximadamente, quedaron entre los dos?
+  \item ¿En qué percentil está el tercer cuartil? \res{En el $75$.}
+  \item Una nota de $3.2$ está en el percentil $55$. ¿Qué porcentaje del grupo sacó $3.2$ o más?
+\end{probs}
+\grupo{En los problemas 13 a 18 use la caja: minutos diarios de ejercicio de $80$ personas.}
+{\centering\begin{tikzpicture}[x=.8mm,y=1mm]
+  \draw[ztinta,line width=.4pt] (10,0)--(75,0);
+  \foreach \t in {10,20,...,70}{\draw[ztinta,line width=.3pt] (\t,-.8)--(\t,.8); \node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \draw[zazul,line width=.6pt] (15,7)--(30,7) (45,7)--(70,7) (15,5)--(15,9) (70,5)--(70,9);
+  \fill[zazul!16] (30,3.5) rectangle (45,10.5); \draw[zazul,line width=.6pt] (30,3.5) rectangle (45,10.5); \draw[zcoral,line width=1pt] (40,3.5)--(40,10.5);
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuál es la mediana? \res{$40$ minutos.}
+  \item ¿Cuánto mide la caja (el RIC)?
+  \item ¿Cuál es el rango? \res{$70 - 15 = 55$ minutos.}
+  \item ¿Cuántas personas hacen $45$ minutos o menos, aproximadamente?
+  \item ¿En qué tramo están más apretados los datos? \res{Entre $40$ y $45$ minutos (de la mediana a $Q_3$): es el tramo más corto.}
+  \item ¿Cuántas personas hacen entre $30$ y $45$ minutos?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Los tiempos de entrega de la tienda A tienen caja $10$, $20$, $25$, $30$, $50$ y los de la tienda B, $15$, $18$, $22$, $26$, $35$ (en minutos). ¿Cuál tiene menor mediana? ¿Cuál es más regular en la mitad central? \res{B en las dos cosas: mediana $22$ contra $25$, y caja de $8$ contra $10$.}
+  \item Halle los cuartiles de $4, 6, 7, 7, 8, 9, 10, 25$ y decida si $25$ es un dato atípico.
+  \item Un estudiante dice: «Quedé en el percentil $50$, así que respondí la mitad de las preguntas». Corrija el error. \res{El percentil $50$ dice que quedó en la mitad del grupo: superó a la mitad de los estudiantes, sin importar cuántas preguntas respondió.}
+  \item En una prueba de $2\,000$ personas, los $300$ mejores puntajes reciben beca. ¿Qué percentil hay que alcanzar, como mínimo?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En una caja, el primer cuartil es $12$ y el tercero, $30$. Se puede asegurar que
+    \abcd{la mitad central de los datos está entre $12$ y $30$}{la mediana es $21$}{el promedio es $21$}{ningún dato es menor que $12$}
+    \res{A. La caja va de $Q_1$ a $Q_3$; la mediana puede estar en cualquier punto de la caja.}
+  \item De $640$ estudiantes, Laura quedó en el percentil $75$. El número de estudiantes con menos puntaje que ella es aproximadamente
+    \abcd{$480$}{$160$}{$75$}{$565$}
+  \item Dos cajas tienen la misma mediana; la de M mide $6$ y la de N, $20$. Es correcto afirmar que
+    \abcd{N tiene más datos}{la mitad central de N está más regada}{M tiene mayor promedio}{M tiene mayor rango}
+    \res{B. El largo de la caja mide la dispersión de la mitad central.}
+  \item Una caja tiene bigotes en $8$ y $40$, caja de $16$ a $28$ y mediana $20$. El porcentaje de datos entre $8$ y $20$ es cerca de
+    \abcd{$25\,\%$}{$50\,\%$}{$75\,\%$}{$20\,\%$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la mediana estar mucho más cerca de $Q_1$ que de $Q_3$? ¿Qué indica eso? \res{Sí. Indica que los datos entre $Q_1$ y la mediana están más apretados que los que hay entre la mediana y $Q_3$.}
+  \item ¿Por qué la caja no cambia si el máximo pasa de $50$ a $500$? ¿Qué parte del dibujo sí cambia?
+  \item Con la definición de este libro, ¿puede alguien estar en el percentil $100$? \res{No: nadie puede quedar por encima de sí mismo. El mayor dato deja por debajo a todos los demás, casi el $100\,\%$ pero no todo.}
+  \item Dos grupos tienen exactamente la misma caja. ¿Tienen los mismos datos? Dé un ejemplo.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Correlación}
+\begin{entrada}
+\begin{repaso}
+  \item El plano cartesiano y la recta $y = mx + b$ (capítulo 5).
+  \item Media y desviación (secciones 1.2 y 12.1).
+  \item Asociación no es causa (sección 1.3).
+\end{repaso}
+\introduccion Una orientadora pregunta a ocho estudiantes cuántas horas pasan frente a una pantalla después de las nueve de la
+noche y cuántas horas duermen. Con dos datos por persona ya no basta una lista: hace falta ver los dos números a la vez. ¿Van
+juntos? Si uno sube, ¿el otro baja? ¿Qué tanto? ¿Y se puede decir que la pantalla quita el sueño?
+\end{entrada}
+
+\enlaapp{Lección 12.3 de Matemáticas. En la app lees nubes de puntos, encuentras el punto raro y predices con la tendencia;
+aquí están el coeficiente $r$, de dónde sale su signo, la línea de tendencia y las trampas de la causa.}
+
+\tema{Un punto por cada caso} Cuando de cada persona u objeto se miden dos cantidades, cada caso se dibuja como un punto del
+plano: una cantidad en el eje horizontal y la otra en el vertical.
+
+\begin{definicion}{Diagrama de dispersión}
+Un \textbf{diagrama de dispersión} representa cada caso con un punto $(x, y)$, donde $x$ e $y$ son las dos cantidades medidas
+en ese caso. El conjunto de puntos se llama \textbf{nube}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=5.6mm,y=6.2mm]
+  \foreach \v in {5,6,7,8,9}{\draw[zlinea,line width=.3pt] (0,\v)--(6.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \v in {0,2,4,6}{\node[font=\zsf\tiny,text=zgris] at (\v,4.55) {\v};}
+  \draw[ztinta,line width=.4pt] (0,4.8)--(6.5,4.8); \draw[ztinta,line width=.4pt] (0,4.8)--(0,9.2);
+  \foreach \x/\y in {1/8.5,2/8,2/7.5,3/7.5,4/7,4/6.5,5/6,6/5.5}{\fill[zazul] (\x,\y) circle (2.3pt);}
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (3.25,4.35) {horas de pantalla};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90,anchor=south] at (-.75,7) {horas de sueño};
+\end{tikzpicture}}{Cada punto es un estudiante. La nube baja: más pantalla, menos sueño.}
+
+\begin{ejemplo}{Pantalla y sueño}
+Los ocho estudiantes de la introducción dieron estos datos (horas):
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccccccc@{}}\toprule
+Pantalla $x$ & 1 & 2 & 2 & 3 & 4 & 4 & 5 & 6 \\
+Sueño $y$ & 8.5 & 8 & 7.5 & 7.5 & 7 & 6.5 & 6 & 5.5 \\ \bottomrule
+\end{tabular}\end{center}
+Dibuje el diagrama de dispersión y descríbalo.
+
+\solucion El primer estudiante es el punto $(1, 8.5)$, el segundo el $(2, 8)$, y así (figura 12.3.1). Al recorrer la nube de
+izquierda a derecha, los puntos bajan casi en línea recta: quienes pasan más horas frente a la pantalla duermen menos. Es una
+relación \emph{negativa} y \emph{fuerte}. Todavía no se puede decir que la pantalla \emph{cause} el poco sueño: eso se discute
+al final de la sección. \fin
+\end{ejemplo}
+
+\tema{El sentido de la relación} Una nube puede subir, bajar o no tener rumbo.
+
+\begin{definicion}{Correlación positiva, negativa y nula}
+Dos cantidades tienen \textbf{correlación positiva} si, al aumentar una, la otra tiende a aumentar (la nube sube); tienen
+\textbf{correlación negativa} si, al aumentar una, la otra tiende a disminuir (la nube baja); y tienen \textbf{correlación nula}
+si la nube no muestra ninguna tendencia en línea recta.
+\end{definicion}
+
+La palabra clave es \emph{tiende}. Una correlación positiva entre estatura y peso no dice que toda persona más alta pese más:
+dice que, en general, así ocurre.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \ox/\t in {0/{$r \approx 0.9$},33/{$r \approx -0.6$},66/{$r \approx 0$},99/{curva, $r \approx 0$}}{%
+    \draw[ztinta,line width=.35pt] (\ox,0)--(\ox+26,0) (\ox,0)--(\ox,22);
+    \node[font=\zsf\scriptsize,text=ztinta,anchor=north] at (\ox+13,-1.5) {\t};}
+  \foreach \x/\y in {3/3,5/6,7/5,9/9,11/8,13/12,15/11,17/15,19/14,21/18,23/19}{\fill[zazul] (\x,\y) circle (.8);}
+  \foreach \x/\y in {3/16,5/19,7/12,9/15,11/9,13/14,15/7,17/11,19/5,21/9,23/6}{\fill[zcoral] (33+\x,\y) circle (.8);}
+  \foreach \x/\y in {3/9,5/15,7/4,9/18,11/11,13/6,15/14,17/9,19/17,21/5,23/12}{\fill[zgris] (66+\x,\y) circle (.8);}
+  \foreach \x in {3,5,...,23}{\fill[zviol] (99+\x,{19-0.22*(\x-13)^2}) circle (.8);}
+\end{tikzpicture}}{Cuatro nubes. El signo de $r$ dice si la nube sube o baja; su cercanía a $1$ o a $-1$, qué tan pegados a una
+recta están los puntos. La última tiene una relación clarísima, pero no es una recta: su $r$ es casi cero.}
+
+\tema{Qué tan fuerte: el coeficiente $r$} Para decir con un número qué tan cerca de una recta están los puntos se usa el
+coeficiente de correlación.
+
+\begin{definicion}{Coeficiente de correlación}
+El \textbf{coeficiente de correlación} $r$ es un número entre $-1$ y $1$ que mide qué tan cerca de una recta están los puntos de
+la nube. Su \textbf{signo} da el sentido (positivo si sube, negativo si baja) y su \textbf{valor absoluto} da la fuerza: $|r|$
+cerca de $1$ es fuerte y $|r|$ cerca de $0$ es débil o nula. Si $r = 1$ o $r = -1$, todos los puntos están sobre una recta.
+\end{definicion}
+
+Una guía usual para leer la fuerza (no hay cortes oficiales):
+\begin{center}\zsf\small
+\begin{tabular}{@{}cccc@{}}\toprule
+$|r| \geq 0.8$ & $0.5 \leq |r| < 0.8$ & $0.2 \leq |r| < 0.5$ & $|r| < 0.2$ \\ \midrule
+fuerte & moderada & débil & casi nula \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{Leer coeficientes}
+Interprete $r = 0.83$, $r = -0.58$, $r = 0.12$, $r = -0.99$ y $r = 0.35$. ¿Cuál es la correlación más fuerte?
+
+\solucion $0.83$: positiva fuerte. $-0.58$: negativa moderada. $0.12$: casi nula. $-0.99$: negativa casi perfecta; los puntos
+están prácticamente sobre una recta que baja. $0.35$: positiva débil. La más fuerte es $-0.99$, porque es la más cercana a un
+extremo; el signo menos no la debilita, solo dice que la nube baja. \fin
+\end{ejemplo}
+
+\tema{De dónde sale el signo} Se trazan una línea vertical en $\bar{x}$ y una horizontal en $\bar{y}$: el plano queda partido en
+cuatro cuadrantes (figura 12.3.3). Para cada punto se multiplican sus dos desviaciones, $(x - \bar{x})(y - \bar{y})$. Los puntos
+de arriba a la derecha y de abajo a la izquierda dan productos positivos; los otros dos cuadrantes, negativos.
+
+\figmargen{\begin{tikzpicture}[x=6.4mm,y=4.4mm]
+  \fill[zverde!12] (3,5) rectangle (5.6,7.6); \fill[zverde!12] (.4,2.4) rectangle (3,5);
+  \fill[zcoral!10] (.4,5) rectangle (3,7.6); \fill[zcoral!10] (3,2.4) rectangle (5.6,5);
+  \draw[znoche,dashed,line width=.45pt] (3,2.4)--(3,7.6) (.4,5)--(5.6,5);
+  \foreach \x/\y in {1/3,2/4,3/6,4/5,5/7}{\fill[zazul] (\x,\y) circle (2.3pt);}
+  \node[font=\zsf\scriptsize\bfseries,text=zverde] at (3.4,7.2) {$+$}; \node[font=\zsf\scriptsize\bfseries,text=zverde] at (2.6,2.8) {$+$};
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (.8,7.2) {$-$}; \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (5.2,2.8) {$-$};
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (3,2.4) {$\bar{x} = 3$};
+  \node[font=\zsf\tiny,text=znoche,anchor=west] at (5.6,5) {$\bar{y} = 5$};
+\end{tikzpicture}}{Los productos de las desviaciones son positivos en los cuadrantes verdes y negativos en los rojos.}
+
+\begin{propiedad}{Signo y fórmula de $r$}
+El coeficiente de correlación es
+\begin{equation}
+  r \;=\; \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum (x_i - \bar{x})^2 \cdot \sum (y_i - \bar{y})^2}} .
+\end{equation}
+El denominador siempre es positivo, así que el signo de $r$ es el signo de la suma de los productos: si dominan los cuadrantes
+verdes, $r > 0$; si dominan los rojos, $r < 0$.
+\end{propiedad}
+
+\begin{ejemplo}{Calcular $r$ con cinco puntos}
+Cinco estudiantes estudiaron $1$, $2$, $3$, $4$ y $5$ horas y sacaron $3$, $4$, $6$, $5$ y $7$ (sobre $10$) en un quiz. Halle $r$.
+
+\solucion Las medias son $\bar{x} = 3$ y $\bar{y} = 5$. Las desviaciones de $x$ son $-2, -1, 0, 1, 2$ y las de $y$,
+$-2, -1, 1, 0, 2$. Entonces
+\[ \textstyle\sum (x - \bar{x})(y - \bar{y}) = 4 + 1 + 0 + 0 + 4 = 9, \quad \sum (x - \bar{x})^2 = 10, \quad \sum (y - \bar{y})^2 = 10 . \]
+Por (1), $r = \dfrac{9}{\sqrt{10 \cdot 10}} = \dfrac{9}{10} = 0.9$: correlación positiva fuerte. En la figura 12.3.3 los puntos que no
+están sobre las líneas punteadas caen en los cuadrantes verdes. \fin
+\end{ejemplo}
+
+\tema{La línea de tendencia} Cuando la nube se parece a una recta, se dibuja la recta que mejor pasa por en medio de los puntos.
+Con ella se hacen predicciones.
+
+\begin{definicion}{Línea de tendencia}
+La \textbf{línea de tendencia} de una nube es una recta $y = mx + b$ que pasa lo más cerca posible de todos sus puntos. Su
+pendiente $m$ dice cuánto cambia, en promedio, $y$ por cada unidad que aumenta $x$. Predecir dentro del rango de $x$ medido se
+llama \textbf{interpolar}; predecir fuera de él, \textbf{extrapolar}, y es mucho menos confiable.
+\end{definicion}
+
+\begin{ejemplo}{Predecir con la tendencia}
+Para los datos del ejemplo 3 la línea de tendencia es $y = 0.9x + 2.3$. (a) ¿Qué nota predice para $3.5$ horas de estudio?
+(b) ¿Y para $12$ horas? Comente.
+
+\solucion (a) $y = 0.9(3.5) + 2.3 = 3.15 + 2.3 = 5.45$. Como $3.5$ está entre $1$ y $5$, las horas medidas, es una interpolación
+razonable. (b) $y = 0.9(12) + 2.3 = 10.8 + 2.3 = 13.1$, una nota imposible en una escala hasta $10$. La recta solo describe los
+datos donde se midió; lejos de ellos (extrapolación) puede decir disparates. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La recta por dos puntos}
+En un estudio de celulares usados de $6$ a $24$ meses de uso, la línea de tendencia del precio pasa por $(6, 900)$ y $(18, 600)$,
+en miles de pesos. Halle su ecuación, el precio que predice a los $12$ meses y comente qué predice a los $50$ meses.
+
+\solucion La pendiente es $m = \frac{600 - 900}{18 - 6} = \frac{-300}{12} = -25$: cada mes el celular pierde unos $25\,000$
+pesos. Con $(6, 900)$: $900 = -25 \cdot 6 + b$, así que $b = 1\,050$ y $y = 1\,050 - 25x$. A los $12$ meses,
+$y = 1\,050 - 300 = 750$ mil pesos. A los $50$ meses daría $1\,050 - 1\,250 = -200$: ¡un precio negativo! Está fuera de los meses
+medidos, y la recta no sirve allí. \fin
+\end{ejemplo}
+
+\tema{El punto raro} Un punto que se aleja mucho de la tendencia puede cambiar por completo el coeficiente.
+
+\begin{ejemplo}{Un dato mal anotado}
+Siete puntos están casi sobre una recta que sube (figura 12.3.4) y su coeficiente es $r \approx 0.998$. Se agrega un octavo
+punto, muy por debajo de los demás, y $r$ baja a $0.51$. ¿Qué hacer?
+
+\figmargen{\begin{tikzpicture}[x=4.6mm,y=3.2mm]
+  \draw[ztinta,line width=.4pt] (0,0)--(7.8,0) (0,0)--(0,8.8);
+  \foreach \x/\y in {1/2.1,2/2.9,3/4.2,4/4.8,5/6.1,6/7.0,7/7.9}{\fill[zazul] (\x,\y) circle (2.2pt);}
+  \fill[zcoral] (6.5,1.0) circle (2.6pt); \draw[zcoral,line width=.5pt] (6.5,1.0) circle (4.5pt);
+  \draw[zazul!70,line width=.6pt] (.5,1.6)--(7.6,8.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (6.1,1.0) {punto raro};
+\end{tikzpicture}}{Sin el punto rojo, $r \approx 0.998$; con él, $r \approx 0.51$. Un solo dato cambia la lectura.}
+
+\solucion Primero, revisar el punto: puede ser un error al anotar (por ejemplo, un $7.0$ anotado como $1.0$) o un caso de verdad distinto. Si
+es un error, se corrige. Si es real, se informa aparte, porque mezclado con los demás hace creer que la relación es débil cuando
+siete de cada ocho casos dicen lo contrario. Un solo dato no debe decidir la conclusión sin que alguien lo mire. \fin
+\end{ejemplo}
+
+\tema{Ir juntas no es causar} Una correlación, por fuerte que sea, no prueba que una cantidad cause la otra. Hay tres
+explicaciones alternativas que siempre hay que considerar.
+
+\begin{ejemplo}{Tres explicaciones antes de hablar de causa}
+(a) Los estudiantes con más libros en su casa sacan mejores puntajes en lectura. (b) Las personas que más van al médico tienen más
+enfermedades. (c) En una década, el número de canales de televisión y el de peluquerías de una ciudad subieron juntos. Explique
+cada correlación sin decir que una cosa causa la otra.
+
+\solucion (a) \textbf{Un tercer factor}: en los hogares donde los adultos estudiaron más suele haber más libros y también más
+ayuda con las tareas; ese factor puede mover las dos cantidades. (b) \textbf{Causa al revés}: no es el médico el que enferma; es
+la enfermedad la que lleva al médico. (c) \textbf{Coincidencia en el tiempo}: casi todo crece con la población de una ciudad, y
+cualquier par de cantidades que crecen puede salir correlacionado. Para probar una causa hace falta un experimento en el que solo
+cambie lo que se sospecha. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer una nube de puntos}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea qué va en cada eje y en qué unidades.
+  \item Mire el sentido: ¿sube, baja o no tiene rumbo? Ese es el signo de $r$.
+  \item Mire qué tan pegados a una recta están los puntos: esa es la fuerza.
+  \item Busque puntos raros y fíjese en el rango de los datos antes de predecir.
+  \item Antes de aceptar una causa, busque un tercer factor, la causa al revés o la coincidencia.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $r$ solo mide relaciones en línea recta. Una relación curva muy clara, como la última nube de la figura 12.3.2, puede
+    tener $r$ cercano a cero.
+  \item $r$ no tiene unidades: si las horas se pasan a minutos, la nube cambia de escala pero no de forma, y $r$ no cambia.
+  \item «Suelen», «tienden» y «en general» son las palabras honestas para hablar de una correlación. «Todos», «siempre» y
+    «causa» van más allá de lo que dice el dato.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En $40$ municipios se encontró que los que tienen más kilómetros de ciclorruta tienen menos casos de obesidad ($r = -0.65$).
+¿Qué conclusión se apoya en los datos?
+\par\vspace{2mm}
+\opc{A}{Construir ciclorrutas reducirá la obesidad en cualquier municipio.}
+\opc{B}{Los municipios con más ciclorrutas tienden a tener menos obesidad.}
+\opc{C}{En todo municipio con más ciclorrutas hay menos obesidad que en uno con menos.}
+\opc{D}{No hay relación, porque el coeficiente es negativo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Una correlación negativa moderada dice que las dos cantidades tienden a ir en
+  sentidos contrarios.}
+\trampa{zcoral}{\textbf{A} afirma una causa. Puede haber un tercer factor, como el ingreso o la edad de la población.}
+\trampa{zcoral}{\textbf{C} cambia «tienden» por «todo»: con $r = -0.65$ hay muchos municipios que no cumplen la tendencia.}
+\trampa{zcoral}{\textbf{D} confunde el signo con la fuerza: negativo quiere decir que la nube baja, no que no haya relación.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la correlación esperable es positiva, negativa o nula.}
+\begin{probs}
+  \item Kilómetros recorridos por un carro y gasolina gastada. \res{Positiva.}
+  \item Altitud de una ciudad y su temperatura media.
+  \item Talla de zapato y nota de matemáticas, en adultos. \res{Nula.}
+  \item Horas de práctica de piano y errores en un recital.
+  \item Estatura de un estudiante y día del mes en que nació. \res{Nula.}
+  \item Personas en un hogar y gasto mensual en mercado.
+\end{probs}
+\grupo{En los problemas 7 a 12 interprete el coeficiente de correlación.}
+\begin{probs}
+  \item $r = 0.91$ \res{Positiva fuerte.}
+  \item $r = -0.28$
+  \item $r = -0.86$ \res{Negativa fuerte.}
+  \item $r = 0.63$
+  \item ¿Cuál es más fuerte, $r = 0.7$ o $r = -0.8$? \res{$r = -0.8$: está más cerca de un extremo.}
+  \item ¿Puede un coeficiente de correlación valer $1.3$? ¿Por qué?
+\end{probs}
+\grupo{En los problemas 13 a 16, con datos de $1$ a $10$ semanas de entrenamiento, la tendencia entre las semanas $x$ y las flexiones seguidas $y$ es $y = 3.5x + 12$.}
+\begin{probs}
+  \item ¿Cuántas flexiones predice para $6$ semanas? \res{$3.5 \cdot 6 + 12 = 33$.}
+  \item ¿Después de cuántas semanas predice $40$ flexiones?
+  \item ¿Cuántas flexiones más predice por cada semana de entrenamiento? \res{$3.5$, la pendiente.}
+  \item ¿Es confiable lo que predice para $50$ semanas? Explique.
+\end{probs}
+\grupo{En los problemas 17 a 20 trabaje con rectas y signos.}
+\begin{probs}
+  \item Una línea de tendencia pasa por $(2, 30)$ y $(8, 12)$. Halle su pendiente, su ecuación y lo que predice para $x = 5$. \res{$m = -3$; $y = 36 - 3x$; predice $21$.}
+  \item Con la recta del problema anterior, ¿para qué $x$ predice $0$?
+  \item Para $x$: $2, 4, 6, 8$ y $y$: $9, 7, 6, 2$, halle la suma de los productos de las desviaciones y el signo de $r$. Si puede, calcule $r$. \res{$\bar{x} = 5$, $\bar{y} = 6$; la suma es $-9 - 1 + 0 - 12 = -22$: $r$ es negativo. $r = -22 \div \sqrt{20 \cdot 26} \approx -0.96$.}
+  \item Para $x$: $1, 2, 3$ e $y$: $5, 5, 5$, ¿cuánto vale la suma de los productos? ¿Qué se puede decir de la relación?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En los meses en que se venden más bufandas hay más casos de gripa. Explique la correlación sin afirmar que las bufandas causan gripa. \res{Un tercer factor: el frío hace que se compren bufandas y también favorece las gripas.}
+  \item Los hospitales con más médicos registran más muertes de pacientes. ¿Qué explicación propone?
+  \item Al quitar un punto raro de una nube, $r$ pasa de $0.4$ a $0.9$. ¿Qué indica eso sobre el punto? \res{Que el punto se alejaba mucho de la tendencia que siguen los demás y debilitaba el coeficiente; hay que revisarlo.}
+  \item La temperatura de un horno que se enfría, medida de $0$ a $15$ minutos, sigue la tendencia $y = 180 - 8x$. ¿Qué temperatura predice a los $10$ minutos? ¿Es confiable lo que predice a los $30$?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una nube de puntos no muestra ninguna tendencia. Un coeficiente posible es
+    \abcd{$0.85$}{$-0.83$}{$0.04$}{$-1$}
+    \res{C. Sin tendencia, $r$ está cerca de $0$.}
+  \item En $25$ colegios, los que tienen más computadores por estudiante obtienen mejores puntajes ($r = 0.55$). Se apoya en los datos que
+    \abcd{los computadores suben los puntajes}{todos los colegios con más computadores tienen mejores puntajes}{hay una relación positiva moderada entre las dos cantidades}{no hay relación}
+  \item La tendencia entre la edad $x$ (de $0$ a $12$ meses) y el peso $y$ (kg) de unos bebés es $y = 3.4 + 0.6x$. A los $5$ meses predice
+    \abcd{$6.4$ kg}{$3.4$ kg}{$20$ kg}{$4.0$ kg}
+    \res{A. $3.4 + 0.6 \cdot 5 = 6.4$.}
+  \item Si $r = 0$, es correcto afirmar que
+    \abcd{no hay ninguna relación}{no hay relación en línea recta}{las dos cantidades son iguales}{la nube sube}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Dé un ejemplo de una relación muy clara entre dos cantidades cuyo $r$ sea casi cero. \res{La altura de una pelota lanzada hacia arriba y el tiempo: sube y luego baja; la nube es una curva, no una recta.}
+  \item ¿Por qué un experimento puede mostrar una causa y una correlación no?
+  \item Si todas las estaturas se pasan de centímetros a metros, ¿cambia $r$? \res{No: la nube solo cambia de escala, no de forma.}
+  \item Si $r = 0.9$ entre $x$ e $y$, ¿cuánto vale $r$ entre $x$ y $-y$? Explique.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle el rango, la varianza y la desviación estándar de $2, 4, 4, 10$. \resp{Media $5$; rango $8$; $\sigma^2 = (9 + 1 + 1 + 25) \div 4 = 9$; $\sigma = 3$.}
+  \item Un conjunto tiene media $50$ y desviación $6$. Si cada dato se multiplica por $2$ y se le resta $5$, halle la nueva media y la nueva desviación. \resp{Media $95$; desviación $12$.}
+  \item Dos máquinas de café sirven en promedio $240$~mL; la desviación de P es $2$~mL y la de Q, $9$~mL. ¿Cuál es más confiable? \resp{P: sus tazas quedan más cerca del promedio.}
+  \item Diez datos suman $80$ y la suma de sus cuadrados es $700$. Halle la varianza. \resp{$70 - 8^2 = 6$.}
+  \item Halle los cuartiles de $5$, $8$, $9$, $12$, $14$, $15$, $18$, $21$ y $30$. \resp{$Me = 14$, $Q_1 = 8.5$, $Q_3 = 19.5$.}
+  \item Con los datos del problema anterior, ¿es $30$ un dato atípico? \resp{RIC $= 11$; límite superior $19.5 + 16.5 = 36$: no es atípico.}
+  \item De $750$ aspirantes, Juan quedó en el percentil $80$. ¿Cuántos quedaron por debajo? \resp{$600$.}
+  \item Una caja tiene $Q_1 = 40$, $Me = 52$ y $Q_3 = 60$. ¿Qué porcentaje de los datos está entre $40$ y $52$? ¿Y por encima de $60$? \resp{Cerca del $25\,\%$ en cada caso.}
+  \item ¿Qué se puede decir del promedio de unos datos a partir de su caja? \resp{Nada con seguridad: la caja muestra la mediana, no la media.}
+  \item Interprete $r = -0.74$. \resp{Correlación negativa moderada: cuando una cantidad aumenta, la otra tiende a disminuir.}
+  \item La tendencia entre horas de sol $x$ y litros de agua que evapora un tanque $y$ es $y = 1.5x + 2$. ¿Cuánto predice para $8$ horas? \resp{$14$ litros.}
+  \item Una tendencia pasa por $(10, 50)$ y $(20, 80)$. Halle su ecuación. \resp{$m = 3$; $y = 3x + 20$.}
+  \item En los barrios con más farmacias hay más personas mayores. ¿Causan las farmacias la vejez? \resp{No: lo más probable es que las farmacias se instalen donde hay más clientes mayores (causa al revés).}
+  \item ¿Cuál lista tiene mayor desviación estándar: $8, 10, 12$ o $0, 10, 20$? ¿Y mayor rango? \resp{$0, 10, 20$ en las dos cosas.}
+  \item Las listas $1, 5, 5, 9$ y $1, 1, 9, 9$ tienen el mismo rango. ¿Cuál tiene mayor desviación? \resp{$1, 1, 9, 9$: $\sigma = 4$, frente a $\sigma = \sqrt{8} \approx 2.83$.}
+  \item Un estudiante respondió bien el $70\,\%$ de una prueba y quedó en el percentil $40$. ¿Qué indica eso sobre la prueba? \resp{Que fue fácil para el grupo: el $60\,\%$ sacó lo mismo o más que él.}
+\end{probs}
+\end{problemas}

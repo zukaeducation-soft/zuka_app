@@ -1,0 +1,888 @@
+% Capítulo «Participación y control» (mundo icf-sc-participacion de la app). Libro 3, Sociales y Ciudadanas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los casos, textos y números no repiten los de la app.
+% Comandos locales: \icfscparticipacionOpc{A}{B}{C}{D} (cuatro opciones largas, una debajo de otra) y
+% \icfscparticipacionCabe{título} (encoge un título de sección largo para que quepa en su franja).
+\providecommand{\icfscparticipacionOpc}[4]{\par\vspace{1pt}{\raggedright\parindent=0pt
+  \hangindent=4mm\hangafter=1\textbf{A.}~#1\par\hangindent=4mm\hangafter=1\textbf{B.}~#2\par
+  \hangindent=4mm\hangafter=1\textbf{C.}~#3\par\hangindent=4mm\hangafter=1\textbf{D.}~#4\par}}
+\DeclareRobustCommand{\icfscparticipacionCabe}[1]{\adjustbox{max width=124mm}{#1}}
+
+\capitulo{Participación\\y control}{%
+  \lista{2.1}{Voto y mecanismos de participación}
+  \lista{2.2}{Organismos de control}
+  \lista{2.3}{Reformar la Constitución}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[zgris,line width=.7pt] (0,14)--(80,14);
+    \foreach \x/\a/\t/\c in {4/1957/{votan las\\mujeres}/zazul,20/1988/{alcaldes\\elegidos}/zazul,36/1991/{nueva\\Constitución}/zcoral,
+        52/1994/{ley de\\participación}/zverde,68/2015/{nueva ley de\\participación}/zverde}{%
+      \fill[white] (\x,14) circle (1.6); \draw[\c,line width=.8pt] (\x,14) circle (1.6);
+      \node[font=\zsf\scriptsize\bfseries,text=\c!85!black] at (\x,18.5) {\a};
+      \node[font=\zsf\tiny,text=ztinta,align=center] at (\x,8) {\t};}
+    \begin{scope}[shift={(30,26)}]
+      \fill[zazul!12] (0,0) rectangle (20,12); \draw[zazul,line width=.6pt] (0,0) rectangle (20,12);
+      \fill[white] (6,10.5) rectangle (14,11.6); \draw[zazul,line width=.5pt] (6,10.5) rectangle (14,11.6);
+      \fill[zambar!25] (7.5,11.2) rectangle (12.5,17.5); \draw[zambar,line width=.5pt] (7.5,11.2) rectangle (12.5,17.5);
+      \draw[zambar,line width=.4pt] (8.5,15.6)--(11.5,15.6) (8.5,14.2)--(11.5,14.2);
+      \node[font=\zsf\tiny\bfseries,text=zazul] at (10,5) {VOTO};
+    \end{scope}
+    \draw[zviol,line width=.8pt] (66,33) circle (4.2); \draw[zviol,line width=1.2pt] (69,30)--(73,26);
+    \node[font=\zsf\tiny,text=zviol] at (66,40) {control};
+  \end{tikzpicture}}{%
+  En una democracia el poder viene de la gente, pero la gente no se reúne todos los días a decidir. Casi siempre elige a
+  quienes deciden por ella. Este capítulo trata de las dos cosas que equilibran ese arreglo: las maneras en que la ciudadanía
+  puede decidir directamente o hacerse oír, y los organismos que vigilan a quienes manejan lo público.
+
+  Primero verá el voto y los mecanismos de participación de la Constitución de 1991 ---plebiscito, referendo, consulta
+  popular, cabildo abierto, iniciativa popular y revocatoria del mandato---, con sus condiciones y sus umbrales. Después
+  estudiará quién vigila el dinero, la conducta y los delitos de los servidores públicos, y qué puede hacer la ciudadanía para
+  vigilar también. Al final verá cómo se cambia la propia Constitución y por qué es difícil hacerlo.
+
+  En el examen estas ideas llegan como casos: un grupo con un objetivo que debe escoger un mecanismo, una falta que debe
+  investigar alguna entidad, una propuesta de reforma que hay que evaluar. Aquí aprenderá a leer el caso, encontrar la palabra
+  clave y descartar las opciones que solo suenan bien.}
+
+% =====================================================================
+\seccion{\icfscparticipacionCabe{Voto y mecanismos de participación}}
+\begin{entrada}
+\begin{repaso}
+  \item Soberanía popular y Estado social de derecho (sección 1.1).
+  \item Las ramas del poder y las autoridades territoriales (sección 1.1).
+  \item Calcular fracciones y porcentajes de una cantidad: un tercio de $27\,000$ es $9\,000$.
+\end{repaso}
+\introduccion En un municipio, la mitad de los jóvenes no votó en las últimas elecciones. «¿Para qué, si todo sigue igual?»,
+dicen. Ese mismo año, sin embargo, los habitantes votaron directamente si el centro del pueblo debía ser peatonal los
+domingos, y lo que salió de las urnas se cumplió. Votar por una persona y votar por una decisión son cosas distintas, y la
+Constitución de 1991 permite las dos. Esta sección responde:
+\begin{center}\itshape ¿Cuándo elige la gente a quien decide, cuándo decide ella misma y qué hace falta para que su
+decisión obligue?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.1 de Sociales. En la app emparejas objetivos con mecanismos y compruebas un umbral; aquí están todos los
+mecanismos con sus reglas, los umbrales calculados paso a paso y el voto en blanco.}
+
+\tema{Representar y participar} El artículo 3 de la Constitución dice: «La soberanía reside exclusivamente en el pueblo, del
+cual emana el poder público. El pueblo la ejerce en forma directa o por medio de sus representantes, en los términos que la
+Constitución establece». Las dos formas de ejercerla tienen nombre.
+
+\begin{definicion}{Democracia representativa y participativa}
+En la \textbf{democracia representativa} los ciudadanos eligen a quienes toman las decisiones en su nombre (congresistas,
+presidente, gobernadores, alcaldes, diputados, concejales). En la \textbf{democracia participativa} los ciudadanos, además,
+deciden directamente ciertos asuntos, proponen normas, deliberan con las autoridades o las retiran del cargo. El artículo 1
+define a Colombia como una república democrática y \emph{participativa}: las dos formas conviven.
+\end{definicion}
+
+\tema{El voto} Votar es la forma de participación más extendida. En Colombia la ciudadanía se ejerce desde los 18 años, y el
+artículo 258 dice que el voto es un derecho y un deber ciudadano, y que es secreto. No es obligatorio: quien no vota no recibe
+sanción, aunque la ley da algunos estímulos a quien sí lo hace.
+
+\begin{propiedad}{Reglas del voto que el examen pregunta}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Segunda vuelta}: para ser elegido Presidente hay que obtener la mitad más uno de los votos; si nadie la
+    obtiene, unas semanas después se vota otra vez solo entre los dos candidatos con más votos.
+  \item \textbf{Voto en blanco}: es un voto válido que expresa desacuerdo con todas las opciones. Si en una elección de una
+    corporación pública, de gobernador, de alcalde o en la primera vuelta presidencial los votos en blanco son la mayoría de los
+    votos válidos, la elección se repite una sola vez; en las elecciones de una sola persona no pueden presentarse los mismos
+    candidatos.
+  \item \textbf{Voto programático}: quien elige gobernador o alcalde le impone como mandato el programa que este presentó al
+    inscribirse.
+\end{itemize}
+\end{propiedad}
+
+\begin{ejemplo}{¿Hay segunda vuelta?}
+En una elección presidencial hubo $22\,000\,000$ de votos válidos: el candidato A obtuvo $10\,450\,000$; el B, $7\,900\,000$;
+el C, $2\,950\,000$, y hubo $700\,000$ votos en blanco. ¿Quedó elegido A?
+
+\solucion La mitad de los votos válidos es $22\,000\,000 \div 2 = 11\,000\,000$; para ganar en primera vuelta A necesitaba más
+que eso. Como
+\[ \anota{votos de A}{10\,450\,000} \;<\; \anota{la mitad de los válidos}{11\,000\,000}, \]
+no quedó elegido: habrá segunda vuelta entre A y B. Observe que A sacó muchos más votos que cualquier rival; ganar «con
+ventaja» no es lo mismo que obtener la mitad más uno. Compruebe que las cifras suman el total:
+$10\,450\,000 + 7\,900\,000 + 2\,950\,000 + 700\,000 = 22\,000\,000$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Gana el voto en blanco}
+En la elección de alcalde de un municipio hubo $48\,000$ votos válidos: $25\,200$ en blanco, $14\,400$ por el candidato X y
+$8\,400$ por la candidata Y. ¿Qué pasa?
+
+\solucion Los votos en blanco son $\frac{25\,200}{48\,000} = 52.5\,\%$ de los válidos: son la mayoría. La elección se repite
+una sola vez, y como es la elección de una sola persona, ni X ni Y pueden volver a presentarse. El voto en blanco no es un
+voto «perdido»: sumado, puede obligar a cambiar las candidaturas. \fin
+\end{ejemplo}
+
+\tema{Los mecanismos de participación} El artículo 103 dice: «Son mecanismos de participación del pueblo en ejercicio de su
+soberanía: el voto, el plebiscito, el referendo, la consulta popular, el cabildo abierto, la iniciativa legislativa y la
+revocatoria del mandato. La ley los reglamentará». La ley que hoy los regula en detalle es la Ley Estatutaria 1757 de 2015, que
+complementó a la Ley 134 de 1994.
+
+\begin{definicion}{Los mecanismos, uno por uno}
+\begin{itemize}[leftmargin=5mm,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Plebiscito}: el Presidente convoca al pueblo para que apoye o rechace una decisión del ejecutivo.
+  \item \textbf{Referendo}: el pueblo aprueba o rechaza un proyecto de norma jurídica (\emph{aprobatorio}) o decide si deroga
+    una norma vigente (\emph{derogatorio}). Puede ser nacional, departamental, municipal o local.
+  \item \textbf{Consulta popular}: se somete a la ciudadanía una pregunta general sobre un asunto de trascendencia nacional,
+    departamental o municipal, de la competencia de quien la convoca (el Presidente, un gobernador o un alcalde).
+  \item \textbf{Cabildo abierto}: reunión pública de un concejo, una asamblea o una junta administradora local en la que los
+    habitantes discuten directamente asuntos de la comunidad. Se delibera; no se vota una decisión.
+  \item \textbf{Iniciativa popular normativa}: un grupo de ciudadanos presenta un proyecto de acto legislativo, de ley, de
+    ordenanza o de acuerdo para que la corporación lo debata.
+  \item \textbf{Revocatoria del mandato}: los ciudadanos dan por terminado el mandato de un gobernador o un alcalde.
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    q/.style={font=\zsf\tiny,text=ztinta,anchor=east,align=right,text width=20mm},
+    m/.style={draw=#1,fill=#1!16,line width=.5pt,font=\zsf\tiny\bfseries,text=#1!80!black,anchor=west,minimum width=17mm,inner sep=.9mm,align=center}]
+  \foreach \y/\q/\c/\m in {54/{una decisión del Presidente}/zazul/Plebiscito,
+      45/{una norma (aprobarla o derogarla)}/zazul/Referendo,
+      36/{una pregunta general}/zazul/{Consulta},
+      27/{un asunto para discutirlo}/zverde/{Cabildo},
+      18/{un proyecto escrito por ciudadanos}/zambar/{Iniciativa},
+      9/{el cargo de un gobernador o alcalde}/zcoral/{Revocatoria}}{%
+    \node[q] at (21,\y) {\q}; \draw[-{Stealth[length=1.2mm]},zgris,line width=.4pt] (21.6,\y)--(24,\y); \node[m=\c] at (24.3,\y) {\m};}
+  \node[font=\zsf\tiny\bfseries,text=znoche] at (21,61) {¿Qué se somete a la gente?};
+  \draw[zgris,dashed,line width=.3pt] (0,3)--(42,3);
+  \node[font=\zsf\tiny,text=zgris,align=center] at (21,0) {azul: se vota \quad verde: se delibera};
+\end{tikzpicture}}{La pregunta que identifica el mecanismo: ¿qué se pone en manos de la ciudadanía?}
+
+El truco para no confundirlos es preguntar \emph{qué se somete a la gente} (figura 2.1.1). Si es una norma, es un referendo;
+si es una decisión del Presidente, un plebiscito; si es una pregunta general sobre un asunto, una consulta; si es una
+conversación con la corporación, un cabildo; si es un texto que los ciudadanos escribieron, una iniciativa; si es el cargo de
+alguien, una revocatoria.
+
+\begin{ejemplo}{Nombrar el mecanismo}
+Diga qué mecanismo se usa en cada caso. (a) Una organización reúne las firmas exigidas y radica en el Congreso un proyecto de
+ley que ella misma redactó sobre el reciclaje de llantas. (b) El gobernador pregunta a los habitantes del departamento si
+están de acuerdo con que se cree una universidad pública departamental. (c) Se vota si se deroga un acuerdo municipal que
+cobra un impuesto a los avisos. (d) Los vecinos piden una sesión del concejo para discutir el cobro de una contribución por la
+pavimentación de sus calles.
+
+\solucion (a) \emph{Iniciativa popular legislativa}: los ciudadanos presentan un proyecto escrito por ellos. (b) \emph{Consulta
+popular departamental}: una pregunta general sobre un asunto del departamento. (c) \emph{Referendo derogatorio}: se vota sobre
+una norma vigente. (d) \emph{Cabildo abierto}: se discute, no se decide. Note que en (a) los ciudadanos no aprueban la ley: la
+proponen, y el Congreso la tramita como cualquier otro proyecto. \fin
+\end{ejemplo}
+
+\tema{Los umbrales} Una decisión directa del pueblo obliga solo si participa suficiente gente. Sin esa regla, unas pocas
+personas muy interesadas podrían decidir por todo un municipio un domingo en que casi nadie votó. El número mínimo de votos
+que debe alcanzarse se llama \textbf{umbral}.
+
+\begin{propiedad}{Umbrales de los mecanismos más preguntados}
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{24mm}p{38mm}p{38mm}@{}}\toprule
+Mecanismo & Participación mínima & Para ganar \\ \midrule
+Consulta popular & al menos un tercio del censo electoral & la mitad más uno de los votos válidos \\
+Referendo constitucional & más de una cuarta parte del censo & más de la mitad de los votantes \\
+Revocatoria & al menos el $40\,\%$ de los votos válidos del día en que se eligió al mandatario & la mitad más uno de los votos \\ \bottomrule
+\end{tabular}\end{center}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\v/\c/\t in {4/66.7/zgris/censo,15/22/zazul/{caso a},26/24/zverde/{caso b}}{%
+    \fill[\c!22] (\x,0) rectangle ++(8,\v*.6); \draw[\c,line width=.45pt] (\x,0) rectangle ++(8,\v*.6);
+    \node[font=\zsf\tiny,text=ztinta] at (\x+4,-2.5) {\t};}
+  \draw[zcoral,line width=.7pt,dashed] (2,13.33)--(36,13.33);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (19,15.6) {umbral: $\tfrac13$ del censo};
+  \node[font=\zsf\tiny,text=zgris] at (8,42.5) {63\,000};
+  \node[font=\zsf\tiny,text=zazul] at (19,10.2) {19\,800};
+  \node[font=\zsf\tiny,text=zverde] at (30,16.6) {};
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (30,14.6) {21\,600};
+  \draw[ztinta,line width=.4pt] (0,0)--(38,0);
+\end{tikzpicture}}{Censo de $63\,000$: el umbral es $21\,000$ votantes. El caso a no lo alcanza; el caso b, sí.}
+
+\begin{ejemplo}{Ganar no siempre basta}
+Un municipio tiene $63\,000$ personas en el censo electoral y hace una consulta popular. (a) Votan $19\,800$ personas y el Sí
+obtiene $17\,500$ votos. (b) Votan $21\,600$ personas, todos los votos son válidos y el Sí obtiene $10\,900$. ¿En cuál caso la
+decisión es obligatoria?
+
+\solucion El umbral de participación es un tercio del censo: $63\,000 \div 3 = 21\,000$ votantes.
+
+(a) $19\,800 < 21\,000$: no se alcanzó la participación mínima. Aunque el Sí sacó casi el $88\,\%$, la decisión \emph{no
+obliga}.
+
+(b) $21\,600 \ge 21\,000$: se alcanzó el umbral. La mitad de los válidos es $10\,800$, así que la mitad más uno es $10\,801$, y
+el Sí tiene $10\,900$. La decisión \emph{obliga}, aunque ganó por muy poco.
+
+El caso (a) tiene un resultado más contundente y el (b) una victoria estrecha, pero solo la segunda cuenta: primero se mira
+cuánta gente votó y después quién ganó (figura 2.1.2). \fin
+\end{ejemplo}
+
+\tema{La revocatoria del mandato} Es el mecanismo más fuerte, porque retira del cargo a alguien elegido. Por eso tiene más
+condiciones.
+
+\begin{propiedad}{Condiciones de la revocatoria}
+\begin{enumerate}[leftmargin=5mm,itemsep=1pt,topsep=2pt,label=\arabic*.]
+  \item Solo procede contra \textbf{gobernadores y alcaldes}, no contra congresistas, concejales ni el Presidente.
+  \item No puede pedirse antes de que pasen \textbf{doce meses} desde la posesión, ni cuando falte menos de un año para terminar
+    el periodo.
+  \item La solicitud necesita el apoyo de un número de ciudadanos no inferior al \textbf{$30\,\%$ de los votos que obtuvo} el
+    elegido.
+  \item En la votación deben participar al menos el $40\,\%$ de los votos válidos del día de la elección, y el Sí debe obtener
+    la mitad más uno.
+\end{enumerate}
+\end{propiedad}
+
+\begin{ejemplo}{Revocar a una alcaldesa}
+Una alcaldesa fue elegida con $16\,500$ votos en una jornada en la que hubo $42\,000$ votos válidos. Lleva 20 meses en un
+periodo de cuatro años. (a) ¿Puede pedirse su revocatoria? ¿Cuántos apoyos se necesitan? (b) En la votación participan
+$17\,300$ personas y el Sí obtiene $9\,100$ votos. ¿Queda revocada?
+
+\solucion (a) Sí: ya pasaron doce meses desde la posesión y faltan más de doce para terminar el periodo (quedan 28). Se
+necesitan al menos $0.30 \cdot 16\,500 = 4\,950$ apoyos.
+
+(b) Participación mínima: $0.40 \cdot 42\,000 = 16\,800$, y votaron $17\,300$, así que se cumple. La mitad de $17\,300$ es
+$8\,650$; la mitad más uno, $8\,651$, y el Sí obtuvo $9\,100$. \emph{Queda revocada}. Fíjese en las dos bases distintas: los
+apoyos se calculan sobre los votos de la alcaldesa ($16\,500$) y el umbral sobre todos los votos válidos de su elección
+($42\,000$). \fin
+\end{ejemplo}
+
+\tema{Más allá de las urnas} La participación no se agota en votar. Hay espacios permanentes: las \textbf{juntas de acción
+comunal} de barrios y veredas, las \textbf{juntas administradoras locales} que se eligen en comunas y corregimientos, los
+\textbf{consejos de juventud} (para personas de 14 a 28 años), el \textbf{gobierno escolar} con su personero o personera
+estudiantil, y las \textbf{veedurías ciudadanas} (sección 2.2). Los pueblos indígenas y las comunidades afrodescendientes
+tienen derecho a la \textbf{consulta previa} sobre las medidas y proyectos que los afectan directamente. Y el artículo 37
+protege la reunión y la manifestación públicas y pacíficas.
+
+\begin{procedimiento}{Cómo escoger el mecanismo en un caso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el objetivo exacto del grupo: ¿decidir, proponer, discutir o retirar a alguien?
+  \item Si es decidir, ¿sobre qué?: una norma (referendo), una decisión presidencial (plebiscito) o una pregunta general sobre un
+    asunto (consulta).
+  \item Si es retirar a alguien, compruebe el cargo (solo gobernador o alcalde) y el tiempo (después del primer año y antes del
+    último).
+  \item Si la pregunta trae números, calcule primero el umbral de participación y después la mayoría.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Los umbrales generan debate. Para unos, protegen a la mayoría silenciosa de decisiones tomadas por pocos; para otros,
+    hacen que abstenerse sea una forma de votar No, porque quien se opone puede quedarse en casa para que no se llegue al
+    mínimo. En 2018 una consulta popular nacional obtuvo algo más de $11.6$ millones de votos, casi todos por el Sí, pero no
+    alcanzó el umbral, que era de unos $12.1$ millones; por eso sus preguntas no se volvieron obligatorias.
+  \item Participar no garantiza ganar. En un cabildo abierto la autoridad debe escuchar y responder, pero no está obligada a
+    hacer lo que se propone.
+  \item No confunda la consulta popular con la \emph{consulta previa}: la primera es un mecanismo de votación para toda la
+    ciudadanía; la segunda, un derecho de los grupos étnicos a ser consultados antes de una medida que los afecta.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Los electores de un departamento están inconformes con el desempeño de un senador que eligieron y quieren que deje el cargo
+antes de terminar su periodo. ¿Qué es correcto afirmar?
+\par\vspace{2mm}
+\opc{A}{Pueden pedir al Consejo de Estado la pérdida de investidura, pero solo si el senador incurrió en alguna de las causales
+  que fija la Constitución.}
+\opc{B}{Pueden promover su revocatoria del mandato reuniendo las firmas necesarias.}
+\opc{C}{Pueden convocar un cabildo abierto para que la asamblea lo retire.}
+\opc{D}{Pueden hacer una consulta popular departamental para decidir si sigue en el cargo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Cualquier ciudadano puede pedir la pérdida de investidura de un congresista, pero es
+  una sanción por faltas precisas (como la indebida destinación de dineros públicos), no por un mal desempeño. Si solo se trata
+  de inconformidad, la herramienta es no reelegirlo.}
+\trampa{zcoral}{\textbf{B}: la revocatoria solo procede contra gobernadores y alcaldes.}
+\trampa{zcoral}{\textbf{C}: el cabildo sirve para deliberar; además, la asamblea departamental no tiene poder sobre un senador.}
+\trampa{zcoral}{\textbf{D}: una consulta departamental solo puede tratar asuntos de la competencia del departamento.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga qué mecanismo de participación se describe.}
+\begin{probs}
+  \item El Presidente convoca a los ciudadanos para que respalden o rechacen una decisión de su gobierno. \res{Plebiscito.}
+  \item Los ciudadanos votan si aprueban un proyecto de ordenanza departamental. \res{Referendo (aprobatorio).}
+  \item Un alcalde pregunta a los habitantes si están de acuerdo con prohibir el tránsito de camiones por el centro. \res{Consulta popular municipal.}
+  \item Una junta administradora local reúne a los habitantes de la comuna para discutir el plan de seguridad. \res{Cabildo abierto.}
+  \item Un grupo de ciudadanos presenta al concejo un proyecto de acuerdo con las firmas necesarias. \res{Iniciativa popular normativa.}
+  \item Los habitantes de un departamento votan si el gobernador debe dejar el cargo. \res{Revocatoria del mandato.}
+\end{probs}
+\grupo{En los problemas 7 a 11 calcule.}
+\begin{probs}
+  \item Un municipio tiene $45\,000$ personas en el censo. ¿Cuántas deben votar, como mínimo, para que una consulta popular sea válida? \res{$45\,000 \div 3 = 15\,000$.}
+  \item En una consulta de un municipio con $36\,000$ en el censo votan $12\,500$ personas, todos los votos válidos, y el Sí obtiene $6\,200$. ¿La decisión obliga? Explique.
+  \item Un alcalde fue elegido con $9\,800$ votos. ¿Cuántos apoyos necesita una solicitud de revocatoria? \res{$0.30 \cdot 9\,800 = 2\,940$.}
+  \item En la elección de ese alcalde hubo $25\,000$ votos válidos. ¿Cuántas personas deben participar, como mínimo, en la votación de revocatoria?
+  \item En una primera vuelta presidencial hay $20\,000\,000$ de votos válidos. ¿Cuántos votos necesita un candidato para ganar sin segunda vuelta? \res{Más de $10\,000\,000$: la mitad más uno, $10\,000\,001$.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Puerto Arena decide}{Noticia original para este libro; el municipio es imaginario}
+Por primera vez en su historia, los habitantes de Puerto Arena fueron a las urnas no para elegir a una persona sino para
+responder una pregunta: «¿Está usted de acuerdo con que el centro histórico sea peatonal los domingos?». El municipio tiene
+$27\,000$ personas inscritas en el censo electoral. Votaron $9\,450$: el Sí obtuvo $6\,300$ votos, el No $3\,000$ y hubo
+$150$ votos nulos.\linelabel{icfscparticipacionArena}
+
+La consulta había sido convocada por el alcalde, con el concepto favorable del concejo. Los comerciantes de la plaza
+estaban divididos: unos esperaban más clientes a pie; otros temían perder a quienes llegan en carro. En los meses anteriores
+el concejo organizó un cabildo abierto en el que hablaron vendedores, vecinos y conductores de taxi.
+
+Al día siguiente, un grupo inconforme con el resultado anunció que recogería firmas para revocar al alcalde, que se posesionó
+hace siete meses. «Lo que se decidió en las urnas se cumple», respondió el alcalde, «y la ley dice cuándo puede pedirse una
+revocatoria».
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 12 a 16 use la noticia «Puerto Arena decide».}
+\begin{probs}
+  \item ¿Qué mecanismo se usó? ¿Es democracia representativa o participativa? \res{Una consulta popular municipal: democracia participativa, porque los ciudadanos deciden directamente.}
+  \item Calcule el umbral de participación y diga si se alcanzó.
+  \item Los votos nulos no son válidos. ¿Cuántos votos válidos hubo, y obtuvo el Sí la mitad más uno? \res{$6\,300 + 3\,000 = 9\,300$ válidos; la mitad más uno es $4\,651$ y el Sí tuvo $6\,300$: sí.}
+  \item ¿Qué papel cumplió el cabildo abierto? ¿Decidió algo?
+  \item ¿Puede prosperar ahora la revocatoria que anuncia el grupo inconforme? Explique. \res{No: el alcalde lleva siete meses y la revocatoria no puede pedirse antes de doce meses desde la posesión.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un colectivo quiere que el Congreso discuta un proyecto de ley que sus miembros redactaron. El mecanismo adecuado es
+    \abcd{la iniciativa popular legislativa}{el plebiscito}{la revocatoria del mandato}{el cabildo abierto}
+    \res{A. Los ciudadanos presentan un proyecto propio para que la corporación lo tramite.}
+  \item En una consulta popular el Sí obtuvo el $90\,\%$ de los votos, pero la decisión no fue obligatoria. La explicación más
+    probable es que
+    \icfscparticipacionOpc{la consulta no alcanzó el umbral de participación.}{el alcalde no estuvo de acuerdo con el resultado.}{el No obtuvo más votos nulos.}{las consultas nunca son obligatorias.}
+  \item La diferencia principal entre un cabildo abierto y una consulta popular es que en el cabildo
+    \icfscparticipacionOpc{se vota con tarjetón.}{los ciudadanos deliberan con la corporación, pero no toman la decisión.}{solo participan los concejales.}{se puede revocar al alcalde.}
+    \res{B. El cabildo es un espacio para discutir; la consulta, para decidir votando.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué cree que la revocatoria no puede pedirse en el primer año ni en el último del periodo?
+    \res{En el primero, el mandatario apenas empieza a ejecutar su programa y no hay con qué evaluarlo; en el último, la próxima elección ya permite cambiarlo.}
+  \item Algunos proponen bajar los umbrales de participación. Dé un argumento a favor y uno en contra.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Organismos de control}
+\begin{entrada}
+\begin{repaso}
+  \item Ramas del poder y órganos autónomos (sección 1.1).
+  \item El derecho de petición (sección 1.2).
+  \item Mecanismos de participación ciudadana (sección 2.1).
+\end{repaso}
+\introduccion Un departamento compra doce ambulancias para sus hospitales rurales. Se pagan completas, pero solo llegan ocho.
+Alguien tiene que devolver el dinero; alguien firmó recibos que no debía firmar; quizá alguien se quedó con la diferencia. Son
+tres preguntas distintas, y en Colombia cada una tiene su entidad. Esta sección responde:
+\begin{center}\itshape Cuando algo sale mal con lo público, ¿quién pregunta qué?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.2 de Sociales. En la app pintas cada pregunta con la entidad que la responde; aquí están las funciones
+exactas de cada organismo, las tres responsabilidades, el control social y la ley de transparencia.}
+
+\tema{Lo público se vigila} El dinero público sale sobre todo de los impuestos que pagan las personas y las empresas, y de
+recursos que son de todos, como las regalías. Quien lo administra no es su dueño: lo maneja en nombre de otros. Por eso debe
+\emph{rendir cuentas}, es decir, explicar qué hizo con él y responder si lo hizo mal.
+
+\begin{definicion}{Control del poder público}
+El \textbf{control} es la vigilancia que se ejerce sobre quienes manejan recursos o funciones públicas. Según qué se vigila y
+quién lo hace, se distingue el control \textbf{fiscal} (el dinero y los bienes públicos), el \textbf{disciplinario} (la
+conducta de los servidores públicos), el \textbf{penal} (los delitos), el \textbf{político} (que ejercen el Congreso, las
+asambleas y los concejos sobre los gobiernos) y el \textbf{social} (que ejerce la ciudadanía).
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    p/.style={draw=#1,fill=#1!14,line width=.55pt,font=\zsf\scriptsize\bfseries,text=#1!80!black,align=center,text width=26mm,minimum height=8mm,inner sep=1mm},
+    d/.style={font=\zsf\tiny,text=ztinta,align=center,text width=28mm,anchor=north}]
+  \node[draw=znoche,fill=znoche!8,line width=.6pt,font=\zsf\scriptsize\bfseries,text=znoche,minimum width=60mm,minimum height=7mm] (F) at (63,30) {Una falta con lo público};
+  \foreach \x/\c/\q/\e/\r/\n in {
+      15/zverde/{¿Se perdió dinero\\público?}/{Contraloría}/{Responsabilidad fiscal: devolver el dinero (resarcir el daño).}/A,
+      47/zambar/{¿El servidor\\cumplió sus deberes?}/{Procuraduría\\(o personería)}/{Responsabilidad disciplinaria: amonestación, multa, suspensión o destitución e inhabilidad.}/B,
+      79/zcoral/{¿Hubo un\\delito?}/{Fiscalía\\y jueces}/{Responsabilidad penal: el juez decide si condena (multa o prisión).}/C,
+      111/zviol/{¿Se violaron\\derechos?}/{Defensoría\\(y personería)}/{Orienta, acompaña y alerta; no sanciona.}/D}{%
+    \node[font=\zsf\tiny\bfseries,text=\c!80!black,align=center] (Q\n) at (\x,19) {\q};
+    \draw[zgris,line width=.4pt] (F.south) -- ++(0,-3) -| (Q\n.north);
+    \node[p=\c] (E\n) at (\x,9) {\e};
+    \node[d] at (\x,4) {\r};}
+\end{tikzpicture}}{Una misma falta abre preguntas distintas, y cada pregunta tiene su entidad. La Fiscalía no es un órgano de
+control: forma parte de la rama judicial.}
+
+\tema{La Contraloría} La Contraloría General de la República ejerce el \textbf{control fiscal}: vigila la gestión de la
+administración y de los particulares que manejan fondos o bienes de la Nación. En los departamentos, distritos y algunos
+municipios hay contralorías territoriales con la misma tarea en su nivel. Al Contralor General lo elige el Congreso en pleno.
+
+\begin{definicion}{Responsabilidad fiscal}
+La \textbf{responsabilidad fiscal} es la obligación de reparar el daño causado al patrimonio público por una gestión fiscal
+irregular. La Contraloría la establece en un proceso y ordena \textbf{resarcir} ese daño: devolver el dinero perdido. Quien es
+declarado responsable y no paga queda en un registro público de responsables fiscales, que le impide contratar con el Estado y
+ocupar cargos públicos hasta que pague.
+\end{definicion}
+
+\begin{ejemplo}{Un puente que costó el doble}
+Una gobernación paga \$4\,000 millones por un puente peatonal que, según los estudios de precios del mercado, costaba
+\$2\,500 millones. ¿Qué puede establecer la Contraloría y qué no?
+
+\solucion Puede establecer si hubo un \emph{daño patrimonial} (aquí, en principio, $4\,000 - 2\,500 = 1\,500$ millones pagados
+de más) y quiénes, por su gestión, deben resarcirlo. No le corresponde decidir si alguien cometió un delito (eso es de la
+Fiscalía y los jueces) ni sancionar disciplinariamente al funcionario (eso es de la Procuraduría). Si en el proceso encuentra
+indicios de un delito o de una falta disciplinaria, debe ponerlos en conocimiento de esas entidades. \fin
+\end{ejemplo}
+
+¿Y quién vigila a la Contraloría? La Constitución creó la Auditoría General de la República para ejercer la vigilancia de la
+gestión fiscal de las contralorías.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    b/.style={draw=#1,fill=#1!14,line width=.5pt,font=\zsf\tiny,text=ztinta,align=center,text width=17mm,inner sep=1mm}]
+  \node[draw=zambar,fill=zambar!20,line width=.6pt,font=\zsf\tiny\bfseries,text=zambar!80!black,align=center,text width=36mm,inner sep=1.2mm] (M) at (20,40) {Ministerio Público\\dirigido por el Procurador General};
+  \node[b=zambar] (P) at (10,24) {\textbf{Procuraduría}\\conducta de los servidores};
+  \node[b=zverde] (D) at (30,24) {\textbf{Defensoría}\\derechos humanos};
+  \node[b=zviol,text width=36mm] (Pe) at (20,8) {\textbf{Personerías municipales}\\derechos y conducta, en el municipio};
+  \draw[zgris,line width=.4pt] (M.south) -- ++(0,-3) -| (P.north) (M.south) -- ++(0,-3) -| (D.north);
+  \draw[zgris,line width=.4pt,dashed] (P.south) -- (Pe.north -| P.south) (D.south) -- (Pe.north -| D.south);
+\end{tikzpicture}}{El Ministerio Público. La Contraloría es el otro órgano de control y no forma parte de él.}
+
+\tema{El Ministerio Público} El otro órgano de control es el Ministerio Público (figura 2.2.2). Lo dirige el Procurador General
+de la Nación, a quien elige el Senado de una terna. Tiene tres piezas.
+
+\begin{definicion}{Procuraduría, Defensoría y personerías}
+\begin{itemize}[leftmargin=5mm,itemsep=1.5pt,topsep=2pt]
+  \item La \textbf{Procuraduría General de la Nación} vigila la \textbf{conducta oficial} de quienes desempeñan funciones
+    públicas y ejerce el \textbf{poder disciplinario}: investiga y sanciona las faltas con amonestación, multa, suspensión o
+    destitución e inhabilidad. También interviene en procesos judiciales para defender el orden jurídico, el patrimonio público
+    y los derechos fundamentales.
+  \item La \textbf{Defensoría del Pueblo} promueve, divulga y defiende los \textbf{derechos humanos}: orienta a las personas,
+    puede presentar tutelas y habeas corpus, emite alertas tempranas sobre riesgos para la población y presta defensa pública a
+    quien no puede pagar un abogado. \textbf{No sanciona}.
+  \item Las \textbf{personerías} cumplen en cada municipio funciones de Ministerio Público: atienden quejas, orientan a los
+    habitantes en la defensa de sus derechos y vigilan la conducta de los empleados municipales. Al personero lo elige el
+    concejo.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{¿A quién acudir?}
+Diga qué entidad corresponde. (a) Una comunidad rural recibe amenazas de un grupo armado y teme un desplazamiento. (b) Un
+funcionario de un ministerio deja vencer a propósito los plazos de unos trámites para favorecer a un conocido. (c) Una mujer
+de un municipio pequeño no sabe cómo reclamar ante la alcaldía que le niega un subsidio al que cree tener derecho.
+
+\solucion (a) \emph{Defensoría del Pueblo}: hay un riesgo para los derechos humanos de una población, y la Defensoría puede
+emitir una alerta temprana para que las autoridades actúen. (b) \emph{Procuraduría}: se cuestiona la conducta de un servidor
+público en el ejercicio de sus funciones. (c) \emph{Personería municipal}: es el Ministerio Público más cercano y su tarea es
+orientar a los habitantes en la defensa de sus derechos. En ningún caso la entidad «castiga» a quien causa el problema solo por
+recibir la queja: investiga, orienta o alerta según su función. \fin
+\end{ejemplo}
+
+\tema{Una falta, varios procesos} La palabra clave de cada entidad es una pregunta distinta, y por eso una sola conducta puede
+abrir varios procesos a la vez.
+
+\begin{propiedad}{Responsabilidades independientes}
+Una misma conducta puede generar al mismo tiempo \textbf{responsabilidad fiscal} (¿hay que devolver dinero?),
+\textbf{disciplinaria} (¿el servidor faltó a sus deberes?) y \textbf{penal} (¿cometió un delito?). Cada proceso protege algo
+distinto y lo adelanta una autoridad distinta, así que el resultado de uno no reemplaza a los otros.
+\end{propiedad}
+
+\begin{ejemplo}{El tesorero}
+El tesorero de un municipio transfiere $\$300$ millones del presupuesto a una cuenta propia. Describa los procesos que pueden
+abrirse.
+
+\solucion
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{24mm}p{26mm}p{58mm}@{}}\toprule
+Pregunta & Quién & Qué puede resultar \\ \midrule
+¿Se perdió dinero? & Contraloría & que deba devolver los $\$300$ millones \\
+¿Faltó a sus deberes? & Procuraduría o personería & destitución e inhabilidad para cargos públicos \\
+¿Cometió un delito? & Fiscalía, luego un juez & la Fiscalía investiga y acusa (por ejemplo, por peculado); el juez decide si condena \\ \bottomrule
+\end{tabular}\end{center}
+Que lo destituyan no lo libra de devolver el dinero, y devolverlo no borra el posible delito. Mientras no haya fallo, además,
+rige la presunción de inocencia: abrir una investigación no es declarar culpable a nadie. \fin
+\end{ejemplo}
+
+\tema{La ciudadanía también vigila} El control social es el que ejercen las personas y las organizaciones. Para ejercerlo hacen
+falta información y herramientas.
+
+\begin{definicion}{Veeduría ciudadana}
+Una \textbf{veeduría ciudadana} es un mecanismo de representación de los ciudadanos o de las organizaciones comunitarias que
+les permite vigilar la gestión pública (Ley 850 de 2003). Puede pedir información, revisar contratos y obras, asistir a
+audiencias y presentar denuncias ante las autoridades competentes. \textbf{No sanciona} ni suspende obras: para eso están los
+organismos de control y los jueces.
+\end{definicion}
+
+\begin{ejemplo}{Lo que una veeduría puede y no puede hacer}
+Una veeduría juvenil vigila la construcción de un polideportivo. ¿Cuáles de estas acciones puede realizar? (a) Consultar el
+contrato en el sistema electrónico de contratación pública. (b) Presentar un derecho de petición para conocer los informes del
+interventor. (c) Ordenar que se suspenda la obra. (d) Denunciar ante la Contraloría y la Procuraduría las irregularidades que
+encuentre. (e) Multar al contratista.
+
+\solucion Puede hacer (a), (b) y (d): son formas de pedir información, mirar y denunciar. No puede hacer (c) ni (e), porque
+suspender una obra o multar son decisiones de autoridades públicas. La Ley 1712 de 2014, de transparencia y acceso a la
+información pública, obliga a las entidades a publicar información sobre su gestión y sus contratos, lo que facilita mucho el
+trabajo de una veeduría. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo identificar la entidad en un caso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque la palabra clave: dinero o patrimonio (Contraloría), conducta o deberes del funcionario (Procuraduría o
+    personería), delito (Fiscalía), derechos humanos u orientación (Defensoría o personería).
+  \item Mire el nivel: en el municipio, la personería es la cara más cercana del Ministerio Público.
+  \item Si una opción dice que la entidad «condena», «encarcela» o «multa al contratista», compruebe que esa sea de verdad su
+    función.
+  \item Recuerde que puede haber varias respuestas verdaderas a la vez, porque una falta abre varios procesos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La Fiscalía investiga delitos, pero no es un órgano de control: pertenece a la rama judicial. Y no condena: acusa ante
+    un juez, que es quien decide.
+  \item Cuando el investigado es un funcionario de elección popular, las reglas sobre las sanciones disciplinarias más graves
+    tienen particularidades y han cambiado en los últimos años, con intervención de los jueces. Por eso los ejemplos de esta
+    sección usan funcionarios nombrados.
+  \item Hay discusión sobre la eficacia del control. Unos señalan que tantas entidades pueden duplicar esfuerzos y demorar las
+    obras; otros, que cada una cumple una función distinta y que sin ellas la corrupción tendría menos frenos. Los dos
+    argumentos pueden aparecer en el examen.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una comunidad indígena denuncia que un grupo armado está reclutando jóvenes en su territorio y teme por la vida de sus
+líderes. La entidad del Estado que puede emitir una alerta temprana para que las autoridades actúen es
+\par\vspace{2mm}
+\opc{A}{la Defensoría del Pueblo, porque promueve y defiende los derechos humanos.}
+\opc{B}{la Contraloría, porque vigila los recursos destinados a la seguridad.}
+\opc{C}{la Procuraduría, porque investiga la conducta de los grupos armados.}
+\opc{D}{la Registraduría, porque lleva el registro de los habitantes del territorio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El riesgo es para los derechos humanos de una población, y las alertas tempranas son
+  una función de la Defensoría.}
+\trampa{zcoral}{\textbf{B} cambia la pregunta: aquí no se discute cómo se gastó un dinero.}
+\trampa{zcoral}{\textbf{C} confunde a quién vigila la Procuraduría: la conducta de los servidores públicos, no la de los grupos
+  armados (los delitos de estos los investiga la Fiscalía).}
+\trampa{zcoral}{\textbf{D} es un órgano electoral y de registro civil; no tiene esa función.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga qué entidad responde la pregunta.}
+\begin{probs}
+  \item ¿Hubo un daño al patrimonio público en la compra de unos computadores? \res{La Contraloría.}
+  \item ¿El secretario de un ministerio incumplió sus deberes al no contestar las solicitudes a su cargo?
+  \item ¿El contratista que cobró por una obra inexistente cometió un delito? \res{La Fiscalía investiga y acusa; un juez decide.}
+  \item ¿Cómo puede una persona desplazada que acaba de llegar a una ciudad reclamar sus derechos?
+  \item ¿Las contralorías gestionan bien los recursos que manejan? \res{La Auditoría General de la República.}
+  \item ¿Un empleado de la alcaldía de un municipio pequeño maltrata a quienes atiende?
+\end{probs}
+\grupo{En los problemas 7 a 10 diga si la veeduría puede hacerlo o si le corresponde a una entidad del Estado.}
+\begin{probs}
+  \item Pedir copia del contrato de una obra. \res{La veeduría puede.}
+  \item Destituir al supervisor de la obra.
+  \item Comparar lo que se pagó con lo que se construyó. \res{La veeduría puede.}
+  \item Ordenar al contratista que devuelva dinero.
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{La biblioteca que se pagó dos veces}{Noticia original para este libro; los nombres son imaginarios}
+En el municipio de La Cumbre, una veeduría formada por estudiantes del colegio departamental decidió seguir la construcción
+de la nueva biblioteca. Consultaron el contrato en el sistema electrónico de contratación pública y, con un derecho de
+petición, obtuvieron las actas de pago. Allí encontraron que la cubierta del edificio se había pagado dos veces, en dos
+actas distintas, por un total de $\$180$ millones de más.\linelabel{icfscparticipacionBiblio}
+
+La veeduría llevó su informe a tres entidades. La contraloría departamental abrió un proceso para establecer el daño y quién
+debe resarcirlo. La personería investiga a la funcionaria de la alcaldía que firmó las dos actas sin revisarlas. Y la Fiscalía
+recibió una denuncia contra el contratista por cobrar dos veces el mismo trabajo.
+
+«No queremos ver a nadie en la cárcel antes de tiempo», dijo una de las estudiantes. «Queremos que el dinero vuelva y que la
+biblioteca se termine». La alcaldía respondió que colaborará con las investigaciones y que la obra seguirá.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 11 a 15 use la noticia «La biblioteca que se pagó dos veces».}
+\begin{probs}
+  \item ¿Qué herramientas usó la veeduría para conseguir la información? \res{La consulta del sistema electrónico de contratación pública y un derecho de petición.}
+  \item ¿Por qué la personería, y no la Contraloría, investiga a la funcionaria que firmó las actas?
+  \item ¿Qué pregunta responde cada una de las tres entidades? \res{Contraloría: si hubo daño al patrimonio y quién lo resarce; personería: si la funcionaria faltó a sus deberes; Fiscalía: si el contratista cometió un delito.}
+  \item ¿Qué quiere decir la estudiante con «antes de tiempo»? Relaciónelo con la presunción de inocencia.
+  \item Si la personería destituye a la funcionaria, ¿se cierra el proceso de la Contraloría? Explique. \res{No: son responsabilidades independientes; la destitución no repara el daño al patrimonio.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item A un funcionario lo sancionó la Procuraduría por firmar un contrato sin los estudios previos que exige la ley. Sobre ese
+    mismo hecho, es correcto afirmar que
+    \icfscparticipacionOpc{ya no puede ser investigado por nadie más.}{la Fiscalía puede investigar si además cometió un delito.}{la Contraloría debe archivar su proceso.}{la sanción disciplinaria equivale a una condena penal.}
+    \res{B. Disciplina y delito son preguntas distintas que responden entidades distintas.}
+  \item La Fiscalía General de la Nación
+    \icfscparticipacionOpc{es un órgano de control, como la Procuraduría.}{condena a los responsables de delitos.}{forma parte de la rama judicial y acusa ante los jueces.}{vigila la gestión fiscal de los municipios.}
+  \item Una veeduría ciudadana descubre sobrecostos en un contrato. Lo que corresponde a la veeduría es
+    \icfscparticipacionOpc{suspender el contrato.}{multar al contratista.}{denunciar ante las autoridades competentes.}{destituir al funcionario.}
+    \res{C. La veeduría vigila y denuncia; sancionar es de las entidades del Estado.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el Procurador y el Contralor no los nombra el Presidente? \res{Porque vigilan al gobierno: si dependieran de él, podrían perder independencia frente a quien deben controlar.}
+  \item ¿Qué ventajas y qué riesgos tiene que tantas entidades distintas vigilen una misma obra?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Reformar la Constitución}
+\begin{entrada}
+\begin{repaso}
+  \item La Constitución como «norma de normas» (sección 1.1).
+  \item La acción pública de inconstitucionalidad (sección 1.2).
+  \item Umbrales de participación (sección 2.1).
+\end{repaso}
+\introduccion Una asamblea departamental aprueba una ordenanza que contradice una ley. Un decreto del gobierno va más allá de
+lo que dice la ley que debía reglamentar. Un grupo en el Congreso quiere cambiar un artículo de la Constitución con una sola
+votación. Las tres situaciones tienen la misma raíz: las normas no valen todas lo mismo, y la de más arriba solo se cambia por
+caminos exigentes. Esta sección responde:
+\begin{center}\itshape ¿Qué norma manda sobre cuál, y cómo se cambia la que manda sobre todas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.3 de Sociales. En la app ordenas los pasos de una reforma y distingues sus caminos; aquí están la pirámide
+de normas, los requisitos de cada camino con sus números y los límites que fija la Corte.}
+
+\tema{La jerarquía de las normas} Las normas de un país forman una pirámide: cada una debe respetar a las que están más
+arriba. En la cima está la Constitución (figura 2.3.1).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\w/\t/\c in {0/40/{Acuerdos (concejo) y decretos del alcalde}/zgris,1/34/{Ordenanzas (asamblea) y decretos del gobernador}/zgris,
+      2/28/{Decretos reglamentarios}/zambar,3/22/{Leyes y decretos con fuerza de ley}/zverde,4/16/{Constitución y bloque de constitucionalidad}/zcoral}{%
+    \fill[\c!18] (20-\w/2,\i*9) rectangle (20+\w/2,\i*9+8); \draw[\c,line width=.5pt] (20-\w/2,\i*9) rectangle (20+\w/2,\i*9+8);
+    \node[font=\zsf\tiny,text=ztinta,align=center,text width=(\w-1)*1mm] at (20,\i*9+4) {\t};}
+\end{tikzpicture}}{La pirámide de normas, simplificada. Cada escalón debe respetar a los de arriba.}
+
+\begin{definicion}{Jerarquía normativa}
+La \textbf{jerarquía normativa} es el orden de importancia de las normas. Una norma inferior no puede contradecir a una
+superior; si lo hace, debe dejar de aplicarse o ser anulada. En Colombia el orden es, en términos generales: la Constitución
+(junto con los tratados de derechos humanos que forman el \emph{bloque de constitucionalidad}), las leyes, los decretos que las
+reglamentan, y las normas de los departamentos (ordenanzas) y de los municipios (acuerdos).
+\end{definicion}
+
+Dentro de las leyes también hay diferencias. Las \textbf{leyes estatutarias} regulan, entre otros temas, los derechos
+fundamentales y sus mecanismos de protección, la administración de justicia, los partidos y los mecanismos de participación;
+necesitan la mayoría absoluta de cada cámara, deben aprobarse en una sola legislatura y la Corte Constitucional las revisa antes
+de que entren a regir. Las \textbf{leyes orgánicas} organizan la propia actividad legislativa (el reglamento del Congreso, el
+presupuesto). Las \textbf{ordinarias} son las demás.
+
+\begin{ejemplo}{¿Cuál norma se aplica?}
+(a) Un acuerdo municipal establece que en el municipio solo pueden ser contratadas personas nacidas allí. (b) Un decreto
+reglamentario dice que un beneficio creado por una ley para «estudiantes de colegios públicos» solo vale para los de grado
+once. ¿Qué pasa con cada norma?
+
+\solucion (a) El acuerdo choca con la igualdad que garantiza la Constitución: discrimina por el lugar de nacimiento. Por la
+jerarquía, prevalece la Constitución; el acuerdo puede ser anulado por la jurisdicción contencioso administrativa y, mientras
+tanto, las autoridades deben inaplicarlo en los casos concretos (\emph{excepción de inconstitucionalidad}). (b) Un decreto
+reglamentario sirve para aplicar la ley, no para recortarla: si la ley no hablaba de grados, el decreto la está contradiciendo y
+puede ser anulado por el Consejo de Estado. En los dos casos la norma inferior cede ante la superior. \fin
+\end{ejemplo}
+
+\tema{Constituciones rígidas} Si la Constitución pudiera cambiarse como una ley cualquiera, la mayoría de turno podría
+acomodarla a su favor y la «norma de normas» dejaría de proteger a quien hoy es minoría. Por eso la colombiana es
+\textbf{rígida}: reformarla exige más que hacer una ley.
+
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{28mm}p{42mm}p{44mm}@{}}\toprule
+ & Ley ordinaria & Acto legislativo (reforma) \\ \midrule
+Debates & cuatro: comisión y plenaria de cada cámara & ocho: los cuatro, repetidos en dos periodos \\
+Tiempo & puede aprobarse en un periodo & dos periodos ordinarios y consecutivos \\
+Mayoría & la de los asistentes, por regla general & en el segundo periodo, la mayoría de los miembros de cada cámara \\
+Control de la Corte & por demanda, de fondo y de forma & por demanda, solo por vicios de trámite \\ \bottomrule
+\end{tabular}\end{center}
+
+\tema{Tres caminos} El artículo 374 dice: «La Constitución Política podrá ser reformada por el Congreso, por una Asamblea
+Constituyente o por el pueblo mediante referendo».
+
+\begin{definicion}{Los tres caminos de reforma}
+\begin{itemize}[leftmargin=5mm,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Acto legislativo} (artículo 375): lo tramita el Congreso. Pueden proponerlo el Gobierno, diez congresistas, el
+    $20\,\%$ de los concejales o de los diputados, o ciudadanos en número de al menos el $5\,\%$ del censo electoral. Se
+    tramita en dos periodos ordinarios y consecutivos: en el primero se aprueba por la mayoría de los asistentes y en el
+    segundo por la mayoría de los miembros de cada cámara.
+  \item \textbf{Referendo constitucional} (artículo 378): por iniciativa del Gobierno o de los ciudadanos, el Congreso aprueba
+    una ley que somete a votación un texto de reforma; la Corte Constitucional revisa esa ley antes de la votación. La reforma
+    se aprueba si el Sí obtiene más de la mitad de los votos y si votan más de la cuarta parte de los integrantes del censo.
+  \item \textbf{Asamblea Constituyente} (artículo 376): el Congreso, por ley aprobada por la mayoría de los miembros de cada
+    cámara, pregunta al pueblo si la convoca, con qué competencia, periodo y composición. Se convoca si lo aprueba al menos
+    una tercera parte del censo; sus miembros se eligen después por voto directo, y mientras ella funciona el Congreso no
+    puede reformar la Constitución.
+\end{itemize}
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    s/.style={draw=#1,fill=#1!14,line width=.5pt,font=\zsf\tiny,text=ztinta,align=center,text width=21mm,minimum height=9mm,inner sep=.8mm},
+    t/.style={font=\zsf\scriptsize\bfseries,text=#1!80!black,anchor=east,align=right},
+    a/.style={-{Stealth[length=1.3mm]},line width=.45pt,zgris}]
+  \node[t=zcoral] at (20,30) {Acto\\legislativo};
+  \node[s=zcoral] (a1) at (33,30) {primer periodo:\\cuatro debates};
+  \node[s=zcoral] (a2) at (57,30) {el Gobierno\\publica el texto};
+  \node[s=zcoral] (a3) at (81,30) {segundo periodo:\\cuatro debates};
+  \node[s=zcoral] (a4) at (105,30) {posible demanda:\\la Corte revisa el trámite};
+  \node[t=zambar] at (20,17) {Referendo};
+  \node[s=zambar] (b1) at (33,17) {texto del Gobierno\\o de ciudadanos};
+  \node[s=zambar] (b2) at (57,17) {ley del Congreso\\que convoca};
+  \node[s=zambar] (b3) at (81,17) {la Corte revisa\\esa ley};
+  \node[s=zambar] (b4) at (105,17) {votación: umbral\\de $\tfrac14$ del censo};
+  \node[t=zverde] at (20,4) {Asamblea\\Constituyente};
+  \node[s=zverde] (c1) at (33,4) {ley del Congreso\\que pregunta};
+  \node[s=zverde] (c2) at (57,4) {la Corte revisa\\esa ley};
+  \node[s=zverde] (c3) at (81,4) {el pueblo la convoca:\\$\tfrac13$ del censo};
+  \node[s=zverde] (c4) at (105,4) {elección de sus\\miembros};
+  \foreach \r in {a,b,c}{\foreach \i/\j in {1/2,2/3,3/4}{\draw[a] (\r\i) -- (\r\j);}}
+\end{tikzpicture}}{Los tres caminos para reformar la Constitución de 1991, simplificados.}
+
+\begin{ejemplo}{¿Cuántas firmas y cuántos votos?}
+Suponga un censo electoral de $40\,000\,000$ de personas. (a) ¿Cuántos ciudadanos deben respaldar un proyecto de acto
+legislativo de origen popular? (b) En un referendo constitucional votan $10\,800\,000$ personas y un artículo obtiene
+$5\,600\,000$ votos por el Sí. ¿Se aprueba? (c) En la votación para convocar una Asamblea Constituyente el Sí obtiene
+$12\,900\,000$ votos. ¿Queda convocada?
+
+\solucion (a) El $5\,\%$ del censo: $0.05 \cdot 40\,000\,000 = 2\,000\,000$ de ciudadanos.
+
+(b) Participación: la cuarta parte del censo es $10\,000\,000$ y votaron $10\,800\,000$, más que eso. Mayoría: la mitad de
+los votantes es $5\,400\,000$ y el Sí tiene $5\,600\,000$, más que la mitad. \emph{Se aprueba}.
+
+(c) Un tercio del censo es $40\,000\,000 \div 3 \approx 13\,333\,333$. Como $12\,900\,000$ es menos, \emph{no queda
+convocada}, aunque esos votos hayan sido la mayoría de los que se depositaron. Aquí la regla no mira la participación sino
+cuántos votos por el Sí hay frente al censo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El calendario de un acto legislativo}
+El Congreso sesiona en dos periodos ordinarios por año: del 20 de julio al 16 de diciembre y del 16 de marzo al 20 de junio.
+Un proyecto de acto legislativo se presenta en agosto. ¿Puede quedar aprobado antes de Navidad?
+
+\solucion No. Debe tramitarse en dos periodos ordinarios y consecutivos. Si aprueba sus cuatro primeros debates antes del 16 de
+diciembre, el segundo periodo empieza el 16 de marzo siguiente, y allí necesita otros cuatro debates con la mayoría de los
+miembros de cada cámara. Lo más pronto que puede terminar es en el periodo que va de marzo a junio. Ese tiempo es parte del
+diseño: entre un periodo y otro el país puede conocer la propuesta y discutirla. \fin
+\end{ejemplo}
+
+\tema{Reformar no es reemplazar} La Corte Constitucional solo puede revisar los actos reformatorios de la Constitución por
+\emph{vicios de procedimiento}, y la demanda debe presentarse dentro del año siguiente a su promulgación. Pero desde la
+sentencia C-551 de 2003 la Corte sostiene que el poder del Congreso para \emph{reformar} no incluye el de \emph{sustituir} la
+Constitución: si una reforma reemplaza uno de sus elementos esenciales por otro opuesto, el Congreso actuó sin competencia, y
+eso es un vicio que la Corte puede declarar.
+
+\begin{propiedad}{Doctrina de la sustitución}
+Un acto legislativo o un referendo pueden modificar cualquier artículo, pero no pueden reemplazar la identidad de la
+Constitución ---por ejemplo, la separación de poderes, el Estado social de derecho o la democracia---. Esa sustitución solo podría
+hacerla el pueblo por medio de una Asamblea Constituyente.
+\end{propiedad}
+
+\begin{ejemplo}{Dos reformas sobre lo mismo}
+En 2004 un acto legislativo permitió la reelección presidencial inmediata por una vez, y la Corte lo declaró ajustado a la
+Constitución. En 2010 la Corte declaró inexequible la ley que convocaba un referendo para permitir una segunda reelección
+consecutiva. Luego, en 2015, otro acto legislativo eliminó la reelección presidencial. ¿Qué muestran estos hechos sobre la
+reforma constitucional?
+
+\solucion Muestran tres cosas. Primera, que la Constitución puede cambiarse, incluso en un tema central, y que puede volver a
+cambiarse en sentido contrario. Segunda, que el camino importa: en 2010 la Corte encontró irregularidades en el trámite y,
+además, consideró que una segunda reelección afectaba el equilibrio entre los poderes, un elemento esencial de la
+Constitución. Tercera, que un mismo tema puede recibir respuestas distintas en momentos distintos; el examen no le pide decidir
+cuál fue la mejor, sino entender qué regla se aplicó en cada caso. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar una propuesta de reforma}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué norma se quiere cambiar? Si es la Constitución, no basta una ley, un decreto ni un acuerdo.
+  \item ¿Por qué camino: acto legislativo, referendo o Asamblea Constituyente? Revise quién puede proponerlo y qué mayorías o
+    umbrales exige.
+  \item ¿Se cumplió el trámite (debates, periodos, revisión de la Corte)?
+  \item ¿La propuesta modifica un artículo o reemplaza un pilar de la Constitución?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La Constitución de 1991 se ha reformado muchas veces por acto legislativo. Para unos, eso muestra que es flexible y se
+    adapta a un país que cambia; para otros, que se reforma con demasiada facilidad y pierde estabilidad.
+  \item Una norma de abajo nunca reforma a la de arriba. Si un concejo aprueba un acuerdo contrario a la Constitución, la
+    Constitución no cambia en ese municipio: el acuerdo es el que no vale.
+  \item No confunda el referendo \emph{constitucional} con la consulta popular: el primero vota un texto de reforma; la segunda,
+    una pregunta general, y no sirve para reformar la Constitución.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un acto legislativo, aprobado con sus ocho debates, elimina la Corte Constitucional y dispone que el Presidente decida en
+última instancia si las leyes se ajustan a la Constitución. Un ciudadano lo demanda. ¿Qué es lo más probable?
+\par\vspace{2mm}
+\opc{A}{Que la Corte examine si la reforma sustituye un elemento esencial de la Constitución, la separación de poderes, para lo
+  cual el Congreso no es competente.}
+\opc{B}{Que la demanda se rechace, porque un acto legislativo que cumplió los debates no puede revisarse.}
+\opc{C}{Que la Corte estudie si la reforma le parece conveniente para el país.}
+\opc{D}{Que el Presidente decida la demanda, como lo dispone la reforma.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Entregar al Presidente el control de las leyes reemplaza un pilar de la
+  Constitución; según la doctrina de la sustitución, eso excede la competencia del Congreso.}
+\trampa{zcoral}{\textbf{B} ignora que la falta de competencia es un vicio que la Corte puede examinar.}
+\trampa{zcoral}{\textbf{C}: la Corte no juzga la conveniencia de una reforma, sino su trámite y la competencia de quien la hizo.}
+\trampa{zcoral}{\textbf{D} supone que la reforma ya rige sin control, justamente lo que está en discusión.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 ordene de mayor a menor jerarquía o diga qué norma prevalece.}
+\begin{probs}
+  \item Un acuerdo municipal, la Constitución y una ley. \res{Constitución, ley, acuerdo municipal.}
+  \item Una ordenanza que contradice una ley. ¿Cuál prevalece?
+  \item Un decreto reglamentario que añade a una ley un requisito que ella no exige. ¿Cuál prevalece? \res{La ley: el decreto reglamentario no puede ir más allá de la ley que reglamenta.}
+  \item Un tratado de derechos humanos ratificado por Colombia frente a una ley ordinaria.
+  \item Una ley que regula el derecho de petición: ¿qué tipo de ley debe ser? \res{Estatutaria, porque regula un derecho fundamental.}
+\end{probs}
+\grupo{En los problemas 6 a 10 diga por qué camino de reforma va cada paso, o calcule.}
+\begin{probs}
+  \item Se requieren ocho debates en dos periodos consecutivos. \res{Acto legislativo.}
+  \item El pueblo decide si convoca un cuerpo elegido para reformar la Constitución.
+  \item La Corte revisa la ley que convoca, y después los ciudadanos votan artículo por artículo. \res{Referendo constitucional.}
+  \item Con un censo de $36\,000\,000$, ¿cuántos votantes hacen falta, como mínimo, para que un referendo constitucional sea válido?
+  \item Con ese mismo censo, ¿cuántos votos por el Sí convocan una Asamblea Constituyente? \res{Al menos un tercio del censo: $12\,000\,000$.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{¿Una constituyente?}{Cartas de lectores originales para este libro}
+\textit{Primera carta.} Señor director: la Constitución que tenemos se ha remendado tantas veces que ya no se reconoce. Cada
+gobierno le cambia algo según le conviene. Una Asamblea Constituyente, elegida por todos, permitiría discutir con calma el país
+que queremos y no a pedazos. En 1991 una asamblea así abrió puertas que estaban cerradas; no veo por qué no pueda pasar otra
+vez.\linelabel{icfscparticipacionCarta}
+
+\textit{Segunda carta.} Señor director: una constituyente no es un remiendo sino una casa nueva, y nadie sabe de antemano quién
+la va a diseñar. Mientras funciona, el Congreso no puede reformar la Constitución, y todo lo que hoy protege a las minorías
+quedaría en discusión. Si hay artículos que funcionan mal, existen caminos para cambiarlos uno por uno, con debates y con
+control de la Corte. Prefiero arreglar lo que falla antes que demolerlo todo.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 11 a 14 use las cartas «¿Una constituyente?».}
+\begin{probs}
+  \item ¿Cuál es la tesis de cada carta? \res{La primera defiende convocar una Asamblea Constituyente; la segunda prefiere reformas puntuales por los caminos existentes.}
+  \item ¿Qué hecho histórico usa la primera carta como argumento?
+  \item ¿Qué regla del artículo 376 usa la segunda carta para advertir un riesgo? \res{Que mientras la Asamblea funciona queda suspendida la facultad del Congreso para reformar la Constitución.}
+  \item Escriba una pregunta que permitiría decidir entre las dos posturas con datos y no solo con opiniones.
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un argumento que apoya que reformar la Constitución sea más difícil que aprobar una ley es que
+    \icfscparticipacionOpc{la Constitución nunca debe cambiar.}{así una mayoría pasajera no puede cambiar las reglas básicas a su favor.}{el Congreso no tiene interés en reformarla.}{las leyes son menos importantes que los decretos.}
+    \res{B. La rigidez protege las reglas básicas y los derechos de quien hoy es minoría.}
+  \item Un concejo aprueba un acuerdo que contradice un artículo de la Constitución. Lo correcto es afirmar que
+    \icfscparticipacionOpc{la Constitución queda reformada en ese municipio.}{el acuerdo vale porque el concejo fue elegido por voto popular.}{el acuerdo es contrario a la Constitución y puede ser anulado.}{el alcalde decide cuál de los dos se aplica.}
+  \item Para convocar una Asamblea Constituyente se necesita que
+    \icfscparticipacionOpc{el Presidente la convoque por decreto.}{el Congreso apruebe una ley y al menos un tercio del censo vote a favor.}{el $5\,\%$ del censo firme una solicitud.}{la Corte Constitucional la proponga.}
+    \res{B. Lo exige el artículo 376.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la Corte puede revisar el trámite de una reforma, pero no su conveniencia? \res{Porque decidir qué conviene es tarea de quienes reforman (Congreso o pueblo); a la Corte le toca garantizar que se siguieron las reglas y que no se sustituyó la Constitución.}
+  \item Dé un argumento a favor y uno en contra de que la Constitución se haya reformado muchas veces desde 1991.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Explique la diferencia entre democracia representativa y participativa con un ejemplo de cada una. \resp{Representativa: elegir a los concejales para que decidan. Participativa: votar una consulta popular sobre un asunto del municipio.}
+  \item ¿A partir de qué edad se ejerce la ciudadanía en Colombia y es obligatorio votar? \resp{Desde los 18 años; votar es un derecho y un deber, pero no es obligatorio.}
+  \item ¿Qué pasa si el voto en blanco obtiene la mayoría de los votos válidos en una elección de gobernador? \resp{La elección se repite una sola vez y los mismos candidatos no pueden presentarse.}
+  \item ¿Qué mecanismo usa el Presidente para que el pueblo apoye o rechace una decisión de su gobierno? \resp{El plebiscito.}
+  \item Un municipio tiene $54\,000$ en el censo. En una consulta votan $18\,300$ y el Sí obtiene $9\,000$ de $18\,000$ votos válidos. ¿La decisión obliga? \resp{No. Se alcanzó el umbral ($18\,000$ votantes), pero la mitad más uno de los válidos es $9\,001$ y el Sí tuvo $9\,000$.}
+  \item ¿A qué cargos se les puede revocar el mandato y cuándo? \resp{Solo a gobernadores y alcaldes, después de doce meses de la posesión y no cuando falte menos de un año para terminar el periodo.}
+  \item ¿Qué diferencia un cabildo abierto de una consulta popular? \resp{En el cabildo se delibera con la corporación; en la consulta se decide votando.}
+  \item ¿Qué pregunta responde la Contraloría y qué puede ordenar? \resp{Si hubo daño al patrimonio público; puede ordenar que se resarza (responsabilidad fiscal).}
+  \item ¿Cuáles son las tres piezas del Ministerio Público? \resp{La Procuraduría, la Defensoría del Pueblo y las personerías municipales.}
+  \item ¿Por qué la Fiscalía no es un órgano de control? \resp{Porque forma parte de la rama judicial; investiga delitos y acusa ante los jueces.}
+  \item Un funcionario destituido por la Procuraduría, ¿puede además ser condenado penalmente? \resp{Sí: la responsabilidad disciplinaria y la penal son independientes.}
+  \item ¿Qué puede hacer una veeduría ciudadana y qué no? \resp{Puede pedir información, vigilar y denunciar; no puede sancionar ni suspender obras.}
+  \item ¿Qué significa que una norma inferior no pueda contradecir a una superior? Dé un ejemplo. \resp{Que si la contradice, cede ante ella; por ejemplo, una ordenanza contraria a una ley no se aplica y puede anularse.}
+  \item ¿Cuántos debates exige un acto legislativo y en cuántos periodos? \resp{Ocho debates, en dos periodos ordinarios y consecutivos.}
+  \item Con un censo de $30\,000\,000$, ¿cuántos votantes necesita un referendo constitucional? \resp{Más de la cuarta parte: más de $7\,500\,000$.}
+  \item ¿Qué es la doctrina de la sustitución? \resp{La idea, sostenida por la Corte desde 2003, de que reformar la Constitución no incluye reemplazar sus elementos esenciales; eso solo podría hacerlo una Asamblea Constituyente.}
+\end{probs}
+\end{problemas}

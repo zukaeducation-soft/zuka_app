@@ -1,0 +1,934 @@
+% Capítulo «Números y sucesiones» (mundo icf-ma-numeros de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+% \icfmanumerosTit: el título de la sección 13.1 no cabe en la franja a 19 pt; solo allí (letra > 15 pt) se dibuja a 16 pt.
+\makeatletter
+\DeclareRobustCommand{\icfmanumerosTit}[1]{{\ifdim\f@size pt>15pt\fontsize{16}{19}\selectfont\fi#1}}
+\makeatother
+\capitulo{Números y\\sucesiones}{%
+  \lista{13.1}{Fracciones, decimales y notación científica}
+  \lista{13.2}{Conjuntos y diagramas}
+  \lista{13.3}{Sucesiones y sus límites}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % recta con fracciones
+    \draw[ztinta,line width=.45pt] (0,36)--(36,36);
+    \foreach \t/\l in {0/0,32/1}{\draw[ztinta,line width=.4pt] (\t,34.8)--(\t,37.2); \node[font=\zsf\scriptsize,text=zgris] at (\t,32.5) {\l};}
+    \foreach \t in {8,16,24}{\draw[ztinta,line width=.3pt] (\t,35.2)--(\t,36.8);}
+    \fill[zcoral] (24,36) circle (1.1); \node[font=\zsf\scriptsize,text=zcoral,anchor=south] at (24,37.5) {$\tfrac34 = 0.75 = 75\,\%$};
+    % dos conjuntos
+    \fill[zazul,opacity=.16] (8,14) circle (10); \fill[zverde,opacity=.18] (20,14) circle (10);
+    \draw[zazul,line width=.6pt] (8,14) circle (10); \draw[zverde,line width=.6pt] (20,14) circle (10);
+    \node[font=\zsf\scriptsize\bfseries,text=zazul] at (2,22) {A}; \node[font=\zsf\scriptsize\bfseries,text=zverde] at (26,22) {B};
+    \node[font=\zsf\scriptsize,text=znoche] at (14,14) {$A \cap B$};
+    % una sucesión que se acerca
+    \foreach \k [evaluate=\k as \h using {32*(1-0.5^\k)}] in {1,...,7}{%
+      \fill[zviol!25] ({42+5.2*\k},0) rectangle ++(3.6,\h); \draw[zviol,line width=.4pt] ({42+5.2*\k},0) rectangle ++(3.6,\h);}
+    \draw[zambar,dashed,line width=.7pt] (45,32)--(84,32); \node[font=\zsf\scriptsize,text=zambar,anchor=south] at (66,33) {se acerca, sin pasar};
+    \draw[ztinta,line width=.4pt] (45,0)--(84,0);
+  \end{tikzpicture}}{%
+  Una misma cantidad puede escribirse de muchas maneras: $\tfrac{3}{4}$ de taza, $0.75$ litros, el $75\,\%$ de la meta. Un virus
+  y una galaxia se miden con el mismo metro, aunque uno tenga ceros detrás de la coma y la otra ceros sin fin a la izquierda. Este
+  capítulo reúne las herramientas para manejar los números sin perderse en su forma.
+
+  Primero repasarás y llevarás más lejos las fracciones, los decimales y la notación científica: cómo pasar de una forma a otra,
+  cómo compararlas y cómo operar sin errores. Después usarás los conjuntos y sus diagramas para contar grupos que se cruzan, que es
+  donde el examen más hace equivocar. Al final estudiarás las sucesiones: listas de números que siguen una regla, cómo saltar a
+  cualquier término, cómo sumar muchos de ellos de un golpe y a qué número se acercan cuando la lista no termina.
+
+  En el examen estas preguntas castigan los descuidos: sumar numeradores y denominadores, contar dos veces a los que están en dos
+  grupos, confundir el lugar de un término con el número de saltos. Por eso cada idea viene con su porqué y con su trampa.}
+
+% =====================================================================
+\seccion{\icfmanumerosTit{Fracciones, decimales y notación científica}}
+\begin{entrada}
+\begin{repaso}
+  \item Tablas de multiplicar y divisibilidad: múltiplos y divisores.
+  \item Potencias: $10^3 = 1\,000$ y $10^{-2} = \tfrac{1}{100} = 0.01$.
+  \item Porcentajes (sección 1.1).
+\end{repaso}
+\introduccion En una misma página de un periódico aparecen tres datos: «$\tfrac{2}{5}$ de los hogares tiene huerta», «la
+probabilidad de lluvia es $0.38$» y «el $41\,\%$ de los jóvenes lee en el celular». Más abajo, un científico dice que un virus
+mide $0.000\,000\,1$~m y que la Vía Láctea mide unos $950\,000\,000\,000\,000\,000\,000$~m. Para comparar esas cantidades, operarlas
+y no perder ningún cero hay que saber pasar de una forma a otra:
+\begin{center}\itshape ¿Cómo se escribe, se compara y se opera un mismo número en sus distintas formas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 13.1 de Matemáticas. En la app partes barras, mueves la coma y comparas formas; aquí están las reglas con su
+porqué, los decimales periódicos, los conjuntos numéricos y muchos más problemas.}
+
+\tema{Qué es una fracción} Una fracción nace de repartir: el entero se parte en pedazos iguales y se toman algunos.
+
+\begin{definicion}{Fracción}
+Si $a$ y $b$ son enteros y $b \neq 0$, la \textbf{fracción} $\dfrac{a}{b}$ es el número que resulta de partir la unidad en $b$
+partes iguales y tomar $a$ de ellas. $b$ es el \textbf{denominador} (en cuántas partes) y $a$ el \textbf{numerador} (cuántas se
+toman). Si $a \geq b$, la fracción vale $1$ o más y se llama \textbf{impropia}.
+\end{definicion}
+
+\begin{propiedad}{Fracciones equivalentes}
+Si el numerador y el denominador se multiplican o se dividen por el mismo número distinto de cero, la fracción no cambia:
+$\dfrac{a}{b} = \dfrac{a \cdot k}{b \cdot k}$. \textbf{Simplificar} es dividir los dos por un divisor común hasta que no quede
+ninguno.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=12mm,y=1mm]
+  \draw[ztinta,line width=.45pt] (-.1,0)--(3.1,0);
+  \foreach \t in {0,1,2,3}{\draw[ztinta,line width=.4pt] (\t,-1.3)--(\t,1.3); \node[font=\zsf\tiny,text=zgris] at (\t,-3.6) {\t};}
+  \foreach \t in {.25,.5,.75,1.25,1.5,1.75,2.25,2.5,2.75}{\draw[ztinta,line width=.25pt] (\t,-.7)--(\t,.7);}
+  \fill[zazul] (.75,0) circle (.9mm); \node[font=\zsf\tiny,text=zazul,anchor=south] at (.75,2.2) {$\tfrac{18}{24} = \tfrac34$};
+  \fill[zcoral] (2.5,0) circle (.9mm); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (2.5,2.2) {$\tfrac{15}{6} = 2\tfrac12$};
+\end{tikzpicture}}{Con cuartos marcados en cada unidad, $\tfrac34$ son tres marcas y $\tfrac52$ son diez.}
+
+\begin{ejemplo}{Simplificar y ubicar}
+Simplifique $\tfrac{18}{24}$ y $\tfrac{15}{6}$ y ubíquelas en la recta numérica.
+
+\solucion El mayor divisor común de $18$ y $24$ es $6$: $\tfrac{18}{24} = \tfrac{18 \div 6}{24 \div 6} = \tfrac{3}{4}$. El de
+$15$ y $6$ es $3$: $\tfrac{15}{6} = \tfrac{5}{2}$. Como $\tfrac52 = 2 + \tfrac12$, el punto está a mitad de camino entre $2$ y $3$
+(figura 13.1.1); se escribe también como número mixto, $2\tfrac{1}{2}$. Para ubicar $\tfrac34$ se parte la primera unidad en
+cuatro y se cuentan tres marcas. \fin
+\end{ejemplo}
+
+\tema{Fracción, decimal y porcentaje} La raya de una fracción es una división. Hacerla da el decimal; el porcentaje es ese mismo
+decimal leído en centésimas.
+\begin{equation}
+  \frac{a}{b} = a \div b, \qquad\qquad p\,\% = \frac{p}{100} .
+\end{equation}
+
+\begin{ejemplo}{Las tres formas de un número}
+Escriba $\tfrac78$ y $\tfrac{5}{12}$ como decimal y como porcentaje, y $0.36$ y $2.5\,\%$ como fracción simplificada.
+
+\solucion Por (1), $\tfrac78 = 7 \div 8 = 0.875 = 87.5\,\%$. En cambio $\tfrac{5}{12} = 5 \div 12 = 0.41666\ldots$: la división
+nunca termina y el $6$ se repite; se escribe $0.41\overline{6}$, que es cerca del $41.7\,\%$. En la otra dirección,
+$0.36 = \tfrac{36}{100} = \tfrac{9}{25}$, y $2.5\,\% = \tfrac{2.5}{100} = \tfrac{25}{1\,000} = \tfrac{1}{40}$. \fin
+\end{ejemplo}
+
+¿Por qué $\tfrac78$ da un decimal que termina y $\tfrac{5}{12}$ no? Un decimal que termina es una fracción con denominador $10$,
+$100$, $1\,000$\ldots, y esos números solo tienen los factores $2$ y $5$.
+
+\begin{propiedad}{Decimales finitos y periódicos}
+Una fracción simplificada tiene un decimal que \textbf{termina} si y solo si su denominador no tiene más factores primos que $2$ y
+$5$. Si tiene cualquier otro (un $3$, un $7$\ldots), su decimal es \textbf{periódico}: un grupo de cifras se repite sin fin.
+\end{propiedad}
+
+Así, $8 = 2^3$ da decimal finito; $12 = 2^2 \cdot 3$ tiene un $3$ y da periódico. Todo decimal periódico se puede volver
+fracción con un truco: multiplicar por la potencia de $10$ que corre un periodo y restar.
+
+\begin{ejemplo}{Del decimal periódico a la fracción}
+Escriba $0.272727\ldots$ como fracción.
+
+\solucion Llame $x = 0.272727\ldots$. El periodo, $27$, tiene dos cifras: se multiplica por $100$.
+\[ 100x = 27.2727\ldots \qquad\Longrightarrow\qquad 100x - x = 27.2727\ldots - 0.2727\ldots = 27 . \]
+Las colas infinitas se cancelan, así que $99x = 27$ y $x = \tfrac{27}{99} = \tfrac{3}{11}$. Compruebe: $3 \div 11 = 0.2727\ldots$ \fin
+\end{ejemplo}
+
+\tema{Comparar formas distintas} Para comparar números escritos de formas diferentes se pasan todos a decimal, con las mismas
+cifras.
+
+\begin{ejemplo}{¿Cuál es mayor?}
+Ordene de menor a mayor: $\tfrac{7}{12}$, $0.58$, $57\,\%$ y $0.\overline{5}$.
+
+\solucion En decimal, con cuatro cifras: $\tfrac{7}{12} = 0.5833$, $0.58 = 0.5800$, $57\,\% = 0.5700$ y
+$0.\overline{5} = 0.5555$. Por tanto
+\[ 0.\overline{5} \;<\; 57\,\% \;<\; 0.58 \;<\; \tfrac{7}{12} . \]
+La trampa es comparar «a ojo» por los números que se ven: $57$ parece más grande que $0.58$, pero $57\,\%$ son solo $0.57$. \fin
+\end{ejemplo}
+
+\tema{Qué clase de número es} Los números se agrupan en conjuntos que van uno dentro del otro.
+
+\begin{definicion}{Conjuntos numéricos}
+Los \textbf{naturales} son $\mathbb{N} = \{1, 2, 3, \dots\}$; los \textbf{enteros}, $\mathbb{Z} = \{\dots, -2, -1, 0, 1, 2,
+\dots\}$; los \textbf{racionales} $\mathbb{Q}$ son los que se pueden escribir como fracción de enteros (sus decimales terminan o
+son periódicos); los \textbf{irracionales} $\mathbb{I}$ son los de decimal infinito no periódico, como $\pi$ o $\sqrt{2}$; y los
+\textbf{reales} $\mathbb{R}$ son todos juntos. Se cumple $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$ e
+$\mathbb{I} \subset \mathbb{R}$.
+\end{definicion}
+
+\begin{ejemplo}{Clasificar}
+Diga el conjunto más pequeño al que pertenece cada número: $-15$, $3.08$, $\sqrt{81}$, $\sqrt{20}$, $0.4545\ldots$ y $\pi$.
+
+\solucion $-15$ es entero (no natural, por ser negativo). $3.08 = \tfrac{308}{100}$ es racional. $\sqrt{81} = 9$ es natural: hay
+que calcular antes de clasificar. $\sqrt{20}$ es irracional, porque $20$ no es un cuadrado perfecto ($4^2 = 16$ y $5^2 = 25$).
+$0.4545\ldots$ es periódico, así que es racional ($\tfrac{5}{11}$). $\pi = 3.14159\ldots$ es irracional. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,...,5}{\fill[zazul!22] (\i*6,10) rectangle ++(6,5); \draw[zazul,line width=.4pt] (\i*6,10) rectangle ++(6,5);}
+  \foreach \i in {6,...,7}{\draw[zazul!50,line width=.3pt] (\i*6,10) rectangle ++(6,5);}
+  \foreach \i in {0,...,8}{\draw[zcoral!45,line width=.3pt] (\i*16/3,0) rectangle ++(16/3,5);}
+  \foreach \i in {0,...,2}{\fill[zcoral!30] (\i*16/3,0) rectangle ++(16/3,5); \draw[zcoral,line width=.4pt] (\i*16/3,0) rectangle ++(16/3,5);}
+  \node[font=\zsf\tiny,text=zazul,anchor=south west] at (0,15.3) {$\tfrac{5}{6} = \tfrac{20}{24}$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north west] at (0,-.5) {$\tfrac{3}{8} = \tfrac{9}{24}$};
+\end{tikzpicture}}{Sextos y octavos no se pueden restar tal cual. Los dos se parten en veinticuatroavos, y así sí.}
+
+\tema{Sumar y restar} Solo se pueden sumar pedazos del mismo tamaño. Si los denominadores son distintos, primero se cambian las
+dos fracciones por otras equivalentes con un denominador común, de preferencia el mínimo común múltiplo.
+
+\begin{propiedad}{Operaciones con fracciones}
+\[ \frac{a}{b} \pm \frac{c}{d} = \frac{ad \pm bc}{bd}, \qquad \frac{a}{b} \cdot \frac{c}{d} = \frac{ac}{bd}, \qquad
+\frac{a}{b} \div \frac{c}{d} = \frac{a}{b} \cdot \frac{d}{c} = \frac{ad}{bc} \;\; (c \neq 0) . \]
+Para sumar o restar hace falta un denominador común; para multiplicar y dividir, no.
+\end{propiedad}
+
+\begin{ejemplo}{Con distinto denominador}
+Calcule (a) $\tfrac56 - \tfrac38$ y (b) $2\tfrac13 + \tfrac34$.
+
+\solucion (a) El mínimo común múltiplo de $6$ y $8$ es $24$ (figura 13.1.2):
+\[ \frac{5}{6} - \frac{3}{8} = \frac{20}{24} - \frac{9}{24} = \frac{11}{24} . \]
+(b) Primero el número mixto se vuelve fracción: $2\tfrac13 = \tfrac{6}{3} + \tfrac13 = \tfrac73$. Con denominador $12$,
+$\tfrac{7}{3} + \tfrac{3}{4} = \tfrac{28}{12} + \tfrac{9}{12} = \tfrac{37}{12} = 3\tfrac{1}{12}$. El error que hay que evitar es
+sumar arriba y abajo: $\tfrac{7 + 3}{3 + 4} = \tfrac{10}{7}$, que es \emph{menor} que $\tfrac73$, y sumar no puede achicar. \fin
+\end{ejemplo}
+
+\tema{«De» es multiplicar} Tomar «los $\tfrac25$ de» algo es multiplicar por $\tfrac25$. Cuando el problema dice «del resto», la
+fracción ya no se toma del total sino de lo que quedó.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!30] (0,0) rectangle (12,18); \draw[zambar,line width=.45pt] (0,0) rectangle (12,18);
+  \foreach \j in {0,...,4}{\draw[zlinea,line width=.3pt] (12,\j*3.6) rectangle (36,\j*3.6+3.6);}
+  \fill[zverde!30] (12,0) rectangle (36,7.2); \draw[zverde,line width=.45pt] (12,0) rectangle (36,7.2);
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (36,18);
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (6,9) {maíz\\$\tfrac13$};
+  \node[font=\zsf\tiny,text=ztinta] at (24,3.6) {fríjol: $\tfrac25$ del resto};
+  \node[font=\zsf\tiny,text=ztinta] at (24,12.6) {libre};
+\end{tikzpicture}}{El fríjol ocupa dos de las cinco franjas del resto: $\tfrac25 \cdot \tfrac23 = \tfrac{4}{15}$ del terreno.}
+
+\begin{ejemplo}{Fracciones de fracciones}
+(a) Calcule $\tfrac25$ de $\tfrac37$ y $\tfrac34 \div \tfrac58$. (b) Luis gastó $\tfrac27$ de su sueldo en arriendo, que son
+$\$560\,000$. ¿Cuánto gana? (c) De un terreno se siembra $\tfrac13$ de maíz y $\tfrac25$ del resto de fríjol. ¿Qué fracción del
+terreno queda libre?
+
+\solucion (a) $\tfrac25 \cdot \tfrac37 = \tfrac{6}{35}$ y $\tfrac34 \div \tfrac58 = \tfrac34 \cdot \tfrac85 = \tfrac{24}{20} =
+\tfrac65$. (b) Si $\tfrac27$ son $560\,000$, $\tfrac17$ es $560\,000 \div 2 = 280\,000$ y el sueldo, $7 \cdot 280\,000 =
+\$1\,960\,000$. (c) Después del maíz queda $1 - \tfrac13 = \tfrac23$. El fríjol es $\tfrac25$ \emph{de ese resto}:
+$\tfrac25 \cdot \tfrac23 = \tfrac{4}{15}$ (figura 13.1.3). Queda libre
+\[ \frac{2}{3} - \frac{4}{15} = \frac{10}{15} - \frac{4}{15} = \frac{6}{15} = \frac{2}{5} . \]
+Quien toma $\tfrac25$ del terreno entero y no del resto obtiene $1 - \tfrac13 - \tfrac25 = \tfrac{4}{15}$, que es un error. \fin
+\end{ejemplo}
+
+\tema{Notación científica} Los números muy grandes o muy pequeños se escriben con un número entre $1$ y $10$ por una potencia de
+$10$. El exponente cuenta cuántos lugares se corre la coma.
+
+\begin{definicion}{Notación científica}
+Un número está en \textbf{notación científica} si se escribe como $a \cdot 10^{n}$, con $1 \leq a < 10$ y $n$ entero. Si el
+número es mayor o igual que $10$, $n$ es positivo; si está entre $0$ y $1$, $n$ es negativo.
+\end{definicion}
+
+\begin{propiedad}{Operar en notación científica}
+\begin{equation}
+  (a \cdot 10^{m})(b \cdot 10^{n}) = (ab) \cdot 10^{m+n}, \qquad \frac{a \cdot 10^{m}}{b \cdot 10^{n}} = \frac{a}{b} \cdot 10^{m-n} .
+\end{equation}
+Si el número de adelante queda fuera del intervalo de $1$ a $10$, se ajusta corriendo la coma y cambiando el exponente. Para
+\emph{sumar}, en cambio, las potencias tienen que ser iguales.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=3.6mm,y=1mm]
+  \draw[ztinta,line width=.45pt] (-9.3,0)--(1.3,0);
+  \foreach \e in {-9,...,1}{\draw[ztinta,line width=.3pt] (\e,-.9)--(\e,.9);}
+  \foreach \e/\l in {-9/nm,-6/{$\mu$m},-3/mm,0/m}{\draw[zazul,line width=.6pt] (\e,-1.6)--(\e,1.6); \node[font=\zsf\tiny,text=zazul] at (\e,4) {\l}; \node[font=\zsf\tiny,text=zgris] at (\e,-4) {$10^{\e}$};}
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.6pt] (0,7.5)--(-5,7.5); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (-2.5,8) {$\times 10^{-5}$: cinco lugares};
+\end{tikzpicture}}{Cada marca es un lugar de la coma, un factor de $10$. Un exponente negativo cuenta lugares hacia lo pequeño.}
+
+\begin{ejemplo}{Escribir y operar}
+(a) Escriba en notación científica $72\,000\,000$ y $0.000\,038$, y escriba $6.05 \cdot 10^{-3}$ en forma decimal. (b) Calcule
+$(6 \cdot 10^{4})(5 \cdot 10^{-7})$, $\dfrac{4.8 \cdot 10^{9}}{1.6 \cdot 10^{-2}}$ y $7 \cdot 10^{5} + 4 \cdot 10^{4}$.
+(c) Un año tiene unos $3.15 \cdot 10^{7}$ segundos. ¿Cuántos segundos vive alguien que cumple $80$ años?
+
+\solucion (a) En $72\,000\,000$ la coma se corre $7$ lugares a la izquierda: $7.2 \cdot 10^{7}$. En $0.000\,038$ se corre $5$ a la
+derecha: $3.8 \cdot 10^{-5}$. Y $6.05 \cdot 10^{-3} = 0.006\,05$.
+
+(b) Por (2): $(6 \cdot 5) \cdot 10^{4 - 7} = 30 \cdot 10^{-3}$, que se ajusta a $3 \cdot 10^{-2}$. Luego
+$\tfrac{4.8}{1.6} \cdot 10^{9 - (-2)} = 3 \cdot 10^{11}$; ojo con restar un exponente negativo. Para sumar se igualan las
+potencias: $7 \cdot 10^{5} + 0.4 \cdot 10^{5} = 7.4 \cdot 10^{5}$.
+
+(c) $80 \cdot 3.15 \cdot 10^{7} = 252 \cdot 10^{7} = 2.52 \cdot 10^{9}$: unos dos mil quinientos millones de segundos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo no perderse entre formas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Para comparar, pase todo a decimal con las mismas cifras.
+  \item Para sumar o restar fracciones, busque un denominador común; para multiplicar, multiplique derecho.
+  \item Lea si la fracción es del total o «del resto».
+  \item En notación científica, opere aparte los números de adelante y los exponentes, y al final ajuste para que el de adelante
+    quede entre $1$ y $10$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $\tfrac{a}{b} + \tfrac{c}{d}$ nunca es $\tfrac{a + c}{b + d}$. Pruebe con $\tfrac12 + \tfrac12$: daría $\tfrac24$, la mitad
+    de lo correcto.
+  \item $0.999\ldots = 1$. Con el truco del ejemplo 3: $10x - x = 9.999\ldots - 0.999\ldots = 9$, así que $x = 1$.
+  \item $25 \cdot 10^{3}$ vale lo mismo que $2.5 \cdot 10^{4}$, pero solo el segundo está en notación científica.
+  \item Dividir entre una fracción menor que $1$ agranda: $3 \div \tfrac12 = 6$, porque en $3$ caben seis medios.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+La masa de la Tierra es de unos $6.0 \cdot 10^{24}$~kg y la de la Luna, de unos $7.4 \cdot 10^{22}$~kg. ¿Cuántas veces mayor es la
+masa de la Tierra, aproximadamente?
+\par\vspace{2mm}
+\opc{A}{$81$}\quad\opc{B}{$0.81$}\quad\opc{C}{$8.1$}\quad\opc{D}{$810$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} $\tfrac{6.0}{7.4} \approx 0.81$ y $10^{24 - 22} = 10^{2}$: $0.81 \cdot 100 = 81$.}
+\trampa{zcoral}{\textbf{B} divide los números de adelante y olvida los exponentes.}
+\trampa{zcoral}{\textbf{C} corre la coma un solo lugar: usa $10^{1}$ en vez de $10^{2}$.}
+\trampa{zcoral}{\textbf{D} corre la coma tres lugares. Además, si la Tierra es más pesada, la respuesta no puede ser menor que $1$,
+  lo que descarta también B.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba el número como decimal y como porcentaje.}
+\begin{probs}
+  \item $\tfrac35$ \res{$0.6 = 60\,\%$.}
+  \item $\tfrac{11}{20}$
+  \item $\tfrac{7}{16}$ \res{$0.4375 = 43.75\,\%$.}
+  \item $\tfrac16$
+  \item $\tfrac94$ \res{$2.25 = 225\,\%$.}
+  \item $\tfrac{4}{11}$
+\end{probs}
+\grupo{En los problemas 7 a 12 opere y simplifique.}
+\begin{probs}
+  \item $\tfrac23 + \tfrac15$ \res{$\tfrac{13}{15}$.}
+  \item $\tfrac{7}{10} - \tfrac14$
+  \item $\tfrac49 \cdot \tfrac38$ \res{$\tfrac{12}{72} = \tfrac16$.}
+  \item $\tfrac56 \div \tfrac{10}{9}$
+  \item $1\tfrac12 + 2\tfrac23$ \res{$\tfrac{9}{6} + \tfrac{16}{6} = \tfrac{25}{6} = 4\tfrac16$.}
+  \item $\left(\tfrac12 - \tfrac13\right) \div \tfrac16$
+\end{probs}
+\grupo{En los problemas 13 a 18 escriba o calcule en notación científica.}
+\begin{probs}
+  \item $405\,000\,000$ \res{$4.05 \cdot 10^{8}$.}
+  \item $0.000\,007\,2$
+  \item $(3 \cdot 10^{6})(7 \cdot 10^{-2})$ \res{$21 \cdot 10^{4} = 2.1 \cdot 10^{5}$.}
+  \item $\dfrac{9.6 \cdot 10^{-3}}{3.2 \cdot 10^{5}}$
+  \item $5 \cdot 10^{-4} + 3 \cdot 10^{-5}$ \res{$5 \cdot 10^{-4} + 0.3 \cdot 10^{-4} = 5.3 \cdot 10^{-4}$.}
+  \item $(2 \cdot 10^{3})^{3}$
+\end{probs}
+\grupo{En los problemas 19 a 22 compare, clasifique o convierta.}
+\begin{probs}
+  \item Ordene de menor a mayor: $0.3$, $\tfrac27$, $31\,\%$ y $0.29$. \res{$\tfrac27 \approx 0.286 < 0.29 < 0.3 < 31\,\%$.}
+  \item Diga el conjunto más pequeño al que pertenece cada número: $-\tfrac{4}{2}$, $0.75$, $\sqrt{16}$, $\sqrt5$, $0.1212\ldots$
+  \item Escriba $0.4545\ldots$ como fracción simplificada. \res{$\tfrac{45}{99} = \tfrac{5}{11}$.}
+  \item Escriba $1.25$ y $0.0625$ como fracciones simplificadas.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item De un salario se va $\tfrac14$ en arriendo y $\tfrac13$ en comida. ¿Qué fracción queda? Si el salario es $\$1\,800\,000$, ¿cuánto dinero queda? \res{$1 - \tfrac{7}{12} = \tfrac{5}{12}$; quedan $\$750\,000$.}
+  \item ¿Cuántos vasos de $\tfrac{3}{16}$ de litro se llenan con una botella de $\tfrac34$ de litro?
+  \item Una uña crece unos $3 \cdot 10^{-3}$~m al mes. ¿Cuánto crece en diez años, en notación científica y en centímetros? \res{$120 \cdot 3 \cdot 10^{-3} = 3.6 \cdot 10^{-1}$~m, unos $36$~cm.}
+  \item El sonido recorre en el aire unos $3.4 \cdot 10^{2}$~m cada segundo. ¿Cuánto tarda en recorrer $1.7 \cdot 10^{3}$~m?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item ¿Cuál es el mayor de estos números?
+    \abcd{$\tfrac49$}{$0.45$}{$44\,\%$}{$0.4$}
+    \res{B. En decimal: $0.444\ldots$, $0.45$, $0.44$ y $0.4$.}
+  \item El resultado de $\dfrac{6 \cdot 10^{8}}{2 \cdot 10^{-4}}$ es
+    \abcd{$3 \cdot 10^{12}$}{$3 \cdot 10^{4}$}{$3 \cdot 10^{-12}$}{$12 \cdot 10^{4}$}
+  \item De un lote se dedica $\tfrac25$ a cultivo y la mitad del resto a pasto. La fracción del lote que queda libre es
+    \abcd{$\tfrac{3}{10}$}{$\tfrac{1}{10}$}{$\tfrac12$}{$\tfrac25$}
+    \res{A. Resto $\tfrac35$; pasto $\tfrac{3}{10}$; libre $\tfrac35 - \tfrac{3}{10} = \tfrac{3}{10}$.}
+  \item ¿Cuál número está entre $\tfrac13$ y $\tfrac12$?
+    \abcd{$0.3$}{$0.4$}{$0.55$}{$\tfrac59$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué $\tfrac13$ no tiene un decimal que termine y $\tfrac38$ sí? \res{Porque $8 = 2^3$ divide a $1\,000$ ($\tfrac38 = \tfrac{375}{1\,000}$), mientras que ninguna potencia de $10$ es múltiplo de $3$.}
+  \item Un compañero dice que $0.999\ldots$ es «casi» $1$ pero no $1$. Muéstrele que es exactamente $1$.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Conjuntos y diagramas}
+\begin{entrada}
+\begin{repaso}
+  \item Tabla de doble entrada y porcentajes (sección 1.1).
+  \item Conjuntos numéricos (sección 13.1).
+  \item Potencias de $2$: $2^3 = 8$, $2^5 = 32$.
+\end{repaso}
+\introduccion Una emisora pregunta a sus oyentes si escuchan el programa de la mañana, el de la tarde o los dos. Al sumar los que
+escuchan cada uno, el total da más que el número de personas que respondieron. ¿Mintió alguien? No: los que escuchan los dos
+programas aparecen en las dos listas. Contar bien grupos que se cruzan es uno de los temas preferidos del examen, y casi siempre
+se resuelve con un dibujo.
+\begin{center}\itshape ¿Cuántos están en uno, en los dos o en ninguno?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 13.2 de Matemáticas. En la app llenas diagramas zona por zona y pintas operaciones; aquí están la notación, los
+subconjuntos, la fórmula de la unión con su porqué y los problemas de tres conjuntos.}
+
+\tema{Conjuntos bien definidos} Un conjunto es una colección en la que se sabe, sin discusión, quién está y quién no.
+
+\begin{definicion}{Conjunto, elemento y cardinal}
+Un \textbf{conjunto} es una colección bien definida de objetos, sus \textbf{elementos}. Si $x$ es elemento de $A$ se escribe
+$x \in A$; si no lo es, $x \notin A$. Un conjunto se describe por \textbf{extensión}, nombrando sus elementos entre llaves, o por
+\textbf{comprensión}, dando la condición que los define. El \textbf{cardinal} $n(A)$ es el número de elementos de $A$. El
+conjunto sin elementos es el \textbf{vacío}, $\varnothing$, y el conjunto de todos los objetos de los que se habla es el
+\textbf{universo}, $U$.
+\end{definicion}
+
+\begin{ejemplo}{¿Está bien definido?}
+Diga si cada colección es un conjunto. Si lo es, escríbala por extensión y dé su cardinal: (a) los números primos menores que
+$20$; (b) las canciones buenas del año; (c) las letras de la palabra BANANA.
+
+\solucion (a) Sí: $\{2, 3, 5, 7, 11, 13, 17, 19\}$, con cardinal $8$. (b) No: «buena» depende de quién opine, así que no se sabe
+con seguridad quién está. (c) Sí: $\{B, A, N\}$. Las letras repetidas se escriben una sola vez, así que el cardinal es $3$, no
+$6$. \fin
+\end{ejemplo}
+
+\tema{Subconjuntos} A veces todos los elementos de un conjunto están también en otro.
+
+\begin{definicion}{Subconjunto}
+$A$ es \textbf{subconjunto} de $B$, y se escribe $A \subseteq B$, si todo elemento de $A$ es también elemento de $B$. El vacío es
+subconjunto de cualquier conjunto, y todo conjunto es subconjunto de sí mismo.
+\end{definicion}
+
+\begin{propiedad}{Número de subconjuntos}
+Un conjunto con $n$ elementos tiene exactamente $2^{n}$ subconjuntos.
+\end{propiedad}
+
+\noindent La razón: para armar un subconjunto se decide, elemento por elemento, si entra o no. Son $n$ decisiones de dos opciones
+cada una, y por el principio de multiplicación hay $2 \cdot 2 \cdots 2 = 2^{n}$ maneras.
+
+\begin{ejemplo}{Todos los subconjuntos de $\{x, y, z\}$}
+Escríbalos todos.
+
+\solucion Por la propiedad 13.2.1 deben ser $2^3 = 8$. Ordenados por tamaño:
+\[ \varnothing, \quad \{x\}, \quad \{y\}, \quad \{z\}, \quad \{x, y\}, \quad \{x, z\}, \quad \{y, z\}, \quad \{x, y, z\} . \]
+Uno de cero elementos, tres de uno, tres de dos y uno de tres: $1 + 3 + 3 + 1 = 8$. Es fácil olvidar el vacío y el conjunto
+completo. \fin
+\end{ejemplo}
+
+\tema{Las operaciones} Con dos conjuntos $A$ y $B$ dentro de un universo $U$, el diagrama de Venn tiene cuatro zonas (figura
+13.2.1). Las operaciones son maneras de juntar zonas.
+
+\begin{definicion}{Unión, intersección, diferencia y complemento}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Unión}: $A \cup B$ son los elementos que están en $A$ \emph{o} en $B$ (en alguno de los dos, o en ambos).
+  \item \textbf{Intersección}: $A \cap B$ son los que están en $A$ \emph{y} en $B$ a la vez.
+  \item \textbf{Diferencia}: $A - B$ son los que están en $A$ pero no en $B$.
+  \item \textbf{Complemento}: $A'$ son los elementos de $U$ que no están en $A$.
+\end{itemize}
+Si $A \cap B = \varnothing$, los conjuntos son \textbf{disjuntos}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.45pt] (-17,-13) rectangle (21,13); \node[font=\zsf\tiny,text=ztinta,anchor=north west] at (-17,13) {$U$};
+  \fill[zazul,opacity=.16] (-2,0) circle (10); \fill[zverde,opacity=.2] (6,0) circle (10);
+  \draw[zazul,line width=.55pt] (-2,0) circle (10); \draw[zverde,line width=.55pt] (6,0) circle (10);
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (-10,9) {A}; \node[font=\zsf\tiny\bfseries,text=zverde] at (14,9) {B};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (-6,0) {solo\\A}; \node[font=\zsf\tiny,text=ztinta,align=center] at (2,0) {los\\dos};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (10,0) {solo\\B}; \node[font=\zsf\tiny,text=ztinta] at (16,-11) {ninguno};
+\end{tikzpicture}}{Dos conjuntos parten el universo en cuatro zonas.}
+
+\begin{ejemplo}{Múltiplos de 4 y de 5}
+Sea $U = \{1, 2, \dots, 20\}$, $A$ los múltiplos de $4$ y $B$ los múltiplos de $5$ en $U$. Halle $A \cap B$, $A \cup B$, $A - B$
+y el número de elementos de $(A \cup B)'$.
+
+\solucion $A = \{4, 8, 12, 16, 20\}$ y $B = \{5, 10, 15, 20\}$. Entonces $A \cap B = \{20\}$, el único múltiplo de los dos;
+$A \cup B = \{4, 5, 8, 10, 12, 15, 16, 20\}$, con $8$ elementos (el $20$ se escribe una vez); $A - B = \{4, 8, 12, 16\}$; y
+$(A \cup B)'$ tiene $20 - 8 = 12$ elementos. \fin
+\end{ejemplo}
+
+\tema{Contar la unión} Al sumar $n(A) + n(B)$, los elementos de la intersección se cuentan dos veces: una en $A$ y otra en $B$.
+Para contarlos una sola vez se resta la intersección.
+
+\begin{propiedad}{Cardinal de la unión}
+Para dos conjuntos finitos cualesquiera,
+\begin{equation}
+  n(A \cup B) = n(A) + n(B) - n(A \cap B) .
+\end{equation}
+\end{propiedad}
+
+\noindent Con las zonas de la figura 13.2.1, $n(A) = \text{solo A} + \text{los dos}$ y $n(B) = \text{solo B} + \text{los dos}$.
+Al sumar sobra exactamente un «los dos».
+
+\begin{procedimiento}{Cómo llenar un diagrama de dos conjuntos}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba primero el centro, los que están en los dos. Si no se lo dan, despéjelo de (1).
+  \item Llene las lunas: solo A $= n(A) -$ los dos; solo B $= n(B) -$ los dos.
+  \item Lo de afuera es el total menos lo que hay dentro de los círculos.
+  \item Compruebe que las cuatro zonas suman el total.
+\end{enumerate}
+\end{procedimiento}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.45pt] (-17,-13) rectangle (21,13); \node[font=\zsf\tiny,text=ztinta,anchor=north west] at (-17,13) {$U = 75$};
+  \fill[zazul,opacity=.16] (-2,0) circle (10); \fill[zambar,opacity=.2] (6,0) circle (10);
+  \draw[zazul,line width=.55pt] (-2,0) circle (10); \draw[zambar,line width=.55pt] (6,0) circle (10);
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (-9,9.5) {N $42$}; \node[font=\zsf\tiny\bfseries,text=zambar!80!black] at (13,9.5) {C $30$};
+  \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (-6,0) {24}; \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (2,0) {18};
+  \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (10,0) {12}; \node[font=\zsf\scriptsize\bfseries,text=ztinta] at (16,-10.5) {21};
+\end{tikzpicture}}{Novelas (N) y cómics (C). Se empieza por el centro, $18$, y se termina afuera.}
+
+\begin{ejemplo}{La biblioteca del colegio}
+De $75$ estudiantes, $42$ leyeron una novela este mes, $30$ leyeron un cómic y $18$ leyeron las dos cosas. ¿Cuántos no leyeron
+ninguna? ¿Cuántos leyeron exactamente una?
+
+\solucion Por (1), leyeron al menos una $42 + 30 - 18 = 54$ estudiantes; no leyeron ninguna $75 - 54 = 21$. Para «exactamente una»
+se llenan las lunas: solo novela $42 - 18 = 24$ y solo cómic $30 - 18 = 12$; en total $24 + 12 = 36$ (figura 13.2.2). Compruebe:
+$24 + 18 + 12 + 21 = 75$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Con porcentajes}
+En un municipio el $62\,\%$ de los adultos tiene cuenta de ahorros, el $48\,\%$ tiene billetera digital en el celular y el
+$21\,\%$ no tiene ninguna de las dos. ¿Qué porcentaje tiene las dos? ¿Qué porcentaje tiene solo la cuenta?
+
+\solucion Se trabaja con el total como $100\,\%$. Tienen al menos una el $100 - 21 = 79\,\%$. De (1),
+$n(A \cap B) = 62 + 48 - 79 = 31\,\%$. Solo la cuenta: $62 - 31 = 31\,\%$. Note que $62 + 48 = 110$ ya pasa de $100$: esa sola
+cuenta garantiza que al menos un $10\,\%$ tiene las dos. \fin
+\end{ejemplo}
+
+\tema{Tres conjuntos} Con tres conjuntos el diagrama tiene ocho zonas, y la regla de oro es la misma: empezar por el centro.
+
+\figmargen{\begin{tikzpicture}[x=11mm,y=11mm]
+  \draw[ztinta,line width=.45pt] (-1.75,-1.75) rectangle (1.75,1.5);
+  \fill[zazul,opacity=.14] (-.6,.35) circle (1); \fill[zverde,opacity=.16] (.6,.35) circle (1); \fill[zambar,opacity=.18] (0,-.6) circle (1);
+  \draw[zazul,line width=.5pt] (-.6,.35) circle (1); \draw[zverde,line width=.5pt] (.6,.35) circle (1); \draw[zambar,line width=.5pt] (0,-.6) circle (1);
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (-1.45,1.25) {C}; \node[font=\zsf\tiny\bfseries,text=zverde] at (1.45,1.25) {T};
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black] at (-.85,-1.45) {H};
+  \foreach \x/\y/\v in {-1.05/.6/20,1.05/.6/9,0/-1.15/10,0/.85/6,-.6/-.4/8,.6/-.4/5}{\node[font=\zsf\scriptsize,text=ztinta] at (\x,\y) {\v};}
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (0,.02) {4};
+  \node[font=\zsf\scriptsize,text=ztinta] at (1.45,-1.45) {8};
+\end{tikzpicture}}{Café (C), té (T) y chocolate (H). Del centro hacia afuera: $4$, luego las parejas y luego los «solo».}
+
+\begin{ejemplo}{Café, té y chocolate}
+En una cafetería se preguntó a $70$ clientes qué bebidas calientes toman: $38$ toman café, $24$ té y $27$ chocolate; $10$ toman
+café y té, $12$ café y chocolate, $9$ té y chocolate, y $4$ toman las tres. ¿Cuántos no toman ninguna? ¿Cuántos toman solo
+café?
+
+\solucion Se llena del centro hacia afuera (figura 13.2.3). Centro: $4$. Las parejas sin el tercero: café y té solamente
+$10 - 4 = 6$; café y chocolate solamente $12 - 4 = 8$; té y chocolate solamente $9 - 4 = 5$. Los «solo»: café
+$38 - 6 - 8 - 4 = 20$; té $24 - 6 - 5 - 4 = 9$; chocolate $27 - 8 - 5 - 4 = 10$. Dentro de los círculos hay
+$4 + 6 + 8 + 5 + 20 + 9 + 10 = 62$, así que no toman ninguna $70 - 62 = 8$. Solo café: $20$. \fin
+\end{ejemplo}
+
+La cuenta de los círculos también sale de una fórmula que extiende (1): $n(C \cup T \cup H) = 38 + 24 + 27 - 10 - 12 - 9 + 4 =
+62$. Se suman los tres, se restan las tres parejas y se vuelve a sumar el centro, que al restar las parejas se había quitado una
+vez de más.
+
+\tema{Todos, ningún, algunos} Muchas preguntas no traen números: describen cómo se relacionan dos grupos y piden el diagrama.
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item «Todos los A son B»: el círculo de A va \emph{dentro} del de B ($A \subseteq B$).
+  \item «Ningún A es B»: los círculos \emph{no se tocan} (disjuntos).
+  \item «Algunos A son B»: los círculos \emph{se cruzan}; la intersección no está vacía.
+\end{itemize}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0) ellipse (19 and 14); \node[font=\zsf\tiny,text=ztinta] at (0,11) {paralelogramos};
+  \fill[zazul,opacity=.16] (-5,-1.5) ellipse (10 and 7); \draw[zazul,line width=.5pt] (-5,-1.5) ellipse (10 and 7);
+  \fill[zcoral,opacity=.16] (5,-1.5) ellipse (10 and 7); \draw[zcoral,line width=.5pt] (5,-1.5) ellipse (10 and 7);
+  \node[font=\zsf\tiny,text=zazul] at (-9.5,-1.5) {rectáng.}; \node[font=\zsf\tiny,text=zcoral] at (9.5,-1.5) {rombos};
+  \node[font=\zsf\tiny\bfseries,text=znoche] at (0,-1.5) {cuadr.};
+\end{tikzpicture}}{Los cuadrados son la intersección de rectángulos y rombos, y todo está dentro de los paralelogramos.}
+
+\begin{ejemplo}{Cuadriláteros en un diagrama}
+Dibuje un diagrama que muestre: todos los rectángulos son paralelogramos; todos los rombos son paralelogramos; algunos rombos
+son rectángulos (los cuadrados), y algunos rectángulos no son rombos.
+
+\solucion Los paralelogramos son el conjunto grande. Dentro van dos óvalos, rectángulos y rombos, porque «todos» manda
+contención. Como «algunos rombos son rectángulos», los dos óvalos se cruzan, y esa intersección son los cuadrados: tienen cuatro
+ángulos rectos y cuatro lados iguales. Como hay rectángulos que no son rombos, el óvalo de los rectángulos no cabe entero en el
+de los rombos (figura 13.2.4). \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En matemáticas «o» es incluyente: «estar en A o en B» incluye a los que están en los dos. Para «uno o el otro, pero no
+    los dos» se dice «exactamente uno».
+  \item Si $n(A) + n(B)$ pasa del total, la intersección no puede estar vacía: tiene al menos $n(A) + n(B) - n(U)$ elementos.
+  \item «Juega fútbol» incluye a quien juega fútbol y algo más; «juega solo fútbol», no. Lea cada pregunta buscando la palabra
+    «solo».
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+De $45$ deportistas, $27$ nadan, $22$ corren y $6$ no hacen ninguna de las dos cosas. ¿Cuántos hacen exactamente una de las dos?
+\par\vspace{2mm}
+\opc{A}{$29$}\quad\opc{B}{$39$}\quad\opc{C}{$10$}\quad\opc{D}{$49$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Hacen al menos una $45 - 6 = 39$; las dos, $27 + 22 - 39 = 10$; exactamente una,
+  $39 - 10 = 29$ (solo nadar $17$ y solo correr $12$).}
+\trampa{zcoral}{\textbf{B} es el número que hace \emph{al menos} una: incluye a los $10$ que hacen las dos.}
+\trampa{zcoral}{\textbf{C} es el número que hace las dos.}
+\trampa{zcoral}{\textbf{D} suma $27 + 22$ sin descontar a los que se contaron dos veces.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 sean $U = \{1, 2, \dots, 10\}$, $A = \{1, 2, 3, 4, 5, 6\}$, $B = \{2, 4, 6, 8, 10\}$ y $C = \{3, 6, 9\}$. Halle por extensión.}
+\begin{probs}
+  \item $A \cap B$ \res{$\{2, 4, 6\}$.}
+  \item $A \cup C$
+  \item $B - A$ \res{$\{8, 10\}$.}
+  \item $A'$
+  \item $A \cap B \cap C$ \res{$\{6\}$.}
+  \item $(B \cup C)'$
+\end{probs}
+\grupo{En los problemas 7 a 10 trabaje con subconjuntos.}
+\begin{probs}
+  \item ¿Cuántos subconjuntos tiene $\{a, b, c, d, e\}$? \res{$2^5 = 32$.}
+  \item Escriba todos los subconjuntos de $\{1, 2\}$.
+  \item Si $A \subseteq B$, ¿qué conjunto es $A \cap B$? ¿Y $A \cup B$? \res{$A \cap B = A$ y $A \cup B = B$.}
+  \item ¿Es cierto que $\varnothing \subseteq \{0\}$? ¿Es cierto que $0 \in \varnothing$?
+\end{probs}
+\grupo{En los problemas 11 a 16 use la fórmula de la unión o un diagrama.}
+\begin{probs}
+  \item $n(A) = 32$, $n(B) = 21$ y $n(A \cap B) = 9$. Halle $n(A \cup B)$. \res{$32 + 21 - 9 = 44$.}
+  \item $n(A \cup B) = 50$, $n(A) = 34$ y $n(B) = 27$. Halle $n(A \cap B)$.
+  \item De $120$ personas, $70$ ven noticias en televisión, $55$ en redes sociales y $30$ de las dos formas. ¿Cuántas no ven noticias? \res{Al menos una forma: $95$; ninguna: $25$.}
+  \item Con los datos del problema anterior, ¿cuántas ven noticias solo en redes?
+  \item De $64$ estudiantes, $40$ van a natación, $18$ van solo a natación y $10$ no van a nada; los demás van a atletismo. ¿Cuántos van a atletismo? \res{$64 - 10 - 18 = 36$.}
+  \item El $52\,\%$ de una ciudad usa transporte público, el $38\,\%$ bicicleta y el $12\,\%$ las dos. ¿Qué porcentaje no usa ninguno?
+\end{probs}
+\grupo{En los problemas 17 a 20 use el diagrama: plataformas de video P, Q y R entre $90$ personas.}
+{\centering\begin{tikzpicture}[x=10mm,y=10mm]
+  \draw[ztinta,line width=.45pt] (-1.75,-1.75) rectangle (1.75,1.5);
+  \draw[zazul,line width=.5pt] (-.6,.35) circle (1); \draw[zverde,line width=.5pt] (.6,.35) circle (1); \draw[zambar,line width=.5pt] (0,-.6) circle (1);
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (-1.45,1.25) {P}; \node[font=\zsf\tiny\bfseries,text=zverde] at (1.45,1.25) {Q};
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black] at (-.85,-1.45) {R};
+  \foreach \x/\y/\v in {-1.05/.6/18,1.05/.6/15,0/-1.15/12,0/.85/7,-.6/-.4/4,.6/-.4/6,0/.02/5,1.45/-1.45/23}{\node[font=\zsf\scriptsize,text=ztinta] at (\x,\y) {\v};}
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿Cuántas personas usan P? \res{$18 + 7 + 4 + 5 = 34$.}
+  \item ¿Cuántas usan exactamente dos plataformas?
+  \item ¿Cuántas usan al menos una? \res{$90 - 23 = 67$.}
+  \item ¿Cuántas usan Q pero no R?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En una heladería, de $80$ clientes, $45$ pidieron fresa, $38$ chocolate y $12$ ninguno de los dos. ¿Cuántos pidieron los dos sabores? \res{Al menos uno: $68$; los dos: $45 + 38 - 68 = 15$.}
+  \item De $300$ estudiantes, $190$ practican algún deporte y $150$ tocan algún instrumento. ¿Cuál es el menor número posible de estudiantes que hacen las dos cosas?
+  \item Dibuje el diagrama de: «todos los múltiplos de $10$ son múltiplos de $5$, y algunos múltiplos de $5$ no son múltiplos de $10$». \res{El círculo de los múltiplos de $10$ va dentro del de los múltiplos de $5$, sin llenarlo.}
+  \item De $50$ personas, $25$ leen el periódico A, $20$ el B y $18$ el C; $8$ leen A y B, $6$ A y C, $5$ B y C, y $3$ los tres. ¿Cuántas no leen ninguno?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un grupo de $40$, $26$ tienen hermanos, $18$ tienen mascota y $9$ tienen las dos cosas. ¿Cuántos no tienen ni hermanos ni mascota?
+    \abcd{$5$}{$9$}{$14$}{$0$}
+    \res{A. Al menos una: $26 + 18 - 9 = 35$; ninguna: $40 - 35 = 5$.}
+  \item «Todos los integrantes del coro son de grado once, y algunos de grado once juegan ajedrez». Con solo eso se puede asegurar que
+    \abcd{algún integrante del coro juega ajedrez}{ningún integrante del coro juega ajedrez}{todo integrante del coro es de grado once}{todo el grado once canta en el coro}
+  \item La zona $A - B$ de un diagrama contiene a los elementos que
+    \abcd{están en A pero no en B}{están en A y en B}{están en B pero no en A}{no están en ninguno}
+    \res{A. La diferencia quita de A lo que también está en B.}
+  \item $A$ y $B$ son disjuntos, con $n(A) = 12$ y $n(B) = 9$. Entonces $n(A \cup B)$ es
+    \abcd{$21$}{$3$}{$108$}{$12$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede $n(A \cup B)$ ser menor que $n(A)$? Explique. \res{No: todo elemento de $A$ está en $A \cup B$, así que la unión tiene por lo menos los elementos de $A$.}
+  \item ¿Por qué un conjunto de tres elementos tiene $8$ subconjuntos y no $6$?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Sucesiones y sus límites}
+\begin{entrada}
+\begin{repaso}
+  \item Potencias: $3^4 = 81$ y $\left(\tfrac12\right)^3 = \tfrac18$.
+  \item Fracciones y decimales (sección 13.1).
+  \item Despejar una incógnita en una ecuación lineal (capítulo 7).
+\end{repaso}
+\introduccion Un municipio sembró $120$ árboles el primer año de un programa ambiental y se propuso sembrar cada año $15$ más que
+el año anterior. ¿Cuántos sembrará el décimo año? ¿Cuántos habrá sembrado en total en esos diez años? Escribir la lista año por
+año funciona, pero es lento, y para el año cincuenta sería eterno. Una sucesión con regla permite saltar directo a cualquier
+lugar.
+\begin{center}\itshape ¿Cómo se halla un término lejano, cómo se suman muchos y a dónde va la lista?\end{center}
+\end{entrada}
+
+\tema{Una lista con lugares} Lo que distingue una sucesión de un montón de números es el orden: cada número tiene su lugar.
+
+\begin{definicion}{Sucesión}
+Una \textbf{sucesión} es una lista ordenada de números $a_1, a_2, a_3, \dots$ El número $a_n$ es el \textbf{término} que ocupa el
+lugar $n$. Una \textbf{regla explícita} da $a_n$ directamente a partir de $n$; una \textbf{regla recursiva} da cada término a
+partir del anterior.
+\end{definicion}
+
+\enlaapp{Lección 13.3 de Matemáticas. En la app construyes saltos, multiplicas por la razón y ves una lista acercarse a su límite;
+aquí están las fórmulas del término y de la suma con su porqué, las sumas infinitas y más problemas.}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \k/\oy in {1/22,2/11,3/0}{%
+    \foreach \i in {1,...,\k}{\fill[zambar!25] ({(\i-1)*6},\oy) rectangle ++(6,6); \draw[zambar,line width=.45pt] ({(\i-1)*6},\oy) rectangle ++(6,6);
+      \fill[zazul] ({(\i-1)*6+3},\oy+7.4) circle (.9); \fill[zazul] ({(\i-1)*6+3},\oy-1.4) circle (.9);}
+    \fill[zazul] (-1.4,\oy+3) circle (.9); \fill[zazul] ({\k*6+1.4},\oy+3) circle (.9);
+    \pgfmathtruncatemacro{\p}{2*\k+2}
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (22,\oy+3) {$\k$ mesa(s): \p};}
+\end{tikzpicture}}{Cada mesa nueva añade dos puestos: uno arriba y otro abajo. Las cabeceras siempre son dos.}
+
+\begin{ejemplo}{Mesas en fila}
+En un restaurante se juntan mesas cuadradas en fila. Con $1$ mesa se sientan $4$ personas, con $2$ mesas $6$ y con $3$ mesas $8$
+(figura 13.3.1). (a) Escriba la regla. (b) ¿Cuántas personas caben con $15$ mesas? (c) ¿Cuántas mesas se necesitan para $50$
+personas?
+
+\solucion (a) Cada mesa tiene un puesto arriba y otro abajo, y la fila tiene dos cabeceras: $a_n = 2n + 2$. La regla recursiva
+es «$a_1 = 4$ y cada término es el anterior más $2$». (b) $a_{15} = 2 \cdot 15 + 2 = 32$ personas. (c) Se resuelve
+$2n + 2 = 50$: $2n = 48$ y $n = 24$ mesas. La regla explícita permite saltar al lugar $15$ sin pasar por los anteriores. \fin
+\end{ejemplo}
+
+\tema{Sumar siempre lo mismo} En la sucesión de las mesas se suma siempre $2$. Esas sucesiones tienen nombre.
+
+\begin{definicion}{Sucesión aritmética}
+Una sucesión es \textbf{aritmética} si cada término se obtiene sumando al anterior un mismo número $d$, la \textbf{diferencia}.
+Su término general es
+\begin{equation}
+  a_n = a_1 + (n - 1)\,d .
+\end{equation}
+\end{definicion}
+
+El factor es $n - 1$ y no $n$: para llegar al lugar $n$ desde el primero se dan $n - 1$ saltos. Del lugar $1$ al $2$ hay un
+salto; del $1$ al $10$, nueve.
+
+\begin{ejemplo}{Una sucesión que baja}
+En $23, 19, 15, \dots$ halle el término del lugar $12$ y el lugar en que aparece $-45$.
+
+\solucion La diferencia es $d = 19 - 23 = -4$. Por (1), $a_{12} = 23 + 11 \cdot (-4) = 23 - 44 = -21$. Para $-45$ se plantea
+$23 + (n - 1)(-4) = -45$: $(n - 1) \cdot 4 = 68$, $n - 1 = 17$ y $n = 18$. El $-45$ está en el lugar $18$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Dos términos sueltos}
+En una sucesión aritmética $a_5 = 17$ y $a_{12} = 45$. Halle $d$ y $a_1$.
+
+\solucion Del lugar $5$ al $12$ hay $12 - 5 = 7$ saltos, que suben $45 - 17 = 28$. Cada salto es $d = 28 \div 7 = 4$. Para bajar
+del lugar $5$ al $1$ se deshacen $4$ saltos: $a_1 = 17 - 4 \cdot 4 = 1$. La sucesión es $1, 5, 9, 13, 17, \dots$ \fin
+\end{ejemplo}
+
+\tema{Multiplicar siempre por lo mismo} Si en vez de sumar se multiplica siempre por el mismo número, la sucesión crece (o se
+achica) mucho más rápido.
+
+\begin{definicion}{Sucesión geométrica}
+Una sucesión es \textbf{geométrica} si cada término se obtiene multiplicando el anterior por un mismo número $r \neq 0$, la
+\textbf{razón}. Su término general es
+\begin{equation}
+  a_n = a_1 \cdot r^{\,n - 1} .
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}{Crecer y achicarse}
+(a) En $5, 15, 45, \dots$ halle el término $6$. (b) En $64, 48, 36, \dots$ halle la razón y el término $5$. (c) Un pueblo de
+$25\,000$ habitantes crece un $4\,\%$ cada año. Escriba la población del año $n$.
+
+\solucion (a) La razón es $r = 15 \div 5 = 3$. Por (2), $a_6 = 5 \cdot 3^{5} = 5 \cdot 243 = 1\,215$. (b) $r = \tfrac{48}{64} =
+\tfrac34$. Entonces $a_5 = 64 \cdot \left(\tfrac34\right)^{4} = 64 \cdot \tfrac{81}{256} = \tfrac{81}{4} = 20.25$. Con
+$0 < r < 1$ la sucesión baja. (c) Crecer un $4\,\%$ es multiplicar por $1.04$: si el año $1$ hay $25\,000$, el año $n$ hay
+$25\,000 \cdot 1.04^{\,n-1}$ habitantes. Es una sucesión geométrica de razón $1.04$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {1,...,6}{\foreach \j in {1,...,\i}{\fill[zazul!30] ({(\i-1)*5},{(\j-1)*4}) rectangle ++(5,4); \draw[zazul,line width=.35pt] ({(\i-1)*5},{(\j-1)*4}) rectangle ++(5,4);}}
+  \foreach \i in {1,...,6}{\foreach \j in {\i,...,6}{\draw[zcoral,line width=.35pt] ({(\i-1)*5},{\j*4}) rectangle ++(5,4);}}
+  \foreach \i in {1,...,6}{\pgfmathtruncatemacro{\k}{7-\i}\fill[zcoral!20] ({(\i-1)*5},{\i*4}) rectangle ++(5,{\k*4}); \draw[zcoral,line width=.35pt] ({(\i-1)*5},{\i*4}) rectangle ++(5,{\k*4});}
+  \foreach \i in {1,...,6}{\foreach \j in {1,...,\i}{\draw[zazul,line width=.35pt] ({(\i-1)*5},{(\j-1)*4}) rectangle ++(5,4);}}
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (15,-1) {$6$ columnas de $7$};
+\end{tikzpicture}}{Dos escaleras $1 + 2 + \dots + 6$ encajan en un rectángulo de $6 \times 7$: cada una tiene la mitad, $21$.}
+
+\tema{Término o suma} El examen distingue con cuidado \emph{el término} de un lugar y \emph{la suma} de todos hasta ese lugar.
+Para la suma de una aritmética hay un truco que, según una historia famosa, usó Gauss de niño: escribir la suma al derecho y al
+revés (figura 13.3.2).
+
+\begin{propiedad}{Suma de una sucesión aritmética}
+La suma de los $n$ primeros términos de una sucesión aritmética es
+\begin{equation}
+  S_n = a_1 + a_2 + \dots + a_n = \frac{n\,(a_1 + a_n)}{2} .
+\end{equation}
+\end{propiedad}
+
+\noindent Si se escribe $S_n$ dos veces, una de menor a mayor y otra de mayor a menor, y se suman las columnas, cada columna da
+$a_1 + a_n$: lo que una fila gana en un salto, la otra lo pierde. Hay $n$ columnas, así que $2S_n = n(a_1 + a_n)$.
+
+\begin{ejemplo}{Los árboles del municipio}
+Resuelva el problema de la introducción.
+
+\solucion Es aritmética con $a_1 = 120$ y $d = 15$. El décimo año, por (1), $a_{10} = 120 + 9 \cdot 15 = 255$ árboles. En total,
+por (3),
+\[ S_{10} = \frac{10\,(120 + 255)}{2} = \frac{10 \cdot 375}{2} = 1\,875 \text{ árboles.} \]
+El décimo año se siembran $255$; en los diez años, $1\,875$. Confundir las dos preguntas es la trampa más común. \fin
+\end{ejemplo}
+
+Para las geométricas hay otra fórmula, que sale de un truco parecido: multiplicar la suma por la razón y restar.
+
+\begin{propiedad}{Suma de una sucesión geométrica}
+Si $r \neq 1$, la suma de los $n$ primeros términos de una sucesión geométrica es
+\begin{equation}
+  S_n = a_1 + a_1 r + \dots + a_1 r^{\,n-1} = a_1 \cdot \frac{r^{\,n} - 1}{r - 1} .
+\end{equation}
+\end{propiedad}
+
+\noindent En efecto, $rS_n = a_1 r + a_1 r^2 + \dots + a_1 r^{\,n}$; al restarle $S_n$ todos los términos del medio se cancelan y
+queda $rS_n - S_n = a_1 r^{\,n} - a_1$. Se despeja $S_n$.
+
+\begin{ejemplo}{Una cadena de mensajes}
+Una persona envía un mensaje a $3$ amigos; al día siguiente cada uno lo reenvía a $3$ personas nuevas, y así durante $7$ días
+contando el primero. ¿Cuántas personas lo recibieron el séptimo día? ¿Cuántas en total, contando a quien lo empezó?
+
+\solucion El día $1$ lo reciben $3$, el día $2$, $9$, \ldots: el séptimo día, $3^{7} = 2\,187$ personas. En total son
+$1 + 3 + 9 + \dots + 3^{7}$, una geométrica de $8$ términos con $a_1 = 1$ y $r = 3$. Por (4),
+\[ S_8 = 1 \cdot \frac{3^{8} - 1}{3 - 1} = \frac{6\,561 - 1}{2} = 3\,280 \text{ personas.} \]
+Siete días bastan para pasar de una persona a más de tres mil: así de rápido crece una geométrica. \fin
+\end{ejemplo}
+
+\tema{El límite} Algunas sucesiones no crecen sin fin ni saltan de un lado a otro: se acercan cada vez más a un número.
+
+\begin{definicion}{Límite de una sucesión}
+Una sucesión tiene \textbf{límite} $L$ si sus términos se acercan a $L$ tanto como se quiera cuando $n$ crece: a partir de algún
+lugar, todos quedan tan cerca de $L$ como se pida. Los términos pueden llegar a $L$ o no.
+\end{definicion}
+
+\begin{ejemplo}{¿A dónde va cada una?}
+Diga si tiene límite: (a) $a_n = \dfrac{n}{n + 1}$; (b) $b_n = \left(\tfrac12\right)^{n}$; (c) $c_n = (-1)^{n}$; (d) $d_n = n^{2}$.
+
+\solucion (a) Los términos son $\tfrac12, \tfrac23, \tfrac34, \dots$; para $n = 99$ vale $0.99$ y para $n = 999$, $0.999$. Como
+$\tfrac{n}{n+1} = 1 - \tfrac{1}{n+1}$ y $\tfrac{1}{n+1}$ se hace diminuto, el límite es $1$, aunque ningún término llegue a $1$.
+(b) $\tfrac12, \tfrac14, \tfrac18, \dots$ se acerca a $0$. (c) Salta entre $-1$ y $1$ sin decidirse: no tiene límite. (d)
+$1, 4, 9, 16, \dots$ crece sin fin: no tiene límite. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (32,16);
+  \fill[zazul!30] (0,0) rectangle (16,16); \fill[zazul!22] (16,8) rectangle (32,16); \fill[zazul!15] (16,0) rectangle (24,8);
+  \fill[zazul!9] (24,4) rectangle (32,8); \fill[zazul!5] (24,0) rectangle (28,4);
+  \draw[zazul,line width=.4pt] (16,0)--(16,16) (16,8)--(32,8) (24,0)--(24,8) (24,4)--(32,4) (28,0)--(28,4);
+  \node[font=\zsf\tiny,text=ztinta] at (8,8) {$\tfrac12$}; \node[font=\zsf\tiny,text=ztinta] at (24,12) {$\tfrac14$};
+  \node[font=\zsf\tiny,text=ztinta] at (20,4) {$\tfrac18$}; \node[font=\zsf\tiny,text=ztinta] at (28,6) {$\tfrac{1}{16}$};
+\end{tikzpicture}}{$\tfrac12 + \tfrac14 + \tfrac18 + \dots$ va llenando el rectángulo de área $1$ sin pasarse nunca.}
+
+\tema{Sumas que no crecen sin fin} Sumar infinitos números positivos puede dar un número finito. La figura 13.3.3 lo muestra:
+cada pedazo llena la mitad de lo que falta, y el total se acerca a $1$.
+
+\begin{propiedad}{Suma de una geométrica infinita}
+Si $-1 < r < 1$, la suma de todos los términos de la sucesión geométrica $a_1, a_1 r, a_1 r^2, \dots$ se acerca a
+\begin{equation}
+  S = \frac{a_1}{1 - r} .
+\end{equation}
+\end{propiedad}
+
+\noindent Sale de (4): si $|r| < 1$, $r^{\,n}$ se acerca a $0$ y $\tfrac{r^n - 1}{r - 1}$ se acerca a $\tfrac{-1}{r - 1} =
+\tfrac{1}{1 - r}$.
+
+\begin{ejemplo}{Un decimal y una pelota}
+(a) Escriba $0.333\ldots$ como suma infinita y halle su valor. (b) Una pelota se suelta desde $6$~m y en cada rebote sube a
+$\tfrac23$ de la altura de la que cayó. ¿Qué distancia recorre en total, subiendo y bajando?
+
+\solucion (a) $0.333\ldots = \tfrac{3}{10} + \tfrac{3}{100} + \tfrac{3}{1\,000} + \dots$, geométrica con $a_1 = \tfrac{3}{10}$ y
+$r = \tfrac{1}{10}$. Por (5), $S = \dfrac{3/10}{1 - 1/10} = \dfrac{3/10}{9/10} = \dfrac13$.
+
+(b) Las bajadas son $6 + 4 + \tfrac83 + \dots$, con $r = \tfrac23$: suman $\dfrac{6}{1 - 2/3} = 18$~m. Las subidas son
+$4 + \tfrac83 + \dots$: suman $\dfrac{4}{1 - 2/3} = 12$~m. En total, $18 + 12 = 30$~m, aunque la pelota rebote, en teoría,
+infinitas veces. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo atacar una sucesión}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Reste términos seguidos: si la diferencia es fija, es aritmética. Divida: si la razón es fija, es geométrica.
+  \item Lea si se pide \emph{el término} de un lugar o \emph{la suma} hasta ese lugar.
+  \item Para llegar al lugar $n$ cuente $n - 1$ saltos.
+  \item Si la lista no termina, pregúntese a dónde se acerca: una geométrica con $|r| < 1$ va a $0$ y su suma, a $\tfrac{a_1}{1 - r}$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Hay sucesiones que no son ni aritméticas ni geométricas: $1, 4, 9, 16, \dots$ (los cuadrados) tiene diferencias $3, 5, 7,
+    \dots$ que crecen. Su regla es $a_n = n^2$.
+  \item La suma de los $n$ primeros impares es $n^2$: $1 + 3 + 5 + 7 = 16$. Por (3): $\tfrac{n\,(1 + (2n - 1))}{2} = n^2$.
+  \item Que los términos se acerquen a $0$ no garantiza que la suma infinita sea finita: $1 + \tfrac12 + \tfrac13 + \tfrac14 +
+    \dots$ crece sin fin, aunque muy despacio. La fórmula (5) vale solo para geométricas con $|r| < 1$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un teatro la primera fila tiene $18$ sillas y cada fila tiene $2$ sillas más que la anterior. Si hay $20$ filas, ¿cuántas
+sillas hay en total?
+\par\vspace{2mm}
+\opc{A}{$740$}\quad\opc{B}{$56$}\quad\opc{C}{$760$}\quad\opc{D}{$1\,480$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La fila $20$ tiene $18 + 19 \cdot 2 = 56$ sillas, y
+  $S_{20} = \tfrac{20\,(18 + 56)}{2} = 740$.}
+\trampa{zcoral}{\textbf{B} es el número de sillas de la última fila, el término y no la suma.}
+\trampa{zcoral}{\textbf{C} cuenta $20$ saltos en vez de $19$: última fila de $58$ y suma $\tfrac{20 \cdot 76}{2} = 760$.}
+\trampa{zcoral}{\textbf{D} olvida dividir entre $2$ en la fórmula de la suma.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la sucesión es aritmética o geométrica y halle el término pedido.}
+\begin{probs}
+  \item $4, 11, 18, \dots$; lugar $15$. \res{Aritmética, $d = 7$: $4 + 14 \cdot 7 = 102$.}
+  \item $100, 93, 86, \dots$; lugar $11$.
+  \item $2, 8, 32, \dots$; lugar $6$. \res{Geométrica, $r = 4$: $2 \cdot 4^5 = 2\,048$.}
+  \item $243, 81, 27, \dots$; lugar $7$.
+  \item $-7, -2, 3, \dots$; lugar $20$. \res{Aritmética, $d = 5$: $-7 + 19 \cdot 5 = 88$.}
+  \item $1.5, 3, 6, \dots$; lugar $8$.
+\end{probs}
+\grupo{En los problemas 7 a 10 trabaje con la regla.}
+\begin{probs}
+  \item Si $a_n = 5n - 3$, halle $a_1$, $a_2$ y $a_{10}$. \res{$2$, $7$ y $47$.}
+  \item Si $a_n = 3 \cdot 2^{n}$, halle los tres primeros términos.
+  \item ¿En qué lugar de $7, 13, 19, \dots$ aparece $151$? \res{$7 + (n - 1) \cdot 6 = 151$: $n = 25$.}
+  \item En una aritmética $a_4 = 20$ y $a_9 = 45$. Halle $d$ y $a_1$.
+\end{probs}
+\grupo{En los problemas 11 a 16 calcule la suma.}
+\begin{probs}
+  \item $1 + 2 + 3 + \dots + 40$ \res{$\tfrac{40 \cdot 41}{2} = 820$.}
+  \item Los $15$ primeros términos de $5, 9, 13, \dots$
+  \item Los $6$ primeros términos de $2, 6, 18, \dots$ \res{$2 \cdot \tfrac{3^6 - 1}{2} = 728$.}
+  \item La suma de los $25$ primeros números impares.
+  \item $10 + 5 + 2.5 + \dots$ (sin fin) \res{$\tfrac{10}{1 - 1/2} = 20$.}
+  \item Escriba $0.777\ldots$ como suma infinita y como fracción.
+\end{probs}
+\grupo{En los problemas 17 a 20 diga a qué número se acerca la sucesión, si se acerca a alguno.}
+\begin{probs}
+  \item $a_n = \dfrac{n}{2n + 1}$ \res{A $\tfrac12$: los términos son $\tfrac13, \tfrac25, \tfrac37, \dots$}
+  \item $a_n = 4 + \left(\tfrac12\right)^{n}$
+  \item $a_n = \dfrac{(-1)^{n}}{n}$ \res{A $0$: salta de lado, pero cada vez más cerca de $0$.}
+  \item $a_n = n^{2} + 1$
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Sara ahorra $\$3\,000$ la primera semana y cada semana $\$500$ más que la anterior. ¿Cuánto habrá ahorrado en $20$ semanas? \res{$a_{20} = 12\,500$; $S_{20} = \tfrac{20\,(3\,000 + 12\,500)}{2} = \$155\,000$.}
+  \item Un cultivo de $200$ bacterias se triplica cada hora. ¿Cuántas hay al cabo de $5$ horas?
+  \item Un carro de $40$ millones pierde el $15\,\%$ de su valor cada año. ¿Cuánto vale a los $3$ años? \res{$40 \cdot 0.85^3 \approx 24.6$ millones.}
+  \item Una pelota se suelta desde $10$~m y en cada rebote sube a $\tfrac35$ de la altura anterior. ¿Qué distancia total recorre?
+  \item Una pirámide de latas tiene $1$ lata arriba, $2$ en la segunda fila, $3$ en la tercera, y así hasta $15$ filas. ¿Cuántas latas tiene? \res{$\tfrac{15 \cdot 16}{2} = 120$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item El término $30$ de la sucesión $8, 14, 20, \dots$ es
+    \abcd{$182$}{$188$}{$180$}{$174$}
+    \res{A. $8 + 29 \cdot 6 = 182$. (B cuenta $30$ saltos.)}
+  \item Al crecer $n$, la sucesión $\dfrac{3n - 2}{n}$ se acerca a
+    \abcd{$3$}{$-2$}{$1$}{ningún número}
+  \item Una hoja de $0.1$~mm de grosor se dobla por la mitad $10$ veces. Su grosor final es cerca de
+    \abcd{$102$~mm}{$1$~mm}{$2$~mm}{$10$~mm}
+    \res{A. Se duplica $10$ veces: $0.1 \cdot 2^{10} = 102.4$~mm.}
+  \item La suma $30 + 10 + \tfrac{10}{3} + \dots$, sin fin, se acerca a
+    \abcd{$45$}{$40$}{$60$}{crece sin fin}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una sucesión aritmética tener límite? \res{Solo si $d = 0$, es decir, si es constante; si no, crece o decrece sin fin.}
+  \item ¿Por qué $1 + \tfrac12 + \tfrac14 + \tfrac18 + \dots$ nunca pasa de $2$?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Ordene de menor a mayor: $\tfrac58$, $0.6$, $63\,\%$ y $0.\overline{6}$. \resp{$0.6 < \tfrac58 = 0.625 < 63\,\% < 0.\overline{6}$.}
+  \item Calcule $\tfrac34 - \tfrac25$ y $\tfrac34 \div \tfrac25$. \resp{$\tfrac{7}{20}$ y $\tfrac{15}{8}$.}
+  \item Escriba $0.\overline{18}$ como fracción. \resp{$\tfrac{18}{99} = \tfrac{2}{11}$.}
+  \item Calcule $(4 \cdot 10^{-3})(2.5 \cdot 10^{8})$ en notación científica. \resp{$10 \cdot 10^{5} = 1 \cdot 10^{6}$.}
+  \item Un glaciar retrocede unos $2.5 \cdot 10^{1}$~m al año. ¿Cuánto retrocede en $4 \cdot 10^{2}$ años? \resp{$1 \cdot 10^{4}$~m, unos $10$~km.}
+  \item ¿$\sqrt{50}$ es racional o irracional? ¿Y $\sqrt{0.25}$? \resp{$\sqrt{50}$ es irracional; $\sqrt{0.25} = 0.5$ es racional.}
+  \item ¿Cuántos subconjuntos tiene un conjunto de $6$ elementos? \resp{$2^6 = 64$.}
+  \item De $90$ estudiantes, $50$ ven fútbol, $35$ ven ciclismo y $15$ ven los dos. ¿Cuántos no ven ninguno? ¿Cuántos ven solo ciclismo? \resp{Ninguno: $90 - 70 = 20$; solo ciclismo: $20$.}
+  \item El $70\,\%$ de un curso aprobó Química, el $60\,\%$ Física y el $10\,\%$ no aprobó ninguna. ¿Qué porcentaje aprobó las dos? \resp{$70 + 60 - 90 = 40\,\%$.}
+  \item $U = \{1, \dots, 12\}$, $A$ = múltiplos de $3$, $B$ = números pares. Halle $A \cap B$ y $n(A \cup B)$. \resp{$A \cap B = \{6, 12\}$; $n(A \cup B) = 4 + 6 - 2 = 8$.}
+  \item «Ningún pez es mamífero y todas las ballenas son mamíferos». ¿Cómo quedan los conjuntos de peces y ballenas? \resp{Disjuntos: el círculo de las ballenas va dentro del de los mamíferos, que no toca al de los peces.}
+  \item Halle el término $25$ de $3, 7, 11, \dots$ \resp{$3 + 24 \cdot 4 = 99$.}
+  \item Halle la suma de los $25$ primeros términos de $3, 7, 11, \dots$ \resp{$\tfrac{25\,(3 + 99)}{2} = 1\,275$.}
+  \item Halle el término $7$ de $4, -8, 16, \dots$ \resp{$r = -2$: $4 \cdot (-2)^6 = 256$.}
+  \item ¿A qué se acerca $a_n = \dfrac{5n + 2}{n}$? \resp{A $5$, porque $a_n = 5 + \tfrac2n$.}
+  \item Halle la suma sin fin $12 + 3 + \tfrac34 + \dots$ \resp{$r = \tfrac14$: $\tfrac{12}{3/4} = 16$.}
+\end{probs}
+\end{problemas}

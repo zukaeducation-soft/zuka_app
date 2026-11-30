@@ -1,0 +1,1040 @@
+% Capítulo «Problemas complejos» (mundo icf-sc-sistemico de la app). Libro 3, Sociales y Ciudadanas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los casos y los textos no repiten los de la app.
+\capitulo{Problemas\\complejos}{%
+  \lista{5.1}{Causas y consecuencias}
+  \lista{5.2}{Dimensiones en choque}
+  \lista{5.3}{Efectos de una intervención}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm,
+      nd/.style={draw=#1,fill=#1!14,line width=.5pt,rounded corners=1.5pt,font=\zsf\scriptsize,text=znoche,inner sep=1.6pt,minimum height=5mm},
+      fl/.style={-{Stealth[length=1.8mm]},line width=.6pt,draw=#1}]
+    \node[nd=zambar] (a) at (0,36) {causa de fondo};
+    \node[nd=zambar] (b) at (0,22) {causa de fondo};
+    \node[nd=zcoral] (c) at (0,8) {detonante};
+    \node[nd=zazul,minimum height=8mm,font=\zsf\small\bfseries] (p) at (40,22) {el problema};
+    \node[nd=zverde] (d) at (78,36) {consecuencia};
+    \node[nd=zverde] (e) at (78,8) {consecuencia};
+    \draw[fl=zambar] (a.east) -- (p.north west);
+    \draw[fl=zambar] (b.east) -- (p.west);
+    \draw[fl=zcoral] (c.east) -- (p.south west);
+    \draw[fl=zverde] (p.north east) -- (d.west);
+    \draw[fl=zverde] (p.south east) -- (e.west);
+    \draw[fl=zviol,dashed] (d.north) to[out=110,in=60] node[midway,above,font=\zsf\tiny,text=zviol] {y vuelve a empezar} (a.north);
+    \draw[fl=zviol,dashed] (e.east) to[out=0,in=-90] (90,22) node[right,font=\zsf\tiny,text=zviol,align=left] {otra\\cara};
+  \end{tikzpicture}}{%
+  Una quebrada que se desborda, un barrio que se queda sin comercio, un pueblo dividido por una carretera: los problemas de una
+  sociedad casi nunca tienen una sola causa, una sola cara ni una sola solución. Este capítulo enseña a pensarlos como
+  \emph{sistemas}: piezas que se empujan unas a otras.
+
+  Primero aprenderá a separar lo que dispara un hecho de lo que lo venía preparando, a seguir las cadenas de causas y a
+  reconocer cuándo dos cosas que van juntas no se causan. Después verá que un mismo problema tiene caras económicas,
+  ambientales, sociales, culturales, políticas y jurídicas, y que mejorar una puede empeorar otra. Al final estudiará qué pasa
+  cuando alguien interviene: los efectos que se buscan, los que nadie quería y cómo saber si una medida funcionó.
+
+  En el examen estas preguntas traen un caso corto y piden \emph{razonar}: cuál es la causa de fondo, qué dimensiones chocan,
+  qué efecto no esperado es más probable. Casi nunca hay que saber datos de memoria; hay que leer con cuidado y no quedarse con
+  la explicación más fácil.}
+
+% =====================================================================
+\seccion{Causas y consecuencias}
+\begin{entrada}
+\begin{repaso}
+  \item Distinguir un hecho de una opinión en una fuente (capítulo 4).
+  \item Ordenar sucesos en el tiempo: antes, al mismo tiempo, después.
+  \item Leer un porcentaje y un cambio porcentual (libro de Matemáticas, sección 1.1).
+\end{repaso}
+\introduccion En un mismo año cerraron tres panaderías de un barrio de una ciudad intermedia. Los vecinos tienen su
+explicación: «Fue la harina, que subió», dice uno. «Fue el supermercado de cadena que abrieron en la esquina», dice otra. «Fue
+que los jóvenes se están yendo y el barrio se quedó de viejos», dice un tercero. ¿Quién tiene la razón? Tal vez los tres un
+poco. Esta sección enseña a ordenar las explicaciones de un problema social y a responder la pregunta de fondo:
+\begin{center}\itshape ¿Qué causó de verdad lo que pasó, y qué vino después?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.1 de Sociales. En la app subrayas causas y consecuencias en un texto; aquí están las definiciones, las
+pruebas para distinguir cada tipo de causa y muchos más casos.}
+
+\tema{Causa y consecuencia} Decir que A es una causa de B es decir que A ayudó a que B ocurriera: si A no hubiera pasado, B no
+habría pasado, o habría pasado de otra manera. B es, entonces, una consecuencia de A. La relación tiene una dirección y un
+orden en el tiempo: la causa va antes y la consecuencia después.
+
+\begin{definicion}{Causa y consecuencia}
+Una \textbf{causa} de un hecho es una condición o un suceso sin el cual el hecho no habría ocurrido, o habría ocurrido de
+forma distinta. Una \textbf{consecuencia} es lo que resulta de una causa. Para comprobar una relación causal se usa la
+\textbf{prueba del «si no»}: se imagina la situación sin la supuesta causa y se pregunta si el hecho habría cambiado.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\a/\b in {0/2/30,3.4/5/27,6.8/8/24,10.2/11/21}{%
+    \fill[zambar!30,rounded corners=1.4mm] (\a,\y) rectangle (\b,\y+3); \draw[zambar!80!black,line width=.35pt,rounded corners=1.4mm] (\a,\y) rectangle (\b,\y+3);}
+  \node[font=\zsf\tiny,text=zambar!80!black] at (16,-3.5) {la leña: causas de fondo};
+  \fill[zcoral] (34,20) circle (.9);
+  \foreach \a in {0,45,...,315}{\draw[zcoral,line width=.45pt] (34,20) ++(\a:1.6) -- ++(\a:1.6);}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (34,23.5) {la chispa: detonante};
+  \draw[zgris,-{Stealth[length=1.4mm]},line width=.45pt] (32,18) to[bend left=25] (21,14.5);
+\end{tikzpicture}}{Sin leña, la chispa se apaga sola; sin chispa, la leña espera. El detonante explica \emph{cuándo}; las causas
+de fondo explican \emph{por qué} y \emph{por qué tan grave}.}
+
+Las palabras del texto ayudan. Anuncian una causa: \emph{porque, debido a, a causa de, ya que, por}. Anuncian una consecuencia:
+\emph{por eso, así que, en consecuencia, de modo que, provocó, llevó a}. Pero cuidado: la palabra no basta. Hay que revisar
+que de verdad una cosa produzca la otra.
+
+\begin{ejemplo}{¿Cuál es la causa y cuál la consecuencia?}
+Diga la causa y la consecuencia en cada oración. (a) «El puerto dejó de recibir barcos grandes, así que muchos estibadores
+quedaron sin trabajo». (b) «Las ventas de paraguas subieron porque empezó la temporada de lluvias». (c) «Debido al alza de los
+fletes, el arroz llegó más caro a las tiendas de la isla».
+
+\solucion (a) Causa: el puerto dejó de recibir barcos grandes; consecuencia: los estibadores sin trabajo. (b) Causa: la
+temporada de lluvias; consecuencia: el alza de las ventas. Observe que aquí la consecuencia va primero en la oración: el orden
+de las palabras no es el orden de los hechos. (c) Causa: el alza de los fletes (el costo de transportar la carga);
+consecuencia: el arroz más caro. En los tres casos funciona la prueba del «si no»: sin lluvias, no se habrían vendido más
+paraguas. \fin
+\end{ejemplo}
+
+\tema{El detonante y las causas de fondo} No todas las causas pesan igual ni actúan igual. Algunas se acumulan durante años
+sin que nadie las note; otra, de repente, hace que todo estalle. Es la diferencia entre la leña y la chispa (figura 5.1.1).
+
+\begin{definicion}{Detonante y causa de fondo}
+El \textbf{detonante} (o causa inmediata) es el suceso que dispara el hecho en un momento preciso. Las \textbf{causas de
+fondo} (o estructurales) son condiciones que se fueron acumulando antes y que hicieron posible el hecho, o lo hicieron más
+grave. El detonante suele ser un suceso visible y fechado; las causas de fondo suelen ser situaciones que duran.
+\end{definicion}
+
+\begin{ejemplo}{El incendio de los cerros}
+En febrero, un incendio forestal quemó doscientas hectáreas de los cerros de una ciudad andina. Empezó con una fogata mal
+apagada. Los bomberos explicaron que llevaba dos meses sin llover, que buena parte de los cerros estaba cubierta por una
+planta invasora que arde con facilidad y que no se habían abierto las franjas sin vegetación que frenan el fuego. Separe el
+detonante de las causas de fondo.
+
+\solucion El detonante es la fogata mal apagada: dice cuándo y dónde empezó. Las causas de fondo son tres: la sequía, la
+planta invasora y la falta de franjas cortafuego. Ellas explican por qué el fuego llegó a doscientas hectáreas. Una pregunta
+lo confirma: con los cerros húmedos, sin la planta y con cortafuegos, ¿la misma fogata habría quemado doscientas hectáreas?
+Seguramente no. Por eso, si la respuesta oficial fuera solo «prohibir las fogatas», el próximo incendio lo podría prender una
+colilla o un vidrio al sol. \fin
+\end{ejemplo}
+
+\begin{propiedad}{La prueba del «¿por qué ahora?»}
+Si una explicación responde \emph{por qué ocurrió ese día}, probablemente nombra el detonante. Si responde \emph{por qué
+pudo ocurrir} o \emph{por qué fue tan grave}, nombra una causa de fondo. Un detonante parecido en otro momento, sin las
+mismas causas de fondo, no produce el mismo resultado.
+\end{propiedad}
+
+La distinción no es solo de los problemas de un barrio: sirve igual para los grandes hechos de la historia.
+
+\begin{ejemplo}{Una guerra mundial y un disparo}
+El 28 de junio de 1914 un joven nacionalista serbio de Bosnia asesinó en Sarajevo al heredero del trono de Austria-Hungría,
+el archiduque Francisco Fernando. Un mes después empezó la Primera Guerra Mundial. ¿El asesinato causó la guerra?
+
+\solucion Fue el detonante. Pero un crimen así, por sí solo, no explica que en pocas semanas estuvieran en guerra las grandes
+potencias de Europa. Las causas de fondo venían de años atrás: dos bloques de alianzas que obligaban a unos países a entrar si
+entraba otro, la competencia por colonias y mercados, la carrera por tener más armas y los nacionalismos. El asesinato encendió
+una leña que ya estaba amontonada. Aplicando la propiedad 5.1.1: el disparo explica por qué la guerra empezó en el verano de
+1914; las alianzas y la rivalidad explican por qué pudo convertirse en una guerra mundial. \fin
+\end{ejemplo}
+
+\tema{Varias causas a la vez} Los problemas sociales casi siempre tienen \textbf{causalidad múltiple}: varias causas actúan
+juntas y ninguna, sola, alcanza para explicar el resultado. Buscar «la» causa es el error más común.
+
+\begin{ejemplo}{Las panaderías que cerraron}
+Vuelva a las tres explicaciones de la introducción: el alza de la harina, el supermercado nuevo y la salida de los jóvenes.
+¿Puede alguna ser la única causa?
+
+\solucion Ninguna lo es, y la prueba del «si no» lo muestra. Si solo hubiera subido la harina, la habrían pagado todas las
+panaderías de la ciudad, y no cerraron todas. Si solo hubiera llegado el supermercado, las panaderías habrían podido competir
+con un barrio lleno de clientes. Si solo se hubieran ido los jóvenes, el negocio habría bajado de a poco, sin cerrar tres en
+un año. Juntas, las tres explican lo ocurrido: los costos subieron, los clientes bajaron y apareció un competidor. Además,
+tienen naturaleza distinta: una es económica (la harina), otra de mercado (el competidor) y otra social y demográfica (la
+población que envejece). En la sección 5.2 se verá que esas son \emph{dimensiones} del problema. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    bx/.style={draw=#1,fill=#1!14,line width=.45pt,rounded corners=1.2pt,font=\zsf\scriptsize,text=znoche,align=center,inner sep=1.5pt,text width=27mm}]
+  \node[bx=zazul,text width=40mm,font=\zsf\small\bfseries] (p) at (60,20) {cierran tres panaderías};
+  \node[bx=zambar] (c1) at (15,2) {sube el precio\\de la harina};
+  \node[bx=zambar] (c2) at (60,2) {abre un supermercado\\de cadena};
+  \node[bx=zambar] (c3) at (105,2) {los jóvenes se van;\\el barrio envejece};
+  \node[bx=zverde] (e1) at (15,38) {cinco empleados\\sin trabajo};
+  \node[bx=zverde] (e2) at (60,38) {la calle queda\\más sola de noche};
+  \node[bx=zverde] (e3) at (105,38) {los vecinos mayores\\caminan más lejos};
+  \foreach \c in {c1,c2,c3}{\draw[-{Stealth[length=1.6mm]},zambar!80!black,line width=.55pt] (\c.north) -- (p.south);}
+  \foreach \e in {e1,e2,e3}{\draw[-{Stealth[length=1.6mm]},zverde!80!black,line width=.55pt] (p.north) -- (\e.south);}
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=west] at (-8,-6) {RAÍCES: causas};
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (-8,46) {RAMAS: consecuencias};
+\end{tikzpicture}}{Árbol de problemas: las causas abajo, como raíces; el problema en el tronco; las consecuencias arriba, como
+ramas. Se lee de abajo hacia arriba.}
+
+\begin{procedimiento}{Cómo armar un árbol de problemas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba el problema en una frase corta y concreta («cierran tres panaderías», no «la crisis»).
+  \item Debajo, liste las causas. Pregunte por cada una: ¿es un detonante o una causa de fondo?
+  \item Arriba, liste las consecuencias. Pregunte por cada una: ¿es directa o llega después de otros pasos?
+  \item Use la prueba del «si no» en cada flecha. Si la flecha no la pasa, bórrela.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Cadenas de causas} Una consecuencia puede volverse, a su vez, causa de otra cosa. Así se forma una \textbf{cadena
+causal}. Las cadenas explican cómo un hecho lejano termina afectando la vida de personas que no tenían nada que ver con él.
+
+\begin{definicion}{Cadena causal}
+Una \textbf{cadena causal} es una sucesión de hechos en la que cada uno es consecuencia del anterior y causa del siguiente:
+$A \to B \to C \to D$. La primera es una causa \emph{indirecta} de la última. Cada eslabón es un lugar donde otras causas
+pueden sumarse o donde la cadena se puede cortar.
+\end{definicion}
+
+\begin{ejemplo}{Del maíz importado al huevo del desayuno}
+Colombia importa buena parte del maíz amarillo con que se hace el alimento de pollos y gallinas. Suponga que el precio
+internacional de ese maíz sube y, al mismo tiempo, el peso se devalúa frente al dólar. Arme la cadena hasta el desayuno de una
+familia.
+
+\solucion Un eslabón por renglón:
+\begin{center}\zsf\small
+\begin{tabular}{@{}r@{\enspace}l@{}}
+1. & sube el precio del maíz en dólares y cada dólar cuesta más pesos \\
+2. & el maíz importado llega más caro en pesos \\
+3. & sube el costo del alimento para aves \\
+4. & los avicultores suben el precio del huevo y del pollo \\
+5. & la familia paga más por la misma comida, o compra menos
+\end{tabular}\end{center}
+La cadena muestra dos causas de afuera (el precio internacional y la tasa de cambio) que se juntan en el primer eslabón.
+También muestra dónde se podría cortar: por ejemplo, si se produjera más maíz en el país, el eslabón 2 pesaría menos. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    bx/.style={draw=zcoral,fill=zcoral!12,line width=.45pt,rounded corners=1.2pt,font=\zsf\tiny,text=znoche,align=center,inner sep=1pt,text width=12.5mm}]
+  \node[bx] (a) at (19,28) {cierran\\locales};
+  \node[bx] (b) at (31,15) {la calle queda\\oscura y sola};
+  \node[bx] (c) at (19,2) {van menos\\clientes};
+  \node[bx] (d) at (7,15) {bajan las\\ventas};
+  \draw[-{Stealth[length=1.4mm]},zcoral,line width=.55pt] (a) to[bend left=25] (b);
+  \draw[-{Stealth[length=1.4mm]},zcoral,line width=.55pt] (b) to[bend left=25] (c);
+  \draw[-{Stealth[length=1.4mm]},zcoral,line width=.55pt] (c) to[bend left=25] (d);
+  \draw[-{Stealth[length=1.4mm]},zcoral,line width=.55pt] (d) to[bend left=25] (a);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,align=center] at (19,15) {cada\\vuelta,\\peor};
+\end{tikzpicture}}{Un círculo vicioso: cada vuelta deja el problema peor que la anterior.}
+
+\tema{Círculos} A veces la cadena se muerde la cola: la última consecuencia vuelve a alimentar la primera causa. Se dice que hay
+\textbf{retroalimentación}.
+
+\begin{definicion}{Círculo vicioso y círculo virtuoso}
+Hay un \textbf{círculo vicioso} cuando una cadena causal vuelve a su comienzo y empeora el problema en cada vuelta. Hay un
+\textbf{círculo virtuoso} cuando la vuelta mejora la situación. En los dos casos el problema se sostiene solo: aunque
+desaparezca la causa que lo empezó, el círculo sigue girando.
+\end{definicion}
+
+\begin{ejemplo}{El centro que se apaga}
+En el centro histórico de un municipio cierran algunos almacenes porque la gente prefiere el nuevo centro comercial de las
+afueras. Explique por qué el centro puede seguir vaciándose aunque el centro comercial cierre más adelante.
+
+\solucion Cuando cierran locales, la calle queda oscura y con menos gente; una calle sola parece insegura, así que van menos
+clientes; con menos clientes bajan las ventas y cierran más locales (figura 5.1.3). El círculo ya no necesita al centro
+comercial para seguir girando: se alimenta a sí mismo. Por eso, para romperlo, no basta quitar la causa del comienzo: hay que
+actuar en algún eslabón del círculo, por ejemplo con iluminación, ferias de fin de semana o arriendos más bajos para quien abra
+un local. El mismo esquema, al revés, es un círculo virtuoso: más locales, más gente, más ventas, más locales. \fin
+\end{ejemplo}
+
+\tema{Juntas no es por} Que dos cosas aparezcan juntas, o una después de otra, no prueba que una cause la otra. Es la trampa
+más frecuente en las noticias y en el examen.
+
+\begin{definicion}{Asociación y causalidad}
+Dos hechos están \textbf{asociados} (o correlacionados) cuando tienden a aparecer juntos: donde hay más de uno, suele haber más
+del otro. Hay \textbf{causalidad} solo si uno produce el otro. Una asociación puede deberse a una causa, pero también a un
+\textbf{tercer factor} que produce los dos, a que la causa va al revés (\textbf{causalidad inversa}) o a una coincidencia.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    bx/.style={draw=#1,fill=#1!14,line width=.45pt,rounded corners=1.2pt,font=\zsf\tiny,text=znoche,align=center,inner sep=1.2pt,text width=13mm}]
+  \node[bx=zambar,text width=20mm] (t) at (19,22) {ingreso y estudio\\de los padres};
+  \node[bx=zazul] (a) at (7,4) {libros\\en la casa};
+  \node[bx=zazul] (b) at (31,4) {puntaje en\\la prueba};
+  \draw[-{Stealth[length=1.4mm]},zambar!80!black,line width=.55pt] (t) -- (a);
+  \draw[-{Stealth[length=1.4mm]},zambar!80!black,line width=.55pt] (t) -- (b);
+  \draw[zgris,dashed,line width=.5pt] (a) -- node[below,font=\zsf\tiny,text=zgris] {van juntos} (b);
+\end{tikzpicture}}{Un tercer factor puede producir los dos hechos que se ven juntos.}
+
+\begin{ejemplo}{Los libros de la casa}
+Un estudio encuentra que los estudiantes que tienen más de cien libros en la casa sacan, en promedio, mejores puntajes en una
+prueba nacional. Un periódico titula: «Compre libros y su hijo sacará mejor puntaje». ¿Qué falla?
+
+\solucion Los datos muestran una asociación; el titular la convierte en causa. Hay un tercer factor probable: los hogares con
+más ingresos y padres con más años de estudio suelen tener más libros \emph{y} también más condiciones para que los hijos
+estudien (tiempo, tranquilidad, colegio, internet). Ese factor produciría los dos hechos (figura 5.1.4). No se descarta que los
+libros ayuden: leer ayuda. Pero estos datos no lo prueban. Para saberlo habría que comparar estudiantes parecidos en todo lo
+demás, unos con libros y otros sin ellos. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Tres preguntas antes de creer una causa}
+Cuando dos hechos A y B van juntos, antes de concluir que A causa B pregunte:
+(1) ¿hay un tercer factor que produzca los dos?; (2) ¿no será que B causa A?; (3) ¿se comparó con casos en los que no hubo
+A? Si alguna respuesta es dudosa, la conclusión prudente es «están asociados», no «A causa B».
+\end{propiedad}
+
+La segunda pregunta evita un error curioso. En una ciudad, los barrios con más policías tienen más delitos. ¿Los policías
+causan delitos? Lo más probable es lo contrario: la policía se envía a donde ya hay más delitos. La causa va de B a A.
+
+\tema{Consecuencias cercanas y lejanas} Las consecuencias también vienen en eslabones. Una \textbf{consecuencia directa}
+aparece enseguida y se sigue sin pasos intermedios. Una \textbf{consecuencia indirecta} llega después de otros eslabones, y
+cuanto más lejos está, más causas distintas se le suman y más incierta se vuelve.
+
+\begin{ejemplo}{La vía que se cerró}
+Un derrumbe cierra durante tres meses la única carretera pavimentada entre una región productora de frutas y la capital del
+departamento. Ordene estas consecuencias de la más directa a la más lejana: (a) algunos campesinos dejan de sembrar para la
+siguiente cosecha; (b) los camiones toman una vía destapada que tarda cinco horas más; (c) la fruta llega más cara a la capital;
+(d) se pierde parte de la fruta que se daña en el viaje.
+
+\solucion La más directa es (b): el cierre obliga a tomar otra vía, sin ningún paso intermedio. De ahí salen (d), porque un viaje
+más largo daña más fruta, y (c), porque el transporte cuesta más y llega menos fruta. La más lejana es (a): depende de que los
+precios que recibe el campesino bajen y de que espere que la vía siga cerrada; ahí ya pesan otras causas, como sus deudas o el
+precio de los abonos. Orden: (b), (d), (c), (a). Una pregunta del tipo «¿cuál es la consecuencia más directa?» pide (b). \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Después de» no es «a causa de». Que B ocurra después de A es necesario para que A cause B, pero no es suficiente.
+  \item El detonante no es una causa «falsa». Es una causa real; solo que no explica, sola, la magnitud del problema.
+  \item Una misma persona puede ser causa y víctima de un problema: quien bota basura en la quebrada también sufre el
+    desborde. Los sistemas sociales están llenos de esas vueltas.
+  \item Las palabras \emph{origina} y \emph{alimenta} no son iguales: algo puede no haber empezado un problema y, sin embargo,
+    hacerlo durar más. En el capítulo 6 se usa esta diferencia para el conflicto armado.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Tras una fiesta patronal, cuarenta personas de una vereda enfermaron del estómago. El hospital confirmó que el agua servida en
+la fiesta estaba contaminada. La vereda no tiene acueducto ni alcantarillado: las familias toman agua de un tanque que se llena
+con la quebrada, y las aguas negras van a pozos sin revestir. ¿Cuál es la causa de fondo del brote?
+\par\vspace{2mm}
+\opc{A}{El agua contaminada que se sirvió en la fiesta.}
+\opc{B}{La falta de acueducto y alcantarillado en la vereda.}
+\opc{C}{La cantidad de invitados que llegó a la fiesta.}
+\opc{D}{La distancia entre la vereda y el hospital.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Es una condición que venía de antes y que hace posible que cualquier día de mucho
+  consumo de agua termine en un brote.}
+\trampa{zcoral}{\textbf{A} es el detonante: explica por qué el brote ocurrió ese día. Suena muy lógica, y por eso es la trampa.}
+\trampa{zcoral}{\textbf{C} pudo hacer el brote más grande, pero con agua potable cuarenta invitados no habrían enfermado.}
+\trampa{zcoral}{\textbf{D} no causa el brote: agrava sus consecuencias, porque la atención llega más tarde.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 3 diga cuál es la causa y cuál la consecuencia.}
+\begin{probs}
+  \item «Como el bus escolar dejó de subir a la vereda, varios niños faltan a clase». \res{Causa: el bus dejó de subir. Consecuencia: los niños faltan.}
+  \item «El colegio ganó el concurso de robótica; por eso la alcaldía le donó diez computadores». \res{Causa: ganar el concurso. Consecuencia: la donación de los computadores.}
+  \item «Los cafeteros recibieron menos dinero debido a la caída del precio internacional del café». \res{Causa: la caída del precio internacional. Consecuencia: los cafeteros reciben menos dinero.}
+\end{probs}
+\grupo{En los problemas 4 a 6 diga si el hecho señalado es un detonante o una causa de fondo.}
+\begin{probs}
+  \item Un edificio viejo se cae durante un temblor leve. Hecho: la estructura no cumplía las normas de construcción. \res{Causa de fondo: venía de antes y explica por qué un temblor leve bastó.}
+  \item Una protesta de transportadores empieza el día en que se anuncia un nuevo peaje. Hecho: el anuncio del peaje. \res{Detonante: explica por qué la protesta empezó ese día.}
+  \item Una empresa quiebra el mes en que pierde a su principal cliente. Hecho: llevaba cinco años endeudándose para pagar sueldos. \res{Causa de fondo; la pérdida del cliente fue el detonante.}
+\end{probs}
+\grupo{En los problemas 7 a 9 diga qué falla en la conclusión.}
+\begin{probs}
+  \item «En los meses en que más se venden helados hay más quemaduras de sol. Los helados causan quemaduras». \res{Hay un tercer factor: los días de sol y calor aumentan las dos cosas.}
+  \item «Los hospitales con más médicos tienen más muertes al año. Los médicos son un peligro». \res{Hay un tercer factor: los hospitales grandes atienden más pacientes y casos más graves, por eso tienen más médicos y más muertes.}
+  \item «Desde que el alcalde se posesionó bajaron los homicidios en el país entero. Fue gracias a él». \res{Si bajaron en todo el país, la causa probable es más general; habría que comparar con municipios con otros alcaldes.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{El colegio que se quedó sin primero}{Crónica escrita para este libro}
+En 2015 la Institución Educativa de El Mirador, en la montaña de un municipio cafetero, tenía doscientos cuarenta estudiantes.
+Este año tiene ciento diez, y por primera vez no abrió el grado primero: no se matricularon niños suficientes.\linelabel{sl1}
+
+La rectora tiene varias explicaciones. La más visible es que en 2021 se cayó el puente colgante de la quebrada y los niños de
+la otra orilla quedaron a dos horas a pie.\linelabel{sl2} Pero los niños de este lado también son menos. «Las familias jóvenes se
+fueron a la ciudad cuando el precio del café estuvo bajo varios años seguidos», explica.\linelabel{sl3} Las que se quedaron tienen
+menos hijos que sus abuelos.
+
+Con menos estudiantes, la secretaría de educación quitó dos profesores. Con menos profesores, se juntaron grados en un mismo
+salón, y algunos padres que podían pagar el transporte llevaron a sus hijos al colegio del pueblo.\linelabel{sl4} «Cada vez que
+se va un niño, es más fácil que se vaya otro», dice la rectora.
+
+Un concejal propuso reconstruir el puente. Todos están de acuerdo. Pero la rectora advierte que, aunque el puente vuelva, la
+vereda seguirá perdiendo familias si el campo no deja ganar lo suficiente para vivir.\linelabel{sl5}
+\end{lectura}
+
+\begin{problemas}
+\grupo{Los problemas 10 a 14 se refieren a la crónica.}
+\begin{probs}
+  \item ¿Qué hecho del texto funciona como detonante de la caída de matrículas de la otra orilla? \res{La caída del puente en 2021 (\renglon{sl2}).}
+  \item Nombre dos causas de fondo de que haya menos niños en la vereda. \res{Los años de mal precio del café, que hicieron emigrar a las familias jóvenes, y que las familias tienen menos hijos.}
+  \item Escriba la cadena causal que describe el tercer párrafo, desde «menos estudiantes» hasta «más familias se van». \res{Menos estudiantes $\to$ quitan profesores $\to$ se juntan grados $\to$ padres que pueden pagar se llevan a sus hijos $\to$ menos estudiantes.}
+  \item La frase «cada vez que se va un niño, es más fácil que se vaya otro» describe un
+    \abcd{detonante}{círculo vicioso}{tercer factor}{círculo virtuoso} \res{B. La salida de cada niño alimenta la de los demás y el problema empeora en cada vuelta.}
+  \item ¿Qué advierte la rectora en el \renglon{sl5} sobre la propuesta del concejal? \res{Que reconstruir el puente ataca el detonante, pero no la causa de fondo económica; sin ingresos en el campo, las familias seguirán yéndose.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un barrio aumentaron los robos de celulares el mismo año en que cerró la estación de policía y en que llegó mucha
+    gente nueva a vivir. Proponga cómo averiguar cuál de las dos cosas pesó más. \res{Comparar con barrios parecidos: donde cerró la estación sin llegar gente nueva, y donde llegó gente sin cerrar la estación. También mirar en qué meses subieron los robos.}
+  \item Una ciudad sufre un racionamiento de energía en una temporada seca. Arme una cadena de cuatro eslabones que vaya de la
+    sequía a las ventas de un pequeño restaurante. \res{Por ejemplo: sequía $\to$ bajan los embalses $\to$ se raciona la energía $\to$ el restaurante cierra unas horas o no puede refrigerar $\to$ bajan sus ventas.}
+  \item Dé un ejemplo de círculo virtuoso en su colegio o su barrio y diga en qué eslabón se podría empezar. \res{Por ejemplo: más estudiantes en la biblioteca $\to$ el colegio compra más libros $\to$ la biblioteca es más atractiva $\to$ van más estudiantes; se puede empezar comprando libros.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un municipio registra que, desde que se instaló una antena de telefonía, aumentaron las consultas médicas por dolor de
+    cabeza. El mismo año abrió el primer centro de salud de la zona. La explicación más prudente es que
+    \abcd{la antena causa dolor de cabeza}{las consultas aumentaron porque ahora hay dónde consultar}{los datos son falsos}{los dolores de cabeza causaron la antena}
+    \res{B. Hay otra causa que explica el aumento de las consultas registradas; la asociación con la antena no prueba nada.}
+  \item En una región, la llegada de una plaga a los cultivos de plátano coincidió con años de monocultivo y sin rotación. La
+    plaga es
+    \abcd{la causa de fondo de las pérdidas}{una consecuencia de las pérdidas}{el detonante de las pérdidas}{un tercer factor que explica el monocultivo}
+    \res{C. Es el suceso que dispara las pérdidas; los años de monocultivo sin rotación son la causa de fondo.}
+  \item Al subir el precio del pasaje del metro, la consecuencia más directa es que
+    \abcd{baja la contaminación de la ciudad}{los usuarios pagan más por cada viaje}{suben los arriendos cerca de las estaciones}{se construyen más líneas}
+    \res{B. Ocurre enseguida y sin pasos intermedios; las demás dependen de otros eslabones y de otras causas.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué se dice que el detonante «sí es una causa»? Explique con un ejemplo. \res{Porque sin él el hecho no habría ocurrido en ese momento; solo que no basta para explicarlo: sin las causas de fondo no habría producido lo mismo.}
+  \item Si un problema es un círculo vicioso, ¿por qué no basta con quitar la causa que lo empezó? \res{Porque el círculo se alimenta a sí mismo: hay que romper alguno de sus eslabones.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Dimensiones en choque}
+\begin{entrada}
+\begin{repaso}
+  \item Causas de fondo, cadenas y consecuencias directas e indirectas (sección 5.1).
+  \item Identificar quién habla en una fuente y desde qué punto de vista (capítulos 3 y 4).
+\end{repaso}
+\introduccion Una empresa pide permiso para abrir una mina de oro a cielo abierto en la parte alta de una montaña, en el
+bosque de niebla donde nacen las quebradas que abastecen el acueducto de un municipio. El alcalde habla de regalías; los
+mineros artesanales, de trabajo; la empresa de acueducto, de agua; la parroquia, de la peregrinación que sube cada año a esa
+montaña; un abogado, de licencias. Todos hablan del mismo proyecto y parecen hablar de cosas distintas. Esta sección enseña a
+ordenar esa conversación:
+\begin{center}\itshape ¿Qué caras tiene un problema, y qué pasa cuando cuidar una perjudica a otra?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.2 de Sociales. En la app pintas cada dato con su dimensión y señalas qué mejora y qué empeora; aquí están
+las seis dimensiones, los actores con sus intereses y cómo comparar soluciones.}
+
+\tema{Un problema con varias caras} Un problema social es como un objeto que se mira desde varios lados: cada lado muestra algo
+que los otros no. A esos lados se les llama \emph{dimensiones}.
+
+\begin{definicion}{Dimensión de un problema}
+Una \textbf{dimensión} es un aspecto de la realidad desde el cual se puede analizar un problema. Las más usadas son seis:
+\textbf{económica} (dinero, empleo, producción, precios), \textbf{social} (condiciones de vida, salud, educación, desigualdad,
+convivencia), \textbf{ambiental} (agua, suelo, aire, biodiversidad), \textbf{cultural} (creencias, tradiciones, identidad,
+patrimonio), \textbf{política} (poder, decisiones, participación, gobierno) y \textbf{jurídica} o legal (normas, derechos,
+licencias, competencias).
+\end{definicion}
+
+
+Las dimensiones no son cajones separados: un mismo dato puede tocar dos. Que el agua del acueducto se enturbie es ambiental
+(la quebrada) y social (la salud de quien la toma). Lo que se pide al clasificar es la dimensión \emph{principal} de cada
+dato.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!15,circle,font=\zsf\tiny\bfseries,text=znoche,inner sep=.6pt,align=center] (p) at (0,0) {el\\problema};
+  \foreach \a/\t/\c in {90/económica/zambar,30/social/zcoral,-30/ambiental/zverde,-90/cultural/zviol,-150/política/zazul,150/jurídica/zgris}{%
+    \node[draw=\c,fill=\c!14,rounded corners=1pt,font=\zsf\tiny,text=znoche,inner sep=1.2pt,minimum width=12mm] (n\a) at (\a:14) {\t};
+    \draw[\c,line width=.5pt] (p) -- (n\a);}
+\end{tikzpicture}}{Seis caras de un mismo problema. Ninguna, sola, lo describe completo.}
+\begin{ejemplo}{Las caras de la mina}
+Diga la dimensión principal de cada afirmación sobre el proyecto de la introducción. (a) «La mina pagaría regalías que
+duplicarían el presupuesto de inversión del municipio». (b) «Las quebradas que bajan del bosque surten el acueducto de
+treinta mil personas». (c) «Cada año, miles de peregrinos suben a la capilla de la montaña». (d) «La empresa todavía no tiene
+licencia ambiental». (e) «El concejo convocó un cabildo abierto para escuchar a los vecinos». (f) «Con la llegada de cientos de
+trabajadores podría subir la demanda en el puesto de salud».
+
+\solucion (a) Económica: dinero para el municipio. (b) Ambiental: el agua y el bosque; tiene además una cara social, porque de
+esa agua viven treinta mil personas. (c) Cultural: una tradición religiosa y un lugar con significado. (d) Jurídica: un
+permiso exigido por la ley. (e) Política: un mecanismo de participación para decidir. (f) Social: los servicios de salud de la
+población. Observe que ninguna afirmación es «la verdadera»: cada una muestra una cara. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zlinea,line width=.4pt] (0,0) rectangle (36,30); \draw[zlinea,line width=.3pt] (18,0)--(18,30) (0,15)--(36,15);
+  \draw[-{Stealth[length=1.3mm]},ztinta,line width=.45pt] (0,0)--(38,0) node[below left,font=\zsf\tiny,text=zgris] {interés};
+  \draw[-{Stealth[length=1.3mm]},ztinta,line width=.45pt] (0,0)--(0,32) node[above right,font=\zsf\tiny,text=zgris] {poder};
+  \foreach \x/\y/\t/\c in {30/26/empresa/zambar,24/22/alcaldía/zazul,31/9/acueducto/zverde,26/5/mineros/zambar,9/24/ministerio/zgris,10/6/turistas/zviol}{%
+    \fill[\c] (\x,\y) circle (1.1); \node[font=\zsf\tiny,text=znoche,anchor=north] at (\x,\y-1) {\t};}
+\end{tikzpicture}}{Mapa de actores: cuánto les importa el proyecto (derecha) y cuánto pueden influir en la decisión (arriba).}
+\tema{Actores e intereses} Detrás de cada dimensión hay personas y grupos que ganan o pierden. Para entender un conflicto hay
+que saber quiénes son y qué quieren.
+
+\begin{definicion}{Actor, posición e interés}
+Un \textbf{actor} es una persona, un grupo o una institución que participa en un problema o se ve afectado por él. Su
+\textbf{posición} es lo que dice que quiere («no a la mina», «sí a la mina»). Su \textbf{interés} es la razón de fondo por la
+que lo quiere (agua segura, empleo, ingresos, conservar una tradición). Dos actores con posiciones opuestas pueden tener
+intereses compatibles.
+\end{definicion}
+
+\begin{ejemplo}{Posiciones que esconden intereses}
+En el caso de la mina, los mineros artesanales dicen: «Sí a la mina». La empresa de acueducto dice: «No a la mina». Identifique
+el interés de cada uno y diga si hay una salida que atienda a los dos.
+
+\solucion El interés de los mineros artesanales es tener un ingreso estable; la mina es solo un medio. El interés del acueducto
+es que el agua llegue limpia y en cantidad suficiente; tampoco le importa la mina en sí, sino el bosque donde nace el agua. Las
+posiciones chocan de frente, pero los intereses no son contrarios: una salida que dé empleo a los mineros sin tocar el bosque
+---por ejemplo, formalizar su trabajo en otra zona, o emplearlos en un programa pagado de protección del bosque--- atendería a
+los dos. Pasar de las posiciones a los intereses abre opciones que antes no se veían. \fin
+\end{ejemplo}
+
+
+Un \textbf{mapa de actores} ordena a los participantes según dos preguntas: ¿cuánto les importa el problema? ¿cuánto poder
+tienen para decidirlo? (figura 5.2.2). Los que tienen mucho interés y poco poder ---a menudo las comunidades--- son los que más
+fácilmente quedan por fuera de la decisión.
+
+\tema{Cuando las dimensiones chocan} Mejorar una dimensión no siempre mejora las demás. A veces, lo que se gana en una se
+pierde en otra.
+
+\begin{definicion}{Choque o tensión entre dimensiones}
+Hay un \textbf{choque} (o tensión) entre dos dimensiones cuando una decisión que mejora una de ellas empeora la otra. Un choque
+no es un enfrentamiento entre buenos y malos: es una situación en la que valores legítimos no se pueden satisfacer del todo al
+mismo tiempo.
+\end{definicion}
+
+\begin{propiedad}{Cómo se describe un choque}
+Un choque queda bien descrito cuando se dicen cuatro cosas: (1) la decisión; (2) qué dimensión mejora y para quién; (3) qué
+dimensión empeora y para quién; (4) si el efecto es inmediato o tarda. Si las dos cosas mejoran juntas, no hay choque.
+\end{propiedad}
+
+\begin{ejemplo}{La pólvora de diciembre}
+Un municipio estudia prohibir la venta de pólvora a particulares en diciembre, porque cada año llegan al hospital niños con
+quemaduras. Hay familias que fabrican y venden pólvora desde hace generaciones, y para muchos vecinos la noche de las velitas
+y el Año Nuevo no son lo mismo sin ella. Describa el choque.
+
+\solucion (1) Decisión: prohibir la venta a particulares. (2) Mejora la dimensión social, en concreto la salud: menos niños
+quemados, de inmediato. (3) Empeora la dimensión económica de las familias fabricantes, que pierden su ingreso de temporada, y
+toca la dimensión cultural: una costumbre de fiesta. (4) La pérdida de ingreso es inmediata; el cambio de costumbre puede
+tardar años. Hay choque entre la salud, por un lado, y la economía de unos y la tradición de otros, por el otro. Reconocer las
+dos caras no obliga a dejar todo igual: permite pensar medidas que compensen a quien pierde, como espectáculos públicos
+manejados por expertos que contraten a los fabricantes. \fin
+\end{ejemplo}
+
+No todos los choques son entre dimensiones distintas. A veces la tensión está \emph{dentro} de una misma dimensión: lo que es
+ingreso para unos es pérdida para otros.
+
+\begin{ejemplo}{Dos ingresos que chocan}
+En una ciudad empiezan a funcionar aplicaciones para pedir transporte en carros particulares. Miles de personas consiguen así un
+ingreso; los taxistas, que pagan cupos, seguros y licencias, ven caer sus carreras. Mientras tanto, se discute si la ley permite
+ese servicio. ¿Qué tipo de choque hay?
+
+\solucion El choque principal está \emph{dentro} de la dimensión económica: el ingreso de los conductores de las aplicaciones
+contra el ingreso de los taxistas. Ambos son trabajadores; ninguno es «el malo». Hay además una cara jurídica (si el servicio
+está permitido y en qué condiciones) y una política (quién y cómo debe regularlo). En el examen conviene distinguir: un choque
+«entre dimensiones» enfrenta, por ejemplo, empleo y ambiente; un choque «dentro de una dimensión» enfrenta, por ejemplo, el
+empleo de un grupo y el de otro. \fin
+\end{ejemplo}
+
+\tema{Ceder en cada una} Cuando hay choque, la salida perfecta casi nunca existe. Pero unas salidas son mejores que otras: las
+que atienden más dimensiones y reparten las pérdidas, en lugar de cargar todo sobre un solo grupo.
+
+\begin{definicion}{Solución concertada}
+Una \textbf{solución concertada} (o de compromiso) es una decisión que atiende varias dimensiones a la vez y en la que cada
+actor cede algo. Suele usar herramientas como hacer el cambio de forma \textbf{gradual}, \textbf{compensar} a quien pierde,
+\textbf{cambiar el lugar o el diseño} del proyecto o \textbf{dar participación} a los afectados en la decisión.
+\end{definicion}
+
+\begin{ejemplo}{El humedal y las viviendas}
+Una ciudad necesita vivienda de interés social y tiene un lote junto a un humedal donde anidan aves migratorias. Hay tres
+propuestas: (P1) construir en todo el lote, rellenando la parte inundable; (P2) no construir y declarar todo reserva; (P3)
+construir solo en la parte que ya está rellena, restaurar el resto como parque del humedal y dar prioridad en las viviendas a
+las familias del sector. Compárelas en las dimensiones económica, ambiental y social.
+
+\solucion Una tabla con $+$ (mejora), $-$ (empeora) y $0$ (casi no cambia) ordena la comparación:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Económica & Ambiental & Social \\ \midrule
+P1: todo el lote & $+$ & $-$ & $+$ \\
+P2: todo reserva & $-$ & $+$ & $-$ \\
+P3: parte y parque & $+$ & $+$ & $+$ \\ \bottomrule
+\end{tabular}\end{center}
+P1 da más viviendas pero destruye el humedal; P2 lo protege pero deja sin casa a las familias y sin uso el lote. P3 atiende las
+tres dimensiones, aunque en ninguna logra el máximo: hay menos viviendas que en P1 y menos humedal que en P2. Eso es ceder en
+cada una. Un signo $+$ no quiere decir «perfecto», solo «mejora». \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo comparar soluciones a un problema con varias caras}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Liste las dimensiones que toca el problema y los actores que hay detrás de cada una.
+  \item Para cada solución, marque qué dimensiones mejoran ($+$), empeoran ($-$) o no cambian ($0$).
+  \item Pregunte a quién le cae cada $-$: ¿siempre al mismo grupo?
+  \item Prefiera la solución que atienda más dimensiones sin cargar las pérdidas sobre un solo grupo.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{El tiempo y la escala} Un choque cambia según cuándo y desde dónde se mire. Quien pierde hoy puede ganar mañana, y lo que
+es un beneficio para un pueblo puede ser un costo para el país o para el planeta.
+
+\begin{definicion}{Escala temporal y escala espacial}
+La \textbf{escala temporal} distingue los efectos de \textbf{corto plazo} (los que se sienten enseguida) de los de \textbf{largo
+plazo} (los que aparecen con los años). La \textbf{escala espacial} distingue los efectos \textbf{locales}, \textbf{regionales},
+\textbf{nacionales} y \textbf{globales}. Un análisis completo dice en qué escala ocurre cada efecto.
+\end{definicion}
+
+\begin{ejemplo}{Quitar un subsidio poco a poco}
+Un gobierno paga parte del precio de un combustible para que se venda barato. Propone quitar ese subsidio poco a poco en
+cuatro años. Analice la decisión en el corto y en el largo plazo.
+
+\solucion En el corto plazo pesan los costos: sube el precio del combustible, sube el transporte y, con él, algunos alimentos;
+quienes más lo sienten son los hogares que gastan una parte grande de su ingreso en transporte. En el largo plazo aparecen los
+posibles beneficios: el gobierno deja de gastar ese dinero y puede usarlo en otras cosas, y un combustible con su precio real
+anima a contaminar menos. Que el cambio sea gradual es una forma de ceder: reparte el golpe en el tiempo. El debate real
+---cuánto, a qué ritmo y cómo proteger a los hogares pobres--- depende de cuánto pese cada plazo para cada actor. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \r/\t/\c in {17/global/zviol,13/nacional/zazul,9/regional/zverde,5/local/zambar}{%
+    \fill[\c!14] (0,0) circle (\r); \draw[\c,line width=.45pt] (0,0) circle (\r);
+    \node[font=\zsf\tiny,text=\c!80!black] at (0,\r-2) {\t};}
+  \fill[zcoral] (0,-1) circle (.9);
+\end{tikzpicture}}{Escalas espaciales: un mismo hecho tiene efectos en cada anillo.}
+
+\begin{ejemplo}{Un bosque que se tala}
+Unos colonos talan cien hectáreas de selva amazónica para sembrar pasto. Diga un efecto en cada escala espacial.
+
+\solucion Local: la familia gana tierra para el ganado y un ingreso, y la vereda pierde fuentes de agua y animales de cacería.
+Regional: se fragmenta la selva y se alteran los ríos que la atraviesan. Nacional: el país pierde biodiversidad y crece la
+presión sobre territorios de pueblos indígenas y zonas protegidas. Global: el carbono que guardaban los árboles pasa a la
+atmósfera y contribuye al cambio climático. El choque cambia con la escala: el beneficio es sobre todo local y de corto plazo;
+los costos se reparten en todas las escalas y duran mucho. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Que algo sea legal no resuelve las demás dimensiones. Un proyecto con todos los permisos puede seguir teniendo un
+    choque ambiental o cultural; y una costumbre muy arraigada puede ir contra una norma.
+  \item En Colombia, cuando una medida o un proyecto puede afectar directamente a un pueblo indígena o a una comunidad negra,
+    estos tienen derecho a la \textbf{consulta previa}. El país adoptó esa obligación al aprobar el Convenio 169 de la
+    Organización Internacional del Trabajo (Ley 21 de 1991).
+  \item Hay choques sin solución que deje contentos a todos. Entonces la pregunta del examen suele ser cuál propuesta atiende
+    \emph{más} dimensiones o reparte \emph{mejor} los costos, no cuál es perfecta.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Para reducir la contaminación del aire, una ciudad prohíbe desde el próximo año los buses de más de veinte años. La mayoría de
+esos buses son de pequeños propietarios que tienen un solo vehículo y viven de él. ¿Qué dimensiones entran en tensión?
+\par\vspace{2mm}
+\opc{A}{La ambiental y la económica.}
+\opc{B}{La jurídica y la política, porque la medida es una norma.}
+\opc{C}{La social y la cultural, porque los buses son una tradición.}
+\opc{D}{La ambiental y la social, porque el aire contaminado enferma.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Mejora el aire (ambiental) y empeora el ingreso de los pequeños propietarios
+  (económica). Las dos salen del caso.}
+\trampa{zcoral}{\textbf{B}: que sea una norma no crea un choque; nada en el caso dice que una de esas dimensiones empeore.}
+\trampa{zcoral}{\textbf{C}: el caso no habla de tradición; se inventa una dimensión.}
+\trampa{zcoral}{\textbf{D}: el aire y la salud mejoran \emph{juntos}. Dos dimensiones que mejoran a la vez no están en tensión.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga la dimensión principal de cada dato sobre un proyecto de cultivo de aguacate para exportar.}
+\begin{probs}
+  \item «Cada hectárea sembrada deja más ganancia que la ganadería». \res{Económica.}
+  \item «El cultivo necesita mucha agua de riego en verano». \res{Ambiental.}
+  \item «La gobernación exige un permiso para captar agua de los ríos». \res{Jurídica.}
+  \item «Los jóvenes de la vereda ya no tienen que irse a la ciudad a buscar trabajo». \res{Social (también económica: es empleo).}
+\end{probs}
+\grupo{En los problemas 5 a 7 diga la posición y un interés probable del actor.}
+\begin{probs}
+  \item Un grupo de vecinos dice: «No queremos la cárcel en nuestro barrio». \res{Posición: rechazar la cárcel. Interés: seguridad y que no bajen los precios de sus casas.}
+  \item Los pescadores de una bahía dicen: «Prohíban los barcos de pesca industrial». \res{Posición: prohibir la pesca industrial. Interés: que haya peces suficientes para su sustento.}
+  \item Los padres de un colegio dicen: «Que no cambien la jornada a la tarde». \res{Posición: mantener la jornada. Interés: poder cuidar a sus hijos según sus horarios de trabajo.}
+\end{probs}
+\grupo{En los problemas 8 a 10 describa el choque: qué mejora y qué empeora.}
+\begin{probs}
+  \item Se amplía una carretera para que los camiones lleguen más rápido al puerto; para hacerlo se tumban las casas de un
+    corregimiento. \res{Mejora la economía del transporte; empeoran la vivienda y la vida social del corregimiento.}
+  \item Un municipio prohíbe el uso de leña para cocinar en una zona rural donde el gas es caro. \res{Mejoran el bosque y la salud respiratoria; empeora la economía de los hogares que deben pagar gas.}
+  \item Una ciudad convierte una plaza de mercado de 1930 en un centro de comidas para turistas. \res{Mejoran los ingresos del turismo; empeoran la cultura (el patrimonio y su uso tradicional) y la economía de los vendedores que no pueden pagar el nuevo local.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Acta de la reunión sobre la Calle Real}{Documento escrito para este libro}
+El 14 de marzo se reunieron en el salón comunal vecinos y comerciantes para discutir la propuesta de la alcaldía de volver
+peatonales las seis cuadras de la Calle Real, la vía más antigua del municipio.
+
+La secretaria de Planeación explicó que las aceras miden un metro, que los buses dañan las fachadas de tapia y que en el último
+año hubo doce peatones atropellados.\linelabel{cr1} Dijo que el plan de ordenamiento permite cerrar la calle si la decisión se
+toma después de escuchar a la comunidad.\linelabel{cr2}
+
+La representante de los comerciantes se opuso. «La mitad de nuestros clientes llega en carro y se parquea al frente. Si cierran
+la calle, se van al supermercado de la variante», dijo.\linelabel{cr3}
+
+Un vecino mayor pidió que no lo dejen encerrado: «Yo no puedo caminar cuatro cuadras con el mercado. Si pasa un carro, que pase
+despacio, pero que pase».\linelabel{cr4}
+
+La presidenta del grupo de patrimonio recordó que la calle tiene casas del siglo XVIII y que la procesión de Semana Santa la
+recorre cada año. «Una calle sin carros es una calle que se puede volver a mirar», dijo.\linelabel{cr5}
+
+Al final se acordó estudiar tres opciones: cerrar toda la calle, cerrarla solo los fines de semana, o dejarla con un solo carril
+lento y aceras anchas, con zonas de cargue para los almacenes.\linelabel{cr6}
+\end{lectura}
+
+\begin{problemas}
+\grupo{Los problemas 11 a 15 se refieren al acta.}
+\begin{probs}
+  \item ¿Qué dimensiones aparecen en los renglones \lineref{cr1} y \lineref{cr2}? \res{Social (seguridad de los peatones), cultural (fachadas antiguas) y jurídica (lo que permite el plan de ordenamiento).}
+  \item ¿Cuál es la posición de la representante de los comerciantes y cuál su interés? \res{Posición: no cerrar la calle. Interés: no perder clientes ni ventas.}
+  \item ¿Qué dimensiones chocan entre la secretaria de Planeación y la representante de los comerciantes? \res{La social (la seguridad de los peatones) y la económica (las ventas de los almacenes).}
+  \item El vecino mayor del \renglon{cr4} ¿se opone a cerrar la calle o pide otra cosa? Explique. \res{Pide que pueda seguir pasando algún carro, despacio: su interés es la movilidad, no oponerse a todo cambio.}
+  \item ¿Cuál de las tres opciones del \renglon{cr6} atiende más dimensiones? Justifique con una tabla de $+$ y $-$. \res{La de un carril lento con aceras anchas y zonas de cargue: mejora la seguridad y cuida el patrimonio sin cortar del todo el acceso de los clientes ni el de los vecinos mayores.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un pueblo de pescadores recibe la propuesta de convertir su playa en zona de hoteles. Haga un mapa de actores con
+    cuatro actores y ubíquelos según interés y poder. \res{Por ejemplo: inversionistas y alcaldía (mucho poder, mucho interés); pescadores (mucho interés, poco poder); turistas (poco interés, poco poder). La respuesta puede variar si se justifica.}
+  \item Dé un efecto de corto plazo y uno de largo plazo de cerrar una mina ilegal que da empleo a doscientas personas. \res{Corto plazo: doscientas personas pierden su ingreso. Largo plazo: se detiene la contaminación del río y la pérdida de bosque.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un municipio quiere construir un relleno sanitario cerca de un resguardo indígena. Antes de decidir, la ley exige
+    \abcd{una encuesta en todo el país}{la consulta previa a la comunidad}{un plebiscito nacional}{la aprobación del Congreso}
+    \res{B. Cuando un proyecto puede afectar directamente a un pueblo indígena, este tiene derecho a ser consultado.}
+  \item Una fábrica da empleo a quinientas personas y vierte residuos al río. La propuesta que atiende más dimensiones es
+    \abcd{cerrar la fábrica de inmediato}{dejarla como está}{darle un plazo para instalar una planta de tratamiento, con apoyo técnico}{trasladar a los pescadores}
+    \res{C. Protege el río y conserva el empleo; las demás sacrifican una dimensión entera o cargan el costo sobre otro grupo.}
+  \item Una ciudad cobra más caro el agua a quien consuma más de cierta cantidad. El choque principal es entre
+    \abcd{lo ambiental y lo cultural}{lo jurídico y lo político}{el ahorro de agua y el gasto de los hogares grandes}{la salud y la educación}
+    \res{C. Se cuida el agua (ambiental), pero pagan más los hogares numerosos (económica y social).}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué dos actores con posiciones opuestas pueden llegar a un acuerdo? \res{Porque detrás de las posiciones hay intereses que pueden ser compatibles; una salida distinta puede atender a los dos.}
+  \item ¿Puede una decisión ser buena a escala local y mala a escala global? Dé un ejemplo. \res{Sí. Por ejemplo, talar un bosque para ganadería da ingresos locales hoy y suma emisiones que afectan el clima del planeta.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Efectos de una intervención}
+\begin{entrada}
+\begin{repaso}
+  \item Cadenas causales y círculos (sección 5.1).
+  \item Dimensiones, actores e intereses (sección 5.2).
+  \item Cambio porcentual y puntos porcentuales (libro de Matemáticas, sección 1.1).
+\end{repaso}
+\introduccion Para acabar con las llegadas tarde, un colegio decide cerrar la puerta a las 6:30 en punto: quien llegue
+después, no entra. Al mes, las llegadas tarde bajaron mucho. Pero la orientadora nota otra cosa: las ausencias de todo el día
+aumentaron, y casi todas son de estudiantes de dos veredas lejanas, donde el bus pasa cuando quiere. ¿La medida funcionó? Depende
+de qué se mire y para quién. Esta sección estudia qué pasa cuando alguien actúa a propósito sobre un problema:
+\begin{center}\itshape ¿Qué efectos produce una medida, y cómo saber si de verdad sirvió?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.3 de Sociales. En la app ordenas lo que pasó después de una medida y distingues lo buscado de lo no
+buscado; aquí están la cadena de una intervención, los efectos típicos y cómo medir.}
+
+\tema{Qué es intervenir} Intervenir es actuar a propósito para cambiar un problema. Puede hacerlo el Estado con una ley o un
+programa, pero también una empresa, un colegio o una junta de acción comunal.
+
+\begin{definicion}{Intervención}
+Una \textbf{intervención} es una acción deliberada para cambiar una situación. Tiene un \textbf{objetivo} (lo que se quiere
+lograr), uno o varios \textbf{instrumentos} (prohibir, cobrar, pagar, informar, construir, prestar un servicio) y una
+\textbf{población} a la que se dirige. Cuando la hace el Estado sobre un asunto público, se llama \textbf{política pública}.
+\end{definicion}
+
+\begin{ejemplo}{Las partes de una medida}
+Identifique el objetivo, el instrumento y la población de la medida de la introducción.
+
+\solucion El objetivo es que los estudiantes lleguen a tiempo. El instrumento es una sanción: cerrar la puerta y no dejar
+entrar. La población son todos los estudiantes del colegio. Separar las partes ayuda a ver el problema: el instrumento trata
+igual a todos, pero la causa de las llegadas tarde no es igual para todos. Para unos es pereza; para los de las veredas, un bus
+que no depende de ellos. \fin
+\end{ejemplo}
+
+Toda intervención descansa en una apuesta: «si hacemos esto, pasará aquello». A esa apuesta se le llama teoría del cambio, y
+se dibuja como una cadena (figura 5.3.1).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+    bx/.style={draw=#1,fill=#1!14,line width=.45pt,rounded corners=1.2pt,font=\zsf\scriptsize,text=znoche,align=center,inner sep=1.4pt,text width=21mm,minimum height=11mm}]
+  \node[bx=zgris] (a) at (0,0) {\textbf{insumos}\\dinero, personal};
+  \node[bx=zambar] (b) at (26,0) {\textbf{acciones}\\lo que se hace};
+  \node[bx=zazul] (c) at (52,0) {\textbf{productos}\\lo que se entrega};
+  \node[bx=zverde] (d) at (78,0) {\textbf{resultados}\\cambio en la gente};
+  \node[bx=zviol] (e) at (104,0) {\textbf{impacto}\\cambio de fondo};
+  \foreach \u/\v in {a/b,b/c,c/d,d/e}{\draw[-{Stealth[length=1.6mm]},ztinta,line width=.55pt] (\u) -- (\v);}
+  \node[font=\zsf\tiny,text=zgris,align=center] at (52,-10) {500 bicicletas entregadas};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (78,-10) {más asistencia};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (104,-10) {menos deserción};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.5mm,mirror},line width=.5pt] (-11,-14)--(63,-14);
+  \node[font=\zsf\tiny,text=zcoral] at (26,-19) {se controla con indicadores de gestión};
+  \draw[zverde!80!black,decorate,decoration={brace,amplitude=1.5mm,mirror},line width=.5pt] (67,-14)--(115,-14);
+  \node[font=\zsf\tiny,text=zverde!80!black] at (91,-19) {se mide con indicadores de resultado};
+\end{tikzpicture}}{La teoría del cambio de una intervención: cada flecha es una apuesta que puede fallar. Que se entreguen los
+productos no garantiza que cambie la vida de la gente.}
+
+\begin{definicion}{Teoría del cambio}
+La \textbf{teoría del cambio} de una intervención es la cadena de causas que se espera producir: con unos \textbf{insumos} se
+hacen unas \textbf{acciones}, que entregan unos \textbf{productos}, que deberían causar \textbf{resultados} en la población y, a
+la larga, un \textbf{impacto}. Cada flecha es una suposición que hay que revisar.
+\end{definicion}
+
+\tema{Lo que no se busca} Las personas no se quedan quietas cuando cambia una regla: se acomodan. Por eso toda intervención
+produce, además de lo que buscaba, efectos que nadie planeó.
+
+\begin{definicion}{Efecto no buscado}
+Un \textbf{efecto no buscado} (o no deseado, o no previsto) es una consecuencia de una intervención que no estaba entre sus
+objetivos. Puede ser negativa o positiva. Aparece porque los actores cambian su conducta para adaptarse a la nueva situación.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zazul,line width=.5pt,fill=zazul!10] (0,10) ellipse (7 and 9);
+  \draw[zcoral,line width=.9pt] (0,10) ellipse (7 and 2.2);
+  \node[font=\zsf\tiny,text=zcoral] at (0,23) {se aprieta aquí};
+  \draw[-{Stealth[length=1.4mm]},zgris,line width=.5pt] (9,10) -- (16,10);
+  \draw[zazul,line width=.5pt,fill=zazul!10] (24,10) ellipse (4.5 and 4);
+  \draw[zazul,line width=.5pt,fill=zazul!10] (24,1) ellipse (6.5 and 4.5);
+  \draw[zazul,line width=.5pt,fill=zazul!10] (24,19) ellipse (6.5 and 4.5);
+  \node[font=\zsf\tiny,text=zazul,align=center] at (24,-7) {y sale por\\los lados};
+\end{tikzpicture}}{El efecto globo: un problema que se aprieta en un lugar sale por otro.}
+
+\begin{propiedad}{Tres formas comunes de acomodarse}
+(1) \textbf{Desplazamiento} o efecto globo: el problema no desaparece, se muda de lugar, de hora o de forma. (2)
+\textbf{Esquivar la regla}: la gente busca el resquicio que la regla dejó abierto. (3) \textbf{Incentivo perverso}: la medida
+premia, sin querer, la conducta contraria a la que buscaba.
+\end{propiedad}
+
+\begin{ejemplo}{La plaza despejada}
+Una alcaldía hace operativos diarios para retirar a los vendedores ambulantes de la plaza principal. A los dos meses la plaza
+está despejada, pero las tres calles que la rodean están llenas de puestos y los peatones caminan por la calzada. ¿Qué pasó?
+
+\solucion Es un desplazamiento (figura 5.3.2): la intervención atacó el lugar del problema, no su causa. Los vendedores siguen
+necesitando un ingreso y los compradores siguen pasando por ahí, así que la venta se mudó a donde no había operativos. Además
+apareció un efecto no buscado negativo: peatones en la calzada, en riesgo de ser atropellados. Una intervención sobre la causa
+---ubicar a los vendedores en un lugar con clientela, ofrecerles crédito o formalización--- tendría más probabilidad de
+durar. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El kilo que pesaba de más}
+Para fomentar el reciclaje, un municipio paga a los recicladores de oficio por cada kilo de cartón que entreguen en el centro
+de acopio. A los pocos meses el centro recibe más kilos, pero el cartón llega mojado y se pudre antes de venderse. Explique el
+efecto.
+
+\solucion Es un incentivo perverso. La medida paga por peso, no por cartón útil; mojar el cartón lo hace pesar más y pagar más.
+Nadie hizo trampa contra la regla: la regla misma premiaba esa conducta. El objetivo era reciclar más cartón \emph{vendible}; el
+instrumento medía otra cosa. Una corrección sencilla es pagar por kilo de cartón seco, o pesar después de secar. \fin
+\end{ejemplo}
+
+No todo lo no buscado es malo. Cuando una ciudad cierra unas avenidas los domingos para que la gente pasee en bicicleta, el
+objetivo es la recreación; pero los puestos de jugos y los talleres de bicicletas de la ruta venden más. Es un efecto no buscado
+positivo.
+
+\tema{Para quién} Una misma regla no pesa igual sobre todos. Lo que para unos es una molestia, para otros es imposible de
+cumplir.
+
+\begin{definicion}{Impacto diferenciado}
+Una intervención tiene \textbf{impacto diferenciado} cuando sus costos o beneficios caen de forma distinta sobre distintos
+grupos (por ingreso, lugar, edad, sexo, etnia o discapacidad). Un cobro o un impuesto es \textbf{regresivo} cuando pesa
+proporcionalmente más sobre quien tiene menos, y \textbf{progresivo} cuando pesa más sobre quien tiene más.
+\end{definicion}
+
+\begin{ejemplo}{Un peaje igual para todos}
+En la entrada de un municipio se instala un peaje de \$$8\,000$. Un mototaxista que pasa ida y vuelta $26$ días al mes gana
+\$$1\,500\,000$ mensuales; un comerciante que hace el mismo recorrido gana \$$6\,000\,000$. ¿Qué parte de su ingreso le cuesta
+el peaje a cada uno?
+
+\solucion Los dos pagan lo mismo: $2 \times 8\,000 \times 26 = 416\,000$ pesos al mes. Pero
+\[ \frac{416\,000}{1\,500\,000} \approx 0.277 = 27.7\,\% \qquad\text{y}\qquad \frac{416\,000}{6\,000\,000} \approx 0.069 = 6.9\,\% . \]
+Al mototaxista el peaje le cuesta más de la cuarta parte de su ingreso; al comerciante, menos de la décima. Es un cobro
+regresivo. Por eso muchos peajes tienen tarifas diferenciales para residentes o para ciertos vehículos. El promedio («el peaje
+cuesta \$$416\,000$ al mes a quien pasa a diario») esconde a quién le pesa más. \fin
+\end{ejemplo}
+
+\tema{Medir y corregir} Para saber si una intervención funcionó hay que decidir antes qué se va a medir. Un buen indicador mide
+el objetivo, no la actividad.
+
+\begin{definicion}{Indicadores de gestión y de resultado}
+Un \textbf{indicador} es un dato que se sigue en el tiempo para saber cómo va una intervención. Un \textbf{indicador de
+gestión} (o de producto) mide lo que se hizo o se entregó: árboles sembrados, talleres dictados, bicicletas entregadas. Un
+\textbf{indicador de resultado} mide el cambio que se buscaba en la gente o en el ambiente: árboles vivos a los dos años,
+estudiantes que aprenden, asistencia escolar.
+\end{definicion}
+
+\begin{ejemplo}{Sembrar no es reforestar}
+Un programa de reforestación anuncia: «Sembramos $50\,000$ árboles este año». Dos años después, una revisión encuentra vivos
+$18\,000$. ¿Qué indicador usó el programa y cuál debió usar?
+
+\solucion Usó un indicador de gestión: árboles sembrados. Mide la actividad, no el objetivo. La supervivencia fue
+\[ \frac{18\,000}{50\,000} = 0.36 = 36\,\% . \]
+Un indicador de resultado sería «árboles vivos a los dos años» o, mejor aún, «hectáreas de bosque recuperadas». Con el primer
+indicador, el programa parecía un éxito; con el segundo, se ve que casi dos de cada tres árboles se perdieron y que hay que
+corregir algo: la especie, el lugar, el cuidado después de sembrar. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Cuando el indicador se vuelve la meta}
+Cuando se premia o se castiga según un indicador, la gente tiende a mejorar el indicador aunque no mejore lo que este debía
+medir. El economista británico Charles Goodhart describió este fenómeno, y por eso se le conoce como \emph{ley de Goodhart}.
+Conviene usar varios indicadores y mirar siempre el objetivo.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.11mm]
+  \foreach \v in {100,200,300,400,500}{\draw[zlinea,line width=.3pt] (2,\v)--(36,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (2,\v) {\v};}
+  \draw[zazul,line width=.8pt] (8,150)--(30,120); \fill[zazul] (8,150) circle (.9mm) (30,120) circle (.9mm);
+  \draw[zgris,line width=.8pt,dashed] (8,500)--(30,410); \fill[zgris] (8,500) circle (.9mm) (30,410) circle (.9mm);
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (19,118) {con cámaras $-20\,\%$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (19,432) {sin cámaras $-18\,\%$};
+  \node[font=\zsf\tiny,text=ztinta] at (8,40) {antes}; \node[font=\zsf\tiny,text=ztinta] at (30,40) {después};
+\end{tikzpicture}}{Robos al año. Los dos grupos bajaron casi lo mismo: la mayor parte de la caída no se debe a las cámaras.}
+
+Medir antes y después no basta: hay que saber qué habría pasado \emph{sin} la intervención. Para eso se compara con un grupo
+parecido que no la recibió.
+
+\begin{ejemplo}{¿Fueron las cámaras?}
+Un barrio instala cámaras de seguridad y los robos bajan de $150$ a $120$ en un año. En los barrios parecidos que no tienen
+cámaras, los robos bajan de $500$ a $410$ en el mismo año. ¿Cuánto se le puede atribuir a las cámaras?
+
+\solucion En el barrio con cámaras la caída fue $\frac{150-120}{150} = \frac{30}{150} = 20\,\%$. En los barrios sin cámaras fue
+$\frac{500-410}{500} = \frac{90}{500} = 18\,\%$. Algo hizo bajar los robos en toda la zona, con o sin cámaras (figura 5.3.3). Lo
+que se le podría atribuir a las cámaras es, cuando mucho, la diferencia: unos $2$ puntos porcentuales. Quien solo mirara el
+barrio con cámaras diría «bajaron un $20\,\%$ gracias a las cámaras», y se equivocaría. \fin
+\end{ejemplo}
+
+\tema{Cuando sale al revés} Hay intervenciones que logran justo lo contrario de lo que buscaban. Pasa sobre todo cuando la
+medida cambia el \emph{significado} de lo que la gente hace.
+
+\begin{ejemplo}{La multa que aumentó las tardanzas}
+Un estudio en guarderías de Israel, publicado en el año 2000, observó lo siguiente: para que los padres no recogieran tarde a
+sus hijos, algunas guarderías empezaron a cobrarles una pequeña multa por cada retraso. En lugar de bajar, los retrasos
+aumentaron, y siguieron altos aun cuando se quitó la multa. ¿Cómo se explica?
+
+\solucion Antes de la multa, llegar tarde era una falta con la maestra, que se quedaba esperando sin recibir nada a cambio: los
+padres sentían culpa. Con la multa, llegar tarde se convirtió en un servicio que se podía comprar, y barato. La medida cambió
+cómo los padres entendían su conducta: de falta moral a transacción. Por eso el efecto fue el contrario al buscado, y no se
+deshizo al quitar la multa: la nueva manera de verlo ya se había instalado. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo prever los efectos de una intervención}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Cuál es el objetivo, y la medida ataca la causa o solo el lugar del problema?
+  \item ¿Cómo se acomodará la gente? ¿Por dónde puede escaparse el problema?
+  \item ¿La medida premia, sin querer, alguna conducta indeseada?
+  \item ¿A quién le pesa más? ¿Qué esconde el promedio?
+  \item ¿Qué indicador de resultado se va a medir, contra qué grupo de comparación y cuándo se corrige?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Que una intervención tenga efectos no buscados no prueba que haya sido mala; prueba que hay que vigilarla y
+    corregirla. Lo grave es no medir.
+  \item El tiempo importa: una medida puede funcionar el primer mes, mientras la gente se acomoda, y fallar al año. Por eso los
+    resultados se miden en más de un momento.
+  \item En el examen, la respuesta a «¿qué efecto no esperado es más probable?» se encuentra preguntando qué haría una persona
+    razonable para evitar el costo de la nueva regla.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Para financiar la recolección de escombros, una ciudad empieza a cobrar una tarifa alta por cada metro cúbico que recoja.
+¿Cuál es el efecto no buscado más probable?
+\par\vspace{2mm}
+\opc{A}{Aumentan los escombros arrojados en lotes, separadores y orillas de quebradas.}
+\opc{B}{Las constructoras dejan de construir en la ciudad.}
+\opc{C}{Desaparecen los escombros de las calles.}
+\opc{D}{Las personas dejan de remodelar sus casas para siempre.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Quien quiere evitar el cobro busca dónde botar gratis: el problema se desplaza a los
+  lotes y las quebradas.}
+\trampa{zcoral}{\textbf{B} exagera: una tarifa de escombros es un costo pequeño frente a una obra; no detiene la construcción.}
+\trampa{zcoral}{\textbf{C} no es un efecto no buscado ni es probable: el cobro no hace que se produzcan menos escombros.}
+\trampa{zcoral}{\textbf{D} exagera con «para siempre»: las palabras absolutas suelen delatar una opción falsa.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 3 identifique el objetivo, el instrumento y la población.}
+\begin{probs}
+  \item Una gobernación entrega un subsidio mensual a los adultos mayores sin pensión de las zonas rurales. \res{Objetivo: mejorar el ingreso de los adultos mayores. Instrumento: un pago mensual. Población: adultos mayores rurales sin pensión.}
+  \item Una ciudad prohíbe el plástico de un solo uso en sus playas. \res{Objetivo: reducir los residuos plásticos en las playas. Instrumento: una prohibición. Población: vendedores y visitantes de las playas.}
+  \item Un colegio ofrece tutorías gratuitas por la tarde a quien perdió matemáticas. \res{Objetivo: que aprueben matemáticas. Instrumento: un servicio de tutoría. Población: los estudiantes que perdieron la materia.}
+\end{probs}
+\grupo{En los problemas 4 a 7 nombre el tipo de efecto no buscado: desplazamiento, esquivar la regla o incentivo perverso.}
+\begin{probs}
+  \item Se prohíbe la venta de licor después de las 2 a.m. en una ciudad y las fiestas se trasladan al municipio vecino. \res{Desplazamiento.}
+  \item Se paga a los funcionarios por cada multa de tránsito que impongan. \res{Incentivo perverso: premia multar, no prevenir accidentes.}
+  \item Una norma obliga a usar casco en moto y algunos motociclistas lo llevan colgado del brazo y se lo ponen solo cuando
+    ven a un agente de tránsito. \res{Esquivar la regla.}
+  \item Un hospital premia a los médicos que atienden más pacientes por hora. \res{Incentivo perverso: premia consultas cortas, no mejor atención.}
+\end{probs}
+\grupo{En los problemas 8 y 9 diga si el indicador es de gestión o de resultado y proponga uno mejor.}
+\begin{probs}
+  \item «Número de talleres de prevención del embarazo adolescente dictados». \res{De gestión. Mejor: tasa de embarazo adolescente en la población atendida.}
+  \item «Kilómetros de ciclorruta construidos». \res{De gestión. Mejor: número de viajes diarios en bicicleta, o accidentes de ciclistas.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Informe: un año de Bici al Colegio}{Informe escrito para este libro}
+El programa Bici al Colegio entregó el año pasado $1\,200$ bicicletas a estudiantes de veredas que viven a más de tres
+kilómetros de su colegio. La meta era aumentar la asistencia escolar.\linelabel{bi1}
+
+En los colegios del programa, la asistencia promedio pasó del $82\,\%$ al $90\,\%$. En otros colegios rurales parecidos, que no
+recibieron bicicletas, pasó del $83\,\%$ al $85\,\%$ en el mismo año.\linelabel{bi2}
+
+No todo salió como se esperaba. Se registraron catorce accidentes leves en la carretera principal, que no tiene berma. Unas
+sesenta bicicletas fueron vendidas por familias que necesitaban dinero.\linelabel{bi3} Las niñas de las veredas más alejadas
+usaron menos la bicicleta que los niños: sus familias temen que viajen solas por caminos desiertos.\linelabel{bi4}
+
+También hubo sorpresas buenas. Varios estudiantes empezaron a llevar a sus hermanos menores a la escuela, y en dos veredas los
+padres organizaron turnos para acompañar el recorrido.\linelabel{bi5}
+
+El equipo recomienda seguir el programa, señalizar la carretera y crear grupos que viajen juntos.\linelabel{bi6}
+\end{lectura}
+
+\begin{problemas}
+\grupo{Los problemas 10 a 15 se refieren al informe.}
+\begin{probs}
+  \item ¿Cuál es un indicador de gestión y cuál uno de resultado en el informe? \res{De gestión: $1\,200$ bicicletas entregadas. De resultado: la asistencia escolar.}
+  \item ¿Cuántos puntos porcentuales de aumento de la asistencia se le pueden atribuir, aproximadamente, al programa? \res{Unos $6$ puntos: subió $8$ en los colegios del programa y $2$ en los de comparación.}
+  \item ¿Para qué sirven los colegios que no recibieron bicicletas? \res{Son el grupo de comparación: muestran qué habría pasado sin el programa.}
+  \item Nombre dos efectos no buscados negativos y uno positivo. \res{Negativos: los accidentes y la venta de bicicletas. Positivo: llevar a los hermanos menores, o los turnos de acompañamiento de los padres.}
+  \item El \renglon{bi4} muestra un
+    \abcd{incentivo perverso}{impacto diferenciado}{desplazamiento}{indicador de gestión}
+    \res{B. La misma medida beneficia menos a las niñas de las veredas alejadas.}
+  \item ¿Cuál de las recomendaciones del \renglon{bi6} responde al \renglon{bi4}? \res{Crear grupos que viajen juntos: reduce el temor de que las niñas viajen solas.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un municipio quiere reducir los perros callejeros. Proponga una intervención y prevea un efecto no buscado. \res{Por ejemplo: jornadas gratuitas de esterilización. Efecto no buscado posible: personas que abandonan perros cerca del lugar de las jornadas esperando que los recojan.}
+  \item Un impuesto de \$$300$ por cada bolsa plástica, ¿pesa igual sobre un hogar que compra en el supermercado una vez al mes y sobre uno que compra a diario en la tienda? Explique. \res{No: quien compra a diario en pequeñas cantidades usa más bolsas y paga más veces; suele ser el hogar de menos ingresos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Para bajar la deserción, el Ministerio paga a los colegios según el número de estudiantes matriculados en marzo. El
+    efecto no buscado más probable es que
+    \abcd{baje la deserción en diciembre}{los colegios matriculen estudiantes que no asisten}{los profesores ganen menos}{se cierren los colegios privados}
+    \res{B. Se premia la matrícula de marzo, no la asistencia; el indicador se infla sin cambiar el objetivo.}
+  \item Meta: que los jóvenes de un municipio consigan empleo. El indicador que mejor mide la meta es
+    \abcd{cursos de formación dictados}{jóvenes inscritos en los cursos}{jóvenes con empleo seis meses después del curso}{certificados entregados}
+    \res{C. Es el único que mide el objetivo; los demás miden actividades o productos.}
+  \item Tras prohibir el parqueo en una avenida, los carros se parquean en las calles residenciales cercanas. Esto es un
+    \abcd{efecto buscado}{desplazamiento del problema}{impacto progresivo}{indicador de resultado}
+    \res{B. El problema no desapareció: se mudó de lugar.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no basta comparar «antes y después» para evaluar una medida? \res{Porque otras causas pueden cambiar la situación al mismo tiempo; hace falta un grupo de comparación que muestre qué habría pasado sin la medida.}
+  \item Dé un ejemplo de una medida que pueda cambiar el significado de lo que la gente hace, como la multa de las guarderías. \res{Por ejemplo, pagar a los estudiantes por leer libros puede volver la lectura un trabajo y hacer que lean menos cuando se acabe el pago.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un deslizamiento sepulta diez casas tras una noche de lluvia. Las casas estaban en una ladera donde el plan de
+    ordenamiento prohibía construir. Diga el detonante y una causa de fondo. \resp{Detonante: la lluvia de esa noche. Causa de fondo: la construcción en una zona de riesgo prohibida.}
+  \item Complete la cadena: «sube el precio del dólar $\to$ \dots $\to$ sube el precio de los computadores en el país». \resp{Los importadores pagan más pesos por cada computador traído del exterior y trasladan ese costo al precio.}
+  \item «Los municipios con más iglesias tienen más bares». ¿Qué tercer factor explica la asociación? \resp{El tamaño de la población: los municipios grandes tienen más de todo.}
+  \item ¿Qué diferencia hay entre una consecuencia directa y una indirecta? \resp{La directa ocurre enseguida y sin pasos intermedios; la indirecta llega después de otros eslabones, y en ella pesan otras causas.}
+  \item Describa un círculo vicioso entre la pobreza de un hogar y la deserción escolar. \resp{Un hogar pobre necesita que el hijo trabaje; el hijo deja el colegio; sin estudios consigue trabajos mal pagos; su propio hogar sigue pobre.}
+  \item Diga la dimensión principal: (a) la pérdida de una lengua indígena; (b) una licencia de construcción vencida; (c) el
+    precio de la papa; (d) la elección de una junta de acción comunal. \resp{(a) Cultural; (b) jurídica; (c) económica; (d) política.}
+  \item Unos vecinos dicen «no al relleno sanitario». Escriba un interés que pueda estar detrás de esa posición. \resp{Por ejemplo: evitar malos olores y enfermedades, o que no bajen los precios de sus casas.}
+  \item Una represa llevaría energía a la región, pero inundaría las tierras de doscientas familias campesinas. ¿Qué dimensiones
+    chocan? \resp{La económica (energía y desarrollo) con la social y la económica de las familias campesinas; también puede haber una ambiental.}
+  \item ¿Qué es una solución concertada? Dé dos herramientas para lograrla. \resp{Una decisión que atiende varias dimensiones y en la que cada actor cede algo. Herramientas: gradualidad, compensación, cambiar el diseño o el lugar, participación.}
+  \item Un efecto local y uno global de quemar llantas a cielo abierto. \resp{Local: humo tóxico que enferma a los vecinos. Global: emisiones que contribuyen al cambio climático.}
+  \item Se prohíbe a los camiones entrar al centro de día y empiezan a entrar todos de noche, con ruido para los vecinos. ¿Qué
+    tipo de efecto es? \resp{Un efecto no buscado de desplazamiento: el problema cambió de hora y apareció otro (el ruido).}
+  \item Una tarifa de energía igual por kilovatio para todos los hogares, ¿es progresiva o regresiva? Explique. \resp{Regresiva: es la misma tarifa, pero pesa más sobre el ingreso de los hogares pobres.}
+  \item Un programa anuncia que «capacitó a $3\,000$ docentes». ¿Qué le falta saber para decir que funcionó? \resp{Un indicador de resultado: si los estudiantes de esos docentes aprenden más, comparados con los de docentes parecidos sin capacitación.}
+  \item En un municipio con un programa de nutrición la desnutrición infantil bajó del $12\,\%$ al $9\,\%$; en municipios parecidos sin el programa bajó del $12\,\%$ al $11\,\%$. ¿Cuántos puntos se pueden atribuir al programa? \resp{Unos $2$ puntos porcentuales: bajó $3$ con el programa y $1$ sin él.}
+  \item ¿Qué dice la ley de Goodhart? \resp{Que cuando un indicador se vuelve la meta que se premia, la gente mejora el indicador aunque no mejore lo que este debía medir.}
+  \item Un municipio prohíbe las motos con acompañante para reducir los robos. Dé un posible efecto no buscado y diga a quién
+    le pesa más la medida. \resp{Por ejemplo: los ladrones cambian de medio o de lugar; les pesa más a las familias que usan la moto como único transporte para dos personas.}
+\end{probs}
+\end{problemas}

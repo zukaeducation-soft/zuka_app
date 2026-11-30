@@ -1,0 +1,1239 @@
+% Capítulo «Funciones que curvan» (mundo icf-ma-curvas de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Funciones\\que curvan}{%
+  \lista{10.1}{Cuadráticas: trayectorias y máximos}
+  \lista{10.2}{Exponenciales y logarítmicas}
+  \lista{10.3}{Trigonométricas y periódicas}
+  \lista{10.4}{Dominio, rango y cortes}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \o in {0,29,58}{\foreach \v in {10,20,30}{\draw[zlinea,line width=.3pt] (\o,\v)--(\o+24,\v);}
+      \draw[ztinta,line width=.5pt] (\o-1,0)--(\o+25,0);}
+    \draw[zcoral,line width=1pt] plot[smooth,domain=1:23,samples=50] (\x,{-0.25*(\x-12)^2+32});
+    \fill[zcoral] (12,32) circle (.9); \draw[zcoral,line width=.4pt,dashed] (12,0)--(12,32);
+    \draw[zverde,line width=1pt] plot[smooth,domain=29:53,samples=50] (\x,{1.5*exp(0.13*(\x-29))});
+    \foreach \k in {0,...,4}{\pgfmathsetmacro{\y}{1.5*exp(0.13*6*\k)}\fill[zverde] (29+6*\k,\y) circle (.7);}
+    \draw[zazul,line width=1pt] plot[smooth,domain=58:82,samples=100] (\x,{16+10*sin(30*(\x-58))});
+    \draw[zazul,line width=.4pt,dashed] (58,16)--(82,16);
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=north] at (12,-1.5) {sube y baja};
+    \node[font=\zsf\scriptsize,text=zverde!70!black,anchor=north] at (41,-1.5) {multiplica};
+    \node[font=\zsf\scriptsize,text=zazul,anchor=north] at (70,-1.5) {se repite};
+  \end{tikzpicture}}{%
+  No todo cambia al mismo ritmo. Un balón sube cada vez más despacio, se detiene arriba y cae; una deuda que no se paga crece
+  más rápido mientras más grande es; la marea sube y baja dos veces al día, siempre igual. Ninguna de esas historias cabe en una
+  línea recta. Este capítulo trata de las funciones que curvan.
+
+  Primero estudiarás la parábola: dónde corta el eje, dónde está su punto más alto o más bajo y cómo se usa para hallar el
+  mejor precio o el área más grande. Después verás las funciones que crecen o decrecen multiplicando ---las exponenciales--- y
+  su pregunta inversa, el logaritmo. Luego, las funciones que se repiten, con su centro, su amplitud y su periodo. Al final
+  reunirás todo con tres preguntas que sirven para cualquier función: qué puede entrar, qué puede salir y dónde corta los ejes.
+
+  En el examen estas funciones casi siempre llegan dentro de una situación: un lanzamiento, una población, una rueda que gira.
+  La pregunta no es hacer la cuenta más larga, sino \emph{leer} la fórmula: qué número dice dónde, cuál dice cuánto, cuál dice
+  cada cuánto.}
+
+% =====================================================================
+\seccion{Cuadráticas: trayectorias y máximos}
+\begin{entrada}
+\begin{repaso}
+  \item Elevar al cuadrado, también números negativos: $(-3)^2 = 9$.
+  \item Multiplicar binomios: $(x+2)(x-5) = x^2 - 3x - 10$ (sección 7.2).
+  \item Resolver ecuaciones lineales (sección 7.1).
+  \item Ubicar puntos $(x, y)$ en el plano cartesiano.
+\end{repaso}
+\introduccion Un jardinero riega el prado con una manguera inclinada. El chorro sale, sube, se curva y cae unos metros más
+allá. Si el jardinero sabe a qué distancia cae el agua, ¿puede saber dónde pasa más alto el chorro sin medirlo? La respuesta es
+sí, y la razón es una forma que aparece en todas partes: la parábola. Esta sección responde una pregunta que el examen hace de
+muchas maneras:
+\begin{center}\itshape ¿Dónde está el punto más alto (o más bajo) de una curva, y cuánto vale?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 10.1 de Matemáticas. En la app mueves el vértice, los ceros y la altura de una parábola; aquí están la
+fórmula del vértice, la forma factorizada y los problemas de optimizar.}
+
+\tema{La función cuadrática} En $y = x^2$ cada número se multiplica por sí mismo. Si $x$ avanza de uno en uno desde $0$, los
+valores $0, 1, 4, 9, 16$ dan saltos de $1, 3, 5, 7$: los saltos crecen, y por eso la gráfica no es una recta sino una curva que
+se empina. Además, $3$ y $-3$ dan lo mismo, $9$: la curva es igual a los dos lados del eje $y$.
+
+\begin{definicion}{Función cuadrática}
+Una \textbf{función cuadrática} es una función de la forma
+\[ f(x) = ax^2 + bx + c, \qquad a \neq 0 , \]
+donde $a$, $b$ y $c$ son números. Su gráfica se llama \textbf{parábola}. El punto donde la parábola cambia de bajar a subir
+(o de subir a bajar) es su \textbf{vértice}, y la recta vertical que pasa por el vértice es su \textbf{eje de simetría}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=3mm]
+  \foreach \v in {-4,-2,2,4}{\draw[zlinea,line width=.3pt] (-.5,\v)--(6.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (-.6,0)--(6.8,0); \draw[ztinta,line width=.45pt] (0,-4.8)--(0,6);
+  \foreach \x in {1,...,6}{\node[font=\zsf\tiny,text=zgris] at (\x,-5.6) {\x};}
+  \draw[zcoral,line width=.6pt,dashed] (3,-4.8)--(3,6);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=-.15:6.15,samples=50] (\x,{\x*\x-6*\x+5});
+  \foreach \x in {0,1,2,3,4,5,6}{\pgfmathsetmacro{\y}{\x*\x-6*\x+5}\fill[white] (\x,\y) circle (1.1pt); \draw[zazul,line width=.5pt] (\x,\y) circle (1.1pt);}
+  \draw[zverde,line width=.5pt,<->] (2,-3)--(4,-3);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=north west] at (3.1,-4) {$(3,-4)$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (3.1,4.6) {eje $x = 3$};
+\end{tikzpicture}}{La parábola $y = x^2 - 6x + 5$. Los puntos de igual altura quedan a la misma distancia del eje.}
+El número $c$ se lee sin hacer cuentas: es lo que vale $f$ cuando $x = 0$, es decir, la altura a la que la parábola corta el
+eje $y$.
+
+\begin{ejemplo}{Una tabla que se refleja}
+Haga una tabla de $y = x^2 - 6x + 5$ para $x = 0, 1, \dots, 6$ y describa lo que ve.
+
+\solucion Se reemplaza cada valor:
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccccccc@{}}\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule
+$y$ & 5 & 0 & $-3$ & $-4$ & $-3$ & 0 & 5 \\ \bottomrule
+\end{tabular}\end{center}
+Por ejemplo, con $x = 2$: $4 - 12 + 5 = -3$. Los valores bajan hasta $-4$ y vuelven a subir en el mismo orden: $x = 2$ y
+$x = 4$ dan $-3$; $x = 1$ y $x = 5$ dan $0$. La tabla se refleja alrededor de $x = 3$, que es el eje de simetría, y el
+vértice es $(3, -4)$ (figura 10.1.1). \fin
+\end{ejemplo}
+
+\tema{La simetría encuentra el vértice} Lo que se vio en la tabla pasa en toda parábola: si dos puntos tienen la misma altura,
+el eje está exactamente en la mitad de ellos.
+
+\begin{propiedad}{Eje de simetría y vértice}
+Si una parábola tiene la misma altura en $x = p$ y en $x = q$, su eje de simetría es la recta
+\[ x = \frac{p + q}{2} . \]
+Para $f(x) = ax^2 + bx + c$ el eje es $x = -\dfrac{b}{2a}$, y la altura del vértice se obtiene reemplazando ese valor en $f$.
+\end{propiedad}
+
+\noindent La fórmula del eje sale de la primera parte. Los puntos $x = 0$ y $x = -\frac{b}{a}$ tienen la misma altura, porque
+\[ f\!\left(-\tfrac{b}{a}\right) = a\cdot\frac{b^2}{a^2} - \frac{b^2}{a} + c = \frac{b^2}{a} - \frac{b^2}{a} + c = c = f(0) , \]
+y la mitad entre $0$ y $-\frac{b}{a}$ es $-\frac{b}{2a}$.
+
+\begin{ejemplo}{Dónde pasa más alto}
+Un balón pateado desde una marca sale del suelo a $3$~m de la marca y vuelve a caer a $19$~m. (a) ¿A qué distancia de la marca
+pasa más alto? (b) A $5$~m de la marca el balón va a $2.4$~m de altura. ¿A qué otra distancia tiene esa misma altura?
+
+\solucion (a) Al salir y al caer la altura es la misma, cero. Por la propiedad 10.1.1 el punto más alto está en
+\[ x = \frac{3 + 19}{2} = 11 \text{ m.} \]
+(b) El punto $x = 5$ está $11 - 5 = 6$~m antes del eje. Al otro lado, a la misma distancia, está $x = 11 + 6 = 17$~m, y ahí el
+balón también va a $2.4$~m. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El vértice con la fórmula}
+Halle el vértice de $y = 2x^2 - 12x + 7$.
+
+\solucion Aquí $a = 2$ y $b = -12$:
+\[ x = -\frac{b}{2a} = -\frac{-12}{\anotab{$2a$}{4}} = 3, \qquad y = 2(3)^2 - 12(3) + 7 = 18 - 36 + 7 = -11 . \]
+El vértice es $(3, -11)$. Como $a = 2$ es positivo, la parábola abre hacia arriba y ese es su punto más bajo. \fin
+\end{ejemplo}
+
+\tema{Los ceros} Los \textbf{ceros} de una función son los valores de $x$ en los que vale $0$; en la gráfica son los puntos
+donde la parábola corta el eje $x$. Para hallarlos sirve una regla muy sencilla de los números.
+
+\begin{propiedad}{Producto igual a cero}
+Si $A \cdot B = 0$, entonces $A = 0$ o $B = 0$. Por eso, si una cuadrática se escribe en \textbf{forma factorizada}
+\[ f(x) = a(x - r)(x - s) , \]
+sus ceros son $x = r$ y $x = s$, y su eje de simetría es $x = \dfrac{r + s}{2}$.
+\end{propiedad}
+
+\begin{ejemplo}{Factorizar para ver los ceros}
+Para $y = x^2 + 2x - 15$, halle los ceros, el eje y el vértice.
+
+\solucion Se buscan dos números que multiplicados den $-15$ y sumados den $2$: son $5$ y $-3$. Entonces
+\[ x^2 + 2x - 15 = (x + 5)(x - 3) . \]
+El producto es cero si $x + 5 = 0$ o si $x - 3 = 0$: los ceros son $x = -5$ y $x = 3$. El eje está en la mitad,
+$x = \frac{-5 + 3}{2} = -1$, y el vértice tiene altura $(-1)^2 + 2(-1) - 15 = -16$. El vértice es $(-1, -16)$. Observe el
+cuidado con los signos: el factor $(x + 5)$ da el cero $-5$, no $5$. \fin
+\end{ejemplo}
+
+Cuando la cuadrática no tiene término independiente, se saca factor común. Por ejemplo,
+$y = -4x^2 + 20x = -4x(x - 5)$ tiene ceros en $0$ y en $5$, eje en $2.5$ y vértice a la altura
+$-4(2.5)^2 + 20(2.5) = -25 + 50 = 25$.
+
+\figmargen{\begin{tikzpicture}[x=4mm,y=2.2mm]
+  \draw[ztinta,line width=.45pt] (-4.4,0)--(4.4,0); \draw[ztinta,line width=.45pt] (0,-7.5)--(0,7.5);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=-2.6:2.6,samples=40] (\x,{\x*\x-1});
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=-2.4:2.4,samples=40] (\x,{-\x*\x+6.4});
+  \fill[zazul] (0,-1) circle (1.2pt); \fill[zcoral] (0,6.4) circle (1.2pt);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (2.3,5.6) {$a>0$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north west] at (.2,-1.2) {mínimo};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (2.1,1.4) {$a<0$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (.2,6.6) {máximo};
+\end{tikzpicture}}{El signo de $a$ decide hacia dónde abre la parábola y si el vértice es un mínimo o un máximo.}
+
+\tema{Máximo o mínimo} Cuando $x$ se hace muy grande, positivo o negativo, el término $ax^2$ es el que manda. Si $a$ es
+positivo, la parábola termina subiendo por los dos lados; si es negativo, termina bajando (figura 10.1.2).
+
+\begin{propiedad}{Hacia dónde abre}
+Si $a > 0$, la parábola $y = ax^2 + bx + c$ abre hacia arriba y su vértice es el punto más bajo: la función tiene un
+\textbf{mínimo}. Si $a < 0$, abre hacia abajo y su vértice es el punto más alto: tiene un \textbf{máximo}.
+\end{propiedad}
+
+Hay una tercera manera de escribir una cuadrática, en la que el vértice se lee a simple vista: la \textbf{forma canónica}
+$y = a(x - h)^2 + k$. Como $(x - h)^2$ nunca es negativo y vale $0$ solo en $x = h$, el vértice es $(h, k)$.
+
+\begin{ejemplo}{Leer el vértice sin cuentas}
+Diga si cada función tiene máximo o mínimo, y cuánto vale: (a) $y = 7 - (x + 2)^2$; (b) $y = 3(x - 1)^2 - 12$.
+
+\solucion (a) Es $y = -(x - (-2))^2 + 7$: el número que acompaña al cuadrado es $-1$, así que abre hacia abajo. El máximo es
+$7$ y se alcanza en $x = -2$, porque ahí se resta cero. (b) Aquí $a = 3 > 0$: abre hacia arriba, con mínimo $-12$ en $x = 1$.
+Si se desarrolla, $3(x-1)^2 - 12 = 3x^2 - 6x - 9 = 3(x - 3)(x + 1)$, y se ve además que sus ceros son $-1$ y $3$. \fin
+\end{ejemplo}
+
+\tema{Tiempo o altura} Cuando un objeto se lanza hacia arriba, su altura $h$ (en metros) después de $t$ segundos es, con buena
+aproximación,
+\begin{equation}
+  h(t) = -5t^2 + v_0\,t + h_0 ,
+\end{equation}
+donde $h_0$ es la altura desde la que se lanza y $v_0$ la velocidad con la que sale hacia arriba. El $-5$ viene de la
+gravedad, que frena la subida. De una misma fórmula el examen pregunta cosas distintas, y cada una se responde con una
+operación distinta.
+
+\begin{ejemplo}{Cuatro preguntas, una fórmula}
+Desde una terraza se lanza una pelota hacia arriba y su altura es $h(t) = -5t^2 + 15t + 20$. Halle: (a) la altura desde la
+que se lanza; (b) cuándo llega al punto más alto y a qué altura; (c) cuándo toca el suelo; (d) cuándo vuelve a pasar por la
+altura de la terraza.
+
+\solucion (a) Al lanzarla, $t = 0$: $h(0) = 20$~m. (b) El eje está en $t = -\frac{15}{2(-5)} = 1.5$~s, y la altura es
+\[ h(1.5) = -5(2.25) + 22.5 + 20 = -11.25 + 42.5 = 31.25 \text{ m.} \]
+(c) Toca el suelo cuando $h = 0$. Se saca $-5$ de factor común y se factoriza:
+\[ -5t^2 + 15t + 20 = -5(t^2 - 3t - 4) = -5(t - 4)(t + 1) . \]
+Los ceros son $t = 4$ y $t = -1$; el tiempo negativo no tiene sentido aquí, así que cae a los $4$~s. (d) La altura de la
+terraza, $20$~m, se tiene en $t = 0$; por simetría vuelve a tenerla a la misma distancia del eje, en $t = 1.5 + 1.5 = 3$~s
+(figura 10.1.3). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=8mm,y=.9mm]
+  \foreach \v in {10,20,30}{\draw[zlinea,line width=.3pt] (0,\v)--(4.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(4.4,0); \draw[ztinta,line width=.45pt] (0,0)--(0,36);
+  \foreach \t in {1,2,3,4}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:4,samples=40] (\x,{-5*\x*\x+15*\x+20});
+  \draw[zcoral,line width=.5pt,dashed] (1.5,0)--(1.5,31.25);
+  \fill[zcoral] (1.5,31.25) circle (1.3pt); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (1.5,32) {$31.25$ m};
+  \draw[zverde,line width=.5pt,dashed] (0,20)--(3,20); \fill[zverde] (3,20) circle (1.2pt); \fill[zverde] (0,20) circle (1.2pt);
+  \fill[zazul] (4,0) circle (1.2pt); \node[font=\zsf\tiny,text=zazul,anchor=south west] at (4,1) {cae};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (2.2,-5.5) {tiempo (s)};
+\end{tikzpicture}}{$h(t) = -5t^2 + 15t + 20$. La línea verde marca la altura de la terraza: se alcanza en $t = 0$ y otra vez en $t = 3$.}
+
+\tema{El área o la ganancia más grande} Muchos problemas de «lo más grande posible» terminan en una cuadrática con $a < 0$.
+El máximo está en el vértice, y casi siempre la forma más corta de hallarlo es buscar los dos ceros y tomar su mitad.
+
+\begin{ejemplo}{Dos corrales con una sola malla}
+Un campesino tiene $120$~m de malla para hacer un terreno rectangular dividido en dos corrales iguales por una cerca interior,
+paralela a dos de los lados (figura 10.1.4). ¿Qué medidas dan el área más grande?
+
+\solucion Sea $x$ la medida de cada uno de los tres tramos paralelos (los dos lados y la división) y $y$ la de cada uno de
+los otros dos lados. Toda la malla se usa: $3x + 2y = 120$, de donde $y = 60 - 1.5x$. El área es
+\[ A(x) = x(60 - 1.5x) . \]
+Vale cero en $x = 0$ y en $x = 40$ (cuando $60 - 1.5x = 0$). El máximo está en la mitad, $x = 20$~m; entonces
+$y = 60 - 30 = 30$~m y el área es $20 \cdot 30 = 600$~m$^2$. Compruebe la malla: $3(20) + 2(30) = 120$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!12] (0,0) rectangle (30,20);
+  \draw[zverde!70!black,line width=.8pt] (0,0) rectangle (30,20); \draw[zverde!70!black,line width=.8pt] (15,0)--(15,20);
+  \node[font=\zsf\tiny,text=ztinta,anchor=east] at (-.5,10) {$x$}; \node[font=\zsf\tiny,text=ztinta,anchor=west] at (15.5,10) {$x$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (30.5,10) {$x$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (15,20.3) {$y$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (15,-.3) {$y$};
+  \node[font=\zsf\tiny,text=zverde!60!black] at (7.5,10) {I}; \node[font=\zsf\tiny,text=zverde!60!black] at (22.5,10) {II};
+\end{tikzpicture}}{Los tres tramos verticales miden $x$ y los dos horizontales, $y$: la malla cumple $3x + 2y = 120$.}
+
+\begin{procedimiento}{Cómo analizar una parábola}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mire el signo de $a$: si es positivo hay mínimo; si es negativo, máximo.
+  \item Lea $c$: es el corte con el eje $y$ (el valor en $x = 0$).
+  \item Halle los ceros, factorizando si se puede.
+  \item Halle el eje: la mitad de los ceros, o $x = -\frac{b}{2a}$.
+  \item Reemplace el eje en la función para obtener la altura del vértice.
+  \item En un problema, fíjese qué pregunta: \emph{cuándo} o \emph{dónde} (el valor de $x$) o \emph{cuánto} (el valor de $y$).
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El vértice tiene dos números. La $x$ dice \emph{dónde} o \emph{cuándo} ocurre el máximo; la $y$ dice \emph{cuánto} vale.
+    Responder con el uno cuando se pide el otro es la trampa más frecuente de esta sección.
+  \item No toda parábola corta el eje $x$. La \textbf{fórmula general} da los ceros de $ax^2 + bx + c$:
+    $x = \dfrac{-b \pm \sqrt{b^2 - 4ac}}{2a}$. Si $b^2 - 4ac < 0$, no hay ceros: por ejemplo, $y = x^2 + 4$ nunca vale cero.
+  \item En una situación real la fórmula vale solo mientras tiene sentido: la pelota del ejemplo 6 existe entre $t = 0$ y
+    $t = 4$. En la sección 10.4 eso se llama dominio.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una empresa estima que su ganancia mensual, en millones de pesos, es $G(x) = -2x^2 + 40x - 50$, donde $x$ son los miles de
+unidades que produce. ¿Cuál afirmación es correcta?
+\par\vspace{2mm}
+\opc{A}{La ganancia máxima es de $10$ millones.}
+\opc{B}{Con $20$ mil unidades se logra la ganancia máxima.}
+\opc{C}{La ganancia máxima es de $150$ millones y se logra con $10$ mil unidades.}
+\opc{D}{Si no produce nada, no gana ni pierde.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} El eje es $x = -\frac{40}{2(-2)} = 10$ y $G(10) = -200 + 400 - 50 = 150$.}
+\trampa{zcoral}{\textbf{A} da el \emph{dónde} ($x = 10$) como si fuera el \emph{cuánto}.}
+\trampa{zcoral}{\textbf{B} toma el cero de $-2x^2 + 40x$ y olvida tomar la mitad; además $G(20) = -50$: con $20$ mil unidades pierde.}
+\trampa{zcoral}{\textbf{D}: $G(0) = -50$. Sin producir, pierde $50$ millones (los gastos fijos).}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga hacia dónde abre la parábola, dónde corta el eje $y$ y cuál es su vértice.}
+\begin{probs}
+  \item $y = x^2 - 8x + 12$ \res{Abre hacia arriba; corta el eje $y$ en $12$; vértice $(4, -4)$.}
+  \item $y = -x^2 + 4x + 5$ \res{Abre hacia abajo; corta en $5$; vértice $(2, 9)$.}
+  \item $y = 3x^2 + 6x$ \res{Abre hacia arriba; corta en $0$; vértice $(-1, -3)$.}
+  \item $y = -2x^2 + 8$ \res{Abre hacia abajo; corta en $8$; vértice $(0, 8)$.}
+  \item $y = (x - 1)^2 + 4$ \res{Abre hacia arriba; corta en $5$; vértice $(1, 4)$.}
+  \item $y = -(x + 3)^2 - 2$ \res{Abre hacia abajo; corta en $-11$; vértice $(-3, -2)$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 halle los ceros y el eje de simetría.}
+\begin{probs}
+  \item $y = (x - 7)(x + 1)$ \res{Ceros $-1$ y $7$; eje $x = 3$.}
+  \item $y = x^2 - 9x + 20$ \res{$(x - 4)(x - 5)$: ceros $4$ y $5$; eje $x = 4.5$.}
+  \item $y = x^2 + 6x + 8$ \res{$(x + 2)(x + 4)$: ceros $-4$ y $-2$; eje $x = -3$.}
+  \item $y = -2x^2 + 10x$ \res{$-2x(x - 5)$: ceros $0$ y $5$; eje $x = 2.5$.}
+  \item $y = x^2 - 16$ \res{Ceros $-4$ y $4$; eje $x = 0$.}
+  \item $y = 4x^2 - 4x - 3$ \res{$(2x - 3)(2x + 1)$: ceros $-0.5$ y $1.5$; eje $x = 0.5$.}
+\end{probs}
+\grupo{En los problemas 13 a 16 use la simetría.}
+\begin{probs}
+  \item Una parábola pasa por $(-2, 5)$ y por $(6, 5)$. ¿Cuál es su eje? \res{$x = 2$.}
+  \item Una parábola tiene eje $x = 3$ y pasa por $(0, -4)$. ¿Por qué otro punto de altura $-4$ pasa? \res{Por $(6, -4)$.}
+  \item Los ceros de una parábola son $-6$ y $2$, y su vértice está a altura $8$. ¿Cuál es el vértice? \res{$(-2, 8)$.}
+  \item Halle $b$ para que $y = x^2 + bx + 1$ tenga su eje en $x = -2$. \res{$-\frac{b}{2} = -2$: $b = 4$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un clavadista salta desde un trampolín y su altura sobre el agua es $h = -5t^2 + 10t + 15$ (metros, segundos). ¿Cuál es
+    su altura máxima? ¿Cuándo llega al agua? \res{$20$~m, al segundo $1$; llega al agua a los $3$~s, porque $h = -5(t - 3)(t + 1)$.}
+  \item Un cohete de agua sale del suelo con $h = -5t^2 + 40t$. ¿Cuándo alcanza la altura máxima, cuál es y cuándo cae?
+    \res{A los $4$~s, $80$~m; cae a los $8$~s.}
+  \item Un teatro vende $300$ boletas a $\$20\,000$. Por cada $\$1\,000$ que sube el precio vende $10$ boletas menos. ¿Qué
+    precio da el ingreso más grande y cuánto es? \res{Si sube $x$ miles, $I = (20 + x)(300 - 10x)$, con ceros $-20$ y $30$:
+    $x = 5$. Precio $\$25\,000$, $250$ boletas, ingreso $\$6\,250\,000$.}
+  \item Dos números se diferencian en $8$. ¿Cuál es el menor producto que pueden tener? ¿Qué números son? \res{$x(x + 8)$
+    tiene mínimo en $x = -4$: los números son $-4$ y $4$, y el producto es $-16$.}
+  \item La entrada de un túnel tiene forma de arco $y = -0.5x^2 + 8$, en metros, con el piso en $y = 0$. ¿Qué tan alto y
+    qué tan ancho es el arco? \res{Alto $8$~m; los ceros son $\pm 4$: ancho $8$~m.}
+  \item Con $6$~m de marco se quiere hacer una ventana rectangular. ¿Qué medidas dan la mayor área? \res{$A = x(3 - x)$,
+    máximo en $x = 1.5$: un cuadrado de $1.5$~m de lado, con $2.25$~m$^2$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Para $y = x^2 - 10x + 21$ es correcto afirmar que
+    \abcd{el vértice es $(-5, -4)$}{tiene un máximo en $x = 5$}{corta el eje $y$ en $-21$}{el vértice es $(5, -4)$}
+    \res{D. El eje es $x = 5$ y $25 - 50 + 21 = -4$. Abre hacia arriba, así que es un mínimo, y corta el eje $y$ en $21$.}
+  \item Un balón sale del suelo con altura $h = -5t^2 + 20t$. Su altura máxima es
+    \abcd{$2$~m}{$40$~m}{$20$~m}{$4$~m} \res{C. El eje es $t = 2$ y $h(2) = -20 + 40 = 20$.}
+  \item La parábola $y = ax^2 + 3$, con $a < 0$,
+    \abcd{tiene un mínimo en $(0, 3)$}{corta el eje $x$ en dos puntos}{no corta el eje $x$}{abre hacia arriba}
+    \res{B. Abre hacia abajo desde un máximo de altura $3$, que está sobre el eje $x$: tiene que cruzarlo dos veces.}
+  \item Una parábola tiene vértice $(2, 9)$ y uno de sus ceros es $-1$. El otro cero es
+    \abcd{$5$}{$1$}{$3$}{$-5$} \res{A. El eje $x = 2$ está a $3$ de $-1$; al otro lado, $2 + 3 = 5$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la gráfica de una función cuadrática cortar el eje $x$ en tres puntos? Explique. \res{No. Los cortes son las
+    soluciones de $ax^2 + bx + c = 0$, y una ecuación de segundo grado tiene a lo sumo dos.}
+  \item Si los ceros de una parábola son $r$ y $s$, explique por qué el vértice está en $x = \frac{r + s}{2}$.
+  \item En $h = -5t^2 + v_0 t + h_0$, ¿qué significaría que el número que acompaña a $t^2$ fuera positivo? \res{Que la
+    altura terminaría creciendo sin parar: el objeto se alejaría cada vez más rápido, como si la gravedad empujara hacia arriba.}
+  \item Escriba una parábola que no corte el eje $x$ y explique cómo lo sabe sin hacer la gráfica.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Exponenciales y logarítmicas}
+\begin{entrada}
+\begin{repaso}
+  \item Potencias: $2^5 = 2\cdot2\cdot2\cdot2\cdot2 = 32$.
+  \item Porcentajes y cambios sucesivos (sección 2.2).
+  \item Interés compuesto (sección 9.1).
+  \item Funciones lineales y su tasa de cambio (sección 5.1).
+\end{repaso}
+\introduccion En un estanque de $512$~m$^2$ aparece una planta acuática que cubre $1$~m$^2$. Cada semana el área cubierta se
+duplica. ¿Cuándo estará cubierto todo el estanque? ¿Y la mitad? Casi todo el mundo responde que la mitad tarda la mitad del
+tiempo. No es así: el estanque se llena en la semana $9$, porque $2^9 = 512$, y está a la mitad en la semana $8$, apenas una
+semana antes. Esta sección trata de las cantidades que cambian multiplicando, y de cómo hallar el exponente cuando es lo que
+se busca.
+\end{entrada}
+
+\enlaapp{Lección 10.2 de Matemáticas. En la app multiplicas paso a paso y buscas exponentes; aquí están las leyes, los
+logaritmos y los modelos con porcentajes.}
+
+\tema{Potencias} Una potencia es una multiplicación repetida: en $b^n$ la \textbf{base} $b$ se multiplica $n$ veces, y $n$ es
+el \textbf{exponente}. Para que las reglas sigan valiendo también con el cero y con exponentes negativos se acuerda lo
+siguiente.
+
+\begin{definicion}{Exponente cero y exponente negativo}
+Para todo número $b \neq 0$ y todo entero positivo $n$,
+\[ b^0 = 1 \qquad\text{y}\qquad b^{-n} = \frac{1}{b^n} . \]
+\end{definicion}
+
+\begin{propiedad}{Leyes de las potencias}
+Para $b \neq 0$ y exponentes enteros $m$ y $n$:
+\[ b^m \cdot b^n = b^{m+n}, \qquad \frac{b^m}{b^n} = b^{m-n}, \qquad \left(b^m\right)^n = b^{mn} . \]
+\end{propiedad}
+
+\noindent La primera ley se ve contando: $b^3 \cdot b^2 = (b\,b\,b)(b\,b)$ son cinco factores. La definición del exponente
+cero no es caprichosa: $\frac{b^3}{b^3} = 1$ y, por la segunda ley, también es $b^{3-3} = b^0$.
+
+\begin{ejemplo}{Usar las leyes}
+Calcule: (a) $\dfrac{3^4 \cdot 3^2}{3^3}$; \;(b) $4^{-2}$; \;(c) escriba $9^3$ como potencia de $3$.
+
+\solucion (a) Arriba hay $3^{4+2} = 3^6$, y $\frac{3^6}{3^3} = 3^3 = 27$. (b) $4^{-2} = \frac{1}{4^2} = \frac{1}{16}$: el
+exponente negativo \emph{divide}, no vuelve negativo el resultado. (c) $9 = 3^2$, así que
+$9^3 = \left(3^2\right)^3 = 3^6 = 729$. \fin
+\end{ejemplo}
+
+\tema{La función exponencial} En una función lineal, cada vez que $x$ aumenta en $1$ se \emph{suma} lo mismo. En una
+exponencial, cada vez que $x$ aumenta en $1$ se \emph{multiplica} por lo mismo.
+
+\begin{definicion}{Función exponencial}
+Una \textbf{función exponencial} es de la forma
+\[ f(x) = A \cdot b^x, \qquad A \neq 0,\; b > 0,\; b \neq 1 . \]
+El número $A = f(0)$ es el \textbf{valor inicial} y la base $b$ es el \textbf{factor}: cada vez que $x$ aumenta en $1$, el
+valor queda multiplicado por $b$.
+\end{definicion}
+
+\begin{ejemplo}{Una tabla que multiplica}
+Haga la tabla de $f(x) = 4 \cdot 1.5^x$ para $x = 0, 1, 2, 3, 4$.
+
+\solucion $f(0) = 4 \cdot 1 = 4$, y cada valor siguiente es el anterior por $1.5$:
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccccc@{}}\toprule
+$x$ & 0 & 1 & 2 & 3 & 4 \\ \midrule
+$f(x)$ & 4 & 6 & 9 & 13.5 & 20.25 \\ \bottomrule
+\end{tabular}\end{center}
+Las diferencias, $2$, $3$, $4.5$ y $6.75$, crecen; los cocientes $\frac{6}{4} = \frac{9}{6} = \dots = 1.5$ son siempre
+iguales. Esa es la huella de una exponencial. \fin
+\end{ejemplo}
+
+\tema{Crecer y decrecer} Con un porcentaje fijo por periodo la exponencial aparece sola. Ganar un $r\,\%$ es quedar con el
+\figmargen{\begin{tikzpicture}[x=6mm,y=3.2mm]
+  \foreach \v in {2,4,6,8}{\draw[zlinea,line width=.3pt] (-2.4,\v)--(3.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-2.4,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (-2.5,0)--(3.4,0); \draw[ztinta,line width=.45pt] (0,-.4)--(0,9);
+  \foreach \x in {-2,-1,1,2,3}{\node[font=\zsf\tiny,text=zgris] at (\x,-1) {\x};}
+  \draw[zverde,line width=.9pt] plot[smooth,domain=-2.4:3.1,samples=40] (\x,{2^\x});
+  \draw[zcoral,line width=.9pt] plot[smooth,domain=-3.1:2.4,samples=40] ({-\x},{2^\x});
+  \fill[ztinta] (0,1) circle (1.2pt);
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (2.25,7.6) {$2^x$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (-1.8,7.6) {$\left(\tfrac{1}{2}\right)^x$};
+\end{tikzpicture}}{Con base mayor que $1$ la curva sube; con base entre $0$ y $1$, baja. Las dos pasan por $(0, 1)$ y nunca tocan el eje $x$.}
+$100\,\% + r\,\%$, es decir, multiplicar por $1 + \frac{r}{100}$; perder un $r\,\%$ es quedar con lo que no se pierde,
+multiplicar por $1 - \frac{r}{100}$.
+
+\begin{propiedad}{Forma de la exponencial}
+Sea $f(x) = A \cdot b^x$ con $A > 0$. Si $b > 1$, $f$ crece; si $0 < b < 1$, $f$ decrece. En los dos casos $f(x)$ es
+siempre positiva: se acerca a $0$ tanto como se quiera, pero nunca llega (figura 10.2.1).
+\end{propiedad}
+
+\begin{ejemplo}{Luz que atraviesa vidrios}
+Cada lámina de cierto vidrio deja pasar la luz, pero absorbe el $15\,\%$ de la que le llega. ¿Qué porcentaje de la luz sale
+después de atravesar tres láminas? ¿Y después de $n$?
+
+\solucion Cada lámina deja pasar el $85\,\%$ de lo que recibe: multiplica por $0.85$. Tras tres láminas,
+\[ 0.85^3 = 0.85 \cdot 0.85 \cdot 0.85 = 0.614125 \approx 61.4\,\% . \]
+Tras $n$ láminas sale la fracción $0.85^n$. Observe que no se pierde $3 \cdot 15\,\% = 45\,\%$ sino menos, cerca del
+$38.6\,\%$: cada lámina quita el $15\,\%$ de una luz que ya llega más débil. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una población que crece}
+Un municipio tiene $12\,000$ habitantes y crece un $5\,\%$ cada año. Escriba la población después de $t$ años y calcúlela para
+$t = 2$.
+
+\solucion El valor inicial es $12\,000$ y el factor es $1.05$: $P(t) = 12\,000 \cdot 1.05^t$. Con $t = 2$,
+\[ P(2) = 12\,000 \cdot 1.1025 = 13\,230 \text{ habitantes.} \]
+No es $12\,000 + 2(600) = 13\,200$: el segundo año el $5\,\%$ se calcula sobre $12\,600$ y da $630$, no $600$. \fin
+\end{ejemplo}
+
+\tema{¿Lineal o exponencial?} Con una tabla de valores a pasos iguales de $x$ se decide así: si las \emph{restas} de datos
+\figmargen{\begin{tikzpicture}[x=2.9mm,y=.0145mm]
+  \foreach \v in {500,1000,1500,2000}{\draw[zlinea,line width=.3pt] (0,\v)--(12.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(12.8,0); \draw[ztinta,line width=.45pt] (0,0)--(0,2200);
+  \foreach \n in {2,4,...,12}{\node[font=\zsf\tiny,text=zgris] at (\n,-130) {\n};}
+  \draw[zazul,line width=.8pt] (1,100)--(12,1200);
+  \draw[zcoral,line width=.8pt] plot[smooth,domain=1:12,samples=40] (\x,{2^(\x-1)});
+  \foreach \n in {1,...,12}{\pgfmathsetmacro{\e}{2^(\n-1)}\fill[zcoral] (\n,\e) circle (.9pt); \fill[zazul] (\n,100*\n) circle (.9pt);}
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (12.2,1200) {suma};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (12.2,2048) {duplica};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (6.5,-260) {día};
+\end{tikzpicture}}{Pago diario en miles de pesos. La oferta que duplica empieza muy abajo y en el día $12$ ya pasó a la que suma.}
+seguidos son iguales, es lineal; si los \emph{cocientes} son iguales, es exponencial; si no pasa ninguna de las dos, es otra
+cosa.
+
+\begin{ejemplo}{Cuatro tablas}
+Clasifique las sucesiones de valores: (a) $3, 7, 11, 15$; (b) $3, 6, 12, 24$; (c) $81, 27, 9, 3$; (d) $2, 5, 10, 17$.
+
+\solucion (a) Las restas son $4, 4, 4$: lineal. (b) Los cocientes son $2, 2, 2$: exponencial con factor $2$. (c) Los
+cocientes son $\frac{27}{81} = \frac{1}{3}$ todos: exponencial que decrece, con factor $\frac{1}{3}$. (d) Las restas son
+$3, 5, 7$ y los cocientes $2.5, 2, 1.7$: ni lineal ni exponencial. Las restas crecen de $2$ en $2$, como en $y = x^2$: es
+$y = x^2 + 1$ para $x = 1, 2, 3, 4$, una cuadrática. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{A la larga gana la que multiplica}
+Una empresa ofrece dos formas de pago diario a un trabajador. Oferta 1: $\$100\,000$ el día $1$ y $\$100\,000$ más cada día.
+Oferta 2: $\$1\,000$ el día $1$ y el doble cada día. ¿Desde qué día paga más la oferta 2?
+
+\solucion El día $n$, la oferta 1 paga $100\,000\,n$ y la oferta 2 paga $1\,000 \cdot 2^{n-1}$. Algunos valores:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Día & 8 & 10 & 11 & 12 \\ \midrule
+Oferta 1 & $800\,000$ & $1\,000\,000$ & $1\,100\,000$ & $1\,200\,000$ \\
+Oferta 2 & $128\,000$ & $512\,000$ & $1\,024\,000$ & $2\,048\,000$ \\ \bottomrule
+\end{tabular}\end{center}
+Hasta el día $11$ gana la oferta 1, y desde el día $12$ gana la 2 (figura 10.2.2). A partir de ahí la distancia se dispara:
+el día $20$ la oferta 2 paga más de $500$ millones. Una exponencial con factor mayor que $1$ termina superando a cualquier
+lineal. \fin
+\end{ejemplo}
+
+\tema{El logaritmo} Hay preguntas en las que se conoce la base y el resultado, y lo que falta es el exponente: ¿$2$ elevado a
+\figmargen{\begin{tikzpicture}[x=4.2mm,y=4.2mm]
+  \draw[ztinta,line width=.45pt] (-2.2,0)--(5.4,0); \draw[ztinta,line width=.45pt] (0,-2.2)--(0,5.4);
+  \foreach \t in {1,2,4}{\node[font=\zsf\tiny,text=zgris] at (\t,-.6) {\t}; \node[font=\zsf\tiny,text=zgris] at (-.5,\t) {\t};}
+  \draw[zgris,line width=.4pt,dashed] (-2,-2)--(5.2,5.2);
+  \draw[zverde,line width=.9pt] plot[smooth,domain=-2:2.35,samples=40] (\x,{2^\x});
+  \draw[zviol,line width=.9pt] plot[smooth,domain=-2:2.35,samples=40] ({2^\x},\x);
+  \fill[zverde] (2,4) circle (1.2pt); \fill[zviol] (4,2) circle (1.2pt);
+  \node[font=\zsf\tiny,text=zverde,anchor=east] at (1.9,4.6) {$2^x$};
+  \node[font=\zsf\tiny,text=zviol,anchor=north west] at (4.1,1.9) {$\log_2 x$};
+\end{tikzpicture}}{$2^2 = 4$ y $\log_2 4 = 2$: el punto $(2, 4)$ de una curva es el $(4, 2)$ de la otra.}
+qué da $512$? El logaritmo es el nombre de esa respuesta.
+
+\begin{definicion}{Logaritmo}
+Para $b > 0$, $b \neq 1$ y $y > 0$, el \textbf{logaritmo en base $b$} de $y$ es el exponente al que hay que elevar $b$ para
+obtener $y$:
+\[ \log_b y = x \qquad\text{significa}\qquad b^x = y . \]
+El logaritmo en base $10$ se escribe a veces solo $\log y$.
+\end{definicion}
+
+\begin{ejemplo}{Logaritmos sin calculadora}
+Halle: (a) $\log_3 243$; (b) $\log_{10} 0.01$; (c) $\log_4 2$; (d) $\log_7 1$.
+
+\solucion Cada uno es una pregunta por un exponente. (a) $3^5 = 243$, luego $\log_3 243 = 5$. (b) $0.01 = \frac{1}{100} =
+10^{-2}$, luego $\log_{10} 0.01 = -2$. (c) $2 = \sqrt{4} = 4^{1/2}$, luego $\log_4 2 = \frac{1}{2}$. (d) $7^0 = 1$, luego
+$\log_7 1 = 0$. Un logaritmo puede ser negativo o fraccionario; lo que no puede es tomarse de $0$ o de un negativo, porque
+ninguna potencia de una base positiva da eso. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Propiedades del logaritmo}
+Para $M > 0$, $N > 0$ y cualquier número $k$:
+\[ \log_b (MN) = \log_b M + \log_b N, \qquad \log_b \frac{M}{N} = \log_b M - \log_b N, \]
+\[ \log_b M^k = k\log_b M . \]
+Además $b^{\log_b y} = y$ y $\log_b b^x = x$: la potencia y el logaritmo se deshacen el uno al otro.
+\end{propiedad}
+
+\noindent Son las leyes de las potencias dichas al revés: si $M = b^m$ y $N = b^n$, entonces $MN = b^{m+n}$, y el exponente
+del producto es la suma de los exponentes. Las gráficas de $y = 2^x$ y $y = \log_2 x$ son una el reflejo de la otra en la
+recta $y = x$ (figura 10.2.3).
+
+\tema{Hallar el exponente} Una ecuación con la incógnita en el exponente se resuelve escribiendo los dos lados como potencias
+de la misma base (si las bases son iguales, los exponentes son iguales) o, si no se puede, con un logaritmo.
+
+\begin{ejemplo}{La vida media}
+La \emph{vida media} de una sustancia es el tiempo en que se desintegra la mitad de lo que hay. Un laboratorio tiene $640$~mg
+de un isótopo cuya vida media es de $6$ horas. (a) ¿Cuánto queda después de $t$ horas? (b) ¿Cuándo quedan $10$~mg?
+
+\solucion (a) En $t$ horas caben $\frac{t}{6}$ vidas medias, y en cada una lo que hay se multiplica por $\frac{1}{2}$:
+\[ Q(t) = 640 \cdot \left(\tfrac{1}{2}\right)^{t/6} . \]
+(b) Se busca $640 \cdot \left(\frac{1}{2}\right)^{n} = 10$, con $n = \frac{t}{6}$. Despejando, $2^n = \frac{640}{10} = 64
+= 2^6$, así que $n = 6$ vidas medias, es decir, $t = 6 \cdot 6 = 36$ horas. Con logaritmos se dice igual: $n = \log_2 64 =
+6$. Compruebe: $640 \to 320 \to 160 \to 80 \to 40 \to 20 \to 10$, seis mitades. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escribir un modelo exponencial}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Halle el valor inicial $A$: lo que hay cuando el tiempo es cero.
+  \item Halle el factor por periodo: $1 + \frac{r}{100}$ si gana un $r\,\%$, $1 - \frac{r}{100}$ si lo pierde, $2$ si se
+    duplica, $\frac{1}{2}$ si se reduce a la mitad.
+  \item Ponga en el exponente el \emph{número de periodos}: $t$ si el periodo es la unidad de tiempo, $\frac{t}{k}$ si el
+    cambio ocurre cada $k$ unidades.
+  \item Para hallar el tiempo, iguale bases o use el logaritmo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $1.05^t$ no es $1 + 0.05t$. El primero es crecimiento compuesto (cada periodo sobre lo nuevo); el segundo, lineal
+    (siempre sobre lo inicial). Para $t$ pequeño se parecen; con el tiempo se separan mucho.
+  \item Una exponencial con $A > 0$ nunca vale cero ni es negativa. Si un modelo exponencial «llega a cero», está mal escrito.
+  \item El exponente negativo no cambia el signo: $2^{-3} = \frac{1}{8}$, no $-8$.
+  \item No existe $\log_b 0$ ni el logaritmo de un número negativo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un cultivo hay $500$ bacterias, y su número se duplica cada $3$ horas. ¿Qué expresión da la cantidad de bacterias después de
+$t$ horas?
+\par\vspace{2mm}
+\opc{A}{$500 \cdot 2^{3t}$}\qquad\opc{B}{$500 \cdot 2^{t/3}$}\qquad\opc{C}{$1\,000^{t/3}$}\qquad\opc{D}{$500 + 500 \cdot \frac{t}{3}$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} En $t$ horas hay $\frac{t}{3}$ duplicaciones, y se empieza en $500$.}
+\trampa{zcoral}{\textbf{A} duplica tres veces por hora, no una vez cada tres horas: en $3$ horas daría $500 \cdot 2^9$.}
+\trampa{zcoral}{\textbf{C} junta $500 \cdot 2$ en una sola base, pero $500 \cdot 2^n$ no es $1\,000^n$. Con $t = 0$ daría $1$.}
+\trampa{zcoral}{\textbf{D} suma $500$ cada tres horas: es crecimiento lineal. Coincide la primera vez, y después se queda atrás.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 calcule.}
+\begin{probs}
+  \item $2^{-4}$ \res{$\frac{1}{16}$.}
+  \item $5^3 \cdot 5^{-1}$ \res{$5^2 = 25$.}
+  \item $\left(3^2\right)^3$ \res{$3^6 = 729$.}
+  \item $10^5 \div 10^7$ \res{$10^{-2} = 0.01$.}
+  \item Escriba $16^3$ como potencia de $2$. \res{$2^{12}$.}
+\end{probs}
+\grupo{En los problemas 6 a 11 halle el logaritmo.}
+\begin{probs}
+  \item $\log_2 32$ \res{$5$.}
+  \item $\log_{10} 0.001$ \res{$-3$.}
+  \item $\log_9 3$ \res{$\frac{1}{2}$, porque $9^{1/2} = 3$.}
+  \item $\log_6 216$ \res{$3$.}
+  \item $\log_5 \frac{1}{25}$ \res{$-2$.}
+  \item $\log_2 8 + \log_2 4$ \res{$3 + 2 = 5$, que es $\log_2 32$.}
+\end{probs}
+\grupo{En los problemas 12 a 15 diga si la función crece o decrece y calcule lo que se pide.}
+\begin{probs}
+  \item $f(x) = 2 \cdot 3^x$: $f(0)$ y $f(2)$. \res{Crece; $f(0) = 2$ y $f(2) = 18$.}
+  \item $g(x) = 64 \cdot 0.5^x$: $g(3)$. \res{Decrece; $g(3) = 8$.}
+  \item $h(t) = 1\,000 \cdot 1.2^t$: $h(2)$. \res{Crece; $h(2) = 1\,440$.}
+  \item La tabla $5, 15, 45, 135$ (para $x = 0, 1, 2, 3$): ¿es lineal o exponencial? ¿Cuál es su fórmula? \res{Exponencial con factor $3$: $y = 5 \cdot 3^x$.}
+\end{probs}
+\grupo{En los problemas 16 a 19 resuelva.}
+\begin{probs}
+  \item $2^x = 128$ \res{$x = 7$.}
+  \item $3^{x-1} = 27$ \res{$x - 1 = 3$: $x = 4$.}
+  \item $10^{2x} = 10\,000$ \res{$2x = 4$: $x = 2$.}
+  \item $4^x = 8$ \res{$2^{2x} = 2^3$: $x = \frac{3}{2}$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una ciudad de $50\,000$ habitantes crece un $4\,\%$ anual. Escriba el modelo y calcule la población en dos años. \res{$P = 50\,000 \cdot 1.04^t$; $P(2) = 54\,080$.}
+  \item Un celular de $\$2\,000\,000$ pierde el $30\,\%$ de su valor cada año. ¿Cuánto vale a los dos años? \res{$2\,000\,000 \cdot 0.7^2 = \$980\,000$.}
+  \item Una bacteria se divide en dos cada $20$ minutos. Si se empieza con una, ¿cuántas hay a las $2$ horas? \res{$6$ divisiones: $2^6 = 64$.}
+  \item Un isótopo tiene vida media de $5$ años. De $96$~g, ¿cuánto queda a los $15$ años? \res{Tres vidas medias: $96 \cdot \frac{1}{8} = 12$~g.}
+  \item En la escala de decibeles, cada $10$~dB más significan un sonido $10$ veces más intenso. ¿Cuántas veces más intenso es
+    un sonido de $90$~dB que uno de $60$~dB? \res{$10^3 = 1\,000$ veces.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Para $x = 0, 1, 2, 3$ una función toma los valores $6, 12, 24, 48$. La función es
+    \abcd{$y = 6 + 6x$}{$y = 6 \cdot 2^x$}{$y = 2 \cdot 6^x$}{$y = 12x$} \res{B. Empieza en $6$ y se multiplica por $2$.}
+  \item Un televisor de $\$3\,000\,000$ pierde el $20\,\%$ de su valor cada año. Su valor después de $t$ años es
+    \abcd{$3\,000\,000 \cdot 0.2^t$}{$3\,000\,000 \cdot 1.2^t$}{$3\,000\,000 \cdot 0.8^t$}{$3\,000\,000(1 - 0.2t)$}
+    \res{C. Cada año queda el $80\,\%$.}
+  \item Si $\log_3 x = 4$, entonces $x$ es
+    \abcd{$12$}{$64$}{$7$}{$81$} \res{D. $x = 3^4 = 81$.}
+  \item Una población se multiplica por $1.5$ cada año. En dos años crece un
+    \abcd{$50\,\%$}{$100\,\%$}{$125\,\%$}{$150\,\%$} \res{C. $1.5^2 = 2.25$: es el $225\,\%$ de lo inicial, un aumento del $125\,\%$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué $A \cdot b^x$, con $A > 0$ y $b > 0$, nunca vale cero? \res{Porque es un producto de números positivos:
+    una potencia de una base positiva siempre es positiva.}
+  \item Una noticia dice que algo «crece exponencialmente» porque aumenta en $100$ unidades cada día. ¿Usa bien la palabra?
+  \item ¿Cuál es mayor, $\log_2 10$ o $3$? Explique sin calculadora. \res{$\log_2 10$, porque $2^3 = 8 < 10$: para llegar
+    a $10$ hay que elevar $2$ a un número mayor que $3$.}
+  \item En el estanque de la introducción, ¿en qué semana estaba cubierta la cuarta parte? ¿Qué le dice eso sobre los
+    avisos «a tiempo» cuando algo crece exponencialmente?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Trigonométricas y periódicas}
+\begin{entrada}
+\begin{repaso}
+  \item Seno y coseno en un triángulo rectángulo (sección 6.4).
+  \item Ángulos en grados: una vuelta mide $360^\circ$.
+  \item Promedio de dos números: $\frac{a + b}{2}$ (sección 1.2).
+\end{repaso}
+\introduccion La válvula de la llanta de una bicicleta sube y baja mientras se pedalea: toca casi el suelo, sube hasta lo más
+alto de la rueda y vuelve a bajar, una y otra vez, siempre igual. Si la rueda da dos vueltas por segundo, ¿dónde estará la
+válvula dentro de un minuto? Para eso no hay que seguirla durante todo el minuto: basta saber cada cuánto se repite. Esta
+sección trata de lo que se repite y de las tres medidas que lo describen: el centro, la amplitud y el periodo.
+\end{entrada}
+
+\enlaapp{Lección 10.3 de Matemáticas. En la app mueves la línea media, la amplitud y el periodo de una onda; aquí está el
+seno en la circunferencia, la fórmula $y = D + A\operatorname{sen}(\cdot)$ y cómo calcular valores lejanos.}
+
+\tema{Lo que se repite} El día y la noche, las estaciones, el latido del corazón, un semáforo: todos se repiten igual cada
+cierto tiempo.
+
+\begin{definicion}{Función periódica, periodo y frecuencia}
+Una función $f$ es \textbf{periódica} si existe un número $P > 0$ tal que $f(t + P) = f(t)$ para todo $t$. El menor de esos
+números es el \textbf{periodo}: el tiempo que tarda en hacer un ciclo completo. La \textbf{frecuencia} es el número de ciclos
+por unidad de tiempo, $\dfrac{1}{P}$.
+\end{definicion}
+
+\begin{ejemplo}{El periodo del corazón}
+Un corazón en reposo late $75$ veces por minuto. ¿Cuál es el periodo de cada latido y cuál la frecuencia en latidos por
+segundo?
+
+\solucion Hay $75$ ciclos en $60$~s, así que cada uno dura
+\[ P = \frac{60}{75} = 0.8 \text{ s.} \]
+La frecuencia es $\frac{75}{60} = 1.25$ latidos por segundo, que es lo mismo que $\frac{1}{0.8}$. El periodo responde
+«cada cuánto» y la frecuencia «cuántas veces»: una es el inverso de la otra. \fin
+\end{ejemplo}
+
+La periodicidad tiene una consecuencia muy útil: para saber qué pasa en un momento lejano basta quitarle periodos completos,
+como se hace con los días de la semana.
+
+\begin{ejemplo}{El semáforo a los 500 segundos}
+El ciclo de un semáforo dura $90$~s: verde de $0$ a $40$~s, amarillo de $40$ a $45$~s y rojo de $45$ a $90$~s. Si el ciclo
+empezó en $t = 0$, ¿de qué color está a los $500$~s?
+
+\solucion Se cuentan los ciclos completos: $500 = 5 \cdot 90 + 50$. Después de cinco ciclos enteros, el semáforo está igual
+que a los $50$~s de un ciclo, y a los $50$~s está en rojo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=3.2mm]
+  \draw[ztinta,line width=.45pt] (0,0)--(12.4,0); \draw[ztinta,line width=.45pt] (0,0)--(0,10);
+  \draw[zgris,line width=.45pt,dashed] (0,5)--(12.2,5); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,5) {$D$};
+  \draw[zlinea,line width=.3pt] (0,9)--(12.2,9); \draw[zlinea,line width=.3pt] (0,1)--(12.2,1);
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,9) {máx}; \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,1) {mín};
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:12,samples=80] (\x,{5+4*sin(60*\x)});
+  \draw[zcoral,line width=.6pt,<->] (1.5,5)--(1.5,9); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (1.6,7.2) {$A$};
+  \draw[zverde,line width=.6pt,<->] (1.5,9.6)--(7.5,9.6); \node[font=\zsf\tiny,text=zverde,anchor=south] at (4.5,9.6) {periodo};
+\end{tikzpicture}}{Las tres medidas de una onda: la línea media $D$, la amplitud $A$ (desde la línea media) y el periodo (de cresta a cresta).}
+
+\tema{Centro y amplitud} Una cantidad periódica oscila entre un valor máximo y uno mínimo. La línea del centro y la distancia
+del centro a los extremos son las otras dos medidas que la describen (figura 10.3.1).
+
+\begin{definicion}{Línea media y amplitud}
+Si una función periódica tiene valor máximo $M$ y valor mínimo $m$, su \textbf{línea media} y su \textbf{amplitud} son
+\[ D = \frac{M + m}{2} \qquad\text{y}\qquad A = \frac{M - m}{2} . \]
+La amplitud se mide desde la línea media, así que $M = D + A$ y $m = D - A$.
+\end{definicion}
+
+\begin{ejemplo}{Una nevera y un congelador}
+(a) La temperatura dentro de una nevera oscila entre $2\,^{\circ}$C y $7\,^{\circ}$C. (b) La de un congelador industrial, entre
+$-23\,^{\circ}$C y $-17\,^{\circ}$C. Halle la línea media y la amplitud de cada una.
+
+\solucion (a) $D = \frac{2 + 7}{2} = 4.5\,^{\circ}$C y $A = \frac{7 - 2}{2} = 2.5\,^{\circ}$C. (b) Con negativos se hace
+igual, con cuidado en los signos: $D = \frac{-23 + (-17)}{2} = -20\,^{\circ}$C y $A = \frac{-17 - (-23)}{2} = 3\,^{\circ}$C.
+La amplitud nunca es negativa: es una distancia. \fin
+\end{ejemplo}
+
+\tema{El seno es una altura} Imagine un punto que gira sobre una circunferencia de radio $1$ con centro en el origen. Empieza
+a la derecha, en $(1, 0)$, y gira en contra de las manecillas del reloj. Después de girar un ángulo $\theta$, su altura es el
+seno de $\theta$ y su avance horizontal es el coseno (figura 10.3.2). Para ángulos agudos coincide con la definición del
+triángulo rectángulo: la hipotenusa es el radio, $1$.
+
+\begin{definicion}{Seno y coseno de cualquier ángulo}
+Si el punto que gira sobre la circunferencia de radio $1$ ha girado un ángulo $\theta$ desde $(1, 0)$, sus coordenadas son
+\[ \bigl(\cos\theta,\; \operatorname{sen}\theta\bigr) . \]
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[scale=1.25]
+  \draw[ztinta,line width=.4pt] (-1.25,0)--(1.3,0); \draw[ztinta,line width=.4pt] (0,-1.25)--(0,1.3);
+  \draw[zlinea,line width=.5pt] (0,0) circle (1);
+  \draw[zambar,line width=.5pt] (.32,0) arc (0:50:.32); \node[font=\zsf\tiny,text=zambar] at (25:.47) {$\theta$};
+  \draw[ztinta,line width=.6pt] (0,0)--(50:1);
+  \draw[zcoral,line width=1pt] ({cos(50)},0)--(50:1); \draw[zazul,line width=1pt] (0,0)--({cos(50)},0);
+  \fill[ztinta] (50:1) circle (.9pt);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at ({cos(50)},.42) {$\operatorname{sen}\theta$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at ({cos(50)/2},-.02) {$\cos\theta$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north west] at (1,0) {1}; \node[font=\zsf\tiny,text=zgris,anchor=south east] at (0,1) {1};
+  \node[font=\zsf\tiny,text=zgris,anchor=north east] at (-1,0) {$-1$}; \node[font=\zsf\tiny,text=zgris,anchor=north east] at (0,-1) {$-1$};
+\end{tikzpicture}}{El punto que gira: su altura es $\operatorname{sen}\theta$ y su avance es $\cos\theta$. La altura nunca pasa de $1$ ni baja de $-1$.}
+
+Algunos valores que conviene saber:
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccccccc@{}}\toprule
+$\theta$ & $0^\circ$ & $30^\circ$ & $90^\circ$ & $150^\circ$ & $180^\circ$ & $270^\circ$ & $360^\circ$ \\ \midrule
+$\operatorname{sen}\theta$ & $0$ & $0.5$ & $1$ & $0.5$ & $0$ & $-1$ & $0$ \\
+$\cos\theta$ & $1$ & $\approx 0.866$ & $0$ & $\approx -0.866$ & $-1$ & $0$ & $1$ \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{propiedad}{Propiedades del seno y el coseno}
+Para todo ángulo $\theta$:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item $-1 \leq \operatorname{sen}\theta \leq 1$ \;y\; $-1 \leq \cos\theta \leq 1$;
+  \item $\operatorname{sen}(\theta + 360^\circ) = \operatorname{sen}\theta$ y $\cos(\theta + 360^\circ) = \cos\theta$: el periodo es $360^\circ$;
+  \item $\operatorname{sen}^2\theta + \cos^2\theta = 1$.
+\end{itemize}
+\end{propiedad}
+
+\noindent La tercera es el teorema de Pitágoras en el triángulo de la figura 10.3.2: los catetos son el seno y el coseno, y la
+hipotenusa es $1$.
+
+\begin{ejemplo}{La rueda de chicago}
+Una rueda de chicago tiene $15$~m de radio y su centro está a $17$~m del suelo. Se mide el ángulo $\theta$ que ha girado una
+cabina desde la posición horizontal a la derecha del centro. (a) Escriba la altura de la cabina. (b) Calcúlela para
+$\theta = 30^\circ$ y para $\theta = 210^\circ$. (c) ¿Entre qué alturas se mueve?
+
+\solucion (a) Sobre el centro, la cabina sube $15\operatorname{sen}\theta$ (el radio por la altura del punto que gira):
+\[ h(\theta) = 17 + 15\operatorname{sen}\theta . \]
+(b) $h(30^\circ) = 17 + 15(0.5) = 24.5$~m. Como $210^\circ = 180^\circ + 30^\circ$ es el punto simétrico por el centro,
+$\operatorname{sen}210^\circ = -0.5$ y $h(210^\circ) = 17 - 7.5 = 9.5$~m. (c) El seno va de $-1$ a $1$: la cabina va de
+$17 - 15 = 2$~m a $17 + 15 = 32$~m. La línea media es $17$ y la amplitud es el radio, $15$ (figura 10.3.3). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zlinea!40] (-20,0) rectangle (20,-1.2);
+  \draw[zgris,line width=.5pt] (0,17)--(-6,0); \draw[zgris,line width=.5pt] (0,17)--(6,0);
+  \draw[zazul,line width=.7pt] (0,17) circle (15);
+  \foreach \a in {0,45,...,315}{\draw[zazul!40,line width=.3pt] (0,17)--++(\a:15);}
+  \fill[zcoral] (30:15) ++(0,17) circle (1.2);
+  \draw[zcoral,line width=.5pt,dashed] ($(0,17)+(30:15)$)--++(0,-24.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (13.5,12) {$24.5$};
+  \draw[ztinta,line width=.4pt,<->] (-18,0)--(-18,17); \node[font=\zsf\tiny,text=ztinta,anchor=east] at (-18.4,8.5) {$17$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (0,32.3) {$32$};
+  \draw[zambar,line width=.5pt] (5,17) arc (0:30:5); \node[font=\zsf\tiny,text=zambar] at (8.3,19.2) {$30^\circ$};
+\end{tikzpicture}}{La cabina a $30^\circ$: sube $15 \cdot 0.5 = 7.5$~m sobre el centro.}
+
+\tema{La fórmula de una onda} Al multiplicar el seno por $A$ la onda se estira hasta $\pm A$; al sumarle $D$ se sube hasta la
+línea media $D$. Falta ajustar el periodo: si el tiempo $t$ se mide en horas (o segundos) y la onda se repite cada $P$, el
+ángulo debe dar una vuelta completa, $360^\circ$, cada $P$ unidades de tiempo.
+
+\begin{propiedad}{Función sinusoidal}
+La función
+\[ y = D + A\operatorname{sen}\!\left(\frac{360^\circ}{P}\,t\right), \qquad A > 0, \]
+tiene línea media $D$, amplitud $A$, periodo $P$, máximo $D + A$ y mínimo $D - A$. En general, $y = D + A\operatorname{sen}(kt)$
+tiene periodo $P = \dfrac{360^\circ}{k}$. Lo mismo vale si se cambia el seno por el coseno.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Leer una fórmula}
+La temperatura del agua en un tanque de una piscicultura es $T = 12 + 4\operatorname{sen}(30^\circ\,t)$, con $t$ en horas.
+Halle la línea media, la amplitud, el periodo y las temperaturas extremas.
+
+\solucion Se lee término a término: la línea media es $D = 12\,^{\circ}$C, la amplitud $A = 4\,^{\circ}$C, el periodo
+$P = \frac{360^\circ}{30^\circ} = 12$ horas, la máxima $12 + 4 = 16\,^{\circ}$C y la mínima $12 - 4 = 8\,^{\circ}$C. El
+$30$ \emph{no} es el periodo: es cuántos grados avanza el ángulo por hora. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Escribir el modelo}
+En una ciudad lejana del ecuador, las horas de luz del día varían entre $9$ y $15$ horas a lo largo del año ($365$ días).
+Escriba un modelo sinusoidal.
+
+\solucion $D = \frac{15 + 9}{2} = 12$, $A = \frac{15 - 9}{2} = 3$ y $P = 365$ días. Un modelo es
+\[ L(t) = 12 + 3\operatorname{sen}\!\left(\frac{360^\circ}{365}\,t\right), \]
+con $t$ en días contados desde un día en que hay $12$ horas de luz y van en aumento. En Colombia, cerca del ecuador, la
+amplitud es tan pequeña que casi no se nota. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3mm,y=2.6mm]
+  \foreach \v in {1,5,9}{\draw[zlinea,line width=.3pt] (0,\v)--(12.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(12.6,0); \draw[ztinta,line width=.45pt] (0,0)--(0,10.2);
+  \foreach \t in {3,6,9,12}{\node[font=\zsf\tiny,text=zgris] at (\t,-.9) {\t};}
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:12,samples=80] (\x,{5+4*sin(60*\x)});
+  \fill[zcoral] (1.5,9) circle (1.2pt); \fill[zcoral] (7.5,9) circle (1.2pt); \fill[zverde] (4.5,1) circle (1.2pt);
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (6.3,-1.8) {$t$ (s)};
+\end{tikzpicture}}{Altura de un pistón, en centímetros. Los máximos están en $t = 1.5$ y $7.5$; el mínimo, en $4.5$.}
+
+\begin{ejemplo}{Leer una gráfica}
+La figura 10.3.4 muestra la altura de un pistón, en centímetros, durante $12$ segundos. (a) Halle la línea media, la amplitud
+y el periodo. (b) ¿Qué altura tiene a los $15$~s? (c) ¿Cuándo es el primer máximo después de los $20$~s?
+
+\solucion (a) Va de $1$ a $9$: $D = 5$~cm y $A = 4$~cm. De un máximo al siguiente, de $1.5$ a $7.5$, hay $P = 6$~s.
+(b) $15 = 2 \cdot 6 + 3$: a los $15$~s está como a los $3$~s, en la línea media, $5$~cm. (c) Los máximos están en
+$1.5 + 6k$: $1.5,\ 7.5,\ 13.5,\ 19.5,\ 25.5,\dots$ El primero después de los $20$~s es a los $25.5$~s. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer una función periódica}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque el máximo $M$ y el mínimo $m$.
+  \item Línea media: $\frac{M + m}{2}$. Amplitud: $\frac{M - m}{2}$.
+  \item Periodo: de un máximo al siguiente (o de un mínimo al siguiente). De un máximo al mínimo que sigue hay medio periodo.
+  \item Para un tiempo lejano, quite periodos completos y lea el valor en el primer ciclo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La amplitud es la \emph{mitad} de la distancia entre el máximo y el mínimo, no toda: se mide desde la línea media.
+  \item Si una cuenta le da $\operatorname{sen}\theta = 1.3$ o $\cos\theta = -2$, hay un error: el seno y el coseno no
+    salen del intervalo de $-1$ a $1$.
+  \item El coseno es el seno corrido un cuarto de vuelta: $\cos\theta = \operatorname{sen}(\theta + 90^\circ)$. Una onda con
+    coseno empieza en su máximo; una con seno, en la línea media y subiendo.
+  \item En $D - A\operatorname{sen}(\cdot)$ los extremos siguen siendo $D \pm A$; solo cambia que empieza bajando.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+El nivel del agua en un puerto, en metros, es $N(t) = 4 + 1.5\operatorname{sen}(30^\circ\,t)$, donde $t$ son las horas
+después de la medianoche. Es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{el nivel varía entre $1.5$~m y $4$~m.}
+\opc{B}{el nivel varía entre $2.5$~m y $5.5$~m, y el ciclo se repite cada $12$ horas.}
+\opc{C}{el ciclo se repite cada $30$ horas.}
+\opc{D}{la diferencia entre la marea alta y la baja es de $1.5$~m.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} $4 \pm 1.5$ da $2.5$ y $5.5$, y $P = \frac{360^\circ}{30^\circ} = 12$ horas.}
+\trampa{zcoral}{\textbf{A} toma la amplitud y la línea media como si fueran el mínimo y el máximo.}
+\trampa{zcoral}{\textbf{C} lee el $30$ como periodo; es lo que avanza el ángulo cada hora.}
+\trampa{zcoral}{\textbf{D}: de la marea alta a la baja hay $5.5 - 2.5 = 3$~m, el doble de la amplitud.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la línea media y la amplitud (en 5 y 6, primero el máximo y el mínimo).}
+\begin{probs}
+  \item Máximo $10$, mínimo $2$. \res{$D = 6$, $A = 4$.}
+  \item Máximo $3$, mínimo $-3$. \res{$D = 0$, $A = 3$.}
+  \item Máximo $18.5$, mínimo $12.5$. \res{$D = 15.5$, $A = 3$.}
+  \item Máximo $-1$, mínimo $-9$. \res{$D = -5$, $A = 4$.}
+  \item $y = 6 + 2\operatorname{sen}x$ \res{Máximo $8$, mínimo $4$; $D = 6$, $A = 2$.}
+  \item $y = -1 + 5\cos x$ \res{Máximo $4$, mínimo $-6$; $D = -1$, $A = 5$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 halle el periodo.}
+\begin{probs}
+  \item Un péndulo hace $30$ oscilaciones completas en un minuto. \res{$2$~s.}
+  \item Un ventilador da $600$ vueltas por minuto. \res{$0.1$~s.}
+  \item $y = \operatorname{sen}(2x)$, con $x$ en grados. \res{$180^\circ$.}
+  \item $y = 3\operatorname{sen}(45^\circ\,t)$, con $t$ en segundos. \res{$8$~s.}
+  \item Una onda tiene un máximo en $t = 2$~s y el mínimo siguiente en $t = 5$~s. \res{Medio periodo son $3$~s: $P = 6$~s.}
+  \item Una señal tiene frecuencia de $4$ ciclos por segundo. \res{$0.25$~s.}
+\end{probs}
+\grupo{En los problemas 13 a 16 use el seno y el coseno.}
+\begin{probs}
+  \item $\operatorname{sen}30^\circ + \cos 0^\circ$ \res{$0.5 + 1 = 1.5$.}
+  \item $\operatorname{sen}270^\circ \cdot \cos 180^\circ$ \res{$(-1)(-1) = 1$.}
+  \item ¿Para qué ángulos entre $0^\circ$ y $360^\circ$ vale $\operatorname{sen}\theta = 0$? \res{$0^\circ$, $180^\circ$ y $360^\circ$.}
+  \item ¿Puede ser $\operatorname{sen}\theta = -0.4$? ¿Y $\cos\theta = 1.01$? \res{Lo primero sí; lo segundo no, porque $1.01 > 1$.}
+\end{probs}
+\grupo{En los problemas 17 a 20 quite periodos completos.}
+\begin{probs}
+  \item Un semáforo tiene un ciclo de $75$~s: verde de $0$ a $35$, amarillo de $35$ a $40$ y rojo de $40$ a $75$. ¿De qué
+    color está a los $310$~s? \res{$310 = 4 \cdot 75 + 10$: verde.}
+  \item Hoy es martes. ¿Qué día será dentro de $100$ días? \res{$100 = 14 \cdot 7 + 2$: jueves.}
+  \item Para $y = 10 + 2\operatorname{sen}(45^\circ\,t)$, halle $y(18)$. \res{El periodo es $8$ y $18 = 2 \cdot 8 + 2$:
+    $y = 10 + 2\operatorname{sen}90^\circ = 12$.}
+  \item Una función de periodo $5$ cumple $f(1) = 7$. Halle $f(21)$ y $f(-4)$. \res{Las dos valen $7$, porque $21 = 1 + 4 \cdot 5$ y $-4 = 1 - 5$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una rueda de chicago tiene $40$~m de diámetro y su centro está a $22$~m del suelo. ¿Entre qué alturas se mueve una
+    cabina? ¿A qué altura está cuando ha subido $30^\circ$ desde la horizontal? \res{Entre $2$~m y $42$~m; a
+    $22 + 20 \cdot 0.5 = 32$~m.}
+  \item La presión arterial de una persona oscila entre $80$ y $120$ (mmHg), con $72$ latidos por minuto. Halle la línea
+    media, la amplitud y el periodo. \res{$D = 100$, $A = 20$ y $P = \frac{60}{72} = \frac{5}{6} \approx 0.83$~s.}
+  \item Las horas de luz de una ciudad siguen $L(t) = 12 + 2.5\operatorname{sen}\!\left(\frac{360^\circ}{365}t\right)$. ¿Cuál
+    es el día más largo y el más corto, en horas de luz? \res{$14.5$ y $9.5$ horas.}
+  \item Un resorte sube y baja entre $12$~cm y $30$~cm sobre el piso, y tarda $1.5$~s en ir de lo más bajo a lo más alto.
+    Escriba un modelo sinusoidal. \res{$D = 21$, $A = 9$, $P = 3$~s: $y = 21 + 9\operatorname{sen}(120^\circ\,t)$.}
+  \item La válvula de una llanta está en el borde de una rueda de $35$~cm de radio que da $2$ vueltas por segundo. ¿Entre qué
+    alturas se mueve la válvula y cuál es su periodo? \res{Entre $0$ y $70$~cm (línea media $35$~cm); $P = 0.5$~s.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La función $y = 7 - 3\operatorname{sen}x$ toma valores entre
+    \abcd{$-3$ y $7$}{$7$ y $10$}{$4$ y $10$}{$0$ y $7$} \res{C. El seno va de $-1$ a $1$: $7 - 3 = 4$ y $7 + 3 = 10$.}
+  \item Una onda tiene máximo $14$ y mínimo $6$, y se repite cada $10$~s. Una expresión que la describe es
+    \abcd{$y = 10 + 4\operatorname{sen}(36^\circ\,t)$}{$y = 10 + 8\operatorname{sen}(36^\circ\,t)$}{$y = 4 + 10\operatorname{sen}(36^\circ\,t)$}{$y = 10 + 4\operatorname{sen}(10^\circ\,t)$}
+    \res{A. $D = 10$, $A = 4$ y $\frac{360^\circ}{10} = 36^\circ$ por segundo.}
+  \item Un fenómeno de periodo $6$ horas tuvo un máximo a las $2{:}00$. El mínimo siguiente fue a las
+    \abcd{$8{:}00$}{$5{:}00$}{$3{:}00$}{$11{:}00$} \res{B. Del máximo al mínimo hay medio periodo, $3$ horas.}
+  \item Si $\operatorname{sen}\theta = 0.6$ y $\theta$ está entre $0^\circ$ y $90^\circ$, entonces $\cos\theta$ es
+    \abcd{$0.4$}{$0.8$}{$1.6$}{$0.36$} \res{B. $\cos^2\theta = 1 - 0.36 = 0.64$ y $\cos\theta = 0.8$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la amplitud es la mitad de la distancia entre el máximo y el mínimo? \res{Porque se mide desde la línea
+    media, que está justo en el centro: del centro a cada extremo hay la mitad del recorrido.}
+  \item Si una función es periódica de periodo $4$, ¿cumple también $f(t + 8) = f(t)$? ¿Por qué entonces se dice que su
+    periodo es $4$ y no $8$?
+  \item Una cantidad sube y baja todos los días, pero cada día un poco más alto. ¿Es periódica? \res{No: para serlo tendría
+    que repetir exactamente los mismos valores en cada ciclo.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Dominio, rango y cortes}
+\begin{entrada}
+\begin{repaso}
+  \item Desigualdades: resolver $2x + 6 \geq 0$ (sección 7.4).
+  \item Funciones lineales (sección 5.1) y cuadráticas (sección 10.1).
+  \item Raíces cuadradas: $\sqrt{49} = 7$; $\sqrt{-4}$ no es un número real.
+\end{repaso}
+\introduccion Una sala de cine tiene $180$ sillas y cada boleta vale $\$12\,000$. El ingreso de una función es $I = 12\,000\,n$,
+donde $n$ es el número de boletas vendidas. La fórmula acepta cualquier número, pero ¿tiene sentido $n = 2.5$, o $n = -3$, o
+$n = 400$? Y si no, ¿qué ingresos pueden salir de verdad? Toda función viene con esas dos preguntas: qué puede entrar y qué
+puede salir. Esta sección les pone nombre y enseña a responderlas, junto con una tercera: dónde corta la gráfica los ejes.
+\end{entrada}
+
+\enlaapp{Lección 10.4 de Matemáticas. En la app pruebas entradas, mueves el piso y el techo del rango y buscas los cortes;
+aquí están la notación de intervalos, las reglas del dominio y los rangos de las funciones del capítulo.}
+
+\tema{Una entrada, una salida} Una función es una regla que a cada número que entra le asigna un número que sale. Se escribe
+$f(x)$, que se lee «$f$ de $x$»: la salida de $f$ cuando entra $x$. Por ejemplo, si $f(x) = 3x^2 - 2x$, entonces
+$f(2) = 12 - 4 = 8$ y $f(-1) = 3 + 2 = 5$.
+
+\begin{definicion}{Función}
+Una \textbf{función} $f$ es una regla que a cada elemento $x$ de un conjunto le asigna \textbf{exactamente un} valor $f(x)$.
+Lo que entra se llama \textbf{variable independiente}; lo que sale, \textbf{variable dependiente}.
+\end{definicion}
+
+Lo que la definición prohíbe es que una misma entrada tenga dos salidas. Que dos entradas distintas den la misma salida está
+permitido: en $y = x^2$, el $3$ y el $-3$ dan $9$, y es una función.
+
+\begin{propiedad}{Prueba de la recta vertical}
+Una curva del plano es la gráfica de una función de $x$ si y solo si ninguna recta vertical la corta en más de un punto.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=3.4mm]
+  \draw[zcoral,line width=.8pt] (0,0) circle (2.4);
+  \draw[zgris,line width=.45pt,dashed] (1,-3.2)--(1,3.2);
+  \fill[zcoral] (1,{sqrt(4.76)}) circle (1.3pt); \fill[zcoral] (1,{-sqrt(4.76)}) circle (1.3pt);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (0,-3.4) {no es función};
+  \begin{scope}[shift={(7.2,-1.6)}]
+    \draw[zazul,line width=.8pt] plot[smooth,domain=-2.1:2.1,samples=30] (\x,{0.9*\x*\x});
+    \draw[zgris,line width=.45pt,dashed] (1,-1.6)--(1,4.8);
+    \fill[zazul] (1,.9) circle (1.3pt);
+    \node[font=\zsf\tiny,text=zazul,anchor=north] at (0,-1.8) {sí es función};
+  \end{scope}
+\end{tikzpicture}}{La recta vertical corta la circunferencia dos veces: una entrada con dos salidas.}
+
+\begin{ejemplo}{¿Es o no es función?}
+Diga si cada regla es una función: (a) a cada estudiante de un curso, su fecha de nacimiento; (b) a cada fecha, los estudiantes
+que nacieron ese día; (c) la relación $x^2 + y^2 = 25$, como regla que da $y$ a partir de $x$; (d) $y = |x|$.
+
+\solucion (a) Sí: cada estudiante nació en una sola fecha, aunque dos compartan cumpleaños. (b) No: una fecha puede tener
+dos estudiantes, o ninguno. (c) No: con $x = 3$ se obtiene $y^2 = 16$, y tanto $y = 4$ como $y = -4$ cumplen; es una
+circunferencia, y falla la prueba de la recta vertical (figura 10.4.1). (d) Sí: cada número tiene un solo valor
+absoluto. \fin
+\end{ejemplo}
+
+\tema{El dominio} No todo número puede entrar en cualquier fórmula. En los números reales hay dos operaciones prohibidas que
+aparecen en casi todos los problemas: dividir entre cero y sacar raíz cuadrada de un negativo.
+
+\begin{definicion}{Dominio}
+El \textbf{dominio} de una función es el conjunto de valores que pueden entrar. Si solo se da la fórmula, el dominio son
+todos los números reales con los que la fórmula se puede calcular:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item un denominador no puede valer $0$;
+  \item lo que está dentro de una raíz cuadrada no puede ser negativo;
+  \item lo que está dentro de un logaritmo tiene que ser positivo.
+\end{itemize}
+\end{definicion}
+
+Los conjuntos de números se escriben a menudo como \textbf{intervalos}: $[a, b]$ son los números entre $a$ y $b$, incluidos
+los dos; con paréntesis, $(a, b)$, el extremo no se incluye; $[a, \infty)$ son los números mayores o iguales que $a$ y
+$(-\infty, b]$ los menores o iguales que $b$. El símbolo $\infty$ no es un número: dice que no hay tope.
+
+\begin{ejemplo}{Tres dominios}
+Halle el dominio de (a) $f(x) = \dfrac{5}{x - 3}$; (b) $g(x) = \sqrt{2x + 6}$; (c) $h(x) = \dfrac{1}{x^2 - 4x}$.
+
+\solucion (a) El denominador se anula en $x = 3$: el dominio son todos los reales menos $3$. (b) Se necesita $2x + 6 \geq 0$,
+es decir, $x \geq -3$: el dominio es $[-3, \infty)$. Observe que $x = -3$ sí entra, porque $\sqrt{0} = 0$. (c) El denominador
+es $x^2 - 4x = x(x - 4)$ y vale cero en $x = 0$ y en $x = 4$: el dominio son todos los reales menos $0$ y $4$. \fin
+\end{ejemplo}
+
+\tema{El rango} El rango responde la pregunta inversa: de todas las salidas posibles, ¿cuáles salen de verdad?
+
+\begin{definicion}{Rango}
+El \textbf{rango} (o recorrido) de una función es el conjunto de todos los valores $f(x)$ que se obtienen cuando $x$
+recorre el dominio.
+\end{definicion}
+
+Para hallarlo hay que pensar en la forma de la función: dónde está su punto más bajo o más alto y si tiene un tope que no
+alcanza. Las funciones de este capítulo traen su rango casi a la vista.
+
+\begin{ejemplo}{Tres rangos del capítulo}
+Halle el rango de (a) $f(x) = x^2 - 6x + 10$; (b) $g(x) = 3 + 2\operatorname{sen}x$; (c) $h(x) = 2^x$.
+
+\solucion (a) Completando el cuadrado, $x^2 - 6x + 10 = (x - 3)^2 + 1$. El cuadrado vale por lo menos $0$, así que $f(x)$
+vale por lo menos $1$, y vale $1$ en $x = 3$. El rango es $[1, \infty)$. (b) El seno va de $-1$ a $1$, así que $g$ va de
+$3 - 2 = 1$ a $3 + 2 = 5$: el rango es $[1, 5]$. (c) Una potencia de $2$ siempre es positiva y toma valores tan grandes o
+tan cerca de $0$ como se quiera, sin llegar a $0$: el rango es $(0, \infty)$. \fin
+\end{ejemplo}
+
+\tema{Cortes con los ejes} Sobre el eje $y$ todos los puntos tienen $x = 0$; sobre el eje $x$, todos tienen $y = 0$. Esa
+observación da la regla para hallar los cortes.
+
+\begin{definicion}{Cortes con los ejes}
+El \textbf{corte con el eje $y$} de la gráfica de $f$ es el punto $(0, f(0))$; existe si $0$ está en el dominio. Los
+\textbf{cortes con el eje $x$} son los puntos $(x, 0)$ en los que $f(x) = 0$: los ceros de la función.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=4.4mm,y=1.15mm]
+  \draw[ztinta,line width=.45pt] (-3.4,0)--(4.4,0); \draw[ztinta,line width=.45pt] (0,-8)--(0,8.5);
+  \foreach \x in {-2,3}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.4) {\x};}
+  \draw[zazul,line width=.9pt] plot[smooth,domain=-2.8:3.8,samples=40] (\x,{\x*\x-\x-6});
+  \fill[zcoral] (-2,0) circle (1.3pt); \fill[zcoral] (3,0) circle (1.3pt); \fill[zverde] (0,-6) circle (1.3pt);
+  \node[font=\zsf\tiny,text=zverde,anchor=east] at (-.15,-6.6) {$(0,-6)$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (-2,.6) {$y = 0$};
+\end{tikzpicture}}{$y = x^2 - x - 6$: dos cortes con el eje $x$ (en $-2$ y en $3$) y uno con el eje $y$ (en $-6$).}
+
+\begin{ejemplo}{Los cortes de una parábola}
+Halle los cortes de $y = x^2 - x - 6$ con los ejes.
+
+\solucion Con $x = 0$: $y = -6$, el corte con el eje $y$ es $(0, -6)$. Con $y = 0$: $x^2 - x - 6 = (x - 3)(x + 2) = 0$, y
+los cortes con el eje $x$ son $(-2, 0)$ y $(3, 0)$ (figura 10.4.2). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una recta y una fracción}
+Halle los cortes con los ejes de (a) la recta $3x - 4y = 24$ y (b) $g(x) = \dfrac{x - 2}{x + 4}$.
+
+\solucion (a) Con $x = 0$: $-4y = 24$, $y = -6$. Con $y = 0$: $3x = 24$, $x = 8$. Los cortes son $(0, -6)$ y $(8, 0)$.
+(b) Con $x = 0$: $g(0) = \frac{-2}{4} = -0.5$. Una fracción vale cero cuando su numerador es cero (y el denominador no):
+$x - 2 = 0$ da $x = 2$. Los cortes son $(0, -0.5)$ y $(2, 0)$. Además $x = -4$ no está en el dominio. \fin
+\end{ejemplo}
+
+\tema{El contexto pone límites} En un problema real, la fórmula solo vale mientras tiene sentido. El dominio se escoge mirando
+qué mide la variable de entrada: si se cuenta (personas, boletas), son enteros; si hay un tope (sillas, capacidad), no se
+pasa; si es un tiempo, empieza en $0$ y termina cuando el fenómeno termina.
+
+\begin{ejemplo}{El cine y el globo}
+(a) Halle el dominio y el rango de $I = 12\,000\,n$ en la sala de la introducción. (b) Un globo meteorológico se suelta desde
+una estación a $200$~m de altura y sube $5$~m cada segundo hasta los $1\,200$~m, donde se revienta. Escriba su altura, su
+dominio y su rango.
+
+\solucion (a) Se venden $n = 0, 1, 2, \dots, 180$ boletas: ese es el dominio, solo enteros. El rango son los ingresos
+$0, 12\,000, 24\,000, \dots, 2\,160\,000$ pesos, porque $12\,000 \cdot 180 = 2\,160\,000$. (b) $h(t) = 200 + 5t$. Llega a
+$1\,200$~m cuando $5t = 1\,000$, es decir, a los $t = 200$~s. El dominio es $[0, 200]$ (segundos) y el rango $[200, 1\,200]$
+(metros). El dominio va en la unidad de lo que entra y el rango en la de lo que sale. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=4.2mm,y=1.6mm]
+  \foreach \v in {-4,4,8,12}{\draw[zlinea,line width=.3pt] (-2.6,\v)--(5.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-2.6,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (-2.8,0)--(5.6,0); \draw[ztinta,line width=.45pt] (0,-5.5)--(0,13.5);
+  \foreach \x in {-2,1,5}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.3) {\x};}
+  \draw[zazul,line width=.9pt] plot[smooth,domain=-2:5,samples=50] (\x,{(\x-1)^2-4});
+  \fill[zazul] (-2,5) circle (1.3pt); \fill[zazul] (5,12) circle (1.3pt);
+  \fill[zcoral] (1,-4) circle (1.3pt); \node[font=\zsf\tiny,text=zcoral,anchor=north] at (1,-4.4) {$(1,-4)$};
+  \draw[zverde,line width=1.4pt] (5.3,-4)--(5.3,12); \node[font=\zsf\tiny,text=zverde,anchor=west] at (5.4,4) {rango};
+\end{tikzpicture}}{$f(x) = (x - 1)^2 - 4$ con $-2 \leq x \leq 5$. El punto más bajo no está en un extremo sino en el vértice.}
+
+\begin{ejemplo}{El rango no siempre está en los extremos}
+Halle el rango de $f(x) = (x - 1)^2 - 4$ si su dominio es $[-2, 5]$.
+
+\solucion En los extremos, $f(-2) = 9 - 4 = 5$ y $f(5) = 16 - 4 = 12$. Quien se detiene ahí diría que el rango es $[5, 12]$,
+y se equivoca: el vértice, $(1, -4)$, está dentro del dominio y es el punto más bajo (figura 10.4.3). El rango es
+$[-4, 12]$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo hallar dominio, rango y cortes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Dominio: quite los valores que anulan un denominador, que vuelven negativa una raíz cuadrada o que hacen no positivo
+    un logaritmo. En un problema, recorte además lo que no tiene sentido.
+  \item Rango: busque el valor más bajo y el más alto que se alcanzan (vértice, extremos del dominio, $\pm 1$ del seno) y si
+    hay un valor al que la función se acerca sin llegar.
+  \item Corte con el eje $y$: calcule $f(0)$.
+  \item Cortes con el eje $x$: resuelva $f(x) = 0$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La gráfica de una función corta el eje $y$ a lo sumo una vez (la entrada $0$ tiene una sola salida); el eje $x$
+    puede cortarlo muchas veces o ninguna.
+  \item Una opción de examen que está «a medias» es falsa. Si la función corta el eje $x$ en $1$ y en $5$, la frase «corta el
+    eje $x$ solo en $1$» es incorrecta.
+  \item Una fracción $\frac{p(x)}{q(x)}$ vale cero donde $p(x) = 0$ y $q(x) \neq 0$. Si el numerador nunca es cero, la gráfica
+    no corta el eje $x$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Para la función $f(x) = (x + 3)(x - 2)$ es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{su gráfica corta el eje $x$ en $3$ y en $-2$.}
+\opc{B}{su gráfica corta el eje $y$ en $-6$.}
+\opc{C}{su rango son todos los números reales.}
+\opc{D}{$x = 2$ no está en su dominio.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} $f(0) = (3)(-2) = -6$.}
+\trampa{zcoral}{\textbf{A} cambia los signos: $x + 3 = 0$ da $-3$ y $x - 2 = 0$ da $2$.}
+\trampa{zcoral}{\textbf{C}: la parábola abre hacia arriba y tiene un mínimo, así que no toma todos los valores.}
+\trampa{zcoral}{\textbf{D} confunde un cero con un valor prohibido: no hay denominador, y el dominio son todos los reales.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 evalúe o diga si es una función.}
+\begin{probs}
+  \item $f(x) = 2x^2 - 3$: halle $f(-2)$. \res{$8 - 3 = 5$.}
+  \item $g(x) = \dfrac{x + 4}{x - 1}$: halle $g(3)$. \res{$\frac{7}{2} = 3.5$.}
+  \item $h(t) = \sqrt{t + 7}$: halle $h(9)$. \res{$\sqrt{16} = 4$.}
+  \item ¿Es función la lista de parejas $(-2, 0)$, $(0, -2)$, $(2, 0)$? \res{Sí: cada entrada tiene una sola salida.}
+  \item ¿Es función la lista $(5, 1)$, $(6, 2)$, $(5, 3)$? \res{No: la entrada $5$ tiene dos salidas.}
+  \item ¿Es $x = y^2$ una función que da $y$ a partir de $x$? \res{No: con $x = 4$, $y$ puede ser $2$ o $-2$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 halle el dominio.}
+\begin{probs}
+  \item $f(x) = \dfrac{7}{x + 6}$ \res{Todos los reales menos $-6$.}
+  \item $f(x) = \sqrt{x - 9}$ \res{$[9, \infty)$.}
+  \item $f(x) = \sqrt{12 - 3x}$ \res{$12 - 3x \geq 0$: $(-\infty, 4]$.}
+  \item $f(x) = \dfrac{2x}{x^2 - 25}$ \res{Todos los reales menos $-5$ y $5$.}
+  \item $f(x) = x^3 - 2x + 1$ \res{Todos los reales.}
+  \item $f(x) = \dfrac{1}{\sqrt{x + 2}}$ \res{$(-2, \infty)$: la raíz no puede ser negativa ni cero.}
+\end{probs}
+\grupo{En los problemas 13 a 16 halle el rango.}
+\begin{probs}
+  \item $y = x^2 + 7$ \res{$[7, \infty)$.}
+  \item $y = -(x - 2)^2 + 5$ \res{$(-\infty, 5]$.}
+  \item $y = 4 - 3\cos x$ \res{$[1, 7]$.}
+  \item $y = 3x - 1$, con $0 \leq x \leq 4$ \res{$[-1, 11]$.}
+\end{probs}
+\grupo{En los problemas 17 a 20 halle los cortes con los ejes.}
+\begin{probs}
+  \item $y = 5x - 20$ \res{$(0, -20)$ y $(4, 0)$.}
+  \item $y = x^2 - 4x - 12$ \res{$(0, -12)$; $(x - 6)(x + 2)$: $(-2, 0)$ y $(6, 0)$.}
+  \item $4x + 5y = 40$ \res{$(0, 8)$ y $(10, 0)$.}
+  \item $y = \dfrac{x - 3}{x + 1}$ \res{$(0, -3)$ y $(3, 0)$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una lancha lleva hasta $24$ pasajeros y cobra $\$15\,000$ a cada uno. Halle el dominio y el rango del ingreso de un
+    viaje. \res{Dominio: $0, 1, \dots, 24$ pasajeros. Rango: $0, 15\,000, \dots, 360\,000$ pesos.}
+  \item Una vela de $30$~cm se consume $2.5$~cm por hora. Escriba su largo, su dominio y su rango. \res{$L = 30 - 2.5t$;
+    dominio $[0, 12]$ horas; rango $[0, 30]$~cm.}
+  \item Una pelota se lanza desde un balcón con $h = -5t^2 + 10t + 40$. Halle el dominio (hasta que cae) y el rango.
+    \res{$h = -5(t - 4)(t + 2)$: cae a los $4$~s. Máximo en $t = 1$: $45$~m. Dominio $[0, 4]$; rango $[0, 45]$.}
+  \item El lado $L$ de un cuadrado puede ser cualquier número positivo tal que el perímetro no pase de $20$~cm. Halle el
+    dominio y el rango del área $A = L^2$. \res{Dominio $(0, 5]$; rango $(0, 25]$.}
+  \item Un plan de datos cuesta $\$20\,000$ más $\$3\,000$ por cada giga adicional, y se pueden comprar de $0$ a $10$ gigas
+    enteras. ¿Cuál es el rango del costo? \res{$20\,000,\ 23\,000,\ \dots,\ 50\,000$ pesos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item El dominio de $f(x) = \dfrac{\sqrt{x + 5}}{x - 3}$ es
+    \abcd{$x > 3$}{$x \geq -5$}{$x \geq -5$ y $x \neq 3$}{$x \neq -5$ y $x \neq 3$}
+    \res{C. La raíz pide $x \geq -5$ y el denominador, $x \neq 3$.}
+  \item El rango de $y = -x^2 + 4$ es
+    \abcd{todos los reales}{$y \leq 4$}{$y \geq 4$}{$y \geq 0$} \res{B. $-x^2$ vale a lo sumo $0$.}
+  \item Para $g(x) = 3x + 6$, con $-2 \leq x \leq 2$, es correcto afirmar que
+    \abcd{$g(-2) = 0$ y el rango va de $0$ a $12$}{el rango va de $-2$ a $2$}{la gráfica corta el eje $x$ en $6$}{el rango va de $6$ a $12$}
+    \res{A. $g(-2) = 0$ y $g(2) = 12$; como es una recta que sube, toma todos los valores entre los dos.}
+  \item ¿Cuál de estas igualdades no define a $y$ como función de $x$?
+    \abcd{$y = x^3$}{$y = 5$}{$x = 5$}{$y = \sqrt{x}$} \res{C. Es una recta vertical: la entrada $5$ tiene infinitas salidas.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede la gráfica de una función cortar el eje $y$ dos veces? Explique. \res{No: los dos puntos tendrían $x = 0$, y
+    la entrada $0$ tendría dos salidas.}
+  \item Escriba una función cuyo dominio sean todos los reales menos $1$ y $2$.
+  \item ¿Por qué el rango de $y = 2^x$ no incluye el $0$, si la gráfica se acerca tanto al eje $x$? \res{Porque ninguna
+    potencia de $2$ vale $0$: la curva se acerca al eje tanto como se quiera, pero nunca lo toca.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle el vértice y los ceros de $y = x^2 + 4x - 5$. \resp{Vértice $(-2, -9)$; ceros $-5$ y $1$.}
+  \item Un objeto se lanza con $h = -5t^2 + 40t + 45$. ¿Cuál es su altura máxima y cuándo cae? \resp{$125$~m a los $4$~s;
+    cae a los $9$~s, porque $h = -5(t - 9)(t + 1)$.}
+  \item La utilidad de un artesano es $U = -x^2 + 24x - 80$ (miles de pesos) por $x$ collares. ¿Cuántos collares dan la
+    mayor utilidad, cuál es y entre qué cantidades no pierde? \resp{$12$ collares, $\$64\,000$; no pierde entre $4$ y $20$
+    collares, porque $U = -(x - 4)(x - 20)$.}
+  \item Halle $\log_2 0.25$. \resp{$-2$.}
+  \item Resuelva $3^{2x} = 81$. \resp{$2x = 4$: $x = 2$.}
+  \item Un pueblo de $7\,000$ habitantes crece un $10\,\%$ anual. ¿Cuántos tendrá en $3$ años? \resp{$7\,000 \cdot 1.331 = 9\,317$.}
+  \item ¿Cuál tabla es lineal y cuál exponencial: $2, 6, 18, 54$ o $2, 6, 10, 14$? \resp{La primera es exponencial (por $3$);
+    la segunda, lineal (más $4$).}
+  \item Un isótopo tiene vida media de $8$ días. De $200$~g, ¿cuánto queda a los $32$ días? \resp{Cuatro vidas medias:
+    $200 \div 16 = 12.5$~g.}
+  \item Para $y = 9 + 6\operatorname{sen}(30^\circ\,t)$, halle el máximo, el mínimo y el periodo. \resp{$15$, $3$ y $12$.}
+  \item Una onda va de $-4$ a $20$. Halle su línea media y su amplitud. \resp{$D = 8$, $A = 12$.}
+  \item Un fenómeno de periodo $9$ minutos tiene un máximo en el minuto $4$. ¿Cuándo son el mínimo y el máximo siguientes?
+    \resp{Mínimo en el minuto $8.5$ y máximo en el $13$.}
+  \item Halle el dominio de $f(x) = \sqrt{6 - 2x}$. \resp{$(-\infty, 3]$.}
+  \item Halle el rango de $y = 2^x + 1$. \resp{$(1, \infty)$.}
+  \item Halle los cortes con los ejes de $y = 2x^2 - 8$. \resp{$(0, -8)$, $(-2, 0)$ y $(2, 0)$.}
+  \item Un ciclista sale del kilómetro $10$ de una vía y avanza $18$~km por hora durante $3$ horas. Escriba su posición, su
+    dominio y su rango. \resp{$d = 10 + 18t$; dominio $[0, 3]$ horas; rango $[10, 64]$~km.}
+  \item ¿Cuál termina siendo mayor para $x$ grande, $1\,000x$ o $1.5^x$? \resp{$1.5^x$: una exponencial con base mayor que $1$
+    termina superando a cualquier lineal.}
+  \item Si $\operatorname{sen}\theta = 0.8$ y $\theta$ es agudo, halle $\cos\theta$. \resp{$\sqrt{1 - 0.64} = 0.6$.}
+\end{probs}
+\end{problemas}

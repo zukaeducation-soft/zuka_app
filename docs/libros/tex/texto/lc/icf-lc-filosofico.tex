@@ -1,0 +1,742 @@
+% Capítulo «Textos filosóficos» (mundo icf-lc-filosofico de la app). Libro 2, Lectura Crítica.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Textos originales; los ejemplos no repiten los de la app.
+\capitulo{Textos\\filosóficos}{%
+  \lista{5.1}{La pregunta del filósofo}
+  \lista{5.2}{Conceptos y ejemplos}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zhielo!35] (0,22) circle (9.5);
+    \draw[zazul,line width=.7pt] (0,22) circle (9.5);
+    \node[font=\zsf\zligera\fontsize{26}{26}\selectfont,text=zazul] at (0,22.4) {?};
+    \node[font=\zsf\tiny,text=zgris] at (0,8.6) {la pregunta};
+    \foreach \x/\y/\t/\c in {27/36/una respuesta/zverde,52/22/una objeción/zcoral,27/8/otra respuesta/zverde,77/36/un caso imaginado/zambar,77/8/la tesis/zviol}{%
+      \node[draw=\c,fill=\c!12,line width=.5pt,font=\zsf\scriptsize,text=ztinta,minimum width=19mm,minimum height=7mm] at (\x,\y) {\t};}
+    \draw[ztinta,-{Stealth[length=1.8mm]},line width=.5pt] (9.5,25)--(17,34);
+    \draw[ztinta,-{Stealth[length=1.8mm]},line width=.5pt] (37,34)--(43,25);
+    \draw[ztinta,-{Stealth[length=1.8mm]},line width=.5pt] (43,19)--(37,10);
+    \draw[ztinta,-{Stealth[length=1.8mm]},line width=.5pt] (61.5,25)--(67,33);
+    \draw[ztinta,-{Stealth[length=1.8mm]},line width=.5pt] (37,8)--(67,8);
+    \draw[zgris,dashed,line width=.4pt,-{Stealth[length=1.6mm]}] (17,8) to[out=180,in=-60] (6,13);
+    \node[font=\zsf\tiny,text=zgris,anchor=north] at (52,5.5) {y se vuelve a probar};
+  \end{tikzpicture}}{%
+  Hay preguntas que se cierran con un dato: la hora, la distancia entre dos ciudades, el número de habitantes de un
+  municipio. Hay otras que siguen abiertas aunque tengamos todos los datos sobre la mesa: qué es ser justo, qué podemos
+  saber, qué le debemos a un desconocido. De estas se ocupa la filosofía, y los textos que las piensan tienen una forma
+  propia de avanzar.
+
+  En este capítulo aprenderá a reconocer esa forma. Primero, a distinguir la pregunta filosófica y a seguir el camino del
+  autor: qué respuesta prueba, qué objeción le pone, qué caso imagina y qué tesis defiende al final. Después, a trabajar con
+  la materia prima de esos textos, los \emph{conceptos}: cómo se definen, cómo se separan uno de otro y para qué sirven un
+  ejemplo y una analogía.
+
+  En el examen los textos filosóficos asustan más de lo que deberían. Casi nunca piden saber historia de la filosofía; piden
+  leer bien: cuál es la tesis, qué estrategia usa el autor, qué significa una palabra \emph{para él}. La trampa más común es
+  confundir lo que el autor expone con lo que el autor defiende.}
+
+% =====================================================================
+\seccion{La pregunta del filósofo}
+\begin{entrada}
+\begin{repaso}
+  \item Tesis y razones de un texto argumentativo (sección 3.1).
+  \item Función de cada párrafo (sección 2.1).
+  \item Voces del texto: quién dice cada cosa (sección 2.3).
+\end{repaso}
+\introduccion Dos estudiantes discuten a la salida del colegio. Uno dice que copiar en un examen está mal «porque lo
+prohíbe el manual». El otro le responde: «¿Y si el manual no lo prohibiera, estaría bien?». Ninguno de los dos necesita
+buscar un dato en internet: lo que les falta es pensar mejor qué hace que algo esté mal. Sin darse cuenta, ya están haciendo
+filosofía. Esta sección enseña a reconocer ese tipo de pregunta en un texto y a seguir lo que el autor hace con ella:
+\begin{center}\itshape ¿Qué pregunta se hace el autor, qué respuestas prueba y cuál defiende?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.1 de Lectura Crítica. En la app tachas, subrayas y llevas al margen el papel de cada oración; aquí están
+las definiciones, un texto largo para practicar y las trampas que más se repiten.}
+
+\tema{Dos clases de preguntas} Unas preguntas se responden \emph{averiguando}: se mide, se cuenta, se consulta una fuente.
+Otras se responden \emph{pensando}: ningún dato nuevo las cierra, porque el problema está en lo que significan las palabras o
+en lo que vale una razón.
+
+\begin{definicion}{Pregunta filosófica}
+Una \textbf{pregunta filosófica} es una pregunta sobre algo que damos por hecho ---qué es la justicia, qué es conocer, qué
+hace buena una acción--- que no se cierra con más información. Se responde con \textbf{argumentos}: razones, distinciones,
+casos y objeciones.
+\end{definicion}
+
+Una prueba sencilla separa las dos clases: pregúntese \emph{qué dato la cerraría}. Si lo puede nombrar (una cifra, una fecha,
+un experimento), la pregunta es de hecho. Si ningún dato basta, probablemente es filosófica.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \node[draw=zazul,fill=zhielo!25,line width=.5pt,text width=30mm,align=center,inner sep=1.5mm] (p) at (18,30) {¿Qué dato la cerraría?};
+  \node[draw=zambar,fill=zambar!12,line width=.5pt,text width=15mm,align=center,inner sep=1.2mm] (d) at (7,14) {Lo puedo nombrar};
+  \node[draw=zverde,fill=zverde!12,line width=.5pt,text width=15mm,align=center,inner sep=1.2mm] (f) at (29,14) {Ninguno basta};
+  \node[text=zambar!80!black,text width=17mm,align=center] at (7,3) {pregunta de hecho: se averigua};
+  \node[text=zverde!80!black,text width=17mm,align=center] at (29,3) {pregunta filosófica: se piensa};
+  \draw[ztinta,-{Stealth[length=1.5mm]},line width=.4pt] (p.south) ++(-4,0) -- (d.north);
+  \draw[ztinta,-{Stealth[length=1.5mm]},line width=.4pt] (p.south) ++(4,0) -- (f.north);
+\end{tikzpicture}}{La prueba del dato: si se puede nombrar el dato que cierra la pregunta, no es filosófica.}
+
+\begin{ejemplo}{¿Se averigua o se piensa?}
+Clasifique cada pregunta. (a) ¿Cuántos estudiantes presentaron el examen de Estado el año pasado? (b) ¿Es justo que un solo
+examen pese tanto en el futuro de una persona? (c) ¿A qué temperatura hierve el agua en una ciudad alta? (d) ¿Le debemos lo
+mismo a un desconocido que a un hermano? (e) ¿Qué hace que una vida sea buena?
+
+\solucion Aplique la prueba del dato. La (a) se cierra con una estadística oficial y la (c) con un termómetro: son de hecho.
+En la (b) se pueden conocer todos los números del examen y la pregunta sigue en pie, porque lo que falta es decidir qué es
+justo. Lo mismo pasa con la (d), que pregunta por el deber, y con la (e), que pregunta por el valor. Las tres son
+filosóficas.
+
+Observe que una pregunta filosófica puede \emph{usar} datos: en la (b) sirve saber cuánto pesa el examen en la admisión. Pero
+los datos no la terminan de responder. \fin
+\end{ejemplo}
+
+\tema{Un texto para trabajar} Lea el siguiente ensayo con lápiz en la mano. Los números de la izquierda cuentan los
+renglones; el resto de la sección vuelve a él muchas veces.
+
+\begin{lectura}{La prueba del despierto}{Texto original}
+Anoche soñé que presentaba un examen sin haber estudiado. Sudaba, miraba el reloj, buscaba un lápiz que no aparecía. Al
+despertar tardé unos segundos en creer que nada de eso había pasado. Desde entonces me ronda una pregunta incómoda:
+\linelabel{sue-pregunta}¿cómo sé, ahora mismo, que no estoy soñando? \linelabel{sue-dato}No pregunto qué hora es ni dónde
+estoy; eso lo dice el celular. Pregunto qué me autoriza a confiar en lo que veo.
+
+\linelabel{sue-resp}La primera respuesta que viene a la mente es que lo despierto se siente más real: los colores son
+nítidos, el piso es duro, el café quema. Pero esa respuesta no resiste un examen. \linelabel{sue-obj}Mientras soñaba con el
+examen, el sudor también era nítido y el miedo, muy real. Si en el sueño todo se siente verdadero, la nitidez no sirve para
+distinguir.
+
+René Descartes se hizo esta misma pregunta hace casi cuatro siglos y la llevó más lejos con un caso imaginado:
+\linelabel{sue-genio}supongamos que un genio engañador, poderoso y astuto, se dedicara a hacernos ver un mundo que no existe.
+No pretendía que lo creyéramos; quería saber qué conocimiento quedaría en pie aun en ese caso. Su respuesta fue célebre:
+\linelabel{sue-cogito}aunque me engañe en todo, mientras pienso, existo, porque para ser engañado hay que ser algo.
+
+\linelabel{sue-escep}Hay quien concluye de todo esto que nada se puede saber. No lo creo. Que no pueda probar que estoy
+despierto no significa que no sepa nada; \linelabel{sue-tesis}significa que saber no es lo mismo que sentirse seguro. El
+propio Descartes, al final de sus meditaciones, encontró una pista más modesta: \linelabel{sue-hilo}los sueños se cortan y
+no encajan unos con otros, mientras que la vida despierta se deja hilar con la memoria. Ayer y hoy se conectan; el examen del
+sueño no tenía antes ni después.
+
+\linelabel{sue-cierre}Quizá la filosofía no me haya dado la prueba que buscaba. Me dio algo más útil: aprendí a desconfiar de
+la certeza que solo se siente, y a buscar la que se puede hilar con razones.
+\end{lectura}
+
+\tema{El camino del filósofo} Un texto filosófico casi nunca va derecho de la pregunta a la respuesta. Prueba una
+respuesta, le busca problemas, la corrige o la cambia, y solo entonces dice lo que defiende. Leerlo bien es seguir ese
+camino paso a paso (figura 5.1.2).
+
+\begin{definicion}{Tesis y objeción}
+La \textbf{tesis} es la respuesta que el autor defiende como suya. Una \textbf{objeción} es una razón o un caso que muestra
+un problema en una respuesta. En un texto filosófico las objeciones pueden ir contra respuestas ajenas (para descartarlas)
+o contra la propia tesis (para precisarla).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \y/\t/\c in {40/Pregunta/zazul,30/Primera respuesta/zverde,20/Objeción/zcoral,10/Caso imaginado/zambar,0/Tesis/zviol}{%
+    \node[draw=\c,fill=\c!12,line width=.45pt,minimum width=24mm,minimum height=5.5mm,text=ztinta] at (12,\y) {\t};}
+  \foreach \y in {37,27,17,7}{\draw[ztinta,-{Stealth[length=1.4mm]},line width=.4pt] (12,\y)--(12,\y-4);}
+  \foreach \y/\t in {40/1,30/2,20/2,10/3,0/4}{\node[text=zgris,anchor=west] at (26,\y) {párr.~\t};}
+\end{tikzpicture}}{El camino de «La prueba del despierto»: cada paso ocupa uno o dos párrafos.}
+
+\begin{ejemplo}{El papel de cada párrafo}
+En «La prueba del despierto», diga qué hace cada uno de los cinco párrafos.
+
+\solucion \textit{Primer párrafo.} Parte de una experiencia (el sueño del examen) y plantea la pregunta del
+\renglon{sue-pregunta}. El \renglon{sue-dato} aclara que no es una pregunta de hecho: la hora y el lugar se averiguan con el
+celular. \textit{Segundo párrafo.} Prueba una primera respuesta, la nitidez (\renglon{sue-resp}), y la objeta con el mismo
+sueño del principio (\renglon{sue-obj}). \textit{Tercer párrafo.} Presenta el caso imaginado de Descartes y su conclusión.
+\textit{Cuarto párrafo.} Expone una postura para rechazarla («nada se puede saber») y da la tesis. \textit{Quinto párrafo.}
+Cierra con lo que el autor aprendió.
+
+El orden es el típico: pregunta, intento, objeción, caso, tesis. Saberlo ayuda a ubicar rápido lo que pide cada
+pregunta del examen. \fin
+\end{ejemplo}
+
+\tema{Imaginar para pensar} El genio engañador no existe y Descartes no pedía creer en él. Es una herramienta: un caso
+construido a propósito para ver qué pasa con una idea en una situación extrema.
+
+\begin{definicion}{Experimento mental}
+Un \textbf{experimento mental} es un caso imaginado que se usa para poner a prueba una idea. Suele anunciarse con
+expresiones como «supongamos que», «imaginemos», «¿qué pasaría si…?». No se juzga por si es probable, sino por lo que
+revela de la idea que prueba.
+\end{definicion}
+
+\begin{ejemplo}{¿Para qué sirve el genio?}
+¿Qué función cumple en el texto el caso del genio engañador (\renglon{sue-genio})?
+
+\solucion El caso lleva la duda al extremo: si todo lo que veo fuera un engaño, ¿quedaría algo que sé? La respuesta del
+\renglon{sue-cogito} es que sí: que existo, porque para ser engañado hay que ser algo. El caso sirve, entonces, para mostrar
+que aun la duda más grande deja en pie al menos una certeza.
+
+Una respuesta equivocada pero frecuente diría que «el autor cree que un genio nos engaña». El texto lo descarta de manera
+explícita: Descartes «no pretendía que lo creyéramos». Un experimento mental no afirma que el caso sea real. \fin
+\end{ejemplo}
+
+\tema{Un solo caso basta} Muchas ideas que discute la filosofía son generales: hablan de \emph{todos}, de \emph{siempre},
+de \emph{nunca}. Para tumbarlas no hace falta una estadística; basta un caso bien escogido.
+
+\begin{definicion}{Contraejemplo}
+Un \textbf{contraejemplo} es un caso que cumple las condiciones de una afirmación general y, sin embargo, no cumple lo que
+ella asegura. Muestra que la afirmación, tal como está dicha, es falsa.
+\end{definicion}
+
+\begin{propiedad}{Un universal cae con un caso}
+Una afirmación del tipo «todo A es B» queda refutada con un solo A que no sea B. En cambio, una afirmación del tipo «la
+mayoría de los A son B» o «algunos A son B» no cae con un solo caso contrario.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[zazul,line width=.5pt,fill=zhielo!15] (16,12) ellipse (16 and 10);
+  \foreach \p in {(6,15),(11,7),(14,17),(19,10),(23,16),(27,9),(9,11),(18,4),(25,4)}{\fill[zazul!55] \p circle (1.3);}
+  \fill[zcoral] (21,19) circle (1.6);
+  \draw[zcoral,line width=.4pt] (22.4,19.5)--(31,25);
+  \node[text=zcoral,anchor=west] at (24,26.5) {basta uno};
+  \node[text=zazul] at (16,-1.5) {«todos los A son B»};
+\end{tikzpicture}}{Mil casos que cumplen no prueban un «todos»; uno solo que no cumple lo tumba.}
+
+\begin{ejemplo}{Tumbar un «todo»}
+Alguien afirma: «Todo lo natural es sano». Proponga un contraejemplo y diga qué haría falta para tumbar la afirmación
+«casi todo lo natural es sano».
+
+\solucion La afirmación habla de \emph{todo} lo natural. Basta un caso natural que no sea sano: la rana dorada del Pacífico
+colombiano produce en la piel uno de los venenos más potentes que se conocen, y no tiene nada de artificial. Con ese caso
+la afirmación cae, aunque haya miles de frutas naturales y sanas.
+
+La segunda afirmación es más modesta. Un caso contrario no la tumba, porque ella misma admite excepciones con el «casi».
+Para discutirla harían falta muchos casos, es decir, datos. Por eso, ante una idea general, lo primero es mirar su
+\emph{cuantificador}: todo, siempre, nunca, casi, algunos. \fin
+\end{ejemplo}
+
+\tema{Lo que se expone para tumbarlo} Un texto filosófico está lleno de voces que no son la del autor: lo que «se
+dice», lo que «alguien podría pensar», lo que «hay quien concluye». Muchas veces el autor las presenta con cuidado
+precisamente para rechazarlas.
+
+\begin{definicion}{Posición refutada}
+Una \textbf{posición refutada} es una idea que el autor expone para mostrar que es falsa o insuficiente. Se reconoce por
+marcas como «se dice que», «hay quien piensa», «una respuesta tentadora», seguidas de un rechazo: «no lo creo», «pero»,
+«sin embargo», «esa respuesta no resiste».
+\end{definicion}
+
+\begin{ejemplo}{¿Cuál es la tesis?}
+Un estudiante afirma que la tesis de «La prueba del despierto» es «que nada se puede saber». ¿Tiene razón?
+
+\solucion No. Esa idea aparece en el \renglon{sue-escep}, pero el autor la expone para rechazarla: la frase siguiente es
+«No lo creo». La tesis viene después, en el \renglon{sue-tesis}: no poder probar que se está despierto muestra que
+\emph{saber no es lo mismo que sentirse seguro}. El cierre (\renglon{sue-cierre}) la confirma: el autor aprendió a desconfiar
+de la certeza que solo se siente.
+
+El error del estudiante es el más caro del capítulo: tomar por tesis una frase que está en el texto, con todas sus letras,
+pero en boca de otro. Antes de marcar, pregúntese siempre: \emph{¿esto lo defiende el autor o lo expone para tumbarlo?} \fin
+\end{ejemplo}
+
+\tema{Nombrar la estrategia} Una pregunta frecuente del examen es «¿qué estrategia usa el autor?». Para responderla hay que
+reconocer \emph{cómo} argumenta, no solo qué dice. Cada estrategia deja marcas en el texto.
+
+\begin{procedimiento}{Las estrategias y sus marcas}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{27mm}X@{}}
+Experimento mental & «Supongamos», «imaginemos», «¿qué pasaría si…?»: un caso inventado para probar una idea. \\[2pt]
+Contraejemplo & Un caso, real o imaginado, que no cumple una afirmación general. \\[2pt]
+Ejemplo & «Por ejemplo», «como cuando»: un caso real que ilustra la idea, sin probarla del todo. \\[2pt]
+Analogía & «Es como», «así como… también»: compara con otra cosa que se le parece (sección 5.2). \\[2pt]
+Definición & «Entiendo por», «llamo», «es decir»: fija el sentido de una palabra. \\[2pt]
+Objeción y respuesta & «Se dirá que…», «alguien objetará»: el autor se adelanta a una crítica y la contesta. \\
+\end{tabularx}
+\end{procedimiento}
+
+\begin{ejemplo}{Cuatro estrategias}
+Nombre la estrategia de cada fragmento.
+(a) «Imaginemos una máquina que nos diera, conectados a ella, todas las experiencias agradables que quisiéramos. ¿Nos
+conectaríamos para siempre? Si la respuesta es no, el placer no es lo único que nos importa».
+(b) «Desde Sócrates se dice que nadie obra mal sabiendo que obra mal. Pero el fumador que conoce el daño del cigarrillo y
+enciende otro sabe muy bien lo que hace».
+(c) «Llamo prudencia a la capacidad de escoger bien los medios para un fin que vale la pena».
+(d) «Una opinión sin razones es como una casa sin cimientos: se mantiene en pie mientras nadie la empuja».
+
+\solucion (a) Experimento mental: la marca es «imaginemos» y el caso no existe; sirve para probar si el placer es lo
+único valioso. Es una versión de la «máquina de experiencias» que propuso el filósofo Robert Nozick. (b) Contraejemplo:
+la afirmación general es «nadie obra mal sabiéndolo», y el fumador es un caso que la contradice. (c) Definición: la marca es
+«llamo». (d) Analogía: «es como» compara la opinión con una casa.
+
+Note la diferencia entre (a) y (b): los dos son casos, pero el de (a) es inventado y el de (b) es corriente. La marca
+«imaginemos» decide. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un texto filosófico}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Encuentre la pregunta. Suele estar al principio y a veces se presenta con un caso o una anécdota.
+  \item Marque cada respuesta que aparece y quién la da: el autor, otro filósofo, «la gente».
+  \item Para cada respuesta, busque si el autor la apoya o la objeta (marcas: «pero», «no lo creo», «sin embargo»).
+  \item Identifique la estrategia de cada paso: caso imaginado, contraejemplo, ejemplo, analogía, definición.
+  \item Escriba la tesis en una sola oración, con sus palabras. Si no puede, vuelva al paso 3.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Que un autor cite a un filósofo famoso no significa que esté de acuerdo con él. En «La prueba del despierto» el
+    autor usa a Descartes, pero su tesis no es el «existo» del \renglon{sue-cogito}, sino la diferencia entre saber y
+    sentirse seguro.
+  \item Un texto filosófico puede terminar sin una respuesta definitiva. Eso no es una falla: reconocer los límites de la
+    propia tesis también es argumentar.
+  \item No juzgue un experimento mental por si es realista. La pregunta correcta es qué idea pone a prueba.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En «La prueba del despierto», la frase «Mientras soñaba con el examen, el sudor también era nítido y el miedo, muy real»
+(\renglon{sue-obj}) cumple la función de
+\par\vspace{2mm}
+\opc{A}{objetar la respuesta según la cual lo despierto se distingue porque se siente más real.}
+\opc{B}{demostrar que el autor estaba despierto mientras soñaba.}
+\opc{C}{presentar la tesis del autor sobre el conocimiento.}
+\opc{D}{dar un ejemplo de lo que le pasa a quien no estudia.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La respuesta anterior decía que lo despierto es más nítido; el sueño también lo
+  era. La frase muestra que la nitidez no sirve para distinguir.}
+\trampa{zcoral}{\textbf{B} dice algo que el texto no afirma y que no tiene sentido: el autor soñaba.}
+\trampa{zcoral}{\textbf{C} confunde una objeción con la tesis, que llega en el cuarto párrafo.}
+\trampa{zcoral}{\textbf{D} se queda con la anécdota del examen y olvida para qué la usa el autor.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 3 diga si la pregunta se averigua o es filosófica, y por qué.}
+\begin{probs}
+  \item ¿Cuántas especies de aves se han registrado en Colombia? \res{Se averigua: la cierra un registro de especies.}
+  \item ¿Tiene un animal derecho a no sufrir, aunque no pueda reclamarlo? \res{Filosófica: ningún dato dice qué es un derecho ni quién puede tenerlo.}
+  \item ¿Es más honesto decir una verdad que hiere o callarla? \res{Filosófica: pregunta por el valor de dos acciones, no por un hecho.}
+\end{probs}
+\grupo{En los problemas 4 a 6 nombre la estrategia del fragmento.}
+\begin{probs}
+  \item «Supongamos que pudiéramos leer los pensamientos de todos. ¿Seguiría teniendo sentido la palabra \emph{secreto}?» \res{Experimento mental: la marca es «supongamos».}
+  \item «Se dice que el dinero nunca compra tiempo. Pero quien paga un taxi en vez de caminar dos horas compra, justamente, tiempo.» \res{Contraejemplo: un caso que no cumple el «nunca».}
+  \item «La memoria es como un río: lo que guarda no está quieto, sino que cambia mientras corre.» \res{Analogía: compara la memoria con un río («es como»).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{La habitación de los mensajes}{Texto original}
+Hay programas que conversan tan bien que uno olvida que no hay nadie al otro lado. Les escribimos una duda y responden con
+frases correctas, amables, hasta graciosas. \linelabel{hab-preg}La pregunta es inevitable: ¿entienden lo que dicen, o solo
+lo parece?
+
+\linelabel{hab-resp}Una respuesta tentadora es que, si una máquina conversa como una persona, debemos decir que entiende como
+una persona. Al fin y al cabo, a nadie le abrimos la cabeza para comprobar que entiende: lo juzgamos por lo que responde.
+\linelabel{hab-turing}Algo así propuso en 1950 el matemático Alan Turing, para quien la pregunta «¿puede pensar una
+máquina?» debía cambiarse por otra que sí se pudiera poner a prueba: ¿puede una máquina conversar sin que la distingamos de
+un ser humano?
+
+\linelabel{hab-searle}El filósofo John Searle respondió en 1980 con un caso imaginado. Supongamos que una persona que no sabe
+una palabra de chino está encerrada en un cuarto con un enorme manual. Por una ranura le entran papeles con signos chinos; el
+manual le indica, paso a paso, qué signos devolver. \linelabel{hab-afuera}Desde afuera, los mensajes que salen son
+respuestas perfectas. Adentro, nadie ha entendido nada.
+
+\linelabel{hab-noprueba}El caso no prueba que las máquinas nunca vayan a entender. Muestra algo más preciso:
+\linelabel{hab-tesis}que responder bien no basta para entender, porque se puede seguir una regla sin saber de qué trata. Si
+Searle tiene razón, la prueba de Turing mide la imitación, no la comprensión.
+
+\linelabel{hab-final}Queda, eso sí, una pregunta que el cuarto no resuelve: si no es por lo que responde, ¿por qué creo que
+mi vecino me entiende? Tal vez la pregunta por las máquinas sea, en el fondo, una pregunta por nosotros.
+\end{lectura}
+
+\begin{lectura}{Repartir sin saber quién eres}{Texto original}
+Imagine que un grupo debe decidir las reglas de una sociedad: quién paga impuestos, cómo se reparten los cupos de la
+universidad, qué pasa con quien enferma. El problema es evidente: cada uno tiende a escoger las reglas que le convienen. El
+rico propone impuestos bajos; quien tiene buena salud no se preocupa por los hospitales. \linelabel{velo-preg}¿Cómo saber
+qué reglas son justas y no solo convenientes?
+
+\linelabel{velo-rawls}John Rawls, filósofo estadounidense, propuso en 1971 un experimento mental.
+\linelabel{velo-def}Supongamos que quienes eligen las reglas estuvieran detrás de un «velo de ignorancia»: no sabrían si al
+nacer serán ricos o pobres, hombres o mujeres, sanos o enfermos, de la ciudad o del campo. \linelabel{velo-trampa}Con el
+velo puesto, nadie puede hacer trampa a su favor, porque no sabe cuál es su favor.
+
+Rawls pensaba que, en esa situación, la gente elegiría con cuidado. \linelabel{velo-desig}Aceptaría desigualdades solo si
+mejoran la suerte de quienes quedan peor, porque cualquiera podría estar en ese lugar.
+
+\linelabel{velo-obj}Se le ha objetado que las personas reales nunca están detrás de un velo, y que es inútil imaginar lo que
+nadie vivirá. \linelabel{velo-confunde}La objeción confunde el propósito del caso. \linelabel{velo-tesis}El velo no describe
+cómo decidimos; es una prueba para revisar lo que ya decidimos. Ante una regla, basta preguntarse: ¿la aceptaría si no
+supiera en qué lugar me va a tocar vivir?
+
+\linelabel{velo-cierre}Quien responde que no, ya sabe algo importante sobre esa regla.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 7 a 9 use «La habitación de los mensajes».}
+\begin{probs}
+  \item ¿Cuál es la pregunta filosófica del texto y en qué renglón aparece? \res{Si los programas que conversan entienden lo que dicen o solo lo parece (\renglon{hab-preg}).}
+  \item ¿Qué respuesta expone el segundo párrafo, y qué hace el autor con ella en el resto del texto?
+    \res{Que conversar como una persona basta para decir que se entiende; el autor la pone en duda con el caso de Searle.}
+  \item Explique con sus palabras por qué, en el caso del cuarto, «nadie ha entendido nada» aunque las respuestas sean perfectas.
+    \res{Porque la persona solo sigue las instrucciones del manual: devuelve signos sin saber qué significan.}
+\end{probs}
+\grupo{En los problemas 10 a 12 use «Repartir sin saber quién eres».}
+\begin{probs}
+  \item ¿Qué problema plantea el primer párrafo? \res{Que cada uno escoge las reglas que le convienen, y por eso cuesta saber cuáles son justas y no solo convenientes.}
+  \item Según el texto, ¿por qué con el velo puesto nadie puede hacer trampa? Cite el renglón.
+    \res{Porque nadie sabe qué lugar le tocará, y entonces no sabe qué le conviene (\renglon{velo-trampa}).}
+  \item ¿Qué objeción recibe la idea de Rawls y qué responde el autor?
+    \res{Que nadie vive detrás de un velo; el autor responde que el velo no describe cómo decidimos, sino que sirve para revisar las reglas.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En «La habitación de los mensajes», la tesis del autor es que
+    \abcd{responder bien no basta para entender}{las máquinas nunca podrán entender}{Turing tenía toda la razón}{nadie entiende de verdad a su vecino}
+    \res{A. Está en el \renglon{hab-tesis}. B la niega el texto: «el caso no prueba que las máquinas nunca vayan a entender».}
+  \item La pregunta sobre el vecino del último párrafo sirve para
+    \abcd{demostrar que el vecino no entiende}{reconocer un problema que la tesis deja abierto}{pedirle al lector un dato}{cambiar de tema sin razón}
+    \res{B. El autor admite que su idea deja una duda sin resolver: cómo sabemos que otro entiende.}
+  \item En «Repartir sin saber quién eres», el velo de ignorancia es
+    \abcd{un caso imaginado para probar si una regla es justa}{una descripción de cómo deciden los gobiernos}{una ley que propuso Rawls}{una crítica a la universidad pública}
+    \res{A. Es un experimento mental (\renglon{velo-def}) y el autor dice que sirve para revisar reglas.}
+  \item Según el texto, detrás del velo la gente aceptaría
+    \abcd{que todos tengan exactamente lo mismo}{cualquier desigualdad}{desigualdades que mejoren la suerte de los que quedan peor}{solo las reglas de los ricos}
+    \res{C. \renglon{velo-desig}. A va más allá del texto: Rawls no exige igualdad total.}
+  \item «Dicen que la tecnología siempre nos acerca. Pero dos amigos sentados juntos, cada uno con su pantalla, están más lejos que nunca.» La estrategia del autor es
+    \abcd{una definición}{un contraejemplo}{una analogía}{un argumento de autoridad}
+    \res{B. El caso de los dos amigos tumba el «siempre».}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Invente un caso que, según el autor de «La habitación de los mensajes», muestre que se puede responder bien sin entender. No use máquinas.
+    \res{Por ejemplo, un estudiante que memoriza la respuesta de un problema y la escribe perfecta sin saber por qué es así.}
+  \item Aplique la prueba del velo a una regla de su colegio. ¿La aceptaría sin saber qué lugar le tocaría (estudiante, profesor, vigilante)?
+  \item ¿Por qué un experimento mental puede ser útil aunque el caso no pueda ocurrir nunca? Dé una razón con un ejemplo del capítulo.
+    \res{Porque aísla la idea que se quiere probar: el genio engañador no existe, pero permite ver qué certeza queda aun si todo fuera un engaño.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Conceptos y ejemplos}
+\begin{entrada}
+\begin{repaso}
+  \item Tesis, objeción y experimento mental (sección 5.1).
+  \item Palabras y referencias: el sentido de una palabra en su contexto (sección 1.2).
+  \item Figuras y sentido: la comparación (sección 4.2).
+\end{repaso}
+\introduccion En una discusión sobre el uniforme, una estudiante dice que obligarlo «va contra la libertad», y otro le
+responde que «la libertad no es hacer lo que uno quiera». Discuten media hora y no se ponen de acuerdo, porque cada uno usa
+la palabra con un sentido distinto. Antes de discutir si algo es justo, valiente o libre hay que saber qué se entiende por
+esas palabras. De eso viven los textos filosóficos, y esta sección enseña a leer cómo lo hacen:
+\begin{center}\itshape ¿Qué significa esta palabra para el autor, y cómo la prueba?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.2 de Lectura Crítica. En la app pintas casos según el concepto que muestran y separas ejemplos de
+comparaciones; aquí se añaden las definiciones amplias y estrechas, las distinciones y más textos.}
+
+\tema{La idea detrás de la palabra} La palabra «silla» nombra objetos muy distintos: de madera, de plástico, de cuatro patas
+o de una sola. Lo que las junta no es el material ni la forma, sino una idea: un asiento con respaldo para una persona. Esa
+idea es el concepto.
+
+\begin{definicion}{Concepto y definición}
+Un \textbf{concepto} es la idea común que reúne bajo una palabra a muchos casos distintos. \textbf{Definir} un concepto es
+decir qué tienen en común todos sus casos y qué los separa de los que no lo son: marcar sus \emph{límites}.
+\end{definicion}
+
+Una definición es una frontera. Por eso se pone a prueba con casos: los que caen adentro deben ser del concepto, y los que
+caen afuera, no.
+
+\begin{propiedad}{Ni muy amplia ni muy estrecha}
+Una definición es \textbf{demasiado amplia} si deja entrar casos que no son del concepto, y \textbf{demasiado estrecha} si
+deja por fuera casos que sí lo son. Para probarla se buscan contraejemplos de las dos clases.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zverde!14] (10,10) circle (7.5); \draw[zverde,line width=.5pt] (10,10) circle (7.5);
+  \draw[zcoral,line width=.6pt,dashed] (10,10) circle (10.5);
+  \node[text=zverde!80!black] at (10,10) {amigos};
+  \node[text=zcoral,align=center] at (10,-3.8) {demasiado amplia:\\entra quien no es};
+  \fill[zverde!14] (31,10) circle (7.5); \draw[zverde,line width=.5pt] (31,10) circle (7.5);
+  \draw[zcoral,line width=.6pt,dashed] (29,11) circle (4.2);
+  \node[text=zverde!80!black] at (33.5,5.5) {amigos};
+  \node[text=zcoral,align=center] at (31,-3.8) {demasiado estrecha:\\queda afuera quien es};
+\end{tikzpicture}}{Verde: los casos del concepto. Línea punteada: lo que abarca la definición. Una buena definición coincide con el verde.}
+
+\begin{ejemplo}{Probar una definición con casos}
+Alguien propone: «Un amigo es una persona con quien uno pasa mucho tiempo». ¿Es demasiado amplia, demasiado estrecha o las
+dos cosas?
+
+\solucion Busque casos de las dos clases (figura 5.2.1). \textit{Demasiado amplia}: el compañero de puesto en una
+fábrica pasa ocho horas diarias al lado de uno y puede no ser su amigo; un guardián de cárcel pasa años con los presos.
+La definición los deja entrar. \textit{Demasiado estrecha}: una amiga que se fue a vivir a otro país y con quien uno habla
+dos veces al año sigue siendo amiga, y la definición la deja por fuera. Es las dos cosas a la vez.
+
+Los contraejemplos no solo tumban la definición: indican qué le falta. Aquí el tiempo compartido no es lo esencial;
+quizá lo sea el afecto, o la confianza. Corregir una definición con casos es el trabajo diario de la filosofía. \fin
+\end{ejemplo}
+
+\tema{Un texto para trabajar} El siguiente ensayo trabaja un concepto de principio a fin. Vuelva a él en cada ejemplo.
+
+\begin{lectura}{Valiente no es el que no tiene miedo}{Texto original}
+Cuando decimos que alguien es valiente solemos imaginar a una persona que no siente miedo: el que salta sin mirar, el que se
+ríe del peligro. \linelabel{val-preg}Pero ¿es valiente quien no teme nada, o solo es alguien que no se da cuenta de lo que
+arriesga?
+
+\linelabel{val-def}Entiendo por valentía la disposición a enfrentar un peligro que vale la pena enfrentar, sintiendo el
+miedo que corresponde. \linelabel{val-dist}Quien no siente miedo ante nada no es valiente, sino temerario; quien huye de
+todo peligro es cobarde. \linelabel{val-arist}Aristóteles ya veía la valentía como un punto medio entre esos dos extremos: no
+la ausencia del miedo, sino su medida justa.
+
+\linelabel{val-ej}Piense en la enfermera que, en plena epidemia, entra a la sala de aislamiento con las manos temblando y
+atiende a sus pacientes. Tiene miedo, y por eso mismo es valiente: sabe lo que arriesga y entra.
+\linelabel{val-anal}El miedo es como el dolor en el cuerpo: una alarma. Quien no siente dolor no es más fuerte; está más
+expuesto, porque no sabe cuándo se está quemando.
+
+\linelabel{val-obj}Se dirá que, entonces, el ladrón que asalta un banco temblando de miedo también es valiente. La objeción
+es buena y obliga a precisar. \linelabel{val-prec}No hablo de cualquier peligro, sino del que se enfrenta por algo que vale
+la pena; quien arriesga la vida por un botín es audaz, pero no valiente.
+
+\linelabel{val-cierre}La valentía, así entendida, no consiste en no tener miedo, sino en saber para qué se lo enfrenta.
+\end{lectura}
+
+\tema{Definir y distinguir} En el segundo párrafo el autor hace dos cosas distintas. Primero fija qué entiende por
+valentía; después la separa de las ideas con las que se suele confundir. Esa segunda operación tiene nombre.
+
+\begin{definicion}{Distinción conceptual}
+Una \textbf{distinción conceptual} separa dos ideas que la gente suele mezclar, mostrando en qué se diferencian. Se
+reconoce por fórmulas como «no es X, sino Y», «una cosa es… y otra…», «no hay que confundir».
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[ztinta,line width=.5pt] (0,0)--(38,0);
+  \foreach \x/\t/\c in {3/Cobardía/zcoral,19/Valentía/zverde,35/Temeridad/zcoral}{\fill[\c] (\x,0) circle (1.4); \node[text=\c!80!black,anchor=south] at (\x,2.5) {\t};}
+  \node[text=zgris,align=center,anchor=north] at (3,-2.2) {huye de\\todo};
+  \node[text=zgris,align=center,anchor=north] at (19,-2.2) {teme lo justo\\y enfrenta};
+  \node[text=zgris,align=center,anchor=north] at (35,-2.2) {no teme\\nada};
+  \draw[zverde,decorate,decoration={brace,amplitude=1.3mm},line width=.5pt] (9,9)--(29,9);
+  \node[text=zverde!80!black] at (19,13.5) {el punto medio};
+\end{tikzpicture}}{La valentía según el texto: un punto medio entre dos extremos, no uno de ellos.}
+
+\begin{ejemplo}{¿Qué es valentía para el autor?}
+Según el texto, ¿qué es la valentía? ¿En qué se diferencia de la temeridad?
+
+\solucion La definición está en el \renglon{val-def}: la disposición a enfrentar un peligro que vale la pena,
+\emph{sintiendo el miedo que corresponde}. La distinción viene enseguida (\renglon{val-dist}): el temerario no siente miedo
+ante nada, el cobarde huye de todo y el valiente está en medio (figura 5.2.2).
+
+Si una pregunta ofrece la opción «valiente es quien no siente miedo», hay que descartarla aunque coincida con el uso de
+todos los días: el texto la rechaza desde la primera línea. En un texto filosófico, \emph{la palabra significa lo que el
+autor dice que significa}. \fin
+\end{ejemplo}
+
+\tema{Ejemplo y analogía} Para hacer visible un concepto, el autor puede mostrar un caso o compararlo con otra cosa. Las
+dos estrategias se parecen, pero no hacen lo mismo.
+
+\begin{definicion}{Ejemplo y analogía}
+Un \textbf{ejemplo} es un caso del mismo concepto: una persona, una acción o una situación que lo cumple. Una
+\textbf{analogía} compara el concepto con algo de \emph{otro} campo que funciona de manera parecida, para que una relación
+conocida ilumine una que no lo es.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \node[draw=zverde,fill=zverde!12,line width=.45pt,minimum width=15mm,minimum height=6mm,text=ztinta] (c) at (8,20) {valentía};
+  \node[draw=zverde,fill=zverde!12,line width=.45pt,minimum width=15mm,minimum height=6mm,text=ztinta] (e) at (8,4) {la enfermera};
+  \draw[zverde,-{Stealth[length=1.4mm]},line width=.45pt] (c)--(e) node[midway,left,text=zverde!80!black] {caso};
+  \node[draw=zviol,fill=zviol!10,line width=.45pt,minimum width=12mm,minimum height=6mm,text=ztinta] (m) at (30,20) {miedo};
+  \node[draw=zviol,fill=zviol!10,line width=.45pt,minimum width=12mm,minimum height=6mm,text=ztinta] (d) at (30,4) {dolor};
+  \draw[zviol,{Stealth[length=1.4mm]}-{Stealth[length=1.4mm]},line width=.45pt,dashed] (m)--(d) node[midway,right,text=zviol] {como};
+\end{tikzpicture}}{El ejemplo baja del concepto a un caso suyo; la analogía salta a otro campo.}
+
+\begin{ejemplo}{La enfermera y el dolor}
+En el tercer párrafo hay un ejemplo y una analogía. ¿Cuál es cada uno y qué aporta?
+
+\solucion El ejemplo es la enfermera (\renglon{val-ej}): es un caso de valentía tal como el autor la definió, porque siente
+miedo y enfrenta un peligro que vale la pena. Muestra que la definición tiene casos reales. La analogía está en el
+\renglon{val-anal}: el miedo «es como» el dolor. El dolor no es un caso de miedo; pertenece a otro campo, el del cuerpo.
+Lo que se traslada es una \emph{relación}: así como el dolor protege al cuerpo avisando del daño, el miedo protege a la
+persona avisando del peligro.
+
+Pista para el examen: el ejemplo responde «¿hay casos de esto?»; la analogía responde «¿cómo funciona esto?». \fin
+\end{ejemplo}
+
+Toda analogía tiene un punto donde deja de valer. El dolor no se escoge y la valentía sí; si alguien llevara la comparación
+demasiado lejos, concluiría que la valentía tampoco depende de nosotros. Leer bien una analogía es ver \emph{qué} relación
+traslada y no pedirle más.
+
+\tema{Objetar y precisar} Una buena objeción no siempre tumba un concepto: a veces lo obliga a decir mejor lo que decía.
+El autor reconoce lo que la objeción tiene de razón y recorta su definición.
+
+\begin{ejemplo}{El ladrón que tiembla}
+¿Qué objeción recibe la definición de valentía y cómo cambia la definición después?
+
+\solucion La objeción está en el \renglon{val-obj}: según la definición, un ladrón que asalta un banco con miedo sería
+valiente, y eso suena mal. El autor no la descarta; dice que «es buena y obliga a precisar». La precisión del
+\renglon{val-prec} insiste en una parte de la definición que ya estaba (\renglon{val-def}): el peligro debe valer la pena.
+El ladrón queda afuera: es \emph{audaz}, no valiente.
+
+Observe qué cambió y qué no. La idea central sigue siendo la misma ---valentía no es ausencia de miedo---, pero ahora abarca
+menos casos. Eso es precisar: no cambiar de tesis, sino ajustar su alcance. \fin
+\end{ejemplo}
+
+\tema{La palabra que el autor redefine} A veces el autor toma una palabra común y le da un sentido suyo, distinto del de
+todos los días. Si el lector responde con el sentido habitual, se equivoca aunque «sepa» lo que significa la palabra.
+
+\begin{definicion}{Definición propia del autor}
+Una \textbf{definición propia} (o estipulativa) fija el sentido con el que el autor usará una palabra en su texto. Se
+anuncia con «entiendo por», «llamo», «en este texto, X significa». Las preguntas del tipo «para el autor, X significa…» se
+responden con esa definición, no con la del diccionario.
+\end{definicion}
+
+\begin{ejemplo}{Ocio no es pereza}
+Un ensayo dice: «No entiendo por \emph{ocio} el no hacer nada, sino el tiempo que uno dedica a lo que vale por sí mismo,
+y no por lo que produce». Según el autor, ¿cuál de estos es un caso de ocio? (a) Ver televisión toda la tarde sin ganas,
+por no tener otra cosa. (b) Aprender guitarra por gusto, sin pensar en tocar por plata. (c) Hacer horas extra para comprar
+un celular.
+
+\solucion Para el autor, el ocio no es descanso cualquiera: es dedicarse a algo que vale por sí mismo. La (b) lo cumple: se
+aprende guitarra por gusto. La (c) se hace por lo que produce, así que no es ocio. La (a) es la trampa: en el sentido de
+todos los días, ver televisión sin hacer nada es «ocio», pero el autor dice explícitamente que \emph{no} entiende por ocio
+«el no hacer nada». Respuesta: (b). \fin
+\end{ejemplo}
+
+La idea de este ensayo imaginario tiene una historia larga: los griegos llamaban \emph{scholé} al tiempo libre dedicado a
+pensar y aprender, y de esa palabra viene «escuela».
+
+\begin{procedimiento}{Cómo leer un concepto en un texto}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque las marcas de definición: «entiendo por», «llamo», «es decir», «no es… sino…».
+  \item Escriba la definición del autor con sus propias palabras y en una sola frase.
+  \item Busque las distinciones: con qué otra idea no quiere el autor que se confunda la suya.
+  \item Separe los ejemplos (casos del concepto) de las analogías (comparaciones con otro campo).
+  \item Si hay una objeción, mire si el autor abandona su idea o la precisa, y qué casos quedan afuera.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un ejemplo ilustra, pero no demuestra: un solo caso de enfermera valiente no prueba la definición. En cambio, un
+    solo contraejemplo sí puede obligar a cambiarla (sección 5.1).
+  \item Cuando un texto cita a un filósofo para apoyar una definición (como Aristóteles en el \renglon{val-arist}), la cita
+    no reemplaza las razones; muestra que la idea tiene antecedentes.
+  \item En las preguntas de vocabulario de un texto filosófico, desconfíe de la opción que da el sentido más común de la
+    palabra: suele ser la trampa.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Según «Valiente no es el que no tiene miedo», ¿cuál de estas personas es valiente?
+\par\vspace{2mm}
+\opc{A}{Un joven que se lanza a un río crecido, sin miedo alguno, para ganar una apuesta.}
+\opc{B}{Una vecina que, con miedo, declara ante un juez lo que vio para que no condenen a un inocente.}
+\opc{C}{Un conductor que nunca maneja de noche porque le asusta.}
+\opc{D}{Un asaltante que entra a una joyería temblando de miedo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Siente miedo y enfrenta un peligro que vale la pena: cumple la definición del
+  \renglon{val-def}.}
+\trampa{zcoral}{\textbf{A} es temeridad: no siente miedo y el peligro no vale la pena. Es la trampa del sentido común.}
+\trampa{zcoral}{\textbf{C} evita un peligro; el texto no dice que sea cobardía en general, pero tampoco es valentía.}
+\trampa{zcoral}{\textbf{D} es el caso de la objeción: el autor lo llama audaz, no valiente (\renglon{val-prec}).}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga si la definición es demasiado amplia, demasiado estrecha o las dos cosas, y dé un caso que lo muestre.}
+\begin{probs}
+  \item «Un mueble es un objeto de madera que hay dentro de una casa.» \res{Las dos: una cuchara de palo entra y no es mueble; una silla de plástico es mueble y queda afuera.}
+  \item «Un deporte es un juego que se juega con balón.» \res{Demasiado estrecha: la natación y el atletismo son deportes sin balón (y también amplia: un niño que patea un balón contra la pared no practica un deporte).}
+  \item «Mentir es decir algo falso.» \res{Demasiado amplia: quien se equivoca de buena fe dice algo falso y no miente; mentir exige querer engañar.}
+  \item «Un libro es un conjunto de hojas impresas y cosidas.» \res{Las dos: un cuaderno de facturas entra y no es libro; un libro electrónico queda afuera.}
+\end{probs}
+\grupo{En los problemas 5 y 6 diga si la oración es un ejemplo o una analogía.}
+\begin{probs}
+  \item Idea: «La paciencia da frutos». Oración: «Mi abuela esperó diez años a que su naranjo diera la primera cosecha». \res{Ejemplo: es un caso de paciencia.}
+  \item Idea: «La confianza tarda en construirse y se rompe rápido». Oración: «Es como un muro de ladrillo: se levanta de a uno y se cae de un golpe». \res{Analogía: compara la confianza con un muro.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Estar a solas}{Texto original}
+Decimos «estoy solo» en situaciones que se parecen poco. Lo dice quien camina por el monte un domingo, contento de no oír a
+nadie, y lo dice quien llora en una fiesta llena de gente. La palabra es la misma; la experiencia, casi opuesta.
+\linelabel{sol-sep}Conviene separarlas.
+
+\linelabel{sol-def1}Llamaré \emph{estar a solas} a la situación de quien no tiene compañía y no la echa de menos. En ella uno
+conversa consigo mismo: repasa el día, discute una idea, se hace preguntas. \linelabel{sol-def2}Llamaré \emph{soledad}, en
+cambio, a sentirse abandonado, haya o no gente alrededor. \linelabel{sol-comp}La primera es una forma de compañía; la
+segunda, su ausencia. \linelabel{sol-ej}El campesino que deshierba su parcela en silencio toda la mañana y vuelve a casa con
+una idea nueva estuvo a solas, no en soledad.
+
+\linelabel{sol-arendt}La pensadora Hannah Arendt hizo una distinción parecida. Para ella, quien está a solas es, en cierto
+modo, dos: el que habla y el que escucha por dentro. En la soledad, en cambio, ni siquiera uno mismo hace compañía.
+\linelabel{sol-anal}Es como la diferencia entre un cuarto en silencio y un cuarto vacío: en el primero, alguien escucha.
+
+\linelabel{sol-obj}Alguien dirá que todo esto es un juego de palabras, porque las dos situaciones duelen a veces. Es
+cierto: estar a solas mucho tiempo puede volverse soledad. \linelabel{sol-prec}Por eso preciso: no distingo dos lugares,
+sino dos relaciones con uno mismo. Lo que cambia no es cuánta gente hay, sino si uno se tiene a sí mismo.
+
+\linelabel{sol-cierre}Si esto es cierto, el remedio de la soledad no siempre es más gente. A veces es aprender a estar a
+solas.
+\end{lectura}
+
+\begin{lectura}{Tolerar no es aplaudir}{Texto original}
+\linelabel{tol-comun}Se repite que una persona tolerante es la que acepta todo. Si fuera así, la tolerancia sería la virtud
+más fácil del mundo: bastaría con no tener opiniones.
+
+\linelabel{tol-def}Entiendo por tolerar algo más exigente: soportar, sin impedirlo, lo que uno desaprueba.
+\linelabel{tol-dos}Para tolerar hacen falta dos cosas a la vez: estar en desacuerdo y, aun así, no usar la fuerza para
+callar al otro. \linelabel{tol-indif}Quien no desaprueba nada no tolera; simplemente le da igual.
+
+\linelabel{tol-ej}Un hincha que detesta al equipo rival y aun así respeta que su vecino cuelgue la bandera de ese equipo en
+la ventana, tolera: no aplaude la bandera, la soporta. \linelabel{tol-locke}En 1689 el filósofo inglés John Locke defendió,
+en su \emph{Carta sobre la tolerancia}, que el Estado no debía obligar a nadie a cambiar de religión, porque la fe no se
+impone por la fuerza: se cree o no se cree.
+
+\linelabel{tol-obj}¿Hay que tolerar, entonces, al que golpea a otro porque piensa distinto? No.
+\linelabel{tol-prec}Preciso: se tolera lo que uno desaprueba siempre que no dañe a otros. El daño no es una opinión que se
+desaprueba, sino un límite.
+
+\linelabel{tol-cierre}Así entendida, la tolerancia no pide que dejemos de juzgar. Pide algo más difícil: juzgar sin
+aplastar.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 7 a 10 use «Estar a solas».}
+\begin{probs}
+  \item ¿Qué distinción propone el autor y en qué renglones define cada término?
+    \res{Entre estar a solas (no tener compañía sin echarla de menos, \renglon{sol-def1}) y soledad (sentirse abandonado, \renglon{sol-def2}).}
+  \item Según el texto, la persona que llora en una fiesta llena de gente, ¿está a solas o en soledad? Justifique.
+  \item ¿Qué es la comparación del cuarto en silencio y el cuarto vacío: un ejemplo o una analogía? ¿Qué relación traslada?
+    \res{Una analogía: así como en un cuarto en silencio alguien escucha, al estar a solas uno se hace compañía; en el vacío, y en la soledad, nadie.}
+  \item ¿Qué cambia en la idea del autor después de la objeción del cuarto párrafo?
+\end{probs}
+\grupo{En los problemas 11 y 12 use «Tolerar no es aplaudir».}
+\begin{probs}
+  \item ¿Qué dos condiciones exige el autor para que haya tolerancia? Cite el renglón. \res{Estar en desacuerdo y no usar la fuerza para callar al otro (\renglon{tol-dos}).}
+  \item ¿Qué diferencia hay, según el texto, entre tolerar y que algo le dé igual a uno?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Según «Estar a solas», es un caso de soledad
+    \abcd{un joven ignorado en su casa llena}{una lectora feliz en la biblioteca}{un montañista que goza del silencio}{el campesino de la parcela}
+    \res{A. Se siente abandonado aunque haya gente: es la definición del \renglon{sol-def2}.}
+  \item En «Estar a solas», la mención de Hannah Arendt sirve para
+    \abcd{probar que la distinción es obligatoria}{mostrar que la idea del autor tiene un antecedente}{refutar al autor}{contar la vida de Arendt}
+  \item Para el autor de «Tolerar no es aplaudir», tolerar significa
+    \abcd{aceptar todo sin opinar}{soportar sin impedirlo lo que se desaprueba}{aplaudir las ideas del otro}{no interesarse por lo que hacen los demás}
+    \res{B. \renglon{tol-def}. A es la idea común que el autor rechaza en el primer párrafo.}
+  \item En «Tolerar no es aplaudir», la pregunta sobre quien golpea a otro (\renglon{tol-obj}) es
+    \abcd{una analogía}{un ejemplo de tolerancia}{una objeción que lleva a precisar la definición}{la tesis del texto}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Proponga una definición de \emph{amistad} que no sea demasiado amplia ni demasiado estrecha y pruébela con dos casos. \res{Respuesta abierta. Por ejemplo: «relación de afecto y confianza mutuos que se elige libremente»; deja afuera al compañero de trabajo indiferente y adentro a la amiga que vive lejos.}
+  \item ¿Puede alguien tolerar algo que le gusta? Responda con la definición de «Tolerar no es aplaudir».
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Es filosófica la pregunta «¿Cuánto mide el río Magdalena?»? ¿Y «¿Qué le debemos a las generaciones futuras?»? \resp{La primera se averigua con un dato; la segunda es filosófica: ningún dato dice qué es un deber.}
+  \item ¿Qué diferencia hay entre un experimento mental y un ejemplo? \resp{El experimento mental es un caso imaginado para poner a prueba una idea; el ejemplo es un caso real que la ilustra.}
+  \item «Todos los inventos importantes los hicieron científicos». Dé un contraejemplo. \resp{Por ejemplo, la rueda o la agricultura, que no inventó ningún científico; basta un caso.}
+  \item ¿Por qué un solo caso contrario no tumba la afirmación «la mayoría de los estudiantes prefiere el descanso largo»? \resp{Porque ella misma admite excepciones; haría falta contar casos.}
+  \item En un texto aparece: «Hay quien sostiene que la felicidad es tener lo que uno desea. Pero quien lo tiene todo y sigue inquieto la desmiente». ¿Es tesis del autor la primera oración? \resp{No: la expone para tumbarla con un contraejemplo.}
+  \item Nombre la estrategia: «Imaginemos un pueblo donde nadie pudiera mentir. ¿Sería más justo, o solo más cruel?». \resp{Experimento mental.}
+  \item Nombre la estrategia: «Una ley injusta es como un mapa equivocado: quien la sigue fielmente llega al lugar que no era». \resp{Analogía.}
+  \item ¿Es amplia, estrecha o las dos cosas la definición «un artista es quien vive de su arte»? \resp{Las dos: deja afuera al pintor que nunca vendió un cuadro y deja entrar a quien vende copias sin crear nada.}
+  \item En «La prueba del despierto», ¿cuál es la tesis del autor? \resp{Que no poder probar que se está despierto muestra que saber no es lo mismo que sentirse seguro (\renglon{sue-tesis}).}
+  \item En «La habitación de los mensajes», ¿qué estrategia usa Searle y qué idea pone a prueba? \resp{Un experimento mental (el cuarto con el manual) contra la idea de que responder como una persona basta para entender.}
+  \item En «Valiente no es el que no tiene miedo», ¿qué distingue al valiente del temerario? \resp{El valiente siente el miedo que corresponde y enfrenta un peligro que vale la pena; el temerario no siente miedo ante nada.}
+  \item ¿Qué significa «precisar» una idea después de una objeción? \resp{Mantener la idea central pero recortar su alcance para dejar afuera los casos que la objeción mostró.}
+  \item Un autor escribe: «Llamo pobreza no a tener poco, sino a no poder participar en la vida de la comunidad». Para él, ¿es pobre un monje que vive con poco y participa en todo? \resp{No: según su definición, la pobreza es no poder participar, y el monje participa.}
+  \item En «Tolerar no es aplaudir», ¿qué función cumple la referencia a Locke? \resp{Muestra un antecedente histórico de la idea: la fe no se impone por la fuerza, así que el Estado debe tolerar religiones distintas.}
+  \item ¿Por qué, en una pregunta del tipo «para el autor, X significa…», suele ser trampa la opción con el sentido más común de la palabra? \resp{Porque el autor puede haber definido la palabra con un sentido propio, y la respuesta debe usar esa definición.}
+\end{probs}
+\end{problemas}

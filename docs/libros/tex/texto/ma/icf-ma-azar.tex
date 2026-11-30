@@ -1,0 +1,1139 @@
+% Capítulo «Conteo y probabilidad» (mundo icf-ma-azar de la app). Libro 1, Matemáticas, capítulo 3.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Conteo y\\probabilidad}{%
+  \lista{3.1}{Sumar o multiplicar casos}
+  \lista{3.2}{Permutaciones y combinaciones}
+  \lista{3.3}{Probabilidad simple}
+  \lista{3.4}{Tablas y eventos dependientes}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \coordinate (R) at (0,21);
+    \foreach \a/\y in {1/37,2/21,3/5}{%
+      \draw[zazul,line width=.5pt] (R)--(14,\y); \fill[zazul] (14,\y) circle (.8);
+      \foreach \b/\d in {1/5,2/-5}{\draw[zverde,line width=.45pt] (14,\y)--(28,\y+\d); \fill[zverde] (28,\y+\d) circle (.65);}}
+    \fill[znoche] (R) circle (1);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=north] at (14,-1) {$3 \times 2 = 6$};
+    \begin{scope}[shift={(38,0)}]
+      \foreach \i in {1,...,6}{\foreach \j in {1,...,6}{%
+        \pgfmathtruncatemacro{\s}{\i+\j}
+        \ifnum\s=7 \fill[zcoral!35] (\i*6.5-6.5,42-\j*6.5) rectangle ++(6.1,6.1); \else \fill[zhielo!35] (\i*6.5-6.5,42-\j*6.5) rectangle ++(6.1,6.1); \fi
+        \node[font=\zsf\tiny,text=ztinta] at (\i*6.5-3.45,45.05-\j*6.5) {\s};}}
+      \node[font=\zsf\scriptsize,text=zcoral,anchor=north] at (19.5,-1) {suma 7: $\frac{6}{36}$};
+    \end{scope}
+  \end{tikzpicture}}{%
+  ¿Cuántas placas de carro distintas se pueden fabricar? ¿De cuántas maneras se puede escoger un comité? ¿Qué tan probable
+  es ganar una rifa, o que una prueba médica acierte? Todas estas preguntas empiezan igual: hay que \emph{contar} casos, y
+  contarlos sin escribirlos uno por uno, porque a menudo son miles o millones.
+
+  En la primera mitad del capítulo aprenderás a contar: cuándo se multiplica y cuándo se suma, cómo no contar dos veces lo
+  mismo, cuándo importa el orden y cómo se cuentan los grupos en los que no importa. En la segunda mitad usarás esos conteos
+  para medir el azar: la probabilidad como casos favorables entre casos posibles, el evento contrario, las tablas de doble
+  entrada, la probabilidad condicional y los eventos que dependen unos de otros.
+
+  En el examen estas preguntas casi nunca exigen fórmulas complicadas. Exigen decidir bien: ¿es una sola elección o varias
+  seguidas?, ¿importa el orden?, ¿entre quiénes se escoge?, ¿se devuelve lo que se sacó? Cada sección termina con las trampas
+  que el examen usa para medir esas decisiones.}
+
+% =====================================================================
+\seccion{Sumar o multiplicar casos}
+\begin{entrada}
+\begin{repaso}
+  \item Multiplicar varios números y calcular potencias: $26^3 = 17\,576$.
+  \item Leer una tabla de doble entrada (sección 1.1).
+  \item Conjuntos: unión, intersección y diagramas de Venn.
+\end{repaso}
+\introduccion Imagine que las placas de los carros de un país llevan tres letras seguidas de tres dígitos, y que se pueden
+usar las $26$ letras del alfabeto y repetir letras y dígitos. ¿Cuántas placas distintas hay? ¿Alcanzan para un país con
+veinte millones de carros? Escribirlas todas tomaría años. Esta sección enseña a responder en una línea:
+\begin{center}\itshape ¿Cómo se cuentan los casos sin escribirlos todos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.1 de Matemáticas. En la app marcas casillas de una rejilla, mueves ramas de un árbol y cruzas barras; aquí
+están los principios de conteo con su nombre, los casos con restricciones y el truco del complemento.}
+
+\tema{Contar con un árbol} Cuando una situación se arma con varias decisiones, cada una con sus opciones, se puede dibujar un
+\textbf{diagrama de árbol}: de la raíz sale una rama por cada opción de la primera decisión, de cada una de esas sale una rama
+por cada opción de la segunda, y así sucesivamente. Cada camino de la raíz a una hoja es un caso.
+
+\Needspace{34mm}\begin{ejemplo}{Los uniformes del torneo}
+Un equipo puede escoger la camiseta roja, blanca o azul, y la pantaloneta negra o blanca. ¿Cuántos uniformes distintos puede
+formar?
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \coordinate (R) at (0,14);
+  \foreach \c/\y/\col in {R/26/zcoral,B/14/zgris,A/2/zazul}{%
+    \draw[\col,line width=.5pt] (R)--(12,\y); \node[font=\zsf\tiny\bfseries,text=\col,fill=white,inner sep=1pt] at (12,\y) {\c};
+    \foreach \p/\d in {N/2.6,B/-2.6}{\draw[ztinta!60,line width=.4pt] (13.5,\y)--(24,\y+\d);
+      \node[font=\zsf\tiny,text=ztinta,anchor=west] at (24,\y+\d) {\p\quad\c\p};}}
+  \fill[znoche] (R) circle (.8);
+  \node[font=\zsf\tiny,text=zgris] at (12,32) {camiseta};
+  \node[font=\zsf\tiny,text=zgris] at (27,32) {pantaloneta};
+\end{tikzpicture}}{Árbol de los uniformes: 3 ramas y, de cada una, 2 más. Hay $3 \times 2 = 6$ hojas.}
+\solucion En el árbol de la figura 3.1.1, de la raíz salen $3$ ramas (las camisetas) y de cada una salen $2$ (las
+pantalonetas). Hay $3 \cdot 2 = 6$ caminos: RN, RB, BN, BB, AN y AB. No hace falta dibujar el árbol completo para saberlo:
+cada camiseta se combina con cada pantaloneta. \fin
+\end{ejemplo}
+
+\tema{El principio de multiplicación} El árbol muestra por qué los casos se multiplican: cada opción de la primera decisión
+se abre en todas las opciones de la segunda.
+
+\begin{propiedad}{Principio de multiplicación}
+Si una tarea se hace en $k$ pasos seguidos, y el primer paso se puede hacer de $n_1$ maneras, el segundo de $n_2$ maneras
+(sin importar qué se hizo en el primero), y así hasta el último, que se puede hacer de $n_k$ maneras, entonces la tarea
+completa se puede hacer de
+\[ n_1 \cdot n_2 \cdots n_k \]
+maneras. Se usa cuando hay que hacer una cosa \emph{y además} otra.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Las placas}
+Resuelva la pregunta de la introducción: tres letras (de $26$) y tres dígitos (de $0$ a $9$), que se pueden repetir.
+
+\solucion Hay seis casillas y en cada una se toma una decisión: $26$ opciones en cada letra y $10$ en cada dígito. Por el
+principio de multiplicación,
+\[ 26 \cdot 26 \cdot 26 \cdot 10 \cdot 10 \cdot 10 = 26^3 \cdot 10^3 = 17\,576 \cdot 1\,000 = 17\,576\,000 \text{ placas.} \]
+No alcanzan para veinte millones de carros: harían falta más casillas o más símbolos. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\n/\t in {0/9/no puede\\ser 0,13/9/distinta de\\la primera,26/8/distinta de\\las dos}{%
+    \fill[zazul!12] (\x,0) rectangle ++(10,9); \draw[zazul,line width=.5pt] (\x,0) rectangle ++(10,9);
+    \node[font=\zsf\small\bfseries,text=znoche] at (\x+5,4.5) {\n};
+    \node[font=\zsf\tiny,text=zgris,align=center,anchor=north] at (\x+5,-1) {\t};}
+  \node[font=\zsf\small,text=zgris] at (11.5,4.5) {$\times$}; \node[font=\zsf\small,text=zgris] at (24.5,4.5) {$\times$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (5,9.5) {primero esta};
+\end{tikzpicture}}{Números de tres cifras distintas. Se llena primero la casilla con más restricciones.}
+
+\tema{Casillas con restricciones} Cuando algunas casillas tienen condiciones, se cuentan las opciones de cada casilla
+\emph{en el momento de llenarla}. Conviene empezar por la casilla más exigente.
+
+\Needspace{34mm}\begin{ejemplo}{Números de tres cifras distintas}
+¿Cuántos números de tres cifras tienen sus tres cifras distintas?
+
+\solucion La primera cifra no puede ser $0$ (si no, el número tendría dos cifras): hay $9$ opciones. La segunda puede ser
+cualquier dígito menos el que ya se usó: también $9$ (ahora el $0$ sí sirve). La tercera, cualquiera menos los dos usados:
+$8$. En total, $9 \cdot 9 \cdot 8 = 648$ números (figura 3.1.2). Si se empieza por la última casilla («$10$ opciones») se llega a
+un enredo, porque las opciones de la primera dependerían de si ya se usó el $0$. \fin
+\end{ejemplo}
+
+\tema{El principio de suma} No siempre se hacen varias cosas. A veces se escoge \emph{una sola} entre varios grupos que no
+tienen nada en común; entonces los casos se suman.
+
+\begin{propiedad}{Principio de suma}
+Si una elección se puede hacer de $n_1$ maneras de un tipo o de $n_2$ maneras de otro tipo, y ninguna manera es de los dos
+tipos a la vez, entonces la elección se puede hacer de $n_1 + n_2$ maneras. Se usa cuando se hace una cosa \emph{o} la otra.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{De Bogotá a Cartagena}
+Para viajar de Bogotá a Cartagena hay $4$ vuelos directos. También se puede volar de Bogotá a Medellín ($3$ vuelos) y
+seguir de Medellín a Cartagena ($5$ vuelos). ¿De cuántas maneras se puede hacer el viaje?
+
+\solucion Hay dos tipos de viaje que no se mezclan. Por Medellín se hacen dos tramos seguidos: $3 \cdot 5 = 15$ maneras
+(principio de multiplicación). Directo hay $4$. Como se viaja de un modo \emph{o} del otro, se suman: $15 + 4 = 19$ maneras.
+Las dos reglas aparecen en el mismo problema: tramos seguidos se multiplican; caminos alternativos se suman. \fin
+\end{ejemplo}
+
+\tema{Lo que se cuenta dos veces} El principio de suma exige que los grupos no compartan elementos. Si los comparten, al
+sumar se cuentan dos veces los que están en ambos, y hay que quitarlos una vez.
+
+\begin{propiedad}{Principio de inclusión y exclusión}
+Para dos conjuntos finitos $A$ y $B$, el número de elementos que están en $A$ o en $B$ (o en los dos) es
+\[ n(A \cup B) = n(A) + n(B) - n(A \cap B) . \]
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zlinea,line width=.5pt] (-20,-13) rectangle (20,13);
+  \fill[zazul!18] (-6,0) circle (10); \fill[zcoral!18] (6,0) circle (10);
+  \begin{scope}\clip (-6,0) circle (10); \fill[zviol!30] (6,0) circle (10);\end{scope}
+  \draw[zazul,line width=.6pt] (-6,0) circle (10); \draw[zcoral,line width=.6pt] (6,0) circle (10);
+  \node[font=\zsf\scriptsize,text=znoche] at (-10,0) {30}; \node[font=\zsf\scriptsize,text=znoche] at (0,0) {15};
+  \node[font=\zsf\scriptsize,text=znoche] at (10,0) {23}; \node[font=\zsf\scriptsize,text=zgris] at (16,-10.5) {22};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (-9,10) {fútbol 45}; \node[font=\zsf\tiny,text=zcoral,anchor=south] at (9,10) {voleibol 38};
+\end{tikzpicture}}{Los 15 que juegan los dos deportes están en la intersección; si se suma $45 + 38$, se cuentan dos veces.}
+
+\Needspace{34mm}\begin{ejemplo}{Dos deportes}
+En un grupo de $90$ estudiantes, $45$ juegan fútbol, $38$ juegan voleibol y $15$ juegan los dos. ¿Cuántos juegan alguno de
+los dos deportes? ¿Cuántos no juegan ninguno?
+
+\solucion Por la propiedad 3.1.3, juegan alguno $45 + 38 - 15 = 68$ estudiantes; no juegan ninguno $90 - 68 = 22$. El
+diagrama de Venn de la figura 3.1.3 reparte a los $90$ en cuatro zonas sin repetir a nadie: solo fútbol $45 - 15 = 30$, los
+dos $15$, solo voleibol $38 - 15 = 23$, ninguno $22$. Compruebe: $30 + 15 + 23 + 22 = 90$. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Múltiplos de 2 o de 5}
+¿Cuántos números del $1$ al $100$ son múltiplos de $2$ o de $5$?
+
+\solucion Múltiplos de $2$ hay $50$ y múltiplos de $5$ hay $20$. Los que son de los dos son los múltiplos de $10$: $10$. Por
+inclusión y exclusión, $50 + 20 - 10 = 60$ números. \fin
+\end{ejemplo}
+
+\tema{Al menos uno} Cuando la pregunta dice «al menos uno», contar directamente obliga a separar muchos casos: exactamente
+uno, exactamente dos\ldots{} Casi siempre es más fácil contar \emph{todos} los casos y quitar los que no sirven.
+
+\begin{propiedad}{Conteo por complemento}
+Número de casos con \emph{al menos uno} $=$ número total de casos $-$ número de casos con \emph{ninguno}.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Códigos con un siete}
+Un código tiene $4$ dígitos, que se pueden repetir (por ejemplo, $0\,7\,7\,3$). ¿Cuántos códigos tienen al menos un $7$?
+
+\solucion En total hay $10^4 = 10\,000$ códigos. Los que no tienen ningún $7$ tienen $9$ opciones en cada casilla:
+$9^4 = 6\,561$. Por la propiedad 3.1.4, los que tienen al menos un $7$ son
+\[ 10\,000 - 6\,561 = 3\,439 . \]
+Contarlo de frente exigiría sumar los códigos con exactamente uno, dos, tres y cuatro sietes, cuatro cuentas distintas que
+dan el mismo total. \fin
+\end{ejemplo}
+
+\tema{Prender o apagar: subconjuntos} Un caso especial del principio de multiplicación aparece cuando cada elemento tiene
+solo dos opciones: estar o no estar. Con $n$ elementos hay $2 \cdot 2 \cdots 2 = 2^n$ casos.
+
+\Needspace{34mm}\begin{ejemplo}{Las pizzas de la casa}
+Una pizzería ofrece una base de queso y $6$ ingredientes adicionales, cada uno de los cuales se puede poner o no. ¿Cuántas
+pizzas distintas se pueden pedir? ¿Cuántas llevan al menos un ingrediente adicional?
+
+\solucion Cada ingrediente es una decisión con $2$ opciones: $2^6 = 64$ pizzas, contando la que no lleva ningún adicional. Las
+que llevan al menos uno son $64 - 1 = 63$. En lenguaje de conjuntos, un conjunto de $n$ elementos tiene $2^n$ subconjuntos,
+incluidos el vacío y el conjunto completo. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{¿Sumar o multiplicar?}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Pregúntese cuántas decisiones hay que tomar para armar \emph{un} caso.
+  \item Si son varias decisiones seguidas (esto \emph{y} aquello), multiplique las opciones de cada una.
+  \item Si es una sola elección entre grupos separados (esto \emph{o} aquello), sume.
+  \item Si los grupos comparten elementos, reste los que están en los dos.
+  \item Si la pregunta dice «al menos uno», cuente todo y quite los casos con ninguno.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las palabras «y» y «o» ayudan, pero no bastan: «se viste con una camiseta o con otra y con una pantaloneta» mezcla las
+    dos. Decide la estructura: cuántas decisiones forman un caso.
+  \item En el principio de multiplicación lo que no puede cambiar es el \emph{número} de opciones de cada paso, aunque las
+    opciones concretas sí cambien (en el ejemplo 3, la segunda cifra tiene $9$ opciones, sean cuales sean).
+  \item Para tres conjuntos, $n(A \cup B \cup C) = n(A) + n(B) + n(C) - n(A \cap B) - n(A \cap C) - n(B \cap C) +
+    n(A \cap B \cap C)$. En el examen suele bastar con dibujar el diagrama de Venn y llenarlo desde el centro.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una contraseña está formada por dos letras (de un alfabeto de $26$, que se pueden repetir) seguidas de dos dígitos
+\emph{distintos}. ¿Cuántas contraseñas se pueden formar?
+\par\vspace{2mm}
+\opc{A}{$67\,600$}\quad\opc{B}{$58\,500$}\quad\opc{C}{$60\,840$}\quad\opc{D}{$71$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} $26 \cdot 26$ para las letras y $10 \cdot 9$ para los dígitos, porque el segundo no
+  puede repetir el primero: $676 \cdot 90 = 60\,840$.}
+\trampa{zcoral}{\textbf{A} deja repetir también los dígitos: $26^2 \cdot 10^2$.}
+\trampa{zcoral}{\textbf{B} prohíbe repetir las letras ($26 \cdot 25$), cosa que el enunciado sí permite.}
+\trampa{zcoral}{\textbf{D} suma las opciones de las casillas ($26 + 26 + 10 + 9$); son decisiones seguidas y se multiplican.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 decida si se suma o se multiplica, y cuente.}
+\begin{probs}
+  \item Con $5$ camisas y $4$ pantalones, ¿cuántas combinaciones de camisa y pantalón hay? \res{$5 \cdot 4 = 20$.}
+  \item Hay $7$ novelas y $5$ libros de cuentos. ¿De cuántas maneras se puede escoger un solo libro? \res{$7 + 5 = 12$.}
+  \item Un menú tiene $3$ sopas, $4$ platos fuertes y $2$ postres. ¿Cuántos almuerzos de sopa, plato y postre hay? \res{$3 \cdot 4 \cdot 2 = 24$.}
+  \item ¿Cuántos resultados hay al lanzar una moneda y un dado? \res{$2 \cdot 6 = 12$.}
+  \item Las placas de moto llevan tres letras, dos dígitos y una letra. Con $26$ letras y repitiendo, ¿cuántas hay? \res{$26^4 \cdot 10^2 = 45\,697\,600$.}
+  \item ¿Cuántos resultados hay al lanzar tres dados? \res{$6^3 = 216$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 tenga en cuenta las restricciones.}
+\begin{probs}
+  \item ¿Cuántos números de tres cifras hay? \res{$9 \cdot 10 \cdot 10 = 900$.}
+  \item ¿Cuántos números de cuatro cifras tienen todas sus cifras distintas? \res{$9 \cdot 9 \cdot 8 \cdot 7 = 4\,536$.}
+  \item ¿Cuántos números de tres cifras son impares? \res{$9 \cdot 10 \cdot 5 = 450$.}
+  \item ¿Cuántos números de tres cifras no tienen ningún $5$? \res{$8 \cdot 9 \cdot 9 = 648$.}
+  \item ¿Cuántas claves de tres letras (de $26$, repitiendo) tienen al menos una vocal? \res{$26^3 - 21^3 = 17\,576 - 9\,261 = 8\,315$.}
+  \item ¿De cuántas maneras se puede responder un cuestionario de $5$ preguntas de verdadero o falso, sin dejar ninguna en blanco? \res{$2^5 = 32$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use inclusión y exclusión.}
+\begin{probs}
+  \item De $60$ personas, $35$ tienen perro, $28$ tienen gato y $10$ tienen los dos. ¿Cuántas no tienen ninguno? \res{$60 - (35 + 28 - 10) = 7$.}
+  \item ¿Cuántos números del $1$ al $60$ son múltiplos de $3$ o de $4$? \res{$20 + 15 - 5 = 30$.}
+  \item En un curso de $50$, todos ven al menos una de dos materias optativas: $32$ ven arte y $27$ ven música. ¿Cuántos ven las dos? \res{$32 + 27 - 50 = 9$.}
+  \item De $200$ clientes, $120$ pagan a veces con tarjeta, $90$ a veces en efectivo y $30$ de las dos formas. ¿Cuántos no usan ninguna de las dos? \res{Alguna: $180$; ninguna: $20$.}
+  \item ¿Cuántos números del $1$ al $100$ no son múltiplos ni de $2$ ni de $3$? \res{$100 - (50 + 33 - 16) = 33$.}
+  \item De $40$ personas, $25$ leen la prensa, $18$ ven noticieros y $6$ no hacen ninguna de las dos cosas. ¿Cuántas hacen las dos? \res{Alguna: $34$; las dos: $25 + 18 - 34 = 9$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un concurso tiene $4$ preguntas con $3$ opciones cada una. ¿De cuántas maneras se pueden marcar las respuestas? \res{$3^4 = 81$.}
+  \item Una hamburguesería ofrece $8$ adiciones que se pueden poner o no. ¿Cuántas hamburguesas llevan al menos una adición? \res{$2^8 - 1 = 255$.}
+  \item Un carro se vende en $6$ colores, con $2$ motores y $3$ tapicerías. ¿Cuántas versiones hay? \res{$6 \cdot 2 \cdot 3 = 36$.}
+  \item De Medellín a Bogotá hay $5$ vuelos directos; también se puede ir en bus a Pereira ($3$ empresas) y volar de Pereira a Bogotá ($4$ vuelos). ¿De cuántas maneras se puede viajar? \res{$5 + 3 \cdot 4 = 17$.}
+  \item ¿Cuántos números de dos cifras tienen al menos una cifra igual a $9$? \res{$90 - 8 \cdot 9 = 18$.}
+  \item Un candado tiene tres ruedas con las letras de la A a la F. ¿Cuántas claves hay sin letras repetidas? \res{$6 \cdot 5 \cdot 4 = 120$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una juguería ofrece $6$ frutas, en agua o en leche, y en $3$ tamaños. Los jugos distintos de una sola fruta son
+    \abcd{$11$}{$36$}{$18$}{$30$}
+    \res{B. $6 \cdot 2 \cdot 3 = 36$. (A suma las opciones.)}
+  \item De $80$ empleados, $50$ hablan inglés, $24$ portugués y $12$ los dos idiomas. Los que no hablan ninguno de los dos son
+    \abcd{$18$}{$6$}{$12$}{$26$}
+    \res{A. Alguno: $50 + 24 - 12 = 62$; ninguno: $80 - 62 = 18$. (B olvida sumar los $12$ que se restaron dos veces.)}
+  \item Las placas de un tipo de remolque llevan $3$ dígitos seguidos de $2$ letras (de $26$), con repetición. El número de placas es
+    \abcd{$10^3 \cdot 26^2$}{$3 \cdot 10 + 2 \cdot 26$}{$10 \cdot 9 \cdot 8 \cdot 26 \cdot 25$}{$10^3 + 26^2$}
+    \res{A. Cinco decisiones seguidas, con repetición: se multiplican.}
+  \item El número de resultados posibles al lanzar $4$ monedas es
+    \abcd{$8$}{$16$}{$4$}{$32$}
+    \res{B. $2^4 = 16$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué conviene empezar por la casilla con más restricciones? \res{Porque así cada casilla siguiente tiene un número fijo de opciones; si se empieza por otra, las opciones de la difícil dependen de lo que ya se escogió.}
+  \item Explique por qué un conjunto de $n$ elementos tiene $2^n$ subconjuntos. \res{Para armar un subconjunto se decide, elemento por elemento, si entra o no: $n$ decisiones de $2$ opciones.}
+  \item Si al calcular $n(A \cup B)$ se olvida restar $n(A \cap B)$, ¿el resultado queda mayor o menor que el verdadero? \res{Mayor, o igual si $A$ y $B$ no tienen elementos comunes: los de la intersección se cuentan dos veces.}
+  \item ¿Alcanzan las placas de tres letras y tres dígitos para $20$ millones de carros? ¿Y si se agregara una letra? \res{No: son $17\,576\,000$. Con cuatro letras serían $26^4 \cdot 10^3 = 456\,976\,000$, que sí alcanzan.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Permutaciones y combinaciones}
+\begin{entrada}
+\begin{repaso}
+  \item Principio de multiplicación (sección 3.1).
+  \item Simplificar fracciones: $\frac{12 \cdot 11 \cdot 10}{3 \cdot 2 \cdot 1} = 220$.
+\end{repaso}
+\introduccion En una liga de fútbol de $20$ equipos, cada equipo juega contra todos los demás dos veces: una de local y otra
+de visitante. ¿Cuántos partidos tiene el torneo? ¿Y si se jugara una sola vuelta? La diferencia entre las dos preguntas es la
+idea central de esta sección: en la primera importa quién es local, en la segunda no. Antes de contar hay que responder:
+\begin{center}\itshape ¿Importa el orden?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.2 de Matemáticas. En la app llenas puestos de un podio, amarras bloques y divides entre los órdenes de un
+grupo; aquí están el factorial, las fórmulas de permutaciones y combinaciones y los casos con condiciones.}
+
+\tema{Ordenar en fila} Cuando se ponen objetos distintos en fila, cada puesto se llena con uno de los que quedan: el primero
+tiene todas las opciones y cada puesto siguiente tiene una menos.
+
+\begin{definicion}{Factorial}
+Para un número natural $n \geq 1$, el \textbf{factorial} de $n$ es el producto
+\[ n! = n \cdot (n-1) \cdot (n-2) \cdots 2 \cdot 1 . \]
+Por convención, $0! = 1$. El número de maneras de ordenar $n$ objetos distintos en fila es $n!$.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{El factorial crece muy rápido}
+(a) ¿De cuántas maneras se pueden sentar $6$ personas en una fila de $6$ sillas? (b) ¿Y $10$ personas en $10$ sillas?
+(c) Calcule $\dfrac{8!}{6!}$ sin calcular los factoriales.
+
+\solucion (a) $6! = 6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$. (b) $10! = 3\,628\,800$: más de tres millones y medio de
+órdenes, con solo diez personas. (c) Como $8! = 8 \cdot 7 \cdot 6!$, se simplifica:
+\[ \frac{8!}{6!} = \frac{8 \cdot 7 \cdot 6!}{6!} = 8 \cdot 7 = 56 . \]
+Casi nunca hace falta calcular un factorial grande: se simplifica antes. \fin
+\end{ejemplo}
+
+\tema{Con orden: permutaciones} A menudo no se ordenan todos los objetos sino solo unos cuantos: de $n$ candidatos se
+escogen $k$ para $k$ puestos distintos.
+
+\begin{definicion}{Permutaciones de $n$ en $k$}
+El número de maneras de escoger y \textbf{ordenar} $k$ objetos de un grupo de $n$ objetos distintos es
+\[ P(n, k) = \underbrace{n \cdot (n-1) \cdots (n-k+1)}_{k \text{ factores}} = \frac{n!}{(n-k)!} . \]
+Cada una de esas maneras se llama una \textbf{permutación} de $n$ en $k$.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{La junta directiva}
+(a) De $12$ candidatos se eligen presidente, vicepresidente y secretario. ¿De cuántas maneras? (b) Resuelva la primera
+pregunta de la introducción: ¿cuántos partidos tiene una liga de $20$ equipos a dos vueltas?
+
+\solucion (a) Los cargos son distintos, así que importa quién queda en cuál: $P(12, 3) = 12 \cdot 11 \cdot 10 = 1\,320$.
+(b) Cada partido es una pareja ordenada (local, visitante): $20$ opciones para el local y $19$ para el visitante,
+$P(20, 2) = 20 \cdot 19 = 380$ partidos. \fin
+\end{ejemplo}
+
+\tema{¿Importa el orden?} La pregunta decisiva se responde con una prueba sencilla: intercambie dos de los elegidos y mire si
+el resultado es otro.
+
+\Needspace{34mm}\begin{ejemplo}{Cuatro situaciones}
+Diga en cuáles importa el orden: (a) una contraseña de $4$ letras distintas; (b) un comité de $3$ personas sin cargos;
+(c) el podio de una carrera; (d) las $5$ cartas que recibe un jugador.
+
+\solucion (a) Importa: \textsc{amor} y \textsc{roma} son contraseñas distintas. (b) No importa: el comité de Ana, Beto y
+Carla es el mismo que el de Carla, Ana y Beto. (c) Importa: no es lo mismo ganar oro que bronce. (d) No importa: el jugador
+tiene las mismas cartas, las reciba en el orden que las reciba. \fin
+\end{ejemplo}
+
+\tema{Sin orden se divide: combinaciones} Si el orden no importa, contar con orden cuenta cada grupo varias veces: tantas como
+maneras hay de ordenar sus miembros. Para corregirlo se divide.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \t [count=\i from 0] in {ABC,ACB,BAC,BCA,CAB,CBA}{%
+    \node[font=\zsf\tiny,text=ztinta,draw=zazul,fill=zazul!10,inner sep=1.2pt,minimum width=8mm] (n\i) at (4.5,22-\i*4.3) {\t};
+    \draw[zgris,line width=.35pt] (n\i.east)--(20,11.25);}
+  \node[font=\zsf\scriptsize,text=znoche,draw=zcoral,fill=zcoral!12,inner sep=2pt,anchor=west] at (20,11.25) {$\{A, B, C\}$};
+  \node[font=\zsf\tiny,text=zazul] at (4.5,26.5) {con orden: 6};
+  \node[font=\zsf\tiny,text=zcoral] at (27,16) {sin orden: 1};
+\end{tikzpicture}}{Las $3! = 6$ filas de A, B y C forman un solo grupo. Por eso, sin orden, se divide entre $3!$.}
+
+\begin{definicion}{Combinaciones de $n$ en $k$}
+El número de maneras de escoger $k$ objetos de un grupo de $n$ objetos distintos, \textbf{sin importar el orden}, es
+\[ C(n, k) = \binom{n}{k} = \frac{P(n, k)}{k!} = \frac{n!}{k!\,(n-k)!} . \]
+Cada una de esas maneras se llama una \textbf{combinación} de $n$ en $k$. El símbolo $\binom{n}{k}$ se lee «$n$ en $k$».
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{El comité}
+De $10$ personas se escoge un comité de $3$, sin cargos. ¿Cuántos comités distintos hay?
+
+\solucion Con orden serían $P(10, 3) = 10 \cdot 9 \cdot 8 = 720$. Pero cada comité, por ejemplo $\{A, B, C\}$, aparece
+ahí $3! = 6$ veces, una por cada orden de sus miembros (figura 3.2.1). Entonces
+\[ C(10, 3) = \frac{720}{6} = 120 \text{ comités.} \]
+\fin
+\end{ejemplo}
+
+\begin{propiedad}{Escoger los que van es escoger los que se quedan}
+Para $0 \leq k \leq n$,
+\[ \binom{n}{k} = \binom{n}{n-k} . \]
+Escoger los $k$ que entran a un grupo es lo mismo que escoger los $n - k$ que se quedan por fuera.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Saludos y partidos}
+(a) En una reunión de $15$ personas, cada una saluda de mano una vez a cada una de las demás. ¿Cuántos saludos hay?
+(b) ¿Cuántos partidos tiene la liga de $20$ equipos si se juega una sola vuelta?
+
+\figmargen{\begin{tikzpicture}[scale=1.05]
+  \foreach \i in {0,...,4}{\coordinate (P\i) at (90+72*\i:1.25);}
+  \foreach \i in {0,...,4}{\foreach \j in {0,...,4}{\ifnum\i<\j \draw[zazul!70,line width=.5pt] (P\i)--(P\j);\fi}}
+  \foreach \i/\t in {0/A,1/B,2/C,3/D,4/E}{\fill[white] (P\i) circle (.16); \draw[zcoral,line width=.6pt] (P\i) circle (.16);
+    \node[font=\zsf\tiny\bfseries,text=znoche] at (P\i) {\t};}
+\end{tikzpicture}}{Cinco personas que se saludan: cada segmento es un saludo. Hay $\binom{5}{2} = 10$ segmentos.}%
+\solucion (a) Un saludo es una pareja sin orden (que Ana salude a Beto es lo mismo que Beto a Ana):
+$\binom{15}{2} = \frac{15 \cdot 14}{2} = 105$ saludos. La figura 3.2.2 lo muestra con $5$ personas: $10$ segmentos.
+(b) $\binom{20}{2} = \frac{20 \cdot 19}{2} = 190$ partidos, la mitad de los $380$ del ejemplo 2. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Un comité con mujeres y hombres}
+Un grupo tiene $6$ mujeres y $5$ hombres. (a) ¿Cuántos comités de $3$ mujeres y $2$ hombres se pueden formar? (b) ¿Cuántos
+comités de $3$ personas tienen al menos una mujer?
+
+\solucion (a) Se escogen las mujeres \emph{y además} los hombres, así que se multiplica:
+\[ \binom{6}{3}\binom{5}{2} = \frac{6 \cdot 5 \cdot 4}{6} \cdot \frac{5 \cdot 4}{2} = 20 \cdot 10 = 200 . \]
+(b) Por complemento (propiedad 3.1.4): de las $11$ personas salen $\binom{11}{3} = \frac{11 \cdot 10 \cdot 9}{6} = 165$
+comités, y los que no tienen ninguna mujer son los de solo hombres, $\binom{5}{3} = 10$. Hay $165 - 10 = 155$ comités con al
+menos una mujer. \fin
+\end{ejemplo}
+
+\tema{Filas con condiciones} Cuando hay condiciones sobre el orden, dos trucos resuelven casi todo: \emph{fijar} primero lo
+que tiene un puesto obligado y \emph{amarrar} en un bloque lo que debe ir junto.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral!14] (0,0) rectangle (16,8); \draw[zcoral,line width=.6pt] (0,0) rectangle (16,8);
+  \foreach \x/\t in {1/A,9/B}{\fill[white] (\x,1) rectangle ++(6,6); \draw[zazul,line width=.4pt] (\x,1) rectangle ++(6,6); \node[font=\zsf\tiny\bfseries,text=znoche] at (\x+3,4) {\t};}
+  \foreach \x/\t in {18/C,26/D,34/E}{\fill[zazul!10] (\x,1) rectangle ++(6,6); \draw[zazul,line width=.4pt] (\x,1) rectangle ++(6,6); \node[font=\zsf\tiny\bfseries,text=znoche] at (\x+3,4) {\t};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (8,-.5) {un bloque: $2!$ órdenes};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (29,-.5) {4 piezas: $4!$};
+\end{tikzpicture}}{Para que A y B queden juntos se amarran en un bloque. Quedan 4 piezas en fila y el bloque se puede voltear.}
+
+\Needspace{34mm}\begin{ejemplo}{Cinco amigos en una foto}
+Cinco amigos, entre ellos Ana y Beto, posan en fila para una foto. ¿De cuántas maneras pueden hacerlo si (a) Ana y Beto
+deben quedar juntos? (b) Ana debe quedar en uno de los extremos? (c) Ana y Beto no pueden quedar juntos?
+
+\solucion (a) Se amarran Ana y Beto en un bloque (figura 3.2.3). Ahora hay $4$ piezas que se ordenan de $4! = 24$ maneras, y
+dentro del bloque pueden ir AB o BA: $24 \cdot 2 = 48$. (b) Ana tiene $2$ puestos posibles y los otros cuatro se ordenan en
+los puestos restantes de $4! = 24$ maneras: $2 \cdot 24 = 48$. (c) Sin condiciones hay $5! = 120$ fotos; las que tienen a Ana
+y Beto juntos son $48$. Por complemento, $120 - 48 = 72$. \fin
+\end{ejemplo}
+
+\tema{Letras repetidas} Si algunos de los objetos que se ordenan son iguales, al intercambiarlos no se obtiene un orden
+nuevo, y hay que dividir.
+
+\begin{propiedad}{Ordenar con repeticiones}
+El número de órdenes distintos de $n$ objetos, entre los cuales hay $a$ iguales de un tipo, $b$ iguales de otro tipo, y así
+sucesivamente, es
+\[ \frac{n!}{a!\,b!\,\cdots} . \]
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Las letras de MANZANA}
+¿Cuántas palabras distintas, con o sin sentido, se forman con todas las letras de \textsc{manzana}?
+
+\solucion Hay $7$ letras: la A aparece $3$ veces, la N $2$ veces, y la M y la Z una vez. Si todas fueran distintas habría
+$7! = 5\,040$ órdenes, pero cada palabra se repite $3! = 6$ veces al intercambiar las A y $2! = 2$ veces al intercambiar las
+N. Por la propiedad 3.2.2,
+\[ \frac{7!}{3!\,2!} = \frac{5\,040}{12} = 420 \text{ palabras.} \]
+\fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo contar grupos y filas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Haga la prueba del intercambio: si al cambiar el orden de dos elegidos sale otra cosa, importa el orden.
+  \item Con orden, multiplique: $n \cdot (n-1) \cdots$, tantos factores como puestos.
+  \item Sin orden, cuente con orden y divida entre $k!$, los órdenes de cada grupo.
+  \item Si hay varios grupos que se escogen a la vez, multiplique las combinaciones de cada uno.
+  \item Con condiciones, fije lo obligado, amarre lo que va junto y use el complemento para «no juntos».
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $P(n, k)$ siempre es $k!$ veces $C(n, k)$: cada grupo sin orden da lugar a $k!$ filas.
+  \item En una mesa redonda, $n$ personas se sientan de $(n-1)!$ maneras distintas: girar a todos un puesto no cambia quién
+    queda al lado de quién, así que se fija a una persona y se ordenan las demás.
+  \item $0! = 1$ hace que las fórmulas funcionen en los extremos: $\binom{n}{0} = \binom{n}{n} = 1$, porque hay una sola manera
+    de no escoger a nadie, y una sola de escoger a todos.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un curso de $25$ estudiantes se van a elegir $2$ representantes ante el consejo estudiantil, con las mismas funciones.
+¿De cuántas maneras se pueden elegir?
+\par\vspace{2mm}
+\opc{A}{$50$}\quad\opc{B}{$625$}\quad\opc{C}{$600$}\quad\opc{D}{$300$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} Los dos cargos son iguales: no importa el orden. $\frac{25 \cdot 24}{2} = 300$.}
+\trampa{zcoral}{\textbf{A} multiplica $25$ por $2$: confunde el número de representantes con un número de opciones.}
+\trampa{zcoral}{\textbf{B} es $25^2$: deja que la misma persona ocupe los dos puestos y cuenta el orden.}
+\trampa{zcoral}{\textbf{C} cuenta con orden, como si hubiera un principal y un suplente.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 calcule.}
+\begin{probs}
+  \item $5!$ \res{$120$.}
+  \item $\dfrac{9!}{7!}$ \res{$9 \cdot 8 = 72$.}
+  \item $P(7, 3)$ \res{$7 \cdot 6 \cdot 5 = 210$.}
+  \item $\dbinom{9}{2}$ \res{$36$.}
+  \item $\dbinom{10}{7}$ \res{$\binom{10}{3} = 120$.}
+  \item $\dbinom{8}{4}$ \res{$70$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 decida si importa el orden y cuente.}
+\begin{probs}
+  \item ¿Cuántos podios (oro, plata y bronce) son posibles en una carrera de $15$ atletas? \res{$15 \cdot 14 \cdot 13 = 2\,730$.}
+  \item De $15$ atletas se escogen $3$ para una selección, sin puestos. ¿De cuántas maneras? \res{$2\,730 \div 6 = 455$.}
+  \item ¿Cuántas palabras de $4$ letras distintas, con o sin sentido, se forman con las letras de \textsc{libro}? \res{$5 \cdot 4 \cdot 3 \cdot 2 = 120$.}
+  \item En un examen de $12$ preguntas hay que responder $9$. ¿De cuántas maneras se pueden escoger? \res{$\binom{12}{9} = \binom{12}{3} = 220$.}
+  \item En un torneo de $10$ equipos, cada uno juega una vez contra cada uno de los demás. ¿Cuántos partidos hay? \res{$\binom{10}{2} = 45$.}
+  \item Una heladería tiene $8$ sabores. ¿Cuántas copas de $3$ bolas de sabores distintos se pueden armar? \res{$\binom{8}{3} = 56$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 tenga en cuenta las condiciones.}
+\begin{probs}
+  \item ¿De cuántas maneras se ordenan $6$ libros en un estante si el diccionario debe ir en el extremo derecho? \res{$5! = 120$.}
+  \item ¿De cuántas maneras se ordenan $6$ personas en fila si dos hermanos deben quedar juntos? \res{$5! \cdot 2 = 240$.}
+  \item ¿Y si los dos hermanos no pueden quedar juntos? \res{$720 - 240 = 480$.}
+  \item ¿Cuántas palabras se forman con las letras de \textsc{loro}? \res{$\frac{4!}{2!} = 12$.}
+  \item ¿Cuántas palabras se forman con las letras de \textsc{estrella}? \res{$\frac{8!}{2!\,2!} = 10\,080$.}
+  \item De $5$ mujeres y $7$ hombres se forma un comité de $2$ mujeres y $3$ hombres. ¿De cuántas maneras? \res{$\binom{5}{2}\binom{7}{3} = 10 \cdot 35 = 350$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item ¿Cuántos partidos tiene una liga de $18$ equipos a dos vueltas? \res{$18 \cdot 17 = 306$.}
+  \item ¿Cuántas diagonales tiene un polígono de $10$ lados? (Una diagonal une dos vértices no vecinos.) \res{$\binom{10}{2} - 10 = 35$.}
+  \item En una lotería se escogen $5$ números distintos del $1$ al $43$, sin importar el orden. ¿Cuántas jugadas distintas hay? \res{$\binom{43}{5} = 962\,598$.}
+  \item De $6$ mujeres y $4$ hombres se forma un comité de $4$ personas con al menos un hombre. ¿De cuántas maneras? \res{$\binom{10}{4} - \binom{6}{4} = 210 - 15 = 195$.}
+  \item En una cuadrícula de calles, para ir de una esquina a otra hay que caminar $5$ cuadras al oriente y $3$ al norte, en cualquier orden. ¿Cuántos caminos de $8$ cuadras hay? \res{Se escogen cuáles de las $8$ cuadras van al norte: $\binom{8}{3} = 56$.}
+  \item ¿De cuántas maneras se sientan $7$ amigos alrededor de una mesa redonda? \res{$6! = 720$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una contraseña tiene $3$ letras distintas tomadas de A, B, C, D y E. El número de contraseñas es
+    \abcd{$60$}{$10$}{$125$}{$15$}
+    \res{A. Importa el orden y no se repite: $5 \cdot 4 \cdot 3 = 60$. (B es el número de grupos sin orden.)}
+  \item De $9$ jugadores se escogen $5$ titulares, sin puestos fijos. El número de maneras es
+    \abcd{$15\,120$}{$45$}{$126$}{$3\,024$}
+    \res{C. $\binom{9}{5} = \binom{9}{4} = 126$.}
+  \item El número de palabras que se forman con las letras de \textsc{perro} es
+    \abcd{$120$}{$60$}{$24$}{$30$}
+    \res{B. $\frac{5!}{2!} = 60$: la R está dos veces.}
+  \item Ocho personas se saludan de mano una vez cada pareja. El número de saludos es
+    \abcd{$64$}{$56$}{$28$}{$16$}
+    \res{C. $\binom{8}{2} = 28$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique sin fórmulas por qué $\binom{n}{k} = \binom{n}{n-k}$. \res{Escoger los $k$ que entran es lo mismo que escoger los $n - k$ que quedan por fuera: a cada grupo le corresponde exactamente uno de los otros.}
+  \item ¿Por qué tiene sentido que $0! = 1$? \res{Hay una sola manera de ordenar cero objetos (no hacer nada), y con ese valor las fórmulas valen también en los extremos.}
+  \item ¿Qué es mayor, $P(n, k)$ o $C(n, k)$? ¿Cuántas veces mayor? \res{$P(n, k)$ es $k!$ veces $C(n, k)$: igual si $k$ es $0$ o $1$ y mayor si $k \geq 2$.}
+  \item ¿Por qué en una mesa redonda $n$ personas se sientan de $(n-1)!$ maneras y no de $n!$? \res{Porque girar a todos el mismo número de puestos no cambia la ubicación de cada uno respecto a los demás; cada arreglo se contó $n$ veces.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Probabilidad simple}
+\begin{entrada}
+\begin{repaso}
+  \item Fracciones, decimales y porcentajes (sección 2.2).
+  \item Principio de multiplicación y conteo por complemento (sección 3.1).
+\end{repaso}
+\introduccion El pronóstico del tiempo dice: «Mañana, $70\,\%$ de probabilidad de lluvia». Mañana lloverá o no lloverá;
+entonces, ¿qué quiere decir ese $70\,\%$? ¿Y qué quiere decir que una moneda tenga probabilidad $\frac{1}{2}$ de caer cara si
+en un lanzamiento solo puede caer de una manera? Esta sección define la probabilidad, enseña a calcularla contando y muestra
+las trampas más comunes:
+\begin{center}\itshape ¿Cómo se mide con un número lo que todavía no ha pasado?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.3 de Matemáticas. En la app mueves bolas de colores, ubicas probabilidades en una escala y cuentas
+parejas de dados; aquí están el espacio muestral, las propiedades de la probabilidad y la frecuencia relativa.}
+
+\tema{Experimentos, resultados y eventos} La probabilidad se ocupa de situaciones cuyo resultado no se puede predecir con
+certeza, aunque se conozcan todos los resultados posibles.
+
+\begin{definicion}{Experimento aleatorio, espacio muestral y evento}
+Un \textbf{experimento aleatorio} es una acción cuyo resultado depende del azar, como lanzar un dado. El \textbf{espacio
+muestral} $S$ es el conjunto de todos sus resultados posibles. Un \textbf{evento} es cualquier subconjunto de $S$: un grupo
+de resultados que interesa, como «sale un número par».
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \coordinate (R) at (0,12);
+  \foreach \a/\y in {C/20,S/4}{%
+    \draw[zazul,line width=.5pt] (R)--(12,\y); \node[font=\zsf\tiny\bfseries,text=zazul,fill=white,inner sep=1pt] at (12,\y) {\a};
+    \foreach \b/\d in {C/3,S/-3}{\draw[zverde,line width=.4pt] (13.5,\y)--(23,\y+\d);
+      \node[font=\zsf\tiny,text=ztinta,anchor=west] at (23,\y+\d) {\a\b\quad$\frac14$};}}
+  \fill[znoche] (R) circle (.8);
+  \node[font=\zsf\tiny,text=zgris] at (6,18.5) {$\frac12$}; \node[font=\zsf\tiny,text=zgris] at (6,5.5) {$\frac12$};
+\end{tikzpicture}}{Dos lanzamientos de una moneda: cuatro resultados igual de probables. «Una cara y un sello» son dos de ellos.}
+
+\Needspace{34mm}\begin{ejemplo}{Una moneda, dos veces}
+Se lanza una moneda dos veces. Escriba el espacio muestral y el evento $A$: «sale al menos una cara».
+
+\solucion Con C para cara y S para sello, y anotando primero el primer lanzamiento, el árbol de la figura 3.3.1 da
+\[ S = \{CC,\; CS,\; SC,\; SS\}, \qquad A = \{CC,\; CS,\; SC\} . \]
+Observe que CS y SC son resultados distintos: en uno la cara sale primero y en el otro, segundo. \fin
+\end{ejemplo}
+
+\tema{Favorables entre posibles} Cuando todos los resultados del espacio muestral tienen la misma oportunidad de salir, la
+probabilidad de un evento es la fracción de esos resultados que lo cumplen.
+
+\begin{definicion}{Probabilidad clásica (regla de Laplace)}
+Si el espacio muestral $S$ tiene $n(S)$ resultados \textbf{igualmente probables} y el evento $A$ tiene $n(A)$ de ellos, la
+probabilidad de $A$ es
+\[ P(A) = \frac{n(A)}{n(S)} = \frac{\text{casos favorables}}{\text{casos posibles}} . \]
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{Un número del 1 al 30}
+Se escoge al azar un número entero del $1$ al $30$. ¿Cuál es la probabilidad de que sea (a) múltiplo de $4$? (b) primo?
+
+\solucion Hay $30$ casos igualmente probables. (a) Los múltiplos de $4$ son $4$, $8$, $12$, $16$, $20$, $24$ y $28$: $P = \frac{7}{30}$.
+(b) Los primos menores o iguales que $30$ son $2$, $3$, $5$, $7$, $11$, $13$, $17$, $19$, $23$ y $29$: $P = \frac{10}{30} = \frac{1}{3}$. Recuerde
+que el $1$ no es primo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=36mm,y=1mm]
+  \shade[left color=zcoral!35,right color=zverde!35] (0,0) rectangle (1,3);
+  \draw[znoche,line width=.4pt] (0,0) rectangle (1,3);
+  \foreach \p/\t in {0/0,.5/$\frac12$,1/1}{\draw[znoche,line width=.4pt] (\p,-.8)--(\p,3.8); \node[font=\zsf\tiny,text=znoche,anchor=north] at (\p,-1) {\t};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (0,4) {imposible};
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (.5,4) {igual de probable};
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=south] at (1,4) {seguro};
+  \fill[zazul] (.88,1.5) circle (.5mm); \node[font=\zsf\tiny,text=zazul,anchor=north] at (.88,-1) {$0.88$};
+\end{tikzpicture}}{La escala de la probabilidad. Sacar un bombillo bueno, en el ejemplo 3, está muy cerca de «seguro».}
+
+\tema{De cero a uno} Como los casos favorables están entre $0$ y el total, una probabilidad nunca es negativa ni mayor que
+$1$. Se puede escribir como fracción, decimal o porcentaje (figura 3.3.2).
+
+\begin{propiedad}{Propiedades básicas}
+Para cualquier evento $A$ de un espacio muestral $S$:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item $0 \leq P(A) \leq 1$; un evento imposible tiene probabilidad $0$ y el evento seguro $S$, probabilidad $1$.
+  \item El \textbf{evento contrario} de $A$, que se escribe $A'$ («no $A$»), cumple $P(A') = 1 - P(A)$.
+\end{itemize}
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Bombillos en una caja}
+Una caja tiene $25$ bombillos y $3$ están dañados. Se saca uno al azar. ¿Cuál es la probabilidad de que sirva? ¿Y de que esté
+dañado?
+
+\solucion Sirven $22$: $P(\text{sirve}) = \frac{22}{25} = 0.88 = 88\,\%$. El evento «está dañado» es el contrario:
+$P(\text{dañado}) = 1 - 0.88 = 0.12 = \frac{3}{25}$, lo mismo que se obtiene contando. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=5.4mm,y=5.4mm]
+  \foreach \i in {1,...,6}{\node[font=\zsf\tiny\bfseries,text=zazul] at (\i,7) {\i}; \node[font=\zsf\tiny\bfseries,text=zcoral] at (0,7-\i) {\i};
+    \foreach \j in {1,...,6}{\pgfmathtruncatemacro{\s}{\i+\j}
+      \ifnum\s=8 \fill[zverde!35] (\i-.46,6.54-\j) rectangle ++(.92,.92); \else \fill[zhielo!25] (\i-.46,6.54-\j) rectangle ++(.92,.92); \fi
+      \node[font=\zsf\tiny,text=ztinta] at (\i,7-\j) {\s};}}
+  \node[font=\zsf\tiny,text=zgris] at (0,7) {$+$};
+\end{tikzpicture}}{Las 36 parejas de dos dados, con su suma. Hay 5 casillas con suma 8 (en verde).}
+
+\tema{Dos dados} Al lanzar dos dados, un resultado es una pareja ordenada (dado rojo, dado azul). Por el principio de
+multiplicación hay $6 \cdot 6 = 36$ parejas, todas igual de probables. La tabla de la figura 3.3.3 las muestra todas.
+
+\Needspace{34mm}\begin{ejemplo}{Sumas y productos}
+Se lanzan dos dados. Halle la probabilidad de que (a) la suma sea $8$; (b) el producto sea par.
+
+\solucion (a) Las parejas con suma $8$ son $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$ y $(6,2)$: $P = \frac{5}{36}$. (b) El producto
+es impar solo si los dos dados son impares: $3 \cdot 3 = 9$ parejas. Por el evento contrario,
+\[ P(\text{producto par}) = 1 - \frac{9}{36} = \frac{27}{36} = \frac{3}{4} . \]
+\fin
+\end{ejemplo}
+
+\tema{Casos que no son igual de probables} La regla de Laplace solo vale si los casos que se cuentan tienen la misma
+oportunidad. Es la trampa más famosa de la probabilidad.
+
+\Needspace{34mm}\begin{ejemplo}{El error de las dos monedas}
+Alguien razona: «Al lanzar dos monedas pueden salir dos caras, dos sellos o una de cada una. Son tres casos, así que la
+probabilidad de una cara y un sello es $\frac{1}{3}$». ¿Tiene razón?
+
+\solucion No. Esos tres casos no son igual de probables. Si se distinguen las monedas (figura 3.3.1), los casos son CC, CS,
+SC y SS, cada uno con probabilidad $\frac{1}{4}$, y «una de cada una» reúne dos de ellos:
+\[ P(\text{una cara y un sello}) = \frac{2}{4} = \frac{1}{2} . \]
+Lo mismo pasa con las sumas de dos dados: hay $11$ sumas posibles, del $2$ al $12$, pero la suma $7$ sale en $6$ parejas y la
+suma $2$ en una sola. \fin
+\end{ejemplo}
+
+\tema{Uno u otro} Para la probabilidad de «$A$ o $B$» vale la misma corrección que en el conteo (propiedad 3.1.3): lo que
+está en los dos se cuenta una sola vez.
+
+\begin{propiedad}{Probabilidad de la unión}
+Para dos eventos $A$ y $B$,
+\[ P(A \text{ o } B) = P(A) + P(B) - P(A \text{ y } B) . \]
+Si $A$ y $B$ no pueden ocurrir a la vez (son \textbf{incompatibles}), $P(A \text{ o } B) = P(A) + P(B)$.
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Múltiplo de 2 o de 3}
+Se escoge al azar un número del $1$ al $30$. ¿Cuál es la probabilidad de que sea múltiplo de $2$ o de $3$?
+
+\solucion Múltiplos de $2$: $15$; de $3$: $10$; de los dos (múltiplos de $6$): $5$. Por la propiedad 3.3.2,
+\[ P = \frac{15}{30} + \frac{10}{30} - \frac{5}{30} = \frac{20}{30} = \frac{2}{3} . \]
+\fin
+\end{ejemplo}
+
+\tema{Cuando no se pueden contar los casos} Una chinche puede caer con la punta hacia arriba o de lado, pero esos dos
+resultados no tienen por qué ser igual de probables, y no hay forma de contarlos. En situaciones así, la probabilidad se
+estima con experimentos.
+
+\begin{definicion}{Frecuencia relativa}
+Si un experimento se repite $N$ veces y el evento $A$ ocurre $f$ veces, la \textbf{frecuencia relativa} de $A$ es
+$\dfrac{f}{N}$. Al aumentar $N$, la frecuencia relativa tiende a acercarse a la probabilidad de $A$ (\textbf{ley de los
+grandes números}).
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{Control de calidad}
+Una fábrica revisa al azar $400$ tornillos de su producción y encuentra $14$ defectuosos. Estime la probabilidad de que un
+tornillo sea defectuoso y cuántos defectuosos habrá en un lote de $10\,000$.
+
+\solucion La frecuencia relativa es $\frac{14}{400} = 0.035$: se estima una probabilidad de $3.5\,\%$. En $10\,000$ tornillos se
+esperan unos $0.035 \cdot 10\,000 = 350$ defectuosos. Es la misma idea de estimar con una muestra de la sección 1.3. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Dos rifas}
+En la rifa del colegio hay $300$ boletas y Daniel compró $4$; en la del barrio hay $500$ boletas y compró $6$. ¿En cuál tiene
+más probabilidad de ganar?
+
+\solucion $P_{\text{colegio}} = \frac{4}{300} \approx 0.0133$ y $P_{\text{barrio}} = \frac{6}{500} = 0.012$. Tiene más
+probabilidad en la del colegio, aunque allí tenga menos boletas: lo que se compara es la fracción, no la cantidad. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo calcular una probabilidad}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Describa el espacio muestral con casos \emph{igual de probables} (distinga monedas, dados o personas).
+  \item Cuente los casos posibles y los favorables; use los principios de conteo si son muchos.
+  \item Divida. Si el evento se describe con «no» o «al menos uno», calcule el contrario y réstelo de $1$.
+  \item Revise que el resultado esté entre $0$ y $1$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El azar no tiene memoria: si una moneda equilibrada cayó cara cinco veces seguidas, la probabilidad de cara en el
+    sexto lanzamiento sigue siendo $\frac{1}{2}$. Creer que «ya toca sello» es la \emph{falacia del jugador}.
+  \item Una probabilidad de $70\,\%$ de lluvia significa que, en muchos días con condiciones como las de mañana, llueve en
+    cerca de siete de cada diez.
+  \item La frecuencia relativa de pocos ensayos puede alejarse mucho de la probabilidad: diez lanzamientos de una moneda
+    pueden dar siete caras sin que la moneda esté cargada.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Se lanzan dos dados equilibrados. ¿Cuál de las siguientes afirmaciones es correcta?
+\par\vspace{2mm}
+\opc{A}{La probabilidad de que la suma sea $7$ es $\frac{1}{6}$.}
+\opc{B}{Sumar $7$ y sumar $12$ son igual de probables, porque cada suma es un solo número.}
+\opc{C}{Es más probable que la suma sea par que impar.}
+\opc{D}{La probabilidad de que la suma sea $2$ es $\frac{1}{11}$, porque hay $11$ sumas posibles.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Seis de las $36$ parejas suman $7$: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$.}
+\trampa{zcoral}{\textbf{B}: la suma $12$ sale solo con $(6,6)$; tiene probabilidad $\frac{1}{36}$.}
+\trampa{zcoral}{\textbf{C}: hay $18$ parejas con suma par y $18$ con suma impar; son igual de probables.}
+\trampa{zcoral}{\textbf{D} cuenta las sumas como si fueran igual de probables; la suma $2$ tiene probabilidad $\frac{1}{36}$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 se escoge al azar un número entero del $1$ al $20$. Halle la probabilidad de que sea:}
+\begin{probs}
+  \item par \res{$\frac{10}{20} = \frac{1}{2}$.}
+  \item múltiplo de $3$ \res{$\frac{6}{20} = \frac{3}{10}$.}
+  \item primo \res{$\frac{8}{20} = \frac{2}{5}$.}
+  \item mayor que $20$ \res{$0$: es imposible.}
+  \item múltiplo de $2$ o de $5$ \res{$\frac{10 + 4 - 2}{20} = \frac{3}{5}$.}
+  \item no múltiplo de $4$ \res{$1 - \frac{5}{20} = \frac{3}{4}$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 se lanzan dos dados. Halle la probabilidad de que:}
+\begin{probs}
+  \item la suma sea $6$ \res{$\frac{5}{36}$.}
+  \item la suma sea $11$ \res{$\frac{2}{36} = \frac{1}{18}$.}
+  \item la suma sea menor que $5$ \res{$\frac{1 + 2 + 3}{36} = \frac{1}{6}$.}
+  \item salga al menos un $6$ \res{$1 - \frac{25}{36} = \frac{11}{36}$.}
+  \item los dos números sean distintos \res{$1 - \frac{6}{36} = \frac{5}{6}$.}
+  \item el producto sea $12$ \res{$\frac{4}{36} = \frac{1}{9}$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use el contrario, la unión o la frecuencia relativa.}
+\begin{probs}
+  \item La probabilidad de que llueva hoy es $0.35$. ¿Cuál es la de que no llueva? \res{$0.65$.}
+  \item Una bolsa tiene $18$ bolas y la probabilidad de sacar una blanca es $\frac{1}{3}$. ¿Cuántas blancas hay y cuál es la probabilidad de no sacar blanca? \res{$6$ blancas; $\frac{2}{3}$.}
+  \item Se lanzan tres monedas. ¿Cuál es la probabilidad de que salga al menos una cara? \res{$1 - \frac{1}{8} = \frac{7}{8}$.}
+  \item Un jugador encestó $42$ de $60$ tiros libres. Con esa frecuencia, ¿cuántos encestaría en $150$? \res{$0.7 \cdot 150 = 105$.}
+  \item Un dado se lanza $600$ veces. ¿Cuántas veces se espera un número mayor que $4$? \res{$\frac{2}{6} \cdot 600 = 200$.}
+  \item Si $P(A) = 0.4$, $P(B) = 0.5$ y $P(A \text{ y } B) = 0.15$, halle $P(A \text{ o } B)$. \res{$0.4 + 0.5 - 0.15 = 0.75$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En una rifa de $500$ boletas una persona compra $8$. ¿Qué probabilidad tiene de ganar? \res{$\frac{8}{500} = 0.016 = 1.6\,\%$.}
+  \item En un curso de $36$ estudiantes hay $20$ mujeres. Si se escoge a uno al azar, ¿cuál es la probabilidad de que sea hombre? \res{$\frac{16}{36} = \frac{4}{9}$.}
+  \item Una ruleta tiene un sector azul de $120^\circ$, uno rojo de $90^\circ$ y uno verde de $150^\circ$. ¿Cuál es la probabilidad de que la aguja pare en rojo? \res{$\frac{90}{360} = \frac{1}{4}$.}
+  \item Se forma al azar un código de dos dígitos (de $00$ a $99$). ¿Cuál es la probabilidad de que los dos dígitos sean iguales? \res{$\frac{10}{100} = \frac{1}{10}$.}
+  \item Juan dice que al lanzar dos monedas la probabilidad de una cara y un sello es $\frac{1}{3}$. ¿Tiene razón? \res{No: los casos CC, CS, SC, SS son igual de probables y dos sirven: $\frac{1}{2}$.}
+  \item En una urna hay bolas rojas y $8$ azules, y la probabilidad de sacar roja es $0.6$. ¿Cuántas bolas hay en total? \res{Las azules son el $40\,\%$: $8 \div 0.4 = 20$ bolas, $12$ rojas.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Se escoge al azar un día de un mes de $30$ días. La probabilidad de que el número del día sea múltiplo de $7$ es
+    \abcd{$\frac{1}{7}$}{$\frac{4}{7}$}{$\frac{1}{30}$}{$\frac{2}{15}$}
+    \res{D. Los días $7$, $14$, $21$ y $28$: $\frac{4}{30} = \frac{2}{15}$.}
+  \item Si la probabilidad de que un evento ocurra es $0.3$, la de que no ocurra es
+    \abcd{$0.7$}{$0.3$}{$1.3$}{$-0.3$}
+    \res{A. $1 - 0.3 = 0.7$.}
+  \item La bolsa A tiene $3$ rojas y $5$ negras; la B, $4$ rojas y $8$ negras. Para sacar una roja,
+    \abcd{conviene B, porque tiene más rojas}{las dos bolsas dan lo mismo}{conviene A: $\frac{3}{8}$ es más que $\frac{1}{3}$}{no se puede comparar}
+    \res{C. En A es $\frac{3}{8} = 0.375$ y en B, $\frac{4}{12} \approx 0.333$.}
+  \item Al lanzar dos dados, la probabilidad de que la suma sea $9$ es
+    \abcd{$\frac{1}{9}$}{$\frac{1}{11}$}{$\frac{9}{36}$}{$\frac{1}{6}$}
+    \res{A. $(3,6)$, $(4,5)$, $(5,4)$, $(6,3)$: $\frac{4}{36}$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una probabilidad valer $1.2$? ¿Y $-0.1$? Explique. \res{No: los casos favorables están entre $0$ y el total, así que el cociente está entre $0$ y $1$.}
+  \item Una ruleta cayó en rojo diez veces seguidas. Pedro apuesta al negro porque «ya le toca». ¿Qué error comete? \res{La falacia del jugador: los giros anteriores no cambian la ruleta; la probabilidad de negro es la misma de siempre.}
+  \item Si $P(A) = 0.7$ y $P(B) = 0.6$, ¿pueden $A$ y $B$ ser incompatibles? \res{No: si lo fueran, $P(A \text{ o } B) = 1.3$, mayor que $1$.}
+  \item ¿En qué se diferencian la probabilidad de un evento y su frecuencia relativa en un experimento? \res{La probabilidad es un número fijo del experimento; la frecuencia relativa cambia de una serie de ensayos a otra y se acerca a la probabilidad cuando hay muchos ensayos.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Tablas y eventos dependientes}
+\begin{entrada}
+\begin{repaso}
+  \item Tablas de doble entrada y porcentajes de una fila o una columna (sección 1.1).
+  \item Probabilidad clásica y evento contrario (sección 3.3).
+  \item Multiplicar fracciones: $\frac{3}{12} \cdot \frac{2}{11} = \frac{6}{132} = \frac{1}{22}$.
+\end{repaso}
+\introduccion En una campaña de salud se aplica una prueba rápida que detecta casi siempre una enfermedad. A Camilo le sale
+positiva. ¿Cuál es la probabilidad de que de verdad esté enfermo? Muchos responderían «casi segura»; la respuesta correcta,
+como se verá al final de esta sección, puede ser sorprendentemente baja. Todo depende de una pregunta que atraviesa la
+sección:
+\begin{center}\itshape ¿Cómo cambia una probabilidad cuando ya se sabe algo?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.4 de Matemáticas. En la app tocas casillas de una tabla, completas ramas de un árbol y mueves la
+probabilidad de fallar; aquí están la probabilidad condicional, la regla del producto, la independencia y las frecuencias
+naturales.}
+
+\tema{Probabilidad en una tabla} Muchas preguntas de probabilidad traen los datos en una tabla de doble entrada. Si se escoge
+al azar una persona de la tabla, cada persona es un caso igual de probable, y la probabilidad de un evento es la casilla (o
+el total) que lo cuenta, dividida entre el total general.
+
+\Needspace{34mm}\begin{ejemplo}{Computador en casa}
+Una encuesta en un municipio preguntó a $160$ hogares si tienen computador.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cc|c@{}}\toprule
+ & Con computador & Sin computador & Total \\ \midrule
+Zona urbana & 72 & 28 & 100 \\
+Zona rural & 21 & 39 & 60 \\ \midrule
+Total & 93 & 67 & 160 \\ \bottomrule
+\end{tabular}\end{center}
+Se escoge un hogar al azar. ¿Cuál es la probabilidad de que (a) tenga computador? (b) sea rural y no tenga computador?
+
+\solucion (a) Hay $93$ hogares con computador entre $160$: $P = \frac{93}{160} \approx 0.58$. (b) La casilla que cruza
+«rural» con «sin computador» tiene $39$: $P = \frac{39}{160} \approx 0.24$. \fin
+\end{ejemplo}
+
+\tema{Probabilidad condicional} A veces se sabe algo del caso escogido antes de preguntar: por ejemplo, que el hogar es rural.
+Entonces el total ya no son los $160$ hogares sino solo los $60$ rurales.
+
+\begin{definicion}{Probabilidad condicional}
+La probabilidad de $A$ \textbf{dado} $B$, que se escribe $P(A \mid B)$, es la probabilidad de $A$ cuando se sabe que ocurrió
+$B$. Si los casos son igual de probables,
+\[ P(A \mid B) = \frac{n(A \text{ y } B)}{n(B)}, \qquad\text{y en general}\qquad P(A \mid B) = \frac{P(A \text{ y } B)}{P(B)},
+\quad P(B) \neq 0 . \]
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \c/\t in {0/,1/sí,2/no,3/total}{\node[font=\zsf\tiny,text=zgris] at (10+\c*8,24) {\t};}
+  \fill[zcoral!18] (4,9.5) rectangle (38,15.5);
+  \foreach \r/\t/\a/\b/\s in {0/urb./72/28/100,1/rural/21/39/60}{%
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1,19-\r*6.5) {\t};
+    \node[font=\zsf\tiny,text=ztinta] at (18,19-\r*6.5) {\a}; \node[font=\zsf\tiny,text=ztinta] at (26,19-\r*6.5) {\b};
+    \node[font=\zsf\tiny,text=ztinta] at (34,19-\r*6.5) {\s};}
+  \draw[zcoral,line width=.6pt] (4,9.5) rectangle (38,15.5);
+  \draw[zcoral,line width=.9pt] (14.5,10) rectangle (21.5,15); \draw[zcoral,line width=.9pt] (30.5,10) rectangle (37.5,15);
+  \node[font=\zsf\tiny,text=zgris] at (10,4) {total};
+  \node[font=\zsf\tiny,text=zgris] at (18,4) {93}; \node[font=\zsf\tiny,text=zgris] at (26,4) {67}; \node[font=\zsf\tiny,text=zgris] at (34,4) {160};
+  \draw[zlinea,line width=.4pt] (0,7.5)--(38,7.5) (0,21.5)--(38,21.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (26,1) {$P(\text{sí} \mid \text{rural}) = \frac{21}{60}$};
+\end{tikzpicture}}{Saber que el hogar es rural cambia el total: solo cuenta la fila coral.}
+
+\Needspace{34mm}\begin{ejemplo}{¿Sobre quiénes?}
+Con la tabla del ejemplo 1: (a) si el hogar escogido es rural, ¿cuál es la probabilidad de que tenga computador? (b) Si el
+hogar tiene computador, ¿cuál es la probabilidad de que sea rural?
+
+\solucion (a) Solo cuenta la fila rural (figura 3.4.1): $P(\text{computador} \mid \text{rural}) = \frac{21}{60} = 0.35$.
+(b) Ahora solo cuenta la columna «con computador»: $P(\text{rural} \mid \text{computador}) = \frac{21}{93} \approx 0.23$. Las
+dos preguntas usan la misma casilla, $21$, pero divididas entre totales distintos. La frase que sigue a «si» o a «entre» dice
+cuál es el total. \fin
+\end{ejemplo}
+
+\tema{Completar la tabla} A veces los datos llegan sueltos. Con ellos se arma la tabla y los huecos se llenan restando de los
+totales.
+
+\Needspace{34mm}\begin{ejemplo}{Clientes de un banco}
+De $200$ clientes de un banco, $120$ tienen tarjeta de crédito, $80$ tienen crédito de vivienda y $50$ tienen las dos cosas.
+Se escoge un cliente al azar. (a) Si tiene crédito de vivienda, ¿cuál es la probabilidad de que tenga tarjeta? (b) ¿Cuál es la
+probabilidad de que no tenga ninguno de los dos productos?
+
+\solucion Se llena la tabla empezando por la casilla de los que tienen las dos cosas:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cc|c@{}}\toprule
+ & Con vivienda & Sin vivienda & Total \\ \midrule
+Con tarjeta & \textbf{50} & $120 - 50 = 70$ & \textbf{120} \\
+Sin tarjeta & $80 - 50 = 30$ & $80 - 30 = 50$ & $200 - 120 = 80$ \\ \midrule
+Total & \textbf{80} & $200 - 80 = 120$ & \textbf{200} \\ \bottomrule
+\end{tabular}\end{center}
+(a) $P(\text{tarjeta} \mid \text{vivienda}) = \frac{50}{80} = \frac{5}{8}$. (b) La casilla «sin tarjeta, sin vivienda» tiene
+$50$: $P = \frac{50}{200} = \frac{1}{4}$. Compruebe que todo cuadra: $50 + 70 + 30 + 50 = 200$. \fin
+\end{ejemplo}
+
+\tema{Uno después del otro} Cuando se sacan dos objetos seguidos, lo que salió primero puede cambiar lo que queda para la
+segunda vez. De la definición de probabilidad condicional se despeja una regla para «primero esto y después aquello».
+
+\begin{propiedad}{Regla del producto}
+Para dos eventos $A$ y $B$,
+\[ P(A \text{ y } B) = P(A) \cdot P(B \mid A) . \]
+En un árbol, la probabilidad de un camino es el producto de las probabilidades de sus ramas.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \coordinate (R) at (0,16);
+  \draw[zcoral,line width=.5pt] (R)--(11,26); \draw[zverde,line width=.5pt] (R)--(11,6);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,fill=white,inner sep=1pt] at (11,26) {D}; \node[font=\zsf\tiny\bfseries,text=zverde,fill=white,inner sep=1pt] at (11,6) {B};
+  \node[font=\zsf\tiny,text=zgris] at (4,23.5) {$\frac{3}{12}$}; \node[font=\zsf\tiny,text=zgris] at (4,8.5) {$\frac{9}{12}$};
+  \draw[zcoral,line width=.4pt] (13,26)--(23,30.5); \draw[zverde,line width=.4pt] (13,26)--(23,21.5);
+  \draw[zcoral,line width=.4pt] (13,6)--(23,10.5); \draw[zverde,line width=.4pt] (13,6)--(23,1.5);
+  \node[font=\zsf\tiny,text=zgris] at (17,30.8) {$\frac{2}{11}$}; \node[font=\zsf\tiny,text=zgris] at (17,21.2) {$\frac{9}{11}$};
+  \node[font=\zsf\tiny,text=zgris] at (17,10.8) {$\frac{3}{11}$}; \node[font=\zsf\tiny,text=zgris] at (17,1.2) {$\frac{8}{11}$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (23.5,30.5) {DD\; $\frac{6}{132}$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (23.5,21.5) {DB\; $\frac{27}{132}$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (23.5,10.5) {BD\; $\frac{27}{132}$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (23.5,1.5) {BB\; $\frac{72}{132}$};
+  \fill[znoche] (R) circle (.8);
+\end{tikzpicture}}{Dos celulares sin devolución (D dañado, B bueno). En la segunda rama hay un celular menos.}
+
+\Needspace{34mm}\begin{ejemplo}{Con y sin devolución}
+Un lote tiene $12$ celulares y $3$ están dañados. Un inspector toma dos al azar, uno después del otro. ¿Cuál es la
+probabilidad de que los dos estén dañados (a) si no devuelve el primero? (b) si lo devuelve antes de sacar el segundo?
+
+\solucion (a) El primero está dañado con probabilidad $\frac{3}{12}$. Si lo estaba, quedan $11$ celulares y $2$ dañados
+(figura 3.4.2). Por la regla del producto,
+\[ P(\text{los dos dañados}) = \frac{3}{12} \cdot \frac{2}{11} = \frac{6}{132} = \frac{1}{22} \approx 0.045 . \]
+(b) Si se devuelve, la segunda vez el lote está igual que al principio: $\frac{3}{12} \cdot \frac{3}{12} = \frac{1}{16} =
+0.0625$. Sin devolución la probabilidad es menor, porque ya hay un dañado menos. \fin
+\end{ejemplo}
+
+\Needspace{34mm}\begin{ejemplo}{Exactamente uno}
+En la situación anterior, sin devolución, ¿cuál es la probabilidad de que exactamente uno de los dos celulares esté dañado?
+
+\solucion Hay dos caminos en el árbol: dañado y luego bueno, o bueno y luego dañado.
+\[ \frac{3}{12} \cdot \frac{9}{11} + \frac{9}{12} \cdot \frac{3}{11} = \frac{27}{132} + \frac{27}{132} = \frac{54}{132} = \frac{9}{22} . \]
+Los caminos se suman porque son casos que no ocurren a la vez. Compruebe que los cuatro caminos de la figura 3.4.2 suman
+$\frac{6 + 27 + 27 + 72}{132} = 1$. \fin
+\end{ejemplo}
+
+\tema{Eventos independientes} Si saber que ocurrió $A$ no cambia la probabilidad de $B$, se dice que los eventos son
+independientes. Es lo que pasa al lanzar dos veces un dado, al girar dos ruletas o al sacar con devolución.
+
+\begin{definicion}{Eventos independientes}
+Dos eventos $A$ y $B$ son \textbf{independientes} si $P(B \mid A) = P(B)$. En ese caso la regla del producto queda
+\[ P(A \text{ y } B) = P(A) \cdot P(B) . \]
+Si no son independientes, se llaman \textbf{dependientes}.
+\end{definicion}
+
+\Needspace{34mm}\begin{ejemplo}{¿Depende la zona?}
+En la tabla del ejemplo 1, ¿son independientes los eventos «el hogar tiene computador» y «el hogar es rural»?
+
+\solucion $P(\text{computador}) = \frac{93}{160} \approx 0.58$, pero $P(\text{computador} \mid \text{rural}) = 0.35$. Saber
+que el hogar es rural cambia mucho la probabilidad: los eventos son dependientes. En cambio, al lanzar un dado y una moneda,
+$P(\text{seis y cara}) = \frac{1}{6} \cdot \frac{1}{2} = \frac{1}{12}$, porque lo que hace el dado no afecta a la moneda. \fin
+\end{ejemplo}
+
+\tema{Al menos uno, otra vez} Con eventos independientes, la probabilidad de que \emph{ninguno} ocurra es un producto, y la
+de que ocurra \emph{al menos uno} sale por complemento.
+
+\begin{propiedad}{Al menos uno en ensayos independientes}
+Si un evento tiene probabilidad $p$ en cada uno de $n$ ensayos independientes, la probabilidad de que ocurra al menos una vez
+es
+\[ 1 - (1 - p)^n . \]
+\end{propiedad}
+
+\Needspace{34mm}\begin{ejemplo}{Responder al azar}
+Un estudiante no sabe cuatro preguntas de opción múltiple, cada una con cuatro opciones, y las responde al azar. ¿Cuál es la
+probabilidad de que acierte al menos una?
+
+\solucion En cada pregunta falla con probabilidad $\frac{3}{4}$, y las preguntas son independientes. Fallar las cuatro tiene
+probabilidad $\left(\frac{3}{4}\right)^4 = \frac{81}{256}$. Por la propiedad 3.4.2,
+\[ P(\text{acierta al menos una}) = 1 - \frac{81}{256} = \frac{175}{256} \approx 0.68 . \]
+Acertar al menos una es probable; acertar las cuatro, $\left(\frac{1}{4}\right)^4 = \frac{1}{256}$, es casi imposible. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[font=\zsf\tiny\bfseries,text=znoche,draw=znoche,inner sep=1.5pt] (T) at (19,30) {2\,000 personas};
+  \node[font=\zsf\tiny,text=zcoral,draw=zcoral,inner sep=1.5pt] (E) at (8,19) {100 enfermas};
+  \node[font=\zsf\tiny,text=zverde!80!black,draw=zverde,inner sep=1.5pt] (S) at (30,19) {1\,900 sanas};
+  \draw[zgris,line width=.4pt] (T)--(E); \draw[zgris,line width=.4pt] (T)--(S);
+  \node[font=\zsf\tiny,text=ztinta,fill=zcoral!25,inner sep=1.5pt] (EP) at (3,8) {90 $+$};
+  \node[font=\zsf\tiny,text=ztinta,inner sep=1.5pt] (EN) at (13,8) {10 $-$};
+  \node[font=\zsf\tiny,text=ztinta,fill=zcoral!25,inner sep=1.5pt] (SP) at (25,8) {190 $+$};
+  \node[font=\zsf\tiny,text=ztinta,inner sep=1.5pt] (SN) at (36,8) {1\,710 $-$};
+  \draw[zgris,line width=.4pt] (E)--(EP) (E)--(EN) (S)--(SP) (S)--(SN);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (19,3) {positivos: $90 + 190 = 280$};
+\end{tikzpicture}}{Frecuencias naturales: de los 280 positivos, solo 90 están enfermos.}
+
+\tema{Contar personas en vez de probabilidades} Las preguntas sobre pruebas médicas, alarmas o filtros de correo se aclaran
+mucho si, en vez de trabajar con probabilidades, se imagina un grupo concreto de personas y se reparten según los
+porcentajes. Se llaman \textbf{frecuencias naturales}.
+
+\Needspace{34mm}\begin{ejemplo}{La prueba de Camilo}
+En una población, el $5\,\%$ tiene cierta enfermedad. La prueba da positivo en el $90\,\%$ de los enfermos y, por error,
+también en el $10\,\%$ de los sanos. Si a una persona le sale positiva, ¿cuál es la probabilidad de que esté enferma?
+
+\solucion Imagine $2\,000$ personas (figura 3.4.3). Enfermas: $5\,\%$, es decir, $100$; sanas, $1\,900$. Entre las enfermas,
+$90$ dan positivo. Entre las sanas, el $10\,\%$, $190$, dan positivo por error. En total hay $90 + 190 = 280$ positivos, y
+\[ P(\text{enferma} \mid \text{positivo}) = \frac{90}{280} = \frac{9}{28} \approx 0.32 . \]
+Menos de una de cada tres personas con prueba positiva está enferma. La razón es que los sanos son tantos que su pequeño
+porcentaje de errores produce más positivos que los enfermos. No confunda $P(\text{positivo} \mid \text{enferma}) = 0.9$ con
+$P(\text{enferma} \mid \text{positivo}) \approx 0.32$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de probabilidad condicional}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque la frase que dice \emph{entre quiénes} se escoge («si es rural», «de los que tienen\ldots»): ese grupo es el
+    total.
+  \item Si los datos vienen sueltos, arme la tabla de doble entrada y llene los huecos restando.
+  \item Si se sacan objetos uno tras otro, dibuje el árbol; sin devolución, la segunda rama tiene un objeto menos.
+  \item Multiplique a lo largo de un camino y sume caminos distintos.
+  \item Con porcentajes de personas, imagine un grupo concreto (de $1\,000$ o de $2\,000$) y cuente.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $P(A \mid B)$ y $P(B \mid A)$ casi nunca son iguales: la probabilidad de que un futbolista profesional sea hombre es
+    alta, pero la de que un hombre sea futbolista profesional es bajísima.
+  \item Sacar con devolución produce eventos independientes; sin devolución, dependientes. Con muchos objetos y pocas
+    extracciones la diferencia es pequeña, y por eso a veces se ignora.
+  \item Independientes no es lo mismo que incompatibles. Dos eventos incompatibles con probabilidad positiva nunca son
+    independientes: si uno ocurre, el otro ya no puede ocurrir.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Para una comisión se escogen al azar dos estudiantes distintos de un grupo de $6$ mujeres y $4$ hombres. ¿Cuál es la
+probabilidad de que las dos personas escogidas sean mujeres?
+\par\vspace{2mm}
+\opc{A}{$\frac{9}{25}$}\quad\opc{B}{$\frac{1}{3}$}\quad\opc{C}{$\frac{3}{5}$}\quad\opc{D}{$\frac{6}{10} + \frac{5}{9}$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} La primera es mujer con $\frac{6}{10}$; quedan $9$ personas y $5$ mujeres:
+  $\frac{6}{10} \cdot \frac{5}{9} = \frac{30}{90} = \frac{1}{3}$.}
+\trampa{zcoral}{\textbf{A} es $\left(\frac{6}{10}\right)^2$: escoge con devolución, como si la misma persona pudiera salir dos veces.}
+\trampa{zcoral}{\textbf{C} es solo la probabilidad de la primera mujer.}
+\trampa{zcoral}{\textbf{D} suma las probabilidades: da más de $1$, cosa imposible.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la tabla: estudiantes de dos grados según practiquen o no un deporte. Se escoge uno al azar.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}l|cc|c@{}}\toprule
+ & Practica & No practica & Total \\ \midrule
+Décimo & 48 & 32 & 80 \\ Undécimo & 42 & 78 & 120 \\ \midrule Total & 90 & 110 & 200 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿Cuál es la probabilidad de que practique un deporte? \res{$\frac{90}{200} = \frac{9}{20}$.}
+  \item ¿Cuál es la probabilidad de que sea de undécimo y no practique? \res{$\frac{78}{200} = \frac{39}{100}$.}
+  \item Si es de décimo, ¿cuál es la probabilidad de que practique? \res{$\frac{48}{80} = \frac{3}{5}$.}
+  \item Si practica, ¿cuál es la probabilidad de que sea de décimo? \res{$\frac{48}{90} = \frac{8}{15}$.}
+  \item Si es de undécimo, ¿cuál es la probabilidad de que no practique? \res{$\frac{78}{120} = \frac{13}{20}$.}
+  \item ¿Son independientes «practica un deporte» y «es de décimo»? \res{No: $P(\text{practica} \mid \text{décimo}) = 0.6$ y $P(\text{practica}) = 0.45$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 una bolsa tiene $5$ bolas blancas y $7$ negras, y se sacan dos, una después de la otra.}
+\begin{probs}
+  \item Con devolución, ¿cuál es la probabilidad de que las dos sean negras? \res{$\left(\frac{7}{12}\right)^2 = \frac{49}{144}$.}
+  \item Sin devolución, ¿cuál es la probabilidad de que las dos sean negras? \res{$\frac{7}{12} \cdot \frac{6}{11} = \frac{7}{22}$.}
+  \item Sin devolución, ¿cuál es la probabilidad de que la primera sea blanca y la segunda negra? \res{$\frac{5}{12} \cdot \frac{7}{11} = \frac{35}{132}$.}
+  \item Sin devolución, ¿cuál es la probabilidad de que salga una de cada color? \res{$2 \cdot \frac{35}{132} = \frac{35}{66}$.}
+  \item Sin devolución, si la primera fue negra, ¿cuál es la probabilidad de que la segunda también lo sea? \res{$\frac{6}{11}$.}
+  \item Sin devolución, ¿cuál es la probabilidad de que salga al menos una blanca? \res{$1 - \frac{7}{22} = \frac{15}{22}$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 los eventos son independientes.}
+\begin{probs}
+  \item Se lanzan un dado y una moneda. ¿Cuál es la probabilidad de sacar $6$ y cara? \res{$\frac{1}{12}$.}
+  \item La probabilidad de lluvia es $0.3$ el sábado y $0.4$ el domingo. ¿Cuál es la probabilidad de que no llueva ningún día? \res{$0.7 \cdot 0.6 = 0.42$.}
+  \item En el problema anterior, ¿cuál es la probabilidad de que llueva al menos un día? \res{$1 - 0.42 = 0.58$.}
+  \item Un estudiante responde al azar tres preguntas de cuatro opciones. ¿Cuál es la probabilidad de que acierte las tres? \res{$\left(\frac{1}{4}\right)^3 = \frac{1}{64}$.}
+  \item En el problema anterior, ¿cuál es la probabilidad de que no acierte ninguna? \res{$\left(\frac{3}{4}\right)^3 = \frac{27}{64}$.}
+  \item Una máquina falla con probabilidad $0.05$ cada día, independientemente. ¿Cuál es la probabilidad de que funcione tres días seguidos? \res{$0.95^3 \approx 0.857$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un hotel hay $300$ viajeros: $180$ son nacionales, $140$ vinieron por trabajo y $90$ son nacionales que vinieron por trabajo. Si un viajero es extranjero, ¿cuál es la probabilidad de que haya venido por trabajo? \res{Extranjeros: $120$; por trabajo: $140 - 90 = 50$. $\frac{50}{120} = \frac{5}{12}$.}
+  \item Con los datos del problema anterior, si un viajero vino por turismo, ¿cuál es la probabilidad de que sea nacional? \res{Turismo: $160$; nacionales: $90$. $\frac{90}{160} = \frac{9}{16}$.}
+  \item En una población el $10\,\%$ tiene una enfermedad. Una prueba da positivo en el $80\,\%$ de los enfermos y en el $5\,\%$ de los sanos. Si una persona da positivo, ¿cuál es la probabilidad de que esté enferma? (Imagine $1\,000$ personas.) \res{$80$ positivos enfermos y $45$ sanos: $\frac{80}{125} = 0.64$.}
+  \item Dos semáforos independientes están en rojo con probabilidades $0.5$ y $0.4$. ¿Cuál es la probabilidad de no encontrar ninguno en rojo? \res{$0.5 \cdot 0.6 = 0.3$.}
+  \item De $10$ tarjetas numeradas del $1$ al $10$ se sacan dos sin devolución. ¿Cuál es la probabilidad de que las dos sean pares? \res{$\frac{5}{10} \cdot \frac{4}{9} = \frac{2}{9}$.}
+  \item Una urna tiene $3$ bolas rojas y $2$ verdes. Se saca una, no se mira y no se devuelve, y luego se saca otra. ¿Cuál es la probabilidad de que la segunda sea roja? \res{$\frac{3}{5} \cdot \frac{2}{4} + \frac{2}{5} \cdot \frac{3}{4} = \frac{3}{5}$, igual que la primera.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un centro de salud hay $150$ pacientes; $60$ son niños y $18$ de los niños tienen fiebre. Si se escoge al azar a un niño, la probabilidad de que tenga fiebre es
+    \abcd{$\frac{2}{5}$}{$\frac{3}{25}$}{$\frac{3}{10}$}{$\frac{1}{5}$}
+    \res{C. Solo cuentan los $60$ niños: $\frac{18}{60} = \frac{3}{10}$. (B divide entre todos los pacientes.)}
+  \item Se lanzan dos monedas y se sabe que salió al menos una cara. La probabilidad de que hayan salido dos caras es
+    \abcd{$\frac{1}{3}$}{$\frac{1}{2}$}{$\frac{1}{4}$}{$\frac{3}{4}$}
+    \res{A. Los casos posibles son CC, CS y SC; solo uno sirve.}
+  \item Un estudiante responde al azar dos preguntas de cuatro opciones. La probabilidad de que acierte al menos una es
+    \abcd{$\frac{1}{2}$}{$\frac{7}{16}$}{$\frac{1}{16}$}{$\frac{9}{16}$}
+    \res{B. $1 - \left(\frac{3}{4}\right)^2 = \frac{7}{16}$. (D es la de no acertar ninguna.)}
+  \item Una bolsa tiene $3$ bolas rojas y $3$ azules. Se sacan dos sin devolución. La probabilidad de que las dos sean rojas es
+    \abcd{$\frac{1}{4}$}{$\frac{1}{3}$}{$\frac{1}{2}$}{$\frac{1}{5}$}
+    \res{D. $\frac{3}{6} \cdot \frac{2}{5} = \frac{1}{5}$. (A supone que se devuelve.)}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Es lo mismo $P(A \mid B)$ que $P(B \mid A)$? Dé un ejemplo. \res{No. La probabilidad de que un médico use bata es alta; la de que alguien con bata sea médico es menor (puede ser enfermero, cocinero o científico).}
+  \item ¿Por qué al sacar con devolución los eventos son independientes? \res{Porque al devolver, la segunda extracción se hace con la bolsa igual que al principio.}
+  \item Si una prueba acierta en el $99\,\%$ de los casos, ¿puede ser que la mayoría de quienes dan positivo estén sanos? \res{Sí, si la enfermedad es muy rara: con $1$ enfermo por cada $10\,000$ personas, los errores en los sanos ($1\,\%$ de casi $10\,000$) superan con creces a los enfermos.}
+  \item Si $P(A \text{ y } B) = P(A) \cdot P(B)$, ¿qué se puede decir de $A$ y $B$? \res{Que son independientes (si $P(A) \neq 0$): $P(B \mid A) = \frac{P(A) P(B)}{P(A)} = P(B)$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un menú tiene $4$ entradas, $6$ platos fuertes y $3$ postres. ¿Cuántos almuerzos de entrada, plato y postre hay? \resp{$4 \cdot 6 \cdot 3 = 72$.}
+  \item ¿Cuántas claves de $3$ dígitos sin repetir se pueden formar? \resp{$10 \cdot 9 \cdot 8 = 720$.}
+  \item De $70$ personas, $40$ ven fútbol, $35$ ven ciclismo y $12$ no ven ninguno de los dos. ¿Cuántas ven los dos deportes? \resp{Alguno: $58$; los dos: $40 + 35 - 58 = 17$.}
+  \item ¿Cuántos números del $1$ al $50$ son múltiplos de $3$ o de $5$? \resp{$16 + 10 - 3 = 23$.}
+  \item ¿Cuántos subconjuntos tiene el conjunto $\{a, b, c, d, e\}$? \resp{$2^5 = 32$.}
+  \item Calcule $\dfrac{7!}{5!}$. \resp{$7 \cdot 6 = 42$.}
+  \item En una carrera de $9$ atletas, ¿cuántos podios de oro, plata y bronce son posibles? \resp{$9 \cdot 8 \cdot 7 = 504$.}
+  \item ¿De cuántas maneras se escoge un comité de $4$ personas entre $9$? \resp{$\binom{9}{4} = 126$.}
+  \item ¿Cuántas palabras se forman con las letras de \textsc{arroz}? \resp{$\frac{5!}{2!} = 60$.}
+  \item ¿De cuántas maneras se ordenan $7$ personas en fila si dos de ellas deben quedar juntas? \resp{$6! \cdot 2 = 1\,440$.}
+  \item Se lanza un dado. ¿Cuál es la probabilidad de sacar un número primo? \resp{$2$, $3$ y $5$: $\frac{3}{6} = \frac{1}{2}$.}
+  \item Se lanzan dos dados. ¿Cuál es la probabilidad de que la suma sea $10$? \resp{$\frac{3}{36} = \frac{1}{12}$.}
+  \item La probabilidad de que un tren llegue tarde es $0.15$. ¿Cuál es la de que llegue a tiempo? \resp{$0.85$.}
+  \item Una bolsa tiene $4$ bolas verdes y $5$ amarillas. Se sacan dos sin devolución. ¿Cuál es la probabilidad de que las dos sean verdes? \resp{$\frac{4}{9} \cdot \frac{3}{8} = \frac{1}{6}$.}
+  \item En un curso de $50$, hay $30$ mujeres y $12$ de ellas van en bicicleta; también van en bicicleta $8$ hombres. Si un estudiante va en bicicleta, ¿cuál es la probabilidad de que sea mujer? \resp{$\frac{12}{20} = \frac{3}{5}$.}
+  \item Dos máquinas independientes fallan con probabilidades $0.2$ y $0.3$. ¿Cuál es la probabilidad de que al menos una funcione? \resp{$1 - 0.2 \cdot 0.3 = 0.94$.}
+  \item Se responden al azar tres preguntas de verdadero o falso. ¿Cuál es la probabilidad de acertar al menos una? \resp{$1 - \left(\frac{1}{2}\right)^3 = \frac{7}{8}$.}
+\end{probs}
+\end{problemas}

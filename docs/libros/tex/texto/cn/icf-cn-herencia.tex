@@ -1,0 +1,1171 @@
+% Capítulo «Herencia y evolución» (mundo icf-cn-herencia de la app). Libro 4, Ciencias Naturales.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+% Comandos locales: \icfcnherenciaCr (cromosoma de una cromátida), \icfcnherenciaCd (cromosoma duplicado),
+% \icfcnherenciaPun (cuadro de Punnett de 2 × 2) y \icfcnherenciaBicho (escarabajo de la figura de selección).
+% \icfcnherenciaCr{x}{y}{largo}{color}  (en mm, dentro de un tikzpicture con x=1mm,y=1mm)
+\providecommand{\icfcnherenciaCr}[4]{\draw[#4,line width=1.5pt,line cap=round] (#1,{#2-#3/2}) -- (#1,{#2+#3/2});}
+% \icfcnherenciaCd{x}{y}{largo}{color}: dos cromátidas hermanas unidas por el centrómero
+\providecommand{\icfcnherenciaCd}[4]{%
+  \draw[#4,line width=1.4pt,line cap=round] ({#1-.55},{#2-#3/2}) -- ({#1-.25},#2) -- ({#1-.55},{#2+#3/2});
+  \draw[#4,line width=1.4pt,line cap=round] ({#1+.55},{#2-#3/2}) -- ({#1+.25},#2) -- ({#1+.55},{#2+#3/2});
+  \fill[znoche] (#1,#2) circle (.35);}
+% \icfcnherenciaPun{gameto1 madre}{gameto2 madre}{gameto1 padre}{gameto2 padre}{c11}{c12}{c21}{c22}{color11}{color12}{color21}{color22}
+% filas: gametos de la madre (izquierda); columnas: gametos del padre (arriba). Celda de 8 mm.
+\providecommand{\icfcnherenciaPun}[9]{\def\icfcnherenciaPunA{#1}\def\icfcnherenciaPunB{#2}\def\icfcnherenciaPunC{#3}%
+  \def\icfcnherenciaPunD{#4}\def\icfcnherenciaPunE{#5}\def\icfcnherenciaPunF{#6}\def\icfcnherenciaPunG{#7}\def\icfcnherenciaPunH{#8}%
+  \def\icfcnherenciaPunI{#9}\icfcnherenciaPunSigue}
+\providecommand{\icfcnherenciaPunSigue}[3]{%
+  \fill[\icfcnherenciaPunI] (0,0) rectangle (8,-8); \fill[#1] (8,0) rectangle (16,-8);
+  \fill[#2] (0,-8) rectangle (8,-16); \fill[#3] (8,-8) rectangle (16,-16);
+  \draw[ztinta,line width=.4pt] (0,0) rectangle (16,-16) (8,0)--(8,-16) (0,-8)--(16,-8);
+  \node[font=\zsf\scriptsize\bfseries,text=zazul] at (4,3) {\icfcnherenciaPunC};
+  \node[font=\zsf\scriptsize\bfseries,text=zazul] at (12,3) {\icfcnherenciaPunD};
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (-3,-4) {\icfcnherenciaPunA};
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (-3,-12) {\icfcnherenciaPunB};
+  \node[font=\zsf\scriptsize,text=znoche] at (4,-4) {\icfcnherenciaPunE};
+  \node[font=\zsf\scriptsize,text=znoche] at (12,-4) {\icfcnherenciaPunF};
+  \node[font=\zsf\scriptsize,text=znoche] at (4,-12) {\icfcnherenciaPunG};
+  \node[font=\zsf\scriptsize,text=znoche] at (12,-12) {\icfcnherenciaPunH};}
+% \icfcnherenciaBicho{x}{y}{color}
+\providecommand{\icfcnherenciaBicho}[3]{\fill[#3] (#1,#2) ellipse (1.5 and 1.05); \draw[#3!70!black,line width=.3pt] (#1-1.5,#2)--(#1+1.5,#2);
+  \fill[#3!70!black] (#1+1.75,#2) circle (.45);}
+
+\capitulo{Herencia y\\evolución}{%
+  \lista{8.1}{Genes y cruces}
+  \lista{8.2}{Reproducción}
+  \lista{8.3}{Selección natural}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \begin{scope}[shift={(4,4)}]
+      \foreach \k in {0,...,14}{\pgfmathsetmacro{\yy}{\k*2.6}
+        \draw[zgris!70,line width=.5pt] ({5+4*sin(\yy*12)},\yy) -- ({5-4*sin(\yy*12)},\yy);}
+      \draw[zazul,line width=1.1pt] plot[domain=0:37,samples=60] ({5+4*sin(\x*12)},\x);
+      \draw[zcoral,line width=1.1pt] plot[domain=0:37,samples=60] ({5-4*sin(\x*12)},\x);
+      \node[font=\zsf\scriptsize,text=zgris] at (5,-3) {ADN};
+    \end{scope}
+    \begin{scope}[shift={(24,30)}]
+      \icfcnherenciaPun{A}{a}{A}{a}{AA}{Aa}{Aa}{aa}{zazul!25}{zazul!25}{zazul!25}{zambar!35}
+      \node[font=\zsf\scriptsize,text=zgris] at (8,-20) {tres a uno};
+    \end{scope}
+    \begin{scope}[shift={(48,6)}]
+      \draw[ztinta,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(32,0); \draw[ztinta,line width=.4pt,-{Stealth[length=1.4mm]}] (0,0)--(0,32);
+      \draw[zverde,line width=1pt] plot[domain=0:30,samples=50] (\x,{2+26/(1+exp(-(\x-14)/3))});
+      \draw[zgris,line width=.4pt,dashed] (0,28)--(30,28);
+      \node[font=\zsf\tiny,text=zgris,anchor=north] at (16,-1) {generaciones};
+      \node[font=\zsf\tiny,text=zgris,rotate=90,anchor=south] at (-1,16) {\% con el rasgo};
+    \end{scope}
+  \end{tikzpicture}}{%
+  Usted se parece a su familia y, sin embargo, no es igual a nadie. Los hijos de los mismos padres se parecen y son distintos;
+  una característica que nadie mostraba aparece de pronto en un nieto. Y a lo largo de miles de generaciones, las poblaciones de
+  seres vivos cambian. Este capítulo trata de cómo pasa la información de padres a hijos y de qué hace esa información con el
+  tiempo.
+
+  Primero aprenderá el lenguaje de la herencia ---gen, alelo, genotipo, fenotipo--- y a predecir con el cuadro de Punnett qué
+  proporción de los hijos tendrá cada característica, incluidos los casos en que ningún alelo domina y los rasgos ligados al
+  sexo. Después verá cómo se forman las células que heredan: la mitosis, que copia, y la meiosis, que reduce a la mitad y
+  produce variedad. Al final verá cómo esa variedad, filtrada por el ambiente, cambia a las poblaciones: la selección natural, y
+  las pruebas que la sostienen.
+
+  En el examen estas preguntas traen un cruce, una tabla de descendientes, un árbol genealógico o una gráfica de una población
+  que cambia, y piden \emph{deducir}: qué genotipos tenían los padres, cuántos cromosomas tiene una célula, qué explicación
+  respetan los datos. Las trampas son siempre las mismas, y aquí están señaladas.}
+
+% =====================================================================
+\seccion{Genes y cruces}
+\begin{entrada}
+\begin{repaso}
+  \item La célula y su núcleo (sección 2.1).
+  \item Probabilidad como fracción de casos favorables (libro 1, sección 3.3).
+  \item Variables y control de un experimento (sección 1.1).
+  \item Fracciones y porcentajes: $\tfrac{3}{4} = 75\,\%$.
+\end{repaso}
+\introduccion Dos padres de piel y cabello con pigmento normal tienen tres hijos, y uno de ellos nace con albinismo: sin
+pigmento en la piel, el pelo ni el iris. Ninguno de los padres lo tiene, ninguno de los abuelos lo recuerda en la familia, y aun
+así apareció. No es un misterio ni una casualidad sin reglas: es la consecuencia de unas leyes descubiertas en el siglo XIX
+cruzando plantas de arveja.
+\begin{center}\itshape ¿Cómo puede aparecer en un hijo algo que ninguno de sus padres muestra?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.1 de Ciencias Naturales. En la app armas cruces con fichas y destapas genotipos escondidos; aquí están las
+leyes de Mendel con sus datos, la probabilidad de cada cruce, los árboles genealógicos, la codominancia y la herencia ligada al
+sexo.}
+
+\tema{Genes, alelos y cromosomas} La información para construir un ser vivo está escrita en su ADN, una molécula larga que
+dentro del núcleo se organiza en \textbf{cromosomas}. En las células del cuerpo los cromosomas vienen en parejas: un cromosoma
+de cada pareja llegó del padre y el otro de la madre. Los dos de una pareja se llaman \textbf{homólogos} y llevan los mismos
+genes en los mismos lugares (figura 8.1.1).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!70] (0,0) rectangle (3.2,28); \fill[zcoral!70] (12,0) rectangle (15.2,28);
+  \draw[white,line width=.7pt] (0,14)--(3.2,14) (12,14)--(15.2,14);
+  \fill[znoche] (0,19) rectangle (3.2,21.5); \fill[znoche] (12,19) rectangle (15.2,21.5);
+  \node[font=\zsf\scriptsize\bfseries,text=znoche,anchor=east] at (-1,20.25) {A};
+  \node[font=\zsf\scriptsize\bfseries,text=znoche,anchor=west] at (16.2,20.25) {a};
+  \draw[zgris,line width=.4pt,dashed] (3.2,20.25)--(12,20.25);
+  \node[font=\zsf\tiny,text=zgris,fill=white,inner sep=.8pt] at (7.6,20.25) {locus};
+  \node[font=\zsf\tiny,text=zazul,align=center] at (1.6,-4) {del\\padre};
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (13.6,-4) {de la\\madre};
+\end{tikzpicture}}{Un par de cromosomas homólogos. En el mismo lugar (locus) cada uno lleva una versión del gen: aquí A y a.}
+
+\begin{definicion}{Gen y alelo}
+Un \textbf{gen} es un tramo de ADN con la información para una característica (o para una proteína). Las versiones distintas
+de un mismo gen se llaman \textbf{alelos}. Como los cromosomas vienen en parejas, cada individuo tiene dos alelos de cada gen,
+uno heredado de cada progenitor; pueden ser iguales o distintos.
+\end{definicion}
+
+\begin{definicion}{Genotipo, fenotipo, dominante y recesivo}
+El \textbf{genotipo} es la pareja de alelos que tiene un individuo; el \textbf{fenotipo} es la característica que se observa.
+Un individuo con dos alelos iguales es \textbf{homocigoto} (AA o aa); con dos distintos, \textbf{heterocigoto} (Aa). Un alelo es
+\textbf{dominante} si se manifiesta aunque haya una sola copia; es \textbf{recesivo} si solo se manifiesta en el homocigoto. El
+dominante se escribe con mayúscula y el recesivo con minúscula.
+\end{definicion}
+
+\tema{Los experimentos de Mendel} Gregor Mendel, un monje de Brno, cruzó plantas de arveja durante unos ocho años y, cosa
+nueva en su tiempo, \emph{contó} los descendientes de cada clase. Escogió caracteres con dos formas claras, usó líneas puras
+(que daban siempre la misma forma) y controló la polinización: quitaba los estambres de una flor y le ponía a mano el polen de
+la planta que quería.
+
+\begin{ejemplo}{Los datos de las semillas}
+Mendel cruzó plantas de línea pura de semilla amarilla con plantas de línea pura de semilla verde. Todas las plantas de la
+primera generación (F$_1$) dieron semillas amarillas. Al dejar que esas plantas se autofecundaran, en la segunda generación
+(F$_2$) obtuvo $6\,022$ semillas amarillas y $2\,001$ verdes. (a) ¿Qué alelo es dominante? (b) ¿Qué proporción hay en la
+F$_2$? (c) ¿Cómo lo explica?
+
+\solucion (a) El amarillo: en la F$_1$ el verde desapareció, pero no se perdió, porque volvió en la F$_2$. (b) La razón es
+\[ \frac{6\,022}{2\,001} \approx 3.01 , \qquad\text{y}\qquad \frac{6\,022}{6\,022 + 2\,001} = \frac{6\,022}{8\,023} \approx 75.1\,\% . \]
+Es casi exactamente tres a uno: tres cuartos amarillas y un cuarto verdes. (c) Llame Y al alelo amarillo y y al verde. Las
+líneas puras eran YY y yy, así que toda la F$_1$ fue Yy (amarilla, porque Y domina). Cada planta Yy forma la mitad de sus
+gametos con Y y la mitad con y; al juntarse al azar, salen YY, Yy, yY y yy en partes iguales: tres combinaciones con al menos
+una Y (amarillas) por una yy (verde). \fin
+\end{ejemplo}
+
+\begin{propiedad}{Ley de la segregación}
+Los dos alelos de un gen se separan al formarse los gametos: cada gameto lleva \emph{uno solo} de los dos, y la mitad de los
+gametos de un heterocigoto lleva cada alelo. En la fecundación el hijo recibe un alelo de cada progenitor, al azar.
+\end{propiedad}
+
+\tema{El cuadro de Punnett} Para no perder ninguna combinación se usa un cuadro: los gametos de un progenitor van en las
+filas, los del otro en las columnas, y cada casilla es un hijo posible, todas con la misma probabilidad (figura 8.1.2).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \icfcnherenciaPun{R}{r}{R}{r}{RR}{Rr}{Rr}{rr}{zcoral!35}{zcoral!35}{zcoral!35}{zambar!35}
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (8,5) {gametos del padre};
+  \node[font=\zsf\tiny,text=zcoral,rotate=90,anchor=south] at (-5.5,-8) {gametos de la madre};
+\end{tikzpicture}}{Cruce Rr $\times$ Rr en el tomate. Tres casillas de cuatro tienen al menos una R (fruto rojo).}
+
+\begin{ejemplo}{Tomates rojos y amarillos}
+En el tomate, el fruto rojo (R) domina sobre el amarillo (r). Se cruzan dos plantas heterocigotas, Rr $\times$ Rr, y se obtienen
+$1\,200$ plantas. ¿Cuántas se espera de cada genotipo y de cada fenotipo?
+
+\solucion El cuadro (figura 8.1.2) da cuatro casillas igual de probables: RR, Rr, Rr, rr. Los genotipos están en proporción
+$1 : 2 : 1$ y los fenotipos en $3 : 1$. Con $1\,200$ plantas,
+\[ \text{RR} = \tfrac{1}{4}(1\,200) = 300, \qquad \text{Rr} = \tfrac{2}{4}(1\,200) = 600, \qquad \text{rr} = \tfrac{1}{4}(1\,200) = 300 . \]
+Se esperan $300 + 600 = 900$ plantas de fruto rojo y $300$ de fruto amarillo. Son valores \emph{esperados}: en un experimento
+real saldrán números cercanos, no exactos, como en los datos de Mendel. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Los seis cruces de un gen con dominancia}
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Cruce & Genotipos de los hijos & Fenotipos de los hijos \\ \midrule
+AA $\times$ AA & todos AA & todos dominantes \\
+AA $\times$ Aa & $\tfrac12$ AA, $\tfrac12$ Aa & todos dominantes \\
+AA $\times$ aa & todos Aa & todos dominantes \\
+Aa $\times$ Aa & $\tfrac14$ AA, $\tfrac12$ Aa, $\tfrac14$ aa & $\tfrac34$ dominantes, $\tfrac14$ recesivos \\
+Aa $\times$ aa & $\tfrac12$ Aa, $\tfrac12$ aa & $\tfrac12$ dominantes, $\tfrac12$ recesivos \\
+aa $\times$ aa & todos aa & todos recesivos \\ \bottomrule
+\end{tabular}\end{center}
+\end{propiedad}
+
+\begin{propiedad}{Regla del producto}
+Cada nacimiento es independiente de los anteriores. La probabilidad de que ocurran varios resultados independientes es el
+producto de sus probabilidades: $P(\text{A y B}) = P(\text{A}) \cdot P(\text{B})$.
+\end{propiedad}
+
+\tema{El cruce de prueba} Un individuo de fenotipo dominante puede ser AA o Aa: el alelo dominante esconde al recesivo. Para
+saber cuál es, se cruza con un homocigoto recesivo, que solo aporta a; así cualquier a escondida se ve en los hijos.
+
+\begin{ejemplo}{La perra negra}
+En los perros labradores, un gen del color tiene el alelo B (negro), que domina sobre b (chocolate). Una criadora tiene una perra
+negra y quiere saber su genotipo. (a) La cruza con un macho chocolate y nacen $4$ cachorros negros y $3$ chocolate. ¿Cuál es el
+genotipo de la perra? (b) Si en cambio hubieran nacido $7$ cachorros negros, ¿quedaría probado que es BB?
+
+\solucion (a) El macho chocolate es bb: todos sus gametos llevan b. Un cachorro chocolate es bb, así que recibió otra b de la
+madre: la perra es \textbf{Bb}. Basta \emph{un} cachorro chocolate para probarlo. (b) No queda probado, pero es muy probable.
+Si la perra fuera Bb, cada cachorro tendría probabilidad $\tfrac12$ de ser negro y, por la regla del producto,
+\[ P(\text{siete negros}) = \left(\tfrac{1}{2}\right)^{7} = \tfrac{1}{128} \approx 0.8\,\% . \]
+Es posible, pero raro. Con más cachorros, todos negros, la sospecha de que es BB se hace más fuerte, aunque nunca es una
+prueba absoluta. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de cruces}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba la clave: qué letra es cada alelo y cuál domina.
+  \item Escriba el genotipo de cada progenitor. Si un progenitor muestra lo recesivo, es aa; si tiene un hijo recesivo, lleva una a.
+  \item Escriba los gametos de cada uno (un alelo por gameto) y arme el cuadro.
+  \item Cuente casillas: genotipos y fenotipos, como fracción de $4$.
+  \item Si piden un número, multiplique la fracción por el total de hijos; si piden varios hijos, use la regla del producto.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Árboles genealógicos} En las personas no se hacen cruces: se estudian familias. El \textbf{árbol genealógico} (o pedigrí)
+las dibuja con símbolos fijos (figura 8.1.3): cuadrado, hombre; círculo, mujer; relleno, persona que presenta el rasgo; una
+raya horizontal une a una pareja y de ella cuelgan los hijos. Las generaciones se numeran con números romanos.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,20)--(14,20) (7,20)--(7,13) (-4,13)--(18,13) (-4,13)--(-4,9) (7,13)--(7,9) (18,13)--(18,9);
+  \fill[white] (-2.6,17.4) rectangle (2.6,22.6); \draw[ztinta,line width=.5pt] (-2.6,17.4) rectangle (2.6,22.6);
+  \fill[zazul!60] (-2.6,17.4) rectangle (0,22.6);
+  \fill[white] (14,20) circle (2.6); \draw[ztinta,line width=.5pt] (14,20) circle (2.6);
+  \fill[zazul!60] (14,17.4) arc (-90:-270:2.6) -- cycle;
+  \draw[ztinta,line width=.5pt] (14,20) circle (2.6);
+  \fill[white] (-6.6,3.8) rectangle (-1.4,9); \draw[ztinta,line width=.5pt] (-6.6,3.8) rectangle (-1.4,9);
+  \fill[zazul] (7,6.4) circle (2.6); \draw[ztinta,line width=.5pt] (7,6.4) circle (2.6);
+  \fill[white] (15.4,3.8) rectangle (20.6,9); \draw[ztinta,line width=.5pt] (15.4,3.8) rectangle (20.6,9);
+  \node[font=\zsf\tiny,text=zgris] at (-11,20) {I}; \node[font=\zsf\tiny,text=zgris] at (-11,6.4) {II};
+  \node[font=\zsf\tiny,text=zazul] at (0,25.2) {Aa}; \node[font=\zsf\tiny,text=zazul] at (14,25.2) {Aa};
+  \node[font=\zsf\tiny,text=zazul] at (7,1.3) {aa};
+\end{tikzpicture}}{Familia con albinismo. Los padres (medio rellenos) son portadores sanos; la hija (rellena) es albina.}
+
+\begin{definicion}{Portador}
+Un \textbf{portador} es un heterocigoto (Aa) para un alelo recesivo que causa una condición: no la presenta, pero puede
+transmitir el alelo a sus hijos. En los árboles a veces se dibuja medio relleno.
+\end{definicion}
+
+\begin{ejemplo}{La familia de la introducción}
+El albinismo más común se debe a un alelo recesivo a de un gen que no está en los cromosomas sexuales. Los padres de la
+introducción no son albinos y tienen una hija albina (figura 8.1.3). (a) ¿Cuáles son sus genotipos? (b) ¿Cuál es la
+probabilidad de que un próximo hijo sea albino? (c) ¿Y de que sus dos próximos hijos lo sean? (d) Uno de los hijos no albinos
+quiere saber la probabilidad de ser portador. ¿Cuál es?
+
+\solucion (a) La hija es aa: recibió una a de cada padre. Como los padres no son albinos, los dos son \textbf{Aa}. (b) En el
+cruce Aa $\times$ Aa, una casilla de cuatro es aa: $\tfrac14 = 25\,\%$, en cada nacimiento, sin importar lo que pasó antes.
+(c) Por la regla del producto, $\tfrac14 \cdot \tfrac14 = \tfrac{1}{16}$. (d) Aquí hay una trampa. Ya se sabe que ese hijo
+\emph{no} es aa, así que la casilla aa se descarta: quedan AA, Aa y aA, y en dos de esas tres es portador.
+\[ P(\text{portador} \mid \text{no albino}) = \tfrac{2}{3} \approx 67\,\% , \]
+no el $\tfrac12$ que dan las cuatro casillas. Saber algo del hijo cambia el total sobre el que se cuenta. \fin
+\end{ejemplo}
+
+\tema{Cuando ningún alelo domina} La dominancia completa no es la única posibilidad.
+
+\begin{definicion}{Dominancia incompleta y codominancia}
+Hay \textbf{dominancia incompleta} cuando el heterocigoto tiene un fenotipo intermedio entre los dos homocigotos. Hay
+\textbf{codominancia} cuando el heterocigoto muestra a la vez, completos, los dos fenotipos. Un gen puede tener además más de dos
+alelos en la población (\textbf{alelos múltiples}), aunque cada persona tenga solo dos.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\c/\t in {0/znoche/{C$^N$C$^N$},18/zgris!45/{C$^N$C$^B$},36/white/{C$^B$C$^B$}}{%
+    \fill[\c] (\x,0) circle (4); \draw[ztinta,line width=.4pt] (\x,0) circle (4);
+    \node[font=\zsf\tiny,text=ztinta] at (\x,-6.5) {\t};}
+  \fill[zazul!35,opacity=.6] (18,0) circle (4);
+  \foreach \x/\t in {0/negra,18/azul,36/blanca}{\node[font=\zsf\tiny,text=zgris] at (\x,6.5) {\t};}
+  \node[font=\zsf\tiny,text=zgris] at (9,0) {$\times$}; \node[font=\zsf\tiny,text=zgris] at (27,0) {$\times$};
+  \draw[zgris,line width=.4pt,-{Stealth[length=1.2mm]}] (0,-9)--(16,-12); \draw[zgris,line width=.4pt,-{Stealth[length=1.2mm]}] (36,-9)--(20,-12);
+  \node[font=\zsf\tiny,text=ztinta] at (18,-14.5) {hijos azules};
+\end{tikzpicture}}{Gallinas andaluzas: el heterocigoto tiene un color intermedio, gris azulado.}
+
+\begin{ejemplo}{Gallinas azules y grupos sanguíneos}
+(a) En las gallinas andaluzas, el cruce de una gallina negra (C$^N$C$^N$) con un gallo blanco salpicado (C$^B$C$^B$) da solo
+pollos de color gris azulado (figura 8.1.4). ¿Qué se espera al cruzar dos aves azules? (b) Los grupos sanguíneos ABO dependen
+de un gen con tres alelos: I$^A$ e I$^B$ son codominantes y los dos dominan sobre i. Un hombre de grupo A, hijo de una madre de
+grupo O, tiene hijos con una mujer de grupo B, hija de un padre de grupo O. ¿Qué grupos pueden tener los hijos y con qué
+probabilidad?
+
+\solucion (a) Las dos aves son C$^N$C$^B$. El cuadro da C$^N$C$^N$, C$^N$C$^B$, C$^B$C$^N$ y C$^B$C$^B$: un cuarto negras, la
+mitad azules y un cuarto blancas. Con dominancia incompleta, la proporción de fenotipos es $1:2:1$, igual a la de genotipos,
+porque cada genotipo se ve distinto. (b) El hombre es de grupo A y su madre era ii, así que le dio una i: es I$^A$i. La mujer,
+por la misma razón, es I$^B$i. Las cuatro casillas son I$^A$I$^B$ (grupo AB), I$^A$i (A), I$^B$i (B) e ii (O): cada grupo con
+probabilidad $\tfrac14$. Dos padres A y B pueden tener hijos de los cuatro grupos. \fin
+\end{ejemplo}
+
+\tema{Herencia ligada al sexo} En las personas, las mujeres tienen dos cromosomas X y los hombres un X y un Y. El Y es pequeño y
+casi no lleva los genes del X. Por eso un alelo recesivo del cromosoma X se manifiesta en un hombre aunque tenga una sola copia.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \icfcnherenciaPun{X$^H$}{X$^h$}{X$^H$}{Y}{X$^H$X$^H$}{X$^H$Y}{X$^H$X$^h$}{X$^h$Y}{zverde!25}{zverde!25}{zambar!30}{zcoral!35}
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (8,5) {padre sano};
+  \node[font=\zsf\tiny,text=zcoral,rotate=90,anchor=south] at (-5.5,-8) {madre portadora};
+\end{tikzpicture}}{Hemofilia: la mitad de los hijos varones la presentan; ninguna hija, pero la mitad son portadoras.}
+
+\begin{definicion}{Herencia ligada al cromosoma X}
+Un rasgo está \textbf{ligado al X} cuando su gen está en el cromosoma X. Un hombre recibe su único X de la madre y le pasa su X
+a todas sus hijas; el Y lo pasa a todos sus hijos varones. Los rasgos recesivos ligados al X, como la hemofilia, son mucho más
+frecuentes en hombres.
+\end{definicion}
+
+\begin{ejemplo}{Hemofilia en una familia}
+La hemofilia A, un problema de coagulación de la sangre, se debe a un alelo recesivo h del cromosoma X. Una mujer portadora
+(X$^H$X$^h$) tiene hijos con un hombre sano (X$^H$Y). ¿Qué se espera en sus hijas y en sus hijos varones?
+
+\solucion El cuadro (figura 8.1.5) da cuatro casillas: X$^H$X$^H$ y X$^H$X$^h$ (hijas), X$^H$Y y X$^h$Y (hijos). Ninguna hija
+es hemofílica, porque todas reciben el X$^H$ del padre; la mitad de las hijas son portadoras. Entre los hijos varones, la mitad
+es hemofílica: el X que reciben viene de la madre. Ojo con la pregunta: «la probabilidad de que \emph{un hijo varón} sea
+hemofílico» es $\tfrac12$, pero «la probabilidad de que un hijo cualquiera sea un varón hemofílico» es $\tfrac14$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Dominante» no quiere decir «más común» ni «mejor». La polidactilia (dedos de más) se debe a un alelo dominante y es
+    rara; muchos alelos recesivos son muy frecuentes.
+  \item Las proporciones $3:1$ o $1:1$ son probabilidades. En una familia de cuatro hijos de padres Aa puede no haber ningún
+    recesivo, o dos. La proporción aparece en muestras grandes.
+  \item Con dos genes en cromosomas distintos, cada uno se hereda independientemente (segunda ley de Mendel). Al cruzar dos
+    dihíbridos AaBb $\times$ AaBb los fenotipos salen en proporción $9:3:3:1$, que es $(3:1)\times(3:1)$.
+  \item Muchas características, como la estatura o el color de la piel, dependen de muchos genes y del ambiente; no siguen
+    proporciones sencillas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una mujer de grupo sanguíneo O tiene hijos con un hombre de grupo AB. Los grupos sanguíneos que pueden tener sus hijos son
+\par\vspace{2mm}
+\opc{A}{A o B, cada uno con probabilidad $\tfrac12$.}
+\opc{B}{A, B, AB u O.}
+\opc{C}{solo AB.}
+\opc{D}{AB u O, cada uno con probabilidad $\tfrac12$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La madre es ii y solo da i; el padre es I$^A$I$^B$ y da I$^A$ o I$^B$. Los hijos son
+  I$^A$i (grupo A) o I$^B$i (grupo B), mitad y mitad.}
+\trampa{zcoral}{\textbf{B} supone que cualquier mezcla es posible: para un hijo O haría falta una i del padre, y él no la tiene.}
+\trampa{zcoral}{\textbf{C} olvida que el hijo recibe un solo alelo del padre, no los dos.}
+\trampa{zcoral}{\textbf{D} «copia» los grupos de los padres: cada hijo recibe un alelo de cada uno, no el grupo completo de uno.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use que, en los labradores, B (negro) domina sobre b (chocolate).}
+\begin{probs}
+  \item ¿Qué fenotipo tiene un perro Bb? \res{Negro.}
+  \item ¿Qué genotipo tiene un labrador chocolate?
+  \item Un perro Bb, ¿es homocigoto o heterocigoto? \res{Heterocigoto.}
+  \item ¿Qué gametos produce un perro BB?
+  \item ¿Qué gametos produce un perro Bb y en qué proporción? \res{Gametos con B y gametos con b, mitad y mitad.}
+  \item ¿Puede un labrador chocolate llevar escondido el alelo negro? Explique.
+\end{probs}
+\grupo{En los problemas 7 a 12 arme el cuadro de Punnett. En el tomate, el fruto rojo (R) domina sobre el amarillo (r); en el maíz, el grano morado (P) domina sobre el amarillo (p).}
+\begin{probs}
+  \item RR $\times$ rr: genotipos y fenotipos de los hijos. \res{Todos Rr, de fruto rojo.}
+  \item Rr $\times$ RR: genotipos y fenotipos de los hijos.
+  \item Pp $\times$ pp: ¿qué fracción de los granos es amarilla? \res{$\tfrac12$: la mitad Pp (morados) y la mitad pp (amarillos).}
+  \item Pp $\times$ Pp da $640$ granos. ¿Cuántos amarillos se esperan?
+  \item Dos plantas de grano morado dan descendientes de los que cerca de un cuarto son amarillos. ¿Qué genotipos tienen? \res{Las dos son Pp.}
+  \item Una mazorca tiene la mitad de sus granos morados y la mitad amarillos. ¿Cuáles eran los genotipos de los padres?
+\end{probs}
+\grupo{En los problemas 13 a 16 calcule la probabilidad.}
+\begin{probs}
+  \item Dos padres Aa tienen tres hijos. ¿Probabilidad de que los tres sean aa? \res{$\left(\tfrac14\right)^3 = \tfrac{1}{64}$.}
+  \item Dos padres Aa. ¿Probabilidad de que el primer hijo sea aa y el segundo tenga el fenotipo dominante?
+  \item Una pareja Aa $\times$ aa. ¿Probabilidad de que un hijo sea aa? \res{$\tfrac12$.}
+  \item Dos padres Aa tienen un hijo de fenotipo dominante. ¿Probabilidad de que sea homocigoto?
+\end{probs}
+\grupo{En los problemas 17 a 20 trabaje con dominancia incompleta, grupos sanguíneos y herencia ligada al X.}
+\begin{probs}
+  \item Una gallina andaluza azul se cruza con un gallo negro. ¿Qué se espera? \res{La mitad azules (C$^N$C$^B$) y la mitad negras (C$^N$C$^N$).}
+  \item Dos personas de grupo AB tienen hijos. ¿Qué grupos pueden tener y con qué probabilidad?
+  \item Un hombre hemofílico (X$^h$Y) tiene hijos con una mujer no portadora (X$^H$X$^H$). ¿Qué se espera? \res{Todas las hijas portadoras (X$^H$X$^h$) y sanas; todos los hijos varones sanos (X$^H$Y).}
+  \item Un hombre hemofílico tiene hijos con una mujer portadora. ¿Qué se espera en hijas y en hijos varones?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En otro de sus cruces, Mendel obtuvo en la F$_2$ $787$ plantas de tallo alto y $277$ enanas. Calcule la razón y explique por qué no da exactamente $3$. \res{$787 \div 277 \approx 2.84$. Cada planta hereda al azar; la razón $3:1$ es lo esperado y los datos reales se acercan sin coincidir.}
+  \item En la calabaza, el fruto blanco (W) domina sobre el amarillo (w). Una planta de fruto blanco se cruza con una de fruto amarillo y da $41$ plantas de fruto blanco y $39$ de fruto amarillo. ¿Cuál es el genotipo de la planta blanca? ¿Cómo se llama este cruce?
+  \item Dos padres sin una enfermedad tienen un hijo que la tiene. ¿El alelo que la causa es dominante o recesivo? Explique. \res{Recesivo: los dos padres llevan el alelo escondido (son portadores) y el hijo recibió una copia de cada uno.}
+  \item ¿Por qué Mendel quitaba los estambres de las flores antes de polinizarlas a mano? ¿Qué variable controlaba?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Se cruzan dos plantas Aa y nacen $400$ plantas. El número esperado de plantas con el fenotipo recesivo es
+    \abcd{$100$}{$200$}{$300$}{$400$}
+    \res{A. Una casilla de cuatro es aa: $\tfrac14 \cdot 400 = 100$. C confunde con las dominantes.}
+  \item Dos padres de grupo A tienen un hijo de grupo O. Es correcto afirmar que
+    \abcd{el hijo no puede ser de ellos}{los dos padres son I$^A$i}{uno de los padres es I$^A$I$^A$}{el grupo O domina sobre el A}
+  \item Al cruzar dos gallinas andaluzas azules, la proporción de fenotipos esperada es
+    \abcd{$3$ azules : $1$ blanca}{$1$ negra : $2$ azules : $1$ blanca}{todas azules}{$1$ negra : $1$ blanca}
+    \res{B. Es dominancia incompleta: el heterocigoto (azul) se distingue de los dos homocigotos.}
+  \item Un padre hemofílico y una madre no portadora tienen un hijo varón. La probabilidad de que ese hijo sea hemofílico es
+    \abcd{$0$}{$\tfrac14$}{$\tfrac12$}{$1$}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué se dice que un rasgo recesivo puede «saltarse una generación»? \res{Porque los heterocigotos lo llevan escondido: pasa por padres que no lo muestran y reaparece cuando dos portadores tienen un hijo aa.}
+  \item Explique por qué un alelo dominante puede ser raro en una población.
+  \item ¿Pueden dos padres de grupo A tener un hijo de grupo O? \res{Sí, si los dos son I$^A$i: cada hijo tiene probabilidad $\tfrac14$ de ser ii.}
+  \item En el cruce AaBb $\times$ AaBb, con los genes en cromosomas distintos, ¿qué probabilidad tiene un hijo de ser aabb?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Reproducción}
+\begin{entrada}
+\begin{repaso}
+  \item Cromosomas homólogos, genes y alelos (sección 8.1).
+  \item Ley de la segregación (sección 8.1).
+  \item El núcleo de la célula (sección 2.1).
+  \item Potencias de $2$: $2^3 = 8$, $2^{10} = 1\,024$.
+\end{repaso}
+\introduccion Un campesino siembra yuca enterrando trozos de tallo, y cada trozo da una planta igual a la de donde salió. Una
+pareja de gatos, en cambio, tiene gatitos que no son iguales ni a los padres ni entre sí. Los dos son seres vivos que dejan
+descendencia, pero por caminos muy distintos, y esa diferencia decide algo muy importante: cuánta variedad hay en la siguiente
+generación.
+\begin{center}\itshape ¿Por qué los hermanos no son iguales si reciben los genes de los mismos padres?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.2 de Ciencias Naturales. En la app comparas reproducción con uno y con dos progenitores y cuentas
+cromosomas; aquí están las fases de la mitosis y de la meiosis, el conteo de cromátidas, los errores en la meiosis y un
+experimento para medir la duración de cada fase.}
+
+\tema{Uno o dos progenitores} Todo ser vivo viene de otro. La diferencia está en cuántos progenitores aportan información.
+
+\begin{definicion}{Reproducción asexual}
+En la \textbf{reproducción asexual} hay un solo progenitor y los descendientes son genéticamente iguales a él (son
+\textbf{clones}), salvo por mutaciones. Formas comunes: \textbf{fisión binaria} (la célula se parte en dos, como en las
+bacterias), \textbf{gemación} (sale una yema que se separa, como en la hidra), \textbf{fragmentación} (un trozo regenera el
+organismo, como en la planaria), \textbf{propagación vegetativa} (estacas, tubérculos o tallos, como en la yuca o la caña) y
+\textbf{partenogénesis} (un óvulo se desarrolla sin ser fecundado).
+\end{definicion}
+
+\begin{definicion}{Reproducción sexual}
+En la \textbf{reproducción sexual} dos progenitores producen células especiales, los \textbf{gametos} (óvulo y espermatozoide;
+en las plantas con flor, el núcleo masculino viaja en el polen). La unión de dos gametos es la \textbf{fecundación} y la célula
+que resulta es el \textbf{cigoto}, del que se desarrolla el nuevo individuo. Los hijos combinan información de los dos padres y
+son distintos entre sí.
+\end{definicion}
+
+\begin{ejemplo}{¿Con uno o con dos?}
+Diga si cada caso es reproducción asexual o sexual y de qué tipo: (a) un brazo de estrella de mar, separado del cuerpo, forma
+una estrella completa; (b) un agricultor siembra granos de arroz; (c) una hidra forma una pequeña hidra pegada a su costado que
+después se suelta; (d) un pulgón hembra tiene crías a partir de óvulos sin fecundar.
+
+\solucion (a) Asexual, por fragmentación: un solo progenitor. (b) Sexual: cada grano es una semilla, que contiene un embrión
+formado por la fecundación. (c) Asexual, por gemación. (d) Asexual, por partenogénesis: aunque haya óvulos, no hay segundo
+progenitor ni fecundación. La pregunta clave no es si hay «huevos» o «células sexuales», sino si se juntan dos. \fin
+\end{ejemplo}
+
+\tema{Diploide y haploide} Las células del cuerpo tienen los cromosomas en parejas de homólogos; los gametos tienen uno de
+cada pareja.
+
+\begin{definicion}{Número diploide y haploide}
+Una célula es \textbf{diploide} ($2n$) si tiene los cromosomas en parejas de homólogos, y \textbf{haploide} ($n$) si tiene un
+solo cromosoma de cada pareja. En los animales las células del cuerpo son diploides y los gametos haploides; en la fecundación,
+$n + n = 2n$.
+\end{definicion}
+
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lcc|lcc@{}}\toprule
+Especie & $2n$ & $n$ & Especie & $2n$ & $n$ \\ \midrule
+Mosca de la fruta & 8 & 4 & Arroz & 24 & 12 \\
+Cebolla & 16 & 8 & Gato & 38 & 19 \\
+Rana leopardo & 26 & 13 & Ser humano & 46 & 23 \\ \bottomrule
+\end{tabular}\end{center}
+
+El número de cromosomas no mide la complejidad: hay helechos con más de mil y peces con más que los humanos.
+
+\tema{La mitosis: dos copias iguales} Antes de dividirse, la célula copia su ADN en la \textbf{interfase}. Desde entonces y hasta
+que se reparte, cada cromosoma tiene dos \textbf{cromátidas hermanas}, copias idénticas unidas por el \textbf{centrómero}.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}[shift={(10,0)}]
+    \fill[zhielo!18] (0,0) circle (10); \draw[zgris,line width=.4pt] (0,0) circle (10);
+    \draw[zazul!60,line width=.4pt] (0,0) circle (6);
+    \draw[zazul,line width=.7pt] plot[smooth,domain=0:6.2,samples=25] ({-3+\x*.9},{2*sin(\x*120)});
+    \draw[zcoral,line width=.7pt] plot[smooth,domain=0:5.5,samples=25] ({-2.5+\x*.9},{-1.8+1.6*cos(\x*140)});
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-13.5) {Interfase};
+    \node[font=\zsf\tiny,text=zgris] at (0,-16.5) {el ADN se copia};
+  \end{scope}
+  \begin{scope}[shift={(36,0)}]
+    \fill[zhielo!18] (0,0) circle (10); \draw[zgris,line width=.4pt] (0,0) circle (10);
+    \draw[zazul!60,line width=.4pt,dashed] (0,0) circle (6.5);
+    \icfcnherenciaCd{-3}{1.5}{6}{zazul} \icfcnherenciaCd{2.5}{2}{6}{zcoral} \icfcnherenciaCd{-1}{-3.5}{3.5}{zazul} \icfcnherenciaCd{3.5}{-3}{3.5}{zcoral}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-13.5) {Profase};
+    \node[font=\zsf\tiny,text=zgris] at (0,-16.5) {se condensan};
+  \end{scope}
+  \begin{scope}[shift={(62,0)}]
+    \fill[zhielo!18] (0,0) circle (10); \draw[zgris,line width=.4pt] (0,0) circle (10);
+    \foreach \y in {-6,-2,2,6}{\draw[zgris!60,line width=.3pt] (-9,0)--(0,\y)--(9,0);}
+    \icfcnherenciaCd{0}{6.3}{4.2}{zazul} \icfcnherenciaCd{0}{2.1}{4.2}{zcoral} \icfcnherenciaCd{0}{-2.1}{2.8}{zazul} \icfcnherenciaCd{0}{-6}{2.8}{zcoral}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-13.5) {Metafase};
+    \node[font=\zsf\tiny,text=zgris] at (0,-16.5) {en el ecuador};
+  \end{scope}
+  \begin{scope}[shift={(86,0)}]
+    \fill[zhielo!18] (0,0) ellipse (11 and 9); \draw[zgris,line width=.4pt] (0,0) ellipse (11 and 9);
+    \foreach \s in {-1,1}{%
+      \icfcnherenciaCr{\s*6}{5}{3.6}{zazul} \icfcnherenciaCr{\s*7.4}{1.6}{3.6}{zcoral} \icfcnherenciaCr{\s*6.4}{-1.8}{2.4}{zazul} \icfcnherenciaCr{\s*7.4}{-5}{2.4}{zcoral}}
+    \draw[zgris,line width=.4pt,-{Stealth[length=1.1mm]}] (-1.5,0)--(-3.8,0); \draw[zgris,line width=.4pt,-{Stealth[length=1.1mm]}] (1.5,0)--(3.8,0);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-13.5) {Anafase};
+    \node[font=\zsf\tiny,text=zgris] at (0,-16.5) {se separan las cromátidas};
+  \end{scope}
+  \begin{scope}[shift={(113,0)}]
+    \foreach \s in {-1,1}{\fill[zhielo!18] (\s*6.2,0) circle (6.2); \draw[zgris,line width=.4pt] (\s*6.2,0) circle (6.2);
+      \icfcnherenciaCr{\s*6.2-2.2}{1.6}{3.4}{zazul} \icfcnherenciaCr{\s*6.2-.7}{1.6}{3.4}{zcoral} \icfcnherenciaCr{\s*6.2+.8}{-1.8}{2.2}{zazul} \icfcnherenciaCr{\s*6.2+2.3}{-1.8}{2.2}{zcoral}}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-13.5) {Telofase};
+    \node[font=\zsf\tiny,text=zgris] at (0,-16.5) {y citocinesis: dos células $2n$};
+  \end{scope}
+\end{tikzpicture}}{Mitosis de una célula con $2n = 4$ (dos pares de homólogos: azul del padre, coral de la madre). Cada hija
+recibe una cromátida de cada cromosoma: queda con los mismos cuatro cromosomas que la madre.}
+
+\begin{definicion}{Mitosis}
+La \textbf{mitosis} es la división del núcleo que produce \textbf{dos células hijas genéticamente iguales} a la madre y con su
+mismo número de cromosomas. Sus fases son \textbf{profase} (los cromosomas se condensan y se deshace la envoltura del núcleo),
+\textbf{metafase} (se alinean en el centro), \textbf{anafase} (las cromátidas hermanas se separan hacia los polos) y
+\textbf{telofase} (se forman dos núcleos); luego la \textbf{citocinesis} parte el citoplasma (figura 8.2.1). Sirve para crecer,
+reparar tejidos y, en muchos organismos, para la reproducción asexual.
+\end{definicion}
+
+\begin{propiedad}{Contar cromosomas y cromátidas}
+Se cuenta \emph{un cromosoma por cada centrómero}. Tras copiar el ADN, el número de cromosomas no cambia, pero cada uno tiene
+dos cromátidas. En la anafase, cuando las cromátidas se separan, cada una pasa a contar como un cromosoma.
+\end{propiedad}
+
+\begin{ejemplo}{Paso a paso en una célula de cebolla}
+Una célula de la raíz de la cebolla ($2n = 16$) entra en el ciclo celular. ¿Cuántos cromosomas y cuántas cromátidas hay (a)
+antes de copiar el ADN, (b) en la metafase, (c) en la anafase y (d) en cada célula hija?
+
+\solucion (a) $16$ cromosomas de una cromátida cada uno: $16$ cromátidas. (b) El ADN ya se copió: siguen siendo $16$
+cromosomas (16 centrómeros), pero cada uno con dos cromátidas: $32$ cromátidas. (c) Las cromátidas se separan y cada una tiene
+su centrómero: hay $32$ cromosomas en la célula, $16$ yendo a cada polo. (d) Cada hija recibe $16$ cromosomas de una cromátida:
+igual que la madre al empezar. El error típico es decir «la mitosis duplica los cromosomas» o «los divide a la mitad»: los
+\emph{copia} y los \emph{reparte}, y el número se conserva. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=6.4mm,y=.36mm]
+  \foreach \v in {0,20,40,60,80,100}{\draw[zlinea,line width=.3pt] (.45,\v)--(5.55,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (.42,\v) {\v};}
+  \foreach \x/\h/\t in {1/90/Inter.,2/5/Prof.,3/2/Metaf.,4/1/Anaf.,5/2/Telof.}{%
+    \fill[zverde!25] (\x-.3,0) rectangle (\x+.3,\h); \draw[zverde,line width=.4pt] (\x-.3,0) rectangle (\x+.3,\h);
+    \node[font=\zsf\tiny,text=ztinta] at (\x,-7) {\t}; \node[font=\zsf\tiny,text=zverde!70!black,anchor=south] at (\x,\h) {\h};}
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (.2,104) {\% de las células};
+\end{tikzpicture}}{Porcentaje de células de una punta de raíz que se encontraron en cada fase.}
+
+\begin{ejemplo}{¿Cuánto dura cada fase?}
+Un grupo observa al microscopio una punta de raíz de cebolla, teñida y aplastada, y clasifica $400$ células: $360$ en interfase,
+$20$ en profase, $8$ en metafase, $4$ en anafase y $8$ en telofase (figura 8.2.2). Se sabe que el ciclo completo dura unas
+$20$ horas. Estime cuánto dura cada fase. ¿Qué supone el cálculo?
+
+\solucion Las células de la raíz no se dividen sincronizadas: en un instante cualquiera, cada una está en un punto distinto del
+ciclo. Entonces, la fracción de células que se ve en una fase es la fracción del ciclo que dura esa fase:
+\[ t_{\text{fase}} = \frac{\text{células en la fase}}{\text{células contadas}} \cdot 20~\text{h} . \]
+Interfase: $\tfrac{360}{400} \cdot 20 = 18$~h. Profase: $\tfrac{20}{400} \cdot 20 = 1$~h. Metafase y telofase:
+$\tfrac{8}{400} \cdot 20 = 0.4$~h, unos $24$~min cada una. Anafase: $\tfrac{4}{400} \cdot 20 = 0.2$~h, unos $12$~min. Las
+duraciones suman $18 + 1 + 0.4 + 0.2 + 0.4 = 20$~h. El cálculo supone que las células están repartidas al azar en el ciclo y
+que se contaron suficientes; con $40$ células el resultado sería muy poco confiable. \fin
+\end{ejemplo}
+
+\tema{La meiosis: cuatro células con la mitad} Si los gametos tuvieran tantos cromosomas como las demás células, el número se
+duplicaría en cada generación. La meiosis lo evita.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}[shift={(11,0)}]
+    \fill[zhielo!18] (0,0) circle (10.5); \draw[zgris,line width=.4pt] (0,0) circle (10.5);
+    \icfcnherenciaCd{-3.2}{2.5}{7}{zazul} \icfcnherenciaCd{-.6}{2.5}{7}{zcoral}
+    \draw[zcoral,line width=1.4pt,line cap=round] (-3.75,5.2)--(-3.6,6);
+    \draw[zazul,line width=1.4pt,line cap=round] (-.05,5.2)--(.1,6);
+    \icfcnherenciaCd{3}{-4}{4}{zazul} \icfcnherenciaCd{5.6}{-4}{4}{zcoral}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-14) {Profase I};
+    \node[font=\zsf\tiny,text=zgris] at (0,-17) {homólogos en pareja; entrecruzamiento};
+  \end{scope}
+  \begin{scope}[shift={(40,0)}]
+    \fill[zhielo!18] (0,0) circle (10.5); \draw[zgris,line width=.4pt] (0,0) circle (10.5);
+    \draw[zgris!60,line width=.3pt,dashed] (0,-9)--(0,9);
+    \icfcnherenciaCd{-1.6}{3.5}{6}{zazul} \icfcnherenciaCd{1.6}{3.5}{6}{zcoral}
+    \icfcnherenciaCd{-1.6}{-4}{3.6}{zcoral} \icfcnherenciaCd{1.6}{-4}{3.6}{zazul}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-14) {Metafase I};
+    \node[font=\zsf\tiny,text=zgris] at (0,-17) {parejas en el ecuador};
+  \end{scope}
+  \draw[zgris,line width=.5pt,-{Stealth[length=1.6mm]}] (52,0)--(58,0);
+  \begin{scope}[shift={(70,0)}]
+    \foreach \y/\ca/\cb in {6/zazul/zcoral,-6/zcoral/zazul}{\fill[zhielo!18] (0,\y) circle (5.5); \draw[zgris,line width=.4pt] (0,\y) circle (5.5);}
+    \icfcnherenciaCd{-1.6}{6}{5}{zazul} \icfcnherenciaCd{1.8}{6}{3.2}{zcoral}
+    \icfcnherenciaCd{-1.6}{-6}{5}{zcoral} \icfcnherenciaCd{1.8}{-6}{3.2}{zazul}
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-14) {Fin de meiosis I};
+    \node[font=\zsf\tiny,text=zgris] at (0,-17) {dos células, $n$};
+  \end{scope}
+  \draw[zgris,line width=.5pt,-{Stealth[length=1.6mm]}] (78,0)--(84,0);
+  \begin{scope}[shift={(105,0)}]
+    \foreach \x/\y/\ca/\cb in {-7/6/zazul/zcoral,7/6/zazul/zcoral,-7/-6/zcoral/zazul,7/-6/zcoral/zazul}{%
+      \fill[zhielo!18] (\x,\y) circle (5); \draw[zgris,line width=.4pt] (\x,\y) circle (5);
+      \icfcnherenciaCr{\x-1.3}{\y}{5}{\ca} \icfcnherenciaCr{\x+1.3}{\y}{3.2}{\cb}}
+    \draw[zcoral,line width=1.5pt,line cap=round] (-8.3,7.9)--(-8.3,8.5);
+    \draw[zazul,line width=1.5pt,line cap=round] (-8.3,-4.1)--(-8.3,-3.5);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (0,-14) {Fin de meiosis II};
+    \node[font=\zsf\tiny,text=zgris] at (0,-17) {cuatro células $n$, todas distintas};
+  \end{scope}
+\end{tikzpicture}}{Meiosis de una célula con $2n = 4$. En la meiosis I se separan los homólogos (el número baja a la mitad); en la
+meiosis II se separan las cromátidas. El trozo de otro color es el resultado del entrecruzamiento.}
+
+\begin{definicion}{Meiosis}
+La \textbf{meiosis} es la división que forma los gametos. A partir de una célula diploide produce \textbf{cuatro células
+haploides}, distintas entre sí. Tiene dos divisiones seguidas tras una sola copia del ADN: en la \textbf{meiosis I} los
+homólogos se aparean, intercambian trozos (\textbf{entrecruzamiento}) y se separan, uno a cada célula; en la \textbf{meiosis
+II} se separan las cromátidas hermanas, como en una mitosis (figura 8.2.3).
+\end{definicion}
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & Mitosis & Meiosis \\ \midrule
+Divisiones & una & dos \\
+Células que produce & $2$, diploides ($2n$) & $4$, haploides ($n$) \\
+Las hijas son & iguales entre sí y a la madre & distintas entre sí y a la madre \\
+¿Se aparean los homólogos? & no & sí, en la profase I, con entrecruzamiento \\
+Para qué sirve & crecer, reparar, reproducción asexual & formar gametos \\ \bottomrule
+\end{tabularx}\end{center}
+
+\begin{ejemplo}{Cromosomas en la meiosis del chimpancé}
+Las células del cuerpo de un chimpancé tienen $48$ cromosomas. ¿Cuántos tiene cada célula (a) al terminar la meiosis I, (b) al
+terminar la meiosis II, y (c) cuántos tiene el cigoto?
+
+\solucion (a) En la meiosis I se separan los homólogos: cada célula recibe uno de cada pareja, $24$ cromosomas, pero cada uno
+todavía con dos cromátidas. (b) En la meiosis II se separan las cromátidas: cada uno de los cuatro gametos tiene $24$
+cromosomas de una cromátida. (c) El cigoto junta un óvulo y un espermatozoide: $24 + 24 = 48$. La reducción a la mitad ocurre
+en la meiosis I; la meiosis II no cambia el número de cromosomas, solo separa las cromátidas. \fin
+\end{ejemplo}
+
+\tema{De dónde sale la variedad} Dos hermanos que no son gemelos idénticos reciben de sus padres combinaciones distintas de
+alelos. Esa variedad tiene tres fuentes en la reproducción sexual, más una que comparten todos los seres vivos.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\ca/\cb [count=\i] in {0/zazul/zazul,10/zazul/zcoral,20/zcoral/zazul,30/zcoral/zcoral}{%
+    \fill[zhielo!18] (\x,0) circle (4.2); \draw[zgris,line width=.4pt] (\x,0) circle (4.2);
+    \icfcnherenciaCr{\x-1.2}{0}{4.6}{\ca} \icfcnherenciaCr{\x+1.2}{0}{2.8}{\cb}}
+  \begin{scope}[shift={(15,13)}]
+    \fill[zhielo!18] (0,0) ellipse (9 and 5); \draw[zgris,line width=.4pt] (0,0) ellipse (9 and 5);
+    \icfcnherenciaCr{-4}{0}{5}{zazul} \icfcnherenciaCr{-2}{0}{5}{zcoral} \icfcnherenciaCr{2}{0}{3}{zazul} \icfcnherenciaCr{4}{0}{3}{zcoral}
+  \end{scope}
+  \draw[zgris,line width=.4pt,-{Stealth[length=1.1mm]}] (15,7.4)--(15,5.2);
+  \node[font=\zsf\tiny,text=zgris] at (15,-7) {$2^2 = 4$ clases de gametos};
+\end{tikzpicture}}{Con dos pares de homólogos, cada gameto lleva uno de cada par al azar: hay cuatro combinaciones.}
+
+\begin{propiedad}{Fuentes de variedad genética}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Reparto independiente}: en la meiosis I cada pareja de homólogos se separa al azar, sin importar las demás. Con
+    $n$ parejas hay $2^n$ combinaciones de cromosomas en los gametos (figura 8.2.4).
+  \item \textbf{Entrecruzamiento}: los homólogos intercambian trozos, y se forman cromosomas con mezclas que no tenía ninguno de
+    los padres.
+  \item \textbf{Fecundación al azar}: cualquier óvulo puede unirse con cualquier espermatozoide.
+  \item \textbf{Mutaciones}: cambios en el ADN, que ocurren también en la reproducción asexual. Son la fuente última de alelos
+    nuevos.
+\end{itemize}
+\end{propiedad}
+
+\begin{ejemplo}{Cuántos gametos distintos}
+(a) ¿Cuántas combinaciones de cromosomas puede tener un gameto de la mosca de la fruta ($2n = 8$), sin contar el
+entrecruzamiento? (b) ¿Cuántas combinaciones de cigoto pueden salir de una pareja de moscas? (c) ¿Y para el ser humano?
+
+\solucion (a) Con $n = 4$ parejas, $2^4 = 16$ combinaciones. (b) Cada uno de los $16$ óvulos posibles puede unirse con cada
+uno de los $16$ espermatozoides posibles: $16 \cdot 16 = 256$. (c) Con $23$ parejas,
+$2^{23} = 8\,388\,608$ clases de gametos por persona, y $2^{23} \cdot 2^{23} = 2^{46} \approx 7 \times 10^{13}$ combinaciones de
+cigoto para una pareja, sin contar el entrecruzamiento, que multiplica todavía más. Por eso dos hermanos prácticamente nunca son
+iguales, salvo los gemelos idénticos, que salen de un mismo cigoto. \fin
+\end{ejemplo}
+
+\tema{Cuando la meiosis falla} A veces una pareja de homólogos no se separa en la meiosis (\textbf{no disyunción}): un gameto
+queda con un cromosoma de más y otro con uno de menos.
+
+\begin{ejemplo}{Cromosomas sexuales de más o de menos}
+(a) Un óvulo se forma con los dos cromosomas X porque no se separaron. Lo fecunda un espermatozoide normal que lleva un Y.
+¿Cuántos cromosomas tiene el cigoto y qué cromosomas sexuales? (b) Otro óvulo queda sin cromosoma X y lo fecunda un
+espermatozoide normal con X. ¿Y ahora?
+
+\solucion Un gameto humano normal tiene $23$ cromosomas: $22$ más uno sexual. (a) El óvulo tiene $22 + 2 = 24$ y el
+espermatozoide $23$: el cigoto tiene $24 + 23 = 47$, con XXY (síndrome de Klinefelter). (b) El óvulo tiene $22$ y el
+espermatozoide $23$: el cigoto tiene $45$, con un solo X (síndrome de Turner). En los dos casos la cuenta es la de siempre,
+cigoto = óvulo + espermatozoide, solo que un gameto no tenía el número normal. \fin
+\end{ejemplo}
+
+\tema{Ventajas de cada camino} La reproducción asexual es rápida, no necesita pareja y conserva intacta una combinación que
+funciona en un ambiente estable. Su debilidad es que todos los individuos son casi iguales.
+
+\begin{ejemplo}{La papa en Irlanda}
+A comienzos del siglo XIX, en Irlanda, buena parte de la población dependía de la papa, y se sembraban sobre todo unas pocas
+variedades, propagadas por tubérculos. Entre 1845 y 1849, un organismo parecido a un hongo (\textit{Phytophthora infestans})
+pudrió las cosechas año tras año; alrededor de un millón de personas murió y otro tanto emigró. Explique por qué el modo de
+reproducción de los cultivos agravó el desastre.
+
+\solucion Al propagarse por tubérculos, las plantas de una misma variedad eran clones: si una era vulnerable al patógeno,
+\emph{todas} lo eran, y la enfermedad pasó de un campo a otro sin encontrar plantas que la resistieran. En una población variada,
+producida por reproducción sexual, es más probable que algunos individuos tengan alelos que les permitan resistir. Por eso hoy
+los bancos de semillas conservan muchas variedades, incluidas las silvestres. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo contar cromosomas en cada paso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique el número diploide $2n$ de la especie (el de una célula del cuerpo).
+  \item Mitosis: las hijas tienen $2n$, igual que la madre.
+  \item Meiosis: los gametos tienen $n$; la reducción ocurre en la meiosis I.
+  \item Fecundación: cigoto $=$ número del óvulo $+$ número del espermatozoide.
+  \item Si preguntan por cromátidas, recuerde que entre la copia del ADN y la separación cada cromosoma tiene dos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Los organismos con reproducción sexual también hacen mitosis todo el tiempo: así crece un cigoto hasta tener billones de
+    células, y así cicatriza una herida.
+  \item Los gemelos idénticos salen de un solo cigoto que, en sus primeras divisiones, se separa en dos embriones: tienen el
+    mismo ADN porque todo se copió por mitosis.
+  \item Muchas plantas combinan los dos caminos: la fresa, la papa o el pasto se propagan por tallos o tubérculos y también
+    producen semillas.
+  \item Los híbridos de especies con distinto número de cromosomas suelen ser estériles: en la meiosis los cromosomas no
+    encuentran pareja.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una célula de la piel de un gato tiene $38$ cromosomas. Un espermatozoide normal del mismo gato tiene
+\par\vspace{2mm}
+\opc{A}{$19$ cromosomas, porque se formó por meiosis.}
+\opc{B}{$38$ cromosomas, porque todas las células de un individuo tienen los mismos.}
+\opc{C}{$76$ cromosomas, porque el ADN se copió antes de dividirse.}
+\opc{D}{$19$ cromosomas, porque se formó por mitosis.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Los gametos se forman por meiosis y tienen la mitad: $38 \div 2 = 19$.}
+\trampa{zcoral}{\textbf{B} es cierto para las células del cuerpo, no para los gametos.}
+\trampa{zcoral}{\textbf{C} confunde cromátidas con cromosomas: tras copiar el ADN hay $76$ cromátidas, no $76$ cromosomas, y
+  luego se reparten.}
+\trampa{zcoral}{\textbf{D} tiene el número bien y la razón mal: la mitosis conserva el número. Una razón falsa hace falsa la
+  opción.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la reproducción es asexual o sexual y de qué tipo.}
+\begin{probs}
+  \item Una bacteria se parte en dos células. \res{Asexual, por fisión binaria.}
+  \item A una levadura le sale una yema que se separa.
+  \item Una caña de azúcar crece de un trozo de tallo enterrado. \res{Asexual, por propagación vegetativa.}
+  \item Un pez sale de un huevo fecundado en el agua.
+  \item Una planaria cortada por la mitad forma dos planarias. \res{Asexual, por fragmentación.}
+  \item Una abeja macho (zángano) se desarrolla a partir de un óvulo sin fecundar.
+\end{probs}
+\grupo{En los problemas 7 a 14 cuente cromosomas (use la tabla de la página anterior si hace falta).}
+\begin{probs}
+  \item ¿Cuántos cromosomas tiene un óvulo de gata? \res{$19$.}
+  \item ¿Cuántos cromosomas tiene una célula de la hoja del arroz?
+  \item Una célula con $2n = 16$ está en la metafase de la mitosis. ¿Cuántos cromosomas y cuántas cromátidas tiene? \res{$16$ cromosomas y $32$ cromátidas.}
+  \item La misma célula del problema 9 pasa a la anafase. ¿Cuántos cromosomas hay en ella?
+  \item Una célula con $2n = 24$ hace mitosis. ¿Cuántos cromosomas tiene cada hija? \res{$24$.}
+  \item Una célula con $2n = 24$ hace meiosis. ¿Cuántos cromosomas tiene cada célula al terminar la meiosis I y al terminar la meiosis II?
+  \item ¿Cuántas células salen de una mitosis y cuántas de una meiosis? \res{Dos y cuatro.}
+  \item El cigoto de una rana leopardo tiene $26$ cromosomas. ¿Cuántos tenían el óvulo y el espermatozoide?
+\end{probs}
+\grupo{En los problemas 15 a 18 calcule o explique la variedad de los gametos.}
+\begin{probs}
+  \item Una especie tiene $2n = 6$. ¿Cuántas combinaciones de cromosomas pueden tener sus gametos, sin entrecruzamiento? \res{$2^3 = 8$.}
+  \item Una especie tiene $2n = 10$. ¿Cuántas combinaciones de cromosomas pueden tener sus gametos?
+  \item ¿Cuántas clases de gametos puede formar una persona solo por el reparto independiente de sus $23$ parejas? \res{$2^{23} = 8\,388\,608$, más de ocho millones.}
+  \item Nombre dos procesos de la meiosis que hacen distintos a dos hermanos.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En otra punta de raíz se contaron $500$ células y $10$ estaban en metafase. Si el ciclo dura $24$~h, ¿cuánto dura la metafase? \res{$\tfrac{10}{500} \cdot 24 = 0.48$~h, unos $29$~min.}
+  \item En la misma raíz del problema 19, $450$ células estaban en interfase. ¿Cuánto dura la interfase?
+  \item Un óvulo humano con $22$ cromosomas es fecundado por un espermatozoide normal. ¿Cuántos cromosomas tiene el cigoto? \res{$22 + 23 = 45$.}
+  \item Una empresa siembra miles de eucaliptos que salen todos de esquejes de un mismo árbol. ¿Qué riesgo corre? ¿Por qué?
+  \item ¿Por qué los gemelos idénticos tienen el mismo ADN y los mellizos no? \res{Los idénticos salen de un mismo cigoto, dividido por mitosis; los mellizos salen de dos óvulos fecundados por dos espermatozoides distintos.}
+  \item Un citricultor injerta en todos sus árboles ramas de un mismo naranjo. ¿Qué ventaja busca? ¿Qué desventaja acepta?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En la anafase de la mitosis se separan
+    \abcd{las cromátidas hermanas}{los cromosomas homólogos}{los gametos}{los dos núcleos}
+    \res{A. Los homólogos se separan en la meiosis I, no en la mitosis.}
+  \item Una diferencia entre mitosis y meiosis es que la meiosis
+    \abcd{produce dos células iguales}{no copia el ADN}{produce células con la mitad de los cromosomas}{solo ocurre en plantas}
+  \item Al unirse dos gametos, el cigoto tiene
+    \abcd{la mitad de los cromosomas de la especie}{el doble del número de la especie}{el número completo, mitad de cada progenitor}{solo los cromosomas de la madre}
+    \res{C. $n + n = 2n$.}
+  \item Si los gametos se formaran por mitosis, de una generación a la siguiente el número de cromosomas
+    \abcd{se mantendría}{se duplicaría}{bajaría a la mitad}{sería impar}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la meiosis necesita dos divisiones después de una sola copia del ADN? \res{Con una copia hay cuatro juegos de cromátidas por pareja de homólogos; para quedar con un solo juego por célula hacen falta dos repartos: primero los homólogos y luego las cromátidas.}
+  \item Una población de plantas solo se reproduce por estolones. ¿Puede haber en ella individuos distintos? ¿Cómo?
+  \item ¿Por qué una célula de la piel y una neurona de la misma persona tienen el mismo ADN? \res{Las dos vienen del mismo cigoto por mitosis, que copia el ADN sin cambiarlo.}
+  \item ¿Qué ventaja tiene para una especie que sus hijos no sean copias de los padres, si los padres ya sobrevivieron?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Selección natural}
+\begin{entrada}
+\begin{repaso}
+  \item Alelos y herencia (sección 8.1).
+  \item Fuentes de variedad: reproducción sexual y mutaciones (sección 8.2).
+  \item Porcentajes y lectura de gráficas (sección 1.2).
+\end{repaso}
+\introduccion En la década de 1940 el insecticida DDT acababa con casi todos los mosquitos de una zona. Pocos años después, en
+muchos lugares, el mismo insecticida casi no les hacía efecto. ¿Aprendieron los mosquitos a resistirlo? ¿El veneno los hizo más
+fuertes? Ningún mosquito cambió por haber sido fumigado; lo que cambió fue la población.
+\begin{center}\itshape ¿Cómo puede cambiar una población sin que cambie ninguno de sus individuos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 8.3 de Ciencias Naturales. En la app ordenas los pasos de la selección y lees cómo cambia una población; aquí
+están los experimentos que la ponen a prueba, el cálculo de proporciones, los tipos de selección y las pruebas de la evolución.}
+
+\tema{Darwin y Wallace} Charles Darwin viajó cinco años alrededor del mundo en el \textit{Beagle} (1831--1836) y pasó varias
+semanas en las islas Galápagos. Durante dos décadas reunió pruebas de que las especies cambian. En 1858, Alfred Russel Wallace,
+que había llegado por su cuenta a la misma idea, le escribió; ese año se presentaron juntos sus trabajos, y en 1859 Darwin
+publicó \textit{El origen de las especies}.
+
+\begin{definicion}{Población y evolución}
+Una \textbf{población} es el conjunto de individuos de una misma especie que viven en un lugar y pueden reproducirse entre sí. La
+\textbf{evolución} es el cambio, de generación en generación, en las características heredables de una población; dicho de otro
+modo, en la proporción de sus alelos.
+\end{definicion}
+
+\begin{definicion}{Selección natural}
+La \textbf{selección natural} ocurre siempre que se cumplen cuatro condiciones:
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=2pt,label=\arabic*.]
+  \item \textbf{Variación}: los individuos de la población son distintos.
+  \item \textbf{Herencia}: parte de esas diferencias pasa a los hijos.
+  \item \textbf{Sobreproducción}: nacen más individuos de los que pueden sobrevivir y reproducirse.
+  \item \textbf{Reproducción diferencial}: quienes tienen características favorables \emph{en ese ambiente} sobreviven y dejan
+    más hijos.
+\end{enumerate}
+Con el paso de las generaciones, las características favorables se vuelven más comunes en la población (figura 8.3.1).
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t in {0/1. Variación,32/2. Selección,64/3. Herencia,96/4. Nueva generación}{%
+    \fill[zambar!18] (\x,0) rectangle ++(28,20); \draw[zambar!50,line width=.3pt] (\x,0) rectangle ++(28,20);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche,anchor=west] at (\x,23) {\t};}
+  \foreach \x/\y/\c in {4/4/zverde,10/15/zambar!70!black,15/8/zverde,21/16/zverde,24/4/zambar!70!black,7/10/zverde,19/12/zverde,13/3/zverde}{\icfcnherenciaBicho{\x}{\y}{\c}}
+  \foreach \x/\y/\c in {36/4/zverde,42/15/zambar!70!black,47/8/zverde,53/16/zverde,56/4/zambar!70!black,39/10/zverde,51/12/zverde,45/3/zverde}{\icfcnherenciaBicho{\x}{\y}{\c}}
+  \foreach \x/\y in {36/4,47/8,53/16,39/10,45/3}{\draw[zcoral,line width=.7pt] (\x-2,\y-1.6)--(\x+2.4,\y+1.6) (\x-2,\y+1.6)--(\x+2.4,\y-1.6);}
+  \foreach \x/\y/\c in {70/14/zambar!70!black,80/14/zambar!70!black,75/6/zverde,88/6/zverde}{\icfcnherenciaBicho{\x}{\y}{\c}}
+  \draw[zgris,line width=.4pt,-{Stealth[length=1.1mm]}] (72,11.5)--(73,8.5); \draw[zgris,line width=.4pt,-{Stealth[length=1.1mm]}] (82,11.5)--(86,8.5);
+  \node[font=\zsf\tiny,text=zgris] at (78,1.8) {los hijos se parecen a los padres};
+  \foreach \x/\y/\c in {100/4/zambar!70!black,106/15/zambar!70!black,111/8/zverde,117/16/zambar!70!black,120/4/zambar!70!black,103/10/zambar!70!black,115/11/zambar!70!black,109/3/zambar!70!black}{\icfcnherenciaBicho{\x}{\y}{\c}}
+\end{tikzpicture}}{Escarabajos sobre suelo café. Las aves ven mejor a los verdes y se comen más; los cafés sobreviven, se
+reproducen y sus hijos son cafés. Ningún escarabajo cambió de color: cambió la proporción en la población.}
+
+\begin{ejemplo}{Las polillas de Manchester}
+La polilla moteada (\textit{Biston betularia}) descansa de día sobre los troncos, donde la cazan las aves. A comienzos del siglo
+XIX casi todas eran claras, con manchas, y pasaban desapercibidas sobre los líquenes de los troncos. Con la industria, el hollín
+mató los líquenes y oscureció los troncos; la forma oscura, muy rara al principio, se volvió la más común cerca de las ciudades
+industriales hacia finales del siglo XIX. Desde mediados del siglo XX, con las leyes de aire limpio, la forma clara volvió a
+predominar (figura 8.3.2). Explique los dos cambios con las cuatro condiciones.
+
+\solucion \textit{Variación}: había polillas claras y oscuras. \textit{Herencia}: el color se hereda (depende de un gen). \textit{Sobreproducción}: cada
+hembra pone cientos de huevos y la mayoría de las crías no llega a reproducirse. \textit{Reproducción diferencial}: sobre troncos
+oscuros, las aves encontraban más a las claras, y las oscuras dejaban más hijos; generación tras generación aumentó la
+proporción de oscuras. Cuando el aire se limpió, el ambiente cambió y con él lo que se favorecía: ahora las claras sobrevivían
+más. La misma característica es ventajosa o desventajosa según el ambiente. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.22mm,y=.3mm]
+  \foreach \v in {0,50,100}{\draw[zlinea,line width=.3pt] (1840,\v)--(2010,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (1838,\v) {\v};}
+  \foreach \a in {1850,1900,1950,2000}{\node[font=\zsf\tiny,text=zgris] at (\a,-9) {\a};}
+  \draw[znoche,line width=.9pt] plot[smooth] coordinates {(1848,2) (1870,35) (1885,80) (1900,93) (1930,95) (1960,93) (1975,75) (1990,40) (2000,15) (2008,6)};
+  \fill[zambar!25] (1956,0) rectangle (1960,100);
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south west,align=left] at (1962,82) {leyes de\\aire limpio};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (1840,104) {\% de polillas oscuras};
+\end{tikzpicture}}{Forma aproximada del cambio cerca de las ciudades industriales inglesas (gráfica esquemática).}
+
+\begin{ejemplo}{Un experimento de liberación y recaptura}
+Para poner a prueba la explicación, se puede hacer un experimento como los que se hicieron con esta polilla en los años
+cincuenta. Se marcan y se liberan $200$ polillas claras y $200$ oscuras en un bosque contaminado, y lo mismo en un bosque
+limpio; días después se recapturan con trampas de luz. Estos son datos de ejemplo:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & \multicolumn{2}{c}{Bosque contaminado} & \multicolumn{2}{c}{Bosque limpio} \\
+ & claras & oscuras & claras & oscuras \\ \midrule
+Liberadas & 200 & 200 & 200 & 200 \\
+Recapturadas & 26 & 54 & 50 & 20 \\ \bottomrule
+\end{tabular}\end{center}
+(a) Identifique las variables. (b) ¿Qué concluyen los datos? (c) ¿Prueban que las aves son la causa?
+
+\solucion (a) La variable independiente es el color de la polilla (y el tipo de bosque); la dependiente, la fracción
+recapturada, que mide cuántas sobrevivieron. Se mantienen iguales el número liberado, las trampas y el tiempo. Usar los dos
+bosques funciona como control: si un color sobreviviera más en los dos, la causa no sería el fondo. (b) En el bosque
+contaminado se recuperó el $\tfrac{26}{200} = 13\,\%$ de las claras y el $\tfrac{54}{200} = 27\,\%$ de las oscuras; en el
+limpio, el $25\,\%$ de las claras y el $10\,\%$ de las oscuras. Cada forma sobrevive más donde se confunde con el fondo. (c) No
+del todo: muestran que la supervivencia depende del color y del fondo, pero para atribuirla a las aves hay que observarlas
+cazando, cosa que también se hizo. Los datos apoyan una explicación; no la prueban más allá de lo que midieron. \fin
+\end{ejemplo}
+
+\tema{Primero la variación, después la selección} La explicación más común, y equivocada, es que los organismos cambian
+\emph{porque lo necesitan}: que el uso desarrolla un órgano, que el desuso lo atrofia, y que esos cambios se heredan. Es la idea
+que propuso Jean-Baptiste Lamarck en 1809. Lo que un individuo gana o pierde durante su vida no cambia el ADN de sus gametos:
+un levantador de pesas no tiene hijos más musculosos.
+
+\begin{propiedad}{Variación al azar, selección no al azar}
+Las mutaciones aparecen al azar, sin relación con lo que el organismo necesita. El ambiente no las produce: \emph{selecciona}
+entre las variantes que ya existen. La selección no es al azar: favorece a las que funcionan mejor en ese ambiente.
+\end{propiedad}
+
+\begin{ejemplo}{Las réplicas de Lederberg}
+En 1952 Joshua y Esther Lederberg sembraron bacterias en una placa sin antibiótico, donde crecieron cientos de colonias. Con un
+terciopelo estéril, como un sello, copiaron la posición de todas las colonias en varias placas con antibiótico. En cada réplica
+crecieron unas pocas colonias resistentes, y \emph{siempre en las mismas posiciones}. ¿Qué concluye esto?
+
+\solucion Si el antibiótico produjera la resistencia, cada réplica tendría colonias resistentes en lugares distintos, al azar.
+Como aparecen en las mismas posiciones, vienen de las mismas colonias de la placa original, que ya eran resistentes \emph{antes}
+de tocar el antibiótico. Los investigadores lo confirmaron: tomaron esas colonias de la placa original, que nunca había tenido
+antibiótico, y resultaron resistentes. El antibiótico no crea la resistencia: mata a las que no la tienen. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Los peces ciegos de las cavernas}
+En unas cuevas de México vive una forma de pez sin ojos funcionales, de la misma especie que otra forma con ojos que vive en los
+ríos cercanos. Un estudiante escribe: «Como en la oscuridad no usaban los ojos, se les fueron atrofiando y sus hijos nacieron sin
+ellos». Corrija la explicación.
+
+\solucion La explicación hace heredar algo adquirido por el desuso, como la de Lamarck. Una explicación por selección diría: en
+la población que llegó a las cuevas había variación en el desarrollo de los ojos, en parte heredable. En la oscuridad total los
+ojos no daban ventaja y sí un costo (construirlos y mantenerlos gasta energía, y son fáciles de lastimar); los individuos con
+ojos más reducidos ahorraban esa energía y dejaban, en promedio, más descendientes. Además, ya no había selección que eliminara
+las mutaciones que dañaban los ojos. Con muchas generaciones, la población quedó sin ojos funcionales. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=.3mm]
+  \foreach \v in {0,25,50,75,100}{\draw[zlinea,line width=.3pt] (0,\v)--(10.4,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \g in {0,2,...,10}{\node[font=\zsf\tiny,text=zgris] at (\g,-9) {\g};}
+  \draw[zcoral,line width=.9pt] plot[smooth] coordinates {(0,5) (1,62) (2,85) (3,93) (4,96) (5,97) (6,97.5) (7,98) (8,98) (9,98) (10,98)};
+  \foreach \g/\v in {0/5,1/62,2/85}{\fill[zcoral] (\g,\v) circle (1.6pt);}
+  \node[font=\zsf\tiny,text=zgris] at (5.2,-20) {generaciones};
+  \node[font=\zsf\tiny,text=zgris,anchor=south west] at (-.5,106) {\% de resistentes};
+\end{tikzpicture}}{Porcentaje de mosquitos resistentes si se fumiga en cada generación (modelo esquemático del ejemplo 5).}
+
+\begin{ejemplo}{Contar la selección}
+En una población de $2\,000$ mosquitos, $100$ tienen un alelo que los hace resistentes a un insecticida. Al fumigar mueren el
+$98\,\%$ de los mosquitos sensibles y el $38\,\%$ de los resistentes. (a) ¿Qué porcentaje de resistentes había antes y cuál hay
+después de fumigar? (b) Si se fumiga en cada generación, ¿cómo cambia ese porcentaje (figura 8.3.3)?
+
+\solucion (a) Antes: $\tfrac{100}{2\,000} = 5\,\%$. Sobreviven $2\,\%$ de los $1\,900$ sensibles, $0.02 \cdot 1\,900 = 38$, y
+$62\,\%$ de los $100$ resistentes, $0.62 \cdot 100 = 62$. Quedan $38 + 62 = 100$ mosquitos, de los cuales
+\[ \frac{62}{100} = 62\,\% \]
+son resistentes. Si se reproducen, la siguiente generación hereda esa proporción. (b) Con cada fumigación sube, primero muy
+rápido y luego cada vez menos: cuando casi todos son resistentes ya quedan pocos sensibles que eliminar y la curva se aplana
+cerca del $100\,\%$. Si se deja de fumigar y la resistencia tiene algún costo, la proporción puede volver a bajar despacio. \fin
+\end{ejemplo}
+
+\tema{Tres formas de seleccionar} Según qué individuos se favorecen, la distribución de una característica en la población
+cambia de manera distinta (figura 8.3.4).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t in {0/Direccional,44/Estabilizadora,88/Disruptiva}{%
+    \draw[ztinta,line width=.4pt] (\x,0)--(\x+36,0);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (\x+18,-4) {\t};}
+  \draw[zgris,line width=.7pt,dashed] plot[domain=0:36,samples=60] (\x,{16*exp(-((\x-18)/6)^2)});
+  \draw[zgris,line width=.7pt,dashed] plot[domain=0:36,samples=60] ({44+\x},{16*exp(-((\x-18)/6)^2)});
+  \draw[zgris,line width=.7pt,dashed] plot[domain=0:36,samples=60] ({88+\x},{16*exp(-((\x-18)/6)^2)});
+  \draw[zcoral,line width=1pt] plot[domain=0:36,samples=60] (\x,{16*exp(-((\x-25)/6)^2)});
+  \draw[zcoral,line width=1pt] plot[domain=0:36,samples=60] ({44+\x},{24*exp(-((\x-18)/3.8)^2)});
+  \draw[zcoral,line width=1pt] plot[domain=0:36,samples=60] ({88+\x},{13*exp(-((\x-9)/4)^2)+13*exp(-((\x-27)/4)^2)});
+  \draw[zcoral,line width=.5pt,-{Stealth[length=1.3mm]}] (18,19)--(25,19);
+  \draw[zgris,line width=.7pt,dashed] (88,27)--(93,27); \node[font=\zsf\tiny,text=zgris,anchor=west] at (94,27) {antes};
+  \draw[zcoral,line width=1pt] (106,27)--(111,27); \node[font=\zsf\tiny,text=zgris,anchor=west] at (112,27) {después};
+\end{tikzpicture}}{Distribución de una característica (por ejemplo, el tamaño del pico) antes y después de varias generaciones
+de selección. En la direccional se favorece un extremo; en la estabilizadora, el valor medio; en la disruptiva, los dos
+extremos.}
+
+\begin{definicion}{Selección direccional, estabilizadora y disruptiva}
+La selección es \textbf{direccional} cuando favorece a uno de los extremos y el promedio se corre hacia él; es
+\textbf{estabilizadora} cuando favorece los valores intermedios y la variación se reduce; es \textbf{disruptiva} cuando
+favorece los dos extremos frente a los intermedios.
+\end{definicion}
+
+\begin{ejemplo}{¿Qué clase de selección?}
+Clasifique: (a) En 1977 una sequía en una isla de las Galápagos dejó casi solo semillas grandes y duras; murió la mayoría de los
+pinzones de la isla, y en la generación siguiente el pico promedio era más alto y grueso. (b) Durante siglos, los recién nacidos
+de peso muy bajo o muy alto tuvieron menos probabilidad de sobrevivir que los de peso intermedio. (c) En un lago hay presas
+pequeñas cerca de la orilla y presas grandes en el fondo; los peces de tamaño medio no aprovechan bien ninguna de las dos.
+
+\solucion (a) \textbf{Direccional}: sobrevivieron más los de pico grande, capaces de romper las semillas duras, y el promedio se
+corrió hacia ese extremo. (b) \textbf{Estabilizadora}: se favorece el valor medio y se eliminan los extremos. (c)
+\textbf{Disruptiva}: se favorecen los pequeños y los grandes; si se mantiene, la población puede llegar a dividirse en dos
+formas. \fin
+\end{ejemplo}
+
+\tema{La selección artificial} Cuando son las personas las que escogen qué individuos se reproducen, se habla de
+\textbf{selección artificial}. Es el mismo mecanismo, con un criterio humano en lugar del ambiente. A partir de una sola
+especie de col silvestre se obtuvieron el repollo (seleccionando las yemas de la punta), el brócoli y la coliflor (las flores),
+las coles de Bruselas (las yemas laterales) y la col rizada (las hojas). Darwin usó la cría de palomas como prueba de lo mucho
+que puede cambiar una especie en pocas generaciones.
+
+\tema{Las pruebas de la evolución} La selección natural explica cómo cambian las poblaciones. Que todos los seres vivos
+desciendan de antepasados comunes lo muestran pruebas de clases muy distintas, que coinciden.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t in {0/humano,14/gato,28/ave}{\node[font=\zsf\tiny,text=zgris] at (\x+2,-25) {\t};}
+  % humano
+  \draw[zazul,line width=2pt,line cap=round] (2,0)--(2,-9);
+  \draw[zverde,line width=1.3pt,line cap=round] (1.2,-10)--(.9,-17) (2.8,-10)--(3.1,-17);
+  \fill[zambar] (0.4,-18) rectangle (3.6,-19.6);
+  \foreach \d in {-1.2,-.4,.4,1.2}{\draw[zviol,line width=.6pt] (2+\d,-20)--(2+1.4*\d,-23);} \draw[zviol,line width=.6pt] (.3,-19.5)--(-1,-21.5);
+  % gato
+  \draw[zazul,line width=2pt,line cap=round] (16,0)--(16,-7);
+  \draw[zverde,line width=1.3pt,line cap=round] (15.3,-8)--(15.2,-15) (16.7,-8)--(16.8,-15);
+  \fill[zambar] (14.6,-16) rectangle (17.4,-17.4);
+  \foreach \d in {-1.2,-.4,.4,1.2}{\draw[zviol,line width=.6pt] (16+\d,-17.8)--(16+1.1*\d,-20);}
+  % ave
+  \draw[zazul,line width=2pt,line cap=round] (28,0)--(30,-7);
+  \draw[zverde,line width=1.3pt,line cap=round] (29.6,-8.2)--(31.6,-15.5) (31,-7.8)--(33,-15);
+  \fill[zambar] (31.5,-16) rectangle (33.8,-17.4);
+  \draw[zviol,line width=.7pt] (32.2,-17.8)--(33.2,-23) (33.4,-17.8)--(34.6,-21);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (4,-3) {húmero};
+\end{tikzpicture}}{Extremidades anteriores homólogas: el mismo plan de huesos (húmero azul, radio y cúbito verdes, muñeca ámbar,
+dedos violeta) con formas y usos distintos.}
+
+\begin{definicion}{Órganos homólogos, análogos y vestigiales}
+Los \textbf{órganos homólogos} tienen la misma estructura y el mismo origen embrionario, aunque cumplan funciones distintas:
+indican un antepasado común (figura 8.3.5). Los \textbf{órganos análogos} cumplen la misma función pero tienen estructura y
+origen distintos: muestran que ambientes parecidos seleccionan soluciones parecidas. Los \textbf{órganos vestigiales} son restos
+reducidos de órganos que eran funcionales en los antepasados.
+\end{definicion}
+
+Las demás pruebas son: el \textbf{registro fósil}, ordenado por la edad de las rocas, con formas intermedias como
+\textit{Tiktaalik}, un pez con rasgos de animal de cuatro patas de hace unos $375$ millones de años; la \textbf{embriología}, porque
+los embriones de todos los vertebrados tienen en algún momento hendiduras en la garganta y cola; la \textbf{biogeografía}, porque
+las especies de una isla se parecen a las del continente más cercano y no a las de islas de clima parecido en otro océano; y la
+\textbf{comparación del ADN}: cuanto más cercano el parentesco, más parecidas las secuencias.
+
+\begin{ejemplo}{Clasificar pruebas}
+Diga qué clase de prueba es cada una y qué indica: (a) la aleta del pingüino y el ala de la paloma tienen los mismos huesos; (b)
+el ala de una libélula y el ala de un colibrí sirven para volar, pero la primera es una lámina sin huesos; (c) las pitones tienen
+dentro del cuerpo pequeños huesos de la cadera y de las patas traseras.
+
+\solucion (a) Órganos \textbf{homólogos}: un antepasado común con el mismo plan de huesos, modificado para nadar o para volar.
+(b) Órganos \textbf{análogos}: no indican parentesco cercano; muestran que el vuelo se seleccionó por separado en dos grupos.
+(c) Órganos \textbf{vestigiales}: indican que las serpientes descienden de reptiles con patas. Cuidado con la trampa del examen:
+que dos órganos sirvan para lo mismo \emph{no} prueba parentesco; la estructura sí. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Leer diferencias de ADN}
+Se compara un mismo tramo de ADN de $1\,000$ letras entre una especie P y otras cuatro. Estos son datos de ejemplo:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Especie comparada con P & Q & R & S & T \\ \midrule
+Letras distintas & 12 & 85 & 31 & 140 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Con cuál comparte P el antepasado más reciente? (b) Ordene las especies de más cercana a más lejana. (c) ¿Qué porcentaje
+del tramo comparten P y R?
+
+\solucion (a) Con Q: tiene menos diferencias. Las mutaciones se acumulan con el tiempo; dos especies que se separaron hace poco
+han tenido menos tiempo para acumular diferencias. (b) Q, S, R, T. (c) Difieren en $85$ de $1\,000$ letras, el $8.5\,\%$;
+comparten el $91.5\,\%$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo revisar una explicación evolutiva}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿La variación existía \emph{antes} del cambio del ambiente? Si la explicación dice que apareció «para» o «porque lo
+    necesitaba», está mal.
+  \item ¿La característica se hereda? Lo adquirido en la vida (músculos, cicatrices, costumbres) no cuenta.
+  \item ¿Qué la selecciona? Debe haber algo concreto: un depredador, un clima, un veneno, un alimento.
+  \item ¿Lo que cambia es la proporción en la población, a lo largo de generaciones, y no un individuo?
+  \item Desconfíe de verbos como «decidió», «quiso», «se esforzó», «se acostumbró» o «aprendió» aplicados a una especie.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Más apto» no quiere decir «más fuerte», sino que deja más descendientes en ese ambiente. Una polilla oscura es más
+    apta en un bosque con hollín y menos apta en uno limpio.
+  \item La selección actúa sobre individuos (unos sobreviven y otros no), pero quien evoluciona es la población.
+  \item No todo cambio evolutivo es selección. En poblaciones pequeñas, la proporción de un alelo puede cambiar por puro azar
+    (\textbf{deriva génica}), sin que dé ventaja.
+  \item Un alelo recesivo desfavorable no desaparece fácilmente: escondido en los heterocigotos, la selección casi no lo ve.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Durante años se usó el mismo raticida en una ciudad; al principio mataba casi todas las ratas que lo comían, y ahora casi no les
+hace efecto. La mejor explicación es que
+\par\vspace{2mm}
+\opc{A}{algunas ratas ya eran resistentes; sobrevivieron, se reprodujeron y sus crías heredaron la resistencia.}
+\opc{B}{el raticida produjo en las ratas que lo comieron mutaciones que las volvieron resistentes.}
+\opc{C}{las ratas aprendieron a soportar el veneno y enseñaron a sus crías.}
+\opc{D}{las ratas se acostumbraron poco a poco a comer el raticida.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Tiene las cuatro condiciones: variación previa, herencia y supervivencia diferencial
+  bajo el veneno.}
+\trampa{zcoral}{\textbf{B} invierte el orden: el veneno no fabrica la resistencia, selecciona la que ya existía.}
+\trampa{zcoral}{\textbf{C} confunde aprendizaje con herencia: lo aprendido no pasa por los genes.}
+\trampa{zcoral}{\textbf{D} habla de un cambio en cada individuo durante su vida; ese cambio no se hereda.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la explicación es correcta o tiene un error, y por qué.}
+\begin{probs}
+  \item «Los osos polares se volvieron blancos para camuflarse en la nieve.» \res{Tiene un error: atribuye un propósito. La variación en el color existía y los más claros cazaban mejor y dejaban más crías.}
+  \item «Entre los antepasados del oso polar había variación en el color del pelo; los más claros cazaban mejor en la nieve y tenían más crías.»
+  \item «Las bacterias se vuelven resistentes porque el antibiótico les enseña a defenderse.» \res{Error: el antibiótico no crea ni enseña la resistencia; mata a las sensibles y quedan las que ya eran resistentes.}
+  \item «Los guepardos son rápidos porque sus antepasados entrenaron mucho corriendo.»
+  \item «En el desierto, los cactus que perdían menos agua sobrevivían más y dejaban más descendientes; por eso hoy casi todos tienen espinas en lugar de hojas anchas.» \res{Correcta: variación, herencia y reproducción diferencial en ese ambiente.}
+  \item «Una persona que hace mucho ejercicio tendrá hijos más musculosos.»
+\end{probs}
+\grupo{En los problemas 7 a 12 calcule.}
+\begin{probs}
+  \item De $1\,000$ escarabajos, $150$ son cafés. Tras una temporada sobreviven $120$ cafés y $280$ verdes. ¿Qué porcentaje de cafés había antes y cuál hay después? \res{Antes $15\,\%$; después $\tfrac{120}{400} = 30\,\%$.}
+  \item De $500$ conejos, $40$ son blancos. Tras un invierno con nieve sobreviven $36$ blancos y $144$ cafés. ¿Qué porcentaje de blancos hay ahora?
+  \item La resistencia a un insecticida pasó del $2\,\%$ al $40\,\%$ de la población. ¿Cuántas veces aumentó la proporción? \res{$40 \div 2 = 20$ veces.}
+  \item La tabla da el porcentaje de resistentes en siete generaciones seguidas. ¿Entre qué generaciones subió más?
+    {\centering\zsf\footnotesize\begin{tabular}{@{}lccccccc@{}}\toprule Gen. & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule \% & 4 & 10 & 25 & 55 & 80 & 88 & 90 \\ \bottomrule\end{tabular}\par}
+  \item En la tabla del problema 10, ¿por qué el aumento es cada vez menor al final? \res{Porque ya casi todos son resistentes: quedan pocos sensibles que eliminar.}
+  \item Si en la población del problema 10 se deja de fumigar y ser resistente tiene un costo (crecen más despacio), ¿qué espera que pase con el porcentaje?
+\end{probs}
+\grupo{En los problemas 13 a 16 diga qué tipo de selección es.}
+\begin{probs}
+  \item En una especie de ave, las nidadas muy pequeñas y las muy grandes dejan menos pichones vivos que las medianas. \res{Estabilizadora.}
+  \item Tras años de sequía, en una población de plantas sobreviven más las de raíces más largas.
+  \item En una pradera con flores muy cortas y muy largas, los colibríes de pico mediano no se alimentan bien de ninguna. \res{Disruptiva.}
+  \item Unos criadores, generación tras generación, escogen las vacas que dan más leche para tener crías. ¿Quién selecciona y de qué tipo es la selección?
+\end{probs}
+\grupo{En los problemas 17 a 20 diga qué clase de prueba de la evolución es.}
+\begin{probs}
+  \item El brazo humano y la pata delantera del caballo tienen los mismos huesos. \res{Órganos homólogos: antepasado común.}
+  \item El ala de una libélula y el ala de una golondrina.
+  \item El kiwi tiene alas diminutas, escondidas bajo las plumas, y no vuela. \res{Órgano vestigial.}
+  \item Un fósil de hace millones de años tiene aletas con huesos parecidos a los de una pata.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Diseñe un experimento para saber si las aves cazan más escarabajos verdes que cafés sobre suelo café. Diga la variable independiente, la dependiente y el control. \res{Por ejemplo: igual número de modelos verdes y cafés sobre suelo café (y, como control, sobre suelo verde); la variable independiente es el color, la dependiente cuántos ataca o se lleva el ave en un tiempo fijo.}
+  \item En un bosque oscuro, el $70\,\%$ de los caracoles tiene concha oscura; en un pastizal claro cercano, solo el $20\,\%$. Proponga una explicación por selección natural y una forma de ponerla a prueba.
+  \item ¿Por qué no se deben tomar antibióticos para una gripa causada por virus? \res{No sirven contra los virus y, en cambio, eliminan bacterias sensibles del cuerpo y dejan a las resistentes, que se multiplican.}
+  \item ¿En qué se parecen y en qué se diferencian la selección de vacas lecheras y la selección natural?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Tras una sequía en la que solo quedaron semillas duras, sobrevivieron sobre todo las aves de pico grueso. En la siguiente generación se espera que el pico promedio sea
+    \abcd{más grueso}{más delgado}{igual}{más largo y delgado}
+    \res{A. Los sobrevivientes de pico grueso son los padres de la siguiente generación, y el rasgo se hereda.}
+  \item Que la aleta de un delfín y el brazo de una persona tengan los mismos huesos indica que
+    \abcd{cumplen la misma función}{tienen un antepasado común}{viven en el mismo ambiente}{son órganos análogos}
+  \item En una población de bacterias, $1$ de cada millón es resistente a un antibiótico. Tras un tratamiento con ese antibiótico, entre las sobrevivientes
+    \abcd{casi todas son resistentes}{casi ninguna es resistente}{la mitad es resistente}{la proporción no cambia}
+    \res{A. El antibiótico mata a las sensibles: las que quedan son, sobre todo, las que ya eran resistentes.}
+  \item ¿Cuál de estas condiciones \emph{no} es necesaria para que haya selección natural?
+    \abcd{Que los individuos sean distintos}{Que las diferencias se hereden}{Que los individuos quieran cambiar}{Que unos dejen más descendientes que otros}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué se dice que la selección actúa sobre individuos, pero que evolucionan las poblaciones? \res{Cada individuo sobrevive o no, pero no cambia sus genes; lo que cambia con las generaciones es la proporción de alelos de la población.}
+  \item ¿Puede la selección natural favorecer una característica que no aparece en ningún individuo de la población? Explique.
+  \item ¿Puede persistir durante muchas generaciones un alelo recesivo que, en homocigosis, es dañino? \res{Sí: en los heterocigotos queda escondido y la selección casi no actúa sobre él.}
+  \item ¿Es «la supervivencia del más fuerte» un buen resumen de la selección natural? Explique.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item En el tomate, R (rojo) domina sobre r (amarillo). ¿Qué se espera del cruce Rr $\times$ rr? \resp{La mitad Rr (rojos) y la mitad rr (amarillos).}
+  \item Una planta de fruto rojo cruzada con una amarilla da $52$ rojas y $49$ amarillas. ¿Cuál es el genotipo de la planta roja? \resp{Rr: aparecen amarillas, así que tenía una r escondida.}
+  \item Dos padres portadores (Aa) de un alelo recesivo tienen cuatro hijos. ¿Probabilidad de que ninguno sea aa? \resp{$\left(\tfrac34\right)^4 = \tfrac{81}{256} \approx 32\,\%$.}
+  \item Un hombre de grupo AB y una mujer de grupo AB. ¿Probabilidad de que un hijo sea de grupo AB? \resp{$\tfrac12$.}
+  \item Una mujer portadora de hemofilia y un hombre sano. ¿Probabilidad de que una hija sea portadora? \resp{$\tfrac12$.}
+  \item En un árbol genealógico, dos padres sanos tienen una hija con una enfermedad. ¿Puede ser un rasgo recesivo ligado al X? Explique. \resp{No: para que una hija tenga un rasgo recesivo ligado al X, su padre debería tenerlo, porque le pasa su único X. Es autosómico recesivo.}
+  \item Una especie tiene $2n = 30$. ¿Cuántos cromosomas tienen sus gametos y sus células de la piel? \resp{$15$ y $30$.}
+  \item Una célula con $2n = 12$ está en la metafase de la mitosis. ¿Cuántas cromátidas tiene? \resp{$24$.}
+  \item ¿Cuántas combinaciones de cromosomas puede tener un gameto de una especie con $2n = 12$? \resp{$2^6 = 64$.}
+  \item ¿En qué fase de la meiosis se reduce el número de cromosomas a la mitad? \resp{En la meiosis I, al separarse los homólogos.}
+  \item En $300$ células de una raíz, $15$ estaban en profase. Si el ciclo dura $20$~h, ¿cuánto dura la profase? \resp{$\tfrac{15}{300} \cdot 20 = 1$~h.}
+  \item Nombre una ventaja de la reproducción asexual y una de la sexual. \resp{Asexual: rápida y sin pareja. Sexual: produce variedad, que protege ante cambios del ambiente.}
+  \item De $800$ insectos, $40$ son resistentes. Tras fumigar sobreviven $36$ resistentes y $24$ sensibles. ¿Qué porcentaje de resistentes hay antes y después? \resp{Antes $5\,\%$; después $\tfrac{36}{60} = 60\,\%$.}
+  \item Corrija: «Las tortugas de las islas secas desarrollaron cuellos largos porque estiraban el cuello para alcanzar las ramas altas». \resp{Había variación heredable en el cuello; las de cuello más largo alcanzaban más alimento y dejaban más crías; la proporción cambió con las generaciones.}
+  \item ¿Qué diferencia hay entre órganos homólogos y análogos? \resp{Los homólogos tienen la misma estructura y origen (antepasado común); los análogos, la misma función con estructura distinta.}
+  \item ¿Por qué un cultivo formado por clones es más vulnerable a una enfermedad nueva? \resp{Todas las plantas tienen los mismos alelos: si una es vulnerable, todas lo son.}
+\end{probs}
+\end{problemas}

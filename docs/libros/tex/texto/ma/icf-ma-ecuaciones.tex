@@ -1,0 +1,1109 @@
+% Capítulo «Ecuaciones en contexto» (mundo icf-ma-ecuaciones de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Ecuaciones en\\contexto}{%
+  \lista{7.1}{Plantear ecuaciones}
+  \lista{7.2}{Expresiones algebraicas}
+  \lista{7.3}{Sistemas}
+  \lista{7.4}{Desigualdades}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zgris!25] (35,0)--(45,0)--(40,7)--cycle; \draw[ztinta,line width=.5pt] (35,0)--(45,0)--(40,7)--cycle;
+    \draw[ztinta,line width=.8pt] (40,6)--(40,30);
+    \draw[zazul,line width=1.3pt] (12,30)--(68,30); \fill[znoche] (40,30) circle (1.2);
+    \draw[zgris,line width=.4pt] (16,30)--(6,14) (16,30)--(26,14) (64,30)--(54,14) (64,30)--(74,14);
+    \draw[ztinta,line width=.8pt] (4,14) .. controls (8,11) and (24,11) .. (28,14);
+    \draw[ztinta,line width=.8pt] (52,14) .. controls (56,11) and (72,11) .. (76,14);
+    \foreach \x in {7,13}{\fill[zazul!25] (\x,14) rectangle ++(5,5); \draw[zazul,line width=.5pt] (\x,14) rectangle ++(5,5);
+      \node[font=\zsf\scriptsize,text=zazul] at (\x+2.5,16.5) {$x$};}
+    \fill[zambar!30] (19.5,14)--(25.5,14)--(24.5,19)--(20.5,19)--cycle; \draw[zambar,line width=.5pt] (19.5,14)--(25.5,14)--(24.5,19)--(20.5,19)--cycle;
+    \node[font=\zsf\scriptsize,text=ztinta] at (22.5,16.4) {3};
+    \fill[zambar!30] (55,14)--(62,14)--(61,20)--(56,20)--cycle; \draw[zambar,line width=.5pt] (55,14)--(62,14)--(61,20)--(56,20)--cycle;
+    \node[font=\zsf\scriptsize,text=ztinta] at (58.5,16.8) {5};
+    \fill[zambar!30] (65,14)--(72,14)--(71,20)--(66,20)--cycle; \draw[zambar,line width=.5pt] (65,14)--(72,14)--(71,20)--(66,20)--cycle;
+    \node[font=\zsf\scriptsize,text=ztinta] at (68.5,16.8) {6};
+    \node[font=\zsf\small,text=znoche] at (40,40) {$2x + 3 = 11$};
+    \node[font=\zsf\scriptsize,text=zgris] at (40,35) {lo mismo en los dos platillos};
+    \draw[ztinta,line width=.5pt,-{Stealth[length=1.4mm]}] (0,-6)--(80,-6);
+    \foreach \v in {0,...,8}{\draw[ztinta,line width=.4pt] (\v*9+4,-7.2)--(\v*9+4,-4.8); \node[font=\zsf\tiny,text=zgris] at (\v*9+4,-9.5) {\v};}
+    \draw[zcoral,line width=1.6pt] (40,-6)--(78,-6); \fill[zcoral] (40,-6) circle (1.1);
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=south] at (58,-5) {$x \ge 4$};
+  \end{tikzpicture}}{%
+  Muchas preguntas de la vida diaria esconden un número que no se conoce: cuántas boletas hay que vender para pagar la
+  imprenta, cuántos años faltan para que una edad sea el triple de otra, cuántos kilos se pueden cargar sin pasarse del límite.
+  El álgebra es la herramienta que convierte esas preguntas en algo que se puede resolver con método, sin adivinar.
+
+  El capítulo empieza por plantear ecuaciones: traducir una situación a una igualdad con una letra y resolverla. Después
+  trabaja con las expresiones algebraicas, las «frases» del álgebra: cómo se reducen, se multiplican y se factorizan. Luego
+  vienen los sistemas, cuando hay dos cantidades desconocidas y dos pistas, y al final las desigualdades, que no buscan un
+  número sino todos los que cumplen una condición.
+
+  En el examen casi nunca se pide resolver una ecuación suelta. Se pide escoger la ecuación que representa una situación,
+  interpretar una expresión o decidir cuántos objetos se pueden comprar. Por eso aquí el énfasis está en plantear, comprobar y
+  leer bien lo que se pregunta.}
+
+% =====================================================================
+\seccion{Plantear ecuaciones}
+\begin{entrada}
+\begin{repaso}
+  \item Operaciones con enteros y fracciones; jerarquía de las operaciones.
+  \item Porcentajes y descuentos (sección 2.2).
+  \item Perímetro de figuras (sección 4.1) y ángulos de un triángulo (sección 6.1).
+\end{repaso}
+\introduccion Un curso organizó una rifa: vendió cada boleta a $\$5\,000$ y la imprenta cobró $\$120\,000$ por todas las
+boletas. Al final la ganancia fue de $\$380\,000$. ¿Cuántas boletas se vendieron? Se puede ensayar con números hasta acertar,
+pero si los datos fueran menos redondos eso tomaría mucho tiempo. Esta sección enseña un método que funciona siempre:
+\begin{center}\itshape ¿Cómo se convierte una situación en una ecuación y cómo se resuelve?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.1 de Matemáticas. En la app equilibras balanzas y armas ecuaciones con fichas; aquí están las propiedades
+de la igualdad, la traducción de frases y los tipos de problemas que más salen.}
+
+\tema{Qué es una ecuación} Una \textbf{ecuación} es una igualdad entre dos expresiones en la que aparece una cantidad
+desconocida, la \textbf{incógnita}, que suele escribirse con una letra. La igualdad no es verdadera para cualquier valor de la
+letra: el problema es encontrar los que la hacen verdadera.
+
+\begin{definicion}{Ecuación, incógnita y solución}
+Una \textbf{solución} de una ecuación es un valor de la incógnita que, puesto en lugar de la letra, convierte la ecuación en
+una igualdad verdadera. \textbf{Resolver} una ecuación es hallar todas sus soluciones.
+\end{definicion}
+
+Por ejemplo, $x = 5$ es solución de $3x - 4 = 11$ porque $3(5) - 4 = 11$; en cambio, $x = 4$ no lo es, porque
+$3(4) - 4 = 8 \ne 11$.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.7pt] (20,0)--(20,22); \fill[zgris!25] (16,0)--(24,0)--(20,5)--cycle;
+  \draw[zazul,line width=1.1pt] (2,22)--(38,22);
+  \draw[ztinta,line width=.6pt] (0,8)--(16,8); \draw[ztinta,line width=.6pt] (24,8)--(40,8);
+  \draw[zgris,line width=.3pt] (8,22)--(1,8) (8,22)--(15,8) (32,22)--(25,8) (32,22)--(39,8);
+  \foreach \x in {1,5.5}{\fill[zazul!25] (\x,8) rectangle ++(4,4); \draw[zazul,line width=.4pt] (\x,8) rectangle ++(4,4);
+    \node[font=\zsf\tiny,text=zazul] at (\x+2,10) {$x$};}
+  \fill[zazul!8] (10,8) rectangle ++(4,4); \draw[zazul,line width=.4pt,dashed] (10,8) rectangle ++(4,4);
+  \node[font=\zsf\tiny,text=zazul!60] at (12,10) {$x$};
+  \draw[zcoral,line width=.5pt] (10,8)--(14,12) (10,12)--(14,8);
+  \fill[zambar!30] (2,12.5) rectangle ++(4,3.4); \draw[zambar,line width=.4pt,dashed] (2,12.5) rectangle ++(4,3.4);
+  \node[font=\zsf\tiny,text=ztinta] at (4,14.2) {4}; \draw[zcoral,line width=.5pt] (2,12.5)--(6,15.9);
+  \fill[zazul!8] (25,8) rectangle ++(4,4); \draw[zazul,line width=.4pt,dashed] (25,8) rectangle ++(4,4);
+  \node[font=\zsf\tiny,text=zazul!60] at (27,10) {$x$}; \draw[zcoral,line width=.5pt] (25,8)--(29,12) (25,12)--(29,8);
+  \fill[zambar!30] (30,8) rectangle ++(8,5); \draw[zambar,line width=.4pt] (30,8) rectangle ++(8,5);
+  \node[font=\zsf\tiny,text=ztinta] at (34,10.5) {10};
+  \node[font=\zsf\tiny,text=znoche] at (20,27) {$3x + 4 = x + 10$};
+\end{tikzpicture}}{Se quita una caja y 4 unidades de cada platillo: quedan $2x = 6$, y cada caja pesa $3$.}
+
+\tema{La balanza} Una ecuación se comporta como una balanza en equilibrio (figura 7.1.1): si se pone o se quita lo mismo en
+los dos platillos, sigue en equilibrio. Esa es toda la técnica para resolver.
+
+\begin{propiedad}{Propiedades de la igualdad}
+Si $A = B$, entonces también
+\[ A + c = B + c, \qquad A - c = B - c, \qquad c\,A = c\,B, \qquad \frac{A}{c} = \frac{B}{c} \ \ (c \ne 0). \]
+Es decir, una igualdad se conserva si a los dos lados se les hace la misma operación, salvo dividir entre cero.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Letras en los dos lados}
+Resuelva $7x - 9 = 3x + 15$ y compruebe.
+
+\solucion Se reúnen las $x$ en un lado y los números en el otro, haciendo siempre lo mismo en los dos lados:
+\begin{align*}
+7x - 9 - 3x &= 3x + 15 - 3x & &\text{(se resta $3x$)} \\
+4x - 9 + 9 &= 15 + 9 & &\text{(se suma $9$)} \\
+\tfrac{4x}{4} &= \tfrac{24}{4} & &\text{(se divide entre $4$)}
+\end{align*}
+y queda $x = 6$. Comprobación: $7(6) - 9 = 33$ y $3(6) + 15 = 33$. Los dos lados valen lo mismo. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Paréntesis y fracciones}
+Resuelva (a) $3(x - 4) = 2(x + 1) - 5$; (b) $\dfrac{x}{3} + \dfrac{x}{4} = 14$.
+
+\solucion (a) Primero se quitan los paréntesis: $3x - 12 = 2x + 2 - 5$, o sea $3x - 12 = 2x - 3$. Restando $2x$ y sumando
+$12$: $x = 9$. Comprobación: $3(5) = 15$ y $2(10) - 5 = 15$.
+
+(b) Las fracciones se eliminan multiplicando los dos lados por un múltiplo común de los denominadores, aquí $12$:
+\[ 12 \cdot \frac{x}{3} + 12 \cdot \frac{x}{4} = 12 \cdot 14 \quad\Longrightarrow\quad 4x + 3x = 168 \quad\Longrightarrow\quad
+   x = 24 . \]
+Comprobación: $\tfrac{24}{3} + \tfrac{24}{4} = 8 + 6 = 14$. \fin
+\end{ejemplo}
+
+\tema{De la frase a la letra} Plantear es traducir. Conviene tener a mano las traducciones más frecuentes, con $x$ como el
+número desconocido:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{30mm}@{}}\toprule
+\zsf\footnotesize Frase & \zsf\footnotesize Expresión \\ \midrule
+el doble de un número; su tercera parte & $2x$; \ $\tfrac{x}{3}$ \\
+el doble de un número, aumentado en $7$ & $2x + 7$ \\
+el doble de la suma de un número y $7$ & $2(x + 7)$ \\
+un número disminuido en su $20\,\%$ & $x - 0.2x = 0.8x$ \\
+tres enteros consecutivos & $x$, $x + 1$, $x + 2$ \\
+tres pares (o impares) consecutivos & $x$, $x + 2$, $x + 4$ \\
+$a$ excede a $b$ en $5$ & $a = b + 5$ \\
+la edad dentro de $6$ años; hace $6$ años & $x + 6$; \ $x - 6$ \\ \bottomrule
+\end{tabularx}\end{center}
+Las filas segunda y tercera muestran por qué hay que leer con cuidado: «el doble de un número, aumentado en $7$» y «el doble de
+la suma de un número y $7$» suenan parecido, pero con $x = 10$ la primera vale $27$ y la segunda $34$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Pares consecutivos}
+La suma de tres números pares consecutivos es $138$. ¿Cuáles son?
+
+\solucion Si el menor es $x$, los otros son $x + 2$ y $x + 4$ (de par en par se salta de $2$ en $2$). Entonces
+\[ x + (x + 2) + (x + 4) = 138 \quad\Longrightarrow\quad 3x + 6 = 138 \quad\Longrightarrow\quad 3x = 132
+   \quad\Longrightarrow\quad x = 44 . \]
+Los números son $44$, $46$ y $48$; su suma es $138$. Si se hubiera escrito $x + 1$ y $x + 2$, saldría $x = 45$, un número
+impar: el resultado mismo avisa del error. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo plantear y resolver un problema}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el problema completo y decida qué es la incógnita. Escríbala: «$x$ = número de boletas».
+  \item Escriba las demás cantidades con esa misma letra.
+  \item Busque una cantidad que se pueda decir de dos maneras e iguálelas: esa es la ecuación.
+  \item Resuelva con las propiedades de la igualdad.
+  \item Compruebe en el \emph{enunciado}, no solo en la ecuación, y responda lo que se preguntó, con sus unidades.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Problemas de edades} En estos problemas todas las personas cumplen años al mismo ritmo: si pasan $t$ años, a cada
+edad se le suma $t$. Lo que cambia es la \emph{razón} entre las edades.
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Cuándo será el triple?}
+Un padre tiene $38$ años y su hija $10$. ¿Dentro de cuántos años la edad del padre será el triple de la de su hija?
+
+\solucion Sea $t$ el número de años que deben pasar. Entonces el padre tendrá $38 + t$ y la hija $10 + t$:
+\[ 38 + t = 3(10 + t) \quad\Longrightarrow\quad 38 + t = 30 + 3t \quad\Longrightarrow\quad 8 = 2t \quad\Longrightarrow\quad t = 4 . \]
+Dentro de $4$ años tendrán $42$ y $14$, y $42 = 3 \cdot 14$. El error típico es escribir $38 + t = 3 \cdot 10 + t$: el tiempo
+también pasa para la hija, y el triple es de \emph{toda} su edad futura. \fin
+\end{ejemplo}
+
+\tema{Lo que se paga una vez y lo que se repite} En los problemas de costos hay cantidades fijas, que no dependen de la
+incógnita, y cantidades que se multiplican por ella.
+
+\Needspace{30mm}
+\begin{ejemplo}{La rifa}
+Resuelva el problema de la introducción.
+
+\solucion Sea $b$ el número de boletas vendidas. Entran $5\,000b$ pesos y sale una sola vez el pago de la imprenta:
+\[ \anota{ventas}{5\,000\,b} - \anota{imprenta, una vez}{120\,000} = 380\,000 \quad\Longrightarrow\quad 5\,000\,b = 500\,000
+   \quad\Longrightarrow\quad b = 100 . \]
+Se vendieron $100$ boletas. Comprobación: $100 \cdot 5\,000 = 500\,000$ y $500\,000 - 120\,000 = 380\,000$. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Un triángulo con sus lados enlazados}
+El lado mayor de un triángulo mide el doble del menor, y el lado mediano mide $4$ cm más que el menor. Si el perímetro es
+$44$ cm, ¿cuánto mide cada lado?
+
+\solucion Con $x$ el lado menor, los lados son $x$, $x + 4$ y $2x$:
+\[ x + (x + 4) + 2x = 44 \quad\Longrightarrow\quad 4x + 4 = 44 \quad\Longrightarrow\quad x = 10 . \]
+Los lados miden $10$, $14$ y $20$ cm. Compruebe también que el triángulo existe (sección 6.1): $10 + 14 = 24 > 20$. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Lo que queda}
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral!22] (0,0) rectangle (12,7); \draw[zcoral,line width=.5pt] (0,0) rectangle (12,7);
+  \fill[zambar!25] (12,0) rectangle (18,7); \draw[zambar,line width=.5pt] (12,0) rectangle (18,7);
+  \fill[zverde!22] (18,0) rectangle (36,7); \draw[zverde,line width=.5pt] (18,0) rectangle (36,7);
+  \node[font=\zsf\tiny,text=ztinta] at (6,3.5) {$\tfrac{x}{3}$}; \node[font=\zsf\tiny,text=ztinta] at (15,3.5) {15};
+  \node[font=\zsf\tiny,text=ztinta] at (27,3.5) {45 (queda)};
+  \draw[zazul,decorate,decoration={brace,amplitude=1.2mm},line width=.5pt] (36,-1)--(12,-1);
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (24,-3) {$\tfrac{2}{3}$ del dinero $= 60$ mil};
+  \foreach \x in {12,24}{\draw[zgris,line width=.3pt,dashed] (\x,7)--(\x,10);}
+  \draw[zgris,line width=.3pt] (0,10)--(36,10);
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (18,10) {$x$};
+\end{tikzpicture}}{El dinero de Sara en una barra: un tercio se va, y los otros dos tercios son $15 + 45 = 60$ mil.}%
+Sara gastó la tercera parte de su dinero en un libro y luego $\$15\,000$ en el almuerzo. Le quedaron $\$45\,000$. ¿Cuánto
+tenía?
+
+\solucion Con $x$ el dinero inicial, lo que le queda es lo que tenía menos lo que gastó:
+\[ x - \frac{x}{3} - 15\,000 = 45\,000 \quad\Longrightarrow\quad \frac{2x}{3} = 60\,000 \quad\Longrightarrow\quad
+   x = 90\,000 . \]
+La barra de la figura 7.1.2 lo muestra sin álgebra: los dos tercios que no fueron al libro son $15\,000 + 45\,000 = 60\,000$,
+así que cada tercio es $30\,000$. Comprobación: $90\,000 - 30\,000 - 15\,000 = 45\,000$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.6mm,y=1mm]
+  \draw[ztinta,line width=.6pt] (0,0)--(63,0);
+  \fill[znoche] (0,0) circle (.9); \fill[znoche] (63,0) circle (.9);
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (0,-1.5) {$A$}; \node[font=\zsf\tiny,text=znoche,anchor=north] at (63,-1.5) {$B$};
+  \draw[zazul,line width=.7pt,-{Stealth[length=1.3mm]}] (0,4)--(28,4); \node[font=\zsf\tiny,text=zazul,anchor=south] at (14,4.5) {$20$ km/h};
+  \draw[zcoral,line width=.7pt,-{Stealth[length=1.3mm]}] (63,4)--(32,4); \node[font=\zsf\tiny,text=zcoral,anchor=south] at (48,4.5) {$22$ km/h};
+  \draw[zverde,line width=.5pt,dashed] (30,-3)--(30,9); \node[font=\zsf\tiny,text=zverde,anchor=north] at (30,-3.4) {encuentro};
+  \draw[zgris,line width=.3pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (0,-9)--(63,-9); \node[font=\zsf\tiny,text=zgris,anchor=north] at (31.5,-9.5) {$63$ km};
+\end{tikzpicture}}{Cada hora la distancia entre los dos ciclistas se acorta $20 + 22 = 42$ km.}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos ciclistas que se acercan}
+Dos ciclistas salen al mismo tiempo de dos pueblos que están a $63$ km, uno hacia el otro. Uno va a $20$ km/h y el otro a
+$22$ km/h. ¿Cuánto tardan en encontrarse y a qué distancia del primer pueblo?
+
+\solucion En $t$ horas el primero recorre $20t$ y el segundo $22t$; se encuentran cuando entre los dos han cubierto los
+$63$ km (figura 7.1.3):
+\[ 20t + 22t = 63 \quad\Longrightarrow\quad 42t = 63 \quad\Longrightarrow\quad t = 1.5 \text{ horas.} \]
+El encuentro ocurre a $20 \cdot 1.5 = 30$ km del primer pueblo (y a $22 \cdot 1.5 = 33$ km del otro; $30 + 33 = 63$). \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una ecuación puede no tener solución: $2(x + 3) = 2x + 5$ lleva a $6 = 5$, que es falso para todo $x$. Y puede
+    tenerlas todas: $2(x + 3) = 2x + 6$ es verdadera para cualquier $x$ (es una \emph{identidad}).
+  \item Comprobar en el enunciado atrapa errores que la ecuación no ve: una cantidad de personas no puede ser $12.5$ ni
+    negativa. Si sale así, el planteamiento está mal.
+  \item Dividir los dos lados entre una expresión con la letra es peligroso, porque podría valer cero. De $x^2 = 5x$ no se
+    debe pasar a $x = 5$ dividiendo entre $x$: así se pierde la solución $x = 0$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Dentro de $6$ años, Rosa tendrá el doble de la edad que tenía hace $9$ años. Si $x$ es su edad actual, ¿cuál ecuación permite
+hallarla?
+\par\vspace{2mm}
+\opc{A}{$x + 6 = 2(x - 9)$}\quad\opc{B}{$x + 6 = 2x - 9$}\quad\opc{C}{$2(x + 6) = x - 9$}\quad\opc{D}{$x - 6 = 2(x + 9)$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La edad futura es $x + 6$ y la de hace $9$ años es $x - 9$; se dobla toda esa edad.
+  Sale $x = 24$: dentro de $6$ años tendrá $30$, el doble de los $15$ que tenía.}
+\trampa{zcoral}{\textbf{B} dobla solo la $x$ y no la edad completa de hace $9$ años.}
+\trampa{zcoral}{\textbf{C} pone el doble en el lado equivocado: dice que la edad pasada es el doble de la futura.}
+\trampa{zcoral}{\textbf{D} cambia el «dentro de» por «hace» y al revés.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 8 resuelva la ecuación y compruebe.}
+\begin{probs}
+  \item $5x - 8 = 2x + 13$ \res{$x = 7$.}
+  \item $9 - 2x = 3x - 16$ \res{$x = 5$.}
+  \item $4(x - 3) = 2x + 6$ \res{$x = 9$.}
+  \item $3(2x + 1) - 2(x - 4) = 23$ \res{$x = 3$.}
+  \item $\dfrac{x}{2} + \dfrac{x}{5} = 21$ \res{$x = 30$.}
+  \item $\dfrac{x + 1}{3} = \dfrac{x - 2}{2}$ \res{$x = 8$.}
+  \item $0.4x + 1.5 = 0.1x + 3$ \res{$x = 5$.}
+  \item $2(x + 5) = 2x + 7$ \res{No tiene solución: lleva a $10 = 7$.}
+\end{probs}
+\grupo{En los problemas 9 a 14 plantee una ecuación y resuélvala.}
+\begin{probs}
+  \item El triple de un número, disminuido en $7$, es $35$. ¿Cuál es el número? \res{$3x - 7 = 35$: $x = 14$.}
+  \item La mitad de un número más su cuarta parte es $27$. ¿Cuál es? \res{$\tfrac{3x}{4} = 27$: $x = 36$.}
+  \item Tres impares consecutivos suman $87$. ¿Cuáles son? \res{$27$, $29$ y $31$.}
+  \item Un número excede a otro en $12$ y los dos suman $70$. ¿Cuáles son? \res{$29$ y $41$.}
+  \item Si a un número se le suma $15$ y el resultado se multiplica por $4$, se obtiene $100$. ¿Cuál es? \res{$4(x + 15) = 100$: $x = 10$.}
+  \item Cuatro enteros consecutivos suman $106$. ¿Cuáles son? \res{$25$, $26$, $27$ y $28$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un plomero cobra $\$40\,000$ por la visita y $\$25\,000$ por cada hora de trabajo. Si cobró $\$165\,000$, ¿cuántas horas trabajó? \res{$40\,000 + 25\,000h = 165\,000$: $5$ horas.}
+  \item Ana tiene $14$ años y su abuelo $62$. ¿Dentro de cuántos años el abuelo tendrá el cuádruple de la edad de Ana? \res{$62 + t = 4(14 + t)$: dentro de $2$ años ($64$ y $16$).}
+  \item El largo de un rectángulo es $3$ cm menos que el triple del ancho, y su perímetro es $58$ cm. Halle sus lados. \res{$2(a + 3a - 3) = 58$: ancho $8$ cm, largo $21$ cm.}
+  \item Una persona gasta $\tfrac{2}{5}$ de su sueldo en arriendo y $\$300\,000$ en comida, y le quedan $\$900\,000$. ¿Cuál es su sueldo? \res{$0.6x = 1\,200\,000$: $\$2\,000\,000$.}
+  \item Dos buses salen a la vez de dos ciudades a $255$ km, uno hacia el otro, a $80$ y $90$ km/h. ¿Cuándo se cruzan? \res{$170t = 255$: a la hora y media.}
+  \item Una alcancía tiene monedas de $\$500$ y de $\$200$, el doble de monedas de $200$ que de $500$, y en total $\$27\,000$. ¿Cuántas hay de cada una? \res{$500x + 400x = 27\,000$: $30$ de $\$500$ y $60$ de $\$200$.}
+  \item Después de un descuento del $20\,\%$ un artículo cuesta $\$68\,000$. ¿Cuánto costaba antes? \res{$0.8x = 68\,000$: $\$85\,000$.}
+  \item Un ciclista sale a $15$ km/h. Una hora después sale otro, por la misma vía, a $20$ km/h. ¿Cuánto tarda el segundo en alcanzarlo? \res{$15(t + 1) = 20t$: $3$ horas.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La suma de tres números pares consecutivos es $78$. El mayor de ellos es
+    \abcd{$26$}{$28$}{$24$}{$30$} \res{B. Son $24$, $26$ y $28$.}
+  \item Un taxi cobra $\$4\,200$ de banderazo y $\$900$ por kilómetro. Un viaje costó $\$22\,200$. El recorrido fue de
+    \abcd{$20$ km}{$24.7$ km}{$18$ km}{$29.3$ km} \res{A. $(22\,200 - 4\,200) \div 900 = 20$.}
+  \item Si al doble de un número se le resta $9$, se obtiene lo mismo que si al número se le suma $6$. El número es
+    \abcd{$15$}{$5$}{$3$}{$-3$} \res{A. $2x - 9 = x + 6$ da $x = 15$.}
+  \item El lado de un triángulo equilátero mide $2$ cm más que el lado de un cuadrado, y los dos tienen el mismo perímetro. Si
+    $x$ es el lado del cuadrado, la ecuación es
+    \abcd{$3(x + 2) = 4x$}{$3x + 2 = 4x$}{$3x = 4(x + 2)$}{$x + 2 = 4x$} \res{A. Sale $x = 6$: perímetros de $24$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué la ecuación $3(x + 2) = 3x + 5$ no tiene solución? \res{Porque al quitar el paréntesis queda $3x + 6 = 3x + 5$, y ningún número cumple $6 = 5$.}
+  \item Invente un problema con contexto cuya ecuación sea $4x + 10 = 50$. \res{Por ejemplo: un parqueadero cobra $\$10$ mil fijos y $\$4$ mil por hora; si se pagaron $\$50$ mil, ¿cuántas horas? ($10$.)}
+  \item Un estudiante resuelve $x^2 = 3x$ dividiendo entre $x$ y obtiene $x = 3$. ¿Qué solución perdió y por qué? \res{Perdió $x = 0$: dividió entre $x$, que podía valer cero.}
+  \item ¿Por qué conviene comprobar la respuesta en el enunciado y no solo en la ecuación? \res{Porque si la ecuación quedó mal planteada, su solución la cumple igual, pero no responde el problema.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Expresiones algebraicas}
+\begin{entrada}
+\begin{repaso}
+  \item Potencias: $x^2 = x \cdot x$ y $x^3 = x \cdot x \cdot x$.
+  \item Ley de los signos: $(-3)(-4) = 12$ y $-(-5) = 5$.
+  \item Área del rectángulo y del cuadrado (sección 4.1).
+\end{repaso}
+\introduccion Un parqueadero cobra $\$2\,000$ por la primera hora y $\$1\,500$ por cada hora adicional. ¿Cuánto paga quien
+deja el carro $h$ horas? La respuesta es una \emph{expresión}: $2\,000 + 1\,500(h - 1)$. Con ella no hay que hacer una cuenta
+nueva para cada cliente; basta reemplazar $h$. Pero también se puede escribir de forma más simple, y saber hacerlo es la
+mitad del álgebra. Esta sección enseña a manejar estas «frases con letras» sin cambiar lo que dicen.
+\end{entrada}
+
+\enlaapp{Lección 7.2 de Matemáticas. En la app juntas piezas iguales y armas rectángulos; aquí están las reglas de los signos,
+los productos notables y la factorización, con su porqué.}
+
+\tema{Términos y coeficientes} Una \textbf{expresión algebraica} combina números y letras con sumas, restas, productos,
+cocientes y potencias. Las partes que se suman o se restan son sus \emph{términos}.
+
+\begin{definicion}{Término, coeficiente y términos semejantes}
+En un término como $-5x^2y$, el número $-5$ es el \textbf{coeficiente} y $x^2y$ es la \textbf{parte literal}. Dos términos son
+\textbf{semejantes} si tienen exactamente la misma parte literal (las mismas letras con los mismos exponentes): $4x^2$ y $-x^2$
+son semejantes; $4x^2$ y $4x$ no lo son.
+\end{definicion}
+
+Solo los términos semejantes se pueden reunir en uno solo, sumando sus coeficientes. Es como contar objetos: $3$ manzanas y
+$2$ manzanas son $5$ manzanas, pero $3$ manzanas y $2$ peras siguen siendo $3$ manzanas y $2$ peras.
+
+\Needspace{30mm}
+\begin{ejemplo}{Reducir términos semejantes}
+Simplifique (a) $4a^2 - 3a + 7 - a^2 + 5a - 10$; (b) $3xy - 2x + xy + 5x$.
+
+\solucion (a) Se agrupan por clase, cada término con el signo que lleva delante:
+\[ (4a^2 - a^2) + (-3a + 5a) + (7 - 10) = 3a^2 + 2a - 3 . \]
+(b) $3xy + xy = 4xy$ y $-2x + 5x = 3x$: queda $4xy + 3x$. Los términos $4xy$ y $3x$ no son semejantes y no se juntan. \fin
+\end{ejemplo}
+
+\tema{Valor numérico} Reemplazar las letras por números da el \textbf{valor numérico} de la expresión. Cada letra se cambia
+por su valor \emph{entre paréntesis}, y luego se respeta el orden: potencias, después productos y cocientes, al final sumas y
+restas.
+
+\Needspace{30mm}
+\begin{ejemplo}{Reemplazar un negativo}
+Halle el valor de $2x^2 - 3x + 1$ y de $-x^2$ cuando $x = -4$.
+
+\solucion Con paréntesis:
+\[ 2(-4)^2 - 3(-4) + 1 = 2 \cdot 16 + 12 + 1 = 45 . \]
+En $-x^2$ la potencia va primero y el signo después: $-(-4)^2 = -16$. En cambio $(-x)^2 = (4)^2 = 16$. Sin los paréntesis,
+$-4^2$ también vale $-16$, porque el exponente solo afecta al $4$. \fin
+\end{ejemplo}
+
+\tema{La propiedad distributiva} Multiplicar un número por una suma es multiplicarlo por cada sumando. Es la regla que permite
+quitar paréntesis.
+
+\begin{propiedad}{Propiedad distributiva y signo menos}
+Para cualesquiera números $a$, $b$ y $c$:
+\[ a(b + c) = ab + ac, \qquad a(b - c) = ab - ac, \qquad -(b - c) = -b + c . \]
+Un signo menos delante de un paréntesis cambia el signo de \emph{todos} los términos de adentro.
+\end{propiedad}
+
+La expresión de la introducción se simplifica así: $2\,000 + 1\,500(h - 1) = 2\,000 + 1\,500h - 1\,500 = 1\,500h + 500$. Por
+$6$ horas se pagan $1\,500 \cdot 6 + 500 = \$9\,500$.
+
+\Needspace{30mm}
+\begin{ejemplo}{El menos que se olvida}
+Simplifique $5(2x - 3) - 4(x - 6)$.
+
+\solucion El $-4$ multiplica a los dos términos del segundo paréntesis, y $(-4)(-6) = +24$:
+\[ 5(2x - 3) - 4(x - 6) = 10x - 15 - 4x + 24 = 6x + 9 . \]
+Una prueba rápida: con $x = 1$, la expresión original vale $5(-1) - 4(-5) = 15$, y la simplificada $6 + 9 = 15$. Si se
+hubiera escrito $-24$, la simplificada daría $6x - 39$, que con $x = 1$ vale $-33$. \fin
+\end{ejemplo}
+
+\tema{Multiplicar expresiones} Para multiplicar dos sumas, cada término de la primera multiplica a cada término de la segunda.
+Un rectángulo lo hace visible: sus lados son las dos sumas y su área es el producto, partida en pedazos (figura 7.2.1).
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos binomios}
+\figmargen{\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[zazul!22] (0,0) rectangle (2,1); \fill[zverde!20] (0,1) rectangle (2,2);
+  \fill[zambar!22] (2,0) rectangle (2.75,1); \fill[zcoral!18] (2,1) rectangle (2.75,2);
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (2.75,2); \draw[ztinta,line width=.4pt] (1,0)--(1,1) (2,0)--(2,2) (0,1)--(2.75,1);
+  \node[font=\zsf\tiny,text=ztinta] at (.5,.5) {$x^2$}; \node[font=\zsf\tiny,text=ztinta] at (1.5,.5) {$x^2$};
+  \node[font=\zsf\tiny,text=ztinta] at (1,1.5) {$8x$}; \node[font=\zsf\tiny,text=ztinta] at (2.375,.5) {$3x$};
+  \node[font=\zsf\tiny,text=ztinta] at (2.375,1.5) {$12$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (1,0) {$2x$}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (2.375,0) {$3$};
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,.5) {$x$}; \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,1.5) {$4$};
+\end{tikzpicture}}{El rectángulo de lados $2x + 3$ y $x + 4$ se parte en cuatro pedazos. Las franjas $8x$ y $3x$ son de la misma clase y se juntan.}%
+Desarrolle (a) $(x + 7)(x - 2)$; (b) $(2x + 3)(x + 4)$.
+
+\solucion (a) $x \cdot x + x(-2) + 7x + 7(-2) = x^2 - 2x + 7x - 14 = x^2 + 5x - 14$.
+(b) Con los cuatro pedazos de la figura 7.2.1: $2x \cdot x = 2x^2$, $\ 2x \cdot 4 = 8x$, $\ 3 \cdot x = 3x$ y
+$3 \cdot 4 = 12$. En total, $2x^2 + 11x + 12$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1cm,y=1cm]
+  \fill[zazul!22] (0,0) rectangle (1.6,1.6); \fill[zverde!20] (1.6,0) rectangle (2.4,1.6); \fill[zverde!20] (0,1.6) rectangle (1.6,2.4);
+  \fill[zambar!25] (1.6,1.6) rectangle (2.4,2.4);
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (2.4,2.4); \draw[ztinta,line width=.4pt] (1.6,0)--(1.6,2.4) (0,1.6)--(2.4,1.6);
+  \node[font=\zsf\scriptsize,text=ztinta] at (.8,.8) {$a^2$}; \node[font=\zsf\tiny,text=ztinta] at (2,.8) {$ab$};
+  \node[font=\zsf\tiny,text=ztinta] at (.8,2) {$ab$}; \node[font=\zsf\tiny,text=ztinta] at (2,2) {$b^2$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (.8,0) {$a$}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (2,0) {$b$};
+  \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,.8) {$a$}; \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,2) {$b$};
+\end{tikzpicture}}{El cuadrado de lado $a + b$ tiene cuatro pedazos, no dos: $(a + b)^2 = a^2 + 2ab + b^2$.}
+
+\tema{Productos notables} Algunos productos salen tanto que conviene reconocerlos de inmediato.
+
+\begin{propiedad}{Productos notables}
+\[ (a + b)^2 = a^2 + 2ab + b^2, \qquad (a - b)^2 = a^2 - 2ab + b^2, \qquad (a + b)(a - b) = a^2 - b^2 . \]
+\end{propiedad}
+
+\noindent La figura 7.2.2 explica el primero: el cuadrado de lado $a + b$ contiene los cuadrados $a^2$ y $b^2$, pero también
+dos rectángulos $ab$. En el tercero, los términos cruzados se cancelan: $(a + b)(a - b) = a^2 - ab + ab - b^2 = a^2 - b^2$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Usar los productos notables}
+(a) Desarrolle $(x + 6)^2$. (b) Calcule mentalmente $41 \cdot 39$ y $103^2$.
+
+\solucion (a) $(x + 6)^2 = x^2 + 2 \cdot 6 \cdot x + 36 = x^2 + 12x + 36$. El error común es escribir $x^2 + 36$, olvidando los
+dos rectángulos. (b) $41 \cdot 39 = (40 + 1)(40 - 1) = 1\,600 - 1 = 1\,599$, y
+$103^2 = (100 + 3)^2 = 10\,000 + 600 + 9 = 10\,609$. \fin
+\end{ejemplo}
+
+\tema{Factorizar} Factorizar es el camino de vuelta: escribir una expresión como un producto. Sirve para simplificar
+fracciones, resolver ecuaciones y reconocer estructuras. Los tres casos más frecuentes son:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Factor común}: $ab + ac = a(b + c)$.
+  \item \textbf{Diferencia de cuadrados}: $a^2 - b^2 = (a + b)(a - b)$.
+  \item \textbf{Trinomio} $x^2 + sx + p$: se buscan dos números que sumen $s$ y multiplicados den $p$; si son $m$ y $n$, entonces
+    $x^2 + sx + p = (x + m)(x + n)$.
+\end{itemize}
+
+\Needspace{30mm}
+\begin{ejemplo}{Tres factorizaciones}
+Factorice (a) $12x^2 - 18x$; (b) $x^2 - 49$; (c) $x^2 - x - 12$.
+
+\solucion (a) El mayor factor común de $12x^2$ y $18x$ es $6x$: $12x^2 - 18x = 6x(2x - 3)$. (b) Es $x^2 - 7^2$:
+$(x + 7)(x - 7)$. (c) Se buscan dos números con suma $-1$ y producto $-12$: son $-4$ y $3$. Entonces
+$x^2 - x - 12 = (x - 4)(x + 3)$. Compruebe multiplicando: $x^2 + 3x - 4x - 12 = x^2 - x - 12$. \fin
+\end{ejemplo}
+
+\tema{Expresiones que dicen algo} El álgebra permite probar afirmaciones para \emph{todos} los números a la vez.
+
+\Needspace{30mm}
+\begin{ejemplo}{Un truco con las cifras}
+Tome cualquier número de tres cifras y réstele la suma de sus cifras. Por ejemplo, $472 - (4 + 7 + 2) = 459$. Demuestre que el
+resultado siempre es múltiplo de $9$.
+
+\solucion Un número con cifras $a$, $b$ y $c$ (centenas, decenas y unidades) vale $100a + 10b + c$. Al restarle la suma de las
+cifras:
+\[ 100a + 10b + c - (a + b + c) = 99a + 9b = 9(11a + b) , \]
+que es $9$ por un entero. En el ejemplo, $459 = 9 \cdot 51$, y en efecto $11 \cdot 4 + 7 = 51$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!25] (0,0) rectangle (36,26); \draw[zambar,line width=.5pt] (0,0) rectangle (36,26);
+  \fill[zhielo!30] (3,3) rectangle (33,23); \draw[zazul,line width=.5pt] (3,3) rectangle (33,23);
+  \node[font=\zsf\tiny,text=zazul] at (18,13) {foto $30 \times 20$};
+  \draw[zgris,line width=.3pt,{Stealth[length=.9mm]}-{Stealth[length=.9mm]}] (33,13)--(36,13); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (36.3,13) {$x$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (18,0) {$30 + 2x$}; \node[font=\zsf\tiny,text=ztinta,anchor=east] at (0,13) {$20 + 2x$};
+\end{tikzpicture}}{El marco es lo que queda del rectángulo grande al quitar la foto.}
+
+\Needspace{30mm}
+\begin{ejemplo}{El área de un marco}
+Una foto de $30 \times 20$ cm lleva alrededor un marco de ancho $x$ cm (figura 7.2.3). Escriba el área del marco y calcúlela
+para $x = 3$.
+
+\solucion El rectángulo completo mide $(30 + 2x)$ por $(20 + 2x)$, porque el marco aparece a los dos lados. El área del marco
+es la del rectángulo completo menos la de la foto:
+\[ (30 + 2x)(20 + 2x) - 600 = 600 + 60x + 40x + 4x^2 - 600 = 4x^2 + 100x . \]
+Con $x = 3$: $4(9) + 300 = 336$~cm$^2$. Comprobación directa: $36 \cdot 26 - 600 = 936 - 600 = 336$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo saber si dos expresiones son equivalentes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Simplifique las dos: quite paréntesis y reúna términos semejantes. Si quedan iguales, son equivalentes.
+  \item Para descartar rápido, reemplace la letra por un número sencillo (evite $0$ y $1$, que esconden errores). Si dan
+    distinto, no son equivalentes.
+  \item Ojo: que coincidan con un número no prueba que sean equivalentes; para eso hay que simplificar.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item $(a + b)^2 \ne a^2 + b^2$. Con $a = 3$ y $b = 4$: $49 \ne 25$. Faltan los dos rectángulos $2ab$.
+  \item $x + x = 2x$, pero $x \cdot x = x^2$. Y $2x^2$ (el doble de $x^2$) no es $(2x)^2 = 4x^2$.
+  \item Al reemplazar un número negativo, póngalo siempre entre paréntesis: $x^2$ con $x = -3$ es $(-3)^2 = 9$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+¿Cuál expresión es equivalente a $(x - 3)^2 - (x^2 - 9)$?
+\par\vspace{2mm}
+\opc{A}{$-6x + 18$}\quad\opc{B}{$0$}\quad\opc{C}{$-6x$}\quad\opc{D}{$18$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} $(x - 3)^2 = x^2 - 6x + 9$ y $-(x^2 - 9) = -x^2 + 9$. Juntando:
+  $-6x + 18$.}
+\trampa{zcoral}{\textbf{B} supone que $(x - 3)^2 = x^2 - 9$: confunde el cuadrado con la diferencia de cuadrados.}
+\trampa{zcoral}{\textbf{C} olvida cambiar el signo del $-9$ al quitar el paréntesis: escribe $-x^2 - 9$.}
+\trampa{zcoral}{\textbf{D} desarrolla $(x - 3)^2$ como $x^2 + 9$, sin el término $-6x$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 simplifique.}
+\begin{probs}
+  \item $6x - 4 + 2x + 9$ \res{$8x + 5$.}
+  \item $3a^2 - 5a + 2a^2 + a - 7$ \res{$5a^2 - 4a - 7$.}
+  \item $7xy - 3x + 2xy - x$ \res{$9xy - 4x$.}
+  \item $4(3x - 2) - 5(x + 1)$ \res{$7x - 13$.}
+  \item $-2(a - 6) + 3(2a - 1)$ \res{$4a + 9$.}
+  \item $x(x + 3) - 2(x^2 - x)$ \res{$-x^2 + 5x$.}
+\end{probs}
+\grupo{En los problemas 7 a 9 halle el valor numérico.}
+\begin{probs}
+  \item $3x^2 - 2x + 5$, con $x = -1$ \res{$10$.}
+  \item $a^2 - 2ab + b^2$, con $a = 5$ y $b = -2$ \res{$49$.}
+  \item $-x^2 + 4x$, con $x = -3$ \res{$-21$.}
+\end{probs}
+\grupo{En los problemas 10 a 14 desarrolle.}
+\begin{probs}
+  \item $(x + 5)(x - 3)$ \res{$x^2 + 2x - 15$.}
+  \item $(3x - 1)(x + 2)$ \res{$3x^2 + 5x - 2$.}
+  \item $(x - 4)^2$ \res{$x^2 - 8x + 16$.}
+  \item $(2a + 5)^2$ \res{$4a^2 + 20a + 25$.}
+  \item $(y + 9)(y - 9)$ \res{$y^2 - 81$.}
+\end{probs}
+\grupo{En los problemas 15 a 18 factorice.}
+\begin{probs}
+  \item $15x + 20$ \res{$5(3x + 4)$.}
+  \item $8x^2 - 12x$ \res{$4x(2x - 3)$.}
+  \item $x^2 - 64$ \res{$(x + 8)(x - 8)$.}
+  \item $x^2 + 9x + 20$ \res{$(x + 4)(x + 5)$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Si $2a - b = 7$, ¿cuánto vale $6a - 3b + 4$? \res{$3(2a - b) + 4 = 25$.}
+  \item Un rectángulo mide $(x + 4)$ por $(x - 1)$. Escriba su área y su perímetro. \res{Área $x^2 + 3x - 4$; perímetro $4x + 6$.}
+  \item Un plan cobra $\$25\,000$ fijos e incluye $100$ minutos; cada minuto extra vale $\$300$. Escriba el costo para
+    $m > 100$ minutos y calcúlelo para $160$. \res{$25\,000 + 300(m - 100) = 300m - 5\,000$; con $160$: $\$43\,000$.}
+  \item Un jardín cuadrado de lado $x$ m se rodea con un andén de $1.5$ m de ancho. Escriba el área del andén y calcúlela si
+    $x = 10$. \res{$(x + 3)^2 - x^2 = 6x + 9$; con $x = 10$: $69$~m$^2$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La expresión $2(x + 3)^2$ es equivalente a
+    \abcd{$2x^2 + 18$}{$2x^2 + 12x + 18$}{$4x^2 + 24x + 36$}{$2x^2 + 6x + 9$} \res{B. $(x + 3)^2 = x^2 + 6x + 9$, y por $2$.}
+  \item Un rectángulo mide $2x$ de largo y $x + 3$ de ancho. Su perímetro es
+    \abcd{$6x + 6$}{$3x + 3$}{$2x^2 + 6x$}{$6x + 3$} \res{A. $2(2x + x + 3) = 6x + 6$. (C es el área.)}
+  \item La expresión $x^2 - 10x + 25$ es igual a
+    \abcd{$(x - 5)^2$}{$(x + 5)(x - 5)$}{$(x - 25)(x - 1)$}{$(x + 5)^2$} \res{A. Es el cuadrado de $x - 5$.}
+  \item Si $x = -2$, el valor de $x^3 - x^2$ es
+    \abcd{$4$}{$-4$}{$-12$}{$12$} \res{C. $(-8) - 4 = -12$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique con números por qué $(a + b)^2$ no es $a^2 + b^2$. \res{Con $a = 3$, $b = 4$: $(3 + 4)^2 = 49$ y $9 + 16 = 25$; faltan los dos rectángulos $2ab = 24$.}
+  \item Demuestre que la suma de tres enteros consecutivos siempre es múltiplo de $3$. \res{$n + (n + 1) + (n + 2) = 3n + 3 = 3(n + 1)$.}
+  \item ¿Para qué valores de $x$ es $x^2$ mayor que $x$? \res{Para $x > 1$ y para $x < 0$; entre $0$ y $1$, $x^2$ es menor o igual.}
+  \item Dibuje un cuadrado de lado $a$, quítele un cuadrado de lado $b$ en una esquina y explique con el dibujo por qué
+    $a^2 - b^2 = (a + b)(a - b)$. \res{La figura que queda se corta en dos rectángulos que, puestos uno tras otro, forman un rectángulo de lados $a + b$ y $a - b$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Sistemas}
+\begin{entrada}
+\begin{repaso}
+  \item Resolver ecuaciones lineales (sección 7.1).
+  \item Rectas en el plano cartesiano y pendiente (secciones 5.1 y 5.2).
+  \item Porcentajes de una cantidad (sección 2.2).
+\end{repaso}
+\introduccion En un examen de $40$ preguntas, cada respuesta correcta suma $3$ puntos y cada incorrecta resta $1$. Laura
+respondió todas y obtuvo $76$ puntos. ¿Cuántas acertó? Aquí hay dos cantidades desconocidas, las buenas y las malas, y dos
+datos que las amarran: cuántas son en total y cuántos puntos dan. Una sola ecuación con dos letras no basta; hacen falta dos
+ecuaciones que se cumplan a la vez.
+\end{entrada}
+
+\enlaapp{Lección 7.3 de Matemáticas. En la app comparas recibos y mueves un punto hasta que cumpla dos pistas; aquí están los
+métodos de sustitución y reducción, la lectura gráfica y los problemas de mezclas y corrientes.}
+
+\tema{Dos ecuaciones a la vez} Una ecuación como $x + y = 40$ tiene infinitas soluciones: $(30, 10)$, $(25, 15)$,
+$(39.5, 0.5)$\dots{} En el plano, todas ellas forman una recta. Si se agrega otra condición, solo sirven los pares que cumplan
+las dos.
+
+\begin{definicion}{Sistema de ecuaciones y solución}
+Un \textbf{sistema de dos ecuaciones lineales} con dos incógnitas es un par de ecuaciones de la forma $ax + by = c$ que deben
+cumplirse al mismo tiempo. Una \textbf{solución} del sistema es un par $(x, y)$ que hace verdaderas \emph{las dos} ecuaciones.
+Gráficamente, es un punto común de las dos rectas.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=.42cm,y=.3cm]
+  \foreach \x in {1,...,6}{\draw[zlinea,line width=.2pt] (\x,0)--(\x,8.5);}
+  \foreach \y in {1,...,8}{\draw[zlinea,line width=.2pt] (0,\y)--(6.5,\y);}
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1mm]}] (0,0)--(6.8,0); \draw[ztinta,line width=.5pt,-{Stealth[length=1mm]}] (0,0)--(0,8.9);
+  \draw[zazul,line width=.8pt] (.5,0)--(4.75,8.5); \node[font=\zsf\tiny,text=zazul,anchor=south] at (4.75,8.5) {$y = 2x - 1$};
+  \draw[zcoral,line width=.8pt] (1,8)--(6.33,0); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (5.2,2.2) {$3x + 2y = 19$};
+  \fill[znoche] (3,5) circle (2.5pt); \node[font=\zsf\tiny,text=znoche,anchor=east] at (2.85,5.3) {$(3, 5)$};
+  \foreach \x in {2,4,6}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,0) {\x};}
+  \foreach \y in {2,4,6,8}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\y) {\y};}
+\end{tikzpicture}}{Cada ecuación es una recta; la solución del sistema es el punto donde se cruzan.}
+
+\tema{Método de sustitución} Si en una ecuación una letra ya está despejada (o es fácil despejarla), se reemplaza en la otra.
+Queda una ecuación con una sola letra.
+
+\Needspace{30mm}
+\begin{ejemplo}{Sustituir}
+Resuelva el sistema $\;y = 2x - 1$, $\;3x + 2y = 19$.
+
+\solucion La primera ecuación dice cuánto vale $y$. Se lleva a la segunda:
+\[ 3x + 2(2x - 1) = 19 \quad\Longrightarrow\quad 7x - 2 = 19 \quad\Longrightarrow\quad x = 3 . \]
+Entonces $y = 2(3) - 1 = 5$. Compruebe en \emph{las dos}: $5 = 2(3) - 1$ y $3(3) + 2(5) = 19$. Es el punto donde se cruzan las
+rectas de la figura 7.3.1. \fin
+\end{ejemplo}
+
+\tema{Método de reducción} Si se suman o se restan las dos ecuaciones, lado con lado, el resultado también es verdadero. Se
+escoge la operación que hace desaparecer una letra.
+
+\Needspace{30mm}
+\begin{ejemplo}{El examen de Laura}
+Resuelva el problema de la introducción.
+
+\solucion Sean $b$ las respuestas buenas y $m$ las malas. Una ecuación cuenta preguntas y la otra cuenta puntos:
+\[ \begin{cases} b + m = 40 \\ 3b - m = 76 \end{cases} \]
+Al sumar las dos ecuaciones la $m$ desaparece: $4b = 116$, así que $b = 29$ y $m = 40 - 29 = 11$. Comprobación:
+$3(29) - 11 = 87 - 11 = 76$ puntos. Laura acertó $29$ preguntas. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Cuando hay que multiplicar primero}
+Resuelva $\;3x + 4y = 2$, $\;5x - 2y = 12$.
+
+\solucion Ninguna letra se cancela todavía. Si se multiplica la segunda ecuación por $2$, queda $10x - 4y = 24$, y ahora
+la $y$ tiene coeficientes opuestos:
+\[ (3x + 4y) + (10x - 4y) = 2 + 24 \quad\Longrightarrow\quad 13x = 26 \quad\Longrightarrow\quad x = 2 . \]
+En la primera ecuación, $6 + 4y = 2$, de donde $y = -1$. Comprobación en la segunda: $5(2) - 2(-1) = 12$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=.52]
+  \foreach \i/\t in {0/una solución,1/ninguna,2/infinitas}{\begin{scope}[shift={(0,-2.6*\i)}]
+    \draw[zlinea,line width=.4pt] (0,0) rectangle (3,2);
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (3.2,1) {\t};
+  \end{scope}}
+  \draw[zazul,line width=.7pt] (.2,.2)--(2.8,1.8); \draw[zcoral,line width=.7pt] (.2,1.8)--(2.8,.2); \fill[znoche] (1.5,1) circle (2.5pt);
+  \draw[zazul,line width=.7pt] (.2,-2.4)--(2.8,-1.2); \draw[zcoral,line width=.7pt] (.2,-1.8)--(2.8,-.6);
+  \draw[zazul,line width=2pt] (.2,-5)--(2.8,-3.4); \draw[zcoral,line width=.7pt,dashed] (.2,-5)--(2.8,-3.4);
+\end{tikzpicture}}{Dos rectas pueden cortarse, ser paralelas o ser la misma recta.}
+
+\tema{Cuántas soluciones tiene un sistema} Dos rectas del plano solo pueden estar en tres situaciones (figura 7.3.2), y cada
+una corresponde a un número de soluciones.
+
+\begin{propiedad}{Número de soluciones}
+Un sistema de dos ecuaciones lineales tiene
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{una solución} si las rectas se cortan (tienen pendientes distintas);
+  \item \textbf{ninguna} si las rectas son paralelas y distintas: al resolver aparece algo falso, como $0 = 3$;
+  \item \textbf{infinitas} si las dos ecuaciones son la misma recta: al resolver aparece algo siempre cierto, como $0 = 0$.
+\end{itemize}
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Ninguna o infinitas?}
+¿Cuántas soluciones tiene cada sistema? (a) $2x + 3y = 6$ y $4x + 6y = 15$. (b) $2x + 3y = 6$ y $4x + 6y = 12$.
+
+\solucion En los dos sistemas la segunda ecuación tiene los coeficientes de la primera multiplicados por $2$: las rectas
+tienen la misma inclinación. (a) Al dividir la segunda entre $2$ queda $2x + 3y = 7.5$; la misma expresión no puede valer $6$
+y $7.5$ a la vez. Las rectas son paralelas: \emph{ninguna} solución. (b) Al dividir entre $2$ queda exactamente la primera
+ecuación: es la misma recta y hay \emph{infinitas} soluciones. \fin
+\end{ejemplo}
+
+\tema{Suma y diferencia} Cuando se conoce la suma de dos cantidades y su diferencia, hay un atajo: la mayor es la suma más la
+diferencia, repartida en dos.
+
+\Needspace{30mm}
+\begin{ejemplo}{El terreno rectangular}
+Un terreno rectangular tiene $86$~m de perímetro, y el largo le lleva $13$~m al ancho. ¿Cuánto miden?
+
+\solucion La mitad del perímetro es largo más ancho: $\ell + a = 43$. Y $\ell - a = 13$. Sumando, $2\ell = 56$ y $\ell = 28$;
+restando, $2a = 30$ y $a = 15$. Comprobación: $2(28 + 15) = 86$ y $28 - 15 = 13$. \fin
+\end{ejemplo}
+
+\tema{Mezclas y corrientes} Dos tipos de problema del examen se resuelven con el mismo esquema: una ecuación para la
+\emph{cantidad} y otra para el \emph{valor} (precio, sustancia pura o velocidad).
+
+\Needspace{30mm}
+\begin{ejemplo}{La mezcla de café}
+Un tostador mezcla café de $\$36\,000$ el kilo con café de $\$26\,000$ el kilo para obtener $12$ kilos que valgan
+$\$30\,000$ el kilo. ¿Cuántos kilos pone de cada uno?
+
+\solucion Con $x$ kilos del caro y $y$ del barato, en miles de pesos:
+\[ \begin{cases} x + y = 12 & \text{(kilos)} \\ 36x + 26y = 12 \cdot 30 = 360 & \text{(valor)} \end{cases} \]
+Sustituyendo $y = 12 - x$: $36x + 312 - 26x = 360$, $10x = 48$ y $x = 4.8$. Pone $4.8$~kg del caro y $7.2$~kg del barato.
+Comprobación: $36(4.8) + 26(7.2) = 172.8 + 187.2 = 360$. Como el precio final está más cerca del barato, lleva más del barato. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos soluciones de distinta concentración}
+¿Cuántos litros de una solución al $10\,\%$ y cuántos de una al $40\,\%$ hay que mezclar para obtener $30$ litros al
+$20\,\%$?
+
+\solucion Con $x$ litros al $10\,\%$ e $y$ al $40\,\%$: los litros dan $x + y = 30$, y la sustancia pura da
+$0.1x + 0.4y = 0.2 \cdot 30 = 6$. Multiplicando la segunda por $10$: $x + 4y = 60$. Restando la primera: $3y = 30$, $y = 10$
+y $x = 20$. Comprobación: $0.1(20) + 0.4(10) = 2 + 4 = 6$ litros de sustancia pura. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{La lancha y el río}
+Una lancha recorre $36$ km río abajo en $2$ horas y regresa río arriba en $3$ horas. ¿Cuál es la velocidad de la lancha en
+agua quieta y cuál la de la corriente?
+
+\solucion Río abajo la corriente empuja y las velocidades se suman: $v + c = 36 \div 2 = 18$. Río arriba se restan:
+$v - c = 36 \div 3 = 12$. Sumando, $2v = 30$: la lancha va a $15$ km/h y la corriente a $3$ km/h. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo plantear y resolver un sistema}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Nombre las dos incógnitas con sus unidades.
+  \item Escriba una ecuación por cada total que da el problema (cantidad, dinero, puntos, sustancia, distancia).
+  \item Si una letra está despejada, sustituya; si hay coeficientes iguales u opuestos, sume o reste.
+  \item Compruebe la pareja en las \emph{dos} ecuaciones y en el enunciado.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un par que cumple solo una de las ecuaciones no es solución. En las preguntas de opciones, una trampa típica es una
+    pareja que cumple la primera ecuación pero no la segunda.
+  \item Muchos problemas de dos tipos de objetos se pueden resolver también suponiendo que todos son de un tipo y corrigiendo;
+    el sistema hace lo mismo de forma ordenada.
+  \item Si en un problema de personas u objetos sale una cantidad con decimales o negativa, el planteamiento tiene un error.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un cine vendió $250$ boletas, unas de niño a $\$9\,000$ y otras de adulto a $\$14\,000$, y recaudó $\$3\,000\,000$. ¿Cuántas
+boletas de adulto vendió?
+\par\vspace{2mm}
+\opc{A}{$100$}\quad\opc{B}{$150$}\quad\opc{C}{$125$}\quad\opc{D}{$214$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zcoral}{\textbf{A} es la cantidad de boletas de niño, no de adulto.}
+\trampa{zverde}{\textbf{B es la correcta.} En miles: $n + a = 250$ y $9n + 14a = 3\,000$. Con $n = 250 - a$:
+  $2\,250 + 5a = 3\,000$, $a = 150$. Comprobación: $100 \cdot 9 + 150 \cdot 14 = 900 + 2\,100 = 3\,000$.}
+\trampa{zcoral}{\textbf{C} reparte las boletas por mitades, sin usar el dinero.}
+\trampa{zcoral}{\textbf{D} divide todo el dinero entre el precio de adulto, como si no hubiera boletas de niño.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 8 resuelva el sistema.}
+\begin{probs}
+  \item $x + y = 20$, $\ x - y = 6$ \res{$x = 13$, $y = 7$.}
+  \item $2x + y = 11$, $\ x - y = 1$ \res{$x = 4$, $y = 3$.}
+  \item $y = 3x$, $\ 2x + y = 25$ \res{$x = 5$, $y = 15$.}
+  \item $x = 2y + 1$, $\ 3x - 4y = 9$ \res{$x = 7$, $y = 3$.}
+  \item $3x + 2y = 16$, $\ 5x - 2y = 0$ \res{$x = 2$, $y = 5$.}
+  \item $4x + 3y = 5$, $\ 2x - y = -5$ \res{$x = -1$, $y = 3$.}
+  \item $\tfrac{x}{2} + \tfrac{y}{3} = 5$, $\ x - y = 0$ \res{$x = y = 6$.}
+  \item $0.5x + 0.2y = 3.1$, $\ x + y = 11$ \res{$x = 3$, $y = 8$.}
+\end{probs}
+\grupo{En los problemas 9 a 12 diga cuántas soluciones tiene el sistema.}
+\begin{probs}
+  \item $x + 2y = 4$, $\ 2x + 4y = 8$ \res{Infinitas: es la misma recta.}
+  \item $3x - y = 2$, $\ 6x - 2y = 5$ \res{Ninguna: rectas paralelas.}
+  \item $y = 2x + 1$, $\ y = -x + 7$ \res{Una: $(2, 5)$.}
+  \item $y = 4x - 3$, $\ y = 4x + 1$ \res{Ninguna: misma pendiente, distinto corte.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Dos números suman $85$ y su diferencia es $21$. ¿Cuáles son? \res{$53$ y $32$.}
+  \item En un examen de $30$ preguntas, cada buena suma $4$ puntos y cada mala resta $1$. Pedro respondió todas y sacó $80$. ¿Cuántas acertó? \res{$22$ buenas y $8$ malas.}
+  \item $4$~kg de papa y $3$~kg de cebolla cuestan $\$15\,600$; $2$~kg de papa y $5$~kg de cebolla, $\$17\,600$. ¿Cuánto cuesta el kilo de cada una? \res{Papa $\$1\,800$; cebolla $\$2\,800$.}
+  \item El perímetro de un rectángulo es $54$ cm y el largo es $3$ cm menos que el doble del ancho. Halle sus lados. \res{Ancho $10$ cm, largo $17$ cm.}
+  \item Una lancha recorre $45$ km río abajo en $3$ horas y los mismos $45$ km río arriba en $5$ horas. Halle su velocidad y la de la corriente. \res{$12$ km/h y $3$ km/h.}
+  \item ¿Cuántos litros de una solución al $15\,\%$ y cuántos al $35\,\%$ dan $40$ litros al $30\,\%$? \res{$10$ litros al $15\,\%$ y $30$ al $35\,\%$.}
+  \item Hace $5$ años, Mariana tenía $4$ veces la edad de su sobrino; dentro de $5$ años tendrá el doble. ¿Qué edades tienen? \res{Mariana $25$ y el sobrino $10$.}
+  \item Se pagaron $\$790\,000$ con $23$ billetes de $\$20\,000$ y de $\$50\,000$. ¿Cuántos de cada uno? \res{$12$ de $\$20\,000$ y $11$ de $\$50\,000$.}
+  \item Un colegio compró $12$ balones de fútbol y $8$ de baloncesto por $\$1\,040\,000$. Cada uno de baloncesto cuesta $\$20\,000$ más que uno de fútbol. ¿Cuánto vale cada uno? \res{Fútbol $\$44\,000$; baloncesto $\$64\,000$.}
+  \item El plan A cobra $\$30\,000$ más $\$200$ por minuto; el B, $\$18\,000$ más $\$350$ por minuto. ¿Con cuántos minutos cuestan lo mismo, y cuánto? \res{Con $80$ minutos: $\$46\,000$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item ¿Cuál pareja es solución del sistema $2x - y = 7$, $x + y = 8$?
+    \abcd{$(5, 3)$}{$(3, 5)$}{$(4, 1)$}{$(6, 2)$} \res{A. $10 - 3 = 7$ y $5 + 3 = 8$. ($(4, 1)$ solo cumple la primera.)}
+  \item Una caja tiene $60$ frutas entre mangos ($m$) y peras ($p$), y hay $12$ mangos más que peras. El sistema que lo describe es
+    \abcd{$m + p = 60$, $m = p + 12$}{$m + p = 60$, $p = m + 12$}{$m - p = 60$, $m + p = 12$}{$m + p = 72$, $m = 12p$} \res{A.}
+  \item Las rectas $3x - 2y = 4$ y $6x - 4y = 8$ tienen en común
+    \abcd{un solo punto}{ningún punto}{infinitos puntos}{exactamente dos puntos} \res{C. La segunda es la primera multiplicada por $2$: es la misma recta.}
+  \item $2$ panes y $3$ jugos cuestan $\$10\,300$; $5$ panes y $3$ jugos, $\$13\,600$. Un jugo cuesta
+    \abcd{$\$2\,700$}{$\$1\,100$}{$\$3\,433$}{$\$3\,300$} \res{A. Tres panes valen $3\,300$: el pan $1\,100$ y el jugo $(10\,300 - 2\,200) \div 3 = 2\,700$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué dos rectas distintas no pueden tener exactamente dos puntos en común? \res{Porque por dos puntos pasa una sola recta: si compartieran dos, serían la misma.}
+  \item Invente un sistema cuya única solución sea $(-2, 3)$. \res{Por ejemplo, $x + y = 1$ y $x - y = -5$.}
+  \item Si al resolver un sistema se llega a $0 = 5$, ¿qué significa? \res{Que no tiene solución: las rectas son paralelas.}
+  \item En un problema sobre cantidad de personas, el sistema da $x = 12.5$. ¿Qué concluye? \res{Que el planteamiento o las cuentas tienen un error: no hay media persona.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Desigualdades}
+\begin{entrada}
+\begin{repaso}
+  \item La recta numérica y los números negativos.
+  \item Resolver ecuaciones (sección 7.1).
+  \item Redondear un decimal hacia arriba o hacia abajo.
+\end{repaso}
+\introduccion La batería de un celular está al $85\,\%$ y, mientras se ve video, baja un $6\,\%$ cada hora. Su dueña quiere
+ver series sin que la carga baje del $20\,\%$. ¿Cuántas horas puede ver? Esta pregunta no tiene una sola respuesta: sirven
+$1$ hora, $2$ horas, $5$ horas\dots{} hasta cierto límite. Las desigualdades son la herramienta para describir todos los
+valores que cumplen una condición.
+\end{entrada}
+
+\enlaapp{Lección 7.4 de Matemáticas. En la app pintas intervalos y decides si el borde entra; aquí están la notación de
+intervalos, las propiedades, el valor absoluto y los problemas de máximos y mínimos.}
+
+\tema{Mayor y menor} En la recta numérica, de dos números el que está más a la derecha es el mayor. Por eso $-2 > -5$, aunque
+$5$ sea mayor que $2$: el $-2$ queda a la derecha del $-5$.
+
+\begin{definicion}{Desigualdad}
+Se escribe $a < b$ («$a$ es menor que $b$») si $a$ queda a la izquierda de $b$ en la recta, y $a > b$ si queda a la derecha.
+Los símbolos $\le$ y $\ge$ («menor o igual», «mayor o igual») admiten también la igualdad. Una \textbf{desigualdad} con una
+incógnita, como $3x - 1 > 8$, se \textbf{resuelve} hallando \emph{todos} los valores de la incógnita que la cumplen.
+\end{definicion}
+
+\Needspace{30mm}
+\begin{ejemplo}{Ordenar negativos y decimales}
+Ordene de menor a mayor: $-\tfrac{3}{4}$, $\ -0.7$, $\ 0.25$, $\ -1$.
+
+\solucion Se pasan a decimales: $-0.75$, $-0.7$, $0.25$ y $-1$. El más a la izquierda es $-1$. Entre $-0.75$ y $-0.7$, el
+primero está más lejos del cero hacia la izquierda, así que es menor. Queda
+\[ -1 \;<\; -\tfrac{3}{4} \;<\; -0.7 \;<\; 0.25 . \]
+\fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=1mm]
+  \foreach \k/\a/\b/\ta/\tb/\lab in {0/-2/5/o/f/{$(-2, 5]$},1/3/7.6/f/n/{$[3, \infty)$},2/-3.6/1/n/o/{$(-\infty, 1)$}}{%
+    \begin{scope}[yshift=-\k*11mm]
+    \draw[ztinta,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (-3.8,0)--(7.8,0);
+    \foreach \t in {-3,...,7}{\draw[ztinta,line width=.3pt] (\t,-.8)--(\t,.8);}
+    \foreach \t in {-2,0,3,5}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+    \draw[zcoral,line width=1.4pt] (\a,0)--(\b,0);
+    \node[font=\zsf\tiny,text=zcoral,anchor=south] at ({(\a+\b)/2},1.4) {\lab};
+    \end{scope}}
+  \fill[white] (-2,0) circle (.5); \draw[zcoral,line width=.6pt] (-2,0) circle (.5); \fill[zcoral] (5,0) circle (.5);
+  \fill[zcoral] (3,-11) circle (.5);
+  \fill[white] (1,-22) circle (.5); \draw[zcoral,line width=.6pt] (1,-22) circle (.5);
+\end{tikzpicture}}{Punto lleno: el borde entra (corchete). Punto vacío: no entra (paréntesis).}
+
+\tema{Intervalos} El conjunto de soluciones de una desigualdad suele ser un pedazo de la recta, un \textbf{intervalo}. Se
+escribe con corchete si el borde entra y con paréntesis si no entra; el símbolo $\infty$ («infinito») indica que el intervalo
+no termina, y siempre lleva paréntesis (figura 7.4.1).
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+\zsf\footnotesize Desigualdad & \zsf\footnotesize Intervalo & \zsf\footnotesize Se lee \\ \midrule
+$-2 < x \le 5$ & $(-2, 5]$ & entre $-2$ y $5$; entra el $5$, no el $-2$ \\
+$x \ge 3$ & $[3, \infty)$ & desde $3$ en adelante, con el $3$ \\
+$x < 1$ & $(-\infty, 1)$ & todos los menores que $1$ \\ \bottomrule
+\end{tabular}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=1mm]
+  \draw[ztinta,line width=.4pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (-6,0)--(6,0);
+  \foreach \t in {-5,...,5}{\draw[ztinta,line width=.3pt] (\t,-.8)--(\t,.8);}
+  \foreach \t in {-5,-2,0,2,5}{\node[font=\zsf\tiny,text=zgris] at (\t,-3) {\t};}
+  \fill[zazul] (2,0) circle (.55); \fill[zazul] (5,0) circle (.55); \fill[zcoral] (-2,0) circle (.55); \fill[zcoral] (-5,0) circle (.55);
+  \draw[zverde,line width=.4pt,dashed] (0,-5)--(0,7);
+  \draw[zgris,line width=.4pt,-{Stealth[length=1mm]}] (2,1.6) .. controls (1,5) and (-1,5) .. (-2,1.6);
+  \draw[zgris,line width=.4pt,-{Stealth[length=1mm]}] (5,1.6) .. controls (3,8) and (-3,8) .. (-5,1.6);
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (3.5,-5.2) {$2 < 5$}; \node[font=\zsf\tiny,text=zcoral,anchor=north] at (-3.5,-5.2) {$-2 > -5$};
+\end{tikzpicture}}{Multiplicar por $-1$ es reflejar en el cero: el que estaba a la derecha pasa a la izquierda.}
+
+\tema{El signo que se voltea} Las desigualdades se resuelven casi como las ecuaciones, con una diferencia. Piense en $2 < 5$.
+Si se multiplica por $-1$, los números se reflejan en el cero (figura 7.4.2): el $2$ va a $-2$ y el $5$ a $-5$, y ahora el que
+quedó a la derecha es $-2$. El orden se invierte: $-2 > -5$.
+
+\begin{propiedad}{Propiedades de las desigualdades}
+Si $a < b$, entonces
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item $a + c < b + c$ y $a - c < b - c$ para cualquier número $c$;
+  \item $ac < bc$ y $\tfrac{a}{c} < \tfrac{b}{c}$ si $c > 0$ (el signo se conserva);
+  \item $ac > bc$ y $\tfrac{a}{c} > \tfrac{b}{c}$ si $c < 0$ (\textbf{el signo se voltea}).
+\end{itemize}
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dividir entre un negativo}
+Resuelva $5 - 3x \le 20$ y escriba la solución como intervalo.
+
+\solucion Se resta $5$ a los dos lados: $-3x \le 15$. Ahora se divide entre $-3$, un negativo, y el signo se voltea:
+\[ x \ge \frac{15}{-3} = -5 . \]
+La solución es $[-5, \infty)$. Compruebe con un número de adentro, $x = 0$: $5 \le 20$, verdadero. Y con uno de afuera,
+$x = -6$: $5 + 18 = 23 \le 20$, falso. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Una desigualdad doble}
+Resuelva $-1 \le \dfrac{2x - 3}{5} < 3$. ¿Cuántos enteros la cumplen?
+
+\solucion Una desigualdad doble se trabaja en las tres partes a la vez. Se multiplica todo por $5$ (positivo, no se voltea):
+$-5 \le 2x - 3 < 15$. Se suma $3$: $-2 \le 2x < 18$. Se divide entre $2$: $-1 \le x < 9$. Los enteros que la cumplen van de
+$-1$ a $8$: son $10$. El $9$ no entra. \fin
+\end{ejemplo}
+
+\tema{De las palabras al signo} En los problemas el signo lo deciden las palabras:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+\zsf\footnotesize Frase & \zsf\footnotesize Signo \\ \midrule
+como máximo, a lo sumo, no más de, hasta & $\le$ \\
+como mínimo, al menos, no menos de, desde & $\ge$ \\
+más de, mayor que, supera a & $>$ \\
+menos de, menor que, no alcanza a & $<$ \\ \bottomrule
+\end{tabular}\end{center}
+
+\tema{Cuando la respuesta debe ser entera} Si la incógnita cuenta objetos, horas completas o personas, la solución de la
+desigualdad hay que redondearla, y el sentido del redondeo depende del signo.
+
+\Needspace{30mm}
+\begin{ejemplo}{La batería}
+Resuelva el problema de la introducción, si solo se cuentan horas completas.
+
+\solucion Después de $h$ horas la carga es $85 - 6h$, y debe quedar al menos en $20$:
+\[ 85 - 6h \ge 20 \quad\Longrightarrow\quad -6h \ge -65 \quad\Longrightarrow\quad h \le \frac{65}{6} \approx 10.83 . \]
+Como máximo $10$ horas completas: tras $10$ horas queda el $25\,\%$, y tras $11$ quedaría el $19\,\%$. Aquí se redondea
+\emph{hacia abajo}, porque $11$ ya se pasa del límite. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{La pintura}
+Un galón de pintura cubre $12$~m$^2$. Hay que pintar $130$~m$^2$. ¿Cuántos galones hay que comprar como mínimo?
+
+\solucion Con $g$ galones se cubren $12g$~m$^2$, y deben alcanzar: $12g \ge 130$, o sea $g \ge 10.83$. Hay que comprar
+$11$ galones: con $10$ solo se cubren $120$~m$^2$. Aquí se redondea \emph{hacia arriba}. Observe que el número $10.83$ es el
+mismo del ejemplo anterior, pero la respuesta cambia según el sentido de la desigualdad. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=4.5mm,y=.065mm]
+  \foreach \v in {100,200,300,400,500}{\draw[zlinea,line width=.2pt] (0,\v)--(8.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\v) {\v};}
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1mm]}] (0,0)--(8.6,0); \draw[ztinta,line width=.5pt] (0,0)--(0,560);
+  \foreach \m in {2,4,6,8}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\m,0) {\m};}
+  \draw[zazul,line width=.8pt] (0,80)--(8,480); \node[font=\zsf\tiny,text=zazul,anchor=south east] at (7.6,470) {A};
+  \draw[zcoral,line width=.8pt] (0,0)--(8,520); \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (7.4,520) {B};
+  \draw[zverde,line width=.5pt,dashed] (5.33,0)--(5.33,347); \node[font=\zsf\tiny,text=zverde,anchor=north] at (5.33,-60) {$5.3$};
+\end{tikzpicture}}{Costo en miles de pesos según los meses. Después del cruce, la recta A queda por debajo.}
+
+\tema{Comparar dos opciones} Una pregunta muy frecuente es «¿desde cuándo conviene una opción sobre otra?». Se escribe el
+costo de cada una y se plantea la desigualdad.
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Qué gimnasio conviene?}
+El gimnasio A cobra $\$80\,000$ de inscripción y $\$50\,000$ al mes. El B no cobra inscripción, pero la mensualidad es de
+$\$65\,000$. ¿Desde cuántos meses resulta más barato el A?
+
+\solucion En miles de pesos, tras $m$ meses el A cuesta $80 + 50m$ y el B cuesta $65m$. El A es más barato cuando
+\[ 80 + 50m < 65m \quad\Longrightarrow\quad 80 < 15m \quad\Longrightarrow\quad m > 5.33 . \]
+Desde $6$ meses conviene el A (con $6$ meses: A $380$, B $390$; con $5$: A $330$, B $325$). En la figura 7.4.3 es el punto donde
+las rectas se cruzan. \fin
+\end{ejemplo}
+
+\tema{Distancia y tolerancia} El \textbf{valor absoluto} $|a|$ es la distancia de $a$ al cero; así, $|x - c|$ es la distancia
+entre $x$ y $c$. Sirve para describir tolerancias: «$250$ gramos, con $10$ de margen».
+
+\begin{propiedad}{Desigualdad con valor absoluto}
+Si $r > 0$, entonces $\;|x - c| \le r\;$ equivale a $\;c - r \le x \le c + r$. Es decir: los números cuya distancia a $c$ es a
+lo sumo $r$.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{La nevera de las vacunas}
+Una nevera de vacunas debe mantener una temperatura $T$ que cumpla $|T - 4| \le 2$ (en grados Celsius). ¿Entre qué
+temperaturas debe estar? ¿Es aceptable $6.5\,^{\circ}$C?
+
+\solucion Por la propiedad 7.4.2, $4 - 2 \le T \le 4 + 2$: entre $2$ y $6\,^{\circ}$C, los dos incluidos. A $6.5\,^{\circ}$C la
+distancia a $4$ es $2.5$, mayor que $2$: no es aceptable. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de desigualdad}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Nombre la incógnita y traduzca la condición: cada palabra decide el signo.
+  \item Resuelva como una ecuación, pero voltee el signo si multiplica o divide entre un negativo.
+  \item Decida si el borde entra ($\le$, $\ge$) o no ($<$, $>$).
+  \item Si la respuesta debe ser entera, redondee hacia el lado que sigue cumpliendo la condición.
+  \item Compruebe con un valor de adentro y uno de afuera.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item No multiplique los dos lados por una expresión con la letra si no sabe su signo: no sabría si debe voltear.
+  \item $x < 3$ no significa «$x = 2$»: significa todos los números menores que $3$, también $2.9$ y $-100$.
+  \item «Entre $2$ y $5$» es ambiguo. En los problemas, busque si los bordes entran («incluidos», «desde», «hasta»).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una empresa de mensajería cobra $\$6\,500$ por envío más $\$1\,200$ por cada kilo. Con $\$30\,000$, ¿cuántos kilos enteros, como
+máximo, se pueden enviar en un paquete?
+\par\vspace{2mm}
+\opc{A}{$19$}\quad\opc{B}{$20$}\quad\opc{C}{$25$}\quad\opc{D}{$30$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} $6\,500 + 1\,200k \le 30\,000$ da $k \le 19.58$: como máximo $19$ kilos (con $20$
+  costaría $30\,500$).}
+\trampa{zcoral}{\textbf{B} redondea $19.58$ hacia arriba, y con $20$ kilos ya no alcanza el dinero.}
+\trampa{zcoral}{\textbf{C} olvida el cobro fijo: $30\,000 \div 1\,200 = 25$.}
+\trampa{zcoral}{\textbf{D} suma el cobro fijo en vez de restarlo: $36\,500 \div 1\,200 \approx 30.4$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 ordene o escriba de otra forma.}
+\begin{probs}
+  \item Ordene de menor a mayor: $-2.5$, $\tfrac{1}{3}$, $-3$, $0.3$. \res{$-3 < -2.5 < 0.3 < \tfrac{1}{3}$.}
+  \item Diga si es verdadera o falsa: $-5 > -4$; $\ 0.6 \ge \tfrac{3}{5}$; $\ -\tfrac{1}{2} < -\tfrac{1}{3}$. \res{Falsa, verdadera y verdadera.}
+  \item Escriba como intervalo: $x < 4$; $\ -1 \le x < 6$. \res{$(-\infty, 4)$ y $[-1, 6)$.}
+  \item Escriba como desigualdad: $(-3, 2]$; $\ [0, \infty)$. \res{$-3 < x \le 2$ y $x \ge 0$.}
+\end{probs}
+\grupo{En los problemas 5 a 12 resuelva.}
+\begin{probs}
+  \item $3x + 7 < 22$ \res{$x < 5$.}
+  \item $4 - 2x \ge 10$ \res{$x \le -3$.}
+  \item $5x - 3 > 2x + 9$ \res{$x > 4$.}
+  \item $-\dfrac{x}{3} \le 2$ \res{$x \ge -6$.}
+  \item $2(x - 1) \le 5x + 7$ \res{$x \ge -3$.}
+  \item $1 < 3x - 2 \le 10$ \res{$1 < x \le 4$.}
+  \item $-4 \le 1 - x < 3$ \res{$-2 < x \le 5$.}
+  \item ¿Cuántos enteros cumplen $-7 < 2x - 1 \le 5$? \res{$-3 < x \le 3$: seis enteros, de $-2$ a $3$.}
+\end{probs}
+\grupo{En los problemas 13 a 16 trabaje con valor absoluto.}
+\begin{probs}
+  \item Resuelva $|x - 5| \le 3$. \res{$2 \le x \le 8$.}
+  \item Resuelva $|x + 1| < 4$. \res{$-5 < x < 3$.}
+  \item Escriba $18 \le x \le 26$ en la forma $|x - c| \le r$. \res{$|x - 22| \le 4$.}
+  \item Resuelva $|2x - 6| \le 8$. \res{$-1 \le x \le 7$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una cuenta tiene $\$350\,000$ y cada semana se retiran $\$42\,000$. ¿Cuántas semanas se puede retirar sin que el saldo
+    baje de $\$100\,000$? \res{$350 - 42s \ge 100$: $s \le 5.95$, así que $5$ semanas.}
+  \item El alquiler de un bus cuesta $\$130\,000$ y cada estudiante aporta $\$9\,000$. ¿Cuántos estudiantes deben ir, como mínimo, para pagarlo? \res{$9n \ge 130$: $n \ge 14.4$, al menos $15$.}
+  \item El taxi A cobra $\$5\,000$ más $\$1\,100$ por km; el B, $\$3\,200$ más $\$1\,400$ por km. ¿Para qué distancias es más barato el A? \res{$5\,000 + 1\,100k < 3\,200 + 1\,400k$: para más de $6$ km.}
+  \item Un vendedor gana $\$900\,000$ fijos más el $4\,\%$ de lo que vende. ¿Cuánto debe vender para ganar al menos $\$1\,500\,000$? \res{$0.04v \ge 600\,000$: al menos $\$15\,000\,000$.}
+  \item Una pieza debe medir $40$ mm con una tolerancia de $0.5$ mm. Escriba la condición con valor absoluto y como intervalo. \res{$|L - 40| \le 0.5$, es decir, $[39.5, 40.5]$.}
+  \item Un rectángulo mide $12$ m de largo y $x$ m de ancho. Su perímetro debe ser a lo sumo $40$ m y su área al menos $60$~m$^2$. ¿Qué valores puede tomar $x$? \res{$x \le 8$ y $x \ge 5$: $5 \le x \le 8$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La solución de $7 - 2x > 1$ es
+    \abcd{$x > 3$}{$x < 3$}{$x > -3$}{$x < -4$} \res{B. $-2x > -6$; al dividir entre $-2$ se voltea: $x < 3$.}
+  \item Una oferta vale para compras de al menos $\$50\,000$ y de menos de $\$200\,000$. Si $c$ es el valor de la compra,
+    \abcd{$50\,000 \le c < 200\,000$}{$50\,000 < c \le 200\,000$}{$50\,000 < c < 200\,000$}{$c \ge 200\,000$} \res{A. «Al menos» incluye el borde; «menos de» no.}
+  \item El menor entero que cumple $3x - 5 > 14$ es
+    \abcd{$6$}{$7$}{$19$}{$3$} \res{B. $x > 6.33$.}
+  \item ¿Cuántos enteros hay en el intervalo $[-2, 3)$?
+    \abcd{$4$}{$6$}{$5$}{$3$} \res{C. $-2$, $-1$, $0$, $1$ y $2$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué al multiplicar una desigualdad por $-1$ se voltea el signo? \res{Porque multiplicar por $-1$ refleja los números en el cero, y el que estaba a la derecha queda a la izquierda.}
+  \item Si $a < b$, ¿es cierto siempre que $a^2 < b^2$? \res{No: $-3 < 1$, pero $9 > 1$.}
+  \item Escriba una desigualdad cuya solución sea $x \ge 2$ y en la que $x$ tenga coeficiente negativo. \res{Por ejemplo, $-3x \le -6$.}
+  \item ¿Por qué con «como máximo» se redondea hacia abajo y con «al menos» hacia arriba? \res{Porque se debe escoger un entero que siga cumpliendo la condición: con un máximo, el de arriba ya se pasa; con un mínimo, el de abajo no alcanza.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Resuelva $6(x - 2) = 4x + 8$. \resp{$x = 10$.}
+  \item Tres múltiplos de $5$ consecutivos suman $135$. ¿Cuáles son? \resp{$40$, $45$ y $50$.}
+  \item Un número aumentado en su $25\,\%$ da $90$. ¿Cuál es? \resp{$1.25x = 90$: $72$.}
+  \item Simplifique $3(2a - 5) - (a - 9)$. \resp{$5a - 6$.}
+  \item Desarrolle $(x - 7)(x + 3)$. \resp{$x^2 - 4x - 21$.}
+  \item Factorice $x^2 - 11x + 24$. \resp{$(x - 3)(x - 8)$.}
+  \item Halle el valor de $4x^2 - x$ si $x = -\tfrac{1}{2}$. \resp{$1 + 0.5 = 1.5$.}
+  \item Si $m - 2n = 5$, ¿cuánto vale $3m - 6n - 1$? \resp{$3 \cdot 5 - 1 = 14$.}
+  \item Resuelva el sistema $x + 3y = 13$, $2x - y = 5$. \resp{$x = 4$, $y = 3$.}
+  \item $2$~kg de arroz y $3$~kg de fríjol cuestan $\$25\,800$, y $1$~kg de cada uno, $\$9\,600$. ¿Cuánto vale el kilo de cada uno? \resp{Arroz $\$3\,000$; fríjol $\$6\,600$.}
+  \item ¿Cuántas soluciones tiene el sistema $y = 3x - 2$, $6x - 2y = 4$? \resp{Infinitas: la segunda ecuación es la misma recta.}
+  \item Una lancha va $60$ km río abajo en $3$ h y regresa en $5$ h. Halle su velocidad y la de la corriente. \resp{$16$ km/h y $4$ km/h.}
+  \item Dentro de $8$ años Juana tendrá el triple de la edad que tenía hace $8$ años. ¿Cuántos años tiene? \resp{$x + 8 = 3(x - 8)$: $16$ años.}
+  \item Resuelva $9 - 4x \ge 21$. \resp{$x \le -3$.}
+  \item ¿Cuántos enteros cumplen $-3 \le 2x + 1 < 8$? \resp{$-2 \le x < 3.5$: seis ($-2$ a $3$).}
+  \item Un salón cuesta $\$400\,000$ de alquiler más $\$25\,000$ por invitado. Con $\$1\,500\,000$, ¿cuántos invitados como máximo? \resp{$25\,000n \le 1\,100\,000$: $44$.}
+  \item Una foto de $10 \times 15$ cm con un marco de ancho $x$ ocupa en total $266$~cm$^2$. Escriba la ecuación y halle $x$ probando con enteros. \resp{$(10 + 2x)(15 + 2x) = 266$; $x = 2$ cm, porque $14 \cdot 19 = 266$.}
+\end{probs}
+\end{problemas}

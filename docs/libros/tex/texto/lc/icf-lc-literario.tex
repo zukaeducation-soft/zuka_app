@@ -1,0 +1,1157 @@
+% Capítulo «Textos literarios» (mundo icf-lc-literario de la app). Libro 2, Lectura Crítica.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Cuentos, poemas y canciones originales; no repiten los de la app.
+\capitulo{Textos\\literarios}{%
+  \lista{4.1}{Narrador y personajes}
+  \lista{4.2}{Figuras y sentido}
+  \lista{4.3}{Poemas y canciones}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[zlinea,line width=.4pt] (0,0)--(62,0);
+    \draw[zazul,line width=1.1pt] plot[smooth,tension=.7] coordinates {(0,4) (12,6) (24,13) (35,26) (41,31) (47,25) (54,11) (62,8)};
+    \foreach \x/\y/\t/\a/\d in {0/4/inicio/north/-1.6,21/11.4/conflicto/south east/1.6,41/31/clímax/south/1.6,62/8/desenlace/north/-1.6}{%
+      \fill[white] (\x,\y) circle (1.1); \draw[zazul,line width=.6pt] (\x,\y) circle (1.1);
+      \node[font=\zsf\tiny,text=znoche,anchor=\a] at (\x,\y+\d) {\t};}
+    \begin{scope}[shift={(70,6)}]
+      \foreach \y/\l/\r in {26/20/,21/17/a,16/21/,11/15/a}{%
+        \draw[zgris!60,line width=1.2pt,line cap=round] (0,\y)--(\l,\y);
+        \node[font=\zsf\scriptsize\bfseries,text=zcoral,anchor=west] at (23,\y) {\r};}
+      \node[font=\rmfamily\itshape\scriptsize,text=zverde,anchor=west] at (0,4) {«como un…»};
+      \draw[zlinea,line width=.4pt] (-2,1)--(-2,30);
+    \end{scope}
+  \end{tikzpicture}}{%
+  Un cuento no informa ni opina: inventa. Pone a unas personas que no existen en un lugar que quizá tampoco existe, les hace
+  pasar algo y deja que el lector saque sus conclusiones. Un poema hace algo parecido con menos palabras: dice una cosa por medio
+  de otra y confía en que quien lee la traduzca. Leer literatura es, sobre todo, aprender a oír lo que el texto no dice con todas
+  sus letras.
+
+  En este capítulo aprenderá a distinguir al autor de la voz que cuenta, a reconocer los tipos de narrador y a conocer a un
+  personaje por lo que hace, no por lo que dicen de él. Después aprenderá a traducir las figuras ---el símil, la metáfora, la
+  personificación, la ironía, el símbolo--- a lo que significan en la historia. Al final leerá poemas y canciones: quién habla en
+  ellos, a quién, con qué tono, qué se repite y dónde se rompe la repetición.
+
+  En el examen las preguntas sobre textos literarios casi nunca piden nombres de figuras. Piden \emph{interpretar}: «Del personaje
+  se puede afirmar que…», «La expresión X tiene el mismo sentido que…», «El tono del poema es…». La respuesta correcta siempre
+  se puede justificar con algo del texto, y las trampas suelen ser lecturas literales, opiniones de otros personajes o ideas que
+  suenan bonitas pero que el texto no sostiene.}
+
+% =====================================================================
+\seccion{Narrador y personajes}
+\begin{entrada}
+\begin{repaso}
+  \item Referentes: a quién o a qué apunta un pronombre (sección 1.2).
+  \item Voces del texto: quién dice cada cosa (sección 2.3).
+  \item Conectores de tiempo: \emph{una tarde}, \emph{desde entonces}, \emph{años después} (sección 2.2).
+\end{repaso}
+\introduccion Un cuento empieza: «Ese verano robé por primera vez». ¿Confesó un delito la escritora que lo firmó? Por supuesto
+que no: inventó una voz, y esa voz dice «yo». Separar a quien escribe de quien cuenta es el primer paso para leer bien un relato.
+El segundo es conocer a los personajes como se conoce a la gente: no por lo que dicen de sí mismos, ni por lo que otros opinan de
+ellos, sino por lo que hacen. Esta sección responde dos preguntas:
+\begin{center}\itshape ¿Quién cuenta la historia? ¿Y qué muestran los personajes con sus actos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.1 de Lectura Crítica. En la app atas cada gesto al rasgo que muestra y separas lo que vio la narradora de lo
+que supone; aquí están los tipos de narrador, la estructura del relato y más cuentos.}
+
+\tema{Un mundo inventado} En un texto literario nada tiene que haber ocurrido: lo importante es que el mundo inventado sea
+coherente y diga algo. Por eso en un cuento hay que separar tres cosas que en una noticia casi coinciden.
+
+\begin{definicion}{Autor, narrador y personajes}
+El \textbf{autor} es la persona real que escribe el texto. El \textbf{narrador} es la voz, inventada por el autor, que cuenta la
+historia; puede estar dentro de ella o fuera. Los \textbf{personajes} son los seres a quienes les pasa lo que se cuenta. El
+narrador puede ser también un personaje, pero nunca es el autor, aunque diga «yo» y aunque se le parezca.
+\end{definicion}
+
+Lea el cuento de esta sección. Los ejemplos 1, 3, 4, 5 y 6 vuelven a él.
+
+\begin{lectura}{El palo de mango}{Cuento · texto original}
+\linelabel{lit-m-1}En el solar de mi abuela Rosalba había un palo de mango tan viejo que le salían raíces por encima de la
+tierra, como venas en el dorso de una mano. Daba mangos de azúcar desde abril hasta junio, y en esos meses la casa olía a dulce
+y a moscas.
+
+\linelabel{lit-m-odia}Mi abuela odiaba a Efraín. \linelabel{lit-m-crei}Eso creí durante muchos años, y lo creía todo el
+barrio. Efraín era el hijo de la señora que lavaba ropa ajena al otro lado de la quebrada; tenía mi edad, ocho o nueve años, y
+unas piernas flacas que corrían más rápido que nadie. \linelabel{lit-m-salta}Todas las tardes, a las tres, saltaba la cerca, se
+trepaba a las ramas bajas y se llenaba la camisa de mangos. \linelabel{lit-m-escoba}Todas las tardes, a las tres y un minuto, mi
+abuela salía con la escoba gritando que lo iba a acabar.
+
+\linelabel{lit-m-nunca}Nunca lo alcanzó. Yo me preguntaba cómo era posible, porque esa misma mujer subía la loma del mercado con
+dos bolsas en cada mano sin parar a respirar. \linelabel{lit-m-bajos}Tampoco entendía por qué no dejaba que nadie cogiera los
+mangos de abajo. \linelabel{lit-m-verdes}«Esos todavía están verdes», decía, aunque se veían amarillos desde la ventana. A los de
+la casa nos tocaban los de arriba, que mi tío bajaba con una vara.
+
+\linelabel{lit-m-ruptura}Una tarde Efraín no vino. Ni la siguiente. Supimos que su mamá se había enfermado y que se los habían
+llevado a vivir con unos parientes, en otro pueblo. \linelabel{lit-m-paz}Mi abuela dijo: «Por fin, un poco de paz».
+\linelabel{lit-m-barre}Esa semana barrió el patio dos veces al día, aunque no hubiera hojas.
+
+\linelabel{lit-m-pudre}Los mangos de las ramas bajas se maduraron, se cayeron y se pudrieron entre las raíces. Nadie los recogió.
+Un domingo yo los iba a coger, y ella me detuvo sin mirarme: \linelabel{lit-m-dejelos}«Esos déjelos». \linelabel{lit-m-corredor}Se
+sentó en el corredor con la escoba atravesada sobre las rodillas y se quedó mirando la cerca hasta que oscureció.
+
+\linelabel{lit-m-final}Tardé muchos años en entender que la escoba nunca fue para pegarle a nadie.
+\end{lectura}
+
+\begin{ejemplo}{¿Quién cuenta «El palo de mango»?}
+¿Quién es el narrador del cuento? ¿Es la abuela, Efraín o el autor?
+
+\solucion El narrador dice «yo» y «mi abuela»: es un nieto o una nieta de Rosalba, que tenía «ocho o nueve años» cuando pasó lo
+que cuenta. No es el autor: es una voz inventada, y el cuento no dice ni siquiera si es hombre o mujer. Tampoco es el
+protagonista de la historia: lo que importa ---la relación entre la abuela y Efraín--- le pasa a otros, y el narrador lo
+\emph{observa}. Además cuenta desde muchos años después: lo indican «Eso creí durante muchos años» (\renglon{lit-m-crei}) y la
+última oración (\renglon{lit-m-final}). Hay, entonces, dos miradas en la misma voz: la del niño que veía y la del adulto que
+entendió. \fin
+\end{ejemplo}
+
+\tema{Desde dónde se cuenta} Una misma historia cambia según quién la cuente. El narrador puede estar dentro, como un personaje,
+o fuera, como alguien que mira; y puede saber mucho o muy poco de lo que pasa por dentro de cada uno.
+
+\begin{definicion}{Tipos de narrador}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize\raggedright\arraybackslash}p{28mm}X@{}}
+Primera persona protagonista & cuenta su propia historia («yo»); sabe lo que siente, pero no lo que piensan los demás. \\[2pt]
+Primera persona testigo & dice «yo», pero cuenta lo que le pasa a otro, a quien observa de cerca. \\[2pt]
+Tercera persona omnisciente & está fuera de la historia y lo sabe todo: lo que piensan y sienten todos, lo que pasó y lo que
+pasará. \\[2pt]
+Tercera persona limitada & está fuera, pero solo conoce lo que ve, piensa y siente un personaje. \\[2pt]
+Tercera persona objetiva & cuenta solo lo que se ve y se oye, como una cámara; no entra en ninguna cabeza. \\[2pt]
+Segunda persona & le habla a un «tú» que vive la historia, y así mete al lector en ella. \\
+\end{tabularx}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zhielo!35] (19,12) circle (11); \draw[zazul,line width=.5pt] (19,12) circle (11);
+  \node[text=zazul] at (19,1.8) {la historia};
+  \foreach \p/\c in {{(14,16)}/zgris,{(24,15)}/zgris,{(19,8)}/zcoral}{\fill[\c] \p circle (1.3);}
+  \node[text=zcoral,anchor=north] at (19,6.6) {yo};
+  \begin{scope}[shift={(19,31)}]\draw[zverde,line width=.5pt] (-2.4,0) .. controls (0,1.8) .. (2.4,0) .. controls (0,-1.8) .. (-2.4,0); \fill[zverde] (0,0) circle (.7);\end{scope}
+  \foreach \p in {{(14,16)},{(24,15)},{(19,8)}}{\draw[zverde,line width=.35pt,dashed] (19,29.5) -- \p;}
+  \node[text=zverde,anchor=west] at (22,31) {omnisciente};
+  \begin{scope}[shift={(1,26)}]\draw[zambar,line width=.5pt] (-2.4,0) .. controls (0,1.8) .. (2.4,0) .. controls (0,-1.8) .. (-2.4,0); \fill[zambar] (0,0) circle (.7);\end{scope}
+  \draw[zambar,line width=.35pt,dashed] (2.2,24.8) -- (14,16);
+  \node[text=zambar!80!black,anchor=north west] at (-1.5,23.6) {limitado};
+\end{tikzpicture}}{El narrador en primera persona está dentro de la historia. El omnisciente la ve toda desde fuera; el limitado
+sigue a un solo personaje.}
+
+\begin{ejemplo}{Ponerle nombre al narrador}
+Diga qué tipo de narrador tiene cada fragmento.
+(a) «Cerré la puerta despacio para que mi papá no se despertara, y me fui sin desayunar.»
+(b) «Gloria no sabía que su hermano la esperaba en la estación; pensaba que todos la habían olvidado. Él, en cambio, llevaba
+una hora repasando lo que le iba a decir.»
+(c) «Gloria miró el reloj de la estación por cuarta vez. Nadie. Pensó que todos la habían olvidado.»
+(d) «Abres la carta y reconoces la letra antes de leer la primera palabra.»
+(e) «Mi vecino, el del 302, sale todos los días a las seis con una maleta vacía. Nunca le he preguntado para qué.»
+
+\solucion (a) Primera persona protagonista: el «yo» es quien actúa. (b) Tercera persona omnisciente: conoce lo que piensa Gloria
+\emph{y} lo que hace y repasa su hermano, a quien ella no ve. (c) Tercera persona limitada: solo sabemos lo que ve y piensa
+Gloria. Compare (b) y (c): es la misma escena, pero en (c) el lector, como Gloria, no sabe que el hermano la espera.
+(d) Segunda persona. (e) Primera persona testigo: el «yo» observa a otro, y su ignorancia («Nunca le he preguntado») deja el
+misterio abierto. \fin
+\end{ejemplo}
+
+\tema{El personaje se muestra} Un narrador puede decir que un personaje es generoso; un buen cuento prefiere mostrarlo dando
+algo cuando nadie lo ve. Lo que el texto dice directamente y lo que se deduce de los actos no siempre coinciden, y cuando chocan,
+manda lo que el personaje hace.
+
+\begin{definicion}{Caracterización directa e indirecta}
+La \textbf{caracterización directa} dice cómo es un personaje («era tacaño», «odiaba a Efraín»). La \textbf{caracterización
+indirecta} lo muestra por sus actos, sus palabras, sus gestos y sus decisiones, y deja que el lector saque la conclusión. Una
+afirmación directa puede venir de un narrador equivocado o de otro personaje con sus propios intereses; los actos son la
+prueba más firme.
+\end{definicion}
+
+\begin{ejemplo}{Lo que hace la abuela}
+El narrador afirma que la abuela odiaba a Efraín (\renglon{lit-m-odia}). ¿Qué muestran sus actos?
+
+\solucion Reunamos las pistas. La abuela nunca alcanza a Efraín (\renglon{lit-m-nunca}), aunque sube la loma cargando cuatro
+bolsas: si no lo alcanza, es porque no quiere. Sale «a las tres y un minuto» (\renglon{lit-m-escoba}): le da tiempo de llenarse la
+camisa. Prohíbe que alguien de la casa coja los mangos de abajo con una excusa falsa, «Esos todavía están verdes»
+(\renglon{lit-m-verdes}): los guarda para las ramas a las que Efraín alcanza. Cuando él se va, barre dos veces al día sin hojas
+(\renglon{lit-m-barre}) y se sienta a mirar la cerca hasta el anochecer (\renglon{lit-m-corredor}): lo extraña.
+
+La conclusión que sostienen los actos es la contraria de la que dice el narrador niño: la abuela protegía a Efraín, un niño
+pobre, y le dejaba los mangos sin humillarlo; la persecución era la forma de que pareciera un robo y no una limosna. «Por fin, un
+poco de paz» (\renglon{lit-m-paz}) es lo que ella \emph{dice}, y sus actos lo desmienten. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer a un personaje}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Anote lo que el texto \emph{dice} del personaje y quién lo dice: el narrador, otro personaje o él mismo.
+  \item Anote lo que el personaje \emph{hace}, sobre todo lo que se repite y lo que hace cuando nadie lo mira.
+  \item Busque los choques: un acto que contradice lo que se dice es casi siempre la clave.
+  \item Formule un rasgo que explique \emph{todos} los actos, no solo uno.
+  \item Antes de responder, compruebe que su conclusión no añade nada que el texto no permita.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Lo que cambia} Un cuento no es una lista de escenas: es el paso de una situación a otra. Al comienzo hay un orden, algo lo
+rompe y al final queda un orden nuevo. En ese cambio suele estar el sentido de la historia.
+
+\begin{definicion}{Estructura y tiempo del relato}
+Un relato suele tener \textbf{situación inicial} (el orden de antes), \textbf{conflicto} o ruptura (lo que lo altera),
+\textbf{desarrollo}, \textbf{clímax} (el momento de mayor tensión o revelación) y \textbf{desenlace} (el orden nuevo). La
+\textbf{historia} es el orden en que pasan los hechos; el \textbf{relato}, el orden en que se cuentan. Una \textbf{analepsis}
+(o retrospección) vuelve a un momento anterior; una \textbf{prolepsis} adelanta uno posterior.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\scriptsize]
+  \draw[zlinea,line width=.4pt] (0,0)--(122,0);
+  \draw[zazul,line width=1.1pt] plot[smooth,tension=.6] coordinates {(12,5) (28,6) (42,10) (62,17) (82,26) (94,22) (104,12) (110,8)};
+  \foreach \x/\y/\t/\s in {12/5/{situación inicial}/{la escoba de las tres},42/10/{conflicto}/{Efraín no vino},62/17/{desarrollo}/{barre dos veces},82/26/{clímax}/{«Esos déjelos»; la cerca},110/8/{desenlace}/{«Tardé muchos años…»}}{%
+    \fill[white] (\x,\y) circle (1.2); \draw[zazul,line width=.6pt] (\x,\y) circle (1.2);
+    \node[anchor=south,text=znoche,align=center,font=\zsf\scriptsize\bfseries] at (\x,\y+1.8) {\t};
+    \node[anchor=north,text=zgris,align=center,font=\zsf\tiny] at (\x,\y-1.8) {\s};}
+\end{tikzpicture}}{El arco de «El palo de mango». La última oración no es un hecho más: es el narrador adulto que, años después,
+entiende lo que vio.}
+
+\begin{ejemplo}{Las partes del cuento}
+Divida «El palo de mango» en sus partes y diga qué cambia entre el comienzo y el final.
+
+\solucion \emph{Situación inicial} (\renglon{lit-m-1} a \renglon{lit-m-verdes}): el árbol, la rutina de cada tarde, la
+persecución que nunca termina. \emph{Conflicto} (\renglon{lit-m-ruptura}): «Una tarde Efraín no vino». La marca es el conector
+«Una tarde», que rompe el «Todas las tardes» de antes. \emph{Desarrollo}: la abuela barre sin hojas, los mangos se pudren.
+\emph{Clímax}: la abuela impide que se recojan los mangos de abajo y se queda mirando la cerca (\renglon{lit-m-corredor}); es el
+momento en que el lector entiende. \emph{Desenlace}: la última oración (figura 4.1.2).
+
+Lo que cambia no es solo la situación ---Efraín ya no viene--- sino la comprensión del narrador: al comienzo cree que la abuela
+odiaba al niño; al final sabe que la escoba «nunca fue para pegarle a nadie». \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El tiempo del relato}
+Lea este fragmento: «Lucía abrió la puerta del salón vacío. Veinte años antes, en ese mismo salón, había llorado su primer día
+como profesora. Ahora venía a recoger sus cosas: el lunes empezaba su pensión». ¿En qué orden pasan los hechos y en qué orden se
+cuentan? ¿Hay algo parecido en «El palo de mango»?
+
+\solucion En la historia, primero llora en el salón y veinte años después lo abre para irse. En el relato, el presente va primero
+y el recuerdo se mete en medio: «Veinte años antes» marca una \emph{analepsis}. En «El palo de mango» el narrador cuenta todo
+desde un tiempo posterior; las frases «Eso creí durante muchos años» y «Tardé muchos años en entender» dejan ver ese presente del
+adulto, que mira hacia atrás. Gracias a esa distancia puede contar con los ojos del niño y, al final, corregirse. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[ztinta,-{Stealth[length=1.6mm]},line width=.5pt] (0,0)--(38,0);
+  \node[text=zgris,anchor=north] at (36,-1) {tiempo};
+  \fill[zambar] (6,0) circle (1.2); \node[text=zambar!80!black,anchor=south,align=center] at (6,1.6) {niño\\«odiaba a Efraín»};
+  \fill[zverde] (32,0) circle (1.2); \node[text=zverde!80!black,anchor=south,align=center] at (32,1.6) {adulto\\«nunca fue para\\pegarle a nadie»};
+  \draw[zverde,-{Stealth[length=1.4mm]},line width=.5pt,dashed] (30.5,-2) to[bend left=25] (7.5,-2);
+  \node[text=zverde,anchor=north] at (19,-6) {cuenta mirando hacia atrás};
+\end{tikzpicture}}{Una sola voz y dos momentos: lo que el niño creía y lo que el adulto entendió.}
+
+\tema{Cuando el narrador se equivoca} Que el narrador cuente no significa que tenga razón. Puede ser un niño que no entiende lo que
+ve, alguien que se engaña a sí mismo o alguien que oculta algo. Entonces el lector sabe más que el narrador, y las pistas pesan
+más que las afirmaciones.
+
+\begin{definicion}{Narrador no confiable}
+Un \textbf{narrador no confiable} es el que interpreta mal, sabe poco o no dice todo lo que pasó. Sus afirmaciones no se pueden
+tomar como verdad: hay que contrastarlas con los hechos que él mismo cuenta. Cuando el lector entiende algo que el narrador o
+los personajes no entienden, se produce una \textbf{ironía dramática}.
+\end{definicion}
+
+\begin{ejemplo}{Lo que el narrador no sabía}
+¿En qué sentido el narrador de «El palo de mango» es no confiable? ¿Lo es en todo el cuento?
+
+\solucion Lo es mientras habla con los ojos del niño: afirma que la abuela odiaba a Efraín y reconoce que no entendía por qué
+nunca lo alcanzaba ni por qué guardaba los mangos de abajo (\renglon{lit-m-nunca} y \renglon{lit-m-bajos}). Pero cuenta los
+hechos con tanta exactitud que el lector los entiende antes que él. Esa es la ironía dramática del cuento: el niño ve las pistas
+y no las une; el lector sí. Al final el narrador adulto deja de ser no confiable: corrige su propia versión. Por eso el cuento
+termina en una revelación y no en un hecho. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «El narrador del cuento es el autor» es casi siempre una opción equivocada. Si el cuento está en primera persona, el
+    «yo» es un personaje.
+  \item Las opiniones de otros personajes («lo creía todo el barrio») son caracterización directa y pueden estar equivocadas;
+    en el examen suelen ser la trampa.
+  \item Un personaje puede cambiar o quedarse igual; también puede cambiar solo la manera en que el narrador lo ve.
+  \item No confunda narrador en tercera persona con «narrador objetivo»: un omnisciente juzga, explica y entra en las cabezas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En «El palo de mango», de la abuela Rosalba se puede afirmar que
+\par\vspace{2mm}
+\opc{A}{odiaba a Efraín y quería castigarlo, como lo creía el barrio.}
+\opc{B}{ya estaba vieja y no podía correr tan rápido como el niño.}
+\opc{C}{protegía en secreto a Efraín: le dejaba los mangos de abajo y fingía perseguirlo.}
+\opc{D}{guardaba los mangos de abajo para venderlos en el mercado.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} La sostienen sus actos: sale un minuto tarde, nunca lo alcanza, reserva los mangos
+  de abajo con una excusa y extraña al niño cuando se va.}
+\trampa{zcoral}{\textbf{A} repite lo que dice el narrador niño (\renglon{lit-m-odia}) y lo que creía el barrio, que el final
+  del cuento desmiente.}
+\trampa{zcoral}{\textbf{B} contradice el texto: subía la loma con dos bolsas en cada mano sin parar a respirar.}
+\trampa{zcoral}{\textbf{D} añade algo que el texto no dice; además, deja que esos mangos se pudran.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\Needspace{70mm}
+\ejercicios
+\begin{lectura}{La última función}{Cuento · texto original}
+\linelabel{lit-te-1}El último sábado de octubre, el Teatro Edén de San Rafael dio su última función. Don Evelio, el
+proyeccionista, llegó a las cuatro, como siempre, aunque la película empezaba a las siete. Barrió la cabina, limpió la lente con
+un pañuelo y se sentó a esperar. \linelabel{lit-te-piensa}Pensaba que nadie iba a venir y, en el fondo, lo prefería: no sabría
+qué decirle a la gente.
+
+\linelabel{lit-te-fila}A las seis y media la fila llegaba hasta la panadería. \linelabel{lit-te-grac}Estaba Graciela, que había
+tenido allí su primera cita y no se lo había contado nunca a sus hijos. \linelabel{lit-te-alc}Estaba el alcalde, que había
+firmado la venta del edificio y venía con gafas oscuras para que no lo reconocieran. \linelabel{lit-te-nin}Estaban los niños de
+la escuela, que nunca habían visto una película en una pantalla más grande que un televisor.
+
+\linelabel{lit-te-mira}Cuando se apagaron las luces, don Evelio no miró la pantalla. Miró por la ventanita de la cabina las
+cabezas iluminadas de azul, una por una, como quien cuenta ovejas antes de dormir. Al final, la gente aplaudió de pie.
+\linelabel{lit-te-fin}Él no bajó a recibir el aplauso. Se quedó rebobinando la película, muy despacio, aunque ya no habría otra
+función.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 7 use el cuento «La última función».}
+\begin{probs}
+  \item ¿Qué tipo de narrador tiene el cuento? Justifíquelo con dos renglones. \res{Tercera persona omnisciente: sabe lo que piensa
+    don Evelio (renglón \lineref{lit-te-piensa}) y conoce secretos e intenciones de otros personajes, como Graciela (renglón
+    \lineref{lit-te-grac}) y el alcalde (renglón \lineref{lit-te-alc}).}
+  \item ¿Qué se deduce de que don Evelio llegue a las cuatro, «como siempre», si la película empezaba a las siete?
+  \item ¿Por qué el alcalde lleva gafas oscuras? ¿Qué muestra ese gesto de él? \res{Para que no lo reconozcan: siente vergüenza o
+    culpa por haber firmado la venta del teatro.}
+  \item Compare lo que don Evelio esperaba (renglón \lineref{lit-te-piensa}) con lo que ocurrió. ¿Qué efecto produce el contraste?
+  \item ¿Qué muestra que don Evelio no baje a recibir el aplauso y se quede rebobinando la película? \res{Que vive la despedida a
+    solas y que le cuesta aceptar el final: rebobinar una película que ya no se va a proyectar es un gesto de apego a su oficio y
+    de duelo.}
+  \item Divida el cuento en situación inicial, desarrollo y desenlace.
+  \item ¿Para qué menciona el narrador a los niños que nunca habían visto una película en pantalla grande? \res{Para mostrar lo que
+    pierde el pueblo: para ellos la última función es también la primera, y eso hace más triste el cierre.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Mañana de examen}{Cuento · texto original}
+\linelabel{lit-ma-1}Te despiertas antes de que suene la alarma y te quedas mirando el techo. Repasas, sin querer, la fórmula del
+área del círculo, y descubres que la sabes. Te da rabia saberla tan bien a las cinco de la mañana. \linelabel{lit-ma-pan}En la
+cocina tu mamá ya puso el agua para el chocolate; no te pregunta nada, pero te sirve el pan más grande.
+\linelabel{lit-ma-agua}Te bañas con agua fría porque se te olvidó prender el calentador, y no protestas.
+\linelabel{lit-ma-bus}En el bus abres el cuaderno y no lees: miras las mismas tres líneas mientras pasan siete paraderos.
+\linelabel{lit-ma-risa}Cuando por fin te bajas, te das cuenta de que dejaste el lápiz en la mesa. Y te ríes, solo, en la mitad
+del andén, como si eso fuera lo mejor que te ha pasado en la semana.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 8 a 12 use el cuento «Mañana de examen».}
+\begin{probs}
+  \item ¿En qué persona está narrado el cuento? ¿Qué efecto produce en el lector?
+  \item ¿Qué siente el personaje? Justifíquelo con dos de sus acciones. \res{Nervios: se despierta antes de la alarma, no protesta
+    por el agua fría y mira las mismas tres líneas sin leer durante siete paraderos.}
+  \item ¿Qué muestra la mamá cuando «no te pregunta nada, pero te sirve el pan más grande»?
+  \item ¿Cómo se explica la risa del final? \res{Es una descarga de los nervios: el olvido es tan absurdo que lo libera de la
+    tensión. No es alegría por haber dejado el lápiz.}
+  \item Reescriba la primera oración con un narrador en primera persona y luego con uno en tercera persona limitada.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba dos oraciones que muestren, sin decirlo, que un personaje es tacaño. \res{Respuesta abierta. Por ejemplo: «Contó
+    las monedas del cambio dos veces delante del vendedor. En el cumpleaños de su hija llevó la misma vela del año anterior».}
+  \item Convierta la caracterización directa «Laura era muy valiente» en una indirecta.
+  \item «Mi primo es el muchacho más honrado del mundo. Ayer me contó que se encontró una billetera en el bus; no me dijo qué
+    hizo con ella, pero esa noche estrenó tenis.» ¿Qué tipo de narrador es y qué sugiere el texto? \res{Primera persona testigo, y
+    no confiable: afirma que el primo es honrado, pero los hechos que cuenta (el silencio sobre la billetera y los tenis nuevos
+    esa misma noche) sugieren que se quedó con el dinero.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Diario de Canelo}{Cuento · texto original}
+\linelabel{lit-ca-1}Día 1. Los humanos trajeron a la casa un cachorro sin pelo. No ladra: chilla. No come croquetas: come de la
+señora directamente, lo cual me parece de muy mala educación. Todos lo miran como si fuera un hueso de los grandes.
+
+\linelabel{lit-ca-4}Día 4. Sigo sin entender por qué le permiten dormir en una cama con barrotes y a mí no me dejan subir al
+sofá. Esta noche chilló tres veces. \linelabel{lit-ca-tres}Las tres veces me levanté antes que el señor. Las tres veces me quedé
+junto a los barrotes hasta que se calló. Nadie me lo agradeció, pero tampoco me lo pidieron.
+
+\linelabel{lit-ca-9}Día 9. El cachorro me agarró la oreja con su mano diminuta y no la soltó. No me moví. Me dolía un poco.
+Esperé a que se durmiera. \linelabel{lit-ca-vig}Tengo que vigilarlo de cerca: alguien tiene que hacerlo en esta casa.
+\end{lectura}
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 16 a 19 use el cuento «Diario de Canelo».}
+\begin{probs}
+  \item El narrador del texto es
+    \abcd{el señor de la casa}{un perro que cuenta en primera persona lo que observa}{un narrador omnisciente}{el bebé que
+    acaba de llegar}
+  \item El «cachorro sin pelo» es
+    \abcd{un perro enfermo}{un gato}{un bebé recién nacido}{un juguete nuevo}
+    \res{C. Chilla, toma leche de la señora («come de la señora directamente»), duerme en una cuna y tiene una «mano
+    diminuta».}
+  \item Del narrador se puede afirmar que
+    \abcd{odia al cachorro y quiere que se vaya}{quiere irse de la casa}{es desobediente con sus dueños}{aunque dice desconfiar
+    del cachorro, lo cuida y lo protege}
+  \item El humor del texto nace sobre todo de que
+    \abcd{el narrador no entiende lo que el lector sí entiende}{el texto usa palabras difíciles}{el perro conversa con los
+    humanos}{los días están numerados}
+    \res{A. Es una ironía dramática: el perro cree que vigila a un intruso, y el lector ve que es un bebé al que el perro ya quiere.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el examen insiste en distinguir al autor del narrador? \res{Porque el autor inventa la voz que cuenta.
+    Atribuirle al autor lo que dice el narrador es un error: un autor puede crear un narrador ingenuo, mentiroso o con ideas que
+    no comparte.}
+  \item ¿Puede un narrador en tercera persona ser poco confiable? Discuta con un ejemplo. \res{Sí, aunque es menos común. Un
+    narrador en tercera persona limitada lo ve todo a través de un personaje y puede compartir sus errores: si sigue a un
+    personaje celoso, el lector puede recibir como hechos lo que solo son sospechas.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Figuras y sentido}
+\begin{entrada}
+\begin{repaso}
+  \item Narrador y personajes; lo que se dice y lo que se deduce (sección 4.1).
+  \item El sentido de una palabra según el contexto (sección 1.2).
+\end{repaso}
+\introduccion Si alguien dice que está «muerto de cansancio», nadie llama a una funeraria. Todos los días usamos palabras en un
+sentido distinto del que da el diccionario, y las entendemos sin pensar. La literatura hace lo mismo, pero a propósito y con más
+cuidado: escoge una imagen para que veamos algo que una explicación no alcanzaría a mostrar. Esta sección enseña a reconocer esas
+imágenes y, sobre todo, a traducirlas.
+\begin{center}\itshape ¿Qué quiere decir esta expresión en esta historia?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.2 de Lectura Crítica. En la app pintas cada frase con su figura y cambias la imagen por lo que dice sin ella;
+aquí están las definiciones, las figuras menos obvias y la regla del contexto.}
+
+\tema{Literal y figurado} La primera pregunta ante cualquier expresión es si dice lo que dicen sus palabras o si quiere decir otra
+cosa.
+
+\begin{definicion}{Sentido literal y sentido figurado}
+Una expresión está en \textbf{sentido literal} cuando significa exactamente lo que dicen sus palabras. Está en \textbf{sentido
+figurado} cuando las palabras se usan para decir otra cosa, relacionada con ellas por algún parecido o alguna cercanía. Un
+\textbf{recurso literario} o \textbf{figura} es una manera de usar el lenguaje figurado (o el sonido, o el orden de las
+palabras) para producir un efecto.
+\end{definicion}
+
+Lea el texto de trabajo de esta sección.
+
+\begin{lectura}{La máquina de Teresa}{Cuento · texto original}
+\linelabel{lit-t-1}La máquina de coser de Teresa era negra, de pedal, con unas flores doradas que el uso había ido borrando.
+\linelabel{lit-t-tose}Tosía al arrancar, como un abuelo que se despierta, y después se ponía a cantar un tacatá parejo que se
+oía desde la esquina.
+
+\linelabel{lit-t-2}Teresa cosía para medio pueblo. Le llevaban vestidos de primera comunión, pantalones de colegio con las
+rodillas rotas, cortinas, uniformes de fútbol. \linelabel{lit-t-dedos}Tenía los dedos llenos de agujeritos y un dedal de plata
+que había sido de su madre, \linelabel{lit-t-consult}y decía que su taller era el consultorio de la ropa: «Aquí no se muere
+nadie; aquí todo se remienda».
+
+\linelabel{lit-t-siglo}Los sábados, algunos clientes esperaban un siglo con la ropa doblada en el regazo, pero nadie se iba:
+\linelabel{lit-t-reloj}sabían que Teresa era un reloj suizo y que a las cinco en punto todo estaría listo.
+
+\linelabel{lit-t-ojos}Un día empezó a enhebrar la aguja con la lámpara pegada a la cara. Después le pidió al nieto que se la
+enhebrara él. \linelabel{lit-t-novia}Después dejó de recibir vestidos de novia. \linelabel{lit-t-iron}«¡Qué suerte tener los
+ojos cansados!», decía riéndose. «Ya no veo el polvo de la casa».
+
+\linelabel{lit-t-ult}La última vez que la vi trabajar, la máquina tosió y no quiso cantar. \linelabel{lit-t-sab}Teresa le pasó la
+mano por el lomo, despacio, y la cubrió con una sábana blanca, como se cubre la jaula de un pájaro para que se duerma.
+\linelabel{lit-t-dedal}Esa noche guardó el dedal en una cajita, y la cajita en el bolsillo del delantal.
+
+\linelabel{lit-t-fin}Hoy la máquina sigue en la sala, debajo de su sábana. Nadie la ha vuelto a destapar. Pero cuando pasa un
+camión por la calle la casa entera tiembla, y adentro, muy bajito, algo suena como un tacatá.
+\end{lectura}
+
+\begin{ejemplo}{¿Literal o figurado?}
+Diga si cada expresión está en sentido literal o figurado: (a) «Tosía al arrancar» (\renglon{lit-t-tose}); (b) «Tenía los
+dedos llenos de agujeritos» (\renglon{lit-t-dedos}); (c) «Después dejó de recibir vestidos de novia» (\renglon{lit-t-novia});
+(d) «Teresa cosía para medio pueblo» (\renglon{lit-t-2}).
+
+\solucion (a) \emph{Figurado}: una máquina no tose; el ruido ronco y entrecortado del arranque se parece a una tos. (b)
+\emph{Literal}: son los pinchazos de la aguja, la huella física del oficio; «llenos» exagera un poco, como se exagera al hablar.
+(c) \emph{Literal}: es un hecho, y además un hecho que dice mucho, porque un vestido de novia exige la costura más fina. (d)
+\emph{Figurado}, pero de uso cotidiano: nadie contó a la mitad del pueblo; «medio pueblo» significa «mucha gente». Así se usa en la
+conversación, y por eso casi no se nota la figura. \fin
+\end{ejemplo}
+
+\tema{Decir una cosa con otra} Las dos figuras más frecuentes comparan. Una lo hace a la vista, con una palabra que avisa; la
+otra se salta el aviso y dice que una cosa \emph{es} la otra.
+
+\begin{definicion}{Símil y metáfora}
+El \textbf{símil} (o comparación) relaciona dos cosas por un rasgo común usando un nexo: \emph{como}, \emph{parecido a},
+\emph{igual que}, \emph{cual}. La \textbf{metáfora} identifica una cosa con otra sin nexo: dice que A \emph{es} B, o nombra
+directamente a B en lugar de A. Para entender las dos hay que hallar el \textbf{rasgo común}, lo que A y B comparten.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny,
+    n/.style={draw=#1,fill=#1!12,line width=.5pt,text=znoche,align=center,inner sep=1mm,text width=16mm}]
+  \node[n=zazul] (A) at (9,26) {Teresa};
+  \node[n=zambar] (B) at (30,26) {un reloj suizo};
+  \node[n=zverde,text width=34mm] (R) at (19.5,12) {rasgo común:\\exacto, puntual, no falla};
+  \node[n=zcoral,text width=34mm] (S) at (19.5,0) {sentido: entregaba siempre a la hora prometida};
+  \draw[zgris,line width=.4pt] (A.south) -- (R.north west) (B.south) -- (R.north east);
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.5pt] (R.south) -- (S.north);
+\end{tikzpicture}}{Traducir una metáfora: se busca lo que comparten las dos cosas y se dice sin la imagen.}
+
+\begin{ejemplo}{Tres comparaciones del cuento}
+Clasifique y traduzca: (a) «Tosía al arrancar, como un abuelo que se despierta»; (b) «Teresa era un reloj suizo»
+(\renglon{lit-t-reloj}); (c) «su taller era el consultorio de la ropa» (\renglon{lit-t-consult}).
+
+\solucion (a) Es un \emph{símil}: el nexo es «como». El rasgo común es el ruido ronco y lento de quien empieza a moverse; la
+máquina es vieja y arranca con esfuerzo. (b) Es una \emph{metáfora}: no hay nexo. El rasgo común es la exactitud de los relojes
+suizos, famosos por no atrasarse; el sentido es que Teresa cumplía siempre a la hora prometida (figura 4.2.1). (c) Es una
+\emph{metáfora}: el taller es un consultorio, Teresa es la médica y la ropa rota es el paciente. Ella misma la continúa: «Aquí no
+se muere nadie; aquí todo se remienda». La imagen dice que su trabajo es salvar lo que otros botarían. \fin
+\end{ejemplo}
+
+\tema{Dar vida, exagerar, decir lo contrario} Otras tres figuras transforman la realidad de maneras distintas: le dan alma a
+lo que no la tiene, la agrandan o la dan vuelta.
+
+\begin{definicion}{Personificación, hipérbole e ironía}
+La \textbf{personificación} atribuye a objetos, animales o ideas acciones y sentimientos humanos («la máquina no quiso cantar»).
+La \textbf{hipérbole} exagera de manera evidente para que algo se sienta («esperaban un siglo»). La \textbf{ironía} dice lo
+contrario de lo que se quiere dar a entender; el contexto revela el sentido verdadero.
+\end{definicion}
+
+\begin{ejemplo}{Una máquina con vida}
+Señale las personificaciones y la hipérbole de los párrafos 1, 3 y 5 del cuento. ¿Qué efecto producen?
+
+\solucion Personificaciones: la máquina \emph{tose} y \emph{canta} (\renglon{lit-t-tose}); al final «tosió y no quiso cantar»
+(\renglon{lit-t-ult}), como si decidiera algo; Teresa le pasa la mano «por el lomo», como a un animal. Hipérbole: los clientes
+«esperaban un siglo» (\renglon{lit-t-siglo}); el sentido es que esperaban muchísimo. El efecto conjunto es que la máquina se
+vuelve un personaje que envejece con Teresa: cuando a ella le fallan los ojos, a la máquina le falla la voz. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La ironía de Teresa}
+¿Qué quiere decir Teresa con «¡Qué suerte tener los ojos cansados! Ya no veo el polvo de la casa» (\renglon{lit-t-iron})?
+
+\solucion Literalmente celebra una ventaja: no ver el polvo. Pero el contexto dice otra cosa: acaba de perder la vista que
+necesitaba para enhebrar y para coser vestidos de novia, es decir, su oficio. Perder la vista no es una suerte, y ella lo sabe; por
+eso la frase es \emph{irónica}. Lo dice «riéndose»: usa el humor para no quejarse y para no hacer sentir mal a los demás. La ironía
+caracteriza al personaje: Teresa enfrenta la pérdida con dignidad. \fin
+\end{ejemplo}
+
+\tema{Objetos que cargan algo} En muchos cuentos un objeto aparece más de una vez y cambia con los personajes. Ese objeto deja de
+ser solo una cosa y empieza a representar algo.
+
+\begin{definicion}{Símbolo}
+Un \textbf{símbolo} es un objeto, un lugar o una acción concretos que representan además una idea más amplia (un sentimiento,
+una relación, una etapa de la vida). En un relato, el símbolo suele reaparecer y cambiar a medida que cambia lo que representa.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[zlinea,line width=.5pt] (0,0)--(38,0);
+  \foreach \x/\t/\c in {2/canta/zverde,13/tose/zambar,24/cubierta/zgris,35/suena bajito/zviol}{%
+    \fill[\c] (\x,0) circle (1.3);
+    \node[text=znoche,anchor=south,rotate=50] at (\x+.5,1.8) {\t};}
+  \node[text=zgris,anchor=north] at (2,-1.8) {§1}; \node[text=zgris,anchor=north] at (13,-1.8) {§5};
+  \node[text=zgris,anchor=north] at (24,-1.8) {§5}; \node[text=zgris,anchor=north] at (35,-1.8) {§6};
+\end{tikzpicture}}{La máquina cambia al mismo ritmo que la vida de Teresa: trabaja, envejece, descansa y sigue presente.}
+
+\begin{ejemplo}{La máquina, la sábana y el dedal}
+¿Qué representan la máquina cubierta con la sábana y el dedal guardado?
+
+\solucion La máquina acompaña toda la vida laboral de Teresa: canta mientras ella trabaja, tose cuando ella envejece. Cubrirla
+«como se cubre la jaula de un pájaro para que se duerma» (\renglon{lit-t-sab}) es retirarla con cariño, no botarla: representa el
+final del oficio de Teresa, vivido como un descanso y no como una derrota (figura 4.2.2). El dedal había sido de su madre
+(\renglon{lit-t-dedos}): es la herencia del oficio. Guardarlo en el bolsillo del delantal (\renglon{lit-t-dedal}) es llevarlo
+consigo; el oficio termina, pero la herencia no se suelta. El final añade algo: la máquina todavía «suena como un tacatá» cuando
+tiembla la casa. La presencia de Teresa y de su trabajo sigue en la casa, aunque nadie destape la máquina. \fin
+\end{ejemplo}
+
+\tema{El contexto decide} Una figura no trae su sentido de fábrica. La misma imagen puede querer decir cosas distintas según lo
+que pase en la historia.
+
+\begin{propiedad}{El contexto decide el sentido de una figura}
+El sentido de una figura se obtiene de la situación en que aparece: quién la dice, qué acaba de pasar y qué pasa después. Si una
+interpretación no encaja con el resto del texto, es incorrecta, aunque sea posible en el diccionario.
+\end{propiedad}
+
+\begin{ejemplo}{«Se le fue la luz»}
+Interprete la expresión en cada contexto. (a) «Hubo un apagón en todo el barrio. A doña Carmen se le fue la luz justo cuando
+estaba planchando». (b) «Cuando cerraron la fábrica donde trabajó treinta años, a don Ramiro se le fue la luz de los ojos».
+
+\solucion En (a) la expresión es \emph{literal}: se cortó la electricidad, y el apagón lo confirma. En (b) es \emph{figurada}: la
+luz de los ojos es el ánimo, el brillo de quien tiene algo que lo entusiasma; al cerrar la fábrica, don Ramiro perdió las ganas.
+Las palabras son casi las mismas; lo que cambia es la historia alrededor. \fin
+\end{ejemplo}
+
+\tema{Otras figuras que conviene reconocer} El examen rara vez pide el nombre de una figura, pero reconocerla ayuda a traducirla.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{24mm}X@{}}\toprule
+Antítesis & opone dos ideas contrarias: \emph{«Ella llegó con todo; él se fue sin nada»}. \\[2pt]
+Oxímoron & junta en una expresión dos palabras que se contradicen: \emph{«un silencio que hacía ruido»}. \\[2pt]
+Sinestesia & mezcla sentidos distintos: \emph{«una voz amarilla»}, \emph{«un olor a domingo»}. \\[2pt]
+Metonimia & nombra una cosa por otra cercana: \emph{«todo el estadio se puso de pie»} (el público). \\[2pt]
+Enumeración & acumula elementos para dar idea de abundancia: \emph{«vestidos, pantalones, cortinas, uniformes»}. \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{procedimiento}{Cómo traducir una figura}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea la expresión en voz baja y pregúntese si puede ser literal. Si no puede, es una figura.
+  \item Identifique las dos cosas que se relacionan (Teresa y el reloj) o lo que se exagera o se da vuelta.
+  \item Busque el rasgo común o el sentido contrario, y compruébelo con lo que pasa en la historia.
+  \item Diga la misma idea sin la imagen. Esa frase es la que debe buscar entre las opciones.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item No toda frase con «como» es un símil: en «como estaba cansada, se acostó» el «como» es causal.
+  \item La ironía no es lo mismo que la mentira: el que habla con ironía quiere que se entienda lo contrario.
+  \item Un símbolo no es una clave fija. La sábana puede representar la muerte en otro cuento; en este, la frase sobre el pájaro
+    que se duerme la vuelve descanso.
+  \item La opción equivocada más frecuente es la que traduce la figura al pie de la letra («Teresa tenía un reloj caro»).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En «La máquina de Teresa», la expresión «Teresa era un reloj suizo» (\renglon{lit-t-reloj}) significa que Teresa
+\par\vspace{2mm}
+\opc{A}{cumplía siempre a la hora que había prometido.}
+\opc{B}{tenía un reloj muy costoso en el taller.}
+\opc{C}{había llegado al pueblo desde otro país.}
+\opc{D}{trabajaba todos los días sin descansar.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La misma oración lo explica: «a las cinco en punto todo estaría listo». El rasgo común
+  con un reloj suizo es la exactitud.}
+\trampa{zcoral}{\textbf{B} lee la metáfora al pie de la letra.}
+\trampa{zcoral}{\textbf{C} toma el adjetivo «suizo» como un dato sobre el origen de Teresa.}
+\trampa{zcoral}{\textbf{D} toma otro rasgo de los relojes (no paran), pero el texto habla de la hora de entrega, no del descanso.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\Needspace{70mm}
+\ejercicios
+\begin{lectura}{La plaza a las cinco}{Crónica · texto original}
+\linelabel{lit-p-1}A las cinco de la mañana la plaza de mercado todavía bosteza. \linelabel{lit-p-cam}Los primeros camiones
+llegan con los ojos encendidos y escupen bultos de papa, de yuca, de plátano. \linelabel{lit-p-cot}Los coteros cargan cien kilos
+al hombro como quien carga una almohada. \linelabel{lit-p-nar}Las naranjas, apiladas en pirámides, son pequeños soles que alguien
+encendió antes que el sol de verdad.
+
+\linelabel{lit-p-aur}Doña Aurora abre su puesto de hierbas con la ceremonia de un sacerdote: primero el romero, después la ruda,
+\linelabel{lit-p-alb}al final la albahaca, que huele a domingo. «¿Qué le duele, mijo?», pregunta, y para cada dolor tiene un
+manojo. \linelabel{lit-p-iron}Dice que lleva cuarenta años en la plaza y que en cuarenta años no ha visto nada nuevo; lo dice
+mientras mira el celular con el que le pagan los clientes.
+
+\linelabel{lit-p-ruido}A las nueve llega el ruido. Los pregones se pelean en el aire, las ollas del restaurante silban,
+\linelabel{lit-p-vall}un radio canta un vallenato que nadie escucha y todos tararean. \linelabel{lit-p-fin}La plaza ya no
+bosteza: grita, suda, regatea. Está viva.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 7 use la crónica «La plaza a las cinco».}
+\begin{probs}
+  \item Identifique la figura de «la plaza de mercado todavía bosteza» y tradúzcala. \res{Personificación: la plaza apenas está
+    despertando; todavía hay poco movimiento y poco ruido.}
+  \item ¿Qué figura hay en «cargan cien kilos al hombro como quien carga una almohada»? ¿Qué quiere decir?
+  \item «Las naranjas […] son pequeños soles»: ¿símil o metáfora? ¿Qué rasgo comparten las naranjas y el sol? \res{Metáfora, porque
+    no hay nexo. Comparten el color y la forma redonda: iluminan el puesto antes del amanecer.}
+  \item ¿Qué tiene de particular «la albahaca, que huele a domingo»? ¿Qué sugiere?
+  \item Explique la ironía de la última oración del párrafo 2. \res{Doña Aurora dice que en cuarenta años no ha visto nada nuevo
+    mientras usa el celular con el que le pagan: el cambio está en sus manos y ella no lo nota, o hace como que no lo nota.}
+  \item ¿Qué contraste hay entre el comienzo y el final del texto? ¿Cómo lo marca la imagen de la plaza?
+  \item ¿Cómo puede ser cierto que un vallenato «nadie escucha y todos tararean» (renglón \lineref{lit-p-vall})? \res{Nadie le
+    presta atención, pero todos lo tienen en la cabeza y lo tararean sin darse cuenta: la contradicción es solo aparente y muestra
+    que la música hace parte del ambiente.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{La llave}{Cuento · texto original}
+\linelabel{lit-l-1}Cuando tumbaron la casa de la calle Bomboná para hacer el puente, mi madre no lloró. Firmó los papeles, recibió
+el cheque y alquiló un apartamento en el piso once de un edificio con portero. \linelabel{lit-l-llave}Lo único que se llevó de la
+casa vieja, además de la ropa, fue la llave: una llave de hierro, larga como un dedo, que ya no abría nada.
+
+\linelabel{lit-l-clavo}La colgó en un clavo junto a la puerta del apartamento, al lado de las llaves nuevas, que eran planas y
+plateadas. Cada vez que salía, tocaba las dos. Las nuevas las metía en el bolso. La vieja la dejaba en su clavo.
+
+\linelabel{lit-l-nieta}Cuando nació mi hija, mi madre vino a conocerla con un regalo envuelto en papel de periódico. Era la llave,
+amarrada con una cinta roja. «Para que sepa de dónde viene», dijo. \linelabel{lit-l-fin}Mi hija todavía no sabe lo que es una
+puerta. Pero cuando llora, le ponemos la llave en la mano y se calma.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 8 a 12 use el cuento «La llave».}
+\begin{probs}
+  \item ¿Qué representa la llave vieja?
+  \item ¿Por qué importa que la llave «ya no abría nada»? \res{Porque su valor no es práctico: la casa ya no existe. Si la madre
+    la guarda, es por lo que significa (la casa, el origen), no por lo que abre.}
+  \item ¿Qué contraste hay entre las llaves nuevas y la vieja? ¿Qué sugiere?
+  \item ¿Qué cambia en el sentido de la llave cuando la madre se la regala a la nieta? \res{Deja de ser un recuerdo privado y se
+    vuelve herencia: «Para que sepa de dónde viene». La memoria de la casa pasa a la siguiente generación.}
+  \item Teniendo en cuenta todo el cuento, ¿qué muestra de la madre que «no lloró» (renglón \lineref{lit-l-1})?
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Traduzca la figura según el contexto: (a) «Perdimos la final en el último minuto. Después del partido, el estadio era un
+    cementerio». (b) «Con la noticia del premio, la casa era un carnaval». \res{(a) Metáfora: silencio y tristeza total del
+    público. (b) Metáfora: alegría, ruido y celebración de todos.}
+  \item Escriba un símil y una metáfora para el sonido de la lluvia sobre un techo de zinc.
+  \item Diga la figura de cada expresión: (a) «Te lo he dicho un millón de veces». (b) «La ciudad se tragó al pueblo». (c) «¡Qué
+    puntual!», dijo cuando llegué dos horas tarde. (d) «Sus ojos brillaban como dos faroles». \res{(a) Hipérbole. (b) Personificación
+    (o metáfora): la ciudad creció hasta absorber al pueblo. (c) Ironía. (d) Símil.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{El jardín de la señora Zea}{Cuento · texto original}
+\linelabel{lit-z-1}La señora Zea tenía el jardín más bonito de la cuadra y lo cuidaba como a un hijo. Cuando el municipio pavimentó
+el andén y le dejó apenas un cuadrito de tierra, ella sembró allí una sola rosa. \linelabel{lit-z-iron}«Qué generosos», les decía
+a los vecinos, «me dejaron espacio para una flor entera». \linelabel{lit-z-vaso}Cada mañana la regaba con un vaso de agua,
+despacio, como si el vaso pesara mucho. La rosa duró tres inviernos. \linelabel{lit-z-fin}El día que se secó, la señora Zea no
+compró otra: dejó el cuadrito de tierra vacío, limpio, sin una sola hoja, y siguió regándolo.
+\end{lectura}
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 16 a 19 use el cuento «El jardín de la señora Zea».}
+\begin{probs}
+  \item La frase «Qué generosos, me dejaron espacio para una flor entera» expresa
+    \abcd{agradecimiento sincero con el municipio}{alegría por haber sembrado una rosa}{ironía: critica que le hayan quitado casi
+    todo el jardín}{que el municipio le regaló semillas}
+  \item La expresión «como si el vaso pesara mucho» sugiere que
+    \abcd{la señora es débil}{el vaso era grande}{el agua era escasa}{regar es para ella un acto cargado de emoción y de cuidado}
+    \res{D. El vaso no pesa; lo que pesa es lo que significa la rosa, lo último que queda del jardín.}
+  \item Que la señora siga regando la tierra vacía puede interpretarse como
+    \abcd{fidelidad al jardín perdido, que ella sigue cuidando}{que no se dio cuenta de que la rosa se secó}{un castigo para los
+    vecinos}{una costumbre sin ningún sentido}
+  \item La expresión «lo cuidaba como a un hijo» es
+    \abcd{una metáfora}{un símil}{una hipérbole}{una ironía}
+    \res{B. Compara el jardín con un hijo usando el nexo «como».}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una misma figura puede tener sentidos distintos? Dé un ejemplo propio. \res{Porque el sentido lo da el contexto.
+    Por ejemplo, «se le apagó la voz» puede ser literal (se quedó afónica tras un partido) o figurado (perdió la fuerza para
+    defenderse en una discusión).}
+  \item ¿Qué se pierde si un cuento como «La máquina de Teresa» se cuenta sin ninguna figura? \res{Se pierde lo que las imágenes
+    hacen sentir: que la máquina envejece con Teresa, la dignidad de su ironía, el cariño de cubrirla «como se cubre la jaula de
+    un pájaro». Quedaría una lista de hechos sin la emoción que el lector construye a partir de ellos.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Poemas y canciones}
+\begin{entrada}
+\begin{repaso}
+  \item Símil, metáfora, personificación e ironía (sección 4.2).
+  \item Narrador y voz: quien cuenta no es el autor (sección 4.1).
+  \item Sílabas, diptongo y palabras agudas, llanas y esdrújulas.
+\end{repaso}
+\introduccion Una canción que suena en la radio, una copla de feria, unos versos copiados en un cuaderno: la poesía está más cerca
+de lo que parece, aunque en el colegio a veces se lea como un acertijo. Un poema no esconde un mensaje secreto: dice algo con
+pocas palabras, y por eso cada palabra pesa. Esta sección enseña a leerlo con cuatro preguntas:
+\begin{center}\itshape ¿Quién habla? ¿A quién? ¿Con qué sentimiento? ¿Dónde está el golpe?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.3 de Lectura Crítica. En la app llevas al margen lo que hace cada estrofa y separas lo material de lo que
+representa; aquí están la rima, la métrica, el tono y las canciones.}
+
+\tema{Verso, estrofa y voz} Lo primero que se ve de un poema es su forma: renglones cortos que no llegan al borde de la página.
+
+\begin{definicion}{Verso, estrofa y voz poética}
+Un \textbf{verso} es cada renglón de un poema. Una \textbf{estrofa} es un grupo de versos separado de los demás por un espacio.
+La \textbf{voz poética} (o yo lírico) es quien habla en el poema. Igual que el narrador de un cuento, es una voz inventada: el poeta
+puede prestársela a un niño, a un anciano, a un objeto o a un animal.
+\end{definicion}
+
+Lea el poema de esta sección. Los números de la izquierda cuentan los versos.
+
+\begin{lectura}{A la bicicleta que me enseñó a caer}{Poema · texto original}
+\noindent\linelabel{lit-b-1}Bicicleta roja de mi infancia,\\
+óxido de barrio, timbre ronco:\\
+te hablo aunque ya no tengas ruedas\\
+ni nadie que te saque del cuarto.\par\vspace{1.6mm}
+\noindent\linelabel{lit-b-5}Tú me enseñaste que el suelo existe,\\
+\linelabel{lit-b-mapa}que la rodilla tiene un mapa,\\
+que el miedo pesa lo que pesa\\
+\linelabel{lit-b-mano}una mano que de pronto suelta.\par\vspace{1.6mm}
+\noindent\linelabel{lit-b-9}Tú me enseñaste a mirar lejos,\\
+no a la llanta, sino a la esquina;\\
+\linelabel{lit-b-11}tú me enseñaste que el camino\\
+se sostiene solo si uno sigue.\par\vspace{1.6mm}
+\noindent\linelabel{lit-b-13}Tú me enseñaste a caer\\
+y a levantarme sin llorar delante,\\
+a soplarme la sangre con orgullo,\\
+a volver a la loma por la tarde.\par\vspace{1.6mm}
+\noindent\linelabel{lit-b-hoy}Hoy tengo un carro que no se cae,\\
+con cinturón, con frenos, con radio.\\
+\linelabel{lit-b-raspo}Hace años que no me raspo nada.\\
+\linelabel{lit-b-vuelo}Hace años que no vuelo.
+\end{lectura}
+
+\begin{ejemplo}{La forma y la voz}
+¿Cuántos versos y estrofas tiene el poema? ¿Quién habla en él?
+
+\solucion Tiene cinco estrofas de cuatro versos: veinte versos. Habla un adulto ---tiene un carro, «hace años» que no monta--- que
+recuerda la bicicleta con la que aprendió de niño. No es «el poeta»: es una voz inventada, y de ella sabemos solo lo que dice el
+poema. Observe que la voz no cuenta una historia completa, como un narrador; presenta un recuerdo y lo que siente al
+recordarlo. \fin
+\end{ejemplo}
+
+\tema{A quién le habla el poema} Muchos poemas no hablan al aire: se dirigen a alguien o a algo, y ese destinatario cambia el sentido
+de lo que se dice.
+
+\begin{definicion}{Destinatario y apóstrofe}
+El \textbf{destinatario} es aquel a quien la voz poética se dirige; se reconoce por el «tú» o el «usted», los vocativos y los
+imperativos. Cuando la voz le habla a algo que no puede responder (un objeto, un lugar, un muerto, una idea), se produce un
+\textbf{apóstrofe}.
+\end{definicion}
+
+\begin{ejemplo}{Hablarle a una bicicleta}
+¿A quién se dirige la voz? ¿Por qué el poema elige ese destinatario?
+
+\solucion Se dirige a la bicicleta: la nombra en el verso~\lineref{lit-b-1} («Bicicleta roja de mi infancia») y le dice «te hablo»
+y «Tú me enseñaste». Es un apóstrofe, porque la bicicleta no puede responder; además ya «no tiene ruedas», está guardada en un
+cuarto. Hablarle a ella y no a un lector convierte el poema en un agradecimiento: la bicicleta aparece como una maestra. Lo que se
+agradece no es un paseo, sino lecciones para la vida: perder el miedo, mirar lejos, levantarse. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \y/\l/\c in {24/26/zazul,20/30/zgris,16/27/zazul,12/28/zgris,6/24/zazul,2/22/zgris}{%
+    \draw[\c!55,line width=1.4pt,line cap=round] (0,\y)--(\l,\y);}
+  \foreach \y in {24,16,6}{\fill[zcoral] (0,\y-1.1) rectangle (8,\y+1.1);}
+  \node[text=zcoral,anchor=west] at (31,16) {Tú me enseñaste…};
+  \draw[zverde,line width=1.4pt,line cap=round] (0,-5)--(14,-5);
+  \node[text=zverde!80!black,anchor=west] at (16,-5) {Hoy… / Hace años…};
+\end{tikzpicture}}{La anáfora: el mismo comienzo vuelve y vuelve. Cuando por fin cambia, el cambio se nota.}
+
+\tema{La música del poema} Un poema se escucha antes de entenderse. La repetición, la rima y el número de sílabas le dan un ritmo
+que se puede reconocer, y que también significa.
+
+\begin{definicion}{Rima, métrica y verso libre}
+Hay \textbf{rima} cuando dos versos repiten los sonidos desde la última vocal acentuada. Es \textbf{consonante} si se repiten
+vocales y consonantes (\emph{ventana}/\emph{mañana}) y \textbf{asonante} si solo se repiten las vocales (\emph{minuto}/\emph{juntos}:
+u-o). La \textbf{métrica} cuenta las sílabas de cada verso: cuando una palabra termina en vocal y la siguiente empieza por vocal, las
+dos se cuentan como una (\textbf{sinalefa}); si el verso termina en palabra aguda se suma una sílaba, y si termina en esdrújula se
+resta una. Un poema sin rima ni medida fijas está en \textbf{verso libre}. La \textbf{anáfora} repite una palabra o una expresión al
+comienzo de varios versos.
+\end{definicion}
+
+\begin{ejemplo}{La anáfora y lo que se rompe}
+¿Qué se repite en el poema de la bicicleta y dónde se rompe la repetición? ¿Qué efecto tiene?
+
+\solucion El poema está en verso libre: no tiene rima fija. Su música viene de la \emph{anáfora}: «Tú me enseñaste» abre los
+versos~\lineref{lit-b-5}, \lineref{lit-b-9}, \lineref{lit-b-11} y~\lineref{lit-b-13} (figura 4.3.1). La serie suma lecciones de
+la infancia, una tras otra. En el verso~\lineref{lit-b-hoy} la serie se rompe con «Hoy», y empieza otra repetición, más corta:
+«Hace años que no…». El verso~\lineref{lit-b-raspo} dice algo casi alegre (no se ha vuelto a raspar); el último, construido igual,
+dice una pérdida: «Hace años que no vuelo». La repetición prepara el golpe: el lector espera otro «no me raspo» y recibe un «no
+vuelo». \fin
+\end{ejemplo}
+
+\begin{propiedad}{Donde se rompe la serie está el golpe}
+Cuando un poema repite una estructura y de pronto la cambia, el cambio suele concentrar el sentido. Lea con cuidado el verso que
+rompe una enumeración, una anáfora o un paralelismo: casi siempre es el que responde la pregunta del examen.
+\end{propiedad}
+
+\tema{Tema y tono} Un poema habla de algo en la superficie y de otra cosa en el fondo, y lo hace con un sentimiento que se nota
+en las palabras que escoge.
+
+\begin{definicion}{Tema y tono}
+El \textbf{tema} de un poema es la idea de fondo de la que trata (no el objeto que aparece: una bicicleta puede ser el pretexto
+para hablar del paso del tiempo). El \textbf{tono} es la actitud o el sentimiento de la voz frente a lo que dice: nostálgico,
+alegre, irónico, indignado, melancólico, esperanzado, solemne, burlón. El tono se deduce de las palabras, de las imágenes y de
+los cambios del poema.
+\end{definicion}
+
+\begin{ejemplo}{El fondo de la bicicleta}
+¿De qué trata en el fondo el poema? ¿Cuál es su tono?
+
+\solucion En la superficie, de una bicicleta vieja. En el fondo, de lo que se gana y lo que se pierde al crecer: el adulto está a
+salvo («un carro que no se cae», con cinturón y frenos), pero perdió la libertad y el riesgo que le daban la sensación de volar.
+El tono es \emph{nostálgico}, con un final \emph{melancólico}. Lo muestran el apóstrofe agradecido, los recuerdos dichos con
+orgullo («a soplarme la sangre con orgullo») y la última línea, que convierte la seguridad del presente en una pérdida. No es un
+tono de queja: la voz no culpa a nadie; solo nota lo que ya no tiene. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[zlinea,line width=.4pt] (0,0) rectangle (38,30); \draw[zlinea,line width=.4pt] (19,0)--(19,30) (0,15)--(38,15);
+  \node[text=zgris,anchor=south] at (9.5,30.5) {contenido alegre}; \node[text=zgris,anchor=south] at (28.5,30.5) {contenido triste};
+  \node[text=zgris,rotate=90,anchor=south] at (-.5,22.5) {tono alegre}; \node[text=zgris,rotate=90,anchor=south] at (-.5,7.5) {tono triste};
+  \node[text=zazul,align=center] at (28.5,22.5) {«Cumbia del\\apagón»};
+  \node[text=zcoral,align=center] at (9.5,7.5) {fiesta con una\\ausencia};
+  \node[text=zgris,align=center] at (9.5,22.5) {himno, oda};
+  \node[text=zgris,align=center] at (28.5,7.5) {elegía};
+\end{tikzpicture}}{El contenido y el tono no siempre coinciden. Cuando chocan, el sentido está en el choque.}
+
+\tema{La canción} Una canción es un poema hecho para cantarse. Por eso suele tener una medida regular, rima en lugares fijos y un
+\textbf{estribillo}: una estrofa que se repite entre las demás y que casi siempre lleva la idea central. En la tradición popular de
+Colombia es muy común la \textbf{copla}: cuatro versos de ocho sílabas (octosílabos) con rima asonante en los versos pares.
+
+\begin{lectura}{Cumbia del apagón}{Canción · texto original}
+\noindent\linelabel{lit-c-1}Se fue la luz en el barrio\\
+\linelabel{lit-c-2}a las siete y cuarto en punto;\\
+salió la gente a la acera\\
+\linelabel{lit-c-4}a mirar el cielo juntos.\par\vspace{1.6mm}
+\noindent\hspace*{5mm}\itshape\linelabel{lit-c-est}Que no vuelva, que no vuelva,\\
+\hspace*{5mm}\linelabel{lit-c-6}que se demore un ratico,\\
+\hspace*{5mm}\linelabel{lit-c-7}que esta noche el barrio entero\\
+\hspace*{5mm}\linelabel{lit-c-8}se acuerda de sus vecinos.\upshape\par\vspace{1.6mm}
+\noindent Doña Inés sacó la silla,\\
+\linelabel{lit-c-10}don Ramón sacó la radio,\\
+y los niños se inventaron\\
+\linelabel{lit-c-12}un país en el tejado.\par\vspace{1.6mm}
+\noindent\linelabel{lit-c-13}La nevera está callada,\\
+\linelabel{lit-c-14}se nos va a dañar la leche,\\
+pero nadie está pensando\\
+\linelabel{lit-c-16}en el turno de las siete.\par\vspace{1.6mm}
+\noindent\hspace*{5mm}\itshape Que no vuelva, que no vuelva\ldots\upshape\par\vspace{1.6mm}
+\noindent\linelabel{lit-c-pena}Ya volvió la luz, qué pena,\\
+\linelabel{lit-c-casa}cada cual para su casa;\\
+se prendieron las pantallas\\
+\linelabel{lit-c-caras}y se apagaron las caras.
+\end{lectura}
+
+\begin{ejemplo}{La rima de las coplas}
+Indique qué versos riman en cada copla de la canción y qué clase de rima tienen.
+
+\solucion\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \y/\l/\r/\v in {21/27/--/8,15/29/a/8,9/26/--/8,3/27/a/8}{%
+    \draw[zgris!55,line width=1.4pt,line cap=round] (0,\y)--(\l,\y);
+    \node[text=zgris,anchor=east] at (-.8,\y) {\v};
+    \node[font=\zsf\scriptsize\bfseries,text=zcoral,anchor=west] at (31,\y) {\r};}
+  \node[text=zgris,anchor=south] at (-3,24) {sílabas};
+  \node[text=zcoral,anchor=south] at (32.5,24) {rima};
+\end{tikzpicture}}{La copla: cuatro octosílabos; riman solo el segundo y el cuarto (rima asonante).}%
+En todas las coplas riman el segundo y el cuarto verso, y la rima es \emph{asonante}: \emph{punto}/\emph{juntos}
+(u-o, versos~\lineref{lit-c-2} y~\lineref{lit-c-4}); \emph{ratico}/\emph{vecinos} (i-o); \emph{radio}/\emph{tejado} (a-o: en
+\emph{radio} la última vocal acentuada es la a, y la \emph{io} final cuenta como una sola sílaba); \emph{leche}/\emph{siete} (e-e) y
+\emph{casa}/\emph{caras} (a-a). Ninguna es consonante: en \emph{casa}/\emph{caras}, por ejemplo, la s y la r son distintas. Los
+versos impares quedan libres, como es propio de la copla (figura 4.3.3). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Contar las sílabas}
+Compruebe que «Se fue la luz en el barrio» y «que esta noche el barrio entero» son octosílabos. ¿Cuántas sílabas tiene «el sol que
+alumbra el jardín»?
+
+\solucion \emph{Se-fue-la-luz-en-el-ba-rrio}: ocho sílabas; «rrio» es una sola, porque \emph{io} es diptongo. En el segundo hay
+tres sinalefas, que marcamos entre corchetes: \emph{[que es]-ta-no-[che el]-ba-[rrio en]-te-ro}. Cada grupo de vocales que se
+junta cuenta como una sílaba: ocho en total. El tercero, con sus sinalefas, \emph{el-sol-[que a]-lum-[bra el]-jar-dín}, tiene
+siete, pero termina en palabra aguda (\emph{jardín}), así que se suma una: también es octosílabo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una cumbia para un apagón}
+¿Cuál es el tono de la canción? ¿Qué tiene de raro, y qué dice la última copla?
+
+\solucion Un apagón suele ser una molestia: se daña la comida, no se puede trabajar. La canción lo celebra. El estribillo pide «Que
+no vuelva» la luz (verso~\lineref{lit-c-est}), porque esa noche el barrio «se acuerda de sus vecinos» (verso~\lineref{lit-c-8}): la
+gente sale, conversa, mira el cielo. El tono es \emph{festivo}, y choca a propósito con el contenido. Incluso la copla de las
+pérdidas (la nevera, la leche) termina en que «nadie está pensando» en el trabajo del día siguiente.
+
+La última copla da la vuelta. «Ya volvió la luz, qué pena» (verso~\lineref{lit-c-pena}) es irónico: lo normal sería alegrarse.
+El último par de versos es una \emph{antítesis}: «se prendieron las pantallas / y se apagaron las caras». La luz eléctrica regresa
+y la otra luz, la de la gente reunida, se apaga. Ahí está el tema: lo que la comodidad nos quita sin que lo notemos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un poema en el examen}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Quién habla? Busque los «yo», «me», «mi»: es la voz poética, no el poeta.
+  \item ¿A quién le habla? Busque el «tú», los nombres y los imperativos.
+  \item ¿De qué habla en la superficie y de qué en el fondo? Lea otra vez el título.
+  \item ¿Qué se repite? ¿Dónde se rompe la repetición? Lea dos veces ese verso.
+  \item ¿Con qué sentimiento? Señale las palabras que lo cargan y fíjese si el tono cambia (palabras como «hoy», «pero», «aun
+    así»).
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un poema puede tener tema triste y tono alegre (la cumbia), o al revés (figura 4.3.2). Responda por el tono de la voz, no
+    por el asunto.
+  \item La rima no es obligatoria. La mayor parte de la poesía de los últimos cien años está en verso libre.
+  \item Al contar sílabas, recuerde que la sinalefa también une vocales a través de una \emph{h}: «la hora» se cuenta
+    \emph{[la ho]-ra}, dos sílabas.
+  \item En las preguntas de tono, desconfíe de las opciones extremas («desesperado», «furioso») si el poema no las justifica.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En los dos últimos versos de «A la bicicleta que me enseñó a caer», la voz poética expresa que
+\par\vspace{2mm}
+\opc{A}{prefiere el carro porque es más seguro que la bicicleta.}
+\opc{B}{echa de menos la libertad y el riesgo que tenía de niño.}
+\opc{C}{nunca aprendió a montar bien en bicicleta.}
+\opc{D}{tuvo hace años un accidente en el carro.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El paralelismo «Hace años que no me raspo / Hace años que no vuelo» pone la seguridad
+  al lado de una pérdida. «Volar» es la sensación de libertad de la bicicleta.}
+\trampa{zcoral}{\textbf{A} lee solo la superficie: la voz menciona la seguridad del carro, pero el último verso la presenta como lo
+  que le costó el vuelo.}
+\trampa{zcoral}{\textbf{C} contradice el poema, que cuenta todo lo que aprendió con ella.}
+\trampa{zcoral}{\textbf{D} inventa un hecho que el poema no menciona: dice precisamente que no se ha vuelto a raspar.}
+\end{asiexamen}
+
+% ---------------------------------------------------------------------
+\Needspace{70mm}
+\ejercicios
+\begin{lectura}{Elegía para el caucho del parque}{Poema · texto original}
+\noindent\linelabel{lit-e-1}Ayer cortaron el caucho del parque.\\
+Tenía setenta años y una sombra\\
+donde cabían tres bancas, un vendedor de raspados,\\
+dos novios y un señor con sus palomas.\par\vspace{1.6mm}
+\noindent\linelabel{lit-e-5}Lo cortaron en una mañana.\\
+\linelabel{lit-e-6}Setenta años en una mañana.\\
+Vinieron con sierras, con cascos, con permiso,\\
+\linelabel{lit-e-8}y la sombra se cayó primero que el tronco.\par\vspace{1.6mm}
+\noindent\linelabel{lit-e-9}Ahora el sol se sienta solo en las bancas.\\
+El vendedor se fue a otra esquina.\\
+Los novios se besan en otra parte,\\
+seguramente más deprisa.\par\vspace{1.6mm}
+\noindent\linelabel{lit-e-13}Solo el señor de las palomas sigue viniendo\\
+a sentarse en el lugar exacto\\
+donde antes había sombra,\\
+\linelabel{lit-e-16}y abre un paraguas, aunque no llueva.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 7 use el poema «Elegía para el caucho del parque».}
+\begin{probs}
+  \item ¿Cuántas estrofas y cuántos versos tiene el poema? ¿Tiene rima fija? \res{Cuatro estrofas de cuatro versos: dieciséis
+    versos. No tiene rima fija: está en verso libre.}
+  \item ¿Quién es la voz poética y de qué se lamenta?
+  \item Explique el efecto de la repetición en los versos \lineref{lit-e-5} y \lineref{lit-e-6}. \res{La repetición de «en una
+    mañana» enfrenta los setenta años que tardó en crecer el árbol con las pocas horas que tardaron en cortarlo; subraya la
+    desproporción de la pérdida.}
+  \item ¿Qué sugiere el verso «y la sombra se cayó primero que el tronco»?
+  \item Identifique la figura de «Ahora el sol se sienta solo en las bancas» (verso \lineref{lit-e-9}) y explique qué cambió en el
+    parque. \res{Es una personificación: el sol ocupa las bancas, que ya no tienen sombra; nadie se sienta allí por el calor.}
+  \item ¿Cuál es el tono del poema? Justifíquelo con dos versos.
+  \item ¿Qué significa el gesto del señor de las palomas en el último verso? \res{Abre el paraguas para fabricarse la sombra que
+    perdió: es fidelidad al lugar y, a la vez, una protesta silenciosa que muestra lo que el parque perdió.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Coplas del que no estudió}{Canción · texto original}
+\noindent\linelabel{lit-q-1}Me dijeron que estudiara\\
+\linelabel{lit-q-2}la tabla del siete entera,\\
+y yo, por estar jugando,\\
+\linelabel{lit-q-4}la sé hasta la tercera.\par\vspace{1.6mm}
+\noindent\hspace*{5mm}\itshape\linelabel{lit-q-est}Ay, profesora, no llore,\\
+\hspace*{5mm}que el año que viene sí,\\
+\hspace*{5mm}\linelabel{lit-q-cuad}que este cuaderno está nuevo\\
+\hspace*{5mm}porque nunca lo escribí.\upshape\par\vspace{1.6mm}
+\noindent\linelabel{lit-q-9}En historia me tocaba\\
+la fecha de una batalla;\\
+yo le puse «martes trece»\\
+y dibujé una medalla.\par\vspace{1.6mm}
+\noindent\linelabel{lit-q-13}Mi mamá vio el boletín\\
+con los ojos muy abiertos,\\
+y me dijo: «Ya veremos»,\\
+y eso es lo que me da miedo.\par\vspace{1.6mm}
+\noindent\linelabel{lit-q-17}Hoy que soy grande ya sé\\
+lo que vale cada tabla:\\
+la del siete paga el bus\\
+\linelabel{lit-q-20}y la del ocho, la casa.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 8 a 12 use las «Coplas del que no estudió».}
+\begin{probs}
+  \item ¿Qué versos riman en las coplas? Clasifique la rima de cada copla en consonante o asonante. \res{Riman el segundo y el
+    cuarto verso. Copla 1, \emph{entera}/\emph{tercera}: consonante. Copla 2, \emph{batalla}/\emph{medalla}: consonante. Copla 3,
+    \emph{abiertos}/\emph{miedo}: asonante (e-o). Copla 4, \emph{tabla}/\emph{casa}: asonante (a-a).}
+  \item ¿Cuál es el tono de las tres primeras coplas? ¿Qué recursos producen el humor? \res{Burlón: la voz se ríe de sí misma.
+    El humor sale de la exageración (se sabe la tabla «hasta la tercera»), del disparate («martes trece» como fecha de una
+    batalla) y de la ironía del estribillo.}
+  \item Explique la ironía de los versos «que este cuaderno está nuevo / porque nunca lo escribí». \res{Presenta como una virtud (un
+    cuaderno nuevo) lo que es una falta (no haber trabajado): la voz se burla de sí misma.}
+  \item ¿Qué cambia en la última copla? ¿Cómo lo marca el primer verso? \res{La voz deja de burlarse: «Hoy que soy grande» la
+    sitúa en el presente adulto, y reconoce con seriedad que las tablas sirven para pagar el bus y la casa. El tono pasa del
+    humor a la reflexión.}
+  \item ¿A quién se dirige el estribillo? ¿Cómo se llama ese recurso? \res{A la profesora («Ay, profesora, no llore»); la voz se
+    dirige a ella como destinataria, con un vocativo.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba una estrofa de tres versos sobre su barrio que use una anáfora. \res{Respuesta abierta. Por ejemplo: «En mi barrio
+    el pan llega temprano, / en mi barrio los perros tienen nombre, / en mi barrio nadie se va del todo».}
+  \item Reescriba la estrofa «Hoy cumplo dieciséis años, / la casa está llena de risas» con un tono melancólico, cambiando solo
+    lo necesario.
+  \item Diga si la rima es consonante o asonante: (a) \emph{camino}/\emph{destino}; (b) \emph{camino}/\emph{olvido}; (c)
+    \emph{mar}/\emph{cantar}. \res{(a) Consonante (-ino). (b) Asonante (i-o). (c) Consonante (-ar).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Fiesta}{Poema · texto original}
+\noindent\linelabel{lit-f-1}Hubo música hasta las tres,\\
+hubo torta de tres pisos,\\
+hubo un vestido nuevo\\
+y cien globos en el techo.\par\vspace{1.6mm}
+\noindent\linelabel{lit-f-5}Todos bailaron conmigo.\\
+Todos me abrazaron fuerte.\\
+\linelabel{lit-f-7}Todos dijeron mi nombre\\
+\linelabel{lit-f-8}como si fuera a romperse.\par\vspace{1.6mm}
+\noindent\linelabel{lit-f-9}Era mi fiesta de quince.\\
+\linelabel{lit-f-10}Mi papá no vino.
+\end{lectura}
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 16 a 19 use el poema «Fiesta».}
+\begin{probs}
+  \item El tono del poema es
+    \abcd{festivo, porque describe una celebración}{indignado}{humorístico}{melancólico, aunque describe una fiesta}
+    \res{D. Las palabras hablan de fiesta, pero el último verso muestra que la voz vive esa fiesta con tristeza.}
+  \item La repetición de «Todos» en los versos \lineref{lit-f-5} a \lineref{lit-f-7}
+    \abcd{acumula presencias para que pese más la única ausencia}{muestra que la fiesta fue un fracaso}{indica que había pocos
+    invitados}{crea una rima consonante}
+    \res{A. Todos están, todos la abrazan y la nombran; así se nota más quien no está.}
+  \item El verso «como si fuera a romperse» sugiere que
+    \abcd{el nombre de la voz es difícil de pronunciar}{la voz está frágil y los demás la tratan con cuidado}{los globos se
+    reventaron}{los invitados estaban enojados}
+    \res{B. Los demás saben de la ausencia y tratan a la quinceañera con delicadeza, como a algo que se puede quebrar.}
+  \item El último verso funciona como
+    \abcd{un dato sin importancia}{el estribillo del poema}{el giro que cambia el sentido de todo el poema}{una ironía alegre}
+    \res{C. Rompe la serie de lo que hubo con lo que faltó, y obliga a leer de nuevo todo el poema.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no se debe confundir la voz poética con el poeta? \res{Porque la voz es inventada: un poeta adulto puede hablar
+    como una quinceañera o como una bicicleta. Atribuirle al poeta lo que siente la voz es leer una biografía donde hay una
+    ficción.}
+  \item ¿Puede una canción alegre tener una letra triste? Explique cómo se notaría y qué efecto produciría. \res{Sí. Se notaría
+    en el choque entre una música rápida y bailable y unas palabras que cuentan una pérdida. El efecto es que la tristeza se
+    siente más, o que el baile aparece como la manera de sobrellevarla.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{lectura}{El acordeón}{Cuento · texto original}
+\linelabel{lit-r-1}Cuando a Abel le dijeron que la fábrica cerraba, volvió a casa a pie, por la carretera larga, y no por el
+atajo. Llegó al anochecer. \linelabel{lit-r-normal}Su mujer le preguntó cómo le había ido y él dijo: «Normal».
+\linelabel{lit-r-armario}Después bajó del armario el acordeón que no tocaba desde la boda de su hermana, le sopló el polvo y lo
+dejó sobre la mesa, sin abrirlo, \linelabel{lit-r-plato}como quien sirve un plato que nadie va a comer.
+
+\linelabel{lit-r-nin}Los niños se acercaron. El menor apretó un botón y el acordeón soltó un quejido largo, de animal viejo.
+\linelabel{lit-r-rio}Abel se rio por primera vez en el día. \linelabel{lit-r-toca}Esa noche tocó hasta tarde, mal, con los dedos
+duros, canciones que nadie le había pedido. \linelabel{lit-r-mujer}Su mujer no le volvió a preguntar nada. Se sentó a su lado,
+con la cuenta de la luz doblada en el bolsillo del delantal, y llevó el ritmo golpeando la mesa con la palma.
+\end{lectura}
+\begin{lectura}{Domingo}{Poema · texto original}
+\noindent\linelabel{lit-d-1}Los domingos mi madre cantaba\\
+mientras pelaba papas.\\
+\linelabel{lit-d-3}Cantaba mal, cantaba fuerte,\\
+cantaba como si nadie la oyera.\par\vspace{1.6mm}
+\noindent\linelabel{lit-d-5}Ahora los domingos pelo papas\\
+y la cocina se queda callada.\\
+\linelabel{lit-d-7}Yo no sé cantar.\\
+\linelabel{lit-d-8}Pelo despacio.
+\end{lectura}
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué tipo de narrador tiene «El acordeón»? \resp{Tercera persona. Está cerca de Abel, pero casi no dice lo que siente:
+    lo muestra por sus actos (narrador limitado, casi objetivo).}
+  \item ¿Qué revela que Abel responda «Normal» (renglón \lineref{lit-r-normal})? \resp{Que oculta la noticia o no es capaz de
+    decirla: la respuesta contrasta con lo grave que acaba de pasarle.}
+  \item ¿Por qué se puede pensar que Abel vuelve «por la carretera larga, y no por el atajo»? \resp{Para tardar en llegar: no
+    quiere enfrentar todavía a su familia con la noticia, o necesita tiempo para asimilarla.}
+  \item Explique el símil «como quien sirve un plato que nadie va a comer». \resp{Abel pone el acordeón en la mesa como una
+    ofrenda inútil: algo preparado que, en apariencia, nadie va a usar. Muestra su tristeza y su desconcierto.}
+  \item ¿Qué figura hay en «un quejido largo, de animal viejo»? ¿Qué sugiere? \resp{Es una metáfora (el sonido del acordeón es un
+    quejido de animal) que lo personifica: el instrumento, viejo y olvidado como Abel, se queja por él.}
+  \item ¿Qué representa el acordeón en el cuento? \resp{Una parte de Abel que había abandonado (la música, la alegría de otros
+    tiempos) y a la que vuelve cuando pierde el trabajo; tocarlo es su manera de sobrellevar la pérdida.}
+  \item ¿Qué sabe la mujer y cómo lo muestra? \resp{Lo sabe o lo intuye (tiene la cuenta de la luz en el bolsillo, deja de
+    preguntar). Lo muestra acompañándolo: se sienta a su lado y lleva el ritmo.}
+  \item Señale la situación inicial, la ruptura y el desenlace de «El acordeón». \resp{Situación inicial: Abel recibe la noticia y
+    llega callado. Ruptura: el niño aprieta un botón y Abel se ríe. Desenlace: toca hasta tarde y su mujer lo acompaña.}
+  \item De la mujer de Abel se puede afirmar que
+    \abcd{no se dio cuenta de lo que pasaba}{está enojada porque no pagaron la luz}{acompaña a Abel sin obligarlo a
+    hablar}{prefiere que Abel no toque}
+    \resp{C. No vuelve a preguntar, se sienta a su lado y lleva el ritmo; la cuenta doblada muestra que sabe que hay problemas.}
+  \item En «Domingo», ¿quién es la voz poética y qué recuerda? \resp{Un hijo o una hija, ya adulto, que recuerda a su madre
+    cantando los domingos mientras pelaba papas.}
+  \item ¿Qué efecto tiene la repetición de «cantaba» en los versos \lineref{lit-d-3} y siguientes? \resp{Hace oír a la madre:
+    acumula su canto, fuerte y libre, para que se sienta más el silencio de la segunda estrofa.}
+  \item ¿Qué contraste hay entre las dos estrofas? \resp{En la primera la madre pela papas cantando; en la segunda la voz hace lo
+    mismo, pero en silencio. La acción se repite y el canto falta.}
+  \item ¿Cuál es el tono del poema? \resp{Melancólico y tierno: recuerda a la madre con cariño y siente su ausencia, sin queja.}
+  \item ¿Qué sugiere el último verso, «Pelo despacio»? \resp{Que la voz alarga el gesto de la madre para quedarse en el recuerdo;
+    pelar despacio es una forma de acompañarla, ya que no puede cantar como ella.}
+  \item El poema «Domingo» trata principalmente de
+    \abcd{cómo pelar papas}{la ausencia de la madre y la forma de recordarla}{lo mal que cantaba la madre}{la soledad de los
+    domingos en la ciudad}
+    \resp{B. La cocina callada y el gesto repetido hablan de la madre ausente; A y C se quedan en la superficie y D generaliza
+    algo que el poema no dice.}
+  \item ¿Qué tienen en común «El acordeón» y «Domingo»? \resp{En los dos un gesto cotidiano (tocar, pelar papas) carga una
+    emoción que no se dice: la música y el silencio expresan la pérdida y la manera de sobrellevarla.}
+\end{probs}
+\end{problemas}

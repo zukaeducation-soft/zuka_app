@@ -1,0 +1,1029 @@
+% Capítulo «Cómo se arma un texto» (mundo icf-lc-estructura de la app). Libro 2, Lectura Crítica, capítulo 2.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Textos originales; no repiten los de la app.
+\capitulo{Cómo se arma\\un texto}{%
+  \lista{2.1}{Función de cada párrafo}
+  \lista{2.2}{Conectores y relaciones}
+  \lista{2.3}{Voces del texto}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \x/\t/\c in {0/caso/zgris,17/problema/zcoral,34/propuesta/zazul,51/objeción/zambar,68/respuesta/zverde}{%
+      \fill[\c!14,rounded corners=1.2mm] (\x,0) rectangle ++(14,22); \draw[\c,line width=.6pt,rounded corners=1.2mm] (\x,0) rectangle ++(14,22);
+      \foreach \y in {17,13,9,5}{\draw[\c!55,line width=.9pt,line cap=round] (\x+2.5,\y)--(\x+11.5,\y);}
+      \node[font=\zsf\tiny\bfseries,text=\c!80!black] at (\x+7,-3.5) {\t};}
+    \foreach \x/\t in {14/además,31/por eso,48/aunque,65/sin embargo}{%
+      \draw[znoche,line width=.6pt] (\x+1.5,11) circle (1.3); \fill[znoche] (\x+1.5,11) circle (.4);}
+    \node[font=\zsf\tiny,text=znoche] at (15.5,26) {además}; \node[font=\zsf\tiny,text=znoche] at (32.5,26) {por eso};
+    \node[font=\zsf\tiny,text=znoche] at (49.5,26) {aunque}; \node[font=\zsf\tiny,text=znoche] at (66.5,26) {sin embargo};
+    \draw[zviol,line width=.6pt,rounded corners=1.5mm] (20,33) rectangle (44,42); \fill[white] (24,33.2) -- (26,30) -- (28,33.2) -- cycle;
+    \draw[zviol,line width=.6pt] (24,33) -- (26,30) -- (28,33);
+    \node[font=\zsf\tiny,text=zviol] at (32,37.5) {«dice la experta»};
+    \draw[zviol,line width=.6pt,rounded corners=1.5mm] (50,33) rectangle (74,42); \fill[white] (66,33.2) -- (68,30) -- (70,33.2) -- cycle;
+    \draw[zviol,line width=.6pt] (66,33) -- (68,30) -- (70,33);
+    \node[font=\zsf\tiny,text=zviol] at (62,37.5) {yo creo que…};
+  \end{tikzpicture}}{%
+  Un texto no es un montón de oraciones puestas una detrás de otra. Es una construcción: cada párrafo tiene un trabajo, unas
+  palabras pequeñas ---los conectores--- hacen de bisagras entre las ideas, y adentro suenan voces distintas, la de quien escribe y
+  las de las personas que cita. Quien ve esa armazón entiende el texto mucho más rápido que quien lo lee renglón por renglón.
+
+  En este capítulo aprenderás a decir para qué está cada párrafo (presenta un caso, plantea un problema, propone, objeta,
+  responde, concluye), a leer los conectores como flechas que dicen qué causa qué y qué se opone a qué, y a separar las voces de un
+  texto: quién dice cada cosa, con qué palabras y para qué la cita el autor.
+
+  El examen pregunta por todo esto de manera directa: «El párrafo 3 cumple la función de…», «¿Qué conector completa el texto?»,
+  «La expresión \emph{sin embargo} introduce…», «Según el autor…». Las trampas también son conocidas: confundir el tema con la
+  función, invertir la flecha de una causa y atribuirle al autor la opinión de otro.}
+
+% =====================================================================
+\seccion{Función de cada párrafo}
+\begin{entrada}
+\begin{repaso}
+  \item Idea principal de un párrafo y mapa del texto (sección 1.1).
+  \item Conectores básicos: oposición, causa, consecuencia y adición (sección 1.2).
+\end{repaso}
+\introduccion En un equipo de fútbol nadie le pregunta al arquero «¿de qué hablas?». Se le pregunta qué hace: atajar. Con
+los párrafos pasa lo mismo. Todos los párrafos de un texto sobre los recreos hablan de los recreos; lo que los distingue es su
+trabajo. Uno cuenta una escena, otro dice por qué es un problema, otro propone algo, otro recoge lo que dirían los que no están
+de acuerdo. Esta sección enseña a reconocer ese trabajo, que en el examen se llama la \emph{función} del párrafo:
+\begin{center}\itshape No pregunte de qué habla un párrafo: pregunte para qué está.\end{center}
+\end{entrada}
+
+\enlaapp{Lección 2.1 de Lectura Crítica. En la app llevas al margen el oficio de cada párrafo y separas lo que sostiene una idea
+de lo que la adorna; aquí está el catálogo de funciones, las marcas que las anuncian y más textos.}
+
+\tema{Un texto para trabajar} El texto de esta sección es una columna de opinión. Léalo completo y, antes de seguir, escriba
+al lado de cada párrafo un verbo que diga qué hace.
+
+\begin{lectura}{El recreo que volvió a sonar}{Texto original · columna de opinión}
+En el colegio de mi barrio, hasta hace un año, el recreo era el momento más silencioso del día. Doscientos estudiantes repartidos
+por el patio, cada uno con la cabeza inclinada sobre una pantalla. El balón se quedaba en la bodega y la cancha, vacía,
+\linelabel{est-rec-parq}parecía un parqueadero.
+
+\linelabel{est-rec-p2}La escena no es exclusiva de ese colegio. Los profesores con los que he hablado en otras instituciones
+cuentan lo mismo: los estudiantes conversan menos entre ellos y vuelven al salón más dispersos de lo que salieron.
+\linelabel{est-rec-ademas}Además, los conflictos que antes se resolvían en el patio ahora se mudan a los grupos de mensajes,
+donde nadie los ve hasta que crecen.
+
+\linelabel{est-rec-p3}Por eso propongo algo sencillo: que durante los treinta minutos del recreo los celulares se queden en el
+salón, en una caja con llave, y que el colegio saque a cambio lo que tiene guardado: balones, cuerdas, tableros de ajedrez, un
+parlante para que alguien ponga música.
+
+\linelabel{est-rec-p4}Algunos padres temen que sus hijos queden incomunicados si pasa algo. Otros dicen que prohibir no educa,
+y que lo correcto es enseñar a usar el teléfono con medida.
+
+\linelabel{est-rec-p5}Las dos preocupaciones son serias, pero tienen respuesta. \linelabel{est-rec-media}Media hora sin celular
+no deja a nadie aislado: la secretaría tiene teléfono, y los profesores también. Y enseñar la medida es justamente lo que se
+propone: \linelabel{est-rec-nosetrata}no se trata de quitar el aparato todo el día, sino de reservar un rato para lo que el
+aparato no da.
+
+\linelabel{est-rec-p6}El colegio de mi barrio lo intentó en febrero. Las primeras semanas hubo quejas; hoy la cancha está llena y
+en el patio vuelven a oírse gritos, discusiones y risas. \linelabel{est-rec-fin}El recreo volvió a sonar.
+\end{lectura}
+
+\tema{El texto es un equipo} Un párrafo se entiende por lo que hace frente a los demás. Por eso la función casi nunca se ve
+leyendo el párrafo solo: se ve comparándolo con el anterior.
+
+\begin{definicion}{Función de un párrafo}
+La \textbf{función} de un párrafo (o de una oración) es el papel que cumple dentro del texto, es decir, \emph{para qué está}.
+Se dice con un verbo: presenta, describe, narra, explica, plantea un problema, propone, objeta, responde, ejemplifica, concluye.
+El \textbf{tema} de un párrafo, en cambio, es aquello de lo que habla, y se dice con un sustantivo.
+\end{definicion}
+
+\begin{ejemplo}{El párrafo de los padres}
+¿Qué función cumple el párrafo 4 (\renglon{est-rec-p4})?
+
+\solucion Su \emph{tema} son los padres y el celular. Su \emph{función} se ve frente al párrafo anterior: el autor acaba de
+proponer que los celulares se guarden en el recreo, y el párrafo 4 recoge lo que dirían quienes no están de acuerdo. Su función
+es \textbf{presentar objeciones} a la propuesta. La marca está en las primeras palabras: «Algunos padres temen», «Otros dicen».
+No es la voz del autor; son voces ajenas, y el párrafo siguiente les va a contestar. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Del caso al problema}
+¿Qué hace el párrafo 2 con la escena del párrafo 1?
+
+\solucion El párrafo 1 cuenta lo que pasaba en un colegio. El 2 empieza «La escena no es exclusiva de ese colegio»
+(\renglon{est-rec-p2}): toma el caso y lo \textbf{generaliza}, y enseguida dice por qué es un problema (los estudiantes
+conversan menos y vuelven dispersos; los conflictos se mudan a los mensajes). Su función es \textbf{plantear el problema} a partir
+del caso. Sin este párrafo, la escena del patio sería solo una anécdota. \fin
+\end{ejemplo}
+
+\tema{Un catálogo de funciones} Hay muchas maneras de nombrar una función, pero casi todas caen en unas pocas familias. Conocerlas
+ayuda a reconocer las opciones del examen, que usan justamente esos verbos.
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\n/\t/\c in {40/1/presenta un caso/zgris,32/2/plantea el problema/zcoral,24/3/propone/zazul,16/4/objeta/zambar,8/5/responde/zverde,0/6/concluye/zviol}{%
+    \fill[\c!14] (0,\y) rectangle (30,\y+6); \draw[\c,line width=.5pt] (0,\y) rectangle (30,\y+6);
+    \node[font=\zsf\tiny,text=ztinta] at (15,\y+3) {\t}; \node[font=\zsf\tiny\bfseries,text=zgris] at (-3,\y+3) {\n};}
+  \draw[zcoral,-{Stealth[length=1.3mm]},line width=.5pt] (31,43) to[bend left=40] (31,3);
+  \node[font=\zsf\tiny,text=zcoral,rotate=90] at (38,23) {vuelve al caso};
+  \draw[zverde,-{Stealth[length=1.2mm]},line width=.4pt] (30.5,11) to[bend right=50] (30.5,19);
+\end{tikzpicture}}{El mapa de «El recreo que volvió a sonar». La respuesta contesta a la objeción; el cierre vuelve al caso del comienzo.}
+
+\begin{definicion}{Funciones frecuentes de un párrafo}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{26mm}X@{}}
+Presentar & Abre el tema: un caso, una escena, un dato llamativo o una pregunta. \\[1pt]
+Explicar & Dice cómo funciona algo o por qué ocurre. \\[1pt]
+Plantear un problema & Muestra que algo anda mal y a quién afecta. \\[1pt]
+Ejemplificar & Da un caso concreto de una idea ya dicha. \\[1pt]
+Proponer & Dice qué se debería hacer. \\[1pt]
+Objetar & Presenta una razón en contra de lo dicho, muchas veces en boca de otros. \\[1pt]
+Responder (refutar) & Contesta a una objeción y la desarma. \\[1pt]
+Concluir & Recoge lo dicho o cierra el texto, a veces volviendo al caso del comienzo. \\
+\end{tabularx}
+\end{definicion}
+
+\begin{ejemplo}{El mapa completo}
+Haga el mapa de funciones de la columna.
+
+\solucion Párrafo 1: \emph{presenta un caso} (el recreo silencioso). Párrafo 2: \emph{plantea el problema} y lo generaliza.
+Párrafo 3: \emph{propone} guardar los celulares y sacar los juegos; lo anuncia «Por eso propongo». Párrafo 4: \emph{objeta}, con
+dos voces ajenas. Párrafo 5: \emph{responde} a las dos objeciones, una por una. Párrafo 6: \emph{concluye} contando el resultado y
+\emph{vuelve al caso} del comienzo, el mismo colegio (figura 2.1.1). Es una estructura muy común en las columnas: caso, problema,
+propuesta, objeción, respuesta y cierre. \fin
+\end{ejemplo}
+
+\tema{Las primeras palabras} La función de un párrafo suele anunciarse al comienzo. Leer solo los arranques de los párrafos
+da el mapa del texto en pocos segundos.
+
+\begin{propiedad}{Las marcas del comienzo}
+Ciertas palabras al inicio de un párrafo u oración anuncian su función: «por eso», «así que» (consecuencia o propuesta); «propongo»,
+«conviene», «debería» (propuesta); «algunos creen», «se dirá que» (objeción); «sin embargo», «pero eso no» (respuesta o
+contraste); «por ejemplo», «es el caso de» (ejemplo); «además», «también» (otra razón); «en suma», «en conclusión» (cierre).
+\end{propiedad}
+
+\begin{ejemplo}{Ordenar con las marcas}
+Estas cuatro oraciones de un texto sobre las cebras están desordenadas. Ordénelas.
+(a) Por eso, quizá la cebra no se esconde de quien se la come, sino de quien la pica.
+(b) Sin embargo, los leones cazan cebras sin mayor problema.
+(c) Durante años se creyó que las rayas servían para confundir a los leones.
+(d) Una explicación más reciente apunta a las moscas: en experimentos, los tábanos se posan mucho menos sobre superficies a rayas.
+
+\solucion «Durante años se creyó» presenta una idea vieja: va primero, (c). «Sin embargo» la contradice: (b). Después llega la
+idea nueva, que se presenta como «más reciente»: (d). «Por eso» saca la consecuencia: (a). El orden es c, b, d, a. Cada marca
+dijo qué tenía que estar antes: no hay «sin embargo» sin algo a qué oponerse, ni «por eso» sin una causa. \fin
+\end{ejemplo}
+
+\tema{Sostener o adornar} No todo lo que hay en un párrafo trabaja igual. Algunas oraciones \emph{sostienen} la idea: son
+razones, datos o pruebas; si se quitan, la idea pierde fuerza. Otras la \emph{adornan}: dan color, ambiente o una imagen, y la
+idea queda igual sin ellas.
+
+\begin{definicion}{Idea central, apoyo y adorno}
+La \textbf{idea central} de un texto es la afirmación que todo el texto defiende o explica. Un \textbf{apoyo} es una razón, un
+dato, un ejemplo o una prueba que la hace más creíble. Un \textbf{adorno} es un detalle descriptivo, una comparación o una imagen
+que hace el texto más vivo, pero que no aporta una razón.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!20] (-2,24) -- (36,24) -- (17,31) -- cycle; \draw[zazul,line width=.5pt] (-2,24) -- (36,24) -- (17,31) -- cycle;
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (17,26.3) {idea central};
+  \foreach \x/\t in {2/razón,13/dato,24/caso}{\fill[zverde!18] (\x,4) rectangle ++(8,20); \draw[zverde,line width=.4pt] (\x,4) rectangle ++(8,20);
+    \node[font=\zsf\tiny,text=zverde!80!black,rotate=90] at (\x+4,14) {\t};}
+  \draw[ztinta,line width=.5pt] (-3,4)--(37,4);
+  \fill[zambar!25] (40,4) circle (2.2); \fill[zambar!25] (44,5) circle (1.6); \node[font=\zsf\tiny,text=zambar!80!black] at (42,10) {adorno};
+\end{tikzpicture}}{Los apoyos sostienen el techo; el adorno puede quitarse y el techo sigue en pie.}
+
+\begin{propiedad}{La prueba de quitar}
+Para saber si una oración sostiene una idea, quítela y pregúntese si la idea queda igual de creíble. Si pierde fuerza, era un
+apoyo; si solo pierde color, era un adorno.
+\end{propiedad}
+
+\begin{ejemplo}{¿Qué sostiene la propuesta?}
+La idea central de la columna es que conviene guardar los celulares durante el recreo. ¿Cuáles de estas oraciones la sostienen y
+cuáles la adornan? (a) «la cancha, vacía, parecía un parqueadero» (\renglon{est-rec-parq}); (b) los estudiantes vuelven al salón
+más dispersos; (c) los conflictos se mudan a los grupos de mensajes (\renglon{est-rec-ademas}); (d) «hoy la cancha está llena»
+(párrafo 6).
+
+\solucion Se aplica la prueba de quitar. (b) y (c) son \textbf{apoyos}: son las dos razones del problema, y sin ellas la
+propuesta no tendría por qué. (d) también es un \textbf{apoyo}: es el resultado del ensayo, una prueba de que la idea funciona.
+(a) es un \textbf{adorno}: la comparación con un parqueadero hace ver la cancha vacía, pero no añade ninguna razón. Si se borra,
+la columna dice exactamente lo mismo. \fin
+\end{ejemplo}
+
+\tema{Función no es tema} La trampa más frecuente en estas preguntas es una opción que describe bien el \emph{tema} del párrafo
+pero no su función. Es verdad, y por eso tienta; pero no responde lo que se pregunta.
+
+\begin{ejemplo}{Una opción que dice el tema}
+El párrafo 5 cumple la función de: A. hablar de la secretaría y de los profesores; B. responder a las objeciones de los padres.
+¿Cuál es la correcta y qué tiene de malo la otra?
+
+\solucion La A menciona cosas que sí están en el párrafo 5 (la secretaría tiene teléfono), pero solo dice \emph{de qué habla},
+y ni siquiera eso completo. La B dice \emph{para qué está}: el párrafo empieza «Las dos preocupaciones son serias, pero tienen
+respuesta» (\renglon{est-rec-p5}) y luego contesta a cada una. La respuesta es B. Una regla práctica: si una opción de función
+no tiene un verbo como responder, proponer, explicar o ilustrar, sospeche. \fin
+\end{ejemplo}
+
+La función se puede preguntar también por una sola oración, y se responde igual: mirando lo que hace frente a la anterior.
+
+\begin{ejemplo}{La función de una oración}
+En el párrafo 5, ¿qué función cumple la oración «Media hora sin celular no deja a nadie aislado: la secretaría tiene teléfono, y
+los profesores también» (\renglon{est-rec-media})?
+
+\solucion Responde a la primera objeción del párrafo 4, la de que los estudiantes quedarían incomunicados. Dentro de la oración,
+la parte después de los dos puntos da la \emph{razón} de lo que afirma la primera parte: nadie queda aislado \emph{porque} hay
+otros teléfonos a mano. La oración siguiente, «Y enseñar la medida es justamente lo que se propone», responde a la segunda
+objeción. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo hallar la función de un párrafo}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el párrafo anterior y el párrafo por el que se pregunta.
+  \item Mire las primeras palabras: ¿hay una marca (por eso, sin embargo, algunos creen, por ejemplo, en suma)?
+  \item Pregúntese qué hace este párrafo con lo anterior: lo explica, lo ilustra, lo contradice, saca una consecuencia, le responde.
+  \item Diga la función con un verbo y compárela con las opciones; descarte las que solo nombran el tema.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un mismo párrafo puede cumplir dos funciones a la vez: el 6 concluye y, al mismo tiempo, apoya la propuesta con un
+    resultado. En el examen, la opción correcta nombra la principal.
+  \item Que un párrafo presente una objeción no significa que el autor la comparta. En la sección 2.3 se verá cómo separar la
+    voz del autor de las voces que cita.
+  \item Un adorno no es un defecto. Los buenos textos los usan para que el lector vea y recuerde; solo que no se cuentan como
+    razones al evaluar un argumento.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En la columna, el párrafo 4 cumple la función de
+\par\vspace{2mm}
+\opc{A}{presentar objeciones a la propuesta del autor.}
+\opc{B}{explicar por qué los padres no confían en el colegio.}
+\opc{C}{proponer que se enseñe a usar el teléfono con medida.}
+\opc{D}{concluir que la propuesta no se puede aplicar.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Recoge dos razones en contra («temen», «dicen que prohibir no educa») justo después de
+  la propuesta, y el párrafo 5 las contesta.}
+\trampa{zcoral}{\textbf{B} inventa una causa: el texto no dice que los padres desconfíen del colegio.}
+\trampa{zcoral}{\textbf{C} le da al párrafo la voz de una propuesta; es una objeción de otros, no algo que el autor proponga.}
+\trampa{zcoral}{\textbf{D}: el párrafo no concluye nada, y el texto termina diciendo que la propuesta funcionó.}
+\end{asiexamen}
+
+\Needspace{90mm}\ejercicios
+\begin{lectura}{Las piedras que caminan}{Texto original · divulgación}
+En un lago seco del Valle de la Muerte, en California, hay piedras que se mueven solas. \linelabel{est-pie-kilos}Algunas pesan más
+de veinte kilos, y detrás de cada una queda un surco en el barro endurecido, a veces de cientos de metros. Durante décadas nadie
+las vio moverse: solo se encontraban los rastros.
+
+\linelabel{est-pie-p2}Las explicaciones no faltaron. Se habló de vientos huracanados, de campos magnéticos y hasta de bromistas.
+Ninguna convencía. \linelabel{est-pie-viento}El viento de la zona no parecía capaz de arrastrar una roca de ese peso, y los surcos
+no mostraban huellas de personas.
+
+\linelabel{est-pie-p3}La respuesta llegó cuando un grupo de investigadores decidió dejar de suponer y empezar a mirar. Instalaron
+cámaras y una estación meteorológica, y pusieron en algunas piedras aparatos de GPS. En el invierno de 2013 a 2014 vieron lo que
+nadie había visto: el movimiento.
+
+\linelabel{est-pie-p4}Ocurre en muy raras condiciones. Tras una lluvia, el fondo del lago se cubre de unos centímetros de agua, que
+de noche se congela en una capa delgada. Cuando sale el sol, el hielo se parte en placas grandes, y un viento suave basta para
+empujarlas. Las placas arrastran las piedras a unos pocos metros por minuto, \linelabel{est-pie-despacio}tan despacio que alguien
+que pasara por ahí no lo notaría.
+
+\linelabel{est-pie-p5}El misterio, en suma, no era un misterio de fuerzas extrañas, sino de paciencia. La explicación estaba en
+una combinación de hielo, agua y viento que se da pocas veces y dura minutos. Para encontrarla no hizo falta una teoría más
+ingeniosa, sino alguien dispuesto a esperar.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 1 a 7 use el texto «Las piedras que caminan».}
+\begin{probs}
+  \item ¿Qué función cumple el párrafo 2? \res{Presenta las explicaciones que se dieron antes y muestra por qué no
+    convencían.}
+  \item ¿Qué función cumple el párrafo 4 frente al 3? \res{Explica el mecanismo que se observó en el párrafo 3: cómo se mueven
+    las piedras.}
+  \item ¿Qué anuncia la expresión «en suma» del párrafo 5 (\renglon{est-pie-p5})? \res{Que el párrafo recoge y cierra lo dicho:
+    es la conclusión.}
+  \item La oración «Algunas pesan más de veinte kilos» (\renglon{est-pie-kilos}), ¿sostiene alguna idea del texto o es un
+    adorno? Explique. \res{La sostiene: muestra que las piedras son pesadas, y por eso el párrafo 2 descarta que el viento solo
+    pueda arrastrarlas («una roca de ese peso»).}
+  \item ¿Qué oración del párrafo 2 explica por qué se descartó la idea del viento fuerte? \res{«El viento de la zona no parecía
+    capaz de arrastrar una roca de ese peso» (\renglon{est-pie-viento}).}
+  \item En el texto, el párrafo 3 cumple la función de
+    \abcd{contar cómo se obtuvo la respuesta}{describir el Valle de la Muerte}{presentar una objeción a los investigadores}{explicar por qué se congela el agua}
+    \res{A. Cuenta qué hicieron los investigadores para ver el movimiento.}
+  \item ¿Cuál enunciado recoge la idea central del texto?
+    \abcd{Las piedras del Valle de la Muerte se mueven por fuerzas magnéticas}{El movimiento de las piedras se explicó al observarlo: hielo, agua y viento las empujan en condiciones raras}{Los bromistas movían las piedras de noche}{El Valle de la Muerte es el lugar más extraño de California}
+    \res{B. A y C son explicaciones descartadas en el párrafo 2; D no está en el texto.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Carta al director: el puente que no llega}{Texto original · carta de lectores}
+\linelabel{est-car-p1}Escribo en nombre de las cuarenta familias de la vereda Alto Bonito, que desde hace dos meses cruzamos la
+quebrada sobre un tronco. El puente de madera que había se vino abajo con las lluvias de abril.
+
+\linelabel{est-car-p2}El problema no es solo la incomodidad. Por ese paso bajan cada mañana unos treinta niños hacia la escuela, y
+con la quebrada crecida varios han dejado de ir. \linelabel{est-car-zapatos}Los que van llegan con los zapatos en la mano.
+
+\linelabel{est-car-p3}No es la primera vez que lo pedimos. En mayo radicamos una solicitud en la alcaldía y nos respondieron que
+el puente estaba «en estudio». Desde entonces nadie ha venido a medir la quebrada.
+
+\linelabel{est-car-p4}Sabemos que el presupuesto es limitado. \linelabel{est-car-poreso}Por eso no pedimos un puente de concreto:
+la comunidad pone la mano de obra y la madera, si el municipio aporta los cables y un ingeniero que diga cómo hacerlo seguro.
+
+\linelabel{est-car-p5}Publicamos esta carta porque creemos que lo que no se ve no se arregla. Ojalá la próxima vez que un niño
+cruce la quebrada lo haga caminando y no haciendo equilibrio.
+\par\hfill\textit{Junta de Acción Comunal de la vereda Alto Bonito}
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 8 a 13 use la carta «El puente que no llega».}
+\begin{probs}
+  \item ¿Qué función cumple el párrafo 3? \res{Da un antecedente: muestra que la comunidad ya pidió el puente y no fue atendida.}
+  \item ¿Qué función cumple la oración «Los que van llegan con los zapatos en la mano» (\renglon{est-car-zapatos})? \res{Ilustra
+    con un detalle concreto la gravedad del problema: apoya la idea de que el paso es peligroso.}
+  \item El párrafo 4 empieza «Sabemos que el presupuesto es limitado». ¿A qué posible objeción se adelanta? \res{A que la alcaldía
+    responda que no hay dinero para el puente.}
+  \item ¿Qué relación introduce «Por eso» en el \renglon{est-car-poreso}? \res{Una consecuencia: como el presupuesto es limitado,
+    no piden un puente de concreto.}
+  \item Ordene, según la carta, estas funciones: (a) hace una petición concreta; (b) presenta la situación; (c) muestra la
+    gravedad del problema; (d) explica por qué se publica; (e) cuenta lo que ya se intentó. \res{b, c, e, a, d.}
+  \item La idea central de la carta es
+    \abcd{la comunidad pide ayuda al municipio para reconstruir un puente que hace falta, y ofrece su parte}{las lluvias de abril fueron las más fuertes en años}{la alcaldía no responde las cartas}{los niños de la vereda no quieren ir a la escuela}
+    \res{A. B es un detalle no dicho; C exagera; D contradice el texto: los niños dejan de ir por la quebrada.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba un párrafo de tres oraciones que \emph{objete} la propuesta de «El recreo que volvió a sonar», y empiécelo con una
+    marca de objeción. \res{Por ejemplo: «Se dirá que guardar los celulares es una solución fácil. Pero en muchos colegios no hay
+    dónde guardarlos con seguridad. Y si uno se pierde, ¿quién lo paga?».}
+  \item Escriba el mapa de funciones (un verbo por párrafo) de «Las piedras que caminan». \res{1 presenta el misterio; 2 descarta
+    explicaciones; 3 cuenta cómo se buscó la respuesta; 4 explica el mecanismo; 5 concluye.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item «Muchas personas creen que los murciélagos son ciegos. En realidad, la mayoría ve bastante bien, y además se orienta con
+    el eco de sus propios chillidos.» La segunda oración cumple la función de
+    \abcd{corregir una creencia}{dar un ejemplo de la primera}{repetir la primera con otras palabras}{presentar una objeción del autor a la ciencia}
+    \res{A. «En realidad» anuncia que va a corregir lo que «muchas personas creen».}
+  \item «El concejo debería abrir la biblioteca los sábados. Muchos estudiantes trabajan entre semana y solo pueden estudiar el
+    fin de semana.» La segunda oración
+    \abcd{da una razón para la propuesta}{plantea una objeción a la propuesta}{saca una conclusión de la propuesta}{presenta una propuesta distinta}
+    \res{A. Dice por qué conviene abrir los sábados.}
+  \item En un texto, después de explicar cómo funciona una vacuna, un párrafo empieza: «Es el caso de la vacuna contra el
+    sarampión, que…». Ese párrafo cumple la función de
+    \abcd{ilustrar con un ejemplo}{refutar la explicación}{plantear un problema}{concluir el texto}
+    \res{A. «Es el caso de» anuncia un ejemplo de lo ya explicado.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el autor de la columna incluyó las objeciones de los padres, si no está de acuerdo con ellas? \res{Porque al
+    mostrarlas y responderlas su propuesta resulta más convincente: le quita al lector las dudas antes de que las tenga.}
+  \item ¿Puede un texto sin conclusión estar bien construido? Piense en una noticia y explique. \res{Sí. Una noticia va de lo
+    más importante a los detalles y puede terminar sin conclusión, porque su función es informar, no convencer.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\Needspace{150mm}
+\seccion{Conectores y relaciones}
+\begin{entrada}
+\begin{repaso}
+  \item Qué es un conector y las cuatro relaciones básicas (sección 1.2).
+  \item Función de un párrafo y marcas del comienzo (sección 2.1).
+\end{repaso}
+\introduccion Compare dos oraciones: «Estudió mucho, por eso aprobó» y «Estudió mucho, aunque aprobó». Tienen casi las mismas
+palabras y dicen cosas muy distintas; la segunda incluso suena rara, porque «aunque» espera un obstáculo y aprobar no lo es. La
+diferencia la hace una sola palabra. Los conectores son pequeños, pero deciden cómo se unen las ideas, y por eso el examen los
+pregunta tanto. Esta sección enseña a leerlos como flechas: qué se opone a qué, qué causa qué y qué viene a sumar o a aclarar.
+\end{entrada}
+
+\enlaapp{Lección 2.2 de Lectura Crítica. En la app pones bisagras en los huecos, pintas oraciones según su conector y ordenas
+cadenas de causas; aquí están todas las familias de conectores, la flecha de la causa y las trampas que la invierten.}
+
+\tema{Un texto para trabajar} Lea este texto de divulgación histórica y encierre en un círculo cada palabra que une dos ideas.
+
+\begin{lectura}{El chocolate que no era dulce}{Texto original · divulgación}
+Hoy pensamos en el chocolate como una golosina. \linelabel{est-cho-sinemb}Sin embargo, durante la mayor parte de su historia fue
+una bebida amarga. Los pueblos de Mesoamérica tostaban y molían las semillas del cacao, las mezclaban con agua y, a veces, con maíz
+o con ají, y la batían hasta que hacía espuma. \linelabel{est-cho-esdecir}Es decir, lo que tomaban se parecía más a un caldo espeso
+que a una chocolatina.
+
+\linelabel{est-cho-ademas}El cacao, además, valía mucho. Sus semillas servían como moneda en algunos mercados,
+\linelabel{est-cho-demodo}de modo que beber chocolate era, literalmente, beberse el dinero. \linelabel{est-cho-poreso}Por eso la
+bebida estaba reservada en buena medida para nobles, guerreros y ceremonias.
+
+Cuando los españoles la probaron, en el siglo XVI, a muchos no les gustó. \linelabel{est-cho-aunasi}Aun así, la adoptaron, y en
+sus manos sufrió el cambio decisivo: le añadieron azúcar, y más tarde canela y vainilla. \linelabel{est-cho-yaque}Ya que el azúcar
+era entonces un lujo, el chocolate dulce siguió siendo una bebida de ricos durante dos siglos.
+
+La tableta que conocemos es mucho más reciente. Solo en el siglo XIX unas máquinas permitieron separar la grasa del cacao y volver
+a mezclarla para obtener una pasta sólida y lisa. A partir de entonces el chocolate se pudo comer, y no solo beber;
+\linelabel{est-cho-porlotanto}por lo tanto, dejó de necesitar una olla y un fogón para disfrutarse.
+
+\linelabel{est-cho-resumen}En resumen, el chocolate cambió de sabor, de forma y de dueño. \linelabel{est-cho-ahora}Ahora bien,
+no todo se perdió en el camino: en muchas casas de Colombia todavía se bate en una olla con molinillo, como hace siglos,
+\linelabel{est-cho-aunque}aunque ya casi nadie le pone ají.
+\end{lectura}
+
+\tema{Qué hace un conector} En la sección 1.2 se definió el conector como una bisagra entre dos ideas. Aquí se ordenan por
+familias, porque las preguntas del examen piden casi siempre la \emph{relación}, y cada familia tiene una.
+
+\begin{definicion}{Familias de conectores}
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{24mm}X@{}}
+Oposición & pero, sin embargo, no obstante, en cambio, mientras que \\[1pt]
+Concesión & aunque, aun así, a pesar de que, si bien \\[1pt]
+Restricción & ahora bien, eso sí, salvo que \\[1pt]
+Causa & porque, ya que, puesto que, debido a que, como \\[1pt]
+Consecuencia & por eso, por lo tanto, así que, de modo que, de ahí que \\[1pt]
+Adición & y, además, también, incluso, asimismo \\[1pt]
+Aclaración & es decir, o sea, en otras palabras \\[1pt]
+Ejemplo & por ejemplo, es el caso de, como \\[1pt]
+Cierre & en resumen, en suma, en conclusión, en fin \\
+\end{tabularx}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\a/\b/\t/\c in {33/A/B/choca/zcoral,22/A/B/resulta/zazul,11/A/B/suma/zverde,0/A/B/aclara/zviol}{%
+    \fill[zgris!12] (0,\y) rectangle (8,\y+6); \draw[zgris,line width=.4pt] (0,\y) rectangle (8,\y+6); \node[font=\zsf\tiny,text=ztinta] at (4,\y+3) {\a};
+    \fill[zgris!12] (28,\y) rectangle (36,\y+6); \draw[zgris,line width=.4pt] (28,\y) rectangle (36,\y+6); \node[font=\zsf\tiny,text=ztinta] at (32,\y+3) {\b};
+    \node[font=\zsf\tiny\bfseries,text=\c] at (18,\y+8) {\t};}
+  \draw[zcoral,line width=.6pt] (9,36)--(16,36) (20,36)--(27,36); \draw[zcoral,line width=.6pt] (16,34)--(16,38) (20,34)--(20,38);
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.6pt] (9,25)--(27,25);
+  \draw[zverde,line width=.6pt] (9,14)--(27,14); \node[font=\zsf\scriptsize\bfseries,text=zverde] at (18,11.5) {+};
+  \draw[zviol,line width=.6pt,dashed] (9,3)--(27,3); \node[font=\zsf\scriptsize,text=zviol] at (18,.8) {$=$};
+\end{tikzpicture}}{Cuatro maneras de unir dos ideas: chocar, resultar una de otra, sumarse o decir lo mismo con otras palabras.}
+
+\begin{ejemplo}{Los conectores de los dos primeros párrafos}
+Diga qué relación establece cada conector: «Sin embargo» (\renglon{est-cho-sinemb}), «Es decir» (\renglon{est-cho-esdecir}),
+«además» (\renglon{est-cho-ademas}), «de modo que» (\renglon{est-cho-demodo}) y «Por eso» (\renglon{est-cho-poreso}).
+
+\solucion «Sin embargo» \emph{opone} lo que pensamos hoy (golosina) a lo que fue (bebida amarga). «Es decir» \emph{aclara}: dice
+con una imagen sencilla, el caldo espeso, lo que acaba de describir. «Además» \emph{suma} un dato nuevo, el valor del cacao, al
+retrato de la bebida. «De modo que» y «Por eso» traen \emph{consecuencias}: del uso del cacao como moneda resulta que beberlo era
+beberse el dinero, y de ahí, que estuviera reservado para pocos (figura 2.2.1). \fin
+\end{ejemplo}
+
+\tema{Oponer, conceder y limitar} Tres familias se parecen porque todas ponen una idea frente a otra. La diferencia está en
+cuál de las dos gana y cuánto.
+
+\begin{definicion}{Oposición, concesión y restricción}
+En la \textbf{oposición} (sin embargo) dos ideas chocan y la segunda corrige o contradice a la primera. En la \textbf{concesión}
+(aunque, aun así) se reconoce un obstáculo que \emph{no impide} lo que se afirma. En la \textbf{restricción} (ahora bien) se
+acepta lo dicho, pero se le pone un límite: «sí, pero no del todo».
+\end{definicion}
+
+\begin{ejemplo}{Tres choques distintos}
+Compare «Aun así» (\renglon{est-cho-aunasi}), «Ahora bien» (\renglon{est-cho-ahora}) y «aunque» (\renglon{est-cho-aunque}).
+
+\solucion «Aun así» es una \emph{concesión}: a muchos españoles no les gustó la bebida, y ese obstáculo no impidió que la
+adoptaran. «Ahora bien» es una \emph{restricción}: el autor acaba de decir que el chocolate cambió de sabor, de forma y de dueño,
+y le pone un límite a esa idea, porque no todo cambió (todavía se bate con molinillo). «Aunque» vuelve a ser una
+\emph{concesión}, pequeña: la tradición sigue, aunque se perdió un ingrediente. \fin
+\end{ejemplo}
+
+\tema{Causa y consecuencia} Las dos familias hablan de la misma relación, vista desde lados distintos. El conector de
+\emph{causa} presenta el porqué; el de \emph{consecuencia} presenta el resultado.
+
+\begin{propiedad}{La flecha de la causa}
+Si A causa B, la relación se puede escribir de dos maneras: «B \emph{porque} A» (el conector de causa va pegado a la causa) o
+«A, \emph{por eso} B» (el conector de consecuencia va pegado al resultado). La flecha siempre va de A hacia B; lo que cambia es
+cuál de las dos ideas lleva el conector.
+\end{propiedad}
+
+\begin{ejemplo}{¿Qué causa qué?}
+En el \renglon{est-cho-yaque}: «Ya que el azúcar era entonces un lujo, el chocolate dulce siguió siendo una bebida de ricos».
+¿Cuál es la causa y cuál la consecuencia? Escriba la misma relación con un conector de consecuencia.
+
+\solucion «Ya que» es un conector de causa y va pegado a la causa: \emph{el azúcar era un lujo}. La consecuencia es que \emph{el
+chocolate dulce siguió siendo de ricos}. Con un conector de consecuencia: «El azúcar era entonces un lujo; por eso, el chocolate
+dulce siguió siendo una bebida de ricos». La flecha no cambió de sentido: del precio del azúcar al precio del chocolate. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t in {27/el cacao es moneda,15/beberlo es caro,3/solo para nobles}{%
+    \fill[zazul!12] (0,\y) rectangle (34,\y+7); \draw[zazul,line width=.45pt] (0,\y) rectangle (34,\y+7); \node[font=\zsf\tiny,text=ztinta] at (17,\y+3.5) {\t};}
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.55pt] (17,26.6)--(17,22.4); \node[font=\zsf\tiny,text=zazul,anchor=west] at (18,24.5) {de modo que};
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.55pt] (17,14.6)--(17,10.4); \node[font=\zsf\tiny,text=zazul,anchor=west] at (18,12.5) {por eso};
+\end{tikzpicture}}{Una cadena de causas: cada resultado es la causa del siguiente.}
+
+\begin{ejemplo}{Una cadena}
+El segundo párrafo encadena tres ideas con dos conectores de consecuencia. Escriba la cadena.
+
+\solucion Las semillas servían como moneda $\rightarrow$ (\emph{de modo que}) beber chocolate era beberse el dinero
+$\rightarrow$ (\emph{por eso}) la bebida estaba reservada para nobles, guerreros y ceremonias (figura 2.2.2). Cada eslabón es
+consecuencia del anterior y causa del siguiente. En el examen, una opción que salte un eslabón («el chocolate era de nobles
+porque servía como moneda») no es falsa, pero es menos precisa que la que lo respeta. \fin
+\end{ejemplo}
+
+\tema{Sumar, aclarar, ejemplificar, recoger} Otros conectores no oponen ni causan: agregan una idea, la dicen de otro modo, la
+muestran con un caso o la resumen.
+
+\begin{ejemplo}{«Es decir» y «En resumen»}
+¿Qué diferencia hay entre «Es decir» (\renglon{est-cho-esdecir}) y «En resumen» (\renglon{est-cho-resumen})?
+
+\solucion Los dos repiten algo ya dicho, pero con alcance distinto. «Es decir» \emph{aclara} una sola idea, la que acaba de
+aparecer: cómo era la bebida. «En resumen» \emph{recoge} todo el texto: el cambio de sabor (párrafos 1 y 3), de forma (párrafo 4)
+y de dueño (de los nobles mesoamericanos a casi cualquiera). Por eso «En resumen» abre el último párrafo, y «Es decir» cierra el
+primero. \fin
+\end{ejemplo}
+
+\tema{Mismas palabras, otra relación} La trampa favorita del examen copia las palabras del texto y cambia la relación entre
+ellas: invierte la causa, convierte una concesión en una causa o un contraste en una suma.
+
+\begin{ejemplo}{La flecha al revés}
+Según el texto, ¿cuál afirmación es correcta? A. El azúcar era un lujo porque el chocolate dulce era una bebida de ricos. B. El
+chocolate dulce era una bebida de ricos porque el azúcar era un lujo.
+
+\solucion Las dos tienen las mismas palabras. La A invierte la flecha: pone el chocolate como causa del precio del azúcar, y el
+texto dice lo contrario (\renglon{est-cho-yaque}). La respuesta es B. Antes de marcar una opción con «porque», pregúntese: según
+el texto, ¿qué vino primero y qué produjo qué? \fin
+\end{ejemplo}
+
+\begin{propiedad}{La prueba del conector}
+Si un conector se cambia por otro de la misma familia, el texto dice lo mismo («sin embargo» por «no obstante»). Si se cambia por
+uno de otra familia, la relación cambia aunque la oración siga sonando bien. Por eso, en una pregunta de completar, primero se
+decide la relación y después se busca la palabra.
+\end{propiedad}
+
+\begin{ejemplo}{Completar el hueco}
+«El museo amplió su horario hasta las nueve de la noche. \rule{12mm}{.4pt}, las visitas apenas aumentaron.» ¿Qué conector
+completa el texto: por lo tanto, además, sin embargo o es decir?
+
+\solucion Primero la relación. Se esperaba que con más horas llegara más gente, y pasó otra cosa: es un \emph{contraste} entre
+lo esperado y lo ocurrido. La familia es la de oposición, y el conector es «sin embargo». «Por lo tanto» diría que las visitas
+apenas aumentaron \emph{a causa} del nuevo horario, lo que no tiene sentido; «además» sumaría dos hechos sin relación, y «es
+decir» presentaría el segundo como una aclaración del primero. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver una pregunta de conectores}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea completas las dos ideas que une el conector (o el hueco).
+  \item Diga la relación con sus palabras: ¿chocan, una causa la otra, se suman, una aclara o resume a la otra?
+  \item Busque la familia de esa relación y, en ella, el conector de las opciones.
+  \item Si la relación es de causa, dibuje la flecha y compruebe que la opción no la invierte.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Algunas palabras cambian de familia según el lugar. «Como» es causa en «Como llovía, no salimos» y ejemplo en «frutas
+    como el mango». Siempre se lee la oración completa.
+  \item No todas las relaciones llevan conector. En «A muchos no les gustó. La adoptaron» la concesión queda implícita; el lector
+    la reconoce por el sentido. El examen puede preguntar qué conector la haría explícita.
+  \item «Ya que» y «porque» son de la misma familia, pero «ya que» suele presentar una causa que el lector acepta sin discusión;
+    «porque» puede introducir una causa nueva.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En el último párrafo del texto, la expresión «Ahora bien» (\renglon{est-cho-ahora}) introduce
+\par\vspace{2mm}
+\opc{A}{un límite a la idea de que el chocolate lo cambió todo.}
+\opc{B}{una consecuencia de que el chocolate se volviera sólido.}
+\opc{C}{un ejemplo de cómo se fabrica la tableta.}
+\opc{D}{la causa de que en Colombia se use el molinillo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El texto acaba de decir que el chocolate cambió de sabor, de forma y de dueño, y
+  «Ahora bien» acepta esa idea, pero le pone un tope: «no todo se perdió».}
+\trampa{zcoral}{\textbf{B} confunde la restricción con una consecuencia; la tableta se trató en el párrafo anterior.}
+\trampa{zcoral}{\textbf{C}: lo que sigue no habla de la tableta, sino del chocolate batido en olla.}
+\trampa{zcoral}{\textbf{D} invierte el papel de la oración: el molinillo es lo que no cambió, no algo que se explique.}
+\end{asiexamen}
+
+\Needspace{90mm}\ejercicios
+\begin{lectura}{Semáforos que se oyen}{Texto original · divulgación (con huecos)}
+En muchas esquinas de las ciudades, los semáforos para peatones solo se ven: una figura verde que camina y una roja que espera.
+\linelabel{est-sem-1}\rule{12mm}{.4pt}\,(1), para una persona ciega esa información no existe. Debe calcular cuándo cruzar
+escuchando el ruido de los carros, \linelabel{est-sem-2}\rule{12mm}{.4pt}\,(2) en una avenida ancha ese cálculo puede fallar.
+
+Los semáforos sonoros resuelven parte del problema. Emiten un pitido lento mientras hay que esperar y uno rápido cuando se puede
+pasar; \linelabel{est-sem-3}\rule{12mm}{.4pt}\,(3), convierten la luz en un ritmo. Algunos modelos
+\linelabel{est-sem-4}\rule{12mm}{.4pt}\,(4) vibran en el botón, lo que sirve a quienes también oyen poco.
+
+Su instalación no es cara. \linelabel{est-sem-5}\rule{12mm}{.4pt}\,(5), en muchas ciudades siguen siendo escasos, y varios de los
+que existen están apagados porque los vecinos se quejaron del ruido. \linelabel{est-sem-6}\rule{12mm}{.4pt}\,(6), el problema no es
+técnico, sino de convivencia: hay que decidir cuánto ruido vale una esquina segura.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 1 a 6 complete el texto «Semáforos que se oyen». Use cada conector una sola vez; sobran dos: \emph{en
+cambio, pero, es decir, además, aun así, por lo tanto, por ejemplo, porque}.}
+\begin{probs}
+  \item ¿Qué conector va en el hueco (1)? \res{«En cambio»: opone lo que ven los demás a lo que no recibe una persona ciega.}
+  \item ¿Qué conector va en el hueco (2)? \res{«Pero»: el cálculo de oído existe, y aun así puede fallar.}
+  \item ¿Qué conector va en el hueco (3)? \res{«Es decir»: aclara con otras palabras lo que hacen los pitidos.}
+  \item ¿Qué conector va en el hueco (4)? \res{«Además»: suma la vibración al sonido.}
+  \item ¿Qué conector va en el hueco (5)? \res{«Aun así»: que no sean caros no impidió que sigan siendo escasos.}
+  \item ¿Qué conector va en el hueco (6)? \res{«Por lo tanto»: saca la consecuencia de que los apaguen por las quejas.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Redes fantasma}{Texto original · divulgación}
+Cada año se pierden en el mar miles de redes de pesca. Algunas se rompen en una tormenta; otras se enredan en las rocas y el
+pescador las corta para no perder el bote. \linelabel{est-red-sinemb}Sin embargo, una red perdida no deja de pescar.
+
+\linelabel{est-red-como}Como está hecha de plástico resistente, puede flotar durante años entre dos aguas. Los peces que quedan
+atrapados atraen a animales más grandes, \linelabel{est-red-ej}por ejemplo tortugas y delfines, que también se enredan.
+\linelabel{est-red-deahi}De ahí que los biólogos las llamen «redes fantasma»: siguen trabajando aunque nadie las maneje.
+
+\linelabel{est-red-porque}Recogerlas es difícil, porque muchas están lejos de la costa o a gran profundidad.
+\linelabel{est-red-mientras}Mientras que una bolsa plástica se ve desde una lancha, una red sumergida puede pasar inadvertida a
+pocos metros.
+
+Algunas comunidades de pescadores han empezado a marcar sus redes con el nombre del dueño y a recibir un pago por cada red vieja
+que entregan en el puerto. \linelabel{est-red-concl}En conclusión, la solución no depende solo de limpiar el mar, sino de que las
+redes no lleguen a perderse.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 7 a 12 use el texto «Redes fantasma».}
+\begin{probs}
+  \item ¿Qué se opone a qué con «Sin embargo» (\renglon{est-red-sinemb})? \res{Lo que se esperaría de una red perdida (que deje de
+    servir) frente a lo que ocurre: sigue pescando.}
+  \item ¿Qué relación establece «Como» en el \renglon{est-red-como}? ¿Es causa o ejemplo? \res{Causa: dice por qué la red puede flotar
+    durante años.}
+  \item ¿Qué conector podría reemplazar a «De ahí que» (\renglon{est-red-deahi}) sin cambiar la relación?
+    \abcd{por eso}{aunque}{es decir}{en cambio}
+    \res{A. Los dos son de consecuencia.}
+  \item Según el texto, ¿por qué es difícil recoger las redes? Señale el conector que lo indica. \res{Porque muchas están lejos de la
+    costa o a gran profundidad; lo indica «porque» (\renglon{est-red-porque}).}
+  \item ¿Qué comparan las dos partes unidas por «Mientras que» (\renglon{est-red-mientras})? \res{Lo fácil que es ver una bolsa
+    plástica con lo difícil que es ver una red sumergida.}
+  \item Según el texto, es correcto afirmar que
+    \abcd{las tortugas se enredan porque atraen a los peces}{las redes atrapan peces, y estos atraen a animales más grandes que también se enredan}{las redes se pierden porque son de plástico resistente}{los biólogos llaman «fantasma» a las redes porque nadie las ve}
+    \res{B. A invierte la flecha; C confunde la causa de que floten con la de que se pierdan; D cambia la razón del nombre.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una las ideas «El pueblo tiene buena señal de internet» y «Pocos vecinos tienen computador» con tres conectores de
+    familias distintas, y explique qué dice cada versión. \res{Por ejemplo: «…internet, pero pocos…» (contraste); «Aunque el
+    pueblo tiene buena señal, pocos…» (concesión: la señal no basta); «…internet; además, pocos…» suena raro, porque suma dos
+    hechos que se oponen.}
+  \item Escriba una cadena de tres causas sobre un hecho de su barrio, usando «por eso» y «de modo que». \res{Por ejemplo:
+    «Cerraron la panadería de la esquina, de modo que ahora compramos el pan lejos; por eso salimos más temprano».}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item «La carretera estuvo cerrada tres días \rule{10mm}{.4pt} un derrumbe.» El conector que completa el texto es
+    \abcd{debido a}{a pesar de}{en cambio}{es decir}
+    \res{A. El derrumbe es la causa del cierre.}
+  \item «El equipo perdió la final. \rule{10mm}{.4pt}, sus jugadores fueron recibidos como héroes.» El conector que completa el
+    texto es
+    \abcd{Por lo tanto}{Aun así}{Por ejemplo}{Es decir}
+    \res{B. Perder la final era un obstáculo que no impidió el recibimiento.}
+  \item «Las abejas visitan muchas flores; de ese modo, llevan el polen de una a otra.» La relación entre las dos partes es de
+    \abcd{causa y consecuencia}{oposición}{aclaración}{concesión}
+    \res{A. Visitar muchas flores tiene como resultado llevar el polen.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué «aunque» y «sin embargo» no siempre se pueden cambiar uno por otro, si los dos ponen ideas frente a frente?
+    \res{Porque «aunque» presenta un obstáculo que no impide lo que se afirma (concesión), mientras que «sin embargo» introduce
+    una idea que corrige o contradice la anterior; además, se ubican en lugares distintos de la oración.}
+  \item Busque en un periódico un párrafo con tres conectores y diga la relación que establece cada uno. \res{Respuesta abierta.
+    Cada conector se clasifica por su familia (oposición, concesión, causa, consecuencia, adición…), leyendo las dos ideas que une.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Voces del texto}
+\begin{entrada}
+\begin{repaso}
+  \item Comillas, rayas y dos puntos (sección 1.2).
+  \item Función de un párrafo: objetar y responder (sección 2.1).
+  \item Conectores de oposición y concesión (sección 2.2).
+\end{repaso}
+\introduccion Un periódico titula: «Experto asegura que el árbol se va a caer». Debajo, una vecina dice que el árbol lleva un
+siglo en pie, y al final el periodista escribe: «Me parece que la discusión ha valido la pena». Si una pregunta dice «Según el
+autor, el árbol se va a caer», ¿es verdad? No: eso lo dice el experto. En casi todos los textos suenan varias voces, y el autor
+no está de acuerdo con todas. Esta sección enseña a separarlas, que es la base de casi todo lo que viene en el libro.
+\end{entrada}
+
+\enlaapp{Lección 2.3 de Lectura Crítica. En la app pintas cada idea con el color de quien la sostiene y distingues citas directas
+de indirectas; aquí están los verbos que juzgan, para qué se cita a alguien y cómo encontrar la voz del autor.}
+
+\tema{Un texto para trabajar} El texto de esta sección es un reportaje. Mientras lo lee, subraye con colores distintos lo que
+dice cada persona o institución.
+
+\begin{lectura}{La ceiba de la plaza}{Texto original · reportaje}
+\linelabel{est-cei-parroquia}La ceiba de la plaza de San Telmo tiene, según los registros de la parroquia, más de ciento veinte
+años. \linelabel{est-cei-anuncio}El mes pasado la alcaldía anunció que la cortará antes de que empiecen las lluvias. Desde entonces,
+en el pueblo no se habla de otra cosa.
+
+\linelabel{est-cei-informe}El informe que sostiene la decisión lo firmó un ingeniero forestal contratado por el municipio. En él se
+lee que el tronco \linelabel{est-cei-pudricion}«presenta una pudrición interna avanzada» y que una rama grande «podría
+desprenderse con vientos moderados». \linelabel{est-cei-melo}El secretario de Gobierno, Óscar Melo, explicó que la alcaldía no puede
+esperar a que el árbol caiga sobre alguien para actuar.
+
+Los vecinos que se reúnen cada tarde bajo su sombra no lo ven así. \linelabel{est-cei-fanny}«Ese árbol ha aguantado tres
+terremotos y no se va a caer ahora», asegura doña Fanny Arango, que vende jugos en la esquina desde hace treinta años.
+\linelabel{est-cei-firmas}Un grupo de estudiantes del colegio recogió ochocientas firmas para pedir un segundo concepto.
+
+Lo pidieron, y llegó. \linelabel{est-cei-biologa}La bióloga Marta Cifuentes, de una universidad de la región, revisó el árbol y
+coincidió con el primer informe en que el tronco está enfermo. \linelabel{est-cei-sinemb}Sin embargo, sostuvo que no es necesario
+talarlo: \linelabel{est-cei-segun}según ella, bastaría con podar las ramas más pesadas y poner soportes de acero, como se ha hecho
+con árboles viejos en otras ciudades.
+
+\linelabel{est-cei-respondio}La alcaldía respondió que estudiará la propuesta, \linelabel{est-cei-advirtio}aunque advirtió que la
+poda cuesta el triple que la tala. Mientras tanto, los niños siguen jugando alrededor del tronco, ahora rodeado por una cinta
+amarilla que nadie respeta.
+
+\linelabel{est-cei-autor}Me parece que la discusión ha dejado algo valioso, más allá de lo que se decida. Durante semanas, un pueblo
+entero leyó informes técnicos, escuchó a una científica y discutió con números. Pocas veces un árbol enseña tanto.
+\end{lectura}
+
+\tema{¿Quién habla?} El autor es quien escribe el texto, pero no es el único que habla en él. Cada vez que el texto cuenta lo
+que alguien dijo, pensó o escribió, aparece otra voz.
+
+\begin{definicion}{Voz}
+Una \textbf{voz} es cada fuente de las ideas de un texto: quien la dice o la sostiene. La \textbf{voz del autor} es la de quien
+escribe; las \textbf{voces citadas} son las de otras personas, instituciones o documentos. En un relato, quien cuenta la historia
+es el \textbf{narrador}, que puede ser distinto del autor real. Las voces se reconocen por sus marcas: comillas, verbos como
+«dijo», «asegura» o «informó», expresiones como «según» o «para», y, en la voz del autor, la primera persona («me parece», «creo»).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t/\c in {44/ingeniero (informe)/zcoral,35/Óscar Melo (alcaldía)/zcoral,26/doña Fanny (vecina)/zverde,17/Marta Cifuentes (bióloga)/zambar,8/la alcaldía otra vez/zcoral,-1/el autor/zazul}{%
+    \draw[\c,line width=.5pt,rounded corners=1.3mm,fill=\c!10] (0,\y) rectangle (36,\y+6.5); \node[font=\zsf\tiny,text=ztinta] at (18,\y+3.25) {\t};}
+\end{tikzpicture}}{Las voces de «La ceiba de la plaza», en el orden en que aparecen. El color agrupa a quienes piensan parecido.}
+
+\begin{ejemplo}{Las voces del reportaje}
+¿Cuántas voces hay en el reportaje y cuál es la marca de cada una?
+
+\solucion Hay por lo menos seis, sin contar los registros de la parroquia, que aportan un dato (figura 2.3.1). El
+\emph{ingeniero}, a través de su informe, con comillas (\renglon{est-cei-pudricion}). \emph{Óscar Melo}, con «explicó que»
+(\renglon{est-cei-melo}). \emph{Doña Fanny}, con comillas y «asegura» (\renglon{est-cei-fanny}). La \emph{bióloga}, con «sostuvo
+que» y «según ella» (\renglon{est-cei-segun}). La \emph{alcaldía}, con «respondió que» y «advirtió que»
+(\renglon{est-cei-respondio}). Y el \emph{autor}, en primera persona: «Me parece» (\renglon{est-cei-autor}). Los estudiantes
+actúan (recogen firmas), pero no se cita lo que dicen. \fin
+\end{ejemplo}
+
+\tema{Directa o indirecta} Hay dos maneras de traer a un texto lo que otro dijo: copiar sus palabras o contarlas.
+
+\begin{definicion}{Cita directa y cita indirecta}
+En la \textbf{cita directa} se reproducen las palabras exactas de alguien, entre comillas o después de una raya. En la
+\textbf{cita indirecta} el autor cuenta lo que el otro dijo con sus propias palabras, casi siempre con un verbo de habla seguido de
+«que» («explicó que…»), o con «según…». Al pasar de directa a indirecta cambian las personas («yo» pasa a «él» o «ella») y, a
+menudo, los tiempos de los verbos.
+\end{definicion}
+
+\begin{ejemplo}{De una forma a la otra}
+Pase a cita indirecta la frase de doña Fanny (\renglon{est-cei-fanny}) y a cita directa la de Óscar Melo (\renglon{est-cei-melo}).
+
+\solucion \emph{Indirecta}: Doña Fanny asegura que ese árbol ha aguantado tres terremotos y que no se va a caer ahora. Se
+pierde la fuerza del habla de la vecina, pero el contenido es el mismo. \emph{Directa}: «La alcaldía no puede esperar a que el
+árbol caiga sobre alguien para actuar», explicó el secretario de Gobierno, Óscar Melo. Observe que la cita indirecta deja al
+autor escoger las palabras; por eso el examen pregunta a veces si una frase es exactamente de quien la dijo o del autor que la
+cuenta. \fin
+\end{ejemplo}
+
+\tema{Los verbos que juzgan} El verbo con que se introduce una cita no es neutro. «Dijo» solo informa; «aseguró» presenta la
+idea con certeza; «advirtió» la presenta como un peligro; «admitió» como algo que costaba decir; «alegó» o «pretende» toman
+distancia de ella.
+
+\begin{definicion}{Verbo de habla}
+Un \textbf{verbo de habla} (dijo, explicó, aseguró, advirtió, admitió, sostuvo, alegó, reconoció) introduce lo que otro dice.
+Además de anunciar una cita, muestra cómo la presenta el autor: como un dato, una certeza, una advertencia, una concesión o una
+afirmación dudosa.
+\end{definicion}
+
+\begin{ejemplo}{Lo que añade «advirtió»}
+En el \renglon{est-cei-advirtio}, la alcaldía «advirtió que la poda cuesta el triple que la tala». ¿Qué cambiaría si el texto
+dijera «dijo que» o «alegó que»?
+
+\solucion «Advirtió» presenta el costo como un obstáculo serio que la alcaldía pone sobre la mesa, y el «aunque» refuerza esa
+idea: estudiará la propuesta, pero con una reserva. Con «dijo que» el dato quedaría como una información neutra. Con «alegó
+que» el autor sugeriría que el costo es una excusa, y tomaría distancia de la alcaldía. El reportaje escoge un verbo que no
+toma partido. \fin
+\end{ejemplo}
+
+\tema{Voces que no coinciden} Dos voces pueden estar de acuerdo en una parte y en desacuerdo en otra. Las preguntas más finas
+del examen están justo en esa frontera.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral!14] (0,0) rectangle (17,28); \draw[zcoral,line width=.45pt] (0,0) rectangle (17,28);
+  \fill[zambar!14] (21,0) rectangle (38,28); \draw[zambar,line width=.45pt] (21,0) rectangle (38,28);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,align=center] at (8.5,24) {ingeniero};
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black,align=center] at (29.5,24) {bióloga};
+  \fill[zverde!20] (2,12) rectangle (36,18); \draw[zverde,line width=.45pt] (2,12) rectangle (36,18);
+  \node[font=\zsf\tiny,text=ztinta] at (19,15) {el tronco está enfermo};
+  \node[font=\zsf\tiny,text=ztinta] at (8.5,5) {talar}; \node[font=\zsf\tiny,text=ztinta] at (29.5,5) {podar y sostener};
+\end{tikzpicture}}{Las dos fuentes técnicas comparten el diagnóstico y se separan en la solución.}
+
+\begin{ejemplo}{El ingeniero y la bióloga}
+¿En qué coinciden el informe del ingeniero y la bióloga, y en qué se diferencian?
+
+\solucion Coinciden en el \emph{diagnóstico}: el texto dice que la bióloga «coincidió con el primer informe en que el tronco está
+enfermo» (\renglon{est-cei-biologa}). Se diferencian en la \emph{solución}: el informe sostiene la decisión de cortar el árbol, y
+la bióloga dice que basta con podar y poner soportes. El conector «Sin embargo» (\renglon{est-cei-sinemb}) marca el punto exacto
+en que se separan (figura 2.3.2). Una opción que diga «la bióloga afirmó que el árbol está sano» le atribuye una idea que no
+tiene. \fin
+\end{ejemplo}
+
+\tema{Para qué se cita a alguien} Un autor no cita por citar. Trae una voz para apoyarse en ella, para discutirle o para mostrar
+otra mirada que el lector debe conocer.
+
+\begin{propiedad}{Citar no es estar de acuerdo}
+Que un autor cite una idea no significa que la comparta. Para saber qué piensa el autor hay que buscar su propia voz (primera
+persona, adjetivos que valoran, conectores con los que responde) y mirar qué hace con la cita: si la usa de apoyo, si le responde
+o si solo la presenta junto a otras.
+\end{propiedad}
+
+\begin{ejemplo}{¿Qué piensa el autor del árbol?}
+Según el autor del reportaje, ¿hay que talar la ceiba?
+
+\solucion El autor no lo dice. Presenta la voz de la alcaldía, la de los vecinos y la de la bióloga sin darle la razón a ninguna,
+y cuando por fin habla en primera persona (\renglon{est-cei-autor}) opina sobre otra cosa: que la \emph{discusión} fue valiosa
+«más allá de lo que se decida». Una opción que diga «el autor defiende que se pode el árbol» confunde la voz de la bióloga con la
+del autor. En un reportaje, el silencio del autor sobre la decisión también es información. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Para qué está doña Fanny}
+¿Para qué cita el autor a doña Fanny Arango?
+
+\solucion Su frase no es un argumento técnico, y el autor lo sabe: aguantar terremotos no prueba que un tronco podrido vaya a
+resistir. La cita está para \emph{mostrar otra mirada}, la de los vecinos, que ven el árbol como parte de su vida («que vende
+jugos en la esquina desde hace treinta años»). Le da voz a un actor del conflicto y le da vida al texto. El autor no la usa para
+apoyar su opinión ni la refuta: la presenta. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo responder «según el autor» en un texto con varias voces}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Marque cada voz con su marca: comillas, «según», verbo de habla, primera persona.
+  \item Encuentre la voz del autor: «creo», «me parece», «en mi opinión», o adjetivos que valoran («valioso», «absurdo»).
+  \item Para cada opción, pregúntese de quién es la idea. Descarte las que le dan al autor la idea de otro.
+  \item Si el autor no opina sobre el punto que se pregunta, la respuesta correcta lo reflejará: presenta, informa, contrasta.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En un cuento, «según el autor» casi siempre quiere decir «según el narrador», y el narrador puede ser un personaje que se
+    equivoca. Se estudia en el capítulo de textos literarios.
+  \item Las comillas también pueden ser irónicas: «la alcaldía hizo un “estudio” de diez minutos» pone en duda la palabra. Allí
+    la voz es del autor, que toma distancia.
+  \item Un texto sin primera persona también tiene la voz del autor: está en lo que escoge contar, en el orden y en los verbos
+    con que presenta las citas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Según el texto, la bióloga Marta Cifuentes
+\par\vspace{2mm}
+\opc{A}{estuvo de acuerdo en que el tronco está enfermo, pero propuso no talarlo.}
+\opc{B}{afirmó que el árbol está sano y que el informe del ingeniero se equivocó.}
+\opc{C}{recogió ochocientas firmas para pedir un segundo concepto.}
+\opc{D}{advirtió que la poda cuesta el triple que la tala.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} «Coincidió con el primer informe en que el tronco está enfermo. Sin embargo, sostuvo
+  que no es necesario talarlo» (\renglon{est-cei-biologa} y siguiente).}
+\trampa{zcoral}{\textbf{B} exagera el desacuerdo: la bióloga discrepa en la solución, no en el diagnóstico.}
+\trampa{zcoral}{\textbf{C} le atribuye la acción de los estudiantes.}
+\trampa{zcoral}{\textbf{D} le atribuye la voz de la alcaldía, que es la que habla del costo.}
+\end{asiexamen}
+
+\Needspace{90mm}\ejercicios
+\begin{lectura}{Reseña: «El año de la sequía»}{Texto original · reseña}
+Pocas novelas colombianas recientes han dividido tanto a sus lectores como \emph{El año de la sequía}, de Valeria Pineda. La
+historia es sencilla: una familia de un pueblo del Huila espera durante doce meses una lluvia que no llega.
+
+Para una parte de la crítica se trata de un libro lento. \linelabel{est-res-diario}El comentarista de un diario nacional escribió
+que «en trescientas páginas no pasa casi nada», y \linelabel{est-res-redes}varios lectores en redes se quejaron de que el final no
+resuelve el misterio del pozo.
+
+\linelabel{est-res-pineda}Pineda no se defiende. En una entrevista radial dijo que no le interesaba escribir una novela de sucesos,
+sino «una novela de espera», y que el pozo sin explicación era deliberado: \linelabel{est-res-pozo}«En la vida real tampoco nos
+explican los pozos».
+
+\linelabel{est-res-yo}Yo creo que ambas cosas son ciertas: el libro es lento y esa lentitud es su mayor logro. Quien lo lee con
+prisa encontrará trescientas páginas vacías; quien lo lee como lo leen sus personajes, mirando al cielo, entenderá por qué cada
+capítulo parece durar un mes. \linelabel{est-res-final}No es una novela para todos, y no pretende serlo.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la reseña de «El año de la sequía».}
+\begin{probs}
+  \item ¿De quién es la frase «en trescientas páginas no pasa casi nada»? \res{Del comentarista de un diario nacional
+    (\renglon{est-res-diario}).}
+  \item En el párrafo 3, ¿qué parte de lo que dijo Pineda va en cita directa y qué parte en cita indirecta? \res{Directa, entre
+    comillas: «una novela de espera» y «En la vida real tampoco nos explican los pozos». Indirecta: que no le interesaba escribir una
+    novela de sucesos y que el pozo sin explicación era deliberado.}
+  \item ¿Qué indica el verbo «se quejaron» (\renglon{est-res-redes}) sobre la opinión de esos lectores? \res{Que el final les
+    pareció un defecto: «quejarse» presenta su idea como un reclamo.}
+  \item ¿En qué renglón aparece por primera vez la voz del autor de la reseña, y cuál es su marca? \res{En el
+    \renglon{est-res-yo}: «Yo creo».}
+  \item Según el autor de la reseña, la lentitud de la novela
+    \abcd{es su mayor logro}{es un defecto que la arruina}{fue un error de la autora}{solo molesta a los críticos}
+    \res{A (\renglon{est-res-yo}). B es la idea del comentarista, no la del autor.}
+  \item ¿En qué coincide el autor de la reseña con el comentarista del diario, y en qué se diferencia? \res{Los dos dicen que el
+    libro es lento; para el comentarista es un defecto y para el autor, su mayor logro.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Domingos sin carros en la calle del Comercio}{Texto original · noticia}
+El Concejo de San Telmo aprobó el martes cerrar a los carros la calle del Comercio todos los domingos, de ocho de la mañana a
+cuatro de la tarde, a partir del próximo mes. La medida pasó con siete votos a favor y cuatro en contra.
+
+\linelabel{est-dom-diaz}Para el concejal ponente, Arturo Díaz, el cierre «devolverá la calle a la gente» y atraerá visitantes a los
+almacenes. Los comerciantes no están tan seguros. \linelabel{est-dom-gloria}Gloria Pérez, dueña de una ferretería, contó que los
+domingos la mayoría de sus clientes llegan en carro a recoger materiales pesados: «Si no pueden parquear, se van para otro
+pueblo».
+
+\linelabel{est-dom-transito}La Policía de Tránsito informó que habilitará dos desvíos por las calles paralelas y que el transporte
+público no cambiará su recorrido. \linelabel{est-dom-ciclistas}Por su parte, la asociación de ciclistas celebró la decisión en un
+comunicado, en el que pidió extender el horario hasta las seis.
+
+\linelabel{est-dom-alcalde}El alcalde tiene diez días para firmar el acuerdo u objetarlo. Consultado por este diario, se limitó a
+decir que lo está estudiando.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 7 a 12 use la noticia «Domingos sin carros en la calle del Comercio».}
+\begin{probs}
+  \item ¿Quién piensa que el cierre atraerá visitantes a los almacenes? \res{El concejal Arturo Díaz (\renglon{est-dom-diaz}).}
+  \item ¿Por qué teme Gloria Pérez que el cierre la perjudique? \res{Porque los domingos sus clientes llegan en carro a recoger
+    materiales pesados; si no pueden parquear, se irán a otro pueblo (\renglon{est-dom-gloria}).}
+  \item ¿Qué indica la expresión «se limitó a decir» (\renglon{est-dom-alcalde})? \res{Que el alcalde dio muy poca información,
+    menos de lo que se esperaba.}
+  \item ¿El periodista da su opinión sobre el cierre? Justifique con el texto. \res{No. Presenta las voces del concejal, la
+    comerciante, Tránsito, los ciclistas y el alcalde sin valorarlas ni hablar en primera persona.}
+  \item Según el texto, la asociación de ciclistas
+    \abcd{apoyó la medida y pidió más horas}{se opuso al cierre}{pidió cambiar el recorrido del transporte público}{votó a favor en el Concejo}
+    \res{A (\renglon{est-dom-ciclistas}). Celebró la decisión y pidió extender el horario.}
+  \item La frase «Si no pueden parquear, se van para otro pueblo» es
+    \abcd{una cita directa de Gloria Pérez}{una opinión del periodista}{una cita indirecta del concejal}{un dato de la Policía de Tránsito}
+    \res{A. Va entre comillas después de lo que contó Gloria Pérez.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba la noticia de los domingos sin carros como si fuera una columna de opinión: añada un párrafo final con la voz del
+    autor y su marca. \res{Por ejemplo: «Creo que el Concejo acertó, pero debería escuchar a los comerciantes: un domingo sin
+    carros solo funciona si hay dónde descargar lo pesado».}
+  \item Escoja dos voces de «La ceiba de la plaza» y escriba un diálogo de cuatro líneas entre ellas, con rayas. \res{Respuesta
+    abierta; cada línea debe ser fiel a lo que esa voz sostiene en el texto (por ejemplo, la bióloga no puede decir que el árbol
+    está sano).}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item «El ministro aseguró que la economía crecerá este año. Varios analistas, en cambio, prevén un año difícil. A mi juicio,
+    ambos olvidan a los desempleados.» Según el autor,
+    \abcd{el ministro y los analistas olvidan a los desempleados}{la economía crecerá este año}{el año será difícil}{los analistas tienen razón}
+    \res{A. «A mi juicio» marca la voz del autor; B es del ministro y C de los analistas.}
+  \item «Según la entrenadora, la atleta está lista para el mundial.» La idea de que la atleta está lista
+    \abcd{es del autor del texto}{es de la entrenadora}{es de la atleta}{es un hecho comprobado}
+    \res{B. «Según» le da la idea a la entrenadora.}
+  \item En «El alcalde admitió que el proyecto se retrasó», el verbo «admitió» indica que el alcalde
+    \abcd{reconoció algo que no le favorece}{negó el retraso}{celebró el proyecto}{citó a otra persona}
+    \res{A. «Admitir» presenta lo dicho como una concesión.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un buen reportaje cita a personas que no están de acuerdo entre sí? \res{Porque así el lector conoce las
+    distintas posiciones y puede formarse su propio juicio; un reportaje con una sola voz se parece más a un anuncio.}
+  \item Si en un texto no aparece nunca la primera persona, ¿se puede saber qué piensa el autor? Explique con un ejemplo.
+    \res{A veces sí: por lo que escoge contar, el orden y los verbos con que presenta las citas. Si escribe que alguien «alegó»
+    algo, toma distancia de esa idea.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{lectura}{Uniformes: la pregunta equivocada}{Texto original · columna}
+Cada cierto tiempo vuelve la discusión sobre los uniformes escolares. \linelabel{est-uni-defienden}Quienes los defienden dicen
+que igualan a los estudiantes: con la misma ropa, nadie se burla de los zapatos del otro. \linelabel{est-uni-rechazan}Quienes los
+rechazan responden que la igualdad no se cose, y que el uniforme esconde las diferencias sin borrarlas.
+
+\linelabel{est-uni-rector}Un rector con el que conversé lo resume así: «El uniforme no hace iguales a los muchachos, pero les
+ahorra una pelea cada mañana». \linelabel{est-uni-medias}Tiene razón a medias. Es cierto que evita discusiones sobre qué ponerse;
+\linelabel{est-uni-sinemb}sin embargo, un uniforme completo puede costar más que la ropa de diario, \linelabel{est-uni-demodo}de
+modo que para algunas familias es una carga y no un alivio.
+
+\linelabel{est-uni-poreso}Por eso creo que la pregunta está mal planteada. No se trata de escoger entre uniforme o libertad, sino
+de que el colegio que lo exija garantice que todos puedan tenerlo.
+\end{lectura}
+
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué función cumple el párrafo 1 de «Uniformes: la pregunta equivocada»? \resp{Presenta la discusión con las dos posiciones
+    enfrentadas.}
+  \item ¿De quién es la idea de que el uniforme «ahorra una pelea cada mañana»? \resp{Del rector, citado en forma directa
+    (\renglon{est-uni-rector}).}
+  \item ¿Qué marca indica que la oración del \renglon{est-uni-poreso} es la voz del autor? \resp{La primera persona: «creo».}
+  \item ¿Qué relación establece «sin embargo» en el \renglon{est-uni-sinemb}? \resp{Oposición: frente a la ventaja (evita
+    discusiones) presenta un inconveniente (el costo).}
+  \item ¿Qué relación establece «de modo que» en el \renglon{est-uni-demodo}? \resp{Consecuencia: como el uniforme puede ser caro,
+    para algunas familias es una carga.}
+  \item ¿Qué quiere decir el autor con «Tiene razón a medias» (\renglon{est-uni-medias})? \resp{Que acepta una parte de lo que dice
+    el rector (el uniforme evita discusiones) y rechaza otra (que sea un alivio para todos).}
+  \item Según el autor, la pregunta correcta sobre los uniformes es
+    \abcd{cómo garantizar que todos los estudiantes puedan tenerlos}{si igualan o no a los estudiantes}{si deben prohibirse}{cuánto debe costar la ropa de diario}
+    \resp{A. Lo dice el último párrafo.}
+  \item La idea de que «la igualdad no se cose» es
+    \abcd{de quienes rechazan los uniformes}{del autor}{del rector}{de quienes defienden los uniformes}
+    \resp{A (\renglon{est-uni-rechazan}).}
+  \item En «Las piedras que caminan», ¿qué función cumple el párrafo 4? \resp{Explica cómo ocurre el movimiento: el mecanismo del
+    hielo, el agua y el viento.}
+  \item En «El recreo que volvió a sonar», ¿qué hace el último párrafo con el comienzo del texto? \resp{Vuelve al mismo colegio del
+    caso inicial y cuenta el resultado: cierra el círculo.}
+  \item En «El chocolate que no era dulce», escriba con «porque» la relación «Las semillas servían como moneda, de modo que beber
+    chocolate era beberse el dinero». \resp{«Beber chocolate era beberse el dinero porque las semillas servían como moneda».}
+  \item ¿Qué conector completa: «El parque tiene juegos nuevos. \rule{8mm}{.4pt}, pocos niños lo visitan, porque queda lejos»?
+    \abcd{Sin embargo}{Por eso}{Es decir}{Por ejemplo} \resp{A. Lo esperado (más visitas) choca con lo que ocurre.}
+  \item En «La ceiba de la plaza», ¿qué opina el autor sobre la tala? \resp{No opina sobre la tala; su opinión es que la discusión
+    dejó algo valioso (\renglon{est-cei-autor}).}
+  \item En la reseña de «El año de la sequía», ¿qué función cumple la oración «Pineda no se defiende»
+    (\renglon{est-res-pineda})? \resp{Anuncia que en ese párrafo la autora responderá a las críticas sin negarlas: explica que la
+    lentitud y el final abierto fueron deliberados.}
+  \item ¿Cuál es la diferencia entre el tema y la función de un párrafo? Dé un ejemplo con la carta «El puente que no llega».
+    \resp{El tema es de qué habla (en el párrafo 3, la solicitud a la alcaldía); la función, para qué está (dar un antecedente
+    que muestra que ya se pidió).}
+  \item Una opción dice: «Según el autor de la columna sobre uniformes, estos igualan a los estudiantes». ¿Por qué es una trampa?
+    \resp{Porque esa idea es de quienes defienden los uniformes; el autor la presenta, pero no la hace suya.}
+\end{probs}
+\end{problemas}

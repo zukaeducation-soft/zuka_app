@@ -1,0 +1,1041 @@
+% Capítulo «Ecosistemas y energía» (mundo icf-cn-ecosistemas de la app). Libro 4, Ciencias Naturales, capítulo 5.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Ecosistemas\\y energía}{%
+  \lista{5.1}{Cadenas y pirámides tróficas}
+  \lista{5.2}{Ciclos de la materia}
+  \lista{5.3}{Relaciones entre especies}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zambar] (5,37) circle (3.2);
+    \foreach \a in {0,45,...,315}{\draw[zambar,line width=.6pt] (5,37) ++(\a:4.4) -- ++(\a:2.2);}
+    \draw[zambar,line width=.8pt,-{Stealth[length=2mm]}] (8.5,33) -- (15,8);
+    \foreach \i/\w/\c/\t in {0/40/zverde/100\,\%,1/28/zazul/10\,\%,2/16/zambar/1\,\%,3/8/zcoral/0.1\,\%}{%
+      \fill[\c!25] ({28-\w/2},{\i*8}) rectangle ++(\w,7);
+      \draw[\c,line width=.5pt] ({28-\w/2},{\i*8}) rectangle ++(\w,7);
+      \node[font=\zsf\tiny,text=ztinta] at (28,{\i*8+3.5}) {\t};
+      \draw[zcoral,line width=.5pt,dashed,-{Stealth[length=1.4mm]}] ({28+\w/2+.5},{\i*8+3.5}) -- ++(5,2.5);}
+    \node[font=\zsf\tiny,text=zcoral,anchor=west] at (40,27) {calor};
+    \node[font=\zsf\scriptsize,text=znoche] at (28,-4) {la energía fluye};
+    \draw[zverde,line width=.9pt,-{Stealth[length=2mm]}] (71,20) ++(80:11) arc (80:-30:11);
+    \draw[zazul,line width=.9pt,-{Stealth[length=2mm]}] (71,20) ++(-40:11) arc (-40:-150:11);
+    \draw[zviol,line width=.9pt,-{Stealth[length=2mm]}] (71,20) ++(-160:11) arc (-160:-270:11);
+    \node[font=\zsf\scriptsize\bfseries,text=zverde] at ($(71,20)+(25:14.5)$) {C};
+    \node[font=\zsf\scriptsize\bfseries,text=zazul] at ($(71,20)+(-95:14.5)$) {N};
+    \node[font=\zsf\scriptsize\bfseries,text=zviol] at ($(71,20)+(145:15.5)$) {H$_2$O};
+    \node[font=\zsf\tiny,text=ztinta,align=center] at (71,20) {los mismos\\átomos};
+    \node[font=\zsf\scriptsize,text=znoche] at (71,-4) {la materia circula};
+  \end{tikzpicture}}{%
+  Un ecosistema es un lugar visto como una máquina: una ciénaga, un potrero, un páramo o una selva, con sus seres vivos y todo lo
+  que no está vivo y los afecta ---la luz, el agua, el suelo, el clima---. Este capítulo trata de cómo funciona esa máquina: de
+  dónde saca la energía, qué hace con la materia y cómo se afectan unos seres vivos a otros.
+
+  Primero seguirás la energía, que entra con la luz del Sol, pasa de quien es comido a quien come y en cada paso se pierde casi
+  toda como calor; eso explica por qué en todo ecosistema hay muchos más organismos abajo que arriba. Después seguirás la materia,
+  que no se pierde: el agua, el carbono y el nitrógeno dan vueltas entre el aire, el suelo, el agua y los seres vivos. Al final
+  verás las relaciones entre especies ---quién gana y quién pierde--- y cómo crecen las poblaciones hasta el límite que el lugar
+  puede sostener.
+
+  En el examen estas preguntas casi nunca piden memorizar nombres. Piden \emph{seguir un efecto}: qué pasa si desaparece un
+  eslabón, cuánta energía llega a un nivel, qué conclusión permiten los datos de un montaje. Por eso cada sección trae ejemplos
+  de experimentos, con sus variables y su control.}
+
+% =====================================================================
+\seccion{Cadenas y pirámides tróficas}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentajes: tomar el $10\,\%$ de una cantidad es multiplicarla por $0.1$.
+  \item Potencias de diez: $0.1 \cdot 0.1 \cdot 0.1 = 0.1^3 = 0.001$.
+  \item La fotosíntesis convierte la energía de la luz en energía química guardada en azúcares.
+\end{repaso}
+\introduccion En una sabana inundable de los Llanos Orientales pueden contarse cientos de chigüiros pastando juntos. En la misma
+sabana, en cambio, vive apenas un puñado de jaguares, y hay que buscarlos durante días para ver uno. No es casualidad ni es
+cuestión de suerte: pasa en todos los ecosistemas del planeta, en el mar y en la tierra, en el frío y en el calor.
+\begin{center}\itshape ¿Por qué en todo ecosistema hay muchos más organismos abajo que arriba?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.1 de Ciencias Naturales. En la app armas cadenas, pasas fichas de energía de un nivel a otro y mueves un
+eslabón; aquí están las definiciones, las redes con omnívoros, las eficiencias reales y las pirámides que se invierten.}
+
+\tema{Quién fabrica la comida} Todo ser vivo necesita energía para crecer, moverse y repararse, y materia para construir su
+cuerpo. La pregunta que ordena un ecosistema es de dónde saca cada uno esas dos cosas.
+
+\begin{definicion}{Productores, consumidores y descomponedores}
+Los \textbf{productores} (o \textbf{autótrofos}) fabrican su propio alimento: casi todos con la energía de la luz, por
+fotosíntesis (plantas, algas, algunas bacterias). Los \textbf{consumidores} (o \textbf{heterótrofos}) obtienen energía comiendo
+otros seres vivos: los \emph{herbívoros} comen productores; los \emph{carnívoros}, otros animales; los \emph{omnívoros}, de los
+dos. Los \textbf{descomponedores} (hongos y bacterias) se alimentan de restos muertos, heces y hojas caídas, y devuelven al suelo
+y al agua los nutrientes que contenían.
+\end{definicion}
+
+Junto a los descomponedores trabajan los \emph{detritívoros}, animales como las lombrices o los cucarrones que comen restos y
+los parten en trozos pequeños. Hay también productores que no usan luz: en las fuentes termales del fondo del mar, ciertas
+bacterias fabrican azúcares con la energía de sustancias químicas como el sulfuro de hidrógeno (\emph{quimiosíntesis}).
+
+\begin{ejemplo}{Los papeles en un páramo}
+En un páramo de la cordillera Oriental viven frailejones y musgos; conejos de páramo y venados de cola blanca, que comen hojas y
+pastos; pumas, que cazan venados y conejos; cucarrones que se alimentan de excremento, y hongos que pudren las hojas secas de los
+frailejones. Diga qué papel cumple cada uno.
+
+\solucion Frailejones y musgos hacen fotosíntesis: son \textbf{productores}. Conejos y venados comen plantas: son
+\textbf{consumidores primarios} (herbívoros). El puma come herbívoros: es \textbf{consumidor secundario}. Los cucarrones son
+\textbf{detritívoros} y los hongos, \textbf{descomponedores}: no están «al final» de la fila, sino que reciben restos de todos los
+demás. Un error frecuente es llamar productor al hongo porque crece en el suelo como una planta; pero el hongo no hace
+fotosíntesis: come restos. \fin
+\end{ejemplo}
+
+\tema{La cadena trófica} Si se ordena quién se come a quién, aparece una fila en la que cada organismo es alimento del siguiente.
+
+\begin{definicion}{Cadena trófica y nivel trófico}
+Una \textbf{cadena trófica} es una secuencia de organismos en la que cada uno se alimenta del anterior. Se dibuja con flechas
+que van \emph{del que es comido hacia el que come}, porque señalan hacia dónde pasa la energía. El \textbf{nivel trófico} es la
+posición en la cadena: nivel~1, productores; nivel~2, consumidores primarios; nivel~3, consumidores secundarios; nivel~4,
+consumidores terciarios, y así sucesivamente.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+  n/.style={draw=#1,fill=#1!15,rounded corners=2pt,font=\zsf\scriptsize,text=ztinta,minimum width=17mm,minimum height=5.5mm,inner sep=1pt}]
+  \node[n=zverde] (a) at (0,0) {frailejón};
+  \node[n=zazul] (b) at (0,13) {conejo};
+  \node[n=zcoral] (c) at (0,26) {puma};
+  \draw[zgris,line width=.6pt,-{Stealth[length=1.8mm]}] (a) -- (b);
+  \draw[zgris,line width=.6pt,-{Stealth[length=1.8mm]}] (b) -- (c);
+  \foreach \y/\t in {0/{nivel 1\\productor},13/{nivel 2\\c. primario},26/{nivel 3\\c. secundario}}{\node[font=\zsf\tiny,text=zgris,align=left,anchor=west] at (10,\y) {\t};}
+  \fill[zambar] (-15,30) circle (2.2);
+  \draw[zambar,line width=.6pt,-{Stealth[length=1.4mm]}] (-13.5,27.5) -- (-9.5,2.5);
+  \node[font=\zsf\tiny,text=zambar,anchor=east] at (-11,15) {luz};
+\end{tikzpicture}}{Una cadena del páramo. La flecha apunta hacia quien come: es el camino que sigue la energía.}
+En la figura 5.1.1 el puma está en el nivel~3. Contar es fácil: el nivel de un organismo es el número de flechas que lo separan
+del productor, más uno.
+
+\tema{La red trófica} En la naturaleza casi nadie come una sola cosa. Las cadenas se cruzan y forman una \textbf{red trófica}. En
+una red, un omnívoro o un carnívoro que come presas de distintos niveles ocupa \emph{varios niveles a la vez}, uno por cada cadena
+en la que aparece.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+  n/.style={draw=#1,fill=#1!15,rounded corners=2pt,font=\zsf\scriptsize,text=ztinta,minimum width=19mm,minimum height=5.5mm,inner sep=1pt},
+  fl/.style={zgris,line width=.55pt,-{Stealth[length=1.8mm]}}]
+  \foreach \y/\t in {0/nivel 1,12/nivel 2,24/nivel 3,36/nivel 3 y 4,48/nivel 4 y 5}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (14,\y) {\t}; \draw[zlinea,line width=.3pt,dashed] (15,\y)--(124,\y);}
+  \node[n=zverde] (f) at (75,0) {fitoplancton};
+  \node[n=zazul] (z) at (48,12) {zooplancton};
+  \node[n=zazul] (l) at (104,12) {lisa};
+  \node[n=zambar] (s) at (48,24) {sardina};
+  \node[n=zcoral] (p) at (42,36) {pelícano};
+  \node[n=zcoral] (r) at (108,36) {róbalo};
+  \node[n=zviol] (b) at (108,48) {babilla};
+  \draw[fl] (f) -- (z); \draw[fl] (f) -- (l); \draw[fl] (z) -- (s);
+  \draw[fl] (s) -- (p); \draw[fl] (s) -- (r); \draw[fl] (l) -- (p); \draw[fl] (l) -- (r); \draw[fl] (r) -- (b);
+\end{tikzpicture}}{Una red trófica simplificada de una ciénaga del Caribe. El pelícano y el róbalo comen presas de dos niveles
+distintos, y por eso ocupan dos niveles tróficos.}
+
+\begin{ejemplo}{Un animal en dos niveles}
+Use la red de la figura 5.1.2. (a) ¿Cuántas cadenas tróficas tiene? (b) ¿Qué niveles ocupa el pelícano? (c) ¿Y la babilla?
+
+\solucion (a) Se recorren todos los caminos que salen del fitoplancton y terminan en un organismo al que nadie se come:
+\begin{align*}
+&\text{fitoplancton} \to \text{zooplancton} \to \text{sardina} \to \text{pelícano}\\
+&\text{fitoplancton} \to \text{zooplancton} \to \text{sardina} \to \text{róbalo} \to \text{babilla}\\
+&\text{fitoplancton} \to \text{lisa} \to \text{pelícano}\\
+&\text{fitoplancton} \to \text{lisa} \to \text{róbalo} \to \text{babilla}
+\end{align*}
+Son cuatro cadenas. (b) Cuando come lisas, el pelícano está en el nivel~3 (consumidor secundario); cuando come sardinas, en el
+nivel~4 (terciario). (c) La babilla está en el nivel~4 por la cadena de la lisa y en el nivel~5 (consumidora cuaternaria) por la
+de la sardina. Por eso se dice que la babilla ocupa «el nivel 4 y el 5». \fin
+\end{ejemplo}
+
+\tema{Mover un eslabón} Como todo está conectado, un cambio en una población se propaga por la red. Para predecirlo se mira
+primero lo que está pegado al eslabón que cambió: sus presas y sus depredadores.
+
+\begin{ejemplo}{Se pesca casi todo el róbalo}
+En la red de la figura 5.1.2, la pesca reduce mucho la población de róbalos. ¿Qué pasa primero con las babillas, las sardinas
+y las lisas? ¿Y después con el pelícano y el zooplancton?
+
+\solucion \emph{Efectos directos.} La babilla pierde su único alimento en esta red: disminuye (o se desplaza a buscar otras
+presas). Sardinas y lisas pierden un depredador: aumentan. \emph{Efectos indirectos.} Con más sardinas y lisas, el pelícano tiene
+más comida y puede aumentar. Con más sardinas, se come más zooplancton, que disminuye. Este encadenamiento se llama
+\textbf{cascada trófica}. Lo que pasa con el fitoplancton es más difícil de predecir: lo comen más lisas, pero menos zooplancton.
+En el examen la pregunta casi siempre es por lo que pasa \emph{primero}, y eso se lee en las flechas pegadas al eslabón. \fin
+\end{ejemplo}
+
+\tema{La regla del 10\,\%} De toda la energía que hay en un nivel, solo una pequeña parte queda guardada en el cuerpo del nivel
+siguiente. El resto se pierde por tres razones: no todo se come (raíces, huesos, plumas), no todo lo que se come se digiere
+(sale en las heces) y, sobre todo, la mayor parte de lo digerido se gasta en vivir ---respirar, moverse, mantener el cuerpo
+caliente--- y termina como calor que se va al ambiente.
+
+\begin{ejemplo}{Las cuentas de una larva}
+En un laboratorio se alimentan larvas de gusano de seda con hojas de morera y se mide la energía en cada parte. En un día las
+larvas comieron hojas con $500$~J; en sus heces se midieron $260$~J y, por la cantidad de oxígeno que consumieron, se calculó que
+gastaron $170$~J en la respiración. ¿Cuánta energía quedó guardada en el cuerpo? ¿Qué porcentaje de lo comido es?
+
+\solucion La energía no desaparece: la que entra es igual a la suma de la que sale y la que queda.
+\[ 500 = \anotab{heces}{260} + \anotab{respiración}{170} + \text{crecimiento} \quad\Longrightarrow\quad \text{crecimiento} = 70 \text{ J}. \]
+Es $\frac{70}{500} = 0.14 = 14\,\%$ de lo comido (figura 5.1.3). Y como las larvas no se comieron todas las hojas de la
+morera, la fracción de la energía \emph{del árbol} que llega a ellas es aún menor. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!30] (0,0) rectangle (18.7,6); \draw[zambar,line width=.4pt] (0,0) rectangle (18.7,6);
+  \fill[zcoral!30] (18.7,0) rectangle (30.9,6); \draw[zcoral,line width=.4pt] (18.7,0) rectangle (30.9,6);
+  \fill[zverde!40] (30.9,0) rectangle (36,6); \draw[zverde,line width=.4pt] (30.9,0) rectangle (36,6);
+  \node[font=\zsf\tiny,text=ztinta] at (9.35,3) {heces 260};
+  \node[font=\zsf\tiny,text=ztinta] at (24.8,3) {resp. 170};
+  \draw[zverde,line width=.4pt] (33.45,0) -- (33.45,-3);
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=north] at (33.45,-3) {crece 70};
+  \draw[ztinta,line width=.4pt,decorate,decoration={brace,amplitude=1.2mm}] (0,7) -- (36,7);
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (18,9) {hojas comidas: 500 J};
+\end{tikzpicture}}{La energía que comió la larva, repartida. Solo la franja verde pasa a quien se coma la larva.}
+
+\begin{definicion}{Eficiencia ecológica}
+La \textbf{eficiencia ecológica} entre dos niveles es la fracción de la energía de un nivel que llega al siguiente:
+\[ \text{eficiencia} = \frac{\text{energía del nivel } n+1}{\text{energía del nivel } n} \cdot 100\,\% . \]
+En los ecosistemas reales suele estar entre el $5\,\%$ y el $20\,\%$. Como valor típico se usa el $10\,\%$.
+\end{definicion}
+
+\begin{propiedad}{Regla del 10\,\%}
+Si en cada paso pasa cerca del $10\,\%$ de la energía, el nivel trófico $k$ recibe
+\begin{equation}
+  E_k = E_1 \cdot (0.1)^{k-1},
+\end{equation}
+donde $E_1$ es la energía guardada por los productores. Subir un nivel es multiplicar por $0.1$; bajar un nivel es multiplicar
+por $10$.
+\end{propiedad}
+
+\begin{ejemplo}{Energía de nivel en nivel}
+Las plantas de un potrero guardan en un año $20\,000$~kJ por metro cuadrado. Con la regla del 10\,\%, ¿cuánta energía llega a los
+consumidores primarios, secundarios y terciarios? ¿Qué porcentaje de la energía de las plantas llega a los terciarios?
+
+\solucion Cada paso multiplica por $0.1$: primarios $2\,000$~kJ, secundarios $200$~kJ y terciarios $20$~kJ por metro cuadrado.
+Con (1) se llega directo al nivel~4: $E_4 = 20\,000 \cdot 0.1^3 = 20$~kJ. La fracción es
+$\frac{20}{20\,000} = 0.001 = 0.1\,\%$: de cada mil julios que guardan las plantas, uno llega a los consumidores terciarios. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Cuando no es el 10\,\%}
+En un lago se midió, en kJ por metro cuadrado al año: productores $36\,000$, consumidores primarios $4\,320$, secundarios $216$
+y terciarios $27$. Calcule la eficiencia de cada paso.
+
+\solucion Se divide cada nivel entre el anterior:
+\[ \frac{4\,320}{36\,000} = 0.12 = 12\,\%, \qquad \frac{216}{4\,320} = 0.05 = 5\,\%, \qquad \frac{27}{216} = 0.125 = 12.5\,\% . \]
+Ninguna es exactamente el $10\,\%$; la regla es una aproximación. Del primer nivel al cuarto llega
+$\frac{27}{36\,000} = 0.075\,\%$. Observe que la eficiencia total \emph{no} es la suma ($29.5\,\%$), sino el producto:
+$0.12 \cdot 0.05 \cdot 0.125 = 0.00075$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i/\w/\c in {0/18/zverde,1/11/zazul,2/5/zcoral}{\fill[\c!25] ({9-\w/2},{\i*6}) rectangle ++(\w,5); \draw[\c,line width=.4pt] ({9-\w/2},{\i*6}) rectangle ++(\w,5);}
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (9,-4) {energía\\(siempre así)};
+  \begin{scope}[shift={(21,0)}]
+  \foreach \i/\w/\c in {0/2.5/zverde,1/18/zazul,2/6/zcoral}{\fill[\c!25] ({9-\w/2},{\i*6}) rectangle ++(\w,5); \draw[\c,line width=.4pt] ({9-\w/2},{\i*6}) rectangle ++(\w,5);}
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (9,-4) {números\\(puede invertirse)};
+  \end{scope}
+  \foreach \y/\t in {2.5/árbol,8.5/orugas,14.5/aves}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (0,\y) {\t};}
+\end{tikzpicture}}{Un solo árbol alimenta miles de orugas: la pirámide de números se angosta abajo; la de energía, nunca.}
+
+\tema{Las pirámides ecológicas} Si cada nivel se dibuja como un rectángulo de ancho proporcional a lo que contiene, y se apilan de
+los productores hacia arriba, sale una pirámide.
+
+\begin{definicion}{Pirámides de energía, de biomasa y de números}
+La \textbf{pirámide de energía} representa la energía que guarda cada nivel en un tiempo dado (por ejemplo, kJ por metro
+cuadrado al año). La \textbf{pirámide de biomasa}, la masa de seres vivos de cada nivel en un momento (gramos por metro cuadrado).
+La \textbf{pirámide de números}, cuántos individuos hay en cada nivel.
+\end{definicion}
+
+\begin{propiedad}{La pirámide de energía nunca se invierte}
+Cada nivel recibe solo una parte de la energía del nivel de abajo, y la energía no se crea. Por eso en la pirámide de energía
+cada piso es más angosto que el anterior. Las de números y de biomasa, en cambio, sí pueden invertirse.
+\end{propiedad}
+
+\begin{ejemplo}{Una pirámide al revés}
+En un guayacán viven unas $4\,000$ orugas que comen sus hojas, y $60$ pájaros que se alimentan de esas orugas. Dibuje la forma de
+la pirámide de números y la de energía.
+
+\solucion Números: $1$ árbol, $4\,000$ orugas, $60$ pájaros. La base es angosta, el centro muy ancho y la cima angosta
+(figura 5.1.4). Pero un árbol grande guarda muchísima más energía que todas las orugas juntas, y las orugas mucha más que los
+pájaros: la pirámide de energía es la normal. El número de individuos no dice cuánta energía tienen, porque un árbol y una oruga
+no pesan lo mismo. \fin
+\end{ejemplo}
+
+La pirámide de biomasa también puede invertirse. En el mar, en un instante dado, la masa del fitoplancton puede ser menor que la
+del zooplancton que lo come. Se explica porque el fitoplancton se reproduce muy rápido: se come y se renueva muchas veces al año,
+así que produce mucha energía aunque en cada momento haya poca masa.
+
+\tema{Lo que no se degrada se acumula} Hay sustancias que los seres vivos absorben pero no pueden descomponer ni expulsar, como
+el mercurio o algunos plaguicidas. Esas sustancias se comportan al revés que la energía.
+
+\begin{definicion}{Bioacumulación y biomagnificación}
+La \textbf{bioacumulación} es el aumento de la concentración de una sustancia dentro de un organismo a lo largo de su vida,
+porque la absorbe más rápido de lo que la elimina. La \textbf{biomagnificación} es el aumento de esa concentración de un nivel
+trófico al siguiente: cada depredador come durante su vida muchas presas y guarda lo que ellas habían acumulado.
+\end{definicion}
+
+\begin{ejemplo}{Mercurio en una ciénaga}
+En algunas regiones de Colombia la minería ilegal de oro usa mercurio, que llega a ríos y ciénagas. Un estudio midió (datos
+ilustrativos, en partes por millón):
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & Agua & Fitoplancton & Bocachico & Bagre \\ \midrule
+Mercurio (ppm) & $0.00001$ & $0.005$ & $0.05$ & $0.6$ \\ \bottomrule
+\end{tabular}\end{center}
+El bocachico come algas y restos, y el bagre come bocachicos. (a) ¿Cuántas veces más concentrado está el mercurio en el bagre
+que en el fitoplancton? (b) ¿Por qué es más peligroso para una persona comer bagre que bocachico?
+
+\solucion (a) $\frac{0.6}{0.005} = 120$ veces. (b) El bagre está un nivel más arriba: come muchos bocachicos y conserva el
+mercurio de todos; su carne tiene $\frac{0.6}{0.05} = 12$ veces más mercurio. Quien come bagre a menudo se pone en un nivel aún
+más alto de la cadena. Observe el contraste: la energía \emph{disminuye} hacia arriba y la concentración de lo que no se degrada
+\emph{aumenta}. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de cadenas y redes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Encuentre los productores: los que hacen fotosíntesis (o quimiosíntesis).
+  \item Dibuje las flechas desde el que es comido hacia el que come.
+  \item Nivel de un organismo $=$ número de flechas desde el productor $+\,1$. Si está en varias cadenas, tiene varios niveles.
+  \item Energía: subir un nivel es multiplicar por la eficiencia ($0.1$ si no se dice otra); bajar, dividir entre ella.
+  \item Si cambia un eslabón, mire primero sus presas y sus depredadores (efecto directo); después, el resto de la red.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La flecha no se lee «come a», sino «es comido por» o «pasa la energía a». Dibujarla al revés es el error más común.
+  \item La energía recorre la cadena en un solo sentido y sale como calor: no se recicla. La materia, en cambio, sí da vueltas
+    gracias a los descomponedores (sección 5.2).
+  \item Las cadenas casi nunca pasan de cuatro o cinco niveles: con el $10\,\%$ por paso, al quinto nivel llega apenas el
+    $0.01\,\%$ de la energía de los productores, y no alcanza para sostener una población.
+  \item Comer más abajo en la cadena alimenta a más gente con la misma tierra: una cosecha que se come directamente rinde unas
+    diez veces más energía que la carne de los animales engordados con ella.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un bosque, un solo árbol alimenta a $3\,000$ insectos, que a su vez son el alimento de $25$ aves. ¿Cuál afirmación es correcta?
+\par\vspace{2mm}
+\opc{A}{La pirámide de números puede quedar más angosta en la base, pero la de energía siempre es más ancha abajo.}
+\opc{B}{Las aves reciben más energía que los insectos porque cada ave es más grande que un insecto.}
+\opc{C}{Como hay más insectos que árboles, los insectos tienen más energía que el árbol.}
+\opc{D}{La energía que no pasa a las aves regresa al árbol para usarse de nuevo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Un árbol contra $3\,000$ insectos invierte la base de la pirámide de números; la de
+  energía no se invierte, porque cada nivel recibe solo parte de la del anterior.}
+\trampa{zcoral}{\textbf{B}: el tamaño de un individuo no importa; todas las aves juntas reciben solo una fracción de la energía de
+  todos los insectos.}
+\trampa{zcoral}{\textbf{C} confunde número de individuos con energía. Un árbol guarda mucha más energía que los insectos que lo
+  comen.}
+\trampa{zcoral}{\textbf{D}: la energía perdida sale como calor y no vuelve; lo que se recicla es la materia.}
+\end{asiexamen}
+
+\par\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use esta red de un río amazónico (datos simplificados): las algas son los productores; los
+insectos acuáticos comen algas; el bocachico come algas; la sardina come insectos acuáticos; el pirarucú y el delfín rosado comen
+sardinas y bocachicos.}
+\begin{probs}
+  \item ¿Cuáles son los consumidores primarios? \res{Los insectos acuáticos y el bocachico.}
+  \item ¿Qué nivel trófico ocupa la sardina? \res{El nivel 3: es consumidora secundaria.}
+  \item ¿En qué niveles está el pirarucú? \res{En el nivel 3 cuando come bocachicos y en el 4 cuando come sardinas.}
+  \item ¿Cuántas cadenas tróficas tiene la red? \res{Cuatro: algas, insectos, sardina y pirarucú; algas, insectos, sardina y delfín; algas, bocachico y pirarucú; algas, bocachico y delfín.}
+  \item ¿Qué especies compiten por el mismo alimento? \res{El pirarucú y el delfín rosado (sardinas y bocachicos); también los insectos y el bocachico (algas).}
+  \item Si la pesca reduce mucho al pirarucú, ¿qué les pasa primero a las sardinas y a los bocachicos? ¿Y después al delfín? \res{Aumentan, porque pierden un depredador; con más presas, el delfín rosado puede aumentar después.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use la regla del 10\,\% salvo que se diga otra eficiencia.}
+\begin{probs}
+  \item Los productores guardan $45\,000$~kJ por metro cuadrado al año. ¿Cuánta energía llega a los consumidores secundarios? \res{$45\,000 \cdot 0.1 \cdot 0.1 = 450$~kJ.}
+  \item A los consumidores terciarios llegan $8$~kJ. ¿Cuánta energía guardaron los productores? \res{$8 \cdot 10^3 = 8\,000$~kJ.}
+  \item Los consumidores primarios tienen $3\,000$~kJ y los secundarios $240$~kJ. ¿Cuál es la eficiencia de ese paso? \res{$\frac{240}{3\,000} = 0.08 = 8\,\%$.}
+  \item ¿Qué porcentaje de la energía de los productores llega al nivel trófico~4? \res{$0.1^3 = 0.001 = 0.1\,\%$.}
+  \item Los productores guardan $600\,000$~kJ. La eficiencia es del $12\,\%$ hacia los primarios y del $9\,\%$ hacia los secundarios. ¿Cuánto llega a los secundarios? \res{$600\,000 \cdot 0.12 \cdot 0.09 = 6\,480$~kJ.}
+  \item ¿Cuántas veces más energía tienen los productores que los consumidores terciarios? \res{$10^3 = 1\,000$ veces.}
+\end{probs}
+\grupo{En los problemas 13 a 16 piense en la forma de las pirámides.}
+\begin{probs}
+  \item Un guayabo tiene $2\,500$ orugas y $40$ pájaros que se las comen. ¿Qué forma tiene la pirámide de números? \res{Base angosta (un árbol), centro ancho (las orugas) y cima angosta (los pájaros).}
+  \item ¿Y la pirámide de energía de ese mismo guayabo? \res{La normal: la base, el árbol, guarda la mayor energía, y cada nivel tiene menos.}
+  \item En un lago, el fitoplancton tiene $5$~g/m$^2$ de biomasa y el zooplancton $18$~g/m$^2$. ¿Cómo puede ser? \res{El fitoplancton se renueva muy rápido: en cada momento hay poca masa, pero se reproduce tantas veces que produce más energía de la que guarda el zooplancton.}
+  \item ¿Puede un nivel de la pirámide de energía ser más ancho que el de abajo? Explique. \res{No: cada nivel solo recibe parte de la energía del de abajo y la energía no se crea.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una larva come hojas con $800$~J; $450$~J salen en las heces y $270$~J se gastan en la respiración. ¿Cuánta energía queda para crecer? ¿Qué porcentaje de lo comido es? \res{$800 - 450 - 270 = 80$~J: el $10\,\%$.}
+  \item Un plaguicida tiene $0.00005$~ppm en el agua, $0.5$~ppm en los peces pequeños y $25$~ppm en las aves que comen esos peces. ¿Cuántas veces más concentrado está en las aves que en los peces? ¿Y que en el agua? \res{$25 \div 0.5 = 50$ veces; $25 \div 0.00005 = 500\,000$ veces.}
+  \item Una cosecha de maíz tiene $4.0 \times 10^{7}$~kJ. Una persona necesita unos $1.0 \times 10^{4}$~kJ al día. ¿Cuántos días de alimento da si se come el maíz? ¿Y si se usa para engordar pollos (eficiencia $10\,\%$) y se comen los pollos? \res{$4\,000$ días de alimento para una persona; con pollos, unos $400$.}
+  \item Explique por qué un jaguar necesita un territorio mucho más grande que un chigüiro. \res{Está más arriba en la cadena: le llega muy poca energía por hectárea, así que necesita las presas de un área grande.}
+  \item En un páramo, las comadrejas comen ratones que se alimentan de semillas de pastos. Si desaparecen las comadrejas, ¿qué pasa primero con los ratones y después con las semillas? \res{Los ratones aumentan; después se comen más semillas, que disminuyen.}
+  \item Si cada jaguar necesita las presas de unos $25$~km$^2$ de selva, ¿cuántos jaguares puede sostener una reserva de $600$~km$^2$? \res{$600 \div 25 = 24$ jaguares.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En una cadena los productores guardan $30\,000$~kJ y al último nivel llegan $30$~kJ. Si en cada paso pasa el $10\,\%$, el último organismo es
+    \abcd{consumidor primario}{consumidor secundario}{consumidor terciario}{descomponedor}
+    \res{C. $30\,000 \to 3\,000 \to 300 \to 30$: tres pasos, nivel~4.}
+  \item La energía no se recicla en un ecosistema porque
+    \abcd{los productores la destruyen}{en cada paso gran parte se vuelve calor, que los productores no pueden usar}{los descomponedores la guardan para siempre}{solo los animales la usan}
+    \res{B. El calor se dispersa en el ambiente y no sirve para la fotosíntesis.}
+  \item En un mar, la biomasa del fitoplancton es menor que la del zooplancton. Esto se explica porque
+    \abcd{el zooplancton hace fotosíntesis}{la energía aumenta hacia arriba}{el fitoplancton se reproduce y se renueva muy rápido}{el zooplancton no come fitoplancton}
+    \res{C. Se come y se renueva muchas veces: poca masa en cada momento, mucha producción.}
+  \item Una persona come arroz y también un pescado que come sardinas, que comen zooplancton, que come fitoplancton. La persona es
+    \abcd{solo consumidora primaria}{consumidora primaria y cuaternaria}{productora y consumidora}{solo consumidora secundaria}
+    \res{B. Con el arroz está en el nivel 2; con el pescado, en el nivel 5.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no existen ecosistemas con diez niveles tróficos? \res{Con el $10\,\%$ por paso, al décimo nivel llegaría $0.1^9$, una milmillonésima de la energía de los productores: no alcanza para sostener a nadie.}
+  \item Si desaparecieran todos los descomponedores de un bosque, ¿qué pasaría al cabo de unos años? \res{Se acumularían hojas y cadáveres, los nutrientes no volverían al suelo y las plantas dejarían de crecer por falta de ellos.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Ciclos de la materia}
+\begin{entrada}
+\begin{repaso}
+  \item La energía entra con la luz y sale como calor (sección 5.1).
+  \item Productores, consumidores y descomponedores (sección 5.1).
+  \item Fórmulas químicas: CO$_2$ es dióxido de carbono; H$_2$O, agua; O$_2$, oxígeno; N$_2$, nitrógeno.
+  \item Masas molares: C $= 12$, H $= 1$, O $= 16$, N $= 14$ gramos por mol.
+\end{repaso}
+\introduccion La Tierra recibe energía del Sol todos los días, pero casi no recibe materia del espacio: los átomos que hay hoy son,
+en la práctica, los mismos de hace millones de años. Y sin embargo los seres vivos llevan todo ese tiempo construyendo cuerpos
+nuevos. Si nadie trae átomos de afuera,
+\begin{center}\itshape ¿de dónde sale la materia de cada ser vivo nuevo, y adónde va cuando muere?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.2 de Ciencias Naturales. En la app sigues el agua, el carbono y el nitrógeno y lees montajes con indicador; el
+libro añade las ecuaciones, las cuentas de masa, el balance de una cuenca y cómo leer un experimento.}
+
+\tema{La materia da vueltas} En la sección 5.1 se vio que la energía recorre el ecosistema en un solo sentido. La materia no: los
+mismos átomos pasan del aire a una planta, de la planta a un animal, del animal al suelo y del suelo otra vez al aire o al agua.
+
+\begin{definicion}{Ciclo biogeoquímico y reservorio}
+Un \textbf{ciclo biogeoquímico} es el camino que recorre un elemento químico (o el agua) entre los seres vivos ---la parte
+\emph{bio}--- y el aire, el agua y las rocas ---la parte \emph{geo}---. Cada lugar donde el elemento se queda un tiempo es un
+\textbf{reservorio} (o depósito): la atmósfera, los océanos, el suelo, los seres vivos, las rocas.
+\end{definicion}
+
+\begin{propiedad}{Conservación de la materia}
+En los procesos químicos y biológicos la materia no se crea ni se destruye: los átomos se reorganizan. La masa total que entra en
+un proceso es igual a la masa total que sale, aunque cambie de forma (de sólido a gas, de azúcar a dióxido de carbono).
+\end{propiedad}
+
+Esta ley, que formuló Antoine Lavoisier en el siglo XVIII, es la llave de los ciclos: si una masa «desaparece», hay que preguntar
+a qué reservorio se fue.
+
+\begin{ejemplo}{El sauce de Van Helmont}
+En la primera mitad del siglo XVII, el médico flamenco Jan Baptista van Helmont sembró un sauce de unos $2.3$~kg en una maceta con unos $91$~kg de tierra
+seca, y durante cinco años solo le echó agua de lluvia. Al final el sauce pesaba unos $77$~kg y la tierra, secada otra vez, había
+perdido apenas unos $57$~g. Van Helmont concluyó que el árbol estaba hecho de agua. ¿Qué indican sus datos y qué le faltó tener en
+cuenta?
+
+\solucion El árbol ganó $77 - 2.3 \approx 75$~kg, y de la tierra salieron solo $0.057$~kg: menos de una milésima parte. Los datos
+descartan bien la idea de que la planta «se come la tierra». Pero la conclusión fue incompleta: buena parte de la masa de un árbol
+vivo es agua, sí, pero casi la mitad de su masa \emph{seca} es carbono, y ese carbono viene del dióxido de carbono del aire, por la
+fotosíntesis. Van Helmont no podía pensar en ello porque en su época nadie sabía que un gas del aire pudiera volverse madera. Un experimento puede tener datos correctos y una conclusión que va más allá de lo que midió. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!20] (0,0) rectangle (16,5); \node[font=\zsf\tiny,text=zazul] at (8,2.5) {mar};
+  \fill[zverde!20] (16,0) -- (24,14) -- (31,8) -- (38,0) -- cycle; \draw[zverde,line width=.4pt] (16,0) -- (24,14) -- (31,8) -- (38,0);
+  \fill[zlinea!60] (14,30) circle (3.2) (18,31) circle (3.8) (22,30) circle (3);
+  \draw[zviol,line width=.55pt,-{Stealth[length=1.4mm]}] (6,6) -- (11,26); \node[font=\zsf\tiny,text=zviol,anchor=east,align=right] at (8,17) {evapo-\\ración};
+  \draw[zviol,line width=.55pt,dashed] (21,26) -- (24,16) (25,26) -- (28,13);
+  \node[font=\zsf\tiny,text=zviol,anchor=west] at (27,24) {lluvia};
+  \draw[zverde,line width=.55pt,-{Stealth[length=1.4mm]}] (31,9) -- (24,26); \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (31,15) {transpira};
+  \draw[zazul,line width=.55pt,-{Stealth[length=1.4mm]}] (22,6) -- (15,3); \node[font=\zsf\tiny,text=zazul,anchor=north] at (24,-.5) {escorrentía};
+  \node[font=\zsf\tiny,text=zgris] at (18,37) {condensación};
+\end{tikzpicture}}{El ciclo del agua: la energía del Sol la sube como vapor y la gravedad la baja como lluvia y como ríos.}
+
+\tema{El ciclo del agua} El agua de los mares, los lagos y el suelo se convierte en vapor por la energía del Sol
+(\textbf{evaporación}); las plantas también sueltan vapor por los poros de sus hojas (\textbf{transpiración}). En el aire frío de
+la altura el vapor forma gotitas: las nubes (\textbf{condensación}). Las gotas caen como lluvia o granizo
+(\textbf{precipitación}). En el suelo, parte del agua corre por la superficie hacia quebradas y ríos (\textbf{escorrentía}) y parte
+se mete en la tierra (\textbf{infiltración}) y alimenta las aguas subterráneas (figura 5.2.1).
+
+Colombia tiene un papel especial en este ciclo. Los páramos funcionan como esponjas: la vegetación atrapa la neblina y el suelo,
+rico en materia orgánica, retiene el agua y la suelta despacio a los ríos. Y la selva amazónica devuelve al aire, por
+transpiración, tanta agua que buena parte de la lluvia que cae tierra adentro vino de árboles que están más al oriente.
+
+\begin{ejemplo}{El balance de agua de una cuenca}
+Sobre una cuenca de $50$~km$^2$ caen $1\,800$~mm de lluvia en un año. El $40\,\%$ vuelve al aire por evaporación y transpiración,
+el $35\,\%$ escurre hacia el río y el resto se infiltra. ¿Cuántos metros cúbicos de agua se infiltran?
+
+\solucion Una lámina de lluvia de $1\,800$~mm es una capa de $1.8$~m de agua sobre toda la cuenca. El área es
+$50~\text{km}^2 = 50 \cdot 10^6~\text{m}^2$, así que el volumen total es
+\[ V = 1.8~\text{m} \cdot 5.0 \times 10^{7}~\text{m}^2 = 9.0 \times 10^{7}~\text{m}^3 . \]
+Se infiltra $100\,\% - 40\,\% - 35\,\% = 25\,\%$: $0.25 \cdot 9.0 \times 10^{7} = 2.25 \times 10^{7}$~m$^3$. Un truco útil:
+$1$~mm de lluvia sobre $1$~m$^2$ es $1$~litro. \fin
+\end{ejemplo}
+
+\tema{El ciclo del carbono} El carbono es el esqueleto de los azúcares, las grasas, las proteínas y el ADN. Su principal
+intercambio con los seres vivos pasa por dos reacciones que son, químicamente, la una el revés de la otra.
+
+\begin{definicion}{Fotosíntesis y respiración}
+En la \textbf{fotosíntesis}, los productores toman dióxido de carbono y agua y, con la energía de la luz, fabrican glucosa y
+liberan oxígeno:
+\begin{equation}
+  6\,\text{CO}_2 + 6\,\text{H}_2\text{O} \xrightarrow{\ \text{luz}\ } \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 .
+\end{equation}
+En la \textbf{respiración celular}, que hacen todos los seres vivos (también las plantas, de día y de noche), la glucosa se
+combina con oxígeno, se libera su energía y se devuelve dióxido de carbono al aire:
+\begin{equation}
+  \text{C}_6\text{H}_{12}\text{O}_6 + 6\,\text{O}_2 \longrightarrow 6\,\text{CO}_2 + 6\,\text{H}_2\text{O} + \text{energía} .
+\end{equation}
+\end{definicion}
+
+Además de la respiración, devuelven carbono al aire la \textbf{descomposición} (que es la respiración de hongos y bacterias) y la
+\textbf{combustión} de leña, carbón, petróleo y gas. Los combustibles fósiles son restos de seres vivos enterrados hace millones
+de años: quemarlos devuelve en décadas el carbono que tardó todo ese tiempo en guardarse. El océano es el otro gran actor: disuelve
+dióxido de carbono del aire y lo guarda en sus aguas y en las conchas de carbonato de calcio de muchos organismos (figura 5.2.2).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+  n/.style={draw=#1,fill=#1!13,rounded corners=2pt,font=\zsf\scriptsize,text=ztinta,minimum height=6mm,inner sep=2pt,align=center},
+  fl/.style={line width=.6pt,-{Stealth[length=1.8mm]}},
+  et/.style={font=\zsf\tiny,fill=white,inner sep=1pt}]
+  \node[n=zazul,minimum width=44mm] (at) at (63,46) {Atmósfera: CO$_2$};
+  \node[n=zverde,minimum width=22mm] (pl) at (18,22) {Plantas\\y algas};
+  \node[n=zambar,minimum width=20mm] (an) at (50,22) {Animales};
+  \node[n=zviol,minimum width=24mm] (su) at (34,0) {Restos y\\descomponedores};
+  \node[n=zgris,minimum width=24mm] (fo) at (80,0) {Combustibles\\fósiles};
+  \node[n=zazul,minimum width=20mm] (oc) at (112,16) {Océano};
+  \draw[fl,zverde] (at.west) to[out=190,in=90] node[et,pos=.55]{fotosíntesis} (pl.north);
+  \draw[fl,zambar] (pl.east) -- node[et,above]{alimento} (an.west);
+  \draw[fl,zcoral] (an.north) to[out=90,in=225] node[et,pos=.4]{respiración} ($(at.south west)+(14,0)$);
+  \draw[fl,zcoral] ($(pl.north east)+(-3,0)$) to[out=70,in=235] node[et,pos=.55]{respiración} ($(at.south west)+(6,0)$);
+  \draw[fl,zviol] (pl.south) -- ++(0,-6) -| ($(su.north)+(-5,0)$);
+  \draw[fl,zviol] (an.south) -- ++(0,-6) -| ($(su.north)+(5,0)$);
+  \node[et,text=zviol] at (34,11) {muerte, heces};
+  \draw[fl,zcoral] (su.north east) to[out=40,in=270] node[et,pos=.75]{descomposición} ($(at.south)+(4,0)$);
+  \draw[fl,zgris] (su.east) -- node[et,below]{millones de años} (fo.west);
+  \draw[fl,zcoral] (fo.north) to[out=90,in=290] node[et,pos=.5]{combustión} ($(at.south)+(14,0)$);
+  \draw[fl,zazul] ($(at.east)+(0,1.5)$) to[out=0,in=80] node[et,pos=.55]{se disuelve} ($(oc.north)+(5,0)$);
+  \draw[fl,zazul] ($(oc.north)+(-4,0)$) to[out=110,in=-20] node[et,pos=.5]{se libera} ($(at.east)+(0,-2)$);
+\end{tikzpicture}}{El ciclo del carbono. Las flechas verdes sacan CO$_2$ del aire; las rojas lo devuelven. La combustión de
+fósiles devuelve en poco tiempo carbono guardado durante millones de años.}
+
+\begin{ejemplo}{Las masas de la fotosíntesis}
+¿Cuántos gramos de dióxido de carbono toma una planta para fabricar $90$~g de glucosa? ¿Cuántos gramos de oxígeno libera?
+
+\solucion Masas molares: CO$_2$, $12 + 2(16) = 44$~g/mol; glucosa C$_6$H$_{12}$O$_6$, $6(12) + 12(1) + 6(16) = 180$~g/mol;
+O$_2$, $32$~g/mol. Según (1), por cada mol de glucosa ($180$~g) se usan $6$ moles de CO$_2$ ($6 \cdot 44 = 264$~g) y se liberan
+$6$ moles de O$_2$ ($6 \cdot 32 = 192$~g). Para $90$~g, que es medio mol de glucosa, todo se divide entre dos:
+\[ \text{CO}_2: \ \tfrac{264}{2} = 132 \text{ g}, \qquad \text{O}_2: \ \tfrac{192}{2} = 96 \text{ g} . \]
+Compruebe la conservación de la materia en (1): entran $264 + 6 \cdot 18 = 372$~g y salen $180 + 192 = 372$~g. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un experimento con una cámara cerrada}
+Un grupo pone una mata de fríjol en una cámara transparente y sellada con un sensor de dióxido de carbono. Hace tres pruebas de
+$60$ minutos, partiendo siempre de $400$~ppm: con la planta a la luz, con la planta en la oscuridad y con la cámara vacía a la luz
+(figura 5.2.3). Al final mide $320$, $440$ y $400$~ppm. (a) ¿Cuál es la variable que se cambia, cuál la que se mide y para qué
+sirve la cámara vacía? (b) ¿Cuánto CO$_2$ fija la planta por fotosíntesis en una hora?
+
+\figmargen{\begin{tikzpicture}[x=5.5mm,y=.25mm]
+  \foreach \v in {320,360,400,440}{\draw[zlinea,line width=.3pt] (0,\v)--(6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.05,\v) {\v};}
+  \draw[ztinta,line width=.4pt] (0,310)--(0,450);
+  \foreach \x in {0,2,4,6}{\node[font=\zsf\tiny,text=zgris] at (\x,302) {\x0};}
+  \draw[zcoral,line width=.8pt] (0,400)--(6,440); \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (6,441) {oscuridad};
+  \draw[zgris,line width=.8pt,dashed] (0,400)--(6,400); \node[font=\zsf\tiny,text=zgris,anchor=south east] at (6,401) {sin planta};
+  \draw[zverde,line width=.8pt] (0,400)--(6,320); \node[font=\zsf\tiny,text=zverde!80!black,anchor=north east] at (6,327) {luz};
+  \node[font=\zsf\tiny,text=zgris] at (3,288) {minutos};
+\end{tikzpicture}}{CO$_2$ en las tres cámaras (ppm). La planta saca CO$_2$ a la luz y lo suelta en la oscuridad.}
+\solucion (a) Se cambia la luz (y la presencia de la planta en el control); se mide la concentración de CO$_2$. La cámara vacía
+es el \textbf{control}: muestra que, sin planta, el CO$_2$ no cambia solo, así que los cambios se deben a la planta.
+(b) En la oscuridad la planta solo respira: suelta $440 - 400 = 40$~ppm por hora. A la luz respira igual, pero además hace
+fotosíntesis, y el resultado neto es que baja $80$~ppm. Entonces la fotosíntesis tomó
+\[ \anotab{baja neta}{80} + \anotab{lo que respiró}{40} = 120 \text{ ppm por hora}. \]
+Este valor se llama \emph{fotosíntesis bruta}; los $80$ que se ven bajar son la \emph{fotosíntesis neta}. \fin
+\end{ejemplo}
+
+\tema{El ciclo del nitrógeno} El nitrógeno forma parte de las proteínas y del ADN. Paradójicamente, es casi el $78\,\%$ del aire y
+aun así muchas veces escasea en el suelo, porque las plantas no pueden usar el nitrógeno gaseoso N$_2$: sus dos átomos están unidos
+con un enlace triple muy difícil de romper. Para entrar en los seres vivos, el nitrógeno necesita la ayuda de bacterias.
+
+\begin{definicion}{Los procesos del ciclo del nitrógeno}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Fijación}: el N$_2$ del aire se convierte en amonio (NH$_4^+$). La hacen bacterias del suelo y, sobre todo, las
+    que viven en nódulos de las raíces de las leguminosas (fríjol, guamo, guandul); también los rayos y la industria de abonos.
+  \item \textbf{Nitrificación}: otras bacterias del suelo convierten el amonio en nitrito (NO$_2^-$) y luego en nitrato (NO$_3^-$).
+  \item \textbf{Asimilación}: las plantas absorben nitrato y amonio por las raíces y fabrican proteínas; los animales las obtienen
+    al comer.
+  \item \textbf{Amonificación}: los descomponedores convierten el nitrógeno de restos y desechos otra vez en amonio.
+  \item \textbf{Desnitrificación}: en suelos sin oxígeno, como los encharcados, ciertas bacterias convierten nitratos en N$_2$, que
+    vuelve al aire.
+\end{itemize}
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,
+  n/.style={draw=#1,fill=#1!13,rounded corners=2pt,font=\zsf\scriptsize,text=ztinta,minimum height=6mm,inner sep=2pt,align=center},
+  fl/.style={line width=.6pt,-{Stealth[length=1.8mm]}},
+  et/.style={font=\zsf\tiny,fill=white,inner sep=1pt,align=center}]
+  \node[n=zazul,minimum width=50mm] (ai) at (63,40) {N$_2$ del aire ($78\,\%$)};
+  \node[n=zambar,minimum width=22mm] (am) at (22,14) {Amonio\\NH$_4^+$};
+  \node[n=zviol,minimum width=22mm] (ni) at (63,0) {Nitrito\\NO$_2^-$};
+  \node[n=zverde,minimum width=22mm] (na) at (104,14) {Nitrato\\NO$_3^-$};
+  \node[n=zverde,minimum width=26mm] (pl) at (63,22) {Plantas y\\animales};
+  \draw[fl,zazul] ($(ai.west)+(0,-1)$) to[out=180,in=90] node[et,pos=.5]{fijación\\(bacterias, rayos)} (am.north);
+  \draw[fl,zviol] (am.south) to[out=-80,in=180] node[et,pos=.45]{nitrificación} (ni.west);
+  \draw[fl,zverde] (ni.east) to[out=0,in=-100] node[et,pos=.55]{nitrificación} (na.south);
+  \draw[fl,zcoral] (na.north) to[out=90,in=0] node[et,pos=.5]{desnitrificación\\(sin oxígeno)} ($(ai.east)+(0,-1)$);
+  \draw[fl,zverde!80!black] (na.west) -- node[et,above]{asimilación} (pl.east);
+  \draw[fl,zambar] (pl.west) -- node[et,above]{amonificación} (am.east);
+\end{tikzpicture}}{El ciclo del nitrógeno. Casi todos los pasos los hacen bacterias; sin ellas el nitrógeno del aire no llegaría a
+los seres vivos.}
+
+\begin{ejemplo}{¿Qué proceso es?}
+Diga qué proceso del ciclo del nitrógeno ocurre en cada caso. (a) En los nódulos de las raíces de un guandul, unas bacterias
+convierten el N$_2$ en amonio. (b) Un arrozal permanece inundado varias semanas y el suelo pierde nitratos, que salen como gas.
+(c) Las bacterias de una pila de estiércol producen amonio. (d) Una mata de plátano absorbe nitratos por las raíces.
+
+\solucion (a) Fijación biológica: por eso las leguminosas enriquecen el suelo. (b) Desnitrificación: el agua estancada deja el
+suelo sin oxígeno, que es la condición que necesitan esas bacterias. (c) Amonificación. (d) Asimilación. Para no confundirlos,
+fíjese en qué forma entra y en qué forma sale el nitrógeno: N$_2$ $\to$ amonio es fijación; amonio $\to$ nitrato es
+nitrificación; nitrato $\to$ N$_2$ es desnitrificación. \fin
+\end{ejemplo}
+
+\tema{Cuando sobran nutrientes} Los abonos llevan nitrógeno y fósforo para que crezcan los cultivos. Pero lo que la lluvia lava de
+los campos, junto con las aguas negras, llega a quebradas, ciénagas y lagos, y allí produce un efecto en cadena.
+
+\begin{definicion}{Eutrofización}
+La \textbf{eutrofización} es el enriquecimiento excesivo de un cuerpo de agua con nutrientes (nitratos y fosfatos). Las algas
+crecen en exceso, enturbian el agua y luego mueren; las bacterias que las descomponen consumen el oxígeno disuelto, y los peces y
+otros animales mueren por falta de él.
+\end{definicion}
+
+\begin{ejemplo}{El oxígeno de una ciénaga}
+En una ciénaga que recibió el agua de un cultivo abonado se midió el oxígeno disuelto a mediodía durante tres semanas:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Día & 0 & 5 & 10 & 15 & 20 \\ \midrule
+Oxígeno disuelto (mg/L) & 8.0 & 9.6 & 6.2 & 2.4 & 1.2 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Por qué el oxígeno sube al principio? (b) ¿Por qué después baja? (c) Si muchos peces necesitan al menos $4$~mg/L, ¿desde
+cuándo están en peligro?
+
+\solucion (a) Los nutrientes hacen crecer las algas y, mientras están vivas, su fotosíntesis añade oxígeno al agua. (b) Las algas
+cubren la superficie, mueren en masa y las bacterias que las descomponen respiran y consumen el oxígeno: de $9.6$ a $1.2$~mg/L
+cae un $\frac{8.4}{9.6} = 87.5\,\%$. (c) Entre los días $10$ y $15$ el oxígeno baja de $4$~mg/L; desde entonces los peces mueren
+o huyen. En ciénagas del Caribe colombiano se han registrado mortandades de peces por falta de oxígeno con este mecanismo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El carbono del aire en números}
+Antes de la Revolución Industrial el aire tenía cerca de $280$~ppm de dióxido de carbono; hoy tiene más de $420$~ppm. ¿En qué
+porcentaje aumentó? ¿Qué proceso del ciclo explica la mayor parte del aumento?
+
+\solucion El cambio porcentual se calcula sobre el valor de antes:
+\[ \frac{420 - 280}{280} \cdot 100\,\% = \frac{140}{280} \cdot 100\,\% = 50\,\% . \]
+La causa principal es la combustión de carbón, petróleo y gas, que saca carbono de un reservorio que estaba quieto (los fósiles) y
+lo pone en la atmósfera; la tala y quema de bosques suma otra parte. Más CO$_2$ en el aire retiene más calor (efecto invernadero)
+y, al disolverse en el mar, lo vuelve más ácido. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un montaje experimental}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique la \textbf{variable independiente}: lo que el investigador cambia a propósito (la luz, el abono).
+  \item Identifique la \textbf{variable dependiente}: lo que se mide (el CO$_2$, la altura, el oxígeno).
+  \item Busque las \textbf{variables controladas}: lo que debe ser igual en todos los montajes (temperatura, agua, tamaño).
+  \item Encuentre el \textbf{control}: el montaje sin el factor que se estudia, para comparar.
+  \item Concluya solo sobre la variable que cambió, y solo dentro de las condiciones que se probaron.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las plantas respiran día y noche; solo a la luz la fotosíntesis supera a la respiración y el balance es tomar CO$_2$.
+  \item El fósforo también tiene ciclo, pero casi no pasa por la atmósfera: sale lentamente de las rocas, pasa al suelo y a los
+    seres vivos y termina en los sedimentos. Por eso suele ser escaso y por eso los fosfatos de los detergentes y abonos causan
+    tanta eutrofización.
+  \item Hoy la industria de abonos fija una cantidad de nitrógeno comparable a la que fijan todos los procesos naturales de los
+    continentes juntos. Parte de ese nitrógeno termina en ríos y mares.
+  \item «La materia desapareció» casi nunca es la respuesta: si una pila de hojas pierde masa, esa masa salió al aire como CO$_2$ y
+    vapor de agua.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Las plantas de un cultivo tienen hojas amarillas por falta de nitrógeno, aunque el aire que las rodea tiene cerca de un $78\,\%$ de
+nitrógeno. La mejor explicación es que
+\par\vspace{2mm}
+\opc{A}{las plantas no pueden usar el N$_2$ del aire: necesitan que bacterias u otros procesos lo conviertan en amonio o nitrato.}
+\opc{B}{el nitrógeno del aire es tóxico para las plantas y por eso lo rechazan.}
+\opc{C}{las plantas toman el nitrógeno solo por las hojas y el viento no lo deja entrar.}
+\opc{D}{el nitrógeno se gasta en cada cosecha y desaparece del ecosistema.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El N$_2$ tiene un enlace triple que las plantas no rompen; la fijación lo pasa a amonio
+  y la nitrificación a nitrato, las formas que absorben las raíces.}
+\trampa{zcoral}{\textbf{B}: el N$_2$ no es tóxico; las plantas lo respiran sin daño, simplemente no lo aprovechan.}
+\trampa{zcoral}{\textbf{C}: las plantas absorben el nitrógeno por las raíces, no por las hojas.}
+\trampa{zcoral}{\textbf{D}: la materia no desaparece; el nitrógeno sale del lote con la cosecha o al aire, pero sigue en el ciclo.}
+\end{asiexamen}
+
+\par\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga qué proceso del ciclo del agua o del nitrógeno ocurre.}
+\begin{probs}
+  \item El agua de un charco desaparece en una tarde soleada. \res{Evaporación.}
+  \item Las hojas de un árbol sueltan vapor de agua por sus poros. \res{Transpiración.}
+  \item Se forman gotas por fuera de un vaso con agua helada. \res{Condensación del vapor del aire.}
+  \item Bacterias de los nódulos de las raíces de un guamo convierten N$_2$ en amonio. \res{Fijación del nitrógeno.}
+  \item Bacterias del suelo convierten amonio en nitrato. \res{Nitrificación.}
+  \item En un suelo encharcado, bacterias convierten nitratos en N$_2$. \res{Desnitrificación.}
+\end{probs}
+\grupo{En los problemas 7 a 12 calcule. Use C $= 12$, O $= 16$ y H $= 1$ g/mol.}
+\begin{probs}
+  \item ¿Cuántos gramos de CO$_2$ se necesitan para fabricar $45$~g de glucosa? \res{$45 \cdot \frac{264}{180} = 66$~g.}
+  \item ¿Cuántos gramos de O$_2$ se liberan al formar $360$~g de glucosa? \res{Dos moles de glucosa: $2 \cdot 192 = 384$~g.}
+  \item El CO$_2$ del aire pasó de unas $315$~ppm en 1958 a unas $420$~ppm. ¿Cuál fue el aumento porcentual? \res{$\frac{105}{315} \approx 33\,\%$.}
+  \item En una cámara cerrada, con luz el CO$_2$ baja $60$~ppm por hora y en oscuridad sube $25$~ppm por hora. ¿Cuál es la fotosíntesis bruta por hora? \res{$60 + 25 = 85$~ppm por hora.}
+  \item Un árbol guarda $24$~kg de carbono en un año. ¿Cuántos kilogramos de CO$_2$ sacó del aire? \res{$24 \cdot \frac{44}{12} = 88$~kg.}
+  \item Un carro emite unos $2.3$~kg de CO$_2$ por litro de gasolina. ¿Cuánto emite en una semana si gasta $40$~L? \res{$92$~kg.}
+\end{probs}
+\grupo{En los problemas 13 a 16 recuerde que $1$~mm de lluvia sobre $1$~m$^2$ equivale a $1$~L.}
+\begin{probs}
+  \item ¿Cuántos litros caen sobre $1$~m$^2$ en un aguacero de $25$~mm? \res{$25$~L.}
+  \item En un día llueven $30$~mm sobre un techo de $80$~m$^2$. ¿Cuántos litros se pueden recoger? \res{$30 \cdot 80 = 2\,400$~L.}
+  \item Una cuenca de $20$~km$^2$ recibe $2\,000$~mm al año y el $45\,\%$ vuelve al aire. ¿Qué volumen es? \res{$2 \cdot 2.0 \times 10^{7} = 4.0 \times 10^{7}$~m$^3$ de lluvia; el $45\,\%$ es $1.8 \times 10^{7}$~m$^3$.}
+  \item Si el $30\,\%$ de la lluvia de esa misma cuenca se infiltra, ¿cuántos metros cúbicos recargan las aguas subterráneas? \res{$0.30 \cdot 4.0 \times 10^{7} = 1.2 \times 10^{7}$~m$^3$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un estanque el oxígeno disuelto pasó de $8.0$ a $2.0$~mg/L dos semanas después de recibir agua con abono. ¿En qué porcentaje bajó? ¿Qué espera para peces que necesitan $4$~mg/L? \res{Bajó un $75\,\%$; esos peces mueren o huyen.}
+  \item Explique las dos maneras en que la quema de un bosque aumenta el CO$_2$ del aire. \res{Suelta de inmediato el carbono guardado en la madera y elimina los árboles que lo sacaban del aire.}
+  \item Un fríjol crece en una maceta con $5.00$~kg de tierra seca. A los dos meses tiene $150$~g de masa seca y la tierra seca pesa $4.99$~kg. ¿De dónde salió la mayor parte de la masa? \res{De la tierra salieron $10$~g; casi todo lo demás es carbono, hidrógeno y oxígeno tomados del CO$_2$ del aire y del agua.}
+  \item ¿Por qué se dice que los páramos son «fábricas de agua»? \res{Su vegetación atrapa la neblina y su suelo retiene la lluvia y la suelta despacio a quebradas y ríos.}
+  \item Proponga un montaje para saber si la temperatura acelera la descomposición de las hojas, con su control. \res{Bolsas con la misma masa de las mismas hojas, en el mismo suelo y con la misma humedad, a temperaturas distintas; se mide la masa perdida al cabo del mismo tiempo.}
+  \item Al disolverse en el mar, el CO$_2$ lo vuelve más ácido. ¿Qué consecuencia tiene para los corales? \res{El agua más ácida dificulta formar el carbonato de calcio de sus esqueletos y puede disolverlo.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un frasco cerrado con agua, una planta acuática y un pez se deja a la luz y el pez vive semanas; otro igual en la oscuridad y el pez muere pronto. Lo explica que
+    \abcd{la luz alimenta al pez}{a la luz la planta produce el oxígeno que el pez consume}{en la oscuridad la planta deja de respirar}{en la oscuridad el pez produce oxígeno}
+    \res{B. En la oscuridad no hay fotosíntesis y la planta también consume oxígeno.}
+  \item Si se tala el bosque de una cuenca, al llover lo más probable es que
+    \abcd{aumente la escorrentía y disminuya la infiltración}{aumente la transpiración}{aumente el agua subterránea}{no cambie nada}
+  \item Un agricultor observa que su suelo pierde nitrógeno cuando permanece encharcado. La explicación es que
+    \abcd{el agua destruye el nitrógeno}{las raíces fijan demasiado nitrógeno}{sin oxígeno, bacterias convierten nitratos en N$_2$ que se va al aire}{los rayos se llevan el nitrógeno}
+    \res{C. Es la desnitrificación.}
+  \item ¿Cuál de estos ciclos casi no tiene parte en la atmósfera?
+    \abcd{El del carbono}{El del nitrógeno}{El del agua}{El del fósforo}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué se dice que la energía fluye por el ecosistema pero la materia circula? \res{La energía entra con la luz y sale como calor sin volver; los átomos pasan una y otra vez por el aire, el suelo y los seres vivos.}
+  \item ¿Es posible que un átomo de carbono de su cuerpo haya estado antes en un frailejón? Explique. \res{Sí: el frailejón lo soltó como CO$_2$ al respirar o descomponerse, otra planta lo fijó y llegó a usted en un alimento.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Relaciones entre especies}
+\begin{entrada}
+\begin{repaso}
+  \item Cadenas y redes tróficas; efecto de mover un eslabón (sección 5.1).
+  \item Porcentajes y cambio porcentual: el cambio se calcula sobre el valor de antes.
+  \item Leer una tabla y una gráfica de línea.
+\end{repaso}
+\introduccion En los cultivos de caña del valle del río Cauca, una larva que perfora los tallos causaba grandes pérdidas. Desde
+hace décadas los ingenios la combaten sin fumigar: crían y sueltan unas avispas diminutas que ponen sus huevos dentro de las larvas
+de la plaga. La avispa no es veneno ni trampa: es otra especie con la que la plaga tiene una relación. Esta sección responde:
+\begin{center}\itshape ¿De qué maneras se afectan las especies que viven juntas, y cómo cambia el número de individuos de cada una?\end{center}
+\end{entrada}
+
+\tema{Especie, población y comunidad} Para hablar de relaciones hay que saber de qué grupo se habla. Los biólogos ordenan la vida
+en niveles, de lo más pequeño a lo más grande.
+\enlaapp{Lección 5.3 de Ciencias Naturales. En la app clasificas relaciones por quién gana y quién pierde y calculas la capacidad
+de carga; aquí se añaden los signos, el crecimiento de una población, los ciclos de depredador y presa y los experimentos
+clásicos.}
+
+\begin{definicion}{Niveles de organización ecológica}
+Un \textbf{individuo} u organismo es un ser vivo. Una \textbf{especie} es un grupo de organismos que pueden reproducirse entre sí y
+tener descendencia fértil. Una \textbf{población} son todos los individuos de una especie que viven en un lugar al mismo tiempo.
+Una \textbf{comunidad} son todas las poblaciones de un lugar. Un \textbf{ecosistema} es la comunidad junto con el medio físico
+(agua, suelo, luz, clima). El \textbf{hábitat} es el lugar donde vive una especie; su \textbf{nicho} es su papel: qué come, cuándo
+y dónde lo hace, quién se la come.
+\end{definicion}
+
+\begin{ejemplo}{En el Parque Nacional Natural Chingaza}
+Clasifique: (a) un oso de anteojos; (b) todos los frailejones de la especie \emph{Espeletia grandiflora} del parque; (c) todas las
+plantas, animales, hongos y microorganismos de la laguna de Chingaza; (d) la laguna con sus seres vivos, el agua, las rocas y el
+clima frío.
+
+\solucion (a) Individuo. (b) Población: una sola especie en un lugar. (c) Comunidad: muchas especies juntas. (d) Ecosistema:
+la comunidad más lo que no está vivo. La palabra que más se confunde es «especie»: designa un \emph{tipo} de ser vivo, no un grupo
+de individuos de un lugar. \fin
+\end{ejemplo}
+
+\tema{Quién gana y quién pierde} Para clasificar la relación entre dos especies se pregunta qué le pasa a cada una por convivir
+con la otra: gana ($+$), pierde ($-$) o no le afecta ($0$).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\a/\b/\t/\c in {0/$-$/$-$/competencia/zambar,7/$0$/$-$/amensalismo/zgris,14/$+$/$-$/depredación y\\parasitismo/zcoral,21/$+$/$0$/comensalismo/zazul,28/$+$/$+$/mutualismo/zverde}{%
+    \fill[\c!14] (0,\y) rectangle (40,\y+6); \draw[\c,line width=.4pt] (0,\y) rectangle (40,\y+6);
+    \node[font=\zsf\scriptsize\bfseries,text=\c!80!black] at (4,\y+3) {\a};
+    \node[font=\zsf\scriptsize\bfseries,text=\c!80!black] at (10,\y+3) {\b};
+    \node[font=\zsf\tiny,text=ztinta,anchor=west,align=left] at (15,\y+3) {\t};}
+  \node[font=\zsf\tiny,text=zgris] at (4,37) {A}; \node[font=\zsf\tiny,text=zgris] at (10,37) {B};
+\end{tikzpicture}}{Las relaciones según lo que le pasa a cada especie: $+$ gana, $-$ pierde, $0$ no le afecta.}
+
+\begin{definicion}{Relaciones entre especies}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Mutualismo} ($+/+$): las dos ganan.
+  \item \textbf{Comensalismo} ($+/0$): una gana y a la otra no le afecta.
+  \item \textbf{Depredación} ($+/-$): una caza y mata a la otra para comérsela. La \emph{herbivoría} es parecida: un animal come
+    partes de una planta.
+  \item \textbf{Parasitismo} ($+/-$): una vive a costa de la otra, su hospedero, y lo debilita, casi siempre sin matarlo pronto.
+  \item \textbf{Competencia} ($-/-$): las dos pierden porque usan el mismo recurso escaso (alimento, luz, espacio).
+  \item \textbf{Amensalismo} ($0/-$): una perjudica a la otra sin ganar ni perder nada.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Cinco relaciones colombianas}
+Clasifique: (a) las hormigas arrieras cortan hojas, las llevan al hormiguero y sobre ellas cultivan un hongo del que se alimentan;
+el hongo recibe alimento y cuidado; (b) la garcita del ganado sigue a las vacas y atrapa los insectos que ellas espantan al
+caminar; (c) la larva del nuche crece bajo la piel de una vaca y le abre una herida; (d) un jaguar caza un chigüiro; (e) dos
+especies de árboles jóvenes crecen juntas y se hacen sombra.
+
+\solucion (a) Mutualismo ($+/+$): ninguna de las dos sobrevive sin la otra (mutualismo obligado). (b) Comensalismo ($+/0$): la
+garcita gana comida; a la vaca no le pasa nada. (c) Parasitismo ($+/-$): la larva se alimenta del hospedero y lo daña sin matarlo.
+(d) Depredación ($+/-$): el chigüiro muere. (e) Competencia ($-/-$): cada árbol recibe menos luz que si estuviera solo. La
+pregunta clave no es «¿se llevan bien?», sino «¿qué gana o pierde cada uno?». \fin
+\end{ejemplo}
+
+\tema{Cómo cambia una población} El número de individuos de una población cambia por cuatro razones: los que nacen y los que llegan
+la aumentan; los que mueren y los que se van la disminuyen.
+
+\begin{propiedad}{Cambio de una población}
+Si en un periodo hay $B$ nacimientos, $D$ muertes, $I$ inmigrantes y $E$ emigrantes, la población pasa de $N$ a
+\begin{equation}
+  N_{\text{nueva}} = N + B - D + I - E .
+\end{equation}
+La \textbf{densidad} de la población es el número de individuos por unidad de área (o de volumen): $\text{densidad} = N \div \text{área}$.
+\end{propiedad}
+
+\begin{ejemplo}{Los chigüiros de un hato}
+Un hato de los Llanos tiene $240$ chigüiros en $60$~hectáreas. En un año nacen $90$, mueren $50$, llegan $10$ de una finca vecina y
+se van $20$. (a) ¿Cuántos hay al final del año? (b) ¿Cuál era la densidad al principio y cuál al final? (c) ¿Cuál fue el cambio
+porcentual?
+
+\solucion (a) Por (1): $N = 240 + 90 - 50 + 10 - 20 = 270$ chigüiros. (b) Al principio $240 \div 60 = 4$ por hectárea; al final
+$270 \div 60 = 4.5$ por hectárea. (c) $\frac{270 - 240}{240} = \frac{30}{240} = 12.5\,\%$ de aumento. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=3.4mm,y=.085mm]
+  \foreach \v in {0,100,200,300,400}{\draw[zlinea,line width=.3pt] (0,\v)--(10.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \draw[zcoral,line width=.6pt,dashed] (0,360)--(10.5,360); \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (0,362) {$K \approx 360$};
+  \draw[zazul,line width=.9pt] plot coordinates {(0,20) (1,32) (2,52) (3,84) (4,130) (5,190) (6,250) (7,300) (8,335) (9,352) (10,360)};
+  \foreach \x/\y in {0/20,1/32,2/52,3/84,4/130,5/190,6/250,7/300,8/335,9/352,10/360}{\fill[zazul] (\x,\y) circle (.7pt);}
+  \foreach \x in {0,2,4,6,8,10}{\node[font=\zsf\tiny,text=zgris] at (\x,-28) {\x};}
+  \node[font=\zsf\tiny,text=zgris] at (5.2,-62) {años};
+\end{tikzpicture}}{Crecimiento logístico: rápido al principio, más lento al acercarse a la capacidad de carga $K$.}
+
+\tema{El límite: la capacidad de carga} Con alimento y espacio de sobra, una población crece cada vez más rápido: cada año los
+nuevos individuos también se reproducen (\emph{crecimiento exponencial}). Pero ningún lugar tiene recursos infinitos. Al aumentar
+la población escasean el alimento, el agua y los refugios, aumentan las muertes y las enfermedades, y el crecimiento se frena.
+
+\begin{definicion}{Capacidad de carga y crecimiento logístico}
+La \textbf{capacidad de carga} $K$ de un ambiente es el número máximo de individuos de una especie que ese ambiente puede sostener
+de manera duradera. Una población que llega a un ambiente nuevo suele seguir un \textbf{crecimiento logístico}: crece despacio al
+principio, rápido en la mitad y cada vez más lento al acercarse a $K$, donde se estabiliza. La curva tiene forma de S.
+\end{definicion}
+
+\begin{ejemplo}{Venados en una isla}
+En una isla sin depredadores se soltaron $20$ venados. Los conteos de los diez años siguientes fueron $32$, $52$, $84$, $130$, $190$,
+$250$, $300$, $335$, $352$ y $360$ (figura 5.3.2). (a) Estime la capacidad de carga. (b) ¿En qué años creció más la población? (c)
+¿Qué pasaría si un año llegaran a haber $450$ venados?
+
+\solucion (a) La población se estabiliza cerca de $K \approx 360$ venados. (b) Los aumentos anuales son $12, 20, 32, 46, 60, 60,
+50, 35, 17$ y $8$: el crecimiento es máximo, $60$ por año, entre los años $4$ y $6$, cuando la población está alrededor de
+$\frac{360}{2} = 180$. Lejos de $K$ hay pocos que se reproducen; cerca de $K$ faltan recursos. (c) Con $450$ se superaría la
+capacidad de carga: se acabaría el pasto, aumentarían las muertes y la población bajaría. Si el pasto queda muy dañado, $K$ misma
+puede disminuir. \fin
+\end{ejemplo}
+
+\tema{Suben y bajan} Un depredador y su presa forman un sistema que se regula solo. Cuando hay muchas presas, los depredadores
+comen bien y se reproducen; al aumentar los depredadores, las presas disminuyen; con pocas presas, los depredadores pasan hambre y
+disminuyen; y con pocos depredadores, las presas se recuperan. El resultado son ciclos en los que el depredador \emph{sigue} a la
+presa con un retraso.
+
+\figura{\begin{tikzpicture}[x=11mm,y=1mm]
+  \foreach \v in {0,5,10,15,20}{\draw[zlinea,line width=.3pt] (.6,\v*1.6)--(10.4,\v*1.6); \node[font=\zsf\tiny,text=zazul,anchor=east] at (.55,\v*1.6) {\v};}
+  \foreach \v in {0,2,4,6,8,10}{\node[font=\zsf\tiny,text=zcoral,anchor=west] at (10.45,\v*3.2) {\v};}
+  \draw[zazul,line width=.9pt] plot coordinates {(1,3.2) (2,9.6) (3,22.4) (4,28.8) (5,14.4) (6,4.8) (7,6.4) (8,16) (9,25.6) (10,19.2)};
+  \draw[zcoral,line width=.9pt,dashed] plot coordinates {(1,3.2) (2,3.2) (3,9.6) (4,22.4) (5,28.8) (6,16) (7,6.4) (8,6.4) (9,12.8) (10,25.6)};
+  \foreach \x in {1,...,10}{\node[font=\zsf\tiny,text=zgris] at (\x,-3) {\x};}
+  \node[font=\zsf\tiny,text=zgris] at (5.5,-7) {semana};
+  \node[font=\zsf\tiny,text=zazul,anchor=south,align=center] at (1.6,33) {pulgones (miles)};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south,align=center] at (9.6,33) {mariquitas (cientos)};
+\end{tikzpicture}}{Pulgones y mariquitas en un invernadero de rosas. Los máximos de las mariquitas llegan una semana después de los
+de los pulgones.}
+
+\begin{ejemplo}{Pulgones y mariquitas}
+En un invernadero de rosas de la Sabana de Bogotá se usan mariquitas para controlar los pulgones. Los conteos semanales están en la
+figura 5.3.3: pulgones (en miles) $2, 6, 14, 18, 9, 3, 4, 10, 16, 12$; mariquitas (en cientos) $1, 1, 3, 7, 9, 5, 2, 2, 4, 8$.
+(a) ¿En qué semanas hay máximos de cada especie? (b) ¿Qué retraso hay? (c) Explique la caída de los pulgones entre las semanas
+$4$ y $6$.
+
+\solucion (a) Los pulgones tienen máximos en las semanas $4$ ($18$ mil) y $9$ ($16$ mil); las mariquitas, en la semana $5$
+($900$) y siguen subiendo en la $10$. (b) Las mariquitas siguen a los pulgones con una semana de retraso. (c) En la semana $4$ hay
+muchos pulgones y las mariquitas, bien alimentadas, se multiplican; en las semanas $5$ y $6$ hay tantas mariquitas que los pulgones
+caen de $18$ mil a $3$ mil. Después, con poca comida, las mariquitas también bajan. Esto es \emph{control biológico}: usar una
+relación de depredación en lugar de un insecticida. \fin
+\end{ejemplo}
+
+\tema{La competencia y el nicho} Cuando dos especies usan el mismo recurso escaso, cada una crece menos que si estuviera sola. Si
+la coincidencia es total, una termina por desplazar a la otra.
+
+\begin{propiedad}{Principio de exclusión competitiva}
+Dos especies que ocupan exactamente el mismo nicho no pueden convivir de manera indefinida en el mismo lugar: la que aprovecha mejor
+el recurso desplaza a la otra. Pueden convivir si se reparten el recurso, es decir, si sus nichos son distintos.
+\end{propiedad}
+
+\begin{ejemplo}{Un experimento con paramecios}
+En la década de 1930, el biólogo ruso Georgy Gause cultivó dos especies de paramecio, organismos de una sola célula, con el mismo
+alimento: bacterias. Un experimento al estilo del suyo dio estos resultados (individuos por mililitro, a los $16$ días):
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Especie A & Especie B \\ \midrule
+Cada una sola & 400 & 160 \\
+Las dos juntas & 380 & 0 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Para qué sirven los cultivos de cada especie sola? (b) ¿Qué relación muestran los datos y qué concluyen?
+
+\solucion (a) Son los controles: dicen cuánto crece cada especie sin la otra, con el mismo alimento y la misma temperatura.
+(b) Juntas, las dos crecen menos que solas: A baja un poco ($400 \to 380$) y B desaparece. Es competencia, con exclusión
+competitiva: A aprovecha mejor las bacterias. La conclusión vale para estas condiciones; en otro montaje en que B tuviera un
+refugio o un alimento propio, podrían convivir. \fin
+\end{ejemplo}
+
+En la naturaleza la exclusión total es rara porque las especies se reparten los recursos: dos aves que comen insectos del mismo
+árbol pueden buscarlos una en la copa y otra en el tronco, o una de día y otra al anochecer.
+
+\tema{Especies clave e invasoras} Algunas especies sostienen a muchas otras, y su pérdida cambia toda la comunidad. Otras llegan de
+afuera y la desordenan.
+
+\begin{ejemplo}{Quitar una estrella de mar}
+En los años sesenta, el ecólogo Robert Paine retiró durante varios años todas las estrellas de mar de un tramo de costa rocosa del
+Pacífico, en Estados Unidos, y lo comparó con un tramo vecino donde no tocó nada. La estrella comía sobre todo mejillones. En el
+tramo sin estrellas, el número de especies que vivían en las rocas bajó de $15$ a $8$. ¿Cómo se explica que quitar un depredador
+\emph{reduzca} la diversidad?
+
+\solucion Sin su depredador, los mejillones ---que ganan la competencia por el espacio en la roca--- se extendieron y cubrieron
+la superficie, y desplazaron a las algas, los caracoles y los otros animales que necesitaban ese espacio. La estrella, al comerse a
+los mejillones, mantenía espacio libre para los demás. Una especie así, cuyo efecto es mucho mayor que su abundancia, se llama
+\textbf{especie clave}. El tramo vecino sin tocar fue el control. \fin
+\end{ejemplo}
+
+Una \textbf{especie invasora} es una especie traída de otra región que se reproduce sin control y daña a las nativas. Suele tener
+reproducción rápida, comer de todo y, sobre todo, no tener en el lugar nuevo los depredadores ni las enfermedades que la frenaban
+en su lugar de origen. En el Caribe colombiano, el pez león, originario del Indo-Pacífico, devora peces juveniles de los arrecifes;
+en tierra firme, el caracol gigante africano se ha extendido por muchos municipios.
+
+\begin{procedimiento}{Cómo resolver una pregunta de relaciones y poblaciones}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Ponga un signo a cada especie ($+$, $-$ o $0$) y nombre la relación con los dos signos.
+  \item Si hay datos, compare cada especie \emph{sola} y \emph{acompañada}: si las dos bajan, compiten; si las dos suben, son
+    mutualistas; si una sube y la otra baja, una vive a costa de la otra.
+  \item En los ciclos de depredador y presa, el máximo del depredador va \emph{después} del de la presa.
+  \item Si una población pasa la capacidad de carga, espere que baje, no que siga creciendo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Al parásito le conviene que su hospedero viva: si lo mata pronto, pierde su casa y su comida. Por eso el parasitismo
+    suele debilitar más que matar.
+  \item Una misma pareja de especies puede cambiar de relación según las condiciones. Lo que define la relación es el efecto
+    sobre cada especie, no el aspecto.
+  \item Quitar depredadores «para proteger a las presas» puede perjudicarlas: sin control, superan la capacidad de carga,
+    acaban su alimento y su población se desploma.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En la cuenca del río Magdalena vive una población de hipopótamos que desciende de unos pocos animales traídos a una hacienda en la
+década de 1980. Allí no tienen depredadores naturales, comen pasto en abundancia y su número ha crecido mucho. ¿Cuál afirmación es
+más razonable?
+\par\vspace{2mm}
+\opc{A}{Su población crecerá sin ningún límite, porque no hay depredadores.}
+\opc{B}{Su crecimiento solo lo frenarán los recursos y el espacio, y pueden desplazar a especies nativas que usan los mismos recursos.}
+\opc{C}{Como son herbívoros, no afectan a ninguna otra especie del río.}
+\opc{D}{Al faltarles depredadores, se volverán carnívoros para regular su número.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Sin depredadores, el límite lo pone la capacidad de carga; mientras tanto compiten con
+  especies nativas por el espacio y el alimento, y alteran el agua con sus desechos.}
+\trampa{zcoral}{\textbf{A}: ninguna población crece sin límite; el alimento y el espacio son finitos.}
+\trampa{zcoral}{\textbf{C}: un herbívoro grande y abundante compite con otros y cambia el ecosistema.}
+\trampa{zcoral}{\textbf{D}: una especie no cambia su dieta «para regularse»; esa idea no tiene base.}
+\end{asiexamen}
+
+\par\Needspace{60mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 diga si se trata de un individuo, una población, una comunidad o un ecosistema.}
+\begin{probs}
+  \item Todas las babillas de la ciénaga de Ayapel. \res{Población.}
+  \item Todos los seres vivos de un humedal de Bogotá. \res{Comunidad.}
+  \item El humedal con sus seres vivos, el agua, el suelo y el clima. \res{Ecosistema.}
+  \item Un cóndor de los Andes. \res{Individuo.}
+\end{probs}
+\grupo{En los problemas 5 a 10 clasifique la relación y ponga sus signos.}
+\begin{probs}
+  \item Unas hormigas viven en las espinas huecas de una acacia, comen su néctar y la defienden de los herbívoros. \res{Mutualismo ($+/+$).}
+  \item Una tenia vive en el intestino de una persona. \res{Parasitismo ($+/-$).}
+  \item Una rémora viaja pegada a un tiburón y come sus sobras; al tiburón no le afecta. \res{Comensalismo ($+/0$).}
+  \item Dos especies de pasto crecen juntas y se disputan el agua del suelo. \res{Competencia ($-/-$).}
+  \item Una lechuza caza ratones. \res{Depredación ($+/-$).}
+  \item Un hongo suelta una sustancia que impide crecer a las bacterias vecinas, sin ganar nada con ello. \res{Amensalismo ($0/-$).}
+\end{probs}
+\grupo{En los problemas 11 a 16 calcule o estime.}
+\begin{probs}
+  \item En $3$~ha de páramo se cuentan $1\,200$ frailejones. ¿Cuál es la densidad? \res{$400$ frailejones por hectárea.}
+  \item Una población de $500$ tiene en un año $120$ nacimientos, $80$ muertes, $15$ inmigrantes y $25$ emigrantes. ¿Cuántos quedan? \res{$500 + 120 - 80 + 15 - 25 = 530$.}
+  \item Unas bacterias se duplican cada $20$ minutos. Si hay $100$, ¿cuántas habrá en $2$ horas, con recursos de sobra? \res{Seis duplicaciones: $100 \cdot 2^6 = 6\,400$.}
+  \item Si la capacidad de carga es $K = 800$, ¿con cuántos individuos crece más rápido una población logística? \res{Cerca de la mitad de $K$: unos $400$.}
+  \item Una población pasa de $2\,000$ a $2\,300$ individuos en un año. ¿Cuál es su tasa de crecimiento? \res{$\frac{300}{2\,000} = 15\,\%$ anual.}
+  \item Una población con $K = 600$ llega a $900$ por una migración. ¿Qué se espera? \res{Que baje hacia $600$: faltan recursos y aumentan muertes y emigración.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un registro, las presas tienen máximos en los años $2$, $6$ y $10$ y sus depredadores en los años $3$, $7$ y $11$. ¿Cada cuánto se repite el ciclo? ¿Cuál es el retraso? \res{Cada $4$ años; el depredador va $1$ año detrás.}
+  \item Dos aves comen insectos del mismo árbol: una en la copa y otra en el tronco. ¿Por qué pueden convivir? \res{Se reparten el recurso: tienen nichos distintos y compiten poco.}
+  \item Nombre tres rasgos que hacen exitosa a una especie invasora. \res{Reproducción rápida, dieta amplia y falta de depredadores o enfermedades en el lugar nuevo.}
+  \item En la caña de azúcar se sueltan avispas que ponen sus huevos dentro de las larvas de una plaga. Clasifique la relación y dé una ventaja frente a un insecticida. \res{Parasitismo ($+/-$); ataca solo a la plaga y no deja residuos tóxicos.}
+  \item En un liquen, un alga da azúcares a un hongo y el hongo le da agua y protección. ¿Qué relación es? \res{Mutualismo ($+/+$).}
+  \item Tras una sequía, la capacidad de carga de una sabana para chigüiros baja de $900$ a $600$. Si había $840$, ¿cuántos sobran y qué porcentaje de la población es? \res{Sobran $240$: el $\frac{240}{840} \approx 28.6\,\%$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La especie A sola llega a $500$ individuos y la B sola a $200$. Juntas, A llega a $700$ y B a $260$. La relación más probable es
+    \abcd{mutualismo}{competencia}{parasitismo}{comensalismo}
+    \res{A. Las dos crecen más juntas que solas.}
+  \item El pez león no tiene depredadores en el Caribe y come peces juveniles. Lo más probable es que
+    \abcd{aumenten los peces nativos}{disminuyan los peces pequeños nativos de los que se alimenta}{el pez león se vuelva productor}{no cambie la comunidad}
+  \item Una especie llega a un ambiente nuevo con recursos limitados. Su población, con el tiempo,
+    \abcd{crece cada vez más rápido sin parar}{baja desde el comienzo}{crece y luego se estabiliza cerca de la capacidad de carga}{se mantiene siempre igual}
+    \res{C. Es el crecimiento logístico.}
+  \item Dos especies ocupan exactamente el mismo nicho en el mismo lugar. Lo más probable es que
+    \abcd{convivan siempre sin problema}{una desplace a la otra}{se vuelvan mutualistas}{se unan en una sola especie}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué a un parásito no le conviene matar pronto a su hospedero? \res{Porque pierde su alimento y su casa; los parásitos que debilitan sin matar dejan más descendientes.}
+  \item ¿Por qué eliminar a los depredadores de una zona puede perjudicar a las presas a largo plazo? \res{Las presas superan la capacidad de carga, agotan su alimento y su población se desploma.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item En la cadena hierba $\to$ saltamontes $\to$ sapo $\to$ culebra, ¿qué nivel ocupa el sapo? \resp{Nivel 3: consumidor secundario.}
+  \item Los productores guardan $12\,000$~kJ. Con la regla del $10\,\%$, ¿cuánto llega al nivel trófico~4? \resp{$12\,000 \cdot 0.1^3 = 12$~kJ.}
+  \item Al nivel~3 llegan $150$~kJ. ¿Cuánto tenían los productores con la regla del $10\,\%$? \resp{$150 \cdot 100 = 15\,000$~kJ.}
+  \item Los primarios tienen $5\,000$~kJ y los secundarios $600$~kJ. ¿Cuál es la eficiencia? \resp{$12\,\%$.}
+  \item ¿Por qué una sustancia que no se degrada se concentra en los depredadores de arriba? \resp{Cada depredador come muchas presas durante su vida y guarda lo que todas habían acumulado (biomagnificación).}
+  \item ¿Cuál pirámide no puede invertirse nunca, y por qué? \resp{La de energía: cada nivel recibe solo parte de la energía del anterior.}
+  \item Nombre dos procesos que devuelven CO$_2$ a la atmósfera y uno que lo saca. \resp{Devuelven: respiración, descomposición, combustión. Lo saca: fotosíntesis (también la disolución en el océano).}
+  \item ¿Cuántos gramos de CO$_2$ se necesitan para fabricar $18$~g de glucosa? \resp{$18 \cdot \frac{264}{180} = 26.4$~g.}
+  \item Sobre un patio de $50$~m$^2$ caen $12$~mm de lluvia. ¿Cuántos litros son? \resp{$600$~L.}
+  \item ¿Qué papel cumplen las bacterias de los nódulos de las leguminosas? \resp{Fijan el N$_2$ del aire y lo convierten en amonio que la planta puede usar.}
+  \item Ordene las etapas de la eutrofización: mueren los peces; llegan nutrientes; los descomponedores gastan el oxígeno; crecen y mueren las algas. \resp{Llegan nutrientes; crecen y mueren las algas; los descomponedores gastan el oxígeno; mueren los peces.}
+  \item En una cámara cerrada con una planta, el CO$_2$ baja a la luz $50$~ppm por hora y sube en oscuridad $20$~ppm por hora. ¿Cuál es la fotosíntesis bruta? \resp{$70$~ppm por hora.}
+  \item La garcita del ganado come los insectos que espantan las vacas. ¿Qué relación es? \resp{Comensalismo ($+/0$).}
+  \item Una población de $320$ tiene $70$ nacimientos, $40$ muertes, $5$ inmigrantes y $15$ emigrantes. ¿Cuál es el cambio porcentual? \resp{Queda en $340$: aumento del $6.25\,\%$.}
+  \item Una población logística se estabiliza en $1\,500$. ¿Con cuántos individuos crecía más rápido? \resp{Cerca de $750$, la mitad de $K$.}
+  \item Si en un cultivo de prueba dos especies crecen menos juntas que solas, ¿qué relación tienen? \resp{Competencia ($-/-$).}
+\end{probs}
+\end{problemas}

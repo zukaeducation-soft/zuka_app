@@ -1,0 +1,1284 @@
+% Capítulo «Triángulos y semejanza» (mundo icf-ma-forma de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Triángulos y\\semejanza}{%
+  \lista{6.1}{Ángulos y desigualdad triangular}
+  \lista{6.2}{Pitágoras}
+  \lista{6.3}{Tales y semejanza}
+  \lista{6.4}{Razones trigonométricas}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zazul!10] (0,0)--(78,0)--(78,42)--cycle;
+    \fill[zazul!16] (0,0)--(52,0)--(52,28)--cycle;
+    \fill[zazul!24] (0,0)--(26,0)--(26,14)--cycle;
+    \draw[zazul,line width=.8pt] (0,0)--(78,0)--(78,42)--cycle;
+    \draw[zcoral,line width=.7pt] (26,0)--(26,14);
+    \draw[zcoral,line width=.7pt] (52,0)--(52,28);
+    \foreach \x in {26,52,78}{\draw[znoche,line width=.35pt] (\x-2.5,0)--(\x-2.5,2.5)--(\x,2.5);}
+    \draw[zambar,line width=.9pt] (11,0) arc (0:28.3:11);
+    \node[font=\zsf\scriptsize,text=zambar] at (14.5,3.4) {$\theta$};
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (26.6,7) {14};
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=west] at (52.6,14) {28};
+    \node[font=\zsf\scriptsize,text=zazul,anchor=west] at (78.6,21) {42};
+    \foreach \x in {26,52,78}{\node[font=\zsf\scriptsize,text=zgris] at (\x,-3.5) {\x};}
+    \node[font=\zsf\scriptsize,text=znoche,anchor=south west] at (0,36) {$\dfrac{14}{26}=\dfrac{28}{52}=\dfrac{42}{78}$};
+    \node[font=\zsf\scriptsize,text=znoche,anchor=south west] at (0,31) {misma forma, otro tamaño};
+  \end{tikzpicture}}{%
+  El triángulo es la figura más sencilla que se puede armar con segmentos rectos, y también la más útil: con él se miden
+  terrenos, se calculan alturas que no se pueden alcanzar, se diseñan techos, rampas y puentes. Casi todo problema de geometría,
+  si se mira con cuidado, esconde uno o varios triángulos.
+
+  El capítulo empieza por los ángulos: cuánto suman, qué pasa entre rectas paralelas y cuándo tres segmentos alcanzan a cerrar un
+  triángulo. Después viene el teorema de Pitágoras, que relaciona los tres lados de un triángulo rectángulo. Luego la
+  semejanza: figuras con la misma forma y distinto tamaño, el teorema de Tales y lo que pasa con el área y el volumen cuando una
+  figura se agranda. Al final, las razones trigonométricas, que convierten un ángulo en un número y permiten medir sin llegar.
+
+  En el examen estas preguntas casi siempre vienen con un dibujo o una situación: una escalera, una sombra, un mapa, un
+  terreno. Lo que se evalúa es reconocer el triángulo que sirve y escoger la relación correcta. Por eso cada sección insiste en
+  el porqué y en los errores más comunes.}
+
+% =====================================================================
+\seccion{Ángulos y desigualdad triangular}
+\begin{entrada}
+\begin{repaso}
+  \item Una vuelta completa mide $360^\circ$ (sección 1.1).
+  \item Resolver ecuaciones sencillas como $2x + 30 = 180$ (sección 7.1).
+  \item Sumar y restar números enteros y decimales.
+\end{repaso}
+\introduccion Un carpintero tiene tres listones de $30$, $45$ y $80$ centímetros y quiere unirlos por las puntas para hacer
+un marco triangular. Antes de cortar y clavar se pregunta dos cosas: ¿alcanzan a cerrar?, y si cierran, ¿qué ángulos
+quedarán en las esquinas? Esta sección responde las dos preguntas con unas pocas reglas que valen para todos los triángulos:
+\begin{center}\itshape ¿Qué condiciones deben cumplir los ángulos y los lados de un triángulo?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.1 de Matemáticas. En la app abres ángulos, giras rayos y pruebas varillas; aquí están las definiciones, las
+demostraciones cortas y los casos que más se confunden.}
+
+\tema{Qué es un ángulo} Dos rayos que salen del mismo punto forman un \textbf{ángulo}. El punto común es el
+\emph{vértice} y los rayos son los \emph{lados}. Lo que mide un ángulo es cuánto hay que girar un lado para llevarlo sobre el
+otro, no lo largos que se dibujen los rayos.
+
+\begin{definicion}{Ángulo y su clasificación}
+Un ángulo se mide en \textbf{grados}: una vuelta completa tiene $360^\circ$. Según su medida, un ángulo es
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{agudo} si mide menos de $90^\circ$; \textbf{recto} si mide exactamente $90^\circ$;
+  \item \textbf{obtuso} si mide entre $90^\circ$ y $180^\circ$; \textbf{llano} si mide $180^\circ$ (sus lados forman una recta).
+\end{itemize}
+Dos ángulos son \textbf{complementarios} si suman $90^\circ$ y \textbf{suplementarios} si suman $180^\circ$.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[scale=1]
+  \draw[ztinta,line width=.6pt] (200:1.6)--(20:1.6);
+  \draw[ztinta,line width=.6pt] (320:1.6)--(140:1.6);
+  \draw[zcoral,line width=.8pt] (20:.42) arc (20:140:.42); \node[font=\zsf\scriptsize,text=zcoral] at (80:.68) {$\beta$};
+  \draw[zcoral,line width=.8pt] (200:.42) arc (200:320:.42); \node[font=\zsf\scriptsize,text=zcoral] at (260:.68) {$\beta$};
+  \draw[zazul,line width=.8pt] (140:.6) arc (140:200:.6); \node[font=\zsf\scriptsize,text=zazul] at (170:.86) {$\alpha$};
+  \draw[zazul,line width=.8pt] (320:.6) arc (320:380:.6); \node[font=\zsf\scriptsize,text=zazul] at (350:.86) {$\alpha$};
+  \fill[znoche] (0,0) circle (1pt);
+\end{tikzpicture}}{Dos rectas que se cortan: los ángulos opuestos por el vértice son iguales y dos vecinos suman $180^\circ$.}
+
+\tema{Ángulos que se forman al cortarse dos rectas} Cuando dos rectas se cortan aparecen cuatro ángulos (figura 6.1.1). Dos
+ángulos \emph{vecinos} (que comparten un lado) forman juntos una recta, así que son suplementarios. Dos ángulos que no son
+vecinos se llaman \textbf{opuestos por el vértice}.
+
+\begin{propiedad}{Opuestos por el vértice}
+Los ángulos opuestos por el vértice son iguales.
+\end{propiedad}
+
+\noindent La razón: en la figura 6.1.1, $\alpha + \beta = 180^\circ$ porque son vecinos, y el otro ángulo $\alpha$ también suma
+$180^\circ$ con el mismo $\beta$. Dos números que completan $180^\circ$ con el mismo $\beta$ tienen que ser iguales.
+
+\Needspace{30mm}
+\begin{ejemplo}{Un ángulo descrito con palabras}
+Dos ángulos son suplementarios y uno de ellos mide $30^\circ$ más que el doble del otro. ¿Cuánto mide cada uno?
+
+\solucion Si el menor mide $x$, el otro mide $2x + 30$. Como suman $180^\circ$,
+\[ x + (2x + 30) = 180 \quad\Longrightarrow\quad 3x = 150 \quad\Longrightarrow\quad x = 50 . \]
+Los ángulos miden $50^\circ$ y $2(50) + 30 = 130^\circ$. Compruebe: $50 + 130 = 180$. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Cuatro ángulos con un solo dato}
+Dos rectas se cortan y uno de los cuatro ángulos mide $38^\circ$. Halle los otros tres y el complemento del ángulo dado.
+
+\solucion El opuesto por el vértice también mide $38^\circ$. Cada uno de los dos vecinos mide $180^\circ - 38^\circ = 142^\circ$.
+Compruebe que los cuatro completan la vuelta: $38 + 142 + 38 + 142 = 360$. El complemento de $38^\circ$ es
+$90^\circ - 38^\circ = 52^\circ$; no aparece en la figura, porque las rectas no son perpendiculares. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=1]
+  \draw[ztinta,line width=.6pt] (-1.6,0)--(1.9,0); \draw[ztinta,line width=.6pt] (-1.6,1.4)--(1.9,1.4);
+  \draw[ztinta,line width=.6pt] (-.7,-.52)--(.708,1.92);
+  \foreach \px/\py in {-.4/0,.408/1.4}{\begin{scope}[shift={(\px,\py)}]
+    \draw[zazul,line width=.8pt] (0:.3) arc (0:60:.3); \draw[zazul,line width=.8pt] (180:.3) arc (180:240:.3);
+    \draw[zcoral,line width=.8pt] (60:.2) arc (60:180:.2); \draw[zcoral,line width=.8pt] (240:.2) arc (240:360:.2);
+    \node[font=\zsf\tiny,text=zazul] at (28:.5) {$a$}; \node[font=\zsf\tiny,text=zazul] at (208:.5) {$a$};
+    \node[font=\zsf\tiny,text=zcoral] at (125:.4) {$b$}; \node[font=\zsf\tiny,text=zcoral] at (300:.4) {$b$};
+  \end{scope}}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (1.9,1.4) {$r$}; \node[font=\zsf\tiny,text=zgris,anchor=west] at (1.9,0) {$s$};
+\end{tikzpicture}}{Las rectas $r$ y $s$ son paralelas. Los ocho ángulos solo tienen dos medidas, $a$ y $b$, con $a + b = 180^\circ$.}
+
+\tema{Paralelas cortadas por una transversal} Una \textbf{transversal} es una recta que corta a otras dos. Si esas dos son
+paralelas, la transversal las cruza con la misma inclinación, y los cuatro ángulos de un cruce se repiten en el otro
+(figura 6.1.2).
+
+\begin{definicion}{Ángulos entre paralelas}
+Cuando una transversal corta dos rectas, los ángulos que ocupan la misma posición en cada cruce son
+\textbf{correspondientes}; los que quedan entre las dos rectas y a lados distintos de la transversal son \textbf{alternos
+internos}; los que quedan entre las dos rectas y al mismo lado de la transversal son \textbf{internos del mismo lado}
+(o conjugados).
+\end{definicion}
+
+\begin{propiedad}{Ángulos entre paralelas}
+Si una transversal corta dos rectas \emph{paralelas}, los ángulos correspondientes son iguales, los alternos internos son
+iguales y los internos del mismo lado suman $180^\circ$. Al revés: si dos correspondientes son iguales, las rectas son
+paralelas.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos expresiones para el mismo ángulo}
+Una transversal corta dos paralelas. Dos ángulos alternos internos miden $(2x + 15)^\circ$ y $(4x - 41)^\circ$. Halle $x$ y
+las dos medidas que aparecen en los ocho ángulos.
+
+\solucion Los alternos internos son iguales:
+\[ 2x + 15 = 4x - 41 \quad\Longrightarrow\quad 56 = 2x \quad\Longrightarrow\quad x = 28 . \]
+Cada uno mide $2(28) + 15 = 71^\circ$ (y $4(28) - 41 = 71^\circ$, como debe ser). Las dos medidas de la figura son $71^\circ$ y
+$180^\circ - 71^\circ = 109^\circ$. \fin
+\end{ejemplo}
+
+\tema{La suma de los ángulos de un triángulo} Esta es la propiedad más usada de todo el capítulo, y su demostración usa
+justamente las paralelas.
+
+\begin{propiedad}{Ángulos interiores de un triángulo}
+Los tres ángulos interiores de cualquier triángulo suman $180^\circ$:
+\begin{equation}
+  \alpha + \beta + \gamma = 180^\circ .
+\end{equation}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[scale=1.15]
+  \draw[zlinea,line width=.5pt,dashed] (-.5,1.5)--(2.8,1.5);
+  \fill[zhielo!30] (0,0)--(2.6,0)--(1,1.5)--cycle;
+  \draw[ztinta,line width=.7pt] (0,0)--(2.6,0)--(1,1.5)--cycle;
+  \draw[zazul,line width=.8pt] (.34,0) arc (0:56.31:.34); \node[font=\zsf\tiny,text=zazul] at (28:.55) {$\alpha$};
+  \draw[zverde,line width=.8pt] ($(2.6,0)+(136.85:.34)$) arc (136.85:180:.34); \node[font=\zsf\tiny,text=zverde] at ($(2.6,0)+(158:.55)$) {$\beta$};
+  \draw[zambar,line width=.8pt] ($(1,1.5)+(236.31:.3)$) arc (236.31:316.85:.3); \node[font=\zsf\tiny,text=zambar] at ($(1,1.5)+(276:.5)$) {$\gamma$};
+  \draw[zazul,line width=.8pt] ($(1,1.5)+(180:.3)$) arc (180:236.31:.3); \node[font=\zsf\tiny,text=zazul] at ($(1,1.5)+(205:.5)$) {$\alpha$};
+  \draw[zverde,line width=.8pt] ($(1,1.5)+(316.85:.3)$) arc (316.85:360:.3); \node[font=\zsf\tiny,text=zverde] at ($(1,1.5)+(340:.52)$) {$\beta$};
+\end{tikzpicture}}{Por el vértice de arriba pasa una paralela a la base. Los alternos internos copian $\alpha$ y $\beta$ junto a $\gamma$, y los tres forman una recta.}
+\noindent Por qué: trace por el vértice de $\gamma$ una recta paralela al lado opuesto (figura 6.1.3). A la izquierda de $\gamma$
+queda un ángulo alterno interno de $\alpha$, y a la derecha uno de $\beta$; por la propiedad 6.1.2 miden lo mismo. Los tres
+ángulos juntos sobre esa recta forman un ángulo llano: $\alpha + \beta + \gamma = 180^\circ$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Ángulos en una razón}
+Los ángulos de un triángulo están en la razón $2 : 3 : 4$. ¿Cuánto mide cada uno? ¿Qué tipo de triángulo es?
+
+\solucion La razón dice que el triángulo se reparte en $2 + 3 + 4 = 9$ partes iguales. Por (1), cada parte mide
+$180^\circ \div 9 = 20^\circ$, y los ángulos son
+\[ 2 \cdot 20^\circ = 40^\circ, \qquad 3 \cdot 20^\circ = 60^\circ, \qquad 4 \cdot 20^\circ = 80^\circ . \]
+Compruebe: $40 + 60 + 80 = 180$. Los tres son agudos: es un triángulo \emph{acutángulo}. \fin
+\end{ejemplo}
+
+\tema{El ángulo exterior} Si se prolonga un lado de un triángulo, se forma por fuera un \textbf{ángulo exterior}, vecino del
+ángulo interior de ese vértice.
+
+\begin{propiedad}{Ángulo exterior}
+Un ángulo exterior de un triángulo es igual a la suma de los dos ángulos interiores que no son vecinos de él.
+\end{propiedad}
+
+\noindent Por qué: el exterior y su vecino $\gamma$ suman $180^\circ$, y por (1) también $\alpha + \beta + \gamma = 180^\circ$. Lo
+que le falta a $\gamma$ para llegar a $180^\circ$ es, en los dos casos, lo mismo: el exterior vale $\alpha + \beta$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Todo a partir del exterior}
+En el triángulo $ABC$ se prolonga el lado $BC$ más allá de $C$, y el ángulo exterior en $C$ mide $128^\circ$. El ángulo interior
+en $A$ mide $47^\circ$. Halle los ángulos interiores en $B$ y en $C$.
+
+\solucion Por la propiedad 6.1.4, $A + B = 128^\circ$, así que $B = 128^\circ - 47^\circ = 81^\circ$. El interior en $C$ es el
+vecino del exterior: $C = 180^\circ - 128^\circ = 52^\circ$. Compruebe con (1): $47 + 81 + 52 = 180$. \fin
+\end{ejemplo}
+
+\tema{Triángulos y polígonos} Un triángulo es \textbf{equilátero} si sus tres lados son iguales, \textbf{isósceles} si tiene
+dos lados iguales y \textbf{escaleno} si los tres son distintos. En un isósceles los dos ángulos que están frente a los lados
+iguales (los \emph{ángulos de la base}) también son iguales; en un equilátero los tres ángulos miden $180^\circ \div 3 = 60^\circ$.
+
+Un polígono de $n$ lados se puede partir, desde un vértice, en $n - 2$ triángulos. Por eso sus ángulos interiores suman
+\begin{equation}
+  (n - 2) \cdot 180^\circ .
+\end{equation}
+Y si se recorre el borde de un polígono convexo girando en cada esquina el ángulo exterior, al volver al punto de partida se
+ha dado exactamente una vuelta: los ángulos exteriores suman $360^\circ$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Las baldosas hexagonales}
+(a) ¿Cuánto suman los ángulos interiores de un hexágono? (b) ¿Cuánto mide cada ángulo de un hexágono regular? (c) ¿Por qué
+tres baldosas hexagonales regulares encajan alrededor de un punto sin dejar huecos?
+
+\solucion (a) Con $n = 6$ en (2): $(6 - 2) \cdot 180^\circ = 720^\circ$. (b) En el regular los seis ángulos son iguales:
+$720^\circ \div 6 = 120^\circ$. También sale con los exteriores: cada uno mide $360^\circ \div 6 = 60^\circ$, y su vecino
+interior, $180^\circ - 60^\circ = 120^\circ$. (c) Alrededor de un punto hay $360^\circ$, y tres ángulos de $120^\circ$ los
+llenan exactamente. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.45mm,y=1mm]
+  \draw[ztinta,line width=.8pt] (0,0)--(80,0);
+  \node[font=\zsf\tiny,text=ztinta] at (40,-3.5) {$80$};
+  \draw[zcoral,line width=1.2pt] (0,5)--(30,5); \node[font=\zsf\tiny,text=zcoral] at (15,8) {$30$};
+  \draw[zazul,line width=1.2pt] (35,5)--(80,5); \node[font=\zsf\tiny,text=zazul] at (57.5,8) {$45$};
+  \draw[zgris,line width=.4pt,densely dotted] (0,0)--(0,5) (80,0)--(80,5);
+  \draw[zverde,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]},line width=.5pt] (30,13)--(35,13);
+  \node[font=\zsf\tiny,text=zverde,anchor=south] at (32.5,13.5) {faltan $5$};
+\end{tikzpicture}}{Aun acostados sobre el listón de 80, los de 30 y 45 no se alcanzan. Si se levantan, se separan más.}
+
+\tema{La desigualdad triangular} Volvamos a los listones de la introducción. El camino más corto entre dos puntos es el
+segmento recto que los une; cualquier otro camino, por ejemplo pasando por un tercer punto, es más largo. Aplicado a un
+triángulo, eso dice que un lado siempre es más corto que los otros dos juntos.
+
+\begin{propiedad}{Desigualdad triangular}
+Tres segmentos de longitudes $a$, $b$ y $c$ forman un triángulo si y solo si cada uno es menor que la suma de los otros dos.
+Basta comprobarlo para el más largo. En particular, si dos lados miden $a$ y $b$, el tercero debe cumplir
+\begin{equation}
+  |a - b| \;<\; c \;<\; a + b .
+\end{equation}
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Los listones del carpintero}
+(a) ¿Forman un triángulo los listones de $30$, $45$ y $80$ cm? (b) Si se conservan los de $30$ y $45$, ¿entre qué medidas
+puede estar el tercero? ¿Cuántas medidas enteras sirven?
+
+\solucion (a) El más largo es $80$ y los otros dos suman $30 + 45 = 75 < 80$: no cierran (figura 6.1.4). (b) Por (3), el
+tercero debe estar entre $45 - 30 = 15$ y $45 + 30 = 75$, sin tocar los bordes: $15 < c < 75$. Las medidas enteras van de
+$16$ a $74$, que son $74 - 16 + 1 = 59$ medidas. Con $15$ o con $75$ exactos los tres listones quedarían acostados sobre una
+misma recta: un «triángulo» aplastado, sin área. \fin
+\end{ejemplo}
+
+\tema{Lados grandes, ángulos grandes} Si un lado crece, el ángulo que tiene enfrente se abre. Esa relación entre el orden de
+los lados y el de los ángulos permite comparar sin medir.
+
+\begin{propiedad}{Mayor lado frente a mayor ángulo}
+En todo triángulo, frente al lado mayor está el ángulo mayor, y frente al lado menor, el ángulo menor. Lados iguales tienen
+enfrente ángulos iguales.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Ordenar los lados sin medirlos}
+En el triángulo $ABC$, el ángulo en $A$ mide $50^\circ$ y el ángulo en $B$ mide $75^\circ$. Ordene los lados de menor a mayor.
+
+\solucion Por (1), $C = 180^\circ - 50^\circ - 75^\circ = 55^\circ$. El orden de los ángulos es $A < C < B$. Cada lado se
+nombra por los vértices que une, y el que está frente a un ángulo es el que no toca ese vértice: frente a $A$ está $BC$, frente
+a $C$ está $AB$ y frente a $B$ está $AC$. Por la propiedad 6.1.6, el orden de los lados es el mismo que el de los ángulos
+que tienen enfrente: $BC < AB < AC$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo hallar un ángulo que falta}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque en el dibujo rectas (llanos de $180^\circ$), cruces (opuestos iguales), paralelas y triángulos.
+  \item Escriba cada relación como una ecuación: vecinos suman $180^\circ$, interiores suman $180^\circ$, exterior igual a la
+    suma de los lejanos, alternos y correspondientes iguales.
+  \item Resuelva y compruebe que todos los ángulos de un triángulo sumen $180^\circ$ y ninguno sea negativo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La desigualdad triangular es \emph{estricta}. Si el lado mayor es exactamente igual a la suma de los otros dos, no hay
+    triángulo: los tres puntos quedan en línea recta.
+  \item Un triángulo no puede tener dos ángulos rectos ni dos obtusos: esos dos ya sumarían $180^\circ$ o más, y no quedaría
+    nada para el tercero.
+  \item Las igualdades entre paralelas solo valen si las rectas son paralelas. Si en un dibujo dos rectas «parecen» paralelas
+    pero el enunciado no lo dice, no se pueden usar.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Dos lados de un triángulo miden $5$ cm y $12$ cm. Si el tercer lado mide un número entero de centímetros, ¿cuántas medidas
+distintas puede tener?
+\par\vspace{2mm}
+\opc{A}{$9$}\quad\opc{B}{$11$}\quad\opc{C}{$10$}\quad\opc{D}{$17$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El tercer lado cumple $12 - 5 < c < 12 + 5$, o sea $7 < c < 17$. Los enteros van de
+  $8$ a $16$: son $9$.}
+\trampa{zcoral}{\textbf{B} cuenta de $7$ a $17$ con los dos bordes; con $7$ o con $17$ el triángulo queda aplastado.}
+\trampa{zcoral}{\textbf{C} incluye uno solo de los bordes: de $8$ a $17$ o de $7$ a $16$.}
+\trampa{zcoral}{\textbf{D} es la suma $5 + 12$, el límite de arriba, no la cantidad de medidas.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle los ángulos pedidos.}
+\begin{probs}
+  \item El complemento de $28^\circ$. \res{$62^\circ$.}
+  \item El suplemento de $97^\circ$. \res{$83^\circ$.}
+  \item Dos ángulos suplementarios, si uno es el cuádruple del otro. \res{$36^\circ$ y $144^\circ$.}
+  \item Dos ángulos complementarios que se diferencian en $18^\circ$. \res{$36^\circ$ y $54^\circ$.}
+  \item Dos rectas se cortan y uno de los cuatro ángulos mide $112^\circ$. Halle los otros tres. \res{$68^\circ$, $112^\circ$ y $68^\circ$.}
+  \item Un ángulo que mide el triple de su complemento. \res{$67.5^\circ$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 una transversal corta dos rectas paralelas.}
+\begin{probs}
+  \item Uno de los ocho ángulos mide $47^\circ$. ¿Cuánto miden los otros siete? \res{Tres miden $47^\circ$ y cuatro miden $133^\circ$.}
+  \item Dos ángulos alternos internos miden $(3x + 12)^\circ$ y $(5x - 20)^\circ$. Halle $x$ y el ángulo. \res{$x = 16$; el ángulo mide $60^\circ$.}
+  \item Dos ángulos internos del mismo lado miden $2x$ y $3x + 30$ grados. Halle los dos. \res{$5x + 30 = 180$, $x = 30$: $60^\circ$ y $120^\circ$.}
+  \item Dos ángulos correspondientes miden $(7x - 9)^\circ$ y $(4x + 33)^\circ$. Halle el ángulo. \res{$x = 14$; el ángulo mide $89^\circ$.}
+\end{probs}
+\grupo{En los problemas 11 a 16 halle los ángulos que faltan.}
+\begin{probs}
+  \item Un triángulo tiene dos ángulos de $47^\circ$ y $68^\circ$. \res{$65^\circ$.}
+  \item Los ángulos de un triángulo están en la razón $1 : 2 : 3$. \res{$30^\circ$, $60^\circ$ y $90^\circ$.}
+  \item Un triángulo isósceles cuyo ángulo desigual mide $52^\circ$. \res{Los de la base miden $64^\circ$ cada uno.}
+  \item Un triángulo isósceles cuyos ángulos de la base miden $35^\circ$. \res{El tercero mide $110^\circ$.}
+  \item El exterior en $C$ de un triángulo $ABC$ mide $132^\circ$ y el interior en $A$, $57^\circ$. Halle $B$ y $C$. \res{$B = 75^\circ$ y $C = 48^\circ$.}
+  \item La suma de los ángulos interiores de un octágono y cada ángulo de un octágono regular. \res{$1\,080^\circ$; cada uno mide $135^\circ$.}
+\end{probs}
+\grupo{En los problemas 17 a 20 use la desigualdad triangular.}
+\begin{probs}
+  \item ¿Forman un triángulo segmentos de $6$, $9$ y $14$? \res{Sí: $6 + 9 = 15 > 14$.}
+  \item ¿Forman un triángulo segmentos de $2.5$, $3.5$ y $6$? \res{No: $2.5 + 3.5 = 6$ apenas iguala al mayor; queda un segmento.}
+  \item Dos lados miden $9$ y $15$. ¿Entre qué valores está el tercero? ¿Cuántos enteros sirven? \res{$6 < c < 24$: los enteros de $7$ a $23$, que son $17$.}
+  \item Un triángulo isósceles tiene un lado de $5$ y otro de $11$. Halle su perímetro. \res{Los lados iguales miden $11$ (con $5$, $5$, $11$ no cierra): $27$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una escalera de tijera abierta forma con el piso un triángulo isósceles, y el ángulo de arriba mide $40^\circ$. ¿Qué
+    ángulo forma cada pata con el piso? \res{$(180 - 40) \div 2 = 70^\circ$.}
+  \item Por carretera, el pueblo $A$ está a $18$~km de $B$, y $B$ a $25$~km de $C$. Si los tres no están en línea recta,
+    ¿entre qué valores está la distancia en línea recta de $A$ a $C$? \res{Entre $7$ y $43$~km, sin incluirlos.}
+  \item Una calle cruza dos avenidas paralelas y forma con la primera un ángulo de $63^\circ$. ¿Qué ángulos forma con la
+    segunda? \res{$63^\circ$ y $117^\circ$.}
+  \item ¿Qué ángulo forman las manecillas de un reloj a las $4{:}00$? ¿Y a las $9{:}00$? \res{$120^\circ$ y $90^\circ$ (cada hora del reloj son $30^\circ$).}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un triángulo, un ángulo mide $20^\circ$ más que otro y el tercero mide $70^\circ$. Los otros dos miden
+    \abcd{$45^\circ$ y $65^\circ$}{$55^\circ$ y $75^\circ$}{$50^\circ$ y $70^\circ$}{$35^\circ$ y $75^\circ$}
+    \res{A. $x + (x + 20) = 110$ da $x = 45$.}
+  \item Dos lados de un triángulo miden $4$ y $10$. El tercero puede medir
+    \abcd{$5$}{$6$}{$13$}{$14$} \res{C. Debe estar entre $6$ y $14$, sin tocarlos.}
+  \item Dos ángulos opuestos por el vértice miden $(3x - 10)^\circ$ y $(x + 40)^\circ$. Cada uno mide
+    \abcd{$25^\circ$}{$65^\circ$}{$115^\circ$}{$50^\circ$}
+    \res{B. Son iguales: $3x - 10 = x + 40$, $x = 25$, y el ángulo mide $65^\circ$. (A es el valor de $x$.)}
+  \item Cada ángulo exterior de un polígono regular mide $30^\circ$. El polígono tiene
+    \abcd{$6$ lados}{$10$ lados}{$12$ lados}{$30$ lados} \res{C. Los exteriores suman $360^\circ$: $360 \div 30 = 12$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un triángulo tener dos ángulos obtusos? Explique. \res{No: dos ángulos obtusos ya suman más de $180^\circ$.}
+  \item ¿Por qué basta comparar el lado mayor con la suma de los otros dos para saber si tres segmentos forman un triángulo?
+    \res{Porque las otras dos condiciones se cumplen solas: el lado mayor más cualquier otro ya supera al tercero.}
+  \item Demuestre que los dos ángulos agudos de un triángulo rectángulo son complementarios. \res{Los tres suman $180^\circ$ y el recto ocupa $90^\circ$: a los otros dos les quedan $90^\circ$.}
+  \item Si se duplica la longitud de cada lado de un triángulo, ¿cambian sus ángulos? (La sección 6.3 responde con detalle.)
+    \res{No: la figura conserva la forma y los ángulos no dependen del tamaño.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Pitágoras}
+\begin{entrada}
+\begin{repaso}
+  \item Potencias y raíces: $13^2 = 169$ y $\sqrt{169} = 13$.
+  \item Área del cuadrado y del triángulo (sección 4.1).
+  \item Ángulos de un triángulo (sección 6.1).
+\end{repaso}
+\introduccion Para que la esquina de una cancha quede en ángulo recto, los maestros de obra hacen un truco: clavan una estaca,
+miden $1.5$~m sobre una cuerda, $2$~m sobre la otra y mueven las cuerdas hasta que la distancia entre las dos marcas sea
+exactamente $2.5$~m. Sin transportador ni escuadra, la esquina queda perfecta. ¿Por qué funciona? La respuesta tiene más de
+dos mil años y es el resultado más famoso de la geometría.
+\end{entrada}
+
+\enlaapp{Lección 6.2 de Matemáticas. En la app llenas cuadrados sobre los lados y lanzas cuerdas; aquí están la demostración,
+el recíproco, la distancia en el plano y la diagonal de una caja.}
+
+\tema{Cuadrados y raíces} Elevar al cuadrado es multiplicar un número por sí mismo: $a^2 = a \cdot a$. La operación contraria
+pregunta por el lado de un cuadrado cuya área se conoce.
+
+\begin{definicion}{Raíz cuadrada}
+La \textbf{raíz cuadrada} de un número $A \ge 0$ es el número $r \ge 0$ tal que $r^2 = A$. Se escribe $r = \sqrt{A}$. Los
+números como $1, 4, 9, 16, 25, \dots$, cuya raíz es entera, se llaman \textbf{cuadrados perfectos}.
+\end{definicion}
+
+\Needspace{30mm}
+\begin{ejemplo}{Una raíz que no es exacta}
+¿Entre qué números enteros está $\sqrt{130}$? ¿Más cerca de cuál?
+
+\solucion Los cuadrados perfectos más cercanos son $11^2 = 121$ y $12^2 = 144$. Como $121 < 130 < 144$, la raíz está entre
+$11$ y $12$. Además $130$ está más cerca de $121$ (le lleva $9$) que de $144$ (le faltan $14$), así que $\sqrt{130}$ está más
+cerca de $11$. En efecto, $\sqrt{130} \approx 11.40$. \fin
+\end{ejemplo}
+
+\tema{Los nombres del triángulo rectángulo} Un triángulo con un ángulo recto se llama \textbf{rectángulo}. Los dos lados que
+forman el ángulo recto son los \textbf{catetos}; el lado de enfrente, la \textbf{hipotenusa}. Como el ángulo recto es el
+mayor del triángulo, la propiedad 6.1.6 dice que la hipotenusa es el lado más largo.
+
+\figmargen{\begin{tikzpicture}[scale=.62]
+  \fill[zazul!20] (0,0)--(1,0)--(0,2)--cycle; \fill[zazul!20] (1,0)--(3,0)--(3,1)--cycle;
+  \fill[zazul!20] (3,1)--(3,3)--(2,3)--cycle; \fill[zazul!20] (2,3)--(0,3)--(0,2)--cycle;
+  \fill[zambar!25] (1,0)--(3,1)--(2,3)--(0,2)--cycle;
+  \draw[ztinta,line width=.6pt] (0,0) rectangle (3,3);
+  \draw[zazul,line width=.6pt] (1,0)--(3,1)--(2,3)--(0,2)--cycle;
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (.5,0) {$a$}; \node[font=\zsf\tiny,text=ztinta,anchor=north] at (2,0) {$b$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (3,.5) {$a$}; \node[font=\zsf\tiny,text=ztinta,anchor=west] at (3,2) {$b$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=east] at (0,1) {$b$}; \node[font=\zsf\tiny,text=ztinta,anchor=east] at (0,2.5) {$a$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (2.5,3) {$a$}; \node[font=\zsf\tiny,text=ztinta,anchor=south] at (1,3) {$b$};
+  \node[font=\zsf\scriptsize,text=zambar!70!black] at (1.5,1.5) {$c^2$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (1.95,.45) {$c$};
+\end{tikzpicture}}{Un cuadrado de lado $a + b$ con cuatro triángulos rectángulos iguales en las esquinas. Lo que queda en el centro es un cuadrado de lado $c$.}
+
+\tema{El teorema de Pitágoras} El teorema dice que, en un triángulo rectángulo, el cuadrado construido sobre la hipotenusa
+tiene la misma área que los dos cuadrados de los catetos juntos.
+
+\begin{propiedad}{Teorema de Pitágoras}
+En un triángulo rectángulo de catetos $a$ y $b$ e hipotenusa $c$,
+\begin{equation}
+  a^2 + b^2 = c^2 .
+\end{equation}
+Por tanto $c = \sqrt{a^2 + b^2}$, y cada cateto se halla restando: $a = \sqrt{c^2 - b^2}$.
+\end{propiedad}
+
+\noindent Hay cientos de demostraciones; esta cabe en un dibujo (figura 6.2.1). El cuadrado grande tiene lado $a + b$. Su área
+se puede contar de dos maneras: como $(a + b)^2 = a^2 + 2ab + b^2$ (sección 7.2) o como cuatro triángulos de área
+$\tfrac{ab}{2}$ más el cuadrado del centro, $4 \cdot \tfrac{ab}{2} + c^2 = 2ab + c^2$. Igualando y quitando $2ab$ de los dos
+lados queda $a^2 + b^2 = c^2$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Hallar la hipotenusa}
+Los catetos de un triángulo rectángulo miden $20$ y $21$ cm. ¿Cuánto mide la hipotenusa?
+
+\solucion Por (1),
+\[ c^2 = 20^2 + 21^2 = 400 + 441 = 841, \qquad c = \sqrt{841} = 29 \text{ cm.} \]
+Observe que $29$ es mayor que cada cateto, pero menor que su suma, $41$: así debe ser, por la desigualdad triangular. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Hallar un cateto}
+La hipotenusa de un triángulo rectángulo mide $61$ m y un cateto mide $11$ m. Halle el otro cateto.
+
+\solucion Ahora la incógnita es un cateto, así que se resta:
+\[ b^2 = \anotab{hipotenusa}{61^2} - 11^2 = 3\,721 - 121 = 3\,600, \qquad b = \sqrt{3\,600} = 60 \text{ m.} \]
+Si por error se hubieran sumado los cuadrados, saldría $\sqrt{3\,842} \approx 62$, un «cateto» más largo que la hipotenusa:
+el resultado mismo avisa que algo falló. \fin
+\end{ejemplo}
+
+\tema{El recíproco: reconocer un ángulo recto} El teorema también funciona al revés, y eso explica el truco de la
+introducción: $1.5^2 + 2^2 = 2.25 + 4 = 6.25 = 2.5^2$.
+
+\begin{propiedad}{Recíproco de Pitágoras y tipo de triángulo}
+Sean $a \le b \le c$ los lados de un triángulo. Entonces
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item si $a^2 + b^2 = c^2$, el triángulo es \textbf{rectángulo} (el ángulo recto está frente a $c$);
+  \item si $a^2 + b^2 > c^2$, es \textbf{acutángulo}; si $a^2 + b^2 < c^2$, es \textbf{obtusángulo}.
+\end{itemize}
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Rectángulo, agudo u obtuso?}
+Clasifique según sus ángulos los triángulos de lados (a) $7$, $8$ y $11$; (b) $8$, $9$ y $12$.
+
+\solucion Se compara la suma de los cuadrados de los dos menores con el cuadrado del mayor.
+(a) $7^2 + 8^2 = 49 + 64 = 113$ y $11^2 = 121$. Como $113 < 121$, el lado mayor es «demasiado largo» para un ángulo recto: el
+triángulo es obtusángulo. (b) $8^2 + 9^2 = 64 + 81 = 145$ y $12^2 = 144$. Como $145 > 144$, es acutángulo, aunque por muy
+poco: su ángulo mayor es apenas menor que $90^\circ$. \fin
+\end{ejemplo}
+
+\tema{Ternas pitagóricas} Tres enteros que cumplen $a^2 + b^2 = c^2$ forman una \textbf{terna pitagórica}. Las más usadas
+son
+\[ (3, 4, 5), \qquad (5, 12, 13), \qquad (8, 15, 17), \qquad (7, 24, 25), \qquad (20, 21, 29). \]
+Si una terna se multiplica por cualquier número positivo, sigue siendo pitagórica, porque los tres cuadrados quedan
+multiplicados por el mismo factor: $(ka)^2 + (kb)^2 = k^2(a^2 + b^2) = (kc)^2$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Reconocer la familia}
+Halle el lado que falta sin hacer la cuenta larga: (a) catetos $15$ y $36$; (b) un cateto de $1.6$~m e hipotenusa de $3.4$~m.
+
+\solucion (a) $15 = 3 \cdot 5$ y $36 = 3 \cdot 12$: es la familia $(5, 12, 13)$ multiplicada por $3$, y la hipotenusa mide
+$3 \cdot 13 = 39$. Compruebe: $225 + 1\,296 = 1\,521 = 39^2$. (b) $1.6 = 0.2 \cdot 8$ y $3.4 = 0.2 \cdot 17$: es la familia
+$(8, 15, 17)$ por $0.2$, y el otro cateto mide $0.2 \cdot 15 = 3$~m. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=.5]
+  \fill[zhielo!30] (0,0)--(4,0)--(2,3.464)--cycle;
+  \draw[ztinta,line width=.6pt] (0,0)--(4,0)--(2,3.464)--cycle;
+  \draw[zcoral,line width=.7pt,dashed] (2,0)--(2,3.464);
+  \draw[znoche,line width=.35pt] (2,.28)--(2.28,.28)--(2.28,0);
+  \node[font=\zsf\tiny,text=ztinta,anchor=south east] at (1,1.73) {$8$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south west] at (3,1.73) {$8$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (1,0) {$4$}; \node[font=\zsf\tiny,text=ztinta,anchor=north] at (3,0) {$4$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (2,1.4) {$h$};
+\end{tikzpicture}}{La altura parte el triángulo equilátero en dos triángulos rectángulos de hipotenusa $8$ y cateto $4$.}
+
+\tema{Pitágoras escondido} Muchas figuras no son triángulos rectángulos, pero los esconden: basta trazar una altura o una
+diagonal.
+
+\Needspace{30mm}
+\begin{ejemplo}{La altura del equilátero}
+Un triángulo equilátero tiene lados de $8$ cm. Halle su altura y su área.
+
+\solucion La altura cae en el punto medio de la base y forma un triángulo rectángulo con hipotenusa $8$ y un cateto de $4$
+(figura 6.2.2). El otro cateto es la altura:
+\[ h = \sqrt{8^2 - 4^2} = \sqrt{64 - 16} = \sqrt{48} = \sqrt{16 \cdot 3} = 4\sqrt{3} \approx 6.93 \text{ cm.} \]
+El área es $\tfrac{1}{2} \cdot 8 \cdot 4\sqrt{3} = 16\sqrt{3} \approx 27.7$~cm$^2$. No todas las respuestas son enteras: en el
+examen pueden aparecer como $4\sqrt{3}$ o como $6.93$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=1]
+  \draw[zgris,line width=.35pt,dashed] (.87,.5)--(3.87,.5) (.87,.5)--(0,0) (.87,.5)--(.87,1.25);
+  \draw[zazul,line width=.6pt,dashed] (0,0)--(3.87,.5);
+  \draw[zcoral,line width=.8pt] (0,0)--(3.87,1.25);
+  \draw[ztinta,line width=.6pt] (0,0)--(3,0)--(3,.75)--(0,.75)--cycle;
+  \draw[ztinta,line width=.6pt] (0,.75)--(.87,1.25)--(3.87,1.25)--(3,.75);
+  \draw[ztinta,line width=.6pt] (3,0)--(3.87,.5)--(3.87,1.25);
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (1.5,0) {$12$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north west] at (3.4,.25) {$4$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (3.87,.88) {$3$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (1.6,.62) {$d$};
+\end{tikzpicture}}{Para la diagonal de la caja se usa Pitágoras dos veces: primero en el piso y después en el triángulo que sube.}
+
+\Needspace{30mm}
+\begin{ejemplo}{La varilla más larga que cabe en una caja}
+Una caja mide $12$ cm de largo, $4$ cm de ancho y $3$ cm de alto. ¿Cuál es la varilla recta más larga que cabe adentro?
+
+\solucion La varilla más larga va de una esquina de abajo a la esquina opuesta de arriba (figura 6.2.3). Primero, la diagonal
+del piso: $\sqrt{12^2 + 4^2} = \sqrt{160}$. Esa diagonal y la altura de $3$ son los catetos de un segundo triángulo
+rectángulo, vertical:
+\[ d = \sqrt{\left(\sqrt{160}\right)^2 + 3^2} = \sqrt{160 + 9} = \sqrt{169} = 13 \text{ cm.} \]
+En general, la diagonal de una caja de lados $a$, $b$ y $c$ es $\sqrt{a^2 + b^2 + c^2}$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=.22]
+  \foreach \x in {-1,...,8}{\draw[zlinea,line width=.2pt] (\x,-4)--(\x,10);}
+  \foreach \y in {-4,...,10}{\draw[zlinea,line width=.2pt] (-1,\y)--(8,\y);}
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1mm]}] (-1,0)--(8.4,0); \draw[ztinta,line width=.5pt,-{Stealth[length=1mm]}] (0,-4)--(0,10.4);
+  \draw[zazul,line width=.6pt,dashed] (1,-3)--(6,-3)--(6,9);
+  \draw[zcoral,line width=.9pt] (1,-3)--(6,9);
+  \fill[zcoral] (1,-3) circle (5pt); \fill[zcoral] (6,9) circle (5pt);
+  \node[font=\zsf\tiny,text=znoche,anchor=east] at (1,-3) {$A$}; \node[font=\zsf\tiny,text=znoche,anchor=south] at (6,9) {$B$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (3.5,-3) {$5$}; \node[font=\zsf\tiny,text=zazul,anchor=west] at (6,3) {$12$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (3.3,3.5) {$13$};
+\end{tikzpicture}}{De $A(1, -3)$ a $B(6, 9)$: el triángulo se arma con lo que se avanza y lo que se sube.}
+
+\tema{Distancia entre dos puntos} En el plano cartesiano, el segmento entre dos puntos es la hipotenusa de un triángulo cuyos
+catetos son la diferencia de las $x$ y la diferencia de las $y$.
+
+\begin{propiedad}{Distancia en el plano}
+La distancia entre los puntos $(x_1, y_1)$ y $(x_2, y_2)$ es
+\[ d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} . \]
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos puntos de un mapa}
+En un mapa con cuadrícula en kilómetros, un refugio está en $A(1, -3)$ y un mirador en $B(6, 9)$. ¿A qué distancia en línea
+recta están?
+
+\solucion Se avanza $6 - 1 = 5$ en $x$ y se sube $9 - (-3) = 12$ en $y$ (figura 6.2.4). Por la propiedad 6.2.3,
+$d = \sqrt{5^2 + 12^2} = \sqrt{25 + 144} = \sqrt{169} = 13$~km. Cuidado con el signo: restar $-3$ es sumar $3$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo usar el teorema de Pitágoras}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque el ángulo recto. Si no está, trácelo con una altura o una diagonal.
+  \item Señale la hipotenusa: el lado de enfrente del ángulo recto.
+  \item Si busca la hipotenusa, sume los cuadrados de los catetos; si busca un cateto, reste.
+  \item Saque la raíz y revise: la hipotenusa debe ser el lado más largo.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El teorema solo vale en triángulos rectángulos. En los demás, la propiedad 6.2.2 dice qué pasa.
+  \item $\sqrt{a^2 + b^2}$ no es $a + b$. Con catetos $20$ y $21$, la hipotenusa es $29$, no $41$. La raíz no se reparte en una
+    suma.
+  \item En los problemas de distancia se trabaja con lo que se avanza en cada dirección, no con las coordenadas sueltas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una persona sostiene una cometa con $65$ m de cuerda bien tensa. La cometa está exactamente encima de un punto del suelo que
+queda a $25$ m de los pies de la persona. Si no se tiene en cuenta la estatura de la persona, ¿a qué altura vuela la cometa?
+\par\vspace{2mm}
+\opc{A}{$60$ m}\quad\opc{B}{$70$ m}\quad\opc{C}{$40$ m}\quad\opc{D}{$90$ m}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La cuerda es la hipotenusa y la altura un cateto: $\sqrt{65^2 - 25^2} =
+  \sqrt{4\,225 - 625} = \sqrt{3\,600} = 60$.}
+\trampa{zcoral}{\textbf{B} suma los cuadrados ($\sqrt{4\,850} \approx 69.6$): trata la altura como hipotenusa y le da un valor
+  mayor que la cuerda.}
+\trampa{zcoral}{\textbf{C} resta los lados sin elevarlos: $65 - 25 = 40$.}
+\trampa{zcoral}{\textbf{D} suma los lados: $65 + 25 = 90$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 los catetos son $a$ y $b$ y la hipotenusa es $c$. Halle el lado que falta.}
+\begin{probs}
+  \item $a = 11$, $b = 60$ \res{$c = 61$.}
+  \item $a = 28$, $b = 45$ \res{$c = 53$.}
+  \item $c = 65$, $a = 33$ \res{$b = 56$.}
+  \item $c = 29$, $a = 20$ \res{$b = 21$.}
+  \item $a = 5$, $b = 5$ \res{$c = 5\sqrt{2} \approx 7.07$.}
+  \item $c = 10$, $a = 4$ \res{$b = \sqrt{84} = 2\sqrt{21} \approx 9.17$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga si el triángulo es rectángulo, acutángulo u obtusángulo.}
+\begin{probs}
+  \item $10$, $24$, $26$ \res{Rectángulo: $100 + 576 = 676 = 26^2$.}
+  \item $6$, $7$, $9$ \res{Acutángulo: $36 + 49 = 85 > 81$.}
+  \item $5$, $8$, $10$ \res{Obtusángulo: $25 + 64 = 89 < 100$.}
+  \item $13$, $84$, $85$ \res{Rectángulo: $169 + 7\,056 = 7\,225 = 85^2$.}
+\end{probs}
+\grupo{En los problemas 11 a 18 halle la medida pedida.}
+\begin{probs}
+  \item La diagonal de un cuadrado de lado $7$. \res{$7\sqrt{2} \approx 9.9$.}
+  \item La altura de un triángulo equilátero de lado $6$. \res{$3\sqrt{3} \approx 5.2$.}
+  \item La altura de un triángulo isósceles de lados $13$, $13$ y base $10$. \res{$\sqrt{169 - 25} = 12$.}
+  \item El lado de un rombo cuyas diagonales miden $16$ y $30$. \res{Las mitades son $8$ y $15$: el lado mide $17$.}
+  \item La distancia entre $(2, 3)$ y $(10, 9)$. \res{$\sqrt{64 + 36} = 10$.}
+  \item La distancia entre $(-1, 4)$ y $(3, -2)$. \res{$\sqrt{16 + 36} = \sqrt{52} \approx 7.21$.}
+  \item La diagonal de una caja de $2 \times 3 \times 6$. \res{$\sqrt{4 + 9 + 36} = 7$.}
+  \item El lado de un cuadrado cuya diagonal mide $10$. \res{$\tfrac{10}{\sqrt{2}} = 5\sqrt{2} \approx 7.07$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una rampa sube $0.8$~m mientras avanza $6$~m en horizontal. ¿Cuánto mide la rampa? \res{$\sqrt{36.64} \approx 6.05$~m.}
+  \item Un poste de $4.5$~m se sostiene con un cable que va de la punta a una estaca a $6$~m del pie. ¿Cuánto mide el cable? \res{$7.5$~m (familia $3, 4, 5$ por $1.5$).}
+  \item Un televisor de $55$ pulgadas (la diagonal) tiene ancho y alto en la razón $16 : 9$. ¿Cuánto miden, aproximadamente? \res{Ancho $16k$, alto $9k$ y $k\sqrt{337} = 55$: $k \approx 3$; unas $48 \times 27$ pulgadas.}
+  \item Un barco navega $36$~km hacia el este y luego $15$~km hacia el norte. ¿A qué distancia quedó del puerto? \res{$39$~km.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La diagonal de un rectángulo mide $26$ cm y un lado mide $10$ cm. El área del rectángulo es
+    \abcd{$240$~cm$^2$}{$260$~cm$^2$}{$120$~cm$^2$}{$336$~cm$^2$}
+    \res{A. El otro lado mide $\sqrt{676 - 100} = 24$ y el área es $10 \cdot 24 = 240$.}
+  \item Para ir de la esquina $P$ a la $Q$ se caminan $210$~m al sur y $280$~m al oeste. Si se pudiera ir en línea recta, el
+    camino se acortaría en
+    \abcd{$350$~m}{$140$~m}{$490$~m}{$70$~m} \res{B. La recta mide $350$~m y el camino $490$~m: se ahorran $140$~m.}
+  \item ¿Cuál de estas ternas \emph{no} corresponde a un triángulo rectángulo?
+    \abcd{$10$, $24$, $26$}{$16$, $30$, $34$}{$8$, $11$, $14$}{$20$, $21$, $29$}
+    \res{C. $64 + 121 = 185$ y $14^2 = 196$.}
+  \item Los catetos de un triángulo rectángulo miden $a$ y $2a$. La hipotenusa mide
+    \abcd{$3a$}{$a\sqrt{5}$}{$a\sqrt{3}$}{$5a^2$} \res{B. $\sqrt{a^2 + 4a^2} = \sqrt{5a^2} = a\sqrt{5}$.}
+\end{probs}
+\columnbreak
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Use el teorema de Pitágoras para explicar por qué la hipotenusa es siempre más larga que cada cateto. \res{$c^2 = a^2 + b^2$ es mayor que $a^2$ y que $b^2$, así que $c$ es mayor que $a$ y que $b$.}
+  \item Si se duplican los dos catetos, ¿qué le pasa a la hipotenusa? ¿Y al área del triángulo? \res{La hipotenusa se duplica; el área se multiplica por $4$.}
+  \item Juan dice: «Como $2^2 + 3^2 = 13$, el triángulo de lados $2$, $3$ y $4$ es rectángulo». ¿Qué error comete? \res{$4^2 = 16$, no $13$; como $13 < 16$, el triángulo es obtusángulo.}
+  \item Con dos enteros $m > n$, los números $m^2 - n^2$, $2mn$ y $m^2 + n^2$ forman una terna pitagórica. Compruébelo con
+    $m = 4$ y $n = 1$.
+    \res{Da $15$, $8$ y $17$: $225 + 64 = 289 = 17^2$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Tales y semejanza}
+\begin{entrada}
+\begin{repaso}
+  \item Razones, proporciones y escalas (sección 2.1).
+  \item Ángulos entre paralelas y suma de ángulos de un triángulo (sección 6.1).
+  \item Área y volumen (secciones 4.1 y 4.3).
+\end{repaso}
+\introduccion Una estudiante quiere saber cuánto mide la torre de la iglesia de su pueblo y no tiene cómo subir. Pone un
+espejo pequeño en el suelo, se aleja hasta ver en él la punta de la torre y mide tres cosas: la altura de sus ojos, su
+distancia al espejo y la distancia del espejo a la torre. Con una sola división obtiene la altura. ¿Cómo es posible? Porque
+en la escena hay dos triángulos con la misma forma, y esta sección enseña a aprovecharlos.
+\end{entrada}
+
+\enlaapp{Lección 6.3 de Matemáticas. En la app amplías fotos, cortas con paralelas y escalas maquetas; aquí están los criterios
+de semejanza, el teorema de Tales y las razones de áreas y volúmenes.}
+
+\tema{Misma forma, otro tamaño} Al ampliar una foto en una fotocopiadora, todo crece en la misma proporción: si el ancho se
+duplica, el alto también, y los ángulos no cambian. Si solo se estirara el ancho, la foto se deformaría.
+
+\begin{definicion}{Figuras semejantes y razón de semejanza}
+Dos figuras son \textbf{semejantes} si tienen los ángulos correspondientes iguales y los lados correspondientes
+proporcionales. El número $k$ por el que hay que multiplicar cada lado de la primera para obtener el lado correspondiente de la
+segunda es la \textbf{razón de semejanza}: $k = \dfrac{\text{lado de la segunda}}{\text{lado de la primera}}$.
+Si $k > 1$ es una ampliación; si $0 < k < 1$, una reducción; si $k = 1$, las figuras son iguales (congruentes).
+\end{definicion}
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Son semejantes estos rectángulos?}
+¿Es semejante un rectángulo de $12 \times 18$ a uno de $20 \times 30$? ¿Y a uno de $16 \times 22$?
+
+\solucion Los ángulos de todo rectángulo son rectos, así que solo falta comparar los lados. Con el primero:
+$\tfrac{20}{12} \approx 1.67$ y $\tfrac{30}{18} \approx 1.67$; las dos razones son iguales (las dos valen $\tfrac{5}{3}$): son
+semejantes. Con el segundo: $\tfrac{16}{12} \approx 1.33$ y $\tfrac{22}{18} \approx 1.22$; no son iguales. Ese rectángulo se
+obtuvo \emph{sumando} $4$ a cada lado, y sumar deforma: lo que conserva la forma es multiplicar. \fin
+\end{ejemplo}
+
+\tema{Triángulos semejantes} En los triángulos no hace falta revisarlo todo: la suma de $180^\circ$ hace que con dos ángulos
+iguales el tercero también lo sea.
+
+\begin{propiedad}{Criterios de semejanza de triángulos}
+Dos triángulos son semejantes si se cumple cualquiera de estas condiciones:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{AA}: dos ángulos de uno son iguales a dos ángulos del otro;
+  \item \textbf{LLL}: sus tres lados son proporcionales;
+  \item \textbf{LAL}: dos lados son proporcionales y el ángulo comprendido entre ellos es igual.
+\end{itemize}
+En triángulos semejantes, los lados correspondientes son los que están frente a ángulos iguales.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[scale=.8]
+  \draw[ztinta,line width=.5pt] (-.4,0)--(5.4,0);
+  \draw[zverde,line width=1pt] (0,0)--(0,1); \fill[zverde] (0,1) circle (1.6pt);
+  \draw[zazul,line width=1.2pt] (5,0)--(5,3);
+  \draw[zambar,line width=.6pt] (0,1)--(1.25,0)--(5,3);
+  \fill[zcoral] (1.1,-.06) rectangle (1.4,.04);
+  \draw[zambar,line width=.5pt] ($(1.25,0)+(141.3:.3)$) arc (141.3:180:.3);
+  \draw[zambar,line width=.5pt] ($(1.25,0)+(0:.3)$) arc (0:38.7:.3);
+  \node[font=\zsf\tiny,text=zverde,anchor=east] at (0,.5) {$1.6$};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (5,1.5) {$h$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (.62,0) {$2$}; \node[font=\zsf\tiny,text=zgris,anchor=north] at (3.1,0) {$25$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (1.25,-.3) {espejo};
+\end{tikzpicture}}{La luz rebota en el espejo con el mismo ángulo con que llega. Los dos triángulos tienen un ángulo recto y otro igual: son semejantes (no está a escala).}
+
+\Needspace{30mm}
+\begin{ejemplo}{La torre y el espejo}
+En la situación de la introducción, los ojos de la estudiante están a $1.6$~m del suelo, ella está a $2$~m del espejo y el
+espejo está a $25$~m de la base de la torre. ¿Cuánto mide la torre?
+
+\solucion Los dos triángulos de la figura 6.3.1 tienen un ángulo recto (en los pies de la estudiante y en la base de la
+torre) y ángulos iguales en el espejo, porque la luz rebota con el mismo ángulo con que llega. Por el criterio AA son
+semejantes, y los lados correspondientes guardan la misma razón:
+\[ \frac{h}{1.6} = \frac{25}{2} \quad\Longrightarrow\quad h = 1.6 \cdot 12.5 = 20 \text{ m.} \]
+La razón de semejanza es $k = 12.5$: el triángulo de la torre es $12.5$ veces el de la estudiante. \fin
+\end{ejemplo}
+
+\tema{El teorema de Tales} Cuando varias rectas paralelas cortan dos rectas, los pedazos que quedan en una y en otra son
+proporcionales. Es la razón por la que, al dividir un terreno con linderos paralelos, los frentes sobre dos calles crecen en la
+misma proporción.
+
+\begin{propiedad}{Teorema de Tales}
+Si tres o más rectas paralelas cortan dos rectas, los segmentos que determinan en una son proporcionales a los segmentos
+correspondientes de la otra.
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{Los frentes de tres lotes}
+\figmargen{\begin{tikzpicture}[scale=.85]
+  \draw[ztinta,line width=.6pt] (.6,0)--(5.1,0);
+  \draw[ztinta,line width=.6pt] ($.6*(1.087,.507)$)--($4.9*(1.087,.507)$);
+  \foreach \s in {1,2,3.5,4.75}{\draw[zcoral,line width=.6pt] (\s,0)--($\s*(1.087,.507)$);}
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (1.5,0) {$20$}; \node[font=\zsf\tiny,text=zazul,anchor=north] at (2.75,0) {$30$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (4.125,0) {$25$};
+  \node[font=\zsf\tiny,text=zverde,anchor=south east] at ($1.5*(1.087,.507)$) {$x$};
+  \node[font=\zsf\tiny,text=zverde,anchor=south east] at ($2.75*(1.087,.507)$) {$y$};
+  \node[font=\zsf\tiny,text=zverde,anchor=south east] at ($4.125*(1.087,.507)$) {$z$};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (5.1,0) {calle A};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at ($4.9*(1.087,.507)$) {calle B};
+\end{tikzpicture}}{Linderos paralelos (en coral) entre dos calles. Los frentes sobre la calle B son proporcionales a los de la calle A.}%
+Tres lotes vecinos tienen linderos paralelos y quedan entre dos calles (figura 6.3.2). Sobre la calle A sus frentes miden
+$20$, $30$ y $25$~m. Sobre la calle B los tres juntos miden $90$~m. ¿Cuánto mide el frente de cada lote sobre la calle B?
+
+\solucion Sobre la calle A los tres frentes suman $20 + 30 + 25 = 75$~m. Por el teorema de Tales, todos los frentes se
+multiplican por el mismo número, $k = \tfrac{90}{75} = 1.2$:
+\[ x = 1.2 \cdot 20 = 24, \qquad y = 1.2 \cdot 30 = 36, \qquad z = 1.2 \cdot 25 = 30 . \]
+Compruebe: $24 + 36 + 30 = 90$. \fin
+\end{ejemplo}
+
+\tema{El triángulo dentro del triángulo} Una recta paralela a un lado de un triángulo corta los otros dos lados y deja arriba
+un triángulo pequeño. Los dos comparten el ángulo de la punta, y los ángulos de abajo son correspondientes entre paralelas:
+por AA, el pequeño y el grande son semejantes.
+
+\begin{propiedad}{Paralela a un lado}
+Si en el triángulo $ABC$ el segmento $DE$ es paralelo a $BC$, con $D$ en $AB$ y $E$ en $AC$, entonces
+\begin{equation}
+  \frac{AD}{AB} = \frac{AE}{AC} = \frac{DE}{BC} .
+\end{equation}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[scale=1]
+  \fill[zhielo!25] (0,0)--(3,0)--(1.2,2.4)--cycle;
+  \fill[zazul!22] (.72,1.44)--(1.92,1.44)--(1.2,2.4)--cycle;
+  \draw[ztinta,line width=.6pt] (0,0)--(3,0)--(1.2,2.4)--cycle;
+  \draw[zcoral,line width=.8pt] (.72,1.44)--(1.92,1.44);
+  \node[font=\zsf\tiny,text=znoche,anchor=south] at (1.2,2.4) {$A$};
+  \node[font=\zsf\tiny,text=znoche,anchor=north east] at (0,0) {$B$}; \node[font=\zsf\tiny,text=znoche,anchor=north west] at (3,0) {$C$};
+  \node[font=\zsf\tiny,text=znoche,anchor=east] at (.72,1.44) {$D$}; \node[font=\zsf\tiny,text=znoche,anchor=west] at (1.92,1.44) {$E$};
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (.93,1.95) {$6$}; \node[font=\zsf\tiny,text=zazul,anchor=east] at (.33,.72) {$9$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (1.32,1.44) {$8$};
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (1.5,0) {$?$};
+\end{tikzpicture}}{$DE$ es paralelo a $BC$. El triángulo $ADE$ es una reducción de $ABC$.}
+
+\Needspace{30mm}
+\begin{ejemplo}{La trampa del pedazo}
+En la figura 6.3.3, $DE \parallel BC$, $AD = 6$, $DB = 9$ y $DE = 8$. Halle $BC$.
+
+\solucion El lado completo del triángulo grande es $AB = 6 + 9 = 15$. Por (1),
+\[ \frac{AD}{AB} = \frac{DE}{BC} \quad\Longrightarrow\quad \frac{6}{15} = \frac{8}{BC} \quad\Longrightarrow\quad
+   BC = \frac{8 \cdot 15}{6} = 20 . \]
+El error típico es comparar $6$ con $9$ (el pedazo de abajo), lo que daría $BC = 12$. El triángulo grande no es el pedazo de
+abajo: es todo el triángulo, y su lado mide $15$. \fin
+\end{ejemplo}
+
+\tema{Escalas} Un plano o un mapa es una figura semejante al terreno real. La \textbf{escala} $1 : n$ dice que cada unidad del
+plano representa $n$ unidades reales; es una razón de semejanza escrita al revés (sección 2.1).
+
+\Needspace{30mm}
+\begin{ejemplo}{Del mapa al terreno}
+En un mapa a escala $1 : 25\,000$, dos veredas están a $7.2$~cm. ¿A qué distancia real están? ¿Cuánto mediría en el mapa un
+camino recto de $3$~km?
+
+\solucion Cada centímetro del mapa son $25\,000$~cm reales, es decir, $250$~m. Entonces $7.2 \cdot 250 = 1\,800$~m
+$= 1.8$~km. Al revés, $3$~km $= 3\,000$~m y $3\,000 \div 250 = 12$~cm. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=.42]
+  \fill[zambar!25] (0,0) rectangle (1,1); \draw[zambar,line width=.6pt] (0,0) rectangle (1,1);
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (.5,0) {$1$};
+  \begin{scope}[shift={(2.2,0)}]
+    \fill[zazul!18] (0,0) rectangle (3,3);
+    \foreach \i in {0,1,2,3}{\draw[zazul,line width=.4pt] (\i,0)--(\i,3); \draw[zazul,line width=.4pt] (0,\i)--(3,\i);}
+    \fill[zambar!25] (0,0) rectangle (1,1); \draw[zambar,line width=.6pt] (0,0) rectangle (1,1);
+    \node[font=\zsf\tiny,text=ztinta,anchor=north] at (1.5,0) {$3$};
+  \end{scope}
+\end{tikzpicture}}{Lado por $3$: caben $3 \cdot 3 = 9$ copias del cuadrado pequeño. El área crece con el cuadrado de la razón.}
+
+\tema{Áreas y volúmenes} Si cada lado se multiplica por $k$, el perímetro también se multiplica por $k$. El área, en cambio,
+es largo por ancho, y los dos crecieron: se multiplica por $k \cdot k = k^2$ (figura 6.3.4). El volumen tiene tres medidas que
+crecen, y se multiplica por $k^3$.
+
+\begin{propiedad}{Razones de perímetros, áreas y volúmenes}
+Si dos figuras son semejantes con razón $k$, entonces
+\[ \frac{\text{perímetro}_2}{\text{perímetro}_1} = k, \qquad \frac{\text{área}_2}{\text{área}_1} = k^2, \qquad
+   \frac{\text{volumen}_2}{\text{volumen}_1} = k^3 . \]
+\end{propiedad}
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Cuánto debe costar la pizza grande?}
+Una pizzería vende pizzas redondas de $30$~cm y de $40$~cm de diámetro, con el mismo grosor. La pequeña cuesta $\$27\,000$.
+¿Cuánto debería costar la grande para que el precio por centímetro cuadrado fuera el mismo?
+
+\solucion Todos los círculos son semejantes. La razón es $k = \tfrac{40}{30} = \tfrac{4}{3}$, y el área crece por
+$k^2 = \tfrac{16}{9} \approx 1.78$. El precio justo es $27\,000 \cdot \tfrac{16}{9} = 48\,000$ pesos. Aunque el diámetro
+creció apenas un tercio, la pizza grande trae casi el doble de pizza. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Dos botellas de la misma forma}
+Dos botellas tienen la misma forma; la pequeña mide $20$~cm de alto y la grande $30$~cm. Si la pequeña guarda $0.4$ litros,
+¿cuánto guarda la grande? ¿Cuántas veces más plástico lleva?
+
+\solucion La razón es $k = \tfrac{30}{20} = 1.5$. La capacidad es un volumen: crece por $k^3 = 1.5^3 = 3.375$, y la grande
+guarda $0.4 \cdot 3.375 = 1.35$ litros. El plástico es una superficie (si el espesor es el mismo): crece por $k^2 = 2.25$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de semejanza}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Encuentre las dos figuras semejantes y diga por qué lo son (ángulos iguales, paralelas, misma forma).
+  \item Empareje los lados correspondientes: los que están frente a ángulos iguales, o en la misma posición.
+  \item Halle la razón $k$ con una pareja de lados conocidos \emph{completos}.
+  \item Multiplique: los largos por $k$, las áreas por $k^2$ y los volúmenes por $k^3$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Sumar el mismo número a todos los lados no da una figura semejante: un rectángulo de $2 \times 4$ se vuelve uno de
+    $5 \times 7$, que es otra forma.
+  \item Todos los círculos, todos los cuadrados y todos los triángulos equiláteros son semejantes entre sí. Dos rectángulos,
+    dos rombos o dos triángulos isósceles no siempre lo son.
+  \item En los problemas de escala, convierta las unidades antes de multiplicar áreas: $1$~cm$^2$ a escala $1 : 100$ son
+    $100^2 = 10\,000$~cm$^2$, es decir, $1$~m$^2$.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un mapa a escala $1 : 40\,000$, un parque rectangular mide $3$~cm por $2$~cm. ¿Cuál es el área real del parque?
+\par\vspace{2mm}
+\opc{A}{$9\,600$~m$^2$}\quad\opc{B}{$960\,000$~m$^2$}\quad\opc{C}{$24$~m$^2$}\quad\opc{D}{$4\,000$~m$^2$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zcoral}{\textbf{A} toma $1$~cm del mapa como $40$~m (en realidad son $40\,000$~cm $= 400$~m) y calcula
+  $120 \cdot 80$.}
+\trampa{zverde}{\textbf{B es la correcta.} $3$~cm son $1\,200$~m y $2$~cm son $800$~m: el área es
+  $1\,200 \cdot 800 = 960\,000$~m$^2$.}
+\trampa{zcoral}{\textbf{C} multiplica el área del mapa por $40\,000$ y no por $40\,000^2$: $6$~cm$^2 \cdot 40\,000 =
+  240\,000$~cm$^2 = 24$~m$^2$.}
+\trampa{zcoral}{\textbf{D} es el perímetro, $2(1\,200 + 800) = 4\,000$~m, escrito como si fuera un área.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si las figuras son semejantes o halle los lados pedidos.}
+\begin{probs}
+  \item ¿Son semejantes un rectángulo de $8 \times 14$ y uno de $12 \times 21$? \res{Sí: $\tfrac{12}{8} = \tfrac{21}{14} = 1.5$.}
+  \item ¿Son semejantes un rectángulo de $5 \times 9$ y uno de $7 \times 11$? \res{No: $\tfrac{7}{5} = 1.4$ y $\tfrac{11}{9} \approx 1.22$.}
+  \item Un triángulo de lados $6$, $9$ y $12$ es semejante a otro cuyo lado mayor mide $20$. Halle los otros dos lados. \res{$k = \tfrac{5}{3}$: $10$ y $15$.}
+  \item Un triángulo de lados $4$, $5$ y $7$ es semejante a otro de perímetro $48$. Halle sus lados. \res{$k = 3$: $12$, $15$ y $21$.}
+  \item Un triángulo tiene ángulos de $50^\circ$ y $60^\circ$; otro, de $60^\circ$ y $70^\circ$. ¿Son semejantes? \res{Sí: los dos tienen ángulos de $50^\circ$, $60^\circ$ y $70^\circ$.}
+  \item ¿Son semejantes los triángulos de lados $3$, $4$, $6$ y $6$, $8$, $10$? \res{No: el tercero tendría que medir $12$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use el teorema de Tales o la propiedad 6.3.3 ($DE \parallel BC$).}
+\begin{probs}
+  \item Tres paralelas cortan dos rectas. En una quedan trozos de $5$ y $8$; en la otra, el primero mide $7.5$. Halle el segundo. \res{$12$.}
+  \item En una recta los trozos miden $x$ y $14$; en la otra, $9$ y $21$. Halle $x$. \res{$x = 6$.}
+  \item $AD = 4$, $AB = 10$ y $BC = 15$. Halle $DE$. \res{$DE = 6$.}
+  \item $AD = 3$, $DB = 5$ y $AE = 4.5$. Halle $EC$. \res{$EC = 7.5$.}
+  \item $DE = 9$, $BC = 12$ y $AB = 20$. Halle $AD$. \res{$AD = 15$.}
+  \item Tres lotes con linderos paralelos tienen frentes de $12$, $18$ y $30$~m sobre una calle y de $75$~m en total sobre la
+    otra. Halle los frentes sobre la segunda calle. \res{$k = 1.25$: $15$, $22.5$ y $37.5$~m.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use escalas y razones de áreas y volúmenes.}
+\begin{probs}
+  \item En un mapa $1 : 25\,000$, dos puntos están a $4.8$~cm. ¿Qué distancia real los separa? \res{$1.2$~km.}
+  \item En un plano $1 : 250$, ¿cuánto mide una pared de $5$~m? \res{$2$~cm.}
+  \item Una figura de $15$~cm$^2$ se amplía con razón $3$. ¿Cuál es su nueva área? \res{$135$~cm$^2$.}
+  \item Dos figuras semejantes tienen áreas de $20$ y $45$~cm$^2$. ¿Cuál es la razón de semejanza? \res{$k^2 = 2.25$: $k = 1.5$.}
+  \item Un cubo de $125$~cm$^3$ se amplía con razón $2$. ¿Cuál es su nuevo volumen? \res{$1\,000$~cm$^3$.}
+  \item Dos cilindros semejantes tienen volúmenes en la razón $27 : 1$. Si el pequeño mide $8$~cm de alto, ¿cuánto mide el grande? \res{$k = 3$: $24$~cm.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Con el método del espejo: ojos a $1.5$~m, espejo a $1.2$~m de los pies y a $10$~m del árbol. ¿Cuánto mide el árbol? \res{$\tfrac{h}{1.5} = \tfrac{10}{1.2}$: $12.5$~m.}
+  \item Una maqueta a escala $1 : 100$ tiene una fachada de $600$~cm$^2$. ¿Cuál es el área real de la fachada? \res{$600 \cdot 10\,000$~cm$^2$ $= 600$~m$^2$.}
+  \item Una foto de $10 \times 15$~cm se amplía hasta que el lado de $10$ mide $25$. ¿Cuánto mide el otro lado? ¿Cuántas veces
+    más papel usa? \res{$37.5$~cm; $2.5^2 = 6.25$ veces más papel.}
+  \item Una persona de $1.7$~m está a $3$~m de un poste con un bombillo a $5.1$~m de altura. ¿Cuánto mide su sombra? \res{$\tfrac{5.1}{3 + s} = \tfrac{1.7}{s}$: $s = 1.5$~m.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un poste de $4$~m da una sombra de $6$~m. A la misma hora, un edificio da una sombra de $27$~m. El edificio mide
+    \abcd{$18$~m}{$40.5$~m}{$25$~m}{$9$~m} \res{A. La sombra es $1.5$ veces la altura: $27 \div 1.5 = 18$.}
+  \item Dos cubos son del mismo material y la arista del grande es el doble. Si el pequeño pesa $3$~kg, el grande pesa
+    \abcd{$6$~kg}{$12$~kg}{$24$~kg}{$9$~kg} \res{C. El peso va con el volumen: $3 \cdot 2^3 = 24$.}
+  \item En un triángulo $ABC$, $DE \parallel BC$, $AD = 2$, $DB = 6$ y $DE = 3$. Entonces $BC$ mide
+    \abcd{$9$}{$12$}{$6$}{$4$} \res{B. $\tfrac{2}{8} = \tfrac{3}{BC}$: $BC = 12$. (A compara con el pedazo $DB$.)}
+  \item ¿Cuáles figuras son \emph{siempre} semejantes entre sí?
+    \abcd{dos rectángulos}{dos rombos}{dos triángulos isósceles}{dos triángulos equiláteros} \res{D. Sus ángulos siempre miden $60^\circ$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Son semejantes dos triángulos rectángulos cualesquiera? ¿Qué más haría falta? \res{No siempre: además del recto, necesitan otro ángulo igual.}
+  \item Si a una foto se le suman $5$~cm a cada lado, ¿queda semejante a la original? Dé un ejemplo. \res{En general no: $10 \times 20$ pasa a $15 \times 25$, y $\tfrac{15}{10} \ne \tfrac{25}{20}$.}
+  \item Un cubo se amplía con razón $k$. ¿Qué pasa con la razón entre su superficie y su volumen? \res{Se divide entre $k$: la superficie crece por $k^2$ y el volumen por $k^3$.}
+  \item Una estatua se copia con el triple de altura. ¿Cuántas veces más pintura necesita? ¿Y cuántas veces más bronce?
+    \res{$9$ veces más pintura y $27$ veces más bronce.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Razones trigonométricas}
+\begin{entrada}
+\begin{repaso}
+  \item Teorema de Pitágoras (sección 6.2).
+  \item Triángulos semejantes y criterio AA (sección 6.3).
+  \item Dividir y redondear números decimales.
+\end{repaso}
+\introduccion Desde la orilla de un río se ve la punta de una antena que está en la otra orilla. No se puede cruzar, pero sí
+medir dos cosas desde donde uno está: la distancia hasta la orilla de enfrente, con un telémetro, y el ángulo con que hay que
+levantar la mirada para ver la punta. ¿Bastan un ángulo y una distancia para saber la altura? Sí, y la herramienta que lo
+permite son tres números que cada ángulo lleva consigo.
+\end{entrada}
+
+\enlaapp{Lección 6.4 de Matemáticas. En la app inclinas rampas, nombras lados e inclinas miradas; aquí están las definiciones,
+la tabla de valores, las identidades básicas y los ángulos de elevación y depresión.}
+
+\tema{Los lados vistos desde un ángulo} En un triángulo rectángulo, fijemos uno de los ángulos agudos y llamémoslo $\theta$
+(la letra griega «teta»). La hipotenusa sigue siendo la de enfrente del ángulo recto. De los catetos, uno está frente a
+$\theta$ y otro forma parte de él (figura 6.4.1).
+
+\begin{definicion}{Cateto opuesto y cateto adyacente}
+Respecto de un ángulo agudo $\theta$ de un triángulo rectángulo, el \textbf{cateto opuesto} es el que no toca a $\theta$, y el
+\textbf{cateto adyacente} es el cateto que forma parte del ángulo $\theta$. Si se cambia de ángulo agudo, los nombres de los
+catetos se intercambian.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[scale=1]
+  \fill[zhielo!30] (0,0)--(3,0)--(3,1.8)--cycle;
+  \draw[ztinta,line width=.6pt] (0,0)--(3,0)--(3,1.8)--cycle;
+  \draw[znoche,line width=.35pt] (2.78,0)--(2.78,.22)--(3,.22);
+  \draw[zambar,line width=.8pt] (.6,0) arc (0:30.96:.6); \node[font=\zsf\tiny,text=zambar] at (15:.82) {$\theta$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east,align=right] at (1.5,.95) {hipotenusa};
+  \node[font=\zsf\tiny,text=zazul,anchor=west,align=left] at (3,.9) {opuesto\\a $\theta$};
+  \node[font=\zsf\tiny,text=zverde,anchor=north] at (1.5,0) {adyacente a $\theta$};
+\end{tikzpicture}}{Los catetos se nombran desde el ángulo $\theta$: el opuesto está enfrente y el adyacente lo toca.}
+\tema{Seno, coseno y tangente} Tome dos rampas igual de inclinadas, una corta y una larga. Por el criterio AA son triángulos
+semejantes, así que la división entre dos de sus lados da el mismo número en las dos. Ese número depende solo del ángulo, no
+del tamaño, y por eso merece un nombre.
+
+\begin{definicion}{Razones trigonométricas}
+Para un ángulo agudo $\theta$ de un triángulo rectángulo,
+\[ \operatorname{sen}\theta = \frac{\text{opuesto}}{\text{hipotenusa}}, \qquad
+   \cos\theta = \frac{\text{adyacente}}{\text{hipotenusa}}, \qquad
+   \tan\theta = \frac{\text{opuesto}}{\text{adyacente}} . \]
+Se leen «seno», «coseno» y «tangente» de $\theta$.
+\end{definicion}
+
+Una regla para recordarlas es la palabra \textsc{soh-cah-toa}: \textbf{S}eno, \textbf{O}puesto sobre \textbf{H}ipotenusa;
+\textbf{C}oseno, \textbf{A}dyacente sobre \textbf{H}ipotenusa; \textbf{T}angente, \textbf{O}puesto sobre \textbf{A}dyacente.
+
+\Needspace{30mm}
+\begin{ejemplo}{Las seis razones de un triángulo}
+Un triángulo rectángulo tiene catetos de $20$ y $21$ y su hipotenusa mide $29$ (ejemplo 2 de la sección 6.2). Sea $\theta$ el
+ángulo opuesto al cateto de $20$ y $\varphi$ el otro ángulo agudo. Halle seno, coseno y tangente de cada uno.
+
+\solucion Desde $\theta$, el opuesto mide $20$ y el adyacente $21$:
+\[ \operatorname{sen}\theta = \tfrac{20}{29}, \qquad \cos\theta = \tfrac{21}{29}, \qquad \tan\theta = \tfrac{20}{21} . \]
+Desde $\varphi$ los catetos cambian de papel: $\operatorname{sen}\varphi = \tfrac{21}{29}$, $\cos\varphi = \tfrac{20}{29}$ y
+$\tan\varphi = \tfrac{21}{20}$. Observe que $\operatorname{sen}\theta = \cos\varphi$: como $\theta + \varphi = 90^\circ$, el
+seno de un ángulo es el coseno de su complemento. \fin
+\end{ejemplo}
+
+\tema{De una razón a las demás} Si se conoce una razón, se puede dibujar un triángulo que la tenga y completar el tercer lado
+con Pitágoras.
+
+\begin{propiedad}{Relaciones entre las razones}
+Para todo ángulo agudo $\theta$:
+\[ \operatorname{sen}^2\theta + \cos^2\theta = 1, \qquad \tan\theta = \frac{\operatorname{sen}\theta}{\cos\theta}, \qquad
+   \operatorname{sen}\theta = \cos(90^\circ - \theta) . \]
+Además, $0 < \operatorname{sen}\theta < 1$ y $0 < \cos\theta < 1$, porque un cateto es más corto que la hipotenusa.
+\end{propiedad}
+
+\noindent La primera es Pitágoras dividido entre $c^2$: de $a^2 + b^2 = c^2$ sale $\left(\tfrac{a}{c}\right)^2 +
+\left(\tfrac{b}{c}\right)^2 = 1$. La segunda sale de dividir $\tfrac{a}{c}$ entre $\tfrac{b}{c}$: se cancela la $c$ y queda
+$\tfrac{a}{b}$.
+
+\Needspace{30mm}
+\begin{ejemplo}{Conocido el seno}
+Si $\theta$ es agudo y $\operatorname{sen}\theta = \tfrac{5}{13}$, halle $\cos\theta$ y $\tan\theta$.
+
+\solucion Dibuje un triángulo con opuesto $5$ e hipotenusa $13$. El adyacente mide $\sqrt{169 - 25} = \sqrt{144} = 12$.
+Entonces $\cos\theta = \tfrac{12}{13}$ y $\tan\theta = \tfrac{5}{12}$. Compruebe la propiedad 6.4.1:
+$\tfrac{25}{169} + \tfrac{144}{169} = 1$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[scale=.95]
+  \fill[zverde!18] (0,0)--(1.2,0)--(1.2,1.2)--cycle; \draw[ztinta,line width=.6pt] (0,0)--(1.2,0)--(1.2,1.2)--cycle;
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (.6,0) {$1$}; \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.2,.6) {$1$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (.6,.6) {$\sqrt{2}$};
+  \node[font=\zsf\tiny,text=zambar] at (.38,.13) {$45^\circ$};
+  \begin{scope}[shift={(1.9,0)}]
+    \fill[zazul!15] (0,0)--(1,0)--(1,1.732)--cycle; \draw[ztinta,line width=.6pt] (0,0)--(1,0)--(1,1.732)--cycle;
+    \draw[zgris,line width=.4pt,dashed] (1,0)--(2,0)--(1,1.732);
+    \node[font=\zsf\tiny,text=ztinta,anchor=north] at (.5,0) {$1$}; \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1,.85) {$\sqrt{3}$};
+    \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (.5,.87) {$2$};
+    \node[font=\zsf\tiny,text=zambar] at (.33,.14) {$60^\circ$}; \node[font=\zsf\tiny,text=zambar] at (.88,1.25) {$30^\circ$};
+  \end{scope}
+\end{tikzpicture}}{Medio cuadrado y medio triángulo equilátero: de ahí salen las razones de $30^\circ$, $45^\circ$ y $60^\circ$.}
+
+\tema{Los ángulos notables} Para $30^\circ$, $45^\circ$ y $60^\circ$ las razones se obtienen de dos figuras conocidas
+(figura 6.4.2). La diagonal parte un cuadrado de lado $1$ en dos triángulos de $45^\circ$ con hipotenusa $\sqrt{2}$. La altura
+parte un equilátero de lado $2$ en dos triángulos de $30^\circ$ y $60^\circ$, con catetos $1$ y $\sqrt{3}$.
+\begin{center}\zsf\small
+\begin{tabular}{@{}c|ccc@{}}\toprule
+ $\theta$ & $\operatorname{sen}\theta$ & $\cos\theta$ & $\tan\theta$ \\ \midrule
+ $30^\circ$ & $\tfrac{1}{2}$ & $\tfrac{\sqrt{3}}{2}$ & $\tfrac{\sqrt{3}}{3}$ \\[2pt]
+ $45^\circ$ & $\tfrac{\sqrt{2}}{2}$ & $\tfrac{\sqrt{2}}{2}$ & $1$ \\[2pt]
+ $60^\circ$ & $\tfrac{\sqrt{3}}{2}$ & $\tfrac{1}{2}$ & $\sqrt{3}$ \\ \bottomrule
+\end{tabular}\end{center}
+
+\Needspace{30mm}
+\begin{ejemplo}{Con los valores exactos}
+(a) Un triángulo rectángulo tiene un ángulo de $45^\circ$ y una hipotenusa de $8$. ¿Cuánto miden los catetos? (b) Calcule
+$\operatorname{sen}^2 60^\circ - \cos^2 60^\circ$.
+
+\solucion (a) Los dos catetos son iguales y cada uno mide $8 \cdot \operatorname{sen}45^\circ = 8 \cdot \tfrac{\sqrt{2}}{2} =
+4\sqrt{2} \approx 5.66$. (b) $\left(\tfrac{\sqrt{3}}{2}\right)^2 - \left(\tfrac{1}{2}\right)^2 = \tfrac{3}{4} - \tfrac{1}{4} =
+\tfrac{1}{2}$. \fin
+\end{ejemplo}
+
+Para los demás ángulos se usa una calculadora (en modo de grados) o una tabla. En el examen, cuando hace falta un valor, lo
+dan. Esta tabla, con tres decimales, sirve para el resto de la sección.
+\begin{center}\zsf\footnotesize\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}c|cccccccccc@{}}\toprule
+$\theta$ & $10^\circ$ & $20^\circ$ & $25^\circ$ & $35^\circ$ & $40^\circ$ & $50^\circ$ & $55^\circ$ & $65^\circ$ & $70^\circ$ & $80^\circ$ \\ \midrule
+sen & 0.174 & 0.342 & 0.423 & 0.574 & 0.643 & 0.766 & 0.819 & 0.906 & 0.940 & 0.985 \\
+cos & 0.985 & 0.940 & 0.906 & 0.819 & 0.766 & 0.643 & 0.574 & 0.423 & 0.342 & 0.174 \\
+tan & 0.176 & 0.364 & 0.466 & 0.700 & 0.839 & 1.192 & 1.428 & 2.145 & 2.747 & 5.671 \\ \bottomrule
+\end{tabular}\end{center}
+
+\tema{Hallar un lado} Con un ángulo y un lado se halla cualquier otro lado. Se escoge la razón que contiene el lado conocido y
+el buscado, y se despeja.
+
+\Needspace{30mm}
+\begin{ejemplo}{La antena del otro lado del río}
+Desde la orilla, la antena de la introducción está a $45$~m en horizontal, y su punta se ve con un ángulo de $25^\circ$ sobre
+la horizontal. Si el ángulo se midió a ras del suelo, ¿cuánto mide la antena?
+
+\solucion Desde el ángulo de $25^\circ$, la altura $h$ es el cateto opuesto y los $45$~m son el adyacente. La razón que une
+opuesto y adyacente es la tangente:
+\[ \tan 25^\circ = \frac{h}{45} \quad\Longrightarrow\quad h = 45 \cdot \tan 25^\circ \approx 45 \cdot 0.466 \approx 21 \text{ m.} \]
+Si el ángulo se hubiera medido a la altura de los ojos, habría que sumarle a este resultado la estatura hasta los ojos. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Un cable y dos medidas}
+Un cable de $18$~m va de la punta de un poste al suelo y forma con el suelo un ángulo de $65^\circ$. ¿Cuánto mide el poste y a
+qué distancia de su pie está amarrado el cable?
+
+\solucion El cable es la hipotenusa. Desde el ángulo de $65^\circ$, el poste es el opuesto y la distancia es el adyacente:
+\begin{align*}
+  \text{poste} &= 18 \operatorname{sen}65^\circ \approx 18 \cdot 0.906 \approx 16.3 \text{ m}, \\
+  \text{distancia} &= 18 \cos 65^\circ \approx 18 \cdot 0.423 \approx 7.6 \text{ m.}
+\end{align*}
+Compruebe con Pitágoras: $16.3^2 + 7.6^2 \approx 265.7 + 57.8 = 323.5$, y $18^2 = 324$. \fin
+\end{ejemplo}
+
+\Needspace{30mm}
+\begin{ejemplo}{Cuando la incógnita queda abajo}
+Una rampa debe subir $0.9$~m y formar con el piso un ángulo de $10^\circ$. ¿Cuánto debe medir la rampa?
+
+\solucion La altura es el opuesto y la rampa, la hipotenusa:
+\[ \operatorname{sen}10^\circ = \frac{0.9}{L} \quad\Longrightarrow\quad L = \frac{0.9}{\operatorname{sen}10^\circ} \approx
+   \frac{0.9}{0.174} \approx 5.2 \text{ m.} \]
+Cuando la incógnita está en el denominador, se \emph{divide} entre la razón. Multiplicar daría $0.16$~m, una rampa más corta
+que lo que sube: imposible. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.55mm,y=.55mm]
+  \draw[ztinta,line width=.5pt] (-6,0)--(70,0);
+  \fill[zgris!25] (-4,0) rectangle (0,36); \draw[ztinta,line width=.5pt] (-4,0) rectangle (0,36);
+  \draw[zgris,line width=.4pt,dashed] (0,36)--(62,36);
+  \draw[zcoral,line width=.7pt] (0,36)--(62.4,0);
+  \fill[zazul] (59.4,0)--(65.4,0)--(64,2)--(60.6,2)--cycle;
+  \draw[zambar,line width=.6pt] (14,36) arc (0:-30:14); \node[font=\zsf\tiny,text=zambar,anchor=west] at (14,32) {$30^\circ$};
+  \draw[zverde,line width=.6pt] (48.4,0) arc (180:150:14); \node[font=\zsf\tiny,text=zverde,anchor=east] at (47,4.5) {$30^\circ$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=east] at (-4,18) {$36$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (31,0) {$d$};
+\end{tikzpicture}}{El ángulo de depresión, desde arriba, es igual al de elevación desde el bote: son alternos internos entre dos horizontales.}
+
+\tema{Elevación y depresión} En los problemas de alturas los ángulos se miden desde la horizontal.
+
+\begin{definicion}{Ángulo de elevación y de depresión}
+El \textbf{ángulo de elevación} es el que forma la línea de la mirada con la horizontal cuando se mira hacia arriba. El
+\textbf{ángulo de depresión} es el que forma con la horizontal cuando se mira hacia abajo.
+\end{definicion}
+
+\Needspace{30mm}
+\begin{ejemplo}{El bote visto desde el faro}
+Desde lo alto de un faro de $36$~m se ve un bote con un ángulo de depresión de $30^\circ$. ¿A qué distancia horizontal del
+faro está el bote?
+
+\solucion La horizontal del faro y el suelo son paralelas, así que el ángulo en el bote también mide $30^\circ$ (figura 6.4.3).
+Desde el bote, la altura del faro es el opuesto y la distancia $d$ es el adyacente:
+\[ \tan 30^\circ = \frac{36}{d} \quad\Longrightarrow\quad d = \frac{36}{\tan 30^\circ} = \frac{36}{\sqrt{3}/3} = 36\sqrt{3}
+   \approx 62.4 \text{ m.} \]
+La distancia sale mayor que la altura, como debe ser: con un ángulo menor de $45^\circ$, el cateto adyacente es más largo
+que el opuesto. \fin
+\end{ejemplo}
+
+\tema{Hallar el ángulo} Si se conocen dos lados, se calcula una razón y se busca el ángulo que la tiene. En la calculadora es
+la tecla $\operatorname{sen}^{-1}$ (o $\cos^{-1}$, $\tan^{-1}$); en el examen, una tabla o un ángulo notable.
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Qué tan inclinada está la escalera?}
+Una escalera de $5$~m se apoya en una pared con el pie a $1.7$~m de ella. ¿Qué ángulo forma con el piso?
+
+\solucion Desde el ángulo del piso, la distancia a la pared es el adyacente y la escalera, la hipotenusa:
+$\cos\theta = \tfrac{1.7}{5} = 0.34$. En la tabla, $\cos 70^\circ \approx 0.342$: el ángulo es de unos $70^\circ$. Las normas
+de seguridad recomiendan que una escalera de mano forme con el piso un ángulo cercano a $75^\circ$; esta está un poco más
+acostada. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un triángulo rectángulo con trigonometría}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Haga un dibujo y marque el ángulo recto, el ángulo conocido y los datos.
+  \item Nombre los lados \emph{desde el ángulo conocido}: opuesto, adyacente, hipotenusa.
+  \item Escoja la razón que contiene el dato y la incógnita (\textsc{soh-cah-toa}).
+  \item Despeje: si la incógnita está arriba, multiplique; si está abajo, divida.
+  \item Revise: ningún cateto puede ser más largo que la hipotenusa.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item «Opuesto» y «adyacente» no son lados fijos: dependen del ángulo desde el que se mira.
+  \item El seno no se reparte: $\operatorname{sen}60^\circ \approx 0.866$, mientras que $2\operatorname{sen}30^\circ = 1$.
+    Duplicar el ángulo no duplica el seno.
+  \item Con calculadora, revise que esté en grados (DEG). En radianes, $\operatorname{sen}30$ da $-0.988$, un número que no
+    puede ser el seno de un ángulo agudo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Desde lo alto de un edificio de $40$~m se ve un carro estacionado con un ángulo de depresión de $25^\circ$. ¿Cuál expresión da
+la distancia horizontal $d$ entre el carro y el edificio?
+\par\vspace{2mm}
+\opc{A}{$d = 40 \tan 25^\circ$}\quad\opc{B}{$d = 40 / \tan 25^\circ$}\quad
+\opc{C}{$d = 40 \operatorname{sen}25^\circ$}\quad\opc{D}{$d = 40 / \cos 25^\circ$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zcoral}{\textbf{A} pone la altura como adyacente. Desde el carro, $40$ es el opuesto, no el adyacente.}
+\trampa{zverde}{\textbf{B es la correcta.} El ángulo en el carro también mide $25^\circ$; desde él,
+  $\tan 25^\circ = \tfrac{40}{d}$, y $d = \tfrac{40}{\tan 25^\circ} \approx 86$~m.}
+\trampa{zcoral}{\textbf{C} trata los $40$~m como hipotenusa y da un cateto opuesto, no la distancia.}
+\trampa{zcoral}{\textbf{D} no corresponde a ninguna medida de la figura: la línea de la mirada (la hipotenusa) mide
+  $\tfrac{40}{\operatorname{sen}25^\circ}$, y la distancia pedida se halla con la tangente.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle $\operatorname{sen}\theta$, $\cos\theta$ y $\tan\theta$ (op.: opuesto, ady.: adyacente, hip.: hipotenusa).}
+\begin{probs}
+  \item op. $11$, ady. $60$, hip. $61$ \res{$\tfrac{11}{61}$, $\tfrac{60}{61}$ y $\tfrac{11}{60}$.}
+  \item op. $28$, ady. $45$, hip. $53$ \res{$\tfrac{28}{53}$, $\tfrac{45}{53}$ y $\tfrac{28}{45}$.}
+  \item op. $2$, ady. $3$ \res{La hipotenusa es $\sqrt{13}$: $\tfrac{2}{\sqrt{13}}$, $\tfrac{3}{\sqrt{13}}$ y $\tfrac{2}{3}$.}
+  \item op. $1$, hip. $3$ \res{El adyacente es $2\sqrt{2}$: $\tfrac{1}{3}$, $\tfrac{2\sqrt{2}}{3}$ y $\tfrac{\sqrt{2}}{4}$.}
+  \item $\cos\theta = \tfrac{21}{29}$ \res{$\operatorname{sen}\theta = \tfrac{20}{29}$ y $\tan\theta = \tfrac{20}{21}$.}
+  \item $\tan\theta = 1$ \res{$\theta = 45^\circ$: $\operatorname{sen}\theta = \cos\theta = \tfrac{\sqrt{2}}{2}$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use la tabla de esta sección o los valores notables.}
+\begin{probs}
+  \item Hipotenusa $20$, ángulo de $40^\circ$. Halle el cateto opuesto. \res{$20 \cdot 0.643 \approx 12.9$.}
+  \item Adyacente $15$, ángulo de $55^\circ$. Halle el opuesto. \res{$15 \cdot 1.428 \approx 21.4$.}
+  \item Opuesto $9$, ángulo de $30^\circ$. Halle la hipotenusa. \res{$9 \div 0.5 = 18$.}
+  \item Hipotenusa $12$, ángulo de $60^\circ$. Halle el adyacente. \res{$12 \cdot 0.5 = 6$.}
+  \item Adyacente $10$, ángulo de $20^\circ$. Halle la hipotenusa. \res{$10 \div 0.940 \approx 10.6$.}
+  \item Los dos catetos miden $7$. ¿Cuánto miden los ángulos agudos? \res{$45^\circ$ cada uno.}
+\end{probs}
+\grupo{En los problemas 13 a 16 use los valores exactos.}
+\begin{probs}
+  \item $\operatorname{sen}30^\circ + \cos 60^\circ$ \res{$1$.}
+  \item $\tan 60^\circ \cdot \tan 30^\circ$ \res{$1$.}
+  \item $2 \operatorname{sen}30^\circ \cos 30^\circ$ \res{$\tfrac{\sqrt{3}}{2}$, que es $\operatorname{sen}60^\circ$.}
+  \item En un triángulo de $30^\circ$ y $60^\circ$ el cateto largo mide $9$. Halle el corto y la hipotenusa. \res{Corto $3\sqrt{3} \approx 5.2$; hipotenusa $6\sqrt{3} \approx 10.4$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un avión despega con un ángulo de $20^\circ$ y recorre $2$~km en línea recta. ¿A qué altura está? \res{$2 \cdot 0.342 = 0.684$~km, unos $684$~m.}
+  \item Una escalera de $6$~m forma con el piso un ángulo de $70^\circ$. ¿Hasta qué altura llega en la pared? \res{$6 \cdot 0.940 \approx 5.6$~m.}
+  \item Desde $25$~m de un edificio se ve el techo con un ángulo de elevación de $50^\circ$, medido desde el suelo. ¿Cuánto mide el edificio? \res{$25 \cdot 1.192 \approx 29.8$~m.}
+  \item Desde un acantilado de $80$~m se ve un barco con un ángulo de depresión de $10^\circ$. ¿A qué distancia horizontal está? \res{$80 \div 0.176 \approx 454$~m.}
+  \item Una rampa de $4$~m sube $1$~m. ¿Entre qué dos ángulos de la tabla está su inclinación? \res{$\operatorname{sen}\theta = 0.25$: entre $10^\circ$ y $20^\circ$.}
+  \item Una cometa tiene $60$~m de cuerda tensa, que forma $55^\circ$ con la horizontal, y la mano está a $1.2$~m del suelo. ¿A qué altura vuela? \res{$60 \cdot 0.819 + 1.2 \approx 50.3$~m.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un triángulo rectángulo, el cateto opuesto a $\theta$ mide $20$ y la hipotenusa $29$. El coseno de $\theta$ es
+    \abcd{$\tfrac{20}{29}$}{$\tfrac{21}{29}$}{$\tfrac{20}{21}$}{$\tfrac{29}{21}$} \res{B. El adyacente mide $\sqrt{841 - 400} = 21$.}
+  \item Una escalera de largo $L$ forma un ángulo $\theta$ con el piso. La altura $h$ a la que llega es
+    \abcd{$L \operatorname{sen}\theta$}{$L \cos\theta$}{$L \tan\theta$}{$\dfrac{L}{\operatorname{sen}\theta}$} \res{A. La altura es el opuesto y la escalera la hipotenusa.}
+  \item Si $\theta$ es agudo y $\operatorname{sen}\theta = 0.6$, entonces $\tan\theta$ es
+    \abcd{$0.8$}{$0.75$}{$1.33$}{$0.4$} \res{B. $\cos\theta = 0.8$ y $\tan\theta = \tfrac{0.6}{0.8} = 0.75$.}
+  \item Un poste de $6$~m da una sombra de $6\sqrt{3}$~m. El ángulo de elevación del sol es
+    \abcd{$30^\circ$}{$45^\circ$}{$60^\circ$}{$90^\circ$} \res{A. $\tan\theta = \tfrac{6}{6\sqrt{3}} = \tfrac{\sqrt{3}}{3}$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué el seno de un ángulo agudo nunca es mayor que $1$? ¿Puede serlo la tangente? \res{Porque el opuesto es más corto que la hipotenusa. La tangente sí: basta que el opuesto sea mayor que el adyacente.}
+  \item Si $\theta$ crece de $0^\circ$ a $90^\circ$, ¿qué pasa con $\operatorname{sen}\theta$, $\cos\theta$ y $\tan\theta$? \res{El seno crece de $0$ a $1$, el coseno decrece de $1$ a $0$ y la tangente crece sin límite.}
+  \item Compare $\operatorname{sen}30^\circ + \operatorname{sen}30^\circ$ con $\operatorname{sen}60^\circ$. ¿Qué concluye? \res{$1 \ne 0.866$: el seno de una suma no es la suma de los senos.}
+  \item ¿Por qué no se puede hablar del seno de un ángulo de $120^\circ$ con la definición de esta sección? \res{Porque un triángulo rectángulo no puede tener un ángulo obtuso; para eso hace falta otra definición, con el círculo.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un ángulo y su suplemento se diferencian en $50^\circ$. ¿Cuánto mide cada uno? \resp{$65^\circ$ y $115^\circ$.}
+  \item Los ángulos de un triángulo miden $x$, $2x$ y $x + 40$ grados. Halle los tres. \resp{$4x + 40 = 180$: $35^\circ$, $70^\circ$ y $75^\circ$.}
+  \item Entre dos paralelas, dos ángulos correspondientes miden $(5x - 12)^\circ$ y $(3x + 22)^\circ$. ¿Cuánto mide cada uno? \resp{$x = 17$: $73^\circ$.}
+  \item Dos lados de un triángulo miden $7$ y $19$. ¿Cuántos valores enteros puede tener el tercero? \resp{De $13$ a $25$: son $13$ valores.}
+  \item Los catetos de un triángulo rectángulo miden $16$ y $63$. Halle la hipotenusa. \resp{$\sqrt{256 + 3\,969} = \sqrt{4\,225} = 65$.}
+  \item Clasifique según sus ángulos el triángulo de lados $9$, $10$ y $14$. \resp{Obtusángulo: $81 + 100 = 181 < 196$.}
+  \item Halle la diagonal de un rectángulo de $2.4$~m por $1.8$~m. \resp{$\sqrt{5.76 + 3.24} = 3$~m.}
+  \item Halle la distancia entre $(-3, -1)$ y $(5, 14)$. \resp{$\sqrt{64 + 225} = 17$.}
+  \item En un triángulo $ABC$, $DE \parallel BC$, $AD = 5$, $DB = 10$ y $BC = 18$. Halle $DE$. \resp{$k = \tfrac{5}{15}$: $DE = 6$.}
+  \item En un mapa $1 : 50\,000$, dos pueblos están a $3.4$~cm. ¿Qué distancia real los separa? \resp{$170\,000$~cm $= 1.7$~km.}
+  \item Una figura se amplía con razón $4$. Si su área era $7$~cm$^2$, ¿cuál es la nueva? Si era un recipiente de $2$~L de
+    la misma forma, ¿cuánto guardaría? \resp{$112$~cm$^2$; $2 \cdot 64 = 128$~L.}
+  \item Si $\theta$ es agudo y $\cos\theta = \tfrac{33}{65}$, halle $\operatorname{sen}\theta$ y $\tan\theta$. \resp{El opuesto mide $56$: $\tfrac{56}{65}$ y $\tfrac{56}{33}$.}
+  \item Desde $60$~m de una torre se ve la punta con un ángulo de elevación de $40^\circ$, medido desde el suelo. ¿Cuánto mide la torre? \resp{$60 \cdot 0.839 \approx 50.3$~m.}
+  \item Una escalera de $8$~m llega a $7.5$~m de altura en una pared. ¿Qué ángulo forma, aproximadamente, con el piso? \resp{$\operatorname{sen}\theta \approx 0.94$: unos $70^\circ$.}
+  \item Un tobogán recto de $6$~m forma $30^\circ$ con el piso. ¿Desde qué altura se lanza uno? \resp{$6 \cdot \operatorname{sen}30^\circ = 3$~m.}
+  \item Un triángulo isósceles tiene lados iguales de $10$ y ángulos de la base de $50^\circ$. Halle su altura y su base. \resp{Altura $10 \operatorname{sen}50^\circ \approx 7.66$; base $2 \cdot 10 \cos 50^\circ \approx 12.86$.}
+\end{probs}
+\end{problemas}

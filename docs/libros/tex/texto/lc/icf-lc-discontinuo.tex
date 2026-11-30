@@ -1,0 +1,1149 @@
+% Capítulo «Textos discontinuos» (mundo icf-lc-discontinuo de la app). Libro 2, Lectura Crítica.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Textos e imágenes originales, dibujados en TikZ;
+% los ejemplos no repiten los de la app.
+\usetikzlibrary{shapes.symbols}
+% ---------- piezas de dibujo propias del capítulo (prefijo icflcdiscontinuo) ----------
+% persona: posición de los pies, color de la ropa, escala, color del pelo, cara (código TikZ; la cabeza tiene centro (0,15))
+\providecommand{\icflcdiscontinuoPersona}[5]{\begin{scope}[shift={#1},scale=#3]
+  \fill[#2!40] (-4,0) -- (-3.6,8.5) to[out=90,in=180] (0,11) to[out=0,in=90] (3.6,8.5) -- (4,0) -- cycle;
+  \draw[ztinta,line width=.35pt] (-4,0) -- (-3.6,8.5) to[out=90,in=180] (0,11) to[out=0,in=90] (3.6,8.5) -- (4,0);
+  \fill[zambar!22] (0,15) circle (3.6);
+  \fill[#4] (-3.6,15.3) arc (180:0:3.6) .. controls (2,17) and (-2,17) .. cycle;
+  \draw[ztinta,line width=.35pt] (0,15) circle (3.6);
+  \fill[ztinta] (-1.2,15) circle (.38) (1.2,15) circle (.38);
+  #5\end{scope}}
+\providecommand{\icflcdiscontinuoRisa}{\draw[ztinta,line width=.35pt] (-1.4,13.3) to[bend right=55] (1.4,13.3);}
+\providecommand{\icflcdiscontinuoSerio}{\draw[ztinta,line width=.35pt] (-1.1,13.1) -- (1.1,13.1);}
+\providecommand{\icflcdiscontinuoTriste}{\draw[ztinta,line width=.35pt] (-1.3,12.7) to[bend left=55] (1.3,12.7);}
+\providecommand{\icflcdiscontinuoGrita}{\fill[ztinta] (0,12.9) ellipse (.9 and .75);}
+\providecommand{\icflcdiscontinuoOjeras}{\draw[zviol,line width=.3pt] (-2,14.1) to[bend right=45] (-.5,14.1) (.5,14.1) to[bend right=45] (2,14.1);}
+% globo de diálogo: centro, ancho del texto, texto, punta
+\providecommand{\icflcdiscontinuoGlobo}[4]{%
+  \node[draw=ztinta,fill=white,line width=.4pt,rounded corners=1.8mm,inner sep=1mm,text width=#2,align=center,font=\zsf\tiny,text=ztinta] (G) at #1 {#3};
+  \fill[white] ($(G.south)+(-1.1,.35)$) -- #4 -- ($(G.south)+(1.1,.35)$) -- cycle;
+  \draw[ztinta,line width=.4pt] ($(G.south)+(-1.1,0)$) -- #4 -- ($(G.south)+(1.1,0)$);}
+% globo de pensamiento: centro, ancho del texto, texto, punta (el último circulito)
+\providecommand{\icflcdiscontinuoNube}[4]{%
+  \node[cloud,cloud puffs=11,aspect=2.4,draw=ztinta,fill=white,line width=.4pt,inner sep=0pt,text width=#2,align=center,font=\zsf\tiny,text=ztinta] (N) at #1 {#3};
+  \coordinate (P) at #4;
+  \filldraw[fill=white,draw=ztinta,line width=.35pt] ($(N.south)!.5!(P)$) circle (.85) (P) circle (.5);}
+% grito: centro, texto
+\providecommand{\icflcdiscontinuoGrito}[2]{\node[starburst,starburst points=13,starburst point height=1.7mm,draw=ztinta,fill=zambar!30,line width=.4pt,inner sep=.4mm,font=\zsf\bfseries\tiny,text=ztinta,align=center] at #1 {#2};}
+% cartela del narrador: esquina superior izquierda, texto
+\providecommand{\icflcdiscontinuoCartela}[2]{\node[draw=ztinta,fill=zambar!22,line width=.4pt,anchor=north west,font=\zsf\tiny\itshape,text=ztinta,inner sep=.9mm] at #1 {#2};}
+% texto discontinuo para los ejercicios, con el mismo marco que «lectura»: título, fuente y dibujo
+\ifcsname icflcdiscontinuoTexto\endcsname\expandafter\renewenvironment\else\expandafter\newenvironment\fi{icflcdiscontinuoTexto}[2]{\par\vspace{4mm}\noindent\begin{minipage}{\linewidth}
+  {\color{zazul}\rule[.6ex]{\linewidth}{.5pt}}\par\vspace{1mm}\noindent{\zsf\bfseries\color{znoche}#1}\hfill{\zsf\scriptsize\color{zgris}#2}\par\vspace{2mm}\centering}
+  {\par\vspace{2mm}\noindent{\color{zazul}\rule[.6ex]{\linewidth}{.5pt}}\end{minipage}\par\vspace{3mm}}
+
+\capitulo{Textos\\discontinuos}{%
+  \lista{6.1}{Infografías, tablas y etiquetas}
+  \lista{6.2}{Cómics y caricaturas}
+  \lista{6.3}{Textos que mezclan formatos}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[ztinta,line width=.5pt] (0,4)--(24,4);
+    \foreach \x/\h/\c in {2/14/zazul,8/24/zazul,14/9/zcoral,20/18/zazul}{\fill[\c!25] (\x,4) rectangle ++(3.6,\h); \draw[\c,line width=.45pt] (\x,4) rectangle ++(3.6,\h);}
+    \node[font=\zsf\tiny,text=zgris] at (12,0.5) {una tabla, una gráfica};
+    \draw[ztinta,line width=.7pt] (29,2) rectangle (55,40);
+    \icflcdiscontinuoPersona{(37,4)}{zverde}{.95}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoGlobo{(45,31)}{13mm}{¿Y esto qué dice?}{(40,23)}
+    \node[font=\zsf\tiny,text=zgris] at (42,-1.5) {una viñeta};
+    \fill[zambar!15] (62,6) -- (80,6) -- (80,32) -- (71,40) -- (62,32) -- cycle;
+    \draw[zambar,line width=.5pt] (62,6) -- (80,6) -- (80,32) -- (71,40) -- (62,32) -- cycle;
+    \draw[zambar,line width=.5pt] (71,34) circle (1.3);
+    \foreach \y/\l in {26/14,22/10,18/14,14/8,10/12}{\draw[zambar!70,line width=.9pt,line cap=round] (64.5,\y) -- ++(\l,0);}
+    \node[font=\zsf\tiny,text=zgris] at (71,1.5) {una etiqueta};
+  \end{tikzpicture}}{%
+  No todo se lee de izquierda a derecha y de arriba abajo. El horario de buses, la factura del gas, el empaque de unas
+  galletas, el afiche de una campaña, una tira cómica, la página de un periódico con su foto y su gráfica: son textos que
+  se leen \emph{por partes}, saltando de una pieza a otra. Se llaman textos discontinuos, y hoy son la mayoría de lo que
+  leemos en un día.
+
+  En este capítulo aprenderá a leerlos con el mismo cuidado que un ensayo. Primero las infografías, las tablas y las
+  etiquetas: qué hace cada pieza, por qué el tamaño y el color también comunican y por qué un número sin su total no dice
+  casi nada. Después los cómics y las caricaturas: globos, cartelas, planos, lo que pasa entre viñetas y la ironía. Al final,
+  las páginas que mezclan texto, foto, gráfica y testimonios, y cómo sacar una conclusión que respete todas sus piezas.
+
+  En el examen estas preguntas premian al que mira despacio. La respuesta casi siempre está en una pieza pequeña ---la nota
+  al pie, el total de una columna, un detalle del dibujo--- y la trampa casi siempre es leer algo que el texto no muestra:
+  una causa, una generalización, la opinión del autor puesta en boca de un personaje.}
+
+% =====================================================================
+\seccion{Infografías, tablas y etiquetas}
+\begin{entrada}
+\begin{repaso}
+  \item Ubicar un dato explícito (sección 1.1).
+  \item Porcentajes: $30$ de $120$ es $\tfrac{30}{120} = 25\,\%$.
+  \item Tesis e intención de un texto (sección 3.1).
+\end{repaso}
+\introduccion En la cartelera del colegio hay un afiche de una carrera atlética. En el centro, en letras enormes:
+«¡Inscripción gratis!». En una esquina, en letra diminuta: «Camiseta y número oficial: \$\,35\,000. Sin número no se puede
+correr». Las dos frases están en el mismo papel y dicen cosas que casi se contradicen. ¿Cuál leyó usted primero? ¿Cuál
+decide si la carrera es gratis? Esta sección enseña a leer los textos que se miran por partes, en los que el lugar, el
+tamaño y el color de cada pieza también hablan.
+\begin{center}\itshape ¿Qué dice cada parte, y qué dicen todas juntas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.1 de Lectura Crítica. En la app destapas una infografía pieza por pieza y llevas cada pregunta al lugar
+donde se responde; aquí están las definiciones, más textos y las cuentas que el examen pide hacer.}
+
+\tema{En fila o por partes} Un cuento se lee en fila: cada oración sigue a la anterior y el orden no se puede cambiar. Un
+horario de clases no: uno busca su día, baja a la hora y lee la casilla. Nadie lo lee entero, de la primera a la última.
+
+\begin{definicion}{Texto continuo y texto discontinuo}
+Un \textbf{texto continuo} está hecho de oraciones y párrafos que se leen en orden (un cuento, una noticia, un ensayo). Un
+\textbf{texto discontinuo} organiza la información en piezas que se leen por separado y en el orden que necesite el lector:
+tablas, gráficas, mapas, infografías, formularios, etiquetas, avisos, cómics.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\l in {30/16,27/16,24/16,21/12,17/16,14/16,11/9}{\draw[zgris!70,line width=1pt,line cap=round] (0,\y)--(\l,\y);}
+  \node[font=\zsf\tiny,text=zgris] at (8,5) {en fila};
+  \draw[zazul,line width=.5pt,fill=zhielo!20] (22,22) rectangle (38,32);
+  \foreach \x/\h in {24/3,28/6,32/4.5}{\fill[zazul!50] (\x,23) rectangle ++(2.5,\h);}
+  \draw[zverde,line width=.5pt,fill=zverde!12] (22,11) rectangle (29,19);
+  \draw[zcoral,line width=.5pt,fill=zcoral!10] (31,11) rectangle (38,19);
+  \node[font=\zsf\bfseries\tiny,text=zcoral] at (34.5,15) {3\%};
+  \foreach \y in {14,16}{\draw[zverde!70,line width=.7pt] (23,\y)--(28,\y);}
+  \node[font=\zsf\tiny,text=zgris] at (30,5) {por partes};
+\end{tikzpicture}}{Un texto continuo se recorre de principio a fin; uno discontinuo se consulta pieza por pieza.}
+
+\begin{ejemplo}{¿Continuo o discontinuo?}
+Clasifique: (a) una columna de opinión; (b) la factura del agua; (c) el mapa de las rutas de un sistema de buses; (d) una
+fábula; (e) la tabla de posiciones de un campeonato; (f) una carta de un abuelo a su nieta.
+
+\solucion Son continuos (a), (d) y (f): se leen oración tras oración y su sentido depende del orden. Son discontinuos (b), (c)
+y (e). En la factura se busca el valor a pagar o la fecha límite sin leer lo demás; en el mapa se sigue una sola ruta; en la
+tabla de posiciones se cruza un equipo con una columna (puntos, partidos, goles). \fin
+\end{ejemplo}
+
+Los textos discontinuos no son «más fáciles» por tener menos palabras. Exigen otra habilidad: saber \emph{dónde} buscar y
+cómo se relacionan las piezas entre sí.
+
+\tema{Las piezas de una infografía} Una infografía junta en una sola imagen un título, dibujos, cifras y textos cortos para
+explicar un tema de un vistazo. Cada pieza responde una pregunta distinta, y conviene saber cuál antes de leer.
+
+\begin{definicion}{Infografía y sus piezas}
+Una \textbf{infografía} es un texto discontinuo que explica un tema combinando imagen, cifras y texto breve. Sus piezas
+típicas son: el \textbf{título} (el tema o la pregunta), el \textbf{cuerpo visual} (gráficas, dibujos, íconos), los
+\textbf{datos destacados}, los \textbf{textos de apoyo} (explicaciones y llamados a actuar) y la \textbf{nota} con la
+\textbf{fuente}, que dice de dónde salen los datos y qué cubren.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zhielo!10] (0,0) rectangle (120,72); \draw[zazul!50,line width=.5pt] (0,0) rectangle (120,72);
+  \fill[znoche] (0,62) rectangle (120,72);
+  \node[anchor=west,font=\zsf\bfseries\small,text=white] at (4,67) {¿Cuánto duermen los adolescentes de Valle Alto?};
+  % bloque izquierdo
+  \node[font=\zsf\bfseries\fontsize{24}{24}\selectfont,text=zcoral] at (21,49) {6.4\,h};
+  \node[font=\zsf\tiny,text=ztinta,text width=32mm,align=center] at (21,39.5) {horas por noche, en promedio, en días de colegio};
+  \fill[zverde!18] (5,26) rectangle (37,33); \draw[zverde,line width=.4pt] (5,26) rectangle (37,33);
+  \node[font=\zsf\tiny,text=zverde!70!black,text width=30mm,align=center] at (21,29.5) {Se recomiendan de 8 a 10 horas};
+  % bloque central: barras
+  \node[font=\zsf\bfseries\tiny,text=znoche] at (67,57) {Horas por grado};
+  \fill[zverde!15] (77.2,28) rectangle (84,53);
+  \node[font=\zsf\tiny,text=zverde!70!black,align=center] at (80.6,50.5) {8 a 10};
+  \foreach \y/\g/\h in {46/9.º/6.9,39/10.º/6.4,32/11.º/5.9}{%
+    \fill[zazul!30] (50,\y) rectangle ({50+3.4*\h},\y+4.5); \draw[zazul,line width=.4pt] (50,\y) rectangle ({50+3.4*\h},\y+4.5);
+    \node[font=\zsf\tiny,text=ztinta,anchor=east] at (49.3,\y+2.25) {\g};
+    \node[font=\zsf\bfseries\tiny,text=zazul,anchor=west] at ({50.4+3.4*\h},\y+2.25) {\h};}
+  \draw[ztinta,line width=.4pt] (50,28)--(50,53) (50,28)--(84,28);
+  \foreach \v in {0,5,10}{\draw[ztinta,line width=.4pt] ({50+3.4*\v},28)--({50+3.4*\v},27); \node[font=\zsf\tiny,text=zgris] at ({50+3.4*\v},25.3) {\v\,h};}
+  % bloque derecho: celular
+  \draw[ztinta,line width=.5pt,fill=white,rounded corners=1.5mm] (97,36) rectangle (109,56);
+  \fill[zazul!25] (98.5,39) rectangle (107.5,53);
+  \fill[ztinta] (103,37.5) circle (.6);
+  \node[font=\zsf\bfseries\scriptsize,text=zcoral] at (103,31) {72\,\%};
+  \node[font=\zsf\tiny,text=ztinta,text width=26mm,align=center] at (103,24.5) {usa el celular en la cama después de las 11 p.\,m.};
+  % llamado y nota
+  \fill[zazul!12] (0,12) rectangle (120,18);
+  \node[font=\zsf\bfseries\tiny,text=zazul] at (60,15) {Apaga la pantalla a las 10 p.\,m.: tu cuerpo te lo agradecerá};
+  \node[font=\zsf\tiny,text=zgris,anchor=north west,text width=78mm] at (3,9.5) {Nota: encuesta a 520 estudiantes de 9.º a 11.º de cuatro colegios públicos de Valle Alto, en octubre. Son las horas que cada estudiante dijo dormir.};
+  \node[font=\zsf\tiny,text=zgris,anchor=north east,text width=32mm,align=right] at (117,9.5) {Fuente: Secretaría de Salud de Valle Alto};
+\end{tikzpicture}}{Una infografía original. Cada pieza responde una pregunta distinta: el título, la cifra grande, las barras, el
+celular, el llamado y la nota.}
+
+\begin{ejemplo}{¿Dónde se busca cada cosa?}
+Diga en qué pieza de la infografía (figura 6.1.2) se responde cada pregunta. (a) ¿Cuánto duermen los estudiantes de
+11.º? (b) ¿Se preguntó también en colegios privados? (c) ¿Cuántas horas debería dormir un adolescente? (d) ¿Quién hizo el
+estudio? (e) ¿Qué propone hacer la infografía?
+
+\solucion (a) En las barras: $5.9$ horas. (b) En la nota: el estudio cubre \emph{cuatro colegios públicos}; los privados no
+están. (c) En la franja verde: de $8$ a $10$ horas, y también en el sombreado verde de la gráfica. (d) En la fuente: la
+Secretaría de Salud de Valle Alto. (e) En el llamado de la franja azul: apagar la pantalla a las $10$ p.\,m.
+
+Observe que dos de las cinco respuestas están en la letra más pequeña de la página. La nota y la fuente casi nunca son
+decoración: dicen qué tan lejos llegan los datos. \fin
+\end{ejemplo}
+
+\tema{La forma también dice} En un texto continuo todas las palabras tienen el mismo tamaño. En uno discontinuo, no: el
+diseñador decide qué se ve primero y qué casi no se ve. Esas decisiones también son parte del mensaje.
+
+\begin{definicion}{Jerarquía visual}
+La \textbf{jerarquía visual} es el orden de importancia que el diseño da a las piezas mediante el tamaño, el color, la
+posición y el contraste. Lo grande, lo central y lo de colores fuertes se lee primero y parece más importante; lo pequeño y
+lo gris se lee al final, o no se lee.
+\end{definicion}
+
+\begin{ejemplo}{Lo que el diseño destaca}
+En la infografía de la figura 6.1.2, ¿qué pieza destaca más el diseño, y qué busca con eso?
+
+\solucion La pieza más grande y de color más fuerte es la cifra «$6.4$ h», en coral. Al lado, en verde y más pequeño, está lo
+recomendado: de $8$ a $10$ horas. El diseño pone la cifra real en primer plano para que el lector la compare con lo
+recomendado y sienta que falta sueño. El color también ayuda: el coral se asocia con alerta y el verde con lo sano.
+
+La intención no es engañar; es convencer. Pero lo que más pesa para juzgar los datos ---quién respondió y cómo se midió---
+quedó en la letra gris del pie. Un buen lector lee también lo que el diseño no destaca. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!12,rounded corners=2mm] (0,0) rectangle (44,64); \draw[zambar,line width=.5pt,rounded corners=2mm] (0,0) rectangle (44,64);
+  \node[font=\zsf\bfseries\small,text=zambar!75!black] at (22,58) {AVENITAS};
+  \node[font=\zsf\tiny,text=ztinta] at (22,53.5) {galletas integrales de avena};
+  \node[starburst,starburst points=14,starburst point height=2mm,draw=zverde,fill=zverde!22,line width=.5pt,font=\zsf\bfseries\scriptsize,text=zverde!60!black,align=center,inner sep=.6mm] at (22,42) {¡Fuente\\de fibra!};
+  \fill[white] (3,3) rectangle (41,31); \draw[ztinta,line width=.4pt] (3,3) rectangle (41,31);
+  \node[font=\zsf\bfseries\tiny,text=ztinta,anchor=north west] at (4,30.3) {Información nutricional};
+  \draw[ztinta,line width=.6pt] (4,26.3)--(40,26.3);
+  \node[font=\zsf\tiny,text=ztinta,anchor=north west,text width=35mm] at (4,25.8) {Porción: 2 galletas (25 g)\\Porciones por paquete: 8};
+  \draw[ztinta,line width=.3pt] (4,19.2)--(40,19.2);
+  \node[font=\zsf\bfseries\tiny,text=ztinta,anchor=north west] at (4,19.1) {Por porción};
+  \foreach \y/\a/\b in {14.2/Energía/120 kcal,11.4/Grasa total/5 g,8.6/Azúcares/9 g,5.8/Fibra/2 g}{%
+    \node[font=\zsf\tiny,text=ztinta,anchor=west] at (4,\y) {\a}; \node[font=\zsf\tiny,text=ztinta,anchor=east] at (40,\y) {\b};
+    \draw[zlinea,line width=.2pt] (4,\y-1.4)--(40,\y-1.4);}
+\end{tikzpicture}}{Una etiqueta original. Lo que se anuncia va en grande; la porción, en la tabla.}
+
+\tema{La trampa de la porción} Las tablas nutricionales informan por \emph{porción}, y la porción la escoge el fabricante.
+Si el empaque trae varias, cada cifra de la tabla se multiplica.
+
+\begin{ejemplo}{El paquete entero}
+Según la etiqueta de la figura 6.1.3, ¿cuántos gramos de azúcares y cuántas calorías trae el paquete completo? ¿Qué pieza
+de la etiqueta pesa más en el diseño?
+
+\solucion La tabla da los valores \emph{por porción}, y una porción son apenas $2$ galletas. El paquete trae $8$ porciones:
+\[ \anotab{azúcares por porción}{9\text{ g}} \times \anotab{porciones}{8} = 72\text{ g de azúcares}, \qquad 120\text{ kcal} \times 8 = 960\text{ kcal}. \]
+Quien se come el paquete entero mientras estudia y mira solo la tabla cree haber comido $9$ g de azúcar; comió ocho veces
+eso. En el diseño, lo más visible es el estallido verde «¡Fuente de fibra!»: destaca lo que conviene a la venta. La
+fibra es real, pero el azúcar está en la misma tabla, con el mismo tamaño de letra que todo lo demás. \fin
+\end{ejemplo}
+
+\tema{Un número y su total} En una tabla el número más grande llama la atención, pero muchas veces no responde la
+pregunta. Para comparar grupos de distinto tamaño hay que comparar \emph{proporciones}.
+
+\begin{definicion}{Cantidad absoluta y cantidad relativa}
+Una \textbf{cantidad absoluta} cuenta cuántos casos hay (540 vacunados). Una \textbf{cantidad relativa} los compara con su
+total: una fracción, un porcentaje o una tasa («$60\,\%$ de los habitantes», «$9$ por cada $1\,000$»). Para comparar grupos
+de distinto tamaño se usan cantidades relativas.
+\end{definicion}
+
+\begin{ejemplo}{¿Dónde se vacunó más?}
+Según la tabla de la figura 6.1.4, ¿en qué vereda se vacunó más gente? ¿Y en cuál se vacunó una mayor parte de la
+población?\figmargen{\zsf\scriptsize\begin{tabular}{@{}lrr@{}}
+\multicolumn{3}{@{}l}{\bfseries Vacunación en tres veredas}\\\toprule
+Vereda & Habitantes & Vacunados \\\midrule
+La Esperanza & 400 & 300 \\
+El Roble & 150 & 135 \\
+Santa Ana & 900 & 540 \\\midrule
+Total & 1\,450 & 975 \\\bottomrule
+\multicolumn{3}{@{}l}{\tiny\color{zgris}Fuente: puesto de salud, censo de junio.}
+\end{tabular}}{Una tabla original. Los totales de cada fila son tan importantes como los vacunados.}
+
+\solucion En número absoluto, Santa Ana: $540$ vacunados. Pero Santa Ana también es la vereda más grande. Con su total:
+\[ \text{La Esperanza: } \tfrac{300}{400} = 75\,\%, \qquad \text{El Roble: } \tfrac{135}{150} = 90\,\%, \qquad \text{Santa Ana: } \tfrac{540}{900} = 60\,\%. \]
+El Roble, la vereda con menos vacunados, tiene la mayor cobertura; Santa Ana, la de más vacunados, tiene la menor. Las dos
+preguntas tienen respuestas opuestas. En el examen, la palabra que decide es la que sigue: «más vacunados» pide la cantidad
+absoluta; «mayor proporción», «mayor cobertura» o «más probable» piden la relativa. \fin
+\end{ejemplo}
+
+\tema{Lo que la tabla no dice} Una tabla dice \emph{cuánto}; casi nunca dice \emph{por qué}. Y dice cuánto solo para los
+casos que se midieron. Las dos trampas más frecuentes son leer una causa y estirar los datos a quien no se midió.
+
+\begin{propiedad}{Los límites de un dato}
+Un texto discontinuo permite afirmar lo que sus cifras muestran, para la población y el momento que dice la nota. No permite
+afirmar, sin otra información: (i) la \textbf{causa} de una diferencia o de un cambio, aunque dos cifras aparezcan juntas;
+(ii) que lo medido vale para \textbf{otra población}, otro lugar u otro momento.
+\end{propiedad}
+
+\begin{ejemplo}{La causa que no está}
+Un líder comunal lee la tabla de la figura 6.1.4 y dice: «Santa Ana tiene la cobertura más baja porque su gente desconfía
+de las vacunas». ¿Lo dice la tabla?
+
+\solucion La tabla dice que Santa Ana tiene la cobertura más baja: $60\,\%$. No dice por qué. La desconfianza es una
+explicación posible, pero hay otras igual de compatibles con las cifras: que Santa Ana quede más lejos del puesto de
+salud, que se acabaran las dosis, que mucha gente trabaje en jornadas que no coinciden con el horario de vacunación. Para
+saber cuál es la causa haría falta otra información. La frase del líder empieza en la tabla y termina fuera de ella. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Hasta dónde llega la nota}
+Un estudiante escribe, a partir de la figura 6.1.2: «Los adolescentes colombianos duermen $6.4$ horas por noche, y el
+celular es la causa de que duerman poco». Señale los dos problemas.
+
+\solucion \textit{Primero, el alcance.} La nota dice que se encuestó a estudiantes de cuatro colegios públicos de Valle
+Alto. No se puede pasar a «los adolescentes colombianos»: faltan los colegios privados, otras ciudades, el campo. Además,
+son horas que cada estudiante \emph{dijo} dormir, no horas medidas. \textit{Segundo, la causa.} La infografía pone el dato
+del celular ($72\,\%$) al lado del dato del sueño, y el llamado sugiere una relación, pero en ninguna parte se muestra que
+quienes usan el celular duerman menos que quienes no. La cercanía en la página no es una prueba. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un texto discontinuo}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el título y la fuente: de qué trata y quién lo hizo.
+  \item Recorra las piezas y diga qué pregunta responde cada una. Lea también la letra pequeña.
+  \item Antes de comparar, busque los totales y las unidades; pase a porcentajes si los grupos son de distinto tamaño.
+  \item Lea la nota: a quién, dónde, cuándo y cómo se midió.
+  \item Separe lo que las cifras muestran de lo que el diseño sugiere: una causa o una generalización necesitan otra prueba.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item En una etiqueta, «porción», «por $100$ g» y «por envase» son totales distintos. Antes de comparar dos productos,
+    asegúrese de que hablan del mismo total.
+  \item Una infografía puede ser honesta en sus cifras y, aun así, inclinar la lectura con el diseño. Las dos cosas se
+    evalúan por separado.
+  \item Si la pregunta dice «según la tabla», la respuesta debe poder señalarse en la tabla. Si necesita una razón que no
+    está, la opción dice de más.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Según la infografía de la figura 6.1.2, es correcto afirmar que
+\par\vspace{2mm}
+\opc{A}{los estudiantes de 11.º dicen dormir, en promedio, una hora menos que los de 9.º.}
+\opc{B}{la mayoría de los encuestados duerme las horas recomendadas.}
+\opc{C}{usar el celular en la cama hace que los adolescentes duerman menos.}
+\opc{D}{los adolescentes de Colombia duermen $6.4$ horas por noche.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Las barras dan $6.9$ y $5.9$ horas: $6.9 - 5.9 = 1$.}
+\trampa{zcoral}{\textbf{B} contradice las cifras: ningún grado llega en promedio a las $8$ horas.}
+\trampa{zcoral}{\textbf{C} lee una causa: la infografía pone los dos datos juntos, pero no los relaciona.}
+\trampa{zcoral}{\textbf{D} estira los datos: la nota habla de cuatro colegios públicos de Valle Alto.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 responda.}
+\begin{probs}
+  \item ¿Es continuo o discontinuo? (a) Un recibo de la luz. (b) Una fábula. (c) La tabla de un campeonato. \res{(a) Discontinuo; (b) continuo; (c) discontinuo.}
+  \item En una encuesta, $18$ de $60$ estudiantes dicen desayunar en la tienda. ¿Qué porcentaje es?
+    \res{$\tfrac{18}{60} = 30\,\%$.}
+  \item La tienda A recibió $12$ quejas de $300$ clientes y la B, $10$ quejas de $125$. ¿Cuál tiene más quejas en proporción? \res{La B: $8\,\%$ frente a $4\,\%$ de la A.}
+  \item Una etiqueta dice: porción $30$ g, grasa $6$ g por porción. El paquete pesa $150$ g. ¿Cuánta grasa trae el paquete?
+    \res{Son $150 \div 30 = 5$ porciones: $30$ g de grasa.}
+  \item Una gráfica muestra que en enero suben las ventas de helado y los casos de insolación. Alguien concluye que el helado causa insolación. ¿Qué error comete? \res{Lee una causa donde solo hay dos cifras que suben juntas; las dos pueden deberse al calor de enero.}
+\end{probs}
+\end{problemas}
+
+\begin{icflcdiscontinuoTexto}{¿Qué botamos en La Ceiba?}{Infografía original}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!6] (0,0) rectangle (120,64); \draw[zverde!60,line width=.5pt] (0,0) rectangle (120,64);
+  \fill[zverde!60!black] (0,55) rectangle (120,64);
+  \node[anchor=west,font=\zsf\bfseries\small,text=white] at (4,59.5) {¿Qué botamos en La Ceiba?};
+  \node[anchor=east,font=\zsf\tiny,text=white] at (116,59.5) {Lo que sale de nuestro colegio cada mes};
+  \def\r{15}
+  \fill[zverde!45] (25,31) -- ++(90:\r) arc (90:-82.8:\r) -- cycle;
+  \fill[zazul!35] (25,31) -- ++(-82.8:\r) arc (-82.8:-162:\r) -- cycle;
+  \fill[zcoral!35] (25,31) -- ++(-162:\r) arc (-162:-226.8:\r) -- cycle;
+  \fill[zgris!30] (25,31) -- ++(-226.8:\r) arc (-226.8:-270:\r) -- cycle;
+  \foreach \a in {90,-82.8,-162,-226.8}{\draw[white,line width=1pt] (25,31) -- ++(\a:\r);}
+  \node[font=\zsf\bfseries\tiny,text=ztinta] at ($(25,31)+(4.2:9)$) {48\,\%};
+  \node[font=\zsf\bfseries\tiny,text=ztinta] at ($(25,31)+(-122.4:9)$) {22\,\%};
+  \node[font=\zsf\bfseries\tiny,text=ztinta] at ($(25,31)+(-194.4:9.5)$) {18\,\%};
+  \node[font=\zsf\bfseries\tiny,text=ztinta] at ($(25,31)+(-248.4:9.5)$) {12\,\%};
+  \node[font=\zsf\bfseries\fontsize{16}{16}\selectfont,text=zverde!60!black,anchor=west] at (48,45) {1\,200 kg};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (48,39.5) {de basura al mes};
+  \foreach \y/\c/\t in {33/zverde!45/Orgánicos (restos de comida y frutas),29/zazul!35/Papel y cartón,25/zcoral!35/Plásticos,21/zgris!30/Otros (icopor{,} vidrio{,} metales)}{%
+    \fill[\c] (48,\y-1.2) rectangle ++(2.4,2.4); \node[font=\zsf\tiny,text=ztinta,anchor=west] at (51.5,\y) {\t};}
+  \draw[zazul,line width=.5pt,fill=zazul!8,rounded corners=1mm] (90,22) rectangle (117,48);
+  \node[font=\zsf\tiny,text=zazul!80!black,text width=24mm,align=center] at (103.5,35) {Si separamos el papel y el cartón, el reciclador nos paga \textbf{\$\,400 por kilo}. ¡Ese dinero puede ir a la excursión!};
+  \draw[zazul,line width=.6pt,-{Stealth[length=1.6mm]}] (89.5,30) to[out=200,in=-20] (77,29);
+  \node[font=\zsf\tiny,text=zgris,anchor=north west,text width=80mm] at (3,10) {Nota: pesamos la basura de la cafetería y los salones durante las dos primeras semanas de marzo y multiplicamos por dos. No incluye los residuos de la huerta.};
+  \node[font=\zsf\tiny,text=zgris,anchor=north east,text width=30mm,align=right] at (117,10) {Fuente: Comité ambiental estudiantil};
+\end{tikzpicture}
+\end{icflcdiscontinuoTexto}
+
+\begin{icflcdiscontinuoTexto}{Ciclistas accidentados en Puerto Lindo}{Tabla original}
+{\zsf\small\begin{tabular}{@{}lrr@{}}\toprule
+Franja horaria & Viajes en bicicleta por día & Accidentes en el año \\\midrule
+5 a.\,m. a 9 a.\,m. & 6\,000 & 30 \\
+9 a.\,m. a 4 p.\,m. & 2\,000 & 12 \\
+4 p.\,m. a 8 p.\,m. & 5\,000 & 45 \\
+8 p.\,m. a 5 a.\,m. & 500 & 15 \\\midrule
+Total & 13\,500 & 102 \\\bottomrule
+\end{tabular}\par\vspace{1.5mm}
+\begin{minipage}{112mm}\raggedright\tiny\color{zgris}Nota: accidentes con ciclistas reportados a la Secretaría de Movilidad de
+Puerto Lindo durante el año pasado. Los viajes por día son el promedio de los conteos de un mes. Los accidentes que nadie
+reportó no aparecen en la tabla.\end{minipage}}
+\end{icflcdiscontinuoTexto}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 6 a 8 use la infografía «¿Qué botamos en La Ceiba?».}
+\begin{probs}
+  \item ¿Cuántos kilos de residuos orgánicos produce el colegio al mes, según la infografía? \res{El $48\,\%$ de $1\,200$: $576$ kg.}
+  \item Si el colegio vendiera todo su papel y cartón al precio del recuadro azul, ¿cuánto recibiría al mes?
+  \item ¿Cómo se obtuvo el total de $1\,200$ kg y qué significa eso para el dato? \res{Se pesaron dos semanas de marzo y se multiplicó por dos: es una estimación, no un peso del mes completo.}
+\end{probs}
+\grupo{En los problemas 9 a 11 use la tabla «Ciclistas accidentados en Puerto Lindo».}
+\begin{probs}
+  \item ¿En qué franja hubo más accidentes? \res{De 4 p.\,m. a 8 p.\,m.: $45$.}
+  \item Calcule los accidentes por cada $1\,000$ viajes diarios en cada franja. ¿En cuál es mayor el riesgo?
+  \item Según la nota, ¿qué accidentes no cuenta la tabla? \res{Los que nadie reportó a la Secretaría de Movilidad.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Según «¿Qué botamos en La Ceiba?», es correcto afirmar que
+    \abcd{los plásticos son menos de la quinta parte del total}{los orgánicos son exactamente la mitad}{el papel pesa más que plásticos y otros juntos}{la huerta produce el $12\,\%$}
+    \res{A. $18\,\% < 20\,\%$. B: es $48\,\%$; C: $22\,\%$ frente a $30\,\%$; D: la huerta no está incluida.}
+  \item El dato de $1\,200$ kg corresponde a
+    \abcd{todos los residuos, también los de la huerta}{solo la cafetería}{cafetería y salones, estimados con dos semanas}{lo pesado día por día en marzo}
+  \item Un concejal afirma: «De noche hay más riesgo porque los ciclistas no usan luces». Según la tabla, esta afirmación
+    \abcd{queda demostrada}{tiene apoyo en el riesgo, pero la causa no está en la tabla}{es falsa: de noche hay menos riesgo}{prueba que las luces no sirven}
+    \res{B. De noche hay $30$ accidentes por cada $1\,000$ viajes diarios, la tasa más alta; la falta de luces es una explicación que la tabla no muestra.}
+  \item Según la tabla, es correcto afirmar que
+    \abcd{de 5 a 9 a.\,m. hubo más accidentes que de 4 a 8 p.\,m.}{de 9 a.\,m. a 4 p.\,m. hubo $6$ accidentes por cada $1\,000$ viajes diarios}{la noche es la franja de menor riesgo}{la mitad de los accidentes ocurrió de noche}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item El comité de La Ceiba puso la nota en letra pequeña al pie. ¿Debería ir más visible? Dé una razón. \res{Sí: dice que el total es una estimación y que falta la huerta; sin ella, el lector cree que $1\,200$ kg es un peso exacto de todo el colegio.}
+  \item Si usted dirigiera una campaña de seguridad para ciclistas en Puerto Lindo, ¿la enfocaría en la franja con más accidentes o en la de más riesgo? Explique.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Cómics y caricaturas}
+\begin{entrada}
+\begin{repaso}
+  \item Narrador y personajes: quién cuenta y quién habla (sección 4.1).
+  \item Figuras y sentido, en especial la ironía (sección 4.2).
+  \item Piezas de un texto discontinuo (sección 6.1).
+\end{repaso}
+\introduccion En la última página del periódico hay una caricatura sin una sola palabra del autor: un dibujo, un globo con
+la frase de un personaje y una firma. Quien la lee de prisa se ríe y pasa. Quien la lee despacio entiende que el dibujante
+está diciendo algo serio sobre la ciudad, y que lo dice justamente al hacer que el personaje diga lo contrario. Esta
+sección enseña a leer las historias contadas con dibujos y las imágenes que critican con humor:
+\begin{center}\itshape ¿Qué se dice, qué se muestra y qué piensa el autor?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.2 de Lectura Crítica. En la app ordenas viñetas y atas cada efecto a su recurso; aquí están los nombres
+de cada recurso, dos tiras y una caricatura dibujadas, y las preguntas del examen.}
+
+\tema{Viñetas, globos y cartelas} Un cómic cuenta una historia con dibujos encerrados en cuadros. Se lee como un texto
+escrito en español: de izquierda a derecha y de arriba abajo. Dentro de cada cuadro conviven tres clases de texto: lo que
+dicen los personajes, lo que piensan y lo que cuenta un narrador.
+
+\begin{definicion}{Viñeta, globo y cartela}
+Una \textbf{viñeta} es cada cuadro de un cómic: muestra un momento de la historia. Una serie corta de viñetas es una
+\textbf{tira}. Los \textbf{globos} encierran lo que dicen o piensan los personajes; su \textbf{punta} señala quién habla. La
+\textbf{cartela} es un recuadro, casi siempre en una esquina, con la voz del narrador: el tiempo, el lugar, lo que no se
+dibuja.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  % ---------------- viñeta 1 ----------------
+  \begin{scope}
+    \clip (0,0) rectangle (38,38);
+    \fill[zhielo!12] (0,0) rectangle (38,38);
+    \fill[znoche!85] (26,19) rectangle (36,31); \draw[ztinta,line width=.4pt] (26,19) rectangle (36,31) (31,19)--(31,31);
+    \fill[zambar!50] (33.6,28) circle (1.6); \fill[znoche!85] (34.4,28.5) circle (1.4);
+    \foreach \p in {(28,22),(29.5,27),(34,21.5)}{\fill[white] \p circle (.25);}
+    \icflcdiscontinuoPersona{(10,3)}{zazul}{.85}{znoche!85}{\icflcdiscontinuoSerio}
+    \fill[zambar!35] (1,7) rectangle (25,10); \draw[ztinta,line width=.4pt] (1,7) rectangle (25,10);
+    \fill[zambar!18] (2,0) rectangle (24,7); \draw[ztinta,line width=.4pt] (2,0) rectangle (24,7) (13,0)--(13,7);
+    \fill[ztinta] (11.5,3.5) circle (.35) (14.5,3.5) circle (.35);
+    \fill[white] (5,10) -- (9,10.6) -- (13,10) -- (13,10.6) -- (9,11.2) -- (5,10.6) -- cycle; \draw[ztinta,line width=.3pt] (5,10)--(9,10.6)--(13,10) (9,10.6)--(9,11.2);
+    \fill[zcoral!35] (19.5,12.5) circle (2); \draw[ztinta,line width=.35pt] (19.5,12.5) circle (2);
+    \draw[ztinta,line width=.4pt] (18.1,10)--(18.6,10.9) (20.9,10)--(20.4,10.9);
+    \fill[white] (19.5,12.5) circle (1.45);
+    \draw[ztinta,line width=.35pt] (19.5,12.5)--++(120:.9) (19.5,12.5)--++(90:1.25);
+    \icflcdiscontinuoNube{(14.5,27)}{15mm}{Mañana madrugo y repaso todo.}{(10.5,19.2)}
+  \end{scope}
+  \icflcdiscontinuoCartela{(0,38)}{11:00 p.\,m.}
+  \draw[ztinta,line width=.7pt] (0,0) rectangle (38,38);
+  % ---------------- viñeta 2 ----------------
+  \begin{scope}[shift={(41,0)}]
+    \begin{scope}
+      \clip (0,0) rectangle (38,38);
+      \fill[zambar!8] (0,0) rectangle (38,38);
+      \fill[zcoral!35] (19,15) circle (10); \draw[ztinta,line width=.5pt] (19,15) circle (10);
+      \fill[zcoral!55] (12.5,24.5) circle (3); \fill[zcoral!55] (25.5,24.5) circle (3);
+      \draw[ztinta,line width=.4pt] (12.5,24.5) circle (3) (25.5,24.5) circle (3);
+      \fill[white] (19,15) circle (8); \draw[ztinta,line width=.4pt] (19,15) circle (8);
+      \foreach \a in {0,30,...,330}{\draw[ztinta,line width=.35pt] ($(19,15)+(\a:7)$)--($(19,15)+(\a:7.8)$);}
+      \draw[ztinta,line width=.7pt,line cap=round] (19,15)--++(-60:3.8);
+      \draw[ztinta,line width=.5pt,line cap=round] (19,15)--++(90:6.2);
+      \fill[ztinta] (19,15) circle (.5);
+      \draw[ztinta,line width=.4pt] (12,4.5)--(10,1) (26,4.5)--(28,1);
+      \foreach \a in {140,155,170}{\draw[zcoral,line width=.45pt] ($(19,15)+(\a:12)$) arc (\a:\a+10:12);}
+      \foreach \a in {10,25,40}{\draw[zcoral,line width=.45pt] ($(19,15)+(-\a:12)$) arc (-\a:-\a-10:12);}
+      \fill[zambar!22] (38,24) -- (31,26.5) -- (28.5,22.5) -- (38,19) -- cycle; \draw[ztinta,line width=.4pt] (38,24) -- (31,26.5) -- (28.5,22.5) -- (38,19);
+      \fill[zambar!30] (28.5,25.5) circle (2.6); \draw[ztinta,line width=.4pt] (28.5,25.5) circle (2.6);
+      \node[font=\zsf\bfseries\tiny,text=ztinta] at (31,30.5) {¡clic!};
+      \icflcdiscontinuoGrito{(13,32)}{¡RIIIING!}
+    \end{scope}
+    \icflcdiscontinuoCartela{(0,38)}{5:00 a.\,m.}
+    \draw[ztinta,line width=.7pt] (0,0) rectangle (38,38);
+  \end{scope}
+  % ---------------- viñeta 3 ----------------
+  \begin{scope}[shift={(82,0)}]
+    \begin{scope}
+      \clip (0,0) rectangle (38,38);
+      \fill[zhielo!18] (0,0) rectangle (38,38);
+      \foreach \x/\h in {0/22,8/27,15/19,27/24,33/30}{\fill[zgris!25] (\x,8) rectangle ++(6,\h);}
+      \fill[zgris!45] (0,0) rectangle (38,8);
+      \draw[white,line width=.6pt,dash pattern=on 2mm off 1.5mm] (0,4)--(38,4);
+      \fill[zazul!40] (22,6) rectangle (37,16); \draw[ztinta,line width=.4pt] (22,6) rectangle (37,16);
+      \foreach \x in {23.5,27.3,31.1}{\fill[white] (\x,11) rectangle ++(2.8,3.4);}
+      \fill[ztinta] (25,6) circle (1.4) (34,6) circle (1.4);
+      \foreach \y in {8,10.5,13}{\draw[zgris,line width=.4pt] (14,\y)--(19.5,\y);}
+      \draw[ztinta,line width=.5pt] (11,8)--(11,20); \fill[zverde!35] (8.5,20) rectangle (13.5,23.5); \draw[ztinta,line width=.35pt] (8.5,20) rectangle (13.5,23.5);
+      \node[font=\zsf\bfseries,text=ztinta,scale=.4] at (11,21.75) {PARADERO};
+      \begin{scope}[rotate around={-12:(5,5)}]
+        \icflcdiscontinuoPersona{(5,5)}{zazul}{.42}{znoche!85}{\icflcdiscontinuoGrita}
+        \fill[zambar!50] (2,6.4) rectangle (3.6,9.4); \draw[ztinta,line width=.3pt] (2,6.4) rectangle (3.6,9.4);
+      \end{scope}
+      \draw[zgris,line width=.35pt] (0.3,8)--(2,8) (0.3,9.5)--(2.2,9.5);
+      \icflcdiscontinuoGrito{(10,29)}{¡Espere!}
+    \end{scope}
+    \icflcdiscontinuoCartela{(0,38)}{Tres horas después…}
+    \draw[ztinta,line width=.7pt] (0,0) rectangle (38,38);
+  \end{scope}
+\end{tikzpicture}}{«Mañana sí», una tira original en tres viñetas. Se lee de izquierda a derecha.}
+
+\begin{ejemplo}{Los elementos de una tira}
+En la tira de la figura 6.2.1, identifique las cartelas, los globos y la onomatopeya, y diga qué aporta cada uno.
+
+\solucion Las tres \emph{cartelas} (las etiquetas amarillas de las esquinas) son la voz del narrador y dan el tiempo:
+«11:00 p.\,m.», «5:00 a.\,m.», «Tres horas después…». Sin ellas no sabríamos cuánto pasó entre viñeta y viñeta. En la
+primera viñeta hay un \emph{globo de pensamiento} (en forma de nube): el muchacho no lo dice, lo piensa, y es su plan. En la
+segunda, «¡RIIIING!» es una \emph{onomatopeya}: una palabra que imita un sonido. «¡clic!» es otra. En la tercera, «¡Espere!»
+va en un globo de grito, con bordes en punta. \fin
+\end{ejemplo}
+
+\tema{La forma del globo} El borde de un globo funciona como el tono de voz: dice \emph{cómo} se dice algo antes de que se
+lea qué se dice (figura 6.2.2).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \icflcdiscontinuoGlobo{(9,38)}{12mm}{Hola.}{(6,33)}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (21,38) {habla};
+  \icflcdiscontinuoNube{(9,27)}{9mm}{Hmm…}{(6,21)}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (21,27) {piensa};
+  \icflcdiscontinuoGrito{(9,15)}{¡NO!}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (21,15) {grita};
+  \node[draw=ztinta,dashed,fill=white,line width=.4pt,rounded corners=1.8mm,inner sep=1mm,font=\zsf\tiny,text=ztinta] at (9,5) {psst…};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (21,5) {susurra};
+  \node[draw=ztinta,fill=zambar!22,line width=.4pt,font=\zsf\tiny\itshape,inner sep=.9mm] at (9,-5) {Al día siguiente…};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (21,-5) {narra};
+\end{tikzpicture}}{Cinco formas y cinco voces: la forma se lee antes que las palabras.}
+
+\begin{definicion}{Onomatopeya y signos de movimiento}
+Una \textbf{onomatopeya} es una palabra que imita un sonido («¡pum!», «¡clic!», «¡RIIIING!»). Los \textbf{signos de
+movimiento} son líneas y trazos que el dibujante añade para mostrar velocidad, vibración o golpe. Con ellos el cómic
+representa lo que un dibujo quieto no puede: el sonido y el tiempo.
+\end{definicion}
+
+\begin{ejemplo}{Lo que piensa y lo que grita}
+En «Mañana sí», compare el globo de la primera viñeta con el de la tercera. ¿Qué muestra ese cambio de forma?
+
+\solucion El primer globo es una nube: el muchacho \emph{piensa} con calma, a solas, un plan («madrugo y repaso todo»). El
+último tiene bordes en punta: \emph{grita} desesperado. Entre una forma y otra está toda la historia: del plan tranquilo a
+la carrera perdida. Sin leer una palabra, el lector ya nota el cambio de tono. \fin
+\end{ejemplo}
+
+\tema{Lo que pasa entre viñetas} El espacio blanco entre dos viñetas es la parte más activa del cómic: allí ocurre lo que
+el dibujante decidió no dibujar, y el lector lo completa.
+
+\begin{definicion}{Elipsis}
+La \textbf{elipsis} es lo que se omite entre dos viñetas. El lector la reconstruye con lo que ve antes y después y con las
+cartelas. Lo que se reconstruye así es una \emph{inferencia}: no está dibujado, pero se sigue de lo que está.
+\end{definicion}
+
+\begin{ejemplo}{Las tres horas que no se ven}
+¿Qué pasó entre la segunda y la tercera viñeta de «Mañana sí»? ¿Qué pistas lo muestran?
+
+\solucion Ninguna viñeta muestra al muchacho volviendo a dormirse, pero todo lo indica. En la segunda viñeta una mano apaga
+el despertador («¡clic!») a las $5$ de la mañana; la cartela de la tercera dice «Tres horas después…», o sea, a las $8$; y
+el muchacho corre detrás de un bus que ya se va, con la boca abierta en un grito. Si se hubiera levantado a las $5$, no
+estaría corriendo a las $8$. Conclusión: apagó la alarma y siguió durmiendo.
+
+Lo que \emph{no} se puede concluir es, por ejemplo, que perdió el examen o que no estudió la noche anterior: eso ya no se
+sigue de las viñetas. \fin
+\end{ejemplo}
+
+\tema{Plano y ángulo} El dibujante, como un camarógrafo, decide desde qué distancia y desde qué altura se ve cada escena.
+Esa decisión cambia lo que siente el lector.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0) rectangle (12,12); \fill[zgris!25] (0,0) rectangle (12,3);
+  \icflcdiscontinuoPersona{(6,3)}{zazul}{.25}{znoche!85}{}
+  \node[font=\zsf\tiny,text=zgris] at (6,-2.5) {general};
+  \begin{scope}[shift={(14,0)}]
+    \begin{scope}\clip (0,0) rectangle (12,12); \icflcdiscontinuoPersona{(6,-3)}{zazul}{.68}{znoche!85}{\icflcdiscontinuoSerio}\end{scope}
+    \draw[ztinta,line width=.5pt] (0,0) rectangle (12,12);
+    \node[font=\zsf\tiny,text=zgris] at (6,-2.5) {medio};
+  \end{scope}
+  \begin{scope}[shift={(28,0)}]
+    \begin{scope}\clip (0,0) rectangle (12,12); \icflcdiscontinuoPersona{(6,-14.5)}{zazul}{1.4}{znoche!85}{\icflcdiscontinuoTriste}\end{scope}
+    \draw[ztinta,line width=.5pt] (0,0) rectangle (12,12);
+    \node[font=\zsf\tiny,text=zgris] at (6,-2.5) {primer plano};
+  \end{scope}
+\end{tikzpicture}}{La misma persona en tres planos: lejos se ve el lugar; cerca, la emoción.}
+
+\begin{definicion}{Plano y ángulo}
+El \textbf{plano} es la distancia desde la que se ve la escena: el \emph{plano general} muestra el lugar completo y a los
+personajes pequeños; el \emph{plano medio}, a una persona de la cintura para arriba; el \emph{primer plano}, un rostro o un
+objeto que llena la viñeta. El \textbf{ángulo} es la altura del punto de vista: visto desde abajo, un personaje parece
+grande y poderoso; visto desde arriba, pequeño o indefenso.
+\end{definicion}
+
+\begin{ejemplo}{Cerca del reloj, lejos del muchacho}
+¿Por qué la segunda viñeta de «Mañana sí» es un primer plano del despertador y la tercera un plano general?
+
+\solucion El primer plano pone el despertador en el centro de todo: lo agranda hasta llenar la viñeta, como si el lector
+también lo oyera sonar. Es el momento decisivo, y el dibujo lo subraya. La tercera viñeta se aleja: el muchacho es una
+figura diminuta en una calle grande, y el bus ya se va. El plano general lo hace ver pequeño y sin remedio frente a lo que
+perdió. El color colabora: la primera viñeta es de noche y las otras dos de día. \fin
+\end{ejemplo}
+
+\tema{La caricatura y su ironía} Una caricatura es casi siempre una sola viñeta que opina. Su arma favorita es la ironía:
+hacer que lo que se dice choque con lo que se ve.
+
+\begin{definicion}{Caricatura e ironía}
+Una \textbf{caricatura} (de opinión) es un dibujo, casi siempre de una sola viñeta, que critica con humor un hecho o una
+actitud de la vida pública. Hay \textbf{ironía} cuando lo que se dice contradice lo que se muestra o lo que se sabe. En una
+caricatura, la frase irónica la dice un personaje, pero la crítica es del \textbf{autor}: el lector debe separar las dos
+voces.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \clip (0,0) rectangle (116,62);
+    \fill[zhielo!15] (0,0) rectangle (116,62);
+    \fill[zambar!45] (104,52) circle (5);
+    \foreach \a in {0,30,...,330}{\draw[zambar,line width=.6pt] ($(104,52)+(\a:6.5)$)--($(104,52)+(\a:8.5)$);}
+    \fill[zgris!28] (0,0) rectangle (116,18);
+    \foreach \x in {0,12,...,116}{\draw[white,line width=.4pt] (\x,0)--(\x+6,18);}
+    \draw[white,line width=.4pt] (0,9)--(116,9);
+    \fill[zambar!50!black] (19,18) rectangle (21,44); \fill[zambar!50!black] (31,18) rectangle (33,44);
+    \fill[zverde!30] (8,40) rectangle (44,52); \draw[zverde!60!black,line width=.6pt] (8,40) rectangle (44,52);
+    \node[font=\zsf\bfseries\scriptsize,text=zverde!50!black,align=center] at (26,46) {PARQUE\\ECOLÓGICO};
+    \fill[zcoral!40] (52.5,18) -- (57.5,18) -- (58.5,23) -- (51.5,23) -- cycle; \draw[ztinta,line width=.4pt] (52.5,18) -- (57.5,18) -- (58.5,23) -- (51.5,23) -- cycle;
+    \draw[zverde!60!black,line width=.5pt] (55,23)--(55,26.5);
+    \fill[zverde!60] (55,26) ellipse (1.6 and .8); \fill[zverde!60] (55,27.5) ellipse (.8 and 1.4);
+    \fill[zambar!45!black!60] (88,18) rectangle (95,22.5); \fill[zambar!35] (91.5,22.5) ellipse (3.5 and 1.1);
+    \draw[ztinta,line width=.3pt] (91.5,22.5) ellipse (3.5 and 1.1) (91.5,22.5) ellipse (2 and .6) (91.5,22.5) ellipse (.8 and .25);
+    \icflcdiscontinuoPersona{(73,18)}{zviol}{1.2}{zgris!70}{\icflcdiscontinuoRisa}
+    \fill[zcoral] (73,31) -- (72.1,26.5) -- (73,25.4) -- (73.9,26.5) -- cycle;
+    \draw[ztinta,line width=.6pt] (61,18)--(61,24.5) (85,18)--(85,24.5);
+    \draw[zcoral,line width=1.2pt] (61,23.5)--(74,23.3) (76.5,23.3)--(85,23.5);
+    \draw[ztinta,line width=.6pt] (70.5,22.3) -- (77,24.3) (70.5,24.3) -- (77,22.3);
+    \draw[ztinta,line width=.45pt,fill=white] (69.6,22) circle (.85) (69.6,24.6) circle (.85);
+    \icflcdiscontinuoPersona{(106,18)}{zazul}{.8}{znoche!85}{\icflcdiscontinuoTriste}
+    \foreach \p in {(101.5,33),(110.5,31.5)}{\fill[zazul!60] \p circle (.55);}
+    \icflcdiscontinuoGlobo{(73,50)}{30mm}{¡Hoy cumplimos: más verde para todos!}{(73,41)}
+  \end{scope}
+  \draw[ztinta,line width=.7pt] (0,0) rectangle (116,62);
+  \node[font=\rmfamily\itshape\tiny,text=zgris,anchor=south east] at (115,.8) {Tinta};
+\end{tikzpicture}}{«Más verde», una caricatura original.}
+
+\begin{ejemplo}{¿Qué critica la caricatura?}
+Lea la caricatura de la figura 6.2.4. ¿Qué dice el funcionario, qué muestra el dibujo y qué critica el autor?
+
+\solucion El funcionario, sonriente, corta la cinta y dice: «¡Hoy cumplimos: más verde para todos!». El letrero anuncia un
+«parque ecológico». El dibujo muestra otra cosa: una plaza de cemento bajo un sol fuerte, una sola matica en una matera,
+el tronco de un árbol cortado y un vecino que suda. Lo dicho y lo mostrado chocan: es ironía.
+
+El autor no comparte la frase del funcionario; la usa para criticar las obras que se anuncian como «verdes» y en realidad
+quitan árboles y ponen cemento. La crítica no está escrita en ninguna parte: está en el choque entre el globo y el
+dibujo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La voz del personaje y la del autor}
+Un estudiante responde: «Según la caricatura, la ciudad es más verde porque se inauguró un parque». ¿Qué error comete?
+
+\solucion Toma la frase del personaje como si fuera la opinión del autor. En una caricatura el autor casi nunca habla en
+los globos: habla con el dibujo entero. Para hallar su opinión hay que preguntar qué muestra la imagen que el personaje no
+ve o no quiere ver: aquí, que el «parque» es de cemento y que el único árbol fue cortado. La respuesta correcta iría en
+sentido contrario: la caricatura critica que se llame «ecológico» a un lugar sin naturaleza. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un cómic o una caricatura}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Recorra las viñetas en orden y lea primero las cartelas: dicen cuándo y dónde.
+  \item Para cada globo, mire la punta (quién habla) y el borde (cómo lo dice).
+  \item Entre viñeta y viñeta, pregúntese qué pasó que no se dibujó, y qué pistas lo muestran.
+  \item Mire el plano, el ángulo y el color: qué agrandan, qué empequeñecen, qué cambia.
+  \item Compare lo que dicen los personajes con lo que muestra el dibujo. Si chocan, hay ironía, y la crítica es del autor.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una inferencia sobre lo que pasa entre viñetas debe apoyarse en pistas de las dos viñetas. Si la única base es lo
+    que «suele pasar», probablemente dice de más.
+  \item El humor de una caricatura no la hace menos seria. La pregunta del examen suele ser «¿qué critica?», no «¿qué es
+    gracioso?».
+  \item Un personaje antipático no es siempre el blanco de la crítica, ni uno simpático habla siempre por el autor. Decide
+    el choque entre lo dicho y lo mostrado.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En la caricatura «Más verde» (figura 6.2.4), el tronco cortado cerca de la cinta sirve para
+\par\vspace{2mm}
+\opc{A}{mostrar que, para hacer el «parque», se quitó naturaleza en vez de añadirla.}
+\opc{B}{indicar que pronto se sembrará un árbol nuevo.}
+\opc{C}{dar un lugar donde sentarse a los visitantes.}
+\opc{D}{probar que el funcionario no sabe usar las tijeras.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El tronco es la prueba dibujada que contradice el «más verde» del globo.}
+\trampa{zcoral}{\textbf{B} inventa un hecho futuro que nada en el dibujo sugiere.}
+\trampa{zcoral}{\textbf{C} da una función literal y pierde el sentido crítico del detalle.}
+\trampa{zcoral}{\textbf{D} no se apoya en nada de la imagen: el funcionario corta la cinta sin problema.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 5 responda.}
+\begin{probs}
+  \item ¿Qué indica un globo con el borde punteado? \res{Que el personaje susurra.}
+  \item En una viñeta, la cartela dice «Mientras tanto, en la otra orilla del río…». ¿Qué función cumple?
+  \item Dé dos ejemplos de onomatopeyas y diga qué sonido imitan. \res{Por ejemplo, «¡guau!» (un perro que ladra) y «¡crash!» (algo que se rompe).}
+  \item Si un dibujante quiere que el lector sienta la tristeza de un personaje, ¿qué plano le conviene más? ¿Por qué?
+  \item Una viñeta muestra un salón con goteras y baldes en el piso. En la pared, un letrero: «Bienvenidos al colegio del futuro». ¿Qué recurso usa el autor? \res{Ironía: el letrero dice lo contrario de lo que muestra el dibujo.}
+\end{probs}
+\end{problemas}
+
+\begin{icflcdiscontinuoTexto}{Trabajo en equipo}{Tira original}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  % ---------------- viñeta 1 ----------------
+  \begin{scope}
+    \clip (0,0) rectangle (38,40);
+    \fill[zhielo!12] (0,0) rectangle (38,40);
+    \icflcdiscontinuoPersona{(6,4)}{zverde}{.72}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(15,4)}{zcoral}{.72}{zambar!70!black}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(24,4)}{zazul}{.72}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(33,4)}{zviol}{.72}{zgris!80}{\icflcdiscontinuoRisa}
+    \fill[zambar!35] (1,4) rectangle (37,8); \draw[ztinta,line width=.4pt] (1,4) rectangle (37,8) (3,4)--(3,0) (35,4)--(35,0);
+    \icflcdiscontinuoGlobo{(13,28.5)}{19mm}{Cada uno hace una parte, ¿listo?}{(7.5,20)}
+    \icflcdiscontinuoGlobo{(30.5,29.5)}{9mm}{¡Listo!}{(27,20.5)}
+  \end{scope}
+  \icflcdiscontinuoCartela{(0,40)}{Lunes}
+  \draw[ztinta,line width=.7pt] (0,0) rectangle (38,40);
+  % ---------------- viñeta 2 ----------------
+  \begin{scope}[shift={(41,0)}]
+    \begin{scope}
+      \clip (0,0) rectangle (38,40);
+      \fill[znoche!12] (0,0) rectangle (38,40);
+      \icflcdiscontinuoPersona{(10,5)}{zverde}{.85}{znoche!85}{\icflcdiscontinuoSerio\icflcdiscontinuoOjeras}
+      \fill[zambar!35] (0,5) rectangle (22,8.5); \draw[ztinta,line width=.4pt] (0,5) rectangle (22,8.5);
+      \fill[zgris!50] (11,8.5) -- (20,8.5) -- (21,15) -- (12,15) -- cycle; \draw[ztinta,line width=.4pt] (11,8.5) -- (20,8.5) -- (21,15) -- (12,15) -- cycle;
+      \fill[white,rounded corners=1.2mm] (23,3) rectangle (37,33); \draw[ztinta,line width=.5pt,rounded corners=1.2mm] (23,3) rectangle (37,33);
+      \fill[zgris!15] (24.2,6) rectangle (35.8,30);
+      \node[draw=zverde!60!black,fill=zverde!25,rounded corners=1mm,font=\zsf\tiny,text=ztinta,text width=9mm,align=right,inner sep=.7mm,anchor=north east] at (35.3,28.5) {¿Alguien ya hizo su parte?};
+      \node[font=\zsf\tiny,text=zgris,anchor=north east] at (35.3,18.6) {Visto por 3};
+      \fill[ztinta] (30,4.5) circle (.5);
+    \end{scope}
+    \icflcdiscontinuoCartela{(0,40)}{Jueves, 11:40 p.\,m.}
+    \draw[ztinta,line width=.7pt] (0,0) rectangle (38,40);
+  \end{scope}
+  % ---------------- viñeta 3 ----------------
+  \begin{scope}[shift={(82,0)}]
+    \begin{scope}
+      \clip (0,0) rectangle (38,40);
+      \fill[zhielo!12] (0,0) rectangle (38,40);
+      \icflcdiscontinuoPersona{(6.5,0)}{zambar}{.95}{zgris!60}{\icflcdiscontinuoRisa}
+      \icflcdiscontinuoPersona{(16,0)}{zcoral}{.62}{zambar!70!black}{\icflcdiscontinuoRisa}
+      \icflcdiscontinuoPersona{(22.5,0)}{zazul}{.62}{znoche!85}{\icflcdiscontinuoRisa}
+      \icflcdiscontinuoPersona{(29,0)}{zviol}{.62}{zgris!80}{\icflcdiscontinuoRisa}
+      \icflcdiscontinuoPersona{(35,0)}{zverde}{.55}{znoche!85}{\icflcdiscontinuoSerio\icflcdiscontinuoOjeras}
+      \icflcdiscontinuoGlobo{(17,32.5)}{22mm}{¡Excelente trabajo, equipo!}{(9,20)}
+      \icflcdiscontinuoNube{(31,20)}{3mm}{…}{(34.6,11.5)}
+    \end{scope}
+    \icflcdiscontinuoCartela{(0,40)}{Viernes}
+    \draw[ztinta,line width=.7pt] (0,0) rectangle (38,40);
+  \end{scope}
+\end{tikzpicture}
+\end{icflcdiscontinuoTexto}
+
+\begin{icflcdiscontinuoTexto}{Lo sabía}{Caricatura original}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \clip (0,0) rectangle (100,56);
+    \fill[zgris!18] (0,0) rectangle (100,56);
+    \foreach \x in {2,9,...,100}{\foreach \y in {20,34,48}{\draw[zazul!45,line width=.35pt] (\x,\y)--++(-2,-5);}}
+    \fill[zgris!40] (6,8) rectangle (30,17); \fill[zgris!40] (10,17) -- (13,22) -- (24,22) -- (27,17) -- cycle;
+    \fill[zhielo!50] (13.5,17.5) -- (15,21) -- (19,21) -- (19,17.5) -- cycle; \fill[zhielo!50] (20,17.5) -- (20,21) -- (23.5,21) -- (25,17.5) -- cycle;
+    \draw[ztinta,line width=.5pt] (84,0)--(84,30); \fill[zverde!45] (77,27) rectangle (91,32); \draw[ztinta,line width=.35pt] (77,27) rectangle (91,32);
+    \node[font=\zsf\bfseries,text=white,scale=.5] at (84,29.5) {CALLE 10};
+    \icflcdiscontinuoPersona{(52,0)}{zazul}{1.25}{zgris!70}{\icflcdiscontinuoRisa}
+    \fill[white] (57,8.5) rectangle (80,22); \draw[ztinta,line width=.45pt] (57,8.5) rectangle (80,22);
+    \node[font=\zsf\bfseries\tiny,text=ztinta,align=center,inner sep=0] at (68.5,16.8) {EL CAMBIO\\CLIMÁTICO ES\\UN INVENTO};
+    \foreach \y in {11.6,10.2}{\draw[zgris,line width=.3pt] (59,\y)--(78,\y);}
+    \fill[zambar!22] (56.2,13.5) circle (1.3); \draw[ztinta,line width=.35pt] (56.2,13.5) circle (1.3);
+    \fill[zazul!35,opacity=.85] (0,0) -- (0,7) \foreach \x in {0,5,...,100}{ to[out=20,in=160] ++(5,0)} -- (105,0) -- cycle;
+    \foreach \x in {3,17,38,61,80,93}{\draw[white,line width=.35pt] (\x,4.5)--++(5,0);}
+    \icflcdiscontinuoGlobo{(36,42)}{14mm}{¡Lo sabía!}{(49.5,24.5)}
+  \end{scope}
+  \draw[ztinta,line width=.7pt] (0,0) rectangle (100,56);
+  \node[font=\rmfamily\itshape\tiny,text=zgris,anchor=south east] at (99,.8) {Tinta};
+\end{tikzpicture}
+\end{icflcdiscontinuoTexto}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 6 a 8 use la tira «Trabajo en equipo».}
+\begin{probs}
+  \item ¿Qué muestra la pantalla del celular en la segunda viñeta y qué se deduce de ella? \res{Que la muchacha de verde preguntó si alguien ya hizo su parte y que los tres compañeros leyeron el mensaje («Visto por 3») sin responder.}
+  \item ¿Qué indican la hora de la cartela y las ojeras de la muchacha de verde?
+  \item ¿Quién hizo el trabajo? ¿Cómo lo sabe, si ninguna viñeta lo muestra? \res{La muchacha de verde: estaba sola trabajando de noche, nadie le respondió y al final está agotada; es una inferencia (elipsis).}
+\end{probs}
+\grupo{En los problemas 9 a 11 use la caricatura «Lo sabía».}
+\begin{probs}
+  \item ¿Qué dice el titular del periódico y qué muestra el dibujo? \res{El titular dice que el cambio climático es un invento; el dibujo muestra una calle inundada bajo la lluvia.}
+  \item ¿Qué recurso usa el caricaturista al poner la frase «¡Lo sabía!» en boca del personaje?
+  \item ¿Comparte el caricaturista la idea del personaje? Justifique con el dibujo. \res{No: el agua hasta la cintura contradice el titular que el personaje celebra; el autor critica esa actitud.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En «Trabajo en equipo», la palabra «equipo» del último globo resulta irónica porque
+    \abcd{la profesora se equivoca de curso}{el dibujo muestra que trabajó una sola persona}{los compañeros faltaron a clase}{la muchacha no entregó nada}
+    \res{B. El globo elogia a un equipo, y la tira mostró que solo una trabajó.}
+  \item La tira «Trabajo en equipo» critica principalmente
+    \abcd{a la profesora por dejar tareas}{que en algunos grupos uno trabaja y todos se llevan el mérito}{el uso del celular de noche}{las clases de los viernes}
+  \item La caricatura «Lo sabía» critica
+    \abcd{a quien niega un problema aunque lo tenga enfrente}{a los periódicos por hablar del clima}{a quien sale sin paraguas}{a la alcaldía por no limpiar la calle}
+    \res{A. El personaje celebra el titular con el agua hasta la cintura.}
+  \item En «Lo sabía», el agua que cubre la calle funciona como
+    \abcd{un dato exacto del clima de una ciudad}{la evidencia que el personaje ignora}{un adorno sin sentido}{la opinión del personaje}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Describa una cuarta viñeta para «Trabajo en equipo» que cierre la historia sin usar palabras. \res{Respuesta abierta. Por ejemplo: la muchacha de verde, en el siguiente trabajo, reparte las partes por escrito y pega la lista en el tablero.}
+  \item ¿Por qué una caricatura casi nunca explica su crítica con palabras del autor? ¿Qué ganaría y qué perdería si lo hiciera?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Textos que mezclan formatos}
+\begin{entrada}
+\begin{repaso}
+  \item Cantidad absoluta y relativa; límites de un dato (sección 6.1).
+  \item Lo que se dice y lo que se muestra (sección 6.2).
+  \item Voces del texto: quién dice cada cosa (sección 2.3).
+\end{repaso}
+\introduccion Abra cualquier periódico, o la página de una noticia en el celular: un titular, una foto con su pie, una
+gráfica, el testimonio de un vecino, un recuadro con cifras y varios párrafos de texto. Cada pieza fue hecha por alguien
+distinto ---el editor, el fotógrafo, el periodista, la alcaldía que dio el dato--- y no siempre dicen lo mismo. Esta sección
+enseña a leer esas páginas como un todo:
+\begin{center}\itshape ¿Qué aporta cada pieza, y qué conclusión respeta a todas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.3 de Lectura Crítica. En la app llevas al margen lo que hace cada pieza y ajustas una conclusión hasta
+que diga solo lo que la página permite; aquí está una página completa dibujada para practicar.}
+
+\tema{Una página con muchas piezas} Un texto mixto combina piezas continuas (el cuerpo de la noticia, un testimonio) y
+discontinuas (una gráfica, un mapa, una foto, una tabla). Ninguna, sola, cuenta toda la historia. La figura 6.3.1 resume
+qué pregunta suele responder cada pieza; la figura 6.3.2 es una página completa.%
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \draw[zgris,line width=.5pt,fill=white] (0,0) rectangle (38,46);
+  \fill[znoche!80] (2,40) rectangle (36,44); \node[text=white] at (19,42) {titular: qué se afirma};
+  \fill[zhielo!40] (2,24) rectangle (19,38); \node[text=ztinta,align=center] at (10.5,31) {foto:\\qué se\\ve};
+  \fill[zazul!15] (21,24) rectangle (36,38); \foreach \x/\h in {23/10,28/7,33/3}{\fill[zazul!60] (\x,26) rectangle ++(2.5,\h);}
+  \node[text=ztinta] at (28.5,36.4) {gráfica: cuánto};
+  \fill[zambar!15] (2,12) rectangle (19,22); \node[text=ztinta,align=center] at (10.5,17) {voz: qué\\se vive};
+  \fill[zverde!15] (21,12) rectangle (36,22); \node[text=ztinta,align=center] at (28.5,17) {recuadro:\\otro dato};
+  \foreach \y in {9,7,5,3}{\draw[zgris!60,line width=.8pt] (2,\y)--(36,\y);}
+\end{tikzpicture}}{Cada pieza de una página responde una pregunta distinta.}
+
+\begin{definicion}{Texto mixto}
+Un \textbf{texto mixto} (o multimodal) reúne en una misma página piezas de distintos formatos sobre un mismo tema:
+titular, foto y pie de foto, gráfica o tabla, recuadros, testimonios y texto corrido. Cada pieza responde preguntas
+diferentes, y el sentido de la página sale de la relación entre ellas.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[white] (0,0) rectangle (122,104); \draw[zgris,line width=.5pt] (0,0) rectangle (122,104);
+  \node[anchor=west,font=\rmfamily\bfseries\small,text=znoche] at (3,99.5) {El Eco de Río Claro};
+  \node[anchor=east,font=\zsf\tiny,text=zgris] at (119,99.5) {Martes 13 de enero de 2026 · Ciudad};
+  \draw[znoche,line width=.8pt] (3,96)--(119,96); \draw[znoche,line width=.3pt] (3,95.2)--(119,95.2);
+  \node[anchor=north west,font=\zsf\bfseries\large,text=znoche,text width=114mm] at (3,93.5) {El puente peatonal salvó vidas en la avenida};
+  \node[anchor=north west,font=\rmfamily\itshape\scriptsize,text=ztinta,text width=114mm] at (3,85.5) {Desde que se abrió el puente de la calle 30, los atropellos en la avenida Libertadores bajaron a menos de la mitad.};
+  % foto
+  \begin{scope}
+    \clip (3,34) rectangle (60,77);
+    \fill[zhielo!35] (3,34) rectangle (60,77);
+    \fill[zgris!45] (3,34) rectangle (60,47);
+    \draw[white,line width=.6pt,dash pattern=on 2.5mm off 2mm] (3,40.5)--(60,40.5);
+    \fill[zgris!65] (8,47) rectangle (13,66); \fill[zgris!65] (50,47) rectangle (55,66);
+    \fill[zgris!75] (6,66) rectangle (57,70);
+    \foreach \i in {0,...,6}{\draw[zgris!80,line width=.6pt] (13,47+2.7*\i)--(16,47+2.7*\i) (16,47+2.7*\i)--(16,49.7+2.7*\i);}
+    \foreach \i in {0,...,6}{\draw[zgris!80,line width=.6pt] (50,47+2.7*\i)--(47,47+2.7*\i) (47,47+2.7*\i)--(47,49.7+2.7*\i);}
+    \fill[zcoral!55] (36,35.5) rectangle (49,41); \fill[ztinta] (38.5,35.5) circle (1.1) (46.5,35.5) circle (1.1);
+    \fill[zazul!50] (5,41.5) rectangle (17,46.5); \fill[ztinta] (7.5,41.5) circle (1.1) (14.5,41.5) circle (1.1);
+    \icflcdiscontinuoPersona{(24,37)}{zverde}{.42}{zgris!80}{}
+    \icflcdiscontinuoPersona{(28,40)}{zambar}{.42}{znoche!85}{}
+    \icflcdiscontinuoPersona{(31.5,38)}{zviol}{.42}{znoche!85}{}
+    \icflcdiscontinuoPersona{(30,70)}{zazul}{.32}{znoche!85}{}
+  \end{scope}
+  \draw[ztinta,line width=.4pt] (3,34) rectangle (60,77);
+  \node[anchor=north west,font=\zsf\tiny,text=zgris,text width=56mm] at (3,33) {Viernes 9 de enero, 6:15 p.\,m.: tres personas cruzan la avenida por debajo del puente.};
+  % gráfica
+  \node[anchor=north west,font=\zsf\bfseries\tiny,text=znoche,text width=54mm] at (65,77) {Peatones atropellados en la avenida (tramo de las calles 25 a 35)};
+  \draw[ztinta,line width=.4pt] (70,45)--(118,45);
+  \foreach \x/\a/\v in {76/2023/14,92/2024/13,108/2025/6}{%
+    \fill[zazul!30] (\x-5,45) rectangle (\x+5,45+1.6*\v); \draw[zazul,line width=.4pt] (\x-5,45) rectangle (\x+5,45+1.6*\v);
+    \node[font=\zsf\bfseries\tiny,text=zazul,anchor=south] at (\x,45+1.6*\v) {\v};
+    \node[font=\zsf\tiny,text=ztinta] at (\x,42.8) {\a};}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south,text width=19mm,align=center] at (108,62) {abre el puente (enero de 2025)};
+  \draw[zcoral,line width=.45pt,-{Stealth[length=1.3mm]}] (108,61.8)--(108,58.4);
+  % recuadro de uso
+  \fill[zverde!12] (65,30) rectangle (119,39.5); \draw[zverde,line width=.4pt] (65,30) rectangle (119,39.5);
+  \node[anchor=north west,font=\zsf\tiny,text=ztinta,text width=52mm] at (66,38.8) {\textbf{Uso del puente:} unas 3\,100 personas al día, según un conteo de la alcaldía durante una semana de mayo de 2025.};
+  % testimonio y nota
+  \draw[zambar,line width=1.2pt] (4,7)--(4,25);
+  \node[anchor=north west,font=\rmfamily\itshape\scriptsize,text=ztinta,text width=52mm] at (6,25.5) {«Son 52 escalones. Con mis rodillas no puedo: cruzo por abajo, rezando».};
+  \node[anchor=north west,font=\zsf\tiny,text=zgris,text width=52mm] at (6,17.5) {Marleny Ortiz, 71 años, vende frutas en la avenida.};
+  \fill[zgris!10] (65,12) rectangle (119,26); \draw[zgris,line width=.4pt] (65,12) rectangle (119,26);
+  \node[anchor=north west,font=\zsf\tiny,text=ztinta,text width=49mm] at (66,25) {\textbf{Otros cambios en el tramo.} En marzo de 2025 se instaló un semáforo peatonal en la calle 27 y el límite de velocidad de la avenida bajó de 60 a 50 km/h.};
+\end{tikzpicture}}{Una página de periódico original: titular, bajada, foto con su pie, gráfica, recuadro, testimonio y nota.}
+
+\begin{ejemplo}{Qué responde cada pieza}
+En la página de la figura 6.3.2, diga qué pieza responde cada pregunta. (a) ¿Cuánto cambiaron los atropellos?
+(b) ¿Cuánta gente usa el puente? (c) ¿Hay quien no puede usarlo? (d) ¿Cambió algo más en la avenida, además del puente?
+
+\solucion (a) La gráfica: de $13$ atropellos en 2024 a $6$ en 2025, menos de la mitad, como dice la bajada. (b) El recuadro
+verde: unas $3\,100$ personas al día. (c) El testimonio de Marleny Ortiz: los $52$ escalones le impiden subir. (d) La nota
+gris: en marzo de 2025 llegaron un semáforo y un límite de velocidad más bajo.
+
+La foto no responde ninguna de las cuatro con cifras: muestra a tres personas cruzando por abajo \emph{un día y a una
+hora}. Cada pieza tiene su trabajo. \fin
+\end{ejemplo}
+
+\tema{Completan o contradicen} Las piezas de una página pueden apoyarse unas a otras o tirar en sentidos distintos.
+Descubrir esas relaciones es la mitad de la lectura.
+
+\begin{definicion}{Relaciones entre las piezas}
+Una pieza \textbf{ilustra} a otra cuando muestra un caso de lo que la otra afirma; la \textbf{completa} cuando añade un dato
+que la otra no tiene; la \textbf{matiza} cuando muestra un límite o una excepción; y la \textbf{contradice} cuando lo que
+muestra es incompatible con lo que la otra afirma.
+\end{definicion}
+
+\begin{ejemplo}{El titular frente a la nota}
+¿Qué relación hay entre el titular de la página y la nota «Otros cambios en el tramo»?
+
+\solucion El titular afirma una \emph{causa}: el puente «salvó vidas». La gráfica apoya que los atropellos bajaron después
+de enero de 2025. Pero la nota informa que en el mismo año llegaron un semáforo y un límite de velocidad más bajo, y
+cualquiera de los dos también pudo bajar los atropellos. La nota no contradice las cifras: \emph{matiza} el titular,
+porque muestra que la página no permite saber cuánto del cambio se debe al puente. El titular dice más de lo que la página
+prueba. \fin
+\end{ejemplo}
+
+\tema{La conclusión que cabe en todas} Ante una página con varias piezas, la pregunta del examen suele ser «¿qué se
+puede concluir?». La regla para responderla es sencilla de decir y exige paciencia.
+
+\begin{propiedad}{Una conclusión, todas las piezas}
+La mejor conclusión de un texto mixto es la que es compatible con \emph{todas} sus piezas a la vez. Si una sola pieza la
+contradice, la conclusión dice de más; si deja por fuera algo que las piezas muestran, dice de menos.
+\end{propiedad}
+
+\begin{ejemplo}{Probar cuatro conclusiones}
+¿Cuál conclusión respeta toda la página de la figura 6.3.2?
+(a) «Gracias al puente, ya nadie cruza por la calzada.» (b) «El puente fracasó: la gente sigue cruzando por abajo.»
+(c) «Los atropellos bajaron el año en que se abrieron el puente y el semáforo, aunque hay personas que no usan el puente.»
+(d) «El semáforo es el único responsable de la baja.»
+
+\solucion Pruebe cada una contra cada pieza. (a) choca con la foto y con el testimonio: hay gente que cruza por abajo. (b)
+choca con el recuadro, que cuenta $3\,100$ usuarios diarios, y con la gráfica. (d) afirma una causa única que ninguna pieza
+muestra. (c) es compatible con la gráfica (bajaron), con la nota (semáforo), con la foto y el testimonio (hay quien no lo
+usa) y con el recuadro (no dice que nadie lo use). Respuesta: (c). Observe que es la más modesta: casi siempre lo es. \fin
+\end{ejemplo}
+
+\tema{La foto que no prueba} Una foto parece la prueba más fuerte, porque «se ve». Pero lo que se ve tiene un lugar, un
+momento y un encuadre que alguien escogió.
+
+\begin{definicion}{Alcance de una foto y de un testimonio}
+Una \textbf{foto} muestra lo que pasó en \emph{un} lugar, en \emph{un} momento y dentro del encuadre que eligió el fotógrafo.
+Un \textbf{testimonio} muestra lo que vive \emph{una} persona. Los dos son evidencia real, pero no permiten afirmar lo que
+pasa siempre, en todas partes o a la mayoría.
+\end{definicion}
+
+\begin{ejemplo}{¿Nadie usa el puente?}
+Un lector escribe al periódico: «La foto demuestra que nadie usa el puente». ¿Tiene razón?
+
+\solucion No. El pie de foto dice exactamente qué muestra: tres personas cruzando por abajo el viernes $9$ de enero a las
+$6{:}15$ p.\,m. Eso prueba que \emph{algunas} personas cruzan por abajo, al menos ese día y a esa hora. No prueba que
+\emph{nadie} use el puente; de hecho, el recuadro informa unos $3\,100$ usos diarios. Además, en la foto hay una persona
+sobre el puente. El testimonio de doña Marleny funciona igual: muestra un problema real ---el puente no sirve a quien no
+puede subir escaleras---, no que la mayoría no lo use. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Lo que el titular hace con las piezas}
+¿Qué piezas de la página escogió destacar el titular y cuáles dejó en segundo plano?
+
+\solucion El titular y la bajada se apoyan solo en la gráfica y la leen como un efecto del puente. Las piezas que la
+complican ---la nota del semáforo, la foto y el testimonio--- quedaron en la parte baja o en letra pequeña. No es mentira
+que los atropellos bajaron; lo discutible es el «salvó vidas», que convierte una coincidencia en una causa. Leer bien un
+texto mixto es también ver qué piezas eligió poner adelante quien armó la página. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un texto mixto}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el titular como una afirmación que hay que comprobar, no como un resumen fiel.
+  \item Diga qué pregunta responde cada pieza: cuánto (gráfica, tabla), qué se ve (foto), qué se vive (testimonio), dónde (mapa).
+  \item Lea los pies de foto y las notas: lugar, fecha, quién contó y cómo.
+  \item Busque las relaciones: qué pieza ilustra, completa, matiza o contradice a otra.
+  \item Pruebe cada conclusión contra todas las piezas y escoja la que ninguna contradice.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El titular es una pieza más, y muchas veces la que más exagera, porque tiene que llamar la atención en pocas
+    palabras.
+  \item Un testimonio no vale menos que una cifra: responde otra pregunta. Una cifra dice cuántos; un testimonio, cómo se vive.
+  \item Si dos piezas parecen contradecirse, mire primero si hablan del mismo lugar, el mismo tiempo y la misma población.
+    Muchas «contradicciones» son piezas que miden cosas distintas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+A partir de la página de la figura 6.3.2, es correcto concluir que
+\par\vspace{2mm}
+\opc{A}{el puente es la única causa de la baja de los atropellos.}
+\opc{B}{los atropellos bajaron en 2025, pero la página no permite saber cuánto se debe al puente.}
+\opc{C}{la mayoría de los peatones cruza por debajo del puente.}
+\opc{D}{el semáforo de la calle 27 no tuvo ningún efecto.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Respeta la gráfica (bajaron de $13$ a $6$) y la nota (hubo otros cambios el
+  mismo año).}
+\trampa{zcoral}{\textbf{A} repite el titular y olvida la nota del semáforo y la velocidad.}
+\trampa{zcoral}{\textbf{C} estira la foto: tres personas un día a una hora no son «la mayoría».}
+\trampa{zcoral}{\textbf{D} afirma algo que ninguna pieza mide.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 responda.}
+\begin{probs}
+  \item ¿Qué pieza de una página respondería mejor «¿cuántos estudiantes se inscribieron cada año?»: una foto, una gráfica o un testimonio? \res{Una gráfica (o una tabla): responde «cuánto».}
+  \item Un pie de foto dice: «Biblioteca municipal, lunes 3 de marzo, 10 a.\,m.». La foto muestra salas vacías. ¿Qué se puede concluir y qué no?
+  \item ¿Qué diferencia hay entre una pieza que \emph{matiza} el titular y una que lo \emph{contradice}? \res{La que matiza muestra un límite o una excepción; la que contradice muestra algo incompatible con lo que afirma.}
+  \item Un titular dice «Todos aman la nueva ciclovía». El texto incluye la queja de un comerciante. ¿Qué pieza dice de más?
+\end{probs}
+\end{problemas}
+
+\begin{icflcdiscontinuoTexto}{La Voz de Los Almendros}{Boletín original}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[white] (0,0) rectangle (122,84); \draw[zgris,line width=.5pt] (0,0) rectangle (122,84);
+  \node[anchor=west,font=\rmfamily\bfseries\small,text=zverde!50!black] at (3,79.5) {La Voz de Los Almendros};
+  \node[anchor=east,font=\zsf\tiny,text=zgris] at (119,79.5) {Boletín estudiantil · junio};
+  \draw[zverde!50!black,line width=.7pt] (3,76)--(119,76);
+  \node[anchor=north west,font=\zsf\bfseries\normalsize,text=znoche,text width=114mm] at (3,74) {Con la huerta, se acabaron las peleas en el descanso};
+  % gráfica de línea
+  \node[anchor=north west,font=\zsf\bfseries\tiny,text=znoche,text width=54mm] at (3,64) {Peleas reportadas en el descanso, por mes};
+  \foreach \v in {0,4,8,12}{\draw[zlinea,line width=.3pt] (9,34+2*\v)--(57,34+2*\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (8.5,34+2*\v) {\v};}
+  \draw[zazul,line width=.8pt] (14,58)--(27,54)--(40,44)--(53,42);
+  \foreach \x/\v/\m in {14/12/feb.,27/10/mar.,40/5/abr.,53/4/may.}{\fill[white] (\x,34+2*\v) circle (.9); \draw[zazul,line width=.5pt] (\x,34+2*\v) circle (.9); \node[font=\zsf\tiny,text=ztinta] at (\x,31.5) {\m}; \node[font=\zsf\bfseries\tiny,text=zazul,anchor=south west] at (\x+.6,34+2*\v+.4) {\v};}
+  \draw[zcoral,line width=.45pt,dashed] (20.5,34)--(20.5,60);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north west,text width=15mm] at (21.3,40.5) {abre la huerta (1.º de marzo)};
+  % foto
+  \begin{scope}
+    \clip (63,30) rectangle (119,64);
+    \fill[zhielo!30] (63,30) rectangle (119,64);
+    \fill[zambar!35!black!35] (63,30) rectangle (119,41);
+    \foreach \x in {66,74,...,118}{\fill[zverde!60] (\x,41) ellipse (2.4 and 1.3); \draw[zverde!50!black,line width=.4pt] (\x,40)--(\x,42.5);}
+    \icflcdiscontinuoPersona{(70,36)}{zcoral}{.5}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(78,34)}{zazul}{.5}{zambar!70!black}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(87,36)}{zviol}{.5}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(96,33)}{zverde}{.5}{zgris!80}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(105,36)}{zambar}{.5}{znoche!85}{\icflcdiscontinuoRisa}
+    \icflcdiscontinuoPersona{(113,34)}{zazul}{.5}{znoche!85}{\icflcdiscontinuoRisa}
+  \end{scope}
+  \draw[ztinta,line width=.4pt] (63,30) rectangle (119,64);
+  \node[anchor=north west,font=\zsf\tiny,text=zgris,text width=56mm] at (63,29.2) {Seis estudiantes riegan la huerta en el descanso del 20 de mayo.};
+  % voces y nota
+  \draw[zambar,line width=1.2pt] (4,5)--(4,24);
+  \node[anchor=north west,font=\rmfamily\itshape\tiny,text=ztinta,text width=53mm] at (6,24.5) {«Los muchachos que van a la huerta llegan tranquilos al salón».};
+  \node[anchor=north west,font=\zsf\tiny,text=zgris,text width=53mm] at (6,18.5) {Gloria Pérez, coordinadora.};
+  \node[anchor=north west,font=\rmfamily\itshape\tiny,text=ztinta,text width=53mm] at (6,13.5) {«Yo no voy a la huerta; juego fútbol. Desde abril hay dos profesores cuidando la cancha».};
+  \node[anchor=north west,font=\zsf\tiny,text=zgris,text width=53mm] at (6,6.8) {Andrés, grado 10.º};
+  \fill[zgris!10] (63,9) rectangle (119,20); \draw[zgris,line width=.4pt] (63,9) rectangle (119,20);
+  \node[anchor=north west,font=\zsf\tiny,text=ztinta,text width=50mm] at (64,19) {\textbf{Nota de la redacción.} La huerta recibe 30 estudiantes por descanso. El colegio tiene 640 estudiantes.};
+\end{tikzpicture}
+\end{icflcdiscontinuoTexto}
+
+\begin{icflcdiscontinuoTexto}{¡Los jóvenes ya no leen!}{Afiche y encuesta originales}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral!12] (0,0) rectangle (54,56); \draw[zcoral,line width=.5pt] (0,0) rectangle (54,56);
+  \node[font=\zsf\bfseries\large,text=zcoral!80!black,text width=48mm,align=center] at (27,45) {¡Los jóvenes ya no leen!};
+  \fill[white] (14,12) rectangle (26,28); \fill[white] (28,12) rectangle (40,28);
+  \draw[ztinta,line width=.5pt] (27,13) -- (14,12) -- (14,28) -- (27,29) -- (40,28) -- (40,12) -- cycle (27,13)--(27,29);
+  \foreach \y in {16,19,22,25}{\draw[zgris,line width=.4pt] (16,\y)--(25,\y+.4) (29,\y+.4)--(38,\y);}
+  \node[font=\zsf\bfseries\scriptsize,text=znoche] at (27,6) {Apaga la pantalla, abre un libro};
+  \node[font=\zsf\tiny,text=zgris,anchor=south east] at (53,.6) {Campaña «Leer es volar», Villanueva};
+  \begin{scope}[shift={(60,0)}]
+    \node[anchor=north west,font=\zsf\bfseries\tiny,text=znoche,text width=58mm] at (0,55) {Encuesta de la campaña};
+    \node[anchor=north west,font=\zsf\tiny,text=ztinta,text width=58mm] at (0,51) {300 jóvenes de 14 a 18 años, entrevistados en la Feria del Libro de Villanueva. Pregunta: «En el último mes, ¿leyó algo por gusto? ¿En qué formato fue la última vez?».};
+    \foreach \y/\t/\v/\c in {29/En papel/34/zazul,21/En pantalla/41/zviol,13/No leyó por gusto/25/zgris}{%
+      \node[font=\zsf\tiny,text=ztinta,anchor=west] at (0,\y+3.2) {\t};
+      \fill[\c!35] (0,\y-1.5) rectangle (0.9*\v,\y+1.5); \draw[\c,line width=.4pt] (0,\y-1.5) rectangle (0.9*\v,\y+1.5);
+      \node[font=\zsf\bfseries\tiny,text=\c!80!black,anchor=west] at (0.9*\v+.8,\y) {\v\,\%};}
+  \end{scope}
+\end{tikzpicture}
+\end{icflcdiscontinuoTexto}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 5 a 8 use el boletín «La Voz de Los Almendros».}
+\begin{probs}
+  \item ¿Qué pieza dice cuánto cambiaron las peleas, y cuánto cambiaron de febrero a mayo? \res{La gráfica: de $12$ a $4$, es decir, $8$ peleas menos (un tercio de las de febrero).}
+  \item ¿Es exacto el titular «se acabaron las peleas»? Justifique con una pieza.
+  \item ¿Qué otra explicación de la baja ofrece una de las voces? \res{La de Andrés: desde abril hay dos profesores cuidando la cancha.}
+  \item Según la nota, ¿qué porcentaje de los estudiantes puede estar en la huerta en un mismo descanso?
+\end{probs}
+\grupo{En los problemas 9 y 10 use «¡Los jóvenes ya no leen!».}
+\begin{probs}
+  \item Según la encuesta, ¿qué porcentaje de los entrevistados leyó algo por gusto en el último mes? \res{$34\,\% + 41\,\% = 75\,\%$.}
+  \item ¿Qué dato de la encuesta choca con el lema «Apaga la pantalla, abre un libro»?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item A partir del boletín, la conclusión más adecuada es que
+    \abcd{la huerta acabó con las peleas}{las peleas bajaron desde marzo, pero no se sabe cuánto se debe a la huerta}{los profesores no sirvieron}{todos los estudiantes van a la huerta}
+    \res{B. Respeta la gráfica y la voz de Andrés; A choca con el $4$ de mayo, C y D no los muestra ninguna pieza.}
+  \item La foto del boletín permite afirmar que
+    \abcd{todos los estudiantes van a la huerta}{un día de mayo, seis estudiantes regaban la huerta}{la huerta es la causa de la paz}{la huerta tiene 30 cupos}
+  \item La encuesta contradice al afiche porque
+    \abcd{muestra que tres de cada cuatro entrevistados leyeron por gusto}{fue hecha por otra campaña}{dice que nadie lee en papel}{muestra que leer en pantalla no es leer}
+    \res{A. El afiche dice que los jóvenes ya no leen; la encuesta da un $75\,\%$ que sí leyó por gusto.}
+  \item Que la encuesta se hiciera en una feria del libro implica que
+    \abcd{sus cifras valen para todos los jóvenes del país}{probablemente exagera cuánto leen los jóvenes en general}{no tiene ningún valor}{los jóvenes leen más en papel}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Reescriba el titular del boletín para que respete todas las piezas. \res{Por ejemplo: «Las peleas en el descanso bajaron a la tercera parte desde que abrió la huerta».}
+  \item ¿Por qué el afiche y la encuesta, que son de la misma campaña, dicen cosas que no encajan? ¿Qué buscaba cada pieza?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Por qué un horario de buses es un texto discontinuo? \resp{Porque no se lee en fila: se busca una ruta y una hora y se lee solo esa casilla.}
+  \item De $250$ hogares de un barrio, $40$ no tienen internet; de $80$ hogares de otro, $20$ no lo tienen. ¿Dónde es mayor la proporción sin internet? \resp{En el segundo: $25\,\%$ frente a $16\,\%$.}
+  \item Una etiqueta informa $180$ mg de sodio por porción de $40$ g. El empaque trae $200$ g. ¿Cuánto sodio trae en total? \resp{$5$ porciones: $900$ mg.}
+  \item En una infografía, la cifra «$80\,\%$ satisfechos» ocupa media página y la nota dice «$50$ clientes que respondieron en la tienda». ¿Qué debe tener en cuenta el lector? \resp{Que la cifra vale para $50$ clientes que estaban en la tienda y quisieron responder, no para todos los clientes.}
+  \item Una tabla muestra que las ventas de un almacén subieron el mes en que cambió de gerente. ¿Se puede afirmar que el gerente subió las ventas? \resp{No con la tabla sola: muestra que coincidieron, no la causa.}
+  \item ¿Qué es una cartela y qué voz lleva? \resp{Un recuadro, casi siempre en una esquina de la viñeta, con la voz del narrador.}
+  \item ¿Qué expresa un globo con forma de nube? \resp{Que el personaje piensa, no habla.}
+  \item Viñeta 1: un niño mira un pastel en la mesa. Viñeta 2: el plato vacío y el niño con la boca untada de crema. ¿Qué se deduce? \resp{Que el niño se comió el pastel (elipsis).}
+  \item ¿Qué efecto tiene dibujar a un personaje desde abajo? \resp{Lo hace ver grande y poderoso.}
+  \item Una caricatura muestra un puente con huecos y un letrero «Obra terminada con éxito». ¿Qué critica? \resp{Que se anuncie como terminada una obra mal hecha; es ironía.}
+  \item ¿Por qué no hay que confundir la frase de un personaje de caricatura con la opinión del autor? \resp{Porque el autor suele usar la frase para criticarla: su opinión está en el choque entre lo dicho y lo mostrado.}
+  \item En la página de la figura 6.3.2, ¿cuál es la pieza que matiza el titular? \resp{La nota «Otros cambios en el tramo» (el semáforo y el límite de velocidad).}
+  \item Una foto muestra un parque lleno un domingo. ¿Prueba que el parque se usa mucho toda la semana? \resp{No: muestra un lugar en un momento; para la semana hacen falta otros datos.}
+  \item ¿Qué tiene la mejor conclusión de un texto mixto? \resp{Que es compatible con todas sus piezas a la vez.}
+  \item En la tabla de los ciclistas de Puerto Lindo, ¿cuántos accidentes hubo por cada $1\,000$ viajes diarios de 5 a 9 a.\,m.? \resp{$30 \div 6 = 5$.}
+\end{probs}
+\end{problemas}

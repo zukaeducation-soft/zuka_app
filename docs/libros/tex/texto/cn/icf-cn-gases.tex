@@ -1,0 +1,725 @@
+% Capítulo «Gases y disoluciones» (mundo icf-cn-gases de la app). Libro 4, Ciencias Naturales, capítulo 11.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Gases y\\disoluciones}{%
+  \lista{11.1}{Leyes de los gases}
+  \lista{11.2}{Concentración}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % cilindro con émbolo y partículas
+    \fill[zhielo!30] (0,0) rectangle (26,26);
+    \draw[znoche,line width=.7pt] (0,40)--(0,0)--(26,0)--(26,40);
+    \fill[zgris!45] (.4,26) rectangle (25.6,29.5); \draw[znoche,line width=.6pt] (.4,26) rectangle (25.6,29.5);
+    \draw[znoche,line width=1.2pt] (13,29.5)--(13,40); \fill[znoche] (8,40) rectangle (18,42);
+    \draw[zcoral,line width=.9pt,-{Stealth[length=2mm]}] (13,49)--(13,43.5);
+    \foreach \x/\y/\a in {4/4/30,10/9/120,18/5/200,22/14/80,6/17/300,14/20/20,20/22/160,9/13/250,16/12/60,3/23/10}{%
+      \fill[zazul] (\x,\y) circle (1.1); \draw[zazul!70,-{Stealth[length=1.2mm]},line width=.45pt] (\x,\y) -- ++(\a:3.6);}
+    \node[font=\zsf\scriptsize,text=ztinta,anchor=north] at (13,-1.5) {$P$, $V$ y $T$};
+    % termómetro
+    \begin{scope}[shift={(31,4)}]
+      \draw[znoche,line width=.5pt,rounded corners=1.2mm] (0,3)--(0,34)--(3,34)--(3,3);
+      \fill[zcoral] (1.5,1.6) circle (2.4); \fill[zcoral] (.8,3) rectangle (2.2,24);
+      \foreach \t in {8,14,20,26,32}{\draw[znoche,line width=.3pt] (3,\t)--(4.5,\t);}
+      \node[font=\zsf\tiny,text=zgris,anchor=west] at (4.8,32) {K};
+    \end{scope}
+    % vaso con disolución
+    \begin{scope}[shift={(48,0)}]
+      \fill[zverde!22] (1,1) rectangle (29,22);
+      \draw[znoche,line width=.7pt] (0,32)--(0,0)--(30,0)--(30,32); \draw[znoche,line width=.7pt] (30,32)--(32,34);
+      \foreach \x/\y in {5/5,12/4,20/6,26/3,8/11,16/12,24/10,4/17,13/18,21/16,27/19,10/8,18/14}{\fill[zverde!80!black] (\x,\y) circle (.9);}
+      \draw[zazul,line width=.45pt] (1,22)--(29,22);
+      \node[font=\zsf\scriptsize,text=ztinta,anchor=north] at (15,-1.5) {soluto en solvente};
+      % gotero
+      \fill[zambar!35] (12,38) rectangle (18,46); \draw[znoche,line width=.5pt] (12,38) rectangle (18,46);
+      \draw[znoche,line width=.5pt] (13.5,38)--(15,33)--(16.5,38);
+      \fill[zazul!60] (15,29) circle (1);
+    \end{scope}
+  \end{tikzpicture}}{%
+  Un paquete de papas fritas se infla al subir a la montaña, una llanta pierde presión en la madrugada fría y una olla a presión
+  cocina más rápido. Detrás de los tres casos está el comportamiento de los gases: muchísimas partículas sueltas que chocan sin
+  parar contra las paredes que las encierran. Este capítulo trata de ellas y de lo que pasa cuando una sustancia se disuelve en
+  otra.
+
+  En la primera sección aprenderás a describir un gas con tres medidas ---presión, volumen y temperatura--- y a predecir cómo
+  cambia una cuando se mueven las otras: las leyes de Boyle, de Charles y de Gay-Lussac, la ley combinada y el papel de la
+  cantidad de gas. En la segunda estudiarás las disoluciones: cómo se expresa su concentración (en porcentaje, en gramos por
+  litro, en partes por millón y en moles por litro) y qué le pasa cuando se diluye, se evapora o se mezcla.
+
+  En el examen estas preguntas rara vez piden despejar fórmulas largas. Piden \emph{razonar con proporciones}: qué se queda
+  fijo, qué sube, qué baja y cuántas veces. Las dos trampas más comunes son olvidar pasar la temperatura a kelvin y confundir la
+  cantidad de soluto con su concentración. Aquí las verás una y otra vez, con su porqué.}
+
+% =====================================================================
+\seccion{Leyes de los gases}
+\begin{entrada}
+\begin{repaso}
+  \item Estados de la materia y modelo de partículas (sección 4.1).
+  \item Temperatura y energía de las partículas (sección 6.2).
+  \item Proporcionalidad directa e inversa: si $y = kx$, al duplicar $x$ se duplica $y$; si $xy = k$, al duplicar $x$, $y$ se
+    reduce a la mitad.
+  \item El mol y la masa molar (sección 9.2).
+\end{repaso}
+\introduccion Una persona compra un paquete de papas fritas en Barranquilla y lo lleva sin abrir en el avión a Bogotá. Al
+llegar, el paquete está tenso como un globo. Nadie le metió aire: la cantidad de gas adentro es la misma y la temperatura
+también. ¿Qué cambió entonces? La respuesta está en el aire de afuera, que en Bogotá empuja menos. Esta sección explica por qué
+un gas se expande, se comprime o aumenta su presión, y responde una pregunta que vuelve en todo el capítulo:
+\begin{center}\itshape ¿Cómo se relacionan la presión, el volumen y la temperatura de un gas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 11.1 de Ciencias Naturales. En la app mueves émbolos, globos y termómetros y ves cómo responde el gas; aquí
+están las leyes con sus unidades, el cero absoluto, la ley combinada, la cantidad de gas y un experimento con sus datos.}
+
+\tema{Un gas es un montón de partículas} En un sólido las partículas están amarradas a su sitio; en un líquido se deslizan unas
+sobre otras sin separarse. En un gas están muy lejos unas de otras y se mueven en línea recta, en todas las direcciones, hasta
+que chocan con otra partícula o con una pared. Ese modelo sencillo explica casi todo lo que hace un gas.
+
+\begin{definicion}{Las tres medidas de un gas}
+Una cantidad fija de gas se describe con tres variables:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item La \textbf{presión} $P$ es la fuerza que el gas ejerce sobre cada unidad de área de las paredes: $P = \dfrac{F}{A}$.
+    Se debe a los choques de las partículas. En el SI se mide en pascales ($1~\text{Pa} = 1~\text{N/m}^2$); también se usan la
+    atmósfera y el milímetro de mercurio: $1~\text{atm} = 101.325~\text{kPa} = 760~\text{mmHg}$.
+  \item El \textbf{volumen} $V$ es el espacio que ocupa, que es el del recipiente. Se mide en m$^3$, en litros o en
+    mililitros ($1~\text{L} = 1\,000~\text{mL} = 1\,000~\text{cm}^3$ y $1~\text{m}^3 = 1\,000~\text{L}$).
+  \item La \textbf{temperatura absoluta} $T$ mide qué tan rápido se mueven, en promedio, las partículas. Se mide en kelvin:
+    \[ T~(\text{K}) = t~(^{\circ}\text{C}) + 273.15 . \]
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \fill[zhielo!30] (0,0) rectangle (16,22); \draw[znoche,line width=.6pt] (0,30)--(0,0)--(16,0)--(16,30);
+    \fill[zgris!45] (.3,22) rectangle (15.7,24.5); \draw[znoche,line width=.5pt] (.3,22) rectangle (15.7,24.5);
+    \foreach \x/\y/\a in {3/3/40,8/6/150,13/4/100,4/12/280,11/15/20,7/19/210}{\fill[zazul] (\x,\y) circle (.8); \draw[zazul!70,-{Stealth[length=1mm]},line width=.4pt] (\x,\y) -- ++(\a:2.8);}
+    \node[font=\zsf\tiny,text=ztinta] at (8,-3) {$V$, $P$};
+  \end{scope}
+  \begin{scope}[shift={(22,0)}]
+    \fill[zhielo!30] (0,0) rectangle (16,11); \draw[znoche,line width=.6pt] (0,30)--(0,0)--(16,0)--(16,30);
+    \fill[zgris!45] (.3,11) rectangle (15.7,13.5); \draw[znoche,line width=.5pt] (.3,11) rectangle (15.7,13.5);
+    \foreach \x/\y/\a in {3/3/40,8/6/150,13/4/100,4/8.5/280,11/8.5/20,7/2/210}{\fill[zazul] (\x,\y) circle (.8); \draw[zazul!70,-{Stealth[length=1mm]},line width=.4pt] (\x,\y) -- ++(\a:2.2);}
+    \foreach \x in {1.5,5,9,12.5,15}{\fill[zcoral] (\x,0.4) circle (.35);}
+    \node[font=\zsf\tiny,text=ztinta] at (8,-3) {$\tfrac{V}{2}$, $2P$};
+  \end{scope}
+\end{tikzpicture}}{Las mismas partículas, con la misma rapidez, en la mitad del espacio: cada pared recibe el doble de choques
+por segundo y la presión se duplica.}
+
+El kelvin no es un capricho. A $-273.15\,^{\circ}$C, el \textbf{cero absoluto}, las partículas tendrían la menor energía
+posible; no se puede enfriar más. Por eso en la escala Kelvin no hay temperaturas negativas, y por eso en ella ---y solo en
+ella--- tiene sentido decir que un cuerpo está «al doble de temperatura» que otro. En los problemas de este libro se usa
+$273$ en lugar de $273.15$.
+
+\begin{ejemplo}{Cambiar de unidades}
+(a) En Bogotá la presión del aire es de unos $560$~mmHg. Expréselo en atmósferas y en kilopascales. (b) Una noche en el
+páramo marca $-3\,^{\circ}$C y el agua hierve en Bogotá a unos $92\,^{\circ}$C. Pase las dos a kelvin. (c) ¿A cuántos grados
+Celsius equivale $0$~K?
+
+\solucion (a) Como $760$~mmHg son $1$~atm,
+\[ 560~\text{mmHg} \cdot \frac{1~\text{atm}}{760~\text{mmHg}} \approx 0.737~\text{atm}, \qquad
+   0.737~\text{atm} \cdot \frac{101.3~\text{kPa}}{1~\text{atm}} \approx 74.7~\text{kPa}. \]
+Es cerca de tres cuartas partes de la presión a nivel del mar. (b) $-3 + 273 = 270$~K y $92 + 273 = 365$~K. (c) $0 - 273 =
+-273\,^{\circ}$C: el cero absoluto. Observe que una temperatura bajo cero en Celsius sigue siendo positiva en kelvin. \fin
+\end{ejemplo}
+
+\tema{Ley de Boyle: presión y volumen} Si se empuja el émbolo de un cilindro cerrado sin dejar que cambie la temperatura, las
+partículas siguen igual de rápidas pero tienen menos espacio: llegan más seguido a las paredes y la presión sube (figura
+11.1.1). En 1662 Robert Boyle midió esa relación con aire encerrado en un tubo de vidrio.
+
+\begin{propiedad}{Ley de Boyle}
+Para una cantidad fija de gas a \textbf{temperatura constante}, la presión y el volumen son inversamente proporcionales: su
+producto no cambia.
+\begin{equation}
+  P_1 V_1 = P_2 V_2 \qquad (T \text{ y cantidad de gas constantes}).
+\end{equation}
+\end{propiedad}
+
+Como la ecuación (1) tiene la misma unidad de presión a los dos lados y la misma de volumen, no hace falta pasar al SI: basta
+que $P_1$ y $P_2$ estén en la misma unidad, y $V_1$ y $V_2$ también.
+
+\begin{ejemplo}{El paquete que se infla}
+Un paquete sellado al nivel del mar ($760$~mmHg) tiene $150$~mL de aire. ¿Qué volumen ocuparía ese aire en Bogotá, a $560$~mmHg
+y la misma temperatura?
+
+\solucion La temperatura y la cantidad de aire no cambian: es la ley de Boyle. Por (1),
+\[ V_2 = \frac{P_1 V_1}{P_2} = \frac{760~\text{mmHg} \cdot 150~\text{mL}}{560~\text{mmHg}} \approx 204~\text{mL}. \]
+El aire de adentro empuja igual que antes, pero el de afuera empuja menos; el paquete se expande hasta que las dos presiones se
+igualan. Si la bolsa no da para tanto, queda tensa: la presión de adentro se queda un poco por encima de la de afuera.
+Compruebe el sentido: menos presión, más volumen. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un experimento con el émbolo}
+Un grupo encierra aire en una jeringa conectada a un sensor de presión, la sumerge en agua a temperatura constante y va
+empujando el émbolo. Obtiene:
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|ccccc@{}}\toprule
+Presión $P$ (kPa) & 100 & 125 & 150 & 200 & 250 \\
+Volumen $V$ (mL) & 60 & 48 & 40 & 30 & 24 \\ \midrule
+$P \cdot V$ (kPa$\cdot$mL) & 6\,000 & 6\,000 & 6\,000 & 6\,000 & 6\,000 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuál es la variable independiente, cuál la dependiente y cuáles se controlan? (b) ¿Qué relación muestran los datos?
+(c) Prediga el volumen a $300$~kPa.
+
+\solucion (a) El grupo cambia el volumen empujando el émbolo y mide la presión que resulta; también podría verse al revés,
+porque las dos se determinan juntas. Lo importante es lo que se controla: la temperatura (por eso el baño de agua) y la
+cantidad de aire (la jeringa está tapada). (b) El producto $P \cdot V$ es el mismo en todas las medidas: la presión y el
+volumen son inversamente proporcionales, como dice la ley de Boyle. La gráfica de $P$ contra $V$ es una curva que baja cada vez
+más despacio (figura 11.1.2). (c) $V = 6\,000 \div 300 = 20$~mL. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=.5mm,y=.11mm]
+  \foreach \v in {100,200,300}{\draw[zlinea,line width=.3pt] (15,\v)--(80,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (14,\v) {\v};}
+  \foreach \v in {20,40,60,80}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-6) {\v};}
+  \draw[ztinta,line width=.4pt] (15,0)--(82,0); \draw[ztinta,line width=.4pt] (15,0)--(15,330);
+  \fill[zazul!14] (15,0) rectangle (30,200); \draw[zazul!60,line width=.3pt] (15,0) rectangle (30,200);
+  \fill[zverde!14] (15,0) rectangle (60,100); \draw[zverde!70,line width=.3pt] (15,0) rectangle (60,100);
+  \draw[zcoral,line width=.9pt,domain=19:80,samples=60] plot (\x,{6000/\x});
+  \foreach \v/\p in {60/100,48/125,40/150,30/200,24/250}{\fill[white] (\v,\p) circle (1.6mm and .5mm); \draw[zcoral,line width=.5pt] (\v,\p) circle (1.6mm and .5mm);}
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (48,-58) {$V$ (mL)};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south west] at (15,330) {$P$ (kPa)};
+\end{tikzpicture}}{Datos del ejemplo 2. Los dos rectángulos, $30 \times 200$ y $60 \times 100$, tienen la misma área: eso es
+$PV$ constante.}
+
+\tema{Ley de Charles: volumen y temperatura} Ahora la presión se deja fija ---un globo, o un cilindro con un émbolo que sube y
+baja libre--- y se calienta el gas. Las partículas van más rápido y empujan más fuerte; el émbolo sube hasta que la presión de
+adentro vuelve a igualar la de afuera. El gas ocupa más volumen. A finales del siglo XVIII Jacques Charles encontró que ese
+aumento es proporcional a la temperatura, siempre que se mida desde el cero absoluto.
+
+\begin{propiedad}{Ley de Charles}
+Para una cantidad fija de gas a \textbf{presión constante}, el volumen es directamente proporcional a la temperatura absoluta:
+\begin{equation}
+  \frac{V_1}{T_1} = \frac{V_2}{T_2} \qquad (P \text{ y cantidad de gas constantes; } T \text{ en kelvin}).
+\end{equation}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=.12mm,y=.5mm]
+  \draw[ztinta,line width=.4pt] (-280,0)--(110,0);
+  \draw[ztinta,line width=.4pt] (0,0)--(0,58);
+  \draw[zgris,line width=.3pt] (-273,-1.2)--(-273,1.2);
+  \foreach \s/\c in {.16/zazul,.11/zverde,.06/zambar}{%
+    \draw[\c,line width=.4pt,dashed] (-273,0)--(0,{\s*273});
+    \draw[\c,line width=.9pt] (0,{\s*273})--(100,{\s*373});}
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (-273,-1.5) {$-273\,^{\circ}$C};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (0,-1.5) {$0\,^{\circ}$C};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (100,-1.5) {$100$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south east] at (-3,58) {$V$};
+  \fill[zcoral] (-273,0) circle (1.4mm and .35mm);
+\end{tikzpicture}}{Tres muestras de gas, a presión constante. Si las rectas se prolongan, todas llegan a volumen cero en
+$-273\,^{\circ}$C: el cero absoluto.}
+
+La figura 11.1.3 muestra por qué hace falta el kelvin. En grados Celsius la recta del volumen no pasa por el cero: a
+$0\,^{\circ}$C el gas sigue ocupando un buen volumen. Solo cuando la temperatura se cuenta desde $-273\,^{\circ}$C la recta sale
+del origen y el volumen resulta proporcional a la temperatura.
+
+\begin{ejemplo}{Un globo en el carro}
+Un globo tiene $2.9$~L de aire a $17\,^{\circ}$C. Se deja dentro de un carro al sol, donde el aire llega a $47\,^{\circ}$C. Si la
+presión no cambia, ¿qué volumen alcanza?
+
+\solucion Primero las temperaturas en kelvin: $T_1 = 17 + 273 = 290$~K y $T_2 = 47 + 273 = 320$~K. Por (2),
+\[ V_2 = V_1 \cdot \frac{T_2}{T_1} = 2.9~\text{L} \cdot \frac{\anotab{en kelvin}{320~\text{K}}}{290~\text{K}} = 3.2~\text{L}. \]
+Con grados Celsius la cuenta habría dado $2.9 \cdot \frac{47}{17} \approx 8$~L: el globo casi triplicaría su tamaño por un
+calentamiento de treinta grados, cosa que no pasa. Si un resultado de gases se ve exagerado, revise primero los kelvin. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Doble de grados, doble de volumen?}
+Un globo de $1.5$~L pasa de $10\,^{\circ}$C a $20\,^{\circ}$C a presión constante. ¿Se duplica su volumen?
+
+\solucion No. En kelvin la temperatura pasa de $283$~K a $293$~K, un aumento de apenas
+$\frac{293}{283} \approx 1.035$, es decir, del $3.5\,\%$. El volumen crece en la misma proporción:
+$1.5 \cdot 1.035 \approx 1.55$~L. «El doble de grados Celsius» no es el doble de temperatura. \fin
+\end{ejemplo}
+
+\tema{Ley de Gay-Lussac: presión y temperatura} Si el recipiente es rígido ---un cilindro de acero, una lata, una olla a
+presión cerrada--- el volumen no puede cambiar. Al calentar, las partículas chocan más rápido y con más fuerza contra las mismas
+paredes, y la presión sube.
+
+\begin{propiedad}{Ley de Gay-Lussac}
+Para una cantidad fija de gas a \textbf{volumen constante}, la presión es directamente proporcional a la temperatura absoluta:
+\begin{equation}
+  \frac{P_1}{T_1} = \frac{P_2}{T_2} \qquad (V \text{ y cantidad de gas constantes; } T \text{ en kelvin}).
+\end{equation}
+\end{propiedad}
+
+\begin{ejemplo}{Un cilindro al sol}
+Un cilindro de gas está a $4.0$~atm a $15\,^{\circ}$C. Durante un viaje en la parte de atrás de un camión, al sol, el gas llega
+a $51\,^{\circ}$C. ¿Qué presión alcanza?
+
+\solucion El cilindro es de acero: el volumen no cambia. $T_1 = 288$~K y $T_2 = 324$~K. Por (3),
+\[ P_2 = P_1 \cdot \frac{T_2}{T_1} = 4.0~\text{atm} \cdot \frac{324}{288} = 4.0 \cdot 1.125 = 4.5~\text{atm}. \]
+Es un aumento del $12.5\,\%$. Por eso los cilindros y los aerosoles advierten que no se dejen al sol ni cerca del fuego: el
+recipiente no se agranda, y lo único que puede subir es la presión. \fin
+\end{ejemplo}
+
+\tema{La ley combinada} Las tres leyes anteriores son casos de una sola relación. Si una cantidad fija de gas cambia de
+presión, volumen y temperatura a la vez, el cociente $\frac{PV}{T}$ se conserva.
+
+\begin{propiedad}{Ley combinada de los gases}
+Para una cantidad fija de gas,
+\begin{equation}
+  \frac{P_1 V_1}{T_1} = \frac{P_2 V_2}{T_2} \qquad (T \text{ en kelvin}).
+\end{equation}
+Si $T$ no cambia se obtiene la ley de Boyle; si $P$ no cambia, la de Charles; si $V$ no cambia, la de Gay-Lussac.
+\end{propiedad}
+
+\begin{ejemplo}{El globo meteorológico}
+Un globo meteorológico se suelta con $4.0~\text{m}^3$ de helio a $1.0$~atm y $17\,^{\circ}$C. Sube hasta donde la presión es
+$0.40$~atm y la temperatura $-41\,^{\circ}$C. ¿Qué volumen tiene allí?
+
+\solucion $T_1 = 290$~K y $T_2 = 232$~K. Despejando $V_2$ de (4):
+\[ V_2 = V_1 \cdot \anota{la presión baja: crece}{\frac{P_1}{P_2}} \cdot \anotab{el frío lo encoge}{\frac{T_2}{T_1}}
+   = 4.0 \cdot \frac{1.0}{0.40} \cdot \frac{232}{290} = 4.0 \cdot 2.5 \cdot 0.8 = 8.0~\text{m}^3. \]
+Los dos efectos van en sentidos contrarios: la baja presión lo agranda $2.5$ veces y el frío lo reduce al $80\,\%$. El
+resultado neto es que el globo duplica su volumen. Por eso estos globos se sueltan poco inflados: cerca de los $30$~km de
+altura se revientan. \fin
+\end{ejemplo}
+
+\tema{La cantidad de gas} Hasta aquí la cantidad de gas no cambiaba. Si se mete más gas en un recipiente rígido, hay más
+partículas chocando y la presión sube; si se deja salir, baja. Por eso una llanta pinchada pierde presión aunque no cambie la
+temperatura. Amedeo Avogadro propuso en 1811 que volúmenes iguales de gases distintos, a la misma presión y temperatura,
+contienen el mismo número de partículas.
+
+\begin{propiedad}{Ley de Avogadro y ecuación del gas ideal}
+A presión y temperatura constantes, el volumen de un gas es proporcional al número de moles $n$. Juntando todas las leyes,
+\begin{equation}
+  PV = nRT, \qquad R = 0.082~\frac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}} = 8.31~\frac{\text{J}}{\text{mol}\cdot\text{K}} .
+\end{equation}
+A $0\,^{\circ}$C y $1$~atm, un mol de cualquier gas ocupa unos $22.4$~L.
+\end{propiedad}
+
+\begin{ejemplo}{¿Cuántos moles hay en el globo?}
+Un recipiente tiene $11.2$~L de dióxido de carbono, $\mathrm{CO_2}$, a $0\,^{\circ}$C y $1$~atm. ¿Cuántos moles y cuántos gramos
+de gas contiene? (Masa molar del $\mathrm{CO_2}$: $44$~g/mol.)
+
+\solucion Por (5), $n = \dfrac{PV}{RT} = \dfrac{1 \cdot 11.2}{0.082 \cdot 273} \approx 0.50$~mol. Es la mitad de $22.4$~L, así
+que también se podía ver de inmediato: medio mol. La masa es $0.50~\text{mol} \cdot 44~\text{g/mol} = 22$~g. El mismo volumen
+lleno de helio, en las mismas condiciones, también tendría $0.50$~mol, pero pesaría solo $2$~g: por eso el helio hace flotar
+un globo y el $\mathrm{CO_2}$ se acumula en el suelo. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de gases}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Pase todas las temperaturas a kelvin.
+  \item Pregúntese qué se queda fijo: la temperatura (Boyle), la presión (Charles), el volumen (Gay-Lussac) o nada
+    (combinada). Revise también si entra o sale gas.
+  \item Escriba la ley y despeje lo que pide la pregunta.
+  \item Use la misma unidad de presión a los dos lados, y la misma de volumen.
+  \item Compruebe el sentido: ¿debía subir o bajar? ¿Cuántas veces?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las presiones y los volúmenes se pueden dejar en cualquier unidad siempre que sea la misma en los dos estados. La
+    temperatura no: tiene que ir en kelvin, porque el cero de la escala Celsius no es el cero de la energía de las partículas.
+  \item Estas leyes describen un gas \emph{ideal}, cuyas partículas no ocupan espacio ni se atraen. Los gases reales se
+    acercan mucho a ese modelo a presiones bajas y temperaturas altas; a presiones muy altas o cerca de licuarse, se apartan.
+  \item Los líquidos y los sólidos casi no se comprimen: sus partículas ya están en contacto. Por eso la ley de Boyle no se
+    aplica a ellos.
+  \item El manómetro de una llanta mide cuánto pasa la presión de adentro a la de afuera, no la presión total. Para usar las
+    leyes de los gases hay que sumarle la presión atmosférica.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un gas está en un cilindro con un émbolo que se mueve libremente, de modo que la presión siempre es la del aire de afuera. Se
+duplica la temperatura absoluta del gas y, al mismo tiempo, se deja escapar la mitad del gas. El volumen final es
+\par\vspace{2mm}
+\opc{A}{el doble del inicial.}
+\opc{B}{la mitad del inicial.}
+\opc{C}{igual al inicial.}
+\opc{D}{cuatro veces el inicial.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} A presión constante, $V$ es proporcional a $n$ y a $T$: el doble de temperatura lo
+  duplica y la mitad del gas lo reduce a la mitad. $2 \cdot \tfrac12 = 1$.}
+\trampa{zcoral}{\textbf{A} solo tiene en cuenta el calentamiento (ley de Charles) y olvida que salió gas.}
+\trampa{zcoral}{\textbf{B} solo tiene en cuenta el gas que salió.}
+\trampa{zcoral}{\textbf{D} multiplica los dos efectos como si los dos agrandaran el volumen.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 cambie de unidades.}
+\begin{probs}
+  \item $25\,^{\circ}$C a kelvin. \res{$298$~K.}
+  \item $-40\,^{\circ}$C a kelvin. \res{$233$~K.}
+  \item $373$~K a grados Celsius. \res{$100\,^{\circ}$C.}
+  \item $250$~K a grados Celsius. \res{$-23\,^{\circ}$C.}
+  \item $1.5$~atm a kilopascales. \res{$1.5 \cdot 101.3 \approx 152$~kPa.}
+  \item $380$~mmHg a atmósferas. \res{$0.50$~atm.}
+\end{probs}
+\grupo{En los problemas 7 a 14 la cantidad de gas no cambia. Diga qué ley usa y calcule.}
+\begin{probs}
+  \item Un gas ocupa $9.0$~L a $1.2$~atm. ¿Qué volumen ocupa a $3.6$~atm, a la misma temperatura? \res{Boyle: $V_2 = \frac{1.2 \cdot 9.0}{3.6} = 3.0$~L.}
+  \item Un gas ocupa $250$~mL a $80$~kPa. ¿A qué presión ocupa $100$~mL, a la misma temperatura? \res{Boyle: $200$~kPa.}
+  \item Un globo tiene $1.8$~L a $250$~K. ¿Qué volumen tiene a $350$~K, a presión constante? \res{Charles: $1.8 \cdot \frac{350}{250} = 2.52$~L.}
+  \item A presión constante un gas pasa de $40$~L a $30$~L. Si estaba a $320$~K, ¿a qué temperatura terminó? \res{Charles: $320 \cdot \frac{30}{40} = 240$~K ($-33\,^{\circ}$C).}
+  \item Un recipiente rígido tiene gas a $2.5$~atm y $250$~K. ¿Qué presión tiene a $400$~K? \res{Gay-Lussac: $2.5 \cdot \frac{400}{250} = 4.0$~atm.}
+  \item Un frasco rígido está a $1.0$~atm y $20\,^{\circ}$C. ¿A qué temperatura llega a $1.5$~atm? \res{Gay-Lussac: $293 \cdot 1.5 \approx 440$~K, unos $167\,^{\circ}$C.}
+  \item Un gas ocupa $10$~L a $2.0$~atm y $250$~K. ¿Qué volumen ocupa a $4.0$~atm y $375$~K? \res{Combinada: $10 \cdot \frac{2.0}{4.0} \cdot \frac{375}{250} = 7.5$~L.}
+  \item Un gas ocupa $500$~mL a $0.80$~atm y $320$~K. ¿Qué volumen ocupa a $1.0$~atm y $280$~K? \res{Combinada: $500 \cdot 0.80 \cdot \frac{280}{320} = 350$~mL.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use la tabla: un grupo calienta aire en un cilindro con émbolo libre, a presión constante.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}l|ccccc@{}}\toprule
+Temperatura ($^{\circ}$C) & 0 & 25 & 50 & 75 & 100 \\ \midrule
+Volumen (mL) & 54.6 & 59.6 & 64.6 & 69.6 & 74.6 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿Cuál es la variable independiente, cuál la dependiente y cuáles se controlan? \res{Independiente: la temperatura. Dependiente: el volumen. Controladas: la presión y la cantidad de aire.}
+  \item ¿Cuánto aumenta el volumen por cada $25\,^{\circ}$C? ¿Y por cada kelvin? \res{$5.0$~mL cada $25\,^{\circ}$C; $0.2$~mL por kelvin.}
+  \item Prediga el volumen a $150\,^{\circ}$C. \res{$V = 0.2 \cdot 423 = 84.6$~mL.}
+  \item Si se prolonga la recta hacia temperaturas bajas, ¿a qué temperatura el volumen sería cero? \res{A $-273\,^{\circ}$C: $54.6 - 0.2 \cdot 273 = 0$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un tanque de buceo de $12$~L tiene aire a $200$~atm. ¿Qué volumen ocuparía ese aire a $1$~atm y la misma temperatura?
+    Si un buzo en la superficie respira $15$~L por minuto, ¿para cuánto le alcanza? \res{$12 \cdot 200 = 2\,400$~L; $2\,400 \div 15 = 160$ minutos.}
+  \item Una llanta, que casi no cambia de volumen, tiene aire a $3.0$~atm a $18\,^{\circ}$C. Tras una hora en carretera el aire
+    está a $45\,^{\circ}$C. ¿Qué presión tiene? \res{$3.0 \cdot \frac{318}{291} \approx 3.28$~atm.}
+  \item A $30$~m de profundidad en el mar la presión es de unas $4.0$~atm. Un buzo suelta una burbuja de $1.5~\text{cm}^3$. ¿Qué
+    volumen tiene al llegar a la superficie, a $1.0$~atm, si la temperatura no cambia? \res{$6.0~\text{cm}^3$: cuatro veces más.}
+  \item Un frasco de vidrio se cierra a $1.0$~atm y $20\,^{\circ}$C y se mete en agua hirviendo, a $100\,^{\circ}$C. ¿Qué presión
+    tiene el aire de adentro? \res{$1.0 \cdot \frac{373}{293} \approx 1.27$~atm.}
+  \item Un globo de helio tiene $5.0$~L dentro de una casa a $25\,^{\circ}$C. Se saca a la calle de noche, a $5\,^{\circ}$C. ¿Qué
+    volumen tiene? \res{$5.0 \cdot \frac{278}{298} \approx 4.66$~L.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item A presión constante, la gráfica del volumen de un gas contra su temperatura en kelvin es
+    \abcd{una recta que pasa por el origen}{una recta horizontal}{una curva que baja}{una recta que corta el eje del volumen por encima de cero}
+    \res{A. El volumen es proporcional a la temperatura absoluta.}
+  \item El gas de un recipiente rígido pasa de $200$~K a $400$~K. Su presión
+    \abcd{se reduce a la mitad}{no cambia}{se duplica}{se cuadruplica}
+    \res{C. Con volumen fijo la presión es proporcional a los kelvin.}
+  \item A temperatura constante, el volumen de un gas se reduce a la tercera parte. Su presión
+    \abcd{no cambia}{se reduce a la tercera parte}{aumenta en $3$~atm}{se triplica}
+    \res{D. El producto $PV$ no cambia.}
+  \item En una madrugada fría, una llanta marca menos presión que en la tarde. La mejor explicación es que
+    \abcd{el caucho se encoge y deja salir aire}{las partículas se mueven más despacio y chocan con menos fuerza}{el aire frío pesa menos}{el volumen de la llanta aumenta con el frío}
+    \res{B. Menos temperatura, partículas más lentas, menos presión (ley de Gay-Lussac).}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no puede existir una temperatura menor que $0$~K? \res{Porque $0$~K corresponde a la menor energía posible de las partículas: no se les puede quitar más.}
+  \item Explique con un ejemplo numérico por qué las leyes de Charles y de Gay-Lussac no funcionan en grados Celsius. \res{Por ejemplo, a $0\,^{\circ}$C la ley daría volumen cero, y un gas a $0\,^{\circ}$C ocupa espacio; o pasar de $10$ a $20\,^{\circ}$C no duplica el volumen.}
+  \item Un estudiante dice: «Si se duplica la presión de un gas, su volumen siempre se reduce a la mitad». ¿Cuándo es falso? \res{Cuando cambia la temperatura o la cantidad de gas; la ley de Boyle exige que las dos se queden fijas.}
+  \item ¿Por qué se puede comprimir el aire de una jeringa tapada y no el agua? \res{Las partículas del aire están muy separadas y pueden acercarse; las del agua ya están en contacto.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Concentración}
+\begin{entrada}
+\begin{repaso}
+  \item Mezclas homogéneas y heterogéneas (sección 4.2) y solubilidad (sección 4.3).
+  \item El mol y la masa molar (sección 9.2).
+  \item Porcentajes y proporciones: el $15\,\%$ de $400$ es $0.15 \cdot 400 = 60$.
+  \item Unidades: $1~\text{L} = 1\,000~\text{mL}$, $1~\text{g} = 1\,000~\text{mg}$.
+\end{repaso}
+\introduccion Una botella de vinagre dice «acidez $5\,\%$». Una bebida hidratante dice «sodio: $450$~mg/L». El reporte del
+acueducto dice «cloro residual: $0.8$~ppm». Ninguno dice cuánto ácido, cuánto sodio o cuánto cloro hay en total. Entonces, ¿qué
+informan esos números? Informan qué tan \emph{concentrada} está la mezcla, que es lo que de verdad importa para el sabor, para la
+salud o para matar microbios. Esta sección responde:
+\begin{center}\itshape ¿Cómo se mide cuánto soluto hay en una disolución, y qué le pasa al diluirla o mezclarla?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 11.2 de Ciencias Naturales. En la app llenas jarras, agregas agua y mezclas jugos; aquí están las unidades de
+concentración con su definición precisa, la molaridad, la dilución y cómo pasar del rótulo de un frasco a una cuenta.}
+
+\tema{Soluto, solvente y disolución} Al echar azúcar en agua y revolver, el azúcar desaparece de la vista: sus moléculas se
+reparten entre las del agua. La mezcla queda igual en todas partes; cualquier sorbo sabe lo mismo.
+
+\begin{definicion}{Disolución}
+Una \textbf{disolución} es una mezcla homogénea de dos o más sustancias. El \textbf{solvente} es la sustancia que disuelve, casi
+siempre la que está en mayor cantidad (en las disoluciones acuosas, el agua); el \textbf{soluto} es la que se disuelve. La
+\textbf{concentración} dice cuánto soluto hay en cierta cantidad de disolución.
+\end{definicion}
+
+Hay que separar dos ideas que se confunden: la \emph{cantidad} de soluto y su \emph{concentración}. Un tanque de $1\,000$~L de
+agua con $1$~kg de sal tiene muchísima más sal que un vaso de $200$~mL con $10$~g, y sin embargo el vaso está más salado: tiene
+$50$~g por litro, frente a $1$~g por litro del tanque (figura 11.2.1). La concentración es una \emph{razón}: soluto dividido
+entre disolución.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \fill[zverde!18] (.5,.5) rectangle (11.5,9); \draw[znoche,line width=.55pt] (0,15)--(0,0)--(12,0)--(12,15);
+    \foreach \x/\y in {2/2,5/3,9/2,3/6,7/7,10/5,6/5}{\fill[zverde!80!black] (\x,\y) circle (.6);}
+    \node[font=\zsf\tiny,text=ztinta] at (6,-3) {poco volumen};
+  \end{scope}
+  \begin{scope}[shift={(16,0)}]
+    \fill[zverde!18] (.5,.5) rectangle (21.5,19); \draw[znoche,line width=.55pt] (0,24)--(0,0)--(22,0)--(22,24);
+    \foreach \x/\y in {2/2,5/3,9/2,3/6,7/7,10/5,6/5,14/3,18/4,13/9,17/8,20/11,15/14,4/12,9/16,19/16,11/12,7/10,2/17,16/1.8,20/2,12/17,5/15,17/12,10/8,1.8/9.5,14/6,20/7}{\fill[zverde!80!black] (\x,\y) circle (.6);}
+    \node[font=\zsf\tiny,text=ztinta] at (11,-3) {cuatro veces más de todo};
+  \end{scope}
+\end{tikzpicture}}{El vaso grande tiene cuatro veces más soluto en cuatro veces más volumen: la misma concentración.}
+
+\tema{Concentraciones en porcentaje} La forma más común en los rótulos es el porcentaje: cuántas partes de soluto hay en cada
+$100$ partes de disolución. Hay tres versiones, según se pese o se mida el volumen.
+
+\begin{definicion}{Porcentaje en masa, en masa por volumen y en volumen}
+\[ \%~\text{m/m} = \frac{\text{masa de soluto (g)}}{\text{masa de disolución (g)}} \cdot 100, \qquad
+   \%~\text{m/v} = \frac{\text{masa de soluto (g)}}{\text{volumen de disolución (mL)}} \cdot 100, \]
+\[ \%~\text{v/v} = \frac{\text{volumen de soluto (mL)}}{\text{volumen de disolución (mL)}} \cdot 100 . \]
+En los tres el denominador es la \emph{disolución}: soluto más solvente.
+\end{definicion}
+
+\begin{ejemplo}{El denominador es la disolución}
+Se disuelven $15$~g de azúcar en $235$~g de agua. ¿Cuál es el porcentaje en masa?
+
+\solucion La disolución pesa $15 + 235 = 250$~g. Entonces
+\[ \%~\text{m/m} = \frac{15~\text{g}}{\anotab{soluto + solvente}{250~\text{g}}} \cdot 100 = 6\,\% . \]
+Dividir entre los $235$~g de agua daría $6.4\,\%$: es el error más frecuente con los porcentajes de concentración. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Leer un rótulo}
+(a) Un vinagre tiene $5\,\%$ m/v de ácido acético. ¿Cuántos gramos de ácido hay en una botella de $750$~mL? (b) Un alcohol
+antiséptico es de $70\,\%$ v/v. ¿Cuántos mililitros de etanol hay en un frasco de $250$~mL?
+
+\solucion (a) $5\,\%$ m/v significa $5$~g en cada $100$~mL. En $750$~mL hay $\frac{5}{100} \cdot 750 = 37.5$~g de ácido acético.
+(b) $0.70 \cdot 250 = 175$~mL de etanol; el resto, $75$~mL, es agua. \fin
+\end{ejemplo}
+
+\tema{Masa por volumen y partes por millón} En la química del agua, de los alimentos y de la medicina se usa mucho la masa de
+soluto por cada litro de disolución: gramos por litro (g/L) o miligramos por litro (mg/L). Para cantidades muy pequeñas se usan
+las partes por millón.
+
+\begin{definicion}{Concentración en masa y partes por millón}
+La \textbf{concentración en masa} es $C = \dfrac{\text{masa de soluto}}{\text{volumen de disolución}}$, en g/L o mg/L. Las
+\textbf{partes por millón} (ppm) cuentan las partes de soluto en un millón de partes de disolución, en masa:
+$1~\text{ppm} = 1~\text{mg}$ de soluto por cada kilogramo de disolución. En el agua, como un litro pesa casi un kilogramo,
+$1~\text{ppm} \approx 1~\text{mg/L}$.
+\end{definicion}
+
+\begin{ejemplo}{¿Pasa el límite?}
+El análisis de una muestra de $2.0$~L de agua de un pozo encuentra $0.030$~mg de plomo. El límite para el agua potable es de
+$0.01$~mg/L. ¿Cumple?
+
+\solucion $C = \dfrac{0.030~\text{mg}}{2.0~\text{L}} = 0.015~\text{mg/L}$, es decir, unas $0.015$~ppm. Es $1.5$ veces el límite:
+no cumple. Observe que $0.030$~mg es una masa diminuta, la de un grano de sal muy pequeño; aun así el agua no es apta. En
+contaminantes, lo que cuenta es la concentración, no lo grande que parezca la cantidad. \fin
+\end{ejemplo}
+
+\tema{La molaridad} Los porcentajes y los gramos por litro dicen cuánto \emph{pesa} el soluto. En química importa más cuántas
+\emph{partículas} hay, porque las reacciones ocurren partícula con partícula. Para eso se cuentan moles.
+
+\begin{definicion}{Molaridad}
+La \textbf{molaridad} de una disolución es el número de moles de soluto por cada litro de disolución:
+\begin{equation}
+  M = \frac{n}{V}, \qquad \text{en mol/L (se escribe M y se lee «molar»)}.
+\end{equation}
+Como $n = \dfrac{m}{\text{masa molar}}$, la masa de soluto que se necesita es $m = M \cdot V \cdot \text{masa molar}$.
+\end{definicion}
+
+\begin{ejemplo}{Preparar una disolución}
+(a) ¿Cuántos gramos de cloruro de sodio, $\mathrm{NaCl}$ ($58.5$~g/mol), hacen falta para preparar $250$~mL de disolución
+$0.20$~M? (b) ¿Cuál es la molaridad de $4.0$~g de hidróxido de sodio, $\mathrm{NaOH}$ ($40$~g/mol), disueltos hasta completar
+$500$~mL?
+
+\solucion (a) Por (1), $n = M \cdot V = 0.20~\text{mol/L} \cdot 0.250~\text{L} = 0.050$~mol, y la masa es
+$0.050 \cdot 58.5 \approx 2.93$~g. Se pesan, se disuelven en un poco de agua dentro de un matraz aforado de $250$~mL y se
+completa con agua hasta la marca. (b) $n = \frac{4.0}{40} = 0.10$~mol en $0.500$~L: $M = \frac{0.10}{0.500} = 0.20$~M. El
+volumen siempre se pasa a litros. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo preparar una disolución de concentración conocida}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Calcule la masa de soluto: $m = M \cdot V \cdot \text{masa molar}$ (o $m = C \cdot V$ si es en g/L).
+  \item Pese el soluto y disuélvalo en \emph{menos} agua de la necesaria.
+  \item Pase todo a un recipiente con el volumen marcado y complete con agua hasta la marca. Agite.
+  \item No agregue el volumen final de agua al soluto: el soluto también ocupa espacio y el total se pasaría.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Diluir, evaporar y mezclar} Al \textbf{diluir} se agrega solvente: la cantidad de soluto no cambia, pero se reparte en más
+volumen y la concentración baja. Al \textbf{evaporar} sale solvente y la concentración sube. Si solo se \emph{saca} una porción,
+salen soluto y solvente en la misma proporción y la concentración del resto no cambia.
+
+\begin{propiedad}{Ecuación de dilución}
+Si una disolución de concentración $C_1$ y volumen $V_1$ se lleva a un volumen $V_2$ agregando (o quitando) solo solvente, la
+cantidad de soluto se conserva:
+\begin{equation}
+  C_1 V_1 = C_2 V_2 .
+\end{equation}
+Vale para cualquier unidad de concentración por volumen (M, g/L, mg/L), siempre que sea la misma a los dos lados.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \begin{scope}
+    \fill[zazul!55] (.5,.5) rectangle (9.5,6); \draw[znoche,line width=.55pt] (0,16)--(0,0)--(10,0)--(10,16);
+    \node[font=\zsf\tiny,text=ztinta,align=center] at (5,-4.5) {$125$ mL\\$6.0$ M};
+  \end{scope}
+  \draw[zcoral,line width=.7pt,-{Stealth[length=1.6mm]}] (12,8)--(18,8);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (15,8.6) {agua};
+  \begin{scope}[shift={(20,0)}]
+    \fill[zazul!20] (.5,.5) rectangle (17.5,22); \draw[znoche,line width=.55pt] (0,26)--(0,0)--(18,0)--(18,26);
+    \draw[znoche,line width=.4pt] (14,22)--(18,22); \node[font=\zsf\tiny,text=zgris,anchor=south east] at (17.6,22.3) {500};
+    \node[font=\zsf\tiny,text=ztinta,align=center] at (9,-4.5) {$500$ mL\\$1.5$ M};
+  \end{scope}
+\end{tikzpicture}}{Ejemplo 6: los mismos $0.75$ mol de soluto antes y después. Cuatro veces más volumen, cuatro veces menos
+concentración.}
+
+\begin{ejemplo}{Diluir un ácido}
+En el laboratorio hay ácido clorhídrico $6.0$~M. ¿Qué volumen de él se necesita para preparar $500$~mL de ácido $1.5$~M?
+
+\solucion Por (2), $V_1 = \dfrac{C_2 V_2}{C_1} = \dfrac{1.5~\text{M} \cdot 500~\text{mL}}{6.0~\text{M}} = 125$~mL. Se miden
+$125$~mL del ácido y se completan $500$~mL con agua (figura 11.2.2). Las dos disoluciones tienen
+$0.125 \cdot 6.0 = 0.500 \cdot 1.5 = 0.75$~mol de $\mathrm{HCl}$. Por seguridad, se echa el ácido sobre el agua y no al revés:
+al mezclarse se libera calor, y si el agua cae sobre el ácido puede hervir de golpe y salpicar. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Mezclar y evaporar}
+(a) Se juntan $300$~mL de un jugo con $40$~g/L de azúcar y $200$~mL de otro con $15$~g/L. ¿Qué concentración tiene la mezcla?
+(b) Se dejan evaporar $2.0$~L de salmuera a $25$~g/L hasta que quedan $0.50$~L. ¿Qué concentración tiene, si no se forman
+cristales?
+
+\solucion (a) Las concentraciones no se suman ni se promedian sin más: se suman los gramos y los litros.
+\[ \text{azúcar} = \anotab{primer jugo}{0.300 \cdot 40} + \anotab{segundo jugo}{0.200 \cdot 15} = 12 + 3 = 15~\text{g},
+   \qquad C = \frac{15~\text{g}}{0.500~\text{L}} = 30~\text{g/L}. \]
+La mezcla queda entre $15$ y $40$~g/L, más cerca de $40$ porque de ese jugo había más. Es una media ponderada. (b) La sal no se
+va con el vapor: siguen siendo $2.0 \cdot 25 = 50$~g, ahora en $0.50$~L. $C = 100$~g/L, cuatro veces más concentrada. \fin
+\end{ejemplo}
+
+\tema{De la medida a la concentración} Muchas propiedades de una disolución cambian con su concentración: el color, la
+densidad, la temperatura a la que hierve. Midiendo una de ellas se puede estimar la concentración sin evaporar nada.
+
+\begin{ejemplo}{Un experimento con la densidad}
+Un grupo prepara disoluciones de azúcar de concentración conocida y mide la densidad de cada una a $20\,^{\circ}$C, siempre con
+el mismo volumen y la misma balanza.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Azúcar (\% m/m) & 0 & 10 & 20 & 30 \\
+Densidad (g/mL) & 1.00 & 1.04 & 1.08 & 1.13 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué variables se controlan y por qué? (b) ¿Qué relación muestran los datos? (c) Un jugo tiene densidad $1.06$~g/mL. Estime
+su porcentaje de azúcar.
+
+\solucion (a) La temperatura, porque la densidad de un líquido cambia con ella, y el volumen medido y el instrumento, para que
+las diferencias se deban solo a la concentración. (b) La densidad aumenta con la concentración, casi en línea recta: unas
+$0.04$~g/mL por cada $10\,\%$ (figura 11.2.3). (c) $1.06$ está a mitad de camino entre $1.04$ y $1.08$: el jugo tendría cerca
+del $15\,\%$ de azúcar. La estimación vale dentro del rango medido y suponiendo que el resto de lo disuelto en el jugo pesa poco.
+\fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.1mm,y=2.2mm]
+  \foreach \v/\t in {0/1.00,4/1.04,8/1.08,12/1.12}{\draw[zlinea,line width=.3pt] (0,\v)--(32,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.4,\v) {\t};}
+  \foreach \x in {0,10,20,30}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.3) {\x};}
+  \draw[zazul,line width=.8pt] (0,0)--(10,4)--(20,8)--(30,13);
+  \foreach \x/\y in {0/0,10/4,20/8,30/13}{\fill[white] (\x,\y) circle (.9mm); \draw[zazul,line width=.5pt] (\x,\y) circle (.9mm);}
+  \draw[zcoral,line width=.5pt,dashed] (0,6)--(15,6)--(15,0);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=south west] at (15.4,6) {$\approx 15\,\%$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (16,-2.2) {azúcar (\% m/m)};
+\end{tikzpicture}}{Densidad de las disoluciones del ejemplo 8. Con la gráfica se lee la concentración de un jugo de densidad
+$1.06$~g/mL.}
+
+\begin{ejemplo}{Del rótulo a la molaridad}
+El ácido clorhídrico comercial dice: «$37\,\%$ m/m, densidad $1.19$~g/mL». ¿Cuál es su molaridad? ($\mathrm{HCl}$: $36.5$~g/mol.)
+
+\solucion Se toma $1$~L $= 1\,000$~mL de ácido. Su masa es $1\,000~\text{mL} \cdot 1.19~\text{g/mL} = 1\,190$~g, y el $37\,\%$ de
+ella es $\mathrm{HCl}$:
+\[ 0.37 \cdot 1\,190 \approx 440~\text{g}, \qquad n = \frac{440}{36.5} \approx 12~\text{mol} . \]
+En un litro hay $12$~mol: el ácido es $12$~M. La densidad es el puente entre un porcentaje en masa y una concentración por
+volumen. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La concentración no depende de cuánta disolución se tome: un sorbo de un jugo es igual de dulce que la jarra entera.
+    Las cantidades que no dependen del tamaño de la porción se llaman \emph{intensivas}.
+  \item El $\%$ m/m y el $\%$ m/v solo coinciden si la disolución pesa $1$~g por mililitro. Para disoluciones diluidas en agua
+    son casi iguales; para disoluciones densas, como el ácido del ejemplo 8, no.
+  \item La molaridad usa el volumen de la \emph{disolución}, no el del solvente. Un litro de agua con soluto disuelto ya no
+    mide exactamente un litro.
+  \item Una cifra de concentración sin unidad no informa nada: $5$ puede ser $5$~mg/L, que en plomo es veneno, o $5$~g/L, que en
+    sal es un agua apenas salada.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+A $100$~mL de una disolución $2.0$~M de sal se le agregan $300$~mL de agua. La concentración final es
+\par\vspace{2mm}
+\opc{A}{$0.67$~M}\quad\opc{B}{$0.50$~M}\quad\opc{C}{$6.0$~M}\quad\opc{D}{$2.0$~M}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El volumen final es $100 + 300 = 400$~mL y $C_2 = \frac{2.0 \cdot 100}{400} = 0.50$~M.}
+\trampa{zcoral}{\textbf{A} divide entre los $300$~mL de agua agregada, no entre el volumen final.}
+\trampa{zcoral}{\textbf{C} multiplica en vez de dividir: al agregar agua la concentración no puede subir.}
+\trampa{zcoral}{\textbf{D} confunde diluir con sacar una porción; aquí entró solvente y no salió nada.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 calcule el porcentaje o la cantidad que se pide.}
+\begin{probs}
+  \item Se disuelven $12$~g de sal en $188$~g de agua. ¿Cuál es el $\%$ m/m? \res{$\frac{12}{200} \cdot 100 = 6.0\,\%$.}
+  \item Hay $25$~g de soluto en $500$~g de disolución. ¿Cuál es el $\%$ m/m? \res{$5.0\,\%$.}
+  \item ¿Cuántos gramos de azúcar hay en $400$~g de un almíbar al $15\,\%$ m/m? \res{$60$~g.}
+  \item ¿Cuántos gramos de soluto hay en $250$~mL de una disolución al $2\,\%$ m/v? \res{$5.0$~g.}
+  \item Un perfume es de $15\,\%$ v/v de esencia. ¿Cuántos mililitros de esencia hay en un frasco de $60$~mL? \res{$9.0$~mL.}
+  \item ¿Cuánto azúcar y cuánta agua hacen falta para $300$~g de jarabe al $40\,\%$ m/m? \res{$120$~g de azúcar y $180$~g de agua.}
+\end{probs}
+\grupo{En los problemas 7 a 12 calcule la concentración o la cantidad de soluto.}
+\begin{probs}
+  \item $7.5$~g de soluto en $250$~mL de disolución, en g/L. \res{$30$~g/L.}
+  \item Un agua tiene $0.6$~mg de flúor en $0.5$~L. ¿Cuántas ppm son, aproximadamente? \res{$1.2$~mg/L, unas $1.2$~ppm.}
+  \item $0.30$~mol de soluto en $1.5$~L de disolución. ¿Cuál es la molaridad? \res{$0.20$~M.}
+  \item $11.7$~g de $\mathrm{NaCl}$ ($58.5$~g/mol) en $500$~mL de disolución. ¿Cuál es la molaridad? \res{$0.200$~mol en $0.500$~L: $0.40$~M.}
+  \item ¿Cuántos moles de $\mathrm{HCl}$ hay en $200$~mL de ácido $0.50$~M? \res{$0.10$~mol.}
+  \item ¿Cuántos gramos de glucosa ($180$~g/mol) se necesitan para $100$~mL de disolución $0.25$~M? \res{$0.025$~mol: $4.5$~g.}
+\end{probs}
+\grupo{En los problemas 13 a 18 diluya, evapore o mezcle.}
+\begin{probs}
+  \item Se llevan $50$~mL de una disolución $4.0$~M hasta $200$~mL con agua. ¿Qué concentración queda? \res{$1.0$~M.}
+  \item ¿Qué volumen de ácido $12$~M hace falta para preparar $1.0$~L de ácido $0.60$~M? \res{$50$~mL.}
+  \item A $200$~mL de una disolución de $30$~g/L se le agregan $300$~mL de agua. ¿Qué concentración queda? \res{$6$~g en $0.5$~L: $12$~g/L.}
+  \item De $1.2$~L de salmuera a $20$~g/L se evapora agua hasta dejar $0.4$~L. ¿Qué concentración tiene? \res{$24$~g en $0.4$~L: $60$~g/L.}
+  \item Se mezclan $1.0$~L de una disolución de $12$~g/L con $3.0$~L de otra de $4$~g/L. ¿Qué concentración tiene la mezcla? \res{$24$~g en $4.0$~L: $6.0$~g/L.}
+  \item De $2.0$~L de jugo a $50$~g/L se sirve un vaso de $300$~mL. ¿Qué concentración tiene el vaso y cuánto azúcar contiene? \res{$50$~g/L; $15$~g.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un fertilizante se vende concentrado a $200$~g/L y debe aplicarse a $2$~g/L. ¿Cuánto concentrado se echa en una
+    fumigadora de $20$~L, que luego se llena con agua? \res{$V_1 = \frac{2 \cdot 20}{200} = 0.2$~L $= 200$~mL.}
+  \item Una piscina de $50\,000$~L debe quedar con $1.5$~mg/L de cloro. ¿Cuántos gramos de cloro hay que agregar? \res{$75\,000$~mg $= 75$~g.}
+  \item Una bebida hidratante de $600$~mL tiene $270$~mg de sodio. ¿Cuál es su concentración en mg/L? \res{$450$~mg/L.}
+  \item Una taza grande de café de $350$~mL tiene $105$~mg de cafeína y una lata de bebida energizante de $250$~mL tiene $80$~mg.
+    ¿Cuál es más concentrada? ¿Cuál tiene más cafeína? \res{La energizante es más concentrada ($320$~mg/L frente a $300$~mg/L), pero el café tiene más cafeína en total.}
+  \item ¿Cuántos gramos de $\mathrm{NaOH}$ ($40$~g/mol) se necesitan para $2.0$~L de disolución $0.10$~M? \res{$0.20$~mol: $8.0$~g.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item De un frasco con disolución $0.8$~M se toma la cuarta parte. La concentración de lo que se tomó es
+    \abcd{$0.2$~M}{$0.8$~M}{$3.2$~M}{$0.6$~M}
+    \res{B. Al tomar una porción salen soluto y solvente en la misma proporción.}
+  \item ¿Cuál disolución es la más concentrada?
+    \abcd{$10$~g en $200$~mL}{$25$~g en $1$~L}{$4$~g en $50$~mL}{$15$~g en $500$~mL}
+    \res{C. $80$~g/L, frente a $50$, $25$ y $30$~g/L.}
+  \item Se disuelven $20$~g de sal en $80$~g de agua. El porcentaje en masa de sal es
+    \abcd{$25\,\%$}{$20\,\%$}{$80\,\%$}{$16\,\%$}
+    \res{B. $\frac{20}{100} \cdot 100$; la disolución pesa $100$~g.}
+  \item Un informe dice: «La concentración de mercurio en el río es de $0.5$». Para saber si es peligrosa falta, sobre todo,
+    \abcd{la unidad de medida}{el nombre del río}{el color del agua}{la hora del muestreo}
+    \res{A. Sin la unidad, $0.5$ puede ser una cantidad ínfima o enorme.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Para preparar $1$~L de disolución $1$~M, ¿por qué no se le agrega $1$~L de agua al soluto? \res{Porque el volumen final pasaría de un litro: la molaridad se define con el volumen de la disolución.}
+  \item ¿Puede una disolución diluida tener más soluto que una concentrada? Dé un ejemplo. \res{Sí: $1\,000$~L con $100$~g ($0.1$~g/L) tienen más soluto que $10$~mL con $1$~g ($100$~g/L).}
+  \item Se mezclan dos disoluciones de la misma sal, una de $10$~g/L y otra de $30$~g/L. ¿Puede la mezcla quedar a $35$~g/L? \res{No: la mezcla siempre queda entre las dos concentraciones.}
+  \item ¿Por qué al evaporar agua de una salmuera llega un momento en que la concentración deja de subir? \res{Porque se alcanza la solubilidad: el agua ya no disuelve más sal y la que sobra forma cristales.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Pase $35\,^{\circ}$C a kelvin y $200$~K a grados Celsius. \resp{$308$~K; $-73\,^{\circ}$C.}
+  \item Un gas ocupa $4.0$~L a $150$~kPa. ¿Qué volumen ocupa a $100$~kPa y la misma temperatura? \resp{$6.0$~L.}
+  \item A presión constante, $600$~mL de gas a $250$~K se calientan a $325$~K. ¿Qué volumen ocupan? \resp{$600 \cdot 1.3 = 780$~mL.}
+  \item Un recipiente rígido tiene gas a $1.2$~atm y $240$~K. ¿Qué presión tiene a $320$~K? \resp{$1.2 \cdot \frac{320}{240} = 1.6$~atm.}
+  \item Un gas ocupa $2.0$~L a $1.0$~atm y $273$~K. Se lleva a $2.0$~atm y $546$~K. ¿Qué volumen ocupa? \resp{$2.0$~L: la presión lo reduce a la mitad y la temperatura lo duplica.}
+  \item ¿Cuántos moles de gas hay en $44.8$~L medidos a $0\,^{\circ}$C y $1$~atm? \resp{$2.0$~mol.}
+  \item ¿Por qué los aerosoles advierten que no se calienten? \resp{El recipiente es rígido: al subir la temperatura sube la presión (Gay-Lussac) y la lata puede estallar.}
+  \item Una botella plástica vacía se tapa en Bogotá ($0.74$~atm) y se lleva a la costa ($1.0$~atm). ¿Qué le pasa y por qué? \resp{Se aplasta: afuera la presión es mayor y el aire de adentro se comprime (ley de Boyle).}
+  \item Se disuelven $30$~g de soluto en $120$~g de agua. ¿Cuál es el $\%$ m/m? \resp{$\frac{30}{150} \cdot 100 = 20\,\%$.}
+  \item ¿Cuál es la molaridad de $9.8$~g de $\mathrm{H_2SO_4}$ ($98$~g/mol) en $250$~mL de disolución? \resp{$0.10$~mol en $0.25$~L: $0.40$~M.}
+  \item A $100$~mL de una disolución $2.0$~M se le agregan $400$~mL de agua. ¿Qué concentración queda? \resp{$0.40$~M.}
+  \item Un suelo tiene $4.5$~mg de un plaguicida en $1.5$~kg. ¿Cuántas ppm son? \resp{$3$~ppm.}
+  \item Se mezclan $500$~mL a $20$~g/L con $500$~mL a $60$~g/L. ¿Qué concentración tiene la mezcla? \resp{$40$~g/L.}
+  \item Se evaporan $500$~mL de una disolución $0.10$~M hasta $200$~mL, sin que se formen cristales. ¿Qué concentración queda? \resp{$0.25$~M.}
+  \item Con temperatura constante, ¿qué forma tiene la gráfica de presión contra volumen? ¿Y la de presión contra $\frac{1}{V}$? \resp{Una curva que baja cada vez más despacio; una recta que pasa por el origen.}
+\end{probs}
+\end{problemas}

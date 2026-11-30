@@ -1,0 +1,1001 @@
+% Capítulo «Historia del mundo» (mundo icf-sc-mundo de la app). Libro 3, Sociales y Ciudadanas.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos y los textos no
+% repiten los de la app. Comando local: \icfscmundoOpc (opciones A–D una debajo de otra, para opciones largas).
+% \icfscmundoSeccion: \seccion con menos espacio entre letras, para un título largo que no cabe en la franja.
+\providecommand{\icfscmundoSeccion}[1]{\begingroup\renewcommand{\zcaps}[1]{\textls[10]{\MakeUppercase{##1}}}\seccion{#1}\endgroup
+  \def\zsectit{#1}\def\zsecnum{\thesubsec}}
+\providecommand{\icfscmundoOpc}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{~}>{\raggedright\arraybackslash}X@{}}A.&#1\\B.&#2\\C.&#3\\D.&#4\end{tabularx}}
+
+\capitulo{Historia\\del mundo}{%
+  \lista{7.1}{Revoluciones y democracia}
+  \lista{7.2}{Guerras y Guerra Fría}
+  \lista{7.3}{Descolonización y movimientos sociales}}{%
+  \begin{tikzpicture}[x=.3mm,y=1mm]
+    \draw[ztinta,line width=.5pt] (0,3)--(255,3);
+    \foreach \x/\a in {0/1750,50/1800,100/1850,150/1900,200/1950,250/2000}{\draw[ztinta,line width=.4pt] (\x,2.2)--(\x,3.8); \node[font=\zsf\tiny,text=zgris] at (\x,0) {\a};}
+    \fill[zazul!22] (26,37) rectangle (98,40.5); \draw[zazul,line width=.5pt] (26,37) rectangle (98,40.5);
+    \node[anchor=south west,font=\zsf\tiny,text=zazul,inner sep=1pt] at (26,40.6) {Revoluciones políticas};
+    \fill[zambar!25] (10,29) rectangle (100,32.5); \draw[zambar,line width=.5pt] (10,29) rectangle (100,32.5);
+    \node[anchor=south west,font=\zsf\tiny,text=zambar!80!black,inner sep=1pt] at (10,32.6) {Revolución Industrial};
+    \fill[zcoral!25] (164,21) rectangle (168,24.5); \draw[zcoral,line width=.5pt] (164,21) rectangle (168,24.5);
+    \fill[zcoral!25] (189,21) rectangle (195,24.5); \draw[zcoral,line width=.5pt] (189,21) rectangle (195,24.5);
+    \node[anchor=south east,font=\zsf\tiny,text=zcoral,inner sep=1pt] at (163,21) {Guerras mundiales};
+    \fill[zviol!22] (197,13) rectangle (241,16.5); \draw[zviol,line width=.5pt] (197,13) rectangle (241,16.5);
+    \node[anchor=south east,font=\zsf\tiny,text=zviol,inner sep=1pt] at (196,13) {Guerra Fría};
+    \fill[zverde!25] (195,6) rectangle (225,9.5); \draw[zverde,line width=.5pt] (195,6) rectangle (225,9.5);
+    \node[anchor=south east,font=\zsf\tiny,text=zverde!80!black,inner sep=1pt] at (194,6) {Descolonización};
+  \end{tikzpicture}}{%
+  En 1750 casi todo el planeta lo gobernaban reyes y emperadores que nadie había elegido; en el año 2000 casi todos los
+  Estados se presentaban como repúblicas y celebraban elecciones. Entre una fecha y la otra caben las revoluciones, dos guerras
+  mundiales, una guerra «fría» que duró más de cuarenta años y el nacimiento de más de cien países. Este capítulo recorre ese
+  camino.
+
+  Primero verás qué cambiaron las revoluciones de los siglos XVIII y XIX ---en quién manda y en cómo se produce--- y por qué la
+  palabra «todos» tardó tanto en cumplirse. Después, cómo el imperialismo y las alianzas llevaron a dos guerras mundiales, qué
+  reglas creó el mundo en 1945 y cómo dos bloques se disputaron el planeta sin atacarse de frente. Al final, cómo las colonias
+  se volvieron Estados y cómo la gente organizada ha logrado cambiar leyes y costumbres.
+
+  En el examen la historia no se pregunta como lista de fechas. Se pregunta como \emph{razonamiento}: qué causó qué, qué pudo
+  influir en qué (y qué no, porque vino después), qué muestra una fuente y qué no alcanza a probar, y qué intereses tenía cada
+  actor. Por eso aquí cada hecho viene con su contexto y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{Revoluciones y democracia}
+\begin{entrada}
+\begin{repaso}
+  \item Qué es un Estado y qué es una constitución (sección 1.1).
+  \item La división del poder público en ramas (sección 1.1).
+  \item La sociedad colonial de la Nueva Granada (sección 6.1).
+  \item Leer una fuente con su autor, su fecha y su intención (sección 4.1).
+\end{repaso}
+\introduccion Hacia 1750 un campesino de casi cualquier lugar del mundo obedecía a alguien que había heredado el poder y que,
+según se enseñaba, lo había recibido de Dios. No votaba, no conocía a nadie que votara y no imaginaba que se pudiera. Cien años
+después, en varios países ya se discutía quién debía elegir a los gobernantes, y no si había que elegirlos. ¿Qué pasó en medio?
+Esta sección responde una pregunta que sirve para cualquier revolución:
+\begin{center}\itshape ¿Qué cambió, para quién cambió y a quién dejó por fuera?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.1 de Sociales. En la app subrayas, ordenas y clasificas hechos sobre un texto corto; aquí están los
+conceptos con su definición, las ideas de la Ilustración, una línea de tiempo larga y más fuentes para analizar.}
+
+\tema{El Antiguo Régimen} Así llamaron los revolucionarios franceses a la forma de vida que querían dejar atrás. Tenía dos
+pilares: un rey que lo podía casi todo y una sociedad en la que la ley no era la misma para todos.
+
+\begin{definicion}{Monarquía absoluta y sociedad estamental}
+En una \textbf{monarquía absoluta} el rey reúne los poderes de hacer las leyes, de gobernar y de juzgar, no responde ante
+ninguna asamblea y transmite el trono por herencia; su autoridad se justificaba como \textbf{derecho divino}. En una
+\textbf{sociedad estamental} cada persona pertenece por nacimiento a un grupo ---el clero, la nobleza o el resto, llamado
+\emph{tercer estado}--- y cada grupo tiene derechos y obligaciones distintos ante la ley.
+\end{definicion}
+
+La palabra clave es \emph{nacimiento}. Un comerciante podía ser más rico que un noble y, aun así, no tener sus derechos. A esas
+ventajas legales de unos pocos se les llamaba \textbf{privilegios} (del latín, «ley privada»): exenciones de impuestos, cargos
+reservados, tribunales propios.
+
+\tema{Un rey con límites} No todas las monarquías eran absolutas. En Inglaterra, tras la llamada Revolución Gloriosa de 1688,
+el Parlamento ofreció la corona a Guillermo de Orange y a María, y les puso condiciones por escrito.
+
+\begin{ejemplo}{¿Absoluta o limitada?}
+La Declaración de Derechos inglesa de 1689 dice, entre otras cosas, que el rey no puede suspender las leyes sin el
+consentimiento del Parlamento, que no puede cobrar impuestos que el Parlamento no haya aprobado y que no puede mantener un
+ejército en tiempo de paz sin su permiso. ¿Por qué desde entonces Inglaterra deja de ser una monarquía absoluta? ¿Era ya una
+democracia?
+
+\solucion Cada regla le quita al rey uno de los poderes de la definición 1: el de hacer y deshacer las leyes, el de cobrar y el
+de mandar la fuerza. Esos poderes quedan compartidos con una asamblea, así que el rey ya no lo puede todo: es una
+\textbf{monarquía limitada} (o parlamentaria). Pero no era una democracia: el Parlamento lo elegía una pequeña minoría de
+hombres propietarios. Limitar al rey y darle el poder a la mayoría son dos pasos distintos, y entre uno y otro pasaron más de
+dos siglos. \fin
+\end{ejemplo}
+
+\begin{definicion}{Soberanía popular y democracia}
+La \textbf{soberanía} es el poder supremo de una comunidad política, el que no está por debajo de ningún otro. Según el
+principio de \textbf{soberanía popular}, ese poder reside en el pueblo, que lo delega en gobernantes elegidos y puede
+retirárselo. La \textbf{democracia} es la forma de gobierno basada en ese principio: los ciudadanos eligen a sus gobernantes y
+participan en las decisiones con reglas iguales para todos, y sus derechos limitan incluso lo que puede decidir una mayoría.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zcoral,line width=.6pt,fill=zcoral!12] (8,11) circle (7.3);
+  \node[font=\zsf\tiny\bfseries,text=zcoral] at (8,15) {el rey};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (8,9.6) {legisla\\gobierna\\juzga};
+  \node[font=\zsf\tiny,text=zgris] at (8,1) {absolutismo};
+  \foreach \x/\y/\t in {28/17/legisla,22.3/7/gobierna,33.7/7/juzga}{\draw[zazul,line width=.6pt,fill=zazul!12] (\x,\y) circle (4.9); \node[font=\zsf\tiny,text=ztinta] at (\x,\y) {\t};}
+  \draw[zazul,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]},line width=.4pt] (25.6,12.6)--(24.4,11.3);
+  \draw[zazul,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]},line width=.4pt] (30.4,12.6)--(31.6,11.3);
+  \draw[zazul,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]},line width=.4pt] (27.4,7)--(28.6,7);
+  \node[font=\zsf\tiny,text=zgris] at (28,1) {separación de poderes};
+\end{tikzpicture}}{A la izquierda, un solo poder que hace todo. A la derecha, tres poderes que se vigilan (las flechas son los frenos).}
+
+\tema{Las ideas de la Ilustración} En el siglo XVIII un grupo amplio de escritores europeos confió en la razón para examinar
+todo, también el poder. A ese movimiento se le llama \textbf{Ilustración}. Tres autores dieron las ideas que más se repitieron
+en las revoluciones:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{John Locke} (\emph{Segundo tratado sobre el gobierno civil}, 1690): las personas tienen derechos naturales
+    ---la vida, la libertad, la propiedad--- y el gobierno existe para protegerlos; si los viola, el pueblo puede resistirse.
+  \item \textbf{Montesquieu} (\emph{El espíritu de las leyes}, 1748): para que nadie abuse del poder, hay que repartirlo
+    entre quien hace las leyes, quien las ejecuta y quien juzga, de modo que cada poder frene a los otros (figura 7.1.1).
+  \item \textbf{Jean-Jacques Rousseau} (\emph{El contrato social}, 1762): la ley legítima expresa la voluntad general del
+    pueblo, no la de un rey.
+\end{itemize}
+
+\begin{ejemplo}{¿Quién lo diría?}
+En un debate imaginario de 1790 se oyen tres frases. Diga qué autor de la lista anterior respalda mejor cada una.
+(a) «Si el mismo hombre hace las leyes y las aplica, nadie está a salvo». (b) «Un gobierno que se apropia de los bienes de sus
+súbditos pierde el derecho a ser obedecido». (c) «La ley debe salir del pueblo reunido, no de la voluntad de uno solo».
+
+\solucion (a) \textbf{Montesquieu}: la frase advierte contra juntar en una persona el poder de legislar y el de ejecutar.
+(b) \textbf{Locke}: la propiedad es un derecho natural, y un gobierno que lo viola rompe el pacto que lo hacía legítimo.
+(c) \textbf{Rousseau}: la fuente de la ley es la voluntad del pueblo. Fíjese en cómo se decidió: no por palabras sueltas, sino
+por la \emph{idea} que defiende cada frase: repartir el poder, proteger derechos, poner la soberanía en el pueblo. \fin
+\end{ejemplo}
+
+\tema{Qué es una revolución} La palabra se usa mucho y con poco cuidado. Conviene distinguirla de otros cambios de gobierno.
+
+\begin{definicion}{Revolución}
+Una \textbf{revolución} es un cambio profundo y relativamente rápido en quién tiene el poder, en las reglas con que se ejerce o
+en la organización de la sociedad y de la economía. Se distingue del \textbf{golpe de Estado}, que cambia por la fuerza a
+quien gobierna sin cambiar las reglas de fondo, y de la \textbf{reforma}, que cambia las reglas poco a poco y por los caminos
+que esas mismas reglas permiten.
+\end{definicion}
+
+\begin{ejemplo}{¿Revolución, golpe o reforma?}
+Clasifique cada caso: (a) Un general toma el palacio, se nombra presidente y conserva la misma constitución y los mismos
+privilegios. (b) Un parlamento amplía, en tres leyes a lo largo de cuarenta años, el número de personas que pueden votar.
+(c) Una asamblea suprime los títulos de nobleza, declara a todos iguales ante la ley y escribe una constitución que le quita al
+rey el poder de hacer las leyes.
+
+\solucion (a) Es un \textbf{golpe de Estado}: cambia quién manda, por la fuerza, pero las reglas siguen iguales. (b) Es una
+\textbf{reforma}: el cambio es grande, pero gradual y hecho con los procedimientos que ya existían. (c) Es una
+\textbf{revolución}: en poco tiempo cambian a la vez quién tiene el poder (una asamblea y no el rey) y la organización de la
+sociedad (se acaban los estamentos). \fin
+\end{ejemplo}
+
+\tema{Revoluciones en cadena} Entre 1688 y 1848 las revoluciones se sucedieron en varios continentes (figura 7.1.2). No fueron
+copias unas de otras, pero las ideas viajaban en libros, periódicos y barcos, y cada una podía inspirar a las que vinieron
+\emph{después}.
+
+\figura{\begin{tikzpicture}[x=.72mm,y=1mm]
+  % x = año - 1680
+  \draw[ztinta,line width=.5pt] (0,0)--(172,0);
+  \foreach \x/\a in {20/1700,70/1750,120/1800,170/1850}{\draw[ztinta,line width=.4pt] (\x,-.8)--(\x,.8); \node[font=\zsf\tiny,text=zgris] at (\x,-13) {\a};}
+  \draw[zazul,line width=.5pt] (8,0)--(8,8); \fill[zazul] (8,0) circle (.7mm);
+  \node[anchor=south west,font=\zsf\scriptsize,text=zazul,inner sep=1pt] at (8,8) {Inglaterra, 1688--1689};
+  \draw[zazul,line width=.5pt] (96,0)--(96,20); \fill[zazul] (96,0) circle (.7mm);
+  \node[anchor=south east,font=\zsf\scriptsize,text=zazul,inner sep=1pt] at (96,20) {Estados Unidos, 1776};
+  \draw[zazul,line width=.5pt] (109,0)--(109,14); \fill[zazul] (109,0) circle (.7mm);
+  \node[anchor=south west,font=\zsf\scriptsize,text=zazul,inner sep=1pt] at (109,14) {Francia, 1789};
+  \draw[zambar,line width=.5pt] (168,0)--(168,8); \fill[zambar] (168,0) circle (.7mm);
+  \node[anchor=south east,font=\zsf\scriptsize,text=zambar!80!black,inner sep=1pt] at (168,8) {Europa, 1848};
+  \fill[zcoral!30] (111,-1.2) rectangle (124,-3.2); \draw[zcoral,line width=.5pt] (111,-1.2) rectangle (124,-3.2);
+  \node[anchor=north,font=\zsf\scriptsize,text=zcoral,inner sep=1pt] at (117.5,-3.6) {Haití, 1791--1804};
+  \fill[zverde!30] (130,-1.2) rectangle (145,-3.2); \draw[zverde,line width=.5pt] (130,-1.2) rectangle (145,-3.2);
+  \draw[zverde,line width=.3pt] (137.5,-3.2)--(137.5,-7.5);
+  \node[anchor=north,font=\zsf\scriptsize,text=zverde!80!black,inner sep=1pt] at (137.5,-7.5) {Hispanoamérica, 1810--1825};
+  \fill[zviol] (10,0) circle (.6mm); \draw[zviol,line width=.3pt] (10,0)--(10,-3.4);
+  \node[anchor=north,font=\zsf\scriptsize\itshape,text=zviol,inner sep=1pt] at (10,-3.4) {Locke, 1690};
+  \fill[zviol] (68,0) circle (.6mm); \draw[zviol,line width=.3pt] (68,0)--(68,-3.4);
+  \node[anchor=north east,font=\zsf\scriptsize\itshape,text=zviol,inner sep=1pt] at (68.6,-3.4) {Montesquieu, 1748};
+  \fill[zviol] (82,0) circle (.6mm); \draw[zviol,line width=.3pt] (82,0)--(82,-7.5);
+  \node[anchor=north west,font=\zsf\scriptsize\itshape,text=zviol,inner sep=1pt] at (81.4,-7.5) {Rousseau, 1762};
+\end{tikzpicture}}{Arriba, las revoluciones políticas; abajo, sus fechas largas (Haití e Hispanoamérica) y, en violeta, los libros
+cuyas ideas usaron. Una revolución solo pudo inspirar a las que están a su derecha en la línea.}
+
+\begin{ejemplo}{Una traducción peligrosa}
+Pocos años después de 1789, Antonio Nariño tradujo e imprimió en Santafé la Declaración de los Derechos del Hombre y del
+Ciudadano. Las autoridades coloniales lo juzgaron, recogieron los ejemplares y lo enviaron preso a España, de donde escapó.
+¿Qué muestra este hecho sobre cómo veían esas ideas las autoridades? ¿Prueba que en la Nueva Granada todos las conocían?
+
+\solucion Muestra que las autoridades las consideraban una \emph{amenaza}: no se castiga con prisión un texto que se cree
+inofensivo. Pero no prueba que fueran conocidas por todos; al contrario, la censura buscaba que no circularan, y en una
+sociedad donde pocos sabían leer un impreso llegaba a pocas manos. Lo que el hecho sí permite afirmar es que las ideas de la
+Revolución francesa llegaron pronto a América y que algunos criollos ilustrados las leían (sección 6.1). \fin
+\end{ejemplo}
+
+\tema{¿Derechos para todos?} Las declaraciones de esa época hablaban de «los hombres» y de «los ciudadanos». La pregunta que
+siempre hay que hacer es a quiénes incluía, en la práctica, cada palabra.
+
+\begin{definicion}{Ciudadanía y sufragio}
+El \textbf{ciudadano} es el miembro de la comunidad política que tiene derechos políticos: elegir y ser elegido. El
+\textbf{sufragio censitario} reserva el voto a quienes tienen cierta renta o propiedad o pagan cierto impuesto. El
+\textbf{sufragio universal} lo da a todas las personas adultas sin exigir riqueza ni educación; durante mucho tiempo fue solo
+\emph{masculino}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=.25mm,y=1mm]
+  \draw[ztinta,line width=.4pt] (0,0)--(100,0);
+  \foreach \x/\a in {0/1880,50/1930,100/1980}{\draw[ztinta,line width=.3pt] (\x,-.6)--(\x,.6); \node[font=\zsf\tiny,text=zgris] at (\x,-2.4) {\a};}
+  \foreach \y/\p/\a in {22/{N. Zelanda}/1893,17.5/{EE. UU.}/1920,13/{R. Unido}/1928,8.5/Francia/1944,4/Suiza/1971}{%
+    \pgfmathsetmacro{\xx}{\a-1880}
+    \draw[zlinea,line width=.3pt] (0,\y)--(\xx,\y);
+    \fill[zviol] (\xx,\y) circle (.75mm);
+    \node[font=\zsf\tiny,text=ztinta,anchor=east] at (-1,\y) {\p};
+    \node[font=\zsf\tiny,text=zviol,anchor=west] at (\xx+2,\y) {\a};}
+\end{tikzpicture}}{Año en que las mujeres pudieron votar en elecciones nacionales en igualdad con los hombres (en el Reino Unido
+votaban algunas desde 1918).}
+
+En 1791 la escritora Olympe de Gouges publicó una \emph{Declaración de los Derechos de la Mujer y la Ciudadana} que seguía,
+artículo por artículo, la de 1789 cambiando «hombre» por «mujer»; murió en la guillotina en 1793. En 1794 la Convención
+francesa abolió la esclavitud en las colonias, y en 1802 Napoleón la restableció. La democracia se fue ampliando a saltos, y a
+veces retrocedió (figura 7.1.3).
+
+\begin{ejemplo}{¿Cuánto tardó la palabra «todos»?}
+La Declaración francesa es de 1789. Francia adoptó el sufragio universal masculino en 1848 y reconoció el voto de las mujeres en
+1944. ¿Cuántos años pasaron en cada caso? ¿Qué conclusión se puede sacar y cuál no?
+
+\solucion De 1789 a 1848 pasaron $1848 - 1789 = 59$ años; de 1789 a 1944, $1944 - 1789 = 155$ años. Se puede concluir que
+proclamar la igualdad no bastó para que todos tuvieran derechos políticos: cada grupo excluido tuvo que conseguirlos después.
+\emph{No} se puede concluir que la Declaración «no sirvió»: fue justamente el texto que los excluidos usaron para reclamar
+(Olympe de Gouges lo copió para pedir lo mismo). \fin
+\end{ejemplo}
+
+\tema{La Revolución Industrial}\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    caja/.style={draw=zambar,fill=zambar!10,line width=.5pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=33mm,align=center,inner sep=1.3pt}]
+  \node[caja] (a) at (0,0) {máquinas de vapor y carbón};
+  \node[caja] (b) at (0,-6.5) {fábricas grandes cerca del carbón};
+  \node[caja] (c) at (0,-13) {migración del campo a la ciudad};
+  \node[caja] (d) at (0,-19.5) {barrios obreros, jornadas largas, trabajo infantil};
+  \node[caja,draw=zverde,fill=zverde!10] (e) at (0,-26) {sindicatos, leyes laborales, ideas nuevas};
+  \foreach \p/\q in {a/b,b/c,c/d,d/e}{\draw[ztinta,-{Stealth[length=1.2mm]},line width=.4pt] (\p)--(\q);}
+\end{tikzpicture}}{Una cadena de causas y consecuencias. Cada eslabón explica el siguiente, pero ninguno lo hace solo.}La otra
+gran revolución de la época no tuvo asambleas ni batallas. Cambió algo más cotidiano: la manera de producir.
+
+\begin{definicion}{Revolución Industrial}
+La \textbf{Revolución Industrial} es la transformación de la producción que comenzó en Gran Bretaña en la segunda mitad del
+siglo XVIII: máquinas movidas por energía (primero el agua, después el vapor del carbón) reemplazan buena parte del trabajo
+manual, la producción se concentra en fábricas y crece de manera sostenida.
+\end{definicion}
+
+Gran Bretaña tenía carbón y hierro, capital acumulado por el comercio, un mercado colonial y una agricultura que producía más
+con menos gente. James Watt perfeccionó la máquina de vapor en las décadas de 1760 y 1770; en 1830 se abrió entre Liverpool y
+Manchester un ferrocarril de vapor para pasajeros y carga. Las consecuencias fueron encadenándose (figura 7.1.4).
+
+\begin{ejemplo}{Lo que una ley cuenta de su época}
+En 1833 una ley británica prohibió emplear en las fábricas textiles a niños menores de nueve años y limitó la jornada de los
+que tenían entre nueve y trece. ¿Qué se puede deducir de esa ley sobre las fábricas de antes de 1833? ¿Y sobre las de después?
+
+\solucion Una ley que prohíbe algo es una buena pista de que ese algo pasaba: antes de 1833 había en las fábricas niños de menos
+de nueve años y niños con jornadas más largas que las que la ley permitió después. Sobre lo que vino después, la ley sola no
+basta: dice lo que debía ocurrir, no lo que ocurrió. Para saber si se cumplió habría que buscar otras fuentes, como informes de
+inspectores o registros de las fábricas. \fin
+\end{ejemplo}
+
+\tema{Liberalismo y socialismo} Las fábricas juntaron en las ciudades a dos grupos con intereses opuestos: los dueños de las
+máquinas y quienes solo tenían su trabajo para vender. De esa tensión ---llamada entonces la \emph{cuestión social}--- salieron
+organizaciones e ideas que todavía discuten entre sí.
+
+\begin{definicion}{Liberalismo y socialismo}
+El \textbf{liberalismo} defiende las libertades individuales, la propiedad privada y el mercado, con un Estado limitado
+(Adam Smith, \emph{La riqueza de las naciones}, 1776). El \textbf{socialismo} critica la desigualdad que produce la propiedad
+privada de las fábricas y propone que la riqueza o los medios de producción sean colectivos o se repartan de otra manera
+(Karl Marx y Friedrich Engels, \emph{Manifiesto comunista}, 1848). Un \textbf{sindicato} es una organización de trabajadores
+que negocia o lucha en conjunto por sus condiciones de trabajo.
+\end{definicion}
+
+\begin{ejemplo}{¿De qué corriente es cada propuesta?}
+Clasifique tres propuestas del siglo XIX: (a) que el Estado no fije salarios ni precios y deje que los acuerde el mercado;
+(b) que los trabajadores sean dueños, en común, de las fábricas donde trabajan; (c) que una ley limite la jornada laboral a ocho
+horas.
+
+\solucion (a) Es \textbf{liberal}: confía en el mercado y quiere un Estado que no intervenga. (b) Es \textbf{socialista}:
+cambia quién es dueño de los medios de producción. (c) Es una \textbf{reforma social} que impulsaron los sindicatos y los
+socialistas; con el tiempo la aceptaron también muchos liberales y conservadores, y hoy está en las leyes de casi todos los
+países. Las corrientes no son cajas cerradas: una propuesta puede nacer en una y terminar aceptada por todas. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar una revolución}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Cómo era el orden de antes: quién mandaba y con qué reglas?
+  \item ¿Qué cambió: quién manda, las reglas del poder, la sociedad, la economía?
+  \item ¿Para quién cambió y quién quedó por fuera de los nuevos derechos?
+  \item ¿Qué ideas la justificaban y de dónde venían (con fechas anteriores)?
+  \item ¿Qué consecuencias tuvo después, en ese país y en otros?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Revolución no siempre quiere decir violencia: la Industrial no tuvo una batalla. Lo que define una revolución es la
+    profundidad del cambio, no los disparos.
+  \item Las fechas redondas son símbolos de procesos largos. «1789» resume años de crisis y otros tantos de cambios.
+  \item «Liberal» y «conservador» en la Colombia del siglo XIX nombran partidos con historia propia; no coinciden del todo con
+    el uso europeo de esas palabras (sección 6.2).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+El artículo 1 de la Declaración de los Derechos del Hombre y del Ciudadano (Francia, 1789) dice: «Los hombres nacen y
+permanecen libres e iguales en derechos. Las distinciones sociales solo pueden fundarse en la utilidad común». ¿A qué rasgo de
+la sociedad de su tiempo se opone directamente?
+\par\vspace{2mm}
+\opc{A}{A que el Estado cobrara impuestos.}
+\opc{B}{A la religión de la mayoría de los franceses.}
+\opc{C}{A los privilegios que se tenían por nacimiento.}
+\opc{D}{Al comercio de Francia con sus colonias.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} Si todos nacen iguales en derechos, nadie puede tener más derechos por haber nacido
+  noble: eso era la sociedad estamental.}
+\trampa{zcoral}{\textbf{A} confunde impuestos con privilegios. La misma Declaración (artículo 13) pide una contribución común,
+  repartida según la capacidad de cada uno.}
+\trampa{zcoral}{\textbf{B}: el artículo no habla de religión. Le hace decir a la fuente algo que no dice.}
+\trampa{zcoral}{\textbf{D}: tampoco habla de comercio; es una idea de la época, pero no de este texto.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 responda con sus palabras.}
+\begin{probs}
+  \item ¿Qué diferencia hay entre una monarquía absoluta y una monarquía limitada por un parlamento? \res{En la absoluta el rey hace las leyes, gobierna y juzga sin responder ante nadie; en la limitada comparte esos poderes con una asamblea.}
+  \item ¿Por qué se dice que en la sociedad estamental la desigualdad era legal? \res{Porque la ley misma daba derechos y obligaciones distintos según el grupo en que se nacía.}
+  \item ¿Qué afirma el principio de soberanía popular? \res{Que el poder supremo reside en el pueblo, que lo delega en gobernantes elegidos y puede retirárselo.}
+  \item ¿Con qué autor se asocia la separación de poderes, y para qué sirve según él? \res{Con Montesquieu: para que cada poder frene a los otros y nadie abuse.}
+  \item Un grupo armado derroca al gobierno y deja intactas las leyes y los privilegios. ¿Es revolución, golpe o reforma? \res{Golpe de Estado: cambia quién manda, no las reglas.}
+  \item ¿Qué diferencia hay entre el sufragio censitario y el universal? \res{El censitario exige renta, propiedad o impuestos para votar; el universal no exige riqueza ni educación.}
+\end{probs}
+\grupo{En los problemas 7 a 10 piense en el orden del tiempo.}
+\begin{probs}
+  \item Ordene de más antiguo a más reciente: \emph{Manifiesto comunista}, Declaración de Derechos inglesa, \emph{El contrato social}, independencia de Haití. \res{1689, 1762, 1804, 1848.}
+  \item ¿Cuántos años separan \emph{El espíritu de las leyes} de la Declaración francesa de 1789? \res{$1789 - 1748 = 41$ años.}
+  \item ¿Pudieron las revoluciones europeas de 1848 inspirar la independencia de los Estados Unidos? \res{No: son posteriores a 1776.}
+  \item ¿Pudieron las ideas de Locke influir en la Declaración francesa? ¿Por qué? \res{Sí: Locke escribió en 1690, un siglo antes.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Carta de una hilandera}{Texto original: carta imaginada, verosímil para la época}
+Querida hermana: te escribo desde la ciudad, donde ya llevo dos inviernos. Entro a la fábrica a las seis, cuando todavía es de
+noche, y salgo a las siete, cuando ya es de noche otra vez.\linelabel{horas} La campana manda más que el capataz: si llegas un
+minuto tarde te descuentan media jornada. El ruido de los telares no deja hablar; aprendimos a leernos los labios.
+
+Aquí hay niñas más pequeñas que tu Mary. Se meten debajo de las máquinas a recoger el algodón que cae, porque caben donde
+nosotras no.\linelabel{ninas} Una se lastimó la mano el mes pasado. El dueño pagó el médico y nos dijo que así es el progreso.
+
+No creas que me quejo de todo. En el campo nunca había dinero; aquí, los sábados, recibo mi paga en la mano, y es
+mía.\linelabel{paga} Compré unos zapatos y le mando algo a madre.
+
+Los hombres de la calle de atrás se reúnen los domingos. Dicen que si todos paramos el mismo día, el dueño tendrá que
+escucharnos. Dicen también que, si los obreros pudieran votar, otras serían las leyes.\linelabel{votar} Yo no sé si las mujeres
+contamos en esa cuenta.\linelabel{cuenta}
+
+Tu hermana, Ellen. Manchester, noviembre de 1842.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 11 a 15 use la carta.}
+\begin{probs}
+  \item ¿Cuántas horas pasa Ellen cada día en la fábrica? \res{De seis de la mañana a siete de la noche: $13$ horas.}
+  \item ¿Por qué trabajaban niñas debajo de las máquinas, según el \renglon{ninas}? \res{Porque eran pequeñas y cabían donde las adultas no.}
+  \item ¿Qué ventaja de la vida en la ciudad reconoce Ellen? \res{Recibir una paga propia en dinero (\renglon{paga}).}
+  \item ¿Qué dos herramientas de lucha discuten los hombres de la calle de atrás? \res{La huelga (parar todos el mismo día) y el voto de los obreros.}
+  \item ¿Qué sugiere la última frase de la carta (\renglon{cuenta})? \res{Que Ellen duda de que la ampliación del voto que piden los obreros incluya a las mujeres.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Si la carta fuera real, ¿serviría para probar que en todas las fábricas inglesas se trabajaban trece horas? \res{No: un testimonio muestra una experiencia; para generalizar se necesitan muchas fuentes.}
+  \item En un país de $4\,000\,000$ de adultos solo votan quienes pagan cierto impuesto: $160\,000$ personas. ¿Qué porcentaje de los adultos vota? ¿Qué tipo de sufragio es? \res{$\frac{160\,000}{4\,000\,000} = 4\,\%$; sufragio censitario.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un presidente propone nombrar y destituir él mismo a los magistrados de la corte más alta. Según las ideas de Montesquieu, la propuesta
+    \icfscmundoOpc{es válida si el presidente fue elegido}{rompe el equilibrio, porque el poder ejecutivo controlaría al judicial}{fortalece la separación de poderes}{solo afecta al poder legislativo}
+    \res{B. Si quien gobierna controla a quien juzga, un poder deja de frenar al otro.}
+  \item Una consecuencia directa de la Revolución Industrial fue
+    \icfscmundoOpc{el fin de la desigualdad entre dueños y trabajadores}{la desaparición del trabajo en el campo}{el sufragio universal inmediato}{el crecimiento de las ciudades y de una clase obrera}
+    \res{D. Las fábricas atrajeron gente del campo a las ciudades.}
+  \item Un cuadro del siglo XVII muestra a un rey que recibe la corona de manos de un ángel. Esa fuente sirve sobre todo para conocer
+    \icfscmundoOpc{que los ángeles intervenían en política}{que el rey fue elegido por el pueblo}{la idea de que el poder del rey venía de Dios}{cuánto pagaba el reino en impuestos}
+    \res{C. Muestra cómo se quería presentar el poder del rey: como derecho divino.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un país ser a la vez monarquía y democracia? \res{Sí: en una monarquía parlamentaria, como la del Reino Unido o la de España, el rey reina, pero gobiernan autoridades elegidas.}
+  \item ¿Por qué se puede decir que la Revolución Industrial todavía no termina? \res{Porque la manera de producir sigue transformándose con máquinas y energías nuevas (electricidad, computadores, automatización), con efectos parecidos sobre el trabajo.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Guerras y Guerra Fría}
+\begin{entrada}
+\begin{repaso}
+  \item La Revolución Industrial y el liberalismo (sección 7.1).
+  \item Democracia y soberanía popular (sección 7.1).
+  \item Qué prueba y qué no prueba una fuente (sección 4.2).
+\end{repaso}
+\introduccion En agosto de 1914 miles de jóvenes europeos se despidieron en las estaciones de tren convencidos de que estarían
+en casa para Navidad. La guerra duró más de cuatro años, y fue apenas la primera de dos. Cuando terminó la segunda, en 1945,
+Europa ya no dirigía el mundo: lo hacían dos potencias que pronto se volvieron rivales. ¿Cómo una guerra preparó la siguiente,
+y cómo esta dejó una paz armada que duró más de cuarenta años?
+\end{entrada}
+
+\enlaapp{Lección 7.2 de Sociales. En la app ordenas hechos, separas causas de detonantes y pruebas tesis sobre un texto; aquí
+están los conceptos, un modelo de alianzas, el Consejo de Seguridad, la Guerra Fría en América Latina y más fuentes.}
+
+\tema{Imperialismo y nacionalismo} A finales del siglo XIX las potencias industriales buscaban materias primas, mercados y
+prestigio. Entre 1884 y 1885, en la Conferencia de Berlín, varios países europeos acordaron reglas para repartirse África sin
+pelear entre ellos; ningún africano estaba sentado a la mesa.
+
+\begin{definicion}{Imperialismo y nacionalismo}
+El \textbf{imperialismo} es la política de un Estado que extiende su dominio sobre otros territorios y pueblos, por conquista
+o por control económico y político. El \textbf{nacionalismo} es la idea de que cada nación ---un pueblo que se reconoce por su
+lengua, su historia o su cultura--- debe tener su propio Estado y defender su grandeza frente a los demás.
+\end{definicion}
+
+El nacionalismo podía unir (Italia y Alemania se unificaron en el siglo XIX) y también desarmar imperios que mezclaban muchos
+pueblos, como Austria-Hungría o el Imperio otomano. A la vez, las potencias se agruparon en dos alianzas (figura 7.2.1).
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    blo/.style={draw=#1,fill=#1!10,line width=.5pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=34mm,align=center,inner sep=1.5pt}]
+  \node[blo=zazul] (e) at (0,14) {\textbf{\color{zazul}Triple Entente}\\Francia · Reino Unido · Rusia};
+  \node[blo=zcoral] (c) at (0,0) {\textbf{\color{zcoral}Potencias Centrales}\\Alemania · Austria-Hungría\\(después, Imperio otomano y Bulgaria)};
+  \draw[ztinta,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]},line width=.5pt] (e.south)--(c.north);
+  \node[font=\zsf\tiny,text=zgris,fill=white,inner sep=.8pt] at (0,7.4) {rivales};
+\end{tikzpicture}}{Las dos alianzas de 1914. Italia estaba aliada con Alemania y Austria-Hungría, pero en 1915 entró a la guerra del lado contrario.}
+
+\begin{ejemplo}{Tres reinos y dos pactos}
+Imagine cinco países. Norte y Este firman un pacto: si alguien ataca a uno, el otro lo defiende. Sur, Oeste y Centro firman otro
+pacto igual. Centro tiene una disputa con Este y lo ataca. ¿Cuántos países terminan en guerra si todos cumplen sus pactos?
+
+\solucion Centro ataca a Este, así que Norte entra a defender a Este. Al entrar, Norte ataca a Centro; ahora el atacado es
+Centro, y Sur y Oeste deben defenderlo. Terminan en guerra los \textbf{cinco}. Unos pactos pensados para disuadir convirtieron
+un pleito entre dos en una guerra de todos. Algo parecido ocurrió en 1914: Austria-Hungría declaró la guerra a Serbia el 28 de
+julio; Rusia se movilizó para apoyar a Serbia; Alemania declaró la guerra a Rusia (1 de agosto) y a Francia (3 de agosto), y la
+invasión alemana de Bélgica hizo entrar al Reino Unido (4 de agosto). \fin
+\end{ejemplo}
+
+\tema{La Gran Guerra} La Primera Guerra Mundial (1914--1918) fue una guerra industrial: ametralladoras, artillería, gases
+venenosos, aviones y, al final, tanques. En el frente occidental los ejércitos se enterraron durante años en trincheras que
+apenas se movían. Para sostenerla, cada país puso al servicio de la guerra toda su economía.
+
+\begin{definicion}{Guerra total}
+Una \textbf{guerra total} es aquella en la que un Estado moviliza toda su economía, su población y su propaganda, de modo que la
+población civil se vuelve parte del esfuerzo de guerra y, a la vez, blanco del enemigo.
+\end{definicion}
+
+\begin{ejemplo}{Las mujeres en las fábricas de municiones}
+Con millones de hombres en el frente, en el Reino Unido miles de mujeres pasaron a trabajar en fábricas de municiones y en
+oficios que antes se les negaban. En 1918 el Parlamento británico dio el voto a una parte de las mujeres mayores de treinta
+años. Un estudiante concluye: «Las mujeres consiguieron el voto gracias a la guerra». ¿Es una conclusión bien fundada?
+
+\solucion Es incompleta. La guerra fue \emph{un} factor: hizo visible el aporte de las mujeres y debilitó el argumento de que
+no estaban preparadas para la vida pública. Pero el movimiento sufragista llevaba décadas de campañas, marchas y presos, y la
+ley de 1918 fue parcial: la igualdad con los hombres llegó solo en 1928. Una mejor conclusión: la guerra aceleró un cambio por
+el que ya se estaba luchando. Los hechos históricos casi siempre tienen varias causas. \fin
+\end{ejemplo}
+
+La guerra terminó con el armisticio del 11 de noviembre de 1918. Desaparecieron cuatro imperios ---el alemán, el austrohúngaro,
+el ruso y el otomano---, nacieron países como Polonia, Checoslovaquia y Yugoslavia, y en 1920 se creó la Sociedad de Naciones
+para evitar otra guerra; Estados Unidos no se unió a ella.
+
+\tema{Entre las dos guerras} En los años veinte y treinta varios países europeos cambiaron la democracia por regímenes que
+querían controlarlo todo. En Italia, Benito Mussolini llegó al poder en 1922; en la Unión Soviética, José Stalin gobernó con
+purgas y campos de trabajo forzado; en Alemania se impuso el nazismo.
+
+\begin{definicion}{Totalitarismo}
+Un régimen \textbf{totalitario} busca controlar no solo el gobierno sino toda la vida social: un partido único, un jefe al que se
+presenta como infalible, propaganda constante, policía política, persecución de opositores y de grupos señalados como enemigos,
+y ningún espacio ---prensa, escuela, sindicato, iglesia--- fuera del control del Estado. El \textbf{fascismo} italiano, el
+\textbf{nazismo} alemán y el \textbf{estalinismo} soviético son los casos clásicos.
+\end{definicion}
+
+\begin{ejemplo}{Leer un decreto}
+Lea este decreto de un país imaginario, la República de Valdoria, en 1934:
+\begin{quote}\small\itshape
+Artículo 1. Queda disuelto todo partido distinto del Movimiento Nacional. Artículo 2. Los periódicos publicarán solo las noticias
+que apruebe la Oficina de Prensa. Artículo 3. Los sindicatos se reemplazan por una sola Corporación dirigida por el Estado.
+Artículo 4. Los jóvenes de diez a dieciocho años pertenecerán a la Juventud del Movimiento.
+\end{quote}
+¿Qué rasgos de la definición 3 aparecen en cada artículo?
+
+\solucion Artículo 1: \textbf{partido único}. Artículo 2: \textbf{control de la prensa} y propaganda. Artículo 3: ni siquiera
+los trabajadores pueden organizarse fuera del Estado. Artículo 4: el Estado entra en la formación de los jóvenes. Juntos
+muestran la idea central del totalitarismo: que no quede ningún espacio independiente. Al decreto le falta un rasgo de la
+definición ---la policía política---, pero eso no lo hace menos totalitario: una fuente no tiene que mostrarlo todo. \fin
+\end{ejemplo}
+
+\tema{La Segunda Guerra Mundial} La guerra de 1939--1945 enfrentó al \textbf{Eje} (Alemania, Italia y Japón) con los
+\textbf{Aliados} (entre ellos el Reino Unido, la Unión Soviética, Estados Unidos y China). Fue la más mortífera de la historia.
+En ella ocurrió el Holocausto, el asesinato planeado de millones de
+personas por el régimen nazi.
+
+\begin{definicion}{Genocidio}
+Según la Convención de las Naciones Unidas de 1948, \textbf{genocidio} es cualquiera de ciertos actos ---matar, causar graves
+daños, imponer condiciones de vida destructivas, impedir los nacimientos o trasladar niños por la fuerza--- cometido con la
+intención de destruir, total o parcialmente, a un grupo nacional, étnico, racial o religioso, como tal.
+\end{definicion}
+
+La palabra la inventó en 1944 el jurista Raphael Lemkin para nombrar un crimen que no tenía nombre. Lo que distingue al
+genocidio de otros crímenes graves es la \emph{intención} de destruir a un grupo por lo que es.
+
+\begin{ejemplo}{¿Por qué 1941?}
+Muchos historiadores ven 1941 como el año en que cambió la guerra. En junio, Alemania invadió la Unión Soviética; en diciembre,
+Japón atacó la base estadounidense de Pearl Harbor y Estados Unidos entró a la guerra. ¿Por qué esos dos hechos cambiaron el
+equilibrio?
+
+\solucion Porque sumaron al bando aliado a los dos países con más recursos para una guerra larga: la Unión Soviética, con su
+enorme población y su territorio, y Estados Unidos, con la mayor capacidad industrial del mundo. En una guerra total (definición
+2) gana quien produce y resiste más tiempo. Después vinieron Stalingrado (1942--1943), el desembarco de Normandía (6 de junio de
+1944) y la rendición de Alemania (8 de mayo de 1945). Japón se rindió en agosto, después de las bombas atómicas. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1.3mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0)--(81,0);
+  \foreach \x/\a in {2/1914,18/1930,38/1950,58/1970,79/1991}{\draw[ztinta,line width=.3pt] (\x,-.7)--(\x,.7); \node[font=\zsf\tiny,text=zgris] at (\x,-9.5) {\a};}
+  \fill[zcoral!30] (2,1) rectangle (6,3.4); \draw[zcoral,line width=.5pt] (2,1) rectangle (6,3.4);
+  \node[anchor=south east,font=\zsf\scriptsize,text=zcoral,inner sep=1pt] at (6,3.6) {Primera Guerra Mundial};
+  \fill[zcoral!30] (27,1) rectangle (33,3.4); \draw[zcoral,line width=.5pt] (27,1) rectangle (33,3.4);
+  \node[anchor=south east,font=\zsf\scriptsize,text=zcoral,inner sep=1pt] at (32.3,3.6) {Segunda Guerra Mundial};
+  \fill[zviol!18] (35,1) rectangle (79,3.4); \draw[zviol,line width=.5pt] (35,1) rectangle (79,3.4);
+  \node[font=\zsf\scriptsize,text=zviol] at (67,2.2) {Guerra Fría};
+  \foreach \x/\h/\t in {8/10/{Sociedad de Naciones, 1920},33/10/{ONU, 1945},45/16/{Sputnik, 1957},57/10/{Llegada a la Luna, 1969}}{%
+    \draw[ztinta,line width=.3pt] (\x,3.4)--(\x,\h); \node[anchor=south,font=\zsf\tiny,text=ztinta,inner sep=1pt] at (\x,\h) {\t};}
+  \fill[zambar!35] (38,-1) rectangle (41,-3); \draw[zambar,line width=.5pt] (38,-1) rectangle (41,-3);
+  \node[anchor=north,font=\zsf\tiny,text=ztinta,inner sep=1pt] at (39.5,-3.4) {guerra de Corea, 1950--1953};
+  \fill[zambar!35] (53,-1) rectangle (63,-3); \draw[zambar,line width=.5pt] (53,-1) rectangle (63,-3);
+  \node[anchor=north,font=\zsf\tiny,text=ztinta,inner sep=1pt] at (60,-3.4) {guerra de Vietnam, 1965--1975};
+\end{tikzpicture}}{De 1914 a 1991. Arriba, hechos de política mundial y de la competencia entre bloques; abajo, en ámbar, dos
+guerras «calientes» de la Guerra Fría (en Vietnam, los años de tropas de combate de Estados Unidos y el final de la guerra).}
+
+\tema{Las reglas de 1945} La Carta de las Naciones Unidas se firmó en San Francisco el 26 de junio de 1945 y la organización
+empezó a funcionar en octubre de ese año. Colombia fue uno de sus 51 miembros fundadores. El órgano encargado de la paz es el
+\textbf{Consejo de Seguridad}: cinco miembros permanentes (Estados Unidos, Rusia ---antes la Unión Soviética---, China, Francia
+y el Reino Unido) y diez elegidos por dos años.
+
+\begin{propiedad}{Cómo decide el Consejo de Seguridad}
+Una resolución de fondo necesita al menos \textbf{9 votos a favor} de los 15 miembros y que \textbf{ningún miembro permanente vote
+en contra}. El voto en contra de un permanente es el \textbf{veto}. La abstención de un permanente no cuenta como veto.
+\end{propiedad}
+
+\begin{ejemplo}{El veto en números}
+Decida si se aprueba cada resolución: (a) 13 votos a favor y 2 en contra, uno de ellos de un miembro permanente. (b) 9 a favor,
+1 en contra de un miembro no permanente y 5 abstenciones, entre ellas la de un permanente. (c) 8 a favor y 7 abstenciones.
+
+\solucion (a) \textbf{No se aprueba}: aunque tiene 13 votos, un permanente votó en contra (veto). (b) \textbf{Se aprueba}: tiene
+los 9 votos y el único voto en contra no es de un permanente; la abstención no veta. (c) \textbf{No se aprueba}: faltó un voto
+para llegar a 9, aunque nadie votó en contra. \fin
+\end{ejemplo}
+
+\tema{La Guerra Fría} Aliados contra Hitler, Estados Unidos y la Unión Soviética se enfrentaron apenas terminó la guerra. Cada uno
+defendía un modelo: democracia liberal y mercado, uno; partido único y economía planificada por el Estado, el otro.
+
+\begin{definicion}{Guerra Fría y disuasión}
+La \textbf{Guerra Fría} (de 1947 a 1991, aproximadamente) fue la rivalidad política, económica, militar e ideológica entre el
+bloque encabezado por Estados Unidos y el encabezado por la Unión Soviética, sin guerra directa entre las dos potencias. La
+\textbf{disuasión nuclear} es la idea de que nadie ataca a quien puede responderle con una destrucción equivalente; por eso las
+dos potencias se armaron sin atacarse.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    blo/.style={draw=#1,fill=#1!10,line width=.5pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=17mm,align=center,inner sep=1.3pt,minimum height=15mm}]
+  \node[blo=zazul] at (-9.5,10) {\textbf{\color{zazul}OTAN}\\1949\\EE.\,UU., Canadá y Europa occidental};
+  \node[blo=zcoral] at (9.5,10) {\textbf{\color{zcoral}Pacto de Varsovia}\\1955\\URSS y Europa oriental};
+  \node[draw=zverde,fill=zverde!10,line width=.5pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=36mm,align=center,inner sep=1.3pt] at (0,-4) {\textbf{\color{zverde!80!black}No alineados}, 1961\\India, Egipto, Yugoslavia, Indonesia, Ghana\ldots};
+\end{tikzpicture}}{Dos bloques militares y un grupo de países que se negó a escoger.}
+
+La competencia se dio en todos los terrenos: armas, economía, propaganda, deporte y ciencia. Y donde las potencias no peleaban
+entre ellas, apoyaban a bandos opuestos en guerras ajenas.
+
+\begin{ejemplo}{Un batallón colombiano en Corea}
+En 1950 Corea del Norte, apoyada por el bloque soviético, invadió Corea del Sur, apoyada por Estados Unidos. Las Naciones Unidas
+autorizaron una fuerza para defender al Sur, y Colombia fue el único país latinoamericano que envió tropas de tierra, el
+Batallón Colombia, además de una fragata. ¿Qué contexto explica mejor esa decisión?
+
+\solucion La Guerra Fría. El gobierno colombiano de entonces se alineó con el bloque de Estados Unidos y quiso mostrarlo con
+hechos. Hubo también otras razones que los historiadores discuten, como ganar el apoyo de Washington y prestigio para
+el Ejército. Lo que \emph{no} explica la decisión es una amenaza directa de Corea a Colombia: el conflicto estaba al otro lado
+del mundo. La guerra de Corea terminó en 1953 con un armisticio, sin tratado de paz, y la península sigue dividida. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Para qué ir a la Luna?}
+En 1957 la Unión Soviética puso en órbita el primer satélite artificial, el Sputnik; en 1961 el soviético Yuri Gagarin fue el
+primer ser humano en el espacio; en 1969 la misión estadounidense Apolo 11 llevó astronautas a la Luna. ¿Por qué dos potencias
+gastaron tanto en una carrera espacial?
+
+\solucion Porque en la Guerra Fría el prestigio era un arma. Cada logro se presentaba al mundo como prueba de que un modelo de
+sociedad era superior. Había, además, una razón militar: los cohetes que lanzaban satélites podían lanzar bombas a otro
+continente. La carrera espacial muestra que la rivalidad no fue solo militar: fue también tecnológica y de propaganda. \fin
+\end{ejemplo}
+
+En América Latina la Guerra Fría tuvo efectos propios. En 1954 un golpe apoyado por Estados Unidos derrocó al presidente
+elegido de Guatemala, Jacobo Árbenz; en 1959 triunfó la Revolución cubana y en 1961 Estados Unidos lanzó la Alianza para el
+Progreso, un programa de ayuda pensado en parte para frenar otras revoluciones. En Colombia, en esos años, nacieron guerrillas
+inspiradas en el ejemplo cubano o en el comunismo soviético o chino (sección 6.3).
+
+\begin{procedimiento}{Cómo explicar una guerra}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Separe las causas de fondo (que venían de años) del hecho que la desencadenó.
+  \item Identifique a los actores y lo que cada uno quería ganar o temía perder.
+  \item Ubique cada hecho en su fecha: solo puede causar lo que viene después.
+  \item Distinga consecuencias inmediatas (muertos, fronteras) de consecuencias largas (instituciones, ideas, nuevas rivalidades).
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Las cifras de muertos de las guerras son estimaciones que cambian mucho de una fuente a otra. Desconfíe de una cifra
+    exacta sin fuente.
+  \item Los aliados de una guerra pueden ser rivales en la siguiente: Estados Unidos y la Unión Soviética lucharon juntos
+    contra Hitler y se enfrentaron desde 1947.
+  \item Un anacronismo es poner un hecho en una época que no es la suya. En el examen aparecen como trampa: un discurso de 1946
+    no puede hablar del muro de Berlín, que se levantó en 1961.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En marzo de 1946, en una universidad de Estados Unidos, el político británico Winston Churchill dijo: «Desde Stettin, en el
+Báltico, hasta Trieste, en el Adriático, ha caído sobre el continente un telón de acero». La frase muestra principalmente que
+\par\vspace{2mm}
+\opc{A}{en 1946 ya existía el muro de Berlín.}
+\opc{B}{ya en 1946 se veía a Europa dividida en dos zonas enfrentadas.}
+\opc{C}{la Unión Soviética había ocupado toda Europa occidental.}
+\opc{D}{Estados Unidos y la Unión Soviética se habían declarado la guerra.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El «telón» es una imagen de separación: de un lado y del otro de esa línea había dos
+  órdenes distintos.}
+\trampa{zcoral}{\textbf{A} es un anacronismo: el muro se levantó en 1961, quince años después.}
+\trampa{zcoral}{\textbf{C} le hace decir más a la fuente: la línea separa el este del oeste; no dice que el oeste estuviera ocupado.}
+\trampa{zcoral}{\textbf{D}: nunca hubo declaración de guerra entre ellas; por eso la llamaron fría.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 responda con sus palabras.}
+\begin{probs}
+  \item ¿Qué buscaban las potencias imperialistas en África y Asia a finales del siglo XIX? \res{Materias primas, mercados y prestigio.}
+  \item ¿Por qué el nacionalismo amenazaba a imperios como Austria-Hungría? \res{Porque reunían muchos pueblos y cada uno podía reclamar su propio Estado.}
+  \item ¿Qué es una guerra total? Dé un rasgo de la Primera Guerra que lo muestre. \res{Una guerra que moviliza toda la economía y la población; por ejemplo, las fábricas de municiones con trabajo de civiles.}
+  \item Nombre tres rasgos de un régimen totalitario. \res{Por ejemplo: partido único, propaganda y control de la prensa, policía política.}
+  \item ¿Qué distingue al genocidio de otros crímenes graves? \res{La intención de destruir, total o parcialmente, a un grupo por ser lo que es.}
+  \item ¿Por qué la Guerra Fría se llamó «fría»? \res{Porque las dos potencias no se enfrentaron directamente en una guerra.}
+\end{probs}
+\grupo{En los problemas 7 a 10 decida si se aprueba la resolución del Consejo de Seguridad.}
+\begin{probs}
+  \item 10 a favor, 5 en contra; ninguno de los votos en contra es de un permanente. \res{Se aprueba.}
+  \item 14 a favor y 1 en contra de un miembro permanente. \res{No: veto.}
+  \item 9 a favor y 6 abstenciones, entre ellas las de dos permanentes. \res{Se aprueba: la abstención no es veto.}
+  \item 7 a favor, 2 en contra no permanentes y 6 abstenciones. \res{No: le faltan dos votos para llegar a 9.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Un papel firmado en Múnich}{Texto original: editorial imaginado de un diario de Londres}
+Anoche el primer ministro volvió de Múnich con un papel firmado y una promesa: no habrá guerra. A cambio, Checoslovaquia
+entregará a Alemania la región de los Sudetes, donde viven tres millones de personas de lengua alemana. Ni un solo
+checoslovaco estuvo en la sala donde se decidió.\linelabel{sala}
+
+Los partidarios del acuerdo tienen razones que merecen respeto. Hace veinte años enterramos a una generación entera; nadie
+quiere volver a las trincheras. Nuestro ejército no está listo, y un año más de paz es un año más para fabricar
+aviones.\linelabel{aviones}
+
+Los críticos responden que la paz comprada con el territorio de otro no es paz, sino un préstamo. Quien ha recibido sin
+pelear una región, se preguntan, ¿se conformará con ella?\linelabel{prestamo}
+
+Este diario no sabe quién tiene la razón. Sabe, eso sí, que la historia no juzgará el acuerdo por lo que hoy se celebra en la
+estación, sino por lo que haga quien lo firmó del otro lado.\linelabel{juzga}
+
+\hfill Londres, 1 de octubre de 1938.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 11 a 15 use el editorial.}
+\begin{probs}
+  \item ¿Qué entregó Checoslovaquia y a cambio de qué? \res{La región de los Sudetes, a cambio de la promesa de que no habría guerra.}
+  \item ¿Qué crítica hace el \renglon{sala}? \res{Que el país afectado no participó en la decisión.}
+  \item ¿Qué dos razones dan los partidarios del acuerdo? \res{El recuerdo de la guerra anterior y que el ejército no estaba listo (un año más para fabricar aviones).}
+  \item ¿Toma partido el editorial? Justifique con un renglón. \res{No: presenta las dos posiciones y dice que no sabe quién tiene la razón (\renglon{juzga}).}
+  \item En marzo de 1939 Alemania ocupó el resto de Checoslovaquia. ¿A cuál de las dos posiciones del texto le dio la razón ese hecho? \res{A la de los críticos: quien recibió sin pelear siguió pidiendo.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item ¿Por qué un editorial escrito en 1938 no puede mencionar la invasión de Polonia? \res{Porque ocurrió en 1939, después; sería un anacronismo.}
+  \item ¿Por qué la disuasión nuclear no impidió las guerras en Corea o en Vietnam? \res{Porque las potencias evitaban atacarse entre ellas, pero sí apoyaban a bandos opuestos en otros países.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Que Colombia enviara tropas a la guerra de Corea se explica principalmente por
+    \icfscmundoOpc{una amenaza directa de Corea contra Colombia}{la Primera Guerra Mundial}{su alineación con Estados Unidos en la Guerra Fría}{la descolonización de África}
+    \res{C. Corea fue una guerra entre bloques, y Colombia estaba en el de Estados Unidos.}
+  \item La Sociedad de Naciones de 1920 y la ONU de 1945 se parecen en que
+    \icfscmundoOpc{tuvieron a Estados Unidos como miembro desde el comienzo}{le dan veto a todos sus miembros}{fueron creadas durante la Guerra Fría}{nacieron después de una guerra mundial para evitar otra}
+    \res{D. Las dos se crearon al terminar una guerra mundial. (Estados Unidos no entró a la primera, y la Guerra Fría empezó después de 1945.)}
+  \item Un cartel de 1942 de un país en guerra muestra a una mujer en una fábrica con el lema «¡Tu trabajo también dispara!». El cartel sirve sobre todo como evidencia de
+    \icfscmundoOpc{que el gobierno buscaba sumar a las mujeres al esfuerzo de guerra}{que todas las mujeres trabajaban en fábricas}{que las mujeres ya podían votar en ese país}{cuántas balas se fabricaron}
+    \res{A. Una pieza de propaganda muestra lo que quería quien la hizo, no cuántas mujeres trabajaban.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Es justo que cinco países tengan veto en el Consejo de Seguridad? Dé un argumento a favor y uno en contra. \res{A favor: sin el acuerdo de las grandes potencias, una decisión sería difícil de cumplir. En contra: deja que un solo país bloquee lo que quieren casi todos, incluso cuando está involucrado.}
+  \item ¿Por qué una guerra puede preparar la siguiente? Use el caso de 1918 y 1939. \res{Porque deja resentimientos, crisis y fronteras en disputa que otros usan después; tras 1918, la derrota y la crisis ayudaron al nazismo, que llevó a la guerra de 1939.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\clearpage
+\icfscmundoSeccion{Descolonización y movimientos sociales}
+\begin{entrada}
+\begin{repaso}
+  \item Imperialismo y Conferencia de Berlín (sección 7.2).
+  \item La ONU y la Guerra Fría (sección 7.2).
+  \item Mecanismos de participación ciudadana (sección 2.1).
+\end{repaso}
+\introduccion Cuando se fundó la ONU, en 1945, tenía 51 Estados miembros. Hoy tiene 193. ¿De dónde salieron los más de
+ciento cuarenta países nuevos? La mayoría fueron colonias que se independizaron en unas pocas décadas. Y mientras eso pasaba,
+dentro de muchos países, personas comunes se organizaron para exigir derechos que las leyes les negaban. Esta sección trata de
+las dos cosas: de cómo se deja de ser colonia y de cómo la gente organizada cambia lo que parecía imposible de cambiar.
+\end{entrada}
+
+\enlaapp{Lección 7.3 de Sociales. En la app clasificas hechos por lugar y por herramienta sobre un texto; aquí están las
+definiciones, una gráfica de la ONU, casos de América, África y Asia, y una guía para analizar cualquier movimiento social.}
+
+\tema{Colonias y descolonización} Después de 1945 el mapa político del mundo cambió más rápido que nunca (figura 7.3.1).
+
+\begin{definicion}{Colonialismo y descolonización}
+El \textbf{colonialismo} es el dominio político, económico y cultural de un Estado sobre un territorio y una población que no
+tienen gobierno propio y cuyas decisiones se toman en la metrópoli. La \textbf{descolonización} es el proceso por el cual las
+colonias se convierten en Estados independientes; en el siglo XX ocurrió sobre todo entre 1945 y 1975, en Asia y África.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=.24mm]
+  \foreach \v in {0,50,100,150,200}{\draw[zlinea,line width=.3pt] (0,\v)--(112,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-1,\v) {\v};}
+  \foreach \x/\a/\v in {4/1945/51,20/1960/99,36/1970/127,52/1980/154,68/1990/159,84/2000/189,100/2011/193}{%
+    \fill[zazul!22] (\x,0) rectangle (\x+10,\v); \draw[zazul,line width=.45pt] (\x,0) rectangle (\x+10,\v);
+    \node[font=\zsf\tiny\bfseries,text=zazul,anchor=south] at (\x+5,\v) {\v};
+    \node[font=\zsf\tiny,text=ztinta] at (\x+5,-12) {\a};}
+  \draw[zverde,line width=.6pt,decorate,decoration={brace,amplitude=1.5mm}] (4,212)--(62,212);
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=south] at (33,222) {sobre todo descolonización};
+  \draw[zambar,line width=.6pt,decorate,decoration={brace,amplitude=1.5mm}] (68,212)--(110,212);
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (89,222) {después de 1990, sobre todo Estados que se separan};
+\end{tikzpicture}}{Estados miembros de la ONU en algunos años. No todo el crecimiento es descolonización: en los años noventa
+muchos países nuevos salieron de la división de la Unión Soviética y de Yugoslavia.}
+
+\begin{ejemplo}{Leer la gráfica con el contexto}
+Use la figura 7.3.1. (a) ¿Cuántos Estados se unieron a la ONU entre 1945 y 1960, y cuántos por año en promedio? (b) ¿Y entre
+1990 y 2000? (c) Un estudiante dice: «En los noventa hubo una segunda ola de descolonización». ¿Tiene razón?
+
+\solucion (a) $99 - 51 = 48$ Estados en $15$ años: unos $3.2$ por año. (b) $189 - 159 = 30$ en $10$ años: $3$ por año, casi el
+mismo ritmo. (c) No. La gráfica solo cuenta miembros; no dice de dónde venían. Los nuevos de los años noventa salieron sobre
+todo de la disolución de la Unión Soviética (1991), de Yugoslavia y de Checoslovaquia, que no eran colonias. Un número igual
+puede tener causas distintas: la gráfica necesita contexto. \fin
+\end{ejemplo}
+
+\tema{Por qué ocurrió} Ninguna causa sola lo explica. Las potencias europeas quedaron agotadas por la Segunda Guerra; en las
+colonias crecían desde antes movimientos nacionalistas dirigidos por líderes que se habían educado, muchas veces, en la propia
+metrópoli; Estados Unidos y la Unión Soviética, cada uno por sus razones, se oponían a los viejos imperios; y la Carta de la ONU
+proclamó un principio que los colonizados usaron como argumento.
+
+\begin{definicion}{Libre determinación de los pueblos}
+La \textbf{libre determinación} es el derecho de un pueblo a decidir libremente su condición política ---incluida la
+independencia--- y su desarrollo económico, social y cultural. La Carta de las Naciones Unidas (1945) la menciona entre sus
+propósitos, y la Asamblea General la usó en 1960 para declarar que había que poner fin al colonialismo.
+\end{definicion}
+
+\tema{Caminos distintos} La independencia llegó por caminos muy diferentes.
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+País & Año & Camino principal \\ \midrule
+Indonesia & 1945--1949 & guerra contra los Países Bajos \\
+Vietnam & 1945--1954 & guerra contra Francia \\
+Ghana & 1957 & movilización no violenta y negociación \\
+Kenia & 1963 & rebelión armada (1952--1960) y negociación \\
+Angola y Mozambique & 1975 & guerra, y caída de la dictadura en Portugal \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{¿Por qué las colonias portuguesas fueron de las últimas?}
+Ghana se independizó del Reino Unido en 1957 y en 1960 lo hicieron diecisiete países africanos. Angola y Mozambique, colonias
+de Portugal, siguieron en guerra hasta 1975. En abril de 1974 un levantamiento de militares, la Revolución de los Claveles,
+derribó la dictadura que gobernaba Portugal desde hacía décadas. ¿Qué relación hay entre los dos hechos?
+
+\solucion La dictadura portuguesa se negaba a negociar: consideraba las colonias parte de Portugal. Mientras gobernó, las
+guerras continuaron. Cuando cayó, el nuevo gobierno negoció y al año siguiente las colonias fueron independientes. El ejemplo
+muestra que la descolonización dependió de lo que pasaba en las colonias \emph{y} en la metrópoli: el mismo movimiento
+independentista encuentra puertas abiertas o cerradas según quién gobierne del otro lado. \fin
+\end{ejemplo}
+
+\tema{La herencia colonial} Ser independiente no borró la Colonia. Muchas fronteras se habían trazado en Europa; muchas
+economías se habían organizado para exportar uno o dos productos a la metrópoli; muchos Estados nuevos tuvieron gobiernos de
+partido único o militares.
+
+\begin{definicion}{Neocolonialismo y Tercer Mundo}
+El \textbf{neocolonialismo} es la dependencia económica y política que mantiene un país formalmente independiente respecto de una
+potencia o de empresas extranjeras, sin ocupación directa. La expresión \textbf{Tercer Mundo} (1952) nombró a los países que no
+pertenecían a ninguno de los dos bloques de la Guerra Fría, en su mayoría excolonias; hoy se prefiere hablar de países en
+desarrollo o del Sur global.
+\end{definicion}
+
+En 1955 los representantes de 29 países de Asia y África se reunieron en Bandung (Indonesia) y en 1961 nació en Belgrado el
+Movimiento de Países No Alineados (figura 7.2.3). Querían una voz propia entre los dos bloques.
+
+\begin{ejemplo}{La trampa de un solo producto}
+Un país exporta $5\,000$ millones de dólares al año; el $80\,\%$ es cobre. Si el precio del cobre cae un $30\,\%$ y lo demás no
+cambia, ¿cuánto bajan sus exportaciones, en dinero y en porcentaje?
+
+\solucion El cobre vale $0.80 \cdot 5\,000 = 4\,000$ millones. Al caer un $30\,\%$ pierde $0.30 \cdot 4\,000 = 1\,200$ millones.
+Las exportaciones pasan a $5\,000 - 1\,200 = 3\,800$ millones: bajan $\frac{1\,200}{5\,000} = 24\,\%$. Un país que depende de un
+solo producto queda a merced de un precio que no controla; esa fragilidad es una de las herencias económicas de la Colonia. \fin
+\end{ejemplo}
+
+\tema{Movimientos sociales} Una colonia que se independiza y un barrio que exige agua tienen algo en común: personas que no
+tienen el poder de decidir se organizan para presionar a quien sí lo tiene.
+
+\begin{definicion}{Movimiento social}
+Un \textbf{movimiento social} es una acción colectiva sostenida en el tiempo, de personas organizadas en torno a una demanda
+común, que presiona a un adversario o a una autoridad (el Estado, una empresa, la sociedad entera) con un \textbf{repertorio}
+de acciones ---marchas, huelgas, boicots, peticiones, tomas, demandas judiciales, arte---, casi siempre por fuera de los
+partidos y de las elecciones.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,
+    p/.style={draw=zazul,fill=zazul!8,line width=.45pt,rounded corners=1pt,font=\zsf\tiny,text=ztinta,text width=17.5mm,align=center,inner sep=1.2pt}]
+  \node[draw=zcoral,fill=zcoral!12,line width=.6pt,rounded corners=1pt,font=\zsf\tiny\bfseries,text=zcoral,inner sep=2pt] (d) at (0,0) {demanda};
+  \node[p] (a) at (-10,11) {quiénes se organizan};
+  \node[p] (b) at (10,11) {ante quién presionan};
+  \node[p] (c) at (-10,-11) {con qué herramientas};
+  \node[p] (e) at (10,-11) {qué lograron y qué no};
+  \foreach \q in {a,b,c,e}{\draw[ztinta,line width=.4pt] (d)--(\q);}
+\end{tikzpicture}}{Las cinco preguntas para analizar cualquier movimiento social.}
+
+\begin{definicion}{Desobediencia civil}
+La \textbf{desobediencia civil} es el incumplimiento público y pacífico de una norma que se considera injusta, aceptando las
+consecuencias, con el fin de que se cambie. La expresión viene de un ensayo de Henry David Thoreau (1849).
+\end{definicion}
+
+\begin{ejemplo}{Ocho horas}
+En mayo de 1886, en Chicago y en otras ciudades de Estados Unidos, cientos de miles de obreros fueron a la huelga para exigir
+que la jornada laboral fuera de ocho horas. En una protesta en la plaza Haymarket estalló una bomba y, en la balacera que
+siguió, murieron policías y manifestantes; varios dirigentes obreros fueron condenados en un juicio muy cuestionado. Desde entonces el 1 de mayo se recuerda en
+muchos países como día de los trabajadores. Analice el caso con la figura 7.3.2.
+
+\solucion \textit{Demanda}: jornada de ocho horas. \textit{Quiénes}: obreros y sindicatos. \textit{Ante quién}: los dueños de
+las fábricas y los gobiernos, que podían fijarla por ley. \textit{Herramientas}: la huelga general y la manifestación.
+\textit{Logros y límites}: a corto plazo, represión y condenas; a largo plazo, la jornada de ocho horas se volvió ley en muchos
+países durante el siglo XX y la fecha quedó como símbolo. Un movimiento puede perder la batalla del momento y ganar la de las
+ideas. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La séptima papeleta}
+En las elecciones del 11 de marzo de 1990 en Colombia se votaban seis cargos distintos. Un movimiento de estudiantes
+universitarios propuso que los votantes depositaran una séptima papeleta, no oficial, pidiendo una Asamblea Constituyente.
+Aunque no se contó oficialmente, fueron tantas que el gobierno incluyó la pregunta de manera oficial en las elecciones de mayo,
+y una amplia mayoría votó a favor. La Asamblea, elegida en diciembre, escribió la Constitución de 1991. ¿Qué tiene de
+particular la herramienta que usó este movimiento?
+
+\solucion Usó el propio canal electoral, pero de una manera nueva: no presentó un candidato ni un partido, sino una pregunta que
+la ley no preveía. No fue desobediencia civil (no incumplió una norma para cambiarla) ni una huelga: fue una forma de
+\emph{petición masiva} que convirtió una idea de un grupo pequeño en una decisión de millones. Muestra que el repertorio de un
+movimiento puede incluir las instituciones, no solo la calle (capítulo 2). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Ganó o perdió?}
+En una ciudad imaginaria, una asociación de recicladores protesta durante tres años porque la nueva licitación de basuras los
+deja sin trabajo. Logra: (1) que los periódicos hablen del tema; (2) una sentencia que ordena incluirlos en la licitación;
+(3) que se cree una oficina municipal de reciclaje; (4) pero, dos años después, la mitad de sus miembros sigue sin contrato.
+¿El movimiento ganó o perdió?
+
+\solucion Las dos cosas, según el nivel. Ganó en la \textbf{agenda} (1), en la \textbf{ley} (2) y en las \textbf{instituciones}
+(3); en la \textbf{práctica} (4) el logro es incompleto. Por eso una afirmación prudente sobre un movimiento nunca dice «lo
+consiguió todo» ni «no sirvió de nada»: dice qué cambió, en qué nivel y qué quedó pendiente. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo analizar un movimiento social}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué pide exactamente y qué situación considera injusta?
+  \item ¿Quiénes se organizan y ante quién presionan?
+  \item ¿Qué herramientas usa? ¿Son legales, no violentas, de desobediencia civil?
+  \item ¿Qué logró en la agenda, en la ley, en las instituciones y en la práctica?
+  \item ¿Qué contexto lo hizo posible: una crisis, un cambio de gobierno, una ley nueva?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Hay movimientos sociales de todas las orientaciones: unos piden reformas y otros se oponen a ellas. La definición no
+    depende de si uno está de acuerdo con la demanda.
+  \item Independencia no es lo mismo que democracia. Muchos Estados nuevos tuvieron después gobiernos de partido único o
+    militares; cada logro tiene su propia historia.
+  \item En Colombia también hubo movimientos que cambiaron el país: el indígena, con organizaciones como el Consejo Regional
+    Indígena del Cauca (1971); el campesino, el sindical, el estudiantil, el de las mujeres y el de las víctimas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una resolución de la Asamblea General de la ONU de 1960 dice: «La falta de preparación en el orden político, económico, social o
+educativo no deberá servir nunca de pretexto para retrasar la independencia». ¿A qué argumento responde?
+\par\vspace{2mm}
+\opc{A}{A que las colonias eran más ricas que sus metrópolis.}
+\opc{B}{A que la Guerra Fría ya había terminado.}
+\opc{C}{A que ningún país africano quería independizarse.}
+\opc{D}{A que los pueblos colonizados todavía no estaban listos para gobernarse.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} Si la resolución dice que la «falta de preparación» no es excusa, es porque alguien la
+  usaba como excusa para no dar la independencia.}
+\trampa{zcoral}{\textbf{A}: el texto no habla de riqueza comparada.}
+\trampa{zcoral}{\textbf{B} es un anacronismo: en 1960 la Guerra Fría estaba en pleno desarrollo; terminó en 1991.}
+\trampa{zcoral}{\textbf{C} contradice el contexto: la resolución existe justamente porque había pueblos pidiendo la independencia.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 responda con sus palabras.}
+\begin{probs}
+  \item ¿Qué es una metrópoli en el contexto colonial? \res{El país que domina la colonia y donde se toman sus decisiones.}
+  \item Dé dos causas de la descolonización posterior a 1945. \res{Por ejemplo: el agotamiento de Europa tras la guerra y la fuerza de los movimientos nacionalistas de las colonias.}
+  \item ¿Qué dice el principio de libre determinación de los pueblos? \res{Que cada pueblo puede decidir libremente su condición política y su desarrollo.}
+  \item ¿Por qué se puede hablar de neocolonialismo en un país independiente? \res{Porque puede seguir dependiendo económica y políticamente de una potencia o de empresas extranjeras.}
+  \item ¿Qué cinco preguntas sirven para analizar un movimiento social? \res{Qué pide, quiénes se organizan, ante quién presionan, con qué herramientas y qué lograron.}
+  \item ¿En qué se diferencia la desobediencia civil de un delito común? \res{Se hace en público, sin violencia, aceptando las consecuencias y para cambiar una norma injusta.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga qué herramienta del repertorio se usa.}
+\begin{probs}
+  \item Un pueblo deja de comprar los productos de una empresa que contamina su río. \res{Boicot.}
+  \item Los trabajadores de una fábrica dejan de trabajar hasta que se negocie su salario. \res{Huelga.}
+  \item Miles de personas firman una carta dirigida al Congreso. \res{Petición.}
+  \item Una persona se niega en público a cumplir una ley que considera injusta y acepta la multa. \res{Desobediencia civil.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Comunicado de la Junta de Vecinos de La Loma}{Texto original: comunicado imaginado}
+Los vecinos del barrio La Loma informamos a la ciudad que desde hace catorce meses el agua llega a nuestras casas solo dos días
+por semana.\linelabel{agua} Hemos presentado cartas a la empresa de acueducto y a la Alcaldía, y no hemos recibido respuesta.
+
+Por eso, desde el lunes, haremos una marcha pacífica cada semana hasta la sede de la empresa, con las canecas vacías que nos
+han acompañado este año.\linelabel{marcha} Invitamos a los barrios vecinos que viven lo mismo a sumarse.
+
+No pedimos un regalo. Pedimos lo que la ley ya dice que nos corresponde.\linelabel{ley} Si en un mes no hay respuesta,
+acudiremos a los jueces.
+
+Agradecemos a los estudiantes del colegio, que midieron cuántas horas de agua recibe cada calle y nos dieron los datos que
+llevaremos a la reunión.\linelabel{datos}
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 11 a 15 use el comunicado.}
+\begin{probs}
+  \item ¿Cuál es la demanda del movimiento? \res{Que el agua llegue a las casas todos los días.}
+  \item ¿Ante quién presionan los vecinos? \res{Ante la empresa de acueducto y la Alcaldía.}
+  \item ¿Qué herramientas han usado y cuáles anuncian? \res{Cartas (peticiones); anuncian marchas semanales y, si no hay respuesta, una acción ante los jueces.}
+  \item ¿Qué quiere decir el \renglon{ley}? \res{Que no piden un favor sino un derecho que la ley ya les reconoce.}
+  \item ¿Por qué el aporte de los estudiantes (\renglon{datos}) fortalece la demanda? \res{Porque da pruebas medidas, no solo quejas.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item ¿Es la marcha anunciada en el \renglon{marcha} un caso de desobediencia civil? Explique. \res{No: marchar en paz es legal; no se incumple ninguna norma.}
+  \item Un país exporta $8\,000$ millones de dólares y el $60\,\%$ es café. Si el precio del café cae un $25\,\%$, ¿en qué porcentaje bajan sus exportaciones? \res{El café pierde $0.25 \cdot 4\,800 = 1\,200$ millones: las exportaciones bajan $15\,\%$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La independencia de Angola y Mozambique en 1975 se relaciona con
+    \icfscmundoOpc{la Conferencia de Berlín de 1884}{la caída de la dictadura de Portugal en 1974}{el fin de la Guerra Fría}{la Revolución Industrial}
+    \res{B. El nuevo gobierno portugués negoció la independencia.}
+  \item Sobre un movimiento que consiguió una ley a su favor, la afirmación más prudente es
+    \icfscmundoOpc{resolvió el problema por completo}{no sirvió de nada, porque la ley no se cumple sola}{logró un cambio legal, pero hay que comprobar si cambió la práctica}{todos los ciudadanos estaban de acuerdo con él}
+    \res{C. Distingue el nivel de la ley del de la práctica, sin exagerar en ningún sentido.}
+  \item La Conferencia de Bandung de 1955 buscaba
+    \icfscmundoOpc{dar una voz propia a países de Asia y África entre los dos bloques}{unir a esos países a la OTAN}{repartirse África entre potencias europeas}{fundar la Sociedad de Naciones}
+    \res{A. Fue el antecedente de los No Alineados.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un movimiento social puede preferir la no violencia aunque sea más lenta? \res{Porque gana apoyo de la opinión pública, deja sin argumentos a quien lo reprime y facilita la negociación.}
+  \item ¿Puede un país ser independiente y no ser libre? Dé un ejemplo de lo que querría decir. \res{Sí: puede tener gobierno propio y, a la vez, una dictadura que niega libertades a su gente, o depender tanto de otro país que no decide su economía.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué diferencia hay entre una revolución y un golpe de Estado? \resp{La revolución cambia a fondo el poder o la sociedad; el golpe cambia por la fuerza a quien gobierna sin cambiar las reglas.}
+  \item ¿Qué idea de Montesquieu sigue en la Constitución colombiana de 1991? \resp{La separación del poder público en ramas que se controlan entre sí.}
+  \item Ordene: Conferencia de Berlín, \emph{Manifiesto comunista}, fundación de la ONU, independencia de Ghana. \resp{1848, 1884--1885, 1945, 1957.}
+  \item ¿Cuántos años pasaron entre la Declaración francesa de 1789 y el voto de las mujeres en Francia? \resp{$155$ años (1944).}
+  \item ¿Pudo la Revolución cubana de 1959 influir en la fundación de la OTAN? \resp{No: la OTAN es de 1949, anterior.}
+  \item ¿Qué es la disuasión nuclear? \resp{La idea de que nadie ataca a quien puede responder con una destrucción equivalente.}
+  \item En el Consejo de Seguridad: 11 votos a favor, 1 en contra de un permanente y 3 abstenciones. ¿Se aprueba? \resp{No: el voto en contra de un permanente es veto.}
+  \item ¿Por qué la Primera Guerra Mundial fue una guerra total? \resp{Porque los países pusieron toda su economía y su población al servicio de la guerra.}
+  \item Nombre dos consecuencias de la Revolución Industrial. \resp{Por ejemplo: crecimiento de las ciudades y nacimiento de la clase obrera y de los sindicatos.}
+  \item ¿Qué tienen en común Locke y Rousseau? \resp{Que ponen el origen del gobierno legítimo en las personas o en el pueblo, no en Dios ni en la herencia.}
+  \item ¿Por qué no se puede decir que todo el aumento de miembros de la ONU entre 1990 y 2000 fue descolonización? \resp{Porque muchos países nuevos salieron de la disolución de la Unión Soviética y de Yugoslavia, que no eran colonias.}
+  \item Una ley prohíbe el trabajo nocturno de menores. ¿Qué se puede deducir de la época en que se aprobó? \resp{Que había menores trabajando de noche; la ley sola no prueba que dejaran de hacerlo.}
+  \item ¿Qué contexto explica el golpe de 1954 en Guatemala? \resp{La Guerra Fría: Estados Unidos apoyó el derrocamiento de un gobierno que veía cercano al comunismo.}
+  \item ¿Qué herramienta usó el movimiento de la séptima papeleta? \resp{Una papeleta adicional en unas elecciones: una petición masiva por el canal electoral.}
+  \item Un discurso fechado en 1950 habla de «la caída del muro de Berlín». ¿Qué se puede concluir de la fuente? \resp{Que está mal fechada o es falsa: el muro se levantó en 1961 y cayó en 1989 (anacronismo).}
+  \item ¿Qué lograron en el corto y en el largo plazo los obreros de 1886 que pedían la jornada de ocho horas? \resp{En el corto plazo, represión y condenas; en el largo, la jornada de ocho horas en las leyes de muchos países y el 1 de mayo como símbolo.}
+\end{probs}
+\end{problemas}

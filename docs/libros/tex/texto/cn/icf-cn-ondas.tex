@@ -1,0 +1,741 @@
+% Capítulo «Ondas, luz y sonido» (mundo icf-cn-ondas de la app). Libro 4, Ciencias Naturales, capítulo 10.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Ondas, luz\\y sonido}{%
+  \lista{10.1}{Frecuencia y longitud}
+  \lista{10.2}{Reflexión y refracción}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \y/\l/\c in {38/14/zcoral,27/10/zverde,16/6/zviol}{%
+      \draw[\c,line width=.9pt] plot[smooth,domain=0:44,samples=120] (\x,{\y+3.2*sin(360*\x/\l)});}
+    \node[font=\zsf\scriptsize,text=zgris,anchor=north] at (22,10) {la misma rapidez, otra longitud de onda};
+    % rayo que entra al agua
+    \fill[zhielo!35] (50,0) rectangle (82,18);
+    \draw[zazul,line width=.6pt] (50,18)--(82,18);
+    \draw[zgris,line width=.4pt,dashed] (66,2)--(66,42);
+    \draw[zambar,line width=1pt,-{Stealth[length=2mm]}] (54,38)--(66,18);
+    \draw[zambar,line width=1pt,-{Stealth[length=2mm]}] (66,18)--(72.7,2);
+    \draw[zambar!45,line width=.6pt,-{Stealth[length=1.6mm]}] (66,18)--(76,34.7);
+    \node[font=\zsf\scriptsize,text=zgris,anchor=west] at (51,21) {aire};
+    \node[font=\zsf\scriptsize,text=zazul,anchor=west] at (51,14) {agua};
+  \end{tikzpicture}}{%
+  El sonido de una guitarra, la luz de una pantalla, la señal de una emisora y el temblor que sacude un edificio tienen algo en
+  común: son ondas. Una onda lleva energía de un lugar a otro sin llevar la materia consigo. Este capítulo trata de cómo se
+  describen las ondas y de lo que les pasa cuando llegan al borde de un material.
+
+  Primero aprenderás las medidas de una onda ---amplitud, longitud de onda, periodo y frecuencia--- y la relación que las une con
+  la rapidez, $v = \lambda f$. Verás qué decide la rapidez de una onda, qué cambia y qué se conserva cuando pasa de un medio a
+  otro, y cómo se ordenan la luz, las ondas de radio y los rayos X en el espectro electromagnético. Después estudiarás la
+  reflexión y la refracción: por qué un espejo forma imágenes, cómo se mide la distancia con un eco, por qué la luz se dobla al
+  entrar al agua y cómo queda atrapada dentro de una fibra óptica.
+
+  En el examen estas preguntas casi nunca piden fórmulas difíciles. Piden saber \emph{qué depende de qué}: qué cambia si se
+  aumenta la frecuencia, qué se queda igual al cambiar de medio, hacia dónde se dobla un rayo, cuánto tarda un eco. Por eso cada
+  idea viene con su porqué y con las trampas más comunes.}
+
+% =====================================================================
+\seccion{Frecuencia y longitud}
+\begin{entrada}
+\begin{repaso}
+  \item Rapidez $=$ distancia $\div$ tiempo (sección 3.1).
+  \item Energía y sus formas (sección 6.1).
+  \item Notación científica: $3.00 \times 10^{8}$ y prefijos: kilo ($10^3$), mega ($10^6$), giga ($10^9$), nano ($10^{-9}$).
+\end{repaso}
+\introduccion Lejos de la costa, un barco ve pasar olas enormes, pero el barco solo sube y baja: no viaja con ellas. En un
+concierto, el aire que está junto al parlante no llega hasta el fondo del estadio, y sin embargo la música sí. ¿Qué es lo que
+viaja, entonces? ¿Y qué determina que un sonido sea agudo o grave, fuerte o suave, rápido o lento?
+\begin{center}\itshape ¿Qué viaja en una onda, y qué decide su rapidez?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 10.1 de Ciencias Naturales. En la app mides ondas, cuentas vibraciones y cambias de medio; aquí están las
+definiciones con unidades, el espectro, el sonido y experimentos con datos.}
+
+\tema{Qué es una onda} Si se tira una piedra a un estanque, el agua del centro se agita y la agitación se extiende en anillos.
+Una hoja que flota sube y baja cuando pasan los anillos, pero no se va con ellos.
+
+\begin{definicion}{Onda}
+Una \textbf{onda} es una perturbación que se propaga y transporta energía de un lugar a otro sin transportar materia. Las
+\textbf{ondas mecánicas} (el sonido, las olas, las ondas sísmicas) necesitan un \textbf{medio} material que vibre: un sólido, un
+líquido o un gas. Las \textbf{ondas electromagnéticas} (la luz, las ondas de radio, los rayos X) no lo necesitan: viajan también
+por el vacío.
+\end{definicion}
+
+Por eso en el espacio no se oye nada, aunque la luz del Sol llega a la Tierra cruzando $150$ millones de kilómetros de vacío.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zlinea,line width=.4pt] (0,0)--(38,0);
+  \draw[zazul,line width=.9pt] plot[smooth,domain=0:38,samples=120] (\x,{5*sin(360*\x/16)});
+  \draw[zcoral,line width=.5pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (4,8)--(20,8);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (12,8.2) {$\lambda$};
+  \draw[zgris,line width=.3pt,dashed] (4,5)--(4,8.6) (20,5)--(20,8.6);
+  \draw[zverde,line width=.5pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (36.6,0)--(36.6,5);
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (37,2.5) {$A$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (12,-5.4) {valle};
+  \draw[zambar,line width=.5pt,{Stealth[length=1.1mm]}-{Stealth[length=1.1mm]}] (28,-8.5)--(28,-1.5);
+  \fill[zambar] (28,-5) circle (.7);
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.4mm]}] (24,-12)--(36,-12);
+  \node[font=\zsf\tiny,text=ztinta,anchor=east] at (23.5,-12) {avanza};
+\end{tikzpicture}}{Onda transversal. $\lambda$ va de cresta a cresta y $A$ del centro a la cresta. El punto ámbar solo sube y
+baja mientras la onda avanza.}
+
+\tema{Transversales y longitudinales} Una onda se clasifica también según cómo vibra el medio respecto a la dirección en que
+avanza la onda.
+
+\begin{definicion}{Onda transversal y onda longitudinal}
+En una \textbf{onda transversal} el medio vibra perpendicular a la dirección de avance (figura 10.1.1): una cuerda sacudida, la
+luz. En una \textbf{onda longitudinal} el medio vibra en la misma dirección en que avanza la onda, formando
+\textbf{compresiones} (zonas apretadas) y \textbf{rarefacciones} (zonas sueltas) (figura 10.1.2). El sonido en el aire es
+longitudinal.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,...,45}{\pgfmathsetmacro{\xx}{\i*.8+1.4*sin(30*\i*.8)}\draw[zazul,line width=.5pt] (\xx,0)--(\xx,10);}
+  \draw[zcoral,line width=.5pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (6,12.5)--(18,12.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (12,12.7) {$\lambda$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (6,-.8) {compresión};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (24,-3.8) {rarefacción};
+  \draw[zgris,line width=.3pt] (24,-.5)--(24,-3.6);
+\end{tikzpicture}}{Onda longitudinal. De una compresión a la siguiente hay una longitud de onda.}
+
+\begin{ejemplo}{Las dos ondas de un sismo}
+Cuando ocurre un temblor salen dos ondas principales: las \emph{P}, longitudinales, que viajan por la corteza a unos $6$~km/s, y
+las \emph{S}, transversales, que viajan a unos $3.5$~km/s. Una estación registra las ondas P y, $20$~s después, las S. ¿A qué
+distancia ocurrió el temblor?
+
+\solucion Si la distancia es $d$, las ondas P tardan $d/6$ y las S tardan $d/3.5$ (en segundos, con $d$ en km). La
+diferencia es de $20$~s:
+\[ \frac{d}{3.5} - \frac{d}{6} = 20 \quad\Longrightarrow\quad d\left(\frac{6 - 3.5}{21}\right) = 20
+\quad\Longrightarrow\quad d = \frac{20 \cdot 21}{2.5} = 168 \text{ km}. \]
+Comprobación: las P tardan $168 \div 6 = 28$~s y las S $168 \div 3.5 = 48$~s; la diferencia es $20$~s. Con tres estaciones se
+ubica el lugar exacto. Un dato curioso: las ondas S no atraviesan líquidos, porque un líquido no resiste que lo corten de lado;
+así se descubrió que el núcleo externo de la Tierra es líquido. \fin
+\end{ejemplo}
+
+\tema{Las medidas de una onda} Una onda que se repite se describe con cuatro números.
+
+\begin{definicion}{Amplitud, longitud de onda, periodo y frecuencia}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\zsf\bfseries\footnotesize}p{25mm}>{\raggedright\arraybackslash}X@{}}
+Amplitud $A$ & Lo máximo que el medio se aparta de su posición de reposo. Se mide en metros (en el sonido, como presión). \\[2pt]
+Longitud de onda $\lambda$ & Distancia entre dos crestas seguidas, o entre dos puntos que vibran igual. Se mide en metros. \\[2pt]
+Periodo $T$ & Tiempo que tarda una vibración completa. Se mide en segundos. \\[2pt]
+Frecuencia $f$ & Número de vibraciones completas en un segundo. Se mide en hertz: $1$~Hz $= 1$ vibración por segundo. \\
+\end{tabularx}
+\par\vspace{1mm}
+El periodo y la frecuencia son inversos: $\;f = \dfrac{1}{T}\;$ y $\;T = \dfrac{1}{f}$.
+\end{definicion}
+
+La amplitud tiene que ver con la energía: una onda de doble amplitud transporta cuatro veces más energía, porque la energía
+crece con el cuadrado de la amplitud.
+
+\begin{ejemplo}{El bote que sube y baja}
+Un bote anclado sube y baja $15$ veces en un minuto, y entre una cresta y la siguiente hay $12$~m. Halle la frecuencia, el
+periodo y la rapidez de las olas.
+
+\solucion La frecuencia es $f = 15 \div 60\text{ s} = 0.25$~Hz y el periodo $T = 1 \div 0.25 = 4$~s. En cada periodo la ola
+avanza una longitud de onda, $12$~m, así que su rapidez es $v = 12\text{ m} \div 4\text{ s} = 3$~m/s. Observe que el bote no
+avanza: solo sube y baja una vez cada $4$~s. \fin
+\end{ejemplo}
+
+\tema{La rapidez} El ejemplo anterior contiene la relación más importante de las ondas. Mientras el medio hace una vibración
+completa (un periodo $T$), la onda avanza exactamente una longitud de onda $\lambda$.
+
+\begin{propiedad}{Rapidez de una onda}
+\begin{equation}
+  v \;=\; \frac{\lambda}{T} \;=\; \anotab{longitud de onda}{\lambda}\cdot \anotab{frecuencia}{f} .
+\end{equation}
+Con $\lambda$ en metros y $f$ en hertz, $v$ queda en metros por segundo.
+\end{propiedad}
+
+\begin{ejemplo}{La nota la}
+Los músicos afinan con la nota la de $440$~Hz. En el aire a $20\,^{\circ}$C el sonido viaja a $343$~m/s. ¿Cuál es la
+longitud de onda de esa nota?
+
+\solucion De (1), $\lambda = \dfrac{v}{f} = \dfrac{343}{440} \approx 0.78$~m. Cada «paquete» de compresión y rarefacción mide
+unos $78$~cm. \fin
+\end{ejemplo}
+
+\tema{La rapidez la pone el medio} En la igualdad $v = \lambda f$ hay que saber quién manda. La \textbf{frecuencia} la pone la
+fuente: la cuerda, la membrana o el circuito que vibra. La \textbf{rapidez} la pone el medio: de qué está hecho, qué tan rígido
+es, su temperatura. Y la longitud de onda se acomoda: $\lambda = v / f$.
+
+\begin{center}\zsf\small
+\begin{tabular}{@{}lc@{\hspace{10mm}}lc@{}}\toprule
+Medio & Rapidez del sonido & Medio & Rapidez del sonido \\ \midrule
+Aire a $0\,^{\circ}$C & $331$ m/s & Agua dulce & $1\,480$ m/s \\
+Aire a $20\,^{\circ}$C & $343$ m/s & Acero & $5\,900$ m/s \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{propiedad}{Qué cambia al cambiar de medio}
+Cuando una onda pasa de un medio a otro, su \textbf{frecuencia no cambia} (la impuso la fuente). Cambian la rapidez y, con ella,
+la longitud de onda: donde la onda va más rápido, su longitud de onda es mayor. En un mismo medio, si la frecuencia aumenta, la
+longitud de onda disminuye en la misma proporción.
+\end{propiedad}
+
+\begin{ejemplo}{Del aire al agua}
+Un parlante sumergido produce un sonido de $500$~Hz que también se oye fuera del agua. Halle la frecuencia y la longitud de onda
+en el aire ($343$~m/s) y en el agua ($1\,480$~m/s).
+
+\solucion La frecuencia es $500$~Hz en los dos medios. Las longitudes de onda son
+\[ \lambda_{\text{aire}} = \frac{343}{500} \approx 0.69 \text{ m}, \qquad \lambda_{\text{agua}} = \frac{1\,480}{500} = 2.96 \text{ m}. \]
+En el agua el sonido va unas $4.3$ veces más rápido, y su longitud de onda es $4.3$ veces mayor. El tono que oye un buzo
+---que depende de la frecuencia--- es el mismo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Dos sonidos por el mismo riel}
+Una persona golpea un riel de acero y otra, a $1\,180$~m, tiene el oído pegado al riel. ¿Cuánto tarda el golpe en llegarle por
+el acero y cuánto por el aire ($343$~m/s)?
+
+\solucion Por el acero: $t = 1\,180 \div 5\,900 = 0.2$~s. Por el aire: $t = 1\,180 \div 343 \approx 3.44$~s. Oye dos golpes,
+separados por unos $3.2$~s. El acero es mucho más rígido que el aire y transmite la vibración mucho más rápido. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.15mm,y=1.3mm]
+  \foreach \v in {330,335,340,345,350}{\draw[zlinea,line width=.3pt] (0,\v-330)--(32,\v-330); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.4,\v-330) {\v};}
+  \foreach \x in {0,10,20,30}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.4) {\x};}
+  \draw[zazul,line width=.7pt] (0,1)--(30,19);
+  \foreach \x/\y in {0/1,10/7,20/13,30/19}{\fill[white] (\x,\y) circle (1.1pt); \draw[zazul,line width=.6pt] (\x,\y) circle (1.1pt);}
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (16,-3.2) {temperatura ($^{\circ}$C)};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90,anchor=south] at (-6,10) {rapidez (m/s)};
+\end{tikzpicture}}{Rapidez del sonido medida en el aire a cuatro temperaturas. Los puntos caen sobre una recta.}
+
+\begin{ejemplo}{Un experimento: la temperatura y el sonido}
+Un grupo mide la rapidez del sonido en el aire dentro de un tubo, a distintas temperaturas, con la misma fuente de $1\,000$~Hz:
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Temperatura ($^{\circ}$C) & 0 & 10 & 20 & 30 \\
+Rapidez (m/s) & 331 & 337 & 343 & 349 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuál es la variable independiente y cuál la dependiente? (b) ¿Qué regularidad muestran los datos (figura 10.1.3)?
+(c) Prediga la rapidez a $25\,^{\circ}$C.
+
+\solucion (a) La independiente es la temperatura, que el grupo fija; la dependiente es la rapidez, que se mide. La frecuencia
+de la fuente y el tubo se mantienen iguales. (b) Por cada $10\,^{\circ}$C la rapidez sube $6$~m/s: los puntos están en una
+recta con pendiente $0.6$~m/s por grado, $v \approx 331 + 0.6\,T$. (c) $v \approx 331 + 0.6(25) = 346$~m/s. Es una
+predicción dentro del rango medido; afirmar lo mismo a $200\,^{\circ}$C sería ir más allá de los datos. \fin
+\end{ejemplo}
+
+\tema{El sonido} El oído humano percibe ondas sonoras de entre unos $20$~Hz y $20\,000$~Hz. Por debajo está el
+\textbf{infrasonido} (el de algunos temblores y de los elefantes) y por encima el \textbf{ultrasonido} (el de los murciélagos y
+las ecografías). Tres cualidades describen un sonido: el \textbf{tono}, que depende de la frecuencia (a más frecuencia, más
+agudo); la \textbf{intensidad} o volumen, que depende de la amplitud; y el \textbf{timbre}, la «forma» de la onda, que permite
+distinguir una flauta de un violín que tocan la misma nota.
+
+\begin{procedimiento}{Cómo razonar un problema de ondas}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique qué se queda fijo: si el medio no cambia, la rapidez es la misma; si la fuente no cambia, la frecuencia es
+    la misma.
+  \item Escriba $v = \lambda f$ y despeje lo que se pide. Revise las unidades (kHz, MHz, nm, cm).
+  \item Si cambia una cantidad, piense en proporciones: con $v$ fija, doble frecuencia es mitad de longitud de onda.
+  \item Recuerde que la amplitud no aparece en $v = \lambda f$: cambiarla no cambia la rapidez ni la longitud de onda.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{El espectro electromagnético} La luz es una onda electromagnética. En el vacío todas las ondas electromagnéticas viajan a
+la misma rapidez, la \textbf{rapidez de la luz}, $c = 3.00 \times 10^{8}$~m/s. Lo que las distingue es su frecuencia o, lo que
+es lo mismo, su longitud de onda: $c = \lambda f$. Ordenadas, forman el \textbf{espectro electromagnético} (figura 10.1.4).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zazul,line width=.6pt] plot[smooth,domain=0:120,samples=500] (\x,{12+2.6*sin(18*\x+0.675*\x*\x)});
+  \foreach \a/\b/\t/\c in {0/22/{radio}/zcoral,22/40/{microondas}/zambar,40/58/{infrarrojo}/zcoral!60!zambar,58/66/{}/zverde,66/84/{ultravioleta}/zviol,84/102/{rayos X}/zazul,102/120/{gamma}/znoche}{%
+    \fill[\c!22] (\a,0) rectangle (\b,6); \draw[\c,line width=.4pt] (\a,0) rectangle (\b,6);
+    \node[font=\zsf\tiny,text=ztinta] at ({(\a+\b)/2},3) {\t};}
+  \foreach \i/\c in {0/zviol,1/zazul,2/zhielo,3/zverde,4/yellow!80!zambar,5/zambar,6/zcoral}{\fill[\c] ({66-\i*8/7},0) rectangle ++(-8/7,6);}
+  \draw[ztinta,line width=.4pt] (58,0) rectangle (66,6);
+  \draw[zgris,line width=.3pt] (58,0)--(40,-8) (66,0)--(84,-8);
+  \foreach \i/\c in {0/zcoral,1/zambar,2/yellow!80!zambar,3/zverde,4/zhielo,5/zazul,6/zviol}{\fill[\c] ({40+\i*44/7},-14) rectangle ++(44/7,6);}
+  \node[font=\zsf\tiny,text=ztinta,anchor=north west] at (40,-14.6) {rojo, 700 nm};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north east] at (84,-14.6) {violeta, 400 nm};
+  \node[font=\zsf\tiny\bfseries,text=ztinta,anchor=north] at (62,-14.6) {luz visible};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,22)--(120,22);
+  \node[font=\zsf\tiny,text=ztinta,anchor=south east] at (120,22.4) {aumenta la frecuencia y la energía};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south west] at (0,22.4) {aumenta la longitud de onda};
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (60,26.4)--(0,26.4);
+\end{tikzpicture}}{El espectro electromagnético (escala no proporcional). La luz visible es una franja angosta, entre unos
+$400$~nm (violeta) y $700$~nm (rojo).}
+
+\begin{ejemplo}{Luz verde y microondas}
+Halle la frecuencia de una luz verde de $550$~nm y la longitud de onda de las microondas de un horno, que vibran a
+$2.45$~GHz.
+
+\solucion Un nanómetro es $10^{-9}$~m. Para la luz: $f = \dfrac{c}{\lambda} = \dfrac{3.00\times10^{8}}{550\times10^{-9}}
+\approx 5.45\times 10^{14}$~Hz. Para las microondas: $\lambda = \dfrac{3.00\times10^{8}}{2.45\times10^{9}} \approx 0.122$~m,
+unos $12$~cm. Las dos viajan igual de rápido; las microondas tienen una longitud de onda más de doscientas mil veces mayor y,
+por eso, una frecuencia otras tantas veces menor. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Dos emisoras}
+Una emisora de FM transmite a $100$~MHz y una de AM a $1\,000$~kHz. ¿Cuál es la longitud de onda de cada una?
+
+\solucion FM: $\lambda = \dfrac{3.00\times10^{8}}{1.00\times10^{8}} = 3.00$~m. AM: $\lambda = \dfrac{3.00\times10^{8}}{1.00\times
+10^{6}} = 300$~m. Las ondas de AM son tan largas que rodean montañas y edificios; por eso suelen oírse más lejos. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La luz y el sonido no son el mismo tipo de onda. La luz es electromagnética y cruza el vacío; el sonido es mecánico y
+    necesita aire, agua o un sólido. Una «onda de radio» es luz que no vemos, no sonido.
+  \item Gritar más fuerte no hace que la voz llegue antes: aumenta la amplitud, no la rapidez. Llega más lejos porque lleva más
+    energía.
+  \item Las ondas de mayor frecuencia del espectro (ultravioleta, rayos X, gamma) llevan más energía por partícula de luz; por
+    eso pueden dañar las células y hay que protegerse de ellas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Dentro de una campana de vidrio se coloca un timbre que suena y un bombillo encendido. Con una bomba se saca el aire de la
+campana: el timbre deja de oírse, pero el bombillo se sigue viendo. La mejor explicación es que
+\par\vspace{2mm}
+\opc{A}{el sonido es una onda mecánica y la luz una onda electromagnética.}
+\opc{B}{la luz viaja más rápido que el sonido.}
+\opc{C}{el vidrio absorbe el sonido pero no la luz.}
+\opc{D}{sin aire, el timbre deja de vibrar.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El sonido necesita un medio que vibre; al sacar el aire no hay medio. La luz no
+  necesita medio.}
+\trampa{zcoral}{\textbf{B} es verdad, pero no explica el experimento: una onda más lenta igual llegaría.}
+\trampa{zcoral}{\textbf{C}: con aire adentro el timbre sí se oía a través del mismo vidrio.}
+\trampa{zcoral}{\textbf{D}: el timbre sigue vibrando (se puede ver el martillo moverse); lo que falta es el aire que lleve la
+  vibración.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la frecuencia o el periodo.}
+\begin{probs}
+  \item Un punto de una cuerda vibra $120$ veces en $4$~s. Halle $f$ y $T$. \res{$f = 30$~Hz; $T = \tfrac{1}{30} \approx 0.033$~s.}
+  \item Una onda tiene periodo $T = 0.25$~s. Halle $f$. \res{$4$~Hz.}
+  \item Las alas de un colibrí baten $50$ veces por segundo. ¿Cuál es el periodo? \res{$0.02$~s.}
+  \item Un sonido de $2.5$~kHz. Halle $T$. \res{$T = 1 \div 2\,500 = 0.0004$~s $= 0.4$~ms.}
+  \item Un corazón late $72$ veces por minuto. ¿Cuál es su frecuencia en Hz? \res{$72 \div 60 = 1.2$~Hz.}
+  \item Una boya sube y baja una vez cada $5$~s. Halle $f$. \res{$0.2$~Hz.}
+\end{probs}
+\grupo{En los problemas 7 a 14 use $v = \lambda f$, con $c = 3.00\times10^{8}$~m/s y el sonido a $343$~m/s en el aire.}
+\begin{probs}
+  \item $\lambda = 2$~m y $f = 5$~Hz. Halle $v$. \res{$10$~m/s.}
+  \item Un sonido de $686$~Hz en el aire. Halle $\lambda$. \res{$343 \div 686 = 0.5$~m.}
+  \item Una ola viaja a $1.8$~m/s con $\lambda = 0.9$~m. Halle $f$. \res{$2$~Hz.}
+  \item Luz roja de $700$~nm. Halle su frecuencia. \res{$3\times10^{8} \div 7\times10^{-7} \approx 4.29\times10^{14}$~Hz.}
+  \item Una emisora de FM de $90$~MHz. Halle $\lambda$. \res{$3\times10^{8} \div 9\times10^{7} \approx 3.33$~m.}
+  \item Un murciélago emite ultrasonido de $50\,000$~Hz en el aire. Halle $\lambda$. \res{$343 \div 50\,000 \approx 0.00686$~m, unos $7$~mm.}
+  \item Halle la longitud de onda en el aire del sonido más grave ($20$~Hz) y del más agudo ($20\,000$~Hz) que oímos. \res{$17.15$~m y $0.01715$~m (cerca de $1.7$~cm).}
+  \item En una cuerda las ondas viajan a $12$~m/s. ¿Cuál es $\lambda$ con $f = 3$~Hz y con $f = 6$~Hz? \res{$4$~m y $2$~m.}
+\end{probs}
+\grupo{En los problemas 15 a 18 diga si la onda es mecánica o electromagnética, y si es transversal o longitudinal.}
+\begin{probs}
+  \item La luz de una linterna. \res{Electromagnética y transversal.}
+  \item El sonido de un tambor en el aire. \res{Mecánica y longitudinal.}
+  \item Las ondas S de un sismo. \res{Mecánica y transversal.}
+  \item Los rayos X de una radiografía. \res{Electromagnética y transversal.}
+\end{probs}
+\grupo{En los problemas 19 a 22 la onda cambia de medio.}
+\begin{probs}
+  \item Un sonido de $680$~Hz pasa del aire ($343$~m/s) al agua ($1\,480$~m/s). Halle su frecuencia y su longitud de onda en
+    cada medio. \res{$680$~Hz en los dos; $\lambda \approx 0.50$~m en el aire y $\approx 2.18$~m en el agua.}
+  \item Luz de $600$~nm en el aire entra a un vidrio donde viaja a $2.0\times10^{8}$~m/s. Halle su frecuencia y su longitud de
+    onda en el vidrio. \res{$f = 5\times10^{14}$~Hz (igual en los dos); en el vidrio $\lambda = 400$~nm.}
+  \item Una onda viaja por una cuerda a $8$~m/s con $\lambda = 0.4$~m y pasa a otra cuerda donde va a $4$~m/s. Halle $f$ y la
+    nueva $\lambda$. \res{$f = 20$~Hz; nueva $\lambda = 0.2$~m.}
+  \item ¿Qué cambia y qué no cuando el sonido pasa del aire a una pared de concreto, donde va más rápido? \res{La frecuencia no cambia; aumentan la rapidez y la longitud de onda.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una persona pega el oído a una tubería de acero de $1\,770$~m y otra golpea el otro extremo. ¿Cuánto tarda el sonido
+    por el acero ($5\,900$~m/s) y por el aire ($343$~m/s)? \res{$0.3$~s por el acero y unos $5.16$~s por el aire.}
+  \item Las ondas P de un sismo viajan a $6$~km/s y las S a $3.5$~km/s. Las S llegan $30$~s después que las P. ¿A qué distancia
+    fue el sismo? \res{$d = 30 \cdot 21 \div 2.5 = 252$~km.}
+  \item Use $v \approx 331 + 0.6\,T$ para hallar la rapidez del sonido a $25\,^{\circ}$C y la longitud de onda de un sonido de
+    $346$~Hz a esa temperatura. \res{$346$~m/s; $\lambda = 1$~m.}
+  \item Un radar de tránsito usa microondas de $24$~GHz. ¿Cuál es su longitud de onda? \res{$3\times10^{8} \div 2.4\times10^{10} = 0.0125$~m $= 1.25$~cm.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En una cuerda, si se aumenta la frecuencia del vibrador sin cambiar la cuerda,
+    \abcd{la rapidez aumenta}{la longitud de onda disminuye}{la amplitud se duplica}{el periodo aumenta}
+    \res{B. La cuerda fija la rapidez; con más frecuencia, $\lambda = v/f$ es menor.}
+  \item El orden correcto de mayor a menor frecuencia es
+    \abcd{radio, luz visible, rayos X}{luz visible, radio, rayos X}{rayos X, luz visible, radio}{rayos X, radio, luz visible}
+    \res{C. Los rayos X tienen la menor longitud de onda y la mayor frecuencia; la radio, al revés.}
+  \item En el mismo aire suenan dos notas, de $300$~Hz y de $900$~Hz. Es correcto afirmar que la de $900$~Hz
+    \abcd{tiene una longitud de onda tres veces menor}{viaja tres veces más rápido}{suena más fuerte}{tiene una longitud de onda tres veces mayor}
+    \res{A. Misma rapidez; triple frecuencia, un tercio de la longitud de onda.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué en una película realista no deberían oírse las explosiones de las naves en el espacio? \res{Porque en el vacío no hay medio que transmita el sonido; la luz de la explosión sí se vería.}
+  \item Si una persona grita con más fuerza, ¿su voz llega antes al otro lado de la cancha? Explique. \res{No: la rapidez la pone el aire. Gritar más fuerte aumenta la amplitud y la energía, por eso se oye más lejos, pero no más rápido.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Reflexión y refracción}
+\begin{entrada}
+\begin{repaso}
+  \item Ángulos, ángulos complementarios y el seno de un ángulo.
+  \item Rapidez de una onda y $v = \lambda f$ (sección 10.1).
+  \item Distancia $=$ rapidez $\times$ tiempo (sección 3.1).
+\end{repaso}
+\introduccion De noche, desde una sala iluminada, una ventana se vuelve espejo. Una regla metida en un acuario parece doblada.
+Los delfines encuentran peces en el agua turbia sin verlos, y por un cable más delgado que un pelo viajan millones de llamadas a
+la vez. Detrás de todo eso hay solo dos fenómenos: las ondas \emph{rebotan} y las ondas \emph{se doblan}.
+\begin{center}\itshape ¿Qué le pasa a una onda cuando llega al borde de un material?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 10.2 de Ciencias Naturales. En la app haces rebotar rayos, mides ecos y atrapas la luz en el agua; aquí están
+las leyes con sus ángulos, la ley de Snell, el ángulo límite y un experimento con datos.}
+
+\tema{En la frontera} Cuando una onda llega a la superficie que separa dos medios, una parte \textbf{se refleja} (regresa al
+primer medio), una parte \textbf{se transmite} al segundo medio y una parte puede ser \textbf{absorbida} y convertirse en calor.
+Casi siempre pasan las tres cosas a la vez, en distinta medida. Un vidrio transmite casi toda la luz y refleja un poco; un
+espejo refleja casi toda; una tela oscura absorbe la mayoría.
+
+Para describir la dirección de un rayo se usa una línea imaginaria, la \textbf{normal}, perpendicular a la superficie en el punto
+donde llega el rayo. \emph{Todos los ángulos se miden desde la normal}, no desde la superficie.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zgris!25] (0,-2) rectangle (40,0);
+  \foreach \x in {1,3,...,39}{\draw[zgris,line width=.3pt] (\x,-2)--(\x+1.5,0);}
+  \draw[znoche,line width=.7pt] (0,0)--(40,0);
+  \draw[zgris,line width=.4pt,dashed] (20,0)--(20,19);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (6.6,16)--(13.3,8);
+  \draw[zambar,line width=.9pt] (13.3,8)--(20,0);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (20,0)--(33.4,16);
+  \draw[zcoral,line width=.5pt] (20,7) arc (90:130:7);
+  \draw[zverde,line width=.5pt] (20,8.5) arc (90:50:8.5);
+  \node[font=\zsf\tiny,text=zcoral] at (16.6,10.4) {$\theta_i$};
+  \node[font=\zsf\tiny,text=zverde] at (23.6,11.6) {$\theta_r$};
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (20,19) {normal};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (20,-2.4) {espejo};
+\end{tikzpicture}}{Ley de la reflexión. Los dos ángulos se miden desde la normal y son iguales.}
+
+\tema{La ley de la reflexión} Una pelota que rebota sin girar contra una pared sale con la misma inclinación con que llegó. La
+luz hace lo mismo.
+
+\begin{definicion}{Ley de la reflexión}
+El rayo incidente, el rayo reflejado y la normal están en un mismo plano, y el \textbf{ángulo de reflexión} es igual al
+\textbf{ángulo de incidencia}, medidos ambos desde la normal (figura 10.2.1):
+\begin{equation}
+  \theta_r \;=\; \theta_i .
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}{Desde el espejo o desde la normal}
+Un rayo de luz llega a un espejo formando $28^\circ$ con la superficie del espejo. Halle el ángulo de incidencia, el de
+reflexión y el ángulo entre el rayo que llega y el que sale.
+
+\solucion La normal forma $90^\circ$ con el espejo, así que el ángulo con la normal es $90^\circ - 28^\circ = 62^\circ$:
+$\theta_i = 62^\circ$. Por (1), $\theta_r = 62^\circ$. Los dos rayos están a lados distintos de la normal, así que entre ellos
+hay $62^\circ + 62^\circ = 124^\circ$. El error típico es responder $28^\circ$ o $56^\circ$, midiendo desde el espejo. \fin
+\end{ejemplo}
+
+Si la superficie es lisa, como un espejo o el agua quieta, los rayos que llegan paralelos salen paralelos: es la
+\textbf{reflexión especular}, y forma imágenes. Si es rugosa, como el papel o una pared, cada pedacito tiene su propia normal y
+los rayos salen en todas direcciones: es la \textbf{reflexión difusa}. Gracias a ella vemos los objetos desde cualquier lugar.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[znoche,line width=.8pt] (20,0)--(20,16);
+  \foreach \y in {1,3,...,15}{\draw[zgris,line width=.3pt] (20,\y)--(21.5,\y+1.2);}
+  \draw[zazul,line width=1pt,-{Stealth[length=1.6mm]}] (8,0)--(8,10);
+  \draw[zazul!50,line width=1pt,dashed,-{Stealth[length=1.6mm]}] (32,0)--(32,10);
+  \draw[zambar,line width=.6pt] (8,10)--(20,8.4);
+  \draw[zambar,line width=.6pt,-{Stealth[length=1.4mm]}] (20,8.4)--(2,6);
+  \draw[zambar!60,line width=.5pt,dashed] (20,8.4)--(32,10);
+  \fill[ztinta] (2,6) circle (.8);
+  \draw[zgris,line width=.3pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (8,-2)--(20,-2);
+  \draw[zgris,line width=.3pt,{Stealth[length=1mm]}-{Stealth[length=1mm]}] (20,-2)--(32,-2);
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (14,-2.4) {$d$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (26,-2.4) {$d$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (8,10.4) {objeto};
+  \node[font=\zsf\tiny,text=zazul!60,anchor=south] at (32,10.4) {imagen};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (2,5) {ojo};
+\end{tikzpicture}}{El rayo que llega al ojo parece venir de detrás del espejo, de una imagen a la misma distancia $d$.}
+
+\tema{El espejo plano} Los rayos que salen de un objeto, al reflejarse, llegan al ojo como si vinieran de un punto detrás del
+espejo (figura 10.2.2). Allí vemos la \textbf{imagen}: del mismo tamaño que el objeto, a la misma distancia detrás del espejo y
+con la izquierda y la derecha intercambiadas. No hay nada detrás del espejo: es una \textbf{imagen virtual}.
+
+\begin{ejemplo}{¿Qué tan grande debe ser el espejo?}
+Una persona de $1.70$~m, con los ojos a $1.60$~m del suelo, quiere verse completa en un espejo plano colgado en la pared.
+¿Qué altura mínima debe tener el espejo y a qué altura va su borde inferior? ¿Depende de la distancia a la que se pare?
+
+\solucion Para ver sus pies, el rayo que sale de ellos debe reflejarse en el punto del espejo que está a mitad de altura entre
+los pies y los ojos: $1.60 \div 2 = 0.80$~m. Para ver la coronilla, el rayo se refleja a mitad de camino entre los ojos y la
+coronilla: $(1.60 + 1.70) \div 2 = 1.65$~m. El espejo debe ir de $0.80$~m a $1.65$~m: $0.85$~m de alto, la mitad de la
+estatura. Como los ángulos de incidencia y reflexión son siempre iguales, el resultado no depende de la distancia. \fin
+\end{ejemplo}
+
+\tema{El eco} El eco es el sonido reflejado. Para usarlo como regla hay que recordar que el sonido hace \emph{ida y vuelta}:
+\begin{equation}
+  d \;=\; \frac{v \cdot t}{2},
+\end{equation}
+donde $t$ es el tiempo entre la emisión y la llegada del eco. Así funcionan el sonar de los barcos, las ecosondas de pesca, las
+ecografías y la ecolocalización de los murciélagos.
+
+\begin{ejemplo}{El aplauso frente a la roca}
+Una excursionista aplaude frente a una pared de roca y oye el eco $0.8$~s después. El aire está a $20\,^{\circ}$C. ¿A qué
+distancia está la pared? ¿A qué distancia mínima debe estar una pared para que el eco se distinga del sonido original, si el oído
+necesita que lleguen separados al menos $0.1$~s?
+
+\solucion Por (2), $d = \dfrac{343 \cdot 0.8}{2} = 137.2$~m. Para el eco mínimo, $d = \dfrac{343 \cdot 0.1}{2} \approx 17$~m.
+En un salón pequeño la pared está más cerca: el sonido reflejado llega mezclado con el original y no se oye eco, sino una
+reverberación. \fin
+\end{ejemplo}
+
+\tema{Refracción} Cuando una onda pasa a otro medio cambia su rapidez. Si llega inclinada, además cambia su dirección: se
+\textbf{refracta}. Piense en un carro de juguete que rueda en diagonal desde el andén hacia el pasto: la rueda que toca primero el
+pasto se frena antes que la otra, y el carro gira.
+
+\begin{definicion}{Índice de refracción}
+El \textbf{índice de refracción} de un material es
+\[ n \;=\; \frac{c}{v}, \]
+donde $c = 3.00 \times 10^{8}$~m/s es la rapidez de la luz en el vacío y $v$ la rapidez de la luz en el material. No tiene
+unidades y siempre es mayor o igual que $1$. Valores: aire $1.00$; agua $1.33$; vidrio común $1.50$; acrílico $1.49$; diamante
+$2.42$.
+\end{definicion}
+
+\begin{ejemplo}{La luz se frena}
+¿A qué rapidez viaja la luz en el agua y en el vidrio común?
+
+\solucion De $n = c/v$ se despeja $v = c/n$. En el agua: $v = 3.00\times10^{8} \div 1.33 \approx 2.26\times10^{8}$~m/s. En el
+vidrio: $v = 3.00\times10^{8} \div 1.50 = 2.00\times10^{8}$~m/s. Cuanto mayor el índice, más lenta va la luz. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zhielo!30] (0,-17) rectangle (40,0);
+  \draw[zazul,line width=.6pt] (0,0)--(40,0);
+  \draw[zgris,line width=.4pt,dashed] (20,-17)--(20,16);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (6,14)--(13,7);
+  \draw[zambar,line width=.9pt] (13,7)--(20,0);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (20,0)--(30,-16);
+  \draw[zambar!40,line width=.5pt,-{Stealth[length=1.2mm]}] (20,0)--(32,12);
+  \draw[zcoral,line width=.5pt] (20,7) arc (90:135:7);
+  \draw[zverde,line width=.5pt] (20,-8) arc (-90:-58:8);
+  \node[font=\zsf\tiny,text=zcoral] at (17,9.6) {$45^\circ$};
+  \node[font=\zsf\tiny,text=zverde] at (23.4,-10.6) {$32^\circ$};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (.5,2) {aire, $n = 1.00$};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (.5,-2.4) {agua, $n = 1.33$};
+\end{tikzpicture}}{Al entrar al agua, donde va más despacio, la luz se acerca a la normal. Una parte se refleja.}
+
+\tema{La ley de Snell} El ángulo exacto lo da una ley que el holandés Willebrord Snell encontró a comienzos del siglo XVII
+(figura 10.2.3).
+
+\begin{propiedad}{Ley de Snell}
+Si un rayo pasa de un medio de índice $n_1$ a otro de índice $n_2$, con ángulo de incidencia $\theta_1$ y ángulo de refracción
+$\theta_2$ (los dos medidos desde la normal),
+\begin{equation}
+  n_1 \operatorname{sen}\theta_1 \;=\; n_2 \operatorname{sen}\theta_2 .
+\end{equation}
+Si entra a un medio de mayor índice (más lento), el rayo \textbf{se acerca} a la normal; si entra a uno de menor índice (más
+rápido), \textbf{se aleja}. Un rayo que llega por la normal ($\theta_1 = 0$) no se desvía. La frecuencia no cambia; la longitud
+de onda se divide entre $n$.
+\end{propiedad}
+
+Para los problemas basta esta tabla de senos:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}l*{10}{c}@{}}\toprule
+$\theta$ & $10^\circ$ & $20^\circ$ & $30^\circ$ & $35^\circ$ & $40^\circ$ & $45^\circ$ & $50^\circ$ & $60^\circ$ & $70^\circ$ & $80^\circ$ \\ \midrule
+$\operatorname{sen}\theta$ & 0.17 & 0.34 & 0.50 & 0.57 & 0.64 & 0.71 & 0.77 & 0.87 & 0.94 & 0.98 \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{Del aire al agua}
+Un rayo de luz pasa del aire al agua con un ángulo de incidencia de $45^\circ$. Halle el ángulo de refracción.
+
+\solucion Por (3), $1.00 \cdot \operatorname{sen}45^\circ = 1.33 \operatorname{sen}\theta_2$, así que
+\[ \operatorname{sen}\theta_2 = \frac{0.707}{1.33} \approx 0.53 \qquad\Longrightarrow\qquad \theta_2 \approx 32^\circ . \]
+El rayo pasó de $45^\circ$ a $32^\circ$: se acercó a la normal, como debía, porque en el agua va más despacio. \fin
+\end{ejemplo}
+
+\tema{La luz atrapada} Ahora al revés: cuando la luz sale de un medio lento a uno rápido, se aleja de la normal. Si el ángulo de
+incidencia crece, el rayo de salida se acerca cada vez más a la superficie, hasta que ya no puede salir.
+
+\begin{definicion}{Ángulo límite y reflexión total interna}
+Cuando la luz va de un medio de índice $n_1$ a otro de índice menor $n_2$, el \textbf{ángulo límite} $\theta_c$ es el ángulo de
+incidencia para el cual el rayo refractado sale rasante ($90^\circ$):
+\[ \operatorname{sen}\theta_c \;=\; \frac{n_2}{n_1} . \]
+Si el ángulo de incidencia es mayor que $\theta_c$, la luz no sale: toda se refleja hacia adentro. Es la
+\textbf{reflexión total interna}. No puede ocurrir cuando la luz pasa a un medio de mayor índice.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \dx/\t in {0/{$30^\circ$: sale a $48.6^\circ$},42/{$41.8^\circ$: ángulo límite},84/{$55^\circ$: reflexión total}}{%
+    \begin{scope}[shift={(\dx,0)}]
+      \fill[zazul!12] (0,-17) rectangle (36,0);
+      \draw[zazul,line width=.6pt] (0,0)--(36,0);
+      \draw[zgris,line width=.4pt,dashed] (18,-17)--(18,13);
+      \node[font=\zsf\tiny,text=ztinta,anchor=north] at (18,-18) {\t};
+      \node[font=\zsf\tiny,text=zgris,anchor=west] at (.5,2) {aire};
+      \node[font=\zsf\tiny,text=zazul,anchor=west] at (.5,-15.5) {vidrio};
+    \end{scope}}
+  % 30°
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (8.76,-16)--(18,0);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (18,0)--(31.5,11.9);
+  \draw[zambar!35,line width=.5pt] (18,0)--(27.24,-16);
+  % 41.8°
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (45.7,-16)--(60,0);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (60,0.35)--(77.5,0.35);
+  \draw[zambar!35,line width=.5pt] (60,0)--(74.3,-16);
+  % 55°
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (86.3,-11)--(102,0);
+  \draw[zambar,line width=.9pt,-{Stealth[length=1.6mm]}] (102,0)--(117.7,-11);
+\end{tikzpicture}}{Luz que va del vidrio ($n = 1.50$) al aire con tres ángulos de incidencia. Pasado el ángulo límite,
+$41.8^\circ$, la luz ya no sale: se refleja toda.}
+
+\begin{ejemplo}{Del vidrio al aire}
+Un rayo viaja dentro de un bloque de vidrio ($n = 1.50$) y llega a la cara que da al aire. (a) ¿Con qué ángulo sale si llega a
+$30^\circ$? (b) ¿Cuál es el ángulo límite? (c) ¿Qué pasa si llega a $45^\circ$?
+
+\solucion (a) $1.50 \cdot \operatorname{sen}30^\circ = 1.00 \cdot \operatorname{sen}\theta_2$, luego
+$\operatorname{sen}\theta_2 = 0.75$ y $\theta_2 \approx 48.6^\circ$: se alejó de la normal. (b)
+$\operatorname{sen}\theta_c = \dfrac{1.00}{1.50} \approx 0.667$, luego $\theta_c \approx 41.8^\circ$. (c) Saldría con
+$\operatorname{sen}\theta_2 = 1.50 \cdot 0.707 \approx 1.06$, y ningún ángulo tiene un seno mayor que $1$: no sale. Como
+$45^\circ > 41.8^\circ$, hay reflexión total interna (figura 10.2.4). \fin
+\end{ejemplo}
+
+Así funciona la \textbf{fibra óptica}: un hilo de vidrio muy puro en el que la luz va rebotando contra las paredes, siempre por
+encima del ángulo límite, y recorre kilómetros casi sin perderse. El brillo de un diamante tiene la misma causa: su ángulo
+límite es de apenas $24^\circ$ y la luz rebota muchas veces adentro antes de salir.
+
+\begin{ejemplo}{Un experimento con un bloque de acrílico}
+Un grupo apunta un láser a un bloque de acrílico con tres ángulos de incidencia y mide, con un transportador, el ángulo del rayo
+dentro del bloque.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{}}\toprule
+$\theta_1$ (en el aire) & $20^\circ$ & $40^\circ$ & $60^\circ$ \\
+$\theta_2$ (en el acrílico) & $13^\circ$ & $26^\circ$ & $36^\circ$ \\
+$\operatorname{sen}\theta_1$ & 0.342 & 0.643 & 0.866 \\
+$\operatorname{sen}\theta_2$ & 0.225 & 0.438 & 0.588 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Es $\theta_2$ proporcional a $\theta_1$? (b) ¿Qué cantidad se mantiene casi constante? (c) ¿Qué concluye el grupo?
+
+\solucion (a) No: al duplicar $\theta_1$ de $20^\circ$ a $40^\circ$, $\theta_2$ se duplica, pero al triplicarlo a $60^\circ$
+no se triplica ($36^\circ$, no $39^\circ$). (b) Los cocientes de los senos son $0.342 \div 0.225 \approx 1.52$,
+$0.643 \div 0.438 \approx 1.47$ y $0.866 \div 0.588 \approx 1.47$: casi iguales. (c) Los datos apoyan la ley de Snell, y el
+promedio, cerca de $1.49$, estima el índice del acrílico. Las pequeñas diferencias se deben a que un transportador solo mide al
+grado. \fin
+\end{ejemplo}
+
+\tema{Colores que se separan} El índice de refracción de un material cambia un poco con el color: en el vidrio, la luz violeta
+tiene un índice algo mayor que la roja, así que se dobla más. Por eso un prisma separa la luz blanca en colores; es la
+\textbf{dispersión}. En el arco iris, cada gota de lluvia hace de prisma: la luz del Sol entra, se refracta, se refleja en el
+fondo de la gota y sale separada en colores.
+
+\begin{procedimiento}{Cómo resolver un problema de rayos}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Dibuje la superficie y la normal en el punto donde llega el rayo.
+  \item Pase todo ángulo dado «con la superficie» a ángulo con la normal: $90^\circ$ menos el ángulo.
+  \item Reflexión: el rayo sale con el mismo ángulo, al otro lado de la normal.
+  \item Refracción: decida primero si se acerca (va a un medio más lento) o se aleja (a uno más rápido); luego use la ley de Snell.
+  \item Si la ley de Snell pide un seno mayor que $1$, no hay rayo refractado: es reflexión total interna.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Visto casi desde arriba, un objeto bajo el agua parece estar a una profundidad aparente igual a la real dividida entre
+    $1.33$: la luz que sale se aleja de la normal y el ojo prolonga el rayo en línea recta.
+  \item Al refractarse cambian la rapidez y la longitud de onda, pero no la frecuencia; por eso el color de la luz no cambia al
+    entrar al agua.
+  \item El sonido también se refleja y se refracta. De noche el aire frío cerca del suelo dobla el sonido hacia abajo, y los
+    ruidos lejanos se oyen mejor que de día.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un rayo de luz entra desde el aire, inclinado, a una lámina de vidrio de caras paralelas, la atraviesa y sale otra vez al aire
+por la cara opuesta. Es correcto afirmar que el rayo que sale
+\par\vspace{2mm}
+\opc{A}{es paralelo al que entró, aunque un poco corrido de lado.}
+\opc{B}{sale más inclinado que el que entró, porque en el aire va más rápido.}
+\opc{C}{sale perpendicular a la lámina.}
+\opc{D}{no sale, porque sufre reflexión total interna en la segunda cara.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Por la ley de Snell, lo que se acerca a la normal al entrar se aleja exactamente lo
+  mismo al salir, porque las dos caras son paralelas.}
+\trampa{zcoral}{\textbf{B} mira solo la salida: al salir se aleja de la normal, pero recupera el ángulo que tenía en el aire,
+  no uno mayor.}
+\trampa{zcoral}{\textbf{C}: solo saldría perpendicular si hubiera entrado perpendicular.}
+\trampa{zcoral}{\textbf{D}: dentro de la lámina el ángulo es menor que el ángulo límite, porque al entrar el rayo se acercó a
+  la normal; la reflexión total no puede ocurrir aquí.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la ley de la reflexión y el espejo plano.}
+\begin{probs}
+  \item Un rayo llega a un espejo a $40^\circ$ de la normal. ¿Con qué ángulo sale? \res{$40^\circ$ de la normal, al otro lado.}
+  \item Un rayo forma $15^\circ$ con la superficie de un espejo. Halle los ángulos de incidencia y de reflexión. \res{$75^\circ$ y $75^\circ$.}
+  \item Entre el rayo que llega y el que sale de un espejo hay $110^\circ$. ¿Cuál es el ángulo de incidencia? \res{$55^\circ$.}
+  \item Un rayo llega perpendicular a un espejo. ¿Qué hace? \res{Su ángulo de incidencia es $0^\circ$: regresa por el mismo camino.}
+  \item Una persona está a $2.5$~m de un espejo plano. ¿A qué distancia de ella está su imagen? \res{A $5$~m.}
+  \item Si se acerca $1$~m al espejo del problema 5, ¿cuánto se acerca a su imagen? \res{$2$~m: ahora la imagen está a $3$~m de ella.}
+\end{probs}
+\grupo{En los problemas 7 a 11 el sonido viaja a $343$~m/s en el aire y a $1\,480$~m/s en el agua.}
+\begin{probs}
+  \item El eco de un edificio vuelve a los $1.2$~s. ¿A qué distancia está? \res{$343 \cdot 1.2 \div 2 = 205.8$~m.}
+  \item Una ecosonda recibe el eco del fondo del mar a los $0.5$~s. ¿Qué profundidad hay? \res{$370$~m.}
+  \item Un murciélago oye el eco de un insecto $0.01$~s después de emitir. ¿A qué distancia está el insecto? \res{Unos $1.7$~m.}
+  \item Una pared está a $68.6$~m. ¿Cuánto tarda en volver el eco? \res{$137.2 \div 343 = 0.4$~s.}
+  \item En un lago, un pulso vuelve a los $0.08$~s tras reflejarse en un tronco hundido. ¿A qué distancia está el tronco? \res{$59.2$~m.}
+\end{probs}
+\grupo{En los problemas 12 a 17 use $c = 3.00\times10^{8}$~m/s, los índices de esta sección y la tabla de senos.}
+\begin{probs}
+  \item ¿A qué rapidez viaja la luz en el diamante ($n = 2.42$)? \res{$\approx 1.24\times10^{8}$~m/s.}
+  \item En un plástico la luz viaja a $2.0\times10^{8}$~m/s. ¿Cuál es su índice? \res{$1.5$.}
+  \item La luz pasa del aire al vidrio ($1.50$) con $\theta_1 = 30^\circ$. Halle $\theta_2$. \res{$\operatorname{sen}\theta_2 = 0.333$: $\theta_2 \approx 19.5^\circ$.}
+  \item La luz pasa del aire al agua con $\theta_1 = 60^\circ$. Halle $\theta_2$. \res{$\operatorname{sen}\theta_2 = 0.87 \div 1.33 \approx 0.65$: $\theta_2 \approx 41^\circ$.}
+  \item La luz pasa del agua al aire con $\theta_1 = 30^\circ$. Halle $\theta_2$. \res{$\operatorname{sen}\theta_2 = 1.33 \cdot 0.50 \approx 0.67$: $\theta_2 \approx 42^\circ$.}
+  \item ¿Se acerca o se aleja de la normal? (a) Del aire al aceite. (b) Del vidrio ($1.50$) al agua. (c) Del aire al vidrio,
+    por la normal. \res{(a) Se acerca. (b) Se aleja. (c) No se desvía.}
+\end{probs}
+\grupo{En los problemas 18 a 21 trabaje con el ángulo límite.}
+\begin{probs}
+  \item Halle el ángulo límite del agua hacia el aire. \res{$\operatorname{sen}\theta_c = 1 \div 1.33 \approx 0.75$: $\theta_c \approx 48.8^\circ$.}
+  \item En un vidrio ($1.50$) un rayo llega a la cara que da al aire con $50^\circ$. ¿Sale? \res{No: $1.50 \cdot 0.77 > 1$; como $50^\circ > 41.8^\circ$, hay reflexión total.}
+  \item ¿Puede haber reflexión total cuando la luz pasa del aire al agua? \res{No: va a un medio más lento y se acerca a la normal; siempre hay rayo refractado.}
+  \item El núcleo de una fibra óptica tiene $n = 1.48$ y su revestimiento $n = 1.46$. Halle el ángulo límite. \res{$\operatorname{sen}\theta_c = 1.46 \div 1.48 \approx 0.986$: $\theta_c \approx 81^\circ$; la luz debe viajar casi paralela al eje.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un periscopio hay dos espejos paralelos, inclinados $45^\circ$. Un rayo horizontal llega al de arriba. ¿Qué ángulo de
+    incidencia tiene y en qué dirección sale del de abajo? \res{$45^\circ$; el rayo gira $90^\circ$ en cada espejo y sale horizontal, paralelo al que entró.}
+  \item Un pez está a $80$~cm bajo la superficie de un estanque. Mirando casi desde arriba, ¿a qué profundidad parece estar? \res{$80 \div 1.33 \approx 60$~cm.}
+  \item Una ecosonda de pesca recibe el eco del fondo a los $0.12$~s y el de un cardumen a los $0.05$~s. ¿A qué profundidad están? \res{Fondo: $88.8$~m; cardumen: $37$~m.}
+  \item ¿Qué altura mínima debe tener un espejo plano para que un niño de $1.20$~m se vea completo? \res{$0.60$~m, la mitad de su estatura.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un rayo pasa del aire al vidrio formando $30^\circ$ con la normal. El rayo refractado forma con la normal un ángulo
+    \abcd{menor que $30^\circ$}{mayor que $30^\circ$}{igual a $30^\circ$}{de $90^\circ$}
+    \res{A. Entra a un medio más lento y se acerca a la normal.}
+  \item Los diamantes brillan tanto porque
+    \abcd{su ángulo límite es pequeño y la luz se refleja muchas veces adentro}{producen luz propia}{la luz va más rápido en ellos}{absorben toda la luz}
+    \res{A. Con $\theta_c \approx 24^\circ$ casi toda la luz sufre reflexión total antes de salir.}
+  \item Un estudiante grita en un pasillo y oye el eco $0.2$~s después. Con el sonido a $343$~m/s, la pared está a
+    \abcd{$68.6$~m}{$34.3$~m}{$17.15$~m}{$0.2$~m}
+    \res{B. Ida y vuelta: $343 \cdot 0.2 \div 2 = 34.3$~m.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Una hoja blanca y un espejo reflejan casi toda la luz. ¿Por qué en la hoja no se ve la cara? \res{La hoja es rugosa y refleja la luz en todas direcciones (difusa); el espejo la refleja ordenada (especular) y forma imagen.}
+  \item ¿Por qué la palabra AMBULANCIA va escrita al revés en el frente de las ambulancias? \res{Porque el conductor de adelante la ve en su espejo retrovisor, que invierte izquierda y derecha: así la lee al derecho.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Una onda tiene $f = 25$~Hz. ¿Cuál es su periodo? \resp{$0.04$~s.}
+  \item Un sonido viaja a $343$~m/s con $\lambda = 1.372$~m. ¿Cuál es su frecuencia? \resp{$250$~Hz.}
+  \item Halle la frecuencia de una luz azul de $450$~nm. \resp{$3\times10^{8} \div 4.5\times10^{-7} \approx 6.67\times10^{14}$~Hz.}
+  \item Una onda de $50$~Hz pasa a un medio donde viaja al doble de rapidez. ¿Qué pasa con su frecuencia y su longitud de onda? \resp{La frecuencia sigue en $50$~Hz; la longitud de onda se duplica.}
+  \item ¿El ultrasonido es mecánico o electromagnético? ¿Transversal o longitudinal en el aire? \resp{Mecánico y longitudinal.}
+  \item Si la amplitud de una onda se duplica, ¿qué pasa con la energía que transporta? \resp{Se multiplica por $4$.}
+  \item Un rayo forma $20^\circ$ con la superficie de un espejo. ¿Cuál es el ángulo de reflexión? \resp{$70^\circ$ con la normal.}
+  \item El eco de un cerro vuelve a los $1.6$~s, con el sonido a $343$~m/s. ¿A qué distancia está el cerro? \resp{$274.4$~m.}
+  \item En un material la luz viaja a $2.25\times10^{8}$~m/s. ¿Cuál es su índice? \resp{$3.00 \div 2.25 \approx 1.33$.}
+  \item La luz pasa del aire al vidrio ($1.50$) con $\theta_1 = 45^\circ$. Halle $\theta_2$. \resp{$\operatorname{sen}\theta_2 = 0.71 \div 1.50 \approx 0.47$: $\theta_2 \approx 28^\circ$.}
+  \item Halle el ángulo límite de un material de índice $2.0$ rodeado de aire. \resp{$\operatorname{sen}\theta_c = 0.5$: $30^\circ$.}
+  \item Un rayo sale del vidrio ($1.50$) al aire con $\theta_1 = 35^\circ$. Halle $\theta_2$. \resp{$\operatorname{sen}\theta_2 = 1.50 \cdot 0.57 \approx 0.86$: $\theta_2 \approx 59^\circ$.}
+  \item Un diapasón de $256$~Hz suena en el aire ($343$~m/s) y bajo el agua ($1\,480$~m/s). Halle la longitud de onda en cada medio. \resp{Unos $1.34$~m en el aire y $5.78$~m en el agua.}
+  \item ¿Por qué se forma un arco iris? \resp{La luz del Sol se refracta al entrar a las gotas, se refleja en su fondo y se refracta al salir; como el índice depende del color, los colores se separan (dispersión).}
+  \item Las ondas P de un sismo viajan a $6$~km/s y las S a $3.5$~km/s; las S llegan $10$~s después. ¿A qué distancia fue el sismo? \resp{$84$~km.}
+\end{probs}
+\end{problemas}

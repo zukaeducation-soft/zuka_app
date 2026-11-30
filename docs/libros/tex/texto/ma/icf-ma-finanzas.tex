@@ -1,0 +1,644 @@
+% Capítulo «Dinero y créditos» (mundo icf-ma-finanzas de la app). Libro 1, Matemáticas, capítulo 9.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Dinero y\\créditos}{%
+  \lista{9.1}{Interés simple y compuesto}
+  \lista{9.2}{Cuotas, IVA y descuentos}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \v in {10,20,30}{\draw[zlinea,line width=.3pt] (0,\v)--(76,\v);}
+    \foreach \k in {0,...,6}{%
+      \pgfmathsetmacro{\s}{8+2*\k}\pgfmathsetmacro{\c}{8*1.25^\k}
+      \fill[zverde!25] (\k*12-2.6,0) rectangle (\k*12-.2,\s); \draw[zverde,line width=.4pt] (\k*12-2.6,0) rectangle (\k*12-.2,\s);
+      \fill[zcoral!22] (\k*12+.2,0) rectangle (\k*12+2.6,\c); \draw[zcoral,line width=.4pt] (\k*12+.2,0) rectangle (\k*12+2.6,\c);}
+    \draw[zverde,line width=1pt] plot[domain=0:72,samples=2] (\x,{8+2*\x/12});
+    \draw[zcoral,line width=1pt] plot[smooth,domain=0:72,samples=40] (\x,{8*1.25^(\x/12)});
+    \draw[ztinta,line width=.5pt] (-4,0)--(78,0);
+    \fill[zcoral] (-2,36) rectangle ++(3,2.2); \node[font=\zsf\scriptsize,text=zcoral!85!black,anchor=west] at (2,37.1) {compuesto: multiplica};
+    \fill[zverde] (-2,31) rectangle ++(3,2.2); \node[font=\zsf\scriptsize,text=zverde!80!black,anchor=west] at (2,32.1) {simple: suma};
+    \foreach \k in {0,...,6}{\node[font=\zsf\tiny,text=zgris] at (\k*12,-2.5) {\k};}
+  \end{tikzpicture}}{%
+  Casi todas las decisiones de dinero de una persona pasan por un porcentaje: el interés de un ahorro o de un préstamo, el
+  IVA de una compra, el descuento de una oferta, la cuota de un crédito. Quien entiende cómo se calculan paga menos y elige
+  mejor; quien no, firma lo que le ponen enfrente.
+
+  En la primera sección verás las dos formas de cobrar o ganar intereses: la simple, que suma lo mismo en cada periodo, y la
+  compuesta, en la que el interés también gana interés. Aprenderás a poner la tasa y el tiempo en el mismo periodo, a
+  devolverte desde una cantidad futura hasta la de hoy y a estimar cuánto tarda el dinero en duplicarse. En la segunda verás
+  que todo aumento o descuento es un \emph{multiplicador}: con esa sola idea se quita el IVA, se encadenan descuentos, se
+  comparan ofertas y se arma la tabla de un crédito.
+
+  En el examen estas preguntas vienen con tablas de saldos, recibos y comparaciones entre planes. Casi nunca piden fórmulas
+  de memoria: piden reconocer si algo suma o multiplica, sobre qué cantidad se calcula cada porcentaje y cuál es el paso que
+  alguien hizo mal.}
+
+% =====================================================================
+\seccion{Interés simple y compuesto}
+\begin{entrada}
+\begin{repaso}
+  \item Porcentajes y cambio porcentual (secciones 1.1 y 2.2).
+  \item Cambios seguidos se multiplican: subir un $10\,\%$ dos veces es multiplicar por $1.1^2$ (sección 1.1).
+  \item Potencias: $1.05^3 = 1.05 \cdot 1.05 \cdot 1.05$.
+  \item La función lineal y su pendiente (sección 5.1).
+\end{repaso}
+\introduccion Andrea pidió prestados $\$500\,000$ a un prestamista que cobra el $10\,\%$ mensual, y no pagó nada durante un
+año. Su vecino le dice que ahora debe $\$1\,100\,000$; el prestamista le cobra más de un millón y medio. Los dos usan la misma
+tasa y el mismo tiempo. La diferencia está en una sola palabra que nadie mencionó al firmar: si el interés es simple o
+compuesto (el problema 21 hace las dos cuentas).
+\begin{center}\itshape ¿Por qué la misma tasa puede producir deudas tan distintas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.1 de Matemáticas. En la app mueves los meses hasta que una deuda llega a cierta cifra y llenas tablas de
+ahorro; aquí están las fórmulas, las tasas equivalentes, el valor presente y la regla del 72.}
+
+\tema{Capital, tasa e interés} Quien presta dinero deja de usarlo por un tiempo y corre el riesgo de no recuperarlo. Por eso
+cobra un \textbf{interés}: un pago extra, proporcional a lo prestado.
+
+\begin{definicion}{Capital, tasa, interés y monto}
+El \textbf{capital} $C$ es la cantidad que se presta o se ahorra. La \textbf{tasa de interés} $i$ es el porcentaje del
+capital que se paga por cada \textbf{periodo} (mes, trimestre, año); se escribe como decimal en las cuentas:
+$3\,\% = 0.03$. El \textbf{interés} $I$ es lo que se paga por usar el dinero, y el \textbf{monto} (o valor final) $M$ es el
+capital más los intereses: $M = C + I$.
+\end{definicion}
+
+\begin{ejemplo}{Un mes de préstamo}
+Un almacén presta $\$800\,000$ por un mes al $3\,\%$ mensual. ¿Cuánto interés se paga y cuánto se devuelve?
+
+\solucion El interés es el $3\,\%$ del capital: $I = 0.03 \cdot 800\,000 = 24\,000$. Al final del mes se devuelve
+\[ M = 800\,000 + 24\,000 = 824\,000 = 800\,000 \cdot 1.03 . \]
+La última forma es la más útil: devolver el capital más el $3\,\%$ es multiplicar el capital por $1.03$. \fin
+\end{ejemplo}
+
+\tema{Interés simple} Si el préstamo dura varios periodos, hay dos maneras de cobrar. En la primera, cada periodo se cobra el
+mismo interés, calculado siempre sobre el capital inicial.
+
+\begin{definicion}{Interés simple}
+Con \textbf{interés simple}, cada periodo genera un interés de $C \cdot i$, siempre sobre el capital inicial. En $n$
+periodos,
+\begin{equation}
+  I = C \cdot i \cdot n \qquad\text{y}\qquad M = C\,(1 + i\,n) .
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}{Diez meses de interés simple}
+Se prestan $\$2\,500\,000$ al $1.5\,\%$ mensual simple durante $10$ meses. Halle el interés y el monto.
+
+\solucion Cada mes el interés es $0.015 \cdot 2\,500\,000 = 37\,500$. En diez meses,
+\[ I = \anota{interés de un mes}{37\,500} \cdot 10 = 375\,000 \qquad\text{y}\qquad M = 2\,500\,000 + 375\,000 = 2\,875\,000 . \]
+Con la fórmula (1): $M = 2\,500\,000\,(1 + 0.015 \cdot 10) = 2\,500\,000 \cdot 1.15$, el mismo resultado. \fin
+\end{ejemplo}
+
+Las tres cantidades $C$, $i$ y $n$ están amarradas por la fórmula (1): conociendo el interés y dos de ellas, se despeja la
+tercera.
+
+\begin{ejemplo}{Hallar la tasa o el tiempo}
+(a) ¿Qué tasa mensual simple convierte $\$600\,000$ en $\$690\,000$ en $5$ meses? (b) ¿En cuántos meses $\$1\,200\,000$ al
+$2.5\,\%$ mensual simple producen $\$240\,000$ de interés?
+
+\solucion (a) El interés es $690\,000 - 600\,000 = 90\,000$. De $90\,000 = 600\,000 \cdot i \cdot 5$ sale
+$i = \frac{90\,000}{3\,000\,000} = 0.03$: un $3\,\%$ mensual. (b) Cada mes el interés es $0.025 \cdot 1\,200\,000 = 30\,000$,
+y $240\,000 \div 30\,000 = 8$ meses. \fin
+\end{ejemplo}
+
+\tema{Interés compuesto} En la segunda manera, al terminar cada periodo el interés se suma al capital (se
+\emph{capitaliza}) y el periodo siguiente cobra interés sobre todo lo acumulado. El interés también gana interés.
+
+\begin{definicion}{Interés compuesto}
+Con \textbf{interés compuesto}, cada periodo el saldo se multiplica por $1 + i$. Al cabo de $n$ periodos,
+\begin{equation}
+  M = C\,(1 + i)^n , \qquad\text{y el interés total es}\quad I = M - C .
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}{Tres años al 8\,\% compuesto}
+Se ahorran $\$2\,000\,000$ al $8\,\%$ anual compuesto. Haga la tabla de los tres primeros años y compare con el interés
+simple.
+
+\solucion Cada año el saldo se multiplica por $1.08$:
+\begin{center}\zsf\small
+\begin{tabular}{@{}crrr@{}}\toprule
+Año & Saldo al empezar & Interés del año & Saldo al terminar \\ \midrule
+1 & $2\,000\,000$ & $160\,000$ & $2\,160\,000$ \\
+2 & $2\,160\,000$ & $172\,800$ & $2\,332\,800$ \\
+3 & $2\,332\,800$ & $186\,624$ & $2\,519\,424$ \\ \bottomrule
+\end{tabular}\end{center}
+Con la fórmula (2), $2\,000\,000 \cdot 1.08^3 = 2\,000\,000 \cdot 1.259712 = 2\,519\,424$. El interés total es
+$519\,424$. Con interés simple serían $160\,000$ cada año, $480\,000$ en total: el compuesto da $39\,424$ más, y la
+diferencia crece cada año porque el interés de cada año es mayor que el del anterior. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.095mm]
+  \foreach \v in {100,200,300}{\draw[zlinea,line width=.3pt] (-1,\v)--(37,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-1.2,\v) {\v};}
+  \foreach \k/\s/\c in {0/100/100,1/125/125,2/150/156.25,3/175/195.31,4/200/244.14,5/225/305.18}{%
+    \fill[zverde!25] (\k*7,0) rectangle ++(2.8,\s); \draw[zverde,line width=.35pt] (\k*7,0) rectangle ++(2.8,\s);
+    \fill[zcoral!22] (\k*7+3,0) rectangle ++(2.8,\c); \draw[zcoral,line width=.35pt] (\k*7+3,0) rectangle ++(2.8,\c);
+    \node[font=\zsf\tiny,text=ztinta] at (\k*7+2.9,-22) {\k};}
+  \draw[ztinta,line width=.4pt] (-1,0)--(41,0);
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (0,345) {simple};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (12,345) {compuesto};
+\end{tikzpicture}}{Capital $100$ al $25\,\%$ por periodo. El simple sube $25$ cada vez (una recta); el compuesto, cada vez más.}
+
+\begin{propiedad}{Sumar lo mismo o multiplicar por lo mismo}
+Con interés simple los saldos forman una progresión aritmética: aumentan siempre la misma cantidad, $C \cdot i$, y su gráfica
+es una recta. Con interés compuesto forman una progresión geométrica: se multiplican siempre por el mismo número, $1 + i$, y
+cada aumento es mayor que el anterior. Al terminar el primer periodo los dos dan lo mismo; después, el compuesto da más.
+\end{propiedad}
+
+\noindent La figura 9.1.1 lo muestra con un capital de $100$ al $25\,\%$: el simple llega a $225$ en cinco periodos y el
+compuesto a $100 \cdot 1.25^5 \approx 305$. En una tabla de saldos, basta mirar las diferencias entre renglones: si son
+iguales, el interés es simple; si crecen en la misma proporción, es compuesto.
+
+\tema{La tasa y el tiempo en el mismo periodo} La fórmula exige que $i$ y $n$ hablen del mismo periodo: si la tasa es
+mensual, $n$ se cuenta en meses; si es anual, en años.
+
+\figmargen{\begin{tikzpicture}[x=3.1mm,y=1mm]
+  \foreach \r/\n/\c/\t in {0/12/zazul/12 meses,9/4/zverde/4 trimestres,18/2/zambar/2 semestres}{%
+    \pgfmathsetmacro{\w}{12/\n}
+    \foreach \j in {1,...,\n}{\fill[\c!18] ({(\j-1)*\w+.08},\r) rectangle ({\j*\w-.08},\r+4); \draw[\c,line width=.35pt] ({(\j-1)*\w+.08},\r) rectangle ({\j*\w-.08},\r+4);}
+    \node[font=\zsf\tiny,text=ztinta,anchor=south west] at (0,\r+4.2) {\t};}
+  \node[font=\zsf\tiny,text=zgris] at (6,-2.6) {un año};
+\end{tikzpicture}}{Antes de usar una fórmula, cuente cuántos periodos de la tasa caben en el tiempo.}
+
+\begin{ejemplo}{Ocho meses con tasa anual}
+Se invierten $\$4\,500\,000$ al $9\,\%$ anual simple durante $8$ meses. ¿Cuánto interés producen?
+
+\solucion Ocho meses son $\frac{8}{12} = \frac{2}{3}$ de año, así que
+$I = 4\,500\,000 \cdot 0.09 \cdot \frac{2}{3} = 270\,000$. Otra forma: con interés simple, el $9\,\%$ anual equivale al
+$9 \div 12 = 0.75\,\%$ mensual, y $4\,500\,000 \cdot 0.0075 \cdot 8 = 270\,000$. El error típico es usar $n = 8$ con la tasa
+anual, que daría un interés doce veces mayor. \fin
+\end{ejemplo}
+
+Con interés simple las tasas se pasan de un periodo a otro multiplicando o dividiendo: $2\,\%$ mensual es $24\,\%$ anual.
+Con interés compuesto, no, porque los periodos se encadenan multiplicando.
+
+\begin{definicion}{Tasas equivalentes}
+Dos tasas de interés compuesto con periodos distintos son \textbf{equivalentes} si en el mismo tiempo convierten el mismo
+capital en el mismo monto. Si $i_m$ es mensual e $i_a$ es anual, son equivalentes cuando $(1 + i_m)^{12} = 1 + i_a$. A la
+tasa anual que se obtiene así se le llama \textbf{efectiva anual} (E.\,A.).
+\end{definicion}
+
+\begin{ejemplo}{Del mes al año y del año al semestre}
+(a) Una tarjeta de crédito cobra el $2\,\%$ mensual compuesto. ¿Cuál es la tasa efectiva anual? (b) Una inversión paga el
+$44\,\%$ efectivo anual. ¿Qué tasa semestral compuesta es equivalente?
+
+\solucion (a) En un año el saldo se multiplica por $1.02^{12} \approx 1.2682$. La tasa efectiva anual es cerca del
+$26.82\,\%$, no del $24\,\%$: la diferencia son los intereses de los intereses. (b) En un año hay dos semestres, así que
+$(1 + i_s)^2 = 1.44$ y $1 + i_s = \sqrt{1.44} = 1.2$. La tasa semestral es del $20\,\%$, no del $22\,\%$. Compruebe:
+$1.2 \cdot 1.2 = 1.44$. \fin
+\end{ejemplo}
+
+\tema{Devolverse en el tiempo} A veces se conoce la cantidad que se quiere tener en el futuro y se pregunta cuánto hay que
+poner hoy. Como avanzar un periodo es multiplicar por $1 + i$, devolverse un periodo es dividir.
+
+\begin{definicion}{Valor presente}
+El \textbf{valor presente} de un monto $M$ que se recibirá dentro de $n$ periodos, a una tasa compuesta $i$, es el capital
+que hoy produce ese monto:
+\begin{equation}
+  C = \frac{M}{(1 + i)^n} .
+\end{equation}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt] (0,0)--(36,0);
+  \foreach \x/\t/\v in {2/hoy/{2\,500\,000},18/año 1/{2\,700\,000},34/año 2/{2\,916\,000}}{%
+    \fill[zazul] (\x,0) circle (.8); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-1.2) {\t};
+    \node[font=\zsf\tiny,text=ztinta,anchor=south] at (\x,1.6) {\v};}
+  \draw[zverde,-{Stealth[length=1.3mm]},line width=.5pt] (4,6) to[bend left=30] node[above,font=\zsf\tiny,text=zverde!80!black] {$\times 1.08$} (16,6);
+  \draw[zverde,-{Stealth[length=1.3mm]},line width=.5pt] (20,6) to[bend left=30] node[above,font=\zsf\tiny,text=zverde!80!black] {$\times 1.08$} (32,6);
+  \draw[zcoral,-{Stealth[length=1.3mm]},line width=.5pt] (34,-5.5) to[bend left=18] node[below,font=\zsf\tiny,text=zcoral] {$\div 1.08^2$} (2,-5.5);
+\end{tikzpicture}}{Hacia adelante se multiplica; hacia atrás se divide.}
+
+\begin{ejemplo}{¿Cuánto hay que ahorrar hoy?}
+Una familia quiere tener $\$2\,916\,000$ dentro de dos años para la matrícula de su hija. Un fondo paga el $8\,\%$ anual
+compuesto. ¿Cuánto debe depositar hoy?
+
+\solucion Por (3), con $n = 2$:
+\[ C = \frac{2\,916\,000}{1.08^2} = \frac{2\,916\,000}{1.1664} = 2\,500\,000 . \]
+Compruebe hacia adelante (figura 9.1.3): $2\,500\,000 \cdot 1.08 = 2\,700\,000$ y $2\,700\,000 \cdot 1.08 = 2\,916\,000$.
+Dividir entre $1.16$ (como si el interés fuera simple) daría $2\,513\,793$, un poco más de lo necesario. \fin
+\end{ejemplo}
+
+\tema{¿Cuándo se duplica?} Una pregunta clásica es cuánto tarda un capital en convertirse en el doble. Con interés simple
+basta que el interés acumulado llegue al $100\,\%$, es decir, $i \cdot n = 1$. Con interés compuesto hay que esperar a que
+$(1 + i)^n$ llegue a $2$, y para eso hay un atajo.
+
+\begin{propiedad}{La regla del 72}
+Con una tasa compuesta del $r\,\%$ por periodo, un capital se duplica en aproximadamente $\dfrac{72}{r}$ periodos. La
+aproximación es buena para tasas entre el $2\,\%$ y el $20\,\%$.
+\end{propiedad}
+
+\begin{ejemplo}{Duplicar al 6\,\% anual}
+¿En cuántos años se duplica un capital al $6\,\%$ anual, con interés simple y con interés compuesto?
+
+\solucion \textit{Simple.} Cada año se gana el $6\,\%$ del capital; para llegar al $100\,\%$ hacen falta
+$100 \div 6 \approx 16.7$ años: al terminar el año $16$ se lleva el $96\,\%$ y al terminar el $17$, el $102\,\%$.
+\textit{Compuesto.} La regla del 72 dice $72 \div 6 = 12$ años. Comprobando, $1.06^{11} \approx 1.898$ y
+$1.06^{12} \approx 2.012$: se duplica justo al terminar el año $12$, casi cinco años antes que con el simple. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de interés}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique el capital $C$, la tasa $i$ y el número de periodos $n$, y si el interés es simple o compuesto.
+  \item Ponga la tasa y el tiempo en el mismo periodo (con compuesto, use tasas equivalentes).
+  \item Use (1) si es simple, (2) si es compuesto y se busca el futuro, (3) si se busca el valor de hoy.
+  \item Revise que el resultado tenga sentido: con más de un periodo, el compuesto da más que el simple.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Distinga «el interés del tercer año» (solo lo que se gana ese año) de «el interés en tres años» (lo de los tres años
+    juntos). En el ejemplo 4 son $186\,624$ y $519\,424$.
+  \item En Colombia los bancos informan sus tasas como efectivas anuales (E.\,A.) y las tarjetas de crédito, además, como
+    tasa mensual. Para comparar dos créditos hay que llevarlos al mismo periodo.
+  \item En plazos más cortos que un periodo el interés simple da un poco más que el compuesto: medio año al $20\,\%$ anual da
+    $10\,\%$ simple y $\sqrt{1.2} - 1 \approx 9.5\,\%$ compuesto.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Se invierten $\$3\,000\,000$ al $7\,\%$ anual compuesto durante $5$ años. ¿Cuál expresión da el saldo al final?
+\par\vspace{2mm}
+\opc{A}{$3\,000\,000 \cdot 1.07^5$}
+\opc{B}{$3\,000\,000\,(1 + 5 \cdot 0.07)$}
+\opc{C}{$3\,000\,000 \cdot 0.07^5$}
+\opc{D}{$3\,000\,000 \cdot 1.07 \cdot 5$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Cada año el saldo se multiplica por $1.07$; en cinco años, por $1.07^5$.}
+\trampa{zcoral}{\textbf{B} es la fórmula del interés simple: suma cinco veces el $7\,\%$ del capital inicial.}
+\trampa{zcoral}{\textbf{C} multiplica por la tasa sola, sin el $1$ que representa el capital: da casi cero.}
+\trampa{zcoral}{\textbf{D} multiplica por $5$ en lugar de elevar a la $5$: daría más de cinco veces el capital.}
+\end{asiexamen}
+
+\Needspace{70mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 el interés es simple.}
+\begin{probs}
+  \item Halle el interés y el monto de $\$900\,000$ al $2\,\%$ mensual durante $7$ meses. \res{$I = 126\,000$; $M = 1\,026\,000$.}
+  \item Halle el interés y el monto de $\$3\,200\,000$ al $12\,\%$ anual durante $3$ años. \res{$I = 1\,152\,000$; $M = 4\,352\,000$.}
+  \item Halle el interés de $\$750\,000$ al $1.2\,\%$ mensual durante un año. \res{$750\,000 \cdot 0.012 \cdot 12 = 108\,000$.}
+  \item Halle el monto de $\$5\,000\,000$ al $6\,\%$ semestral durante $2.5$ años. \res{Son $5$ semestres: $5\,000\,000 \cdot 1.30 = 6\,500\,000$.}
+  \item ¿Qué tasa mensual convierte $\$450\,000$ en $\$504\,000$ en $4$ meses? \res{$54\,000 = 450\,000 \cdot i \cdot 4$: $i = 3\,\%$ mensual.}
+  \item ¿En cuántos meses $\$2\,000\,000$ al $1.5\,\%$ mensual producen $\$360\,000$ de interés? \res{$30\,000$ por mes: $12$ meses.}
+\end{probs}
+\grupo{En los problemas 7 a 12 el interés es compuesto.}
+\begin{probs}
+  \item Halle el monto y el interés de $\$1\,500\,000$ al $6\,\%$ anual durante $2$ años. \res{$1\,500\,000 \cdot 1.1236 = 1\,685\,400$; interés $185\,400$.}
+  \item Halle el monto de $\$4\,000\,000$ al $5\,\%$ semestral durante $3$ semestres. \res{$4\,000\,000 \cdot 1.157625 = 4\,630\,500$.}
+  \item Halle el monto de $\$250\,000$ al $3\,\%$ mensual durante $2$ meses. \res{$250\,000 \cdot 1.0609 = 265\,225$.}
+  \item Se ahorran $\$10\,000\,000$ al $4\,\%$ anual. Halle los saldos al final de los años $1$, $2$ y $3$. \res{$10\,400\,000$; $10\,816\,000$; $11\,248\,640$.}
+  \item Con $\$5\,000\,000$ al $12\,\%$ anual, ¿cuánto interés se gana durante el tercer año? \res{Al final del año 2 hay $5\,000\,000 \cdot 1.2544 = 6\,272\,000$; el interés del año 3 es $0.12 \cdot 6\,272\,000 = 752\,640$.}
+  \item Con $\$2\,000\,000$ al $15\,\%$ anual durante $3$ años, ¿cuánto más da el compuesto que el simple? \res{$3\,041\,750 - 2\,900\,000 = 141\,750$.}
+\end{probs}
+\grupo{En los problemas 13 a 16 convierta la tasa.}
+\begin{probs}
+  \item $1.5\,\%$ mensual simple, a tasa anual simple. \res{$18\,\%$ anual.}
+  \item $30\,\%$ anual simple, a tasa trimestral simple. \res{$7.5\,\%$ trimestral.}
+  \item $3\,\%$ mensual compuesto, a tasa efectiva anual. \res{$1.03^{12} \approx 1.4258$: cerca del $42.58\,\%$.}
+  \item $21\,\%$ efectivo anual, a tasa semestral compuesta. \res{$\sqrt{1.21} = 1.1$: $10\,\%$ semestral.}
+\end{probs}
+\grupo{En los problemas 17 a 20 use el valor presente o la duplicación.}
+\begin{probs}
+  \item ¿Cuánto hay que depositar hoy al $10\,\%$ anual compuesto para tener $\$3\,630\,000$ en $2$ años? \res{$3\,630\,000 \div 1.21 = 3\,000\,000$.}
+  \item ¿Cuánto hay que depositar hoy al $5\,\%$ semestral compuesto para tener $\$2\,205\,000$ en un año? \res{$2\,205\,000 \div 1.1025 = 2\,000\,000$.}
+  \item Use la regla del 72 para estimar en cuántos años se duplica un capital al $9\,\%$ anual compuesto. Compruebe. \res{$72 \div 9 = 8$ años; $1.09^8 \approx 1.99$.}
+  \item ¿En cuántos años se duplica un capital al $8\,\%$ anual simple? \res{$100 \div 8 = 12.5$ años.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Resuelva el problema de Andrea en la introducción: $\$500\,000$ al $10\,\%$ mensual durante $12$ meses, con interés
+    simple y con compuesto. \res{Simple: $500\,000 \cdot 2.2 = 1\,100\,000$. Compuesto: $500\,000 \cdot 1.1^{12} \approx 1\,569\,214$.}
+  \item Una tarjeta cobra el $2.2\,\%$ mensual compuesto. Si una deuda de $\$1\,000\,000$ no se paga en $3$ meses, ¿cuánto
+    se debe? \res{$1\,000\,000 \cdot 1.022^3 \approx 1\,067\,463$.}
+  \item El banco A paga el $9\,\%$ anual simple y el B el $8.5\,\%$ anual compuesto. ¿Cuál conviene para ahorrar
+    $\$10\,000\,000$ durante $3$ años? \res{El B: $10\,000\,000 \cdot 1.085^3 \approx 12\,772\,891$, frente a $12\,700\,000$ en el A.}
+  \item ¿A qué tasa anual simple una deuda se triplica en $10$ años? \res{El interés debe ser el $200\,\%$: $200 \div 10 = 20\,\%$ anual.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Se ahorran $\$600\,000$ al $2\,\%$ mensual compuesto. El saldo a los $6$ meses es
+    \abcd{$600\,000 \cdot 1.02^6$}{$600\,000 \cdot 1.12$}{$600\,000 \cdot 1.02 \cdot 6$}{$600\,000 + 0.02^6$}
+    \res{A. Cada mes se multiplica por $1.02$. B sería interés simple.}
+  \item Una tabla muestra los saldos, en miles, $200$, $230$, $260$ y $290$ al final de los años $0$ a $3$. Corresponden a
+    \abcd{interés simple del $15\,\%$}{interés compuesto del $15\,\%$}{interés simple del $30\,\%$}{interés compuesto del $30\,\%$}
+    \res{A. Sube $30$ cada año, que es el $15\,\%$ de $200$.}
+  \item Se prestan $\$1\,200\,000$ al $1\,\%$ mensual simple durante $2$ años. El interés total es
+    \abcd{$\$24\,000$}{$\$288\,000$}{$\$12\,000$}{$\$144\,000$}
+    \res{B. Dos años son $24$ meses: $1\,200\,000 \cdot 0.01 \cdot 24 = 288\,000$.}
+  \item Un capital está al $20\,\%$ anual compuesto. Frente al interés del primer año, el del segundo es
+    \abcd{igual}{un $20\,\%$ mayor}{el doble}{un $20\,\%$ menor}
+    \res{B. Se calcula sobre $1.2C$: $0.2 \cdot 1.2C = 1.2 \cdot (0.2C)$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique por qué, con interés compuesto, el interés de cada periodo es mayor que el del anterior. \res{Porque se
+    calcula sobre un saldo que ya incluye los intereses anteriores, y ese saldo crece cada periodo.}
+  \item ¿Puede una deuda con interés compuesto crecer más despacio que una con interés simple a la misma tasa? \res{Sí, pero
+    solo en plazos menores que un periodo; desde el primer periodo completo el compuesto da igual o más.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Cuotas, IVA y descuentos}
+\begin{entrada}
+\begin{repaso}
+  \item Cambio porcentual y cambios seguidos (sección 1.1).
+  \item Porcentajes y regla de tres (secciones 2.2 y 2.3).
+  \item Interés de un periodo (sección 9.1).
+\end{repaso}
+\introduccion Un almacén vende un portátil en $\$1\,785\,000$, «IVA incluido». Un cliente, que lo compra para su empresa,
+pide la factura con el precio sin IVA. El vendedor resta el $19\,\%$ de $1\,785\,000$ y escribe $\$1\,445\,850$. El cliente
+dice que la cuenta está mal y que el precio sin IVA es $\$1\,500\,000$. Los dos usan el mismo $19\,\%$. ¿Quién tiene razón?
+Esta sección muestra que todos los porcentajes de una compra ---impuestos, descuentos, recargos, intereses--- se manejan con
+una sola idea.
+\begin{center}\itshape ¿Sobre qué cantidad se calcula cada porcentaje?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.2 de Matemáticas. En la app mueves el precio hasta quitar el IVA, llenas recibos y tablas de cuotas; aquí
+están los multiplicadores, las ofertas, la tabla de un crédito y cómo comparar contado con plazos.}
+
+\tema{El multiplicador} Un aumento agrega un pedazo del precio y un descuento lo quita. En los dos casos el resultado es el
+precio multiplicado por un número fijo.
+
+\begin{definicion}{Multiplicador}
+Un \textbf{aumento} del $a\,\%$ multiplica una cantidad por $1 + \dfrac{a}{100}$, y un \textbf{descuento} del $d\,\%$ la
+multiplica por $1 - \dfrac{d}{100}$. Ese número es el \textbf{multiplicador} del cambio: mayor que $1$ si aumenta, menor que
+$1$ si disminuye.
+\end{definicion}
+
+\begin{ejemplo}{Precios con multiplicador}
+(a) Escriba el multiplicador de un descuento del $35\,\%$, de un aumento del $6\,\%$, de un aumento del $150\,\%$ y de un
+descuento del $2.5\,\%$. (b) Una chaqueta de $\$240\,000$ tiene $35\,\%$ de descuento. ¿Cuánto se paga? (c) Por otra chaqueta
+con el mismo descuento se pagaron $\$117\,000$. ¿Cuánto valía?
+
+\solucion (a) $0.65$, $1.06$, $2.5$ y $0.975$. (b) $240\,000 \cdot 0.65 = 156\,000$. (c) Si $P \cdot 0.65 = 117\,000$,
+entonces $P = 117\,000 \div 0.65 = 180\,000$. Restarle o sumarle el $35\,\%$ a los $117\,000$ no sirve: el descuento se
+calculó sobre el precio de antes, que es justo el que no se conoce. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Para deshacer se divide}
+Si un cambio multiplica una cantidad por $m$, la cantidad de antes se recupera \emph{dividiendo} entre $m$. Deshacer un
+aumento del $a\,\%$ no es restar el $a\,\%$ del valor nuevo.
+\end{propiedad}
+
+\tema{El IVA} El impuesto al valor agregado se cobra sobre el precio de venta de casi todos los bienes y servicios. En
+Colombia la tarifa general es del $19\,\%$; algunos productos tienen tarifa del $5\,\%$ y otros no pagan IVA. En este libro se
+usa el $19\,\%$ salvo que se diga otra cosa.
+
+\begin{definicion}{IVA}
+El \textbf{IVA} se calcula sobre el \textbf{precio base} (sin IVA). Con una tarifa del $19\,\%$,
+\begin{equation}
+  \text{precio con IVA} = 1.19 \cdot \text{base} , \qquad \text{base} = \frac{\text{precio con IVA}}{1.19} ,
+\end{equation}
+y el IVA incluido en un precio es la diferencia entre el precio con IVA y la base.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!10,line width=.5pt,minimum width=14mm,minimum height=7mm,font=\zsf\tiny,align=center,text=ztinta] (b) at (0,0) {base\\$1\,500\,000$};
+  \node[draw=zcoral,fill=zcoral!10,line width=.5pt,minimum width=14mm,minimum height=7mm,font=\zsf\tiny,align=center,text=ztinta] (p) at (24,0) {con IVA\\$1\,785\,000$};
+  \draw[zverde,-{Stealth[length=1.4mm]},line width=.6pt] (b.north) to[bend left=35] node[above,font=\zsf\tiny,text=zverde!80!black] {$\times 1.19$} (p.north);
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.6pt] (p.south) to[bend left=35] node[below,font=\zsf\tiny,text=zcoral] {$\div 1.19$} (b.south);
+\end{tikzpicture}}{El IVA se va multiplicando y se quita dividiendo entre el mismo número.}
+
+\begin{ejemplo}{¿Quién tiene razón con el portátil?}
+Resuelva la discusión de la introducción.
+
+\solucion Por (1), la base es $1\,785\,000 \div 1.19 = 1\,500\,000$ (figura 9.2.1): tiene razón el cliente. Comprobación:
+el IVA de $1\,500\,000$ es $0.19 \cdot 1\,500\,000 = 285\,000$, y $1\,500\,000 + 285\,000 = 1\,785\,000$. El vendedor calculó el
+$19\,\%$ de $1\,785\,000$, un precio que ya traía el impuesto, y por eso quitó $339\,150$ en lugar de $285\,000$. \fin
+\end{ejemplo}
+
+\tema{Porcentajes seguidos} Cuando hay dos o más cambios, cada uno se aplica sobre lo que dejó el anterior.
+
+\begin{propiedad}{Los multiplicadores se multiplican}
+Varios aumentos y descuentos seguidos equivalen a un solo cambio cuyo multiplicador es el producto de los multiplicadores.
+Como el producto no depende del orden, \textbf{el orden de los cambios no altera el resultado}. El descuento único equivalente
+es $1$ menos el producto.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\h/\t/\c in {0/30/{$100\,\%$}/zazul,13/21/{$70\,\%$}/zazul,26/16.8/{$56\,\%$}/zverde}{%
+    \fill[\c!20] (\x,0) rectangle ++(9,\h); \draw[\c,line width=.45pt] (\x,0) rectangle ++(9,\h);
+    \node[font=\zsf\tiny,text=ztinta,anchor=south] at (\x+4.5,\h) {\t};}
+  \draw[ztinta,line width=.4pt] (-1,0)--(36,0);
+  \node[font=\zsf\tiny,text=zcoral] at (11,-3) {$\times 0.7$}; \node[font=\zsf\tiny,text=zcoral] at (24,-3) {$\times 0.8$};
+\end{tikzpicture}}{El segundo descuento se aplica sobre lo que quedó: queda el $56\,\%$, no el $50\,\%$.}
+
+\begin{ejemplo}{Treinta y veinte no son cincuenta}
+Un almacén descuenta el $30\,\%$ y, en caja, otro $20\,\%$ sobre lo que queda. ¿Qué descuento único equivale a los dos?
+
+\solucion Queda $0.7 \cdot 0.8 = 0.56$ del precio (figura 9.2.2): se paga el $56\,\%$ y el descuento es del $44\,\%$. No es del
+$50\,\%$, porque el $20\,\%$ se calcula sobre el $70\,\%$ que quedaba, no sobre el precio inicial. Si en caja se hiciera
+primero el $20\,\%$ y luego el $30\,\%$, el resultado sería el mismo: $0.8 \cdot 0.7 = 0.56$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Descuento e IVA en la misma compra}
+Una nevera tiene precio base de $\$2\,400\,000$, un descuento del $15\,\%$ y el IVA del $19\,\%$. ¿Cuánto se paga? ¿Cambia el
+resultado si el IVA se calcula antes del descuento?
+
+\solucion Con el descuento primero: $2\,400\,000 \cdot 0.85 = 2\,040\,000$ y $2\,040\,000 \cdot 1.19 = 2\,427\,600$. Con el
+IVA primero: $2\,400\,000 \cdot 1.19 = 2\,856\,000$ y $2\,856\,000 \cdot 0.85 = 2\,427\,600$. Es lo mismo, porque en los dos
+casos se multiplica por $0.85 \cdot 1.19 = 1.0115$. Lo que sí está mal es sumar y restar los porcentajes, $19 - 15 = 4\,\%$,
+que daría $2\,496\,000$. \fin
+\end{ejemplo}
+
+\tema{Comparar ofertas} Las ofertas vienen con muchas formas: «lleve $4$, pague $3$», «segunda unidad con descuento»,
+porcentajes. Para compararlas se calcula lo que cuesta \emph{cada unidad} o el porcentaje que de verdad se paga.
+
+\begin{ejemplo}{Tres ofertas de yogur}
+Un yogur cuesta $\$3\,600$. ¿Cuál oferta deja más barata cada unidad? A: «lleve $4$, pague $3$». B: $30\,\%$ de descuento.
+C: «la segunda unidad con $70\,\%$ de descuento».
+
+\solucion A: $3 \cdot 3\,600 = 10\,800$ por cuatro yogures, $2\,700$ cada uno ($25\,\%$ de descuento). B:
+$3\,600 \cdot 0.7 = 2\,520$. C: dos yogures cuestan $3\,600 + 0.3 \cdot 3\,600 = 4\,680$, es decir, $2\,340$ cada uno, un
+$35\,\%$ de descuento. La mejor es la C, aunque su «$70\,\%$» se aplique a una sola unidad. (Las ofertas A y C obligan a llevar
+varias unidades; si solo se necesita una, la B es la única que sirve.) \fin
+\end{ejemplo}
+
+\tema{Créditos y cuotas} Cuando se paga una deuda por partes, cada cuota cumple dos funciones: paga el interés del periodo y
+abona a la deuda.
+
+\begin{definicion}{Cuota, interés y abono}
+En un crédito con interés sobre el saldo, cada \textbf{cuota} se divide en dos partes: el \textbf{interés} del periodo,
+calculado sobre lo que se debe, y el \textbf{abono} a capital, que es el resto:
+\[ \text{cuota} = \text{interés} + \text{abono}, \qquad \text{saldo nuevo} = \text{saldo} - \text{abono} . \]
+Solo el abono baja la deuda.
+\end{definicion}
+
+\begin{ejemplo}{Abono fijo}
+Se piden $\$3\,000\,000$ al $1.5\,\%$ mensual sobre el saldo. Cada mes se abonan $\$1\,000\,000$ más el interés. Haga la tabla
+del crédito.
+
+\solucion Cada mes el interés es el $1.5\,\%$ de lo que se debe al empezar el mes:
+\begin{center}\zsf\small
+\begin{tabular}{@{}crrrr@{}}\toprule
+Mes & Saldo & Interés & Abono & Cuota \\ \midrule
+1 & $3\,000\,000$ & $45\,000$ & $1\,000\,000$ & $1\,045\,000$ \\
+2 & $2\,000\,000$ & $30\,000$ & $1\,000\,000$ & $1\,030\,000$ \\
+3 & $1\,000\,000$ & $15\,000$ & $1\,000\,000$ & $1\,015\,000$ \\ \bottomrule
+\end{tabular}\end{center}
+La deuda queda en cero y en total se pagan $90\,000$ de intereses. Como el saldo baja, el interés baja, y con él la cuota
+(figura 9.2.3). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.009mm]
+  \foreach \k/\s/\t in {0/3000/45,1/2000/30,2/1000/15}{%
+    \fill[zazul!18] (\k*12,0) rectangle ++(8,\s); \draw[zazul,line width=.4pt] (\k*12,0) rectangle ++(8,\s);
+    \node[font=\zsf\tiny,text=zcoral,anchor=south] at (\k*12+4,\s) {int. \t\,000};
+    \pgfmathtruncatemacro{\m}{\k+1}\node[font=\zsf\tiny,text=zgris] at (\k*12+4,-260) {mes \m};}
+  \draw[ztinta,line width=.4pt] (-1,0)--(33,0);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (25,2400) {saldo en miles};
+\end{tikzpicture}}{El saldo baja un millón cada mes y el interés, que es el $1.5\,\%$ del saldo, baja con él.}
+
+En muchos créditos la cuota es la misma todos los meses (cuota fija). Entonces lo que cambia es el reparto: al principio la
+mayor parte de la cuota es interés y al final casi toda es abono.
+
+\begin{ejemplo}{Dos cuotas iguales}
+Un préstamo de $\$2\,020\,000$ al $2\,\%$ mensual se paga con dos cuotas iguales de $\$1\,040\,400$. Compruebe que la deuda
+queda saldada y halle el interés total.
+
+\solucion \textit{Mes 1.} Interés: $0.02 \cdot 2\,020\,000 = 40\,400$. Abono: $1\,040\,400 - 40\,400 = 1\,000\,000$. Saldo:
+$1\,020\,000$. \textit{Mes 2.} Interés: $0.02 \cdot 1\,020\,000 = 20\,400$. Abono: $1\,040\,400 - 20\,400 = 1\,020\,000$,
+justo lo que se debía. Se pagan $2 \cdot 1\,040\,400 = 2\,080\,800$, así que los intereses suman $60\,800$
+$(= 40\,400 + 20\,400)$. \fin
+\end{ejemplo}
+
+\tema{Contado o a plazos} Para comparar formas de pago se suma \emph{todo} lo que se paga en cada una. La cuota baja no dice
+nada si no se sabe cuántas cuotas son.
+
+\begin{ejemplo}{La lavadora}
+Una lavadora cuesta $\$2\,600\,000$; de contado tiene $5\,\%$ de descuento. A plazos se pide una cuota inicial de
+$\$300\,000$ y $12$ cuotas de $\$210\,000$. ¿Cuánto más se paga a plazos? ¿Qué porcentaje del precio de contado es ese
+sobrecosto?
+
+\solucion De contado: $2\,600\,000 \cdot 0.95 = 2\,470\,000$. A plazos: $300\,000 + 12 \cdot 210\,000 = 2\,820\,000$. A plazos
+se pagan $350\,000$ más, que son $\frac{350\,000}{2\,470\,000} \approx 14.2\,\%$ del precio de contado. Ese es el costo de no
+pagar todo hoy. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo calcular un precio con varios porcentajes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba el multiplicador de cada cambio: $1 + \frac{a}{100}$ o $1 - \frac{d}{100}$.
+  \item Multiplique el precio por todos (el orden no importa).
+  \item Si se conoce el precio final y se busca el de antes, divida entre el producto de los multiplicadores.
+  \item Para el porcentaje único equivalente, compare el producto con $1$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Subir un $a\,\%$ y luego bajar el mismo $a\,\%$ siempre deja la cantidad más abajo:
+    $(1 + a)(1 - a) = 1 - a^2 < 1$. Con el $15\,\%$ queda el $97.75\,\%$.
+  \item Un descuento nunca pasa del $100\,\%$, pero un aumento sí: el multiplicador de un aumento del $150\,\%$ es $2.5$.
+  \item En un crédito, la cuota más pequeña no es la más barata. Lo que se compara es el total pagado y, mejor aún, la tasa
+    efectiva de cada opción.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Se deben $\$1\,500\,000$ al $3\,\%$ mensual sobre el saldo. Al final del mes se paga una cuota de $\$300\,000$. ¿Cuánto se
+queda debiendo?
+\par\vspace{2mm}
+\opc{A}{$\$1\,245\,000$}\quad\opc{B}{$\$1\,200\,000$}\quad\opc{C}{$\$1\,155\,000$}\quad\opc{D}{$\$1\,236\,000$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El interés es $0.03 \cdot 1\,500\,000 = 45\,000$; de la cuota, $255\,000$ son abono y
+  $1\,500\,000 - 255\,000 = 1\,245\,000$.}
+\trampa{zcoral}{\textbf{B} resta toda la cuota, como si no hubiera interés.}
+\trampa{zcoral}{\textbf{C} resta la cuota y además el interés: lo cuenta dos veces.}
+\trampa{zcoral}{\textbf{D} resta la cuota primero y cobra el interés después, sobre $1\,200\,000$; pero el interés del mes se
+  causa sobre lo que se debía durante el mes.}
+\end{asiexamen}
+
+\Needspace{70mm}
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use multiplicadores.}
+\begin{probs}
+  \item Escriba el multiplicador de un descuento del $12\,\%$. \res{$0.88$.}
+  \item Escriba el multiplicador de un aumento del $4.5\,\%$. \res{$1.045$.}
+  \item Un artículo de $\$85\,000$ tiene $40\,\%$ de descuento. ¿Cuánto se paga? \res{$85\,000 \cdot 0.6 = 51\,000$.}
+  \item Un salario de $\$1\,600\,000$ aumenta un $9.5\,\%$. ¿Cuál es el nuevo salario? \res{$1\,752\,000$.}
+  \item Con $15\,\%$ de descuento se pagaron $\$68\,000$. ¿Cuál era el precio? \res{$68\,000 \div 0.85 = 80\,000$.}
+  \item Después de un aumento del $8\,\%$ un producto vale $\$54\,000$. ¿Cuánto valía antes? \res{$54\,000 \div 1.08 = 50\,000$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 el IVA es del $19\,\%$, salvo que se diga otra cosa.}
+\begin{probs}
+  \item Un servicio tiene base de $\$420\,000$. ¿Cuánto cuesta con IVA? \res{$499\,800$.}
+  \item Un producto cuesta $\$95\,200$ con IVA. ¿Cuál es la base? \res{$95\,200 \div 1.19 = 80\,000$.}
+  \item ¿Cuánto IVA va incluido en un precio de $\$1\,547\,000$? \res{La base es $1\,300\,000$; el IVA, $247\,000$.}
+  \item Un producto con IVA del $5\,\%$ cuesta $\$63\,000$. ¿Cuál es la base? \res{$63\,000 \div 1.05 = 60\,000$.}
+  \item Se compran dos camisas de $\$45\,000$ y un pantalón de $\$130\,000$, precios base. ¿Cuánto se paga con IVA? \res{Base $220\,000$; con IVA, $261\,800$.}
+  \item Para hallar la base de un precio de $\$714\,000$ alguien le quitó el $19\,\%$. ¿Qué obtuvo y en cuánto se equivocó? \res{Obtuvo $578\,340$; la base es $600\,000$; se equivocó en $21\,660$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 los cambios se hacen uno después del otro.}
+\begin{probs}
+  \item ¿Qué descuento único equivale a uno del $25\,\%$ seguido de uno del $10\,\%$? \res{$0.75 \cdot 0.9 = 0.675$: $32.5\,\%$.}
+  \item ¿Y a dos descuentos seguidos del $40\,\%$? \res{$0.6 \cdot 0.6 = 0.36$: $64\,\%$.}
+  \item Un precio sube un $50\,\%$ y luego baja un $50\,\%$. ¿Cómo queda respecto al inicial? \res{$1.5 \cdot 0.5 = 0.75$: un $25\,\%$ más bajo.}
+  \item Una base de $\$600\,000$ tiene $15\,\%$ de descuento y luego IVA. ¿Cuánto se paga? \res{$600\,000 \cdot 0.85 \cdot 1.19 = 606\,900$.}
+  \item ¿Qué descuento único equivale a tres descuentos seguidos del $10\,\%$? \res{$0.9^3 = 0.729$: $27.1\,\%$.}
+  \item Con un descuento del $20\,\%$ y otro del $5\,\%$ se pagaron $\$152\,000$. ¿Cuál era el precio? \res{$152\,000 \div 0.76 = 200\,000$.}
+\end{probs}
+\grupo{En los problemas 19 a 22 el interés es mensual, sobre el saldo.}
+\begin{probs}
+  \item Se deben $\$800\,000$ al $2.5\,\%$ y se paga una cuota de $\$150\,000$. Halle el interés, el abono y el saldo nuevo. \res{Interés $20\,000$; abono $130\,000$; saldo $670\,000$.}
+  \item Un préstamo de $\$1\,200\,000$ al $1\,\%$ se paga con abonos de $\$400\,000$ más el interés. Halle las tres cuotas y el interés total. \res{$412\,000$, $408\,000$ y $404\,000$; interés $24\,000$.}
+  \item Un celular cuesta $\$1\,150\,000$ de contado; a plazos, $\$250\,000$ de inicial y $8$ cuotas de $\$135\,000$. ¿Cuánto más se paga a plazos? \res{$1\,330\,000 - 1\,150\,000 = 180\,000$.}
+  \item Compruebe que dos cuotas de $\$1\,081\,600$ pagan un préstamo de $\$2\,040\,000$ al $4\,\%$ y halle el interés total. \res{Mes 1: interés $81\,600$, saldo $1\,040\,000$; mes 2: interés $41\,600$, abono $1\,040\,000$. Interés total $123\,200$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item El «cuatro por mil» es un impuesto de $\$4$ por cada $\$1\,000$ que se retiran de una cuenta. (a) ¿Cuánto se paga al
+    retirar $\$2\,500\,000$? (b) Si en la cuenta hay $\$3\,012\,000$ y se quiere retirar todo lo posible pagando el impuesto,
+    ¿cuánto se retira? \res{(a) $10\,000$. (b) $3\,012\,000 \div 1.004 = 3\,000\,000$.}
+  \item En un restaurante la cuenta con una propina voluntaria del $10\,\%$ fue de $\$99\,000$. ¿Cuánto fue el consumo? \res{$99\,000 \div 1.1 = 90\,000$.}
+  \item Un pantalón de $\$150\,000$ tiene en la tienda A $30\,\%$ de descuento y en la B $20\,\%$ y luego $15\,\%$. ¿Dónde sale
+    más barato? \res{En la B: $102\,000$ frente a $105\,000$ ($0.8 \cdot 0.85 = 0.68$).}
+  \item Un comerciante sube sus precios un $25\,\%$ y luego anuncia «$40\,\%$ de descuento». ¿Cómo quedan los precios frente a
+    los originales? \res{$1.25 \cdot 0.6 = 0.75$: un $25\,\%$ más bajos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Un televisor cuesta $\$892\,500$ con IVA del $19\,\%$ incluido. Su precio sin IVA es
+    \abcd{$\$750\,000$}{$\$722\,925$}{$\$873\,500$}{$\$1\,062\,075$}
+    \res{A. $892\,500 \div 1.19 = 750\,000$. B quita el $19\,\%$ del precio con IVA.}
+  \item Dos descuentos seguidos del $15\,\%$ y del $25\,\%$ equivalen a uno del
+    \abcd{$40\,\%$}{$36.25\,\%$}{$37.5\,\%$}{$63.75\,\%$}
+    \res{B. $0.85 \cdot 0.75 = 0.6375$.}
+  \item Se deben $\$2\,000\,000$ al $1.5\,\%$ mensual y se paga una cuota de $\$230\,000$. Se queda debiendo
+    \abcd{$\$1\,800\,000$}{$\$1\,770\,000$}{$\$1\,740\,000$}{$\$1\,796\,550$}
+    \res{A. Interés $30\,000$, abono $200\,000$.}
+  \item Un pantalón de $\$120\,000$ tiene $30\,\%$ de descuento y paga IVA del $19\,\%$. Es correcto afirmar que
+    \abcd{se paga más si el IVA se calcula primero}{el precio es el mismo en cualquier orden}{se paga más si el descuento va primero}{el precio final es $\$106\,800$}
+    \res{B. En los dos órdenes se multiplica por $0.7 \cdot 1.19$: $99\,960$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué para quitar el IVA se divide entre $1.19$ y no se resta el $19\,\%$? \res{Porque el $19\,\%$ se calculó sobre la
+    base, que es más pequeña que el precio con IVA; el $19\,\%$ del precio con IVA es más que el impuesto.}
+  \item Demuestre que un aumento del $a\,\%$ seguido de un descuento del $a\,\%$ deja el precio más bajo que al principio. \res{Con
+    $r = \frac{a}{100}$, el multiplicador es $(1 + r)(1 - r) = 1 - r^2$, que es menor que $1$ si $r > 0$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle el interés simple de $\$1\,800\,000$ al $1.5\,\%$ mensual durante $9$ meses. \resp{$243\,000$.}
+  \item Halle el monto de $\$5\,000\,000$ al $6\,\%$ anual compuesto durante $2$ años. \resp{$5\,000\,000 \cdot 1.1236 = 5\,618\,000$.}
+  \item Con $\$3\,000\,000$ al $10\,\%$ anual compuesto, ¿cuánto interés se gana en el segundo año? \resp{$0.1 \cdot 3\,300\,000 = 330\,000$.}
+  \item ¿Qué tasa mensual simple convierte $\$800\,000$ en $\$896\,000$ en $6$ meses? \resp{$96\,000 = 800\,000 \cdot i \cdot 6$: $2\,\%$.}
+  \item ¿Qué porcentaje del capital es el interés del $4\,\%$ trimestral simple en $2$ años? \resp{$8$ trimestres: $32\,\%$.}
+  \item ¿Cuánto hay que depositar hoy al $20\,\%$ anual compuesto para tener $\$4\,320\,000$ en $2$ años? \resp{$4\,320\,000 \div 1.44 = 3\,000\,000$.}
+  \item Estime con la regla del 72 en cuánto tiempo se duplica un capital al $12\,\%$ anual compuesto. \resp{Unos $6$ años ($1.12^6 \approx 1.97$; se pasa del doble en el año $7$).}
+  \item Una base de $\$350\,000$ paga IVA del $19\,\%$. ¿Cuánto se paga? \resp{$416\,500$.}
+  \item Un precio con IVA es de $\$178\,500$. ¿Cuál es la base? \resp{$150\,000$.}
+  \item ¿Qué descuento único equivale a uno del $20\,\%$ seguido de uno del $30\,\%$? \resp{$0.8 \cdot 0.7 = 0.56$: $44\,\%$.}
+  \item Con $25\,\%$ de descuento se pagaron $\$93\,000$. ¿Cuál era el precio? \resp{$93\,000 \div 0.75 = 124\,000$.}
+  \item Se deben $\$1\,000\,000$ al $2\,\%$ mensual y se paga una cuota de $\$120\,000$. ¿Cuánto se queda debiendo? \resp{Interés $20\,000$, abono $100\,000$: $900\,000$.}
+  \item Un precio sube un $10\,\%$ y luego baja un $10\,\%$. ¿Cómo queda? \resp{$1.1 \cdot 0.9 = 0.99$: un $1\,\%$ más bajo.}
+  \item Con $\$4\,000\,000$ al $5\,\%$ anual durante $2$ años, ¿cuánto más da el compuesto que el simple? \resp{$4\,410\,000 - 4\,400\,000 = 10\,000$.}
+  \item Un equipo cuesta $\$1\,100\,000$ de contado o $12$ cuotas de $\$105\,000$. ¿Cuánto más se paga a plazos y qué
+    porcentaje del contado es? \resp{$1\,260\,000 - 1\,100\,000 = 160\,000$, cerca del $14.5\,\%$ ($160 \div 1\,100 \approx 0.145$).}
+\end{probs}
+\end{problemas}

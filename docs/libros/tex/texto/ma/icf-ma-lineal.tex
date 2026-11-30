@@ -1,0 +1,866 @@
+% Capítulo «Funciones lineales» (mundo icf-ma-lineal de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Funciones\\lineales}{%
+  \lista{5.1}{Pendiente como razón de cambio}
+  \lista{5.2}{De la situación a la ecuación}
+  \lista{5.3}{Comparar planes}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \v in {10,20,30}{\draw[zlinea,line width=.3pt] (0,\v)--(82,\v);}
+    \foreach \v in {20,40,60}{\draw[zlinea,line width=.3pt] (\v,0)--(\v,40);}
+    \draw[ztinta,line width=.6pt,-{Stealth[length=1.6mm]}] (0,0)--(84,0);
+    \draw[ztinta,line width=.6pt,-{Stealth[length=1.6mm]}] (0,0)--(0,44);
+    \draw[zazul,line width=1.1pt] (0,6) -- (80,38);
+    \draw[zcoral,line width=1.1pt] (0,18) -- (80,26);
+    \fill[zverde!25] (55,28) -- (70,28) -- (70,34) -- cycle;
+    \draw[zverde,line width=.6pt] (55,28) -- (70,28) -- (70,34);
+    \node[font=\zsf\scriptsize,text=zverde,anchor=north] at (62.5,27.6) {avanza};
+    \node[font=\zsf\scriptsize,text=zverde,anchor=west] at (70.4,31) {sube};
+    \fill[znoche] (40,22) circle (.9);
+    \draw[znoche,line width=.4pt,dashed] (40,22) -- (40,0);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=north west] at (40.8,20.5) {empatan};
+    \node[font=\zsf\scriptsize,text=zcoral,anchor=south west] at (2,18.6) {fijo alto, sube poco};
+    \node[font=\zsf\scriptsize,text=zazul,anchor=north west] at (2,5.5) {fijo bajo, sube mucho};
+  \end{tikzpicture}}{%
+  Muchas cantidades de la vida diaria cambian a un ritmo parejo: el agua que entra a un tanque por una llave abierta, el
+  saldo de una tarjeta de bus que baja con cada viaje, el cobro de un taxi que sube con cada kilómetro. Cuando el ritmo no
+  cambia, la gráfica es una recta y todo cabe en una fórmula corta. Este capítulo trata de esas situaciones, las más comunes
+  de la matemática aplicada.
+
+  Primero aprenderás a medir el ritmo de cambio ---la pendiente--- en una tabla, en una gráfica o en dos datos sueltos, y a
+  leer su signo y sus unidades. Después pasarás de una situación en palabras a una ecuación de la forma
+  «fijo más cambio por cantidad», y la usarás en los dos sentidos: para predecir y para devolverte. Al final compararás dos
+  planes o dos tarifas: dónde empatan, cuál gana a cada lado del empate y cómo decidir.
+
+  En el examen estas preguntas casi nunca piden graficar a mano. Piden reconocer: qué tabla o qué gráfica representa una
+  situación, qué significa un número dentro de una fórmula, qué opción conviene para una cantidad dada. Por eso aquí cada
+  idea se ve de tres maneras ---en palabras, en tabla y en gráfica--- y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{Pendiente como razón de cambio}
+\begin{entrada}
+\begin{repaso}
+  \item Restar con negativos: $3 - 9 = -6$ y $-2 - (-5) = 3$.
+  \item Dividir y simplificar fracciones: $\tfrac{15}{6} = 2.5$.
+  \item Leer una tabla y una gráfica de línea (sección 1.1).
+\end{repaso}
+\introduccion En las carreteras de montaña hay letreros que dicen «pendiente $8\,\%$». No hablan de la altura del cerro ni de
+la longitud de la vía: dicen que por cada $100$ metros que se avanza, el camino sube $8$. Es un número que mide \emph{qué tan
+rápido} cambia una cantidad respecto de otra. Con esa misma idea se mide cuánto crece un ahorro por semana, cuántos litros
+entran a un tanque por minuto o cuántos metros baja un avión cada minuto. Esta sección responde:
+\begin{center}\itshape ¿Cómo se mide el ritmo al que cambia una cantidad?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.1 de Matemáticas. En la app ubicas puntos, mueves rectas y lees pendientes en gráficas; aquí están la
+definición, el porqué de que sea la misma en toda la recta y las trampas de las escalas.}
+
+\tema{Puntos en el plano} Cuando dos cantidades cambian juntas, cada momento se anota como una pareja de números: primero
+la que avanza por su cuenta (el tiempo, la cantidad comprada) y después la que depende de ella.
+
+\begin{definicion}{Plano cartesiano y par ordenado}
+El \textbf{plano cartesiano} está formado por dos rectas numéricas perpendiculares: el eje horizontal ($x$) y el eje vertical
+($y$), que se cortan en el origen $(0, 0)$. Cada punto se nombra con un \textbf{par ordenado} $(x, y)$: $x$ dice cuánto se
+avanza a la derecha y $y$ cuánto se sube. La cantidad que se pone en $x$ es la \textbf{variable independiente}; la que se
+pone en $y$, la \textbf{dependiente}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1.05mm,y=.4mm]
+  \foreach \v in {20,40,60,80}{\draw[zlinea,line width=.3pt] (0,\v)--(34,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \foreach \v in {10,20,30}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-1) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(35,0) (0,0)--(0,88);
+  \draw[zazul,line width=.8pt] (0,40)--(30,76);
+  \foreach \x/\y in {0/40,10/52,20/64,30/76}{\fill[white] (\x,\y) circle (1.1pt); \draw[zazul,line width=.6pt] (\x,\y) circle (1.1pt);}
+  \draw[zcoral,line width=.4pt,dashed] (20,0)--(20,64)--(0,64);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (20,65) {$(20, 64)$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (17,-9) {minutos};
+\end{tikzpicture}}{El nivel del agua de un tanque cada $10$ minutos. El punto $(20, 64)$ dice: a los $20$ minutos, $64$~cm.}
+
+\begin{ejemplo}{El nivel de un tanque}
+Un tanque se llena con una manguera. La tabla da la altura del agua cada $10$ minutos.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+Tiempo (min) & 0 & 10 & 20 & 30 \\ \midrule
+Altura (cm) & 40 & 52 & 64 & 76 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué significa el punto $(20, 64)$? (b) ¿Cuánto sube el agua cada $10$ minutos? ¿Y cada minuto?
+
+\solucion (a) A los $20$ minutos de abrir la manguera el agua está a $64$~cm (figura 5.1.1). (b) Entre cada par de columnas
+el tiempo avanza $10$ y la altura sube $12$: $52 - 40 = 64 - 52 = 76 - 64 = 12$~cm. Cada minuto sube
+$12 \div 10 = 1.2$~cm. Como sube lo mismo en cada tramo, los puntos quedan sobre una recta. \fin
+\end{ejemplo}
+
+\tema{Lo que sube entre lo que avanza} El número $1.2$ del ejemplo es la \emph{pendiente} de la recta: lo que cambia la
+altura por cada minuto que pasa.
+
+\begin{definicion}{Pendiente}
+La \textbf{pendiente} $m$ de la recta que pasa por los puntos $(x_1, y_1)$ y $(x_2, y_2)$, con $x_1 \neq x_2$, es
+\[ m \;=\; \frac{\text{lo que sube}}{\text{lo que avanza}} \;=\; \frac{y_2 - y_1}{x_2 - x_1} . \]
+Mide cuánto cambia $y$ por cada unidad que aumenta $x$. Por eso también se llama \textbf{razón de cambio}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=4mm,y=4mm]
+  \draw[zazul,line width=.9pt] (0,0) -- (9,5.4);
+  \fill[zverde!22] (.5,.3) -- (5.5,.3) -- (5.5,3.3) -- cycle;
+  \draw[zverde,line width=.5pt] (.5,.3) -- (5.5,.3) -- (5.5,3.3);
+  \fill[zambar!25] (5.5,3.3) -- (8,3.3) -- (8,4.8) -- cycle;
+  \draw[zambar,line width=.5pt] (5.5,3.3) -- (8,3.3) -- (8,4.8);
+  \node[font=\zsf\tiny,text=zverde,anchor=north] at (3,.3) {avanza $5$};
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (5.5,1.6) {sube $3$};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=north] at (6.75,3.3) {$2.5$};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=west] at (8,4) {$1.5$};
+\end{tikzpicture}}{En una recta todos los triángulos «avanza–sube» son ampliaciones unos de otros: $\frac{3}{5} = \frac{1.5}{2.5}
+= 0.6$. La pendiente es la misma en cualquier tramo.}
+
+\begin{ejemplo}{Un ahorro semanal}
+Laura ahorra lo mismo cada semana. En la semana $4$ tenía $\$130\,000$ y en la semana $10$, $\$280\,000$. ¿Cuánto ahorra por
+semana? ¿Con cuánto empezó?
+
+\solucion Los datos son los puntos $(4,\ 130\,000)$ y $(10,\ 280\,000)$. Entonces
+\[ m = \frac{\anota{lo que sube}{280\,000 - 130\,000}}{\anotab{lo que avanza}{10 - 4}} = \frac{150\,000}{6} = 25\,000 \text{ pesos por semana.} \]
+Para la semana $0$ se devuelven $4$ semanas desde la semana $4$: $130\,000 - 4 \cdot 25\,000 = \$30\,000$. \fin
+\end{ejemplo}
+
+\begin{propiedad}{La pendiente es la misma en toda la recta}
+Tomando cualquier par de puntos de una misma recta se obtiene la misma pendiente. Y al revés: si en una tabla el cociente
+$\frac{\Delta y}{\Delta x}$ (cambio en $y$ entre cambio en $x$) es el mismo entre todos los pares de datos, los puntos están
+sobre una recta.
+\end{propiedad}
+
+\noindent El porqué está en la figura 5.1.2: los triángulos que se forman bajo una recta tienen los mismos ángulos, así que son
+ampliaciones unos de otros y sus lados guardan la misma razón. La letra griega $\Delta$ (delta) se lee «cambio en».
+
+\begin{ejemplo}{¿Es una recta?}
+Diga si cada tabla corresponde a una recta.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccc@{}}\toprule
+$x$ & 0 & 2 & 5 & 9 \\ \midrule $y$ & 3 & 7 & 13 & 21 \\ \bottomrule
+\end{tabular}\qquad
+\begin{tabular}{@{}l|cccc@{}}\toprule
+$x$ & 0 & 1 & 2 & 3 \\ \midrule $y$ & 1 & 3 & 7 & 13 \\ \bottomrule
+\end{tabular}\end{center}
+
+\solucion \textit{Primera tabla.} Los cambios en $y$ son $4$, $6$ y $8$: no son iguales, pero los saltos en $x$ tampoco
+($2$, $3$ y $4$). Hay que dividir: $\frac{4}{2} = \frac{6}{3} = \frac{8}{4} = 2$. La razón es constante: es una recta de
+pendiente $2$. \textit{Segunda tabla.} Los saltos en $x$ son iguales y los cambios en $y$ son $2$, $4$ y $6$: la razón cambia,
+no es una recta. Mirar solo la fila de $y$ engaña en las dos. \fin
+\end{ejemplo}
+
+\tema{Sube, baja o se queda} El signo de la pendiente dice hacia dónde va la recta cuando se lee de izquierda a derecha.
+
+\begin{propiedad}{Signo de la pendiente}
+Si $m > 0$, la recta sube: $y$ crece cuando $x$ crece. Si $m < 0$, la recta baja: $y$ decrece. Si $m = 0$, la recta es
+horizontal: $y$ no cambia. Una recta vertical no tiene pendiente, porque lo que avanza es $0$ y no se puede dividir entre $0$.
+\end{propiedad}
+
+\begin{ejemplo}{Un avión que desciende}
+Un avión está a $9\,000$~m de altura en el minuto $2$ de su descenso y a $3\,000$~m en el minuto $14$. Si baja parejo, ¿cuál
+es la pendiente de la gráfica altura–tiempo? ¿Qué significa?
+
+\solucion
+\[ m = \frac{3\,000 - 9\,000}{14 - 2} = \frac{-6\,000}{12} = -500 \text{ metros por minuto.} \]
+El signo menos dice que la altura baja: el avión pierde $500$~m cada minuto. Restar en el orden contrario da lo mismo,
+$\frac{9\,000 - 3\,000}{2 - 14} = \frac{6\,000}{-12} = -500$; lo que no se puede es mezclar los órdenes arriba y abajo. \fin
+\end{ejemplo}
+
+\tema{La pendiente lleva unidades} Una pendiente no es un número suelto: dice \emph{cuánto de una cosa por cada unidad de
+otra}. Sus unidades son las del eje vertical divididas entre las del horizontal.
+
+\begin{ejemplo}{Un grifo que gotea}
+Un grifo dañado llena $1.5$~L de agua en $6$ horas, a ritmo parejo. (a) ¿Cuál es la pendiente de la gráfica litros–horas?
+(b) ¿En cuánto tiempo bota $10$~L? (c) ¿Qué significa la pendiente de la gráfica horas–litros?
+
+\solucion (a) $m = \frac{1.5 \text{ L}}{6 \text{ h}} = 0.25$~L por hora, que son $250$~mL por hora. (b) $10 \div 0.25 = 40$
+horas. (c) Si se intercambian los ejes, la pendiente es $\frac{6}{1.5} = 4$ horas por litro: el mismo ritmo dicho al revés.
+Por eso hay que leer qué va en cada eje antes de interpretar una pendiente. \fin
+\end{ejemplo}
+
+\tema{Lo empinado engaña} Que una recta se \emph{vea} empinada depende de la escala de los ejes. Dos gráficas pueden verse
+idénticas y tener pendientes muy distintas.
+
+\figura{\begin{tikzpicture}[x=4mm,y=.05mm]
+  \begin{scope}
+    \foreach \v in {0,200,400,600}{\draw[zlinea,line width=.3pt] (0,\v)--(10.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.2,\v) {\v};}
+    \draw[ztinta,line width=.5pt] (0,0)--(10.8,0) (0,0)--(0,650);
+    \draw[zazul,line width=1pt] (0,100)--(10,600);
+    \foreach \v in {0,5,10}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-10) {\v};}
+    \node[font=\zsf\scriptsize,text=zazul] at (5,720) {Pueblo A: $m = 50$ por año};
+  \end{scope}
+  \begin{scope}[shift={(17,0)},y=.005mm]
+    \foreach \v in {0,2000,4000,6000}{\draw[zlinea,line width=.3pt] (0,\v)--(10.5,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.2,\v) {\v};}
+    \draw[ztinta,line width=.5pt] (0,0)--(10.8,0) (0,0)--(0,6500);
+    \draw[zcoral,line width=1pt] (0,1000)--(10,6000);
+    \foreach \v in {0,5,10}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-100) {\v};}
+    \node[font=\zsf\scriptsize,text=zcoral] at (5,7200) {Pueblo B: $m = 500$ por año};
+  \end{scope}
+\end{tikzpicture}}{Habitantes de dos pueblos durante diez años. Las rectas se ven iguales, pero el eje del pueblo B va de mil en
+mil: crece diez veces más rápido.}
+
+\begin{ejemplo}{Dos pueblos}
+La figura 5.1.3 muestra cómo crecieron dos pueblos en diez años. ¿Cuál creció más rápido?
+
+\solucion Las dos rectas tienen la misma inclinación en el papel, pero los ejes no dicen lo mismo. El pueblo A pasa de $100$
+a $600$ habitantes: $m = \frac{500}{10} = 50$ habitantes por año. El B pasa de $1\,000$ a $6\,000$:
+$m = \frac{5\,000}{10} = 500$ por año. Creció más rápido el B, diez veces más. Las pendientes se comparan con los números
+de los ejes, nunca a ojo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1.4mm,y=.025mm]
+  \foreach \v in {0,500,1000}{\draw[zlinea,line width=.3pt] (0,\v)--(25,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \foreach \v in {0,12,20,24}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-15) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(26,0) (0,0)--(0,1100);
+  \draw[zazul,line width=.9pt] (0,0)--(12,960);
+  \draw[zambar,line width=.9pt] (12,960)--(20,960);
+  \draw[zcoral,line width=.9pt] (20,960)--(24,0);
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (6,480) {A};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=south] at (16,970) {B};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (22.2,480) {C};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (12,-110) {minutos};
+\end{tikzpicture}}{Distancia de Sofía a su casa, en metros. Cada tramo tiene su propia pendiente.}
+
+\begin{ejemplo}{Leer una gráfica por tramos}
+La figura 5.1.4 muestra la distancia de Sofía a su casa: sale caminando, se detiene en una tienda y vuelve en bicicleta.
+Halle la pendiente de cada tramo y diga qué significa.
+
+\solucion \textit{Tramo A}, de $(0, 0)$ a $(12, 960)$: $m = \frac{960}{12} = 80$~m por minuto; se aleja caminando.
+\textit{Tramo B}, de $(12, 960)$ a $(20, 960)$: $m = 0$; la distancia no cambia, está en la tienda.
+\textit{Tramo C}, de $(20, 960)$ a $(24, 0)$: $m = \frac{0 - 960}{24 - 20} = -240$~m por minuto; vuelve, tres veces más
+rápido que a la ida. La gráfica no dibuja el camino: dibuja la \emph{distancia a la casa} en cada momento. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo calcular e interpretar una pendiente}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escoja dos puntos con sus coordenadas leídas en los ejes (no a ojo).
+  \item Reste las $y$ y las $x$ en el mismo orden: $m = \frac{y_2 - y_1}{x_2 - x_1}$.
+  \item Mire el signo: positivo sube, negativo baja, cero no cambia.
+  \item Escriba las unidades: las del eje vertical «por» cada unidad del eje horizontal.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La pendiente no es el valor de $y$: un tanque puede tener mucha agua y llenarse despacio. El valor dice «cuánto hay»;
+    la pendiente, «qué tan rápido cambia».
+  \item Una pendiente del $8\,\%$ en una vía es $m = 0.08$: sube $8$~m por cada $100$~m horizontales, o $80$~m por kilómetro.
+  \item En una tabla, compruebe que el cociente $\frac{\Delta y}{\Delta x}$ sea constante; los cambios en $y$ solos no bastan si
+    los saltos de $x$ no son iguales.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+El precio de un lote subió de forma pareja: valía $\$40$ millones en 2018 y $\$58$ millones en 2024. ¿Cuál afirmación es
+correcta?
+\par\vspace{2mm}
+\opc{A}{Su precio sube $3$ millones de pesos por año.}
+\opc{B}{Su precio sube $18$ millones de pesos por año.}
+\opc{C}{Su precio sube un tercio de millón por año.}
+\opc{D}{En 2021 valía $50$ millones de pesos.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Subió $58 - 40 = 18$ millones en $2024 - 2018 = 6$ años: $\frac{18}{6} = 3$
+  millones por año.}
+\trampa{zcoral}{\textbf{B} no reparte el aumento entre los años: $18$ millones es lo que subió en los seis.}
+\trampa{zcoral}{\textbf{C} divide al revés, años entre millones: $\frac{6}{18} = \frac{1}{3}$.}
+\trampa{zcoral}{\textbf{D}: en 2021, tres años después de 2018, valía $40 + 3 \cdot 3 = 49$ millones.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la pendiente de la recta que pasa por los dos puntos y diga si sube, baja o es horizontal.}
+\begin{probs}
+  \item $(1, 3)$ y $(4, 12)$ \res{$m = 3$; sube.}
+  \item $(-2, 5)$ y $(2, -3)$ \res{$m = -2$; baja.}
+  \item $(0, 7)$ y $(5, 7)$ \res{$m = 0$; horizontal.}
+  \item $(3, -1)$ y $(7, 1)$ \res{$m = 0.5$; sube.}
+  \item $(-4, -6)$ y $(-1, 3)$ \res{$m = \frac{9}{3} = 3$; sube.}
+  \item $(2, 10)$ y $(8, 7)$ \res{$m = -0.5$; baja.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga si la tabla corresponde a una recta y, si es así, halle su pendiente.}
+\begin{probs}
+  \item $x$: $0, 1, 2, 3$; \ $y$: $5, 8, 11, 14$ \res{Sí; $m = 3$.}
+  \item $x$: $0, 1, 2, 3$; \ $y$: $2, 4, 8, 16$ \res{No: los cambios $2, 4, 8$ no son iguales.}
+  \item $x$: $1, 3, 4, 8$; \ $y$: $10, 16, 19, 31$ \res{Sí: $\frac{6}{2} = \frac{3}{1} = \frac{12}{4} = 3$.}
+  \item $x$: $0, 5, 10, 20$; \ $y$: $100, 90, 80, 60$ \res{Sí; $m = -2$.}
+\end{probs}
+\grupo{En los problemas 11 a 14 use la pendiente.}
+\begin{probs}
+  \item Una recta pasa por $(2, 5)$ y tiene pendiente $4$. ¿Cuánto vale $y$ cuando $x = 6$? \res{$5 + 4 \cdot 4 = 21$.}
+  \item Una recta pasa por $(0, -3)$ y tiene pendiente $-2$. ¿Cuánto vale $y$ cuando $x = 4$? \res{$-3 - 8 = -11$.}
+  \item Una recta pasa por $(1, 4)$ y $(5, 12)$. ¿Cuánto vale $y$ cuando $x = 8$? \res{$m = 2$; $12 + 3 \cdot 2 = 18$.}
+  \item Una recta pasa por $(0, 12)$ y tiene pendiente $-3$. ¿Para qué $x$ vale $y = 0$? \res{$x = 4$.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use la gráfica: distancia de un bus a la terminal, en km, según las horas de viaje.}
+{\centering\begin{tikzpicture}[x=6mm,y=.1mm]
+  \foreach \v in {0,100,200,300}{\draw[zlinea,line width=.3pt] (0,\v)--(5.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \v in {0,...,5}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-8) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(5.4,0) (0,0)--(0,330);
+  \draw[zazul,line width=.8pt] (0,0)--(2,160)--(3,160)--(5,300);
+  \foreach \x/\y in {2/160,3/160,5/300}{\fill[zazul] (\x,\y) circle (.9pt);}
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (2,162) {$(2, 160)$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (5,302) {$(5, 300)$};
+\end{tikzpicture}\par}
+\begin{probs}
+  \item ¿A qué velocidad va el bus en las dos primeras horas? \res{$80$~km/h.}
+  \item ¿Qué pasa entre la hora $2$ y la hora $3$? \res{El bus está detenido: la distancia no cambia ($m = 0$).}
+  \item ¿A qué velocidad va entre la hora $3$ y la $5$? \res{$\frac{140}{2} = 70$~km/h.}
+  \item ¿Cuál fue su velocidad media en todo el viaje? \res{$300 \div 5 = 60$~km/h.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un bebé pesa $3.2$~kg al nacer y $5.6$~kg a los $3$ meses. Si aumenta parejo, ¿cuántos kilos gana por mes? \res{$2.4 \div 3 = 0.8$~kg por mes.}
+  \item Una cuenta tenía $\$120\,000$ en el mes $2$ y $\$300\,000$ en el mes $8$, con depósitos iguales. ¿Cuánto se deposita al mes? ¿Con cuánto se abrió? \res{$\$30\,000$ al mes; se abrió con $\$60\,000$.}
+  \item Un buzo pasa de $-5$~m a $-35$~m de profundidad en $6$ minutos, parejo. ¿Cuál es la pendiente de la gráfica profundidad–tiempo? \res{$\frac{-30}{6} = -5$~m por minuto.}
+  \item Una carretera tiene pendiente del $6\,\%$. ¿Cuántos metros sube en $2$~km de avance horizontal? \res{$0.06 \cdot 2\,000 = 120$~m.}
+  \item Un carro gasta $1$ galón cada $40$~km. ¿Cuál es la pendiente de la gráfica galones–kilómetros? ¿Y de la gráfica kilómetros–galones? \res{$\frac{1}{40} = 0.025$ galones por km; $40$~km por galón.}
+  \item Un ascensor sube parejo del sótano $-2$ al piso $10$ en $36$ segundos. ¿Cuántos pisos sube por segundo? \res{$12 \div 36 = \frac{1}{3}$ de piso por segundo.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La pendiente de la recta que pasa por $(0, 4)$ y $(6, 1)$ es
+    \abcd{$-\tfrac{1}{2}$}{$2$}{$-2$}{$\tfrac{1}{2}$} \res{A. $\frac{1 - 4}{6 - 0} = -\frac{3}{6}$.}
+  \item La tabla $x$: $0, 1, 2$; $y$: $12, 9, 6$ representa una cantidad que, por cada unidad de $x$,
+    \abcd{sube $3$}{baja $3$}{baja $12$}{cambia sin ritmo fijo} \res{B. Baja $3$ cada vez que $x$ sube $1$.}
+  \item En una gráfica, la recta A se ve más empinada que la recta B. Es correcto afirmar que
+    \abcd{A tiene mayor pendiente}{B decrece}{A crece más rápido}{no se sabe sin leer las escalas} \res{D. La inclinación en el papel depende de la escala de cada eje.}
+  \item Una piscina pierde agua parejo: a las $3$~h tiene $4\,200$~L y a las $7$~h, $3\,400$~L. Pierde, por hora,
+    \abcd{$200$~L}{$800$~L}{$1\,200$~L}{$114$~L} \res{A. $800 \div 4 = 200$~L por hora.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una recta vertical no tiene pendiente? \res{Entre dos de sus puntos lo que avanza es $0$, y la pendiente pediría dividir entre $0$.}
+  \item En una gráfica distancia–tiempo, ¿qué significa una pendiente negativa? \res{Que la distancia disminuye: el objeto se está acercando al punto de referencia.}
+  \item ¿Están en una misma recta los puntos $(1, 2)$, $(3, 6)$ y $(6, 13)$? \res{No: la pendiente del primer tramo es $2$ y la del segundo, $\frac{7}{3}$.}
+  \item Explique por qué la pendiente da lo mismo con cualquier par de puntos de una recta. \res{Los triángulos «avanza–sube» bajo una recta tienen los mismos ángulos: son ampliaciones unos de otros y la razón entre sus catetos no cambia.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{De la situación a la ecuación}
+\begin{entrada}
+\begin{repaso}
+  \item Pendiente como razón de cambio (sección 5.1).
+  \item Operar con letras: $3x + 2x = 5x$ y $2(x + 4) = 2x + 8$.
+  \item Despejar en una igualdad de un paso: si $x + 7 = 12$, entonces $x = 5$.
+\end{repaso}
+\introduccion El recibo del agua trae dos renglones: un cargo fijo, que se paga aunque no se gaste una gota, y un valor por
+cada metro cúbico consumido. Con esos dos números se puede escribir una fórmula que da el valor del recibo para cualquier
+consumo. Y la misma fórmula sirve al revés: si llega un recibo de cierto valor, dice cuánta agua se gastó. Esta sección
+enseña a pasar de las palabras a la ecuación y de la ecuación a las respuestas.
+\begin{center}\itshape ¿Cómo se escribe una situación de cambio parejo como una ecuación, y cómo se usa?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.2 de Matemáticas. En la app traduces frases, armas rectas con lo fijo y el cambio, y te devuelves desde un
+total; aquí están la forma $y = mx + b$, cómo hallarla con dos datos y cómo resolver las ecuaciones.}
+
+\tema{La letra que guarda un número} En álgebra, una letra representa un número que puede variar o que todavía no se conoce.
+Las palabras del problema dicen qué operaciones se le hacen.
+
+\begin{definicion}{Variable y expresión algebraica}
+Una \textbf{variable} es una letra que representa un número. Una \textbf{expresión algebraica} es una combinación de números
+y variables con operaciones, como $3x + 5$ o $\frac{x}{4} - 2$. Un número pegado a una letra la multiplica: $3x = 3 \cdot x$.
+\end{definicion}
+
+\begin{ejemplo}{Traducir con cuidado}
+Escriba como expresión, llamando $x$ al número: (a) el triple de un número, aumentado en $5$; (b) el triple de la suma de un
+número y $5$; (c) un número disminuido en su cuarta parte; (d) lo que queda de $\$40\,000$ después de comprar $x$ helados
+de $\$3\,000$.
+
+\solucion (a) Primero el triple y después se suma: $3x + 5$. (b) Primero la suma y después el triple: $3(x + 5)$, que es
+$3x + 15$. (a) y (b) usan las mismas palabras en otro orden y dan cosas distintas: con $x = 2$, la primera vale $11$ y la
+segunda $21$. (c) $x - \frac{x}{4}$, que es $\frac{3x}{4}$. (d) Cada helado resta $3\,000$: $40\,000 - 3\,000x$. \fin
+\end{ejemplo}
+
+\tema{Fijo más cambio por cantidad} Muchos cobros tienen la misma forma: una parte fija, que se paga una sola vez, y otra
+que crece con la cantidad.
+
+\begin{definicion}{Función lineal}
+Una \textbf{función lineal} es una relación de la forma
+\begin{equation}
+  y = mx + b ,
+\end{equation}
+donde $b$ es el \textbf{valor inicial} (lo que vale $y$ cuando $x = 0$) y $m$ es la \textbf{razón de cambio} (lo que cambia
+$y$ por cada unidad de $x$), es decir, la pendiente de la sección 5.1. También se escribe $y = b + mx$: «fijo más cambio por
+cantidad».
+\end{definicion}
+
+\begin{ejemplo}{El recibo del agua}
+Una empresa cobra un cargo fijo de $\$12\,000$ al mes y $\$3\,500$ por cada metro cúbico consumido. Escriba el valor $C$ del
+recibo para $x$ metros cúbicos y halle el de un mes en que se gastaron $18$~m$^3$.
+
+\solucion El fijo va solo y lo que se cobra por cada metro cúbico va pegado a la letra:
+\[ C = \anota{fijo}{12\,000} + \anota{por cada m$^3$}{3\,500}\,x . \]
+Con $x = 18$: $C = 12\,000 + 3\,500 \cdot 18 = 12\,000 + 63\,000 = \$75\,000$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] (0,0)--(6.6,0);
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.3mm]}] (0,0)--(0,5.4);
+  \draw[zazul,line width=.9pt] (0,1.5)--(6.3,4.65);
+  \fill[zcoral] (0,1.5) circle (1.6pt);
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (-.1,1.5) {$b$};
+  \foreach \k in {0,1,2}{\draw[zverde,line width=.5pt] (2*\k,1.5+\k) -- (2*\k+2,1.5+\k) -- (2*\k+2,2.5+\k);}
+  \node[font=\zsf\tiny,text=zverde,anchor=north] at (1,1.5) {$1$ paso};
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (2,2) {sube $m$};
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (5.6,4.4) {$y = mx + b$};
+\end{tikzpicture}}{La recta corta el eje vertical en el valor inicial $b$ y desde ahí sube $m$ en cada paso hacia la derecha.}
+
+\tema{En el plano} La gráfica de $y = mx + b$ es una recta. Se dibuja con dos ideas: \emph{dónde empieza} y \emph{cómo se
+inclina} (figura 5.2.1).
+
+\begin{propiedad}{Gráfica de una función lineal}
+La gráfica de $y = mx + b$ es la recta que corta el eje vertical en el punto $(0, b)$ y tiene pendiente $m$. Si $b = 0$, pasa
+por el origen y las dos cantidades son directamente proporcionales.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=4mm,y=1.4mm]
+  \foreach \v in {5,10,15,20}{\draw[zlinea,line width=.3pt] (0,\v)--(8.6,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \v in {0,2,4,6,8}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-.4) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(8.8,0) (0,0)--(0,22);
+  \draw[zcoral,line width=.9pt] (0,20)--(8,0);
+  \foreach \x/\y in {0/20,4/10,8/0}{\fill[zcoral] (\x,\y) circle (1.2pt);}
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (4.1,10.3) {$(4, 10)$};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (4,-3.2) {horas};
+\end{tikzpicture}}{Galones en el tanque de un bus: empieza en $20$ y baja $2.5$ por hora. Corta el eje horizontal a las $8$ horas.}
+
+\begin{ejemplo}{El tanque de un bus}
+Un bus sale con $20$ galones de combustible y gasta $2.5$ galones por hora de viaje. Escriba los galones $G$ que quedan después
+de $t$ horas, grafique y diga cuándo se acaba el combustible.
+
+\solucion El valor inicial es $20$ y la razón de cambio es $-2.5$ (baja): $G = 20 - 2.5t$. Para graficar bastan dos puntos:
+con $t = 0$, $G = 20$; con $t = 4$, $G = 20 - 10 = 10$ (figura 5.2.2). El combustible se acaba cuando $G = 0$:
+$20 - 2.5t = 0$, es decir, $t = 20 \div 2.5 = 8$ horas. \fin
+\end{ejemplo}
+
+\tema{La ecuación con dos datos} A veces el problema no dice el fijo ni el cambio, sino dos situaciones. Son dos puntos de la
+recta, y con dos puntos la recta queda determinada.
+
+\begin{propiedad}{Recta que pasa por dos puntos}
+La recta que pasa por $(x_1, y_1)$ y $(x_2, y_2)$ tiene pendiente $m = \frac{y_2 - y_1}{x_2 - x_1}$ y valor inicial
+$b = y_1 - m x_1$ (se quita del primer dato lo que aportan sus $x_1$ unidades).
+\end{propiedad}
+
+\begin{ejemplo}{Una mudanza}
+Una empresa de mudanzas cobró $\$230\,000$ por un trasteo de $3$ horas y $\$430\,000$ por uno de $7$ horas. Su tarifa es un
+valor fijo más un valor por hora. Escriba la fórmula del cobro.
+
+\solucion De $3$ a $7$ horas el cobro sube $200\,000$ en $4$ horas: $m = 200\,000 \div 4 = \$50\,000$ por hora. Las $3$ horas
+del primer trasteo valieron $150\,000$, así que el fijo es $b = 230\,000 - 150\,000 = \$80\,000$. La fórmula es
+\[ C = 80\,000 + 50\,000\,h . \]
+Compruebe con el otro dato: $80\,000 + 50\,000 \cdot 7 = 430\,000$. \fin
+\end{ejemplo}
+
+\tema{Devolverse} Si se conoce el total y se pregunta la cantidad, se deshacen las operaciones en orden inverso: primero se
+quita lo fijo y después se reparte entre lo que vale cada unidad.
+
+\begin{ejemplo}{¿Cuánta agua se gastó?}
+Con la tarifa del ejemplo 2, a una familia le llegó un recibo de $\$85\,500$. ¿Cuántos metros cúbicos consumió?
+
+\solucion Hay que resolver $12\,000 + 3\,500x = 85\,500$. Se quita el fijo de los dos lados: $3\,500x = 73\,500$. Se reparte:
+$x = 73\,500 \div 3\,500 = 21$~m$^3$. Compruebe: $12\,000 + 3\,500 \cdot 21 = 12\,000 + 73\,500 = 85\,500$. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Reglas para despejar}
+Una igualdad sigue siendo verdadera si a sus dos lados se les suma o se les resta el mismo número, o si sus dos lados se
+multiplican o se dividen entre el mismo número distinto de cero.
+\end{propiedad}
+
+\begin{ejemplo}{La incógnita a los dos lados}
+Resuelva $9x - 4 = 3x + 26$ y compruebe.
+
+\solucion
+\begin{align*}
+9x - 4 &= 3x + 26 && \\
+6x - 4 &= 26 && \text{se resta } 3x \text{ a los dos lados} \\
+6x &= 30 && \text{se suma } 4 \\
+x &= 5 && \text{se divide entre } 6
+\end{align*}
+Comprobación: $9 \cdot 5 - 4 = 41$ y $3 \cdot 5 + 26 = 41$. \fin
+\end{ejemplo}
+
+\tema{Leer la expresión} El examen también va al revés: da la fórmula y pregunta qué significa cada número. El número solo
+es el valor inicial; el número pegado a la letra es lo que cambia por cada unidad, y su signo dice si sube o baja.
+
+\begin{ejemplo}{Subir a la montaña}
+En cierta región la temperatura, en grados Celsius, a una altura de $a$ metros sobre el nivel del mar es aproximadamente
+$T = 28 - 0.006a$. (a) ¿Qué significan el $28$ y el $-0.006$? (b) ¿A qué altura la temperatura es de $10\,^\circ$C?
+
+\solucion (a) $28\,^\circ$C es la temperatura al nivel del mar ($a = 0$). El $-0.006$ va pegado a la letra: la temperatura
+baja $0.006$ grados por cada metro que se sube, es decir, $6$ grados por kilómetro. (b) $28 - 0.006a = 10$ da
+$0.006a = 18$, y $a = 18 \div 0.006 = 3\,000$~m. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo pasar de la situación a la ecuación}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Nombre las variables con sus unidades: $x$ = metros cúbicos, $C$ = pesos.
+  \item Busque el valor inicial (lo que se paga o se tiene con $x = 0$) y la razón de cambio (lo que cambia por cada unidad),
+    con su signo.
+  \item Si el problema da dos situaciones, halle primero la pendiente y después el valor inicial.
+  \item Escriba $y = b + mx$ y compruébela con un dato del problema.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El fijo se cobra una sola vez: no se multiplica por la cantidad. Escribir $(b + m)x$ es el error más común.
+  \item Si la cantidad disminuye (un saldo que se gasta, un tanque que se vacía), la razón de cambio es negativa:
+    $y = b - mx$ con $m > 0$.
+  \item Cuando el resultado debe ser un número entero de cosas (personas, viajes) y la cuenta da decimal, revise si el
+    enunciado pide redondear hacia arriba o hacia abajo.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un plan de datos cobra $\$15\,000$ fijos al mes y $\$4\,000$ por cada gigabyte usado. ¿Cuál expresión da el costo $C$ de un
+mes en que se usan $g$ gigabytes?
+\par\vspace{2mm}
+\opc{A}{$C = 19\,000g$}\quad\opc{B}{$C = 15\,000g + 4\,000$}\quad\opc{C}{$C = 15\,000 + 4\,000g$}\quad\opc{D}{$C = 15\,000 - 4\,000g$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} El fijo va solo y el valor de cada gigabyte va pegado a $g$. Con $g = 2$:
+  $15\,000 + 8\,000 = 23\,000$.}
+\trampa{zcoral}{\textbf{A} suma el fijo al precio de cada gigabyte: lo cobraría una vez por gigabyte.}
+\trampa{zcoral}{\textbf{B} intercambia los papeles: pone el fijo a multiplicar.}
+\trampa{zcoral}{\textbf{D} resta: el costo bajaría al usar más datos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba la expresión. Llame $x$ al número o a la cantidad.}
+\begin{probs}
+  \item Cinco más que el doble de un número. \res{$2x + 5$.}
+  \item La tercera parte de un número, disminuida en $4$. \res{$\frac{x}{3} - 4$.}
+  \item El doble de la suma de un número y $7$. \res{$2(x + 7) = 2x + 14$.}
+  \item Un número aumentado en su mitad. \res{$x + \frac{x}{2} = \frac{3x}{2}$.}
+  \item Lo que queda de $\$50\,000$ después de comprar $x$ cuadernos de $\$3\,500$. \res{$50\,000 - 3\,500x$.}
+  \item El costo de $x$ boletas de $\$12\,000$ más $\$5\,000$ de servicio por la compra. \res{$12\,000x + 5\,000$.}
+\end{probs}
+\grupo{En los problemas 7 a 12 escriba la ecuación de la recta en la forma $y = mx + b$.}
+\begin{probs}
+  \item Corta el eje vertical en $4$ y tiene pendiente $3$. \res{$y = 3x + 4$.}
+  \item Corta el eje vertical en $-2$ y tiene pendiente $0.5$. \res{$y = 0.5x - 2$.}
+  \item Pasa por $(0, 10)$ y $(5, 0)$. \res{$y = -2x + 10$.}
+  \item Pasa por $(2, 9)$ y $(6, 21)$. \res{$m = 3$, $b = 3$: $y = 3x + 3$.}
+  \item Pasa por $(1, 7)$ y $(4, -2)$. \res{$m = -3$, $b = 10$: $y = -3x + 10$.}
+  \item Tiene pendiente $2.5$ y pasa por $(4, 13)$. \res{$b = 13 - 10 = 3$: $y = 2.5x + 3$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 resuelva y compruebe.}
+\begin{probs}
+  \item $4x + 9 = 37$ \res{$x = 7$.}
+  \item $150 - 8x = 46$ \res{$x = 13$.}
+  \item $5x - 9 = 2x + 18$ \res{$x = 9$.}
+  \item $3(x - 2) = x + 10$ \res{$x = 8$.}
+  \item $\frac{x}{4} + 6 = 11$ \res{$x = 20$.}
+  \item $7 - 2x = 3x - 18$ \res{$x = 5$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un recibo de luz cobra $\$9\,000$ fijos y $\$750$ por kilovatio-hora (kWh). Escriba el costo $C$ de $k$ kWh y halle el de $160$ kWh. \res{$C = 9\,000 + 750k$; $\$129\,000$.}
+  \item Con la tarifa del problema 19, un recibo fue de $\$84\,000$. ¿Cuántos kWh se consumieron? \res{$75\,000 \div 750 = 100$~kWh.}
+  \item Un tanque de $1\,200$~L se vacía a $40$~L por minuto. Escriba los litros $L$ que quedan después de $t$ minutos. ¿Cuándo quedan $200$~L? \res{$L = 1\,200 - 40t$; a los $25$ minutos.}
+  \item Alquilar una bicicleta cuesta $\$11\,000$ por $2$ horas y $\$20\,000$ por $5$ horas, con un fijo más un valor por hora. Escriba la fórmula. \res{$C = 5\,000 + 3\,000h$.}
+  \item Un vendedor gana $\$1\,300\,000$ de sueldo básico más el $5\,\%$ de lo que vende. ¿Cuánto debe vender para ganar $\$2\,000\,000$? \res{$0.05v = 700\,000$: $\$14\,000\,000$.}
+  \item Los grados Fahrenheit se obtienen de los Celsius con $F = 1.8C + 32$. ¿Qué significan el $32$ y el $1.8$? ¿Cuántos grados Celsius son $50\,^\circ$F? \res{$32$ es la lectura en Fahrenheit de $0\,^\circ$C; cada grado Celsius equivale a $1.8$ grados Fahrenheit. $50\,^\circ$F son $10\,^\circ$C.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una recta corta el eje vertical en $6$ y pasa por $(3, 0)$. Su ecuación es
+    \abcd{$y = 6 - 2x$}{$y = 6 + 2x$}{$y = 3 - 6x$}{$y = 2x - 6$} \res{A. Baja $6$ en $3$ pasos: $m = -2$.}
+  \item El peso en kilos de un bulto de abono después de $s$ semanas de uso es $P = 45 - 1.5s$. El $1.5$ significa
+    \abcd{el peso inicial del bulto}{las semanas que dura}{los kilos que se usan cada semana}{los kilos que quedan} \res{C. Va pegado a $s$ con signo menos: se resta cada semana.}
+  \item Un plan cuesta $\$62\,000$ con $4$~GB y $\$86\,000$ con $7$~GB. Su cargo fijo es
+    \abcd{$\$8\,000$}{$\$30\,000$}{$\$24\,000$}{$\$62\,000$} \res{B. $m = 24\,000 \div 3 = 8\,000$; $62\,000 - 32\,000 = 30\,000$.}
+  \item La solución de $2x + 14 = 5x - 4$ es
+    \abcd{$x = 18$}{$x = -6$}{$x = \tfrac{10}{7}$}{$x = 6$} \res{D. $18 = 3x$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué $3(x + 2)$ no es lo mismo que $3x + 2$? Muéstrelo con $x = 1$. \res{El $3$ multiplica también al $2$: con $x = 1$, $3(1 + 2) = 9$ y $3 \cdot 1 + 2 = 5$.}
+  \item Dos situaciones tienen la misma razón de cambio y distinto valor inicial. ¿Cómo son sus rectas? \res{Paralelas: tienen la misma inclinación y cortan el eje vertical en puntos distintos.}
+  \item Invente una situación cuya ecuación sea $y = 50 - 4x$. \res{Por ejemplo: un rollo de $50$ metros de cinta del que se cortan $4$ metros por cada caja que se empaca.}
+  \item ¿Qué significa que el valor inicial $b$ sea $0$? \res{Que la recta pasa por el origen: sin cantidad no hay costo, y $y$ es proporcional a $x$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Comparar planes}
+\begin{entrada}
+\begin{repaso}
+  \item La forma $y = b + mx$ y su gráfica (sección 5.2).
+  \item Resolver ecuaciones con la incógnita a los dos lados (sección 5.2).
+\end{repaso}
+\introduccion Andrés empieza la universidad y debe decidir cómo llegar cada día. Puede pagar bus, ida y vuelta, o comprar
+una bicicleta de $\$420\,000$ y gastar algo en su mantenimiento. El primer día, el bus es mucho más barato; la bicicleta solo
+compensa si se usa lo suficiente. ¿Cuántos días tienen que pasar para que la bicicleta salga más barata? Esa es la pregunta de
+esta sección: cuándo empatan dos opciones y cuál conviene a cada lado del empate.
+\end{entrada}
+
+\enlaapp{Lección 5.3 de Matemáticas. En la app comparas planes en tablas, buscas el cruce de dos rectas y pintas la zona en
+que conviene cada uno; aquí están el cálculo del empate, los sistemas de dos ecuaciones y las decisiones con tres opciones.}
+
+\tema{Lado a lado} La forma más directa de comparar dos planes es una tabla con los dos, cantidad por cantidad.
+
+\begin{ejemplo}{Dos formas de ver películas}
+Una plataforma ofrece dos planes: el plan P cobra $\$24\,000$ al mes más $\$1\,500$ por película; el plan Q cobra
+$\$4\,500$ por película, sin cargo fijo. Compárelos con una tabla.
+
+\solucion Con $n$ películas, P cuesta $24\,000 + 1\,500n$ y Q cuesta $4\,500n$.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|cccccc@{}}\toprule
+Películas & 0 & 2 & 4 & 6 & 8 & 10 \\ \midrule
+Plan P & 24\,000 & 27\,000 & 30\,000 & 33\,000 & \textbf{36\,000} & 39\,000 \\
+Plan Q & 0 & 9\,000 & 18\,000 & 27\,000 & \textbf{36\,000} & 45\,000 \\ \bottomrule
+\end{tabular}\end{center}
+Con menos de $8$ películas conviene Q; con $8$ empatan en $\$36\,000$; con más de $8$ conviene P. \fin
+\end{ejemplo}
+
+\tema{El cruce} La tabla funciona, pero el empate puede no caer en una de sus columnas. Para hallarlo siempre basta igualar los
+dos costos.
+
+\begin{definicion}{Punto de equilibrio}
+Dos opciones lineales $y = b_1 + m_1 x$ y $y = b_2 + m_2 x$ \textbf{empatan} en el valor de $x$ en que dan el mismo $y$. Ese
+punto, donde se cortan sus rectas, se llama \textbf{punto de equilibrio}.
+\end{definicion}
+
+\begin{propiedad}{Dónde empatan dos rectas}
+Si $m_1 \neq m_2$, las rectas $y = b_1 + m_1 x$ y $y = b_2 + m_2 x$ se cortan en un solo punto, cuando
+\[ x = \frac{b_2 - b_1}{m_1 - m_2} = \frac{\text{lo que se llevan al comienzo}}{\text{lo que se acercan por unidad}} . \]
+Si $m_1 = m_2$ y $b_1 \neq b_2$, las rectas son paralelas y nunca empatan.
+\end{propiedad}
+
+\noindent En el ejemplo 1, P empieza $24\,000$ arriba y cada película se acerca $4\,500 - 1\,500 = 3\,000$: empatan en
+$24\,000 \div 3\,000 = 8$ películas.
+
+\begin{ejemplo}{Uno se vacía, otro se llena}
+Un tanque tiene $500$~L y pierde $30$~L por minuto; otro tiene $80$~L y recibe $40$~L por minuto. ¿Cuándo tienen la misma
+cantidad de agua? ¿Cuánta?
+
+\solucion Se igualan: $500 - 30t = 80 + 40t$. Pasando términos, $420 = 70t$, así que $t = 6$ minutos. En ese momento los dos
+tienen $500 - 180 = 320$~L (y $80 + 240 = 320$, que lo confirma). Aquí «lo que se acercan por minuto» es $30 + 40 = 70$: uno
+baja y el otro sube. \fin
+\end{ejemplo}
+
+\tema{De cada lado del cruce} Antes del empate gana el plan que empieza más abajo; después, el que sube más despacio. Las
+rectas se cortan una sola vez, así que el orden se invierte una sola vez.
+
+\begin{propiedad}{Qué plan conviene}
+Si dos planes lineales empatan en $x_0$: para cantidades menores que $x_0$ es más barato el de \textbf{menor valor inicial};
+para cantidades mayores que $x_0$ es más barato el de \textbf{menor pendiente}.
+\end{propiedad}
+
+\begin{ejemplo}{Alquilar un carro}
+\figmargen{\begin{tikzpicture}[x=.19mm,y=.19mm]
+  \fill[zcoral!10] (0,0) rectangle (100,210);
+  \fill[zazul!10] (100,0) rectangle (200,210);
+  \foreach \v in {50,100,150,200}{\draw[zlinea,line width=.3pt] (0,\v)--(200,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-2,\v) {\v};}
+  \foreach \v in {0,100,200}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-3) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(205,0) (0,0)--(0,215);
+  \draw[zazul,line width=.9pt] (0,90)--(200,190);
+  \draw[zcoral,line width=.9pt] (0,60)--(187.5,210);
+  \fill[znoche] (100,140) circle (1.3pt);
+  \node[font=\zsf\tiny,text=zazul,anchor=north west] at (150,163) {R};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (150,183) {S};
+  \node[font=\zsf\tiny,text=zcoral] at (50,25) {conviene S};
+  \node[font=\zsf\tiny,text=zazul] at (150,25) {conviene R};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (100,-22) {kilómetros};
+\end{tikzpicture}}{Costo de un día de alquiler, en miles de pesos. Antes de $100$~km está más abajo S; después, R.}%
+La agencia R alquila un carro por $\$90\,000$ el día más $\$500$ por kilómetro; la S, por $\$60\,000$ el día más $\$800$ por
+kilómetro. Para un viaje de un día, ¿cuál conviene si se recorren $70$~km? ¿Y $180$~km?
+
+\solucion R empieza $30\,000$ más arriba y S se acerca $300$ por kilómetro: empatan en $30\,000 \div 300 = 100$~km, con
+$\$140\,000$ (figura 5.3.1). Con $70$~km, antes del cruce, gana la de menor fijo: S cuesta $60\,000 + 56\,000 = \$116\,000$ y
+R, $90\,000 + 35\,000 = \$125\,000$. Con $180$~km, después del cruce, gana la que sube más despacio: R cuesta
+$90\,000 + 90\,000 = \$180\,000$ y S, $60\,000 + 144\,000 = \$204\,000$. \fin
+\end{ejemplo}
+
+\tema{Cuando el empate no es entero} Si la cantidad solo puede ser un número entero (días, copias, viajes) y el empate da
+decimal, no hay un día de empate exacto. Se prueban los dos enteros vecinos.
+
+\begin{ejemplo}{La bicicleta de Andrés}
+En la introducción, el bus le cuesta a Andrés $\$5\,800$ por día (ida y vuelta) y la bicicleta $\$420\,000$ más unos
+$\$1\,000$ diarios de mantenimiento. ¿Desde qué día sale más barata la bicicleta?
+
+\solucion Se igualan: $420\,000 + 1\,000d = 5\,800d$. La bicicleta empieza $420\,000$ arriba y se acerca $4\,800$ por día:
+\[ d = \frac{420\,000}{4\,800} = 87.5 \text{ días.} \]
+No hay día $87.5$. Con $d = 87$: bicicleta $\$507\,000$, bus $\$504\,600$; todavía gana el bus. Con $d = 88$: bicicleta
+$\$508\,000$, bus $\$510\,400$. La bicicleta sale más barata desde el día $88$. \fin
+\end{ejemplo}
+
+\tema{Dos recibos, dos precios} A veces no se conocen las tarifas, sino dos compras que mezclan dos productos. Cada compra es
+una ecuación con dos incógnitas; juntas forman un \emph{sistema}.
+
+\begin{definicion}{Sistema de dos ecuaciones lineales}
+Un \textbf{sistema} de dos ecuaciones lineales con dos incógnitas es un par de ecuaciones que deben cumplirse a la vez. Su
+solución es el par de valores $(x, y)$ que hace verdaderas las dos; en la gráfica, es el punto donde se cortan las dos rectas.
+\end{definicion}
+
+\begin{ejemplo}{Empanadas y jugos}
+En una cafetería, $3$ empanadas y $2$ jugos cuestan $\$13\,000$; $1$ empanada y $2$ jugos cuestan $\$7\,000$. ¿Cuánto vale
+cada cosa?
+
+\solucion Con $e$ el precio de una empanada y $j$ el de un jugo:
+\[ 3e + 2j = 13\,000, \qquad e + 2j = 7\,000 . \]
+Las dos compras tienen los mismos $2$ jugos; la diferencia, $2$ empanadas, explica la diferencia de precio:
+$2e = 13\,000 - 7\,000 = 6\,000$, así que $e = \$3\,000$. En la segunda compra, $3\,000 + 2j = 7\,000$ da $j = \$2\,000$.
+Compruebe en la primera: $9\,000 + 4\,000 = 13\,000$. Restar ecuaciones para que desaparezca una incógnita se llama
+\emph{método de reducción}. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=4.5mm,y=3.2mm]
+  \foreach \v in {1,...,8}{\draw[zlinea,line width=.25pt] (0,\v)--(4.5,\v);}
+  \foreach \v in {1,...,4}{\draw[zlinea,line width=.25pt] (\v,0)--(\v,8.5);}
+  \draw[ztinta,line width=.5pt] (0,0)--(4.7,0) (0,0)--(0,8.8);
+  \foreach \v in {0,2,4}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-.1) {\v};}
+  \foreach \v in {2,4,6,8}{\node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \draw[zazul,line width=.9pt] (0,1)--(3.75,8.5);
+  \draw[zcoral,line width=.9pt] (0,7)--(4.5,2.5);
+  \fill[znoche] (2,5) circle (1.5pt);
+  \node[font=\zsf\tiny,text=znoche,anchor=west] at (2.15,5.3) {$(2, 5)$};
+  \node[font=\zsf\tiny,text=zazul,anchor=east] at (3.5,8.2) {$y = 2x + 1$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north east] at (4.5,2.4) {$y = 7 - x$};
+\end{tikzpicture}}{La solución del sistema es el punto donde se cortan las rectas.}
+
+\begin{ejemplo}{El cruce en la gráfica}
+Halle el punto donde se cortan las rectas $y = 2x + 1$ y $y = 7 - x$.
+
+\solucion En el cruce las dos $y$ son iguales: $2x + 1 = 7 - x$, de donde $3x = 6$ y $x = 2$. Entonces $y = 2 \cdot 2 + 1 = 5$
+(y $7 - 2 = 5$). Las rectas se cortan en $(2, 5)$ (figura 5.3.2). \fin
+\end{ejemplo}
+
+\tema{Decidir con tres opciones} Cuando hay más de dos planes, se hallan los empates de cada pareja y se mira, en cada
+intervalo, qué recta queda más abajo.
+
+\figmargen{\begin{tikzpicture}[x=1.05mm,y=.5mm]
+  \fill[zverde!12] (0,0) rectangle (10,75);
+  \fill[zambar!14] (10,0) rectangle (25,75);
+  \fill[zazul!10] (25,0) rectangle (35,75);
+  \foreach \v in {25,50,75}{\draw[zlinea,line width=.3pt] (0,\v)--(35,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.3,\v) {\v};}
+  \foreach \v in {0,10,25,35}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\v,-.5) {\v};}
+  \draw[ztinta,line width=.5pt] (0,0)--(36,0) (0,0)--(0,78);
+  \draw[zverde,line width=.9pt] (0,0)--(25,75);
+  \draw[zambar,line width=.9pt] (0,20)--(35,55);
+  \draw[zazul,line width=.9pt] (0,45)--(35,45);
+  \node[font=\zsf\tiny,text=zverde!70!black,anchor=east] at (20,62) {A};
+  \node[font=\zsf\tiny,text=zambar!80!black,anchor=north] at (6,25) {B};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (31,45.5) {C};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (17.5,-7) {clases al mes};
+\end{tikzpicture}}{Costo mensual en miles de pesos. La recta más baja cambia en $10$ y en $25$ clases.}
+
+\begin{ejemplo}{Tres planes de natación}
+Una piscina ofrece tres planes mensuales: A, $\$3\,000$ por clase; B, $\$20\,000$ fijos más $\$1\,000$ por clase; C,
+$\$45\,000$ con clases ilimitadas. ¿Cuál conviene según el número de clases?
+
+\solucion Los empates son: A y B cuando $3\,000n = 20\,000 + 1\,000n$, es decir, $n = 10$; B y C cuando
+$20\,000 + 1\,000n = 45\,000$, es decir, $n = 25$; A y C en $n = 15$. Con la figura 5.3.3 se lee el plan más bajo en cada
+intervalo: con menos de $10$ clases conviene A; entre $10$ y $25$, B; con más de $25$, C. Por ejemplo, para $15$ clases:
+A $\$45\,000$, B $\$35\,000$ y C $\$45\,000$. El empate de A y C en $15$ no importa: ahí B está por debajo de los dos. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo comparar dos planes}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba cada plan como «fijo más cambio por cantidad».
+  \item Halle el empate: lo que se llevan al comienzo entre lo que se acercan por unidad (o iguale y despeje).
+  \item Antes del empate gana el de menor fijo; después, el de menor pendiente.
+  \item Si la cantidad debe ser entera y el empate no lo es, pruebe los dos enteros vecinos.
+  \item Decida con la cantidad que de verdad se va a usar, y compruebe calculando los dos costos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item No existe «el plan más barato» a secas: existe el más barato \emph{para una cantidad}. Desconfíe de las opciones con
+    «siempre» o «nunca».
+  \item El plan de menor tarifa por unidad no es el más barato si se usa poco: su fijo todavía no se ha compensado.
+  \item Dos rectas distintas se cortan a lo sumo una vez. Si en una tabla parecen empatar dos veces, hay un error de cuenta o
+    los planes no son lineales.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+El plan M cobra $\$18\,000$ al mes más $\$200$ por minuto; el plan N cobra $\$500$ por minuto, sin cargo fijo. Carlos habla
+$50$ minutos al mes y dice: «Me conviene M, porque su minuto es más barato». ¿Tiene razón?
+\par\vspace{2mm}
+\opc{A}{Sí, porque el minuto de M cuesta menos que el de N.}
+\opc{B}{No, porque con $50$ minutos N cuesta $\$25\,000$ y M cuesta $\$28\,000$.}
+\opc{C}{Sí, porque con $50$ minutos M cuesta $\$10\,000$.}
+\opc{D}{No, porque con $50$ minutos los dos cuestan lo mismo.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} M: $18\,000 + 200 \cdot 50 = 28\,000$; N: $500 \cdot 50 = 25\,000$. Empatan en
+  $18\,000 \div 300 = 60$ minutos, y Carlos está antes del empate.}
+\trampa{zcoral}{\textbf{A} decide solo con la tarifa por minuto, sin contar el fijo.}
+\trampa{zcoral}{\textbf{C} olvida el cargo fijo de M.}
+\trampa{zcoral}{\textbf{D}: empatan en $60$ minutos, no en $50$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle en qué valor de $x$ empatan las dos opciones y cuánto vale $y$ en el empate.}
+\begin{probs}
+  \item $y = 10 + 4x$ y $y = 25 + x$ \res{$x = 5$, $y = 30$.}
+  \item $y = 50 - 2x$ y $y = 14 + 4x$ \res{$x = 6$, $y = 38$.}
+  \item $y = 7x$ y $y = 36 + 3x$ \res{$x = 9$, $y = 63$.}
+  \item $y = 3x - 4$ y $y = x + 6$ \res{$x = 5$, $y = 11$.}
+  \item $y = 0.5x + 8$ y $y = 2x + 2$ \res{$x = 4$, $y = 10$.}
+  \item $y = 1\,200 + 150x$ y $y = 300 + 300x$ \res{$x = 6$, $y = 2\,100$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 un alquiler de herramientas ofrece dos planes: A, $\$40\,000$ fijos más $\$2\,000$ por día; B, $\$6\,000$ por día.}
+\begin{probs}
+  \item ¿Cuál conviene para $7$ días? \res{B: $\$42\,000$ contra $\$54\,000$ de A.}
+  \item ¿Cuál conviene para $15$ días? \res{A: $\$70\,000$ contra $\$90\,000$ de B.}
+  \item ¿En cuántos días empatan? ¿Cuánto cuesta cada plan ese día? \res{$10$ días; $\$60\,000$.}
+  \item Una lavandería cobra $\$9\,000$ fijos más $\$1\,200$ por kilo; otra, $\$2\,700$ por kilo. ¿Dónde empatan y cuál conviene para $10$ kilos? \res{Empatan en $6$~kg; para $10$~kg, la primera ($\$21\,000$ contra $\$27\,000$).}
+\end{probs}
+\grupo{En los problemas 11 a 14 resuelva el sistema.}
+\begin{probs}
+  \item $x + y = 10$ y $x - y = 4$ \res{$x = 7$, $y = 3$.}
+  \item $2x + y = 11$ y $x + y = 7$ \res{$x = 4$, $y = 3$.}
+  \item $3$ cuadernos y $2$ lapiceros cuestan $\$13\,500$; $1$ cuaderno y $2$ lapiceros, $\$6\,500$. ¿Cuánto vale cada uno? \res{Cuaderno $\$3\,500$, lapicero $\$1\,500$.}
+  \item $4$ boletas de adulto y $3$ de niño cuestan $\$61\,000$; $2$ de adulto y $3$ de niño, $\$41\,000$. ¿Cuánto vale cada una? \res{Adulto $\$10\,000$, niño $\$7\,000$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un pase mensual de transporte cuesta $\$95\,000$ y cada viaje suelto, $\$2\,950$. ¿Desde cuántos viajes al mes conviene el pase? ¿Le conviene a quien hace $40$ viajes? \res{$95\,000 \div 2\,950 \approx 32.2$: desde $33$ viajes. Con $40$ viajes sí: pagaría $\$118\,000$ en viajes sueltos.}
+  \item Un tanque tiene $900$~L y pierde $25$~L por minuto; otro tiene $150$~L y recibe $50$~L por minuto. ¿Cuándo tienen lo mismo? \res{A los $10$ minutos, con $650$~L cada uno.}
+  \item Ana tiene $\$180\,000$ y gasta $\$12\,000$ por semana; Beto tiene $\$30\,000$ y ahorra $\$18\,000$ por semana. ¿Cuándo tienen la misma cantidad? \res{En $5$ semanas, con $\$120\,000$ cada uno.}
+  \item Un taller produce bolsos con costos fijos de $\$2\,400\,000$ al mes y $\$15\,000$ por bolso, y los vende a $\$35\,000$. ¿Cuántos bolsos debe vender para no perder? \res{$2\,400\,000 \div 20\,000 = 120$ bolsos.}
+  \item El taxi T1 cobra $\$5\,000$ fijos y $\$1\,200$ por km; el T2, $\$3\,200$ fijos y $\$1\,500$ por km. ¿Dónde empatan? ¿Cuál conviene para $10$~km? \res{En $6$~km; para $10$~km, T1 ($\$17\,000$ contra $\$18\,200$).}
+  \item Una cafetera cuesta $\$180\,000$ y cada taza hecha en casa, $\$700$. En la cafetería cada taza vale $\$3\,200$. ¿Con cuántas tazas se paga la cafetera? \res{$180\,000 \div 2\,500 = 72$ tazas.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item El plan A cobra $\$30\,000$ fijos y $\$1\,000$ por unidad; el B, $\$2\,500$ por unidad. Para $15$ unidades conviene
+    \abcd{A, que cuesta $\$45\,000$}{B, que cuesta $\$37\,500$}{cualquiera: cuestan lo mismo}{A, porque su unidad es más barata} \res{B. Empatan en $20$ unidades; antes gana B.}
+  \item Las rectas $y = 3x + 2$ y $y = 5x - 6$ se cortan en
+    \abcd{$(4, 14)$}{$(2, 8)$}{$(4, 10)$}{$(-2, -4)$} \res{A. $8 = 2x$, $x = 4$, $y = 14$.}
+  \item Dos planes lineales empatan en $12$ horas, y para menos de $12$ horas es más barato el A. Entonces A tiene
+    \abcd{menor fijo y mayor tarifa por hora}{mayor fijo y menor tarifa por hora}{menor fijo y menor tarifa por hora}{la misma tarifa por hora que B}
+  \res{A. Empieza más abajo y, como lo alcanzan, sube más rápido.}
+  \item $2$ camisas y $1$ pantalón cuestan $\$130\,000$; $1$ camisa y $1$ pantalón, $\$95\,000$. Una camisa cuesta
+    \abcd{$\$65\,000$}{$\$35\,000$}{$\$60\,000$}{$\$47\,500$} \res{B. La diferencia entre las compras es una camisa.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Pueden dos planes lineales distintos empatar dos veces? \res{No: dos rectas distintas se cortan a lo sumo en un punto.}
+  \item Dos planes tienen la misma tarifa por unidad y distinto fijo. ¿Empatan alguna vez? \res{No: sus rectas son paralelas y siempre es más barato el de menor fijo.}
+  \item En el ejemplo 4 el empate fue $87.5$ días. ¿Por qué la respuesta es $88$ y no $87$? \res{Porque en el día $87$ el bus todavía es más barato; la bicicleta solo gana a partir del primer día entero después del empate.}
+  \item Invente dos planes que empaten en $20$ unidades con un costo de $\$100\,000$. \res{Por ejemplo, $5\,000$ por unidad sin fijo y $40\,000$ fijos más $3\,000$ por unidad.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle la pendiente de la recta que pasa por $(-1, 4)$ y $(3, 16)$. \resp{$m = 3$.}
+  \item Una tabla da $x$: $0, 2, 4$ y $y$: $7, 4, 1$. Escriba la ecuación de la recta. \resp{$m = -1.5$: $y = 7 - 1.5x$.}
+  \item Escriba la ecuación de la recta que pasa por $(2, 11)$ y $(5, 20)$. \resp{$y = 3x + 5$.}
+  \item Resuelva $8x - 5 = 3x + 30$. \resp{$x = 7$.}
+  \item El costo de una fiesta es $C = 150\,000 + 18\,000p$, con $p$ invitados. ¿Qué significan los dos números? \resp{$\$150\,000$ es el fijo (el salón); $\$18\,000$ es lo que suma cada invitado.}
+  \item Un niño medía $110$~cm a los $7$ años y $128$~cm a los $10$. Si creció parejo, ¿cuántos centímetros por año? \resp{$6$~cm por año.}
+  \item Un tanque de $2\,000$~L pierde $75$~L por hora. ¿Cuándo le quedan $500$~L? \resp{A las $20$ horas.}
+  \item El plan A cuesta $15\,000 + 800x$ y el B, $2\,300x$. ¿Dónde empatan y cuánto cuestan? \resp{En $x = 10$, con $\$23\,000$.}
+  \item Con los planes del problema 8, ¿cuál conviene para $x = 4$? \resp{B: $\$9\,200$ contra $\$18\,200$.}
+  \item Resuelva el sistema $2x + 3y = 18$, $x + 3y = 12$. \resp{$x = 6$, $y = 2$.}
+  \item Una recta corta el eje vertical en $-4$ y pasa por $(2, 0)$. Escriba su ecuación. \resp{$y = 2x - 4$.}
+  \item Un servicio cuesta $\$50\,000$ con $10$ usos y $\$65\,000$ con $16$ usos. Halle el fijo y el valor por uso. \resp{$\$2\,500$ por uso; fijo $\$25\,000$.}
+  \item ¿Para qué $x$ vale $4 + 0.5x$ lo mismo que $10$? \resp{$x = 12$.}
+  \item En una gráfica distancia–tiempo, un ciclista pasa de $2$~km en el minuto $10$ a $8$~km en el minuto $40$. ¿Cuál es su velocidad en km/h? \resp{$0.2$~km por minuto: $12$~km/h.}
+  \item El plan A cuesta $9\,000 + 400n$ y el B, $1\,100n$, con $n$ entero. ¿Hasta qué $n$ conviene B? \resp{Empatan en $n \approx 12.9$: B conviene hasta $n = 12$ ($13\,200$ contra $13\,800$) y A desde $13$.}
+  \item ¿Qué significa que una tabla de precios tenga pendiente $0$? \resp{Que el precio no cambia con la cantidad: es una tarifa fija.}
+\end{probs}
+\end{problemas}

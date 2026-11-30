@@ -1,0 +1,1023 @@
+% Capítulo «Reacciones y cantidades» (mundo icf-cn-reacciones de la app). Libro 4, Ciencias Naturales, capítulo 9.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Reacciones y\\cantidades}{%
+  \lista{9.1}{Reacciones y conservación}
+  \lista{9.2}{Estequiometría}
+  \lista{9.3}{Ácidos, bases y pH}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % matraz con burbujas
+    \fill[zazul!20] (.9,.5)--(29.1,.5)--(24.5,12)--(5.5,12)--cycle;
+    \draw[znoche,line width=.7pt,line join=round] (0,0)--(30,0)--(19,24)--(19,34)--(11,34)--(11,24)--cycle;
+    \draw[znoche,line width=.7pt] (10,34)--(20,34);
+    \foreach \x/\y/\r in {9/4/1,15/6/1.3,21/3.5/.9,13/9.5/.8,18/10/1,15/16/.9,14/22/.7,16/28/.8,15/38/1,17/43/.7}{\draw[zazul,line width=.45pt] (\x,\y) circle (\r);}
+    % moléculas: reactivos y productos
+    \begin{scope}[shift={(38,24)}]
+      \fill[znoche!55] (0,6) circle (2); \fill[zcoral] (3.6,6) circle (1.8);
+      \fill[znoche!55] (0,0) circle (2); \fill[zcoral] (3.6,0) circle (1.8);
+      \node[font=\zsf\small,text=ztinta] at (8,3) {$+$};
+      \fill[zcoral] (11,3) circle (1.8); \fill[zcoral] (14.6,3) circle (1.8);
+      \draw[zazul,line width=.8pt,-{Stealth[length=2mm]}] (18,3)--(24,3);
+      \fill[zcoral] (27,6) circle (1.8); \fill[znoche!55] (30.6,6) circle (2); \fill[zcoral] (34.2,6) circle (1.8);
+      \fill[zcoral] (27,0) circle (1.8); \fill[znoche!55] (30.6,0) circle (2); \fill[zcoral] (34.2,0) circle (1.8);
+      \node[font=\zsf\scriptsize,text=zgris,anchor=north] at (17,-4) {los mismos átomos, otras sustancias};
+    \end{scope}
+    % escala de pH
+    \begin{scope}[shift={(38,4)}]
+      \foreach \c [count=\i from 0] in {zcoral,zcoral!70!zambar,zambar,zambar!60!zverde,zverde,zverde!60!zazul,zazul,zviol}{\fill[\c!75] (\i*4.4,0) rectangle ++(4.4,5);}
+      \draw[znoche,line width=.4pt] (0,0) rectangle (35.2,5);
+      \node[font=\zsf\tiny,text=zgris,anchor=north] at (0,-.6) {0};
+      \node[font=\zsf\tiny,text=zgris,anchor=north] at (17.6,-.6) {7};
+      \node[font=\zsf\tiny,text=zgris,anchor=north] at (35.2,-.6) {14};
+      \node[font=\zsf\scriptsize,text=ztinta,anchor=south] at (17.6,5.5) {pH};
+    \end{scope}
+  \end{tikzpicture}}{%
+  El hierro de una reja se cubre de óxido, el gas de la estufa se convierte en llama, una tableta antiácida calma el ardor del
+  estómago. En todos esos casos unas sustancias desaparecen y aparecen otras. Este capítulo trata de esos cambios: qué pasa en
+  ellos, cómo se escriben y, sobre todo, cómo se cuentan.
+
+  Primero verás qué distingue un cambio químico de uno físico, cómo se escribe y se balancea una ecuación química y por qué la
+  masa no se crea ni se destruye. Después aprenderás a contar partículas que no se pueden ver con una unidad hecha para eso, el
+  mol, y a usar la ecuación balanceada como una receta que dice cuánto se gasta y cuánto se obtiene. Al final estudiarás una
+  familia de reacciones que está en la cocina, en el cuerpo y en el suelo: las de los ácidos y las bases, con su escala de pH.
+
+  En el examen estas preguntas casi nunca piden memorizar fórmulas. Piden \emph{razonar con proporciones}: si se duplica un
+  reactivo, qué pasa con el producto; cuál reactivo se acaba primero; cuántas veces más ácida es una disolución que otra; qué
+  conclusión permiten los datos de un experimento. Por eso cada idea viene con su porqué y con las trampas más comunes.}
+
+% =====================================================================
+\seccion{Reacciones y conservación}
+\begin{entrada}
+\begin{repaso}
+  \item Átomos, elementos y moléculas; la tabla periódica (sección 7.1).
+  \item Sustancias puras y mezclas (sección 4.2).
+  \item Leer subíndices: en $\mathrm{H_2O}$ hay dos átomos de hidrógeno y uno de oxígeno.
+\end{repaso}
+\introduccion Una persona pesa un leño de $2$~kg, lo quema en una chimenea y al día siguiente recoge apenas $40$~gramos de
+ceniza. ¿A dónde se fueron casi dos kilos de madera? ¿Se destruyeron? Si no se destruyeron, ¿por qué la balanza dice otra cosa?
+Esta sección responde esas preguntas con tres ideas: en una reacción aparecen sustancias nuevas, los átomos solo se reacomodan y,
+si nada entra ni sale, la masa total no cambia.
+\begin{center}\itshape ¿Qué cambia y qué se conserva en una reacción química?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.1 de Ciencias Naturales. En la app separas cambios físicos de químicos, balanceas con fichas y comparas una
+balanza abierta con una cerrada; aquí están la notación completa, el método para balancear, los tipos de reacción y la energía.}
+
+\tema{Cambio físico y cambio químico} El agua que se congela sigue siendo agua: cambió su estado, no su identidad. El papel que
+se quema, en cambio, ya no es papel: se convirtió en gases y en ceniza, sustancias con propiedades distintas. Esa es la
+diferencia que importa.
+
+\begin{definicion}{Cambio físico y cambio químico}
+En un \textbf{cambio físico} las sustancias siguen siendo las mismas; solo cambia su estado, su forma, su tamaño o su mezcla.
+En un \textbf{cambio químico}, o \textbf{reacción química}, unas sustancias, los \textbf{reactivos}, se transforman en otras
+distintas, los \textbf{productos}. En la reacción se rompen enlaces entre átomos y se forman enlaces nuevos.
+\end{definicion}
+
+Hay señales que hacen sospechar una reacción: se desprende un gas sin calentar, cambia el color, aparece un sólido dentro de un
+líquido (un \emph{precipitado}), se libera luz o calor, o cambia el olor. Son pistas, no pruebas. La prueba es que la sustancia
+del final tenga propiedades distintas de las del principio.
+
+\begin{ejemplo}{¿Qué cambió?}
+Diga si cada cambio es físico o químico: (a) se funde una barra de chocolate; (b) se fríe un huevo; (c) se evapora la acetona
+de un quitaesmalte; (d) una manzana cortada se pone café; (e) se mezclan arena y limaduras de hierro; (f) estallan unos fuegos
+artificiales.
+
+\solucion (a) Físico: el chocolate fundido, al enfriarse, vuelve a ser el mismo chocolate. (b) Químico: las proteínas de la
+clara se transforman y la clara no vuelve a ser transparente al enfriarse. (c) Físico: el vapor sigue siendo acetona.
+(d) Químico: sustancias de la manzana reaccionan con el oxígeno del aire y forman pigmentos nuevos. (e) Físico: es una mezcla;
+un imán separa el hierro y cada sustancia sigue siendo la misma. (f) Químico: la pólvora arde y produce gases, luz y calor.
+La pregunta que decide en cada caso es «¿la sustancia del final es otra?». \fin
+\end{ejemplo}
+
+\tema{La ecuación química} Una reacción se escribe como una ecuación: los reactivos a la izquierda, los productos a la derecha
+y una flecha que se lee «producen».
+
+\begin{definicion}{Ecuación química}
+En la ecuación
+\[ 2\,\mathrm{H_2S(g)} + 3\,\mathrm{O_2(g)} \;\rightarrow\; 2\,\mathrm{SO_2(g)} + 2\,\mathrm{H_2O(l)} \]
+los \textbf{subíndices} (los números pequeños, como el $2$ de $\mathrm{H_2S}$) dicen cuántos átomos hay dentro de cada molécula y definen la sustancia; los \textbf{coeficientes} dicen
+cuántas moléculas de cada sustancia participan (los números de adelante, como el $3$ de $3\,\mathrm{O_2}$). Entre paréntesis va el estado: (s) sólido, (l) líquido, (g) gas y (ac)
+disuelto en agua (acuoso). Un coeficiente que no se escribe vale $1$.
+\end{definicion}
+
+Para contar los átomos de un elemento se multiplica el coeficiente por el subíndice del elemento; si el elemento está dentro de
+un paréntesis, también por el subíndice del paréntesis.
+
+\begin{ejemplo}{Coeficientes y subíndices}
+Cuente los átomos de cada elemento en (a) $2\,\mathrm{Ca(OH)_2}$ y (b) $3\,\mathrm{Al_2(SO_4)_3}$.
+
+\solucion (a) Cada unidad de $\mathrm{Ca(OH)_2}$ tiene $1$ calcio, $2$ oxígenos y $2$ hidrógenos. Con el coeficiente $2$:
+$\mathrm{Ca}$: $2$, $\mathrm{O}$: $4$, $\mathrm{H}$: $4$.
+(b) Cada unidad tiene $2$ aluminios y tres grupos $\mathrm{SO_4}$, o sea $3$ azufres y $3 \cdot 4 = 12$ oxígenos. Con el
+coeficiente $3$:
+\[ \mathrm{Al}\colon 3\cdot 2 = 6, \qquad \mathrm{S}\colon 3 \cdot 3 = 9, \qquad \mathrm{O}\colon 3\cdot 3\cdot 4 = 36 . \]
+\fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y in {0,7}{\fill[znoche!55] (2,\y) circle (2); \fill[zcoral] (5.6,\y) circle (1.8);
+    \node[font=\zsf\tiny,text=white] at (2,\y) {C}; \node[font=\zsf\tiny,text=white] at (5.6,\y) {O};}
+  \node[font=\zsf\scriptsize,text=ztinta] at (9.6,3.5) {$+$};
+  \fill[zcoral] (12.6,3.5) circle (1.8); \fill[zcoral] (16.2,3.5) circle (1.8);
+  \node[font=\zsf\tiny,text=white] at (12.6,3.5) {O}; \node[font=\zsf\tiny,text=white] at (16.2,3.5) {O};
+  \draw[zazul,line width=.7pt,-{Stealth[length=1.6mm]}] (19.4,3.5)--(24,3.5);
+  \foreach \y in {0,7}{\fill[zcoral] (27,\y) circle (1.8); \fill[znoche!55] (30.6,\y) circle (2); \fill[zcoral] (34.2,\y) circle (1.8);
+    \node[font=\zsf\tiny,text=white] at (27,\y) {O}; \node[font=\zsf\tiny,text=white] at (30.6,\y) {C}; \node[font=\zsf\tiny,text=white] at (34.2,\y) {O};}
+  \node[font=\zsf\tiny,text=zgris] at (9,-5) {2 C y 4 O};
+  \node[font=\zsf\tiny,text=zgris] at (30.6,-5) {2 C y 4 O};
+\end{tikzpicture}}{$2\,\mathrm{CO} + \mathrm{O_2} \rightarrow 2\,\mathrm{CO_2}$. Se rompen y se forman enlaces, pero a cada lado
+hay los mismos átomos.}
+
+\tema{Los átomos se reacomodan} En una reacción los átomos no aparecen ni desaparecen: los mismos átomos que había en los
+reactivos están en los productos, unidos de otra forma (figura 9.1.1). Por eso una ecuación bien escrita tiene la misma cantidad
+de átomos de cada elemento a los dos lados. Se dice entonces que está \textbf{balanceada}.
+
+Para balancear solo se permiten los coeficientes. Cambiar un subíndice cambiaría la sustancia: $\mathrm{CO}$ es monóxido de
+carbono, un gas venenoso; $\mathrm{CO_2}$ es el dióxido de carbono que exhalamos. Son dos sustancias distintas.
+
+\begin{procedimiento}{Cómo balancear por tanteo}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba las fórmulas correctas de reactivos y productos. No las vuelva a tocar.
+  \item Empiece por un elemento que aparezca en una sola sustancia de cada lado (casi siempre un metal o el carbono).
+  \item Deje para el final el hidrógeno y el oxígeno, y de ellos, el que aparezca solo (como $\mathrm{O_2}$ o $\mathrm{H_2}$).
+  \item Cuente otra vez todos los átomos de los dos lados. Si todos los coeficientes tienen un factor común, divídalos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{La combustión del propano}
+El gas de las pipetas de cocina es sobre todo propano, $\mathrm{C_3H_8}$. Al arder con el oxígeno del aire produce dióxido de
+carbono y agua. Balancee $\mathrm{C_3H_8} + \mathrm{O_2} \rightarrow \mathrm{CO_2} + \mathrm{H_2O}$.
+
+\solucion El carbono está en una sola sustancia de cada lado: hay $3$ a la izquierda, así que se ponen $3\,\mathrm{CO_2}$.
+Hidrógeno: hay $8$, y cada agua lleva $2$, así que van $4\,\mathrm{H_2O}$. Ahora el oxígeno de la derecha suma
+$3\cdot 2 + 4 \cdot 1 = 10$ átomos, que salen de $5$ moléculas de $\mathrm{O_2}$:
+\[ \mathrm{C_3H_8} + \mathrm{5\,O_2 \;\rightarrow\; 3\,CO_2} + \mathrm{4\,H_2O} . \]
+Comprobación: C $3 = 3$; H $8 = 8$; O $10 = 6 + 4$. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un combustible con oxígeno}
+Balancee la combustión del etanol, el alcohol que se mezcla con la gasolina:
+\[ \mathrm{C_2H_5OH} + \mathrm{O_2 \;\rightarrow\; CO_2} + \mathrm{H_2O} . \]
+
+\solucion Carbono: $2$, luego $2\,\mathrm{CO_2}$. Hidrógeno: hay $5 + 1 = 6$, luego $3\,\mathrm{H_2O}$. A la derecha hay
+$2\cdot 2 + 3 = 7$ oxígenos. Uno ya viene dentro del etanol; los otros $6$ los aportan $3$ moléculas de $\mathrm{O_2}$:
+\[ \mathrm{C_2H_5OH} + \mathrm{3\,O_2 \;\rightarrow\; 2\,CO_2} + \mathrm{3\,H_2O} . \]
+El error típico es olvidar el oxígeno del combustible y poner $\tfrac{7}{2}\,\mathrm{O_2}$. Comprobación: O $1 + 6 = 7 = 4 + 3$. \fin
+\end{ejemplo}
+
+\tema{La masa no cambia} Si los átomos son los mismos antes y después, y cada átomo conserva su masa, la masa total tampoco
+cambia. A finales del siglo XVIII el químico francés Antoine Lavoisier convirtió esta idea en ley, pesando con cuidado las
+sustancias antes y después de reaccionar en recipientes cerrados.
+
+\begin{propiedad}{Ley de conservación de la masa}
+En una reacción química la masa total de los productos es igual a la masa total de los reactivos:
+\[ m_{\text{reactivos}} \;=\; m_{\text{productos}} . \]
+La ley se comprueba en un \textbf{sistema cerrado}, que no deja entrar ni salir materia. En un \textbf{sistema abierto} un gas
+puede escapar (y la balanza marca menos) o entrar desde el aire (y la balanza marca más), pero la masa total del universo sigue
+siendo la misma.
+\end{propiedad}
+
+\begin{ejemplo}{El óxido rojo que se vuelve plata}
+Al calentar en un tubo cerrado $21.7$~g de óxido de mercurio, un polvo rojo, se obtienen $20.1$~g de mercurio líquido y un gas,
+el oxígeno: $\mathrm{2\,HgO(s)} \rightarrow \mathrm{2\,Hg(l)} + \mathrm{O_2(g)}$. ¿Cuánto oxígeno se formó?
+
+\solucion Por la ley de conservación,
+\[ 21.7\text{ g} = 20.1\text{ g} + m_{\mathrm{O_2}} \qquad\Longrightarrow\qquad m_{\mathrm{O_2}} = 1.6\text{ g}. \]
+Si el tubo estuviera abierto, el oxígeno se iría al aire y una balanza mostraría solo los $20.1$~g de mercurio. Parecería que
+se «perdieron» $1.6$~g, pero solo cambiaron de lugar. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un experimento con dos frascos}
+Un grupo quiere saber si la masa se conserva cuando el mármol, que es carbonato de calcio, reacciona con ácido clorhídrico:
+\[ \mathrm{CaCO_3(s)} + \mathrm{2\,HCl(ac)} \rightarrow \mathrm{CaCl_2(ac)} + \mathrm{H_2O(l)} + \mathrm{CO_2(g)} . \]
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \dx/\cer/\num in {0/0/83.24,21/1/85.00}{%
+    \begin{scope}[shift={(\dx,0)}]
+      \fill[zlinea!40] (0,0) rectangle (18,4); \draw[znoche,line width=.4pt] (0,0) rectangle (18,4);
+      \fill[white] (3,.8) rectangle (15,3.2); \draw[znoche,line width=.3pt] (3,.8) rectangle (15,3.2);
+      \node[font=\zsf\tiny,text=znoche] at (9,2) {\num\ g};
+      \fill[zazul!18] (3.8,4.4)--(14.2,4.4)--(12.2,8.4)--(5.8,8.4)--cycle;
+      \draw[znoche,line width=.5pt,line join=round] (3,4)--(15,4)--(10.5,13)--(10.5,17)--(7.5,17)--(7.5,13)--cycle;
+      \fill[zambar!70] (7,5.2) circle (.9); \fill[zambar!70] (9.6,5) circle (.7); \fill[zambar!70] (11.4,5.3) circle (.8);
+      \ifnum\cer=1 \fill[znoche!60] (7.1,16.5) rectangle (10.9,19); \fi
+    \end{scope}}
+  \foreach \x in {7.6,9,10.4}{\draw[zgris,line width=.4pt,-{Stealth[length=1.2mm]}] (\x,18)--(\x,23);}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (11,22) {$\mathrm{CO_2}$};
+  \node[font=\zsf\tiny,text=ztinta] at (9,-3) {abierto};
+  \node[font=\zsf\tiny,text=ztinta] at (30,-3) {cerrado};
+\end{tikzpicture}}{La misma reacción en dos frascos que empezaron con $85.00$~g. En el abierto el gas escapa.}%
+Prepara dos frascos iguales con la misma cantidad de ácido y de trocitos de mármol; uno queda abierto y el otro se tapa con un
+tapón de caucho. Los resultados están en la tabla y en la figura 9.1.2.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcc@{}}\toprule
+ & Masa al empezar & Masa al terminar \\ \midrule
+Frasco abierto & $85.00$ g & $83.24$ g \\
+Frasco cerrado & $85.00$ g & $85.00$ g \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuál es la variable que se cambió a propósito y qué se mantuvo igual? (b) ¿Qué concluyen los datos? (c) ¿Cuánto gas
+escapó del frasco abierto?
+
+\solucion (a) La variable que se cambió es si el frasco está abierto o cerrado. Se mantuvieron iguales las cantidades de
+ácido y de mármol, el tipo de frasco y la balanza: así, cualquier diferencia se debe solo a la tapa. (b) Con el frasco cerrado
+la masa no cambió: los datos apoyan la conservación de la masa. La disminución en el abierto no contradice la ley, porque allí
+un producto, el $\mathrm{CO_2}$, salió del sistema. (c) Escapó $85.00 - 83.24 = 1.76$~g de $\mathrm{CO_2}$. \fin
+\end{ejemplo}
+
+\tema{Clases de reacciones} Muchas reacciones siguen unos pocos patrones. Reconocerlos ayuda a predecir los productos.
+
+\begin{definicion}{Tipos de reacción}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\zsf\bfseries\footnotesize}p{24mm}>{\raggedright\arraybackslash}X@{}}
+Síntesis & Dos o más sustancias se unen en una: $\mathrm{A} + \mathrm{B} \rightarrow \mathrm{AB}$. \\[2pt]
+Descomposición & Una sustancia se parte en varias: $\mathrm{AB} \rightarrow \mathrm{A} + \mathrm{B}$. \\[2pt]
+Desplazamiento simple & Un elemento reemplaza a otro en un compuesto: $\mathrm{A} + \mathrm{BC} \rightarrow \mathrm{AC} + \mathrm{B}$. \\[2pt]
+Doble desplazamiento & Dos compuestos intercambian sus partes: $\mathrm{AB} + \mathrm{CD} \rightarrow \mathrm{AD} + \mathrm{CB}$. \\[2pt]
+Combustión & Una sustancia reacciona con oxígeno y libera calor y luz; si es un combustible con carbono e hidrógeno, produce
+$\mathrm{CO_2}$ y $\mathrm{H_2O}$. \\
+\end{tabularx}
+\end{definicion}
+
+\begin{ejemplo}{Cinco reacciones, cinco clases}
+Clasifique: (a) $\mathrm{Fe} + \mathrm{S} \rightarrow \mathrm{FeS}$; (b) $\mathrm{CaCO_3} \rightarrow \mathrm{CaO} + \mathrm{CO_2}$; (c) $\mathrm{Zn} + \mathrm{2\,HCl}
+\rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$; (d) $\mathrm{2\,KI} + \mathrm{Pb(NO_3)_2} \rightarrow \mathrm{PbI_2} + \mathrm{2\,KNO_3}$; (e) la reacción del ejemplo 4.
+
+\solucion (a) Síntesis: dos elementos forman un compuesto. (b) Descomposición: el carbonato de calcio, al calentarlo, se
+parte en cal viva y dióxido de carbono. (c) Desplazamiento simple: el zinc toma el lugar del hidrógeno, que queda libre como
+gas. (d) Doble desplazamiento: el plomo y el potasio intercambian compañeros; el yoduro de plomo aparece como un sólido amarillo
+dentro del líquido. (e) Combustión. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \dx/\a/\b/\t/\c in {0/14/5/exotérmica/zcoral,21/5/14/endotérmica/zazul}{%
+    \begin{scope}[shift={(\dx,0)}]
+      \draw[ztinta,line width=.4pt,-{Stealth[length=1.2mm]}] (0,0)--(0,22);
+      \draw[ztinta,line width=.4pt] (0,0)--(18,0);
+      \draw[\c,line width=.8pt] (1,\a)--(4,\a) .. controls (7,\a) and (7,20) .. (9,20) .. controls (11,20) and (11,\b) .. (14,\b)--(17.5,\b);
+      \draw[zgris,line width=.4pt,dashed,-{Stealth[length=1.2mm]}] (16.5,\a)--(16.5,\b);
+      \node[font=\zsf\tiny,text=\c] at (9,-2.8) {\t};
+    \end{scope}}
+  \node[font=\zsf\tiny,text=zgris,rotate=90,anchor=south] at (-.6,11) {energía};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (2.6,14.2) {R};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (14.6,5.2) {P};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (23.6,5.2) {R};
+  \node[font=\zsf\tiny,text=ztinta,anchor=south] at (35.6,14.2) {P};
+\end{tikzpicture}}{R son los reactivos y P los productos. La flecha punteada es la energía que la reacción entrega o toma.}%
+\tema{La energía de una reacción} Romper enlaces cuesta energía y formarlos la libera. El balance decide si la reacción calienta
+o enfría lo que la rodea (figura 9.1.3).
+
+\begin{definicion}{Reacción exotérmica y endotérmica}
+Una reacción es \textbf{exotérmica} si libera energía al entorno (casi siempre como calor o luz): los productos quedan con menos
+energía que los reactivos. Es \textbf{endotérmica} si absorbe energía del entorno: hay que darle calor, luz o electricidad para
+que ocurra.
+\end{definicion}
+
+Todas las combustiones son exotérmicas: por eso se usan como fuente de calor. La descomposición del carbonato de calcio del
+ejemplo 7 es endotérmica: en los hornos de cal hay que calentar la piedra a más de $800\,^{\circ}$C. La fotosíntesis también es
+endotérmica: la energía la pone la luz del Sol.
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Disolver no es reaccionar: el azúcar disuelta en agua sigue siendo azúcar y se recupera al evaporar el agua. Pero
+    algunas sustancias sí reaccionan con el agua (el sodio, por ejemplo), y eso ya es un cambio químico.
+  \item Que la masa se conserve no significa que se conserve el número de moléculas. En la reacción del propano entran $6$
+    moléculas y salen $7$; lo que no cambia es el número de átomos de cada elemento.
+  \item Las señales de una reacción pueden engañar: el agua que hierve suelta burbujas y no reacciona; una reacción entre
+    disoluciones incoloras puede no mostrar nada a simple vista.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En un recipiente de vidrio sellado, con aire adentro, se calienta un poco de polvo de cobre. El polvo rojizo se vuelve negro,
+porque se forma óxido de cobre: $\mathrm{2\,Cu} + \mathrm{O_2} \rightarrow \mathrm{2\,CuO}$. Si se pesa el recipiente completo antes y después,
+es correcto afirmar que la masa
+\par\vspace{2mm}
+\opc{A}{es la misma, porque el oxígeno pasó del aire al sólido sin salir del recipiente.}
+\opc{B}{aumenta, porque el sólido ganó el oxígeno del aire.}
+\opc{C}{disminuye, porque parte del cobre se gastó en la reacción.}
+\opc{D}{aumenta, porque el calor que se le dio al recipiente tiene masa.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El sistema está cerrado: los átomos de oxígeno solo se cambiaron de sitio, del aire
+  al óxido, sin salir.}
+\trampa{zcoral}{\textbf{B} es verdad para el \emph{polvo}, que pesa más, pero no para el recipiente completo: el aire de adentro
+  pesa menos en la misma cantidad.}
+\trampa{zcoral}{\textbf{C}: el cobre no se pierde; sus átomos quedan en el óxido.}
+\trampa{zcoral}{\textbf{D}: el calor es energía, no materia; no cambia lo que marca la balanza.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si el cambio es físico o químico y por qué.}
+\begin{probs}
+  \item Se tritura una tableta de vitamina C hasta volverla polvo. \res{Físico: sigue siendo la misma sustancia; solo cambia el tamaño de los trozos.}
+  \item Se enciende un fósforo. \res{Químico: la cabeza del fósforo arde y forma gases y ceniza.}
+  \item El agua de un charco se congela. \res{Físico: el hielo sigue siendo agua.}
+  \item Una cuchara de plata se ennegrece con el tiempo. \res{Químico: la plata reacciona con compuestos de azufre del aire y forma una sustancia negra.}
+  \item Se disuelve café instantáneo en agua caliente. \res{Físico: es una mezcla; el café sigue siendo café.}
+  \item Se quema el gas natural de la estufa. \res{Químico: es una combustión; se forman $\mathrm{CO_2}$ y agua.}
+\end{probs}
+\grupo{En los problemas 7 a 11 cuente los átomos de cada elemento.}
+\begin{probs}
+  \item $\mathrm{H_2SO_4}$ \res{H: $2$, S: $1$, O: $4$.}
+  \item $3\,\mathrm{CO_2}$ \res{C: $3$, O: $6$.}
+  \item $\mathrm{Ca_3(PO_4)_2}$ \res{Ca: $3$, P: $2$, O: $8$.}
+  \item $2\,\mathrm{NH_4NO_3}$ \res{N: $4$, H: $8$, O: $6$.}
+  \item $4\,\mathrm{Fe(OH)_3}$ \res{Fe: $4$, O: $12$, H: $12$.}
+\end{probs}
+\grupo{En los problemas 12 a 19 balancee con los coeficientes enteros más pequeños.}
+\begin{probs}
+  \item $\mathrm{Al} + \mathrm{O_2} \rightarrow \mathrm{Al_2O_3}$ \res{$\mathrm{4\,Al} + \mathrm{3\,O_2} \rightarrow \mathrm{2\,Al_2O_3}$.}
+  \item $\mathrm{N_2} + \mathrm{O_2} \rightarrow \mathrm{NO_2}$ \res{$\mathrm{N_2} + \mathrm{2\,O_2} \rightarrow \mathrm{2\,NO_2}$.}
+  \item $\mathrm{Zn} + \mathrm{HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ \res{$\mathrm{Zn} + \mathrm{2\,HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$.}
+  \item $\mathrm{C_2H_6} + \mathrm{O_2} \rightarrow \mathrm{CO_2} + \mathrm{H_2O}$ \res{$\mathrm{2\,C_2H_6} + \mathrm{7\,O_2} \rightarrow \mathrm{4\,CO_2} + \mathrm{6\,H_2O}$.}
+  \item $\mathrm{Fe_2O_3} + \mathrm{CO} \rightarrow \mathrm{Fe} + \mathrm{CO_2}$ \res{$\mathrm{Fe_2O_3} + \mathrm{3\,CO} \rightarrow \mathrm{2\,Fe} + \mathrm{3\,CO_2}$.}
+  \item $\mathrm{KI} + \mathrm{Pb(NO_3)_2} \rightarrow \mathrm{PbI_2} + \mathrm{KNO_3}$ \res{$\mathrm{2\,KI} + \mathrm{Pb(NO_3)_2} \rightarrow \mathrm{PbI_2} + \mathrm{2\,KNO_3}$.}
+  \item $\mathrm{C_4H_{10}} + \mathrm{O_2} \rightarrow \mathrm{CO_2} + \mathrm{H_2O}$ \res{$\mathrm{2\,C_4H_{10}} + \mathrm{13\,O_2} \rightarrow \mathrm{8\,CO_2} + \mathrm{10\,H_2O}$.}
+  \item $\mathrm{Na} + \mathrm{H_2O} \rightarrow \mathrm{NaOH} + \mathrm{H_2}$ \res{$\mathrm{2\,Na} + \mathrm{2\,H_2O} \rightarrow \mathrm{2\,NaOH} + \mathrm{H_2}$.}
+\end{probs}
+\grupo{En los problemas 20 a 23 diga si la reacción es de síntesis, descomposición, desplazamiento simple o doble
+desplazamiento.}
+\begin{probs}
+  \item $\mathrm{2\,Cu} + \mathrm{O_2} \rightarrow \mathrm{2\,CuO}$ \res{Síntesis.}
+  \item $\mathrm{Zn} + \mathrm{CuSO_4} \rightarrow \mathrm{ZnSO_4} + \mathrm{Cu}$ \res{Desplazamiento simple: el zinc reemplaza al cobre.}
+  \item $\mathrm{AgNO_3} + \mathrm{NaCl} \rightarrow \mathrm{AgCl} + \mathrm{NaNO_3}$ \res{Doble desplazamiento.}
+  \item $\mathrm{2\,NaHCO_3} \rightarrow \mathrm{Na_2CO_3} + \mathrm{H_2O} + \mathrm{CO_2}$ \res{Descomposición.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item En un tubo cerrado se calientan $5.6$~g de hierro con $3.2$~g de azufre y se forma sulfuro de hierro, $\mathrm{FeS}$,
+    sin que sobre nada. ¿Qué masa de $\mathrm{FeS}$ se forma? \res{$5.6 + 3.2 = 8.8$~g.}
+  \item Se calientan $10.0$~g de carbonato de calcio y quedan $5.6$~g de cal viva, $\mathrm{CaO}$. ¿Qué masa de $\mathrm{CO_2}$
+    se liberó? \res{$10.0 - 5.6 = 4.4$~g.}
+  \item Un estudiante quema en un plato $3.0$~g de papel, quedan $0.2$~g de ceniza y concluye que $2.8$~g de materia se
+    destruyeron. ¿Qué error comete? \res{La materia no se destruyó: el $\mathrm{CO_2}$ y el vapor de agua se fueron al aire. Además el papel se unió con oxígeno del aire, así que esos gases pesan más de $2.8$~g.}
+  \item Un alambre de cobre de $6.35$~g se calienta al aire hasta que todo se convierte en óxido de cobre, $\mathrm{CuO}$, de
+    $7.95$~g. ¿Qué masa de oxígeno se unió? ¿Por qué el alambre pesa más? \res{$7.95 - 6.35 = 1.60$~g. Pesa más porque ganó átomos de oxígeno que estaban en el aire.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En un vaso abierto se hace reaccionar zinc con ácido clorhídrico y la masa del vaso baja $0.4$~g. La mejor explicación es
+    que
+    \abcd{el hidrógeno producido escapó al aire}{parte del zinc se destruyó}{el ácido se evaporó por el calor}{la reacción convierte masa en energía}
+    \res{A. El $\mathrm{H_2}$ es un gas y sale del vaso abierto.}
+  \item ¿Cuál ecuación está balanceada?
+    \par\noindent\textbf{A.}~$\mathrm{H_2} + \mathrm{Cl_2} \rightarrow \mathrm{HCl}$
+    \par\noindent\textbf{B.}~$\mathrm{Fe} + \mathrm{O_2} \rightarrow \mathrm{Fe_2O_3}$
+    \par\noindent\textbf{C.}~$\mathrm{2\,Fe} + \mathrm{3\,Cl_2} \rightarrow \mathrm{2\,FeCl_3}$
+    \par\noindent\textbf{D.}~$\mathrm{CO} + \mathrm{O_2} \rightarrow \mathrm{CO_2}$
+    \res{C. Hay $2$ hierros y $6$ cloros a cada lado.}
+  \item Al balancear una ecuación química \emph{no} se permite
+    \abcd{cambiar los coeficientes}{cambiar los subíndices}{contar los átomos de cada lado}{empezar por el carbono}
+    \res{B. Cambiar un subíndice cambia la sustancia.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no se puede balancear $\mathrm{H_2} + \mathrm{O_2} \rightarrow \mathrm{H_2O}$ cambiándola por $\mathrm{H_2} + \mathrm{O_2} \rightarrow \mathrm{H_2O_2}$?
+    \res{Porque $\mathrm{H_2O_2}$ es otra sustancia, el agua oxigenada; la ecuación ya no describiría la reacción que ocurre.}
+  \item Si se pudieran recoger todos los gases y la ceniza de una fogata, ¿pesarían más o menos que la leña que se quemó? Explique.
+    \res{Más: a la masa de la leña se suma la del oxígeno del aire que se unió a ella al arder.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Estequiometría}
+\begin{entrada}
+\begin{repaso}
+  \item Ecuaciones balanceadas (sección 9.1).
+  \item Razones y regla de tres; notación científica: $6.02 \times 10^{23}$.
+  \item Masas de los átomos en la tabla periódica (sección 7.1).
+\end{repaso}
+\introduccion Una fábrica de cal calienta toneladas de piedra caliza y vende la cal viva que queda. Antes de encender el horno
+necesita saber cuánta cal obtendrá, cuánto $\mathrm{CO_2}$ saldrá por la chimenea y cuánta piedra comprar. La ecuación química
+dice qué sustancias intervienen, pero ¿cómo se pasa de una ecuación a kilos? La respuesta es la \textbf{estequiometría}, la
+parte de la química que calcula las cantidades que reaccionan y se producen.
+\begin{center}\itshape ¿Cómo se cuentan los átomos cuando no se pueden ver?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 9.2 de Ciencias Naturales. En la app cuentas por paquetes, sigues la receta y buscas el reactivo que se acaba
+primero; aquí están las definiciones con unidades, la ruta de gramos a gramos y el rendimiento.}
+
+\tema{Contar por paquetes} Los huevos se venden por docenas y el papel por resmas de $500$ hojas: cuando algo es pequeño y
+numeroso, conviene contarlo por paquetes. Los átomos son tan pequeños que en una gota de agua hay más de mil trillones. Por eso
+los químicos usan un paquete enorme.
+
+\begin{definicion}{Mol}
+Un \textbf{mol} es la cantidad de sustancia que contiene $6.02 \times 10^{23}$ partículas (átomos, moléculas o iones). Ese
+número es la \textbf{constante de Avogadro}, $N_A = 6.02 \times 10^{23}$ partículas por mol. El símbolo de la unidad es mol.
+\end{definicion}
+
+Un mol de cualquier sustancia tiene el mismo número de partículas, pero no la misma masa, igual que una docena de clips no pesa
+lo que una docena de ladrillos.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\h/\c/\s/\m in {2/4.8/zgris/C/12,15/10.8/zverde/Al/27,28/25.4/zambar/Cu/63.5}{%
+    \fill[\c!22] (\x,0) rectangle ++(9,\h); \draw[\c,line width=.5pt] (\x,0) rectangle ++(9,\h);
+    \node[font=\zsf\tiny\bfseries,text=ztinta,anchor=south] at (\x+4.5,\h+.4) {\m\ g};
+    \node[font=\zsf\tiny,text=ztinta] at (\x+4.5,-2.5) {1 mol \s};}
+  \draw[ztinta,line width=.4pt] (0,0)--(39,0);
+  \node[font=\zsf\tiny,text=zgris,align=center] at (12,22) {la misma cantidad\\de átomos};
+\end{tikzpicture}}{Tres paquetes con $6.02\times10^{23}$ átomos cada uno. Pesan distinto porque cada átomo pesa distinto.}
+
+\tema{La masa molar} ¿Cuánto pesa un mol? Se eligió el tamaño del paquete de modo que la respuesta sea fácil: un mol de átomos
+pesa, en gramos, lo mismo que la masa atómica que trae la tabla periódica (figura 9.2.1).
+
+\begin{definicion}{Masa molar}
+La \textbf{masa molar} $M$ de una sustancia es la masa de un mol de ella, en gramos por mol (g/mol). Se obtiene sumando las
+masas atómicas de todos los átomos de la fórmula. Entre la masa $m$, la masa molar y el número de moles $n$ vale
+\begin{equation}
+  n \;=\; \frac{m}{M}, \qquad\text{es decir,}\qquad m \;=\; n \cdot M .
+\end{equation}
+\end{definicion}
+
+En este capítulo se usan estas masas atómicas (redondeadas), en g/mol:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}*{13}{c}@{}}\toprule
+H & C & N & O & Na & Mg & Al & S & Cl & K & Ca & Fe & Zn \\ \midrule
+1 & 12 & 14 & 16 & 23 & 24 & 27 & 32 & 35.5 & 39 & 40 & 56 & 65 \\ \bottomrule
+\end{tabular}\end{center}
+y para el cobre, $63.5$.
+
+\begin{ejemplo}{Sumar los átomos}
+Halle la masa molar de (a) la glucosa, $\mathrm{C_6H_{12}O_6}$; (b) el carbonato de calcio, $\mathrm{CaCO_3}$; (c) el sulfato de
+aluminio, $\mathrm{Al_2(SO_4)_3}$.
+
+\solucion Se multiplica la masa de cada átomo por las veces que aparece y se suma.
+\begin{align*}
+\text{(a)}\quad & 6(12) + 12(1) + 6(16) = 72 + 12 + 96 = 180 \text{ g/mol} \\
+\text{(b)}\quad & 40 + 12 + 3(16) = 100 \text{ g/mol} \\
+\text{(c)}\quad & 2(27) + 3\,[\,32 + 4(16)\,] = 54 + 3(96) = 342 \text{ g/mol}
+\end{align*}
+\fin
+\end{ejemplo}
+
+\begin{ejemplo}{De gramos a moléculas}
+Una bebida para deportistas trae $90$~g de glucosa por litro. ¿Cuántos moles y cuántas moléculas de glucosa hay en un litro?
+¿Cuántos átomos de carbono?
+
+\solucion Por (1), $n = \dfrac{90\text{ g}}{180\text{ g/mol}} = 0.5$~mol. Cada mol tiene $N_A$ moléculas:
+\[ 0.5 \text{ mol} \times 6.02\times10^{23}\ \tfrac{\text{moléculas}}{\text{mol}} = 3.01 \times 10^{23} \text{ moléculas.} \]
+Cada molécula tiene $6$ átomos de carbono: $6 \times 3.01\times10^{23} \approx 1.81\times10^{24}$ átomos de C. \fin
+\end{ejemplo}
+
+\tema{La receta} Una receta de arepas dice «$2$ tazas de harina por $1$ de agua tibia». No importa si se hace para dos personas
+o para veinte: la proporción se mantiene. Una ecuación balanceada es la receta de una reacción, y sus coeficientes son las
+proporciones.
+
+\begin{propiedad}{Los coeficientes son una relación entre moles}
+En una ecuación balanceada los coeficientes dan la proporción en que reaccionan y se forman las sustancias, contada en
+partículas y, por tanto, en \textbf{moles}. No dan la proporción en gramos. Si en la ecuación la sustancia A tiene coeficiente
+$a$ y la B coeficiente $b$, entonces
+\[ n_{\mathrm{B}} \;=\; n_{\mathrm{A}} \cdot \frac{b}{a} . \]
+\end{propiedad}
+
+\begin{ejemplo}{Cuánto gasta y cuánto suelta un fogón}
+Con la ecuación $\mathrm{C_3H_8} + \mathrm{5\,O_2} \rightarrow \mathrm{3\,CO_2} + \mathrm{4\,H_2O}$ (ejemplo 3 de la sección 9.1), ¿cuántos moles de
+oxígeno se gastan y cuántos de cada producto se forman al quemar $2.5$~mol de propano?
+
+\solucion La receta es $1 : 5 : 3 : 4$, y se hace $2.5$ veces:
+\[ n_{\mathrm{O_2}} = 2.5 \cdot 5 = 12.5 \text{ mol}, \qquad n_{\mathrm{CO_2}} = 2.5\cdot 3 = 7.5 \text{ mol}, \qquad
+n_{\mathrm{H_2O}} = 2.5 \cdot 4 = 10 \text{ mol}. \]
+\fin
+\end{ejemplo}
+
+\tema{De gramos a gramos} En el laboratorio y en la fábrica no se cuentan moles: se pesan gramos. Pero la receta habla en
+moles. Por eso todo problema de cantidades sigue el mismo camino de ida y vuelta (figura 9.2.2).
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,caja/.style={draw=zazul,line width=.6pt,fill=zfondo,minimum width=20mm,minimum height=9mm,
+    font=\zsf\scriptsize,text=znoche,align=center}]
+  \node[caja] (a) at (0,0) {gramos de A};
+  \node[caja] (b) at (34,0) {moles de A};
+  \node[caja] (c) at (68,0) {moles de B};
+  \node[caja] (d) at (102,0) {gramos de B};
+  \foreach \u/\v/\t/\s in {a/b/{$\div\, M_{\mathrm{A}}$}/{masa molar},b/c/{$\times\, b/a$}/{la receta},c/d/{$\times\, M_{\mathrm{B}}$}/{masa molar}}{%
+    \draw[zcoral,line width=.7pt,-{Stealth[length=1.8mm]}] (\u.east)--(\v.west) node[midway,above=.6mm,font=\zsf\scriptsize,text=zcoral] {\t}
+      node[midway,below=.6mm,font=\zsf\tiny,text=zgris] {\s};}
+\end{tikzpicture}}{La ruta de todo cálculo estequiométrico. La masa molar pasa de gramos a moles y de vuelta; solo el paso del
+centro usa la ecuación.}
+
+\begin{procedimiento}{Cómo resolver un problema de gramos a gramos}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba la ecuación y revise que esté balanceada.
+  \item Pase los gramos del dato a moles, dividiendo entre su masa molar.
+  \item Use los coeficientes para pasar a moles de la sustancia que se pide.
+  \item Pase esos moles a gramos, multiplicando por la masa molar de la sustancia pedida.
+  \item Compruebe con la conservación de la masa: lo que entra debe pesar lo que sale.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{ejemplo}{El horno de cal}
+¿Cuánta cal viva y cuánto dióxido de carbono se obtienen al descomponer $250$~g de carbonato de calcio?
+$\mathrm{CaCO_3} \rightarrow \mathrm{CaO} + \mathrm{CO_2}$.
+
+\solucion Masas molares: $\mathrm{CaCO_3}$ $100$, $\mathrm{CaO}$ $40 + 16 = 56$ y $\mathrm{CO_2}$ $12 + 32 = 44$ g/mol.
+\[ \frac{250 \text{ g}}{100 \text{ g/mol}} = 2.5 \text{ mol de }\mathrm{CaCO_3} \;\xrightarrow{\;1:1:1\;}\;
+2.5 \text{ mol de CaO y } 2.5 \text{ mol de } \mathrm{CO_2}. \]
+Entonces $m_{\mathrm{CaO}} = 2.5 \cdot 56 = 140$~g y $m_{\mathrm{CO_2}} = 2.5\cdot 44 = 110$~g. Comprobación: $140 + 110 = 250$.
+Más de dos quintas partes de la piedra salen como gas por la chimenea. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El propano en gramos}
+¿Cuántos gramos de oxígeno gasta y cuántos gramos de $\mathrm{CO_2}$ y de agua produce la combustión de $88$~g de propano?
+
+\solucion $M_{\mathrm{C_3H_8}} = 3(12) + 8 = 44$ g/mol, así que hay $88 \div 44 = 2$~mol de propano. La receta da
+$2\cdot 5 = 10$~mol de $\mathrm{O_2}$, $2 \cdot 3 = 6$~mol de $\mathrm{CO_2}$ y $2 \cdot 4 = 8$~mol de agua. En gramos:
+\[ \mathrm{O_2}\colon 10 \cdot 32 = 320 \text{ g}, \qquad \mathrm{CO_2}\colon 6\cdot 44 = 264\text{ g}, \qquad
+\mathrm{H_2O}\colon 8\cdot 18 = 144 \text{ g}. \]
+Comprobación: entran $88 + 320 = 408$~g y salen $264 + 144 = 408$~g. Observe que la receta $1 : 5$ en moles es $88 : 320$ en
+gramos: en gramos la proporción es otra. \fin
+\end{ejemplo}
+
+\tema{El que se acaba primero} Un taller arma bicicletas con $2$ ruedas y $1$ marco cada una. Si tiene $30$ ruedas y $12$
+marcos, las ruedas alcanzan para $15$ bicicletas y los marcos para $12$: salen $12$ y sobran $6$ ruedas. Lo que se acaba primero
+decide cuánto se produce. En química pasa lo mismo.
+
+\begin{definicion}{Reactivo límite y reactivo en exceso}
+El \textbf{reactivo límite} es el que se consume por completo primero; la cantidad de producto depende solo de él. Los demás
+son \textbf{reactivos en exceso}: queda una parte sin reaccionar. Para hallarlo se divide la cantidad disponible de cada
+reactivo, en moles, entre su coeficiente: el que da el número menor es el límite.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zlinea,line width=.4pt,rounded corners=1.5pt] (0,0) rectangle (14,16);
+  \foreach \p in {(3.5,13.4),(3.5,9.6),(3.5,5.8),(3.5,2)}{\fill[zgris!70] \p circle (1.5);}
+  \foreach \y in {13,8,3}{\fill[zverde] (8.7,\y) circle (1.4); \fill[zverde] (11.4,\y) circle (1.4);}
+  \draw[zazul,line width=.7pt,-{Stealth[length=1.6mm]}] (15.5,8)--(20,8);
+  \draw[zlinea,line width=.4pt,rounded corners=1.5pt] (21.5,0) rectangle (40,16);
+  \foreach \cx/\cy in {26/11.5,26/4}{%
+    \fill[zverde] (\cx,\cy+2.7) circle (1.3); \fill[zverde] (\cx-2.4,\cy-1.4) circle (1.3); \fill[zverde] (\cx+2.4,\cy-1.4) circle (1.3);
+    \fill[zgris!70] (\cx,\cy) circle (1.5);}
+  \fill[zgris!70] (35.5,11) circle (1.5); \fill[zgris!70] (35.5,5) circle (1.5);
+  \draw[zcoral,line width=.5pt,dashed,rounded corners=1pt] (32.8,2.3) rectangle (38.2,13.7);
+  \node[font=\zsf\tiny,text=zcoral] at (35.5,-2.2) {sobran};
+  \node[font=\zsf\tiny,text=ztinta] at (7,-2.2) {4 Al y 3 $\mathrm{Cl_2}$};
+\end{tikzpicture}}{$2\,\mathrm{Al} + 3\,\mathrm{Cl_2} \rightarrow 2\,\mathrm{AlCl_3}$. Los $3$ $\mathrm{Cl_2}$ dan para una sola
+receta: el cloro limita y sobran $2$ átomos de aluminio.}
+
+\begin{ejemplo}{¿Quién limita?}
+El aluminio reacciona con el cloro: $\mathrm{2\,Al} + \mathrm{3\,Cl_2} \rightarrow \mathrm{2\,AlCl_3}$. Se mezclan $54$~g de aluminio con
+$142$~g de cloro. ¿Cuál es el reactivo límite? ¿Cuánto cloruro de aluminio se forma y cuánto sobra del otro reactivo?
+
+\solucion En moles: $\mathrm{Al}$: $54 \div 27 = 2$~mol; $\mathrm{Cl_2}$: $142 \div 71 = 2$~mol. Hay los mismos moles, pero la
+receta no pide lo mismo de cada uno. Dividiendo entre los coeficientes:
+\[ \mathrm{Al}\colon \frac{2}{\anotab{coeficiente}{2}} = 1 \text{ receta}, \qquad \mathrm{Cl_2}\colon \frac{2}{3} \approx 0.67
+\text{ de receta}. \]
+El cloro limita (figura 9.2.3). Se forman $\tfrac{2}{3}\cdot 2 = \tfrac{4}{3}$~mol de $\mathrm{AlCl_3}$, y como
+$M_{\mathrm{AlCl_3}} = 27 + 3(35.5) = 133.5$ g/mol, eso es $\tfrac{4}{3}\cdot 133.5 = 178$~g. Del aluminio se gastan
+$\tfrac{4}{3}$~mol, que son $36$~g: sobran $54 - 36 = 18$~g. Comprobación: $36 + 142 = 178$. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=4mm,y=125mm]
+  \foreach \v in {0,0.04,0.08,0.12,0.16}{\draw[zlinea,line width=.3pt] (0,\v)--(8.2,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \foreach \x in {0,2,4,6,8}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.004) {\x};}
+  \draw[zazul,line width=.7pt] (0,0)--(5.2,.16)--(8,.16);
+  \foreach \x/\y in {1.3/.04,2.6/.08,3.9/.12,5.2/.16,6.5/.16,7.8/.16}{\fill[white] (\x,\y) circle (1.1pt); \draw[zazul,line width=.6pt] (\x,\y) circle (1.1pt);}
+  \draw[zcoral,line width=.5pt,dashed] (5.2,0)--(5.2,.175);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (5.2,.175) {5.2 g};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (4,-.028) {zinc agregado (g)};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90,anchor=south] at (-1.5,.08) {$\mathrm{H_2}$ (g)};
+\end{tikzpicture}}{Hidrógeno obtenido con la misma cantidad de ácido y cada vez más zinc. Desde $5.2$~g la gráfica se aplana.}
+
+\begin{ejemplo}{Un experimento en el que algo se acaba}
+En seis frascos se pone la misma cantidad de ácido clorhídrico, $0.16$~mol, y masas crecientes de zinc. Se mide la masa del
+hidrógeno que sale: $\mathrm{Zn} + \mathrm{2\,HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Zinc (g) & 1.3 & 2.6 & 3.9 & 5.2 & 6.5 & 7.8 \\
+$\mathrm{H_2}$ (g) & 0.04 & 0.08 & 0.12 & 0.16 & 0.16 & 0.16 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Cuáles son la variable independiente, la dependiente y las controladas? (b) ¿Por qué la gráfica (figura 9.2.4) sube y
+luego se aplana? (c) ¿Cuánto zinc sobra en el último frasco?
+
+\solucion (a) La independiente es la masa de zinc (la que se cambia a propósito); la dependiente, la masa de hidrógeno (la que
+se mide). Se controlan la cantidad y la concentración del ácido, la temperatura y el tamaño de los trozos de zinc.
+(b) Mientras hay poco zinc, el zinc es el límite: duplicarlo duplica el hidrógeno. Con $5.2$~g de zinc, que son
+$5.2 \div 65 = 0.08$~mol, se gasta exactamente el ácido, porque la receta pide el doble: $0.16$~mol de $\mathrm{HCl}$. De ahí en
+adelante el ácido limita y el zinc extra ya no produce más gas. (c) En el último frasco reaccionan $5.2$~g y sobran
+$7.8 - 5.2 = 2.6$~g. \fin
+\end{ejemplo}
+
+\tema{Lo que de verdad sale} La cantidad que predice la ecuación es la \textbf{cantidad teórica}: lo máximo que se puede obtener.
+En la práctica casi siempre sale menos: parte del producto se queda pegada en los recipientes, algunos reactivos no alcanzan a
+reaccionar o se forman otras sustancias.
+
+\begin{definicion}{Rendimiento porcentual}
+\[ \text{rendimiento} \;=\; \frac{\text{cantidad obtenida}}{\text{cantidad teórica}} \cdot 100\,\% . \]
+Nunca pasa del $100\,\%$; si una cuenta da más, el producto está húmedo o impuro, o hay un error.
+\end{definicion}
+
+\begin{ejemplo}{Un rendimiento del noventa por ciento}
+Al calentar $500$~g de carbonato de calcio un estudiante obtiene $252$~g de cal viva. ¿Cuál fue el rendimiento?
+
+\solucion La cantidad teórica sale como en el ejemplo 4: $500 \div 100 = 5$~mol de $\mathrm{CaCO_3}$ dan $5$~mol de
+$\mathrm{CaO}$, que son $5 \cdot 56 = 280$~g. El rendimiento es $\frac{252}{280}\cdot 100\,\% = 90\,\%$. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El reactivo límite \emph{no} es siempre el que está en menor cantidad. En el ejemplo 6 había los mismos moles de los dos
+    y limitó el cloro, porque la receta pide más de él. Hay que dividir entre los coeficientes.
+  \item Los coeficientes de una ecuación nunca se aplican a los gramos. Decir «$1$ g de propano gasta $5$ g de oxígeno» es el
+    error más frecuente; la proporción en gramos es $44 : 160$.
+  \item La conservación de la masa vale para el total, no para cada sustancia, y tampoco para los moles: en el horno de cal
+    entra $1$ mol de sólido y salen $2$ moles de sustancias.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un estudiante calcula cuánto oxígeno se necesita para quemar $44$~g de propano, $\mathrm{C_3H_8} + \mathrm{5\,O_2} \rightarrow \mathrm{3\,CO_2 +
+4\,H_2O}$. Paso 1: $44 \text{ g} \div 44 \text{ g/mol} = 1$~mol de propano. Paso 2: la ecuación dice que $1$~mol de propano
+gasta $5$~mol de $\mathrm{O_2}$. Paso 3: $5 \text{ mol} \times 16 \text{ g/mol} = 80$~g. Paso 4: se necesitan $80$~g de
+oxígeno. ¿En qué paso está el error?
+\par\vspace{2mm}
+\opc{A}{En el paso 1.}\quad\opc{B}{En el paso 2.}\quad\opc{C}{En el paso 3.}\quad\opc{D}{En el paso 4.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} El oxígeno del aire es $\mathrm{O_2}$: su masa molar es $32$ g/mol, no $16$. Lo
+  correcto es $5 \times 32 = 160$~g.}
+\trampa{zcoral}{\textbf{A}: el paso 1 está bien; la masa molar del propano es $3(12) + 8 = 44$ g/mol.}
+\trampa{zcoral}{\textbf{B}: el paso 2 está bien; es la receta $1 : 5$ de la ecuación.}
+\trampa{zcoral}{\textbf{D}: el paso 4 da un número equivocado, pero solo repite lo del paso 3. En «¿en qué paso está el
+  error?» se marca el primer paso que falla.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{Use las masas atómicas de la tabla de esta sección. En los problemas 1 a 6 halle la masa molar.}
+\begin{probs}
+  \item $\mathrm{NaOH}$ \res{$23 + 16 + 1 = 40$ g/mol.}
+  \item $\mathrm{H_2SO_4}$ \res{$2 + 32 + 64 = 98$ g/mol.}
+  \item $\mathrm{Ca(OH)_2}$ \res{$40 + 2(17) = 74$ g/mol.}
+  \item $\mathrm{C_2H_5OH}$ \res{$24 + 6 + 16 = 46$ g/mol.}
+  \item $\mathrm{Fe_2O_3}$ \res{$112 + 48 = 160$ g/mol.}
+  \item $\mathrm{NH_4Cl}$ \res{$14 + 4 + 35.5 = 53.5$ g/mol.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use $N_A = 6.02 \times 10^{23}$.}
+\begin{probs}
+  \item ¿Cuántos moles hay en $92$~g de etanol, $\mathrm{C_2H_5OH}$? \res{$92 \div 46 = 2$~mol.}
+  \item ¿Cuántos gramos pesan $0.25$~mol de $\mathrm{H_2SO_4}$? \res{$0.25 \cdot 98 = 24.5$~g.}
+  \item ¿Cuántas moléculas hay en $4.5$~mol de agua? \res{$4.5 \cdot 6.02\times10^{23} \approx 2.71\times10^{24}$.}
+  \item ¿Cuántos moles son $1.204 \times 10^{24}$ átomos de hierro? ¿Cuánto pesan? \res{$2$~mol; $112$~g.}
+  \item ¿Cuántos átomos de oxígeno hay en $0.5$~mol de $\mathrm{CO_2}$? \res{$1$~mol de átomos de O: $6.02\times10^{23}$.}
+  \item ¿Qué pesa más, $1$~mol de aluminio o $0.5$~mol de cobre? \res{El medio mol de cobre: $31.75$~g contra $27$~g.}
+\end{probs}
+\grupo{En los problemas 13 a 18 use $\mathrm{2\,C_2H_6} + \mathrm{7\,O_2} \rightarrow \mathrm{4\,CO_2} + \mathrm{6\,H_2O}$.}
+\begin{probs}
+  \item ¿Cuántos moles de $\mathrm{O_2}$ reaccionan con $4$~mol de $\mathrm{C_2H_6}$? \res{$4 \cdot \tfrac{7}{2} = 14$~mol.}
+  \item ¿Cuántos moles de $\mathrm{CO_2}$ salen de $3$~mol de $\mathrm{C_2H_6}$? \res{$3 \cdot \tfrac{4}{2} = 6$~mol.}
+  \item ¿Cuántos moles de $\mathrm{C_2H_6}$ hacen falta para obtener $18$~mol de agua? \res{$18 \cdot \tfrac{2}{6} = 6$~mol.}
+  \item ¿Cuántos gramos de $\mathrm{CO_2}$ salen de $60$~g de $\mathrm{C_2H_6}$? \res{$60 \div 30 = 2$~mol; $4$~mol de $\mathrm{CO_2}$: $176$~g.}
+  \item ¿Cuántos gramos de $\mathrm{O_2}$ se gastan con $15$~g de $\mathrm{C_2H_6}$? \res{$0.5$~mol de etano gastan $1.75$~mol de $\mathrm{O_2}$: $56$~g.}
+  \item ¿Cuántos gramos de agua salen de $45$~g de $\mathrm{C_2H_6}$? \res{$1.5$~mol de etano dan $4.5$~mol de agua: $81$~g.}
+\end{probs}
+\grupo{En los problemas 19 a 22 use $\mathrm{Fe_2O_3} + \mathrm{3\,CO} \rightarrow \mathrm{2\,Fe} + \mathrm{3\,CO_2}$.}
+\begin{probs}
+  \item Se tienen $2$~mol de $\mathrm{Fe_2O_3}$ y $4.5$~mol de $\mathrm{CO}$. ¿Cuál es el reactivo límite? \res{El $\mathrm{CO}$: alcanza para $4.5 \div 3 = 1.5$ recetas; el óxido, para $2$.}
+  \item ¿Cuántos moles de hierro se obtienen en el problema 19? \res{$1.5 \cdot 2 = 3$~mol.}
+  \item ¿Cuánto $\mathrm{Fe_2O_3}$ sobra en el problema 19? \res{$2 - 1.5 = 0.5$~mol, que son $80$~g.}
+  \item Con $320$~g de $\mathrm{Fe_2O_3}$ y $168$~g de $\mathrm{CO}$, ¿cuál limita y cuántos gramos de hierro salen?
+    \res{Ninguno sobra: $2$~mol de óxido y $6$~mol de CO dan $2$ recetas cada uno. Salen $4$~mol de Fe: $224$~g.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un horno descompone $1\,000$~kg de carbonato de calcio. La cantidad teórica de cal viva es $560$~kg y se obtienen
+    $476$~kg. ¿Cuál es el rendimiento? \res{$476 \div 560 = 0.85$: $85\,\%$.}
+  \item Un mechero gasta $22$~g de propano. ¿Cuántos gramos de $\mathrm{CO_2}$ suelta? \res{$0.5$~mol de propano dan $1.5$~mol de $\mathrm{CO_2}$: $66$~g.}
+  \item Un antiácido contiene hidróxido de magnesio: $\mathrm{Mg(OH)_2} + \mathrm{2\,HCl} \rightarrow \mathrm{MgCl_2} + \mathrm{2\,H_2O}$. ¿Cuántos gramos de
+    $\mathrm{HCl}$ neutralizan $2.9$~g de $\mathrm{Mg(OH)_2}$? \res{$2.9 \div 58 = 0.05$~mol; $0.1$~mol de HCl: $3.65$~g.}
+  \item Un taller arma triciclos con $3$ ruedas y $1$ marco cada uno. Tiene $40$ ruedas y $15$ marcos. ¿Cuántos triciclos arma,
+    qué limita y qué sobra? \res{$13$ triciclos; limitan las ruedas; sobran $1$ rueda y $2$ marcos.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En $\mathrm{N_2} + \mathrm{O_2} \rightarrow \mathrm{2\,NO}$, $28$~g de nitrógeno reaccionan exactamente con
+    \abcd{$16$~g de oxígeno}{$32$~g de oxígeno}{$28$~g de oxígeno}{$64$~g de oxígeno}
+    \res{B. $28$~g de $\mathrm{N_2}$ son $1$~mol, que reacciona con $1$~mol de $\mathrm{O_2}$: $32$~g.}
+  \item Al descomponer $50$~g de $\mathrm{CaCO_3}$ se obtienen $28$~g de $\mathrm{CaO}$. La masa de $\mathrm{CO_2}$ formada es
+    \abcd{$22$~g}{$50$~g}{$28$~g}{$78$~g}
+    \res{A. Por la conservación de la masa: $50 - 28 = 22$~g.}
+  \item Se esperaban $80$~g de un producto y se obtuvieron $68$~g. El rendimiento fue de
+    \abcd{$68\,\%$}{$85\,\%$}{$12\,\%$}{$118\,\%$}
+    \res{B. $68 \div 80 = 0.85$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un mol de hierro y un mol de aluminio tienen el mismo número de átomos y, sin embargo, distinta masa?
+    \res{Porque el mol cuenta partículas, y un átomo de hierro pesa más que uno de aluminio ($56$ frente a $27$).}
+  \item ¿Puede el reactivo límite ser el que está en mayor cantidad de moles? Dé un ejemplo.
+    \res{Sí, si la receta pide mucho más de él. En $\mathrm{Zn} + \mathrm{2\,HCl}$, con $3$~mol de HCl y $2$ de Zn, limita el HCl.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Ácidos, bases y pH}
+\begin{entrada}
+\begin{repaso}
+  \item Iones: átomos o grupos con carga, como $\mathrm{H^+}$ y $\mathrm{OH^-}$ (sección 7.2).
+  \item Potencias de diez: $10^{-3} = 0.001$ y $10^{3} \div 10^{1} = 10^{2}$.
+  \item Moles y ecuaciones balanceadas (secciones 9.1 y 9.2).
+\end{repaso}
+\introduccion El jugo del estómago es tan ácido que podría disolver un trozo de zinc, y sin embargo el estómago no se digiere
+a sí mismo. La sangre debe mantenerse casi exactamente en el mismo punto entre ácido y básico; el agua de una piscina, un
+champú y un suelo de cultivo también tienen su punto. ¿Cómo se mide qué tan ácida es una sustancia? ¿Y qué significa que una
+sea «mil veces más ácida» que otra si las dos parecen agua?
+\end{entrada}
+
+\enlaapp{Lección 9.3 de Ciencias Naturales. En la app usas indicadores, mueves muestras por la escala y comparas neutralizar
+con diluir; aquí están las definiciones con iones, la relación entre pH y concentración, los cálculos de neutralización y un
+experimento.}
+
+\tema{Ácidos y bases} Desde hace siglos se agrupan ciertas sustancias por cómo se comportan. Los \textbf{ácidos} suaves, como
+el del limón o el del tomate, saben agrios y atacan algunos metales. Las \textbf{bases}, como el bicarbonato o la cal, se
+sienten resbalosas y deshacen las grasas. Al mezclar un ácido con una base, las dos propiedades se apagan. A finales del siglo
+XIX el químico sueco Svante Arrhenius explicó la diferencia con iones.
+
+\begin{definicion}{Ácido y base}
+Un \textbf{ácido} es una sustancia que, disuelta en agua, libera iones hidrógeno, $\mathrm{H^+}$. Una \textbf{base} es una
+sustancia que, disuelta en agua, libera iones hidróxido, $\mathrm{OH^-}$, o atrapa los iones $\mathrm{H^+}$. Por ejemplo:
+\[ \anota{ácido}{\mathrm{HCl(ac)}} \rightarrow \mathrm{H^+(ac)} + \mathrm{Cl^-(ac)}, \qquad
+   \anota{base}{\mathrm{NaOH(ac)}} \rightarrow \mathrm{Na^+(ac)} + \mathrm{OH^-(ac)} . \]
+Una disolución es \textbf{neutra} cuando tiene tantos $\mathrm{H^+}$ como $\mathrm{OH^-}$.
+\end{definicion}
+
+Nunca se prueba ni se toca una sustancia para saber si es ácida o básica: los ácidos y las bases fuertes queman la piel y los
+ojos. Para eso se usan los \textbf{indicadores}, sustancias que cambian de color según la acidez. El papel tornasol se pone rojo
+en un ácido y azul en una base. La fenolftaleína es incolora en los ácidos y en las disoluciones neutras, y se pone rosada
+cuando la disolución es bastante básica. El papel indicador universal toma un color distinto para cada valor de la escala que
+sigue.
+
+\tema{La escala de pH} La cantidad de iones $\mathrm{H^+}$ en una disolución se mide como una \emph{concentración}: cuántos
+moles hay en cada litro (mol/L; se estudia a fondo en la sección 11.2). En los productos de la casa esa concentración va desde
+cerca de $0.1$~mol/L hasta números diminutos como $0.000\,000\,000\,000\,1$~mol/L. Para no escribir tantos ceros se usa el
+exponente.
+
+\begin{definicion}{pH}
+El \textbf{pH} de una disolución es el número que cumple
+\begin{equation}
+  [\mathrm{H^+}] \;=\; 10^{-\mathrm{pH}} \ \text{mol/L},
+\end{equation}
+donde $[\mathrm{H^+}]$ es la concentración de iones hidrógeno. A $25\,^{\circ}$C, una disolución con pH menor que $7$ es
+\textbf{ácida}, con pH igual a $7$ es \textbf{neutra} y con pH mayor que $7$ es \textbf{básica} (o alcalina). La escala suele
+ir de $0$ a $14$.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=8.4mm,y=1mm]
+  \foreach \c [count=\i from 0] in {zcoral,zcoral!85!zambar,zcoral!55!zambar,zambar,zambar!70!zverde,zambar!35!zverde,zverde!80!zambar,zverde,zverde!70!zazul,zverde!35!zazul,zazul!80!zverde,zazul,zazul!60!zviol,zviol}{%
+    \fill[\c!70] (\i,0) rectangle ++(1,6);}
+  \draw[znoche,line width=.4pt] (0,0) rectangle (14,6);
+  \foreach \i in {0,...,14}{\draw[znoche,line width=.3pt] (\i,0)--(\i,-1.2); \node[font=\zsf\tiny,text=ztinta,anchor=north] at (\i,-1.4) {\i};}
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral,anchor=south west] at (0,7) {más ácido};
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!80!black,anchor=south] at (7,7) {neutro};
+  \node[font=\zsf\scriptsize\bfseries,text=zviol,anchor=south east] at (14,7) {más básico};
+  \foreach \p/\t/\h/\an in {1.5/{jugo gástrico}/-8/north,2.5/{gaseosa de cola}/-13/north,6.6/leche/-8/north east,7/{agua pura}/-13/north,8.1/{agua de mar}/-18/north,11.5/{amoníaco de limpieza}/-8/north}{%
+    \draw[zgris,line width=.3pt] (\p,-4.2)--(\p,\h+1.6); \fill[znoche] (\p,-4.2) circle (.5pt);
+    \node[font=\zsf\tiny,text=ztinta,anchor=\an] at (\p+.08,\h+1.6) {\t};}
+  \draw[zgris,line width=.3pt] (14,-4.2)--(14,-11.4); \fill[znoche] (14,-4.2) circle (.5pt);
+  \node[font=\zsf\tiny,text=ztinta,anchor=north east] at (14.15,-11.4) {destapador de cañerías};
+\end{tikzpicture}}{La escala de pH con algunas sustancias comunes (valores aproximados). Cada número a la izquierda significa diez
+veces más iones $\mathrm{H^+}$.}
+
+\begin{ejemplo}{Del pH a la concentración}
+Halle $[\mathrm{H^+}]$ en (a) una gaseosa de pH $3$ y (b) una disolución de pH $11$. ¿Cuál es ácida?
+
+\solucion Por (1): (a) $[\mathrm{H^+}] = 10^{-3} = 0.001$~mol/L. (b) $[\mathrm{H^+}] = 10^{-11}$~mol/L, cien millones de veces
+menos. La de pH $3$ es ácida y la de pH $11$ es básica. Observe el signo menos de (1): \emph{a mayor pH, menos iones
+$\mathrm{H^+}$}. \fin
+\end{ejemplo}
+
+\tema{Por diez} Como el pH es un exponente, la escala no avanza de uno en uno. Bajar el pH en una unidad multiplica por diez la
+cantidad de iones $\mathrm{H^+}$.
+
+\begin{propiedad}{Cada unidad de pH es un factor de diez}
+Si dos disoluciones tienen pH $p_1 < p_2$, la primera tiene $10^{\,p_2 - p_1}$ veces más iones $\mathrm{H^+}$ que la segunda.
+Una diferencia de $1$ es un factor de $10$; de $2$, un factor de $100$; de $3$, un factor de $1\,000$.
+\end{propiedad}
+
+\begin{ejemplo}{Dos champús}
+Un champú tiene pH $5.5$ y otro, pH $7.5$. ¿Cuántas veces más iones $\mathrm{H^+}$ tiene el primero?
+
+\solucion La diferencia es $7.5 - 5.5 = 2$ unidades: $10^2 = 100$ veces más. El error típico es decir «un poco más ácido» porque
+los números $5.5$ y $7.5$ se ven cercanos, o calcular $7.5 \div 5.5 \approx 1.4$. Los valores de pH no se dividen: se restan,
+y la resta va de exponente. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un décimo que pesa}
+Desde el siglo XIX el pH de la superficie del océano ha bajado de cerca de $8.2$ a cerca de $8.1$, porque el mar absorbe parte
+del $\mathrm{CO_2}$ que emitimos. ¿En qué porcentaje aumentaron los iones $\mathrm{H^+}$? (Use $10^{0.1} \approx 1.26$.)
+
+\solucion La diferencia es $0.1$: los iones $\mathrm{H^+}$ se multiplicaron por $10^{0.1} \approx 1.26$, un aumento cercano al
+$26\,\%$. El mar sigue siendo básico ($8.1 > 7$), pero un cambio de una décima en el pH ya es un cambio de una cuarta parte en
+la acidez. Eso afecta a los corales y a los animales que construyen conchas. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral] (2,4) circle (1.6); \node[font=\zsf\tiny,text=white] at (2,4) {H};
+  \node[font=\zsf\tiny,text=zcoral] at (2,7.4) {$\mathrm{H^+}$};
+  \node[font=\zsf\scriptsize,text=ztinta] at (6.2,4) {$+$};
+  \fill[zazul] (11,4) circle (2.2); \fill[zgris!60] (14.4,4) circle (1.4);
+  \node[font=\zsf\tiny,text=white] at (11,4) {O}; \node[font=\zsf\tiny,text=white] at (14.4,4) {H};
+  \node[font=\zsf\tiny,text=zazul] at (12.4,8.2) {$\mathrm{OH^-}$};
+  \draw[zverde,line width=.7pt,-{Stealth[length=1.6mm]}] (17.6,4)--(22.4,4);
+  \fill[zazul] (29,4.6) circle (2.2); \fill[zcoral] (26.1,2.6) circle (1.4); \fill[zgris!60] (31.9,2.6) circle (1.4);
+  \node[font=\zsf\tiny,text=white] at (29,4.6) {O};
+  \node[font=\zsf\tiny,text=ztinta] at (29,9) {$\mathrm{H_2O}$};
+\end{tikzpicture}}{El corazón de toda neutralización: un ion $\mathrm{H^+}$ y un ion $\mathrm{OH^-}$ forman una molécula de
+agua.}
+
+\tema{Neutralizar} Cuando un ácido y una base se encuentran, los $\mathrm{H^+}$ del ácido y los $\mathrm{OH^-}$ de la base se
+unen y forman agua (figura 9.3.2). Los otros iones quedan juntos formando una \emph{sal}.
+
+\begin{definicion}{Neutralización}
+Una \textbf{neutralización} es la reacción de un ácido con una base:
+\[ \text{ácido} + \text{base} \;\rightarrow\; \text{sal} + \text{agua}, \qquad\text{por ejemplo}\qquad
+\mathrm{HCl} + \mathrm{NaOH} \rightarrow \mathrm{NaCl} + \mathrm{H_2O} . \]
+En el fondo, la reacción es $\mathrm{H^+} + \mathrm{OH^-} \rightarrow \mathrm{H_2O}$. La disolución queda neutra cuando los moles de
+$\mathrm{H^+}$ que aporta el ácido son iguales a los moles de $\mathrm{OH^-}$ que aporta la base.
+\end{definicion}
+
+\begin{ejemplo}{Cuánto ácido apaga una tableta}
+Un antiácido contiene $0.78$~g de hidróxido de aluminio, que neutraliza el ácido clorhídrico del estómago:
+$\mathrm{Al(OH)_3} + \mathrm{3\,HCl} \rightarrow \mathrm{AlCl_3} + \mathrm{3\,H_2O}$. ¿Cuántos moles de $\mathrm{HCl}$ neutraliza?
+
+\solucion $M_{\mathrm{Al(OH)_3}} = 27 + 3(16 + 1) = 78$ g/mol, así que la tableta tiene $0.78 \div 78 = 0.010$~mol. Cada unidad
+aporta tres $\mathrm{OH^-}$, y la receta es $1 : 3$:
+\[ n_{\mathrm{HCl}} = 0.010 \cdot 3 = 0.030 \text{ mol, que son } 0.030 \cdot 36.5 \approx 1.1 \text{ g de HCl.} \]
+\fin
+\end{ejemplo}
+
+\tema{Diluir no es neutralizar} Si a un ácido se le agrega agua, los iones $\mathrm{H^+}$ no desaparecen: se reparten en más
+volumen. La concentración baja y el pH sube, pero el agua no tiene $\mathrm{OH^-}$ de sobra para «pasarse» al lado básico.
+
+\begin{ejemplo}{Agua y más agua}
+Una disolución de ácido clorhídrico tiene pH $2$. ¿Qué pH tiene si se diluye $10$ veces? ¿Y $100$ veces? ¿Puede llegar a pH $9$
+si se le agrega muchísima agua?
+
+\solucion Diluir $10$ veces divide la concentración entre $10$: $[\mathrm{H^+}]$ pasa de $10^{-2}$ a $10^{-3}$, y el pH a $3$.
+Diluir $100$ veces la lleva a $10^{-4}$: pH $4$. Con más y más agua el pH se acerca a $7$, el del agua pura, pero nunca lo
+pasa: diluir un ácido no lo vuelve básico. Para llegar a pH $9$ hace falta agregar una base. \fin
+\end{ejemplo}
+
+
+\tema{La curva de una neutralización} En el laboratorio se neutraliza agregando la base poco a poco con una bureta (un tubo con
+llave y escala) y midiendo el pH. La gráfica que resulta tiene una forma típica.
+
+\begin{ejemplo}{Leer la curva}
+A $25$~mL de ácido clorhídrico de concentración $0.10$~mol/L se le agrega, gota a gota, hidróxido de sodio de la misma
+concentración. La figura 9.3.3 muestra el pH. (a) ¿Cuántos moles de ácido había? (b) ¿Con cuánta base se neutraliza?
+(c) Describa la curva.
+\figmargen{\begin{tikzpicture}[x=.95mm,y=2.3mm]
+  \foreach \v in {0,7,14}{\draw[zlinea,line width=.3pt] (0,\v)--(40,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.4,\v) {\v};}
+  \foreach \v in {3.5,10.5}{\draw[zlinea!60,line width=.2pt] (0,\v)--(40,\v);}
+  \foreach \x in {0,10,20,30,40}{\node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.3) {\x};}
+  \draw[zgris,line width=.4pt,dashed] (25,0)--(25,14);
+  \draw[zcoral,line width=.8pt,line join=round] plot coordinates {(0,1.00) (5,1.18) (10,1.37) (15,1.60) (20,1.95) (22,2.20) (24,2.69) (24.5,3.0) (24.9,3.70) (25,7.0) (25.1,10.30) (25.5,11.0) (26,11.29) (28,11.75) (30,11.96) (35,12.22) (40,12.36)};
+  \fill[zverde] (25,7) circle (1.1pt);
+  \node[font=\zsf\tiny,text=zverde!80!black,anchor=west] at (26,6.4) {neutro};
+  \node[font=\zsf\tiny,text=ztinta,anchor=north] at (20,-2.2) {base agregada (mL)};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90,anchor=south] at (-3.4,7) {pH};
+\end{tikzpicture}}{pH de $25$~mL de ácido mientras se le agrega una base de la misma concentración. El salto está en $25$~mL.}
+
+\solucion (a) $n = 0.10 \text{ mol/L} \times 0.025 \text{ L} = 0.0025$~mol de $\mathrm{HCl}$. (b) La receta es $1 : 1$, así
+que se necesitan $0.0025$~mol de $\mathrm{NaOH}$; a $0.10$~mol/L eso es $0.0025 \div 0.10 = 0.025$~L, es decir, $25$~mL.
+(c) Al principio el pH sube muy poco: aunque se gasten iones $\mathrm{H^+}$, quedan muchos. Muy cerca de $25$~mL quedan tan
+pocos que una sola gota hace saltar el pH de cerca de $3$ a más de $10$; en el centro del salto está el punto neutro, pH $7$.
+Después sobra base y el pH sube despacio hacia el de la base sola. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Qué antiácido rinde más?}
+Un grupo compara tres antiácidos. Disuelve una tableta de cada uno en $50$~mL de agua con unas gotas de indicador y agrega
+ácido clorhídrico diluido, siempre el mismo, hasta que el color cambia.
+\begin{center}\zsf\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & A & B & C \\ \midrule
+Masa de la tableta (g) & 1.0 & 1.5 & 0.5 \\
+Ácido gastado (mL) & 18 & 24 & 12 \\ \bottomrule
+\end{tabular}\end{center}
+(a) ¿Qué se controló y por qué? (b) ¿Cuál neutraliza más por tableta? ¿Y por gramo? (c) ¿Cuál conclusión permiten los datos?
+
+\solucion (a) Se controlaron el volumen de agua, el indicador y el ácido (el mismo tipo y la misma concentración), para que la
+única diferencia sea el antiácido. (b) Por tableta gana B, con $24$~mL. Por gramo: A $18 \div 1.0 = 18$, B
+$24 \div 1.5 = 16$ y C $12 \div 0.5 = 24$~mL/g: gana C. (c) Los datos permiten decir que, gramo a gramo, el antiácido C es el que
+más ácido neutraliza, y que una tableta de B neutraliza más que una de A o de C. No permiten decir cuál «cura mejor» ni cuál es
+más seguro: eso no se midió. Además, con una sola tableta de cada uno, convendría repetir la prueba. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un pH de $0$ no significa «sin ácido»: significa muchísimo ácido, $[\mathrm{H^+}] = 10^{0} = 1$~mol/L. Hay incluso
+    disoluciones con pH negativo o mayor que $14$.
+  \item El agua pura sí tiene iones $\mathrm{H^+}$: a $25\,^{\circ}$C tiene $10^{-7}$~mol/L, y la misma cantidad de
+    $\mathrm{OH^-}$. Es neutra porque los dos están empatados, no porque no tenga ninguno.
+  \item «Fuerte» y «concentrado» son cosas distintas. Un ácido fuerte, como el clorhídrico, suelta todos sus $\mathrm{H^+}$; uno
+    débil, como el del vinagre, solo una parte. Un ácido fuerte muy diluido puede tener un pH más alto que uno débil concentrado.
+  \item Para neutralizar un derrame se usa una base \emph{suave}, poco a poco: una base fuerte en exceso deja el lugar tan
+    peligroso como estaba, pero del lado básico.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un agricultor mide el pH de cuatro lotes: $4.5$, $5.5$, $6.0$ y $7.5$. Su cultivo crece mejor con un pH entre $6.0$ y $7.0$.
+¿Cuál afirmación es correcta?
+\par\vspace{2mm}
+\opc{A}{El lote de pH $4.5$ tiene diez veces más iones $\mathrm{H^+}$ que el de pH $5.5$.}
+\opc{B}{El lote de pH $4.5$ es apenas un poco más ácido que el de $5.5$, porque solo los separa una unidad.}
+\opc{C}{Para corregir el lote de pH $7.5$ conviene agregarle cal, que es una base.}
+\opc{D}{El lote de pH $6.0$ tiene más iones $\mathrm{H^+}$ que el de pH $5.5$.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Una unidad de pH es un factor de $10$.}
+\trampa{zcoral}{\textbf{B} lee la escala como si fuera de uno en uno; una unidad es diez veces.}
+\trampa{zcoral}{\textbf{C}: el lote de $7.5$ ya es básico; la cal lo alejaría más. Habría que bajarle el pH, no subírselo.}
+\trampa{zcoral}{\textbf{D} olvida el signo menos: a mayor pH, menos $\mathrm{H^+}$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la sustancia es ácida, básica o neutra.}
+\begin{probs}
+  \item Jugo de tomate, pH $4.2$. \res{Ácida.}
+  \item Una pasta dental de pH $9$. \res{Básica.}
+  \item Agua destilada a $25\,^{\circ}$C, pH $7$. \res{Neutra.}
+  \item Blanqueador de ropa, pH $12.5$. \res{Básica.}
+  \item Jugo de naranja, pH $3.5$. \res{Ácida.}
+  \item Una disolución con $[\mathrm{H^+}] = 10^{-9}$~mol/L. \res{pH $9$: básica.}
+\end{probs}
+\grupo{En los problemas 7 a 12 use que cada unidad de pH es un factor de diez.}
+\begin{probs}
+  \item Una disolución tiene pH $3$ y otra pH $6$. ¿Cuántas veces más $\mathrm{H^+}$ tiene la primera? \res{$10^3 = 1\,000$ veces.}
+  \item ¿Cuántas veces más $\mathrm{H^+}$ tiene una muestra de pH $4.5$ que una de pH $5.5$? \res{$10$ veces.}
+  \item Una disolución pasa de pH $10$ a pH $12$. ¿Cómo cambia $[\mathrm{H^+}]$? \res{Se divide entre $100$.}
+  \item ¿Cuál es el pH si $[\mathrm{H^+}] = 0.0001$~mol/L? \res{$0.0001 = 10^{-4}$: pH $4$.}
+  \item ¿Cuánto vale $[\mathrm{H^+}]$ a pH $8$? \res{$10^{-8}$~mol/L.}
+  \item Una muestra tiene $10\,000$ veces menos $\mathrm{H^+}$ que otra de pH $2$. ¿Cuál es su pH? \res{$10\,000 = 10^4$: pH $2 + 4 = 6$.}
+\end{probs}
+\grupo{En los problemas 13 a 18 neutralice o diluya.}
+\begin{probs}
+  \item Complete: $\mathrm{HNO_3} + \mathrm{KOH} \rightarrow $ \res{$\mathrm{KNO_3} + \mathrm{H_2O}$.}
+  \item Complete y balancee: $\mathrm{H_2SO_4} + \mathrm{NaOH} \rightarrow \mathrm{Na_2SO_4} + \mathrm{H_2O}$ \res{$\mathrm{H_2SO_4} + \mathrm{2\,NaOH} \rightarrow \mathrm{Na_2SO_4} + \mathrm{2\,H_2O}$.}
+  \item ¿Cuántos moles de $\mathrm{NaOH}$ neutralizan $0.15$~mol de $\mathrm{HCl}$? \res{$0.15$~mol (receta $1 : 1$).}
+  \item ¿Cuántos gramos de $\mathrm{NaOH}$ neutralizan $0.05$~mol de $\mathrm{H_2SO_4}$? \res{$0.10$~mol de NaOH: $4.0$~g.}
+  \item Una disolución de ácido clorhídrico de pH $1$ se diluye $1\,000$ veces. ¿Qué pH queda? \res{pH $4$.}
+  \item A una disolución de pH $3$ se le agrega muchísima agua. ¿Puede quedar con pH $8$? \res{No: el pH se acerca a $7$ sin pasarlo.}
+\end{probs}
+\grupo{En los problemas 19 a 22 use la tabla: pH de $20$~mL de una base mientras se le agrega un ácido de la misma
+concentración.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}cc@{\hspace{7mm}}cc@{}}\toprule
+Ácido (mL) & pH & Ácido (mL) & pH \\ \midrule
+0 & 13.0 & 20 & 7.0 \\ 5 & 12.8 & 21 & 2.6 \\ 10 & 12.5 & 25 & 2.0 \\ 15 & 12.2 & 30 & 1.7 \\ 19 & 11.4 & & \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿La disolución inicial es ácida o básica? \res{Básica: pH $13$.}
+  \item ¿Con cuántos mililitros de ácido queda neutra? \res{Con $20$~mL.}
+  \item ¿Entre qué volúmenes cambia más el pH? \res{Entre $19$ y $21$~mL: de $11.4$ a $2.6$.}
+  \item Con $30$~mL agregados, ¿qué está en exceso? \res{El ácido: el pH es $1.7$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una tableta antiácida tiene $0.5$~g de carbonato de calcio:
+    $\mathrm{CaCO_3} + \mathrm{2\,HCl} \rightarrow \mathrm{CaCl_2} + \mathrm{H_2O} + \mathrm{CO_2}$. ¿Cuántos moles de $\mathrm{HCl}$ neutraliza?
+    \res{$0.5 \div 100 = 0.005$~mol; $0.010$~mol de HCl.}
+  \item El agua de una piscina pasa de pH $7.8$ a pH $7.2$. ¿Cuántas veces más $\mathrm{H^+}$ tiene ahora? (Use
+    $10^{0.6} \approx 4$.) \res{Cerca de $4$ veces más.}
+  \item Una fábrica tiene agua residual de pH $11$ y la norma exige un pH entre $6$ y $9$. ¿Qué debe hacer antes de verterla?
+    ¿Por qué no basta con diluirla un poco? \res{Neutralizarla con un ácido, midiendo el pH. Para llegar solo con agua a pH $9$ tendría que diluirla $100$ veces: un volumen enorme.}
+  \item Unas gotas de fenolftaleína dejan incolora una disolución. ¿Se puede concluir que es ácida? \res{No: la fenolftaleína también es incolora en disoluciones neutras y poco básicas; solo se sabe que no es bastante básica.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item La disolución X tiene pH $5$ y la Y, pH $2$. Es correcto afirmar que
+    \abcd{Y tiene mil veces más $\mathrm{H^+}$ que X}{X es tres veces más ácida que Y}{Y es básica}{Y tiene tres veces más $\mathrm{H^+}$ que X}
+    \res{A. Tres unidades de pH: $10^3 = 1\,000$.}
+  \item Para neutralizar ácido de batería derramado en el piso conviene echar
+    \abcd{agua abundante, solo eso}{bicarbonato de sodio en polvo, poco a poco}{soda cáustica concentrada}{vinagre}
+    \res{B. Es una base suave: neutraliza sin dejar un exceso peligroso. El agua sola diluye y esparce; la soda es una base fuerte; el vinagre es otro ácido.}
+  \item Si a un jabón líquido de pH $10$ se le agrega agua, su pH
+    \abcd{sube hacia $14$}{baja hacia $7$ sin pasar de $7$}{pasa a ser ácido}{no cambia}
+    \res{B. Diluir acerca el pH a $7$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Alguien dice: «La disolución A es el doble de ácida que la B porque su pH, $3$, es la mitad del de B, $6$». ¿Qué está
+    mal? \res{El pH no se divide: la diferencia de $3$ unidades significa que A tiene $1\,000$ veces más $\mathrm{H^+}$.}
+  \item Si el agua pura tiene iones $\mathrm{H^+}$, ¿por qué es neutra? \res{Porque tiene exactamente la misma cantidad de $\mathrm{OH^-}$: $10^{-7}$~mol/L de cada uno.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Balancee $\mathrm{P_4} + \mathrm{O_2} \rightarrow \mathrm{P_4O_{10}}$. \resp{$\mathrm{P_4} + \mathrm{5\,O_2} \rightarrow \mathrm{P_4O_{10}}$.}
+  \item ¿Es físico o químico que el hierro se funda a $1\,538\,^{\circ}$C? \resp{Físico: el hierro líquido sigue siendo hierro.}
+  \item En un recipiente cerrado, $2.7$~g de aluminio reaccionan con $10.65$~g de cloro sin que sobre nada. ¿Qué masa de cloruro
+    de aluminio se forma? \resp{$2.7 + 10.65 = 13.35$~g.}
+  \item Halle la masa molar del carbonato de sodio, $\mathrm{Na_2CO_3}$. \resp{$46 + 12 + 48 = 106$ g/mol.}
+  \item ¿Cuántos moles hay en $3.4$~g de sulfuro de hidrógeno, $\mathrm{H_2S}$? \resp{$3.4 \div 34 = 0.1$~mol.}
+  \item ¿Cuántos moles de $\mathrm{O_2}$ se necesitan para quemar $3$~mol de propano? \resp{$3 \cdot 5 = 15$~mol.}
+  \item ¿Cuántos gramos de agua produce la combustión de $132$~g de propano? \resp{$3$~mol de propano dan $12$~mol de agua: $216$~g.}
+  \item En $\mathrm{Zn} + \mathrm{2\,HCl} \rightarrow \mathrm{ZnCl_2} + \mathrm{H_2}$ se tienen $13$~g de zinc y $0.3$~mol de $\mathrm{HCl}$. ¿Cuál limita y
+    cuántos gramos de hidrógeno salen? \resp{El zinc da para $0.2$ recetas y el HCl para $0.15$: limita el HCl. Salen $0.15$~mol de $\mathrm{H_2}$: $0.30$~g.}
+  \item Se esperaban $60$~g de un producto y se obtuvieron $57$~g. ¿Cuál fue el rendimiento? \resp{$95\,\%$.}
+  \item ¿Cuántas veces más $\mathrm{H^+}$ tiene una muestra de pH $2.5$ que una de pH $5.5$? \resp{$10^3 = 1\,000$ veces.}
+  \item ¿Cuál es el pH de una disolución con $10^{-11}$~mol/L de iones $\mathrm{H^+}$? ¿Es ácida o básica? \resp{pH $11$: básica.}
+  \item ¿Cuántos gramos de $\mathrm{NaOH}$ neutralizan $0.2$~mol de $\mathrm{HCl}$? \resp{$0.2 \cdot 40 = 8$~g.}
+  \item Un ácido de pH $3$ se diluye $100$ veces. ¿Qué pH queda? \resp{pH $5$.}
+  \item Clasifique $\mathrm{Fe} + \mathrm{CuSO_4} \rightarrow \mathrm{FeSO_4} + \mathrm{Cu}$. \resp{Desplazamiento simple.}
+  \item Una tableta de carbonato de calcio se echa en un vaso abierto con ácido y la masa del vaso baja. ¿Por qué no se viola la
+    conservación de la masa? \resp{Porque el $\mathrm{CO_2}$ que se forma escapa al aire; si el vaso estuviera cerrado la masa no cambiaría.}
+  \item ¿Cuál de estas sustancias es una base: $\mathrm{HNO_3}$, $\mathrm{KOH}$, $\mathrm{NaCl}$, $\mathrm{H_2O}$? \resp{$\mathrm{KOH}$: en agua libera $\mathrm{OH^-}$.}
+\end{probs}
+\end{problemas}

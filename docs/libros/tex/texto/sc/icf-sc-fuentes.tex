@@ -1,0 +1,1064 @@
+% Capítulo «Fuentes y argumentos» (mundo icf-sc-fuentes de la app). Libro 3, Sociales y Ciudadanas.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Fuentes, casos, caricaturas y discursos originales;
+% no repiten los de la app. Comando local: \icfscfuentesMono (muñeco de las caricaturas).
+\providecommand{\icfscfuentesMono}[4]{% x, y, escala, color
+  \begin{scope}[shift={(#1,#2)},scale=#3]
+    \draw[#4,line width=.6pt,line cap=round] (0,0) -- (0,4) (0,0) -- (-1.2,-3) (0,0) -- (1.2,-3) (-1.7,2.4) -- (0,3.4) -- (1.7,2.4);
+    \fill[white] (0,5.5) circle (1.45); \draw[#4,line width=.6pt] (0,5.5) circle (1.45);
+  \end{scope}}
+
+\capitulo{Fuentes y\\argumentos}{%
+  \lista{4.1}{Leer una fuente en su contexto}
+  \lista{4.2}{Qué prueba y qué no una fuente}
+  \lista{4.3}{Caricaturas y discursos}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zambar!10] (0,4) rectangle (24,38); \draw[zambar!70!black,line width=.5pt] (0,4) rectangle (24,38);
+    \node[font=\zsf\tiny\bfseries,text=zambar!70!black] at (12,34.5) {ACTA · 1936};
+    \foreach \y in {30,27,24,21,18,15,12,9}{\draw[zgris!60,line width=.4pt] (3,\y) -- (21,\y);}
+    \fill[white] (29,6) rectangle (53,36); \draw[zazul,line width=.5pt] (29,6) rectangle (53,36);
+    \foreach \x/\h in {32/8,37/13,42/18,47/11}{\fill[zazul!25] (\x,9) rectangle ++(3.4,\h); \draw[zazul,line width=.4pt] (\x,9) rectangle ++(3.4,\h);}
+    \node[font=\zsf\tiny,text=zazul] at (41,32.5) {cifras};
+    \fill[white] (58,4) rectangle (82,38); \draw[zcoral,line width=.5pt] (58,4) rectangle (82,38);
+    \icfscfuentesMono{70}{12}{1.3}{zcoral}
+    \draw[zcoral,line width=.5pt,rounded corners=1pt] (63,30) rectangle (79,35); \node[font=\zsf\tiny,text=zcoral] at (71,32.5) {¡todo bien!};
+    \draw[znoche,line width=1.4pt] (16,20) circle (8); \draw[znoche,line width=2pt,line cap=round] (21.7,14.3) -- (28,8);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=north] at (41,2) {¿quién lo hizo, para qué y qué prueba?};
+  \end{tikzpicture}}{%
+  Casi todo lo que sabemos de la sociedad nos llega de segunda mano: un acta guardada en un archivo, un recuerdo de una abuela,
+  una cifra en un boletín, una caricatura en el periódico, un discurso en la plaza. Ninguna de esas piezas habla sola, y
+  ninguna es neutral. Este capítulo enseña a interrogarlas.
+
+  Primero aprenderás a leer una fuente en su contexto: quién la hizo, cuándo, para quién y para qué, de qué habla y de quién
+  calla. Después verás qué puede probar una fuente y qué no: qué midió exactamente, qué otra explicación cabe y cuándo una
+  conclusión dice más de lo que sus datos permiten. Al final leerás caricaturas y discursos, que no informan sino que opinan,
+  y aprenderás a separar en ellos las razones de los recursos y las trampas.
+
+  En el examen estas preguntas aparecen con un documento corto, una tabla, una imagen o un fragmento de discurso. Casi nunca
+  preguntan si usted está de acuerdo: preguntan si la fuente le sirve a un investigador, qué se puede concluir de ella o qué
+  critica una caricatura. La clave es la misma en todos los casos: no pedirle a una fuente más de lo que puede dar.}
+
+% =====================================================================
+\seccion{Leer una fuente en su contexto}
+\begin{entrada}
+\begin{repaso}
+  \item Actores, posiciones e intereses (sección 3.1).
+  \item Cosmovisión, etnocentrismo y prejuicio (sección 3.2).
+\end{repaso}
+\introduccion Una estudiante de San Isidro del Monte busca en el archivo municipal algo sobre la llegada de la luz
+eléctrica a su pueblo. Encuentra un acta del concejo de 1936 y un cartel de la compañía de energía de ese mismo año. Su
+bisabuela, que nació en 1929, le cuenta otra versión. En la biblioteca hay un libro de historia regional publicado en 1998.
+Cuatro piezas, cuatro voces. ¿Cuál dice la verdad? La pregunta está mal hecha: ninguna dice toda la verdad, y cada una
+sirve para algo distinto.
+\begin{center}\itshape ¿Cómo se interroga una fuente para saber qué puede decirnos?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.1 de Sociales. En la app distingues fuentes primarias y secundarias y buscas lo que calla un
+documento; aquí están los tipos de fuentes, la crítica externa e interna, el contexto, el anacronismo y muchos casos más.}
+
+\tema{Qué es una fuente} Un historiador no puede volver al pasado; un sociólogo no puede estar en todas partes. Los dos
+trabajan con huellas: lo que quedó escrito, dicho, dibujado, construido o contado. Esas huellas son las fuentes.
+
+\begin{definicion}{Fuente}
+Una \textbf{fuente} es todo rastro que permite conocer algo de un hecho, una época o una sociedad. Según su forma puede ser
+\textbf{escrita} (actas, cartas, leyes, periódicos, diarios), \textbf{oral} (testimonios, entrevistas, relatos),
+\textbf{visual} (fotografías, pinturas, caricaturas, mapas), \textbf{material} (objetos, herramientas, edificios) o
+\textbf{estadística} (censos, registros, encuestas).
+\end{definicion}
+
+\begin{ejemplo}{Huellas de una inauguración}
+Para estudiar la llegada de la luz a San Isidro en 1936, diga de qué tipo es cada fuente: (a) un poste de madera de la época
+que todavía está en la plaza; (b) el acta del concejo de agosto de 1936; (c) la grabación de una entrevista hecha en 2019 a la
+bisabuela; (d) la lista de suscriptores que llevaba la compañía; (e) una fotografía de la fiesta de inauguración.
+
+\solucion (a) Material. (b) Escrita. (c) Oral. (d) Estadística, porque es un registro que permite contar casas con servicio.
+(e) Visual. Las cinco son fuentes: todas son huellas de ese pasado. Ninguna basta sola, y cada una responde mejor un tipo de
+pregunta: la lista cuenta casas, la entrevista cuenta experiencias, el acta cuenta decisiones. \fin
+\end{ejemplo}
+
+\tema{Primaria o secundaria} La distinción más usada en el examen separa las fuentes por su relación con los hechos.
+
+\begin{definicion}{Fuente primaria y fuente secundaria}
+Una \textbf{fuente primaria} fue producida en la época que se estudia o por alguien que vivió los hechos. Una \textbf{fuente
+secundaria} fue elaborada después, por alguien que no los vivió, a partir del estudio de otras fuentes: un libro de historia,
+un artículo académico, un documental, un texto escolar.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.6pt,-{Stealth[length=1.6mm]}] (0,10) -- (41,10);
+  \foreach \x/\a in {3/1930,13/1950,23/1970,33/1990}{\draw[ztinta,line width=.4pt] (\x,9) -- (\x,11); \node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,8.6) {\a};}
+  \fill[zcoral] (6,10) circle (1.2); \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=west] at (6.8,12.6) {1936};
+  \node[font=\zsf\tiny,text=zverde!50!black,anchor=south,align=center] at (8,17) {acta, cartel\\y lista};
+  \draw[zverde,line width=.4pt] (6,17) -- (6,11.4);
+  \fill[zazul] (35.2,10) circle (1); \node[font=\zsf\tiny,text=zazul,anchor=south] at (35.2,17) {libro 1998};
+  \draw[zazul,line width=.4pt] (35.2,16.6) -- (35.2,11.2);
+  \fill[zviol] (40,10) circle (1); \node[font=\zsf\tiny,text=zviol,anchor=north east] at (41,4.8) {entrevista 2019};
+  \draw[zviol,line width=.4pt,dashed,-{Stealth[length=1.2mm]}] (39,8.8) .. controls (25,0) and (12,1) .. (6.6,8.8);
+\end{tikzpicture}}{El acta, el cartel y la lista son de 1936. El libro es de 1998. La entrevista se grabó en 2019, pero la
+voz es de alguien que vivió 1936: la flecha vuelve a la época.}
+
+Dos advertencias evitan casi todos los errores. La primera: \emph{primaria} no quiere decir \emph{verdadera}. El que estuvo
+allí vio, pero vio desde un lugar y con unos intereses. La segunda: lo que hace primaria o secundaria a una fuente es su
+relación con la pregunta que se investiga, no su edad.
+
+\begin{propiedad}{La pregunta decide}
+Una misma pieza puede ser fuente primaria para una pregunta y secundaria para otra. Un libro de historia de 1998 es fuente
+secundaria sobre la llegada de la luz en 1936, pero es fuente primaria si se estudia cómo escribían la historia regional los
+historiadores de los años noventa.
+\end{propiedad}
+
+\begin{ejemplo}{¿Primaria o secundaria?}
+Clasifique las cinco fuentes del ejemplo 1 y el libro de 1998 como primarias o secundarias para estudiar la llegada de la luz
+a San Isidro.
+
+\solucion El poste, el acta, la lista y la fotografía son primarias: son de 1936. El libro de 1998 es secundaria: su autor
+no vivió los hechos y los reconstruye con otras fuentes. La entrevista es el caso fino: se grabó en 2019, pero quien habla
+tenía siete años en 1936 y recuerda lo que vivió. Es un testimonio y, por tanto, una fuente primaria (figura 4.1.1). Que haya
+pasado mucho tiempo no la vuelve secundaria; la vuelve un recuerdo lejano, que hay que contrastar. \fin
+\end{ejemplo}
+
+\tema{Quién, para quién, para qué} Antes de creerle a una fuente hay que hacerle tres preguntas: quién la hizo, a quién
+iba dirigida y con qué propósito. Los historiadores llaman a este trabajo \emph{crítica de fuentes}.
+
+\begin{definicion}{Crítica externa y crítica interna}
+La \textbf{crítica externa} examina la fuente como objeto: si es auténtica, quién la produjo, cuándo y dónde, si es un
+original o una copia. La \textbf{crítica interna} examina su contenido: si el autor presenció lo que cuenta, qué intereses
+tenía, a quién se dirigía, qué quería lograr y si lo que dice concuerda con otras fuentes.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!8] (0,0) rectangle (60,46); \draw[zambar!70!black,line width=.8pt] (0,0) rectangle (60,46);
+  \draw[zambar!70!black,line width=.3pt] (1.5,1.5) rectangle (58.5,44.5);
+  \node[font=\zsf\bfseries\Large,text=zcoral] at (30,39) {¡LLEGÓ LA LUZ!};
+  \node[font=\zsf\tiny,text=ztinta] at (30,33.5) {COMPAÑÍA DE ENERGÍA DEL ALTO};
+  \fill[zambar!35] (30,23) circle (5); \draw[zambar!70!black,line width=.6pt] (30,23) circle (5);
+  \fill[zgris!50] (27.6,16.4) rectangle (32.4,18.6);
+  \foreach \a in {0,30,...,180}{\draw[zambar,line width=.5pt] ($(30,23)+(\a:6.3)$) -- ($(30,23)+(\a:8.5)$);}
+  \node[font=\zsf\scriptsize\itshape,text=ztinta] at (30,12.5) {San Isidro del Monte entra al progreso};
+  \node[font=\zsf\scriptsize,text=ztinta] at (30,8.5) {Luz limpia y segura para todos los hogares};
+  \node[font=\zsf\tiny,text=zgris] at (30,4) {Inscríbase en la oficina de la Calle del Comercio · Agosto de 1936};
+  \begin{scope}[shift={(70,0)}]
+    \node[font=\zsf\scriptsize,text=znoche,anchor=north west,text width=52mm,align=left] at (0,44) {%
+      \textbf{Lo que el cartel dice}\\[1pt] {\color{zgris}luz para \emph{todos} los hogares; progreso; seguridad}\\[5pt]
+      \textbf{Lo que no dice}\\[1pt] {\color{zgris}cuánto cuesta; cuántas casas se conectarán; qué pasa con las veredas}\\[5pt]
+      \textbf{Quién y para qué}\\[1pt] {\color{zgris}la compañía, para conseguir suscriptores}};
+  \end{scope}
+\end{tikzpicture}}{Cartel de la compañía de energía (reconstrucción). Es una fuente primaria y es publicidad: su propósito
+explica lo que muestra y lo que calla.}
+
+\begin{ejemplo}{Leer un cartel}
+Haga la crítica del cartel de la figura 4.1.2. ¿Prueba el cartel que en 1936 todas las casas de San Isidro tuvieron luz?
+
+\solucion \textit{Crítica externa}: lo hizo la Compañía de Energía del Alto, en agosto de 1936, para exhibirlo en el pueblo.
+\textit{Crítica interna}: se dirige a los vecinos que podían pagar el servicio y busca que se inscriban; por eso habla de
+progreso y seguridad y no menciona el precio. No prueba que todas las casas tuvieran luz: «para todos los hogares» es una
+promesa publicitaria, no un registro. Para saber cuántas casas se conectaron habría que buscar la lista de suscriptores. \fin
+\end{ejemplo}
+
+\tema{Una fuente para leer} El siguiente documento es ficticio, pero está escrito como las actas de la época. Léalo antes de
+los ejemplos que siguen.
+
+\begin{lectura}{Acta del Concejo Municipal de San Isidro del Monte}{Documento de época (ficticio)}
+En San Isidro del Monte, a los catorce días del mes de agosto de mil novecientos treinta y seis, se reunió el Honorable
+Concejo Municipal, con asistencia de sus siete miembros y del señor Alcalde.
+
+El señor Presidente informó que la Compañía de Energía del Alto ha terminado la instalación de su planta sobre la quebrada La
+Honda, y que el alumbrado de la plaza principal y de las calles del Comercio y de la Iglesia quedará funcionando el día veinte
+del presente mes.\linelabel{fue1calles}
+
+El concejal Rafael Mejía propuso que el Municipio pague con sus rentas el alumbrado público, y que las casas particulares que
+deseen el servicio lo contraten directamente con la Compañía, a una tarifa mensual por cada bombillo
+instalado.\linelabel{fue1tarifa}
+
+El concejal Gonzalo Duarte manifestó que la luz eléctrica es el primer paso para civilizar a la población y alejarla de las
+chicherías, y pidió que se organice una gran fiesta de inauguración, con banda y pólvora.\linelabel{fue1civilizar}
+
+Sometidas a votación, ambas proposiciones fueron aprobadas por unanimidad. No siendo otro el objeto de la reunión, se levantó
+la sesión a las nueve de la noche. Firman el Presidente y el Secretario.
+\end{lectura}
+
+\tema{El contexto} Una fuente se entiende en su época. Las palabras cambian de sentido, las costumbres cambian y lo que hoy
+parece obvio entonces no existía. Leer sin contexto lleva a dos errores opuestos: no entender lo que la fuente dice, o
+juzgarla con criterios que no le corresponden.
+
+\begin{definicion}{Contexto y anacronismo}
+El \textbf{contexto} de una fuente son las circunstancias de su tiempo y lugar ---políticas, económicas, culturales--- que
+ayudan a entender lo que dice y por qué lo dice. Un \textbf{anacronismo} es atribuir a una época ideas, objetos, palabras o
+posibilidades que pertenecen a otra.
+\end{definicion}
+
+\begin{ejemplo}{«Civilizar a la población»}
+¿Qué quiere decir el concejal Duarte con «civilizar a la población y alejarla de las chicherías» (\renglon{fue1civilizar})?
+¿Qué revela la frase sobre quienes la dijeron?
+
+\solucion En la primera mitad del siglo XX, en Colombia, muchas autoridades y médicos veían la chicha ---la bebida de maíz
+fermentado que tomaban sobre todo los campesinos y los trabajadores--- como una causa de atraso y de enfermedad, y hubo
+campañas en su contra. En ese contexto, «civilizar» significa cambiar las costumbres populares por las que la élite local
+consideraba modernas. La frase dice más del concejal que de la población: muestra la mirada de un grupo que se veía a sí mismo
+como medida del progreso, lo que en la sección 3.2 se llamó etnocentrismo. Entender el contexto no obliga a compartir esa
+mirada, pero evita leerla como si fuera una descripción neutral de la gente del pueblo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un anacronismo}
+Un estudiante escribe: «En el acta no aparece ninguna mujer porque a las mujeres de San Isidro no les interesaba la política».
+¿Qué error comete?
+
+\solucion Explica un hecho de 1936 con una razón que ignora la época. En 1936 las mujeres no podían votar ni ser elegidas en
+Colombia: el voto femenino se aprobó en 1954 y se ejerció por primera vez en 1957. Su ausencia en el concejo se explica por las
+normas de su tiempo, no por falta de interés. Atribuirles un desinterés que la fuente no muestra es, además, un juicio sin
+prueba. \fin
+\end{ejemplo}
+
+\tema{Lo que la fuente calla} Una fuente también informa por lo que no dice. Sus silencios muestran a quién no se tuvo en
+cuenta y nos dicen qué otras fuentes hay que buscar.
+
+\begin{definicion}{Silencio de una fuente}
+El \textbf{silencio} de una fuente es lo que no menciona aunque tenga que ver con su tema: personas, lugares, costos o
+consecuencias. Un silencio no prueba que algo no existiera; indica qué voces faltan y qué otras fuentes hay que consultar.
+\end{definicion}
+
+\begin{ejemplo}{¿Quién no aparece en el acta?}
+¿Qué silencios tiene el acta? ¿Qué fuentes buscaría para llenarlos?
+
+\solucion La luz llega a la plaza y a dos calles (\renglon{fue1calles}); las veredas del municipio no se mencionan. Las casas
+la tendrán si la contratan y la pagan (\renglon{fue1tarifa}); no se dice cuántas familias podían hacerlo. En el acta solo
+hablan concejales, todos hombres; no hay voz de campesinos, artesanos ni mujeres. Para llenar esos silencios serviría la
+lista de suscriptores (quiénes se conectaron), testimonios orales como el de la bisabuela, fotografías de las veredas de la
+época y, si existen, cartas o quejas de los vecinos. \fin
+\end{ejemplo}
+
+\tema{Una misma fuente, dos usos} Una fuente interesada no se bota: se usa para la pregunta correcta.
+
+\begin{propiedad}{Mala para un dato, buena para otra pregunta}
+Una fuente con un interés claro puede ser poco confiable para establecer un hecho y, a la vez, muy valiosa para entender
+cómo pensaba, qué quería o cómo se presentaba quien la produjo.
+\end{propiedad}
+
+\begin{ejemplo}{El cartel otra vez}
+¿Para qué pregunta sirve bien el cartel de la figura 4.1.2?
+
+\solucion No sirve para saber cuántas casas tuvieron luz, pero sirve muy bien para responder preguntas como: ¿con qué
+palabras se vendía la electricidad en los años treinta?, ¿qué valores querían asociar las empresas a sus servicios
+(progreso, limpieza, seguridad)?, ¿a quién se dirigían? Para esas preguntas el cartel es una fuente excelente, precisamente
+porque es publicidad. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{La fuente que más le sirve}
+Una investigadora quiere saber cuántas familias de San Isidro tenían servicio de luz en 1940. ¿Cuál fuente le sirve más:
+el cartel de 1936, la entrevista a la bisabuela, el libro de 1998 o los libros de cobro de la compañía de 1940?
+
+\solucion Los libros de cobro de 1940: son de la fecha que interesa y registran cada casa que pagaba el servicio. El cartel
+es de 1936 y es publicidad; la entrevista es valiosa para la experiencia, pero un recuerdo no da cifras precisas; el libro de
+1998 podría traer el dato, pero de segunda mano, y habría que ver de dónde lo sacó. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer una fuente}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Qué es? ¿De cuándo es y de qué tipo (escrita, oral, visual, material, estadística)?
+  \item ¿Quién la hizo, para quién y para qué?
+  \item ¿Es primaria o secundaria para mi pregunta?
+  \item ¿En qué contexto se hizo? ¿Qué palabras o ideas hay que leer con los ojos de su época?
+  \item ¿Qué dice y qué calla? ¿Qué voces faltan?
+  \item ¿Para qué pregunta sirve bien y con qué otras fuentes debo compararla?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un testimonio oral es primario, pero la memoria selecciona y reordena: las fechas suelen anclarse a hechos familiares
+    («el año en que murió mi abuelo») y conviene contrastarlas.
+  \item Las fuentes oficiales no son neutrales por ser oficiales, ni las populares son verdaderas por ser populares: a todas
+    se les hacen las mismas preguntas.
+  \item Comprender el contexto de una fuente no es justificarla: se puede entender por qué alguien pensaba algo y, al mismo
+    tiempo, criticarlo con razones.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una investigadora estudia las condiciones de trabajo en unas minas de sal hacia 1920. Encuentra un folleto de 1921 con el que
+la empresa salinera buscaba inversionistas extranjeros. ¿Le sirve el folleto para su investigación?
+\par\vspace{2mm}
+\opc{A}{Sí, y puede creerle por completo, porque es de la época.}
+\opc{B}{No, porque los folletos publicitarios no son fuentes.}
+\opc{C}{Sí, con cautela: muestra cómo la empresa quería presentarse, pero las condiciones de trabajo debe contrastarlas con
+  fuentes de los trabajadores.}
+\opc{D}{No, porque es de 1921 y ella estudia los años alrededor de 1920.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} El folleto es primario e interesado: útil para la mirada de la empresa,
+  insuficiente solo para las condiciones de los mineros.}
+\trampa{zcoral}{\textbf{A} confunde primaria con verdadera.}
+\trampa{zcoral}{\textbf{B}: todo rastro de la época es una fuente; lo que cambia es para qué sirve.}
+\trampa{zcoral}{\textbf{D}: 1921 está dentro del periodo que se estudia.}
+\end{asiexamen}
+
+\ejercicios
+\begin{lectura}{Lo que recuerda doña Eufemia}{Entrevista grabada en 2018 (fragmento, texto original)}
+Yo tenía doce años cuando llegó la carretera a la vereda. Eso fue en el 58, porque ese año murió mi
+abuelo.\linelabel{fue1eufemia58} Antes, para vender la panela, mi papá bajaba con tres mulas al pueblo; salía de madrugada y
+volvía de noche. Cuando abrieron la carretera, el primer camión se quedó enterrado en el barro y lo sacamos entre todos,
+empujando. Eso fue una fiesta.
+
+Con la carretera llegó un comprador de panela que venía de la ciudad y pagaba de contado; ya no había que esperar al día de
+mercado. Pero también se fueron los muchachos: mis tres hermanos mayores se montaron en ese mismo camión y no volvieron sino
+de visita.
+
+Mi mamá decía que la carretera había traído la plata y se había llevado a los hijos. Yo no sé. A mí me dio la escuela, porque
+desde entonces la maestra pudo venir todos los días.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la entrevista a doña Eufemia.}
+\begin{probs}
+  \item ¿Es una fuente primaria o secundaria sobre la llegada de la carretera? ¿Por qué? \res{Primaria: es el testimonio de
+    alguien que vivió los hechos, aunque se grabó sesenta años después.}
+  \item ¿De qué tipo es la fuente según su forma?
+  \item ¿Cómo fecha doña Eufemia la llegada de la carretera y qué fuente serviría para confirmarlo? \res{La ata a la muerte
+    de su abuelo («en el 58»). Podría confirmarse con documentos de la obra, actas municipales o periódicos de la época.}
+  \item Nombre dos cambios que, según ella, trajo la carretera a su familia.
+  \item ¿La frase de la mamá es un dato o una valoración? Explique. \res{Una valoración: resume en una imagen el balance de
+    ganancias y pérdidas que hacía la mamá.}
+  \item ¿Para qué pregunta sirve mejor esta entrevista: cuánta panela salía de la vereda o cómo cambió la vida de las
+    familias?
+\end{probs}
+\grupo{En los problemas 7 a 11 diga si la fuente es primaria o secundaria para estudiar la vida en una ciudad colombiana en
+los años cincuenta.}
+\begin{probs}
+  \item Una fotografía de una calle tomada en 1953. \res{Primaria.}
+  \item Un capítulo de un texto escolar publicado en 2015.
+  \item El diario personal de una costurera, escrito entre 1950 y 1956. \res{Primaria.}
+  \item Un documental de 2008 que entrevista a historiadores.
+  \item Los avisos clasificados de un periódico de 1955. \res{Primaria.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Haga la crítica externa e interna de este caso: un informe de 1965 en el que el gerente de un ingenio azucarero le
+    cuenta a la junta directiva que «los cortadores de caña están satisfechos con su salario». \res{Externa: informe del
+    gerente, 1965, para la junta directiva. Interna: el gerente tiene interés en mostrar una empresa sin problemas ante sus
+    jefes; para la satisfacción de los cortadores habría que buscar su propia voz.}
+  \item Un mapa municipal de 1950 dibuja con detalle las haciendas y deja en blanco la zona donde vivían familias de colonos.
+    ¿Qué revela ese silencio y qué fuentes buscaría para llenarlo?
+  \item Un estudiante escribe: «En 1910 la gente del pueblo no se comunicaba con la capital porque no le interesaba». ¿Qué
+    error de contexto puede haber? \res{Puede ser un anacronismo: ignora los medios de comunicación y transporte de la época
+    y atribuye un desinterés que no está probado.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Para saber qué precio tenía la panela en el mercado del pueblo en 1958, la fuente más útil sería
+    \abcd{la entrevista a doña Eufemia}{los registros de compra de un comerciante de 1958}{un libro de historia de
+    2010}{una fotografía de la carretera} \res{B. Es de la época y registra precios.}
+  \item Sobre la entrevista a doña Eufemia es correcto afirmar que
+    \abcd{es secundaria porque se grabó en 2018}{es primaria aunque se grabó mucho después}{no es una fuente porque es
+    oral}{es falsa porque es un recuerdo}
+  \item Un historiador usa los discursos de un ministro de 1930 para estudiar las ideas del gobierno sobre la educación
+    rural. Los discursos son
+    \abcd{inútiles, porque son interesados}{útiles, porque muestran lo que el gobierno pensaba y proponía}{secundarios, porque
+    son viejos}{verdaderos, porque son oficiales} \res{B. Una fuente interesada es buena para conocer a quien la produjo.}
+  \item El acta del concejo de San Isidro no menciona las veredas. De ese silencio se puede concluir que
+    \abcd{en 1936 no había veredas}{las veredas no recibieron la luz con la plaza y faltan sus voces}{las veredas no querían
+    luz}{el acta es falsa}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué un historiador no descarta una fuente aunque sepa que su autor mentía? \res{Porque la mentira también
+    informa: muestra qué quería hacer creer el autor, a quién y por qué; además, puede contener datos útiles que se
+    contrastan con otras fuentes.}
+  \item Piense en una fuente de su propia vida (una foto, un chat, un cuaderno). ¿Qué diría de usted a alguien dentro de
+    cincuenta años, y qué callaría?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Qué prueba y qué no una fuente}
+\begin{entrada}
+\begin{repaso}
+  \item Fuente, crítica y silencio (sección 4.1).
+  \item Generalización apresurada y supuesto (sección 3.2).
+  \item Muestras, sesgo y asociación (libro de Matemáticas, capítulo 1).
+\end{repaso}
+\introduccion El secretario de movilidad de una ciudad anuncia: «Las cámaras salvaron vidas: los accidentes bajaron un
+$30\,\%$ en las calles donde las instalamos». El número es cierto. ¿Prueba que las cámaras funcionan? Para responder hay que
+saber qué se midió, dónde, comparado con qué y qué otra cosa pudo producir la misma baja.
+\begin{center}\itshape ¿Qué queda probado con un dato, y qué no?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.2 de Sociales. En la app decides si una conclusión sale de su fuente o dice de más; aquí están el
+alcance, los indicadores, el subregistro, la diferencia entre correlación y causa y cómo pesar cada dato.}
+
+\tema{Afirmación y evidencia} Una afirmación es lo que alguien sostiene; la evidencia, lo que se ofrece para creerla. La
+pregunta de esta sección es siempre la misma: ¿esta evidencia alcanza para esta afirmación?
+
+\begin{definicion}{Afirmación y evidencia}
+Una \textbf{afirmación} (o tesis) es un enunciado que se presenta como verdadero. La \textbf{evidencia} es el conjunto de
+datos y fuentes que se ofrecen para sostenerla. Una evidencia \textbf{respalda} una afirmación cuando la hace más creíble;
+nunca la prueba más allá de lo que la evidencia misma registra.
+\end{definicion}
+
+\begin{ejemplo}{Matriculados no es lo mismo que asistentes}
+Un colegio rural informa: «En 2025 se matricularon 420 estudiantes, 60 más que en 2024». El rector concluye: «Cada vez más
+jóvenes de la vereda estudian». ¿Qué prueba el registro de matrícula?
+
+\solucion Prueba que se \emph{matricularon} 420 estudiantes. No prueba cuántos asistieron todo el año, cuántos terminaron ni
+cuántos jóvenes hay en la vereda: si la población joven creció, podría haber más matriculados y, a la vez, una proporción
+menor de jóvenes estudiando. Para sostener la conclusión del rector harían falta la asistencia, la deserción y la cantidad
+de jóvenes en edad escolar. \fin
+\end{ejemplo}
+
+\tema{El alcance de una fuente} Toda fuente midió algo concreto, a unas personas, en un lugar y en un tiempo. Ese es su
+alcance. Una conclusión que se sale de ese círculo ya no está respaldada por la fuente.
+
+\begin{definicion}{Alcance de una fuente}
+El \textbf{alcance} de una fuente es lo que de verdad registró: \emph{qué} midió o contó, \emph{a quién}, \emph{dónde},
+\emph{cuándo} y \emph{cómo}. Una conclusión respaldada por la fuente no puede ir más allá de ninguno de esos cinco límites.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zcoral!10] (20,16) ellipse (19 and 14); \draw[zcoral,line width=.6pt,dashed] (20,16) ellipse (19 and 14);
+  \fill[zverde!25] (15,13) ellipse (9 and 7); \draw[zverde!70!black,line width=.6pt] (15,13) ellipse (9 and 7);
+  \node[font=\zsf\tiny,text=zverde!50!black,align=center] at (15,13) {lo que la\\fuente midió};
+  \node[font=\zsf\tiny,text=zcoral,align=center] at (29,24) {lo que la\\conclusión\\afirma};
+\end{tikzpicture}}{Una fuente respalda lo que cae dentro de su alcance. Lo que la conclusión añade fuera de ese círculo
+necesita otras fuentes.}
+
+\begin{propiedad}{Una fuente prueba lo que midió}
+Una fuente respalda, como mucho, afirmaciones sobre lo que midió, en la población, el lugar y el tiempo en que lo midió.
+Pasar de «los encuestados» a «la población», de «este año» a «siempre» o de «lo que se registró» a «lo que pasó» exige otra
+evidencia.
+\end{propiedad}
+
+\tema{Indicadores} Muchas cosas importantes no se pueden medir directamente ---el bienestar, la seguridad, la calidad de la
+educación---, y entonces se mide algo que las representa.
+
+\begin{definicion}{Indicador}
+Un \textbf{indicador} es una cantidad que se mide para representar algo que no se puede medir directamente. Un buen
+indicador se mueve cuando cambia lo que representa; un mal indicador puede mejorar sin que la realidad mejore.
+\end{definicion}
+
+\begin{ejemplo}{Árboles sembrados y bosque recuperado}
+Una gobernación anuncia: «Sembramos $10\,000$ árboles: el bosque de la cuenca se está recuperando». Dos años después, una
+universidad cuenta $3\,000$ árboles vivos de esa siembra. ¿Qué medía el indicador del anuncio?
+
+\solucion Medía \emph{árboles sembrados}, que es una acción, no un resultado. El resultado que interesa ---bosque
+recuperado--- se acerca más a los árboles que sobreviven: $\frac{3\,000}{10\,000} = 30\,\%$. El anuncio no mintió en su cifra,
+pero eligió un indicador que siempre sube, porque sembrar más siempre es posible; el bosque, en cambio, solo crece si los
+árboles viven. \fin
+\end{ejemplo}
+
+\tema{Cuando cambia la forma de medir} Si cambia la manera de registrar algo, el número cambia aunque la realidad siga
+igual. Es uno de los errores más frecuentes al leer cifras sociales.
+
+\begin{definicion}{Subregistro}
+Hay \textbf{subregistro} cuando una fuente deja de contar una parte de los casos, porque no se denuncian, no se detectan o no
+llegan a la oficina que los cuenta. Si el subregistro cambia de un año a otro, la cifra puede subir o bajar sin que cambie
+el fenómeno.
+\end{definicion}
+
+\begin{ejemplo}{Más reportes, ¿más huecos?}
+En 2024 la alcaldía recibió 300 reportes de huecos en las vías, por teléfono. En 2025 lanzó una aplicación para reportarlos
+con una foto, y recibió $1\,200$. Un concejal dice: «Las vías están cuatro veces peor». La inspección de vías, que recorre las
+calles con el mismo método cada año, contó cerca de 820 huecos en los dos años. ¿Qué pasó?
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=.022mm]
+  \foreach \v in {0,500,1000}{\draw[zlinea,line width=.3pt] (0,\v)--(40,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \fill[zazul!25] (5,0) rectangle ++(8,300); \draw[zazul,line width=.4pt] (5,0) rectangle ++(8,300);
+  \fill[zazul!25] (23,0) rectangle ++(8,1200); \draw[zazul,line width=.4pt] (23,0) rectangle ++(8,1200);
+  \draw[zcoral,line width=.8pt] (3,820) -- (15,820) (21,820) -- (33,820);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (33.3,820) {huecos};
+  \node[font=\zsf\tiny,text=ztinta] at (9,-120) {2024}; \node[font=\zsf\tiny,text=ztinta] at (27,-120) {2025};
+  \node[font=\zsf\tiny,text=zazul,anchor=south] at (27,1210) {reportes};
+\end{tikzpicture}}{Barras: reportes de huecos. Línea: huecos contados por la inspección de vías, los mismos los dos años.
+Los reportes se cuadruplicaron porque cambió la forma de reportar.}
+\solucion Los reportes se multiplicaron por $\frac{1\,200}{300} = 4$, pero los huecos contados en la calle no cambiaron
+(figura 4.2.2). La aplicación hizo más fácil reportar: bajó el subregistro. El número de reportes mide cuánta gente avisa,
+no cuántos huecos hay. Para comparar el estado de las vías entre años hay que usar una fuente que mida igual los dos años,
+como la inspección. \fin
+\end{ejemplo}
+
+\tema{Juntos no es «por»} Que dos cosas aparezcan juntas no prueba que una cause la otra. Puede haber una tercera que
+explique las dos, o la relación puede ir al revés.
+
+\begin{definicion}{Correlación y causalidad}
+Dos variables están \textbf{correlacionadas} cuando tienden a cambiar juntas. Hay \textbf{causalidad} cuando el cambio de una
+produce el cambio de la otra. Para pasar de la correlación a la causa hay que descartar otras explicaciones: una tercera
+variable que mueva a las dos, la causalidad al revés o el azar.
+\end{definicion}
+
+\begin{ejemplo}{Bibliotecas y puntajes}
+Un estudio encuentra que los municipios con biblioteca pública tienen, en promedio, mejores puntajes en las pruebas de Estado.
+Un columnista concluye: «Basta abrir bibliotecas para subir los puntajes». ¿Qué otras explicaciones caben?
+
+\solucion La principal es una tercera variable: los municipios más grandes y con más ingresos suelen tener a la vez biblioteca,
+más colegios, más docentes y familias con más años de estudio, y todo eso también sube los puntajes. La biblioteca puede
+ayudar, pero los datos solo muestran que van juntas. Para saber cuánto aporta la biblioteca habría que comparar municipios
+parecidos en todo lo demás, unos con biblioteca y otros sin ella. \fin
+\end{ejemplo}
+
+\tema{Un informe para pesar} El siguiente texto vuelve sobre las cámaras de la introducción. Léalo con cuidado: tiene la
+cifra del secretario y varias más.
+
+\begin{lectura}{¿Funcionaron las cámaras?}{Noticia original}
+Hace un año, la Secretaría de Movilidad de Puerto Alegre instaló cámaras de fotodetección en 12 calles. Para hacerlo escogió
+las 12 calles que habían tenido más accidentes el año anterior.\linelabel{fue2escogio}
+
+Esta semana el secretario presentó el balance: en esas calles los accidentes pasaron de 250 a 175, una reducción del 30\,\%.
+«Las cámaras salvaron vidas», dijo.\linelabel{fue2secretario}
+
+El informe trae otros datos. En el resto de la ciudad, donde no hay cámaras, los accidentes pasaron de 2\,000 a
+1\,800.\linelabel{fue2resto} En las 12 calles, la velocidad promedio que mide la Secretaría bajó de 61 a 49 kilómetros por
+hora.\linelabel{fue2velocidad} Además, durante seis meses estuvo cerrada por obras la avenida del Río, una de las
+12.\linelabel{fue2avenida}
+
+Una investigadora de la universidad local advierte que las calles que tienen un año excepcionalmente malo suelen tener uno
+menos malo al siguiente, aunque no se haga nada.\linelabel{fue2media} «Para saber cuánto hicieron las cámaras habría que
+compararlas con calles parecidas que no las tuvieron», dice.
+\end{lectura}
+
+\Needspace{30mm}
+\begin{ejemplo}{¿Qué dice el número del secretario?}
+Compruebe la cifra del secretario y compárela con lo que pasó en el resto de la ciudad.
+
+\solucion En las 12 calles: $\frac{175 - 250}{250} = -\frac{75}{250} = -0.30$, una baja del $30\,\%$
+(\renglon{fue2secretario}). En el resto: $\frac{1\,800 - 2\,000}{2\,000} = -0.10$, una baja del $10\,\%$
+(\renglon{fue2resto}). Las calles con cámara bajaron más que el resto, pero no toda la baja puede atribuirse a las cámaras:
+en toda la ciudad, aun sin cámaras, los accidentes bajaron. \fin
+\end{ejemplo}
+
+\tema{Apoya, debilita o no pesa} El examen pone una tesis y varios datos, y pregunta qué hace cada dato. Hay tres
+respuestas posibles.
+
+\begin{definicion}{Dato que apoya, que debilita y que no pesa}
+Frente a una tesis, un dato la \textbf{apoya} si la hace más creíble, la \textbf{debilita} si la hace menos creíble ---por
+ejemplo, porque ofrece otra explicación del mismo resultado--- y \textbf{no pesa} si no cambia su credibilidad, aunque sea
+cierto y se refiera al mismo tema.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.7pt] (20,0) -- (20,16); \fill[ztinta] (17,0) rectangle (23,1.2);
+  \draw[ztinta,line width=.7pt] (4,14) -- (36,18);
+  \draw[zverde,line width=.5pt] (4,14) -- (1,8) (4,14) -- (7,8); \draw[zverde,line width=.6pt] (0,8) -- (8,8);
+  \draw[zcoral,line width=.5pt] (36,18) -- (33,12) (36,18) -- (39,12); \draw[zcoral,line width=.6pt] (32,12) -- (40,12);
+  \fill[zverde!40] (2,8) rectangle ++(4,3); \node[font=\zsf\tiny,text=zverde!50!black] at (4,5.5) {apoya};
+  \fill[zcoral!40] (34,12) rectangle ++(4,2); \node[font=\zsf\tiny,text=zcoral] at (36,9.5) {debilita};
+  \node[font=\zsf\tiny,text=zgris,align=center] at (20,24) {no pesa: se queda\\fuera de la balanza};
+\end{tikzpicture}}{Cada dato se pone en un platillo o se deja por fuera. Un dato cierto puede no pesar nada.}
+
+\begin{ejemplo}{Pesar los datos}
+Tesis: «las cámaras redujeron los accidentes en las 12 calles». Diga qué hace cada dato del texto: (a) la baja de la
+velocidad promedio (\renglon{fue2velocidad}); (b) el cierre de la avenida del Río (\renglon{fue2avenida}); (c) la forma en
+que se escogieron las calles (\renglon{fue2escogio} y \renglon{fue2media}); (d) que las cámaras sean de fabricación
+extranjera.
+
+\solucion (a) \textbf{Apoya}: muestra un mecanismo por el cual las cámaras podrían reducir los accidentes ---los conductores
+van más despacio---. (b) \textbf{Debilita}: una calle cerrada seis meses tiene menos accidentes por estar cerrada, no por la
+cámara. (c) \textbf{Debilita}: se escogieron las calles en su peor año, y la investigadora explica que esas calles suelen
+mejorar solas al año siguiente; parte de la baja habría ocurrido sin cámaras. (d) \textbf{No pesa}: el origen de las cámaras
+no dice nada sobre su efecto. \fin
+\end{ejemplo}
+
+\tema{Medir las palabras} La conclusión prudente no es la que no dice nada: es la que dice lo que los datos permiten, con
+las palabras justas.
+
+\begin{definicion}{Corroboración y conclusión prudente}
+Una afirmación está \textbf{corroborada} cuando varias fuentes independientes, con métodos distintos, coinciden en ella. Una
+\textbf{conclusión prudente} ajusta su alcance a la evidencia: usa «sugiere», «es compatible con», «en estas calles»,
+«en este periodo», y menciona las otras explicaciones posibles.
+\end{definicion}
+
+\begin{ejemplo}{La conclusión justa}
+¿Cuál de estas conclusiones sobre las cámaras es la más prudente? (a) «Las cámaras eliminaron los accidentes». (b) «Las
+cámaras no sirvieron: todo fue casualidad». (c) «En las 12 calles los accidentes bajaron más que en el resto de la ciudad y
+la velocidad bajó; las cámaras pudieron contribuir, pero parte de la baja se explica por la tendencia de la ciudad, el cierre
+de la avenida y la forma en que se escogieron las calles».
+
+\solucion La (c). Dice lo que los datos muestran y nombra las otras explicaciones. La (a) exagera: los accidentes bajaron,
+no desaparecieron. La (b) exagera al revés: hay datos (la velocidad, la baja mayor que en el resto) compatibles con un efecto
+de las cámaras. Para saber cuánto aportaron, como dice la investigadora, habría que compararlas con calles parecidas sin
+cámara. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo evaluar si una fuente prueba una afirmación}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Separe la afirmación de la evidencia.
+  \item Diga qué midió la fuente: qué, a quién, dónde, cuándo y cómo.
+  \item Compruebe si la afirmación se sale de ese alcance.
+  \item Pregunte si cambió la forma de medir (subregistro) y con qué se compara.
+  \item Busque otras explicaciones del mismo resultado: tercera variable, causa al revés, azar.
+  \item Clasifique cada dato como apoya, debilita o no pesa, y escriba la conclusión prudente.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Que una fuente no registre algo no prueba que no haya ocurrido: la falta de evidencia no es evidencia de ausencia.
+  \item Una explicación alternativa no tiene que ser cierta para debilitar una tesis: basta con que sea posible y no esté
+    descartada.
+  \item Un mismo dato puede apoyar una tesis y debilitar otra. Antes de clasificar un dato, lea bien cuál es la tesis.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una encuestadora llamó a $800$ teléfonos fijos entre las 9 de la mañana y las 4 de la tarde de un martes. El $70\,\%$ de quienes
+respondieron dijo que trabaja desde la casa. La encuestadora concluye que el $70\,\%$ de los trabajadores de la ciudad trabaja
+desde la casa. El principal problema de esta conclusión es que
+\par\vspace{2mm}
+\opc{A}{$800$ personas son muy pocas para una ciudad.}
+\opc{B}{a esa hora contestan un fijo sobre todo quienes están en la casa, así que la muestra favorece a quienes trabajan allí.}
+\opc{C}{los teléfonos fijos son más baratos que los celulares.}
+\opc{D}{el $30\,\%$ restante no respondió la pregunta.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} La forma de preguntar deja por fuera a quienes trabajan fuera de casa: el
+  resultado no representa a la ciudad.}
+\trampa{zcoral}{\textbf{A}: el tamaño no es el problema principal; una muestra bien escogida de 800 puede servir, y una
+  sesgada no se corrige agrandándola.}
+\trampa{zcoral}{\textbf{C} no tiene que ver con la conclusión.}
+\trampa{zcoral}{\textbf{D} lee mal el dato: el $30\,\%$ sí respondió; dijo que no trabaja desde la casa.}
+\end{asiexamen}
+
+\ejercicios
+\begin{lectura}{La campaña del agua}{Boletín y nota original}
+La empresa de acueducto de Villa Clara lanzó en junio la campaña «Cada litro cuenta», con cuñas en la radio y visitas a los
+colegios. Su boletín dice que la campaña fue un éxito: entre junio y septiembre el consumo promedio por hogar fue de 13 metros
+cúbicos al mes, frente a 16 en los mismos meses del año anterior.
+
+El boletín no menciona que en mayo la tarifa subió un 15\,\%, ni que este año llovió mucho más: según la estación
+meteorológica del municipio, entre junio y septiembre cayeron 520 milímetros de lluvia, frente a 310 el año anterior. Con
+lluvia, muchas familias recogen agua en tanques y riegan menos las huertas.
+
+La empresa informa también que 9 de cada 10 hogares encuestados dicen conocer la campaña. La encuesta se hizo en los
+colegios, a los padres que asistieron a una reunión.
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 1 a 7 use «La campaña del agua».}
+\begin{probs}
+  \item ¿Cuál es la tesis del boletín y en qué dato se apoya? \res{Que la campaña fue un éxito; se apoya en que el consumo
+    promedio bajó de 16 a 13 metros cúbicos.}
+  \item ¿En qué porcentaje bajó el consumo promedio por hogar?
+  \item ¿En qué porcentaje aumentó la lluvia de un año a otro? \res{$\frac{520 - 310}{310} \approx 0.68$: cerca de un
+    $68\,\%$.}
+  \item Nombre dos explicaciones de la baja del consumo distintas de la campaña.
+  \item ¿Qué prueba la encuesta y qué no prueba? \res{Prueba que la mayoría de los padres que fueron a la reunión dicen
+    conocer la campaña. No prueba que la conozca toda la ciudad ni que haya cambiado el consumo.}
+  \item ¿Qué comparación permitiría saber cuánto aportó la campaña?
+  \item Escriba una conclusión prudente sobre la campaña. \res{Por ejemplo: «El consumo bajó cerca de un $19\,\%$; la
+    campaña pudo contribuir, pero en el mismo periodo subió la tarifa y llovió mucho más, así que no se puede saber cuánto se
+    debe a ella».}
+\end{probs}
+\grupo{En los problemas 8 a 11 diga si el dato apoya, debilita o no pesa frente a la tesis «la campaña redujo el
+consumo».}
+\begin{probs}
+  \item En un municipio vecino, con la misma lluvia y sin campaña, el consumo bajó de 16 a 15 metros cúbicos. \res{Apoya
+    (en parte): sin campaña la baja fue menor, aunque el vecino no tuvo el alza de la tarifa.}
+  \item La campaña usó el color azul en todos sus avisos.
+  \item Los hogares sin hijos en los colegios, que no recibieron visitas, bajaron su consumo lo mismo que los demás.
+    \res{Debilita: los que no recibieron la campaña bajaron igual.}
+  \item El alza de la tarifa fue del $15\,\%$.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un hospital informa que los casos de una enfermedad registrados subieron al doble el año en que empezó a hacer
+    pruebas gratuitas en los barrios. ¿Qué explicación, además de un aumento real, debe considerarse? \res{Un menor
+    subregistro: con pruebas gratuitas se detectan casos que antes no se contaban.}
+  \item «Los estudiantes que hacen deporte sacan mejores notas; por eso el deporte mejora las notas». Proponga una tercera
+    variable que podría explicar las dos cosas.
+  \item Un programa de vivienda anuncia «$5\,000$ subsidios entregados». ¿Es un buen indicador de cuántas familias mejoraron
+    su vivienda? ¿Qué mediría usted? \res{No del todo: mide entregas, no resultados. Mediría las viviendas terminadas y
+    habitadas, o cambios en sus condiciones.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Según el texto, la afirmación del boletín es débil sobre todo porque
+    \abcd{el consumo no bajó}{no considera el alza de la tarifa ni la lluvia}{la encuesta fue muy grande}{la empresa es
+    pública} \res{B. Son otras explicaciones del mismo resultado.}
+  \item Para sostener que la campaña redujo el consumo, haría falta sobre todo
+    \abcd{repetir la campaña con más avisos}{comparar con hogares o municipios parecidos que no tuvieron
+    campaña}{preguntar a más padres de familia}{publicar el boletín en la radio}
+  \item Una encuesta en la entrada de un gimnasio concluye que «la mayoría de la ciudad hace ejercicio». La conclusión
+    \abcd{es válida si se encuesta a mil personas}{dice de más, porque la muestra favorece a quienes hacen
+    ejercicio}{es válida porque la encuesta es reciente}{no se puede evaluar} \res{B. El sitio escoge a quienes hacen
+    ejercicio.}
+  \item «En los barrios con más cámaras de seguridad hay más denuncias de robo». Lo más prudente es concluir que
+    \abcd{las cámaras causan robos}{las cámaras se instalan donde hay más robos, o ayudan a que se denuncie más}{las cámaras
+    no sirven}{los datos son falsos}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una explicación alternativa debilita una tesis aunque nadie haya demostrado que sea cierta? \res{Porque
+    mientras no se descarte, el mismo resultado podría deberse a ella; la tesis deja de ser la única explicación posible.}
+  \item Invente un indicador que pueda mejorar mientras la realidad empeora, y explique cómo.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Caricaturas y discursos}
+\begin{entrada}
+\begin{repaso}
+  \item Contexto, propósito y silencio de una fuente (sección 4.1).
+  \item Evidencia, alcance y conclusión prudente (sección 4.2).
+  \item Generalización apresurada y supuesto (sección 3.2).
+\end{repaso}
+\introduccion El día después de que el gobernador inaugura un puente, un periódico publica un dibujo: el funcionario corta
+una cinta con unas tijeras gigantes, y detrás de él el puente se acaba en la mitad del río. No hay una sola cifra ni una
+sola frase de explicación, y sin embargo todo el mundo entiende qué piensa el dibujante. Ese mismo día, en la plaza, un
+candidato pronuncia un discurso lleno de cifras, ataques y emociones. ¿Cómo se lee una opinión hecha con dibujos? ¿Y cómo se
+separa, en un discurso, lo que sostiene la propuesta de lo que solo empuja a aplaudir?
+\end{entrada}
+
+\enlaapp{Lección 4.3 de Sociales. En la app lees una caricatura y separas razones de recursos en un discurso; aquí están
+los recursos de la caricatura, la ironía, las falacias más frecuentes y varias caricaturas dibujadas para practicar.}
+
+\tema{Un dibujo que opina} Una fotografía pretende mostrar lo que pasó. Una caricatura no: deforma a propósito para que se
+vea una idea. Por eso no se lee como un registro de hechos, sino como un argumento hecho con imágenes.
+
+\begin{definicion}{Caricatura}
+Una \textbf{caricatura} (política o de opinión) es un dibujo que expresa un juicio sobre un hecho, una persona o una
+situación de actualidad, exagerando rasgos y usando símbolos para que el lector vea una crítica. Es una fuente de opinión: no
+prueba los hechos, pero muestra cómo los interpretaba su autor.
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!15] (0,0) rectangle (40,14); \fill[zverde!15] (86,0) rectangle (120,14);
+  \fill[zazul!20] (40,0) rectangle (86,9); \foreach \x in {44,54,64,74}{\draw[zazul!60,line width=.4pt] (\x,4) .. controls (\x+2,5.5) and (\x+4,2.5) .. (\x+6,4);}
+  \fill[zgris!30] (34,14) rectangle (64,16.5); \draw[ztinta,line width=.5pt] (34,14) rectangle (64,16.5);
+  \draw[ztinta,line width=.5pt] (64,16.5) -- (65.5,14.8) -- (63.5,13.2) -- (65,11.5);
+  \foreach \x in {44,56}{\draw[ztinta,line width=.5pt] (\x,14) -- (\x,0);}
+  \draw[zcoral,line width=1.4pt] (24,24) -- (40,24);
+  \icfscfuentesMono{18}{17}{1.5}{znoche}
+  \draw[znoche,line width=.5pt] (16.8,25.8) arc (200:340:1.3);
+  \draw[ztinta,line width=.7pt] (20,23) ellipse (3 and 2) (20,19) ellipse (3 and 2);
+  \draw[ztinta,line width=1pt] (22.5,22.2) -- (34,25.5) (22.5,19.8) -- (34,22.5);
+  \fill[zambar!25] (6,36) rectangle (58,44); \draw[zambar!70!black,line width=.6pt] (6,36) rectangle (58,44);
+  \node[font=\zsf\bfseries\small,text=zambar!40!black] at (32,40) {¡OBRA ENTREGADA!};
+  \foreach \x in {92,99,106,113}{\icfscfuentesMono{\x}{17}{.85}{zgris}}
+  \node[font=\zsf\tiny,text=zgris,anchor=south] at (102.5,27) {la otra orilla};
+\end{tikzpicture}}{Caricatura 1: «El puente». Un funcionario sonriente corta la cinta con unas tijeras gigantes; el puente
+termina en la mitad del río y la gente espera en la otra orilla.}
+
+\begin{definicion}{Recursos de la caricatura}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item \textbf{Exageración}: agranda o achica rasgos y objetos para destacar una idea.
+  \item \textbf{Símbolo}: un objeto que representa algo abstracto (una balanza, la justicia; unas tijeras de inauguración,
+    la ceremonia oficial).
+  \item \textbf{Contraste}: pone juntas dos cosas que chocan (lo que se dice y lo que se ve).
+  \item \textbf{Rótulo}: palabras escritas en el dibujo que dirigen la lectura (un letrero, una etiqueta, un globo de
+    diálogo).
+  \item \textbf{Ironía}: dice o muestra una cosa para que se entienda la contraria.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Leer la caricatura 1}
+Diga qué recursos usa la caricatura 1 y qué opina el dibujante.
+
+\solucion \textit{Exageración}: las tijeras gigantes convierten la inauguración en el acto más importante del dibujo.
+\textit{Contraste}: el letrero «¡Obra entregada!» frente a un puente que no llega a la otra orilla. \textit{Ironía}: el
+rótulo dice que la obra está entregada y la imagen muestra que no lo está. La gente de la otra orilla, pequeña y esperando,
+recuerda para quién era el puente. Opinión: el gobierno celebra y anuncia obras que no termina; le importa más la ceremonia
+que el servicio. Observe que la caricatura no prueba que el puente esté inconcluso: muestra lo que piensa el dibujante. \fin
+\end{ejemplo}
+
+\tema{La ironía} La ironía es el recurso que más preguntas genera, porque hay que leerla al revés. Se reconoce por el choque
+entre lo que se dice y la situación.
+
+\begin{definicion}{Ironía}
+La \textbf{ironía} consiste en decir (o mostrar) algo cuyo sentido literal es contrario a lo que se quiere comunicar. Se
+reconoce porque el enunciado choca con la situación en que aparece; ese choque es el que lleva al lector al sentido real.
+\end{definicion}
+
+\begin{ejemplo}{¿Cuál es irónica?}
+Un dibujo muestra la sala de espera de un hospital, repleta, con personas dormidas en el piso y un reloj de pared cubierto de
+telarañas. ¿Cuál de estos rótulos sería irónico? (a) «Sala de espera». (b) «Atención inmediata». (c) «Hay demoras en el
+servicio».
+
+\solucion El (b). «Atención inmediata» choca con la escena (gente dormida en el piso, telarañas en el reloj): se entiende lo
+contrario, que la atención tarda muchísimo. El (a) solo nombra el lugar y el (c) dice literalmente lo mismo que el dibujo; no
+hay choque, así que no hay ironía. \fin
+\end{ejemplo}
+
+\tema{La caricatura necesita contexto} Muchas caricaturas se refieren a un hecho del día. Sin ese contexto se pueden leer
+los recursos, pero no siempre la crítica completa.
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!20] (22,10) rectangle (98,14); \draw[zambar!70!black,line width=.6pt] (22,10) rectangle (98,14);
+  \draw[zambar!70!black,line width=.6pt] (26,10) -- (26,0) (94,10) -- (94,0);
+  \fill[zviol!20] (2,0) rectangle (16,22); \draw[zviol,line width=.6pt] (2,0) rectangle (16,22);
+  \fill[zviol!20] (2,0) rectangle (20,8); \draw[zviol,line width=.6pt] (2,0) rectangle (20,8);
+  \icfscfuentesMono{11}{11}{1.2}{znoche}
+  \node[font=\zsf\tiny,text=zviol,anchor=north] at (10,-1) {Empresa};
+  \fill[zviol!20] (24,0) rectangle (38,22); \draw[zviol,line width=.6pt] (24,0) rectangle (38,22);
+  \fill[zviol!20] (24,0) rectangle (42,8); \draw[zviol,line width=.6pt] (24,0) rectangle (42,8);
+  \icfscfuentesMono{33}{11}{1.2}{znoche}
+  \node[font=\zsf\tiny,text=zviol,anchor=north] at (33,-1) {Gobierno};
+  \fill[zcoral!25] (50,14) rectangle (66,19); \draw[zcoral,line width=.5pt] (50,14) rectangle (66,19);
+  \node[font=\zsf\tiny,text=zcoral] at (58,16.5) {PROYECTO APROBADO};
+  \draw[ztinta,line width=.6pt] (104,0) -- (104,4) (108,0) -- (108,4); \draw[ztinta,line width=.8pt] (102.5,4) -- (109.5,4);
+  \icfscfuentesMono{106}{7.5}{.6}{znoche}
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (106,-1) {Comunidad};
+  \fill[zhielo!30] (30,30) rectangle (90,38); \draw[zazul,line width=.6pt] (30,30) rectangle (90,38);
+  \node[font=\zsf\bfseries\small,text=zazul] at (60,34) {MESA DE CONSULTA};
+\end{tikzpicture}}{Caricatura 2: «La consulta». Dos sillones grandes para la empresa y el gobierno; en la mesa, una carpeta
+que dice «Proyecto aprobado»; al otro extremo, lejos, un banquito diminuto para la comunidad.}
+
+\begin{ejemplo}{¿Qué critica la caricatura 2?}
+La caricatura 2 se publicó durante una discusión sobre un proyecto en el territorio de una comunidad étnica. ¿Qué critica?
+
+\solucion Combina tres recursos. \textit{Exageración y contraste}: sillones grandes frente a un banquito diminuto y lejano;
+la desigualdad de poder en la mesa. \textit{Rótulo}: la carpeta dice «Proyecto aprobado», es decir, la decisión ya estaba
+tomada. \textit{Ironía}: el letrero dice «Mesa de consulta», pero lo que se ve no es una consulta. Con el contexto de la
+sección 3.3, la crítica es clara: una consulta que se hace con la decisión tomada y sin igualdad entre las partes no es una
+consulta previa sino una formalidad. \fin
+\end{ejemplo}
+
+\tema{Leer un discurso} Un discurso político busca convencer. Para eso mezcla razones que se pueden revisar con recursos que
+buscan el aplauso. Desde la Antigüedad, la retórica distingue tres formas de persuadir: por el carácter de quien habla
+(\emph{ethos}), por las emociones del público (\emph{pathos}) y por las razones (\emph{logos}).
+
+\begin{definicion}{Razón revisable y recurso retórico}
+En un discurso, una \textbf{razón revisable} es un dato o un argumento que se puede comprobar o discutir con evidencia (una
+cifra, un estudio, una consecuencia que se puede medir). Un \textbf{recurso retórico} busca convencer por otras vías: la
+emoción, la imagen de quien habla, el ataque al rival, la presión de la mayoría. Los recursos no son ilegítimos por sí
+mismos, pero no prueban la propuesta.
+\end{definicion}
+
+\begin{lectura}{Discurso de cierre de campaña}{Texto original}
+Amigas y amigos: hoy un camión de café tarda nueve horas en llegar al puerto por la vía vieja. Con la vía de la Cordillera
+tardaría cinco.\linelabel{fue3dato} Ese es mi compromiso.
+
+Mi contendor dice que la vía es demasiado cara. Claro: él nunca ha tenido que sacar una cosecha por estas trochas; él creció
+entre oficinas.\linelabel{fue3hominem}
+
+Aquí no hay sino dos caminos: o hacemos la vía de la Cordillera, o condenamos al departamento a otros cincuenta años de
+atraso.\linelabel{fue3dilema}
+
+Un economista muy famoso dijo una vez que las carreteras son las venas de un país.\linelabel{fue3autoridad} Y lo dicen ustedes,
+miles, aquí en esta plaza: ¡todo el departamento quiere esta vía!\linelabel{fue3mayoria}
+
+El estudio de la universidad departamental calcula que la obra costaría 1.2 billones de pesos y que la Nación pondría el
+40\,\%.\linelabel{fue3estudio} Piénsenlo cuando voten: por sus hijos, por sus padres, que se rompieron la espalda en estas
+tierras.\linelabel{fue3emocion}
+\end{lectura}
+
+\begin{ejemplo}{Tesis y razones}
+¿Cuál es la tesis del discurso y cuáles de sus frases son razones revisables?
+
+\solucion Tesis: hay que construir la vía de la Cordillera (y votar por quien la promete). Razones revisables: el tiempo de
+viaje, de nueve a cinco horas (\renglon{fue3dato}), y el costo con la parte que pondría la Nación (\renglon{fue3estudio}). Las
+dos se pueden comprobar con estudios. Si son ciertas, la Nación pondría $0.40 \times 1.2 = 0.48$ billones y al departamento le
+quedarían $0.72$ billones: un dato que sirve para discutir la propuesta en serio, a favor o en contra. \fin
+\end{ejemplo}
+
+\tema{Falacias} Muchas frases de un discurso parecen razones, pero no lo son: son falacias, razonamientos que convencen sin
+probar.
+
+\begin{definicion}{Falacias frecuentes}
+Una \textbf{falacia} es un razonamiento que parece válido pero no lo es. Las más frecuentes en el examen:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Ataque a la persona} (\emph{ad hominem}): descalifica a quien argumenta en lugar de responder su argumento.
+  \item \textbf{Falso dilema}: presenta solo dos opciones cuando hay más.
+  \item \textbf{Hombre de paja}: deforma la posición del otro para atacarla más fácil.
+  \item \textbf{Apelación a la autoridad}: usa el prestigio de alguien, sin dar sus razones, como si fuera prueba.
+  \item \textbf{Apelación a la mayoría}: da algo por cierto o bueno porque muchos lo creen o lo quieren.
+  \item \textbf{Pendiente resbaladiza}: afirma, sin pruebas, que un primer paso llevará sin remedio a una catástrofe.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Las trampas del discurso}
+Identifique la falacia o el recurso en los renglones \lineref{fue3hominem}, \lineref{fue3dilema}, \lineref{fue3autoridad},
+\lineref{fue3mayoria} y \lineref{fue3emocion} del discurso.
+
+\solucion Renglón \lineref{fue3hominem}: \textbf{ataque a la persona}; no responde si la vía es cara, descalifica al rival
+por su origen. Renglón \lineref{fue3dilema}: \textbf{falso dilema}; entre «esta vía» y «cincuenta años de atraso» hay
+muchas opciones (otra vía, mejorar la vieja, invertir en otra cosa). Renglón \lineref{fue3autoridad}: \textbf{apelación a la
+autoridad}; un «economista famoso» sin nombre ni razones no prueba que \emph{esta} vía convenga. Renglón
+\lineref{fue3mayoria}: \textbf{apelación a la mayoría}; los aplausos de una plaza no son el departamento ni prueban que la
+vía sea buena. Renglón \lineref{fue3emocion}: \textbf{apelación a la emoción}; legítima en un cierre de campaña, pero no es
+una razón. Si se quitan todas, quedan los dos datos del ejemplo 4: eso es lo que se debe revisar. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Qué falacia es?}
+Clasifique: (a) «Si permitimos que cierren esta calle los domingos, después cerrarán todas y la ciudad se paralizará». (b)
+«Mi rival quiere subir los impuestos para quitarles la plata a los pobres» (cuando el rival propuso subirlos solo a las
+rentas más altas). (c) «Todo el colegio usa esa aplicación; debe ser segura».
+
+\solucion (a) Pendiente resbaladiza: de un cierre dominical salta a la parálisis total sin mostrar el camino. (b) Hombre de
+paja: deforma la propuesta del rival para que sea fácil atacarla. (c) Apelación a la mayoría: que muchos la usen no dice nada
+sobre su seguridad. \fin
+\end{ejemplo}
+
+\tema{Dos discursos, los mismos datos} Dos candidatos pueden aceptar los mismos datos y llegar a conclusiones opuestas
+porque valoran distinto. Distinguir el desacuerdo sobre hechos del desacuerdo sobre prioridades es una forma de leer
+perspectivas (capítulo 3).
+
+\begin{ejemplo}{¿En qué no están de acuerdo?}
+El rival responde: «Es cierto que la vía de la Cordillera bajaría el viaje de nueve a cinco horas. Pero con lo que le
+costaría al departamento podríamos pavimentar las vías terciarias de treinta municipios, por donde salen las cosechas de las
+veredas». ¿En qué coinciden los dos candidatos y en qué discrepan?
+
+\solucion Coinciden en un dato: la vía nueva ahorra cuatro horas. Discrepan en la prioridad: la candidata pone primero la
+conexión rápida con el puerto; el rival, las vías de las veredas, que benefician a más municipios. No es un desacuerdo sobre
+hechos, sino sobre qué beneficio pesa más y a quién. Una pregunta de examen que diga «el rival niega que la vía ahorre
+tiempo» sería falsa. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer una caricatura o un discurso}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Ubique el contexto: ¿cuándo y sobre qué hecho se publicó o se dijo?
+  \item En la caricatura, describa antes de interpretar: qué se exagera, qué simboliza cada objeto, qué dicen los rótulos.
+  \item Busque el choque (contraste o ironía): ahí suele estar la opinión.
+  \item En el discurso, escriba la tesis y separe las razones revisables de los recursos y las falacias.
+  \item Revise las razones con evidencia (sección 4.2).
+  \item Diga qué opina el autor sin confundirlo con lo que usted opina.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item La Constitución protege la caricatura y la crítica: su artículo 20 garantiza «a toda persona la libertad de expresar
+    y difundir su pensamiento y opiniones».
+  \item Una emoción en un discurso no es una falacia por sí misma; se vuelve trampa cuando reemplaza a las razones.
+  \item Señalar una falacia no prueba que la conclusión sea falsa: la vía podría ser buena idea aunque el discurso la
+    defienda mal.
+  \item En el examen, la respuesta sobre una caricatura casi siempre junta la imagen con el rótulo. Si una opción solo
+    describe el dibujo («hay un puente»), no responde qué critica.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x in {14,23,32,41,50,59}{\icfscfuentesMono{\x}{4}{.9}{zgris} \fill[zambar!40] (\x+1.2,6) rectangle ++(2.4,3);}
+  \icfscfuentesMono{5}{4}{.9}{znoche}
+  \fill[white] (0,12) rectangle (14,19); \draw[ztinta,line width=.5pt] (0,12) rectangle (14,19);
+  \node[font=\zsf\tiny\bfseries,text=zcoral,align=center] at (7,15.5) {¡BAJÓ EL\\DESEMPLEO!};
+  \fill[zverde!15] (66,0) rectangle (78,20); \draw[zverde!70!black,line width=.6pt] (66,0) rectangle (78,20);
+  \node[font=\zsf\tiny,text=zverde!40!black,align=center] at (72,14) {SE BUSCA\\1 vacante};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (36,-1) {fila con hojas de vida};
+\end{tikzpicture}\end{center}
+En la caricatura, una persona lee un periódico que dice «¡Bajó el desempleo!» mientras hace una fila larguísima, con su hoja de
+vida, frente a una puerta que anuncia una sola vacante. La caricatura critica principalmente
+\par\vspace{2mm}
+\opc{A}{que los periódicos publiquen noticias económicas.}
+\opc{B}{la distancia entre la cifra que se celebra y la experiencia de quienes buscan empleo.}
+\opc{C}{que las personas no lleven bien su hoja de vida.}
+\opc{D}{que las empresas tengan pocas oficinas.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} El choque entre el titular y la fila es la opinión del dibujo.}
+\trampa{zcoral}{\textbf{A}: el periódico es el medio del contraste, no el blanco de la crítica.}
+\trampa{zcoral}{\textbf{C} culpa a quienes buscan empleo; nada en el dibujo apunta a eso.}
+\trampa{zcoral}{\textbf{D} se queda en un detalle de la imagen y no junta imagen y titular.}
+\end{asiexamen}
+
+\ejercicios
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[znoche!85] (4,4) rectangle (22,36); \fill[zhielo!40] (5.5,8) rectangle (20.5,32); \fill[white] (13,5.8) circle (1);
+  \node[font=\zsf\bfseries\small,text=znoche,align=center] at (13,20) {¡COM-\\PÁR-\\TELO!};
+  \foreach \a in {-14,0,14}{\draw[zcoral,line width=.6pt,-{Stealth[length=1.6mm]}] (24,20) -- ++(\a:14);}
+  \foreach \x/\y in {46/2,56/6,66/2,76/6,86/2}{\icfscfuentesMono{\x}{\y}{.9}{zgris}
+    \fill[white] (\x-4,\y+9.5) rectangle (\x+4,\y+14); \draw[zcoral,line width=.4pt] (\x-4,\y+9.5) rectangle (\x+4,\y+14);
+    \node[font=\zsf\tiny,text=zcoral] at (\x,\y+11.8) {¡es cierto!};}
+  \icfscfuentesMono{108}{2}{.9}{zazul}
+  \fill[white] (111,7) rectangle (119,12); \draw[zazul,line width=.4pt] (111,7) rectangle (119,12);
+  \foreach \y in {8.3,9.5,10.7}{\draw[zazul!60,line width=.3pt] (112,\y) -- (118,\y);}
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (112,-1) {¿cuál es la fuente?};
+  \fill[zambar!20] (40,30) rectangle (96,37); \draw[zambar!70!black,line width=.5pt] (40,30) rectangle (96,37);
+  \node[font=\zsf\scriptsize,text=zambar!30!black] at (68,33.5) {«Ya lo compartieron diez mil personas»};
+\end{tikzpicture}}{Caricatura 3, para los problemas 1 a 5.}
+\begin{problemas}
+\grupo{En los problemas 1 a 5 use la caricatura 3.}
+\begin{probs}
+  \item Describa la escena sin interpretarla. \res{Un celular gigante que dice «¡Compártelo!» lanza flechas a un grupo de
+    personas que dicen «¡es cierto!»; aparte, una persona sola lee un documento y pregunta «¿cuál es la fuente?». Arriba, un
+    letrero: «Ya lo compartieron diez mil personas».}
+  \item ¿Qué recurso es el tamaño del celular?
+  \item ¿Qué falacia del discurso se parece a la idea del letrero de arriba? \res{La apelación a la mayoría: que muchos lo
+    compartan no lo hace cierto.}
+  \item ¿Qué contraste hay entre el grupo y la persona de la derecha?
+  \item ¿Qué opina el dibujante? \res{Que en las redes se toma la cantidad de veces que algo se comparte como prueba de que
+    es cierto, en lugar de verificar la fuente.}
+\end{probs}
+\end{problemas}
+\begin{lectura}{Discurso de un candidato a personero}{Texto original}
+Compañeros: el año pasado la cafetería subió el precio del almuerzo de 4\,000 a 5\,000 pesos, y la porción es la misma. Yo
+voy a pedir que se publique el contrato de la cafetería y que un comité de estudiantes revise los precios cada
+semestre.\linelabel{fue3pdato}
+
+Mi rival dice que eso no le corresponde al personero. Lo dice porque su mamá trabaja en la cafetería.\linelabel{fue3phom}
+
+Mi rival también dice que yo quiero cerrar la cafetería y que todos traigamos almuerzo de la casa. Eso nunca lo he
+dicho.\linelabel{fue3ppaja}
+
+Si no votan por mí, la cafetería seguirá subiendo precios hasta que nadie pueda almorzar en este colegio.\linelabel{fue3ppend}
+Y no lo digo solo yo: ¡los de once ya me apoyan!\linelabel{fue3pmay}
+\end{lectura}
+\begin{problemas}
+\grupo{En los problemas 6 a 10 use el discurso del candidato a personero.}
+\begin{probs}
+  \item ¿Cuál es la propuesta del candidato y en qué dato revisable se apoya? \res{Publicar el contrato y crear un comité que
+    revise los precios; se apoya en que el almuerzo pasó de 4\,000 a 5\,000 pesos con la misma porción.}
+  \item ¿En qué porcentaje subió el almuerzo?
+  \item ¿Qué falacia comete el candidato en el segundo párrafo? \res{Ataque a la persona: responde con la mamá del rival en
+    lugar de discutir si el tema le corresponde al personero.}
+  \item Según el candidato, ¿qué falacia comete su rival, de acuerdo con el tercer párrafo?
+  \item ¿Qué falacias hay en el último párrafo? \res{Pendiente resbaladiza («hasta que nadie pueda almorzar») y apelación a
+    la mayoría («los de once ya me apoyan»).}
+\end{probs}
+\grupo{En los problemas 11 a 14 diga qué falacia se comete.}
+\begin{probs}
+  \item «No le crean al ingeniero que critica el puente: ese señor perdió la licitación». \res{Ataque a la persona.}
+  \item «O prohibimos los celulares en el colegio, o nadie volverá a aprender nada».
+  \item «Si dejamos que los estudiantes elijan un día sin uniforme, pronto vendrán en pijama y se acabará la disciplina».
+    \res{Pendiente resbaladiza.}
+  \item «Esta dieta funciona: la recomienda una actriz muy famosa».
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item En la caricatura 3, la persona de la derecha representa
+    \abcd{a quien comparte más rápido}{a quien busca verificar antes de creer}{al autor de la noticia}{a la empresa del
+    celular} \res{B. Lee un documento y pregunta por la fuente.}
+  \item De las frases del discurso del candidato a personero, la única que da una razón revisable es la del
+    \abcd{primer párrafo}{segundo párrafo}{tercer párrafo}{último párrafo}
+  \item Un dibujo muestra a un alcalde que siembra un árbol diminuto frente a un bosque talado, con el titular «Ciudad
+    verde». El recurso principal es
+    \abcd{el falso dilema}{la ironía}{la apelación a la mayoría}{la generalización} \res{B. El titular choca con la escena.}
+  \item Señalar que un discurso usa un ataque a la persona permite concluir que
+    \abcd{la propuesta es falsa}{esa frase no es una razón a favor de la propuesta}{el orador miente en todo}{el rival tiene
+    la razón}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una caricatura ser injusta aunque sea graciosa? ¿Cómo lo sabría? \res{Sí: si su crítica se apoya en un hecho
+    falso o en un prejuicio. Habría que contrastar el hecho al que se refiere con otras fuentes.}
+  \item ¿Por qué la libertad de expresión protege también las caricaturas que critican a los gobernantes?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué diferencia hay entre una fuente primaria y una secundaria? \resp{La primaria es de la época o de alguien que
+    vivió los hechos; la secundaria se elaboró después, estudiando otras fuentes.}
+  \item ¿Es primaria una entrevista grabada hoy a una persona que vivió un hecho de hace setenta años? \resp{Sí: es un
+    testimonio de quien vivió los hechos, aunque haya que contrastar su memoria.}
+  \item ¿Qué preguntas hace la crítica externa y cuáles la crítica interna? \resp{Externa: quién, cuándo, dónde, si es
+    auténtica u original. Interna: si el autor vio lo que cuenta, qué interés tenía, a quién se dirigía y si concuerda con
+    otras fuentes.}
+  \item ¿Qué es un anacronismo? Dé un ejemplo. \resp{Atribuir a una época ideas o posibilidades de otra; por ejemplo, decir
+    que las mujeres no votaron en 1930 por falta de interés, cuando no tenían derecho al voto.}
+  \item ¿Para qué sirve un folleto publicitario de 1950 a un historiador? \resp{Para conocer cómo se presentaba la empresa,
+    qué valores asociaba a su producto y a quién le hablaba; no para establecer datos sin contrastar.}
+  \item ¿Qué es el silencio de una fuente y qué indica? \resp{Lo que no menciona aunque se relacione con su tema; indica
+    voces que faltan y otras fuentes que buscar.}
+  \item ¿Qué es el alcance de una fuente? \resp{Lo que registró: qué midió, a quién, dónde, cuándo y cómo.}
+  \item Los reportes de un problema se triplican el año en que se crea una línea gratuita para reportarlo. ¿Qué debe
+    considerarse? \resp{Que bajó el subregistro: puede haber más reportes sin que el problema haya crecido.}
+  \item «Los países con más celulares por persona tienen mayor esperanza de vida; los celulares alargan la vida». ¿Qué error
+    hay? \resp{Confundir correlación con causa; el ingreso del país puede explicar las dos cosas.}
+  \item Las ventas de un almacén pasan de 400 a 340 unidades. ¿En qué porcentaje bajaron? \resp{$\frac{60}{400} = 15\,\%$.}
+  \item Tesis: «el nuevo horario redujo las llegadas tarde». Dato: «ese mismo mes se puso en servicio una ruta de bus nueva
+    hasta el colegio». ¿Apoya, debilita o no pesa? \resp{Debilita: ofrece otra explicación del mismo resultado.}
+  \item Nombre tres recursos de la caricatura. \resp{Por ejemplo: exageración, símbolo, contraste, rótulo, ironía.}
+  \item Un dibujo muestra un río lleno de basura con un letrero que dice «Río limpio, orgullo de todos». ¿Qué recurso usa?
+    \resp{Ironía: el letrero dice lo contrario de lo que se ve.}
+  \item «No le hagan caso a la propuesta de la concejala: ni siquiera es de aquí». ¿Qué falacia es? \resp{Ataque a la
+    persona.}
+  \item «O aprobamos el impuesto o cerramos todos los hospitales». ¿Qué falacia es y por qué? \resp{Falso dilema: hay más
+    opciones, como otras fuentes de dinero o recortes en otros gastos.}
+  \item ¿Prueba un discurso con falacias que su propuesta es mala? \resp{No: las falacias no prueban nada a favor, pero la
+    propuesta debe juzgarse por sus razones revisables.}
+\end{probs}
+\end{problemas}

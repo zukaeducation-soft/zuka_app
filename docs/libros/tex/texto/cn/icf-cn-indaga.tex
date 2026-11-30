@@ -1,0 +1,764 @@
+% Capítulo «Indagación científica» (mundo icf-cn-indaga de la app). Libro 4, Ciencias Naturales.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Indagación\\científica}{%
+  \lista{1.1}{Preguntas, variables y control}
+  \lista{1.2}{Datos y conclusiones}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \v in {0,10,20,30,40}{\draw[zlinea,line width=.3pt] (0,\v)--(56,\v);}
+    \draw[ztinta,line width=.5pt] (0,0)--(57,0); \draw[ztinta,line width=.5pt] (0,0)--(0,43);
+    \draw[zazul!60,line width=.6pt,dashed] (2,6) -- (54,38);
+    \foreach \x/\y/\e in {6/9/3,16/15/2.5,26/21/3.5,36/27/2,46/32/3}{%
+      \draw[zazul,line width=.5pt] (\x,\y-\e)--(\x,\y+\e); \draw[zazul,line width=.5pt] (\x-1.2,\y-\e)--(\x+1.2,\y-\e); \draw[zazul,line width=.5pt] (\x-1.2,\y+\e)--(\x+1.2,\y+\e);
+      \fill[white] (\x,\y) circle (1.3); \draw[zazul,line width=.7pt] (\x,\y) circle (1.3);}
+    \node[font=\zsf\tiny,text=zgris] at (28,-3.5) {lo que se cambia};
+    \node[font=\zsf\tiny,text=zgris,rotate=90] at (-3.5,21) {lo que se mide};
+    % matraz
+    \begin{scope}[shift={(67,4)}]
+      \fill[zverde!25] (-8.2,2) -- (8.2,2) -- (3.3,14) -- (-3.3,14) -- cycle;
+      \draw[znoche,line width=.7pt] (-2.2,34) -- (-2.2,22) -- (-10,0) -- (10,0) -- (2.2,22) -- (2.2,34);
+      \draw[znoche,line width=.7pt] (-3.4,34) -- (3.4,34);
+      \foreach \yy in {6,10,14}{\draw[znoche,line width=.4pt] (-10+\yy*.36,\yy) -- (-7.6+\yy*.36,\yy);}
+      \fill[zverde] (-2,6) circle (.8); \fill[zverde] (1.5,9) circle (.6); \fill[zverde] (0,17) circle (.5); \fill[zverde!70] (-.6,25) circle (.45);
+    \end{scope}
+    \node[font=\zsf\scriptsize,text=znoche,anchor=west] at (8,41) {¿Qué pasa si cambio solo esto?};
+  \end{tikzpicture}}{%
+  La ciencia no es una lista de datos que hay que memorizar: es una manera de preguntar. Un investigador observa algo que no
+  entiende, propone una explicación y diseña una prueba que podría demostrar que estaba equivocado. Si la explicación resiste
+  la prueba, gana confianza; si no, se cambia. Este capítulo trata de ese oficio.
+
+  Primero aprenderá a convertir una curiosidad en una pregunta que se pueda responder midiendo, a escribir una hipótesis que
+  se pueda poner a prueba y a reconocer los papeles de las variables: la que se cambia, la que se mide y las que se dejan
+  quietas. Verá por qué todo buen experimento tiene un grupo con el cual comparar. Después pasará a los datos: cómo se ordenan
+  en tablas y gráficas, cómo se lee una tendencia, por qué se repiten las medidas y, sobre todo, qué se puede concluir y qué no.
+
+  Esta parte del examen casi nunca pide recordar un dato. Presenta un experimento ---de biología, de química o de física--- y
+  pregunta cuál diseño sirve, qué variable se controló o qué conclusión apoyan los resultados. Las mismas ideas sirven para
+  todos los capítulos del libro, por eso van primero.}
+
+% =====================================================================
+\seccion{Preguntas, variables y control}
+\begin{entrada}
+\begin{repaso}
+  \item Medir con unidades: centímetros, gramos, segundos, grados Celsius.
+  \item Calcular el promedio de varios datos.
+  \item Leer una tabla sencilla de filas y columnas.
+\end{repaso}
+\introduccion Un anuncio en redes dice: «Los estudiantes que toman la bebida Memorix antes de estudiar sacan mejores notas.
+Lo dicen nuestros clientes». Muestra el caso de una joven que la tomó durante un mes y subió su promedio de $3.4$ a $4.1$.
+¿Prueba eso que la bebida funciona? ¿Y si ese mes la joven también estudió más, durmió mejor o tuvo exámenes más fáciles?
+Para separar lo que causa un efecto de lo que solo lo acompaña, la ciencia usa una herramienta muy precisa: el experimento
+controlado. Esta sección responde
+\begin{center}\itshape ¿Cómo se diseña una prueba que muestre si una cosa influye en otra?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.1 de Ciencias Naturales. En la app subrayas la prueba que sirve y pones a cada variable su papel; aquí
+están las definiciones, el grupo de control, el placebo y muchos diseños para corregir.}
+
+\figmargen{\begin{tikzpicture}[font=\zsf\tiny]
+  \foreach \a/\t/\c in {90/Observar/zazul,30/Preguntar/zazul,-30/{Proponer\\hipótesis}/zviol,-90/{Experimentar\\y medir}/zambar,-150/{Analizar\\los datos}/zverde,150/Concluir/zcoral}{%
+    \node[draw=\c,fill=\c!12,line width=.5pt,rounded corners=1.5pt,align=center,inner sep=1.5pt,minimum width=13mm,text=ztinta] at (\a:15mm) {\t};}
+  \foreach \a in {90,30,-30,-90,-150,150}{\draw[zgris,-{Stealth[length=1.3mm]},line width=.5pt] (\a-17:15mm) arc (\a-17:\a-43:15mm);}
+  \node[text=zgris,align=center] at (0,0) {nuevas\\preguntas};
+\end{tikzpicture}}{El ciclo de la indagación. Cada conclusión deja preguntas nuevas, y el ciclo vuelve a empezar.}
+
+\tema{Investigar es preguntar} Toda investigación nace de una observación que despierta una pregunta: el pan se llena de moho
+más rápido en unos meses que en otros; las hojas de una mata se ponen amarillas; un ventilador hace menos ruido en la
+velocidad baja. La figura 1.1.1 muestra el camino que sigue después. No es una receta rígida ---los científicos a veces vuelven
+atrás o saltan pasos---, pero ordena el trabajo. El primer paso difícil es convertir la curiosidad en una pregunta útil.
+
+\begin{definicion}{Pregunta investigable}
+Una \textbf{pregunta investigable} es una pregunta que se puede responder haciendo observaciones o mediciones. Casi siempre
+relaciona dos cantidades: «¿Cómo cambia \emph{lo que se mide} cuando cambia \emph{lo que se modifica}?».
+\end{definicion}
+
+Las preguntas sobre gustos («¿cuál es el color más bonito?»), sobre valores («¿es correcto cazar?») o sobre lo que ninguna
+medida puede alcanzar no son investigables en este sentido. No son malas preguntas; simplemente no las responde un experimento.
+
+\begin{ejemplo}{¿Cuál se puede investigar?}
+Diga cuáles de estas preguntas son investigables y, si no lo son, reescríbalas para que lo sean.
+(a) ¿Los aviones de papel con alas más largas vuelan más lejos? (b) ¿Cuál es el mejor papel para hacer aviones?
+(c) ¿Volar es más divertido que nadar?
+
+\solucion (a) Sí: la longitud de las alas se mide en centímetros y la distancia de vuelo en metros. (b) Así como está, no:
+«mejor» puede significar que vuela más lejos, más tiempo o que es más barato. Investigable: «¿Con cuál de tres tipos de papel
+---bond, periódico o cartulina--- vuela más lejos un avión del mismo modelo?». (c) No: depende del gusto de cada persona;
+ninguna medida decide quién tiene razón. \fin
+\end{ejemplo}
+
+\tema{La hipótesis y la predicción} Una vez hecha la pregunta, se propone una respuesta provisional. No es una adivinanza:
+se apoya en lo que ya se sabe. Lo que la vuelve científica es que se puede comprobar \emph{y que podría resultar falsa}.
+
+\begin{definicion}{Hipótesis y predicción}
+Una \textbf{hipótesis} es una explicación o respuesta provisional a una pregunta investigable, que se puede poner a prueba
+con observaciones o experimentos y que los datos podrían contradecir. Una \textbf{predicción} dice qué se debería observar en
+un experimento concreto si la hipótesis fuera cierta; suele escribirse «si \ldots, entonces \ldots».
+\end{definicion}
+
+\begin{ejemplo}{Las cochinillas y la humedad}
+Unos estudiantes observan que las cochinillas de humedad (los pequeños crustáceos grises que se enrollan como una bola)
+aparecen debajo de las macetas y no en el patio seco. Escriba una hipótesis y una predicción que la pongan a prueba.
+
+\solucion \textit{Hipótesis:} las cochinillas prefieren los lugares húmedos a los secos. \textit{Predicción:} si se ponen
+$20$ cochinillas en el centro de una caja cuya mitad tiene papel húmedo y la otra mitad papel seco, a la misma luz y la misma
+temperatura, \emph{entonces} después de $10$ minutos habrá muchas más en la mitad húmeda. Si se reparten más o menos por mitades,
+o hay más en la seca, la hipótesis queda contradicha. Observe que la caja deja igual la luz: debajo de una maceta, además de
+humedad, hay oscuridad, y así no se sabría cuál de las dos atrae a los animales. \fin
+\end{ejemplo}
+
+Una frase como «las cochinillas son felices en la humedad» no es una hipótesis útil: la felicidad de una cochinilla no se
+mide. Tampoco «las cochinillas a veces prefieren la humedad y a veces no»: ningún resultado podría desmentirla.
+
+\tema{Los tres papeles de las variables} En un experimento intervienen muchas cantidades que pueden cambiar. A cada una el
+investigador le asigna un papel.
+
+\begin{definicion}{Variables de un experimento}
+La \textbf{variable independiente} es la que el investigador cambia a propósito. La \textbf{variable dependiente} es la que
+mide para ver si responde a ese cambio. Las \textbf{variables controladas} son todas las demás que podrían influir en el
+resultado y que se mantienen iguales en todas las pruebas.
+\end{definicion}
+
+\begin{ejemplo}{La pelota que rebota}
+Una estudiante deja caer la misma pelota de caucho desde $50$, $100$ y $150$~cm sobre el mismo piso de baldosa y mide con un
+video hasta qué altura sube en el primer rebote. Identifique las variables.
+
+\solucion \textit{Independiente:} la altura desde la que se suelta (ella la escoge). \textit{Dependiente:} la altura del
+primer rebote (la mide). \textit{Controladas:} la pelota (su material, su tamaño y qué tan inflada está), el piso, la forma
+de soltarla (sin empujarla) y la temperatura de la pelota, porque una pelota fría rebota menos. Una pista que casi nunca
+falla: la dependiente es la que \emph{se mide al final}; la independiente es la que \emph{se decide al principio}. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \i/\d/\l in {0/10/10 cm,1/20/20 cm,2/30/30 cm}{%
+    \pgfmathsetmacro{\cx}{7+\d*.85}
+    \begin{scope}[shift={(\i*40,0)}]
+      \draw[zlinea,line width=.4pt,rounded corners=1pt] (0,0) rectangle (36,27);
+      \fill[zambar!35] (1.5,15) rectangle (6.5,20); \draw[zambar,line width=.4pt] (1.5,15) rectangle (6.5,20);
+      \foreach \k in {-25,0,25}{\draw[zambar,line width=.35pt] (7.2,17.5) -- ++(\k:2);}
+      \node[text=zambar!70!black] at (4,12.8) {LED};
+      \fill[zhielo!35] (\cx-3,1.5) rectangle (\cx+3,13); \draw[zazul,line width=.45pt] (\cx-3,14) -- (\cx-3,1.5) -- (\cx+3,1.5) -- (\cx+3,14);
+      \draw[zverde,line width=.7pt] (\cx,2) -- (\cx,10); \draw[zverde,line width=.5pt] (\cx,4.5) -- (\cx-1.8,6.5) (\cx,6.5) -- (\cx+1.8,8.5) (\cx,8.5) -- (\cx-1.5,10.2);
+      \foreach \b in {0,1,2}{\draw[zazul!70,line width=.3pt] (\cx+.5+\b*.4,10.8+\b*.8) circle (.35);}
+      \draw[zcoral,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]},line width=.45pt] (6.5,22.5) -- (\cx,22.5) node[midway,above,text=zcoral] {\l};
+      \node[text=ztinta] at (18,-3) {planta a \l\ de la lámpara};
+    \end{scope}}
+  \node[text=zcoral,anchor=west,align=left] at (0,-9) {\textbf{Independiente:} la distancia a la lámpara};
+  \node[text=zazul,anchor=west,align=left] at (44,-9) {\textbf{Dependiente:} burbujas por minuto};
+  \node[text=zverde!80!black,anchor=west,align=left] at (86,-9) {\textbf{Controladas:} planta,\\agua, temperatura, lámpara};
+\end{tikzpicture}}{Un diseño con una sola variable independiente. La planta acuática suelta burbujas de oxígeno al hacer
+fotosíntesis; solo cambia la distancia a la lámpara. (La lámpara también calienta: por eso se usa un bombillo LED o un vaso
+de agua entre la lámpara y la planta, para que la temperatura siga controlada.)}
+
+\tema{Una sola cosa a la vez} La regla de oro del diseño experimental es sencilla de decir y fácil de violar sin darse cuenta.
+
+\begin{propiedad}{Prueba justa}
+Para saber si una variable influye en otra, las pruebas que se comparan deben diferir \textbf{solo} en la variable
+independiente. Si difieren en dos o más cosas a la vez, no se puede saber a cuál de ellas se debe el cambio observado: los
+efectos quedan \emph{confundidos}.
+\end{propiedad}
+
+\begin{ejemplo}{Las pilas y las linternas}
+Para comparar dos marcas de pilas, Julián pone pilas de la marca P en una linterna vieja de bombillo y pilas de la marca Q en
+una linterna nueva de luz LED. La de la marca Q alumbró $9$ horas y la de la marca P, $3$. Julián concluye que las pilas Q
+duran el triple. ¿Tiene razón?
+
+\solucion No se puede saber. Las dos pruebas difieren en la pila \emph{y} en la linterna, y un bombillo gasta mucha más
+energía que un LED. Puede que las pilas Q sean mejores, o que la diferencia se deba toda a las linternas. Una prueba justa usa
+dos linternas iguales (o la misma, una vez con cada marca), pilas nuevas de las dos marcas y el mismo criterio para decidir
+cuándo «se apagó». Para estar más seguro, repite la prueba con varias pilas de cada marca. \fin
+\end{ejemplo}
+
+\tema{El grupo de control} Muchas veces el experimento compara un grupo que recibe lo que se prueba con otro que no lo recibe.
+El segundo no es un relleno: es la vara con la que se mide el efecto.
+
+\begin{definicion}{Grupo experimental y grupo de control}
+El \textbf{grupo experimental} recibe el tratamiento que se quiere probar. El \textbf{grupo de control} es igual en todo lo
+demás, pero no recibe el tratamiento (o recibe uno cuyo efecto ya se conoce). Comparar los dos permite saber qué parte del
+resultado se debe al tratamiento. Un \textbf{control negativo} es una prueba en la que se espera que no pase nada; un
+\textbf{control positivo}, una en la que se sabe que sí pasa.
+\end{definicion}
+
+\begin{ejemplo}{Los discos sobre las bacterias}
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \fill[zambar!12] (0,0) circle (17); \draw[zgris,line width=.6pt] (0,0) circle (17); \draw[zgris!60,line width=.3pt] (0,0) circle (16.2);
+  \foreach \a/\r/\l in {90/0/A,330/6.7/B,210/4.2/C}{%
+    \begin{scope}[shift={(\a:9)}]
+      \ifdim\r pt>0pt \fill[white] (0,0) circle (\r); \draw[zverde,line width=.4pt,dashed] (0,0) circle (\r);\fi
+      \fill[zhielo!60] (0,0) circle (2.2); \draw[zazul,line width=.4pt] (0,0) circle (2.2); \node[text=znoche,font=\zsf\tiny\bfseries] at (0,0) {\l};
+    \end{scope}}
+  \node[text=zgris] at (0,-21) {A: agua estéril \quad B: antibiótico conocido};
+  \node[text=zgris] at (0,-24.5) {C: extracto de la planta};
+\end{tikzpicture}}{Caja con bacterias sembradas y tres discos de papel. Alrededor de cada disco queda un halo sin bacterias
+si lo que tiene el disco las mata o las frena. A es el control negativo y B el positivo.}%
+Un grupo quiere saber si el extracto de una planta medicinal frena el crecimiento de una bacteria. Siembra la bacteria en
+tres cajas de cultivo y en cada una pone tres discos de papel: A empapado en agua estéril, B en un antibiótico conocido y C en
+el extracto (figura 1.1.3). Tras $24$ horas a $37\,^{\circ}$C mide el ancho del halo (la franja sin bacterias) alrededor de cada disco:
+en promedio, A $0$~mm, B $9$~mm y C $4$~mm. ¿Para qué sirve cada disco? ¿Qué se concluye?
+
+\solucion El disco A es el \textbf{control negativo}: muestra que el papel y el agua solos no frenan a la bacteria. Si
+alrededor de A hubiera halo, algo andaría mal (por ejemplo, que el papel trajera alguna sustancia). El disco B es el \textbf{control positivo}:
+prueba que la bacteria estaba viva y que el método detecta un efecto cuando lo hay. Con los dos controles funcionando como se
+esperaba, el halo de $4$~mm del extracto sí se puede atribuir a él: frena a la bacteria, aunque menos que el antibiótico.
+Sin el disco A, alguien podría sospechar que el halo se debe al papel; sin el B, que un halo cero en C se debía a que el
+método no servía. Y como se usaron tres cajas, se sabe que el resultado no fue un accidente de una sola. \fin
+\end{ejemplo}
+
+\tema{Sortear, repetir y no saber} Cuando lo que se estudia son seres vivos ---plantas, ratones, personas---, los individuos
+nunca son idénticos. Tres prácticas protegen al experimento de esas diferencias.
+
+\begin{definicion}{Asignación al azar, repetición y estudio ciego}
+En la \textbf{asignación al azar} los individuos se reparten entre los grupos por sorteo, para que las diferencias entre
+ellos queden mezcladas en todos los grupos. La \textbf{repetición} consiste en usar muchos individuos por grupo, o repetir cada
+prueba varias veces, para que un caso raro no decida el resultado. En un \textbf{estudio ciego} los participantes no saben
+a qué grupo pertenecen; en uno \textbf{doble ciego}, tampoco lo saben quienes miden los resultados. El grupo de control de
+un estudio con personas suele recibir un \textbf{placebo}: algo idéntico en apariencia al tratamiento, pero sin el componente
+que se prueba.
+\end{definicion}
+
+\begin{ejemplo}{Probar la bebida del anuncio}
+Diseñe un experimento para saber si la bebida Memorix de la introducción mejora la memoria.
+
+\solucion \textit{Participantes:} $120$ estudiantes voluntarios, repartidos por sorteo en dos grupos de $60$.
+\textit{Tratamiento:} el grupo experimental toma Memorix; el de control, un placebo con el mismo color, sabor y envase. Nadie
+---ni los estudiantes ni quien califica--- sabe quién tomó qué hasta el final (doble ciego).
+\textit{Variable dependiente:} el número de palabras que cada estudiante recuerda de una lista de $40$, estudiada durante
+$10$ minutos, media hora después de tomar la bebida. \textit{Controladas:} la misma lista, el mismo tiempo, la misma hora del
+día y el mismo salón.
+El sorteo evita que en un grupo queden, sin querer, los que duermen más; el placebo evita que el solo hecho de \emph{creer}
+que se tomó algo mejore el resultado (el efecto placebo es real y a veces grande); el doble ciego evita que quien califica
+sea más generoso con un grupo. Si al final el grupo de Memorix recuerda en promedio bastante más palabras que el del placebo,
+el anuncio gana apoyo; el caso de una sola joven, sin grupo con qué compararla, no prueba nada. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Por qué no basta una planta?}
+Para saber si cierto abono orgánico sirve, Laura siembra una mata de tomate con abono y otra sin abono. A las seis semanas la
+mata con abono mide $48$~cm y la otra $41$~cm. ¿Qué le falta al experimento?
+
+\solucion Una sola planta por grupo no basta: dos matas de tomate de la misma edad, sembradas igual, pueden diferir en $7$~cm
+solo porque una semilla venía más vigorosa o porque a una le dio más el sol. Con $15$ o $20$ plantas por grupo, repartidas al
+azar y en el mismo lugar, esas diferencias individuales tienden a compensarse y la comparación de los promedios dice mucho
+más. Si con $20$ plantas por grupo los promedios siguen separados, ya es difícil achacarlo a la suerte. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo diseñar (o revisar) un experimento}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Escriba la pregunta: «¿cómo cambia \emph{lo que mido} cuando cambio \emph{esto}?».
+  \item Diga la hipótesis y su predicción, «si \ldots, entonces \ldots».
+  \item Nombre la variable independiente y sus valores, la dependiente y cómo se mide (con unidad).
+  \item Haga la lista de variables controladas: todo lo demás que podría influir.
+  \item Incluya un grupo de control y, si hay seres vivos, sortee los grupos.
+  \item Repita: varios individuos por grupo o varias medidas por prueba.
+  \item Revise el diseño buscando cualquier segunda diferencia entre los grupos.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un experimento nunca \emph{prueba} una hipótesis para siempre: la apoya o la contradice. Mil resultados a favor no
+    garantizan que el siguiente no la desmienta; uno bien hecho en contra basta para revisarla.
+  \item No todo se investiga con experimentos. El clima, las estrellas o la evolución se estudian con observaciones
+    cuidadosas y comparaciones. También allí se hacen preguntas, hipótesis y predicciones.
+  \item Las variables pueden ser \textbf{cuantitativas} (se expresan con un número y una unidad: masa, tiempo) o
+    \textbf{cualitativas} (se expresan con una categoría: color, marca, tipo de suelo).
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un estudiante quiere saber si la intensidad de la luz cambia la rapidez con que una planta acuática hace fotosíntesis. Para
+medirla, contará las burbujas de oxígeno que suelta la planta en un minuto. ¿Cuál diseño le permite responder la pregunta?
+\par\vspace{2mm}
+\opc{A}{Pone la misma planta a $10$, $20$ y $40$~cm de una lámpara LED, en la misma agua y a la misma temperatura, y cuenta
+  las burbujas tres veces en cada distancia.}
+\opc{B}{Pone una planta a $10$~cm de la lámpara en agua tibia y otra a $40$~cm en agua fría.}
+\opc{C}{Pone tres plantas de especies distintas a $10$, $20$ y $40$~cm de la lámpara.}
+\opc{D}{Pone la planta a $20$~cm de la lámpara y cuenta las burbujas durante una hora.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Solo cambia la distancia (y con ella la intensidad de la luz); planta, agua y
+  temperatura quedan controladas, y repite cada medida.}
+\trampa{zcoral}{\textbf{B} cambia dos cosas a la vez, la luz y la temperatura del agua: los efectos quedan confundidos.}
+\trampa{zcoral}{\textbf{C} cambia también la especie: una planta podría hacer más fotosíntesis por ser de otra especie.}
+\trampa{zcoral}{\textbf{D} no cambia la luz: sin valores distintos de la variable independiente no hay nada que comparar.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga cuál es la variable independiente, cuál la dependiente y nombre dos variables controladas.}
+\begin{probs}
+  \item Se mide cuánto tarda en derretirse un cubo de hielo de $20$~g sobre placas iguales de aluminio, madera, vidrio y
+    plástico, en el mismo cuarto. \res{Independiente: el material de la placa. Dependiente: el tiempo que tarda en derretirse.
+    Controladas: la masa del hielo, el tamaño de las placas, la temperatura del cuarto.}
+  \item Se cuenta cuántas veces por minuto abre y cierra las branquias un pez dorado en agua a $15$, $20$ y $25\,^{\circ}$C.
+  \item Se suelta el mismo carrito desde una rampa de $1$~m inclinada $10^\circ$, $20^\circ$ y $30^\circ$, y se mide la
+    distancia que recorre luego en el piso. \res{Independiente: el ángulo de la rampa. Dependiente: la distancia recorrida en el
+    piso. Controladas: el carrito, la longitud de la rampa, el piso.}
+  \item Se riegan plantas de lenteja con agua de pH $4$, $5$, $6$ y $7$, y a las tres semanas se pesan.
+  \item Se ponen tallos de apio de $10$~cm en agua con colorante a $10$, $20$ y $30\,^{\circ}$C, y se mide cuánto sube el
+    color en una hora. \res{Independiente: la temperatura del agua. Dependiente: la altura que sube el color. Controladas: la
+    longitud del tallo, la cantidad de colorante, el tiempo.}
+  \item Se guardan tajadas de pan húmedo en bolsas a $5$, $20$ y $30\,^{\circ}$C, y se cuentan los días hasta que aparece moho.
+\end{probs}
+\grupo{En los problemas 7 a 12 diga si la pregunta es investigable. Si no lo es, reescríbala para que lo sea.}
+\begin{probs}
+  \item ¿Es el rojo el color más bonito para un carro? \res{No: depende del gusto. Investigable: ¿el color de la pintura
+    cambia la temperatura dentro de un carro estacionado al sol?}
+  \item ¿La cantidad de sal disuelta en el agua cambia la altura a la que flota un huevo?
+  \item ¿Son los perros mejores mascotas que los gatos? \res{No: «mejor» no se mide. Investigable, por ejemplo: ¿cuántas horas
+    al día duermen los perros y los gatos de un barrio?}
+  \item ¿El grosor de un alambre de cobre cambia la corriente que pasa por él con la misma pila?
+  \item ¿Por qué existe el universo? \res{No: ninguna medición la responde. Investigable, por ejemplo: ¿a qué velocidad se
+    alejan de nosotros las galaxias lejanas?}
+  \item ¿La música hace crecer más a las plantas?
+\end{probs}
+\grupo{En los problemas 13 a 16 diga si la hipótesis se puede poner a prueba. Si se puede, escriba una predicción
+«si \ldots, entonces \ldots».}
+\begin{probs}
+  \item Las hormigas encuentran el camino siguiendo un rastro químico que dejan otras hormigas. \res{Sí. Si se limpia con
+    alcohol un tramo del camino, entonces las hormigas que lleguen a ese tramo se desorientarán.}
+  \item Los objetos pesados caen más rápido que los livianos.
+  \item Unos espíritus invisibles hacen crecer las plantas. \res{No: no hay ninguna medida cuyo resultado pudiera mostrar
+    que es falsa.}
+  \item El agua con jabón quita la grasa más rápido que el agua sola.
+\end{probs}
+\grupo{En los problemas 17 a 20 encuentre el error de diseño y corríjalo.}
+\begin{probs}
+  \item Para saber si el aceite protege del óxido, ponen un clavo untado de aceite dentro de un vaso con agua y un clavo sin
+    aceite sobre la mesa. \res{Cambian dos cosas: el aceite y el lugar. Los dos clavos deben quedar en el mismo ambiente (los
+    dos en agua, por ejemplo), uno con aceite y otro sin él.}
+  \item Para saber si una crema quita el acné, la prueba una persona durante una semana.
+  \item Para saber si el frío retrasa la maduración, ponen un banano verde en la nevera y uno maduro sobre la mesa.
+    \res{Los bananos empiezan distintos. Deben usarse bananos con la misma madurez (varios en cada lugar) y cambiar solo la
+    temperatura.}
+  \item Para probar un alimento nuevo para pollos, se lo dan a los $20$ pollos más grandes del galpón y el viejo a los
+    $20$ más pequeños.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Diseñe un experimento para saber si el tipo de suelo (arena, arcilla o tierra negra) cambia la cantidad de agua que
+    deja pasar. \res{Tres embudos iguales con $200$~g de cada suelo; se vierten $200$~mL de agua en cada uno y se mide el
+    volumen que sale en $10$ minutos; se repite tres veces con cada suelo.}
+  \item Se quiere probar un repelente de mosquitos en el brazo de voluntarios. ¿Qué recibiría el grupo de control y por qué?
+  \item En el experimento de los discos (ejemplo 5) se añade un disco D con extracto hervido, y su halo mide $0.5$~mm. ¿Qué
+    sugiere este dato? \res{Que hervir el extracto destruye casi todo lo que frena a la bacteria; la sustancia activa no
+    resiste el calor.}
+  \item ¿Por qué el placebo de un estudio debe tener el mismo aspecto y sabor que el medicamento?
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Una estudiante quiere saber si la altura desde la que cae una gota de tinta cambia el diámetro de la mancha que deja.
+    Debe mantener igual en todas las pruebas
+    \abcd{la altura de caída}{el diámetro de la mancha}{el tamaño de la gota y el tipo de papel}{el número de manchas}
+    \res{C. La altura es la independiente y el diámetro la dependiente; gota y papel son variables controladas.}
+  \item Se cuenta el número de hojas de plantas que reciben $4$, $8$ y $12$ horas de luz. La variable dependiente es
+    \abcd{las horas de luz}{el número de hojas}{el tipo de planta}{la cantidad de agua}
+  \item Para saber si una vacuna protege a unos ratones de un virus, el diseño más adecuado es
+    \abcd{vacunar a todos y exponerlos al virus}{sortear dos grupos, vacunar uno, inyectar suero salino al otro y
+    exponer a ambos}{vacunar solo a los sanos}{exponer al virus solo a los no vacunados}
+    \res{B. El grupo inyectado con solución salina es el control, y el sorteo hace que los grupos se parezcan.}
+  \item ¿Cuál de estas hipótesis se puede poner a prueba?
+    \abcd{Las plantas sienten tristeza}{La luz azul hace germinar más rápido las semillas de maíz que la luz roja}{Algunas
+    cosas pasan por suerte}{El agua tiene memoria que no se puede medir}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no se puede probar de forma definitiva una hipótesis con experimentos? \res{Porque siempre puede aparecer
+    un resultado nuevo que la contradiga; los datos la apoyan, pero no la garantizan para todos los casos.}
+  \item ¿Por qué en un estudio con personas el grupo de control recibe un placebo en lugar de no recibir nada?
+  \item Un compañero compara una sola planta con abono y una sin abono y concluye que el abono funciona. ¿Qué le diría?
+    \res{Que una sola planta por grupo puede diferir por azar; debe usar muchas plantas por grupo, repartidas al azar, y
+    comparar los promedios.}
+  \item ¿Se puede investigar científicamente algo que no cabe en un laboratorio, como la vida de las ballenas o el clima?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Datos y conclusiones}
+\begin{entrada}
+\begin{repaso}
+  \item Variables independiente, dependiente y controladas (sección 1.1).
+  \item Promedio de varios datos y cambio porcentual.
+  \item Leer la escala de una gráfica: cuánto vale cada línea.
+\end{repaso}
+\introduccion Un artículo de divulgación muestra una gráfica sorprendente: en los países donde se come más chocolate por
+habitante hay también más premios Nobel por habitante. Los puntos forman casi una línea. ¿Debería usted comer más chocolate
+antes del examen? Los datos son reales y la tendencia también; lo dudoso es la conclusión. Esta sección enseña a sacar de los
+datos todo lo que dicen y ni una palabra más:
+\begin{center}\itshape ¿Qué se puede concluir de unos datos, y qué no?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.2 de Ciencias Naturales. En la app llevas un punto a lo que sigue en la tendencia y tachas las
+conclusiones que dicen de más; aquí están la proporcionalidad, el error de medida, la extrapolación y la diferencia entre
+relación y causa.}
+
+\tema{Qué es un dato} Un experimento termina en mediciones. Cada medida es un dato, y un dato sin unidad no sirve: «la
+temperatura fue $40$» no dice si eran grados Celsius o Fahrenheit, ni en qué momento.
+
+\begin{definicion}{Dato}
+Un \textbf{dato cuantitativo} es el resultado de una medición: un número con su unidad, tomado en condiciones conocidas
+(cuándo, dónde, con qué instrumento). Un \textbf{dato cualitativo} es una observación que se describe con palabras o
+categorías («la solución se volvió azul», «la hoja quedó amarilla»).
+\end{definicion}
+
+Los datos se ordenan en una \textbf{tabla}: en la primera columna van los valores de la variable independiente y en las
+siguientes los de la dependiente, con la unidad en el encabezado. Después se dibuja la \textbf{gráfica}: la variable
+independiente en el eje horizontal y la dependiente en el vertical.
+
+\figmargen{\begin{tikzpicture}[x=1.45mm,y=.42mm]
+  \foreach \v in {20,40,60,80}{\draw[zlinea,line width=.3pt] (0,\v)--(22,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.4,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(22,0); \draw[ztinta,line width=.45pt] (0,0)--(0,88);
+  \foreach \x in {0,5,10,15,20}{\node[font=\zsf\tiny,text=zgris] at (\x,-5) {\x};}
+  \draw[zazul,line width=.8pt] plot[smooth] coordinates {(0,80) (5,64) (10,52) (15,43) (20,37)};
+  \foreach \x/\y in {0/80,5/64,10/52,15/43,20/37}{\fill[white] (\x,\y) circle (.7mm); \draw[zazul,line width=.5pt] (\x,\y) circle (.7mm);}
+  \draw[zcoral,line width=.4pt,dashed] (0,24)--(22,24); \node[font=\zsf\tiny,text=zcoral,anchor=south east] at (22,24.5) {cuarto, 24};
+  \node[font=\zsf\tiny,text=zgris] at (11,-11) {tiempo (min)};
+  \node[font=\zsf\tiny,text=zgris,rotate=90] at (-6.5,44) {temperatura ($^{\circ}$C)};
+\end{tikzpicture}}{El agua se enfría rápido al principio y cada vez más despacio, a medida que se acerca a la temperatura
+del cuarto.}
+
+\begin{ejemplo}{Una taza que se enfría}
+Una estudiante sirve agua caliente en una taza y mide su temperatura cada $5$ minutos: $80$, $64$, $52$, $43$ y $37\,^{\circ}$C,
+en los minutos $0$, $5$, $10$, $15$ y $20$. El cuarto está a $24\,^{\circ}$C. Organice los datos y describa la tendencia.
+
+\solucion
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|ccccc@{}}\toprule
+Tiempo (min) & 0 & 5 & 10 & 15 & 20 \\ \midrule
+Temperatura ($^{\circ}$C) & 80 & 64 & 52 & 43 & 37 \\
+Bajó en el tramo ($^{\circ}$C) & --- & 16 & 12 & 9 & 6 \\ \bottomrule
+\end{tabular}\end{center}
+La temperatura \emph{siempre baja}, pero no lo mismo en cada tramo: $16$, $12$, $9$ y $6$ grados. El enfriamiento se hace más
+lento con el tiempo (figura 1.2.1), porque cuanto más se parece el agua al cuarto, menos calor pierde por minuto. No es una
+línea recta: quien supusiera que baja $16$ grados cada $5$ minutos predeciría $16\,^{\circ}$C a los $25$ minutos, más frío que el
+propio cuarto, lo que es imposible. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo construir una gráfica}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Ponga la variable independiente en el eje horizontal y la dependiente en el vertical, cada una con su nombre y su unidad.
+  \item Escoja una escala uniforme: cada división vale lo mismo en todo el eje.
+  \item Marque los puntos con cuidado. Si los datos son categorías (marcas, tipos de suelo), use barras; si son cantidades que
+    varían de forma continua, use puntos unidos o una curva suave.
+  \item Ponga un título que diga qué se midió y en qué condiciones.
+\end{enumerate}
+\end{procedimiento}
+
+\tema{Tendencias y proporcionalidad} Una \textbf{tendencia} dice hacia dónde van los datos: la variable dependiente
+\emph{aumenta}, \emph{disminuye} o \emph{se mantiene} cuando aumenta la independiente. Algunas tendencias tienen una forma
+especial que conviene reconocer de inmediato.
+
+\begin{propiedad}{Proporcionalidad directa e inversa}
+Dos variables $x$ y $y$ son \textbf{directamente proporcionales} si $y = k\,x$ para una constante $k$: el cociente
+$\tfrac{y}{x}$ es siempre el mismo, al duplicar $x$ se duplica $y$, y la gráfica es una recta que pasa por el origen. Son
+\textbf{inversamente proporcionales} si $x \cdot y = k$: el producto es siempre el mismo y al duplicar $x$, $y$ se reduce a la
+mitad.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=6mm,y=.55mm]
+  \foreach \v in {20,40,60}{\draw[zlinea,line width=.3pt] (0,\v)--(6.3,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.1,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(6.3,0); \draw[ztinta,line width=.45pt] (0,0)--(0,68);
+  \foreach \x in {0,2,4,6}{\node[font=\zsf\tiny,text=zgris] at (\x,-4.5) {\x};}
+  \draw[zverde,line width=.8pt] (0,0)--(6.3,56.07);
+  \foreach \x/\y in {1/8.9,2/17.8,4/35.6,6/53.4}{\fill[white] (\x,\y) circle (.7mm); \draw[zverde,line width=.5pt] (\x,\y) circle (.7mm);}
+  \draw[zcoral,line width=.4pt,dashed] (3,0)--(3,26.7)--(0,26.7); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (3.1,24) {$26.7$};
+  \node[font=\zsf\tiny,text=zgris] at (3.2,-9.5) {volumen (cm$^3$)};
+  \node[font=\zsf\tiny,text=zgris,rotate=90] at (-1.25,34) {masa (g)};
+\end{tikzpicture}}{Masa y volumen del cobre: una recta que pasa por el origen. Su pendiente, $8.9$~g/cm$^3$, es la densidad.}
+
+\begin{ejemplo}{Masa y volumen del cobre}
+Se pesan piezas de cobre de $1$, $2$, $4$ y $6$~cm$^3$: $8.9$, $17.8$, $35.6$ y $53.4$~g. ¿Son proporcionales la masa y el
+volumen? ¿Cuánto pesaría una pieza de $3$~cm$^3$?
+
+\solucion Los cocientes son todos iguales:
+\[ \frac{8.9}{1} = \frac{17.8}{2} = \frac{35.6}{4} = \frac{53.4}{6} = \anotab{densidad del cobre}{8.9\ \text{g/cm}^3}. \]
+Hay proporcionalidad directa, $m = 8.9\,V$, y la gráfica es una recta que pasa por el origen (figura 1.2.2): sin volumen no
+hay masa. Para $3$~cm$^3$: $m = 8.9 \cdot 3 = 26.7$~g. Esta estimación entre dos datos medidos se llama
+\emph{interpolación}, y aquí es muy confiable. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Mangueras y tiempo}
+Un tanque de $1\,200$~L se llena con $1$, $2$, $3$ o $4$ mangueras iguales en $60$, $30$, $20$ y $15$ minutos. ¿Qué relación
+hay? ¿Cuánto tardarían $6$ mangueras?
+
+\solucion El tiempo baja cuando aumentan las mangueras, y el producto es constante:
+$1 \cdot 60 = 2 \cdot 30 = 3 \cdot 20 = 4 \cdot 15 = 60$. Son inversamente proporcionales: $t = \frac{60}{n}$. Con $6$
+mangueras, $t = 60 \div 6 = 10$ minutos. Ojo: que una variable baje cuando la otra sube no basta para decir «inversa»; hace
+falta que el producto se mantenga. En la taza del ejemplo 1 la temperatura baja con el tiempo, pero
+$5 \cdot 64 = 320$ y $10 \cdot 52 = 520$ no son iguales. \fin
+\end{ejemplo}
+
+\tema{Interpolar y extrapolar} Con una tendencia clara es tentador predecir. Hay dos maneras de hacerlo, y no son igual de
+seguras.
+
+\begin{definicion}{Interpolación y extrapolación}
+\textbf{Interpolar} es estimar un valor \emph{dentro} del intervalo que se midió, entre dos datos conocidos.
+\textbf{Extrapolar} es estimar un valor \emph{fuera} de ese intervalo, suponiendo que la tendencia sigue igual. La
+extrapolación es más riesgosa: fuera de lo medido la tendencia puede cambiar.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=.55mm,y=.42mm]
+  \foreach \v in {20,40,60,80}{\draw[zlinea,line width=.3pt] (0,\v)--(68,\v); \node[font=\zsf\tiny,text=zgris,anchor=east] at (-.5,\v) {\v};}
+  \draw[ztinta,line width=.45pt] (0,0)--(68,0); \draw[ztinta,line width=.45pt] (0,0)--(0,95);
+  \foreach \x in {0,20,40,60}{\node[font=\zsf\tiny,text=zgris] at (\x,-5.5) {\x};}
+  \draw[zcoral,line width=.5pt,dashed] (30,48)--(60,93);
+  \draw[zazul,line width=.8pt] plot[smooth] coordinates {(10,18) (20,33) (30,48) (37,58) (45,40) (52,12) (58,3)};
+  \foreach \x/\y in {10/18,20/33,30/48}{\fill[zazul] (\x,\y) circle (.75mm);}
+  \foreach \x/\y in {37/58,45/40,52/12}{\fill[white] (\x,\y) circle (.75mm); \draw[zazul,line width=.5pt] (\x,\y) circle (.75mm);}
+  \node[font=\zsf\tiny,text=zcoral,anchor=east] at (59,93) {extrapolación};
+  \node[font=\zsf\tiny,text=zgris] at (34,-12) {temperatura ($^{\circ}$C)};
+  \node[font=\zsf\tiny,text=zgris,rotate=90] at (-10,46) {rapidez};
+\end{tikzpicture}}{Puntos llenos: las tres medidas del ejemplo 4. Puntos vacíos: lo que se midió después. La línea punteada
+es la extrapolación equivocada.}
+
+\begin{ejemplo}{Una enzima que se rinde}
+Una enzima de hígado descompone el agua oxigenada y suelta oxígeno. Se mide la rapidez de la reacción (en mL de oxígeno por
+minuto) a $10$, $20$ y $30\,^{\circ}$C: $18$, $33$ y $48$. Un estudiante extrapola: «a $60\,^{\circ}$C la rapidez será $93$». ¿Es una
+buena predicción?
+
+\solucion Entre $10$ y $30\,^{\circ}$C la rapidez sube $15$ unidades cada $10$ grados, y una extrapolación lineal da
+$48 + 3 \cdot 15 = 93$. Pero las enzimas son proteínas, y el calor les cambia la forma: por encima de cierta temperatura dejan
+de funcionar. Al medir de verdad, la rapidez llega a un máximo cerca de $37\,^{\circ}$C y luego cae hasta casi cero
+(figura 1.2.3). La extrapolación supuso que la tendencia seguía igual en una zona donde nadie había medido. La regla: una
+predicción fuera de lo medido es una hipótesis nueva, que hay que poner a prueba. \fin
+\end{ejemplo}
+
+\tema{Medir bien} Todo instrumento y toda persona que mide cometen pequeños errores. Repetir las medidas no los elimina, pero
+los hace visibles y permite reducir su efecto.
+
+\begin{definicion}{Exactitud y precisión}
+Una medición es \textbf{exacta} cuando su valor está cerca del valor verdadero. Una serie de medidas es \textbf{precisa}
+cuando sus valores están cerca unos de otros. Un error \textbf{aleatorio} cambia de una medida a otra (afecta la precisión);
+un error \textbf{sistemático} desplaza todas las medidas hacia el mismo lado (afecta la exactitud) y no se nota repitiendo.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm,font=\zsf\tiny]
+  \foreach \cx/\cy/\t in {0/0/{exacta y precisa},19/0/{precisa, no exacta},0/-21/{exacta, no precisa},19/-21/{ni lo uno ni lo otro}}{%
+    \begin{scope}[shift={(\cx,\cy)}]
+      \foreach \r/\c in {7.5/zlinea,5/zlinea,2.5/zcoral!40}{\draw[\c,line width=.4pt] (0,0) circle (\r);} \fill[zcoral] (0,0) circle (.6);
+      \node[text=zgris,align=center] at (0,-9.6) {\t};
+    \end{scope}}
+  \foreach \x/\y in {.6/.4,-.5/.7,.3/-.6,-.4/-.3}{\fill[zazul] (\x,\y) circle (.55);}
+  \foreach \x/\y in {23.2/3.6,24/4.4,23.5/2.9,24.4/3.5}{\fill[zazul] (\x,\y) circle (.55);}
+  \foreach \x/\y in {-4.4/-18.5,3.8/-24.6,4.6/-19.5,-3.6/-24}{\fill[zazul] (\x,\y) circle (.55);}
+  \foreach \x/\y in {22.5/-16.4,14.6/-19.5,25/-25.3,17.5/-25.8}{\fill[zazul] (\x,\y) circle (.55);}
+\end{tikzpicture}}{El centro es el valor verdadero; cada punto, una medida. La precisión es qué tan juntos están los
+puntos; la exactitud, qué tan cerca del centro.}
+
+\begin{ejemplo}{El tiempo de caída}
+Un grupo deja caer una canica desde $2.00$~m y mide con un cronómetro de mano el tiempo de caída cinco veces: $0.64$, $0.66$,
+$0.63$, $0.92$ y $0.65$~s. El valor que predice la física es cerca de $0.64$~s. ¿Qué medida hay que revisar? ¿Qué valor se
+informa?
+
+\solucion Cuatro medidas están entre $0.63$ y $0.66$~s; la de $0.92$~s se aleja casi $0.3$~s de las demás. Es un
+\textbf{dato atípico}: lo más probable es que alguien detuvo tarde el cronómetro. Se revisa (o se repite esa prueba) y, si se
+confirma el descuido, se descarta. El promedio de las otras cuatro es
+\[ \frac{0.64 + 0.66 + 0.63 + 0.65}{4} = \frac{2.58}{4} = 0.645 \text{ s}, \]
+muy cerca del valor esperado: estas medidas son precisas y exactas. Con el dato atípico el promedio habría sido
+$3.50 \div 5 = 0.70$~s, un $9\,\%$ por encima. Descartar un dato solo porque «no gusta» no es honesto; descartarlo porque hay
+una razón para creer que se midió mal, sí, y debe decirse en el informe. \fin
+\end{ejemplo}
+
+\tema{Lo que los datos permiten concluir} Una conclusión es buena cuando dice lo que los datos muestran, en las condiciones
+en que se tomaron. Las conclusiones malas suelen fallar de tres maneras.
+
+\begin{propiedad}{Tres formas de decir de más}
+Una conclusión \textbf{no está apoyada} por los datos cuando: (1) \emph{generaliza} a casos que no se estudiaron (otros
+lugares, otras especies, «siempre», «todos»); (2) habla de una variable que \emph{no se midió}; o (3) afirma una
+\emph{causa} a partir de datos que solo muestran que dos variables cambian juntas.
+\end{propiedad}
+
+\begin{ejemplo}{El desayuno y las notas}
+En un colegio se encuestó a $80$ estudiantes de grado once: los que dicen desayunar todos los días tienen un promedio de
+$3.9$, y los que casi nunca desayunan, de $3.3$. ¿Cuáles conclusiones apoyan los datos?
+(a) En ese grupo, los que desayunan tienen mejor promedio. (b) Desayunar mejora las notas. (c) En todos los colegios del país
+pasa lo mismo. (d) Los que desayunan duermen más.
+
+\solucion Solo (a): repite lo que se midió. La (b) afirma una causa: puede ser que las familias que garantizan el desayuno
+también acompañen más las tareas, o que quienes desayunan duerman mejor; el estudio no separó esas posibilidades. La (c)
+generaliza a colegios que no se estudiaron. La (d) habla de algo que no se midió. Para afirmar (b) haría falta un
+experimento: sortear estudiantes y darles o no desayuno, con todo lo demás igual. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[font=\zsf\tiny]
+  \node[draw=zambar,fill=zambar!12,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta] (c) at (0,1.25) {temporada\\de calor y lluvias};
+  \node[draw=zazul,fill=zazul!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta] (a) at (-1.05,0) {venta de\\ventiladores};
+  \node[draw=zazul,fill=zazul!10,rounded corners=1.5pt,align=center,inner sep=2pt,text=ztinta] (b) at (1.05,0) {casos de\\dengue};
+  \draw[zambar,-{Stealth[length=1.4mm]},line width=.6pt] (c) -- (a); \draw[zambar,-{Stealth[length=1.4mm]},line width=.6pt] (c) -- (b);
+  \draw[zcoral,line width=.5pt,dashed] (a) -- (b) node[midway,below=1pt,text=zcoral] {van juntas};
+\end{tikzpicture}}{Una tercera variable empuja a las dos. Las ventas y los casos suben juntos sin que uno cause el otro.}
+
+\begin{definicion}{Correlación y variable de confusión}
+Dos variables están \textbf{correlacionadas} cuando tienden a cambiar juntas. Una \textbf{variable de confusión} es una
+tercera variable que influye en las dos y puede crear una correlación sin que una cause la otra.
+\end{definicion}
+
+\begin{ejemplo}{Ventiladores y dengue}
+En un municipio de clima cálido, los meses en que más ventiladores se venden son también los meses con más casos de dengue.
+¿Los ventiladores transmiten el dengue?
+
+\solucion No. Hay una variable de confusión: la temporada de calor y lluvias (figura 1.2.5). El calor hace que la gente
+compre ventiladores; las lluvias y el calor llenan de agua los recipientes donde se cría el mosquito \textit{Aedes aegypti},
+que transmite el virus. Las dos cantidades responden a la misma causa. Lo mismo pasa con el chocolate y los premios Nobel
+de la introducción: los países más ricos consumen más chocolate y también invierten más en ciencia. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un resultado que contradice la hipótesis no es un fracaso: dice algo nuevo y verdadero. Se informa igual que uno a
+    favor.
+  \item Para pasar de «van juntas» a «una causa la otra» se necesita un experimento controlado, en el que solo cambie la
+    variable sospechosa (sección 1.1).
+  \item «Los datos apoyan la hipótesis» y «la hipótesis está probada» no son lo mismo. En el examen, la respuesta correcta
+    casi nunca usa palabras como \emph{siempre}, \emph{todos}, \emph{nunca} o \emph{único}.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Unos biólogos contaron las especies de aves en cinco parches de bosque de distinto tamaño.
+\begin{center}\zsf\small
+\begin{tabular}{@{}l|ccccc@{}}\toprule
+Área del parche (hectáreas) & 1 & 2 & 4 & 8 & 16 \\ \midrule
+Especies de aves & 6 & 9 & 12 & 15 & 18 \\ \bottomrule
+\end{tabular}\end{center}
+La conclusión mejor apoyada por estos datos es
+\par\vspace{2mm}
+\opc{A}{en estos parches, cada vez que el área se duplica se encuentran unas $3$ especies más.}
+\opc{B}{el número de especies es directamente proporcional al área del parche.}
+\opc{C}{en un parche de $100$ hectáreas habrá $100$ especies.}
+\opc{D}{en los parches grandes las aves son de mayor tamaño.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} De $1$ a $2$, de $2$ a $4$, de $4$ a $8$ y de $8$ a $16$ hectáreas se suman $3$
+  especies cada vez: es lo que muestran los datos.}
+\trampa{zcoral}{\textbf{B}: si fueran proporcionales, al pasar de $1$ a $16$ hectáreas las especies se multiplicarían por
+  $16$; solo se multiplican por $3$.}
+\trampa{zcoral}{\textbf{C} extrapola muy lejos de lo medido y, además, con una regla que los datos no siguen.}
+\trampa{zcoral}{\textbf{D} habla del tamaño de las aves, que no se midió.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use la tabla: bacterias en un cultivo (en miles), contadas cada hora.}
+{\centering\zsf\footnotesize\begin{tabular}{@{}l|ccccccc@{}}\toprule
+Tiempo (h) & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \midrule Bacterias (miles) & 1 & 2 & 4 & 8 & 16 & 16 & 16 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item ¿Cuál es la variable independiente y cuál la dependiente? \res{Independiente: el tiempo. Dependiente: el número de
+    bacterias.}
+  \item ¿Cada cuánto se duplica la población en las primeras horas?
+  \item ¿Es una relación de proporcionalidad directa? Explique. \res{No: a la hora $0$ ya había $1\,000$ bacterias (no pasa por
+    el origen) y en cada hora la población se multiplica por $2$ en vez de sumar lo mismo.}
+  \item ¿Qué ocurre a partir de la hora $4$? Proponga una explicación.
+  \item Un compañero predice $256\,000$ bacterias a las $8$ horas. ¿Qué error comete? \res{Extrapola la duplicación más allá
+    de lo medido; los datos muestran que desde la hora $4$ la población se queda en $16\,000$.}
+  \item ¿En qué porcentaje aumentó la población de la hora $2$ a la hora $3$?
+\end{probs}
+\grupo{En los problemas 7 a 12 diga si la relación es directa, inversa o ninguna de las dos, y halle el dato que falta.}
+\begin{probs}
+  \item Aluminio: $2$~cm$^3$ pesan $5.4$~g; $5$~cm$^3$, $13.5$~g; $8$~cm$^3$, $?$ \res{Directa, $m = 2.7\,V$: $21.6$~g.}
+  \item Un carro a velocidad constante recorre $160$~km en $2$~h y $240$~km en $3$~h. ¿Cuánto en $5$~h?
+  \item Para recorrer $120$~km: a $40$~km/h se tardan $3$~h; a $60$~km/h, $2$~h; a $80$~km/h, $?$ \res{Inversa
+    ($v \cdot t = 120$): $1.5$~h.}
+  \item $x$: $1, 2, 3, 4$; $y$: $5, 7, 9, 11$. ¿Qué valor tiene $y$ para $x = 6$?
+  \item Un gas a temperatura constante ocupa $12$~L a $1$~atm de presión y $6$~L a $2$~atm. ¿Cuánto ocupa a $3$~atm?
+    \res{Inversa ($P \cdot V = 12$): $4$~L.}
+  \item Una vela pierde $2$~cm de altura cada hora; a las $0$~h mide $20$~cm. ¿Cuánto mide a las $4$~h? ¿Es proporcional?
+\end{probs}
+\grupo{En los problemas 13 a 16 trabaje con la calidad de las medidas.}
+\begin{probs}
+  \item Cinco medidas del punto de ebullición del agua al nivel del mar dieron $96.1$, $96.0$, $96.2$, $96.1$ y
+    $96.1\,^{\circ}$C. ¿Son precisas? ¿Son exactas? \res{Precisas (casi iguales entre sí) pero no exactas: al nivel del mar el
+    agua hierve a $100\,^{\circ}$C. El termómetro tiene un error sistemático de unos $4\,^{\circ}$C.}
+  \item Una canica tarda en bajar una rampa $2.1$, $2.3$, $2.2$, $3.4$ y $2.2$~s. ¿Qué medida revisaría? ¿Cuál es el
+    promedio de las demás?
+  \item Un paquete de $500$ hojas de papel mide $5.0$~cm de alto. ¿Cuánto mide de grueso una hoja? ¿Por qué se mide el
+    paquete y no una hoja? \res{$5.0 \div 500 = 0.01$~cm $= 0.1$~mm. Una hoja es demasiado delgada para la regla; al medir
+    $500$, el error de la regla se reparte entre todas.}
+  \item Una balanza marca $2$~g cuando no tiene nada encima. ¿Qué tipo de error produce y cómo se corrige?
+\end{probs}
+\grupo{En los problemas 17 a 20 se midió el fósforo disuelto y la parte de la superficie cubierta de algas en cuatro lagos:
+$10$~$\upmu$g/L, $5\,\%$; $30$~$\upmu$g/L, $20\,\%$; $60$~$\upmu$g/L, $45\,\%$; $90$~$\upmu$g/L, $70\,\%$. Diga si cada conclusión está
+apoyada, dice de más o contradice los datos.}
+\begin{probs}
+  \item En estos lagos, a más fósforo, más superficie cubierta de algas. \res{Apoyada.}
+  \item El fósforo es la única causa de las algas en todos los lagos del mundo.
+  \item Los lagos con más fósforo tienen menos peces. \res{Dice de más: los peces no se midieron.}
+  \item La cobertura de algas disminuye cuando aumenta el fósforo.
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item La distancia que necesita un carro para frenar en seco es de unos $5$~m a $30$~km/h, $20$~m a $60$~km/h y $45$~m a
+    $90$~km/h. ¿Es proporcional a la velocidad? ¿Qué le pasa a la distancia cuando la velocidad se duplica?
+    \res{No es proporcional: al duplicar la velocidad (de $30$ a $60$) la distancia se multiplica por $4$; al triplicarla,
+    por $9$. Crece con el cuadrado de la velocidad.}
+  \item Un estudio muestra que las personas que cargan encendedor tienen más cáncer de pulmón. ¿Cuál es la variable de
+    confusión más probable?
+  \item Un grupo deja caer una bola desde $h = 5.0$~m y obtiene un tiempo promedio de $t = 1.02$~s. Calcule
+    $g = 2h/t^2$ y compárelo con $9.8$~m/s$^2$. \res{$g = 10 \div 1.0404 \approx 9.6$~m/s$^2$, cerca de un $2\,\%$ por
+    debajo de $9.8$~m/s$^2$.}
+  \item En una playa, los días en que se venden más helados hay más personas con quemaduras de sol. Explique esa relación.
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item El oxígeno que se disuelve en agua dulce a $0$, $10$, $20$ y $30\,^{\circ}$C es $14.6$, $11.3$, $9.1$ y $7.6$~mg/L. La
+    conclusión que apoyan los datos es
+    \abcd{a mayor temperatura, menos oxígeno se disuelve en el agua}{el oxígeno disuelto es proporcional a la temperatura}{a
+    $40\,^{\circ}$C el agua no tiene oxígeno}{los peces prefieren el agua caliente}
+    \res{A. El oxígeno baja en cada aumento de temperatura. B es falsa (baja, no sube), C extrapola y D habla de peces, que no
+    se estudiaron.}
+  \item Una tabla muestra la altura de una planta en las semanas $1$ a $5$. Estimar su altura en la semana $3.5$ es
+    \abcd{extrapolar}{interpolar}{una hipótesis}{un error sistemático}
+  \item Cuatro medidas de una masa de $50.0$~g dieron $47.1$, $47.0$, $47.2$ y $47.1$~g. Las medidas son
+    \abcd{precisas y exactas}{exactas pero no precisas}{precisas pero no exactas}{ni precisas ni exactas}
+    \res{C. Están muy juntas (precisas) pero unos $3$~g por debajo del valor verdadero (no exactas).}
+  \item En los municipios con más hospitales mueren más personas al año. La explicación más razonable es que
+    \abcd{los hospitales causan muertes}{la población: más habitantes, más hospitales y más muertes}{los datos están
+    mal}{en los pueblos nadie muere}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué es útil un resultado que contradice la hipótesis? \res{Porque muestra que la explicación propuesta no
+    funciona en esas condiciones; evita seguir creyendo algo falso y orienta la siguiente pregunta.}
+  \item ¿Por qué conviene poner la variable independiente en el eje horizontal?
+  \item Dé un ejemplo de una extrapolación que llevaría a una predicción absurda. \res{Por ejemplo: un niño creció $8$~cm
+    el último año; si siguiera así, a los $80$ años mediría más de $6$~m.}
+  \item ¿Qué diferencia hay entre «los datos apoyan la hipótesis» y «la hipótesis está probada»?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Un estudiante mide cuánto se estira una banda elástica al colgarle $1$, $2$ y $3$ tuercas iguales. Nombre las
+    variables independiente y dependiente y dos controladas. \resp{Independiente: el número de tuercas. Dependiente: el
+    estiramiento. Controladas: la banda, el tipo de tuercas, la forma de medir.}
+  \item ¿Es investigable la pregunta «¿cuál es la fruta más rica?»? Si no, reescríbala. \resp{No. Investigable, por
+    ejemplo: ¿cuál de tres frutas tiene más vitamina C por cada $100$~g?}
+  \item Escriba una predicción «si \ldots, entonces \ldots» para la hipótesis «los gusanos de tierra evitan la luz».
+    \resp{Si se ponen $20$ lombrices en una caja con una mitad iluminada y otra oscura, a la misma humedad, entonces después
+    de un rato habrá muchas más en la mitad oscura.}
+  \item Para comparar dos fertilizantes, se usa uno en una huerta soleada y otro en una sombreada. ¿Qué falla?
+    \resp{Cambian dos cosas: el fertilizante y la luz. Las dos huertas deben recibir la misma luz.}
+  \item ¿Qué diferencia hay entre un control negativo y uno positivo? \resp{En el negativo se espera que no pase nada (no
+    recibe el tratamiento); en el positivo se sabe que sí pasa, y muestra que el método detecta un efecto.}
+  \item ¿Para qué se reparten al azar los participantes de un estudio? \resp{Para que las diferencias entre ellos (edad,
+    salud, hábitos) queden mezcladas por igual en todos los grupos.}
+  \item Explique qué es un estudio doble ciego. \resp{Uno en el que ni los participantes ni quienes miden los resultados
+    saben quién recibió el tratamiento y quién el placebo.}
+  \item Las piezas de un metal de $2$, $3$ y $5$~cm$^3$ pesan $15.8$, $23.7$ y $39.5$~g. Halle la densidad y la masa de
+    $4$~cm$^3$. \resp{$7.9$~g/cm$^3$; $31.6$~g.}
+  \item Un trabajo lo hacen $3$ personas en $8$ días. Si el tiempo es inversamente proporcional al número de personas,
+    ¿cuánto tardan $6$? \resp{$3 \cdot 8 = 24$; $24 \div 6 = 4$ días.}
+  \item Tres medidas del largo de una mesa dan $1.52$, $1.53$ y $1.52$~m, pero la cinta métrica está estirada. ¿Qué tipo de
+    error hay? \resp{Un error sistemático: las medidas son precisas pero no exactas.}
+  \item Seis medidas de un tiempo son $4.1$, $4.0$, $4.2$, $5.9$, $4.1$ y $4.1$~s. ¿Qué dato es atípico y cuál es el promedio
+    sin él? \resp{El $5.9$; $20.5 \div 5 = 4.1$~s.}
+  \item Con $1$, $2$ y $3$ pilas, un motor de juguete dio $300$, $610$ y $890$ vueltas por minuto. ¿Es interpolar o
+    extrapolar estimar las vueltas con $2.5$ pilas? ¿Y con $8$ pilas? \resp{Con $2.5$ pilas se interpola (está dentro de lo
+    medido); con $8$ pilas se extrapola, y el motor podría dañarse antes.}
+  \item «Los niños que ven más televisión tienen más caries.» ¿Qué variable de confusión podría explicarlo?
+    \resp{Por ejemplo, el consumo de dulces y bebidas azucaradas mientras ven televisión.}
+  \item En $50$ fincas, las que usan cerca viva tienen menos erosión. Diga si esta conclusión está apoyada: «En esas fincas,
+    con cerca viva hubo menos erosión». \resp{Sí: repite lo que se observó en esas fincas.}
+  \item Y esta: «La cerca viva acaba con la erosión en cualquier terreno». \resp{No: generaliza a terrenos que no se
+    estudiaron y exagera («acaba»); además, sin experimento no se puede afirmar la causa.}
+  \item ¿Por qué no se debe descartar un dato solo porque no coincide con la hipótesis? \resp{Porque puede ser un resultado
+    verdadero que contradice la hipótesis; solo se descarta si hay una razón para creer que se midió mal, y se informa.}
+\end{probs}
+\end{problemas}

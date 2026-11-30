@@ -1,0 +1,944 @@
+% Capítulo «Áreas y volúmenes» (mundo icf-ma-medida de la app). Libro 1, Matemáticas.
+% Spec 2026-11-29-libros-preicfes-formato-texto. Contenido original; los ejemplos no repiten los de la app.
+\capitulo{Áreas y\\volúmenes}{%
+  \lista{4.1}{Perímetro y área}
+  \lista{4.2}{Figuras compuestas y círculos}
+  \lista{4.3}{Volumen y capacidad}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % área: cuadritos
+    \fill[zazul!14] (0,0) rectangle (24,16);
+    \draw[zazul!45,line width=.3pt,step=4] (0,0) grid (24,16);
+    \draw[zazul,line width=.8pt] (0,0) rectangle (24,16);
+    \draw[zcoral,line width=1.1pt] (0,-1.5)--(24,-1.5);
+    \node[font=\zsf\scriptsize,text=ztinta] at (12,-5.5) {borde y superficie};
+    % círculo con sector
+    \fill[zverde!18] (44,9) circle (10);
+    \fill[zverde!40] (44,9) -- (54,9) arc (0:110:10) -- cycle;
+    \draw[zverde,line width=.8pt] (44,9) circle (10);
+    \draw[znoche,line width=.6pt] (44,9) -- (54,9); \fill[znoche] (44,9) circle (.6);
+    \node[font=\zsf\scriptsize,text=znoche,anchor=north] at (49,8.6) {$r$};
+    \node[font=\zsf\scriptsize,text=ztinta] at (44,-5.5) {$\pi r^2$};
+    % caja en perspectiva
+    \fill[zambar!16] (62,0) rectangle (78,14);
+    \fill[zambar!30] (62,14) -- (68,19) -- (84,19) -- (78,14) -- cycle;
+    \fill[zambar!22] (78,0) -- (84,5) -- (84,19) -- (78,14) -- cycle;
+    \draw[zambar,line width=.8pt] (62,0) rectangle (78,14) (62,14) -- (68,19) -- (84,19) -- (78,14) (78,0) -- (84,5) -- (84,19);
+    \draw[zambar,line width=.4pt,dashed] (62,0) -- (68,5) -- (84,5) (68,5) -- (68,19);
+    \foreach \y in {3.5,7,10.5}{\draw[zambar!60,line width=.3pt] (62,\y)--(78,\y) -- (84,\y+5);}
+    \node[font=\zsf\scriptsize,text=ztinta] at (72,-5.5) {capas de cubitos};
+  \end{tikzpicture}}{%
+  Medir es la matemática más antigua que existe: antes de escribir números, la gente ya necesitaba saber cuánto lazo rodeaba
+  un corral, cuánta semilla cubría un campo o cuánto grano cabía en una vasija. Este capítulo trata de esas tres preguntas,
+  que siguen siendo las mismas hoy: cuánto mide un borde, cuánto ocupa una superficie y cuánto cabe en un recipiente.
+
+  Primero aprenderás a distinguir el perímetro del área y a calcular el área de las figuras de lados rectos, todas a partir
+  de una sola idea: el rectángulo. Después llegarán los círculos, con su número especial $\pi$, y las figuras compuestas, que
+  se resuelven cortando en piezas o quitando lo que sobra. Al final pasarás al espacio: volumen de cajas, cilindros, conos y
+  esferas, la piel que los envuelve y el paso a litros.
+
+  En el examen casi nunca piden una fórmula de memoria. Piden decidir: ¿la situación pide rodear, cubrir o llenar?, ¿la
+  medida está en metros o en centímetros?, ¿el dato es el radio o el diámetro?, ¿qué pasa con el área si los lados se
+  duplican? Por eso cada sección insiste en esas decisiones y termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{Perímetro y área}
+\begin{entrada}
+\begin{repaso}
+  \item Multiplicar y dividir decimales: $4.8 \cdot 3.2 = 15.36$.
+  \item Unidades de longitud: $1$~m $= 100$~cm y $1$~km $= 1\,000$~m.
+  \item El teorema de Pitágoras en un triángulo rectángulo: $a^2 + b^2 = c^2$.
+\end{repaso}
+\introduccion Una señora lleva a enmarcar un cuadro. En el taller le cobran la moldura por cada centímetro de borde y el
+vidrio por cada centímetro cuadrado. Son dos cuentas distintas sobre el mismo cuadro: una mide la línea que lo rodea y la
+otra la superficie que lo cubre. Confundirlas es el error más común de toda la geometría escolar, y el examen lo sabe. Esta
+sección responde:
+\begin{center}\itshape ¿Cuándo se mide un borde, cuándo una superficie, y cómo se calcula cada uno?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.1 de Matemáticas. En la app mueves vértices, estiras alturas y cambias unidades; aquí están las
+definiciones, el porqué de cada fórmula y los casos que más se confunden.}
+
+\tema{Rodear y cubrir} Medir es contar cuántas veces cabe una unidad. Para un borde la unidad es un segmento ---un
+centímetro, un metro---; para una superficie, un cuadrado de un centímetro o de un metro de lado.
+
+\begin{definicion}{Perímetro y área}
+El \textbf{perímetro} $P$ de una figura plana es la longitud de su borde: la suma de las longitudes de sus lados. Se mide
+en unidades de longitud (cm, m, km). El \textbf{área} $A$ es la medida de la superficie que encierra: cuántos cuadrados
+unidad caben en ella. Se mide en unidades cuadradas (cm$^2$, m$^2$, km$^2$).
+\end{definicion}
+
+La unidad delata la pregunta. Una cerca, un guardaescoba, un marco o una cinta se miden en metros: rodean. Un piso, una pared
+para pintar, un vidrio o un lote se miden en metros cuadrados: cubren.
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \fill[zazul!15] (0,0) -- (6,0) -- (6,2) -- (4,2) -- (4,4) -- (0,4) -- cycle;
+  \draw[zlinea,line width=.3pt,step=1] (0,0) grid (6,4);
+  \draw[zcoral,line width=.4pt,dashed] (4,2) -- (6,2) -- (6,4) -- (4,4);
+  \draw[zazul,line width=.9pt] (0,0) -- (6,0) -- (6,2) -- (4,2) -- (4,4) -- (0,4) -- cycle;
+  \node[font=\zsf\tiny,text=zazul] at (3,-.5) {6};
+  \node[font=\zsf\tiny,text=zazul] at (-.4,2) {4};
+  \node[font=\zsf\tiny,text=zcoral] at (5,3) {$-4$};
+\end{tikzpicture}}{Al quitarle una esquina de $2 \times 2$ al rectángulo, el área baja, pero el borde mide lo mismo: los dos lados
+que se pierden se reemplazan por dos iguales.}
+
+\begin{ejemplo}{Contar en la cuadrícula}
+La figura 4.1.1 se dibujó sobre una cuadrícula de cuadritos de $1$~cm de lado. Halle su perímetro y su área.
+
+\solucion \textit{Área.} El rectángulo completo tiene $6 \cdot 4 = 24$ cuadritos y le falta una esquina de
+$2 \cdot 2 = 4$. Quedan $24 - 4 = 20$~cm$^2$. \textit{Perímetro.} Recorriendo el borde desde la esquina de abajo a la
+izquierda: $6 + 2 + 2 + 2 + 4 + 4 = 20$~cm. Es exactamente el perímetro del rectángulo completo, $2(6 + 4) = 20$: el escalón
+de la esquina se recorre con los mismos centímetros que se ahorran. Que el área cambie no obliga al perímetro a cambiar.
+\fin
+\end{ejemplo}
+
+\tema{El rectángulo, la figura madre} Un rectángulo de base $b$ y altura $h$ se llena con $h$ filas de $b$ cuadritos cada
+una. De ahí sale todo lo demás.
+
+\begin{propiedad}{Rectángulo y cuadrado}
+Un rectángulo de base $b$ y altura $h$ tiene
+\[ P = 2(b + h) \qquad\text{y}\qquad A = b \cdot h . \]
+Un cuadrado de lado $\ell$ tiene $P = 4\ell$ y $A = \ell^2$.
+\end{propiedad}
+
+\begin{ejemplo}{Moldura y vidrio}
+El cuadro de la introducción mide $60$~cm por $45$~cm. La moldura cuesta $\$120$ por centímetro y el vidrio $\$4$ por
+centímetro cuadrado. ¿Cuánto paga la señora?
+
+\solucion La moldura rodea: $P = 2(60 + 45) = 210$~cm, que cuestan $210 \cdot 120 = \$25\,200$. El vidrio cubre:
+$A = 60 \cdot 45 = 2\,700$~cm$^2$, que cuestan $2\,700 \cdot 4 = \$10\,800$. En total paga
+\[ \anotab{borde}{\$25\,200} + \anotab{superficie}{\$10\,800} = \$36\,000 . \]
+\fin
+\end{ejemplo}
+
+\begin{ejemplo}{Del área al perímetro}
+Un lote rectangular tiene $72$~m$^2$ y $9$~m de frente. ¿Cuántos metros de alambre se necesitan para cercarlo con dos
+vueltas?
+
+\solucion El área da el lado que falta: $9 \cdot h = 72$, así que $h = 72 \div 9 = 8$~m. Una vuelta es el perímetro,
+$2(9 + 8) = 34$~m, y dos vueltas son $68$~m de alambre. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \fill[zazul!15] (0,0) -- (5,0) -- (7,3) -- (2,3) -- cycle;
+  \fill[zcoral!25] (5,0) -- (7,0) -- (7,3) -- cycle;
+  \draw[zcoral,line width=.5pt,dashed] (5,0) -- (7,0) -- (7,3);
+  \fill[white] (0,0) -- (2,0) -- (2,3) -- cycle;
+  \fill[zcoral!12] (0,0) -- (2,0) -- (2,3) -- cycle;
+  \draw[zazul,line width=.9pt] (0,0) -- (5,0) -- (7,3) -- (2,3) -- cycle;
+  \draw[znoche,line width=.5pt] (2,0) -- (2,3); \draw[znoche,line width=.4pt] (2,0) rectangle (2.35,.35);
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.5pt] (1,1.9) to[bend left=25] (6,2.2);
+  \node[font=\zsf\tiny,text=znoche,anchor=east] at (2,1.4) {$h$};
+  \node[font=\zsf\tiny,text=zazul] at (2.5,-.5) {$b$};
+\end{tikzpicture}}{El triángulo que sobra a la izquierda llena el hueco de la derecha: el paralelogramo vale lo mismo que el
+rectángulo de base $b$ y altura $h$.}
+
+\tema{Cortar y mover} Si se recorta un triángulo de un lado de un paralelogramo y se pega del otro, queda un rectángulo con
+la misma base y la misma altura (figura 4.1.2). Cortar y mover no cambia el área.
+
+\begin{definicion}{Base y altura}
+En un paralelogramo o un triángulo, cualquier lado puede tomarse como \textbf{base}. La \textbf{altura} correspondiente es
+la distancia perpendicular entre la base (o la recta que la prolonga) y el lado opuesto o el vértice opuesto. La altura
+forma ángulo recto con la base; no es un lado inclinado.
+\end{definicion}
+
+\begin{ejemplo}{El lado inclinado no es la altura}
+Un paralelogramo tiene lados de $10$~cm y $6$~cm, y la altura sobre el lado de $10$ mide $4$~cm. Halle su perímetro y su
+área.
+
+\solucion El perímetro suma los cuatro lados: $2(10 + 6) = 32$~cm. El área es base por altura:
+\[ A = 10 \cdot \anotab{altura, no el lado de 6}{4} = 40 \text{ cm}^2 . \]
+Multiplicar los dos lados, $10 \cdot 6 = 60$, daría el área de un rectángulo de esos lados, que es más grande: al
+inclinarse, el paralelogramo se aplasta y encierra menos. \fin
+\end{ejemplo}
+
+\tema{El triángulo, medio paralelogramo} Dos copias iguales de un triángulo, una de ellas girada, forman un paralelogramo de
+la misma base y la misma altura. Por eso el triángulo vale la mitad.
+
+\begin{propiedad}{Áreas de figuras de lados rectos}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item \textbf{Paralelogramo} de base $b$ y altura $h$: $A = b \cdot h$.
+  \item \textbf{Triángulo} de base $b$ y altura $h$: $A = \dfrac{b \cdot h}{2}$.
+  \item \textbf{Trapecio} de bases paralelas $B$ y $b$ y altura $h$: $A = \dfrac{B + b}{2}\cdot h$.
+  \item \textbf{Rombo} de diagonales $D$ y $d$: $A = \dfrac{D \cdot d}{2}$.
+\end{itemize}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=5mm,y=5mm]
+  \fill[zverde!18] (0,0) -- (4,0) -- (6,3) -- cycle;
+  \draw[zverde,line width=.9pt] (0,0) -- (4,0) -- (6,3) -- cycle;
+  \draw[znoche,line width=.4pt,dashed] (4,0) -- (6.6,0);
+  \draw[znoche,line width=.5pt] (6,0) -- (6,3); \draw[znoche,line width=.4pt] (6,0) rectangle (5.65,.35);
+  \node[font=\zsf\tiny,text=znoche,anchor=west] at (6,1.5) {$h$};
+  \node[font=\zsf\tiny,text=zverde] at (2,-.5) {base $b$};
+\end{tikzpicture}}{En un triángulo obtuso la altura cae fuera: se prolonga la base y se mide la perpendicular hasta ella.}
+
+Las dos últimas fórmulas también se ven cortando. Dos copias de un trapecio, una girada, forman un paralelogramo de base
+$B + b$ y altura $h$; el trapecio es la mitad, $(B + b)h \div 2$. Y las diagonales de un rombo, que se cortan en ángulo
+recto, lo encierran en un rectángulo de lados $D$ y $d$ del que el rombo ocupa justo la mitad. Observe que el trapecio
+\emph{es un rectángulo cuya base es el promedio de las dos bases}.
+
+Cuando el triángulo es obtuso, la altura cae fuera de la figura (figura 4.1.3), pero la fórmula no cambia.
+
+\begin{ejemplo}{Un triángulo, dos alturas}
+Un triángulo rectángulo tiene catetos de $6$~cm y $8$~cm. Halle su área, su perímetro y la altura sobre la hipotenusa.
+
+\solucion En un triángulo rectángulo un cateto es la altura del otro: $A = \frac{6 \cdot 8}{2} = 24$~cm$^2$. La hipotenusa
+sale de Pitágoras: $c = \sqrt{36 + 64} = \sqrt{100} = 10$~cm, así que $P = 6 + 8 + 10 = 24$~cm. Ahora se toma la
+hipotenusa como base. El área sigue siendo $24$:
+\[ \frac{10 \cdot h}{2} = 24 \qquad\Longrightarrow\qquad h = \frac{48}{10} = 4.8 \text{ cm.} \]
+Cada lado tiene su altura, y todas dan la misma área. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un lote y una baldosa}
+(a) Un lote tiene forma de trapecio: los lados paralelos miden $14$~m y $8$~m y están a $5$~m uno del otro. (b) Una
+baldosa tiene forma de rombo con diagonales de $30$~cm y $20$~cm. Halle sus áreas.
+
+\solucion (a) El promedio de las bases es $\frac{14 + 8}{2} = 11$~m, y $A = 11 \cdot 5 = 55$~m$^2$. (b) La caja que forman
+las diagonales mide $30 \cdot 20 = 600$~cm$^2$ y el rombo ocupa la mitad: $A = 300$~cm$^2$. \fin
+\end{ejemplo}
+
+\tema{Pasar unidades de área} Un metro tiene $100$ centímetros. Pero un metro cuadrado no tiene $100$ centímetros
+cuadrados: es un cuadrado de $100$~cm por $100$~cm, y en él caben $100 \cdot 100$ cuadritos de $1$~cm$^2$
+(figura 4.1.4).
+
+\begin{propiedad}{Unidades de área}
+Si una unidad de longitud tiene $k$ veces otra, la unidad cuadrada tiene $k^2$ veces la otra:
+\[ 1 \text{ m}^2 = 100^2 \text{ cm}^2 = 10\,000 \text{ cm}^2, \qquad 1 \text{ km}^2 = 1\,000^2 \text{ m}^2 = 1\,000\,000 \text{ m}^2 . \]
+Para terrenos se usa la \textbf{hectárea}: $1$~ha es un cuadrado de $100$~m de lado, $1$~ha $= 10\,000$~m$^2$, y
+$1$~km$^2 = 100$~ha.
+\end{propiedad}
+
+\begin{ejemplo}{¿Cuántas baldosas?}
+\figmargen{\begin{tikzpicture}[x=3.2mm,y=3.2mm]
+  \fill[zambar!12] (0,0) rectangle (10,10);
+  \draw[zambar!70,line width=.35pt,step=1] (0,0) grid (10,10);
+  \fill[zambar!45] (0,9) rectangle (1,10);
+  \draw[zambar,line width=.8pt] (0,0) rectangle (10,10);
+  \node[font=\zsf\tiny,text=ztinta] at (5,-.8) {$1$ m $= 100$ cm};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90] at (-.8,5) {$100$ cm};
+  \draw[zcoral,line width=.4pt] (1,9.5) -- (3.2,11.6);
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (2.6,11.4) {$10 \times 10$ cm $= 100$ cm$^2$};
+\end{tikzpicture}}{Cada cuadrito de la rejilla mide $10$~cm de lado y tiene $100$~cm$^2$; hay $100$ cuadritos, así que el metro
+cuadrado tiene $10\,000$~cm$^2$.}%
+Un piso rectangular mide $4.8$~m por $3.2$~m y se cubrirá con baldosas cuadradas de $40$~cm de lado. ¿Cuántas se
+necesitan, sin contar las que se rompan?
+
+\solucion \textit{Primera forma: contar filas.} Se pasa todo a centímetros: $480 \div 40 = 12$ baldosas a lo largo y
+$320 \div 40 = 8$ a lo ancho, en total $12 \cdot 8 = 96$. \textit{Segunda forma: dividir áreas.} El piso tiene
+$4.8 \cdot 3.2 = 15.36$~m$^2 = 153\,600$~cm$^2$ y cada baldosa $40 \cdot 40 = 1\,600$~cm$^2$:
+\[ 153\,600 \div 1\,600 = 96 . \]
+El error típico es dividir $15.36$ entre $1\,600$ sin pasar las dos áreas a la misma unidad. \fin
+\end{ejemplo}
+
+\tema{Ampliar y reducir} Cuando una figura se amplía sin deformarse, todas sus longitudes se multiplican por el mismo número
+$k$. El perímetro se multiplica por $k$. El área, en cambio, se multiplica por $k$ a lo largo \emph{y} por $k$ a lo ancho.
+
+\begin{propiedad}{Escala y área}
+Si todas las longitudes de una figura se multiplican por $k$, su perímetro queda multiplicado por $k$ y su área por $k^2$.
+\end{propiedad}
+
+\begin{ejemplo}{El plano de una casa}
+En un plano a escala $1 : 200$, una sala mide $3$~cm por $2.5$~cm. ¿Cuál es el área real de la sala? ¿Cuántas veces es
+mayor que el área dibujada?
+
+\solucion Cada centímetro del plano son $200$~cm reales. La sala mide $3 \cdot 200 = 600$~cm $= 6$~m por
+$2.5 \cdot 200 = 500$~cm $= 5$~m, y su área es $6 \cdot 5 = 30$~m$^2$. En el plano ocupa $3 \cdot 2.5 = 7.5$~cm$^2$, y
+$30$~m$^2 = 300\,000$~cm$^2$:
+\[ 300\,000 \div 7.5 = 40\,000 = 200^2 . \]
+La escala $1:200$ vale para las longitudes; para las áreas es $1 : 40\,000$. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un problema de medida}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Decida qué pide la situación: rodear (perímetro, en m) o cubrir (área, en m$^2$).
+  \item Ponga todas las medidas en la misma unidad antes de operar.
+  \item Identifique base y altura perpendiculares; si falta una medida, búsquela con el área o con Pitágoras.
+  \item Aplique la fórmula y escriba la unidad del resultado: si es de área, debe llevar el cuadrado.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Mismo perímetro no significa misma área. Un rectángulo de $9$ por $1$ y un cuadrado de $5$ por $5$ tienen los dos
+    perímetro $20$, pero áreas $9$ y $25$. Entre los rectángulos de igual perímetro, el cuadrado es el que más encierra.
+  \item Al duplicar los lados de una figura el área no se duplica: se cuadruplica. Al triplicarlos, se multiplica por $9$.
+  \item En un problema con dibujo, no mida con regla: use los números que da el enunciado. Los dibujos del examen no
+    siempre están a escala.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un patio cuadrado de $6$~m de lado se va a cubrir con baldosas cuadradas de $30$~cm de lado. ¿Cuántas baldosas se
+necesitan?
+\par\vspace{2mm}
+\opc{A}{$20$}\quad\opc{B}{$400$}\quad\opc{C}{$80$}\quad\opc{D}{$4$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} Caben $600 \div 30 = 20$ baldosas por lado y $20 \cdot 20 = 400$ en total; o
+  bien $360\,000 \div 900 = 400$.}
+\trampa{zcoral}{\textbf{A} solo cubre una fila del patio.}
+\trampa{zcoral}{\textbf{C} cuenta las baldosas del borde, $4 \cdot 20$: responde a rodear, no a cubrir.}
+\trampa{zcoral}{\textbf{D} pasa mal los metros cuadrados: toma $36$~m$^2$ como $3\,600$~cm$^2$, cuando son $360\,000$.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle el perímetro y el área.}
+\begin{probs}
+  \item Un rectángulo de $13$~cm por $6$~cm. \res{$P = 38$~cm, $A = 78$~cm$^2$.}
+  \item Un cuadrado de $7.5$~m de lado. \res{$P = 30$~m, $A = 56.25$~m$^2$.}
+  \item Un triángulo rectángulo de catetos $9$~cm y $12$~cm. \res{Hipotenusa $15$: $P = 36$~cm, $A = 54$~cm$^2$.}
+  \item Un paralelogramo de lados $9$~m y $5$~m, con altura de $4$~m sobre el lado de $9$. \res{$P = 28$~m, $A = 36$~m$^2$.}
+  \item Un trapecio isósceles de bases $16$ y $10$, altura $4$ y lados inclinados de $5$. \res{$P = 36$, $A = 13 \cdot 4 = 52$.}
+  \item Un rombo de diagonales $16$~cm y $12$~cm, cuyo lado mide $10$~cm. \res{$P = 40$~cm, $A = 96$~cm$^2$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 halle la medida que falta.}
+\begin{probs}
+  \item Un rectángulo tiene área $91$~cm$^2$ y largo $13$~cm. ¿Cuánto mide el ancho? \res{$7$~cm.}
+  \item Un triángulo tiene área $30$~m$^2$ y base $12$~m. ¿Cuánto mide su altura? \res{$5$~m.}
+  \item Un cuadrado tiene perímetro $36$~cm. ¿Cuál es su área? \res{Lado $9$: $81$~cm$^2$.}
+  \item Un trapecio tiene área $52$, altura $4$ y base mayor $16$. ¿Cuánto mide la base menor? \res{$\frac{16 + b}{2}\cdot 4 = 52$ da $b = 10$.}
+\end{probs}
+\grupo{En los problemas 11 a 14 exprese en la unidad indicada.}
+\begin{probs}
+  \item $3.5$~m$^2$ en cm$^2$. \res{$35\,000$~cm$^2$.}
+  \item $48\,000$~cm$^2$ en m$^2$. \res{$4.8$~m$^2$.}
+  \item $2.4$~km$^2$ en hectáreas. \res{$240$~ha.}
+  \item $7\,500$~m$^2$ en hectáreas. \res{$0.75$~ha.}
+\end{probs}
+\grupo{En los problemas 15 a 18 use la escala.}
+\begin{probs}
+  \item El lado de un cuadrado se multiplica por $4$. ¿Por cuánto se multiplica su área? \res{Por $16$.}
+  \item Los lados de un rectángulo de $12$ por $8$ se reducen a la mitad. ¿Qué pasa con su perímetro y su área? \res{El perímetro pasa de $40$ a $20$ (la mitad) y el área de $96$ a $24$ (la cuarta parte).}
+  \item El área de una foto ampliada es $9$ veces la original. ¿Por cuánto se multiplicaron sus lados? \res{Por $3$.}
+  \item En un plano a escala $1:100$ un cuarto mide $4$~cm por $3$~cm. ¿Cuál es su área real? \res{$4$~m por $3$~m: $12$~m$^2$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Se van a pintar dos paredes de $4.2$~m por $2.5$~m; una tiene una ventana de $1.5$~m por $1.2$~m. Si un galón cubre
+    $8$~m$^2$, ¿cuántos galones hay que comprar? \res{$21 - 1.8 = 19.2$~m$^2$; $19.2 \div 8 = 2.4$: hay que comprar $3$ galones.}
+  \item Un terreno de $35$~m por $18$~m se cerca dejando un portón de $4$~m sin cerca. ¿Cuántos metros de cerca se usan? \res{$2(35 + 18) - 4 = 102$~m.}
+  \item Un lote tiene forma de triángulo rectángulo con catetos de $30$~m y $40$~m. Halle su área y su perímetro. \res{$A = 600$~m$^2$; hipotenusa $50$, $P = 120$~m.}
+  \item Sembrar césped cuesta $\$9\,000$ por metro cuadrado. ¿Cuánto cuesta un jardín de $24$~m por $15$~m? \res{$360 \cdot 9\,000 = \$3\,240\,000$.}
+  \item Una sala mide $5$~m por $4$~m. Un tapete rectangular deja libres $50$~cm del piso en cada uno de los cuatro lados.
+    ¿Qué área tiene el tapete? ¿Cuánto piso queda a la vista? \res{El tapete mide $4 \times 3$: $12$~m$^2$; quedan $8$~m$^2$ a la vista.}
+  \item ¿Cuántas baldosas de $25$~cm por $25$~cm cubren el piso de un baño de $2$~m por $1.5$~m? \res{$8 \cdot 6 = 48$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Si el largo de un rectángulo se duplica y su ancho se reduce a la mitad, su área
+    \abcd{se duplica}{no cambia}{se reduce a la mitad}{se cuadruplica}
+    \res{B. $(2b)\cdot\tfrac{h}{2} = bh$.}
+  \item Un triángulo de base $10$ y altura $6$ tiene la misma área que un rectángulo de base $5$. La altura del rectángulo es
+    \abcd{$12$}{$3$}{$6$}{$30$} \res{C. El triángulo vale $30$ y $30 \div 5 = 6$.}
+  \item Un cuadrado de perímetro $28$~cm tiene un área de
+    \abcd{$784$~cm$^2$}{$28$~cm$^2$}{$49$~cm$^2$}{$196$~cm$^2$}
+    \res{C. Lado $7$: $49$~cm$^2$. (A eleva el perímetro al cuadrado.)}
+  \item Un terreno de $2.5$~ha se divide en lotes de $500$~m$^2$. ¿Cuántos lotes salen?
+    \abcd{$5$}{$50$}{$500$}{$20$} \res{B. $25\,000 \div 500 = 50$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede una figura tener más perímetro que otra y, a la vez, menos área? Dé un ejemplo. \res{Sí: un rectángulo de $9$ por $1$ ($P = 20$, $A = 9$) frente a un cuadrado de $4$ por $4$ ($P = 16$, $A = 16$).}
+  \item Explique con un dibujo por qué $1$~m$^2$ no son $100$~cm$^2$. \res{El metro cuadrado es un cuadrado de $100$ por $100$ centímetros: tiene $100$ filas de $100$ cuadritos, $10\,000$~cm$^2$.}
+  \item Entre todos los rectángulos de perímetro $40$~m, ¿cuál encierra la mayor área? Pruebe con $15 \times 5$,
+    $12 \times 8$ y $10 \times 10$. \res{El cuadrado de $10 \times 10$, con $100$~m$^2$ (los otros: $75$ y $96$).}
+  \item Muestre, cortando y moviendo piezas, que un rombo ocupa la mitad del rectángulo que forman sus diagonales. \res{Las diagonales parten el rectángulo en cuatro rectángulos pequeños; cada lado del rombo corta uno de ellos por su diagonal y deja la mitad adentro y la mitad afuera.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Figuras compuestas y círculos}
+\begin{entrada}
+\begin{repaso}
+  \item Áreas del rectángulo, el triángulo y el trapecio (sección 4.1).
+  \item Potencias: $r^2 = r \cdot r$, y $(2r)^2 = 4r^2$.
+  \item Fracciones de una vuelta: $90^\circ$ es $\tfrac{1}{4}$ de $360^\circ$.
+\end{repaso}
+\introduccion En una carrera de $400$ metros por carriles, los corredores no salen en la misma línea: el del carril de
+afuera arranca varios metros adelante del de adentro. Parece una ventaja injusta, pero es justo lo contrario: sin ese
+adelanto, el de afuera correría más. ¿Cuántos metros más? La respuesta sale de la longitud de una circunferencia, y
+sorprende: no depende de lo grande que sea la pista. Esta sección enseña a medir círculos y a usarlos dentro de figuras
+compuestas.
+\end{entrada}
+
+\enlaapp{Lección 4.2 de Matemáticas. En la app abres sectores, ensanchas anillos y haces rodar ruedas; aquí están las
+definiciones, el porqué de $\pi r^2$ y las figuras compuestas más comunes del examen.}
+
+\tema{Radio, diámetro y $\pi$} El círculo no tiene lados. Para medirlo basta un número: la distancia de su centro al borde.
+
+\figmargen{\begin{tikzpicture}[scale=.95]
+  \fill[zverde!14] (0,0) circle (1.35);
+  \draw[zverde,line width=.9pt] (0,0) circle (1.35);
+  \fill[znoche] (0,0) circle (.04);
+  \draw[zcoral,line width=.7pt] (-1.35,0) -- (1.35,0);
+  \draw[zazul,line width=.7pt] (0,0) -- (55:1.35);
+  \node[font=\zsf\tiny,text=zazul,anchor=south east] at (40:.75) {radio $r$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (0,-.04) {diámetro $d = 2r$};
+  \node[font=\zsf\tiny,text=zverde,anchor=west] at (-40:1.4) {circunferencia};
+\end{tikzpicture}}{El diámetro cruza el círculo por el centro y mide dos radios. La circunferencia es el borde.}
+
+\begin{definicion}{Circunferencia y círculo}
+La \textbf{circunferencia} de centro $O$ y radio $r$ es la curva formada por todos los puntos que están a distancia $r$ de
+$O$. El \textbf{círculo} es la región que ella encierra. El \textbf{diámetro} es un segmento que une dos puntos de la
+circunferencia pasando por el centro; mide $d = 2r$.
+\end{definicion}
+
+Si se mide con un hilo el borde de una tapa, de un plato o de un aro y se divide entre su diámetro, siempre sale lo mismo:
+un poco más de $3$. Ese número fijo tiene nombre propio.
+
+\begin{definicion}{El número $\pi$}
+El número $\pi$ (pi) es el cociente entre la longitud $C$ de una circunferencia y su diámetro $d$; es el mismo para todas
+las circunferencias:
+\[ \pi = \frac{C}{d} = 3.14159\ldots \]
+No es una fracción exacta ni un decimal que termine. En los cálculos se usa $\pi \approx 3.14$, o se deja la respuesta
+«en $\pi$», como $25\pi$.
+\end{definicion}
+
+\begin{ejemplo}{El borde de un aro}
+(a) Un aro de baloncesto tiene $45$~cm de diámetro. ¿Cuánto mide su borde? (b) Una cuerda que da una vuelta exacta a un
+tronco mide $2.2$~m. ¿Cuál es el diámetro del tronco?
+
+\solucion De la definición, $C = \pi d$. (a) $C = 45\pi \approx 45 \cdot 3.14 = 141.3$~cm. (b) Ahora se conoce $C$ y se
+despeja $d$:
+\[ d = \frac{C}{\pi} \approx \frac{2.2}{3.14} \approx 0.70 \text{ m.} \]
+Así miden los guardabosques el grosor de un árbol sin cortarlo. \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \i in {0,...,7}{%
+    \pgfmathsetmacro{\x}{\i*2.2}
+    \ifodd\i
+      \filldraw[fill=zverde!25,draw=zverde,line width=.4pt] (\x,12) -- ++(-79.44:12) arc (-79.44:-100.56:12) -- cycle;
+    \else
+      \filldraw[fill=zazul!22,draw=zazul,line width=.4pt] (\x,0) -- ++(79.44:12) arc (79.44:100.56:12) -- cycle;
+    \fi}
+  \draw[zcoral,line width=.5pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (-2.2,-2.5) -- (17.6,-2.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (7.7,-2.8) {casi $\pi r$ (medio borde)};
+  \draw[znoche,line width=.5pt,{Stealth[length=1.3mm]}-{Stealth[length=1.3mm]}] (19.5,0) -- (19.5,11.8);
+  \node[font=\zsf\tiny,text=znoche,anchor=west] at (19.7,6) {$r$};
+\end{tikzpicture}}{Un círculo cortado en porciones finas y puestas en fila, una hacia arriba y otra hacia abajo: se parece a un
+rectángulo de base $\pi r$ y altura $r$.}
+
+\tema{El área del círculo} Corte un círculo en muchas porciones iguales, como una pizza, y acomódelas en fila, alternando
+una hacia arriba y otra hacia abajo (figura 4.2.2). Se forma casi un rectángulo: su altura es el radio $r$ y su base es
+media circunferencia, $\frac{2\pi r}{2} = \pi r$. Cuanto más finas las porciones, más recto queda. Su área es
+$\pi r \cdot r = \pi r^2$.
+
+\begin{propiedad}{Longitud y área del círculo}
+Para un círculo de radio $r$ (y diámetro $d = 2r$):
+\begin{equation}
+  C = 2\pi r = \pi d \qquad\qquad A = \pi r^2 .
+\end{equation}
+\end{propiedad}
+
+\begin{ejemplo}{Una mesa redonda}
+Una mesa redonda mide $1.2$~m de diámetro. ¿Cuánta tela cubre exactamente su superficie?
+
+\solucion La fórmula del área pide el \emph{radio}: $r = 1.2 \div 2 = 0.6$~m. Entonces
+\[ A = \pi \cdot \anotab{radio, no diámetro}{0.6^2} = 0.36\pi \approx 1.13 \text{ m}^2 . \]
+Con el diámetro por error saldría $1.44\pi \approx 4.52$~m$^2$: cuatro veces más tela. \fin
+\end{ejemplo}
+
+\tema{Sectores y arcos} Una porción de pizza es un \emph{sector}; su borde curvo, un \emph{arco}. Si el ángulo de la porción
+es la cuarta parte de la vuelta, la porción es la cuarta parte del círculo y su arco, la cuarta parte de la circunferencia.
+
+\begin{definicion}{Sector circular y arco}
+Un \textbf{sector circular} de radio $r$ y ángulo central $\theta$ (en grados) es la parte del círculo comprendida entre dos
+radios. Es la fracción $\frac{\theta}{360^\circ}$ del círculo:
+\[ A_{\text{sector}} = \frac{\theta}{360^\circ}\cdot \pi r^2 , \qquad L_{\text{arco}} = \frac{\theta}{360^\circ}\cdot 2\pi r . \]
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[scale=.9]
+  \draw[zlinea,line width=.4pt] (0,0) circle (1.4);
+  \fill[zazul!25] (0,0) -- (0:1.4) arc (0:135:1.4) -- cycle;
+  \draw[zazul,line width=.6pt] (135:1.4) -- (0,0) -- (0:1.4);
+  \draw[zcoral,line width=1.1pt] (0:1.4) arc (0:135:1.4);
+  \draw[znoche,line width=.4pt] (0:.35) arc (0:135:.35);
+  \node[font=\zsf\tiny,text=znoche] at (67:.6) {$135^\circ$};
+  \node[font=\zsf\tiny,text=zazul,anchor=north] at (.7,0) {$8$ m};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south west] at (45:1.4) {arco};
+\end{tikzpicture}}{El aspersor del ejemplo 3 riega $\frac{135}{360} = \frac{3}{8}$ del círculo de radio $8$~m.}
+
+\begin{ejemplo}{Un aspersor}
+Un aspersor de jardín lanza el agua hasta $8$~m y gira $135^\circ$ (figura 4.2.3). ¿Qué área de césped riega? ¿Cuánto mide
+el borde curvo de la zona regada?
+
+\solucion La fracción de la vuelta es $\frac{135}{360} = \frac{3}{8}$. El círculo completo mide $\pi \cdot 8^2 = 64\pi$ y su
+borde $2\pi \cdot 8 = 16\pi$. Entonces
+\[ A = \tfrac{3}{8}\cdot 64\pi = 24\pi \approx 75.4 \text{ m}^2, \qquad L = \tfrac{3}{8}\cdot 16\pi = 6\pi \approx 18.8 \text{ m.} \]
+La misma fracción sirve para el área y para el arco, porque las dos crecen al mismo ritmo que el ángulo. \fin
+\end{ejemplo}
+
+\tema{Anillos: restar áreas, no radios} Un anillo (corona circular) es lo que queda de un círculo cuando se le quita otro
+círculo con el mismo centro.
+
+\begin{propiedad}{Área de un anillo}
+El anillo entre dos circunferencias del mismo centro y radios $R > r$ tiene área
+\[ A = \pi R^2 - \pi r^2 = \pi\left(R^2 - r^2\right) . \]
+En general $R^2 - r^2 \neq (R - r)^2$: se restan las áreas, no los radios.
+\end{propiedad}
+
+\begin{ejemplo}{Una pista de patinaje}
+Una pista de patinaje es un anillo: el borde de afuera tiene radio $10$~m y el de adentro, $7$~m. ¿Cuál es el área de la
+pista?
+
+\solucion
+\[ A = \pi \cdot 10^2 - \pi \cdot 7^2 = 100\pi - 49\pi = 51\pi \approx 160.1 \text{ m}^2 . \]
+Quien resta primero los radios obtiene $\pi(10 - 7)^2 = 9\pi \approx 28$~m$^2$, menos de la quinta parte de la pista: el
+anillo es angosto, pero muy largo. \fin
+\end{ejemplo}
+
+\tema{Figuras compuestas} Una figura rara casi siempre se arma con piezas conocidas. Hay dos caminos, y los dos dan lo
+mismo: \emph{sumar} las piezas en que se corta o \emph{restar} de una figura grande lo que sobra.
+
+\begin{ejemplo}{Cuatro esquinas redondas}
+Un cuadrado de $8$~cm de lado tiene, en cada esquina, un cuarto de círculo de $4$~cm de radio con centro en esa esquina.
+Halle el área del cuadrado que no cubren los cuartos de círculo.
+
+\solucion Los cuatro cuartos de círculo tienen el mismo radio, así que juntos forman un círculo completo de radio $4$:
+$16\pi$~cm$^2$. Lo que queda es
+\[ \anota{cuadrado}{64} - \anota{cuatro cuartos}{16\pi} \approx 64 - 50.24 = 13.76 \text{ cm}^2 . \]
+Aquí conviene restar: cortar la figura en piezas sería mucho más difícil que completar el cuadrado. \fin
+\end{ejemplo}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!18] (0,-1) -- (48,-1) arc (-90:90:19) -- (0,37) arc (90:270:19) -- cycle;
+  \fill[zverde!20] (0,4) -- (48,4) arc (-90:90:14) -- (0,32) arc (90:270:14) -- cycle;
+  \draw[zazul,line width=.9pt] (0,4) -- (48,4) arc (-90:90:14) -- (0,32) arc (90:270:14) -- cycle;
+  \draw[zcoral,line width=.9pt] (0,1) -- (48,1) arc (-90:90:17) -- (0,35) arc (90:270:17) -- cycle;
+  \draw[zgris,line width=.3pt,dashed] (0,-1) -- (0,37) (48,-1) -- (48,37);
+  \fill[znoche] (0,18) circle (.5) (48,18) circle (.5);
+  \draw[znoche,line width=.5pt] (48,18) -- ++(-30:14);
+  \node[font=\zsf\tiny,text=znoche,anchor=south west] at (52,15.6) {$30$ m};
+  \draw[znoche,line width=.4pt,{Stealth[length=1.2mm]}-{Stealth[length=1.2mm]}] (0,-4) -- (48,-4);
+  \node[font=\zsf\tiny,text=znoche,anchor=north] at (24,-4.3) {recta de $80$ m};
+  \node[font=\zsf\tiny,text=zazul] at (24,7) {carril de adentro (radio $30$ m)};
+  \node[font=\zsf\tiny,text=zcoral,anchor=south] at (24,37.2) {carril de afuera (radio $31.2$ m)};
+\end{tikzpicture}}{Una pista con dos rectas y dos semicírculos (dibujo sin escala). Las rectas miden lo mismo en todos los
+carriles; la diferencia está solo en las curvas.}
+
+\begin{ejemplo}{La pista de la introducción}
+Una pista tiene dos rectas de $80$~m y en los extremos dos semicírculos de $30$~m de radio, medidos por el carril de adentro
+(figura 4.2.4). (a) ¿Cuánto mide una vuelta por ese carril? (b) ¿Cuánto más mide una vuelta por un carril que está $1.2$~m
+más afuera?
+
+\solucion (a) Los dos semicírculos forman una circunferencia completa de radio $30$:
+\[ P = \anota{dos rectas}{2 \cdot 80} + \anota{dos semicírculos}{2\pi \cdot 30} = 160 + 60\pi \approx 348.4 \text{ m.} \]
+(b) Por afuera el radio es $31.2$~m y la vuelta mide $160 + 2\pi(31.2) = 160 + 62.4\pi$. La diferencia es
+\[ 62.4\pi - 60\pi = 2.4\pi \approx 7.5 \text{ m.} \]
+En general es $2\pi \cdot 1.2$: no depende del radio de la pista, solo de cuánto más afuera está el carril. Por eso cada
+carril sale unos $7.5$~m adelante del anterior en una carrera de una vuelta. \fin
+\end{ejemplo}
+
+\tema{Radio frente a diámetro} El área depende del radio \emph{al cuadrado}. Si el radio se duplica, el área se multiplica
+por $4$; si se triplica, por $9$. Es la propiedad de escala de la sección 4.1 con $k = 2$ o $k = 3$, y explica por qué una
+pizza un poco más ancha trae mucha más pizza.
+
+\begin{ejemplo}{¿Cuál pizza rinde más?}
+Una pizza mediana de $30$~cm de diámetro cuesta $\$24\,000$ y una grande de $40$~cm cuesta $\$40\,000$. ¿Cuál sale más
+barata por centímetro cuadrado?
+
+\solucion Los radios son $15$ y $20$~cm. Las áreas, $225\pi \approx 706.5$~cm$^2$ y $400\pi \approx 1\,256$~cm$^2$. Los
+precios por centímetro cuadrado:
+\[ \frac{24\,000}{706.5} \approx \$34, \qquad \frac{40\,000}{1\,256} \approx \$32 . \]
+Conviene la grande. Su diámetro es $\frac{4}{3}$ del de la mediana, así que trae $\left(\frac{4}{3}\right)^2 = \frac{16}{9}
+\approx 1.78$ veces más pizza, y solo cuesta $\frac{40}{24} \approx 1.67$ veces más. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo hallar el área de una figura compuesta}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mire la figura y decida: ¿se corta en piezas conocidas o se completa con una figura grande de la que se quitan sobras?
+  \item Anote las medidas de cada pieza. En los círculos, pase el diámetro a radio.
+  \item Calcule cada área con su fórmula, dejando $\pi$ como letra hasta el final.
+  \item Sume las piezas o reste las sobras. Solo al final, si se pide, use $\pi \approx 3.14$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El perímetro de una figura compuesta es solo su borde de afuera. Al pegar un semicírculo sobre un lado de un
+    rectángulo, ese lado queda adentro y ya no cuenta; se cuenta, en cambio, el arco.
+  \item El arco es una longitud y el sector un área: el arco de un sector de $90^\circ$ y radio $4$ mide $2\pi$, y el sector
+    mide $4\pi$.
+  \item Las respuestas «en $\pi$» son exactas. En las opciones del examen suelen aparecer así: $144 - 36\pi$ es un número
+    (cerca de $31$), no una cuenta pendiente.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Una baldosa cuadrada de $12$~cm de lado tiene pintado el círculo más grande que cabe en ella. El área que queda sin pintar,
+en cm$^2$, es
+\par\vspace{2mm}
+\opc{A}{$144 - 144\pi$}\quad\opc{B}{$48 - 36\pi$}\quad\opc{C}{$144 - 36\pi$}\quad\opc{D}{$144 - 12\pi$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{C es la correcta.} El círculo más grande tiene diámetro $12$ y radio $6$: $36\pi$. La baldosa vale
+  $144$.}
+\trampa{zcoral}{\textbf{A} usa el diámetro como radio. Además da un número negativo: imposible para un área.}
+\trampa{zcoral}{\textbf{B} resta del perímetro del cuadrado, $48$, que es una longitud.}
+\trampa{zcoral}{\textbf{D} resta la longitud de la circunferencia, $12\pi$, en vez del área.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle la longitud de la circunferencia y el área del círculo, en $\pi$.}
+\begin{probs}
+  \item Radio $11$. \res{$C = 22\pi$, $A = 121\pi$.}
+  \item Diámetro $18$. \res{$C = 18\pi$, $A = 81\pi$.}
+  \item Radio $2.5$. \res{$C = 5\pi$, $A = 6.25\pi$.}
+  \item Diámetro $1$. \res{$C = \pi$, $A = 0.25\pi$.}
+  \item La circunferencia mide $30\pi$. \res{$r = 15$; $A = 225\pi$.}
+  \item El área mide $64\pi$. \res{$r = 8$; $C = 16\pi$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 trabaje con sectores.}
+\begin{probs}
+  \item Halle el área y el arco de un sector de radio $10$ y ángulo $72^\circ$. \res{$\frac{72}{360} = \frac15$: área $20\pi$, arco $4\pi$.}
+  \item Halle el área y el arco de un sector de radio $12$ y ángulo $30^\circ$. \res{Área $12\pi$, arco $2\pi$.}
+  \item Halle el área y el perímetro de un semicírculo de radio $8$. \res{Área $32\pi$; perímetro $8\pi + 16$ (arco más diámetro).}
+  \item Un sector de radio $9$ tiene área $27\pi$. ¿Cuánto mide su ángulo? \res{$\frac{27\pi}{81\pi} = \frac13$: $120^\circ$.}
+\end{probs}
+\grupo{En los problemas 11 a 16 halle lo pedido, en $\pi$.}
+\begin{probs}
+  \item El área de un rectángulo de $10$ por $6$ con un semicírculo pegado por fuera sobre un lado de $6$. \res{$60 + 4.5\pi$.}
+  \item El área de un cuadrado de lado $10$ con un hueco circular de diámetro $4$. \res{$100 - 4\pi$.}
+  \item El área de un anillo de radios $9$ y $5$. \res{$81\pi - 25\pi = 56\pi$.}
+  \item El área de un triángulo rectángulo de catetos $6$ y $8$ con un semicírculo pegado por fuera sobre la hipotenusa. \res{Hipotenusa $10$, radio $5$: $24 + 12.5\pi$.}
+  \item El perímetro exterior de la figura del problema 11. \res{$10 + 10 + 6 + 3\pi = 26 + 3\pi$.}
+  \item Un anillo tiene área $33\pi$ y radio exterior $7$. ¿Cuál es el radio interior? \res{$49 - r^2 = 33$: $r = 4$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Un jardín circular tiene $14$~m de diámetro. ¿Cuánta cerca rodea el jardín y cuánto césped lo cubre? Use $\pi \approx 3.14$. \res{Cerca $14\pi \approx 43.96$~m; césped $49\pi \approx 153.86$~m$^2$.}
+  \item El minutero de un reloj mide $15$~cm. ¿Cuánto recorre su punta en una hora? ¿Y en $20$ minutos? \res{$30\pi \approx 94.2$~cm; $10\pi \approx 31.4$~cm.}
+  \item Una fuente circular de $2.5$~m de radio está rodeada por un sendero de $1.5$~m de ancho. ¿Qué área tiene el sendero? \res{$16\pi - 6.25\pi = 9.75\pi \approx 30.6$~m$^2$.}
+  \item ¿Qué trae más pizza: una de $40$~cm de diámetro o dos de $28$~cm? \res{La de $40$: $400\pi$ frente a $2 \cdot 196\pi = 392\pi$~cm$^2$.}
+  \item Un aspersor alcanza $5$~m y gira $240^\circ$. ¿Qué área riega? \res{$\frac{2}{3}\cdot 25\pi = \frac{50\pi}{3} \approx 52.3$~m$^2$.}
+  \item A un lote rectangular de $20$~m por $12$~m se le quita, en una esquina, un triángulo rectángulo de catetos $4$~m y $6$~m. ¿Qué área queda? \res{$240 - 12 = 228$~m$^2$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Si el radio de un círculo se triplica, su área queda multiplicada por
+    \abcd{$3$}{$6$}{$9$}{$27$}
+    \res{C. El área depende de $r^2$: $3^2 = 9$.}
+  \item Entre una circunferencia de radio $5$~cm y el borde de un cuadrado de lado $8$~cm, mide más
+    \abcd{la circunferencia}{el cuadrado}{ninguno: son iguales}{no se puede saber}
+    \res{B. $10\pi \approx 31.4 < 32$.}
+  \item El área de un tapete circular de $2$~m de diámetro, en m$^2$, es
+    \abcd{$4\pi$}{$2\pi$}{$\pi$}{$4$} \res{C. Radio $1$: $\pi \cdot 1^2 = \pi$.}
+  \item El área de un sector de $60^\circ$ en un círculo de radio $12$ es
+    \abcd{$24\pi$}{$4\pi$}{$144\pi$}{$12\pi$} \res{A. $\frac{1}{6}\cdot 144\pi = 24\pi$.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué $\frac{C}{d}$ da lo mismo en todos los círculos? \res{Todos los círculos son ampliaciones unos de otros: al ampliar, la circunferencia y el diámetro se multiplican por el mismo número y su cociente no cambia.}
+  \item Un cuadrado y un círculo tienen, los dos, $40$~cm de perímetro. ¿Cuál encierra más área? \res{El círculo: $r = \frac{20}{\pi}$ y $A = \frac{400}{\pi} \approx 127$~cm$^2$, frente a $100$ del cuadrado.}
+  \item Una cuerda rodea la Tierra por el ecuador, pegada al suelo. Se le añade $1$~m y se levanta pareja. ¿A qué altura
+    queda del suelo, aproximadamente? \res{$2\pi(R + x) = 2\pi R + 1$ da $x = \frac{1}{2\pi} \approx 0.16$~m: unos $16$~cm, sea cual sea el radio.}
+  \item Explique con un ejemplo por qué el área de un anillo no es $\pi(R - r)^2$. \res{Con $R = 2$ y $r = 1$: el anillo mide $4\pi - \pi = 3\pi$, pero $\pi(2 - 1)^2 = \pi$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Volumen y capacidad}
+\begin{entrada}
+\begin{repaso}
+  \item Áreas del rectángulo, el triángulo y el círculo (secciones 4.1 y 4.2).
+  \item Potencias al cubo: $5^3 = 125$ y $(2a)^3 = 8a^3$.
+  \item Pasar unidades de área: $1$~m$^2 = 10\,000$~cm$^2$ (sección 4.1).
+\end{repaso}
+\introduccion Una caja de jugo dice «$1$ litro» y mide apenas $6$~cm de fondo, $9.5$~cm de ancho y $17.5$~cm de alto. Se
+puede sostener con una mano. Un tanque de agua de los que van en las azoteas dice «$1\,000$ litros» y no cabe por la
+puerta. ¿Cómo se pasa de las medidas de un recipiente a los litros que le caben? ¿Y por qué mil cajas de jugo llenan un
+tanque que solo es unas diez veces más alto y más ancho? Esta sección trata del espacio que ocupan los cuerpos.
+\end{entrada}
+
+\enlaapp{Lección 4.3 de Matemáticas. En la app apilas capas de cubitos y vacías conos en cilindros; aquí están las fórmulas
+de todos los cuerpos, la piel que los envuelve y el paso entre unidades.}
+
+\tema{Cubitos y litros} El volumen se mide como el área, pero con cubos: un cubo de $1$~cm de arista es un
+\emph{centímetro cúbico}, $1$~cm$^3$.
+
+\begin{definicion}{Volumen y capacidad}
+El \textbf{volumen} de un cuerpo es la medida del espacio que ocupa: cuántos cubos unidad caben en él. Se mide en unidades
+cúbicas (cm$^3$, m$^3$). La \textbf{capacidad} de un recipiente es el volumen que puede contener, y se suele medir en
+litros:
+\[ 1 \text{ L} = 1\,000 \text{ cm}^3 = 1 \text{ dm}^3, \qquad 1 \text{ mL} = 1 \text{ cm}^3, \qquad 1 \text{ m}^3 = 1\,000 \text{ L}. \]
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=4mm,y=4mm]
+  \foreach \z in {0,1,2}{%
+    \begin{scope}[shift={(0,\z*1.05)}]
+      \fill[zambar!16] (0,0) rectangle (4,1);
+      \fill[zambar!32] (0,1) -- (1.2,1.8) -- (5.2,1.8) -- (4,1) -- cycle;
+      \fill[zambar!24] (4,0) -- (5.2,.8) -- (5.2,1.8) -- (4,1) -- cycle;
+      \draw[zambar,line width=.4pt,step=1] (0,0) grid (4,1);
+      \draw[zambar,line width=.5pt] (0,1) -- (1.2,1.8) -- (5.2,1.8) -- (4,1) (4,0) -- (5.2,.8) -- (5.2,1.8);
+      \foreach \x in {1,2,3}{\draw[zambar!70,line width=.3pt] (\x,1) -- (\x+1.2,1.8);}
+      \draw[zambar!70,line width=.3pt] (.6,1.4) -- (4.6,1.4) -- (4.6,.4);
+    \end{scope}}
+  \node[font=\zsf\tiny,text=ztinta] at (2,-.6) {$4$};
+  \node[font=\zsf\tiny,text=ztinta] at (5.2,-.1) {$2$};
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (5.5,2.5) {$3$ capas};
+\end{tikzpicture}}{Cada capa tiene $4 \cdot 2 = 8$ cubitos, el área de la base. Tres capas: $8 \cdot 3 = 24$ cubitos.}
+
+\begin{ejemplo}{La caja de jugo}
+Compruebe que en la caja de la introducción, de $6$~cm por $9.5$~cm por $17.5$~cm, cabe un litro.
+
+\solucion El fondo de la caja tiene $6 \cdot 9.5 = 57$~cm$^2$: en él caben $57$ cubitos de un centímetro, una capa. Hay
+$17.5$ capas de alto:
+\[ V = 57 \cdot 17.5 = 997.5 \text{ cm}^3 \approx 1\,000 \text{ cm}^3 = 1 \text{ L}. \]
+Los $2.5$~cm$^3$ que faltan se compensan con lo que la caja se infla al llenarse. \fin
+\end{ejemplo}
+
+\tema{Por capas: prismas y cilindros} Un prisma es un cuerpo con dos caras iguales y paralelas, las bases, unidas por caras
+rectangulares; si las bases son círculos, es un cilindro. En los dos, el cuerpo es la base repetida capa tras capa hasta la
+altura (figura 4.3.1).
+
+\begin{propiedad}{Volumen de prismas y cilindros}
+Un prisma o un cilindro con área de la base $A_b$ y altura $h$ tiene volumen
+\begin{equation}
+  V = A_b \cdot h .
+\end{equation}
+En particular, una caja de medidas $a$, $b$, $c$ tiene $V = abc$, un cubo de arista $\ell$ tiene $V = \ell^3$, y un
+cilindro de radio $r$ y altura $h$ tiene $V = \pi r^2 h$.
+\end{propiedad}
+
+\begin{ejemplo}{Una carpa}
+Una carpa tiene forma de prisma triangular: el frente es un triángulo de $2$~m de base y $1.5$~m de alto, y la carpa mide
+$3$~m de fondo. ¿Cuánto aire encierra?
+
+\solucion La base del prisma es el triángulo del frente (no el piso): $A_b = \frac{2 \cdot 1.5}{2} = 1.5$~m$^2$. Por (1),
+\[ V = 1.5 \cdot 3 = 4.5 \text{ m}^3 . \]
+La «altura» del prisma es la distancia entre sus dos bases, aquí los $3$~m de fondo, aunque la carpa esté acostada. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una lata}
+Una lata cilíndrica tiene $4$~cm de radio y $10$~cm de alto. ¿Cuántos mililitros le caben?
+
+\solucion La base es un círculo: $A_b = \pi \cdot 4^2 = 16\pi$~cm$^2$. Entonces
+$V = 16\pi \cdot 10 = 160\pi \approx 502.4$~cm$^3$. Como $1$~cm$^3 = 1$~mL, le caben unos $502$~mL: medio litro. \fin
+\end{ejemplo}
+
+\tema{La tercera parte: pirámides y conos} Una pirámide se angosta hasta un punto; un cono, también. Ocupan menos que el
+prisma o el cilindro que los contiene: exactamente la tercera parte, como se comprueba llenando un cono de agua y vaciándolo
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!10] (0,0) rectangle (20,26);
+  \fill[zazul!25] (0,0) -- (10,26) -- (20,0) -- cycle;
+  \fill[zazul!35] (10,0) ellipse (10 and 2.6);
+  \draw[zazul,line width=.5pt] (0,0) -- (0,26) (20,0) -- (20,26);
+  \draw[zazul,line width=.5pt] (10,26) ellipse (10 and 2.6);
+  \draw[zazul,line width=.5pt] (0,0) arc (180:360:10 and 2.6);
+  \draw[zazul,line width=.4pt,dashed] (0,0) arc (180:0:10 and 2.6);
+  \draw[zcoral,line width=.8pt] (0,0) -- (10,26) -- (20,0);
+  \draw[zcoral,line width=.4pt,dashed] (0,8.67) -- (20,8.67);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (20.5,4.3) {$\tfrac13$};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (20.5,18) {cilindro};
+  \node[font=\zsf\tiny,text=zcoral,anchor=north] at (10,-3) {cono};
+\end{tikzpicture}}{El cono cabe dentro del cilindro de igual base y altura y ocupa la tercera parte: lleno de agua y vaciado en
+el cilindro, lo llena hasta un tercio.}%
+en el cilindro de igual base y altura (figura 4.3.2). Con la esfera pasa algo parecido: la esfera que cabe justa en un
+cilindro ocupa dos tercios de él.
+
+\begin{propiedad}{Pirámides, conos y esferas}
+Una pirámide o un cono con área de la base $A_b$ y altura $h$ tienen
+\[ V = \frac{1}{3}\,A_b \cdot h ; \qquad \text{el cono de radio } r:\ V = \frac{1}{3}\pi r^2 h . \]
+Una esfera de radio $r$ tiene $V = \frac{4}{3}\pi r^3$, que son los $\frac{2}{3}$ del cilindro de radio $r$ y altura $2r$.
+\end{propiedad}
+
+\begin{ejemplo}{Un cono de helado}
+Un barquillo cónico tiene $2.5$~cm de radio y $12$~cm de altura. ¿Cuánto helado cabe adentro, a ras?
+
+\solucion
+\[ V = \frac{1}{3}\,\pi (2.5)^2 (12) = \frac{1}{3}\cdot 6.25 \cdot 12\,\pi = 25\pi \approx 78.5 \text{ cm}^3 . \]
+Un cilindro de las mismas medidas guardaría $75\pi$, el triple. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El aire de un balón}
+Un balón de fútbol tiene unos $11$~cm de radio. ¿Cuántos litros de aire guarda, aproximadamente?
+
+\solucion
+\[ V = \frac{4}{3}\pi \cdot 11^3 = \frac{4}{3}\cdot 1\,331\,\pi \approx 1\,774.7 \cdot 3.14 \approx 5\,572 \text{ cm}^3 . \]
+Son unos $5.6$ litros. El radio va \emph{al cubo}: un balón con el doble de radio guardaría ocho veces más aire. \fin
+\end{ejemplo}
+
+\tema{La piel de un cuerpo} Para forrar un cuerpo, pintarlo o fabricarlo con lámina no importa su volumen sino su
+superficie, que se calcula desarmándolo en sus caras (figura 4.3.3).
+
+\figmargen{\begin{tikzpicture}[x=1.3mm,y=1.3mm]
+  \tikzset{cara/.style={fill=zverde!18,draw=zverde,line width=.45pt}}
+  \draw[cara] (10,0) rectangle (25,5);
+  \draw[cara] (10,5) rectangle (25,15);
+  \draw[cara] (10,15) rectangle (25,20);
+  \draw[cara] (10,20) rectangle (25,30);
+  \draw[cara] (5,5) rectangle (10,15);
+  \draw[cara] (25,5) rectangle (30,15);
+  \node[font=\zsf\tiny,text=ztinta] at (17.5,10) {$30 \times 20$};
+  \node[font=\zsf\tiny,text=ztinta] at (17.5,25) {$30 \times 20$};
+  \node[font=\zsf\tiny,text=ztinta] at (17.5,2.5) {$30 \times 10$};
+  \node[font=\zsf\tiny,text=ztinta] at (17.5,17.5) {$30 \times 10$};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90] at (7.5,10) {$20 \times 10$};
+  \node[font=\zsf\tiny,text=ztinta,rotate=90] at (27.5,10) {$20 \times 10$};
+\end{tikzpicture}}{La caja del ejemplo 6 desarmada: seis caras, iguales de dos en dos (dibujo sin escala).}
+
+\begin{definicion}{Área superficial}
+El \textbf{área superficial} (o área total) de un cuerpo es la suma de las áreas de todas sus caras. Para una caja de
+medidas $a$, $b$, $c$ es $2(ab + bc + ac)$; para un cubo de arista $\ell$, $6\ell^2$; para un cilindro cerrado de radio $r$ y
+altura $h$, $2\pi r^2 + 2\pi r h$ (las dos tapas más el costado, que desenrollado es un rectángulo de base $2\pi r$ y altura
+$h$).
+\end{definicion}
+
+\begin{ejemplo}{Forrar una caja y etiquetar una lata}
+(a) ¿Cuánto papel se necesita para forrar una caja de regalo de $30$~cm por $20$~cm por $10$~cm? (b) ¿Cuánto papel lleva la
+etiqueta que cubre el costado de la lata del ejemplo 3? ¿Y la lámina de toda la lata?
+
+\solucion (a) Las caras van de dos en dos: $2(30 \cdot 20 + 20 \cdot 10 + 30 \cdot 10) = 2(600 + 200 + 300) = 2\,200$~cm$^2$.
+(b) El costado desenrollado mide $2\pi \cdot 4 = 8\pi$ de largo y $10$ de alto: $80\pi \approx 251.2$~cm$^2$ de etiqueta. Con
+las dos tapas, $2 \cdot 16\pi = 32\pi$, la lámina es $112\pi \approx 351.7$~cm$^2$. \fin
+\end{ejemplo}
+
+\tema{Pasar unidades de volumen} Así como $1$~m$^2$ son $100^2$~cm$^2$, un metro cúbico es un cubo de $100$~cm de arista:
+guarda $100^3$ centímetros cúbicos. El cambio de unidad va al cubo.
+
+\begin{propiedad}{Unidades de volumen y escala}
+$1$~m$^3 = 100^3$~cm$^3 = 1\,000\,000$~cm$^3 = 1\,000$~L. Y si todas las longitudes de un cuerpo se multiplican por $k$, su
+área superficial queda multiplicada por $k^2$ y su volumen por $k^3$.
+\end{propiedad}
+
+Esto responde la pregunta de la introducción: un tanque unas diez veces más ancho, más hondo y más alto que la caja de jugo
+guarda unas $10^3 = 1\,000$ veces más.
+
+\begin{ejemplo}{Llenar un tanque}
+Un tanque mide por dentro $1.2$~m de largo, $0.8$~m de ancho y $0.5$~m de alto. ¿Cuántos litros le caben? ¿Cuánto tarda en
+llenarse con una llave que echa $12$~L por minuto?
+
+\solucion $V = 1.2 \cdot 0.8 \cdot 0.5 = 0.48$~m$^3$, y como $1$~m$^3 = 1\,000$~L, son $480$~L. La llave tarda
+$480 \div 12 = 40$ minutos. Conviene calcular en metros cúbicos y pasar a litros solo al final. \fin
+\end{ejemplo}
+
+\tema{Hasta dónde sube el agua} En un recipiente de paredes rectas, el agua forma una caja cuya base es el fondo. Su altura
+es el volumen repartido sobre el fondo: $h = \frac{V}{A_b}$, que es la fórmula (1) despejada.
+
+\begin{ejemplo}{El agua que sube}
+(a) Se echan $90$~L de agua en un tanque de fondo rectangular de $60$~cm por $50$~cm. ¿Hasta qué altura llega? (b) En un
+recipiente de fondo $20$~cm por $15$~cm se sumerge una piedra y el agua sube $2$~cm. ¿Qué volumen tiene la piedra?
+
+\solucion (a) $90$~L $= 90\,000$~cm$^3$ y el fondo tiene $60 \cdot 50 = 3\,000$~cm$^2$:
+$h = 90\,000 \div 3\,000 = 30$~cm. (b) El agua que sube forma una capa de $20 \cdot 15 \cdot 2 = 600$~cm$^3$, y ese es
+justo el espacio que ocupa la piedra. Así se mide el volumen de un objeto irregular. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo calcular una capacidad}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique el cuerpo: ¿prisma o cilindro (base por altura), pirámide o cono (un tercio), esfera?
+  \item Ponga todas las medidas en la misma unidad: todo en cm o todo en m.
+  \item Calcule el área de la base y multiplíquela por la altura; divida entre $3$ si el cuerpo termina en punta.
+  \item Pase a litros al final: si está en cm$^3$, divida entre $1\,000$; si está en m$^3$, multiplique por $1\,000$.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Volumen y área superficial no van de la mano: una caja de $1 \times 1 \times 8$ y un cubo de $2 \times 2 \times 2$
+    tienen los dos volumen $8$, pero pieles de $34$ y $24$.
+  \item Al duplicar las tres medidas de una caja, el volumen se multiplica por $2 \cdot 2 \cdot 2 = 8$, no por $2$. Si
+    solo se duplica la altura, el volumen sí se duplica.
+  \item Los tanques y piscinas se miden «por dentro». Si un problema da el grosor de las paredes, hay que restarlo de cada
+    lado antes de calcular la capacidad.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Un recipiente cúbico de $20$~cm de arista se llena de agua. ¿Cuántos litros contiene?
+\par\vspace{2mm}
+\opc{A}{$80$}\quad\opc{B}{$0.8$}\quad\opc{C}{$2.4$}\quad\opc{D}{$8$}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{D es la correcta.} $20^3 = 8\,000$~cm$^3$, y $8\,000 \div 1\,000 = 8$~L.}
+\trampa{zcoral}{\textbf{A} divide entre $100$, como si un litro tuviera $100$~cm$^3$.}
+\trampa{zcoral}{\textbf{B} divide entre $10\,000$, el paso de los centímetros cuadrados a metros cuadrados.}
+\trampa{zcoral}{\textbf{C} calcula la piel del cubo, $6 \cdot 20^2 = 2\,400$~cm$^2$, que no es un volumen.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 halle el volumen (en $\pi$ cuando aparezca).}
+\begin{probs}
+  \item Un cubo de $5$~cm de arista. \res{$125$~cm$^3$.}
+  \item Una caja de $8$ por $4$ por $3$. \res{$96$.}
+  \item Un cilindro de radio $5$ y altura $6$. \res{$150\pi$.}
+  \item Un cono de radio $6$ y altura $5$. \res{$\frac13 \cdot 36 \cdot 5\,\pi = 60\pi$.}
+  \item Una pirámide de base rectangular de $10$ por $6$ y altura $9$. \res{$\frac13 \cdot 60 \cdot 9 = 180$.}
+  \item Una esfera de radio $6$. \res{$\frac43 \cdot 216\,\pi = 288\pi$.}
+\end{probs}
+\grupo{En los problemas 7 a 10 halle el área superficial.}
+\begin{probs}
+  \item Un cubo de $6$~cm de arista. \res{$216$~cm$^2$.}
+  \item Una caja de $10$ por $6$ por $4$. \res{$2(60 + 40 + 24) = 248$.}
+  \item Un cilindro cerrado de radio $3$ y altura $7$. \res{$18\pi + 42\pi = 60\pi$.}
+  \item Un cubo tiene área superficial de $150$~cm$^2$. Halle su arista y su volumen. \res{Arista $5$~cm; volumen $125$~cm$^3$.}
+\end{probs}
+\grupo{En los problemas 11 a 16 exprese en la unidad indicada.}
+\begin{probs}
+  \item $3.5$~L en cm$^3$. \res{$3\,500$~cm$^3$.}
+  \item $0.75$~m$^3$ en litros. \res{$750$~L.}
+  \item $4\,500$~cm$^3$ en litros. \res{$4.5$~L.}
+  \item $2.4$~m$^3$ en cm$^3$. \res{$2\,400\,000$~cm$^3$.}
+  \item $15\,000$~L en m$^3$. \res{$15$~m$^3$.}
+  \item $350$~mL en litros. \res{$0.35$~L.}
+\end{probs}
+\grupo{En los problemas 17 a 20 halle la medida que falta.}
+\begin{probs}
+  \item Una caja de fondo $25$~cm por $20$~cm contiene $6$~L. ¿Qué altura tiene el líquido? \res{$6\,000 \div 500 = 12$~cm.}
+  \item Un cilindro de radio $5$ tiene volumen $200\pi$. ¿Cuál es su altura? \res{$200\pi \div 25\pi = 8$.}
+  \item Un cubo tiene volumen $343$~cm$^3$. ¿Cuánto mide su arista? \res{$7$~cm.}
+  \item Un cono de altura $6$ tiene volumen $50\pi$. ¿Cuál es su radio? \res{$\frac13 r^2 \cdot 6 = 2r^2 = 50$: $r = 5$.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Una piscina mide $8$~m por $4$~m y tiene $1.5$~m de profundidad pareja. ¿Cuántos litros le caben? ¿Cuánto tarda
+    en llenarse con una bomba de $400$~L por minuto? \res{$48$~m$^3 = 48\,000$~L; $120$ minutos (dos horas).}
+  \item Un tanque cilíndrico tiene $0.5$~m de radio y $1.2$~m de alto. ¿Cuántos litros le caben, aproximadamente? \res{$0.3\pi \approx 0.942$~m$^3$: unos $942$~L.}
+  \item Al sumergir una piedra en un acuario de fondo $40$~cm por $25$~cm, el agua sube $1.5$~cm. ¿Cuál es el volumen de la piedra? \res{$40 \cdot 25 \cdot 1.5 = 1\,500$~cm$^3$.}
+  \item ¿Cuántos cubos de $10$~cm de arista caben en una caja de $60$~cm por $40$~cm por $30$~cm? \res{$6 \cdot 4 \cdot 3 = 72$.}
+  \item Un helado es un cono de radio $3$~cm y altura $9$~cm, lleno, con media esfera de radio $3$~cm encima. ¿Cuánto helado tiene? \res{Cono $27\pi$ y media esfera $18\pi$: $45\pi \approx 141.3$~cm$^3$.}
+  \item Una losa de concreto mide $5$~m por $4$~m y tiene $10$~cm de espesor. ¿Cuántos metros cúbicos de concreto lleva? Si el metro cúbico cuesta $\$350\,000$, ¿cuánto cuesta? \res{$5 \cdot 4 \cdot 0.1 = 2$~m$^3$; $\$700\,000$.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Si las tres medidas de una caja se triplican, su volumen queda multiplicado por
+    \abcd{$3$}{$9$}{$27$}{$6$}
+    \res{C. $3 \cdot 3 \cdot 3 = 27$.}
+  \item Un cono y un cilindro tienen la misma base y la misma altura. Si el cilindro tiene $600$~cm$^3$, el cono tiene
+    \abcd{$1\,800$~cm$^3$}{$300$~cm$^3$}{$200$~cm$^3$}{$600$~cm$^3$} \res{C. La tercera parte.}
+  \item Un tanque de $2$~m por $1$~m de base y $1$~m de alto está lleno hasta la mitad. Contiene
+    \abcd{$1\,000$~L}{$2\,000$~L}{$100$~L}{$10\,000$~L} \res{A. $2$~m$^3$ lleno, $1$~m$^3$ a la mitad: $1\,000$~L.}
+  \item Una lata cilíndrica tiene $3$~cm de radio y $10$~cm de alto. Su capacidad, aproximadamente, es
+    \abcd{$94.2$~mL}{$282.6$~mL}{$188.4$~mL}{$900$~mL} \res{B. $90\pi \approx 282.6$~cm$^3$. (A es el cono; C, el costado.)}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Pueden dos cajas tener el mismo volumen y distinta área superficial? Dé un ejemplo. \res{Sí: $1 \times 1 \times 8$ y $2 \times 2 \times 2$ tienen volumen $8$ y pieles $34$ y $24$.}
+  \item Explique por qué $1$~m$^3$ son $1\,000$~L y no $10$ ni $100$. \res{Un litro es un cubo de $10$~cm de arista; en un metro caben $10$ a lo largo, $10$ a lo ancho y $10$ a lo alto: $10^3 = 1\,000$.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Halle el perímetro y el área de un rectángulo de $15$~cm por $4$~cm. \resp{$P = 38$~cm, $A = 60$~cm$^2$.}
+  \item Un triángulo tiene base $14$ y área $63$. ¿Cuál es su altura? \resp{$9$.}
+  \item Halle el área de un trapecio de bases $9$ y $5$ y altura $6$. \resp{$7 \cdot 6 = 42$.}
+  \item Exprese $0.6$~m$^2$ en cm$^2$. \resp{$6\,000$~cm$^2$.}
+  \item Halle la circunferencia y el área de un círculo de $16$ de diámetro, en $\pi$. \resp{$C = 16\pi$, $A = 64\pi$.}
+  \item Halle el área y el arco de un sector de $45^\circ$ y radio $8$. \resp{Área $8\pi$, arco $2\pi$.}
+  \item En un cuadrado de lado $6$ se dibuja el círculo más grande que cabe. ¿Qué área del cuadrado queda fuera del círculo? \resp{$36 - 9\pi \approx 7.74$.}
+  \item Halle el área de un anillo de radios $8$ y $6$. \resp{$64\pi - 36\pi = 28\pi$.}
+  \item Una caja mide $12$ por $5$ por $4$. Halle su volumen y su área superficial. \resp{$V = 240$; piel $2(60 + 20 + 48) = 256$.}
+  \item ¿Cuántos centímetros cúbicos le caben a un cilindro de radio $2$~cm y altura $15$~cm? \resp{$60\pi \approx 188.4$~cm$^3$.}
+  \item Un cilindro tiene $90$~cm$^3$. ¿Cuánto tiene el cono de igual base y altura? \resp{$30$~cm$^3$.}
+  \item Exprese $2.5$~m$^3$ en litros. \resp{$2\,500$~L.}
+  \item Si los lados de un cuadrado se multiplican por $5$, ¿por cuánto se multiplica su área? \resp{Por $25$.}
+  \item Un tanque tiene fondo de $1.5$~m por $1$~m. Se le echan $900$~L. ¿Hasta qué altura sube el agua? \resp{$0.9 \div 1.5 = 0.6$~m.}
+  \item Halle el volumen de una esfera de radio $3$~cm. \resp{$36\pi \approx 113$~cm$^3$.}
+  \item ¿Cuántas baldosas de $20$~cm de lado cubren un piso de $3$~m por $2.4$~m? \resp{$15 \cdot 12 = 180$.}
+\end{probs}
+\end{problemas}
