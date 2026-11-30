@@ -27,15 +27,16 @@ test('se aplica a los 16 mundos de Razonamiento lógico, no a la lectura ni a ot
   const lec = fs.readFileSync(path.join(ROOT, 'js/courses/preuda-lectura.js'), 'utf8');
   for (const m of new Set([...lec.matchAll(/'(pu-[a-z]{2}-)\d/g)].map(x => x[1]))) assert.ok(!B.aplica(m + '1'), m);
   assert.ok(!B.aplica('alg-0a') && !B.aplica(undefined));
+  assert.match(fs.readFileSync(path.join(ROOT, 'js/boceto.js'), 'utf8'), /\.xlab'\)/, 'las ilustraciones realistas (XLAB) no se tocan');
 });
 
-test('también en Matemáticas del Preicfes, y no en sus otros componentes', () => {
+test('también en Matemáticas y Ciencias del Preicfes, y no en sus otros componentes', () => {
   const B = get(loadScripts(['js/boceto.js']), 'BOCETO');
   const ids = f => [...fs.readFileSync(path.join(ROOT, 'js/courses', f), 'utf8').matchAll(/'(icf-[a-z]{2}-[a-z0-9-]+)'/g)].map(m => m[1]);
-  const ma = fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^preicfes-ma-/.test(f)).flatMap(ids);
+  const ma = fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^preicfes-(ma|cn)-/.test(f)).flatMap(ids);
   assert.ok(ma.length > 20);
   for (const id of ma) assert.ok(B.aplica(id), id);
-  const otros = fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^preicfes-(le|lc|cn|ci|so|sc|in|en)-/.test(f)).flatMap(ids);
+  const otros = fs.readdirSync(path.join(ROOT, 'js/courses')).filter(f => /^preicfes-(lc|sc|en)-/.test(f)).flatMap(ids);
   assert.ok(otros.length > 20);
   for (const id of otros) assert.ok(!B.aplica(id), id);
 });

@@ -54,3 +54,10 @@ componentes del Preicfes no cambian (la prueba lo comprueba con los ids de cada 
 escena `dibujo`, así que el encuadre también les sirve. En el plano cartesiano las rejillas onduladas se veían descuidadas:
 las líneas finas de apoyo (grosor ≤ 1.3: rejillas, ejes delgados, cotas) van casi rectas (`roughness` 0.5, `bowing` 0.25).
 Revisado en `icf-ma-forma-1`, `-espacio-1`, `-curvas-1`, `-curvas-2`, `-datos-1` y un ejercicio de `-forma-2`, en los tres tamaños.
+
+## Cuarta parte: Ciencias del Preicfes
+
+`BOCETO.prefijos` suma `icf-cn-` (sus 14 mundos). Las ilustraciones realistas de `XLAB` (`<g class="xlab">`, las «fotos» de
+«Desde cero» que el usuario prefiere) no se tocan aunque lleven piezas `XPK` dentro. El rayado de las zonas teñidas va casi
+sin temblor (`roughness` 0.5) para que no se salga de la figura (se veía en las barras de energía). Revisado en
+`icf-cn-energia-1`, `-ondas-1`, `-celula-1`, `-celula-2` y `-electrico-1` en los tres tamaños.

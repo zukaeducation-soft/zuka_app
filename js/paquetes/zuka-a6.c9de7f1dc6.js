@@ -2083,7 +2083,7 @@ if (typeof startLesson === 'function') {
 //#archivo js/boceto.js
 // Boceto: las figuras de las lecciones de matemáticas dibujadas como a mano, con Rough.js (js/vendor/rough.min.js), y del tamaño
 // que merecen. Pedido el 2026-11-30 (spec 2026-11-30-boceto-geometria): primero en Geometría y, al gustar, en todo el componente
-// Razonamiento lógico del Preuniversitario y en Matemáticas del Preicfes. BOCETO.on = false vuelve al trazo liso; BOCETO.encuadra = false, al tamaño de antes.
+// Razonamiento lógico del Preuniversitario y en Matemáticas y Ciencias del Preicfes. BOCETO.on = false vuelve al trazo liso; BOCETO.encuadra = false, al tamaño de antes.
 // No cambia ningún juego ni escena: mira los SVG `.xd` de una lección de BOCETO.prefijos y, cada vez que se redibujan,
 //  · encuadre (solo en las explicaciones que corren solas): si la figura, sumando todos sus momentos, ocupa poco del lienzo,
 //    el viewBox pasa a ser el de la figura, quieto de principio a fin. Los ejercicios no: su espacio vacío es para arrastrar.
@@ -2096,7 +2096,7 @@ const BOCETO = (() => {
     // Razonamiento lógico del Preuniversitario: sus 16 mundos (la lectura no dibuja figuras).
     prefijos: ['pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-',
       'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-',
-      'icf-ma-'],   // y Matemáticas del Preicfes (pedido del 2026-11-30)
+      'icf-ma-', 'icf-cn-'],   // y Matemáticas y Ciencias del Preicfes (pedidos del 2026-11-30)
     aplica: id => typeof id === 'string' && B.prefijos.some(p => id.startsWith(p)),
     // Opciones de Rough para una pieza: poca aspereza (que no se vea infantil) y vértices exactos (las rectas se encuentran).
     // `z` es el acercamiento del lienzo: el trazo se adelgaza en la misma medida para que en pantalla mida lo de siempre.
@@ -2179,7 +2179,7 @@ const BOCETO = (() => {
     if (!B.on) return;
     const rc = rough.svg(svg), cuenta = {};
     svg.querySelectorAll(PIEZAS).forEach(el => {
-      if (el.closest('.xp-tok, [data-liso]') || el.classList.contains('xp-halo')) return;
+      if (el.closest('.xp-tok, [data-liso], .xlab') || el.classList.contains('xp-halo')) return;   // .xlab: ilustraciones realistas
       if (el.tagName === 'circle' && el.classList.contains('xf') && num(el, 'r') < 7) return;   // puntos: nítidos
       const cs = getComputedStyle(el);
       if (cs.display === 'none' || cs.visibility === 'hidden') return;
@@ -2189,9 +2189,10 @@ const BOCETO = (() => {
       const grosor = parseFloat(cs.strokeWidth) || 1.6, rayas = cs.strokeDasharray !== 'none' ? cs.strokeDasharray.split(/[ ,]+/).map(parseFloat) : null;
       const o = B.opciones(grosor, B.semilla(`${clave}#${k}`), rayas, s), g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.setAttribute('data-rb', ''); g.setAttribute('aria-hidden', 'true'); g.style.pointerEvents = 'none';
-      // Rayado a mano sobre las zonas teñidas (no sobre las de fondo de tarjeta), en el color del borde.
+      // Rayado a mano sobre las zonas teñidas (no sobre las de fondo de tarjeta), en el color del borde; casi sin temblor, para
+      // que no se salga de la figura.
       if (relleno && /\/ 0?\.\d+\)$|rgba\(/.test(relleno) && el.tagName !== 'line') {
-        const r = forma(rc, el, { ...o, stroke: 'none', fill: trazo, fillStyle: 'hachure', hachureGap: 6 / s, hachureAngle: -41, fillWeight: 0.9 / s });
+        const r = forma(rc, el, { ...o, roughness: Math.min(o.roughness, 0.5), bowing: 0.3, stroke: 'none', fill: trazo, fillStyle: 'hachure', hachureGap: 6 / s, hachureAngle: -41, fillWeight: 0.9 / s });
         r.setAttribute('opacity', '0.45'); g.appendChild(r);
       }
       g.appendChild(forma(rc, el, { ...o, stroke: trazo, fill: undefined }));
