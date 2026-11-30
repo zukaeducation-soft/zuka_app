@@ -919,3 +919,19 @@
 .lab-svg .lab-boton-t { fill: var(--c-on); font-weight: 600; }
 .lab-svg .lab-volumen, .lab-svg .lab-kelvin, .lab-svg .lab-presion { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lab-svg .lab-presion { font-size: 18px; }
+
+/* empujar y rozar */
+.lab-suelo { stroke: var(--mute); stroke-width: 1; }
+.lab-suelo-hielo { fill: color-mix(in srgb, var(--c) 26%, var(--card)); }
+.lab-suelo-madera { fill: color-mix(in srgb, var(--gold) 55%, var(--card)); }
+.lab-suelo-arena { fill: color-mix(in srgb, var(--gold) 22%, var(--card)); }
+.lab-surcos { fill: none; stroke: var(--ink); stroke-width: 1.2; opacity: .35; }
+.lab-bulto { fill: var(--card); stroke: var(--ink); stroke-width: 1.6; }
+.lab-empuje-f { fill: var(--c-ink); stroke: var(--c-ink); stroke-width: 4; stroke-linejoin: round; }
+.lab-perilla { fill: var(--c); stroke: var(--ink); stroke-width: 1.4; }
+.lab-empuje.fijo .lab-perilla { display: none; }
+.lab-roce-f { fill: var(--gold); stroke: var(--gold); stroke-width: 4; stroke-linejoin: round; }
+.lab-empujar { cursor: pointer; }
+.lab-svg .lab-velocidad { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-kg, .lab-svg .lab-fuerza { font-weight: 600; }
+.lab-svg .lab-roce-t { fill: var(--gold-ink); font-weight: 600; }

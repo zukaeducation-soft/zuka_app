@@ -6,9 +6,31 @@ const PI_LABS = (() => {
   const disol = (q, params, explain, hint) => ICF.x('lab-disolucion', q, params, explain, hint);
   const sal = { s: 'sal', m: 10, w: 100, T: 20 }, nitrato = { s: 'nitrato', m: 10, w: 100, T: 20 };
   const gas = (q, params, explain, hint) => ICF.x('lab-piston', q, params, explain, hint);
+  const empuje = (q, params, explain, hint) => ICF.x('lab-empuje', q, params, explain, hint);
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
+  const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
   return [{
+    world: 'icf-cn-movimiento', id: 'icf-lab-empuje', lab: true, title: 'Empujar y rozar', resumen: 'Cuatro misiones: fuerza neta, roce y aceleración.',
+    ex: [
+      empuje('La caja **ya se está moviendo**. Cambiando **solo el empuje**, ensaya uno **menor** que el roce, uno **igual** y uno **mayor**.',
+        { meta: 'v', usa: ['F', 'm'], ini: { ...quieta, F: 0, v0: 6 }, frase: 'Si el empuje sobre una caja en movimiento es igual al roce, la caja', ops: ['se va frenando', 'sigue a la misma velocidad', 'va cada vez más rápido'], va: 1 },
+        'Con el empuje igual al roce la fuerza neta es cero: la caja no cambia su movimiento y sigue a 6 m/s. Con menos empuje que roce se frena; con más, acelera.',
+        'Empuja una vez para ver cuánto frena el piso. Después prueba un empuje por debajo de ese número, otro justo en él y otro por encima, y compara las velocidades.'),
+      empuje('Cambiando **solo el empuje**, ensaya **3 empujes** que muevan la caja; en dos de ellos la **fuerza neta** (empuje menos roce) debe ser **el doble** una de la otra.',
+        { meta: 'F', usa: ['F'], ini: quieta, frase: 'Con la misma caja y el mismo piso, si la fuerza neta se duplica, la aceleración', ops: ['no cambia', 'se duplica', 'crece, pero menos del doble'], va: 1 },
+        'La aceleración sigue a la fuerza neta, no al empuje: si la neta pasa de 20 a 40 N, la aceleración pasa de 1 a 2 m/s². Duplicar el empuje no da lo mismo, porque el roce se resta.',
+        'Con un empuje grande mira cuánto frena el piso cuando la caja se mueve. Escoge los empujes restando ese roce y compara la última columna.'),
+      empuje('¿Importa la **masa**? Ensaya las **3 cajas** cambiando **solo la caja**, con un empuje que **mueva** a las tres.',
+        { meta: 'm', usa: ['F', 'm', 's'], ini: quieta, frase: 'Con el mismo empuje y el mismo piso, si la caja tiene más masa, la aceleración es', ops: ['mayor', 'la misma', 'menor'], va: 2 },
+        'Con más masa la aceleración es menor por dos razones: la fuerza neta se reparte en más masa y, además, el piso frena más a una caja pesada.',
+        'Escoge un empuje capaz de mover también la caja más pesada y no lo toques: cambia solo la caja y empuja cada vez.'),
+      empuje('La caja de **40 kg** está quieta sobre **hielo**. Encuentra el empuje que la hace ganar exactamente **2 m/s en cada segundo**. Cuenta tu **último ensayo**.',
+        { meta: 'acel', usa: ['F', 'm'], ini: { F: 20, m: 40, s: 'hielo', v0: 0 }, a: 2 },
+        'Ganar 2 m/s cada segundo con 40 kg pide 40 × 2 = 80 N de fuerza neta. El hielo se lleva 20 N, así que hay que empujar con 100 N.',
+        'Empuja lo suficiente para que se mueva y mira cuánto frena el hielo. Halla la fuerza neta que pide esa masa y recuerda que el piso se lleva una parte.'),
+    ],
+  }, {
     world: 'icf-cn-indaga', id: 'icf-lab-pendulo', lab: true, title: 'El péndulo', resumen: 'Cuatro misiones: ensaya, anota y concluye.',
     ex: [
       mision('¿La **masa** cambia lo que tarda un péndulo en ir y volver? Ensaya **3 pesas distintas** cambiando **solo la pesa** y completa la conclusión.',

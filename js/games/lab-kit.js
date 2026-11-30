@@ -76,6 +76,8 @@ const LAB = (() => {
     svg.onpointercancel = ev => deja(ev, true);
     svg.onkeydown = ev => {
       if (ui.locked) return;
+      // Dejar hundida Enter o la barra no repite la acción de un botón (llenaría el cuaderno); las flechas sí se repiten.
+      if (ev.repeat && (ev.key === 'Enter' || ev.key === ' ')) return ev.preventDefault();
       const [a, el] = cual(ev.target);
       if (a?.tecla?.(ev.key, el)) { ev.preventDefault(); ev.stopPropagation(); }
     };

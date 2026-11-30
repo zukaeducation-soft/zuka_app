@@ -1,13 +1,13 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
   const espera = ms => new Promise(r => setTimeout(r, ms));
   const $ = s => document.querySelector(s);
   const tecla = (el, key) => el.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
-  // Lleva un deslizador (regla, nivel, termómetro) hasta `v` con las flechas.
+  // Lleva un deslizador (regla, nivel, termómetro, flecha) hasta `v` con las flechas.
   const lleva = (sel, v, mas, menos) => {
     const el = $(sel);
     for (let i = 0; el && i < 40 && +el.getAttribute('aria-valuenow') !== v; i++) tecla(el, +el.getAttribute('aria-valuenow') < v ? mas : menos);
@@ -19,6 +19,17 @@ window.__lab = (() => {
     if (filas() === antes) tecla($(sel), 'Enter');
   };
   const LABS = {
+    empuje: {
+      mundo: 'icf-cn-movimiento', modelo: () => EMPUJE,
+      async ensayo(e) {
+        $(`.lab-fichas-m [data-m="${e.m}"]`)?.click();
+        $(`.lab-fichas-s [data-s="${e.s}"]`)?.click();
+        lleva('.lab-empuje.lab-asa', e.F, 'ArrowUp', 'ArrowDown');
+        tecla($('.lab-empujar'), 'Enter');   // empuja y anota
+        await espera(30);
+      },
+      flojos: p => [10, 20, 30].map(F => ({ ...p.ini, F })),
+    },
     piston: {
       mundo: 'icf-cn-gases', modelo: () => PISTON,
       async ensayo(e) {

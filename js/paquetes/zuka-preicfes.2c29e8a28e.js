@@ -2105,6 +2105,255 @@ LAB.juego('lab-piston', {
   aparato: PISTON.aparato,
 });
 ;
+//#archivo js/games/lab-empuje.js
+// Laboratorio «Empujar y rozar» (spec 2026-11-30-laboratorios-virtuales-design): se arrastra la flecha del empuje, se
+// escogen la caja y el piso y se toca «Empujar 2 s»; cada carrera se anota con el roce y lo que le pasó a la velocidad. La
+// caja queda en el centro y lo que corre es el piso. Las misiones piden concluir con ensayos justos (fuerza neta y masa) o
+// lograr una aceleración.
+// Estado: { ensayos: [{ F, m, s, v0 }], concluye }. params: { meta: 'v' | 'F' | 'm' | 'acel', usa, ini, frase, ops, va },
+// en 'acel' { a }. Va después de lab-kit.js.
+const EMPUJE = (() => {
+  const PISOS = { hielo: 0.05, madera: 0.2, arena: 0.4 };   // coeficiente de roce, el mismo quieta y en marcha
+  const MASAS = [20, 40, 60];
+  const FUERZAS = Array.from({ length: 31 }, (_, i) => i * 10);   // 0 a 300 N
+  const DURA = 2;   // segundos de cada carrera
+  const VARS = ['F', 'm', 's', 'v0'];
+
+  const r2 = v => Math.round(v * 100) / 100;
+  const roceMax = e => Math.round(PISOS[e.s] * e.m * 10);
+  // Quieta, no arranca hasta que el empuje supera el roce máximo; mientras tanto el roce iguala al empuje.
+  const seMueve = e => e.v0 > 0 || e.F > roceMax(e);
+  const roce = e => (seMueve(e) ? roceMax(e) : e.F);
+  const cambio = e => (seMueve(e) ? (e.F - roceMax(e)) / e.m : 0);
+  const acel = e => r2(cambio(e));
+  const vel = (e, t) => r2(Math.max(0, e.v0 + cambio(e) * t));   // frenando se detiene: no se devuelve
+
+  // 'v': un empuje menor, uno igual y uno mayor que el roce. 'F': tres que muevan, una fuerza neta el doble de otra.
+  // 'm': las tres cajas, todas en movimiento.
+  function grupo(ensayos, p) {
+    const r = pos => roceMax(ensayos[pos[0]]);
+    if (p.meta === 'm') return LAB.justa(ensayos, 'm', VARS, (_, pos) => pos.every(i => ensayos[i].F > roceMax(ensayos[i])));
+    if (p.meta === 'v') return LAB.justa(ensayos, 'F', VARS, (vals, pos) => vals.some(F => F < r(pos)) && vals.includes(r(pos)) && vals.some(F => F > r(pos)));
+    const pos = LAB.justa(ensayos, 'F', VARS, (vals, q) => {
+      const mueven = vals.filter(F => F > r(q));
+      return mueven.length >= 3 && mueven.some(F => mueven.includes(2 * F - r(q)));   // 2F − r tiene el doble de fuerza neta que F
+    });
+    return pos && pos.filter(i => ensayos[i].F > r(pos));
+  }
+  const justa = (ensayos, p) => !!grupo(ensayos, p);
+
+  const cumple = (e, p) => e.s === p.ini.s && e.m === p.ini.m && e.v0 === p.ini.v0 && acel(e) === p.a;
+  function solucion(p) {
+    const con = o => ({ ...p.ini, ...o }), r = roceMax(p.ini);
+    if (p.meta === 'acel') return { ensayos: [con({ F: p.ini.m * p.a + r })], concluye: null };
+    const valores = {
+      v: [0, r, 2 * r].map(F => ({ F })),
+      F: [20, 40, 60].map(neta => ({ F: r + neta })),
+      m: MASAS.map(m => ({ m, F: roceMax(con({ m: MASAS[MASAS.length - 1] })) + 40 })),
+    }[p.meta];
+    return { ensayos: valores.map(con), concluye: p.va };
+  }
+  const texto = p => {
+    if (p.ops) return `${p.frase} ${p.ops[p.va]}.`;
+    const e = solucion(p).ensayos[0], neta = e.F - roceMax(e);
+    // Sin signos de fórmula (² ÷): se escribiría toda como una fórmula, que en el celular no cambia de renglón.
+    return `Con ${e.F} N la fuerza neta es ${neta} N (el roce quita ${roceMax(e)}) y, repartida en ${e.m} kg, la caja gana ${acel(e)} metros por segundo en cada segundo.`;
+  };
+  // Qué le faltó al último ensayo de la misión de armar.
+  function fallo(ensayos, p) {
+    const e = ensayos[ensayos.length - 1];
+    const que = e.m !== p.ini.m ? `Se pedía la caja de ${p.ini.m} kg y tu último ensayo usó la de ${e.m} kg.`
+      : `Tu último ensayo aceleró ${acel(e)} m/s² y se pedían ${p.a} m/s².`;
+    return `${que} Mira uno que sí cumple.`;
+  }
+
+  const columnas = p => ['empuje', ...(p.usa.includes('m') ? ['masa'] : []), ...(p.usa.includes('s') ? ['piso'] : []), 'roce', p.meta === 'v' ? 'v (m/s)' : 'a (m/s²)'];
+  const celdas = (ensayos, i, p) => {
+    const e = ensayos[i];
+    return [`${e.F} N`, ...(p.usa.includes('m') ? [`${e.m} kg`] : []), ...(p.usa.includes('s') ? [e.s] : []), `${roce(e)} N`,
+      `<b>${p.meta === 'v' ? `${e.v0} → ${vel(e, DURA)}` : acel(e)}</b>`];
+  };
+  function grafica(ensayos, p) {
+    const enMasa = p.meta === 'm', enVel = p.meta === 'v';
+    const tope = Math.max(100, Math.ceil(Math.max(0, ...ensayos.map(e => e.F)) / 100) * 100);
+    const xs = (enMasa ? MASAS : [0, tope / 2, tope]).map(v => [v, `${v}`]);
+    const puntos = ensayos.map(e => ({ x: enMasa ? e.m : e.F, y: enVel ? vel(e, DURA) : acel(e) }));
+    const paso = enVel ? 8 : 4;   // el eje crece con los datos
+    const ymax = Math.max(paso, Math.ceil(Math.max(0, ...puntos.map(q => q.y)) / paso) * paso);
+    const et = enVel ? 'velocidad a los 2 s (m/s), según el empuje (N)' : `aceleración (m/s²), según ${enMasa ? 'la masa (kg)' : 'el empuje (N)'}`;
+    const meta = enVel ? p.ini.v0 : p.meta === 'acel' ? p.a : null;
+    return { xs, ymax, et, banda: meta == null ? null : [meta - ymax / 50, meta + ymax / 50], puntos };
+  }
+
+  // Medidas del dibujo (ancho 340): la caja crece con la masa y las flechas, con las fuerzas.
+  const SUELO = 156, CX = 188, ESC = 0.4;   // ESC: píxeles de flecha por newton
+  function dibujo(e) {
+    const ancho = 44 + e.m * 0.5, alto = 40 + e.m * 0.6, izq = CX - ancho / 2, der = CX + ancho / 2;
+    // La perilla va antes de la caja aun sin empuje, para no taparle la masa.
+    return { ancho, alto, izq, der, y: SUELO - alto / 2, cola: izq - 16 - e.F * ESC, punta: der + 4 + roce(e) * ESC };
+  }
+
+  // El aparato: la caja sobre el piso, la flecha que se arrastra, el botón de empujar y las fichas de caja y piso.
+  function aparato(mesa, { p, ui, anota, nota }) {
+    const W = 340, H = SUELO + 92, usa = k => p.usa.includes(k);
+    const act = { ...p.ini };
+    let marcha = null, ocioso = null, medido = false, corrido = 0;
+    const fichas = (k, lista, texto) => (usa(k) ? `<div class="lab-lugares lab-fichas-${k}">${lista.map(v => `<button type="button" class="xp-chip" data-${k}="${v}" aria-pressed="false">${texto(v)}</button>`).join('')}</div>` : '');
+    mesa.innerHTML = `<svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Caja sobre el piso, con la flecha del empuje"></svg>
+      ${fichas('m', MASAS, m => `<b>${m}</b><small>kg</small>`)}${fichas('s', Object.keys(PISOS), s => `<b>${s}</b>`)}`;
+    const svg = mesa.querySelector('.lab-svg');
+    svg.innerHTML = `<text class="lab-velocidad" x="170" y="26"></text><text class="lab-lb lab-reloj" x="170" y="47"></text>
+      <rect class="lab-suelo" x="0" y="${SUELO}" width="${W}" height="14" rx="3"/><path class="lab-surcos"/>
+      <rect class="lab-bulto" rx="6"/><text class="lab-kg"></text>
+      <g class="lab-roce"><path class="lab-roce-f"/><text class="lab-roce-t" x="270" y="${SUELO + 36}"></text></g>
+      <g ${usa('F') ? `class="lab-empuje lab-asa" role="slider" tabindex="0" aria-label="Fuerza del empuje" aria-valuemin="0" aria-valuemax="${FUERZAS.at(-1)}"` : 'class="lab-empuje fijo"'}>
+        <rect class="lab-toque lab-toque-flecha" width="52" height="56"/><path class="lab-empuje-f"/><circle class="lab-perilla" r="11"/></g>
+      <text class="lab-fuerza"></text><text class="lab-lb lab-nombre-piso" x="70" y="${SUELO + 36}"></text>
+      <g class="lab-empujar" role="button" tabindex="0" aria-label="Empujar durante 2 segundos"><rect class="lab-toque" x="96" y="${SUELO + 40}" width="148" height="52"/>
+        <rect class="lab-boton" x="104" y="${SUELO + 46}" width="132" height="40" rx="20"/><text class="lab-boton-t" x="170" y="${SUELO + 71}">Empujar 2 s</text></g>`;
+    const q = s => svg.querySelector(s);
+    const empuje = q('.lab-empuje'), velocidad = q('.lab-velocidad'), reloj = q('.lab-reloj'), suelo = q('.lab-suelo'), surcos = q('.lab-surcos');
+    const quieto = () => typeof xpStill === 'function' && xpStill();
+    const pon_ = (el, o) => { for (const [k, v] of Object.entries(o)) el.setAttribute(k, v); };
+
+    function piso() {
+      let d = '';
+      for (let x = ((-corrido % 28) + 28) % 28; x <= W - 8; x += 28) d += `M${x.toFixed(1)} ${SUELO + 3} l7 8 `;
+      surcos.setAttribute('d', d);
+    }
+    // El estado quieto: antes de empujar (lo que hay puesto) o después (cómo terminó).
+    function dibuja() {
+      const g = dibujo(act), r = roce(act);
+      pon_(q('.lab-bulto'), { x: g.izq, y: SUELO - g.alto, width: g.ancho, height: g.alto });
+      pon_(q('.lab-kg'), { x: CX, y: g.y + 5 }); q('.lab-kg').textContent = `${act.m} kg`;
+      pon_(q('.lab-toque-flecha'), { x: g.cola - 26, y: g.y - 28 });
+      const largo = g.izq - 4 - g.cola;
+      q('.lab-empuje-f').setAttribute('d', largo > 12 ? `M${g.cola} ${g.y} H${g.izq - 13} M${g.izq - 4} ${g.y} l-11 -7 v14 z` : '');
+      pon_(q('.lab-perilla'), { cx: g.cola, cy: g.y });
+      pon_(q('.lab-fuerza'), { x: Math.max(30, Math.min(g.izq - 26, (g.cola + g.izq) / 2)), y: g.y - 17 }); q('.lab-fuerza').textContent = `${act.F} N`;
+      q('.lab-roce-f').setAttribute('d', medido && r > 0 ? `M${g.punta} ${SUELO - 7} H${g.der + 12} M${g.der + 3} ${SUELO - 7} l11 -7 v14 z` : '');
+      q('.lab-roce-t').textContent = medido ? `roce ${r} N` : '';
+      suelo.setAttribute('class', `lab-suelo lab-suelo-${act.s}`);
+      q('.lab-nombre-piso').textContent = `piso: ${act.s}`;
+      velocidad.textContent = medido ? `v: ${act.v0} → ${vel(act, DURA)} m/s` : `v = ${act.v0} m/s`;
+      reloj.textContent = medido ? `después de ${DURA} s` : act.v0 ? 'la caja ya va en marcha' : 'la caja está quieta';
+      if (empuje.getAttribute('role')) { empuje.setAttribute('aria-valuenow', act.F); empuje.setAttribute('aria-valuetext', `${act.F} newtons`); }
+      for (const k of ['m', 's']) mesa.querySelector(`.lab-fichas-${k}`)?.querySelectorAll('button').forEach(b => {
+        const on = String(act[k]) === b.dataset[k]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.disabled = ui.locked;
+      });
+      piso();
+      reposa();
+    }
+    function detiene() {
+      if (marcha) cancelAnimationFrame(marcha.id);
+      if (ocioso) cancelAnimationFrame(ocioso.id);
+      marcha = ocioso = null;
+    }
+    // La caja que ya va en marcha: el piso corre desde antes de empujar.
+    function reposa() {
+      if (marcha || ocioso || medido || !act.v0 || quieto() || typeof requestAnimationFrame !== 'function') return;
+      const este = ocioso = { id: 0 };
+      let antes = null, visto = false;
+      const paso = t => {
+        if (ocioso !== este) return;
+        if (svg.isConnected) visto = true; else if (visto) return;
+        corrido += act.v0 * Math.min(50, t - (antes ?? t)) / 1000 * 8; antes = t; piso();
+        este.id = requestAnimationFrame(paso);
+      };
+      este.id = requestAnimationFrame(paso);
+    }
+    // El ensayo se anota al tocar: así no queda una carrera pendiente que «Comprobar» pueda cortar.
+    function empuja() {
+      if (ui.locked) return;
+      if (marcha) { detiene(); return dibuja(); }   // otro toque durante la carrera: va al final
+      detiene(); medido = true;
+      XS.tick(anota({ ...act }).length);
+      nota(seMueve(act) ? `Anotado: la velocidad pasó de ${act.v0} a ${vel(act, DURA)} m/s.` : 'Anotado: el roce igualó el empuje y la caja no se movió.');
+      dibuja();
+      if (quieto()) return;
+      marcha = { id: 0 };
+      const e = { ...act };
+      let t0 = null, antes = 0;
+      velocidad.textContent = `v = ${e.v0} m/s`; reloj.textContent = 't = 0 s';
+      const paso = t => {
+        if (!marcha) return;
+        if (!svg.isConnected) return detiene();
+        t0 ??= t;
+        const s = Math.min(DURA, (t - t0) / 1000);
+        corrido += vel(e, s) * (s - antes) * 8; antes = s; piso();
+        if (s >= DURA) { marcha = null; return dibuja(); }
+        velocidad.textContent = `v = ${vel(e, s).toFixed(1)} m/s`; reloj.textContent = `t = ${s.toFixed(1)} s`;
+        marcha.id = requestAnimationFrame(paso);
+      };
+      marcha.id = requestAnimationFrame(paso);
+    }
+    function pon(cambios) {
+      if (ui.locked) return;
+      detiene(); medido = false;
+      Object.assign(act, cambios); dibuja();
+    }
+    const cerca = v => FUERZAS.reduce((a, b) => (Math.abs(b - v) < Math.abs(a - v) ? b : a));
+    const cambiaF = F => { if (F !== act.F) { pon({ F }); XS.tick(F / 10); } };
+    // La flecha sigue al dedo desde donde estaba: hacia la izquierda empuja más.
+    let desde = act.F;
+    LAB.asas(svg, ui, W, H, [
+      { sel: '.lab-empuje.lab-asa', arrastra: true,
+        abajo: () => { desde = act.F; return true; },
+        mueve: ([x], [x0]) => cambiaF(cerca(desde - (x - x0) / ESC)),
+        // Con el teclado, como todo deslizador: derecha y arriba suben (aunque el dedo empuje hacia la izquierda).
+        tecla: k => {
+          const F = { ArrowUp: act.F + 10, ArrowRight: act.F + 10, ArrowDown: act.F - 10, ArrowLeft: act.F - 10, Home: 0, End: FUERZAS.at(-1) }[k];
+          if (F != null) cambiaF(Math.max(0, Math.min(FUERZAS.at(-1), F)));
+          return F != null;
+        } },
+      // Empuja al soltar un toque quieto: apoyar el dedo para desplazar la página no empuja.
+      { sel: '.lab-empujar', suelta: ([x, y], [x0, y0], cancelado) => { if (!cancelado && Math.hypot(x - x0, y - y0) < 12) empuja(); },
+        tecla: k => { if (k !== 'Enter' && k !== ' ') return false; empuja(); return true; } },
+    ]);
+    for (const k of ['m', 's']) {
+      const grupoFichas = mesa.querySelector(`.lab-fichas-${k}`);
+      if (grupoFichas) grupoFichas.onclick = ev => {
+        const b = ev.target.closest('button');
+        if (!b || ui.locked) return;
+        const v = k === 'm' ? +b.dataset.m : b.dataset.s;
+        if (v !== act[k]) { pon({ [k]: v }); XS.tick(2); }
+      };
+    }
+    dibuja();
+    ui.limpia(detiene);
+
+    return {
+      pon(ensayos, i) { detiene(); Object.assign(act, ensayos[i]); medido = true; dibuja(); },
+      limpia() { detiene(); medido = false; dibuja(); },
+      cierra() {
+        detiene(); dibuja();
+        svg.querySelectorAll?.('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+        mesa.querySelectorAll?.('.lab-lugares button').forEach(b => { b.disabled = true; });
+      },
+    };
+  }
+
+  return { PISOS, MASAS, FUERZAS, roceMax, seMueve, roce, acel, vel, grupo, justa, cumple, solucion, texto, fallo, columnas, celdas, grafica, dibujo, aparato };
+})();
+
+LAB.juego('lab-empuje', {
+  justa: EMPUJE.grupo,
+  cumple: EMPUJE.cumple,
+  solucion: EMPUJE.solucion,
+  texto: EMPUJE.texto,
+  columnas: EMPUJE.columnas,
+  celdas: EMPUJE.celdas,
+  grafica: EMPUJE.grafica,
+  injusta: p => ({
+    v: 'En tu cuaderno no hay, con la misma caja, un empuje menor que el roce, uno igual y uno mayor. Mira una prueba justa.',
+    F: 'En tu cuaderno no hay tres empujes que muevan la misma caja, con una fuerza neta el doble de otra. Mira una prueba justa.',
+    m: 'En tu cuaderno no están las tres cajas con el mismo empuje y el mismo piso, moviéndose las tres. Mira una prueba justa.',
+  }[p.meta]),
+  bien: () => 'Esa es: la fuerza neta, repartida en la masa, da justo esa aceleración.',
+  fallo: EMPUJE.fallo,
+  aparato: EMPUJE.aparato,
+});
+;
 //#archivo js/games/base-escena.js
 // Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): tres juegos dibujados sobre XG.figura.
 // Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
@@ -9399,148 +9648,3 @@ xpLec('icf-lc-comparar-2', [
   ['Ahora sí, un problema',
     xpHaz('hoja', 'T1: «El zoológico educa: vienen mil niños». T2: «Vienen, comen helado y se van». Subraya qué hace T2.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Acepta el dato y niega lo que T1 concluye.'], ['Niega que vengan niños.'], ['Apoya la conclusión de T1.']], pista: '¿Discute que vengan o que aprendan?' }, 'Reconoce que vienen, pero no que eso eduque.')],
 ], 'Tesis, respuesta y lo que quedó sin contestar.');
-;
-//#archivo js/explora-icf-lc-8-pasos.js
-// Preicfes · Lectura Crítica, mundo 8 «Comparar Textos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): comparar, propósito y
-// postura desde cero; luego ampliar frente a ejemplificar, qué le respondería un autor al otro y las trampas del examen (matizar no
-// es contradecir, invertir las posturas, darle a uno la idea del otro). Parejas breves propias.
-{
-  xpAmplia('icf-lc-comparar-1', {
-    conecta: 'icf-lc-evalua-3',
-    desde: [
-      ['Desde cero: leer dos textos a la vez',
-        xpMira('hoja', 'Antes de las palabras difíciles: comparar dos textos es como comparar dos fotos del mismo sitio: qué se repite y qué cambia.', { letras: ['T1', 'T2'], paras: [['«La plaza de mercado abre a las cinco y vende frutas de la región».'], ['«Desde niña voy a la plaza con mi abuela; huele a guayaba y a café».']] }, [
-          ['En la lección de valores viste que dos textos pueden coincidir y chocar.', {}],
-          ['Primero busca el tema: los dos hablan de la plaza.', { luz: [0, 1], nota: { 0: 'la plaza', 1: 'la plaza' } }],
-          ['T1 informa: horarios y productos.', { luz: [0], nota: { 0: 'informa' } }],
-          ['T2 cuenta un recuerdo: olores y la abuela.', { luz: [1], nota: { 1: 'recuerda' } }],
-          ['Mismo tema, distinto propósito: eso ya es comparar.', {}],
-        ], 'Comparar es buscar el tema común y ver qué hace distinto cada texto.'),
-        xpHaz('hoja', 'T1: «El café colombiano se vende en muchos países». T2: «El tinto de mi papá a las cinco despierta la casa». Subraya lo que comparten.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Hablan del café.'], ['Dan cifras.'], ['Hablan del papá.']], pista: 'Esa solo está en uno. Busca lo que puedas señalar en los dos.' }, 'El café está en los dos; el papá, solo en uno.')],
-    ],
-    despues: [
-      ['Más difícil: ampliar o ejemplificar',
-        xpMira('hoja', 'Un paso más: cuando dos textos van del mismo lado, mira si el segundo **muestra un caso** o **agrega algo nuevo**.', { letras: ['T1', 'a', 'b', 'c'], paras: [['«Caminar media hora al día protege el corazón».'], ['«Mi tío camina cada mañana y su médico lo felicitó».'], ['«Además, caminar mejora el ánimo».'], ['«Caminar media hora es bueno para el corazón».']] }, [
-          ['Arriba está la idea de T1.', { luz: [0] }],
-          ['La a es un caso de lo que dice T1: ejemplifica.', { luz: [1], nota: { 1: 'ejemplifica' } }],
-          ['La b suma un beneficio nuevo: amplía.', { luz: [2], nota: { 2: 'amplía' } }],
-          ['La c solo repite T1 con otras palabras.', { luz: [3], nota: { 3: 'repite' } }],
-          ['Ninguna contradice: todas van del mismo lado.', { luz: [1, 2, 3] }],
-        ], 'Ejemplificar: un caso de lo mismo. Ampliar: algo nuevo del mismo lado. Repetir: lo mismo dicho distinto.'),
-        xpHaz('hoja', 'T1: «Leer en voz alta mejora la pronunciación». Pon al margen qué hace cada texto con T1.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['repite', 'ejemplifica', 'amplía'], meta: [1, 2, 0], paras: [['«Mi hija lee cuentos en voz alta y ya no se traba».'], ['«Además, leer en voz alta ayuda a recordar».'], ['«Leer en voz alta hace que uno pronuncie mejor».']], pista: 'Alguno no va ahí: ¿es un caso, algo nuevo o lo mismo?' }, 'La hija es un caso, recordar es algo nuevo y la última repite.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Qué relación hay entre el texto 1 y el texto 2?». Las trampas confunden **matizar** con contradecir.', { letras: ['textos', 'A', 'B', 'C', 'D'], paras: [['T1: «Las vacunas protegen a los niños». T2: «Las vacunas protegen, pero hay que ponerlas a tiempo».'], ['T2 contradice a T1.'], ['T2 matiza a T1: le agrega una condición.'], ['T2 repite a T1.'], ['T2 no habla del mismo tema.']] }, [
-        ['La pregunta: ¿qué relación hay entre T1 y T2?', { luz: [0] }],
-        ['A falla: T2 no niega que las vacunas protejan.', { luz: [1], nota: { 1: 'no niega' } }],
-        ['C falla: T2 agrega algo que T1 no dice.', { luz: [3], nota: { 3: 'agrega' } }],
-        ['D falla: los dos hablan de vacunas.', { luz: [4], nota: { 4: 'mismo tema' } }],
-        ['B: «pero hay que…» pone una condición. Eso es matizar.', { luz: [2], nota: { 2: 'matiza' } }],
-      ], 'Contradecir niega; matizar acepta y pone un límite; ampliar agrega; ejemplificar muestra un caso.'),
-      xpHaz('hoja', 'T1: «El reciclaje reduce la basura». T2: «En mi conjunto separamos todo y el camión ya lleva la mitad de bolsas». ¿Qué relación hay?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['T2 contradice a T1.'], ['T2 matiza a T1.'], ['T2 da un caso que ejemplifica a T1.'], ['T2 cambia de tema.']], pista: 'Esa relación no encaja: ¿T2 niega, pone un límite o muestra un caso?' }, 'El conjunto es un caso de lo que dice T1.')],
-    cierre: 'Busca el tema común, el propósito de cada uno y si uno ejemplifica, amplía, matiza o contradice al otro.',
-  });
-
-  xpAmplia('icf-lc-comparar-2', {
-    conecta: 'icf-lc-comparar-1',
-    desde: [
-      ['Desde cero: qué es una postura',
-        xpMira('hoja', 'Antes de las palabras difíciles: una **postura** es el lado en que se pone alguien frente a un asunto: a favor, en contra o con condiciones.', { paras: [['Asunto: ¿uniforme obligatorio en el colegio?'], ['Laura: «Sí, así nadie se fija en la ropa».'], ['Tomás: «No, cada uno debe vestirse como quiera».'], ['Sara: «Sí, pero solo para las salidas».']] }, [
-          ['En la lección de dos textos viste que uno puede matizar al otro.', {}],
-          ['Este es el asunto que se discute.', { luz: [0], nota: { 0: 'asunto' } }],
-          ['Laura está a favor y da su razón.', { luz: [1], nota: { 1: 'a favor' } }],
-          ['Tomás está en contra.', { luz: [2], nota: { 2: 'en contra' } }],
-          ['Sara acepta, con una condición: matiza.', { luz: [3], nota: { 3: 'con condición' } }],
-          ['Cada postura tiene su tesis y sus razones.', {}],
-        ], 'Postura: el lado de cada uno frente al asunto. Puede ser a favor, en contra o con condiciones.'),
-        xpHaz('hoja', 'Asunto: ¿cerrar la calle los sábados para el mercado? Pon al margen la postura de cada voz.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['con condición', 'en contra', 'a favor'], meta: [2, 0, 1], paras: [['«Sí, se mueve la economía».'], ['«Sí, pero solo hasta mediodía».'], ['«No, la ambulancia no podría pasar».']], pista: 'Alguno no va ahí: busca «sí», «sí, pero» y «no».' }, '«Sí» apoya, «sí, pero» pone condición y «no» se opone.')],
-    ],
-    despues: [
-      ['Más difícil: qué le respondería uno al otro',
-        xpMira('hoja', 'Un paso más: a veces hay que imaginar **qué le diría** un autor al otro. Usa la idea del primero contra lo que dice el segundo.', { letras: ['T1', 'T2', 'a', 'b'], paras: [['«Hay que construir más vías para acabar el trancón».'], ['«Más vías atraen más carros; el trancón vuelve».'], ['T2 le diría a T1: las vías nuevas se llenarán pronto.'], ['T2 le diría a T1: hay que hacer vías más anchas.']] }, [
-          ['T1 propone una salida: más vías.', { luz: [0], nota: { 0: 'propone' } }],
-          ['T2 da una razón que choca con esa salida.', { luz: [1], nota: { 1: 'su idea' } }],
-          ['La a usa la idea de T2 contra la propuesta de T1.', { luz: [2], nota: { 2: 'responde' } }],
-          ['La b le da la razón a T1: invierte la postura de T2.', { luz: [3], tacha: [3], nota: { 3: 'al revés' } }],
-          ['Primero di la tesis de cada uno; después, cómo chocan.', {}],
-        ], 'Para saber qué respondería un autor, aplica su idea a lo que propone el otro.'),
-        xpHaz('hoja', 'T1: «Multar a quien bote basura limpiará el río». T2: «La gente bota basura porque el camión no pasa». ¿Qué le diría T2 a T1?', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que sin camión, las multas no bastan.'], ['Que las multas deben ser más altas.'], ['Que el río es muy largo.']], pista: 'Esa respuesta no usa la idea de T2. ¿Qué dice T2 que causa la basura?' }, 'Si la causa es el camión, multar no resuelve el problema.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿En qué coinciden los dos autores?» o «¿qué diría el autor 2 del autor 1?». Hay trampas que invierten las posturas.', { letras: ['textos', 'A', 'B', 'C', 'D'], paras: [['T1: «El festival del río debe cancelarse: deja toneladas de basura». T2: «La basura es un problema, sí; pongamos canecas en vez de cancelarlo».'], ['Los dos quieren cancelar el festival.'], ['Coinciden en que hay un problema de basura, no en la salida.'], ['T2 niega que haya basura.'], ['T1 propone poner canecas.']] }, [
-        ['La pregunta: ¿en qué coinciden y en qué no?', { luz: [0] }],
-        ['A invierte la postura de T2: él no quiere cancelar.', { luz: [1], nota: { 1: 'invierte' } }],
-        ['C contradice el «sí» de T2: él acepta el problema.', { luz: [3], nota: { 3: 'al revés' } }],
-        ['D le da a T1 la propuesta de T2.', { luz: [4], nota: { 4: 'cambia el dueño' } }],
-        ['B separa el hecho común de las salidas distintas.', { luz: [2], nota: { 2: 'correcta' } }],
-      ], 'Separa en cada texto el hecho, la postura y la salida: así ves en qué coinciden y en qué chocan.'),
-      xpHaz('hoja', 'T1: «Madrugar a entrenar forma el carácter». T2: «Forma el carácter, sí, pero entrenar cansado causa lesiones». ¿En qué coinciden?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['En que hay que madrugar.'], ['En que entrenar puede formar el carácter.'], ['En que entrenar siempre causa lesiones.'], ['En que el carácter no importa.']], pista: 'Esa opción le da a uno la idea del otro o exagera. Busca lo que aceptan los dos.' }, 'El «sí» de T2 acepta lo del carácter; difieren en lo demás.')],
-    cierre: 'Di la tesis de cada uno, cómo responde el otro y qué quedó sin contestar.',
-  });
-}
-;
-//#archivo js/explora-icf-sc.js
-// Preicfes · Sociales y Ciudadanas, mundo 1 «Constitución y Estado» (Explora, escena «hoja»). Casos cortos propios.
-xpLec('icf-sc-constitucion-1', [
-  ['Estado social de derecho',
-    xpMira('hoja', 'Empecemos por la idea: el artículo 1 dice que Colombia es un Estado **social** y **de derecho**.', { paras: [['Un gobernador quiere cerrar una emisora que lo critica.'], ['Ninguna ley se lo permite.'], ['En un pueblo no hay agua potable.'], ['El Estado tiene que buscar cómo llevarla.']] }, [
-      ['El gobernador quiere hacer su voluntad.', { luz: [0] }],
-      ['No puede: todos, también él, están bajo la ley.', { luz: [0, 1], nota: { 1: 'de derecho' } }],
-      ['Ahora otro caso: falta algo básico para vivir.', { luz: [2] }],
-      ['No basta con no estorbar: el Estado debe garantizarlo.', { luz: [2, 3], nota: { 3: 'social' } }],
-      ['De derecho pone límites; social pone deberes.', {}],
-    ], 'De derecho: todos bajo la ley. Social: el Estado garantiza vida digna.'),
-    xpHaz('hoja', 'Pon al margen qué parte de la definición se ve en cada caso.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['social', 'de derecho'], meta: [1, 0], paras: [['Una ministra debe obedecer un fallo.'], ['Se crea un subsidio para ancianos pobres.']], pista: 'Pregunta si el caso pone un límite al poder o atiende una necesidad.' }, 'Obedecer el fallo es un límite; el subsidio, un deber social.')],
-  ['Tres ramas',
-    xpMira('hoja', 'Segunda idea: el poder se **divide** para que nadie lo tenga todo.', { paras: [['El Congreso aprueba una ley de bosques.'], ['El presidente la hace cumplir.'], ['Un juez resuelve la pelea por un bosque.']] }, [
-      ['Hacer las leyes: rama legislativa.', { luz: [0], nota: { 0: 'legislativa' } }],
-      ['Gobernar y hacerlas cumplir: rama ejecutiva.', { luz: [1], nota: { 1: 'ejecutiva' } }],
-      ['Resolver conflictos según la ley: rama judicial.', { luz: [2], nota: { 2: 'judicial' } }],
-      ['Gobernadores y alcaldes también son de la ejecutiva.', { luz: [1] }],
-      ['Si uno hiciera las tres cosas, nadie podría frenarlo.', {}],
-    ], 'Legislativa hace leyes, ejecutiva gobierna, judicial decide conflictos.'),
-    xpHaz('hoja', 'Pon al margen la rama de cada uno.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['judicial', 'legislativa', 'ejecutiva'], meta: [2, 0, 1], paras: [['Una alcaldesa abre un centro de salud.'], ['Un magistrado niega una demanda.'], ['Una senadora propone una ley.']], pista: 'Mira el verbo: ¿gobierna, decide un conflicto o propone leyes?' }, 'El verbo de cada oración dice la rama.')],
-  ['Los que vigilan',
-    xpMira('hoja', 'Tercera idea: fuera de las ramas hay **órganos de control** que vigilan.', { paras: [['¿Se gastó bien el dinero público?'], ['¿Un funcionario incumplió su deber?'], ['¿Quién ayuda a un ciudadano a reclamar?']] }, [
-      ['La Contraloría sigue el dinero público.', { luz: [0], nota: { 0: 'Contraloría' } }],
-      ['La Procuraduría investiga la conducta de los funcionarios.', { luz: [1], nota: { 1: 'Procuraduría' } }],
-      ['La Defensoría y las personerías acompañan al ciudadano.', { luz: [2], nota: { 2: 'Defensoría' } }],
-      ['No hacen leyes ni gobiernan: vigilan a quienes lo hacen.', {}],
-      ['Dinero, conducta y derechos: tres preguntas distintas.', { luz: [0, 1, 2] }],
-    ], 'Contraloría: dinero. Procuraduría: conducta. Defensoría: derechos.'),
-    xpHaz('hoja', 'Subraya el caso que le toca a la **Contraloría**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Un inspector maltrata a una usuaria.'], ['Se pagó una cancha que no existe.'], ['Una vecina no sabe cómo pedir una cita.']], pista: 'Busca el caso donde se siguió mal el rastro del dinero.' }, 'El rastro del dinero público es de la Contraloría.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un alcalde quiere contratar una obra sin permiso del concejo. Subraya la **mejor** razón para impedirlo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['La obra es fea.'], ['El concejo es más popular.'], ['Nadie debe decidir solo sobre el dinero público.']], pista: 'Esa es un gusto o una comparación. Busca la razón que habla de repartir el poder.' }, 'La división del poder es lo que está en juego.')],
-], 'Todos bajo la ley, con deberes sociales, poder dividido y alguien que vigile.');
-
-xpLec('icf-sc-constitucion-2', [
-  ['¿De quién es el derecho?',
-    xpMira('hoja', 'Empecemos por la idea: antes de escoger la herramienta, mira **de quién** es el derecho.', { paras: [['A Luis no le entregan su medicina.'], ['Le niegan la matrícula por su religión.'], ['Una fábrica envenena el aire del barrio.'], ['Privatizan el andén de una calle.']] }, [
-      ['La salud y la vida de una persona: derecho fundamental.', { luz: [0], nota: { 0: 'fundamental' } }],
-      ['La igualdad y la educación también.', { luz: [1], nota: { 1: 'fundamental' } }],
-      ['El aire es de todos a la vez: derecho colectivo.', { luz: [2], nota: { 2: 'colectivo' } }],
-      ['El espacio público también es de todos.', { luz: [3], nota: { 3: 'colectivo' } }],
-      ['Si al resolverlo ganan todos por igual, es colectivo.', {}],
-    ], 'Fundamental: de cada persona. Colectivo: de todos a la vez.'),
-    xpHaz('hoja', 'Subraya los **dos** casos de derechos colectivos.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0, 3], paras: [['Talan el único bosque del municipio.'], ['A Eva la despiden por enfermarse.'], ['Detienen a Iván sin orden.'], ['Cierran la plaza para un negocio.']], pista: 'Alguno le pasa a una sola persona. Busca lo que es de todos.' }, 'El bosque y la plaza son de todos.')],
-  ['Las herramientas',
-    xpMira('hoja', 'Segunda idea: cada problema tiene su **mecanismo**.', { paras: [['Pedir una respuesta a una autoridad.'], ['Proteger un derecho fundamental.'], ['Proteger un derecho colectivo.'], ['Exigir que se cumpla una norma.'], ['Defender la libertad de un detenido.']] }, [
-      ['Para pedir respuesta: derecho de petición.', { luz: [0], nota: { 0: 'petición' } }],
-      ['Para lo fundamental: acción de tutela.', { luz: [1], nota: { 1: 'tutela' } }],
-      ['Para lo de todos: acción popular.', { luz: [2], nota: { 2: 'popular' } }],
-      ['Si la norma existe y la ignoran: acción de cumplimiento.', { luz: [3], nota: { 3: 'cumplimiento' } }],
-      ['Si alguien está preso ilegalmente: habeas corpus.', { luz: [4], nota: { 4: 'habeas corpus' } }],
-    ], 'Respuesta, derecho fundamental, derecho de todos, norma o libertad.'),
-    xpHaz('hoja', 'Pon al margen el mecanismo de cada caso.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['acción popular', 'derecho de petición', 'tutela'], meta: [2, 0, 1], paras: [['Le niegan una operación urgente.'], ['Botan escombros en la laguna.'], ['Quiere saber cuánto costó una obra.']], pista: 'Pregunta si es de una persona, de todos o si solo busca una respuesta.' }, 'Vida de alguien, laguna de todos y una pregunta.')],
-  ['La tutela y su condición',
-    xpMira('hoja', 'Tercera idea: la tutela es rápida, pero **no sirve para todo**.', { paras: [['La pone cualquier persona, sin abogado.'], ['El juez decide en diez días como máximo.'], ['Procede si no hay otro medio eficaz.'], ['O para evitar un daño que no se puede reparar.']] }, [
-      ['La puede poner cualquiera: no necesita abogado.', { luz: [0], nota: { 0: 'quién' } }],
-      ['Y el juez la decide en diez días, a lo sumo.', { luz: [1], nota: { 1: 'cuándo' } }],
-      ['Pero solo si no hay otro camino eficaz.', { luz: [2], nota: { 2: 'condición' } }],
-      ['O si el daño no da espera y hay que actuar ya.', { luz: [3] }],
-      ['Cobrar una deuda, por ejemplo, tiene otro camino.', {}],
-    ], 'Tutela: derecho fundamental en juego y ningún otro medio eficaz.'),
-    xpHaz('hoja', '**Tacha** los dos casos en los que la tutela **no** es el camino.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['Le suspenden una quimioterapia.'], ['Un amigo no le paga un préstamo.'], ['El vecino le vendió un carro dañado.'], ['No dejan entrar a un niño al colegio por su pelo.']], pista: 'Alguna de las tachadas toca la vida, la salud o la igualdad.' }, 'Deudas y compras tienen otros jueces y otros caminos.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Una ley ordena publicar los contratos y la alcaldía no lo hace. Subraya el mecanismo.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Habeas corpus'], ['Acción de tutela'], ['Acción de cumplimiento'], ['Derecho al voto']], pista: 'Ya hay una norma: lo que falta no es un derecho nuevo.' }, 'La norma existe; se exige que se cumpla.')],
-], 'De quién es el derecho, qué se reclama y si hay otro camino: ahí sale la herramienta.');
