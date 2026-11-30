@@ -85,7 +85,7 @@ mandan un juego al gimnasio.
 
 ## Pendiente (en orden de impacto)
 
-1. **Escribir los diez mundos de base** con Explora y siete juegos de escena cada uno (dos por componente;
+1. ~~**Escribir los diez mundos de base**~~ (hechos el 2026-11-30; cada uno tiene su spec `2026-11-30-preicfes-<área>-…`). Se pedía: con Explora y siete juegos de escena cada uno (dos por componente;
    el temario tiene la lista de lecciones). Un mundo por sesión.
 2. **Juegos de la disciplina, no de lectura**: en Ciencias un simulador por lección (`XLAB` + perillas: rampa de energía, termo,
    dinamómetro, Punnett, pirámide del 10 %, gráfica x-y que reemplace a `mayor-tramo`); en Sociales organigrama del Estado, mapa de

@@ -391,6 +391,9 @@ const WORLDS = (() => {
       ${C(80, 38, 11, TEAL, 1.4)}${C(63, 50, 8, INK, 1)}${C(97, 50, 8, INK, 1)}${D(80, 38, 2, TEAL)}${D(63, 50, 1.4, INK)}${D(97, 50, 1.4, INK)}
       ${[[52, 20], [108, 22], [116, 62], [46, 66]].map(([x, y]) => C(x, y, 4, INK, .8) + L(`M${x - 9} ${y + 3}l5 -1.5`, TEAL, .7)).join('')}
       ${T(28, 44, 'H₂O', INK, 7.5)}${T(134, 44, '°C', TEAL, 8)}`) },
+    'icf-en-verbos': { name: 'El Verbo Paso a Paso', art: plate('icf-en-verbos', TEAL, `
+      ${L('M40 52h80', INK, .9)}${[52, 80, 108].map(x => L(`M${x} 48v8`, INK, .7)).join('')}${D(80, 52, 2.4, TEAL)}${L('M56 30q24 -18 48 0', TEAL, 1.2)}${L('M104 30l-7 -1M104 30l-2 -7', TEAL, 1.1)}
+      ${T(52, 68, 'went', INK, 6)}${T(80, 68, 'is going', TEAL, 6)}${T(108, 68, 'goes', INK, 6)}${T(30, 36, '-ed', INK, 7)}${T(132, 36, '-ing', TEAL, 7)}`) },
     'icf-en-base': { name: 'Primeros Pasos', art: plate('icf-en-base', TEAL, `
       ${L('M48 20h40v22H68l-7 8v-8H48z', INK, 1)}${T(68, 34, 'I am', INK, 8)}${L('M80 44h34v20H104l-6 7v-7H80z', TEAL, 1.2)}${T(97, 57, 'You are', TEAL, 6.5)}
       ${C(122, 28, 10, INK, 1)}${L('M122 28v-6M122 28l5 2', TEAL, 1.1)}${L('M48 56h22', TEAL, .8)}${L('M48 62h14', INK, .8)}${D(74, 62, 1.6, TEAL)}${T(30, 44, 'Aa', TEAL, 11)}${T(132, 60, '1 2 3', INK, 6)}`) },

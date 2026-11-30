@@ -2,11 +2,11 @@
 // empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen (diálogos A–D con sus trampas).
 {
   xpAmplia('icf-en-dialogos-1', {
-    conecta: 'icf-en-avisos-2',
+    conecta: 'icf-en-verbos-1',
     desde: [
       ['Desde cero: cómo se pregunta en inglés',
         xpMira('hoja', 'Antes de todo: en inglés, una pregunta **empieza** con un verbo pequeño que ayuda.', { paras: [['You', 'are', 'happy.'], ['Are', 'you', 'happy?'], ['You', 'like', 'rice.'], ['Do', 'you', 'like', 'rice?']] }, [
-          ['En la lección de palabras viste que el verbo dice cuándo pasa algo.', {}],
+          ['En la lección de la rutina viste que se pregunta con «do» y «does».', {}],
           ['Para preguntar, el inglés pone un verbo pequeño adelante.', {}],
           ['Con «are» basta cambiarlo de puesto: «Are you happy?».', { luz: [3, 4], nota: { 1: 'se voltea' } }],
           ['Con otros verbos entra un ayudante nuevo: «do».', { luz: [9], nota: { 3: 'entra do' } }],
