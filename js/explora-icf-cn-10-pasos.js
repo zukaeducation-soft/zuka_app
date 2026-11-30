@@ -4,6 +4,24 @@
   const X = XLAB;
   const r2 = x => Math.round(x * 100) / 100;
 
+  // Un sonido de 500 Hz pasa del aire al agua, a escala: 0.68 m son 22 de largo y 3 m son 97 (spec 2026-11-30-explicaciones-vivas).
+  const dosMedios = (v, K) => {
+    const pts = [], fin = Math.min(320, v.fr), mod = x => ((x % 1) + 1) % 1;
+    for (let x = 40; x <= fin + 0.01; x += x < 170 ? 1.5 : 3) {
+      const u = x < 170 ? (x - 40) / 22 : 130 / 22 + (x - 170) / 97;
+      pts.push([x, 82 - 24 * Math.sin(2 * Math.PI * (u - v.g))]);
+    }
+    const xa = 84 + 22 * mod(0.25 + v.g), xw = Math.min(223, 170 + 97 * mod(0.25 + v.g - 130 / 22));
+    const cota = (x, w, rot, cx) => K.l(x, 122, x + w, 122, 'lg') + K.l(x, 117, x, 127, 'lg') + K.l(x + w, 117, x + w, 127, 'lg') + K.t(cx, 145, rot, 's tg');
+    let h = K.r(170, 30, 160, 102, 'fa', 4) + K.t(105, 19, 'aire', 's tm') + K.t(250, 19, 'agua', 's ta') + VV.curva(pts, 'lg gr') +
+      `<g class="xv-vibra">${K.p([[10, 72], [20, 72], [36, 58], [36, 106], [20, 92], [10, 92]], 'fc')}</g>`;
+    h += K.f(v.p, `<circle class="xl lf gr xv-late" cx="24" cy="82" r="22"/>`);
+    h += K.f(v.l, cota(xa, 22, '0.68 m', xa + 11) + cota(xw, 97, '3 m', xw + 48));
+    h += K.f(v.a, VV.chip(105, 166, '500 Hz', 'ff')) + K.f(v.q, VV.chip(250, 166, '500 Hz', 'ff')) + K.f(v.p, K.t(177, 172, '=', 'b tf'));
+    h += K.f(v.l, VV.chip(105, 198, '340 m/s', 'fa') + VV.chip(250, 198, '1 500 m/s', 'fa'));
+    return h + K.f(v.s, VV.chip(170, 232, 'cambian v y λ; la f se queda', 'fg'));
+  };
+
   // Una persona sacude una cuerda atada a un poste: la onda llega hasta f (0 a 1), amplitud A, fase g; una cinta roja en x = 200.
   const cuerda = (v, K) => {
     const A = v.A || 0, f = v.f || 0, g = v.g || 0, x0 = 50, x1 = 306, fr = x0 + f * (x1 - x0);
@@ -31,12 +49,12 @@
     ],
     despues: [
       ['Más difícil: cuando la onda cambia de medio',
-        xpMira('hoja', 'Un paso más: si una onda pasa del aire al agua, algo se queda y algo cambia. Eso es justo lo que suelen preguntar.', { paras: [['Aire: 500 Hz, 340 m/s, 0.68 m'], ['Agua: 500 Hz, 1 500 m/s, 3 m'], ['La frecuencia la pone lo que vibra'], ['La rapidez la pone el medio']] }, [
-          ['Un parlante vibra 500 veces por segundo en el aire.', { luz: [0] }],
-          ['El sonido entra al agua y sigue con 500 Hz.', { luz: [1], nota: { 1: 'misma frecuencia' } }],
-          ['La frecuencia no cambia: la decide quien vibra.', { luz: [2] }],
-          ['En el agua va más rápido, así que cada onda es más larga.', { luz: [1, 3] }, '$3 \\cdot 500 = 1\\,500$'],
-          ['Rapidez y longitud cambian juntas; la frecuencia se queda.', { luz: [3], nota: { 3: 'cambia' } }],
+        xpMira('dibujo', 'Un paso más: si una onda pasa del aire al agua, algo se queda y algo cambia. Eso es justo lo que suelen preguntar.', { dib: dosMedios, v: { fr: 40, g: 0, a: 0, q: 0, p: 0, l: 0, s: 0 }, alto: 250 }, [
+          ['Un parlante vibra 500 veces por segundo en el aire.', { fr: 170, g: 1, a: 1 }],
+          ['El sonido entra al agua y sigue con 500 Hz.', { fr: 320, g: 2, q: 1 }],
+          ['La frecuencia no cambia: la decide quien vibra.', { p: 1, g: 3 }],
+          ['En el agua va más rápido, así que cada onda es más larga.', { l: 1, g: 4 }, '$3 \\cdot 500 = 1\\,500$'],
+          ['Rapidez y longitud cambian juntas; la frecuencia se queda.', { s: 1, g: 5 }],
         ], 'Al cambiar de medio, la frecuencia se queda; cambian la rapidez y la longitud de onda.'),
         xpHaz('hoja', 'Una onda de 10 Hz pasa de una cuerda gruesa (2 m/s) a una delgada (6 m/s). Subraya su frecuencia en la delgada.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['10 Hz'], ['30 Hz'], ['3.3 Hz']], pista: 'La mano que vibra no cambió.' }, 'Sigue en 10 Hz; su longitud pasa de 0.2 m a 0.6 m.')],
     ],

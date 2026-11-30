@@ -16,6 +16,29 @@
     return X.foto(s, 200, 'lab');
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const tope = x => Math.max(0, Math.min(1, x));
+  // Patinadora en U: u de −1 a 1 es dónde va; la altura es u². l: la otra rampa; q: con roce.
+  const patina = (v, K) => {
+    const P = u => [130 + 100 * u, 150 - 100 * u * u], pot = v.u * v.u, calor = 0.4375 * v.q, cin = Math.max(0, 1 - pot - calor), [x, y] = P(v.u);
+    let h = K.f(v.h, K.l(20, 50, 244, 50, 'lm d') + K.t(130, 40, 'misma altura', 's tm')) + K.pl(Array.from({ length: 41 }, (_, i) => P((i - 20) / 20)), 'gr');
+    h += K.f(v.l * (1 - v.q), K.l(30, 50, 130, 150, 'lg gr d') + K.c(30 + 100 * v.l, 41 + 100 * v.l, 7, 'fG') + K.t(130, 190, 'misma rapidez abajo', 's tg'));
+    h += K.f(v.q, K.l(20, 93.75, 244, 93.75, 'lf d') + K.t(130, 84, 'con roce sube menos', 's tf'));
+    h += K.c(x, y - 11, 8, 'fk') + K.l(x - 11, y - 2, x + 11, y - 2, 'la gr');
+    h += [[265, pot, 'fa', 'pot', 'ta'], [290, cin, 'fg', 'cin', 'tg'], [318, calor, 'ff', 'calor', 'tf']].map(([cx, n, c, s, tc], i) => { const b = K.r(cx - 9, 150 - 100 * n, 18, 100 * n, c, 3) + K.t(cx, 168, s, `s ${tc}`); return i === 2 ? K.f(v.q, b) : b; }).join('');
+    return h + K.l(252, 150, 332, 150, 'lm');
+  };
+  // Mezclar 1 kg a 70 °C con agua a 10 °C: como una palanca, se equilibra en la temperatura final.
+  const palanca = (v, K) => {
+    const X = t => 30 + 3.5 * t, xf = X(v.f), torque = (70 - v.f) + (1 + 2 * v.k) * (10 - v.f), m = Math.max(-0.16, Math.min(0.16, -torque * 0.0025)) * tope(v.a);
+    const Y = x => 92 + (xf - x) * m, yc = Y(65), yh = Y(275);
+    let h = K.l(44, Y(44), 296, Y(296), 'gr') + K.p([[xf, 93], [xf - 12, 114], [xf + 12, 114]], 'fg');
+    h += [0, 1, 2].map(j => K.f(j ? v.k : v.a, K.r(48, yc - 19 * (j + 1) - 1, 34, 18, 'fa', 4) + K.t(65, yc - 19 * j - 6, '1 kg', 's'))).join('');
+    h += K.f(v.a, K.r(258, yh - 20, 34, 18, 'ff', 4) + K.t(275, yh - 7, '1 kg', 's') + K.t(275, yh - 27, '70 °C', 's tf') + K.t(65, yc - 27 - 38 * tope(v.k * 3), '10 °C', 's ta'));
+    h += K.l(30, 124, 310, 124, 'lm') + [10, 20, 30, 40, 50, 60, 70].map(t => K.l(X(t), 121, X(t), 127, 'lm') + K.t(X(t), 140, t, 's tm')).join('') + VV.chip(xf, 160, `${Math.round(v.f)} °C`, 'fg');
+    return h + K.f(v.d, K.cota(65, 180, xf, 180, `${Math.round(v.f - 10)}°`, 'ta') + K.cota(xf, 180, 275, 180, `${Math.round(70 - v.f)}°`, 'tf'));
+  };
+
   xpAmplia('icf-cn-energia-1', {
     conecta: 'icf-cn-movimiento-3',
     desde: [
@@ -32,12 +55,12 @@
     ],
     despues: [
       ['Más difícil: dónde va más rápido',
-        xpMira('hoja', 'Un caso que mezcla las ideas: una patinadora en una rampa en forma de **U**, sin roce. ¿Dónde va más rápido?', { paras: [['Se suelta quieta desde lo alto de un lado.'], ['Abajo, donde la altura es mínima, va más rápido.'], ['Sube al otro lado hasta la misma altura de donde salió.'], ['Por una rampa larga o corta, llega abajo con la misma rapidez.']] }, [
-          ['Arriba y quieta: toda su energía es potencial.', { luz: [0], nota: { 0: 'potencial' } }],
-          ['Abajo la potencial es mínima: toda pasó a cinética.', { luz: [1], nota: { 1: 'más rápido' } }],
-          ['Sin roce, vuelve a la misma altura: no perdió nada.', { luz: [2] }],
-          ['La rapidez abajo depende de cuánto bajó, no del camino.', { luz: [3], nota: { 3: 'solo la altura' } }],
-          ['Con roce, en cambio, cada subida es un poco más baja.', {}],
+        xpMira('dibujo', 'Un caso que mezcla las ideas: una patinadora en una rampa en forma de **U**, sin roce. ¿Dónde va más rápido?', { dib: patina, v: { u: -0.55, h: 0, l: 0, q: 0 }, alto: 198 }, [
+          ['Arriba y quieta: toda su energía es potencial.', { u: -1 }],
+          ['Abajo la potencial es mínima: toda pasó a cinética.', { u: 0 }],
+          ['Sin roce, vuelve a la misma altura: no perdió nada.', { u: 1, h: 1 }],
+          ['La rapidez abajo depende de cuánto bajó, no del camino.', { u: 0, h: 0, l: 1 }],
+          ['Con roce, en cambio, cada subida es un poco más baja.', { u: -0.75, q: 1 }],
         ], 'Sin roce, la rapidez en un punto depende solo de cuánto ha bajado desde donde se soltó.'),
         xpHaz('hoja', 'Una niña se lanza quieta por un rodadero desde 3 m, sin roce. Subraya dónde lleva la **mayor** rapidez.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Arriba, al soltarse.'], ['Abajo, al final del rodadero.'], ['A la mitad de la bajada.']], pista: 'La cinética crece mientras baja. ¿Dónde ha bajado más?' }, 'Abajo toda la potencial se volvió cinética.')],
     ],
@@ -83,12 +106,12 @@
     ],
     despues: [
       ['Más difícil: mezclar cantidades distintas',
-        xpMira('hoja', 'Con masas iguales, el equilibrio queda en el punto medio. ¿Y si una cantidad es **mayor**? Se mezcla 1 kg de agua a 70 °C con 3 kg a 10 °C, sin perder calor.', { paras: [['1 kg de agua a 70 °C'], ['3 kg de agua a 10 °C'], ['Se mezclan en un termo.']] }, [
-          ['Si fueran iguales, quedaría en el punto medio: 40 °C.', { luz: [0, 1] }],
-          ['Pero hay el triple de agua fría: tira más hacia 10.', { luz: [1], nota: { 1: 'pesa más' } }],
-          ['Cada kilo cuenta en el promedio.', { luz: [2] }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
-          ['Queda en 25 °C, más cerca de la temperatura de la mayor cantidad.', { luz: [2], nota: { 2: '25 °C' } }],
-          ['El kilo caliente bajó 45 grados; cada kilo frío subió 15.', {}, '$1 \\cdot 45 = 3 \\cdot 15$'],
+        xpMira('dibujo', 'Con masas iguales, el equilibrio queda en el punto medio. ¿Y si una cantidad es **mayor**? Se mezcla 1 kg de agua a 70 °C con 3 kg a 10 °C, sin perder calor.', { dib: palanca, v: { a: 0, k: 0, f: 40, d: 0 }, alto: 206 }, [
+          ['Si fueran iguales, quedaría en el punto medio: 40 °C.', { a: 1 }],
+          ['Pero hay el triple de agua fría: tira más hacia 10.', { k: 1 }],
+          ['Cada kilo cuenta en el promedio.', { f: 31 }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
+          ['Queda en 25 °C, más cerca de la temperatura de la mayor cantidad.', { f: 25 }],
+          ['El kilo caliente bajó 45 grados; cada kilo frío subió 15.', { d: 1 }, '$1 \\cdot 45 = 3 \\cdot 15$'],
         ], 'Al mezclar la misma sustancia, el equilibrio queda más cerca de la temperatura de la mayor masa.'),
         xpHaz('hoja', 'Se mezclan 2 kg de agua a 76 °C con 1 kg a 16 °C, sin perder calor. Subraya la temperatura final.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['46 °C, el punto medio.'], ['56 °C, más cerca de la de los 2 kg.'], ['92 °C, la suma.']], pista: 'Hay más agua caliente que fría. ¿Hacia cuál temperatura se corre el resultado?' }, '$(2 \\cdot 76 + 1 \\cdot 16) \\div 3 = 56$.')],
     ],

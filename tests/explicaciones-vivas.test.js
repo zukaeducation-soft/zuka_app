@@ -12,8 +12,7 @@ const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filte
 const ctx = loadScripts(['js/courses/preicfes-temario.js', ...exp]);
 const EXPLORA = get(ctx, 'EXPLORA'), T = get(ctx, 'PI_TEMARIO'), XPK = get(ctx, 'XPK'), VIVA = get(ctx, 'VIVA'), VV = get(ctx, 'VV'), XLAB = get(ctx, 'XLAB');
 const MUNDOS = ['matematicas', 'ciencias'].flatMap(b => T[b]).map(w => w[0]).filter(w => EXPLORA[`${w}-1`]);
-// Mundos ya convertidos (al final, todos).
-const VIVOS = ['icf-cn-movimiento'];
+const VIVOS = MUNDOS;   // todos los mundos de los dos componentes
 
 test('el motor va con la app, después de las ilustraciones y antes de las explicaciones del Preicfes', () => {
   const i = html.indexOf('js/explora-viva.js');

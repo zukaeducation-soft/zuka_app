@@ -39,17 +39,60 @@
     return h + K.t(170, 24, v.t || 'la olla entera', 's tm') + K.t(170, 168, v.lab || '', 'ta');
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  const mez = (a, b, t) => a + (b - a) * clip(t);
+  // Una tabla de ventas: una banda recorre la fila y otra la columna; donde se cruzan está el dato.
+  const ventas = (v, K) => {
+    const X = c => 130 + 70 * c, Y = f => 66 + 42 * f, datos = [[12, 8, 5], [9, 14, 6]];
+    let h = '';
+    ['mango', 'piña', 'uva'].forEach((n, c) => { h += K.c(X(c), 14, 7, ['fG', 'fa', 'ff'][c]) + K.t(X(c), 38, n, 's'); });
+    ['lunes', 'martes'].forEach((n, f) => { h += K.t(20, Y(f) + 4, n, 's', 'start'); [0, 1, 2].forEach(c => { h += K.f(v.t, K.r(X(c) - 32, Y(f) - 18, 64, 36, 'fc', 7)); }); });
+    h += K.f(v.fh, K.r(14, Y(v.fr) - 19, 320, 38, 'fg', 9)) + K.f(v.ch, K.r(X(v.cc) - 33, 28, 66, 94 + 28 * clip(v.s), 'fa', 9));
+    datos.forEach((l, f) => l.forEach((d, c) => { h += K.f(v.n, K.t(X(c), Y(f) + 6, d, 'b')); }));
+    h += K.f(2 * v.k - 1, `<rect class="xl lo gr xv-late" x="${X(1) - 27}" y="${Y(1) - 15}" width="54" height="30" rx="7"/>` + K.t(170, 160, 'martes + piña: 14', 'to'));
+    h += K.f(2 * v.s - 1, VV.flecha(X(0), 128, X(0), 150, 'la', { fluye: true }) + K.t(X(0), 174, '21', 'B ta') + K.t(236, 170, '12 + 9 = 21', 'b ta'));
+    return h + K.f(v.fh * (1 - v.ch), K.t(170, 160, 'una fila: un día', 'tg')) + K.f(v.ch * (1 - v.fh) * (1 - 2 * v.s), K.t(200, 160, 'una columna: una fruta', 'ta'));
+  };
+  // Dos cursos de distinto tamaño sobre una balanza: el punto de apoyo que la nivela es el promedio de todos.
+  const balancin = (v, K) => {
+    const X = m => 60 + (m - 3) * 220, ap = X(v.fx), caida = v.f * (v.fx - 3.25) * 0.5, Y = x => 150 + caida * (ap - x);
+    let h = K.l(60, Y(60), 280, Y(280), 'gr') + K.f(v.f, K.p([[ap, 151], [ap - 12, 172], [ap + 12, 172]], 'fg') + K.t(ap, 190, v.fx > 3.375 ? '3.5' : '3.25', 'tg'));
+    let b = '', a = '';
+    for (let i = 0; i < 30; i++) b += K.c(60 + (i % 6 - 2.5) * 11, Y(60) - 9 - Math.floor(i / 6) * 11, 4.5, 'fG');
+    for (let i = 0; i < 10; i++) a += K.c(280 + (i % 5 - 2) * 11, Y(280) - 9 - Math.floor(i / 5) * 11, 4.5, 'fA');
+    h += K.f(v.g, a + b + K.t(280, 84, '10 de 4.0', 's ta') + K.t(60, 76, '30 de 3.0', 's tg'));
+    h += K.f(1 - v.f, K.t(60, 190, '3.0', 's tm') + K.t(280, 190, '4.0', 's tm'));
+    h += K.f(v.a, VV.chip(278, 54, '40 puntos', 'fa')) + K.f(v.b, VV.chip(62, 46, '90 puntos', 'fg') + K.t(170, 24, '40 + 90 = 130', 'b'));
+    h += K.f(v.f * clip((v.fx - 3.4) * 12), K.t(ap, 214, 'con 3.5 se inclina', 'tf'));
+    h += K.f(clip((3.35 - v.fx) * 10), K.t(170, 214, '130 ÷ 40 = 3.25: nivelada', 'to'));
+    return h + K.f(v.w, `<ellipse class="xl lg d gr" cx="60" cy="${K.n(Y(60) - 31)}" rx="46" ry="38"/>` + K.t(150, 104, 'pesa más', 's tg'));
+  };
+  // La muestra de 50 hogares y el pueblo de 2 000 (cada casita son 50): el porcentaje pasa de una al otro.
+  const perros = (v, K) => {
+    let h = '';
+    for (let i = 0; i < 50; i++) h += K.c(24 + 13 * (i % 10), 44 + 13 * Math.floor(i / 10), 5, (i * 7) % 50 < Math.round(v.k) ? 'fG' : 'fc');
+    h = K.f(v.s, h + K.t(82, 26, 'muestra: 50 hogares', 's') + K.t(82, 130, `${Math.round(v.k)} con perro`, 's tg'));
+    let p = '';
+    for (let i = 0; i < 40; i++) { const x = 192 + 17 * (i % 8), y = 42 + 15 * Math.floor(i / 8); p += K.p([[x, y + 5], [x + 6, y], [x + 12, y + 5], [x + 12, y + 12], [x, y + 12]], (i * 7) % 40 < Math.round(v.pop * 40) ? 'fG' : 'fc'); }
+    h += K.f(v.s, p + K.t(259, 26, 'pueblo: 2 000', 's') + K.t(259, 130, 'cada casita: 50', 's tm'));
+    h += K.f(v.fl, VV.flecha(155, 70, 184, 70, 'lg gr', { fluye: true }));
+    h += K.f(v.pc, VV.num(82, 164, '30 %', '', 'tg')) + K.f(v.e, VV.num(259, 164, `${v.ap > 0.5 ? '≈ ' : ''}600`, '', 'ta') + K.t(259, 184, 'hogares', 's tm'));
+    h += K.f(v.fl * (1 - v.e), K.t(170, 164, '→', 'b tg'));
+    return h + K.f(v.n, K.t(170, 208, '¿por qué tienen perro? nadie preguntó', 's tf'));
+  };
+
   xpAmplia('icf-ma-datos-1', {
     conecta: 'icf-ma-proporcion-2',
     desde: [
       ['Desde cero: leer una tabla',
-        xpMira('rejilla', 'Antes de las gráficas, la **tabla**. Una tabla de doble entrada guarda cada dato donde se cruzan una **fila** y una **columna**.', { f: 2, c: 3, filas: ['lunes', 'martes'], cols: ['mango', 'piña', 'uva'], celda: i => String([12, 8, 5, 9, 14, 6][i]) }, [
-          ['En «Porcentajes y cambios» comparaste cantidades. Ahora vienen ordenadas en una tabla.', {}],
-          ['Una tabla es como un casillero: cada dato vive en su fila y en su columna.', {}],
-          ['Las filas van de lado a lado. Aquí cada fila es un día de ventas.', { luz: [0, 1, 2] }],
-          ['Las columnas van de arriba abajo. Aquí cada columna es una fruta.', { luz: [1, 4] }],
-          ['¿Cuánta piña se vendió el martes? Se cruza la fila martes con la columna piña: 14.', { luz: [4] }],
-          ['Para el total de mango se suma toda su columna.', { luz: [0, 3] }, '$12 + 9 = 21$'],
+        xpMira('dibujo', 'Antes de las gráficas, la **tabla**. Una tabla de doble entrada guarda cada dato donde se cruzan una **fila** y una **columna**.', { dib: ventas, v: { t: 0, n: 0, fr: 0, fh: 0, cc: 0, ch: 0, k: 0, s: 0 }, alto: 186 }, [
+          ['En «Porcentajes y cambios» comparaste cantidades. Ahora vienen ordenadas en una tabla.', { t: 1 }],
+          ['Una tabla es como un casillero: cada dato vive en su fila y en su columna.', { n: 1 }],
+          ['Las filas van de lado a lado. Aquí cada fila es un día de ventas.', { fh: 1 }],
+          ['Las columnas van de arriba abajo. Aquí cada columna es una fruta.', { fh: 0, ch: 1, cc: 1 }],
+          ['¿Cuánta piña se vendió el martes? Se cruza la fila martes con la columna piña: 14.', { fh: 1, fr: 1, k: 1 }],
+          ['Para el total de mango se suma toda su columna.', { fh: 0, k: 0, cc: 0, s: 1 }, '$12 + 9 = 21$'],
         ], 'Un dato de la tabla está donde se cruzan su fila y su columna.'),
         xpHaz('rejilla', 'Esta tabla dice qué deporte prefiere cada grado. Toca la casilla de los estudiantes de **7.°** que prefieren **voleibol**.', { f: 2, c: 3, filas: ['6.°', '7.°'], cols: ['fútbol', 'básquet', 'voleibol'], celda: i => String([15, 9, 6, 11, 7, 12][i]), unoAUno: true, meta: [5] }, 'Fila 7.°, columna voleibol: son 12.')],
       ['Desde cero: qué es un porcentaje',
@@ -103,13 +146,13 @@
     ],
     despues: [
       ['Más difícil: juntar dos grupos',
-        xpMira('fichas', 'Cuando se juntan dos grupos de distinto tamaño, el promedio de los dos **no** es el punto medio de sus promedios.', { slots: [{ x: 50, y: 50, w: 62, et: 'puntos A' }, { x: 130, y: 50, w: 62, et: 'puntos B' }, { x: 210, y: 50, w: 62, et: 'total' }, { x: 290, y: 50, w: 62, et: 'promedio' }], fichas: ['40', '90', '130', '3.25'], alto: 100 }, [
-          ['Un curso de 10 estudiantes promedia 4.0 y otro de 30 promedia 3.0.', {}],
-          ['La tentación es promediar 4.0 y 3.0 y decir 3.5. Es una trampa.', {}],
-          ['Primero los puntos de cada curso: 10 por 4.0 son 40.', { pon: { 0: '40' } }, '$10 \\cdot 4.0 = 40$'],
-          ['Y 30 por 3.0 son 90. Entre los dos cursos suman 130.', { pon: { 1: '90', 2: '130' } }, '$40 + 90 = 130$'],
-          ['Ahora se reparte entre los 40 estudiantes: 3.25.', { pon: { 3: '3.25' } }, '$130 \\div 40 = 3.25$'],
-          ['El curso grande pesa más; por eso el promedio queda cerca de su 3.0.', { marca: [1] }],
+        xpMira('dibujo', 'Cuando se juntan dos grupos de distinto tamaño, el promedio de los dos **no** es el punto medio de sus promedios.', { dib: balancin, v: { g: 0, f: 0, fx: 3.5, a: 0, b: 0, w: 0 }, alto: 226 }, [
+          ['Un curso de 10 estudiantes promedia 4.0 y otro de 30 promedia 3.0.', { g: 1 }],
+          ['La tentación es promediar 4.0 y 3.0 y decir 3.5. Es una trampa.', { f: 1 }],
+          ['Primero los puntos de cada curso: 10 por 4.0 son 40.', { a: 1 }, '$10 \\cdot 4.0 = 40$'],
+          ['Y 30 por 3.0 son 90. Entre los dos cursos suman 130.', { b: 1 }, '$40 + 90 = 130$'],
+          ['Ahora se reparte entre los 40 estudiantes: 3.25.', { fx: 3.25 }, '$130 \\div 40 = 3.25$'],
+          ['El curso grande pesa más; por eso el promedio queda cerca de su 3.0.', { w: 1 }],
         ], 'Para juntar grupos, suma los totales y divide entre todas las personas.'),
         xpHaz('fichas', 'Un grupo de 20 personas promedia 60 kg y otro de 5 promedia 80 kg. Pon el total de kilos y el promedio de las 25.', { slots: [{ x: 110, y: 46, w: 90, et: 'total (kg)' }, { x: 230, y: 46, w: 90, et: 'promedio' }], fichas: ['1600', '64', '70', '140', '320'], meta: ['1600', '64'], alto: 96, pista: 'No promedies 60 y 80: los grupos tienen distinta cantidad de personas.' }, '$1\\,200 + 400 = 1\\,600$ y $1\\,600 \\div 25 = 64$.')],
     ],
@@ -141,13 +184,13 @@
     ],
     despues: [
       ['Más difícil: lo que sí se concluye',
-        xpMira('fichas', 'De una buena muestra se puede **estimar** cuántos hay en toda la población, pasando el porcentaje.', { slots: [{ x: 66, y: 50, w: 86, et: 'en la muestra' }, { x: 170, y: 50, w: 86, et: 'porcentaje' }, { x: 274, y: 50, w: 86, et: 'en el pueblo' }], fichas: ['15 de 50', '30 %', '600'], alto: 100 }, [
-          ['Un pueblo tiene 2 000 hogares. Por sorteo se visitan 50, y 15 tienen perro.', {}],
-          ['En la muestra, 15 de 50 son el 30 %.', { pon: { 0: '15 de 50', 1: '30 %' } }, '$\\tfrac{15}{50} = 30\\,\\%$'],
-          ['Como la muestra fue por sorteo, se espera algo parecido en todo el pueblo.', {}],
-          ['El 30 % de 2 000 son unos 600 hogares con perro.', { pon: { 2: '600' } }, '$0.3 \\cdot 2\\,000 = 600$'],
-          ['Es una estimación: dice cerca de 600, no exactamente 600.', { marca: [2] }],
-          ['Y no dice por qué tienen perro: eso nadie lo preguntó.', { marca: [] }],
+        xpMira('dibujo', 'De una buena muestra se puede **estimar** cuántos hay en toda la población, pasando el porcentaje.', { dib: perros, v: { s: 0, k: 0, pc: 0, fl: 0, pop: 0, e: 0, ap: 0, n: 0 }, alto: 218 }, [
+          ['Un pueblo tiene 2 000 hogares. Por sorteo se visitan 50, y 15 tienen perro.', { s: 1, k: 15 }],
+          ['En la muestra, 15 de 50 son el 30 %.', { pc: 1 }, '$\\tfrac{15}{50} = 30\\,\\%$'],
+          ['Como la muestra fue por sorteo, se espera algo parecido en todo el pueblo.', { fl: 1 }],
+          ['El 30 % de 2 000 son unos 600 hogares con perro.', { pop: 0.3, e: 1 }, '$0.3 \\cdot 2\\,000 = 600$'],
+          ['Es una estimación: dice cerca de 600, no exactamente 600.', { ap: 1 }],
+          ['Y no dice por qué tienen perro: eso nadie lo preguntó.', { n: 1 }],
         ], 'De una buena muestra se pasa el porcentaje a la población, como estimación.'),
         xpHaz('fichas', 'Una ciudad tiene 30 000 jóvenes. Se sortean 200 y 50 montan bicicleta a diario. Pon el porcentaje y cuántos jóvenes se estiman.', { slots: [{ x: 110, y: 46, w: 90, et: 'porcentaje' }, { x: 230, y: 46, w: 90, et: 'en la ciudad' }], fichas: ['25 %', '7 500', '50 %', '15 000', '250'], meta: ['25 %', '7 500'], alto: 96, pista: 'Halla qué parte de los 200 son los 50 y saca esa misma parte de 30 000.' }, '$\\tfrac{50}{200} = 25\\,\\%$ y el 25 % de 30 000 es 7 500.')],
     ],

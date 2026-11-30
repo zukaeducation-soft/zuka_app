@@ -4706,26 +4706,103 @@ const XLAB = (() => {
     let h = '';
     for (let i = -5; i <= 5; i++) h += K.l(PX(i), PY(-5), PX(i), PY(5), i ? 'lr' : 'lm') + K.l(PX(-5), PY(i), PX(5), PY(i), i ? 'lr' : 'lm');
     for (const i of [-4, -2, 2, 4]) h += K.t(PX(i), PY(0) + 13, M(i), 's tm') + K.t(PX(0) - 5, PY(i) + 4, M(i), 's tm', 'end');
-    h += K.t(PX(5) + 4, PY(0) + 4, 'x', 's tm', 'start') + K.t(PX(0), PY(5) - 6, 'y', 's tm');
+    h += K.t(PX(5) + 4, PY(0) + 4, 'x', 's tm', 'start') + K.t(PX(0) + 9, PY(5) + 9, 'y', 's tm', 'start');
     if (v.ref) h += v.ref === 'x' ? K.l(PX(-5), PY(0), PX(5), PY(0), 'lg gr') : K.l(PX(0), PY(-5), PX(0), PY(5), 'lg gr');
-    for (const [x, y, t] of v.pts || []) h += K.c(PX(x), PY(y), 4.5, 'fa') + (t ? K.t(PX(x) + (x > 2 ? -8 : 8), PY(y) - 7, t, 's ta', x > 2 ? 'end' : 'start') : '');
+    for (const [x, y, t] of v.pts || []) h += K.c(PX(x), PY(y), 4.5, 'fa') + (t ? K.t(PX(x) + (izq(x) ? -8 : 8), PY(y) + (bajo(y) ? 18 : -7), t, 's ta', izq(x) ? 'end' : 'start') : '');
     if (v.cam) { const [a, b] = v.cam; h += K.l(PX(a), PY(b), PX(v.x), PY(b), 'la gr') + K.l(PX(v.x), PY(b), PX(v.x), PY(v.y), 'la gr'); }
     if (v.cinta) { const [a, b] = v.cinta; h += K.l(PX(a), PY(b), PX(a + (v.d || 0)), PY(b), 'la gr'); }
-    if (!v.oculto && v.x != null) h += K.c(PX(v.x), PY(v.y), 6, 'fA') + (v.et ? K.t(PX(v.x) + 9, PY(v.y) + 16, v.et, 's ta', 'start') : '');
+    // El rótulo va debajo del punto, salvo cuando caería sobre los números del eje x.
+    if (!v.oculto && v.x != null) h += K.c(PX(v.x), PY(v.y), 6, 'fA') + (v.et ? K.t(PX(v.x) + (v.x < 0 ? -9 : 9), PY(v.y) + (v.y > -0.5 && v.y < 1.6 ? -10 : 16), v.et, 's ta', v.x < 0 ? 'end' : 'start') : '');
     return h;
   };
+  // Un punto pegado por debajo al eje x lleva su rótulo abajo (y a la izquierda si x es negativa), lejos de los números.
+  const bajo = y => y < 0 && y >= -2.5, izq = x => x > 2 || x < 0;
   const pv = o => ({ x: 0, y: 0, cam: null, ref: null, et: '', oculto: 0, d: 0, ...o });
   const libre = (x, y) => [{ k: ['x', 'y'], min: [-5, -5], max: [5, 5], paso: 1, r: 10, en: v => [PX(v.x), PY(v.y)], de: (a, b) => [(a - 170) / PU, (96 - b) / PU] }];
+
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  const mez = (a, b, t) => a + (b - a) * clip(t);
+  // Un cuadrado de cuadritos que crece fila a fila: lado por lado.
+  const cuadritos = (v, K) => {
+    const u = 28, s = v.s, n = Math.round(s);
+    let h = '';
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) h += K.f(clip(s - i) * clip(s - j), K.r(26 + i * u, 176 - (j + 1) * u, u - 3, u - 3, 'fa', 4));
+    h += K.f(clip(s), K.t(26 + n * u / 2, 195, n === 1 ? 'una fila de 1' : `${n} filas de ${n}`, 's tm'));
+    h += K.f(clip(s), VV.num(258, 66, `${n} · ${n} = ${n * n}`)) + K.f(v.e, K.t(258, 108, `${n}² = ${n * n}`, 'B tg'));
+    return h + K.f(v.no, `<rect class="xl lf gr" x="22" y="${176 - 2 * u - 2}" width="${5 * u + 5}" height="${2 * u + 3}" rx="7"/>` + K.t(258, 148, '5 · 2 = 10', 'b tf') + K.t(258, 170, 'son solo dos filas', 's tf'));
+  };
+  // 49 cuadritos sueltos que se acomodan en un cuadrado: la raíz es el lado cuando no sobra ninguno.
+  const tapete = (v, K) => {
+    const u = 20, s = v.s, n = Math.round(s), sueltos = Math.max(0, 49 - n * n);
+    let h = K.f(clip(s), `<rect class="xl lm d" x="14" y="${K.n(176 - s * u - 2)}" width="${K.n(s * u + 2)}" height="${K.n(s * u + 2)}" rx="4"/>`), t = '';
+    for (let i = 0; i < 49; i++) {
+      const a = Math.floor(Math.sqrt(i)), k = i - a * a, col = k <= a ? a : k - a - 1, fil = k <= a ? k : a, f = clip(s - a), lado = mez(9, 17, f);
+      t += K.r(mez(188 + 12 * (i % 5), 16 + col * u, f), mez(150 - 12 * Math.floor(i / 5), 176 - (fil + 1) * u, f), lado, lado, f > 0.99 ? 'fa' : 'fg', 3);
+    }
+    h += K.f(v.q, t + K.t(86, 196, n ? `lado: ${n}` : 'lado: ?', 'b ta') + K.f(clip(sueltos), K.t(217, 22, `sueltos: ${sueltos}`, 's tg')));
+    h += K.f(v.r, VV.num(284, 66, '√49') + K.t(284, 102, '= 7', 'B ta') + K.t(284, 123, 'el lado', 's tm'));
+    return h + K.f(v.d, K.t(284, 150, '7² = 49', 'b tg') + VV.flecha(250, 160, 318, 160, 'lg', { fluye: true }) + VV.flecha(318, 172, 250, 172, 'la', { fluye: true }) + K.t(284, 192, '√49 = 7', 'b ta'));
+  };
+  // El cuadrado de lado 3 repetido: al doble caben 4 y al triple, 9.
+  const crece = (v, K) => {
+    const u = 17, s = v.s, n = Math.round(s), m = Math.round(s / 3);
+    let h = '';
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      const ver = i + j ? clip((s - 3 * Math.max(i, j)) / 3) : 1, x = 24 + i * 3 * u, y = 176 - (j + 1) * 3 * u;
+      let b = '';
+      for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) b += K.r(x + p * u, y + q * u, u - 2, u - 2, (i + j) % 2 ? 'fg' : 'fa', 3);
+      h += K.f(ver, b + K.f(v.c, `<rect class="xl gr" x="${x - 1}" y="${y - 1}" width="${3 * u}" height="${3 * u}" rx="5"/>`));
+    }
+    h += K.f(v.c, [0, 1, 2, 3].map(k => (m >= 2 ? K.t(24 + (k % 2) * 3 * u + 1.5 * u - 1, 176 - (Math.floor(k / 2) * 3 + 1.5) * u + 6, k + 1, 'B') : '')).join(''));
+    h += K.f(clip(s - 2), VV.num(262, 52, `lado ${n}`) + K.t(262, 82, `área ${n * n}`, 'b'));
+    return h + K.f(clip((s - 4) / 2), VV.chip(262, 118, `lado × ${m}`, 'fa') + VV.chip(262, 150, `área × ${m * m}`, 'fg'));
+  };
+  // Los dos números cuyo cuadrado es 49, uno a cada lado del cero.
+  const gemelos = (v, K) => {
+    const X = t => 170 + t * 18.5, y = 134, x2 = mez(7, -7, v.y);
+    let h = K.l(14, y, 326, y, 'lm');
+    for (let t = -8; t <= 8; t++) h += K.l(X(t), y - (t ? 4 : 8), X(t), y + (t ? 4 : 8), t ? 'lm' : '') + K.t(X(t), y + 24, M(t), t ? 's tm' : 's');
+    h += K.f(v.q, K.r(138, 14, 64, 64, 'fg', 6) + K.t(170, 55, '49', 'B tg') + K.t(170, 96, '? · ?', 'b') + K.t(128, 52, '?', 'b tm') + K.t(212, 52, '?', 'b tm'));
+    h += K.f(v.x, VV.punto(X(7 * clip(v.x)), y) + K.t(330, 112, '7 · 7 = 49', 's ta', 'end'));
+    h += K.f(v.y, VV.punto(X(x2), y, 'fF') + K.t(10, 112, '(−7)(−7) = 49', 's tf', 'start'));
+    h += K.f(v.d, K.cota(X(-7), 174, X(0) - 2, 174, '7 pasos', 'tf') + K.cota(X(0) + 2, 174, X(7), 174, '7 pasos', 'ta'));
+    return h + K.f(v.r, `<circle class="xl lo gr xv-late" cx="${X(7)}" cy="${y}" r="15"/>` + K.t(170, 218, '√49 = 7: la positiva', 'b to'));
+  };
+  // Un uno al que le salen tantos ceros como dice el exponente.
+  const ceros = (v, K) => {
+    const e = v.e, n = Math.round(e), x0 = 170 - (40 * (1 + e) - 4) / 2;
+    const nombre = ['uno', 'diez', 'cien', 'mil', 'diez mil', 'cien mil', 'un millón'][n] || '';
+    let h = VV.num(170, 34, `10${SUP(n)}`);
+    for (let i = 0; i < 6; i++) h += K.f(clip(i ? e - i : 2 * e - 1), VV.chip(170 + (i - (e - 1) / 2) * 46, 70, '10', 'fa'));
+    h += K.f(1 - 2 * e, K.t(170, 75, 'ningún factor', 'tm'));
+    h += K.r(x0, 102, 36, 50, 'fa', 7) + K.t(x0 + 18, 137, '1', 'B ta');
+    for (let i = 1; i <= 6; i++) h += K.f(clip(e - i + 1), K.r(x0 + 40 * i, 102, 36, 50, 'fg', 7) + K.t(x0 + 40 * i + 18, 137, '0', 'B tg'));
+    return h + K.t(170, 182, nombre, 'b') + K.t(170, 204, `ceros: ${n}`, 's tm');
+  };
+  // Dos trenes de factores 10 que se enganchan; con m, los números de adelante se multiplican aparte.
+  const vagones = (v, K) => {
+    const a = v.a, b = v.b, sitio = Math.ceil(a - 0.001), hueco = mez(44, 4, v.j), extra = 80 * clip(v.m), total = extra + 38 * (sitio + b) - 8 + hueco;
+    const x0 = 170 - total / 2, xa = x0 + extra, xb = xa + 38 * sitio - 4 + hueco, na = Math.round(a), nb = Math.round(b);
+    let h = '';
+    for (let i = 0; i < 5; i++) h += K.f(clip(a - i), K.r(xa + 38 * i, 42, 34, 40, 'fa', 6) + K.t(xa + 38 * i + 17, 68, '10', 'b ta'));
+    for (let i = 0; i < 3; i++) h += K.f(clip(b - i), K.r(xb + 38 * i, 42, 34, 40, 'fg', 6) + K.t(xb + 38 * i + 17, 68, '10', 'b tg'));
+    h += K.f(2 * v.m - 1, K.r(x0, 42, 70, 40, 'ff', 6) + K.t(x0 + 35, 68, '3 · 2', 'b tf'));
+    h += K.f(1 - 2 * v.j, K.t(xa + (38 * a - 4) / 2, 106, `10${SUP(na)}`, 'b ta') + K.t(xb + (38 * b - 4) / 2, 106, `10${SUP(nb)}`, 'b tg'));
+    h += K.f(2 * v.j - 1, K.cota(xa, 96, xb + 38 * b - 4, 96, '') + K.t(xa + (38 * (a + b) - 8 + hueco) / 2, 130, `10${SUP(na + nb)}`, 'B to'));
+    h += K.f(v.n, K.t(170, 164, v.m > 0.5 ? '3 000 · 20 = 60 000' : '100 · 1 000 = 100 000', 'b'));
+    return K.f(v.g, h) + K.f(v.est, VV.chip(170, 192, '2 800 · 19 ≈ 3 000 · 20', 'fc', 'tg'));
+  };
 
   // ------------------------------------------------------------------------------------- 1 · cuadrado y raíz cuadrada
   xpLec('icf-ma-potencias-1', [
     ['La raíz es el lado',
-      xpMira('potencia', 'La **raíz cuadrada** hace lo contrario del cuadrado: da el área y pregunta por el lado.', { modo: 'lado' }, [
-        ['Un tapete cuadrado tiene 49 cuadritos. ¿Cuánto mide su lado?', { s: 1 }],
+      xpMira('dibujo', 'La **raíz cuadrada** hace lo contrario del cuadrado: da el área y pregunta por el lado.', { dib: tapete, v: { q: 0, s: 0, r: 0, d: 0 }, alto: 204 }, [
+        ['Un tapete cuadrado tiene 49 cuadritos. ¿Cuánto mide su lado?', { q: 1 }],
         ['Probemos lados: con 5 hay 25 cuadritos, muy pocos.', { s: 5 }, '$5^2 = 25$'],
         ['Con 7 hay justo 49: el lado es 7.', { s: 7 }, '$7^2 = 49$'],
-        ['Eso se escribe con el signo de raíz: la raíz de 49 es 7.', { s: 7 }, '$\\sqrt{49} = 7$'],
-        ['La raíz deshace el cuadrado: elevar 7 da 49 y sacar raíz vuelve a 7.', { s: 7 }, '$\\sqrt{7^2} = 7$'],
+        ['Eso se escribe con el signo de raíz: la raíz de 49 es 7.', { r: 1 }, '$\\sqrt{49} = 7$'],
+        ['La raíz deshace el cuadrado: elevar 7 da 49 y sacar raíz vuelve a 7.', { d: 1 }, '$\\sqrt{7^2} = 7$'],
       ], 'La raíz cuadrada es el lado del cuadrado que tiene esa área: $\\sqrt{49} = 7$ porque $7 \\cdot 7 = 49$.'),
       xpHaz('potencia', 'Un tapete cuadrado tiene **81** cuadritos. Arrastra el lado hasta que el cuadrado tenga 81.', { modo: 'lado', meta: 9, max: 12 }, '$\\sqrt{81} = 9$, porque $9 \\cdot 9 = 81$.')],
     ['El signo y la potencia',
@@ -4748,10 +4825,10 @@ const XLAB = (() => {
       xpHaz('dibujo', 'Arrastra la bandera hasta $\\sqrt{12}$, en décimas: el cuadrado de tu número debe quedar lo más cerca posible de 12.', { dib: encierra, v: { x: 2, lo: 2, hi: 7 }, metas: { x: 3.5 }, alto: 196,
         manijas: [{ k: 'x', min: 2, max: 7, paso: 0.1, et: 'tu número' }], lee: v => `$${v.x}^2 = ${Math.round(v.x * v.x * 100) / 100}$`, dice: v => (v.x * v.x > 12.25 ? 'Su cuadrado se pasa de 12.' : v.x * v.x < 12.25 ? 'Su cuadrado se queda corto.' : 'Muy cerca de 12.') }, '$9 < 12 < 16$: está entre 3 y 4. Y $3.5^2 = 12.25$ es lo más cerca de 12.')],
     ['Si el lado crece',
-      xpMira('potencia', 'Cuando el lado de un cuadrado se multiplica, el área crece **mucho más**: por el número al cuadrado.', { modo: 'lado' }, [
+      xpMira('dibujo', 'Cuando el lado de un cuadrado se multiplica, el área crece **mucho más**: por el número al cuadrado.', { dib: crece, v: { s: 0, c: 0 }, alto: 190 }, [
         ['Un cuadrado de lado 3 tiene 9 cuadritos.', { s: 3 }, '$3^2 = 9$'],
         ['Si el lado se duplica, a 6, el área no se duplica: son 36 cuadritos.', { s: 6 }, '$6^2 = 36$'],
-        ['36 son 4 veces 9: lado por 2, área por 4.', { s: 6 }, '$2^2 = 4$'],
+        ['36 son 4 veces 9: lado por 2, área por 4.', { c: 1 }, '$2^2 = 4$'],
         ['Si el lado se triplica, a 9, hay 81 cuadritos: 9 veces los de antes.', { s: 9 }, '$3^2 = 9$'],
       ], 'Si el lado se multiplica por un número, el área se multiplica por ese número al cuadrado.'),
       xpHaz('potencia', 'Un cuadrado de lado 2 tiene 4 cuadritos. Arrastra el lado hasta uno con **16 veces** esos cuadritos.', { modo: 'lado', meta: 8, max: 10 }, '16 veces 4 son 64: lado 8. El lado creció 4 veces, porque $4^2 = 16$.')],
@@ -4763,24 +4840,24 @@ const XLAB = (() => {
     conecta: 'icf-ma-base-1',
     desde: [
       ['Desde cero: el cuadrado es un área',
-        xpMira('potencia', '**Elevar al cuadrado** es multiplicar un número por sí mismo. Se ve como los cuadritos de un cuadrado.', { modo: 'lado' }, [
+        xpMira('dibujo', '**Elevar al cuadrado** es multiplicar un número por sí mismo. Se ve como los cuadritos de un cuadrado.', { dib: cuadritos, v: { s: 0, e: 0, no: 0 }, alto: 204 }, [
           ['En la lección de enteros multiplicar era repetir. Aquí repetimos el mismo número.', { s: 1 }],
           ['Un cuadrado de lado 3: 3 filas de 3 cuadritos.', { s: 3 }, '$3 \\cdot 3 = 9$'],
-          ['Eso se escribe con un 2 pequeño arriba: 3 al cuadrado.', { s: 3 }, '$3^2 = 9$'],
+          ['Eso se escribe con un 2 pequeño arriba: 3 al cuadrado.', { e: 1 }, '$3^2 = 9$'],
           ['Con lado 5 son 5 filas de 5: 25 cuadritos.', { s: 5 }, '$5^2 = 25$'],
-          ['Ojo: 5 al cuadrado no es 5 por 2. Es 5 por 5.', { s: 5 }, '$5^2 \\neq 10$'],
+          ['Ojo: 5 al cuadrado no es 5 por 2. Es 5 por 5.', { no: 1 }, '$5^2 \\neq 10$'],
         ], 'Elevar al cuadrado es multiplicar un número por sí mismo: $5^2 = 5 \\cdot 5 = 25$, los cuadritos de un cuadrado de lado 5.'),
         xpHaz('potencia', 'Arrastra el lado hasta un cuadrado de **25** cuadritos.', { modo: 'lado', meta: 5, max: 10 }, '$5^2 = 25$: lado 5.'),
         xpHaz('fichas', 'Pon el valor de cada cuadrado.', { slots: fila('8²', '10²', '1²'), fichas: ['64', '100', '1', '16', '20', '2'], meta: ['64', '100', '1'], alto: 96, pista: 'Multiplica cada número por sí mismo, no por 2.' }, '$8^2 = 64$, $10^2 = 100$ y $1^2 = 1$.')],
     ],
     despues: [
       ['Más difícil: dos números con el mismo cuadrado',
-        xpMira('recta', 'Si un número al cuadrado da 49, **hay dos respuestas**: una positiva y una negativa.', { modo: 'llegar', min: -8, max: 8, desde: 0 }, [
-          ['¿Qué número multiplicado por sí mismo da 49?', { de: 0, a: 0, marcas: [0] }],
-          ['El 7, porque 7 por 7 es 49.', { de: 0, a: 7 }, '$7 \\cdot 7 = 49$'],
-          ['Pero también el −7: menos por menos da más.', { de: 7, a: -7, marcas: [7, -7] }, '$(-7)(-7) = 49$'],
-          ['Los dos están a 7 pasos del cero, uno a cada lado.', { de: -7, a: -7, marcas: [7, -7] }, '$x^2 = 49 \\Rightarrow x = 7 \\text{ o } x = -7$'],
-          ['El signo de raíz da solo el positivo: la raíz de 49 es 7.', { de: -7, a: 7, marcas: [7, -7] }, '$\\sqrt{49} = 7$'],
+        xpMira('dibujo', 'Si un número al cuadrado da 49, **hay dos respuestas**: una positiva y una negativa.', { dib: gemelos, v: { q: 0, x: 0, y: 0, d: 0, r: 0 }, alto: 226 }, [
+          ['¿Qué número multiplicado por sí mismo da 49?', { q: 1 }],
+          ['El 7, porque 7 por 7 es 49.', { x: 1 }, '$7 \\cdot 7 = 49$'],
+          ['Pero también el −7: menos por menos da más.', { y: 1 }, '$(-7)(-7) = 49$'],
+          ['Los dos están a 7 pasos del cero, uno a cada lado.', { d: 1 }, '$x^2 = 49 \\Rightarrow x = 7 \\text{ o } x = -7$'],
+          ['El signo de raíz da solo el positivo: la raíz de 49 es 7.', { r: 1 }, '$\\sqrt{49} = 7$'],
         ], 'Si $x^2 = 49$, x puede ser 7 o −7. El signo de raíz, $\\sqrt{49}$, da solo el 7.'),
         xpHaz('fichas', 'Pon los **dos** números que al cuadrado dan **100**.', { slots: fila('el positivo', 'el negativo'), fichas: ['10', '−10', '50', '−50'], meta: ['10', '−10'], alto: 96, pista: 'Piensa qué número por sí mismo da 100 y no olvides el negativo.' }, '$10^2 = 100$ y $(-10)^2 = 100$.')],
     ],
@@ -4799,12 +4876,12 @@ const XLAB = (() => {
   // ----------------------------------------------------------------------------------------- 2 · potencias de diez
   xpLec('icf-ma-potencias-2', [
     ['Multiplicar potencias de diez',
-      xpMira('potencia', 'Multiplicar potencias de diez es **juntar los ceros**: los exponentes se suman.', { base: 10 }, [
-        ['100 por 1 000: el primero tiene dos dieces y el segundo, tres.', { base: 10, grupos: [2, 3] }],
-        ['Juntos son cinco dieces multiplicados: cinco ceros.', { base: 10, grupos: [2, 3], junta: true }, '$10^2 \\cdot 10^3 = 10^5$'],
-        ['Por eso 100 por 1 000 da 100 000: los ceros se juntan.', { base: 10, grupos: [2, 3], junta: true }, '$100 \\cdot 1\\,000 = 100\\,000$'],
-        ['Con números distintos de 10 se multiplican aparte: 3 000 por 20 son 6 con cuatro ceros.', { base: 10, grupos: [3, 1], junta: true }, '$3 \\cdot 2 \\cdot 10^{3+1} = 60\\,000$'],
-        ['Para estimar, cada número se redondea a una cifra con ceros: 2 800 es casi 3 000.', { base: 10, grupos: [3, 1], junta: true }, '$2\\,800 \\cdot 19 \\approx 3\\,000 \\cdot 20$'],
+      xpMira('dibujo', 'Multiplicar potencias de diez es **juntar los ceros**: los exponentes se suman.', { dib: vagones, v: { a: 2, b: 3, g: 0, j: 0, n: 0, m: 0, est: 0 }, alto: 208 }, [
+        ['100 por 1 000: el primero tiene dos dieces y el segundo, tres.', { g: 1 }],
+        ['Juntos son cinco dieces multiplicados: cinco ceros.', { j: 1 }, '$10^2 \\cdot 10^3 = 10^5$'],
+        ['Por eso 100 por 1 000 da 100 000: los ceros se juntan.', { n: 1 }, '$100 \\cdot 1\\,000 = 100\\,000$'],
+        ['Con números distintos de 10 se multiplican aparte: 3 000 por 20 son 6 con cuatro ceros.', { a: 3, b: 1, m: 1 }, '$3 \\cdot 2 \\cdot 10^{3+1} = 60\\,000$'],
+        ['Para estimar, cada número se redondea a una cifra con ceros: 2 800 es casi 3 000.', { est: 1 }, '$2\\,800 \\cdot 19 \\approx 3\\,000 \\cdot 20$'],
       ], 'Al multiplicar potencias de diez se suman los exponentes: $10^2 \\cdot 10^3 = 10^5$.'),
       xpHaz('fichas', 'Junta los ceros: pon el resultado de cada producto.', { slots: fila('10² · 10⁴', '10⁵ · 10³'), fichas: ['10⁶', '10⁸', '10¹⁵', '10⁹'], meta: ['10⁶', '10⁸'], alto: 96, pista: 'Los exponentes se suman: 2 + 4 y 5 + 3.' }, '$10^{2+4} = 10^6$ y $10^{5+3} = 10^8$.')],
     ['Hacia lo pequeño',
@@ -4829,8 +4906,8 @@ const XLAB = (() => {
       xpMira('dibujo', 'Para saber **cuántas veces más grande** es algo, se cuentan los saltos de × 10 entre los dos.', { dib: escalera, v: { k: 0, b: 0, lo: -2, hi: 4, tb: 'persona', t: 'una persona: 10⁰ = 1 m' }, alto: 150 }, [
         ['Una persona mide más o menos 1 m: diez a la cero.', {}],
         ['Un edificio mide 100 m. Saltemos de 10 en 10.', { k: 2, t: 'un edificio: 10² = 100 m' }, '$10^0 \\cdot 10^2 = 10^2$'],
-        ['Dos saltos de × 10: el edificio es 100 veces más alto.', { k: 2 }, '$10^2 \\div 10^0 = 10^2 = 100$'],
-        ['La cuenta es restar los exponentes: 2 menos 0.', { k: 2 }, '$2 - 0 = 2$'],
+        ['Dos saltos de × 10: el edificio es 100 veces más alto.', { k: 2, t: 'dos saltos: 100 veces' }, '$10^2 \\div 10^0 = 10^2 = 100$'],
+        ['La cuenta es restar los exponentes: 2 menos 0.', { k: 2, t: 'exponentes: 2 − 0 = 2' }, '$2 - 0 = 2$'],
       ], 'Para comparar potencias de diez se restan los exponentes: cada salto de × 10 es diez veces más.'),
       xpHaz('dibujo', 'Una pulga mide $10^{-3}$ m y un perro, 1 m. Salta desde la pulga hasta el perro.', { dib: escalera, v: { k: 0, b: -3, lo: -4, hi: 2, tb: 'pulga', t: 'un perro: 1 m' }, metas: { k: 3 }, alto: 200,
         manijas: [{ k: 'k', min: 0, max: 5, paso: 1, et: 'saltos de × 10' }], lee: v => `$10^{-3} \\cdot 10^{${v.k}} = 10^{${v.k - 3}}$` }, 'Tres saltos: el perro es $10^3 = 1\\,000$ veces más largo.')],
@@ -4842,7 +4919,7 @@ const XLAB = (() => {
     conecta: 'icf-ma-potencias-1',
     desde: [
       ['Desde cero: un uno con ceros',
-        xpMira('potencia', 'Una **potencia** repite un factor. Con el 10, el exponente cuenta los ceros.', { base: 10 }, [
+        xpMira('dibujo', 'Una **potencia** repite un factor. Con el 10, el exponente cuenta los ceros.', { dib: ceros, v: { e: 0 }, alto: 212 }, [
           ['Antes elevamos al cuadrado: dos factores iguales. Puede haber más.', { e: 1 }, '$10^1 = 10$'],
           ['Dos factores de 10: un uno con dos ceros.', { e: 2 }, '$10^2 = 100$'],
           ['Tres factores: un uno con tres ceros, mil.', { e: 3 }, '$10^3 = 1\\,000$'],
@@ -4969,6 +5046,132 @@ const XLAB = (() => {
   const bolsa = (v, K) => Array.from({ length: Math.round(v.n) }, (_, i) => K.c(58 + (i % 8) * 32, 60 + Math.floor(i / 8) * 36, 12, i < Math.round(v.k) ? 'fA' : 'fG')).join('') + K.t(170, 160, v.t || '', 'ta');
   const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 80, et: e }));
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  const mez = (a, b, t) => a + (b - a) * clip(t);
+  // Buses y trenes: con «y» cada bus se une con cada tren; con «o» se escoge uno solo entre todos.
+  const eleccion = (v, K) => {
+    const YB = i => 48 + 34 * i, YT = j => 32 + 31 * j;
+    let h = '', l = '';
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) l += K.f(clip(v.y * 20 - (i * 5 + j)), K.l(80, YB(i) + 11, 260, YT(j) + 11, 'lm'));
+    h += K.f(clip(v.y * 2), l);
+    let m = K.t(55, 20, 'buses', 'ta') + K.t(285, 20, 'trenes', 'tg');
+    for (let i = 0; i < 4; i++) m += K.r(30, YB(i), 50, 22, 'fa', 6) + K.t(55, YB(i) + 16, `B${i + 1}`, 's') + K.c(40, YB(i) + 23, 3, 'fk') + K.c(70, YB(i) + 23, 3, 'fk');
+    for (let j = 0; j < 5; j++) m += K.r(260, YT(j), 50, 22, 'fg', 6) + K.t(285, YT(j) + 16, `T${j + 1}`, 's');
+    h += K.f(v.a, m);
+    h += K.f(2 * v.y - 1, K.r(122, 76, 96, 32, 'fc', 10) + K.t(170, 98, '20 viajes', 'b ta'));
+    h += K.f(v.o, `<rect class="xl lg d gr" x="20" y="28" width="70" height="154" rx="12"/><rect class="xl lg d gr" x="250" y="26" width="70" height="157" rx="12"/>` + K.t(170, 86, '9 opciones', 'b tg') + K.t(170, 110, 'eliges una', 's tm') +
+      VV.flecha(150, 124, 92, YB(1) + 11, 'lg gr', { fluye: true }) + VV.punto(82, YB(1) + 11, 'fG', 5));
+    h += K.f(v.q, VV.chip(88, 204, 'y: 4 · 5 = 20', 'fa') + VV.chip(252, 204, 'o: 4 + 5 = 9', 'fg'));
+    return h + K.f(v.r, K.t(170, 236, '«y» multiplica · «o» suma', 'b'));
+  };
+  // Cuatro situaciones en las que dos cosas cambian de lugar: ¿resulta otra cosa o la misma?
+  const cambia = (v, K) => {
+    const P = [[6, 4], [176, 4], [6, 116], [176, 116]], keys = [v.a, v.b, v.c, v.d];
+    const nom = ['oro y plata', 'dos sabores', 'clave de 3', 'equipo de 4'], importa = [true, false, true, false];
+    let h = '';
+    P.forEach(([x, y], i) => {
+      const cx = x + 79, cy = y + 46, t = clip(keys[i]), sube = Math.sin(Math.PI * t);
+      h += K.r(x, y, 158, 106, 'fc', 12) + K.t(cx, y + 16, nom[i], 's');
+      if (i === 0) {
+        h += K.r(cx - 42, cy + 4, 36, 22, 'fg', 4) + K.r(cx + 6, cy + 10, 36, 16, 'fz', 3) + K.t(cx - 24, cy + 20, '1.º', 's') + K.t(cx + 24, cy + 22, '2.º', 's');
+        h += VV.bola(cx - 24 + 48 * t, cy - 6 - 8 * sube, 9, 'fa', 'A') + VV.bola(cx + 24 - 48 * t, cy - 6 + 12 * sube, 9, 'ff', 'B');
+      } else if (i === 1) {
+        h += K.p([[cx - 20, cy + 4], [cx + 20, cy + 4], [cx + 13, cy + 28], [cx - 13, cy + 28]], 'fa') +
+          K.c(cx + 20 * sube, cy - 3 - 15 * t, 9, 'fG') + K.c(cx - 20 * sube, cy - 18 + 15 * t, 9, 'fF');
+      } else if (i === 2) {
+        [['1', -34 + 68 * t, -22 * sube], ['2', 0, 0], ['3', 34 - 68 * t, 22 * sube]].forEach(([d, dx, dy]) => { h += K.r(cx + dx - 12, cy - 4 + dy, 24, 20, 'fa', 5) + K.t(cx + dx, cy + 12 + dy, d, 'b'); });
+      } else {
+        ['A', 'B', 'C', 'D'].forEach((n, k) => { const [px, py] = K.at(cx, cy + 2, 17, 90 * k + 180 * t); h += VV.bola(px, py, 9, 'fg', n); });
+      }
+      const dice = v.e > 0.5 ? (importa[i] ? 'permutación' : 'combinación') : importa[i] ? 'importa' : 'no importa';
+      h += K.f(2 * t - 1, VV.chip(cx, y + 89, dice, importa[i] ? 'ff' : 'fa'));
+    });
+    return h;
+  };
+  // Siete corredoras y tres puestos: cada puesto que se llena deja una opción menos.
+  const podio = (v, K) => {
+    const X = i => 41 + 43 * i, sube = { 3: [170, 118, v.a], 1: [90, 134, v.b], 5: [250, 144, v.c] };
+    let h = K.r(60, 150, 60, 42, 'fc', 5) + K.r(140, 134, 60, 58, 'fg', 5) + K.r(220, 160, 60, 32, 'ff', 5) + K.t(90, 208, 'plata', 's tm') + K.t(170, 208, 'oro', 's tm') + K.t(250, 208, 'bronce', 's tm');
+    h += K.f(2 * v.a - 1, K.t(170, 172, '7', 'B')) + K.f(2 * v.b - 1, K.t(90, 180, '6', 'B')) + K.f(2 * v.c - 1, K.t(250, 184, '5', 'B'));
+    const quedan = 7 - [v.a, v.b, v.c].filter(x => x > 0.5).length;
+    for (let i = 0; i < 7; i++) { const s = sube[i], t = s ? clip(s[2]) : 0; h += K.f(v.r, VV.bola(mez(X(i), s ? s[0] : 0, t), mez(52, s ? s[1] : 0, t), 13, t > 0.5 ? 'fa' : 'fc', i + 1)); }
+    h += K.f(v.r * (1 - 2 * v.t), K.t(14, 94, `quedan ${quedan}`, 's tm', 'start'));
+    return h + K.f(v.t, K.t(170, 22, '7 · 6 · 5 = 210', 'b to'));
+  };
+  // Tres personas en seis órdenes son un solo grupo; por eso se divide.
+  const seisUno = (v, K) => {
+    const ORD = ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'];
+    let h = K.f(v.g, ['A', 'B', 'C'].map((n, i) => VV.bola(136 + 34 * i, 22, 13, ['fa', 'fg', 'ff'][i], n)).join(''));
+    ORD.forEach((s, i) => { const x = 70 + 100 * (i % 3), y = 50 + 36 * Math.floor(i / 3); h += K.f(clip(v.o * 6 - i), K.r(x - 34, y, 68, 28, v.s > 0.5 ? 'fa' : 'fc', 7) + K.t(x, y + 20, s, 'b')); });
+    h += K.f(v.s, `<rect class="xl lg d gr" x="24" y="42" width="292" height="80" rx="22"/>` + K.t(170, 140, 'un solo grupo: 6 órdenes', 'tg'));
+    let b = '';
+    for (let i = 0; i < 35; i++) b += K.f(clip(v.n * 35 - i), K.r(31 + 8 * i, 152, 6, 18, 'fa', 2));
+    h += K.f(v.n, b + K.t(170, 190, '210 ÷ 6 = 35 grupos', 'ta'));
+    let d = '';
+    for (let i = 0; i < 7; i++) d += K.c(74 + 32 * i, 214, 9, i < 5 ? 'fA' : 'fG');
+    return h + K.f(v.m, d + `<rect class="xl la" x="60" y="201" width="156" height="26" rx="13"/>` + K.t(170, 246, 'escoger 5 es dejar 2: 21', 'tg'));
+  };
+  // Las caras del dado que sirven se encienden y la marca se mueve entre 0 y 1.
+  const dado = (v, K) => {
+    const PIP = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
+    let h = '';
+    PIP.forEach((l, i) => {
+      const x = 45 + 50 * i, f = Math.max(i === 2 ? v.tres : 0, i % 2 ? v.par : 0, v.all);
+      h += K.f(v.d, K.r(x - 20, 24, 40, 40, 'fc', 9) + K.f(f, K.r(x - 20, 24, 40, 40, 'fa', 9)) + l.map(([a, b]) => K.c(x + 10 * a, 44 + 10 * b, 3.4, 'fk')).join(''));
+    });
+    h += K.l(40, 142, 300, 142, 'gr') + [0, 1 / 6, 1 / 3, 0.5, 2 / 3, 5 / 6, 1].map(t => K.l(40 + 260 * t, 136, 40 + 260 * t, 148, 'lm')).join('');
+    h += K.t(40, 168, '0', 'b') + K.t(300, 168, '1', 'b') + K.t(14, 188, 'imposible', 's tm', 'start') + K.t(326, 188, 'seguro', 's tm', 'end');
+    const dice = v.all > 0.5 ? 'menos de 7: 1' : v.par > 0.5 ? 'par: 1/2' : v.tres > 0.5 ? 'un 3: 1/6' : 'un 7: 0';
+    const x = 40 + 260 * v.m;
+    return h + K.f(v.q, VV.flecha(Math.max(70, Math.min(270, x)), 112, x, 132, 'la') + VV.chip(Math.max(70, Math.min(270, x)), 98, dice, 'fa') + VV.punto(x, 142));
+  };
+  // Lo contrario completa el 100 %; con dos dados se cuentan las parejas de cada suma.
+  const parejas = (v, K) => {
+    let h = K.f(v.a, K.r(20, 14, 90, 24, 'fa', 6) + K.r(110, 14, 210, 24, 'fg', 6) + K.t(65, 31, 'llueve 30 %', 's') + K.t(215, 31, 'no llueve 70 %', 's'));
+    let g = '';
+    for (let a = 1; a <= 6; a++) {
+      g += K.t(40 + 23 * a - 12, 56, a, 's ta') + K.t(30, 61 + 23 * a - 7, a, 's tg');
+      for (let b = 1; b <= 6; b++) {
+        const x = 40 + 23 * (a - 1), y = 62 + 23 * (b - 1), s = a + b;
+        g += K.r(x, y, 21, 21, 'fc', 4) + (s === 3 ? K.f(v.s3, K.r(x, y, 21, 21, 'fA', 4)) : '') + (s === 2 ? K.f(v.s2, K.r(x, y, 21, 21, 'fG', 4)) : '') + (s === 7 ? K.f(v.c, K.r(x, y, 21, 21, 'ff', 4)) : '');
+      }
+    }
+    h += K.f(v.g, g + K.t(194, 76, '36 parejas', 'b', 'start'));
+    h += K.f(v.s3, K.t(194, 102, 'suma 3: 2 de 36', 's ta', 'start')) + K.f(v.s2, K.t(194, 124, 'suma 2: 1 de 36', 's tg', 'start'));
+    let b = K.l(196, 192, 320, 192, 'lm');
+    [[2, 1, 'fG'], [3, 2, 'fA'], [7, 6, 'ff']].forEach(([s, n, t], i) => { const x = 214 + 42 * i; b += K.r(x - 12, 192 - 8 * n * clip(v.c), 24, 8 * n * clip(v.c), t, 3) + K.t(x, 210, `${s}`, 's tm'); });
+    b += K.t(298, 138, '6 de 36', 's tf');
+    return h + K.f(v.c, b);
+  };
+  // Veinte personas; el lazo encierra a quienes cuentan como total y se pintan las que sirven.
+  const entre = (v, K) => {
+    const X = i => 82 + 24 * i, borde = n => 70 + 24 * n, rt = borde(v.rt), rb = borde(v.rb), medio = 76, bajo = 76 + 50 * clip(v.bt), f = Math.round(v.f);
+    let h = '';
+    for (let fil = 0; fil < 2; fil++) {
+      h += K.t(8, 56 + 50 * fil, fil ? 'hombres' : 'mujeres', 's tm', 'start');
+      for (let i = 0; i < 10; i++) {
+        const gafas = i < (fil ? 2 : 4), dentro = fil ? v.bt > 0.5 && i + 0.5 < v.rb : i + 0.5 < v.rt, sirve = f === 0 ? !fil : f === 1 ? gafas : !fil && gafas;
+        let p = K.c(X(i), 52 + 50 * fil, 9, sirve && dentro ? (f === 1 ? 'fG' : 'fA') : 'fc');
+        if (gafas) p += `<circle class="xl" cx="${X(i) - 4}" cy="${49 + 50 * fil}" r="3.4"/><circle class="xl" cx="${X(i) + 4}" cy="${49 + 50 * fil}" r="3.4"/>`;
+        h += K.f(v.g * (dentro ? 1 : 0.3), p);
+      }
+    }
+    h += K.f(v.g, K.pl([[70, 30], [rt, 30], [rt, medio], [rb, medio], [rb, bajo], [70, bajo], [70, 30]], 'lf gr'));
+    const [frac, dice] = v.s > 0.5 ? ['4/10  y  4/6', 'el mismo 4, otro total'] : f === 0 ? ['10/20', 'entre todos: mujer'] : f === 1 ? ['6/20', 'entre todos: con gafas'] : v.rt > 7 ? ['4/10', 'entre las mujeres: gafas'] : ['4/6', 'entre los de gafas: mujer'];
+    return h + K.f(v.g, K.t(170, 164, frac, 'B ta') + K.t(170, 192, dice, v.s > 0.5 ? 'tg' : 'tm'));
+  };
+  // Un cuadrado de área 1: las columnas son lo que hace A y las franjas, lo que hace B.
+  const cuadro = (v, K) => {
+    let h = K.f(v.i, K.r(96, 34, 160, 152, 'fc', 4));
+    h += K.f(v.d, K.r(96, 34, 80, 152, 'fa', 3) + K.r(176, 34, 80, 38, 'fa', 3) + K.t(88, 100, 'alguno:', 's ta', 'end') + K.t(300, 70, '5/8', 'B ta'));
+    h += K.f(v.c, K.r(176, 72, 80, 114, 'ff', 3) + K.t(300, 134, '3/8', 'B tf') + K.t(300, 156, 'ninguno', 's tf'));
+    h += K.f(v.e, K.r(96, 34, 80, 38, 'fG', 3) + K.t(170, 214, 'aquí aciertan los dos: se contaría doble', 's tg'));
+    let l = K.l(176, 34, 176, 186, '');
+    for (let k = 1; k < 4; k++) l += K.l(96, 34 + 38 * k, 256, 34 + 38 * k, k === 1 ? '' : 'lm');
+    return h + K.f(v.a, l + K.t(136, 24, 'A acierta', 's') + K.t(216, 24, 'A falla', 's') + K.t(88, 57, 'B acierta', 's', 'end') + K.t(88, 133, 'B falla', 's', 'end'));
+  };
+
   xpLec('icf-ma-azar-1', [
     ['Y multiplica',
       xpMira('dibujo', 'Empecemos por la idea: si haces una cosa **y además** otra, los casos se multiplican.', { dib: arbol, v: { a: 2, b: 3, f: 0, t: '' }, alto: 212 }, [
@@ -4980,12 +5183,12 @@ const XLAB = (() => {
       ], 'Una cosa y además otra: se multiplica.'),
       xpHaz('dibujo', 'Hay 3 sopas. Mueve los jugos hasta que haya **15** almuerzos de sopa y jugo.', { dib: (v, K) => arbol({ a: 3, b: v.b, f: 1 }, K), v: { b: 2 }, metas: { b: 5 }, alto: 260, manijas: [{ k: 'b', min: 1, max: 7, paso: 1, et: 'jugos' }], lee: v => `$3 \\cdot ${v.b} = ${3 * v.b}$`, dice: () => 'Cada sopa va con cada jugo.' }, '$3 \\cdot 5 = 15$.')],
     ['O suma',
-      xpMira('fichas', 'Segunda idea: si escoges **una sola** cosa, los casos se suman.', { slots: fila('y', 'o'), fichas: ['20', '9'], alto: 96 }, [
-        ['Hay 4 buses y 5 trenes.', {}],
-        ['Ir en bus y volver en tren: dos decisiones.', { pon: { 0: '20' } }, '$4 \\cdot 5 = 20$'],
-        ['Ir en bus o en tren: una sola decisión.', { pon: { 1: '9' } }, '$4 + 5 = 9$'],
-        ['Pregúntate si al final tienes una cosa o dos.', { marca: [0, 1] }],
-        ['Y multiplica; o, escogiendo una sola, suma.', { marca: [] }],
+      xpMira('dibujo', 'Segunda idea: si escoges **una sola** cosa, los casos se suman.', { dib: eleccion, v: { a: 0, y: 0, o: 0, q: 0, r: 0 }, alto: 244 }, [
+        ['Hay 4 buses y 5 trenes.', { a: 1 }],
+        ['Ir en bus y volver en tren: dos decisiones.', { y: 1 }, '$4 \\cdot 5 = 20$'],
+        ['Ir en bus o en tren: una sola decisión.', { y: 0, o: 1 }, '$4 + 5 = 9$'],
+        ['Pregúntate si al final tienes una cosa o dos.', { q: 1 }],
+        ['Y multiplica; o, escogiendo una sola, suma.', { r: 1 }],
       ], 'Dos decisiones se multiplican; una sola elección entre grupos se suma.'),
       xpHaz('fichas', '6 libros y 3 revistas. Pon cuántas maneras hay de llevar un libro **y** una revista, y de llevar **una sola** cosa.', { slots: fila('libro y revista', 'una sola'), fichas: ['18', '9', '63', '3', '36'], meta: ['18', '9'], alto: 96, pista: 'La primera son dos decisiones; la segunda, una.' }, '$6 \\cdot 3 = 18$ y $6 + 3 = 9$.')],
     ['Lo que se cuenta dos veces',
@@ -5003,30 +5206,30 @@ const XLAB = (() => {
 
   xpLec('icf-ma-azar-2', [
     ['¿Importa el orden?',
-      xpMira('hoja', 'Empecemos por la idea: cambia dos de lugar y mira si el resultado **es otro**.', { letras: ['A', 'B', 'C', 'D'], paras: [['Oro y plata entre atletas'], ['Dos sabores en un vaso'], ['Una clave de tres cifras'], ['Un equipo de cuatro']] }, [
-        ['Si cambias oro y plata, gana otro: importa.', { luz: [0], nota: { 0: 'con orden' } }],
-        ['Mango y mora o mora y mango: el mismo vaso.', { luz: [1], nota: { 1: 'sin orden' } }],
-        ['123 no abre lo que abre 321.', { luz: [2], nota: { 2: 'con orden' } }],
-        ['El equipo es el mismo aunque los nombres estén al revés.', { luz: [3], nota: { 3: 'sin orden' } }],
-        ['Con orden es permutación; sin orden, combinación.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: cambia dos de lugar y mira si el resultado **es otro**.', { dib: cambia, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 224 }, [
+        ['Si cambias oro y plata, gana otro: importa.', { a: 1 }],
+        ['Mango y mora o mora y mango: el mismo vaso.', { b: 1 }],
+        ['123 no abre lo que abre 321.', { c: 1 }],
+        ['El equipo es el mismo aunque los nombres estén al revés.', { d: 1 }],
+        ['Con orden es permutación; sin orden, combinación.', { e: 1 }],
       ], 'Cambia el orden: si sale otra cosa, importa.'),
       xpHaz('hoja', 'Subraya los **dos** casos en que el orden **no** importa.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0, 2], paras: [['Escoger tres cartas para quedarse'], ['Presidenta y secretaria'], ['Dos amigos para ir al cine'], ['Las letras de una placa']], pista: 'En alguno, cambiar de lugar cambia el resultado.' }, 'Las cartas y los amigos son los mismos.')],
     ['Con orden',
-      xpMira('fichas', 'Segunda idea: con orden, cada puesto **gasta** una opción.', { slots: fila('1.º', '2.º', '3.º', 'total').map(s => ({ ...s, w: 62 })), fichas: ['7', '6', '5', '210'], alto: 96 }, [
-        ['Siete corredoras y tres medallas.', {}],
-        ['Para el oro hay siete.', { pon: { 0: '7' } }],
-        ['Para la plata quedan seis.', { pon: { 1: '6' } }],
-        ['Para el bronce, cinco.', { pon: { 2: '5' } }],
-        ['Se multiplican: 210 podios.', { pon: { 3: '210' } }, '$7 \\cdot 6 \\cdot 5 = 210$'],
+      xpMira('dibujo', 'Segunda idea: con orden, cada puesto **gasta** una opción.', { dib: podio, v: { r: 0, a: 0, b: 0, c: 0, t: 0 }, alto: 214 }, [
+        ['Siete corredoras y tres medallas.', { r: 1 }],
+        ['Para el oro hay siete.', { a: 1 }],
+        ['Para la plata quedan seis.', { b: 1 }],
+        ['Para el bronce, cinco.', { c: 1 }],
+        ['Se multiplican: 210 podios.', { t: 1 }, '$7 \\cdot 6 \\cdot 5 = 210$'],
       ], 'Con orden: n por (n − 1) por… tantas veces como puestos.'),
       xpHaz('fichas', '9 personas, capitán y portero. Pon las opciones de cada puesto y el total.', { slots: fila('capitán', 'portero', 'total'), fichas: ['9', '8', '72', '81', '36', '17'], meta: ['9', '8', '72'], alto: 96, pista: 'Quien es capitán ya no puede ser portero.' }, '$9 \\cdot 8 = 72$.')],
     ['Sin orden se divide',
-      xpMira('hoja', 'Tercera idea: sin orden, cada grupo se contó **varias veces**.', { paras: [['ABC', 'ACB', 'BAC'], ['BCA', 'CAB', 'CBA']] }, [
-        ['Escoge a Ana, Beto y Caro.', { luz: [0] }],
-        ['Contando con orden aparecen seis veces.', { luz: [0, 1, 2, 3, 4, 5] }, '$3 \\cdot 2 \\cdot 1 = 6$'],
-        ['Pero es el mismo grupo.', { nota: { 0: 'el mismo', 1: 'el mismo' } }],
-        ['Con 7 personas: 210 con orden, entre 6.', {}, '$210 \\div 6 = 35$'],
-        ['Y escoger 5 de 7 es lo mismo que dejar 2.', {}, '$\\tfrac{7 \\cdot 6}{2} = 21$'],
+      xpMira('dibujo', 'Tercera idea: sin orden, cada grupo se contó **varias veces**.', { dib: seisUno, v: { g: 0, o: 0, s: 0, n: 0, m: 0 }, alto: 252 }, [
+        ['Escoge a Ana, Beto y Caro.', { g: 1 }],
+        ['Contando con orden aparecen seis veces.', { o: 1 }, '$3 \\cdot 2 \\cdot 1 = 6$'],
+        ['Pero es el mismo grupo.', { s: 1 }],
+        ['Con 7 personas: 210 con orden, entre 6.', { n: 1 }, '$210 \\div 6 = 35$'],
+        ['Y escoger 5 de 7 es lo mismo que dejar 2.', { m: 1 }, '$\\tfrac{7 \\cdot 6}{2} = 21$'],
       ], 'Sin orden: cuenta con orden y divide entre los órdenes del grupo.'),
       xpHaz('fichas', 'De 6 personas se escogen 2 sin orden. Pon las parejas con orden y sin orden.', { slots: fila('con orden', 'sin orden'), fichas: ['30', '15', '12', '36', '60'], meta: ['30', '15'], alto: 96, pista: 'Cada pareja salió dos veces.' }, '$6 \\cdot 5 = 30$ y $30 \\div 2 = 15$.')],
     ['Ahora sí, un problema',
@@ -5044,21 +5247,21 @@ const XLAB = (() => {
       ], 'Favorables entre posibles; y se compara la parte, no la cantidad.'),
       xpHaz('dibujo', 'Hay 12 bolas. Mueve las del color hasta que su probabilidad sea $\\tfrac13$.', { dib: (v, K) => bolsa({ n: 12, k: v.k }, K), v: { k: 1 }, metas: { k: 4 }, alto: 220, manijas: [{ k: 'k', min: 0, max: 12, paso: 1, et: 'del color' }], lee: v => `$\\tfrac{${v.k}}{12}$`, dice: () => 'Un tercio de doce.' }, '$\\tfrac{4}{12} = \\tfrac13$.')],
     ['De 0 a 1',
-      xpMira('fichas', 'Segunda idea: va de **0** (imposible) a **1** (seguro).', { slots: fila('un 7', 'un 3', 'par', 'menos de 7').map(s => ({ ...s, w: 64 })), fichas: ['0', '1/6', '1/2', '1'], alto: 96 }, [
-        ['Un dado de seis caras.', {}],
-        ['Que salga 7 es imposible.', { pon: { 0: '0' } }],
-        ['Que salga 3: una de seis.', { pon: { 1: '1/6' } }],
-        ['Que salga par: tres de seis.', { pon: { 2: '1/2' } }],
-        ['Menor que 7: siempre.', { pon: { 3: '1' } }],
+      xpMira('dibujo', 'Segunda idea: va de **0** (imposible) a **1** (seguro).', { dib: dado, v: { d: 0, q: 0, m: 0, tres: 0, par: 0, all: 0 }, alto: 196 }, [
+        ['Un dado de seis caras.', { d: 1 }],
+        ['Que salga 7 es imposible.', { q: 1 }],
+        ['Que salga 3: una de seis.', { m: 0.1667, tres: 1 }],
+        ['Que salga par: tres de seis.', { m: 0.5, tres: 0, par: 1 }],
+        ['Menor que 7: siempre.', { m: 1, par: 0, all: 1 }],
       ], 'Nunca es negativa ni pasa de 1.'),
       xpHaz('fichas', 'Una tarjeta del 1 al 5. Pon la probabilidad de que sea mayor que 3 y de que sea mayor que 5.', { slots: fila('mayor que 3', 'mayor que 5'), fichas: ['2/5', '0', '3/5', '1', '5/2'], meta: ['2/5', '0'], alto: 96, pista: 'Cuenta las que sirven: el 3 no es mayor que 3.' }, 'Sirven el 4 y el 5; mayor que 5 no hay.')],
     ['Lo contrario y dos dados',
-      xpMira('hoja', 'Tercera idea: lo que pasa y lo que no **completan 1**; con dos dados se cuentan **parejas**.', { letras: ['1', '2', '3'], paras: [['Llueve: 30 %'], ['Suman 3: (1, 2) y (2, 1)'], ['Suman 2: (1, 1)']] }, [
-        ['Si llueve con 30 %, no llueve con 70 %.', { luz: [0], nota: { 0: 'el resto: 70 %' } }],
-        ['Dos dados: 36 parejas ordenadas.', {}, '$6 \\cdot 6 = 36$'],
-        ['La suma 3 sale de dos parejas.', { luz: [1], nota: { 1: '2/36' } }],
-        ['La suma 2, de una sola.', { luz: [2], nota: { 2: '1/36' } }],
-        ['Por eso no todas las sumas son igual de fáciles.', { luz: [1, 2] }],
+      xpMira('dibujo', 'Tercera idea: lo que pasa y lo que no **completan 1**; con dos dados se cuentan **parejas**.', { dib: parejas, v: { a: 0, g: 0, s3: 0, s2: 0, c: 0 }, alto: 216 }, [
+        ['Si llueve con 30 %, no llueve con 70 %.', { a: 1 }],
+        ['Dos dados: 36 parejas ordenadas.', { g: 1 }, '$6 \\cdot 6 = 36$'],
+        ['La suma 3 sale de dos parejas.', { s3: 1 }],
+        ['La suma 2, de una sola.', { s2: 1 }],
+        ['Por eso no todas las sumas son igual de fáciles.', { c: 1 }],
       ], 'Contrario: 1 menos. Dos dados: 36 parejas ordenadas.'),
       xpHaz('fichas', 'Pon en cuántas parejas la suma es 4 y la probabilidad de que **no** sea 4.', { slots: fila('parejas', 'no es 4'), fichas: ['3', '33/36', '2', '3/36', '1/11'], meta: ['3', '33/36'], alto: 96, pista: 'Busca las parejas ordenadas, como (1, 3), y réstalas de 36.' }, 'Tres parejas; las otras 33 no.')],
     ['Ahora sí, un problema',
@@ -5067,12 +5270,12 @@ const XLAB = (() => {
 
   xpLec('icf-ma-azar-4', [
     ['¿Sobre quiénes?',
-      xpMira('hoja', 'Empecemos por la idea: la pregunta dice **entre quiénes** se escoge.', { paras: [['Mujeres: 10', 'con gafas 4'], ['Hombres: 10', 'con gafas 2'], ['Todos: 20', 'con gafas 6']] }, [
-        ['Entre todos, la de una mujer es 10 de 20.', { luz: [0, 4] }, '$\\tfrac{10}{20}$'],
-        ['Entre todos, con gafas: 6 de 20.', { luz: [4, 5] }, '$\\tfrac{6}{20}$'],
-        ['Entre las mujeres, con gafas: 4 de 10.', { luz: [0, 1], nota: { 0: 'ahora son 10' } }, '$\\tfrac{4}{10}$'],
-        ['Entre los de gafas, mujer: 4 de 6.', { luz: [1, 5], nota: { 2: 'ahora son 6' } }, '$\\tfrac46$'],
-        ['El mismo 4, sobre totales distintos.', { luz: [1] }],
+      xpMira('dibujo', 'Empecemos por la idea: la pregunta dice **entre quiénes** se escoge.', { dib: entre, v: { g: 0, rt: 10, rb: 10, bt: 1, f: 0, s: 0 }, alto: 200 }, [
+        ['Entre todos, la probabilidad de una mujer es 10 de 20.', { g: 1 }, '$\\tfrac{10}{20}$'],
+        ['Entre todos, con gafas: 6 de 20.', { f: 1 }, '$\\tfrac{6}{20}$'],
+        ['Entre las mujeres, con gafas: 4 de 10.', { f: 2, bt: 0 }, '$\\tfrac{4}{10}$'],
+        ['Entre los de gafas, mujer: 4 de 6.', { rt: 4, rb: 2, bt: 1 }, '$\\tfrac46$'],
+        ['El mismo 4, sobre totales distintos.', { s: 1 }],
       ], 'Primero di entre quiénes se escoge: ese es el total.'),
       xpHaz('fichas', 'De 30 trabajan 12 de noche; de esos, 3 en moto. Pon la de moto **entre los de la noche** y la de noche **entre todos**.', { slots: fila('moto | noche', 'noche'), fichas: ['1/4', '2/5', '1/10', '3/30', '12/3'], meta: ['1/4', '2/5'], alto: 96, pista: 'La primera se divide entre 12.' }, '$\\tfrac{3}{12} = \\tfrac14$ y $\\tfrac{12}{30} = \\tfrac25$.')],
     ['Con o sin devolver',
@@ -5085,12 +5288,12 @@ const XLAB = (() => {
       ], 'Sin devolver hay una menos en el total, y quizá una menos que sirve.'),
       xpHaz('fichas', '4 rojas y 4 blancas. Sale una roja y **no** se devuelve. Pon la probabilidad de otra roja y de blanca.', { slots: fila('otra roja', 'blanca'), fichas: ['3/7', '4/7', '4/8', '3/8', '1/2'], meta: ['3/7', '4/7'], alto: 96, pista: 'Quedan 7 bolas.' }, 'Quedan 3 rojas y 4 blancas de 7.')],
     ['Al menos uno',
-      xpMira('fichas', 'Tercera idea: «al menos uno» es **todo menos ninguno**.', { slots: fila('falla 1.º', 'falla 2.º', 'ambos', 'alguno').map(s => ({ ...s, w: 66 })), fichas: ['1/2', '3/4', '3/8', '5/8'], alto: 96 }, [
-        ['Uno acierta con un medio y otro con un cuarto.', {}],
-        ['Fallan con un medio y tres cuartos.', { pon: { 0: '1/2', 1: '3/4' } }],
-        ['Que fallen los dos: se multiplica.', { pon: { 2: '3/8' } }, '$\\tfrac12 \\cdot \\tfrac34 = \\tfrac38$'],
-        ['Lo demás es que acierte alguno.', { pon: { 3: '5/8' } }, '$1 - \\tfrac38 = \\tfrac58$'],
-        ['Sumar los aciertos contaría dos veces cuando aciertan ambos.', {}],
+      xpMira('dibujo', 'Tercera idea: «al menos uno» es **todo menos ninguno**.', { dib: cuadro, v: { i: 0, a: 0, c: 0, d: 0, e: 0 }, alto: 224 }, [
+        ['Uno acierta con un medio y otro con un cuarto.', { i: 1 }],
+        ['Fallan con un medio y tres cuartos.', { a: 1 }],
+        ['Que fallen los dos: se multiplica.', { c: 1 }, '$\\tfrac12 \\cdot \\tfrac34 = \\tfrac38$'],
+        ['Lo demás es que acierte alguno.', { d: 1 }, '$1 - \\tfrac38 = \\tfrac58$'],
+        ['Sumar los aciertos contaría dos veces cuando aciertan ambos.', { e: 1 }],
       ], 'Alguno = 1 − ninguno.'),
       xpHaz('fichas', 'Dos focos fallan con 1/3 cada uno, sin afectarse. Pon la de que fallen ambos y la de que alguno sirva.', { slots: fila('fallan ambos', 'alguno sirve'), fichas: ['1/9', '8/9', '2/3', '4/9', '1/6'], meta: ['1/9', '8/9'], alto: 96, pista: 'Multiplica los fallos y réstalo de 1.' }, '$\\tfrac13 \\cdot \\tfrac13 = \\tfrac19$ y $1 - \\tfrac19$.')],
     ['Ahora sí, un problema',
@@ -5107,30 +5310,133 @@ const XLAB = (() => {
   // Bolsa: k rojas (de color) entre n bolas.
   const bolsa = (v, K) => Array.from({ length: Math.round(v.n) }, (_, i) => K.c(58 + (i % 8) * 32, 50 + Math.floor(i / 8) * 36, 12, i < Math.round(v.k) ? 'fA' : 'fc')).join('') + K.t(170, 150, v.t || '', 'ta');
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  const mez = (a, b, t) => a + (b - a) * clip(t);
+  const camisa = (x, y, tono, e = 1) => `<path class="xf ${tono}" d="M${[[-14, -9], [-6, -13], [0, -8], [6, -13], [14, -9], [10, -2], [7, -3], [7, 13], [-7, 13], [-7, -3], [-10, -2]].map(([a, b]) => `${XPK.n(x + a * e)} ${XPK.n(y + b * e)}`).join(' L')} Z"/>`;
+  const gorra = (x, y, tono, e = 1) => `<path class="xf ${tono}" d="M${XPK.n(x - 12 * e)} ${XPK.n(y + 5 * e)} Q${XPK.n(x - 12 * e)} ${XPK.n(y - 11 * e)} ${XPK.n(x)} ${XPK.n(y - 11 * e)} Q${XPK.n(x + 12 * e)} ${XPK.n(y - 11 * e)} ${XPK.n(x + 12 * e)} ${XPK.n(y + 5 * e)} L${XPK.n(x + 19 * e)} ${XPK.n(y + 8 * e)} L${XPK.n(x - 12 * e)} ${XPK.n(y + 5 * e)} Z"/>`;
+  // Camisas en las filas y gorras en las columnas: cada casilla es una pinta.
+  const combos = (v, K) => {
+    const CX = c => 180 + 84 * c, FY = f => 96 + 44 * f, ropa = ['ff', 'fa', 'fc'], cubre = ['fM', 'fz'];
+    let h = '';
+    h += K.f(v.h, K.r(10, FY(0) - 21, 306, 42, 'fg', 10) + K.r(CX(0) - 40, 16, 80, 204, 'fa', 10));
+    for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) {
+      const k = f * 2 + c;
+      h += K.f(v.g, K.r(CX(c) - 37, FY(f) - 19, 74, 38, 'fc', 8)) + K.f(clip(v.n - k), camisa(CX(c) - 15, FY(f), ropa[f]) + gorra(CX(c) + 14, FY(f), cubre[c], 0.9));
+    }
+    h += K.f(v.i, ['negra', 'gris'].map((n, c) => gorra(CX(c) - 3, 40, cubre[c]) + K.t(CX(c), 66, n, 's')).join('') +
+      ['roja', 'azul', 'blanca'].map((n, f) => K.t(18, FY(f) + 4, n, 's', 'start') + camisa(96, FY(f), ropa[f])).join(''));
+    h += K.f(v.g * (1 - 2 * v.i), K.t(170, 40, 'filas por columnas', 'tm'));
+    h += K.f(v.n, K.t(60, 44, `pintas: ${Math.round(v.n)}`, 'b ta'));
+    return h + K.f(v.x, K.t(170, 238, '3 · 2 = 6', 'b to'));
+  };
+  // Una clave de tres dígitos: al quitar el 7 de cada rueda quedan las que no tienen ninguno.
+  const clave7 = (v, K) => {
+    const sin = v.x > 0.5;
+    let h = '';
+    [66, 170, 274].forEach(cx => {
+      let s = K.r(cx - 46, 14, 92, 62, 'fc', 10);
+      s += K.f(1 - 2 * v.t, K.t(cx, 55, '?', 'B tm'));
+      let d = '';
+      for (let k = 0; k < 10; k++) { const x = cx - 32 + 16 * (k % 5), y = 40 + 24 * Math.floor(k / 5); d += (k === 7 ? K.f(v.x, K.r(x - 8, y - 14, 16, 19, 'ff', 4)) : '') + K.t(x, y, k, 's') + (k === 7 ? K.f(v.x, K.l(x - 8, y + 5, x + 8, y - 14, 'lf gr')) : ''); }
+      h += K.f(v.s, s + K.f(2 * v.t - 1, d + K.t(cx, 94, `${sin ? 9 : 10} opciones`, `s ${sin ? 'tf' : 'ta'}`)));
+    });
+    h += K.f(v.e * (1 - 2 * v.t), VV.chip(70, 118, '7 2 5', 'fa') + VV.chip(170, 118, '4 7 7', 'fg') + VV.chip(270, 118, '7 7 7', 'ff') + K.t(170, 154, 'un 7, dos o tres: muchos casos', 's tm'));
+    h += K.f(2 * v.t - 1, K.t(170, 122, sin ? 'sin 7: 9 · 9 · 9 = 729' : 'todas: 10 · 10 · 10 = 1 000', `b ${sin ? 'tf' : 'ta'}`));
+    h += K.f(v.d, K.r(30, 146, 280, 24, 'fc', 6) + K.r(234, 146, 76, 24, 'fF', 6) + K.t(132, 188, '729 sin ningún 7', 's tm') + K.t(272, 188, '271 con 7', 's tf'));
+    return h + K.f(v.a, `<rect class="xl lg gr" x="231" y="142" width="82" height="32" rx="8"/>` + K.t(170, 216, '1 000 − 729 = 271', 'b to'));
+  };
+  // Tres libros pasan a tres puestos: cada vez queda una opción menos.
+  const estante = (v, K) => {
+    const X = i => 90 + 80 * i, sube = [v.a, v.b, v.c], puestos = sube.filter(x => x > 0.5).length;
+    let h = K.f(v.s, [0, 1, 2].map(i => `<rect class="xl lm d" x="${X(i) - 18}" y="38" width="36" height="66" rx="5"/>`).join('') + K.l(52, 108, 288, 108, 'gr'));
+    h += K.f(v.a, K.t(X(0), 28, '3', 'b ta')) + K.f(v.b, K.t(X(1), 28, '2', 'b tg')) + K.f(v.c, K.t(X(2), 28, '1', 'b tf'));
+    h += K.f(v.l * (1 - 2 * v.g), K.l(52, 200, 288, 200, 'lm'));
+    [0, 1, 2].forEach(i => { const y = mez(142, 42, sube[i]); h += K.f(v.l, K.r(X(i) - 14, y, 28, 56, ['fa', 'fg', 'ff'][i], 5) + K.t(X(i), y + 34, 'ABC'[i], 'b')); });
+    h += K.f(v.l * (1 - 2 * v.c), K.t(34, 130, `quedan ${3 - puestos}`, 's tm', 'start'));
+    h += K.f(2 * v.c - 1, K.t(170, 134, v.g > 0.5 ? '3! = 3 · 2 · 1 = 6' : '3 · 2 · 1 = 6', 'b to'));
+    let o = '';
+    ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'].forEach((s, k) => {
+      const x = 70 + 100 * (k % 3), y = 148 + 28 * Math.floor(k / 3);
+      let m = '';
+      [...s].forEach((n, i) => { m += K.r(x - 33 + 23 * i, y, 20, 22, ['fa', 'fg', 'ff']['ABC'.indexOf(n)], 4) + K.t(x - 23 + 23 * i, y + 16, n, 's'); });
+      o += K.f(clip(v.g * 6 - k), m);
+    });
+    return h + o;
+  };
+  // Cinco amigos en fila: primero uno fijo; después dos amarrados como un bloque.
+  const amarrados = (v, K) => {
+    const X = s => 50 + 60 * s, t = clip(v.sw), arco = 17 * Math.sin(Math.PI * t), Y = 84;
+    let h = K.f(v.l, `<rect class="xl lg gr" x="${X(0) - 22}" y="${Y - 24}" width="44" height="48" rx="8"/>` + K.t(X(0), 132, 'fija', 's tg') + K.l(92, 116, 308, 116, 'la') + K.t(200, 136, '4! = 24', 'b ta'));
+    h += K.f(v.j, `<rect class="xf fg" x="22" y="${Y - 34}" width="116" height="68" rx="30"/>` + K.t(80, 40, 'bloque', 's tg'));
+    h += K.f(v.n, VV.bola(X(1) - 60 * t, Y - arco, 16, 'fa', 'A') + VV.bola(X(0) + 60 * t, Y + arco, 16, 'ff', 'B') + ['C', 'D', 'E'].map((n, i) => VV.bola(X(i + 2), Y, 16, 'fc', n)).join(''));
+    h += K.f(v.k, [80, 170, 230, 290].map((x, i) => K.t(x, 140, `pieza ${i + 1}`, 's tm')).join('') + K.t(170, 164, '4 piezas: 4! = 24', 'b ta'));
+    h += K.f(v.j * (1 - v.sw), K.t(80, 20, 'dentro: 2 maneras', 's tg'));
+    return h + K.f(v.t, K.t(170, 202, '24 · 2 = 48', 'B to'));
+  };
+  // Dos monedas distintas: cuatro casos igual de fáciles.
+  const monedas = (v, K) => {
+    const moneda = (x, y, r, cara, tono) => K.c(x, y, r, tono) + K.c(x, y, r * 0.72, 'fn') + K.t(x, y + (r > 18 ? 6 : 4), cara, r > 18 ? 'b' : 's');
+    let h = K.f(v.c, `<g class="xv-flota">${moneda(130, 42, 24, 'C', v.d > 0.5 ? 'fa' : 'fc')}</g><g class="xv-flota" style="--xd:-1.4s">${moneda(210, 42, 24, 'S', v.d > 0.5 ? 'fg' : 'fc')}</g>`);
+    h += K.f(v.d, K.t(130, 86, '1.ª', 's ta') + K.t(210, 86, '2.ª', 's tg'));
+    h += K.f(v.t, VV.chip(64, 122, '2 caras', 'fc') + VV.chip(170, 122, 'una y una', 'fc') + VV.chip(276, 122, '2 sellos', 'fc') + K.t(170, 168, '¿1/3 cada uno? es trampa', 'tf'));
+    ['CC', 'CS', 'SC', 'SS'].forEach((s, i) => { const x = 50 + 80 * i; h += K.f(clip(v.f * 4 - i), K.r(x - 33, 108, 66, 40, 'fc', 9) + moneda(x - 15, 128, 12, s[0], 'fa') + moneda(x + 15, 128, 12, s[1], 'fg')); });
+    h += K.f(v.m, `<rect class="xl lf gr" x="93" y="100" width="154" height="56" rx="14"/>` + K.t(170, 176, 'una y una: 2 casos', 'tf'));
+    return h + K.f(v.r, K.t(170, 206, '2 de 4 = 1/2', 'b to'));
+  };
+  // Tablas de doble entrada: tres filas por tres columnas.
+  const TX = c => 130 + 74 * c, TY = f => 62 + 40 * f;
+  const tabla = (K, filas, cols, celdas, ver) => {
+    let h = cols.map((n, c) => K.t(TX(c), 30, n, c === 2 ? 's tg' : 's')).join('');
+    filas.forEach((n, f) => { h += K.t(10, TY(f) + 5, n, f === 2 ? 's tg' : 's', 'start'); cols.forEach((_, c) => { h += K.r(TX(c) - 34, TY(f) - 17, 68, 34, 'fc', 7); }); });
+    return { fondo: h, cifras: () => celdas.map((d, i) => K.f(ver(i), K.t(TX(i % 3), TY(Math.floor(i / 3)) + 6, d, 'b'))).join('') };
+  };
+  const celda = (K, f, c, tono) => K.r(TX(c) - 34, TY(f) - 17, 68, 34, tono, 7);
+  const jornadas = (v, K) => {
+    const T = tabla(K, ['usa bus', 'no usa', 'total'], ['mañana', 'tarde', 'total'], T4, () => v.n);
+    let h = T.fondo + K.f(v.a, celda(K, 0, 0, 'fa'));
+    h += K.f(v.s, celda(K, 0, 0, 'fa') + celda(K, 0, 1, 'fa') + celda(K, 0, 2, 'fg'));
+    h += K.f(v.c, celda(K, 0, 0, 'fa') + celda(K, 1, 0, 'fa') + celda(K, 2, 0, 'fg'));
+    h += K.f(v.u, celda(K, 2, 2, 'fg') + `<rect class="xl lo gr xv-late" x="${TX(2) - 28}" y="${TY(2) - 13}" width="56" height="26" rx="6"/>`);
+    h += T.cifras();
+    const dice = v.u > 0.5 ? ['en total: 60 estudiantes', 'to'] : v.c > 0.5 ? ['columna: 12 + 18 = 30', 'tg'] : v.s > 0.5 ? ['fila: 12 + 8 = 20', 'tg'] : v.a > 0.5 ? ['mañana y usa bus: 12', 'ta'] : ['bus según la jornada', 'tm'];
+    return K.f(v.t, h + K.t(170, 190, dice[0], `b ${dice[1]}`));
+  };
+  const huecos = (v, K) => {
+    const val = ['9', '6', '15', '11', '14', '25', '20', '20', '40'], llave = { 1: v.k1, 3: v.k3, 4: v.k4, 5: v.k5 };
+    const T = tabla(K, ['con gafas', 'sin gafas', 'total'], ['niñas', 'niños', 'total'], val, i => (i in llave ? 2 * llave[i] - 1 : 1));
+    let h = T.fondo + K.f(v.hh, `<rect class="xf fg" x="${K.n(TX(v.hx) - 34)}" y="${K.n(TY(v.hy) - 17)}" width="68" height="34" rx="7"/>`);
+    h += K.f(v.p, celda(K, 0, 1, 'fa') + celda(K, 0, 2, 'fg'));
+    for (const i of [1, 3, 4, 5]) h += K.f(1 - 2 * llave[i], K.t(TX(i % 3), TY(Math.floor(i / 3)) + 6, '?', 'b tm'));
+    h += T.cifras();
+    const dice = v.p > 0.5 ? ['niño, entre los de gafas: 6/15', 'to'] : v.k5 > 0.5 ? ['11 + 14 = 25', 'tg'] : v.k4 > 0.5 ? ['20 − 6 = 14', 'tg'] : v.k3 > 0.5 ? ['20 − 9 = 11', 'tg'] : v.k1 > 0.5 ? ['15 − 9 = 6', 'tg'] : ['faltan datos: usa los totales', 'tm'];
+    return K.f(v.n, h + K.t(170, 190, dice[0], `b ${dice[1]}`));
+  };
+
   xpAmplia('icf-ma-azar-1', {
     conecta: 'icf-ma-proporcion-3',
     desde: [
       ['Desde cero: contar parejas en una tabla',
-        xpMira('rejilla', 'Contar combinaciones es contar **casillas**: cada fila es una opción de una cosa y cada columna, una opción de la otra.', { f: 3, c: 2, filas: ['roja', 'azul', 'blanca'], cols: ['negra', 'gris'], celda: i => ['R N', 'R G', 'A N', 'A G', 'B N', 'B G'][i] }, [
-          ['En la lección de regla de tres viste que un rectángulo de 4 por 6 tiene 24 cuadros.', {}],
-          ['Contar combinaciones es lo mismo. Tienes 3 camisas y 2 gorras.', {}],
-          ['Cada fila es una camisa y cada columna, una gorra.', { luz: [0, 1] }],
-          ['Cada casilla es una pinta: camisa roja con gorra negra, por ejemplo.', { on: [0] }],
-          ['Se cuentan las casillas: 3 filas por 2 columnas, 6 pintas.', { on: [1, 2, 3, 4, 5] }, '$3 \\cdot 2 = 6$'],
-          ['Contar una por una sirve con pocas; multiplicar sirve siempre.', {}],
+        xpMira('dibujo', 'Contar combinaciones es contar **casillas**: cada fila es una opción de una cosa y cada columna, una opción de la otra.', { dib: combos, v: { g: 0, i: 0, h: 0, n: 0, x: 0 }, alto: 244 }, [
+          ['En la lección de regla de tres viste que un rectángulo de 4 por 6 tiene 24 cuadros.', { g: 1 }],
+          ['Contar combinaciones es lo mismo. Tienes 3 camisas y 2 gorras.', { i: 1 }],
+          ['Cada fila es una camisa y cada columna, una gorra.', { h: 1 }],
+          ['Cada casilla es una pinta: camisa roja con gorra negra, por ejemplo.', { n: 1 }],
+          ['Se cuentan las casillas: 3 filas por 2 columnas, 6 pintas.', { n: 6, h: 0 }, '$3 \\cdot 2 = 6$'],
+          ['Contar una por una sirve con pocas; multiplicar sirve siempre.', { x: 1 }],
         ], 'Cada pareja posible es una casilla: filas por columnas.'),
         xpHaz('rejilla', 'Hay 4 jugos y 3 empanadas. Marca **todas** las combinaciones de un jugo con una empanada.', { f: 4, c: 3, filas: ['mora', 'lulo', 'mango', 'piña'], cols: ['carne', 'pollo', 'queso'], meta: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
           lee: c => `$${c.filter(x => x === 1).length} \\text{ de } 4 \\cdot 3$`, dice: c => `${c.filter(x => x === 1).length} combinaciones marcadas.` }, '$4 \\cdot 3 = 12$ combinaciones.')],
     ],
     despues: [
       ['Más difícil: al menos uno',
-        xpMira('fichas', 'Cuando piden «**al menos uno**», casi siempre es más fácil contar **todo** y quitar lo que **no** sirve.', { slots: fila('todas', 'sin ningún 7', 'con algún 7'), fichas: ['1 000', '729', '271'], alto: 96 }, [
-          ['Una clave tiene 3 dígitos del 0 al 9. ¿Cuántas tienen al menos un 7?', {}],
-          ['Contarlas directo es enredado: un 7, dos 7 o tres 7, en distintos puestos.', {}],
-          ['Mejor contar todas: 10 opciones en cada puesto, 1 000 claves.', { pon: { 0: '1 000' } }, '$10 \\cdot 10 \\cdot 10 = 1\\,000$'],
-          ['Ahora las que no tienen ningún 7: quedan 9 opciones en cada puesto.', { pon: { 1: '729' } }, '$9 \\cdot 9 \\cdot 9 = 729$'],
-          ['Las que tienen algún 7 son el resto.', { pon: { 2: '271' } }, '$1\\,000 - 729 = 271$'],
-          ['Al menos uno: todas menos las que no tienen ninguno.', { marca: [2] }],
+        xpMira('dibujo', 'Cuando piden «**al menos uno**», casi siempre es más fácil contar **todo** y quitar lo que **no** sirve.', { dib: clave7, v: { s: 0, e: 0, t: 0, x: 0, d: 0, a: 0 }, alto: 224 }, [
+          ['Una clave tiene 3 dígitos del 0 al 9. ¿Cuántas tienen al menos un 7?', { s: 1 }],
+          ['Contarlas directo es enredado: un 7, dos 7 o tres 7, en distintos puestos.', { e: 1 }],
+          ['Mejor contar todas: 10 opciones en cada puesto, 1 000 claves.', { t: 1 }, '$10 \\cdot 10 \\cdot 10 = 1\\,000$'],
+          ['Ahora las que no tienen ningún 7: quedan 9 opciones en cada puesto.', { x: 1 }, '$9 \\cdot 9 \\cdot 9 = 729$'],
+          ['Las que tienen algún 7 son el resto.', { d: 1 }, '$1\\,000 - 729 = 271$'],
+          ['Al menos uno: todas menos las que no tienen ninguno.', { a: 1 }],
         ], 'Al menos uno = todos los casos − los que no tienen ninguno.'),
         xpHaz('fichas', 'Una placa lleva 2 letras de entre A, B, C, D y E, que se pueden repetir. Pon cuántas hay en total y cuántas tienen **al menos una A**.', { slots: fila('total', 'con alguna A'), fichas: ['25', '9', '16', '10', '5'], meta: ['25', '9'], alto: 96, pista: 'Cuenta todas y quita las que no tienen ninguna A: sin A quedan 4 letras por puesto.' }, '$5 \\cdot 5 = 25$, sin A $4 \\cdot 4 = 16$, y $25 - 16 = 9$.')],
     ],
@@ -5150,25 +5456,25 @@ const XLAB = (() => {
     conecta: 'icf-ma-azar-1',
     desde: [
       ['Desde cero: ordenar en fila',
-        xpMira('fichas', 'Ordenar cosas en fila es tomar **decisiones seguidas**, y en cada puesto queda **una opción menos**.', { slots: fila('1.º', '2.º', '3.º', 'total').map(s => ({ ...s, w: 62 })), fichas: ['3', '2', '1', '6'], alto: 96 }, [
-          ['En la lección anterior viste que una decisión y otra se multiplican.', {}],
-          ['Ordenar tres libros en un estante son tres decisiones seguidas.', {}],
-          ['Para el primer puesto hay 3 libros.', { pon: { 0: '3' } }],
-          ['Para el segundo quedan 2, porque uno ya se usó.', { pon: { 1: '2' } }],
-          ['Para el último queda 1. En total hay 6 órdenes.', { pon: { 2: '1', 3: '6' } }, '$3 \\cdot 2 \\cdot 1 = 6$'],
-          ['A 3 · 2 · 1 se le llama 3 factorial, y se escribe 3!.', { marca: [3] }, '$3! = 6$'],
+        xpMira('dibujo', 'Ordenar cosas en fila es tomar **decisiones seguidas**, y en cada puesto queda **una opción menos**.', { dib: estante, v: { l: 0, s: 0, a: 0, b: 0, c: 0, g: 0 }, alto: 204 }, [
+          ['En la lección anterior viste que una decisión y otra se multiplican.', { l: 1 }],
+          ['Ordenar tres libros en un estante son tres decisiones seguidas.', { s: 1 }],
+          ['Para el primer puesto hay 3 libros.', { a: 1 }],
+          ['Para el segundo quedan 2, porque uno ya se usó.', { b: 1 }],
+          ['Para el último queda 1. En total hay 6 órdenes.', { c: 1 }, '$3 \\cdot 2 \\cdot 1 = 6$'],
+          ['A 3 · 2 · 1 se le llama 3 factorial, y se escribe 3!.', { g: 1 }, '$3! = 6$'],
         ], 'n cosas en fila: n · (n − 1) · … · 1, que se escribe n!.'),
         xpHaz('fichas', 'Cinco fotos van en una fila de 5 marcos. Pon las opciones del **primer** marco y el **total** de órdenes.', { slots: fila('primer marco', 'total'), fichas: ['5', '120', '25', '60', '15'], meta: ['5', '120'], alto: 96, pista: 'En cada marco queda una foto menos. Multiplica hasta llegar a 1.' }, '$5! = 5 \\cdot 4 \\cdot 3 \\cdot 2 \\cdot 1 = 120$.')],
     ],
     despues: [
       ['Más difícil: filas con condiciones',
-        xpMira('fichas', 'Si alguien tiene un puesto **obligado**, se fija primero. Si dos deben ir **juntos**, se amarran como un bloque.', { slots: fila('Ana primera', 'el bloque y 3', 'por dentro', 'juntos').map(s => ({ ...s, w: 66 })), fichas: ['24', '24', '2', '48'], alto: 96 }, [
-          ['Cinco amigos se toman una foto en fila. ¿Y si Ana debe ir primera?', {}],
-          ['Su puesto ya está decidido: los otros 4 se ordenan libres.', { pon: { 0: '24' } }, '$4! = 24$'],
-          ['Ahora Ana y Beto deben quedar juntos. Se amarran como un solo bloque.', {}],
-          ['Quedan 4 piezas, el bloque y 3 amigos, que se ordenan de 24 maneras.', { pon: { 1: '24' } }],
-          ['Dentro del bloque puede ir Ana y Beto, o Beto y Ana: 2 maneras.', { pon: { 2: '2' } }],
-          ['En total, 24 por 2: 48 fotos con los dos juntos.', { pon: { 3: '48' } }, '$24 \\cdot 2 = 48$'],
+        xpMira('dibujo', 'Si alguien tiene un puesto **obligado**, se fija primero. Si dos deben ir **juntos**, se amarran como un bloque.', { dib: amarrados, v: { n: 0, sw: 0, l: 0, j: 0, k: 0, t: 0 }, alto: 214 }, [
+          ['Cinco amigos se toman una foto en fila. ¿Y si Ana debe ir primera?', { n: 1 }],
+          ['Su puesto ya está decidido: los otros 4 se ordenan libres.', { sw: 1, l: 1 }, '$4! = 24$'],
+          ['Ahora Ana y Beto deben quedar juntos. Se amarran como un solo bloque.', { l: 0, j: 1 }],
+          ['Quedan 4 piezas, el bloque y 3 amigos, que se ordenan de 24 maneras.', { k: 1 }],
+          ['Dentro del bloque puede ir Ana y Beto, o Beto y Ana: 2 maneras.', { sw: 0 }],
+          ['En total, 24 por 2: 48 fotos con los dos juntos.', { t: 1 }, '$24 \\cdot 2 = 48$'],
         ], 'Fija lo obligado, amarra lo que va junto y cuenta lo demás.'),
         xpHaz('fichas', 'Cuatro libros van en un estante. Pon cuántos órdenes hay si el de arte va **al final**, y cuántos si en cambio dos libros deben ir **juntos**.', { slots: fila('arte al final', 'dos juntos'), fichas: ['6', '12', '24', '4', '8'], meta: ['6', '12'], alto: 96, pista: 'Con el de arte fijo se ordenan 3. Con el bloque hay 3 piezas, y el bloque se voltea.' }, '$3! = 6$ y $3! \\cdot 2 = 12$.')],
     ],
@@ -5201,13 +5507,13 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: casos igual de probables',
-        xpMira('hoja', 'Para dividir favorables entre posibles, los casos tienen que ser **igual de probables**. Si no, la cuenta engaña.', { paras: [['cara y cara'], ['cara y sello'], ['sello y cara'], ['sello y sello']] }, [
-          ['Se lanzan dos monedas. ¿Qué tan probable es que salga una cara y un sello?', {}],
-          ['Tentación: hay tres resultados, dos caras, mixto y dos sellos. Entonces 1/3. Trampa.', {}],
-          ['Piensa las monedas como distintas: la primera y la segunda.', {}],
-          ['Salen cuatro casos, todos igual de fáciles.', { luz: [0, 1, 2, 3] }],
-          ['El mixto sale de dos maneras: cara y sello, o sello y cara.', { luz: [1, 2], nota: { 1: 'mixto', 2: 'mixto' } }],
-          ['Entonces es 2 de 4, la mitad, no un tercio.', { luz: [1, 2] }, '$\\tfrac24 = \\tfrac12$'],
+        xpMira('dibujo', 'Para dividir favorables entre posibles, los casos tienen que ser **igual de probables**. Si no, la cuenta engaña.', { dib: monedas, v: { c: 0, t: 0, d: 0, f: 0, m: 0, r: 0 }, alto: 216 }, [
+          ['Se lanzan dos monedas. ¿Qué tan probable es que salga una cara y un sello?', { c: 1 }],
+          ['Tentación: hay tres resultados, dos caras, mixto y dos sellos. Entonces 1/3. Trampa.', { t: 1 }],
+          ['Piensa las monedas como distintas: la primera y la segunda.', { t: 0, d: 1 }],
+          ['Salen cuatro casos, todos igual de fáciles.', { f: 1 }],
+          ['El mixto sale de dos maneras: cara y sello, o sello y cara.', { m: 1 }],
+          ['Entonces es 2 de 4, la mitad, no un tercio.', { r: 1 }, '$\\tfrac24 = \\tfrac12$'],
         ], 'Los casos deben ser igual de probables: separa la primera de la segunda.'),
         xpHaz('fichas', 'Se lanzan tres monedas. Pon cuántos casos hay en total y la probabilidad de que salgan **exactamente dos caras**.', { slots: fila('casos', 'dos caras'), fichas: ['8', '3/8', '6', '1/3', '3/6'], meta: ['8', '3/8'], alto: 96, pista: 'Cada moneda tiene 2 caras. El sello puede quedar en la primera, la segunda o la tercera.' }, '$2 \\cdot 2 \\cdot 2 = 8$ casos, y 3 tienen dos caras.')],
     ],
@@ -5228,25 +5534,25 @@ const XLAB = (() => {
     conecta: 'icf-ma-azar-3',
     desde: [
       ['Desde cero: una tabla con totales',
-        xpMira('rejilla', 'Las preguntas de este tema casi siempre traen una **tabla de doble entrada con totales**. Antes de calcular, hay que saber leerla.', { f: 3, c: 3, filas: ['usa bus', 'no usa', 'total'], cols: ['mañana', 'tarde', 'total'], izq: 70, celda: i => T4[i] }, [
-          ['En la lección anterior viste que la probabilidad es favorables entre posibles.', {}],
-          ['Esta tabla cuenta 60 estudiantes según su jornada y si usan bus.', {}],
-          ['Cada casilla de adentro cruza dos cosas: 12 son de la mañana y usan bus.', { luz: [0] }],
-          ['La última columna suma cada fila: 20 usan bus en total.', { luz: [2] }, '$12 + 8 = 20$'],
-          ['La última fila suma cada columna: 30 son de la mañana.', { luz: [6] }, '$12 + 18 = 30$'],
-          ['Y la esquina es el total de todos: 60 estudiantes.', { luz: [8] }],
+        xpMira('dibujo', 'Las preguntas de este tema casi siempre traen una **tabla de doble entrada con totales**. Antes de calcular, hay que saber leerla.', { dib: jornadas, v: { t: 0, n: 0, a: 0, s: 0, c: 0, u: 0 }, alto: 200 }, [
+          ['En la lección anterior viste que la probabilidad es favorables entre posibles.', { t: 1 }],
+          ['Esta tabla cuenta 60 estudiantes según su jornada y si usan bus.', { n: 1 }],
+          ['Cada casilla de adentro cruza dos cosas: 12 son de la mañana y usan bus.', { a: 1 }],
+          ['La última columna suma cada fila: 20 usan bus en total.', { a: 0, s: 1 }, '$12 + 8 = 20$'],
+          ['La última fila suma cada columna: 30 son de la mañana.', { s: 0, c: 1 }, '$12 + 18 = 30$'],
+          ['Y la esquina es el total de todos: 60 estudiantes.', { c: 0, u: 1 }],
         ], 'Adentro, los cruces; en los bordes, los totales; en la esquina, todos.'),
         xpHaz('rejilla', 'Toca la casilla que dice cuántos estudiantes de la **tarde** **no** usan bus.', { f: 3, c: 3, filas: ['usa bus', 'no usa', 'total'], cols: ['mañana', 'tarde', 'total'], izq: 70, celda: i => T4[i], unoAUno: true, meta: [4] }, 'Fila «no usa», columna «tarde»: son 22.')],
     ],
     despues: [
       ['Más difícil: completar la tabla',
-        xpMira('rejilla', 'A veces la tabla llega **incompleta**. Con los totales se llenan los huecos restando, y después se calcula.', { f: 3, c: 3, filas: ['con gafas', 'sin gafas', 'total'], cols: ['niñas', 'niños', 'total'], izq: 74, celda: i => ({ 0: '9', 2: '15', 6: '20', 7: '20', 8: '40' }[i] || '?') }, [
-          ['A veces la tabla llega incompleta. Los totales ayudan a llenarla.', {}],
-          ['Con gafas hay 15 y 9 son niñas: los niños con gafas son 6.', { txt: { 1: '6' }, luz: [1] }, '$15 - 9 = 6$'],
-          ['Las niñas son 20 y 9 tienen gafas: 11 niñas sin gafas.', { txt: { 3: '11' }, luz: [3] }, '$20 - 9 = 11$'],
-          ['Los niños son 20 y 6 tienen gafas: 14 niños sin gafas.', { txt: { 4: '14' }, luz: [4] }, '$20 - 6 = 14$'],
-          ['Sin gafas en total hay 11 más 14: 25. Y cuadra, porque 15 + 25 = 40.', { txt: { 5: '25' }, luz: [5] }],
-          ['Entre los de gafas, la probabilidad de niño es 6 de 15.', { luz: [1, 2] }, '$\\tfrac{6}{15} = \\tfrac25$'],
+        xpMira('dibujo', 'A veces la tabla llega **incompleta**. Con los totales se llenan los huecos restando, y después se calcula.', { dib: huecos, v: { n: 0, k1: 0, k3: 0, k4: 0, k5: 0, p: 0, hx: 1, hy: 0, hh: 0 }, alto: 200 }, [
+          ['A veces la tabla llega incompleta. Los totales ayudan a llenarla.', { n: 1 }],
+          ['Con gafas hay 15 y 9 son niñas: los niños con gafas son 6.', { k1: 1, hh: 1 }, '$15 - 9 = 6$'],
+          ['Las niñas son 20 y 9 tienen gafas: 11 niñas sin gafas.', { k3: 1, hx: 0, hy: 1 }, '$20 - 9 = 11$'],
+          ['Los niños son 20 y 6 tienen gafas: 14 niños sin gafas.', { k4: 1, hx: 1 }, '$20 - 6 = 14$'],
+          ['Sin gafas en total hay 11 más 14: 25. Y cuadra, porque 15 + 25 = 40.', { k5: 1, hx: 2 }],
+          ['Entre los de gafas, la probabilidad de niño es 6 de 15.', { p: 1, hh: 0 }, '$\\tfrac{6}{15} = \\tfrac25$'],
         ], 'Llena los huecos restando de los totales y revisa que todo cuadre.'),
         xpHaz('fichas', 'De 50 clientes, 30 pagan con tarjeta. Compraron ropa 25, y 18 de ellos con tarjeta. Pon los de ropa en efectivo y la de tarjeta **entre** los de ropa.', { slots: fila('ropa, efectivo', 'tarjeta | ropa'), fichas: ['7', '18/25', '18/30', '12', '25/50'], meta: ['7', '18/25'], alto: 96, pista: 'Los de ropa son 25: ese es el total de la segunda pregunta.' }, '$25 - 18 = 7$ y $\\tfrac{18}{25}$.')],
     ],
@@ -5280,6 +5586,23 @@ const XLAB = (() => {
   const pila = (v, K) => K.caja([170, 170], 20, 4, 3, v.c, 'fa') + K.t(60, 40, v.t || '', 'ta', 'start');
   // Cilindro y cono de igual base; n: tercios llenos.
   const cono = (v, K) => K.p([[60, 40], [140, 40], [100, 160]], 'fg') + K.r(200, 40, 80, 120, 'fn', 4) + K.r(200, 160 - v.n * 40, 80, v.n * 40, 'fa', 2) + K.t(100, 180, 'cono', 's tm') + K.t(240, 180, 'cilindro', 's tm') + K.t(170, 20, v.t || '', 'ta');
+
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  // Un cubo de 2 m: sus seis caras desarmadas suman la piel y por dentro caben ocho metros cúbicos de mil litros.
+  const piel = (v, K) => {
+    const u = 24, I = (x, y, z) => K.iso([80, 108], u, x, y, z);
+    let h = K.caja([80, 108], u, 2, 2, 2, 'fa') + K.f(v.f * (1 - v.v), K.p([I(0, 0, 0), I(2, 0, 0), I(2, 0, 2), I(0, 0, 2)], 'fG')) + K.t(80, 128, 'lado: 2 m', 's tm');
+    h += K.f(v.f * (1 - 5 * v.n), K.t(244, 64, 'una cara', 's tm') + K.t(244, 94, '2 · 2 = 4', 'b tg'));
+    const caras = [[190, 52], [222, 52], [254, 52], [286, 52], [222, 20], [222, 84]];
+    caras.forEach(([x, y], i) => { h += K.f(clip(v.n * 6 - i), K.r(x, y, 30, 30, 'fg', 3) + K.t(x + 15, y + 20, '4', 's')); });
+    h += K.f(clip(v.n * 6 - 5), K.t(254, 140, 'piel: 6 · 4 = 24 m²', 'tg'));
+    h += K.f(v.v, K.t(80, 148, 'dentro: 8 m³', 'ta'));
+    let l = '';
+    for (let i = 0; i < 8; i++) l += K.f(clip(v.l * 8 - i), K.r(46 + 32 * i, 158, 24, 22, 'fa', 3) + K.t(58 + 32 * i, 173, '1', 's'));
+    h += l + K.f(v.l, K.t(170, 200, '8 · 1 000 = 8 000 litros', 'b ta'));
+    return h + K.f(v.c, K.t(170, 224, '1 litro = 1 000 cm³', 's tm'));
+  };
 
   xpLec('icf-ma-medida-1', [
     ['Borde y superficie',
@@ -5366,12 +5689,12 @@ const XLAB = (() => {
       ], 'Cono y pirámide: un tercio. Esfera: dos tercios de su cilindro.'),
       xpHaz('fichas', 'Un cilindro mide $30\\pi$. Pon, en π, el cono y la esfera justa de igual base y altura.', { slots: fila('cono', 'esfera'), fichas: ['10', '20', '15', '30', '60'], meta: ['10', '20'], alto: 96, pista: 'Un tercio y dos tercios.' }, '$30 \\div 3 = 10$ y el doble, 20.')],
     ['Piel y litros',
-      xpMira('fichas', 'Tercera idea: la **piel** suma caras y la **capacidad** se pasa a litros.', { slots: fila('una cara', 'piel', 'litros'), fichas: ['4', '24', '8000'], alto: 96 }, [
-        ['Un cubo de 2 metros: cada cara mide 4.', { pon: { 0: '4' } }, '$2 \\cdot 2 = 4$'],
-        ['Tiene seis caras: su piel mide 24.', { pon: { 1: '24' } }, '$6 \\cdot 4 = 24$'],
-        ['Su volumen es de ocho metros cúbicos.', {}, '$2 \\cdot 2 \\cdot 2 = 8$'],
-        ['Cada metro cúbico tiene mil litros.', { pon: { 2: '8000' } }, '$8 \\cdot 1\\,000 = 8\\,000$'],
-        ['Y un litro son mil centímetros cúbicos.', {}],
+      xpMira('dibujo', 'Tercera idea: la **piel** suma caras y la **capacidad** se pasa a litros.', { dib: piel, v: { f: 0, n: 0, v: 0, l: 0, c: 0 }, alto: 232 }, [
+        ['Un cubo de 2 metros: cada cara mide 4.', { f: 1 }, '$2 \\cdot 2 = 4$'],
+        ['Tiene seis caras: su piel mide 24.', { n: 1 }, '$6 \\cdot 4 = 24$'],
+        ['Su volumen es de ocho metros cúbicos.', { v: 1 }, '$2 \\cdot 2 \\cdot 2 = 8$'],
+        ['Cada metro cúbico tiene mil litros.', { l: 1 }, '$8 \\cdot 1\\,000 = 8\\,000$'],
+        ['Y un litro son mil centímetros cúbicos.', { c: 1 }],
       ], 'Piel: suma de caras. 1 m³ = 1 000 L; 1 L = 1 000 cm³.'),
       xpHaz('fichas', 'Una caja mide 3 por 2 de base y 4 de alto, en metros. Pon su piel y los litros que caben.', { slots: fila('piel (m²)', 'litros'), fichas: ['52', '24000', '26', '2400', '24'], meta: ['52', '24000'], alto: 96, pista: 'Las caras son 6, 12 y 8, cada una dos veces.' }, '$2 \\cdot 26 = 52$ y $24 \\cdot 1\\,000 = 24\\,000$.')],
     ['Ahora sí, un problema',
@@ -5414,6 +5737,18 @@ const XLAB = (() => {
   };
   // Caja de a × b × c cubitos.
   const caja = (v, K) => K.caja([150, 150], 22, v.a, v.b, v.c, 'fa') + K.t(270, 40, v.t || '', 'ta', 'middle');
+
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const clip = x => Math.max(0, Math.min(1, x));
+  // Un metro cúbico: cien centímetros en cada dirección, así que el cambio de unidad va al cubo.
+  const alcubo = (v, K) => {
+    let h = K.f(v.q, K.caja([90, 128], 40, 1, 1, 1, 'fa', false) + K.t(90, 38, '1 m³', 'b ta'));
+    h += K.f(v.a, K.t(46, 142, '100 cm', 's tg') + K.t(136, 142, '100 cm', 's tg') + K.t(132, 90, '100 cm', 's tg', 'start') + K.t(252, 46, '100 · 100 · 100', 'b tg'));
+    h += K.f(v.b, K.t(252, 80, '1 000 000 cm³', 'b ta')) + K.f(v.l, K.t(252, 116, '= 1 000 litros', 'b to'));
+    let r = K.l(24, 196, 84, 196, 'la gr') + K.t(54, 230, 'largo: 100', 's') + K.r(140, 164, 44, 44, 'fa', 3) + K.t(162, 230, 'área: 100²', 's') +
+      K.caja([268, 210], 26, 1, 1, 1, 'fa', false) + K.t(268, 230, 'volumen: 100³', 's');
+    return h + K.f(v.r, r);
+  };
 
   xpAmplia('icf-ma-medida-1', {
     conecta: 'icf-ma-potencias-1',
@@ -5508,12 +5843,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: pasar unidades de volumen',
-        xpMira('fichas', 'Así como 1 m² son 10 000 cm², un **metro cúbico** guarda muchísimos centímetros cúbicos: el cambio va **al cubo**.', { slots: fila('cm en 1 m', 'cm³ en 1 m³', 'litros en 1 m³'), fichas: ['100', '1 000 000', '1 000'], alto: 96 }, [
-          ['Un metro tiene 100 cm. ¿Cuántos cm³ tiene un metro cúbico?', {}],
-          ['Un metro cúbico es un cubo de 100 por 100 por 100 centímetros.', { pon: { 0: '100' } }],
-          ['Son 100 por 100 por 100: un millón de centímetros cúbicos.', { pon: { 1: '1 000 000' } }, '$100^3 = 1\\,000\\,000$'],
-          ['Cada litro son 1 000 cm³, así que en 1 m³ caben 1 000 litros.', { pon: { 2: '1 000' } }, '$1\\,000\\,000 \\div 1\\,000 = 1\\,000$'],
-          ['Largo: por 100. Área: por 100 al cuadrado. Volumen: por 100 al cubo.', { marca: [1] }],
+        xpMira('dibujo', 'Así como 1 m² son 10 000 cm², un **metro cúbico** guarda muchísimos centímetros cúbicos: el cambio va **al cubo**.', { dib: alcubo, v: { q: 0, a: 0, b: 0, l: 0, r: 0 }, alto: 238 }, [
+          ['Un metro tiene 100 cm. ¿Cuántos cm³ tiene un metro cúbico?', { q: 1 }],
+          ['Un metro cúbico es un cubo de 100 por 100 por 100 centímetros.', { a: 1 }],
+          ['Son 100 por 100 por 100: un millón de centímetros cúbicos.', { b: 1 }, '$100^3 = 1\\,000\\,000$'],
+          ['Cada litro son 1 000 cm³, así que en 1 m³ caben 1 000 litros.', { l: 1 }, '$1\\,000\\,000 \\div 1\\,000 = 1\\,000$'],
+          ['Largo: por 100. Área: por 100 al cuadrado. Volumen: por 100 al cubo.', { r: 1 }],
         ], '1 m³ = 1 000 000 cm³ = 1 000 litros.'),
         xpHaz('fichas', 'Un tanque de **2 m³** se llena con baldes de 10 litros. Pon los litros del tanque y cuántos baldes hacen falta.', { slots: fila('litros', 'baldes'), fichas: ['2 000', '200', '20', '2 000 000', '20 000'], meta: ['2 000', '200'], alto: 96, pista: 'Cada metro cúbico son 1 000 litros. Después reparte en baldes de 10.' }, '$2 \\cdot 1\\,000 = 2\\,000$ L y $2\\,000 \\div 10 = 200$.')],
     ],
@@ -5543,6 +5878,41 @@ const XLAB = (() => {
   // Barra de fijo más n pedazos.
   const barra = (v, K) => { const u = 7; return K.r(30, 60, v.b * u, 34, 'fg', 0) + Array.from({ length: Math.round(v.n) }, (_, i) => K.r(30 + (v.b + i * v.m) * u, 60, v.m * u, 34, 'fa', 0)).join('') + K.t(30, 48, 'fijo', 's tm', 'start') + K.t(170, 128, v.t || '', 'ta'); };
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Tres tasas: la carretera partida en horas, el precio partido en kilos y el hongo que crece cada día.
+  const unidades = (v, K) => {
+    const uni = (y, num, que, cada, cls, on) => K.f(on, K.t(294, y, num, `b ${cls}`)) + K.f(v.n, K.t(294, y + 18, que, `s ${cls}`)) + K.f(v.p, K.t(294, y + 34, cada, 's'));
+    let h = K.t(20, 18, '180 km en 3 h', 's tm', 'start') + K.l(20, 54, 236, 54, 'lm');
+    for (let i = 0; i < 4; i++) h += K.l(20 + 72 * i, 49, 20 + 72 * i, 59, 'lm');
+    for (let i = 0; i < 3; i++) h += K.f(lim(v.a * 3 - i), K.l(20 + 72 * i, 54, 20 + 72 * (i + lim(v.a * 3 - i)), 54, 'la gr') + K.t(56 + 72 * i, 74, '60 km', 's ta'));
+    h += VV.carro(20 + 216 * v.a, 51, { w: 30, rueda: v.a * 720 }) + uni(40, '60', 'km', 'por hora', 'ta', lim(v.a * 4 - 3));
+    let kg = K.t(20, 98, 'de 2 a 6 kg: sube $12', 's tm', 'start');
+    for (let i = 0; i < 4; i++) kg += K.r(20 + 55 * i, 106, 50, 26, 'fc', 5) + K.f(lim(v.b * 4 - i), K.r(20 + 55 * i, 106, 50, 26, 'fg', 5) + K.t(45 + 55 * i, 123, '$3', 's'));
+    h += K.f(lim(v.b * 5), kg) + uni(112, '3', '$', 'por kilo', 'tg', lim(v.b * 4 - 3));
+    let mm = K.t(20, 158, '20 mm en 5 días', 's tm', 'start') + K.l(14, 212, 240, 212, 'lm');
+    for (let i = 0; i < 5; i++) mm += K.r(26 + 44 * i, 212 - 8 * (i + 1) * lim(v.c * 5 - i), 28, 8 * (i + 1) * lim(v.c * 5 - i), 'ff', 4) + K.t(40 + 44 * i, 228, i + 1, 's tm');
+    return h + K.f(lim(v.c * 5), mm) + uni(180, '4', 'mm', 'por día', 'tf', lim(v.c * 5 - 4));
+  };
+  // El total de 50: el fijo se aparta, el resto se parte en horas de 7 y al final se vuelve a armar.
+  const quitaFijo = (v, K) => {
+    const dy = 58 * v.q * (1 - v.c);
+    let h = K.t(170, 28, 'total: 50', 'b') + K.r(30, 46, 280, 34, 'fn d', 4);
+    let b = '';
+    if (v.r < 0.5) b = K.r(114, 46, 196, 34, 'fa', 4) + K.t(212, 68, v.q > 0.5 ? '50 − 15 = 35' : '7 por cada hora', 's');
+    else for (let i = 0; i < 5; i++) b += K.r(114 + 39.2 * i + 2 * v.r, 46, 39.2 - 4 * v.r, 34, 'fa', 4) + K.t(133.6 + 39.2 * i, 68, '7', 's');
+    h += K.f(v.a, b + K.r(30, 46 + dy, 82, 34, 'fg', 4) + K.t(71, 68 + dy, 'fijo 15', 's'));
+    h += K.f(v.r, K.cota(116, 94, 308, 94, '5 horas', 'ta')) + K.f(v.c, K.t(212, 136, '15 + 35 = 50 ✓', 'to'));
+    let mal = '';
+    for (let i = 0; i < 7; i++) mal += K.r(30 + 40 * i, 160, 37, 24, 'ff d', 3);
+    return h + K.f(v.e, mal + K.l(152, 154, 188, 190, 'lf gr') + K.l(188, 154, 152, 190, 'lf gr') + K.t(170, 208, '50 ÷ 7 reparte también el fijo', 's tf'));
+  };
+  // Cuánto cuesta cada plan: el fijo (color lleno) y lo que crece con los viajes.
+  const planes = (v, K) => {
+    const fila2 = (y, letra, fijo, por, n, tono, lleno, cls) => K.t(30, y - 8, n > 0.5 ? `${letra}: ${fijo} + ${por === 1 ? '' : `${por} · `}${Math.round(n)}` : `${letra}: ${fijo} fijos + ${por} por viaje`, 's tm', 'start') +
+      K.r(30, y, fijo * 6, 28, lleno, 4) + K.r(30 + fijo * 6, y, por * n * 6, 28, tono, 4) + K.f(lim(n), K.t(38 + (fijo + por * n) * 6, y + 20, Math.round(fijo + por * n), `b ${cls}`, 'start'));
+    return K.f(v.f, fila2(40, 'A', 4, 3, v.na, 'fa', 'fA', 'ta') + fila2(110, 'B', 16, 1, v.nb, 'fg', 'fG', 'tg')) + (v.q ? VV.chip(170, 176, v.q, 'fo') : '');
+  };
+
   xpLec('icf-ma-lineal-1', [
     ['Por cada uno',
       xpMira('dibujo', 'Empecemos por la idea: la **pendiente** es lo que sube entre lo que avanza.', { dib: plano, v: { ...D }, alto: 204 }, [
@@ -5563,12 +5933,12 @@ const XLAB = (() => {
       ], 'Positiva sube, negativa baja, cero no cambia.'),
       xpHaz('dibujo', 'La recta empieza en 20. Mueve la pendiente hasta que en 8 llegue a **4**.', { dib: (v, K) => plano({ ...D, b: 20, m: v.m }, K), v: { m: 0 }, metas: { m: -2 }, alto: 250, manijas: [{ k: 'm', min: -2.5, max: 0.5, paso: 0.5, et: 'pendiente' }], lee: v => `$20 + 8 \\cdot (${v.m}) = ${20 + 8 * v.m}$`, dice: () => 'Mira cuánto tiene que bajar en ocho pasos.' }, 'Baja 16 en 8: pendiente −2.')],
     ['Con unidades',
-      xpMira('fichas', 'Tercera idea: la pendiente lleva **dos unidades**.', { slots: fila('km por hora', '$ por kilo', 'mm por día'), fichas: ['60', '3', '4'], alto: 96 }, [
-        ['180 kilómetros en 3 horas: se reparten.', { pon: { 0: '60' } }, '$180 \\div 3 = 60$'],
-        ['De 2 a 6 kilos el precio sube 12.', { pon: { 1: '3' } }, '$12 \\div 4 = 3$'],
-        ['Un hongo crece 20 milímetros en 5 días.', { pon: { 2: '4' } }, '$20 \\div 5 = 4$'],
-        ['Primero se nombra lo que cambia.', {}],
-        ['Después, por cada cuánto: kilómetros por hora.', {}],
+      xpMira('dibujo', 'Tercera idea: la pendiente lleva **dos unidades**.', { dib: unidades, v: { a: 0, b: 0, c: 0, n: 0, p: 0 }, alto: 236 }, [
+        ['180 kilómetros en 3 horas: se reparten.', { a: 1 }, '$180 \\div 3 = 60$'],
+        ['De 2 a 6 kilos el precio sube 12.', { b: 1 }, '$12 \\div 4 = 3$'],
+        ['Un hongo crece 20 milímetros en 5 días.', { c: 1 }, '$20 \\div 5 = 4$'],
+        ['Primero se nombra lo que cambia.', { n: 1 }],
+        ['Después, por cada cuánto: kilómetros por hora.', { p: 1 }],
       ], 'Lo que cambia por cada unidad de lo que avanza.'),
       xpHaz('fichas', 'Un camión gasta 45 galones en 360 km. Pon los km por galón y los galones para 80 km.', { slots: fila('km por galón', 'para 80 km'), fichas: ['8', '10', '0.125', '16', '40'], meta: ['8', '10'], alto: 96, pista: 'Reparte los kilómetros entre los galones.' }, '$360 \\div 45 = 8$ y $80 \\div 8 = 10$.')],
     ['Ahora sí, un problema',
@@ -5595,12 +5965,12 @@ const XLAB = (() => {
       ], 'Corta el eje en lo fijo y se inclina según el cambio.'),
       xpHaz('dibujo', 'Arma la recta de **8 fijos y 1.5 por cada uno**.', { dib: (v, K) => plano({ ...D, b: v.b, m: v.m }, K), v: { b: 0, m: 0 }, metas: { b: 8, m: 1.5 }, alto: 290, manijas: [{ k: 'b', min: 0, max: 12, paso: 2, et: 'fijo' }, { k: 'm', min: 0, max: 1.5, paso: 0.5, et: 'por cada uno' }], lee: v => `$y = ${v.b} + ${v.m}x$`, dice: () => 'Mira dónde empieza y cuánto sube por paso.' }, 'Empieza en 8 y sube 1.5 por paso.')],
     ['Devolverse',
-      xpMira('fichas', 'Tercera idea: si se conoce el total, **se quita lo fijo y se reparte**.', { slots: fila('sin el fijo', 'cantidad'), fichas: ['35', '5'], alto: 96 }, [
-        ['Pagué 50: quince fijos y siete por hora.', {}, '$15 + 7x = 50$'],
-        ['Lo fijo se quita de los dos lados.', { pon: { 0: '35' } }, '$50 - 15 = 35$'],
-        ['Lo que queda se reparte entre siete.', { pon: { 1: '5' } }, '$35 \\div 7 = 5$'],
-        ['Se comprueba: quince más siete por cinco.', {}, '$15 + 35 = 50$'],
-        ['Dividir antes de quitar el fijo es el error típico.', {}],
+      xpMira('dibujo', 'Tercera idea: si se conoce el total, **se quita lo fijo y se reparte**.', { dib: quitaFijo, v: { a: 0, q: 0, r: 0, c: 0, e: 0 }, alto: 218 }, [
+        ['Pagué 50: quince fijos y siete por hora.', { a: 1 }, '$15 + 7x = 50$'],
+        ['Lo fijo se quita de los dos lados.', { q: 1 }, '$50 - 15 = 35$'],
+        ['Lo que queda se reparte entre siete.', { r: 1 }, '$35 \\div 7 = 5$'],
+        ['Se comprueba: quince más siete por cinco.', { c: 1 }, '$15 + 35 = 50$'],
+        ['Dividir antes de quitar el fijo es el error típico.', { e: 1 }],
       ], 'Quita lo fijo, reparte y comprueba.'),
       xpHaz('fichas', 'Un celular tiene 96 fotos y toma 12 por día. Pon cuántas faltan para 180 y en cuántos días se llega.', { slots: fila('faltan', 'días'), fichas: ['84', '7', '15', '276', '8'], meta: ['84', '7'], alto: 96, pista: 'Quita las que ya tiene.' }, '$180 - 96 = 84$ y $84 \\div 12 = 7$.')],
     ['Ahora sí, un problema',
@@ -5627,12 +5997,12 @@ const XLAB = (() => {
       ], 'Antes del cruce, menor fijo; después, menor pendiente.'),
       xpHaz('fichas', 'A: 6 por clase. B: 30 fijos y 1 por clase. Empatan en 6. Pon lo que cuesta cada uno con 10 clases.', { slots: fila('A', 'B'), fichas: ['60', '40', '36', '310', '31'], meta: ['60', '40'], alto: 96, pista: 'Usa diez clases en cada plan.' }, 'A 60 y B 40: después del empate gana B.')],
     ['Decidir',
-      xpMira('fichas', 'Tercera idea: se decide con **lo que vas a usar**.', { slots: fila('A en 3', 'B en 3', 'A en 12', 'B en 12').map(s => ({ ...s, w: 62 })), fichas: ['13', '19', '40', '28'], alto: 96 }, [
-        ['A: cuatro fijos y tres por viaje. B: dieciséis y uno.', {}],
-        ['Con tres viajes, A cuesta trece.', { pon: { 0: '13' } }, '$4 + 9 = 13$'],
-        ['Y B cuesta diecinueve: conviene A.', { pon: { 1: '19' } }, '$16 + 3 = 19$'],
-        ['Con doce viajes, A cuesta cuarenta.', { pon: { 2: '40' } }, '$4 + 36 = 40$'],
-        ['Y B, veintiocho: ahora conviene B.', { pon: { 3: '28' } }, '$16 + 12 = 28$'],
+      xpMira('dibujo', 'Tercera idea: se decide con **lo que vas a usar**.', { dib: planes, v: { f: 0, na: 0, nb: 0, q: '' }, alto: 196 }, [
+        ['A: cuatro fijos y tres por viaje. B: dieciséis y uno.', { f: 1 }],
+        ['Con tres viajes, A cuesta trece.', { na: 3 }, '$4 + 9 = 13$'],
+        ['Y B cuesta diecinueve: conviene A.', { nb: 3, q: '3 viajes: conviene A' }, '$16 + 3 = 19$'],
+        ['Con doce viajes, A cuesta cuarenta.', { na: 12, q: '' }, '$4 + 36 = 40$'],
+        ['Y B, veintiocho: ahora conviene B.', { nb: 12, q: '12 viajes: conviene B' }, '$16 + 12 = 28$'],
       ], 'No hay plan mejor: hay plan mejor para tu cantidad.'),
       xpHaz('fichas', 'A: 25 fijos y 2 por GB. B: 5 por GB. Usas 10 GB. Pon lo que cuesta cada uno.', { slots: fila('A', 'B'), fichas: ['45', '50', '27', '70', '15'], meta: ['45', '50'], alto: 96, pista: 'Calcula los dos con diez.' }, 'A 45 y B 50: para 10 GB conviene A.')],
     ['Ahora sí, un problema',
@@ -5659,6 +6029,61 @@ const XLAB = (() => {
     return s + K.t(190, 20, v.t || '', 'ta');
   };
   const P0 = { h: 24, b: 0, m: 0, lin: 0, pt: 0, px: 0, py: 0, ex: '', ey: '', t: '' };
+
+  const lim = x => Math.max(0, Math.min(1, x));
+  // La letra como caja: arriba la caja x, abajo lo que cada frase le hace; al final todas se llenan con 4.
+  const cajaLetra = (v, K) => {
+    const llena = v.f > 0.5, caja = (x, y) => K.r(x, y, 32, 32, 'fa', 6) + K.t(x + 16, y + 22, llena ? '4' : 'x', llena ? 'b tg' : 'b');
+    const fila2 = (y, on, expr, dice, cuerpo, res) => K.f(on, K.t(16, y + 14, expr, 'b ta', 'start') + K.t(16, y + 31, dice, 's tm', 'start') + cuerpo + K.f(v.f, K.t(304, y + 22, `= ${res}`, 'b tg')));
+    let h = K.f(v.s, K.pl([[20, 56], [40, 56], [40, 44], [60, 44], [60, 32], [80, 32], [80, 20]], 'lm gr') + VV.punto(80, 20, 'fG', 4) + K.t(54, 72, 'por unidad', 's tm'));
+    h += K.f(v.k, `<g class="xv-flota">${caja(150, 20)}</g>` + K.t(196, 41, llena ? 'x vale 4' : '¿qué número?', llena ? 'tg' : 's tm', 'start'));
+    let unos = '';
+    for (let i = 0; i < 5; i++) unos += K.r(172 + 17 * i, 143, 14, 14, 'fg', 3);
+    h += fila2(84, v.a, '2x', 'el doble', caja(130, 84) + caja(168, 84), 8);
+    h += fila2(134, v.b, 'x + 5', 'aumentado en 5', caja(130, 134) + unos, 9);
+    return h + fila2(184, v.c, '3x − 1', 'triple menos 1', caja(130, 184) + caja(168, 184) + caja(206, 184) + K.t(248, 206, '−', 'b tf') + K.r(258, 193, 14, 14, 'ff d', 3), 11);
+  };
+  // C = 50 + 20m en columnas mes a mes; con signo negativo, cada mes resta.
+  const mensual = (v, K) => {
+    const baja = v.d > 0.5;
+    let h = K.f(v.e, K.t(114, 26, 'C =', 'b', 'end') + K.t(140, 26, baja ? '150' : '50', 'b tg') + K.t(172, 26, baja ? '−' : '+', 'b') + K.t(206, 26, '20m', 'b ta') +
+      K.l(24, 196, 328, 196, 'lm') + [0, 1, 2, 3, 4, 5].map(i => K.t(55 + 50 * i, 212, i, 's tm')).join('') + K.t(180, 228, 'meses (m)', 's tm'));
+    h += K.f(v.f, K.t(138, 46, 'fijo', 's tg')) + K.f(v.g, K.t(216, 46, baja ? 'resta cada mes' : 'por cada mes', 's ta'));
+    for (let i = 0; i < 6; i++) {
+      const x = 40 + 50 * i, sube = 50 + 20 * i, total = sube + (150 - 20 * i - sube) * v.d, alto = total * 0.85;
+      const col = baja ? K.r(x, 68.5, 30, 127.5, 'fn d', 3) + K.r(x, 196 - alto, 30, alto, 'fa', 3)
+        : K.r(x, 196 - Math.min(50, total) * 0.85, 30, Math.min(50, total) * 0.85, 'fg', 3) + (total > 50.5 ? K.r(x, 196 - alto, 30, alto - 42.5, 'fa', 3) : '');
+      h += K.f(i ? lim(v.n - i + 1) : v.f, col + K.t(x + 15, 190 - alto, Math.round(total), 's'));
+    }
+    return h + K.f(v.h, K.pl([[284, 48], [326, 48], [326, 199], [284, 199], [284, 48]], 'lf gr'));
+  };
+  // La tabla de los dos planes, con sus columnas dibujadas debajo.
+  const comparaTabla = (v, K) => {
+    const X = i => 62 + 45 * i, C = i => X(i) + 20.5;
+    let g = K.t(30, 18, 'usos', 's tm') + K.t(30, 43, 'A', 'ta') + K.t(30, 69, 'B', 'tg') + K.l(50, 212, 330, 212, 'lm');
+    for (let i = 0; i < 6; i++) g += K.t(C(i), 18, i + 1, 's tm') + K.r(X(i), 27, 41, 22, 'fc', 5) + K.r(X(i), 53, 41, 22, 'fc', 5);
+    let ejemplo = K.r(78, 104, 76, 34, 'fg', 6) + K.t(116, 126, 'fijo', 's');
+    for (let i = 0; i < 3; i++) ejemplo += K.r(158 + 38 * i, 104, 34, 34, 'fa', 6) + K.t(175 + 38 * i, 126, 'uso', 's');
+    let h = K.f(v.e * (1 - lim(v.t * 3)), ejemplo) + K.f(v.t, g) + K.f(lim(v.h), K.r(X(Math.max(1, v.h) - 1) - 2, 25, 45, 52, Math.round(v.h) === 5 ? 'fo' : 'fa', 7));
+    for (let i = 0; i < 6; i++) {
+      const on = lim(v.n - i), a = 12 + 2 * i, b = 4 * (i + 1);
+      h += K.f(on, K.t(C(i), 43, a, 's ta') + K.t(C(i), 69, b, 's tg') + K.r(C(i) - 16, 212 - 4 * a * on, 15, 4 * a * on, 'fa', 2) + K.r(C(i) + 1, 212 - 4 * b * on, 15, 4 * b * on, 'fg', 2));
+    }
+    h += K.f(lim((v.h - 4.5) * 2), v.h > 5.5 ? VV.chip(284, 101, 'B más caro', 'fg') : VV.chip(C(4), 101, 'empate', 'fo'));
+    return h + (v.f > 0.5 ? K.f(lim(2 * v.f - 1), K.t(112, 234, 'A: 10 + 2x', 'ta') + K.t(244, 234, 'B: 4x', 'tg')) : K.f(v.e, K.t(170, 234, 'cobro = fijo + por uso · usos', 's tm')));
+  };
+  // Las rectas de las copias: la distancia se acorta, el cruce cae en 3.5 y se prueban 3 y 4.
+  const copias = (v, K) => {
+    const E = VV.ejes(46, 186, 260, 150, { xmax: 5, ymax: 16, xp: 1, yp: 4, xl: 'copias', yl: 'miles' }), P = (x, y) => [E.px(x), E.py(y)];
+    let h = E.h + K.f(lim(v.a * 3), K.pl([P(0, 0), P(5 * v.a, 15 * v.a)], 'la gr') + K.pl([P(0, 7), P(5 * v.a, 7 + 5 * v.a)], 'lg gr')) +
+      K.f(v.a, K.t(318, E.py(15) + 4, 'A', 'ta') + K.t(318, E.py(12) + 4, 'B', 'tg'));
+    h += K.f(v.g, K.l(...P(0, 0), ...P(0, 7), 'lf gr') + K.t(52, E.py(7) - 10, '7 mil', 's tf', 'start'));
+    for (let x = 1; x <= 3; x++) h += K.f(lim(v.k * 3 - x + 1), K.l(...P(x, 3 * x), ...P(x, 7 + x), 'lf gr') + K.t(E.px(x), E.py(7 + x) - 10, 7 - 2 * x, 's tf'));
+    h += K.f(v.c, K.l(...P(3.5, 0), ...P(3.5, 10.5), 'lf d') + K.c(...P(3.5, 10.5), 5, 'fF') + K.t(E.px(3.5), 204, '3.5', 's tf'));
+    h += K.f(v.d, VV.punto(...P(4, 12), 'fA', 5) + VV.punto(...P(4, 11), 'fG', 5) + K.t(E.px(4) - 8, E.py(12) - 7, '12', 's ta', 'end') + K.t(E.px(4) + 10, E.py(11) + 19, '11', 's tg', 'start'));
+    h += K.f(v.e, K.l(...P(3, 0), ...P(3, 9), 'lm d') + K.l(...P(4, 0), ...P(4, 11), 'lm d') + K.c(...P(3, 9), 5, 'fA') + K.c(...P(3, 10), 5, 'fG'));
+    return h + (v.q ? VV.chip(142, 48, v.q, v.c > 0.5 && v.d < 0.5 ? 'ff' : 'fc') : '');
+  };
 
   xpAmplia('icf-ma-lineal-1', {
     conecta: 'icf-ma-proporcion-4',
@@ -5703,24 +6128,24 @@ const XLAB = (() => {
     conecta: 'icf-ma-lineal-1',
     desde: [
       ['Desde cero: la letra que guarda un número',
-        xpMira('fichas', 'En álgebra, una **letra** es una caja donde va un número que todavía no sabemos. Las palabras dicen qué se le hace.', { slots: fila('el doble', 'aumentado en 5', 'triple menos 1'), fichas: ['2x', 'x + 5', '3x − 1'], alto: 96 }, [
-          ['En la lección de pendiente viste lo que cambia por cada unidad.', {}],
-          ['Una letra, como x, es una caja con un número que todavía no conocemos.', {}],
-          ['«El doble de un número» se escribe 2x: dos veces lo que haya en la caja.', { pon: { 0: '2x' } }],
-          ['«Un número aumentado en 5» es x + 5.', { pon: { 1: 'x + 5' } }],
-          ['«El triple de un número, menos 1» es 3x − 1: primero el triple, luego se resta.', { pon: { 2: '3x − 1' } }],
-          ['Si x vale 4, la caja se llena: 2x es 8, x + 5 es 9 y 3x − 1 es 11.', { marca: [0, 1, 2] }],
+        xpMira('dibujo', 'En álgebra, una **letra** es una caja donde va un número que todavía no sabemos. Las palabras dicen qué se le hace.', { dib: cajaLetra, v: { s: 0, k: 0, a: 0, b: 0, c: 0, f: 0 }, alto: 226 }, [
+          ['En la lección de pendiente viste lo que cambia por cada unidad.', { s: 1 }],
+          ['Una letra, como x, es una caja con un número que todavía no conocemos.', { k: 1 }],
+          ['«El doble de un número» se escribe 2x: dos veces lo que haya en la caja.', { a: 1 }],
+          ['«Un número aumentado en 5» es x + 5.', { b: 1 }],
+          ['«El triple de un número, menos 1» es 3x − 1: primero el triple, luego se resta.', { c: 1 }],
+          ['Si x vale 4, la caja se llena: 2x es 8, x + 5 es 9 y 3x − 1 es 11.', { f: 1 }],
         ], 'Una letra guarda un número; las palabras dicen qué operaciones se le hacen.'),
         xpHaz('fichas', 'Traduce: «la **mitad** de un número» y «un número **disminuido en 7**».', { slots: fila('la mitad', 'disminuido en 7'), fichas: ['x/2', 'x − 7', '2x', '7 − x', 'x + 7'], meta: ['x/2', 'x − 7'], alto: 96, pista: 'Disminuir es quitarle al número, así que él va primero.' }, 'La mitad es $\\tfrac{x}{2}$ y disminuido en 7 es $x - 7$.')],
     ],
     despues: [
       ['Más difícil: leer la expresión',
-        xpMira('fichas', 'El examen también va al revés: te da la expresión y pregunta qué **significa** cada número.', { slots: fila('fijo', 'por cada mes', 'con 5 meses'), fichas: ['50', '20', '150'], alto: 96 }, [
-          ['Un gimnasio cobra C = 50 + 20m, en miles, donde m son los meses.', {}, '$C = 50 + 20m$'],
-          ['El número solo, 50, no depende de m: se paga una vez. Es el fijo.', { pon: { 0: '50' } }],
-          ['El 20 va pegado a m: se paga 20 por cada mes. Es la pendiente.', { pon: { 1: '20' } }],
-          ['Con 5 meses: 50 más 20 por 5, son 150 mil.', { pon: { 2: '150' } }, '$50 + 20 \\cdot 5 = 150$'],
-          ['Si el número pegado a la letra es negativo, cada unidad resta en vez de sumar.', {}],
+        xpMira('dibujo', 'El examen también va al revés: te da la expresión y pregunta qué **significa** cada número.', { dib: mensual, v: { e: 0, f: 0, g: 0, n: 0, h: 0, d: 0 }, alto: 232 }, [
+          ['Un gimnasio cobra C = 50 + 20m, en miles, donde m son los meses.', { e: 1 }, '$C = 50 + 20m$'],
+          ['El número solo, 50, no depende de m: se paga una vez. Es el fijo.', { f: 1 }],
+          ['El 20 va pegado a m: se paga 20 por cada mes. Es la pendiente.', { g: 1, n: 5 }],
+          ['Con 5 meses: 50 más 20 por 5, son 150 mil.', { h: 1 }, '$50 + 20 \\cdot 5 = 150$'],
+          ['Si el número pegado a la letra es negativo, cada unidad resta en vez de sumar.', { h: 0, d: 1 }],
         ], 'Número solo: fijo. Número pegado a la letra: lo que cambia por cada unidad.'),
         xpHaz('hoja', 'Una tarjeta de bus tiene un saldo S = 40 000 − 2 500v, con v los viajes. Subraya qué significa el **2 500**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Lo que había en la tarjeta al comienzo.'], ['Lo que se descuenta en cada viaje.'], ['Los viajes que se pueden hacer.']], pista: 'Mira a qué está pegado ese número y si suma o resta.' }, 'Va pegado a v con signo menos: se resta en cada viaje.')],
     ],
@@ -5743,25 +6168,25 @@ const XLAB = (() => {
     conecta: 'icf-ma-lineal-2',
     desde: [
       ['Desde cero: comparar con una tabla',
-        xpMira('rejilla', 'Para comparar dos planes no hace falta nada raro: una **tabla** con los dos, lado a lado, uso por uso.', { f: 2, c: 5, filas: ['plan A', 'plan B'], cols: ['1', '2', '3', '4', '5'], izq: 64, celda: TA }, [
-          ['En la lección anterior escribiste cobros como fijo más algo por cada unidad.', {}],
-          ['Para comparar dos planes, lo más sencillo es hacer una tabla.', {}],
-          ['A cobra 10 fijos y 2 por cada uso. B no tiene fijo y cobra 4 por uso.', { luz: [0, 5] }],
-          ['Con pocos usos, B es más barato: con 2 usos, 8 contra 14.', { luz: [1, 6] }],
-          ['Con 5 usos cuestan lo mismo: 20 cada uno. Ahí empatan.', { luz: [4, 9] }],
-          ['Después del empate, el que sube más rápido, B, se vuelve el más caro.', {}],
+        xpMira('dibujo', 'Para comparar dos planes no hace falta nada raro: una **tabla** con los dos, lado a lado, uso por uso.', { dib: comparaTabla, v: { e: 0, t: 0, n: 0, h: 0, f: 0 }, alto: 242 }, [
+          ['En la lección anterior escribiste cobros como fijo más algo por cada unidad.', { e: 1 }],
+          ['Para comparar dos planes, lo más sencillo es hacer una tabla.', { t: 1 }],
+          ['A cobra 10 fijos y 2 por cada uso. B no tiene fijo y cobra 4 por uso.', { n: 1, f: 1 }],
+          ['Con pocos usos, B es más barato: con 2 usos, 8 contra 14.', { n: 2, h: 2 }],
+          ['Con 5 usos cuestan lo mismo: 20 cada uno. Ahí empatan.', { n: 5, h: 5 }],
+          ['Después del empate, el que sube más rápido, B, se vuelve el más caro.', { n: 6, h: 6 }],
         ], 'Con los dos planes lado a lado se ve cuál conviene y dónde empatan.'),
         xpHaz('rejilla', 'Plan A: 6 fijos y 3 por uso. Plan B: 5 por uso. Toca las **dos** casillas donde cuestan **lo mismo**.', { f: 2, c: 5, filas: ['plan A', 'plan B'], cols: ['1', '2', '3', '4', '5'], izq: 64, celda: TB, unoAUno: true, meta: [2, 7] }, 'Con 3 usos los dos cobran 15.')],
     ],
     despues: [
       ['Más difícil: el empate que no es entero',
-        xpMira('fichas', 'A veces el empate cae en un número que **no existe** en la vida real, como 3.5 copias. Entonces se prueban los enteros.', { slots: fila('B empieza', 'se acerca', 'empate', 'desde').map(s => ({ ...s, w: 66 })), fichas: ['7 000', '2 000', '3.5', '4'], alto: 96 }, [
-          ['A cobra 3 000 por copia. B cobra 7 000 fijos y 1 000 por copia.', {}],
-          ['Al comienzo, B va 7 000 más caro.', { pon: { 0: '7 000' } }],
-          ['Pero en cada copia B se acerca 2 000.', { pon: { 1: '2 000' } }, '$3\\,000 - 1\\,000 = 2\\,000$'],
-          ['Empatarían en 3.5 copias, que no existen.', { pon: { 2: '3.5' } }, '$7\\,000 \\div 2\\,000 = 3.5$'],
-          ['Con 4 copias, A cobra 12 000 y B, 11 000: conviene B desde 4.', { pon: { 3: '4' } }, '$4 \\cdot 3\\,000 = 12\\,000 \\quad 7\\,000 + 4\\,000 = 11\\,000$'],
-          ['Si el empate no es entero, prueba los enteros de cada lado.', { marca: [3] }],
+        xpMira('dibujo', 'A veces el empate cae en un número que **no existe** en la vida real, como 3.5 copias. Entonces se prueban los enteros.', { dib: copias, v: { a: 0, g: 0, k: 0, c: 0, d: 0, e: 0, q: '' }, alto: 226 }, [
+          ['A cobra 3 000 por copia. B cobra 7 000 fijos y 1 000 por copia.', { a: 1 }],
+          ['Al comienzo, B va 7 000 más caro.', { g: 1 }],
+          ['Pero en cada copia B se acerca 2 000.', { k: 1 }, '$3\\,000 - 1\\,000 = 2\\,000$'],
+          ['Empatarían en 3.5 copias, que no existen.', { c: 1, q: '3.5 copias no existen' }, '$7\\,000 \\div 2\\,000 = 3.5$'],
+          ['Con 4 copias, A cobra 12 000 y B, 11 000: conviene B desde 4.', { d: 1, q: 'desde 4: conviene B' }, '$4 \\cdot 3\\,000 = 12\\,000 \\quad 7\\,000 + 4\\,000 = 11\\,000$'],
+          ['Si el empate no es entero, prueba los enteros de cada lado.', { e: 1, q: 'prueba 3 y 4 copias' }],
         ], 'Si el empate no es entero, prueba el entero de antes y el de después.'),
         xpHaz('fichas', 'Un plan cobra 2 500 por hora. Otro cobra 7 000 fijos más 1 000 por hora. Pon el empate, redondeado, y desde qué hora entera conviene el de fijo.', { slots: fila('empate (≈ h)', 'conviene desde'), fichas: ['4.7', '5', '4', '2.8', '7'], meta: ['4.7', '5'], alto: 96, pista: 'Divide la diferencia de fijos entre lo que se acerca por hora, y prueba los enteros vecinos.' }, '$7\\,000 \\div 1\\,500 \\approx 4.7$: desde la hora 5.')],
     ],
@@ -5797,6 +6222,51 @@ const XLAB = (() => {
   const cuad = (v, K) => { const n = Math.round(v.k), u = 24; let s = ''; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) s += K.r(170 + (i - n / 2) * u, 24 + j * u, u - 1, u - 1, 'fa', 1); return s + K.t(170, 186, v.t || '', 'ta'); };
   // Triángulo rectángulo con θ a la izquierda.
   const rec = (v, K) => { const x = 70, y = 150, b = 40 * v.e, h = 30 * v.e; return K.p([[x, y], [x + b, y], [x + b, y - h]], 'fn') + K.l(x, y, x + b, y, 'lg gr') + K.l(x + b, y, x + b, y - h, 'lf gr') + K.l(x, y, x + b, y - h, 'la gr') + K.t(x + 24, y - 6, 'θ', 's') + K.f(v.f, K.t(x + b / 2, y + 18, `ady ${4 * Math.round(v.e)}`, 's tg') + K.t(x + b + 8, y - h / 2, `op ${3 * Math.round(v.e)}`, 's tf', 'start') + K.t(x + b / 2 - 14, y - h / 2 - 8, `hip ${5 * Math.round(v.e)}`, 's ta', 'end')) + K.t(170, 190, v.t || '', 'ta'); };
+
+  const lim = x => Math.max(0, Math.min(1, x));
+  // El cuadrado de 20 menos el de 12: lo que queda se acomoda en un cuadrado de 16 por 16.
+  const restaCuadrados = (v, K) => {
+    let h = K.p([[30, 150], [78, 150], [30, 86]], 'fn') + K.r(30, 141, 9, 9, 'fn', 0) +
+      K.f(v.e, K.l(30, 86, 78, 150, 'la gr') + K.l(30, 150, 78, 150, 'lg gr') + K.t(54, 169, '12', 's tg') + K.t(60, 112, '20', 's ta', 'start')) +
+      K.f(v.d, K.l(30, 86, 30, 150, 'lf gr')) + K.t(22, 123, v.d > 0.5 ? '16' : '?', v.d > 0.5 ? 'b tf' : 'b', 'end');
+    h += K.f(v.a * (1 - lim(v.d * 2)), K.r(170, 30, 140, 140, 'fa', 3));
+    const L = [[170, 30], [310, 30], [310, 86], [226, 86], [226, 170], [170, 170]], S = [[184, 44], [296, 44], [296, 156], [240, 156], [240, 156], [184, 156]];
+    h += K.f(v.c, K.p(L.map((q, i) => [K.lerp(q[0], S[i][0], v.d), K.lerp(q[1], S[i][1], v.d)]), 'ff'));
+    h += K.f(v.b * (1 - lim(v.d * 2)), K.r(226, 86, 84, 84, 'fg', 0) + K.t(268, 134, '144', 'b'));
+    let rejilla = '';
+    for (let k = 1; k < 16; k++) rejilla += K.l(184 + 7 * k, 44, 184 + 7 * k, 156, 'lr') + K.l(184, 44 + 7 * k, 296, 44 + 7 * k, 'lr');
+    h += K.f(lim(v.d * 5 - 4), rejilla) + (v.d > 0.8 ? K.r(216, K.lerp(64, 106, v.d) - 18, 48, 25, 'fc', 6) : '') + K.f(v.c, K.t(240, K.lerp(64, 106, v.d), '256', 'b'));
+    return h + K.t(240, 20, v.t, 'ta') + K.f(lim(v.d * 2 - 1), K.t(240, 188, 'lado 16', 'tf'));
+  };
+  // El triángulo 3, 4, 5 que crece diez veces: primero un lado (se deforma) y luego los otros.
+  const familia = (v, K) => {
+    const u = 3.4, x = 40, y = 160, alto = 3 * v.a * u, ancho = 4 * v.b * u, igual = Math.abs(v.a - v.b) < 0.01;
+    let h = K.p([[x, y], [x + ancho, y], [x, y - alto]], igual ? 'fa' : 'fn d') + K.l(x, y, x, y - alto, 'la gr') + K.l(x, y, x + ancho, y, 'lg gr');
+    h += K.f(v.e, K.t(x - 8, y - alto / 2 + 3, Math.round(3 * v.a), 'ta', 'end') + K.t(x + ancho / 2, y + 19, Math.round(4 * v.b), 'tg') +
+      (igual ? K.t(x + ancho / 2 + 10, y - alto / 2 - 5, Math.round(5 * v.a), '', 'start') : ''));
+    h += K.f(v.q, K.r(x, y - 9, 9, 9, 'fn', 0) + K.t(262, 34, '900 + 1 600', 'ta') + K.t(262, 56, '= 2 500 ✓', 'to'));
+    return h + K.f(v.f, VV.chip(262, 104, '5, 12, 13', 'fg') + K.p([[244, 142], [280, 142], [280, 127]], 'fg') + VV.chip(262, 164, '8, 15, 17', 'ff') + K.p([[240, 204], [285, 204], [285, 180]], 'ff'));
+  };
+  // Tales: tres paralelas parten dos rectas; los trozos están a escala (4 y 6, 10 y 15).
+  const tales = (v, K) => {
+    let h = '';
+    for (const y of [44, 76, 124]) h += K.l(16, y, 322, y, v.f > 0.5 ? 'la gr' : 'lm') + K.f(v.f, K.pl([[300, y - 5], [308, y], [300, y + 5]], 'la gr'));
+    h += K.l(48.3, 34.4, 65.7, 133.6, 'lm') + K.l(87, 38.4, 300, 129.6, 'lm');
+    h += K.f(v.a, K.l(50, 44, 55.6, 76, 'la gr') + K.l(55.6, 76, 64, 124, 'lg gr') + K.t(42, 65, '4', 'ta', 'end') + K.t(48, 105, '6', 'tg', 'end'));
+    h += K.f(v.b, VV.chip(70, 162, '6 = 4 × 1.5', 'fc'));
+    h += K.f(v.c, K.l(100, 44, 174.8, 76, 'la gr') + K.t(147, 57, '10', 'ta', 'start') + K.t(242, 96, v.d > 0.5 ? '15' : '?', 'tg', 'start'));
+    h += K.f(v.d, K.l(174.8, 76, 287, 124, 'lg gr') + VV.chip(250, 162, '15 = 10 × 1.5', 'fc'));
+    return h + K.f(v.f, VV.chip(220, 20, 'teorema de Tales', 'fo'));
+  };
+  // Mirar la punta de un cerro desde 60 m: con la tangente sale la altura, sin subir.
+  const cerro = (v, K) => {
+    let h = VV.suelo(170, 14, 328) + K.p([[150, 170], [256, 19], [322, 170]], 'fc') + K.c(32, 150, 6, 'fa') + K.l(32, 156, 32, 164, 'la') + K.l(32, 164, 27, 170, 'la') + K.l(32, 164, 37, 170, 'la');
+    h += K.f(v.a, K.l(40, 170, 40 + 216 * v.a, 170 - 151 * v.a, v.e > 0.5 ? 'lf gr' : 'la gr') + K.cota(40, 186, 256, 186, '60 m', 'tg'));
+    h += K.f(v.b, K.sec(40, 170, 34, 0, 35, 'fa') + K.t(86, 160, 'θ', 's') + VV.chip(88, 50, 'tan θ = 0.7', 'fa'));
+    h += K.f(v.c, K.l(256, 170, 256, 19, 'lm d') + K.r(246, 160, 10, 10, 'fn', 0) + K.f(v.d, K.l(256, 170, 256, 170 - 151 * v.d, 'lg gr')) +
+      K.t(248, 138, v.d > 0.02 ? `h = ${Math.round(42 * v.d)} m` : 'h = ?', 'tg', 'end'));
+    return h + (v.q ? VV.chip(88, 84, v.q, 'fg') : '') + K.f(v.e, K.t(124, 22, 'con la hipotenusa: seno', 'tf'));
+  };
 
   xpLec('icf-ma-forma-1', [
     ['Media vuelta',
@@ -5841,23 +6311,23 @@ const XLAB = (() => {
       ], 'Hipotenusa al cuadrado = suma de los catetos al cuadrado.'),
       xpHaz('fichas', 'Los catetos miden 7 y 24. Pon la suma de sus cuadrados y la hipotenusa.', { slots: fila('suma', 'hipotenusa'), fichas: ['625', '25', '31', '527', '62'], meta: ['625', '25'], alto: 96, pista: 'Eleva cada uno, suma y busca qué número al cuadrado da eso.' }, '$49 + 576 = 625 = 25^2$.')],
     ['Falta un cateto',
-      xpMira('fichas', 'Segunda idea: para un **cateto** se resta.', { slots: fila('hipotenusa²', 'cateto²', 'otro²', 'otro').map(s => ({ ...s, w: 66 })), fichas: ['400', '144', '256', '16'], alto: 96 }, [
-        ['La hipotenusa mide veinte y un cateto, doce.', {}],
-        ['El cuadrado grande tiene cuatrocientos.', { pon: { 0: '400' } }, '$20^2 = 400$'],
-        ['El del cateto, ciento cuarenta y cuatro.', { pon: { 1: '144' } }, '$12^2 = 144$'],
-        ['Lo que falta para llenar el grande.', { pon: { 2: '256' } }, '$400 - 144 = 256$'],
-        ['Y el cateto mide dieciséis.', { pon: { 3: '16' } }, '$16^2 = 256$'],
+      xpMira('dibujo', 'Segunda idea: para un **cateto** se resta.', { dib: restaCuadrados, v: { e: 0, a: 0, b: 0, c: 0, d: 0, t: '' }, alto: 196 }, [
+        ['La hipotenusa mide veinte y un cateto, doce.', { e: 1 }],
+        ['El cuadrado grande tiene cuatrocientos.', { a: 1, t: '400' }, '$20^2 = 400$'],
+        ['El del cateto, ciento cuarenta y cuatro.', { b: 1, t: '400 y 144' }, '$12^2 = 144$'],
+        ['Lo que falta para llenar el grande.', { c: 1, t: '400 − 144 = 256' }, '$400 - 144 = 256$'],
+        ['Y el cateto mide dieciséis.', { d: 1, t: '256 = 16 · 16' }, '$16^2 = 256$'],
       ], 'Hipotenusa: suma. Cateto: resta.'),
-      xpHaz('fichas', 'Hipotenusa 15 y cateto 9. Pon la resta de los cuadrados y el otro cateto.', { slots: fila('resta', 'cateto'), fichas: ['144', '12', '6', '306', '17'], meta: ['144', '12'], alto: 96, pista: 'Quita el cuadrado del cateto al de la hipotenusa.' }, '$225 - 81 = 144 = 12^2$.')],
+      xpHaz('fichas', 'Hipotenusa 29 y cateto 20. Pon la resta de los cuadrados y el otro cateto.', { slots: fila('resta', 'cateto'), fichas: ['441', '21', '9', '1 241', '35'], meta: ['441', '21'], alto: 96, pista: 'Quita el cuadrado del cateto al de la hipotenusa.' }, '$841 - 400 = 441 = 21^2$.')],
     ['Familias y atajos',
-      xpMira('fichas', 'Tercera idea: los múltiplos de una **familia** también sirven.', { slots: fila('3·k', '4·k', '5·k'), fichas: ['30', '40', '50'], alto: 96 }, [
-        ['Toma tres, cuatro y cinco.', {}],
-        ['Multiplica por diez el primero.', { pon: { 0: '30' } }],
-        ['Y los otros dos también.', { pon: { 1: '40', 2: '50' } }],
-        ['Sigue siendo rectángulo: se agrandó parejo.', {}, '$900 + 1\\,600 = 2\\,500$'],
-        ['Otras familias: 5, 12, 13 y 8, 15, 17.', {}],
+      xpMira('dibujo', 'Tercera idea: los múltiplos de una **familia** también sirven.', { dib: familia, v: { a: 1, b: 1, e: 0, q: 0, f: 0 }, alto: 210 }, [
+        ['Toma tres, cuatro y cinco.', { e: 1 }],
+        ['Multiplica por diez el primero.', { a: 10 }],
+        ['Y los otros dos también.', { b: 10 }],
+        ['Sigue siendo rectángulo: se agrandó parejo.', { q: 1 }, '$900 + 1\\,600 = 2\\,500$'],
+        ['Otras familias: 5, 12, 13 y 8, 15, 17.', { f: 1 }],
       ], 'Reconoce 3-4-5, 5-12-13, 8-15-17 y sus múltiplos.'),
-      xpHaz('fichas', 'Un parque mide 24 m por 32 m. Pon lo que mide la diagonal y cuánto ahorra cruzar por ella.', { slots: fila('diagonal', 'ahorro'), fichas: ['40', '16', '56', '8', '28'], meta: ['40', '16'], alto: 96, pista: 'Es la familia 3-4-5 por ocho.' }, '$8 \\cdot 5 = 40$ y $56 - 40 = 16$.')],
+      xpHaz('fichas', 'Un parque mide 27 m por 36 m. Pon lo que mide la diagonal y cuánto ahorra cruzar por ella.', { slots: fila('diagonal', 'ahorro'), fichas: ['45', '18', '63', '9', '31'], meta: ['45', '18'], alto: 96, pista: 'Es la familia 3-4-5 por nueve.' }, '$9 \\cdot 5 = 45$ y $63 - 45 = 18$.')],
     ['Ahora sí, un problema',
       xpHaz('fichas', 'Un árbol se quiebra a 5 m del suelo y la punta cae a 12 m del pie. Pon la parte caída y la altura que tenía.', { slots: fila('parte caída', 'altura'), fichas: ['13', '18', '17', '12', '7'], meta: ['13', '18'], alto: 96, pista: 'La parte caída es la hipotenusa.' }, '$25 + 144 = 13^2$ y $5 + 13 = 18$.')],
   ], 'Dos cuadrados llenan el tercero: suma o resta.');
@@ -5873,12 +6343,12 @@ const XLAB = (() => {
       ], 'Halla por cuánto creció un lado y úsalo en los demás.'),
       xpHaz('fichas', 'Dos triángulos son semejantes: 5, 7 y 9; y 20, ?, ?. Pon los otros dos.', { slots: fila('el de 7', 'el de 9'), fichas: ['28', '36', '22', '24', '35'], meta: ['28', '36'], alto: 96, pista: 'Mira por cuánto se multiplicó el 5.' }, 'Por 4: $7 \\cdot 4 = 28$ y $9 \\cdot 4 = 36$.')],
     ['Paralelas',
-      xpMira('fichas', 'Segunda idea: las **paralelas** parten dos rectas en la misma razón.', { slots: fila('4', '6', '10', '?').map((s, i) => ({ ...s, w: 64, et: ['trozo 1', 'trozo 2', 'otra, 1', 'otra, 2'][i] })), fichas: ['4', '6', '10', '15'], alto: 96 }, [
-        ['En una recta los trozos miden 4 y 6.', { pon: { 0: '4', 1: '6' } }],
-        ['El segundo es uno y medio veces el primero.', {}, '$6 \\div 4 = 1.5$'],
-        ['En la otra recta, el primero mide 10.', { pon: { 2: '10' } }],
-        ['El segundo guarda la razón.', { pon: { 3: '15' } }, '$10 \\cdot 1.5 = 15$'],
-        ['A eso se le llama teorema de Tales.', {}],
+      xpMira('dibujo', 'Segunda idea: las **paralelas** parten dos rectas en la misma razón.', { dib: tales, v: { a: 0, b: 0, c: 0, d: 0, f: 0 }, alto: 184 }, [
+        ['En una recta los trozos miden 4 y 6.', { a: 1 }],
+        ['El segundo es uno y medio veces el primero.', { b: 1 }, '$6 \\div 4 = 1.5$'],
+        ['En la otra recta, el primero mide 10.', { c: 1 }],
+        ['El segundo guarda la razón.', { d: 1 }, '$10 \\cdot 1.5 = 15$'],
+        ['A eso se le llama teorema de Tales.', { f: 1 }],
       ], 'Tales: la razón entre los trozos es la misma.'),
       xpHaz('fichas', 'Los trozos de una recta miden 3 y 12; en la otra, el primero mide 5. Pon la razón y el segundo trozo.', { slots: fila('razón', 'segundo'), fichas: ['4', '20', '14', '9', '15'], meta: ['4', '20'], alto: 96, pista: 'Divide el segundo entre el primero.' }, '$12 \\div 3 = 4$ y $5 \\cdot 4 = 20$.')],
     ['Al escalar',
@@ -5915,12 +6385,12 @@ const XLAB = (() => {
       ], 'Cada ángulo tiene su seno, su coseno y su tangente.'),
       xpHaz('fichas', 'La tangente de un ángulo es 3/4. Si el adyacente mide 20, pon el opuesto y la hipotenusa.', { slots: fila('opuesto', 'hipotenusa'), fichas: ['15', '25', '19', '35', '12'], meta: ['15', '25'], alto: 96, pista: 'Todo creció por cinco.' }, 'Por 5: 15, 20 y 25.')],
     ['Medir sin llegar',
-      xpMira('fichas', 'Tercera idea: con un **ángulo** y un lado se halla otro.', { slots: fila('distancia', 'tan', 'altura'), fichas: ['60', '0.7', '42'], alto: 96 }, [
-        ['Desde sesenta metros se mira la punta de un cerro.', { pon: { 0: '60' } }],
-        ['La tangente de ese ángulo es 0.7.', { pon: { 1: '0.7' } }],
-        ['Altura sobre distancia es la tangente.', {}, '$\\tfrac{h}{60} = 0.7$'],
-        ['Entonces la altura es distancia por tangente.', { pon: { 2: '42' } }, '$60 \\cdot 0.7 = 42$'],
-        ['Si tienes la hipotenusa, usa el seno.', {}],
+      xpMira('dibujo', 'Tercera idea: con un **ángulo** y un lado se halla otro.', { dib: cerro, v: { a: 0, b: 0, c: 0, d: 0, e: 0, q: '' }, alto: 208 }, [
+        ['Desde sesenta metros se mira la punta de un cerro.', { a: 1 }],
+        ['La tangente de ese ángulo es 0.7.', { b: 1 }],
+        ['Altura sobre distancia es la tangente.', { c: 1, q: 'h ÷ 60 = 0.7' }, '$\\tfrac{h}{60} = 0.7$'],
+        ['Entonces la altura es distancia por tangente.', { d: 1, q: 'h = 60 · 0.7' }, '$60 \\cdot 0.7 = 42$'],
+        ['Si tienes la hipotenusa, usa el seno.', { e: 1 }],
       ], 'Escoge la razón que une lo que tienes con lo que buscas.'),
       xpHaz('fichas', 'Una rampa de 12 m forma 30° con el piso (seno 0.5). Pon la altura que sube y la de una de 20 m igual de inclinada.', { slots: fila('de 12 m', 'de 20 m'), fichas: ['6', '10', '24', '12', '15'], meta: ['6', '10'], alto: 96, pista: 'La rampa es la hipotenusa.' }, '$12 \\cdot 0.5 = 6$ y $20 \\cdot 0.5 = 10$.')],
     ['Ahora sí, un problema',
@@ -6184,6 +6654,102 @@ const XLAB = (() => {
   // Recibos: filas de cuadros y círculos con total.
   const rbo = (v, K) => [[3, v.p, v.s], [3, v.q, v.r]].map(([a, b, t], k) => { const y = 34 + k * 56; return Array.from({ length: a }, (_, i) => K.r(30 + i * 32, y, 26, 26, 'fa', 3)).join('') + Array.from({ length: Math.round(b) }, (_, i) => K.c(142 + i * 30, y + 13, 12, 'fg')).join('') + K.t(316, y + 18, Math.round(t), 'b', 'end'); }).join('') + K.t(170, 168, v.t || '', 'ta');
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Tres edades como barras a escala (x = 10): al juntarlas sale 4x + 12 = 52.
+  const tresEdades = (v, K) => {
+    const x = v.r > 0.5 ? '10' : 'x';
+    const caja = (px, y) => K.r(px, y, 42, 28, 'fa', 4) + K.t(px + 21, y + 20, x, 'b'), cuatro = (px, y) => K.r(px, y, 16, 28, 'fg', 3) + K.t(px + 8, y + 19, '4', 's');
+    let h = K.f(v.a, K.t(60, 37, 'Ana', 's tm', 'end') + caja(70, 18) + K.t(214, 38, 'x', 'ta', 'start'));
+    h += K.f(v.b, K.t(60, 75, 'Beto', 's tm', 'end') + caja(70, 56) + cuatro(114, 56) + K.t(214, 76, 'x + 4', 'ta', 'start'));
+    h += K.f(v.c, K.t(60, 113, 'Caro', 's tm', 'end') + caja(70, 94) + cuatro(114, 94) + caja(132, 94) + cuatro(176, 94) + K.t(214, 114, '2(x + 4)', 'ta', 'start'));
+    let junto = K.t(185, 150, '4x + 12 = 52', 'b');
+    for (let i = 0; i < 4; i++) junto += caja(70 + 44 * i, 160);
+    for (let i = 0; i < 3; i++) junto += cuatro(247 + 18 * i, 160);
+    return h + K.f(v.g, junto) + K.f(v.r, K.cota(70, 196, 244, 196, '40 ÷ 4 = 10', 'ta') + K.cota(247, 196, 299, 196, '12', 'tg'));
+  };
+  // El menor y el mayor como barras: se aparta el 9, se reparte, se devuelve y se comprueba.
+  const comprueba = (v, K) => {
+    const aparte = 60 * v.q * (1 - v.r), menor = v.q > 0.5 ? '14' : 'x';
+    let h = K.t(170, 22, 'x + x + 9 = 37', v.t > 0.5 ? 'b tf' : 'b');
+    h += K.f(v.a, K.t(52, 59, 'menor', 's tm', 'end') + K.t(52, 95, 'mayor', 's tm', 'end') + K.r(60, 40, 84, 28, 'fa', 4) + K.t(102, 59, menor) +
+      K.r(60, 76, 84, 28, 'fa', 4) + K.t(102, 95, menor) + K.r(144 + aparte, 76, 54, 28, 'fg', 4) + K.t(171 + aparte, 95, '9'));
+    h += K.f(v.q * (1 - v.r), K.t(264, 59, '28 ÷ 2 = 14', 's ta')) + K.f(v.r, K.cota(60, 112, 198, 112, '23', 'tg'));
+    h += K.f(v.s, K.r(60, 146, 84, 28, 'fa', 4) + K.t(102, 165, '14') + K.r(144, 146, 138, 28, 'fg', 4) + K.t(213, 165, '23') + K.t(290, 165, '37 ✓', 'to', 'start'));
+    return h + K.f(v.t, VV.flecha(308, 142, 244, 22, 'lf', { fluye: true }) + K.t(170, 200, 'si no cuadra, revisa la ecuación', 's tf'));
+  };
+  // Juntar lo semejante con fichas de álgebra: lo que se resta se empareja con una ficha igual y se apaga.
+  const semejantes = (v, K) => {
+    const anillo = (x, y, w, h) => K.f(v.c, K.r(x, y, w, h, 'fn d', 8)), apaga = (on, s) => K.f(1 - 0.8 * on, s);
+    let h = K.t(170, 22, '3x² + 5x + 7 − 3x − 3', 'b'), f = '';
+    for (let i = 0; i < 3; i++) f += K.r(20 + 36 * i, 42, 30, 30, 'fa', 3) + K.t(35 + 36 * i, 62, 'x²', 's');
+    for (let i = 0; i < 5; i++) f += i < 3 ? apaga(v.c, K.r(148 + 16 * i, 42, 9, 30, 'fg', 2) + K.r(148 + 16 * i, 84, 9, 30, 'ff', 2)) : K.r(148 + 16 * i, 42, 9, 30, 'fg', 2);
+    for (let i = 0; i < 4; i++) f += K.r(256 + 17 * i, 42, 12, 12, 'fg', 2);
+    for (let j = 0; j < 3; j++) f += apaga(v.d, K.r(256 + 17 * j, 60, 12, 12, 'fg', 2) + K.r(256 + 17 * j, 92, 12, 12, 'ff', 2));
+    h = K.f(v.a, h + f + K.t(172, 134, '−3x', 's tf') + K.t(279, 134, '−3', 's tf'));
+    for (let i = 0; i < 3; i++) h += anillo(144.5 + 16 * i, 38, 16, 80);
+    for (let j = 0; j < 3; j++) h += K.f(v.d, K.r(253.5 + 17 * j, 56, 17, 52, 'fn d', 8));
+    h += K.f(v.b * (1 - v.c), K.pl([[14, 36], [128, 36], [128, 78], [14, 78], [14, 36]], 'la gr'));
+    h += K.f(v.b, K.t(71, 164, '3x²', 'b ta')) + K.f(v.c, K.t(180, 164, '2x', 'b tg')) + K.f(v.d, K.t(279, 164, '4', 'b tf'));
+    return h + K.f(v.e, K.t(135, 62, '≠', 'b tf') + K.t(170, 196, '3x² + 2x + 4', 'b'));
+  };
+  // Factor común: 10 barras y 15 unidades se acomodan en 5 filas iguales.
+  const factorComun = (v, K) => {
+    let f = '';
+    for (let r = 0; r < 5; r++) {
+      const y = 48 + 20 * r;
+      for (let j = 0; j < 2; j++) f += K.r(20 + 54 * j + 50 * v.k, y, 50, 16, 'fa', 3) + K.t(45 + 54 * j + 50 * v.k, y + 12, 'x', 's');
+      for (let j = 0; j < 3; j++) f += K.r(232 + 18 * j - 50 * v.k, y, 14, 16, 'fg', 2) + K.t(239 + 18 * j - 50 * v.k, y + 12, '1', 's');
+    }
+    let h = K.f(v.a, f + K.t(72 + 50 * v.k, 168, '10x', 'ta') + K.t(257 - 50 * v.k, 168, '15', 'tg'));
+    h += K.f(lim(v.k * 5 - 4), K.l(62, 48, 62, 144, 'lf gr') + K.t(52, 102, '5', 'b tf', 'end'));
+    h += K.f(v.c, K.l(72, 39, 172, 39, 'la gr') + K.t(122, 29, '2x', 'b ta')) + K.f(v.d, K.l(183, 39, 231, 39, 'lg gr') + K.t(207, 29, '3', 'b tg'));
+    return h + K.f(v.f, K.pl([[66, 44], [236, 44], [236, 148], [66, 148], [66, 44]], 'lf') + K.t(170, 198, '= 5(2x + 3)', 'b'));
+  };
+  // Doce animales: primero todos gallinas; cada cambio por una vaca suma dos patas.
+  const granja = (v, K) => {
+    const vacas = Math.round(v.c), patas = Math.round(24 * v.g + 2 * v.c);
+    let h = '';
+    for (let i = 0; i < 12; i++) {
+      const x = 45 + 50 * (i % 6), y = 38 + 62 * Math.floor(i / 6), vaca = v.c > i + 0.5;
+      let a = vaca ? `<ellipse class="xf fg" cx="${x}" cy="${y}" rx="18" ry="12"/>` + K.l(x + 10, y - 10, x + 7, y - 18, 'lg') + K.l(x + 16, y - 7, x + 20, y - 15, 'lg')
+        : v.g > 0.5 ? K.c(x - 2, y, 11, 'fa') + K.c(x + 9, y - 10, 5, 'fa') + K.l(x + 14, y - 10, x + 19, y - 8, 'la')
+          : K.c(x, y, 12, 'fc') + K.t(x, y + 5, '?', 'tm');
+      a += K.f(v.g, (vaca ? [-12, -5, 5, 12] : [-6, 3]).map(o => K.l(x + o, y + 12, x + o, y + 23, vaca ? 'lg' : 'la')).join(''));
+      h += K.f(v.a, a);
+    }
+    h += K.f(v.a, VV.barra(34, 158, 272, 14, patas / 34, 'fa', `patas contadas: ${patas}`, 'meta: 34'));
+    return h + K.f(v.f, patas < 34 ? K.t(266, 193, `faltan ${34 - patas}`, 'tf') : K.t(170, 193, `${vacas} vacas y ${12 - vacas} gallinas ✓`, 'to'));
+  };
+  // Suma 36 y diferencia 6: se quita la ventaja, se reparte, se devuelve; en el plano es un cruce.
+  const sumaDif = (v, K) => {
+    const aparte = 40 * v.q * (1 - v.m), t = v.r > 0.5 ? '15' : '?';
+    let h = K.f(v.a, K.t(62, 40, 'menor', 's tm', 'end') + K.t(62, 74, 'mayor', 's tm', 'end') + K.r(70, 22, 120, 26, 'fa', 4) + K.t(130, 40, t) +
+      K.r(70, 56, 120, 26, 'fa', 4) + K.t(130, 74, t) + K.f(1 - 0.55 * v.q * (1 - v.m), K.r(190 + aparte, 56, 48, 26, 'fg', 4) + K.t(214 + aparte, 74, '6')) +
+      K.t(298, 40, v.m > 0.5 ? 'suman 36' : v.q > 0.5 ? 'quedan 30' : 'suman 36', 's'));
+    h += K.f(v.m, K.cota(70, 92, 238, 92, '21', 'tg'));
+    const E = VV.ejes(70, 232, 200, 100, { xmax: 36, ymax: 36, xp: 12, yp: 12 }), P = (x, y) => [E.px(x), E.py(y)];
+    return h + K.f(v.p, E.h + K.l(...P(0, 36), ...P(36, 0), 'lg gr') + K.l(...P(0, 6), ...P(30, 36), 'lf gr') + K.t(212, 195, 'suman 36', 's tg', 'start') +
+      K.t(244, 143, 'se llevan 6', 's tf', 'start') + VV.punto(...P(15, 21), 'fA', 5) + K.t(136, 178, '(15, 21)', 's ta', 'end') + K.t(278, 236, 'menor', 's tm', 'start') + K.t(76, 128, 'mayor', 's tm', 'start'));
+  };
+  // Los puntos 3 y 5 en la recta: sumar y doblar conservan el orden; por −1 lo voltean.
+  const volteo = (v, K) => {
+    const X = n => 170 + 15 * n, num = n => String(Math.round(n)).replace('-', '−');
+    let h = K.l(14, 92, 326, 92, 'lm');
+    for (let i = -10; i <= 10; i++) h += K.l(X(i), i % 2 ? 89 : 86, X(i), i % 2 ? 95 : 98, 'lm') + (i % 2 ? '' : K.t(X(i), 116, num(i), 's tm'));
+    h += K.f(v.g, K.c(X(3), 92, 5, 'fc') + K.c(X(5), 92, 5, 'fc'));
+    h += K.c(X(v.a), 92, 7, 'fa') + K.c(X(v.b), 92, 7, 'fg') + K.t(X(v.b), 54, num(v.b), 'b tg') + K.t(X(v.a), 76, num(v.a), 'b ta');
+    return h + (v.q ? VV.chip(170, 20, v.q, 'fc') : '') + K.t(170, 152, v.t.replace('<', '&lt;').replace('>', '&gt;'), 'B') + K.f(v.e, VV.punto(X(v.b), 92, 'fG', 6) + K.t(170, 180, 'el mayor quedó como el menor', 's tf'));
+  };
+  // La frase, el signo y la recta: hacia dónde se pinta y si el 10 entra.
+  const palabras = (v, K) => {
+    const X = n => 170 + 34 * (n - 10), fin = X(10 + 4 * v.d * v.r);
+    let h = K.t(170, 28, v.t, 'b') + K.t(170, 62, v.s.replace('<', '&lt;').replace('>', '&gt;'), 'B ta') + K.l(18, 94, 322, 94, 'lm');
+    for (let i = 6; i <= 14; i++) h += K.l(X(i), 89, X(i), 99, 'lm') + K.t(X(i), 120, i, 's tm');
+    h += K.f(1 - 0.75 * v.n, K.r(Math.min(170, fin), 88, Math.abs(fin - 170), 12, 'fa', 2) + VV.flecha(170, 94, fin, 94, 'la gr', { fluye: true }));
+    h += K.f(v.r, (v.e > 0.5 ? K.c(170, 94, 9, 'fG') : K.c(170, 94, 9, 'fc') + K.arc(170, 94, 9, 0, 360, 'lg gr')) + K.t(170, 148, v.e > 0.5 ? 'el 10 entra' : 'el 10 no entra', 'tg'));
+    return h + K.f(v.n, [11, 12, 13, 14].map(i => K.c(X(i), 94, 7, 'fF')).join('') + K.t(170, 178, 'personas: 11, 12, 13, 14, …', 's tf'));
+  };
+
   xpLec('icf-ma-ecuaciones-1', [
     ['La balanza',
       xpMira('dibujo', 'Empecemos por la idea: una ecuación es una **balanza derecha**.', { dib: bal, v: { a: 4, b: 3, c: 2, d: 13, t: '4x + 3 = 2x + 13' }, alto: 176 }, [
@@ -6195,21 +6761,21 @@ const XLAB = (() => {
       ], 'Lo que haces en un lado lo haces en el otro.'),
       xpHaz('fichas', '$6x + 2 = 4x + 14$. Pon lo que queda al quitar $4x$ y 2, y el valor de x.', { slots: fila('2x =', 'x ='), fichas: ['12', '6', '16', '8', '10'], meta: ['12', '6'], alto: 96, pista: 'Quita lo mismo de los dos lados.' }, '$2x = 12$ y $x = 6$.')],
     ['De la frase a la letra',
-      xpMira('fichas', 'Segunda idea: se le pone **x** a lo que no se sabe y lo demás se escribe con ella.', { slots: fila('Ana', 'Beto', 'Caro'), fichas: ['x', 'x + 4', '2(x + 4)'], alto: 96 }, [
-        ['No sabemos cuánto tiene Ana: le decimos equis.', { pon: { 0: 'x' } }],
-        ['Beto tiene cuatro más que Ana.', { pon: { 1: 'x + 4' } }],
-        ['Caro tiene el doble de Beto, con los cuatro incluidos.', { pon: { 2: '2(x + 4)' } }],
-        ['Si juntos tienen 52, se suman las tres.', {}, '$4x + 12 = 52$'],
-        ['Cuarenta en cuatro partes: Ana tiene diez.', {}, '$x = 10$'],
+      xpMira('dibujo', 'Segunda idea: se le pone **x** a lo que no se sabe y lo demás se escribe con ella.', { dib: tresEdades, v: { a: 0, b: 0, c: 0, g: 0, r: 0 }, alto: 218 }, [
+        ['No sabemos cuánto tiene Ana: le decimos equis.', { a: 1 }],
+        ['Beto tiene cuatro más que Ana.', { b: 1 }],
+        ['Caro tiene el doble de Beto, con los cuatro incluidos.', { c: 1 }],
+        ['Si juntos tienen 52, se suman las tres.', { g: 1 }, '$4x + 12 = 52$'],
+        ['Cuarenta en cuatro partes: Ana tiene diez.', { r: 1 }, '$x = 10$'],
       ], 'Una sola letra, y todo escrito con ella.'),
       xpHaz('fichas', 'Iris tiene x años; su tío, el triple menos 5. Pon la edad del tío y la suma de las dos.', { slots: fila('tío', 'suma'), fichas: ['3x − 5', '4x − 5', '5 − 3x', '3x − 4', '4x + 5'], meta: ['3x − 5', '4x − 5'], alto: 96, pista: 'Al triple se le quitan 5; después suma x.' }, '$x + 3x - 5 = 4x - 5$.')],
     ['Comprobar',
-      xpMira('fichas', 'Tercera idea: el valor se **lleva al enunciado**.', { slots: fila('menor', 'mayor', 'suma'), fichas: ['14', '23', '37'], alto: 96 }, [
-        ['Dos números suman 37 y uno tiene 9 más.', {}, '$x + x + 9 = 37$'],
-        ['Sin los nueve quedan 28: el menor es catorce.', { pon: { 0: '14' } }, '$28 \\div 2 = 14$'],
-        ['El mayor tiene nueve más.', { pon: { 1: '23' } }],
-        ['Se comprueba: suman lo que dice el enunciado.', { pon: { 2: '37' } }, '$14 + 23 = 37$'],
-        ['Si no cuadra, se revisa la ecuación, no el enunciado.', {}],
+      xpMira('dibujo', 'Tercera idea: el valor se **lleva al enunciado**.', { dib: comprueba, v: { a: 0, q: 0, r: 0, s: 0, t: 0 }, alto: 210 }, [
+        ['Dos números suman 37 y uno tiene 9 más.', { a: 1 }, '$x + x + 9 = 37$'],
+        ['Sin los nueve quedan 28: el menor es catorce.', { q: 1 }, '$28 \\div 2 = 14$'],
+        ['El mayor tiene nueve más.', { r: 1 }],
+        ['Se comprueba: suman lo que dice el enunciado.', { s: 1 }, '$14 + 23 = 37$'],
+        ['Si no cuadra, se revisa la ecuación, no el enunciado.', { t: 1 }],
       ], 'Responde lo que preguntan y comprueba.'),
       xpHaz('fichas', 'Tres números seguidos suman 63. Pon el menor y el mayor.', { slots: fila('menor', 'mayor'), fichas: ['20', '22', '21', '19', '23'], meta: ['20', '22'], alto: 96, pista: 'El del medio es el promedio.' }, '$63 \\div 3 = 21$: 20, 21 y 22.')],
     ['Ahora sí, un problema',
@@ -6218,12 +6784,12 @@ const XLAB = (() => {
 
   xpLec('icf-ma-ecuaciones-2', [
     ['Lo semejante se junta',
-      xpMira('fichas', 'Empecemos por la idea: se juntan los de la **misma clase**.', { slots: fila('x²', 'x', 'números'), fichas: ['3x²', '2x', '4'], alto: 96 }, [
-        ['Tenemos $3x^2 + 5x + 7 - 3x - 3$.', {}],
-        ['De equis cuadrado solo hay uno.', { pon: { 0: '3x²' } }],
-        ['Cinco equis menos tres equis.', { pon: { 1: '2x' } }, '$5x - 3x = 2x$'],
-        ['Y de números, siete menos tres.', { pon: { 2: '4' } }, '$7 - 3 = 4$'],
-        ['Equis y equis cuadrado no se juntan.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: se juntan los de la **misma clase**.', { dib: semejantes, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 208 }, [
+        ['Tenemos $3x^2 + 5x + 7 - 3x - 3$.', { a: 1 }],
+        ['De equis cuadrado solo hay uno.', { b: 1 }],
+        ['Cinco equis menos tres equis.', { c: 1 }, '$5x - 3x = 2x$'],
+        ['Y de números, siete menos tres.', { d: 1 }, '$7 - 3 = 4$'],
+        ['Equis y equis cuadrado no se juntan.', { e: 1 }],
       ], 'x con x, x² con x², números con números.'),
       xpHaz('fichas', 'Junta $9x + 4 - 6x + 2$.', { slots: fila('de x', 'números'), fichas: ['3x', '6', '15x', '2', '9x'], meta: ['3x', '6'], alto: 96, pista: 'El signo va con su término.' }, '$3x + 6$.')],
     ['Un producto es un rectángulo',
@@ -6236,12 +6802,12 @@ const XLAB = (() => {
       ], 'Cuatro pedazos; las dos franjas se juntan.'),
       xpHaz('fichas', '$(x + 3)(x + 8)$: pon las franjas juntas y la esquina.', { slots: fila('franjas', 'esquina'), fichas: ['11x', '24', '24x', '11', '5x'], meta: ['11x', '24'], alto: 96, pista: 'Las franjas se suman; la esquina se multiplica.' }, '$x^2 + 11x + 24$.')],
     ['Sacar lo común',
-      xpMira('fichas', 'Tercera idea: el **factor común** es el alto que comparten.', { slots: fila('alto', 'ancho 1', 'ancho 2'), fichas: ['5', '2x', '3'], alto: 96 }, [
-        ['Tenemos diez equis más quince.', {}, '$10x + 15$'],
-        ['Cinco divide a los dos: es el alto.', { pon: { 0: '5' } }],
-        ['Diez equis entre cinco.', { pon: { 1: '2x' } }, '$10x \\div 5 = 2x$'],
-        ['Y quince repartido entre cinco.', { pon: { 2: '3' } }, '$15 \\div 5 = 3$'],
-        ['Queda cinco por todo el paréntesis.', {}, '$5(2x + 3)$'],
+      xpMira('dibujo', 'Tercera idea: el **factor común** es el alto que comparten.', { dib: factorComun, v: { a: 0, k: 0, c: 0, d: 0, f: 0 }, alto: 210 }, [
+        ['Tenemos diez equis más quince.', { a: 1 }, '$10x + 15$'],
+        ['Cinco divide a los dos: es el alto.', { k: 1 }],
+        ['Diez equis entre cinco.', { c: 1 }, '$10x \\div 5 = 2x$'],
+        ['Y quince repartido entre cinco.', { d: 1 }, '$15 \\div 5 = 3$'],
+        ['Queda cinco por todo el paréntesis.', { f: 1 }, '$5(2x + 3)$'],
       ], 'Saca lo que divide a todos y déjalo afuera.'),
       xpHaz('fichas', '$14x + 21$. Pon el factor común y lo que queda adentro.', { slots: fila('factor', 'adentro'), fichas: ['7', '2x + 3', '14', '2x + 21', '3x + 2'], meta: ['7', '2x + 3'], alto: 96, pista: 'Busca el número más grande que divide a los dos.' }, '$7(2x + 3)$.')],
     ['Ahora sí, un problema',
@@ -6259,23 +6825,23 @@ const XLAB = (() => {
       ], 'Resta los recibos: solo queda lo distinto.'),
       xpHaz('fichas', 'Dos tintos y un pan valen 11; dos tintos y cuatro panes, 20. Pon un pan y un tinto.', { slots: fila('pan', 'tinto'), fichas: ['3', '4', '9', '5', '8'], meta: ['3', '4'], alto: 96, pista: 'Tres panes más valen 9 más.' }, '$9 \\div 3 = 3$ y $(11 - 3) \\div 2 = 4$.')],
     ['Suponer que todos son iguales',
-      xpMira('fichas', 'Segunda idea: **supón** que todos son de una clase y corrige.', { slots: fila('todas gallinas', 'faltan', 'vacas').map(s => ({ ...s, w: 78 })), fichas: ['24', '10', '5'], alto: 96 }, [
-        ['Doce animales, entre gallinas y vacas, con 34 patas.', {}],
-        ['Si todas fueran gallinas habría 24 patas.', { pon: { 0: '24' } }, '$12 \\cdot 2 = 24$'],
-        ['Faltan diez patas para completar.', { pon: { 1: '10' } }, '$34 - 24 = 10$'],
-        ['Cambiar una gallina por una vaca suma dos.', {}, '$4 - 2 = 2$'],
-        ['Hay cinco vacas y siete gallinas.', { pon: { 2: '5' } }, '$10 \\div 2 = 5$'],
+      xpMira('dibujo', 'Segunda idea: **supón** que todos son de una clase y corrige.', { dib: granja, v: { a: 0, g: 0, f: 0, c: 0 }, alto: 202 }, [
+        ['Doce animales, entre gallinas y vacas, con 34 patas.', { a: 1 }],
+        ['Si todas fueran gallinas habría 24 patas.', { g: 1 }, '$12 \\cdot 2 = 24$'],
+        ['Faltan diez patas para completar.', { f: 1 }, '$34 - 24 = 10$'],
+        ['Cambiar una gallina por una vaca suma dos.', { c: 1 }, '$4 - 2 = 2$'],
+        ['Hay cinco vacas y siete gallinas.', { c: 5 }, '$10 \\div 2 = 5$'],
       ], 'Supón, mira lo que falta y reparte entre lo que sube cada cambio.'),
       xpHaz('fichas', 'Hay 16 boletas de 3 y de 8 que suman 78. Pon lo que sumarían todas de 3 y cuántas son de 8.', { slots: fila('todas de 3', 'de 8'), fichas: ['48', '6', '10', '30', '128'], meta: ['48', '6'], alto: 96, pista: 'Faltan 30 y cada cambio sube 5.' }, '$16 \\cdot 3 = 48$; $30 \\div 5 = 6$.')],
     ['Suma y diferencia',
-      xpMira('fichas', 'Tercera idea: con la **suma** y la **diferencia** se hallan los dos.', { slots: fila('sin ventaja', 'menor', 'mayor'), fichas: ['30', '15', '21'], alto: 96 }, [
-        ['Dos números suman 36 y se llevan 6.', {}],
-        ['Se quita la ventaja.', { pon: { 0: '30' } }, '$36 - 6 = 30$'],
-        ['Quedan dos iguales: el menor.', { pon: { 1: '15' } }, '$30 \\div 2 = 15$'],
-        ['El mayor tiene seis más.', { pon: { 2: '21' } }, '$15 + 6 = 21$'],
-        ['En el plano es el punto donde se cruzan dos rectas.', {}],
+      xpMira('dibujo', 'Tercera idea: con la **suma** y la **diferencia** se hallan los dos.', { dib: sumaDif, v: { a: 0, q: 0, r: 0, m: 0, p: 0 }, alto: 256 }, [
+        ['Dos números suman 36 y se llevan 6.', { a: 1 }],
+        ['Se quita la ventaja.', { q: 1 }, '$36 - 6 = 30$'],
+        ['Quedan dos iguales: el menor.', { r: 1 }, '$30 \\div 2 = 15$'],
+        ['El mayor tiene seis más.', { m: 1 }, '$15 + 6 = 21$'],
+        ['En el plano es el punto donde se cruzan dos rectas.', { p: 1 }],
       ], 'Quita la ventaja, reparte y devuélvela.'),
-      xpHaz('fichas', 'Dos hermanos tienen juntos 47 años y se llevan 5. Pon la edad de cada uno.', { slots: fila('menor', 'mayor'), fichas: ['21', '26', '42', '24', '23'], meta: ['21', '26'], alto: 96, pista: 'Quita los 5 y parte en dos.' }, '$42 \\div 2 = 21$ y $21 + 5 = 26$.')],
+      xpHaz('fichas', 'Dos hermanos tienen juntos 52 años y se llevan 8. Pon la edad de cada uno.', { slots: fila('menor', 'mayor'), fichas: ['22', '30', '44', '26', '34'], meta: ['22', '30'], alto: 96, pista: 'Quita los 8 y parte en dos.' }, '$44 \\div 2 = 22$ y $22 + 8 = 30$.')],
     ['Ahora sí, un problema',
       xpHaz('fichas', 'Se mezclan 4 L de jugo puro con agua hasta que el jugo sea el 20 % de todo. Pon el total de litros y el agua agregada.', { slots: fila('total', 'agua'), fichas: ['20', '16', '8', '24', '5'], meta: ['20', '16'], alto: 96, pista: '4 L son la quinta parte del total.' }, '$4 \\cdot 5 = 20$ y $20 - 4 = 16$.')],
   ], 'Compara, supón o usa suma y diferencia.');
@@ -6291,21 +6857,21 @@ const XLAB = (() => {
       ], 'Pinta hacia donde se cumple y decide si el borde entra.'),
       xpHaz('dibujo', 'Pinta $x \\le -1$: mueve el borde, el lado y si entra.', { dib: ray, v: { b: 0, d: 1, e: 0 }, metas: { b: -1, d: -1, e: 1 }, alto: 270, manijas: [{ k: 'b', min: -5, max: 5, paso: 1, et: 'borde' }, { k: 'd', min: -1, max: 1, paso: 2, et: 'lado' }, { k: 'e', min: 0, max: 1, paso: 1, et: 'entra' }], lee: v => `$x ${v.d > 0 ? (v.e ? '\\ge' : '>') : (v.e ? '\\le' : '<')} ${v.b}$`, dice: () => 'Menor o igual: hacia la izquierda y con el borde.' }, 'El borde −1 entra y se pinta a la izquierda.')],
     ['El signo que se voltea',
-      xpMira('fichas', 'Segunda idea: multiplicar o dividir por un **negativo** voltea el signo.', { slots: fila('3 y 5', '+ 4', '· 2', '· (−1)').map(s => ({ ...s, w: 66 })), fichas: ['3 < 5', '7 < 9', '6 < 10', '−3 > −5'], alto: 96 }, [
-        ['Tres es menor que cinco.', { pon: { 0: '3 < 5' } }],
-        ['Si a los dos se les suma cuatro, sigue igual.', { pon: { 1: '7 < 9' } }],
-        ['Si los dos se doblan, también.', { pon: { 2: '6 < 10' } }],
-        ['Con menos uno quedan al otro lado del cero.', { pon: { 3: '−3 > −5' } }],
-        ['El más grande pasó a ser el más pequeño.', { marca: [3] }],
+      xpMira('dibujo', 'Segunda idea: multiplicar o dividir por un **negativo** voltea el signo.', { dib: volteo, v: { a: 3, b: 5, g: 0, e: 0, q: '', t: '' }, alto: 190 }, [
+        ['Tres es menor que cinco.', { t: '3 < 5' }],
+        ['Si a los dos se les suma cuatro, sigue igual.', { a: 7, b: 9, q: '+ 4', t: '7 < 9' }],
+        ['Si los dos se doblan, también.', { a: 6, b: 10, q: '· 2', t: '6 < 10' }],
+        ['Con menos uno quedan al otro lado del cero.', { a: -3, b: -5, g: 1, q: '· (−1)', t: '−3 > −5' }],
+        ['El más grande pasó a ser el más pequeño.', { e: 1 }],
       ], 'Solo un negativo que multiplica o divide lo voltea.'),
       xpHaz('fichas', 'Resuelve $-3x < 12$ y $2x - 1 \\ge 9$.', { slots: fila('primera', 'segunda'), fichas: ['x > −4', 'x ≥ 5', 'x < −4', 'x ≥ 4', 'x ≤ 5'], meta: ['x > −4', 'x ≥ 5'], alto: 96, pista: 'En la primera se divide entre un negativo.' }, '$x > -4$ y $2x \\ge 10$.')],
     ['Como máximo, al menos',
-      xpMira('fichas', 'Tercera idea: las palabras dicen **qué signo** va.', { slots: fila('como máximo', 'al menos', 'menos de', 'más de').map(s => ({ ...s, w: 66 })), fichas: ['≤', '≥', '<', '>'], alto: 96 }, [
-        ['«Como máximo 10» permite diez o menos.', { pon: { 0: '≤' } }],
-        ['«Al menos 10» permite diez o más.', { pon: { 1: '≥' } }],
-        ['«Menos de 10» no deja entrar al diez.', { pon: { 2: '<' } }],
-        ['Y «más de 10» tampoco.', { pon: { 3: '>' } }],
-        ['Si son personas o cajas, la respuesta es entera.', {}],
+      xpMira('dibujo', 'Tercera idea: las palabras dicen **qué signo** va.', { dib: palabras, v: { r: 0, d: -1, e: 1, n: 0, t: '', s: '' }, alto: 190 }, [
+        ['«Como máximo 10» permite diez o menos.', { r: 1, t: '«como máximo 10»', s: 'x ≤ 10' }],
+        ['«Al menos 10» permite diez o más.', { d: 1, t: '«al menos 10»', s: 'x ≥ 10' }],
+        ['«Menos de 10» no deja entrar al diez.', { d: -1, e: 0, t: '«menos de 10»', s: 'x < 10' }],
+        ['Y «más de 10» tampoco.', { d: 1, t: '«más de 10»', s: 'x > 10' }],
+        ['Si son personas o cajas, la respuesta es entera.', { n: 1 }],
       ], 'Máximo ≤, al menos ≥; con «de» el borde no entra.'),
       xpHaz('fichas', 'Con 100 mil se pagan 28 de entrada y 9 por juego. Pon lo que queda para juegos y cuántos como máximo.', { slots: fila('queda', 'máximo'), fichas: ['72', '8', '11', '128', '9'], meta: ['72', '8'], alto: 96, pista: 'Quita la entrada y reparte.' }, '$100 - 28 = 72$ y $72 \\div 9 = 8$.')],
     ['Ahora sí, un problema',
@@ -6350,6 +6916,64 @@ const XLAB = (() => {
     return h + K.c(X(v.a), 70, 7, 'fa') + K.c(X(v.b), 70, 7, 'fg') + K.t(170, 34, v.s || '', 'ta');
   };
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // El paseo: el bus se paga una vez y cada persona suma 45; la barra de 525 está a escala.
+  const paseo = (v, K) => {
+    let bus = K.r(20, 18, 92, 38, 'fg', 8) + K.c(38, 58, 7, 'fk') + K.c(94, 58, 7, 'fk') + K.t(66, 51, '120 mil', 's');
+    for (let i = 0; i < 4; i++) bus += K.r(28 + 20 * i, 23, 16, 13, 'fc', 3);
+    let h = K.f(v.a, bus + K.t(228, 80, '45 mil por persona', 's ta')) + K.f(v.b, K.t(66, 82, 'una sola vez', 's tg'));
+    for (let i = 0; i < 9; i++) {
+      const x = 142 + 20 * i;
+      h += K.f(lim(v.k - i), `<g class="xv-flota" style="--xd:${-i * 0.35}s">` + K.c(x, 26, 6, 'fa') + K.l(x, 32, x, 48, 'la') + K.l(x - 6, 39, x + 6, 39, 'la') + K.l(x, 48, x - 5, 59, 'la') + K.l(x, 48, x + 5, 59, 'la') + '</g>');
+    }
+    if (v.e > 0.5 && v.k < 5 && v.n < 0.5) h += K.t(280, 46, '…', 'b ta');
+    h += K.f(v.e, K.t(170, 104, '45x + 120 = 525', 'b')) + K.f(v.g, K.t(298, 104, 'x = 9', 'b ta'));
+    h += K.f(v.b, K.r(20, 116, 68.6, 28, 'fg', 3) + K.t(54, 135, '120', 's'));
+    h += K.f(v.e * (1 - lim(v.n * 4)), K.r(88.6, 116, 231.4, 28, 'fa d', 3) + K.t(204, 135, '45x', 's'));
+    for (let i = 0; i < 9; i++) h += K.f(lim(v.n - i), K.r(88.6 + 25.7 * i, 116, 24.7, 28, 'fa', 2) + K.t(101 + 25.7 * i, 135, '45', 's'));
+    h += K.f(v.g, K.cota(20, 154, 320, 154, '525 mil'));
+    let mal = '';
+    for (let i = 0; i < 11; i++) mal += K.r(20 + 25.7 * i, 184, 24.7, 22, 'ff d', 2);
+    return h + K.f(v.w, mal + K.r(302.7, 184, 17.2, 22, 'ff', 2) + K.t(170, 226, '525 ÷ 45 ≈ 11.7 personas: mal', 's tf'));
+  };
+  // Reemplazar x = −2: el paréntesis entra a la fórmula y los cuadritos cuentan cada resultado.
+  const reemplaza = (v, K) => {
+    let h = K.t(136, 34, '3 ·', 'B', 'end') + K.t(156, 34, '(', v.p > 0.5 ? 'B tf' : 'B') + K.t(224, 34, ')²', v.p > 0.5 ? 'B tf' : 'B') + (v.a < 0.35 ? K.t(188, 34, 'x', 'B ta') : '');
+    h += VV.chip(188, 78 - 53 * v.a, v.a > 0.35 ? '−2' : 'x = −2', 'fg');
+    for (let g = 0; g < 3; g++) {
+      let q = '';
+      for (let c = 0; c < 4; c++) q += K.r(92 + 52 * g + 15 * (c % 2), 58 + 15 * Math.floor(c / 2), 14, 14, 'fa', 2);
+      h += K.f(lim(v.n * 3 - g), q + K.t(106.5 + 52 * g, 104, '4', 's ta'));
+    }
+    h += K.f(v.n, K.t(262, 80, '= 12', 'b ta', 'start'));
+    let r = '';
+    for (let c = 0; c < Math.round(36 * v.m); c++) r += K.r(40 + 12 * (c % 6), 118 + 12 * Math.floor(c / 6), 11, 11, 'fg', 2);
+    h += r + K.f(v.m, K.t(220, 144, '(3 · (−2))²', 'tg') + K.t(220, 172, '= (−6)² = 36', 'b tg'));
+    return h + K.f(v.e, K.t(170, 214, 'sin paréntesis: 3 · −2² = −12', 'tf') + K.t(170, 236, 'es el error típico', 's tf'));
+  };
+  // Cien boletas y 2 600 mil: se suponen todas generales y cada VIP completa 30 más.
+  const concierto = (v, K) => {
+    const vip = Math.round(v.n), plata = Math.round(2000 * v.d + 30 * v.n), mil = x => (x >= 1000 ? `${Math.floor(x / 1000)} ${String(x % 1000).padStart(3, '0')}` : x);
+    let g = '';
+    for (let j = 0; j < 5; j++) for (let i = 0; i < 20; i++) g += K.r(50 + 12 * i, 28 + 12 * j, 10, 10, j === 4 && i < vip ? 'fg' : v.d > 0.5 ? 'fa' : 'fc', 2);
+    let h = K.f(v.a, K.t(170, 18, '100 boletas · 2 600 mil')) + K.f(v.b, g + K.t(90, 110, 'g + v = 100', 'ta')) + K.f(v.c, K.t(250, 110, '20g + 50v = 2 600', 'tg'));
+    h += K.f(v.a, VV.barra(30, 142, 280, 14, plata / 2600, 'fg', `dinero: ${mil(plata)} mil`, 'meta: 2 600'));
+    h += v.d > 0.02 ? (vip >= 20 ? K.t(170, 180, '20 VIP y 80 generales ✓', 'to') : K.t(170, 180, `faltan ${mil(2600 - plata)} mil`, 'tf')) : K.f(v.c, K.t(170, 180, 'general: 20 mil · VIP: 50 mil', 's tm'));
+    return h + K.f(v.e, K.pl([[44, 95], [136, 95], [136, 117], [44, 117], [44, 95]], 'la') + K.pl([[182, 95], [318, 95], [318, 117], [182, 117], [182, 95]], 'lg') +
+      K.t(159, 112, '≠', 'b tf') + VV.chip(170, 214, 'una cuenta boletas, la otra pesos', 'ff'));
+  };
+  // Meta de 150 mil con ventas de 12 mil: 12.5 no existe, 12 no alcanza, 13 sí.
+  const ventas = (v, K) => {
+    let h = K.f(v.a, K.t(30, 26, `${Math.round(v.n * 10) / 10} ventas → ${Math.round(12 * v.n)} mil`, 'b', 'start') + K.l(30, 112, 318, 112, 'lm') +
+      K.l(300, 60, 300, 120, 'lf gr') + K.t(300, 52, 'meta 150', 's tf'));
+    for (let i = 0; i < 13; i++) {
+      const f = lim(v.n - i);
+      if (f > 0.02) h += K.r(30 + 21.6 * i, 76, 21.6 * f - 1, 32, f < 0.99 ? 'ff d' : i === 12 ? 'fo' : 'fa', 3) + (f > 0.99 && i < 12 ? K.t(40.3 + 21.6 * i, 97, '12', 's') : '');
+    }
+    h += K.f(v.g, K.r(289.2, 76, 10.8, 32, 'ff d', 1));
+    return h + K.t(170, 144, v.q, v.q.includes('✓') ? 'to' : 'ta') + K.t(170, 174, v.w, 'tf');
+  };
+
   xpAmplia('icf-ma-ecuaciones-1', {
     conecta: 'icf-ma-lineal-2',
     desde: [
@@ -6365,12 +6989,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: una vez o por persona',
-        xpMira('fichas', 'El dato que más despista: lo que se paga **una vez** y lo que se paga **por persona**.', { slots: fila('una vez', 'por persona', 'personas'), fichas: ['120', '45x', '9'], alto: 96 }, [
-          ['Un paseo cobra un bus de 120 mil para todos y 45 mil por persona.', {}],
-          ['El bus se paga una sola vez: va suelto.', { pon: { 0: '120' } }],
-          ['Lo de cada persona se repite: va con la letra.', { pon: { 1: '45x' } }, '$45x + 120 = 525$'],
-          ['Pagaron 525 mil: se quita el bus y se reparte. Fueron nueve.', { pon: { 2: '9' } }, '$405 \\div 45 = 9$'],
-          ['Error típico: repartir 525 entre 45 sin quitar el bus.', { marca: [2] }, '$525 \\div 45 \\approx 11.7$'],
+        xpMira('dibujo', 'El dato que más despista: lo que se paga **una vez** y lo que se paga **por persona**.', { dib: paseo, v: { a: 0, b: 0, e: 0, k: 0, n: 0, g: 0, w: 0 }, alto: 232 }, [
+          ['Un paseo cobra un bus de 120 mil para todos y 45 mil por persona.', { a: 1, k: 1 }],
+          ['El bus se paga una sola vez: va suelto.', { b: 1 }],
+          ['Lo de cada persona se repite: va con la letra.', { e: 1, k: 4 }, '$45x + 120 = 525$'],
+          ['Pagaron 525 mil: se quita el bus y se reparte. Fueron nueve.', { k: 9, n: 9, g: 1 }, '$405 \\div 45 = 9$'],
+          ['Error típico: repartir 525 entre 45 sin quitar el bus.', { w: 1 }, '$525 \\div 45 \\approx 11.7$'],
         ], 'Lo que se repite va con la letra; lo que se paga una vez va suelto.'),
         xpHaz('fichas', 'Una cancha cobra 60 mil de alquiler y 8 mil por jugador. Pagaron 172 mil. Pon lo que pagaron los jugadores y cuántos eran.', { slots: fila('jugadores', 'cuántos'), fichas: ['112', '14', '21', '172', '8'], meta: ['112', '14'], alto: 96, pista: 'Primero quita lo que se paga una sola vez.' }, '$172 - 60 = 112$ y $112 \\div 8 = 14$.')],
     ],
@@ -6402,12 +7026,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: reemplazar con negativos',
-        xpMira('hoja', 'Al **reemplazar** un negativo, el paréntesis decide el resultado. Mira $3x^2$ con $x = -2$.', { paras: [['3x² con x = −2'], ['= 3 · (−2)²'], ['= 3 · 4 = 12'], ['En cambio, (3x)² = (−6)² = 36']] }, [
-          ['Reemplazar es poner el número donde está la letra, entre paréntesis.', { luz: [0] }],
-          ['El paréntesis protege el signo: menos dos al cuadrado.', { luz: [1] }],
-          ['Primero la potencia y después el producto: da doce.', { luz: [2] }, '$(-2)^2 = 4$'],
-          ['Si el tres también está adentro del paréntesis, todo se eleva: treinta y seis.', { luz: [3] }],
-          ['Sin paréntesis saldría menos doce: es el error típico.', { luz: [1], nota: { 1: 'cuida el signo' } }],
+        xpMira('dibujo', 'Al **reemplazar** un negativo, el paréntesis decide el resultado. Mira $3x^2$ con $x = -2$.', { dib: reemplaza, v: { a: 0, p: 0, n: 0, m: 0, e: 0 }, alto: 244 }, [
+          ['Reemplazar es poner el número donde está la letra, entre paréntesis.', { a: 1 }],
+          ['El paréntesis protege el signo: menos dos al cuadrado.', { p: 1 }],
+          ['Primero la potencia y después el producto: da doce.', { n: 1 }, '$(-2)^2 = 4$'],
+          ['Si el tres también está adentro del paréntesis, todo se eleva: treinta y seis.', { m: 1 }],
+          ['Sin paréntesis saldría menos doce: es el error típico.', { e: 1 }],
         ], 'Reemplaza con paréntesis y haz primero la potencia.'),
         xpHaz('fichas', 'Con $x = -3$, pon el valor de $2x^2$ y el de $5 - x$.', { slots: fila('2x²', '5 − x'), fichas: ['18', '8', '−18', '2', '36'], meta: ['18', '8'], alto: 96, pista: 'Pon −3 entre paréntesis; menos por menos da más.' }, '$2 \\cdot 9 = 18$ y $5 - (-3) = 8$.')],
     ],
@@ -6439,13 +7063,13 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: cuántas y cuánto dinero',
-        xpMira('hoja', 'En un concierto se vendieron 100 boletas, generales de 20 mil y VIP de 50 mil, por 2 600 mil. ¿Cuántas de cada una?', { paras: [['g + v = 100 (cuenta boletas)'], ['20g + 50v = 2 600 (cuenta dinero)'], ['Todas generales: 2 000; faltan 600'], ['Cada VIP suma 30 más: 600 ÷ 30 = 20']] }, [
-          ['El examen da dos totales: cuántas cosas y cuánto dinero.', {}],
-          ['Las boletas, sin importar el precio, suman cien.', { luz: [0] }],
-          ['El dinero usa el precio de cada clase.', { luz: [1] }],
-          ['Si todas fueran generales serían dos mil: faltan seiscientos.', { luz: [2] }, '$2\\,600 - 2\\,000 = 600$'],
-          ['Cada VIP suma treinta más: veinte VIP y ochenta generales.', { luz: [3] }, '$20 \\cdot 50 + 80 \\cdot 20 = 2\\,600$'],
-          ['Trampa: mezclar boletas con pesos en la misma ecuación.', { nota: { 0: 'boletas', 1: 'pesos' } }],
+        xpMira('dibujo', 'En un concierto se vendieron 100 boletas, generales de 20 mil y VIP de 50 mil, por 2 600 mil. ¿Cuántas de cada una?', { dib: concierto, v: { a: 0, b: 0, c: 0, d: 0, n: 0, e: 0 }, alto: 236 }, [
+          ['El examen da dos totales: cuántas cosas y cuánto dinero.', { a: 1 }],
+          ['Las boletas, sin importar el precio, suman cien.', { b: 1 }],
+          ['El dinero usa el precio de cada clase.', { c: 1 }],
+          ['Si todas fueran generales serían dos mil: faltan seiscientos.', { d: 1 }, '$2\\,600 - 2\\,000 = 600$'],
+          ['Cada VIP suma treinta más: veinte VIP y ochenta generales.', { n: 20 }, '$20 \\cdot 50 + 80 \\cdot 20 = 2\\,600$'],
+          ['Trampa: mezclar boletas con pesos en la misma ecuación.', { e: 1 }],
         ], 'Una ecuación cuenta las cosas y la otra cuenta el dinero.'),
         xpHaz('fichas', 'Una papelería vendió 40 cuadernos, unos de 8 mil y otros de 4 mil, por 248 mil. Pon cuántos de cada precio vendió.', { slots: fila('de 8 mil', 'de 4 mil'), fichas: ['22', '18', '20', '31', '9'], meta: ['22', '18'], alto: 96, pista: 'Supón que todos son de 4 mil y mira cuánto falta; cada uno de 8 suma 4 más.' }, '$40 \\cdot 4 = 160$; faltan 88 y $88 \\div 4 = 22$ de 8 mil.')],
     ],
@@ -6477,12 +7101,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: redondear hacia arriba',
-        xpMira('fichas', 'Con «como máximo» se redondea hacia abajo. Con «**al menos**», hacia **arriba**.', { slots: fila('división', 'al menos'), fichas: ['12.5', '13'], alto: 96 }, [
-          ['Un vendedor gana 12 mil por venta y quiere al menos 150 mil.', {}, '$12v \\ge 150$'],
-          ['Se divide: da doce y medio.', { pon: { 0: '12.5' } }, '$150 \\div 12 = 12.5$'],
-          ['Doce ventas dan 144 mil: no alcanzan.', {}, '$12 \\cdot 12 = 144$'],
-          ['Necesita trece ventas como mínimo.', { pon: { 1: '13' } }, '$12 \\cdot 13 = 156$'],
-          ['Redondear a doce es la trampa más común.', { marca: [1] }],
+        xpMira('dibujo', 'Con «como máximo» se redondea hacia abajo. Con «**al menos**», hacia **arriba**.', { dib: ventas, v: { a: 0, n: 0, g: 0, q: '', w: '' }, alto: 190 }, [
+          ['Un vendedor gana 12 mil por venta y quiere al menos 150 mil.', { a: 1 }, '$12v \\ge 150$'],
+          ['Se divide: da doce y medio.', { n: 12.5, q: '150 ÷ 12 = 12.5' }, '$150 \\div 12 = 12.5$'],
+          ['Doce ventas dan 144 mil: no alcanzan.', { n: 12, g: 1, q: 'faltan 6 mil' }, '$12 \\cdot 12 = 144$'],
+          ['Necesita trece ventas como mínimo.', { n: 13, g: 0, q: 'pasa de la meta ✓' }, '$12 \\cdot 13 = 156$'],
+          ['Redondear a doce es la trampa más común.', { w: '12 no sirve: redondea hacia arriba' }],
         ], '«Al menos» redondea hacia arriba: con menos no alcanza.'),
         xpHaz('fichas', 'Un bus lleva 45 personas. Van 200 al paseo. Pon el resultado de la división y los buses que hacen falta como mínimo.', { slots: fila('división', 'buses'), fichas: ['4.44', '5', '4', '45', '6'], meta: ['4.44', '5'], alto: 96, pista: 'Con cuatro buses, ¿caben todos?' }, '$200 \\div 45 \\approx 4.44$: con 4 quedan 20 por fuera, hacen falta 5.')],
     ],
@@ -6509,6 +7133,89 @@ const XLAB = (() => {
   // Rectángulo de base b y altura h.
   const rec = (v, K) => K.r(170 - v.b * 8, 150 - v.h * 14, v.b * 16, v.h * 14, 'fa', 0) + K.t(170, 168, Math.round(v.b), 's tm') + K.t(162 - v.b * 8, 154 - v.h * 7, Math.round(v.h), 's tm', 'end') + K.t(170, 24, v.t || '', 'ta');
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Dos conjuntos: los de 10 dentro de los pares (y, después, los cuadrados dentro de los de lados iguales).
+  const bastaFalta = (v, K) => {
+    const rombo = v.d > 0.5;
+    let h = K.c(170, 112, 96, 'fa') + K.c(140, 128, 44, 'fg') + K.t(170, 42, rombo ? '4 lados iguales' : 'pares', 'ta') + K.t(140, 112, rombo ? 'cuadrados' : 'de 10', 's tg');
+    h += K.f(v.a, (rombo ? K.r(130, 132, 20, 20, 'fG', 1) : K.c(130, 142, 6, 'fG') + K.t(130, 164, '20', 's')) + VV.flecha(62, 188, 108, 160, 'lo gr', { fluye: true }) + VV.chip(36, 197, 'basta', 'fo'));
+    h += K.f(v.b, K.c(308, 50, 6, 'fk') + K.t(308, 72, '7', 's') + K.t(308, 32, '✗', 'b tf') + VV.chip(290, 197, 'hace falta', 'fc'));
+    h += K.f(v.c, rombo ? K.p([[216, 82], [227, 96], [216, 110], [205, 96]], 'fF') : K.c(216, 96, 6, 'fF') + K.t(229, 101, '6', 's tf', 'start'));
+    return h + K.f(v.e, K.arc(216, 96, 20, 0, 360, 'lf d') + K.t(212, 68, 'contraejemplo', 's tf'));
+  };
+  // El 12 % de 500 en una cuadrícula de 100: cada casilla vale 5.
+  const dosCaminos = (v, K) => {
+    let g = K.t(90, 22, '500 en 100 casillas', 's tm');
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) g += K.r(20 + 14 * i, 36 + 14 * j, 13, 13, i === 0 && j < Math.round(v.n) ? 'fa' : i === 1 && j < Math.round(v.m) ? 'fg' : 'fc', 2);
+    let h = K.f(v.g, g) + K.f(lim(v.n / 10), K.t(252, 60, '10 % = 50', 'b ta')) + K.f(lim(v.m / 2), K.t(252, 92, '2 % = 10', 'b tg'));
+    h += K.f(v.s, K.pl([[19, 35], [48, 35], [48, 64], [34, 64], [34, 176], [19, 176], [19, 35]], 'lo gr') + K.t(252, 128, '50 + 10 = 60', 'b to'));
+    return h + K.f(v.o, VV.flecha(252, 150, 252, 136, 'lf', { fluye: true }) + K.t(252, 170, '500 · 0.12 = 60', 'b tf') + K.t(252, 194, 'dos caminos, mismo 60', 's'));
+  };
+  // Un «todos» que cae con el 9: los primos solo forman una fila; el 9 se arma en cuadrado.
+  const nueve = (v, K) => {
+    let h = K.f(v.a, K.r(46, 10, 248, 30, 'fc', 8) + K.t(170, 30, '«todos los impares son primos»')) + K.f(v.x, K.l(60, 25, 280, 25, 'lf'));
+    h += K.f(v.a, K.t(30, 71, '3', 'b ta') + K.t(30, 101, '5', 'b ta') + K.t(30, v.s > 0.5 ? 145 : 135, '9', 'b ta'));
+    const fila2 = (n, y) => Array.from({ length: n }, (_, i) => `<g class="xv-flota" style="--xd:${-i * 0.25}s">` + K.c(60 + 16 * i, y, 5.5, 'fa') + '</g>').join('') + K.t(300, y + 6, '✓', 'b to');
+    h += K.f(v.b, fila2(3, 66)) + K.f(v.c, fila2(5, 96));
+    let q = '';
+    for (let i = 0; i < 9; i++) q += K.c(60 + 16 * i + (16 * (i % 3) - 16 * i) * v.s, 130 + (16 * Math.floor(i / 3) - 6) * v.s, 5.5, v.s > 0.5 ? 'ff' : 'fa');
+    h += K.f(lim(v.s * 4), q) + K.f(lim(2 * v.s - 1), K.t(120, 145, '3 · 3', 'b tf', 'start') + K.t(300, 146, '✗', 'b tf'));
+    return h + K.f(v.x, K.t(170, 192, 'falsa: bastó el 9', 'b tf'));
+  };
+  // El número pasa por dos pruebas: la condición (arriba) y la conclusión sobre su cuadrado (abajo).
+  const dosPruebas = (v, K) => {
+    const X = x => 40 + 65 * x, S = s => 40 + 26 * s, x = v.x, s = x * x, izq = S(s) < X(x);
+    let h = K.f(v.z, K.r(170, 62, 142, 16, 'fa', 3) + K.r(170, 142, 142, 16, 'fg', 3) + K.t(170, 34, 'número: mayor que 2', 'ta') + K.t(170, 192, 'cuadrado: mayor que 5', 'tg'));
+    h += K.l(30, 70, 316, 70, 'lm') + K.l(30, 150, 316, 150, 'lm');
+    for (let i = 0; i <= 4; i++) h += K.l(X(i), 65, X(i), 75, 'lm') + K.t(X(i), 96, i, 's tm');
+    for (const i of [0, 5, 10]) h += K.l(S(i), 145, S(i), 155, 'lm') + K.t(S(i), 172, i, 's tm');
+    h += K.f(v.e, K.r(170, 62, 15.3, 16, 'fF', 2)) + K.f(v.p, VV.flecha(X(x), 104, S(s), 139, 'la', { fluye: true }) + VV.punto(X(x), 70, 'fA', 6) + VV.punto(S(s), 150, 'fG', 6) +
+      K.t(X(x), 56, Math.round(x * 10) / 10, 'b ta') + K.t(S(s) + (izq ? -11 : 11), 136, Math.round(s * 100) / 100, 'b tg', izq ? 'end' : 'start'));
+    return h + K.t(170, 218, v.q, v.q.includes('contra') ? 'b tf' : '') + K.f(v.e, K.t(170, 240, 'mira decimales, cero y negativos', 's tf'));
+  };
+  // Pares dibujados por parejas: con letras se juntan en 2(a + b); abajo, grupos de 3 y de 4.
+  const siempre = (v, K) => {
+    let h = '';
+    const par = (x, tono) => K.c(x, 38, 6, tono) + K.c(x, 54, 6, tono);
+    h += K.f(v.n, K.t(112, 20, '4 + 6 = 10') + par(60, 'fa') + par(76, 'fa') + [134, 150, 166].map(x => par(x - 40 * v.j, 'fg')).join(''));
+    h += K.f(v.l, v.j < 0.5 ? K.t(68, 80, '2a', 'b ta') + K.t(150 - 40 * v.j, 80, '2b', 'b tg') : K.t(93, 80, '2(a + b)', 'b'));
+    h += K.f(v.j, VV.chip(252, 46, 'siempre par', 'fo')) + K.l(16, 92, 324, 92, 'ls');
+    let tres = K.t(42, 126, '5 · 3', 'b');
+    for (let c = 0; c < 5; c++) tres += K.r(76 + 20 * c - 8, 100, 16, 47, 'fn d', 8) + [0, 1, 2].map(r => K.c(76 + 20 * c, 108 + 15.5 * r, 5, 'fa')).join('');
+    h += K.f(v.t, tres + VV.chip(250, 123, 'siempre de 3', 'fo'));
+    const cuatro = (y, n, rot) => {
+      let s = K.t(80, y + 5, rot, '', 'end');
+      for (let i = 0; i < n; i++) s += K.c(100 + 14 * i + 10 * Math.floor(i / 4), y, 5.5, i >= 8 ? 'fF' : 'fg');
+      return s + K.r(92, y - 10, 58, 20, 'fn d', 10) + K.r(158, y - 10, 58, 20, 'fn d', 10);
+    };
+    return h + K.f(v.w, cuatro(174, 8, '5 + 3') + K.t(296, 180, '✓', 'b to') + cuatro(204, 10, '7 + 3') + K.t(296, 210, '✗', 'b tf') + VV.chip(170, 234, 'a veces', 'ff'));
+  };
+  // La información alcanza o no: litros de un tanque de 6 cubos; el color y el precio no cambian nada.
+  const tanque = (v, K) => {
+    const rojo = v.r > 0.5, caro = v.p > 0.5;
+    let h = K.caja([140, 180], 40, 3, 2, 1, rojo ? 'ff' : 'fo') + K.f(v.q, K.t(170, 20, '¿cuántos litros le caben?', 'b ta'));
+    h += VV.chip(282, 50, rojo ? 'color: rojo' : 'color: verde', 'fc') + VV.chip(72, 50, caro ? 'costó 1 800 mil' : 'costó 900 mil', 'fc');
+    h += K.f(v.r, K.l(232, 50, 332, 50, 'lf')) + K.f(v.p, K.l(14, 50, 130, 50, 'lf'));
+    h += K.f(v.m, K.t(200, 180, '3 m', 's ta', 'start') + K.t(94, 183, '2 m', 's ta', 'end') + K.t(252, 117, '1 m', 's ta', 'start') + K.t(170, 212, '6 cubos de 1 m³ = 6 000 L', 'ta'));
+    return h + K.f(v.e, K.pl([[71, 148], [140, 180], [244, 132], [244, 92]], 'la gr') + VV.punto(244, 132, 'fA', 4));
+  };
+  // Cada dato deja candidatos; juntos queda uno solo.
+  const candidatos = (v, K) => {
+    const X = i => 38 + 18 * i;
+    const fila2 = (y, rot, sirve, tono, on, nota, cls) => {
+      let s = K.t(38, y - 8, rot, 's tm', 'start') + K.t(306, y - 8, nota, `s ${cls}`, 'end');
+      for (let i = 0; i < 15; i++) s += K.r(X(i), y, 16, 20, sirve(i + 1) ? tono : 'fc', 3) + K.t(X(i) + 8, y + 14, i + 1, 's');
+      return K.f(on, s);
+    };
+    const j = v.d > 0.5, nota = j ? 'juntos, sí' : 'no alcanza';
+    let h = K.t(170, 20, '¿cuánto vale n?', 'b');
+    h += fila2(52, 'dato 1: n menor que 8', n => n < 8, 'fa', v.a, nota, j ? 'to' : 'tf') + fila2(104, 'dato 2: n múltiplo de 5', n => n % 5 === 0, 'fg', v.b, nota, j ? 'to' : 'tf');
+    h += fila2(152, 'los dos a la vez', n => n === 5, 'fo', v.c, '', 'to');
+    for (const y of [52, 104, 152]) h += K.f(v.c, K.pl([[X(4) - 2, y - 2], [X(4) + 18, y - 2], [X(4) + 18, y + 22], [X(4) - 2, y + 22], [X(4) - 2, y - 2]], 'lo gr'));
+    h += K.f(v.e, K.l(16, 82, 324, 82, 'lf d'));
+    return h + (v.e > 0.5 ? K.t(170, 194, 'el 2 se prueba sin mirar el 1', 'tf') : K.f(v.d, K.t(170, 194, 'juntos alcanzan: n = 5 ✓', 'to')));
+  };
+
   xpLec('icf-ma-argumenta-1', [
     ['Si… entonces',
       xpMira('dibujo', 'Empecemos por la idea: «si es de 6, es par» pone un conjunto **dentro** de otro.', { dib: dentro, v: { a: 'de 6', b: 'pares', f: 0, x: 150, y: 120, t: '' }, alto: 202 }, [
@@ -6520,21 +7227,21 @@ const XLAB = (() => {
       ], 'Vale de ida; y de vuelta solo si se niegan las dos.'),
       xpHaz('hoja', '«Si llueve, el piso se moja». El piso está seco. Subraya lo que se concluye.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Llovió.'], ['No llovió.'], ['No se sabe.']], pista: 'Si hubiera llovido, ¿cómo estaría el piso?' }, 'Al negar lo segundo se niega lo primero.')],
     ['Basta o hace falta',
-      xpMira('hoja', 'Segunda idea: una condición puede **bastar** o solo **hacer falta**.', { paras: [['Ser de 10 … para ser par'], ['Ser par … para ser de 10'], ['Tener 4 lados iguales … para ser cuadrado']] }, [
-        ['Todo el que es de 10 es par: basta.', { luz: [0], nota: { 0: 'basta' } }],
-        ['Sin ser par no se puede ser de 10.', { luz: [1] }],
-        ['Pero el 6 es par y no es de 10: solo hace falta.', { luz: [1], nota: { 1: 'hace falta' } }],
-        ['El rombo tiene 4 lados iguales y no es cuadrado.', { luz: [2], nota: { 2: 'hace falta' } }],
-        ['Busca un caso que cumpla lo primero y falle lo segundo.', {}],
+      xpMira('dibujo', 'Segunda idea: una condición puede **bastar** o solo **hacer falta**.', { dib: bastaFalta, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 214 }, [
+        ['Todo el que es de 10 es par: basta.', { a: 1 }],
+        ['Sin ser par no se puede ser de 10.', { b: 1 }],
+        ['Pero el 6 es par y no es de 10: solo hace falta.', { c: 1 }],
+        ['El rombo tiene 4 lados iguales y no es cuadrado.', { d: 1 }],
+        ['Busca un caso que cumpla lo primero y falle lo segundo.', { e: 1 }],
       ], 'Basta: con eso alcanza. Hace falta: sin eso no se puede.'),
       xpHaz('hoja', 'Pon al margen qué es, para que un triángulo sea **equilátero**.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['basta', 'hace falta'], meta: [1, 0], paras: [['Tener dos ángulos iguales'], ['Tener tres ángulos de 60°']], pista: 'Alguna no va ahí: ¿un isósceles siempre es equilátero?' }, 'Dos iguales no alcanzan; tres de 60°, sí.')],
     ['Paso a paso',
-      xpMira('fichas', 'Tercera idea: un procedimiento vale si **cada paso** se justifica.', { slots: fila('paso 1', 'paso 2', 'paso 3'), fichas: ['50', '10', '60'], alto: 96 }, [
-        ['Se quiere el 12 % de 500.', {}],
-        ['El 10 % es la décima parte: cincuenta.', { pon: { 0: '50' } }, '$500 \\div 10 = 50$'],
-        ['El 2 % son dos veces el 1 %: diez.', { pon: { 1: '10' } }, '$2 \\cdot 5 = 10$'],
-        ['Al juntarlos se obtiene sesenta.', { pon: { 2: '60' } }, '$50 + 10 = 60$'],
-        ['Otro camino también vale: 500 por 0.12.', {}, '$500 \\cdot 0.12 = 60$'],
+      xpMira('dibujo', 'Tercera idea: un procedimiento vale si **cada paso** se justifica.', { dib: dosCaminos, v: { g: 0, n: 0, m: 0, s: 0, o: 0 }, alto: 206 }, [
+        ['Se quiere el 12 % de 500.', { g: 1 }],
+        ['El 10 % es la décima parte: cincuenta.', { n: 10 }, '$500 \\div 10 = 50$'],
+        ['El 2 % son dos veces el 1 %: diez.', { m: 2 }, '$2 \\cdot 5 = 10$'],
+        ['Al juntarlos se obtiene sesenta.', { s: 1 }, '$50 + 10 = 60$'],
+        ['Otro camino también vale: 500 por 0.12.', { o: 1 }, '$500 \\cdot 0.12 = 60$'],
       ], 'Dos caminos distintos valen si cada paso es cierto.'),
       xpHaz('hoja', 'Para hallar el 15 % de 80, subraya el procedimiento **equivocado**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['80 por 0.15'], ['10 % más la mitad de ese 10 %'], ['80 entre 15']], pista: 'Calcula los tres: dos dan lo mismo.' }, 'Los dos primeros dan 12; el otro, 5.33.')],
     ['Ahora sí, un problema',
@@ -6543,30 +7250,30 @@ const XLAB = (() => {
 
   xpLec('icf-ma-argumenta-2', [
     ['Uno basta',
-      xpMira('hoja', 'Empecemos por la idea: un «todos» cae con **un solo** caso.', { letras: ['frase', '3', '5', '9'], paras: [['Todos los impares son primos.'], ['3: impar y primo'], ['5: impar y primo'], ['9: impar y no primo']] }, [
-        ['La frase habla de todos los impares.', { luz: [0] }],
-        ['El tres la cumple.', { luz: [1], nota: { 1: 'cumple' } }],
-        ['El cinco también la cumple.', { luz: [2], nota: { 2: 'cumple' } }],
-        ['El nueve es 3 por 3: no es primo.', { luz: [3], nota: { 3: 'la tumba' } }],
-        ['Con uno solo, la frase ya es falsa.', { tacha: [0], luz: [3] }],
+      xpMira('dibujo', 'Empecemos por la idea: un «todos» cae con **un solo** caso.', { dib: nueve, v: { a: 0, b: 0, c: 0, s: 0, x: 0 }, alto: 206 }, [
+        ['La frase habla de todos los impares.', { a: 1 }],
+        ['El tres la cumple.', { b: 1 }],
+        ['El cinco también la cumple.', { c: 1 }],
+        ['El nueve es 3 por 3: no es primo.', { s: 1 }],
+        ['Con uno solo, la frase ya es falsa.', { x: 1 }],
       ], 'Mil a favor no la prueban; uno en contra la tumba.'),
       xpHaz('hoja', '«Todo múltiplo de 4 es múltiplo de 8». Subraya el que la tumba.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['16'], ['20'], ['10']], pista: 'Debe ser de 4 y no ser de 8.' }, '20 es de 4 y no de 8; 10 ni siquiera es de 4.')],
     ['Cumplir y fallar',
-      xpMira('hoja', 'Segunda idea: el contraejemplo **cumple** la condición y **falla** la conclusión.', { letras: ['frase', 'a', 'b', 'c'], paras: [['Si un número es mayor que 2, su cuadrado es mayor que 5.'], ['3: cuadrado 9'], ['1: cuadrado 1'], ['2.1: cuadrado 4.41']] }, [
-        ['Condición: mayor que 2. Conclusión: cuadrado mayor que 5.', { luz: [0] }],
-        ['El tres cumple las dos: no la tumba.', { luz: [1], tacha: [1] }],
-        ['El uno no cumple la condición: no cuenta.', { luz: [2], tacha: [1, 2] }],
-        ['El 2.1 cumple la condición y falla la conclusión.', { luz: [3], nota: { 3: 'la tumba' } }],
-        ['Los decimales, el cero y los negativos suelen tumbar.', {}],
+      xpMira('dibujo', 'Segunda idea: el contraejemplo **cumple** la condición y **falla** la conclusión.', { dib: dosPruebas, v: { z: 0, p: 0, x: 3, e: 0, q: '' }, alto: 248 }, [
+        ['Condición: mayor que 2. Conclusión: cuadrado mayor que 5.', { z: 1 }],
+        ['El tres cumple las dos: no la tumba.', { p: 1, q: 'cumple las dos: no la tumba' }],
+        ['El uno no cumple la condición: no cuenta.', { x: 1, q: 'no cumple la condición: no cuenta' }],
+        ['El 2.1 cumple la condición y falla la conclusión.', { x: 2.1, q: '¡contraejemplo!' }],
+        ['Los decimales, el cero y los negativos suelen tumbar.', { e: 1 }],
       ], 'Cumple la primera parte y falla la segunda.'),
       xpHaz('hoja', '«Si sumo dos números, el resultado es mayor que el primero». Subraya la pareja que la tumba.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['2 y 9'], ['10 y 1'], ['4 y 0']], pista: 'Busca una suma que no pase del primero.' }, '$4 + 0 = 4$, que no es mayor que 4.')],
     ['Siempre o a veces',
-      xpMira('hoja', 'Tercera idea: para decir **siempre** hace falta una razón general.', { paras: [['Par + par'], ['2a + 2b'], ['2(a + b): siempre par'], ['Impar · 3 es de 3: siempre'], ['Impar + 3 es de 4: a veces']] }, [
-        ['Probar con dos pares no basta.', { luz: [0] }],
-        ['Se escriben con letras: valen por todos.', { luz: [1] }],
-        ['Es dos veces algo: siempre es par.', { luz: [2], nota: { 2: 'siempre' } }],
-        ['Multiplicar por 3 siempre da de 3.', { luz: [3], nota: { 3: 'siempre' } }],
-        ['Cinco más tres es ocho, pero siete más tres es diez.', { luz: [4], nota: { 4: 'a veces' } }],
+      xpMira('dibujo', 'Tercera idea: para decir **siempre** hace falta una razón general.', { dib: siempre, v: { n: 0, l: 0, j: 0, t: 0, w: 0 }, alto: 250 }, [
+        ['Probar con dos pares no basta.', { n: 1 }],
+        ['Se escriben con letras: valen por todos.', { l: 1 }],
+        ['Es dos veces algo: siempre es par.', { j: 1 }],
+        ['Multiplicar por 3 siempre da de 3.', { t: 1 }],
+        ['Cinco más tres es ocho, pero siete más tres es diez.', { w: 1 }],
       ], 'Razón general: siempre. Un caso que falla: a veces.'),
       xpHaz('hoja', 'Pon al margen si ocurre siempre o a veces, con n entero.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['a veces', 'siempre'], meta: [1, 0], paras: [['n + n es par'], ['n · n es par']], pista: 'Alguna no va ahí: prueba con 3.' }, '$2n$ siempre es par; $3 \\cdot 3 = 9$ no.')],
     ['Ahora sí, un problema',
@@ -6584,21 +7291,21 @@ const XLAB = (() => {
       ], 'Dos respuestas posibles: no alcanza.'),
       xpHaz('hoja', '¿Alcanza para saber el precio de un lápiz? Subraya el dato que **sí**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Dos lápices y un borrador valen 7'], ['Un lápiz vale menos que un borrador'], ['Cinco lápices valen 10']], pista: 'Busca el que deja un solo precio.' }, '$10 \\div 5 = 2$.')],
     ['Lo que sobra',
-      xpMira('hoja', 'Segunda idea: un dato **sobra** si la respuesta no cambia al cambiarlo.', { letras: ['a', 'b', 'c', 'd'], paras: [['Tanque de 2 m por 3 m por 1 m'], ['Es verde'], ['Costó 900 mil'], ['¿Cuántos litros le caben?']] }, [
-        ['Lo que se pide son los litros.', { luz: [3] }],
-        ['Las medidas hacen falta.', { luz: [0], nota: { 0: 'hace falta' } }],
-        ['Si fuera rojo le cabría lo mismo.', { luz: [1], tacha: [1] }],
-        ['Y si costara el doble, también.', { luz: [2], tacha: [1, 2] }],
-        ['Primero la pregunta, después los datos.', { luz: [3, 0] }],
+      xpMira('dibujo', 'Segunda idea: un dato **sobra** si la respuesta no cambia al cambiarlo.', { dib: tanque, v: { q: 0, m: 0, r: 0, p: 0, e: 0 }, alto: 222 }, [
+        ['Lo que se pide son los litros.', { q: 1 }],
+        ['Las medidas hacen falta.', { m: 1 }],
+        ['Si fuera rojo le cabría lo mismo.', { r: 1 }],
+        ['Y si costara el doble, también.', { p: 1 }],
+        ['Primero la pregunta, después los datos.', { e: 1 }],
       ], 'Cambia el dato: si la respuesta no cambia, sobra.'),
       xpHaz('hoja', 'Se pide la edad promedio de 3 hermanos. **Tacha** lo que sobra.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [1], paras: [['Sus edades suman 45'], ['Viven en Pasto'], ['Son tres']], pista: 'Cambia cada dato y mira si cambia el promedio.' }, '$45 \\div 3 = 15$, vivan donde vivan.')],
     ['Solos o juntos',
-      xpMira('hoja', 'Tercera idea: prueba cada dato **por separado** y luego **juntos**.', { letras: ['¿?', '1', '2'], paras: [['¿Cuánto vale n, entero positivo?'], ['Dato 1: n es menor que 8'], ['Dato 2: n es múltiplo de 5']] }, [
-        ['Con el primero puede ser 1, 2, 3…', { luz: [1], nota: { 1: 'no alcanza' } }],
-        ['Con el segundo, 5, 10, 15…', { luz: [2], nota: { 2: 'no alcanza' } }],
-        ['Con los dos, solo el 5.', { luz: [1, 2] }],
-        ['Juntos, los dos datos alcanzan.', { nota: { 1: 'juntos, sí', 2: 'juntos, sí' } }],
-        ['No uses el dato 1 cuando pruebas el 2.', {}],
+      xpMira('dibujo', 'Tercera idea: prueba cada dato **por separado** y luego **juntos**.', { dib: candidatos, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 202 }, [
+        ['Con el primero puede ser 1, 2, 3…', { a: 1 }],
+        ['Con el segundo, 5, 10, 15…', { b: 1 }],
+        ['Con los dos, solo el 5.', { c: 1 }],
+        ['Juntos, los dos datos alcanzan.', { d: 1 }],
+        ['No uses el dato 1 cuando pruebas el 2.', { e: 1 }],
       ], 'Uno, el otro y los dos: en ese orden.'),
       xpHaz('hoja', '¿Es x mayor que y? Dato 1: x + 2 = y. Dato 2: x es par. Subraya lo correcto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Basta el dato 1.'], ['Basta el dato 2.'], ['Hacen falta los dos.']], pista: 'Con el primero, ¿quién es mayor?' }, 'Si $y = x + 2$, y es mayor: se responde que no.')],
     ['Ahora sí, un problema',
@@ -6622,29 +7329,97 @@ const XLAB = (() => {
     return h + K.t(170, 134, v.t || '', 'ta');
   };
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Afirmaciones que se revisan: una se apoya con una razón y la otra cae con un caso.
+  const revisa = (v, K) => {
+    const bien = v.p > 0.5, mal = v.x > 0.5;
+    const tarjeta2 = (y, frase, si, cls, marca, tcls) => K.r(16, y, 240, 28, 'fc', 8) + K.t(136, y + 19, frase) + K.c(292, y + 14, 14, si ? cls : 'fc') + K.t(292, y + 19, si ? marca : '¿?', si ? tcls : 'tm');
+    let h = K.f(v.e, VV.chip(170, 18, 'x = 8 → 8 + 3 = 11 ✓', 'fc'));
+    h += K.f(v.a, tarjeta2(38, '«15 es múltiplo de 5»', bien, 'fo', 'V', 'b to'));
+    let p = K.t(170, 108, '3 grupos de 5: 15 = 5 · 3', 's ta');
+    for (let g = 0; g < 3; g++) p += K.r(31 + 100 * g, 73, 78, 20, 'fn d', 10);
+    for (let i = 0; i < 15; i++) p += K.f(lim(v.r * 15 - i), K.c(40 + 100 * Math.floor(i / 5) + 15 * (i % 5), 83, 5.5, 'fa'));
+    h += K.f(v.r, p) + K.f(v.b, tarjeta2(118, '«todo par termina en 2»', mal, 'ff', 'F', 'b tf')) + K.f(v.x, K.l(46, 133, 226, 133, 'lf'));
+    let pares = K.t(170, 205, '14 es par y termina en 4', 's tf');
+    for (let i = 0; i < 7; i++) pares += K.c(41 + 43 * i, 170, 14, i === 6 ? 'ff' : 'fc') + K.t(41 + 43 * i, 175, 2 * i + 2, 's');
+    h += K.f(v.x, pares + K.arc(299, 170, 19, 0, 360, 'lf gr'));
+    return h + K.f(v.f, VV.chip(90, 232, 'afirmación', 'fa') + VV.flecha(144, 232, 222, 232, 'la gr', { fluye: true }) + VV.chip(256, 232, 'razón', 'fg'));
+  };
+  // «Subió 20 % y bajó 20 %»: las barras muestran que el segundo 20 % es más grande.
+  const subeBaja = (v, K) => {
+    const alto = 100 + 20 * v.c, queda = 120 - 24 * v.d;
+    let h = K.f(v.a, K.t(170, 20, '«+20 % y −20 %: queda igual»')) + K.f(v.x, K.l(62, 15, 278, 15, 'lf')) + K.f(v.b, K.t(170, 44, '¿ +20 − 20 = 0 ?', 's tg'));
+    h += K.l(46, 200, 300, 200, 'lm');
+    h += K.f(lim(v.c * 3), K.r(60, 90, 50, 110, 'fa', 4) + K.t(85, 190, '100', 's') + K.t(85, 217, 'antes', 's tm') +
+      K.r(150, 90, 50, 110, 'fa', 4) + K.r(150, 200 - 1.1 * alto, 50, 1.1 * (alto - 100), 'fg', 2) + K.t(175, 190, Math.round(alto), 's') + K.t(175, 217, 'sube 20 %', 's tm') +
+      K.t(206, 83, `+${Math.round(alto - 100)}`, 's tg', 'start'));
+    h += K.f(lim(v.d * 3), K.r(240, 200 - 1.1 * queda, 50, 1.1 * queda, 'fa', 4) + K.r(240, 68, 50, 1.1 * (120 - queda), 'ff d', 2) + K.t(265, 190, Math.round(queda), 's') +
+      K.t(265, 217, 'baja 20 %', 's tm') + K.t(296, 80, `−${Math.round(120 - queda)}`, 's tf', 'start'));
+    h += K.f(v.e, K.l(52, 90, 296, 90, 'lo d') + K.t(46, 94, '100', 's to', 'end'));
+    return h + K.t(170, 240, v.q, 'tf');
+  };
+  // Si a > b, ¿a² > b²? Los cuadrados de lado |a| y |b| muestran quién tiene más área.
+  const areas = (v, K) => {
+    const X = n => 140 + 28 * n, la = Math.abs(v.a) * 18, lb = Math.abs(v.b) * 18, mayor = v.a * v.a > v.b * v.b, num = x => String(Math.round(x)).replace('-', '−');
+    let h = K.f(v.c, K.t(170, 18, '«si a > b, entonces a² > b²»'.replace(/>/g, '&gt;'))) + K.f(v.k, K.l(66, 13, 274, 13, 'lf'));
+    let r = K.l(22, 64, 318, 64, 'lm');
+    for (let i = -4; i <= 6; i++) r += K.l(X(i), 60, X(i), 68, 'lm') + K.t(X(i), 85, num(i), 's tm');
+    r += VV.punto(X(v.a), 64, 'fA', 6) + K.c(X(v.b), 64, 6, 'fG') + K.t(X(v.a), 49, 'a', 's ta') + K.t(X(v.b), 49, 'b', 's tg');
+    r += K.r(50, 200 - la, la, la, 'fa', 3) + K.r(210, 200 - lb, lb, lb, 'fg', 3) + K.t(90, 219, `a² = ${Math.round(v.a * v.a)}`, 'ta') + K.t(240, 219, `b² = ${Math.round(v.b * v.b)}`, 'tg') +
+      K.t(175, 165, mayor ? '&gt;' : '&lt;', mayor ? 'B to' : 'B tf');
+    h += K.f(v.s, r) + K.f(v.f, K.t(170, 35, 'con a y b positivos: sí ✓', 's to'));
+    return h + K.t(170, 240, v.q.replace(/>/g, '&gt;').replace(/</g, '&lt;'), v.q.includes('<') || v.q.includes('falsa') ? 'tf' : 'to');
+  };
+  // Una pregunta y sus datos: sin el precio no hay respuesta.
+  const cuadernos = (v, K) => {
+    const c = v.c > 0.5, p = v.p > 0.5;
+    let h = K.f(v.e, VV.chip(86, 18, c ? 'dato: 4 cuadernos' : 'pista 1', 'fa') + VV.chip(252, 18, p ? 'dato: 3 mil cada uno' : 'pista 2', 'fg'));
+    h += K.f(v.a, K.t(170, 56, '¿cuánto pagó Sara?', 'b'));
+    for (let i = 0; i < 4; i++) {
+      const x = 48 + 68 * i;
+      h += K.f(lim(v.c * 4 - i), `<g class="xv-flota" style="--xd:${-i * 0.5}s">` + K.r(x, 74, 40, 50, 'fa', 5) + K.l(x + 8, 74, x + 8, 124, 'la') + K.l(x + 16, 88, x + 32, 88, 'lm') + K.l(x + 16, 98, x + 32, 98, 'lm') + '</g>');
+      h += K.f(v.t, VV.chip(x + 20, 144, p ? '3 mil' : '?', p ? 'fg' : 'ff'));
+    }
+    const texto = p ? '4 · 3 = 12 mil' : v.t > 0.5 ? 'falta el precio' : '?';
+    return h + K.f(v.a, K.r(70, 172, 200, 32, p ? 'fo' : 'fc', 10) + K.t(170, 193, texto, p ? 'to' : v.t > 0.5 ? 'tf' : 'tm')) + K.f(v.p, VV.flecha(170, 158, 170, 171, 'lg', { fluye: true }));
+  };
+  // La cuarta nota: el promedio por cuatro da el total y de ahí sale la que falta.
+  const notas = (v, K) => {
+    let h = K.l(24, 26, 50, 26, 'lo d') + K.t(56, 30, 'promedio 3.5', 's to', 'start'), c = '';
+    [3, 4, 3].forEach((n, i) => { c += K.r(30 + 52 * i, 180 - 24 * n, 34, 24 * n, 'fa', 4) + K.t(47 + 52 * i, 171, n, 'b') + K.t(47 + 52 * i, 198, `${i + 1}ª`, 's tm'); });
+    const f = v.f;
+    c += K.r(186, 84, 34, 96, 'fn d', 4) + K.t(203, 198, '4ª', 's tm') + (f > 0.02 ? K.r(186, 180 - 96 * f, 34, 96 * f, 'fg', 4) : '') +
+      (f > 0.5 ? K.t(203, 171, Math.round(4 * f), 'b tg') : K.t(203, 120, '?', 'b'));
+    h = K.f(v.a, h + c + K.l(22, 96, 232, 96, 'lo d'));
+    h += K.f(v.t, K.r(266, 54, 34, 126, 'fn d', 3) + K.t(283, 44, '14 puntos', 's') + K.t(283, 198, 'total', 's tm'));
+    h += K.f(v.k, K.r(266, 153, 34, 27, 'fa', 2) + K.r(266, 117, 34, 36, 'fa', 2) + K.r(266, 90, 34, 27, 'fa', 2) + K.t(283, 141, '10', 'b'));
+    h += K.f(v.f, K.r(266, 54, 34, 36, 'fg', 2) + K.t(283, 78, '4', 'b tg') + K.t(170, 224, '14 − 10 = 4', 'b tg'));
+    return h + K.f(v.e, VV.chip(170, 240, 'antes de pedirlo, calcúlalo', 'fo'));
+  };
+
   xpAmplia('icf-ma-argumenta-1', {
     conecta: 'icf-ma-ecuaciones-1',
     desde: [
       ['Desde cero: afirmación y razón',
-        xpMira('hoja', 'Antes de validar: una **afirmación** es una frase que puede ser verdadera o falsa, y una **razón** dice por qué.', { paras: [['Afirmación: 15 es múltiplo de 5.'], ['Razón: 15 = 5 · 3.'], ['Afirmación: todo número par termina en 2.'], ['Revisión: 14 es par y termina en 4.']] }, [
-          ['En «Plantear ecuaciones» comprobaste un valor llevándolo al enunciado.', {}],
-          ['Una afirmación se puede revisar: es verdadera o es falsa.', { luz: [0], nota: { 0: 'afirmación' } }],
-          ['La razón dice por qué: cinco por tres da quince.', { luz: [1], nota: { 1: 'razón' } }],
-          ['Esta otra suena bien, pero hay que revisarla.', { luz: [2] }],
-          ['El 14 es par y termina en cuatro: la afirmación es falsa.', { luz: [3], tacha: [2] }],
-          ['Razonar es mostrar la razón, no solo decir la respuesta.', {}],
+        xpMira('dibujo', 'Antes de validar: una **afirmación** es una frase que puede ser verdadera o falsa, y una **razón** dice por qué.', { dib: revisa, v: { e: 0, a: 0, p: 0, r: 0, b: 0, x: 0, f: 0 }, alto: 248 }, [
+          ['En «Plantear ecuaciones» comprobaste un valor llevándolo al enunciado.', { e: 1 }],
+          ['Una afirmación se puede revisar: es verdadera o es falsa.', { a: 1 }],
+          ['La razón dice por qué: cinco por tres da quince.', { r: 1, p: 1 }],
+          ['Esta otra suena bien, pero hay que revisarla.', { b: 1 }],
+          ['El 14 es par y termina en cuatro: la afirmación es falsa.', { x: 1 }],
+          ['Razonar es mostrar la razón, no solo decir la respuesta.', { f: 1 }],
         ], 'Una afirmación se revisa con una razón o con un caso.'),
         xpHaz('hoja', 'Subraya la afirmación **verdadera**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Todo número que termina en 0 es par.'], ['Todo número de dos cifras es mayor que 50.'], ['Todo múltiplo de 3 es impar.']], pista: 'Prueba cada frase con dos o tres números.' }, 'Terminar en 0 es ser múltiplo de 10, y 10 es par.')],
     ],
     despues: [
       ['Más difícil: la razón que suena bien',
-        xpMira('hoja', 'Un razonamiento puede **sonar** lógico y tener la conclusión falsa. Camila dice:', { paras: [['«Subió 20 % y bajó 20 %: quedó igual.»'], ['«Porque +20 y −20 se anulan.»'], ['Prueba: 100 sube a 120.'], ['Luego 120 baja a 96.']] }, [
-          ['La conclusión: el precio quedó igual.', { luz: [0] }],
-          ['La razón parece cierta: más veinte y menos veinte se anulan.', { luz: [1] }],
-          ['Se prueba con un precio: cien sube a ciento veinte.', { luz: [2] }, '$100 \\cdot 1.2 = 120$'],
-          ['El 20 % que baja se saca de 120, no de 100.', { luz: [3] }, '$120 \\cdot 0.8 = 96$'],
-          ['Quedó en 96: la conclusión es falsa.', { tacha: [0], nota: { 0: 'falsa' } }],
-          ['Prueba con un número antes de creerle a la razón.', {}],
+        xpMira('dibujo', 'Un razonamiento puede **sonar** lógico y tener la conclusión falsa. Camila dice:', { dib: subeBaja, v: { a: 0, b: 0, c: 0, d: 0, e: 0, x: 0, q: '' }, alto: 248 }, [
+          ['La conclusión: el precio quedó igual.', { a: 1 }],
+          ['La razón parece cierta: más veinte y menos veinte se anulan.', { b: 1 }],
+          ['Se prueba con un precio: cien sube a ciento veinte.', { c: 1 }, '$100 \\cdot 1.2 = 120$'],
+          ['El 20 % que baja se saca de 120, no de 100.', { d: 1 }, '$120 \\cdot 0.8 = 96$'],
+          ['Quedó en 96: la conclusión es falsa.', { e: 1, x: 1, q: 'falso: quedó en 96' }],
+          ['Prueba con un número antes de creerle a la razón.', { q: 'primero, prueba con un número' }],
         ], 'Antes de aceptar una razón, pruébala con un número.'),
         xpHaz('hoja', 'Dani: «Si duplico el lado de un cuadrado, su área se duplica». Subraya lo que sirve para revisarlo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Lado 3: área 9. Lado 6: área 36.'], ['Un cuadrado tiene 4 lados iguales.'], ['El doble de 3 es 6.']], pista: 'Busca la que calcula el área antes y después.' }, 'De 9 pasa a 36: se multiplica por 4, no por 2.')],
     ],
@@ -6675,12 +7450,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: negativos, ceros y decimales',
-        xpMira('hoja', 'Los contraejemplos difíciles se esconden en los **negativos**, el **cero** y los **decimales**.', { paras: [['Si a > b, entonces a² > b².'], ['a = 5, b = 2: 25 > 4'], ['a = 1, b = −3: 1 < 9'], ['Arreglada: si a y b son positivos.']] }, [
-          ['La frase compara dos números y sus cuadrados.', { luz: [0] }],
-          ['Con cinco y dos, la frase funciona.', { luz: [1], nota: { 1: 'cumple' } }],
-          ['Con uno y menos tres: uno es mayor, pero su cuadrado es menor.', { luz: [2], nota: { 2: 'la tumba' } }],
-          ['Un solo caso así basta para decir que es falsa.', { tacha: [0] }],
-          ['Con positivos sí es cierta: así se arregla.', { luz: [3] }],
+        xpMira('dibujo', 'Los contraejemplos difíciles se esconden en los **negativos**, el **cero** y los **decimales**.', { dib: areas, v: { c: 0, s: 0, a: 5, b: 2, k: 0, f: 0, q: '' }, alto: 248 }, [
+          ['La frase compara dos números y sus cuadrados.', { c: 1 }],
+          ['Con cinco y dos, la frase funciona.', { s: 1, q: '5 > 2 y 25 > 4: se cumple' }],
+          ['Con uno y menos tres: uno es mayor, pero su cuadrado es menor.', { a: 1, b: -3, q: '1 > −3, pero 1 < 9' }],
+          ['Un solo caso así basta para decir que es falsa.', { k: 1, q: 'la frase es falsa' }],
+          ['Con positivos sí es cierta: así se arregla.', { a: 4, b: 3, f: 1, q: '4 > 3 y 16 > 9' }],
         ], 'Si los positivos no la tumban, prueba con negativos, cero o decimales.'),
         xpHaz('hoja', '«Al dividir un número entre 2, el resultado es menor que el número». Subraya el contraejemplo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['10'], ['−4'], ['3']], pista: 'Prueba con un número negativo.' }, '$-4 \\div 2 = -2$, y $-2$ es mayor que $-4$.')],
     ],
@@ -6701,23 +7476,23 @@ const XLAB = (() => {
     conecta: 'icf-ma-ecuaciones-3',
     desde: [
       ['Desde cero: pregunta y datos',
-        xpMira('hoja', 'Todo problema tiene una **pregunta** (lo que se quiere saber) y unos **datos** (lo que ya se sabe).', { paras: [['Pregunta: ¿cuánto pagó Sara?'], ['Dato: compró 4 cuadernos.'], ['Dato: cada cuaderno vale 3 mil.'], ['4 · 3 = 12 mil']] }, [
-          ['En «Sistemas» viste que con dos cosas desconocidas hacen falta dos pistas.', {}],
-          ['La pregunta es lo que se quiere saber.', { luz: [0], nota: { 0: 'pregunta' } }],
-          ['Los datos son lo que ya se sabe.', { luz: [1], nota: { 1: 'dato' } }],
-          ['Con cuántos cuadernos no basta: falta el precio.', { luz: [1] }],
-          ['Con los dos datos sale una sola respuesta: doce mil.', { luz: [2, 3], nota: { 2: 'dato' } }],
+        xpMira('dibujo', 'Todo problema tiene una **pregunta** (lo que se quiere saber) y unos **datos** (lo que ya se sabe).', { dib: cuadernos, v: { e: 0, a: 0, c: 0, t: 0, p: 0 }, alto: 212 }, [
+          ['En «Sistemas» viste que con dos cosas desconocidas hacen falta dos pistas.', { e: 1 }],
+          ['La pregunta es lo que se quiere saber.', { a: 1 }],
+          ['Los datos son lo que ya se sabe.', { c: 1 }],
+          ['Con cuántos cuadernos no basta: falta el precio.', { t: 1 }],
+          ['Con los dos datos sale una sola respuesta: doce mil.', { p: 1 }],
         ], 'La información alcanza cuando deja una sola respuesta.'),
         xpHaz('hoja', 'Se quiere el alto de una caja cuyo volumen es 60. Subraya el dato que **falta**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El color de la caja'], ['El área de la base'], ['El peso de la caja']], pista: 'El volumen es el área de la base por el alto.' }, 'Con el área de la base: alto = 60 ÷ base.')],
     ],
     despues: [
       ['Más difícil: el dato escondido',
-        xpMira('hoja', 'A veces el dato no aparece escrito, pero **se puede sacar** de otros. ¿Cuál fue la cuarta nota de Ana?', { paras: [['Promedio de sus 4 notas: 3.5'], ['Tres notas: 3, 4 y 3'], ['Total: 3.5 · 4 = 14'], ['Cuarta: 14 − 10 = 4']] }, [
-          ['Parece que falta la cuarta nota.', { luz: [1] }],
-          ['Pero el promedio esconde el total de puntos.', { luz: [0, 2] }, '$3.5 \\cdot 4 = 14$'],
-          ['Las tres notas conocidas suman diez.', { luz: [1] }, '$3 + 4 + 3 = 10$'],
-          ['La que falta es cuatro: la información sí alcanza.', { luz: [3], nota: { 3: 'alcanza' } }],
-          ['Antes de decir «falta un dato», mira si se puede calcular.', {}],
+        xpMira('dibujo', 'A veces el dato no aparece escrito, pero **se puede sacar** de otros. ¿Cuál fue la cuarta nota de Ana?', { dib: notas, v: { a: 0, t: 0, k: 0, f: 0, e: 0 }, alto: 256 }, [
+          ['Parece que falta la cuarta nota.', { a: 1 }],
+          ['Pero el promedio esconde el total de puntos.', { t: 1 }, '$3.5 \\cdot 4 = 14$'],
+          ['Las tres notas conocidas suman diez.', { k: 1 }, '$3 + 4 + 3 = 10$'],
+          ['La que falta es cuatro: la información sí alcanza.', { f: 1 }],
+          ['Antes de decir «falta un dato», mira si se puede calcular.', { e: 1 }],
         ], 'Un promedio por la cantidad de datos da el total.'),
         xpHaz('hoja', 'Un bus salió a las 7:10 y llegó a las 9:40, siempre a 60 km/h. Subraya lo que **sí** se puede saber.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['La distancia recorrida'], ['El número de pasajeros'], ['El precio del pasaje']], pista: 'Del reloj sale el tiempo; con la velocidad, ¿qué más sale?' }, 'Viajó 2.5 h: $2.5 \\cdot 60 = 150$ km.')],
     ],
@@ -6744,16 +7519,65 @@ const XLAB = (() => {
   // Barra de precio: q es el porcentaje que queda.
   const barra = (v, K) => K.r(50, 60, 240, 46, 'fc', 3) + K.r(50, 60, v.q * 2.4, 46, 'fa', 3) + K.t(50 + v.q * 1.2, 89, `${Math.round(v.q)} %`, 'b') + K.t(170, 30, v.t, 'ta');
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Interés simple: sobre el capital (la columna va cortada) se apila cada mes el mismo bloque de 6.
+  const bloques = (v, K) => {
+    let h = K.f(v.a, K.t(170, 20, '200 mil al 3 % mensual') + K.l(20, 190, 322, 190, 'lm'));
+    for (let m = 0; m <= 3; m++) {
+      const x = 36 + 76 * m;
+      let c = K.r(x, 130, 46, 60, 'fa', 3) + K.pl([[x - 3, 165], [x + 12, 157], [x + 30, 165], [x + 49, 157]], 'lm gr') + K.t(x + 23, 182, '200', 's') +
+        K.t(x + 23, 207, m ? `mes ${m}` : 'hoy', 's tm') + K.t(x + 23, 123 - 22 * m, 200 + 6 * m, 'b');
+      for (let k = 0; k < m; k++) c += K.r(x, 108 - 22 * k, 46, 21, 'fg', 3) + K.t(x + 23, 123 - 22 * k, '+6', 's');
+      h += K.f(m ? lim(v.n - m + 1) : v.a, c);
+    }
+    return h + K.f(v.i, `<g class="xv-flota">${VV.chip(148, 42, 'interés de un mes: 6 mil', 'fg')}</g>`);
+  };
+  // La tasa y el tiempo en el mismo periodo: se cuentan casillas de un mes.
+  const meses = (v, K) => {
+    const X = i => 16 + 22 * i;
+    const fila2 = (y, rot, n, tono, cifra, total, cls) => {
+      let s = K.t(16, y - 8, rot, 's tm', 'start');
+      for (let i = 0; i < 12; i++) s += K.r(X(i), y, 20, 22, 'fc', 3) + K.f(lim(n - i), K.r(X(i), y, 20, 22, tono, 3) + K.t(X(i) + 10, y + 15, cifra, 's'));
+      return s + K.f(lim(n), K.t(309, y + 17, total, `b ${cls}`));
+    };
+    let h = K.f(lim(v.n1), fila2(28, '2 % mensual, por 6 meses', v.n1, 'fa', '2', `${2 * Math.round(v.n1)} %`, 'ta'));
+    h += K.f(lim(v.n2), fila2(82, '2 % mensual, por 1 año', v.n2, 'fg', '2', `${2 * Math.round(v.n2)} %`, 'tg'));
+    h += K.f(v.n3, fila2(142, '12 % anual, por 1 mes', v.n3, 'ff', '1', '1 %', 'tf') + K.r(15, 141, 264, 24, 'fn d', 4));
+    for (let i = 0; i < 12; i++) h += K.f(lim(v.c - i), K.t(X(i) + 10, 118, i + 1, 's tg'));
+    return h + K.f(v.x, K.pl([[13, 79], [39, 79], [39, 107], [13, 107], [13, 79]], 'lf gr') + K.t(170, 188, '2 % · 1 para un año: ¡mal!', 'tf'));
+  };
+  // IVA: ir es multiplicar por 1.19; volver, dividir. Quitar el 19 % del total no regresa.
+  const iva = (v, K) => {
+    let h = K.f(v.a, K.r(30, 46, 240, 30, 'fa', 3) + K.t(150, 66, '300 sin IVA', 's'));
+    h += K.f(v.b, K.r(270, 46, 45.6, 30, 'fg', 3) + K.t(293, 66, '57', 's'));
+    h += K.f(v.c, K.l(30, 36, 315.6, 36, 'lm') + K.l(30, 31, 30, 41, 'lm') + K.l(315.6, 31, 315.6, 41, 'lm') + K.t(172, 26, 'con IVA: 357', 'b'));
+    h += K.f(v.d, VV.flecha(70, 108, 270, 108, 'lg gr', { fluye: true }) + K.t(170, 100, '· 1.19', 'tg') + VV.flecha(270, 136, 70, 136, 'la gr', { fluye: true }) + K.t(170, 128, '÷ 1.19', 'ta'));
+    const queda = 357 - 67.83 * v.e;
+    return h + K.f(lim(v.e * 3), K.l(270, 158, 270, 194, 'lm d') + K.t(284, 156, '300', 's tm', 'start') + K.r(30, 162, 0.8 * queda, 28, 'ff', 3) +
+      K.t(145, 181, '357 − 19 % = 289.17', 's') + K.t(170, 214, 'no vuelve a 300: faltan 10.83', 's tf'));
+  };
+  // Una deuda de 300: la cuota se parte en interés y abono; solo el abono la achica. Todo a la misma escala.
+  const cuota = (v, K) => {
+    const deuda = 300 - 50 * v.q;
+    let h = K.t(30, 20, 'deuda', 's tm', 'start') + K.f(v.a, K.r(30, 28, 0.9 * deuda, 30, 'fa', 3) + K.t(30 + 0.45 * deuda, 48, `${Math.round(deuda)} mil`, 's'));
+    h += K.f(v.q, K.r(30 + 0.9 * deuda, 28, 0.9 * (300 - deuda), 30, 'fg d', 2));
+    h += K.f(v.b, K.t(30, 82, 'cuota', 's tm', 'start') + K.r(30, 90, 8.1 * v.b, 24, 'ff', 1) + K.t(30, 133, 'interés 9', 's tf', 'start'));
+    h += K.f(v.c, K.r(39, 90, 45 * v.c, 24, 'fg', 2) + K.t(116, 133, 'abono 50', 's tg', 'start') + K.t(180, 108, 'cuota: 9 + 50 = 59', '', 'start'));
+    h += K.f(v.q, VV.flecha(88, 88, 270, 62, 'lg', { fluye: true }));
+    return h + K.f(v.e, K.t(30, 156, 'solo los intereses, ampliados', 's tm', 'start') + K.t(78, 181, 'mes 1', 's', 'end') + K.r(88, 168, 126, 18, 'ff', 3) + K.t(222, 182, '9 mil', 's tf', 'start') +
+      K.t(78, 207, 'mes 2', 's', 'end') + K.r(88, 194, 105, 18, 'ff', 3) + K.t(201, 208, '7.5 mil', 's tf', 'start'));
+  };
+
   xpLec('icf-ma-finanzas-1', [
     ['Simple: suma lo mismo',
-      xpMira('fichas', 'Empecemos por la idea: con interés **simple** cada periodo **suma lo mismo**.', { slots: fila('mes 1', 'mes 2', 'mes 3'), fichas: ['206', '212', '218'], alto: 96 }, [
-        ['Se prestan 200 mil al 3 % mensual simple.', {}],
-        ['El interés de un mes son seis mil.', {}, '$0.03 \\cdot 200 = 6$'],
-        ['Al primer mes se deben 206 mil.', { pon: { 0: '206' } }],
-        ['Al segundo se suman otros seis.', { pon: { 1: '212' } }],
-        ['Y al tercero, los mismos seis.', { pon: { 2: '218' } }, '$200 + 3 \\cdot 6 = 218$'],
+      xpMira('dibujo', 'Empecemos por la idea: con interés **simple** cada periodo **suma lo mismo**.', { dib: bloques, v: { a: 0, i: 0, n: 0 }, alto: 212 }, [
+        ['Se prestan 200 mil al 3 % mensual simple.', { a: 1 }],
+        ['El interés de un mes son seis mil.', { i: 1 }, '$0.03 \\cdot 200 = 6$'],
+        ['Al primer mes se deben 206 mil.', { n: 1 }],
+        ['Al segundo se suman otros seis.', { n: 2 }],
+        ['Y al tercero, los mismos seis.', { n: 3 }, '$200 + 3 \\cdot 6 = 218$'],
       ], 'Capital por tasa por tiempo: siempre lo mismo.'),
-      xpHaz('fichas', 'Se prestan 150 mil al 4 % mensual simple. Pon el interés de un mes y el de cinco.', { slots: fila('un mes', 'cinco meses'), fichas: ['6', '30', '4', '20', '180'], meta: ['6', '30'], alto: 96, pista: 'Saca el 4 % de 150 y repítelo.' }, '$0.04 \\cdot 150 = 6$ y $5 \\cdot 6 = 30$.')],
+      xpHaz('fichas', 'Se prestan 150 mil al 6 % mensual simple. Pon el interés de un mes y el de cinco.', { slots: fila('un mes', 'cinco meses'), fichas: ['9', '45', '6', '30', '180'], meta: ['9', '45'], alto: 96, pista: 'Saca el 6 % de 150 y repítelo.' }, '$0.06 \\cdot 150 = 9$ y $5 \\cdot 9 = 45$.')],
     ['Compuesto: multiplica',
       xpMira('dibujo', 'Segunda idea: con interés **compuesto** cada periodo **multiplica** lo que hay.', { dib: cols, v: { n: 0, c: 0, t: '200 mil al 50 %' }, alto: 176 }, [
         ['Hoy hay 200 mil en los dos ahorros.', { n: 0, c: 1 }],
@@ -6764,12 +7588,12 @@ const XLAB = (() => {
       ], 'El interés también gana interés.'),
       xpHaz('fichas', 'Se ponen 1 000 al 10 % anual compuesto. Pon el saldo de los años 1 y 2.', { slots: fila('año 1', 'año 2'), fichas: ['1 100', '1 210', '1 200', '1 010', '1 300'], meta: ['1 100', '1 210'], alto: 96, pista: 'El segundo año se saca el 10 % de lo que ya había.' }, '$1\\,000 \\cdot 1.1 \\cdot 1.1 = 1\\,210$.')],
     ['El mismo periodo',
-      xpMira('hoja', 'Tercera idea: la **tasa** y el **tiempo** deben hablar del mismo periodo.', { paras: [['2 % mensual, por 6 meses'], ['2 % mensual, por 1 año'], ['12 % anual, por 1 mes'], ['2 % · 1']] }, [
-        ['Mes con mes: son seis veces.', { luz: [0], nota: { 0: '12 %' } }],
-        ['Un año son doce meses: doce veces.', { luz: [1], nota: { 1: '24 %' } }],
-        ['Con interés simple, un mes es la doceava parte.', { luz: [2], nota: { 2: '1 %' } }],
-        ['Usar un uno cuando son meses es el error típico.', { luz: [3], tacha: [3] }],
-        ['Primero se cuentan los periodos.', {}],
+      xpMira('dibujo', 'Tercera idea: la **tasa** y el **tiempo** deben hablar del mismo periodo.', { dib: meses, v: { n1: 0, n2: 0, n3: 0, x: 0, c: 0 }, alto: 198 }, [
+        ['Mes con mes: son seis veces.', { n1: 6 }],
+        ['Un año son doce meses: doce veces.', { n2: 12 }],
+        ['Con interés simple, un mes es la doceava parte.', { n3: 1 }],
+        ['Usar un uno cuando son meses es el error típico.', { x: 1 }],
+        ['Primero se cuentan los periodos.', { c: 12 }],
       ], 'Cuenta cuántos periodos de la tasa caben en el tiempo.'),
       xpHaz('hoja', '5 % trimestral simple durante un año. Subraya el total.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['5 %'], ['60 %'], ['20 %']], pista: '¿Cuántos trimestres tiene un año?' }, '$4 \\cdot 5 = 20$ %.')],
     ['Ahora sí, un problema',
@@ -6778,12 +7602,12 @@ const XLAB = (() => {
 
   xpLec('icf-ma-finanzas-2', [
     ['El IVA',
-      xpMira('fichas', 'Empecemos por la idea: con IVA del 19 % se multiplica por 1.19; para **volver** se **divide**.', { slots: fila('sin IVA', 'IVA', 'con IVA'), fichas: ['300', '57', '357'], alto: 96 }, [
-        ['Sin IVA cuesta 300 mil.', { pon: { 0: '300' } }],
-        ['El IVA son 57 mil.', { pon: { 1: '57' } }, '$0.19 \\cdot 300 = 57$'],
-        ['Con IVA se pagan 357 mil.', { pon: { 2: '357' } }, '$300 \\cdot 1.19 = 357$'],
-        ['Para volver, se divide entre 1.19.', {}, '$357 \\div 1.19 = 300$'],
-        ['Quitar el 19 % de 357 no devuelve a 300.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: con IVA del 19 % se multiplica por 1.19; para **volver** se **divide**.', { dib: iva, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 222 }, [
+        ['Sin IVA cuesta 300 mil.', { a: 1 }],
+        ['El IVA son 57 mil.', { b: 1 }, '$0.19 \\cdot 300 = 57$'],
+        ['Con IVA se pagan 357 mil.', { c: 1 }, '$300 \\cdot 1.19 = 357$'],
+        ['Para volver, se divide entre 1.19.', { d: 1 }, '$357 \\div 1.19 = 300$'],
+        ['Quitar el 19 % de 357 no devuelve a 300.', { e: 1 }],
       ], 'Ir: por 1.19. Volver: entre 1.19.'),
       xpHaz('fichas', 'Con un impuesto del 10 % se pagan 550 mil. Pon el precio sin impuesto y el impuesto.', { slots: fila('sin impuesto', 'impuesto'), fichas: ['500', '50', '495', '55', '540'], meta: ['500', '50'], alto: 96, pista: 'Divide entre 1.1.' }, '$550 \\div 1.1 = 500$: el impuesto son 50.')],
     ['Descuento sobre descuento',
@@ -6796,12 +7620,12 @@ const XLAB = (() => {
       ], 'Se multiplican las partes que quedan.'),
       xpHaz('fichas', '10 % de descuento y después otro 10 %. Pon el porcentaje que queda y el descuento total.', { slots: fila('queda', 'descuento'), fichas: ['81', '19', '80', '20', '90'], meta: ['81', '19'], alto: 96, pista: 'Multiplica 0.9 por 0.9.' }, '$0.9 \\cdot 0.9 = 0.81$: descuento del 19 %.')],
     ['La cuota',
-      xpMira('fichas', 'Tercera idea: cada cuota paga **interés** y **abona** a la deuda.', { slots: fila('interés', 'abono', 'queda'), fichas: ['9', '50', '250'], alto: 96 }, [
-        ['Se deben 300 mil al 3 % mensual.', {}],
-        ['El interés del mes son nueve mil.', { pon: { 0: '9' } }, '$0.03 \\cdot 300 = 9$'],
-        ['Además se abonan cincuenta a la deuda.', { pon: { 1: '50' } }, '$9 + 50 = 59$'],
-        ['Solo el abono baja la deuda.', { pon: { 2: '250' } }, '$300 - 50 = 250$'],
-        ['El mes siguiente el interés será menor.', {}, '$0.03 \\cdot 250 = 7.5$'],
+      xpMira('dibujo', 'Tercera idea: cada cuota paga **interés** y **abona** a la deuda.', { dib: cuota, v: { a: 0, b: 0, c: 0, q: 0, e: 0 }, alto: 220 }, [
+        ['Se deben 300 mil al 3 % mensual.', { a: 1 }],
+        ['El interés del mes son nueve mil.', { b: 1 }, '$0.03 \\cdot 300 = 9$'],
+        ['Además se abonan cincuenta a la deuda.', { c: 1 }, '$9 + 50 = 59$'],
+        ['Solo el abono baja la deuda.', { q: 1 }, '$300 - 50 = 250$'],
+        ['El mes siguiente el interés será menor.', { e: 1 }, '$0.03 \\cdot 250 = 7.5$'],
       ], 'Interés de lo que se debe, más lo que se abona.'),
       xpHaz('hoja', 'Se deben 400 mil y se paga una cuota de 60, de los cuales 12 son interés. Subraya lo que queda debiendo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['340 mil'], ['352 mil'], ['388 mil']], pista: 'Separa el interés del abono.' }, 'Se abonan 48: $400 - 48 = 352$.')],
     ['Ahora sí, un problema',
@@ -6825,6 +7649,39 @@ const XLAB = (() => {
       K.t(30 + w / 2, 86, `${Math.round(q)} %`, 'b') + K.t(170, 132, v.t || '', 'ta');
   };
 
+  const lim = x => Math.max(0, Math.min(1, x));
+  // Descuento e IVA en los dos órdenes: las barras recorren cada paso y terminan en el mismo sitio.
+  const orden = (v, K) => {
+    const valor = (t, medio) => (t <= 1 ? 1000 + (medio - 1000) * t : medio + (1071 - medio) * (t - 1));
+    const num = x => (x >= 1000 ? `1 ${String(x - 1000).padStart(3, '0')}` : String(x));
+    const fila2 = (y, rot, t, medio, tono) => {
+      const x = valor(t, medio);
+      return K.f(lim(t * 4), K.t(40, y - 7, rot, 's tm', 'start') + K.r(40, y, 0.2 * x, 22, tono, 3) + K.t(46 + 0.2 * x, y + 17, num(Math.round(x)), 'b', 'start'));
+    };
+    let h = fila2(28, v.a > 1.2 ? 'con IVA: 1 190; después, − 10 %' : 'primero IVA, después descuento', v.a, 1190, 'fa') +
+      fila2(78, v.b > 1.2 ? 'con descuento: 900; después, + 19 %' : 'primero descuento, después IVA', v.b, 900, 'fg');
+    h += K.f(v.k, K.l(254.2, 24, 254.2, 108, 'lo d') + K.t(254, 123, 'iguales', 's to'));
+    h += K.f(v.w, K.t(40, 135, '− 10 % + 19 % = + 9 %: ¡mal!', 's tf', 'start') + K.r(40, 142, 200 + 18 * v.w, 22, 'ff', 3) + K.t(46 + 200 + 18 * v.w, 159, num(Math.round(1000 + 90 * v.w)), 'b tf', 'start'));
+    return h + K.f(v.r, K.t(170, 192, 'sube 19 % y baja 10 %', 'b ta') + K.t(170, 213, 'en total, un 7.1 % más que el precio', 's'));
+  };
+  // Cuánto tarda en duplicarse: recta (simple) contra curva (compuesto), a escala desde ×1.
+  const duplica = (v, K) => {
+    const E = VV.ejes(46, 190, 262, 150, { xmax: 10, ymin: 1, ymax: 2.4, xp: 2, xl: 'años' }), P = (t, y) => [E.px(t), E.py(y)];
+    const s = v.s, c = v.c, comp = t => Math.pow(1.1, t), pts = [];
+    for (let t = 0; t < c; t += 0.25) pts.push(P(t, comp(t)));
+    pts.push(P(c, comp(c)));
+    let h = E.h + K.t(40, E.py(1) + 4, '×1', 's tm', 'end') + K.t(40, E.py(2) + 4, '×2', 's tm', 'end') + K.l(...P(0, 2), ...P(10, 2), 'lm d') + K.t(52, E.py(2) - 7, 'el doble', 's tm', 'start');
+    h += K.f(lim(s * 3), K.l(...P(0, 1), ...P(s, 1 + 0.1 * s), 'la gr') + K.t(E.px(5) + 10, E.py(1.5) + 17, 'simple', 's ta', 'start'));
+    h += K.f(lim(s) * (1 - lim(s - 1)), K.l(...P(1, 1), ...P(1, 1.1), 'lg gr') + K.t(E.px(1) - 2, E.py(1.1) - 9, '+0.1', 's tg', 'end'));
+    h += K.f(lim(s - 9), VV.punto(...P(10, 2), 'fA', 5) + K.t(332, E.py(2) - 15, '10 años', 's ta', 'end'));
+    h += K.f(lim(c), VV.curva(pts, 'lg gr') + K.t(60, 40, 'compuesto: × 1.1 cada año', 's tg', 'start'));
+    if (c > 6.5) {
+      const dos = c >= 7.5;
+      h += VV.punto(...P(c, comp(c)), 'fG', 5) + K.t(E.px(c) - 8, E.py(comp(c)) - 12, dos ? '8 años' : `×${comp(c).toFixed(2)}`, 's tg', 'end');
+    }
+    return h + K.f(v.e, K.l(...P(8, 1.8), ...P(8, comp(8)), 'lf gr') + K.t(252, 173, 'interés sobre interés', 's tf', 'end'));
+  };
+
   xpAmplia('icf-ma-finanzas-1', {
     conecta: 'icf-ma-proporcion-2',
     desde: [
@@ -6841,13 +7698,13 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: ¿cuándo se duplica?',
-        xpMira('fichas', 'Una pregunta típica: cuánto tarda la plata en **duplicarse**, con simple y con compuesto, al 10 % anual.', { slots: fila('simple', 'compuesto'), fichas: ['10 años', '8 años'], alto: 96 }, [
-          ['Al 10 % simple, cada año suma la décima parte del inicio.', {}],
-          ['Para sumar otro capital completo hacen falta diez años.', { pon: { 0: '10 años' } }, '$10 \\cdot 10\\,\\% = 100\\,\\%$'],
-          ['En compuesto, se multiplica por 1.1 año tras año.', {}, '$1.1^7 \\approx 1.95$'],
-          ['En el año ocho ya pasa del doble.', { pon: { 1: '8 años' } }, '$1.1^8 \\approx 2.14$'],
-          ['El compuesto llega antes porque el interés también gana interés.', { marca: [1] }],
-        ], 'El compuesto se duplica antes: el interés gana interés.'),
+        xpMira('dibujo', 'Una pregunta típica: cuánto tarda la plata en **duplicarse**, con simple y con compuesto, al 10 % anual.', { dib: duplica, v: { s: 0, c: 0, e: 0 }, alto: 228 }, [
+        ['Al 10 % simple, cada año suma la décima parte del inicio.', { s: 1 }],
+        ['Para sumar otro capital completo hacen falta diez años.', { s: 10 }, '$10 \\cdot 10\\,\\% = 100\\,\\%$'],
+        ['En compuesto, se multiplica por 1.1 año tras año.', { c: 7 }, '$1.1^7 \\approx 1.95$'],
+        ['En el año ocho ya pasa del doble.', { c: 8 }, '$1.1^8 \\approx 2.14$'],
+        ['El compuesto llega antes porque el interés también gana interés.', { e: 1 }],
+      ], 'El compuesto se duplica antes: el interés gana interés.'),
         xpHaz('fichas', 'Al 15 % anual, pon el primer año en que el capital se duplica con interés simple y con compuesto.', { slots: fila('simple', 'compuesto'), fichas: ['7', '5', '6', '4', '15'], meta: ['7', '5'], alto: 96, pista: 'En simple cuenta cuántos 15 % hacen 100 %; en compuesto multiplica por 1.15 hasta pasar de 2.' }, 'Simple: 7 años (105 %). Compuesto: $1.15^5 \\approx 2.01$.')],
     ],
     examen: ['Así lo pregunta el examen',
@@ -6878,12 +7735,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: descuento e IVA juntos',
-        xpMira('fichas', 'Un televisor de 1 000 mil tiene 10 % de descuento y paga IVA del 19 %. ¿Importa el orden?', { slots: fila('primero IVA', 'primero descuento'), fichas: ['1 071', '1 071'], alto: 96 }, [
-          ['Con el IVA primero son 1 190; con el descuento después, 1 071.', { pon: { 0: '1 071' } }, '$1\\,000 \\cdot 1.19 \\cdot 0.9$'],
-          ['Con el descuento primero son 900; con el IVA después, 1 071.', { pon: { 1: '1 071' } }, '$1\\,000 \\cdot 0.9 \\cdot 1.19$'],
-          ['Da lo mismo: son multiplicaciones y el orden no importa.', { marca: [0, 1] }],
-          ['Trampa: restar 10 y sumar 19 como si fuera un 9 % más.', {}, '$1\\,000 \\cdot 1.09 = 1\\,090$'],
-          ['El cambio real es por 1.071: un 7.1 % más.', {}, '$1.19 \\cdot 0.9 = 1.071$'],
+        xpMira('dibujo', 'Un televisor de 1 000 mil tiene 10 % de descuento y paga IVA del 19 %. ¿Importa el orden?', { dib: orden, v: { a: 0, b: 0, k: 0, w: 0, r: 0 }, alto: 220 }, [
+          ['Con el IVA primero son 1 190; con el descuento después, 1 071.', { a: 2 }, '$1\\,000 \\cdot 1.19 \\cdot 0.9$'],
+          ['Con el descuento primero son 900; con el IVA después, 1 071.', { b: 2 }, '$1\\,000 \\cdot 0.9 \\cdot 1.19$'],
+          ['Da lo mismo: son multiplicaciones y el orden no importa.', { k: 1 }],
+          ['Trampa: restar 10 y sumar 19 como si fuera un 9 % más.', { w: 1 }, '$1\\,000 \\cdot 1.09 = 1\\,090$'],
+          ['El cambio real es por 1.071: un 7.1 % más.', { r: 1 }, '$1.19 \\cdot 0.9 = 1.071$'],
         ], 'Los porcentajes seguidos se multiplican, no se suman.'),
         xpHaz('fichas', 'Unos tenis de 200 mil tienen 25 % de descuento y luego IVA del 19 %. Pon el precio con descuento y el precio final.', { slots: fila('con descuento', 'final'), fichas: ['150', '178.5', '188', '169', '238'], meta: ['150', '178.5'], alto: 96, pista: 'Multiplica por 0.75 y después por 1.19.' }, '$200 \\cdot 0.75 = 150$ y $150 \\cdot 1.19 = 178.5$.')],
     ],
@@ -6913,6 +7770,82 @@ const XLAB = (() => {
   const onda = (v, K) => { const X = x => 24 + x * 24, Y = y => 140 - y * 10; return K.l(24, 140, 320, 140, 'lm') + curva(K, x => 6 + 4 * Math.sin(x * Math.PI / 3), X, Y, 0, 12) + K.f(v.m, K.l(24, Y(6), 320, Y(6), 'lg d') + K.t(330, Y(6) + 4, 6, 's tg')) + K.f(v.a, K.l(X(1.5), Y(6), X(1.5), Y(10), 'lo gr') + K.t(X(1.5) + 8, Y(8) + 4, 4, 's', 'start')) + K.f(v.q, K.l(X(1.5), 24, X(7.5), 24, 'la') + K.t(X(4.5), 18, 'periodo 6', 's ta')) + K.t(170, 162, v.t, 's tm'); };
   // Máquina: entra x, sale y.
   const maq = (v, K) => K.r(120, 40, 100, 60, 'fa', 8) + K.t(170, 76, v.r, 'b') + K.l(40, 70, 112, 70, 'gr') + K.l(228, 70, 300, 70, 'gr') + K.t(70, 60, Math.round(v.x), 'b') + K.f(v.s, K.t(268, 60, Math.round(v.y), 'b')) + K.t(170, 130, v.t, 'ta');
+  const c01 = x => Math.max(0, Math.min(1, x));
+  // y = x² − 7x + 12: un punto baja por la curva hasta donde la altura es cero.
+  const ceros = (v, K) => {
+    const X = x => 40 + (x - 1) * 54, Y = y => 134 - y * 14, f = x => x * x - 7 * x + 12, x = v.x;
+    let h = K.t(170, 20, 'y = x² − 7x + 12', 'b') + K.f(v.f, K.t(170, 44, '= (x − 3)(x − 4)', 'b tg'));
+    h += K.l(24, 134, 316, 134, 'lm') + K.f(v.a, K.l(24, 134, 316, 134, 'lg gr') + K.t(318, 154, 'altura 0', 's tg', 'end'));
+    [1, 2, 3, 4, 5].forEach(i => { h += K.t(X(i), 154, i, (i === 3 && v.p > 0.5) || (i === 4 && v.c > 0.5) ? 'b tg' : 's tm'); });
+    h += curva(K, f, X, Y, 1.2, 5.8) + K.f(v.p, K.c(X(3), 134, 6, 'fF')) + K.f(v.c, K.c(X(4), 134, 6, 'fF'));
+    h += K.l(X(x), 134, X(x), Y(f(x)), 'la gr') + VV.punto(X(x), Y(f(x)), 'fA', 5);
+    h += K.f(c01(v.f * (1 - 2 * v.p)), K.t(170, 188, '3 · 4 = 12   y   3 + 4 = 7', 'ta'));
+    const cero = q => (Math.abs(q) < 0.005 ? 'fg' : 'fc');
+    h += K.f(c01(2 * v.p - 1), VV.chip(62, 182, `x − 3 = ${K.sig(x - 3)}`, cero(x - 3)) + VV.chip(174, 182, `x − 4 = ${K.sig(x - 4)}`, cero(x - 4)) + VV.chip(284, 182, `y = ${K.sig(f(x))}`, cero(f(x))));
+    return h + K.f(v.s, K.t(170, 216, 'x − 3 = 0 cuando x = 3, no −3', 's tf'));
+  };
+  // El signo de x²: la parábola se voltea; después, el ingreso p(40 − p) con sus ceros y su máximo.
+  const abre = (v, K) => {
+    const a = v.a, antes = c01(1 - 2 * v.i), luego = c01(2 * v.i - 1);
+    let h = '';
+    h += K.f(antes, K.t(170, 22, `y = ${K.sig(Math.round(a * 10) / 10)}x²`, 'b') + K.l(34, 118, 306, 118, 'lm') +
+      curva(K, x => a * x * x, x => 170 + x * 40, y => 118 - y * 9, -2, 2, a < 0 ? 'lg gr' : 'la gr') + K.c(170, 118, 6, 'fF') +
+      VV.flecha(58, 118, 58, 118 - a * 30, a < 0 ? 'lg gr' : 'la gr', { fluye: true }) +
+      K.f(Math.abs(a) / 1.5, VV.chip(170, a > 0 ? 144 : 92, a > 0 ? 'mínimo' : 'máximo', a > 0 ? 'fa' : 'fg')));
+    const X = p => 40 + p * 6.5, Y = y => 180 - y * 0.31, I = p => p * (40 - p);
+    let g = K.t(170, 22, 'p(40 − p) = 40p − p²', 'b') + K.l(28, 180, 316, 180, 'lm') + K.t(318, 198, 'p', 's tm', 'end');
+    if (v.q > 0.02) g += curva(K, I, X, Y, 0, 40 * v.q, 'lg gr');
+    g += K.t(X(0), 198, '0', 's tm') + K.f(v.c, K.c(X(0), 180, 6, 'fF') + K.c(X(40), 180, 6, 'fF') + K.t(X(40), 198, '40', 's') +
+      K.l(X(20), Y(400), X(20), 180, 'la d') + K.t(X(20), 198, '20', 's ta') + K.t(170, 216, 'mitad de 0 y 40', 's tm'));
+    g += K.f(v.m, K.l(X(v.p), 180, X(v.p), Y(I(v.p)), 'la gr') + VV.punto(X(v.p), Y(I(v.p)), 'fA', 5) + K.f(c01((v.p - 17) / 3), K.t(170, 41, 'máximo: 400', 's tg')));
+    return h + K.f(luego, g);
+  };
+  // Escalera de potencias: el logaritmo cuenta los saltos.
+  const escalones = (v, K) => {
+    const B = { dos: ['1', '2', '4', '8', '16', '32'], diez: ['1', '10', '…', '1 000', '10 000'], gran: ['1', '10', '…', '…', '…', '10⁵', '10⁶'] }[v.b];
+    const gap = B.length > 6 ? 46 : 56, X = i => 170 + (i - (B.length - 1) / 2) * gap, por = v.b === 'dos' ? '×2' : '×10', fin = Math.round(v.n + v.m);
+    let h = K.t(170, 24, v.r, 'tm');
+    B.forEach((s, i) => { h += K.r(X(i) - 21, 92, 42, 36, i === fin ? 'fg' : i < fin ? 'fa' : 'fc', 8) + K.t(X(i), 115, s, 's'); });
+    for (let k = 0; k < B.length - 1; k++) {
+      const f = c01(v.n + v.m - k), oro = k >= Math.round(v.n);
+      h += K.f(f, `<path class="xl ${oro ? 'lg' : 'la'} gr" d="M${K.n(X(k))} 84 Q${K.n(X(k) + gap / 2)} 52 ${K.n(X(k + 1))} 84"/>` + K.t(X(k) + gap / 2, 56, por, oro ? 's tg' : 's ta'));
+    }
+    return h + K.f(c01(fin), K.t(170, 154, fin === 1 ? '1 salto' : `${fin} saltos`, 's tm')) + K.t(170, 188, v.t, 'b ta');
+  };
+  // Un punto que gira: su altura es el seno.
+  const giro = (v, K) => {
+    const cx = 96, cy = 112, R = 72, q = K.at(cx, cy, R, v.g), s = Math.sin(v.g * Math.PI / 180), y = cy - R * s;
+    let h = K.arc(cx, cy, R, 0, 360, 'lm') + K.l(14, cy, 182, cy, 'lm') + K.l(cx, cy, q[0], q[1], 'la gr') + K.arc(cx, cy, 18, 0, v.g % 360, 'la');
+    h += K.f(v.h, K.l(q[0], cy, q[0], q[1], 'lg gr') + K.l(q[0], q[1], 232, y, 'lg d')) + VV.punto(q[0], q[1], 'fA', 6) + K.t(cx, 210, `${Math.round(v.g)}°`, 'b ta');
+    h += K.l(240, cy - R, 240, cy + R, 'lm') + K.t(256, cy - R + 4, '1', 's tm', 'start') + K.t(256, cy + 4, '0', 's tm', 'start') + K.t(256, cy + R + 4, '−1', 's tm', 'start');
+    h += K.f(v.h, K.r(233, Math.min(cy, y), 14, Math.abs(cy - y), 'fg', 3) + K.t(292, 102, 'seno', 's tm') + K.t(292, 128, K.sig(Math.round(s * 100) / 100 || 0), 'b tg'));
+    return h + K.f(v.r, K.l(190, cy - R, 250, cy - R, 'lf d') + K.l(190, cy + R, 250, cy + R, 'lf d') + K.t(292, 30, 'tope: 1', 's tf') + K.t(292, 206, 'fondo: −1', 's tf'));
+  };
+  // Máquina con límites: lo que puede entrar y lo que puede salir, sobre la recta.
+  const entra = (v, K) => {
+    const X = x => 40 + (x + 3) * 26;
+    let h = K.t(170, 20, v.h, 'ta') + K.r(112, 38, 116, 56, 'fa', 10) + K.t(170, 72, v.r, 'b') + VV.chip(46, 66, v.e, v.m > 0.5 ? 'ff' : 'fc') +
+      VV.flecha(88, 66, 108, 66, 'lm', { fluye: true });
+    h += K.f(v.m, K.l(90, 40, 104, 54, 'lf gr') + K.l(104, 40, 90, 54, 'lf gr'));
+    if (v.s) h += VV.flecha(232, 66, 262, 66, 'la', { fluye: true }) + VV.chip(290, 66, v.s, 'fg');
+    h += K.l(26, 142, 332, 142, 'lm');
+    for (let i = -3; i <= 8; i++) h += K.l(X(i), 138, X(i), 146, 'lm') + K.t(X(i), 166, K.sig(i), 's tm');
+    h += K.f(v.l, K.l(X(v.lo), 142, 332, 142, 'la gr'));
+    h += K.f(v.o, K.c(X(7), 142, 7, 'fop') + `<circle class="xl lf gr" cx="${X(7)}" cy="142" r="7"/>`) + K.f(v.c, K.c(X(v.lo), 142, 7, 'fA'));
+    for (let i = 0; i <= 8; i++) h += K.f(c01(v.d * 9 - i), K.c(X(i), 142, 6, 'fA'));
+    h += K.f(v.z, [0.5, -2].map(x => K.l(X(x) - 6, 120, X(x) + 6, 132, 'lf gr') + K.l(X(x) + 6, 120, X(x) - 6, 132, 'lf gr')).join(''));
+    return h + K.t(170, 198, v.t, 'tg');
+  };
+  // y = 2x − 10 y sus dos cortes.
+  const cortes = (v, K) => {
+    const X = x => 70 + x * 30, Y = y => 70 - y * 10, p = v.p;
+    let h = K.l(30, 70, 316, 70, 'lm') + K.l(70, 10, 70, 194, 'lm') + K.t(320, 62, 'x', 's tm') + K.t(58, 18, 'y', 's tm') + K.t(240, 150, 'y = 2x − 10', 'b ta');
+    h += K.f(v.a, K.l(70, 10, 70, 194, 'lg gr') + K.c(X(0), Y(-10), 6, 'fg') + K.t(82, 178, '(0, −10)', 's tg', 'start'));
+    h += K.f(v.b, K.l(30, 70, 316, 70, 'lf gr'));
+    if (v.l > 0.02) h += K.l(X(0), Y(-10), X(8 * v.l), Y(16 * v.l - 10), 'la gr');
+    h += K.f(v.b, VV.punto(X(p), Y(2 * p - 10), 'fF', 5)) + K.f(c01(p - 4), K.t(212, 58, '(5, 0)', 's tf', 'end'));
+    return h + K.t(170, 216, v.t, 'ta');
+  };
 
   xpLec('icf-ma-curvas-1', [
     ['Simetría',
@@ -6925,21 +7858,21 @@ const XLAB = (() => {
       ], 'El eje está entre dos puntos de igual altura.'),
       xpHaz('fichas', 'Un salto empieza en 1 m y cae en 7 m. Pon el eje y cuánto hay del eje a la caída.', { slots: fila('eje', 'hasta caer'), fichas: ['4', '3', '8', '6', '7'], meta: ['4', '3'], alto: 96, pista: 'Busca la mitad entre 1 y 7.' }, '$\\tfrac{1 + 7}{2} = 4$ y $7 - 4 = 3$.')],
     ['Los ceros',
-      xpMira('hoja', 'Segunda idea: los **ceros** salen de escribirla como **producto**.', { paras: [['y = x² − 7x + 12'], ['= (x − 3)(x − 4)'], ['vale 0 si x = 3'], ['o si x = 4']] }, [
-        ['Se busca dónde la altura es cero.', { luz: [0] }],
-        ['Multiplicados dan doce; sumados, siete.', { luz: [1] }],
-        ['Un producto es cero si un factor es cero.', { luz: [2] }],
-        ['Por eso hay dos cortes.', { luz: [2, 3] }],
-        ['Cuidado con el signo: x menos tres da tres.', {}],
+      xpMira('dibujo', 'Segunda idea: los **ceros** salen de escribirla como **producto**.', { dib: ceros, v: { x: 1.3, a: 0, f: 0, p: 0, c: 0, s: 0 }, alto: 228 }, [
+        ['Se busca dónde la altura es cero.', { a: 1, x: 2 }],
+        ['Multiplicados dan doce; sumados, siete.', { f: 1, x: 2.5 }],
+        ['Un producto es cero si un factor es cero.', { p: 1, x: 3 }],
+        ['Por eso hay dos cortes.', { c: 1, x: 4 }],
+        ['Cuidado con el signo: x menos tres da tres.', { s: 1 }],
       ], 'Producto igual a 0: alguno de los dos es 0.'),
       xpHaz('fichas', 'y = (x − 2)(x + 5). Pon los dos ceros, de menor a mayor.', { slots: fila('menor', 'mayor'), fichas: ['−5', '2', '−2', '5', '0'], meta: ['−5', '2'], alto: 96, pista: 'Mira qué x hace 0 cada paréntesis.' }, '$x + 5 = 0$ da $-5$; $x - 2 = 0$ da 2.')],
     ['Máximo o mínimo',
-      xpMira('hoja', 'Tercera idea: el **signo** de x² dice hacia dónde **abre**.', { paras: [['y = 2x² …'], ['y = −2x² …'], ['ingreso = p(40 − p)'], ['máximo en p = 20']] }, [
-        ['Positivo: abre hacia arriba, hay mínimo.', { luz: [0], nota: { 0: 'mínimo' } }],
-        ['Negativo: abre hacia abajo, hay máximo.', { luz: [1], nota: { 1: 'máximo' } }],
-        ['Aquí, al multiplicar, queda menos p al cuadrado.', { luz: [2] }],
-        ['Sus ceros son cero y cuarenta.', { luz: [2, 3] }, '$\\tfrac{0 + 40}{2} = 20$'],
-        ['El máximo se halla reemplazando.', { luz: [3] }, '$20 \\cdot 20 = 400$'],
+      xpMira('dibujo', 'Tercera idea: el **signo** de x² dice hacia dónde **abre**.', { dib: abre, v: { a: 0.2, i: 0, q: 0, c: 0, m: 0, p: 0 }, alto: 224 }, [
+        ['Positivo: abre hacia arriba, hay mínimo.', { a: 2 }],
+        ['Negativo: abre hacia abajo, hay máximo.', { a: -2 }],
+        ['Aquí, al multiplicar, queda menos p al cuadrado.', { i: 1, q: 1 }],
+        ['Sus ceros son cero y cuarenta.', { c: 1 }, '$\\tfrac{0 + 40}{2} = 20$'],
+        ['El máximo se halla reemplazando.', { m: 1, p: 20 }, '$20 \\cdot 20 = 400$'],
       ], 'Ceros, mitad y reemplazo.'),
       xpHaz('hoja', 'Subraya la que tiene **máximo**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['y = x² − 9'], ['y = 9 − x²'], ['y = (x + 9)²']], pista: 'Busca el x² negativo.' }, 'Con $-x^2$ abre hacia abajo.')],
     ['Ahora sí, un problema',
@@ -6966,12 +7899,12 @@ const XLAB = (() => {
       ], 'Perder 20 % es quedar con 0.8.'),
       xpHaz('fichas', 'Cada año se pierde el 25 %. Pon por cuánto se multiplica y lo que queda de 80 en un año.', { slots: fila('por', 'queda'), fichas: ['0.75', '60', '0.25', '20', '55'], meta: ['0.75', '60'], alto: 96, pista: 'Piensa en la parte que queda.' }, '$80 \\cdot 0.75 = 60$.')],
     ['El logaritmo',
-      xpMira('hoja', 'Tercera idea: el **logaritmo** pregunta por el **exponente**.', { paras: [['2³ = 8 → log₂ 8 = 3'], ['10⁴ = 10 000 → log₁₀ 10 000 = 4'], ['log₂ 8 + log₂ 4 = 3 + 2'], ['8 · 4 = 32 = 2⁵']] }, [
-        ['A qué exponente se eleva dos para dar ocho.', { luz: [0] }],
-        ['En base diez cuenta los ceros.', { luz: [1] }],
-        ['Al multiplicar, los exponentes se suman.', { luz: [2] }],
-        ['Es la misma cuenta, vista de otro modo.', { luz: [3] }],
-        ['Por eso sirve para números enormes.', {}],
+      xpMira('dibujo', 'Tercera idea: el **logaritmo** pregunta por el **exponente**.', { dib: escalones, v: { n: 0, m: 0, b: 'dos', r: 'base 2: cada salto multiplica', t: '' }, alto: 204 }, [
+        ['A qué exponente se eleva dos para dar ocho.', { n: 3, t: 'log₂ 8 = 3' }],
+        ['En base diez cuenta los ceros.', { n: 4, b: 'diez', r: 'base 10: cada salto multiplica', t: 'log₁₀ 10 000 = 4' }],
+        ['Al multiplicar, los exponentes se suman.', { n: 3, m: 2, b: 'dos', r: 'base 2: cada salto multiplica', t: '3 + 2 = 5' }],
+        ['Es la misma cuenta, vista de otro modo.', { t: '8 · 4 = 32 = 2⁵' }],
+        ['Por eso sirve para números enormes.', { n: 6, m: 0, b: 'gran', r: 'base 10: cada salto multiplica', t: 'log₁₀ 1 000 000 = 6' }],
       ], 'El logaritmo es el exponente que falta.'),
       xpHaz('fichas', 'Pon log₂ 64 y log₁₀ 100.', { slots: fila('log₂ 64', 'log₁₀ 100'), fichas: ['6', '2', '32', '10', '8'], meta: ['6', '2'], alto: 96, pista: 'Pregunta por el exponente.' }, '$2^6 = 64$ y $10^2 = 100$.')],
     ['Ahora sí, un problema',
@@ -6998,12 +7931,12 @@ const XLAB = (() => {
       ], 'Centro más y menos amplitud.'),
       xpHaz('fichas', 'Una onda va de 5 a 25. Pon la línea media y la amplitud.', { slots: fila('media', 'amplitud'), fichas: ['15', '10', '20', '30', '5'], meta: ['15', '10'], alto: 96, pista: 'Busca el centro primero.' }, '$\\tfrac{5 + 25}{2} = 15$ y $25 - 15 = 10$.')],
     ['El seno',
-      xpMira('hoja', 'Tercera idea: el **seno** es la **altura** de un punto que gira: de **−1 a 1**.', { paras: [['0°: altura 0'], ['30°: la mitad, 0.5'], ['90°: lo más alto, 1'], ['270°: lo más bajo, −1']] }, [
-        ['Empieza a la derecha, sin altura.', { luz: [0] }],
-        ['A los treinta grados sube la mitad.', { luz: [1] }],
-        ['En lo más alto vale uno.', { luz: [2] }],
-        ['Abajo vale menos uno.', { luz: [3] }],
-        ['Nunca pasa de ahí.', {}],
+      xpMira('dibujo', 'Tercera idea: el **seno** es la **altura** de un punto que gira: de **−1 a 1**.', { dib: giro, v: { g: 0, h: 0, r: 0 }, alto: 220 }, [
+        ['Empieza a la derecha, sin altura.', { h: 1 }],
+        ['A los treinta grados sube la mitad.', { g: 30 }],
+        ['En lo más alto vale uno.', { g: 90 }],
+        ['Abajo vale menos uno.', { g: 270 }],
+        ['Nunca pasa de ahí.', { g: 450, r: 1 }],
       ], 'El seno va de −1 a 1.'),
       xpHaz('hoja', 'Subraya el valor que el seno **no** puede tener.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['0.3'], ['−1'], ['1.2']], pista: 'Va de −1 a 1.' }, '1.2 se sale.')],
     ['Ahora sí, un problema',
@@ -7021,21 +7954,21 @@ const XLAB = (() => {
       ], 'Una entrada, una salida.'),
       xpHaz('hoja', 'Subraya la que **no** es función.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['(1, 5), (2, 5)'], ['(3, 1), (3, 2)'], ['(0, 0), (4, 8)']], pista: 'Busca una entrada repetida.' }, 'El 3 tiene dos salidas.')],
     ['Dominio y rango',
-      xpMira('hoja', 'Segunda idea: **dominio**, lo que puede entrar; **rango**, lo que puede salir.', { paras: [['1 ÷ (x − 7): no entra 7'], ['√(x − 1): entra desde 1'], ['x²: sale desde 0'], ['boletas: 0, 1, 2…']] }, [
-        ['No se puede dividir entre cero.', { luz: [0], nota: { 0: 'dominio' } }],
-        ['Ni sacar raíz cuadrada de un negativo.', { luz: [1], nota: { 1: 'dominio' } }],
-        ['Un cuadrado nunca es negativo.', { luz: [2], nota: { 2: 'rango' } }],
-        ['El contexto también pone límites.', { luz: [3] }],
-        ['No hay media boleta ni menos dos.', {}],
+      xpMira('dibujo', 'Segunda idea: **dominio**, lo que puede entrar; **rango**, lo que puede salir.', { dib: entra, v: { h: 'dominio: lo que puede entrar', r: '1 ÷ (x − 7)', e: 'x = 5', s: '', m: 0, lo: -3, l: 0, o: 0, c: 0, d: 0, z: 0, t: '' }, alto: 208 }, [
+        ['No se puede dividir entre cero.', { e: 'x = 7', m: 1, l: 1, o: 1, t: 'x = 7 no entra' }],
+        ['Ni sacar raíz cuadrada de un negativo.', { r: '√(x − 1)', e: 'x = 0', lo: 1, o: 0, c: 1, t: 'entran desde 1' }],
+        ['Un cuadrado nunca es negativo.', { h: 'rango: lo que puede salir', r: 'x²', e: 'x = −1', s: '1', m: 0, lo: 0, t: 'salen desde 0' }],
+        ['El contexto también pone límites.', { h: 'el contexto pone límites', r: 'boletas', e: '0, 1, 2…', s: '', l: 0, c: 0, d: 1, t: 'solo 0, 1, 2, 3…' }],
+        ['No hay media boleta ni menos dos.', { z: 1, t: 'ni media boleta ni −2' }],
       ], 'Entra: dominio. Sale: rango.'),
       xpHaz('hoja', 'Subraya el valor que **no** puede entrar en 8 ÷ (x + 2).', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['−2'], ['0'], ['2']], pista: 'Busca cuál hace 0 el denominador.' }, '$-2 + 2 = 0$.')],
     ['Cortes',
-      xpMira('fichas', 'Tercera idea: sobre un eje, la **otra** coordenada es **0**.', { slots: fila('eje y', 'eje x'), fichas: ['−10', '5'], alto: 96 }, [
-        ['Tomemos y igual a dos x menos diez.', {}],
-        ['En el eje y, la x es cero.', { pon: { 0: '−10' } }, '$2 \\cdot 0 - 10 = -10$'],
-        ['En el eje x, la y es cero.', {}, '$0 = 2x - 10$'],
-        ['Se despeja: x es cinco.', { pon: { 1: '5' } }],
-        ['Son dos cuentas distintas, una por eje.', {}],
+      xpMira('dibujo', 'Tercera idea: sobre un eje, la **otra** coordenada es **0**.', { dib: cortes, v: { l: 0, a: 0, b: 0, p: 0, t: '' }, alto: 226 }, [
+        ['Tomemos y igual a dos x menos diez.', { l: 1 }],
+        ['En el eje y, la x es cero.', { a: 1, t: 'eje y: x = 0' }, '$2 \\cdot 0 - 10 = -10$'],
+        ['En el eje x, la y es cero.', { b: 1, p: 2.5, t: 'eje x: y = 0' }, '$0 = 2x - 10$'],
+        ['Se despeja: x es cinco.', { p: 5 }],
+        ['Son dos cuentas distintas, una por eje.', { t: 'x = 0 da un corte; y = 0, el otro' }],
       ], 'Eje y: x = 0. Eje x: y = 0.'),
       xpHaz('fichas', 'y = 3x + 12. Pon el corte con el eje y y con el eje x.', { slots: fila('eje y', 'eje x'), fichas: ['12', '−4', '4', '3', '−12'], meta: ['12', '−4'], alto: 96, pista: 'Cambia por 0 la x y después la y.' }, 'Con $x = 0$, 12; con $y = 0$, $-4$.')],
     ['Ahora sí, un problema',
@@ -7101,6 +8034,38 @@ const XLAB = (() => {
       K.f(v.c, K.c(X(20), Y(0), 6, 'fF') + K.t(X(20), 178, '20 min', 's tm')) +
       K.f(v.d, K.l(X(0), 188, X(20), 188, 'lo gr') + K.t(X(10), 204, 'dominio: 0 a 20 min', 's') + K.l(42, Y(0), 42, Y(500), 'lg gr') + K.t(150, 40, 'rango: 0 a 500 L', 's tg'));
   };
+  // Una bacteria que se parte en dos cada hora: cada hija sale del lugar de su madre.
+  const bacterias = (v, K) => {
+    const X = (L, i) => 76 + (i + 0.5) * 232 / 2 ** L, Y = L => 28 + L * 48;
+    let h = '';
+    for (let L = 0; L <= 3; L++) {
+      const f = L ? Math.max(0, Math.min(1, v.h - L + 1)) : 1;
+      if (f <= 0.01) continue;
+      let g = K.t(14, Y(L) + 4, `hora ${L}`, 's tm', 'start') + K.t(326, Y(L) + 5, 2 ** L, 'b ta', 'end');
+      for (let i = 0; i < 2 ** L; i++) {
+        const mx = L ? X(L - 1, Math.floor(i / 2)) : X(0, 0), my = L ? Y(L - 1) : Y(0), x = K.lerp(mx, X(L, i), f), y = K.lerp(my, Y(L), f);
+        if (L) g += K.l(mx, my + 12, x, y - 12, 'lm');
+        g += `<g class="xv-flota" style="--xd:${K.n(-((i * 7 + L) % 9) / 3)}s">${K.c(x, y, 11, L % 2 ? 'fg' : 'fa')}${K.c(x - 3, y - 2, 2.5, 'fk')}</g>`;
+      }
+      h += K.f(f, g);
+    }
+    return h + K.f(v.f, K.t(176, 218, 'y = 2', 'b ta', 'end') + K.t(179, 208, 't', 'tg', 'start'));
+  };
+  // Dos tablas en barras: sumar lo mismo frente a multiplicar por lo mismo; z aleja la vista hasta el paso 10.
+  const crecen = (v, K) => {
+    const esc = K.lerp(3.4, 0.066, v.z), base = 150;
+    let h = K.t(86, 18, v.a > 0.5 ? 'A: lineal' : 'tabla A', 'ta') + K.t(244, 18, v.b > 0.5 ? 'B: exponencial' : 'tabla B', 'tg');
+    [[[3, 6, 9, 12, 30], 12, 'fa', v.a, '+3', 's ta'], [[3, 6, 12, 24, 1536], 182, 'fg', v.b, '×2', 's tg']].forEach(([d, x0, tono, ver, op, cls]) => {
+      h += K.l(x0 - 4, base, x0 + 142, base, 'lm');
+      d.forEach((q, i) => {
+        const f = i < 4 ? Math.max(0, Math.min(1, v.n - i)) : v.z, x = x0 + i * 29, alto = Math.min(q * esc * f, 102);
+        h += K.f(f, K.r(x, base - alto, 22, alto, tono, Math.min(3, alto / 2)) + K.t(x + 11, base - alto - 6, q > 999 ? '1 536' : q, 's'));
+        if (i < 3) h += K.f(ver * Math.max(0, Math.min(1, v.n - i - 1)), K.t(x + 25.5, 170, op, cls));
+      });
+      h += K.f(v.z, K.t(x0 + 127, 188, 'paso 10', 's tm'));
+    });
+    return h + K.t(170, 210, v.t, 'ta');
+  };
 
   xpAmplia('icf-ma-curvas-1', {
     conecta: 'icf-ma-lineal-1',
@@ -7143,23 +8108,23 @@ const XLAB = (() => {
     conecta: 'icf-ma-finanzas-1',
     desde: [
       ['Desde cero: qué es una potencia',
-        xpMira('fichas', 'Una **potencia** es una multiplicación repetida: la **base** se multiplica tantas veces como dice el **exponente**.', { slots: fila('hora 1', 'hora 2', 'hora 3'), fichas: ['2', '4', '8'], alto: 96 }, [
+        xpMira('dibujo', 'Una **potencia** es una multiplicación repetida: la **base** se multiplica tantas veces como dice el **exponente**.', { dib: bacterias, v: { h: 0, f: 0 }, alto: 228 }, [
           ['En «Interés simple y compuesto» viste que el compuesto multiplica cada año.', {}],
-          ['Una bacteria se parte en dos cada hora: a la hora uno hay dos.', { pon: { 0: '2' } }],
-          ['A la hora dos, cada una se parte otra vez: cuatro.', { pon: { 1: '4' } }, '$2 \\cdot 2 = 4$'],
-          ['A la hora tres hay ocho: dos multiplicado tres veces.', { pon: { 2: '8' } }, '$2^3 = 2 \\cdot 2 \\cdot 2 = 8$'],
-          ['La base es el dos; el exponente, las horas. Se escribe y = 2 a la t.', {}, '$y = 2^t$'],
+          ['Una bacteria se parte en dos cada hora: a la hora uno hay dos.', { h: 1 }],
+          ['A la hora dos, cada una se parte otra vez: cuatro.', { h: 2 }, '$2 \\cdot 2 = 4$'],
+          ['A la hora tres hay ocho: dos multiplicado tres veces.', { h: 3 }, '$2^3 = 2 \\cdot 2 \\cdot 2 = 8$'],
+          ['La base es el dos; el exponente, las horas. Se escribe y = 2 a la t.', { f: 1 }, '$y = 2^t$'],
         ], 'Base: lo que se multiplica. Exponente: cuántas veces.'),
         xpHaz('fichas', 'Pon el valor de $5^3$ y el de $2^6$.', { slots: fila('5³', '2⁶'), fichas: ['125', '64', '15', '12', '32'], meta: ['125', '64'], alto: 96, pista: 'Multiplica la base por sí misma tantas veces como diga el exponente.' }, '$5 \\cdot 5 \\cdot 5 = 125$ y $2^6 = 64$.')],
     ],
     despues: [
       ['Más difícil: ¿lineal o exponencial?',
-        xpMira('hoja', 'Al comienzo una tabla lineal y una exponencial se parecen. Para distinguirlas, **resta** o **divide** datos seguidos.', { paras: [['Tabla A: 3, 6, 9, 12'], ['Tabla B: 3, 6, 12, 24'], ['A: suma 3 cada vez'], ['B: multiplica por 2 cada vez']] }, [
-          ['Las dos empiezan en tres y siguen en seis.', { luz: [0, 1] }],
-          ['En A las diferencias son siempre tres: es lineal.', { luz: [2], nota: { 0: 'lineal' } }],
-          ['En B cada dato entre el anterior da siempre dos: es exponencial.', { luz: [3], nota: { 1: 'exponencial' } }],
-          ['En el paso diez, A va en 30 y B ya pasa de 1 500.', {}, '$3 \\cdot 2^9 = 1\\,536$'],
-          ['Diferencia constante: lineal. Cociente constante: exponencial.', {}],
+        xpMira('dibujo', 'Al comienzo una tabla lineal y una exponencial se parecen. Para distinguirlas, **resta** o **divide** datos seguidos.', { dib: crecen, v: { n: 0, a: 0, b: 0, z: 0, t: '' }, alto: 218 }, [
+          ['Las dos empiezan en tres y siguen en seis.', { n: 2 }],
+          ['En A las diferencias son siempre tres: es lineal.', { n: 4, a: 1 }],
+          ['En B cada dato entre el anterior da siempre dos: es exponencial.', { b: 1 }],
+          ['En el paso diez, A va en 30 y B ya pasa de 1 500.', { z: 1 }, '$3 \\cdot 2^9 = 1\\,536$'],
+          ['Diferencia constante: lineal. Cociente constante: exponencial.', { t: 'resta o divide datos seguidos' }],
         ], 'Resta: si da igual, es lineal. Divide: si da igual, es exponencial.'),
         xpHaz('hoja', 'Subraya la tabla que crece de forma **exponencial**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['5, 10, 15, 20'], ['5, 15, 45, 135'], ['5, 8, 11, 14']], pista: 'Divide cada número entre el anterior.' }, 'Cada dato es el anterior por 3.')],
     ],
@@ -7265,6 +8230,54 @@ const XLAB = (() => {
   const CE = [['1', 1, 1], ['2', 2, 1], ['3', 3, 1], ['4', 4, 1], ['5', 2, 0], ['6', 2, 2]], molde = (v, K) => CE.map(([t, c, f], i) => { const par = [0, 2].includes(i) ? v.a : [1, 3].includes(i) ? v.b : v.c; return K.r(40 + c * 46, 14 + f * 46, 44, 44, par > 0.5 ? (i < 2 || i === 4 || i > 0 ? ['fa', 'fg', 'fa', 'fg', 'ff', 'ff'][i] : 'fc') : 'fc', 3) + K.t(62 + c * 46, 42 + f * 46, t, 'b'); }).join('') + K.t(170, 176, v.t, 'ta');
   // Plano polar: giro g y pasos r.
   const polar = (v, K) => { const q = K.at(150, 100, v.r * 24, v.g); return [1, 2, 3].map(i => K.arc(150, 100, i * 24, 0, 360, 'lr')).join('') + K.l(70, 100, 260, 100, 'lm') + K.l(150, 20, 150, 180, 'lm') + K.arc(150, 100, 18, 0, Math.max(0.3, v.g), 'lo gr') + K.l(150, 100, ...q, 'la gr') + K.c(...q, 6, 'fF') + K.t(170, 202, v.t, 'ta'); };
+  // Cuatro cuerpos y sus moldes: las piezas se abren desde la base.
+  const desarrollos = (v, K) => {
+    const fin = v.ok > 0.5, rot = (x, y, s, f) => K.t(x, y, s, f > 0.5 ? (fin ? 's tg' : 's ta') : 's tm');
+    let h = rot(85, 112, fin ? 'prisma: 5 caras' : v.a > 0.5 ? 'prisma: 3 rectángulos' : 'prisma', v.a) +
+      rot(255, 112, fin ? 'pirámide: 5 caras' : v.b > 0.5 ? 'pirámide: 4 triángulos' : 'pirámide', v.b) +
+      rot(85, 232, fin ? 'cilindro: 3 piezas' : v.c > 0.5 ? 'cilindro: 2 círculos' : 'cilindro', v.c) +
+      rot(255, 232, fin ? 'cono: 2 piezas' : v.d > 0.5 ? 'cono: 1 sector' : 'cono', v.d);
+    const a = v.a, w = 30 * a;
+    h += K.f(a, K.r(70 - w, 34, 30, 36, 'fa', 2) + K.r(70 + w, 34, 30, 36, 'fa', 2) + K.r(70, 34, 30, 36, 'fa', 2) +
+      K.p([[70, 34], [100, 34], [85, 34 - 26 * a]], 'fg') + K.p([[70, 70], [100, 70], [85, 70 + 26 * a]], 'fg'));
+    const b = 26 * v.b;
+    h += K.f(v.b, K.p([[237, 36], [273, 36], [255, 36 - b]], 'fa') + K.p([[237, 72], [273, 72], [255, 72 + b]], 'fa') +
+      K.p([[237, 36], [237, 72], [237 - b, 54]], 'fa') + K.p([[273, 36], [273, 72], [273 + b, 54]], 'fa') + K.r(237, 36, 36, 36, 'fg', 0));
+    const c = v.c;
+    h += K.f(c, K.c(85, 163 - 26 * c, 13, 'fg') + K.c(85, 171 + 26 * c, 13, 'fg') + K.r(44, 150, 82, 34, 'fa', 2));
+    const d = v.d;
+    h += K.f(d, K.sec(255, 130, 54, 270 - 60 * d, 270 + 60 * d, 'fa') + K.c(255, 166 + 36 * d, 18, 'fg'));
+    return h;
+  };
+  // Dos puntos: se resta para hallar los lados y se promedia para el medio.
+  const restas = (v, K) => {
+    const X = x => 36 + x * 22, Y = y => 220 - y * 18;
+    let h = '';
+    for (let i = 1; i <= 9; i++) h += K.l(X(i), Y(0), X(i), Y(11), 'ls');
+    for (let j = 1; j <= 11; j++) h += K.l(X(0), Y(j), X(9), Y(j), 'ls');
+    h += K.l(X(0), Y(0), X(9) + 6, Y(0), 'lm') + K.l(X(0), Y(0), X(0), Y(11) - 6, 'lm');
+    const c = v.c;
+    h += K.f(c, K.l(X(1), Y(2), X(1 + 6 * c), Y(2), 'la gr') + K.l(X(7), Y(2), X(7), Y(2 + 8 * c), 'lg gr') + K.t(X(4), Y(2) + 17, '6', 'b ta') + K.t(X(7) + 8, Y(5), '8', 'b tg', 'start'));
+    h += K.f(v.h, K.l(X(1), Y(2), X(1 + 6 * v.h), Y(2 + 8 * v.h), 'lf gr') + K.t(X(4) - 12, Y(6) - 8, '10', 'b tf', 'end'));
+    h += K.f(v.p, VV.punto(X(1), Y(2), 'fA', 5) + VV.punto(X(7), Y(10), 'fA', 5) + K.t(X(1) - 4, Y(2) + 17, '(1, 2)', 's', 'start') + K.t(X(7), Y(10) - 12, '(7, 10)', 's'));
+    h += K.f(v.m, K.c(X(1 + 3 * v.m), Y(2 + 4 * v.m), 7, 'fG') + K.t(X(4) + 11, Y(6) + 15, '(4, 6)', 's tg', 'start'));
+    return h + K.f(v.r, K.t(292, 70, 'restar', 's tm') + K.t(292, 92, '6 y 8', 'b ta') + K.t(292, 140, 'promediar', 's tm') + K.t(292, 162, '(4, 6)', 'b tg'));
+  };
+  // Una sala en perspectiva: derecha, fondo y altura hasta el bombillo.
+  const sala = (v, K) => {
+    const I = (x, y, z) => K.iso([146, 200], 20, x, y, z), L = (a, b, cls) => K.l(a[0], a[1], b[0], b[1], cls), p = I(v.x, v.y, v.z);
+    let h = K.p([I(0, 0, 0), I(5, 0, 0), I(5, 4, 0), I(0, 4, 0)], 'fc');
+    [[5, 0], [5, 4], [0, 4]].forEach(([x, y]) => { h += L(I(x, y, 0), I(x, y, 6), 'ls'); });
+    h += L(I(0, 0, 6), I(5, 0, 6), 'ls') + L(I(5, 0, 6), I(5, 4, 6), 'ls') + L(I(5, 4, 6), I(0, 4, 6), 'ls') + L(I(0, 4, 6), I(0, 0, 6), 'ls');
+    h += L(I(0, 0, 0), I(5.5, 0, 0), 'lm') + L(I(0, 0, 0), I(0, 4.6, 0), 'lm') + L(I(0, 0, 0), I(0, 0, 6), 'lm') +
+      K.t(I(5.5, 0, 0)[0] + 8, I(5.5, 0, 0)[1] + 4, 'x', 's tm') + K.t(I(0, 4.6, 0)[0] - 8, I(0, 4.6, 0)[1] + 4, 'y', 's tm') + K.t(I(0, 0, 6)[0] - 10, I(0, 0, 6)[1] + 4, 'z', 's tm');
+    if (v.x > 0.05) h += L(I(0, 0, 0), I(v.x, 0, 0), 'la gr') + K.f(v.x / 4, K.t(I(2, 0, 0)[0] + 10, I(2, 0, 0)[1] + 18, Math.round(v.x), 'b ta'));
+    if (v.y > 0.05) h += L(I(v.x, 0, 0), I(v.x, v.y, 0), 'lg gr') + K.f(v.y / 2, K.t(I(4, 1, 0)[0] + 14, I(4, 1, 0)[1] - 3, Math.round(v.y), 'b tg'));
+    if (v.z > 0.05) h += L(I(v.x, v.y, 0), p, 'lf gr') + K.f(v.z / 5, K.t(I(4, 2, 2.5)[0] + 10, I(4, 2, 2.5)[1] + 4, Math.round(v.z), 'b tf', 'start'));
+    h += K.f(v.d, L(I(0, 0, 0), I(4 * v.d, 2 * v.d, 5 * v.d), 'd') + K.t(I(2, 1, 2.5)[0] - 8, I(2, 1, 2.5)[1] - 2, '≈ 6.7', 's', 'end'));
+    h += K.f(v.b, `<g class="xv-flota">${VV.punto(p[0], p[1], 'fG', 7)}</g>`);
+    return h + K.t(292, 100, '(x, y, z)', 's tm') + K.t(292, 124, `(${Math.round(v.x)}, ${Math.round(v.y)}, ${Math.round(v.z)})`, 'b ta');
+  };
 
   xpLec('icf-ma-espacio-1', [
     ['Trasladar y reflejar',
@@ -7318,12 +8331,12 @@ const XLAB = (() => {
       ], 'En fila, salta una.'),
       xpHaz('hoja', 'En una tira M-N-O-P de un cubo, subraya la opuesta de **N**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['M'], ['O'], ['P']], pista: 'Salta una cara.' }, 'N, se salta O, y sigue P.')],
     ['Otros cuerpos',
-      xpMira('hoja', 'Tercera idea: cada cuerpo tiene su **molde**.', { paras: [['Prisma: dos bases y rectángulos'], ['Pirámide: una base y triángulos'], ['Cilindro: dos círculos y un rectángulo'], ['Cono: un círculo y un sector']] }, [
-        ['Un rectángulo por cada lado de la base.', { luz: [0] }],
-        ['Un triángulo por cada lado de la base.', { luz: [1] }],
-        ['El rectángulo da la vuelta al círculo.', { luz: [2] }],
-        ['El sector se cierra en punta.', { luz: [3] }],
-        ['Al doblarlo no debe sobrar ni faltar cara.', {}],
+      xpMira('dibujo', 'Tercera idea: cada cuerpo tiene su **molde**.', { dib: desarrollos, v: { a: 0, b: 0, c: 0, d: 0, ok: 0 }, alto: 240 }, [
+        ['Un rectángulo por cada lado de la base.', { a: 1 }],
+        ['Un triángulo por cada lado de la base.', { b: 1 }],
+        ['El rectángulo da la vuelta al círculo.', { c: 1 }],
+        ['El sector se cierra en punta.', { d: 1 }],
+        ['Al doblarlo no debe sobrar ni faltar cara.', { ok: 1 }],
       ], 'Cuenta bases y caras.'),
       xpHaz('fichas', 'Prisma de base hexagonal. Pon cuántos hexágonos y cuántos rectángulos lleva su molde.', { slots: fila('hexágonos', 'rectángulos'), fichas: ['2', '6', '1', '8', '4'], meta: ['2', '6'], alto: 96, pista: 'Dos bases y una cara por lado.' }, 'Dos bases y seis caras.')],
     ['Ahora sí, un problema',
@@ -7332,12 +8345,12 @@ const XLAB = (() => {
 
   xpLec('icf-ma-espacio-3', [
     ['Cartesianas',
-      xpMira('hoja', 'Empecemos por la idea: con **restas** se hallan lados y con **promedios**, el medio.', { paras: [['A (1, 2) y B (7, 10)'], ['lado 6 y alto 8'], ['distancia 10'], ['medio (4, 6)']] }, [
-        ['Dos puntos en el plano.', { luz: [0] }],
-        ['Se restan las x y se restan las y.', { luz: [1] }, '$7 - 1 = 6, \\; 10 - 2 = 8$'],
-        ['Con Pitágoras sale la distancia.', { luz: [2] }, '$\\sqrt{36 + 64} = 10$'],
-        ['Con promedios, el punto medio.', { luz: [3] }, '$\\tfrac{1 + 7}{2} = 4$'],
-        ['Restar para medir, promediar para el medio.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: con **restas** se hallan lados y con **promedios**, el medio.', { dib: restas, v: { p: 0, c: 0, h: 0, m: 0, r: 0 }, alto: 238 }, [
+        ['Dos puntos en el plano.', { p: 1 }],
+        ['Se restan las x y se restan las y.', { c: 1 }, '$7 - 1 = 6, \\; 10 - 2 = 8$'],
+        ['Con Pitágoras sale la distancia.', { h: 1 }, '$\\sqrt{36 + 64} = 10$'],
+        ['Con promedios, el punto medio.', { m: 1 }, '$\\tfrac{1 + 7}{2} = 4$'],
+        ['Restar para medir, promediar para el medio.', { r: 1 }],
       ], 'Restar para medir; promediar para el medio.'),
       xpHaz('fichas', 'De (2, 1) a (5, 5). Pon la distancia y la x del punto medio.', { slots: fila('distancia', 'x del medio'), fichas: ['5', '3.5', '7', '3', '4'], meta: ['5', '3.5'], alto: 96, pista: 'Los lados miden 3 y 4.' }, '$\\sqrt{9 + 16} = 5$ y $\\tfrac{2 + 5}{2} = 3.5$.')],
     ['Polares',
@@ -7350,12 +8363,12 @@ const XLAB = (() => {
       ], 'Giro desde la derecha y pasos.'),
       xpHaz('hoja', 'Subraya el punto polar de (0, 7).', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['7 pasos a 0°'], ['7 pasos a 90°'], ['90 pasos a 7°']], pista: '¿Hacia dónde está?' }, 'Está arriba: un cuarto de vuelta.')],
     ['En el espacio',
-      xpMira('fichas', 'Tercera idea: en **3D** se agrega la **altura**, z.', { slots: fila('x', 'y', 'z'), fichas: ['4', '2', '5'], alto: 96 }, [
-        ['Un bombillo está en una sala.', {}],
-        ['Cuatro metros hacia la derecha.', { pon: { 0: '4' } }],
-        ['Dos metros hacia el fondo.', { pon: { 1: '2' } }],
-        ['Y cinco de altura.', { pon: { 2: '5' } }, '$(4, 2, 5)$'],
-        ['La distancia suma tres cuadrados.', {}, '$\\sqrt{16 + 4 + 25}$'],
+      xpMira('dibujo', 'Tercera idea: en **3D** se agrega la **altura**, z.', { dib: sala, v: { b: 0, x: 0, y: 0, z: 0, d: 0 }, alto: 218 }, [
+        ['Un bombillo está en una sala.', { b: 1 }],
+        ['Cuatro metros hacia la derecha.', { x: 4 }],
+        ['Dos metros hacia el fondo.', { y: 2 }],
+        ['Y cinco de altura.', { z: 5 }, '$(4, 2, 5)$'],
+        ['La distancia suma tres cuadrados.', { d: 1 }, '$\\sqrt{16 + 4 + 25}$'],
       ], 'Derecha, fondo y altura.'),
       xpHaz('fichas', 'De (0, 0, 0) a (2, 6, 9). Pon la suma de los cuadrados y la distancia.', { slots: fila('suma', 'distancia'), fichas: ['121', '11', '17', '81', '9'], meta: ['121', '11'], alto: 96, pista: 'Suma 4, 36 y 81.' }, '$\\sqrt{121} = 11$.')],
     ['Ahora sí, un problema',
@@ -7418,6 +8431,23 @@ const XLAB = (() => {
       K.f(v.y, K.l(q[0], q[1], q[0], 170, 'lg d') + K.t(q[0] + 8, (q[1] + 170) / 2, 'altura 5', 's tg', 'start')) +
       K.f(v.x, K.l(50, 178, q[0], 178, 'lo gr') + K.t((50 + q[0]) / 2, 196, 'a la derecha 8.7', 's'));
   };
+  // El punto (2, 1) con dos órdenes de los mismos movimientos: una recta para cada orden.
+  const ordenes = (v, K) => {
+    const Q = x => 170 + x * 25;
+    const recta = y => {
+      let s = K.l(14, y, 326, y, 'lm') + K.l(170, y - 30, 170, y + 8, 'lm d');
+      for (let i = -5; i <= 5; i++) s += K.l(Q(i), y - 3, Q(i), y + 3, 'lm') + K.t(Q(i), y + 18, K.sig(i), 's tm');
+      return s + `<circle class="xl lm" cx="${Q(2)}" cy="${y - 8}" r="6"/>`;
+    };
+    const arco = (a, b, y, alto) => `<path class="xl lf d" d="M${Q(a)} ${y} Q${(Q(a) + Q(b)) / 2} ${y - alto} ${Q(b)} ${y}"/>` + K.l(Q(b), y, Q(b) + 9, y - 2, 'lf') + K.l(Q(b), y, Q(b) + 4, y - 9, 'lf');
+    let h = K.t(14, 22, '1: reflejar, luego correr', 's ta', 'start') + recta(78) + K.t(Q(2) + 9, 64, '(2, 1)', 's tm', 'start');
+    h += K.f(v.h, arco(2, -2, 66, 46) + K.c(Q(-2), 70, 6, 'fa') + VV.flecha(Q(-2) + 8, 70, Q(1) - 8, 70, 'la gr', { fluye: true }) + K.t(Q(-2) - 10, 66, '(−2, 1)', 's tm', 'end') + K.t(Q(1), 119, '(1, 1)', 'b ta'));
+    h += VV.punto(Q(v.a), 70, 'fA', 6);
+    h += K.t(14, 138, '2: correr, luego reflejar', 's tg', 'start') + recta(178) + K.t(Q(2) - 9, 168, '(2, 1)', 's tm', 'end');
+    h += K.f(v.c, VV.flecha(Q(2) + 8, 170, Q(5) - 8, 170, 'lg gr', { fluye: true }) + K.t(Q(5) + 8, 162, '(5, 1)', 's tm', 'start'));
+    h += K.f(v.r, arco(5, -5, 166, 40) + K.t(Q(-5) + 6, 222, '(−5, 1)', 'b tg')) + VV.punto(Q(v.b), 170, 'fG', 6);
+    return h + K.f(v.f, K.t(214, 222, 'dos lugares distintos', 'tf'));
+  };
 
   xpAmplia('icf-ma-espacio-1', {
     conecta: 'icf-ma-forma-3',
@@ -7436,12 +8466,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: el orden de los movimientos',
-        xpMira('fichas', 'Con **dos** movimientos seguidos, el **orden** puede cambiar el resultado. Punto (2, 1).', { slots: fila('orden 1', 'orden 2'), fichas: ['(1, 1)', '(−5, 1)'], alto: 96 }, [
-          ['Orden 1: reflejar en el eje y y luego correr 3 a la derecha.', {}],
-          ['Reflejar da (−2, 1); correr tres da (1, 1).', { pon: { 0: '(1, 1)' } }, '$-2 + 3 = 1$'],
-          ['Orden 2: primero correr 3 a la derecha da (5, 1).', {}],
-          ['Y reflejar (5, 1) da (−5, 1): otro lugar.', { pon: { 1: '(−5, 1)' } }],
-          ['Haz los movimientos uno a la vez y en el orden que dicen.', { marca: [0, 1] }],
+        xpMira('dibujo', 'Con **dos** movimientos seguidos, el **orden** puede cambiar el resultado. Punto (2, 1).', { dib: ordenes, v: { a: 2, h: 0, c: 0, b: 2, r: 0, f: 0 }, alto: 232 }, [
+          ['Orden 1: reflejar en el eje y y luego correr 3 a la derecha.', { a: -2 }],
+          ['Reflejar da (−2, 1); correr tres da (1, 1).', { a: 1, h: 1 }, '$-2 + 3 = 1$'],
+          ['Orden 2: primero correr 3 a la derecha da (5, 1).', { b: 5, c: 1 }],
+          ['Y reflejar (5, 1) da (−5, 1): otro lugar.', { b: -5, r: 1 }],
+          ['Haz los movimientos uno a la vez y en el orden que dicen.', { f: 1 }],
         ], 'Un movimiento a la vez y en el orden del enunciado.'),
         xpHaz('fichas', 'El punto (3, 2) gira 180° con centro en el origen y luego baja 4. Pon el punto tras el giro y el final.', { slots: fila('tras el giro', 'final'), fichas: ['(−3, −2)', '(−3, −6)', '(3, −2)', '(−3, 2)', '(−7, −2)'], meta: ['(−3, −2)', '(−3, −6)'], alto: 96, pista: 'Media vuelta cambia los dos signos; bajar cambia la y.' }, '$(3, 2) \\to (-3, -2) \\to (-3, -6)$.')],
     ],
@@ -7544,6 +8574,154 @@ const XLAB = (() => {
   const venn = (v, K) => K.r(16, 8, 308, 130, 'fn', 6) + K.c(134, 73, 52, 'fa') + K.c(206, 73, 52, 'fg') + K.t(84, 28, 'A', 'b ta') + K.t(256, 28, 'B', 'b tg') + K.f(v.b, K.t(170, 78, '4', 'b')) + K.f(v.a, K.t(112, 78, '6', 'b') + K.t(228, 78, '3', 'b')) + K.f(v.u, K.t(300, 128, '7', 'b')) + K.t(170, 162, v.t, 'ta');
   // Camino que recorre la mitad de lo que falta.
   const mitad = (v, K) => { const q = 1 - 0.5 ** v.n; return K.l(30, 80, 310, 80, 'lm') + K.r(30, 70, 280 * q, 20, 'fa', 2) + K.t(30, 108, '0', 's') + K.t(310, 108, '1', 's') + K.t(170, 140, v.t, 'ta'); };
+  const c01 = x => Math.max(0, Math.min(1, x));
+  // Dos datos y su desviación: off corre todos, k los multiplica y c trae un grupo más parejo.
+  const desviacion = (v, K) => {
+    const X = x => 26 + x * 6, k = v.k, sd = Math.round(5 * k), dos = v.c > 0.5;
+    let h = K.t(20, 22, dos ? 'A: desviación 5' : `varianza: ${Math.round(25 * k * k)}`, dos ? 'ta' : 'tm', 'start') +
+      K.t(20, 44, dos ? 'B: desviación 2' : `desviación: ${sd}`, dos ? 'tg' : 'b ta', 'start');
+    h += K.f(v.off / 100, K.t(320, 22, '+100 a cada dato', 's tg', 'end')) + K.f((k - 1) / 2, K.t(320, 44, '×3 a cada dato', 's tg', 'end'));
+    h += K.l(18, 150, 322, 150, 'lm');
+    for (let t = 0; t <= 40; t += 10) h += K.l(X(t), 146, X(t), 154, 'lm') + K.t(X(t), 172, t + Math.round(v.off), 's tm');
+    h += K.f(v.q, K.r(X(10 * k), 150 - 30 * k, 30 * k, 30 * k, 'fg', 0)) + K.l(X(10 * k), 52, X(10 * k), 156, 'lm d');
+    h += VV.punto(X(5 * k), 142, 'fA', 6) + VV.punto(X(15 * k), 142, 'fA', 6);
+    h += K.l(X(10 * k), 188, X(15 * k), 188, 'la gr') + K.t(X(12.5 * k), 206, sd, 'b ta');
+    h += K.f(v.c, K.l(X(30), 80, X(30), 118, 'lm d') + VV.punto(X(28), 102, 'fG', 6) + VV.punto(X(32), 102, 'fG', 6) + K.l(X(30), 124, X(32), 124, 'lg gr') + K.t(X(30), 70, 'B', 'b tg') + K.t(X(5), 118, 'A', 'b ta'));
+    return h + K.f(v.f, K.t(226, 206, 'B es más parejo, no «mejor»', 's tf'));
+  };
+  // 200 personas en fila (cada punto, 5): las de menor puntaje que Ana.
+  const percentil = (v, K) => {
+    let h = K.t(170, 18, '200 personas, de menor a mayor puntaje', 's tm');
+    for (let i = 0; i < Math.round(v.n); i++) {
+      const x = 58 + (i % 10) * 25, y = 40 + Math.floor(i / 10) * 24;
+      h += i === 30 && v.b > 29 ? VV.punto(x, y, 'fG', 8) : K.c(x, y, 8, i < Math.round(v.b) ? 'fa' : 'fc');
+    }
+    h += K.f(v.b - 29, K.t(44, 116, 'Ana', 's tg', 'end'));
+    h += K.t(170, 135, 'cada punto: 5 personas', 's tm');
+    h += K.f(v.d, VV.barra(40, 160, 260, 16, 0.75 * v.d, 'fA', '150 por debajo', v.p > 0.5 ? '75 %' : '') + K.t(170, 196, '150 ÷ 200 = 0.75', 'ta'));
+    h += K.f(v.p, K.t(170, 220, 'percentil 75', 'b tg'));
+    return h + K.f(v.l, K.t(170, 238, 'es su lugar, no su nota', 's tf'));
+  };
+  // Siete datos en orden: mediana, medio de cada mitad y la caja.
+  const cuartiles = (v, K) => {
+    const D = [2, 3, 5, 6, 9, 11, 14], C = i => 37 + 44 * i, X = x => 30 + x * 20;
+    let h = '';
+    D.forEach((d, i) => {
+      const t = i === 3 && v.m > 0.5 ? 'fg' : (i === 1 && v.a > 0.5) || (i === 5 && v.b > 0.5) ? 'fa' : 'fc';
+      h += K.f(v.n - i, K.r(C(i) - 19, 30, 38, 34, t, 8) + K.t(C(i), 52, d, 'b'));
+    });
+    h += K.f(v.m, K.t(C(3), 20, 'mediana', 's tg'));
+    h += K.f(v.a, K.l(18, 75, 144, 75, 'la gr') + K.t(C(1), 20, 'Q1', 's ta'));
+    h += K.f(v.b, K.l(194, 75, 322, 75, 'la gr') + K.t(C(5), 20, 'Q3', 's ta'));
+    h += K.f(v.c, K.l(24, 160, 320, 160, 'lm') + K.l(X(2), 130, X(14), 130, 'gr') + K.r(X(3), 116, (X(11) - X(3)) * v.c, 28, 'fa', 3) + K.l(X(6), 116, X(6), 144, 'lg gr') +
+      [2, 3, 6, 11, 14].map(x => K.l(X(x), 156, X(x), 164, 'lm') + K.t(X(x), 178, x, 's tm')).join('') + K.t(X(8.5), 104, 'caja: 11 − 3 = 8', 'tg'));
+    return h;
+  };
+  // Paraguas y choques suben juntos: la lluvia mueve a los dos.
+  const causa = (v, K) => {
+    let h = VV.chip(62, 116, 'paraguas', 'fa') + VV.chip(278, 116, 'choques', 'fg');
+    [0, 1, 2].forEach(i => {
+      const alto = [20, 36, 52][i] * v.a, choque = K.lerp(alto, 12 * v.a, v.e);
+      h += K.f(v.a, K.r(36 + i * 20, 204 - alto, 14, alto, 'fa', 3) + K.r(250 + i * 20, 204 - choque, 14, choque, 'fg', 3));
+    });
+    h += K.l(26, 204, 100, 204, 'lm') + K.l(240, 204, 314, 204, 'lm');
+    h += K.f(v.x, VV.flecha(108, 116, 232, 116, 'lm') + K.l(160, 106, 180, 126, 'lf gr') + K.l(180, 106, 160, 126, 'lf gr'));
+    h += K.f(v.l * (1 - 0.8 * v.e), K.c(146, 44, 17, 'fc') + K.c(170, 34, 22, 'fc') + K.c(196, 45, 16, 'fc') + K.r(134, 44, 74, 18, 'fc', 9) + K.t(171, 48, 'lluvia', 's ta') +
+      VV.particulas(142, 66, 58, 26, 9, { tono: 'fA', r: 2.5, t: 0.5, a: 9 }) + VV.flecha(132, 62, 82, 98, 'la gr', { fluye: true }) + VV.flecha(210, 62, 260, 98, 'la gr', { fluye: true }));
+    h += K.f(v.e, K.t(170, 160, 'día seco', 's tm') + K.t(170, 180, 'se reparten', 's') + K.t(170, 196, 'paraguas', 's'));
+    h += K.f(v.e, K.t(170, 226, 'los choques no suben', 'tg'));
+    return h + K.f(v.z, VV.chip(170, 30, 'o casualidad', 'ff'));
+  };
+  // Una misma cantidad escrita de varias formas, y uno que no termina ni se repite.
+  const mismo = (v, K) => {
+    let h = K.t(170, 22, v.t, 'b ta') + K.r(30, 34, 280, 30, 'fc', 4) + K.r(30, 34, 112, 30, 'fa', 4);
+    for (let i = 1; i < 5; i++) h += K.l(30 + i * 56, 34, 30 + i * 56, 64, 'gr');
+    h += K.f(v.d, [0, 1, 2, 3, 4].map(i => K.l(58 + i * 56, 34, 58 + i * 56, 64, 'lm')).join(''));
+    h += K.f(v.c, Array.from({ length: 99 }, (_, i) => ((i + 1) % 10 ? K.l(32.8 + i * 2.8, 34, 32.8 + i * 2.8, 40, 'ls') : '')).join(''));
+    h += K.f(v.m, K.l(30, 80, 310, 80, 'lm') + K.t(30, 98, '0', 's tm') + K.t(310, 98, '1', 's tm') + VV.punto(30 + 280 * 0.4 * v.m, 80, 'fA', 5) + K.t(142, 98, '0.4', 's ta'));
+    h += K.f(v.u, K.r(30, 112, 280, 22, 'fc', 4) + K.r(30, 112, 280 / 3, 22, 'fg', 4) + K.l(30 + 280 / 3, 112, 30 + 280 / 3, 134, 'gr') + K.l(30 + 560 / 3, 112, 30 + 560 / 3, 134, 'gr') +
+      K.t(170, 154, '1/3 = 0.33… racional', 's tg'));
+    const X = x => 30 + (x - 1) * 280;
+    return h + K.f(v.r, K.t(170, 182, '√3 = 1.<tspan>7320508…</tspan> irracional', 's tf') + K.l(30, 200, 310, 200, 'lm') +
+      [1, 1.7, 1.8, 2].map(x => K.l(X(x), 196, X(x), 204, 'lm') + K.t(X(x), 220, x, 's tm')).join('') + VV.punto(X(K.lerp(1, 1.732, v.r)), 200, 'fF', 5));
+  };
+  // Sumar exige décimos iguales; «de» es el cruce de dos franjas.
+  const partes = (v, K) => {
+    let h = K.r(30, 20, 280, 28, 'fc', 3) + K.f(1 - v.s, K.r(30, 60, 280, 28, 'fc', 3)) + K.r(30, 20, 140 * v.p, 28, 'fa', 3) +
+      K.r(K.lerp(30, 170, v.s), K.lerp(60, 20, v.s), 56 * v.p, 28, 'fg', 3);
+    h += K.f(v.t, Array.from({ length: 9 }, (_, i) => K.l(58 + i * 28, 20, 58 + i * 28, 48, 'lm') + K.f(1 - v.s, K.l(58 + i * 28, 60, 58 + i * 28, 88, 'lm'))).join(''));
+    h += K.t(170, 112, v.s > 0.5 ? '5/10 + 2/10 = 7/10' : v.t > 0.5 ? '5/10 + 2/10' : '1/2 + 1/5', 'b ta');
+    let g = K.r(100, 132, 140, 90, 'fc', 0) + K.r(100, 132, 84 * v.a, 90, 'fa', 0) + K.r(100, 132, 140, 60 * v.a, 'fg', 0);
+    for (let i = 1; i < 5; i++) g += K.l(100 + i * 28, 132, 100 + i * 28, 222, 'lm');
+    g += K.l(100, 162, 240, 162, 'lm') + K.l(100, 192, 240, 192, 'lm') + K.t(92, 167, '2/3', 'tg', 'end') + K.t(142, 242, '3/5', 'ta');
+    h += K.f(v.a, g);
+    return h + K.f(v.r, K.r(100, 132, 84, 60, 'fn', 0) + K.l(100, 192, 184, 192, 'lf gr') + K.l(184, 132, 184, 192, 'lf gr') +
+      K.t(252, 156, '6 de 15', 'tf', 'start') + K.t(252, 180, '= 2/5', 'b tf', 'start'));
+  };
+  // La coma salta lugar por lugar y el exponente lleva la cuenta.
+  const cientifica = (v, K) => {
+    const sup = n => '⁰¹²³⁴⁵⁶⁷⁸⁹'[n], n = Math.round(7 - v.c), m = Math.round(v.d - 1);
+    let h = K.t(170, 18, '7 200 000', 'ta');
+    '7200000'.split('').forEach((d, i) => { h += K.f(v.h * 7 - i, K.r(46 + i * 36, 42, 32, 34, i ? 'fc' : 'fa', 6) + K.t(62 + i * 36, 65, d, 'b')); });
+    for (let j = 0; j < 6; j++) { const x = 296 - j * 36; h += K.f(7 - v.c - j, `<path class="xl lg" d="M${x} 38 Q${x - 18} 22 ${x - 36} 38"/>`); }
+    h += K.c(44 + v.c * 36, 80, 5, 'fF');
+    const mant = String(7200000 / 10 ** n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    h += K.t(170, 108, `${n > 3 ? Number((7.2 * 10 ** (6 - n)).toFixed(1)) : mant} · 10${sup(n)}`, 'b ta');
+    h += K.f(v.q, `<circle class="xl lf d" cx="80" cy="80" r="11"/>` + VV.chip(170, 132, 'adelante: entre 1 y 10', 'fg'));
+    let g = '';
+    '0003'.split('').forEach((d, i) => { g += K.r(100 + i * 36, 152, 32, 34, i === 3 ? 'fa' : 'fc', 6) + K.t(116 + i * 36, 175, d, 'b'); });
+    g += K.c(98 + v.d * 36, 190, 5, 'fF') + K.t(170, 214, `${Number((0.003 * 10 ** m).toFixed(3))} · 10${m ? '⁻' + sup(m) : sup(0)}`, 'b tg');
+    h += K.f(v.s, g);
+    return h + K.f(v.m, K.t(170, 240, '10⁶ · 10² = 10⁸, porque 6 + 2 = 8', 'tf'));
+  };
+  // Dos conjuntos en un universo: se enciende la región de cada operación.
+  const operaciones = (v, K) => {
+    const T = 42.55, B = 157.45, zona = (f, cls, d) => K.f(f, `<path class="xf ${cls} sn" d="${d}"/>`);
+    let h = K.r(14, 14, 312, 168, 'fn', 8) + K.t(28, 34, 'U', 'tm');
+    h += zona(v.k, 'ff', 'M14 14 H326 V182 H14 Z M60 100 a70 70 0 1 0 140 0 a70 70 0 1 0 -140 0 Z').replace('class=', 'fill-rule="evenodd" class=');
+    h += zona(v.a, 'fa', `M170 ${T} A70 70 0 1 0 170 ${B} A70 70 0 0 1 170 ${T} Z`) + zona(v.i, 'fg', `M170 ${T} A70 70 0 0 1 170 ${B} A70 70 0 0 1 170 ${T} Z`) +
+      zona(v.b, 'fa', `M170 ${T} A70 70 0 1 1 170 ${B} A70 70 0 0 0 170 ${T} Z`);
+    h += K.arc(130, 100, 70, 0, 360, 'la gr') + K.arc(210, 100, 70, 0, 360, 'lg gr') + K.t(66, 42, 'A', 'b ta') + K.t(272, 42, 'B', 'b tg');
+    h += K.f(v.n, [[1, 104, 86], [2, 104, 126], [3, 170, 86], [4, 170, 126], [5, 240, 106], [6, 38, 164], [7, 304, 164]].map(([t, x, y]) => K.t(x, y, t, 'b')).join(''));
+    return h + K.t(170, 206, v.t, 'ta');
+  };
+  // Cantan y bailan: la barra suma de más y se corre para contar una sola vez lo repetido.
+  const union = (v, K) => {
+    let h = K.f(v.l, `<path class="xf ff sn" d="M170 30.8 A56 56 0 0 1 170 109.2 A56 56 0 0 1 170 30.8 Z"/>`) + K.arc(130, 70, 56, 0, 360, 'la gr') + K.arc(210, 70, 56, 0, 360, 'lg gr');
+    const p = (x, y, cls) => K.c(x, y, 5, cls);
+    h += K.f(v.a, [[96, 52], [118, 52], [88, 74], [110, 74], [132, 74], [96, 96], [118, 96]].map(([x, y]) => p(x, y, 'fA')).join('') +
+      [46, 58, 70, 82, 94].map(y => p(170, y, 'fF')).join('') + [[226, 52], [248, 64], [228, 88], [250, 90]].map(([x, y]) => p(x, y, 'fG')).join('') +
+      K.t(46, 20, 'cantan: 12', 's ta') + K.t(296, 20, 'bailan: 9', 's tg'));
+    h += K.f(v.l, K.t(170, 144, 'las dos: 5', 's tf'));
+    const x = 190 - v.q * 65;
+    h += K.f(v.d, K.r(34, 156, 156, 20, 'fa', 3) + K.r(x, 156, 117, 20, 'fg', 3) + K.r(125, 156, 65, 20, 'ff', 3) + K.r(x, 156, 65, 20, 'ff', 3) +
+      K.t(170, 196, v.q > 0.5 ? `21 − 5 = 16 en alguno` : '12 + 9 = 21: sobran 5', 'ta'));
+    return h + K.f(v.c, K.t(170, 220, '12 + 9 − 16 = 5 en las dos', 'tf'));
+  };
+  // Sucesión aritmética sobre la recta: saltos iguales de 6.
+  const saltos = (v, K) => {
+    const X = q => 20 + q * 5, n = Math.round(v.n);
+    let h = K.t(170, 28, `saltos: ${n}`, 'b ta') + K.l(24, 100, 326, 100, 'lm');
+    for (let i = 0; i <= 9; i++) {
+      const x = X(4 + 6 * i), f = i ? c01(v.n - i + 1) : v.s;
+      if (i) h += K.f(f, `<path class="xl lg" d="M${x - 30} 94 Q${x - 15} 62 ${x} 94"/>` + K.t(x - 15, 70, '+6', 's tg'));
+      h += K.f(f, VV.punto(x, 100, 'fA', 5) + K.t(x, 122, 4 + 6 * i, 's')) + K.f(v.l * f, K.t(x, 142, i + 1, 's tm'));
+    }
+    h += K.f(v.l, K.t(170, 160, 'arriba el valor; abajo el lugar', 's tm'));
+    return h + K.f(v.f, K.l(40, 172, 310, 172, 'lf gr') + K.l(40, 166, 40, 178, 'lf') + K.l(310, 166, 310, 178, 'lf') + K.t(170, 196, '4 + 9 · 6 = 4 + 54 = 58', 'b tf'));
+  };
+  // Barras de una sucesión: multiplicar por lo mismo, o ninguna de las dos.
+  const razon = (v, K) => {
+    let h = K.t(170, 20, v.t, 'ta') + K.l(24, 170, 320, 170, 'lm');
+    [v.a, v.b, v.c, v.d, v.e].forEach((q, i) => {
+      const x = 34 + i * 60;
+      const alto = Math.min(q * v.k, 126);
+      if (q > 0.5) h += K.r(x, 170 - alto, 40, alto, i === 4 ? 'fg' : 'fa', Math.min(4, alto / 2)) + K.t(x + 20, 164 - alto, Math.round(q), 's');
+    });
+    (v.g || []).forEach((s, i) => { h += K.t(84 + i * 60, 190, s, 's tg'); });
+    (v.r || []).forEach((s, i) => { h += K.t(84 + i * 60, 210, s, 's tf'); });
+    return h;
+  };
 
   xpLec('icf-ma-dispersion-1', [
     ['Regados o juntos',
@@ -7565,12 +8743,12 @@ const XLAB = (() => {
       ], 'Restar, elevar, promediar.'),
       xpHaz('fichas', 'Datos 4 y 10. Pon la suma de los cuadrados de las desviaciones y la varianza.', { slots: fila('suma', 'varianza'), fichas: ['18', '9', '6', '3', '36'], meta: ['18', '9'], alto: 96, pista: 'El promedio es 7: se apartan 3.' }, '$9 + 9 = 18$ y $18 \\div 2 = 9$.')],
     ['Desviación estándar',
-      xpMira('hoja', 'Tercera idea: la **desviación estándar** es la **raíz** de la varianza.', { paras: [['Varianza 25 → desviación 5'], ['Sumar 100 a todos: no cambia'], ['Multiplicar todos por 3: se triplica'], ['Menor desviación: más parejo']] }, [
-        ['Vuelve a la unidad de los datos.', { luz: [0] }],
-        ['Correr los datos no los separa.', { luz: [1] }],
-        ['Multiplicar sí los separa.', { luz: [2] }],
-        ['Sirve para saber quién es más regular.', { luz: [3] }],
-        ['No dice quién es mejor, sino más parejo.', {}],
+      xpMira('dibujo', 'Tercera idea: la **desviación estándar** es la **raíz** de la varianza.', { dib: desviacion, v: { q: 0, off: 0, k: 1, c: 0, f: 0 }, alto: 214 }, [
+        ['Vuelve a la unidad de los datos.', { q: 1 }],
+        ['Correr los datos no los separa.', { off: 100 }],
+        ['Multiplicar sí los separa.', { off: 0, k: 3 }],
+        ['Sirve para saber quién es más regular.', { k: 1, q: 0, c: 1 }],
+        ['No dice quién es mejor, sino más parejo.', { f: 1 }],
       ], 'Raíz de la varianza.'),
       xpHaz('hoja', 'Dos máquinas llenan botellas de 500 mL en promedio. Subraya la **más confiable**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Desviación de 1 mL'], ['Desviación de 12 mL'], ['Da igual: mismo promedio']], pista: 'Busca la que varía menos.' }, 'Varía menos: casi todas quedan cerca de 500.')],
     ['Ahora sí, un problema',
@@ -7579,12 +8757,12 @@ const XLAB = (() => {
 
   xpLec('icf-ma-dispersion-2', [
     ['Percentil',
-      xpMira('hoja', 'Empecemos por la idea: el **percentil** dice qué porcentaje queda **por debajo**.', { paras: [['200 personas'], ['150 por debajo de Ana'], ['150 ÷ 200 = 75 %'], ['Percentil 75']] }, [
-        ['Doscientas personas hicieron una prueba.', { luz: [0] }],
-        ['Ciento cincuenta sacaron menos que Ana.', { luz: [1] }],
-        ['Se divide entre el total.', { luz: [2] }],
-        ['Ana está en el percentil 75.', { luz: [3] }],
-        ['No es su nota: es su lugar entre los demás.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: el **percentil** dice qué porcentaje queda **por debajo**.', { dib: percentil, v: { n: 0, b: 0, d: 0, p: 0, l: 0 }, alto: 246 }, [
+        ['Doscientas personas hicieron una prueba.', { n: 40 }],
+        ['Ciento cincuenta sacaron menos que Ana.', { b: 30 }],
+        ['Se divide entre el total.', { d: 1 }],
+        ['Ana está en el percentil 75.', { p: 1 }],
+        ['No es su nota: es su lugar entre los demás.', { l: 1 }],
       ], 'Los de abajo entre el total.'),
       xpHaz('fichas', 'De 80 personas, 60 están por debajo. Pon el percentil y cuántas no están por debajo.', { slots: fila('percentil', 'no están'), fichas: ['75', '20', '60', '80', '25'], meta: ['75', '20'], alto: 96, pista: 'Divide 60 entre 80.' }, '$60 \\div 80 = 75\\%$ y $80 - 60 = 20$.')],
     ['La caja',
@@ -7597,12 +8775,12 @@ const XLAB = (() => {
       ], 'Cuatro tramos, un cuarto en cada uno.'),
       xpHaz('fichas', 'Cuartiles 8, 11 y 20. Pon el largo de la caja y el porcentaje de datos hasta 11.', { slots: fila('caja', '%'), fichas: ['12', '50', '9', '25', '75'], meta: ['12', '50'], alto: 96, pista: '11 es la mediana.' }, '$20 - 8 = 12$ y la mitad queda hasta 11.')],
     ['Hallar los cortes',
-      xpMira('fichas', 'Tercera idea: se **ordena** y se busca el **medio** de cada mitad.', { slots: fila('Q1', 'mediana', 'Q3'), fichas: ['3', '6', '11'], alto: 96 }, [
-        ['Datos en orden: 2, 3, 5, 6, 9, 11 y 14.', {}],
-        ['El del medio es seis.', { pon: { 1: '6' } }],
-        ['A la izquierda: 2, 3 y 5. Su medio es tres.', { pon: { 0: '3' } }],
-        ['A la derecha: 9, 11 y 14. Su medio es once.', { pon: { 2: '11' } }],
-        ['La caja mide ocho.', {}, '$11 - 3 = 8$'],
+      xpMira('dibujo', 'Tercera idea: se **ordena** y se busca el **medio** de cada mitad.', { dib: cuartiles, v: { n: 0, m: 0, a: 0, b: 0, c: 0 }, alto: 186 }, [
+        ['Datos en orden: 2, 3, 5, 6, 9, 11 y 14.', { n: 7 }],
+        ['El del medio es seis.', { m: 1 }],
+        ['A la izquierda: 2, 3 y 5. Su medio es tres.', { a: 1 }],
+        ['A la derecha: 9, 11 y 14. Su medio es once.', { b: 1 }],
+        ['La caja mide ocho.', { c: 1 }, '$11 - 3 = 8$'],
       ], 'Ordenar, el medio y el medio de cada mitad.'),
       xpHaz('fichas', 'Datos: 1, 4, 4, 7, 8, 10 y 13. Pon el primer cuartil y la mediana.', { slots: fila('Q1', 'mediana'), fichas: ['4', '7', '8', '10', '1'], meta: ['4', '7'], alto: 96, pista: 'El del medio y el medio de los tres primeros.' }, 'El cuarto es 7; el medio de 1, 4 y 4 es 4.')],
     ['Ahora sí, un problema',
@@ -7629,12 +8807,12 @@ const XLAB = (() => {
       ], 'Signo: sentido. Cercanía a 1 o −1: fuerza.'),
       xpHaz('hoja', 'Subraya la correlación **más fuerte**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['0.6'], ['0.1'], ['−0.92']], pista: 'No mires el signo: mira qué tan lejos está de 0.' }, '−0.92 está más cerca de −1.')],
     ['No es causa',
-      xpMira('hoja', 'Tercera idea: **ir juntas no es causar**.', { paras: [['Más paraguas, más choques'], ['¿Los paraguas chocan carros?'], ['La lluvia explica las dos'], ['Para hablar de causa: experimento']] }, [
-        ['Los días con más paraguas hay más choques.', { luz: [0] }],
-        ['Pero los paraguas no tienen la culpa.', { luz: [1], tacha: [1] }],
-        ['Una tercera cosa mueve a las dos.', { luz: [2] }],
-        ['Un experimento cambia una sola cosa.', { luz: [3] }],
-        ['También puede ser pura casualidad.', {}],
+      xpMira('dibujo', 'Tercera idea: **ir juntas no es causar**.', { dib: causa, v: { a: 0, x: 0, l: 0, e: 0, z: 0 }, alto: 236 }, [
+        ['Los días con más paraguas hay más choques.', { a: 1 }],
+        ['Pero los paraguas no tienen la culpa.', { x: 1 }],
+        ['Una tercera cosa mueve a las dos.', { l: 1 }],
+        ['Un experimento cambia una sola cosa: paraguas en un día seco.', { e: 1 }],
+        ['También puede ser pura casualidad.', { z: 1, e: 0, l: 0 }],
       ], 'Busca la tercera cosa.'),
       xpHaz('hoja', 'Los pueblos con más cigüeñas tienen más bebés. Subraya la mejor explicación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Los pueblos grandes tienen más techos y más familias'], ['Las cigüeñas traen bebés'], ['Los bebés atraen cigüeñas']], pista: '¿Qué hace aumentar las dos cosas?' }, 'El tamaño del pueblo explica las dos.')],
     ['Ahora sí, un problema',
@@ -7643,30 +8821,30 @@ const XLAB = (() => {
 
   xpLec('icf-ma-numeros-1', [
     ['El mismo número',
-      xpMira('hoja', 'Empecemos por la idea: una fracción, un decimal y un porcentaje pueden ser el **mismo** número.', { paras: [['2/5 = 4/10'], ['= 0.4'], ['= 40 %'], ['1/3 = 0.333…'], ['√3 = 1.7320508…']] }, [
-        ['Dos quintos son cuatro décimos.', { luz: [0] }],
-        ['Es decir, cero punto cuatro.', { luz: [1] }],
-        ['O cuarenta de cada cien.', { luz: [2] }],
-        ['Un tercio se repite: es racional.', { luz: [3], nota: { 3: 'racional' } }],
-        ['Este ni termina ni se repite.', { luz: [4], nota: { 4: 'irracional' } }],
+      xpMira('dibujo', 'Empecemos por la idea: una fracción, un decimal y un porcentaje pueden ser el **mismo** número.', { dib: mismo, v: { d: 0, m: 0, c: 0, u: 0, r: 0, t: '2/5' }, alto: 228 }, [
+        ['Dos quintos son cuatro décimos.', { d: 1, t: '2/5 = 4/10' }],
+        ['Es decir, cero punto cuatro.', { m: 1, t: '2/5 = 4/10 = 0.4' }],
+        ['O cuarenta de cada cien.', { c: 1, t: '2/5 = 0.4 = 40 %' }],
+        ['Un tercio se repite: es racional.', { u: 1 }],
+        ['Este ni termina ni se repite.', { r: 1 }],
       ], 'La raya de la fracción es una división.'),
       xpHaz('fichas', 'Pon 9/20 como decimal y 0.08 como porcentaje.', { slots: fila('9/20', '0.08'), fichas: ['0.45', '8 %', '0.92', '80 %', '9.20'], meta: ['0.45', '8 %'], alto: 96, pista: 'Lleva 9/20 a denominador 100.' }, '$\\tfrac{45}{100}$ y $\\tfrac{8}{100}$.')],
     ['Sumar y multiplicar',
-      xpMira('hoja', 'Segunda idea: para **sumar** hacen falta partes **iguales**; para **multiplicar**, no.', { paras: [['1/2 + 1/5'], ['5/10 + 2/10'], ['7/10'], ['2/3 de 3/5 = 6/15 = 2/5']] }, [
-        ['Medios y quintos son de distinto tamaño.', { luz: [0] }],
-        ['Se pasan todos a décimos.', { luz: [1] }],
-        ['Y se suman: siete décimos.', { luz: [2] }],
-        ['«De» se vuelve multiplicación.', { luz: [3] }],
-        ['Se multiplica arriba y abajo.', { luz: [3] }],
+      xpMira('dibujo', 'Segunda idea: para **sumar** hacen falta partes **iguales**; para **multiplicar**, no.', { dib: partes, v: { p: 0, t: 0, s: 0, a: 0, r: 0 }, alto: 250 }, [
+        ['Medios y quintos son de distinto tamaño.', { p: 1 }],
+        ['Se pasan todos a décimos.', { t: 1 }],
+        ['Y se suman: siete décimos.', { s: 1 }],
+        ['«De» se vuelve multiplicación.', { a: 1 }],
+        ['Se multiplica arriba y abajo.', { r: 1 }],
       ], 'Sumar: igualar partes. De: multiplicar.'),
       xpHaz('fichas', 'Pon 1/4 + 1/6, y 3/4 de 2/3.', { slots: fila('suma', 'de'), fichas: ['5/12', '1/2', '2/10', '5/7', '1/12'], meta: ['5/12', '1/2'], alto: 96, pista: 'Usa doceavos en la suma.' }, '$\\tfrac{3 + 2}{12}$ y $\\tfrac{6}{12}$.')],
     ['Notación científica',
-      xpMira('fichas', 'Tercera idea: un número **entre 1 y 10** por una **potencia de 10**.', { slots: fila('número', 'potencia'), fichas: ['7.2', '10⁶'], alto: 96 }, [
-        ['Siete millones doscientos mil.', {}, '$7\\,200\\,000$'],
-        ['El número queda entre uno y diez.', { pon: { 0: '7.2' } }],
-        ['La coma corrió seis lugares.', { pon: { 1: '10⁶' } }, '$7.2 \\cdot 10^6$'],
-        ['Los pequeños llevan exponente negativo.', {}, '$0.003 = 3 \\cdot 10^{-3}$'],
-        ['Al multiplicar, los exponentes se suman.', {}, '$10^6 \\cdot 10^2 = 10^8$'],
+      xpMira('dibujo', 'Tercera idea: un número **entre 1 y 10** por una **potencia de 10**.', { dib: cientifica, v: { h: 0, c: 7, q: 0, d: 1, s: 0, m: 0 }, alto: 250 }, [
+        ['Siete millones doscientos mil.', { h: 1 }, '$7\\,200\\,000$'],
+        ['El número queda entre uno y diez.', { q: 1 }],
+        ['La coma corrió seis lugares.', { c: 1 }, '$7.2 \\cdot 10^6$'],
+        ['Los pequeños llevan exponente negativo.', { s: 1, d: 4 }, '$0.003 = 3 \\cdot 10^{-3}$'],
+        ['Al multiplicar, los exponentes se suman.', { m: 1 }, '$10^6 \\cdot 10^2 = 10^8$'],
       ], 'Grandes: positivo. Pequeños: negativo.'),
       xpHaz('fichas', 'Pon el exponente de 950 000 y el de 0.00095, con 9.5 adelante.', { slots: fila('950 000', '0.00095'), fichas: ['5', '−4', '4', '−5', '6'], meta: ['5', '−4'], alto: 96, pista: 'Cuenta los lugares que corre la coma.' }, '$9.5 \\cdot 10^5$ y $9.5 \\cdot 10^{-4}$.')],
     ['Ahora sí, un problema',
@@ -7684,21 +8862,21 @@ const XLAB = (() => {
       ], 'Centro, lunas y afuera.'),
       xpHaz('fichas', 'De 30: 18 en A, 14 en B y 8 en los dos. Pon solo A y los de afuera.', { slots: fila('solo A', 'afuera'), fichas: ['10', '6', '18', '8', '2'], meta: ['10', '6'], alto: 96, pista: 'Empieza por el centro.' }, '$18 - 8 = 10$; $30 - 24 = 6$.')],
     ['Operaciones',
-      xpMira('hoja', 'Segunda idea: **unión**, **intersección**, **diferencia** y **complemento**.', { paras: [['A = {1, 2, 3, 4}, B = {3, 4, 5}'], ['Unión: {1, 2, 3, 4, 5}'], ['Intersección: {3, 4}'], ['A − B: {1, 2}'], ['Complemento de A: lo que no está en A']] }, [
-        ['Dos conjuntos con elementos comunes.', { luz: [0] }],
-        ['En alguno de los dos, sin repetir.', { luz: [1] }],
-        ['En los dos a la vez.', { luz: [2] }],
-        ['En A, pero no en B.', { luz: [3] }],
-        ['Todo lo demás del universo.', { luz: [4] }],
+      xpMira('dibujo', 'Segunda idea: **unión**, **intersección**, **diferencia** y **complemento**.', { dib: operaciones, v: { n: 0, a: 0, i: 0, b: 0, k: 0, t: '' }, alto: 214 }, [
+        ['Dos conjuntos con elementos comunes.', { n: 1, t: 'A y B comparten el 3 y el 4' }],
+        ['En alguno de los dos, sin repetir.', { a: 1, i: 1, b: 1, t: 'unión: {1, 2, 3, 4, 5}' }],
+        ['En los dos a la vez.', { a: 0, b: 0, t: 'intersección: {3, 4}' }],
+        ['En A, pero no en B.', { a: 1, i: 0, t: 'A − B: {1, 2}' }],
+        ['Todo lo demás del universo.', { a: 0, k: 1, t: 'complemento de A: {5, 6, 7}' }],
       ], 'Alguno, los dos, uno y no el otro, lo demás.'),
       xpHaz('hoja', 'P = {a, e, o} y Q = {e, i}. Subraya **P − Q**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['{e}'], ['{i}'], ['{a, o}']], pista: 'Quita de P lo que también está en Q.' }, 'La e está en los dos: quedan a y o.')],
     ['Contar la unión',
-      xpMira('fichas', 'Tercera idea: al sumar, los **repetidos** se cuentan **dos** veces.', { slots: fila('A', 'B', 'en alguno'), fichas: ['12', '9', '16'], alto: 96 }, [
-        ['Doce cantan y nueve bailan.', { pon: { 0: '12', 1: '9' } }],
-        ['Cinco hacen las dos cosas.', {}],
-        ['Al sumar se contaron dos veces.', {}, '$12 + 9 = 21$'],
-        ['Se quitan una vez.', { pon: { 2: '16' } }, '$21 - 5 = 16$'],
-        ['Con esa cuenta también se halla el cruce.', {}, '$12 + 9 - 16 = 5$'],
+      xpMira('dibujo', 'Tercera idea: al sumar, los **repetidos** se cuentan **dos** veces.', { dib: union, v: { a: 0, l: 0, d: 0, q: 0, c: 0 }, alto: 228 }, [
+        ['Doce cantan y nueve bailan.', { a: 1 }],
+        ['Cinco hacen las dos cosas.', { l: 1 }],
+        ['Al sumar se contaron dos veces.', { d: 1 }, '$12 + 9 = 21$'],
+        ['Se quitan una vez.', { q: 1 }, '$21 - 5 = 16$'],
+        ['Con esa cuenta también se halla el cruce.', { c: 1 }, '$12 + 9 - 16 = 5$'],
       ], 'Sumar y quitar una vez lo repetido.'),
       xpHaz('fichas', 'En alguno hay 40; A tiene 25 y B, 23. Pon los de los dos y los de solo B.', { slots: fila('los dos', 'solo B'), fichas: ['8', '15', '48', '17', '23'], meta: ['8', '15'], alto: 96, pista: 'Suma y resta lo que pasa de 40.' }, '$48 - 40 = 8$ y $23 - 8 = 15$.')],
     ['Ahora sí, un problema',
@@ -7707,21 +8885,21 @@ const XLAB = (() => {
 
   xpLec('icf-ma-numeros-3', [
     ['Sumar lo mismo',
-      xpMira('fichas', 'Empecemos por la idea: en la **aritmética** siempre se **suma** lo mismo.', { slots: fila('lugar 1', 'lugar 2', 'lugar 10'), fichas: ['4', '10', '58'], alto: 96 }, [
-        ['Empieza en cuatro y suma seis.', { pon: { 0: '4' } }],
-        ['El segundo es diez.', { pon: { 1: '10' } }],
-        ['Al lugar diez se llega con nueve saltos.', {}, '$9 \\cdot 6 = 54$'],
-        ['Cuatro más 54 son 58.', { pon: { 2: '58' } }],
-        ['Siempre un salto menos que el lugar.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: en la **aritmética** siempre se **suma** lo mismo.', { dib: saltos, v: { s: 0, n: 0, f: 0, l: 0 }, alto: 206 }, [
+        ['Empieza en cuatro y suma seis.', { s: 1 }],
+        ['El segundo es diez.', { n: 1 }],
+        ['Al lugar diez se llega con nueve saltos.', { n: 9 }, '$9 \\cdot 6 = 54$'],
+        ['Cuatro más 54 son 58.', { f: 1 }],
+        ['Siempre un salto menos que el lugar.', { l: 1 }],
       ], 'Primero más (lugar − 1) saltos.'),
       xpHaz('fichas', '9, 13, 17… Pon el salto y el término del lugar 6.', { slots: fila('salto', 'lugar 6'), fichas: ['4', '29', '33', '24', '6'], meta: ['4', '29'], alto: 96, pista: 'Son cinco saltos.' }, '$9 + 5 \\cdot 4 = 29$.')],
     ['Multiplicar por lo mismo',
-      xpMira('hoja', 'Segunda idea: en la **geométrica** siempre se **multiplica** por lo mismo.', { paras: [['5, 10, 20, 40: por 2'], ['81, 27, 9, 3: por 1/3'], ['Lugar 5 de la primera: 5 · 2⁴ = 80'], ['1, 3, 6, 10: ninguna de las dos']] }, [
-        ['Se divide uno entre el anterior: dos.', { luz: [0] }],
-        ['También puede ir bajando.', { luz: [1] }],
-        ['Cuatro pasos para el lugar cinco.', { luz: [2] }],
-        ['Los saltos crecen: no es ni una ni otra.', { luz: [3] }],
-        ['Resta y divide para saber.', {}],
+      xpMira('dibujo', 'Segunda idea: en la **geométrica** siempre se **multiplica** por lo mismo.', { dib: razon, v: { a: 0, b: 0, c: 0, d: 0, e: 0, k: 1.5, g: [], r: [], t: '' }, alto: 218 }, [
+        ['Se divide uno entre el anterior: dos.', { a: 5, b: 10, c: 20, d: 40, g: ['× 2', '× 2', '× 2'], t: '5, 10, 20, 40' }],
+        ['También puede ir bajando.', { a: 81, b: 27, c: 9, d: 3, g: ['× 1/3', '× 1/3', '× 1/3'], t: '81, 27, 9, 3' }],
+        ['Cuatro pasos para el lugar cinco.', { a: 5, b: 10, c: 20, d: 40, e: 80, g: ['× 2', '× 2', '× 2', '× 2'], t: 'lugar 5: 5 · 2⁴ = 80' }],
+        ['Los saltos crecen: no es ni una ni otra.', { a: 1, b: 3, c: 6, d: 10, e: 0, k: 10, g: ['+ 2', '+ 3', '+ 4'], t: '1, 3, 6, 10' }],
+        ['Resta y divide para saber.', { r: ['× 3', '× 2', '× 1.67'] }],
       ], 'Primero por razón a la (lugar − 1).'),
       xpHaz('fichas', '2, 10, 50… Pon la razón y el lugar 5.', { slots: fila('razón', 'lugar 5'), fichas: ['5', '1250', '250', '8', '6250'], meta: ['5', '1250'], alto: 96, pista: 'Multiplica por 5 cuatro veces.' }, '$2 \\cdot 5^4 = 1\\,250$.')],
     ['El límite',
@@ -7773,7 +8951,7 @@ const XLAB = (() => {
     let h = K.l(40, 160, 320, 160, 'lm') + K.l(40, 20, 40, 160, 'lm') + K.t(318, 176, 'horas', 's tm', 'end') + K.t(46, 18, 'puntaje', 's tm', 'start');
     for (let i = 1; i <= 6; i++) h += K.t(X(i), 176, i, 's tm');
     h += K.f(v.r, K.l(X(0.6), Y(26.8), X(6.4), Y(73.2), 'lg d'));
-    h += K.f(v.e, K.l(X(6.4), Y(73.2), X(7.4), Y(81.2), 'lo d') + K.t(X(7.4), Y(81.2) - 4, '¿?', 'b', 'end'));
+    h += K.f(v.e, K.l(X(6.4), Y(73.2), X(7.4), Y(81.2), 'lo d') + K.t(X(7.4), Y(81.2) + 24, '¿?', 'b', 'end'));
     h += PT.slice(0, Math.round(v.n)).map(([x, y]) => K.c(X(x), Y(y), 5, 'fa')).join('');
     h += K.f(v.l, K.l(X(2), Y(40), X(2), 160, 'lg d') + K.l(40, Y(40), X(2), Y(40), 'lg d') + K.t(X(2) + 8, Y(40) - 6, 'Ana (2, 40)', 's', 'start'));
     return h + K.f(v.o, K.c(X(5.5), Y(22), 6, 'fF') + K.t(X(5.5) - 10, Y(22) + 4, 'raro', 's', 'end'));
@@ -7810,6 +8988,44 @@ const XLAB = (() => {
     for (let k = 0; k < n; k++) h += K.l(x0 + k * s, y0, x0 + (k + 1) * s, y0, 'la gr') + K.l(x0 + k * s, y0 + s, x0 + (k + 1) * s, y0 + s, 'la gr');
     return h + K.t(170, 124, v.t || '', 'ta');
   };
+  // Dos grupos con el mismo rango: puntos apilados sobre dos rectas.
+  const engano = (v, K) => {
+    const X = x => 20 + x * 32, L = [[76, [[2, 0], [5, 0], [5, 1], [5, 2], [8, 0]], 'fA'], [176, [[2, 0], [2, 1], [5, 0], [8, 0], [8, 1]], 'fG']];
+    let h = K.f(v.p, K.l(X(5), 24, X(5), 80, 'lm d') + K.l(X(5), 124, X(5), 180, 'lm d') + K.t(X(5), 16, 'promedio 5', 's tm'));
+    L.forEach(([y, d, tono], g) => {
+      h += K.l(X(1), y, X(9), y, 'lm') + K.t(20, y - 8, 'AB'[g], g ? 'b tg' : 'b ta');
+      d.forEach(([x, k], i) => { h += K.f(v.d * 5 - i, K.c(X(x), y - 11 - k * 15, 6.5, tono)); });
+      h += K.f(v.r, K.l(X(2), y + 12, X(8), y + 12, 'lf gr') + K.l(X(2), y + 6, X(2), y + 18, 'lf') + K.l(X(8), y + 6, X(8), y + 18, 'lf') + K.t(X(3.5), y + 30, 'rango 6', 's tf'));
+    });
+    h += K.f(v.a, `<ellipse class="xl la d" cx="${X(5)}" cy="50" rx="16" ry="28"/>` + K.t(322, 46, 'apretado', 's ta', 'end'));
+    h += K.f(v.b, VV.flecha(X(5) - 6, 136, X(2) + 6, 136, 'lg gr', { fluye: true }) + VV.flecha(X(5) + 6, 136, X(8) - 6, 136, 'lg gr', { fluye: true }) +
+      K.t(X(3.5), 129, '3', 's tg') + K.t(X(6.5), 129, '3', 's tg') + K.t(322, 130, 'regado', 's tg', 'end'));
+    h += K.f(v.e, K.t(322, 106, 'desviación ≈ 1.9', 's ta', 'end') + K.t(322, 206, 'desviación ≈ 2.7', 's tg', 'end'));
+    return h + K.f(v.m, K.t(170, 228, 'B está más disperso', 'tg'));
+  };
+  // 3/8, 0.4 y 35 %: cada uno como barra y todos sobre la misma recta.
+  const comparar = (v, K) => {
+    let h = K.f(v.a, VV.barra(20, 28, 300, 14, 0.375 * v.a, 'fA', '3/8 = 3 ÷ 8', '0.<tspan>375</tspan>')) +
+      K.f(v.b, VV.barra(20, 70, 300, 14, 0.4 * v.b, 'fG', '0.4', '0.<tspan>400</tspan>')) + K.f(v.c, VV.barra(20, 112, 300, 14, 0.35 * v.c, 'fF', '35 % = 35 ÷ 100', '0.<tspan>350</tspan>'));
+    const X = x => 40 + (x - 0.3) * 1733;
+    h += K.f(v.o, K.l(24, 176, 320, 176, 'lm') + [0.3, 0.35, 0.4, 0.45].map(x => K.l(X(x), 171, X(x), 181, 'lm') + K.t(X(x), 198, x.toFixed(2), 's tm')).join('') +
+      [[0.35, '35 %', 'fF', 'tf'], [0.375, '3/8', 'fA', 'ta'], [0.4, '0.4', 'fG', 'tg']].map(([x, s, f, c]) => VV.punto(X(K.lerp(0.3, x, v.o)), 176, f, 6) + K.t(X(x), 156, s, 's ' + c)).join(''));
+    return h + K.f(v.t, VV.flecha(X(0.375), 226, X(0.375), 206, 'la') + VV.chip(X(0.375), 240, 'queda en medio', 'fa'));
+  };
+  // Diez términos en barras: el décimo solo, o todos emparejados en cinco columnas de 24.
+  const parejas = (v, K) => {
+    const X = i => 22 + i * 30, A = i => (3 + 2 * i) * 5, p = v.p;
+    let h = K.t(170, 20, p > 0.5 ? 'cinco parejas de 24' : '3, 5, 7… cada vez 2 más', 'tm') + K.l(14, 170, 326, 170, 'lm');
+    for (let i = 0; i < 10; i++) {
+      const arriba = i > 4, j = arriba ? 9 - i : i, x = K.lerp(X(i), X(j), p), pie = arriba ? 170 - p * A(j) : 170;
+      const tono = i === 9 && v.t > 0.5 ? 'ff' : arriba && p > 0.5 ? 'fg' : i === 9 && v.k > 0.5 ? 'fg' : v.s > 0.5 ? 'fa' : 'fc';
+      h += K.f(v.n - i, K.r(x, pie - A(i), 22, A(i), tono, 3) + K.f(1 - 20 * p, K.t(x + 11, pie - A(i) - 6, 3 + 2 * i, i === 9 && v.k > 0.5 ? 'b tg' : 's')));
+    }
+    for (let j = 0; j < 5; j++) h += K.f(4 * p - 3, K.t(X(j) + 11, 44, '24', 's tg'));
+    h += K.f(4 * p - 3, K.t(248, 108, '5 · 24', 'b ta') + K.t(248, 134, '= 120', 'b ta'));
+    h += K.f(v.k * (1 - v.t), K.t(170, 196, 'término 10: 3 + 9 · 2 = 21', 'tg'));
+    return h + K.f(2 * v.t - 1, K.t(170, 196, 'término 10: 21, pero la suma: 120', 'tf'));
+  };
 
   xpAmplia('icf-ma-dispersion-1', {
     conecta: 'icf-ma-datos-2',
@@ -7827,12 +9043,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: el rango engaña',
-        xpMira('hoja', 'El **rango** solo mira los dos extremos. Dos grupos pueden tener el mismo rango y estar muy distinto de regados.', { paras: [['Grupo A: 2, 5, 5, 5, 8'], ['Grupo B: 2, 2, 5, 8, 8'], ['Mismo promedio: 5. Mismo rango: 6.'], ['B tiene más datos lejos: más dispersión.']] }, [
-          ['Los dos grupos van de dos a ocho y su promedio es cinco.', { luz: [2] }, '$25 \\div 5 = 5$'],
-          ['En A, tres datos están justo en el promedio.', { luz: [0], nota: { 0: 'apretado' } }],
-          ['En B, cuatro datos están a tres de distancia.', { luz: [1], nota: { 1: 'regado' } }],
-          ['B está más disperso aunque el rango sea igual.', { luz: [3] }],
-          ['Por eso la desviación estándar mira a todos los datos.', {}],
+        xpMira('dibujo', 'El **rango** solo mira los dos extremos. Dos grupos pueden tener el mismo rango y estar muy distinto de regados.', { dib: engano, v: { d: 0, p: 0, r: 0, a: 0, b: 0, m: 0, e: 0 }, alto: 236 }, [
+          ['Los dos grupos van de dos a ocho y su promedio es cinco.', { d: 1, p: 1, r: 1 }, '$25 \\div 5 = 5$'],
+          ['En A, tres datos están justo en el promedio.', { a: 1 }],
+          ['En B, cuatro datos están a tres de distancia.', { b: 1 }],
+          ['B está más disperso aunque el rango sea igual.', { m: 1 }],
+          ['Por eso la desviación estándar mira a todos los datos.', { e: 1 }],
         ], 'El rango mira dos datos; la desviación mira a todos.'),
         xpHaz('hoja', 'Los tres grupos tienen promedio 7. Subraya el de **mayor** desviación estándar.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['7, 7, 7, 7'], ['4, 6, 8, 10'], ['1, 7, 7, 13']], pista: 'Mira qué tan lejos del 7 quedan los datos, y cuánto pesan los lejanos.' }, 'Se alejan 6, 0, 0 y 6: sus cuadrados suman 72.')],
     ],
@@ -7935,12 +9151,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: comparar formas distintas',
-        xpMira('hoja', 'Para comparar números escritos de distinta forma, se pasan **todos a decimal**. ¿Cuál es mayor: 3/8, 0.4 o 35 %?', { paras: [['3/8 = 0.375'], ['0.4 = 0.400'], ['35 % = 0.350'], ['Orden: 35 % < 3/8 < 0.4']] }, [
-          ['Tres octavos es tres entre ocho.', { luz: [0] }, '$3 \\div 8 = 0.375$'],
-          ['Al decimal se le agregan ceros para comparar cifra por cifra.', { luz: [1] }],
-          ['El porcentaje se divide entre cien.', { luz: [2] }],
-          ['Ya en decimales, se ordenan sin problema.', { luz: [3] }],
-          ['Trampa: creer que 3/8 es grande porque el ocho es grande.', { luz: [0], nota: { 0: 'no es el mayor' } }],
+        xpMira('dibujo', 'Para comparar números escritos de distinta forma, se pasan **todos a decimal**. ¿Cuál es mayor: 3/8, 0.4 o 35 %?', { dib: comparar, v: { a: 0, b: 0, c: 0, o: 0, t: 0 }, alto: 254 }, [
+          ['Tres octavos es tres entre ocho.', { a: 1 }, '$3 \\div 8 = 0.375$'],
+          ['Al decimal se le agregan ceros para comparar cifra por cifra.', { b: 1 }],
+          ['El porcentaje se divide entre cien.', { c: 1 }],
+          ['Ya en decimales, se ordenan sin problema.', { o: 1 }],
+          ['Trampa: creer que 3/8 es grande porque el ocho es grande.', { t: 1 }],
         ], 'Todo a decimal, con las mismas cifras, y después se compara.'),
         xpHaz('fichas', 'Pon el **mayor** y el **menor** de: 2/3, 0.6 y 65 %.', { slots: fila('mayor', 'menor'), fichas: ['2/3', '0.6', '65 %'], meta: ['2/3', '0.6'], alto: 96, pista: 'Pasa todos a decimal: 2 entre 3 da 0.666…' }, '0.666…, 0.6 y 0.65.')],
     ],
@@ -8009,12 +9225,12 @@ const XLAB = (() => {
     ],
     despues: [
       ['Más difícil: término o suma',
-        xpMira('fichas', 'El examen distingue **el término** de un lugar y **la suma** de varios. Sucesión 3, 5, 7…', { slots: fila('término 10', 'suma de 10'), fichas: ['21', '120'], alto: 96 }, [
-          ['La sucesión 3, 5, 7… suma dos cada vez.', {}],
-          ['El término diez está a nueve saltos del tres.', { pon: { 0: '21' } }, '$3 + 9 \\cdot 2 = 21$'],
-          ['La suma de los diez primeros junta todos los términos.', {}],
-          ['Se emparejan primero y último: cinco parejas de 24.', { pon: { 1: '120' } }, '$5 \\cdot 24 = 120$'],
-          ['Trampa: responder 21 cuando piden la suma.', { marca: [0] }],
+        xpMira('dibujo', 'El examen distingue **el término** de un lugar y **la suma** de varios. Sucesión 3, 5, 7…', { dib: parejas, v: { n: 0, k: 0, s: 0, p: 0, t: 0 }, alto: 206 }, [
+          ['La sucesión 3, 5, 7… suma dos cada vez.', { n: 10 }],
+          ['El término diez está a nueve saltos del tres.', { k: 1 }, '$3 + 9 \\cdot 2 = 21$'],
+          ['La suma de los diez primeros junta todos los términos.', { k: 0, s: 1 }],
+          ['Se emparejan primero y último: cinco parejas de 24.', { p: 1 }, '$5 \\cdot 24 = 120$'],
+          ['Trampa: responder 21 cuando piden la suma.', { k: 1, t: 1 }],
         ], 'Término: un lugar. Suma: todos hasta ese lugar.'),
         xpHaz('fichas', '2, 6, 10, 14… Pon el término 8 y la suma de los 8 primeros.', { slots: fila('término 8', 'suma de 8'), fichas: ['30', '128', '32', '34', '256'], meta: ['30', '128'], alto: 96, pista: 'Siete saltos de 4; luego empareja el primero con el último.' }, '$2 + 7 \\cdot 4 = 30$ y $4 \\cdot 32 = 128$.')],
     ],
@@ -8954,769 +10170,3 @@ xpLec('icf-lc-argumento-2', [
   ['Ahora sí, un problema',
     xpHaz('hoja', 'Tesis: «Los grupos pequeños aprenden más». Subraya el dato que la **fortalece**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los salones son verdes.'], ['Un grupo grande sacó la mejor nota.'], ['Con los mismos profesores, los grupos pequeños subieron más.']], pista: 'Ese no pesa o va en contra.' }, 'Con todo lo demás igual, subieron más.')],
 ], 'Pesa cada dato, cuida el alcance y separa lo que prueba de lo que adorna.');
-;
-//#archivo js/explora-icf-lc-3-pasos.js
-// Preicfes · Lectura Crítica, mundo 3 «Tesis y Argumentos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): argumento, tesis,
-// premisa y peso de una razón definidos desde cero; luego la tesis que llega al final, lo que fortalece sin parecerlo y las trampas
-// del examen (tema frente a tesis, lo que habla del tema pero no pesa). Textos breves propios.
-{
-  xpAmplia('icf-lc-argumento-1', {
-    conecta: 'icf-lc-inferir-3',
-    desde: [
-      ['Desde cero: qué es argumentar',
-        xpMira('hoja', 'Antes de las palabras difíciles: **argumentar** es dar razones para que otro acepte una idea. Lo haces cuando pides permiso para salir.', { paras: [['Ma, déjame ir al paseo.'], ['Ya hice las tareas.'], ['Va la profesora y volvemos a las cinco.']] }, [
-          ['En la lección de hecho y opinión viste que una opinión se puede discutir.', {}],
-          ['Argumentar es defenderla para convencer a alguien.', {}],
-          ['Lo que se quiere lograr es la tesis: ir al paseo.', { luz: [0], nota: { 0: 'tesis' } }],
-          ['Lo que se da para lograrlo son las razones.', { luz: [1, 2], nota: { 1: 'razón', 2: 'razón' } }],
-          ['Tesis más razones forman un argumento.', { luz: [0, 1, 2] }],
-          ['Si nadie pudiera estar en desacuerdo, no haría falta argumentar.', {}],
-        ], 'Argumento: una tesis (lo que se quiere que aceptes) y las razones que la apoyan.'),
-        xpHaz('hoja', 'Subraya la **tesis**: lo que se quiere que aceptes.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El parque necesita canecas.'], ['La gente bota la basura en el pasto.'], ['Los perros riegan las bolsas.']], pista: 'Esa es una razón: responde por qué. Busca lo que se pide.' }, 'Las otras dos responden por qué hacen falta las canecas.')],
-    ],
-    despues: [
-      ['Más difícil: la tesis que llega al final',
-        xpMira('hoja', 'Un paso más: las razones también se llaman **premisas**. Y la tesis no siempre va al comienzo: a veces llega de última.', { paras: [['Los buses pasan llenos a las seis.'], ['Muchos estudiantes llegan tarde a primera hora.'], ['A las seis y media pasa un bus vacío.'], ['Por eso, el colegio debería entrar media hora después.']] }, [
-          ['Premisa: una afirmación que sirve de base a otra.', {}],
-          ['Estas tres son premisas: dan datos.', { luz: [0, 1, 2], nota: { 0: 'premisa', 1: 'premisa', 2: 'premisa' } }],
-          ['«Por eso» anuncia lo que se concluye de ellas.', { luz: [3] }],
-          ['Esa es la tesis, aunque llegue de última.', { luz: [3], nota: { 3: 'tesis' } }],
-          ['Busca lo que se pide; no te fíes del lugar.', {}],
-        ], 'Premisa: la base. Tesis: lo que se concluye y se pide, esté donde esté.'),
-        xpHaz('hoja', 'Subraya la **tesis** de este texto.', { modo: 'toca', meta: [2], paras: [['En la vereda no hay señal.', 'Los niños no pueden hacer tareas en línea.', 'La alcaldía debería poner una antena.', 'Ya lo hizo el pueblo vecino.']], pista: 'Esa es una premisa: da un dato. Busca la que pide algo que se puede discutir.' }, '«Debería» pide algo: esa es la tesis, aunque no esté al final.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Cuál es la tesis del texto?». La trampa más común es una opción que dice **el tema**.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Las ciclorrutas se llenan de motos. Los ciclistas tienen que bajarse a la calle. La ciudad debe multar a las motos que las usen.'], ['las ciclorrutas de la ciudad'], ['las motos ocupan las ciclorrutas'], ['la ciudad debe multar a las motos que usan las ciclorrutas'], ['las motos deben desaparecer']] }, [
-        ['La pregunta: ¿cuál es la tesis del texto?', { luz: [0] }],
-        ['A es el tema: de qué se habla, sin afirmar nada.', { luz: [1], nota: { 1: 'tema' } }],
-        ['B es una premisa: un dato que sostiene la tesis.', { luz: [2], nota: { 2: 'premisa' } }],
-        ['D exagera: el texto no pide eso.', { luz: [4], nota: { 4: 'exagera' } }],
-        ['C es lo que se pide y se puede discutir: la tesis.', { luz: [3], nota: { 3: 'tesis' } }],
-      ], 'Tesis: lo que el autor defiende. No es el tema ni un dato de apoyo.'),
-      xpHaz('hoja', '«En el pueblo no hay dónde reciclar. Las bolsas terminan en la quebrada. El municipio debe poner puntos de reciclaje». ¿Cuál es la tesis?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El reciclaje en el pueblo.'], ['Las bolsas terminan en la quebrada.'], ['El municipio debe poner puntos de reciclaje.'], ['Nadie en el pueblo recicla.']], pista: 'Esa es el tema, un dato o una exageración. Busca lo que se pide.' }, 'Lo que se pide al municipio es la tesis.')],
-    cierre: 'La tesis es lo que se defiende; las premisas la sostienen; el tema solo dice de qué se habla.',
-  });
-
-  xpAmplia('icf-lc-argumento-2', {
-    conecta: 'icf-lc-argumento-1',
-    desde: [
-      ['Desde cero: un argumento se puede pesar',
-        xpMira('hoja', 'Antes de las palabras difíciles: un argumento es como una mesa. Las razones son las patas, y unas sostienen más que otras.', { letras: ['tesis', 'a', 'b'], paras: [['Esta tienda es la más barata del barrio.'], ['Comparé diez productos y aquí costaban menos.'], ['Me lo dijo el dueño.']] }, [
-          ['En la lección de tesis y razones viste que la razón responde «por qué».', {}],
-          ['Arriba está la tesis que se defiende.', { luz: [0] }],
-          ['Comparar diez productos es una pata firme.', { luz: [1], nota: { 1: 'firme' } }],
-          ['Que lo diga el dueño es una pata débil: a él le conviene.', { luz: [2], nota: { 2: 'débil' } }],
-          ['Fortalecer es poner una pata más firme; debilitar, aflojar una.', {}],
-        ], 'Una razón pesa más si se puede comprobar y si quien la da no gana nada.'),
-        xpHaz('hoja', 'Tesis: «La nueva cancha sintética atrae más gente». Subraya la razón más **firme**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El entrenador dice que se ve bonita.'], ['Antes iban 40 personas al mes; ahora van 120.'], ['La cancha es verde.']], pista: 'Esa no se puede comprobar o no responde por qué. Busca algo que se cuente.' }, 'Contar a la gente antes y después es una pata firme.')],
-    ],
-    despues: [
-      ['Más difícil: descartar la otra causa',
-        xpMira('hoja', 'Un paso más: también **fortalece** descartar otra causa. Si quitas la duda, la tesis queda más firme.', { letras: ['tesis', 'a', 'b', 'c'], paras: [['Las clases de música subieron las notas de matemáticas.'], ['Los de música también tenían más horas de tutoría.'], ['Los dos grupos tenían las mismas tutorías.'], ['La profesora de música es nueva.']] }, [
-          ['Arriba está la tesis.', { luz: [0] }],
-          ['La a trae otra causa posible: debilita.', { luz: [1], nota: { 1: 'debilita' } }],
-          ['La b quita esa duda: los grupos eran iguales en tutorías.', { luz: [2], nota: { 2: 'fortalece' } }],
-          ['Sin otra diferencia, la música queda como explicación.', { luz: [0, 2] }],
-          ['La c no cambia nada: no pesa.', { luz: [3], nota: { 3: 'no pesa' } }],
-        ], 'Debilita lo que trae otra causa; fortalece lo que la descarta.'),
-        xpHaz('hoja', 'Tesis: «El nuevo horario de la ruta bajó las llegadas tarde». Subraya el dato que la **fortalece**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Ese mes abrieron un puente que acorta el camino.'], ['En ese tiempo no cambió nada más en el colegio ni en las vías.'], ['La ruta es amarilla.']], pista: 'Ese dato trae otra causa o no pesa. Busca el que descarta otras explicaciones.' }, 'Si nada más cambió, el horario queda como explicación.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Cuál afirmación **debilita** el argumento?». La trampa es la opción que habla del tema pero no pesa.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Desde que el barrio tiene cámaras, bajaron los robos. Las cámaras evitan el delito.'], ['Las cámaras son costosas.'], ['Ese mismo año llegó una patrulla fija al barrio.'], ['Los vecinos están contentos con las cámaras.'], ['Las cámaras nunca fallan.']] }, [
-        ['La pregunta: ¿qué debilita la idea de que las cámaras evitan robos?', { luz: [0] }],
-        ['A habla de las cámaras, pero el precio no cambia la causa.', { luz: [1], nota: { 1: 'no pesa' } }],
-        ['C habla de gusto, no de robos: tampoco pesa.', { luz: [3], nota: { 3: 'no pesa' } }],
-        ['D más bien apoya, y además es un absoluto.', { luz: [4], nota: { 4: 'apoya' } }],
-        ['B trae otra causa posible: la patrulla. Esa debilita.', { luz: [2], nota: { 2: 'debilita' } }],
-      ], 'Para debilitar una causa, busca otra explicación del mismo resultado.'),
-      xpHaz('hoja', '«Los que desayunan bien sacan mejores notas. Desayunar mejora el estudio». ¿Qué debilita el argumento?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['El desayuno tiene frutas.'], ['Los que desayunan bien también duermen más horas.'], ['Muchos colegios dan desayuno.'], ['Todos los que desayunan ganan el año.']], pista: 'Esa opción habla del desayuno, pero no cambia la causa. Busca otra explicación de las notas.' }, 'Dormir más es otra causa posible de las buenas notas.')],
-    cierre: 'Pesa cada razón: lo comprobable sostiene, otra causa debilita y descartarla fortalece.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-4.js
-// Preicfes · Lectura Crítica, mundo 4 «Textos Literarios» (Explora, escena «hoja»). Textos cortos propios.
-xpLec('icf-lc-literario-1', [
-  ['¿Quién cuenta?',
-    xpMira('hoja', 'Empecemos por la idea: el **narrador** es la voz que cuenta, no quien firma el libro.', { letras: ['A', 'B', 'C'], paras: [['Yo vi caer el árbol y corrí.'], ['Él vio caer el árbol y corrió.'], ['Ella temía, aunque nadie lo supo nunca.']] }, [
-      ['«Yo vi»: quien cuenta está dentro de la historia.', { luz: [0], nota: { 0: 'primera persona' } }],
-      ['«Él vio»: lo cuenta alguien desde afuera.', { luz: [1], nota: { 1: 'tercera persona' } }],
-      ['Si sabe lo que nadie supo, lo sabe todo.', { luz: [2], nota: { 2: 'sabe todo' } }],
-      ['Un narrador niño puede tener un autor de ochenta años.', {}],
-      ['Por eso no digas «el autor» cuando habla el narrador.', {}],
-    ], 'Yo: dentro. Él o ella: desde afuera. El autor inventa esa voz.'),
-    xpHaz('hoja', 'Subraya la que cuenta alguien **de adentro** de la historia.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Marta abrió la carta y lloró.'], ['El viejo pensaba en el mar.'], ['Mi hermana abrió la carta y no quiso leérmela.']], pista: 'Busca «mi», «me» o «yo».' }, '«Mi hermana» y «leérmela»: quien cuenta es un personaje.')],
-  ['Por lo que hacen',
-    xpMira('hoja', 'Segunda idea: un personaje se conoce por **sus actos**, más que por lo que le dicen.', { paras: [['Todos decían que Elías era tacaño.'], ['Cada mes dejaba pan en la puerta de la viuda.'], ['Golpeaba y se iba antes de que abriera.']] }, [
-      ['Esto es lo que otros dicen de él.', { luz: [0], nota: { 0: 'lo que dicen' } }],
-      ['Esto es lo que hace de verdad.', { luz: [1], nota: { 1: 'lo que hace' } }],
-      ['Y lo hace sin que lo vean: no busca aplausos.', { luz: [2], nota: { 2: 'sin ser visto' } }],
-      ['Conclusión: es generoso, aunque digan otra cosa.', { luz: [1, 2] }],
-      ['El texto nunca usó esa palabra: la dedujiste.', {}],
-    ], 'Mira lo que hace y di qué muestra: eso se deduce.'),
-    xpHaz('hoja', '«Revisó tres veces la cerradura, se acostó y volvió a levantarse». Subraya lo que muestra.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Tiene mucho sueño.'], ['Está intranquilo.'], ['Es cerrajero.']], pista: '¿Por qué alguien revisa tantas veces lo mismo?' }, 'Revisar y levantarse otra vez muestran inquietud.')],
-  ['Lo que cambia',
-    xpMira('hoja', 'Tercera idea: un cuento vive de **un cambio**.', { paras: [['Iris le temía al perro de la esquina.'], ['Una noche de lluvia lo oyó llorar.'], ['Salió con una toalla.'], ['Hoy duerme a los pies de su cama.']] }, [
-      ['Al comienzo hay una situación: le teme.', { luz: [0], nota: { 0: 'comienzo' } }],
-      ['Algo la rompe: lo oye llorar.', { luz: [1], nota: { 1: 'conflicto' } }],
-      ['El personaje decide y actúa.', { luz: [2], nota: { 2: 'decisión' } }],
-      ['Al final, algo ya no es igual.', { luz: [3], nota: { 3: 'final' } }],
-      ['Compara el principio con el final y tendrás el tema.', { luz: [0, 3] }],
-    ], 'Comienzo, conflicto, decisión y final: el tema está en el cambio.'),
-    xpHaz('hoja', 'Pon al margen qué es cada parte.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['final', 'comienzo', 'conflicto'], meta: [1, 2, 0], paras: [['Joel nunca cantaba en público.'], ['Un día enfermó el solista y nadie más sabía la letra.'], ['Ahora le piden otra.']], pista: 'Alguna no va ahí: busca «nunca», «un día» y «ahora».' }, '«Nunca» abre, «un día» rompe y «ahora» cierra.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Mi abuelo no sabía leer. Cada noche abría el periódico, pasaba las hojas despacio y me decía: “Hoy no hay nada”». Subraya lo que se deduce.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Al abuelo le aburrían las noticias.'], ['Al abuelo le daba pena no saber leer.'], ['El periódico venía en blanco.']], pista: 'Junta que no sabía leer con lo que hacía cada noche.' }, 'Finge leer ante su nieto: le daba pena no saber.')],
-], 'Di quién cuenta, mira lo que hacen y compara el comienzo con el final.');
-
-xpLec('icf-lc-literario-2', [
-  ['Como y es',
-    xpMira('hoja', 'Empecemos por la idea: una **imagen** dice una cosa con otra.', { paras: [['Sus manos eran ásperas.'], ['Sus manos eran como corteza.'], ['Sus manos, dos raíces viejas.']] }, [
-      ['Esto es literal: describe tal cual.', { luz: [0], nota: { 0: 'literal' } }],
-      ['Con «como» se comparan dos cosas.', { luz: [1], nota: { 1: 'símil' } }],
-      ['Sin «como», una cosa pasa a ser la otra.', { luz: [2], nota: { 2: 'metáfora' } }],
-      ['Las tres hablan de manos gastadas por el trabajo.', { luz: [0, 1, 2] }],
-      ['Pregunta siempre en qué se parecen las dos cosas.', {}],
-    ], 'Símil: con «como». Metáfora: una cosa es la otra.'),
-    xpHaz('hoja', 'Subraya la **metáfora**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['La noche es un pozo.'], ['La noche es como un pozo.'], ['La noche es oscura.']], pista: 'Una compara con «como» y otra es literal.' }, 'Dice que la noche **es** un pozo, sin «como».')],
-  ['Dar vida y exagerar',
-    xpMira('hoja', 'Segunda idea: se puede **dar vida** a las cosas o **exagerar** para que se sienta.', { paras: [['La puerta se quejó al abrir.'], ['Esperé mil años en esa fila.'], ['Qué puntual: llegaste dos horas tarde.']] }, [
-      ['Una puerta no se queja: le dieron rasgos de persona.', { luz: [0], nota: { 0: 'personificación' } }],
-      ['Nadie espera mil años: es una exageración.', { luz: [1], nota: { 1: 'hipérbole' } }],
-      ['Y aquí se dice lo contrario de lo que se piensa.', { luz: [2], nota: { 2: 'ironía' } }],
-      ['Ninguna quiere engañar: quieren que sientas algo.', {}],
-      ['Traduce: ¿qué pasó de verdad?', {}],
-    ], 'Dar vida, exagerar o decir lo contrario: traduce a lo que pasó.'),
-    xpHaz('hoja', 'Pon al margen la figura de cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['ironía', 'personificación', 'hipérbole'], meta: [1, 2, 0], paras: [['El viento leía los periódicos de la plaza.'], ['Tengo un millón de tareas.'], ['¡Qué silencio!, dijo en medio del ruido.']], pista: 'Alguna no va ahí: ¿da vida, exagera o dice lo contrario?' }, 'El viento lee, un millón exagera y el silencio es ironía.')],
-  ['Objetos que cargan algo',
-    xpMira('hoja', 'Tercera idea: un **símbolo** es un objeto que carga con algo más.', { paras: [['En la mesa siempre había un plato de más.'], ['Nadie lo usaba, nadie lo quitaba.'], ['El día que llegó la carta, mamá lo guardó.']] }, [
-      ['Un plato de más no es solo loza.', { luz: [0], nota: { 0: 'objeto' } }],
-      ['Que nadie lo quite muestra que alguien falta.', { luz: [1], nota: { 1: 'espera' } }],
-      ['Guardarlo es dejar de esperar.', { luz: [2], nota: { 2: 'cambio' } }],
-      ['El plato es la espera de esa familia.', { luz: [0, 2] }],
-      ['Un símbolo se nota porque vuelve y porque algo le pasa.', {}],
-    ], 'Símbolo: un objeto que vuelve y cambia con los personajes.'),
-    xpHaz('hoja', 'Al comienzo la ventana está clausurada; al final ella la abre y entra el sol. Subraya lo que representa abrirla.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Que hace calor.'], ['Que la ventana es nueva.'], ['Que vuelve a vivir hacia afuera.']], pista: '¿Qué cambió en ella, además de la ventana?' }, 'Pasa de encerrada a abierta: la ventana es ella.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«El reloj de la sala se murió el mismo día que el abuelo, y nadie quiso darle cuerda». Subraya lo que sugiere.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El reloj era de mala calidad.'], ['La familia detuvo su vida por la pérdida.'], ['Nadie sabía darle cuerda.']], pista: 'Mira qué personifica y qué significa no querer darle cuerda.' }, 'El reloj detenido representa a la familia en duelo.')],
-], 'Reconoce la figura, tradúcela y pregunta qué carga el objeto.');
-
-xpLec('icf-lc-literario-3', [
-  ['La voz del poema',
-    xpMira('hoja', 'Empecemos por la idea: en un poema habla **una voz**, que no es el poeta.', { paras: [['Soy la silla del patio,'], ['guardo el peso de los que se fueron.'], ['Nadie me pregunta por mis piernas.']] }, [
-      ['¿Quién habla? Una silla, no una persona.', { luz: [0], nota: { 0: 'la voz' } }],
-      ['Nos cuenta lo que siente: guarda ausencias.', { luz: [1], nota: { 1: 'lo que siente' } }],
-      ['Y se queja con un poco de humor.', { luz: [2], nota: { 2: 'el tono' } }],
-      ['El poeta la inventó para decir algo suyo.', {}],
-      ['Pregunta primero quién habla y a quién.', {}],
-    ], 'La voz poética habla; el poeta la inventa.'),
-    xpHaz('hoja', '«Río, llévame la pena / que no la quiero contar». Subraya a quién le habla la voz.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Al río'], ['A la pena'], ['A los lectores']], pista: '¿A quién nombra antes de pedir algo?' }, 'Nombra al río y le pide que se lleve la pena.')],
-  ['Repetir y sonar',
-    xpMira('hoja', 'Segunda idea: en un poema se **repite** para que algo pese.', { paras: [['Vuelvo a la casa,'], ['vuelvo a la puerta,'], ['vuelvo a tu nombre.'], ['Y no estás.']] }, [
-      ['«Vuelvo» empieza tres versos: es una anáfora.', { luz: [0, 1, 2], nota: { 0: 'anáfora' } }],
-      ['Cada vuelta lo acerca más a alguien.', { luz: [2] }],
-      ['El cuarto verso rompe la repetición.', { luz: [3], nota: { 3: 'se rompe' } }],
-      ['Ahí está el golpe: la persona no está.', { luz: [3] }],
-      ['Donde se rompe el ritmo suele estar lo importante.', {}],
-    ], 'La repetición pesa; donde se rompe, está el golpe.'),
-    xpHaz('hoja', 'Subraya el verso que **rompe** la repetición.', { modo: 'toca', letras: ['1', '2', '3', '4'], meta: [3], paras: [['Nadie apagó la luz,'], ['nadie cerró la puerta,'], ['nadie lloró en la sala.'], ['Solo el perro lo supo.']], pista: 'Tres versos empiezan igual.' }, '«Solo el perro» rompe la serie de «nadie».')],
-  ['Tema y tono',
-    xpMira('hoja', 'Tercera idea: el **tema** es de qué habla en el fondo; el **tono**, con qué sentimiento.', { paras: [['Cosía mi abuela botones,'], ['cosía la tarde al mantel,'], ['y una noche, sin hilo,'], ['se nos descosió.']] }, [
-      ['En la superficie, una abuela que cose.', { luz: [0], nota: { 0: 'superficie' } }],
-      ['Coser la tarde: unía a la familia.', { luz: [1] }],
-      ['Sin hilo y descosida: murió.', { luz: [2, 3], nota: { 3: 'lo que pasó' } }],
-      ['Tema: la pérdida de quien une a una familia.', { luz: [1, 3] }],
-      ['Tono: tierno y triste, sin gritar.', {}],
-    ], 'Superficie, fondo y sentimiento: tema y tono.'),
-    xpHaz('hoja', '«Mi escuela tiene goteras, / tiene un balde por pupitre, / y aun así me sé de memoria / el color de su campana». Subraya el tono.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Furioso'], ['Cariñoso, a pesar de todo'], ['Indiferente']], pista: 'Mira qué viene después de «aun así».' }, '«Aun así» cambia la queja por cariño.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«El mar no tiene memoria, / por eso canta. / Yo, que sí tengo, / lo escucho». Subraya lo que sugiere.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['El mar olvida a los pescadores.'], ['La voz sabe cantar mejor.'], ['Recordar le impide a la voz estar alegre.']], pista: 'Compara por qué canta uno y por qué el otro solo escucha.' }, 'Quien recuerda no canta: escucha. La memoria pesa.')],
-], 'Quién habla, qué se repite, de qué trata y con qué sentimiento.');
-;
-//#archivo js/explora-icf-lc-4-pasos.js
-// Preicfes · Lectura Crítica, mundo 4 «Textos Literarios», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): texto literario,
-// narrador, personaje, sentido figurado, verso, estrofa y voz poética definidos desde cero; luego el narrador que sabe poco, la
-// figura que cambia con el contexto, el tono que choca con las palabras y las trampas del examen. Textos breves propios.
-{
-  xpAmplia('icf-lc-literario-1', {
-    conecta: 'icf-lc-estructura-3',
-    desde: [
-      ['Desde cero: qué es un texto literario',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **texto literario** inventa un mundo con palabras: un cuento, una novela, un poema.', { paras: [['Una noticia: «El martes llovió en Pasto».'], ['Un cuento: «Esa tarde la lluvia llegó a Pasto buscando a alguien».']] }, [
-          ['En la lección de voces viste que no siempre habla quien escribe.', {}],
-          ['La noticia informa un hecho real.', { luz: [0], nota: { 0: 'informa' } }],
-          ['El cuento inventa: la lluvia busca a alguien.', { luz: [1], nota: { 1: 'inventa' } }],
-          ['En un cuento, la voz que cuenta se llama narrador.', { luz: [1] }],
-          ['Los seres a quienes les pasa la historia son los personajes.', {}],
-          ['Y lo que les pasa, en orden, es la trama.', {}],
-        ], 'Literatura: un mundo inventado. Narrador: quien cuenta. Personajes: a quienes les pasa.'),
-        xpHaz('hoja', 'Pon al margen qué es cada parte del cuento.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['personaje', 'narrador', 'trama'], meta: [1, 0, 2], paras: [['«Yo lo vi todo desde la ventana».'], ['Don Tulio, el zapatero del barrio.'], ['Perdió su martillo, lo buscó y lo encontró.']], pista: 'Alguno no va ahí: ¿quién cuenta, a quién le pasa y qué pasa?' }, 'El «yo» cuenta, don Tulio vive la historia y lo que pasa es la trama.')],
-    ],
-    despues: [
-      ['Más difícil: el narrador que sabe poco',
-        xpMira('hoja', 'Un paso más: un narrador puede **equivocarse** o saber poco. Lo que él cree no siempre es lo que pasó.', { paras: [['Yo tenía seis años y estaba seguro:'], ['papá se iba cada lunes porque le gustaba el bus.'], ['Volvía cansado, con olor a cemento y las manos rotas.']] }, [
-          ['Narra un niño de seis años.', { luz: [0], nota: { 0: 'narrador niño' } }],
-          ['Él cree que el papá viaja por gusto.', { luz: [1], nota: { 1: 'lo que cree' } }],
-          ['Pero las pistas dicen otra cosa: cemento y manos rotas.', { luz: [2], nota: { 2: 'las pistas' } }],
-          ['El lector entiende más que el narrador: el papá trabaja duro.', { luz: [1, 2] }],
-          ['No confundas lo que cree el narrador con lo que muestra el texto.', {}],
-        ], 'Si el narrador sabe poco, las pistas dicen más que sus palabras.'),
-        xpHaz('hoja', '«Mi hermana dice que ya no le gusta bailar. Cada noche, con la puerta cerrada, se oye música y el piso cruje». Subraya lo que se deduce.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Odia la música.'], ['Sigue bailando a escondidas.'], ['El piso está dañado.']], pista: 'Junta lo que dice la hermana con lo que se oye cada noche.' }, 'Lo que hace contradice lo que dice: sigue bailando.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «Del personaje se puede afirmar que…». La buena sale de **lo que hace**, no de lo que dicen de él.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Todos llamaban a Rubiela «la brava». Pero cuando el perro del vecino se enfermó, ella pasó la noche cuidándolo y nunca lo contó.'], ['Es brava, como dicen todos.'], ['Es cariñosa, aunque no lo muestre.'], ['Es veterinaria.'], ['Odia a los vecinos.']] }, [
-        ['La pregunta: ¿qué se puede afirmar de Rubiela?', { luz: [0] }],
-        ['A repite lo que dicen otros, no lo que ella hace.', { luz: [1], nota: { 1: 'lo que dicen' } }],
-        ['C inventa un oficio que el texto no menciona.', { luz: [3], nota: { 3: 'no está' } }],
-        ['D contradice lo que hizo por el perro del vecino.', { luz: [4], nota: { 4: 'al revés' } }],
-        ['B sale de sus actos: cuida y no lo cuenta.', { luz: [2], nota: { 2: 'se deduce' } }],
-      ], 'El personaje se conoce por sus actos; las opiniones de otros pueden ser la trampa.'),
-      xpHaz('hoja', '«Mi abuela guardaba las cartas del abuelo en una caja. Nunca la abría, pero la limpiaba cada día». Subraya lo que se deduce de la abuela.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Tenía muchas cajas.'], ['Las cartas no le importaban.'], ['Cuidaba un recuerdo valioso.'], ['El abuelo vivía con ella.']], pista: 'Junta las dos acciones: no abrirla y limpiarla cada día.' }, 'Limpiar la caja cada día muestra que el recuerdo le importa.')],
-    cierre: 'Distingue autor y narrador, mira lo que hacen los personajes y compara el comienzo con el final.',
-  });
-
-  xpAmplia('icf-lc-literario-2', {
-    conecta: 'icf-lc-literario-1',
-    desde: [
-      ['Desde cero: literal y figurado',
-        xpMira('hoja', 'Antes de las palabras difíciles: el **sentido literal** es lo que dicen las palabras tal cual; el **figurado**, lo que quieren decir.', { paras: [['Me muero de hambre.'], ['Ese examen fue un hueso.'], ['Mi mamá tiene un corazón de oro.']] }, [
-          ['En la lección del narrador viste que las pistas dicen más que las palabras.', {}],
-          ['Nadie se muere por almorzar tarde: es una manera de hablar.', { luz: [0], nota: { 0: 'mucha hambre' } }],
-          ['Un examen no es un hueso: se dice que fue difícil.', { luz: [1], nota: { 1: 'difícil' } }],
-          ['Un corazón de oro no brilla: habla de bondad.', { luz: [2], nota: { 2: 'bondad' } }],
-          ['Las usas a diario: se llaman figuras.', {}],
-          ['Leer una figura es traducirla a lo que de verdad pasa.', {}],
-        ], 'Literal: lo que dicen las palabras. Figurado: lo que quieren decir. Las figuras se traducen.'),
-        xpHaz('hoja', 'Pon al margen qué quiere decir cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['está muy cansado', 'es muy pequeño', 'está muy bravo'], meta: [1, 2, 0], paras: [['Ese apartamento es una caja de fósforos.'], ['Juan echa humo por las orejas.'], ['Llegué muerto del trabajo.']], pista: 'Alguno no va ahí: traduce cada frase a lo que pasa de verdad.' }, 'Una caja diminuta, humo de rabia y un cansancio enorme.')],
-    ],
-    despues: [
-      ['Más difícil: la figura cambia con el contexto',
-        xpMira('hoja', 'Un paso más: una figura no tiene un sentido fijo. El **contexto** de la historia decide qué quiere decir.', { paras: [['Cuando el hijo se fue, la casa quedó en invierno.'], ['Cuando nació la niña, se acabó el invierno de la casa.'], ['En Bogotá el invierno trae aguaceros.']] }, [
-          ['Aquí «invierno» no habla del clima: habla de tristeza.', { luz: [0], nota: { 0: 'tristeza' } }],
-          ['Aquí la misma imagen se cierra: volvió la alegría.', { luz: [1], nota: { 1: 'fin de la tristeza' } }],
-          ['Y aquí «invierno» es literal: la temporada de lluvias.', { luz: [2], nota: { 2: 'literal' } }],
-          ['La palabra es la misma; el contexto cambia el sentido.', { luz: [0, 2] }],
-          ['Pregunta qué pasó en la historia cuando aparece la figura.', {}],
-        ], 'El sentido de una figura sale de lo que pasa en la historia, no del diccionario.'),
-        xpHaz('hoja', '«Después de la pelea, entre los dos hermanos se levantó un muro». Subraya lo que significa el muro.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Construyeron una pared en la casa.'], ['Dejaron de hablarse.'], ['Se volvieron más fuertes.']], pista: 'Esa lectura es literal o no sale de la pelea. ¿Qué pasa entre dos personas después de pelear?' }, 'El muro es la distancia que dejó la pelea.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «La expresión X tiene el mismo sentido que…». Hay que traducir la figura sin quedarse en sus palabras.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Desde que cerró la fábrica, el pueblo es un reloj parado».'], ['el pueblo tiene un reloj dañado'], ['en el pueblo la vida se detuvo'], ['el pueblo llega tarde a todo'], ['el pueblo desapareció']] }, [
-        ['La pregunta: ¿qué quiere decir «un reloj parado»?', { luz: [0] }],
-        ['A lo toma literal: la trampa de las mismas palabras.', { luz: [1], nota: { 1: 'literal' } }],
-        ['C usa la idea de tiempo, pero cambia el sentido.', { luz: [3], nota: { 3: 'otro sentido' } }],
-        ['D exagera: el pueblo sigue ahí, solo quieto.', { luz: [4], nota: { 4: 'exagera' } }],
-        ['B traduce la figura: sin la fábrica, nada se mueve.', { luz: [2], nota: { 2: 'mismo sentido' } }],
-      ], 'Traduce la figura a lo que pasó en la historia y busca la opción que lo diga.'),
-      xpHaz('hoja', '«Cuando le dieron la noticia, a Marina se le vino el mundo encima». ¿Qué expresión tiene el mismo sentido?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Marina se cayó.'], ['Marina sintió un dolor enorme.'], ['Hubo un temblor.'], ['Marina se puso contenta.']], pista: 'Esa opción toma la frase al pie de la letra o le cambia el sentimiento.' }, 'Que el mundo se le venga encima es sentir un golpe enorme.')],
-    cierre: 'Traduce cada figura a lo que pasa en la historia: el contexto decide su sentido.',
-  });
-
-  xpAmplia('icf-lc-literario-3', {
-    conecta: 'icf-lc-literario-2',
-    desde: [
-      ['Desde cero: verso, estrofa y voz poética',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **poema** se escribe en renglones cortos, los **versos**. Un grupo de versos es una **estrofa**.', { paras: [['La lluvia toca el techo,', 'cuenta los días que faltan.'], ['Yo, desde la cama,', 'le contesto con mi calma.']] }, [
-          ['En la lección de figuras viste que una imagen dice una cosa con otra.', {}],
-          ['Cada renglón corto es un verso.', { luz: [0], nota: { 0: 'verso' } }],
-          ['Los versos juntos forman una estrofa.', { luz: [0, 1], nota: { 0: 'estrofa 1' } }],
-          ['Quien habla en el poema es la voz poética: aquí, un «yo».', { luz: [2], nota: { 1: 'voz poética' } }],
-          ['La voz no es el poeta: es alguien que él inventa.', {}],
-        ], 'Verso: un renglón. Estrofa: un grupo de versos. Voz poética: quien habla en el poema.'),
-        xpHaz('hoja', '«Soy el bus de la última ruta, / llevo cansancio y canciones». Subraya quién es la **voz poética**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El poeta'], ['Un bus'], ['Los pasajeros']], pista: 'Busca quién dice «soy».' }, 'Habla un bus: el poeta le prestó la voz.')],
-    ],
-    despues: [
-      ['Más difícil: el tono que choca con las palabras',
-        xpMira('hoja', 'Un paso más: un poema puede hablar de algo alegre con un **tono** triste. En ese choque está el sentido.', { paras: [['Qué bonita la fiesta,'], ['todos bailan en la sala;'], ['yo cuido tu silla vacía'], ['por si vuelves a la casa.']] }, [
-          ['Empieza alegre: una fiesta bonita.', { luz: [0, 1], nota: { 0: 'alegría' } }],
-          ['El tercer verso cambia todo: una silla vacía.', { luz: [2], nota: { 2: 'ausencia' } }],
-          ['La voz no baila: espera a alguien que no está.', { luz: [2, 3] }],
-          ['El tono final es triste, aunque haya fiesta.', { luz: [3], nota: { 3: 'tono triste' } }],
-          ['Tema: la ausencia en medio de la alegría de otros.', { luz: [0, 2] }],
-        ], 'Cuando la alegría de afuera choca con la voz, el tono está en lo que siente la voz.'),
-        xpHaz('hoja', '«Me regalaron un balcón frente al mar, / y yo, que no sé nadar, / lo miro de lejos, con miedo». Subraya el tono.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Feliz'], ['Temeroso'], ['Burlón']], pista: 'Mira cómo dice la voz que mira el mar.' }, 'El regalo es bonito, pero la voz mira «con miedo».')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «En el poema, la voz poética…» o «el tono del poema es…». Las trampas confunden la voz con el poeta.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Soy la quebrada del pueblo: / me tiraron llantas y botellas, / y aun así les doy agua cada mañana».'], ['El poeta vive junto a una quebrada.'], ['La quebrada reprocha el daño, pero sigue dando.'], ['La quebrada está feliz con su basura.'], ['El poema enseña a reciclar llantas.']] }, [
-        ['La pregunta: ¿qué expresa la voz poética?', { luz: [0] }],
-        ['A confunde la voz con el poeta: aquí habla la quebrada.', { luz: [1], nota: { 1: 'no es el poeta' } }],
-        ['C ignora el reproche: nadie está feliz con llantas encima.', { luz: [3], nota: { 3: 'al revés' } }],
-        ['D convierte el poema en una lección que no da.', { luz: [4], nota: { 4: 'no está' } }],
-        ['B junta la queja y el «aun así»: esa es.', { luz: [2], nota: { 2: 'sí' } }],
-      ], 'Pregunta quién habla, de qué se queja y qué cambia después de palabras como «aun así».'),
-      xpHaz('hoja', '«Me fui del campo a la ciudad grande; / tengo luz, tengo ruido, tengo prisa, / y cada noche sueño con gallinas». ¿Qué expresa la voz?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Odia el campo.'], ['Extraña la vida del campo.'], ['Le encanta la prisa.'], ['El poeta cría gallinas.']], pista: 'Mira con qué sueña cada noche y qué viene después de tanto «tengo».' }, 'Tiene de todo, pero sueña con el campo: lo extraña.')],
-    cierre: 'En un poema, pregunta quién habla, con qué tono y qué cambia cuando se rompe lo que se repite.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-5.js
-// Preicfes · Lectura Crítica, mundo 5 «Textos Filosóficos» (Explora, escena «hoja»). Textos cortos propios.
-xpLec('icf-lc-filosofico-1', [
-  ['Una pregunta distinta',
-    xpMira('hoja', 'Empecemos por la idea: una pregunta **filosófica** no se cierra con más datos.', { letras: ['A', 'B', 'C', 'D'], paras: [['¿Cuánto mide esta mesa?'], ['¿Qué hace que algo sea una mesa?'], ['¿Quién ganó el partido?'], ['¿Qué es ganar justamente?']] }, [
-      ['Esta se contesta con un metro.', { luz: [0], nota: { 0: 'con datos' } }],
-      ['Esta no: hay que pensar qué entendemos por mesa.', { luz: [1], nota: { 1: 'filosófica' } }],
-      ['Esta se contesta mirando el marcador.', { luz: [2], nota: { 2: 'con datos' } }],
-      ['Esta pregunta qué significa una idea.', { luz: [3], nota: { 3: 'filosófica' } }],
-      ['La prueba: ¿un dato nuevo cerraría la discusión?', { luz: [1, 3] }],
-    ], 'Si un dato la cierra, no es filosófica.'),
-    xpHaz('hoja', 'Subraya la pregunta **filosófica**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['¿Cuántos años vive un perro?'], ['¿Dónde se inventó el ajedrez?'], ['¿Tienen derechos los animales?']], pista: 'Busca la que no se cierra averiguando un dato.' }, 'Hay que pensar qué es un derecho y quién lo tiene.')],
-  ['Probar y objetar',
-    xpMira('hoja', 'Segunda idea: el filósofo **prueba** una respuesta y le **busca problemas**.', { paras: [['¿Qué es un amigo?'], ['Alguien que siempre está de acuerdo conmigo.'], ['Pero entonces un adulador sería el mejor amigo.'], ['Un amigo es quien quiere mi bien, aunque me contradiga.']] }, [
-      ['Primero, se hace la pregunta.', { luz: [0], nota: { 0: 'pregunta' } }],
-      ['Después, una respuesta que suena bien.', { luz: [1], nota: { 1: 'se prueba' } }],
-      ['Y un caso que la pone en problemas.', { luz: [2], nota: { 2: 'objeción' } }],
-      ['Por eso la cambia por una mejor.', { luz: [3], tacha: [1], nota: { 3: 'nueva respuesta' } }],
-      ['Lo que se descarta no es lo que el autor defiende.', { luz: [1], tacha: [1] }],
-    ], 'Pregunta, intento, objeción y nueva respuesta.'),
-    xpHaz('hoja', 'Pon al margen el papel de cada oración.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['objeción', 'lo que defiende', 'se prueba'], meta: [2, 0, 1], paras: [['Ser valiente sería no sentir miedo.'], ['Pero quien no conoce el peligro no es valiente: es imprudente.'], ['Ser valiente es actuar bien a pesar del miedo.']], pista: 'Alguna no va ahí: busca «sería», «pero» y la que queda al final.' }, 'Se prueba, se objeta y se defiende otra.')],
-  ['Imaginar para pensar',
-    xpMira('hoja', 'Tercera idea: un **experimento mental** imagina un caso para probar una idea.', { paras: [['Idea: ser feliz es sentir placer.'], ['Supongamos una máquina que da placer para siempre.'], ['Habría que vivir conectado, sin amigos ni proyectos.'], ['¿Aceptarías? Si no, la felicidad es más que placer.']] }, [
-      ['Esta es la idea que se quiere probar.', { luz: [0], nota: { 0: 'idea' } }],
-      ['«Supongamos» abre un caso imaginado.', { luz: [1], nota: { 1: 'caso imaginado' } }],
-      ['El caso se lleva hasta el final.', { luz: [2] }],
-      ['Y se pregunta si aceptamos el resultado.', { luz: [3], nota: { 3: 'prueba' } }],
-      ['No importa si la máquina existe: prueba la idea.', { luz: [1] }],
-    ], '«Supongamos que…»: un caso para poner a prueba una idea.'),
-    xpHaz('hoja', '«Supongamos que un anillo te hace invisible. ¿Seguirías siendo honesto?». Subraya para qué sirve el caso.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Para pensar si somos honestos solo porque nos ven.'], ['Para probar que hay anillos mágicos.'], ['Para contar un cuento de fantasía.']], pista: 'Pregunta qué idea se pone a prueba.' }, 'Prueba si la honestidad depende de que nos vean.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Dicen que toda ley es justa. Pero hubo leyes que permitían esclavos. Sostengo que la justicia es la medida de la ley». Subraya lo que **defiende** el autor.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Que toda ley es justa.'], ['Que hubo esclavitud.'], ['Que las leyes se juzgan según la justicia.']], pista: 'Busca lo que viene después de «sostengo».' }, 'La primera se descarta, la segunda es el ejemplo y la tercera es la tesis.')],
-], 'Reconoce la pregunta, sigue los intentos y encuentra lo que queda en pie.');
-
-xpLec('icf-lc-filosofico-2', [
-  ['Definir y distinguir',
-    xpMira('hoja', 'Empecemos por la idea: el autor le pone **nombre** a una idea y la **separa** de otra.', { paras: [['Llamaré «información» a un dato suelto.'], ['Llamaré «saber» a un dato que sé usar.'], ['Tener mil datos no es saber.']] }, [
-      ['«Llamaré» anuncia una definición.', { luz: [0], nota: { 0: 'definición' } }],
-      ['Y otra: son dos ideas distintas.', { luz: [1], nota: { 1: 'definición' } }],
-      ['La diferencia: una se usa y la otra no.', { luz: [0, 1] }],
-      ['Con la distinción saca una consecuencia.', { luz: [2], nota: { 2: 'consecuencia' } }],
-      ['Usa sus palabras como él las definió, no como siempre.', {}],
-    ], 'Busca «llamaré», «entiendo por» y qué separa una idea de otra.'),
-    xpHaz('hoja', 'Según esas definiciones, subraya un caso de **saber**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Recitar la fórmula sin entenderla'], ['Usar la fórmula para arreglar una bomba'], ['Guardar la fórmula en el celular']], pista: 'Saber, aquí, es poder usar el dato.' }, 'Usarla para algo es saber; tenerla, información.')],
-  ['Ejemplo y analogía',
-    xpMira('hoja', 'Segunda idea: un **ejemplo** es un caso; una **analogía** compara con otra cosa.', { paras: [['La costumbre nos vuelve ciegos.'], ['Por ejemplo, ya no oigo el tren que pasa por mi casa.'], ['Es como unas gafas: terminas por no verlas.']] }, [
-      ['Esta es la idea general.', { luz: [0], nota: { 0: 'idea' } }],
-      ['El tren es un caso de esa idea: ejemplo.', { luz: [1], nota: { 1: 'ejemplo' } }],
-      ['Las gafas no son una costumbre: se comparan.', { luz: [2], nota: { 2: 'analogía' } }],
-      ['El ejemplo muestra; la analogía ayuda a imaginar.', { luz: [1, 2] }],
-      ['Pregunta en qué se parecen las dos cosas.', { luz: [0, 2] }],
-    ], 'Ejemplo: un caso. Analogía: otra cosa que se le parece.'),
-    xpHaz('hoja', 'Idea: «Una promesa nos ata». Pon al margen qué es cada oración.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['analogía', 'ejemplo'], meta: [1, 0], paras: [['Dije que iría y fui, aunque llovía.'], ['Es un nudo que uno mismo aprieta.']], pista: 'Mira cuál es un caso de prometer y cuál es otra cosa.' }, 'Ir aunque llueva es un caso; el nudo es una comparación.')],
-  ['Objetar y precisar',
-    xpMira('hoja', 'Tercera idea: una buena objeción **obliga a precisar**.', { paras: [['Mentir siempre está mal.'], ['Se objetará: ¿y una fiesta sorpresa?'], ['Es cierto.'], ['Preciso: está mal engañar para aprovecharse.']] }, [
-      ['Esta es la primera versión: muy amplia.', { luz: [0], nota: { 0: 'primera versión' } }],
-      ['La objeción trae un caso que no encaja.', { luz: [1], nota: { 1: 'objeción' } }],
-      ['El autor la acepta: es honesto.', { luz: [2], nota: { 2: 'acepta' } }],
-      ['Y ajusta su idea para que resista.', { luz: [3], nota: { 3: 'precisa' } }],
-      ['Aceptar una objeción no es abandonar la idea.', { luz: [0, 3] }],
-    ], 'Objeción, reconocimiento y una idea más precisa.'),
-    xpHaz('hoja', '«Todo el que trabaja merece pago. Dirán: ¿y quien ayuda a su madre? Preciso: hablo del trabajo hecho para un desconocido». Subraya lo que cambió.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Ya no cree que haya que pagar.'], ['Cree que la madre debe pagar.'], ['Redujo los casos a los que se aplica su idea.']], pista: 'Compara la idea antes y después de «preciso».' }, 'Sigue siendo su idea, pero para menos casos.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Un autor dice: «Respeto es tomar en serio al otro; miedo, evitarlo». Subraya el caso de **respeto**, según el autor.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Callar para que no se enoje'], ['Discutirle con razones lo que dijo'], ['Cruzar la calle para no verlo']], pista: 'Usa la definición del autor, no la de siempre.' }, 'Discutir con razones es tomarlo en serio; lo demás es evitarlo.')],
-], 'Usa las palabras como el autor las define y sigue cómo las ajusta.');
-;
-//#archivo js/explora-icf-lc-5-pasos.js
-// Preicfes · Lectura Crítica, mundo 5 «Textos Filosóficos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): filosofía, concepto,
-// definición y contraejemplo desde cero; luego lo que el autor expone para tumbarlo, la palabra que redefine y las trampas del examen
-// (estrategia argumentativa, sinónimo de siempre frente a la definición del autor). Textos breves propios.
-{
-  xpAmplia('icf-lc-filosofico-1', {
-    conecta: 'icf-lc-argumento-1',
-    desde: [
-      ['Desde cero: qué es la filosofía',
-        xpMira('hoja', 'Antes de las palabras difíciles: la **filosofía** se pregunta por lo que damos por hecho: qué es justo, qué es verdad, qué es un amigo.', { paras: [['¿Cuánto cuesta el pasaje del bus?'], ['¿Es justo que el pasaje cueste igual para todos?']] }, [
-          ['En la lección de tesis viste que un argumento defiende una idea con razones.', {}],
-          ['La primera pregunta se responde mirando la tarifa.', { luz: [0], nota: { 0: 'con un dato' } }],
-          ['La segunda no: hay que pensar qué es justo.', { luz: [1], nota: { 1: 'filosófica' } }],
-          ['Un texto filosófico responde esas preguntas con argumentos.', {}],
-          ['Por eso tiene tesis, razones y objeciones, como ya viste.', {}],
-        ], 'La filosofía pregunta por lo que damos por hecho y responde con argumentos, no con datos.'),
-        xpHaz('hoja', '**Tacha** las dos preguntas que se cierran con un dato.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 2], paras: [['¿A qué hora abre el banco?'], ['¿Qué hace que una promesa obligue?'], ['¿Cuántos habitantes tiene Neiva?'], ['¿Es bueno decir siempre la verdad?']], pista: 'Alguna de las tachadas no se cierra averiguando un dato.' }, 'La hora y los habitantes se averiguan; las otras se piensan.')],
-    ],
-    despues: [
-      ['Más difícil: lo que el autor expone para tumbarlo',
-        xpMira('hoja', 'Un paso más: el filósofo expone ideas **para tumbarlas**. Un **contraejemplo** es el caso que muestra que una idea general falla.', { paras: [['Se dice que lo que hace la mayoría es lo correcto.'], ['Pero una vez la mayoría del salón se burló de un compañero.'], ['Entonces, que muchos lo hagan no lo vuelve correcto.']] }, [
-          ['Primero, una idea general que el autor expone.', { luz: [0], nota: { 0: 'se expone' } }],
-          ['Luego un caso que no encaja: el contraejemplo.', { luz: [1], nota: { 1: 'contraejemplo' } }],
-          ['Con ese caso, la idea general cae.', { luz: [0], tacha: [0] }],
-          ['Lo que el autor defiende está al final.', { luz: [2], nota: { 2: 'tesis' } }],
-          ['Trampa: elegir la idea expuesta como si fuera del autor.', { luz: [0] }],
-        ], 'Un contraejemplo tumba una idea general; lo que se expone para tumbarlo no es la tesis.'),
-        xpHaz('hoja', '«Dicen que quien estudia mucho siempre gana. Mi hermano estudió noches enteras y perdió». Subraya el **contraejemplo**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Quien estudia mucho siempre gana.'], ['El hermano estudió mucho y perdió.'], ['Estudiar de noche cansa.']], pista: 'Busca el caso que no cumple la idea general.' }, 'Un solo caso que no cumple basta para tumbar un «siempre».')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Qué estrategia usa el autor?». Hay que nombrar **cómo** argumenta: caso imaginado, contraejemplo, definición.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Imagina que pudieras saber todo lo que piensan los demás. ¿Seguirías teniendo amigos? Tal vez la amistad necesita que no lo sepamos todo».'], ['Cita a un experto en amistad.'], ['Plantea un caso imaginado para probar una idea.'], ['Da los datos de una encuesta.'], ['Cuenta una historia real de su vida.']] }, [
-        ['La pregunta: ¿qué estrategia usa el autor?', { luz: [0] }],
-        ['A falla: no hay ninguna cita de nadie.', { luz: [1], nota: { 1: 'no está' } }],
-        ['C falla: no hay ningún número ni encuesta.', { luz: [3], nota: { 3: 'no está' } }],
-        ['D falla: «imagina» no cuenta algo que pasó.', { luz: [4], nota: { 4: 'no es real' } }],
-        ['B: «imagina que» abre un experimento mental.', { luz: [2], nota: { 2: 'estrategia' } }],
-      ], 'Nombra la estrategia por sus marcas: «imagina» es un caso pensado; «por ejemplo», un caso real.'),
-      xpHaz('hoja', '«Dicen que mentir siempre daña. Pero si miento para esconder a un amigo de quien lo persigue, lo salvo». ¿Qué estrategia usa el autor?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0], paras: [['Usa un contraejemplo.'], ['Cita una autoridad.'], ['Da una estadística.'], ['Define la palabra amigo.']], pista: 'Esa estrategia no aparece en el texto. Mira qué hace el caso del amigo con la idea general.' }, 'El caso del amigo tumba el «siempre»: es un contraejemplo.')],
-    cierre: 'Reconoce la pregunta filosófica, sigue lo que se prueba y se descarta, y nombra la estrategia.',
-  });
-
-  xpAmplia('icf-lc-filosofico-2', {
-    conecta: 'icf-lc-filosofico-1',
-    desde: [
-      ['Desde cero: qué es un concepto',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **concepto** es la idea que hay detrás de una palabra. «Silla» junta a todas las sillas, aunque sean distintas.', { paras: [['Una silla de madera, una de plástico y una de ruedas.'], ['Las tres sirven para que se siente una persona.'], ['Una piedra donde me siento no es una silla.']] }, [
-          ['En la lección de la pregunta filosófica viste que se piensa qué es algo.', {}],
-          ['Estas cosas se ven muy distintas.', { luz: [0] }],
-          ['Pero tienen algo en común: eso es el concepto.', { luz: [1], nota: { 1: 'lo común' } }],
-          ['Definir es decir ese algo común en una frase.', {}],
-          ['Y la definición sirve para dejar casos por fuera.', { luz: [2], nota: { 2: 'queda por fuera' } }],
-        ], 'Concepto: la idea común detrás de una palabra. Definir es decirla y marcar sus límites.'),
-        xpHaz('hoja', 'Definición: «Un juego es una actividad con reglas que se hace por gusto». Subraya lo que **no** es un juego, según ella.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Parqués con los primos.'], ['Lavar la loza porque toca.'], ['Fútbol en el recreo.']], pista: 'Mira las dos condiciones: reglas y por gusto.' }, 'Lavar la loza no se hace por gusto: queda por fuera.')],
-    ],
-    despues: [
-      ['Más difícil: la palabra que el autor redefine',
-        xpMira('hoja', 'Un paso más: el autor puede usar una palabra común con un sentido **suyo**. Si respondes con el sentido de siempre, caes.', { paras: [['En este ensayo, «pobreza» no es solo falta de dinero.'], ['Llamo pobreza a no poder elegir cómo vivir.'], ['Así, alguien con plata pero sin libertad es pobre.']] }, [
-          ['Primero avisa que la palabra no tiene su sentido de siempre.', { luz: [0], nota: { 0: 'aviso' } }],
-          ['«Llamo» trae la definición del autor.', { luz: [1], nota: { 1: 'su definición' } }],
-          ['Con ella, un rico puede ser pobre.', { luz: [2], nota: { 2: 'consecuencia' } }],
-          ['Eso suena raro solo si usas el sentido común de pobreza.', { luz: [2] }],
-          ['En filosofía, las palabras significan lo que el autor definió.', {}],
-        ], 'Si el autor define una palabra, responde con su definición, no con la de todos los días.'),
-        xpHaz('hoja', 'Con esa definición de pobreza, subraya el caso de una persona **pobre**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Gana poco, pero eligió su oficio y su lugar.'], ['Tiene dinero, pero no puede salir ni decidir nada.'], ['Compra lo que quiere y viaja.']], pista: 'Usa la definición del autor: no poder elegir cómo vivir.' }, 'Según el autor, es pobre quien no puede elegir, aunque tenga plata.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «Para el autor, X significa…». La trampa es el sentido de diccionario que el autor no usa.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['«Entiendo por generosidad no dar lo que sobra, sino dar tiempo a quien lo necesita».'], ['dar las cosas que sobran'], ['regalar mucho dinero'], ['dedicar tiempo a quien lo necesita'], ['nunca pensar en uno mismo']] }, [
-        ['La pregunta: para el autor, ¿qué es generosidad?', { luz: [0] }],
-        ['A es justo lo que el autor dice que no es.', { luz: [1], nota: { 1: 'descartado' } }],
-        ['B usa el sentido de siempre, no el del autor.', { luz: [2], nota: { 2: 'sentido común' } }],
-        ['D exagera con un absoluto: «nunca».', { luz: [4], nota: { 4: 'absoluto' } }],
-        ['C repite la definición con otras palabras.', { luz: [3], nota: { 3: 'su definición' } }],
-      ], 'Busca «entiendo por» o «llamo» y responde con esa definición, no con la de siempre.'),
-      xpHaz('hoja', '«Llamo disciplina no a obedecer, sino a cumplir lo que uno mismo se propuso». Según el autor, ¿qué caso es disciplina?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Hacer lo que manda el profesor sin pensar.'], ['Terminar el curso que uno decidió hacer.'], ['Hacer lo que todos hacen.'], ['No tener ninguna obligación.']], pista: 'Esa opción usa el sentido de siempre. Aplica la definición: cumplir lo que uno se propuso.' }, 'Terminar lo que uno mismo decidió es disciplina para el autor.')],
-    cierre: 'Busca cómo define el autor cada concepto, úsalo así y separa el ejemplo de la analogía.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-6.js
-// Preicfes · Lectura Crítica, mundo 6 «Textos Discontinuos» (Explora, escena «hoja»). Piezas cortas propias, dibujadas
-// (spec 2026-11-30-discontinuos-dibujados): `paras` describe cada pieza para quien no la ve.
-const DIS = (() => {
-  const pz = (t, f, o = {}) => ({ t, f, ...o });
-  const fig = (t, f, alt, o = {}) => pz(t, f, { alt, ...o });
-  const vi = (esc, g = [], f = [], o = {}) => pz('vineta', f, { esc, g, ...o });
-  const perro = [pz('titular', ['¿Cuánto duerme tu perro?'], { esc: 'perro' }), pz('dato', ['Cachorro: 18 horas.', 'Adulto: 13.']), pz('flecha', ['Más juego', 'Mejor sueño']), pz('menuda', ['Datos de 60 perros de ciudad.'])];
-  return { pz, fig, vi, perro };
-})();
-
-xpLec('icf-lc-discontinuo-1', [
-  ['Cada parte hace algo',
-    xpMira('hoja', 'Empecemos por la idea: una infografía no se lee en fila; **cada parte** hace algo.', { letras: ['título', 'tabla', 'flecha', 'nota'], piezas: DIS.perro, paras: [['¿Cuánto duerme tu perro?'], ['Cachorro: 18 horas. Adulto: 13.'], ['Más juego → mejor sueño'], ['Datos de 60 perros de ciudad.']] }, [
-      ['El título pregunta y dice el tema.', { luz: [0], nota: { 0: 'tema' } }],
-      ['La tabla da las cantidades.', { luz: [1], nota: { 1: 'cuánto' } }],
-      ['La flecha une dos cosas.', { luz: [2], nota: { 2: 'qué lleva a qué' } }],
-      ['La nota dice de dónde salen los datos.', { luz: [3], nota: { 3: 'de dónde' } }],
-      ['Con eso sabes dónde buscar cada respuesta.', {}],
-    ], 'Título, tabla, flecha y nota: cada una responde algo distinto.'),
-    xpHaz('hoja', '¿Dónde buscarías si los datos valen para perros de finca? Subráyalo.', { modo: 'toca', letras: ['título', 'tabla', 'flecha', 'nota'], meta: [3], piezas: DIS.perro, paras: [['¿Cuánto duerme tu perro?'], ['Cachorro: 18 horas. Adulto: 13.'], ['Más juego → mejor sueño'], ['Datos de 60 perros de ciudad.']], pista: 'Busca la parte que dice a quiénes se midió.' }, 'La nota aclara que son perros de ciudad.')],
-  ['Tamaño y color',
-    xpMira('hoja', 'Segunda idea: la **forma** también habla.', { piezas: [DIS.pz('enorme', ['¡Gratis!']), DIS.pz('rojo', ['Solo hoy']), DIS.pz('menuda', ['Aplican condiciones.'])], paras: [['LETRA ENORME: «¡Gratis!»'], ['Fondo rojo: «Solo hoy»'], ['letra pequeña: aplican condiciones']] }, [
-      ['Lo enorme se ve primero.', { luz: [0], nota: { 0: 'se destaca' } }],
-      ['El rojo hace sentir urgencia.', { luz: [1], nota: { 1: 'apura' } }],
-      ['Lo pequeño se lee de último, o no se lee.', { luz: [2], nota: { 2: 'se esconde' } }],
-      ['Y a veces es lo más importante.', { luz: [2] }],
-      ['Pregunta qué se destaca y qué se esconde.', { luz: [0, 2] }],
-    ], 'Grande y rojo atraen; lo pequeño también dice.'),
-    xpHaz('hoja', 'Mira el envase de este yogur. Subraya lo que busca el diseño.', { modo: 'toca', figura: DIS.fig('yogur', ['0 % grasa', '22 g de azúcar'], 'Envase de yogur con «0 % grasa» en letras enormes y «22 g de azúcar» en letra pequeña y gris.'), letras: ['A', 'B', 'C'], meta: [1], paras: [['Que se note el azúcar.'], ['Que parezca saludable.'], ['Que se lea todo por igual.']], pista: '¿Qué ves primero?' }, 'Destaca lo que conviene y disimula el azúcar.')],
-  ['Números con nota',
-    xpMira('hoja', 'Tercera idea: un número necesita su **total** y su **nota**.', { paras: [['Barrio A: 30 robos. Barrio B: 20.'], ['A: 60 000 personas. B: 10 000.'], ['A: 1 por cada 2 000. B: 1 por cada 500.']] }, [
-      ['Parece que A está peor.', { luz: [0] }],
-      ['Pero A tiene mucha más gente.', { luz: [1], nota: { 1: 'el total' } }],
-      ['Por persona, B está peor.', { luz: [2], nota: { 2: 'comparado' } }],
-      ['El mismo dato cambia con su total.', { luz: [0, 2] }],
-      ['Antes de comparar, busca de cuántos se habla.', {}],
-    ], 'Compara con el total: no solo cuenta cuántos, sino de cuántos.'),
-    xpHaz('hoja', 'Curso A: 6 perdieron de 30. Curso B: 5 perdieron de 20. Subraya lo correcto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Le fue peor a A, porque son 6.'], ['Les fue igual.'], ['Le fue peor a B: uno de cada cuatro.']], pista: 'Saca la parte de cada curso.' }, '6 de 30 es un quinto; 5 de 20, un cuarto.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Mira la etiqueta del jugo. Subraya lo que se concluye.', { modo: 'toca', figura: DIS.fig('jugo', ['Jugo de mora', 'Contenido de fruta: 8 %'], 'Etiqueta con una foto enorme de moras, el nombre «Jugo de mora» y, en letra pequeña, «Contenido de fruta: 8 %».'), letras: ['A', 'B', 'C'], meta: [0], paras: [['La imagen sugiere más fruta de la que hay.'], ['Es casi todo mora.'], ['La etiqueta miente sobre el porcentaje.']], pista: 'Compara la foto con el número.' }, 'El dato está, pero la foto da otra idea.')],
-], 'Mira qué hace cada parte, qué se destaca y con qué total se compara.');
-
-xpLec('icf-lc-discontinuo-2', [
-  ['Globos y cartelas',
-    xpMira('hoja', 'Empecemos por la idea: en un cómic, el **borde** y el lugar del texto dicen quién habla y cómo.', { letras: ['1', '2', '3', '4'], piezas: [DIS.pz('globo', ['Ya voy.'], { g: 'liso' }), DIS.pz('globo', ['Qué pereza…'], { g: 'nube' }), DIS.pz('globo', ['¡YA VOY!'], { g: 'grito' }), DIS.pz('globo', ['Dos horas después…'], { g: 'cartela' })], paras: [['Globo liso: «Ya voy».'], ['Globo de nube: «Qué pereza».'], ['Globo con puntas: «¡YA VOY!»'], ['Cartela: «Dos horas después…»']] }, [
-      ['Liso: lo dice en voz normal.', { luz: [0], nota: { 0: 'habla' } }],
-      ['Nube: lo piensa y nadie lo oye.', { luz: [1], nota: { 1: 'piensa' } }],
-      ['Con puntas: lo grita.', { luz: [2], nota: { 2: 'grita' } }],
-      ['La cartela es la voz que narra.', { luz: [3], nota: { 3: 'narra' } }],
-      ['Lo que dice y lo que piensa no coinciden: ahí está el chiste.', { luz: [0, 1] }],
-    ], 'Liso habla, nube piensa, puntas grita, cartela narra.'),
-    xpHaz('hoja', 'Pon al margen qué hace cada texto.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['grita', 'narra', 'piensa'], meta: [2, 0, 1], piezas: [DIS.pz('globo', ['Ojalá no me vea.'], { g: 'nube' }), DIS.pz('globo', ['¡CUIDADO!'], { g: 'grito' }), DIS.pz('globo', ['Esa noche…'], { g: 'cartela' })], paras: [['Nube: «Ojalá no me vea».'], ['Puntas: «¡CUIDADO!»'], ['Recuadro: «Esa noche…»']], pista: 'Alguna no va ahí: mira el borde de cada uno.' }, 'La nube piensa, las puntas gritan y el recuadro narra.')],
-  ['Planos y color',
-    xpMira('hoja', 'Segunda idea: el **plano** y el **color** cambian lo que sientes.', { piezas: [DIS.vi('nina-patio', [], [], { bn: true }), DIS.vi('ojos', [], [], { bn: true }), DIS.vi('mano')], paras: [['Plano general: una niña diminuta en un patio enorme.'], ['Primer plano: sus ojos.'], ['Última viñeta, de repente a color: alguien le da la mano.']] }, [
-      ['Verla diminuta la hace ver sola.', { luz: [0], nota: { 0: 'soledad' } }],
-      ['Acercarse a los ojos muestra lo que siente.', { luz: [1], nota: { 1: 'emoción' } }],
-      ['El color aparece con la compañía.', { luz: [2], nota: { 2: 'cambio' } }],
-      ['Nadie dijo «estaba triste».', { luz: [0, 1] }],
-      ['El dibujo lo dijo.', { luz: [2] }],
-    ], 'Lejos empequeñece, cerca emociona, el color marca un cambio.'),
-    xpHaz('hoja', 'Mira cómo está dibujado el jefe. Subraya lo que sugiere.', { modo: 'toca', figura: DIS.fig('vineta', [], 'Un jefe gigante, visto desde abajo, con las manos en la cintura, junto a un empleado diminuto.', { esc: 'jefe', g: [] }), letras: ['A', 'B', 'C'], meta: [0], paras: [['El poder que tiene sobre el otro'], ['Que el empleado es un niño'], ['Que el edificio es alto']], pista: '¿Qué sientes al ver a alguien desde abajo?' }, 'El ángulo hace sentir el poder.')],
-  ['Entre viñetas',
-    xpMira('hoja', 'Tercera idea: lo que **no se dibuja** lo completas tú.', { piezas: [DIS.vi('jarron'), DIS.vi('barre'), DIS.vi('mira-mesa')], paras: [['Viñeta 1: un jarrón en la mesa; un balón en el aire.'], ['Viñeta 2: un niño barre, con cara inocente.'], ['Viñeta 3: la mamá mira la mesa vacía.']] }, [
-      ['Aquí el jarrón está entero.', { luz: [0] }],
-      ['Aquí ya se está limpiando algo.', { luz: [1] }],
-      ['¿Qué pasó en medio? El balón lo rompió.', { luz: [0, 1], nota: { 1: 'lo completas tú' } }],
-      ['No se ve, pero se deduce.', {}],
-      ['El humor está en lo que todos sabemos.', { luz: [2] }],
-    ], 'Une una viñeta con la siguiente: lo que falta se deduce.'),
-    xpHaz('hoja', 'Mira las dos viñetas. Subraya lo que se deduce.', { modo: 'toca', figura: [DIS.fig('vineta', [], 'Primera viñeta: un gato mira una pecera con un pez.', { esc: 'gato', g: [] }), DIS.fig('vineta', [], 'Segunda viñeta: el gato está mojado y el pez sigue en la pecera.', { esc: 'gato-mojado', g: [] })], letras: ['A', 'B', 'C'], meta: [2], paras: [['El gato se comió el pez.'], ['Llovió en la sala.'], ['El gato intentó sacarlo y no pudo.']], pista: 'Une las dos viñetas.' }, 'Está mojado y el pez sigue: lo intentó sin éxito.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Mira la viñeta. Subraya lo que critica.', { modo: 'toca', figura: DIS.fig('vineta', ['Al menos usted me escucha.'], 'En una mesa todos miran el celular, y el abuelo le sirve sopa a una silla vacía mientras le habla.', { esc: 'sopa', g: ['liso:der'] }), letras: ['A', 'B', 'C'], meta: [1], paras: [['La comida del abuelo'], ['Que la familia está, pero no se atiende'], ['Que falta una persona en la mesa']], pista: 'Compara a quién le habla con quienes están presentes.' }, 'Prefiere una silla a quienes no lo oyen.')],
-], 'Lee el borde, el plano, el color y lo que ocurre entre viñetas.');
-
-xpLec('icf-lc-discontinuo-3', [
-  ['Varias piezas, un tema',
-    xpMira('hoja', 'Empecemos por la idea: una página puede mezclar **titular, dato, voz y foto** sobre lo mismo.', { letras: ['titular', 'dato', 'voz', 'foto'], piezas: [DIS.pz('titular', ['El río volvió a tener peces']), DIS.pz('dato', ['De 3 especies a 11 en cinco años']), DIS.pz('voz', ['Yo no pescaba desde niño, dice Luis.']), DIS.pz('foto', ['La orilla, antes y ahora'], { esc: 'rio' })], paras: [['«El río volvió a tener peces»'], ['De 3 especies a 11 en cinco años'], ['«Yo no pescaba desde niño», dice Luis'], ['Pie de foto: la orilla, antes y ahora']] }, [
-      ['El titular da la noticia.', { luz: [0], nota: { 0: 'qué pasó' } }],
-      ['El dato dice cuánto.', { luz: [1], nota: { 1: 'cuánto' } }],
-      ['La voz dice qué significó para alguien.', { luz: [2], nota: { 2: 'para quién' } }],
-      ['La foto deja comparar.', { luz: [3], nota: { 3: 'cómo se ve' } }],
-      ['Cada una aporta lo que las otras no tienen.', {}],
-    ], 'Pregunta qué se sabría solo con cada pieza.'),
-    xpHaz('hoja', 'Subraya la pieza que dice **cuánto** cambió.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], piezas: [DIS.pz('voz', ['Nos cambió la vida, cuenta Rosa.']), DIS.pz('dato', ['La basura bajó de 40 a 12 toneladas.']), DIS.pz('foto', ['La cuadra, hoy'], { esc: 'cuadra' })], paras: [['«Nos cambió la vida», cuenta Rosa.'], ['La basura bajó de 40 a 12 toneladas.'], ['Foto: una cuadra limpia.']], pista: 'Busca números.' }, 'La voz y la foto no dicen cuánto.')],
-  ['Completan o contradicen',
-    xpMira('hoja', 'Segunda idea: una pieza puede **completar** a otra o **contradecirla**.', { piezas: [DIS.pz('dato', ['Encuesta: 9 de cada 10 exalumnos que contestaron tienen empleo.']), DIS.pz('mensaje', ['No contesté porque me dio pena no tener.']), null, null], paras: [['Encuesta: 9 de cada 10 exalumnos que contestaron tienen empleo.'], ['Mensaje: «No contesté porque me dio pena no tener».'], ['Conclusión posible: casi todos tienen empleo.'], ['Conclusión justa: casi todos los que contestaron lo tienen.']] }, [
-      ['La encuesta muestra una parte.', { luz: [0] }],
-      ['El mensaje trae a quien falta.', { luz: [1], nota: { 1: 'falta en la encuesta' } }],
-      ['Con ese mensaje, la primera ya no se sostiene.', { luz: [2], tacha: [2] }],
-      ['Esta conclusión usa las dos piezas.', { luz: [3], nota: { 3: 'justa' } }],
-      ['Busca siempre quién no respondió.', { luz: [1] }],
-    ], 'Una pieza puede mostrar lo que otra deja por fuera.'),
-    xpHaz('hoja', 'Mira esta encuesta de una página web. Subraya lo que falta.', { modo: 'toca', figura: [DIS.fig('dato', ['El 95 % usa internet a diario.'], 'Cifra grande de una encuesta publicada en una página web.'), DIS.fig('menuda', ['Nota: se respondió por internet.'], 'Debajo, una nota en letra pequeña y gris.')], letras: ['A', 'B', 'C'], meta: [2], paras: [['Un dibujo más grande'], ['El color de la página'], ['Quienes no tienen internet']], pista: '¿Quién no pudo responder?' }, 'Sin ellos, el 95 % dice de más.')],
-  ['Concluir con todo',
-    xpMira('hoja', 'Tercera idea: la mejor conclusión **cabe en todas las piezas**.', { piezas: [DIS.pz('tabla', ['Basura recogida', 'Parque: bajó', 'Río: subió'], { n: 2 }), DIS.pz('voz', ['Da gusto jugar aquí, dice un niño del parque.']), null, null], paras: [['Tabla: menos basura en el parque, más en el río.'], ['Voz: «Da gusto jugar aquí», dice un niño del parque.'], ['«La basura se acabó».'], ['«La basura bajó en el parque y subió en el río».']] }, [
-      ['La tabla muestra los dos lugares.', { luz: [0] }],
-      ['La voz habla de uno solo.', { luz: [1], nota: { 1: 'una parte' } }],
-      ['Esta conclusión se olvida del río.', { luz: [2], tacha: [2] }],
-      ['Esta cabe en la tabla y en la voz.', { luz: [3], nota: { 3: 'cabe en las dos' } }],
-      ['Revisa tu conclusión con cada pieza.', {}],
-    ], 'Si una pieza la contradice, la conclusión dice de más.'),
-    xpHaz('hoja', 'Mira la tabla y la voz. Subraya la conclusión que cabe en **las dos**.', { modo: 'toca', figura: [DIS.fig('tabla', ['Resultados del curso', 'Pasaron: 8', 'No pasaron: 2'], 'Tabla con cuántos estudiantes de diez pasaron.', { n: 2 }), DIS.fig('voz', ['A mí nadie me explicó.'], 'Un estudiante habla en un globo.', { cara: 'triste' })], letras: ['A', 'B', 'C'], meta: [0], paras: [['La mayoría pasó, pero a alguien le faltó apoyo.'], ['A todos les fue bien.'], ['El curso fue un fracaso.']], pista: 'Prueba cada una con la tabla y con la voz.' }, 'Solo la primera respeta el dato y la voz.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Mira el titular, la gráfica y la foto. Subraya la crítica **justa** al titular.', { modo: 'toca', figura: [DIS.fig('titular', ['Ciudad feliz'], 'Titular de periódico en letras grandes.'), DIS.fig('barras', ['¿Cómo se sienten? (de cada 10)', 'Bien: 6', 'No tan bien: 4'], 'Gráfica de barras con dos grupos de personas.', { v: [6, 4], c: ['bien', 'gris'], tope: 10 }), DIS.fig('foto', [], 'Foto de un parque lleno de gente.', { esc: 'parque-lleno' })], letras: ['A', 'B', 'C'], meta: [1], paras: [['Es mentira: nadie está bien.'], ['Generaliza: 4 de cada 10 no se sienten bien.'], ['La foto debería ser más grande.']], pista: 'Compara la palabra del titular con el dato.' }, 'El titular dice de toda la ciudad lo que vale para seis de diez.')],
-], 'Qué aporta cada pieza, quién falta y qué conclusión cabe en todas.');
-;
-//#archivo js/explora-icf-lc-6-pasos.js
-// Preicfes · Lectura Crítica, mundo 6 «Textos Discontinuos», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): texto continuo y
-// discontinuo, viñeta, globo, caricatura, ironía y texto mixto desde cero (con piezas dibujadas de XLAB: periódico y cartel); luego
-// la gráfica que no dice la causa, la ironía de la caricatura, la foto que no prueba y las trampas del examen. Piezas breves propias.
-{
-  const X = XLAB;
-  // Una hoja de periódico (se lee en fila) junto a un cartel de precios (se lee por partes).
-  const dosTextos = v => X.foto(X.periodico(18, 26, 140, 124, 'Sube el pan', { nombre: 'EL BARRIO' }) +
-    X.aviso(182, 26, 140, 124, ['PRECIOS DE HOY', 'Pan: 500', 'Leche: 4 000', 'Huevo: 700'], 'papel') +
-    (v.a ? X.rot(88, 182, 'en fila') : '') + (v.b ? X.rot(252, 182, 'por partes') : '') + (v.c ? X.flecha(330, 8, 306, 44, '#ffd23f') : ''), 200, 'mesa');
-  // Una página de periódico con titular, foto y columnas; rótulos opcionales.
-  const pagina = v => X.foto(X.periodico(40, 14, 260, 150, 'Vuelven las ranas', { foto: 1, nombre: 'EL VECINO' }) +
-    (v.t ? X.rot(250, 46, 'titular', 'oscuro') : '') + (v.f ? X.rot(87, 104, 'foto', 'oscuro') : '') + (v.c ? X.rot(220, 132, 'texto', 'oscuro') : ''), 200, 'mesa');
-
-  xpAmplia('icf-lc-discontinuo-1', {
-    conecta: 'icf-lc-estructura-1',
-    desde: [
-      ['Desde cero: en fila o por partes',
-        xpMira('dibujo', 'Antes de las palabras difíciles: hay textos que se leen **en fila** y textos que se leen **por partes**.', { dib: dosTextos, v: {}, alto: 200 }, [
-          ['En la lección de la función del párrafo viste que cada parte tiene un oficio.', {}],
-          ['Una noticia se lee en fila: renglón tras renglón.', { a: 1 }],
-          ['A eso se le llama texto continuo.', { a: 1 }],
-          ['Un cartel de precios no se lee en fila: se salta de un dato a otro.', { a: 1, b: 1 }],
-          ['Es un texto discontinuo, como tablas, avisos, gráficas y cómics.', { a: 1, b: 1 }],
-          ['Cada pedazo cumple un oficio: el título dice de qué trata.', { a: 1, b: 1, c: 1 }],
-        ], 'Continuo: se lee en fila. Discontinuo: por partes, como un cartel, una tabla o un cómic.'),
-        xpHaz('hoja', 'Subraya los dos textos **discontinuos**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['Una carta a la abuela.'], ['El horario de buses de la terminal.'], ['Un cuento de terror.'], ['La tabla de posiciones del torneo.']], pista: 'Alguno se lee en fila, renglón tras renglón. Busca los que se leen saltando.' }, 'El horario y la tabla se leen saltando de casilla en casilla.')],
-    ],
-    despues: [
-      ['Más difícil: lo que la tabla no dice',
-        xpMira('hoja', 'Un paso más: una tabla muestra **cuánto**, pero no siempre **por qué**. La trampa es leer una causa que no está.', { letras: ['tabla', 'a', 'b', 'c'], piezas: [DIS.pz('tabla', ['Enero y abril en el barrio', 'Sombrillas vendidas, enero: 100', 'Sombrillas vendidas, abril: 300', 'Gripas en el colegio, enero: 10', 'Gripas en el colegio, abril: 30'], { n: 4 }), null, null, null], paras: [['Sombrillas vendidas: enero 100, abril 300. Gripas en el colegio: enero 10, abril 30.'], ['En abril se vendió el triple de sombrillas.'], ['Las sombrillas causan gripa.'], ['En abril llovió más.']] }, [
-          ['La tabla da cuatro números.', { luz: [0] }],
-          ['La a solo lee los números: está bien.', { luz: [1], nota: { 1: 'lo dice' } }],
-          ['La b inventa una causa: suben juntas, pero eso no prueba nada.', { luz: [2], tacha: [2], nota: { 2: 'causa inventada' } }],
-          ['La c puede ser cierta, pero la tabla no habla de lluvia.', { luz: [3], tacha: [3], nota: { 3: 'no está' } }],
-          ['Que dos cosas suban juntas no dice que una cause la otra.', {}],
-        ], 'Lee lo que muestran los números; la causa y lo que no aparece, no.'),
-        xpHaz('hoja', 'Mira la infografía de la biblioteca. Subraya lo que **sí** dice.', { modo: 'toca', figura: DIS.fig('barras', ['Visitas a la biblioteca', 'Lunes: 20', 'Sábado: 80'], 'Dos barras: la del sábado es mucho más larga que la del lunes.', { v: [20, 80], c: ['gris', 'bien'] }), letras: ['A', 'B', 'C'], meta: [0], paras: [['El sábado fueron cuatro veces más personas.'], ['El sábado la gente lee más libros.'], ['Los lunes la biblioteca está cerrada.']], pista: 'Esa opción va más allá de los números. Busca la que solo los compara.' }, '80 es cuatro veces 20: eso es todo lo que dice.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «Según la tabla, es correcto afirmar que…». Compara con el **total**, no solo con el número grande.', { letras: ['tabla', 'A', 'B', 'C', 'D'], piezas: [DIS.pz('tabla', ['¿Cómo llegas al colegio?', 'Grado 6 (40 estudiantes): 20 a pie', 'Grado 11 (100 estudiantes): 30 a pie'], { n: 2 }), null, null, null, null], paras: [['¿Cómo llegas al colegio? Grado 6 (40 estudiantes): 20 a pie. Grado 11 (100 estudiantes): 30 a pie.'], ['En grado 11 caminan más, porque son 30.'], ['En grado 6 camina la mitad; en grado 11, menos de un tercio.'], ['Los de grado 11 son perezosos.'], ['Nadie en grado 11 llega en bus.']] }, [
-        ['La pregunta: ¿qué es correcto afirmar según la tabla?', { luz: [0] }],
-        ['A mira el número grande y olvida el total: trampa.', { luz: [1], nota: { 1: 'sin total' } }],
-        ['C es una opinión que la tabla no da.', { luz: [3], nota: { 3: 'opinión' } }],
-        ['D usa «nadie»: la tabla no habla del bus.', { luz: [4], nota: { 4: 'no está' } }],
-        ['B compara cada número con su total: 20 de 40 y 30 de 100.', { luz: [2], nota: { 2: 'correcta' } }],
-      ], 'En una tabla, compara cada cantidad con su total y no leas lo que no aparece.'),
-      xpHaz('hoja', 'Según la tabla, ¿qué es correcto?', { modo: 'toca', figura: DIS.fig('tabla', ['Casas sin luz', 'Barrio A (50 casas): 10 sin luz', 'Barrio B (20 casas): 8 sin luz'], 'Tabla de dos barrios, con sus casas y cuántas están sin luz.', { n: 2 }), letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['A está peor, porque son 10 casas.'], ['B está peor: 4 de cada 10 casas no tienen luz.'], ['En B la luz es más cara.'], ['Todas las casas de A tienen luz.']], pista: 'Esa opción olvida el total o dice algo que la tabla no trae. Saca la parte de cada barrio.' }, '10 de 50 son 2 de cada 10; 8 de 20 son 4 de cada 10.')],
-    cierre: 'En un texto discontinuo, mira qué hace cada parte, compara con el total y no leas causas que no están.',
-  });
-
-  xpAmplia('icf-lc-discontinuo-2', {
-    conecta: 'icf-lc-estructura-3',
-    desde: [
-      ['Desde cero: cómo se lee un cómic',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **cómic** cuenta con dibujos en cuadros, las **viñetas**. Se leen de izquierda a derecha y de arriba abajo.', { letras: ['1', '2', '3'], piezas: [DIS.vi('lluvia'), DIS.vi('botas'), DIS.vi('charco')], paras: [['Viñeta 1: una niña mira la lluvia por la ventana.'], ['Viñeta 2: busca sus botas debajo de la cama.'], ['Viñeta 3: salta en un charco, feliz.']] }, [
-          ['En la lección de voces viste que un texto puede tener varias voces.', {}],
-          ['En un cómic, cada cuadro es una viñeta.', { luz: [0], nota: { 0: 'viñeta' } }],
-          ['Se leen en orden, como los renglones.', { luz: [0, 1, 2] }],
-          ['El orden cuenta una historia: mira, busca, salta.', { luz: [1, 2], nota: { 1: 'luego', 2: 'al final' } }],
-          ['Las voces de los personajes van en globos; el narrador, en recuadros.', {}],
-        ], 'Viñeta: cada cuadro. Globos: las voces de los personajes. Recuadro: el narrador.'),
-        xpHaz('hoja', 'Pon al margen qué es cada elemento del cómic.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['globo', 'viñeta', 'recuadro'], meta: [1, 0, 2], paras: [['El cuadro donde está dibujada una escena.'], ['El espacio donde va lo que dice un personaje.'], ['La caja donde habla el narrador.']], pista: 'Alguno no va ahí: ¿dibujo, voz del personaje o voz del narrador?' }, 'Viñeta para la escena, globo para el personaje, recuadro para el narrador.')],
-    ],
-    despues: [
-      ['Más difícil: la ironía de la caricatura',
-        xpMira('hoja', 'Un paso más: una **caricatura** critica con humor. Muchas usan **ironía**: dicen lo contrario de lo que muestran.', { piezas: [DIS.vi('alcalde'), DIS.pz('globo', ['¡Nuestras vías son un ejemplo!'], { g: 'liso', c: '#33415f', calvo: true }), DIS.pz('globo', ['Inauguración de obras'], { g: 'cartela' })], paras: [['Dibujo: una calle llena de huecos y un carro hundido hasta el techo.'], ['Globo del alcalde: «¡Nuestras vías son un ejemplo!».'], ['Recuadro: «Inauguración de obras».']] }, [
-          ['El dibujo muestra un desastre.', { luz: [0], nota: { 0: 'lo que se ve' } }],
-          ['El globo dice que todo está perfecto.', { luz: [1], nota: { 1: 'lo que dice' } }],
-          ['El choque entre lo que se ve y lo que se dice es la ironía.', { luz: [0, 1] }],
-          ['La caricatura no elogia al alcalde: lo critica.', { luz: [1] }],
-          ['Trampa: creer que el autor piensa lo que dice el personaje.', {}],
-        ], 'Ironía: lo dicho choca con lo mostrado. El autor critica; no comparte la frase del personaje.'),
-        xpHaz('hoja', 'Mira la caricatura. Subraya lo que critica.', { modo: 'toca', figura: DIS.fig('vineta', ['¡Qué agua tan pura!'], 'Un pez con tapabocas habla en medio de un río lleno de basura.', { esc: 'rio-pez', g: ['liso:centro'] }), letras: ['A', 'B', 'C'], meta: [1], paras: [['Que los peces usen tapabocas.'], ['La contaminación del río.'], ['Que el agua esté limpia.']], pista: 'Compara lo que dice el pez con lo que se ve en el dibujo.' }, 'El pez dice lo contrario de lo que se ve: es ironía.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «En la viñeta, la frase del personaje…» o «¿qué critica la caricatura?». Separa la voz del personaje de la del autor.', { letras: ['viñeta', 'A', 'B', 'C', 'D'], piezas: [DIS.vi('bolsas', ['liso:der'], ['Yo sí cuido el planeta: traje mi termo.']), null, null, null, null], paras: [['Un señor carga diez bolsas plásticas. Globo: «Yo sí cuido el planeta: traje mi termo».'], ['El señor cuida el planeta, como él dice.'], ['Critica a quien dice cuidar el planeta y no lo hace.'], ['Los termos dañan el planeta.'], ['El autor vende bolsas plásticas.']] }, [
-        ['La pregunta: ¿qué critica la caricatura?', { luz: [0] }],
-        ['A le cree al personaje: confunde su voz con la del autor.', { luz: [1], nota: { 1: 'cree al personaje' } }],
-        ['C toma una palabra del dibujo y le cambia el sentido.', { luz: [3], nota: { 3: 'misma palabra' } }],
-        ['D inventa algo sobre el autor.', { luz: [4], nota: { 4: 'no está' } }],
-        ['B ve el choque entre las bolsas y lo que dice.', { luz: [2], nota: { 2: 'ironía' } }],
-      ], 'En un cómic, compara lo que dice el personaje con lo que muestra el dibujo.'),
-      xpHaz('hoja', 'Mira la viñeta del hospital. ¿Qué expresa?', { modo: 'toca', figura: DIS.fig('vineta', ['Atención cinco estrellas.'], 'Pacientes en el piso del pasillo de un hospital; el gerente, sonriente, habla en un globo.', { esc: 'hospital', g: ['liso:der'] }), letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['El hospital atiende muy bien.'], ['Una crítica a la mala atención del hospital.'], ['El gerente es médico.'], ['Todos los hospitales del país son malos.']], pista: 'Esa opción le cree al personaje o generaliza. Compara el globo con el dibujo.' }, 'Lo que dice el gerente choca con lo que se ve: es una crítica.')],
-    cierre: 'En un cómic, lee las viñetas en orden, separa la voz del personaje de la del autor y busca la ironía.',
-  });
-
-  xpAmplia('icf-lc-discontinuo-3', {
-    conecta: 'icf-lc-discontinuo-1',
-    desde: [
-      ['Desde cero: una página con muchas piezas',
-        xpMira('dibujo', 'Antes de las palabras difíciles: una página de periódico mezcla **piezas**: titular, foto y texto. Cada una aporta algo.', { dib: pagina, v: {}, alto: 200 }, [
-          ['En la lección de infografías viste que cada parte responde algo distinto.', {}],
-          ['El titular resume la noticia en pocas palabras.', { t: 1 }],
-          ['La foto deja ver lo que pasó.', { t: 1, f: 1 }],
-          ['El texto explica con detalle y da los datos.', { t: 1, f: 1, c: 1 }],
-          ['Juntas forman un texto mixto: parte continua y parte discontinua.', { t: 1, f: 1, c: 1 }],
-        ], 'Un texto mixto junta piezas en fila (el texto) y piezas sueltas (titular, foto, tabla).'),
-        xpHaz('hoja', 'Pon al margen la pieza que responde cada pregunta.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['la foto', 'el titular', 'la tabla'], meta: [1, 2, 0], paras: [['¿Qué pasó, en pocas palabras?'], ['¿Cuántos hubo cada año?'], ['¿Cómo se veía el lugar?']], pista: 'Alguna no va ahí: ¿resume, cuenta o muestra?' }, 'El titular resume, la tabla cuenta y la foto muestra.')],
-    ],
-    despues: [
-      ['Más difícil: la foto que no prueba',
-        xpMira('hoja', 'Un paso más: una foto muestra **un momento y un lugar**. No prueba lo que pasa en todas partes ni todo el tiempo.', { letras: ['pieza', 'a', 'b', 'c'], piezas: [DIS.pz('foto', ['Domingo en el barrio Las Flores'], { esc: 'cancha' }), null, null, null], paras: [['Foto: una cancha llena de niños jugando. Pie: «Domingo en el barrio Las Flores».'], ['Ese domingo había niños jugando en esa cancha.'], ['En la ciudad los niños juegan mucho.'], ['La cancha siempre está llena.']] }, [
-          ['La foto muestra un domingo, en un barrio.', { luz: [0], nota: { 0: 'un momento' } }],
-          ['La a se queda en lo que se ve.', { luz: [1], nota: { 1: 'alcanza' } }],
-          ['La b salta de un barrio a toda la ciudad.', { luz: [2], tacha: [2], nota: { 2: 'generaliza' } }],
-          ['La c salta de un día a siempre.', { luz: [3], tacha: [3], nota: { 3: 'absoluto' } }],
-          ['El pie de foto dice el cuándo y el dónde: úsalo.', { luz: [0] }],
-        ], 'Una foto vale para su momento y su lugar; lo demás dice de más.'),
-        xpHaz('hoja', 'Mira la foto y su pie. **Tacha** las dos que dicen de más.', { modo: 'tacha', figura: DIS.fig('foto', ['Ruta 12, martes a las 3 de la tarde'], 'Foto de un bus vacío en la calle.', { esc: 'bus' }), letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['Nadie usa la ruta 12.'], ['Ese martes, a esa hora, el bus iba vacío.'], ['Los buses de la ciudad andan vacíos.']], pista: 'Alguna de las tachadas se queda en lo que muestra la foto.' }, '«Nadie» y «los buses de la ciudad» van más allá de una foto.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «De la noticia y la gráfica se puede concluir…». La buena **cabe en todas las piezas** a la vez.', { letras: ['piezas', 'A', 'B', 'C', 'D'], piezas: [DIS.pz('grupo', [], { partes: [DIS.pz('titular', ['Más turistas en el pueblo']), DIS.pz('barras', ['Turistas al año', 'Antes: 2 000', 'Ahora: 5 000'], { v: [2000, 5000], c: ['gris', 'bien'] }), DIS.pz('voz', ['Vendo más, pero el arriendo se me duplicó, dice una vendedora.'])] }), null, null, null, null], paras: [['Titular: «Más turistas en el pueblo». Gráfica: de 2 000 a 5 000 turistas en un año. Una vendedora: «Vendo más, pero el arriendo se me duplicó».'], ['A todos en el pueblo les fue mejor.'], ['La vendedora vende menos que antes.'], ['Llegaron más turistas, aunque no todo fue ganancia.'], ['Los turistas subieron el arriendo a propósito.']] }, [
-        ['La pregunta: ¿qué se concluye de las tres piezas juntas?', { luz: [0] }],
-        ['A choca con la voz de la vendedora: generaliza.', { luz: [1], nota: { 1: 'generaliza' } }],
-        ['B dice lo contrario de lo que ella cuenta.', { luz: [2], nota: { 2: 'al revés' } }],
-        ['D inventa una intención que nadie mencionó.', { luz: [4], nota: { 4: 'no está' } }],
-        ['C cabe en el titular, en la gráfica y en la voz.', { luz: [3], nota: { 3: 'cabe en todo' } }],
-      ], 'Prueba cada conclusión contra cada pieza: si una la contradice, descártala.'),
-      xpHaz('hoja', 'Mira el titular, la foto y la voz. ¿Qué se concluye?', { modo: 'toca', figura: [DIS.fig('titular', ['El parque se renovó'], 'Titular de periódico en letras grandes.'), DIS.fig('foto', [], 'Foto del parque con juegos nuevos; a un lado, un abuelo de pie con bastón.', { esc: 'parque-nuevo' }), DIS.fig('voz', ['Quitaron las bancas y no tengo dónde sentarme, dice un abuelo.'], 'El abuelo habla en un globo.', { cara: 'triste' })], letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['El parque quedó perfecto para todos.'], ['Hubo cambios que no sirvieron a todos.'], ['Al abuelo no le gustan los parques.'], ['El parque sigue igual.']], pista: 'Esa opción choca con alguna pieza. Pruébala con el titular, la foto y la voz.' }, 'Hay juegos nuevos, pero el abuelo perdió su banca.')],
-    cierre: 'En un texto mixto, pregunta qué aporta cada pieza y escoge la conclusión que cabe en todas.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-7.js
-// Preicfes · Lectura Crítica, mundo 7 «Evaluar un Texto» (Explora, escena «hoja»). Textos cortos propios.
-xpLec('icf-lc-evalua-1', [
-  ['Lo que se da por hecho',
-    xpMira('hoja', 'Empecemos por la idea: un **supuesto** no se escribe, pero la idea lo necesita.', { letras: ['idea', 'a', 'b', 'c'], paras: [['Hay que poner más buses para que la gente deje el carro.'], ['Si hay más buses, la gente los usará.'], ['Los buses son grandes.'], ['La gente deja el carro por gusto.']] }, [
-      ['Esta es la idea escrita.', { luz: [0], nota: { 0: 'lo dice' } }],
-      ['Si esto no fuera cierto, la idea se cae.', { luz: [1], nota: { 1: 'lo supone' } }],
-      ['Esto es cierto, pero la idea no lo necesita.', { luz: [2], tacha: [2] }],
-      ['Esto tampoco hace falta para que funcione.', { luz: [3], tacha: [3] }],
-      ['La prueba: niégalo y mira si la idea aguanta.', { luz: [0, 1] }],
-    ], 'Supuesto: si lo niegas, la idea se cae.'),
-    xpHaz('hoja', '«Regalen libros y los niños leerán más». Subraya el **supuesto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Los libros son de papel.'], ['Los niños no leen porque no tienen libros.'], ['Los niños son pequeños.']], pista: 'Niega cada uno y mira cuál tumba la idea.' }, 'Si no leyeran por otra razón, regalar no bastaría.')],
-  ['Para qué escribe',
-    xpMira('hoja', 'Segunda idea: la **intención** es lo que el autor busca en ti.', { paras: [['«Vuelva a mirar su plato antes de botarlo».'], ['«En 2020 se botaron mil toneladas».'], ['«Ese plato lo sembró alguien como su abuelo».']] }, [
-      ['Aquí invita a hacer algo.', { luz: [0], nota: { 0: 'mover a actuar' } }],
-      ['Aquí informa con un dato.', { luz: [1], nota: { 1: 'informar' } }],
-      ['Aquí busca que sientas.', { luz: [2], nota: { 2: 'conmover' } }],
-      ['Todo junto: que no desperdicies comida.', { luz: [0, 1, 2] }],
-      ['La intención es del texto completo, no de una frase.', {}],
-    ], 'Pregunta qué haría un lector convencido.'),
-    xpHaz('hoja', 'Un texto cuenta tres accidentes y termina: «¿Y usted, se abrochó?». Subraya la intención.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Narrar historias tristes'], ['Vender carros'], ['Que el lector use el cinturón']], pista: 'Mira a quién va dirigida la última pregunta.' }, 'Los relatos sirven para mover al lector.')],
-  ['Recursos y honestidad',
-    xpMira('hoja', 'Tercera idea: mira **con qué** convence y si **reconoce límites**.', { paras: [['Una anécdota de su vecina'], ['Una ironía: «claro, la culpa es del perro»'], ['«No sé si fue por eso»']] }, [
-      ['La anécdota muestra un caso, no prueba todos.', { luz: [0], nota: { 0: 'muestra' } }],
-      ['La ironía critica diciendo lo contrario.', { luz: [1], nota: { 1: 'critica' } }],
-      ['Reconocer una duda da confianza.', { luz: [2], nota: { 2: 'honesto' } }],
-      ['Quien nunca duda merece más revisión.', {}],
-      ['El recurso no hace verdadera la idea.', { luz: [0, 1] }],
-    ], 'Caso, ironía, duda: cada recurso tiene su efecto.'),
-    xpHaz('hoja', 'Subraya la frase que **reconoce un límite**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Está probado sin discusión.'], ['Puede que influyera también el clima.'], ['Todos lo saben.']], pista: 'Busca la que deja una duda.' }, '«Puede que» admite otra explicación.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Desde que cerramos la ventana nadie se resfrió. La ventana era la culpable». Subraya el supuesto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Nada más cambió en ese tiempo.'], ['La ventana era de vidrio.'], ['Hacía calor.']], pista: 'Si otra cosa hubiera cambiado, ¿seguiría siendo la ventana?' }, 'Si cambió algo más, la ventana podría no ser la causa.')],
-], 'Busca lo que supone, para qué escribe y con qué convence.');
-
-xpLec('icf-lc-evalua-2', [
-  ['¿Alcanza para decir eso?',
-    xpMira('hoja', 'Empecemos por la idea: un enunciado es válido si su **respaldo alcanza**.', { letras: ['dato', 'a', 'b'], paras: [['12 personas tomaron té y 9 durmieron mejor.'], ['El té hace dormir a todo el mundo.'], ['En ese grupo, la mayoría durmió mejor.']] }, [
-      ['Este es el respaldo: doce personas.', { luz: [0] }],
-      ['«Todo el mundo» va mucho más allá.', { luz: [1], tacha: [1], nota: { 1: 'dice de más' } }],
-      ['Esto es justo lo que se vio.', { luz: [2], nota: { 2: 'alcanza' } }],
-      ['Y falta comparar con quien no tomó té.', { luz: [0] }],
-      ['Pregunta: ¿cuántos, quiénes y comparados con qué?', {}],
-    ], 'Cuántos, quiénes y comparados con qué.'),
-    xpHaz('hoja', 'Se probó un champú en 8 amigas del fabricante. Subraya lo que **sí** se puede decir.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Sirve para todas las mujeres.'], ['Es el mejor del mercado.'], ['Esas ocho personas dieron su opinión.']], pista: 'Busca lo que no va más allá de las ocho.' }, 'Pocas y elegidas: no alcanza para más.')],
-  ['Trampas con nombre',
-    xpMira('hoja', 'Segunda idea: hay **trampas** que parecen razones.', { paras: [['«Siempre se ha hecho así».'], ['«¿Qué va a saber ese muchacho?».'], ['«Si no es blanco, es negro».'], ['«Lo natural no daña».']] }, [
-      ['La costumbre no prueba que sea bueno.', { luz: [0], nota: { 0: 'costumbre' } }],
-      ['Atacar a quien habla no responde la idea.', { luz: [1], nota: { 1: 'ataque' } }],
-      ['Hay más de dos opciones.', { luz: [2], nota: { 2: 'falsa elección' } }],
-      ['El veneno de víbora es natural.', { luz: [3], nota: { 3: 'generaliza' } }],
-      ['Con nombre se reconocen más rápido.', {}],
-    ], 'Costumbre, ataque, falsa elección y generalización.'),
-    xpHaz('hoja', 'Pon al margen la trampa de cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['ataque', 'costumbre', 'falsa elección'], meta: [1, 2, 0], paras: [['Mi abuelo lo hacía y vivió noventa.'], ['O compras este celular o te quedas atrás.'], ['Usted ni siquiera terminó el colegio.']], pista: 'Alguna no va ahí: ¿mira al pasado, deja dos salidas o ataca a alguien?' }, 'Pasado, dos salidas y ataque.')],
-  ['¿Quién habla?',
-    xpMira('hoja', 'Tercera idea: revisa más a quien **tiene un interés**.', { letras: ['1', '2', '3'], paras: [['Vendedor: «Nuestro colchón cura la espalda».'], ['Estudio: «Se probó en 30; no se comparó».'], ['Letra gris: «Resultados pueden variar».']] }, [
-      ['Quien vende gana si le crees.', { luz: [0], nota: { 0: 'interés' } }],
-      ['Quien investiga dice sus límites.', { luz: [1], nota: { 1: 'límites' } }],
-      ['La letra gris confiesa lo que la grande calla.', { luz: [2], nota: { 2: 'confiesa' } }],
-      ['Tener interés no es mentir, pero exige revisar.', { luz: [0] }],
-      ['Busca otra voz sin ese interés.', {}],
-    ], 'Interés, límites y letra pequeña.'),
-    xpHaz('hoja', 'Subraya la fuente que conviene revisar con **más** cuidado sobre una bebida.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['La empresa que la fabrica'], ['Una nutricionista sin relación con ella'], ['Un estudio con grupo de comparación']], pista: '¿Quién gana si le creen?' }, 'La empresa tiene interés en que se venda.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Nadie ha probado que no funcione; entonces funciona». Subraya el error.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Ataca a una persona.'], ['Que no se haya refutado no lo prueba.'], ['Usa la costumbre.']], pista: 'No tener prueba en contra no es tener prueba a favor.' }, 'La falta de prueba no es una prueba.')],
-], 'Mide el respaldo, nombra la trampa y mira quién habla.');
-
-xpLec('icf-lc-evalua-3', [
-  ['Valores',
-    xpMira('hoja', 'Empecemos por la idea: detrás de una postura hay un **valor**.', { letras: ['1', '2', '3'], paras: [['«Primero los que llegaron primero».'], ['«Primero los que más lo necesitan».'], ['«Que cada uno decida».']] }, [
-      ['Aquí se valora el orden de llegada.', { luz: [0], nota: { 0: 'orden' } }],
-      ['Aquí se valora la necesidad.', { luz: [1], nota: { 1: 'solidaridad' } }],
-      ['Aquí, la libertad de cada quien.', { luz: [2], nota: { 2: 'libertad' } }],
-      ['Nadie dijo la palabra: se nota en lo que pide.', {}],
-      ['Dos personas pueden valorar cosas distintas sin mentir.', { luz: [0, 1] }],
-    ], 'Mira qué pone primero: ese es su valor.'),
-    xpHaz('hoja', '«Que paguen más los que más ganan». Subraya el valor.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Libertad individual'], ['Justicia en el reparto'], ['Respeto a la tradición']], pista: '¿Qué quiere igualar?' }, 'Busca que la carga se reparta según lo que se tiene.')],
-  ['Imágenes que delatan',
-    xpMira('hoja', 'Segunda idea: una **comparación** muestra cómo se ve el mundo.', { paras: [['«La escuela es una fábrica».'], ['«La escuela es un jardín».'], ['«La escuela es una cancha».']] }, [
-      ['Fábrica: produce cosas iguales.', { luz: [0], nota: { 0: 'resultados' } }],
-      ['Jardín: cada uno crece a su paso.', { luz: [1], nota: { 1: 'cuidado' } }],
-      ['Cancha: alguien gana y alguien pierde.', { luz: [2], nota: { 2: 'competencia' } }],
-      ['La misma escuela, tres miradas.', { luz: [0, 1, 2] }],
-      ['Pregunta qué destaca y qué esconde la imagen.', {}],
-    ], 'La imagen destaca algo y esconde lo demás.'),
-    xpHaz('hoja', '«El bosque es un banco de madera». Subraya lo que **esconde** esa imagen.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Que se puede vender'], ['Que tiene madera'], ['Que es hogar de seres vivos']], pista: 'Un banco guarda algo para gastar: ¿qué queda por fuera?' }, 'Lo muestra como dinero y calla la vida.')],
-  ['Acuerdos y choques',
-    xpMira('hoja', 'Tercera idea: dos textos pueden **coincidir** en un hecho y **chocar** en lo que proponen.', { paras: [['Uno: «Hubo injusticia. Pongan una placa».'], ['Otro: «Hubo injusticia. Quiten el busto».'], ['Coinciden en el hecho.'], ['Chocan en la salida.']] }, [
-      ['El primero reconoce algo y propone.', { luz: [0] }],
-      ['El segundo reconoce lo mismo.', { luz: [1] }],
-      ['Ninguno niega el hecho.', { luz: [2], nota: { 2: 'acuerdo' } }],
-      ['La diferencia está en qué hacer.', { luz: [3], nota: { 3: 'choque' } }],
-      ['Antes de decir que se oponen, busca en qué están de acuerdo.', {}],
-    ], 'Separa el hecho, el valor y la propuesta.'),
-    xpHaz('hoja', 'Uno: «Hay ruido; multen». Otro: «Hay ruido; eduquen». Subraya en qué **coinciden**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['En que hay un problema'], ['En multar'], ['En educar']], pista: 'Mira la primera parte de cada frase.' }, 'Los dos ven el ruido; difieren en la salida.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Esos edificios viejos son arrugas: se ven mal, pero cuentan quién eres». Subraya lo que valora.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Lo nuevo'], ['La memoria de la ciudad'], ['El ahorro']], pista: '¿Qué dice que cuentan las arrugas?' }, 'Compara lo viejo con lo que cuenta la propia historia.')],
-], 'Qué pone primero, qué imagen usa y en qué coincide con otros.');

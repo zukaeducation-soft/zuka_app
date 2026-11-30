@@ -6,6 +6,49 @@
   const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
   const r2 = x => Math.round(x * 100) / 100;
 
+  // Tres circuitos con bombillos iguales: uno, dos en serie y dos en paralelo (spec 2026-11-30-explicaciones-vivas).
+  const brillo = (v, K) => {
+    const luz = (x, y, b) => K.f(b, K.c(x, y, 20, 'fg sn')) + K.c(x, y, 11, 'fc') + K.f(b, K.c(x, y, 11, 'fG'));
+    const caja = (c, tit) => K.t(c, 18, tit, 's') + K.pl([[c - 4, 120], [c - 40, 120], [c - 40, 54], [c + 40, 54], [c + 40, 120], [c + 4, 120]], 'lm') +
+      K.l(c - 4, 110, c - 4, 130, 'gr') + K.l(c + 4, 114, c + 4, 126, 'gr');
+    const barra = (c, f, rot) => VV.barra(c - 36, 152, 72, 12, f, 'fa', 'corriente') + K.t(c, 182, rot, 's ta');
+    let h = caja(60, 'un bombillo') + luz(60, 54, v.a) + K.f(v.a, barra(60, 0.5, 'la normal'));
+    h += K.f(v.b, caja(170, 'serie') + luz(150, 54, v.b * 0.38) + luz(190, 54, v.b * 0.38) + barra(170, 0.25, 'la mitad'));
+    h += K.f(v.c, caja(280, 'paralelo') + K.l(240, 88, 320, 88, 'lm') + luz(280, 54, v.c) + luz(280, 88, v.c));
+    h += K.f(v.w, K.t(307, 48, 'V', 's tg') + K.t(307, 82, 'V', 's tg')) + K.f(v.d, barra(280, 1, 'el doble'));
+    return h + K.f(v.h, `<rect class="xl lg gr xv-late" x="232" y="28" width="96" height="108" rx="12"/>` + VV.chip(170, 214, 'en las casas: en paralelo', 'fg'));
+  };
+  // La brújula y la Tierra: a el ángulo de la aguja, q polos que se atraen, e el imán de la Tierra, k un imán que se acerca.
+  const brujula = (v, K) => {
+    const c = [86, 104], A = (r, g) => K.at(c[0], c[1], r, g), pn = K.at(...A(24, v.a), 13, v.a + 90);
+    let h = K.c(256, 116, 62, 'fo') + K.t(256, 46, 'norte geográfico', 's tm') + K.c(c[0], c[1], 44, 'fc') +
+      [0, 90, 180, 270].map(g => K.l(...A(39, g), ...A(44, g), 'lm')).join('') +
+      K.p([A(37, v.a), A(7, v.a + 90), A(7, v.a - 90)], 'fF') + K.p([A(37, v.a + 180), A(7, v.a + 90), A(7, v.a - 90)], 'fA') + K.c(c[0], c[1], 3, 'fk') + K.t(pn[0], pn[1] + 4, 'N', 's tf');
+    h += K.f(v.n, VV.flecha(86, 56, 86, 40, 'lg gr', { fluye: true }) + K.t(86, 32, 'al norte', 's tg'));
+    h += K.f(v.q, VV.chip(222, 205, 'N', 'ff') + VV.chip(290, 205, 'S', 'fa') + VV.flecha(238, 205, 251, 205, 'lg gr') + VV.flecha(274, 205, 261, 205, 'lg gr') + K.t(256, 234, 'se atraen', 's tg'));
+    h += K.f(v.e, K.r(243, 70, 26, 46, 'fa', 3) + K.r(243, 116, 26, 46, 'ff', 3) + K.t(256, 97, 'S') + K.t(256, 144, 'N') + K.t(256, 22, 'aquí: polo S magnético', 's ta'));
+    const y = K.lerp(184, 158, v.k);
+    return h + K.f(v.k, K.r(75, y, 22, 28, 'fa', 3) + K.r(75, y + 28, 22, 28, 'ff', 3) + K.t(86, y + 19, 'S', 's') + K.t(86, y + 47, 'N', 's'));
+  };
+  // Mezclar: 1 L a 10 g/L y 1 L a 4 g/L caen en un solo recipiente (m); r la recta de concentraciones; s la suma tachada.
+  const mezcla = (v, K) => {
+    const vaso = (x, w, y, alto) => K.pl([[x - w / 2, y - alto], [x - w / 2, y], [x + w / 2, y], [x + w / 2, y - alto]], 'gr');
+    const baja = 50 * (1 - v.m);
+    let h = K.t(70, 17, '1 L a 10 g/L', 's ta') + K.t(270, 17, '1 L a 4 g/L', 's tg') + K.r(40, 82 - baja, 60, baja, 'fa', 0) + K.r(240, 82 - baja, 60, baja, 'fg', 0) +
+      vaso(70, 60, 82, 56) + vaso(270, 60, 82, 56) + K.r(110, 178 - 50 * v.m, 120, 50 * v.m, 'fa', 0) + vaso(170, 120, 178, 62);
+    for (let i = 0; i < 14; i++) {
+      const izq = i < 10, n = izq ? i : i - 10, tot = izq ? 10 : 4;
+      const x0 = (izq ? 70 : 270) - 22 + ((n * 0.618 + 0.1) % 1) * 44, y0 = 82 - (n + 0.5) / tot * 50;
+      const j = (i * 5) % 14, x1 = 118 + ((j * 0.618 + 0.1) % 1) * 104, y1 = 178 - (j + 0.5) / 14 * 50;
+      h += K.c(K.lerp(x0, x1, v.m), K.lerp(y0, y1, v.m), 3.2, izq ? 'fA' : 'fG');
+    }
+    h += K.f(v.a, K.t(70, 100, '10 g', 's ta') + K.t(270, 100, '4 g', 's tg')) + K.f(v.m, K.t(170, 199, v.l > 0.5 ? '14 g en 2 L' : '14 g', 'b'));
+    const px = c => 30 + c * 20;
+    h += K.f(v.r, K.l(30, 228, 316, 228, 'lm') + [0, 4, 7, 10, 14].map(c => K.l(px(c), 224, px(c), 232, 'lm') + K.t(px(c), 247, c, 's tm')).join('') +
+      K.c(px(4), 228, 5, 'fG') + K.c(px(10), 228, 5, 'fA') + VV.punto(px(7), 228, 'fF', 6) + K.t(170, 216, 'mezcla: 7 g/L', 's tf'));
+    return h + K.f(v.s, K.l(303, 221, 317, 235, 'lf gr') + K.l(303, 235, 317, 221, 'lf gr') + K.t(326, 214, '14: no', 's tf', 'end'));
+  };
+
   // Balón con partículas adentro (n: más partículas, p: más inflado, c: choques marcados) y un inflador.
   const balon = (v, K) => {
     const p = v.p || 0, R = 34 + p * 10, cx = 210, cy = 128 - p * 6, n = 8 + Math.round((v.n || 0) * 10);
@@ -92,12 +135,12 @@
     ],
     despues: [
       ['Más difícil: mezclar dos disoluciones',
-        xpMira('fichas', 'Un paso más: si se juntan dos disoluciones, las concentraciones **no se suman**. Se suman los gramos y los litros.', { slots: fila('gramos', 'litros', 'g/L'), fichas: ['14', '2', '7'], alto: 96 }, [
-          ['Un litro a 10 g/L tiene 10 gramos; otro a 4 g/L, 4 gramos.', {}],
-          ['Juntos tienen 14 gramos de soluto.', { pon: { 0: '14' } }, '$10 + 4 = 14$'],
-          ['Y entre los dos ocupan 2 litros.', { pon: { 1: '2' } }],
-          ['La mezcla queda a 7 g/L, entre las dos.', { pon: { 2: '7' } }, '$14 \\div 2 = 7$'],
-          ['La trampa es sumar: 14 g/L sería más que las dos.', {}],
+        xpMira('dibujo', 'Un paso más: si se juntan dos disoluciones, las concentraciones **no se suman**. Se suman los gramos y los litros.', { dib: mezcla, v: { a: 0, m: 0, l: 0, r: 0, s: 0 }, alto: 254 }, [
+          ['Un litro a 10 g/L tiene 10 gramos; otro a 4 g/L, 4 gramos.', { a: 1 }],
+          ['Juntos tienen 14 gramos de soluto.', { m: 1 }, '$10 + 4 = 14$'],
+          ['Y entre los dos ocupan 2 litros.', { l: 1 }],
+          ['La mezcla queda a 7 g/L, entre las dos.', { r: 1 }, '$14 \\div 2 = 7$'],
+          ['La trampa es sumar: 14 g/L sería más que las dos.', { s: 1 }],
         ], 'Al mezclar: gramos con gramos, litros con litros. La concentración queda entre las dos.'),
         xpHaz('fichas', 'Se mezclan 2 L a 6 g/L con 2 L a 10 g/L. Pon los gramos totales y la concentración final.', { slots: fila('gramos', 'g/L'), fichas: ['32', '8', '16', '4', '12'], meta: ['32', '8'], alto: 96, pista: 'Cada una: concentración por litros. Luego divide entre los 4 L.' }, '$12 + 20 = 32$ g y $32 \\div 4 = 8$ g/L.')],
     ],
@@ -142,12 +185,12 @@
     ],
     despues: [
       ['Más difícil: agregar bombillos',
-        xpMira('hoja', 'Un paso más: ¿qué pasa con el brillo al **agregar** bombillos iguales? Depende de si van en serie o en paralelo.', { paras: [['Serie, 1 bombillo: brillo normal'], ['Serie, 2 bombillos: los dos brillan menos'], ['Paralelo, 2 bombillos: cada uno brilla normal'], ['Paralelo: la pila entrega más corriente y dura menos']] }, [
-          ['Con un bombillo, el brillo es el de siempre.', { luz: [0] }],
-          ['En serie, dos bombillos suman resistencia: pasa menos corriente.', { luz: [1], nota: { 1: 'menos brillo' } }],
-          ['En paralelo, cada uno recibe todo el voltaje de la pila.', { luz: [2], nota: { 2: 'igual brillo' } }],
-          ['Pero la pila alimenta dos caminos: entrega el doble de corriente.', { luz: [3] }],
-          ['Por eso en las casas todo va en paralelo.', { luz: [2, 3] }],
+        xpMira('dibujo', 'Un paso más: ¿qué pasa con el brillo al **agregar** bombillos iguales? Depende de si van en serie o en paralelo.', { dib: brillo, v: { a: 0, b: 0, c: 0, w: 0, d: 0, h: 0 }, alto: 232 }, [
+          ['Con un bombillo, el brillo es el de siempre.', { a: 1 }],
+          ['En serie, dos bombillos suman resistencia: pasa menos corriente.', { b: 1 }],
+          ['En paralelo, cada uno recibe todo el voltaje de la pila.', { c: 1, w: 1 }],
+          ['Pero la pila alimenta dos caminos: entrega el doble de corriente.', { d: 1 }],
+          ['Por eso en las casas todo va en paralelo.', { h: 1 }],
         ], 'En serie, más bombillos brillan menos. En paralelo brillan igual, pero la pila se gasta más rápido.'),
         xpHaz('hoja', 'Tres bombillos iguales están en serie con una pila. Se agrega un cuarto en la misma fila. Subraya lo que pasa.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Todos brillan más.'], ['Solo el nuevo brilla.'], ['Todos brillan menos.']], pista: 'En serie, cada bombillo nuevo agrega resistencia al único camino.' }, 'Más resistencia en serie: menos corriente para todos.')],
     ],
@@ -190,12 +233,12 @@
     ],
     despues: [
       ['Más difícil: la brújula y la Tierra',
-        xpMira('hoja', 'Un paso más: la **brújula** es un imán pequeño que gira libre. Se alinea con el imán gigante que es la Tierra.', { paras: [['La aguja es un imán con polo N y polo S'], ['Su polo N apunta al norte geográfico'], ['Polos distintos se atraen'], ['Cerca del norte geográfico hay un polo S magnético']] }, [
-          ['La aguja de la brújula es un imán que gira libre.', { luz: [0] }],
-          ['Su polo norte apunta hacia el norte de la Tierra.', { luz: [1] }],
-          ['Pero recuerda: lo que atrae a un polo N es un polo S.', { luz: [2] }],
-          ['Entonces, cerca del norte geográfico hay un polo sur magnético.', { luz: [3], nota: { 3: 'sorpresa' } }],
-          ['Si acercas un imán, la aguja le hace caso a él.', {}],
+        xpMira('dibujo', 'Un paso más: la **brújula** es un imán pequeño que gira libre. Se alinea con el imán gigante que es la Tierra.', { dib: brujula, v: { a: 200, n: 0, q: 0, e: 0, k: 0 }, alto: 244 }, [
+          ['La aguja de la brújula es un imán que gira libre.', { a: 330 }],
+          ['Su polo norte apunta hacia el norte de la Tierra.', { a: 90, n: 1 }],
+          ['Pero recuerda: lo que atrae a un polo N es un polo S.', { q: 1 }],
+          ['Entonces, cerca del norte geográfico hay un polo sur magnético.', { e: 1 }],
+          ['Si acercas un imán, la aguja le hace caso a él.', { k: 1, a: 270, n: 0 }],
         ], 'La brújula es un imán: su polo N apunta al norte porque allá hay un polo S magnético.'),
         xpHaz('hoja', 'Se acerca el polo N de un imán a una brújula. Subraya hacia dónde apunta el extremo N de la aguja.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hacia el imán.'], ['Lejos del imán.'], ['Sigue al norte, sin cambio.']], pista: 'Dos polos iguales se rechazan.' }, 'N con N se repelen: la aguja se voltea.')],
     ],

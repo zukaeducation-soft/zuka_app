@@ -5,6 +5,17 @@
   const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
   const r2 = x => Math.round(x * 100) / 100;
 
+  // De gramos a gramos pasando por moles: 2H₂ + O₂ → 2H₂O (spec 2026-11-30-explicaciones-vivas).
+  const puente = (v, K) => {
+    const mol = (x, f, tono, rot) => K.f(f, K.r(x, 36, 110, 66, 'fc', 12) + Array.from({ length: Math.round(4 * f) }, (_, i) => K.r(x + 12 + i * 23, 46, 18, 20, tono, 5)).join('') + K.t(x + 55, 90, rot, 's'));
+    const gramos = (x, f, tono, rot) => K.f(f, K.r(x, 152, 110, 42, tono, 12) + K.t(x + 55, 178, rot));
+    const via = (a, b, f, rot, x, y, tono) => K.f(f, VV.flecha(a[0], a[1], b[0], b[1], `${tono} gr`, { fluye: v.f > 0.5 }) + K.t(x, y, rot, 'b tg'));
+    return gramos(20, 1, 'fa', '8 g de H₂') + via([75, 148], [75, 108], v.a, '÷ 2', 106, 132, 'la') + mol(20, v.a, 'fa', '4 mol de H₂') +
+      K.f(v.r, VV.flecha(136, 70, 204, 70, 'lg gr', { fluye: v.f > 0.5 }) + K.t(170, 58, 'receta', 's tm') + K.t(170, 92, '2 : 2', 'b tg')) +
+      mol(210, v.w, 'fg', '4 mol de agua') + via([265, 108], [265, 148], v.g, '· 18', 232, 132, 'lg') + gramos(210, v.g, 'fg', '72 g de agua') +
+      K.f(v.f, VV.chip(170, 216, 'gramos → moles → moles → gramos', 'fc'));
+  };
+
   // Pastilla efervescente que cae (c de 0 a 1) en un vaso, burbujea (b) y se deshace (d); un clavo que se oxida (o).
   const pastilla = (v, K) => {
     const c = v.c || 0, d = v.d || 0, o = v.o || 0, y = 40 + c * 92, rr = 13 * (1 - d * 0.85);
@@ -87,12 +98,12 @@
     ],
     despues: [
       ['Más difícil: de gramos a gramos',
-        xpMira('fichas', 'Un paso más: te dan **gramos** de un reactivo y piden **gramos** de producto. Hay que pasar por moles: 2H₂ + O₂ → 2H₂O.', { slots: fila('mol H₂', 'mol H₂O', 'g H₂O'), fichas: ['4', '4', '72'], alto: 96 }, [
-          ['Hay 8 gramos de hidrógeno, H₂, que pesa 2 gramos por mol.', { pon: { 0: '4' } }, '$8 \\div 2 = 4$'],
-          ['La receta dice: 2 de H₂ dan 2 de agua.', {}],
-          ['Entonces 4 moles de H₂ dan 4 moles de agua.', { pon: { 1: '4' } }],
-          ['Cada mol de agua pesa 18 gramos.', { pon: { 2: '72' } }, '$4 \\cdot 18 = 72$'],
-          ['Gramos, moles, receta y otra vez gramos.', {}],
+        xpMira('dibujo', 'Un paso más: te dan **gramos** de un reactivo y piden **gramos** de producto. Hay que pasar por moles: 2H₂ + O₂ → 2H₂O.', { dib: puente, v: { a: 0, r: 0, w: 0, g: 0, f: 0 }, alto: 232 }, [
+          ['Hay 8 gramos de hidrógeno, H₂, que pesa 2 gramos por mol.', { a: 1 }, '$8 \\div 2 = 4$'],
+          ['La receta dice: 2 de H₂ dan 2 de agua.', { r: 1 }],
+          ['Entonces 4 moles de H₂ dan 4 moles de agua.', { w: 1 }],
+          ['Cada mol de agua pesa 18 gramos.', { g: 1 }, '$4 \\cdot 18 = 72$'],
+          ['Gramos, moles, receta y otra vez gramos.', { f: 1 }],
         ], 'Gramos a moles, la receta en moles, y de vuelta a gramos.'),
         xpHaz('fichas', 'C + O₂ → CO₂, con C = 12 y O = 16. Con 60 g de carbono, pon los moles de CO₂ y sus gramos.', { slots: fila('mol CO₂', 'g CO₂'), fichas: ['5', '220', '60', '44', '1'], meta: ['5', '220'], alto: 96, pista: 'Pasa los 60 g a moles; un mol de CO₂ pesa 44 g.' }, '$60 \\div 12 = 5$ y $5 \\cdot 44 = 220$.')],
     ],
@@ -128,7 +139,7 @@
     const pts = []; for (let i = 0; i <= 40; i++) { const xx = x * i / 40; pts.push([gx(xx), gy(ph(xx))]); }
     if (x > 0.05) h += K.pl(pts, 'la gr');
     h += K.c(gx(x), gy(ph(x)), 5, 'fA');
-    return h + K.t(190, 190, v.t || '', 'ta');
+    return h + K.t(190, 196, v.t || '', 'ta');
   };
 
   xpAmplia('icf-cn-reacciones-3', {
@@ -147,7 +158,7 @@
     ],
     despues: [
       ['Más difícil: la curva de una neutralización',
-        xpMira('dibujo', 'Un paso más: una gráfica muestra cómo cambia el pH mientras se agrega una base. Mira dónde empieza, dónde salta y dónde termina.', { dib: curvaPH, v: { x: 0, t: '' }, alto: 198 }, [
+        xpMira('dibujo', 'Un paso más: una gráfica muestra cómo cambia el pH mientras se agrega una base. Mira dónde empieza, dónde salta y dónde termina.', { dib: curvaPH, v: { x: 0, t: '' }, alto: 206 }, [
           ['Un vaso con ácido: el pH empieza en 2.', { x: 0, t: 'empieza ácido' }],
           ['Se agrega base poco a poco: al principio casi no sube.', { x: 8, t: 'sube despacio' }],
           ['Cerca del punto neutro, unas gotas lo hacen saltar.', { x: 10, t: 'pH 7: neutro' }],

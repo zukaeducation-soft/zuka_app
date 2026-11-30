@@ -67,7 +67,45 @@
 
   const BV = o => ({ m: 'agua', c: 1, k: null, e: 'O', f: '', r: '', alto: 168, sh: 0, so: 0, ...o });
   const FV = o => ({ a: 5, b: 0, ta: 'o2', tb: 'agua', r: '', ...o });
-  const VV = o => ({ ta: 20, tb: null, tf: null, d: 0, g: 0, r: '', alto: 176, ...o });
+  const VT = o => ({ ta: 20, tb: null, tf: null, d: 0, g: 0, r: '', alto: 176, ...o });
+  // Un átomo en trazo plano: H claro, O naranja, He dorado.
+  const atomo = (K, x, y, e, r = 14) => K.c(x, y, r, { H: 'fc', O: 'ff', He: 'fg' }[e]) + K.t(x, y + 4, e, 's');
+  const flota = (d, s) => `<g class="xv-flota" style="--xd:${d}s">${s}</g>`;
+  // Helio suelto en un globo, oxígeno de a dos y agua de a tres: los átomos se acercan y se unen.
+  const unidos = (v, K) => {
+    let h = K.f(v.a, `<ellipse class="xl lm" cx="62" cy="76" rx="50" ry="60"/>` + K.p([[56, 142], [68, 142], [62, 135]], 'fc') + K.l(62, 142, 62, 152, 'lm') +
+      flota(0, atomo(K, 46, 52, 'He')) + flota(-1.1, atomo(K, 80, 82, 'He')) + flota(-2.2, atomo(K, 50, 108, 'He')));
+    const s = 11 + 24 * (1 - v.b);
+    h += K.f(v.b, flota(-0.6, atomo(K, 172 - s, 80, 'O') + atomo(K, 172 + s, 80, 'O')));
+    const a = 17 + 12 * (1 - v.c), b = 13 + 24 * (1 - v.c);
+    h += K.f(v.c, flota(-1.7, atomo(K, 282 - a, 80 + b, 'H', 12) + atomo(K, 282 + a, 80 + b, 'H', 12) + atomo(K, 282, 78, 'O', 16)));
+    h += K.f(v.a, VV.chip(62, 168, 'átomo', 'fg')) + K.f(v.b, VV.chip(172, 168, 'molécula', 'ff')) + K.f(v.c, VV.chip(282, 168, 'molécula', 'fa'));
+    return h + K.f(v.d, K.t(62, 200, '1 solo', 'ta') + K.t(172, 200, '2 unidos', 'ta') + K.t(282, 200, '3 unidos', 'ta'));
+  };
+  // Dos vasos que se ven iguales y un frasco de aire; al mirar las partículas se ve cuántas sustancias hay.
+  const parejos = (v, K) => {
+    const vaso = (x, liquido) => (liquido > 0.01 ? K.f(liquido, K.r(x - 38, 56, 76, 90, 'fa', 6)) : '') + K.pl([[x - 44, 34], [x - 38, 150], [x + 38, 150], [x + 44, 34]], 'lm gr');
+    let h = vaso(60, v.v * (1 - 0.75 * v.a)) + vaso(170, v.v * (1 - 0.75 * v.b));
+    h += K.f(v.a, VV.particulas(24, 60, 72, 86, 12, { tono: 'fA', r: 5, a: 12, semilla: 3 }));
+    h += K.f(v.b, VV.particulas(134, 60, 72, 86, 9, { tono: 'fA', r: 5, a: 12, semilla: 8 }) + VV.particulas(134, 60, 72, 86, 5, { tono: 'fG', r: 4, a: 14, semilla: 21 }));
+    h += K.f(v.c, K.r(236, 34, 88, 116, 'fn', 14) + VV.particulas(240, 40, 80, 104, 5, { tono: 'fG', r: 4.5, a: 30, t: 1, semilla: 5 }) +
+      VV.particulas(240, 40, 80, 104, 3, { tono: 'fF', r: 4.5, a: 30, t: 1, semilla: 14 }) + VV.particulas(240, 40, 80, 104, 2, { tono: 'fM', r: 4.5, a: 30, t: 1, semilla: 31 }));
+    h += K.t(60, 172, 'agua pura', 's') + K.t(170, 172, 'agua con sal', 's') + K.f(v.c, K.t(280, 172, 'aire', 's'));
+    h += K.f(v.a, VV.chip(60, 198, 'compuesto', 'fa')) + K.f(v.b, VV.chip(170, 198, 'mezcla', 'fg')) + K.f(v.c, VV.chip(280, 198, 'mezcla', 'fg'));
+    return h + K.t(170, 18, v.t, 'ta');
+  };
+  // Un café con su termómetro, la energía que sale hacia la mano y hacia el hielo.
+  const viaja = (v, K) => {
+    let h = K.r(44, 78, 66, 74, 'fc', 10) + `<path class="xl gr" d="M110 94 C132 94 132 132 110 132"/>` + K.r(50, 90, 54, 56, 'fg', 7) +
+      VV.particulas(53, 94, 48, 48, 9, { tono: 'fF', r: 3.5, a: 9, t: 0.5 }) + K.t(77, 174, 'café', 's tm');
+    h += K.r(16, 44, 10, 100, 'fc', 5) + K.l(21, 142, 21, 142 - 66 * v.t - 6, 'lf gr') + K.c(21, 148, 9, 'fF');
+    h += K.f(v.t, K.t(12, 28, '70 °C', 'b tf', 'start'));
+    h += K.f(v.c, VV.flecha(136, 98, 172, 98, 'lf gr', { fluye: true }) + VV.flecha(136, 124, 172, 124, 'lf gr', { fluye: true }) + K.t(154, 82, 'calor', 's tf'));
+    h += K.r(178, 100, 36, 46, 'fc', 12) + [0, 1, 2, 3].map(i => K.r(178 + i * 9.4, 78 + [8, 0, 3, 10][i], 8, 34, 'fc', 4)).join('') + K.t(196, 174, 'mano', 's tm');
+    h += K.f(v.h, K.r(260, 92, 52, 52, 'fa', 8) + K.l(268, 104, 282, 98, 'lm') + K.t(286, 174, 'hielo', 's tm') + VV.flecha(286, 46, 286, 86, 'lf gr', { fluye: true }) +
+      VV.flecha(228, 118, 256, 118, 'lf gr', { fluye: true }) + K.t(286, 36, 'calor entra', 's tf'));
+    return h + K.f(v.r, K.t(170, 202, 'temperatura: la tiene un cuerpo', 'ta') + K.t(170, 224, 'calor: pasa de un cuerpo a otro', 'tf'));
+  };
 
   // --------------------------------------------------------------------------------------------------- 1 · átomo y molécula
   xpLec('icf-cn-particulas-1', [
@@ -89,11 +127,11 @@
       ], 'Número grande: cuántas moléculas. Numerito: cuántos átomos en cada una.'),
       xpHaz('fichas', 'En **3 H₂O**, pon cuántos átomos hay de cada clase.', { slots: fila('de H', 'de O'), fichas: ['6', '3', '2', '5'], meta: ['6', '3'], alto: 96, pista: 'Cuenta una molécula y repítela tres veces.' }, 'Tres moléculas con 2 de H y 1 de O: 6 y 3.')],
     ['Átomo o molécula',
-      xpMira('hoja', 'Un **átomo** es una sola bolita; una **molécula** son varias bolitas unidas.', { paras: [['He: un átomo que anda suelto.'], ['O₂: dos oxígenos unidos.'], ['H₂O: tres átomos unidos.']] }, [
-        ['El helio de un globo anda en átomos sueltos.', { luz: [0], nota: { 0: 'átomo' } }],
-        ['El oxígeno del aire va de a dos: es una molécula.', { luz: [1], nota: { 1: 'molécula' } }],
-        ['El agua también es molécula, con átomos distintos.', { luz: [2], nota: { 2: 'molécula' } }],
-        ['Para saberlo, mira cuántos átomos van unidos.', { luz: [0, 1, 2] }],
+      xpMira('dibujo', 'Un **átomo** es una sola bolita; una **molécula** son varias bolitas unidas.', { dib: unidos, v: { a: 0, b: 0, c: 0, d: 0 }, alto: 210 }, [
+        ['El helio de un globo anda en átomos sueltos.', { a: 1 }],
+        ['El oxígeno del aire va de a dos: es una molécula.', { b: 1 }],
+        ['El agua también es molécula, con átomos distintos.', { c: 1 }],
+        ['Para saberlo, mira cuántos átomos van unidos.', { d: 1 }],
       ], 'Si dos o más átomos van unidos, es una molécula.'),
       xpHaz('hoja', 'Toca las que son **moléculas**.', { modo: 'toca', meta: [0, 2], paras: [['N₂'], ['Ne, un átomo solo'], ['NH₃'], ['Ar, un átomo solo']], pista: 'Busca las que unen dos o más átomos.' }, 'N₂ y NH₃ unen varios átomos; Ne y Ar andan solos.')],
     ['Ahora sí, un problema',
@@ -188,11 +226,11 @@
     ],
     despues: [
       ['Más difícil: parecen iguales',
-        xpMira('hoja', 'A simple vista no siempre se sabe: hay que pensar en las **partículas**.', { paras: [['Agua pura: solo moléculas de agua.'], ['Agua con sal: agua y sal revueltas.'], ['Aire limpio: varios gases.']] }, [
-          ['El agua pura y el agua salada se ven igual.', { luz: [0, 1] }],
-          ['La pura tiene una sola sustancia: es un compuesto.', { luz: [0], nota: { 0: 'compuesto' } }],
-          ['La salada tiene dos sustancias: es una mezcla.', { luz: [1], nota: { 1: 'mezcla' } }],
-          ['El aire parece vacío, pero es una mezcla de gases.', { luz: [2], nota: { 2: 'mezcla' } }],
+        xpMira('dibujo', 'A simple vista no siempre se sabe: hay que pensar en las **partículas**.', { dib: parejos, v: { v: 0, a: 0, b: 0, c: 0, t: '' }, alto: 214 }, [
+          ['El agua pura y el agua salada se ven igual.', { v: 1, t: 'a simple vista: iguales' }],
+          ['La pura tiene una sola sustancia: es un compuesto.', { a: 1, t: 'mirando las partículas' }],
+          ['La salada tiene dos sustancias: es una mezcla.', { b: 1 }],
+          ['El aire parece vacío, pero es una mezcla de gases.', { c: 1 }],
         ], 'Que algo se vea parejo no lo hace puro: cuenta cuántas sustancias tiene.'),
         xpHaz('hoja', 'Toca lo que se ve parejo pero **es una mezcla**.', { modo: 'toca', meta: [0, 2], paras: [['Vinagre de cocina: agua y ácido'], ['Alcohol puro'], ['Café ya colado'], ['Oro puro']], pista: 'Piensa si lleva una sola sustancia o varias.' }, 'El vinagre y el café colado juntan varias sustancias.')],
     ],
@@ -210,29 +248,29 @@
   // ----------------------------------------------------------------------------- 3 · calor y temperatura en las partículas
   xpLec('icf-cn-particulas-3', [
     ['El calor viaja',
-      xpMira('dibujo', 'Al tocarse algo caliente y algo frío, sus partículas **chocan** y pasa energía: el **calor**.', { dib: vasos, v: VV({ ta: 90, tb: 10 }) }, [
+      xpMira('dibujo', 'Al tocarse algo caliente y algo frío, sus partículas **chocan** y pasa energía: el **calor**.', { dib: vasos, v: VT({ ta: 90, tb: 10 }) }, [
         ['A la izquierda, partículas rápidas; a la derecha, lentas.', { ta: 90, tb: 10, d: 0 }],
         ['Al ponerlos en contacto, las rápidas chocan con las lentas.', { ta: 90, tb: 10, d: 0, r: 'chocan' }],
         ['En cada choque, las rápidas les entregan energía.', { ta: 90, tb: 10, d: 1, r: 'pasa energía' }],
         ['Esa energía que pasa se llama calor y va de lo caliente a lo frío.', { ta: 90, tb: 10, d: 1, r: 'calor' }],
       ], 'El calor es energía que pasa de lo más caliente a lo más frío.'),
-      xpHaz('dibujo', 'Un vaso está a **15 °C** y otro a **70 °C**. Arrastra la flecha del calor.', { dib: vasos, v: VV({ ta: 15, tb: 70, d: 0, alto: 214 }), metas: { d: -1 }, alto: 214,
+      xpHaz('dibujo', 'Un vaso está a **15 °C** y otro a **70 °C**. Arrastra la flecha del calor.', { dib: vasos, v: VT({ ta: 15, tb: 70, d: 0, alto: 214 }), metas: { d: -1 }, alto: 214,
         manijas: [{ k: 'd', min: -1, max: 1, paso: 1, et: 'flecha' }], lee: v => (Math.round(v.d) > 0 ? 'hacia la derecha' : Math.round(v.d) < 0 ? 'hacia la izquierda' : 'no pasa') }, 'Sale del vaso de 70 °C, a la derecha, y llega al de 15 °C.')],
     ['Hasta empatar',
-      xpMira('dibujo', 'El calor sigue pasando **mientras haya diferencia** de temperatura.', { dib: vasos, v: VV({ ta: 80, tb: 20, d: 1 }) }, [
+      xpMira('dibujo', 'El calor sigue pasando **mientras haya diferencia** de temperatura.', { dib: vasos, v: VT({ ta: 80, tb: 20, d: 1 }) }, [
         ['Un vaso a 80 grados toca otro igual a 20 grados.', { ta: 80, tb: 20, d: 1 }],
         ['El caliente baja y el frío sube.', { ta: 65, tb: 35, d: 1 }],
         ['Cuando quedan iguales, ya no pasa calor.', { ta: 50, tb: 50, d: 0, r: 'empatados' }],
         ['Como los dos son iguales de grandes, quedan en la mitad.', { ta: 50, tb: 50, d: 0, r: 'mitad de 80 y 20' }],
       ], 'El paso de calor termina cuando las temperaturas se igualan.'),
-      xpHaz('dibujo', 'Juntas dos vasos iguales, de **10 °C** y **70 °C**. Arrastra la temperatura final.', { dib: vasos, v: VV({ ta: 10, tb: 70, tf: 0, alto: 214 }), metas: { tf: 40 }, alto: 214,
+      xpHaz('dibujo', 'Juntas dos vasos iguales, de **10 °C** y **70 °C**. Arrastra la temperatura final.', { dib: vasos, v: VT({ ta: 10, tb: 70, tf: 0, alto: 214 }), metas: { tf: 40 }, alto: 214,
         manijas: [{ k: 'tf', min: 0, max: 100, paso: 5, et: 'temperatura final' }], lee: v => `$${Math.round(v.tf)}$ °C` }, 'Dos vasos iguales quedan en la mitad: 40 °C.')],
     ['Temperatura no es calor',
-      xpMira('hoja', 'La **temperatura** se lee en el termómetro; el **calor** es energía que **viaja**.', { paras: [['El café marca 70 °C.'], ['Del café sale energía hacia tus manos.'], ['El hielo no manda frío: recibe calor.']] }, [
-        ['El número que lees es la temperatura.', { luz: [0], nota: { 0: 'temperatura' } }],
-        ['La energía que sale del café es calor.', { luz: [1], nota: { 1: 'calor' } }],
-        ['No existe un frío que viaje: lo que se mueve es calor.', { luz: [2], nota: { 2: 'calor' } }],
-        ['Una cosa tiene temperatura; el calor pasa entre cosas.', { luz: [0, 1] }],
+      xpMira('dibujo', 'La **temperatura** se lee en el termómetro; el **calor** es energía que **viaja**.', { dib: viaja, v: { t: 0, c: 0, h: 0, r: 0 }, alto: 234 }, [
+        ['El número que lees es la temperatura.', { t: 1 }],
+        ['La energía que sale del café es calor.', { c: 1 }],
+        ['No existe un frío que viaje: lo que se mueve es calor.', { h: 1 }],
+        ['Una cosa tiene temperatura; el calor pasa entre cosas.', { r: 1 }],
       ], 'La temperatura describe un cuerpo; el calor es energía que pasa de uno a otro.'),
       xpHaz('hoja', 'Toca las frases que hablan de **calor**.', { modo: 'toca', meta: [1, 3], paras: [['La nevera está a 4 °C.'], ['La olla le pasa energía a la cuchara.'], ['Mi cuerpo está a 37 °C.'], ['Por la ventana se escapa energía de la casa.']], pista: 'El calor es algo que viaja de un lugar a otro.' }, 'La olla y la ventana hablan de energía que pasa.')],
     ['Ahora sí, un problema',
@@ -243,16 +281,16 @@
     conecta: 'icf-cn-particulas-2',
     desde: [
       ['Desde cero: partículas inquietas',
-        xpMira('dibujo', 'Las partículas **nunca están quietas**: se mueven y chocan.', { dib: vasos, v: VV({ ta: 20 }) }, [
+        xpMira('dibujo', 'Las partículas **nunca están quietas**: se mueven y chocan.', { dib: vasos, v: VT({ ta: 20 }) }, [
           ['En la lección anterior viste partículas en un frasco. Hoy se mueven.', { ta: 20 }],
           ['Aun en un vaso quieto, las partículas se están moviendo.', { ta: 20, r: 'se mueven' }],
           ['Al calentar, se mueven más rápido: mira sus estelas.', { ta: 85, r: 'más rápido' }],
           ['Al enfriar, se mueven más despacio.', { ta: 5, r: 'más despacio' }],
         ], 'Las partículas siempre se mueven: más rápido cuanto más caliente.'),
-        xpHaz('dibujo', 'Arrastra la temperatura hasta **90 °C** y mira la agitación.', { dib: vasos, v: VV({ ta: 10, alto: 214 }), metas: { ta: 90 }, alto: 214,
+        xpHaz('dibujo', 'Arrastra la temperatura hasta **90 °C** y mira la agitación.', { dib: vasos, v: VT({ ta: 10, alto: 214 }), metas: { ta: 90 }, alto: 214,
           manijas: [{ k: 'ta', min: 0, max: 100, paso: 10, et: 'temperatura' }], lee: v => `$${Math.round(v.ta)}$ °C` }, 'A 90 °C las partículas se agitan mucho más.')],
       ['Desde cero: qué marca el termómetro',
-        xpMira('dibujo', 'La **temperatura** dice qué tan agitadas están las partículas, **en promedio**.', { dib: vasos, v: VV({ ta: 30, tb: 75 }) }, [
+        xpMira('dibujo', 'La **temperatura** dice qué tan agitadas están las partículas, **en promedio**.', { dib: vasos, v: VT({ ta: 30, tb: 75 }) }, [
           ['Dos vasos: uno marca 30 grados y el otro 75.', { ta: 30, tb: 75 }],
           ['En el de 75, las partículas se agitan más.', { ta: 30, tb: 75, r: 'derecha: más' }],
           ['No todas van igual: la temperatura resume a todas.', { ta: 30, tb: 75, r: 'un promedio' }],
@@ -262,7 +300,7 @@
     ],
     despues: [
       ['Más difícil: igual temperatura, distinta energía',
-        xpMira('dibujo', 'Dos cosas a la **misma temperatura** pueden guardar **cantidades de energía** muy distintas.', { dib: vasos, v: VV({ ta: 60, tb: 60, g: 1 }) }, [
+        xpMira('dibujo', 'Dos cosas a la **misma temperatura** pueden guardar **cantidades de energía** muy distintas.', { dib: vasos, v: VT({ ta: 60, tb: 60, g: 1 }) }, [
           ['Los dos recipientes marcan 60 grados.', { ta: 60, tb: 60, g: 1 }],
           ['Sus partículas se agitan igual en promedio.', { ta: 60, tb: 60, g: 1, r: 'igual agitación' }],
           ['Pero el grande tiene muchas más partículas moviéndose.', { ta: 60, tb: 60, g: 1, r: 'más partículas' }],

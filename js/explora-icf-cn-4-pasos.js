@@ -17,6 +17,37 @@
     return X.foto(s, 200, 'lab');
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const tope = x => Math.max(0, Math.min(1, x));
+  // Evaporar (ropa a 20 °C, por la superficie) junto a hervir (olla, en todo el líquido).
+  const evapora = (v, K) => {
+    let h = K.l(170, 10, 170, 204, 'ls d') + K.t(85, 18, 'evaporar', 'ta') + K.l(26, 52, 146, 52, 'lm');
+    h += K.p([[54, 66], [74, 52], [86, 58], [100, 58], [112, 52], [132, 66], [122, 84], [112, 78], [112, 142], [74, 142], [74, 78], [64, 84]], 'fc');
+    h += K.f(1 - 0.5 * v.s - 0.45 * v.e, [[84, 80], [100, 94], [86, 110], [102, 124], [92, 70], [80, 130], [104, 108]].map(([x, y]) => K.c(x, y, 4.5, 'fA')).join('')) + K.f(v.s, VV.chip(93, 164, '20 °C', 'fa'));
+    h += K.f(v.e, VV.flecha(44, 108, 44, 62, 'la', { fluye: true }) + VV.flecha(142, 108, 142, 62, 'la', { fluye: true }) +
+      [[48, 40], [70, 34], [93, 42], [116, 32], [140, 40]].map(([x, y], i) => `<g class="xv-flota" style="--xd:${-i * 0.6}s">${K.c(x, y + 18 * (1 - v.e), 4, 'fA')}</g>`).join(''));
+    h += K.f(v.o, K.t(255, 18, 'hervir', 'tf') + K.r(200, 92, 110, 70, 'fn', 8) + K.r(203, 106, 104, 53, 'fa', 5) +
+      `<g class="xv-late">${K.p([[220, 182], [232, 165], [244, 182]], 'ff') + K.p([[244, 182], [256, 165], [268, 182]], 'ff') + K.p([[268, 182], [280, 165], [292, 182]], 'ff')}</g>` +
+      [[222, 150], [246, 152], [272, 148], [294, 151], [234, 132], [260, 130], [286, 134], [216, 118], [250, 114]].slice(0, Math.round(v.b)).map(([x, y], i) => `<g class="xv-flota" style="--xd:${-i * 0.4}s">${K.c(x, y, 4 + (i % 3), 'fn')}</g>`).join('') +
+      K.f(tope((v.T - 85) / 15), VV.particulas(212, 58, 86, 30, 8, { tono: 'fa', r: 3.5, a: 10 })) + VV.chip(255, 42, v.h > 0.5 ? 'hierve a 100 °C' : `${Math.round(v.T)} °C`, v.h > 0.5 ? 'fg' : 'ff'));
+    return h + K.f(v.c, K.t(85, 198, 'por la superficie', 's ta') + K.t(255, 200, 'en todo el líquido', 's tf'));
+  };
+  // Cuatro sustancias en un vaso que salen en orden: aceite, arena y sal.
+  const ordenPasos = (v, K) => {
+    const mez = (a, b, f) => a + (b - a) * f;
+    const wy = 70 + 48 * v.e;
+    let h = K.r(120, 24, 100, 100, 'fn', 8) + K.r(123, wy, 94, 121 - wy, 'fa', 4);
+    h += K.r(mez(123, 22, v.a * v.a), mez(52, 178, Math.sqrt(tope(v.a))), mez(94, 56, v.a), 18, 'fg', 3);
+    h += [50, 170, 290].map(x => K.r(x - 32, 150, 64, 48, 'fn', 8)).join('');
+    for (let i = 0; i < 12; i++) h += K.c(mez(130 + i * 7.3, 146 + (i % 6) * 9.6, v.s), mez(116 - (i % 3) * 3, 192 - Math.floor(i / 6) * 8, v.s), 4, 'fF');
+    for (let i = 0; i < 10; i++) h += K.c(mez(132 + i * 8.4, 268 + (i % 5) * 11, v.e), mez(76 + (i * 13) % 24, 192 - Math.floor(i / 5) * 8, v.e), 3, 'fk');
+    h += K.f(v.s * (1 - v.e), K.p([[150, 130], [190, 130], [170, 148]], 'fn d')) + K.f(tope(v.e * 3), VV.particulas(136, 4, 68, 18, 7, { tono: 'fa', r: 3, a: 7 }));
+    h += K.f(v.n * (1 - v.a), K.t(112, 66, 'aceite', 's tg', 'end')) + K.f(v.n * (1 - v.e), K.t(112, 84, 'agua', 's ta', 'end') + K.t(112, 100, 'sal disuelta', 's tm', 'end')) + K.f(v.n * (1 - v.s), K.t(112, 118, 'arena', 's tf', 'end'));
+    h += K.f(v.a, K.t(50, 214, '1. aceite', 's tg')) + K.f(v.s, K.t(170, 214, '2. arena', 's tf')) + K.f(v.e, K.t(290, 214, '3. sal', 's'));
+    return h + K.f(v.w, K.t(280, 44, 'si evaporas antes', 's tf') + K.r(240, 70, 80, 34, 'fc', 17) + [[256, 84], [270, 94], [284, 82], [298, 92], [266, 80], [290, 96]].map(([x, y]) => K.c(x, y, 4, 'fF')).join('') +
+      [[262, 92], [278, 86], [294, 80], [306, 86], [252, 94]].map(([x, y]) => K.c(x, y, 3, 'fk')).join('') + K.l(262, 56, 298, 118, 'lf gr') + K.l(298, 56, 262, 118, 'lf gr') + K.t(280, 136, 'sal con arena', 's tf'));
+  };
+
   xpAmplia('icf-cn-materia-1', {
     conecta: 'icf-cn-particulas-3',
     desde: [
@@ -33,12 +64,12 @@
     ],
     despues: [
       ['Más difícil: evaporar no es hervir',
-        xpMira('hoja', 'Dos maneras de pasar de líquido a gas que el examen mezcla a propósito: **evaporar** y **hervir**.', { paras: [['La ropa se seca al sol a 20 °C.'], ['El agua de la olla hierve con burbujas por dentro.'], ['Evaporar: solo por la superficie y a cualquier temperatura.'], ['Hervir: en todo el líquido y a una temperatura fija.']] }, [
-          ['La ropa se seca sin que el agua llegue a 100 °C.', { luz: [0], nota: { 0: 'evapora' } }],
-          ['Las partículas más rápidas escapan por la superficie.', { luz: [2] }],
-          ['En la olla salen burbujas de vapor desde el fondo.', { luz: [1], nota: { 1: 'hierve' } }],
-          ['Eso solo pasa al llegar a su punto de ebullición.', { luz: [3] }],
-          ['Las dos dan vapor; cambia dónde y cuándo ocurre.', { luz: [2, 3] }],
+        xpMira('dibujo', 'Dos maneras de pasar de líquido a gas que el examen mezcla a propósito: **evaporar** y **hervir**.', { dib: evapora, v: { s: 0, e: 0, o: 0, b: 0, T: 60, h: 0, c: 0 }, alto: 210 }, [
+          ['La ropa se seca sin que el agua llegue a 100 °C.', { s: 1 }],
+          ['Las partículas más rápidas escapan por la superficie.', { e: 1 }],
+          ['En la olla salen burbujas de vapor desde el fondo.', { o: 1, b: 9, T: 100 }],
+          ['Eso solo pasa al llegar a su punto de ebullición.', { h: 1 }],
+          ['Las dos dan vapor; cambia dónde y cuándo ocurre.', { c: 1 }],
         ], 'Evaporar: por la superficie y a cualquier temperatura. Hervir: en todo el líquido, a una fija.'),
         xpHaz('hoja', 'Un charco desaparece en una tarde fresca. Subraya lo correcto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hirvió con el sol.'], ['Se evaporó: algunas partículas escaparon por la superficie.'], ['Sus partículas desaparecieron.']], pista: 'La tarde estaba fresca, lejos de 100 °C, y las partículas no se destruyen.' }, 'Sin hervir, el agua se evapora poco a poco por arriba.')],
     ],
@@ -116,12 +147,12 @@
     ],
     despues: [
       ['Más difícil: separar en varios pasos',
-        xpMira('hoja', 'Cuando hay tres o cuatro sustancias, **el orden** de los pasos decide si se recupera cada una.', { paras: [['Mezcla: agua, aceite, arena y sal disuelta.'], ['1. Decantar: sale el aceite aparte.'], ['2. Filtrar: la arena queda en el papel.'], ['3. Evaporar: la sal queda en el fondo.']] }, [
-          ['Cuatro sustancias, cuatro diferencias que aprovechar.', { luz: [0] }],
-          ['El aceite no se mezcla con el agua: se decanta primero.', { luz: [1], nota: { 1: 'capas' } }],
-          ['La arena no se disuelve: el filtro la atrapa.', { luz: [2], nota: { 2: 'granos' } }],
-          ['La sal disuelta pasa el filtro: solo se recupera evaporando.', { luz: [3], nota: { 3: 'disuelta' } }],
-          ['Si se evapora antes de filtrar, la sal queda revuelta con arena.', { luz: [2, 3] }],
+        xpMira('dibujo', 'Cuando hay tres o cuatro sustancias, **el orden** de los pasos decide si se recupera cada una.', { dib: ordenPasos, v: { n: 0, a: 0, s: 0, e: 0, w: 0 }, alto: 222 }, [
+          ['Cuatro sustancias, cuatro diferencias que aprovechar.', { n: 1 }],
+          ['El aceite no se mezcla con el agua: se decanta primero.', { a: 1 }],
+          ['La arena no se disuelve: el filtro la atrapa.', { s: 1 }],
+          ['La sal disuelta pasa el filtro: solo se recupera evaporando.', { e: 1 }],
+          ['Si se evapora antes de filtrar, la sal queda revuelta con arena.', { w: 1 }],
         ], 'Saca primero lo que se separa fácil y deja para el final lo que está disuelto.'),
         xpHaz('hoja', 'Hay agua con arena y sal disuelta. Subraya el orden que recupera la **sal limpia**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Evaporar y luego filtrar.'], ['Filtrar y luego evaporar.'], ['Solo filtrar.']], pista: 'Si evaporas primero, ¿con qué queda revuelta la sal? ¿Y el filtro atrapa algo disuelto?' }, 'El filtro quita la arena; al evaporar queda la sal sola.')],
     ],
@@ -156,7 +187,7 @@
       [20, 40, 60].map(t => K.t(Xs(t), 182, `${t} °C`, 's tm')).join('') + K.t(60, 16, 'g en 100 g de agua', 's tm', 'start');
     h += K.pl(SOL.slice(0, v.n || 0).map(([t, g]) => [Xs(t), Y(g)]), 'la gr') + SOL.slice(0, v.n || 0).map(([t, g]) => K.c(Xs(t), Y(g), 5, 'fA') + K.t(Xs(t) - 14, Y(g) - 6, g, 's')).join('');
     if (v.baja) h += K.ar(Xs(40), Y(64), Xs(20) + 6, Y(64), 'lf gr') + K.l(Xs(20), Y(64), Xs(20), Y(32), 'lf d') + K.t(Xs(20) + 30, Y(48) + 4, '32 g salen', 's tf', 'start');
-    if (v.t) h += K.t(210, 40, v.t, 'ta');
+    if (v.t) h += K.t(150, 44, v.t, 'ta');
     return h;
   };
 

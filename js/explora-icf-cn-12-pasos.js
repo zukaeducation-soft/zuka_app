@@ -5,6 +5,37 @@
   const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
   const r2 = x => Math.round(x * 100) / 100;
 
+  // Gramos de CO₂ por cada kWh, a escala: a carbón, b gas, c solar, d represa, z todas cuestan algo (spec 2026-11-30-explicaciones-vivas).
+  const emisiones = (v, K) => {
+    let h = K.t(170, 20, 'gramos de CO₂ por cada kWh', 's tm') + K.l(80, 30, 80, 182, 'lm');
+    [['carbón', 1000, v.a, 'ff'], ['gas', 450, v.b, 'fg'], ['solar', 40, v.c, 'fa'], ['represa', 20, v.d, 'fa']].forEach(([nombre, g, f, tono], i) => {
+      const y = 40 + i * 38, w = 0.18 * g * f, n = Math.round(g * f);
+      h += K.t(72, y + 14, nombre, 's', 'end') + K.f(clip(f * 6), K.r(80, y, Math.max(3, w), 20, tono, 3) + K.t(88 + w, y + 15, n >= 1000 ? '1 000 g' : `${n} g`, 's', 'start'));
+    });
+    h += K.f(v.a, VV.particulas(264, 62, 56, 12, 5, { tono: 'fM', r: 3, t: 1.4, a: 6 }));
+    h += K.f(v.c, VV.chip(262, 126, 'al fabricarla', 'fg')) + K.f(v.d, VV.chip(262, 164, 'inunda tierra', 'fg'));
+    return h + K.f(v.z, VV.chip(84, 206, '«cero»', 'fc', 'tm') + K.l(52, 206, 116, 206, 'lf gr') + VV.chip(230, 206, 'todas cuestan algo', 'fg'));
+  };
+  const clip = x => Math.max(0, Math.min(1, x));
+  // Helados y quemaduras suben juntos (a); la flecha apurada (b, c); la causa común (d) y el experimento (e).
+  const juntos = (v, K) => {
+    const H = [0.12, 0.22, 0.36, 0.6, 0.78, 0.94], Q = [0.05, 0.14, 0.27, 0.45, 0.64, 0.8];
+    const linea = (L, cls, tono) => {
+      const n = v.a * 5, pts = [];
+      for (let i = 0; i <= Math.floor(n + 1e-9); i++) pts.push([46 + i * 48, 100 - L[i] * 66]);
+      const k = Math.floor(n + 1e-9), r = n - k;
+      if (r > 0.01 && k < 5) pts.push([46 + (k + r) * 48, 100 - (L[k] + (L[k + 1] - L[k]) * r) * 66]);
+      return K.pl(pts, cls) + K.c(pts.at(-1)[0], pts.at(-1)[1], 4.5, tono);
+    };
+    let h = VV.chip(100, 17, 'helados', 'fa') + VV.chip(230, 17, 'quemaduras', 'fg') + K.l(46, 100, 300, 100, 'lm') + K.l(46, 100, 46, 34, 'lm') + K.t(300, 116, 'meses', 's tm', 'end') +
+      K.f(clip(v.a * 8), linea(H, 'la gr', 'fA') + linea(Q, 'lg gr', 'fG'));
+    h += K.f(v.b, VV.chip(66, 200, 'helados', 'fa') + VV.chip(270, 200, 'quemaduras', 'fg') + VV.flecha(106, 200, 218, 200, 'la gr', { fluye: v.c < 0.5 }));
+    h += K.f(v.c, K.l(150, 188, 174, 212, 'lf gr') + K.l(150, 212, 174, 188, 'lf gr'));
+    h += K.f(v.d, `<g class="xv-late">${[0, 45, 90, 135, 180, 225, 270, 315].map(g => K.l(...K.at(170, 142, 19, g), ...K.at(170, 142, 26, g), 'lg gr')).join('') + K.c(170, 142, 14, 'fG')}</g>` +
+      VV.flecha(146, 156, 92, 183, 'lg gr', { fluye: true }) + VV.flecha(194, 156, 248, 183, 'lg gr', { fluye: true }) + K.t(204, 140, 'mucho sol', 's tg', 'start'));
+    return h + K.f(v.e, VV.chip(170, 238, 'experimento con control', 'fo'));
+  };
+
   // Microscopio y lo que se ve en el círculo: k 1 bacterias, 2 un virus junto a una célula, 3 anticuerpos.
   const virus = (x, y, r) => { let q = `<circle cx="${x}" cy="${y}" r="${r}" fill="#9b6ad0" stroke="#5b3590"/>`; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; q += `<line x1="${r2(x + r * Math.cos(a))}" y1="${r2(y + r * Math.sin(a))}" x2="${r2(x + (r + 3) * Math.cos(a))}" y2="${r2(y + (r + 3) * Math.sin(a))}" stroke="#5b3590" stroke-width="1.4"/><circle cx="${r2(x + (r + 3.5) * Math.cos(a))}" cy="${r2(y + (r + 3.5) * Math.sin(a))}" r="1.3" fill="#c9a4ef"/>`; } return q; };
   const anti = (x, y, g) => `<g transform="rotate(${g} ${x} ${y})" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round"><path d="M${x} ${y + 7} V${y} L${x - 5} ${y - 6} M${x} ${y} L${x + 5} ${y - 6}"/></g>`;
@@ -95,12 +126,12 @@
     ],
     despues: [
       ['Más difícil: comparar fuentes en una tabla',
-        xpMira('hoja', 'Un paso más: muchas veces te dan una **tabla** de emisiones por cada kWh. Ninguna fuente sale en cero si se cuenta su fabricación.', { paras: [['Carbón: cerca de 1 000 g de CO₂ por kWh'], ['Gas: cerca de 450 g'], ['Solar: cerca de 40 g'], ['Agua de represa: cerca de 20 g'], ['«La solar no contamina nada»']] }, [
-          ['El carbón es el que más gas suelta por cada kWh.', { luz: [0] }],
-          ['El gas suelta menos de la mitad.', { luz: [1] }],
-          ['La solar no suelta humo al funcionar, pero fabricar paneles sí.', { luz: [2], nota: { 2: 'fabricación' } }],
-          ['La represa suelta poco gas, pero inunda tierra.', { luz: [3], nota: { 3: 'otro costo' } }],
-          ['Por eso «nada» es una trampa: todas tienen algún costo.', { luz: [4], tacha: [4] }],
+        xpMira('dibujo', 'Un paso más: muchas veces te dan una **tabla** de emisiones por cada kWh. Ninguna fuente sale en cero si se cuenta su fabricación.', { dib: emisiones, v: { a: 0, b: 0, c: 0, d: 0, z: 0 }, alto: 226 }, [
+          ['El carbón es el que más gas suelta por cada kWh.', { a: 1 }],
+          ['El gas suelta menos de la mitad.', { b: 1 }],
+          ['La solar no suelta humo al funcionar, pero fabricar paneles sí.', { c: 1 }],
+          ['La represa suelta poco gas, pero inunda tierra.', { d: 1 }],
+          ['Por eso «nada» es una trampa: todas tienen algún costo.', { z: 1 }],
         ], 'Compara por kWh y con todo el ciclo; ninguna fuente es gratis para el ambiente.'),
         xpHaz('fichas', 'Una casa gasta 150 kWh al mes. Con la tabla, pon los kg de CO₂ al mes si la energía viene del carbón y si viene de la represa.', { slots: fila('carbón (kg)', 'represa (kg)'), fichas: ['150', '3', '15', '30', '1 000'], meta: ['150', '3'], alto: 96, pista: 'Multiplica los kWh por los gramos de cada fuente y pasa a kilos.' }, '$150 \\cdot 1\\,000$ g son 150 kg; $150 \\cdot 20$ g son 3 kg.')],
     ],
@@ -143,12 +174,12 @@
     ],
     despues: [
       ['Más difícil: ir juntos no es causar',
-        xpMira('hoja', 'Un paso más: que dos cosas **suban juntas** no prueba que una cause la otra. Puede haber una tercera detrás.', { paras: [['En el mes que más helados se venden…'], ['…hay más quemaduras de sol'], ['«Los helados queman la piel»'], ['La causa común: días de mucho sol']] }, [
-          ['Los datos muestran que las dos cosas suben juntas.', { luz: [0, 1] }],
-          ['La conclusión apurada: una causa la otra.', { luz: [2] }],
-          ['Pero el helado no tiene nada que ver con la piel al sol.', { luz: [2], tacha: [2] }],
-          ['Hay una causa común: los días soleados traen las dos.', { luz: [3], nota: { 3: 'tercera causa' } }],
-          ['Para probar una causa se necesita un experimento con control.', {}],
+        xpMira('dibujo', 'Un paso más: que dos cosas **suban juntas** no prueba que una cause la otra. Puede haber una tercera detrás.', { dib: juntos, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 256 }, [
+          ['Los datos muestran que las dos cosas suben juntas.', { a: 1 }],
+          ['La conclusión apurada: una causa la otra.', { b: 1 }],
+          ['Pero el helado no tiene nada que ver con la piel al sol.', { c: 1 }],
+          ['Hay una causa común: los días soleados traen las dos.', { d: 1 }],
+          ['Para probar una causa se necesita un experimento con control.', { e: 1 }],
         ], 'Ir juntos no es causar: busca una tercera causa o un experimento con control.'),
         xpHaz('hoja', 'Los niños con más libros en casa sacan mejores notas. Subraya la conclusión **más cuidadosa**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Comprar libros sube las notas, seguro.'], ['Van juntos, pero puede haber otra causa, como el tiempo que les dedican.'], ['Los libros bajan las notas.']], pista: 'Van juntos: ¿eso solo prueba que uno causa el otro?' }, 'Correlación no es causa: puede haber otra explicación.')],
     ],

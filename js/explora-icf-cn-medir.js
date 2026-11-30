@@ -84,15 +84,61 @@
   const MV = o => ({ i: 'tres', lec: '', obj: 0, niv: 0.4, pl: '', pied: 0, est: 60, peso: '', r: '', n: null, ...o });
   const DV = o => ({ antes: 50, despues: 50, piedra: 0, q: null, r: '', ...o });
   const GV = o => ({ pts: [], k: 99, otra: null, m: null, mx: null, my: null, ex: 'tiempo', ey: 'valor', xm: 8, ym: 16, sx: 1, sy: 2, d: null, r: '', ...o });
+  // Cuatro magnitudes en escena: un viaje, una cucharada, una persona en la balanza y un reloj.
+  const magnitudes = (v, K) => {
+    let h = K.f(v.a, K.r(10, 62, 14, 38, 'fa', 2) + K.r(14, 50, 8, 12, 'fa', 1) + K.r(66, 74, 14, 26, 'fa', 2) + K.r(60, 82, 8, 18, 'fa', 1) + K.l(10, 106, 80, 106, 'lm') +
+      VV.carro(24 + 40 * v.a, 106, { w: 22, rueda: v.a * 700 }) + VV.chip(43, 148, 'km', 'fa'));
+    h += K.f(v.b, `<ellipse class="xf fc" cx="116" cy="90" rx="21" ry="11"/><ellipse class="xf fg" cx="116" cy="90" rx="13" ry="5.5"/>` + K.l(137, 89, 162, 68, 'gr') +
+      `<g class="xv-flota">${K.c(112, 62, 5, 'fg')}${K.c(120, 46, 3.5, 'fg')}</g>` + VV.chip(128, 148, 'mL', 'fg'));
+    h += K.f(v.c, K.c(213, 38, 10, 'fa') + K.l(213, 48, 213, 76, 'gr') + K.l(213, 56, 198, 70, 'gr') + K.l(213, 56, 228, 70, 'gr') + K.l(213, 76, 202, 96, 'gr') + K.l(213, 76, 224, 96, 'gr') +
+      K.r(188, 98, 50, 16, 'fc', 5) + K.c(213, 106, 4, 'ff') + VV.chip(213, 148, 'kg', 'ff'));
+    h += K.f(v.d, K.c(298, 82, 26, 'fc') + K.r(294, 49, 8, 7, 'fc', 2) + K.l(298, 82, 310, 90, 'lm') + `<g class="xv-orbita" style="transform-origin:298px 82px">${K.l(298, 82, 298, 63, 'la gr')}</g>`);
+    return h + K.f(v.d, ['largo', 'volumen', 'masa', 'tiempo'].map((s, i) => K.t([43, 128, 213, 298][i], 184, s, 'ta')).join(''));
+  };
+  // Una hora partida en 60 minutos y un minuto en 60 segundos.
+  const reloj = (v, K) => {
+    const esfera = (cx, cy, R, k, cls, tono) => {
+      let s = K.c(cx, cy, R, 'fc') + (k > 0.2 ? K.sec(cx, cy, R - 12, 90, 90 - 6 * k, tono) : '');
+      for (let i = 0; i < 60; i++) { const a = K.at(cx, cy, R - (i % 5 ? 6 : 9), 90 - 6 * i), b = K.at(cx, cy, R - 2, 90 - 6 * i); s += K.l(a[0], a[1], b[0], b[1], i < Math.round(k) ? cls : 'ls'); }
+      const m = K.at(cx, cy, R - 14, 90 - 6 * k);
+      return s + K.l(cx, cy, m[0], m[1], cls + ' gr') + K.c(cx, cy, 3.5, 'fk');
+    };
+    let h = K.f(v.a, K.t(20, 22, 'm y L:', 's tm', 'start') + VV.chip(110, 18, '× 10', 'fc') + VV.chip(182, 18, '× 100', 'fc') + VV.chip(262, 18, '× 1 000', 'fc'));
+    h += esfera(90, 106, 60, v.m, 'la', 'fa') + esfera(254, 106, 46, v.s, 'lg', 'fg');
+    h += K.t(90, 190, v.m > 59 ? '1 h = 60 min' : '1 hora', v.m > 59 ? 'ta' : 'tm') + K.t(254, 190, v.s > 59 ? '1 min = 60 s' : '1 minuto', v.s > 59 ? 'tg' : 'tm');
+    return h + K.f(v.t, K.t(170, 222, '60 × 60 = 3 600 s en 1 h', 'b tf'));
+  };
+  // La misma persona (70 kg) colgada de un dinamómetro en la Tierra y en la Luna: el estirón es el peso, a escala.
+  const lunas = (v, K) => {
+    const col = (x, lugar, g, largo, peso, tono, masa) => {
+      let d = `M${x} 24`;
+      for (let k = 1; k <= 8; k++) d += ` L${x + (k === 8 ? 0 : k % 2 ? 9 : -9)} ${K.n(24 + (16 + largo) * k / 8)}`;
+      return K.l(x - 28, 22, x + 28, 22, 'gr') + `<path class="xl lm" d="${d}"/>` + VV.bloque(x, 40 + largo + 36, 58, 36, masa, tono) + VV.num(x, 178, peso, 'N', 'tg') + K.t(x, 202, lugar, '') + K.t(x, 222, g, 's tm');
+    };
+    let h = col(88, 'Tierra', v.g > 0.5 ? '10 N por kg' : '', 70 * v.e, Math.round(700 * v.e), v.m > 0.5 ? 'fa' : 'fc', '70 kg');
+    h += K.f(v.g, VV.flecha(136, 58, 136, 58 + 90, 'lf gr', { fluye: true }) + VV.flecha(296, 62, 296, 62 + 90 * 0.16, 'lf gr') + K.t(170, 100, 'gravedad', 's tf'));
+    h += K.f(v.g, col(252, 'Luna', '1.6 N por kg', 11.2 * v.l, v.l > 0.02 ? Math.round(112 * v.l) : '?', v.m > 0.5 ? 'fa' : 'fc', '70 kg'));
+    return h + K.f(v.m, VV.chip(170, 36, 'misma masa', 'fa'));
+  };
+  // Tres tablas con la misma prueba: se duplica la primera cantidad y se mira la otra (3 px por unidad).
+  const duplica = (v, K) => {
+    let h = K.t(170, 20, 'una cantidad se duplica: 2 → 4', 'ta') + K.l(14, 150, 326, 150, 'lm');
+    [[60, 6, 12, v.a, '× 2', 'directa'], [170, 12, 6, v.b, '÷ 2', 'inversa'], [280, 8, 32, v.c, '× 4', 'al cuadrado']].forEach(([x, a, b, f, op, nom]) => {
+      const q = K.lerp(a, b, Math.max(0, Math.min(1, f * 2 - 1))), g = Math.min(1, f * 2);
+      h += K.f(f, K.r(x - 33, 150 - 3 * a * g, 28, 3 * a * g, 'fa', 3) + K.t(x - 19, 144 - 3 * a * g, a, 's') + K.r(x + 5, 150 - 3 * q * g, 28, 3 * q * g, 'fg', 3) + K.t(x + 19, 144 - 3 * q * g, Math.round(q), 's') +
+        K.t(x - 19, 168, '2', 's ta') + K.t(x + 19, 168, '4', 's tg') + VV.chip(x, 192, op, 'fc') + K.t(x, 224, nom, 'tg'));
+    });
+    return h + K.f(v.d, VV.flecha(60, 240, 280, 240, 'lm', { fluye: true }) + K.t(170, 256, 'mira por cuánto cambia la otra', 's tf'));
+  };
 
   // ------------------------------------------------------------------------------------------------- 1 · unidades y prefijos
   xpLec('icf-cn-medir-1', [
     ['Elegir la unidad',
-      xpMira('hoja', 'Cada medida tiene su unidad: para lo enorme, las grandes; para lo diminuto, las pequeñas.', { paras: [['La distancia entre dos ciudades:', 'kilómetros.'], ['El jarabe en una cuchara:', 'mililitros.'], ['La masa de una persona:', 'kilogramos.']] }, [
-        ['Entre ciudades hay muchísimos metros: mejor kilómetros.', { luz: [0, 1], nota: { 0: 'km' } }],
-        ['El jarabe de una cuchara es muy poco: mililitros.', { luz: [2, 3], nota: { 1: 'mL' } }],
-        ['La masa de una persona se dice en kilogramos.', { luz: [4, 5], nota: { 2: 'kg' } }],
-        ['Pregunta primero qué magnitud es: largo, masa, volumen o tiempo.', {}],
+      xpMira('dibujo', 'Cada medida tiene su unidad: para lo enorme, las grandes; para lo diminuto, las pequeñas.', { dib: magnitudes, v: { a: 0, b: 0, c: 0, d: 0 }, alto: 196 }, [
+        ['Entre ciudades hay muchísimos metros: mejor kilómetros.', { a: 1 }],
+        ['El jarabe de una cuchara es muy poco: mililitros.', { b: 1 }],
+        ['La masa de una persona se dice en kilogramos.', { c: 1 }],
+        ['Pregunta primero qué magnitud es: largo, masa, volumen o tiempo.', { d: 1 }],
       ], 'Primero la magnitud (largo, masa, volumen, tiempo); después, el tamaño de la unidad.'),
       xpHaz('hoja', 'Pon al margen la unidad que usarías.', { modo: 'margen', rotulos: ['segundos', 'milímetros', 'kilogramos'], meta: [1, 2, 0], paras: [['El grueso de una moneda'], ['La masa de un perro'], ['Lo que tarda un corredor en 100 metros']], pista: 'Piensa primero si es algo de largo, de masa o de tiempo.' }, 'La moneda se mide en milímetros, el perro en kilogramos y la carrera en segundos.')],
     ['Los prefijos',
@@ -139,11 +185,11 @@
     ],
     despues: [
       ['Más difícil: el tiempo va de sesenta en sesenta',
-        xpMira('hoja', 'El tiempo **no** va de diez en diez: una hora son 60 minutos y un minuto, 60 segundos.', { paras: [['1 hora', '=', '60 minutos'], ['1 minuto', '=', '60 segundos'], ['1 hora', '=', '3 600 segundos']] }, [
-          ['Con metros y litros se multiplica o se divide por diez, cien o mil.', {}],
-          ['Con el tiempo no: una hora trae sesenta minutos.', { luz: [0, 2], nota: { 0: '× 60' } }],
-          ['Cada minuto trae sesenta segundos.', { luz: [3, 5], nota: { 1: '× 60' } }],
-          ['Por eso una hora son 60 por 60: 3 600 segundos.', { luz: [6, 8], nota: { 2: '60 × 60' } }],
+        xpMira('dibujo', 'El tiempo **no** va de diez en diez: una hora son 60 minutos y un minuto, 60 segundos.', { dib: reloj, v: { a: 0, m: 0, s: 0, t: 0 }, alto: 236 }, [
+          ['Con metros y litros se multiplica o se divide por diez, cien o mil.', { a: 1 }],
+          ['Con el tiempo no: una hora trae sesenta minutos.', { m: 60 }],
+          ['Cada minuto trae sesenta segundos.', { s: 60 }],
+          ['Por eso una hora son 60 por 60: 3 600 segundos.', { t: 1 }],
         ], 'El tiempo se convierte de 60 en 60, no de 10 en 10.'),
         xpHaz('fichas', 'Completa los cambios de tiempo.', { slots: fila('2 h en min', '3 min en s'), fichas: ['120', '180', '200', '30', '36'], meta: ['120', '180'], alto: 96, pista: 'Cada hora trae 60 minutos y cada minuto 60 segundos.' }, '$2 \\cdot 60 = 120$ min y $3 \\cdot 60 = 180$ s.')],
     ],
@@ -206,11 +252,11 @@
     ],
     despues: [
       ['Más difícil: la misma masa, distinto peso',
-        xpMira('hoja', 'Al viajar, la **masa no cambia**; el **peso** sí, porque cambia la gravedad.', { paras: [['En la Tierra: 70 kg y unos 700 N.'], ['En la Luna: 70 kg y unos 112 N.']] }, [
-          ['En la Tierra, 70 kg pesan unos 700 N.', { luz: [0], nota: { 0: '10 N por kg' } }],
-          ['En la Luna, la gravedad es unas seis veces menor.', { luz: [1], nota: { 1: '1.6 N por kg' } }],
-          ['La masa sigue en 70 kg: es la misma persona.', { luz: [0, 1] }],
-          ['El peso baja a unos 112 N: la Luna jala menos.', { luz: [1], sello: { 1: 'pesa menos' } }],
+        xpMira('dibujo', 'Al viajar, la **masa no cambia**; el **peso** sí, porque cambia la gravedad.', { dib: lunas, v: { e: 0, g: 0, m: 0, l: 0 }, alto: 232 }, [
+          ['En la Tierra, 70 kg pesan unos 700 N.', { e: 1 }],
+          ['En la Luna, la gravedad es unas seis veces menor.', { g: 1 }],
+          ['La masa sigue en 70 kg: es la misma persona.', { m: 1 }],
+          ['El peso baja a unos 112 N: la Luna jala menos.', { l: 1, m: 0 }],
         ], 'Cambiar de lugar cambia el peso, no la masa.'),
         xpHaz('hoja', 'Pon al margen qué pasa al llevar una caja a la Luna.', { modo: 'margen', rotulos: ['disminuye', 'queda igual'], meta: [1, 0], paras: [['La masa de la caja'], ['El peso de la caja']], pista: 'Una mide materia y la otra fuerza de la gravedad.' }, 'La masa queda igual y el peso disminuye.')],
     ],
@@ -342,11 +388,11 @@
     ],
     despues: [
       ['Más difícil: reconocer sin saber el tema',
-        xpMira('hoja', 'Para reconocer la relación no importa el tema: **duplica** una y mira.', { paras: [['2 → 6 y 4 → 12'], ['2 → 12 y 4 → 6'], ['2 → 8 y 4 → 32']] }, [
-          ['De 2 a 4 se duplicó; la otra de 6 a 12: directa.', { luz: [0], nota: { 0: 'directa' } }],
-          ['Aquí la otra bajó de 12 a 6, a la mitad: inversa.', { luz: [1], nota: { 1: 'inversa' } }],
-          ['Y aquí subió de 8 a 32, por cuatro: al cuadrado.', { luz: [2], nota: { 2: 'al cuadrado' } }],
-          ['Esa es la prueba: duplica y mira el factor.', {}],
+        xpMira('dibujo', 'Para reconocer la relación no importa el tema: **duplica** una y mira.', { dib: duplica, v: { a: 0, b: 0, c: 0, d: 0 }, alto: 260 }, [
+          ['De 2 a 4 se duplicó; la otra de 6 a 12: directa.', { a: 1 }],
+          ['Aquí la otra bajó de 12 a 6, a la mitad: inversa.', { b: 1 }],
+          ['Y aquí subió de 8 a 32, por cuatro: al cuadrado.', { c: 1 }],
+          ['Esa es la prueba: duplica y mira el factor.', { d: 1 }],
         ], 'Duplica una: ×2 directa, ÷2 inversa, ×4 al cuadrado.'),
         xpHaz('hoja', 'Pon al margen la relación de cada tabla.', { modo: 'margen', rotulos: ['inversa', 'al cuadrado', 'directa'], meta: [2, 0, 1], paras: [['3 → 15 y 6 → 30'], ['3 → 20 y 6 → 10'], ['3 → 9 y 6 → 36']], pista: 'De 3 a 6 se duplicó. ¿Por cuánto se multiplicó la otra?' }, 'La primera es directa, la segunda inversa y la tercera al cuadrado.')],
     ],

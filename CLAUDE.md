@@ -113,6 +113,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   administrador), y abajo va el perfil «Tú» con iniciales y nombre (`menuLateral`, `.yo-ini`, `.yo-nom`). La racha y los XP **no van
   en el menú**: salen arriba a la derecha solo dentro de un curso y su gimnasio (franja `--barra`) y en el Inicio (`.hm-chips`).
 - **Boceto a mano en Razonamiento lógico** (2026-11-30, spec `2026-11-30-boceto-geometria`, pruebas `tests/boceto.test.js`; empezó en Geometría y el usuario lo aprobó para todo el componente): `js/boceto.js` redibuja con Rough.js (`js/vendor/rough.min.js`) las líneas y figuras de los SVG `.xd` de las lecciones de `BOCETO.prefijos` (los 16 mundos `pu-…` y Matemáticas y Ciencias del Preicfes, `icf-ma-` e `icf-cn-`; nunca dentro de una foto `.xlab`; la lección lleva `data-leccion`) y **encuadra las explicaciones por momentos**: el viewBox pasa a la caja de todos sus momentos (`BOCETO.marco`, hasta ×2.2), y en computador ese lienzo llega a 2/5 del alto (`--xp-wz` en `css/escritorio.css`). Ejercicios y «Tu turno» conservan su lienzo (el espacio vacío es para arrastrar). `BOCETO.on = false` quita el trazo; `BOCETO.encuadra = false`, el encuadre. Una pieza con `data-liso` se queda lisa.
+- **Explicaciones vivas en Matemáticas y Ciencias del Preicfes** (pedido del 2026-11-30: «ese diseño de las simulaciones»,
+  fluidas y entretenidas; spec `2026-11-30-explicaciones-vivas`, pruebas `tests/explicaciones-vivas.test.js`, robot
+  `tests/robot-vivas.js`): en las lecciones `icf-ma-` e `icf-cn-` (**reemplaza** ahí el boceto a mano y el fondo de foto; el
+  boceto conserva el encuadre) los dibujos van planos y `js/explora-viva.js` (`VIVA`) cambia solo lo que cambió: las piezas
+  nuevas entran trazándose o creciendo. **Ninguna explicación es solo texto** (salvo «Así lo pregunta el examen»): cada una es
+  una escena `dibujo` que muestra la idea y se mueve, con las piezas planas `VV` (flechas, ejes, carros, partículas, ondas,
+  nodos…) y las clases de movimiento `xv-*`. Mundo nuevo de esos componentes = igual (la prueba lo exige).
+  Siguiente, cuando el usuario lo pida: Sociales, Lectura, Inglés y los demás cursos.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

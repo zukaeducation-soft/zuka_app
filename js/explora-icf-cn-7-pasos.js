@@ -30,6 +30,22 @@
       K.t(170, 172, v.t || '', 'ta');
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  // Tres sustancias y sus pruebas: a qué temperatura funden (a escala) y cuándo prenden el bombillo.
+  const propiedades = (v, K) => {
+    const foco = (x, on) => (on > 0.5 ? `<g class="xv-late">${K.c(x, 142, 15, 'fn d')}</g>` : '') + K.c(x, 142, 10, on > 0.5 ? 'fG' : 'fc') + K.l(x - 5, 156, x + 5, 156, 'gr');
+    let h = '';
+    [['P', 60, 1000, '1 000 °C', v.a], ['Q', 170, 1080, '1 080 °C', v.a], ['R', 280, 5, '5 °C', v.r]].forEach(([s, x, T, rot, f]) => {
+      const alto = Math.max(3, 70 * T / 1100) * f;
+      h += K.t(x, 18, s, 'b') + K.r(x - 8, 28, 16, 72, 'fc', 8) + K.r(x - 8, 100 - alto, 16, alto, 'ff', Math.min(8, alto / 2)) + K.f(f, K.t(x, 117, rot, 's tf'));
+    });
+    const prueba = (x, on, s) => foco(x, on) + K.t(x, 173, s, 's tm');
+    h += K.f(v.p, prueba(36, 0, 'sólida') + prueba(86, v.p, 'disuelta') + VV.particulas(22, 180, 76, 26, 6, { tono: 'fa', r: 5, a: 9 }) + VV.particulas(22, 180, 76, 26, 6, { tono: 'ff', r: 4, a: 9, semilla: 9 }) + VV.chip(60, 221, 'iónica', 'fa'));
+    h += K.f(v.q, prueba(170, v.q, 'sólida') + VV.particulas(132, 180, 76, 26, 14, { tono: 'fA', r: 3, t: 0.8, a: 12 }) + VV.chip(170, 221, 'metálica', 'fg'));
+    h += K.f(v.r, prueba(256, 0, 'sólida') + prueba(306, 0, 'disuelta') + [250, 280, 310].map((x, i) => `<g class="xv-flota" style="--xd:${-i}s">${K.c(x - 5, 193, 6, 'fv') + K.c(x + 5, 193, 6, 'fv')}</g>`).join('') + VV.chip(280, 221, 'covalente', 'ff'));
+    return h + K.f(v.u, K.r(24, 104, 184, 19, 'fn d', 6) + K.t(170, 247, 'la temperatura sola no decide', 's tf'));
+  };
+
   xpAmplia('icf-cn-atomo-1', {
     conecta: 'icf-cn-particulas-1',
     desde: [
@@ -97,12 +113,12 @@
     ],
     despues: [
       ['Más difícil: el enlace por sus propiedades',
-        xpMira('hoja', 'Casi nunca te nombran el enlace: te dan una **tabla de propiedades** y tú lo deduces. Hay que usar dos pistas, no una.', { paras: [['P: funde a 1 000 °C; sólida no conduce; disuelta, sí.'], ['Q: funde a 1 080 °C; sólida conduce.'], ['R: funde a 5 °C; no conduce nunca.'], ['«Funde muy caliente: es iónica»']] }, [
-          ['P y Q funden muy calientes: con eso solo no basta.', { luz: [0, 1] }],
-          ['Q conduce sólida: sus electrones se mueven. Es metálica.', { luz: [1], nota: { 1: 'metálico' } }],
-          ['P solo conduce disuelta: sus iones se sueltan. Es iónica.', { luz: [0], nota: { 0: 'iónico' } }],
-          ['R funde fácil y no conduce: es covalente.', { luz: [2], nota: { 2: 'covalente' } }],
-          ['Una sola pista engaña: un metal también funde muy caliente.', { luz: [3], tacha: [3] }],
+        xpMira('dibujo', 'Casi nunca te nombran el enlace: te dan una **tabla de propiedades** y tú lo deduces. Hay que usar dos pistas, no una.', { dib: propiedades, v: { a: 0, q: 0, p: 0, r: 0, u: 0 }, alto: 254 }, [
+          ['P y Q funden muy calientes: con eso solo no basta.', { a: 1 }],
+          ['Q conduce sólida: sus electrones se mueven. Es metálica.', { q: 1 }],
+          ['P solo conduce disuelta: sus iones se sueltan. Es iónica.', { p: 1 }],
+          ['R funde fácil y no conduce: es covalente.', { r: 1 }],
+          ['Una sola pista engaña: un metal también funde muy caliente.', { u: 1 }],
         ], 'Conduce sólido: metálico. Solo disuelto: iónico. Funde fácil y no conduce: covalente.'),
         xpHaz('hoja', 'Una sustancia dura funde a 900 °C y sólida no conduce. Subraya la prueba que **falta** para saber si es iónica.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Ver si conduce disuelta en agua.'], ['Pesarla en una balanza.'], ['Mirar su color.']], pista: 'Piensa en qué propiedad separa lo iónico de lo covalente.' }, 'Si disuelta conduce, tiene iones: es iónica.')],
     ],

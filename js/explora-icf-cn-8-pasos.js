@@ -26,6 +26,20 @@
     return h + K.t(170, 172, v.t || '', 'ta');
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const tope = x => Math.max(0, Math.min(1, x));
+  // Los cromosomas del gato, uno por rayita: piel, copia por mitosis, gametos y cigoto.
+  const ciclo38 = (v, K) => {
+    const rayas = (cx, cy, n, cols, tono) => Array.from({ length: n }, (_, i) => { const x = cx + ((i % cols) - (cols - 1) / 2) * 6, y = cy + (Math.floor(i / cols) - (Math.ceil(n / cols) - 1) / 2) * 9; return K.l(x, y - 3, x, y + 3, tono(i)); }).join('');
+    const cel = (x, y, r, n, cols, tono, borde = 'fc') => K.c(x, y, r, borde) + rayas(x, y, n, cols, tono);
+    let h = K.f(v.a, cel(50, 62, 34, 38, 8, () => 'la') + K.t(50, 18, 'piel', 's tm') + K.t(50, 117, '38', 'b ta'));
+    h += K.f(v.m, cel(50 + 104 * v.m, 62, 34, 38, 8, () => 'la') + K.t(110, 18, 'mitosis', 's ta') + K.t(50 + 104 * v.m, 117, '38', 'b ta')) + K.f(tope(v.m * 3 - 2), VV.flecha(88, 62, 116, 62, 'la gr', { fluye: true }));
+    const x1 = 46 + 42 * v.z, x2 = 294 - 42 * v.z;
+    h += K.f(v.g, cel(x1, 172, 25, 19, 5, () => 'la') + cel(x2, 172, 25, 19, 5, () => 'lg') + K.t(x1, 216, '19', 'b ta') + K.t(x2, 216, '19', 'b tg') + K.t(x1, 140, 'gameto', 's tm') + K.t(x2, 140, 'gameto', 's tm'));
+    h += K.f(v.z, cel(170, 172, 36, 38, 8, i => (i < 19 ? 'la' : 'lg'), 'fv') + K.t(170, 227, 'cigoto: 38', 'tf') + VV.flecha(x1 + 28, 172, 131, 172, 'la gr', { fluye: true }) + VV.flecha(x2 - 28, 172, 209, 172, 'lg gr', { fluye: true }));
+    return h + K.f(v.l, VV.flecha(200, 144, 238, 88, 'lf gr', { fluye: true }) + VV.chip(266, 66, 'siempre 38', 'ff'));
+  };
+
   xpAmplia('icf-cn-herencia-1', {
     conecta: 'icf-cn-celula-3',
     desde: [
@@ -91,12 +105,12 @@
     ],
     despues: [
       ['Más difícil: contar cromosomas en cada paso',
-        xpMira('fichas', 'Un paso más: te preguntan cuántos cromosomas hay en **cada célula** del ciclo. La trampa es duplicar o dividir donde no toca.', { slots: [{ x: 70, y: 46, w: 84, et: 'piel' }, { x: 170, y: 46, w: 84, et: 'gameto' }, { x: 270, y: 46, w: 84, et: 'cigoto' }], fichas: ['38', '19', '38'], alto: 96 }, [
-          ['Una célula de la piel de un gato tiene 38 cromosomas.', { pon: { 0: '38' } }],
-          ['La mitosis copia: cada célula nueva de piel también tiene 38.', {}],
-          ['La meiosis reparte: cada gameto lleva 19.', { pon: { 1: '19' } }, '$38 \\div 2 = 19$'],
-          ['Dos gametos se unen: el cigoto vuelve a 38.', { pon: { 2: '38' } }, '$19 + 19 = 38$'],
-          ['Así el número no se duplica en cada generación.', {}],
+        xpMira('dibujo', 'Un paso más: te preguntan cuántos cromosomas hay en **cada célula** del ciclo. La trampa es duplicar o dividir donde no toca.', { dib: ciclo38, v: { a: 0, m: 0, g: 0, z: 0, l: 0 }, alto: 234 }, [
+          ['Una célula de la piel de un gato tiene 38 cromosomas.', { a: 1 }],
+          ['La mitosis copia: cada célula nueva de piel también tiene 38.', { m: 1 }],
+          ['La meiosis reparte: cada gameto lleva 19.', { g: 1 }, '$38 \\div 2 = 19$'],
+          ['Dos gametos se unen: el cigoto vuelve a 38.', { z: 1 }, '$19 + 19 = 38$'],
+          ['Así el número no se duplica en cada generación.', { l: 1 }],
         ], 'Mitosis: el mismo número. Meiosis: la mitad. Fecundación: se suman dos mitades.'),
         xpHaz('hoja', 'Por un error en la meiosis, un óvulo humano lleva 24 cromosomas. Lo fecunda un espermatozoide normal, de 23. Subraya los del cigoto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['46'], ['47'], ['48']], pista: 'Suma lo que trae cada gameto, sin suponer que todo salió normal.' }, '$24 + 23 = 47$: un cromosoma de más.')],
     ],

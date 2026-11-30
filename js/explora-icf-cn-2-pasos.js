@@ -24,6 +24,40 @@
     X.vaso(244, 166, 74, 96, v.nb ?? 0.7, 'agua') + granos(244, 166, 96, v.nb ?? 0.7, v.b || 0) +
     (v.ra ? X.rot(96, 188, v.ra) : '') + (v.rb ? X.rot(244, 188, v.rb) : '') + (v.t ? X.rot(170, 24, v.t, 'oscuro') : ''), 200, 'lab');
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const tope = x => Math.max(0, Math.min(1, x));
+  // Un glóbulo rojo: el agua entra y sale a la vez; r es su tamaño, e y s cuánta agua entra y sale.
+  const globulo = (v, K) => {
+    const r = v.r, le = 12 + 66 * v.e, ls = 12 + 66 * v.s;
+    let h = [[38, 44], [90, 36], [250, 36], [304, 52], [56, 144], [288, 142]].slice(0, Math.round(v.a)).map(([x, y]) => K.c(x, y, 4.5, 'fk')).join('');
+    h += K.c(170, 96, r, 'ff') + [[-18, -12], [14, -18], [0, 4], [-14, 18], [20, 12], [2, -28]].map(([x, y]) => K.c(170 + x, 96 + y, 4.5, 'fk')).join('') + K.f(v.ref, K.c(170, 96, 46, 'fn d'));
+    h += K.f(tope(v.e * 3), VV.flecha(165 - r - le, 96, 165 - r, 96, 'la gr', { fluye: true })) + K.f(tope(v.s * 3), VV.flecha(175 + r, 96, 175 + r + ls, 96, 'lg gr', { fluye: true }));
+    h += VV.barra(24, 178, 130, 11, v.e, 'fa', 'agua que entra') + VV.barra(186, 178, 130, 11, v.s, 'fg', 'agua que sale');
+    return h + K.t(170, 20, ['', 'el agua va y viene', 'afuera: menos sal', 'se hincha', 'suero: igual sal', 'queda como estaba'][Math.round(v.k)], 'ta') + K.t(170, 214, 'los puntos son sal', 's tm');
+  };
+  // El riñón guarda o suelta agua para que la sangre quede en su punto (c: de aguada −1 a concentrada 1).
+  const rinon = (v, K) => {
+    const a = 108 * v.a, u = 108 * v.u;
+    let h = K.t(66, 26, 'sangre', 's tf') + K.t(276, 26, 'orina', 's tg') + K.r(24, 36, 84, 114, 'fn', 10) + K.r(27, 147 - a, 78, a, 'ff', 6);
+    h += [[14, .12], [40, .3], [62, .16], [24, .5], [52, .6], [68, .44], [12, .76], [36, .84], [58, .78], [68, .9]].map(([x, f]) => K.c(30 + x, 145 - a * f * 0.96, 3.5, 'fk')).join('');
+    h += `<path class="xf fv" d="M152 60 C202 50 214 142 160 138 C132 136 144 118 158 110 C170 102 166 90 154 88 C132 82 132 66 152 60 Z"/>` + K.t(170, 160, 'riñón', 's tm');
+    h += K.r(240, 36, 72, 114, 'fn', 10) + K.f(0.22 + 0.78 * v.osc, K.r(243, 147 - u, 66, u, 'fG', 6));
+    h += K.f(v.g, VV.flecha(144, 124, 111, 124, 'la gr', { fluye: true })) + K.f(v.s, VV.flecha(202, 96, 236, 96, 'lg gr', { fluye: true }));
+    h += K.l(60, 188, 280, 188, 'lm') + K.l(170, 179, 170, 197, 'lo gr') + VV.punto(170 + 100 * v.c, 188, 'fA', 7) + K.t(60, 212, 'aguada', 's tm') + K.t(170, 212, 'justa', 's to') + K.t(276, 212, 'concentrada', 's tm');
+    return h + K.f(v.h, VV.chip(170, 235, 'homeostasis', 'fo'));
+  };
+  // Una célula se vuelve dos con el mismo libro; cada una enciende una receta distinta.
+  const recetas = (v, K) => {
+    const cel = (x, lit, tono) => K.c(x, 92, 54, 'fv') + [0, 1, 2, 3, 4].map(i => K.r(x - 26, 66 + i * 12, 52, 8, 'fc', 4)).join('') + K.f(lit[1], K.r(x - 26, 66 + lit[0] * 12, 52, 8, tono, 4));
+    const xa = 170 - 82 * v.s, xb = 170 + 82 * v.s;
+    let h = cel(xa, [1, v.p], 'fG') + cel(xb, [3, v.q], 'fF') + K.f(1 - tope(v.s * 3), K.t(170, 168, 'una sola célula', 's tm'));
+    h += K.f(v.o, VV.flecha(12, 82, 58, 82, 'lg gr', { fluye: true }) + VV.flecha(328, 106, 282, 106, 'lf gr', { fluye: true }));
+    h += K.f(tope(v.s * 2 - 1), K.t(88, 166, 'piel', '') + K.t(252, 166, 'ojo', ''));
+    h += K.f(v.p, VV.onda(50, 180, 76, 4, 25, 0, 'lg gr') + VV.onda(50, 192, 76, 4, 25, 0.5, 'lg gr') + VV.chip(88, 216, 'queratina', 'fg'));
+    h += K.f(v.q, VV.particulas(214, 172, 76, 28, 9, { tono: 'fF', r: 4, a: 8 }) + VV.chip(252, 216, 'pigmentos', 'ff'));
+    return h + K.f(v.m, VV.chip(170, 20, 'mismo ADN', 'fa'));
+  };
+
   xpAmplia('icf-cn-celula-1', {
     conecta: 'icf-cn-indaga-2',
     desde: [
@@ -50,12 +84,12 @@
     ],
     despues: [
       ['Más difícil: el agua no se detiene',
-        xpMira('hoja', 'Un paso más: el agua cruza la membrana **en los dos sentidos**. Lo que cuenta es hacia dónde pasa más.', { paras: [['Una persona deshidratada llega al hospital.'], ['Si le ponen agua pura en la vena…'], ['…entra agua a los glóbulos rojos y pueden reventar.'], ['Por eso el suero lleva la misma concentración de sal que la sangre.']] }, [
-          ['El agua entra y sale todo el tiempo de cada célula.', {}],
-          ['Agua pura en la sangre: afuera queda menos concentrado.', { luz: [1], nota: { 1: 'menos sal afuera' } }],
-          ['Entra mucha más agua de la que sale: el glóbulo se hincha.', { luz: [2], nota: { 2: 'peligro' } }],
-          ['Con igual concentración, entra tanta como sale.', { luz: [3], nota: { 3: 'equilibrio' } }],
-          ['La célula ni se hincha ni se arruga: queda como estaba.', { luz: [3] }],
+        xpMira('dibujo', 'Un paso más: el agua cruza la membrana **en los dos sentidos**. Lo que cuenta es hacia dónde pasa más.', { dib: globulo, v: { e: 0, s: 0, a: 6, r: 46, ref: 0, k: 0 }, alto: 222 }, [
+          ['El agua entra y sale todo el tiempo de cada célula.', { e: 0.5, s: 0.5, k: 1 }],
+          ['Agua pura en la sangre: afuera queda menos concentrado.', { a: 1, k: 2 }],
+          ['Entra mucha más agua de la que sale: el glóbulo se hincha.', { e: 1, s: 0.25, r: 62, k: 3 }],
+          ['Con igual concentración, entra tanta como sale.', { a: 6, e: 0.5, s: 0.5, r: 46, k: 4 }],
+          ['La célula ni se hincha ni se arruga: queda como estaba.', { ref: 1, k: 5 }],
         ], 'Con igual concentración el agua sigue pasando, pero entra tanta como sale.'),
         xpHaz('hoja', 'Unas fresas picadas se dejan con mucho azúcar encima y sueltan jugo. Subraya la explicación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El azúcar entra a las fresas y las infla.'], ['Afuera quedó más concentrado: sale agua de sus células.'], ['El azúcar rompe la pared y la derrite.']], pista: '¿Dónde quedó más soluto: dentro de la fresa o en el azúcar de afuera?' }, 'El agua va hacia lo más concentrado: sale de la fresa.')],
     ],
@@ -107,12 +141,12 @@
     ],
     despues: [
       ['Más difícil: el riñón y el agua',
-        xpMira('hoja', 'Un caso que mezcla esta lección con la anterior: el riñón cuida que la sangre no quede ni muy **aguada** ni muy **concentrada**.', { paras: [['Día de sol sin beber agua: poca orina y oscura.'], ['Tarde de tomar mucha agua: mucha orina y clara.'], ['En los dos casos el riñón ajusta cuánta agua suelta.'], ['La meta: la sangre siempre con la misma concentración.']] }, [
-          ['Sin beber, la sangre se concentra.', { luz: [0], nota: { 0: 'guarda agua' } }],
-          ['El riñón guarda agua: la orina sale poca y oscura.', { luz: [0] }],
-          ['Con mucha agua, la sangre se diluye.', { luz: [1], nota: { 1: 'suelta agua' } }],
-          ['El riñón suelta el sobrante: orina abundante y clara.', { luz: [1] }],
-          ['Dos respuestas opuestas para una misma meta: eso es homeostasis.', { luz: [2, 3], nota: { 3: 'meta' } }],
+        xpMira('dibujo', 'Un caso que mezcla esta lección con la anterior: el riñón cuida que la sangre no quede ni muy **aguada** ni muy **concentrada**.', { dib: rinon, v: { a: 0.65, c: 0, u: 0.3, osc: 0.5, g: 0, s: 0, h: 0 }, alto: 250 }, [
+          ['Sin beber, la sangre se concentra.', { a: 0.45, c: 0.9 }],
+          ['El riñón guarda agua: la orina sale poca y oscura.', { u: 0.12, osc: 1, g: 1, c: 0.35, a: 0.55 }],
+          ['Con mucha agua, la sangre se diluye.', { a: 0.95, c: -0.9, g: 0 }],
+          ['El riñón suelta el sobrante: orina abundante y clara.', { u: 0.85, osc: 0, s: 1, c: -0.15, a: 0.72 }],
+          ['Dos respuestas opuestas para una misma meta: eso es homeostasis.', { c: 0, a: 0.65, u: 0.4, osc: 0.5, s: 0, h: 1 }],
         ], 'El riñón guarda o suelta agua para que la sangre quede con la misma concentración.'),
         xpHaz('hoja', 'Un ciclista suda dos litros y no bebe nada. Subraya lo que hace su riñón.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Suelta más agua para limpiar el cuerpo.'], ['Guarda agua: orina poca y concentrada.'], ['Deja de funcionar hasta que beba.']], pista: 'Al sudar, la sangre perdió agua. ¿Qué conviene: soltar más o guardar?' }, 'Perdió agua: el riñón la guarda para no concentrar la sangre.')],
     ],
@@ -166,12 +200,12 @@
     ],
     despues: [
       ['Más difícil: el mismo libro, otras recetas',
-        xpMira('hoja', 'Algo que confunde: casi todas tus células tienen **el mismo ADN**. Entonces, ¿por qué una neurona no se parece a una célula de la piel?', { paras: [['Una célula de la piel y una del ojo tienen el mismo ADN.'], ['La de la piel lee los genes de la queratina.'], ['La del ojo lee los genes de los pigmentos de la vista.'], ['Cambia qué recetas se leen, no el libro.']] }, [
-          ['Todas vienen de una sola célula: copiaron el mismo libro.', { luz: [0], nota: { 0: 'mismo ADN' } }],
-          ['Pero cada una abre el libro en páginas distintas.', { luz: [1, 2] }],
-          ['La de la piel fabrica queratina.', { luz: [1], nota: { 1: 'queratina' } }],
-          ['La del ojo fabrica las proteínas que captan la luz.', { luz: [2], nota: { 2: 'pigmentos' } }],
-          ['Distintas proteínas, distinto trabajo, mismo ADN.', { luz: [3] }],
+        xpMira('dibujo', 'Algo que confunde: casi todas tus células tienen **el mismo ADN**. Entonces, ¿por qué una neurona no se parece a una célula de la piel?', { dib: recetas, v: { s: 0, o: 0, p: 0, q: 0, m: 0 }, alto: 232 }, [
+          ['Todas vienen de una sola célula: copiaron el mismo libro.', { s: 1 }],
+          ['Pero cada una abre el libro en páginas distintas.', { o: 1 }],
+          ['La de la piel fabrica queratina.', { p: 1 }],
+          ['La del ojo fabrica las proteínas que captan la luz.', { q: 1 }],
+          ['Distintas proteínas, distinto trabajo, mismo ADN.', { m: 1 }],
         ], 'Las células de un cuerpo comparten el ADN y se diferencian por los genes que leen.'),
         xpHaz('hoja', 'Subraya lo cierto sobre una neurona y una célula del hígado de la misma persona.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Tienen ADN distinto.'], ['Tienen el mismo ADN, pero leen genes distintos.'], ['La neurona no tiene ADN.']], pista: 'Las dos vienen de la misma primera célula. ¿Qué cambia entonces?' }, 'El libro es el mismo; las recetas que se leen, no.')],
     ],

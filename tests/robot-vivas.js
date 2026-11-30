@@ -9,13 +9,13 @@ window.__vivas = (() => {
   const estados = p => { let v = { ...(p.en.v || {}) }; return [v, ...p.momentos.map(m => (v = { ...v, ...(m.v || {}) }))]; };
   const caja = () => {
     let c = document.getElementById('xvbot');
-    if (!c) { c = document.createElement('div'); c.id = 'xvbot'; c.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:var(--bg);color:var(--ink);padding:8px;display:grid;gap:10px;align-content:start;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))'; document.body.appendChild(c); }
+    if (!c) { c = document.createElement('div'); c.id = 'xvbot'; c.style.cssText = 'position:fixed;inset:0;z-index:99999;overflow:auto;background:var(--bg);color:var(--ink);padding:8px;display:grid;gap:10px;align-content:start;grid-auto-rows:max-content;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))'; document.body.appendChild(c); }
     return c;
   };
   const monta = (c, x, v, ancho = '100%') => {
     const l = document.createElement('div'), H = x.p.en.alto || 200;
     l.className = 'lesson xp-lesson explora lx'; l.dataset.leccion = x.id;
-    l.style.cssText = 'position:static;display:block;height:auto;min-height:0;max-width:440px;--c:var(--brand)';
+    l.style.cssText = 'position:static;display:block;height:auto;min-height:0;max-height:none;overflow:visible;max-width:440px;--c:var(--brand)';
     l.innerHTML = `<div style="font-size:12px">${x.id} #${x.i} · ${x.p.texto.replace(/\*\*/g, '').slice(0, 60)}</div><svg class="xp-svg xd" viewBox="0 0 340 ${H}" style="width:${ancho};border:1px dashed var(--line)"></svg>`;
     c.appendChild(l);
     const svg = l.querySelector('svg');
@@ -49,9 +49,10 @@ window.__vivas = (() => {
       R.cierra();
       return [...new Set(mal)];
     },
-    galeria(pref, desde = 0, n = 6, momento = null) {
+    // `filtro` deja ver solo algunos pasos: __vivas.galeria('icf-', 0, 12, null, x => x.id.endsWith('-1'))
+    galeria(pref, desde = 0, n = 6, momento = null, filtro = null) {
       const c = caja(); c.innerHTML = '';
-      const l = pasos(pref);
+      const l = pasos(pref).filter(x => !filtro || filtro(x));
       l.slice(desde, desde + n).forEach(x => { const e = estados(x.p); monta(c, x, momento == null ? e.at(-1) : e[Math.min(momento, e.length - 1)]); });
       return l.length;
     },

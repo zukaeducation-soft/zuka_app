@@ -26,6 +26,34 @@
     return X.foto(s, 200, 'campo', 166);
   };
 
+  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
+  const tope = x => Math.max(0, Math.min(1, x));
+  // Dos cadenas que llegan a la misma persona, la energía de cada paso y a cuántos alimenta el terreno.
+  const redes = (v, K) => {
+    const nodo = (x, y, r, s, t) => K.c(x, y, r, t) + K.t(x, y + 4, s, 's');
+    let h = nodo(46, 50, 25, 'papa', 'fg') + nodo(46, 150, 25, 'pasto', 'fo') + nodo(150, 150, 25, 'vaca', 'ff') + nodo(270, 100, 31, 'persona', 'fa');
+    h += K.f(v.f, VV.arista([46, 50], [270, 100], 25, 31, 'lg gr', { fluye: true }) + VV.arista([46, 150], [150, 150], 25, 25, 'lf gr', { fluye: true }) + VV.arista([150, 150], [270, 100], 25, 31, 'lf gr', { fluye: true }));
+    h += K.f(v.a, VV.chip(272, 48, 'primario', 'fg')) + K.f(v.b, VV.chip(272, 162, 'secundario', 'ff'));
+    h += K.f(v.e, K.t(46, 92, '1 000', 's tg') + K.t(156, 56, '100', 'b tg') + K.t(46, 192, '1 000', 's tf') + K.t(150, 192, '100', 's tf') + K.t(196, 118, '10', 'b tf', 'end'));
+    const gente = (x, t) => K.c(x, 210, 4, t) + K.r(x - 4.5, 215, 9, 11, t, 4);
+    return h + K.f(v.g, K.t(14, 223, 'con papa', 's tg', 'start') + Array.from({ length: 10 }, (_, i) => K.f(tope(v.g * 10 - i), gente(78 + i * 12, 'fg'))).join('') +
+      K.t(222, 223, 'con carne', 's tf', 'start') + gente(292, 'ff') + K.t(170, 245, 'personas con el mismo terreno', 's tm'));
+  };
+  // La abeja lleva el polen: sale el fruto, y del fruto dependen otros.
+  const polen = (v, K) => {
+    const flor = x => K.l(x, 172, x, 104, 'lo gr') + [0, 72, 144, 216, 288].map(g => { const [a, b] = K.at(x, 100, 13, g + 90); return K.c(a, b, 9, 'fv'); }).join('') + K.c(x, 100, 7, 'fG');
+    const bx = 50 + 90 * v.p, sin = v.x > 0.5;
+    let h = K.l(14, 172, 190, 172, 'lm') + flor(50) + flor(140);
+    h += `<g class="xv-flota">${K.c(bx - 6, 53, 7, 'fc') + K.c(bx + 6, 53, 7, 'fc') + K.r(bx - 13, 55, 26, 15, sin ? 'fz' : 'fG', 7.5) + K.l(bx - 3, 56, bx - 3, 69, 'gr') + K.l(bx + 5, 57, bx + 5, 68, 'gr') +
+      K.f(v.p * (1 - v.x), K.c(bx - 7, 76, 2.5, 'fG') + K.c(bx, 78, 2.5, 'fG') + K.c(bx + 6, 75, 2.5, 'fG'))}</g>`;
+    h += K.f(v.n * (1 - v.p), VV.flecha(50, 90, 50, 76, 'la gr', { fluye: true })) + K.f(v.n * (1 - v.m), K.t(50, 30, 'néctar', 's ta')) + K.f(v.p * (1 - v.m), K.t(140, 30, 'polen', 's tg'));
+    h += K.f(v.m, VV.chip(95, 194, 'mutualismo', 'fa'));
+    h += K.f(tope(v.f * 3), K.c(160, 128, 14 * v.f * (1 - v.x), 'fo') + K.c(160, 128, 14 * v.f, 'fn d'));
+    h += K.f(v.f, VV.flecha(178, 118, 258, 70, sin ? 'lm d' : 'lg gr', { fluye: !sin }) + VV.flecha(180, 132, 250, 144, sin ? 'lm d' : 'lg gr', { fluye: !sin }) +
+      K.c(290, 56, 31, sin ? 'fc' : 'fa') + K.t(290, 60, 'animales', 's') + K.c(290, 146, 35, sin ? 'fc' : 'fg') + K.t(290, 150, 'agricultor', 's'));
+    return h + K.f(v.x, K.l(bx - 16, 46, bx + 16, 76, 'lf gr') + K.l(bx + 16, 46, bx - 16, 76, 'lf gr') + K.t(170, 220, 'sin polen no hay fruto', 'tf'));
+  };
+
   xpAmplia('icf-cn-ecosistemas-1', {
     conecta: 'icf-cn-celula-2',
     desde: [
@@ -42,12 +70,12 @@
     ],
     despues: [
       ['Más difícil: comer en dos niveles',
-        xpMira('hoja', 'Las cadenas reales se cruzan y forman **redes**. Un mismo animal puede ocupar dos niveles distintos.', { paras: [['Papa → persona'], ['Pasto → vaca → persona'], ['Al comer papa, la persona es consumidor primario.'], ['Al comer carne de res, es secundario.']] }, [
-          ['Dos cadenas que terminan en la misma persona.', { luz: [0, 1] }],
-          ['Al comer la planta, está en el primer nivel de consumidores.', { luz: [2], nota: { 2: 'primario' } }],
-          ['Al comer al que comió la planta, sube un nivel.', { luz: [3], nota: { 3: 'secundario' } }],
-          ['Y como pasa la décima parte por nivel, comer más abajo rinde más.', { luz: [0] }],
-          ['Por eso el mismo terreno alimenta más personas con papa que con carne.', { luz: [0, 1] }],
+        xpMira('dibujo', 'Las cadenas reales se cruzan y forman **redes**. Un mismo animal puede ocupar dos niveles distintos.', { dib: redes, v: { f: 0, a: 0, b: 0, e: 0, g: 0 }, alto: 252 }, [
+          ['Dos cadenas que terminan en la misma persona.', { f: 1 }],
+          ['Al comer la planta, está en el primer nivel de consumidores.', { a: 1 }],
+          ['Al comer al que comió la planta, sube un nivel.', { b: 1 }],
+          ['Y como pasa la décima parte por nivel, comer más abajo rinde más.', { e: 1 }],
+          ['Por eso el mismo terreno alimenta más personas con papa que con carne.', { g: 1 }],
         ], 'En una red, un animal cambia de nivel según lo que coma; más abajo, más energía disponible.'),
         xpHaz('hoja', 'Con el mismo terreno sembrado, subraya lo que alimenta a **más** personas.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Sembrar maíz y comerlo.'], ['Sembrar maíz, dárselo a cerdos y comer los cerdos.'], ['Da lo mismo.']], pista: 'Cada paso de un nivel al otro pierde cerca de nueve décimas partes. ¿Cuál tiene menos pasos?' }, 'Un paso menos: no se pierde la energía que gastaría el cerdo.')],
     ],
@@ -70,7 +98,7 @@
     if (k >= 1) s += [36, 66, 96].map(x => X.flecha(x, 144, x, 104, '#e8f4fb')).join('') + X.rot(66, 92, 'evaporación');
     if (k >= 2) s += nube(250, 42, 1, k >= 3) + X.rot(176, 34, 'condensación');
     if (k >= 3) s += [232, 248, 264, 280].map((x, i) => X.gota(x, 74 + (i % 2) * 10, 4, 'agua')).join('') + X.rot(300, 110, 'lluvia');
-    if (k >= 4) s += `<path d="M262 120 C240 140 200 136 170 150 S120 156 110 156" stroke="#4f97c9" stroke-width="5" fill="none" stroke-linecap="round"/>` + X.rot(170, 186, 'el río vuelve al mar');
+    if (k >= 4) s += `<path d="M262 120 C240 140 200 136 170 150 S120 156 110 156" stroke="#4f97c9" stroke-width="5" fill="none" stroke-linecap="round"/>` + (v.t ? '' : X.rot(170, 186, 'el río vuelve al mar'));
     if (v.t) s += X.rot(170, 186, v.t, 'oscuro');
     return X.foto(s, 200, 'campo', 166);
   };
@@ -148,12 +176,12 @@
     ],
     despues: [
       ['Más difícil: cuando una relación sostiene a otra',
-        xpMira('hoja', 'Las relaciones se encadenan. El caso que más sale: los **polinizadores** y las cosechas.', { paras: [['La abeja toma néctar de la flor del aguacate.'], ['Al pasar de flor en flor, lleva el polen.'], ['Sin ese polen, la flor no forma fruto.'], ['Si un veneno mata las abejas, baja la cosecha.']] }, [
-          ['La abeja gana comida: el néctar.', { luz: [0], nota: { 0: 'gana la abeja' } }],
-          ['La planta gana quien le lleve el polen.', { luz: [1], nota: { 1: 'gana la planta' } }],
-          ['Ganan las dos: es mutualismo.', { luz: [0, 1] }],
-          ['Y del fruto dependen otros: animales y agricultores.', { luz: [2] }],
-          ['Matar un polinizador toca a toda la red, no solo a la abeja.', { luz: [3], nota: { 3: 'efecto en cadena' } }],
+        xpMira('dibujo', 'Las relaciones se encadenan. El caso que más sale: los **polinizadores** y las cosechas.', { dib: polen, v: { n: 0, p: 0, m: 0, f: 0, x: 0 }, alto: 230 }, [
+          ['La abeja gana comida: el néctar.', { n: 1 }],
+          ['La planta gana quien le lleve el polen.', { p: 1 }],
+          ['Ganan las dos: es mutualismo.', { m: 1 }],
+          ['Y del fruto dependen otros: animales y agricultores.', { f: 1 }],
+          ['Matar un polinizador toca a toda la red, no solo a la abeja.', { x: 1 }],
         ], 'Un mutualismo puede sostener a muchos: si cae el polinizador, caen los frutos y quienes los usan.'),
         xpHaz('hoja', 'Un murciélago come néctar de una flor que solo él poliniza. Desaparecen los murciélagos. Subraya lo más probable.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La planta forma más frutos.'], ['La planta deja de formar frutos y su población baja.'], ['A la planta no le pasa nada.']], pista: 'Si nadie más lleva su polen, ¿cómo forma frutos y semillas?' }, 'Sin polinizador no hay frutos ni semillas nuevas.')],
     ],

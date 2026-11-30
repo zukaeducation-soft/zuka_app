@@ -6,6 +6,22 @@
   const dosPlantas = (v, K) => X.foto(X.planta(100, 166, 34 + 34 * (v.a || 0), 1, { flor: v.flor }) + X.planta(240, 166, 34 + 10 * (v.a || 0), 0.9) +
     (v.r ? X.rot(100, 188, v.r1 || 'con abono') + X.rot(240, 188, v.r2 || 'sin abono') : '') + (v.lupa ? X.lupa(300, 40, 18) : '') +
     (v.preg ? X.rot(170, 26, v.preg, 'oscuro') : ''), 200, 'lab');
+  // Botas y gripa suben en los mismos meses: la lluvia empuja las dos.
+  const juntas = (v, K) => {
+    const serie = (d, cls, f, tono) => {
+      const q = d.map((y, i) => [44 + i * 50, 222 - y]), n = 1 + 5 * f, pts = q.slice(0, Math.floor(n + 1e-6));
+      if (f < 0.02) return '';
+      return VV.curva(pts, cls + ' gr') + pts.map(p => K.c(p[0], p[1], 4, tono)).join('');
+    };
+    let h = K.l(30, 222, 312, 222, 'lm') + K.t(310, 240, 'meses', 's tm', 'end') +
+      serie([14, 24, 42, 62, 72, 50], 'la', v.a, 'fA') + serie([6, 13, 30, 46, 58, 34], 'lg', v.a, 'fG');
+    h += VV.chip(58, 118, 'botas', 'fa') + VV.chip(282, 118, 'gripa', 'fg');
+    h += K.f(v.t, VV.flecha(96, 118, 244, 118, 'lf', { fluye: v.x < 0.5 }) + K.t(170, 108, '¿causa?', 's tf'));
+    h += K.f(v.x, K.l(161, 125, 179, 141, 'lf gr') + K.l(179, 125, 161, 141, 'lf gr'));
+    h += K.f(v.l, K.c(146, 34, 15, 'fc') + K.c(169, 26, 20, 'fc') + K.c(194, 35, 14, 'fc') + K.r(134, 34, 72, 17, 'fc', 8) + K.t(170, 38, 'invierno', 's ta') +
+      VV.particulas(140, 54, 62, 28, 10, { tono: 'fA', r: 2.5, t: 0.5, a: 9 }) + VV.flecha(130, 52, 76, 100, 'la gr', { fluye: true }) + VV.flecha(210, 52, 264, 100, 'la gr', { fluye: true }));
+    return h + K.f(v.e, K.t(140, 246, 'causa: solo con experimento', 'tf'));
+  };
 
   xpAmplia('icf-cn-indaga-1', {
     conecta: 'icf-cn-medir-4',
@@ -66,12 +82,12 @@
     ],
     despues: [
       ['Más difícil: ir juntos no es causar',
-        xpMira('hoja', 'Un paso más: que dos cosas **suban juntas** no prueba que una cause la otra. Puede haber una tercera detrás.', { paras: [['En los meses de lluvia se venden más botas de caucho.'], ['En esos mismos meses hay más casos de gripa.'], ['¿Las botas causan la gripa?'], ['No: la lluvia y el frío hacen subir las dos.']] }, [
-          ['Dos datos que suben al mismo tiempo.', { luz: [0, 1] }],
-          ['Es tentador decir que uno causa el otro.', { luz: [2], nota: { 2: 'trampa' } }],
-          ['Pero nadie hizo un experimento con botas.', { luz: [2] }],
-          ['Hay una tercera cosa que mueve a las dos: el invierno.', { luz: [3], nota: { 3: 'tercera causa' } }],
-          ['Para hablar de causa hay que cambiar una sola cosa y controlar el resto.', {}],
+        xpMira('dibujo', 'Un paso más: que dos cosas **suban juntas** no prueba que una cause la otra. Puede haber una tercera detrás.', { dib: juntas, v: { a: 0, t: 0, x: 0, l: 0, e: 0 }, alto: 254 }, [
+          ['Dos datos que suben al mismo tiempo.', { a: 1 }],
+          ['Es tentador decir que uno causa el otro.', { t: 1 }],
+          ['Pero nadie hizo un experimento con botas.', { x: 1 }],
+          ['Hay una tercera cosa que mueve a las dos: el invierno.', { l: 1 }],
+          ['Para hablar de causa hay que cambiar una sola cosa y controlar el resto.', { e: 1 }],
         ], 'Ir juntos es una relación; para decir «causa» hace falta un experimento controlado.'),
         xpHaz('hoja', 'En una ciudad, los barrios con más árboles midieron menos calor en la tarde. Subraya lo que esos datos **sí** permiten decir.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Sembrar un árbol baja la temperatura 5 °C.'], ['Donde había más árboles se midió menos calor.'], ['Los árboles son la única causa del fresco.']], pista: 'Esa frase pone un número o una causa que nadie probó. Busca la que repite lo medido.' }, 'Solo se midió que van juntos: eso es lo que se puede afirmar.')],
     ],
