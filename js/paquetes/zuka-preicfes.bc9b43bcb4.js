@@ -2593,6 +2593,177 @@ LAB.juego('lab-circuito', {
   aparato: CIRCUITO.aparato,
 });
 ;
+//#archivo js/games/lab-recta.js
+// Laboratorio «Recta de datos» (spec 2026-11-30-laboratorios-virtuales-design): se arrastran cinco datos sobre una recta y
+// se toca «Medir»; ahí aparecen la media (un apoyo bajo la recta), la mediana (una línea) y la moda, y el ensayo se anota.
+// Las misiones piden concluir con ensayos donde solo se movió un dato, o armar datos con unos centros dados.
+// Estado: { ensayos: [{ d: [5 enteros] }], concluye }. params: { meta: 'extremo' | 'uno' | 'media' | 'moda', usa, ini: { d },
+// frase, ops, va }, en las de armar { pide: { media, mediana, moda? } }. Va después de lab-kit.js.
+const RECTA = (() => {
+  const N = 5, TOPE = 12;
+  const orden = d => [...d].sort((a, b) => a - b);
+  const media = d => Math.round(d.reduce((a, b) => a + b, 0) / d.length * 100) / 100;
+  const mediana = d => orden(d)[(d.length - 1) / 2];
+  // Las que más se repiten (si alguna se repite).
+  function modas(d) {
+    const veces = new Map();
+    orden(d).forEach(v => veces.set(v, (veces.get(v) || 0) + 1));
+    const max = Math.max(...veces.values());
+    return max < 2 ? [] : [...veces].filter(([, n]) => n === max).map(([v]) => v);
+  }
+  const modaTexto = d => { const m = modas(d); return !m.length ? 'ninguna' : m.length === 1 ? `${m[0]}` : `${m.slice(0, -1).join(', ')} y ${m.at(-1)}`; };
+
+  // Los puntos son intercambiables: una prueba justa es un mismo grupo de cuatro datos quietos y el quinto en tres sitios
+  // ('extremo': el quinto es el mayor; 'uno': dos de los sitios a 5 de distancia).
+  function grupo(ensayos, p) {
+    const grupos = new Map();
+    ensayos.forEach((e, i) => {
+      const s = orden(e.d);
+      for (let k = p.meta === 'extremo' ? N - 1 : 0; k < N; k++) {
+        const quietos = s.filter((_, j) => j !== k).join();
+        if (!grupos.has(quietos)) grupos.set(quietos, new Map());
+        grupos.get(quietos).set(s[k], i);   // de un sitio repetido queda el último ensayo
+      }
+    });
+    for (const g of grupos.values()) {
+      const sitios = [...g.keys()];
+      if (g.size >= 3 && (p.meta === 'extremo' || sitios.some(v => sitios.includes(v + 5)))) return [...g.values()].sort((a, b) => a - b);
+    }
+    return null;
+  }
+  const justa = (ensayos, p) => !!grupo(ensayos, p);
+
+  const cumple = (e, p) => media(e.d) === p.pide.media && mediana(e.d) === p.pide.mediana
+    && (p.pide.moda == null || modas(e.d).join() === String(p.pide.moda));
+  function solucion(p) {
+    const ini = p.ini.d;
+    if (p.meta === 'extremo') {
+      const s = orden(ini), mayor = s[N - 1];
+      return { ensayos: [mayor, mayor + 3, mayor + 6].map(v => ({ d: [...s.slice(0, N - 1), v] })), concluye: p.va };
+    }
+    if (p.meta === 'uno') return { ensayos: [0, 5, 3].map(v => ({ d: [v, ...ini.slice(1)] })), concluye: p.va };
+    return { ensayos: [{ d: p.meta === 'media' ? [2, 3, 4, 9, 12] : [3, 3, 5, 8, 11] }], concluye: null };
+  }
+  const pedido = p => `promedio ${p.pide.media}${p.pide.moda == null ? ' y' : ','} mediana ${p.pide.mediana}${p.pide.moda == null ? '' : ` y una sola moda, ${p.pide.moda}`}`;
+  const texto = p => (p.ops ? `${p.frase} ${p.ops[p.va]}.`
+    : `Por ejemplo, con ${solucion(p).ensayos[0].d.join(', ')} quedan ${pedido(p)}.`);
+  // Qué le faltó al último ensayo de una misión de armar.
+  function fallo(ensayos, p) {
+    const { d } = ensayos[ensayos.length - 1];
+    const moda = p.pide.moda == null ? '' : ` (moda ${modaTexto(d)})`;
+    return `Tu último ensayo tiene promedio ${media(d)} y mediana ${mediana(d)}${moda}; se pedían ${pedido(p)}. Mira uno que sí cumple.`;
+  }
+
+  // En pantalla se llama «promedio», como en la lección (por dentro, `media`).
+  const columnas = p => ['datos', 'promedio', 'mediana', ...(p.meta === 'moda' ? ['moda'] : [])];
+  const celdas = (ensayos, i, p) => {
+    const { d } = ensayos[i];
+    return [orden(d).join(', '), `<b>${media(d)}</b>`, `<b>${mediana(d)}</b>`, ...(p.meta === 'moda' ? [modaTexto(d)] : [])];
+  };
+  function grafica(ensayos, p) {
+    const porMayor = p.meta === 'extremo', top = Math.max(5, ensayos.length);
+    const xs = (porMayor ? [0, 3, 6, 9, 12] : [...new Set([1, Math.round((1 + top) / 2), top])]).map(v => [v, `${v}`]);
+    const serie = (nombre, f) => ensayos.map((e, i) => ({ x: porMayor ? Math.max(...e.d) : i + 1, y: f(e.d), serie: nombre, i }));
+    const meta = p.pide ? p.pide.media : null;
+    return { xs, ymax: TOPE, et: `● promedio  ○ mediana, según ${porMayor ? 'el dato mayor' : 'el ensayo'}`,
+      aria: 'Gráfica del promedio y la mediana de cada ensayo',
+      banda: meta == null ? null : [meta - 0.2, meta + 0.2], puntos: [...serie('media', media), ...serie('mediana', mediana)] };
+  }
+
+  // El dibujo (ancho 340): la recta de 0 a 12 y los datos apilados.
+  const W = 340, H = 276, EJE = 170;
+  const X = v => 26 + v * 24;
+  const punto = (d, i) => [X(d[i]), 150 - d.slice(0, i).filter(v => v === d[i]).length * 23];
+
+  function aparato(mesa, { p, ui, anota, nota }) {
+    let act = [...p.ini.d], medido = false, cogido = null;
+    mesa.innerHTML = `<svg class="lab-svg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Cinco datos sobre una recta de 0 a ${TOPE}"></svg>`;
+    const svg = mesa.querySelector('.lab-svg');
+    const marcas = Array.from({ length: TOPE + 1 }, (_, v) => `<line class="lab-regla" x1="${X(v)}" y1="${EJE - 4}" x2="${X(v)}" y2="${EJE + 4}"/><text class="lab-lb" x="${X(v)}" y="${EJE + 19}">${v}</text>`).join('');
+    svg.innerHTML = `<text class="lab-moda-t" x="170" y="16"></text><text class="lab-mediana-t" y="34"></text>
+      <line class="lab-mediana-l" y1="40" y2="${EJE + 6}"/><line class="lab-eje-l" x1="14" y1="${EJE}" x2="326" y2="${EJE}"/>${marcas}
+      <path class="lab-moda-r"/>
+      ${act.map((_, i) => `<g class="lab-dato lab-d-${i}" data-i="${i}" role="slider" tabindex="0" aria-label="Dato ${i + 1}" aria-valuemin="0" aria-valuemax="${TOPE}">
+        <circle class="lab-toque" r="18"/><circle class="lab-ficha-d" r="10.5"/></g>`).join('')}
+      <path class="lab-apoyo"/><text class="lab-media-t" y="222"></text>
+      <g class="lab-medir" role="button" tabindex="0" aria-label="Medir promedio${p.meta === 'moda' ? ', mediana y moda' : ' y mediana'}"><rect class="lab-toque" x="96" y="226" width="148" height="50"/>
+        <rect class="lab-boton" x="114" y="232" width="112" height="38" rx="19"/><text class="lab-boton-t" x="170" y="256">Medir</text></g>`;
+    const q = s => svg.querySelector(s);
+    const dentro = x => Math.max(44, Math.min(W - 44, x));
+
+    function dibuja() {
+      act.forEach((v, i) => {
+        const g = q(`.lab-d-${i}`), [x, y] = punto(act, i);
+        g.setAttribute('transform', `translate(${x} ${y})`); g.setAttribute('aria-valuenow', v);
+      });
+      const m = media(act), md = mediana(act), conModa = medido && p.meta === 'moda';
+      q('.lab-apoyo').setAttribute('d', medido ? `M${X(m)} ${EJE + 24} l-9 15 h18 z` : '');
+      const mt = q('.lab-media-t'); mt.textContent = medido ? `promedio ${m}` : ''; mt.setAttribute('x', Math.max(52, Math.min(W - 52, X(m))));
+      const l = q('.lab-mediana-l'); l.setAttribute('x1', X(md)); l.setAttribute('x2', X(md)); l.setAttribute('opacity', medido ? '1' : '0');
+      const mdt = q('.lab-mediana-t'); mdt.textContent = medido ? `mediana ${md}` : ''; mdt.setAttribute('x', dentro(X(md)));
+      q('.lab-moda-t').textContent = conModa ? `moda: ${modaTexto(act)}` : '';
+      q('.lab-moda-r').setAttribute('d', conModa ? modas(act).map(v => {
+        const arriba = 150 - (act.filter(x => x === v).length - 1) * 23;
+        return `M${X(v) - 12} ${arriba} a12 12 0 0 1 24 0 V150 a12 12 0 0 1 -24 0 z`;
+      }).join(' ') : '');
+    }
+    // Todo cambio hace una lista nueva (lo anotado no se toca) y esconde los centros.
+    function pon(i, v) {
+      if (ui.locked || v === act[i]) return;
+      act = act.map((x, j) => (j === i ? v : x)); medido = false; dibuja(); XS.tick(v);
+    }
+    const acota = v => Math.max(0, Math.min(TOPE, Math.round(v)));
+    const cercano = ([x, y]) => act.map((_, i) => { const [a, b] = punto(act, i); return [Math.hypot(x - a, y - b), i]; }).sort((a, b) => a[0] - b[0])[0][1];
+    function mide() {
+      if (ui.locked) return;
+      medido = true; dibuja();
+      XS.tick(anota({ d: [...act] }).length);
+      nota(`Anotado: promedio ${media(act)} y mediana ${mediana(act)}${p.meta === 'moda' ? `, moda ${modaTexto(act)}` : ''}.`);
+    }
+    LAB.asas(svg, ui, W, H, [
+      // Se agarra el dato más cercano a donde empezó el dedo (las zonas de toque de los apilados se cruzan).
+      { sel: '.lab-dato', arrastra: true,
+        abajo: () => { cogido = null; return true; },
+        mueve: ([x], p0) => { cogido ??= cercano(p0); pon(cogido, acota((x - X(0)) / 24)); },
+        suelta: () => { cogido = null; },
+        tecla: (k, el) => {
+          const i = +el.dataset.i, v = { ArrowUp: act[i] + 1, ArrowRight: act[i] + 1, ArrowDown: act[i] - 1, ArrowLeft: act[i] - 1, Home: 0, End: TOPE }[k];
+          if (v != null) pon(i, acota(v));
+          return v != null;
+        } },
+      // Mide al soltar un toque quieto: apoyar el dedo para desplazar la página no mide.
+      { sel: '.lab-medir', suelta: ([x, y], [x0, y0], cancelado) => { if (!cancelado && Math.hypot(x - x0, y - y0) < 12) mide(); },
+        tecla: k => { if (k !== 'Enter' && k !== ' ') return false; mide(); return true; } },
+    ]);
+    dibuja();
+
+    return {
+      pon(ensayos, i) { act = [...ensayos[i].d]; medido = true; dibuja(); },
+      limpia() { medido = false; dibuja(); },
+      cierra() { dibuja(); svg.querySelectorAll?.('[tabindex]').forEach(x => x.removeAttribute('tabindex')); },
+    };
+  }
+
+  return { N, TOPE, media, mediana, modas, punto, grupo, justa, cumple, solucion, texto, fallo, columnas, celdas, grafica, aparato };
+})();
+
+LAB.juego('lab-recta', {
+  justa: RECTA.grupo,
+  cumple: RECTA.cumple,
+  solucion: RECTA.solucion,
+  texto: RECTA.texto,
+  columnas: RECTA.columnas,
+  celdas: RECTA.celdas,
+  grafica: RECTA.grafica,
+  injusta: p => ({
+    extremo: 'En tu cuaderno no está el dato mayor en tres sitios distintos con los otros cuatro quietos. Mira una prueba justa.',
+    uno: 'En tu cuaderno no hay un solo dato en tres sitios (dos a 5 de distancia) con los otros cuatro quietos. Mira una prueba justa.',
+  }[p.meta]),
+  bien: () => 'Esos cinco datos tienen justo los centros que se pedían.',
+  fallo: RECTA.fallo,
+  aparato: RECTA.aparato,
+});
+;
 //#archivo js/games/base-escena.js
 // Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): tres juegos dibujados sobre XG.figura.
 // Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
@@ -9990,185 +10161,3 @@ xpLec('icf-lc-estructura-3', [
   ['Ahora sí, un problema',
     xpHaz('hoja', '«Según la directora, el coro mejoró. A mí me sonó igual». Subraya quién cree que mejoró.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['La directora'], ['Quien escribe'], ['El coro']], pista: 'Busca de quién es la idea que va después de «según».' }, '«Según» le da la idea a la directora.')],
 ], 'Marca de voz, manera de citar y palabra escogida.');
-;
-//#archivo js/explora-icf-lc-2-pasos.js
-// Preicfes · Lectura Crítica, mundo 2 «Cómo se Arma un Texto», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): función de un
-// fragmento, conector y voz definidos desde cero; luego el caso que despista y las trampas del examen. Textos breves propios.
-{
-  xpAmplia('icf-lc-estructura-1', {
-    conecta: 'icf-lc-literal-1',
-    desde: [
-      ['Desde cero: el texto es un equipo',
-        xpMira('hoja', 'Antes de las palabras difíciles: un texto es como un equipo de fútbol. Cada **párrafo** juega en una posición distinta.', { paras: [['La cancha del barrio no tiene luz.'], ['Por eso nadie juega después de las seis.'], ['Si se ponen dos lámparas, se podría jugar de noche.']] }, [
-          ['En la lección de datos del texto viste que cada párrafo tiene un oficio.', {}],
-          ['Como en un equipo: uno defiende, otro arma y otro ataca.', {}],
-          ['Este párrafo presenta la situación.', { luz: [0], nota: { 0: 'situación' } }],
-          ['Este cuenta lo que pasa por esa situación.', { luz: [1], nota: { 1: 'consecuencia' } }],
-          ['Y este propone una salida.', { luz: [2], nota: { 2: 'propuesta' } }],
-          ['A ese papel de cada parte se le llama su función.', {}],
-        ], 'La función de un párrafo es el papel que cumple dentro del texto.'),
-        xpHaz('hoja', 'Pon al margen la función de cada párrafo.', { modo: 'margen', rotulos: ['propuesta', 'situación', 'consecuencia'], meta: [1, 2, 0], paras: [['El puesto de salud abre solo los martes.'], ['Así que muchos enfermos viajan dos horas.'], ['Abrirlo tres días evitaría esos viajes.']], pista: 'Alguno no va ahí: busca «así que» y lo que «evitaría».' }, '«Así que» trae la consecuencia y «evitaría» propone.')],
-    ],
-    despues: [
-      ['Más difícil: función no es tema',
-        xpMira('hoja', 'Un paso más: preguntar por la función **no** es preguntar de qué habla, sino **para qué está** ese fragmento.', { letras: ['texto', 'a', 'b', 'c'], paras: [['Las motos deberían pagar menos peaje: ocupan menos vía. Mi primo, por ejemplo, paga lo mismo que un camión.'], ['Habla de un primo y un camión.'], ['Da un caso que apoya la propuesta.'], ['Concluye el texto.']] }, [
-          ['Te preguntan por la oración del primo.', { luz: [0] }],
-          ['La a dice de qué habla, no qué hace.', { luz: [1], tacha: [1], nota: { 1: 'solo el tema' } }],
-          ['La c no sirve: va al final, pero no recoge nada.', { luz: [3], tacha: [3], nota: { 3: 'no cierra' } }],
-          ['«Por ejemplo» delata su oficio: muestra un caso.', { luz: [0] }],
-          ['Y ese caso apoya lo que se propone.', { luz: [2], nota: { 2: 'su función' } }],
-        ], 'Función es para qué está. Se responde con un verbo: muestra, apoya, objeta, concluye.'),
-        xpHaz('hoja', '«Hay que proteger a las abejas. Sin ellas, el café daría menos fruto». ¿Qué función cumple la segunda oración?', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Habla del café.'], ['Da una razón para la primera.'], ['Cambia de tema.']], pista: 'Esa dice de qué habla o no mira la primera oración. Pregunta para qué está.' }, 'Responde por qué hay que protegerlas: es una razón.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «En el texto, la oración 3 cumple la función de…». Mira qué hace frente a lo anterior.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['(1) Muchos creen que leer en el celular no es leer. (2) Sin embargo, los mensajes y las noticias también son textos. (3) Claro, un libro pide más atención que un chat.'], ['presentar una idea que el autor comparte'], ['reconocer un límite de lo que el autor defiende'], ['dar un ejemplo de un libro'], ['concluir que los libros sobran']] }, [
-        ['La pregunta: ¿qué función cumple la oración 3?', { luz: [0] }],
-        ['A falla: el autor no comparte la idea del comienzo, la discute.', { luz: [1], nota: { 1: 'al revés' } }],
-        ['C repite la palabra «libro», pero la oración no da un ejemplo.', { luz: [3], nota: { 3: 'misma palabra' } }],
-        ['D dice algo que el texto nunca afirma.', { luz: [4], nota: { 4: 'no está' } }],
-        ['«Claro» concede: el autor acepta una parte del otro lado.', { luz: [2], nota: { 2: 'concede' } }],
-      ], 'La función se ve en la palabra que abre el fragmento y en su relación con lo anterior.'),
-      xpHaz('hoja', '«Que el mercado abra de noche: así comprarán los que trabajan. Mi vecina sale a las siete y no alcanza». ¿Qué función cumple la última oración?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Propone abrir de noche.'], ['Muestra un caso que apoya la propuesta.'], ['Presenta una objeción.'], ['Concluye que el mercado debe cerrar.']], pista: 'Esa confunde lo que propone el texto con lo que hace esta oración. Mira si da un caso.' }, 'La vecina es un caso que apoya abrir de noche.')],
-    cierre: 'Pregunta para qué está cada parte: dato, problema, propuesta, objeción o ejemplo.',
-  });
-
-  xpAmplia('icf-lc-estructura-2', {
-    conecta: 'icf-lc-literal-2',
-    desde: [
-      ['Desde cero: qué es un conector',
-        xpMira('hoja', 'Antes de las palabras difíciles: un **conector** es una palabra que une dos ideas, como una bisagra une la puerta y la pared.', { paras: [['Hizo sol', 'y', 'fuimos al río.'], ['Hizo sol,', 'pero', 'no fuimos al río.'], ['Hizo sol,', 'por eso', 'fuimos al río.']] }, [
-          ['En la lección de palabras y referencias viste que «sin embargo» opone.', {}],
-          ['Las tres oraciones empiezan igual: hizo sol.', { luz: [0, 3, 6] }],
-          ['«Y» solo suma: pasó una cosa y otra.', { luz: [1], nota: { 0: 'suma' } }],
-          ['«Pero» avisa que pasó algo inesperado.', { luz: [4], nota: { 1: 'opone' } }],
-          ['«Por eso» dice que una cosa llevó a la otra.', { luz: [7], nota: { 2: 'consecuencia' } }],
-          ['Cambia el conector y cambia la relación entre las ideas.', {}],
-        ], 'El conector dice la relación entre dos ideas: suma, opone, causa o resultado.'),
-        xpHaz('hoja', 'Pon al margen qué relación hace cada conector.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['opone', 'suma', 'resultado'], meta: [1, 0, 2], paras: [['Llegó temprano y saludó a todos.'], ['Llegó temprano, pero la puerta estaba cerrada.'], ['Llegó temprano, así que consiguió puesto.']], pista: 'Alguno no va ahí: tapa el conector y di qué pasa entre las dos ideas.' }, '«Y» suma, «pero» opone y «así que» trae el resultado.')],
-    ],
-    despues: [
-      ['Más difícil: mismas palabras, otra relación',
-        xpMira('hoja', 'Un paso más: la trampa favorita usa **las mismas palabras** del texto y les cambia la relación.', { letras: ['texto', 'a', 'b', 'c'], paras: [['El pueblo creció porque llegó la carretera.'], ['La carretera llegó porque el pueblo creció.'], ['Llegó la carretera y, por eso, el pueblo creció.'], ['El pueblo creció, aunque llegó la carretera.']] }, [
-          ['En el texto, la carretera es la causa.', { luz: [0], nota: { 0: 'causa: carretera' } }],
-          ['La a usa las mismas palabras, pero voltea causa y efecto.', { luz: [1], tacha: [1], nota: { 1: 'al revés' } }],
-          ['La b dice lo mismo con otro conector de la misma familia.', { luz: [2], nota: { 2: 'mismo sentido' } }],
-          ['La c pone «aunque»: como si la carretera estorbara.', { luz: [3], tacha: [3], nota: { 3: 'otra relación' } }],
-          ['Antes de elegir, di en voz baja qué causa qué.', {}],
-        ], 'Revisa la flecha: qué causa qué y qué se opone a qué. Las palabras iguales engañan.'),
-        xpHaz('hoja', 'Texto: «Bajaron las ventas, ya que subió el precio». **Tacha** las dos que cambian la relación.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['Subió el precio porque bajaron las ventas.'], ['Subió el precio; por eso bajaron las ventas.'], ['Bajaron las ventas, aunque subió el precio.']], pista: 'Alguna de las tachadas dice lo mismo que el texto. Busca cuál pone el precio como causa.' }, 'Solo una deja el precio como causa de las ventas bajas.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «¿Qué conector completa el texto?» o «¿qué relación hay entre las dos oraciones?».', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['La tienda bajó los precios. ___, vendió menos que el mes pasado.'], ['Por lo tanto'], ['Sin embargo'], ['Es decir'], ['Por ejemplo']] }, [
-        ['Lee lo que se espera: bajar precios debería subir las ventas.', { luz: [0] }],
-        ['Pero vendió menos: pasó lo contrario de lo esperado.', { luz: [0], nota: { 0: 'choque' } }],
-        ['A trae un resultado: diría que bajar precios hizo vender menos.', { luz: [1], nota: { 1: 'resultado' } }],
-        ['C aclara y D da un caso: ninguna opone.', { luz: [3, 4], nota: { 3: 'aclara', 4: 'un caso' } }],
-        ['B opone: es la que marca el choque.', { luz: [2], nota: { 2: 'opone' } }],
-      ], 'Primero di qué relación hay entre las ideas; después busca el conector que la nombra.'),
-      xpHaz('hoja', '«Ese año llovió muy poco. ___, la cosecha de papa fue pequeña». Subraya el conector que completa el texto.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['En cambio'], ['Aun así'], ['Por eso'], ['O sea']], pista: 'Ese conector opone o aclara. Aquí la segunda idea resulta de la primera.' }, 'La cosecha pequeña resulta de la poca lluvia.')],
-    cierre: 'Di qué relación hay entre las ideas y escoge el conector que la nombra, sin dejarte llevar por palabras iguales.',
-  });
-
-  xpAmplia('icf-lc-estructura-3', {
-    conecta: 'icf-lc-estructura-2',
-    desde: [
-      ['Desde cero: qué es una voz',
-        xpMira('hoja', 'Antes de las palabras difíciles: la **voz** es quien dice cada idea. No siempre es quien escribe.', { paras: [['Escribo esto desde la tienda de mi papá.'], ['Él dice: «Los clientes ya no fían».'], ['La radio informa que subió el arroz.']] }, [
-          ['En la lección de conectores viste que las palabras pequeñas marcan relaciones.', {}],
-          ['Ahora la pregunta es otra: ¿quién dice cada cosa?', {}],
-          ['«Escribo» es la voz de quien escribe el texto.', { luz: [0], nota: { 0: 'quien escribe' } }],
-          ['Las comillas traen la voz del papá, con sus palabras.', { luz: [1], nota: { 1: 'el papá' } }],
-          ['«Informa que» trae la voz de la radio, contada por otro.', { luz: [2], nota: { 2: 'la radio' } }],
-          ['Un texto puede tener varias voces: hay que separarlas.', {}],
-        ], 'Voz: quien dice cada idea. Las comillas y verbos como «dice» o «informa» la marcan.'),
-        xpHaz('hoja', 'Subraya la idea que es de **quien escribe**, no de otra voz.', { modo: 'toca', meta: [1], paras: [['El médico dice que caminar ayuda.', 'Yo creo que bailar también ayuda.', 'Mi tía asegura que el café da energía.']], pista: 'Esa idea tiene otro dueño: mira el verbo «dice» o «asegura».' }, '«Yo creo» marca la voz de quien escribe.')],
-    ],
-    despues: [
-      ['Más difícil: para qué se cita a alguien',
-        xpMira('hoja', 'Un paso más: el autor cita a alguien **para algo**: apoyarse, discutirle o mostrar otra mirada.', { paras: [['«Las bibliotecas sobran», dijo un concejal.', 'Yo pienso lo contrario.'], ['«Aquí hice mis tareas», cuenta una exalumna.', 'Por eso hay que cuidarla.']] }, [
-          ['Aquí cita al concejal para discutirle.', { luz: [0, 1], nota: { 0: 'para discutirle' } }],
-          ['Cuidado: la idea de que sobran no es del autor.', { luz: [0], sello: { 0: 'del concejal' } }],
-          ['Aquí cita a la exalumna para apoyarse.', { luz: [2, 3], nota: { 1: 'para apoyarse' } }],
-          ['La cita da un caso que sostiene lo que el autor pide.', { luz: [3] }],
-          ['Pregunta siempre: ¿el autor está de acuerdo con quien cita?', {}],
-        ], 'Citar no es estar de acuerdo: mira si el autor se apoya en la cita o la discute.'),
-        xpHaz('hoja', '«Un vecino dijo: “El parque es peligroso”. Pero desde que hay luces, juegan ahí cien niños». ¿Para qué se cita al vecino?', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Para apoyar que el parque es peligroso.'], ['Para presentar una idea que el autor discute.'], ['Para contar quién cuida el parque.']], pista: 'Mira qué viene después de «pero».' }, 'El «pero» muestra que el autor no está de acuerdo con el vecino.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen: «Según el autor…» en un texto con varias voces. La trampa es darle al autor la idea de otro.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['Para algunos padres, el celular en el colegio distrae. La rectora, en cambio, dice que bien usado ayuda a investigar. Yo creo que lo importante es enseñar a usarlo.'], ['el celular distrae'], ['el celular ayuda a investigar'], ['hay que enseñar a usar el celular'], ['hay que prohibir el celular']] }, [
-        ['La pregunta: según el autor, ¿qué es lo importante?', { luz: [0] }],
-        ['A es la idea de algunos padres, no del autor.', { luz: [1], nota: { 1: 'de los padres' } }],
-        ['B es de la rectora: «dice que» se la da a ella.', { luz: [2], nota: { 2: 'de la rectora' } }],
-        ['D no la dice nadie en el texto.', { luz: [4], nota: { 4: 'no está' } }],
-        ['«Yo creo» marca la voz del autor: es la C.', { luz: [3], nota: { 3: 'del autor' } }],
-      ], 'Antes de responder «según el autor», busca la marca de su voz: yo creo, pienso, considero.'),
-      xpHaz('hoja', '«El entrenador asegura que el equipo está listo. Los hinchas dudan. Yo pienso que falta un buen arquero». Según el autor, ¿qué pasa?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El equipo está listo.'], ['Nadie confía en el equipo.'], ['Al equipo le falta un buen arquero.'], ['El equipo va a perder la final.']], pista: 'Esa idea es de otra voz o no la dice nadie. Busca la marca «yo pienso».' }, '«Yo pienso» es la voz del autor: falta un arquero.')],
-    cierre: 'Separa las voces, pregunta para qué se cita a cada una y dale al autor solo lo que él dice.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-3.js
-// Preicfes · Lectura Crítica, mundo 3 «Tesis y Argumentos» (Explora, escena «hoja»). Textos cortos propios.
-xpLec('icf-lc-argumento-1', [
-  ['Tema y tesis',
-    xpMira('hoja', 'Empecemos por la idea: el **tema** es de qué se habla; la **tesis**, lo que se quiere que aceptes.', { letras: ['A', 'B', 'C', 'D'], paras: [['Los perros en los parques'], ['Hay doce perros en el parque.'], ['Los perros deberían ir con correa.'], ['¿Van con correa?']] }, [
-      ['Esto es un tema: no afirma nada.', { luz: [0], nota: { 0: 'tema' } }],
-      ['Esto es un dato: se cuenta.', { luz: [1], nota: { 1: 'dato' } }],
-      ['Esto se puede discutir: es la tesis.', { luz: [2], nota: { 2: 'tesis' } }],
-      ['Y esto pregunta, no defiende.', { luz: [3], nota: { 3: 'pregunta' } }],
-      ['La prueba: ¿alguien podría decir que no está de acuerdo?', { luz: [2] }],
-    ], 'Tesis: una afirmación que se defiende y se puede discutir.'),
-    xpHaz('hoja', 'Subraya la **tesis**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Las tareas de vacaciones'], ['Duran tres semanas.'], ['¿Quién las revisa?'], ['Las tareas de vacaciones no enseñan.']], pista: 'Esa no se puede discutir: es un tema, un dato o una pregunta.' }, 'Con esa alguien podría no estar de acuerdo.')],
-  ['Razones y adornos',
-    xpMira('hoja', 'Segunda idea: una **razón** responde «¿por qué?».', { letras: ['tesis', 'a', 'b', 'c'], paras: [['Hay que cerrar esa calle los domingos.'], ['Los niños no tienen dónde jugar.'], ['Es la calle novena.'], ['En otro barrio bajaron los accidentes.']] }, [
-      ['La tesis: cerrar la calle.', { luz: [0] }],
-      ['¿Por qué? No hay dónde jugar.', { luz: [1], nota: { 1: 'razón' } }],
-      ['El número de la calle no responde por qué.', { luz: [2], tacha: [2], nota: { 2: 'adorno' } }],
-      ['¿Por qué? Porque funcionó en otra parte.', { luz: [3], nota: { 3: 'razón con prueba' } }],
-      ['Une la razón y la tesis con «porque»: si suena, sirve.', {}],
-    ], 'Prueba: tesis + porque + razón. Si no une, no es una razón.'),
-    xpHaz('hoja', 'Tesis: «El colegio debe abrir la biblioteca el sábado». **Tacha** las dos que no son razones.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 2], paras: [['Tiene puertas azules.'], ['Muchos no tienen dónde estudiar.'], ['El sábado va después del viernes.'], ['En semana está llena.']], pista: 'Alguna de las tachadas sí responde por qué.' }, 'Las puertas y el calendario no responden por qué.')],
-  ['El otro lado',
-    xpMira('hoja', 'Tercera idea: un buen argumento trae **lo que dirían otros** y lo contesta.', { paras: [['Propongo huertas en los techos.'], ['Se dirá que pesan mucho.'], ['Es cierto en techos de zinc.'], ['Pero en placas de cemento resisten.']] }, [
-      ['Primero, lo que se propone: la tesis.', { luz: [0], nota: { 0: 'se propone algo' } }],
-      ['«Se dirá» trae la objeción.', { luz: [1], nota: { 1: 'contraargumento' } }],
-      ['«Es cierto» le reconoce una parte.', { luz: [2], nota: { 2: 'concesión' } }],
-      ['Y «pero» responde a la objeción.', { luz: [3], nota: { 3: 'respuesta' } }],
-      ['Nombrar una objeción no es estar de acuerdo con ella.', { luz: [1] }],
-    ], '«Se dirá» objeta, «es cierto» concede y «pero» responde.'),
-    xpHaz('hoja', 'Pon al margen el papel de cada oración.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['respuesta', 'tesis', 'contraargumento'], meta: [1, 2, 0], paras: [['Conviene reducir el uniforme.'], ['Algunos dirán que así habrá burlas por la ropa.'], ['Sin embargo, donde se hizo no aumentaron.']], pista: 'Alguna no va ahí: busca «conviene», «dirán» y «sin embargo».' }, 'Se propone, se objeta y se responde.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«El puente está viejo. Hay que cerrarlo: tiene grietas, aunque sea bonito». Subraya la **tesis**.', { modo: 'toca', meta: [1], paras: [['El puente está viejo.', 'Hay que cerrarlo:', 'tiene grietas,', 'aunque sea bonito.']], pista: 'Esa es un dato, una razón o una concesión.' }, '«Hay que» pide algo que otros pueden discutir.')],
-], 'Tema no es tesis; la razón responde por qué; y la objeción se contesta.');
-
-xpLec('icf-lc-argumento-2', [
-  ['Más firme o más débil',
-    xpMira('hoja', 'Empecemos por la idea: un dato nuevo **fortalece** o **debilita** si cambia lo que crees.', { letras: ['tesis', 'a', 'b', 'c'], paras: [['Leer de noche ayuda a dormir.'], ['Quienes leyeron se durmieron antes.'], ['Quienes leyeron también apagaron el celular.'], ['Los libros eran de pasta dura.']] }, [
-      ['Arriba está la tesis que se defiende.', { luz: [0] }],
-      ['Se durmieron antes: la hace más creíble.', { luz: [1], nota: { 1: 'fortalece' } }],
-      ['Apagaron el celular: quizá fue eso.', { luz: [2], nota: { 2: 'debilita' } }],
-      ['La pasta no cambia nada.', { luz: [3], nota: { 3: 'no pesa' } }],
-      ['Pregunta: con este dato, ¿creo más, menos o igual?', {}],
-    ], 'Otra causa posible es una de las maneras más fuertes de debilitar.'),
-    xpHaz('hoja', 'Tesis: «El nuevo semáforo redujo los choques». Subraya el dato que la **debilita**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hubo la mitad de choques.'], ['Ese mes cerraron la avenida por obras.'], ['El semáforo tiene tres luces.']], pista: 'Ese la apoya o no pesa. Busca otra causa posible.' }, 'Con la avenida cerrada habría menos choques de todos modos.')],
-  ['De pocos a todos',
-    xpMira('hoja', 'Segunda idea: de **pocos casos** no se concluye sobre **todos**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Tres vecinos míos madrugan y son alegres.'], ['Esos tres madrugan y son alegres.'], ['Todo el que madruga es alegre.'], ['Madrugar da alegría.']] }, [
-      ['Esto es lo que se vio.', { luz: [0] }],
-      ['Esta dice justo lo visto.', { luz: [1], nota: { 1: 'alcance justo' } }],
-      ['Esta salta a todos.', { luz: [2], nota: { 2: 'generaliza' } }],
-      ['Esta además inventa una causa.', { luz: [3], nota: { 3: 'inventa causa' } }],
-      ['Cuidado con todos, siempre, nunca y porque.', {}],
-    ], 'La conclusión no puede ser más grande que la prueba.'),
-    xpHaz('hoja', 'En dos colegios visitados la huerta bajó la basura. **Tacha** las dos que dicen de más.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['La huerta baja la basura en todos los colegios.'], ['En esos dos, bajó la basura.'], ['Sin huerta, la basura siempre sube.']], pista: 'Alguna de las tachadas dice justo lo que se vio.' }, '«Todos» y «siempre» van más allá de dos colegios.')],
-  ['Dato, ejemplo o imagen',
-    xpMira('hoja', 'Tercera idea: no todo lo que **convence** prueba.', { paras: [['De 50 casas, 30 ahorraron agua.'], ['Mi tía ahorró agua.'], ['El agua es como la paciencia: se acaba.'], ['Un experto lo recomienda.']] }, [
-      ['Un conteo prueba bastante.', { luz: [0], nota: { 0: 'dato' } }],
-      ['Un caso muestra, pero es uno solo.', { luz: [1], nota: { 1: 'ejemplo' } }],
-      ['Una comparación hace ver, no prueba.', { luz: [2], nota: { 2: 'imagen' } }],
-      ['Una autoridad pesa si sabe de eso.', { luz: [3], nota: { 3: 'autoridad' } }],
-      ['Un texto los mezcla; tú debes separarlos.', {}],
-    ], 'Dato, ejemplo, imagen y autoridad no pesan lo mismo.'),
-    xpHaz('hoja', 'Pon al margen con qué convence cada una.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['imagen', 'dato', 'ejemplo'], meta: [1, 2, 0], paras: [['Ocho de cada diez lo usan.'], ['En mi cuadra, don Luis lo usa.'], ['Es un paraguas para el alma.']], pista: 'Alguna no va ahí: ¿cuenta, muestra un caso o compara?' }, 'Contar, mostrar un caso y comparar.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Tesis: «Los grupos pequeños aprenden más». Subraya el dato que la **fortalece**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Los salones son verdes.'], ['Un grupo grande sacó la mejor nota.'], ['Con los mismos profesores, los grupos pequeños subieron más.']], pista: 'Ese no pesa o va en contra.' }, 'Con todo lo demás igual, subieron más.')],
-], 'Pesa cada dato, cuida el alcance y separa lo que prueba de lo que adorna.');

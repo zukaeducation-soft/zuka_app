@@ -534,8 +534,8 @@ function renderWorld(c, ui) {
           <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${plato(st === 'locked' ? ICON.lock : ICON.trophy)}</button>
           <span class="node-label"><small>Evaluación · ${u.exam.minutes} min</small>${best != null ? `Mejor resultado: ${best}%` : 'Pon a prueba el mundo'}</span></div>`;
         })() : ''}</div></section>
-    ${(u.labs || []).map(l => { const pago = !!planMotivo(l.llave), lejos = !isUnlocked(c, u.lessons[0]); return `<button class="world-summary world-lab${pago || lejos ? ' locked' : ''}" data-lab="${l.id}" type="button">
-      <span class="ws-icon">${pago || lejos ? ICON.lock : ICON.flask}</span><span class="ws-text"><b>Laboratorio: ${esc(l.title)}</b><small>${esc(l.resumen)}${pago ? ' · con el curso completo' : lejos ? ' · se abre al llegar a este mundo' : isDone(l) ? ' · ya lo hiciste' : ''}</small></span>${ICON.right}</button>`; }).join('')}
+    ${(u.labs || []).map(l => { const pago = !!planMotivo(l.llave), lejos = !isUnlocked(c, u.lessons.find(x => x.id === l.llave) || u.lessons[0]); return `<button class="world-summary world-lab${pago || lejos ? ' locked' : ''}" data-lab="${l.id}" type="button">
+      <span class="ws-icon">${pago || lejos ? ICON.lock : ICON.flask}</span><span class="ws-text"><b>Laboratorio: ${esc(l.title)}</b><small>${esc(l.resumen)}${pago ? ' · con el curso completo' : lejos ? ' · se abre al llegar a su nivel' : isDone(l) ? ' · ya lo hiciste' : ''}</small></span>${ICON.right}</button>`; }).join('')}
     ${summaryOf(u) && planMotivo(`resumen-${u.world}`) ? `<button class="world-summary locked" data-summary-lock type="button">
       <span class="ws-icon">${ICON.lock}</span><span class="ws-text"><b>Resumen del mundo</b><small>PDF con la teoría, gráficas y un taller de 10 ejercicios · con el curso completo</small></span></button>`
     : summaryOf(u) ? `<a class="world-summary" href="${summaryOf(u)}" download="Zuka - ${esc(w.name)} (resumen).pdf" target="_blank" rel="noopener">
@@ -551,7 +551,7 @@ function renderWorld(c, ui) {
   view.querySelectorAll('[data-lab]').forEach(b => { b.onclick = () => {
     const l = u.labs.find(x => x.id === b.dataset.lab);
     // Como las lecciones: primero el candado del plan (lo dice startLesson) y luego el camino.
-    if (!planMotivo(l.llave) && !isUnlocked(c, u.lessons[0])) return toast('Se abre cuando llegues a este mundo.');
+    if (!planMotivo(l.llave) && !isUnlocked(c, u.lessons.find(x => x.id === l.llave) || u.lessons[0])) return toast('Se abre cuando llegues a su nivel.');
     startLesson(c, l);
   }; });
   // Toda la tarjeta (o la etiqueta, en el celular) abre el nivel, como su plato.
@@ -654,7 +654,7 @@ const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
 const lecCls = c => (lecNeutra(c) ? ' lx' : '');
 
 function startLesson(c, l) {
-  const llave = l.llave || l.id;   // un laboratorio se abre con el candado del primer nivel de su mundo
+  const llave = l.llave || l.id;   // un laboratorio se abre con el candado de su nivel
   if (planMotivo(llave)) return openBloqueo(llave);   // candado por plan: también si se llega por otro camino
   // Los juegos toman la paleta del curso (COURSE_PALETTES, js/games/kit.js); si la lección tiene explicación interactiva
   // (js/explora.js), sus ejercicios se ven, suenan y se leen como ella (clase xp-lesson, css/explora.css).

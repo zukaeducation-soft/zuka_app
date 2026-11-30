@@ -1000,3 +1000,16 @@
 .lab-bandeja { fill: var(--card); stroke: var(--line); stroke-width: 1.4; }
 .lab-svg .lab-voltios, .lab-svg .lab-amperios { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lab-svg .lab-aviso.mal { fill: var(--bad-ink); font-weight: 600; }
+
+/* recta de datos */
+.lab-eje-l { stroke: var(--mute); stroke-width: 2; }
+.lab-dato { cursor: grab; }
+.lab-ficha-d { fill: var(--c); stroke: var(--ink); stroke-width: 1.4; }
+.lab-apoyo { fill: var(--gold); stroke: var(--ink); stroke-width: 1; }
+.lab-mediana-l { stroke: var(--c-ink); stroke-width: 2; stroke-dasharray: 5 4; }
+.lab-moda-r { fill: none; stroke: var(--gold); stroke-width: 2.4; pointer-events: none; }
+.lab-svg .lab-media-t { fill: var(--gold-ink); font-weight: 600; }
+.lab-svg .lab-mediana-t { fill: var(--c-ink); font-weight: 600; }
+.lab-svg .lab-moda-t { font-weight: 600; }
+.lab-punto.mediana { fill: none; stroke: var(--c-ink); stroke-width: 2; r: 8px; }
+.lab-punto.mediana.on { fill: none; stroke: var(--gold); }

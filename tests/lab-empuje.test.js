@@ -76,7 +76,7 @@ test('prueba justa de la masa: las tres cajas con el mismo empuje y moviéndose 
 test('el laboratorio cuelga de Movimiento y Fuerzas con cuatro misiones completas', () => {
   const l = labDe();
   assert.equal(U.labs.length, 1);
-  assert.equal(l.lab, true); assert.equal(l.llave, U.lessons[0].id);
+  assert.equal(l.lab, true); assert.equal(l.llave, U.lessons[1].id, 'se abre con la lección de fuerzas');
   assert.ok(l.title && l.resumen.length > 15);
   assert.equal(l.ex.map(x => x.params.meta).join(), 'v,F,m,acel');
   for (const x of l.ex) {
