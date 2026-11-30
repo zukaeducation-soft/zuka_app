@@ -227,6 +227,8 @@
 .xv-orbita { transform-box: view-box; animation: xv-gira var(--t, 6s) linear infinite; animation-delay: var(--xd, 0s); }   /* gira alrededor del punto de su transform-origin */
 .xv-vibra { animation: xv-vibra var(--t, .16s) linear infinite alternate; animation-delay: var(--xd, 0s); }
 @keyframes xv-vibra { from { translate: -1.4px .6px; } to { translate: 1.4px -.6px; } }
+.xv-vaiven { animation: xv-vaiven .8s ease-in-out infinite alternate; }
+@keyframes xv-vaiven { from { translate: calc(-1 * var(--a, 0px)) 0; } to { translate: 0 0; } }
 .xv-p { animation: xv-p var(--t, 1.6s) ease-in-out infinite alternate; animation-delay: var(--xd, 0s); }
 @keyframes xv-p { to { translate: var(--dx) var(--dy); } }
 /* Los pasos de texto y de fichas entran uno tras otro */
@@ -237,7 +239,7 @@
 .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p:nth-child(n+5) { animation-delay: .32s; }
 @keyframes xv-sube { from { opacity: 0; transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) {
-  .xv-flota, .xv-late, .xd .xv-fluye, .xv-gira, .xv-orbita, .xv-vibra, .xv-p, .lesson .hj-mira .hj-p { animation: none; }
+  .xv-flota, .xv-late, .xd .xv-fluye, .xv-gira, .xv-orbita, .xv-vibra, .xv-vaiven, .xv-p, .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p { animation: none; }
 }
 
 /* ---- escena «conjunto» (alg-0a): membrana y fichas que se arrastran ---- */

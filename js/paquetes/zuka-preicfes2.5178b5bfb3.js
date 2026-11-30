@@ -3646,7 +3646,7 @@ xpLec('icf-sc-modelos-2', [
       return s;
     };
     let h = [0, 1, 2].map(i => mata(54 + i * 76, 8 + [22, 42, 62][i] * v.b, i + 1, v.a)).join('');
-    h += K.f(v.e, mata(290, 8 + 32 * v.b, 0, 0) + K.t(290, 30, 'lo de', 's tf') + K.t(290, 46, 'siempre', 's tf') + K.t(290, 210, 'control', 's tf'));
+    h += K.f(v.e, mata(290, 8 + 42 * v.b, 2, v.e) + K.t(290, 66, 'lo de', 's tf') + K.t(290, 82, 'siempre', 's tf') + K.t(290, 210, 'control', 's tf'));
     h += K.f(v.c, `<g class="xv-late">${K.c(16, 22, 10, 'fG')}</g>`);
     [0, 1, 2].forEach(i => {
       const t = 162 - (8 + [22, 42, 62][i] * v.b);
@@ -3989,7 +3989,7 @@ xpLec('icf-sc-modelos-2', [
       for (let k = 1; k <= 8; k++) d += ` L${x + (k === 8 ? 0 : k % 2 ? 9 : -9)} ${K.n(24 + (16 + largo) * k / 8)}`;
       return K.l(x - 28, 22, x + 28, 22, 'gr') + `<path class="xl lm" d="${d}"/>` + VV.bloque(x, 40 + largo + 36, 58, 36, masa, tono) + VV.num(x, 178, peso, 'N', 'tg') + K.t(x, 202, lugar, '') + K.t(x, 222, g, 's tm');
     };
-    let h = col(88, 'Tierra', v.g > 0.5 ? '10 N por kg' : '', 70 * v.e, Math.round(700 * v.e), v.m > 0.5 ? 'fa' : 'fc', '70 kg');
+    let h = col(88, 'Tierra', v.g > 0.5 ? '10 N por kg' : '', 70 * v.e, v.e > 0.02 ? Math.round(700 * v.e) : '?', v.m > 0.5 ? 'fa' : 'fc', '70 kg');
     h += K.f(v.g, VV.flecha(136, 58, 136, 58 + 90, 'lf gr', { fluye: true }) + VV.flecha(296, 62, 296, 62 + 90 * 0.16, 'lf gr') + K.t(170, 100, 'gravedad', 's tf'));
     h += K.f(v.g, col(252, 'Luna', '1.6 N por kg', 11.2 * v.l, v.l > 0.02 ? Math.round(112 * v.l) : '?', v.m > 0.5 ? 'fa' : 'fc', '70 kg'));
     return h + K.f(v.m, VV.chip(170, 36, 'misma masa', 'fa'));
@@ -4621,7 +4621,7 @@ xpLec('icf-sc-modelos-2', [
     const va = (a, b, f) => [a[0] + (b[0] - a[0]) * tope(f), a[1] + (b[1] - a[1]) * tope(f)];
     const o2 = ([x, y]) => K.c(x - 3.5, y, 4, 'fA') + K.c(x + 3.5, y, 4, 'fA');
     let h = K.r(163, 26, 14, 174, 'fc', 7) + K.t(78, 18, 'afuera', 's tm') + K.t(170, 18, 'membrana', 's tm') + K.t(262, 18, 'adentro', 's tm') + K.l(14, 82, 326, 82, 'ls') + K.l(14, 140, 326, 140, 'ls');
-    h += K.t(14, 38, 'oxígeno', 's ta', 'start') + [[28, 56], [52, 70], [96, 54], [38, 40 + 30], [74, 62]].map((p, i) => (i === 3 ? '' : o2(p))).join('') + [[214, 70], [296, 66]].map(o2).join('') +
+    h += K.t(14, 38, 'oxígeno', 's ta', 'start') + [[28, 56], [52, 70], [96, 54], [38, 70], [74, 62]].map(o2).join('') + [[214, 70], [296, 66]].map(o2).join('') +
       [[[120, 70], [200, 58]], [[142, 52], [236, 62]], [[118, 46], [262, 74]]].map(([a, b], i) => o2(va(a, b, v.o * 1.4 - i * 0.2))).join('') + K.f(tope(v.o), VV.chip(290, 42, 'sin gasto'));
     h += K.t(14, 98, 'agua', 's ta', 'start') + [[200, 120], [226, 130], [254, 116], [282, 128], [306, 118], [240, 108], [52, 126]].map(([x, y]) => K.r(x - 3, y - 3, 7, 7, 'fG', 1)).join('') +
       [[34, 112], [68, 130], [96, 114]].map(([x, y]) => K.c(x, y, 6, 'fa')).join('') + [[[128, 108], [214, 106]], [[144, 128], [268, 132]], [[116, 126], [190, 130]]].map(([a, b], i) => { const [x, y] = va(a, b, v.w * 1.4 - i * 0.2); return K.c(x, y, 6, 'fa'); }).join('') +
@@ -4836,7 +4836,10 @@ xpLec('icf-sc-modelos-2', [
   // Un glóbulo rojo: el agua entra y sale a la vez; r es su tamaño, e y s cuánta agua entra y sale.
   const globulo = (v, K) => {
     const r = v.r, le = 12 + 66 * v.e, ls = 12 + 66 * v.s;
-    let h = [[38, 44], [90, 36], [250, 36], [304, 52], [56, 144], [288, 142]].slice(0, Math.round(v.a)).map(([x, y]) => K.c(x, y, 4.5, 'fk')).join('');
+    // Afuera, con a = 6, la misma cantidad de sal por área que adentro: 22 puntos alrededor.
+    const fuera = [];
+    [36, 66, 126, 150].forEach((y, j) => [24, 60, 96, 132, 168, 204, 240, 276, 312].forEach((x, i) => { if (Math.hypot(x - 170, y - 96) > 69) fuera.push([x + ((i + j) % 3 - 1) * 4, y, (i * 7 + j * 5) % 26]); }));
+    let h = fuera.sort((a, b) => a[2] - b[2] || a[0] - b[0]).slice(0, Math.round(v.a / 6 * 22)).map(([x, y]) => K.c(x, y, 4.5, 'fk')).join('');
     h += K.c(170, 96, r, 'ff') + [[-18, -12], [14, -18], [0, 4], [-14, 18], [20, 12], [2, -28]].map(([x, y]) => K.c(170 + x, 96 + y, 4.5, 'fk')).join('') + K.f(v.ref, K.c(170, 96, 46, 'fn d'));
     h += K.f(tope(v.e * 3), VV.flecha(165 - r - le, 96, 165 - r, 96, 'la gr', { fluye: true })) + K.f(tope(v.s * 3), VV.flecha(175 + r, 96, 175 + r + ls, 96, 'lg gr', { fluye: true }));
     h += VV.barra(24, 178, 130, 11, v.e, 'fa', 'agua que entra') + VV.barra(186, 178, 130, 11, v.s, 'fg', 'agua que sale');
@@ -5047,14 +5050,14 @@ xpLec('icf-sc-modelos-2', [
     const X = m => 40 + m * 2.6, tramos = [[0, 0], [5, 40], [9, 40], [14, 75], [16, 75], [20, 100]];
     const conParadas = t => { for (let i = 1; i < tramos.length; i++) { const [a, p] = tramos[i - 1], [b, q] = tramos[i]; if (t <= b) return p + (q - p) * (t - a) / (b - a); } return 100; };
     const via = (y, rot) => K.l(40, y, 300, y, 'lm') + K.t(40, y - 38, rot, 's tm', 'start');
-    const media = y => K.f(v.m, VV.chip(276, y - 36, '5 m/s', 'fg'));
-    let h = via(66, 'con dos paradas') + K.f(v.p, VV.chip(X(40), 85, 'paró', 'fc', 'tm') + VV.chip(X(75), 85, 'paró', 'fc', 'tm')) +
+    const media = y => K.f(v.m, VV.chip(298, y - 36, '5 m/s', 'fg'));
+    let h = via(66, 'con dos paradas') + K.f(v.p, VV.chip(X(40), 83, 'paró', 'fc', 'tm') + VV.chip(X(75), 83, 'paró', 'fc', 'tm')) +
       VV.carro(X(conParadas(v.t)), 66, { w: 34, rueda: -v.t * 90 }) + media(66);
     h += K.f(v.b, via(132, 'sin parar') + VV.carro(X(5 * v.u), 132, { w: 34, tono: 'fg', rueda: -v.u * 90 }) + media(132));
     h += K.f(clip(v.r * 4), via(198, 'de regreso') + VV.carro(X(100 - 100 * v.r), 198, { w: 34, tono: 'ff', rueda: v.r * 1800 }) + VV.chip(276, 162, '−5 m/s', 'ff') +
       VV.flecha(X(100 - 100 * v.r) + 56, 188, X(100 - 100 * v.r) + 22, 188, 'lf gr', { fluye: v.s > 0.5 }));
     h += K.f(v.s, K.t(170, 232, 'el − dice hacia dónde va', 'tf'));
-    return h + K.t(40, 216, '0 m', 's tm') + K.t(300, 216, '100 m', 's tm') + VV.num(176, 28, Math.round(Math.max(v.t, v.u)), 's', 'ta');
+    return h + K.t(40, 216, '0 m', 's tm') + K.t(300, 216, '100 m', 's tm') + VV.num(176, 28, Math.round(v.b > 0.01 ? v.u : v.t), 's', 'ta');
   };
   // Tres carritos con la misma salida: la distancia recorrida es proporcional a la aceleración.
   const empujones = (v, K) => {
@@ -5089,7 +5092,7 @@ xpLec('icf-sc-modelos-2', [
       return K.f(visto, K.l(x - 24, 24, x + 24, 24, 'gr') + `<path class="xl lm" d="${d}"/>` + `<g class="${flota ? 'xv-flota' : ''}">` + VV.bloque(x, y + 36, 56, 36, '60 kg', tono) + `</g>` +
         VV.num(x, 164, w, 'N', 'tg') + K.t(x, 188, lugar, 's tm'));
     };
-    return col(58, 'Tierra', Math.round(600 * v.a), 60 * v.a, 1, 'fa', false) + col(170, 'Luna', v.b > 0.02 ? Math.round(100 * v.b) : '?', 10 * v.b, v.l, 'fa', false) +
+    return col(58, 'Tierra', v.a > 0.02 ? Math.round(600 * v.a) : '?', 60 * v.a, 1, 'fa', false) + col(170, 'Luna', v.b > 0.02 ? Math.round(100 * v.b) : '?', 10 * v.b, v.l, 'fa', false) +
       col(282, 'lejos de todo', v.s > 0.5 ? '≈ 0' : '?', 0, v.s, 'fa', true) +
       K.f(v.u, VV.chip(104, 214, 'masa: kg', 'fa') + VV.chip(236, 214, 'peso: N', 'fg'));
   };
@@ -5108,7 +5111,7 @@ xpLec('icf-sc-modelos-2', [
     if (v.c > 0.02) h += v.c >= 0.99 ? `<circle class="xl la gr" cx="${cx}" cy="${cy}" r="${r0}"/>` : K.arc(cx, cy, r0, 90, 90 - 359 * v.c, 'la gr');
     h += K.f(v.d, `<g class="xv-orbita" style="transform-origin:${cx}px ${cy}px">${VV.punto(cx, cy - r0, 'fA', 6)}</g>`);
     h += K.f(v.n, `<g class="xv-orbita" style="transform-origin:${cx}px ${cy}px;--xd:-.35s">${K.c(cx, cy - r0, 5, 'fG')}</g>` + K.t(cx, 254, 'nave y astronauta caen juntos', 'tg'));
-    return h + K.f(v.a * (1 - clip(v.b * 3)), K.t(222, 66, 'despacio', 's tm', 'start')) + K.f(v.b * (1 - clip(v.c * 3)), K.t(262, 122, 'más rápido', 's tg')) +
+    return h + K.f(v.a * (1 - clip(v.b * 3)), K.t(222, 66, 'despacio', 's tm', 'start')) + K.f(v.b * (1 - clip(v.c * 3)), K.t(266, 104, 'más rápido', 's tg', 'start')) +
       K.f(v.c, K.t(cx, 24, 'órbita', 'ta'));
   };
 
@@ -5604,7 +5607,7 @@ xpLec('icf-sc-modelos-2', [
       [[48, 40], [70, 34], [93, 42], [116, 32], [140, 40]].map(([x, y], i) => `<g class="xv-flota" style="--xd:${-i * 0.6}s">${K.c(x, y + 18 * (1 - v.e), 4, 'fA')}</g>`).join(''));
     h += K.f(v.o, K.t(255, 18, 'hervir', 'tf') + K.r(200, 92, 110, 70, 'fn', 8) + K.r(203, 106, 104, 53, 'fa', 5) +
       `<g class="xv-late">${K.p([[220, 182], [232, 165], [244, 182]], 'ff') + K.p([[244, 182], [256, 165], [268, 182]], 'ff') + K.p([[268, 182], [280, 165], [292, 182]], 'ff')}</g>` +
-      [[222, 150], [246, 152], [272, 148], [294, 151], [234, 132], [260, 130], [286, 134], [216, 118], [250, 114]].slice(0, Math.round(v.b)).map(([x, y], i) => `<g class="xv-flota" style="--xd:${-i * 0.4}s">${K.c(x, y, 4 + (i % 3), 'fn')}</g>`).join('') +
+      [[222, 150], [246, 152], [272, 148], [294, 151], [234, 132], [260, 130], [286, 134], [216, 118], [250, 114]].slice(0, v.T >= 99.5 ? Math.round(v.b) : 0).map(([x, y], i) => `<g class="xv-flota" style="--xd:${-i * 0.4}s">${K.c(x, y, 4 + (i % 3), 'fn')}</g>`).join('') +
       K.f(tope((v.T - 85) / 15), VV.particulas(212, 58, 86, 30, 8, { tono: 'fa', r: 3.5, a: 10 })) + VV.chip(255, 42, v.h > 0.5 ? 'hierve a 100 °C' : `${Math.round(v.T)} °C`, v.h > 0.5 ? 'fg' : 'ff'));
     return h + K.f(v.c, K.t(85, 198, 'por la superficie', 's ta') + K.t(255, 200, 'en todo el líquido', 's tf'));
   };
@@ -5853,7 +5856,7 @@ xpLec('icf-sc-modelos-2', [
     let h = K.f(v.a, VV.chip(46, 18, 'nitratos', 'fg')) + K.f(v.b, VV.chip(126, 18, 'algas', 'fo')) + K.f(v.c, VV.chip(202, 18, 'mueren')) + K.f(v.d, VV.chip(280, 18, 'sin O₂', 'ff'));
     h += K.p([[14, 62], [66, 62], [84, 200], [14, 200]], 'fc') + K.p([[66, 72], [326, 72], [326, 200], [84, 200]], 'fa') + K.c(312, 48, 11, 'fG') + K.f(1 - v.c, VV.flecha(300, 56, 276, 106, 'lg', { fluye: true }) + VV.flecha(316, 64, 306, 114, 'lg', { fluye: true }));
     h += [[96, 96], [112, 118], [100, 140], [130, 102], [140, 130], [120, 158]].map(([x, y], i) => { const f = tope(v.a * 1.5 - i * 0.1); return K.c(26 + i * 8 + (x - 26 - i * 8) * f, 54 + (y - 54) * f, 4.5, 'fG'); }).join('');
-    h += Array.from({ length: 10 }, (_, i) => K.f(tope(v.b * 10 - i), K.c(80 + i * 26, 77 + (i % 2) * 5, 12, 'fo'))).join('');
+    h += Array.from({ length: 10 }, (_, i) => K.f(tope(v.b * 10 - i) * (i % 2 ? 1 - 0.85 * v.c : 1), K.c(80 + i * 26, 77 + (i % 2) * 5, 12, 'fo'))).join('');
     h += [[106, 164], [152, 178], [196, 168], [268, 180], [300, 160]].map(([x, y], i) => K.f(v.c, K.c(x, 84 + (y - 84) * v.c, 10, 'fz'))).join('');
     h += K.f(v.d, VV.particulas(96, 168, 224, 28, 16, { tono: 'fF', r: 3, t: 0.9, a: 8 }));
     const x = 222, y = 134 - 32 * v.p, t = v.p > 0.5 ? 'fz' : 'fg', pez = `<path class="xf ${t}" d="M${x - 26} ${K.n(y)} q22 -20 44 0 l14 -11 v22 l-14 -11 q-22 20 -44 0 Z"/>` + K.c(x - 14, y - 3, 2.5, 'fk');
@@ -6396,7 +6399,7 @@ xpLec('icf-sc-modelos-2', [
         xpMira('dibujo', 'Con masas iguales, el equilibrio queda en el punto medio. ¿Y si una cantidad es **mayor**? Se mezcla 1 kg de agua a 70 °C con 3 kg a 10 °C, sin perder calor.', { dib: palanca, v: { a: 0, k: 0, f: 40, d: 0 }, alto: 206 }, [
           ['Si fueran iguales, quedaría en el punto medio: 40 °C.', { a: 1 }],
           ['Pero hay el triple de agua fría: tira más hacia 10.', { k: 1 }],
-          ['Cada kilo cuenta en el promedio.', { f: 31 }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
+          ['Cada kilo cuenta en el promedio.', { f: 25 }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
           ['Queda en 25 °C, más cerca de la temperatura de la mayor cantidad.', { f: 25 }],
           ['El kilo caliente bajó 45 grados; cada kilo frío subió 15.', { d: 1 }, '$1 \\cdot 45 = 3 \\cdot 15$'],
         ], 'Al mezclar la misma sustancia, el equilibrio queda más cerca de la temperatura de la mayor masa.'),
@@ -6431,7 +6434,7 @@ xpLec('icf-sc-modelos-2', [
     let h = K.t(6, 17, 'periodo', 's tm', 'start') + [2, 14, 16, 17].map((g, j) => K.t(X[j], 17, `grupo ${g}`, 's tm')).join('') + [2, 3, 4].map((p, i) => K.t(18, Y[i] + 4, p, 's tm')).join('');
     h += K.f(v.g * (1 - v.e), K.r(36, 28, 68, 154, 'fg', 12)) + K.f(v.p * (1 - v.c), K.r(8, 82, 318, 44, 'fn d', 10));
     S.forEach((f, i) => f.forEach((s, j) => {
-      const r = 10 + (R[i][j] * 0.11 - 10) * (j ? v.r : v.c);
+      const r = 10 + (R[i][0] * 0.11 - 10) * v.c + (R[i][j] - R[i][0]) * 0.11 * v.r;
       h += K.c(X[j], Y[i], r, 'fa') + K.t(X[j] - 25, Y[i] + 4, s, 's', 'end');
     }));
     h += K.f(v.g * (1 - v.c), Y.map((y, i) => `<g class="xv-orbita" style="transform-origin:80px ${y}px;--t:${4 + i}s">${K.c(80, y - 15, 3.5, 'fG') + K.c(80, y + 15, 3.5, 'fG')}</g>`).join(''));
@@ -7091,11 +7094,11 @@ xpLec('icf-sc-modelos-2', [
   };
   // La receta 2Al + 3Cl₂ → 2AlCl₃ en paquetes de un mol: p, q y r cuántos hay de cada uno.
   const paqMol = (v, K) => {
-    const col = (x, n, tono) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x - 32 + (i % 2) * 34, 52 + Math.floor(i / 2) * 30, 30, 24, tono, 6)).join('') +
+    const col = (x, n, tono) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x - 34 + (i % 3) * 23, 52 + Math.floor(i / 3) * 29, 20, 23, tono, 6)).join('') +
       (n > 0.5 ? K.t(x, 160, `${Math.round(n)} mol`, 'b') : '');
     let h = VV.chip(62, 24, '2Al', 'fa') + K.t(116, 29, '+') + VV.chip(170, 24, '3Cl₂', 'fg') + K.t(224, 29, '→') + VV.chip(278, 24, '2AlCl₃', 'ff');
     h += col(62, v.p, 'fa') + col(170, v.q, 'fg') + col(278, v.r, 'ff') + K.f(clip(v.p / 2), K.t(116, 96, '+', 'b') + K.ar(210, 90, 240, 90, 'lm'));
-    h += K.f(v.k, K.t(116, 186, 'receta × 2', 'tg'));
+    h += K.f(v.k, K.t(116, 186, 'receta × 3', 'tg'));
     return h + K.f(v.x, VV.chip(92, 214, '2 g y 3 g', 'fc', 'tm') + K.l(50, 214, 134, 214, 'lf gr') + VV.chip(246, 214, 'son moles', 'fo'));
   };
   // Escalera de pH: 1, 10 y 100 partes de H⁺ en el mismo volumen.
@@ -7173,8 +7176,8 @@ xpLec('icf-sc-modelos-2', [
       xpMira('dibujo', 'Segunda idea: los coeficientes son la **receta**, en moles.', { dib: paqMol, v: { p: 0, q: 0, r: 0, k: 0, x: 0 }, alto: 232 }, [
         ['Esta es la ecuación balanceada.', {}],
         ['Se lee como una receta.', { p: 2, q: 3 }],
-        ['Con el doble, todo se duplica.', { p: 4, q: 6, k: 1 }],
-        ['También lo que sale.', { r: 4 }],
+        ['Con el triple, todo se triplica.', { p: 6, q: 9, k: 1 }],
+        ['También lo que sale.', { r: 6 }],
         ['No se lee en gramos: son moles.', { x: 1 }],
       ], 'Cuántas veces se hace la receta.'),
       xpHaz('fichas', 'En 4Fe + 3O₂ → 2Fe₂O₃, con 8 moles de Fe, pon los de O₂ y los de Fe₂O₃.', { slots: fila('O₂', 'Fe₂O₃'), fichas: ['6', '4', '3', '2', '8'], meta: ['6', '4'], alto: 96, pista: '8 es el doble de 4.' }, 'Receta doble: 6 y 4.')],
@@ -7428,7 +7431,7 @@ xpLec('icf-sc-modelos-2', [
     h += K.f(v.r, VV.flecha(40, 20, 132, 20, 'la gr', { fluye: true }) + K.t(142, 25, 'rapidez', 's ta', 'start'));
     h += K.f(v.m, K.l(x0, 46, x0 + L, 46, 'lg') + K.l(x0, 41, x0, 52, 'lg') + K.l(x0 + L, 41, x0 + L, 52, 'lg') + K.t(x0 + L / 2, 40, `${uno(v.l)} m`, 's tg'));
     h += K.f(v.r, VV.chip(62, 172, '340 m/s', 'fa') + K.t(112, 177, '=', 'b')) + K.f(v.m, VV.chip(160, 172, `${uno(v.l)} m`, 'fg') + K.t(208, 177, '×', 'b')) +
-      K.f(v.a, VV.chip(262, 172, `${Math.round(v.f)} Hz`, 'ff'));
+      K.f(v.a, VV.chip(262, 172, `${Math.round(340 / v.l)} Hz`, 'ff'));
     return h + K.f(v.u, VV.chip(170, 210, 'mismo medio, misma rapidez', 'fa'));
   };
   // El eco: el pulso sale (t de 0 a 0.5), rebota en la pared y vuelve (hasta 1).
@@ -7701,7 +7704,7 @@ xpLec('icf-sc-modelos-2', [
       if (!(q[0] === 70 && q[1] > 78 && q[1] < 108)) h += K.c(q[0], q[1], 4, 'fG');
     }
     h += K.f(v.p, K.t(30, 99, '9 V', 'b tg')) + (n > 0 ? K.t(310, 101, `${n} Ω`, 'b tf') : '');
-    h += K.f(v.c, VV.num(170, 100, abierto ? 0 : r1(v.i), 'A', 'ta') + K.t(170, 122, 'corriente', 's tm'));
+    h += K.f(v.c, VV.num(170, 100, abierto || n < 1 ? 0 : r1(9 / n), 'A', 'ta') + K.t(170, 122, 'corriente', 's tm'));
     return h + K.f(v.c, K.t(170, 184, abierto ? 'abierto: no pasa corriente' : n > 4 ? '9 V ÷ 6 Ω' : '9 V ÷ 3 Ω', abierto ? 'tf' : 'b'));
   };
   // Energía como área: potencia hacia arriba, horas hacia la derecha. El horno (600 W · 2 h) y 100 W durante 12 h.
@@ -7744,7 +7747,8 @@ xpLec('icf-sc-modelos-2', [
       K.pl([[184, 185], [184, 200], [292, 200], [292, 173]], 'lm') + K.pl([[216, 135], [216, 124], [292, 124], [292, 147]], 'lm') +
       K.f(v.b, K.c(292, 160, 24, 'fg sn')) + K.c(292, 160, 13, 'fc') + K.f(v.b, K.c(292, 160, 13, 'fG'));
     const x = K.lerp(66, 156, v.m);
-    abajo += K.f(1 - v.g, K.r(x - 32, 150, 32, 20, 'fa', 2) + K.r(x, 150, 32, 20, 'ff', 2) + K.t(x - 16, 165, 'S', 's') + K.t(x + 16, 165, 'N', 's'));
+    // Mientras hay corriente, el imán va y viene: quieto no habría luz.
+    abajo += K.f(1 - v.g, `<g class="xv-vaiven" style="--a:${v.b > 0.5 && v.q < 0.5 ? 16 : 0}px">` + K.r(x - 32, 150, 32, 20, 'fa', 2) + K.r(x, 150, 32, 20, 'ff', 2) + K.t(x - 16, 165, 'S', 's') + K.t(x + 16, 165, 'N', 's') + '</g>');
     abajo += K.f(v.b * (1 - v.g), VV.flecha(78, 190, 140, 190, 'la gr', { fluye: true }));
     abajo += K.f(1 - v.g, K.t(66, 130, 'inducción', 's tg')) + K.f(v.q * clip(1 - 2 * v.g), K.t(130, 228, 'imán quieto: no hay luz', 's tm'));
     abajo += K.f(v.g, K.l(98, 170, 180, 162, 'lm gr') + K.c(72, 172, 27, 'fn') +
@@ -7755,12 +7759,12 @@ xpLec('icf-sc-modelos-2', [
   };
   // Lata rígida: T en kelvin y P en atmósferas siguen la proporción 300 K → 2 atm; n partículas; f fuego.
   const lata = (v, K) => {
-    const t = v.T < 375 ? 1.9 : v.T < 525 ? 1.3 : 0.8, alto = v.T / 600 * 106;
+    const t = v.T < 375 ? 1.9 : v.T < 525 ? 1.3 : 0.8, alto = v.T / 600 * 106, P = 2 * (v.T / 300) * (v.n / 10);
     let h = K.r(145, 30, 30, 10, 'fk', 2) + K.r(90, 40, 140, 120, 'fc', 14) + `<rect class="xl gr" x="90" y="40" width="140" height="120" rx="14"/>` +
       VV.particulas(98, 48, 124, 104, 10, { tono: 'fa', r: 5, t, a: 22 }) + K.f((v.n - 10) / 5, VV.particulas(102, 52, 116, 96, 5, { tono: 'fa', r: 5, t, a: 22, semilla: 9 }));
     h += K.r(34, 42, 12, 118, 'fc', 6) + K.r(35, 158 - alto, 10, alto, 'ff sn', 4) + K.c(40, 168, 12, 'fF') + K.t(40, 28, `${Math.round(v.T)} K`, 's tf');
     h += K.l(230, 90, 252, 90, 'lm gr') + K.c(284, 90, 32, 'fc') + [1, 2, 3, 4].map(p => K.l(...K.at(284, 90, 27, 210 - p * 48), ...K.at(284, 90, 32, 210 - p * 48), 'lm')).join('') +
-      K.l(284, 90, ...K.at(284, 90, 25, 210 - v.P * 48), 'lg gr') + K.c(284, 90, 3.5, 'fk') + K.t(284, 142, `${r1(v.P)} atm`, 'tg');
+      K.l(284, 90, ...K.at(284, 90, 25, 210 - P * 48), 'lg gr') + K.c(284, 90, 3.5, 'fk') + K.t(284, 142, `${r1(P)} atm`, 'tg');
     h += K.f(v.l * (1 - v.e), K.t(160, 21, 'volumen fijo', 's tm'));
     h += K.f(v.f, `<g class="xv-late">${[122, 160, 198].map(x => llama(x, 178, 1.15)).join('')}</g>` + K.t(160, 210, '¡puede reventar!', 'tf'));
     return h + K.f(v.e, K.t(160, 212, 'P · V = n · R · T', 'b ta'));
@@ -7917,7 +7921,7 @@ xpLec('icf-sc-modelos-2', [
     ['De ida y vuelta',
       xpMira('dibujo', 'Tercera idea: la **corriente** produce magnetismo y el **imán que se mueve**, corriente.', { dib: bobina, v: { c: 0, n: 4, a: 0, s: 0, i: 0, m: 0, b: 0, q: 0, g: 0 }, alto: 238 }, [
         ['Con corriente, el clavo atrae.', { c: 1, a: 1 }],
-        ['Se puede apagar y hacer más fuerte.', { n: 8, s: 1 }],
+        ['Con más vueltas de cable es más fuerte.', { n: 8, s: 1 }],
         ['Al mover el imán aparece corriente.', { i: 1, m: 1, b: 1 }],
         ['Si se queda quieto, no.', { b: 0, q: 1 }],
         ['Así se produce casi toda la electricidad.', { g: 1, b: 1 }],

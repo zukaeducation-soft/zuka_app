@@ -49,7 +49,7 @@
     h += K.f(v.b, VV.chip(70, 162, '6 = 4 × 1.5', 'fc'));
     h += K.f(v.c, K.l(100, 44, 174.8, 76, 'la gr') + K.t(147, 57, '10', 'ta', 'start') + K.t(242, 96, v.d > 0.5 ? '15' : '?', 'tg', 'start'));
     h += K.f(v.d, K.l(174.8, 76, 287, 124, 'lg gr') + VV.chip(250, 162, '15 = 10 × 1.5', 'fc'));
-    return h + K.f(v.f, VV.chip(220, 20, 'teorema de Tales', 'fo'));
+    return h + K.f(v.f, VV.chip(220, 20, 'teorema de Tales', 'fa'));
   };
   // Mirar la punta de un cerro desde 60 m: con la tangente sale la altura, sin subir.
   const cerro = (v, K) => {

@@ -31,6 +31,7 @@ const VIVA = (() => {
   // Una pieza entra: `i` es su turno dentro de lo que apareció a la vez.
   function entra(el, turno) {
     if (FIJAS.test(el.tagName) || !el.animate) return turno;
+    if (/\bdrag\b/.test(el.getAttribute('class') || '')) return turno;   // la ficha que va en el dedo no «nace»
     if (el.tagName === 'g') { for (const h of el.children) turno = entra(h, turno); return turno; }
     const delay = Math.min(turno * 26, 620), cls = el.getAttribute('class') || '';
     const trazo = /^(line|path|polyline)$/.test(el.tagName) && /\bxl\b/.test(cls) && !/\b(d|xv-fluye)\b/.test(cls) && !el.hasAttribute('stroke-dasharray');
@@ -48,7 +49,7 @@ const VIVA = (() => {
   }
 
   function sale(el) {
-    if (FIJAS.test(el.tagName) || !el.animate || quieto()) return el.remove();
+    if (FIJAS.test(el.tagName) || !el.animate || quieto() || /\bdrag\b/.test(el.getAttribute('class') || '')) return el.remove();
     el.setAttribute('data-xv-sale', '');
     el.style.pointerEvents = 'none';
     const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });

@@ -154,7 +154,7 @@
   };
   // Dos tercios arriba; abajo la misma barra cortada más fino. Las flechas multiplican o dividen.
   const equivale = (v, K) => {
-    const x0 = 24, W = 240, k = Math.max(1, Math.round(v.k)), corta = (y, i, f) => K.f(f, K.l(x0 + W * i, y, x0 + W * i, y + 28, ''));
+    const x0 = 24, W = 240, k = v.k > 3 ? 4 : v.k > 1.5 ? 2 : 1, corta = (y, i, f) => K.f(f, K.l(x0 + W * i, y, x0 + W * i, y + 28, ''));
     let h = K.r(x0, 28, W, 28, 'fc', 3) + K.r(x0, 28, W * 2 / 3 * clip(v.a), 28, 'fa', 3) + corta(28, 1 / 3, 1) + corta(28, 2 / 3, 1) + K.t(300, 49, '2/3', 'b ta');
     let b = K.r(x0, 70, W, 28, 'fc', 3) + K.r(x0, 70, W * 2 / 3, 28, 'fg', 3);
     for (let i = 1; i < 12; i++) b += corta(70, i / 12, i % 4 === 0 ? 1 : i % 2 === 0 ? clip(v.k - 1) : clip((v.k - 2) / 2));
@@ -238,7 +238,7 @@
     const MARCA = [[230, 74], [248, 36], [180, 108], [150, 128]];
     R.forEach((fila, k) => {
       const y = 36 + k * 40;
-      if (k < 4) h += K.f(paso === k ? clip(1 - 2 * Math.abs(p - k)) : 0, K.r(MARCA[k][0], y - 20, MARCA[k][1], 28, 'fa', 7));
+      if (k < 4) h += K.f(paso === k + 1 ? clip(1 - 2 * Math.abs(p - k - 1)) : 0, K.r(MARCA[k][0], y - 20, MARCA[k][1], 28, 'fa', 7));   // lo que se resuelve en este momento
       h += K.f(k ? clip(p - k + 1) : 1, fila.map(([t, x]) => K.t(x, y, t, k === 4 ? 'B to' : paso > k ? 'b tm' : 'b')).join(''));
     });
     return h;
@@ -246,7 +246,7 @@
   // El número escondido como una caja: el doble, más 6, da 30; para hallarlo se quita y se reparte.
   const escondido = (v, K) => {
     const hallado = v.d > 0.5, rot = hallado ? '12' : 'x', W = mez(280, 224, v.d);
-    let h = K.f(v.t, K.r(30, 18, W, 30, 'fo', 6) + K.t(30 + W / 2, 38, hallado ? '30 − 6 = 24' : 'en total: 30', 'b to'));
+    let h = K.f(v.t, K.r(30, 18, W, 30, 'fa', 6) + K.t(30 + W / 2, 38, hallado ? '30 − 6 = 24' : 'en total: 30', 'b ta'));
     h += K.f(v.a, K.r(31, 64, 110, 36, 'fa', 6) + K.t(86, 88, rot, 'b ta')) + K.f(v.b, K.r(143, 64, 110, 36, 'fa', 6) + K.t(198, 88, rot, 'b ta'));
     h += K.f(v.c * (1 - 0.35 * clip(v.d)), K.r(255, mez(64, 108, v.d), 54, 36, 'fg', 6) + K.t(282, mez(88, 132, v.d), '+ 6', 'b tg'));
     h += K.f(v.d, K.t(142, 128, '24 ÷ 2 = 12', 'b ta'));

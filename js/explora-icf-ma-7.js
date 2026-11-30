@@ -92,7 +92,7 @@
     const X = n => 170 + 15 * n, num = n => String(Math.round(n)).replace('-', '−');
     let h = K.l(14, 92, 326, 92, 'lm');
     for (let i = -10; i <= 10; i++) h += K.l(X(i), i % 2 ? 89 : 86, X(i), i % 2 ? 95 : 98, 'lm') + (i % 2 ? '' : K.t(X(i), 116, num(i), 's tm'));
-    h += K.f(v.g, K.c(X(3), 92, 5, 'fc') + K.c(X(5), 92, 5, 'fc'));
+    h += K.f(v.q ? 1 : v.g, K.c(X(3), 92, 5, 'fc') + K.c(X(5), 92, 5, 'fc'));   // de dónde parte cada operación: 3 y 5
     h += K.c(X(v.a), 92, 7, 'fa') + K.c(X(v.b), 92, 7, 'fg') + K.t(X(v.b), 54, num(v.b), 'b tg') + K.t(X(v.a), 76, num(v.a), 'b ta');
     return h + (v.q ? VV.chip(170, 20, v.q, 'fc') : '') + K.t(170, 152, v.t.replace('<', '&lt;').replace('>', '&gt;'), 'B') + K.f(v.e, VV.punto(X(v.b), 92, 'fG', 6) + K.t(170, 180, 'el mayor quedó como el menor', 's tf'));
   };
@@ -165,7 +165,7 @@
         ['Y quince repartido entre cinco.', { d: 1 }, '$15 \\div 5 = 3$'],
         ['Queda cinco por todo el paréntesis.', { f: 1 }, '$5(2x + 3)$'],
       ], 'Saca lo que divide a todos y déjalo afuera.'),
-      xpHaz('fichas', '$14x + 21$. Pon el factor común y lo que queda adentro.', { slots: fila('factor', 'adentro'), fichas: ['7', '2x + 3', '14', '2x + 21', '3x + 2'], meta: ['7', '2x + 3'], alto: 96, pista: 'Busca el número más grande que divide a los dos.' }, '$7(2x + 3)$.')],
+      xpHaz('fichas', '$14x + 35$. Pon el factor común y lo que queda adentro.', { slots: fila('factor', 'adentro'), fichas: ['7', '2x + 5', '14', '2x + 35', '5x + 2'], meta: ['7', '2x + 5'], alto: 96, pista: 'Busca el número más grande que divide a los dos.' }, '$7(2x + 5)$.')],
     ['Ahora sí, un problema',
       xpHaz('fichas', 'Si $a + b = 12$, pon el valor de $5a + 5b$ y el de $5a + 5b - 8$.', { slots: fila('5a + 5b', 'menos 8'), fichas: ['60', '52', '17', '9', '68'], meta: ['60', '52'], alto: 96, pista: 'Saca el 5 y usa la suma.' }, '$5 \\cdot 12 = 60$ y $60 - 8 = 52$.')],
   ], 'Junta, arma el rectángulo y saca lo común.');
@@ -215,9 +215,9 @@
     ['El signo que se voltea',
       xpMira('dibujo', 'Segunda idea: multiplicar o dividir por un **negativo** voltea el signo.', { dib: volteo, v: { a: 3, b: 5, g: 0, e: 0, q: '', t: '' }, alto: 190 }, [
         ['Tres es menor que cinco.', { t: '3 < 5' }],
-        ['Si a los dos se les suma cuatro, sigue igual.', { a: 7, b: 9, q: '+ 4', t: '7 < 9' }],
-        ['Si los dos se doblan, también.', { a: 6, b: 10, q: '· 2', t: '6 < 10' }],
-        ['Con menos uno quedan al otro lado del cero.', { a: -3, b: -5, g: 1, q: '· (−1)', t: '−3 > −5' }],
+        ['Si a los dos se les suma cuatro, sigue igual.', { a: 7, b: 9, q: '3 y 5, + 4', t: '7 < 9' }],
+        ['Si los dos se doblan, también.', { a: 6, b: 10, q: '3 y 5, · 2', t: '6 < 10' }],
+        ['Con menos uno quedan al otro lado del cero.', { a: -3, b: -5, g: 1, q: '3 y 5, · (−1)', t: '−3 > −5' }],
         ['El más grande pasó a ser el más pequeño.', { e: 1 }],
       ], 'Solo un negativo que multiplica o divide lo voltea.'),
       xpHaz('fichas', 'Resuelve $-3x < 12$ y $2x - 1 \\ge 9$.', { slots: fila('primera', 'segunda'), fichas: ['x > −4', 'x ≥ 5', 'x < −4', 'x ≥ 4', 'x ≤ 5'], meta: ['x > −4', 'x ≥ 5'], alto: 96, pista: 'En la primera se divide entre un negativo.' }, '$x > -4$ y $2x \\ge 10$.')],

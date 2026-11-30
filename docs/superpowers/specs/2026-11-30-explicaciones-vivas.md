@@ -26,7 +26,7 @@ Medida (30 mundos, 90 lecciones, 1 293 pasos): 263 dibujos, 204 explicaciones de
    - Sin trazo a mano (el boceto conserva el encuadre); las ilustraciones `XLAB.foto` pierden pared, madera, cielo y calle: queda
      una superficie lisa del tema con una línea de suelo (agua y noche conservan un tinte plano) y los objetos oscuros toman un
      gris del tema.
-   - Movimiento continuo por clases: `xv-flota`, `xv-late`, `xv-fluye` (trazos que corren), `xv-gira`, `xv-orbita` (alrededor de un punto), `xv-vibra`, `xv-p` (partícula).
+   - Movimiento continuo por clases: `xv-flota`, `xv-late`, `xv-fluye` (trazos que corren), `xv-gira`, `xv-orbita` (alrededor de un punto), `xv-vibra`, `xv-vaiven`, `xv-p` (partícula).
    - Los pasos de texto y fichas que queden entran escalonados.
 2. **Kit** `VV` (piezas planas para escenas nuevas): `flecha`, `ejes`, `curva`, `punto`, `num`, `barra`, `carro`, `bloque`, `bola`,
    `suelo`, `chip`, `tarjeta`, `nodo`, `arista`, `particulas`, `onda`.
@@ -41,7 +41,7 @@ Medida (30 mundos, 90 lecciones, 1 293 pasos): 263 dibujos, 204 explicaciones de
 - La figura cuenta la idea: lo que dice el momento se ve cambiar (posición, tamaño, color, número). Nada de «diapositivas» con
   párrafos dentro del SVG: rótulos de pocas palabras.
 - Colores solo por clases (`fa`, `fg`, `ff`, `fo`, `fc`, `la`, `lm`…): primero hielo (`fa`/`la`), segundo oro (`fg`), tercero naranja
-  (`ff`); verde solo para «correcto».
+  (`ff`); verde solo para «correcto» y lo vivo (plantas).
 - Valores que cambian van en `v` (números) y se interpolan; usar `Math.round` al escribirlos.
 - Algo vivo en cada escena cuando tenga sentido (partículas, flujo, latido), sin distraer del cambio principal.
 

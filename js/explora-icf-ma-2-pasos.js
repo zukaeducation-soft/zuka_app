@@ -44,10 +44,10 @@
       const pub = c < 10 && c < v.p * 10, met = c < 10 && f < v.m * 3;
       h += K.c(44 + 13 * c + (c > 9 ? 8 : 0), 20 + 13 * f, 4.5, met ? 'fG' : pub ? 'fA' : 'fc');
     }
-    h += K.f(v.p, K.l(171, 12, 171, 144, 'lm d') + K.t(104, 166, 'público: 100', 'ta')) + K.f(v.m, K.t(240, 166, 'metro: 30', 'tg'));
-    h += K.f(v.t, `<rect class="xl lg d gr" x="34" y="10" width="274" height="137" rx="10"/>`) + K.f(v.t * (1 - 2 * v.at), K.t(170, 194, '30 de 200 = 15 %', 'b tg'));
-    h += K.f(2 * v.at - 1, K.t(170, 194, '0.5 · 0.3 = 0.15', 'b tg'));
-    return K.f(v.g, h) + K.f(v.x, K.t(170, 218, '50 % + 30 % no sirve', 'tf') + K.l(94, 213, 246, 213, 'lf'));
+    h += K.f(v.p, K.l(171, 12, 171, 144, 'lm d') + K.t(104, 166, 'público: 100', 'ta')) + K.f(v.m, K.t(104, 186, 'metro: 30', 'tg'));
+    h += K.f(v.t, `<rect class="xl lg d gr" x="34" y="10" width="274" height="137" rx="10"/>`) + K.f(v.t * (1 - 2 * v.at), K.t(170, 208, '30 de 200 = 15 %', 'b tg'));
+    h += K.f(2 * v.at - 1, K.t(170, 208, '0.5 · 0.3 = 0.15', 'b tg'));
+    return K.f(v.g, h) + K.f(v.x, K.t(170, 230, '50 % + 30 % no sirve', 'tf') + K.l(104, 226, 188, 226, 'lf'));
   };
   // Panes en fila: con lo que vale uno sale cualquier cantidad.
   const panes = (v, K) => {
@@ -164,7 +164,7 @@
     ],
     despues: [
       ['Más difícil: el porcentaje de un porcentaje',
-        xpMira('dibujo', 'Cuando un porcentaje se saca de **otro grupo**, ya no es del total: los porcentajes se **multiplican**.', { dib: metro30, v: { g: 0, p: 0, m: 0, t: 0, at: 0, x: 0 }, alto: 226 }, [
+        xpMira('dibujo', 'Cuando un porcentaje se saca de **otro grupo**, ya no es del total: los porcentajes se **multiplican**.', { dib: metro30, v: { g: 0, p: 0, m: 0, t: 0, at: 0, x: 0 }, alto: 238 }, [
           ['De 200 personas, el 50 % usa transporte público, y de esas, el 30 % va en metro.', { g: 1 }],
           ['El primer porcentaje es de todos: el 50 % de 200 son 100.', { p: 1 }],
           ['El segundo es de esos 100, no de los 200: el 30 % de 100 son 30.', { m: 1 }],

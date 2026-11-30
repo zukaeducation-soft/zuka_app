@@ -18,7 +18,7 @@
     h += K.f(v.r, VV.flecha(40, 20, 132, 20, 'la gr', { fluye: true }) + K.t(142, 25, 'rapidez', 's ta', 'start'));
     h += K.f(v.m, K.l(x0, 46, x0 + L, 46, 'lg') + K.l(x0, 41, x0, 52, 'lg') + K.l(x0 + L, 41, x0 + L, 52, 'lg') + K.t(x0 + L / 2, 40, `${uno(v.l)} m`, 's tg'));
     h += K.f(v.r, VV.chip(62, 172, '340 m/s', 'fa') + K.t(112, 177, '=', 'b')) + K.f(v.m, VV.chip(160, 172, `${uno(v.l)} m`, 'fg') + K.t(208, 177, '×', 'b')) +
-      K.f(v.a, VV.chip(262, 172, `${Math.round(v.f)} Hz`, 'ff'));
+      K.f(v.a, VV.chip(262, 172, `${Math.round(340 / v.l)} Hz`, 'ff'));
     return h + K.f(v.u, VV.chip(170, 210, 'mismo medio, misma rapidez', 'fa'));
   };
   // El eco: el pulso sale (t de 0 a 0.5), rebota en la pared y vuelve (hasta 1).

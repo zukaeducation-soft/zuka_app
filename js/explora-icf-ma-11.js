@@ -33,7 +33,7 @@
   };
   // Dos puntos: se resta para hallar los lados y se promedia para el medio.
   const restas = (v, K) => {
-    const X = x => 36 + x * 22, Y = y => 220 - y * 18;
+    const X = x => 36 + x * 18, Y = y => 220 - y * 18;   // la misma escala en los dos ejes
     let h = '';
     for (let i = 1; i <= 9; i++) h += K.l(X(i), Y(0), X(i), Y(11), 'ls');
     for (let j = 1; j <= 11; j++) h += K.l(X(0), Y(j), X(9), Y(j), 'ls');

@@ -4728,7 +4728,7 @@ const XLAB = (() => {
     const u = 28, s = v.s, n = Math.round(s);
     let h = '';
     for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) h += K.f(clip(s - i) * clip(s - j), K.r(26 + i * u, 176 - (j + 1) * u, u - 3, u - 3, 'fa', 4));
-    h += K.f(clip(s), K.t(26 + n * u / 2, 195, n === 1 ? 'una fila de 1' : `${n} filas de ${n}`, 's tm'));
+    h += K.f(clip(s), K.t(n === 1 ? 22 : 26 + n * u / 2, 195, n === 1 ? 'una fila de 1' : `${n} filas de ${n}`, 's tm', n === 1 ? 'start' : 'middle'));
     h += K.f(clip(s), VV.num(258, 66, `${n} · ${n} = ${n * n}`)) + K.f(v.e, K.t(258, 108, `${n}² = ${n * n}`, 'B tg'));
     return h + K.f(v.no, `<rect class="xl lf gr" x="22" y="${176 - 2 * u - 2}" width="${5 * u + 5}" height="${2 * u + 3}" rx="7"/>` + K.t(258, 148, '5 · 2 = 10', 'b tf') + K.t(258, 170, 'son solo dos filas', 's tf'));
   };
@@ -4754,7 +4754,7 @@ const XLAB = (() => {
       for (let p = 0; p < 3; p++) for (let q = 0; q < 3; q++) b += K.r(x + p * u, y + q * u, u - 2, u - 2, (i + j) % 2 ? 'fg' : 'fa', 3);
       h += K.f(ver, b + K.f(v.c, `<rect class="xl gr" x="${x - 1}" y="${y - 1}" width="${3 * u}" height="${3 * u}" rx="5"/>`));
     }
-    h += K.f(v.c, [0, 1, 2, 3].map(k => (m >= 2 ? K.t(24 + (k % 2) * 3 * u + 1.5 * u - 1, 176 - (Math.floor(k / 2) * 3 + 1.5) * u + 6, k + 1, 'B') : '')).join(''));
+    h += K.f(v.c, Array.from({ length: m >= 2 ? m * m : 0 }, (_, k) => K.t(24 + (k % m) * 3 * u + 1.5 * u - 1, 176 - (Math.floor(k / m) * 3 + 1.5) * u + 6, k + 1, 'B')).join(''));
     h += K.f(clip(s - 2), VV.num(262, 52, `lado ${n}`) + K.t(262, 82, `área ${n * n}`, 'b'));
     return h + K.f(clip((s - 4) / 2), VV.chip(262, 118, `lado × ${m}`, 'fa') + VV.chip(262, 150, `área × ${m * m}`, 'fg'));
   };
@@ -4847,7 +4847,7 @@ const XLAB = (() => {
           ['Con lado 5 son 5 filas de 5: 25 cuadritos.', { s: 5 }, '$5^2 = 25$'],
           ['Ojo: 5 al cuadrado no es 5 por 2. Es 5 por 5.', { no: 1 }, '$5^2 \\neq 10$'],
         ], 'Elevar al cuadrado es multiplicar un número por sí mismo: $5^2 = 5 \\cdot 5 = 25$, los cuadritos de un cuadrado de lado 5.'),
-        xpHaz('potencia', 'Arrastra el lado hasta un cuadrado de **25** cuadritos.', { modo: 'lado', meta: 5, max: 10 }, '$5^2 = 25$: lado 5.'),
+        xpHaz('potencia', 'Arrastra el lado hasta un cuadrado de **36** cuadritos.', { modo: 'lado', meta: 6, max: 10 }, '$6^2 = 36$: lado 6.'),
         xpHaz('fichas', 'Pon el valor de cada cuadrado.', { slots: fila('8²', '10²', '1²'), fichas: ['64', '100', '1', '16', '20', '2'], meta: ['64', '100', '1'], alto: 96, pista: 'Multiplica cada número por sí mismo, no por 2.' }, '$8^2 = 64$, $10^2 = 100$ y $1^2 = 1$.')],
     ],
     despues: [
@@ -4926,7 +4926,7 @@ const XLAB = (() => {
           ['Seis factores: un millón. No hace falta contar, basta mirar el exponente.', { e: 6 }, '$10^6 = 1\\,000\\,000$'],
           ['Y sin ningún factor, diez a la cero vale 1.', { e: 0 }, '$10^0 = 1$'],
         ], 'En una potencia de diez el exponente cuenta los ceros: $10^4 = 10\\,000$, y $10^0 = 1$.'),
-        xpHaz('potencia', 'Arrastra el exponente hasta **10 000**.', { base: 10, meta: 4, max: 7 }, '$10^4 = 10\\,000$: cuatro ceros.')],
+        xpHaz('potencia', 'Arrastra el exponente hasta **100 000**.', { base: 10, meta: 5, max: 7 }, '$10^5 = 100\\,000$: cinco ceros.')],
     ],
     despues: [
       ['Más difícil: operar en notación científica',
@@ -5051,18 +5051,18 @@ const XLAB = (() => {
   const mez = (a, b, t) => a + (b - a) * clip(t);
   // Buses y trenes: con «y» cada bus se une con cada tren; con «o» se escoge uno solo entre todos.
   const eleccion = (v, K) => {
-    const YB = i => 48 + 34 * i, YT = j => 32 + 31 * j;
+    const YB = i => 48 + 34 * i, YT = j => 30 + 27 * j;
     let h = '', l = '';
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) l += K.f(clip(v.y * 20 - (i * 5 + j)), K.l(80, YB(i) + 11, 260, YT(j) + 11, 'lm'));
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) l += K.f(clip(v.y * 24 - (i * 6 + j)), K.l(80, YB(i) + 11, 260, YT(j) + 11, 'lm'));
     h += K.f(clip(v.y * 2), l);
     let m = K.t(55, 20, 'buses', 'ta') + K.t(285, 20, 'trenes', 'tg');
     for (let i = 0; i < 4; i++) m += K.r(30, YB(i), 50, 22, 'fa', 6) + K.t(55, YB(i) + 16, `B${i + 1}`, 's') + K.c(40, YB(i) + 23, 3, 'fk') + K.c(70, YB(i) + 23, 3, 'fk');
-    for (let j = 0; j < 5; j++) m += K.r(260, YT(j), 50, 22, 'fg', 6) + K.t(285, YT(j) + 16, `T${j + 1}`, 's');
+    for (let j = 0; j < 6; j++) m += K.r(260, YT(j), 50, 22, 'fg', 6) + K.t(285, YT(j) + 16, `T${j + 1}`, 's');
     h += K.f(v.a, m);
-    h += K.f(2 * v.y - 1, K.r(122, 76, 96, 32, 'fc', 10) + K.t(170, 98, '20 viajes', 'b ta'));
-    h += K.f(v.o, `<rect class="xl lg d gr" x="20" y="28" width="70" height="154" rx="12"/><rect class="xl lg d gr" x="250" y="26" width="70" height="157" rx="12"/>` + K.t(170, 86, '9 opciones', 'b tg') + K.t(170, 110, 'eliges una', 's tm') +
+    h += K.f(2 * v.y - 1, K.r(122, 76, 96, 32, 'fc', 10) + K.t(170, 98, '24 viajes', 'b ta'));
+    h += K.f(v.o, `<rect class="xl lg d gr" x="20" y="28" width="70" height="154" rx="12"/><rect class="xl lg d gr" x="250" y="24" width="70" height="170" rx="12"/>` + K.t(170, 86, '10 opciones', 'b tg') + K.t(170, 110, 'eliges una', 's tm') +
       VV.flecha(150, 124, 92, YB(1) + 11, 'lg gr', { fluye: true }) + VV.punto(82, YB(1) + 11, 'fG', 5));
-    h += K.f(v.q, VV.chip(88, 204, 'y: 4 · 5 = 20', 'fa') + VV.chip(252, 204, 'o: 4 + 5 = 9', 'fg'));
+    h += K.f(v.q, VV.chip(88, 209, 'y: 4 · 6 = 24', 'fa') + VV.chip(252, 209, 'o: 4 + 6 = 10', 'fg'));
     return h + K.f(v.r, K.t(170, 236, '«y» multiplica · «o» suma', 'b'));
   };
   // Cuatro situaciones en las que dos cosas cambian de lugar: ¿resulta otra cosa o la misma?
@@ -5169,7 +5169,7 @@ const XLAB = (() => {
     h += K.f(v.e, K.r(96, 34, 80, 38, 'fG', 3) + K.t(170, 214, 'aquí aciertan los dos: se contaría doble', 's tg'));
     let l = K.l(176, 34, 176, 186, '');
     for (let k = 1; k < 4; k++) l += K.l(96, 34 + 38 * k, 256, 34 + 38 * k, k === 1 ? '' : 'lm');
-    return h + K.f(v.a, l + K.t(136, 24, 'A acierta', 's') + K.t(216, 24, 'A falla', 's') + K.t(88, 57, 'B acierta', 's', 'end') + K.t(88, 133, 'B falla', 's', 'end'));
+    return h + K.f(v.i, l) + K.f(v.a, K.t(136, 24, 'A acierta', 's') + K.t(216, 24, 'A falla', 's') + K.t(88, 57, 'B acierta', 's', 'end') + K.t(88, 133, 'B falla', 's', 'end'));
   };
 
   xpLec('icf-ma-azar-1', [
@@ -5184,9 +5184,9 @@ const XLAB = (() => {
       xpHaz('dibujo', 'Hay 3 sopas. Mueve los jugos hasta que haya **15** almuerzos de sopa y jugo.', { dib: (v, K) => arbol({ a: 3, b: v.b, f: 1 }, K), v: { b: 2 }, metas: { b: 5 }, alto: 260, manijas: [{ k: 'b', min: 1, max: 7, paso: 1, et: 'jugos' }], lee: v => `$3 \\cdot ${v.b} = ${3 * v.b}$`, dice: () => 'Cada sopa va con cada jugo.' }, '$3 \\cdot 5 = 15$.')],
     ['O suma',
       xpMira('dibujo', 'Segunda idea: si escoges **una sola** cosa, los casos se suman.', { dib: eleccion, v: { a: 0, y: 0, o: 0, q: 0, r: 0 }, alto: 244 }, [
-        ['Hay 4 buses y 5 trenes.', { a: 1 }],
-        ['Ir en bus y volver en tren: dos decisiones.', { y: 1 }, '$4 \\cdot 5 = 20$'],
-        ['Ir en bus o en tren: una sola decisión.', { y: 0, o: 1 }, '$4 + 5 = 9$'],
+        ['Hay 4 buses y 6 trenes.', { a: 1 }],
+        ['Ir en bus y volver en tren: dos decisiones.', { y: 1 }, '$4 \\cdot 6 = 24$'],
+        ['Ir en bus o en tren: una sola decisión.', { y: 0, o: 1 }, '$4 + 6 = 10$'],
         ['Pregúntate si al final tienes una cosa o dos.', { q: 1 }],
         ['Y multiplica; o, escogiendo una sola, suma.', { r: 1 }],
       ], 'Dos decisiones se multiplican; una sola elección entre grupos se suma.'),
@@ -5317,15 +5317,15 @@ const XLAB = (() => {
   const gorra = (x, y, tono, e = 1) => `<path class="xf ${tono}" d="M${XPK.n(x - 12 * e)} ${XPK.n(y + 5 * e)} Q${XPK.n(x - 12 * e)} ${XPK.n(y - 11 * e)} ${XPK.n(x)} ${XPK.n(y - 11 * e)} Q${XPK.n(x + 12 * e)} ${XPK.n(y - 11 * e)} ${XPK.n(x + 12 * e)} ${XPK.n(y + 5 * e)} L${XPK.n(x + 19 * e)} ${XPK.n(y + 8 * e)} L${XPK.n(x - 12 * e)} ${XPK.n(y + 5 * e)} Z"/>`;
   // Camisas en las filas y gorras en las columnas: cada casilla es una pinta.
   const combos = (v, K) => {
-    const CX = c => 180 + 84 * c, FY = f => 96 + 44 * f, ropa = ['ff', 'fa', 'fc'], cubre = ['fM', 'fz'];
+    const CX = c => 180 + 84 * c, FY = f => 96 + 44 * f, ropa = ['ff', 'fa', 'fg'], cubre = ['fk', 'fM'];
     let h = '';
     h += K.f(v.h, K.r(10, FY(0) - 21, 306, 42, 'fg', 10) + K.r(CX(0) - 40, 16, 80, 204, 'fa', 10));
     for (let f = 0; f < 3; f++) for (let c = 0; c < 2; c++) {
       const k = f * 2 + c;
       h += K.f(v.g, K.r(CX(c) - 37, FY(f) - 19, 74, 38, 'fc', 8)) + K.f(clip(v.n - k), camisa(CX(c) - 15, FY(f), ropa[f]) + gorra(CX(c) + 14, FY(f), cubre[c], 0.9));
     }
-    h += K.f(v.i, ['negra', 'gris'].map((n, c) => gorra(CX(c) - 3, 40, cubre[c]) + K.t(CX(c), 66, n, 's')).join('') +
-      ['roja', 'azul', 'blanca'].map((n, f) => K.t(18, FY(f) + 4, n, 's', 'start') + camisa(96, FY(f), ropa[f])).join(''));
+    h += K.f(v.i, ['gorra 1', 'gorra 2'].map((n, c) => gorra(CX(c) - 3, 40, cubre[c]) + K.t(CX(c), 66, n, 's')).join('') +
+      ['naranja', 'azul', 'dorada'].map((n, f) => K.t(18, FY(f) + 4, n, 's', 'start') + camisa(96, FY(f), ropa[f])).join(''));
     h += K.f(v.g * (1 - 2 * v.i), K.t(170, 40, 'filas por columnas', 'tm'));
     h += K.f(v.n, K.t(60, 44, `pintas: ${Math.round(v.n)}`, 'b ta'));
     return h + K.f(v.x, K.t(170, 238, '3 · 2 = 6', 'b to'));
@@ -5399,7 +5399,7 @@ const XLAB = (() => {
     h += K.f(v.c, celda(K, 0, 0, 'fa') + celda(K, 1, 0, 'fa') + celda(K, 2, 0, 'fg'));
     h += K.f(v.u, celda(K, 2, 2, 'fg') + `<rect class="xl lo gr xv-late" x="${TX(2) - 28}" y="${TY(2) - 13}" width="56" height="26" rx="6"/>`);
     h += T.cifras();
-    const dice = v.u > 0.5 ? ['en total: 60 estudiantes', 'to'] : v.c > 0.5 ? ['columna: 12 + 18 = 30', 'tg'] : v.s > 0.5 ? ['fila: 12 + 8 = 20', 'tg'] : v.a > 0.5 ? ['mañana y usa bus: 12', 'ta'] : ['bus según la jornada', 'tm'];
+    const dice = v.u > 0.5 ? ['en total: 60 estudiantes', 'ta'] : v.c > 0.5 ? ['columna: 12 + 18 = 30', 'tg'] : v.s > 0.5 ? ['fila: 12 + 8 = 20', 'tg'] : v.a > 0.5 ? ['mañana y usa bus: 12', 'ta'] : ['bus según la jornada', 'tm'];
     return K.f(v.t, h + K.t(170, 190, dice[0], `b ${dice[1]}`));
   };
   const huecos = (v, K) => {
@@ -5421,7 +5421,7 @@ const XLAB = (() => {
           ['En la lección de regla de tres viste que un rectángulo de 4 por 6 tiene 24 cuadros.', { g: 1 }],
           ['Contar combinaciones es lo mismo. Tienes 3 camisas y 2 gorras.', { i: 1 }],
           ['Cada fila es una camisa y cada columna, una gorra.', { h: 1 }],
-          ['Cada casilla es una pinta: camisa roja con gorra negra, por ejemplo.', { n: 1 }],
+          ['Cada casilla es una pinta: camisa naranja con la gorra 1, por ejemplo.', { n: 1 }],
           ['Se cuentan las casillas: 3 filas por 2 columnas, 6 pintas.', { n: 6, h: 0 }, '$3 \\cdot 2 = 6$'],
           ['Contar una por una sirve con pocas; multiplicar sirve siempre.', { x: 1 }],
         ], 'Cada pareja posible es una casilla: filas por columnas.'),
@@ -5599,9 +5599,9 @@ const XLAB = (() => {
     h += K.f(clip(v.n * 6 - 5), K.t(254, 140, 'piel: 6 · 4 = 24 m²', 'tg'));
     h += K.f(v.v, K.t(80, 148, 'dentro: 8 m³', 'ta'));
     let l = '';
-    for (let i = 0; i < 8; i++) l += K.f(clip(v.l * 8 - i), K.r(46 + 32 * i, 158, 24, 22, 'fa', 3) + K.t(58 + 32 * i, 173, '1', 's'));
-    h += l + K.f(v.l, K.t(170, 200, '8 · 1 000 = 8 000 litros', 'b ta'));
-    return h + K.f(v.c, K.t(170, 224, '1 litro = 1 000 cm³', 's tm'));
+    for (let i = 0; i < 8; i++) l += K.f(clip(v.l * 8 - i), K.r(46 + 32 * i, 158, 24, 22, 'fa', 3) + K.t(58 + 32 * i, 193, '1 m³', 's tm'));
+    h += l + K.f(v.l, K.t(170, 214, '8 · 1 000 = 8 000 litros', 'b ta'));
+    return h + K.f(v.c, K.t(170, 234, '1 litro = 1 000 cm³', 's tm'));
   };
 
   xpLec('icf-ma-medida-1', [
@@ -5689,7 +5689,7 @@ const XLAB = (() => {
       ], 'Cono y pirámide: un tercio. Esfera: dos tercios de su cilindro.'),
       xpHaz('fichas', 'Un cilindro mide $30\\pi$. Pon, en π, el cono y la esfera justa de igual base y altura.', { slots: fila('cono', 'esfera'), fichas: ['10', '20', '15', '30', '60'], meta: ['10', '20'], alto: 96, pista: 'Un tercio y dos tercios.' }, '$30 \\div 3 = 10$ y el doble, 20.')],
     ['Piel y litros',
-      xpMira('dibujo', 'Tercera idea: la **piel** suma caras y la **capacidad** se pasa a litros.', { dib: piel, v: { f: 0, n: 0, v: 0, l: 0, c: 0 }, alto: 232 }, [
+      xpMira('dibujo', 'Tercera idea: la **piel** suma caras y la **capacidad** se pasa a litros.', { dib: piel, v: { f: 0, n: 0, v: 0, l: 0, c: 0 }, alto: 244 }, [
         ['Un cubo de 2 metros: cada cara mide 4.', { f: 1 }, '$2 \\cdot 2 = 4$'],
         ['Tiene seis caras: su piel mide 24.', { n: 1 }, '$6 \\cdot 4 = 24$'],
         ['Su volumen es de ocho metros cúbicos.', { v: 1 }, '$2 \\cdot 2 \\cdot 2 = 8$'],
@@ -6256,7 +6256,7 @@ const XLAB = (() => {
     h += K.f(v.b, VV.chip(70, 162, '6 = 4 × 1.5', 'fc'));
     h += K.f(v.c, K.l(100, 44, 174.8, 76, 'la gr') + K.t(147, 57, '10', 'ta', 'start') + K.t(242, 96, v.d > 0.5 ? '15' : '?', 'tg', 'start'));
     h += K.f(v.d, K.l(174.8, 76, 287, 124, 'lg gr') + VV.chip(250, 162, '15 = 10 × 1.5', 'fc'));
-    return h + K.f(v.f, VV.chip(220, 20, 'teorema de Tales', 'fo'));
+    return h + K.f(v.f, VV.chip(220, 20, 'teorema de Tales', 'fa'));
   };
   // Mirar la punta de un cerro desde 60 m: con la tangente sale la altura, sin subir.
   const cerro = (v, K) => {
@@ -6736,7 +6736,7 @@ const XLAB = (() => {
     const X = n => 170 + 15 * n, num = n => String(Math.round(n)).replace('-', '−');
     let h = K.l(14, 92, 326, 92, 'lm');
     for (let i = -10; i <= 10; i++) h += K.l(X(i), i % 2 ? 89 : 86, X(i), i % 2 ? 95 : 98, 'lm') + (i % 2 ? '' : K.t(X(i), 116, num(i), 's tm'));
-    h += K.f(v.g, K.c(X(3), 92, 5, 'fc') + K.c(X(5), 92, 5, 'fc'));
+    h += K.f(v.q ? 1 : v.g, K.c(X(3), 92, 5, 'fc') + K.c(X(5), 92, 5, 'fc'));   // de dónde parte cada operación: 3 y 5
     h += K.c(X(v.a), 92, 7, 'fa') + K.c(X(v.b), 92, 7, 'fg') + K.t(X(v.b), 54, num(v.b), 'b tg') + K.t(X(v.a), 76, num(v.a), 'b ta');
     return h + (v.q ? VV.chip(170, 20, v.q, 'fc') : '') + K.t(170, 152, v.t.replace('<', '&lt;').replace('>', '&gt;'), 'B') + K.f(v.e, VV.punto(X(v.b), 92, 'fG', 6) + K.t(170, 180, 'el mayor quedó como el menor', 's tf'));
   };
@@ -6809,7 +6809,7 @@ const XLAB = (() => {
         ['Y quince repartido entre cinco.', { d: 1 }, '$15 \\div 5 = 3$'],
         ['Queda cinco por todo el paréntesis.', { f: 1 }, '$5(2x + 3)$'],
       ], 'Saca lo que divide a todos y déjalo afuera.'),
-      xpHaz('fichas', '$14x + 21$. Pon el factor común y lo que queda adentro.', { slots: fila('factor', 'adentro'), fichas: ['7', '2x + 3', '14', '2x + 21', '3x + 2'], meta: ['7', '2x + 3'], alto: 96, pista: 'Busca el número más grande que divide a los dos.' }, '$7(2x + 3)$.')],
+      xpHaz('fichas', '$14x + 35$. Pon el factor común y lo que queda adentro.', { slots: fila('factor', 'adentro'), fichas: ['7', '2x + 5', '14', '2x + 35', '5x + 2'], meta: ['7', '2x + 5'], alto: 96, pista: 'Busca el número más grande que divide a los dos.' }, '$7(2x + 5)$.')],
     ['Ahora sí, un problema',
       xpHaz('fichas', 'Si $a + b = 12$, pon el valor de $5a + 5b$ y el de $5a + 5b - 8$.', { slots: fila('5a + 5b', 'menos 8'), fichas: ['60', '52', '17', '9', '68'], meta: ['60', '52'], alto: 96, pista: 'Saca el 5 y usa la suma.' }, '$5 \\cdot 12 = 60$ y $60 - 8 = 52$.')],
   ], 'Junta, arma el rectángulo y saca lo común.');
@@ -6859,9 +6859,9 @@ const XLAB = (() => {
     ['El signo que se voltea',
       xpMira('dibujo', 'Segunda idea: multiplicar o dividir por un **negativo** voltea el signo.', { dib: volteo, v: { a: 3, b: 5, g: 0, e: 0, q: '', t: '' }, alto: 190 }, [
         ['Tres es menor que cinco.', { t: '3 < 5' }],
-        ['Si a los dos se les suma cuatro, sigue igual.', { a: 7, b: 9, q: '+ 4', t: '7 < 9' }],
-        ['Si los dos se doblan, también.', { a: 6, b: 10, q: '· 2', t: '6 < 10' }],
-        ['Con menos uno quedan al otro lado del cero.', { a: -3, b: -5, g: 1, q: '· (−1)', t: '−3 > −5' }],
+        ['Si a los dos se les suma cuatro, sigue igual.', { a: 7, b: 9, q: '3 y 5, + 4', t: '7 < 9' }],
+        ['Si los dos se doblan, también.', { a: 6, b: 10, q: '3 y 5, · 2', t: '6 < 10' }],
+        ['Con menos uno quedan al otro lado del cero.', { a: -3, b: -5, g: 1, q: '3 y 5, · (−1)', t: '−3 > −5' }],
         ['El más grande pasó a ser el más pequeño.', { e: 1 }],
       ], 'Solo un negativo que multiplica o divide lo voltea.'),
       xpHaz('fichas', 'Resuelve $-3x < 12$ y $2x - 1 \\ge 9$.', { slots: fila('primera', 'segunda'), fichas: ['x > −4', 'x ≥ 5', 'x < −4', 'x ≥ 4', 'x ≤ 5'], meta: ['x > −4', 'x ≥ 5'], alto: 96, pista: 'En la primera se divide entre un negativo.' }, '$x > -4$ y $2x \\ge 10$.')],
@@ -7138,8 +7138,8 @@ const XLAB = (() => {
   const bastaFalta = (v, K) => {
     const rombo = v.d > 0.5;
     let h = K.c(170, 112, 96, 'fa') + K.c(140, 128, 44, 'fg') + K.t(170, 42, rombo ? '4 lados iguales' : 'pares', 'ta') + K.t(140, 112, rombo ? 'cuadrados' : 'de 10', 's tg');
-    h += K.f(v.a, (rombo ? K.r(130, 132, 20, 20, 'fG', 1) : K.c(130, 142, 6, 'fG') + K.t(130, 164, '20', 's')) + VV.flecha(62, 188, 108, 160, 'lo gr', { fluye: true }) + VV.chip(36, 197, 'basta', 'fo'));
-    h += K.f(v.b, K.c(308, 50, 6, 'fk') + K.t(308, 72, '7', 's') + K.t(308, 32, '✗', 'b tf') + VV.chip(290, 197, 'hace falta', 'fc'));
+    h += K.f(v.a, (rombo ? K.r(130, 132, 20, 20, 'fG', 1) : K.c(130, 142, 6, 'fG') + K.t(130, 164, '20', 's')) + VV.flecha(62, 188, 108, 160, 'la gr', { fluye: true }) + VV.chip(36, 197, 'basta', 'fa'));
+    h += K.f(v.b, (rombo ? K.p([[308, 42], [299, 57], [317, 57]], 'fk') : K.c(308, 50, 6, 'fk') + K.t(308, 72, '7', 's')) + K.t(308, 32, '✗', 'b tf') + VV.chip(290, 197, 'hace falta', 'fc'));
     h += K.f(v.c, rombo ? K.p([[216, 82], [227, 96], [216, 110], [205, 96]], 'fF') : K.c(216, 96, 6, 'fF') + K.t(229, 101, '6', 's tf', 'start'));
     return h + K.f(v.e, K.arc(216, 96, 20, 0, 360, 'lf d') + K.t(212, 68, 'contraejemplo', 's tf'));
   };
@@ -7148,7 +7148,7 @@ const XLAB = (() => {
     let g = K.t(90, 22, '500 en 100 casillas', 's tm');
     for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) g += K.r(20 + 14 * i, 36 + 14 * j, 13, 13, i === 0 && j < Math.round(v.n) ? 'fa' : i === 1 && j < Math.round(v.m) ? 'fg' : 'fc', 2);
     let h = K.f(v.g, g) + K.f(lim(v.n / 10), K.t(252, 60, '10 % = 50', 'b ta')) + K.f(lim(v.m / 2), K.t(252, 92, '2 % = 10', 'b tg'));
-    h += K.f(v.s, K.pl([[19, 35], [48, 35], [48, 64], [34, 64], [34, 176], [19, 176], [19, 35]], 'lo gr') + K.t(252, 128, '50 + 10 = 60', 'b to'));
+    h += K.f(v.s, K.pl([[19, 35], [48, 35], [48, 64], [34, 64], [34, 176], [19, 176], [19, 35]], 'la gr') + K.t(252, 128, '50 + 10 = 60', 'b to'));
     return h + K.f(v.o, VV.flecha(252, 150, 252, 136, 'lf', { fluye: true }) + K.t(252, 170, '500 · 0.12 = 60', 'b tf') + K.t(252, 194, 'dos caminos, mismo 60', 's'));
   };
   // Un «todos» que cae con el 9: los primos solo forman una fila; el 9 se arma en cuadrado.
@@ -7171,7 +7171,8 @@ const XLAB = (() => {
     for (const i of [0, 5, 10]) h += K.l(S(i), 145, S(i), 155, 'lm') + K.t(S(i), 172, i, 's tm');
     h += K.f(v.e, K.r(170, 62, 15.3, 16, 'fF', 2)) + K.f(v.p, VV.flecha(X(x), 104, S(s), 139, 'la', { fluye: true }) + VV.punto(X(x), 70, 'fA', 6) + VV.punto(S(s), 150, 'fG', 6) +
       K.t(X(x), 56, Math.round(x * 10) / 10, 'b ta') + K.t(S(s) + (izq ? -11 : 11), 136, Math.round(s * 100) / 100, 'b tg', izq ? 'end' : 'start'));
-    return h + K.t(170, 218, v.q, v.q.includes('contra') ? 'b tf' : '') + K.f(v.e, K.t(170, 240, 'mira decimales, cero y negativos', 's tf'));
+    const dice = v.q.includes('contra') && !(x > 2) ? '' : v.q;   // aún no pasa de 2
+    return h + K.t(170, 218, dice, v.q.includes('contra') ? 'b tf' : '') + K.f(v.e, K.t(170, 240, 'mira decimales, cero y negativos', 's tf'));
   };
   // Pares dibujados por parejas: con letras se juntan en 2(a + b); abajo, grupos de 3 y de 4.
   const siempre = (v, K) => {
@@ -7188,13 +7189,13 @@ const XLAB = (() => {
       for (let i = 0; i < n; i++) s += K.c(100 + 14 * i + 10 * Math.floor(i / 4), y, 5.5, i >= 8 ? 'fF' : 'fg');
       return s + K.r(92, y - 10, 58, 20, 'fn d', 10) + K.r(158, y - 10, 58, 20, 'fn d', 10);
     };
-    return h + K.f(v.w, cuatro(174, 8, '5 + 3') + K.t(296, 180, '✓', 'b to') + cuatro(204, 10, '7 + 3') + K.t(296, 210, '✗', 'b tf') + VV.chip(170, 234, 'a veces', 'ff'));
+    return h + K.f(v.w, K.t(170, 161, 'impar + 3: ¿múltiplo de 4?', 's tf') + cuatro(180, 8, '5 + 3') + K.t(296, 186, '✓', 'b to') + cuatro(208, 10, '7 + 3') + K.t(296, 214, '✗', 'b tf') + VV.chip(170, 235, 'a veces', 'ff'));
   };
   // La información alcanza o no: litros de un tanque de 6 cubos; el color y el precio no cambian nada.
   const tanque = (v, K) => {
     const rojo = v.r > 0.5, caro = v.p > 0.5;
     let h = K.caja([140, 180], 40, 3, 2, 1, rojo ? 'ff' : 'fo') + K.f(v.q, K.t(170, 20, '¿cuántos litros le caben?', 'b ta'));
-    h += VV.chip(282, 50, rojo ? 'color: rojo' : 'color: verde', 'fc') + VV.chip(72, 50, caro ? 'costó 1 800 mil' : 'costó 900 mil', 'fc');
+    h += VV.chip(282, 50, rojo ? 'color: rojo' : 'color: verde', 'fc') + VV.chip(72, 50, caro ? 'costó 1.8 millones' : 'costó 900 mil', 'fc');
     h += K.f(v.r, K.l(232, 50, 332, 50, 'lf')) + K.f(v.p, K.l(14, 50, 130, 50, 'lf'));
     h += K.f(v.m, K.t(200, 180, '3 m', 's ta', 'start') + K.t(94, 183, '2 m', 's ta', 'end') + K.t(252, 117, '1 m', 's ta', 'start') + K.t(170, 212, '6 cubos de 1 m³ = 6 000 L', 'ta'));
     return h + K.f(v.e, K.pl([[71, 148], [140, 180], [244, 132], [244, 92]], 'la gr') + VV.punto(244, 132, 'fA', 4));
@@ -7207,9 +7208,9 @@ const XLAB = (() => {
       for (let i = 0; i < 15; i++) s += K.r(X(i), y, 16, 20, sirve(i + 1) ? tono : 'fc', 3) + K.t(X(i) + 8, y + 14, i + 1, 's');
       return K.f(on, s);
     };
-    const j = v.d > 0.5, nota = j ? 'juntos, sí' : 'no alcanza';
+    const nota = 'no alcanza';   // cada dato, por separado
     let h = K.t(170, 20, '¿cuánto vale n?', 'b');
-    h += fila2(52, 'dato 1: n menor que 8', n => n < 8, 'fa', v.a, nota, j ? 'to' : 'tf') + fila2(104, 'dato 2: n múltiplo de 5', n => n % 5 === 0, 'fg', v.b, nota, j ? 'to' : 'tf');
+    h += fila2(52, 'dato 1: n menor que 8', n => n < 8, 'fa', v.a, nota, 'tf') + fila2(104, 'dato 2: n múltiplo de 5', n => n % 5 === 0, 'fg', v.b, nota, 'tf');
     h += fila2(152, 'los dos a la vez', n => n === 5, 'fo', v.c, '', 'to');
     for (const y of [52, 104, 152]) h += K.f(v.c, K.pl([[X(4) - 2, y - 2], [X(4) + 18, y - 2], [X(4) + 18, y + 22], [X(4) - 2, y + 22], [X(4) - 2, y - 2]], 'lo gr'));
     h += K.f(v.e, K.l(16, 82, 324, 82, 'lf d'));
@@ -7273,7 +7274,7 @@ const XLAB = (() => {
         ['Se escriben con letras: valen por todos.', { l: 1 }],
         ['Es dos veces algo: siempre es par.', { j: 1 }],
         ['Multiplicar por 3 siempre da de 3.', { t: 1 }],
-        ['Cinco más tres es ocho, pero siete más tres es diez.', { w: 1 }],
+        ['Cinco más tres es ocho; siete más tres es diez, que no es múltiplo de 4.', { w: 1 }],
       ], 'Razón general: siempre. Un caso que falla: a veces.'),
       xpHaz('hoja', 'Pon al margen si ocurre siempre o a veces, con n entero.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['a veces', 'siempre'], meta: [1, 0], paras: [['n + n es par'], ['n · n es par']], pista: 'Alguna no va ahí: prueba con 3.' }, '$2n$ siempre es par; $3 \\cdot 3 = 9$ no.')],
     ['Ahora sí, un problema',
@@ -7388,8 +7389,9 @@ const XLAB = (() => {
     let h = K.l(24, 26, 50, 26, 'lo d') + K.t(56, 30, 'promedio 3.5', 's to', 'start'), c = '';
     [3, 4, 3].forEach((n, i) => { c += K.r(30 + 52 * i, 180 - 24 * n, 34, 24 * n, 'fa', 4) + K.t(47 + 52 * i, 171, n, 'b') + K.t(47 + 52 * i, 198, `${i + 1}ª`, 's tm'); });
     const f = v.f;
-    c += K.r(186, 84, 34, 96, 'fn d', 4) + K.t(203, 198, '4ª', 's tm') + (f > 0.02 ? K.r(186, 180 - 96 * f, 34, 96 * f, 'fg', 4) : '') +
-      (f > 0.5 ? K.t(203, 171, Math.round(4 * f), 'b tg') : K.t(203, 120, '?', 'b'));
+    // El hueco no va a escala: no delata la cuarta nota.
+    c += K.r(186, 124 - 40 * f, 34, 56 + 40 * f, 'fn d', 4) + K.t(203, 198, '4ª', 's tm') + (f > 0.02 ? K.r(186, 180 - 96 * f, 34, 96 * f, 'fg', 4) : '') +
+      (f > 0.5 ? K.t(203, 171, Math.round(4 * f), 'b tg') : K.t(203, 157, '?', 'b'));
     h = K.f(v.a, h + c + K.l(22, 96, 232, 96, 'lo d'));
     h += K.f(v.t, K.r(266, 54, 34, 126, 'fn d', 3) + K.t(283, 44, '14 puntos', 's') + K.t(283, 198, 'total', 's tm'));
     h += K.f(v.k, K.r(266, 153, 34, 27, 'fa', 2) + K.r(266, 117, 34, 36, 'fa', 2) + K.r(266, 90, 34, 27, 'fa', 2) + K.t(283, 141, '10', 'b'));
@@ -7863,7 +7865,7 @@ const XLAB = (() => {
         ['Multiplicados dan doce; sumados, siete.', { f: 1, x: 2.5 }],
         ['Un producto es cero si un factor es cero.', { p: 1, x: 3 }],
         ['Por eso hay dos cortes.', { c: 1, x: 4 }],
-        ['Cuidado con el signo: x menos tres da tres.', { s: 1 }],
+        ['Cuidado con el signo: x − 3 es cero cuando x vale 3.', { s: 1, x: 3 }],
       ], 'Producto igual a 0: alguno de los dos es 0.'),
       xpHaz('fichas', 'y = (x − 2)(x + 5). Pon los dos ceros, de menor a mayor.', { slots: fila('menor', 'mayor'), fichas: ['−5', '2', '−2', '5', '0'], meta: ['−5', '2'], alto: 96, pista: 'Mira qué x hace 0 cada paréntesis.' }, '$x + 5 = 0$ da $-5$; $x - 2 = 0$ da 2.')],
     ['Máximo o mínimo',
@@ -8251,7 +8253,7 @@ const XLAB = (() => {
   };
   // Dos puntos: se resta para hallar los lados y se promedia para el medio.
   const restas = (v, K) => {
-    const X = x => 36 + x * 22, Y = y => 220 - y * 18;
+    const X = x => 36 + x * 18, Y = y => 220 - y * 18;   // la misma escala en los dos ejes
     let h = '';
     for (let i = 1; i <= 9; i++) h += K.l(X(i), Y(0), X(i), Y(11), 'ls');
     for (let j = 1; j <= 11; j++) h += K.l(X(0), Y(j), X(9), Y(j), 'ls');
@@ -8444,7 +8446,7 @@ const XLAB = (() => {
     h += K.f(v.h, arco(2, -2, 66, 46) + K.c(Q(-2), 70, 6, 'fa') + VV.flecha(Q(-2) + 8, 70, Q(1) - 8, 70, 'la gr', { fluye: true }) + K.t(Q(-2) - 10, 66, '(−2, 1)', 's tm', 'end') + K.t(Q(1), 119, '(1, 1)', 'b ta'));
     h += VV.punto(Q(v.a), 70, 'fA', 6);
     h += K.t(14, 138, '2: correr, luego reflejar', 's tg', 'start') + recta(178) + K.t(Q(2) - 9, 168, '(2, 1)', 's tm', 'end');
-    h += K.f(v.c, VV.flecha(Q(2) + 8, 170, Q(5) - 8, 170, 'lg gr', { fluye: true }) + K.t(Q(5) + 8, 162, '(5, 1)', 's tm', 'start'));
+    h += K.f(v.c, VV.flecha(Q(2) + 8, 170, Q(5) - 8, 170, 'lg gr', { fluye: true }) + K.t(Q(5), 158, '(5, 1)', 's tm'));
     h += K.f(v.r, arco(5, -5, 166, 40) + K.t(Q(-5) + 6, 222, '(−5, 1)', 'b tg')) + VV.punto(Q(v.b), 170, 'fG', 6);
     return h + K.f(v.f, K.t(214, 222, 'dos lugares distintos', 'tf'));
   };
@@ -8764,7 +8766,7 @@ const XLAB = (() => {
         ['Ana está en el percentil 75.', { p: 1 }],
         ['No es su nota: es su lugar entre los demás.', { l: 1 }],
       ], 'Los de abajo entre el total.'),
-      xpHaz('fichas', 'De 80 personas, 60 están por debajo. Pon el percentil y cuántas no están por debajo.', { slots: fila('percentil', 'no están'), fichas: ['75', '20', '60', '80', '25'], meta: ['75', '20'], alto: 96, pista: 'Divide 60 entre 80.' }, '$60 \\div 80 = 75\\%$ y $80 - 60 = 20$.')],
+      xpHaz('fichas', 'De 80 personas, 56 están por debajo. Pon el percentil y cuántas no están por debajo.', { slots: fila('percentil', 'no están'), fichas: ['70', '24', '56', '80', '30'], meta: ['70', '24'], alto: 96, pista: 'Divide 56 entre 80.' }, '$56 \\div 80 = 70\\%$ y $80 - 56 = 24$.')],
     ['La caja',
       xpMira('dibujo', 'Segunda idea: la caja parte los datos en **cuatro** grupos **iguales**.', { dib: caja, v: { k: 0, t: '' }, alto: 162 }, [
         ['Bigotes en uno y diez; caja de tres a ocho.', {}],

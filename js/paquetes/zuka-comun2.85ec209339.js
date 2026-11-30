@@ -807,6 +807,7 @@ const VIVA = (() => {
   // Una pieza entra: `i` es su turno dentro de lo que apareció a la vez.
   function entra(el, turno) {
     if (FIJAS.test(el.tagName) || !el.animate) return turno;
+    if (/\bdrag\b/.test(el.getAttribute('class') || '')) return turno;   // la ficha que va en el dedo no «nace»
     if (el.tagName === 'g') { for (const h of el.children) turno = entra(h, turno); return turno; }
     const delay = Math.min(turno * 26, 620), cls = el.getAttribute('class') || '';
     const trazo = /^(line|path|polyline)$/.test(el.tagName) && /\bxl\b/.test(cls) && !/\b(d|xv-fluye)\b/.test(cls) && !el.hasAttribute('stroke-dasharray');
@@ -824,7 +825,7 @@ const VIVA = (() => {
   }
 
   function sale(el) {
-    if (FIJAS.test(el.tagName) || !el.animate || quieto()) return el.remove();
+    if (FIJAS.test(el.tagName) || !el.animate || quieto() || /\bdrag\b/.test(el.getAttribute('class') || '')) return el.remove();
     el.setAttribute('data-xv-sale', '');
     el.style.pointerEvents = 'none';
     const a = el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
@@ -1131,7 +1132,7 @@ const VV = (() => {
   };
   // Dos tercios arriba; abajo la misma barra cortada más fino. Las flechas multiplican o dividen.
   const equivale = (v, K) => {
-    const x0 = 24, W = 240, k = Math.max(1, Math.round(v.k)), corta = (y, i, f) => K.f(f, K.l(x0 + W * i, y, x0 + W * i, y + 28, ''));
+    const x0 = 24, W = 240, k = v.k > 3 ? 4 : v.k > 1.5 ? 2 : 1, corta = (y, i, f) => K.f(f, K.l(x0 + W * i, y, x0 + W * i, y + 28, ''));
     let h = K.r(x0, 28, W, 28, 'fc', 3) + K.r(x0, 28, W * 2 / 3 * clip(v.a), 28, 'fa', 3) + corta(28, 1 / 3, 1) + corta(28, 2 / 3, 1) + K.t(300, 49, '2/3', 'b ta');
     let b = K.r(x0, 70, W, 28, 'fc', 3) + K.r(x0, 70, W * 2 / 3, 28, 'fg', 3);
     for (let i = 1; i < 12; i++) b += corta(70, i / 12, i % 4 === 0 ? 1 : i % 2 === 0 ? clip(v.k - 1) : clip((v.k - 2) / 2));
@@ -1215,7 +1216,7 @@ const VV = (() => {
     const MARCA = [[230, 74], [248, 36], [180, 108], [150, 128]];
     R.forEach((fila, k) => {
       const y = 36 + k * 40;
-      if (k < 4) h += K.f(paso === k ? clip(1 - 2 * Math.abs(p - k)) : 0, K.r(MARCA[k][0], y - 20, MARCA[k][1], 28, 'fa', 7));
+      if (k < 4) h += K.f(paso === k + 1 ? clip(1 - 2 * Math.abs(p - k - 1)) : 0, K.r(MARCA[k][0], y - 20, MARCA[k][1], 28, 'fa', 7));   // lo que se resuelve en este momento
       h += K.f(k ? clip(p - k + 1) : 1, fila.map(([t, x]) => K.t(x, y, t, k === 4 ? 'B to' : paso > k ? 'b tm' : 'b')).join(''));
     });
     return h;
@@ -1223,7 +1224,7 @@ const VV = (() => {
   // El número escondido como una caja: el doble, más 6, da 30; para hallarlo se quita y se reparte.
   const escondido = (v, K) => {
     const hallado = v.d > 0.5, rot = hallado ? '12' : 'x', W = mez(280, 224, v.d);
-    let h = K.f(v.t, K.r(30, 18, W, 30, 'fo', 6) + K.t(30 + W / 2, 38, hallado ? '30 − 6 = 24' : 'en total: 30', 'b to'));
+    let h = K.f(v.t, K.r(30, 18, W, 30, 'fa', 6) + K.t(30 + W / 2, 38, hallado ? '30 − 6 = 24' : 'en total: 30', 'b ta'));
     h += K.f(v.a, K.r(31, 64, 110, 36, 'fa', 6) + K.t(86, 88, rot, 'b ta')) + K.f(v.b, K.r(143, 64, 110, 36, 'fa', 6) + K.t(198, 88, rot, 'b ta'));
     h += K.f(v.c * (1 - 0.35 * clip(v.d)), K.r(255, mez(64, 108, v.d), 54, 36, 'fg', 6) + K.t(282, mez(88, 132, v.d), '+ 6', 'b tg'));
     h += K.f(v.d, K.t(142, 128, '24 ÷ 2 = 12', 'b ta'));
@@ -2111,10 +2112,10 @@ const VV = (() => {
       const pub = c < 10 && c < v.p * 10, met = c < 10 && f < v.m * 3;
       h += K.c(44 + 13 * c + (c > 9 ? 8 : 0), 20 + 13 * f, 4.5, met ? 'fG' : pub ? 'fA' : 'fc');
     }
-    h += K.f(v.p, K.l(171, 12, 171, 144, 'lm d') + K.t(104, 166, 'público: 100', 'ta')) + K.f(v.m, K.t(240, 166, 'metro: 30', 'tg'));
-    h += K.f(v.t, `<rect class="xl lg d gr" x="34" y="10" width="274" height="137" rx="10"/>`) + K.f(v.t * (1 - 2 * v.at), K.t(170, 194, '30 de 200 = 15 %', 'b tg'));
-    h += K.f(2 * v.at - 1, K.t(170, 194, '0.5 · 0.3 = 0.15', 'b tg'));
-    return K.f(v.g, h) + K.f(v.x, K.t(170, 218, '50 % + 30 % no sirve', 'tf') + K.l(94, 213, 246, 213, 'lf'));
+    h += K.f(v.p, K.l(171, 12, 171, 144, 'lm d') + K.t(104, 166, 'público: 100', 'ta')) + K.f(v.m, K.t(104, 186, 'metro: 30', 'tg'));
+    h += K.f(v.t, `<rect class="xl lg d gr" x="34" y="10" width="274" height="137" rx="10"/>`) + K.f(v.t * (1 - 2 * v.at), K.t(170, 208, '30 de 200 = 15 %', 'b tg'));
+    h += K.f(2 * v.at - 1, K.t(170, 208, '0.5 · 0.3 = 0.15', 'b tg'));
+    return K.f(v.g, h) + K.f(v.x, K.t(170, 230, '50 % + 30 % no sirve', 'tf') + K.l(104, 226, 188, 226, 'lf'));
   };
   // Panes en fila: con lo que vale uno sale cualquier cantidad.
   const panes = (v, K) => {
@@ -2231,7 +2232,7 @@ const VV = (() => {
     ],
     despues: [
       ['Más difícil: el porcentaje de un porcentaje',
-        xpMira('dibujo', 'Cuando un porcentaje se saca de **otro grupo**, ya no es del total: los porcentajes se **multiplican**.', { dib: metro30, v: { g: 0, p: 0, m: 0, t: 0, at: 0, x: 0 }, alto: 226 }, [
+        xpMira('dibujo', 'Cuando un porcentaje se saca de **otro grupo**, ya no es del total: los porcentajes se **multiplican**.', { dib: metro30, v: { g: 0, p: 0, m: 0, t: 0, at: 0, x: 0 }, alto: 238 }, [
           ['De 200 personas, el 50 % usa transporte público, y de esas, el 30 % va en metro.', { g: 1 }],
           ['El primer porcentaje es de todos: el 50 % de 200 son 100.', { p: 1 }],
           ['El segundo es de esos 100, no de los 200: el 30 % de 100 son 30.', { m: 1 }],

@@ -17,18 +17,18 @@
   const mez = (a, b, t) => a + (b - a) * clip(t);
   // Buses y trenes: con «y» cada bus se une con cada tren; con «o» se escoge uno solo entre todos.
   const eleccion = (v, K) => {
-    const YB = i => 48 + 34 * i, YT = j => 32 + 31 * j;
+    const YB = i => 48 + 34 * i, YT = j => 30 + 27 * j;
     let h = '', l = '';
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 5; j++) l += K.f(clip(v.y * 20 - (i * 5 + j)), K.l(80, YB(i) + 11, 260, YT(j) + 11, 'lm'));
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 6; j++) l += K.f(clip(v.y * 24 - (i * 6 + j)), K.l(80, YB(i) + 11, 260, YT(j) + 11, 'lm'));
     h += K.f(clip(v.y * 2), l);
     let m = K.t(55, 20, 'buses', 'ta') + K.t(285, 20, 'trenes', 'tg');
     for (let i = 0; i < 4; i++) m += K.r(30, YB(i), 50, 22, 'fa', 6) + K.t(55, YB(i) + 16, `B${i + 1}`, 's') + K.c(40, YB(i) + 23, 3, 'fk') + K.c(70, YB(i) + 23, 3, 'fk');
-    for (let j = 0; j < 5; j++) m += K.r(260, YT(j), 50, 22, 'fg', 6) + K.t(285, YT(j) + 16, `T${j + 1}`, 's');
+    for (let j = 0; j < 6; j++) m += K.r(260, YT(j), 50, 22, 'fg', 6) + K.t(285, YT(j) + 16, `T${j + 1}`, 's');
     h += K.f(v.a, m);
-    h += K.f(2 * v.y - 1, K.r(122, 76, 96, 32, 'fc', 10) + K.t(170, 98, '20 viajes', 'b ta'));
-    h += K.f(v.o, `<rect class="xl lg d gr" x="20" y="28" width="70" height="154" rx="12"/><rect class="xl lg d gr" x="250" y="26" width="70" height="157" rx="12"/>` + K.t(170, 86, '9 opciones', 'b tg') + K.t(170, 110, 'eliges una', 's tm') +
+    h += K.f(2 * v.y - 1, K.r(122, 76, 96, 32, 'fc', 10) + K.t(170, 98, '24 viajes', 'b ta'));
+    h += K.f(v.o, `<rect class="xl lg d gr" x="20" y="28" width="70" height="154" rx="12"/><rect class="xl lg d gr" x="250" y="24" width="70" height="170" rx="12"/>` + K.t(170, 86, '10 opciones', 'b tg') + K.t(170, 110, 'eliges una', 's tm') +
       VV.flecha(150, 124, 92, YB(1) + 11, 'lg gr', { fluye: true }) + VV.punto(82, YB(1) + 11, 'fG', 5));
-    h += K.f(v.q, VV.chip(88, 204, 'y: 4 · 5 = 20', 'fa') + VV.chip(252, 204, 'o: 4 + 5 = 9', 'fg'));
+    h += K.f(v.q, VV.chip(88, 209, 'y: 4 · 6 = 24', 'fa') + VV.chip(252, 209, 'o: 4 + 6 = 10', 'fg'));
     return h + K.f(v.r, K.t(170, 236, '«y» multiplica · «o» suma', 'b'));
   };
   // Cuatro situaciones en las que dos cosas cambian de lugar: ¿resulta otra cosa o la misma?
@@ -135,7 +135,7 @@
     h += K.f(v.e, K.r(96, 34, 80, 38, 'fG', 3) + K.t(170, 214, 'aquí aciertan los dos: se contaría doble', 's tg'));
     let l = K.l(176, 34, 176, 186, '');
     for (let k = 1; k < 4; k++) l += K.l(96, 34 + 38 * k, 256, 34 + 38 * k, k === 1 ? '' : 'lm');
-    return h + K.f(v.a, l + K.t(136, 24, 'A acierta', 's') + K.t(216, 24, 'A falla', 's') + K.t(88, 57, 'B acierta', 's', 'end') + K.t(88, 133, 'B falla', 's', 'end'));
+    return h + K.f(v.i, l) + K.f(v.a, K.t(136, 24, 'A acierta', 's') + K.t(216, 24, 'A falla', 's') + K.t(88, 57, 'B acierta', 's', 'end') + K.t(88, 133, 'B falla', 's', 'end'));
   };
 
   xpLec('icf-ma-azar-1', [
@@ -150,9 +150,9 @@
       xpHaz('dibujo', 'Hay 3 sopas. Mueve los jugos hasta que haya **15** almuerzos de sopa y jugo.', { dib: (v, K) => arbol({ a: 3, b: v.b, f: 1 }, K), v: { b: 2 }, metas: { b: 5 }, alto: 260, manijas: [{ k: 'b', min: 1, max: 7, paso: 1, et: 'jugos' }], lee: v => `$3 \\cdot ${v.b} = ${3 * v.b}$`, dice: () => 'Cada sopa va con cada jugo.' }, '$3 \\cdot 5 = 15$.')],
     ['O suma',
       xpMira('dibujo', 'Segunda idea: si escoges **una sola** cosa, los casos se suman.', { dib: eleccion, v: { a: 0, y: 0, o: 0, q: 0, r: 0 }, alto: 244 }, [
-        ['Hay 4 buses y 5 trenes.', { a: 1 }],
-        ['Ir en bus y volver en tren: dos decisiones.', { y: 1 }, '$4 \\cdot 5 = 20$'],
-        ['Ir en bus o en tren: una sola decisión.', { y: 0, o: 1 }, '$4 + 5 = 9$'],
+        ['Hay 4 buses y 6 trenes.', { a: 1 }],
+        ['Ir en bus y volver en tren: dos decisiones.', { y: 1 }, '$4 \\cdot 6 = 24$'],
+        ['Ir en bus o en tren: una sola decisión.', { y: 0, o: 1 }, '$4 + 6 = 10$'],
         ['Pregúntate si al final tienes una cosa o dos.', { q: 1 }],
         ['Y multiplica; o, escogiendo una sola, suma.', { r: 1 }],
       ], 'Dos decisiones se multiplican; una sola elección entre grupos se suma.'),

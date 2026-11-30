@@ -109,7 +109,7 @@
         xpMira('dibujo', 'Con masas iguales, el equilibrio queda en el punto medio. ¿Y si una cantidad es **mayor**? Se mezcla 1 kg de agua a 70 °C con 3 kg a 10 °C, sin perder calor.', { dib: palanca, v: { a: 0, k: 0, f: 40, d: 0 }, alto: 206 }, [
           ['Si fueran iguales, quedaría en el punto medio: 40 °C.', { a: 1 }],
           ['Pero hay el triple de agua fría: tira más hacia 10.', { k: 1 }],
-          ['Cada kilo cuenta en el promedio.', { f: 31 }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
+          ['Cada kilo cuenta en el promedio.', { f: 25 }, '$(1 \\cdot 70 + 3 \\cdot 10) \\div 4 = 25$'],
           ['Queda en 25 °C, más cerca de la temperatura de la mayor cantidad.', { f: 25 }],
           ['El kilo caliente bajó 45 grados; cada kilo frío subió 15.', { d: 1 }, '$1 \\cdot 45 = 3 \\cdot 15$'],
         ], 'Al mezclar la misma sustancia, el equilibrio queda más cerca de la temperatura de la mayor masa.'),

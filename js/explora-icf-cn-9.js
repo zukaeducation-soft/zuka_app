@@ -69,11 +69,11 @@
   };
   // La receta 2Al + 3Cl₂ → 2AlCl₃ en paquetes de un mol: p, q y r cuántos hay de cada uno.
   const paqMol = (v, K) => {
-    const col = (x, n, tono) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x - 32 + (i % 2) * 34, 52 + Math.floor(i / 2) * 30, 30, 24, tono, 6)).join('') +
+    const col = (x, n, tono) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x - 34 + (i % 3) * 23, 52 + Math.floor(i / 3) * 29, 20, 23, tono, 6)).join('') +
       (n > 0.5 ? K.t(x, 160, `${Math.round(n)} mol`, 'b') : '');
     let h = VV.chip(62, 24, '2Al', 'fa') + K.t(116, 29, '+') + VV.chip(170, 24, '3Cl₂', 'fg') + K.t(224, 29, '→') + VV.chip(278, 24, '2AlCl₃', 'ff');
     h += col(62, v.p, 'fa') + col(170, v.q, 'fg') + col(278, v.r, 'ff') + K.f(clip(v.p / 2), K.t(116, 96, '+', 'b') + K.ar(210, 90, 240, 90, 'lm'));
-    h += K.f(v.k, K.t(116, 186, 'receta × 2', 'tg'));
+    h += K.f(v.k, K.t(116, 186, 'receta × 3', 'tg'));
     return h + K.f(v.x, VV.chip(92, 214, '2 g y 3 g', 'fc', 'tm') + K.l(50, 214, 134, 214, 'lf gr') + VV.chip(246, 214, 'son moles', 'fo'));
   };
   // Escalera de pH: 1, 10 y 100 partes de H⁺ en el mismo volumen.
@@ -151,8 +151,8 @@
       xpMira('dibujo', 'Segunda idea: los coeficientes son la **receta**, en moles.', { dib: paqMol, v: { p: 0, q: 0, r: 0, k: 0, x: 0 }, alto: 232 }, [
         ['Esta es la ecuación balanceada.', {}],
         ['Se lee como una receta.', { p: 2, q: 3 }],
-        ['Con el doble, todo se duplica.', { p: 4, q: 6, k: 1 }],
-        ['También lo que sale.', { r: 4 }],
+        ['Con el triple, todo se triplica.', { p: 6, q: 9, k: 1 }],
+        ['También lo que sale.', { r: 6 }],
         ['No se lee en gramos: son moles.', { x: 1 }],
       ], 'Cuántas veces se hace la receta.'),
       xpHaz('fichas', 'En 4Fe + 3O₂ → 2Fe₂O₃, con 8 moles de Fe, pon los de O₂ y los de Fe₂O₃.', { slots: fila('O₂', 'Fe₂O₃'), fichas: ['6', '4', '3', '2', '8'], meta: ['6', '4'], alto: 96, pista: '8 es el doble de 4.' }, 'Receta doble: 6 y 4.')],

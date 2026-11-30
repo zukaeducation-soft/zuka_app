@@ -103,7 +103,7 @@
         ['Multiplicados dan doce; sumados, siete.', { f: 1, x: 2.5 }],
         ['Un producto es cero si un factor es cero.', { p: 1, x: 3 }],
         ['Por eso hay dos cortes.', { c: 1, x: 4 }],
-        ['Cuidado con el signo: x menos tres da tres.', { s: 1 }],
+        ['Cuidado con el signo: x − 3 es cero cuando x vale 3.', { s: 1, x: 3 }],
       ], 'Producto igual a 0: alguno de los dos es 0.'),
       xpHaz('fichas', 'y = (x − 2)(x + 5). Pon los dos ceros, de menor a mayor.', { slots: fila('menor', 'mayor'), fichas: ['−5', '2', '−2', '5', '0'], meta: ['−5', '2'], alto: 96, pista: 'Mira qué x hace 0 cada paréntesis.' }, '$x + 5 = 0$ da $-5$; $x - 2 = 0$ da 2.')],
     ['Máximo o mínimo',

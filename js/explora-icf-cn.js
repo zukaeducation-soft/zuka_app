@@ -18,7 +18,7 @@
       return s;
     };
     let h = [0, 1, 2].map(i => mata(54 + i * 76, 8 + [22, 42, 62][i] * v.b, i + 1, v.a)).join('');
-    h += K.f(v.e, mata(290, 8 + 32 * v.b, 0, 0) + K.t(290, 30, 'lo de', 's tf') + K.t(290, 46, 'siempre', 's tf') + K.t(290, 210, 'control', 's tf'));
+    h += K.f(v.e, mata(290, 8 + 42 * v.b, 2, v.e) + K.t(290, 66, 'lo de', 's tf') + K.t(290, 82, 'siempre', 's tf') + K.t(290, 210, 'control', 's tf'));
     h += K.f(v.c, `<g class="xv-late">${K.c(16, 22, 10, 'fG')}</g>`);
     [0, 1, 2].forEach(i => {
       const t = 162 - (8 + [22, 42, 62][i] * v.b);
