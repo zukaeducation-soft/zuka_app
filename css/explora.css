@@ -13,15 +13,15 @@
 .xp-segs b { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--c-ink); transition: width .45s cubic-bezier(.2,.8,.2,1); }
 .xp-segs i.now { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c-ink) 45%, transparent); }
 .xp-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.xp-cap { font: 600 12px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.xp-cap { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--mute); }
 .xp-ideas { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
-  font-size: 13px; font-weight: 700; color: var(--c-ink); }
+  font-size: 13px; font-weight: 600; color: var(--c-ink); }
 .xp-ideas svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
 
 .xp-step { flex: 1; min-height: 0; overflow: hidden auto; padding: 14px 20px 8px; display: flex; flex-direction: column; gap: 12px; touch-action: pan-y; }
 .xp-step > * { flex-shrink: 0; }
 .xp-text { font-size: 17px; line-height: 1.45; text-wrap: pretty; }
-.xp-text b { color: var(--c-ink); font-weight: 700; }
+.xp-text b { color: var(--c-ink); font-weight: 600; }
 .xp-stage { margin: auto 0; min-height: 150px; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; justify-items: center; gap: 16px; }
 .xp-read { min-height: 34px; text-align: center; font-size: 19px; }
 .xp-nota { min-height: 40px; text-align: center; font-size: 14px; line-height: 1.4; color: var(--mute); text-wrap: balance; }
@@ -31,7 +31,7 @@
   border-radius: 12px; background: color-mix(in srgb, var(--ok) 9%, var(--card)); opacity: 0; transform: translateY(10px); visibility: hidden;
   transition: opacity .3s, transform .4s cubic-bezier(.2,.8,.2,1), visibility .3s; }
 .xp-idea.show { opacity: 1; transform: none; visibility: visible; }
-.xp-idea > span { font: 700 11px/1 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--ok); }
+.xp-idea > span { font: 600 13px/1 var(--font); letter-spacing: 0; color: var(--ok); }
 .xp-idea p { font-size: 15px; line-height: 1.4; }
 
 .xp-foot { display: flex; gap: 10px; padding: 10px 20px max(14px, env(safe-area-inset-bottom)); }
@@ -175,7 +175,7 @@
 .xp-zone.pos { stroke: var(--c-ink); }
 .xp-zone.neg { stroke: var(--fire); }
 @keyframes xp-draw { to { stroke-dashoffset: 0; } }
-.xp-zlab { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; animation: xp-fade .6s .4s backwards; }
+.xp-zlab { font-size: 12.5px; font-weight: 600; letter-spacing: 0; animation: xp-fade .6s .4s backwards; }
 .xp-zlab.pos { fill: var(--c-ink); }
 .xp-zlab.neg { fill: color-mix(in srgb, var(--fire) 60%, var(--ink)); }
 @keyframes xp-fade { from { opacity: 0; transform: translateY(6px); } }
@@ -247,11 +247,11 @@
 .lesson.xp-lesson .ex-head, .lesson.xp-lesson .practice .ex-head { padding-left: 0; margin-bottom: 12px; }
 .lesson.xp-lesson .ex-head::before { display: none; }
 .lesson.xp-lesson .ex-q, .lesson.xp-lesson .practice .ex-q { margin: 2px 0 0; font: 400 17px/1.45 var(--font); letter-spacing: 0; text-wrap: pretty; }
-.lesson.xp-lesson .ex-q b { color: var(--c-ink); font-weight: 700; }
+.lesson.xp-lesson .ex-q b { color: var(--c-ink); font-weight: 600; }
 /* Pista y «Cómo se juega»: píldoras como las de la explicación; la pista abierta es una tarjeta como la de la idea */
 .lesson.xp-lesson .ex-hint { margin: 0 0 14px; }
 .lesson.xp-lesson .ex-tools { gap: 6px; }
-.lesson.xp-lesson .hint-btn { min-height: 32px; padding: 0 12px 0 9px; background: transparent; font-size: 13px; font-weight: 700; }
+.lesson.xp-lesson .hint-btn { min-height: 32px; padding: 0 12px 0 9px; background: transparent; font-size: 13px; font-weight: 600; }
 .lesson.xp-lesson .hint-btn svg { width: 16px; height: 16px; }
 .lesson.xp-lesson .hint-text { border-radius: 12px; font-size: 15px; background: color-mix(in srgb, var(--gold) 9%, var(--card));
   border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line)); }
@@ -273,7 +273,7 @@
 .lesson.xp-lesson .feedback.ok h4 { color: color-mix(in srgb, var(--ok) 72%, var(--ink)); }
 .lesson.xp-lesson .feedback.bad h4 { color: color-mix(in srgb, var(--bad) 80%, var(--ink)); }
 .lesson.xp-lesson .fb-icon { width: 26px; height: 26px; }
-.lesson.xp-lesson .fb-label { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); opacity: 1; }
+.lesson.xp-lesson .fb-label { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--mute); opacity: 1; }
 .lesson.xp-lesson .fb-exp { font-size: 15px; line-height: 1.45; opacity: 1; }
 .lesson.xp-lesson .feedback.show .fb-in { animation: xp-rise .42s cubic-bezier(.2,.8,.2,1); }
 @media (prefers-reduced-motion: reduce) {
@@ -537,7 +537,7 @@
 .xg-pistas { display: grid; gap: 5px; width: 100%; max-width: 440px; margin-top: 4px; }
 .xg-pistas:empty, .xg .xp-stage > div:empty { display: none; }
 .xg-pista { display: flex; align-items: center; gap: 9px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); font-size: 14px; line-height: 1.25; }
-.xg-pista i { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; border: 1.4px solid var(--mute); font: 700 12px/1 var(--display); font-style: normal; }
+.xg-pista i { flex: none; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; border: 1.4px solid var(--mute); font: 600 12px/1 var(--display); font-style: normal; }
 .xg-pista.bien { border-color: var(--ok); }
 .xg-pista.bien i { border-color: var(--ok); background: var(--ok); color: var(--bg); }
 .xg-pista.bien i::before { content: '✓'; }

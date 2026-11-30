@@ -72,6 +72,8 @@ function continueCardHTML(c, cur, ls) {
 
 // Saludo según la hora. Pura.
 const hmSaludo = h => (h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches');
+// Título del Inicio: el día de hoy («Domingo 30 de noviembre»). Pura.
+const hmFecha = d => { const t = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return t[0].toUpperCase() + t.slice(1); };
 // Filtros del Inicio: para qué sirve cada curso. Pura.
 const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
 const hmPasa = (c, f) => { const x = HM_FILTROS.find(y => y[0] === f); return !x || !x[2] || x[2].includes(c.id); };
@@ -94,7 +96,7 @@ function renderHome() {
       </button>`;
   };
   view.innerHTML = `<div class="home"><div class="hm">
-    <section class="hm-hero"><div class="hm-hola"><header class="home-head"><p>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</p><h1>¿Qué aprendemos hoy?</h1></header>
+    <section class="hm-hero"><div class="hm-hola"><header class="home-head"><p>${hmSaludo(now.getHours())}${name ? `, ${esc(name)}` : ''}</p><h1>${hmFecha(now)}</h1></header>
         <p class="hm-meta">${goalP >= 1 ? '<b>¡Meta cumplida!</b> Todo lo que sigue es ganancia.' : hoy ? `Te faltan <b>${S.goal - hoy} XP</b> para tu meta de hoy.` : `Tu meta de hoy: <b>${S.goal} XP</b>, más o menos ${Math.ceil(S.goal / 10)} lecciones.`}</p>
         <ol class="hm-sem" aria-label="Tu semana">${sem.map(x => `<li class="${x.lit ? 'lit' : ''}${x.today ? ' today' : ''}"${x.today ? ' aria-current="date"' : ''}><small>${x.l}</small><span>${x.lit ? ICON.flame : ''}</span><span class="hm-sr">${x.lit ? 'con actividad' : 'sin actividad'}</span></li>`).join('')}</ol>
         <button class="hm-racha" type="button" data-dk="streak">${ICON.flame}<span>${racha ? `<b>${racha} ${racha === 1 ? 'día' : 'días'}</b> de racha` : 'Empieza tu racha hoy'}</span>${ICON.right}</button></div>

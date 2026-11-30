@@ -61,7 +61,7 @@
 
 /* datos personales */
 .datos { gap: 12px; }
-.datos-paso { font-size: 13px; font-weight: 700; color: var(--mute); }
+.datos-paso { font-size: 13px; font-weight: 600; color: var(--mute); }
 .datos > .mini-bar { --c: var(--brand); display: block; margin: 0 0 4px; }
 .datos .form-links { justify-content: space-between; }
 
@@ -70,7 +70,7 @@
 .compra-op { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 64px; padding: 12px 16px; text-align: left; color: var(--ink); border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
 .compra-op b { display: block; font-size: 17px; }
 .compra-op small { color: var(--mute); font-size: 13.5px; }
-.compra-op strong { font-size: 16px; font-weight: 700; text-align: right; }
+.compra-op strong { font-size: 16px; font-weight: 600; text-align: right; }
 .compra-op[aria-checked="true"] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, var(--card)); box-shadow: inset 0 0 0 1px var(--brand); }
 .compra-op:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .compra-info { white-space: pre-line; }
@@ -84,7 +84,7 @@
 .plan-cursos .warn { color: var(--fire-ink); }
 
 /* horas de asesoría */
-.tu-ok { color: var(--ok-ink) !important; font-weight: 700; }
+.tu-ok { color: var(--ok-ink) !important; font-weight: 600; }
 
 /* aviso dentro del curso */
 .acc-aviso { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; margin-top: 14px; padding: 14px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--line)); background: color-mix(in srgb, var(--gold) 9%, var(--card)); }
