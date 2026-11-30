@@ -61,7 +61,7 @@ test('cada mundo tiene su color (vecinos distintos) y sus niveles son platos', (
   assert.ok(tintas.length >= 8 && new Set(tintas).size === tintas.length);
   assert.match(app, /role="listitem" style="--x:[^"]*;--c:\$\{mundoColor\(c, ui\)\}"/, 'la tarjeta del mapa');
   assert.match(app, /class="learn cv-world" style="--c:\$\{mundoColor\(c, ui\)\}"/, 'la pantalla del mundo');
-  assert.equal((app.match(/\$\{plato\(/g) || []).length, 4, 'nivel, jefe, evaluación y hoja de inicio');
+  assert.equal((app.match(/\$\{plato\(/g) || []).length, 5, 'nivel, jefe, evaluación, hoja de inicio y resultados');
   assert.match(read('js/viaje.js'), /mundoColor\(c, c\.units\.indexOf\(u\)\)/, 'el planeta del viaje');
   assert.match(read('css/styles.css'), /@keyframes plFlota/);
 });
@@ -78,4 +78,13 @@ test('la hoja de inicio de una lección: lámina y plato del mundo, qué se va a
   assert.match(app, /<span class="node ls-plato \$\{st\}" aria-hidden="true">\$\{plato\(cara\)\}<\/span>/);
   assert.match(app, /Primero entiendes[\s\S]*Luego practicas[\s\S]*Cerca de \$\{mins\} min/);
   assert.match(read('css/styles.css'), /\.ls-banda \{ position: relative; aspect-ratio: 5 \/ 2;/);
+});
+
+test('resultados de una lección: color del mundo, lo ganado y el avance del mundo en platos', () => {
+  const app = read('js/app.js');
+  assert.match(app, /acc = exN \? Math\.round\(\(100 \* exN\) \/ \(exN \+ mistakes\)\) : 100/, 'sin ejercicios no sale NaN %');
+  assert.match(app, /class="done-screen fin" style="--c:\$\{u \? mundoColor\(c, ui\) : 'var\(--brand\)'\}"/);
+  assert.match(app, /class="node fin-plato \$\{st\}"/);
+  assert.match(app, /\[data-siguiente\][\s\S]{0,80}openLessonSheet\(c, next\)/, 'ver la siguiente abre su hoja');
+  assert.match(read('css/styles.css'), /\.fin-plato\.nueva \{ animation: finCae/);
 });

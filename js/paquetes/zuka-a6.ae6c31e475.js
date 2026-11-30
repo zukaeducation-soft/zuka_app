@@ -7201,21 +7201,38 @@ function startLesson(c, l) {
     S.done[l.id] = true; addXP(xp);
     cuentaProgreso(l.id, { completada: true });   // avance en la nube (js/cuenta.js)
     const newStreak = markStreak();
-    const exN = l.ex.length, acc = Math.round((100 * exN) / (exN + mistakes));
+    const exN = l.ex.length, acc = exN ? Math.round((100 * exN) / (exN + mistakes)) : 100;
     const secs = Math.round((Date.now() - t0) / 1000);
     bar.style.setProperty('--p', 100);
     body.className = 'lesson-body';
-    body.innerHTML = `<div class="done-screen"><canvas class="confetti"></canvas>
+    // Resultados (rediseño del 2026-11-30): en el color del mundo, con lo ganado y el avance del mundo en platos; el que se
+    // acaba de ganar entra con un salto. «Ver la siguiente» abre la hoja de la lección que sigue.
+    const ui = c.units.findIndex(u => u.lessons.some(x => x.id === l.id)), u = c.units[ui];
+    const w = (u && WORLDS[u.world]) || {}, li = u ? u.lessons.findIndex(x => x.id === l.id) : -1;
+    const hechas = u ? u.lessons.filter(isDone).length : 0, next = u?.lessons.slice(li + 1).find(x => !isDone(x)) || null;
+    const platos = u ? u.lessons.map((x, k) => {
+      const st = x.id === l.id ? 'done nueva' : isDone(x) ? 'done' : 'open';
+      return `<span class="node fin-plato ${st}" title="${esc(x.title)}">${plato(isDone(x) ? ICON.check : `<b>${k + 1}</b>`)}</span>`;
+    }).join('') : '';
+    body.innerHTML = `<div class="done-screen fin" style="--c:${u ? mundoColor(c, ui) : 'var(--brand)'}"><canvas class="confetti"></canvas>
       ${mascotSVG('cheer', 'm-win')}
+      ${u ? `<p class="fin-eyebrow">Nivel ${worldNo(c, ui)}-${li + 1} · ${esc(w.name || u.title)}</p>` : ''}
       <h2>${perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2>
       <p class="muted">${esc(l.title)}</p>
-      <div class="done-stats">
-        <div class="ds xp"><small>XP</small><b>${ICON.bolt}+${xp}</b></div>
-        <div class="ds acc"><small>Precisión</small><b>${acc}%</b></div>
-        <div class="ds time"><small>Tiempo</small><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b></div>
+      <div class="fin-stats">
+        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP${perfect ? ' · con bono' : ''}</small></div>
+        <div class="fs acc"><i>${ICON.target}</i><b>${acc}%</b><small>${perfect ? 'Sin errores' : `${mistakes} ${mistakes === 1 ? 'error' : 'errores'}`}</small></div>
+        <div class="fs time"><i>${ICON.clock}</i><b>${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}</b><small>Tiempo</small></div>
       </div>
+      ${u ? `<section class="fin-mundo" aria-label="Avance del mundo">
+        <p><b>${esc(w.name || u.title)}</b><span>${hechas} de ${u.lessons.length}</span></p>
+        <div class="fin-platos" aria-hidden="true">${platos}</div>
+        ${next ? `<button class="btn ghost sm" type="button" data-siguiente>Ver la siguiente: ${esc(next.title)}</button>`
+          : hechas === u.lessons.length ? `<small class="fin-listo">${ICON.star} Terminaste las lecciones de este mundo${u.exam ? ': ya puedes hacer su evaluación' : ''}</small>` : ''}
+      </section>` : ''}
       ${newStreak ? `<p class="streak-up">${ICON.flame} ¡Racha de ${S.streak} ${S.streak === 1 ? 'día' : 'días'}!</p>` : ''}
     </div>`;
+    $('[data-siguiente]', body)?.addEventListener('click', () => { close(); openLessonSheet(c, next); });
     btn.textContent = 'Continuar'; btn.disabled = false; btn.onclick = close;
     Sfx.win();
     requestAnimationFrame(() => confetti($('.confetti', body)));

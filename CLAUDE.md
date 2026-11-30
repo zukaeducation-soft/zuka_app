@@ -94,7 +94,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `.pl-cara` cara con pozo; estados por las variables `--pl`, `--pl-pozo`, `--pl-tinta`; el actual flota con `plFlota`). En
   computador toda la tarjeta del nivel abre la lección (clic en `.node-wrap`). La **hoja de inicio de una lección** (`openLessonSheet`) va en el color del mundo:
   lámina del mundo, el plato del nivel junto al título, «Primero entiendes / Luego practicas / Cerca de N min» (`lessonPlan`) y
-  «Después: …»; el jefe también toma el color del mundo.
+  «Después: …»; el jefe también toma el color del mundo. Los **resultados al terminar la lección** (`finish`, `.done-screen.fin`) van
+  en el color del mundo: el personaje, «Nivel N-M · mundo», XP, precisión con los errores y tiempo (`.fs`), y el avance del mundo en
+  platos pequeños (`.fin-plato`; el recién ganado cae con `finCae`) con «Ver la siguiente», que abre su hoja.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

@@ -932,6 +932,36 @@ body.in-lesson .lesson-foot { padding-bottom: max(16px, calc(env(safe-area-inset
 :root[data-theme="light"] .ds b { color: var(--ink); }
 .ds.acc { border-color: var(--ok); } .ds.acc small { background: var(--ok); } .ds.acc b { color: var(--ok-ink); }
 .ds.time { border-color: #22d3ee; } .ds.time small { background: #22d3ee; } .ds.time b { color: #22d3ee; }
+/* Resultados de una lección: en el color del mundo; lo ganado en fichas y el avance del mundo en platos pequeños. */
+.done-screen.fin { justify-content: flex-start; padding-top: 4px; gap: 6px; }
+.fin .m-win { width: 104px; height: auto; }
+.fin-eyebrow { font-size: 13px; font-weight: 600; color: var(--c-ink); }
+.fin h2 { font-family: var(--display); font-size: 27px; line-height: 1.15; }
+.fin-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; margin-top: 14px; }
+.fs { --k: var(--brand); display: grid; justify-items: center; gap: 4px; padding: 14px 6px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); animation: pop .4s cubic-bezier(.2,.8,.2,1) backwards; }
+.fs:nth-child(2) { animation-delay: .08s; } .fs:nth-child(3) { animation-delay: .16s; }
+.fs i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; color: var(--k);
+  background: color-mix(in srgb, var(--k) 14%, transparent); border: 1px solid color-mix(in srgb, var(--k) 35%, transparent); }
+.fs .i { width: 18px; height: 18px; }
+.fs b { font-family: var(--display); font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fs small { font-size: 12.5px; color: var(--mute); }
+.fs.xp { --k: var(--gold-ink); } .fs.acc { --k: var(--ok-ink); } .fs.time { --k: var(--brand); }
+.fin-mundo { width: 100%; margin-top: 12px; padding: 14px 14px 16px; border-radius: 16px; background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); display: grid; gap: 12px; justify-items: center; }
+.fin-mundo > p { width: 100%; display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+.fin-mundo > p span { color: var(--c-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fin-platos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 8px; padding-bottom: 6px; }
+.fin-plato.node { width: 46px; height: 35px; animation: none; }
+.fin-plato .pl-lado { top: 5px; bottom: -6px; box-shadow: 0 8px 10px -6px rgba(0, 0, 0, .5); }
+.fin-plato .pl-cara { padding-top: 3px; }
+.fin-plato .i { width: 15px; height: 15px; }
+.fin-plato b { font-size: 13px; font-weight: 600; }
+.fin-plato.nueva { animation: finCae .7s .35s cubic-bezier(.3,1.5,.5,1) backwards; }
+@keyframes finCae { from { translate: 0 -26px; scale: 1.3; opacity: 0; } }
+.fin-mundo .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fin-listo { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--gold-ink); }
+.fin-listo .i { width: 15px; height: 15px; }
+.fin .streak-up { margin-top: 8px; }
 .streak-up { display: flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--fire-ink); font-weight: 600; }
 
 /* ---------- perfil ---------- */
