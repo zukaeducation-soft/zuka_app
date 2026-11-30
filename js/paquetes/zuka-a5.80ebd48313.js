@@ -9495,6 +9495,13 @@ const GYM_BARRA = `<svg class="gb-svg" viewBox="0 0 340 100" aria-hidden="true">
 const GYM_DADO = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9v.01M15 9v.01M12 12v.01M9 15v.01M15 15v.01"/></svg>';
 const gymDisco = n => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="gd-a" cx="32" cy="32" r="29"/><circle class="gd-b" cx="32" cy="32" r="20"/><circle class="gd-c" cx="32" cy="32" r="11"/><text x="32" y="37">${n}</text></svg>`;
 
+// Mundo de un reto (el calentamiento sabe el suyo; un reto guiado va en el primer mundo con una de sus lecciones) y su color
+// (mundoColor, js/app.js): las tarjetas, la portada y el final de un reto llevan el color de su mundo, como el mapa.
+const gymUi = (c, r) => (r.warm ? r.ui : gymRetos(c).find(g => g.retos.includes(r))?.ui ?? -1);
+const gymTinta = (c, ui) => (ui >= 0 && typeof mundoColor === 'function' ? mundoColor(c, ui) : 'var(--brand)');
+// Cabecera de un reto: «Mundo N · nombre» del mundo donde va.
+const gymDonde = (c, ui) => (ui >= 0 ? `Mundo ${worldNo(c, ui)} · ${esc((WORLDS[c.units[ui].world] || {}).name || c.units[ui].title)}` : '');
+
 // gymFocus: curso, mundo del nivel del estudiante, nivel elegido y filtro; lo pone el botón de las pesas.
 let gymFocus = null;
 
@@ -9522,13 +9529,14 @@ function renderGym() {
   // Lo que toca en un nivel: en el recomendado, lo de hoy; en los otros, lo primero abierto y sin superar (de tu mundo hacia atrás).
   const toca = lv => (lv === rec.level && isOpen(rec.item) ? rec.item : gymSiguiente(lv === 1 ? byLevel(1) : byLevel(lv).slice().sort((a, b) => (uiDe(a) > ui) - (uiDe(b) > ui) || Math.abs(uiDe(a) - ui) - Math.abs(uiDe(b) - ui)), mine, isOpen));
 
+  // Tarjeta de un reto: la lámina de su mundo en el color del mundo, el disco del nivel y lo que pide.
   const item = r => {
     const open = isOpen(r), best = mine[r.id]?.best, key = !r.warm && lessonsOf(c).find(l => r.after.includes(l.id)), i = uiDe(r);
-    const sub = open ? (r.warm ? `${r.steps.length} juegos de tus lecciones` : esc(r.strategy))
-      : r.warm ? 'Haz una lección de este mundo para abrirlo' : `Termina «${esc(key?.title || 'la lección')}» para abrirlo`;
-    return `<button class="gym-item lv${r.level}${open ? '' : ' locked'}${best ? ' done' : ''}" data-reto="${r.id}"${open ? '' : ' aria-disabled="true"'}>
+    const de = r.warm ? [...new Set(r.steps.map(x => x.title.replace(/ \(\d+\)$/, '')))].join(' · ') : r.strategy;
+    const sub = open ? esc(de) : r.warm ? 'Haz una lección de este mundo para abrirlo' : `Termina «${esc(key?.title || 'la lección')}» para abrirlo`;
+    return `<button class="gym-item lv${r.level}${open ? '' : ' locked'}${best ? ' done' : ''}" data-reto="${r.id}"${open ? '' : ' aria-disabled="true"'} style="--c:${gymTinta(c, i)}">
       <span class="gi-art world-art" aria-hidden="true">${W(i).art || ''}<span class="gi-lv">${open ? gymPlates(r.level) : ICON.lock}</span>${best ? `<span class="gi-ok">${ICON.check}</span>` : ''}</span>
-      <span class="gi-body"><b>${esc(r.warm ? wName(r.ui) : r.title)}</b><small>${sub}</small>
+      <span class="gi-body"><small class="gi-mundo">Mundo ${worldNo(c, i)}${i === ui ? '<span class="gw-here">Tu mundo</span>' : ''}</small><b>${esc(r.warm ? wName(r.ui) : r.title)}</b><small>${sub}</small>
       <span class="gi-end">${gymStarsHTML(best || 0)}<span>${r.steps.length} ${r.warm ? 'juegos' : 'pasos'}</span></span></span></button>`;
   };
   const lista = lv => {
@@ -9536,9 +9544,8 @@ function renderGym() {
     if (!byLevel(lv).length) return `<div class="gym-soon lv${lv}">${mascotSVG('think', 'm-soon')}<p><b>Pronto llegan retos de este nivel</b> a ${esc(blockName || c.name)}. Mientras tanto, calienta con los juegos de tus lecciones.</p>
       <button class="btn ghost" data-lv="1">Ir al calentamiento</button></div>`;
     if (!its.length) return `<p class="gym-nada">${ver === 'hechos' ? 'Aún no has superado ninguno de este nivel.' : '¡Los superaste todos! Puedes repetirlos para ganar más estrellas.'}</p>`;
-    if (lv === 1) return `<div class="gym-list">${its.map(item).join('')}</div>`;
-    return groups.map(g => ({ ui: g.ui, rs: g.retos.filter(r => its.includes(r)) })).filter(g => g.rs.length)
-      .map(g => `<section class="gym-world"><h2><small>Mundo ${worldNo(c, g.ui)}${g.ui === ui ? '<span class="gw-here">Tu mundo</span>' : ''}</small>${esc(wName(g.ui))}</h2><div class="gym-list">${g.rs.map(item).join('')}</div></section>`).join('');
+    // Una sola rejilla en el orden de los mundos (antes, una sección por mundo con una tarjeta: mucho vacío).
+    return `<div class="gym-list">${(lv === 1 ? its : groups.flatMap(g => g.retos.filter(r => its.includes(r)))).map(item).join('')}</div>`;
   };
 
   view.innerHTML = `<div class="gym${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
@@ -9558,7 +9565,7 @@ function renderGym() {
           <span class="gd">${gymDisco(x.n)}</span><b>${x.name}</b><small>${its.length ? `${d} de ${its.length}` : 'Pronto'}</small>${x.n === rec.level ? '<span class="glv-tag">Tu nivel</span>' : ''}</button>`;
       }).join('')}</div>
     </section>
-    <div class="gym-barra2"><h2 class="gym-h"></h2><div class="gym-ver" role="group" aria-label="Qué retos ver">${[['todos', 'Todos'], ['hacer', 'Por hacer'], ['hechos', 'Superados']].map(([k, t]) => `<button type="button" data-ver="${k}">${t}</button>`).join('')}</div></div>
+    <div class="gym-barra2"><h2 class="gym-h"></h2><span class="gym-cuenta"></span><div class="gym-ver" role="group" aria-label="Qué retos ver">${[['todos', 'Todos'], ['hacer', 'Por hacer'], ['hechos', 'Superados']].map(([k, t]) => `<button type="button" data-ver="${k}">${t}</button>`).join('')}</div></div>
     <div class="gym-lista"></div>
   </div>`;
   const G = $('.gym', view), q = s => $(s, G), hero = q('.gym-hero'), lev = q('.gb-lev'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9589,6 +9596,7 @@ function renderGym() {
     q('[data-dado]').disabled = byLevel(lv).filter(isOpen).length < 2;
     q('.gt-pista').hidden = !actual; hero.classList.toggle('cerrado', !actual);
     q('.gym-h').textContent = lv === 1 ? 'Calienta por mundos' : `Retos de ${L.name}`;
+    const its = byLevel(lv); q('.gym-cuenta').textContent = its.length ? `${its.filter(r => mine[r.id]).length} de ${its.length} superados` : '';
     pintaLista();
     if (anima && !quieto) { lev.classList.remove('sube'); void lev.offsetWidth; lev.classList.add('sube'); }
   };
@@ -9675,13 +9683,17 @@ function startReto(c, r) {
   const notebook = () => (notes.length ? `<section class="gym-notes"><h3>Tu cuaderno</h3><ol>${notes.map(n => `<li>${tex(n)}</li>`).join('')}</ol></section>` : '');
   const strat = () => `<div class="gym-strat"><small>Estrategia</small><b>${esc(r.strategy)}</b></div>`;
 
+  // Portada del reto (rediseño del 2026-11-30): la lámina de su mundo con el disco del nivel, el problema, la estrategia y el
+  // plan en una tarjeta, todo en el color del mundo.
+  const rUi = gymUi(c, r), rW = (rUi >= 0 && WORLDS[c.units[rUi].world]) || {};
   function intro() {
     body.className = 'lesson-body';
-    body.innerHTML = `<div class="gym-intro">
-      <p class="gym-eyebrow lv${r.level}">${gymPlates(r.level)}${r.warm ? 'Calentamiento' : `Reto guiado · Nivel ${r.level}, ${GYM_LEVELS[r.level - 1].name}`}</p>
+    body.innerHTML = `<div class="gym-intro" style="--c:${gymTinta(c, rUi)}">
+      ${rW.art ? `<div class="gym-banda lv${r.level}" aria-hidden="true"><span class="world-art">${rW.art}</span><span class="gb-disco">${gymDisco(r.level)}</span></div>` : ''}
+      <p class="gym-eyebrow lv${r.level}">${r.warm ? 'Calentamiento' : `Nivel ${r.level} · ${GYM_LEVELS[r.level - 1].name}`}${rUi >= 0 ? ` · ${gymDonde(c, rUi)}` : ''}</p>
       <h2>${esc(r.title)}</h2>
       <div class="gym-cols"><div class="gym-problem">${tex(r.problem)}</div>
-      <div class="gym-ruta">${strat()}<h3>El plan</h3>${plan(-1)}</div></div>
+      <div class="gym-ruta">${strat()}<h3>El plan · ${r.steps.length} ${r.warm ? 'juegos' : 'pasos'}</h3>${plan(-1)}</div></div>
       <p class="gym-calma"><span>${mascotSVG('think')}</span>Voy contigo en cada paso. Si te equivocas no pierdes vidas: te doy una ayuda y lo intentas otra vez.</p>
     </div>`;
     btn.textContent = 'Empezar'; btn.disabled = false;
@@ -9763,11 +9775,17 @@ function startReto(c, r) {
     if (xp) { addXP(xp); newStreak = markStreak(); }
     save();
     avanza(r.steps.length);
-    body.innerHTML = `<div class="gym-done"><canvas class="confetti"></canvas>
+    const ayudas = helps.reduce((t, h) => t + Math.min(h, 3), 0);
+    body.innerHTML = `<div class="gym-done" style="--c:${gymTinta(c, rUi)}"><canvas class="confetti"></canvas>
       <div class="gb-lev gb-win lv${r.level} sube"><div class="gb-barra">${GYM_BARRA}</div><div class="gb-mono">${mascotSVG('cheer')}</div></div>
+      ${rUi >= 0 ? `<p class="fin-eyebrow">${r.warm ? 'Calentamiento' : GYM_LEVELS[r.level - 1].name} · ${gymDonde(c, rUi)}</p>` : ''}
       <h2>${stars === 3 ? '¡Reto superado sin ayudas!' : '¡Reto superado!'}</h2>
       <p class="muted">${esc(r.title)}</p>
-      <div class="gym-done-stats">${gymStarsHTML(stars)}${xp ? `<b>${ICON.bolt}+${xp} XP</b>` : ''}</div>
+      <div class="fin-stats">
+        <div class="fs star"><i>${ICON.star}</i><b>${stars}<small>/3</small></b><small>${prev && stars > prev ? `Antes: ${prev}` : 'Estrellas'}</small></div>
+        <div class="fs ayu"><i>${ICON.bulb}</i><b>${ayudas}</b><small>${ayudas === 1 ? 'Ayuda' : 'Ayudas'}</small></div>
+        <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP</small></div>
+      </div>
       ${r.answer ? `<div class="gym-answer"><small>Respuesta</small><p>${tex(r.answer)}</p></div>` : ''}
       ${strat()}
       <p class="gym-wrap">${tex(r.wrap)}</p>

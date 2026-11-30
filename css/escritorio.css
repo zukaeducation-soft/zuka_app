@@ -66,7 +66,9 @@
   .gb-escena { grid-area: esc; height: auto; min-height: 380px; } .gb-lev.gb-win { width: 340px; } .gb-win .gb-barra { margin-bottom: -78px; } .gb-win .gb-mono { width: 150px; } .gb-lev { width: min(480px, 92%); bottom: 36px; } .gb-barra { margin-bottom: -108px; } .gb-mono { width: 214px; } .gb-piso { width: 270px; height: 26px; bottom: 24px; } .gb-luz { width: 560px; height: 520px; }
   .gym-today { grid-area: txt; align-content: center; justify-items: start; text-align: left; padding: 34px 36px 22px 8px; } .gym-today h2 { font-size: clamp(30px, calc(2.6 * var(--dvw)), 40px); } .gt-sub { font-size: 16.5px; }
   .gym-levels { grid-area: niv; padding: 16px 28px 22px 0; border: 0; background: none; } .gd { width: 88px; height: 88px; } .gd-vuela { margin: -44px 0 0 -44px; } .gym-lv b { font-size: 16px; } .gym-lv small { font-size: 14px; }
-  .gym-list { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; } .gi-body b { font-size: 18px; } .gi-body > small { font-size: 14px; }
+  .gym-list { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; } .gi-body b { font-size: 18px; } .gi-body > small:not(.gi-mundo) { font-size: 14px; }
+  .gym-item { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .gi-art { height: auto; min-height: 0; aspect-ratio: 2 / 1; }
+  .gym-banda { height: 128px; } .gym-run .lesson-body > .gym-intro { margin-inline: auto; min-height: 100%; align-content: center; }
   .gym-run .gym-cols { grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; } .gym-run .gym-problem { font-size: 19px; padding: 24px; } .gym-run .gym-intro h2 { font-size: 34px; }
   .lesson.gym-run:not(.clip-mode) .lesson-body > .gym-intro { max-width: 1000px; }
   /* el paso: entrenador y reto a la izquierda, el juego grande a la derecha (no cuentan para el alto: mountSketch mide el juego) */

@@ -151,3 +151,18 @@ test('la barra tiene tres discos por lado y se puede usar sin arrastrar', () => 
   for (const k of ['data-ir', 'data-dado', 'data-ver', 'aria-pressed', 'b.onclick']) assert.ok(gymSrc.includes(k), k);
   assert.match(css, /prefers-reduced-motion: reduce\) \{ \.gh-art \.gf-db, \.gb-lev\.sube/);
 });
+
+// ---- rediseño del 2026-11-30: el color de cada mundo y una sola rejilla ----
+test('el gimnasio usa el color de cada mundo y una sola rejilla de retos', () => {
+  const body = gymSrc.slice(gymSrc.indexOf('function renderGym'), gymSrc.indexOf('function startReto'));
+  assert.match(gymSrc, /const gymTinta = \(c, ui\) => .*mundoColor\(c, ui\)/);
+  assert.match(body, /class="gym-item[^"]*"[^>]*style="--c:\$\{gymTinta\(c, i\)\}"/, 'cada tarjeta en el color de su mundo');
+  assert.match(body, /<small class="gi-mundo">Mundo \$\{worldNo\(c, i\)\}/);
+  assert.doesNotMatch(body, /<section class="gym-world">/, 'sin una sección por mundo');
+  const run = gymSrc.slice(gymSrc.indexOf('function startReto'));
+  assert.match(run, /<div class="gym-intro" style="--c:\$\{gymTinta\(c, rUi\)\}">/, 'la portada del reto en el color de su mundo');
+  assert.match(run, /class="gym-banda/);
+  assert.match(run, /<div class="gym-done" style="--c:\$\{gymTinta\(c, rUi\)\}">/);
+  assert.match(run, /<div class="fin-stats">/, 'el final del reto con fichas, como el de la lección');
+  for (const sel of ['.gym-banda', '.gi-mundo', '.gym-cuenta']) assert.ok(css.includes(`${sel} {`), sel);
+});

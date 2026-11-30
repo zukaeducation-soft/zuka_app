@@ -98,7 +98,10 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   en el color del mundo: el personaje, «Nivel N-M · mundo», XP, precisión con los errores y tiempo (`.fs`), y el avance del mundo en
   platos pequeños (`.fin-plato`; el recién ganado cae con `finCae`) con «Ver la siguiente», que abre su hoja. La **evaluación** (`js/exam.js`) también: hoja con lámina, plato del trofeo, cuatro
   reglas y «Entra: …»; prueba e informe con `examColor(c, u)` (los simulacros, el acento). `examSolution` pide la solución con estado
-  `null` (los juegos con escena se caían con `{}` y el informe no salía).
+  `null` (los juegos con escena se caían con `{}` y el informe no salía). El **gimnasio** (`js/gimnasio.js`): el héroe sigue en los colores de los niveles, pero cada reto
+  lleva el color de su mundo (`gymUi`, `gymTinta`, `gymDonde`): la lista es una sola rejilla (en celular, tarjetas en fila con «Mundo N»
+  y «Tu mundo»), la portada del reto lleva la lámina del mundo con el disco del nivel (`.gym-banda`) y el final, fichas `.fs`
+  (estrellas, ayudas, XP). Pruebas en `tests/gimnasio-niveles.test.js`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,
