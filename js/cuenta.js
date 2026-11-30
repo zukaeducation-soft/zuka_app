@@ -98,22 +98,19 @@ function authScreen(modo = 'codigo', aviso = '') {
   if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
   const volver = typeof pzDesde !== 'undefined' && pzDesde;   // se llegó desde la presentación: se puede volver a ella
   const pedir = waBoton(WA.prueba(), 'Pedir un código de prueba');
+  const VENTAJAS = ['Lecciones con ejercicios que se juegan', 'Libros digitales con el Preicfes y el Preuniversitario', 'Tutorías con profesores'];
   el.innerHTML = `<section class="auth-in auth-acceso" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <header class="auth-cabecera">
-      <svg class="auth-esfera" viewBox="0 0 180 180" fill="none" aria-hidden="true" focusable="false">
-        <g transform="rotate(-23 90 90)" stroke="currentColor">
-          <circle cx="90" cy="90" r="64"/>
-          <ellipse cx="90" cy="90" rx="24" ry="64"/><ellipse cx="90" cy="90" rx="49" ry="64"/>
-          <ellipse cx="90" cy="90" rx="64" ry="15"/><path d="M34 58Q90 78 146 58M34 122Q90 142 146 122"/>
-          <ellipse class="auth-orbita" cx="90" cy="90" rx="88" ry="24"/>
-          <circle class="auth-nodo" cx="178" cy="90" r="3"/>
-        </g>
-      </svg>
+    ${volver ? `<button class="auth-cerrar" type="button" data-pz-volver aria-label="Volver a la portada de Zuka">${ICON.x}</button>` : ''}
+    <div class="auth-arte">
+      <img src="brand/libros-estudiantes.webp" alt="" width="1400" height="788" decoding="async">
       <div class="auth-brand">${zukaWord()}</div>
-      ${volver ? `<button class="auth-cerrar" type="button" data-pz-volver aria-label="Volver a la portada de Zuka">${ICON.x}</button>` : ''}
-      <h1 id="auth-title" tabindex="-1">Entra a Zuka</h1>
-    </header>
+      <div class="auth-lema">
+        <p class="auth-lema-t">Tu aliado para <b>entrar</b> a la universidad y <b>terminarla</b></p>
+        <ul class="auth-ventajas">${VENTAJAS.map(v => `<li>${ICON.check}<span>${v}</span></li>`).join('')}</ul>
+      </div>
+    </div>
     <div class="auth-cuerpo">
+      <h1 id="auth-title" tabindex="-1">Entra a Zuka</h1>
       <p class="auth-intro">Usa tu código de acceso o el correo de tu cuenta.</p>
       <form class="acct-form" novalidate>
         ${campo('codigo', 'Código o correo', 'text', 'autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="ABCDE-FGH23" required')}
@@ -126,7 +123,8 @@ function authScreen(modo = 'codigo', aviso = '') {
         <p id="auth-error" class="form-msg${aviso ? ' bad' : ''}" role="alert"${aviso ? '' : ' hidden'}>${esc(aviso)}</p>
         <button class="btn main auth-entrar" type="submit"><span>Entrar</span>${ICON.right}</button>
       </form>
-      <div class="auth-guest">${pedir || '<p class="muted">Si aún no tienes código, pídelo por el WhatsApp de Zuka.</p>'}</div>
+      <div class="auth-guest"><p><b>¿Aún no tienes código?</b> Te lo entrega tu colegio, o Zuka cuando compras un curso.</p>
+        ${pedir || '<p class="muted">Pídelo por el WhatsApp de Zuka.</p>'}</div>
     </div>
   </section>`;
   const f = $('form', el), msg = $('.form-msg', el), b = $('button[type=submit]', el), clave = $('.auth-clave', el), quien = f.codigo;
@@ -291,7 +289,7 @@ function cuentaInit() {
   // Al llegar el WhatsApp por primera vez, la entrada lo muestra (sin borrar lo que ya se estaba escribiendo).
   cuentaTienda().then(() => {
     const pie = $('#auth .auth-guest'), pedir = waBoton(WA.prueba(), 'Pedir un código de prueba');
-    if (pie && pedir && !$('.wa', pie)) pie.innerHTML = pedir;
+    if (pie && pedir && !$('.wa', pie)) { pie.querySelector('.muted')?.remove(); pie.insertAdjacentHTML('beforeend', pedir); }
   }, () => {});
   Cuenta.sb.from('cursos').select('id,publicado').then(({ data }) => {
     if (!data || !data.length) return;
