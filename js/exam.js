@@ -67,7 +67,8 @@ function startExam(c, u) {
   let handle = null, finished = false, timer = null;
 
   const ov = $('#overlay');
-  ov.innerHTML = `<div class="lesson exam" style="--c:${c.color}">
+  const neutra = typeof lecNeutra === 'function' && lecNeutra(c);   // paleta de lección (js/app.js)
+  ov.innerHTML = `<div class="lesson exam${neutra ? ' lx' : ''}" style="${neutra ? '--c:var(--brand)' : `--c:${c.color}`}">
     <div class="lesson-top">
       <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
       <div class="exam-dots" aria-hidden="true">${E.items.map(() => '<i></i>').join('')}</div>

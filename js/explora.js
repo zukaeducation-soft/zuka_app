@@ -304,7 +304,8 @@ const XS = (() => {
 // Texto que entra palabra a palabra (las fórmulas $…$ y las **negritas** entran enteras).
 function xpPalabras(txt, paso = 45) {
   const w = String(txt).match(/[^\s$*]*\$[^$]+\$[^\s$]*|[^\s$*]*\*\*[^*]+\*\*[^\s*$]*|\S+/g) || [];
-  return w.map((t, k) => `<span class="xp-w" style="--w:${k}; --dw:${paso}ms">${tex(t)}</span>`).join(' ');
+  let n = 0;   // las negritas se numeran 0, 1, 2… (k1, k2): con paleta de lección cada una lleva su tinta (css/explora.css .lx)
+  return w.map((t, k) => `<span class="xp-w${t.includes('**') && n++ % 3 ? ` k${(n - 1) % 3}` : ''}" style="--w:${k}; --dw:${paso}ms">${tex(t)}</span>`).join(' ');
 }
 
 // Resorte: lleva un valor de `from` a `to` llamando a `on` en cada cuadro. Devuelve cómo detenerlo.

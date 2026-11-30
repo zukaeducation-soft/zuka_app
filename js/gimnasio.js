@@ -540,6 +540,11 @@ const gymDisco = n => `<svg viewBox="0 0 64 64" aria-hidden="true"><circle class
 // gymFocus: curso, mundo del nivel del estudiante, nivel elegido y filtro; lo pone el botón de las pesas.
 let gymFocus = null;
 
+// Colores del gimnasio: los del curso, salvo en los cursos con paleta de lección (js/app.js): niveles en hielo, oro y naranja.
+const gymLx = c => typeof lecNeutra === 'function' && lecNeutra(c);
+const gymColors = c => (gymLx(c) ? '--c:var(--brand);--g1:var(--brand);--g2:var(--gold);--g3:var(--fire);--g4:var(--card2)'
+  : typeof gymFabColors === 'function' ? gymFabColors(c) : `--c:${c.color}`);
+
 function renderGym() {
   const c = courseById(S.course), mine = S.gym || {};
   const ui = gymFocus?.course === c.id && c.units[gymFocus.ui] ? gymFocus.ui : courseLevelUi(c, null, { done: S.done, last: S.lastLesson });
@@ -578,7 +583,7 @@ function renderGym() {
       .map(g => `<section class="gym-world"><h2><small>Mundo ${worldNo(c, g.ui)}${g.ui === ui ? '<span class="gw-here">Tu mundo</span>' : ''}</small>${esc(wName(g.ui))}</h2><div class="gym-list">${g.rs.map(item).join('')}</div></section>`).join('');
   };
 
-  view.innerHTML = `<div class="gym" style="${gymFabColors(c)}">
+  view.innerHTML = `<div class="gym${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
     <header class="gym-top">
       <button class="world-back" data-back-course>${ICON.back}<span>Volver al curso</span></button>
       <div class="gym-tit"><span class="gh-art">${GYM_3D}</span><div><h1>Gimnasio cerebral</h1><p>${esc(c.name)}${blockName ? ` · ${esc(blockName)}` : ''}</p></div></div>
@@ -675,7 +680,7 @@ function startReto(c, r) {
   let pos = -1, handle = null, finished = false;
 
   const ov = $('#overlay');
-  ov.innerHTML = `<div class="lesson gym-run" style="${typeof gymFabColors === 'function' ? gymFabColors(c) : `--c:${c.color}`}">
+  ov.innerHTML = `<div class="lesson gym-run${gymLx(c) ? ' lx' : ''}" style="${gymColors(c)}">
     <div class="lesson-top">
       <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
       <ol class="gym-seg" aria-label="Pasos del reto">${r.steps.map((s, i) => `<li><span class="pz-sr-gym">Paso ${i + 1}: ${esc(s.title)}</span></li>`).join('')}</ol>

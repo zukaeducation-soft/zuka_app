@@ -80,6 +80,13 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   **Álgebra y Trigonometría con Explora** (spec `2026-11-25-explora-algebra-trigonometria`): explicaciones de todas las lecciones en `js/explora-alg-mundos-*.js` y `js/explora-trig-mundos.js` con el kit `js/explora-mate.js` (`XM`, `xpFila`, `xpMueve`); Trigonometría tiene 79 ejercicios con escenas (`js/games/trig-escena.js`, `js/courses/trig-escenas.js`, sin «arma la cuenta»); gimnasio de los dos cursos en `js/gimnasio-mate.js` (`js/games/alg-escena.js`, pruebas `tests/gimnasio-mate.test.js`). **Ejercicios de Álgebra con escenas**: siete por lección en `js/alg-practica-1.js` a `-3.js` con el motor `js/alg-practica.js` (`AP`: M perillas, F fichas, T tocar, S frases, V en movimiento; escenas `ESC`, tiros `TIRO`), después de `guia.js`; reemplazan a los p5 de la revisión del 2026-11-18, que siguen en las evaluaciones y en sus pruebas (`tests/alg-practica.test.js`).
   No se añadió Rive (necesita archivos `.riv` de su editor): el movimiento es código (resortes, SVG). En este equipo no hay dispositivo
   virtual de Android creado: se prueba en el navegador a ancho de celular.
+- **Paleta de lección y viaje al mundo** (pedido del 2026-11-30, pruebas `tests/leccion-neutra.test.js`): el color de un curso solo
+  sirve para reconocerlo en el mapa e inicio; **dentro de la lección, la evaluación y el gimnasio no se usa**. Los cursos de
+  `LECCION_NEUTRA` (`js/app.js`; hoy solo `preicfes`) llevan la clase `.lx` con `--c: var(--brand)` y tres tintas de apoyo
+  (`--lx1` hielo, `--lx2` oro, `--lx3` naranja: las negritas de una explicación se turnan con `k1`/`k2` de `xpPalabras`), su
+  paleta de juegos en `COURSE_PALETTES` es la de lección y el gimnasio usa `gymColors`. Al entrar a una lección real, `js/viaje.js`
+  (después de `app.js`) muestra una nave que viaja al planeta del mundo (su lámina en círculo), menos de 2 s, se salta con un
+  toque y no sale con «reducir movimiento» ni con copias sueltas de la lección. Siguiente: añadir los demás cursos al conjunto.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

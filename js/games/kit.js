@@ -126,15 +126,16 @@ const COURSE_PALETTES = {
       mint: '#65A30D', sky: '#0284C7', creamD: '#D3D8E0', night: '#161B24', star: '#E8EBF0', halo: '#EFF1F4',
     },
   },
-  // Preicfes Saber 11: como el Preuniversitario, fondo neutro y plano; el fucsia solo de acento y el ámbar de apoyo.
+  // Preicfes Saber 11: paleta de lección (2026-11-30): el fucsia del curso queda para el mapa; en los juegos, el fondo de la
+  // interfaz, el hielo de la app como acento, el oro y el verde menta de apoyo para distinguir las partes de una explicación.
   preicfes: {
     dark: {
-      brand: '#E879F9', bg: '#13121A', card: '#1E1C27', line: '#3A3649', ink: '#F5F3F8', mute: '#ABA6BC',
-      mint: '#F0ABFC', sky: '#FBBF24', cream: '#F1EEF5', creamD: '#BDB8CA', night: '#13121A', star: '#2A2736', halo: '#1A1822',
+      brand: '#6FD3FF', bg: '#0B0D16', card: '#141826', line: '#2A3048', ink: '#EDF1FF', mute: '#8B93B8',
+      mint: '#5EE6B0', sky: '#F2CF73', cream: '#EDF1FF', creamD: '#AEB5D3', night: '#0B0D16', star: '#222840', halo: '#121624',
     },
     light: {
-      brand: '#A21CAF', bg: '#F8F7FA', card: '#FFFFFF', line: '#DDD9E5', ink: '#1A1724', mute: '#5E5872',
-      mint: '#C026D3', sky: '#B45309', creamD: '#D6D1E0', night: '#1A1724', star: '#EAE7F0', halo: '#F0EEF4',
+      brand: '#0B5ED7', bg: '#F4F6FB', card: '#FFFFFF', line: '#D9DEEC', ink: '#0A1230', mute: '#58618A',
+      mint: '#0F8A5F', sky: '#9A6400', creamD: '#CBD2E6', night: '#0A1230', star: '#E3E7F2', halo: '#EDF0F7',
     },
   },
   lin: {

@@ -1644,3 +1644,25 @@ body:not([data-tab=learn]):not([data-tab=gym]) #view { padding-top: env(safe-are
 /* La ficha del cerebro es como el icono de la app: negra y con el degradado del tema oscuro en los dos temas. */
 .brain-tile { background: var(--zuka-noche); border-color: #1d2333;
   --zg0: #0066ff; --zg1: #00b5fa; --zg2: #00e0d0; --zg3: #0aec82; --zg4: #50f81c; --zg5: #7afb1f; }
+
+/* ---- Viaje al mundo al entrar a una lección (js/viaje.js; 2026-11-30) ----
+   Fondo del tema, estrellas de la tinta del tema (en claro son trazos oscuros, como líneas de velocidad), el planeta es la
+   lámina del mundo en círculo y la nave es un dibujo a línea fina. Por encima de la lección (#overlay 30) y de las hojas. */
+.viaje { position: fixed; inset: 0; z-index: 60; overflow: hidden; background: var(--bg); cursor: pointer; touch-action: none;
+  --vj-estrella: var(--ink); --vj-sube: calc(40 * var(--dvh)); }
+.vj-cielo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vj-planeta, .vj-orbita { position: absolute; left: 50%; top: 36%; opacity: 0; transform: translate(-50%, -50%) scale(.22); will-change: transform, opacity; }
+.vj-planeta { width: min(48vw, 220px); aspect-ratio: 1; }
+.vj-planeta .wnode-art { border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); }
+.vj-orbita { width: min(78vw, 360px); aspect-ratio: 3.2; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 50%;
+  -webkit-mask: linear-gradient(#000 0 50%, transparent 50%); mask: linear-gradient(#000 0 50%, transparent 50%); }
+.vj-nave { position: absolute; left: 50%; bottom: 20%; width: min(38vw, 150px); opacity: 0; transform: translate(-50%, 40px); transform-origin: 50% 50%; will-change: transform, opacity; }
+.vj-nave .vj-ala { fill: var(--bg); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
+.vj-nave .vj-vidrio { fill: color-mix(in srgb, var(--brand) 22%, var(--bg)); stroke: var(--brand); stroke-width: 1.2; }
+.vj-nave .vj-linea { fill: none; stroke: color-mix(in srgb, var(--ink) 45%, transparent); stroke-width: 1; }
+.vj-nave .vj-fuego { fill: var(--brand); animation: vj-fuego .12s steps(2) infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes vj-fuego { from { opacity: .65; transform: scale(.8); } to { opacity: 1; transform: scale(1.15); } }
+.vj-meta { position: absolute; left: 24px; right: 24px; bottom: calc(8% + env(safe-area-inset-bottom)); display: grid; gap: 4px; justify-items: center; text-align: center; opacity: 0; }
+.vj-meta small { font-size: 13px; color: var(--mute); }
+.vj-meta b { font: 500 22px/1.2 var(--display); color: var(--ink); text-wrap: balance; }
+@media (prefers-reduced-motion: reduce) { .viaje { display: none; } }

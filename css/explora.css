@@ -827,3 +827,17 @@
 .hj-platos .hj-dentro { min-height: 86px; align-content: flex-start; border-radius: 10px 10px 22px 22px; }
 .hj-suelo { margin-top: 6px; padding-top: 8px; border-top: 2px solid var(--line); }
 .hj-suelo .hj-dentro { min-height: 44px; }
+
+/* ---- Paleta de lección (.lx; LECCION_NEUTRA en js/app.js; pedido del 2026-11-30) ----
+   El color del curso solo sirve para reconocerlo fuera de la lección. Dentro: el acento de la app (hielo) para lo que se toca
+   y tres tintas de apoyo para que una explicación distinga sus partes: la primera palabra clave en hielo, la segunda en oro,
+   la tercera en naranja (las mismas tintas que la escena usa para sus dos cantidades). */
+.lx { --c-on: var(--on-brand); --lx1: var(--c-ink); --lx2: var(--gold-ink); --lx3: var(--fire-ink); }
+.lx .xp-w.k1 b, .lx .ex-q b:nth-of-type(3n+2) { color: var(--lx2); }
+.lx .xp-w.k2 b, .lx .ex-q b:nth-of-type(3n+3) { color: var(--lx3); }
+.lx .xp-stage::before { display: none; }   /* sin lavado de color detrás de la escena */
+.lx .xp-chip.on, .lx .xc-chip.in, .lx .xp-tok circle, .lx .xb .xb-fill, .lx .xfi-ch.drag rect, .lx .xa .xa-term, .lx .xp-trail { filter: none; box-shadow: none; }
+.lx .btn.main:not(:disabled) { --fill: var(--brand); }
+/* El capítulo arriba, en dos renglones como mucho, sin empujar los botones fuera de la pantalla */
+.lesson .xp-meta { min-width: 0; }
+.xp-meta .xp-cap { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.3; }

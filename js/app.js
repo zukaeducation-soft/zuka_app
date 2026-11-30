@@ -580,6 +580,14 @@ function watched(l) {
 // ---- lección: clip + ejercicios ----
 const PRAISE = ['¡Correcto!', '¡Excelente!', '¡Muy bien!', '¡Así se hace!', '¡Perfecto!'];
 
+// Cursos cuya lección no lleva el color del curso (pedido del 2026-11-30): ese color sirve para reconocer el curso en el mapa y
+// en el inicio; dentro de la lección, la evaluación y el gimnasio manda la paleta de lección (clase .lx, css/explora.css): el
+// acento de la app y colores de apoyo para explicar. Se empezó por el Preicfes.
+const LECCION_NEUTRA = new Set(['preicfes']);
+const lecNeutra = c => LECCION_NEUTRA.has(c?.id);
+const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
+const lecCls = c => (lecNeutra(c) ? ' lx' : '');
+
 function startLesson(c, l) {
   if (planMotivo(l.id)) return openBloqueo(l.id);   // candado por plan: también si se llega por otro camino
   // Los juegos toman la paleta del curso (COURSE_PALETTES, js/games/kit.js); si la lección tiene explicación interactiva
@@ -598,7 +606,7 @@ function startLesson(c, l) {
   let pos = 0, solved = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null;
 
   const ov = $('#overlay');
-  ov.innerHTML = `<div class="lesson${conExplora ? ' xp-lesson' : ''}" style="--c:${c.color}">
+  ov.innerHTML = `<div class="lesson${conExplora ? ' xp-lesson' : ''}${lecCls(c)}" style="${lecVars(c)}">
     <div class="lesson-top">
       <button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button>
       <div class="pbar"><i></i></div>
