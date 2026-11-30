@@ -14,7 +14,7 @@
 /* Cifras de arriba: título, número grande, tendencia y línea de fondo. */
 .bi-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); gap: 12px; }
 .bi-kpi { position: relative; display: grid; gap: 4px; align-content: start; padding: 14px 16px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; overflow: hidden; }
-.bi-kpi::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: var(--kc); }
+.bi-kt::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--kc); vertical-align: middle; }
 a.bi-kpi:hover { border-color: color-mix(in srgb, var(--kc) 55%, var(--line)); }
 .bi-kt { font-size: 13px; font-weight: 600; color: var(--mute); line-height: 1.25; }
 .bi-kpi > b { font: 600 clamp(24px, calc(2 * var(--dvw, 1vw)), 31px)/1.1 var(--display); white-space: nowrap; font-variant-numeric: tabular-nums; }
