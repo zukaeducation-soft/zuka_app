@@ -52,7 +52,7 @@ test('prueba justa del calor: las tres temperaturas y en todas queda fondo', () 
 test('el laboratorio cuelga de Gases y Disoluciones, con cuatro misiones completas', () => {
   assert.equal(U.labs.filter(l => l.id === 'icf-lab-disolucion').length, 1);
   const l = labDe();
-  assert.equal(l.id, 'icf-lab-disolucion'); assert.equal(l.lab, true); assert.equal(l.llave, U.lessons[0].id);
+  assert.equal(l.id, 'icf-lab-disolucion'); assert.equal(l.lab, true); assert.equal(l.llave, U.lessons[1].id, 'se abre con la lección de concentración');
   assert.ok(l.title && l.resumen.length > 15);
   assert.equal(l.ex.map(x => x.params.meta).join(), 'conc,m,T,agua');
   for (const x of l.ex) {

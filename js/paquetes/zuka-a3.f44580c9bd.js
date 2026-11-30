@@ -3852,6 +3852,16 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-planes'] = [
+  ['drag', 'Arrastra los puntos de la recta y el marcador de las horas, según lo que pida la misión.', {}],
+  ['tap', 'Toca «Cotizar»: los costos se marcan en la gráfica y se anotan en el cuaderno.', {}],
+];
+
+GUIDES['lab-recta'] = [
+  ['drag', 'Arrastra los datos por la recta; los que quedan en el mismo número se apilan.', {}],
+  ['tap', 'Toca «Medir»: aparecen los centros de los datos y se anotan en el cuaderno.', {}],
+];
+
 GUIDES['lab-circuito'] = [
   ['drag', 'Lleva bombillos a las casillas (o tócalas) y de vuelta a la bandeja. Toca los interruptores.', {}],
   ['tap', 'Toca «Medir»: la corriente se anota sola en el cuaderno.', {}],

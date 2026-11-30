@@ -34,7 +34,6 @@ a.bi-kpi:hover { border-color: color-mix(in srgb, var(--kc) 55%, var(--line)); }
 .bi-area .y, .bi-area .x { fill: var(--mute); font-size: 11px; font-weight: 600; }
 .bi-area .y { text-anchor: end; }
 .bi-area .x { text-anchor: middle; }
-.bi-area .ar { fill: color-mix(in srgb, var(--ac, var(--brand)) 16%, transparent); }
 .bi-area .ln { fill: none; stroke: var(--ac, var(--brand)); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
 .bi-area .cur { stroke: color-mix(in srgb, var(--ink) 40%, transparent); stroke-dasharray: 4 4; }
 .bi-area .dot { fill: var(--card); stroke: var(--ac, var(--brand)); stroke-width: 2.5; }

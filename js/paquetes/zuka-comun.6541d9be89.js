@@ -4841,7 +4841,7 @@ const LAB = (() => {
   }
 
   // Un punto por ensayo. { xs: [[valor, rótulo]], ymax, puntos: [{ x, y, cls }], et (eje vertical), banda: [lo, hi] }.
-  function graficaSVG({ xs, ymax, puntos, et, banda }) {
+  function graficaSVG({ xs, ymax, puntos, et, banda, aria }) {
     const W = 340, H = 156, X0 = 44, X1 = 312, Y0 = 126, Y1 = 32, vals = xs.map(x => x[0]), lo = Math.min(...vals), hi = Math.max(...vals);
     const n = v => Math.round(v * 10) / 10, X = v => n(X0 + (v - lo) / (hi - lo || 1) * (X1 - X0)), Y = v => n(Y0 - v / ymax * (Y0 - Y1));
     let h = banda ? `<rect class="lab-banda" x="${X0 - 8}" y="${Y(banda[1])}" width="${X1 - X0 + 16}" height="${n(Y(banda[0]) - Y(banda[1]))}"/>` : '';
@@ -4850,7 +4850,7 @@ const LAB = (() => {
     for (const [v, t] of xs) h += `<text class="lab-lb" x="${X(v)}" y="${Y0 + 20}">${t}</text>`;
     const con = puntos.filter(p => p.y != null);   // un ensayo sin valor (un cortocircuito) no tiene punto
     for (const p of con) h += `<circle class="lab-punto ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(Math.min(p.y, ymax))}" r="5"/>`;
-    return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="Gráfica de ${et} con ${con.length} ${con.length === 1 ? 'punto' : 'puntos'}"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
+    return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria || `Gráfica de ${et} con ${con.length} ${con.length === 1 ? 'punto' : 'puntos'}`}"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
   }
 
   // Gestos del aparato (dedo, ratón y teclado) sobre un SVG de ancho W y alto H. Cada asa:
@@ -4919,7 +4919,8 @@ const LAB = (() => {
           filas.innerHTML = cuadernoHTML(cols, ensayos.map((_, i) => ({ cls: marcadas.includes(i) ? 'on' : '', celdas: d.celdas(ensayos, i, p) })));
           if (!marcadas.length) filas.scrollTop = filas.scrollHeight;
           const g = d.grafica(ensayos, p);
-          lamina.innerHTML = graficaSVG({ ...g, puntos: g.puntos.map((q, i) => ({ ...q, cls: marcadas.includes(i) ? 'on' : '' })) });
+          // Un punto puede decir su serie y de qué ensayo es (q.i); si no, es el del mismo puesto.
+          lamina.innerHTML = g ? graficaSVG({ ...g, puntos: g.puntos.map((q, i) => ({ ...q, cls: [q.serie, marcadas.includes(q.i ?? i) ? 'on' : ''].filter(Boolean).join(' ') })) }) : '';
           borra.hidden = !ensayos.length || ui.locked;
         }
         // La frase se arma una vez y después solo cambia: así el foco del teclado se queda en la ficha escogida.

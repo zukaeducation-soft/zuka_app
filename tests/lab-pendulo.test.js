@@ -167,7 +167,7 @@ test('los lugares se nombran bien', () => {
 test('el laboratorio no cambia «Sigue aquí» y se abre cuando se llega a su mundo', () => {
   const app = read('js/app.js');
   assert.match(app, /if \(!l\.lab\) \{ S\.lastLesson = l\.id; save\(\); \}/);
-  assert.match(app, /isUnlocked\(c, u\.lessons\[0\]\)/);
+  assert.match(app, /isUnlocked\(c, u\.lessons\.find\(x => x\.id === l\.llave\) \|\| u\.lessons\[0\]\)/);
 });
 
 test('entra a la app: archivos en orden, guía, tarjeta en el mundo y candado del mundo', () => {

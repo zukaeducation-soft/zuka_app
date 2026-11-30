@@ -30,7 +30,7 @@ const COURSE_PREICFES = {
   units: PI_BLOCKS.flatMap(b => PI_MUNDOS.filter(u => u.block === b.id).sort((x, y) => piOrden(b.id, x) - piOrden(b.id, y))
     .map(u => ({ ...u, lessons: u.lessons.map(piFormato),
       // Los laboratorios (preicfes-labs.js) se abren con el candado del primer nivel de su mundo.
-      labs: (typeof PI_LABS === 'undefined' ? [] : PI_LABS).filter(l => l.world === u.world).map(l => ({ ...l, llave: u.lessons[0].id })) }))),
+      labs: (typeof PI_LABS === 'undefined' ? [] : PI_LABS).filter(l => l.world === u.world).map(l => ({ ...l, llave: l.tras || u.lessons[0].id })) }))),
   soon: piPendientes(PI_MUNDOS),
 };
 COURSE_PREICFES.practica = piPractica(COURSE_PREICFES.units);

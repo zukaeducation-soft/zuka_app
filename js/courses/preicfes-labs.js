@@ -1,6 +1,7 @@
 // Preicfes · laboratorios virtuales (spec 2026-11-30-laboratorios-virtuales-design). Un laboratorio no es una lección (las
 // lecciones tienen fijos sus siete ejercicios): es una tarjeta al final del camino de su mundo, con misiones que se juegan
-// como ejercicios. js/courses/preicfes.js lo cuelga del mundo (unit.labs) y le pone el candado de su primer nivel (llave).
+// como ejercicios. js/courses/preicfes.js lo cuelga del mundo (unit.labs) y le pone el candado de su nivel (llave): el
+// primero del mundo, o el que diga `tras` (la lección que enseña su contenido).
 const PI_LABS = (() => {
   const mision = (q, params, explain, hint) => ICF.x('lab-pendulo', q, params, explain, hint);
   const disol = (q, params, explain, hint) => ICF.x('lab-disolucion', q, params, explain, hint);
@@ -10,10 +11,53 @@ const PI_LABS = (() => {
   const cir = (q, params, explain, hint) => ICF.x('lab-circuito', q, params, explain, hint);
   // Un circuito de arranque: n bombillos en la primera rama (los datos no pueden usar el juego, que se carga después).
   const foco = (V, n) => ({ V, on: [true, false, false], s: [[1, 2, 3].map(k => (k <= n ? 1 : 0)), [0, 0, 0], [0, 0, 0]] });
+  const rec = (q, params, explain, hint) => ICF.x('lab-recta', q, params, explain, hint);
+  const plan = (q, params, explain, hint) => ICF.x('lab-planes', q, params, explain, hint);
+  const unPlan = { a: [4, 2], b: null, x: 5 };
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
   return [{
+    world: 'icf-ma-lineal', id: 'icf-lab-planes', lab: true, title: 'Rectas y planes', resumen: 'Cuatro misiones: cargo fijo, valor por hora y empate.', tras: 'icf-ma-lineal-3',
+    ex: [
+      plan('Una bicicleta se alquila con un **cargo fijo** más un valor **por hora**. Cotiza con **3 cargos fijos** distintos, **sin cambiar** el valor por hora ni las horas.',
+        { meta: 'fijo', usa: ['a', 'x'], ini: unPlan, frase: 'Si solo sube el cargo fijo, la recta', ops: ['se inclina más', 'sube toda sin cambiar su inclinación', 'se queda igual'], va: 1 },
+        'El cargo fijo es donde empieza la recta. Al subirlo, todos sus puntos suben lo mismo y la inclinación no cambia: las rectas quedan paralelas.',
+        'No toques el punto de la mitad de la recta ni el marcador de las horas: arrastra solo el punto del comienzo, cotiza cada vez y compara las rectas que van quedando.'),
+      plan('Ahora cambia lo que cobra **por hora**: cotiza con **3 valores** distintos, con el **mismo cargo fijo** y las **mismas horas** (más de cero).',
+        { meta: 'tasa', usa: ['a', 'x'], ini: unPlan, frase: 'Si solo sube lo que se cobra por hora, la recta', ops: ['sube toda sin cambiar su inclinación', 'se inclina más y sale del mismo punto', 'sale de más arriba y queda igual de inclinada'], va: 1 },
+        'Lo que se cobra por hora es la pendiente: cuánto sube la recta en cada hora. Al subirlo la recta se inclina más, pero sale del mismo punto, que es el cargo fijo.',
+        'Deja quietos el punto del comienzo y las horas; arrastra solo el punto de la mitad de la recta y cotiza en cada posición. Mira desde dónde sale cada recta.'),
+      plan('Hay dos planes, **A** y **B**. Cotiza con unas horas **antes** de que las rectas se crucen, otra vez **justo en el cruce** y otra **después**.',
+        { meta: 'cruce', usa: ['x'], ini: { a: [24, 1], b: [12, 3], x: 2 }, frase: 'El plan B, de menor cargo fijo y más por hora, cuesta menos que A', ops: ['siempre', 'solo antes del cruce', 'solo después del cruce'], va: 1 },
+        'A cobra 24 fijos y 1 por hora; B, 12 fijos y 3 por hora. Con 6 horas los dos cuestan 30. Antes conviene B, el de menor cargo fijo; después conviene A, que sube más despacio.',
+        'Arrastra el marcador de las horas bajo la gráfica y cotiza a cada lado del punto donde las rectas se juntan y justo encima de él. Compara las dos columnas.'),
+      plan('Arma el plan **B** para que con **8 horas** cueste **lo mismo que A** y tenga un **cargo fijo menor** que el de A. Cotízalo con **8 horas**; cuenta tu **último ensayo**.',
+        { meta: 'armar', usa: ['b', 'x'], ini: { a: [20, 1], b: [0, 4], x: 8 }, x: 8 },
+        'Con 8 horas A cuesta 20 + 8 = 28. Un plan B con menos cargo fijo tiene que cobrar más por hora: 12 fijos y 2 por hora, o 4 fijos y 3 por hora, también dan 28.',
+        'Calcula primero cuánto cuesta A con 8 horas. Después escoge un cargo fijo más bajo para B y ajusta lo que cobra por hora hasta llegar a ese mismo total.'),
+    ],
+  }, {
+    world: 'icf-ma-datos', id: 'icf-lab-recta', lab: true, title: 'Recta de datos', resumen: 'Cuatro misiones: promedio, mediana y moda.', tras: 'icf-ma-datos-2',
+    ex: [
+      rec('¿Qué les pasa a los centros si **crece solo el dato más grande**? Mide con ese dato en **3 sitios distintos**, **sin mover** los otros cuatro.',
+        { meta: 'extremo', usa: ['d'], ini: { d: [2, 3, 4, 5, 6] }, frase: 'Si solo crece el dato más grande,', ops: ['suben el promedio y la mediana', 'sube el promedio y la mediana no cambia', 'no cambia ninguno de los dos'], va: 1 },
+        'El promedio (la media) reparte la suma entre todos: si un dato crece, la suma crece y el promedio sube. La mediana es el dato del centro, y el mayor se aleja sin cambiar quién está en la mitad.',
+        'Deja quietos cuatro datos y arrastra únicamente el que está más a la derecha. Mide en cada sitio y compara las dos columnas.'),
+      rec('¿Cuánto mueve el promedio **un solo dato**? Mide con **un solo dato** en **3 sitios**, dos de ellos separados **5 unidades**, con los demás quietos.',
+        { meta: 'uno', usa: ['d'], ini: { d: [2, 4, 6, 7, 11] }, frase: 'Si de cinco datos uno solo sube 5 unidades, el promedio sube', ops: ['5 unidades', '1 unidad', 'nada'], va: 1 },
+        'La suma sube 5 y se reparte entre los cinco datos: a cada uno le toca 1. Por eso el promedio sube 1 unidad, aunque el dato se haya movido 5.',
+        'Escoge un dato y no toques los demás. Mide, muévelo cinco pasos y vuelve a medir; después compara cuánto cambió el promedio.'),
+      rec('Arma **5 datos** cuyo **promedio sea 6** y cuya **mediana sea 4**. Cuenta tu **último ensayo**.',
+        { meta: 'media', usa: ['d'], ini: { d: [1, 2, 3, 4, 5] }, pide: { media: 6, mediana: 4 } },
+        'Con mediana 4, dos datos no pasan de 4 y otros dos no bajan de 4. Para que el promedio sea 6 los cinco deben sumar 30: los datos grandes suben el promedio sin mover la mediana.',
+        'La mediana es el dato del centro cuando se ordenan. El promedio pide una suma: calcula cuánto deben sumar los cinco y pon lo que falte lejos del centro.'),
+      rec('Arma **5 datos** con **promedio 6**, **mediana 5** y **una sola moda: 3**. Cuenta tu **último ensayo**.',
+        { meta: 'moda', usa: ['d'], ini: { d: [4, 5, 6, 7, 8] }, pide: { media: 6, mediana: 5, moda: 3 } },
+        'El 3 va dos veces y el 5 queda en el centro. Para sumar 30, los dos datos grandes quedan por encima del 5 y suman 19: por ejemplo 8 y 11.',
+        'Empieza por la moda y la mediana, que dicen qué datos se repiten y cuál queda en el centro. Al final ajusta los dos más grandes para completar la suma.'),
+    ],
+  }, {
     world: 'icf-cn-electrico', id: 'icf-lab-circuito', lab: true, title: 'Circuitos por casillas', resumen: 'Cuatro misiones: serie, paralelo y voltaje.',
     ex: [
       cir('¿Qué pasa al poner bombillos **en serie**? Con la **misma pila**, mide con **1, 2 y 3 bombillos** en la **misma rama**, con las otras ramas **abiertas**.',
@@ -34,7 +78,7 @@ const PI_LABS = (() => {
         'Mide primero cuánto lleva una sola rama con uno, con dos y con tres bombillos. En paralelo las corrientes de las ramas se suman: busca cuáles dan lo que se pide.'),
     ],
   }, {
-    world: 'icf-cn-movimiento', id: 'icf-lab-empuje', lab: true, title: 'Empujar y rozar', resumen: 'Cuatro misiones: fuerza neta, roce y aceleración.',
+    world: 'icf-cn-movimiento', tras: 'icf-cn-movimiento-2', id: 'icf-lab-empuje', lab: true, title: 'Empujar y rozar', resumen: 'Cuatro misiones: fuerza neta, roce y aceleración.',
     ex: [
       empuje('La caja **ya se está moviendo**. Cambiando **solo el empuje**, ensaya uno **menor** que el roce, uno **igual** y uno **mayor**.',
         { meta: 'v', usa: ['F', 'm'], ini: { ...quieta, F: 0, v0: 6 }, frase: 'Si el empuje sobre una caja en movimiento es igual al roce, la caja', ops: ['se va frenando', 'sigue a la misma velocidad', 'va cada vez más rápido'], va: 1 },
@@ -94,7 +138,7 @@ const PI_LABS = (() => {
         'Al calentar, las partículas empujan más fuerte. Piensa hacia dónde debe moverse el émbolo para que empujen como antes, y compara cuántas veces crecieron los kelvin.'),
     ],
   }, {
-    world: 'icf-cn-gases', id: 'icf-lab-disolucion', lab: true, title: 'Disoluciones', resumen: 'Cuatro misiones: concentración, saturación y calor.',
+    world: 'icf-cn-gases', tras: 'icf-cn-gases-2', id: 'icf-lab-disolucion', lab: true, title: 'Disoluciones', resumen: 'Cuatro misiones: concentración, saturación y calor.',
     ex: [
       disol('Una muestra tiene **15 g de sal en 100 g de agua**. Prepara en **200 g de agua** una disolución con **esa misma concentración**. Cuenta tu **último ensayo**.',
         { meta: 'conc', usa: ['m', 'w'], ini: sal, muestra: { m: 15, w: 100 }, agua: 200 },

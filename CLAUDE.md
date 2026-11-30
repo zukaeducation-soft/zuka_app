@@ -342,7 +342,8 @@ cualquier `L(x) = R(x)`). Reutilizables:
   `tests/lab-pendulo.test.js`, robot `tests/robot-lab.js`): el estudiante ensaya, el cuaderno anota y la gráfica se dibuja sola; se
   califica la conclusión **y** que los ensayos sean justos (solo cambia una cosa). No es un ejercicio de lección: `PI_LABS`
   (`js/courses/preicfes-labs.js`) cuelga en `unit.labs`, sale como tarjeta al final del camino del mundo y se abre con `startLesson`
-  (`lab: true`, sin video; candado del primer nivel del mundo en `llave`: todo lo que mire candados usa `l.llave || l.id`). Kit
+  (`lab: true`, sin video; candado de su nivel en `llave`, el primero del mundo o el de `tras`, la lección que enseña su
+  contenido: todo lo que mire candados usa `l.llave || l.id`). Kit
   `js/games/lab-kit.js`: `LAB.juego(nombre, d)` pone estado, calificación, cuaderno, gráfica, conclusión y corrección (misión sin
   `ops` = armar algo, cuenta el último ensayo) y `LAB.asas` los gestos; cada laboratorio pone modelo y aparato (SVG de 340 de
   ancho). Hechos: `lab-pendulo` (Indagación Científica) y `lab-disolucion` (Gases y Disoluciones, plan
@@ -350,7 +351,11 @@ cualquier `L(x) = R(x)`). Reutilizables:
   disoluciones; plan `2026-11-30-laboratorio-piston`: gas ideal con P = n·T/(500·V), la presión solo se ve al tocar «Medir») y
   `lab-empuje` (Movimiento y Fuerzas, plan `2026-11-30-laboratorio-empuje`: roce μ·m·10, se empuja al tocar «Empujar 2 s»)
   y `lab-circuito` (Electricidad, plan `2026-11-30-laboratorio-circuitos`: tres ramas de tres casillas, bombillos de 4 Ω; una
-  rama cerrada sin bombillo es cortocircuito). Con él queda completa la tanda 1 de la spec.
+  rama cerrada sin bombillo es cortocircuito). Con él queda completa la tanda 1 de la spec. **Tanda 2 (Matemáticas)**:
+  `lab-recta` (Datos y Gráficas, plan `2026-11-30-laboratorio-recta-datos`: cinco datos de 0 a 12; media, mediana y moda se
+  ven al tocar «Medir»; un punto de la gráfica puede decir su `serie` y su ensayo `i`) y `lab-planes` (Funciones Lineales,
+  plan `2026-11-30-laboratorio-rectas-planes`: cargo fijo más valor por hora; su plano es la gráfica, `grafica` devuelve
+  `null`).
   Un botón del aparato actúa **al soltar un toque quieto** (apoyar el dedo para desplazar no cuenta) y el ensayo se anota de
   una vez; la animación solo muestra. Un
   mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
@@ -372,6 +377,10 @@ Spec `2026-11-25-instituciones`, pruebas `tests/instituciones.test.js`. `/instit
 (gestores y docentes; `?demo` = datos inventados), `/admin#instituciones`, sección `#pz-inst` de la landing; cuentas puras en
 `js/instituciones.js`, metas del estudiante en `js/metas.js`. La base es `supabase/migrations/20261125000001_instituciones.sql`
 (aplicada el 2026-11-25; se prueba antes con pglite). El acceso por contrato no se copia a `accesos`: lo mira `privado.puede`.
+
+**Aspecto de los tableros** (2026-11-30, spec `2026-11-30-tableros-aspecto`): administración, gestor y docente usan `admin/aspecto.css` (va de último; menú oscuro con la marca, colores `--z1`…`--z4` en claro y oscuro) y las piezas de `admin/bi.js`. Una pantalla nueva ahí toma el aspecto sola; al cambiar esos archivos, subir su `?v=` en los dos `index.html`.
+
+**Códigos del panel** (2026-11-30, spec `2026-11-30-codigos-separados`): separados en Instituciones (gestor, docentes, estudiantes), Clientes (filtro por curso y fecha, lo más reciente primero) y Otros; cuentas en `admin/codigos.js`. La consulta `codigos_de_institucion` está en producción desde el 2026-11-30 (respaldo: el panel de cada institución).
 
 ## Interfaz compacta en computador
 
