@@ -1,4 +1,4 @@
-// Boceto a mano con Rough.js en las lecciones de Geometría (spec 2026-11-30-boceto-geometria).
+// Boceto a mano con Rough.js y encuadre en las lecciones de Razonamiento lógico (spec 2026-11-30-boceto-geometria).
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -16,19 +16,41 @@ test('Rough.js viene con la app, con su licencia, antes del boceto', () => {
   assert.ok(shell().includes("'js/vendor/rough.min.js'") && shell().includes("'js/boceto.js'"));
 });
 
-test('solo se aplica a Geometría y se apaga con una bandera', () => {
+test('se aplica a los 16 mundos de Razonamiento lógico, no a la lectura ni a otros cursos', () => {
   const B = get(loadScripts(['js/boceto.js']), 'BOCETO');
   assert.strictEqual(B.on, true);
-  assert.ok(B.aplica('pu-ge-1') && B.aplica('pu-ge-6'));
-  assert.ok(!B.aplica('pu-cm-1') && !B.aplica('alg-0a') && !B.aplica(undefined));
-  B.on = false;
-  assert.ok(!B.aplica('pu-ge-1'));
+  assert.strictEqual(B.encuadra, true);
+  const raz = fs.readFileSync(path.join(ROOT, 'js/courses/preuda-razonamiento.js'), 'utf8');
+  const mundos = [...new Set([...raz.matchAll(/'(pu-[a-z]{2}-)\d/g)].map(m => m[1]))];
+  assert.strictEqual(mundos.length, 16);
+  for (const m of mundos) assert.ok(B.aplica(m + '1'), m);
+  const lec = fs.readFileSync(path.join(ROOT, 'js/courses/preuda-lectura.js'), 'utf8');
+  for (const m of new Set([...lec.matchAll(/'(pu-[a-z]{2}-)\d/g)].map(x => x[1]))) assert.ok(!B.aplica(m + '1'), m);
+  assert.ok(!B.aplica('alg-0a') && !B.aplica('icf-ma-1') && !B.aplica(undefined));
+});
+
+test('encuadre: el lienzo de una explicación toma la caja de su figura, centrada, con tope y sin crecer hacia abajo sin fin', () => {
+  const B = get(loadScripts(['js/boceto.js']), 'BOCETO');
+  const vb = { x: 0, y: 0, w: 340, h: 220 };
+  // La figura de la captura del usuario: unos 120 × 120 en un lienzo de 340 × 220.
+  const m = B.marco(vb, { x: 150, y: 60, w: 120, h: 120 });
+  assert.ok(m.w < 200 && m.h < 200 && m.z > 1.7, JSON.stringify(m));
+  assert.ok(Math.abs(m.x + m.w / 2 - 210) < 0.2 && Math.abs(m.y + m.h / 2 - 120) < 0.2, 'centrada');
+  assert.ok(m.x <= 150 && m.x + m.w >= 270 && m.y <= 60 && m.y + m.h >= 180, 'la figura cabe entera');
+  assert.ok(m.h <= 1.15 * m.w + 0.2, 'no más alta que 1.15 veces su ancho');
+  const p = B.marco(vb, { x: 160, y: 100, w: 2, h: 2 });
+  assert.ok(p.w >= 340 / B.max - 0.2 && p.z <= B.max, 'con tope');
+  assert.strictEqual(B.marco(vb, { x: 5, y: 5, w: 330, h: 210 }), null, 'la que ya llena no se toca');
+  assert.strictEqual(B.marco(vb, null), null);
+  const u = B.une({ x: 0, y: 0, w: 10, h: 10 }, { x: 5, y: -5, w: 20, h: 5 });
+  assert.strictEqual(JSON.stringify(u), JSON.stringify({ x: 0, y: -5, w: 25, h: 15 }));
 });
 
 test('poca aspereza, vértices exactos y semilla estable por pieza', () => {
   const B = get(loadScripts(['js/boceto.js']), 'BOCETO');
   const o = B.opciones(1.8, 7, null);
   assert.ok(o.roughness <= 1 && o.preserveVertices === true && o.seed === 7);
+  assert.strictEqual(B.opciones(1.8, 7, [4, 5], 2).strokeWidth, 0.9, 'con el lienzo acercado el trazo se adelgaza');
   assert.strictEqual(B.semilla('line.xl la#1'), B.semilla('line.xl la#1'));
   assert.notStrictEqual(B.semilla('line.xl la#1'), B.semilla('line.xl la#2'));
   assert.ok(B.semilla('x') >= 1);

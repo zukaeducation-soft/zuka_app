@@ -1,4 +1,4 @@
-# Boceto a mano en Geometría (Rough.js) · 2026-11-30
+# Boceto a mano en Razonamiento lógico (Rough.js) · 2026-11-30
 
 Pedido del usuario: subir la calidad de las ilustraciones de las lecciones. De la lista de librerías que pasó, se eligió
 **Rough.js** (SVG, ~28 KB, MIT) porque encaja con lo que ya hay (escenas SVG de Explora y de los ejercicios, anime.js) sin
@@ -28,3 +28,21 @@ scripts de `index.html`, los archivos y `tests/boceto.test.js`. Para extenderlo 
 `tests/boceto.test.js`: Rough.js viene con la app antes del boceto, solo se aplica a los prefijos y se apaga con la bandera,
 opciones sobrias y semilla estable, y la lección dice su id. Revisado en capturas a 375 × 760 (oscuro y claro) y 1100 × 680
 en `pu-ge-1`, `pu-ge-2` y `pu-ge-3`.
+
+## Segunda parte (el mismo día): todo Razonamiento lógico y el tamaño de las figuras
+
+Al usuario le gustó y lo pidió para todo el componente de matemáticas del Preuniversitario (Razonamiento lógico, 16 mundos:
+`BOCETO.prefijos`). También mostró una explicación de `pu-ge-2` en computador con la figura diminuta en el centro de un lienzo
+enorme, y dijo que en el celular pasaba lo mismo.
+
+- **Encuadre de las explicaciones por momentos** (`XPD.dibujo` con `p.momentos`, envuelta por `js/boceto.js`): al montar se
+  dibujan en una capa invisible todos los momentos, se mide la caja que ocupan y el viewBox pasa a ser esa caja con margen
+  (`BOCETO.marco`: centrada, sin acercar más de ×2.2, nunca más alta que 1.15 veces su ancho). Como la caja es la de todos los
+  momentos, la cámara no se mueve durante la explicación. El trazo a mano se adelgaza en la raíz del acercamiento.
+- En celular el lienzo va a todo el ancho (alto máximo: media pantalla). En computador, `css/escritorio.css` deja que una
+  explicación encuadrada (`[data-zoom]`) llegue a 2/5 del alto de la ventana (`--xp-wz`), el tope que ya fija
+  `tests/escritorio.test.js`; las demás escenas siguen con 1/3.
+- Los ejercicios y «Tu turno» no se encuadran: su espacio vacío es para que la figura crezca al arrastrar. Se probó primero
+  acercarlos con un transform de CSS y las manijas quedaban enormes y la figura se salía al crecer; se descartó.
+- Revisado con capturas a 375 × 760, 820 × 1180 y 1440 × 820 (`pu-ge-2`, `pu-ge-4`, `pu-gr-1`, `pu-es-1`, `pu-ar-1`,
+  `pu-pr-1`, `pu-co-1`): en `pu-ge-2` la figura pasó de unos 120 px a unos 330 px en celular.
