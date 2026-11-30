@@ -29,7 +29,7 @@ test('arriba solo la racha y la experiencia, más grandes', () => {
 test('racha y experiencia solo dentro de un curso; la pestaña Perfil se llama «Tú» y no trae el progreso por curso', () => {
   assert.match(css, /body:not\(\[data-tab=learn\]\):not\(\[data-tab=gym\]\) #topbar \{ display: none; \}/);
   assert.match(css, /body:not\(\[data-tab=learn\]\):not\(\[data-tab=gym\]\) #view \{ padding-top: env\(safe-area-inset-top\); \}/);
-  assert.match(html, /<button data-tab="profile">Tú<\/button>/);
+  assert.match(html, /<button data-tab="profile">[^]*?<span class="tab-t">Tú<\/span><\/button>/);
   const prof = app.slice(app.indexOf('function renderProfile'), app.indexOf('function renderSettings'));
   assert.doesNotMatch(prof, /Progreso por curso|prog-row/);
 });

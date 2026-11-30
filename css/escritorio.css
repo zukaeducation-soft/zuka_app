@@ -3,31 +3,32 @@
    de celular: menú a la izquierda con el logo, las secciones y la racha; contenido centrado; la lección en un
    panel amplio; el video vertical en el centro con paneles a los lados; hojas y entrada como ventanas centradas. */
 
-.tb-logo-d, .tb-admin, .ls-sides, .xp-riel, .dk { display: none; }
-.tb-pie, .cv-side, .cv-main { display: contents; }
+.tb-logo-d, .tab-admin, .yo-ini, .yo-txt, .ls-sides, .xp-riel, .dk { display: none; }
+.cv-side, .cv-main { display: contents; }
 
 @media (min-width: 1000px) {
   /* el menú va a la izquierda (spec 2026-11-24-menu-lateral): nada se acomoda encima de él */
-  :root { --tabbar-h: 0px !important; --nav-h: 0px; --side: 244px; --gut: max(32px, calc(50% - 780px)); }
+  :root { --tabbar-h: 0px !important; --nav-h: 0px; --side: 244px; --barra: 60px; --gut: max(32px, calc(50% - 780px)); }
   body { background: var(--bg); }
   #app { max-width: none; border: 0; padding-left: var(--side); }
 
-  /* ---- riel: logo arriba, secciones (el #tabbar) y, abajo, racha, XP y el panel de quien administra ---- */
+  /* ---- riel: logo arriba, las secciones (el #tabbar, con «Administrar») y abajo el perfil ---- */
   #topbar, body:not([data-tab=learn]):not([data-tab=gym]) #topbar, body[data-tab=clips] #topbar {
     position: fixed; left: 0; top: 0; bottom: 0; width: var(--side); display: flex; flex-direction: column; align-items: stretch; justify-content: space-between;
     gap: 16px; padding: 22px 16px 18px; border: 0; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--card) 55%, var(--bg));
   }
   .tb-logo-d { display: flex; align-items: center; align-self: flex-start; padding: 6px 10px; border-radius: 10px; }
   .tb-logo-d .logo { height: 34px; }
-  .tb-pie { display: grid; gap: 10px; }
-  #topbar .tb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: auto; margin: 0; }
-  #topbar .tb-stat { justify-content: center; padding: 9px 8px; font-size: 16px; border-radius: 14px; }
+  /* racha y experiencia: arriba a la derecha y solo dentro de un curso, como en el celular */
+  /* (alineadas con el borde derecho del contenido, --gut; la franja la deja libre el margen de #view) */
+  #topbar .tb-stats { position: fixed; top: 0; right: max(32px, calc(50% - var(--side) / 2 - 780px)); height: var(--barra); display: flex; align-items: center; gap: 8px; width: auto; margin: 0; }
+  #topbar .tb-stat { gap: 6px; padding: 7px 14px 7px 10px; font-size: 16px; }
   #topbar .tb-stat .i { width: 21px; height: 21px; }
-  .tb-admin { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line)); color: var(--ink); font-size: 15.5px; font-weight: 600; text-decoration: none; }
-  .tb-admin .i { width: 21px; height: 21px; flex: none; color: var(--brand); } .tb-admin:hover { background: color-mix(in srgb, var(--brand) 12%, transparent); }
+  body:not([data-tab=learn]):not([data-tab=gym]) #topbar .tb-stats { display: none; }
+  body:is([data-tab=learn], [data-tab=gym]) #view { margin-top: var(--barra); }
   #tabbar, body[data-tab=clips] #tabbar {
-    position: fixed; left: 0; top: 92px; width: var(--side); right: auto; bottom: auto; height: auto; z-index: 6; display: flex; flex-direction: column; gap: 4px;
-    align-items: stretch; padding: 0 16px; border: 0; background: none; transform: none; opacity: 1; pointer-events: auto;
+    position: fixed; left: 0; top: 92px; width: var(--side); right: auto; bottom: 0; height: auto; z-index: 6; display: flex; flex-direction: column; gap: 4px;
+    align-items: stretch; padding: 0 16px 18px; border: 0; background: none; transform: none; opacity: 1; pointer-events: auto;
   }
   #tabbar button, body[data-tab=clips] #tabbar button {
     flex: none; flex-direction: row; justify-content: flex-start; gap: 14px; padding: 13px 14px; font-size: 16.5px; font-weight: 500; color: var(--mute); border-radius: 14px; transition: background-color .15s ease, color .15s ease;
@@ -38,6 +39,16 @@
   #tabbar button.on .i, body[data-tab=clips] #tabbar button.on .i { color: var(--brand) !important; }
   body[data-tab=clips]:has(.clip.in-feed:not(.paused)) #tabbar { transform: none; opacity: 1; pointer-events: auto; }
   body.in-lesson #tabbar { display: none; }
+  #tabbar .tab-admin:not([hidden]) { display: flex; align-items: center; gap: 14px; padding: 13px 14px; font-size: 16.5px; font-weight: 500; color: var(--mute); border-radius: 14px; text-decoration: none; white-space: nowrap; }
+  #tabbar .tab-admin .i { width: 22px; height: 22px; flex: none; } #tabbar .tab-admin:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  /* el perfil, abajo: iniciales y nombre */
+  body #tabbar button[data-tab="profile"] { margin-top: auto; gap: 12px; padding: 10px; border: 1px solid var(--line); text-align: left; }
+  body #tabbar button[data-tab="profile"].on { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+  #tabbar [data-tab="profile"] > .i, #tabbar .tab-t { display: none; }
+  #tabbar .yo-ini { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--brand); color: var(--on-brand); font: 600 15px var(--display); }
+  #tabbar button .yo-ini .i, #tabbar button.on .yo-ini .i { width: 22px; height: 22px; padding: 0; background: none; color: var(--on-brand) !important; }
+  #tabbar .yo-txt { display: grid; min-width: 0; max-width: 100%; line-height: 1.25; }
+  #tabbar .yo-nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-size: 15px; font-weight: 600; } #tabbar .yo-txt small { color: var(--mute); font-size: 12.5px; }
 
   /* ---- contenido centrado ---- */
   #view { scrollbar-width: thin; }
@@ -271,16 +282,19 @@
   :root { --side: 96px; }
   #topbar, body:not([data-tab=learn]):not([data-tab=gym]) #topbar, body[data-tab=clips] #topbar { padding: 18px 10px 14px; }
   .tb-logo-d { align-self: center; padding: 4px; width: 46px; overflow: hidden; justify-content: flex-start; }
-  #topbar .tb-stats { grid-template-columns: 1fr; }
-  #tabbar, body[data-tab=clips] #tabbar { padding: 0 10px; }
+  #tabbar, body[data-tab=clips] #tabbar { padding: 0 10px 12px; }
   #tabbar button, body[data-tab=clips] #tabbar button { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: 12.5px; }
-  .tb-admin { flex-direction: column; gap: 4px; padding: 9px 2px; font-size: 12px; text-align: center; }
+  #tabbar .tab-admin:not([hidden]) { flex-direction: column; justify-content: center; gap: 5px; padding: 11px 2px; font-size: 12.5px; }
+  body #tabbar button[data-tab="profile"] { gap: 4px; padding: 8px 4px; text-align: center; }
+  #tabbar .yo-txt small { display: none; } #tabbar .yo-nom { font-size: 12px; }
 }
 @media (min-width: 1000px) and (max-height: 528px) {
-  #topbar .tb-stats { display: none; }
+  :root { --barra: 48px; }
   #tabbar, body[data-tab=clips] #tabbar { top: 72px; gap: 0; }
   #tabbar button, body[data-tab=clips] #tabbar button { padding-block: 8px; }
-  .tb-admin { padding-block: 7px; }
+  #tabbar .tab-admin:not([hidden]) { padding-block: 8px; }
+  #tabbar, body[data-tab=clips] #tabbar { padding-bottom: 8px; }
+  body #tabbar button[data-tab="profile"] { padding-block: 5px; } #tabbar .yo-ini { width: 30px; height: 30px; font-size: 12.5px; }
 }
 @media (min-width: 1000px) and (max-width: 1199px) {
   .learn.cv, .learn.cv-world { grid-template-columns: 300px minmax(0, 1fr); gap: 0 28px; }

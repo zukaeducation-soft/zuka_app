@@ -109,6 +109,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   **Mis cursos** (`renderMyCourses`): cada curso sobre su plato con avance; el elegido con cifras en fichas; el sendero son platos en
   el color de cada mundo (el borde se llena con el avance, la lámina va en el pozo) y el detalle del mundo toma su color, con las
   lecciones numeradas en platos pequeños. En celular, cursos y componentes se deslizan en una fila.
+  **Menú lateral en computador** (pedido del 2026-11-30): «Administrar» es una opción más, bajo Tienda (`.tab-admin`, solo del
+  administrador), y abajo va el perfil «Tú» con iniciales y nombre (`menuLateral`, `.yo-ini`, `.yo-nom`). La racha y los XP **no van
+  en el menú**: salen arriba a la derecha solo dentro de un curso y su gimnasio (franja `--barra`) y en el Inicio (`.hm-chips`).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

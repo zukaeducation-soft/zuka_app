@@ -27,8 +27,8 @@ test('los paneles dicen qué lección es, la parte del video y el recorrido', ()
 test('solo cambia desde 1000 px: el celular queda igual', () => {
   const css = read('css/escritorio.css');
   const fuera = css.replace(/@media \(min-width: 1000px\)[^]*$/, '');
-  assert.match(fuera, /^[^{]*\.tb-logo-d, \.tb-admin, \.ls-sides, \.xp-riel, \.dk \{ display: none; \}/m);
-  assert.doesNotMatch(fuera.replace(/\.tb-logo-d, \.tb-admin, \.ls-sides, \.xp-riel, \.dk \{ display: none; \}/, '').replace('.tb-pie, .cv-side, .cv-main { display: contents; }', ''), /\{/, 'fuera del bloque de escritorio no hay más reglas');
+  assert.match(fuera, /^[^{]*\.tb-logo-d, \.tab-admin, \.yo-ini, \.yo-txt, \.ls-sides, \.xp-riel, \.dk \{ display: none; \}/m);
+  assert.doesNotMatch(fuera.replace(/\.tb-logo-d, \.tab-admin, \.yo-ini, \.yo-txt, \.ls-sides, \.xp-riel, \.dk \{ display: none; \}/, '').replace('.cv-side, .cv-main { display: contents; }', ''), /\{/, 'fuera del bloque de escritorio no hay más reglas');
   assert.match(read('js/escritorio.js'), /const ESCRITORIO_MIN = 1000;/);
 });
 
@@ -38,7 +38,12 @@ test('menú de escritorio a la izquierda, con el logo y quien administra; el vid
   assert.match(css, /--tabbar-h: 0px !important/);
   assert.match(css, /\.lesson\.clip-mode \{ --clipw: min\(calc\(\(calc\(100 \* var\(--dvh\)\) - 120px\) \* 9 \/ 16\), calc\(calc\(100 \* var\(--dvw\)\) - 760px\)\)/);
   assert.match(css, /#app \{[^}]*padding-left: var\(--side\)/);
-  assert.match(app, /cuentaEsAdmin\(\) \? `<a class="tb-admin" href="admin\/">/);
+  // «Administrar» es una opción más del menú, bajo Tienda, y solo del administrador; abajo, el perfil (2026-11-30)
+  assert.match(read('index.html'), /data-tab="tienda">Tienda<\/button>\s*<a class="tab-admin" data-admin href="admin\/" hidden>[\s\S]*?<button data-tab="profile">[\s\S]*?yo-ini[\s\S]*?yo-nom/);
+  assert.match(app, /ad\.hidden = !cuentaEsAdmin\(\)/);
+  assert.doesNotMatch(app, /tb-admin|tb-pie/);
+  assert.match(css, /body #tabbar button\[data-tab="profile"\] \{ margin-top: auto;/, 'el perfil, abajo del menú');
+  assert.match(css, /#topbar \.tb-stats \{ position: fixed; top: 0; right: /, 'racha y XP arriba, fuera del riel');
   assert.match(app, /class="tb-logo-d"[^`]*data-home/);
   assert.match(app, /<div class="ls-sides"><\/div>/);
   assert.match(app, /leccionLados\(root, c, l, queue, review >= 0 \? reviewPos : pos, n, clips\[n\]\);/);
@@ -139,4 +144,18 @@ test('dentro de un curso: portada a un lado y componentes, mundos o lecciones en
   assert.ok(h.includes('class="ok"') && h.includes('Cálculo &lt;Mental&gt;') && !h.includes('Otro'));
   assert.match(get(c2, 'dkLeccionHTML')({ id: 'a', ex: [1, 2] }), /Explicación interactiva · 2 ejercicios/);
   assert.match(get(c2, 'dkLeccionHTML')({ id: 'b', ex: [1] }), /Video de 3 min/);
+});
+
+// ---- menú lateral (2026-11-30): perfil abajo, «Administrar» en el menú, racha y XP fuera del riel ----
+test('menú lateral: las iniciales del perfil, el nombre al día y los XP totales en el Inicio', () => {
+  const app = read('js/app.js');
+  const src = app.slice(app.indexOf('const inicialesDe = '), app.indexOf('\n', app.indexOf('const inicialesDe = ')));
+  const ini = new Function(`${src}; return inicialesDe;`)();
+  assert.equal([ini('Norbey Hurtado Cano'), ini('  ana '), ini(''), ini(undefined)].join('|'), 'NH|A||');
+  assert.match(app, /menuLateral\(\);\n\}/, 'renderTop pinta el menú');
+  assert.equal((read('js/perfil.js').match(/save\(\); menuLateral\(\);/g) || []).length, 2, 'al cambiar el nombre se actualiza');
+  const css = read('css/escritorio.css');
+  assert.match(css, /#tabbar button\.on \.yo-ini \.i \{[^}]*color: var\(--on-brand\) !important/, 'el icono del perfil se ve con la pestaña elegida');
+  assert.match(css, /#tabbar \.yo-nom \{ white-space: nowrap;/, 'un nombre largo se recorta');
+  assert.match(read('js/inicio.js'), /class="hm-total"[^\n]*shortNum\(S\.xp\)\} XP/);
 });

@@ -169,13 +169,32 @@ function renderTop() {
   // Solo racha y experiencia, más grandes; sin la marca ni las vidas (las vidas se ven dentro de la lección).
   // Pedido del 2026-11-19: la app ocupa la pantalla de arriba abajo (spec 2026-11-19-pantalla-completa).
   $('#topbar').innerHTML = `<button class="tb-logo-d" type="button" data-home aria-label="Ir al inicio">${zukaWord()}</button>
-    <div class="tb-pie">${cuentaEsAdmin() ? `<a class="tb-admin" href="admin/">${ICON.gear}<span>Administrar</span></a>` : ''}<div class="tb-stats">
+    <div class="tb-stats">
       <button class="tb-stat streak${S.lastDay === today() ? ' lit' : ''}" data-streak aria-label="Racha: ${streakNow()} ${streakNow() === 1 ? 'día' : 'días'}. Ver tu actividad">${ICON.flame}<b>${streakNow()}</b></button>
       <span class="tb-stat xp" title="Experiencia: ${S.xp} XP">${ICON.bolt}<b>${shortNum(S.xp)}</b></span>
-    </div></div>`;
+    </div>`;
   $('#topbar [data-streak]').onclick = openStreakSheet;
   $('#topbar [data-home]').onclick = () => { profileSub = null; go('home'); };   // logo del menú de escritorio (css/escritorio.css)
+  menuLateral();
 }
+// Menú lateral del computador (pedido del 2026-11-30): «Administrar» es una opción más, bajo Tienda, y solo la ve el
+// administrador; abajo va el perfil con el nombre y sus iniciales. La racha y los XP van arriba (dentro de un curso) y en el
+// Inicio. En el celular el menú de abajo no cambia.
+function menuLateral() {
+  const ad = $('#tabbar [data-admin]');
+  if (ad) {
+    ad.hidden = !cuentaEsAdmin();
+    if (!ad.querySelector('svg')) ad.insertAdjacentHTML('afterbegin', ICON.gear);
+  }
+  const nom = $('#tabbar .yo-nom'), ini = $('#tabbar .yo-ini');
+  if (!nom || !ini) return;
+  const quien = (S.name || (typeof Cuenta !== 'undefined' && Cuenta.perfil?.nombre) || '').trim();
+  nom.textContent = quien || 'Tu perfil';
+  const letras = inicialesDe(quien);
+  if (letras) ini.textContent = letras; else ini.innerHTML = ICON.user;
+}
+// Iniciales de un nombre (una o dos letras). Pura.
+const inicialesDe = n => (n || '').trim().split(/\s+/).slice(0, 2).map(x => [...x][0] || '').join('').toUpperCase();
 
 // ---- hojas inferiores ----
 // La hoja es un diálogo modal (spec 2026-11-18-foco-y-teclado): lleva el foco adentro, Tab da la vuelta sin salirse,

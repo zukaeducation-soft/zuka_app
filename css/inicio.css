@@ -8,7 +8,7 @@
 
 /* ---- Inicio: saludo, semana y meta ---- */
 .hm-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 14px; align-items: center; padding: 22px 18px; border-radius: 20px; border: 1px solid var(--line); background: var(--card); }
-.hm-hola { display: contents; } .hm-hero .home-head h1 { font-size: clamp(28px, 7.4vw, 50px); line-height: 1.06; letter-spacing: -.015em; } .hm-hero .home-head { grid-column: 1; } .hm-meta, .hm-sem, .hm-racha { grid-column: 1 / -1; } .hm-meta { font-size: 16px; line-height: 1.45; color: var(--mute); } .hm-meta b { color: var(--ink); }
+.hm-hola { display: contents; } .hm-hero .home-head h1 { font-size: clamp(28px, 7.4vw, 50px); line-height: 1.06; letter-spacing: -.015em; } .hm-hero .home-head { grid-column: 1; } .hm-meta, .hm-sem, .hm-chips { grid-column: 1 / -1; } .hm-meta { font-size: 16px; line-height: 1.45; color: var(--mute); } .hm-meta b { color: var(--ink); }
 .hm-aro { grid-column: 2; grid-row: 1; display: grid; justify-items: center; gap: 4px; transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .2s ease-out; } .hm-aro .aro { --c: var(--gold); width: 108px; } .hm-aro .aro-in { width: 74%; } .hm-aro .m-hello { width: 100%; margin: 0; } .hm-aro .aro.lleno { --c: var(--ok); } .hm-aro .aro > svg circle { stroke-width: 7; } .hm-xp { font-size: 14.5px; color: var(--mute); } .hm-xp b { font: 600 19px var(--display); color: var(--ink); }
 .hm-sem { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; max-width: 480px; }
 .hm-sem li { display: grid; justify-items: center; gap: 4px; min-width: 0; } .hm-sem small { font-size: 13px; font-weight: 600; color: var(--mute); } .hm-sem li > b { min-height: 17px; font: 600 12px/17px var(--font); color: var(--fire-ink); font-variant-numeric: tabular-nums; }
@@ -18,6 +18,8 @@
 .hm-sem li:not(.lit) .pl-cara { background: var(--pl); } .hm-sem li:not(.lit) .pl-lado { background: color-mix(in srgb, var(--ink) 7%, var(--card)); }
 .hm-sem .today small { color: var(--ink); } .hm-sem .today .hm-plato::after { content: ''; position: absolute; inset: -4px -4px -8px; border-radius: 50%; border: 1.5px solid var(--brand); }
 .hm-sem .lit .hm-plato { --pl: var(--fire); --pl-pozo: color-mix(in srgb, var(--fire) 30%, #fff); color: #7a2b00; animation: hm-pop .5s cubic-bezier(.2, 1.5, .4, 1) both; } @keyframes hm-pop { from { scale: .3; opacity: 0; } }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 8px; } .hm-total { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; } .hm-total .i { width: 20px; height: 20px; color: var(--gold-ink); }
+@media (max-width: 599px) { .hm-chips { gap: 6px; } .hm-chips .hm-racha, .hm-chips .hm-total { gap: 7px; padding: 0 11px 0 9px; font-size: 14.5px; } .hm-tl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 .hm-racha { justify-self: start; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 55%, transparent); color: var(--ink); font-size: 15px; } .hm-racha .i { width: 18px; height: 18px; color: var(--mute); } .hm-racha .i:first-child { width: 22px; height: 22px; color: var(--fire); }
 
 /* cursos */

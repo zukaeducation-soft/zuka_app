@@ -99,8 +99,8 @@ function pfBind(root) {
   const ligaCarne = () => {
     const z = zona(), nom = $('.name-input', z), dorso = () => { $('.cn-frente', z).inert = pfVer.atras; $('.cn-dorso', z).inert = !pfVer.atras; };
     dorso(); inclina(z); cuentaBind(z);
-    if (!nom.readOnly) nom.oninput = () => { S.name = nom.value.trim(); save(); };
-    if (!nom.readOnly) nom.onchange = () => { S.name = nom.value = nom.value.trim(); save(); if (pfCarne().pose === 'letra') $('.cn-foto', z).innerHTML = pfCara(pfCarne()); };
+    if (!nom.readOnly) nom.oninput = () => { S.name = nom.value.trim(); save(); menuLateral(); };   // el nombre del menú lateral se actualiza al escribir
+    if (!nom.readOnly) nom.onchange = () => { S.name = nom.value = nom.value.trim(); save(); menuLateral(); if (pfCarne().pose === 'letra') $('.cn-foto', z).innerHTML = pfCara(pfCarne()); };
     nom.onkeydown = e => { if (e.key === 'Enter') nom.blur(); };
     z.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
