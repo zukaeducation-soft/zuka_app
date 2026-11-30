@@ -3,12 +3,12 @@
 // del examen (tema frente a tesis, lo que habla del tema pero no pesa). Textos breves propios.
 {
   xpAmplia('icf-lc-argumento-1', {
-    conecta: 'icf-lc-estructura-1',
+    conecta: 'icf-lc-inferir-3',
     desde: [
       ['Desde cero: qué es argumentar',
         xpMira('hoja', 'Antes de las palabras difíciles: **argumentar** es dar razones para que otro acepte una idea. Lo haces cuando pides permiso para salir.', { paras: [['Ma, déjame ir al paseo.'], ['Ya hice las tareas.'], ['Va la profesora y volvemos a las cinco.']] }, [
-          ['En la lección de la función del párrafo viste que cada parte tiene un oficio.', {}],
-          ['Aquí hay un oficio nuevo: convencer a alguien.', {}],
+          ['En la lección de hecho y opinión viste que una opinión se puede discutir.', {}],
+          ['Argumentar es defenderla para convencer a alguien.', {}],
           ['Lo que se quiere lograr es la tesis: ir al paseo.', { luz: [0], nota: { 0: 'tesis' } }],
           ['Lo que se da para lograrlo son las razones.', { luz: [1, 2], nota: { 1: 'razón', 2: 'razón' } }],
           ['Tesis más razones forman un argumento.', { luz: [0, 1, 2] }],

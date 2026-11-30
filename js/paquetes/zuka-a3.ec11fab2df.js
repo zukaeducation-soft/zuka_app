@@ -1047,6 +1047,254 @@ PI_MUNDOS.push((() => {
   ]);
 })());
 ;
+//#archivo js/courses/preicfes-lc-inferir.js
+// Preicfes · Lectura Crítica · mundo base «Leer entre Líneas» (spec 2026-11-30-preicfes-lc-inferir): deducir lo que no está
+// escrito, saber para qué se escribió un texto y separar hechos de opiniones. Cada lección trabaja un texto original con ocho
+// juegos de lectura distintos (siete en la lección, uno en el gimnasio); la evaluación usa otro texto con preguntas A–D.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+
+  const PANADERIA = {
+    id: 'icf-panaderia', title: 'La panadería de la esquina',
+    ficha: { autor: 'Taller de escritura', fuente: 'Cuentos de barrio', fecha: 'Marzo de 2026' },
+    paras: [
+      'En el barrio La Floresta nadie usaba despertador: bastaba el olor. A las cinco y media, la panadería de don Ramiro llenaba la cuadra de pan caliente. Por eso, el lunes, Sara abrió los ojos a las siete y media y supo que algo andaba mal. Desde la ventana vio la persiana abajo y, en el andén, a tres vecinos con la bolsa vacía. Era la primera vez en nueve años que la cuadra no olía a nada.',
+      'El martes la persiana siguió abajo. En la puerta apareció un papel escrito con letra grande y torcida: «Volvemos pronto». Sara reconoció enseguida la libreta de cuadros donde don Ramiro anotaba los pedidos, pero esa letra no era la suya, que era pequeña y pareja. Además, las matas del balcón, que él regaba cada tarde, tenían las hojas caídas.',
+      'El miércoles, a mediodía, un taxi se detuvo frente a la casa. Bajó Lucía, la hija de don Ramiro, que estudiaba en Manizales. Traía los ojos rojos, una maleta pequeña y una bolsa de la farmacia del hospital. Entró sin saludar a nadie. Esa noche, la luz de la cocina estuvo encendida hasta muy tarde. Desde su cuarto, Sara alcanzó a oír una voz que hablaba por teléfono y se quebraba a ratos.',
+      'El jueves, antes de que amaneciera, Sara oyó golpes en la panadería. Se asomó y vio a Lucía con harina hasta los codos, mirando el celular y repitiendo en voz baja las medidas. De la primera tanda salieron unos panes duros y oscuros, que terminaron en una caja junto a la puerta. De la segunda salió un olor que todos conocían. A las seis ya había fila.',
+      'Dos semanas después, un hombre con bastón se sentó en una silla de plástico junto al horno. No amasaba: probaba un pedacito de cada pan, cerraba los ojos y movía la cabeza. A veces sí, a veces no. Cuando decía que sí, Lucía lo anotaba en la libreta de cuadros y sonreía. Sara pidió dos panes de queso y se los comió allí mismo, todavía calientes. Los vecinos, mientras tanto, volvieron a dormir sin despertador.',
+    ],
+  };
+
+  const PILAS = {
+    id: 'icf-pilas', title: 'Esa pila que guardas en el cajón',
+    ficha: { autor: 'Comité ambiental del barrio', fuente: 'Volante de la junta', fecha: 'Abril de 2026' },
+    paras: [
+      'Doña Mercedes guardaba las pilas viejas en una lata de galletas. No sabía qué hacer con ellas y le daba pena botarlas. Un día abrió la lata y encontró varias hinchadas, cubiertas de un polvo blanco. «Pensé que era azúcar que se había colado», cuenta. No lo era: dos pilas se habían roto. Su nieto le preguntó para dónde iban las pilas cuando uno las botaba, y ella no supo qué contestar. Entonces decidió averiguarlo.',
+      'Muchas pilas contienen metales y otras sustancias que, al salir, pueden irritar la piel y contaminar. Cuando van a la basura común, terminan en el relleno sanitario. Allí la lluvia las moja, la carcasa se oxida y parte de esas sustancias puede pasar al suelo y al agua. Que sean pequeñas no las hace inofensivas. Por eso no conviene quemarlas, enterrarlas ni dejar que los niños jueguen con ellas.',
+      'Guardarlas bien es fácil. Primero, usa un frasco de plástico o de vidrio con tapa, nunca una lata. Segundo, cubre con un pedazo de cinta las puntas de las pilas rectangulares, las de nueve voltios. Tercero, deja el frasco en un lugar seco y lejos de los niños. Finalmente, cuando esté lleno, llévalo a un punto de recolección: hay uno en la droguería de la plaza y otro en el supermercado. Nada de esto exige comprar algo: un frasco vacío de mermelada sirve.',
+      'Alguien dirá que una sola pila no cambia nada. Es cierto que una sola pesa poco. Pero en el barrio viven cerca de mil familias: si cada una bota cuatro pilas al año, son unas cuatro mil pilas en la basura. Llevarlas toma diez minutos cada varios meses, mientras que limpiar un agua contaminada cuesta mucho dinero y mucho tiempo. Lo pequeño, repetido mil veces, deja de ser pequeño.',
+      'Este sábado, de ocho a doce, el comité ambiental recibirá pilas en el salón comunal. Trae las tuyas y las de tus abuelos. Quien llegue con su frasco recibirá una bolsa de abono para las matas. No dejes que una lata de galletas decida por ti: revisa hoy tu cajón.',
+    ],
+  };
+
+  const MERCADO = {
+    id: 'icf-mercado', title: 'El mercado se pasa bajo techo',
+    ficha: { autor: 'Corresponsal escolar', fuente: 'Periódico del colegio', fecha: 'Mayo de 2026' },
+    paras: [
+      'Desde el 3 de marzo, los 48 puestos del mercado de la calle Real funcionan en un edificio de dos pisos junto al parque. Cada puesto tiene ahora un número pintado en la entrada. Antes, los toldos ocupaban cuatro cuadras y los carros apenas podían pasar. La alcaldía construyó el lugar en once meses. Para muchos vecinos, es la mejor obra que ha tenido el pueblo en años. La inauguración reunió a la banda del colegio y a cientos de personas.',
+      'El nuevo mercado tiene techo, agua en la primera planta y cuatro baños. Los vendedores pagan una cuota de 60 000 pesos al mes, que antes no existía. «Ya no me mojo ni tengo que correr con los bultos cuando llueve», dice Rosalba Pinto, vendedora de verduras. A su juicio, la cuota vale la pena. También cuenta que ahora sus verduras siguen frescas por la tarde, porque ya no les pega el sol.',
+      'No todos piensan igual. Arturo Mejía, que vende quesos en la segunda planta, asegura que el edificio es feo y triste. Según su cuaderno de cuentas, en abril vendió la mitad que en febrero. «Nos escondieron», se queja. Otras dos vendedoras de arriba cuentan que muy pocos compradores suben las escaleras. Una de ellas guarda sus facturas para mostrarlas en la próxima reunión.',
+      'La oficina de comercio del municipio contó las personas que entraron: 2 100 un sábado de abril, frente a 2 600 que recorrieron la calle un sábado de febrero. El jefe de la oficina opina que la diferencia es normal y que los compradores volverán cuando se acostumbren. Todavía no hay datos de mayo.',
+      'Quizá lo más sensato sea no apresurarse a celebrar ni a condenar. El edificio resolvió problemas reales, como la lluvia y la falta de baños, pero algunos vendedores están perdiendo clientes. A mi parecer, la alcaldía debería mover la parada del bus a la entrada del mercado. Es un cambio barato que merece probarse. Mientras tanto, convendría escuchar a los dos lados y seguir contando compradores cada mes.',
+    ],
+  };
+
+  // ------------------------------------------------------------------------------------------------- 1 · deducir con pistas
+  const l1 = leccion('icf-lc-inferir-1', 'Deducir con pistas', guion(
+    ['Lo que no se dice', 'Un texto no lo cuenta todo. **Deducir** es saber algo que no está escrito gracias a pistas que sí lo están.'],
+    ['Pista más pista', 'Una pista sola deja muchas puertas abiertas. Dos o tres juntas dejan casi una sola.'],
+    ['Causas y sentimientos', 'Los gestos y las acciones dejan ver por qué pasa algo y cómo se siente alguien.'],
+    ['Sin pasarse', 'Si no puedes señalar la pista, no es una deducción: es una suposición.']), [
+    x('subraya-rasgo', 'Sara supo que el aviso **no lo escribió don Ramiro**. Subraya la oración del párrafo 2 que lo prueba.', { doc: PANADERIA, nums: [2], n: 1, va: ['2.2'],
+      mira: { '2.0': 'Cuenta que la panadería siguió cerrada; no dice nada de quién escribió.', '2.1': 'Describe la letra del aviso, pero aún no la compara con la de don Ramiro.', '2.3': 'Es una pista de que él no está, pero no habla del aviso.' },
+      bien: 'La letra del aviso no es la de don Ramiro.', falta: 'Busca la oración que habla de cómo escribe don Ramiro.' },
+      'La tercera oración dice que esa letra no era la suya, que era pequeña y pareja. Si el aviso tiene letra grande y torcida, lo escribió otra persona.',
+      'Piensa qué sabe Sara de la letra de don Ramiro y en qué oración se cuenta.'),
+    x('suma-pistas', 'Junta dos pistas del párrafo 3 y di qué permiten saber.', { doc: PANADERIA, nums: [3],
+      ...F(['Lucía llegó con los ojos rojos.', 0, '¿Es algo que se ve o algo que se concluye?'], ['Traía una bolsa de la farmacia del hospital.', 0, '¿Es algo que se ve o algo que se concluye?'], ['Alguien de la casa está mal de salud.', 1, '¿Está escrito así o hay que pensarlo con las pistas?'],
+        ['El taxi llegó a mediodía.', null, 'La hora del taxi no ayuda a saber qué le pasa a la familia.'], ['Lucía dejó sus estudios para siempre.', null, 'Ninguna pista dice que no vaya a volver a estudiar.']),
+      luz: [[3, 'los ojos rojos'], [3, 'una bolsa de la farmacia del hospital']], bien: 'Ojos rojos y bolsa del hospital: alguien está enfermo.' },
+      'Los ojos rojos muestran que lloró o no durmió y la bolsa viene de un hospital: juntas permiten saber que alguien de la casa está mal. La hora del taxi no aporta.',
+      'Primero escoge dos cosas que Sara pudo ver. Después, la idea que explica las dos a la vez.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: PANADERIA, nums: [3, 4], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Lucía estudiaba en Manizales.', 0, 'Busca si el texto lo dice con esas palabras.'], ['Lucía no tenía práctica haciendo pan.', 1, 'Mira cómo mira las medidas y cómo sale la primera tanda.'], ['Lucía quiere vender la panadería.', 2, '¿Alguna pista habla de vender el negocio?'], ['A las seis ya había fila.', 0, 'Busca la última oración del párrafo 4.']),
+      luz: [[4, 'repitiendo en voz baja las medidas'], [3, 'que estudiaba en Manizales']], bien: 'Escrito, pensado con pistas o sin ninguna pista.' },
+      'Lo de Manizales y la fila están escritos. Que le falte práctica se deduce de las medidas repetidas y los panes duros. De vender la panadería no hay pista.',
+      'Para cada frase, intenta señalar la oración que la dice. Si no está, busca pistas que la hagan casi segura.'),
+    x('linea-vida', 'Lleva cada deducción al momento de la historia en que aparecen sus pistas.', { doc: PANADERIA, rot: ['antes del lunes', 'esa semana', 'dos semanas después'],
+      ...F(['Don Ramiro madrugaba todos los días.', 0, 'Busca el párrafo que cuenta a qué hora olía siempre a pan.'], ['Alguien distinto de don Ramiro puso un aviso.', 1, '¿En qué día aparece el papel?'], ['Lucía aprendió a hacer el pan a punta de intentos.', 1, '¿Cuándo salen las dos tandas?'], ['Don Ramiro volvió, pero aún se está recuperando.', 2, '¿Cuándo aparece el hombre del bastón?']),
+      luz: [[1, 'A las cinco y media'], [5, 'un hombre con bastón']], bien: 'Cada deducción sale de las pistas de su momento.' },
+      'Que don Ramiro madrugaba se ve antes del lunes. El aviso y los intentos de Lucía son de esa semana. El bastón y las pruebas del pan llegan dos semanas después.',
+      'Busca primero la pista de cada frase y mira en qué día la pone el texto.'),
+    x('pilares', 'El techo es una deducción. Lleva abajo las pistas que la sostienen y al patio lo que no la apoya.', { doc: PANADERIA, idea: 'El hombre del bastón conoce muy bien ese pan',
+      ...F(['Prueba un pedacito de cada pan.', 0, '¿Eso lo hace alguien que juzga cómo quedó?'], ['Dice que sí o que no con la cabeza.', 0, '¿Quién puede decidir si un pan quedó bien?'], ['Lucía anota lo que él aprueba.', 0, '¿A quién se le toma nota?'],
+        ['La silla era de plástico.', 1, 'Si la silla fuera de madera, ¿cambiaría la deducción?'], ['Los vecinos duermen sin despertador.', 1, '¿Eso habla de lo que sabe el hombre?']),
+      bien: 'Probar, juzgar y ser anotado: el hombre sabe de ese pan.' },
+      'El hombre prueba, aprueba o rechaza y Lucía anota lo que dice: eso muestra que conoce ese pan. La silla y el despertador no apoyan la idea.',
+      'Quita cada frase y mira si la deducción queda igual de firme. Si no cambia nada, no la sostiene.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la conclusión no diga ni más ni menos que las pistas.', { doc: PANADERIA,
+      filas: [{ antes: 'Esos días, don Ramiro', topes: ['estaba de paseo', 'estuvo mal de salud', 'nunca volverá a la panadería'], va: 1 }, { antes: 'Cuando llegó, Lucía', topes: ['ya era una experta', 'tuvo que aprender sobre la marcha', 'no quiso hacer pan'], va: 1 }, { antes: 'Al final, don Ramiro', topes: ['no se interesa por el pan', 'ayuda como puede', 'hace todo como antes'], va: 1 }],
+      mira: ['Piensa en la bolsa del hospital y en el bastón de después.', 'Compara cómo le salió la primera tanda con la segunda.', 'Mira qué hace sentado junto al horno y qué no hace.'],
+      luz: [[3, 'farmacia del hospital'], [4, 'unos panes duros y oscuros'], [5, 'No amasaba']], bien: 'Las pistas alcanzan para eso, no para más.' },
+      'El hospital y el bastón muestran que estuvo mal; los panes duros, que Lucía aprendía; y como prueba sin amasar, ayuda como puede.',
+      'Desconfía de «nunca» y de «todo»: busca la opción que una pista del texto pueda respaldar.'),
+    x('sella-parrafo', '«Del cuento se puede deducir todo esto, **EXCEPTO**:» Ata cada frase al párrafo con sus pistas; la que no tenga ninguna va a «No está».', { doc: PANADERIA,
+      ...T(['Sara se despertó tarde porque no hubo olor.', 0, 'Busca el párrafo que cuenta lo que le pasó el lunes.'], ['Don Ramiro dejó de cuidar sus matas.', 1, 'Busca el párrafo que habla del balcón.'], ['Lucía tuvo que viajar para llegar.', 2, 'Busca el párrafo donde aparece el taxi.'], ['Lucía piensa abrir otra panadería en Manizales.', 5, '¿Algún párrafo habla de un segundo negocio?']),
+      luz: [[1, 'abrió los ojos a las siete y media'], [2, 'tenían las hojas caídas'], [3, 'que estudiaba en Manizales']], bien: 'Del segundo negocio no hay ninguna pista.' },
+      'Lo que le pasó a Sara el lunes, las matas caídas y el viaje desde Manizales tienen pistas en los párrafos 1, 2 y 3. Ningún párrafo permite pensar en otra panadería.',
+      'Lleva cada frase al párrafo donde haya algo que la respalde. La que no encuentre pista es la respuesta.'),
+    x('pasos-del-proceso', 'Ordena lo que Sara fue sabiendo, del primer día al último.', { doc: PANADERIA, que: 'la historia por dentro', de: 'Lo que Sara fue descubriendo', fija: 1, ini: [0, 3, 1, 4, 2],
+      tiras: ['Algo raro pasa en la panadería.', 'Don Ramiro no está cuidando su casa.', 'Alguien de la familia está enfermo.', 'Lucía está aprendiendo a hacer pan.', 'Don Ramiro regresó y acompaña a su hija.'],
+      mira: ['', 'Sale de las matas y del aviso, antes de que llegue Lucía.', 'Sale de la bolsa que trae Lucía al llegar.', 'Sale de las dos tandas del jueves.', 'Sale del hombre del bastón, semanas después.'], bien: 'Las pistas llegan en orden: cierre, ausencia, hospital, aprendizaje y regreso.' },
+      'Primero falta el olor, luego las matas muestran la ausencia, la bolsa sugiere una enfermedad, las tandas el aprendizaje y el bastón el regreso.',
+      'Busca en qué párrafo está la pista de cada frase y ordénalas como van los párrafos.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------ 2 · para qué se escribió
+  const l2 = leccion('icf-lc-inferir-2', 'Para qué se escribió', guion(
+    ['Todo texto busca algo', 'Un texto se escribe para **informar**, para **contar**, para **enseñar a hacer** algo o para **convencer**.'],
+    ['La forma delata', 'La fuente, los verbos y la forma avisan: datos, una historia, pasos o una petición.'],
+    ['La parte y el todo', 'Un párrafo puede contar o informar al servicio de un propósito mayor.'],
+    ['El propósito disfrazado', 'Un texto puede parecer un cuento y querer vender: mira qué te pide al final.']), [
+    x('antes-de-leer', 'El texto está tapado. Con el título y la ficha, completa la apuesta. Sobran fichas.', { doc: PILAS, frase: 'Es un [0] y seguramente quiere que el lector [1].', rot: ['¿qué clase de texto?', '¿qué busca?'],
+      ...F(['volante del barrio', 0, 'La ficha dice quién lo hizo y dónde circula.'], ['haga algo con sus pilas', 1, 'El título le habla a «ti» y nombra algo que guardas.'], ['cuento de misterio', null, 'La fuente es una junta de barrio, no un libro de cuentos.'], ['se ría un rato', null, 'Nada en el título ni en la ficha anuncia humor.']),
+      luz: [[5, 'revisa hoy tu cajón'], [5, 'Trae las tuyas']], bien: 'Título y ficha anuncian un volante que pide actuar.' },
+      'Lo firma un comité ambiental, circula como volante y el título le habla al lector de algo que guarda: se espera que le pida hacer algo con las pilas.',
+      'Lee quién lo firma y dónde circula; después mira a quién le habla el título.'),
+    x('portadas', 'Cuatro textos sin título. Pon en cada uno para qué se escribió. Sobra una ficha.', {
+      portadas: [['Texto A', 'Abre la tapa, llena el tanque y oprime el botón verde.'], ['Texto B', 'El puente colgante de la vereda El Roble quedó abierto esta semana.'], ['Texto C', 'Adopta un gato: en el refugio del parque te esperan.'], ['Texto D', 'El abuelo salió a pescar una noche de lluvia y volvió con un misterio.']],
+      ...F(['enseñar a hacer algo', 0, '¿Cuál dice qué hacer, paso por paso?'], ['informar un hecho reciente', 1, '¿Cuál da una noticia, con lugar y sin pedir nada?'], ['convencer de actuar', 2, '¿Cuál le pide algo directamente al lector?'], ['entretener con una historia', 3, '¿Cuál empieza a contar algo con un personaje?'], ['burlarse del lector', null, 'Ninguno de los textos se ríe de quien lo lee.']),
+      bien: 'Instruir, informar, convencer y contar.' },
+      'El texto del tanque enseña, el del puente informa, el del refugio convence y el del abuelo abre un cuento.',
+      'En cada texto pregúntate qué espera el autor que hagas al terminar de leerlo.'),
+    x('pinta-tipos', 'Pinta cada oración según lo que hace.', { doc: PILAS, plumas: ['cuenta', 'informa', 'instruye', 'convence'],
+      ...P(['Un día abrió la lata y encontró varias hinchadas.', 0, '¿Narra algo que le pasó a alguien, da un dato, da una orden o pide?'], ['Cuando van a la basura común, terminan en el relleno sanitario.', 1, '¿Narra, da un dato, da una orden o pide?'], ['Primero, usa un frasco de plástico o de vidrio con tapa.', 2, '¿Narra, da un dato, dice un paso o pide apoyo?'], ['No dejes que una lata de galletas decida por ti.', 3, '¿Es un paso para guardar pilas o un empujón para que actúes?']),
+      bien: 'Una historia, un dato, un paso y un llamado.' },
+      'La lata abierta narra, el relleno sanitario informa, el frasco es un paso de instrucciones y la última frase empuja al lector a actuar.',
+      'Mira el verbo: en pasado suele contar, en presente informar, y una orden puede dar un paso o hacer un llamado.'),
+    x('mapa-margen', 'Pon al margen lo que hace cada párrafo. Sobra una nota.', { doc: PILAS,
+      ...F(['cuenta un caso', 0, 'Es el párrafo con un personaje y algo que le pasó.'], ['explica el daño', 1, 'Es el párrafo que dice qué pasa en el relleno.'], ['da los pasos', 2, 'Es el párrafo con «primero» y «segundo».'], ['responde una duda', 3, 'Es el párrafo que empieza con lo que alguien dirá.'], ['invita a actuar', 4, 'Es el párrafo con fecha, hora y lugar.'], ['se burla del lector', null, 'Ningún párrafo se ríe de quien lee.']),
+      bien: 'Caso, daño, pasos, respuesta e invitación.' },
+      'El volante abre con un caso, explica el daño, enseña a guardar las pilas, responde a quien duda y termina invitando al salón comunal.',
+      'Ponle a cada párrafo un verbo: ¿cuenta, explica, enseña, responde o invita?'),
+    x('cambia-tipo', 'Ahora la misma información, escrita para **instruir**. Llena los huecos. Sobran fichas.', { doc: PILAS, de: 'Escrita para informar', antes: 'Las pilas rotas sueltan sustancias que irritan la piel.', frase: 'Si encuentras una pila rota, [0] y después [1].', rot: ['primer paso', 'segundo paso'],
+      ...F(['no la toques con la mano', 0, 'Piensa qué se hace primero para no lastimarse.'], ['métela en un frasco con tapa', 1, 'Piensa qué se hace con ella cuando ya la recoges con cuidado.'], ['sus sustancias son un peligro', null, 'Eso informa: no dice qué hacer.'], ['qué triste final para una pila', null, 'Eso comenta: no es un paso.']),
+      bien: 'Instruir es decir qué hacer y en qué orden.' },
+      'Para instruir se usan órdenes en orden: primero no tocarla y después meterla en el frasco. Las otras fichas informan o comentan.',
+      'Un texto que instruye dice qué hacer. Descarta las fichas que solo describen o comentan.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta decir bien para qué sirve cada cosa.', { doc: PILAS,
+      filas: [{ antes: 'El volante completo quiere', topes: ['contar la vida de doña Mercedes', 'lograr que lleven las pilas a recoger', 'enseñar química'], va: 1 }, { antes: 'La historia de la lata sirve para', topes: ['atrapar la atención al comienzo', 'dar una receta de galletas', 'cerrar el tema'], va: 0 }, { antes: 'Los pasos del párrafo 3 sirven para', topes: ['asustar al lector', 'mostrar que es fácil hacerlo', 'contar un recuerdo'], va: 1 }],
+      mira: ['Mira qué pide el último párrafo.', 'Fíjate en qué lugar del texto está la historia.', 'Lee la primera oración del párrafo 3.'],
+      luz: [[3, 'Guardarlas bien es fácil'], [5, 'Trae las tuyas']], bien: 'Cada parte trabaja para el propósito del conjunto.' },
+      'Todo el volante busca que se recojan las pilas: la historia engancha al comienzo y los pasos muestran que hacerlo es fácil.',
+      'Pregunta primero qué te pide el texto al final; las otras partes ayudan a conseguirlo.'),
+    x('descarta-prueba', 'Estas tres lecturas son falsas. Ata cada una a la oración que la desmiente.', { doc: PILAS, nums: [4], pregunta: 'Queda en pie', queda: 'El autor reconoce que una pila pesa poco, pero muestra que muchas juntas importan.',
+      ...T(['El autor dice que una sola pila es un gran desastre.', 1, 'Busca lo que acepta sobre una sola pila.'], ['El problema no pasa de unas pocas pilas.', [2, 4], 'Busca qué pasa cuando se juntan las pilas de todos.'], ['Llevar las pilas quita mucho tiempo.', 3, 'Busca cuánto se demora llevarlas.']),
+      bien: 'Concede, calcula y compara el esfuerzo.' },
+      'El autor admite que una pila pesa poco, suma miles en el barrio y dice que llevarlas toma diez minutos cada varios meses.',
+      'Saca la palabra clave de cada lectura falsa y busca qué dice el párrafo sobre eso.'),
+    x('comprueba-apuesta', 'Alguien cree que el volante **solo quiere dar datos**. Subraya las **dos** oraciones del párrafo 5 que le piden algo al lector.', { doc: PILAS, nums: [5], apuesta: 'El volante solo quiere dar datos sobre las pilas.',
+      ...S(['5.1', '5.3'], { '5.0': 'Da un dato de fecha y lugar; todavía no le pide nada al lector.', '5.2': 'Cuenta qué recibe quien vaya, pero no le ordena ni le pide nada.' }),
+      bien: '«Trae» y «revisa» le piden al lector que actúe.' },
+      '«Trae las tuyas» y «revisa hoy tu cajón» le piden algo directamente a quien lee: un texto que solo informa no hace pedidos.',
+      'Busca las oraciones que le hablan a «ti», no las que solo cuentan lo que habrá.'),
+  ]);
+
+  // --------------------------------------------------------------------------------------------------- 3 · hecho y opinión
+  const l3 = leccion('icf-lc-inferir-3', 'Hecho y opinión', guion(
+    ['Se comprueba o se juzga', 'Un **hecho** se puede comprobar con un registro, una cuenta o una medida. Una **opinión** es lo que alguien juzga o prefiere.'],
+    ['Palabras que avisan', '«Creo», «mejor», «triste» o «debería» suelen anunciar una opinión.'],
+    ['Decir que alguien dijo', 'Que alguien opine es un hecho; lo que opina sigue siendo opinión.'],
+    ['Opinión con apoyo', 'Los hechos pueden apoyar una opinión sin convertirla en hecho.']), [
+    x('genero-o-cita', '¿Cada frase es un **hecho** o una **opinión**?', { doc: MERCADO, rot: ['hecho', 'opinión'],
+      ...F(['El mercado tiene 48 puestos.', 0, '¿Se puede contar?'], ['Es la mejor obra en años.', 1, '¿Qué medida decide cuál es la mejor?'], ['La cuota es de 60 000 pesos al mes.', 0, '¿Se puede revisar en un recibo?'], ['El edificio es feo y triste.', 1, '¿Todos tendrían que sentirlo igual?'], ['La obra se hizo en once meses.', 0, '¿Se puede revisar en un calendario?']),
+      bien: 'Contar, revisar un recibo o un calendario: eso son hechos.' },
+      'Los puestos, la cuota y los once meses se comprueban. «La mejor obra» y «feo y triste» dependen de quien juzga.',
+      'Pregunta si existe una cuenta, un recibo o un calendario que pueda decidir quién tiene razón.'),
+    x('quita-opinion', 'Deja solo el hecho: **tacha las palabras que opinan**.', { doc: MERCADO, n: 3, va: [1, 9, 11],
+      texto: 'El |maravilloso| edificio abrió |el 3 de marzo| con |48 puestos|, tiene |dos pisos| y unos baños |impecables|, aunque cobra una cuota |absurda| de |60 000 pesos|.',
+      mira: { 3: 'La fecha se puede revisar en un calendario.', 5: 'Los puestos se pueden contar.', 7: 'Los pisos se pueden ver y contar.', 13: 'El valor de la cuota está en el recibo.' },
+      bien: 'Sin «maravilloso», «impecables» ni «absurda», queda lo que se puede comprobar.', falta: 'Todavía queda una palabra que juzga.' },
+      '«Maravilloso», «impecables» y «absurda» dicen lo que alguien siente. La fecha, los puestos, los pisos y el valor de la cuota se comprueban.',
+      'Quita cada palabra marcada y pregunta si alguien podría pensar lo contrario sin que una medida lo corrija.'),
+    x('pinta-voces', 'Pinta cada opinión con quien la tiene.', { doc: MERCADO, plumas: ['Rosalba', 'Arturo', 'el jefe de comercio', 'quien escribe'],
+      ...P(['La cuota vale la pena.', 0, '¿Quién dice que ya no se moja?'], ['El edificio es feo y triste.', 1, '¿Quién se queja desde la segunda planta?'], ['Los compradores volverán.', 2, '¿Quién espera que la gente se acostumbre?'], ['Conviene mover la parada del bus.', 3, '¿Quién habla en primera persona al final?']),
+      bien: 'Cuatro voces, cuatro opiniones.' },
+      'Rosalba defiende la cuota, Arturo critica el edificio, el jefe espera que vuelvan y quien escribe propone mover la parada.',
+      'Busca en qué párrafo aparece cada idea y quién está hablando allí.'),
+    x('subraya-rasgo', 'En el párrafo 4 hay una sola **opinión**. Subráyala.', { doc: MERCADO, nums: [4], n: 1, va: ['4.1'],
+      mira: { '4.0': 'Es una cuenta de personas: se puede revisar.', '4.2': 'Dice que faltan datos: eso se puede comprobar.' },
+      bien: 'La oración dice quién opina y qué opina.', falta: 'Busca la palabra que avisa que alguien está juzgando.' },
+      'La segunda oración dice que el jefe «opina» que la diferencia es normal. Las otras son una cuenta y la falta de datos.',
+      'Revisa cada oración: ¿cuál depende de lo que piensa una persona y no de una cuenta?'),
+    x('pilares', 'El techo es una opinión. Lleva abajo los **hechos** que la apoyan y al patio lo demás.', { doc: MERCADO, idea: 'El cambio le quitó clientes a parte de los vendedores',
+      ...F(['Arturo vendió en abril la mitad que en febrero.', 0, '¿Es algo comprobable que habla de ventas?'], ['El sábado de abril entró menos gente que el de febrero.', 0, '¿Es una cuenta que habla de compradores?'], ['Dos vendedoras de arriba dicen que suben pocos.', 0, '¿Habla de compradores que no llegan?'],
+        ['El edificio es feo y triste.', 1, '¿Es un hecho o un sentimiento? ¿Habla de clientes?'], ['El mercado tiene cuatro baños.', 1, '¿Los baños muestran que haya menos clientes?']),
+      bien: 'Ventas, cuentas de personas y testimonios sostienen la idea.' },
+      'La venta a la mitad, la cuenta de personas y lo que cuentan las vendedoras apoyan que llegan menos clientes. Que el edificio sea triste es un juicio, y los baños no tratan de eso.',
+      'Escoge lo que se puede comprobar y además habla de compradores o de ventas.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración diga lo mismo que el texto.', { doc: MERCADO,
+      filas: [{ antes: 'Un sábado de abril entraron', topes: ['poquísimas personas', '2 100 personas', 'menos personas que nunca'], va: 1 }, { antes: 'Para quien escribe, mover la parada', topes: ['ya se hizo en mayo', 'es algo que merece probarse', 'lo exige una ley'], va: 1 }, { antes: 'Sobre mayo, el texto', topes: ['dice que se vendió más', 'todavía no tiene datos', 'prueba que todo mejoró'], va: 1 }],
+      mira: ['Cambia el juicio por la cuenta que da el párrafo 4.', 'Lee la penúltima y la última oración: ¿propone o informa que ya pasó?', 'Lee la última oración del párrafo 4.'],
+      luz: [[4, '2 100 un sábado de abril'], [5, 'merece probarse'], [4, 'Todavía no hay datos de mayo']], bien: 'El hecho se dice con su cifra; la propuesta, como propuesta.' },
+      'La cifra es 2 100, mover la parada es una propuesta y de mayo no hay datos: decir más sería inventar.',
+      'Desconfía de «nunca», «todo» o «exige»: busca la opción que el texto pueda respaldar con sus palabras.'),
+    x('balanza-tesis', 'Mira la opinión del centro. ¿Cada dato la apoya, la debilita o no pesa?', { doc: MERCADO, tesis: 'El nuevo mercado es una mejora.',
+      ...F(['Rosalba ya no se moja cuando llueve.', 0, '¿Eso hace ver el cambio como algo bueno?'], ['Antes, con los toldos, los carros apenas pasaban.', 0, '¿Era un problema que el cambio podía resolver?'], ['Arturo vendió la mitad en abril.', 1, '¿Eso ayuda o perjudica la idea de que fue bueno?'], ['Un sábado de abril entró menos gente.', 1, '¿Que entre menos gente favorece la idea?'], ['Rosalba vende verduras.', 2, '¿Qué vende alguien cambia si el mercado es mejor?']),
+      bien: 'Hay hechos de un lado y del otro: la opinión se puede discutir.' },
+      'No mojarse y dejar atrás el problema de los carros apoyan la idea; vender la mitad y recibir menos gente la debilitan; lo que vende Rosalba no pesa.',
+      'Supón que cada dato es cierto y pregunta si te acerca o te aleja de pensar que fue una mejora.'),
+    x('tacha-resumen', 'Haz un resumen **solo con hechos**: tacha las opiniones.', { doc: MERCADO,
+      lineas: ['Los 48 puestos pasaron a un edificio.', 'Es la mejor obra en años.', 'La cuota es de 60 000 pesos al mes.', 'El edificio es triste.', 'Un sábado de abril entraron 2 100 personas.'],
+      ...S([1, 3], { 0: 'Los puestos y el edificio se pueden ver y contar.', 2: 'La cuota se revisa en un recibo.', 4: 'Las personas se contaron.' }), bien: 'Puestos, cuota y cuenta de personas: solo hechos.' },
+      '«La mejor obra» y «triste» juzgan. Los puestos, la cuota y la cuenta de personas se pueden comprobar.',
+      'Busca las oraciones donde dos personas podrían no estar de acuerdo sin que una cuenta lo decida.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------------------- evaluación
+  const CUADRA = {
+    id: 'icf-cuadra', title: 'Una cuadra que quiere dormir',
+    ficha: { autor: 'Una vecina de la carrera quinta', fuente: 'Cartas al periódico local', fecha: 'Agosto de 2026' },
+    paras: [
+      'Escribo esta carta a las dos de la mañana. No es que me guste trasnochar: es que, desde hace tres meses, la bodega de la esquina recibe camiones de madrugada. Los conductores pitan para que les abran el portón, y toda la carrera quinta se despierta con ellos. Anoche fueron tres camiones seguidos y cada uno pitó dos veces.',
+      'En mi casa lo sentimos más que nadie. Mi hija, que antes se levantaba sola, ahora llega al colegio bostezando, y su profesora me mandó dos notas porque se queda dormida en clase. Mi vecino, don Álvaro, que maneja un bus, sale a trabajar a las cinco con los ojos hinchados.',
+      'Quise saber si exagerábamos. Durante quince noches anoté cada pitazo: hubo en promedio once entre las doce y las cuatro. La norma del municipio prohíbe pitar de noche en zonas de vivienda y pone una multa a quien lo haga. Sin embargo, en estos tres meses no ha venido ningún agente a la cuadra. Mis notas, con fecha y hora, están a disposición de quien quiera verlas.',
+      'El dueño de la bodega me dijo que los camiones no pueden llegar de día por el trancón del centro. Le creo. También creo que hay maneras de avisar sin despertar a cuarenta familias: un timbre en el portón, un mensaje al celular del celador o abrir diez minutos antes de la hora acordada. Ninguna cuesta mucho. Lo que falta no es plata, sino ganas de ponerse de acuerdo.',
+      'No pido que cierren la bodega, que además da empleo a varios jóvenes del barrio. Pido que se instale el timbre este mes y que la alcaldía envíe un agente alguna noche. Vecinos, si ustedes también están cansados, acompáñenme el jueves a las seis a la reunión de la junta. Entre varios es más fácil que nos escuchen. Dormir no debería ser un lujo.',
+    ],
+  };
+  const Q = preg(CUADRA, 'lectura');
+  return mundo('icf-lc-inferir', 'Leer entre Líneas', 'lectura', [l1, l2, l3], [
+    ['icf-lc-inferir-1', 'Una deducción se apoya en pistas que sí están escritas.',
+      Q('De lo que cuenta el párrafo 2 se puede deducir que la hija:', ['No está durmiendo lo suficiente', 'No quiere a su profesora', 'Cambió de colegio hace poco', 'Maneja un bus por las mañanas'], 0,
+        'Llega bostezando y se queda dormida en clase: las dos pistas muestran que le falta sueño. Nada habla de que no quiera a la profesora ni de un cambio de colegio.',
+        'Busca qué dos cosas hace la niña y qué explica las dos a la vez.')],
+    ['icf-lc-inferir-1', 'La causa de algo puede no estar dicha junto a él: hay que juntar las pistas.',
+      Q('La autora está escribiendo a las dos de la mañana, seguramente porque:', ['Trabaja de noche en la bodega', 'El ruido de los camiones no la deja dormir', 'A esa hora cierra el periódico', 'Le encanta trasnochar'], 1,
+        'Ella aclara que no le gusta trasnochar y enseguida cuenta que los camiones pitan de madrugada y despiertan a la cuadra.',
+        'Lee la oración que viene después de decir que no es por gusto.')],
+    ['icf-lc-inferir-1', 'Dos datos juntos permiten saber algo que ninguno dice solo.',
+      Q('De lo que dice el párrafo 3 sobre la norma se puede deducir que:', ['Permite pitar si es para abrir un portón', 'La escribió el dueño de la bodega', 'No se está haciendo cumplir en esa cuadra', 'Solo se aplica en el centro'], 2,
+        'La norma prohíbe pitar de noche, hay once pitazos por noche y no ha venido ningún agente: nadie la está haciendo cumplir allí.',
+        'Compara lo que la norma prohíbe con lo que pasa cada noche y con quién ha venido.')],
+    ['icf-lc-inferir-2', 'El propósito de un texto se ve en lo que pide al final.',
+      Q('El propósito principal de la carta es:', ['Exigir que cierren la bodega', 'Pedir arreglos para el ruido de la noche', 'Informar qué dice la norma del municipio', 'Contar cómo es un día de su familia'], 1,
+        'La carta describe el problema, muestra pruebas, propone arreglos y termina pidiendo el timbre, un agente y compañía en la reunión.',
+        'Mira qué pide el último párrafo y a quién se lo pide.')],
+    ['icf-lc-inferir-2', 'Cada parte de un texto trabaja para su propósito.',
+      Q('La autora cuenta que anotó los pitazos durante quince noches para:', ['Mostrar que la norma ya se está cumpliendo', 'Culpar a los jóvenes que trabajan allí', 'Explicar por qué los camiones llegan tarde', 'Probar que el problema es real'], 3,
+        'El párrafo empieza «Quise saber si exagerábamos»: la cuenta sirve para probar que el ruido es real y así sostener su petición.',
+        'Lee la primera oración del párrafo 3: dice para qué anotó.')],
+    ['icf-lc-inferir-2', 'Un texto puede informar en una parte y pedir en otra.',
+      Q('En el párrafo 5, la frase «acompáñenme el jueves» busca:', ['Informar a qué hora llegan los camiones', 'Narrar lo que pasó en una reunión', 'Invitar a los vecinos a actuar', 'Explicar qué dice la norma'], 2,
+        '«Vecinos… acompáñenme» le habla directamente a quienes leen y les pide ir a la reunión de la junta: es una invitación a actuar.',
+        'Fíjate a quién le habla la frase y qué le pide.')],
+    ['icf-lc-inferir-3', 'Un hecho se puede comprobar con una cuenta o un registro.',
+      Q('¿Cuál de estos enunciados del texto es un hecho que se puede comprobar?', ['La autora anotó en promedio once pitazos por noche', 'Lo que falta son ganas de ponerse de acuerdo', 'En su casa se siente más que en cualquier otra', 'Ninguna de las soluciones cuesta mucho'], 0,
+        'Los pitazos se cuentan y la autora dice cómo lo hizo. Lo de las ganas, quién lo siente más y qué es «mucho» dependen de quien juzga.',
+        'Busca la opción que tenga algo que se pueda contar.')],
+    ['icf-lc-inferir-3', 'Una opinión dice lo que alguien juzga o cree que debería pasar.',
+      Q('¿Cuál de estos enunciados es una opinión de la autora?', ['La bodega recibe camiones de madrugada', 'Don Álvaro maneja un bus', 'La norma pone multa a quien pite de noche', 'Dormir no debería ser un lujo'], 3,
+        '«No debería ser un lujo» dice cómo cree ella que tendrían que ser las cosas. Las otras tres se pueden revisar.',
+        'Pregunta cuál no se podría comprobar con ninguna cuenta ni documento.')],
+    ['icf-lc-inferir-3', 'Contar lo que otro dijo no convierte lo dicho en un hecho comprobado.',
+      Q('La oración «El dueño de la bodega me dijo que los camiones no pueden llegar de día» es:', ['El reporte de lo que dijo otra persona', 'Algo que la autora comprobó contando camiones', 'Una parte de la norma del municipio', 'Una petición a los vecinos'], 0,
+        'La autora cuenta lo que le dijo el dueño; ella añade que le cree, pero no dice haberlo comprobado.',
+        'Pregunta quién lo afirma primero y si la autora dice haberlo revisado.')],
+  ]);
+})());
+;
 //#archivo js/courses/preicfes-sc-bases.js
 // Preicfes · Sociales y Ciudadanas · mundo base «Tiempo, Mapa y Estado» (spec 2026-11-30-preicfes-sc-bases): el primero de la
 // ruta del componente, para un estudiante de nivel muy bajo. Contar el tiempo (años, décadas, siglos, líneas de tiempo), leer el
@@ -5677,113 +5925,5 @@ PI_MUNDOS.push((() => {
     ['icf-sc-economia-2', 'Promedio alto y reparto desigual.', Q('Los cálculos del estudiante muestran que el municipio:', ['Es más rico y más desigual', 'Es más pobre', 'Reparte todo por igual', 'No ha cambiado'], 0, 'El promedio se duplicó y casi todo quedó en el 10 % de las familias.', 'Une los dos datos del estudiante.')],
     ['icf-sc-economia-3', 'Lo que pasa lejos llega hasta aquí.', Q('Un ejemplo de que la globalización contagia problemas en Alto Brisas es:', ['La compra del camión', 'El letrero en inglés', 'Las asambleas', 'El alza de los fertilizantes por una guerra lejana'], 3, 'Una guerra en otro continente encareció un insumo local.', 'Busca un hecho lejano con efecto en el pueblo.')],
     ['icf-sc-economia-3', 'La puerta se abre en los dos sentidos.', Q('La relación de la cooperativa con el mercado mundial se describe mejor como:', ['Solo beneficios', 'Una oportunidad que también trae riesgos', 'Solo pérdidas', 'Un asunto que no la afecta'], 1, 'Subió el precio que reciben, pero dependen de la bolsa y de los insumos.', 'Compara el final del párrafo 1 con el párrafo 2.')],
-  ]);
-})());
-;
-//#archivo js/courses/preicfes-sc-modelos.js
-// Preicfes · Sociales y Ciudadanas · mundo 10 «Modelos para Decidir» (spec 2026-11-25-preicfes-estructura). Textos escritos para Zuka.
-PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
-
-  const CONCEPTOS = {
-    id: 'icf-conceptos', title: 'Las palabras que ordenan el mundo',
-    ficha: { autor: 'Cuaderno de ciencias sociales', fuente: 'Colección «Ideas»', fecha: 'Febrero de 2026' },
-    paras: [
-      'En una clase, Samir preguntó si Colombia es un Estado, una nación o un país. La profesora contestó que depende de qué se quiera mirar. Un concepto es una herramienta: sirve para ver una parte de la realidad y deja otra en la sombra. Usar uno por otro hace que dos personas discutan sin hablar de lo mismo.',
-      'El Estado es una organización que gobierna un territorio y una población, y que tiene la autoridad para hacer leyes y hacerlas cumplir. Tiene soberanía cuando ningún otro manda sobre él. El gobierno es apenas el grupo de personas que lo dirige por un tiempo: los gobiernos cambian y el Estado continúa.',
-      'La nación es otra cosa: un grupo que se reconoce unido por una historia, una lengua o unas costumbres. Un Estado puede reunir varias naciones, como ocurre en Bolivia, que se define como plurinacional. Y hay naciones sin Estado propio, como el pueblo kurdo, repartido entre varios países.',
-      'Poder es la capacidad de influir en lo que hacen otros. A veces se ejerce por la fuerza; a veces, porque la gente reconoce que quien manda tiene derecho a hacerlo. A eso último se le llama legitimidad. Algo puede ser legal y perder legitimidad: una norma aprobada según las reglas, pero que casi todos consideran injusta.',
-      'La sociedad también se mira por capas. La clase social agrupa según los ingresos, el trabajo o la propiedad; la etnia, según una cultura y un origen compartidos; el género, según lo que una sociedad espera de hombres y mujeres. Una misma persona está en todas a la vez. Cuando es posible subir o bajar de posición, se habla de movilidad social.',
-      'La cultura no es solo arte ni folclor: son los modos de vivir, creer y hacer que se aprenden. Juzgar otra cultura con la medida de la propia es etnocentrismo; tratar de entenderla desde sus propias razones es relativismo cultural. Entender, aclaró la profesora, no obliga a aprobarlo todo: los derechos humanos ponen un límite.',
-    ],
-  };
-  const l1 = leccion('icf-sc-modelos-1', 'Conceptos básicos', guion(
-    ['Para qué un concepto', 'Deja ver una parte de la realidad.'],
-    ['Estado, gobierno y nación', 'Una organización, quienes la dirigen y un grupo que se siente unido.'],
-    ['Poder y legitimidad', 'Influir en otros; y que reconozcan el derecho a mandar.'],
-    ['Sociedad y cultura', 'Clase, etnia, género; y modos de vivir que se aprenden.']), [
-    x('pinta-tipos', 'Pinta cada ejemplo con el concepto que le corresponde.', { doc: CONCEPTOS, plumas: ['Estado', 'gobierno', 'nación'],
-      ...P(['El presidente y sus ministros de este periodo.', 1, '¿Organización, personas o grupo unido?'], ['Un pueblo que comparte lengua e historia, sin país propio.', 2, '¿Organización, personas o grupo unido?'], ['La organización que hace leyes en un territorio.', 0, '¿Organización, personas o grupo unido?'], ['Lo que continúa cuando cambian los gobernantes.', 0, '¿Organización, personas o grupo unido?']), bien: 'Organización, personas y grupo.' },
-      'Los ministros son gobierno, el pueblo es nación y la organización que continúa, Estado.', 'Pregunta si cambia con las elecciones y si depende de sentirse unidos.'),
-    x('genero-o-cita', '¿Es poder por la **fuerza** o por **legitimidad**?', { doc: CONCEPTOS, rot: ['fuerza', 'legitimidad'],
-      ...F(['Obedecen porque los amenazan con armas', 0, '¿Reconocen el derecho a mandar?'], ['Aceptan al alcalde porque lo eligieron', 1, '¿Reconocen el derecho a mandar?'], ['Siguen a la mayora por respeto a su sabiduría', 1, '¿Reconocen el derecho a mandar?'], ['Pagan una «vacuna» por miedo', 0, '¿Reconocen el derecho a mandar?']), bien: 'Miedo o reconocimiento.' },
-      'Armas y miedo son fuerza; la elección y el respeto, legitimidad.', 'Piensa si obedecerían aunque nadie los amenazara.'),
-    x('pista-tipo', 'Ata cada concepto a su caso.', { doc: CONCEPTOS, lineas: ['la hija de un obrero llega a ser jueza', '«qué raro comen ellos, lo normal es lo nuestro»', 'estudiar por qué otro pueblo entierra así a sus muertos', 'ningún otro país decide por este'],
-      ...T(['movilidad social', 0, '¿Dónde cambia la posición?'], ['etnocentrismo', 1, '¿Dónde se juzga con la medida propia?'], ['relativismo cultural', 2, '¿Dónde se intenta entender?'], ['soberanía', 3, '¿Dónde nadie manda de afuera?']), bien: 'Cada caso, su palabra.' },
-      'Subir es movilidad, juzgar es etnocentrismo, entender es relativismo y no recibir órdenes, soberanía.', 'Busca en el texto la explicación que acompaña cada palabra.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: CONCEPTOS, filas: [{ antes: 'Un Estado', topes: ['tiene una sola nación', 'no tiene naciones', 'puede reunir varias naciones'], va: 2 }, { antes: 'Algo legal', topes: ['siempre es legítimo', 'puede perder legitimidad', 'nunca es legítimo'], va: 1 }, { antes: 'Entender otra cultura', topes: ['no obliga a aprobarlo todo', 'obliga a aprobarlo todo', 'es imposible'], va: 0 }], mira: ['Relee el ejemplo de Bolivia.', 'Relee el final del párrafo 4.', 'Relee lo que aclaró la profesora.'], luz: [[3, 'puede reunir varias naciones'], [4, 'puede ser legal y perder legitimidad'], [6, 'no obliga a aprobarlo todo']], bien: 'Varias, puede y no obliga.' },
-      'Puede reunir varias naciones, lo legal puede perder legitimidad y entender no obliga a aprobar.', 'Busca en el texto la oración exacta de cada perilla.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: CONCEPTOS, nums: [2, 3, 6], pregunta: 'Queda en pie', queda: 'El gobierno dirige el Estado por un tiempo.',
-      ...T(['Cuando cambia el gobierno, el Estado termina.', 2, 'Busca qué cambia y qué continúa.'], ['Toda nación tiene su propio Estado.', 5, 'Busca el pueblo kurdo.'], ['La cultura es solo el arte y el folclor.', 6, 'Busca qué no es la cultura solamente.']), bien: 'Continúa, sin Estado y no solo.' },
-      'El Estado continúa, hay naciones sin Estado y la cultura no es solo arte.', 'Saca la palabra clave: termina, toda, solo.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: CONCEPTOS, nums: [3, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['Bolivia se define como plurinacional.', 0, 'Léela junto al ejemplo.'], ['Estado y nación no siempre coinciden.', 1, 'Compara los dos ejemplos del párrafo 3.'], ['Dos personas de la misma clase pueden ser de distinta etnia.', 1, '¿Por qué cosas agrupa cada capa?'], ['El pueblo kurdo tiene treinta lenguas.', 2, '¿Se dice cuántas tiene?']),
-      luz: [[3, 'se define como plurinacional'], [3, 'naciones sin Estado propio'], [5, 'Una misma persona está en todas a la vez']], bien: 'Comparar ejemplos.' },
-      'Lo plurinacional está escrito; que no coinciden y las capas se deducen; las lenguas no aparecen.', 'Une los ejemplos con las definiciones del texto.'),
-    x('balanza-tesis', 'Idea: «en este municipio hay poca movilidad social». ¿Qué hace cada dato?', { doc: CONCEPTOS, tesis: 'Hay poca movilidad social',
-      ...F(['Nueve de cada diez hijos de jornaleros son jornaleros.', 0, '¿Cambian de posición?'], ['La mitad de los hijos de jornaleros terminó la universidad y cambió de oficio.', 1, '¿Cambian de posición?'], ['El municipio tiene un río.', 2, '¿Habla de posiciones?']), bien: 'Subir o quedarse.' },
-      'Que repitan el oficio la apoya; que cambien la debilita; el río no pesa.', 'Recuerda qué significa movilidad social y compara padres e hijos.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: CONCEPTOS, lineas: ['Un concepto deja ver una parte de la realidad.', 'Samir hizo una pregunta en clase.', 'Estado, gobierno y nación son cosas distintas.', 'El poder puede apoyarse en la fuerza o en la legitimidad.', 'Los kurdos viven en varios países.', 'Clase, etnia, género y cultura ayudan a mirar la sociedad.'], ...S([1, 4], { 0: 'Es la idea del comienzo.', 2: 'Es la primera distinción.', 3: 'Es la idea sobre el poder.', 5: 'Son las otras herramientas.' }), bien: 'Herramientas y distinciones.' },
-      'La pregunta de Samir y los kurdos son ejemplos; lo demás resume.', 'Deja lo que serviría para analizar otro país.'),
-  ]);
-
-  const MODELOS = {
-    id: 'icf-rio-manso', title: 'Cuatro maneras de arreglar un pueblo',
-    ficha: { autor: 'Cuaderno de ciencias sociales', fuente: 'Colección «Ideas»', fecha: 'Marzo de 2026' },
-    paras: [
-      'Río Manso tiene un hospital viejo, una escuela llena y poco dinero. El concejo pidió propuestas. Llegaron cuatro, y detrás de cada una había una idea distinta de lo que debe hacer un Estado. A esas ideas simplificadas, que ayudan a comparar, las ciencias sociales les dicen modelos.',
-      'La primera propone bajar impuestos y dejar que empresas privadas compitan por atender a la gente. Confía en la libertad de cada quien y en el mercado: el Estado debe ser pequeño y cuidar las reglas. Es la lógica liberal en lo económico. Sus críticos preguntan qué pasa con quien no puede pagar.',
-      'La segunda propone cobrar más a quienes más tienen y ofrecer salud y escuela gratuitas para todos. Es la lógica del Estado de bienestar, que mantiene el mercado y reparte una parte de lo que produce. Sus críticos preguntan cuánto puede cobrarse antes de que las empresas se vayan.',
-      'La tercera propone que el municipio sea dueño de las principales empresas y decida qué producir. Es la lógica socialista: lo que es de todos debe servir a todos. Sus críticos señalan que, sin competencia ni controles, quien administra puede volverse ineficiente o abusar del poder.',
-      'La cuarta viene de la vereda: que las comunidades decidan en asamblea, según sus costumbres, y que el bienestar no se mida solo en dinero, sino en agua limpia, tiempo y vida en común. Es la lógica comunitaria, cercana a lo que varios pueblos andinos llaman buen vivir. Sus críticos preguntan si funciona para una ciudad de un millón de personas.',
-      'El concejo terminó mezclando: salud pública, un parque industrial privado y presupuesto votado en las veredas. Casi ningún país usa un modelo puro. Reconocerlos sirve para otra cosa: ante una decisión, preguntar qué valor pone primero, si la libertad, la igualdad, la propiedad común o la comunidad; a quién beneficia, y qué deja por fuera. Ningún modelo es neutral; tampoco lo es quien lo critica. Por eso conviene comparar las respuestas que da cada uno y no solo su nombre.',
-    ],
-  };
-  const l2 = leccion('icf-sc-modelos-2', 'Modelos y decisiones públicas', guion(
-    ['Modelo', 'Una idea simplificada que ayuda a comparar.'],
-    ['Cuatro lógicas', 'Liberal, de bienestar, socialista y comunitaria.'],
-    ['Valores', 'Cada una pone primero un valor y recibe críticas.'],
-    ['Mezclas', 'Casi ningún país usa un modelo puro.']), [
-    x('pista-tipo', 'Ata cada medida a la lógica que tiene detrás.', { doc: MODELOS, lineas: ['menos impuestos y más competencia', 'impuesto progresivo para salud gratuita', 'el municipio compra la fábrica de leche', 'la asamblea decide el turno del agua'],
-      ...T(['liberal', 0, '¿Cuál confía en el mercado?'], ['de bienestar', 1, '¿Cuál mantiene el mercado y reparte?'], ['socialista', 2, '¿Cuál vuelve pública la empresa?'], ['comunitaria', 3, '¿Cuál decide en asamblea?']), bien: 'Mercado, reparto, propiedad y asamblea.' },
-      'Competir es liberal, repartir es de bienestar, ser dueños es socialista y la asamblea, comunitaria.', 'Pregunta quién decide y quién es dueño en cada medida.'),
-    x('pinta-tipos', 'Pinta cada frase con el valor que pone primero.', { doc: MODELOS, plumas: ['libertad', 'igualdad', 'comunidad'],
-      ...P(['«Que cada quien escoja su médico y lo pague».', 0, '¿Escoger, repartir o vivir juntos?'], ['«Que nadie se quede sin escuela por ser pobre».', 1, '¿Escoger, repartir o vivir juntos?'], ['«Decidamos juntos, como nos enseñaron los mayores».', 2, '¿Escoger, repartir o vivir juntos?'], ['«El Estado no debe decirme qué vender».', 0, '¿Escoger, repartir o vivir juntos?']), bien: 'Escoger, repartir y juntos.' },
-      'Escoger y vender sin permiso es libertad, la escuela para todos igualdad y decidir juntos, comunidad.', 'Busca la palabra que delata lo que más le importa a quien habla.'),
-    x('voz-de-la-fuente', 'Ata cada crítica a la propuesta que la recibe.', { ayuda: 'Tira un hilo desde cada crítica hasta la propuesta.', doc: MODELOS, portadas: [['Primera: mercado', 'propuesta'], ['Segunda: bienestar', 'propuesta'], ['Tercera: socialista', 'propuesta'], ['Cuarta: comunitaria', 'propuesta']],
-      ...T(['deja por fuera a quien no puede pagar', 0, '¿Cuál depende de pagar?'], ['las empresas podrían irse', 1, '¿Cuál cobra más?'], ['quien administra puede abusar', 2, '¿Cuál concentra la propiedad?'], ['quizás no sirve en una gran ciudad', 3, '¿Cuál se piensa para comunidades?']), bien: 'Cada modelo, su crítica.' },
-      'El mercado excluye a quien no paga, cobrar espanta empresas, concentrar permite abusos y la asamblea es difícil en grande.', 'Busca la última oración del párrafo de cada propuesta.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: MODELOS, filas: [{ antes: 'Los modelos son', topes: ['copias exactas de un país', 'leyes', 'ideas simplificadas'], va: 2 }, { antes: 'El Estado de bienestar', topes: ['elimina el mercado', 'mantiene el mercado', 'no cobra impuestos'], va: 1 }, { antes: 'Un modelo puro lo usa', topes: ['casi ningún país', 'la mitad de los países', 'todo país'], va: 0 }], mira: ['Relee el final del párrafo 1.', 'Relee la segunda propuesta.', 'Relee el párrafo 6.'], luz: [[1, 'ideas simplificadas'], [3, 'mantiene el mercado'], [6, 'Casi ningún país usa un modelo puro']], bien: 'Simplificadas, mantiene y casi ninguno.' },
-      'Son ideas simplificadas, el de bienestar mantiene el mercado y casi ningún país usa uno puro.', 'Busca en el texto la oración exacta de cada perilla.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: MODELOS, nums: [2, 5, 6], pregunta: 'Queda en pie', queda: 'Conviene preguntar a quién beneficia una decisión.',
-      ...T(['Para la lógica liberal, el Estado debe ser grande.', 1, 'Busca cómo debe ser el Estado.'], ['El buen vivir mide el bienestar solo en dinero.', 4, 'Busca en qué más se mide.'], ['El concejo escogió una sola propuesta.', 7, 'Busca qué terminó haciendo.']), bien: 'Pequeño, no solo y mezclando.' },
-      'El Estado debe ser pequeño, el bienestar no se mide solo en dinero y el concejo mezcló.', 'Saca la palabra clave: grande, solo, una sola.'),
-    x('comprueba-apuesta', 'Subraya en el párrafo 1 la oración que **define** qué es un modelo.', { doc: MODELOS, nums: [1], apuesta: 'Una idea simplificada para comparar.', ...S(['1.3'], { '1.0': 'Describe los problemas del pueblo.', '1.1': 'Cuenta lo que hizo el concejo.', '1.2': 'Dice qué había detrás, pero no lo define.' }), bien: 'Ideas simplificadas que ayudan a comparar.' },
-      'La última oración lo define: ideas simplificadas, que ayudan a comparar.', 'Busca la oración que pone el nombre y dice para qué sirve.'),
-    x('balanza-tesis', 'Propuesta: «que una empresa privada maneje el hospital de Río Manso». ¿Qué hace cada dato?', { doc: MODELOS, tesis: 'Que una empresa privada maneje el hospital',
-      ...F(['En un pueblo parecido, la empresa redujo a la mitad las filas sin cobrar más.', 0, '¿Mejoró la atención?'], ['Seis de cada diez habitantes no podrían pagar las tarifas previstas.', 1, '¿A quién deja por fuera?'], ['El hospital está pintado de blanco.', 2, '¿Cambia la decisión?']), bien: 'Eficiencia y acceso.' },
-      'Las filas la apoyan; las tarifas la debilitan; el color no pesa.', 'Pregunta si el dato hace más o menos conveniente la medida para la gente.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: MODELOS, lineas: ['Los modelos son ideas simplificadas sobre lo que debe hacer un Estado.', 'La escuela está llena.', 'Hay lógicas liberal, de bienestar, socialista y comunitaria.', 'Cada una pone primero un valor y recibe críticas.', 'Habrá un parque industrial.', 'Casi siempre se mezclan.'], ...S([1, 4], { 0: 'Es la definición.', 2: 'Son los modelos.', 3: 'Es lo que permite compararlos.', 5: 'Es la conclusión.' }), bien: 'Definición, modelos, valores y mezcla.' },
-      'La escuela y el parque son detalles; lo demás resume.', 'Deja lo que usarías para analizar otra decisión.'),
-  ]);
-
-  const AGUA = {
-    id: 'icf-acueducto-alto', title: 'El agua de Cerro Alto',
-    paras: [
-      'Cerro Alto tiene cuatro mil habitantes y un acueducto construido a mano por sus abuelos. Lo maneja una junta de vecinos elegida cada dos años. Cobra una tarifa baja e igual para todos y, cuando falta plata, se llama a convite: un día de trabajo por familia. «Aquí el agua no es de nadie, por eso la cuidamos todos», dice la fundadora.',
-      'En 2023 la sequía bajó el caudal y los nuevos conjuntos de casas aumentaron el consumo. Hubo semanas con agua un día sí y otro no. La alcaldía, elegida el año anterior con una votación alta, propuso entregar el servicio a una empresa privada por veinte años. La empresa prometió arreglar las tuberías, poner contadores y cobrar según lo que gaste cada casa. «El que gasta más debe pagar más; así nadie desperdicia», explicó su representante.',
-      'El contrato era legal: cumplía todas las normas. Pero en la audiencia casi nadie lo apoyó. «Ustedes fueron elegidos para dirigir, no para entregar lo que hicimos nosotros», dijo un vecino. Una concejala propuso otra salida: que el municipio fuera el dueño y que las casas de mayor valor pagaran una tarifa más alta para subsidiar a las de menor valor. Un grupo de jóvenes recordó que en la vereda de abajo vive una comunidad indígena que considera sagrado el nacimiento y que nadie la había consultado.',
-      'Un profesor hizo un cuadro en el tablero. En cada columna puso una propuesta; en cada fila, una pregunta: quién decide, quién es dueño, quién paga y quién queda por fuera. «No les voy a decir cuál es mejor», advirtió. «Les pido que no comparen los nombres, sino las respuestas».',
-      'Después de cinco meses acordaron que la junta siguiera administrando, con contadores y cobro según el consumo, una tarifa menor para los hogares de menos ingresos y apoyo técnico del municipio. La comunidad indígena quedó con un puesto y con derecho a opinar sobre el nacimiento. El profesor borró el tablero y dejó solo las preguntas. «Esas sirven para el próximo problema», dijo.',
-    ],
-  };
-  const Q = preg(AGUA, 'sociales');
-  return mundo('icf-sc-modelos', 'Modelos para Decidir', 'sociales', [l1, l2], [
-    ['icf-sc-modelos-1', 'Legal y legítimo no son lo mismo.', Q('El contrato con la empresa era legal, pero en la audiencia se mostró que le faltaba:', ['Soberanía', 'Legitimidad', 'Movilidad social', 'Territorio'], 1, 'Cumplía las normas, pero casi nadie lo reconocía como aceptable.', 'Compara lo que dice la norma con lo que aceptó la gente.')],
-    ['icf-sc-modelos-1', 'El gobierno dirige por un tiempo.', Q('La frase «fueron elegidos para dirigir, no para entregar lo que hicimos nosotros» distingue entre:', ['Etnia y género', 'Nación y cultura', 'El gobierno de turno y lo que pertenece a la comunidad', 'La clase alta y la clase baja'], 2, 'El vecino reconoce que pueden dirigir, pero no disponer de lo construido por todos.', 'Pregunta qué les reconoce y qué les niega.')],
-    ['icf-sc-modelos-1', 'La cultura son modos de vivir y creer.', Q('Que la comunidad indígena considere sagrado el nacimiento muestra que:', ['El agua es también un asunto cultural', 'El agua no sirve para beber', 'El acueducto es ilegal', 'La alcaldía es indígena'], 0, 'Un mismo lugar tiene un sentido que viene de los modos de creer de un grupo.', 'Relee qué significa el nacimiento para esa comunidad.')],
-    ['icf-sc-modelos-2', 'Cada lógica responde distinto quién decide y quién paga.', Q('La forma en que la junta manejaba el acueducto al comienzo corresponde sobre todo a una lógica:', ['Liberal', 'De bienestar', 'Colonial', 'Comunitaria'], 3, 'Decisión de vecinos, convite y cuidado común.', 'Mira quién decide y cómo se trabaja.')],
-    ['icf-sc-modelos-2', 'Propiedad pública y subsidio.', Q('La propuesta de la concejala pone primero:', ['La igualdad, porque quien más tiene ayuda a quien menos tiene', 'La libertad de escoger empresa', 'La competencia', 'El lucro del municipio'], 0, 'Las casas de mayor valor subsidian a las de menor valor.', 'Relee quién pagaría más y para qué.')],
-    ['icf-sc-modelos-2', 'Comparar respuestas, no nombres.', Q('El cuadro del profesor sirve para:', ['Mostrar que todas son iguales', 'Escoger la más barata', 'Comparar propuestas con los mismos criterios', 'Defender a la empresa'], 2, 'Las mismas preguntas se aplican a cada propuesta.', 'Mira qué puso en las filas y qué pidió.')],
   ]);
 })());
