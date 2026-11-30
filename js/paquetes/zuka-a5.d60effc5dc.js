@@ -747,13 +747,36 @@ const COURSES = [
 // componentes que se estudian por separado (como el Preuniversitario UdeA): al entrar se elige el componente y luego se ven solo
 // sus mundos. Va después de data.js: arma el curso con los mundos de js/courses/preicfes-*.js y lo pone en COURSES después del
 // Preuniversitario. Nace en borrador (supabase/migrations/20261120000001_curso_preicfes.sql) hasta la revisión docente.
+
+// Formato único de lección (spec 2026-11-30-preicfes-formato-unico): la explicación va en tres tramos y entre uno y otro se
+// practica; quedan siete ejercicios en la lección (dos, tres y dos). Lo que sale de la lección no se pierde: la pregunta A–D va a
+// la práctica tipo examen de los simulacros (`simu`) y los demás juegos, con el de movimiento, al calentamiento del gimnasio (`gym`).
+const PI_EN_LECCION = 7;
+const PI_ZONA = new Set(['completa-solucion', 'caza-error']);
+function piFormato(l) {
+  const ex = l.ex, simu = ex.filter(e => e.game === 'opcion-examen'), zona = ex.filter(e => PI_ZONA.has(e.game));
+  const tiros = ex.filter(e => e.params?.tiros && !simu.includes(e) && !zona.includes(e));
+  const juegos = ex.filter(e => !simu.includes(e) && !zona.includes(e) && !tiros.includes(e));
+  const k = Math.max(1, PI_EN_LECCION - zona.length), queda = [...juegos.slice(0, k), ...zona];
+  const c2 = queda.length - Math.min(2, Math.max(1, queda.length - 2)), c1 = Math.max(1, Math.min(2, c2 - 1));
+  return { ...l, ex: queda, gym: [...juegos.slice(k), ...tiros], simu,
+    clip: { ...l.clip, xp: 0 }, more: [{ after: c1, xp: 1, scenes: [] }, { after: c2, xp: 2, scenes: [] }] };
+}
+// En el mapa, cada componente va en el orden de su ruta (PI_TEMARIO), no en el orden en que se cargan los archivos.
+const piOrden = (b, u) => PI_TEMARIO[b].findIndex(t => t[0] === u.world);
+// Práctica tipo examen por componente: las preguntas A–D que salieron de las lecciones, con el mundo para repasar.
+const piPractica = units => Object.fromEntries(PI_BLOCKS.map(b => [b.id, units.filter(u => u.block === b.id).flatMap(u => u.lessons.flatMap(l =>
+  (l.simu || []).map(e => ({ m: u.world, q: e.params.q, o: e.params.options, r: e.params.answer, e: e.explain, d: null }))))]));
+
 const COURSE_PREICFES = {
   id: 'preicfes', level: 'Saber 11', name: 'Preicfes Saber 11', icon: '11', color: '#e879f9',
   tagline: 'Las cinco pruebas del examen de grado 11, una por una.',
   blocks: PI_BLOCKS,
-  units: PI_BLOCKS.flatMap(b => PI_MUNDOS.filter(u => u.block === b.id)),
+  units: PI_BLOCKS.flatMap(b => PI_MUNDOS.filter(u => u.block === b.id).sort((x, y) => piOrden(b.id, x) - piOrden(b.id, y))
+    .map(u => ({ ...u, lessons: u.lessons.map(piFormato) }))),
   soon: piPendientes(PI_MUNDOS),
 };
+COURSE_PREICFES.practica = piPractica(COURSE_PREICFES.units);
 COURSES.splice(COURSES.findIndex(c => c.id === 'preuda') + 1, 0, COURSE_PREICFES);
 ;
 //#archivo js/courses/euclidiana.js
@@ -3675,9 +3698,21 @@ XPD.cierre = (stage, p, s, api) => {
 // La explicación como «reproductor»: mismo contrato que los videos (play, destroy, opts.onEnd). Devuelve null si la
 // lección no tiene explicación (o se pide otra parte, o es el feed de Clips): makePlayer sigue con el video.
 
+// Tramo t (0, 1 o 2) de una explicación con cortes (xpAmplia): los pasos [desde, hasta] que se ven antes de cada práctica. Sin
+// cortes o sin tramo, la explicación entera. Spec 2026-11-30-preicfes-formato-unico.
+function xpTramo(def, t) {
+  const n = def.pasos.length, c = def.amplia?.cortes;
+  if (t == null || !c) return [0, n - 1];
+  const bordes = [0, ...c, def.caps.length], primero = cap => def.pasos.findIndex(p => p.cap >= cap);
+  const a = primero(bordes[t]), b = t + 1 < bordes.length - 1 ? primero(bordes[t + 1]) - 1 : n - 1;
+  return [a, b];
+}
+
 function exploraPlayer(host, lesson, course, opts) {
   const def = EXPLORA[lesson.id];
-  if (!def || opts.feed || (opts.clip && opts.clip !== lesson.clip)) return null;
+  const tramo = (opts.clip || lesson.clip).xp;
+  if (!def || opts.feed || (opts.clip && opts.clip !== lesson.clip && tramo == null)) return null;
+  const [lo, hi] = xpTramo(def, tramo);
   const hayVideo = !!(lesson.clip.bunny || lesson.clip.video || lesson.clip.youtube);
   // Lo construido se recuerda mientras la app esté abierta: al volver a la explicación desde un ejercicio (repaso)
   // se retoma donde iba, con «A practicar» a la mano, y no hay que rehacer los pasos.
@@ -3708,7 +3743,7 @@ function exploraPlayer(host, lesson, course, opts) {
     return !!callar;
   };
   const { memo, estados, hechos } = mem;
-  let i = Math.min(mem.i, def.pasos.length - 1), clean = null, video = null;
+  let i = mem.i >= lo && mem.i <= hi ? mem.i : lo, clean = null, video = null;   // cada tramo retoma dentro de lo suyo
   const lesEl = host.closest('.lesson');
   lesEl?.classList.add('has-explora');
   // Las teclas de la lección (Enter, flechas) saltarían la explicación: aquí no pasan de este punto.
@@ -3750,13 +3785,13 @@ function exploraPlayer(host, lesson, course, opts) {
     });
     $x('.xp-cap').textContent = def.caps[p.cap];
     $x('.xp-ideas b').textContent = ideas().length;
-    back.disabled = i === 0;
+    back.disabled = i === lo;
     next.disabled = !hechos[i];
-    next.textContent = i === def.pasos.length - 1 ? 'A practicar' : 'Seguir';
+    next.textContent = i === hi ? 'A practicar' : 'Seguir';
     idea.classList.toggle('show', !!hechos[i]);
     if (hayVideo) $x('.xp-video').hidden = i > 0;
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
-    if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), ir: k => { if (k !== i) { const d = k > i ? 1 : -1; i = k; show(d); } } });
+    if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), rango: [lo, hi], ir: k => { if (k !== i && k >= lo && k <= hi) { const d = k > i ? 1 : -1; i = k; show(d); } } });
   }
   function cumple(first) {
     hechos[i] = true;
@@ -3808,8 +3843,8 @@ function exploraPlayer(host, lesson, course, opts) {
     if (!xpStill()) step.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
     step.scrollTop = 0;
   }
-  next.onclick = () => { if (i === def.pasos.length - 1) return opts.onEnd?.(); i++; show(1); };
-  back.onclick = () => { if (i > 0) { i--; show(-1); } };
+  next.onclick = () => { if (i === hi) return opts.onEnd?.(); i++; show(1); };
+  back.onclick = () => { if (i > lo) { i--; show(-1); } };
   $x('.xp-ideas').onclick = () => {
     const l = ideas();
     sheet.querySelector('ol').innerHTML = l.length ? l.map(t => `<li>${tex(t)}</li>`).join('') : '<li class="none">Aún nada: cada paso que resuelvas deja aquí su idea.</li>';
@@ -3881,11 +3916,15 @@ function xpAmplia(id, o) {
   };
   const nuevo = ([t, ...ps]) => [t, ...ps.map(p => (p.tipo === 'muestra' ? desde0(p) : { ...p, texto: `**Tu turno.** ${p.texto}` }))];
   const caps = (o.desde || []).map(nuevo);
-  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); });
+  // Cortes de los tres tramos (spec 2026-11-30-preicfes-formato-unico): desde cero + la primera idea | las demás ideas | lo difícil,
+  // el examen y el problema. Entre un tramo y otro la lección pone práctica (xpTramo y piFormato).
+  const cortes = [];
+  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); if (k === 0) cortes.push(caps.length); });
+  cortes.push(caps.length);
   (o.despues || []).forEach(x => caps.push(nuevo(x)));
   if (o.examen) caps.push(nuevo(o.examen));
   caps.push(viejo[ult]);
-  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null },
+  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null, cortes },
     pasos: [...caps.flatMap(([, ...ps], c) => ps.map(p => ({ ...p, cap: c }))), { ...fin, cap: caps.length - 1, idea: o.cierre || fin.idea }] };
   XP_PASOS[id] = caps.length;
 }
@@ -9241,7 +9280,8 @@ const GYM_DULL = new Set(['arma-la-cuenta', 'escala-solucion', 'une-parejas', 'c
 function gymWarmup(c, ui, done, unlockAll, n = 0) {
   const u = c.units[ui], w = (typeof WORLDS !== 'undefined' && WORLDS[u.world]) || { name: u.title };
   const ls = u.lessons.filter(l => unlockAll || (done || {})[l.id]);
-  const pick = ok => ls.map(l => l.ex.filter(e => e.type === 'play' && !GYM_NO_WARM.has(e.game) && ok(e)).map(ex => ({ l, ex })));
+  // Primero lo que salió de la lección para el gimnasio (`gym`, Preicfes): son ejercicios que el estudiante aún no ha hecho.
+  const pick = ok => ls.map(l => [...(l.gym || []), ...l.ex].filter(e => e.type === 'play' && !GYM_NO_WARM.has(e.game) && ok(e)).map(ex => ({ l, ex })));
   let pools = pick(e => !GYM_DULL.has(e.game));
   if (!pools.some(p => p.length)) pools = pick(() => true);
   const flat = [];

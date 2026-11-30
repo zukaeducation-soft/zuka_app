@@ -776,9 +776,21 @@ XPD.cierre = (stage, p, s, api) => {
 // La explicación como «reproductor»: mismo contrato que los videos (play, destroy, opts.onEnd). Devuelve null si la
 // lección no tiene explicación (o se pide otra parte, o es el feed de Clips): makePlayer sigue con el video.
 
+// Tramo t (0, 1 o 2) de una explicación con cortes (xpAmplia): los pasos [desde, hasta] que se ven antes de cada práctica. Sin
+// cortes o sin tramo, la explicación entera. Spec 2026-11-30-preicfes-formato-unico.
+function xpTramo(def, t) {
+  const n = def.pasos.length, c = def.amplia?.cortes;
+  if (t == null || !c) return [0, n - 1];
+  const bordes = [0, ...c, def.caps.length], primero = cap => def.pasos.findIndex(p => p.cap >= cap);
+  const a = primero(bordes[t]), b = t + 1 < bordes.length - 1 ? primero(bordes[t + 1]) - 1 : n - 1;
+  return [a, b];
+}
+
 function exploraPlayer(host, lesson, course, opts) {
   const def = EXPLORA[lesson.id];
-  if (!def || opts.feed || (opts.clip && opts.clip !== lesson.clip)) return null;
+  const tramo = (opts.clip || lesson.clip).xp;
+  if (!def || opts.feed || (opts.clip && opts.clip !== lesson.clip && tramo == null)) return null;
+  const [lo, hi] = xpTramo(def, tramo);
   const hayVideo = !!(lesson.clip.bunny || lesson.clip.video || lesson.clip.youtube);
   // Lo construido se recuerda mientras la app esté abierta: al volver a la explicación desde un ejercicio (repaso)
   // se retoma donde iba, con «A practicar» a la mano, y no hay que rehacer los pasos.
@@ -809,7 +821,7 @@ function exploraPlayer(host, lesson, course, opts) {
     return !!callar;
   };
   const { memo, estados, hechos } = mem;
-  let i = Math.min(mem.i, def.pasos.length - 1), clean = null, video = null;
+  let i = mem.i >= lo && mem.i <= hi ? mem.i : lo, clean = null, video = null;   // cada tramo retoma dentro de lo suyo
   const lesEl = host.closest('.lesson');
   lesEl?.classList.add('has-explora');
   // Las teclas de la lección (Enter, flechas) saltarían la explicación: aquí no pasan de este punto.
@@ -851,13 +863,13 @@ function exploraPlayer(host, lesson, course, opts) {
     });
     $x('.xp-cap').textContent = def.caps[p.cap];
     $x('.xp-ideas b').textContent = ideas().length;
-    back.disabled = i === 0;
+    back.disabled = i === lo;
     next.disabled = !hechos[i];
-    next.textContent = i === def.pasos.length - 1 ? 'A practicar' : 'Seguir';
+    next.textContent = i === hi ? 'A practicar' : 'Seguir';
     idea.classList.toggle('show', !!hechos[i]);
     if (hayVideo) $x('.xp-video').hidden = i > 0;
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
-    if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), ir: k => { if (k !== i) { const d = k > i ? 1 : -1; i = k; show(d); } } });
+    if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), rango: [lo, hi], ir: k => { if (k !== i && k >= lo && k <= hi) { const d = k > i ? 1 : -1; i = k; show(d); } } });
   }
   function cumple(first) {
     hechos[i] = true;
@@ -909,8 +921,8 @@ function exploraPlayer(host, lesson, course, opts) {
     if (!xpStill()) step.animate([{ opacity: 0, transform: `translateX(${dir * 28}px)` }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
     step.scrollTop = 0;
   }
-  next.onclick = () => { if (i === def.pasos.length - 1) return opts.onEnd?.(); i++; show(1); };
-  back.onclick = () => { if (i > 0) { i--; show(-1); } };
+  next.onclick = () => { if (i === hi) return opts.onEnd?.(); i++; show(1); };
+  back.onclick = () => { if (i > lo) { i--; show(-1); } };
   $x('.xp-ideas').onclick = () => {
     const l = ideas();
     sheet.querySelector('ol').innerHTML = l.length ? l.map(t => `<li>${tex(t)}</li>`).join('') : '<li class="none">Aún nada: cada paso que resuelvas deja aquí su idea.</li>';

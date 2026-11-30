@@ -11,7 +11,8 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces/.test(f));
 const ctx = loadScripts(['js/courses/preicfes-temario.js', ...exp]);
 const EXPLORA = get(ctx, 'EXPLORA'), T = get(ctx, 'PI_TEMARIO'), XPK = get(ctx, 'XPK'), XLAB = get(ctx, 'XLAB'), XP = get(ctx, 'XP');
-const ids = b => T[b].flatMap(w => w[2].map((_, k) => `${w[0]}-${k + 1}`));
+// Solo los mundos hechos: los de base que propone la ruta (spec 2026-11-30-preicfes-formato-unico) salen «En preparación».
+const ids = b => T[b].filter(w => EXPLORA[`${w[0]}-1`]).flatMap(w => w[2].map((_, k) => `${w[0]}-${k + 1}`));
 const FOTO = ['ciencias', 'sociales'];
 const D = p => p.dib || p.en.dib, V = p => p.v || (p.en && p.en.v) || {};
 const SOURCE = /icfes|saber 11|saber11|cuadernillo|simulacro|examen de (estado|admisi)|\b20(19|21|22|24|25)\b/i;

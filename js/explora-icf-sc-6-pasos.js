@@ -21,11 +21,12 @@
     (v.r ? X.rot(170, 200, v.r, 'oscuro') : ''), 210, 'ciudad');
 
   xpAmplia('icf-sc-historia-1', {
-    conecta: 'icf-sc-sistemico-1',
+    conecta: 'icf-sc-constitucion-1',
     desde: [
       ['Desde cero: colonia, criollos e independencia',
         xpMira('dibujo', 'Desde el principio: tres palabras para entender cómo Colombia dejó de depender de España.', { dib: acta, v: { doc: 1 }, alto: 200 }, [
-          ['En la lección de causas viste la diferencia entre detonante y causa de fondo.', { doc: 1 }],
+          ['En Constitución y Estado viste qué es un Estado. Aquí verás cómo nació el nuestro.', { doc: 1 }],
+          ['Detonante: lo que hace estallar algo. Causa de fondo: lo que lo venía preparando.', { doc: 1 }],
           ['Colonia: casi tres siglos en que España gobernó estas tierras desde lejos.', { doc: 1, t: 1 }],
           ['Criollos: hijos de españoles nacidos aquí; con riqueza, pero sin los cargos altos.', { doc: 1, t: 1, r: 'criollos' }],
           ['El 20 de julio de 1810 se firmó en Santafé el acta de una junta de gobierno.', { doc: 1, t: 2 }],

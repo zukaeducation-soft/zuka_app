@@ -23,6 +23,9 @@ const BORING = ['escala-solucion', 'arma-la-cuenta', 'une-parejas', 'clasifica-c
 const words = d => d.paras.join(' ').split(/\s+/).filter(Boolean).length;
 const docsOf = p => p.docs || (p.doc ? [p.doc] : []);
 const lessons = () => C.units.flatMap(u => u.lessons.map(l => [u, l]));
+// Desde el formato único (spec 2026-11-30-preicfes-formato-unico) parte de los ejercicios de la lección vive en el gimnasio y en la
+// práctica tipo examen: lo que se exige de los ejercicios se exige de todos.
+const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const SOURCE = /icfes|saber 11|saber11|cuadernillo|simulacro|examen de (estado|admisi)|20(1\d|2\d)-[12]|\b20(19|21|22|24|25)\b/i;
 
 test('el curso está registrado: después del Preuniversitario, con arte, paleta, borrador y archivos en la app', () => {
@@ -76,7 +79,7 @@ test('cinco componentes, el primer mundo de cada uno terminado, en orden, con l�
 });
 
 test('todo ejercicio usa un juego registrado, con guía, pista y explicación', () => {
-  for (const [, l] of lessons()) for (const e of l.ex) {
+  for (const [, l] of lessons()) for (const e of todo(l)) {
     assert.equal(e.type, 'play', l.id);
     assert.ok(GAMES[e.game], `${l.id}: no existe ${e.game}`);
     assert.ok(!BORING.includes(e.game), `${l.id}: ${e.game} es de los aburridos`);
@@ -89,7 +92,8 @@ test('todo ejercicio usa un juego registrado, con guía, pista y explicación', 
 test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distintos, y zona de examen en Matemáticas y Ciencias', () => {
   for (const [u, l] of lessons()) {
     assert.ok(EXPLORA[l.id], `${l.id} sin explicación`);
-    const games = l.ex.map(e => e.game), diez = DIEZ.includes(u.block), base = diez ? l.ex.slice(0, -3) : l.ex;
+    const ex = [...l.ex.filter(e => !ZONA.includes(e.game)), ...l.gym, ...l.ex.filter(e => ZONA.includes(e.game)), ...l.simu];
+    const games = ex.map(e => e.game), diez = DIEZ.includes(u.block), base = diez ? ex.slice(0, -3) : ex;
     assert.equal(new Set(games).size, games.length, `${l.id}: juego repetido (${games})`);
     if (diez) { assert.equal(games.slice(-3).join(), ZONA.join(), l.id); assert.ok(games.length >= 9 && games.length <= 11, l.id); } else assert.equal(games.length, 8, l.id);
     for (const e of base) {
@@ -103,11 +107,11 @@ test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distinto
       assert.ok(!/undefined|NaN|\[object/.test(g.grade(s, p).solution), id);
     }
     if (diez) continue;
-    const main = l.ex[0].params.doc; assert.ok(main, `${l.id}: empieza sin texto`);
+    const main = ex[0].params.doc; assert.ok(main, `${l.id}: empieza sin texto`);
     const n = words(main), [lo, hi] = u.block === 'ingles' ? [180, 420] : [330, 560];
     assert.ok(n >= lo && n <= hi, `${l.id}: ${n} palabras`);
     assert.ok(main.paras.length >= 4 && main.paras.length <= 7, l.id);
-    assert.ok(l.ex.filter(e => e.params.doc?.id === main.id).length >= 7, `${l.id}: el texto no acompaña la lección`);
+    assert.ok(ex.filter(e => e.params.doc?.id === main.id).length >= 7, `${l.id}: el texto no acompaña la lección`);
   }
 });
 
@@ -139,7 +143,7 @@ function revisa(id, e) {
 }
 
 test('las piezas de los ejercicios están completas y lo que se enciende está en su párrafo', () => {
-  for (const [, l] of lessons()) for (const e of l.ex) revisa(`${l.id} ${e.game}`, e);
+  for (const [, l] of lessons()) for (const e of todo(l)) revisa(`${l.id} ${e.game}`, e);
 });
 
 test('temario: cinco componentes, sin repetir mundos, y lo hecho coincide con lo anunciado', () => {
@@ -156,7 +160,7 @@ test('temario: cinco componentes, sin repetir mundos, y lo hecho coincide con lo
 });
 
 test('gimnasio: cada mundo hecho tiene un reto de Fuerza y uno de Élite, con escenas y sin repetir ejercicios', () => {
-  const R = get(ctx, 'gymRetos')(C).flatMap(g => g.retos), J = p => JSON.stringify(p), L = new Set(lessons().flatMap(([, l]) => l.ex.map(e => e.game + J(e.params))));
+  const R = get(ctx, 'gymRetos')(C).flatMap(g => g.retos), J = p => JSON.stringify(p), L = new Set(lessons().flatMap(([, l]) => todo(l).map(e => e.game + J(e.params))));
   for (const u of C.units) {
     const ids = u.lessons.map(l => l.id), lv = R.filter(r => r.after.some(a => ids.includes(a))).map(r => r.level);
     assert.ok(lv.includes(2) && lv.includes(3), `${u.world}: ${lv}`);
@@ -171,7 +175,7 @@ test('gimnasio: cada mundo hecho tiene un reto de Fuerza y uno de Élite, con es
 
 test('zona de examen: completa, con una sola respuesta, y las claves A–D repartidas', () => {
   const letters = [0, 0, 0, 0];
-  const exs = C.units.flatMap(u => [...u.lessons.flatMap(l => l.ex.map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]);
+  const exs = C.units.flatMap(u => [...u.lessons.flatMap(l => todo(l).map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]);
   for (const [where, e] of exs) {
     const p = e.params;
     if (![...ZONA, 'pregunta-examen'].includes(e.game)) continue;
@@ -204,7 +208,7 @@ test('zona de examen: completa, con una sola respuesta, y las claves A–D repar
 test('evaluaciones: un juego de cada clase por lección en los mundos de diez; preguntas A–D sobre otro texto en los de lectura', () => {
   for (const u of C.units) {
     const diez = DIEZ.includes(u.block);
-    const lessonDocs = new Set(u.lessons.flatMap(l => l.ex.flatMap(e => docsOf(e.params).map(d => d.id))));
+    const lessonDocs = new Set(u.lessons.flatMap(l => todo(l).flatMap(e => docsOf(e.params).map(d => d.id))));
     for (const l of u.lessons) {
       const mine = u.exam.items.filter(it => it.lesson === l.id);
       assert.ok(mine.length >= (diez ? 3 : 2), `${u.world}: ${l.id} tiene ${mine.length} preguntas`);
@@ -238,7 +242,7 @@ test('ningún texto dice de qué examen o año sale', () => {
   for (const u of C.units) {
     for (const l of u.lessons) {
       txt.push(l.title, ...l.clip.scenes.map(s => `${s.title || ''} ${s.text}`));
-      for (const e of l.ex) txt.push(e.q, e.explain, e.hint, JSON.stringify(e.params));
+      for (const e of todo(l)) txt.push(e.q, e.explain, e.hint, JSON.stringify(e.params));
     }
     for (const it of u.exam.items) txt.push(it.review, it.ex.q, it.ex.explain, it.ex.hint, JSON.stringify(it.ex.params));
   }
@@ -248,14 +252,14 @@ test('ningún texto dice de qué examen o año sale', () => {
 
 test('los juegos que muestran siempre su texto lo traen, también en el gimnasio', () => {
   const CON_TEXTO = ['ajusta-alcance', 'comprueba-apuesta', 'subraya-tesis', 'talla-idea', 'tacha-resumen', 'bisagras', 'dice-deduce', 'cambia-palabra', 'pilares'];
-  const ex = [...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex])), ...C.units.flatMap(u => u.lessons.flatMap(l => l.ex.map(e => [l.id, e])))];
+  const ex = [...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex])), ...C.units.flatMap(u => u.lessons.flatMap(l => todo(l).map(e => [l.id, e])))];
   for (const [id, e] of ex) if (CON_TEXTO.includes(e.game)) assert.ok((e.params.docs || [e.params.doc])[0]?.paras, `${id}: ${e.game} sin texto`);
 });
 
 test('juegos del plano y las barras: una sola respuesta (o todas las de la recta) y dibujo sin números rotos', () => {
   const K = get(ctx, 'XPK'), malo = s => /NaN|undefined|Infinity|(width|height|r)="-/.test(s);
   const U = C.units.find(u => u.world === 'icf-ma-lineal');
-  for (const l of U.lessons) for (const e of l.ex) {
+  for (const l of U.lessons) for (const e of todo(l)) {
     const g = GAMES[e.game], p = e.params;
     if (!g.figura || !['tarifa-recta', 'llega-presupuesto', 'vacia-tanque', 'cruce-planes', 'zona-conviene', 'pendiente-escalon'].includes(e.game)) continue;
     const s = g.solve(p); assert.equal(g.grade(s, p).ok, true, e.game); assert.equal(g.grade(g.ini(p), p).ok, false, e.game);
@@ -265,7 +269,7 @@ test('juegos del plano y las barras: una sola respuesta (o todas las de la recta
 });
 
 test('ninguna figura ni lista se queda sin aviso: cada caso equivocado explica por qué', () => {
-  const ex = [...C.units.flatMap(u => u.lessons).flatMap(l => l.ex.map(e => [l.id, e])), ...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex]))];
+  const ex = [...C.units.flatMap(u => u.lessons).flatMap(l => todo(l).map(e => [l.id, e])), ...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex]))];
   const FRASES = ['cierran-o-no', 'equivalen-no', 'sigue-equilibrada', 'datos-que-sobran', 'vale-o-no', 'siempre-par', 'siempre-multiplo', 'seguro-o-suerte', 'basta-con'];
   for (const [id, e] of ex) {
     if (FRASES.includes(e.game)) for (const c of e.params.casos) assert.ok(c.si || c.no?.length > 12, `${id} ${e.game}: «${c.t}» sin aviso`);

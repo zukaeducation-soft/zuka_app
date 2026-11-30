@@ -18,7 +18,7 @@
     desde: [
       ['Desde cero: qué es el poder',
         xpMira('dibujo', 'Desde el principio: el **poder** es lograr que otros hagan algo. Lo importante es **de dónde** sale.', { dib: poder, v: { cap: 1 }, alto: 210 }, [
-          ['En la primera lección viste que un Estado tiene autoridades que gobiernan.', { cap: 1 }],
+          ['En Constitución y Estado viste que un Estado tiene autoridades que gobiernan.', { cap: 1 }],
           ['Poder es lograr que otros hagan algo que no habrían hecho solos.', { cap: 1, gente: 1 }],
           ['Puede venir de la fuerza: se obedece por miedo al castigo.', { cap: 1, gente: 1, guardia: 1, r: 'fuerza' }],
           ['Puede venir del dinero: se paga para que algo se haga.', { cap: 1, gente: 1, guardia: 1, plata: 1, r: 'dinero' }],

@@ -27,6 +27,19 @@ const simRes = id => (S.simIcf ||= {})[id] ||= {};
 const simNotas = s => Object.fromEntries(SIM_PRUEBAS.map(([k]) => [k, simRes(s.id)[k]?.best ?? null]));
 const simLlave = () => C_PREICFES()?.units.find(u => u.exam)?.exam.id;
 const C_PREICFES = () => COURSES.find(c => c.id === 'preicfes');
+// Práctica tipo examen (spec 2026-11-30-preicfes-formato-unico): las preguntas A–D que salieron de las lecciones, por componente,
+// como una prueba más (sin puntaje global y con dos minutos por pregunta). Su id lleva la huella de las preguntas: si una versión
+// nueva cambia el banco, un intento viejo no se califica contra otras preguntas (queda como de otra práctica).
+const SIM_PRACTICA = 'pi-practica';
+const simHuella = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+function simIcfPractica() {
+  const p = C_PREICFES()?.practica || {}, pruebas = Object.fromEntries(Object.entries(p).filter(([, l]) => l.length));
+  if (!Object.keys(pruebas).length) return null;
+  const h = simHuella(JSON.stringify(Object.entries(pruebas).map(([k, l]) => [k, l.map(x => [x.q, x.r])])));
+  return { id: `${SIM_PRACTICA}-${h}`, titulo: 'Práctica de las lecciones', practica: true, textos: {}, pruebas };
+}
+const simIcfDe = id => (id?.startsWith(SIM_PRACTICA) ? (s => (s?.id === id ? s : null))(simIcfPractica()) : PI_SIMULACROS.find(x => x.id === id));
+const simMin = (s, pr) => (s.practica ? 2 * s.pruebas[pr].length : SIM_MIN);
 // Califica y guarda una prueba (al entregar, o si el tiempo se acabó con el estudiante fuera).
 function simIcfCalifica(s, pr, resp) {
   const L = s.pruebas[pr], pct = simPuntaje(resp.filter((o, i) => o === L[i].r).length, L.length), r = simRes(s.id);
@@ -36,7 +49,7 @@ function simIcfCalifica(s, pr, resp) {
 }
 // Una prueba que se venció mientras el estudiante estaba fuera queda calificada con lo que alcanzó a marcar.
 function simIcfVence() {
-  const c = S.simIcfCurso, s = c && PI_SIMULACROS.find(x => x.id === c.id);
+  const c = S.simIcfCurso, s = c && simIcfDe(c.id);
   if (!c || c.fin > Date.now()) return null;
   if (!s) { delete S.simIcfCurso; save(); return null; }
   return { s, pr: c.pr, resp: c.resp, pct: simIcfCalifica(s, c.pr, c.resp) };
@@ -53,28 +66,35 @@ function simIcfHTML(c) {
   return `<section class="simi" aria-label="Simulacros"><h2 class="comp-title">Simulacros</h2><p class="simi-p">Las cinco pruebas, con preguntas nuevas y reloj: ${SIM_MIN} minutos por prueba. Presenta cada una cuando quieras; con las cinco sale tu puntaje global.</p>
     ${PI_SIMULACROS.map(s => { const nt = simNotas(s), gl = simGlobal(nt), hechas = SIM_PRUEBAS.filter(([k]) => nt[k] != null).length;
       return `<article class="simi-card"><header><b>${esc(s.titulo)}</b><span>${gl != null ? `<strong>${gl}</strong> de 500` : `${hechas} de 5 pruebas`}</span></header>
-      <div class="simi-pr">${SIM_PRUEBAS.map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"${cerrado ? ' data-lock="1"' : ''}><span>${esc(nom)}</span><small>${cerrado ? ICON.lock : S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100` : 'Presentar'}</small></button>`).join('')}</div></article>`; }).join('')}</section>`;
+      <div class="simi-pr">${SIM_PRUEBAS.map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"${cerrado ? ' data-lock="1"' : ''}><span>${esc(nom)}</span><small>${cerrado ? ICON.lock : S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100` : 'Presentar'}</small></button>`).join('')}</div></article>`; }).join('')}${simIcfPracticaHTML(cerrado)}</section>`;
+}
+function simIcfPracticaHTML(cerrado) {
+  const s = simIcfPractica(); if (!s) return '';
+  const nt = simNotas(s);
+  return `<article class="simi-card simi-practica"><header><b>${esc(s.titulo)}</b><span>Tipo examen · sin puntaje global</span></header>
+      <div class="simi-pr">${SIM_PRUEBAS.filter(([k]) => s.pruebas[k]).map(([k, nom]) => `<button type="button" data-simi="${s.id}" data-pr="${k}"${cerrado ? ' data-lock="1"' : ''}><span>${esc(nom)}</span><small>${cerrado ? ICON.lock : S.simIcfCurso?.id === s.id && S.simIcfCurso.pr === k ? 'En curso: sigue' : nt[k] != null ? `${nt[k]} de 100` : `${s.pruebas[k].length} preguntas`}</small></button>`).join('')}</div></article>`;
 }
 function simIcfBind(root) {
   root.querySelectorAll('[data-simi]').forEach(b => { b.onclick = () => {
     if (b.dataset.lock) return openBloqueo(simLlave());
-    const s = PI_SIMULACROS.find(x => x.id === b.dataset.simi); if (s) simIcfAbre(s, b.dataset.pr);
+    const s = simIcfDe(b.dataset.simi); if (s) simIcfAbre(s, b.dataset.pr);
   }; });
 }
 
 function simIcfAbre(s, pr) {
   const v = simIcfVence();
   if (v && v.s.id === s.id && v.pr === pr) return simIcfRevisa(s, pr, v.resp, v.pct, true);
+  if (S.simIcfCurso && !simIcfDe(S.simIcfCurso.id)) { delete S.simIcfCurso; save(); }   // su prueba ya no existe
   const otra = S.simIcfCurso;
   if (otra && !(otra.id === s.id && otra.pr === pr)) {
-    const os = PI_SIMULACROS.find(x => x.id === otra.id), on = SIM_PRUEBAS.find(x => x[0] === otra.pr)[1];
+    const os = simIcfDe(otra.id), on = SIM_PRUEBAS.find(x => x[0] === otra.pr)[1];
     return openSheet(`<div class="ls exam-sheet"><p class="eyebrow">Prueba en curso</p><h3>Termina primero ${esc(on)}</h3><p>Tienes ${esc(on)} de ${esc(os.titulo)} en curso y su reloj sigue corriendo. Termínala antes de empezar otra prueba.</p><button class="btn main" type="button" data-go>Seguir con ${esc(on)}</button></div>`, sh => {
       sh.querySelector('[data-go]').onclick = () => { closeSheet(false); simIcfPresenta(os, otra.pr, otra); };
     });
   }
   const nom = SIM_PRUEBAS.find(x => x[0] === pr)[1], r = simRes(s.id)[pr], cur = S.simIcfCurso;
   const sigue = cur && cur.id === s.id && cur.pr === pr && cur.fin > Date.now();
-  openSheet(`<div class="ls exam-sheet"><p class="eyebrow">${esc(s.titulo)}</p><h3>${esc(nom)}</h3><p class="ls-meta"><span>${ICON.clock} ${SIM_MIN} min</span><span>${ICON.target} ${s.pruebas[pr].length} preguntas</span></p>
+  openSheet(`<div class="ls exam-sheet"><p class="eyebrow">${esc(s.titulo)}</p><h3>${esc(nom)}</h3><p class="ls-meta"><span>${ICON.clock} ${simMin(s, pr)} min</span><span>${ICON.target} ${s.pruebas[pr].length} preguntas</span></p>
     <ul class="exam-rules"><li>Preguntas de selección múltiple con una sola respuesta: A, B, C o D.</li><li>El reloj no se detiene si sales; puedes volver mientras quede tiempo.</li><li>Puedes ir y volver entre preguntas. Al entregar verás cada respuesta explicada.</li>${r ? `<li>Tu mejor resultado: ${r.best} de 100. Puedes volver a presentarla.</li>` : ''}</ul>
     <button class="btn main" type="button" data-go>${sigue ? 'Seguir' : 'Empezar'}</button>${r?.last ? '<button class="btn ghost" type="button" data-rev>Ver mis respuestas</button>' : ''}</div>`, sh => {
     sh.querySelector('[data-go]').onclick = () => { closeSheet(false); simIcfPresenta(s, pr, sigue ? cur : null); };
@@ -85,7 +105,7 @@ function simIcfAbre(s, pr) {
 function simIcfPresenta(s, pr, cur) {
   if (typeof cleanup === 'function') { cleanup(); cleanup = null; }
   const L = s.pruebas[pr], n = L.length, nom = SIM_PRUEBAS.find(x => x[0] === pr)[1];
-  const resp = cur ? cur.resp.slice() : L.map(() => -1), fin = cur ? cur.fin : Date.now() + SIM_MIN * 60000;
+  const resp = cur ? cur.resp.slice() : L.map(() => -1), fin = cur ? cur.fin : Date.now() + simMin(s, pr) * 60000;
   let k = 0, listo = false, timer = 0;
   const guarda = () => { S.simIcfCurso = { id: s.id, pr, resp, fin }; save(); };
   guarda();
@@ -130,7 +150,7 @@ function simIcfRevisa(s, pr, resp, pct, recien) {
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson exam simu"><div class="lesson-top"><button class="icon-btn" data-close aria-label="Salir">${ICON.x}</button><b class="simu-t">${esc(nom)} · ${esc(s.titulo)}</b></div><div class="lesson-body"><div class="simu-rev">
     <div class="simu-nota"><b>${pct}</b><span>de 100<small>${ok} de ${L.length} preguntas${recien ? '' : ' · último intento'}</small></span></div>
-    ${gl != null ? `<p class="simi-gl">Con las cinco pruebas, tu puntaje global en este simulacro es <b>${gl}</b> de 500.</p>` : `<p class="simi-gl">Te ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length === 1 ? 'falta 1 prueba' : `faltan ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length} pruebas`} para tener el puntaje global.</p>`}
+    ${s.practica ? '<p class="simi-gl">Práctica con las preguntas tipo examen de tus lecciones: no cuenta para el puntaje global.</p>' : gl != null ? `<p class="simi-gl">Con las cinco pruebas, tu puntaje global en este simulacro es <b>${gl}</b> de 500.</p>` : `<p class="simi-gl">Te ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length === 1 ? 'falta 1 prueba' : `faltan ${5 - SIM_PRUEBAS.filter(([k]) => nt[k] != null).length} pruebas`} para tener el puntaje global.</p>`}
     ${rep.length ? `<section class="er-sec er-rev"><h3>${ICON.bulb} Para repasar</h3>${rep.map(x => `<button class="btn ghost sm" type="button" data-w="${x.w}">${esc(x.u.title)} ${ICON.right}</button>`).join('')}</section>` : ''}
     ${L.map((p, i) => { const o = resp[i], bien = o === p.r; return `<details class="er-q ${bien ? 'ok' : 'bad'}"><summary><span class="er-ic">${bien ? ICON.check : o < 0 ? '–' : ICON.x}</span><span><small>Pregunta ${i + 1} · ${bien ? 'Correcta' : o < 0 ? 'Sin responder' : 'Incorrecta'}</small>${simMate(p.q)}</span></summary><div class="er-q-body">${p.d != null ? simTextoIcf(s.textos[p.d], false) : ''}<ol class="simu-op2">${p.o.map((x, j) => `<li class="${j === p.r ? 'ok' : j === o ? 'mal' : ''}"><b>${SIM_L[j]}</b><span>${simMate(x)}${j === p.r ? '<small>Correcta</small>' : j === o ? '<small>La que marcaste</small>' : ''}</span></li>`).join('')}</ol><p class="fb-exp">${simMate(p.e)}</p></div></details>`; }).join('')}
     </div></div><div class="lesson-foot"><button class="btn main" type="button">Continuar</button></div></div>`;

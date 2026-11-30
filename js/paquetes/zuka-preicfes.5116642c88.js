@@ -2620,347 +2620,6 @@ const XLAB = (() => {
   return X;
 })();
 ;
-//#archivo js/explora-icf-ma-2.js
-// Preicfes · Matemáticas, mundo 2 «Proporciones y Porcentajes» (Explora, escenas «dibujo» y «fichas»). Ejemplos propios.
-{
-  const N = x => String(Math.round(x * 100) / 100);
-  // Dos barras de puntos: a de un color y b de otro.
-  const puntos = (v, K) => { const f = (n, y, cls) => Array.from({ length: Math.round(n) }, (_, i) => K.c(40 + (i % 10) * 28, y + Math.floor(i / 10) * 26, 10, cls)).join(''); return f(v.a, 44, 'fA') + f(v.b, 118, 'fG') + K.t(24, 22, `${Math.round(v.a)} ${v.ea || 'de jugo'}`, 's ta', 'start') + K.t(24, 96, `${Math.round(v.b)} ${v.eb || 'de agua'}`, 's tg', 'start'); };
-  // Barra de total T partida en n partes; las primeras k en un color. `m` marca un valor.
-  const barra = (v, K) => { const w = 300 / v.n; return Array.from({ length: v.n }, (_, i) => K.r(20 + i * w + 1, 60, w - 2, 42, i < v.k ? 'fA' : 'fa', 3)).join('') + K.f(v.u ?? 0, Array.from({ length: v.n }, (_, i) => K.t(20 + (i + 0.5) * w, 86, N(v.T / v.n), 's')).join('')) + K.t(170, 38, v.tit || '', 'tm') + K.t(170, 134, v.pie || '', 'ta'); };
-  // Barra de precio: antes y ahora, a escala.
-  const precio = (v, K) => [[v.a, 50, 'fa', 'antes'], [v.b, 110, 'fA', 'ahora']].map(([q, y, c, t]) => K.r(60, y, q * v.s, 36, c, 4) + K.t(54, y + 23, t, 's tm', 'end') + K.t(66 + q * v.s, y + 23, N(q), '', 'start')).join('') + K.t(170, 34, v.tit || '', 'ta');
-  // Rectángulo a × b: el producto es el trabajo.
-  const rect = (v, K) => { const u = 14; let h = K.r(60, 178 - v.b * u, v.a * u, v.b * u, 'fa', 2); for (let i = 1; i < v.a; i++) h += K.l(60 + i * u, 178 - v.b * u, 60 + i * u, 178, 'lr'); for (let j = 1; j < v.b; j++) h += K.l(60, 178 - j * u, 60 + v.a * u, 178 - j * u, 'lr'); return h + K.t(60 + v.a * u / 2, 196, `${N(v.a)} ${v.ea}`, 's') + K.t(52, 178 - v.b * u / 2 + 4, N(v.b), 's', 'end') + K.t(250, 30, v.tit || '', 'ta'); };
-  // Camino con dos móviles.
-  const via = (v, K) => K.l(30, 100, 310, 100, 'lm') + K.c(30 + v.x * 280, 100, 10, 'fA') + K.c(30 + v.y * 280, 100, 10, 'fG') + K.t(30, 130, v.i || '', 's tm', 'start') + K.t(310, 130, v.d || '', 's tm', 'end') + K.t(170, 50, v.tit || '', 'ta');
-
-  xpLec('icf-ma-proporcion-1', [
-    ['Comparar dividiendo',
-      xpMira('dibujo', 'Empecemos por la idea: una **razón** compara cuántas veces, no cuánto más.', { dib: puntos, v: { a: 2, b: 3 }, alto: 170 }, [
-        ['Dos de jugo por tres de agua.', {}, '$2 : 3$'],
-        ['Si duplico las dos, sabe igual.', { a: 4, b: 6 }, '$4 : 6 = 2 : 3$'],
-        ['Si triplico, también: cada 2 sigue teniendo sus 3.', { a: 6, b: 9 }, '$6 : 9 = 2 : 3$'],
-        ['Pero si a 2 y 3 les sumo uno a cada lado…', { a: 3, b: 4 }, '$3 : 4 \\ne 2 : 3$'],
-        ['…ya no sabe igual: la razón se conserva multiplicando.', {}],
-      ], 'Una razón se conserva al multiplicar o dividir las dos cantidades.'),
-      xpHaz('dibujo', 'Mueve el jugo hasta que sepa igual que $3 : 2$, con 8 de agua.', { dib: puntos, v: { a: 4, b: 8 }, metas: { a: 12 }, alto: 236, manijas: [{ k: 'a', min: 1, max: 20, paso: 1, et: 'de jugo' }], lee: v => `$${v.a} : 8$`, dice: v => `Por cada 2 de agua hay ${N(v.a / 4)} de jugo.` }, 'El agua es 4 veces 2; el jugo, 4 veces 3: 12.')],
-    ['Partes iguales',
-      xpMira('dibujo', 'Segunda idea: para repartir se cuentan **partes iguales**.', { dib: barra, v: { n: 8, k: 3, T: 56, u: 0, tit: 'repartir 56 en razón 3 : 5', pie: '' }, alto: 150 }, [
-        ['Cincuenta y seis en razón 3 a 5.', {}],
-        ['Son 8 partes iguales: 3 de uno y 5 del otro.', { pie: '3 + 5 = 8 partes' }],
-        ['Cada parte vale 7.', { u: 1, pie: '56 ÷ 8 = 7' }, '$56 \\div 8 = 7$'],
-        ['Tres partes son 21.', { pie: '3 · 7 = 21' }, '$3 \\cdot 7 = 21$'],
-        ['Cinco partes son 35; juntas dan 56.', { pie: '5 · 7 = 35' }, '$21 + 35 = 56$'],
-      ], 'Suma la razón, divide el total y multiplica por cada número.'),
-      xpHaz('fichas', 'Reparte 60 en razón 1 : 4. Pon lo que vale una parte y las dos cantidades.', { slots: [{ x: 66, y: 46, w: 80, et: 'una parte' }, { x: 170, y: 46, w: 80, et: 'la menor' }, { x: 274, y: 46, w: 80, et: 'la mayor' }], fichas: ['12', '12', '48', '15', '45', '30'], meta: ['12', '12', '48'], alto: 96, pista: 'Son 5 partes iguales, no 4.' }, '$60 \\div 5 = 12$; una parte es 12 y cuatro, 48.')],
-    ['La escala',
-      xpMira('dibujo', 'Tercera idea: una **escala** dice cuánto agranda el mapa.', { dib: barra, v: { n: 4, k: 4, T: 4, u: 0, tit: 'escala 1 : 30 000', pie: '4 cm en el mapa' }, alto: 150 }, [
-        ['Cada centímetro del mapa vale 30 000 de verdad.', {}],
-        ['Treinta mil centímetros son 300 metros.', { pie: '1 cm → 300 m' }, '$30\\,000 \\div 100 = 300$'],
-        ['Cuatro centímetros son 1 200 metros.', { pie: '4 cm → 1 200 m' }, '$4 \\cdot 300 = 1\\,200$'],
-        ['Es decir, 1.2 kilómetros.', { pie: '1.2 km' }, '$1\\,200 \\div 1\\,000 = 1.2$'],
-        ['Al revés, de la realidad al mapa, se divide.', { pie: '' }],
-      ], 'Del mapa a la realidad se multiplica; de la realidad al mapa, se divide.'),
-      xpHaz('fichas', 'Plano 1 : 50. Pon cuánto mide de verdad una mesa de 3 cm.', { slots: [{ x: 110, y: 46, w: 90, et: 'en cm' }, { x: 230, y: 46, w: 90, et: 'en m' }], fichas: ['150', '1.5', '53', '15', '0.15'], meta: ['150', '1.5'], alto: 96, pista: 'Multiplica por 50 y después divide entre 100.' }, '$3 \\cdot 50 = 150$ cm, que son 1.5 m.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'Verde y blanco van en razón 2 : 7. Hay 21 de blanco. Pon el verde y el total.', { slots: [{ x: 110, y: 46, w: 90, et: 'verde' }, { x: 230, y: 46, w: 90, et: 'total' }], fichas: ['6', '27', '16', '37', '9'], meta: ['6', '27'], alto: 96, pista: '21 son 7 partes: halla cuánto vale una.' }, 'Cada parte vale 3: verde 6, total $9 \\cdot 3 = 27$.')],
-  ], 'Razón: multiplica. Reparto: partes iguales. Escala: cuánto vale un centímetro.');
-
-  xpLec('icf-ma-proporcion-2', [
-    ['De cada cien',
-      xpMira('dibujo', 'Empecemos por la idea: un **porcentaje** se arma con decenas.', { dib: barra, v: { n: 10, k: 0, T: 60, u: 0, tit: 'el 35 % de 60', pie: '' }, alto: 150 }, [
-        ['La barra entera son 60, el 100 %.', {}],
-        ['Partida en diez, cada parte es el 10 %: 6.', { u: 1, pie: '10 % = 6' }, '$60 \\div 10 = 6$'],
-        ['Tres partes son el 30 %: 18.', { k: 3, pie: '30 % = 18' }, '$3 \\cdot 6 = 18$'],
-        ['El 5 % es media parte: 3.', { pie: '5 % = 3' }, '$6 \\div 2 = 3$'],
-        ['Juntas, el 35 % es 21.', { pie: '35 % = 21' }, '$18 + 3 = 21$'],
-      ], 'Halla el 10 % y arma con él cualquier porcentaje.'),
-      xpHaz('dibujo', 'Pinta las partes que forman el 70 % de 90.', { dib: (v, K) => barra({ n: 10, k: v.k, T: 90, u: 1, tit: '', pie: `${v.k * 9}` }, K), v: { k: 2 }, metas: { k: 7 }, alto: 200, manijas: [{ k: 'k', min: 0, max: 10, paso: 1, et: 'partes' }], lee: v => `$${v.k * 10}\\,\\% = ${v.k * 9}$`, dice: () => 'Cada parte es el 10 %.' }, 'Siete partes de 9 son 63.')],
-    ['Del pedazo al total',
-      xpMira('dibujo', 'Segunda idea: si conoces la **parte**, puedes hallar el todo.', { dib: barra, v: { n: 5, k: 1, T: 70, u: 0, tit: '14 son el 20 %', pie: '' }, alto: 150 }, [
-        ['Catorce personas son el 20 % de un grupo.', {}],
-        ['El 20 % es una de cinco partes iguales.', { pie: '20 % = una de cinco' }],
-        ['Si una vale 14, las cinco valen 70.', { u: 1, k: 5, pie: '5 · 14 = 70' }, '$5 \\cdot 14 = 70$'],
-        ['También: 14 dividido entre 0.20.', {}, '$14 \\div 0.2 = 70$'],
-        ['Sacarle el 20 % a 14 sería ir al revés.', { k: 1 }],
-      ], 'Parte ÷ porcentaje (en decimal) = total.'),
-      xpHaz('fichas', 'Nueve son el 30 %. Pon cuánto es el 10 % y el total.', { slots: [{ x: 110, y: 46, w: 90, et: 'el 10 %' }, { x: 230, y: 46, w: 90, et: 'el total' }], fichas: ['3', '30', '2.7', '27', '39'], meta: ['3', '30'], alto: 96, pista: 'El 30 % son tres veces el 10 %.' }, 'El 10 % es 3 y el total, 30.')],
-    ['Los cambios multiplican',
-      xpMira('dibujo', 'Tercera idea: cada cambio es un **factor** y los factores se multiplican.', { dib: precio, v: { a: 100, b: 100, s: 1.5, tit: '' }, alto: 160 }, [
-        ['Empecemos con algo que vale 100.', {}],
-        ['Sube 20 %: se multiplica por 1.20.', { b: 120, tit: '× 1.20' }, '$100 \\cdot 1.2 = 120$'],
-        ['Ahora baja 20 %: se multiplica por 0.80.', { a: 120, b: 96, tit: '× 0.80' }, '$120 \\cdot 0.8 = 96$'],
-        ['No volvió a 100: el segundo 20 % es de 120.', { a: 100, b: 96, tit: '−4 %' }],
-        ['Para deshacer un cambio se divide entre su factor.', { tit: '' }, '$120 \\div 1.2 = 100$'],
-      ], 'Subir p %: por 1 + p. Bajar p %: por 1 − p. Para volver, divide.'),
-      xpHaz('dibujo', 'Un precio de 80 **baja 25 %**. Lleva la barra de ahora.', { dib: (v, K) => precio({ a: 80, b: v.b, s: 2.4 }, K), v: { b: 80 }, metas: { b: 60 }, alto: 200, manijas: [{ k: 'b', min: 20, max: 100, paso: 5, et: 'ahora' }], lee: v => `$${v.b} \\div 80 = ${N(v.b / 80)}$`, dice: v => (v.b < 80 ? `Bajó ${80 - v.b} de 80.` : 'Todavía no baja.') }, '$80 \\cdot 0.75 = 60$.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'Un artículo de 200 sube 10 % y luego baja 50 %. Pon los dos valores.', { slots: [{ x: 110, y: 46, w: 90, et: 'después de subir' }, { x: 230, y: 46, w: 90, et: 'al final' }], fichas: ['220', '110', '120', '210', '100'], meta: ['220', '110'], alto: 96, pista: 'El 50 % se quita del precio ya subido.' }, '$200 \\cdot 1.1 = 220$ y $220 \\cdot 0.5 = 110$.')],
-  ], 'Decenas para armar, división para volver y factores para los cambios.');
-
-  xpLec('icf-ma-proporcion-3', [
-    ['Crecen juntas',
-      xpMira('dibujo', 'Empecemos por la idea: en una **directa** lo que vale uno no cambia.', { dib: puntos, v: { a: 2, b: 6, ea: 'kilos', eb: 'mil pesos' }, alto: 190 }, [
-        ['Dos kilos cuestan 6 mil.', {}],
-        ['Un kilo vale 3 mil.', { a: 1, b: 3 }, '$6 \\div 2 = 3$'],
-        ['Cuatro kilos: cuatro veces 3.', { a: 4, b: 12 }, '$4 \\cdot 3 = 12$'],
-        ['Se duplicaron los kilos y se duplicó el precio.', { a: 5, b: 15 }],
-        ['El cociente siempre es 3: directa.', {}, '$15 \\div 5 = 3$'],
-      ], 'Directa: el cociente no cambia. Halla lo que vale uno.'),
-      xpHaz('fichas', '3 boletas cuestan 24 mil. Pon lo que vale una y lo que valen 7.', { slots: [{ x: 110, y: 46, w: 90, et: 'una' }, { x: 230, y: 46, w: 90, et: 'siete' }], fichas: ['8', '56', '28', '21', '72'], meta: ['8', '56'], alto: 96, pista: 'Divide para hallar una y multiplica por 7.' }, '$24 \\div 3 = 8$ y $7 \\cdot 8 = 56$.')],
-    ['Una sube y la otra baja',
-      xpMira('dibujo', 'Segunda idea: en una **inversa** el producto no cambia.', { dib: rect, v: { a: 4, b: 6, ea: 'obreros', tit: '24 cuadros' }, alto: 205 }, [
-        ['Cuatro obreros tardan seis días.', {}, '$4 \\cdot 6 = 24$'],
-        ['Cada cuadro es el trabajo de uno en un día: 24.', {}],
-        ['Con ocho obreros, el mismo trabajo queda más bajo.', { a: 8, b: 3 }, '$24 \\div 8 = 3$'],
-        ['Con tres, más alto: ocho días.', { a: 3, b: 8 }, '$24 \\div 3 = 8$'],
-        ['El área es la misma; por eso se multiplica y se divide.', {}],
-      ], 'Inversa: el producto no cambia. Más obreros, menos días.'),
-      xpHaz('dibujo', '6 obreros tardan 4 días. Mueve los días hasta que **3** obreros hagan el mismo trabajo.', { dib: (v, K) => rect({ a: 3, b: v.b, ea: 'obreros', tit: `${3 * v.b} cuadros` }, K), v: { b: 3 }, metas: { b: 8 }, alto: 260, manijas: [{ k: 'b', min: 1, max: 11, paso: 1, et: 'días' }], lee: v => `$3 \\cdot ${v.b} = ${3 * v.b}$`, dice: () => 'Deben quedar 24 cuadros.' }, '$24 \\div 3 = 8$ días.')],
-    ['Lo que hace uno en una hora',
-      xpMira('fichas', 'Tercera idea: con tres cantidades, baja a **una máquina en una hora**.', { slots: [{ x: 70, y: 50, w: 92, et: 'máquinas · horas' }, { x: 170, y: 50, w: 92, et: 'por máquina y hora' }, { x: 270, y: 50, w: 92, et: 'lo que se pide' }], fichas: ['6', '10', '80'], alto: 100 }, [
-        ['Dos máquinas en tres horas hacen 60 piezas.', {}],
-        ['Son 2 por 3: seis horas de máquina.', { pon: { 0: '6' } }, '$2 \\cdot 3 = 6$'],
-        ['Cada hora de máquina da 10 piezas.', { pon: { 1: '10' } }, '$60 \\div 6 = 10$'],
-        ['Cuatro máquinas en dos horas: ocho horas de máquina.', {}, '$4 \\cdot 2 = 8$'],
-        ['A diez por hora, hacen 80 piezas.', { pon: { 2: '80' } }, '$8 \\cdot 10 = 80$'],
-      ], 'Halla lo que hace una en una hora y multiplica por lo que tengas.'),
-      xpHaz('fichas', '5 vacas en 2 días dan 100 litros. Pon lo de una vaca en un día y lo de 3 vacas en 4 días.', { slots: [{ x: 110, y: 46, w: 90, et: 'una, un día' }, { x: 230, y: 46, w: 90, et: '3 vacas, 4 días' }], fichas: ['10', '120', '20', '60', '40'], meta: ['10', '120'], alto: 96, pista: '100 litros entre 10 vacas·día.' }, '$100 \\div 10 = 10$ y $3 \\cdot 4 \\cdot 10 = 120$.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', '10 personas tienen agua para 9 días. Si son 15, pon las raciones y los días.', { slots: [{ x: 110, y: 46, w: 90, et: 'raciones' }, { x: 230, y: 46, w: 90, et: 'días' }], fichas: ['90', '6', '13.5', '150', '4'], meta: ['90', '6'], alto: 96, pista: 'Con más personas debe durar menos.' }, '$10 \\cdot 9 = 90$ y $90 \\div 15 = 6$.')],
-  ], 'Directa: lo que vale uno. Inversa: el total que no cambia.');
-
-  xpLec('icf-ma-proporcion-4', [
-    ['Algo por cada uno',
-      xpMira('fichas', 'Empecemos por la idea: una **tasa** es tanto por cada unidad.', { slots: [{ x: 110, y: 50, w: 120, et: 'paquete grande' }, { x: 240, y: 50, w: 120, et: 'paquete pequeño' }], fichas: ['20 por gramo', '24 por gramo'], alto: 100 }, [
-        ['500 gramos cuestan 10 000 y 250 cuestan 6 000.', {}],
-        ['El pequeño es más barato… ¿o no?', {}],
-        ['El grande sale a 20 pesos por gramo.', { pon: { 0: '20 por gramo' } }, '$10\\,000 \\div 500 = 20$'],
-        ['El pequeño, a 24.', { pon: { 1: '24 por gramo' } }, '$6\\,000 \\div 250 = 24$'],
-        ['Se compara lo que vale una unidad.', { marca: [0] }],
-      ], 'Para comparar, halla cuánto corresponde a una sola unidad.'),
-      xpHaz('fichas', '40 dólares son 160 000 pesos. Pon cuánto vale un dólar y cuántos pesos son 15.', { slots: [{ x: 110, y: 46, w: 90, et: 'un dólar' }, { x: 230, y: 46, w: 90, et: '15 dólares' }], fichas: ['4 000', '60 000', '400', '6 000', '160 015'], meta: ['4 000', '60 000'], alto: 96, pista: 'Divide 160 000 entre 40.' }, '$160\\,000 \\div 40 = 4\\,000$ y $15 \\cdot 4\\,000 = 60\\,000$.')],
-    ['Distancia, velocidad y tiempo',
-      xpMira('dibujo', 'Segunda idea: la **velocidad** es kilómetros por cada hora.', { dib: via, v: { x: 0, y: 0, i: 'salida', d: '120 km', tit: '' }, alto: 150 }, [
-        ['Un carro va a 60 kilómetros por hora.', { tit: '60 km/h' }],
-        ['En una hora avanza 60: la mitad del camino.', { x: 0.5, tit: '1 h → 60 km' }],
-        ['En dos horas, 120.', { x: 1, tit: '2 h → 120 km' }, '$60 \\cdot 2 = 120$'],
-        ['Media hora es 0.5 de hora, no 0.30.', { x: 0.25, tit: '0.5 h → 30 km' }, '$60 \\cdot 0.5 = 30$'],
-        ['Para el tiempo se divide: distancia entre velocidad.', {}, '$90 \\div 60 = 1.5$'],
-      ], 'd = v · t; los minutos se pasan a fracción de hora.'),
-      xpHaz('fichas', 'Un bus recorre 100 km a 80 km/h. Pon el tiempo en horas y los minutos de más.', { slots: [{ x: 110, y: 46, w: 90, et: 'horas' }, { x: 230, y: 46, w: 90, et: 'minutos de más' }], fichas: ['1.25', '15', '25', '0.8', '20'], meta: ['1.25', '15'], alto: 96, pista: 'La cuarta parte de una hora no son 25 minutos.' }, '$100 \\div 80 = 1.25$: una hora y 15 minutos.')],
-    ['Juntos o detrás',
-      xpMira('dibujo', 'Tercera idea: de frente las velocidades **se suman**; detrás, **se restan**.', { dib: via, v: { x: 0, y: 1, i: '50 km/h', d: '30 km/h', tit: '160 km los separan' }, alto: 150 }, [
-        ['Dos carros salen uno hacia el otro.', {}],
-        ['En una hora se acercan 80 kilómetros.', { x: 0.3125, y: 0.8125, tit: 'quedan 80 km' }, '$50 + 30 = 80$'],
-        ['En dos horas se encuentran.', { x: 0.625, y: 0.625, tit: '160 ÷ 80 = 2 h' }, '$160 \\div 80 = 2$'],
-        ['Si uno persigue al otro, solo cuenta la diferencia.', { x: 0, y: 0.25, i: '50 km/h', d: 'el otro va a 30 km/h', tit: '40 km de ventaja' }],
-        ['Cada hora descuenta 20: lo alcanza en dos.', { x: 0.625, y: 0.625, tit: '40 ÷ 20 = 2 h' }, '$40 \\div 20 = 2$'],
-      ], 'De frente: distancia ÷ suma. Detrás: ventaja ÷ diferencia.'),
-      xpHaz('fichas', 'Uno va a 40 y otro lo sigue a 65; la ventaja es 75 km. Pon cuánto descuenta por hora y en cuántas lo alcanza.', { slots: [{ x: 110, y: 46, w: 90, et: 'por hora' }, { x: 230, y: 46, w: 90, et: 'horas' }], fichas: ['25', '3', '105', '2', '5'], meta: ['25', '3'], alto: 96, pista: 'Van en el mismo sentido: resta las velocidades.' }, '$65 - 40 = 25$ y $75 \\div 25 = 3$.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'Ida: 60 km a 20 km/h. Vuelta: 60 km a 60 km/h. Pon las horas en total y la velocidad media.', { slots: [{ x: 110, y: 46, w: 90, et: 'horas' }, { x: 230, y: 46, w: 90, et: 'media (km/h)' }], fichas: ['4', '30', '40', '3', '80'], meta: ['4', '30'], alto: 96, pista: 'Son 120 km; no promedies 20 y 60.' }, '$3 + 1 = 4$ horas y $120 \\div 4 = 30$ km/h.')],
-  ], 'Una unidad para comparar, d = v · t y suma o resta según el sentido.');
-}
-;
-//#archivo js/explora-icf-ma-2-pasos.js
-// Preicfes · Matemáticas, mundo 2 «Proporciones y Porcentajes», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): desde
-// comparar restando o dividiendo, las unidades de medida, el porcentaje como razón con 100, lo que vale uno y las horas en
-// decimales, hasta las trampas que más salen (parte frente a total, porcentaje de un porcentaje, directa o inversa, unidades).
-{
-  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
-  // Dos filas de puntos: a de un color, b de otro.
-  const filas = (v, K) => {
-    const f = (n, y, cls) => Array.from({ length: Math.round(n) }, (_, i) => K.c(40 + (i % 12) * 23, y + Math.floor(i / 12) * 22, 9, cls)).join('');
-    return f(v.a, 46, 'fA') + f(v.b, 118, 'fG') + K.t(24, 24, `${Math.round(v.a)} ${v.ea}`, 's ta', 'start') + K.t(24, 96, `${Math.round(v.b)} ${v.eb}`, 's tg', 'start') + K.t(316, 24, v.t || '', 's tm', 'end');
-  };
-  // Cuadrícula de 100.
-  const cien = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 100; i++) h += K.r(96 + (i % 10) * 14, 8 + Math.floor(i / 10) * 14, 12, 12, i < Math.round(v.k) ? 'fA' : 'fc', 2);
-    return h + K.t(252, 74, `${Math.round(v.k)} %`, 'b ta', 'start') + K.t(252, 96, v.t || '', 's tm', 'start');
-  };
-  // Reloj: el minutero en m minutos y la parte de la hora pintada.
-  const reloj = (v, K) => {
-    const g = 90 - v.m * 6, [x, y] = K.at(150, 92, 64, g);
-    let h = K.c(150, 92, 74, 'fc') + (v.m >= 60 ? K.c(150, 92, 70, 'fa') : K.sec(150, 92, 70, g, 90, 'fa'));
-    for (let k = 0; k < 12; k++) { const [a, b] = K.at(150, 92, 66, 90 - k * 30), [c, d] = K.at(150, 92, 74, 90 - k * 30); h += K.l(a, b, c, d, 'lm'); }
-    return h + K.l(150, 92, x, y, 'la gr') + K.c(150, 92, 4, 'fk') + K.t(246, 80, `${Math.round(v.m)} min`, 'b', 'start') + K.t(246, 104, `${String(Math.round(v.m / 60 * 100) / 100)} h`, 'ta', 'start');
-  };
-
-  xpAmplia('icf-ma-proporcion-1', {
-    conecta: 'icf-ma-datos-3',
-    desde: [
-      ['Desde cero: comparar restando o dividiendo',
-        xpMira('dibujo', 'Hay dos maneras de comparar dos cantidades: **restando** (cuánto más) y **dividiendo** (cuántas veces).', { dib: filas, v: { a: 6, b: 2, ea: 'canicas de Juan', eb: 'canicas de Leo', t: '' }, alto: 150 }, [
-          ['En la lección de muestras viste que para comparar grupos se divide entre su total.', {}],
-          ['Juan tiene 6 canicas y Leo tiene 2. Restando, Juan tiene 4 más.', { t: '6 − 2 = 4' }, '$6 - 2 = 4$'],
-          ['Dividiendo, Juan tiene 3 veces las de Leo. Esa comparación es una razón.', { t: '6 ÷ 2 = 3' }, '$6 \\div 2 = 3$'],
-          ['Se escribe 6 : 2 y se lee «6 a 2». Vale lo mismo que 3 : 1.', { t: '6 : 2 = 3 : 1' }, '$6 : 2 = 3 : 1$'],
-          ['El orden importa: Leo frente a Juan es 2 : 6, o sea 1 : 3.', { t: '2 : 6 = 1 : 3' }],
-        ], 'Una razón compara dividiendo: cuántas veces cabe una cantidad en la otra.'),
-        xpHaz('fichas', 'En un salón hay 12 niñas y 8 niños. Pon cuántas niñas **más** hay y la **razón** de niñas a niños, simplificada.', { slots: fila('cuántas más', 'razón'), fichas: ['4', '3 : 2', '2 : 3', '12 : 20', '20'], meta: ['4', '3 : 2'], alto: 96, pista: 'La primera se resta. La segunda se divide y se simplifica, con las niñas primero.' }, '$12 - 8 = 4$ y $12 : 8 = 3 : 2$.')],
-      ['Desde cero: unidades de medida',
-        xpMira('fichas', 'Las escalas mezclan **centímetros**, **metros** y **kilómetros**. Antes de usarlas hay que saber pasar de una a otra.', { slots: fila('cm en 1 m', 'm en 1 km', 'cm en 1 km'), fichas: ['100', '1 000', '100 000'], alto: 96 }, [
-          ['Para usar un mapa hay que pasar de una unidad de medida a otra.', {}],
-          ['Un metro, más o menos un paso largo, tiene 100 centímetros.', { pon: { 0: '100' } }],
-          ['Un kilómetro, unas diez cuadras, tiene 1 000 metros.', { pon: { 1: '1 000' } }],
-          ['Entonces un kilómetro tiene 1 000 veces 100 centímetros.', { pon: { 2: '100 000' } }, '$1\\,000 \\cdot 100 = 100\\,000$'],
-          ['De una unidad grande a una pequeña se multiplica; de pequeña a grande, se divide.', { marca: [2] }],
-        ], '1 m = 100 cm y 1 km = 1 000 m: de grande a pequeña se multiplica.'),
-        xpHaz('fichas', 'Pasa **3.5 m** a centímetros y **2 500 m** a kilómetros.', { slots: fila('3.5 m en cm', '2 500 m en km'), fichas: ['350', '2.5', '35', '25', '0.35'], meta: ['350', '2.5'], alto: 96, pista: 'Metros a centímetros: la unidad se achica. Metros a kilómetros: la unidad crece.' }, '$3.5 \\cdot 100 = 350$ y $2\\,500 \\div 1\\,000 = 2.5$.')],
-    ],
-    despues: [
-      ['Más difícil: la parte y el total',
-        xpMira('dibujo', 'Una razón 2 : 3 compara **parte con parte**. Para saber qué fracción del **total** es cada una, hay que sumar.', { dib: filas, v: { a: 2, b: 3, ea: 'de azul', eb: 'de blanco', t: '' }, alto: 150 }, [
-          ['Una pintura lleva azul y blanco en razón 2 : 3: dos de azul por cada tres de blanco.', {}],
-          ['Un grupo completo tiene 2 más 3: cinco tarros.', { t: 'grupo de 5' }, '$2 + 3 = 5$'],
-          ['El azul es 2 de cada 5, no 2 de cada 3.', { t: 'azul: 2 de 5' }, '$\\tfrac{2}{5} = 40\\,\\%$'],
-          ['Con 20 tarros hay 4 grupos: 8 de azul y 12 de blanco.', { a: 8, b: 12, t: '4 grupos' }, '$4 \\cdot 2 = 8 \\quad 4 \\cdot 3 = 12$'],
-          ['Parte a parte es 2 : 3; parte al total es 2 de 5. No las cruces.', {}],
-        ], 'Para la parte del total, suma los números de la razón.'),
-        xpHaz('hoja', 'En un barrio, los perros y los gatos están en razón **3 : 1**. Subraya qué parte de **todas** las mascotas son gatos.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Un tercio.'], ['Un cuarto.'], ['Tres cuartos.']], pista: 'Un grupo completo tiene los perros y los gatos juntos. ¿Cuántas mascotas son?' }, 'Cada grupo tiene 4 mascotas y 1 es gato: un cuarto.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un mapa está a escala 1 : 20 000 y dos parques quedan a 6 cm en el mapa. ¿Cuál procedimiento da bien la distancia real?', { letras: ['A', 'B', 'C', 'D'], paras: [['6 · 20 000 = 120 000 cm, que son 12 km.'], ['6 · 20 000 = 120 000 cm, que son 1.2 km.'], ['20 000 ÷ 6 ≈ 3 333 cm.'], ['6 + 20 000 = 20 006 cm.']] }, [
-        ['La escala dice: 1 cm del mapa son 20 000 cm de verdad.', {}],
-        ['Del mapa a la realidad se multiplica. C divide: va al revés.', { luz: [2], nota: { 2: 'al revés' } }],
-        ['D suma. Una escala nunca se suma: es una razón.', { luz: [3], nota: { 3: 'suma' } }],
-        ['A multiplica bien, pero se equivoca al pasar a kilómetros. Unidades mezcladas.', { luz: [0], nota: { 0: 'unidades' } }],
-        ['120 000 cm son 1 200 m, o sea 1.2 km. B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$120\\,000 \\div 100\\,000 = 1.2$'],
-      ], 'Multiplica por la escala y revisa con cuidado el cambio de unidad.'),
-      xpHaz('hoja', 'En un plano a escala 1 : 200, una pared mide 4.5 cm. Subraya cuánto mide de verdad.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['900 m'], ['9 m'], ['44.4 cm'], ['204.5 cm']], pista: 'Multiplica por la escala y fíjate en qué unidad queda el resultado antes de pasarlo.' }, '$4.5 \\cdot 200 = 900$ cm, que son 9 m.')],
-    cierre: 'Una razón compara dividiendo; la escala multiplica, y al final se revisa la unidad.',
-  });
-
-  xpAmplia('icf-ma-proporcion-2', {
-    conecta: 'icf-ma-proporcion-1',
-    desde: [
-      ['Desde cero: el porcentaje es una razón',
-        xpMira('dibujo', 'Un **porcentaje** es una razón contra 100. Por eso se puede escribir como fracción o como decimal.', { dib: cien, v: { k: 0, t: '' }, alto: 160 }, [
-          ['En la lección de razones viste que una razón compara dividiendo.', {}],
-          ['Un porcentaje es una razón contra 100: el 25 % es 25 de cada 100.', { k: 25 }, '$25\\,\\% = \\tfrac{25}{100}$'],
-          ['Como decimal, la coma se corre dos lugares: el 25 % es 0.25.', { t: '0.25' }, '$\\tfrac{25}{100} = 0.25$'],
-          ['25 de 100 es la cuarta parte de la cuadrícula: un cuarto.', { t: 'un cuarto' }, '$\\tfrac{25}{100} = \\tfrac14$'],
-          ['El 10 % es una fila de diez: la décima parte del total.', { k: 10, t: 'un décimo' }],
-          ['Por eso sacar el 10 % de algo es dividirlo entre 10.', {}, '$10\\,\\% \\text{ de } 350 = 35$'],
-        ], 'El p % es p de cada 100: sirve como fracción o como decimal.'),
-        xpHaz('fichas', 'Escribe el **40 %** como decimal y como fracción simplificada.', { slots: fila('decimal', 'fracción'), fichas: ['0.4', '2/5', '4.0', '40/10', '0.04'], meta: ['0.4', '2/5'], alto: 96, pista: 'El 40 % es 40 de cada 100. Corre la coma y simplifica la fracción.' }, '$\\tfrac{40}{100} = 0.4 = \\tfrac25$.')],
-    ],
-    despues: [
-      ['Más difícil: el porcentaje de un porcentaje',
-        xpMira('fichas', 'Cuando un porcentaje se saca de **otro grupo**, ya no es del total: los porcentajes se **multiplican**.', { slots: fila('en público', 'van en metro', 'del total'), fichas: ['100', '30', '15 %'], alto: 96 }, [
-          ['De 200 personas, el 50 % usa transporte público, y de esas, el 30 % va en metro.', {}],
-          ['El primer porcentaje es de todos: el 50 % de 200 son 100.', { pon: { 0: '100' } }],
-          ['El segundo es de esos 100, no de los 200: el 30 % de 100 son 30.', { pon: { 1: '30' } }],
-          ['Del total, 30 de 200 son el 15 %.', { pon: { 2: '15 %' } }, '$\\tfrac{30}{200} = 15\\,\\%$'],
-          ['Atajo: se multiplican los porcentajes como decimales.', {}, '$0.5 \\cdot 0.3 = 0.15$'],
-          ['Sumar el 50 % y el 30 % sería mezclar totales distintos.', { marca: [2] }],
-        ], 'Un porcentaje de otro porcentaje se multiplica, no se suma.'),
-        xpHaz('fichas', 'En un colegio de 400, el 25 % juega fútbol y, de esos, el 40 % es de once. Pon cuántos juegan fútbol y cuántos de ellos son de once.', { slots: fila('fútbol', 'de once'), fichas: ['100', '40', '160', '65', '260'], meta: ['100', '40'], alto: 96, pista: 'El 40 % se saca de los que juegan fútbol, no de todo el colegio.' }, 'El 25 % de 400 es 100, y el 40 % de 100 es 40.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una tienda rebaja un 30 % y luego otro 20 % sobre el precio rebajado. Pedro dice que en total rebajaron el 50 %. ¿Tiene razón?', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 30 % + 20 % = 50 %.'], ['No, porque el 20 % se saca del precio ya rebajado: la rebaja total es del 44 %.'], ['Sí, porque las dos rebajas se hacen sobre el mismo precio.'], ['No, porque la rebaja total es del 10 %.']] }, [
-        ['Haz tu cuenta con un precio fácil: 100 000 pesos.', {}],
-        ['Baja 30 %: quedan 70 000. Luego baja 20 % de 70 000: quedan 56 000.', {}, '$100\\,000 \\cdot 0.7 \\cdot 0.8 = 56\\,000$'],
-        ['Rebajaron 44 000 de 100 000: el 44 %. Pedro no tiene razón.', {}],
-        ['A y C suman los porcentajes como si fueran del mismo precio. Trampa.', { luz: [0, 2], nota: { 0: 'suma', 2: 'premisa falsa' } }],
-        ['D resta los porcentajes: no sale de ninguna cuenta del problema.', { luz: [3], nota: { 3: 'resta' } }],
-        ['B dice No y da la cuenta correcta. Esa es.', { luz: [1], nota: { 1: 'correcta' } }],
-      ], 'Prueba con 100 y aplica los cambios uno después del otro.'),
-      xpHaz('hoja', 'Un salario sube el 10 % un año y el 10 % el siguiente. Juan dice que en total subió el 21 %. ¿Tiene razón? Subraya.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['No, subió el 20 %, porque 10 + 10 = 20.'], ['Sí, porque el segundo 10 % se saca del salario ya subido: 1.1 · 1.1 = 1.21.'], ['No, subió el 11 %.'], ['Sí, porque al subir dos veces siempre se suma un 1 % de más.']], pista: 'Prueba con un salario de 100 y aplica las dos subidas, una después de la otra.' }, '$100 \\to 110 \\to 121$: subió el 21 %.')],
-    cierre: 'El porcentaje es una razón con 100; un porcentaje de otro y los cambios seguidos se multiplican.',
-  });
-
-  xpAmplia('icf-ma-proporcion-3', {
-    conecta: 'icf-ma-proporcion-1',
-    desde: [
-      ['Desde cero: lo que vale uno',
-        xpMira('fichas', 'Casi todas las cuentas de proporción se resuelven con una pregunta: **¿cuánto vale uno solo?** A eso se le llama valor unitario.', { slots: fila('1 pan', '5 panes', '8 panes'), fichas: ['400', '2 000', '3 200'], alto: 96 }, [
-          ['En la lección de razones viste que una razón se conserva al multiplicar las dos cantidades.', {}],
-          ['Si 5 panes cuestan 2 000 pesos, ¿cuánto cuestan 8? Primero, uno solo.', {}],
-          ['Un pan vale 2 000 entre 5: 400 pesos. Ese es el valor unitario.', { pon: { 0: '400' } }, '$2\\,000 \\div 5 = 400$'],
-          ['Con el unitario, cualquier cantidad sale multiplicando: 8 panes son 3 200.', { pon: { 2: '3 200' } }, '$8 \\cdot 400 = 3\\,200$'],
-          ['Y se comprueba: 5 panes por 400 dan los 2 000 del comienzo.', { pon: { 1: '2 000' } }],
-          ['El error típico es hallar el unitario y olvidar multiplicar.', { marca: [0] }],
-        ], 'Halla lo que vale uno y multiplica por lo que pides.'),
-        xpHaz('fichas', '6 cuadernos cuestan 21 000 pesos. Pon lo que vale **uno** y lo que valen **10**.', { slots: fila('uno', 'diez'), fichas: ['3 500', '35 000', '2 100', '210 000', '3 000'], meta: ['3 500', '35 000'], alto: 96, pista: 'Reparte el precio entre los 6 cuadernos y después multiplica.' }, '$21\\,000 \\div 6 = 3\\,500$ y $10 \\cdot 3\\,500 = 35\\,000$.')],
-    ],
-    despues: [
-      ['Más difícil: ¿directa o inversa?',
-        xpMira('hoja', 'Antes de hacer una regla de tres hay que saber de qué tipo es. Una prueba sencilla: **duplica** una cantidad y mira la otra.', { paras: [['Metros de tela y precio.'], ['Grifos abiertos y tiempo para llenar un tanque.'], ['Velocidad y tiempo en el mismo camino.'], ['Edad y estatura de una persona.']] }, [
-          ['Pregunta clave: si una cantidad se duplica, ¿qué le pasa a la otra?', {}],
-          ['El doble de tela cuesta el doble: directa.', { luz: [0], nota: { 0: 'directa' } }],
-          ['El doble de grifos llena el tanque en la mitad del tiempo: inversa.', { luz: [1], nota: { 1: 'inversa' } }],
-          ['Al doble de velocidad se tarda la mitad: inversa.', { luz: [2], nota: { 2: 'inversa' } }],
-          ['A los 20 años no se mide el doble que a los 10: no es proporcional.', { luz: [3], nota: { 3: 'ninguna' } }],
-          ['Usa la regla de tres solo si la relación es proporcional de verdad.', {}],
-        ], 'Duplica una: si la otra se duplica es directa; si queda a la mitad, inversa.'),
-        xpHaz('hoja', 'Subraya la situación de proporción **inversa**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Galones de gasolina y kilómetros recorridos.'], ['Pintores y días para pintar una casa.'], ['Horas trabajadas y pago, a 8 000 la hora.']], pista: 'Duplica la primera cantidad de cada una y mira si la otra crece o se achica.' }, 'El doble de pintores tarda la mitad de días.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', '4 pintores pintan un muro en 6 horas. Sofía calcula para 8 así: 1) es directa; 2) 4/8 = 6/x; 3) x = 12 horas. ¿Dónde está el error?', { letras: ['A', 'B', 'C', 'D'], paras: [['En el paso 1: más pintores tardan menos, es inversa.'], ['En el paso 2: debió escribir 4/6 = 8/x.'], ['En el paso 3: de 4/8 = 6/x sale x = 3.'], ['No hay error: tardan 12 horas.']] }, [
-        ['Antes de mirar los pasos piensa: con más pintores, ¿tardan más o menos?', {}],
-        ['Tardan menos. Así que 12 horas, el doble, no puede ser.', { luz: [3], nota: { 3: 'no cuadra' } }],
-        ['El paso 3 está bien hecho para su ecuación: de 4x = 48 sale x = 12.', { luz: [2], nota: { 2: 'cuenta bien' } }],
-        ['B cambia la ecuación, pero sigue tratándola como directa.', { luz: [1], nota: { 1: 'sigue directa' } }],
-        ['El error nace en el paso 1: es inversa. El trabajo es 24, y entre 8 da 3 horas.', { luz: [0], nota: { 0: 'correcta' } }, '$4 \\cdot 6 = 24 \\quad 24 \\div 8 = 3$'],
-      ], 'Antes de seguir los pasos, decide tú si es directa o inversa.'),
-      xpHaz('hoja', 'Un carro a 60 km/h tarda 3 h. Leo calcula a 90 km/h: 1) más velocidad, menos tiempo; 2) 60 · 3 = 180 km; 3) 180 · 90 = 16 200 h. ¿Dónde falla?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['En el paso 1.'], ['En el paso 2.'], ['En el paso 3: debió dividir, 180 ÷ 90 = 2 horas.'], ['En ninguno.']], pista: 'Revisa si el resultado final cuadra con lo que el mismo Leo dijo en el paso 1.' }, 'El camino mide 180 km: a 90 km/h tarda 2 horas.')],
-    cierre: 'Unitario y multiplicar en la directa; producto fijo en la inversa; y antes, decide cuál es.',
-  });
-
-  xpAmplia('icf-ma-proporcion-4', {
-    conecta: 'icf-ma-proporcion-3',
-    desde: [
-      ['Desde cero: qué es una tasa',
-        xpMira('fichas', 'Una **tasa** es un valor unitario con nombre propio: cuánto de algo hay **por cada** unidad de otra cosa.', { slots: fila('km por hora', 'pesos por kilo', 'litros por minuto'), fichas: ['50', '4 500', '12'], alto: 96 }, [
-          ['En la lección de regla de tres viste que todo empieza por lo que vale uno.', {}],
-          ['Una tasa dice cuánto de algo hay por cada unidad de otra cosa.', {}],
-          ['Una moto recorre 150 km en 3 horas: 50 km por cada hora.', { pon: { 0: '50' } }, '$150 \\div 3 = 50$'],
-          ['Un bulto de 4 kilos cuesta 18 000: 4 500 pesos por kilo.', { pon: { 1: '4 500' } }, '$18\\,000 \\div 4 = 4\\,500$'],
-          ['Una llave echa 60 litros en 5 minutos: 12 litros por minuto.', { pon: { 2: '12' } }, '$60 \\div 5 = 12$'],
-          ['La palabra «por» te dice qué va abajo al dividir.', {}],
-        ], 'Tasa: lo de arriba dividido entre lo que va después del «por».'),
-        xpHaz('fichas', 'Un ciclista hace 36 km en 2 horas y una bomba saca 90 litros en 6 minutos. Pon las dos tasas.', { slots: fila('km por hora', 'litros por minuto'), fichas: ['18', '15', '72', '540', '34'], meta: ['18', '15'], alto: 96, pista: 'Divide lo que se recorre o se saca entre el tiempo que tarda.' }, '$36 \\div 2 = 18$ y $90 \\div 6 = 15$.')],
-      ['Desde cero: horas y minutos',
-        xpMira('dibujo', 'Las velocidades van en horas, pero los relojes cuentan minutos. Un minuto es la **sexagésima** parte de una hora.', { dib: reloj, v: { m: 60 }, alto: 190 }, [
-          ['Una hora tiene 60 minutos: es la vuelta completa del minutero.', {}],
-          ['Media hora son 30 minutos: la mitad de la vuelta, 0.5 horas.', { m: 30 }, '$\\tfrac{30}{60} = 0.5$'],
-          ['Un cuarto de hora son 15 minutos: 0.25 horas.', { m: 15 }, '$\\tfrac{15}{60} = 0.25$'],
-          ['45 minutos son tres cuartos de hora: 0.75 horas, no 0.45.', { m: 45 }, '$\\tfrac{45}{60} = 0.75$'],
-          ['Para pasar minutos a horas siempre se divide entre 60.', { m: 20 }, '$\\tfrac{20}{60} = \\tfrac13$'],
-        ], 'Minutos a horas: divide entre 60. Media hora es 0.5, no 0.30.'),
-        xpHaz('dibujo', 'Mueve el minutero hasta marcar **0.75** horas.', { dib: reloj, v: { m: 10 }, metas: { m: 45 }, alto: 240, manijas: [{ k: 'm', min: 0, max: 60, paso: 5, et: 'minutos' }],
-          lee: v => `$\\tfrac{${v.m}}{60} = ${Math.round(v.m / 60 * 100) / 100} \\text{ h}$`, dice: () => 'Cada hora tiene 60 minutos.' }, '0.75 de 60 minutos son 45 minutos.')],
-    ],
-    despues: [
-      ['Más difícil: cambiar las dos unidades',
-        xpMira('fichas', 'En una tasa hay **dos** unidades. Si te la piden en otras, hay que cambiar **las dos**: la de arriba y la de abajo.', { slots: fila('metros por hora', 'metros por minuto'), fichas: ['90 000', '1 500'], alto: 96 }, [
-          ['Un tren va a 90 km/h. ¿Cuántos metros avanza en un minuto?', {}],
-          ['Cambian las dos unidades: kilómetros a metros y horas a minutos.', {}],
-          ['Primero arriba: 90 km son 90 000 metros en una hora.', { pon: { 0: '90 000' } }, '$90 \\cdot 1\\,000 = 90\\,000$'],
-          ['Después abajo: una hora tiene 60 minutos, así que se divide entre 60.', {}],
-          ['Son 1 500 metros por cada minuto.', { pon: { 1: '1 500' } }, '$90\\,000 \\div 60 = 1\\,500$'],
-          ['Si solo cambias una unidad, el resultado queda mezclado y falla.', { marca: [1] }],
-        ], 'Para cambiar una tasa, cambia la unidad de arriba y la de abajo.'),
-        xpHaz('fichas', 'Una llave echa 12 litros por minuto. Pon cuántos litros echa en **una hora** y en **media hora**.', { slots: fila('una hora', 'media hora'), fichas: ['720', '360', '72', '12', '6'], meta: ['720', '360'], alto: 96, pista: 'Una hora son 60 minutos y media hora, 30.' }, '$12 \\cdot 60 = 720$ y $12 \\cdot 30 = 360$.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Se quiere saber cuánto tarda un bus de A a B. Se sabe que sale a las 6:00 y que va a 60 km/h. ¿Qué dato **falta**?', { letras: ['A', 'B', 'C', 'D'], paras: [['La hora de llegada de otro bus.'], ['La distancia entre A y B.'], ['El precio del pasaje.'], ['Ninguno: con la velocidad basta.']] }, [
-        ['Para el tiempo se usa distancia entre velocidad. Revisa cuál de las dos tienes.', {}, '$t = d \\div v$'],
-        ['La velocidad está: 60 km/h. Falta la distancia.', {}],
-        ['D dice que basta la velocidad: sin distancia no hay qué dividir.', { luz: [3], nota: { 3: 'no basta' } }],
-        ['C es un dato real de un viaje, pero no entra en la cuenta.', { luz: [2], nota: { 2: 'no sirve' } }],
-        ['A habla de otro bus: no dice nada de este viaje.', { luz: [0], nota: { 0: 'otro viaje' } }],
-        ['B es lo que falta: con ella, el tiempo es la distancia entre 60.', { luz: [1], nota: { 1: 'correcta' } }],
-      ], 'Escribe la cuenta que harías y mira qué número te falta para hacerla.'),
-      xpHaz('hoja', 'Se quiere saber cuántos dólares se reciben por 500 000 pesos. Subraya el dato que hace falta.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0], paras: [['Cuántos pesos vale un dólar ese día.'], ['Cuánto costaba el dólar hace un año.'], ['El precio de lo que se va a comprar.'], ['Ninguno: un dólar siempre vale lo mismo.']], pista: 'Piensa en la tasa que une los pesos con los dólares y en qué momento se usa.' }, 'Con la tasa del día: dólares = pesos ÷ pesos por dólar.')],
-    cierre: 'Tasa es tanto por cada uno; los minutos se pasan a horas y se cambian las dos unidades a la vez.',
-  });
-}
-;
 //#archivo js/explora-icf-ma-3.js
 // Preicfes · Matemáticas, mundo 3 «Conteo y Probabilidad» (Explora, escenas «dibujo», «fichas» y «hoja»). Ejemplos propios.
 {
@@ -8674,11 +8333,12 @@ xpLec('icf-sc-historia-3', [
     (v.r ? X.rot(170, 200, v.r, 'oscuro') : ''), 210, 'ciudad');
 
   xpAmplia('icf-sc-historia-1', {
-    conecta: 'icf-sc-sistemico-1',
+    conecta: 'icf-sc-constitucion-1',
     desde: [
       ['Desde cero: colonia, criollos e independencia',
         xpMira('dibujo', 'Desde el principio: tres palabras para entender cómo Colombia dejó de depender de España.', { dib: acta, v: { doc: 1 }, alto: 200 }, [
-          ['En la lección de causas viste la diferencia entre detonante y causa de fondo.', { doc: 1 }],
+          ['En Constitución y Estado viste qué es un Estado. Aquí verás cómo nació el nuestro.', { doc: 1 }],
+          ['Detonante: lo que hace estallar algo. Causa de fondo: lo que lo venía preparando.', { doc: 1 }],
           ['Colonia: casi tres siglos en que España gobernó estas tierras desde lejos.', { doc: 1, t: 1 }],
           ['Criollos: hijos de españoles nacidos aquí; con riqueza, pero sin los cargos altos.', { doc: 1, t: 1, r: 'criollos' }],
           ['El 20 de julio de 1810 se firmó en Santafé el acta de una junta de gobierno.', { doc: 1, t: 2 }],
@@ -8879,3 +8539,299 @@ xpLec('icf-sc-mundo-3', [
   ['Ahora sí, un problema',
     xpHaz('hoja', 'Unos vecinos dejan de usar un bus que cobra más a los del cerro, hasta que cambian la tarifa. Subraya qué es.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un boicot de un movimiento social'], ['Un golpe de Estado'], ['Una descolonización']], pista: 'Dejan de usar algo para exigir un cambio.' }, 'Como el boicot de los buses de 1955.')],
 ], 'Caminos, herencias y gente que se organiza.');
+;
+//#archivo js/explora-icf-sc-7-pasos.js
+// Preicfes · Sociales y Ciudadanas, mundo 7 «Historia del Mundo», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
+// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
+{
+  const X = XLAB;
+  const T = (x, y, s, c = '#1d2328', tam = 11, peso = 600) => `<text x="${x}" y="${y}" fill="${c}" font-size="${tam}" font-weight="${peso}" style="text-anchor:middle;font-family:Jost,system-ui,sans-serif">${s}</text>`;
+  const bola = (x, y, r, c, s) => `<circle cx="${x}" cy="${y + 2}" r="${r}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#3b2a12" stroke-width=".8"/>` + (s ? T(x, y + 4, s, '#fff', r > 20 ? 11 : 8) : '');
+  // La plaza de una revolución: el parlamento, la urna, la gente y la declaración.
+  const plaza = v => X.foto((v.cap ? X.edificio(270, 166, 110, 'capitolio', { bandera: false }) : '') + (v.urna ? X.urna(170, 178, 0.68, v.e || 0) : '') +
+    (v.gente ? X.persona(70, 180, 0.8, '#3f6fb5') + X.persona(104, 182, 0.82, '#b5493f') : '') +
+    (v.doc ? X.documento(12, 12, 128, 88, ['Libres e iguales', 'en derechos'], { titulo: 'Declaración', fecha: '1789' }) : '') +
+    (v.r ? X.rot(220, 198, v.r, 'oscuro') : ''), 208, 'ciudad');
+  // Mapa esquemático sobre una mesa: dos potencias, sus aliados y, al final, los dos bloques.
+  const mapa = v => {
+    const b = v.bloques, A = b ? 'EE. UU.' : 'Potencia 1', B = b ? 'URSS' : 'Potencia 2';
+    let s = `<rect x="14" y="14" width="312" height="172" rx="8" fill="#e9e2cf" stroke="#9c7b45"/>`;
+    if (v.doc && !v.a) s += X.documento(110, 40, 124, 92, ['Si atacan a uno,', 'responden todos'], { titulo: 'Tratado' });
+    if (v.a) {
+      if (v.al) s += [[40, 52], [42, 148], [100, 162]].map(([x, y]) => `<line x1="96" y1="100" x2="${x}" y2="${y}" stroke="#2c5d9a" stroke-width="2" stroke-dasharray="4 3"/>` + bola(x, y, 12, '#7fa6d8')).join('') +
+        [[300, 46], [298, 154], [206, 38]].map(([x, y]) => `<line x1="244" y1="100" x2="${x}" y2="${y}" stroke="#9a3c2c" stroke-width="2" stroke-dasharray="4 3"/>` + bola(x, y, 12, '#d89a8f')).join('');
+      s += bola(96, 100, 36, '#3f6fb5', A) + bola(244, 100, 38, '#b5493f', B);
+      if (b) s += `<line x1="170" y1="56" x2="170" y2="150" stroke="#1d2328" stroke-width="3" stroke-dasharray="6 4"/>` + X.rot(170, 176, 'Guerra Fría', 'oscuro');
+    }
+    return X.foto(s + (v.r ? X.rot(170, 176, v.r, 'oscuro') : ''), 200, 'papel');
+  };
+  // Una marcha pacífica y el periódico que la cuenta.
+  const marcha = v => X.foto((v.per ? X.periodico(12, 12, 124, 92, 'Marcha pacífica') : '') +
+    (v.gente ? X.persona(160, 180, 0.8, '#3f6fb5') + X.persona(196, 182, 0.84, '#7a4fb5', { cartel: 'Iguales' }) + X.persona(250, 180, 0.8, '#3f9b6a') + X.persona(286, 182, 0.84, '#b5493f', { cartel: 'Votar' }) : '') +
+    (v.r ? X.rot(170, 200, v.r, 'oscuro') : ''), 210, 'ciudad');
+
+  xpAmplia('icf-sc-mundo-1', {
+    conecta: 'icf-sc-historia-1',
+    desde: [
+      ['Desde cero: rey, ciudadanos y revolución',
+        xpMira('dibujo', 'Desde el principio: tres palabras para entender las revoluciones de hace más de dos siglos.', { dib: plaza, v: { cap: 1 }, alto: 208 }, [
+          ['En la lección de la independencia viste que llegaban ideas de libertad desde Europa.', { cap: 1 }],
+          ['Monarquía absoluta: un rey que hace las leyes, gobierna y juzga sin rendir cuentas.', { cap: 1, r: 'manda uno solo' }],
+          ['Democracia: el poder sale de los ciudadanos, que votan y eligen.', { cap: 1, r: 'mandan los ciudadanos', gente: 1, urna: 1, e: 1 }],
+          ['Revolución: un cambio grande y rápido que pasa de un orden a otro.', { cap: 1, r: 'revolución', gente: 1, urna: 1, e: 1, doc: 1 }],
+          ['Es como cambiar las reglas del juego, no solo el jugador.', { cap: 1, r: 'otras reglas', gente: 1, urna: 1, e: 1, doc: 1 }],
+        ], 'Monarquía absoluta: uno manda solo. Democracia: mandan los ciudadanos. Revolución: cambiar las reglas.'),
+        xpHaz('hoja', 'Subraya el rasgo de una **monarquía absoluta**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El rey hace las leyes, gobierna y juzga sin rendir cuentas.'], ['Los ciudadanos eligen a sus gobernantes cada cuatro años.'], ['Un congreso puede frenar al gobierno.']], pista: 'En la absoluta nadie le pone límites al rey. ¿Cuál no tiene límites?' }, 'Todo el poder en una sola persona.')],
+    ],
+    despues: [
+      ['Más difícil: revoluciones en cadena',
+        xpMira('hoja', 'Un paso más: las revoluciones se **encadenaron**. Ordénalas y verás quién pudo influir en quién.', { paras: [['1776: trece colonias británicas declaran su independencia.'], ['1789: en Francia cae el orden de privilegios por nacimiento.'], ['1804: Haití se independiza, fundado por antiguos esclavizados.'], ['1810: juntas de gobierno en la América española.']] }, [
+          ['Primero, unas colonias se separan de su rey: un ejemplo posible para otros.', { luz: [0], nota: { 0: 'ejemplo' } }],
+          ['Luego, en Francia, se ataca el privilegio por nacimiento.', { luz: [1], nota: { 1: 'ideas' } }],
+          ['Haití va más lejos: los esclavizados se liberan y fundan un país.', { luz: [2], nota: { 2: 'más lejos' } }],
+          ['Esas noticias e ideas llegan a la América española en 1810.', { luz: [3], nota: { 3: 'aquí' } }],
+          ['Trampa: invertir el orden. Algo no puede influir en lo que pasó antes.', {}],
+        ], 'Las revoluciones se encadenaron: 1776, 1789, 1804 y 1810. Cada una solo influye en las que vienen después.'),
+        xpHaz('hoja', 'Subraya lo que **no** pudo influir en la independencia de las trece colonias, en 1776.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Las ideas de libertad de pensadores ingleses.'], ['La Revolución francesa de 1789.'], ['Los impuestos británicos a las colonias.']], pista: 'Mira los años: una de ellas pasó después de 1776.' }, '1789 es posterior: no pudo influir en 1776.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pregunta típica: una **fuente** y la pregunta por su uso correcto. Cuidado con hacerle decir de más.', { letras: ['A', 'B', 'C', 'D'], paras: [['Muestra las condiciones de trabajo que llevaron a leyes de protección a la infancia.'], ['Prueba que en toda Europa los niños trabajaban 12 horas.'], ['Muestra que la industria no le cambió la vida a nadie.'], ['Prueba que los niños preferían la fábrica a la escuela.']] }, [
+          ['La fuente: un informe inglés de 1833 cuenta que niños de 9 años trabajaban 12 horas en fábricas de algodón.', {}],
+          ['Esta generaliza: un informe inglés no habla por toda Europa.', { luz: [1], nota: { 1: 'generaliza' } }],
+          ['Esta contradice la fuente: la fábrica cambió la vida de esos niños.', { luz: [2], nota: { 2: 'contradice' } }],
+          ['Esta inventa lo que los niños pensaban: la fuente no lo dice.', { luz: [3], nota: { 3: 'inventa' } }],
+          ['Esta usa la fuente para lo que sí muestra: condiciones que pedían leyes.', { luz: [0], nota: { 0: 'sirve' } }],
+        ], 'Usa la fuente para lo que muestra: ni más lugares, ni más gente, ni pensamientos que no dice.'),
+      xpHaz('hoja', 'En la Francia revolucionaria se proclamó la igualdad, pero para votar había que pagar impuestos. Subraya lo **correcto**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Todos los franceses votaban desde 1789.'], ['La igualdad proclamada convivía con exclusiones en la práctica.'], ['La revolución quitó todos los derechos.'], ['Solo votaban las mujeres.']], pista: 'Compara lo que se dijo con quién podía votar de verdad.' }, 'Se proclamó para todos, pero no todos votaban.')],
+    cierre: 'Qué cambió y para quién, en qué orden pasó y qué lucha quedó abierta.',
+  });
+
+  xpAmplia('icf-sc-mundo-2', {
+    conecta: 'icf-sc-mundo-1',
+    desde: [
+      ['Desde cero: potencias, alianzas y bloques',
+        xpMira('dibujo', 'Desde el principio: para entender las guerras del siglo XX hacen falta tres palabras.', { dib: mapa, v: { doc: 1 }, alto: 200 }, [
+          ['En la lección de las revoluciones viste cómo las ideas cruzaban fronteras.', { doc: 1 }],
+          ['Una potencia es un país con mucho poder militar y económico.', { doc: 1, a: 1 }],
+          ['Una alianza es un pacto: si atacan a uno, los demás lo defienden.', { doc: 1, a: 1, al: 1 }],
+          ['Como un pleito de colegio: un empujón y entran los amigos de cada lado.', { doc: 1, a: 1, al: 1, r: 'un empujón, todos entran' }],
+          ['Después de 1945 quedaron dos bloques: Estados Unidos y la Unión Soviética.', { doc: 1, a: 1, al: 1, r: '', bloques: 1 }],
+        ], 'Potencia: país con mucho poder. Alianza: pacto de defensa. Tras 1945, dos bloques enfrentados.'),
+        xpHaz('hoja', 'Subraya qué es una **alianza**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Un pacto entre países para defenderse si atacan a uno.'], ['Una guerra entre dos ciudades.'], ['Un país con mucho petróleo.']], pista: 'Piensa en el pleito del colegio: ¿por qué entran los amigos?' }, 'Un pacto de defensa mutua.')],
+    ],
+    despues: [
+      ['Más difícil: lo que se aprendió de la guerra',
+        xpMira('hoja', 'Un paso más: después de 1945, el mundo creó **reglas nuevas** para que el horror no se repitiera.', { paras: [['1945: termina la guerra y nace la ONU.'], ['1948: Declaración Universal de los Derechos Humanos.'], ['En Núremberg se juzgó a líderes nazis.'], ['La idea: hay crímenes que ofenden a toda la humanidad.']] }, [
+          ['El horror de la guerra empujó a crear la ONU, para resolver conflictos hablando.', { luz: [0], nota: { 0: 'ONU' } }],
+          ['En 1948 se escribieron derechos para toda persona, en cualquier país.', { luz: [1], nota: { 1: 'derechos' } }],
+          ['Por primera vez se juzgó a líderes por crímenes contra la humanidad.', { luz: [2], nota: { 2: 'juicio' } }],
+          ['Cumplir órdenes no sirvió de excusa para un genocidio.', { luz: [3] }],
+          ['Trampa: creer que la ONU acabó con las guerras. Hubo muchas después de 1945.', {}],
+        ], 'Tras la Segunda Guerra nacieron la ONU, los derechos humanos universales y los juicios por crímenes graves.'),
+        xpHaz('hoja', 'Subraya lo que **cambió** con la Declaración de 1948.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Se acabaron todas las guerras del mundo.'], ['Cada país quedó libre de tratar a su gente como quisiera.'], ['Se reconocieron derechos para toda persona, sin importar su país.']], pista: 'Una opción exagera y otra dice lo contrario. Busca la que habla de «toda persona».' }, 'Derechos para toda persona, en cualquier lugar.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pregunta típica: un **hecho de la Guerra Fría** y la pregunta «¿por qué fue tan grave?».', { letras: ['A', 'B', 'C', 'D'], paras: [['Porque podía desatar una guerra nuclear directa entre las dos potencias.'], ['Porque Cuba quería invadir Estados Unidos.'], ['Porque los misiles eran de la Segunda Guerra.'], ['Porque la ONU había prohibido las islas.']] }, [
+          ['El hecho: en 1962 la Unión Soviética puso misiles en Cuba, muy cerca de Estados Unidos.', {}],
+          ['Esta exagera: el peligro no era una invasión cubana.', { luz: [1], nota: { 1: 'exagera' } }],
+          ['Esta mezcla épocas: la Segunda Guerra había terminado en 1945.', { luz: [2], nota: { 2: 'anacronismo' } }],
+          ['Esta no tiene ningún sentido histórico.', { luz: [3], nota: { 3: 'absurda' } }],
+          ['Misiles cerca del rival: las dos potencias quedaron a un paso de chocar de frente.', { luz: [0], nota: { 0: 'sirve' } }],
+        ], 'Ubica el hecho en su época y pregunta qué ponía en riesgo.'),
+      xpHaz('hoja', 'Un cartel alemán de 1930 culpa a un grupo religioso de la crisis económica. Subraya lo que **muestra** esa fuente.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Que ese grupo causó la crisis de 1929.'], ['Que en Alemania no hubo crisis.'], ['Que la propaganda solo informaba.'], ['Cómo la propaganda buscaba un culpable, preparando la persecución.']], pista: 'El cartel tiene interés en culpar. ¿Prueba lo que acusa o muestra a quien lo hizo?' }, 'Una fuente con interés muestra a quien la hizo, no prueba lo que acusa.')],
+    cierre: 'Chispa y pólvora, crisis y dictaduras, reglas nuevas después de 1945 y dos bloques enfrentados.',
+  });
+
+  xpAmplia('icf-sc-mundo-3', {
+    conecta: 'icf-sc-mundo-2',
+    desde: [
+      ['Desde cero: colonia y movimiento social',
+        xpMira('dibujo', 'Desde el principio: dos ideas para la segunda mitad del siglo XX, cuando muchos pueblos pidieron su lugar.', { dib: marcha, v: { per: 1 }, alto: 210 }, [
+          ['En la lección de la Guerra Fría viste un mundo partido en dos bloques.', { per: 1 }],
+          ['Colonia: territorio gobernado por otro país, que se lleva sus riquezas.', { per: 1, r: 'colonia' }],
+          ['Descolonizar es dejar de ser colonia y volverse un país independiente.', { per: 1, r: 'descolonizar' }],
+          ['Un movimiento social es gente organizada para cambiar algo que ve injusto.', { per: 1, r: 'movimiento social', gente: 1 }],
+          ['Como un salón que se pone de acuerdo para pedir algo juntos, no cada uno solo.', { per: 1, r: 'juntos', gente: 1 }],
+        ], 'Colonia: gobernada por otro país. Descolonizar: independizarse. Movimiento social: gente organizada contra algo injusto.'),
+        xpHaz('hoja', 'Subraya un **movimiento social**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Mujeres que se organizan durante años para conseguir el voto.'], ['Una persona que se queja sola en su casa.'], ['Un partido de fútbol del domingo.']], pista: 'Busca gente organizada, por tiempo largo, para cambiar algo injusto.' }, 'Organizadas y por años: movimiento social.')],
+    ],
+    despues: [
+      ['Más difícil: la ley llega antes que la práctica',
+        xpMira('hoja', 'Un paso más: los logros de un movimiento llegan **por partes**. Mira el caso de Colombia.', { paras: [['1954: en Colombia se reconoce el voto de las mujeres.'], ['1957: votan por primera vez, en un plebiscito.'], ['1991: la Constitución reconoce la diversidad étnica y cultural.'], ['Aun así, la igualdad real sigue siendo una tarea.']] }, [
+          ['Un movimiento puede tardar décadas: el voto femenino llegó aquí en 1954.', { luz: [0], nota: { 0: 'ley' } }],
+          ['Y se usó por primera vez tres años después.', { luz: [1], nota: { 1: 'práctica' } }],
+          ['En 1991 se reconoció que Colombia es un país diverso.', { luz: [2], nota: { 2: 'Constitución' } }],
+          ['Pero una ley escrita no cambia de un día para otro la vida diaria.', { luz: [3], nota: { 3: 'tarea' } }],
+          ['Trampa: creer que el logro legal acabó el problema. Ley y práctica son distintas.', {}],
+        ], 'Los logros de un movimiento llegan por partes: primero la ley, después la práctica.'),
+        xpHaz('hoja', 'Una ley prohíbe pagarles menos a las mujeres por el mismo trabajo. Subraya lo que **no** se puede concluir solo con eso.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Que ya no existe ninguna diferencia de salario.'], ['Que pagar menos por eso es ilegal.'], ['Que existe una norma sobre esos salarios.']], pista: 'Una ley dice lo que debe pasar. ¿Dice lo que ya pasa?' }, 'La ley no prueba que la práctica cambió.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pregunta típica: un **caso histórico** y la pregunta «¿qué afirmación es correcta?». Busca la que no generaliza.', { letras: ['A', 'B', 'C', 'D'], paras: [['La descolonización tuvo caminos distintos: unos negociados y otros por guerra.'], ['Todas las colonias se independizaron sin violencia.'], ['Argelia era una colonia británica.'], ['Después de la independencia no quedó ningún problema.']] }, [
+          ['El caso: Argelia se independizó de Francia en 1962, tras una guerra de ocho años.', {}],
+          ['Esta generaliza con «todas»: el caso mismo la desmiente.', { luz: [1], nota: { 1: 'generaliza' } }],
+          ['Esta cambia el dato: la metrópoli era Francia.', { luz: [2], nota: { 2: 'dato falso' } }],
+          ['Esta es absoluta: fronteras y desigualdades siguieron.', { luz: [3], nota: { 3: 'absoluto' } }],
+          ['Hubo independencias pactadas y otras por guerra: esta lo dice sin exagerar.', { luz: [0], nota: { 0: 'sirve' } }],
+        ], 'Descarta lo que generaliza, cambia datos o dice «ningún»; queda la afirmación prudente.'),
+      xpHaz('hoja', 'Unos estudiantes se sientan en silencio en una cafetería que no atiende a personas negras, aunque los saquen. Subraya la **herramienta**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Una huelga, porque dejan de trabajar.'], ['Una sentada: desobediencia civil no violenta.'], ['Una guerra de guerrillas.'], ['Un referendo.']], pista: 'No trabajan allí ni votan nada: ocupan un lugar en paz para mostrar una injusticia.' }, 'Ocupar en paz un lugar injusto: una sentada.')],
+    cierre: 'Caminos distintos para dejar de ser colonia, gente que se organiza y leyes que llegan antes que la práctica.',
+  });
+}
+;
+//#archivo js/explora-icf-sc-8.js
+// Preicfes · Sociales y Ciudadanas, mundo 8 «Territorio y Ambiente» (Explora, escena «hoja»).
+xpLec('icf-sc-geografia-1', [
+  ['Regiones y altura',
+    xpMira('hoja', 'Empecemos por la idea: seis regiones y un clima que depende de la **altura**.', { letras: ['1', '2', '3', '4'], paras: [['Andina: montañas y mucha gente'], ['Caribe y Pacífica: costas; una seca, otra lluviosa'], ['Orinoquía y Amazonía: enormes y poco pobladas'], ['Insular: islas']] }, [
+      ['En la Andina vive la mayoría.', { luz: [0] }],
+      ['Dos costas muy distintas.', { luz: [1], nota: { 1: 'seca y lluviosa' } }],
+      ['Más de la mitad del país, con poca gente.', { luz: [2], nota: { 2: 'baja densidad' } }],
+      ['Y las islas, rodeadas de mar.', { luz: [3] }],
+      ['Cada mil metros que se suben, unos seis grados menos.', {}, '$1\\,000 \\text{ m} \\to 6\\,^\\circ\\text{C menos}$'],
+    ], 'Seis regiones; al subir mil metros, unos seis grados menos.'),
+    xpHaz('hoja', 'Al nivel del mar hay 28 °C. Subraya la temperatura aproximada a 3 000 m.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['28 °C'], ['10 °C'], ['22 °C']], pista: 'Baja unos seis grados por cada mil metros.' }, '$28 - 18 = 10$.')],
+  ['Mapas que escogen',
+    xpMira('hoja', 'Segunda idea: un mapa **escoge** qué mostrar y a qué **escala**.', { paras: [['Político: límites'], ['Físico: relieve y ríos'], ['Temático: un asunto'], ['1 : 1 000 000 → 1 cm son 10 km'], ['1 : 10 000 → 1 cm son 100 m']] }, [
+      ['Este mapa muestra las fronteras.', { luz: [0] }],
+      ['Este, montañas y agua.', { luz: [1] }],
+      ['Este, una sola cosa: lluvias, empleo…', { luz: [2] }],
+      ['Con esta escala cabe un país.', { luz: [3], nota: { 3: 'poco detalle' } }],
+      ['Con esta, un barrio y sus calles.', { luz: [4], nota: { 4: 'mucho detalle' } }],
+    ], 'Qué muestra, qué deja fuera y cuánto redujo.'),
+    xpHaz('hoja', 'En un mapa 1 : 50 000, dos pueblos están a 4 cm. Subraya la distancia real.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['50 km'], ['20 km'], ['2 km']], pista: 'Cada centímetro son 50 000 cm: 500 metros.' }, '$4 \\cdot 500 = 2\\,000$ m.')],
+  ['La población se mueve',
+    xpMira('hoja', 'Tercera idea: la población se **concentra**, se **mueve** y **envejece**.', { paras: [['Densidad: habitantes por km²'], ['Del campo a la ciudad'], ['Por decisión o a la fuerza'], ['Pirámide: base que se encoge, punta que crece']] }, [
+      ['No importa solo cuántos: también en cuánto espacio.', { luz: [0] }],
+      ['Hoy, tres de cada cuatro viven en ciudades.', { luz: [1], nota: { 1: 'migración' } }],
+      ['Unos eligieron; otros huyeron.', { luz: [2] }],
+      ['Nacen menos y se vive más.', { luz: [3], nota: { 3: 'envejece' } }],
+      ['El dibujo anuncia qué hará falta.', { luz: [3] }],
+    ], 'Densidad, migración y pirámide.'),
+    xpHaz('hoja', 'A: 10 000 personas en 50 km². B: 12 000 en 120 km². Subraya el de **mayor densidad**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['A'], ['B'], ['Igual']], pista: 'Divide personas entre kilómetros cuadrados.' }, 'A: 200 por km²; B: 100.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'La pirámide de un municipio tiene la base muy ancha. Subraya lo que más va a necesitar pronto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Hogares para ancianos'], ['Cupos en jardines y primaria'], ['Menos maestros']], pista: '¿Qué edades están en la base?' }, 'En la base están los niños.')],
+], 'Altura, mapas y gente que se mueve.');
+
+xpLec('icf-sc-geografia-2', [
+  ['Renovable no es infinito',
+    xpMira('hoja', 'Empecemos por la idea: **renovable** se recupera, si se usa con medida.', { paras: [['Agua, bosque, viento'], ['Petróleo, carbón'], ['Bosque talado más rápido de lo que crece']] }, [
+      ['Estos se recuperan con el tiempo.', { luz: [0], nota: { 0: 'renovables' } }],
+      ['Estos tardan millones de años.', { luz: [1], nota: { 1: 'no renovables' } }],
+      ['Pero este se acaba igual.', { luz: [2], tacha: [2] }],
+      ['Importa la velocidad a la que se usa.', { luz: [2] }],
+      ['Cuidar es no gastar más de lo que vuelve.', {}],
+    ], 'Se recupera si se usa despacio.'),
+    xpHaz('hoja', 'Un río recibe 100 litros por segundo y se sacan 130. Subraya lo que pasará.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Nada: el agua es renovable.'], ['El río irá bajando.'], ['El río crecerá.']], pista: 'Compara lo que entra con lo que sale.' }, 'Sale más de lo que entra.')],
+  ['Tres patas',
+    xpMira('hoja', 'Segunda idea: lo **sostenible** tiene tres patas: economía, sociedad y ambiente.', { paras: [['Da empleo'], ['No expulsa a nadie'], ['Cuida el agua'], ['Da empleo y envenena el río'], ['Cuida el río y expulsa a su gente']] }, [
+      ['Esta es la pata económica.', { luz: [0], nota: { 0: 'económica' } }],
+      ['Esta es la pata social.', { luz: [1], nota: { 1: 'social' } }],
+      ['Y esta es la pata ambiental.', { luz: [2], nota: { 2: 'ambiental' } }],
+      ['Aquí falta una: cojea.', { luz: [3], tacha: [3] }],
+      ['Aquí falta otra: también cojea.', { luz: [4], tacha: [3, 4] }],
+    ], 'Si falla una, no es sostenible.'),
+    xpHaz('hoja', 'Subraya el proyecto **más sostenible**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Hotel que seca la laguna y da empleo'], ['Parque cerrado, sin los que vivían allí'], ['Ecoturismo manejado por la comunidad, con límite de visitas']], pista: 'Revisa las tres patas en cada uno.' }, 'Da ingreso, incluye a la gente y cuida el lugar.')],
+  ['Quién está en la mesa',
+    xpMira('hoja', 'Tercera idea: toda decisión sobre el territorio **reparte** ganancias y pérdidas.', { paras: [['Empresa: gana'], ['Ciudad: gana agua'], ['Campesino: pierde su siembra'], ['Consulta, audiencias, ordenamiento']] }, [
+      ['Primero: alguien gana dinero.', { luz: [0] }],
+      ['Alguien gana un servicio.', { luz: [1] }],
+      ['Alguien pierde su sustento.', { luz: [2], nota: { 2: '¿está en la mesa?' } }],
+      ['Estas reglas buscan que se le oiga.', { luz: [3], nota: { 3: 'que se oiga' } }],
+      ['Un mapa sin casas es peligroso.', { luz: [2] }],
+    ], 'Pregunta quién gana, quién pierde y quién decide.'),
+    xpHaz('hoja', 'Se hará una represa y el plano no muestra viviendas. Subraya la mejor pregunta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['¿Quién vive allí y qué dice?'], ['¿De qué color será?'], ['¿Quién dibujó el plano más bonito?']], pista: 'Piensa qué deja por fuera el plano.' }, 'Hay que oír a quienes viven en el lugar.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'En un país poco industrial, la mayor emisión de gases viene de talar bosques. Subraya la medida que más ayudaría.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Cerrar todas las fábricas'], ['Frenar la deforestación con alternativas para quienes viven de ella'], ['Pintar los techos de verde']], pista: 'Ataca la mayor fuente sin olvidar a la gente.' }, 'Va a la fuente principal y cuida la pata social.')],
+], 'Usar con medida, tres patas y oír a todos.');
+;
+//#archivo js/explora-icf-sc-8-pasos.js
+// Preicfes · Sociales y Ciudadanas, mundo 8 «Territorio y Ambiente», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
+// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
+{
+  const X = XLAB;
+  // Una montaña en el campo con termómetros a dos alturas.
+  const montana = v => X.foto((v.m ? `<path d="M6 176 L118 62 L170 40 L222 64 L334 176 Z" fill="#7d8f62" stroke="#5d6e46"/><path d="M8 176 L118 62 L170 40 L170 176 Z" fill="#000" opacity=".08"/>` +
+      `<path d="M150 50 L170 40 L192 52 L182 58 L170 52 L160 58Z" fill="#f4f6f7"/>` : '') +
+    (v.t1 ? X.termometro(44, 172, 60, 0.85, '30 °C') : '') + (v.t2 ? X.termometro(250, 118, 50, 0.4, '18 °C') + X.rot(250, 136, '2 000 m') : '') +
+    (v.r ? X.rot(170, 24, v.r, 'oscuro') : ''), 210, 'campo');
+  // Un bosque junto al río: los árboles que quedan (v.arb de 0 a 5) y los tocones de los talados.
+  const bosque = v => {
+    const xs = [40, 92, 144, 196, 248], k = Math.round(v.arb ?? 5);
+    return X.foto((v.sol ? X.sol(300, 36, 18) : '') + (v.rio ? X.rio(190, 14) : '') +
+      xs.map((x, i) => (i < k ? X.arbol(x, 170, 0.8) : (v.tocones ? `<rect x="${x - 6}" y="160" width="12" height="10" rx="2" fill="#8a5a33" stroke="#5b3a1f"/><ellipse cx="${x}" cy="160" rx="6" ry="2.5" fill="#c99a64"/>` : ''))).join('') +
+      (v.r ? X.rot(170, 24, v.r, 'oscuro') : ''), 210, 'campo');
+  };
+
+  xpAmplia('icf-sc-geografia-1', {
+    conecta: 'icf-sc-constitucion-1',
+    desde: [
+      ['Desde cero: región, clima y altura',
+        xpMira('dibujo', 'Desde el principio: una **región** es una zona con rasgos en común. En Colombia, el clima depende mucho de la **altura**.', { dib: montana, v: { m: 1 }, alto: 210 }, [
+          ['En Constitución y Estado viste que todo Estado tiene un territorio. Ahora lo recorremos.', { m: 1 }],
+          ['Una región es una zona que comparte rasgos: relieve, clima, gente o economía.', { m: 1, r: 'región' }],
+          ['Hay seis regiones naturales: Andina, Caribe, Pacífica, Orinoquía, Amazonía e Insular.', { m: 1, r: 'seis regiones' }],
+          ['Cerca del ecuador no hay estaciones fuertes: el clima cambia sobre todo con la altura.', { m: 1, r: 'altura', t1: 1 }],
+          ['Subir la montaña es como abrir la nevera: cada piso, más frío.', { m: 1, r: 'más alto, más frío', t1: 1, t2: 1 }],
+        ], 'Región: zona con rasgos comunes. En Colombia, a más altura, menos temperatura.'),
+        xpHaz('hoja', 'Subraya lo que más explica que haga frío en un pueblo de montaña colombiano.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que en ese pueblo es invierno en diciembre.'], ['Que está a mucha altura sobre el nivel del mar.'], ['Que tiene muchos habitantes.']], pista: 'En el trópico no hay estaciones fuertes. ¿Qué cambia al subir la montaña?' }, 'La altura enfría el clima.')],
+    ],
+    despues: [
+      ['Más difícil: escala y densidad juntas',
+        xpMira('hoja', 'Un paso más: a veces hay que usar **la escala y la densidad** en el mismo problema.', { paras: [['En un mapa a escala 1 : 100 000, un municipio mide 3 cm por 2 cm.'], ['1 cm del mapa son 100 000 cm reales: 1 km.'], ['El municipio mide 3 km por 2 km: 6 km².'], ['Si viven 18 000 personas, hay 3 000 por km².']] }, [
+          ['Primero, la escala: cuánto vale cada centímetro del mapa.', { luz: [0], nota: { 0: 'escala' } }],
+          ['100 000 cm son 1 000 m: un kilómetro por cada centímetro.', { luz: [1], nota: { 1: '1 cm = 1 km' } }],
+          ['La escala se aplica a cada lado, y después se multiplica: 3 por 2.', { luz: [2], nota: { 2: '6 km²' } }],
+          ['La densidad es gente dividida por área: 18 000 entre 6.', { luz: [3], nota: { 3: '3 000 por km²' } }],
+          ['Trampa: dividir por el área del mapa sin convertir. Primero se pasa cada lado a kilómetros.', {}],
+        ], 'Convierte cada lado con la escala, multiplica para el área y divide la gente por el área.'),
+        xpHaz('hoja', 'Mapa a escala 1 : 50 000. Una vereda mide 6 cm por 2 cm y viven 900 personas. Subraya su **densidad**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['75 personas por km².'], ['300 personas por km².'], ['18 personas por km².']], pista: 'Cada centímetro vale medio kilómetro. Convierte los dos lados antes de multiplicar.' }, '3 km por 1 km son 3 km²; 900 entre 3 da 300.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pregunta típica: un **cambio en la población** y la pregunta «¿qué es más probable?».', { letras: ['A', 'B', 'C', 'D'], paras: [['Aumenta la demanda de colegios y de vivienda.'], ['La población envejece rápidamente.'], ['Baja la densidad del municipio.'], ['Cambia el clima del municipio.']] }, [
+          ['El caso: a un municipio llegan muchas familias jóvenes desde el campo.', {}],
+          ['Esta invierte el efecto: llegan jóvenes, la población se rejuvenece.', { luz: [1], nota: { 1: 'invertida' } }],
+          ['Esta también invierte: más gente en la misma área sube la densidad.', { luz: [2], nota: { 2: 'invertida' } }],
+          ['Esta se sale del tema: la gente no cambia la altura ni el clima.', { luz: [3], nota: { 3: 'fuera' } }],
+          ['Familias jóvenes traen niños y necesitan casa: colegios y vivienda.', { luz: [0], nota: { 0: 'sirve' } }],
+        ], 'Pregunta quién llega o se va y qué necesita: de ahí sale el efecto probable.'),
+      xpHaz('hoja', 'Barranquilla está casi al nivel del mar y Tunja, a unos 2 800 m. Subraya lo que mejor explica su diferencia de temperatura.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['La distancia de cada una a Bogotá.'], ['El número de habitantes.'], ['La altura: al subir, baja la temperatura.'], ['Que Tunja queda al sur del ecuador.']], pista: 'Una opción tiene un dato falso de ubicación. Busca el rasgo del relieve.' }, 'Tunja está mucho más alta: es más fría.')],
+    cierre: 'Regiones con rasgos comunes, clima que baja con la altura, mapas con escala y gente que se concentra y se mueve.',
+  });
+
+  xpAmplia('icf-sc-geografia-2', {
+    conecta: 'icf-sc-geografia-1',
+    desde: [
+      ['Desde cero: recursos que se reponen y que se acaban',
+        xpMira('dibujo', 'Desde el principio: un **recurso natural** es algo de la naturaleza que la gente usa para vivir o producir.', { dib: bosque, v: { arb: 5 }, alto: 210 }, [
+          ['En la lección de regiones viste que cada zona tiene su relieve y su clima.', { arb: 5 }],
+          ['Un recurso natural es lo que usamos de la naturaleza: agua, suelo, bosque, petróleo.', { arb: 5, rio: 1 }],
+          ['Renovable: se repone con el tiempo, como un bosque. No renovable: se acaba, como el petróleo.', { arb: 5, rio: 1, sol: 1 }],
+          ['Pero si se tala más rápido de lo que crece, el bosque también se acaba.', { arb: 2, rio: 1, sol: 1, tocones: 1 }],
+          ['Es como una alcancía: si sacas más de lo que metes, se vacía.', { arb: 2, rio: 1, sol: 1, tocones: 1, r: 'sacar menos de lo que entra' }],
+        ], 'Recurso: lo que usamos de la naturaleza. Renovable se repone si se usa con medida; no renovable se acaba.'),
+        xpHaz('hoja', 'Subraya el recurso **no renovable**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El carbón de una mina.'], ['La madera de un bosque sembrado.'], ['El agua de la lluvia.']], pista: 'Busca el que tardó millones de años en formarse y no vuelve a crecer.' }, 'El carbón no se repone a escala humana.')],
+    ],
+    despues: [
+      ['Más difícil: gana uno aquí, paga otro allá',
+        xpMira('hoja', 'Un paso más: en un territorio, quien gana y quien paga **no viven en el mismo lugar**.', { paras: [['En la parte alta de una cuenca se tala el bosque para potreros.'], ['El ganadero tiene más pasto.'], ['Abajo, la quebrada se seca en verano y se desborda en invierno.'], ['Quien gana y quien paga no viven en el mismo sitio.']] }, [
+          ['Arriba se cambia bosque por potrero.', { luz: [0], nota: { 0: 'arriba' } }],
+          ['El beneficio se queda con quien taló.', { luz: [1], nota: { 1: 'gana' } }],
+          ['El costo baja con el agua: sequías y crecientes.', { luz: [2], nota: { 2: 'paga' } }],
+          ['Por eso se mira la cuenca entera, no solo un predio.', { luz: [3] }],
+          ['Trampa: juzgar un proyecto solo donde se hace. Sus efectos viajan.', {}],
+        ], 'El beneficio y el costo pueden quedar en lugares distintos: mira la cuenca entera.'),
+        xpHaz('hoja', 'Un pueblo pide cuidar un páramo que queda lejos. Subraya la **mejor razón**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['El páramo guarda y regula el agua que llega al pueblo.'], ['El páramo se ve bonito en las fotos.'], ['El páramo queda cerca de la capital.']], pista: 'Piensa en la cuenca: ¿qué baja del páramo hasta el pueblo?' }, 'El agua del pueblo nace allá arriba.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Pregunta típica: **¿qué pregunta ayuda más a evaluar si un proyecto es sostenible?** Busca las tres patas.', { letras: ['A', 'B', 'C', 'D'], paras: [['¿Cuánto dinero dejará el primer año?'], ['¿Dará empleo a la gente del lugar sin destruir los humedales que regulan el agua?'], ['¿Le gusta el proyecto al gobernador?'], ['¿Hay proyectos así en otros países?']] }, [
+          ['El caso: sembrar palma en una zona de humedales para dar empleo.', {}],
+          ['Esta mira una sola pata, la económica, y a corto plazo.', { luz: [0], nota: { 0: 'una pata' } }],
+          ['Esta acepta por autoridad: el gusto de alguien no mide nada.', { luz: [2], nota: { 2: 'autoridad' } }],
+          ['Esta no dice nada sobre este lugar.', { luz: [3], nota: { 3: 'no pesa' } }],
+          ['Esta junta gente, economía y ambiente: las tres patas.', { luz: [1], nota: { 1: 'sirve' } }],
+        ], 'Sostenible: economía, sociedad y ambiente a la vez, en ese lugar y con el tiempo.'),
+      xpHaz('hoja', 'Una ciudad crece hacia una zona que se inunda. Subraya la medida que atiende **al ambiente y a la gente**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Construir allí sin estudios, porque hay demanda.'], ['Prohibir toda construcción en la ciudad.'], ['Dejar la zona inundable como parque y ofrecer vivienda segura en otro lugar.'], ['Rellenar el humedal con escombros.']], pista: 'Descarta lo que ignora el agua y lo que deja a la gente sin casa.' }, 'Cuida el humedal y da vivienda segura.')],
+    cierre: 'Usar con medida, mirar las tres patas y recordar que el costo puede caerle a otro, río abajo.',
+  });
+}

@@ -87,12 +87,14 @@ function leccionLados(root, c, l, queue, at, n, clip) {
 
 // ---- explicación interactiva en computador (spec 2026-11-24-explora-escritorio) ----
 // Estado de cada capítulo: fracción hecha y el paso al que se vuelve al tocarlo (null si aún no se ha llegado).
-function exploraCapitulos(caps, pasos, hechos) {
+// Con `rango` [desde, hasta] (un tramo del Preicfes) solo se puede ir a los capítulos de ese tramo.
+function exploraCapitulos(caps, pasos, hechos, rango) {
   return caps.map((t, c) => {
     const mios = pasos.map((p, k) => (p.cap === c ? k : -1)).filter(k => k >= 0), n = mios.filter(k => hechos[k]).length;
     const llega = mios[0] === 0 || !!hechos[mios[0] - 1];
     const falta = mios.find(k => !hechos[k]);   // a medias, se retoma donde iba
-    return { t, hecho: n / mios.length, ir: llega ? falta ?? mios[0] : null };
+    const dentro = !rango || (mios[0] >= rango[0] && mios[0] <= rango[1]);
+    return { t, hecho: n / mios.length, ir: llega && dentro ? falta ?? mios[0] : null };
   });
 }
 // Ancho de la escena: lo que deja el alto de la ventana según la proporción de su dibujo (el dibujo no se deforma).
@@ -107,7 +109,7 @@ function exploraRiel(root, d) {
     el.innerHTML = `<div class="xr-top"><span class="xr-curso">${esEsc(d.course?.name || '')}</span><h2>${esEsc(d.lesson.title || '')}</h2></div><ol class="xr-caps"></ol><div class="xr-ideas"><h3>Lo que llevas construido</h3><ul></ul></div>`;
     root.prepend(el);
   }
-  const caps = exploraCapitulos(d.caps, d.pasos, d.hechos), ol = el.querySelector('.xr-caps'), ul = el.querySelector('.xr-ideas ul');
+  const caps = exploraCapitulos(d.caps, d.pasos, d.hechos, d.rango), ol = el.querySelector('.xr-caps'), ul = el.querySelector('.xr-ideas ul');
   const foco = [...ol.querySelectorAll('button')].indexOf(document.activeElement);
   ol.innerHTML = caps.map((c, k) => `<li class="${k === d.cap ? 'now' : ''}${c.hecho >= 1 ? ' done' : ''}"><button type="button" data-ir="${c.ir ?? ''}"${c.ir == null ? ' disabled' : ''}${k === d.cap ? ' aria-current="step"' : ''}>
     <i style="--p:${c.hecho}">${c.hecho >= 1 ? '✓' : k + 1}</i><span>${esEsc(c.t)}</span></button></li>`).join('');

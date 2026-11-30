@@ -39,7 +39,7 @@ for (const u of C.units) {
       t.push('');
     }
     t.push('### Ejercicios de la lección en la app (no repetir sus datos ni ejemplos en el libro)', '');
-    (l.ex || []).forEach((e, k) => {
+    [...(l.ex || []), ...(l.gym || []), ...(l.simu || [])].forEach((e, k) => {
       const q = plano(e.q || e.params?.q || '');
       t.push(`${k + 1}. (${e.game || e.type}) ${q}`);
       const resto = textos(e.params).filter(s => s !== q).slice(0, 12);

@@ -16,11 +16,11 @@
   };
 
   xpAmplia('icf-sc-geografia-1', {
-    conecta: 'icf-sc-fuentes-1',
+    conecta: 'icf-sc-constitucion-1',
     desde: [
       ['Desde cero: región, clima y altura',
         xpMira('dibujo', 'Desde el principio: una **región** es una zona con rasgos en común. En Colombia, el clima depende mucho de la **altura**.', { dib: montana, v: { m: 1 }, alto: 210 }, [
-          ['En la lección de fuentes viste un mapa viejo que dejaba una selva en blanco.', { m: 1 }],
+          ['En Constitución y Estado viste que todo Estado tiene un territorio. Ahora lo recorremos.', { m: 1 }],
           ['Una región es una zona que comparte rasgos: relieve, clima, gente o economía.', { m: 1, r: 'región' }],
           ['Hay seis regiones naturales: Andina, Caribe, Pacífica, Orinoquía, Amazonía e Insular.', { m: 1, r: 'seis regiones' }],
           ['Cerca del ecuador no hay estaciones fuertes: el clima cambia sobre todo con la altura.', { m: 1, r: 'altura', t1: 1 }],

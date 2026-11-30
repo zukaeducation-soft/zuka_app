@@ -90,6 +90,8 @@ test('riel de capítulos: avance de cada uno y a cuáles se puede volver', () =>
   const f = get(ctx, 'exploraCapitulos'), pasos = [{ cap: 0 }, { cap: 0 }, { cap: 1 }, { cap: 2 }];
   assert.equal(JSON.stringify(f(['A', 'B', 'C'], pasos, [true, true])), JSON.stringify([{ t: 'A', hecho: 1, ir: 0 }, { t: 'B', hecho: 0, ir: 2 }, { t: 'C', hecho: 0, ir: null }]));
   assert.equal(f(['A', 'B', 'C'], pasos, [true])[1].ir, null, 'no se salta a un capítulo sin terminar el anterior');
+  // En un tramo (spec 2026-11-30-preicfes-formato-unico) solo se va a los capítulos del tramo: los demás no son botones muertos.
+  assert.equal(f(['A', 'B', 'C'], pasos, [true, true, true, true], [2, 3]).map(c => c.ir).join(), ',2,3');
 });
 
 test('la escena cabe: su alto nunca pasa de 2/5 de la ventana y no se deforma', () => {

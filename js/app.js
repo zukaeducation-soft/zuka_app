@@ -346,7 +346,7 @@ const soonOf = (c, block) => (c.soon || []).filter(u => !block || u.block === bl
 function soonHTML(c, block) {
   const l = soonOf(c, block), n0 = c.units.filter(u => !block || u.block === block.id).length;
   return !l.length ? '' : `<section class="soon"><h2>En preparación</h2><p>Los mundos que siguen en este componente.</p><ol>${l.map((u, i) =>
-    `<li><small>Mundo ${n0 + i + 1} · ${esc(u.area)}</small><b>${esc(u.title)}</b><span>${u.lessons.map(esc).join(' · ')}</span></li>`).join('')}</ol></section>`;
+    `<li><small>${u.antes ? `Base, antes de ${esc(u.antes)}` : `Mundo ${n0 + l.slice(0, i + 1).filter(x => !x.antes).length}`} · ${esc(u.area)}</small><b>${esc(u.title)}</b><span>${u.lessons.map(esc).join(' · ')}</span></li>`).join('')}</ol></section>`;
 }
 function renderComponents(c) {
   const ls = lessonsOf(c), doneN = ls.filter(isDone).length;

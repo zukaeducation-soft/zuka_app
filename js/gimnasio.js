@@ -460,7 +460,8 @@ const GYM_DULL = new Set(['arma-la-cuenta', 'escala-solucion', 'une-parejas', 'c
 function gymWarmup(c, ui, done, unlockAll, n = 0) {
   const u = c.units[ui], w = (typeof WORLDS !== 'undefined' && WORLDS[u.world]) || { name: u.title };
   const ls = u.lessons.filter(l => unlockAll || (done || {})[l.id]);
-  const pick = ok => ls.map(l => l.ex.filter(e => e.type === 'play' && !GYM_NO_WARM.has(e.game) && ok(e)).map(ex => ({ l, ex })));
+  // Primero lo que salió de la lección para el gimnasio (`gym`, Preicfes): son ejercicios que el estudiante aún no ha hecho.
+  const pick = ok => ls.map(l => [...(l.gym || []), ...l.ex].filter(e => e.type === 'play' && !GYM_NO_WARM.has(e.game) && ok(e)).map(ex => ({ l, ex })));
   let pools = pick(e => !GYM_DULL.has(e.game));
   if (!pools.some(p => p.length)) pools = pick(() => true);
   const flat = [];

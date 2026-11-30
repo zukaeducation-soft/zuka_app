@@ -17,7 +17,7 @@ function banco() {
     return vT.get(k);
   };
   const saca = (u, comp, mundo, conLeccion) => {
-    const xs = [...(u.exam ? u.exam.items : []), ...u.lessons.flatMap(l => l.ex.map(ex => ({ lesson: l.id, ex })))];
+    const xs = [...(u.exam ? u.exam.items : []), ...u.lessons.flatMap(l => [...l.ex, ...(l.simu || [])].map(ex => ({ lesson: l.id, ex })))];
     xs.filter(x => ['opcion-examen', 'pregunta-examen'].includes(x.ex.game)).forEach(x => {
       const p = x.ex.params, k = huella(JSON.stringify([p.q, p.options, p.doc && p.doc.title]));
       if (vP.has(k)) return; vP.add(k);

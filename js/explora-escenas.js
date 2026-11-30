@@ -35,11 +35,15 @@ function xpAmplia(id, o) {
   };
   const nuevo = ([t, ...ps]) => [t, ...ps.map(p => (p.tipo === 'muestra' ? desde0(p) : { ...p, texto: `**Tu turno.** ${p.texto}` }))];
   const caps = (o.desde || []).map(nuevo);
-  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); });
+  // Cortes de los tres tramos (spec 2026-11-30-preicfes-formato-unico): desde cero + la primera idea | las demás ideas | lo difícil,
+  // el examen y el problema. Entre un tramo y otro la lección pone práctica (xpTramo y piFormato).
+  const cortes = [];
+  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); if (k === 0) cortes.push(caps.length); });
+  cortes.push(caps.length);
   (o.despues || []).forEach(x => caps.push(nuevo(x)));
   if (o.examen) caps.push(nuevo(o.examen));
   caps.push(viejo[ult]);
-  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null },
+  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null, cortes },
     pasos: [...caps.flatMap(([, ...ps], c) => ps.map(p => ({ ...p, cap: c }))), { ...fin, cap: caps.length - 1, idea: o.cierre || fin.idea }] };
   XP_PASOS[id] = caps.length;
 }

@@ -37,7 +37,7 @@ for (const n of libros) {
     const usados = new Set();
     u.lessons.forEach(l => {
       t.push(`\n% ------------------------------------------------------------------\n\\leccion{${l.id}}{${tex(l.title)}}{}`);
-      const g = k => l.ex.filter(e => e.game === k);
+      const g = k => [...l.ex, ...(l.gym || []), ...(l.simu || [])].filter(e => e.game === k);
       // Problema resuelto paso a paso (Matemáticas y Ciencias)
       g('completa-solucion').forEach(e => {
         nres++;

@@ -40,10 +40,11 @@
   };
 
   xpAmplia('icf-ma-datos-1', {
-    conecta: null,
+    conecta: 'icf-ma-proporcion-2',
     desde: [
       ['Desde cero: leer una tabla',
         xpMira('rejilla', 'Antes de las gráficas, la **tabla**. Una tabla de doble entrada guarda cada dato donde se cruzan una **fila** y una **columna**.', { f: 2, c: 3, filas: ['lunes', 'martes'], cols: ['mango', 'piña', 'uva'], celda: i => String([12, 8, 5, 9, 14, 6][i]) }, [
+          ['En «Porcentajes y cambios» comparaste cantidades. Ahora vienen ordenadas en una tabla.', {}],
           ['Una tabla es como un casillero: cada dato vive en su fila y en su columna.', {}],
           ['Las filas van de lado a lado. Aquí cada fila es un día de ventas.', { luz: [0, 1, 2] }],
           ['Las columnas van de arriba abajo. Aquí cada columna es una fruta.', { luz: [1, 4] }],
