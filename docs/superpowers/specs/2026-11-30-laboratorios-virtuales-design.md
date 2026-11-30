@@ -1,6 +1,6 @@
 # Laboratorios virtuales en Zuka · análisis de PhET y propuesta
 
-Fecha: 2026-11-30. Estado: **propuesta, pendiente de aprobación** (no hay código de laboratorios todavía).
+Fecha: 2026-11-30. Estado: **camino C aprobado**; piloto del péndulo construido (plan `2026-11-30-laboratorio-pendulo`).
 
 Pedido: analizar desde el código fuente las simulaciones de PhET (Universidad de Colorado Boulder, `github.com/phetsims`) para llevar
 simulaciones o laboratorios virtuales a Zuka, primero en Matemáticas y Ciencias del Preicfes y después en otras materias.

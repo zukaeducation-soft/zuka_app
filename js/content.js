@@ -55,7 +55,7 @@ function lessonSwipe({ dx, dy, ms, clip, atTop, atBottom, answered }) {
 }
 
 function buildQueue(l) {
-  const clips = clipsOf(l), ex = l.ex || [];
+  const clips = l.lab ? [] : clipsOf(l), ex = l.ex || [];   // un laboratorio no tiene video
   const queue = [];
   clips.forEach((c, n) => { if (n === 0 || c.after == null) queue.push({ k: 'clip', n }); });
   const before = i => clips.forEach((c, n) => { if (n > 0 && c.after != null && Math.min(c.after, ex.length) === i) queue.push({ k: 'clip', n }); });

@@ -1414,6 +1414,8 @@ function renderWorld(c, ui) {
           <button class="node exam ${st}" data-exam aria-label="Evaluación del mundo ${worldNo(c, ui)}${best != null ? `, mejor resultado ${best}%` : ''}">${plato(st === 'locked' ? ICON.lock : ICON.trophy)}</button>
           <span class="node-label"><small>Evaluación · ${u.exam.minutes} min</small>${best != null ? `Mejor resultado: ${best}%` : 'Pon a prueba el mundo'}</span></div>`;
         })() : ''}</div></section>
+    ${(u.labs || []).map(l => { const pago = !!planMotivo(l.llave), lejos = !isUnlocked(c, u.lessons[0]); return `<button class="world-summary world-lab${pago || lejos ? ' locked' : ''}" data-lab="${l.id}" type="button">
+      <span class="ws-icon">${pago || lejos ? ICON.lock : ICON.flask}</span><span class="ws-text"><b>Laboratorio: ${esc(l.title)}</b><small>${esc(l.resumen)}${pago ? ' · con el curso completo' : lejos ? ' · se abre al llegar a este mundo' : isDone(l) ? ' · ya lo hiciste' : ''}</small></span>${ICON.right}</button>`; }).join('')}
     ${summaryOf(u) && planMotivo(`resumen-${u.world}`) ? `<button class="world-summary locked" data-summary-lock type="button">
       <span class="ws-icon">${ICON.lock}</span><span class="ws-text"><b>Resumen del mundo</b><small>PDF con la teoría, gráficas y un taller de 10 ejercicios · con el curso completo</small></span></button>`
     : summaryOf(u) ? `<a class="world-summary" href="${summaryOf(u)}" download="Zuka - ${esc(w.name)} (resumen).pdf" target="_blank" rel="noopener">
@@ -1426,6 +1428,12 @@ function renderWorld(c, ui) {
   $('[data-exam]', view)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
   $('[data-summary-lock]', view)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
   $('[data-boss]', view)?.addEventListener('click', () => openBossSheet(c, u));
+  view.querySelectorAll('[data-lab]').forEach(b => { b.onclick = () => {
+    const l = u.labs.find(x => x.id === b.dataset.lab);
+    // Como las lecciones: primero el candado del plan (lo dice startLesson) y luego el camino.
+    if (!planMotivo(l.llave) && !isUnlocked(c, u.lessons[0])) return toast('Se abre cuando llegues a este mundo.');
+    startLesson(c, l);
+  }; });
   // Toda la tarjeta (o la etiqueta, en el celular) abre el nivel, como su plato.
   view.querySelectorAll('.path .node-wrap').forEach(w => w.addEventListener('click', e => { if (!e.target.closest('.node')) w.querySelector('.node')?.click(); }));
   $('[data-back]', view).onclick = () => {
@@ -1526,12 +1534,13 @@ const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
 const lecCls = c => (lecNeutra(c) ? ' lx' : '');
 
 function startLesson(c, l) {
-  if (planMotivo(l.id)) return openBloqueo(l.id);   // candado por plan: también si se llega por otro camino
+  const llave = l.llave || l.id;   // un laboratorio se abre con el candado del primer nivel de su mundo
+  if (planMotivo(llave)) return openBloqueo(llave);   // candado por plan: también si se llega por otro camino
   // Los juegos toman la paleta del curso (COURSE_PALETTES, js/games/kit.js); si la lección tiene explicación interactiva
   // (js/explora.js), sus ejercicios se ven, suenan y se leen como ella (clase xp-lesson, css/explora.css).
-  const conExplora = typeof EXPLORA !== 'undefined' && !!EXPLORA[l.id];
+  const conExplora = !!l.lab || (typeof EXPLORA !== 'undefined' && !!EXPLORA[l.id]);
   setGameCourse(c.id, { explora: conExplora });
-  S.lastLesson = l.id; save();   // el componente que se estudia (currentLesson)
+  if (!l.lab) { S.lastLesson = l.id; save(); }   // el componente que se estudia (currentLesson); un laboratorio no es una lección
   syncHearts();
   if (S.hearts <= 0 && !S.unlockAll) return toast(`Sin vidas. Recuperas una en ${minsToHeart()} min.`);
   const back = tab;
@@ -1755,7 +1764,7 @@ function startLesson(c, l) {
     body.innerHTML = `<div class="done-screen fin" style="--c:${u ? mundoColor(c, ui) : 'var(--brand)'}"><canvas class="confetti"></canvas>
       ${mascotSVG('cheer', 'm-win')}
       ${u ? `<p class="fin-eyebrow">Nivel ${worldNo(c, ui)}-${li + 1} · ${esc(w.name || u.title)}</p>` : ''}
-      <h2>${perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2>
+      <h2>${l.lab ? (perfect ? '¡Laboratorio perfecto!' : '¡Laboratorio completado!') : perfect ? '¡Lección perfecta!' : '¡Lección completada!'}</h2>
       <p class="muted">${esc(l.title)}</p>
       <div class="fin-stats">
         <div class="fs xp"><i>${ICON.bolt}</i><b>+${xp}</b><small>XP${perfect ? ' · con bono' : ''}</small></div>
@@ -2417,7 +2426,7 @@ const hayExplora = id => !!((typeof EXPLORA !== 'undefined' && EXPLORA[id]) || (
 if (typeof startLesson === 'function') {
   const abreLeccion = startLesson;
   startLesson = function (c, l) {
-    if (typeof planMotivo === 'function' && planMotivo(l.id)) return abreLeccion.apply(this, arguments);   // con candado no se pide nada
+    if (typeof planMotivo === 'function' && planMotivo(l.llave || l.id)) return abreLeccion.apply(this, arguments);   // con candado no se pide nada (un laboratorio usa la llave de su mundo)
     return CARGA.abre(c.id, { juegos: CARGA.juegosDe(l.ex), explora: l.id }, () => abreLeccion.apply(this, arguments));
   };
 }

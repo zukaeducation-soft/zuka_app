@@ -147,7 +147,7 @@ const hayExplora = id => !!((typeof EXPLORA !== 'undefined' && EXPLORA[id]) || (
 if (typeof startLesson === 'function') {
   const abreLeccion = startLesson;
   startLesson = function (c, l) {
-    if (typeof planMotivo === 'function' && planMotivo(l.id)) return abreLeccion.apply(this, arguments);   // con candado no se pide nada
+    if (typeof planMotivo === 'function' && planMotivo(l.llave || l.id)) return abreLeccion.apply(this, arguments);   // con candado no se pide nada (un laboratorio usa la llave de su mundo)
     return CARGA.abre(c.id, { juegos: CARGA.juegosDe(l.ex), explora: l.id }, () => abreLeccion.apply(this, arguments));
   };
 }

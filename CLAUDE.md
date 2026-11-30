@@ -325,6 +325,15 @@ tarjetas) `fuga-de-familia` (fichas `r + k√2`), `candado-fraccion`, `compas-ra
 cualquier `L(x) = R(x)`). Reutilizables:
 `une-parejas`, `ordena-terminos` (`sep`), `clasifica-cartas`, `ubica-en-recta`, `cajas-numericas`…
 
+- **Laboratorios virtuales** (spec `2026-11-30-laboratorios-virtuales-design`, plan `2026-11-30-laboratorio-pendulo`, pruebas
+  `tests/lab-pendulo.test.js`, robot `tests/robot-lab.js`): el estudiante ensaya, el cuaderno anota y la gráfica se dibuja sola; se
+  califica la conclusión **y** que los ensayos sean justos (solo cambia una cosa). No es un ejercicio de lección: `PI_LABS`
+  (`js/courses/preicfes-labs.js`) cuelga en `unit.labs`, sale como tarjeta al final del camino del mundo y se abre con `startLesson`
+  (`lab: true`, sin video; candado del primer nivel del mundo en `llave`: todo lo que mire candados usa `l.llave || l.id`). Kit
+  `js/games/lab-kit.js` (`LAB.justa`, `ruido`, `cuadernoHTML`, `graficaSVG`); el primero es `lab-pendulo` (mundo Indagación
+  Científica). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
+  y desde el 2026-03-29 sus simulaciones no admiten uso comercial sin acuerdo).
+
 ## Evaluaciones de fin de unidad
 
 - `unit.exam = { id, title, minutes, items: [{ lesson, review, ex }] }` (Álgebra U0 Conjuntos y U1–U3, al final de

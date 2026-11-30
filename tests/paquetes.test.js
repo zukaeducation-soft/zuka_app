@@ -327,10 +327,12 @@ test('el esqueleto es el curso completo sin enunciados: mismas unidades, leccion
   const resumen = `JSON.stringify(COURSES.map(c => ({ ...c, practica: c.practica && Object.entries(c.practica).map(([k, l]) => k + l.map(x => x.m + x.r).join()), units: c.units.map(u => ({ ...u,
     lessons: u.lessons.map(l => ({ id: l.id, title: l.title, n: l.ex.length, ex: l.ex.map(e => e.type + ':' + (e.game || '')).join(), bunny: [l.clip, ...(l.more || [])].map(k => k && (k.bunny || '') + '|' + (k.duration ?? '') + '|' + (k.after ?? '') + '|' + (k.scenes || []).reduce((s, x) => s + x.d, 0)).join() })),
     exam: u.exam && { id: u.exam.id, title: u.exam.title, minutes: u.exam.minutes, items: u.exam.items.map(i => i.lesson + ':' + i.ex.type + ':' + (i.ex.game || '')) },
-    boss: u.boss && { id: u.boss.id, title: u.boss.title, n: u.boss.ex.length } })) })))`;
+    boss: u.boss && { id: u.boss.id, title: u.boss.title, n: u.boss.ex.length },
+    labs: (u.labs || []).map(l => ({ id: l.id, title: l.title, resumen: l.resumen, llave: l.llave, lab: l.lab, ex: l.ex.map(e => e.type + ':' + (e.game || '')).join() })) })) })))`;
   assert.ok(corre(soloArranque, resumen) === corre(completa, resumen));
   // Y no trae contenido: ni un enunciado ni un parámetro.
   assert.equal(corre(soloArranque, "COURSES.flatMap(c => c.units.flatMap(u => u.lessons.flatMap(l => l.ex))).filter(e => 'q' in e || 'params' in e || 'explain' in e).length"), 0);
+  assert.equal(corre(soloArranque, "COURSES.flatMap(c => c.units.flatMap(u => (u.labs || []).flatMap(l => l.ex))).filter(e => 'q' in e || 'params' in e).length"), 0);
   assert.ok(corre(completa, "COURSES.flatMap(c => c.units.flatMap(u => u.lessons.flatMap(l => l.ex))).filter(e => 'q' in e).length") > 2500);
 });
 

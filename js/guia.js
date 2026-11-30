@@ -1772,6 +1772,12 @@ const GUIDE_GVA = {
 };
 for (const [k, l] of Object.entries(GUIDE_GVA)) for (const id of l) GUIDES[id] = GUIDE_ARMAZON[k];
 
+// Laboratorios virtuales (spec 2026-11-30-laboratorios-virtuales-design).
+GUIDES['lab-pendulo'] = [
+  ['drag', 'Arrastra la marca de la regla para cambiar la cuerda y toca una pesa para colgarla.', {}],
+  ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
+];
+
 const guideKey = ex => (ex?.type === 'play' ? ex.game : ex?.type);
 const practiceGuideLines = ex => (ex?.type === 'play' ? GUIDES[ex.game] : GUIDE_TYPES[ex?.type])?.map(([, text]) => text) ?? [];
 
