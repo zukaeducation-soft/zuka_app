@@ -101,10 +101,31 @@ const PI_LABS = (() => {
   const rec = (q, params, explain, hint) => ICF.x('lab-recta', q, params, explain, hint);
   const plan = (q, params, explain, hint) => ICF.x('lab-planes', q, params, explain, hint);
   const unPlan = { a: [4, 2], b: null, x: 5 };
+  const dob = (q, params, explain, hint) => ICF.x('lab-doble', q, params, explain, hint);
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
   return [{
+    world: 'icf-ma-proporcion', id: 'icf-lab-doble', lab: true, title: 'Doble recta numérica', resumen: 'Cuatro misiones: el doble, precio por kilo y velocidad.', tras: 'icf-ma-proporcion-4',
+    ex: [
+      dob('En la tienda A, **4 kg** de naranja cuestan **14 mil**, siempre al mismo precio por kilo. Mide **3 cantidades distintas** (más de cero), con una **el doble** de otra.',
+        { meta: 'doble', usa: ['q'], ini: { t: 'A', q: 1 }, frase: 'Si se compra el doble de kilos, el total a pagar', ops: ['es el mismo', 'crece, pero menos del doble', 'es el doble'], va: 2 },
+        'Al doble de kilos le toca el doble de plata, porque el precio de cada kilo no cambia. Eso es una proporción directa.',
+        'Escoge unos kilos y mide; después busca la cantidad que los duplica y mide otra más. Compara los dos totales en el cuaderno.'),
+      dob('La tienda A vende **4 kg por 14 mil** y la B, **5 kg por 16 mil**. Escoge **dos cantidades** (más de cero) y mide cada una en **las dos tiendas**.',
+        { meta: 'tiendas', usa: ['q', 't'], ini: { t: 'A', q: 3 }, frase: 'Cada kilo sale más barato en la tienda', ops: ['A', 'B', 'ninguna: cuesta igual'], va: 1 },
+        'Con los mismos kilos B siempre cobra menos: cada kilo le vale 3.2 mil y a A, 3.5 mil. El paquete de B cuesta más en total solo porque trae más kilos.',
+        'Los dos paquetes traen distinta cantidad. Deja el marcador quieto, mide en una tienda, cambia de tienda y vuelve a medir; haz lo mismo con otra cantidad.'),
+      dob('En la tienda A, **4 kg** cuestan **14 mil**. ¿Cuántos kilos se compran con **35 mil**? Deja el marcador ahí y toca **Marcar**: el precio se ve al comprobar. Cuenta tu **último ensayo**.',
+        { meta: 'compra', usa: ['q'], ini: { t: 'A', q: 2 }, pide: 35 },
+        'Un kilo vale 14 ÷ 4 = 3.5 mil. Con 35 mil alcanzan 35 ÷ 3.5 = 10 kilos.',
+        'Averigua primero cuánto vale un solo kilo; con ese dato calcula cuántos caben en la plata que tienes.'),
+      dob('Un bus recorre **120 km** en **dos horas y media**, siempre a la misma velocidad. ¿En cuántas horas recorre **168 km**? Deja el marcador ahí y toca **Marcar**: la distancia se ve al comprobar. Cuenta tu **último ensayo**.',
+        { meta: 'bus', usa: ['q'], ini: { t: 'bus', q: 1 }, pide: 168 },
+        'En una hora recorre 120 ÷ 2.5 = 48 km. Para 168 km necesita 168 ÷ 48 = 3.5 horas, es decir, tres horas y media.',
+        'Halla cuántos kilómetros recorre en una sola hora; recuerda que dos horas y media son 2.5 horas.'),
+    ],
+  }, {
     world: 'icf-ma-lineal', id: 'icf-lab-planes', lab: true, title: 'Rectas y planes', resumen: 'Cuatro misiones: cargo fijo, valor por hora y empate.', tras: 'icf-ma-lineal-3',
     ex: [
       plan('Una bicicleta se alquila con un **cargo fijo** más un valor **por hora**. Cotiza con **3 cargos fijos** distintos, **sin cambiar** el valor por hora ni las horas.',

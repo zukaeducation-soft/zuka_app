@@ -4916,7 +4916,8 @@ const LAB = (() => {
         const cols = d.columnas(p).map((t, i) => [i, t]);
         function cuaderno() {
           const { ensayos } = ui.s;
-          filas.innerHTML = cuadernoHTML(cols, ensayos.map((_, i) => ({ cls: marcadas.includes(i) ? 'on' : '', celdas: d.celdas(ensayos, i, p) })));
+          // El cuarto dato dice si ya se calificó: una misión puede guardar un valor hasta entonces.
+          filas.innerHTML = cuadernoHTML(cols, ensayos.map((_, i) => ({ cls: marcadas.includes(i) ? 'on' : '', celdas: d.celdas(ensayos, i, p, ui.locked) })));
           if (!marcadas.length) filas.scrollTop = filas.scrollHeight;
           const g = d.grafica(ensayos, p);
           // Un punto puede decir su serie y de qué ensayo es (q.i); si no, es el del mismo puesto.
@@ -4946,7 +4947,7 @@ const LAB = (() => {
           const s = ui.s, g = arma(p) ? null : d.justa(s.ensayos, p);
           marcadas = arma(p) ? [s.ensayos.length - 1] : g || [];
           pinta();
-          if (ok) return nota(arma(p) ? d.bien(p) : 'Tus ensayos marcados cambian una sola cosa y sostienen la conclusión.');
+          if (ok) return nota(arma(p) ? d.bien(p) : d.acierto?.(p) || 'Tus ensayos marcados cambian una sola cosa y sostienen la conclusión.');
           const buena = d.solucion(p);
           const muestra = () => {
             ui.muestra(buena); marcadas = buena.ensayos.map((_, i) => i);

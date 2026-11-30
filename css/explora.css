@@ -1033,3 +1033,15 @@
 .lab-svg .lab-costo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .lab-svg .lab-costo-a, .lab-svg .lab-nombre-a { fill: var(--c-ink); }
 .lab-svg .lab-costo-b, .lab-svg .lab-nombre-b { fill: var(--gold-ink); }
+
+/* doble recta numérica */
+.lab-svg .lab-dtitulo { font-weight: 600; }
+.lab-dconocido { stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.lab-dpunto-c { fill: var(--mute); }
+.lab-svg .lab-dmarcas text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lab-svg .lab-dconocido-v { fill: var(--ink); font-weight: 600; }
+.lab-dhilo { stroke: var(--c-ink); stroke-width: 2; }
+.lab-dpunto { fill: var(--c); stroke: var(--ink); stroke-width: 1.4; }
+.lab-dantes-p { fill: var(--gold); stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+.lab-svg .lab-dq-t, .lab-svg .lab-dv { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-dv { fill: var(--c-ink); font-size: 17px; }
