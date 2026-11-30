@@ -376,7 +376,7 @@ Spec `2026-11-25-instituciones`, pruebas `tests/instituciones.test.js`. `/instit
 
 **Aspecto de los tableros** (2026-11-30, spec `2026-11-30-tableros-aspecto`): administración, gestor y docente usan `admin/aspecto.css` (va de último; menú oscuro con la marca, colores `--z1`…`--z4` en claro y oscuro) y las piezas de `admin/bi.js`. Una pantalla nueva ahí toma el aspecto sola; al cambiar esos archivos, subir su `?v=` en los dos `index.html`.
 
-**Códigos del panel** (2026-11-30, spec `2026-11-30-codigos-separados`): separados en Instituciones (gestor, docentes, estudiantes), Clientes (filtro por curso y fecha, lo más reciente primero) y Otros; cuentas en `admin/codigos.js`. La migración `20261130000002_codigos_de_institucion.sql` está sin aplicar en producción (mientras tanto, respaldo con el panel de cada institución).
+**Códigos del panel** (2026-11-30, spec `2026-11-30-codigos-separados`): separados en Instituciones (gestor, docentes, estudiantes), Clientes (filtro por curso y fecha, lo más reciente primero) y Otros; cuentas en `admin/codigos.js`. La consulta `codigos_de_institucion` está en producción desde el 2026-11-30 (respaldo: el panel de cada institución).
 
 ## Interfaz compacta en computador
 

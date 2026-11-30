@@ -13,8 +13,9 @@ por su cuenta, y filtrar estos por curso y fecha, con el más reciente primero.
 
 La consulta del portal no entrega el código de un estudiante retirado, en pausa o con cuenta propia. La migración
 `20261130000002_codigos_de_institucion.sql` (solo lectura, solo administradores) lo resuelve: con ella la pantalla pone cada código en
-su institución con una sola consulta. **Pendiente de aplicar en producción** (necesita el visto bueno del usuario); sin ella se usa el
-panel de cada institución y esos códigos salen en «Clientes» u «Otros», con un aviso.
+su institución con una sola consulta. **Aplicada en producción el 2026-11-30** (comprobado: el administrador recibe los 20 códigos de
+las 3 instituciones; un estudiante recibe «Solo administradores» y sin sesión no se puede llamar). Si fallara, la pantalla usa el
+panel de cada institución y lo avisa.
 
 ## Pruebas
 
