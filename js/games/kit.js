@@ -28,127 +28,22 @@ const PALETTES = {
 // `api.palette` de todos los juegos: el mismo objeto cambia de valores con el tema, y como los
 // juegos leen sus colores al dibujar cada cuadro, uno abierto se repinta solo al cambiar de tema.
 const PALETTE = { ...PALETTES.dark };
-// Paleta del curso: lo que cambia sobre la del tema cuando se juega una lección de ese curso (setGameCourse, que llaman
-// startLesson y startExam), una por curso. Álgebra es morado: fondo y tarjetas teñidos de morado y, en vez de menta y azul cielo,
-// orquídea, rosa e índigo; el dorado se queda porque es el complemento del morado, y el verde y el rojo de acertar y
-// fallar no cambian en ningún curso. Un curso sin paleta propia usa la del tema.
-const COURSE_PALETTES = {
-  algebra: {
-    dark: {
-      N: '#F7C85A', Z: '#7FB2FF', Q: '#FF8FD0', I: '#FF8466', R: '#B79CFF',
-      brand: '#8B7BFF', bg: '#14122E', card: '#1F1B45', line: '#40397F', ink: '#F0EEFF', mute: '#A29DD0',
-      coral: '#FF7A8A', mint: '#E08BFF', sky: '#7C8CFF', cream: '#ECEAF8', creamD: '#B3AED6', night: '#14122E',
-      star: '#322B66', halo: '#221E4D',
-    },
-    light: {
-      N: '#9A6400', Z: '#2B5FC4', Q: '#B0338A', I: '#C9403A', R: '#5B44D2',
-      brand: '#5B44D2', bg: '#F4F2FB', card: '#FFFFFF', line: '#D6D0EC', ink: '#17143A', mute: '#5E5A8C',
-      coral: '#EC5F7A', mint: '#B565E0', sky: '#6A6FF0', creamD: '#CFC9E8', night: '#17143A',
-      star: '#DDD8F0', halo: '#E9E5F6',
-    },
+// Paleta de lección (pedido del 2026-11-30): el color de un curso solo sirve para reconocerlo en el mapa y el inicio; dentro de
+// la lección, la evaluación y el gimnasio todos los juegos usan la misma paleta: el fondo de la interfaz, el hielo de la app
+// como acento y el oro y el verde menta de apoyo para distinguir las partes de una explicación. El verde y el rojo de acertar y
+// fallar no cambian. COURSE_PALETTES conserva una entrada por curso (la misma) para que un curso nuevo se note si falta.
+const LECCION_PALETA = {
+  dark: {
+    brand: '#6FD3FF', bg: '#0B0D16', card: '#141826', line: '#2A3048', ink: '#EDF1FF', mute: '#8B93B8',
+    mint: '#5EE6B0', sky: '#F2CF73', cream: '#EDF1FF', creamD: '#AEB5D3', night: '#0B0D16', star: '#222840', halo: '#121624',
   },
-  // Trigonometría: cian, con azul cielo y menta.
-  trig: {
-    dark: {
-      Z: '#5FB4FF', R: '#A9A4FF', brand: '#22D3EE', bg: '#0E1A2B', card: '#16273F', line: '#2F4A72', ink: '#EAF6FF', mute: '#93AECB',
-      sky: '#38BDF8', cream: '#E6F1F8', creamD: '#A9BFD3', night: '#0E1A2B', star: '#22385C', halo: '#182C48',
-    },
-    light: {
-      brand: '#0E7490', bg: '#F0F7FB', card: '#FFFFFF', line: '#CBDDEA', ink: '#0F2233', mute: '#4F6A80',
-      sky: '#0EA5C9', creamD: '#C5D6E3', night: '#0F2233', star: '#D5E4EE', halo: '#E3EEF5',
-    },
-  },
-  // Cálculo Diferencial: rosa, con violeta y dorado.
-  calc: {
-    dark: {
-      Z: '#8FB4FF', Q: '#C79BFF', I: '#FF8466', R: '#FF8FD0', brand: '#F472B6', bg: '#1F1028', card: '#2E1A3B', line: '#5A3570',
-      ink: '#FFEEF8', mute: '#C4A3C4', mint: '#F78BC8', sky: '#B79CFF', cream: '#F6EAF3', creamD: '#CDB3C9', night: '#1F1028',
-      star: '#472A59', halo: '#33203F',
-    },
-    light: {
-      Z: '#2B5FC4', Q: '#7A44C9', R: '#B0338A', brand: '#BE2A7C', bg: '#FBF2F7', card: '#FFFFFF', line: '#EBD3E2', ink: '#2A1230',
-      mute: '#7A5578', mint: '#E0559F', sky: '#8B63E0', creamD: '#E3CCDB', night: '#2A1230', star: '#F0DDE8', halo: '#F6E8F0',
-    },
-  },
-  // Geometría Vectorial: azul, con turquesa.
-  geo: {
-    dark: {
-      Q: '#5EEAD4', R: '#A99CFF', brand: '#60A5FA', bg: '#0F1730', card: '#192448', line: '#33467F', ink: '#EEF3FF', mute: '#98A8D0',
-      mint: '#5EEAD4', sky: '#60A5FA', cream: '#E8EEF9', creamD: '#ACB8D6', night: '#0F1730', star: '#293A6B', halo: '#1C2950',
-    },
-    light: {
-      Q: '#0B7D6C', brand: '#2563EB', bg: '#F1F5FC', card: '#FFFFFF', line: '#CFDAEE', ink: '#101C3A', mute: '#55648A',
-      mint: '#2BB8A8', sky: '#3B82F6', creamD: '#C7D3E8', night: '#101C3A', star: '#D8E1F0', halo: '#E5ECF6',
-    },
-  },
-  // Física Mecánica: ámbar sobre un fondo cálido, con naranja; el azul se queda de contraste.
-  fis: {
-    dark: {
-      I: '#FF7A5A', brand: '#FFB020', bg: '#1A1710', card: '#2A2518', line: '#5A4E2A', ink: '#FFF8E6', mute: '#C2B48E',
-      mint: '#FF9F5A', cream: '#F6F0DF', creamD: '#CFC4A3', night: '#1A1710', star: '#3D3520', halo: '#2A2416',
-    },
-    light: {
-      N: '#8A5A00', brand: '#A16207', bg: '#FBF8EE', card: '#FFFFFF', line: '#E8DFC3', ink: '#2A2208', mute: '#756A45',
-      mint: '#F08A3C', creamD: '#E0D6B8', night: '#2A2208', star: '#EFE8D2', halo: '#F5F0E0',
-    },
-  },
-  // Cálculo Integral: verde, con verde azulado.
-  int: {
-    dark: {
-      brand: '#34D399', bg: '#0D1F1C', card: '#16302B', line: '#2E5A50', ink: '#EAFBF5', mute: '#94BDB0',
-      mint: '#34D399', sky: '#5ED4E0', cream: '#E6F4EF', creamD: '#A9CABF', night: '#0D1F1C', star: '#234840', halo: '#17332D',
-    },
-    light: {
-      brand: '#0B7D5C', bg: '#F0F8F5', card: '#FFFFFF', line: '#CDE3DB', ink: '#0D2A22', mute: '#4C6F64',
-      sky: '#22A9B8', creamD: '#C4DCD3', night: '#0D2A22', star: '#D6E9E2', halo: '#E3F1EC',
-    },
-  },
-  // Geometría Euclidiana: turquesa sobre azul petróleo, con azul de apoyo.
-  euc: {
-    dark: {
-      brand: '#2DD4BF', bg: '#0B1D22', card: '#142D34', line: '#2C535C', ink: '#E9FBF8', mute: '#93B8BC',
-      mint: '#5EEAD4', sky: '#7CC4F5', cream: '#E4F3F1', creamD: '#A8C8C6', night: '#0B1D22', star: '#21434A', halo: '#153038',
-    },
-    light: {
-      brand: '#0F766E', bg: '#EFF8F7', card: '#FFFFFF', line: '#CBE2DF', ink: '#0B2A2C', mute: '#4A6C6E',
-      mint: '#14B8A6', sky: '#2B8AC9', creamD: '#C2DAD7', night: '#0B2A2C', star: '#D5E8E5', halo: '#E2F0EE',
-    },
-  },
-  // Preuniversitario UdeA: el lima solo como acento. Fondo, fichas y bordes neutros (grafito / gris muy claro) y sin brillo de
-  // fondo (flat): el verde teñido detrás de los juegos tapaba botones y gráficas (pedido del usuario, 2026-11-19).
-  preuda: {
-    dark: {
-      brand: '#A3E635', bg: '#11141B', card: '#1B2029', line: '#363E4C', ink: '#F3F5F8', mute: '#A4ADBC',
-      mint: '#BEF264', sky: '#38BDF8', cream: '#EEF1F5', creamD: '#B9C0CC', night: '#11141B', star: '#262C38', halo: '#181C24',
-    },
-    light: {
-      brand: '#4D7C0F', bg: '#F7F8FA', card: '#FFFFFF', line: '#D9DEE6', ink: '#161B24', mute: '#5A6273',
-      mint: '#65A30D', sky: '#0284C7', creamD: '#D3D8E0', night: '#161B24', star: '#E8EBF0', halo: '#EFF1F4',
-    },
-  },
-  // Preicfes Saber 11: paleta de lección (2026-11-30): el fucsia del curso queda para el mapa; en los juegos, el fondo de la
-  // interfaz, el hielo de la app como acento, el oro y el verde menta de apoyo para distinguir las partes de una explicación.
-  preicfes: {
-    dark: {
-      brand: '#6FD3FF', bg: '#0B0D16', card: '#141826', line: '#2A3048', ink: '#EDF1FF', mute: '#8B93B8',
-      mint: '#5EE6B0', sky: '#F2CF73', cream: '#EDF1FF', creamD: '#AEB5D3', night: '#0B0D16', star: '#222840', halo: '#121624',
-    },
-    light: {
-      brand: '#0B5ED7', bg: '#F4F6FB', card: '#FFFFFF', line: '#D9DEEC', ink: '#0A1230', mute: '#58618A',
-      mint: '#0F8A5F', sky: '#9A6400', creamD: '#CBD2E6', night: '#0A1230', star: '#E3E7F2', halo: '#EDF0F7',
-    },
-  },
-  lin: {
-    dark: {
-      brand: '#FB923C', bg: '#1E130C', card: '#2E1F15', line: '#5E4029', ink: '#FFF3EA', mute: '#C9AD98',
-      mint: '#FF9F5A', cream: '#F8ECE2', creamD: '#D3BBA8', night: '#1E130C', star: '#45301F', halo: '#2E2016',
-    },
-    light: {
-      brand: '#C2540A', bg: '#FCF5EF', card: '#FFFFFF', line: '#EBD9C8', ink: '#2E1708', mute: '#7C5F49',
-      mint: '#F08A3C', creamD: '#E3D0BF', night: '#2E1708', star: '#F1E3D6', halo: '#F7ECE2',
-    },
+  light: {
+    brand: '#0B5ED7', bg: '#F4F6FB', card: '#FFFFFF', line: '#D9DEEC', ink: '#0A1230', mute: '#58618A',
+    mint: '#0F8A5F', sky: '#9A6400', creamD: '#CBD2E6', night: '#0A1230', star: '#E3E7F2', halo: '#EDF0F7',
   },
 };
+const COURSE_PALETTES = Object.fromEntries(
+  ['algebra', 'trig', 'calc', 'geo', 'fis', 'int', 'euc', 'preuda', 'preicfes', 'lin'].map(id => [id, LECCION_PALETA]));
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
 // interfaz (los mismos valores de css/styles.css :root) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {
@@ -158,8 +53,8 @@ const EXPLORA_TOKENS = {
     night: '#0a1230', halo: '#e9edf6', star: '#d9deec' },
 };
 let gameTheme = 'dark', gameCourse = null, gameExplora = false;
-// Cursos con fondo plano (sin el brillo de su color detrás del juego).
-const FLAT_COURSES = new Set(['preuda', 'preicfes']);
+// Todos los cursos con fondo plano (sin brillo de color detrás del juego).
+const FLAT_COURSES = new Set(Object.keys(COURSE_PALETTES));
 function paintGamePalette() {
   Object.assign(PALETTE, PALETTES[gameTheme], COURSE_PALETTES[gameCourse]?.[gameTheme], gameExplora ? EXPLORA_TOKENS[gameTheme] : null);
   // El marco del juego (.play, la guía) usa el mismo fondo: css/styles.css trae el del tema y aquí se pone el del curso.

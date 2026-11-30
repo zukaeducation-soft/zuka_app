@@ -1,6 +1,14 @@
 // Reproductor de clips verticales 9:16. Un clip es una secuencia de escenas animadas en canvas
 // con fórmulas y subtítulos encima; si el clip trae `video`, se reproduce ese archivo.
 
+// Tinte del reproductor: en el feed de Clips, el color del curso (sirve para reconocerlo); dentro de una lección, el acento
+// de la app (paleta de lección, lecNeutra en js/app.js).
+function clipTinta(course, opts = {}) {
+  if (opts.feed || typeof lecNeutra !== 'function' || !lecNeutra(course)) return course.color;
+  const b = typeof getComputedStyle === 'function' && getComputedStyle(document.documentElement).getPropertyValue('--brand').trim();
+  return /^#[0-9a-f]{6}$/i.test(b || '') ? b : course.color;
+}
+
 const Narrator = {
   say(s) {
     if (!S.voice || !('speechSynthesis' in window) || !s) return;
@@ -32,7 +40,7 @@ class ClipPlayer {
     this.t = 0; this.cur = -1; this.playing = false;
     const el = (this.el = document.createElement('div'));
     el.className = 'clip paused' + (opts.feed ? ' in-feed' : '');
-    el.style.setProperty('--c', course.color);
+    el.style.setProperty('--c', clipTinta(course, opts));
     el.innerHTML = `<canvas></canvas>
       <div class="clip-prog">${this.scenes.map(() => '<i><b></b></i>').join('')}</div>
       <div class="clip-head"><span class="clip-course">${esc(course.name)}</span><strong>${esc(lesson.title)}</strong></div>
@@ -108,7 +116,7 @@ class ClipPlayer {
     const [i, lp] = this.sceneAt(this.t);
     if (i !== this.cur) { this.cur = i; this.showScene(i); }
     const sc = this.scenes[i], W = this.W, H = this.H;
-    drawClipBg(this.ctx, W, H, this.course.color, this.t);
+    drawClipBg(this.ctx, W, H, clipTinta(this.course, this.opts), this.t);
     // En el feed se deja libre la columna derecha de botones.
     const box = this.opts.feed
       ? { x: W * 0.07, y: H * 0.33, w: W * 0.86 - 64, h: H * 0.38 }
@@ -284,7 +292,7 @@ class VideoClip {
     // En la lección no hay miniatura: mientras carga se ve la rueda (.clip-loading) sobre fondo liso,
     // y no una imagen fija que luego salta al video. En el feed de Clips la miniatura sí ayuda a hojear.
     el.className = 'clip paused is-video' + (opts.feed ? ' in-feed' : ' loading');
-    el.style.setProperty('--c', course.color);
+    el.style.setProperty('--c', clipTinta(course, opts));
     el.innerHTML = `<video playsinline preload="metadata"></video>
       <div class="clip-loading" role="status" aria-label="Cargando video"><i></i></div>
       <div class="clip-play">${ICON.play}</div>${VIDEO_UI}${MUTE_BTN}${SPEED_UI}`;
@@ -478,7 +486,7 @@ class YouTubeClip {
     this.player = null;
     const el = (this.el = document.createElement('div'));
     el.className = 'clip paused is-video is-youtube' + (opts.feed ? ' in-feed' : '');
-    el.style.setProperty('--c', course.color);
+    el.style.setProperty('--c', clipTinta(course, opts));
     el.innerHTML = `<div class="yt-crop"><div class="yt-frame"></div></div>
       <div class="yt-shield"></div>
       <div class="clip-play">${ICON.play}</div>${VIDEO_UI}${MUTE_BTN}${SPEED_UI}`;

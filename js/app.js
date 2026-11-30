@@ -583,8 +583,7 @@ const PRAISE = ['¡Correcto!', '¡Excelente!', '¡Muy bien!', '¡Así se hace!',
 // Cursos cuya lección no lleva el color del curso (pedido del 2026-11-30): ese color sirve para reconocer el curso en el mapa y
 // en el inicio; dentro de la lección, la evaluación y el gimnasio manda la paleta de lección (clase .lx, css/explora.css): el
 // acento de la app y colores de apoyo para explicar. Se empezó por el Preicfes.
-const LECCION_NEUTRA = new Set(['preicfes']);
-const lecNeutra = c => LECCION_NEUTRA.has(c?.id);
+const lecNeutra = c => !!c?.id;   // todos los cursos (antes solo el Preicfes)
 const lecVars = c => (lecNeutra(c) ? '--c:var(--brand)' : `--c:${c.color}`);
 const lecCls = c => (lecNeutra(c) ? ' lx' : '');
 

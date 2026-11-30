@@ -81,12 +81,13 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   No se añadió Rive (necesita archivos `.riv` de su editor): el movimiento es código (resortes, SVG). En este equipo no hay dispositivo
   virtual de Android creado: se prueba en el navegador a ancho de celular.
 - **Paleta de lección y viaje al mundo** (pedido del 2026-11-30, pruebas `tests/leccion-neutra.test.js`): el color de un curso solo
-  sirve para reconocerlo en el mapa e inicio; **dentro de la lección, la evaluación y el gimnasio no se usa**. Los cursos de
-  `LECCION_NEUTRA` (`js/app.js`; hoy solo `preicfes`) llevan la clase `.lx` con `--c: var(--brand)` y tres tintas de apoyo
-  (`--lx1` hielo, `--lx2` oro, `--lx3` naranja: las negritas de una explicación se turnan con `k1`/`k2` de `xpPalabras`), su
-  paleta de juegos en `COURSE_PALETTES` es la de lección y el gimnasio usa `gymColors`. Al entrar a una lección real, `js/viaje.js`
+  sirve para reconocerlo en el mapa e inicio; **dentro de la lección, la evaluación y el gimnasio no se usa**. **Todos los cursos** (`lecNeutra`,
+  `js/app.js`) llevan la clase `.lx` con `--c: var(--brand)` y tres tintas de apoyo
+  (`--lx1` hielo, `--lx2` oro, `--lx3` naranja: las negritas de una explicación se turnan con `k1`/`k2` de `xpPalabras`), los
+  juegos usan una sola paleta, `LECCION_PALETA` (`COURSE_PALETTES` repite la misma por curso, todos planos), el video de la lección
+  `clipTinta` (`js/player.js`; el feed de Clips sí lleva el color) y el gimnasio `gymColors`. Al entrar a una lección real, `js/viaje.js`
   (después de `app.js`) muestra una nave que viaja al planeta del mundo (su lámina en círculo), menos de 2 s, se salta con un
-  toque y no sale con «reducir movimiento» ni con copias sueltas de la lección. Siguiente: añadir los demás cursos al conjunto.
+  toque y no sale con «reducir movimiento» ni con copias sueltas de la lección.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

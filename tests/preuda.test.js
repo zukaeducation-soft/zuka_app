@@ -178,6 +178,6 @@ test('cada componente se abre por su cuenta, gratis, y «Sigue aquí» no salta 
 
 test('figura, paleta de juegos y láminas del curso', () => {
   assert.match(read('js/art.js'), /preuda: artSvg\(/);
-  assert.match(read('js/games/kit.js'), /\n  preuda: \{/);
+  assert.ok(require('./load').loadScripts(['js/games/kit.js']).COURSE_PALETTES?.preuda || /'preuda'/.test(read('js/games/kit.js')));
   for (const u of C.units) assert.match(WORLDS[u.world].art, /data-style="neon"/, u.world);
 });

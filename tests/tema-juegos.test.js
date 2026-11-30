@@ -75,13 +75,6 @@ for (const [course, pal] of Object.entries(COURSE_PALETTES)) for (const theme of
   });
 }
 
-test('Álgebra es morado: marca, fondo y línea en tonos morados, sin menta ni verde azulado de relleno', () => {
-  for (const theme of ['dark', 'light']) {
-    const P = COURSE_PALETTES.algebra[theme];
-    for (const k of ['brand', 'bg', 'line', 'R', 'mint', 'sky']) assert.ok(hue(P[k]) >= 225 && hue(P[k]) <= 300, `${theme}.${k} ${P[k]} (tono ${Math.round(hue(P[k]))})`);
-  }
-});
-
 test('la lección y la evaluación avisan el curso a los juegos, y el marco toma el fondo de la paleta', () => {
   const fs = require('fs'), path = require('path'), read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
   // En una lección con explicación Explora se avisa además que sus ejercicios se ven como ella (tests/explora-ejercicios.test.js).
@@ -90,17 +83,12 @@ test('la lección y la evaluación avisan el curso a los juegos, y el marco toma
   assert.match(read('js/games/kit.js'), /setProperty\?\.\('--play-bg', PALETTE\.bg\)/);
 });
 
-test('cada curso tiene su paleta y su color principal es el del curso, en los dos temas', () => {
+test('cada curso tiene su entrada y todos juegan con la paleta de lección (hielo de la app): el color del curso queda para el mapa', () => {
   const all = [...require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').matchAll(/src="(js\/[^"]+)"/g)].map(m => m[1])
     .filter(f => /content|games\/|courses\/|data\.js|worlds/.test(f));
   const COURSES = get(loadScripts(all), 'COURSES');
   assert.equal(Object.keys(COURSE_PALETTES).sort().join(), COURSES.map(c => c.id).sort().join());
-  // Los cursos con paleta de lección (LECCION_NEUTRA, js/app.js) juegan con el hielo de la app: su color queda para el mapa.
-  const NEUTRA = new Set(['preicfes']);
-  for (const c of COURSES) for (const theme of ['dark', 'light']) {
-    if (NEUTRA.has(c.id)) { assert.equal(COURSE_PALETTES[c.id][theme].brand, theme === 'dark' ? '#6FD3FF' : '#0B5ED7'); continue; }
-    const b = COURSE_PALETTES[c.id][theme].brand, dh = Math.abs(hue(b) - hue(c.color));
-    assert.ok(Math.min(dh, 360 - dh) <= 25, `${c.id} ${theme}: ${b} no es del color del curso ${c.color}`);
-  }
-  assert.equal(new Set(Object.values(COURSE_PALETTES).map(p => p.dark.bg)).size, COURSES.length, 'cada curso con su fondo');
+  for (const c of COURSES) for (const theme of ['dark', 'light'])
+    assert.equal(COURSE_PALETTES[c.id][theme].brand, theme === 'dark' ? '#6FD3FF' : '#0B5ED7', `${c.id} ${theme}`);
+  assert.equal(new Set(Object.values(COURSE_PALETTES).map(p => p.dark.bg)).size, 1, 'el mismo fondo en todos');
 });

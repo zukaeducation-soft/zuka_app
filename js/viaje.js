@@ -1,7 +1,6 @@
 // Viaje al mundo (pedido del 2026-11-30): al entrar a una lección, una nave sale hacia el planeta del mundo (su lámina de
 // js/worlds.js, en círculo) mientras las estrellas pasan; al llegar, el planeta crece y deja ver la lección. Dura menos de dos
-// segundos, un toque lo salta y con «reducir movimiento» no sale. Por ahora en los cursos con paleta de lección
-// (LECCION_NEUTRA, js/app.js). Va después de app.js: envuelve startLesson (carga.js la vuelve a envolver para pedir los paquetes).
+// segundos, un toque lo salta y con «reducir movimiento» no sale. En todos los cursos (lecNeutra, js/app.js). Va después de app.js: envuelve startLesson (carga.js la vuelve a envolver para pedir los paquetes).
 
 const VIAJE = { dura: 1900, llega: 1450 };   // ms: total y momento en que la lección se arma debajo
 

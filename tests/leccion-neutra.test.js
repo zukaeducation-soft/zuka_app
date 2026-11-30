@@ -1,6 +1,6 @@
 // Paleta de lección y viaje al mundo (pedido del 2026-11-30): el color del curso solo sirve para reconocerlo fuera de la
 // lección; dentro (lección, evaluación, gimnasio) manda el acento de la app con tintas de apoyo, y al entrar a una lección
-// una nave viaja al planeta del mundo. Se empezó por el Preicfes.
+// una nave viaja al planeta del mundo. Se empezó por el Preicfes y luego se extendió a todos los cursos.
 const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
@@ -8,9 +8,9 @@ const path = require('path');
 const { loadScripts, get, shell } = require('./load');
 const read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-test('el Preicfes tiene paleta de lección: la lección, la evaluación y el gimnasio no llevan el color del curso', () => {
+test('todos los cursos tienen paleta de lección: la lección, la evaluación y el gimnasio no llevan el color del curso', () => {
   const app = read('js/app.js');
-  assert.match(app, /LECCION_NEUTRA = new Set\(\['preicfes'\]\)/);
+  assert.match(app, /const lecNeutra = c => !!c\?\.id;/);
   assert.match(app, /class="lesson\$\{conExplora \? ' xp-lesson' : ''\}\$\{lecCls\(c\)\}" style="\$\{lecVars\(c\)\}"/);
   assert.match(read('js/exam.js'), /lecNeutra\(c\)/);
   const gym = read('js/gimnasio.js');
@@ -19,6 +19,8 @@ test('el Preicfes tiene paleta de lección: la lección, la evaluación y el gim
   const css = read('css/explora.css');
   assert.match(css, /\.lx \{ --c-on: var\(--on-brand\);/);
   assert.match(css, /\.lx \.xp-stage::before \{ display: none; \}/, 'sin lavado de color detrás de la escena');
+  assert.match(read('js/player.js'), /function clipTinta\(course, opts = \{\}\)/, 'el video de la lección tampoco lleva el color del curso');
+  assert.match(read('js/games/kit.js'), /FLAT_COURSES = new Set\(Object\.keys\(COURSE_PALETTES\)\)/, 'sin brillo de color detrás de los juegos');
 });
 
 test('las palabras clave de una explicación se turnan tres tintas (k1, k2)', () => {
@@ -36,7 +38,7 @@ test('el viaje: solo con una lección real del curso, y nunca con candado, sin v
   assert.equal(toca(c, l, { neutra: true }), true);
   assert.equal(toca(c, { ...l }, { neutra: true }), false, 'una copia suelta (robots, ejercicio suelto) no viaja');
   for (const k of ['off', 'reduce', 'bloqueo', 'sinVidas']) assert.equal(toca(c, l, { neutra: true, [k]: true }), false, k);
-  assert.equal(toca(c, l, { neutra: false }), false, 'los demás cursos aún no');
+  assert.equal(toca(c, l, { neutra: false }), false, 'sin paleta de lección no viaja');
   const a = get(ctx, 'viajeEstrella')(0, 1, 100, 50, 100);
   assert.ok(a.x > 100 && Math.abs(a.y - 50) < 1e-9, 'la estrella sale del punto de fuga hacia afuera');
   assert.ok(get(ctx, 'VIAJE').dura < 2000, 'dura menos de dos segundos');
