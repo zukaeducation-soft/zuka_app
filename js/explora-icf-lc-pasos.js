@@ -3,11 +3,11 @@
 // lo pregunta el examen, con las trampas de cada opción. Textos breves propios.
 {
   xpAmplia('icf-lc-literal-1', {
-    conecta: null,
+    conecta: 'icf-lc-bases-4',
     desde: [
       ['Desde cero: qué es un dato',
         xpMira('hoja', 'Antes de las palabras difíciles: un **texto** es un grupo de oraciones sobre algo. Cada **dato** es una cosa que el texto afirma.', { paras: [['La tienda de doña Rosa abre a las seis.'], ['Vende pan, leche y huevos.'], ['Los sábados les fía a los vecinos.']] }, [
-          ['Un texto puede ser corto: aquí hay tres oraciones.', { luz: [0, 1, 2] }],
+          ['Ya leíste por párrafos. Ahora, más de cerca: un texto corto de tres oraciones.', { luz: [0, 1, 2] }],
           ['Cada oración afirma algo: eso es un dato.', { luz: [0], nota: { 0: 'dato' } }],
           ['Este dato dice qué vende la tienda.', { luz: [1], nota: { 1: 'dato' } }],
           ['Y este dice cuándo fía y a quién.', { luz: [2], nota: { 2: 'dato' } }],

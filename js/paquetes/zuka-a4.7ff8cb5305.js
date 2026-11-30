@@ -1,5 +1,159 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/courses/preicfes-cn-movimiento.js
+// Preicfes · Ciencias Naturales · mundo 3 «Movimiento y Fuerzas» (spec 2026-11-25-preicfes-estructura). Experimentos y datos escritos para Zuka.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
+
+  const CARRO = {
+    id: 'icf-carrito', title: 'Dos carritos y un cronómetro',
+    ficha: { autor: 'Curso de física de grado once', fuente: 'Bitácora de laboratorio', fecha: 'Marzo de 2026' },
+    paras: [
+      'Para describir un movimiento hay que decir desde dónde se mide, en qué lugar está el objeto y en qué momento. La posición es ese lugar; la velocidad dice cuánto cambia la posición en cada segundo, y hacia dónde; la aceleración, cuánto cambia la velocidad en cada segundo.',
+      'El curso soltó dos carritos sobre rieles y anotó su posición cada segundo. El carrito A, movido por un motor, estuvo en 0, 20, 40, 60 y 80 centímetros. El carrito B, que bajaba por una rampa, en 0, 5, 20, 45 y 80.',
+      'Los dos llegaron a los 80 centímetros en cuatro segundos, así que su velocidad media fue la misma: 20 centímetros por segundo. Sin embargo, no se movieron igual. A recorrió 20 centímetros en cada segundo: su velocidad fue constante. B recorrió 5, luego 15, luego 25 y luego 35: cada segundo avanzó 10 más que en el anterior, es decir, su velocidad aumentó siempre en la misma cantidad.',
+      'Al dibujar la posición contra el tiempo, la gráfica de A es una recta; la de B, una curva que se empina. En la gráfica de A la inclinación es la velocidad: si fuera más empinada, A sería más rápido. Un tramo horizontal significaría que está quieto, no que va por un camino plano.',
+      'Un estudiante afirmó que, como las dos gráficas se cruzan a los cuatro segundos, en ese momento iban a la misma velocidad. Su compañera lo corrigió: el cruce solo dice que están en el mismo lugar. En ese instante, la curva de B es más empinada; B iba más rápido.',
+      'Para terminar, pusieron a A en sentido contrario. La posición pasó de 80 a 0 en cuatro segundos, y la velocidad fue de −20 centímetros por segundo. El signo menos no significa que vaya más despacio: indica el sentido.',
+    ],
+  };
+  const l1 = leccion('icf-cn-movimiento-1', 'Posición, velocidad y aceleración', guion(
+    ['Tres preguntas', 'Posición: dónde está. Velocidad: cuánto cambia la posición por segundo. Aceleración: cuánto cambia la velocidad.'],
+    ['La recta y la curva', 'En la gráfica de posición, una recta es velocidad constante; una curva, velocidad que cambia.'],
+    ['La inclinación', 'Más empinada, más rápido. Horizontal, quieto.'],
+    ['El signo', 'Dice el sentido, no la rapidez.']), [
+    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo que muestran los datos.', { doc: CARRO, filas: [{ antes: 'La velocidad del carrito A', topes: ['aumenta', 'es constante', 'disminuye'], va: 1 }, { antes: 'La velocidad media de A y la de B son', topes: ['muy distintas', 'cero', 'iguales'], va: 2 }, { antes: 'En cada segundo B avanza 10 cm', topes: ['más que antes', 'en total', 'menos que antes'], va: 0 }], mira: ['Mira cuánto avanza A en cada segundo.', 'Compara cuánto recorrieron y en cuánto tiempo.', 'Compara 5, 15, 25 y 35.'], luz: [[3, 'su velocidad fue constante'], [3, 'su velocidad media fue la misma'], [3, '10 más que en el anterior']], bien: 'Constante, igual media y en aumento.' },
+      'A avanza siempre 20; los dos hacen 80 en 4 segundos; y B suma 10 más cada vez.', 'Resta las posiciones seguidas para ver cuánto avanza en cada segundo.'),
+    x('genero-o-cita', '¿Describe la **velocidad** o la **aceleración**?', { doc: CARRO, rot: ['velocidad', 'aceleración'],
+      ...F(['Avanza 20 cm cada segundo', 0, '¿Cambia la posición o cambia la rapidez?'], ['Cada segundo va 10 cm/s más rápido', 1, '¿Cambia la posición o cambia la rapidez?'], ['Una moto frena antes de la curva', 1, '¿Cambia la posición o cambia la rapidez?'], ['Un tren va a 80 km/h por la recta', 0, '¿Cambia la posición o cambia la rapidez?']), bien: 'Cambia el lugar o cambia la rapidez.' },
+      'Avanzar es velocidad; ganar o perder rapidez, aceleración. Frenar también es acelerar.', 'Pregunta si lo que cambia es dónde está o qué tan rápido va.'),
+    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: CARRO, nums: [4, 5, 6], pregunta: 'Queda en pie', queda: 'La gráfica de A es una recta.',
+      ...T(['Un tramo horizontal es un camino plano.', 2, 'Busca qué significa horizontal.'], ['Al cruzarse iban igual de rápido.', [4, 5], 'Busca qué dice de verdad el cruce.'], ['El signo menos indica que va despacio.', 8, 'Busca qué indica el signo.']), bien: 'La gráfica no es el dibujo del camino.' },
+      'Horizontal es quieto, el cruce es el mismo lugar y el menos indica el sentido.', 'Busca en cada opción la palabra que el texto corrige.'),
+    x('tres-viajes', 'Completa el dato que falta en cada movimiento.', { viajes: [{ n: 'trote', d: 12, v: 8, t: 1.5, falta: 'd' }, { n: 'bici', d: 60, v: 20, t: 3, falta: 't' }, { n: 'bus', d: 150, v: 60, t: 2.5, falta: 'v' }], fichas: ['12', '3', '60', '9.5', '40', '147'] },
+      '$8 \\cdot 1.5 = 12$; $60 \\div 20 = 3$; $150 \\div 2.5 = 60$.', 'Distancia es velocidad por tiempo; las otras dos se despejan dividiendo.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: CARRO, nums: [2, 3], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['B estuvo en 45 cm a los tres segundos.', 1, 'Cuenta: la primera posición es a los cero segundos.'], ['A llevaba un motor.', 0, 'Léela junto a la descripción de A.'], ['A los 5 segundos B estaría en 125 cm si siguiera igual.', 1, 'Suma lo que avanzaría en el segundo siguiente.'], ['B pesa más que A.', 2, '¿Se pesaron los carritos?']),
+      luz: [[2, 'movido por un motor'], [2, '0, 5, 20, 45 y 80']], bien: 'Los datos permiten ir un paso más.' },
+      'El motor está escrito; los 45 a los 3 s y los $80 + 45 = 125$ se deducen; el peso no se midió.', 'Ordena las posiciones con su segundo: 0, 1, 2, 3 y 4.'),
+    x('lee-escala', 'La gráfica muestra cuánto avanzó otro carrito en tres segundos seguidos (en cm). Pon cada avance y el total.', { vals: [10, 30, 50], rot: ['1.º', '2.º', '3.º'], hi: 60, st: 20, et: ['1.º', '2.º', '3.º', 'total'], ops: ['+', '+', '='], metas: ['10', '30', '50', '90'], fichas: ['10', '30', '50', '90', '5', '25', '45'],
+      mira: ['Está a mitad de camino entre 0 y 20.', 'Está a mitad de camino entre 20 y 40.', 'Está a mitad de camino entre 40 y 60.', 'Suma los tres avances.'], trampas: { '0:5': 'Cada línea vale 20: la mitad son 10.', '1:25': 'Cada línea vale 20: la mitad son 10.', '2:45': 'Cada línea vale 20: la mitad son 10.' }, ok: 'Cada segundo avanza 20 más: acelera.' },
+      'Las líneas van de 20 en 20: $10 + 30 + 50 = 90$ cm. Cada segundo avanza 20 más.', 'Mira cuánto vale cada línea y cuánto es la mitad.'),
+    sol('Un carro pasa de 10 m/s a 25 m/s en 5 segundos. ¿Cuál es su aceleración?', ['El cambio de velocidad es $25 - 10 =$ [[15]] m/s', 'Ocurre en [[5]] segundos', 'La aceleración es $15 \\div 5 =$ [[3]] m/s cada segundo'], ['5 m', '35', '7'], 'La aceleración es cuánto cambia la velocidad por segundo: 3 m/s².', 'Halla cuánto cambió la velocidad y repártelo en los segundos.'),
+    err('Un estudiante lee una gráfica de posición contra tiempo con un tramo horizontal entre 2 s y 6 s.', ['El eje vertical es la posición', 'Entre 2 s y 6 s la posición no cambia', 'El objeto avanza por un camino plano'], 2, ['El objeto está quieto', 'El objeto acelera', 'El objeto se devuelve'], 'Si la posición no cambia con el tiempo, el objeto no se mueve.', 'Si la posición es la misma cuatro segundos, ¿se movió?'),
+    opc('Dos atletas corren 100 metros en 14 segundos. La primera va siempre a la misma velocidad; la segunda empieza despacio y acelera. Es correcto afirmar que:', ['Tienen la misma velocidad media', 'La segunda recorrió más distancia', 'La primera tuvo mayor aceleración', 'En todo momento fueron igual de rápidas'], 0, 'Misma distancia en el mismo tiempo: misma media, aunque en cada instante fueran distinto.', 'La velocidad media solo mira la distancia total y el tiempo total.'),
+  ]);
+
+  const CAJA = {
+    id: 'icf-caja', title: 'La caja que no se quería mover',
+    ficha: { autor: 'Equipo de un taller de mecánica', fuente: 'Cartilla para aprendices', fecha: 'Abril de 2026' },
+    paras: [
+      'Una fuerza es un empujón o un jalón. Se mide en newtons y tiene dirección: no es lo mismo empujar hacia la derecha que hacia arriba. Cuando sobre un objeto actúan varias fuerzas, lo que importa es la fuerza neta, es decir, lo que resulta al juntarlas.',
+      'En el taller hay una caja de 20 kilogramos. Dos aprendices la empujan hacia la derecha con 50 y 30 newtons, y el piso la frena con 80. La fuerza neta es cero. La caja, que estaba quieta, sigue quieta. Si ya venía moviéndose, seguiría a la misma velocidad: con fuerza neta cero, un objeto no cambia su movimiento.',
+      'Esto sorprende, porque estamos acostumbrados a que todo se detenga. Pero lo que detiene a una caja que se suelta es el roce, que también es una fuerza. Sobre una pista de hielo, donde el roce es pequeño, la misma caja avanza mucho más con el mismo empujón.',
+      'Después, los aprendices empujaron con 140 newtons en total. Ahora la fuerza neta era de 60 hacia la derecha, y la caja aceleró 3 metros por segundo cada segundo. Con el doble de fuerza neta habría acelerado el doble; con el doble de masa y la misma fuerza, la mitad. Esa relación se escribe: fuerza neta igual a masa por aceleración.',
+      'Uno de los aprendices preguntó por qué le dolían las manos si era él quien empujaba. La respuesta es que las fuerzas vienen por pares: cuando empujas la caja, la caja te empuja a ti con la misma fuerza y en sentido contrario. No se anulan, porque actúan sobre objetos distintos: una sobre la caja y la otra sobre ti.',
+      'Por último, pesaron la caja. El peso es la fuerza con que la Tierra la atrae, unos 200 newtons; la masa, 20 kilogramos, es la cantidad de materia. En la Luna, la masa sería la misma y el peso, cerca de la sexta parte.',
+    ],
+  };
+  const l2 = leccion('icf-cn-movimiento-2', 'Fuerzas y equilibrio', guion(
+    ['Fuerza neta', 'Las fuerzas se juntan: hacia el mismo lado se suman; en sentidos contrarios se restan.'],
+    ['Neta cero', 'El objeto no cambia su movimiento: quieto sigue quieto; si se mueve, sigue igual.'],
+    ['F = m · a', 'Más fuerza, más aceleración; más masa, menos aceleración.'],
+    ['Pares', 'Si empujas algo, te empuja igual en sentido contrario.']), [
+    x('comprueba-apuesta', 'Subraya en el párrafo 2 la oración con la **regla** para fuerza neta cero.', { doc: CAJA, nums: [2], apuesta: 'Con fuerza neta cero, el movimiento no cambia.', ...S(['2.4'], { '2.0': 'Presenta la caja y su masa.', '2.1': 'Dice qué fuerzas actúan.', '2.2': 'Calcula la fuerza neta de este caso.', '2.3': 'Dice qué pasó con la caja quieta.' }), bien: 'Quieto o a la misma velocidad.' },
+      'La última oración termina con la regla general: con fuerza neta cero no cambia el movimiento.', 'Busca la oración que vale para cualquier objeto.'),
+    x('genero-o-cita', '¿La fuerza neta es **cero** o **no**?', { doc: CAJA, rot: ['es cero', 'no es cero'],
+      ...F(['Un libro quieto sobre la mesa', 0, '¿Cambia su movimiento?'], ['Un bus que arranca', 1, '¿Cambia su movimiento?'], ['Un carro a 60 km/h constantes en línea recta', 0, '¿Cambia su movimiento?'], ['Un balón que frena en el pasto', 1, '¿Cambia su movimiento?']), bien: 'Si el movimiento no cambia, neta cero.' },
+      'El libro y el carro constante no cambian; el bus que arranca y el balón que frena, sí.', 'No preguntes si se mueve: pregunta si cambia su movimiento.'),
+    x('pista-tipo', 'Ata cada idea a su situación.', { doc: CAJA, lineas: ['Con el doble de masa, acelera la mitad.', 'Al remar, el agua empuja al bote.', 'La caja avanza más en el hielo.', 'En la Luna pesa menos.'],
+      ...T(['fuerza, masa y aceleración', 0, 'Busca la que compara cuánto acelera.'], ['las fuerzas vienen por pares', 1, 'Busca la que habla de dos cosas que se empujan.'], ['el roce frena', 2, 'Busca la que compara pisos.'], ['el peso no es la masa', 3, 'Busca la que cambia de lugar en el espacio.']), bien: 'Cuatro ideas, cuatro casos.' },
+      'La masa y la aceleración, el par agua y bote, el roce del piso y el peso en otro lugar.', 'Busca la palabra de cada idea: masa, empuja, frena o pesa.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: CAJA, filas: [{ antes: 'Con 140 N hacia la derecha y 80 de roce, la fuerza neta es', topes: ['220 N', '60 N', '0 N'], va: 1 }, { antes: 'Con el doble de fuerza neta, la aceleración', topes: ['se duplica', 'no cambia', 'baja a la mitad'], va: 0 }, { antes: 'En la Luna la masa', topes: ['desaparece', 'se reduce', 'es la misma'], va: 2 }], mira: ['El roce va en sentido contrario.', 'Relee el final del párrafo 4.', 'Relee la última oración del texto.'], luz: [[4, '60 hacia la derecha'], [4, 'habría acelerado el doble'], [6, 'la masa sería la misma']], bien: 'Restar, duplicar y conservar.' },
+      '$140 - 80 = 60$; el doble de fuerza da el doble de aceleración; la masa no cambia de lugar a lugar.', 'Busca la oración exacta para cada perilla.'),
+    x('balanza-tesis', 'Afirmación: «todo objeto en movimiento se detiene solo». ¿Qué hace cada dato?', { doc: CAJA, tesis: 'Todo objeto en movimiento se detiene solo',
+      ...F(['Una nave sigue viajando sin motores.', 1, '¿La nave se detuvo?'], ['En el hielo la caja llega más lejos.', 1, '¿Se detiene por sí sola o por el roce?'], ['Un experimento sin roce mostró que se frena igual.', 0, 'Si fuera cierto, ¿a quién le daría la razón?'], ['La caja es de madera.', 2, '¿Dice algo del movimiento?']), bien: 'Lo que frena es el roce.' },
+      'La nave y el hielo la debilitan; que se frenara sin roce la apoyaría; la madera no pesa.', 'Piensa qué tendría que pasar si la afirmación fuera cierta.'),
+    x('mayor-tramo', 'La gráfica muestra la aceleración de una caja con cuatro empujones cada vez mayores. Toca el tramo que más creció **en porcentaje**.', { v: [8, 14, 20, 30] },
+      'De 8 a 14 sube 75 %; de 14 a 20, cerca de 43 %; de 20 a 30, 50 %. El último sube más unidades, no más porcentaje.', 'Divide lo que subió cada tramo entre el valor con que empezó.'),
+    sol('Una lancha de 400 kg recibe 1 500 N hacia adelante del motor y 300 N hacia atrás del agua. ¿Cuál es su aceleración?', ['La fuerza neta es $1\\,500 - 300 =$ [[1 200]] N', 'Se divide entre la masa: [[400]] kg', 'La aceleración es [[3]] m/s²'], ['1 800', '4.5', '480 000'], '$1\\,200 \\div 400 = 3$: fuerza neta entre masa.', 'Junta primero las fuerzas; el agua empuja en contra.'),
+    err('Un niño empuja una pared con 100 N y la pared no se mueve. Alguien lo explica.', ['El niño empuja la pared con 100 N', 'La pared empuja al niño con 100 N', 'Esas dos fuerzas se anulan y por eso la pared no se mueve'], 2, ['No se anulan, porque actúan sobre objetos distintos; a la pared la sostienen otras fuerzas', 'La pared no hace ninguna fuerza', 'La pared empuja con más fuerza que el niño'], 'El par acción y reacción actúa sobre cuerpos distintos. La pared no se mueve porque el piso y la estructura la sujetan.', '¿Sobre quién actúa cada una de esas fuerzas?'),
+    opc('Un paracaidista cae a velocidad constante. Las fuerzas que actúan sobre él son el peso, hacia abajo, y la resistencia del aire, hacia arriba. Se puede afirmar que:', ['El peso es mayor, porque baja', 'No actúa ninguna fuerza', 'La resistencia del aire es mayor', 'Las dos fuerzas son iguales, porque su velocidad no cambia'], 3, 'Velocidad constante es fuerza neta cero: el peso y la resistencia se equilibran, aunque se mueva hacia abajo.', 'Pregunta si su movimiento cambia, no si se mueve.'),
+  ]);
+
+  const LUNA = {
+    id: 'icf-gravedad', title: 'Por qué la Luna no se cae',
+    ficha: { autor: 'Observatorio de un colegio', fuente: 'Boletín de astronomía', fecha: 'Mayo de 2026' },
+    paras: [
+      'Todos los objetos con masa se atraen. A esa atracción se le llama gravedad. Es más fuerte cuanto mayores son las masas y más débil cuanto más lejos están. Por eso notamos la de la Tierra, que es enorme, y no la de una silla.',
+      'Cerca del suelo, todos los objetos caen con la misma aceleración si el aire no estorba: cada segundo su velocidad aumenta unos 10 metros por segundo. En un tubo al vacío, una pluma y una moneda llegan al tiempo. En el aire, la pluma se demora, no porque pese menos, sino porque el aire la frena más en proporción a su peso.',
+      'El grupo soltó una bola desde una torre y, con una cámara, calculó su velocidad: 0 al comienzo, 10 a un segundo, 20 a los dos y 30 a los tres metros por segundo. Luego soltó otra del doble de masa. Los valores fueron los mismos, dentro del error de la cámara.',
+      'Si la Tierra atrae a la Luna, ¿por qué no se cae? Porque además de caer se mueve de lado. Imaginemos una montaña muy alta y una bola lanzada cada vez con más velocidad: primero cae cerca; después, más lejos; con la velocidad justa, cae siguiendo la curva de la Tierra y nunca llega al suelo. Eso es una órbita: caer sin alcanzar el piso.',
+      'La gravedad también explica las mareas. La Luna atrae más el agua del lado que le queda cerca que el centro de la Tierra, y menos el agua del lado opuesto. Esa diferencia estira los océanos y forma dos abultamientos; al girar la Tierra, cada costa pasa por ellos dos veces al día, más o menos.',
+      'El peso cambia con el lugar porque depende de la gravedad. Una persona de 60 kilogramos pesa unos 600 newtons en la Tierra y unos 100 en la Luna. Su masa es la misma en los dos sitios. Los astronautas de una estación flotan no porque allá no haya gravedad, sino porque ellos y la estación caen juntos.',
+    ],
+  };
+  const l3 = leccion('icf-cn-movimiento-3', 'Gravedad', guion(
+    ['Se atraen', 'Más masa, más atracción; más lejos, menos.'],
+    ['Caer', 'Sin aire, todo cae igual: unos 10 m/s más cada segundo.'],
+    ['Órbita', 'Es caer mientras se avanza de lado.'],
+    ['Peso y masa', 'El peso cambia con el lugar; la masa, no.']), [
+    x('donde-mirar', 'Lleva cada pregunta al párrafo donde la buscarías.', { doc: LUNA,
+      ...F(['¿De qué depende la fuerza de gravedad?', 0, 'Busca el comienzo que habla de que se atraen.'], ['¿Por qué la Luna no cae al suelo?', 3, 'Busca el comienzo que hace esa pregunta.'], ['¿Por qué cambia el peso?', 5, 'Busca el comienzo que nombra el peso.']),
+      luz: [[1, 'más fuerte cuanto mayores son las masas'], [4, 'además de caer se mueve de lado'], [6, 'depende de la gravedad']], bien: 'Atracción, órbita y peso.' },
+      'La atracción abre el 1, la Luna el 4 y el peso el 6.', 'Busca en los comienzos la palabra clave de cada pregunta.'),
+    x('genero-o-cita', '¿Es **masa** o **peso**?', { doc: LUNA, rot: ['masa', 'peso'],
+      ...F(['Sesenta kilogramos en la Tierra y en la Luna', 0, '¿Cambia con el lugar?'], ['Cien newtons en la Luna', 1, '¿Es una fuerza o una cantidad de materia?'], ['La fuerza con que la Tierra te atrae', 1, '¿Es una fuerza o una cantidad de materia?'], ['La cantidad de materia', 0, '¿Es una fuerza o una cantidad de materia?']), bien: 'Materia o fuerza.' },
+      'La masa es materia y no cambia; el peso es una fuerza, en newtons, que depende del lugar.', 'Mira la unidad: kilogramos o newtons. Y si cambia con el lugar.'),
+    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: LUNA, nums: [2, 3, 6], pregunta: 'Queda en pie', queda: 'La gravedad depende de la masa y de la distancia.',
+      ...T(['La pluma cae lento porque pesa menos.', [1, 2], 'Busca por qué se demora.'], ['Con el doble de masa cayó más rápido.', 5, 'Busca cómo fueron los valores.'], ['En la estación no hay gravedad.', 9, 'Busca por qué flotan.']), bien: 'El aire, los datos y caer juntos.' },
+      'La frena el aire, los valores fueron iguales y los astronautas caen junto con la estación.', 'Busca la palabra clave de cada opción: pluma, masa y estación.'),
+    x('pasos-del-proceso', 'Ordena los lanzamientos desde la montaña, de menor a mayor velocidad. El primero está en su puesto.', { doc: LUNA, que: 'lo que pasa', de: 'La bola en la montaña', fija: 1, ini: [0, 2, 3, 1], tiras: ['Se suelta: cae al pie.', 'Se lanza suave: cae cerca.', 'Se lanza fuerte: cae lejos.', 'Con la velocidad justa: da la vuelta.'], mira: ['', 'Va con poca velocidad de lado.', 'Va más rápido, pero todavía toca el suelo.', 'Es la única que no llega al suelo.'], bien: 'Caer, cada vez más lejos, hasta no llegar.' },
+      'A más velocidad de lado, más lejos cae, hasta que la curva de la Tierra se lo impide.', 'Piensa qué tan lejos llega cada lanzamiento.'),
+    x('balanza-tesis', 'Tesis: sin aire, la masa no cambia la caída. ¿Qué hace cada dato?', { doc: LUNA, tesis: 'Sin aire, la masa no cambia la caída',
+      ...F(['Pluma y moneda llegan al tiempo en el vacío.', 0, '¿Cayeron igual con masas distintas?'], ['Dos bolas de distinta masa dieron los mismos valores.', 0, '¿Cayeron igual con masas distintas?'], ['En otro tubo al vacío la moneda llegó antes.', 1, '¿Cayeron igual?'], ['La torre es de ladrillo.', 2, '¿Dice algo de la caída?']), bien: 'Dos apoyan, uno debilitaría.' },
+      'El tubo y las dos bolas apoyan; otro tubo con resultado distinto debilitaría; la torre no pesa.', 'Supón cierto cada dato y compara masas y tiempos.'),
+    x('lee-escala', 'La gráfica muestra la velocidad de una bola que cae (en m/s) a 1, 2 y 3 segundos. Pon cada una y cuánto creció de 1 s a 3 s.', { vals: [10, 20, 30], rot: ['1 s', '2 s', '3 s'], hi: 40, st: 20, et: ['1 s', '2 s', '3 s', 'creció'], ops: ['', '', ''], metas: ['10', '20', '30', '20'], fichas: ['10', '20', '30', '20', '5', '25', '60'],
+      mira: ['Está a mitad de camino entre 0 y 20.', 'Mira en qué línea termina.', 'Está a mitad de camino entre 20 y 40.', 'Resta la velocidad de 1 s a la de 3 s.'], trampas: { '0:5': 'Cada línea vale 20: la mitad son 10.', '2:25': 'Cada línea vale 20: la mitad son 10.', '3:60': 'Eso es la suma de las tres.' }, ok: 'Crece 10 m/s en cada segundo.' },
+      'Las líneas van de 20 en 20: 10, 20 y 30. De 1 s a 3 s creció 20 m/s.', 'Mira cuánto vale cada línea antes de leer.'),
+    sol('Una piedra se suelta desde un puente y tarda 4 segundos en llegar al agua. Si cada segundo gana 10 m/s, ¿con qué velocidad llega y cuál fue su velocidad media?', ['Llega con $4 \\cdot 10 =$ [[40]] m/s', 'Empezó en [[0]] m/s', 'La media, entre la inicial y la final, es [[20]] m/s'], ['10', '14', '80'], 'Gana 10 cada segundo: llega a 40. La media entre 0 y 40 es 20 m/s.', 'La velocidad crece parejo desde que se suelta.'),
+    err('Alguien compara a una astronauta en la Tierra y en la Luna.', ['Su masa en la Tierra es 70 kg', 'En la Luna la gravedad es menor', 'En la Luna su masa es cerca de 12 kg'], 2, ['En la Luna su masa sigue siendo 70 kg', 'En la Luna su masa es 420 kg', 'En la Luna no tiene masa'], 'Lo que baja a la sexta parte es el peso, no la masa.', '¿Cuál de los dos depende del lugar: la masa o el peso?'),
+    opc('Un satélite da vueltas alrededor de la Tierra con los motores apagados. No cae al suelo porque:', ['A esa altura no hay gravedad', 'Se mueve de lado tan rápido que cae siguiendo la curva de la Tierra', 'El aire lo sostiene', 'Pesa muy poco'], 1, 'La gravedad lo hace caer todo el tiempo, pero su velocidad lateral lo mantiene en órbita.', 'Recuerda la bola lanzada desde la montaña.'),
+  ]);
+
+  const FRENO = {
+    id: 'icf-frenado', title: 'Cuánto tarda en parar una moto',
+    paras: [
+      'Un grupo estudió la distancia que recorre una moto desde que el conductor ve un obstáculo hasta que se detiene. Esa distancia tiene dos partes: la de reacción, mientras el conductor decide frenar, y la de frenado, mientras la moto pierde velocidad.',
+      'En pavimento seco, a 10 metros por segundo, la de reacción fue de 10 metros y la de frenado, de 7. A 20 metros por segundo, la de reacción fue de 20 y la de frenado, de 28. Al duplicar la velocidad, la reacción se duplicó y el frenado se cuadruplicó.',
+      'Repitieron la prueba en pavimento mojado. La reacción fue igual; el frenado casi se duplicó, porque el roce entre la llanta y el piso es menor.',
+      'También probaron con un pasajero. La moto, con más masa, necesitó más fuerza para frenar en la misma distancia; con la misma fuerza de frenos, se detuvo más adelante.',
+      'El grupo concluyó que mirar el celular, que aumenta el tiempo de reacción, y la lluvia, que reduce el roce, alargan la distancia por razones distintas, y que sus efectos se suman.',
+    ],
+  };
+  const MARTE = {
+    id: 'icf-marte', title: 'Una piedra en tres mundos',
+    paras: [
+      'Una misma piedra de 6 kilogramos se lleva, en un relato, a la Tierra, a Marte y a la Luna. Su masa no cambia en el viaje, porque tiene la misma cantidad de materia.',
+      'Su peso sí cambia: unos 60 newtons en la Tierra, 22 en Marte y 10 en la Luna, porque la gravedad es distinta en cada lugar.',
+      'Al soltarla desde la misma altura, sin aire, tarda más en la Luna que en la Tierra, pues allá gana menos velocidad en cada segundo.',
+      'Si en la Luna se suelta además una pluma, las dos llegan al tiempo: sin aire, la masa no cambia la caída.',
+    ],
+  };
+  const pl = (g, q, p, e, h) => play(g, q, { doc: FRENO, ...p }, e, { hint: h });
+  return mundo('icf-cn-movimiento', 'Movimiento y Fuerzas', 'ciencias', [l1, l2, l3], [
+    ['icf-cn-movimiento-1', 'A velocidad constante, la distancia crece parejo con el tiempo.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué dos partes tiene la distancia?', [1]], ['¿Qué pasó al duplicar la velocidad?', [2]], ['¿Qué cambia con la lluvia?', [3]]] }, 'Las partes están en el 1, la velocidad en el 2 y la lluvia en el 3.', 'Busca la palabra clave de cada pregunta.')],
+    ['icf-cn-movimiento-1', 'Compara cómo cambia una cantidad cuando otra se duplica.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Al duplicar la velocidad, el frenado se cuadruplicó.', 0], ['A 20 m/s el total en seco fue de 48 metros.', 1], ['A 30 m/s la moto se cae.', 2], ['A 10 m/s el total en seco fue de 17 metros.', 1]] }, 'Lo del frenado está escrito; $20 + 28 = 48$ y $10 + 7 = 17$ se deducen; lo de 30 m/s no aparece.', 'Suma las dos partes cuando haga falta.')],
+    ['icf-cn-movimiento-1', 'Distancia es velocidad por tiempo.', opc('Durante la reacción la moto sigue a velocidad constante. A 20 m/s recorrió 20 m; el tiempo de reacción fue de:', ['0.5 s', '20 s', '2 s', '1 s'], 3, '$20 \\div 20 = 1$ segundo.', 'Divide la distancia entre la velocidad.')],
+    ['icf-cn-movimiento-2', 'El roce es una fuerza que frena.', pl('intruso-excepto', 'Pregunta EXCEPTO', { ask: 'Alargan la distancia total todas estas, EXCEPTO:', cards: [['El pavimento mojado', [3, 5]], ['Llevar un pasajero', [4]], ['Mirar el celular', [5]], ['Pintar la moto de rojo', null]] }, 'La lluvia está en el 3 y el 5, el pasajero en el 4 y el celular en el 5; el color no aparece.', 'Busca cada opción como causa.')],
+    ['icf-cn-movimiento-2', 'Con más masa hace falta más fuerza para el mismo cambio.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Con la misma fuerza, un objeto con más masa tarda más en cambiar su movimiento.', cards: [['Un camión lleno frena más lejos que vacío con los mismos frenos.', true], ['Una carreta cargada arranca más despacio con el mismo caballo.', true], ['Una bombilla alumbra más con más corriente.', false], ['Una planta crece más con agua.', false]] }, 'El camión y la carreta tienen más masa y la misma fuerza; las otras no hablan de fuerza y masa.', 'Busca casos donde cambie la masa y no la fuerza.')],
+    ['icf-cn-movimiento-2', 'Fuerza neta es masa por aceleración.', opc('Si la moto lleva el doble de masa y los frenos hacen la misma fuerza, su desaceleración es:', ['El doble', 'La mitad', 'Igual', 'Cero'], 1, 'Con la misma fuerza y el doble de masa, la aceleración es la mitad.', 'Usa fuerza igual a masa por aceleración.')],
+    ['icf-cn-movimiento-3', 'La masa no cambia con el lugar; el peso, sí.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { doc: MARTE, labels: ['dice lo que no cambia: la masa', 'compara el peso en tres lugares', 'compara cómo cae en dos lugares', 'compara dos objetos que caen', 'cuenta cómo se hizo el viaje'], key: [0, 1, 2, 3] }, 'Masa, peso, caída en dos lugares y caída de dos objetos; el viaje no se narra.', 'Mira qué se compara en cada párrafo.')],
+    ['icf-cn-movimiento-3', 'Sin aire, la masa no cambia la caída; la gravedad del lugar, sí.', pl('resume-parrafo', 'Cada párrafo en una frase', { doc: MARTE, paras: [2, 3, 4], options: ['El peso depende de la gravedad del lugar.', 'Con menos gravedad, la caída es más lenta.', 'Sin aire, objetos de distinta masa caen igual.', 'En la Luna la piedra tiene menos masa.', 'La pluma cae más lento por ser liviana.'], key: [0, 1, 2] }, 'El 2 habla del peso, el 3 de la gravedad al caer y el 4 de la masa. Las otras dos contradicen el texto.', 'El resumen no puede contradecir el párrafo.')],
+    ['icf-cn-movimiento-3', 'En la Luna el peso es menor y la masa es la misma.', opc('Si la misma moto estuviera en la Luna, es correcto afirmar que:', ['Tendría menos masa y el mismo peso', 'No tendría masa ni peso', 'Tendría la misma masa y menos peso', 'Tendría el mismo peso y más masa'], 2, 'La masa es la cantidad de materia; el peso depende de la gravedad, que allá es menor.', 'Separa lo que depende del lugar de lo que no.')],
+  ]);
+})());
+;
 //#archivo js/courses/preicfes-cn-materia.js
 // Preicfes · Ciencias Naturales · mundo 4 «Materia y Mezclas» (spec 2026-11-25-preicfes-estructura). Experimentos y datos escritos para Zuka.
 PI_MUNDOS.push((() => {
@@ -5719,114 +5873,5 @@ const GVA = (() => {
           ok: 'F · û = 3 cuadros = 30 N: W = 30 · 2 = 60 J; el resto de la fuerza es perpendicular a la rampa.' },
         'La parte de $\\vec F$ a lo largo de la rampa es $\\vec F \\cdot \\hat u = \\tfrac{0 \\cdot 4 + 5 \\cdot 3}{5} = 3$ cuadros, $30$ N. El trabajo es $30 \\cdot 2 = 60$ J, igual a $\\vec F \\cdot \\vec d$ con $\\vec d = (1.6, 1.2)$ m: $50 \\cdot 1.2 = 60$ J.',
         'La sombra de F sobre la rampa se encuentra con una perpendicular desde la punta de F; su largo es F · û.')],
-  ]);
-})();
-;
-//#archivo js/courses/vectorial-geo-22.js
-// Geometría Vectorial · lección geo-22 «La circunferencia y la parábola» rehecha (spec 2026-11-27-curso-geometria-vectorial).
-// Juegos en js/games/gva-escena-22.js; explicación en js/explora-gva-22.js. Enunciados, números y contextos propios. La circunferencia
-// como lugar (completar cuadrados, cuerdas, tangentes por discriminante) es de geo-13; la elipse y la hipérbola, de geo-23.
-(() => {
-  const { leccion, x, sol, err, opc, guion } = GVA;
-  leccion('geo-22', guion(
-    ['Cortes de un cono', 'Un cono doble cortado por un plano deja una **cónica**. Si el plano es perpendicular al eje sale una circunferencia; algo inclinado, una elipse; paralelo a una generatriz, una parábola; más inclinado que la generatriz, corta las dos hojas: una hipérbola.'],
-    ['La circunferencia, una cónica', 'Su ecuación ordinaria es $(x - h)^2 + (y - k)^2 = r^2$ y la general, $x^2 + y^2 + Dx + Ey + F = 0$, con el mismo coeficiente en $x^2$ y en $y^2$ y sin término $xy$. Tres números la fijan, así que bastan tres condiciones: tres puntos (un sistema en $D$, $E$, $F$), o el centro y una recta tangente (el radio es la distancia del centro a la recta).'],
-    ['La parábola: foco y directriz', 'Es el lugar de los puntos que están a la **misma distancia** de un punto, el foco, y de una recta, la directriz. El vértice queda en la mitad; $p$ es la distancia con signo del vértice al foco, y el **lado recto**, la cuerda por el foco perpendicular al eje, mide $|4p|$.'],
-    ['Sus ecuaciones', '$(x - h)^2 = 4p\\,(y - k)$ tiene eje vertical: abre hacia arriba si $p > 0$ y hacia abajo si $p < 0$. $(y - k)^2 = 4p\\,(x - h)$ tiene eje horizontal: a la derecha si $p > 0$, a la izquierda si $p < 0$. Trasladar los ejes al vértice, $x = x\' + h$, $y = y\' + k$, deja $x\'^2 = 4p\\,y\'$; por eso la ecuación general se lleva a la ordinaria completando el cuadrado.'],
-    ['Propiedad reflectora', 'Todo rayo paralelo al eje que llega a la parábola se refleja hacia el foco, y lo que sale del foco se refleja paralelo al eje. Por eso el receptor de una antena parabólica y la bombilla de un faro van en el foco.']), [
-    x('cono-cortado-por-plano', 'Un reloj de arena es un **cono doble**: sus generatrices forman $60^{\\circ}$ con la horizontal. Un plano lo corta. Inclínalo para que el corte sea una **parábola**.',
-      { gen: 60, meta: 'parábola', ini: 0, ok: 'Paralelo a la generatriz: el plano corta una sola hoja y nunca vuelve a salir. Eso es una parábola.' },
-      'A $0^{\\circ}$ el corte es una circunferencia; entre $0^{\\circ}$ y $60^{\\circ}$, el plano atraviesa toda una hoja y sale una elipse. A $60^{\\circ}$, paralelo a la generatriz, la curva queda abierta: una parábola. Con más inclinación corta las dos hojas: una hipérbola.',
-      'Compara la inclinación del plano con la de la generatriz: menos inclinado cierra la curva, más inclinado corta las dos hojas del cono.'),
-    x('circulo-tres-postes-def', 'Una glorieta redonda pasa por tres postes de luz: **A(−2, 1)**, **B(6, 5)** y **C(7, −2)**. Cada poste, reemplazado en $x^2 + y^2 + Dx + Ey + F = 0$, da una ecuación. Resuelve el sistema y arrastra $D$, $E$, $F$, el centro y el radio.',
-      { pts: [[-2, 1], [6, 5], [7, -2]], metas: ['−6', '−2', '−15', '(3, 1)', '5'], fichas: ['−6', '−2', '−15', '(3, 1)', '5', '6', '2', '15', '(−3, −1)', '25'],
-        mira: ['Resta la ecuación de A a las de B y de C: se va la F y quedan dos ecuaciones en D y E.', 'Con D ya hallada, reemplázala en 2D + E = −14.', 'F sale de la ecuación de A: −2D + E + F = −5.', 'El centro es (−D/2, −E/2).', 'r² = (D/2)² + (E/2)² − F; el radio es su raíz.'],
-        trampas: { '0:6': 'El signo: de 8D + 4E = −56 y 9D − 3E = −48 sale 5D = −30, D = −6.', '1:2': 'Con D = −6: 2(−6) + E = −14 da E = −2.', '2:15': 'De A: F = −5 + 2D − E = −5 − 12 + 2 = −15.',
-          '3:(−3, −1)': 'Esos son D/2 y E/2: el centro es (−D/2, −E/2) = (3, 1).', '4:25': '25 es r²: el radio es √25 = 5.' },
-        ok: 'x² + y² − 6x − 2y − 15 = 0: centro (3, 1) y radio 5, y pasa por los tres postes.' },
-      'B − A: $8D + 4E = -56$, o sea $2D + E = -14$. C − A: $9D - 3E = -48$, o sea $3D - E = -16$. Sumando, $5D = -30$: $D = -6$, $E = -2$ y $F = -5 + 2D - E = -15$. Completando, $(x - 3)^2 + (y - 1)^2 = 9 + 1 + 15 = 25$: centro $(3, 1)$, radio 5.',
-      'Al restar dos de las ecuaciones se cancela la F. El centro sale de dividir D y E entre −2.'),
-    x('aspersor-tangente-cerca', 'Un aspersor en **C(−1, 2)** riega un círculo. El riego debe llegar **justo** a la cerca recta $4x - 3y = 10$, sin pasarla: la cerca es tangente a la circunferencia. Desliza el radio.',
-      { C: [-1, 2], a: 4, b: -3, c: 10, ini: 1, max: 6,
-        trampas: { 2: 'Olvidaste el término independiente: con la recta 4x − 3y − 10 = 0, reemplaza C y resta también el 10: |−4 − 6 − 10| = 20.' },
-        ok: 'El radio es la distancia del centro a la cerca: 20/5 = 4 m.' },
-      'La distancia de $C(-1, 2)$ a $4x - 3y - 10 = 0$ es $\\dfrac{|4(-1) - 3(2) - 10|}{\\sqrt{16 + 9}} = \\dfrac{20}{5} = 4$. La circunferencia es $(x + 1)^2 + (y - 2)^2 = 16$ y toca la cerca en $(2.2, -0.4)$.',
-      'Una recta es tangente cuando está a distancia r del centro: calcula la distancia de C a la recta con su fórmula.'),
-    x('equidista-foco-directriz', 'Un dron vigila los puntos que están a la **misma distancia** de una antena **F(0, 2)** y de una carretera recta, la directriz $y = -2$. Arrastra **P** por la fila $y = 4.5$ hasta un punto de ese lugar, a la derecha del eje.',
-      { c: { eje: 'x', h: 0, k: 0, p: 2 }, fila: 4.5, ini: 0, min: -8, max: 8, lado: 1,
-        trampas: { 4: '4 es la mitad del lado recto, |4p|/2: ese punto está a la altura del foco, no en la fila y = 4.5.', [-4]: '4 es la mitad del lado recto, |4p|/2: ese punto está a la altura del foco, no en la fila y = 4.5.' },
-        ok: 'P está a 6.5 de la antena y a 6.5 de la carretera: es un punto de la parábola x² = 8y.' },
-      'Con $P = (x, 4.5)$: $PF^2 = x^2 + 2.5^2$ y la distancia a $y = -2$ es $4.5 + 2 = 6.5$. Igualando, $x^2 + 6.25 = 42.25$, $x^2 = 36$ y $x = 6$. Es lo mismo que la ecuación $x^2 = 4py = 8 \\cdot 4.5$.',
-      'La distancia a una recta horizontal es la diferencia de alturas. Escribe la distancia al foco con Pitágoras e iguálalas.'),
-    x('parabola-completa-cuadrado', 'Un tobogán sigue la curva $y^2 - 6y - 8x + 25 = 0$. Llévala a la forma ordinaria completando el cuadrado y arrastra lo que se suma, el vértice, $p$, el foco y la directriz.',
-      { eq: 'y² − 6y − 8x + 25 = 0', paso: 'y² − 6y + ? = 8x − 25 + ?', c: { eje: 'y', h: 2, k: 3, p: 2 },
-        metas: ['9', '(2, 3)', '2', '(4, 3)', 'x = 0'], fichas: ['9', '(2, 3)', '2', '(4, 3)', 'x = 0', '36', '(3, 2)', '8', '(10, 3)', 'x = 4'],
-        mira: ['Se suma el cuadrado de la mitad del coeficiente de y.', 'Queda (y − 3)² = 8x − 16 = 8(x − 2): lee h y k.', 'Compara con (y − k)² = 4p(x − h).', 'El eje es horizontal: el foco está p a la derecha del vértice.', 'La directriz está a p del vértice, del otro lado del foco.'],
-        trampas: { '0:36': 'Se suma el cuadrado de la mitad de −6: (−3)² = 9, no 6².', '1:(3, 2)': 'Las coordenadas al revés: en (y − 3)² = 8(x − 2), el 2 va con x y el 3 con y.', '2:8': '8 es 4p; p es su cuarta parte: 2.',
-          '3:(10, 3)': 'Te moviste 4p = 8 desde el vértice; el foco está a p = 2.', '4:x = 4': 'x = 4 pasa por el foco; la directriz está del otro lado del vértice: x = 2 − 2 = 0.' },
-        ok: '(y − 3)² = 8(x − 2): abre a la derecha, con foco (4, 3) y directriz x = 0.' },
-      '$y^2 - 6y + 9 = 8x - 25 + 9$, es decir $(y - 3)^2 = 8x - 16 = 8(x - 2)$. Vértice $(2, 3)$, $4p = 8$ y $p = 2$: el foco está en $(4, 3)$ y la directriz es $x = 0$. Abre hacia la derecha porque $p > 0$.',
-      'Deja de un lado lo que tiene y y pasa lo demás al otro. Completa el cuadrado y saca el 8 como factor común.'),
-    x('foco-de-la-ecuacion', 'Un espejo de cocina solar tiene el perfil $(x + 1)^2 = -12(y - 2)$. El vértice **V** está marcado. Arrastra el **foco** a su sitio: ahí se concentra el calor.',
-      { c: { eje: 'x', h: -1, k: 2, p: -3 }, ini: [3, 5],
-        trampas: { '-1:5': 'Ese punto está arriba del vértice: con 4p = −12 negativo la parábola abre hacia abajo. Ahí, a 3 arriba, queda la directriz y = 5.', '-1:-4': 'El foco está a |p| = 3 del vértice, no a 6: p es la cuarta parte de 4p = −12.' },
-        ok: 'p = −3: el foco está 3 abajo del vértice, en (−1, −1), y la parábola abre hacia abajo.' },
-      'Comparando con $(x - h)^2 = 4p\\,(y - k)$: vértice $(-1, 2)$ y $4p = -12$, así que $p = -3$. El eje es vertical y abre hacia abajo: el foco es $(-1, 2 - 3) = (-1, -1)$ y la directriz, $y = 5$.',
-      'La variable al cuadrado dice si el eje es vertical u horizontal; el signo de 4p, hacia dónde abre; y |p|, la cuarta parte de |4p|, qué tan lejos queda el foco.'),
-    x('receptor-de-la-antena', 'Una antena parabólica mide **12 dm** de ancho en la boca y **2 dm** de profundidad. Su perfil es $x^2 = 4py$ con el vértice en el fondo. Sube el receptor por el eje hasta el foco, donde se juntan las señales reflejadas.',
-      { ancho: 12, hondo: 2, ini: 1, max: 8,
-        trampas: { 2: 'Esa es la profundidad del plato: el foco no tiene por qué estar a la altura del borde.', 6: '6 dm es el radio de la boca, no la distancia del foco al fondo.' },
-        ok: 'p = 4.5 dm: todas las señales paralelas al eje se reflejan hacia el receptor.' },
-      'El borde de la antena es el punto $(6, 2)$ de $x^2 = 4py$: $36 = 4p \\cdot 2$, así que $p = 4.5$ dm. Por la propiedad reflectora, toda señal que llega paralela al eje se refleja hacia el foco $(0, 4.5)$.',
-      'Pon el vértice en el origen: el borde de la boca es un punto de la parábola, con x igual a la mitad del ancho y y igual a la profundidad.'),
-    x('camion-bajo-el-arco', 'El arco de un puente es una parábola con eje vertical y el suelo en $y = 0$. Un camión de carga pasa **centrado**. Fija la altura máxima que puede tener y suéltalo. Puedes fallar **una** vez.', { tiros: [
-      { q: 'El arco mide **12 m** de ancho en la base y **9 m** de alto. El camión tiene 8 m de ancho. ¿Qué altura máxima puede tener?', et: 'arco: 12 m de ancho, 9 m de alto', H: 9, p4: -4, x: 4, r: 5, max: 12,
-        cuenta: 'El arco $x^2 = 4p(y - 9)$ pasa por $(6, 0)$: $4p = -4$. En $x = 4$: $16 = -4(y - 9)$, $y = 5$ m', trampas: { 3: 'Eso sería si el arco fuera un triángulo. La parábola baja despacio cerca de la cima: a 4 m del centro aún mide 5 m.' } },
-      { q: 'El arco sigue $x^2 = -2(y - 8)$, en metros. El camión tiene 4 m de ancho. ¿Qué altura máxima puede tener?', H: 8, p4: -2, x: 2, r: 6, max: 12,
-        cuenta: 'En $x = 2$: $4 = -2(y - 8)$, así que $y = 6$ m', trampas: { 7: 'x va al cuadrado: x² = 4, y 4 = −2(y − 8) da y = 6.', 4: 'Eso sería un arco en triángulo; la parábola es más alta a 2 m del centro.' } },
-      { q: 'La cima del arco está a **10 m** del suelo y su foco, **4 m** más abajo que la cima. El camión tiene 8 m de ancho. ¿Qué altura máxima puede tener?', et: 'cima a 10 m, foco 4 m más abajo', H: 10, p4: -16, x: 4, r: 9, max: 12,
-        cuenta: '$p = -4$, $4p = -16$: $x^2 = -16(y - 10)$. En $x = 4$: $16 = -16(y - 10)$, $y = 9$ m', trampas: { 6: 'Usaste 4p = −4. Si el foco está 4 m abajo, p = −4 y 4p = −16.' } }] },
-      'Primero: el arco pasa por $(6, 0)$, $36 = 4p(0 - 9)$ da $4p = -4$; en $x = 4$, $y = 9 - 4 = 5$ m. Segundo: $4 = -2(y - 8)$, $y = 6$ m. Tercero: $4p = -16$ y $16 = -16(y - 10)$ da $y = 9$ m.',
-      'Escribe el arco como x² = 4p(y − H), con H la altura de la cima. La esquina del camión está a la mitad de su ancho del centro: reemplaza esa x.'),
-    sol('El reflector de un faro tiene su bombilla en el foco **F(3, −1)**, y la directriz de su perfil parabólico es la recta $x = -5$. Halla los elementos y la ecuación de la parábola.',
-      ['La directriz es vertical, así que el eje es horizontal y la variable al cuadrado es [[y]]',
-        'El vértice está en la mitad entre $x = -5$ y $x = 3$, sobre $y = -1$: su abscisa es [[−1]]',
-        'Del vértice al foco hay 4 unidades hacia la derecha: $p$ vale [[4]]',
-        'La ecuación es $(y + 1)^2 = 4p\\,(x + 1)$, con $4p$ igual a [[16]]',
-        'El lado recto pasa por el foco y mide $|4p|$: sus extremos son $(3, -9)$ y [[(3, 7)]]'],
-      ['x', '1', '−4', '8', '(3, 3)'],
-      'El vértice es el punto medio entre el foco y la directriz: $V(-1, -1)$, con $p = 4$ porque el foco está 4 a la derecha. La parábola es $(y + 1)^2 = 16(x + 1)$ y abre a la derecha. El lado recto mide 16: va de $(3, -1 - 8)$ a $(3, -1 + 8)$.',
-      'El vértice está en la mitad entre el foco y la directriz. El lado recto mide |4p| y su mitad, 2|p|, va hacia cada lado del foco.'),
-    err('Se quieren el vértice, el foco y la directriz de $x^2 - 6x - 8y + 1 = 0$. Uno de los pasos está mal.',
-      ['Se completa el cuadrado en $x$: $x^2 - 6x + 9 = 8y - 1 + 9$', 'Queda $(x - 3)^2 = 8(y + 1)$: el vértice es $(3, -1)$',
-        '$4p = 8$, así que el foco está 8 unidades arriba del vértice: $F(3, 7)$', 'La parábola abre hacia arriba, porque $p > 0$'], 2,
-      ['$4p = 8$ da $p = 2$: el foco está 2 unidades arriba del vértice, $F(3, 1)$', '$4p = 8$ da $p = 2$: el foco está 2 unidades abajo del vértice, $F(3, -3)$', '$4p = 8$ da $p = 2$: el foco está 2 unidades a la derecha del vértice, $F(5, -1)$'],
-      'La distancia del vértice al foco es $p$, no $4p$: $4p = 8$ da $p = 2$ y el foco es $(3, -1 + 2) = (3, 1)$. La directriz es $y = -3$ y el lado recto mide 8.',
-      'Compara con (x − h)² = 4p(y − k): lo que acompaña al paréntesis de y es 4p, y el foco está a p del vértice.'),
-    opc('¿Cuál es la ecuación de la circunferencia con centro $(2, -3)$ que es tangente al eje $y$?',
-      ['$(x - 2)^2 + (y + 3)^2 = 9$', '$(x + 2)^2 + (y - 3)^2 = 4$', '$(x - 2)^2 + (y + 3)^2 = 4$', '$(x - 2)^2 + (y + 3)^2 = 2$'], 2,
-      'El radio es la distancia del centro al eje $y$, que es $|2| = 2$. Así, $(x - 2)^2 + (y + 3)^2 = 4$. Con 9 sería tangente al eje $x$, y al lado derecho va $r^2$, no $r$.',
-      'La distancia de un punto al eje y es el valor absoluto de su abscisa. Al lado derecho de la ecuación va el radio al cuadrado.'),
-  ], [
-    ['De la ecuación general a la ordinaria se llega completando el cuadrado; el signo de 4p dice hacia dónde abre.',
-      opc('¿Hacia dónde abre la parábola $y^2 + 8x - 4y + 20 = 0$ y dónde está su foco?',
-        ['Abre a la izquierda; foco $(-4, 2)$', 'Abre a la derecha; foco $(0, 2)$', 'Abre a la izquierda; foco $(-10, 2)$', 'Abre hacia abajo; foco $(-2, 0)$'], 0,
-        '$y^2 - 4y + 4 = -8x - 20 + 4$, o sea $(y - 2)^2 = -8(x + 2)$: vértice $(-2, 2)$, $4p = -8$ y $p = -2$. Abre a la izquierda y el foco es $(-2 - 2, 2) = (-4, 2)$.',
-        'Completa el cuadrado en y y saca el factor de x. La variable al cuadrado dice el eje; el signo de 4p, el sentido.')],
-    ['El foco está a |p| del vértice, sobre el eje y hacia donde abre la parábola.',
-      x('foco-de-la-ecuacion', 'Un horno solar tiene el perfil $(x - 2)^2 = 4(y + 3)$. Arrastra el **foco** a su sitio.',
-        { c: { eje: 'x', h: 2, k: -3, p: 1 }, ini: [-3, 3],
-          trampas: { '2:1': 'El foco está a p = 1 del vértice, no a 4p = 4.', '2:-4': 'Con 4p = 4 positivo la parábola abre hacia arriba: el foco va arriba del vértice.' },
-          ok: 'p = 1: el foco es (2, −2), uno arriba del vértice.' },
-        'Vértice $(2, -3)$ y $4p = 4$, así que $p = 1$: el foco es $(2, -2)$ y la directriz $y = -4$.',
-        'Lee el vértice en los paréntesis y p como la cuarta parte del número que acompaña a (y + 3).')],
-    ['Tres puntos fijan la circunferencia: cada uno da una ecuación en D, E y F.',
-      x('circulo-tres-postes-def', 'Una pista circular pasa por **A(2, 6)**, **B(−5, −1)** y **C(3, −1)**. Reemplaza cada punto en $x^2 + y^2 + Dx + Ey + F = 0$, resuelve el sistema y arrastra $D$, $E$, $F$, el centro y el radio.',
-        { pts: [[2, 6], [-5, -1], [3, -1]], metas: ['2', '−4', '−20', '(−1, 2)', '5'], fichas: ['2', '−4', '−20', '(−1, 2)', '5', '−2', '4', '20', '(1, −2)', '25'],
-          mira: ['Resta la ecuación de C a la de B: se van E y F y queda D.', 'Con D, resta C de A para hallar E.', 'F sale de cualquiera de las tres ecuaciones.', 'El centro es (−D/2, −E/2).', 'r² = (D/2)² + (E/2)² − F.'],
-          trampas: { '3:(1, −2)': 'Esos son D/2 y E/2: el centro es (−D/2, −E/2).', '4:25': '25 es r²: el radio es 5.' },
-          ok: 'x² + y² + 2x − 4y − 20 = 0: centro (−1, 2) y radio 5.' },
-        'B − C: $-8D = -16$, $D = 2$. A − C: $-D + 7E = -30$, $E = -4$. De C: $F = -10 - 3D + E = -20$. Así $(x + 1)^2 + (y - 2)^2 = 1 + 4 + 20 = 25$.',
-        'B y C tienen la misma y: al restar sus ecuaciones solo queda D. Luego usa A.')],
   ]);
 })();

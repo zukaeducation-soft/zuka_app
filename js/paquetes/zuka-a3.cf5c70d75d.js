@@ -1,194 +1,5 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
-//#archivo js/courses/preuda-l-dos-textos.js
-// Preuniversitario · Comprensión lectora · mundo 10 «Lectura de dos textos» con textos de verdad (spec
-// 2026-11-19-preuda-lectura-textos): dos parejas de textos sobre el mismo tema con posturas distintas, siempre a la vista los dos
-// (Texto Uno y Texto Dos): videojuegos (coincidencias y diferencias) y trabajo remoto (qué diría el otro autor). El texto Uno es el
-// de la lección (330–560 palabras); el Dos es más corto, como en el examen. La evaluación usa otra pareja sobre el turismo.
-// Textos escritos para Zuka.
-PU_LEC_JUEGOS.push(({ setLesson, setExam }) => {
-  const JUEGOS = {
-    id: 'lec-videojuegos-ensenan', title: 'Los videojuegos también enseñan',
-    ficha: { autor: 'Columna de una psicóloga', fuente: 'Revista para padres de familia', fecha: 'Mayo de 2025' },
-    paras: [
-      'Durante años, los videojuegos cargaron con la fama de ser una pérdida de tiempo. Sin embargo, la investigación de las últimas dos décadas pinta un cuadro más interesante. Varios estudios han encontrado que ciertos juegos de acción mejoran la atención visual y la capacidad de seguir varios objetos a la vez, y que los juegos de estrategia exigen planear, equivocarse y volver a intentar. Otros obligan a leer instrucciones largas, a administrar recursos escasos o a resolver acertijos que no tienen una sola salida.',
-      'Además, muchos juegos son hoy espacios sociales. Los adolescentes no juegan solos: juegan con amigos, se organizan en equipos, se reparten tareas y discuten estrategias durante horas. Para algunos jóvenes tímidos, el juego en línea es el primer lugar donde se sienten parte de un grupo, y a veces es allí donde ensayan conversaciones que después se atreven a tener en el colegio.',
-      'Hay también juegos diseñados para aprender. En algunos colegios, los estudiantes construyen ciudades virtuales para entender la economía o recorren el cuerpo humano como si fuera un mapa. Los profesores que los usan dicen que los estudiantes se equivocan más que en un examen, pero que no les da miedo equivocarse, porque en el juego equivocarse es parte de avanzar. Un profesor de sociales cuenta que sus estudiantes discutieron una semana entera sobre cómo repartir el agua en su ciudad inventada.',
-      'Nada de esto quiere decir que todo juego sea bueno ni que no haya que poner límites. Un adolescente que deja de dormir por jugar tiene un problema, como lo tendría si dejara de dormir por leer novelas. Pero el problema está en el exceso y en lo que se deja de hacer, no en el videojuego en sí.',
-      'Por eso, más que prohibir, conviene acompañar: saber a qué juegan los hijos, jugar con ellos de vez en cuando y acordar horarios. Un padre que conoce el juego puede conversar sobre él; uno que solo lo prohíbe pierde la oportunidad de entender qué le gusta a su hijo y por qué.',
-    ],
-  };
-  const PANTALLAS = {
-    id: 'lec-pantallas-costo', title: 'Lo que las pantallas quitan',
-    ficha: { autor: 'Columna de un médico pediatra', fuente: 'Periódico nacional, sección Salud', fecha: 'Junio de 2025' },
-    paras: [
-      'Los defensores de los videojuegos suelen hablar de lo que los juegos dan: atención, estrategia, amigos. Rara vez hablan de lo que quitan. Y lo que quitan, sobre todo, es tiempo.',
-      'En mi consultorio lo veo cada semana. Llegan adolescentes que juegan cuatro horas diarias, con sueño, sin moverse y sin ganas de conversar con nadie. Cuando les pregunto a qué hora se duermen, la respuesta casi siempre tiene que ver con una partida que no podían dejar a medias. Esas horas se las quitan a dormir, a moverse, a conversar cara a cara y hasta a aburrirse, que también es necesario para imaginar.',
-      'Además, muchos juegos están diseñados para que sea difícil dejarlos: recompensas cada pocos minutos, cofres sorpresa que se pagan con dinero real, misiones que se pierden si uno no entra cada día. No es casualidad: de que el jugador vuelva depende el negocio. Esas recompensas tan seguidas hacen, además, que perder no duela: se pierde una partida y en segundos empieza otra.',
-      'No se trata de prohibir los videojuegos, sino de reconocer que no son una actividad neutra. Hace falta que las familias pongan límites claros de tiempo y que el Estado regule los cofres pagados, que se parecen demasiado a las apuestas.',
-    ],
-  };
-
-  const REMOTO = {
-    id: 'lec-trabajo-remoto', title: 'El trabajo remoto llegó para quedarse',
-    ficha: { autor: 'Columna de un consultor', fuente: 'Revista de negocios', fecha: 'Febrero de 2025' },
-    paras: [
-      'Hace cinco años, trabajar desde la casa era un privilegio de unos pocos. La pandemia lo convirtió, de un día para otro, en la norma para millones de personas, y muchas empresas descubrieron algo que antes se negaban a creer: que buena parte del trabajo de oficina se podía hacer igual de bien, o mejor, desde la mesa del comedor. Algunas lo descubrieron con alivio; otras, con un poco de vergüenza por haberlo negado tanto tiempo.',
-      'Las ventajas son evidentes para quien las ha vivido. Se ahorran las dos o tres horas diarias de trancón, el dinero del transporte y del almuerzo. Muchas personas, sobre todo madres y padres, ganaron tiempo para sus hijos, y en las horas pico hubo menos carros en las calles. Y las empresas descubrieron que podían contratar talento en cualquier ciudad, no solo en la capital, y ahorrarse además buena parte del arriendo de sus sedes.',
-      'Los críticos dicen que la productividad baja cuando nadie vigila. Pero esa crítica dice más de los jefes que de los trabajadores: si a alguien solo se le puede medir por las horas que pasa sentado frente a un escritorio, lo que falla es la manera de medir. Un buen trabajo se reconoce por sus resultados, no por la silla donde se hizo. Las empresas que lo entendieron cambiaron el control de horarios por metas claras y revisiones semanales.',
-      'Por supuesto, el trabajo remoto exige disciplina, una conexión estable y un lugar tranquilo, y no todos los tienen. Pero esos son problemas que se pueden resolver con apoyo de las empresas, por ejemplo con un auxilio para internet o espacios de trabajo compartidos cerca de la casa, no razones para volver a encerrar a todos en un edificio.',
-      'Muchas de las empresas que probaron el trabajo remoto no piensan volver atrás, y algunas de las que obligaron a regresar vieron irse a sus mejores empleados. Quien defiende el regreso obligatorio a la oficina defiende, en el fondo, una costumbre. Las costumbres cambian. Esta ya cambió.',
-    ],
-  };
-  const OFICINA = {
-    id: 'lec-oficina-ensena', title: 'La oficina también enseña',
-    ficha: { autor: 'Columna de un ingeniero con veinte años de experiencia', fuente: 'Revista de negocios', fecha: 'Marzo de 2025' },
-    paras: [
-      'No niego que trabajar desde la casa tiene ventajas. Pero quienes lo celebran suelen ser personas con experiencia, que ya aprendieron su oficio. Para los que empiezan, la oficina sigue siendo una escuela.',
-      'Lo que un practicante aprende al oír cómo su jefa resuelve una llamada difícil, o al preguntarle algo a un compañero en el pasillo, no está en ningún manual ni cabe en una videollamada programada. Ese aprendizaje casual, que nadie planea, es el que más se pierde cuando todos trabajan desde la casa.',
-      'Además, no todos tienen en su casa un lugar para trabajar. Para un joven que vive con cinco personas en un apartamento pequeño, la oficina no es una costumbre: es el único escritorio que tiene.',
-      'Por eso propongo un camino intermedio: dos o tres días presenciales a la semana, sobre todo en los equipos donde hay gente nueva.',
-    ],
-  };
-
-  const A = { doc: JUEGOS, docs: [JUEGOS, PANTALLAS] };
-  const B = { doc: REMOTO, docs: [REMOTO, OFICINA] };
-
-  // ---------------- Lección 1 · Coincidencias y diferencias ----------------
-  setLesson('pu-dt-1', [
-    play('linea-vida', 'Lleva cada idea a donde está: solo en un texto o en los dos.', { ...A, rot: ['solo el Uno', 'los dos', 'solo el Dos'], fichas: ['Los juegos de estrategia exigen planear.', 'No se trata de prohibir.', 'Hay que poner límites.', 'El Estado debería regular los cofres.', 'El juego ayuda a jóvenes tímidos.'], va: [0, 1, 1, 2, 0],
-      mira: ['Busca la estrategia en los dos textos: ¿quién dice que enseña a planear?', 'Busca «prohibir» en los dos textos.', 'Busca límites u horarios en los dos textos.', 'Busca los cofres en los dos textos.', 'Busca a los tímidos en los dos textos.'], bien: 'Coincidir es estar en los dos.' },
-      'Los dos rechazan prohibir y piden límites. Planear y los tímidos son del Uno; los cofres, del Dos.',
-      { hint: 'Abre los dos textos y busca cada idea en cada uno, aunque la digan con otras palabras.' }),
-    play('genero-o-cita', '¿El segundo fragmento **explica** por qué pasa lo primero, o no?', { ...A, rot: ['lo explica', 'no lo explica'], fichas: ['Uno: no les da miedo equivocarse. → Dos: perder no duele, enseguida empieza otra partida.', 'Uno: mejoran la atención. → Dos: los defensores hablan de atención.', 'Uno: hay quien deja de dormir. → Dos: están hechos para que sea difícil dejarlos.', 'Uno: muchos juegan en equipo. → Dos: algunos juegan cuatro horas diarias.'], va: [0, 1, 0, 1],
-      mira: ['¿El segundo dice la causa o solo repite?', '¿El segundo dice la causa o solo repite?', '¿El segundo dice la causa o solo repite?', '¿El segundo dice la causa o cuenta otra cosa?'], bien: 'Explicar es dar la causa; repetir o contar otra cosa, no.' },
-      'Si perder no duele, se entiende que no teman; si cuesta dejarlos, se entiende que no duerman. Repetir «atención» o contar cuántas horas juegan no explica.',
-      { hint: 'Pon «porque» entre los dos fragmentos: si la oración tiene sentido, lo explica.' }),
-    play('pista-tipo', '¿Con qué se respalda cada uno? Ata cada respaldo a su fragmento.', { ...A, lineas: ['Varios estudios han encontrado que mejoran la atención.', 'Un profesor cuenta que discutieron una semana.', 'En mi consultorio lo veo cada semana.'], tarjetas: ['investigaciones', 'lo que vive el propio autor', 'lo que cuenta otra persona'], va: [0, 2, 1],
-      mira: ['Busca la palabra que habla de ciencia.', 'Busca la primera persona.', 'Busca a alguien distinto del autor.'], bien: 'También se comparan los respaldos.' },
-      'Los estudios son investigaciones; «mi consultorio», la experiencia del autor; y el profesor, lo que cuenta otro.',
-      { hint: 'Fíjate quién habla: ¿la ciencia, otra persona o «yo»?' }),
-    play('pinta-voces', 'Pinta cada oración según el enfoque del texto de donde salió.', { ...A, plumas: ['lo que los juegos dan', 'lo que los juegos quitan'], lineas: ['Se reparten tareas y discuten estrategias.', 'Esas horas se las quitan a dormir y a moverse.', 'El juego es el primer lugar donde se sienten parte de un grupo.', 'De que el jugador vuelva depende el negocio.', 'Equivocarse es parte de avanzar.'], va: [0, 1, 0, 1, 0],
-      mira: ['¿Es una ganancia o una pérdida?', '¿Es una ganancia o una pérdida?', '¿Es una ganancia o una pérdida?', '¿A quién le conviene que no lo dejen?', '¿Es una ganancia o una pérdida?'], bien: 'El mismo tema, dos enfoques.' },
-      'Estrategia, grupo y equivocarse sin miedo son lo que dan (Uno). Las horas y el negocio de que vuelvan, lo que quitan (Dos).',
-      { hint: 'Pregunta si la oración muestra algo que el joven gana o algo que pierde.' }),
-    play('bisagras', 'Pon en cada hueco cómo se relacionan los dos textos. Sobran dos.', { ...A, pares: [['El Uno destaca lo que dan;', 'el Dos, lo que quitan.'], ['El Uno pide horarios;', 'el Dos pide límites.'], ['Al negocio le conviene que el jugador no pare;', 'el Dos pide regular los cofres.']], fichas: ['en cambio,', 'del mismo modo,', 'por eso', 'es decir,', 'por ejemplo,'], va: [0, 1, 2, null, null],
-      mira: ['¿Dónde se oponen?', '¿Dónde dicen algo parecido?', '¿Dónde lo segundo resulta?', 'Ninguna segunda parte aclara la primera.', 'Ninguna segunda parte es un caso.'], bien: 'Se oponen, coinciden y resulta.' },
-      'Los enfoques se oponen («en cambio»), coinciden en los límites («del mismo modo») y la regulación resulta del negocio («por eso»).',
-      { hint: 'Una pareja choca, otra se parece y en otra lo segundo es consecuencia.' }),
-    play('talla-idea', 'Tres resúmenes del párrafo 4 del Texto Uno: pon cada uno en su talla.', { ...A, p: 4, rot: ['se queda en un detalle', 'justa', 'dice de más'], fichas: ['También se puede dejar de dormir por leer.', 'El problema es el exceso, no el videojuego.', 'Ningún juego le hace daño a nadie.'], va: [0, 1, 2],
-      mira: ['Es una comparación: ¿es la idea del párrafo?', 'Mira cómo termina el párrafo.', 'Compárala con «ni que no haya que poner límites».'], luz: [[4, 'el problema está en el exceso']], bien: 'Defender no es decir que todo vale.' },
-      'Leer es la comparación; «ninguno» exagera. La justa es la última oración: el exceso.',
-      { hint: 'El párrafo pone un freno y luego dice dónde está el problema.' }),
-    play('descarta-prueba', 'Estas tres opciones son falsas sobre el Texto Uno. Ata cada una a una oración que la desmiente.', { ...A, nums: [4, 5], pregunta: 'Queda en pie', queda: 'Los dos autores rechazan prohibir.', tarjetas: ['Todo juego es bueno.', 'El problema es el videojuego mismo.', 'Lo mejor es prohibirlos.'], va: [0, 2, [3, 4]],
-      mira: ['Busca «Nada de esto quiere decir».', 'Busca dónde está el problema.', 'Busca qué conviene.'], bien: 'Cada falsa cae con una oración.' },
-      '«Nada de esto quiere decir que todo juego sea bueno»; el problema está en el exceso; y «más que prohibir, conviene acompañar».',
-      { hint: 'Busca la oración que habla de lo mismo y lee qué niega.' }),
-    play('cambia-palabra', 'Pon en cada hueco la palabra que dice lo mismo. Sobran dos.', { ...A, frases: [[1, 'los videojuegos cargaron con la ', 'fama', ' de ser una pérdida de tiempo'], [4, 'Pero el problema está en el ', 'exceso', ' y en lo que se deja de hacer']], fichas: ['reputación', 'abuso', 'celebridad', 'precio'], va: [0, 1, null, null],
-      mira: ['Es algo malo que se decía de ellos.', 'Es jugar tanto que se deja de dormir.', 'Ser célebre es bueno: ¿encaja con «pérdida de tiempo»?', 'Nada en la oración habla de dinero.'], bien: 'La fama puede ser mala.' },
-      'Aquí la fama es la reputación y el exceso, el abuso.',
-      { hint: 'Lee hasta el final de la oración y mira si se habla bien o mal.' }),
-  ]);
-
-  // ---------------- Lección 2 · Qué diría el otro autor ----------------
-  setLesson('pu-dt-2', [
-    play('pinta-voces', '¿Quién lo diría, según su tesis?', { ...B, plumas: ['el autor Uno', 'el autor Dos', 'ninguno'], lineas: ['«Midamos lo que entrega, no la hora a la que llega.»', '«Al nuevo, siéntenlo junto a alguien con experiencia.»', '«Volvamos todos los cinco días.»', '«Contratemos a la diseñadora de Pasto.»', '«Para él, la oficina es su único escritorio.»'], va: [0, 1, 2, 0, 1],
-      mira: ['¿Cuál defiende medir por resultados?', '¿A cuál le preocupan los que empiezan?', '¿Alguno pide cinco días?', '¿Cuál celebra el talento de otras ciudades?', '¿Cuál habla del joven del apartamento?'], bien: 'La tesis es el lente.' },
-      'Resultados y talento de otras ciudades son del Uno; el nuevo y el escritorio, del Dos. Cinco días no los pide nadie: el Dos propone dos o tres.',
-      { hint: 'Recuerda la tesis de cada uno y pregunta si la frase la contradice.' }),
-    play('linea-vida', 'Lleva cada idea a donde está.', { ...B, rot: ['solo el Uno', 'los dos', 'solo el Dos'], fichas: ['Trabajar en casa tiene ventajas.', 'No todos tienen un lugar para trabajar.', 'Se evita el trancón.', 'Los nuevos aprenden oyendo a otros.', 'Conviene ir dos o tres días.'], va: [1, 1, 0, 2, 2],
-      mira: ['Lee el comienzo del Dos.', 'Busca «lugar» en los dos textos.', 'Busca el trancón en los dos textos.', 'Busca el pasillo en los dos textos.', 'Busca los días en los dos textos.'], bien: 'El Dos concede: ahí coinciden.' },
-      'Las ventajas y la falta de lugar están en los dos. El trancón es del Uno; el aprendizaje y los días, del Dos.',
-      { hint: 'Una concesión («No niego que…», «Por supuesto») también es una coincidencia.' }),
-    play('balanza-tesis', 'Tesis del **Uno**: el trabajo remoto debe ser la norma. ¿Qué le hace cada idea?', { ...B, tesis: 'El trabajo remoto debe ser la norma', fichas: ['Se ahorran horas de trancón.', 'El aprendizaje del pasillo se pierde.', 'Muchos no tienen dónde trabajar en casa.', 'La pandemia fue hace cinco años.'], va: [0, 1, 1, 2],
-      mira: ['Si se ahorra tiempo, ¿la tesis gana o pierde?', 'Si se aprende menos, ¿la tesis gana o pierde?', 'Si no hay dónde, ¿la tesis gana o pierde?', '¿Esa fecha da o quita razones?'], bien: 'Se pesa frente a una sola tesis.' },
-      'El ahorro la apoya; perder aprendizaje y no tener lugar la debilitan; la fecha no pesa.',
-      { hint: 'No importa de qué texto sale la idea: pregunta qué le hace a esa tesis.' }),
-    play('genero-o-cita', 'Una gerente quiere argumentos **contra el Texto Uno**. ¿Cuáles le sirven?', { ...B, rot: ['le sirve', 'no le sirve'], fichas: ['Dos: lo del pasillo no cabe en una videollamada.', 'Uno: los críticos dicen que baja la productividad.', 'Uno: exige un lugar tranquilo y no todos lo tienen.', 'Uno: se contrata talento de cualquier ciudad.'], va: [0, 1, 0, 1],
-      mira: ['¿Lo sostiene su autor y choca con el Uno?', '¿El autor lo sostiene o lo rechaza?', 'El autor lo concede: ¿puede usarse en su contra?', '¿Favorece o contradice al Uno?'], bien: 'Lo que el autor rechaza no es idea suya.' },
-      'El pasillo es del Dos y choca; el lugar tranquilo lo concede el propio Uno. La productividad la dicen los críticos y él la rechaza; el talento lo favorece.',
-      { hint: 'Sirve lo que su autor sostiene o concede y que choca con la tesis del Uno.' }),
-    play('comprueba-apuesta', 'Subraya en el párrafo 3 del Texto Uno la oración que mejor prueba esta conclusión.', { ...B, nums: [3], n: 1, apuesta: 'El autor rechaza lo que dicen los críticos sobre vigilar.', va: ['3.1'],
-      mira: { '3.0': 'Ahí solo cuenta lo que dicen otros.', '3.2': 'Dice cómo se reconoce un buen trabajo, sin hablar de los críticos.', '3.3': 'Cuenta lo que hicieron algunas empresas.' }, bien: '«Pero esa crítica…»: ahí responde.' },
-      '«Pero esa crítica dice más de los jefes que de los trabajadores»: responde y rechaza. La anterior solo la nombra.',
-      { hint: 'Busca dónde el autor toma la palabra frente a esa crítica.' }),
-    play('descarta-prueba', 'Estas tres opciones son falsas sobre el Texto Uno. Ata cada una a una oración que la desmiente.', { ...B, nums: [4, 5], pregunta: 'Queda en pie', queda: 'El Uno reconoce problemas, pero cree que se resuelven.', tarjetas: ['Todos tienen en casa lo necesario.', 'Esos problemas obligan a volver.', 'Las empresas quieren volver atrás.'], va: [0, 1, 2],
-      mira: ['Busca «no todos».', 'Busca «se pueden resolver».', 'Busca «no piensan».'], bien: 'Cada falsa cae con una oración.' },
-      '«No todos los tienen»; son problemas «que se pueden resolver… no razones para volver»; y «no piensan volver atrás».',
-      { hint: 'Busca la oración que habla de lo mismo y termina de leerla.' }),
-    play('voz-de-la-fuente', 'Ata cada frase a la manera de discutir.', { ...B, portadas: [['Tajante', 'corta la discusión'], ['Conciliador', 'le concede al otro'], ['Propositivo', 'ofrece una salida'], ['Cuestionador', 'pone en duda al otro']], tarjetas: ['«Las costumbres cambian. Esta ya cambió.»', '«No niego que tiene ventajas.»', '«Propongo un camino intermedio.»', '«Esa crítica dice más de los jefes.»'], va: [0, 1, 2, 3],
-      mira: ['¿Cuál no deja lugar a dudas?', '¿Cuál acepta algo?', '¿Cuál ofrece algo?', '¿Cuál le da la vuelta a lo que dicen otros?'], bien: 'Discutir también tiene tonos.' },
-      'La frase corta es tajante; «no niego» concilia; «propongo» ofrece; y la crítica a los jefes cuestiona.',
-      { hint: 'Pregunta qué hace con el otro: ¿lo corta, le acepta, le ofrece o lo cuestiona?' }),
-    play('tira-referente', 'Ata cada palabra a aquello a lo que apunta.', { ...B, texto: 'Quien defiende |el regreso obligatorio a la oficina| defiende, en el fondo, |una costumbre|. Las costumbres cambian. Esta ya cambió. |Madres y padres| ganaron tiempo para sus hijos, y en |las calles| hubo menos carros.', tarjetas: ['«Esta»', '«sus»'], va: [1, 2],
-      mira: ['¿Qué es lo que ya cambió?', '¿Quiénes tienen hijos?'], bien: 'Se reemplaza y se lee.' },
-      '«Esta» es la costumbre de ir a la oficina; los hijos son de las madres y los padres.',
-      { hint: 'Pon cada opción en vez de la palabra y lee la oración.' }),
-  ]);
-
-  // ---------------- Evaluación: formato real, dos textos nuevos ----------------
-  // Dos textos de longitud de examen: el Uno expone con cifras y cautela; el Dos opina desde la experiencia de una vecina.
-  const TURISMO = {
-    id: 'lec-turismo-bendicion', title: 'Una ciudad abierta',
-    ficha: { autor: 'Columna de una economista', fuente: 'Revista de economía regional', fecha: 'Julio de 2025' },
-    paras: [
-      'El turismo dejó el año pasado más de un billón de pesos en la ciudad, según la cámara de comercio, y creó cerca de doce mil empleos directos en restaurantes, hoteles y transporte. Barrios que antes nadie visitaba hoy reciben extranjeros que pagan por conocer su historia, y muchos de esos recorridos los guían jóvenes del mismo barrio.',
-      'Las cifras, desde luego, no cuentan toda la historia. Una parte de ese dinero se queda en cadenas hoteleras y en plataformas que no tributan en la ciudad, y los empleos del sector suelen ser temporales. Aun así, los estudios disponibles indican que, por cada peso que gasta un visitante, la economía local mueve casi dos, porque el restaurante compra en la plaza y el guía paga arriendo en su barrio.',
-      'Es cierto que hay problemas. En algunos sectores los arriendos han subido, porque a un propietario le rinde más alquilar por noches a visitantes que por meses a una familia, y hay vecinos que se quejan del ruido. Pero esos problemas tienen nombre y se pueden resolver con regulación: límites al alquiler por noches, cobros a las plataformas y horarios para los bares. Cerrar la puerta, en cambio, no resuelve nada; solo cambia el problema por otro.',
-      'Una ciudad que se cierra al visitante se cierra también a sus ingresos. La pregunta útil no es si queremos turismo, sino qué reglas necesitamos para que deje más de lo que se lleva.',
-    ],
-  };
-  const DECORADO = {
-    id: 'lec-ciudad-decorado', title: 'La ciudad no es un decorado',
-    ficha: { autor: 'Columna de una vecina del barrio', fuente: 'Periódico comunitario', fecha: 'Agosto de 2025' },
-    paras: [
-      'Vivo hace treinta años en la misma cuadra. Aquí aprendí a montar en bicicleta, aquí nacieron mis hijos y aquí, hasta hace poco, conocía el nombre de cada vecino. Hoy, de las doce casas de la cuadra, siete se alquilan por noches. Los fines de semana veo pasar maletas de rueditas a todas horas, y los lunes la cuadra queda en silencio, como un teatro después de la función.',
-      'La señora de la tienda de la esquina cerró en marzo. No porque le faltaran clientes, sino porque el dueño del local le duplicó el arriendo: un turista paga en tres noches lo que ella pagaba en un mes. Mi hija, que trabaja como guía, me dice que el turismo le dio empleo. Le creo. Pero ella ya no puede pagar un apartamento en el barrio que muestra a los extranjeros.',
-      'No estoy en contra del turismo. Me gusta que vengan a ver los murales y que se interesen por lo que vivimos. Estoy en contra de un turismo que convierte la casa de unos en el hotel de otros, sin que nadie ponga reglas, y que trata al barrio como un decorado para la foto.',
-      'Cuando la alcaldía habla de los ingresos del turismo, yo pienso en la cuadra vacía de los lunes. Un barrio sin vecinos puede salir muy bonito en las postales, pero ya no es un barrio.',
-    ],
-  };
-  const Q = (q, options, answer, explain, hint) => play('pregunta-examen', 'Pregunta del examen', { docs: [TURISMO, DECORADO], q, options, answer }, explain, { hint, kind: 'Comprensión lectora' });
-  setExam('pu-dos-textos', 'Evaluación · Lectura de dos textos', [
-    ['pu-dt-1', 'Una idea de un texto «encuentra explicación» en el otro cuando el otro da su causa o su mecanismo; repetir las mismas palabras no es explicar.',
-      Q('Que siete de las doce casas de la cuadra se alquilen por noches (texto Dos) encuentra explicación en el texto Uno, cuando este dice que:', ['hay que poner límites al alquiler por noches', 'a un propietario le rinde más alquilar por noches que por meses', 'barrios que antes nadie visitaba reciben hoy a extranjeros que pagan por su historia', 'por cada peso de un visitante, la economía local mueve casi dos'], 1,
-        'El Dos solo cuenta lo que ve: siete casas alquiladas por noches. El Uno da la causa: alquilar por noches le rinde más al propietario que alquilar por meses. La opción A repite las palabras «alquiler por noches», pero es una solución, no una explicación; C y D hablan de los beneficios del turismo.',
-        'No elijas la opción que repite las palabras del Dos. Busca en el Uno la que responde «¿por qué pasa eso?».')],
-    ['pu-dt-1', 'Una coincidencia debe estar en los dos textos.',
-      Q('Los dos textos coinciden en que:', ['el turismo debería prohibirse en los barrios residenciales', 'el turismo trae problemas que necesitan reglas', 'el arriendo se duplicó en todos los barrios de la ciudad', 'el turismo dejó más de un billón de pesos el año pasado'], 1,
-        'El Uno dice que los problemas se resuelven «con regulación»; el Dos critica que «nadie ponga reglas». Las cifras solo están en el Uno, y el arriendo duplicado es de un local del Dos.',
-        'Para cada opción, busca si aparece en el texto Uno y en el texto Dos.')],
-    ['pu-dt-1', 'Una diferencia de enfoque es lo que cada texto pone en primer plano.',
-      Q('Una diferencia entre los textos es que:', ['el Uno destaca los ingresos y el Dos la vida de los vecinos', 'el Uno está en contra del turismo y el Dos lo defiende sin reservas', 'el Uno habla solo de restaurantes y el Dos solo de murales', 'el Dos no menciona ningún beneficio del turismo para el barrio'], 0,
-        'El Uno habla de dinero, empleos y reglas; el Dos, de la cuadra que se vacía. Ninguno está en contra del turismo, y el Dos reconoce un beneficio: el empleo de su hija.',
-        'Pregúntate qué pone cada texto en primer plano. Y revisa si el Dos reconoce algo bueno del turismo.')],
-    ['pu-dt-1', 'También se compara cómo respalda cada texto lo que dice: cifras y estudios, o la experiencia de quien escribe.',
-      Q('Una diferencia en la manera de sostener lo que dicen es que:', ['el Uno se apoya en cifras y estudios, y el Dos en lo que su autora vive en la cuadra', 'el Uno cuenta su experiencia de vecina y el Dos presenta cifras de la cámara de comercio', 'los dos se apoyan sobre todo en la opinión de expertos en turismo', 'el Dos cita estudios sobre arriendos y el Uno cuenta la historia de una tienda'], 0,
-        'El Uno cita a la cámara de comercio y «los estudios disponibles», con cautela («no cuentan toda la historia»). El Dos habla en primera persona: «Vivo hace treinta años», la tienda de la esquina, su hija. La opción B intercambia los textos.',
-        'Busca las marcas: cifras y «según», o «yo», «mi hija», «vivo». Cuidado con la opción que cambia un texto por el otro.')],
-    ['pu-dt-1', '«Es interés del texto Dos más que del Uno» pide algo que el Dos trate a fondo y el Uno no.',
-      Q('Es interés del texto Dos más que del texto Uno:', ['el empleo que el turismo les da a los jóvenes de los barrios', 'los extranjeros que pagan por conocer la historia del barrio', 'que los vecinos de siempre puedan seguir viviendo en el barrio', 'los ingresos que el turismo le deja cada año a la ciudad entera'], 2,
-        'El Uno menciona los arriendos como un problema que se regula; el Dos gira entero alrededor de los vecinos que se van. El empleo, los extranjeros y los ingresos son temas del Uno.',
-        'Busca la opción que en el texto Uno solo aparece de paso y en el Dos ocupa todo el texto.')],
-    ['pu-dt-2', 'Para saber qué diría un autor, se usa su tesis como lente.',
-      Q('Ante el caso de la tienda de la esquina, la autora del texto Uno probablemente diría que:', ['hay que prohibir de una vez el alquiler por noches en toda la ciudad', 'el dueño del local tenía todo el derecho de duplicar el arriendo', 'la tienda cerró porque ya no tenía clientes en la cuadra', 'es un problema que se resuelve con límites al alquiler por noches'], 3,
-        'Su tesis es que los problemas «tienen nombre y se pueden resolver con regulación», y nombra los límites al alquiler por noches. No pediría prohibir, y el texto Dos dice que a la tienda no le faltaban clientes.',
-        'Relee el párrafo 3 del texto Uno: ¿qué soluciones propone?')],
-    ['pu-dt-2', 'La respuesta de un autor no puede contradecir lo que ya dijo en su texto.',
-      Q('La autora del texto Dos le respondería a la del Uno que:', ['el turismo no le deja ningún dinero a la ciudad ni a sus barrios', 'está de acuerdo con ella en todo, también en lo de las reglas', 'las cifras de ingresos no muestran lo que pierde un barrio sin vecinos', 'los extranjeros no deberían venir a visitar los murales del barrio nunca más'], 2,
-        'El Dos no niega los ingresos ni rechaza a los visitantes («Me gusta que vengan»), pero piensa en «la cuadra vacía de los lunes» cuando oye hablar de ingresos.',
-        'Recuerda el último párrafo del texto Dos: ¿en qué piensa la autora cuando le hablan de los ingresos?')],
-    ['pu-dt-2', 'Un tercero puede usar una idea de un texto contra el otro; sirve lo que el autor sostiene o concede, no lo que solo menciona para rechazarlo.',
-      Q('Un defensor de limitar el alquiler por noches tomaría del texto Uno, como argumento a favor de la autora del Dos, que:', ['parte del dinero se queda en plataformas y cadenas, y los empleos suelen ser temporales', 'por cada peso que gasta un visitante, la economía local mueve casi dos pesos, según los estudios', 'cerrar la puerta al turismo no resuelve nada: solo cambia un problema por otro', 'muchos de los recorridos turísticos los guían jóvenes que viven en el mismo barrio'], 0,
-        'La autora del Uno concede que «las cifras no cuentan toda la historia»: parte del dinero se va y los empleos son temporales. Eso sirve contra el entusiasmo por los ingresos. El efecto multiplicador, cerrar la puerta y los guías del barrio son argumentos a favor del turismo.',
-        'Busca en el texto Uno lo que su autora reconoce como limitación. Las demás opciones son argumentos que ella usa a favor del turismo.')],
-    ['pu-dt-2', 'Comparar el tono ayuda a ver la postura: quien concede algo al otro suele ser más conciliador.',
-      Q('Las frases «Mi hija… me dice que el turismo le dio empleo. Le creo» muestran que la autora del Dos:', ['reconoce un beneficio del turismo antes de mostrar su costo', 'cambia de opinión y termina defendiendo el turismo sin reservas', 'desconfía de lo que le cuenta su propia hija sobre el trabajo', 'piensa que su hija debería buscar otro empleo lejos del barrio'], 0,
-        '«Le creo» concede: el turismo da empleo. Enseguida viene el costo: la hija no puede vivir en el barrio que muestra. No cambia de postura ni desconfía de su hija.',
-        'Lee la oración que sigue a «Le creo»: ¿qué agrega la autora?')],
-  ]);
-});
-;
 //#archivo js/courses/preuda-l-referencia.js
 // Preuniversitario · Comprensión lectora · mundo 11 «Referencia y cohesión» con textos de verdad (spec
 // 2026-11-19-preuda-lectura-textos): un relato de dos guardianes de faro lleno de «este», «aquel», «esto último» y «lo cual»
@@ -1047,6 +858,332 @@ PI_MUNDOS.push((() => {
       'Tienen la misma x: $3 - (-4) = 7$ pisos.', 'Cuenta desde la y de A hasta la y de B, pasando por el cero.')],
     ['icf-ma-potencias-3', 'Moverse a la izquierda resta a la x; subir suma a la y.', opc('El punto $(2, -3)$ se mueve 4 unidades a la izquierda y 6 hacia arriba. Queda en:',
       ['$(6, 3)$', '$(-2, 3)$', '$(-2, -9)$', '$(8, -7)$'], 1, '$(2 - 4, -3 + 6) = (-2, 3)$. Ir a la izquierda resta a la x y subir suma a la y.', 'Cambia la x con el movimiento de lado y la y con el de alto.')],
+  ]);
+})());
+;
+//#archivo js/courses/preicfes-lc-bases.js
+// Preicfes · Lectura Crítica · mundo base «Leer por Partes» (spec 2026-11-30-preicfes-lc-bases): el primero de la ruta del
+// componente, para un estudiante de nivel muy bajo. Tema e idea principal, palabras que no se conocen, conectores básicos y un
+// texto largo leído párrafo a párrafo. Cada lección trabaja un texto original con ocho juegos de lectura distintos (siete en la
+// lección, uno en el gimnasio); la evaluación usa otro texto con preguntas A–D. Textos escritos para Zuka.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+
+  const HUERTA = {
+    id: 'icf-huerta', title: 'De bodega a huerta: la terraza que se volvió salón',
+    ficha: { autor: 'Redacción de educación', fuente: 'Periódico escolar', fecha: 'Abril de 2026' },
+    paras: [
+      'En un colegio público de Ibagué, la terraza del tercer piso era un lugar que nadie usaba. Allí se amontonaban pupitres rotos y tejas viejas, y los estudiantes la llamaban «la bodega». Hace dos años, un grupo de estudiantes de noveno le propuso al rector convertirla en una huerta. Hoy crecen allí cilantro, lechuga, tomate y fríjol, y la huerta se volvió una de las clases favoritas del colegio.',
+      'La idea nació de una pregunta en la clase de ciencias: ¿de dónde viene lo que comemos? Casi ninguno de los estudiantes había sembrado una semilla. La profesora Luz Marina Rojas les propuso averiguarlo con las manos. Primero midieron la terraza, después calcularon cuánta tierra cabía en cajones de madera reciclada y, por último, consiguieron semillas con las familias que tenían finca. Al principio, nadie sabía cuánta agua necesitaba una mata de tomate.',
+      'Lo que más sorprendió fue todo lo que se aprende en un cajón de tierra. Para saber cuánto regar, los estudiantes llevan una tabla con la lluvia de cada semana; para repartir el espacio, usan fracciones; para alejar las plagas sin veneno, investigan qué plantas las espantan. «Aquí las matemáticas sirven para algo que uno se come», dice Camilo, de décimo. Para muchos, es la primera vez que una tabla de datos tiene sentido.',
+      'La huerta también cambió la convivencia. Los grupos se turnan para regar durante las vacaciones, y los estudiantes más grandes les enseñan a los de sexto a trasplantar. Algunos que casi no hablaban en clase son ahora los que más saben de abonos. La profesora cuenta que en dos años no ha tenido que resolver una sola pelea en la terraza. Hasta algunos padres suben los sábados a ayudar con la cosecha.',
+      'No todo ha sido fácil. El primer año, una plaga de hormigas acabó con la lechuga, y en temporada de lluvias los cajones se inundaron. Pero cada problema terminó en una nueva lección. Por eso, el colegio piensa abrir otras dos huertas el próximo año: los estudiantes demostraron que un lugar abandonado puede convertirse en un salón de clase lleno de vida.',
+    ],
+  };
+
+  const PARAMO = {
+    id: 'icf-paramo', title: 'El páramo, una esponja en lo alto',
+    ficha: { autor: 'Equipo de una fundación ambiental', fuente: 'Boletín para colegios', fecha: 'Junio de 2026' },
+    paras: [
+      'Por encima de los tres mil metros, donde ya no crecen árboles, se extiende el páramo, un ecosistema frío y húmedo que solo existe en unas pocas montañas del mundo. Colombia tiene cerca de la mitad de todos los páramos del planeta. Quien sube por primera vez cree que llegó a un lugar vacío: niebla, viento y pastos bajos. Pero ese paisaje, en apariencia pobre, trabaja día y noche.',
+      'Su trabajo es guardar agua. El suelo del páramo es negro y esponjoso, lleno de restos de plantas que se descomponen muy despacio por el frío. En algunas partes forma turberas, es decir, capas de musgo y materia vegetal que pueden retener muchas veces su propio peso en agua. Como una esponja, el suelo se llena cuando llueve y suelta el agua poco a poco durante los meses secos.',
+      'Las plantas ayudan. El frailejón, la planta más conocida del páramo, tiene hojas cubiertas de pelos finos, como una cobija de lana, que lo protegen de las heladas de la noche. Además, sus hojas atrapan las gotas de la niebla y las dejan caer al suelo. Por eso se dice que el frailejón «ordeña» las nubes: saca agua del aire.',
+      'De ese trabajo silencioso dependen millones de personas. Buena parte del agua que llega a las casas de Bogotá, Medellín o Bucaramanga nace en un páramo. Los ríos no empiezan en un gran chorro, sino en miles de hilos de agua que brotan del suelo esponjoso. Si el páramo se seca, esos nacimientos desaparecen y el río llega más débil a la ciudad.',
+      'El problema es que el páramo es frágil. Un frailejón crece apenas un centímetro al año, de modo que uno de un metro puede tener cien años. Cuando se ara la tierra para sembrar papa o se deja entrar el ganado, el suelo se compacta, es decir, se aprieta y pierde los espacios donde guardaba el agua. Recuperarlo puede tomar siglos. Cuidar el páramo, en cambio, es casi gratis: basta con no destruirlo.',
+    ],
+  };
+
+  const CICLOVIA = {
+    id: 'icf-ciclovia', title: 'La calle que cambia de dueño los domingos',
+    ficha: { autor: 'Sección de ciudad', fuente: 'Revista de un periódico', fecha: 'Julio de 2026' },
+    paras: [
+      'Cada domingo, en muchas ciudades colombianas, algunas avenidas cambian de dueño. Desde temprano y hasta el mediodía o las dos de la tarde, según la ciudad, los carros no pueden pasar y las calles se llenan de bicicletas, patines y personas que trotan. Para muchas familias, es el mejor plan gratis de la semana. Esta costumbre, llamada ciclovía, empezó hace varias décadas como una idea pequeña; sin embargo, hoy la copian ciudades de todo el mundo.',
+      '¿Por qué tuvo tanto éxito? En primer lugar, porque es barata. No hay que construir nada: basta con poner conos y conseguir guardianes que orienten a la gente. Además, no exige tener una bicicleta costosa, pues cualquiera puede caminar o trotar. Por eso, en una misma cuadra se encuentran familias, deportistas y abuelos que salen a pasear. Tampoco hay que pagar una entrada ni inscribirse.',
+      'En segundo lugar, la ciclovía cambia la manera de ver la ciudad. Entre semana, una avenida es un lugar de afán, ruido y humo; en cambio, el domingo se vuelve un parque largo. Muchas personas descubren barrios por los que solo habían pasado en bus. Por ejemplo, hay quienes recorren veinte kilómetros y conocen tiendas, plazas y murales que nunca habían visto. Y los niños aprenden a montar en bicicleta sin el peligro de los carros.',
+      'Aunque casi todos la disfrutan, la ciclovía también tiene críticos. Algunos comerciantes dicen que venden menos porque sus clientes no pueden llegar en carro. Otros vecinos se quejan del ruido de los parlantes. Sin embargo, otros comerciantes cuentan que venden más, ya que miles de personas pasan frente a sus negocios a pie. Por eso, varias ciudades han tenido que ajustar los horarios y las rutas.',
+      'Primero fue un experimento; luego, una costumbre; finalmente, un orgullo. La ciclovía demuestra que una ciudad no siempre necesita grandes obras para mejorar la vida de su gente. Lo que empezó con unas pocas cuadras hoy suma muchos kilómetros de calles abiertas a la gente. A veces basta con cambiar, por unas horas, quién puede usar la calle.',
+    ],
+  };
+
+  const CAFE = {
+    id: 'icf-cafe', title: 'El largo viaje de una taza de café',
+    ficha: { autor: 'Sección de economía', fuente: 'Revista de divulgación', fecha: 'Mayo de 2026' },
+    paras: [
+      'Una taza de café se toma en cinco minutos, pero su viaje empieza muchos meses antes y a veces a miles de kilómetros. Antes de llegar a una cafetería de Bogotá o de Tokio, cada grano pasa por las manos de decenas de personas. Seguir ese recorrido ayuda a entender por qué el café es mucho más que una bebida.',
+      'Todo empieza en una ladera. En muchas fincas cafeteras de Colombia, los cafetos crecen en montañas tan empinadas que no entra ninguna máquina. Por eso la cosecha se hace a mano: los recolectores recorren cada árbol y escogen solo los frutos rojos, que están maduros. Tienen que volver al mismo árbol varias veces, porque los frutos no maduran todos al tiempo.',
+      'El mismo día de la cosecha comienza el beneficio, que es el proceso para sacar el grano del fruto. Primero, una máquina despulpadora le quita la cáscara roja. Luego, los granos se dejan fermentar en tanques durante unas horas, para que se suelte la baba que los cubre. Después se lavan con agua limpia y, finalmente, se secan al sol hasta que pierden casi toda su humedad.',
+      'El grano seco, todavía con una delgada cascarilla, se llama café pergamino. Así lo venden muchas familias a una cooperativa o a un comprador del pueblo. De ahí pasa a una trilladora, donde le quitan la cascarilla y lo clasifican por tamaño. El resultado es el café verde, que viaja en sacos o en contenedores hasta los puertos y desde allí a otros países.',
+      'Lo que convierte ese grano verde en el café que conocemos es la tostión. En hornos especiales, el grano se calienta a más de doscientos grados y cambia por completo: se oscurece, se agranda y suelta los aceites que dan el aroma. Un mismo grano puede saber muy distinto según cuánto tiempo se tueste, y por eso los tostadores cuidan cada minuto.',
+      'Sin embargo, el dinero no se reparte igual a lo largo del viaje. Quien siembra, cuida y cosecha recibe una parte pequeña de lo que se paga por una taza en una cafetería. La mayor parte se queda en las etapas finales: la tostión, la marca, el transporte y el local donde se sirve. Algunas familias han empezado a tostar y vender su propio café para quedarse con una parte mayor.',
+      'La próxima vez que alguien tome un tinto, vale la pena recordar ese recorrido: la ladera, la mano que escogió el fruto rojo, el tanque, el sol, el puerto y el horno. Detrás de cinco minutos hay meses de trabajo. Saberlo no cambia el sabor, pero sí la manera de mirar la taza.',
+    ],
+  };
+
+  // --------------------------------------------------------------------------------------- 1 · tema e idea principal
+  const l1 = leccion('icf-lc-bases-1', 'Tema e idea principal', guion(
+    ['El tema', 'El **tema** es de qué habla el texto, en pocas palabras: «una huerta en un colegio». El título y la fuente suelen anunciarlo antes de leer.'],
+    ['La idea principal', 'La **idea principal** es lo que el texto dice de su tema: «una terraza abandonada se volvió una huerta que enseña». Responde a «¿y qué pasa con eso?».'],
+    ['Dónde se esconde', 'A veces está escrita en una oración, casi siempre al principio o al final. Otras veces hay que armarla juntando lo que dicen todos los párrafos.'],
+    ['Ni detalle ni exageración', 'Una buena idea principal vale para todo el texto: no se queda en un ejemplo ni promete más de lo que el texto dice.']), [
+    x('antes-de-leer', 'El texto está tapado. Con el título y la ficha, completa la apuesta. Sobran fichas.', { doc: HUERTA, frase: 'Va a hablar de [0]. Seguramente cuenta [1].', rot: ['¿de qué tema?', '¿qué va a contar?'],
+      ...F(['una huerta en un colegio', 0, 'El título nombra una huerta y la fuente es un periódico escolar.'], ['cómo un lugar sin uso se volvió útil', 1, '«De bodega a huerta» anuncia un cambio: de qué era a qué es.'],
+        ['la vida de los campesinos', null, 'Nada en el título habla del campo: habla de una terraza.'], ['recetas con verduras', null, 'El título no promete enseñar a cocinar.']),
+      luz: [[1, 'convertirla en una huerta'], [5, 'un lugar abandonado puede convertirse en un salón de clase']], bien: 'Título y ficha anuncian el tema y el cambio.' },
+      'El título habla de una huerta que salió de una bodega y lo publica un periódico escolar: el tema es la huerta del colegio y lo que cuenta es el cambio de la terraza.',
+      'Lee por separado el título, que dice el tema, y la fuente, que dice dónde pasa. Las fichas que no nombran nada del título sobran.'),
+    x('arma-titulo', 'Arma otro título que diga la **idea principal** del texto. Sobran fichas.', { doc: HUERTA, rot: ['¿qué?', '¿qué pasó?', '¿con qué resultado?'],
+      fichas: ['Una terraza olvidada', 'se volvió huerta', 'y ahora enseña y une', 'Las hormigas del colegio', 'acabaron con la lechuga', 'y el rector compró semillas'], va: [0, 1, 2, null, null, null],
+      mira: ['Es de lo que hablan todos los párrafos: el lugar que cambió.', 'Es lo que le pasó a la terraza.', 'Recoge lo que se aprende y la convivencia.', 'Las hormigas solo aparecen en el último párrafo.', 'Es un problema del primer año, no la idea de todo el texto.', 'El texto no dice que el rector comprara nada.'],
+      luz: [[1, 'convertirla en una huerta'], [2, 'averiguarlo con las manos']], bien: 'Un buen título es la idea principal en pocas palabras.' },
+      'La idea principal es que una terraza olvidada se volvió una huerta que enseña y une. Las hormigas y la lechuga son un detalle de un solo párrafo.',
+      'Antes de escoger, pregúntate qué dicen juntos todos los párrafos. Una ficha que solo sale en un párrafo es un detalle.'),
+    x('subraya-tesis', 'Subraya la oración del párrafo 5 que dice la **idea principal de todo el texto**.', { doc: HUERTA, nums: [5], n: 1, va: ['5.3'],
+      mira: { '5.0': 'Anuncia que hubo problemas; todavía no dice la idea de todo el texto.', '5.1': 'Cuenta dos problemas: es un detalle.', '5.2': 'Dice qué pasó con los problemas, pero no qué demuestra la huerta.' },
+      bien: 'La última oración recoge todo: un lugar abandonado se volvió un salón de clase.' },
+      'La última oración junta todo el texto: el lugar abandonado, la huerta y lo que se aprende allí. Las otras hablan solo de los problemas.',
+      'Busca la oración que valga para el primer párrafo y también para el último. Las que cuentan un solo hecho son detalles.'),
+    x('talla-idea', 'Tres resúmenes del párrafo 3: pon cada uno en su talla.', { doc: HUERTA, p: 3, rot: ['se queda en un detalle', 'justa', 'dice de más'],
+      ...F(['Camilo cree que las matemáticas sirven.', 0, 'Es cierto, pero es solo lo que dice un estudiante.'], ['En la huerta se aprenden ciencias y matemáticas.', 1, 'Compárala con la primera oración del párrafo.'], ['La huerta reemplaza todas las clases.', 2, '¿El párrafo dice «todas» o habla de algunas cosas que se aprenden?']),
+      luz: [[3, 'todo lo que se aprende en un cajón de tierra']], bien: 'La idea justa cubre todo el párrafo y no promete de más.' },
+      'El párrafo dice cuánto se aprende en la huerta: lluvia, fracciones y plagas. La frase de Camilo es un ejemplo y «todas las clases» exagera.',
+      'Una idea justa vale para todo el párrafo. Desconfía de las palabras que lo abarcan todo, como «todas» o «siempre».'),
+    x('pilares', 'El techo es la idea principal. Lleva abajo lo que la sostiene y al patio lo que solo adorna.', { doc: HUERTA, idea: 'Una terraza olvidada se volvió un lugar donde se aprende',
+      ...F(['Con una tabla de lluvia aprenden a regar.', 0, '¿Muestra algo que se aprende en la huerta?'], ['Los grandes enseñan a los de sexto a trasplantar.', 0, '¿Muestra algo que se aprende allí?'], ['Cada problema terminó en una nueva lección.', 0, '¿Muestra que hasta los problemas enseñaron?'],
+        ['La terraza queda en el tercer piso.', 1, 'Si quedara en el segundo, ¿cambiaría la idea?'], ['Las tejas eran viejas.', 1, 'Si las tejas fueran nuevas, ¿cambiaría la idea?']),
+      bien: 'Tres hechos sostienen la idea; el piso y las tejas son adornos.' },
+      'Regar con una tabla, enseñar a trasplantar y aprender de los problemas muestran que allí se aprende. El piso de la terraza y las tejas no cambian la idea.',
+      'Quita cada oración y mira si la idea principal queda igual de firme. Si no cambia nada, solo adorna.'),
+    x('todo-o-parte', 'Todas suenan bien. ¿Cuáles **dice el texto** y cuáles no?', { doc: HUERTA, rot: ['lo dice el texto', 'solo suena cierto'],
+      fichas: ['La idea nació en la clase de ciencias.', 'Comer lo de la huerta mejora las notas.', 'Una plaga acabó con la lechuga.', 'Todos los colegios deberían tener una huerta.', 'Los de sexto aprenden a trasplantar.'], va: [0, 1, 0, 1, 0],
+      mira: ['Busca dónde nació la idea, en el párrafo 2.', '¿Algún párrafo habla de notas?', 'Busca qué pasó el primer año.', 'El texto habla de un colegio: ¿pide algo para todos?', 'Busca quién les enseña a los de sexto.'],
+      luz: [[2, 'en la clase de ciencias'], [4, 'enseñan a los de sexto a trasplantar'], [5, 'acabó con la lechuga']], bien: 'Sonar bien no es estar en el texto.' },
+      'La clase de ciencias, la plaga y los de sexto están escritos. Las notas y la huerta en todos los colegios pueden sonar bien, pero el texto no las dice.',
+      'Antes de aceptar cada frase, señala en el texto la oración que la dice. Si solo la apoya lo que tú piensas, no está.'),
+    x('tacha-resumen', 'Este resumen salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: HUERTA,
+      lineas: ['Una terraza abandonada se volvió huerta.', 'Allí había tejas viejas.', 'En la huerta se aprenden ciencias y matemáticas.', 'Mejoró la convivencia entre los grupos.', 'Camilo está en décimo.', 'Los problemas también enseñaron y vendrán más huertas.'],
+      ...S([1, 4], { 0: 'Es el cambio de todo el texto.', 2: 'Es lo que se aprende.', 3: 'Es el otro resultado.', 5: 'Es el cierre del texto.' }), bien: 'Cambio, aprendizaje, convivencia y cierre.' },
+      'Las tejas y el curso de Camilo son detalles: sin ellos el resumen se entiende igual.',
+      'Quita cada oración y pregúntate si todavía se entiende qué pasó y qué se logró. Lo que sobra es un detalle.'),
+    x('donde-mirar', 'De cada párrafo solo ves el comienzo. Lleva cada pregunta al párrafo donde la buscarías.', { doc: HUERTA,
+      ...F(['¿Para qué llevan una tabla de lluvia?', 2, 'Busca el comienzo que habla de lo que se aprende.'], ['¿Cómo cambiaron las peleas?', 3, 'Busca el comienzo que habla de la convivencia.'], ['¿Qué dañó la lechuga?', 4, 'Busca el comienzo que anuncia problemas.']),
+      luz: [[3, 'una tabla con la lluvia de cada semana'], [4, 'una sola pelea'], [5, 'una plaga de hormigas']], bien: 'El comienzo de un párrafo anuncia lo que trae.' },
+      'El párrafo 3 empieza con lo que se aprende, el 4 con la convivencia y el 5 con los problemas.',
+      'Subraya la palabra clave de cada pregunta y busca qué comienzo de párrafo la promete.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------ 2 · palabras que no conozco
+  const l2 = leccion('icf-lc-bases-2', 'Palabras que no conozco', guion(
+    ['No te detengas', 'Una palabra desconocida no es una pared. Se sigue leyendo: casi siempre la oración o la siguiente la explican.'],
+    ['Las pistas', 'Hay pistas que definen («es decir», una coma), que comparan («como una esponja»), que dan un ejemplo o que oponen («en apariencia pobre, pero…»).'],
+    ['Palabras que apuntan', '«Él», «esos», «la» o «uno» apuntan a algo dicho antes: se busca hacia atrás lo que concuerda.'],
+    ['Probar el significado', 'Para elegir un significado se pone en el lugar de la palabra y se lee la oración completa: se queda el que no cambia el sentido.']), [
+    x('subraya-rasgo', 'No sabes qué es una **turbera**. Subraya la oración del párrafo 2 que lo explica.', { doc: PARAMO, nums: [2], n: 1, va: ['2.2'],
+      mira: { '2.0': 'Dice cuál es el trabajo del páramo; no nombra la turbera.', '2.1': 'Describe el suelo, pero aún no dice qué es una turbera.', '2.3': 'Compara el suelo con una esponja; la palabra ya se explicó antes.' },
+      bien: '«Es decir» anuncia la explicación de la palabra.', falta: 'Busca la oración donde aparece la palabra.' },
+      'La tercera oración dice «turberas, es decir, capas de musgo y materia vegetal»: la explicación viene justo después de la palabra.',
+      'Busca la oración donde aparece la palabra y mira qué viene justo después de ella.'),
+    x('cambia-palabra', 'Pon en cada hueco lo que dice lo mismo que la palabra tachada. Sobran dos.', { doc: PARAMO,
+      frases: [[2, 'que pueden ', 'retener', ' muchas veces su propio peso en agua'], [3, 'que lo protegen de las ', 'heladas', ' de la noche'], [4, 'Si el páramo se seca, esos ', 'nacimientos', ' desaparecen']],
+      ...F(['guardar', 0, '¿Qué hace la turbera con el agua: la suelta de una vez o la conserva?'], ['los fríos muy fuertes', 1, '¿De qué protege una cobija de lana en la noche?'], ['lugares donde brota el agua', 2, 'Lee la oración anterior: ¿qué brota del suelo esponjoso?'],
+        ['soltar', null, 'Eso es lo contrario: el suelo suelta el agua en los meses secos.'], ['los partos', null, 'Es otro sentido de la palabra: aquí se habla de ríos, no de bebés.']), bien: 'El texto explica cada palabra a su alrededor.' },
+      'Retener es guardar, las heladas son los fríos de la noche y los nacimientos son los lugares donde brotan los ríos. «Partos» es otro sentido de la palabra que no va en esta oración.',
+      'Pon cada ficha en lugar de la palabra tachada y lee la oración completa. La buena no cambia el sentido.'),
+    x('pista-tipo', 'Cada palabra difícil trae una pista distinta. Ata cada tipo de pista a la oración que la tiene.', { doc: PARAMO,
+      lineas: ['Forma turberas, es decir, capas de musgo.', 'Hojas con pelos finos, como una cobija de lana.', 'Ese paisaje, en apariencia pobre, trabaja día y noche.', 'Es frágil. Un frailejón crece apenas un centímetro al año.'],
+      ...T(['la explica con «es decir»', 0, 'Busca la oración con «es decir».'], ['la compara con algo de otra clase', 1, 'Busca «como» seguido de algo que no es del páramo.'], ['la aclara con un contraste', 2, 'Busca algo que parece una cosa y es otra.'], ['la muestra con un ejemplo', 3, 'Busca un caso concreto con números.']),
+      bien: 'Definición, comparación, contraste y ejemplo.' },
+      '«Es decir» define, «como una cobija» compara, «en apariencia pobre» contrasta con lo que trabaja y el centímetro al año es un ejemplo de lo frágil.',
+      'Mira la palabra que viene antes de la pista: «es decir» define, «como» compara y un caso con números es un ejemplo.'),
+    x('signo-oficio', 'Los signos también explican palabras. Ata cada oficio al signo que lo hace.', { doc: PARAMO, texto: 'El páramo es un ecosistema |(|frío y húmedo) que guarda agua|.| Se dice que el frailejón «ordeña» las nubes|:| saca agua del aire.',
+      ...T(['abre una aclaración', 0, 'Busca el signo que encierra cómo es el ecosistema.'], ['anuncia qué quiere decir lo anterior', 2, 'Busca el signo que va antes de «saca agua del aire».']), bien: 'El paréntesis aclara y los dos puntos explican.' },
+      'El paréntesis encierra cómo es el ecosistema y los dos puntos anuncian qué quiere decir que el frailejón «ordeña» las nubes.',
+      'Mira qué queda dentro de cada signo o justo después de él: si explica lo anterior, ese es su oficio.'),
+    x('tira-referente', 'Ata cada palabra a aquello a lo que apunta.', { doc: PARAMO, texto: '|El frailejón| tiene |hojas| cubiertas de pelos finos. Estas atrapan las gotas de |la niebla|, y así él lleva agua hasta |el suelo|.',
+      ...T(['«Estas», en «Estas atrapan las gotas»', 1, 'Femenino y plural: ¿qué tiene pelos y atrapa gotas?'], ['«él», en «él lleva agua»', 0, 'Masculino y singular: ¿quién lleva el agua hasta el suelo?']), bien: 'Las hojas atrapan las gotas y el frailejón lleva el agua.' },
+      '«Estas» es femenino y plural: las hojas, que atrapan las gotas. «Él» es masculino y singular y lleva el agua hasta el suelo: el frailejón.',
+      'Busca hacia atrás lo que concuerde en género y número, y pruébalo en la oración.'),
+    x('ajusta-alcance', 'Mueve cada perilla hasta que la oración diga lo mismo que el texto.', { doc: PARAMO,
+      filas: [{ antes: 'Una turbera es', topes: ['un río que corre bajo tierra', 'una capa de musgo que guarda agua', 'una planta con hojas peludas'], va: 1 },
+        { antes: 'Que el suelo se compacte quiere decir que', topes: ['se vuelve más fértil', 'se llena de agua', 'se aprieta y guarda menos agua'], va: 2 },
+        { antes: 'Que el frailejón «ordeñe» las nubes quiere decir que', topes: ['saca agua de la niebla', 'da leche', 'hace llover'], va: 0 }],
+      mira: ['Relee la oración de «es decir» del párrafo 2.', 'Relee la explicación que sigue a «compacta» en el párrafo 5.', 'Relee lo que viene después de los dos puntos en el párrafo 3.'],
+      luz: [[2, 'capas de musgo y materia vegetal'], [3, 'saca agua del aire'], [5, 'se aprieta y pierde los espacios']], bien: 'Cada palabra significa lo que el texto explica.' },
+      'Una turbera es una capa de musgo que guarda agua, compactarse es apretarse y perder espacio, y «ordeñar» las nubes es sacar agua de la niebla.',
+      'No uses lo que la palabra significa en otra parte: busca la explicación que el mismo texto da cerca de ella.'),
+    x('comprueba-apuesta', 'Alguien entendió que «frágil» quiere decir que el suelo del páramo se daña, pero se recupera en pocos años. Subraya la oración del párrafo 5 que lo **desmiente**.', { doc: PARAMO, nums: [5], apuesta: 'El suelo se daña, pero se recupera en pocos años.',
+      ...S(['5.3'], { '5.0': 'Solo dice que es frágil; no dice cuánto tarda en arreglarse.', '5.1': 'Habla del frailejón, no de cuánto tarda el suelo en recuperarse.', '5.2': 'Cuenta cómo se daña el suelo, no cuánto tarda en volver.', '5.4': 'Habla de cuidar, no de recuperar.' }),
+      bien: '«Puede tomar siglos» desmiente que se arregle rápido.' },
+      '«Recuperarlo puede tomar siglos» muestra que frágil quiere decir que se daña fácil y tarda muchísimo en recuperarse.',
+      'Lee lo que dice el párrafo justo después de contar cómo se daña el suelo.'),
+    x('dice-deduce', 'Lleva cada afirmación a su escalón: ¿el texto la dice, se deduce o no hay de dónde sacarla?', { doc: PARAMO, nums: [3, 4], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
+      ...F(['Las hojas del frailejón atrapan gotas de niebla.', 0, 'Busca qué hacen sus hojas con la niebla.'], ['Sin frailejones llegaría menos agua al suelo.', 1, 'No está con esas palabras: ¿qué pasa si nadie atrapa la niebla?'], ['El frailejón es la planta más alta del páramo.', 2, '¿Algún párrafo habla de su altura comparada con otras?'], ['Parte del agua de Bogotá nace en un páramo.', 0, 'Busca las ciudades del párrafo 4.']),
+      luz: [[3, 'atrapan las gotas de la niebla'], [4, 'nace en un páramo']], bien: 'Escrito, pensado con lo escrito o inventado.' },
+      'Las gotas de niebla y el agua de Bogotá están escritas; que llegue menos agua sin frailejones sale de juntar ideas; su altura no aparece.',
+      'Busca primero si está escrita. Si no, pregunta qué oraciones tendrías que juntar para llegar a ella.'),
+  ]);
+
+  // ----------------------------------------------------------------------------------------- 3 · conectores básicos
+  const l3 = leccion('icf-lc-bases-3', 'Conectores básicos', guion(
+    ['Las bisagras', 'Los **conectores** unen dos ideas y dicen cómo se relacionan. «Y», «además» y «también» suman; «pero», «sin embargo» y «en cambio» oponen.'],
+    ['Causa y consecuencia', '«Porque», «pues» y «ya que» dan la causa; «por eso», «así que» y «por lo tanto» sacan la consecuencia.'],
+    ['Ejemplo y orden', '«Por ejemplo» trae un caso. «Primero», «luego» y «finalmente» ordenan en el tiempo, y «en primer lugar» ordena las razones.'],
+    ['Conceder', '«Aunque» reconoce algo para después decir lo contrario: lo importante viene en la otra parte de la oración.']), [
+    x('genero-o-cita', 'Lleva cada conector del texto a lo que hace. Algunos van en el mismo lugar.', { doc: CICLOVIA, rot: ['suma una idea', 'opone una idea', 'da una causa', 'saca una consecuencia'],
+      ...F(['además', 0, '¿Agrega otra razón a la que ya se dio?'], ['sin embargo', 1, '¿Lo que sigue va en contra de lo anterior?'], ['porque', 2, '¿Responde a «por qué»?'], ['por eso', 3, '¿Lo que sigue es el resultado de lo anterior?'], ['en cambio', 1, '¿Compara dos cosas distintas?'], ['ya que', 2, '¿Explica la razón de algo?']),
+      luz: [[2, 'Además'], [2, 'Por eso'], [3, 'en cambio'], [4, 'ya que']], bien: 'Sumar, oponer, explicar y concluir.' },
+      '«Además» suma; «sin embargo» y «en cambio» oponen; «porque» y «ya que» dan la causa, y «por eso» saca la consecuencia.',
+      'Tapa el conector y di con tus palabras qué pasa entre las dos ideas: ¿se suma, choca, se explica o resulta?'),
+    x('bisagras', 'Pon en cada hueco el conector que une las dos ideas. Sobran dos.', { doc: CICLOVIA,
+      pares: [['La ciclovía empezó como una idea pequeña;', 'hoy la copian ciudades de todo el mundo.'], ['Algunos comerciantes venden menos', 'sus clientes no pueden llegar en carro.'], ['No hay que construir nada.', 'la ciudad casi no gasta dinero en ella.']],
+      ...F(['sin embargo,', 0, 'Opone: ¿dónde lo segundo sorprende frente a lo primero?'], ['porque', 1, 'Da la causa: ¿dónde lo segundo explica por qué pasa lo primero?'], ['Por eso,', 2, 'Concluye: ¿dónde lo segundo es el resultado de lo primero?'], ['Por ejemplo,', null, 'Traería un caso: ninguna segunda idea es un caso de la primera.'], ['Primero,', null, 'Ordenaría pasos en el tiempo: ninguna pareja cuenta pasos.']),
+      bien: 'Oponer, explicar y concluir.' },
+      'De algo pequeño a algo mundial hay un contraste; no llegar en carro explica por qué venden menos, y no construir nada trae como resultado que se gaste poco.',
+      'Antes de mirar las fichas, di qué hace la segunda idea frente a la primera: ¿choca, explica o resulta?'),
+    x('pinta-tipos', 'Pinta cada oración según lo que marca su conector.', { doc: CICLOVIA, plumas: ['causa', 'consecuencia', 'contraste'],
+      ...P(['Venden menos porque sus clientes no llegan en carro.', 0, '¿«Porque» dice por qué pasa algo o qué resulta?'], ['Por eso, en una cuadra hay familias y abuelos.', 1, '¿«Por eso» da la razón o el resultado?'],
+        ['Entre semana hay afán; en cambio, el domingo es un parque.', 2, '¿Se comparan dos cosas distintas?'], ['Venden más, ya que miles pasan a pie.', 0, '¿«Ya que» explica la razón o el resultado?'], ['Los domingos se camina sin afán, pero entre semana todo es prisa.', 2, '¿«Pero» une ideas que van juntas o que chocan?']),
+      bien: 'Porque y ya que, causa; por eso, consecuencia; en cambio y pero, contraste.' },
+      '«Porque» y «ya que» dan la causa, «por eso» trae el resultado, y «en cambio» y «pero» marcan un contraste.',
+      'Busca el conector de cada oración y pregúntate si responde «¿por qué?», «¿y entonces?» o si une dos cosas que chocan.'),
+    x('linea-vida', 'Lleva cada momento de la ciclovía a su lugar en el tiempo.', { doc: CICLOVIA, rot: ['al principio', 'luego', 'al final y hoy'],
+      ...F(['Era un experimento.', 0, 'Busca qué fue «primero».'], ['Empezó como una idea pequeña.', 0, 'Busca cómo empezó hace varias décadas.'], ['Se volvió una costumbre.', 1, 'Busca qué fue «luego».'], ['Es un orgullo que copian otras ciudades.', 2, 'Busca qué fue «finalmente» y qué pasa «hoy».']),
+      luz: [[1, 'empezó hace varias décadas como una idea pequeña'], [5, 'Primero fue un experimento; luego, una costumbre; finalmente, un orgullo']], bien: 'Primero, luego, finalmente: el orden en el tiempo.' },
+      'Primero fue un experimento, una idea pequeña; luego, una costumbre, y finalmente un orgullo que hoy copian ciudades de todo el mundo.',
+      'Busca las palabras que ordenan en el tiempo: «primero», «luego», «finalmente» y «hoy».'),
+    x('ordena-texto', 'Se desordenaron los comienzos de los párrafos. El primero está en su puesto: ordena los demás.', { doc: CICLOVIA, fija: 1, ini: [0, 3, 1, 4, 2],
+      tiras: ['Cada domingo, en muchas ciudades colombianas, algunas avenidas cambian de dueño.', '¿Por qué tuvo tanto éxito? En primer lugar, porque es barata.', 'En segundo lugar, la ciclovía cambia la manera de ver la ciudad.', 'Aunque casi todos la disfrutan, la ciclovía también tiene críticos.', 'Primero fue un experimento; luego, una costumbre; finalmente, un orgullo.'],
+      mira: ['', '«En primer lugar» abre la lista de razones.', '«En segundo lugar» va después del primero.', 'Las críticas llegan después de las razones del éxito.', 'Este comienzo resume toda la historia: va al final.'], bien: 'Presentación, dos razones, críticas y cierre.' },
+      'Primero se presenta la ciclovía, luego vienen la primera y la segunda razón, después las críticas y al final el resumen.',
+      'Guíate por los conectores de orden: «en primer lugar», «en segundo lugar», «aunque» y «finalmente».'),
+    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración del párrafo 4 que la desmiente.', { doc: CICLOVIA, nums: [4], pregunta: 'Queda en pie', queda: 'La ciclovía tiene críticos, pero también comerciantes que ganan con ella.',
+      ...T(['Nadie critica la ciclovía.', 0, 'Busca la oración que empieza con «Aunque».'], ['Todos los comerciantes venden menos.', 3, 'Busca lo que cuentan «otros comerciantes».'], ['Los vecinos solo se quejan de los carros.', 2, 'Busca de qué se quejan otros vecinos.']),
+      bien: '«Aunque» y «sin embargo» muestran las dos caras.' },
+      '«Aunque» reconoce que hay críticos; «sin embargo, otros comerciantes cuentan que venden más» muestra que no todos pierden, y los vecinos se quejan del ruido.',
+      'Saca la palabra clave de cada opción y busca qué dice el párrafo justo sobre ella. Fíjate en lo que viene después de «aunque» y de «sin embargo».'),
+    x('mapa-margen', 'Lleva al margen qué hace cada párrafo. Sobra una nota.', { doc: CICLOVIA,
+      ...F(['presenta la costumbre', 0, 'Busca qué pasa «cada domingo».'], ['da la primera razón del éxito', 1, 'Busca «En primer lugar».'], ['da la segunda razón', 2, 'Busca «En segundo lugar».'], ['muestra las críticas y una respuesta', 3, 'Busca «Aunque» y «Sin embargo».'], ['cierra con lo que demuestra', 4, 'Busca «finalmente».'], ['cuenta cómo nació en otro país', null, 'El texto no dice dónde nació.']),
+      luz: [[2, 'En primer lugar'], [3, 'En segundo lugar'], [4, 'Aunque'], [5, 'demuestra']], bien: 'Los conectores dicen qué hace cada párrafo.' },
+      'Los conectores del comienzo de cada párrafo («en primer lugar», «en segundo lugar», «aunque», «finalmente») anuncian lo que hace cada uno.',
+      'Lee el conector con que empieza cada párrafo: casi siempre anuncia lo que ese párrafo hace.'),
+    x('sella-parrafo', '«Según el texto, la ciclovía tuvo éxito por todo esto, **EXCEPTO**:» Ata cada opción al párrafo que la dice.', { doc: CICLOVIA,
+      ...T(['Es barata', 1, 'Busca «En primer lugar».'], ['No exige una bicicleta costosa', 1, 'Busca «Además».'], ['Cambia la manera de ver la ciudad', 2, 'Busca «En segundo lugar».'], ['Da premios a quien más pedalea', 5, '¿Algún párrafo habla de premios?']),
+      luz: [[2, 'porque es barata'], [2, 'no exige tener una bicicleta costosa'], [3, 'cambia la manera de ver la ciudad']], bien: 'La opción sin párrafo es la respuesta.' },
+      'Que es barata y que no exige bicicleta están en el párrafo 2, y la nueva mirada a la ciudad en el 3. Los premios no aparecen: es la respuesta.',
+      'Los conectores «en primer lugar» y «en segundo lugar» marcan las razones del éxito: busca allí cada opción.'),
+  ]);
+
+  // ------------------------------------------------------------------------------ 4 · un texto largo, párrafo a párrafo
+  const l4 = leccion('icf-lc-bases-4', 'Un texto largo, párrafo a párrafo', guion(
+    ['Primero la pregunta', 'Ante un texto largo, se lee primero qué pide la pregunta: dónde buscar, de qué y qué opción se pide.'],
+    ['Un párrafo a la vez', 'Se lee un párrafo, se para y se le pone una etiqueta corta: qué hace o de qué habla. Así se arma un mapa del texto.'],
+    ['Resumir cada parte', 'Cada etiqueta es una idea pequeña. Juntas, en orden, son el resumen del texto entero.'],
+    ['El mapa sirve', 'Con el mapa no hay que releer todo: se va directo al párrafo donde está la respuesta, también en las preguntas EXCEPTO.']), [
+    x('lee-la-orden', 'Antes de las opciones está la orden. Subraya las tres partes que dicen **dónde** buscar, **de qué** y **cuál** opción se pide.', { doc: CAFE, n: 3,
+      orden: 'De acuerdo con |el texto|, en |el párrafo 3| se describen |los pasos del beneficio|. |Todos| se mencionan, |EXCEPTO|:', va: [3, 5, 9],
+      mira: { 1: 'Vale para cualquier pregunta: no dice dónde buscar.', 7: 'Es parte de la frase, pero no dice qué opción se pide.' }, bien: 'Dónde, de qué y cuál: el párrafo 3, el beneficio y la que no está.' },
+      'La orden dice dónde (el párrafo 3), de qué (los pasos del beneficio) y cuál opción se pide (la que NO se menciona).',
+      'Busca un lugar del texto, un tema y una palabra en mayúsculas: esas tres partes guían la búsqueda.'),
+    x('donde-mirar', 'De cada párrafo solo ves el comienzo. Lleva cada pregunta al párrafo donde la buscarías.', { doc: CAFE,
+      ...F(['¿Por qué la cosecha se hace a mano?', 1, 'Busca el comienzo que habla de una ladera.'], ['¿Dónde le quitan la cascarilla?', 3, 'Busca el comienzo con el grano seco.'], ['¿Qué pasa en los hornos?', 4, 'Busca el comienzo que nombra la tostión.'], ['¿Quién recibe la parte más pequeña?', 5, 'Busca el comienzo que habla de cómo se reparte.']),
+      luz: [[2, 'no entra ninguna máquina'], [4, 'una trilladora'], [5, 'más de doscientos grados'], [6, 'una parte pequeña']], bien: 'Cada pregunta tiene su párrafo.' },
+      'La ladera está en el 2, la trilladora en el 4, los hornos en el 5 y el reparto del dinero en el 6.',
+      'Subraya la palabra clave de cada pregunta y busca qué comienzo de párrafo la promete.'),
+    x('mapa-margen', 'Arma el mapa: lleva al margen qué hace cada párrafo. Sobra una nota.', { doc: CAFE,
+      ...F(['presenta el viaje del café', 0, 'Busca el párrafo de los cinco minutos.'], ['cuenta la cosecha', 1, 'Busca la ladera y los frutos rojos.'], ['explica el beneficio', 2, 'Busca la despulpadora y los tanques.'], ['cuenta la trilla y el viaje', 3, 'Busca el pergamino y los puertos.'],
+        ['explica la tostión', 4, 'Busca los hornos.'], ['muestra cómo se reparte el dinero', 5, 'Busca la parte pequeña.'], ['cierra invitando a mirar distinto la taza', 6, 'Busca «La próxima vez».'], ['da una receta para preparar tinto', null, 'El texto no enseña a preparar café.']),
+      luz: [[1, 'Seguir ese recorrido'], [3, 'el beneficio'], [5, 'la tostión'], [6, 'no se reparte igual'], [7, 'La próxima vez']], bien: 'Siete párrafos, siete etiquetas.' },
+      'El texto sigue el viaje en orden: presentación, cosecha, beneficio, trilla, tostión, reparto del dinero y cierre.',
+      'Lee cada párrafo y ponle una etiqueta corta antes de pasar al siguiente: ¿qué paso del viaje cuenta?'),
+    x('pasos-del-proceso', 'Ordena los pasos del beneficio. El primero está en su puesto.', { doc: CAFE, que: 'el proceso', de: 'El beneficio del café', fija: 1, ini: [0, 2, 3, 1],
+      tiras: ['Una despulpadora quita la cáscara roja.', 'Los granos fermentan en tanques.', 'Se lavan con agua limpia.', 'Se secan al sol.'],
+      mira: ['', 'Va «luego» de despulpar.', 'Va «después» de fermentar.', 'Es lo que se hace «finalmente».'], bien: 'Despulpar, fermentar, lavar y secar.' },
+      'El párrafo 3 lo ordena con «primero», «luego», «después» y «finalmente»: despulpar, fermentar, lavar y secar.',
+      'Busca en el párrafo 3 las palabras que ordenan: «primero», «luego», «después» y «finalmente».'),
+    x('talla-idea', 'Tres resúmenes del párrafo 6: pon cada uno en su talla.', { doc: CAFE, p: 6, rot: ['se queda en un detalle', 'justa', 'dice de más'],
+      ...F(['Algunas familias tuestan su propio café.', 0, 'Es cierto, pero es la última oración, no lo que dice todo el párrafo.'], ['Quien cultiva recibe poco; la mayor parte queda al final.', 1, 'Compárala con la primera oración del párrafo.'], ['El café no le deja dinero a nadie.', 2, '¿El párrafo dice que nadie gana o que se reparte desigual?']),
+      luz: [[6, 'no se reparte igual']], bien: 'La idea justa cubre todo el párrafo.' },
+      'El párrafo dice que el dinero se reparte desigual: poco para quien cultiva y mucho al final. Tostar en casa es un ejemplo y «a nadie» exagera.',
+      'Una idea justa vale para la primera y la última oración del párrafo. Desconfía de «nadie» y «todos».'),
+    x('sella-parrafo', '«Según el texto, en el viaje del café ocurre todo esto, **EXCEPTO**:» Ata cada opción al párrafo que la dice.', { doc: CAFE,
+      ...T(['Se escogen solo los frutos rojos', 1, 'Busca la cosecha.'], ['Se quita la cascarilla en una trilladora', 3, 'Busca el café pergamino.'], ['Se calienta a más de doscientos grados', 4, 'Busca los hornos.'], ['Se le agrega azúcar antes de exportarlo', 7, '¿Algún párrafo habla de azúcar?']),
+      luz: [[2, 'escogen solo los frutos rojos'], [4, 'le quitan la cascarilla'], [5, 'más de doscientos grados']], bien: 'La opción sin párrafo es la respuesta.' },
+      'Los frutos rojos están en el 2, la trilladora en el 4 y los hornos en el 5. El azúcar no aparece en ningún párrafo: es la respuesta.',
+      'Usa tu mapa: lleva cada opción al párrafo donde debería estar y mira si de verdad lo dice.'),
+    x('tacha-resumen', 'Este resumen del texto salió muy largo. Tacha las dos oraciones que no hacen falta.', { doc: CAFE,
+      lineas: ['El café recorre un largo camino antes de la taza.', 'Los sacos viajan en contenedores.', 'Se cosecha a mano y se beneficia en la finca.', 'Se trilla, se exporta y se tuesta.', 'En Tokio hay cafeterías.', 'Quien lo cultiva recibe la parte más pequeña.'],
+      ...S([1, 4], { 0: 'Es la idea de todo el texto.', 2: 'Son los primeros pasos.', 3: 'Son los pasos siguientes.', 5: 'Es el problema que plantea el texto.' }), bien: 'Viaje, pasos y reparto: el mapa en pocas líneas.' },
+      'Los contenedores y Tokio son detalles. El resumen guarda el viaje, sus pasos y el problema del reparto.',
+      'Un buen resumen junta una idea por cada parte del mapa. Lo que no es un paso ni una idea, sobra.'),
+    x('dentro-fuera', '«Según el **párrafo 3**…, EXCEPTO:» Lleva cada opción al lugar donde de verdad está.', { doc: CAFE, p: 3, rot: ['en el párrafo 3', 'en otro párrafo', 'en ninguno'],
+      fichas: ['Los granos fermentan en tanques.', 'Se secan al sol.', 'Se quita la cascarilla en la trilladora.', 'Se escogen los frutos rojos.', 'Se muelen en la finca.'], va: [0, 0, 1, 1, 2],
+      mira: ['Busca los tanques en el párrafo que está a la vista.', 'Lee la última oración del párrafo 3.', 'La cascarilla sí se nombra: abre el texto completo y mira dónde.', 'Los frutos rojos están en el texto: abre el texto completo y busca la cosecha.', 'Puede sonar posible, pero búscalo: ¿algún párrafo habla de moler?'],
+      luz: [[3, 'fermentar en tanques'], [3, 'se secan al sol']], bien: 'Lo que está en otro párrafo también es intruso.' },
+      'Los tanques y el sol están en el párrafo 3. La cascarilla (párrafo 4) y los frutos rojos (párrafo 2) están en el texto, pero no donde la pregunta pide. Moler no aparece.',
+      'Que suene conocida no basta. Si no está en el párrafo 3, abre el texto completo y busca dónde está antes de decidir.'),
+  ]);
+
+  // ---------------------------------------------------------------------------------------------------- evaluación
+  const LANCHA = {
+    id: 'icf-lancha', title: 'La biblioteca que llega por el río',
+    ficha: { autor: 'Redacción regional', fuente: 'Periódico del Pacífico', fecha: 'Agosto de 2026' },
+    paras: [
+      'En los pueblos que quedan a orillas del río, donde no llega ninguna carretera, los libros eran casi un lujo. La escuela tenía unos pocos, viejos y sin portada, y los niños los leían tantas veces que terminaban sabiéndolos de memoria. Hace cuatro años, sin embargo, empezó a llegar cada quince días una lancha pintada de amarillo con una carga distinta: cajas llenas de cuentos, enciclopedias y revistas.',
+      'La idea fue de Yolanda Mosquera, una maestra jubilada que creció en uno de esos pueblos. Con donaciones de librerías y de familias de la ciudad reunió más de dos mil libros. Un pescador le presta la lancha a cambio de la gasolina. Yolanda viaja en cada recorrido, y dos jóvenes de la zona la acompañan como lectores voluntarios.',
+      'Cuando la lancha atraca, el muelle se vuelve una sala de lectura. Los niños escogen dos libros cada uno y los devuelven en la siguiente visita. Mientras tanto, los voluntarios leen en voz alta para quienes todavía no saben leer, y algunos abuelos aprovechan para pedir los periódicos. «Aquí el río no nos separa: nos trae», dice Yolanda.',
+      'Los resultados se notan. Según las maestras de la zona, los niños que participan leen con más fluidez y se atreven más a hablar en clase. Además, como los libros viajan de casa en casa, también los padres han empezado a leer. En uno de los pueblos, un grupo de madres formó un club de lectura que se reúne los sábados.',
+      'Aun así, el proyecto es frágil. Depende de la gasolina, que es cara, y de una sola lancha, que ya necesita reparación. En la temporada seca, cuando el río baja, hay pueblos a los que no se puede llegar. Por eso Yolanda busca apoyo de la alcaldía para comprar un motor nuevo y abrir pequeñas bibliotecas fijas en cada escuela, de modo que los libros no dependan solo del agua.',
+    ],
+  };
+  const Q = preg(LANCHA, 'lectura');
+  return mundo('icf-lc-bases', 'Leer por Partes', 'lectura', [l1, l2, l3, l4], [
+    ['icf-lc-bases-1', 'El tema es de qué habla todo el texto, no un detalle de un párrafo.',
+      Q('¿De qué trata principalmente el texto?', ['De una biblioteca que lleva libros en lancha a pueblos sin carretera', 'De la vida de los pescadores del río', 'De cómo se repara el motor de una lancha', 'De los periódicos que leen los abuelos'], 0,
+        'Todos los párrafos hablan de la biblioteca de la lancha: cómo empezó, cómo funciona, qué logró y qué la amenaza. Los pescadores, el motor y los periódicos son detalles.',
+        'Busca lo que se repite en todos los párrafos, no lo que aparece una sola vez.')],
+    ['icf-lc-bases-1', 'La idea principal dice qué pasa con el tema y vale para todo el texto.',
+      Q('¿Cuál enunciado expresa mejor la idea principal del texto?', ['La lancha amarilla necesita una reparación urgente', 'Una biblioteca en lancha acercó los libros a pueblos aislados, aunque el proyecto es frágil', 'Todos los niños del río ya leen con fluidez', 'Yolanda Mosquera fue maestra durante muchos años'], 1,
+        'La idea principal junta lo que logró la biblioteca y lo que la pone en riesgo. La reparación y la historia de Yolanda son detalles, y «todos los niños» exagera.',
+        'Descarta las opciones que solo hablan de un párrafo y las que dicen más de lo que el texto dice.')],
+    ['icf-lc-bases-1', 'La idea de un párrafo cubre todas sus oraciones, sin quedarse en un ejemplo.',
+      Q('La idea principal del párrafo 4 es que:', ['Las madres de un pueblo se reúnen los sábados', 'Las maestras de la zona leen mucho', 'Los niños ya no necesitan ir a la escuela', 'La biblioteca mejoró la lectura de los niños y llevó libros a las familias'], 3,
+        'El párrafo empieza con «Los resultados se notan» y cuenta los cambios en los niños y en los padres. El club de madres es un ejemplo.',
+        'Lee la primera oración del párrafo: anuncia de qué tratan las demás.')],
+    ['icf-lc-bases-2', 'El sentido de una palabra se prueba en su oración.',
+      Q('En el párrafo 3, la expresión «cuando la lancha atraca» quiere decir:', ['Cuando la lancha es asaltada', 'Cuando la lancha se hunde', 'Cuando la lancha llega y se detiene en el muelle', 'Cuando la lancha sale del pueblo'], 2,
+        'Justo después dice que el muelle se vuelve una sala de lectura: la lancha llegó y se detuvo allí. «Asaltar» es otro sentido de la palabra que no cabe en la oración.',
+        'Lee lo que pasa justo después en la misma oración: ¿dónde está la lancha?')],
+    ['icf-lc-bases-2', 'El texto suele explicar una palabra con un ejemplo cercano.',
+      Q('En el párrafo 5, la palabra «frágil» significa que el proyecto:', ['Está hecho de vidrio', 'Tiene muchos libros rotos', 'Es muy pequeño', 'Puede detenerse con facilidad'], 3,
+        'Las oraciones siguientes lo explican: depende de gasolina cara, de una sola lancha dañada y del nivel del río. Cualquiera de esas cosas lo puede detener.',
+        'Lee lo que viene después de «frágil»: ¿qué cosas pueden hacer que el proyecto se acabe?')],
+    ['icf-lc-bases-2', 'Una palabra que apunta se entiende buscando hacia atrás.',
+      Q('En el párrafo 2, «la acompañan» se refiere a que los jóvenes acompañan a:', ['Los niños', 'La gasolina', 'Yolanda Mosquera', 'La ciudad'], 2,
+        'Justo antes se dice que Yolanda viaja en cada recorrido: «la» es femenino y singular y apunta a ella. Los niños son plural y la gasolina no se acompaña.',
+        'Pon cada opción en el lugar de «la» y lee la oración completa: ¿a quién acompañan como lectores?')],
+    ['icf-lc-bases-3', '«Sin embargo» presenta algo que contrasta con lo anterior.',
+      Q('En el párrafo 1, la expresión «sin embargo» introduce:', ['Un cambio frente a la falta de libros que se acaba de describir', 'Una causa de que hubiera pocos libros', 'Un ejemplo de los libros viejos', 'Una conclusión de todo el texto'], 0,
+        'Primero se describe que casi no había libros; «sin embargo» anuncia lo contrario: empezó a llegar la lancha cargada de libros.',
+        'Compara lo que se dice antes y después del conector: ¿van en la misma dirección o chocan?')],
+    ['icf-lc-bases-3', '«Además» suma una idea a la anterior.',
+      Q('En el párrafo 4, la palabra «Además» sirve para:', ['Oponer dos resultados', 'Agregar otro resultado al que ya se mencionó', 'Explicar la causa de que los niños lean', 'Cerrar el texto'], 1,
+        'Primero se dicen los resultados en los niños; «además» suma otro: también los padres leen.',
+        'Pregúntate si lo que sigue choca con lo anterior, lo explica o se suma.')],
+    ['icf-lc-bases-3', '«Por eso» presenta lo que se hace como resultado de lo anterior.',
+      Q('En el párrafo 5, lo que viene después de «Por eso» es:', ['La causa de que la gasolina sea cara', 'Una consecuencia de los problemas que se acaban de nombrar', 'Un ejemplo de pueblos sin carretera', 'Una opinión contraria a la de Yolanda'], 1,
+        'Como el proyecto depende de la gasolina, de una lancha dañada y del río, Yolanda busca apoyo: es lo que resulta de esos problemas.',
+        'Fíjate qué se dijo antes del conector y qué hace Yolanda después: ¿es la causa o el resultado?')],
+    ['icf-lc-bases-4', 'Para saber qué hace un párrafo, mira qué agrega frente al anterior.',
+      Q('El párrafo 2 cumple la función de:', ['Presentar quién tuvo la idea y cómo la puso en marcha', 'Describir lo que pasa en el muelle', 'Contar los resultados del proyecto', 'Mostrar las dificultades del proyecto'], 0,
+        'El párrafo 2 cuenta que la idea fue de Yolanda, cómo reunió los libros y quién le ayuda con la lancha. El muelle, los resultados y las dificultades vienen después.',
+        'Ponle una etiqueta corta a cada párrafo y mira cuál corresponde al segundo.')],
+    ['icf-lc-bases-4', 'Con el mapa de párrafos se va directo a la respuesta.',
+      Q('Para saber qué hacen los niños cuando llega la lancha, hay que leer el párrafo:', ['1', '2', '3', '5'], 2,
+        'El párrafo 3 empieza «Cuando la lancha atraca» y cuenta que los niños escogen dos libros y los devuelven en la siguiente visita.',
+        'Busca el párrafo cuyo comienzo habla de la llegada de la lancha.')],
+    ['icf-lc-bases-4', 'En una pregunta EXCEPTO, cada opción se busca en su párrafo; la que no está es la respuesta.',
+      Q('Según el texto, son dificultades del proyecto, EXCEPTO:', ['El precio de la gasolina', 'Una lancha que necesita reparación', 'Los pueblos sin acceso en la temporada seca', 'Que los niños no devuelven los libros'], 3,
+        'Las tres primeras están en el párrafo 5. El texto dice que los niños devuelven los libros en la siguiente visita: esa no es una dificultad.',
+        'Vuelve al párrafo de los problemas y marca cada opción que encuentres allí.')],
   ]);
 })());
 ;
@@ -5373,159 +5510,5 @@ PI_MUNDOS.push((() => {
     ['icf-cn-celula-3', 'Tener un gen no significa usarlo: puede estar casi apagado.', pl('resume-parrafo', 'Cada párrafo en una frase', { paras: [3, 5], options: ['En el mar el pez bebe y gasta energía para sacar sal.', 'Los salmones usan más un gen que otros peces también tienen.', 'Los peces de río no tienen genes para la sal.', 'En el mar el pez no necesita agua.'], key: [0, 1] }, 'El 3 explica qué hace en el mar; el 5, que el gen existe en ambos y se usa distinto.', 'El resumen no puede contradecir el párrafo: mira «también tienen».')],
     ['icf-cn-celula-3', 'Del gen a la proteína: transcripción y traducción.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { labels: ['plantea el problema', 'explica lo que pasa en el río', 'explica lo que pasa en el mar', 'da los datos de un experimento', 'explica la causa en las proteínas', 'cuenta una leyenda'], key: [0, 1, 2, 3, 4] }, 'Problema, río, mar, datos y explicación; no hay leyenda.', 'Busca las palabras río, mar, midió y proteína.')],
     ['icf-cn-celula-3', 'Para fabricar más proteína hay que copiar más el gen.', opc('Que los salmones fabriquen más de la proteína que bombea sal implica que en sus branquias:', ['El ADN se convirtió en sal', 'Apareció un gen que no existía', 'Se transcribe y traduce más ese gen', 'Los ribosomas entraron al núcleo'], 2, 'Para tener más proteína, el gen se copia más en ARN y se traduce más. El gen ya existía.', 'Recuerda los dos pasos que llevan del gen a la proteína.')],
-  ]);
-})());
-;
-//#archivo js/courses/preicfes-cn-movimiento.js
-// Preicfes · Ciencias Naturales · mundo 3 «Movimiento y Fuerzas» (spec 2026-11-25-preicfes-estructura). Experimentos y datos escritos para Zuka.
-PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
-
-  const CARRO = {
-    id: 'icf-carrito', title: 'Dos carritos y un cronómetro',
-    ficha: { autor: 'Curso de física de grado once', fuente: 'Bitácora de laboratorio', fecha: 'Marzo de 2026' },
-    paras: [
-      'Para describir un movimiento hay que decir desde dónde se mide, en qué lugar está el objeto y en qué momento. La posición es ese lugar; la velocidad dice cuánto cambia la posición en cada segundo, y hacia dónde; la aceleración, cuánto cambia la velocidad en cada segundo.',
-      'El curso soltó dos carritos sobre rieles y anotó su posición cada segundo. El carrito A, movido por un motor, estuvo en 0, 20, 40, 60 y 80 centímetros. El carrito B, que bajaba por una rampa, en 0, 5, 20, 45 y 80.',
-      'Los dos llegaron a los 80 centímetros en cuatro segundos, así que su velocidad media fue la misma: 20 centímetros por segundo. Sin embargo, no se movieron igual. A recorrió 20 centímetros en cada segundo: su velocidad fue constante. B recorrió 5, luego 15, luego 25 y luego 35: cada segundo avanzó 10 más que en el anterior, es decir, su velocidad aumentó siempre en la misma cantidad.',
-      'Al dibujar la posición contra el tiempo, la gráfica de A es una recta; la de B, una curva que se empina. En la gráfica de A la inclinación es la velocidad: si fuera más empinada, A sería más rápido. Un tramo horizontal significaría que está quieto, no que va por un camino plano.',
-      'Un estudiante afirmó que, como las dos gráficas se cruzan a los cuatro segundos, en ese momento iban a la misma velocidad. Su compañera lo corrigió: el cruce solo dice que están en el mismo lugar. En ese instante, la curva de B es más empinada; B iba más rápido.',
-      'Para terminar, pusieron a A en sentido contrario. La posición pasó de 80 a 0 en cuatro segundos, y la velocidad fue de −20 centímetros por segundo. El signo menos no significa que vaya más despacio: indica el sentido.',
-    ],
-  };
-  const l1 = leccion('icf-cn-movimiento-1', 'Posición, velocidad y aceleración', guion(
-    ['Tres preguntas', 'Posición: dónde está. Velocidad: cuánto cambia la posición por segundo. Aceleración: cuánto cambia la velocidad.'],
-    ['La recta y la curva', 'En la gráfica de posición, una recta es velocidad constante; una curva, velocidad que cambia.'],
-    ['La inclinación', 'Más empinada, más rápido. Horizontal, quieto.'],
-    ['El signo', 'Dice el sentido, no la rapidez.']), [
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo que muestran los datos.', { doc: CARRO, filas: [{ antes: 'La velocidad del carrito A', topes: ['aumenta', 'es constante', 'disminuye'], va: 1 }, { antes: 'La velocidad media de A y la de B son', topes: ['muy distintas', 'cero', 'iguales'], va: 2 }, { antes: 'En cada segundo B avanza 10 cm', topes: ['más que antes', 'en total', 'menos que antes'], va: 0 }], mira: ['Mira cuánto avanza A en cada segundo.', 'Compara cuánto recorrieron y en cuánto tiempo.', 'Compara 5, 15, 25 y 35.'], luz: [[3, 'su velocidad fue constante'], [3, 'su velocidad media fue la misma'], [3, '10 más que en el anterior']], bien: 'Constante, igual media y en aumento.' },
-      'A avanza siempre 20; los dos hacen 80 en 4 segundos; y B suma 10 más cada vez.', 'Resta las posiciones seguidas para ver cuánto avanza en cada segundo.'),
-    x('genero-o-cita', '¿Describe la **velocidad** o la **aceleración**?', { doc: CARRO, rot: ['velocidad', 'aceleración'],
-      ...F(['Avanza 20 cm cada segundo', 0, '¿Cambia la posición o cambia la rapidez?'], ['Cada segundo va 10 cm/s más rápido', 1, '¿Cambia la posición o cambia la rapidez?'], ['Una moto frena antes de la curva', 1, '¿Cambia la posición o cambia la rapidez?'], ['Un tren va a 80 km/h por la recta', 0, '¿Cambia la posición o cambia la rapidez?']), bien: 'Cambia el lugar o cambia la rapidez.' },
-      'Avanzar es velocidad; ganar o perder rapidez, aceleración. Frenar también es acelerar.', 'Pregunta si lo que cambia es dónde está o qué tan rápido va.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: CARRO, nums: [4, 5, 6], pregunta: 'Queda en pie', queda: 'La gráfica de A es una recta.',
-      ...T(['Un tramo horizontal es un camino plano.', 2, 'Busca qué significa horizontal.'], ['Al cruzarse iban igual de rápido.', [4, 5], 'Busca qué dice de verdad el cruce.'], ['El signo menos indica que va despacio.', 8, 'Busca qué indica el signo.']), bien: 'La gráfica no es el dibujo del camino.' },
-      'Horizontal es quieto, el cruce es el mismo lugar y el menos indica el sentido.', 'Busca en cada opción la palabra que el texto corrige.'),
-    x('tres-viajes', 'Completa el dato que falta en cada movimiento.', { viajes: [{ n: 'trote', d: 12, v: 8, t: 1.5, falta: 'd' }, { n: 'bici', d: 60, v: 20, t: 3, falta: 't' }, { n: 'bus', d: 150, v: 60, t: 2.5, falta: 'v' }], fichas: ['12', '3', '60', '9.5', '40', '147'] },
-      '$8 \\cdot 1.5 = 12$; $60 \\div 20 = 3$; $150 \\div 2.5 = 60$.', 'Distancia es velocidad por tiempo; las otras dos se despejan dividiendo.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: CARRO, nums: [2, 3], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['B estuvo en 45 cm a los tres segundos.', 1, 'Cuenta: la primera posición es a los cero segundos.'], ['A llevaba un motor.', 0, 'Léela junto a la descripción de A.'], ['A los 5 segundos B estaría en 125 cm si siguiera igual.', 1, 'Suma lo que avanzaría en el segundo siguiente.'], ['B pesa más que A.', 2, '¿Se pesaron los carritos?']),
-      luz: [[2, 'movido por un motor'], [2, '0, 5, 20, 45 y 80']], bien: 'Los datos permiten ir un paso más.' },
-      'El motor está escrito; los 45 a los 3 s y los $80 + 45 = 125$ se deducen; el peso no se midió.', 'Ordena las posiciones con su segundo: 0, 1, 2, 3 y 4.'),
-    x('lee-escala', 'La gráfica muestra cuánto avanzó otro carrito en tres segundos seguidos (en cm). Pon cada avance y el total.', { vals: [10, 30, 50], rot: ['1.º', '2.º', '3.º'], hi: 60, st: 20, et: ['1.º', '2.º', '3.º', 'total'], ops: ['+', '+', '='], metas: ['10', '30', '50', '90'], fichas: ['10', '30', '50', '90', '5', '25', '45'],
-      mira: ['Está a mitad de camino entre 0 y 20.', 'Está a mitad de camino entre 20 y 40.', 'Está a mitad de camino entre 40 y 60.', 'Suma los tres avances.'], trampas: { '0:5': 'Cada línea vale 20: la mitad son 10.', '1:25': 'Cada línea vale 20: la mitad son 10.', '2:45': 'Cada línea vale 20: la mitad son 10.' }, ok: 'Cada segundo avanza 20 más: acelera.' },
-      'Las líneas van de 20 en 20: $10 + 30 + 50 = 90$ cm. Cada segundo avanza 20 más.', 'Mira cuánto vale cada línea y cuánto es la mitad.'),
-    sol('Un carro pasa de 10 m/s a 25 m/s en 5 segundos. ¿Cuál es su aceleración?', ['El cambio de velocidad es $25 - 10 =$ [[15]] m/s', 'Ocurre en [[5]] segundos', 'La aceleración es $15 \\div 5 =$ [[3]] m/s cada segundo'], ['5 m', '35', '7'], 'La aceleración es cuánto cambia la velocidad por segundo: 3 m/s².', 'Halla cuánto cambió la velocidad y repártelo en los segundos.'),
-    err('Un estudiante lee una gráfica de posición contra tiempo con un tramo horizontal entre 2 s y 6 s.', ['El eje vertical es la posición', 'Entre 2 s y 6 s la posición no cambia', 'El objeto avanza por un camino plano'], 2, ['El objeto está quieto', 'El objeto acelera', 'El objeto se devuelve'], 'Si la posición no cambia con el tiempo, el objeto no se mueve.', 'Si la posición es la misma cuatro segundos, ¿se movió?'),
-    opc('Dos atletas corren 100 metros en 14 segundos. La primera va siempre a la misma velocidad; la segunda empieza despacio y acelera. Es correcto afirmar que:', ['Tienen la misma velocidad media', 'La segunda recorrió más distancia', 'La primera tuvo mayor aceleración', 'En todo momento fueron igual de rápidas'], 0, 'Misma distancia en el mismo tiempo: misma media, aunque en cada instante fueran distinto.', 'La velocidad media solo mira la distancia total y el tiempo total.'),
-  ]);
-
-  const CAJA = {
-    id: 'icf-caja', title: 'La caja que no se quería mover',
-    ficha: { autor: 'Equipo de un taller de mecánica', fuente: 'Cartilla para aprendices', fecha: 'Abril de 2026' },
-    paras: [
-      'Una fuerza es un empujón o un jalón. Se mide en newtons y tiene dirección: no es lo mismo empujar hacia la derecha que hacia arriba. Cuando sobre un objeto actúan varias fuerzas, lo que importa es la fuerza neta, es decir, lo que resulta al juntarlas.',
-      'En el taller hay una caja de 20 kilogramos. Dos aprendices la empujan hacia la derecha con 50 y 30 newtons, y el piso la frena con 80. La fuerza neta es cero. La caja, que estaba quieta, sigue quieta. Si ya venía moviéndose, seguiría a la misma velocidad: con fuerza neta cero, un objeto no cambia su movimiento.',
-      'Esto sorprende, porque estamos acostumbrados a que todo se detenga. Pero lo que detiene a una caja que se suelta es el roce, que también es una fuerza. Sobre una pista de hielo, donde el roce es pequeño, la misma caja avanza mucho más con el mismo empujón.',
-      'Después, los aprendices empujaron con 140 newtons en total. Ahora la fuerza neta era de 60 hacia la derecha, y la caja aceleró 3 metros por segundo cada segundo. Con el doble de fuerza neta habría acelerado el doble; con el doble de masa y la misma fuerza, la mitad. Esa relación se escribe: fuerza neta igual a masa por aceleración.',
-      'Uno de los aprendices preguntó por qué le dolían las manos si era él quien empujaba. La respuesta es que las fuerzas vienen por pares: cuando empujas la caja, la caja te empuja a ti con la misma fuerza y en sentido contrario. No se anulan, porque actúan sobre objetos distintos: una sobre la caja y la otra sobre ti.',
-      'Por último, pesaron la caja. El peso es la fuerza con que la Tierra la atrae, unos 200 newtons; la masa, 20 kilogramos, es la cantidad de materia. En la Luna, la masa sería la misma y el peso, cerca de la sexta parte.',
-    ],
-  };
-  const l2 = leccion('icf-cn-movimiento-2', 'Fuerzas y equilibrio', guion(
-    ['Fuerza neta', 'Las fuerzas se juntan: hacia el mismo lado se suman; en sentidos contrarios se restan.'],
-    ['Neta cero', 'El objeto no cambia su movimiento: quieto sigue quieto; si se mueve, sigue igual.'],
-    ['F = m · a', 'Más fuerza, más aceleración; más masa, menos aceleración.'],
-    ['Pares', 'Si empujas algo, te empuja igual en sentido contrario.']), [
-    x('comprueba-apuesta', 'Subraya en el párrafo 2 la oración con la **regla** para fuerza neta cero.', { doc: CAJA, nums: [2], apuesta: 'Con fuerza neta cero, el movimiento no cambia.', ...S(['2.4'], { '2.0': 'Presenta la caja y su masa.', '2.1': 'Dice qué fuerzas actúan.', '2.2': 'Calcula la fuerza neta de este caso.', '2.3': 'Dice qué pasó con la caja quieta.' }), bien: 'Quieto o a la misma velocidad.' },
-      'La última oración termina con la regla general: con fuerza neta cero no cambia el movimiento.', 'Busca la oración que vale para cualquier objeto.'),
-    x('genero-o-cita', '¿La fuerza neta es **cero** o **no**?', { doc: CAJA, rot: ['es cero', 'no es cero'],
-      ...F(['Un libro quieto sobre la mesa', 0, '¿Cambia su movimiento?'], ['Un bus que arranca', 1, '¿Cambia su movimiento?'], ['Un carro a 60 km/h constantes en línea recta', 0, '¿Cambia su movimiento?'], ['Un balón que frena en el pasto', 1, '¿Cambia su movimiento?']), bien: 'Si el movimiento no cambia, neta cero.' },
-      'El libro y el carro constante no cambian; el bus que arranca y el balón que frena, sí.', 'No preguntes si se mueve: pregunta si cambia su movimiento.'),
-    x('pista-tipo', 'Ata cada idea a su situación.', { doc: CAJA, lineas: ['Con el doble de masa, acelera la mitad.', 'Al remar, el agua empuja al bote.', 'La caja avanza más en el hielo.', 'En la Luna pesa menos.'],
-      ...T(['fuerza, masa y aceleración', 0, 'Busca la que compara cuánto acelera.'], ['las fuerzas vienen por pares', 1, 'Busca la que habla de dos cosas que se empujan.'], ['el roce frena', 2, 'Busca la que compara pisos.'], ['el peso no es la masa', 3, 'Busca la que cambia de lugar en el espacio.']), bien: 'Cuatro ideas, cuatro casos.' },
-      'La masa y la aceleración, el par agua y bote, el roce del piso y el peso en otro lugar.', 'Busca la palabra de cada idea: masa, empuja, frena o pesa.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: CAJA, filas: [{ antes: 'Con 140 N hacia la derecha y 80 de roce, la fuerza neta es', topes: ['220 N', '60 N', '0 N'], va: 1 }, { antes: 'Con el doble de fuerza neta, la aceleración', topes: ['se duplica', 'no cambia', 'baja a la mitad'], va: 0 }, { antes: 'En la Luna la masa', topes: ['desaparece', 'se reduce', 'es la misma'], va: 2 }], mira: ['El roce va en sentido contrario.', 'Relee el final del párrafo 4.', 'Relee la última oración del texto.'], luz: [[4, '60 hacia la derecha'], [4, 'habría acelerado el doble'], [6, 'la masa sería la misma']], bien: 'Restar, duplicar y conservar.' },
-      '$140 - 80 = 60$; el doble de fuerza da el doble de aceleración; la masa no cambia de lugar a lugar.', 'Busca la oración exacta para cada perilla.'),
-    x('balanza-tesis', 'Afirmación: «todo objeto en movimiento se detiene solo». ¿Qué hace cada dato?', { doc: CAJA, tesis: 'Todo objeto en movimiento se detiene solo',
-      ...F(['Una nave sigue viajando sin motores.', 1, '¿La nave se detuvo?'], ['En el hielo la caja llega más lejos.', 1, '¿Se detiene por sí sola o por el roce?'], ['Un experimento sin roce mostró que se frena igual.', 0, 'Si fuera cierto, ¿a quién le daría la razón?'], ['La caja es de madera.', 2, '¿Dice algo del movimiento?']), bien: 'Lo que frena es el roce.' },
-      'La nave y el hielo la debilitan; que se frenara sin roce la apoyaría; la madera no pesa.', 'Piensa qué tendría que pasar si la afirmación fuera cierta.'),
-    x('mayor-tramo', 'La gráfica muestra la aceleración de una caja con cuatro empujones cada vez mayores. Toca el tramo que más creció **en porcentaje**.', { v: [8, 14, 20, 30] },
-      'De 8 a 14 sube 75 %; de 14 a 20, cerca de 43 %; de 20 a 30, 50 %. El último sube más unidades, no más porcentaje.', 'Divide lo que subió cada tramo entre el valor con que empezó.'),
-    sol('Una lancha de 400 kg recibe 1 500 N hacia adelante del motor y 300 N hacia atrás del agua. ¿Cuál es su aceleración?', ['La fuerza neta es $1\\,500 - 300 =$ [[1 200]] N', 'Se divide entre la masa: [[400]] kg', 'La aceleración es [[3]] m/s²'], ['1 800', '4.5', '480 000'], '$1\\,200 \\div 400 = 3$: fuerza neta entre masa.', 'Junta primero las fuerzas; el agua empuja en contra.'),
-    err('Un niño empuja una pared con 100 N y la pared no se mueve. Alguien lo explica.', ['El niño empuja la pared con 100 N', 'La pared empuja al niño con 100 N', 'Esas dos fuerzas se anulan y por eso la pared no se mueve'], 2, ['No se anulan, porque actúan sobre objetos distintos; a la pared la sostienen otras fuerzas', 'La pared no hace ninguna fuerza', 'La pared empuja con más fuerza que el niño'], 'El par acción y reacción actúa sobre cuerpos distintos. La pared no se mueve porque el piso y la estructura la sujetan.', '¿Sobre quién actúa cada una de esas fuerzas?'),
-    opc('Un paracaidista cae a velocidad constante. Las fuerzas que actúan sobre él son el peso, hacia abajo, y la resistencia del aire, hacia arriba. Se puede afirmar que:', ['El peso es mayor, porque baja', 'No actúa ninguna fuerza', 'La resistencia del aire es mayor', 'Las dos fuerzas son iguales, porque su velocidad no cambia'], 3, 'Velocidad constante es fuerza neta cero: el peso y la resistencia se equilibran, aunque se mueva hacia abajo.', 'Pregunta si su movimiento cambia, no si se mueve.'),
-  ]);
-
-  const LUNA = {
-    id: 'icf-gravedad', title: 'Por qué la Luna no se cae',
-    ficha: { autor: 'Observatorio de un colegio', fuente: 'Boletín de astronomía', fecha: 'Mayo de 2026' },
-    paras: [
-      'Todos los objetos con masa se atraen. A esa atracción se le llama gravedad. Es más fuerte cuanto mayores son las masas y más débil cuanto más lejos están. Por eso notamos la de la Tierra, que es enorme, y no la de una silla.',
-      'Cerca del suelo, todos los objetos caen con la misma aceleración si el aire no estorba: cada segundo su velocidad aumenta unos 10 metros por segundo. En un tubo al vacío, una pluma y una moneda llegan al tiempo. En el aire, la pluma se demora, no porque pese menos, sino porque el aire la frena más en proporción a su peso.',
-      'El grupo soltó una bola desde una torre y, con una cámara, calculó su velocidad: 0 al comienzo, 10 a un segundo, 20 a los dos y 30 a los tres metros por segundo. Luego soltó otra del doble de masa. Los valores fueron los mismos, dentro del error de la cámara.',
-      'Si la Tierra atrae a la Luna, ¿por qué no se cae? Porque además de caer se mueve de lado. Imaginemos una montaña muy alta y una bola lanzada cada vez con más velocidad: primero cae cerca; después, más lejos; con la velocidad justa, cae siguiendo la curva de la Tierra y nunca llega al suelo. Eso es una órbita: caer sin alcanzar el piso.',
-      'La gravedad también explica las mareas. La Luna atrae más el agua del lado que le queda cerca que el centro de la Tierra, y menos el agua del lado opuesto. Esa diferencia estira los océanos y forma dos abultamientos; al girar la Tierra, cada costa pasa por ellos dos veces al día, más o menos.',
-      'El peso cambia con el lugar porque depende de la gravedad. Una persona de 60 kilogramos pesa unos 600 newtons en la Tierra y unos 100 en la Luna. Su masa es la misma en los dos sitios. Los astronautas de una estación flotan no porque allá no haya gravedad, sino porque ellos y la estación caen juntos.',
-    ],
-  };
-  const l3 = leccion('icf-cn-movimiento-3', 'Gravedad', guion(
-    ['Se atraen', 'Más masa, más atracción; más lejos, menos.'],
-    ['Caer', 'Sin aire, todo cae igual: unos 10 m/s más cada segundo.'],
-    ['Órbita', 'Es caer mientras se avanza de lado.'],
-    ['Peso y masa', 'El peso cambia con el lugar; la masa, no.']), [
-    x('donde-mirar', 'Lleva cada pregunta al párrafo donde la buscarías.', { doc: LUNA,
-      ...F(['¿De qué depende la fuerza de gravedad?', 0, 'Busca el comienzo que habla de que se atraen.'], ['¿Por qué la Luna no cae al suelo?', 3, 'Busca el comienzo que hace esa pregunta.'], ['¿Por qué cambia el peso?', 5, 'Busca el comienzo que nombra el peso.']),
-      luz: [[1, 'más fuerte cuanto mayores son las masas'], [4, 'además de caer se mueve de lado'], [6, 'depende de la gravedad']], bien: 'Atracción, órbita y peso.' },
-      'La atracción abre el 1, la Luna el 4 y el peso el 6.', 'Busca en los comienzos la palabra clave de cada pregunta.'),
-    x('genero-o-cita', '¿Es **masa** o **peso**?', { doc: LUNA, rot: ['masa', 'peso'],
-      ...F(['Sesenta kilogramos en la Tierra y en la Luna', 0, '¿Cambia con el lugar?'], ['Cien newtons en la Luna', 1, '¿Es una fuerza o una cantidad de materia?'], ['La fuerza con que la Tierra te atrae', 1, '¿Es una fuerza o una cantidad de materia?'], ['La cantidad de materia', 0, '¿Es una fuerza o una cantidad de materia?']), bien: 'Materia o fuerza.' },
-      'La masa es materia y no cambia; el peso es una fuerza, en newtons, que depende del lugar.', 'Mira la unidad: kilogramos o newtons. Y si cambia con el lugar.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: LUNA, nums: [2, 3, 6], pregunta: 'Queda en pie', queda: 'La gravedad depende de la masa y de la distancia.',
-      ...T(['La pluma cae lento porque pesa menos.', [1, 2], 'Busca por qué se demora.'], ['Con el doble de masa cayó más rápido.', 5, 'Busca cómo fueron los valores.'], ['En la estación no hay gravedad.', 9, 'Busca por qué flotan.']), bien: 'El aire, los datos y caer juntos.' },
-      'La frena el aire, los valores fueron iguales y los astronautas caen junto con la estación.', 'Busca la palabra clave de cada opción: pluma, masa y estación.'),
-    x('pasos-del-proceso', 'Ordena los lanzamientos desde la montaña, de menor a mayor velocidad. El primero está en su puesto.', { doc: LUNA, que: 'lo que pasa', de: 'La bola en la montaña', fija: 1, ini: [0, 2, 3, 1], tiras: ['Se suelta: cae al pie.', 'Se lanza suave: cae cerca.', 'Se lanza fuerte: cae lejos.', 'Con la velocidad justa: da la vuelta.'], mira: ['', 'Va con poca velocidad de lado.', 'Va más rápido, pero todavía toca el suelo.', 'Es la única que no llega al suelo.'], bien: 'Caer, cada vez más lejos, hasta no llegar.' },
-      'A más velocidad de lado, más lejos cae, hasta que la curva de la Tierra se lo impide.', 'Piensa qué tan lejos llega cada lanzamiento.'),
-    x('balanza-tesis', 'Tesis: sin aire, la masa no cambia la caída. ¿Qué hace cada dato?', { doc: LUNA, tesis: 'Sin aire, la masa no cambia la caída',
-      ...F(['Pluma y moneda llegan al tiempo en el vacío.', 0, '¿Cayeron igual con masas distintas?'], ['Dos bolas de distinta masa dieron los mismos valores.', 0, '¿Cayeron igual con masas distintas?'], ['En otro tubo al vacío la moneda llegó antes.', 1, '¿Cayeron igual?'], ['La torre es de ladrillo.', 2, '¿Dice algo de la caída?']), bien: 'Dos apoyan, uno debilitaría.' },
-      'El tubo y las dos bolas apoyan; otro tubo con resultado distinto debilitaría; la torre no pesa.', 'Supón cierto cada dato y compara masas y tiempos.'),
-    x('lee-escala', 'La gráfica muestra la velocidad de una bola que cae (en m/s) a 1, 2 y 3 segundos. Pon cada una y cuánto creció de 1 s a 3 s.', { vals: [10, 20, 30], rot: ['1 s', '2 s', '3 s'], hi: 40, st: 20, et: ['1 s', '2 s', '3 s', 'creció'], ops: ['', '', ''], metas: ['10', '20', '30', '20'], fichas: ['10', '20', '30', '20', '5', '25', '60'],
-      mira: ['Está a mitad de camino entre 0 y 20.', 'Mira en qué línea termina.', 'Está a mitad de camino entre 20 y 40.', 'Resta la velocidad de 1 s a la de 3 s.'], trampas: { '0:5': 'Cada línea vale 20: la mitad son 10.', '2:25': 'Cada línea vale 20: la mitad son 10.', '3:60': 'Eso es la suma de las tres.' }, ok: 'Crece 10 m/s en cada segundo.' },
-      'Las líneas van de 20 en 20: 10, 20 y 30. De 1 s a 3 s creció 20 m/s.', 'Mira cuánto vale cada línea antes de leer.'),
-    sol('Una piedra se suelta desde un puente y tarda 4 segundos en llegar al agua. Si cada segundo gana 10 m/s, ¿con qué velocidad llega y cuál fue su velocidad media?', ['Llega con $4 \\cdot 10 =$ [[40]] m/s', 'Empezó en [[0]] m/s', 'La media, entre la inicial y la final, es [[20]] m/s'], ['10', '14', '80'], 'Gana 10 cada segundo: llega a 40. La media entre 0 y 40 es 20 m/s.', 'La velocidad crece parejo desde que se suelta.'),
-    err('Alguien compara a una astronauta en la Tierra y en la Luna.', ['Su masa en la Tierra es 70 kg', 'En la Luna la gravedad es menor', 'En la Luna su masa es cerca de 12 kg'], 2, ['En la Luna su masa sigue siendo 70 kg', 'En la Luna su masa es 420 kg', 'En la Luna no tiene masa'], 'Lo que baja a la sexta parte es el peso, no la masa.', '¿Cuál de los dos depende del lugar: la masa o el peso?'),
-    opc('Un satélite da vueltas alrededor de la Tierra con los motores apagados. No cae al suelo porque:', ['A esa altura no hay gravedad', 'Se mueve de lado tan rápido que cae siguiendo la curva de la Tierra', 'El aire lo sostiene', 'Pesa muy poco'], 1, 'La gravedad lo hace caer todo el tiempo, pero su velocidad lateral lo mantiene en órbita.', 'Recuerda la bola lanzada desde la montaña.'),
-  ]);
-
-  const FRENO = {
-    id: 'icf-frenado', title: 'Cuánto tarda en parar una moto',
-    paras: [
-      'Un grupo estudió la distancia que recorre una moto desde que el conductor ve un obstáculo hasta que se detiene. Esa distancia tiene dos partes: la de reacción, mientras el conductor decide frenar, y la de frenado, mientras la moto pierde velocidad.',
-      'En pavimento seco, a 10 metros por segundo, la de reacción fue de 10 metros y la de frenado, de 7. A 20 metros por segundo, la de reacción fue de 20 y la de frenado, de 28. Al duplicar la velocidad, la reacción se duplicó y el frenado se cuadruplicó.',
-      'Repitieron la prueba en pavimento mojado. La reacción fue igual; el frenado casi se duplicó, porque el roce entre la llanta y el piso es menor.',
-      'También probaron con un pasajero. La moto, con más masa, necesitó más fuerza para frenar en la misma distancia; con la misma fuerza de frenos, se detuvo más adelante.',
-      'El grupo concluyó que mirar el celular, que aumenta el tiempo de reacción, y la lluvia, que reduce el roce, alargan la distancia por razones distintas, y que sus efectos se suman.',
-    ],
-  };
-  const MARTE = {
-    id: 'icf-marte', title: 'Una piedra en tres mundos',
-    paras: [
-      'Una misma piedra de 6 kilogramos se lleva, en un relato, a la Tierra, a Marte y a la Luna. Su masa no cambia en el viaje, porque tiene la misma cantidad de materia.',
-      'Su peso sí cambia: unos 60 newtons en la Tierra, 22 en Marte y 10 en la Luna, porque la gravedad es distinta en cada lugar.',
-      'Al soltarla desde la misma altura, sin aire, tarda más en la Luna que en la Tierra, pues allá gana menos velocidad en cada segundo.',
-      'Si en la Luna se suelta además una pluma, las dos llegan al tiempo: sin aire, la masa no cambia la caída.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: FRENO, ...p }, e, { hint: h });
-  return mundo('icf-cn-movimiento', 'Movimiento y Fuerzas', 'ciencias', [l1, l2, l3], [
-    ['icf-cn-movimiento-1', 'A velocidad constante, la distancia crece parejo con el tiempo.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué dos partes tiene la distancia?', [1]], ['¿Qué pasó al duplicar la velocidad?', [2]], ['¿Qué cambia con la lluvia?', [3]]] }, 'Las partes están en el 1, la velocidad en el 2 y la lluvia en el 3.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-movimiento-1', 'Compara cómo cambia una cantidad cuando otra se duplica.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Al duplicar la velocidad, el frenado se cuadruplicó.', 0], ['A 20 m/s el total en seco fue de 48 metros.', 1], ['A 30 m/s la moto se cae.', 2], ['A 10 m/s el total en seco fue de 17 metros.', 1]] }, 'Lo del frenado está escrito; $20 + 28 = 48$ y $10 + 7 = 17$ se deducen; lo de 30 m/s no aparece.', 'Suma las dos partes cuando haga falta.')],
-    ['icf-cn-movimiento-1', 'Distancia es velocidad por tiempo.', opc('Durante la reacción la moto sigue a velocidad constante. A 20 m/s recorrió 20 m; el tiempo de reacción fue de:', ['0.5 s', '20 s', '2 s', '1 s'], 3, '$20 \\div 20 = 1$ segundo.', 'Divide la distancia entre la velocidad.')],
-    ['icf-cn-movimiento-2', 'El roce es una fuerza que frena.', pl('intruso-excepto', 'Pregunta EXCEPTO', { ask: 'Alargan la distancia total todas estas, EXCEPTO:', cards: [['El pavimento mojado', [3, 5]], ['Llevar un pasajero', [4]], ['Mirar el celular', [5]], ['Pintar la moto de rojo', null]] }, 'La lluvia está en el 3 y el 5, el pasajero en el 4 y el celular en el 5; el color no aparece.', 'Busca cada opción como causa.')],
-    ['icf-cn-movimiento-2', 'Con más masa hace falta más fuerza para el mismo cambio.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Con la misma fuerza, un objeto con más masa tarda más en cambiar su movimiento.', cards: [['Un camión lleno frena más lejos que vacío con los mismos frenos.', true], ['Una carreta cargada arranca más despacio con el mismo caballo.', true], ['Una bombilla alumbra más con más corriente.', false], ['Una planta crece más con agua.', false]] }, 'El camión y la carreta tienen más masa y la misma fuerza; las otras no hablan de fuerza y masa.', 'Busca casos donde cambie la masa y no la fuerza.')],
-    ['icf-cn-movimiento-2', 'Fuerza neta es masa por aceleración.', opc('Si la moto lleva el doble de masa y los frenos hacen la misma fuerza, su desaceleración es:', ['El doble', 'La mitad', 'Igual', 'Cero'], 1, 'Con la misma fuerza y el doble de masa, la aceleración es la mitad.', 'Usa fuerza igual a masa por aceleración.')],
-    ['icf-cn-movimiento-3', 'La masa no cambia con el lugar; el peso, sí.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { doc: MARTE, labels: ['dice lo que no cambia: la masa', 'compara el peso en tres lugares', 'compara cómo cae en dos lugares', 'compara dos objetos que caen', 'cuenta cómo se hizo el viaje'], key: [0, 1, 2, 3] }, 'Masa, peso, caída en dos lugares y caída de dos objetos; el viaje no se narra.', 'Mira qué se compara en cada párrafo.')],
-    ['icf-cn-movimiento-3', 'Sin aire, la masa no cambia la caída; la gravedad del lugar, sí.', pl('resume-parrafo', 'Cada párrafo en una frase', { doc: MARTE, paras: [2, 3, 4], options: ['El peso depende de la gravedad del lugar.', 'Con menos gravedad, la caída es más lenta.', 'Sin aire, objetos de distinta masa caen igual.', 'En la Luna la piedra tiene menos masa.', 'La pluma cae más lento por ser liviana.'], key: [0, 1, 2] }, 'El 2 habla del peso, el 3 de la gravedad al caer y el 4 de la masa. Las otras dos contradicen el texto.', 'El resumen no puede contradecir el párrafo.')],
-    ['icf-cn-movimiento-3', 'En la Luna el peso es menor y la masa es la misma.', opc('Si la misma moto estuviera en la Luna, es correcto afirmar que:', ['Tendría menos masa y el mismo peso', 'No tendría masa ni peso', 'Tendría la misma masa y menos peso', 'Tendría el mismo peso y más masa'], 2, 'La masa es la cantidad de materia; el peso depende de la gravedad, que allá es menor.', 'Separa lo que depende del lugar de lo que no.')],
   ]);
 })());

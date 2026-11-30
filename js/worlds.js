@@ -406,6 +406,10 @@ const WORLDS = (() => {
     'icf-ma-proporcion': { name: 'Proporciones y Porcentajes', art: plate('icf-ma-proporcion', TEAL, `
       ${L('M50 24h60v12H50z', INK, 1)}${F('M50 24h24v12H50z', TEAL, .4)}${L('M74 24v12', TEAL, 1.3)}${L('M50 50h60v12H50z', INK, .8)}${F('M50 50h36v12H50z', TEAL, .25)}${L('M86 50v12', TEAL, 1)}
       ${T(62, 45, '40 %', TEAL, 6)}${T(98, 45, '60 %', INK, 6)}${T(28, 42, '2 : 3', INK, 8)}${T(134, 42, '× 1.25', TEAL, 7)}`) },
+    'icf-lc-bases': { name: 'Leer por Partes', art: plate('icf-lc-bases', TEAL, `
+      ${L('M50 18h60v44H50z', INK, .9)}${[26, 34, 42].map(y => L(`M56 ${y}h40`, INK, .6)).join('')}${L('M56 50h30', INK, .6)}
+      ${L('M50 30h60M50 46h60', TEAL, .9)}${D(46, 24, 1.8, TEAL)}${D(46, 38, 1.8, TEAL)}${D(46, 54, 1.8, TEAL)}
+      ${T(28, 44, '¶', TEAL, 11)}${T(132, 44, 'pero', INK, 6)}`) },
     'icf-lc-estructura': { name: 'Cómo se Arma un Texto', art: plate('icf-lc-estructura', TEAL, `
       ${[16, 32, 48].map((y, i) => L(`M58 ${y}h44v12H58z`, i === 1 ? TEAL : INK, i === 1 ? 1.3 : .9) + L(`M64 ${y + 6}h${i === 1 ? 24 : 32}`, INK, .6)).join('')}
       ${A(80, 28, 80, 32, TEAL, .9)}${A(80, 44, 80, 48, TEAL, .9)}${T(30, 40, 'pero', TEAL, 6.5)}${T(130, 40, 'por eso', INK, 6)}`) },
