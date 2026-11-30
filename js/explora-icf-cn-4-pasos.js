@@ -18,11 +18,11 @@
   };
 
   xpAmplia('icf-cn-materia-1', {
-    conecta: 'icf-cn-indaga-1',
+    conecta: 'icf-cn-particulas-3',
     desde: [
       ['Desde cero: todo está hecho de partículas',
         xpMira('dibujo', 'Antes de hablar de sólidos, líquidos y gases: ¿de qué están hechas las cosas? De **partículas** que nunca se quedan quietas.', { dib: tinta, v: {}, alto: 200 }, [
-          ['En Indagación viste que se observa sin tocar nada. Aquí vas a observar una gota de tinta.', {}],
+          ['En la lección del calor viste partículas que se agitan. Aquí vas a observar una gota de tinta.', {}],
           ['Materia es todo lo que tiene masa y ocupa espacio: agua, aire, tu lápiz.', { t: 'materia: masa y espacio' }],
           ['Está hecha de partículas tan pequeñas que no se ven ni con lupa.', { lupa: 1 }],
           ['Cae una gota de tinta en el agua quieta.', { g: 1 }],

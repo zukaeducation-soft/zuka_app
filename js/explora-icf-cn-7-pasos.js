@@ -31,11 +31,11 @@
   };
 
   xpAmplia('icf-cn-atomo-1', {
-    conecta: 'icf-cn-materia-1',
+    conecta: 'icf-cn-particulas-1',
     desde: [
       ['Desde cero: de qué está hecha la materia',
         xpMira('dibujo', 'Antes de contar partículas: todo lo que tocas está hecho de **átomos**, piezas tan pequeñas que no se ven ni con lupa.', { dib: zoom, v: { z: 0, r: '' }, alto: 200 }, [
-          ['En la lección de estados viste que la materia está hecha de partículas.', { z: 0 }],
+          ['En la lección de átomo y molécula viste que todo está hecho de átomos.', { z: 0 }],
           ['Mira la punta de un lápiz: es grafito, una forma del carbono.', { z: 1, r: 'grafito' }],
           ['Si pudieras acercarte millones de veces, verías bolitas: los átomos.', { z: 2, r: 'átomos' }],
           ['Cada átomo tiene un centro, el núcleo, y electrones alrededor.', { z: 3, r: 'núcleo y electrones' }],

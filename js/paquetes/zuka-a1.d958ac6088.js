@@ -1474,6 +1474,10 @@ const WORLDS = (() => {
       ${[64, 80, 96].map((x, i) => L(`M${x} 36v22`, i === 1 ? TEAL : INK, i === 1 ? 1.6 : 1)).join('')}
       ${T(64, 70, 'L', INK, 5.5)}${T(80, 70, 'E', TEAL, 5.5)}${T(96, 70, 'J', INK, 5.5)}
       ${T(28, 34, 'Art. 86', INK, 5.5)}${T(132, 34, 'tutela', TEAL, 6)}${A(118, 42, 104, 48, TEAL, .9)}`) },
+    'icf-cn-particulas': { name: 'De Qué Está Hecho Todo', art: plate('icf-cn-particulas', TEAL, `
+      ${C(80, 38, 11, TEAL, 1.4)}${C(63, 50, 8, INK, 1)}${C(97, 50, 8, INK, 1)}${D(80, 38, 2, TEAL)}${D(63, 50, 1.4, INK)}${D(97, 50, 1.4, INK)}
+      ${[[52, 20], [108, 22], [116, 62], [46, 66]].map(([x, y]) => C(x, y, 4, INK, .8) + L(`M${x - 9} ${y + 3}l5 -1.5`, TEAL, .7)).join('')}
+      ${T(28, 44, 'H₂O', INK, 7.5)}${T(134, 44, '°C', TEAL, 8)}`) },
     'icf-cn-medir': { name: 'Medir y Leer Datos', art: plate('icf-cn-medir', TEAL, `
       ${L('M44 48h72v14H44z', INK, .9)}${[52, 64, 76, 88, 100, 108].map(x => L(`M${x} 48v6`, INK, .7)).join('')}
       ${L('M52 40V22', TEAL, 1.1)}${L('M52 40h30', TEAL, 1.1)}${L('M52 38l9 -8 8 4 11 -12', TEAL, 1.1)}${D(80, 22, 2, TEAL)}

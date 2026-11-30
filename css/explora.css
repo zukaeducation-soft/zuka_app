@@ -329,6 +329,8 @@
 .xd .xf.ff { fill: color-mix(in srgb, var(--fire) 24%, transparent); stroke: var(--fire); }
 .xd .xf.fg { fill: color-mix(in srgb, var(--gold) 26%, transparent); stroke: var(--gold); }
 .xd .xf.fo { fill: color-mix(in srgb, var(--ok) 24%, transparent); stroke: var(--ok); }
+.xd .xf.fz { fill: color-mix(in srgb, var(--ink) 34%, var(--card)); stroke: var(--ink); }
+.xd .xf.fv { fill: color-mix(in srgb, color-mix(in srgb, var(--bad) 50%, var(--brand)) 34%, var(--card)); stroke: color-mix(in srgb, var(--bad) 50%, var(--brand)); }
 .xd .xf.fA { fill: var(--c); stroke: var(--c); }
 .xd .xf.fc { fill: var(--card); stroke: var(--line); }
 .xd .xf.fn { fill: none; }

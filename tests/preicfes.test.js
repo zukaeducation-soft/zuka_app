@@ -270,7 +270,7 @@ test('juegos del plano y las barras: una sola respuesta (o todas las de la recta
 
 test('ninguna figura ni lista se queda sin aviso: cada caso equivocado explica por qué', () => {
   const ex = [...C.units.flatMap(u => u.lessons).flatMap(l => todo(l).map(e => [l.id, e])), ...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex]))];
-  const FRASES = ['cierran-o-no', 'equivalen-no', 'sigue-equilibrada', 'datos-que-sobran', 'vale-o-no', 'siempre-par', 'siempre-multiplo', 'seguro-o-suerte', 'basta-con', 'elige-unidad', 'toca-ejes'];
+  const FRASES = ['cierran-o-no', 'equivalen-no', 'sigue-equilibrada', 'datos-que-sobran', 'vale-o-no', 'siempre-par', 'siempre-multiplo', 'seguro-o-suerte', 'basta-con', 'elige-unidad', 'toca-ejes', 'toca-moleculas', 'toca-elementos', 'toca-calor'];
   for (const [id, e] of ex) {
     if (FRASES.includes(e.game)) for (const c of e.params.casos) assert.ok(c.si || c.no?.length > 12, `${id} ${e.game}: «${c.t}» sin aviso`);
     const g = GAMES[e.game];
