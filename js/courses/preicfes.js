@@ -32,4 +32,8 @@ const COURSE_PREICFES = {
   soon: piPendientes(PI_MUNDOS),
 };
 COURSE_PREICFES.practica = piPractica(COURSE_PREICFES.units);
+// Huella de las preguntas de la práctica (va en su id, js/simulacros-icf.js). Se calcula aquí, con los enunciados: la app
+// publicada abre sin ellos y tiene que reconocer igual un intento guardado.
+const piHuella = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+COURSE_PREICFES.practicaHuella = piHuella(JSON.stringify(Object.entries(COURSE_PREICFES.practica).filter(([, l]) => l.length).map(([k, l]) => [k, l.map(x => [x.q, x.r])])));
 COURSES.splice(COURSES.findIndex(c => c.id === 'preuda') + 1, 0, COURSE_PREICFES);

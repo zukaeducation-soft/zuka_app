@@ -31,12 +31,10 @@ const C_PREICFES = () => COURSES.find(c => c.id === 'preicfes');
 // como una prueba más (sin puntaje global y con dos minutos por pregunta). Su id lleva la huella de las preguntas: si una versión
 // nueva cambia el banco, un intento viejo no se califica contra otras preguntas (queda como de otra práctica).
 const SIM_PRACTICA = 'pi-practica';
-const simHuella = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
 function simIcfPractica() {
   const p = C_PREICFES()?.practica || {}, pruebas = Object.fromEntries(Object.entries(p).filter(([, l]) => l.length));
   if (!Object.keys(pruebas).length) return null;
-  const h = simHuella(JSON.stringify(Object.entries(pruebas).map(([k, l]) => [k, l.map(x => [x.q, x.r])])));
-  return { id: `${SIM_PRACTICA}-${h}`, titulo: 'Práctica de las lecciones', practica: true, textos: {}, pruebas };
+  return { id: `${SIM_PRACTICA}-${C_PREICFES().practicaHuella}`, titulo: 'Práctica de las lecciones', practica: true, textos: {}, pruebas };
 }
 const simIcfDe = id => (id?.startsWith(SIM_PRACTICA) ? (s => (s?.id === id ? s : null))(simIcfPractica()) : PI_SIMULACROS.find(x => x.id === id));
 const simMin = (s, pr) => (s.practica ? 2 * s.pruebas[pr].length : SIM_MIN);

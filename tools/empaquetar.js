@@ -1,8 +1,11 @@
 // Junta los scripts de la app en pocos archivos (js/paquetes/) para que abra rápido.
-//   · ARRANQUE: el núcleo y los datos de los cursos, en PARTES trozos. Es lo único que la página pide al abrir.
+//   · ARRANQUE: el núcleo y un ESQUELETO de los cursos, del gimnasio y de los simulacros, en PARTES trozos. Es lo único
+//     que la página pide al abrir.
 //   · DIFERIDOS: juegos y explicaciones. Un paquete por curso y uno «comun» (lo que usan dos cursos o más); se piden al
-//     abrir la primera lección, evaluación o reto de ese curso (js/carga.js). La portada, la Tienda y el inicio no los
-//     necesitan. El reparto no se escribe a mano: se cargan los cursos en Node y se mira qué juego usa cada uno.
+//     abrir un curso (js/carga.js). La portada, la Tienda y el inicio no los necesitan. El reparto no se escribe a mano:
+//     se cargan los cursos en Node y se mira qué juego usa cada uno.
+//   · DATOS: el contenido de cada curso (enunciados, parámetros, retos, simulacros), un paquete por curso. Se pide al
+//     abrir el curso.
 //   · HUELLA: el nombre de cada paquete lleva la huella de su contenido (zuka-a1.3f9c2b7d10.js). Una versión nueva solo
 //     baja los paquetes que cambiaron; el service worker conserva los demás.
 // La lista y el orden salen de index.html (las etiquetas <script defer src="js/…"> de su <template id="fuentes">).
@@ -11,7 +14,7 @@
 //   Escribe los paquetes, borra los viejos, y deja la lista en js/paquetes/lista.js (para la página) y en sw.js (entre
 //   las marcas <paquetes>, para el service worker).
 // Prueba: tests/paquetes.test.js avisa si algo quedó viejo.
-// Specs: docs/superpowers/specs/2026-11-24-arranque-rapido.md y 2026-11-26-arranque-liviano.md
+// Specs: docs/superpowers/specs/2026-11-24-arranque-rapido.md, 2026-11-26-arranque-liviano.md y 2026-11-30-datos-por-curso.md
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -29,6 +32,99 @@ const EN_ARRANQUE = new Set(['js/games/kit.js', 'js/games/formula.js', 'js/games
   'js/games/logica-kit.js', 'js/games/figura-kit.js', 'js/explora.js', 'js/explora-mate.js', 'js/explora-escenas.js']);
 const esDiferido = f => (f.startsWith('js/games/') || /^js\/explora/.test(f)) && !EN_ARRANQUE.has(f);
 
+// DATOS DE LOS CURSOS (spec 2026-11-30-datos-por-curso). El contenido tampoco va en el arranque. En su lugar va un
+// ESQUELETO (lo que pintan el inicio, los mapas, el gimnasio, la lista de simulacros y la Tienda: títulos, ids, videos y,
+// de cada ejercicio, solo su tipo y su juego), que se saca de los datos ya armados. El contenido va en un paquete por
+// curso, que vuelca lo que trae sobre esos mismos objetos (ZUKA_DATOS y ZUKA_EXTRA, js/carga.js). Dos clases de archivo:
+//   · de curso (DATOS): van enteros dentro de una función, arman su curso como siempre y al final se vuelca. De qué curso
+//     es cada uno lo dice su nombre; uno nuevo de js/courses/ que no encaje detiene la herramienta.
+//   · retos de gimnasio y simulacros (EXTRA): un archivo puede servir a varios cursos, así que no viaja su código sino el
+//     resultado: cada paquete lleva, como datos, los retos (y sus conceptos) y los simulacros de sus cursos.
+const DATOS = [
+  ['algebra', /^js\/(courses\/(algebra|mundos-altos)|alg-practica)/],
+  ['trig', /^js\/courses\/trig/],
+  ['calc', /^js\/courses\/calculo/],
+  ['geo', /^js\/courses\/(geometria|vectorial)/],
+  ['euc', /^js\/courses\/euclidiana/],
+  ['preuda', /^js\/courses\/preuda/],
+  ['preicfes', /^js\/courses\/preicfes/],
+];
+const DATOS_OTROS = 'js/data.js';                       // arma COURSES y trae los cursos pequeños (grupo «otros»)
+const DATOS_DE_TODOS = new Set(['js/courses/sin-escribir.js']);   // retoca el curso que encuentre: va en cada paquete
+const DATOS_EN_ARRANQUE = new Set(['js/courses/preicfes-base.js']);   // ICF: ayudantes que comparten Preicfes y las geometrías
+const grupoDeDato = f => {
+  if (DATOS_EN_ARRANQUE.has(f) || esDiferido(f)) return null;
+  if (f === DATOS_OTROS) return 'otros';
+  if (DATOS_DE_TODOS.has(f)) return '*';
+  const d = DATOS.find(([, re]) => re.test(f));
+  if (d) return d[0];
+  if (f.startsWith('js/courses/')) throw new Error(`¿De qué curso es ${f}? Añádelo a DATOS en tools/empaquetar.js`);
+  return null;
+};
+const esDato = f => grupoDeDato(f) !== null;
+const esExtra = f => /^js\/(gimnasio-|simulacro-icf-)[\w-]*\.js$/.test(f);
+
+// Globales que en el arranque existen como esqueleto, con el archivo ante el que va cada uno (su «sitio» en el orden de
+// index.html): ahí nacen o se llenan en la app completa.
+const SITIOS = [
+  ['cursos', f => f === DATOS_OTROS],
+  ['parciales', f => f === 'js/courses/vectorial-base.js'],
+  ['simulacros', f => f.startsWith('js/simulacro-icf-')],
+  ['retos', f => f.startsWith('js/gimnasio-')],
+];
+const CON_ESQUELETO = new Set(['COURSES', 'GVA_PRUEBAS', 'GVA_CORTES']);   // se declaran en datos y también en el esqueleto
+
+// Se corre dentro del contexto donde ya está todo armado. Un ejercicio queda en { type, game } y una escena de respaldo
+// en { d } (su duración); de una pregunta A–D, su mundo y la correcta (califican una prueba vencida). Los enunciados y las
+// notas de repaso salen. Todo lo demás se copia. Nada de eso puede ser una función.
+const MASCARA = `(() => {
+  const fn = [];
+  const esEx = x => typeof x.type === 'string' && 'q' in x && ['mc', 'input', 'order', 'slider', 'play'].includes(x.type);
+  const AD = l => l.map(p => ({ m: p.m, r: p.r }));
+  const cadaUna = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
+  const anda = (x, ruta) => {
+    if (typeof x === 'function') { fn.push(ruta); return undefined; }
+    if (!x || typeof x !== 'object') return x;
+    if (Array.isArray(x)) return x.map((y, i) => anda(y, ruta + '[' + i + ']'));
+    if (esEx(x)) return x.type === 'play' ? { type: x.type, game: x.game } : { type: x.type };
+    const o = {};
+    for (const k of Object.keys(x)) {
+      if (k === 'review' && x.ex && x.lesson) continue;
+      o[k] = k === 'scenes' && Array.isArray(x[k]) ? x[k].map(s => ({ d: s.d }))
+        : k === 'practica' ? cadaUna(x[k], AD) : anda(x[k], ruta + '.' + k);
+    }
+    return o;
+  };
+  const hay = (n, f) => { const v = eval('typeof ' + n + " === 'undefined' ? null : " + n); return v ? f(v) : null; };
+  return JSON.stringify({
+    cursos: COURSES.map(c => anda(c, c.id)),
+    parciales: hay('GVA_PRUEBAS', l => anda(l, 'GVA_PRUEBAS')),
+    cortes: hay('GVA_CORTES', l => anda(l, 'GVA_CORTES')),
+    simulacros: hay('PI_SIMULACROS', l => l.map(s => ({ ...s, textos: {}, pruebas: cadaUna(s.pruebas, AD) }))),
+    retos: hay('GYM_RETOS', l => l.map(r => ({ id: r.id, after: r.after, level: r.level, title: r.title, strategy: r.strategy,
+      steps: r.steps.map((s, i) => (s.ex ? { ex: anda(s.ex, r.id + '.' + i) } : {})) }))),
+    fn,
+  });
+})()`;
+
+// El contenido de los retos, conceptos y simulacros, como datos puros: lo que se perdería al pasarlo a JSON detiene todo.
+const EXTRAS = `(() => {
+  const mal = [];
+  const mira = (x, ruta) => {
+    if (typeof x === 'function' || (typeof x === 'number' && !Number.isFinite(x))) { mal.push(ruta); return; }
+    if (!x || typeof x !== 'object') return;
+    if (!Array.isArray(x) && Object.getPrototypeOf(x) !== Object.prototype && Object.getPrototypeOf(x) !== null) { mal.push(ruta); return; }
+    for (const k of Object.keys(x)) mira(x[k], ruta + '.' + k);
+  };
+  const retos = typeof GYM_RETOS === 'undefined' ? [] : GYM_RETOS, simulacros = typeof PI_SIMULACROS === 'undefined' ? [] : PI_SIMULACROS;
+  const conceptos = typeof CONCEPTOS === 'undefined' ? {} : CONCEPTOS;
+  mira(retos, 'GYM_RETOS'); mira(simulacros, 'PI_SIMULACROS'); mira(conceptos, 'CONCEPTOS');
+  return JSON.stringify({ retos, simulacros, conceptos, mal });
+})()`;
+
+// El JSON como literal de una cadena entre comillas simples (JSON.parse es más rápido que el literal equivalente).
+const comoTexto = v => `JSON.parse('${JSON.stringify(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}')`;
+
 const lee = (f, root = ROOT) => fs.readFileSync(path.join(root, f), 'utf8').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
 const huella = txt => crypto.createHash('sha256').update(txt).digest('hex').slice(0, 10);
 
@@ -36,6 +132,13 @@ const huella = txt => crypto.createHash('sha256').update(txt).digest('hex').slic
 function fuentes(root = ROOT) {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   return [...html.matchAll(/<script defer src="((?!https?:)[^"]+)"><\/script>/g)].map(m => m[1]);
+}
+
+// Un archivo de datos, de retos o de juegos que falle en Node dejaría su contenido fuera sin avisar (sus retos, por
+// ejemplo, ya no corren en el navegador): la herramienta se detiene. app.js y compañía arrancan la interfaz: ahí es normal.
+function revisaCarga(fallos) {
+  const graves = fallos.filter(t => { const f = t.slice(0, t.indexOf(': ')); return esDiferido(f) || esDato(f) || esExtra(f); });
+  if (graves.length) throw new Error(`No se pudieron cargar en Node: ${graves.slice(0, 5).join(' | ')}`);
 }
 
 // El reparto: { arranque: [archivos], grupos: { comun: [...], algebra: [...], … }, explora: [lecciones con explicación] }.
@@ -47,7 +150,9 @@ function plan() {
   if (memo) return memo;
   const { carga, declara } = require('./juegos-en-uso');
   const lista = fuentes(), dif = lista.filter(esDiferido);
-  const { ctx, registra, aporta } = carga(lista, esDiferido);
+  const enArranque = f => !esDiferido(f) && !esDato(f) && !esExtra(f);
+  const { ctx, registra, aporta, fallos } = carga(lista, f => esDiferido(f) || esExtra(f));
+  revisaCarga(fallos);
   const corre = js => vm.runInContext(js, ctx);
   const txt = Object.fromEntries(dif.map(f => [f, lee(f)]));
   const dueño = {};
@@ -102,7 +207,7 @@ function plan() {
   // Lo que el arranque nombra (figura-kit.js lee las tablas XG.ROTULA de rotula-mueve.js al comprobar) hace falta en
   // cualquier curso: al común. Y un archivo que no registra juegos pero nombra los de otros (esas mismas tablas) sirve a
   // todos los cursos de esos juegos.
-  const arranque = lista.filter(f => !esDiferido(f)).map(f => lee(f)).join('\n');
+  const arranque = lista.filter(enArranque).map(f => lee(f)).join('\n');
   const paraArranque = Object.keys(apo).filter(a => /^[\w$]+\.[A-Za-z_$][\w$]*$/.test(a) && !/^(GAMES|EXPLORA|GUIDES)\./.test(a) && arranque.includes(a));
   for (const a of paraArranque) cursos.forEach(c => de[apo[a]].add(c));
   for (const f of dif) {
@@ -117,26 +222,110 @@ function plan() {
     const g = de[f].size === 1 ? [...de[f]][0] : 'comun';
     (grupos[g] = grupos[g] || []).push(f);
   }
-  return (memo = { arranque: lista.filter(f => !esDiferido(f)), grupos, explora, cursos, paraArranque });
+  // ---- datos de los cursos ----
+  const datosDe = {}, cursoDatos = {};   // grupo → archivos; curso → grupo
+  for (const f of lista) {
+    const g = grupoDeDato(f);
+    if (g && g !== '*') (datosDe[g] = datosDe[g] || []).push(f);
+  }
+  for (const g of Object.keys(datosDe)) datosDe[g] = lista.filter(f => datosDe[g].includes(f) || grupoDeDato(f) === '*');
+  for (const c of cursos) cursoDatos[c] = datosDe[c] ? c : 'otros';
+  // Fuera de los datos nadie puede usar un nombre que declaran: dejaría de existir en el arranque. (Los de CON_ESQUELETO sí.)
+  const declDatos = {};
+  for (const f of lista.filter(x => esDato(x) || esExtra(x))) for (const n of declara(lee(f))) if (n.length > 2) declDatos[n] = f;
+  for (const f of lista.filter(enArranque)) {
+    const t = lee(f).replace(/(^|\s)\/\/[^\n]*/g, '$1');   // sin comentarios: nombrar ahí un archivo o una función no es usarla
+    for (const n in declDatos) {
+      if (!CON_ESQUELETO.has(n) && new RegExp(`(^|[^\\w$.'"-])${esc(n)}(?![\\w$'"-])`).test(t)) {
+        throw new Error(`${f} usa ${n}, que declara ${declDatos[n]} (datos de un curso, ya no van en el arranque): pásalo a DATOS_EN_ARRANQUE o no lo uses fuera`);
+      }
+    }
+  }
+  // ---- retos y simulacros de cada paquete ----
+  const x = JSON.parse(corre(EXTRAS));
+  if (x.mal.length) throw new Error(`Esto de los retos o simulacros no se puede pasar a datos (${x.mal.slice(0, 5).join(', ')})`);
+  const extras = {}, de1 = g => (extras[g] = extras[g] || { GYM_RETOS: [], CONCEPTOS: {}, PI_SIMULACROS: [] });
+  for (const r of x.retos) {
+    const grupos = new Set(r.after.filter(id => leccion[id]).map(id => cursoDatos[leccion[id]]));
+    if (!grupos.size) throw new Error(`El reto ${r.id} no abre con ninguna lección que exista (after: ${r.after.join(', ')})`);
+    for (const g of grupos) {
+      de1(g).GYM_RETOS.push(r);
+      for (const s of r.steps) if (s.concept && x.conceptos[s.concept]) de1(g).CONCEPTOS[s.concept] = x.conceptos[s.concept];
+    }
+  }
+  // Un concepto que añaden los archivos de retos y que ningún reto nombra va con los que sí se nombran de ahí.
+  const nuevos = lista.filter(esExtra).flatMap(f => aporta[f] || []).filter(a => a.startsWith('CONCEPTOS.')).map(a => a.slice('CONCEPTOS.'.length));
+  const conNuevos = Object.keys(extras).filter(g => nuevos.some(k => extras[g].CONCEPTOS[k]));
+  for (const k of nuevos) if (!Object.values(extras).some(e => e.CONCEPTOS[k])) for (const g of conNuevos) extras[g].CONCEPTOS[k] = x.conceptos[k];
+  if (x.simulacros.length) de1(cursoDatos.preicfes).PI_SIMULACROS = x.simulacros;
+  // ---- esqueletos ----
+  const m = JSON.parse(corre(MASCARA));
+  if (m.fn.length) throw new Error(`Hay funciones en los datos fuera de los ejercicios (${m.fn.slice(0, 5).join(', ')}): el esqueleto no las puede llevar`);
+  const textos = {
+    cursos: `const COURSES = ${comoTexto(m.cursos)};`,
+    parciales: m.parciales && `const GVA_PRUEBAS = ${comoTexto(m.parciales)}, GVA_CORTES = ${comoTexto(m.cortes)};`,
+    simulacros: m.simulacros && `PI_SIMULACROS.push(...${comoTexto(m.simulacros)});`,
+    retos: m.retos && `GYM_RETOS.push(...${comoTexto(m.retos)});`,
+  };
+  const paraArr = lista.filter(enArranque);
+  const esqueletos = SITIOS.filter(([n]) => textos[n]).map(([nombre, es]) => ({
+    nombre,
+    tras: lista.slice(0, lista.findIndex(es)).filter(f => paraArr.includes(f)).length,   // cuántos del arranque van antes
+    txt: `// Esqueleto (${nombre}): lo saca tools/empaquetar.js de los datos ya armados; el contenido llega con su curso.\n${textos[nombre]}\n`,
+  }));
+  return (memo = { arranque: paraArr, esqueletos, datos: datosDe, cursoDatos, declDatos, extras, grupos, explora, cursos, paraArranque });
 }
 
 // Cada archivo va tras un «;» y un rótulo con su ruta: así un archivo sin punto y coma final no se pega al siguiente.
-const junta = archivos => `// Generado por tools/empaquetar.js: no editar a mano.\n` +
-  archivos.map(f => { const t = lee(f); return `;\n//#archivo ${f}\n${t}${t.endsWith('\n') ? '' : '\n'}`; }).join('');
+const trozo = f => { const t = lee(f); return `;\n//#archivo ${f}\n${t}${t.endsWith('\n') ? '' : '\n'}`; };
+const CABEZA = `// Generado por tools/empaquetar.js: no editar a mano.\n`;
+const junta = archivos => CABEZA + archivos.map(trozo).join('');
+
+// El paquete de datos de un grupo: sus archivos dentro de una función (sus nombres no salen de ahí), con un COURSES
+// propio que tapa al esqueleto mientras se arman, y al final el volcado. En «otros» va data.js, que nombra a todos los
+// cursos: los que no están se le dan vacíos. Detrás, los retos, conceptos y simulacros de sus cursos.
+function juntaDatos(grupo, archivos, p) {
+  const lista = fuentes(), en = f => lista.indexOf(f), corte = en(DATOS_OTROS);
+  const suyos = Object.keys(p.declDatos).filter(n => /^COURSE_/.test(n) && archivos.includes(p.declDatos[n]));
+  const ajenos = Object.keys(p.declDatos).filter(n => /^COURSE_/.test(n) && !archivos.includes(p.declDatos[n]));
+  let out = CABEZA + '(function () {\n';
+  if (grupo === 'otros') out += `var ${ajenos.map(n => `${n} = { units: [] }`).join(', ')};\n`;
+  const propio = `;\nconst COURSES = [${suyos.filter(n => en(p.declDatos[n]) < corte).join(', ')}];\n`;
+  let puesto = grupo === 'otros';
+  for (const f of archivos) {
+    if (!puesto && en(f) > corte) { out += propio; puesto = true; }
+    out += trozo(f);
+  }
+  if (!puesto) out += propio;
+  out += ';\nZUKA_DATOS(COURSES);\n';
+  if (archivos.some(f => p.declDatos.GVA_PRUEBAS === f)) out += 'ZUKA_EXTRA({ GVA_PRUEBAS });\n';
+  out += '})();\n';
+  if (p.extras[grupo]) out += `ZUKA_EXTRA(${comoTexto(p.extras[grupo])});\n`;
+  return out;
+}
 
 // { archivos: { 'js/paquetes/zuka-a1.<huella>.js': texto, … }, lista: { arranque: [nombres], comun, cursos: { id: nombre }, explora: [ids] } }
 // El arranque va en PARTES trozos seguidos de peso parecido.
 const TOPE = 900 * 1024;   // ningún paquete diferido pasa de 1 MB
 function empaqueta() {
   const p = plan(), archivos = {};
-  const pon = (clave, lista) => { const txt = junta(lista), nombre = `${DIR}/zuka-${clave}.${huella(txt)}.js`; archivos[nombre] = txt; return nombre; };
-  const peso = Object.fromEntries(p.arranque.map(f => [f, lee(f).length]));
-  const total = p.arranque.reduce((n, f) => n + peso[f], 0);
+  const guarda = (clave, txt) => { const nombre = `${DIR}/zuka-${clave}.${huella(txt)}.js`; archivos[nombre] = txt; return nombre; };
+  const pon = (clave, lista) => guarda(clave, junta(lista));
+  // Cada esqueleto va en su sitio del orden de index.html, como una pieza más del arranque.
+  const piezas = [];
+  const esqueletos = i => p.esqueletos.filter(e => e.tras === i).forEach(e => piezas.push(`;\n//#esqueleto ${e.nombre}\n${e.txt}`));
+  p.arranque.forEach((f, i) => { esqueletos(i); piezas.push(trozo(f)); });
+  esqueletos(p.arranque.length);
+  // Los retos y simulacros no viajan como archivos: aquí queda dicho cuáles van dentro, ya convertidos en datos.
+  piezas.push(`;
+${fuentes().filter(esExtra).map(f => `//#convertido ${f}
+`).join('')}`);
+  const total = piezas.reduce((n, t) => n + t.length, 0);
   const partes = Array.from({ length: PARTES }, () => []);
   let suma = 0;
-  for (const f of p.arranque) {
-    partes[Math.min(PARTES - 1, Math.floor(suma / (total / PARTES)))].push(f);
-    suma += peso[f];
+  for (const t of piezas) {
+    partes[Math.min(PARTES - 1, Math.floor(suma / (total / PARTES)))].push(t);
+    suma += t.length;
   }
   // Un grupo que pasa de TOPE va en trozos seguidos (`clave`, `clave2`…): la lista lleva entonces un arreglo, en orden. Vale para
   // los cursos grandes y para el común, que crece con los juegos que comparten los cursos.
@@ -151,8 +340,11 @@ function empaqueta() {
     const nombres = trozos.map((t, i) => pon(i ? `${clave}${i + 1}` : clave, t));
     return nombres.length === 1 ? nombres[0] : nombres;
   };
-  const lista = { arranque: partes.map((x, i) => pon(`a${i + 1}`, x)), comun: trocea('comun', p.grupos.comun), cursos: {}, explora: p.explora };
+  const lista = { arranque: partes.map((x, i) => guarda(`a${i + 1}`, CABEZA + x.join(''))), comun: trocea('comun', p.grupos.comun), cursos: {}, datos: {}, explora: p.explora };
   for (const c of p.cursos) if (p.grupos[c]) lista.cursos[c] = trocea(c, p.grupos[c]);
+  const deGrupo = {};
+  for (const g of Object.keys(p.datos)) deGrupo[g] = guarda(`d-${g}`, juntaDatos(g, p.datos[g], p));
+  for (const c of p.cursos) lista.datos[c] = deGrupo[p.cursoDatos[c]];
   return { archivos, lista };
 }
 
@@ -163,7 +355,8 @@ const textoLista = lista => `// Generado por tools/empaquetar.js: no editar a ma
 const MARCAS = /\/\/ <paquetes>[\s\S]*?\/\/ <\/paquetes>/;
 function textoSW(sw, lista) {
   const dif = [lista.comun, ...Object.values(lista.cursos)].flat();
-  return sw.replace(MARCAS, `// <paquetes> Generado por tools/empaquetar.js: no editar a mano.\nconst ARRANQUE = ${JSON.stringify(lista.arranque)};\nconst DIFERIDOS = ${JSON.stringify(dif)};\n// </paquetes>`);
+  const datos = [...new Set(Object.values(lista.datos))];
+  return sw.replace(MARCAS, `// <paquetes> Generado por tools/empaquetar.js: no editar a mano.\nconst ARRANQUE = ${JSON.stringify(lista.arranque)};\nconst DIFERIDOS = ${JSON.stringify(dif)};\nconst DATOS = ${JSON.stringify(datos)};\n// </paquetes>`);
 }
 
 if (require.main === module) {
@@ -182,10 +375,10 @@ if (require.main === module) {
   escribe(LISTA, textoLista(lista));
   escribe('sw.js', textoSW(lee('sw.js'), lista));
   const kb = l => (l.reduce((n, f) => n + archivos[f].length, 0) / 1024).toFixed(0);
-  console.log(`arranque ${kb(lista.arranque)} KB; diferido ${kb([lista.comun, ...Object.values(lista.cursos)].flat())} KB`);
+  console.log(`arranque ${kb(lista.arranque)} KB; juegos y explicaciones ${kb([lista.comun, ...Object.values(lista.cursos)].flat())} KB; datos de los cursos ${kb([...new Set(Object.values(lista.datos))])} KB`);
 }
 
-module.exports = { fuentes, plan, empaqueta, textoLista, textoSW, esDiferido, EN_ARRANQUE, PARTES, DIR, LISTA, huella };
+module.exports = { fuentes, plan, empaqueta, textoLista, textoSW, esDiferido, esDato, esExtra, grupoDeDato, revisaCarga, EN_ARRANQUE, PARTES, DIR, LISTA, huella };
 
 // El portal de instituciones no pasa por la caché de la app: carga su propia copia (si no, portal nuevo con cuentas viejas).
 // Solo al correr la herramienta: importarla (las pruebas lo hacen) no escribe nada.

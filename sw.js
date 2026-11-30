@@ -8,18 +8,22 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v454';
+const VERSION = 'zuka-v455';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
-// DIFERIDOS, los juegos y explicaciones de cada curso (js/carga.js los pide al abrir una lección): se guardan también al
-// instalar, para que todo funcione sin conexión, pero si uno falla no detiene la instalación.
+// DIFERIDOS, los juegos y explicaciones de cada curso (js/carga.js los pide al abrir el curso): se guardan también al
+// instalar, pero si uno falla no detiene la instalación. DATOS, el contenido de cada curso: no se baja al instalar sino
+// al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
+// y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.4c1e700559.js","js/paquetes/zuka-a2.4ebe4dd9d6.js","js/paquetes/zuka-a3.ec11fab2df.js","js/paquetes/zuka-a4.3eec68826f.js","js/paquetes/zuka-a5.7952b94988.js","js/paquetes/zuka-a6.41c69535fd.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.2473403e33.js","js/paquetes/zuka-a2.1c08cf38fa.js","js/paquetes/zuka-a3.a03cfb2cb7.js","js/paquetes/zuka-a4.d67f040993.js","js/paquetes/zuka-a5.375520c0fb.js","js/paquetes/zuka-a6.a2389dba26.js"];
 const DIFERIDOS = ["js/paquetes/zuka-comun.089bdada22.js","js/paquetes/zuka-comun2.0feb04625b.js","js/paquetes/zuka-algebra.e64ed10caf.js","js/paquetes/zuka-trig.ef6189aba1.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.b81cc37f12.js","js/paquetes/zuka-euc.66840feb17.js","js/paquetes/zuka-preuda.257aaeebb4.js","js/paquetes/zuka-preicfes.242f472911.js","js/paquetes/zuka-preicfes2.cdf96cf066.js"];
+const DATOS = ["js/paquetes/zuka-d-algebra.c04c36e771.js","js/paquetes/zuka-d-trig.26a1bc95f0.js","js/paquetes/zuka-d-calc.b7dc879e32.js","js/paquetes/zuka-d-geo.2a8dddbdb3.js","js/paquetes/zuka-d-euc.1a169c5355.js","js/paquetes/zuka-d-preuda.24ecd0db63.js","js/paquetes/zuka-d-preicfes.94365523c5.js","js/paquetes/zuka-d-otros.c2122b90ab.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);
+const deCurso = url => (/zuka-(d-[a-z0-9]+)\.[0-9a-f]{10}\.js/.exec(url) || [])[1];
 const SHELL = [
   './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/explora.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css',
   'js/paquetes/lista.js',
@@ -58,7 +62,12 @@ self.addEventListener('install', e => {
   // De los paquetes solo se baja el que no esté ya guardado (su nombre dice su contenido).
   const guarda = (c, u) => Promise.resolve(c.match(u)).then(hit => hit || c.add(u));
   const paquetes = caches.open(PAQUETES).then(c => Promise.all(ARRANQUE.map(u => guarda(c, u)))
-    .then(() => Promise.all(DIFERIDOS.map(u => guarda(c, u).catch(() => {})))));
+    .then(() => Promise.resolve().then(() => c.keys()).catch(() => []))   // sin poder mirar lo guardado, la versión se instala igual
+    .then(ks => {
+      const tenia = new Set((ks || []).map(k => deCurso(k.url)).filter(Boolean));
+      return Promise.all(DATOS.filter(u => tenia.has(deCurso(u))).map(u => guarda(c, u))
+        .concat(DIFERIDOS.map(u => guarda(c, u).catch(() => {}))));
+    }));
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => paquetes).then(() => caches.open(CDN_CACHE)).then(c => Promise.all(CDN.map(u =>
     Promise.resolve().then(() => c.match(u)).then(hit => hit || caches.match(u).then(vieja => (vieja && vieja.type !== 'opaque' ? c.put(u, vieja)
       : Promise.race([c.add(u), wait(CDN_TIMEOUT)])))).catch(() => {})))));
@@ -78,7 +87,7 @@ self.addEventListener('activate', e => {
     .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== VOZ && k !== CDN_CACHE && k !== PAQUETES).map(k => caches.delete(k))))
     // Los paquetes de versiones anteriores que esta ya no usa se sueltan; los que no cambiaron se quedan.
     .then(() => caches.open(PAQUETES)).then(c => Promise.resolve(c.keys()).then(ks => {
-      const vivos = new Set(ARRANQUE.concat(DIFERIDOS).map(u => new URL(u, self.location.origin + '/').pathname));
+      const vivos = new Set(ARRANQUE.concat(DIFERIDOS, DATOS).map(u => new URL(u, self.location.origin + '/').pathname));
       return Promise.all((ks || []).filter(k => !vivos.has(new URL(k.url).pathname)).map(k => c.delete(k)));
     })).catch(() => {})
     .then(() => self.clients.claim()));
@@ -119,6 +128,8 @@ self.addEventListener('fetch', e => {
   if (sameOrigin && /\/media\//.test(new URL(req.url).pathname)) return;
   // El panel /admin y lo de instituciones son solo con conexión: no pasan por la caché.
   if (sameOrigin && /\/(admin|instituciones)(\/|$)/.test(new URL(req.url).pathname)) return;
+  // La lista de paquetes pedida «?red» es para saber qué hay publicado ahora (js/carga.js): no sale de ninguna caché.
+  if (sameOrigin && /\/js\/paquetes\/lista\.js$/.test(new URL(req.url).pathname) && /[?&]red=/.test(new URL(req.url).search)) return;
   // YouTube maneja su propia caché; guardar su API dejaría una versión vieja. Supabase (cuenta, plan,
   // progreso) siempre va a la red: una respuesta guardada mostraría un plan viejo.
   if (/youtube|ytimg|googlevideo|b-cdn\.net|mediadelivery\.net|supabase\.co/.test(new URL(req.url).hostname)) return;
