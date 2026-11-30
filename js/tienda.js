@@ -21,7 +21,7 @@ const direccionError = d => [['nombre', 'Escribe quién recibe.'], ['telefono', 
 
 // ---------- datos ----------
 // Tienda.* se llena al entrar (artículos, envíos y libros son públicos; lo demás es de la cuenta).
-const Tienda = { arts: [], envios: [], libros: [], mios: [], saldo: { general: 0, universidad: 0, grupo: 0 }, pedidos: [], carro: {}, vista: 'todo', cargada: false };
+const Tienda = { arts: [], envios: [], libros: [], mios: [], propios: [], saldo: { general: 0, universidad: 0, grupo: 0 }, pedidos: [], carro: {}, vista: 'todo', cargada: false };
 async function tiendaCarga() {
   if (!Cuenta.sb) return false;
   const [a, e, l] = await Promise.all([Cuenta.sb.from('articulos').select('*'), Cuenta.sb.from('envios').select('*'), Cuenta.sb.from('libros').select('*')]);
@@ -36,16 +36,25 @@ async function tiendaCarga() {
   return tiendaMios();
 }
 async function tiendaMios() {
-  if (!Cuenta.sb || !Cuenta.user) { Tienda.mios = []; Tienda.pedidos = []; return true; }
+  if (!Cuenta.sb || !Cuenta.user) { Tienda.mios = []; Tienda.propios = []; Tienda.pedidos = []; return true; }
   const uid = Cuenta.user.id;
-  const [m, s, p] = await Promise.all([Cuenta.sb.from('libros_acceso').select('libro,hasta').eq('usuario', uid), Cuenta.sb.rpc('mi_saldo'), Cuenta.sb.from('pedidos').select('*').eq('usuario', uid)]);
+  const [m, s, p, a] = await Promise.all([Cuenta.sb.from('libros_acceso').select('libro,hasta').eq('usuario', uid), Cuenta.sb.rpc('mi_saldo'), Cuenta.sb.from('pedidos').select('*').eq('usuario', uid),
+    Cuenta.sb.from('accesos').select('curso,tipo,hasta').eq('usuario', uid)]);   // lo propio, sin mezclar con lo de la institución
   if (!Cuenta.user || Cuenta.user.id !== uid) return false;
   if (m.data) Tienda.mios = m.data.filter(x => vigente(x.hasta, Date.now()));
+  if (a.data) Tienda.propios = a.data;
   if (s.data) Tienda.saldo = s.data;
   if (p.data) Tienda.pedidos = p.data.sort((x, y) => y.id - x.id);
   return true;
 }
-const libroMio = id => cuentaEsAdmin() || Tienda.mios.some(x => x.libro === id);
+// Los libros de un curso vienen con él (pedido del 2026-11-30): con un pago propio y vigente (no la prueba ni el contrato de una
+// institución) se leen sin activarlos aparte. El servidor lo comprueba igual (privado.puede_leer). Pura.
+const librosDeCurso = (libros, propios, ahora) => (libros || []).filter(l => l.curso && (propios || []).some(a => a.curso === l.curso && a.tipo === 'pago' && !!a.hasta && vigente(a.hasta, ahora)));
+const libroTengo = id => Tienda.mios.some(x => x.libro === id) || librosDeCurso(Tienda.libros, Tienda.propios, Date.now()).some(l => l.id === id);
+const libroMio = id => cuentaEsAdmin() || libroTengo(id);
+const cursoLibro = l => l.curso || 'preuda';   // antes de la migración, los cuatro del Preuniversitario
+// ¿El curso trae libros que ya se pueden leer?
+const cursoTraeLibros = id => Tienda.libros.some(l => l.curso === id && libroListo(l));
 const libroListo = l => l.publicado && l.version > 0 && l.paginas > 0;
 const conPlan = () => tienePago((Cuenta.accesos || []).filter(a => !a.institucion));   // lo que da una institución no es una compra
 const carroItems = () => Object.entries(Tienda.carro).filter(([id]) => Tienda.arts.some(a => a.id === id)).map(([id, cantidad]) => ({ id, cantidad }));
@@ -85,6 +94,11 @@ const tiendaHorasOk = () => conPlan() || cuentaEsAdmin() || carroItems().some(x 
 const tiendaBoton = a => `<span class="td-ctl" data-ctl="${esc(a.id)}">${tiendaBotonIn(a)}</span>`;
 function tiendaBotonIn(a) {
   const n = Tienda.carro[a.id] || 0;
+  // quien ya los lee por su curso no tiene por qué pagar el paquete digital
+  if (a.tipo === 'digital' && !n && ((a.da || {}).libros || []).length) {
+    const delCurso = librosDeCurso(Tienda.libros, Tienda.propios, Date.now()).map(l => l.id);
+    if (a.da.libros.every(id => delCurso.includes(id))) return '<small class="td-plan td-solo">Ya los tienes con tu curso</small>';
+  }
   if (a.tipo === 'asesoria' && !n && !tiendaHorasOk()) return '<small class="td-plan td-solo">Con un curso comprado</small>';
   if (!n) return `<button class="btn sm main brand" type="button" data-mas="${a.id}">Añadir<span class="td-sr"> ${esc(a.nombre)}</span></button>`;
   return a.tipo === 'fisico' || a.tipo === 'asesoria'
@@ -131,16 +145,17 @@ function tiendaCursoHTML(c) {
   return `<article class="td-curso" data-curso="${esc(c.id)}" style="--c:${c.color};${tiendaColor(c.id)}"><div class="td-escena luz">${accesoPill(a)}<span class="td-artes">${courseArt(c, 'xl')}</span></div>
     <div class="td-cont"><h3>${esc(c.name)}</h3><p>${esc(c.tagline || '')}</p>
       <p class="td-datos"><span><b>${c.units.length}</b> ${c.units.length === 1 ? 'mundo' : 'mundos'}</span><span><b>${lessonsOf(c).length}</b> lecciones</span><span><b>${ex}</b> ejercicios</span></p>
+      ${cursoTraeLibros(c.id) ? '<p class="td-incluye">Incluye sus libros digitales mientras dure el curso.</p>' : ''}
       <div class="td-mundos" tabindex="0" role="group" aria-label="Mundos de ${esc(c.name)}">${c.units.slice(0, 14).map(u => { const w = WORLDS[u.world] || { name: u.title }; return `<figure><span class="world-art" aria-hidden="true">${w.art || ''}</span><figcaption>${esc(w.name)}</figcaption></figure>`; }).join('')}${c.units.length > 14 ? `<p>y ${c.units.length - 14} más</p>` : ''}</div>
       ${ps.length > 1 ? `<div class="td-dur" role="radiogroup" aria-label="Duración de ${esc(c.name)}">${ps.map(p => `<button type="button" role="radio" aria-checked="${p === sel}" data-dur="${esc(p.id)}" data-de="${esc(c.id)}">${mesesTexto(p.meses)}</button>`).join('')}</div>` : ''}
       <div class="td-pie"><span><strong class="td-precio" data-v-precio="${sel && sel.precio != null ? sel.precio : ''}">${sel && sel.precio != null ? cop(sel.precio) : 'Por WhatsApp'}</strong><small class="td-plan">${!sel ? '' : sel.precio != null && sel.meses > 1 ? `${mesesTexto(sel.meses)} · ${cop(sel.precio / sel.meses)} al mes` : mesesTexto(sel.meses)}</small></span>
         <button class="btn ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-compra="${esc(c.id)}">${tiene ? 'Renovar' : 'Comprar'}</button></div></div></article>`;
 }
 const tiendaJuegos = tipo => tiendaDe(tipo).filter(a => ((tipo === 'fisico' ? a.da.fisicos : a.da.libros) || []).length > 1);
-const librosPaginas = () => Tienda.libros.reduce((s, l) => s + (l.paginas || 0), 0);
+const librosPaginas = ls => ls.reduce((s, l) => s + (l.paginas || 0), 0);
 // Paquete de libros: banda ancha con los tomos abiertos en abanico y lo que trae.
-const tiendaJuegoHTML = a => `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" data-lleva="${esc(a.id)}" style="${tiendaColor('preuda')}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(Tienda.libros.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${librosPaginas() ? `<p class="td-pags"><b>${librosPaginas()}</b> páginas a color en total</p>` : ''}
-  <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div><div class="td-escena">${tiendaPila(Tienda.libros.map(l => l.id))}</div></article>`;
+const tiendaJuegoHTML = a => { const ids = a.da.fisicos || a.da.libros || [], ls = Tienda.libros.filter(l => ids.includes(l.id)), pags = librosPaginas(ls); return `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" data-lleva="${esc(a.id)}" style="${tiendaColor('preuda')}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(ls.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${pags ? `<p class="td-pags"><b>${pags}</b> páginas a color en total</p>` : ''}
+  <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div><div class="td-escena">${tiendaPila(ids)}</div></article>`; };
 const tiendaBandas = () => tiendaLista('td-bandas', [...tiendaJuegos('fisico'), ...tiendaJuegos('digital')].map(tiendaJuegoHTML).join(''));
 // Cada tomo se mira y se gira; se compra el paquete.
 function tiendaLibroHTML(l) {
@@ -341,7 +356,7 @@ function tiendaVistaHTML() {
     return `${tiendaHeroHTML()}${tiendaConfiaHTML()}${Tienda.cargada ? '' : silueta('tarjetas', 3)}`
       + tiendaSec('Paquetes', tiendaLista('td-paqs', tiendaDe('paquete').map(tiendaPaqHTML).join('')), '', 'Todo junto sale mejor.')
       + tiendaSec('Cursos', tiendaCursosHTML(), 'cursos', 'Elige el tiempo y empieza hoy.')
-      + tiendaSec('Libros', tiendaBandas(), 'libros', 'Los cuatro en un paquete: impresos en tu casa o digitales en la app.')
+      + tiendaSec('Libros', tiendaBandas(), 'libros', 'Los del Preuniversitario en un paquete: impresos en tu casa o digitales en la app. Con el curso, los digitales ya vienen.')
       + tiendaSec('Asesorías', tiendaDe('asesoria').length ? `<div class="td-dialhueco">${tiendaDialHTML()}</div>` : '', 'asesorias', 'Una hora con un profe, sobre lo que más te cuesta.');
   }
   if (Tienda.vista === 'cursos') {
@@ -349,8 +364,8 @@ function tiendaVistaHTML() {
   }
   if (Tienda.vista === 'libros') {
     return `${tiendaBandas() || (Tienda.cargada ? '<p class="td-vacio">El paquete no está disponible por ahora. Escríbenos por WhatsApp y te avisamos.</p>' : '')}
-      ${tiendaSec('Lo que trae el paquete', tiendaLista('td-libros', Tienda.libros.map(tiendaLibroHTML).join('')), '', 'Gíralos y mira la muestra de cada uno.')}
-      <p class="td-nota">Los libros se venden solo en el paquete de los cuatro. Los digitales se leen dentro de la app por 12 meses, con conexión; no se descargan. Los impresos se envían a todo el país.</p>`;
+      ${tiendaSec('Lo que trae el paquete', tiendaLista('td-libros', Tienda.libros.filter(l => cursoLibro(l) === 'preuda').map(tiendaLibroHTML).join('')), '', 'Gíralos y mira la muestra de cada uno.')}
+      <p class="td-nota">Si compras el curso, sus libros digitales ya vienen. Aparte, los libros se venden solo en el paquete de los cuatro. Los digitales se leen dentro de la app por 12 meses, con conexión; no se descargan. Los impresos se envían a todo el país.</p>`;
   }
   if (Tienda.vista === 'asesorias') {
     const s = Tienda.saldo, hay = s.general + s.universidad;
@@ -475,21 +490,26 @@ function tiendaListo(p) {
 }
 
 // ---------- libros dentro de la app ----------
-// Estante en la portada del Preuniversitario y en «Tú».
-function librosHTML(soloMios = false) {
-  const ls = Tienda.libros.filter(l => (soloMios ? libroListo(l) && Tienda.mios.some(x => x.libro === l.id) : true));
-  if (!ls.length || (!soloMios && !Tienda.arts.length)) return '';
-  return `<section class="td-estante"><div class="acct-head"><h2>${soloMios ? 'Mis libros' : 'Libros del Preuniversitario'}</h2>${soloMios ? '' : '<button class="link-btn" type="button" data-tienda="libros">Ver el paquete</button>'}</div>
-    <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-libro="${l.id}" aria-label="${esc(l.titulo)}: ${libroMio(l.id) && libroListo(l) ? 'leer' : 'ver en la tienda'}">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>${libroMio(l.id) && libroListo(l) ? 'Leer' : esc(l.subtitulo)}</small></button>`).join('')}</div></section>`;
+// Estante en la portada del Preuniversitario o del Preicfes y en «Tú».
+function librosHTML(soloMios = false, curso = 'preuda') {
+  let ls = Tienda.libros.filter(l => (soloMios ? libroListo(l) && libroTengo(l.id) : cursoLibro(l) === curso));
+  const pre = curso === 'preuda';
+  if (!soloMios && !pre) ls = ls.filter(libroListo);   // del Preicfes solo los que ya se pueden leer
+  if (!ls.length || (!soloMios && pre && !Tienda.arts.length)) return '';
+  const que = l => (libroListo(l) && libroMio(l.id) ? 'leer' : cursoLibro(l) === 'preuda' ? 'ver en la tienda' : 'ver la muestra');
+  return `<section class="td-estante"><div class="acct-head"><h2>${soloMios ? 'Mis libros' : pre ? 'Libros del Preuniversitario' : 'Libros del Preicfes'}</h2>${soloMios || !pre ? '' : '<button class="link-btn" type="button" data-tienda="libros">Ver el paquete</button>'}</div>
+    ${!soloMios && cursoTraeLibros(curso) ? '<p class="td-incluye">Vienen en digital con el curso.</p>' : ''}
+    <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-libro="${l.id}" aria-label="${esc(l.titulo)}: ${que(l)}">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>${que(l) === 'leer' ? 'Leer' : esc(l.subtitulo)}</small></button>`).join('')}</div></section>`;
 }
 function bindLibros(root) {
   root.querySelectorAll('[data-tienda]').forEach(b => { b.onclick = () => openTienda(b.dataset.tienda); });
-  root.querySelectorAll('[data-libro]').forEach(b => { b.onclick = () => { const l = Tienda.libros.find(x => x.id === +b.dataset.libro); return l && libroMio(l.id) && libroListo(l) ? openLector(l.id) : openTienda('libros'); }; });
+  // Lo propio se lee; del Preuniversitario sin comprar, a la tienda; de otro curso, la muestra.
+  root.querySelectorAll('[data-libro]').forEach(b => { b.onclick = () => { const l = Tienda.libros.find(x => x.id === +b.dataset.libro); return l && libroListo(l) && (libroMio(l.id) || cursoLibro(l) !== 'preuda') ? openLector(l.id) : openTienda('libros'); }; });
 }
 // Al cerrar sesión no queda nada de la cuenta.
 function tiendaFuera() {
   if (lector) lectorCerrar();
   tiendaCerrar();
-  Object.assign(Tienda, { mios: [], pedidos: [], carro: {}, saldo: { general: 0, universidad: 0, grupo: 0 } });
+  Object.assign(Tienda, { mios: [], propios: [], pedidos: [], carro: {}, saldo: { general: 0, universidad: 0, grupo: 0 } });
   delete S.envio;
 }

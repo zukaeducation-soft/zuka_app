@@ -68,6 +68,7 @@
 .td-info { white-space: pre-line; padding: 14px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
 .td-estante { display: grid; gap: 14px; margin-top: 26px; }
 .td-estante h2 { font-family: var(--display); font-weight: 500; font-size: 20px; }
+.td-incluye { color: var(--mute); font-size: 14px; line-height: 1.4; } .td-cont .td-incluye { color: var(--ink); font-weight: 600; }
 .td-fila-libros { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(120px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 4px; }
 .td-lomo { display: grid; gap: 6px; align-content: start; max-width: 190px; text-align: left; color: var(--ink); }
 .td-lomo b { font-size: 14.5px; line-height: 1.2; }

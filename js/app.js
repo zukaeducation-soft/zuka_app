@@ -411,7 +411,7 @@ function renderComponents(c) {
         <span class="comp-go" aria-hidden="true">${ICON.right}</span></button>`;
     }).join('')}</div>
     ${doneN === ls.length && !soonOf(c).length ? `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>` : ''}
-    ${simIcfHTML(c)}${c.id === 'preuda' && !cuentaDeColegio() ? librosHTML() : ''}</div>
+    ${simIcfHTML(c)}${(c.id === 'preuda' || c.id === 'preicfes') && !cuentaDeColegio() ? librosHTML(false, c.id) : ''}</div>
     ${gymFabHTML(c, courseLevelUi(c, null, { done: S.done, last: S.lastLesson }))}
   </div>`;
   view.querySelectorAll('[data-block]').forEach(b => b.onclick = () => {

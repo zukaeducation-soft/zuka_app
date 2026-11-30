@@ -102,3 +102,41 @@ test('añadir no redibuja la página y todo se puede hacer sin arrastrar', () =>
 test('el botón de la vitrina no queda blanco sobre blanco', () => {
   assert.match(read('css/tienda.css'), /\.tienda \.vt \.vt-acc \.btn\.main\.brand \{ background: #f7f9ff; color: #0b1226; \}/);
 });
+
+// ---- los libros vienen con el curso (2026-11-30) ----
+test('un pago propio y vigente del curso abre sus libros; la prueba, lo vencido y otro curso no', () => {
+  const de = f('librosDeCurso'), ahora = Date.parse('2026-11-30T12:00:00Z'), fut = '2027-01-01T00:00:00Z', pas = '2026-01-01T00:00:00Z';
+  const libros = [{ id: 1, curso: 'preuda' }, { id: 2, curso: 'preuda' }, { id: 5, curso: 'preicfes' }, { id: 9 }];
+  const ids = propios => de(libros, propios, ahora).map(l => l.id).join();
+  assert.equal(ids([{ curso: 'preuda', tipo: 'pago', hasta: fut }]), '1,2');
+  assert.equal(ids([{ curso: 'preicfes', tipo: 'pago', hasta: fut }]), '5');
+  for (const a of [{ curso: 'preuda', tipo: 'prueba', hasta: fut }, { curso: 'preuda', tipo: 'prueba', hasta: null }, { curso: 'preuda', tipo: 'pago', hasta: null },
+    { curso: 'preuda', tipo: 'pago', hasta: pas }, { curso: 'algebra', tipo: 'pago', hasta: fut }]) assert.equal(ids([a]), '', JSON.stringify(a));
+  assert.equal(ids(undefined), ''); assert.equal(de(undefined, [], ahora).length, 0);
+  assert.equal(de([{ id: 1 }], [{ curso: undefined, tipo: 'pago', hasta: fut }], ahora).length, 0, 'antes de la migración no abre nada de más');
+});
+test('la base lo comprueba igual y la app pide los accesos propios, sin los de la institución', () => {
+  const sql = read('supabase/migrations/20261130000001_libros_con_el_curso.sql'), js = read('js/tienda.js');
+  assert.match(sql, /a\.usuario = p_uid and a\.tipo = 'pago' and a\.hasta > now\(\)/);
+  assert.match(sql, /or privado\.libro_del_curso\(q\.id, b\.id\)/);
+  assert.match(sql, /revoke all on function privado\.libro_del_curso\(uuid, integer\) from public, anon, authenticated;/);
+  assert.match(sql, /add column if not exists curso/); assert.match(sql, /on conflict \(id\) do update set curso = excluded\.curso where public\.libros\.curso is null;/, 'se puede repetir');
+  assert.match(js, /from\('accesos'\)\.select\('curso,tipo,hasta'\)\.eq\('usuario', uid\)/);
+  for (const n of [5, 6, 7, 8, 9]) { assert.ok(fs.existsSync(path.join(ROOT, `brand/libros/${n}.webp`)), `portada ${n}`); assert.match(sql, new RegExp(`\(${n}, '[^']+', '[^']+', 'preicfes'\)`)); }
+  assert.match(read('js/app.js'), /c\.id === 'preicfes'\) && !cuentaDeColegio\(\) \? librosHTML\(false, c\.id\)/);
+  assert.match(js, /ls = Tienda\.libros\.filter\(l => ids\.includes\(l\.id\)\)/, 'el paquete lista, suma y muestra solo sus libros');
+  assert.doesNotMatch(js, /tiendaCheck\(Tienda\.libros|librosPaginas\(\)/);
+  assert.match(read('js/lector.js'), /l\.curso && !cuentaDeColegio\(\)/, 'a un colegio no se le promete');
+  assert.doesNotMatch(read('admin/tienda.js'), /\[1, 2, 3, 4\]\.map/, 'el panel ofrece todos los libros');
+});
+
+test('quien ya los lee por su curso no ve el botón de comprar el paquete digital', () => {
+  ctx.esc = x => String(x);
+  const T = f('Tienda'), boton = f('tiendaBotonIn'), antes = { libros: T.libros, propios: T.propios };
+  T.libros = [{ id: 1, curso: 'preuda' }, { id: 2, curso: 'preuda' }]; const pack = { id: 'd', tipo: 'digital', nombre: 'P', da: { libros: [1, 2] } };
+  T.propios = [{ curso: 'preuda', tipo: 'pago', hasta: '2999-01-01T00:00:00Z' }];
+  assert.match(boton(pack), /Ya los tienes con tu curso/);
+  T.propios = [{ curso: 'preuda', tipo: 'prueba', hasta: null }];
+  assert.doesNotMatch(boton({ ...pack, nombre: 'P' }), /Ya los tienes/);
+  Object.assign(T, antes);
+});

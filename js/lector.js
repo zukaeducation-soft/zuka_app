@@ -39,7 +39,7 @@ async function openLector(id) {
   el.innerHTML = `<header class="lx-bar"><button class="icon-btn" type="button" data-x="cerrar" aria-label="Cerrar el libro">${ICON.x}</button><h1 tabindex="-1">${esc(l.titulo)}</h1>
       <span class="lx-acc">${(l.indice || []).length && mio ? '<button class="btn sm ghost" type="button" data-x="indice">Índice</button>' : ''}<button class="icon-btn" type="button" data-x="menos" aria-label="Alejar">−</button><button class="icon-btn" type="button" data-x="mas" aria-label="Acercar">+</button></span></header>
     <div class="lx-hojas" tabindex="0" aria-label="Páginas">${Array.from({ length: total }, (_, i) => `<div class="lx-hoja" data-n="${i + 1}"><canvas aria-label="Página ${i + 1}" role="img"></canvas></div>`).join('')}
-      ${mio ? '' : `<div class="lx-fin"><h2>Hasta aquí la muestra</h2><p>El libro completo tiene ${l.paginas} páginas.</p><button class="btn main brand" type="button" data-x="comprar">Ver precios</button></div>`}</div>
+      ${mio ? '' : `<div class="lx-fin"><h2>Hasta aquí la muestra</h2><p>El libro completo tiene ${l.paginas} páginas.${l.curso && !cuentaDeColegio() ? ' Viene en digital al comprar el curso.' : ''}</p><button class="btn main brand" type="button" data-x="comprar">Ver precios</button></div>`}</div>
     <footer class="lx-pie"><label><span class="sr">Ir a la página</span><input type="number" min="1" max="${total}" inputmode="numeric" value="1"></label><span>de ${total}${mio ? '' : ' (muestra)'}</span></footer>
     ${(l.indice || []).length && mio ? `<nav class="lx-indice" aria-label="Índice"><ol>${l.indice.map(x => `<li style="--n:${Math.min(2, x.n || 0)}"><button type="button" data-ir="${x.p}">${esc(x.t)}<small>${x.p}</small></button></li>`).join('')}</ol></nav>` : ''}`;
   document.body.appendChild(el);
@@ -117,7 +117,7 @@ async function openLector(id) {
   addEventListener('resize', L.talla);
   el.oncontextmenu = e => e.preventDefault();
   el.ondragstart = e => e.preventDefault();
-  const X = { cerrar: () => { save(); lectorCerrar(); }, menos: () => zoom(-.25), mas: () => zoom(.25), indice: () => $('.lx-indice', el).classList.toggle('on'), comprar: () => { lectorCerrar(); openTienda('libros'); } };
+  const X = { cerrar: () => { save(); lectorCerrar(); }, menos: () => zoom(-.25), mas: () => zoom(.25), indice: () => $('.lx-indice', el).classList.toggle('on'), comprar: () => { const va = cursoLibro(l) === 'preuda' ? 'libros' : 'cursos'; lectorCerrar(); openTienda(va); } };
   el.querySelectorAll('[data-x]').forEach(b => { b.onclick = () => X[b.dataset.x](); });
   el.querySelectorAll('[data-ir]').forEach(b => { b.onclick = () => { $('.lx-indice', el).classList.remove('on'); ir(+b.dataset.ir); }; });
   input.onchange = () => { ir(+input.value); cont.focus({ preventScroll: true }); };
