@@ -5061,6 +5061,20 @@ GAMES['cancela-factores'] = (() => {
   const P = XM.pasos;
   // ---------------------------------------------------------------------------------------------------------- alg-25a
   const rio = (v, K) => { const p = XM.plano(K, -5, 5, -6, 6, { H: 200, g: 1, gy: 2 }); return p.s + K.l(p.X(v.q), 8, p.X(v.q), 192, 'lf d') + XM.curva(K, p, x => (Math.abs(x - v.q) < 0.06 ? NaN : 2 / (x - v.q))); };
+  // Solo se van los factores iguales; el hueco de la original se queda.
+  const vFactores = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), A = c((2.6 - v.e) * 2);
+    const ficha = (x, y, w, s, t) => K.r(x, y, w, 40, t, 9) + K.t(x + w / 2, y + 26, s);
+    let a = K.l(50, 92, 290, 92, 'gr') + K.f(c(1 - v.e), ficha(105, 40, 130, 'x² − 9', 'fc') + ficha(105, 104, 130, 'x² + 3x', 'fc'));
+    const q = c(v.q);
+    a += K.f(c(v.e), K.f(1 - q * 0.85, ficha(70, K.lerp(40, 6, q), 96, 'x + 3', 'ff') + ficha(174, K.lerp(104, 128, q), 96, 'x + 3', 'ff')) +
+      ficha(174, 40, 96, 'x − 3', 'fa') + ficha(70, 104, 96, 'x', 'fg')) + K.f(c(q * 2 - 1), K.t(170, 190, '(x − 3) / x', 'B ta'));
+    const P = XM.plano(K, -6, 6, -4, 6, { H: 180 }), f = x => (x - 3) / x;
+    let g = P.s + XM.curva(K, P, f, 'la gr', -6, -0.35) + XM.curva(K, P, f, 'la gr', 0.35, 6) + K.l(P.X(0), P.Y(6), P.X(0), P.Y(-4), 'lf gr d') + `<circle class="xf fop xv-late" cx="${K.n(P.X(-3))}" cy="${K.n(P.Y(2))}" r="6" style="stroke:var(--fire)"/>`;
+    g += K.t(P.X(-3), P.Y(2) - 12, 'hueco en −3', 's tf') + K.t(P.X(0) + 6, P.Y(5.2), 'x ≠ 0', 's tf', 'start') + K.t(170, 200, 'x ≠ 0  y  x ≠ −3', 'b');
+    const mal = ficha(122, 40, 96, 'x − 3', 'fa') + K.l(80, 92, 260, 92, 'gr') + ficha(145, 104, 50, 'x', 'fg') + K.l(128, 74, 158, 46, 'lf gr') + K.l(156, 138, 186, 110, 'lf gr') + K.t(170, 180, 'esa x no es factor: no se tacha', 'tf');
+    return K.f(A, a) + K.f(c(1 - 2 * Math.abs(v.e - 3)), g) + K.f(c((v.e - 3.4) * 2), mal);
+  };
   xpLec('alg-25a', [
     ['Lo que no se puede', xpMira('dibujo', 'Empecemos por la idea: una fracción **no existe** donde el denominador vale 0.', { dib: rio, v: { q: 1 }, alto: 210 }, [
       ['Dos entre x − 1. En 1, el denominador se anula.', {}, '$\\tfrac{2}{x - 1}, \\ x \\neq 1$'],
@@ -5070,12 +5084,12 @@ GAMES['cancela-factores'] = (() => {
       ['El dominio son todos los demás.', {}, '$\\mathbb{R} - \\{-3\\}$'],
     ], 'Iguala a 0 el denominador: esos valores quedan fuera.'),
     xpFila('En $\\tfrac{x + 1}{x^2 - 2x - 8}$, pon los valores prohibidos, el menor primero.', ['menor', 'mayor'], ['−2', '4'], ['2', '−4', '−1'], 'Factoriza: dos que sumen −2 y multipliquen −8.', '$(x - 4)(x + 2) = 0$.')],
-    ['Cancelar factores', xpMira('dibujo', 'Segunda idea: se cancelan **factores**, nunca términos.', { dib: (v, K) => P(K, v, ['(x² − 9) / (x² + 3x)', '(x + 3)(x − 3) / x(x + 3)', '(x − 3) / x'], 44, 40), v: { n: 1 }, alto: 150 }, [
+    ['Cancelar factores', xpMira('dibujo', 'Segunda idea: se cancelan **factores**, nunca términos.', { dib: vFactores, v: { e: 0, q: 0 }, alto: 210 }, [
       ['Parecen no tener nada en común.', {}, '$\\tfrac{x^2 - 9}{x^2 + 3x}$'],
-      ['Factorizamos arriba y abajo.', { n: 2 }, '$\\tfrac{(x+3)(x-3)}{x(x+3)}$'],
-      ['El factor x + 3 se repite: se cancela.', { n: 3 }, '$\\tfrac{x - 3}{x}$'],
-      ['El −3 sigue prohibido: la original no existía ahí.', {}, '$x \\neq 0, \\ x \\neq -3$'],
-      ['No se tacha la x de x − 3: no es factor.', {}, '$\\tfrac{x - 3}{x} \\neq -3$'],
+      ['Factorizamos arriba y abajo.', { e: 1 }, '$\\tfrac{(x+3)(x-3)}{x(x+3)}$'],
+      ['El factor x + 3 se repite: se cancela.', { e: 2, q: 1 }, '$\\tfrac{x - 3}{x}$'],
+      ['El −3 sigue prohibido: la original no existía ahí.', { e: 3 }, '$x \\neq 0, \\ x \\neq -3$'],
+      ['No se tacha la x de x − 3: no es factor.', { e: 4 }, '$\\tfrac{x - 3}{x} \\neq -3$'],
     ], 'Factoriza primero; cancela factores; recuerda lo prohibido.'),
     xpFila('$\\tfrac{x^2 + 5x}{x^2 - 25}$: pon lo que queda arriba y abajo.', ['arriba', 'abajo'], ['x', 'x − 5'], ['x + 5', '5x', '−5'], 'Arriba x(x + 5); abajo, diferencia de cuadrados.', '$\\tfrac{x}{x - 5}$.')],
     ['Hueco o río', xpMira('dibujo', 'Tercera idea: si el factor se cancela queda un **hueco**; si no, un **río**.', { dib: (v, K) => { const p = XM.plano(K, -4, 4, -3, 5, { H: 190 }); return p.s + K.f(1 - v.r, XM.curva(K, p, x => x + 1) + K.c(p.X(1), p.Y(2), 6, 'fop') + K.c(p.X(1), p.Y(2), 6, 'fn')) + K.f(v.r, K.l(p.X(1), 8, p.X(1), 182, 'lf d') + XM.curva(K, p, x => (Math.abs(x - 1) < 0.06 ? NaN : 1 / (x - 1) + 1))); }, v: { r: 0 }, alto: 200 }, [
@@ -5089,26 +5103,63 @@ GAMES['cancela-factores'] = (() => {
   ], 'Factoriza, mira lo prohibido y cancela solo factores.');
 
   // ---------------------------------------------------------------------------------------------------------- alg-25b
+  // Con x = 3: se cortan los dos enteros en el mismo tamaño y ya se pueden juntar.
+  const vTamano = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), q = c(v.q);
+    const barra = (y, partes, llenas, tono) => { let s = ''; for (let i = 0; i < partes; i++) s += K.r(20 + i * 300 / partes, y, 300 / partes - 1.5, 28, i < llenas ? tono : 'fc', 3); return s; };
+    let h = K.t(20, 18, 'con x = 3', 's tm', 'start') + K.t(320, 18, '2/x', 's ta', 'end') + K.t(320, 78, '3/(x + 1)', 's tg', 'end');
+    h += K.f(1 - c(v.e), barra(26, 3, 2, 'fa') + barra(86, 4, 3, 'fg')) + K.f(c(v.e), barra(26, 12, 8, 'fa') + barra(86, 12, 9, 'fg'));
+    h += K.f(c(v.e), K.t(170, 70, '8 doceavos', 's ta') + K.t(170, 130, '9 doceavos', 's tg'));
+    let junta = '';
+    for (let i = 0; i < 17; i++) { const x = 20 + (i % 12) * 25, y = 148 + Math.floor(i / 12) * 26; junta += K.r(K.lerp(20 + (i < 8 ? i : i - 8) * 25, x, q), K.lerp(i < 8 ? 26 : 86, y, q), 23.5, 22, i < 8 ? 'fa' : 'fg', 3); }
+    h += K.f(c(v.e - 1), junta + K.ar(330, 58, 330, 140, 'lm'));
+    return h + K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 218, '2(x + 1) + 3x  arriba', 'b')) + K.f(c((v.e - 2.4) * 2), K.t(170, 220, '(5x + 2) / (x(x + 1))', 'b ta'));
+  };
+  // El menos de la resta voltea las dos fichas; luego se agrupa de a (x − 1).
+  const vRaya = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), gira = v.q > 0.5, r = c(v.r);
+    let h = K.t(20, 20, '5x', 's ta', 'start');
+    for (let i = 0; i < 5; i++) h += K.f(i > 2 ? 1 - 0.85 * c(v.s * 2) : 1, K.r(20 + i * 36, 28, 30, 34, 'fa', 6) + K.t(35 + i * 36, 50, 'x', 's'));
+    h += K.t(326, 114, gira ? '− 2x − 3' : '− (2x + 3)', 's tf', 'end');
+    for (let i = 0; i < 2; i++) h += K.f(1 - 0.85 * c(v.s * 2), K.r(K.lerp(20 + i * 36, 128 + i * 36, c(v.s)), K.lerp(92, 28, c(v.s)), 30, 34, gira ? 'ff' : 'fa', 6) + K.t(K.lerp(35 + i * 36, 143 + i * 36, c(v.s)), K.lerp(114, 50, c(v.s)), gira ? '−x' : 'x', 's'));
+    for (let i = 0; i < 3; i++) h += K.r(K.lerp(100 + i * 36, 22 + i * 36, r), K.lerp(92, 66, r), 26, 26, gira ? 'ff' : 'fa', 13) + K.t(K.lerp(113 + i * 36, 35 + i * 36, r), K.lerp(109, 83, r), gira ? '−1' : '1', 's');
+    h += K.f(c(v.s * 2 - 1) * c((2.6 - v.e) * 2), [0, 1, 2].map(i => `<rect class="xf fn" x="${16 + i * 36}" y="23" width="38" height="74" rx="10" style="stroke:var(--gold)"/>`).join('') + K.t(160, 128, '3x − 3 = 3 (x − 1)', 'b tg'));
+    return h + K.f(c(v.e - 2), K.r(70, 130, 200, 30, 'fg', 8) + K.t(170, 150, '3 (x − 1)') + K.l(60, 168, 280, 168, 'gr') + K.r(122, 176, 96, 30, 'fg', 8) + K.t(170, 196, 'x − 1') +
+      K.f(c(v.e * 2 - 5), K.l(162, 158, 236, 134, 'lf gr') + K.l(132, 204, 208, 180, 'lf gr') + VV.chip(304, 168, '= 3', 'fa')));
+  };
+  // Factores arriba y abajo: las parejas iguales se anulan.
+  const vFrente = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), q = c(v.q), r = c(v.r);
+    const arriba = [['x', 0], ['3', 1], ['3', 2]], abajo = [['2', 0], ['3', 1], ['x', 2], ['x', 3]];
+    const xa = i => K.lerp(i ? 214 + (i - 1) * 46 : 70, 108 + i * 62, q), xb = i => K.lerp(i < 2 ? 52 + i * 46 : 214 + (i - 2) * 46, 77 + i * 62, q);
+    let h = K.l(K.lerp(40, 50, q), 100, K.lerp(124, 290, q), 100, 'gr') + K.f(1 - q, K.l(190, 100, 300, 100, 'gr') + K.t(157, 107, v.p > 0.5 ? '·' : '÷', 'B tg'));
+    const volteo = c(v.p), y2a = K.lerp(140, 60, volteo), y2b = K.lerp(60, 140, volteo);
+    arriba.forEach(([s, i]) => { h += K.f((i === 1 || i === 0) && v.r > 0.5 ? 0.15 : 1, VV.bola(xa(i), i && q < 0.5 ? y2a : 66, 19, s === 'x' ? 'fg' : 'fa', s)); });
+    abajo.forEach(([s, i]) => { h += K.f((i === 1 || i === 2) && v.r > 0.5 ? 0.15 : 1, VV.bola(xb(i), i > 1 && q < 0.5 ? y2b : 134, 19, s === 'x' ? 'fg' : 'fa', s)); });
+    h += K.f(r, K.l(xa(1) - 4, 84, xb(1) + 4, 116, 'lf gr') + K.l(xa(0) + 12, 82, xb(2) - 12, 118, 'lf gr') + K.t(170, 196, '3 / (2x)', 'B ta'));
+    h += K.f(c((v.e - 0.5) * 2), K.t(170, 28, 'se cancela antes de multiplicar', 's tm'));
+    return h + K.f(c(1 - q) * volteo, K.t(245, 190, 'volteada', 's tg'));
+  };
   xpLec('alg-25b', [
-    ['El mismo denominador', xpMira('dibujo', 'Empecemos por la idea: para sumar, las partes deben ser **del mismo tamaño**.', { dib: (v, K) => P(K, v, ['2/x + 3/(x + 1)', '2(x+1)/x(x+1) + 3x/x(x+1)', '(2x + 2 + 3x) / x(x+1)', '(5x + 2) / x(x+1)'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
+    ['El mismo denominador', xpMira('dibujo', 'Empecemos por la idea: para sumar, las partes deben ser **del mismo tamaño**.', { dib: vTamano, v: { e: 0, q: 0 }, alto: 230 }, [
       ['Los denominadores son x y x + 1: distintos.', {}, '$\\text{común: } x(x+1)$'],
-      ['A cada fracción se le multiplica lo que le falta, arriba y abajo.', { n: 2 }, '$\\tfrac{x+1}{x+1} = 1$'],
-      ['Se suman los de arriba.', { n: 3 }, '$2x + 2 + 3x$'],
-      ['El de abajo no se suma: es el tamaño.', { n: 4 }, '$\\tfrac{5x + 2}{x(x+1)}$'],
+      ['A cada fracción se le multiplica lo que le falta, arriba y abajo.', { e: 1 }, '$\\tfrac{x+1}{x+1} = 1$'],
+      ['Se suman los de arriba.', { e: 2, q: 1 }, '$2x + 2 + 3x$'],
+      ['El de abajo no se suma: es el tamaño.', { e: 3 }, '$\\tfrac{5x + 2}{x(x+1)}$'],
     ], 'Común denominador: lo que le falta a cada una, arriba y abajo.'),
     xpFila('$\\tfrac{4}{x} + \\tfrac{1}{x + 2}$ sobre $x(x + 2)$: arriba queda $\\square x + \\square$.', ['de x', 'número'], ['5', '8'], ['4', '6', '2'], '4(x + 2) + x.', '$5x + 8$.')],
-    ['Restar con cuidado', xpMira('dibujo', 'Segunda idea: la raya es un **paréntesis**: el menos entra a todo.', { dib: (v, K) => P(K, v, ['5x/(x−1) − (2x + 3)/(x−1)', '(5x − (2x + 3)) / (x−1)', '(5x − 2x − 3) / (x−1)', '3(x − 1)/(x−1) = 3'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['Mismo denominador: se restan los de arriba.', { n: 2 }, '$5x - (2x + 3)$'],
-      ['El menos cambia el 2x y también el 3.', { n: 3 }, '$5x - 2x - 3$'],
-      ['Queda 3x − 3, que es 3 por x − 1.', { n: 4 }, '$3(x - 1)$'],
-      ['Se cancela y da 3, para x distinto de 1.', {}, '$3$'],
+    ['Restar con cuidado', xpMira('dibujo', 'Segunda idea: la raya es un **paréntesis**: el menos entra a todo.', { dib: vRaya, v: { e: 0, q: 0, r: 0, s: 0 }, alto: 214 }, [
+      ['Mismo denominador: se restan los de arriba.', {}, '$5x - (2x + 3)$'],
+      ['El menos cambia el 2x y también el 3.', { q: 1 }, '$5x - 2x - 3$'],
+      ['Queda 3x − 3, que es 3 por x − 1.', { r: 1, s: 1, e: 1 }, '$3(x - 1)$'],
+      ['Se cancela y da 3, para x distinto de 1.', { e: 3 }, '$3$'],
     ], 'Pon paréntesis al numerador que se resta.'),
     xpFila('$\\tfrac{7x + 2}{x + 4} - \\tfrac{3x - 5}{x + 4}$: arriba queda $\\square x + \\square$.', ['de x', 'número'], ['4', '7'], ['−3', '10', '3'], '2 menos −5.', '$4x + 7$.')],
-    ['Multiplicar y dividir', xpMira('dibujo', 'Tercera idea: multiplicar es **de frente**; dividir, por la volteada.', { dib: (v, K) => P(K, v, ['x/6 ÷ x²/9', 'x/6 · 9/x²', '9x / 6x²', '3 / 2x'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Dividir entre una fracción es multiplicar por su recíproca.', { n: 2 }, '$\\tfrac{x}{6} \\cdot \\tfrac{9}{x^2}$'],
-      ['De frente: arriba con arriba, abajo con abajo.', { n: 3 }, '$\\tfrac{9x}{6x^2}$'],
-      ['Se cancelan 3 y x.', { n: 4 }, '$\\tfrac{3}{2x}$'],
-      ['Mejor cancelar antes de multiplicar.', {}, '$\\tfrac{x}{6} \\cdot \\tfrac{9}{x \\cdot x}$'],
+    ['Multiplicar y dividir', xpMira('dibujo', 'Tercera idea: multiplicar es **de frente**; dividir, por la volteada.', { dib: vFrente, v: { p: 0, q: 0, r: 0, e: 0 }, alto: 210 }, [
+      ['Dividir entre una fracción es multiplicar por su recíproca.', { p: 1 }, '$\\tfrac{x}{6} \\cdot \\tfrac{9}{x^2}$'],
+      ['De frente: arriba con arriba, abajo con abajo.', { q: 1 }, '$\\tfrac{9x}{6x^2}$'],
+      ['Se cancelan 3 y x.', { r: 1 }, '$\\tfrac{3}{2x}$'],
+      ['Mejor cancelar antes de multiplicar.', { e: 1 }, '$\\tfrac{x}{6} \\cdot \\tfrac{9}{x \\cdot x}$'],
     ], 'Voltea la segunda y cancela antes de multiplicar.'),
     xpFila('$\\tfrac{x^2}{10} \\div \\tfrac{x}{15}$: pon el resultado simplificado.', ['arriba', 'abajo'], ['3x', '2'], ['x', '5', '150'], '$\\tfrac{x^2}{10} \\cdot \\tfrac{15}{x}$.', '$\\tfrac{3x}{2}$.')],
     ['Ahora sí, un problema', xpFila('Una bomba llena en x horas y otra en $x + 5$. Juntas, en una hora: $\\tfrac1x + \\tfrac{1}{x+5}$. Arriba queda $\\square x + \\square$.', ['de x', 'número'], ['2', '5'], ['1', '10', '6'], 'x + 5 más x.', '$\\tfrac{2x + 5}{x(x + 5)}$.')],
@@ -5116,6 +5167,26 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-101
   const dos = (v, K) => { const p = XM.plano(K, -1, 7, -1, 7, { H: 200 }); return p.s + XM.curva(K, p, x => v.m * x + v.b) + XM.curva(K, p, x => 6 - x, 'lf gr') + (v.px != null ? K.c(p.X(v.px), p.Y(v.py), 6, 'fA') : ''); };
+  // Sumar las dos ecuaciones da una recta vertical que pasa por el mismo punto.
+  const vSuma = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -1, 7, -2, 10, { H: 190, gy: 2 });
+    let h = P.s + XM.curva(K, P, x => (16 - 3 * x) / 2, 'la gr') + XM.curva(K, P, x => (5 * x - 8) / 2, 'lg gr') + K.t(P.X(0.1), P.Y(9.2), '3x + 2y = 16', 's ta', 'start') + K.t(P.X(6.9), P.Y(1.4), '5x − 2y = 8', 's tg', 'end');
+    h += K.f(c(1 - v.e), K.t(170, 208, '+2y  y  −2y: opuestos', 'tm'));
+    h += K.f(c(v.e), K.l(P.X(3), P.Y(10), P.X(3), P.Y(-2), 'lf gr') + K.t(P.X(3) + 6, P.Y(-1.2), 'x = 3', 'tf', 'start'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 208, 'sumadas:  8x = 24', 'b tf'));
+    h += K.f(c(v.e - 1), VV.punto(P.X(3), P.Y(3.5), 'fA', 6)) + K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 208, '9 + 2y = 16 → y = 3.5', 'b ta'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 208, 'por −2 la recta no cambia, sí la suma', 'to'));
+  };
+  // Reemplazar: el punto está en las dos rectas.
+  const vReemplaza = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -1, 7, -2, 14, { H: 190, gy: 2 }), x = Math.max(0.5, v.x);
+    let h = P.s + XM.curva(K, P, t => 2 * t - 1, 'la gr') + K.t(P.X(6.9), P.Y(12.4), 'y = 2x − 1', 's ta', 'end');
+    h += K.f(c(v.e), XM.curva(K, P, t => 14 - 3 * t, 'lg gr') + K.t(P.X(0.4), P.Y(13), '3x + y = 14', 's tg', 'start'));
+    h += K.f(c(v.e - 1), K.l(P.X(x), P.Y(2 * x - 1), P.X(x), P.Y(14 - 3 * x), 'lf gr d') + VV.punto(P.X(x), P.Y(2 * x - 1), 'fA', 4.5) + K.c(P.X(x), P.Y(14 - 3 * x), 4.5, 'fG'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 208, '3x + (2x − 1) = 14', 'b'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 208, '5x = 15', 'b tf'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 208, 'x = 3,  y = 2 · 3 − 1 = 5', 'b to'));
+  };
   xpLec('alg-101', [
     ['Cumplir las dos', xpMira('dibujo', 'Empecemos por la idea: la solución es el punto que está **en las dos rectas**.', { dib: dos, v: { m: 1, b: 2, px: 5, py: 1 }, alto: 210 }, [
       ['La roja: los pares que suman 6.', {}, '$x + y = 6$'],
@@ -5125,18 +5196,18 @@ GAMES['cancela-factores'] = (() => {
       ['Paralelas: ninguna. La misma recta: infinitas.', { m: -1, b: 3, px: null, py: null }, '$0 = 3 \\ \\text{no}$'],
     ], 'Una solución de un sistema cumple todas las ecuaciones.'),
     xpMueve('La roja es $x + y = 6$ y la otra, $y = x - 2$. Lleva el punto al cruce.', 300, { m: 1, b: -2, px: 1, py: 1 }, [xpRegla('px', 0, 6, 'x'), xpRegla('py', 0, 6, 'y')], { px: 4, py: 2 }, dos, '$4 + 2 = 6$ y $2 = 4 - 2$.', { lee: v => `$(${v.px}, ${v.py})$` })],
-    ['Eliminar', xpMira('dibujo', 'Segunda idea: sumando las ecuaciones se **elimina** una letra.', { dib: (v, K) => P(K, v, ['3x + 2y = 16', '5x − 2y = 8', '8x = 24', 'x = 3,  y = 3.5'], 34, 34), v: { n: 2 }, alto: 160 }, [
+    ['Eliminar', xpMira('dibujo', 'Segunda idea: sumando las ecuaciones se **elimina** una letra.', { dib: vSuma, v: { e: 0 }, alto: 216 }, [
       ['Los de y son opuestos: 2y y −2y.', {}, '$2y - 2y = 0$'],
-      ['Se suman las dos ecuaciones.', { n: 3 }, '$8x = 24$'],
-      ['x vale 3; se pone en cualquiera y sale y.', { n: 4 }, '$9 + 2y = 16$'],
-      ['Si no son opuestos, se multiplica antes una ecuación entera.', {}, '$-2 \\cdot (\\ldots)$'],
+      ['Se suman las dos ecuaciones.', { e: 1 }, '$8x = 24$'],
+      ['x vale 3; se pone en cualquiera y sale y.', { e: 2 }, '$9 + 2y = 16$'],
+      ['Si no son opuestos, se multiplica antes una ecuación entera.', { e: 3 }, '$-2 \\cdot (\\ldots)$'],
     ], 'Haz opuestos los coeficientes de una letra y suma.'),
     xpFila('$2x + y = 11$ y $x - y = 1$. Pon 3x, x, y.', ['3x =', 'x', 'y'], ['12', '4', '3'], ['10', '5', '2'], 'Suma: la y se va.', '$3x = 12$; $4 - y = 1$.')],
-    ['Sustituir', xpMira('dibujo', 'Tercera idea: si una letra ya está despejada, se **reemplaza** en la otra.', { dib: (v, K) => P(K, v, ['y = 2x − 1', '3x + y = 14', '3x + (2x − 1) = 14', 'x = 3,  y = 5'], 34, 34), v: { n: 2 }, alto: 160 }, [
+    ['Sustituir', xpMira('dibujo', 'Tercera idea: si una letra ya está despejada, se **reemplaza** en la otra.', { dib: vReemplaza, v: { e: 0, x: 1 }, alto: 216 }, [
       ['La primera dice cuánto vale y.', {}, '$y = 2x - 1$'],
-      ['Se pone ese paquete en la segunda, con paréntesis.', { n: 3 }, '$3x + (2x - 1) = 14$'],
-      ['Ahora hay una sola letra.', {}, '$5x = 15$'],
-      ['x es 3 y, al volver, y es 5.', { n: 4 }, '$y = 2 \\cdot 3 - 1$'],
+      ['Se pone ese paquete en la segunda, con paréntesis.', { e: 1 }, '$3x + (2x - 1) = 14$'],
+      ['Ahora hay una sola letra.', { e: 2, x: 2.4 }, '$5x = 15$'],
+      ['x es 3 y, al volver, y es 5.', { e: 3, x: 3 }, '$y = 2 \\cdot 3 - 1$'],
     ], 'Reemplaza el paquete completo y vuelve por la otra letra.'),
     xpFila('$x = y + 3$ y $2x + y = 18$. Pon 3y, y, x.', ['3y =', 'y', 'x'], ['12', '4', '7'], ['15', '5', '21'], '$2(y + 3) + y = 18$.', '$3y = 12$.')],
     ['Ahora sí, un problema', xpFila('3 jugos y 2 tortas valen 25 mil; 1 jugo y 2 tortas, 15 mil. Pon cada precio (miles).', ['jugo', 'torta'], ['5', '5'], ['10', '4', '7.5'], 'Resta las dos compras.', '2 jugos valen 10; luego $2t = 10$.')],
@@ -5144,6 +5215,29 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-102
   const cor = (v, K) => { const p = XM.plano(K, -4, 4, -2, 10, { H: 200, gy: 2 }), d = Math.max(0, v.b + 1 / 4); return p.s + XM.curva(K, p, x => x * x) + XM.curva(K, p, x => x + v.b, 'lf gr') + (v.b > -0.25 ? [1, -1].map(s => { const x = 0.5 + s * Math.sqrt(d); return K.c(p.X(x), p.Y(x * x), 6, 'fA'); }).join('') : ''); };
+  // Las dos fracciones simples sumadas caen sobre la curva original.
+  const vPartes2 = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -6, 5, -8, 8, { H: 190, gy: 2 });
+    const tres = (f, cls) => XM.curva(K, P, f, cls, -6, -2.12) + XM.curva(K, P, f, cls, -1.88, 0.88) + XM.curva(K, P, f, cls, 1.12, 5);
+    const ok = Math.abs(v.A - 2) < 0.02 && Math.abs(v.B - 3) < 0.02;
+    let h = P.s + tres(x => (5 * x + 1) / ((x - 1) * (x + 2)), 'la gr');
+    h += K.f(c(v.e), tres(x => v.A / (x - 1) + v.B / (x + 2), ok ? 'lo gr d' : 'lg gr d'));
+    h += K.f(c(v.e), K.t(24, 22, `A/(x−1) + B/(x+2)`, 's tg', 'start') + K.t(316, 22, `A = ${K.sig(Math.round(v.A))}   B = ${K.sig(Math.round(v.B))}`, 's', 'end'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 208, '5x + 1 = A(x + 2) + B(x − 1)', 'b'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 208, '2/(x − 1) + 3/(x + 2): es la misma', 'to'));
+  };
+  // Un factor al cuadrado pide dos pisos.
+  const vRepetido = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -3, 7, -6, 14, { H: 190, gy: 4 });
+    const dos = (f, cls) => XM.curva(K, P, f, cls, -3, 1.85) + XM.curva(K, P, f, cls, 2.15, 7);
+    const ok = Math.abs(v.A - 3) < 0.02 && Math.abs(v.B - 7) < 0.02;
+    let a = P.s + dos(x => (3 * x + 1) / (x - 2) ** 2, 'la gr') + K.f(c(v.e), dos(x => v.A / (x - 2) + v.B / (x - 2) ** 2, ok ? 'lo gr d' : 'lg gr d') +
+      K.t(24, 22, 'A/(x−2) + B/(x−2)²', 's tg', 'start') + K.t(316, 22, `A = ${Math.round(v.A)}   B = ${Math.round(v.B)}`, 's', 'end'));
+    a += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 208, '3x + 1 = A(x − 2) + B', 'b'));
+    const Q = XM.plano(K, -4, 4, -1, 6, { H: 180 });
+    const b = Q.s + XM.curva(K, Q, x => x * x + 1, 'lg gr') + K.l(Q.X(0), Q.Y(0), Q.X(0), Q.Y(1), 'lf gr') + K.t(Q.X(0) + 8, Q.Y(0.3), 'no toca el eje', 's tf', 'start') + K.t(170, 204, 'sobre x² + 1 va  Bx + C', 'b');
+    return K.f(c((2.6 - v.e) * 2), a) + K.f(c((v.e - 2.4) * 2), b);
+  };
   xpLec('alg-102', [
     ['Curvas que se cruzan', xpMira('dibujo', 'Empecemos por la idea: una recta y una parábola se cruzan **0, 1 o 2 veces**.', { dib: cor, v: { b: 2 }, alto: 210 }, [
       ['y = x² con y = x + 2: dos cruces.', {}, '$x^2 = x + 2$'],
@@ -5152,20 +5246,20 @@ GAMES['cancela-factores'] = (() => {
       ['Si la recta baja, los cruces se juntan y desaparecen.', { b: -1.5 }, '$\\text{discriminante} < 0$'],
     ], 'Iguala, resuelve y vuelve por la otra coordenada.'),
     xpMueve('Sube la recta $y = x + b$ hasta que uno de los cruces sea el punto $(-2, 4)$.', 270, { b: 0 }, [xpRegla('b', -1, 6, 'b')], { b: 6 }, cor, '$4 = -2 + 6$; el otro cruce es $(3, 9)$.', { lee: v => `$y = x + ${v.b}$` })],
-    ['Desarmar una fracción', xpMira('dibujo', 'Segunda idea: una fracción grande es **suma de fracciones simples**.', { dib: (v, K) => P(K, v, ['(5x + 1) / (x − 1)(x + 2)', 'A/(x − 1) + B/(x + 2)', '5x + 1 = A(x + 2) + B(x − 1)', 'x = 1: 6 = 3A → A = 2', 'x = −2: −9 = −3B → B = 3'], 28, 30, ''), v: { n: 1 }, alto: 170 }, [
-      ['Dos factores abajo: dos fracciones simples.', { n: 2 }, '$\\tfrac{A}{x-1} + \\tfrac{B}{x+2}$'],
-      ['Después se quitan denominadores.', { n: 3 }, '$5x + 1 = A(x+2) + B(x-1)$'],
-      ['Con x = 1 se apaga B y queda A.', { n: 4 }, '$A = 2$'],
-      ['Con x = −2 se apaga A y queda B.', { n: 5 }, '$B = 3$'],
-      ['Al sumarlas vuelve la original.', {}, '$\\tfrac{2}{x-1} + \\tfrac{3}{x+2}$'],
+    ['Desarmar una fracción', xpMira('dibujo', 'Segunda idea: una fracción grande es **suma de fracciones simples**.', { dib: vPartes2, v: { e: 0, A: 1, B: 1 }, alto: 216 }, [
+      ['Dos factores abajo: dos fracciones simples.', { e: 1 }, '$\\tfrac{A}{x-1} + \\tfrac{B}{x+2}$'],
+      ['Después se quitan denominadores.', { e: 2 }, '$5x + 1 = A(x+2) + B(x-1)$'],
+      ['Con x = 1 se apaga B y queda A.', { A: 2, e: 1.4 }, '$A = 2$'],
+      ['Con x = −2 se apaga A y queda B.', { B: 3 }, '$B = 3$'],
+      ['Al sumarlas vuelve la original.', { e: 3 }, '$\\tfrac{2}{x-1} + \\tfrac{3}{x+2}$'],
     ], 'Escoge x que apague una letra y halla la otra.'),
     xpFila('$\\tfrac{7x - 2}{x(x - 1)} = \\tfrac{A}{x} + \\tfrac{B}{x - 1}$. Pon A y B.', ['A', 'B'], ['2', '5'], ['−2', '7', '3'], 'Con x = 0: −2 = −A. Con x = 1: 5 = B.', '$\\tfrac2x + \\tfrac{5}{x-1}$.')],
-    ['Cuando se repite', xpMira('dibujo', 'Tercera idea: un factor **repetido** pide una fracción por cada potencia.', { dib: (v, K) => P(K, v, ['(3x + 1) / (x − 2)²', 'A/(x − 2) + B/(x − 2)²', '3x + 1 = A(x − 2) + B', 'x = 2: B = 7;  A = 3'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['El factor x − 2 está al cuadrado.', { n: 2 }, '$\\tfrac{A}{x-2} + \\tfrac{B}{(x-2)^2}$'],
-      ['Después se quitan denominadores.', { n: 3 }, '$3x + 1 = A(x-2) + B$'],
-      ['En 2 queda B: siete.', { n: 4 }, '$B = 7$'],
-      ['Y comparando los de x, A es 3.', {}, '$A = 3$'],
-      ['Un cuadrático que no se factoriza lleva Bx + C.', {}, '$\\tfrac{Bx + C}{x^2 + 1}$'],
+    ['Cuando se repite', xpMira('dibujo', 'Tercera idea: un factor **repetido** pide una fracción por cada potencia.', { dib: vRepetido, v: { e: 0, A: 1, B: 1 }, alto: 216 }, [
+      ['El factor x − 2 está al cuadrado.', { e: 1 }, '$\\tfrac{A}{x-2} + \\tfrac{B}{(x-2)^2}$'],
+      ['Después se quitan denominadores.', { e: 2 }, '$3x + 1 = A(x-2) + B$'],
+      ['En 2 queda B: siete.', { B: 7, e: 1.4 }, '$B = 7$'],
+      ['Y comparando los de x, A es 3.', { A: 3 }, '$A = 3$'],
+      ['Un cuadrático que no se factoriza lleva Bx + C.', { e: 3 }, '$\\tfrac{Bx + C}{x^2 + 1}$'],
     ], 'Repetido: una por potencia. Cuadrático irreducible: $Bx + C$.'),
     xpFila('$\\tfrac{4x + 9}{(x + 1)^2} = \\tfrac{A}{x+1} + \\tfrac{B}{(x+1)^2}$. Pon A y B.', ['A', 'B'], ['4', '5'], ['9', '13', '−4'], 'Los de x dan A; en x = −1 queda B.', '$4(x + 1) + 5$.')],
     ['Ahora sí, un problema', xpFila('Dos números suman 11 y sus cuadrados, 73. Ponlos, el menor primero.', ['menor', 'mayor'], ['3', '8'], ['5', '6', '4'], '$x^2 + (11 - x)^2 = 73$.', '$9 + 64 = 73$.')],
@@ -5201,6 +5295,20 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-13b
   const ahorro = (v, K) => Array.from({ length: Math.round(v.n) + 1 }, (_, i) => { const s = 100 + v.r * i, c = 100 * (1 + v.r / 100) ** i, u = 0.5; return K.r(20 + i * 52, 170 - s * u, 20, s * u, 'fa') + K.f(v.c, K.r(42 + i * 52, 170 - c * u, 20, c * u, 'fg')); }).join('');
+  // Veinticuatro meses: cada barra es la anterior por 1.01.
+  const vMensual = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), n = Math.max(12, v.n), X = i => 22 + i * 12.4, base = 160;
+    let h = K.l(14, base, 326, base, 'lm');
+    for (let i = 0; i < Math.round(n); i++) {
+      const alto = 80 * K.lerp(1, 1.01 ** (i + 1), c(v.e - 2));
+      h += K.f(c(v.e), K.r(X(i), base - alto, 10, alto, i < 12 ? 'fa' : 'fg', 2));
+    }
+    h += [0, 12, 24].filter(m => m <= n + 0.5).map(m => K.l(X(m) - 1, base, X(m) - 1, base + 8) + K.t(X(m) - 1, base + 24, `mes ${m}`, 's tm')).join('');
+    h += K.f(c(1 - v.e), VV.chip(96, 60, '12 % al año', 'fa') + VV.chip(236, 60, 'cada mes', 'fg'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 40, '12 % ÷ 12 = 1 % cada mes', 'b ta'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 40, '2 años × 12 = 24 períodos', 'b tg'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 36, '× 1.01 veinticuatro veces', 'b') + K.t(170, 60, 'M = C (1 + j/m)^(m·t)', 's tm'));
+  };
   xpLec('alg-13b', [
     ['Interés simple', xpMira('dibujo', 'Empecemos por la idea: en el **simple** se gana siempre sobre lo mismo.', { dib: ahorro, v: { n: 0, r: 20, c: 0 }, alto: 180 }, [
       ['Se guardan 100 al 20 % anual simple.', {}, '$C = 100$'],
@@ -5216,11 +5324,11 @@ GAMES['cancela-factores'] = (() => {
       ['Crece como una exponencial.', {}, '$M = C(1 + i)^t$'],
     ], 'Compuesto: $M = C(1 + i)^t$.'),
     xpFila('500 mil al 10 % anual compuesto. Pon el monto tras 1 y tras 2 años (miles).', ['1 año', '2 años'], ['550', '605'], ['600', '510', '1000'], 'El segundo 10 % es de 550.', '$550 \\cdot 1.1 = 605$.')],
-    ['La tasa del período', xpMira('dibujo', 'Tercera idea: si capitaliza cada mes, la tasa **se reparte** y los períodos se multiplican.', { dib: (v, K) => P(K, v, ['12 % anual, cada mes', '1 % por mes', '2 años = 24 meses', 'M = C · 1.01²⁴'], 34, 34), v: { n: 1 }, alto: 160 }, [
+    ['La tasa del período', xpMira('dibujo', 'Tercera idea: si capitaliza cada mes, la tasa **se reparte** y los períodos se multiplican.', { dib: vMensual, v: { e: 0, n: 12 }, alto: 192 }, [
       ['Nominal 12 % anual, capitaliza mensual.', {}, '$j = 12\\,\\%, \\ m = 12$'],
-      ['Cada mes paga la doceava parte: 1 %.', { n: 2 }, '$\\tfrac{12\\,\\%}{12}$'],
-      ['En dos años hay 24 períodos.', { n: 3 }, '$2 \\cdot 12 = 24$'],
-      ['Y se multiplica 24 veces.', { n: 4 }, '$M = C(1 + \\tfrac{j}{m})^{mt}$'],
+      ['Cada mes paga la doceava parte: 1 %.', { e: 1 }, '$\\tfrac{12\\,\\%}{12}$'],
+      ['En dos años hay 24 períodos.', { e: 2, n: 24 }, '$2 \\cdot 12 = 24$'],
+      ['Y se multiplica 24 veces.', { e: 3 }, '$M = C(1 + \\tfrac{j}{m})^{mt}$'],
     ], 'Tasa por período y número de períodos.'),
     xpFila('8 % anual, capitaliza **trimestral**, 3 años. Pon la tasa del trimestre y los períodos.', ['tasa', 'períodos'], ['2 %', '12'], ['4 %', '3', '24 %'], 'Cuatro trimestres por año.', '$8 \\div 4$ y $4 \\cdot 3$.')],
     ['Ahora sí, un problema', xpFila('1000 (miles) al 10 % compuesto 2 años, o al 11 % simple 2 años. Pon los dos montos y el mejor.', ['compuesto', 'simple', 'mejor'], ['1210', '1220', 'simple'], ['compuesto', '1200', '1110'], '1000 · 1.21; 1000 + 220.', 'En solo dos años gana el simple.')],
@@ -5228,6 +5336,16 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-72
   const lg = (v, K) => { const p = XM.plano(K, -3, 9, -3, 4, { H: 200 }); return p.s + K.f(v.e, XM.curva(K, p, x => 2 ** x, 'lg gr') + XM.curva(K, p, x => x, 'lm d')) + XM.curva(K, p, x => (x > 0.02 ? Math.log2(x) : NaN)) + (v.x > 0 ? K.c(p.X(v.x), p.Y(Math.log2(v.x)), 6, 'fF') : ''); };
+  // 32 son cinco doses; un 8 es un grupo de tres.
+  const vOtraBase = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = i => 40 + i * 52;
+    let h = K.t(170, 28, v.e < 0.5 ? '8 elevado a y = 32' : '32 son cinco factores 2', 'b');
+    h += K.f(c(1 - v.e), VV.chip(92, 80, '8', 'fg') + VV.chip(150, 80, '8 · 8 = 64', 'fc') + K.t(260, 85, '¿32?', 'b tf'));
+    h += K.f(c(v.e), [0, 1, 2, 3, 4].map(i => VV.bola(X(i), 80, 20, i < 3 ? 'fa' : 'fg', '2')).join('') + `<circle class="xf fn d" cx="${X(5)}" cy="80" r="20"/>`);
+    h += K.f(c(v.e - 1), `<rect class="xf fn" x="14" y="52" width="156" height="56" rx="16" style="stroke:var(--c-ink)"/><rect class="xf fn d" x="170" y="52" width="156" height="56" rx="16" style="stroke:var(--gold)"/>` + K.t(92, 130, 'un 8 completo', 's ta') + K.t(248, 130, '⅔ de otro 8', 's tg'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 176, 'y = 1 + ⅔ = 5/3', 'B ta'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 162, 'doses de 32  ÷  doses de 8', 's tm') + K.t(170, 188, 'log₈ 32 = log₂ 32 / log₂ 8 = 5/3', 'b'));
+  };
   xpLec('alg-72', [
     ['La pregunta del exponente', xpMira('dibujo', 'Empecemos por la idea: el logaritmo pregunta **¿a qué exponente?**', { dib: lg, v: { e: 0, x: 1 }, alto: 210 }, [
       ['¿A qué exponente va el 2 para dar 8? A 3.', { x: 8 }, '$\\log_2 8 = 3$'],
@@ -5245,37 +5363,68 @@ GAMES['cancela-factores'] = (() => {
       ['La suma no se reparte.', {}, '$\\log(x + y) \\neq \\log x + \\log y$'],
     ], 'Producto: suma. Cociente: resta. Potencia: multiplica.'),
     xpFila('Si $\\log 2 = a$ y $\\log 3 = b$, pon cada uno.', ['log 6', 'log 8', 'log 3/2'], ['a + b', '3a', 'b − a'], ['ab', 'a³', 'a − b'], '6 = 2 · 3; 8 = 2³.', 'Suma, múltiplo y resta.')],
-    ['Cambiar de base', xpMira('dibujo', 'Tercera idea: con una sola base se calculan **todas**.', { dib: (v, K) => P(K, v, ['y = log₈ 32', '8ʸ = 32', '2³ʸ = 2⁵', 'y = 5/3'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['¿8 a la qué da 32? No es entero.', { n: 2 }, '$8^y = 32$'],
-      ['Los dos son potencias de 2.', { n: 3 }, '$2^{3y} = 2^5$'],
-      ['La respuesta es cinco tercios.', { n: 4 }, '$y = \\tfrac53$'],
-      ['Es un cociente de logaritmos en base 2.', {}, '$\\log_8 32 = \\tfrac{\\log_2 32}{\\log_2 8}$'],
+    ['Cambiar de base', xpMira('dibujo', 'Tercera idea: con una sola base se calculan **todas**.', { dib: vOtraBase, v: { e: 0 }, alto: 200 }, [
+      ['¿8 a la qué da 32? No es entero.', {}, '$8^y = 32$'],
+      ['Los dos son potencias de 2.', { e: 1 }, '$2^{3y} = 2^5$'],
+      ['La respuesta es cinco tercios.', { e: 2 }, '$y = \\tfrac53$'],
+      ['Es un cociente de logaritmos en base 2.', { e: 3 }, '$\\log_8 32 = \\tfrac{\\log_2 32}{\\log_2 8}$'],
     ], '$\\log_b x = \\tfrac{\\log_c x}{\\log_c b}$.'),
     xpFila('$\\log_{9} 27$ en base 3: pon arriba, abajo y el resultado.', ['log₃ 27', 'log₃ 9', 'resultado'], ['3', '2', '3/2'], ['2/3', '9', '1/3'], '¿A qué exponente va el 3?', '$\\tfrac32$.')],
     ['Ahora sí, un problema', xpFila('En una escala, $L = \\log_{10} I$. Pon L para $I = 10^4$ y cuántas veces crece I si L sube 2.', ['L', 'veces'], ['4', '100'], ['40', '2', '20'], 'Cada unidad de L es por 10.', '$10^2 = 100$ veces.')],
   ], 'El logaritmo es un exponente: por eso suma.');
 
   // ---------------------------------------------------------------------------------------------------------- alg-73
+  // Todo en doses: 32 son cinco y cada 4 es una pareja.
+  const vBase = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = i => 54 + i * 58;
+    let h = K.t(170, 28, '4^(x+1) = 32', 'B') + [0, 1, 2, 3, 4].map(i => VV.bola(X(i), 76, 20, 'fg', '2')).join('') + K.t(170, 116, '32 = 2⁵: cinco doses', 's tg');
+    for (let k = 0; k < 3; k++) {
+      const w = Math.max(0, Math.min(1, v.p - k));
+      h += K.f(c(w * 4), `<rect class="xf fn" x="${X(2 * k) - 26}" y="48" width="${K.n(w * (k === 2 ? 104 : 110))}" height="56" rx="16" style="stroke:var(--c-ink)"/>` + K.t(X(2 * k) - 26 + w * 55, 140, k === 2 ? '½' : '4 = 2²', 's ta'));
+    }
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 180, 'exponentes iguales:  2x + 2 = 5', 'b'));
+    return h + K.f(c((v.e - 2.4) * 2), K.t(170, 180, 'x + 1 = 2½  →  x = 3/2', 'b to'));
+  };
+  // 3 a la x igual a 20: la curva cruza la altura 20 entre 2 y 3.
+  const vBajaLog = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, 0, 4, -4, 32, { H: 186, g: 1, gy: 8 }), s = Math.log(20) / Math.log(3);
+    let h = P.s + XM.curva(K, P, x => 3 ** x, 'la gr') + K.l(P.X(0), P.Y(20), P.X(4), P.Y(20), 'lg gr d') + K.t(P.X(0.15), P.Y(21.6), '20', 'tg', 'start') + K.t(P.X(1), P.Y(-3.4), '1', 's tm') + K.t(P.X(2), P.Y(-3.4), '2', 's') + K.t(P.X(3), P.Y(-3.4), '3', 's');
+    h += K.f(c(1 - v.e), VV.punto(P.X(2), P.Y(9), 'fA', 5) + VV.punto(P.X(3), P.Y(27), 'fA', 5) + K.t(P.X(2) - 8, P.Y(9) - 4, '9', 'ta', 'end') + K.t(P.X(3) + 10, P.Y(27) + 4, '27', 'ta', 'start'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 206, 'x · log 3 = log 20', 'b'));
+    h += K.f(c(v.e - 1), K.l(P.X(s), P.Y(20), P.X(s), P.Y(0), 'lf gr') + VV.punto(P.X(s), P.Y(20), 'fF', 5));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 206, 'x = log 20 / log 3 ≈ 2.73', 'b tf'));
+    const m = Math.log10(20 / 3);
+    return h + K.f(c((v.e - 2.4) * 2), K.c(P.X(m), P.Y(0), 6, 'fM') + K.l(P.X(m) - 9, P.Y(0) - 9, P.X(m) + 9, P.Y(0) + 9, 'lf gr') + K.t(170, 206, 'log(20/3) ≈ 0.82: no es la x', 'tf'));
+  };
+  // x(x − 2) = 8: dos cruces, pero el logaritmo solo existe a la derecha del 2.
+  const vRevisa = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -4, 6, -3, 18, { H: 186, gy: 4 });
+    let h = K.f(c(v.e - 2), K.r(P.X(-4), P.Y(18), P.X(2) - P.X(-4), P.Y(-3) - P.Y(18), 'ff sn', 0)) + P.s + XM.curva(K, P, x => x * (x - 2), 'la gr');
+    h += K.f(c(v.e), K.l(P.X(-4), P.Y(8), P.X(6), P.Y(8), 'lg gr d') + K.t(P.X(0.2), P.Y(9.4), '2³ = 8', 's tg', 'start'));
+    h += K.f(c(v.e - 1), VV.punto(P.X(4), P.Y(8), 'fA', 6) + K.c(P.X(-2), P.Y(8), 6, v.e > 2.5 ? 'fF' : 'fG') + K.t(P.X(4) + 8, P.Y(8) + 18, 'x = 4', 'ta', 'start') + K.t(P.X(-2) - 8, P.Y(8) + 18, 'x = −2', v.e > 2.5 ? 'tf' : 'tg', 'end'));
+    h += K.f(c(v.e - 2), K.l(P.X(-2) - 10, P.Y(8) - 10, P.X(-2) + 10, P.Y(8) + 10, 'lf gr') + K.t(P.X(-1), P.Y(16), 'aquí no hay log', 's tf'));
+    return h + K.t(170, 206, v.e < 0.5 ? 'log₂ x(x − 2) = 3' : v.e < 1.5 ? 'x(x − 2) = 2³' : v.e < 2.5 ? '(x − 4)(x + 2) = 0' : 'solo vale x = 4', 'b');
+  };
   xpLec('alg-73', [
-    ['La misma base', xpMira('dibujo', 'Empecemos por la idea: con la misma base, los **exponentes** son iguales.', { dib: (v, K) => P(K, v, ['4ˣ⁺¹ = 32', '2²ˣ⁺² = 2⁵', '2x + 2 = 5', 'x = 1.5'], 34, 34), v: { n: 1 }, alto: 160 }, [
+    ['La misma base', xpMira('dibujo', 'Empecemos por la idea: con la misma base, los **exponentes** son iguales.', { dib: vBase, v: { e: 0, p: 0 }, alto: 196 }, [
       ['4 y 32 son potencias de 2.', {}, '$4 = 2^2, \\ 32 = 2^5$'],
-      ['Se escriben en esa base.', { n: 2 }, '$2^{2(x+1)} = 2^5$'],
-      ['Base igual: exponentes iguales.', { n: 3 }, '$2x + 2 = 5$'],
-      ['Y se despeja la x.', { n: 4 }, '$x = \\tfrac32$'],
+      ['Se escriben en esa base.', { p: 1, e: 1 }, '$2^{2(x+1)} = 2^5$'],
+      ['Base igual: exponentes iguales.', { p: 2, e: 2 }, '$2x + 2 = 5$'],
+      ['Y se despeja la x.', { p: 2.5, e: 3 }, '$x = \\tfrac32$'],
     ], 'Misma base: iguala exponentes.'),
     xpFila('$9^{x} = 27$: pon el exponente de 3 a cada lado y x.', ['izquierda', 'derecha', 'x'], ['2x', '3', '3/2'], ['x²', '9', '3'], '9 es 3² y 27 es 3³.', '$2x = 3$.')],
-    ['Bajar con logaritmo', xpMira('dibujo', 'Segunda idea: si no hay base común, el **logaritmo baja** el exponente.', { dib: (v, K) => P(K, v, ['3ˣ = 20', 'x · log 3 = log 20', 'x = log 20 / log 3', 'x ≈ 2.73'], 34, 34), v: { n: 1 }, alto: 160 }, [
+    ['Bajar con logaritmo', xpMira('dibujo', 'Segunda idea: si no hay base común, el **logaritmo baja** el exponente.', { dib: vBajaLog, v: { e: 0 }, alto: 214 }, [
       ['20 no es potencia de 3: está entre 9 y 27.', {}, '$2 < x < 3$'],
-      ['Logaritmo a los dos lados.', { n: 2 }, '$x \\log 3 = \\log 20$'],
-      ['Se divide: es un cociente de logaritmos.', { n: 3 }, '$x = \\tfrac{\\log 20}{\\log 3}$'],
-      ['No es el logaritmo del cociente.', { n: 4 }, '$\\tfrac{\\log 20}{\\log 3} \\neq \\log\\tfrac{20}{3}$'],
+      ['Logaritmo a los dos lados.', { e: 1 }, '$x \\log 3 = \\log 20$'],
+      ['Se divide: es un cociente de logaritmos.', { e: 2 }, '$x = \\tfrac{\\log 20}{\\log 3}$'],
+      ['No es el logaritmo del cociente.', { e: 3 }, '$\\tfrac{\\log 20}{\\log 3} \\neq \\log\\tfrac{20}{3}$'],
     ], '$b^x = c \\Rightarrow x = \\tfrac{\\log c}{\\log b}$.'),
     xpFila('$5^x = 60$: ¿entre qué enteros está x? Ponlos.', ['más que', 'menos que'], ['2', '3'], ['12', '4', '1'], '$5^2 = 25$ y $5^3 = 125$.', '$25 < 60 < 125$.')],
-    ['Ecuaciones con logaritmo', xpMira('dibujo', 'Tercera idea: se **junta en un solo logaritmo** y se sube al exponente; luego se revisa.', { dib: (v, K) => P(K, v, ['log₂ x + log₂ (x − 2) = 3', 'log₂ x(x − 2) = 3', 'x² − 2x = 8', 'x = 4  (−2 no sirve)'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Suma de logaritmos: producto adentro.', { n: 2 }, '$\\log_2 x(x - 2) = 3$'],
-      ['Se sube: 2 al cubo.', { n: 3 }, '$x(x - 2) = 2^3$'],
-      ['De ahí salen 4 y −2.', {}, '$(x - 4)(x + 2) = 0$'],
-      ['El −2 no sirve: no hay logaritmo de un negativo.', { n: 4 }, '$x > 2$'],
+    ['Ecuaciones con logaritmo', xpMira('dibujo', 'Tercera idea: se **junta en un solo logaritmo** y se sube al exponente; luego se revisa.', { dib: vRevisa, v: { e: 0 }, alto: 214 }, [
+      ['Suma de logaritmos: producto adentro.', {}, '$\\log_2 x(x - 2) = 3$'],
+      ['Se sube: 2 al cubo.', { e: 1 }, '$x(x - 2) = 2^3$'],
+      ['De ahí salen 4 y −2.', { e: 2 }, '$(x - 4)(x + 2) = 0$'],
+      ['El −2 no sirve: no hay logaritmo de un negativo.', { e: 3 }, '$x > 2$'],
     ], 'Junta, sube y descarta lo que no exista.'),
     xpFila('$\\log_3 (x + 6) = 2$: pon a cuánto es igual $x + 6$ y x.', ['x + 6 =', 'x'], ['9', '3'], ['6', '8', '0'], '3 al cuadrado.', '$x = 9 - 6$.')],
     ['Ahora sí, un problema', xpFila('Un medicamento se reduce a la mitad cada 6 horas. De 80 mg, ¿cuántas mitades hasta 10 mg y cuántas horas?', ['mitades', 'horas'], ['3', '18'], ['8', '6', '24'], '80, 40, 20, 10.', '$80 \\cdot (\\tfrac12)^3 = 10$.')],
@@ -5290,6 +5439,23 @@ GAMES['cancela-factores'] = (() => {
   const tiles = (K, a, b, c, x = 24, y = 24) => Array.from({ length: Math.round(a) }, (_, i) => K.r(x + i * 60, y, 54, 54, 'fa') + K.t(x + 27 + i * 60, y + 32, 'x²', 's')).join('')
     + Array.from({ length: Math.round(b) }, (_, i) => K.r(x + i * 22, y + 64, 18, 54, 'fg') + K.t(x + 9 + i * 22, y + 96, 'x', 's')).join('') + Array.from({ length: Math.round(c) }, (_, i) => K.r(x + i * 22, y + 128, 18, 18, 'ff')).join('');
   // ---------------------------------------------------------------------------------------------------------- alg-23a
+  // Fichas de álgebra: el menos voltea el color de todas y las parejas opuestas se van.
+  const vVolteo = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), A = c((1.6 - v.e) * 2), gira = v.q > 0.5;
+    const x2 = (x, y, t) => K.r(x, y, 30, 30, t, 4) + K.t(x + 15, y + 20, 'x²', 's'), x1 = (x, y, t) => K.r(x, y, 12, 30, t, 3), u = (x, y, t) => K.r(x, y, 12, 12, t, 2);
+    let s = K.t(14, 20, 'estaba: 5x² + 2x', 's tm', 'start');
+    for (let i = 0; i < 5; i++) s += K.f(i < 3 ? 1 - 0.8 * c(v.r * 1.5) : 1, x2(14 + i * 34, 28, 'fa'));
+    for (let i = 0; i < 2; i++) s += x1(192 + i * 16, 28, 'fa');
+    s += K.t(14, 88, gira ? 'entra volteado: −3x² + 4x − 1' : 'se quita: (3x² − 4x + 1)', 's tm', 'start');
+    for (let i = 0; i < 3; i++) s += K.f(1 - 0.8 * c(v.r * 1.5), x2(14 + i * 34, 96, gira ? 'ff' : 'fa'));
+    for (let i = 0; i < 4; i++) s += x1(K.lerp(124 + i * 16, 224 + i * 16, v.r), K.lerp(96, 28, v.r), gira ? 'fa' : 'ff');
+    s += u(K.lerp(196, 296, v.r), K.lerp(96, 28, v.r), gira ? 'ff' : 'fa');
+    s += K.f(c(v.e) * (1 - c(v.q * 3)), K.t(300, 120, '− ( )', 'B tf', 'end'));
+    s += K.f(c(v.r * 2 - 1), K.t(170, 168, '2x² + 6x − 1', 'B ta') + K.t(170, 190, 'un azul y un naranja se anulan', 's tm'));
+    let mal = K.t(170, 34, 'solo el primero: mal', 'tf');
+    ['−3x²', '−4x', '+1'].forEach((t, i) => { mal += VV.chip(80 + i * 90, 90, t, i ? 'ff' : 'fa') + (i ? K.l(52 + i * 90, 112, 108 + i * 90, 68, 'lf gr') : ''); });
+    return K.f(A, s) + K.f(c((v.e - 1.4) * 2), mal + K.t(170, 150, 'va −3x² + 4x − 1', 'b to'));
+  };
   xpLec('alg-23a', [
     ['Piezas semejantes', xpMira('dibujo', 'Empecemos por la idea: solo se juntan las piezas **de la misma forma**.', { dib: (v, K) => tiles(K, v.a, v.b, v.c), v: { a: 2, b: 3, c: 1 }, alto: 180 }, [
       ['Dos cuadrados de lado x, tres barras y una unidad.', {}, '$2x^2 + 3x + 1$'],
@@ -5299,11 +5465,11 @@ GAMES['cancela-factores'] = (() => {
       ['El **grado** es el mayor exponente: aquí, 2.', {}, '$\\text{grado } 2$'],
     ], 'Términos semejantes: la misma letra con el mismo exponente.'),
     xpMueve('Arma $(x^2 + 2x + 3) + (x^2 + 4x)$: mueve las piezas.', 300, { a: 1, b: 2, c: 3 }, [xpRegla('a', 0, 4, 'cuadrados'), xpRegla('b', 0, 8, 'barras')], { a: 2, b: 6 }, (v, K) => tiles(K, v.a, v.b, v.c), '$2x^2 + 6x + 3$.', { lee: v => `$${v.a}x^2 + ${v.b}x + 3$` })],
-    ['Restar cambia todo', xpMira('dibujo', 'Segunda idea: el menos entra a **todos** los términos.', { dib: (v, K) => P(K, v, ['(5x² + 2x) − (3x² − 4x + 1)', '5x² + 2x − 3x² + 4x − 1', '2x² + 6x − 1'], 44, 38, ''), v: { n: 1 }, alto: 150 }, [
-      ['Se quita un paréntesis entero.', {}, '$-(3x^2 - 4x + 1)$'],
-      ['Cada signo de adentro cambia.', { n: 2 }, '$-3x^2 + 4x - 1$'],
-      ['Se juntan los semejantes.', { n: 3 }, '$2x^2 + 6x - 1$'],
-      ['El error común: cambiar solo el primero.', {}, '$-3x^2 - 4x + 1 \\ \\text{no}$'],
+    ['Restar cambia todo', xpMira('dibujo', 'Segunda idea: el menos entra a **todos** los términos.', { dib: vVolteo, v: { e: 0, q: 0, r: 0 }, alto: 198 }, [
+      ['Se quita un paréntesis entero.', { e: 1 }, '$-(3x^2 - 4x + 1)$'],
+      ['Cada signo de adentro cambia.', { q: 1 }, '$-3x^2 + 4x - 1$'],
+      ['Se juntan los semejantes.', { r: 1 }, '$2x^2 + 6x - 1$'],
+      ['El error común: cambiar solo el primero.', { e: 2 }, '$-3x^2 - 4x + 1 \\ \\text{no}$'],
     ], 'Restar un polinomio es sumar su opuesto.'),
     xpFila('$(4x^2 - x + 6) - (x^2 - 3x + 2)$: pon los coeficientes.', ['x²', 'x', 'número'], ['3', '2', '4'], ['5', '−4', '8'], '$-x + 3x$ y $6 - 2$.', '$3x^2 + 2x + 4$.')],
     ['Multiplicar es llenar', xpMira('dibujo', 'Tercera idea: un producto es **un rectángulo**: cada término con cada término.', { dib: (v, K) => { const c = [['x²', '5x'], ['2x', '10']]; return c.map((f, i) => f.map((t, j) => K.f(v.n - (i * 2 + j), K.r(80 + (j ? 110 : 0), 40 + (i ? 80 : 0), j ? 70 : 110, i ? 44 : 80, ['fa', 'fg', 'fg', 'ff'][i * 2 + j]) + K.t(80 + (j ? 145 : 55), 46 + (i ? 100 : 40), t, 'b'))).join('')).join('') + K.t(135, 30, 'x', 's') + K.t(225, 30, '5', 's') + K.t(66, 84, 'x', 's') + K.t(66, 146, '2', 's'); }, v: { n: 0 }, alto: 180 }, [
@@ -5319,6 +5485,18 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-3
   const cuadAB = (v, K) => { const a = v.a * 18, b = v.b * 18, g = 8 * v.s; return K.r(70, 14, a, a, 'fa') + K.r(70 + a + g, 14, b, a, 'fg') + K.r(70, 14 + a + g, a, b, 'fg') + K.r(70 + a + g, 14 + a + g, b, b, 'ff') + K.t(70 + a / 2, 18 + a / 2, 'a²', 'b') + K.t(70 + a + g + b / 2, 18 + a / 2, 'ab', 's') + K.t(70 + a / 2, 20 + a + g + b / 2, 'ab', 's') + K.t(70 + a + g + b / 2, 20 + a + g + b / 2, 'b²', 's'); };
+  // El cubo de a + b abierto en sus ocho piezas.
+  const vCubo = (v, K) => {
+    const a = 2, b = 1.1, u = 29, O = [176, 212], g = 0.75 * v.s, tonos = ['fa', 'fg', 'ff', 'fo'], e = Math.round(v.e);
+    let h = '';
+    for (const [i, j] of [[1, 1], [1, 0], [0, 1], [0, 0]]) for (const k of [0, 1]) {
+      const nb = i + j + k, o = K.iso(O, u, i ? a + g : 0, j ? a + g : 0, k ? a + g : 0);
+      const ver = e === 0 || e === 4 || (e === 1 && nb === 0) || (e === 2 && nb === 1) || (e === 3 && nb >= 2);
+      h += K.caja(o, u, i ? b : a, j ? b : a, k ? b : a, ver ? (e ? tonos[nb] : 'fa') : 'fc', false);
+    }
+    const rot = ['arista a + b', 'a³', '3a²b: tres losas', '3ab²  y  b³', '1 · 3 · 3 · 1'][e];
+    return h + K.t(14, 22, rot, 'b ta', 'start') + (e === 4 ? K.t(170, 232, 'a³ + 3a²b + 3ab² + b³', 'b') : '');
+  };
   xpLec('alg-3', [
     ['El cuadrado de una suma', xpMira('dibujo', 'Empecemos por la idea: el cuadrado de una suma tiene **cuatro pedazos**.', { dib: cuadAB, v: { a: 5, b: 3, s: 0 }, alto: 190 }, [
       ['Un cuadrado de lado a más b.', {}, '$(a + b)^2$'],
@@ -5335,12 +5513,12 @@ GAMES['cancela-factores'] = (() => {
       ['Sirve para cuentas: 103 por 97.', {}, '$100^2 - 3^2 = 9\\,991$'],
     ], '$(a + b)(a - b) = a^2 - b^2$.'),
     xpFila('$52 \\cdot 48$ como $(50 + 2)(50 - 2)$: pon los cuadrados y el resultado.', ['50²', '2²', 'resultado'], ['2500', '4', '2496'], ['2504', '100', '2400'], 'Resta los cuadrados.', '$2500 - 4$.')],
-    ['El cubo', xpMira('dibujo', 'Tercera idea: el cubo de una suma tiene **ocho piezas** de cuatro clases.', { dib: (v, K) => P(K, v, ['(a + b)³', 'a³ : 1 cubo', '3a²b : 3 losas', '3ab² : 3 barras', 'b³ : 1 cubito'], 28, 30), v: { n: 1 }, alto: 170 }, [
-      ['Un cubo de arista a más b se corta en ocho.', {}, '$(a + b)^3$'],
-      ['Primero, el cubo grande, de arista a.', { n: 2 }, '$a^3$'],
-      ['Tres losas de a por a por b.', { n: 3 }, '$3a^2b$'],
-      ['Tres barras de a por b por b, y el cubito.', { n: 5 }, '$3ab^2$'],
-      ['En orden: uno, tres, tres, uno.', {}, '$a^3 + 3a^2b + 3ab^2 + b^3$'],
+    ['El cubo', xpMira('dibujo', 'Tercera idea: el cubo de una suma tiene **ocho piezas** de cuatro clases.', { dib: vCubo, v: { s: 0, e: 0 }, alto: 240 }, [
+      ['Un cubo de arista a más b se corta en ocho.', { s: 1 }, '$(a + b)^3$'],
+      ['Primero, el cubo grande, de arista a.', { e: 1 }, '$a^3$'],
+      ['Tres losas de a por a por b.', { e: 2 }, '$3a^2b$'],
+      ['Tres barras de a por b por b, y el cubito.', { e: 3 }, '$3ab^2$'],
+      ['En orden: uno, tres, tres, uno.', { e: 4 }, '$a^3 + 3a^2b + 3ab^2 + b^3$'],
     ], '$(a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$.'),
     xpFila('$(x + 4)^3$: pon los coeficientes que siguen a $x^3$.', ['x²', 'x', 'número'], ['12', '48', '64'], ['4', '16', '24'], '3 · 4, 3 · 16 y 4 al cubo.', '$x^3 + 12x^2 + 48x + 64$.')],
     ['Ahora sí, un problema', xpFila('Un lote cuadrado pasa de lado x a lado x + 8. ¿Cuánto creció su área? Pon los coeficientes de lo que se agregó.', ['de x', 'número'], ['16', '64'], ['8', '32', '24'], '$(x + 8)^2 - x^2$.', 'Dos franjas de 8x y la esquina de 64.')],
@@ -5348,6 +5526,36 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-24c
   const pascal = (v, K) => { let h = ''; for (let i = 0; i < Math.round(v.f); i++) { let c = 1; for (let j = 0; j <= i; j++) { h += K.c(170 + (j - i / 2) * 44, 24 + i * 32, 14, 'fa') + K.t(170 + (j - i / 2) * 44, 29 + i * 32, c, 's'); c = c * (i - j) / (j + 1); } } return h; };
+  // De cada paréntesis sale a o b: las maneras de sacar dos b.
+  const vEscoge = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = i => 100 + i * 56, parejas = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
+    let h = [0, 1, 2, 3].map(i => K.r(X(i) - 25, 10, 50, 28, 'fc', 8) + K.t(X(i), 29, 'a+b', 's')).join('');
+    parejas.forEach((p, r) => {
+      const op = r ? c(v.n - r) : c(v.e), y = 62 + r * 27;
+      let f = '';
+      for (let i = 0; i < 4; i++) { const b = p.includes(i); f += VV.bola(X(i), y, 11, b ? 'fg' : 'fa', b ? 'b' : 'a'); }
+      h += K.f(op, f + K.t(40, y + 4, r + 1, 's tm') + (r ? '' : K.l(X(0), 40, X(0), 50, 'lm') + K.l(X(1), 40, X(1), 50, 'lm')));
+    });
+    h += K.f(c(v.e - 1) * c((2.6 - v.e) * 2), K.t(326, 130, '6', 'B tg', 'end'));
+    return h + K.f(c((v.e - 2.4) * 2), VV.chip(170, 228, 'seis veces a²b²  →  6a²b²', 'fg'));
+  };
+  // El término de x³: dos paréntesis dan el 2.
+  const vTermino = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = i => 46 + i * 62, e = v.e;
+    let h = '';
+    for (let i = 0; i < 5; i++) {
+      const dos = i === 1 || i === 3;
+      h += K.r(X(i) - 27, 14, 54, 30, 'fc', 8) + K.t(X(i), 34, 'x+2', 's') + K.f(c((e - 0.5) * 2), K.l(X(i), 46, X(i), 62, 'lm') + VV.bola(X(i), 76, 13, dos ? 'fg' : 'fa', dos ? '2' : 'x'));
+    }
+    let pat = '', k = 0;
+    for (let a = 0; a < 5; a++) for (let b = a + 1; b < 5; b++, k++) {
+      const x = 24 + (k % 5) * 62, y = 108 + Math.floor(k / 5) * 22;
+      for (let i = 0; i < 5; i++) pat += K.c(x + i * 10, y, 4, i === a || i === b ? 'fG' : 'fA');
+    }
+    h += K.f(c((e - 1.5) * 2), pat + K.t(170, 164, '10 maneras de escoger los dos', 's tm'));
+    h += K.f(c(1 - 2 * Math.abs(e - 2)), K.t(170, 196, '10 · x³ · 2²', 'b ta'));
+    return h + K.f(c((e - 2.4) * 2), K.t(170, 198, '10 · 4 = 40  →  40x³', 'b tg'));
+  };
   xpLec('alg-24c', [
     ['El triángulo', xpMira('dibujo', 'Empecemos por la idea: cada número es la **suma de los dos de arriba**.', { dib: pascal, v: { f: 1 }, alto: 205 }, [
       ['Arriba, en la punta, hay un 1.', { f: 1 }, '$(a + b)^0 = 1$'],
@@ -5357,18 +5565,18 @@ GAMES['cancela-factores'] = (() => {
       ['Cada fila da los coeficientes de una potencia.', { f: 6 }, '$(a + b)^5$'],
     ], 'La fila n da los coeficientes de $(a + b)^n$.'),
     xpFila('La fila 5 es 1, 5, 10, 10, 5, 1. Pon los cuatro primeros de la fila 6.', ['1.º', '2.º', '3.º', '4.º'], ['1', '6', '15', '20'], ['10', '11', '5'], 'Suma vecinos: 1 + 5, 5 + 10, 10 + 10.', '1, 6, 15, 20.')],
-    ['Por qué salen esos números', xpMira('dibujo', 'Segunda idea: cuentan **de cuántas maneras** se escogen los paréntesis.', { dib: (v, K) => [0, 1, 2, 3].map(i => K.r(24 + i * 76, 40, 66, 44, 'fc', 8) + K.t(57 + i * 76, 68, i < 2 ? `a + ${v.q > 0.5 ? 'b ✓' : 'b'}` : 'a + b', 's')).join('') + K.t(170, 126, v.p, 'b ta'), v: { q: 0, p: '' }, alto: 150 }, [
+    ['Por qué salen esos números', xpMira('dibujo', 'Segunda idea: cuentan **de cuántas maneras** se escogen los paréntesis.', { dib: vEscoge, v: { e: 0, n: 0 }, alto: 244 }, [
       ['Cuatro paréntesis iguales. De cada uno sale a o b.', {}, '$(a + b)^4$'],
-      ['Para tener a²b² se escoge b en dos de los cuatro.', { q: 1, p: 'a²b²' }, '$\\binom42$'],
-      ['Hay 6 maneras de escoger dos de cuatro.', { p: '6 a²b²' }, '$\\binom42 = \\tfrac{4 \\cdot 3}{2} = 6$'],
-      ['Por eso el coeficiente es 6.', {}, '$6a^2b^2$'],
+      ['Para tener a²b² se escoge b en dos de los cuatro.', { e: 1 }, '$\\binom42$'],
+      ['Hay 6 maneras de escoger dos de cuatro.', { n: 6, e: 2 }, '$\\binom42 = \\tfrac{4 \\cdot 3}{2} = 6$'],
+      ['Por eso el coeficiente es 6.', { e: 3 }, '$6a^2b^2$'],
     ], 'El coeficiente de $a^{n-k}b^k$ es $\\binom{n}{k}$.'),
     xpFila('Pon cada combinación.', ['C(5, 2)', 'C(7, 1)', 'C(6, 3)'], ['10', '7', '20'], ['18', '30', '6'], '5·4/2; siete; 6·5·4/6.', '10, 7 y 20.')],
-    ['Un término suelto', xpMira('dibujo', 'Tercera idea: no hace falta abrir todo para hallar **un término**.', { dib: (v, K) => P(K, v, ['(x + 2)⁵, término con x³', 'b aparece 2 veces', 'C(5, 2) · x³ · 2²', '10 · 4x³ = 40x³'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Queremos el de x al cubo.', {}, '$(x + 2)^5$'],
-      ['Los exponentes suman 5: el 2 va dos veces.', { n: 2 }, '$3 + 2 = 5$'],
-      ['Las maneras por los factores.', { n: 3 }, '$\\binom52 x^3 \\cdot 2^2$'],
-      ['El coeficiente es 40, no 10: el 2 también cuenta.', { n: 4 }, '$40x^3$'],
+    ['Un término suelto', xpMira('dibujo', 'Tercera idea: no hace falta abrir todo para hallar **un término**.', { dib: vTermino, v: { e: 0 }, alto: 210 }, [
+      ['Queremos el de x al cubo.', { e: 0.01 }, '$(x + 2)^5$'],
+      ['Los exponentes suman 5: el 2 va dos veces.', { e: 1 }, '$3 + 2 = 5$'],
+      ['Las maneras por los factores.', { e: 2 }, '$\\binom52 x^3 \\cdot 2^2$'],
+      ['El coeficiente es 40, no 10: el 2 también cuenta.', { e: 3 }, '$40x^3$'],
     ], 'Término: $\\binom{n}{k}a^{n-k}b^k$; no olvides la potencia de b.'),
     xpFila('En $(x + 3)^4$, el término con $x^2$: pon las maneras, $3^2$ y el coeficiente.', ['maneras', '3²', 'coeficiente'], ['6', '9', '54'], ['4', '12', '36'], 'Dos de cuatro; y el 3 va dos veces.', '$6 \\cdot 9 = 54$.')],
     ['Ahora sí, un problema', xpFila('De 8 bailarines se eligen 2 para abrir el show. ¿Cuántas parejas hay? ¿Y si se eligen 6?', ['2 de 8', '6 de 8'], ['28', '28'], ['56', '16', '48'], 'Elegir 6 es dejar 2 por fuera.', '$\\binom82 = \\binom86 = 28$.')],
@@ -5376,6 +5584,19 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-24b
   const rectF = (v, K) => { const p = Math.round(v.p), q = Math.round(v.q), u = 18, X = 80; return K.r(60, 30, X, X, 'fa') + K.t(100, 74, 'x²', 'b') + Array.from({ length: p }, (_, i) => K.r(60 + X + i * u, 30, u, X, 'fg')).join('') + Array.from({ length: q }, (_, i) => K.r(60, 30 + X + i * u, X, u, 'fg')).join('') + XM.reja(K, 60 + X, 30 + X, p, q, u, 'ff'); };
+  // Antes de buscar: reconocer la figura que ya se conoce.
+  const vReconoce = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), ver = k => c(1 - 2 * Math.abs(v.e - k)), A = 120, B = 46, d = A - B;
+    let h = K.f(c((1.5 - v.e) * 2), K.r(100, 30, A, d, 'fa', 2) + K.r(100, 30 + d, d, B, 'fa', 2) + `<rect class="xf fn d" x="${100 + d}" y="${30 + d}" width="${B}" height="${B}"/>` +
+      K.t(100 + d + B / 2, 30 + d + B / 2 + 5, 'b²', 'tm') + K.cota(100, 160, 220, 160, 'a', 'ta') + K.t(170, 200, 'a² − b² = (a − b)(a + b)', 'b'));
+    h += K.f(ver(2), K.r(100, 30, d, d, 'fg', 2) + K.r(100 + d, 30, B, d, 'ff', 2) + K.r(100, 30 + d, d, B, 'ff', 2) + K.r(100 + d, 30 + d, B, B, 'fz', 2) +
+      K.t(100 + d / 2, 30 + d / 2 + 5, '(a−b)²') + K.cota(100, 160, 220, 160, 'a', 'ta') + K.t(170, 200, 'a² − 2ab + b² = (a − b)²', 'b'));
+    const q = c(v.q), x1 = K.lerp(24, 54, q), x2 = K.lerp(214, 194, q);
+    h += K.f(c((v.e - 2.5) * 2), K.r(x1, 40, 140, 90, 'fa', 3) + K.r(x2, 40, 90, 90, 'fg', 3) + K.t(x1 + 70, 90, 'x² · (x+2)', '') + K.t(x2 + 45, 90, '5 · (x+2)', '') +
+      K.l(x1 - 8, 40, x1 - 8, 130, 'lf gr') + K.f(1 - q, K.l(x2 - 8, 40, x2 - 8, 130, 'lf gr')) + K.t(x1 + 70, 152, 'x²', 's ta') + K.t(x2 + 45, 152, '5', 's tg') + K.t(170, 28, 'las dos miden x + 2 de alto', 's tf') +
+      K.t(170, 200, q > 0.5 ? '(x + 2)(x² + 5)' : 'x²(x + 2) + 5(x + 2)', 'b'));
+    return h;
+  };
   xpLec('alg-24b', [
     ['Factor común', xpMira('dibujo', 'Empecemos por la idea: factorizar es hallar **los lados** del área.', { dib: (v, K) => K.r(40, 40, 120, 60, 'fa') + K.t(100, 76, '6x²', 'b') + K.r(160 + v.s * 20, 40, 80, 60, 'fg') + K.t(200 + v.s * 20, 76, '4x', 'b') + K.f(1 - v.s, K.t(26, 76, '2x', 's') + K.t(140, 126, '3x + 2', 'b ta')), v: { s: 1 }, alto: 140 }, [
       ['Dos áreas: 6x² y 4x.', {}, '$6x^2 + 4x$'],
@@ -5392,11 +5613,11 @@ GAMES['cancela-factores'] = (() => {
       ['Con unidades negativas, los signos son distintos.', {}, '$x^2 + x - 6 = (x + 3)(x - 2)$'],
     ], '$x^2 + sx + m$: busca dos que sumen s y multipliquen m.'),
     xpMueve('Factoriza $x^2 + 8x + 15$: reparte las 8 barras hasta tener 15 unidades (la mayor al lado).', 300, { p: 1, q: 1 }, [xpRegla('p', 1, 7, 'barras al lado'), xpRegla('q', 1, 5, 'barras abajo')], { p: 5, q: 3 }, rectF, '$(x + 5)(x + 3)$.', { lee: v => `$x^2 + ${v.p + v.q}x + ${v.p * v.q}$` })],
-    ['Reconocer patrones', xpMira('dibujo', 'Tercera idea: antes de buscar, mira si es un **notable** o si se puede **agrupar**.', { dib: (v, K) => P(K, v, ['x² − 49 = (x + 7)(x − 7)', 'x² − 14x + 49 = (x − 7)²', 'x³ + 2x² + 5x + 10', '= x²(x + 2) + 5(x + 2)', '= (x + 2)(x² + 5)'], 28, 30), v: { n: 0 }, alto: 170 }, [
-      ['Dos cuadrados que se restan.', { n: 1 }, '$a^2 - b^2$'],
-      ['Dos cuadrados y el doble producto: cuadrado perfecto.', { n: 2 }, '$(a - b)^2$'],
-      ['Cuatro términos: de a dos.', { n: 4 }, '$x^2(x + 2) + 5(x + 2)$'],
-      ['El paréntesis repetido sale.', { n: 5 }, '$(x + 2)(x^2 + 5)$'],
+    ['Reconocer patrones', xpMira('dibujo', 'Tercera idea: antes de buscar, mira si es un **notable** o si se puede **agrupar**.', { dib: vReconoce, v: { e: 0, q: 0 }, alto: 216 }, [
+      ['Dos cuadrados que se restan.', { e: 1 }, '$a^2 - b^2$'],
+      ['Dos cuadrados y el doble producto: cuadrado perfecto.', { e: 2 }, '$(a - b)^2$'],
+      ['Cuatro términos: de a dos.', { e: 3 }, '$x^2(x + 2) + 5(x + 2)$'],
+      ['El paréntesis repetido sale.', { q: 1 }, '$(x + 2)(x^2 + 5)$'],
     ], 'Primero factor común; luego notables; luego trinomio o agrupar.'),
     xpFila('Pon cada factorización.', ['x² − 64', 'x² + 10x + 25'], ['(x+8)(x−8)', '(x+5)²'], ['(x−8)²', '(x+5)(x−5)'], '¿Hay término con x? ¿Es el doble producto?', 'Diferencia de cuadrados y cuadrado perfecto.')],
     ['Ahora sí, un problema', xpMueve('El área de un salón es $x^2 + 9x + 14$. Halla sus lados repartiendo las 9 barras.', 300, { p: 1, q: 1 }, [xpRegla('p', 1, 8, 'barras al lado'), xpRegla('q', 1, 5, 'barras abajo')], { p: 7, q: 2 }, rectF, '$(x + 7)(x + 2)$.', { lee: v => `$x^2 + ${v.p + v.q}x + ${v.p * v.q}$` })],
@@ -5404,6 +5625,19 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-23c
   const plano = (v, K) => { const p = XM.plano(K, -8.7, 8.7, -5, 5, { H: 190 }); return p.s + K.ar(p.X(0), p.Y(0), p.X(v.a), p.Y(v.b), 'la gr') + (v.c != null ? K.f(v.k ?? 1, K.ar(p.X(0), p.Y(0), p.X(v.c), p.Y(v.d), 'lf gr')) : '') + K.t(14, 24, v.p || '', 'b ta', 'start'); };
+  // Sumar es encadenar flechas; multiplicar, una tabla de cuatro casillas.
+  const vComplejo = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -1, 7, -2, 4, { H: 200 }), q = c(v.q);
+    const bx = K.lerp(0, 2, q), by = K.lerp(0, 3, q);
+    let h = K.f(c((1.5 - v.e) * 2), P.s + K.ar(P.X(0), P.Y(0), P.X(2), P.Y(3), 'la gr') + K.ar(P.X(bx), P.Y(by), P.X(bx + 4), P.Y(by - 1), 'lg gr') + K.t(P.X(2) - 8, P.Y(3) - 6, '2+3i', 's ta', 'end') +
+      K.t(P.X(bx + 4) - 4, P.Y(by - 1) + 20, '4−i', 's tg') + K.f(c(q * 2 - 1), K.ar(P.X(0), P.Y(0), P.X(6), P.Y(2), 'lf gr') + K.c(P.X(6), P.Y(2), 5, 'fF') + K.t(P.X(6) - 6, P.Y(2) - 10, '6+2i', 'tf', 'end')));
+    const cel = [[0, 0, '8', 'fa'], [1, 0, '−2i', 'fg'], [0, 1, '12i', 'fg'], [1, 1, v.e > 2.5 ? '+3' : '−3i²', v.e > 2.5 ? 'fa' : 'ff']];
+    let t = K.t(130, 34, '4', 'b') + K.t(230, 34, '−i', 'b') + K.t(62, 78, '2', 'b') + K.t(62, 134, '3i', 'b');
+    cel.forEach(([i, j, s, tono]) => { t += K.r(82 + i * 100, 46 + j * 56, 96, 52, tono, 8) + K.t(130 + i * 100, 77 + j * 56, s, 'b'); });
+    h += K.f(c((v.e - 1.4) * 2), t);
+    h += K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(170, 188, 'i² = −1, así que −3i² = 3', 'tg'));
+    return h + K.f(c((v.e - 3.4) * 2), K.t(120, 188, '8 + 3 = 11', 'b ta') + K.t(240, 188, '10i', 'b tg'));
+  };
   xpLec('alg-23c', [
     ['Un número que gira', xpMira('dibujo', 'Empecemos por la idea: multiplicar por **i** es girar un cuarto de vuelta.', { dib: plano, v: { a: 3, b: 0, p: '3' }, alto: 200 }, [
       ['El 3, sobre el eje real.', {}, '$3 = 3 + 0i$'],
@@ -5413,11 +5647,11 @@ GAMES['cancela-factores'] = (() => {
       ['Un giro más, −3i; con el cuarto giro vuelve al 3.', { a: 0, b: -3, p: '−3i' }, '$i^3 = -i, \\ i^4 = 1$'],
     ], '$i^2 = -1$; las potencias de i se repiten de cuatro en cuatro.'),
     xpFila('Pon cada potencia.', ['i⁶', 'i¹¹', 'i²⁰'], ['−1', '−i', '1'], ['i', '0'], 'Mira el residuo entre 4: 2, 3 y 0.', '$i^2$, $i^3$ e $i^0$.')],
-    ['Sumar y multiplicar', xpMira('dibujo', 'Segunda idea: se suma **por partes** y se multiplica **como binomios**.', { dib: (v, K) => P(K, v, ['(2 + 3i) + (4 − i) = 6 + 2i', '(2 + 3i)(4 − i)', '8 − 2i + 12i − 3i²', '8 + 10i + 3 = 11 + 10i'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['Real con real e imaginaria con imaginaria.', {}, '$6 + 2i$'],
-      ['El producto: todos con todos.', { n: 3 }, '$8 - 2i + 12i - 3i^2$'],
-      ['Como i² es −1, el último se vuelve +3.', { n: 4 }, '$-3i^2 = 3$'],
-      ['Por último se juntan las partes.', {}, '$11 + 10i$'],
+    ['Sumar y multiplicar', xpMira('dibujo', 'Segunda idea: se suma **por partes** y se multiplica **como binomios**.', { dib: vComplejo, v: { e: 0, q: 0 }, alto: 202 }, [
+      ['Real con real e imaginaria con imaginaria.', { q: 1 }, '$6 + 2i$'],
+      ['El producto: todos con todos.', { e: 2 }, '$8 - 2i + 12i - 3i^2$'],
+      ['Como i² es −1, el último se vuelve +3.', { e: 3 }, '$-3i^2 = 3$'],
+      ['Por último se juntan las partes.', { e: 4 }, '$11 + 10i$'],
     ], 'Multiplica normal y cambia $i^2$ por $-1$.'),
     xpFila('$(1 + 2i)(3 + i)$: pon la parte real y la imaginaria.', ['real', 'imaginaria'], ['1', '7'], ['3', '5', '2'], '$3 + i + 6i + 2i^2$.', '$1 + 7i$.')],
     ['Conjugado y tamaño', xpMira('dibujo', 'Tercera idea: el **conjugado** es el reflejo; el **módulo**, el largo.', { dib: plano, v: { a: 4, b: 3, c: 4, d: 3, k: 0, p: '4 + 3i' }, alto: 200 }, [
@@ -5433,6 +5667,19 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-1
   const bal = (v, K) => K.l(40, 130, 300, 130, 'gr') + K.p([[170, 130], [150, 165], [190, 165]], 'fk') + XM.bolas(K, 60, 112, v.x, 'fa', 30, 13) + XM.bolas(K, 60, 84, v.u, 'fg', 20, 8) + XM.bolas(K, 200, 112, v.y, 'fa', 30, 13) + XM.bolas(K, 200, 84, Math.min(6, v.w), 'fg', 20, 8) + XM.bolas(K, 200, 62, Math.max(0, v.w - 6), 'fg', 20, 8) + K.t(170, 30, v.p, 'b ta');
+  // Media x y un tercio de x son cinco sextos; juntos miden 10.
+  const vSextos = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), W = 48, X = i => 26 + i * W;
+    let h = K.t(26, 26, 'la barra entera es x', 's tm', 'start'), arr = '';
+    for (let i = 0; i < 6; i++) arr += K.r(X(i), 36, W - 2, 32, 'fc', 5) + (v.e > 2.5 ? K.t(X(i) + 23, 57, v.e > 2.5 ? 2 : '', 'b') : '');
+    h += K.f(c(1 - v.e), K.r(26, 36, 286, 32, 'fc', 5) + K.t(170, 57, 'x', 'b')) + K.f(c(v.e), arr);
+    let ab = '';
+    for (let i = 0; i < 5; i++) ab += K.r(X(i), 108, W - 2, 32, i < 3 ? 'fa' : 'fg', 5) + (v.e > 2.5 ? K.t(X(i) + 23, 129, 2) : '');
+    h += K.f(c(v.e), ab + K.t(98, 98, 'x/2 = 3 sextos', 's ta') + K.t(218, 98, 'x/3 = 2 sextos', 's tg') + K.cota(26, 152, 264, 152, 'juntos miden 10', ''));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 200, '× 6:  3x + 2x = 60', 'b ta'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(170, 200, '5x = 60: cada sexto de 5x vale 10', 'tg'));
+    return h + K.f(c((v.e - 3.4) * 2), K.t(170, 202, 'x = 6 · 2 = 12', 'B to'));
+  };
   xpLec('alg-1', [
     ['La balanza', xpMira('dibujo', 'Empecemos por la idea: una ecuación es una **balanza en equilibrio**.', { dib: bal, v: { x: 3, u: 2, y: 1, w: 8, p: '3x + 2 = x + 8' }, alto: 175 }, [
       ['Tres cajas iguales y 2 bolitas pesan como una caja y 8 bolitas.', {}, '$3x + 2 = x + 8$'],
@@ -5441,11 +5688,11 @@ GAMES['cancela-factores'] = (() => {
       ['Repartimos: cada caja pesa tres bolitas.', { x: 1, w: 3, p: 'x = 3' }, '$x = 3$'],
     ], 'Lo que se hace a un lado se hace al otro.'),
     xpFila('$5x + 4 = 2x + 19$: pon lo que queda en cada paso.', ['3x =', 'x ='], ['15', '5'], ['23', '7', '3'], 'Quita 2x de cada lado y después 4.', '$3x = 15$, $x = 5$.')],
-    ['Paréntesis y fracciones', xpMira('dibujo', 'Segunda idea: primero se abren paréntesis y se **quitan denominadores**.', { dib: (v, K) => P(K, v, ['x/2 + x/3 = 10', '3x + 2x = 60', '5x = 60', 'x = 12'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Medios y tercios: el común es 6.', {}, '$\\text{mcm}(2, 3) = 6$'],
-      ['Todo por 6, los dos lados completos.', { n: 2 }, '$3x + 2x = 60$'],
-      ['Después se juntan las x.', { n: 3 }, '$5x = 60$'],
-      ['Y se reparte: 12.', { n: 4 }, '$x = 12$'],
+    ['Paréntesis y fracciones', xpMira('dibujo', 'Segunda idea: primero se abren paréntesis y se **quitan denominadores**.', { dib: vSextos, v: { e: 0 }, alto: 214 }, [
+      ['Medios y tercios: el común es 6.', { e: 1 }, '$\\text{mcm}(2, 3) = 6$'],
+      ['Todo por 6, los dos lados completos.', { e: 2 }, '$3x + 2x = 60$'],
+      ['Después se juntan las x.', { e: 3 }, '$5x = 60$'],
+      ['Y se reparte: 12.', { e: 4 }, '$x = 12$'],
     ], 'Multiplica todos los términos por el mcm.'),
     xpFila('$\\tfrac{x}{4} + \\tfrac{x}{6} = 5$: pon el mcm, las x juntas y x.', ['mcm', '? · x = 60', 'x'], ['12', '5', '12'], ['24', '10', '6'], '3x más 2x.', '$5x = 60$.')],
     ['Una, ninguna o todas', xpMira('dibujo', 'Tercera idea: dos rectas se cruzan **una vez, nunca o siempre**.', { dib: (v, K) => { const p = XM.plano(K, -4, 4, -4, 6, { H: 180 }); return p.s + XM.curva(K, p, x => x + 1, 'la gr') + XM.curva(K, p, x => v.m * x + v.b, 'lf gr d'); }, v: { m: -1, b: 3 }, alto: 190 }, [
@@ -5491,6 +5738,18 @@ GAMES['cancela-factores'] = (() => {
   // ---------------------------------------------------------------------------------------------------------- alg-4
   const rz = (v, K) => { const p = XM.plano(K, -5, 5, -6, 8, { H: 200, gy: 2 }); return p.s + XM.curva(K, p, x => (x - v.r) * (x - v.s)) + K.c(p.X(v.r), p.Y(0), 6, 'fA') + K.c(p.X(v.s), p.Y(0), 6, 'fA'); };
   const ck = (v, K) => { const p = XM.plano(K, -5, 5, -6, 8, { H: 200, gy: 2 }), d = 4 - v.c; return p.s + XM.curva(K, p, x => x * x - 4 + v.c) + (d > -0.01 ? [1, -1].map(s => K.c(p.X(s * Math.sqrt(Math.max(0, d))), p.Y(0), 6, 'fA')).join('') : ''); };
+  // Completar el cuadrado: falta la esquina de 3 × 3.
+  const vEsquina = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = 104, t = 54, x0 = 92, y0 = 20;
+    let a = K.r(x0, y0, X, X, 'fa', 2) + K.t(x0 + X / 2, y0 + X / 2 + 5, 'x²', 'b') + K.r(x0 + X, y0, t, X, 'fg', 2) + K.t(x0 + X + t / 2, y0 + X / 2 + 5, '3x') + K.r(x0, y0 + X, X, t, 'fg', 2) + K.t(x0 + X / 2, y0 + X + t / 2 + 5, '3x');
+    a += `<rect class="xf fn d" x="${x0 + X}" y="${y0 + X}" width="${t}" height="${t}"/>`;
+    a += K.f(c(v.e - 1), K.r(x0 + X, y0 + X, t, t, 'ff', 2) + K.t(x0 + X + t / 2, y0 + X + t / 2 + 5, '9'));
+    let h = K.f(c((2.6 - v.e) * 2), a + K.t(170, 204, v.e > 1.5 ? '(x + 3)² = −2 + 9 = 7' : 'x² + 6x = −2', 'b'));
+    const L = XM.linea(K, -7, 1, 110), r = Math.sqrt(7);
+    h += K.f(c((v.e - 2.5) * 2) * c((4.6 - v.e) * 2), L.s + K.c(L.X(-3), 110, 6, 'fM') + K.ar(L.X(-3), 80, L.X(-3 + r), 80, 'la gr') + K.ar(L.X(-3), 80, L.X(-3 - r), 80, 'lg gr') + K.t(L.X(-3 + r / 2), 70, '+√7', 'ta') +
+      K.t(L.X(-3 - r / 2), 70, '−√7', 'tg') + K.f(c(v.e - 3), K.c(L.X(-3 + r), 110, 7, 'fA') + K.c(L.X(-3 - r), 110, 7, 'fG') + K.t(170, 170, 'x = −3 ± √7', 'B ta')) + K.t(170, 30, 'x + 3 = ±√7', 'b'));
+    return h + K.f(c((v.e - 4.4) * 2), VV.chip(170, 90, 'x = (−b ± √(b² − 4ac)) / 2a', 'fa') + K.t(170, 140, 'los mismos pasos, con letras', 's tm'));
+  };
   xpLec('alg-4', [
     ['Donde toca el piso', xpMira('dibujo', 'Empecemos por la idea: resolver es hallar **dónde corta el eje x**.', { dib: rz, v: { r: -1, s: 3 }, alto: 210 }, [
       ['Esta parábola corta en −1 y en 3.', {}, '$x = -1, \\ x = 3$'],
@@ -5506,39 +5765,74 @@ GAMES['cancela-factores'] = (() => {
       ['Más arriba ya no toca: no hay reales.', { c: 6 }, '$b^2 - 4ac < 0$'],
     ], '$b^2 - 4ac$: positivo, dos; cero, una; negativo, ninguna real.'),
     xpMueve('Sube la parábola $x^2 - 4 + c$ hasta que tenga **una sola** solución.', 270, { c: 0 }, [xpRegla('c', 0, 8, 'c')], { c: 4 }, ck, 'Queda $x^2 = 0$.', { lee: v => `$b^2 - 4ac = ${16 - 4 * v.c}$` })],
-    ['La fórmula', xpMira('dibujo', 'Tercera idea: completar el cuadrado **una vez para siempre** da la fórmula.', { dib: (v, K) => P(K, v, ['x² + 6x + 2 = 0', '(x + 3)² = 7', 'x + 3 = ±√7', 'x = −3 ± √7'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['No hay dos enteros que multipliquen 2 y sumen 6.', {}, '$x^2 + 6x + 2 = 0$'],
-      ['Entonces se completa el cuadrado.', { n: 2 }, '$x^2 + 6x + 9 = 7$'],
-      ['Dos raíces: con más y con menos.', { n: 3 }, '$\\pm\\sqrt7$'],
-      ['Y se despeja la x.', { n: 4 }, '$x = -3 \\pm \\sqrt7$'],
-      ['Con letras sale la fórmula general.', {}, '$x = \\tfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$'],
+    ['La fórmula', xpMira('dibujo', 'Tercera idea: completar el cuadrado **una vez para siempre** da la fórmula.', { dib: vEsquina, v: { e: 0 }, alto: 216 }, [
+      ['No hay dos enteros que multipliquen 2 y sumen 6.', { e: 1 }, '$x^2 + 6x + 2 = 0$'],
+      ['Entonces se completa el cuadrado.', { e: 2 }, '$x^2 + 6x + 9 = 7$'],
+      ['Dos raíces: con más y con menos.', { e: 3 }, '$\\pm\\sqrt7$'],
+      ['Y se despeja la x.', { e: 4 }, '$x = -3 \\pm \\sqrt7$'],
+      ['Con letras sale la fórmula general.', { e: 5 }, '$x = \\tfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$'],
     ], '$x = \\tfrac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$.'),
     xpFila('$2x^2 - 7x + 3 = 0$: pon el discriminante y las raíces de menor a mayor.', ['b² − 4ac', 'menor', 'mayor'], ['25', '1/2', '3'], ['73', '−3', '2'], '$49 - 24$; y $\\tfrac{7 \\pm 5}{4}$.', '$x = \\tfrac12$ y $x = 3$.')],
     ['Ahora sí, un problema', xpFila('Un huerto mide 3 m más de largo que de ancho y tiene 40 m². Halla ancho y largo.', ['ancho', 'largo'], ['5', '8'], ['−8', '10', '4'], '$x(x + 3) = 40$; una raíz no sirve de medida.', '$(x - 5)(x + 8) = 0$.')],
   ], 'Las raíces son los cortes: factor, cuadrado o fórmula.');
 
   // ---------------------------------------------------------------------------------------------------------- alg-23b
+  // Dividir x² + 5x + 8 entre x + 2: armar un rectángulo de ancho x + 2 y ver qué sobra.
+  const vReparte = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = 96, u = 18, x0 = 52, y0 = 22;
+    let h = K.cota(x0, 180, x0 + X + 2 * u, 180, 'ancho x + 2', 'ta');
+    h += K.f(c(v.e), K.r(x0, y0, X - 1, X - 1, 'fa', 2) + K.t(x0 + X / 2, y0 + X / 2 + 5, 'x²', 'b') + [0, 1].map(i => K.r(x0 + X + i * u, y0, u - 1, X - 1, 'fg', 2)).join('') + K.t(x0 - 8, y0 + X / 2 + 5, 'x', 'b ta', 'end'));
+    const q = c(v.q);
+    let sueltas = '';
+    for (let i = 0; i < 3; i++) sueltas += K.r(K.lerp(222, x0, q), K.lerp(30 + i * 22, y0 + X + i * u, q), X - 1, u - 1, 'fg', 2);
+    for (let i = 0; i < 8; i++) {
+      const entra = i < 6, x = entra ? K.lerp(222 + (i % 4) * 21, x0 + X + (i % 2) * u, q) : 222 + (i % 4) * 21, y = entra ? K.lerp(104 + Math.floor(i / 4) * 21, y0 + X + Math.floor(i / 2) * u, q) : 104 + Math.floor(i / 4) * 21;
+      sueltas += K.r(x, y, u - 1, u - 1, !entra && v.e > 3.5 ? 'ff' : 'fc', 2);
+    }
+    h += K.f(c(v.e - 1), sueltas);
+    h += K.f(c(q), K.t(x0 - 8, y0 + X + 32, '+ 3', 'b tg', 'end'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(272, 160, 'faltan 3x + 8', 's tm'));
+    h += K.f(c((v.e - 3.5) * 2) * c((4.6 - v.e) * 2), K.t(268, 160, 'sobran 2', 'tf'));
+    return h + K.f(c((v.e - 4.4) * 2), K.t(170, 222, 'x² + 5x + 8 = (x + 2)(x + 3) + 2', 'b'));
+  };
+  // Los grados se restan.
+  const vGrados = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), base = 160, H = 24;
+    const torre = (x, n, tono, rot, val) => { let s = ''; for (let i = 0; i < n; i++) s += K.r(x - 22, base - (i + 1) * H, 44, H - 2, tono, 4) + K.t(x, base - i * H - 7, 'x', 's'); return s + K.t(x, base + 18, rot, 's tm') + K.t(x, base + 38, val, 's'); };
+    let a = torre(44, 5, 'fa', 'dividendo', 'grado 5') + torre(120, 2, 'fg', 'divisor', 'grado 2') + K.f(c(v.e), torre(214, 3, 'fo', 'cociente', '5 − 2 = 3'));
+    a += K.f(c(v.e - 1), torre(292, 1, 'ff', 'residuo', 'grado < 2') + K.l(262, base - 2 * H, 324, base - 2 * H, 'lf d') + K.t(292, base - 2 * H - 8, 'tope', 's tf'));
+    const b = torre(70, 1, 'fa', 'dividendo', 'x + 1') + torre(170, 2, 'fg', 'divisor', 'x²') + torre(270, 0, 'fo', 'cociente', '0') + K.l(248, base, 292, base, 'lo gr') + K.t(170, 40, 'no cabe: cociente 0, sobra x + 1', 'tf');
+    return K.f(c((2.6 - v.e) * 2), a + K.l(14, base, 326, base, 'lm')) + K.f(c((v.e - 2.5) * 2), b + K.l(14, base, 326, base, 'lm'));
+  };
+  // Dos curvas iguales: coeficiente por coeficiente.
+  const vIguales = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -1, 3, -2, 16, { H: 190, gy: 4 });
+    const ok = Math.abs(v.a - 3) < 0.01 && Math.abs(v.b + 5) < 0.01 && Math.abs(v.c - 6) < 0.01;
+    let h = P.s + XM.curva(K, P, x => 3 * x * x - 5 * x + 6, 'la gr') + K.f(c(v.e), XM.curva(K, P, x => v.a * x * x + v.b * x + v.c, ok ? 'lo gr' : 'lg gr d'));
+    h += K.t(24, 22, '3x² − 5x + 6', 'ta', 'start');
+    return h + K.f(c(v.e), K.t(64, 214, `a = ${K.sig(Math.round(v.a))}`, 'b') + K.t(170, 214, `b = ${K.sig(Math.round(v.b))}`, 'b') + K.t(276, 214, `c = ${K.sig(Math.round(v.c))}`, 'b') + K.f(ok ? 1 : 0, K.t(316, 22, 'iguales', 'to', 'end')));
+  };
   xpLec('alg-23b', [
-    ['Repartir polinomios', xpMira('dibujo', 'Empecemos por la idea: dividir polinomios es **repartir** y mirar qué sobra.', { dib: (v, K) => P(K, v, ['x² + 5x + 8 entre x + 2', 'x · (x + 2) = x² + 2x', 'queda 3x + 8', '3 · (x + 2) = 3x + 6', 'sobra 2'], 28, 30), v: { n: 1 }, alto: 170 }, [
-      ['¿Por cuánto va la x para dar x²? Por x.', { n: 2 }, '$x^2 \\div x = x$'],
-      ['Se quita y queda 3x + 8.', { n: 3 }, '$5x - 2x = 3x$'],
-      ['Ahora toca por 3.', { n: 4 }, '$3x \\div x = 3$'],
-      ['Sobra 2, de grado menor que el divisor: se acaba.', { n: 5 }, '$r = 2$'],
-      ['Como en los números: divisor por cociente más residuo.', {}, '$x^2 + 5x + 8 = (x + 2)(x + 3) + 2$'],
+    ['Repartir polinomios', xpMira('dibujo', 'Empecemos por la idea: dividir polinomios es **repartir** y mirar qué sobra.', { dib: vReparte, v: { e: 0, q: 0 }, alto: 232 }, [
+      ['¿Por cuánto va la x para dar x²? Por x.', { e: 1 }, '$x^2 \\div x = x$'],
+      ['Se quita y queda 3x + 8.', { e: 2 }, '$5x - 2x = 3x$'],
+      ['Ahora toca por 3.', { e: 3, q: 1 }, '$3x \\div x = 3$'],
+      ['Sobra 2, de grado menor que el divisor: se acaba.', { e: 4 }, '$r = 2$'],
+      ['Como en los números: divisor por cociente más residuo.', { e: 5 }, '$x^2 + 5x + 8 = (x + 2)(x + 3) + 2$'],
     ], 'Dividendo = divisor · cociente + residuo.'),
     xpFila('$x^2 + 7x + 15$ entre $x + 4$: pon el número del cociente $x + \\square$ y el residuo.', ['x + ?', 'residuo'], ['3', '3'], ['7', '11', '15'], '7x − 4x = 3x; y 15 − 12.', '$(x + 4)(x + 3) + 3$.')],
-    ['El grado manda', xpMira('dibujo', 'Segunda idea: los **grados se restan** y el residuo es más pequeño que el divisor.', { dib: (v, K) => XM.barra(K, 30, [[v.d, 'divisor', 'fa'], [v.q, 'cociente', 'fg']], { T: 6 }) + XM.barra(K, 80, [[v.r, 'residuo', 'ff']], { T: 6 }) + K.t(170, 140, v.p, 'ta'), v: { d: 2, q: 3, r: 1, p: '' }, alto: 160 }, [
-      ['Grado 5 entre grado 2.', {}, '$5 \\text{ entre } 2$'],
-      ['El cociente tiene grado 3.', { p: '5 − 2 = 3' }, '$5 - 2 = 3$'],
-      ['El residuo, menos de 2: a lo sumo grado 1.', {}, '$\\text{grado } r < 2$'],
-      ['Si el dividendo es menor, el cociente es 0.', {}, '$x + 1 = (x^2)\\cdot 0 + (x + 1)$'],
+    ['El grado manda', xpMira('dibujo', 'Segunda idea: los **grados se restan** y el residuo es más pequeño que el divisor.', { dib: vGrados, v: { e: 0 }, alto: 206 }, [
+      ['Grado 5 entre grado 2.', { e: 0.01 }, '$5 \\text{ entre } 2$'],
+      ['El cociente tiene grado 3.', { e: 1 }, '$5 - 2 = 3$'],
+      ['El residuo, menos de 2: a lo sumo grado 1.', { e: 2 }, '$\\text{grado } r < 2$'],
+      ['Si el dividendo es menor, el cociente es 0.', { e: 3 }, '$x + 1 = (x^2)\\cdot 0 + (x + 1)$'],
     ], 'Grado del cociente = resta; residuo con menos grado que el divisor.'),
     xpFila('Grado 7 entre grado 3. Pon el grado del cociente y el mayor posible del residuo.', ['cociente', 'residuo'], ['4', '2'], ['10', '3', '7'], 'Resta; y el residuo queda por debajo del divisor.', '$7 - 3 = 4$; menos de 3.')],
-    ['Polinomios iguales', xpMira('dibujo', 'Tercera idea: dos polinomios son iguales si lo son **coeficiente a coeficiente**.', { dib: (v, K) => P(K, v, ['ax² + bx + 6 = 3x² − 5x + c', 'a = 3', 'b = −5', 'c = 6'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Estos dos valen lo mismo para toda x.', {}, '$\\text{para toda } x$'],
-      ['Entonces los de x² coinciden.', { n: 2 }, '$a = 3$'],
-      ['Los de la x también.', { n: 3 }, '$b = -5$'],
-      ['Y también los números sueltos.', { n: 4 }, '$c = 6$'],
+    ['Polinomios iguales', xpMira('dibujo', 'Tercera idea: dos polinomios son iguales si lo son **coeficiente a coeficiente**.', { dib: vIguales, v: { e: 0, a: 1, b: 0, c: 0 }, alto: 224 }, [
+      ['Estos dos valen lo mismo para toda x.', { e: 1 }, '$\\text{para toda } x$'],
+      ['Entonces los de x² coinciden.', { a: 3 }, '$a = 3$'],
+      ['Los de la x también.', { b: -5 }, '$b = -5$'],
+      ['Y también los números sueltos.', { c: 6 }, '$c = 6$'],
     ], 'Iguales para toda x: los mismos coeficientes.'),
     xpFila('$(x + 2)(x + k) = x^2 + 9x + m$. Pon k y m.', ['k', 'm'], ['7', '14'], ['9', '11', '18'], 'Compara los de x: 2 + k = 9.', '$k = 7$ y $m = 2 \\cdot 7$.')],
     ['Ahora sí, un problema', xpFila('Un rectángulo tiene área $x^2 + 10x + 21$ y un lado $x + 3$. El otro es $x + \\square$. Pon el número y el residuo.', ['x + ?', 'residuo'], ['7', '0'], ['10', '3', '21'], 'Reparte el área entre el lado.', '$(x + 3)(x + 7)$, exacto.')],
@@ -5548,6 +5842,14 @@ GAMES['cancela-factores'] = (() => {
   const cub = (v, K, f) => { const p = XM.plano(K, -4, 4, -12, 12, { H: 200, gy: 4 }); return p.s + XM.curva(K, p, f) + K.c(p.X(v.x), p.Y(f(v.x)), 6, 'fF') + K.l(p.X(v.x), p.Y(0), p.X(v.x), p.Y(f(v.x)), 'lf'); };
   const F92 = x => x ** 3 - 2 * x * x - 5 * x + 6, G92 = x => x ** 3 - 7 * x + 6;
   const sint = (v, K, a, r, b, s) => a.map((t, i) => K.t(110 + i * 60, 40, t, 'b') + K.f(v.n - i, i ? K.t(110 + i * 60, 76, b[i], 'b tg') : '') + K.f(v.n - i, K.t(110 + i * 60, 124, s[i], 'b ta'))).join('') + K.t(44, 40, r, 'b tf') + K.l(80, 92, 320, 92) + K.l(70, 20, 70, 92);
+  // Mover k hasta que la curva pase por cero en x = 2.
+  const vAjusta = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -4, 4, -16, 16, { H: 200, g: 1, gy: 4 }), y = 8 + 2 * v.k - 10;
+    let h = P.s + XM.curva(K, P, x => x ** 3 + v.k * x - 10, 'la gr') + K.t(P.X(2) + 6, P.Y(0) + 18, '2', '', 'start');
+    h += K.f(c(v.e), K.l(P.X(2), P.Y(0), P.X(2), P.Y(y), 'lg gr d') + VV.punto(P.X(2), P.Y(y), Math.abs(y) < 0.1 ? 'fA' : 'fG'));
+    h += K.t(24, 22, `k = ${K.sig(Math.round(v.k))}`, 'b ta', 'start') + K.f(c(v.e), K.t(24, 44, `P(2) = ${K.sig(Math.round(y))}`, 'tg', 'start'));
+    return h + K.f(c(v.e - 1.5), K.c(P.X(-3), P.Y(0), 7, 'fF') + K.ar(P.X(-3), P.Y(10), P.X(-3), P.Y(1.8), 'lf gr') + K.t(P.X(-3) + 10, P.Y(5), 'x + 3 usa −3', 's tf', 'start'));
+  };
   xpLec('alg-92', [
     ['El residuo sin dividir', xpMira('dibujo', 'Empecemos por la idea: el residuo entre x − c es **el valor en c**.', { dib: (v, K) => cub(v, K, F92), v: { x: -1 }, alto: 210 }, [
       ['P(x) = x³ − 2x² − 5x + 6. ¿Cuánto vale en −1?', {}, '$P(-1) = 8$'],
@@ -5565,11 +5867,11 @@ GAMES['cancela-factores'] = (() => {
       ['El último es el residuo: 0.', { n: 4 }, '$x^2 - 2x - 3$'],
     ], 'Si falta una potencia, se pone 0. El último es el residuo.'),
     xpFila('$x^3 + 2x^2 - 5x - 6$ entre $x - 2$ (coeficientes 1, 2, −5, −6). Completa la fila de abajo.', ['baja', '2.º', '3.º', 'residuo'], ['1', '4', '3', '0'], ['2', '−6', '−3'], 'Baja 1; 2 + 2; −5 + 8; −6 + 6.', '$x^2 + 4x + 3$, exacto.')],
-    ['Hallar un coeficiente', xpMira('dibujo', 'Tercera idea: si x − c es factor, **P(c) = 0** da una ecuación.', { dib: (v, K) => P(K, v, ['P(x) = x³ + kx − 10', 'x − 2 es factor: P(2) = 0', '8 + 2k − 10 = 0', 'k = 1'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Falta la k, pero se sabe que x − 2 es factor.', { n: 2 }, '$P(2) = 0$'],
-      ['Se cambia la x por 2.', { n: 3 }, '$8 + 2k - 10 = 0$'],
-      ['Se despeja: k vale 1.', { n: 4 }, '$k = 1$'],
-      ['Si el divisor es x + 3, se usa −3.', {}, '$x + 3 = x - (-3)$'],
+    ['Hallar un coeficiente', xpMira('dibujo', 'Tercera idea: si x − c es factor, **P(c) = 0** da una ecuación.', { dib: vAjusta, v: { e: 0, k: 5 }, alto: 200 }, [
+      ['Falta la k, pero se sabe que x − 2 es factor.', { e: 1 }, '$P(2) = 0$'],
+      ['Se cambia la x por 2.', { k: 3 }, '$8 + 2k - 10 = 0$'],
+      ['Se despeja: k vale 1.', { k: 1 }, '$k = 1$'],
+      ['Si el divisor es x + 3, se usa −3.', { e: 3 }, '$x + 3 = x - (-3)$'],
     ], 'Factor $x - c$: pon c e iguala a 0.'),
     xpFila('$x + 1$ es factor de $x^3 + kx^2 + 4$. Pon $(-1)^3 + 4$ y k.', ['sin k', 'k'], ['3', '−3'], ['5', '−5', '1'], 'Se usa −1: −1 + k + 4 = 0.', '$k = -3$.')],
     ['Ahora sí, un problema', xpFila('Una caja tiene volumen $x^3 + 6x^2 + 11x + 6$ y altura $x + 1$. La base es $x^2 + \\square x + \\square$.', ['de x', 'número'], ['5', '6'], ['7', '4', '11'], 'Sintética con −1: 1, 6 − 1, 11 − 5.', '$x^2 + 5x + 6$.')],
@@ -5577,6 +5879,18 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-93
   const cruz = (v, K) => { const p = XM.plano(K, -4, 4, -8, 8, { H: 200, gy: 2 }); return p.s + XM.curva(K, p, x => v.k * (x + 2) * (x - 1) ** 2 * 0.8 * (1 - v.z) + v.z * (x + 2) * (x - 1) * (x - 3) * 0.5); };
+  // Sacada la raíz 2, queda una parábola que no toca el eje: sus raíces viven fuera de la recta.
+  const vBaja = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), P = XM.plano(K, -1, 4, -5, 7, { H: 180, gy: 2 });
+    let a = P.s + XM.curva(K, P, x => x ** 3 - 4 * x * x + 6 * x - 4, 'la gr') + VV.punto(P.X(2), P.Y(0), 'fA') + K.t(P.X(2) + 8, P.Y(0) + 18, '2', 'ta', 'start');
+    a += K.f(c(v.e - 1), XM.curva(K, P, x => x * x - 2 * x + 2, 'lg gr') + K.t(P.X(-0.9), P.Y(6.2), 'x² − 2x + 2', 's tg', 'start'));
+    a += K.f(c(v.e - 2), K.ar(P.X(1), P.Y(0), P.X(1), P.Y(1), 'lf gr') + K.t(P.X(1) - 6, P.Y(0) + 18, 'no toca', 's tf', 'end'));
+    let h = K.f(c((3.6 - v.e) * 2), a + K.t(170, 202, v.e > 2.5 ? 'discriminante: 4 − 8 = −4' : v.e > 1.5 ? '(x − 2)(x² − 2x + 2)' : 'P(2) = 8 − 16 + 12 − 4 = 0', 'b'));
+    const Q = XM.plano(K, -1, 4, -2, 2, { H: 180 });
+    h += K.f(c((v.e - 3.5) * 2), Q.s + K.l(Q.X(1), Q.Y(1), Q.X(1), Q.Y(-1), 'lm d') + VV.punto(Q.X(1), Q.Y(1), 'fG') + VV.punto(Q.X(1), Q.Y(-1), 'fG') + K.t(Q.X(1) + 12, Q.Y(1) + 4, '1 + i', 'tg', 'start') + K.t(Q.X(1) + 12, Q.Y(-1) + 4, '1 − i', 'tg', 'start') +
+      K.f(c(v.e - 4), VV.punto(Q.X(2), Q.Y(0), 'fA') + K.t(Q.X(2) + 4, Q.Y(0) - 12, '2', 'ta') ) + K.t(170, 202, v.e > 4.5 ? '1 real + 2 complejas = 3' : 'un par conjugado: espejo', 'b'));
+    return h;
+  };
   xpLec('alg-93', [
     ['Cruzar o rebotar', xpMira('dibujo', 'Empecemos por la idea: la **multiplicidad** dice cómo toca el eje.', { dib: cruz, v: { k: 1, z: 1 }, alto: 210 }, [
       ['Tres raíces distintas: cruza tres veces.', {}, '$(x + 2)(x - 1)(x - 3)$'],
@@ -5594,12 +5908,12 @@ GAMES['cancela-factores'] = (() => {
       ['Si hay coeficiente principal, también fracciones.', {}, '$\\tfrac{\\text{divisor de } a_0}{\\text{divisor de } a_n}$'],
     ], 'Raíz racional: divisor del último sobre divisor del primero.'),
     xpFila('En $2x^2 + \\cdots + 3$ los candidatos positivos son 1, 3 y dos fracciones. Ponlas, la menor primero.', ['menor', 'mayor'], ['1/2', '3/2'], ['2/3', '1/3', '2'], 'Arriba, divisores de 3; abajo, de 2.', '$\\tfrac12$ y $\\tfrac32$.')],
-    ['Completar las raíces', xpMira('dibujo', 'Tercera idea: hallada una raíz, se **baja de grado**.', { dib: (v, K) => P(K, v, ['x³ − 4x² + 6x − 4 = 0', 'x = 2 es raíz', '(x − 2)(x² − 2x + 2)', 'x = 1 ± i'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Se prueba el 2: da cero.', { n: 2 }, '$8 - 16 + 12 - 4 = 0$'],
-      ['Con la sintética queda una cuadrática.', { n: 3 }, '$x^2 - 2x + 2$'],
-      ['Su discriminante es negativo: raíces complejas.', { n: 4 }, '$4 - 8 = -4$'],
-      ['Con coeficientes reales, van en pareja con su conjugada.', {}, '$1 + i, \\ 1 - i$'],
-      ['Grado 3: tres raíces contando las complejas.', {}, '$1 + 2 = 3$'],
+    ['Completar las raíces', xpMira('dibujo', 'Tercera idea: hallada una raíz, se **baja de grado**.', { dib: vBaja, v: { e: 0 }, alto: 212 }, [
+      ['Se prueba el 2: da cero.', { e: 1 }, '$8 - 16 + 12 - 4 = 0$'],
+      ['Con la sintética queda una cuadrática.', { e: 2 }, '$x^2 - 2x + 2$'],
+      ['Su discriminante es negativo: raíces complejas.', { e: 3 }, '$4 - 8 = -4$'],
+      ['Con coeficientes reales, van en pareja con su conjugada.', { e: 4 }, '$1 + i, \\ 1 - i$'],
+      ['Grado 3: tres raíces contando las complejas.', { e: 5 }, '$1 + 2 = 3$'],
     ], 'Grado n: n raíces complejas; las no reales vienen en parejas.'),
     xpFila('Un cúbico real tiene raíces 5 y $3 + 2i$. Pon la otra y el producto de las dos complejas.', ['la otra', 'producto'], ['3 − 2i', '13'], ['−3 − 2i', '5', '−5'], 'La conjugada; y 9 + 4.', '$(3 + 2i)(3 - 2i) = 13$.')],
     ['Ahora sí, un problema', xpFila('Un puente sigue $y = x^3 - 6x^2 + 11x - 6$. Cruza el nivel 0 en tres enteros: ponlos en orden.', ['1.º', '2.º', '3.º'], ['1', '2', '3'], ['6', '−1', '4'], 'Prueba los divisores de 6.', '$(x - 1)(x - 2)(x - 3)$.')],
@@ -5641,12 +5955,22 @@ GAMES['cancela-factores'] = (() => {
   // ---------------------------------------------------------------------------------------------------------- alg-12e
   const rayo = (v, K) => { const P = XM.plano(K, 0, 6, 0, 12, { H: 170, gy: 2 }); return P.s + XM.curva(K, P, x => v.k * x) + K.c(P.X(v.x), P.Y(v.k * v.x), 6, 'fA') + K.t(P.X(v.x) - 10, P.Y(v.k * v.x) - 8, `(${K.sig(v.x)}, ${K.sig(v.k * v.x)})`, 's', 'end'); };
   const hip = (v, K) => { const P = XM.plano(K, 0, 12, 0, 12, { H: 190, g: 2 }); const y = 24 / v.x; return P.s + XM.curva(K, P, x => 24 / x) + `<rect class="xf fa" x="${P.X(0)}" y="${P.Y(y)}" width="${P.X(v.x) - P.X(0)}" height="${P.Y(0) - P.Y(y)}"/>` + K.c(P.X(v.x), P.Y(y), 6, 'fA') + K.t(Math.min(P.X(v.x) + 8, 236), Math.max(18, P.Y(y) - 8), `${K.sig(v.x)} · ${K.sig(y)} = 24`, 's', 'start'); };
+  // Dos barras iguales y, en cruz, dos rectángulos de la misma área.
+  const vCruz = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x));
+    const barra = (y, d, n, tono, rot) => { let s = ''; for (let i = 0; i < d; i++) s += K.r(20 + i * 270 / d, y, 270 / d, 26, i < n && v.e > 0.5 ? tono : 'fc', 2); return s + K.t(298, y + 18, rot, '', 'start'); };
+    const reja = (x, y, a, b, tono) => { let s = K.r(x, y, a * 7, b * 7, tono, 2); for (let i = 1; i < a; i++) s += K.l(x + i * 7, y, x + i * 7, y + b * 7, 'lr'); for (let j = 1; j < b; j++) s += K.l(x, y + j * 7, x + a * 7, y + j * 7, 'lr'); return s; };
+    let h = barra(14, 6, 4, 'fa', '4/6') + barra(50, 15, 10, 'fg', '10/15') + K.f(c(v.e), K.l(200, 8, 200, 82, 'lf d') + K.t(200, 96, '⅔ las dos', 's tf'));
+    h += K.f(c(v.e - 1), reja(30, 130, 15, 4, 'fa') + reja(214, 116, 10, 6, 'fg') + K.t(82, 118, '4 · 15', 'ta') + K.t(249, 108, '6 · 10', 'tg'));
+    h += K.f(c(v.e - 2) * c((3.6 - v.e) * 2), K.t(82, 180, '60 cuadros', 's') + K.t(249, 180, '60 cuadros', 's') + K.t(174, 150, '=', 'B'));
+    return h + K.f(c((v.e - 3.4) * 2), VV.chip(170, 196, 'a/b = c/d  ⇔  a·d = b·c', 'fa'));
+  };
   xpLec('alg-12e', [
-    ['Dos razones iguales', xpMira('dibujo', 'Empecemos por la idea: una **proporción** son dos razones iguales.', { dib: (v, K) => XM.pasos(K, v, ['4/6 = 10/15', '4 · 15 = 6 · 10', '60 = 60'], 44, 38), v: { n: 1 }, alto: 150 }, [
-      ['Cuatro sextos y diez quinceavos: las dos valen dos tercios.', {}, '$\\tfrac46 = \\tfrac{10}{15}$'],
-      ['En cruz: 4 por 15 y 6 por 10.', { n: 2 }, '$4 \\cdot 15 = 6 \\cdot 10$'],
-      ['Dan lo mismo. Siempre pasa si las razones son iguales.', { n: 3 }, '$60 = 60$'],
-      ['Con eso se halla el que falte.', {}, '$\\tfrac{a}{b} = \\tfrac{c}{d} \\Leftrightarrow ad = bc$'],
+    ['Dos razones iguales', xpMira('dibujo', 'Empecemos por la idea: una **proporción** son dos razones iguales.', { dib: vCruz, v: { e: 0 }, alto: 214 }, [
+      ['Cuatro sextos y diez quinceavos: las dos valen dos tercios.', { e: 1 }, '$\\tfrac46 = \\tfrac{10}{15}$'],
+      ['En cruz: 4 por 15 y 6 por 10.', { e: 2 }, '$4 \\cdot 15 = 6 \\cdot 10$'],
+      ['Dan lo mismo. Siempre pasa si las razones son iguales.', { e: 3 }, '$60 = 60$'],
+      ['Con eso se halla el que falte.', { e: 4 }, '$\\tfrac{a}{b} = \\tfrac{c}{d} \\Leftrightarrow ad = bc$'],
     ], '$\\tfrac{a}{b} = \\tfrac{c}{d}$ cuando $ad = bc$.'),
     xpFila('Completa: $\\tfrac{6}{9} = \\tfrac{14}{x}$.', ['9 · 14', 'x'], ['126', '21'], ['84', '17', '20'], 'Seis por x es lo mismo que nueve por catorce.', '$x = \\tfrac{126}{6} = 21$.')],
     ['Crecen juntas', xpMira('dibujo', 'Segunda idea: en la **directa**, el cociente no cambia y la gráfica es una recta por el origen.', { dib: rayo, v: { k: 2, x: 1 }, alto: 180 }, [
@@ -5668,26 +5992,58 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-12f
   const tabla = (f, v, K) => f.map((r, i) => r.map((t, j) => K.f(v.n - i, K.r(22 + j * 100, 24 + i * 42, 96, 36, i ? 'fc' : 'fa', 6) + K.t(70 + j * 100, 47 + i * 42, t, i ? 'b' : 's'))).join('')).join('');
+  // Frascos: de seis a uno y de uno a diez.
+  const vFrascos = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), n = Math.round(v.n);
+    const frasco = (x, y) => `<path class="xf fa" d="M${x - 17} ${y + 9} Q${x - 17} ${y} ${x - 9} ${y} L${x + 9} ${y} Q${x + 17} ${y} ${x + 17} ${y + 9} L${x + 17} ${y + 40} Q${x + 17} ${y + 46} ${x + 11} ${y + 46} L${x - 11} ${y + 46} Q${x - 17} ${y + 46} ${x - 17} ${y + 40} Z"/>` + K.r(x - 11, y - 9, 22, 7, 'fg', 2) + K.f(c(v.e), K.t(x, y + 29, '45', 's'));
+    let h = '';
+    for (let i = 0; i < n; i++) { const fila = Math.min(5, n - 5 * Math.floor(i / 5)); h += frasco(170 + (i % 5 - (fila - 1) / 2) * 56, (n > 5 ? 56 : 84) + Math.floor(i / 5) * 62); }
+    h += VV.num(170, 32, n * 45, 'gramos', 'ta') + K.t(14, 32, `${n} ${n > 1 ? 'frascos' : 'frasco'}`, 's tm', 'start');
+    h += K.f(c(v.e) * c((1.6 - v.e) * 2), K.t(170, 190, '270 ÷ 6 = 45', 'b tg')) + K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(170, 196, '10 · 45 = 450', 'b tg'));
+    return h + K.f(c((v.e - 2.4) * 2), VV.chip(170, 196, 'x = 10 · 270 ÷ 6', 'fg'));
+  };
+  // Grifos y minutos: el área (grifos × minutos) no cambia.
+  const vGrifos = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), g = Math.round(v.g), m = Math.round(60 / v.g);
+    let h = K.l(20, 70, 20, 196, '') + K.l(20, 196, 160, 196, '') + K.l(160, 196, 160, 70, '') + K.r(22, 150, 136, 44, 'fa', 2) + VV.particulas(24, 154, 132, 36, 8, { r: 2.5, a: 8 });
+    for (let i = 0; i < 5; i++) { const x = 34 + i * 28; h += K.r(x - 8, 36, 16, 12, i < g ? 'fg' : 'fc', 3) + K.l(x, 28, x, 36, 'lm'); if (i < g) h += `<line class="xl la gr xv-fluye" x1="${x}" y1="52" x2="${x}" y2="146"/>`; }
+    h += K.t(90, 214, `${g} ${g > 1 ? 'grifos' : 'grifo'}`, 'ta') + VV.num(254, 30, m, 'minutos', 'tg');
+    const alto = Math.min(144, v.e >= 0 ? 60 / v.g * 2.4 : 0), ancho = v.g * 22;
+    return h + K.f(c(v.e), K.r(192, 196 - alto, ancho, alto, 'fg', 3) + K.t(192, 214, 'grifos × minutos = 60', 's tm', 'start'));
+  };
+  // Doce días de obrero: la cuadrícula cambia de forma y el muro es el mismo.
+  const vObra = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), W = 44, H = 24, a = c(v.a);
+    let h = '';
+    for (let i = 0; i < 12; i++) {
+      const x = K.lerp(104 + (i % 3) * W, 126 + (i % 2) * W, a), y = K.lerp(36 + Math.floor(i / 3) * H, 24 + Math.floor(i / 2) * H, a);
+      h += K.r(x, y, W - 4, H - 3, v.e > 2.5 && i === 0 ? 'fg' : 'fa', 5) + (v.e > 1.5 ? K.t(x + 20, y + 15, '5 m', 's') : '');
+    }
+    const x0 = K.lerp(104, 126, a), y0 = K.lerp(36, 24, a), cols = K.lerp(3, 2, a), filas = K.lerp(4, 6, a);
+      h += K.l(x0, y0 - 6, x0 + cols * W - 4, y0 - 6, 'lm') + K.l(x0 - 8, y0, x0 - 8, y0 + filas * H - 3, 'lm') + K.t(x0 - 16, y0 + filas * H / 2 + 4, a > 0.5 ? '6 obreros' : '4 obreros', 's tm', 'end') + K.t(x0 + cols * W / 2, y0 - 11, a > 0.5 ? '2 días' : '3 días', 's tm');
+    h += K.f(c(v.e), XM.barra(K, 180, Array.from({ length: 12 }, () => [1, '', 'fg']), { h: 20, x: 20, W: 300 }) + VV.num(170, 222, 60, 'metros de muro', 'tg'));
+    return h + K.f(c(v.e - 2), K.t(272, 62, 'uno, en', 's tg') + K.t(272, 78, 'un día: 5 m', 's tg'));
+  };
   xpLec('alg-12f', [
-    ['Pasar por uno', xpMira('dibujo', 'Empecemos por la idea: la **regla de tres** pasa por uno.', { dib: (v, K) => tabla([['frascos', 'gramos', ''], ['6', '270', ''], ['1', '45', '÷ 6'], ['10', '450', '· 10']], v, K), v: { n: 1 }, alto: 200 }, [
-      ['Seis frascos traen 270 gramos. ¿Cuánto traen diez?', { n: 2 }, '$6 \\to 270$'],
-      ['Uno solo trae la sexta parte: 45.', { n: 3 }, '$270 \\div 6 = 45$'],
-      ['Diez, diez veces eso.', { n: 4 }, '$10 \\cdot 45 = 450$'],
-      ['Es lo mismo que la cruz: diez por 270 entre seis.', {}, '$x = \\tfrac{10 \\cdot 270}{6}$'],
+    ['Pasar por uno', xpMira('dibujo', 'Empecemos por la idea: la **regla de tres** pasa por uno.', { dib: vFrascos, v: { n: 6, e: 0 }, alto: 212 }, [
+      ['Seis frascos traen 270 gramos. ¿Cuánto traen diez?', {}, '$6 \\to 270$'],
+      ['Uno solo trae la sexta parte: 45.', { n: 1, e: 1 }, '$270 \\div 6 = 45$'],
+      ['Diez, diez veces eso.', { n: 10, e: 2 }, '$10 \\cdot 45 = 450$'],
+      ['Es lo mismo que la cruz: diez por 270 entre seis.', { e: 3 }, '$x = \\tfrac{10 \\cdot 270}{6}$'],
     ], 'Primero cuánto toca a uno; luego, a los que pidan.'),
     xpFila('8 m de tela valen 56 mil. ¿Cuánto vale 1 m y cuánto 5 m (en miles)?', ['1 m', '5 m'], ['7', '35'], ['40', '8', '30'], 'Reparte 56 en ocho.', '$56 \\div 8 = 7$ y $7 \\cdot 5 = 35$.')],
-    ['Primero, ¿directa o inversa?', xpMira('dibujo', 'Segunda idea: antes de la cuenta se pregunta **qué pasa con más**.', { dib: (v, K) => tabla([['grifos', 'minutos', ''], ['3', '20', '60'], ['1', '60', '· 3'], ['5', '12', '÷ 5']], v, K), v: { n: 1 }, alto: 200 }, [
-      ['Tres grifos llenan un tanque en 20 minutos. ¿Y cinco?', { n: 2 }, '$3 \\to 20$'],
-      ['Más grifos, **menos** tiempo: es inversa.', {}, '$3 \\cdot 20 = 60$'],
-      ['Uno solo tardaría el triple.', { n: 3 }, '$60$'],
-      ['Entre cinco, la quinta parte.', { n: 4 }, '$60 \\div 5 = 12$'],
+    ['Primero, ¿directa o inversa?', xpMira('dibujo', 'Segunda idea: antes de la cuenta se pregunta **qué pasa con más**.', { dib: vGrifos, v: { g: 3, e: 0 }, alto: 224 }, [
+      ['Tres grifos llenan un tanque en 20 minutos. ¿Y cinco?', {}, '$3 \\to 20$'],
+      ['Más grifos, **menos** tiempo: es inversa.', { e: 1 }, '$3 \\cdot 20 = 60$'],
+      ['Uno solo tardaría el triple.', { g: 1 }, '$60$'],
+      ['Entre cinco, la quinta parte.', { g: 5 }, '$60 \\div 5 = 12$'],
     ], 'Si más trae menos, se multiplica primero: es inversa.'),
     xpFila('4 tractores aran en 15 h. ¿Cuánto tarda 1 y cuánto tardan 6?', ['1 tractor', '6 tractores'], ['60', '10'], ['22.5', '90', '2.5'], 'Más tractores, menos horas.', '$4 \\cdot 15 = 60$; $60 \\div 6 = 10$.')],
-    ['Más de dos cantidades', xpMira('dibujo', 'Tercera idea: en la **compuesta** se lleva todo a uno, paso a paso.', { dib: (v, K) => tabla([['obreros', 'días', 'metros'], ['4', '3', '60'], ['1', '1', '5'], ['6', '2', '60']], v, K), v: { n: 1 }, alto: 200 }, [
-      ['Cuatro obreros en 3 días hacen 60 m de muro.', { n: 2 }, '$4 \\cdot 3 = 12$'],
-      ['Son doce días de obrero: cada uno vale 5 metros.', { n: 3 }, '$60 \\div 12 = 5$'],
-      ['Seis obreros en 2 días son otra vez doce.', { n: 4 }, '$6 \\cdot 2 \\cdot 5 = 60$'],
-      ['Cada cantidad se mira por aparte con lo que se pide.', {}, '$\\text{uno, en un día}$'],
+    ['Más de dos cantidades', xpMira('dibujo', 'Tercera idea: en la **compuesta** se lleva todo a uno, paso a paso.', { dib: vObra, v: { a: 0, e: 0 }, alto: 234 }, [
+      ['Cuatro obreros en 3 días hacen 60 m de muro.', { e: 1 }, '$4 \\cdot 3 = 12$'],
+      ['Son doce días de obrero: cada uno vale 5 metros.', { e: 2 }, '$60 \\div 12 = 5$'],
+      ['Seis obreros en 2 días son otra vez doce.', { a: 1 }, '$6 \\cdot 2 \\cdot 5 = 60$'],
+      ['Cada cantidad se mira por aparte con lo que se pide.', { e: 3 }, '$\\text{uno, en un día}$'],
     ], 'Compuesta: halla lo que hace uno en una unidad y vuelve a armar.'),
     xpFila('3 máquinas en 4 h llenan 240 frascos. ¿Cuántos llena una en 1 h? ¿Y 5 en 2 h?', ['una en 1 h', '5 en 2 h'], ['20', '200'], ['60', '80', '400'], 'Son doce horas de máquina.', '$240 \\div 12 = 20$ y $5 \\cdot 2 \\cdot 20 = 200$.')],
     ['Ahora sí, un problema', xpFila('6 personas comen 36 panes en 3 días. ¿Cuántos panes por persona y día? ¿Cuántos comen 5 en 4 días?', ['por día', 'total'], ['2', '40'], ['6', '30', '24'], 'Son 18 raciones.', '$36 \\div 18 = 2$; $5 \\cdot 4 \\cdot 2 = 40$.')],
@@ -5725,6 +6081,18 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-13c
   const sube = (v, K) => XM.barra(K, 40, [[100, 'antes: 100', 'fa']], { h: 34, W: 200, T: 100 }) + K.r(20, 96, 2 * v.f, 34, 'fg') + K.t(30, 118, `ahora: ${K.sig(v.f)}`, 's', 'start') + K.l(220, 30, 220, 140, 'lm d');
+  // Deshacer una rebaja: 48 son cuatro de cinco partes.
+  const vVuelta = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x));
+    let h = K.t(20, 24, 'precio antes', 's tm', 'start') + VV.num(320, 26, v.e > 2.5 ? 60 : 'x', 'mil', 'ta', 'end');
+    h += K.r(20, 40, 300, 38, 'fn', 6) + `<rect class="xf fc d" x="260" y="40" width="60" height="38" rx="6"/>`;
+    h += K.f(c(v.e) * c((1.6 - v.e) * 2), K.r(20, 40, 240, 38, 'fa', 6) + K.t(140, 64, '48 mil', 'b'));
+    let p = ''; for (let i = 0; i < 4; i++) p += K.r(20 + i * 60, 40, 58, 38, 'fa', 6) + K.t(49 + i * 60, 64, '12', 'b');
+    h += K.f(c(v.e - 1), p) + K.f(c((v.e - 1) * c((2.6 - v.e) * 2)), K.t(290, 64, '?', 'b tm')) + K.f(c(v.e - 2), K.r(262, 40, 58, 38, 'fg', 6) + K.t(291, 64, '12', 'b'));
+    h += K.t(140, 96, '80 % · se pagó', 's ta') + K.t(290, 96, '20 %', 's tm');
+    return h + K.f(c(v.e - 3), K.r(20, 128, 240, 30, 'fa', 6) + K.r(260, 128, 48, 30, 'ff', 6) + K.t(140, 148, '48', '') + K.t(284, 148, '9.6', 's') +
+      K.l(320, 120, 320, 168, 'lg d') + K.t(170, 188, '48 · 1.2 = 57.6: no llega a 60', 'tf'));
+  };
   xpLec('alg-13c', [
     ['Un solo factor', xpMira('dibujo', 'Empecemos por la idea: subir o bajar es **multiplicar** por un factor.', { dib: sube, v: { f: 100 }, alto: 150 }, [
       ['El precio de antes es el 100 %.', {}, '$100\\,\\%$'],
@@ -5740,11 +6108,11 @@ GAMES['cancela-factores'] = (() => {
       ['Si vuelve de 70 a 50, baja 20 de 70: menos del 29 %.', { a: 70, b: 50 }, '$\\tfrac{20}{70} \\approx 28.6\\,\\%$'],
     ], 'Cambio porcentual: $\\tfrac{\\text{nuevo} - \\text{viejo}}{\\text{viejo}}$.'),
     xpFila('De 80 a 92. Pon lo que subió y el porcentaje.', ['subió', 'por ciento'], ['12', '15 %'], ['12 %', '13 %', '172'], 'Compara con el 80.', '$\\tfrac{12}{80} = 0.15$.')],
-    ['Volver al precio', xpMira('dibujo', 'Tercera idea: para volver atrás se **divide** entre el factor.', { dib: (v, K) => XM.pasos(K, v, ['antes · 0.8 = 48', 'antes = 48 ÷ 0.8', 'antes = 60'], 44, 38), v: { n: 1 }, alto: 150 }, [
-      ['Con 20 % de rebaja un libro quedó en 48 mil.', {}, '$x \\cdot 0.8 = 48$'],
-      ['48 es el 80 %, no el 100 %.', { n: 2 }, '$x = 48 \\div 0.8$'],
-      ['Antes del descuento valía 60.', { n: 3 }, '$60$'],
-      ['Sumarle el 20 % a 48 da 57.6: no es lo mismo.', {}, '$48 \\cdot 1.2 = 57.6$'],
+    ['Volver al precio', xpMira('dibujo', 'Tercera idea: para volver atrás se **divide** entre el factor.', { dib: vVuelta, v: { e: 0 }, alto: 200 }, [
+      ['Con 20 % de rebaja un libro quedó en 48 mil.', { e: 1 }, '$x \\cdot 0.8 = 48$'],
+      ['48 es el 80 %, no el 100 %.', { e: 2 }, '$x = 48 \\div 0.8$'],
+      ['Antes del descuento valía 60.', { e: 3 }, '$60$'],
+      ['Sumarle el 20 % a 48 da 57.6: no es lo mismo.', { e: 4 }, '$48 \\cdot 1.2 = 57.6$'],
     ], 'El precio anterior es el nuevo dividido entre el factor.'),
     xpFila('Tras subir 25 %, un arriendo quedó en 900 mil. Pon el factor y el valor de antes.', ['factor', 'antes'], ['1.25', '720'], ['0.75', '675', '0.25'], '900 es el 125 %.', '$900 \\div 1.25 = 720$.')],
     ['Ahora sí, un problema', xpFila('Una silla de 160 mil baja 35 %. Pon el factor y lo que se paga.', ['factor', 'se paga'], ['0.65', '104'], ['0.35', '56', '125'], 'Queda el 65 %.', '$160 \\cdot 0.65 = 104$.')],
@@ -5779,6 +6147,20 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-21a
   const torre = (v, K) => { const b = v.b, e = Math.round(v.e), N = Math.round(b ** e); const c = N > 32 ? 16 : Math.max(1, Math.round(Math.sqrt(N))), u = N > 32 ? 13 : 24; return Array.from({ length: Math.min(N, 130) }, (_, i) => K.r(170 - c * u / 2 + (i % c) * u, 40 + Math.floor(i / c) * u, u - 2, u - 2, 'fa', 2)).join('') + K.t(170, 26, `${b}${['⁰', '¹', '²', '³', '⁴', '⁵', '⁶'][e]} = ${N}`, 'b ta'); };
+  // Cada escalón divide entre 5: del cuadrado de 25 a la veinticincoava parte.
+  const vBaja = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 10;
+    const celdas = (x, y, a, b, u, tono) => { let s = ''; for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) s += K.r(x + i * u, y + j * u, u - 1, u - 1, tono, 1); return s; };
+    const parte = (x, y, n) => { let s = K.r(x, y, 40, 40, 'fc', 3); if (n === 5) { s += K.r(x, y, 8, 40, 'fg', 1); for (let i = 1; i < 5; i++) s += K.l(x + 8 * i, y, x + 8 * i, y + 40, 'ls'); } else { s += K.r(x, y, 8, 8, 'fg', 1); for (let i = 1; i < 5; i++) s += K.l(x + 8 * i, y, x + 8 * i, y + 40, 'ls') + K.l(x, y + 8 * i, x + 40, y + 8 * i, 'ls'); } return s; };
+    const dib = [celdas(8, 40, 5, 5, U, 'fa'), celdas(76, 62, 5, 1, U, 'fa'), celdas(162, 88, 1, 1, U, 'fa'), parte(212, 96, 5), parte(284, 124, 25)];
+    const rot = [['5²', '25', 33], ['5¹', '5', 101], ['5⁰', '1', 167], ['5⁻¹', '1/5', 232], ['5⁻²', '1/25', 304]];
+    let h = K.f(c(v.n - 2), K.l(171, 88, 212, 96, 'lm d') + K.l(171, 97, 212, 136, 'lm d') + K.t(268, 84, 'la celda 1, con lupa', 's tm'));
+    rot.forEach(([e, val, x], k) => {
+      h += K.f(c(v.n - k + 1), dib[k] + K.t(x, 184, e, k > 2 ? 'tg' : 'ta') + K.t(x, 204, `= ${val}`, 's'));
+      if (k) h += K.f(c(v.n - k + 1), VV.chip((x + rot[k - 1][2]) / 2, 20 + k * 6, '÷5', 'fc', 'tm'));
+    });
+    return h + K.f(v.f, K.t(170, 226, 'a⁻ⁿ = 1/aⁿ: invierte, no es negativo', 'tg'));
+  };
   xpLec('alg-21a', [
     ['Multiplicar repetido', xpMira('dibujo', 'Empecemos por la idea: una **potencia** cuenta factores iguales.', { dib: torre, v: { b: 3, e: 1 }, alto: 190 }, [
       ['Empecemos con un solo factor: el 3.', {}, '$3^1 = 3$'],
@@ -5796,12 +6178,12 @@ GAMES['cancela-factores'] = (() => {
       ['Sin paréntesis, el menos no entra en la potencia.', { q: 1 }, '$-2^4 = -16$'],
     ], 'Exponente par: positivo; impar: negativo. Sin paréntesis el signo queda afuera.'),
     xpFila('Pon cada resultado.', ['(−3)²', '−3²', '(−1)⁷'], ['9', '−9', '−1'], ['1', '6', '−6'], '¿El menos está dentro del paréntesis? ¿Cuántos factores hay?', 'El paréntesis mete el signo.')],
-    ['Exponentes negativos', xpMira('dibujo', 'Tercera idea: bajar más allá de cero **divide**.', { dib: (v, K) => XM.pasos(K, v, ['5² = 25', '5¹ = 5', '5⁰ = 1', '5⁻¹ = 1/5', '5⁻² = 1/25'], 30, 30), v: { n: 1 }, alto: 170 }, [
-      ['Cada escalón divide entre 5.', { n: 2 }, '$25 \\div 5 = 5$'],
-      ['El siguiente es 1.', { n: 3 }, '$5^0 = 1$'],
-      ['Uno más: un quinto.', { n: 4 }, '$5^{-1} = \\tfrac15$'],
-      ['Y otro: uno sobre 25.', { n: 5 }, '$5^{-2} = \\tfrac{1}{25}$'],
-      ['El exponente negativo no hace negativo: invierte.', {}, '$a^{-n} = \\tfrac{1}{a^n}$'],
+    ['Exponentes negativos', xpMira('dibujo', 'Tercera idea: bajar más allá de cero **divide**.', { dib: vBaja, v: { n: 0, f: 0 }, alto: 232 }, [
+      ['Cada escalón divide entre 5.', { n: 1 }, '$25 \\div 5 = 5$'],
+      ['El siguiente es 1.', { n: 2 }, '$5^0 = 1$'],
+      ['Uno más: un quinto.', { n: 3 }, '$5^{-1} = \\tfrac15$'],
+      ['Y otro: uno sobre 25.', { n: 4 }, '$5^{-2} = \\tfrac{1}{25}$'],
+      ['El exponente negativo no hace negativo: invierte.', { f: 1 }, '$a^{-n} = \\tfrac{1}{a^n}$'],
     ], '$a^{-n} = \\tfrac{1}{a^n}$: invierte, no cambia el signo.'),
     xpFila('Pon cada resultado.', ['2⁻³', '10⁻²', '(1/4)⁻¹'], ['1/8', '1/100', '4'], ['−8', '−4', '1/6'], 'El negativo voltea la fracción.', 'Invertir: $\\tfrac18$, $\\tfrac1{100}$ y 4.')],
     ['Ahora sí, un problema', xpMueve('Una hoja se corta en 3 y cada pedazo otra vez en 3. ¿Cuántas rondas para tener **81** pedazos?', 240, { b: 3, e: 0 }, [xpRegla('e', 0, 4, 'rondas')], { e: 4 }, torre, '$3^4 = 81$.', { lee: v => `$3^{${v.e}}$` })],
@@ -5809,6 +6191,37 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-21b
   const fac = (K, x, y, n, t, c) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x + i * 30, y, 26, 26, c, 5) + K.t(x + 13 + i * 30, y + 19, t, 's')).join('');
+  // Paquetes de factores: el exponente de afuera repite el paquete.
+  const vPaq = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), ver = k => c(1 - 2 * Math.abs(v.e - k));
+    const ficha = (x, y, s, tono) => K.r(x - 15, y - 15, 30, 30, tono, 8) + K.t(x, y + 5, s);
+    let xs = '';
+    for (let f = 0; f < 3; f++) {
+      const op = f ? c(v.e * 1.5) : 1, y = 44 + f * 46;
+      xs += K.f(op, K.f(c(2 - v.e), `<rect class="xf fn d" x="78" y="${y - 21}" width="184" height="42" rx="12"/>`) + [0, 1, 2, 3].map(i => ficha(107 + i * 42, y, 'x', 'fa')).join(''));
+    }
+    const llave = K.f(c(v.e) * c((1.6 - v.e) * 2), K.pl([[272, 26], [282, 26], [282, 154], [272, 154]], 'lg') + K.t(290, 95, '× 3', 'tg', 'start'));
+      let h = K.f(c((2.5 - v.e) * 2), llave + xs + K.t(170, 190, v.e < 0.5 ? 'x⁴: cuatro factores' : v.e < 1.5 ? '(x⁴)³: tres paquetes' : '3 · 4 = 12 factores', 'b ta')) + K.f(ver(2), `<rect class="xf fn" x="70" y="16" width="200" height="148" rx="16" style="stroke:var(--gold)"/>`);
+    let ab = '';
+    for (let i = 0; i < 6; i++) { const esA = i % 2 === 0, k = Math.floor(i / 2), x = K.lerp(62 + i * 43, esA ? 62 + k * 38 : 202 + k * 38, v.q); ab += ficha(x, 88, esA ? 'a' : 'b', esA ? 'fa' : 'fg'); }
+    h += K.f(ver(3), ab + K.t(170, 40, '(ab)³', 'b') + K.t(170, 150, v.q > 0.5 ? 'a³ · b³' : 'ab · ab · ab', 'b ta'));
+    return h + K.f(c((v.e - 3.5) * 2), K.r(100, 30, 90, 90, 'fa', 2) + K.r(190, 120, 50, 50, 'fa', 2) + K.r(190, 30, 50, 90, 'ff', 2) + K.r(100, 120, 90, 50, 'ff', 2) +
+      K.t(145, 80, 'a²') + K.t(215, 150, 'b²') + K.t(215, 80, 'ab', 'tf') + K.t(145, 150, 'ab', 'tf') + K.t(170, 194, '(a + b)² tiene dos piezas más', 'tf'));
+  };
+  // La coma salta: cada puesto es una potencia de 10.
+  const vComa = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), ver = k => c(1 - 2 * Math.abs(v.e - k));
+    const cifras = (l, x0) => l.map((d, i) => K.r(x0 + i * 40 - 16, 52, 32, 44, 'fc', 8) + K.t(x0 + i * 40, 82, d, 'b')).join('');
+    let h = '';
+    const x45 = 270 - 40 * v.p;
+    h += K.f(ver(0), cifras(['4', '5', '0', '0', '0'], 90) + K.c(x45, 98, 6, 'fG') + Array.from({ length: Math.floor(v.p + 0.01) }, (_, k) => K.arc(250 - 40 * k, 108, 20, 360, 180, 'lg')).join('') +
+      K.t(170, 164, v.p > 3.5 ? '4.5 · 10⁴' : '45 000', 'B ta') + K.f(c(v.p - 3), K.t(170, 188, '4 puestos a la izquierda', 's tm')));
+    h += K.f(ver(1), cifras(['0', '0', '5'], 130) + K.c(150 + 40 * v.q, 98, 6, 'fG') + Array.from({ length: Math.floor(v.q + 0.01) }, (_, k) => K.arc(170 + 40 * k, 108, 20, 180, 360, 'lg')).join('') +
+      K.t(170, 164, v.q > 1.5 ? '5 · 10⁻²' : '0.05', 'B ta') + K.f(c(v.q - 1), K.t(170, 188, '2 puestos a la derecha', 's tm')));
+    let dieces = '';
+    for (let i = 0; i < 8; i++) dieces += VV.bola(58 + i * 32 + (i > 2 ? 0 : -14 * (1 - v.r)) + (i > 2 ? 14 * (1 - v.r) : 0), 96, 13, i < 3 ? 'fa' : 'fg', '10');
+    return h + K.f(c((v.e - 1.5) * 2), dieces + K.t(170, 46, '(2 · 10³)(4 · 10⁵)', 'b') + K.t(84, 134, '3 dieces', 's ta') + K.t(228, 134, '5 dieces', 's tg') + K.t(170, 176, '8 · 10⁸', 'B'));
+  };
   xpLec('alg-21b', [
     ['Juntar y quitar', xpMira('dibujo', 'Empecemos por la idea: las leyes solo **cuentan factores**.', { dib: (v, K) => fac(K, 40, 40, v.a, 'x', 'fa') + fac(K, 40 + v.a * 30 + 6 * v.s, 40, v.b, 'x', 'fg') + K.f(v.d, K.l(30, 80, 300, 80) + fac(K, 40, 90, v.c, 'x', 'ff')), v: { a: 3, b: 2, s: 5, d: 0, c: 2 }, alto: 130 }, [
       ['Tres factores de x y otros dos.', {}, '$x^3 \\cdot x^2$'],
@@ -5817,19 +6230,19 @@ GAMES['cancela-factores'] = (() => {
       ['Quedan tres: los exponentes se restan.', { b: 0, c: 0 }, '$x^{5-2} = x^3$'],
     ], '$x^m x^n = x^{m+n}$ y $\\tfrac{x^m}{x^n} = x^{m-n}$.'),
     xpFila('Pon cada exponente.', ['x⁴ · x³', 'x⁹ ÷ x²', 'x ÷ x⁴'], ['7', '7', '−3'], ['12', '4', '11'], 'Suma al multiplicar y resta al dividir. x es x a la 1.', '$4+3$, $9-2$ y $1-4$.')],
-    ['Potencia de potencia', xpMira('dibujo', 'Segunda idea: repetir un paquete **multiplica** exponentes.', { dib: (v, K) => Array.from({ length: Math.round(v.k) }, (_, i) => K.r(60, 18 + i * 40, 220, 34, 'fc', 8) + fac(K, 110, 22 + i * 40, 4, 'x', 'fa')).join(''), v: { k: 1 }, alto: 150 }, [
+    ['Potencia de potencia', xpMira('dibujo', 'Segunda idea: repetir un paquete **multiplica** exponentes.', { dib: vPaq, v: { e: 0, q: 0 }, alto: 204 }, [
       ['Un paquete de cuatro x.', {}, '$x^4 = x \\cdot x \\cdot x \\cdot x$'],
-      ['El cubo son tres paquetes.', { k: 3 }, '$(x^4)^3$'],
-      ['Tres por cuatro: doce factores.', {}, '$x^{4 \\cdot 3} = x^{12}$'],
-      ['El exponente entra a cada factor de un producto.', {}, '$(ab)^n = a^n b^n$'],
-      ['Pero no a una suma.', {}, '$(a + b)^2 \\neq a^2 + b^2$'],
+      ['El cubo son tres paquetes.', { e: 1 }, '$(x^4)^3$'],
+      ['Tres por cuatro: doce factores.', { e: 2 }, '$x^{4 \\cdot 3} = x^{12}$'],
+      ['El exponente entra a cada factor de un producto.', { e: 3, q: 1 }, '$(ab)^n = a^n b^n$'],
+      ['Pero no a una suma.', { e: 4 }, '$(a + b)^2 \\neq a^2 + b^2$'],
     ], '$(x^m)^n = x^{mn}$ y $(ab)^n = a^n b^n$.'),
     xpFila('$(2x^3)^4$: pon el número y el exponente.', ['número', 'exponente'], ['16', '12'], ['8', '7', '2'], 'El 4 entra al 2 y a la x.', '$2^4 x^{12} = 16x^{12}$.')],
-    ['Notación científica', xpMira('dibujo', 'Tercera idea: el 10 elevado **corre la coma**.', { dib: (v, K) => K.t(170, 60, v.a, 'B') + K.t(170, 110, v.b, 'b ta'), v: { a: '45 000', b: '' }, alto: 140 }, [
+    ['Notación científica', xpMira('dibujo', 'Tercera idea: el 10 elevado **corre la coma**.', { dib: vComa, v: { e: 0, p: 0, q: 0, r: 0 }, alto: 200 }, [
       ['Este es un número grande.', {}, '$45\\,000$'],
-      ['La coma corre cuatro puestos a la izquierda.', { b: '4.5 · 10⁴' }, '$4.5 \\cdot 10^4$'],
-      ['Uno pequeño la corre a la derecha: exponente negativo.', { a: '0.05', b: '5 · 10⁻²' }, '$5 \\cdot 10^{-2}$'],
-      ['Al multiplicar, se suman los exponentes del 10.', { a: '(2·10³)(4·10⁵)', b: '8 · 10⁸' }, '$8 \\cdot 10^8$'],
+      ['La coma corre cuatro puestos a la izquierda.', { p: 4 }, '$4.5 \\cdot 10^4$'],
+      ['Uno pequeño la corre a la derecha: exponente negativo.', { e: 1, q: 2 }, '$5 \\cdot 10^{-2}$'],
+      ['Al multiplicar, se suman los exponentes del 10.', { e: 2, r: 1 }, '$8 \\cdot 10^8$'],
     ], 'El exponente del 10 dice cuántos puestos corre la coma.'),
     xpFila('Pon el exponente del 10.', ['7 200 000', '0.00006', '(3·10⁴)(2·10⁻⁷)'], ['6', '−5', '−3'], ['5', '−4', '−28'], 'Cuenta los puestos hasta dejar una sola cifra antes de la coma.', '$7.2 \\cdot 10^6$, $6 \\cdot 10^{-5}$ y $6 \\cdot 10^{-3}$.')],
     ['Ahora sí, un problema', xpFila('Un cubo tiene arista $3a^2$. Su volumen es $(3a^2)^3$: pon el número y el exponente.', ['número', 'exponente'], ['27', '6'], ['9', '5', '8'], 'Tres veces el paquete.', '$27a^6$.')],
@@ -5837,6 +6250,28 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-22a
   const cuad = (v, K) => { const s = v.s * 20; return XM.reja(K, 90, 14, v.s, v.s, 20) + K.t(90 + s / 2, 30 + s, `lado ${K.sig(v.s)}`, 's') + K.t(300, 60, `área ${K.sig(v.s * v.s)}`, 'ta', 'end'); };
+  // Medio exponente es el lado del cuadrado.
+  const vMedio = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), ver = k => c(1 - 2 * Math.abs(v.e - k)), X = t => 50 + 240 * t;
+    let h = K.l(X(0), 50, X(1), 50, 'lm') + [0, 1].map(t => K.l(X(t), 44, X(t), 56) + K.t(X(t), 72, `x^${t}`.replace('x^0', '1').replace('x^1', 'x'), 's tm')).join('');
+    h = K.f(c((2.6 - v.e) * 2), h);
+    h += K.f(c(v.e) * c((2.6 - v.e) * 2), `<path class="xl la gr" d="M${X(0)} 50 Q${X(0.25)} 8 ${X(0.5)} 50"/><path class="xl lg gr" d="M${X(0.5)} 50 Q${X(0.75)} 8 ${X(1)} 50"/>` + K.c(X(0.5), 50, 5, 'fA') + K.t(X(0.25), 20, '½', 'b ta') + K.t(X(0.75), 20, '½', 'b tg'));
+    h += K.f(c(v.e - 1) * c((2.6 - v.e) * 2), K.r(115, 90, 110, 110, 'fa', 4) + K.t(170, 150, 'área x', 'b') + K.l(115, 210, 225, 210, 'lg gr') + K.t(170, 228, 'lado x^½ = √x', 'tg'));
+    let n = ''; for (let i = 0; i < 3; i++) n += K.r(40 + i * 88, 100, 84, 40, i < 2 ? 'fa' : 'fc', 6);
+    h += K.f(ver(3), n + K.t(170, 66, 'x^(m/n)', 'B ta') + K.t(170, 168, 'abajo: la raíz, en 3 partes', 's tm') + K.t(170, 190, 'arriba: la potencia, 2 de ellas', 's ta'));
+    return h + K.f(c((v.e - 3.5) * 2), K.caja([110, 178], 40, 2, 2, 2, 'fa') + K.t(250, 100, 'volumen 8', '', 'start') + K.t(250, 130, 'arista 2', 'tg', 'start') + K.t(250, 160, 'cara 4', 'b ta', 'start') + K.t(170, 222, '8^(⅔) = 2² = 4', 'b'));
+  };
+  // En un producto la raíz se reparte; en una suma, no: el atajo es la hipotenusa.
+  const vEntra = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), ver = k => c(1 - 2 * Math.abs(v.e - k));
+    let cu = ''; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) cu += K.r(108 + i * 62, 30 + j * 62, 60, 60, (i + j) % 2 ? 'fg' : 'fa', 4) + K.t(138 + i * 62, 65 + j * 62, '25', 's');
+    let h = K.f(c((1.5 - v.e) * 2), cu + K.cota(108, 164, 230, 164, 'lado 10 = 2 · 5', 'ta') + K.t(170, 204, '√(4 · 25) = √4 · √25', 'b'));
+    const A = [90, 150], B = [210, 150], C = [210, 60];   // catetos 4 (abajo) y 3 (lado)
+    h += K.f(c((v.e - 1.5) * 2) * c((3.5 - v.e) * 2), K.p([A, B, C], 'fa') + K.t(150, 170, '√16 = 4', 's tg') + K.t(220, 110, '√9 = 3', 's tg', 'start') + K.l(A[0], A[1], C[0], C[1], 'la gr') + K.t(132, 94, '5', 'B ta') +
+      K.t(170, 30, '√(9 + 16) = √25 = 5', 'b') + K.f(c(v.e - 2), K.pl([A, B, C], 'lf gr d') + K.t(170, 200, 'por los lados son 7: no es igual', 'tf')));
+    let q = ''; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) q += K.r(116 + i * 36, 36 + j * 36, 34, 34, i < 2 && j > 0 ? 'fa' : 'fc', 3);
+    return h + K.f(c((v.e - 3.5) * 2), q + K.cota(116, 150, 186, 150, '⅔', 'ta') + K.t(170, 190, '√(4/9) = √4 / √9 = ⅔', 'b') + K.t(170, 214, 'con una resta tampoco se reparte', 's tm'));
+  };
   xpLec('alg-22a', [
     ['Deshacer la potencia', xpMira('dibujo', 'Empecemos por la idea: la **raíz** pregunta por el lado.', { dib: cuad, v: { s: 2 }, alto: 190 }, [
       ['Un cuadrado de lado 2 tiene área 4.', {}, '$2^2 = 4$'],
@@ -5846,18 +6281,18 @@ GAMES['cancela-factores'] = (() => {
       ['De un negativo no hay raíz cuadrada real; cúbica sí.', {}, '$\\sqrt[3]{-8} = -2$'],
     ], '$\\sqrt[n]{a} = b$ si $b^n = a$ (con índice par, $b \\ge 0$).'),
     xpMueve('Halla $\\sqrt{49}$: mueve el lado.', 250, { s: 3 }, [xpRegla('s', 1, 8, 'lado')], { s: 7 }, cuad, '$7^2 = 49$.', { lee: v => `$${v.s}^2 = ${v.s ** 2}$` })],
-    ['El exponente fracción', xpMira('dibujo', 'Segunda idea: la raíz es un **exponente partido**.', { dib: (v, K) => XM.pasos(K, v, ['x^½ · x^½ = x¹', 'x^½ = √x', '8^⅔ = 2² = 4'], 44, 40), v: { n: 0 }, alto: 150 }, [
-      ['¿Qué exponente, sumado consigo mismo, da 1? Un medio.', { n: 1 }, '$x^{1/2} \\cdot x^{1/2} = x$'],
-      ['Por eso elevar a un medio es sacar raíz cuadrada.', { n: 2 }, '$x^{1/2} = \\sqrt{x}$'],
-      ['Abajo va el índice; arriba, la potencia.', {}, '$x^{m/n} = \\sqrt[n]{x^m}$'],
-      ['Ocho a los dos tercios: raíz cúbica y luego al cuadrado.', { n: 3 }, '$8^{2/3} = 2^2 = 4$'],
+    ['El exponente fracción', xpMira('dibujo', 'Segunda idea: la raíz es un **exponente partido**.', { dib: vMedio, v: { e: 0 }, alto: 236 }, [
+      ['¿Qué exponente, sumado consigo mismo, da 1? Un medio.', { e: 1 }, '$x^{1/2} \\cdot x^{1/2} = x$'],
+      ['Por eso elevar a un medio es sacar raíz cuadrada.', { e: 2 }, '$x^{1/2} = \\sqrt{x}$'],
+      ['Abajo va el índice; arriba, la potencia.', { e: 3 }, '$x^{m/n} = \\sqrt[n]{x^m}$'],
+      ['Ocho a los dos tercios: raíz cúbica y luego al cuadrado.', { e: 4 }, '$8^{2/3} = 2^2 = 4$'],
     ], '$x^{m/n} = \\sqrt[n]{x^m}$: abajo el índice.'),
     xpFila('Pon cada resultado.', ['81^½', '27^⅔', '16^¾'], ['9', '9', '8'], ['40', '18', '12'], 'Primero la raíz que dice abajo; luego la potencia.', '$9$, $3^2 = 9$ y $2^3 = 8$.')],
-    ['La raíz de un producto', xpMira('dibujo', 'Tercera idea: la raíz **entra en productos**, no en sumas.', { dib: (v, K) => XM.pasos(K, v, ['√(4 · 25) = 2 · 5 = 10', '√(9 + 16) = √25 = 5', '√9 + √16 = 3 + 4 = 7'], 44, 40), v: { n: 0 }, alto: 150 }, [
-      ['Raíz de 4 por 25: se puede separar.', { n: 1 }, '$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$'],
-      ['Con una suma, primero se suma.', { n: 2 }, '$\\sqrt{9 + 16} = 5$'],
-      ['Separarla daría 7: no es igual.', { n: 3 }, '$\\sqrt{9} + \\sqrt{16} = 7$'],
-      ['Lo mismo con cocientes: sí; con restas: no.', {}, '$\\sqrt{\\tfrac{a}{b}} = \\tfrac{\\sqrt a}{\\sqrt b}$'],
+    ['La raíz de un producto', xpMira('dibujo', 'Tercera idea: la raíz **entra en productos**, no en sumas.', { dib: vEntra, v: { e: 0 }, alto: 222 }, [
+      ['Raíz de 4 por 25: se puede separar.', { e: 1 }, '$\\sqrt{ab} = \\sqrt{a}\\sqrt{b}$'],
+      ['Con una suma, primero se suma.', { e: 2 }, '$\\sqrt{9 + 16} = 5$'],
+      ['Separarla daría 7: no es igual.', { e: 3 }, '$\\sqrt{9} + \\sqrt{16} = 7$'],
+      ['Lo mismo con cocientes: sí; con restas: no.', { e: 4 }, '$\\sqrt{\\tfrac{a}{b}} = \\tfrac{\\sqrt a}{\\sqrt b}$'],
     ], 'La raíz se reparte en productos y cocientes, nunca en sumas.'),
     xpFila('Pon cada resultado.', ['√(36 · 4)', '√(100/25)', '√(64 + 36)'], ['12', '2', '10'], ['14', '4', '20'], 'Solo la última no se separa.', '$6 \\cdot 2$, $10 \\div 5$ y $\\sqrt{100}$.')],
     ['Ahora sí, un problema', xpMueve('Un mosaico cuadrado usa **36** baldosas. ¿Cuántas van en cada lado?', 250, { s: 2 }, [xpRegla('s', 1, 8, 'por lado')], { s: 6 }, cuad, '$\\sqrt{36} = 6$.', { lee: v => `$${v.s}^2 = ${v.s ** 2}$` })],
@@ -5865,26 +6300,58 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-22b
   const sacar = (v, K) => XM.pasos(K, v, v.l || [], 44, 38);
+  // Del techo de la raíz sale uno por cada grupo completo.
+  const vSale = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), cubo = c((v.e - 2.5) * 2), techo = x => `<path class="xl gr" d="M${x} 96 L${x + 10} 92 L${x + 22} 122 L${x + 40} 48 L318 48"/>`;
+    const bola = (x, y, s, t) => VV.bola(x, y, 19, t, s);
+    let h = techo(80) + K.f(cubo, K.t(78, 68, '3', 'tg'));
+    let a = K.f(c(1 - 3 * v.e), bola(200, 88, '50', 'fa'));
+    a += K.f(c(v.e), bola(164, 88, '2', 'fc') + [0, 1].map(i => K.f(i ? 1 - v.p * 1.2 : 1, bola(K.lerp(214 + i * 48, 44, v.p), 88, '5', 'fg'))).join(''));
+    h += K.f(1 - cubo, a + K.f(c(v.p * 2 - 1), K.t(44, 130, 'pareja', 's tg')) + K.f(c(v.e - 1), K.t(170, 168, '√50 = 5√2', 'B ta')));
+    let b = bola(150, 88, '2', 'fc') + [0, 1, 2].map(i => K.f(i ? 1 - v.r * 1.2 : 1, bola(K.lerp(194 + i * 44, 38, v.r), 88, '3', 'fg'))).join('');
+    return h + K.f(cubo, b + K.f(c(v.r * 2 - 1), K.t(40, 130, 'trío', 's tg') + K.t(170, 168, '∛54 = 3 · ∛2', 'B ta')));
+  };
+  // Raíces iguales por dentro son barras del mismo pedazo.
+  const vJunta = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 30, R = Math.sqrt(3) * U, ver = c((3.6 - v.e) * 2);
+    const trozos = (x, y, n, tono) => Array.from({ length: n }, (_, i) => K.r(x + i * R, y, R - 2, 30, tono, 5) + K.t(x + i * R + R / 2, y + 20, '√3', 's')).join('');
+    const x2 = K.lerp(20, 20 + 2 * R, v.q), y2 = K.lerp(104, 48, v.q);
+    let h = K.f(c(2 - v.e), K.r(20, 48, 2 * R - 2, 30, 'fa', 5) + K.t(20 + R, 68, '√12') + K.r(20, 104, 3 * R - 2, 30, 'fg', 5) + K.t(20 + 1.5 * R, 124, '√27'));
+    h += K.f(c(v.e - 1) * ver, trozos(20, 48, 2, 'fa') + trozos(x2, y2, 3, 'fg') + K.t(170, 172, v.q > 0.5 ? '5√3' : '2√3 + 3√3', 'B ta'));
+    return h + K.f(c((v.e - 3.4) * 2), K.r(20, 40, 1.414 * U * 1.6, 28, 'fa', 5) + K.t(20 + 1.13 * U, 59, '√2', 's') + K.r(20 + 2.263 * U, 40, 1.732 * U * 1.6, 28, 'fg', 5) + K.t(20 + 3.65 * U, 59, '√3', 's') +
+      K.r(20, 100, 2.236 * U * 1.6, 28, 'ff', 5) + K.t(20 + 1.79 * U, 119, '√5', 's') + K.l(20 + 5.034 * U, 30, 20 + 5.034 * U, 140, 'lm d') + K.t(170, 172, '√2 + √3 ≠ √5', 'b tf'));
+  };
+  // Multiplicar por el conjugado: del cuadrado de área 5 se quita el de área 4.
+  const vConj = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 56, A = Math.sqrt(5) * U, B = 2 * U, d = A - B, x0 = 70, y0 = 40;
+    let h = K.f(c(v.e) * c((1.6 - v.e) * 2), Array.from({ length: 2 }, (_, i) => K.r(36 + i * 104, 74, 102, 36, 'fa', 6) + K.t(87 + i * 104, 98, '√3')).join('') + K.cota(36, 128, 244, 128, '6 ÷ √3 = 2√3', 'ta') + K.t(170, 44, 'arriba y abajo por √3', 's tm'));
+    const q = c(v.q);
+    let fig = K.f(1 - q, `<rect class="xf fn d" x="${x0}" y="${y0}" width="${K.n(A)}" height="${K.n(A)}" rx="2"/>`) + K.f(1 - q, K.r(x0, y0 + d, B, B, 'fc', 2) + K.t(x0 + B / 2, y0 + d + B / 2, 'quitar 4', 's tm'));
+    const L = K.lerp;
+    fig += K.r(L(x0, 50, q), L(y0, 190, q), A, d + 3, 'fa', 1) + K.r(L(x0 + B, 50 + A, q), L(y0 + d + 3, 190, q), L(d, B, q), L(B - 3, d + 3, q), 'fg', 1);
+    h += K.f(c(v.e - 1) * c((3.6 - v.e) * 2), fig + K.f(1 - q, K.t(170, 24, 'de un área 5…', 's ta')) + K.f(q, K.t(170, 160, '(√5 − 2)(√5 + 2)', 'b') + K.t(170, 222, 'área 5 − 4 = 1', 'tg')));
+    return h + K.f(c((v.e - 3.4) * 2), K.r(60, 70, 220, 34, 'fg', 8) + K.t(170, 92, '√5 + 2') + K.l(50, 118, 290, 118, 'gr') + K.r(60, 132, 220, 34, 'fg', 8) + K.t(170, 154, '√5 + 2') + K.t(170, 204, '= 1: el valor no cambia', 'b ta'));
+  };
   xpLec('alg-22b', [
-    ['Sacar del radical', xpMira('dibujo', 'Empecemos por la idea: de una raíz cuadrada sale **uno por cada pareja**.', { dib: (v, K) => XM.pasos(K, v, ['√50 = √(2 · 5 · 5)', 'pareja de 5: sale un 5', '√50 = 5√2'], 44, 38), v: { n: 0 }, alto: 150 }, [
-      ['Se parte 50 en factores primos.', { n: 1 }, '$50 = 2 \\cdot 5 \\cdot 5$'],
-      ['Los dos cincos hacen pareja: sale uno.', { n: 2 }, '$\\sqrt{5 \\cdot 5} = 5$'],
-      ['El 2 no tiene pareja: se queda.', { n: 3 }, '$5\\sqrt2$'],
-      ['En la raíz cúbica salen de a tríos.', {}, '$\\sqrt[3]{54} = 3\\sqrt[3]{2}$'],
+    ['Sacar del radical', xpMira('dibujo', 'Empecemos por la idea: de una raíz cuadrada sale **uno por cada pareja**.', { dib: vSale, v: { e: 0, p: 0, r: 0 }, alto: 184 }, [
+      ['Se parte 50 en factores primos.', { e: 1 }, '$50 = 2 \\cdot 5 \\cdot 5$'],
+      ['Los dos cincos hacen pareja: sale uno.', { p: 1 }, '$\\sqrt{5 \\cdot 5} = 5$'],
+      ['El 2 no tiene pareja: se queda.', { e: 2 }, '$5\\sqrt2$'],
+      ['En la raíz cúbica salen de a tríos.', { e: 3, r: 1 }, '$\\sqrt[3]{54} = 3\\sqrt[3]{2}$'],
     ], 'Índice n: sale uno por cada grupo de n factores iguales.'),
     xpFila('$\\sqrt{72}$ simplificada al máximo: pon lo que sale y lo que queda.', ['afuera', 'adentro'], ['6', '2'], ['3', '8', '9'], '72 es 36 por 2.', '$\\sqrt{72} = 6\\sqrt2$.')],
-    ['Sumar raíces', xpMira('dibujo', 'Segunda idea: solo se suman raíces **iguales por dentro**.', { dib: (v, K) => XM.pasos(K, v, ['√12 + √27', '2√3 + 3√3', '5√3'], 44, 38), v: { n: 1 }, alto: 150 }, [
+    ['Sumar raíces', xpMira('dibujo', 'Segunda idea: solo se suman raíces **iguales por dentro**.', { dib: vJunta, v: { e: 1, q: 0 }, alto: 188 }, [
       ['Parecen distintas. Simplifiquemos cada una.', {}, '$\\sqrt{12} + \\sqrt{27}$'],
-      ['Las dos traen raíz de tres.', { n: 2 }, '$2\\sqrt3 + 3\\sqrt3$'],
-      ['Dos y tres de lo mismo: cinco.', { n: 3 }, '$5\\sqrt3$'],
-      ['Raíz de 2 más raíz de 3 no se junta.', {}, '$\\sqrt2 + \\sqrt3 \\neq \\sqrt5$'],
+      ['Las dos traen raíz de tres.', { e: 2 }, '$2\\sqrt3 + 3\\sqrt3$'],
+      ['Dos y tres de lo mismo: cinco.', { e: 3, q: 1 }, '$5\\sqrt3$'],
+      ['Raíz de 2 más raíz de 3 no se junta.', { e: 4 }, '$\\sqrt2 + \\sqrt3 \\neq \\sqrt5$'],
     ], 'Simplifica y suma los de la misma raíz.'),
     xpFila('$\\sqrt{8} + \\sqrt{18}$: simplifica cada una y suma.', ['√8', '√18', 'suma'], ['2√2', '3√2', '5√2'], ['√26', '6√2', '4√2'], '8 es 4 por 2; 18 es 9 por 2.', 'Cinco de $\\sqrt2$.')],
-    ['Racionalizar', xpMira('dibujo', 'Tercera idea: se multiplica por **un uno bien escogido** para limpiar el denominador.', { dib: (v, K) => XM.pasos(K, v, ['6/√3 · √3/√3 = 2√3', '1/(√5 − 2) · (√5 + 2)/(√5 + 2)', '= (√5 + 2)/(5 − 4) = √5 + 2'], 44, 38, 'x'), v: { n: 0 }, alto: 150 }, [
-      ['Con una sola raíz, por ella misma.', { n: 1 }, '$\\tfrac{6}{\\sqrt3} = 2\\sqrt3$'],
-      ['Con una resta, por su conjugado: la misma con más.', { n: 2 }, '$(a - b)(a + b) = a^2 - b^2$'],
-      ['Los cuadrados borran la raíz.', { n: 3 }, '$5 - 4 = 1$'],
-      ['El valor no cambió: se multiplicó por 1.', {}, '$\\tfrac{\\sqrt5 + 2}{\\sqrt5 + 2} = 1$'],
+    ['Racionalizar', xpMira('dibujo', 'Tercera idea: se multiplica por **un uno bien escogido** para limpiar el denominador.', { dib: vConj, v: { e: 0, q: 0 }, alto: 232 }, [
+      ['Con una sola raíz, por ella misma.', { e: 1 }, '$\\tfrac{6}{\\sqrt3} = 2\\sqrt3$'],
+      ['Con una resta, por su conjugado: la misma con más.', { e: 2 }, '$(a - b)(a + b) = a^2 - b^2$'],
+      ['Los cuadrados borran la raíz.', { e: 3, q: 1 }, '$5 - 4 = 1$'],
+      ['El valor no cambió: se multiplicó por 1.', { e: 4 }, '$\\tfrac{\\sqrt5 + 2}{\\sqrt5 + 2} = 1$'],
     ], 'Una raíz: por ella. Suma o resta: por el conjugado.'),
     xpFila('$\\tfrac{4}{\\sqrt7 - \\sqrt3}$: pon el denominador que queda y el resultado.', ['abajo', 'resultado'], ['4', '√7 + √3'], ['10', '√7 − √3', '16'], 'Por el conjugado: $7 - 3$.', 'El 4 se cancela.')],
     ['Ahora sí, un problema', xpFila('Un lote cuadrado mide 80 m². Pon su lado simplificado y su perímetro.', ['lado', 'perímetro'], ['4√5', '16√5'], ['8√10', '20√5', '2√20'], '80 es 16 por 5.', '$\\sqrt{80} = 4\\sqrt5$; por cuatro lados, $16\\sqrt5$.')],
@@ -5919,6 +6386,18 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-14b
   const par = (v, K) => { const n = 6; let h = ''; for (let i = 0; i < n; i++) { const a = 2 + i * 2, b = 2 + (n - 1 - i) * 2; h += K.r(50 + i * 42, 160 - a * 8, 34, a * 8, 'fa') + K.f(v.g, K.r(50 + i * 42, 160 - (a + b) * 8, 34, b * 8, 'fg')); } return h; };
+  // Los saltos de 4 en 4: uno menos que los términos.
+  const vSaltos = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = k => 20 + k * 30;
+    let h = K.l(10, 104, 330, 104, 'lm');
+    for (let k = 0; k <= 10; k++) {
+      const op = c(v.j - k + 1) + (k === 10 && v.j < 9 ? 1 : 0);
+      h += K.f(op, K.c(X(k), 104, 7, v.e > 0.5 ? 'fA' : 'fa') + K.t(X(k), 128, 7 + 4 * k, 's') + K.f(c(v.e) * c((1.6 - v.e) * 2), K.t(X(k), 148, k + 1, 's tg')));
+      if (k) h += K.f(c(v.j - k + 1), K.arc(X(k) - 15, 104, 15, 180, 0, 'lg gr') + (k === 1 ? K.t(X(k) - 15, 78, '+4', 's tg') : ''));
+    }
+    h += K.f(c(v.j - 8) * c((0.6 - v.e) * 2), K.t(170, 40, '(47 − 7) ÷ 4 = 10 saltos', 'b tg')) + K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 40, '11 términos: un puesto más', 'b ta') + K.t(170, 174, 'términos contados abajo', 's tm'));
+    return h + K.f(c((v.e - 1.4) * 2), [0, 1, 2, 3, 4].map(k => `<path class="xl ${k % 2 ? 'la' : 'lf'}" d="M${X(k)} 94 Q170 ${-4 + k * 22} ${X(10 - k)} 94"/>`).join('') + K.t(170, 174, '11 · 54 ÷ 2 = 297', 'B ta'));
+  };
   xpLec('alg-14b', [
     ['La escalera doble', xpMira('dibujo', 'Empecemos por la idea: dos escaleras iguales hacen **un rectángulo**.', { dib: par, v: { g: 0 }, alto: 175 }, [
       ['Sumar 2 + 4 + 6 + 8 + 10 + 12: una escalera.', {}, '$S$'],
@@ -5928,11 +6407,11 @@ GAMES['cancela-factores'] = (() => {
       ['Cuántos, por primero más último, sobre dos.', {}, '$S_n = \\tfrac{n(a_1 + a_n)}{2}$'],
     ], '$S_n = \\tfrac{n(a_1 + a_n)}{2}$.'),
     xpFila('$5 + 8 + 11 + \\cdots + 32$ tiene 10 términos. Pon el primero más el último y la suma.', ['1.º + último', 'suma'], ['37', '185'], ['370', '27', '160'], 'Diez columnas de ese alto, la mitad.', '$\\tfrac{10 \\cdot 37}{2} = 185$.')],
-    ['Contar los términos', xpMira('dibujo', 'Segunda idea: antes de sumar hay que saber **cuántos son**.', { dib: (v, K) => XM.pasos(K, v, ['7, 11, 15, …, 47', '(47 − 7) ÷ 4 = 10 saltos', '11 términos', '11 · 54 ÷ 2 = 297'], 34, 34), v: { n: 1 }, alto: 160 }, [
+    ['Contar los términos', xpMira('dibujo', 'Segunda idea: antes de sumar hay que saber **cuántos son**.', { dib: vSaltos, v: { j: 2, e: 0 }, alto: 190 }, [
       ['De 7 a 47, de cuatro en cuatro.', {}, '$d = 4$'],
-      ['Son 40 de diferencia: diez saltos.', { n: 2 }, '$40 \\div 4 = 10$'],
-      ['Y un término más que saltos.', { n: 3 }, '$n = 11$'],
-      ['Ahora sí, la suma.', { n: 4 }, '$\\tfrac{11 \\cdot 54}{2} = 297$'],
+      ['Son 40 de diferencia: diez saltos.', { j: 10 }, '$40 \\div 4 = 10$'],
+      ['Y un término más que saltos.', { e: 1 }, '$n = 11$'],
+      ['Ahora sí, la suma.', { e: 2 }, '$\\tfrac{11 \\cdot 54}{2} = 297$'],
     ], 'Términos = saltos + 1.'),
     xpFila('$10 + 13 + \\cdots + 40$. Pon los saltos, los términos y la suma.', ['saltos', 'términos', 'suma'], ['10', '11', '275'], ['30', '250', '12'], 'De 10 a 40, de a tres.', '$\\tfrac{11 \\cdot 50}{2} = 275$.')],
     ['El promedio', xpMira('dibujo', 'Tercera idea: la suma es el **promedio** por cuántos hay.', { dib: (v, K) => [3, 5, 7, 9, 11].map((a, i) => { const y = K.lerp(a, 7, v.t); return K.r(60 + i * 46, 160 - y * 11, 38, y * 11, 'fa') + K.t(79 + i * 46, 152 - y * 11, K.sig(Math.round(y)), 's'); }).join(''), v: { t: 0 }, alto: 170 }, [
@@ -5947,6 +6426,21 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-14c
   const geo = (v, K) => Array.from({ length: Math.round(v.n) }, (_, i) => { const x = v.a * v.r ** i, h = Math.min(140, x * v.u); return K.r(24 + i * 50, 170 - h, 40, h, 'fa') + K.t(44 + i * 50, 162 - h, K.sig(x), 's'); }).join('');
+  // Del segundo al quinto: tres saltos multiplican por 8.
+  const vRaiz = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = k => 44 + k * 63, val = [5, 10, 20, 40, 80], H = n => n * 1.1;
+    let h = K.l(10, 172, 330, 172, 'lm');
+    val.forEach((n, k) => {
+      const op = k === 1 || k === 4 ? 1 : k === 0 ? c(v.e - 3) : c(v.e - 2);
+      h += K.f(op, K.r(X(k) - 20, 172 - H(n), 40, H(n), k === 0 ? 'fg' : 'fa', 5) + K.t(X(k), 166 - H(n), n, 's')) + K.t(X(k), 190, `a${'₁₂₃₄₅'[k]}`, 's tm');
+      if (k === 2 || k === 3) h += K.f(c(3 - v.e), K.t(X(k), 150, '?', 'b tm'));
+    });
+    const salto = (a, b, y, rot, cls) => `<path class="xl ${cls} gr" d="M${X(a)} ${y} Q${(X(a) + X(b)) / 2} ${y - 36} ${X(b)} ${y}"/>` + K.t((X(a) + X(b)) / 2, y - 24, rot, cls.replace('l', 't'));
+    h += K.f(c(v.e) * c((1.6 - v.e) * 2), [1, 2, 3].map(k => salto(k, k + 1, 54, '?', 'la')).join(''));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), salto(1, 4, 54, '× 8', 'lg'));
+    h += K.f(c((v.e - 2.4) * 2), [1, 2, 3].map(k => salto(k, k + 1, 54, '× 2', 'lg')).join(''));
+    return h + K.f(c(v.e - 3), salto(1, 0, 138, '÷ 2', 'lf'));
+  };
   xpLec('alg-14c', [
     ['La razón', xpMira('dibujo', 'Empecemos por la idea: en una **geométrica** se multiplica siempre por lo mismo.', { dib: geo, v: { a: 2, r: 3, n: 1, u: 0.8 }, alto: 180 }, [
       ['El primer término es 2.', {}, '$a_1 = 2 \\text{ primero}$'],
@@ -5962,11 +6456,11 @@ GAMES['cancela-factores'] = (() => {
       ['Igual a 1: no se mueve.', { a: 5, r: 1 }, '$r = 1$'],
     ], 'El tamaño de r dice si crece; su signo, si alterna.'),
     xpMueve('Mueve la razón para que, desde 8, los puntos **alternen y se encojan** a la cuarta parte.', 270, { a: 8, r: 1 }, [xpRegla('r', -1, 1, 'razón', 0.25)], { r: -0.25 }, (v, K) => { const P = XM.plano(K, 0, 6, -8, 8, { H: 180, gy: 4 }); return P.s + [0, 1, 2, 3, 4, 5].map(i => { const y = 8 * v.r ** i; return K.c(P.X(i + 0.3), P.Y(y), 6, 'fA') + K.l(P.X(i + 0.3), P.Y(0), P.X(i + 0.3), P.Y(y), 'la'); }).join(''); }, '$r = -\\tfrac14$.', { lee: v => `$r = ${v.r}$` })],
-    ['Con dos términos', xpMira('dibujo', 'Tercera idea: entre dos términos se **divide** y se saca la raíz de los saltos.', { dib: (v, K) => XM.pasos(K, v, ['a₂ = 10,  a₅ = 80', '80 ÷ 10 = 8 = r³', 'r = 2', 'a₁ = 10 ÷ 2 = 5'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Del segundo al quinto hay tres saltos.', {}, '$5 - 2 = 3$'],
-      ['Se multiplicó por 8 en tres saltos.', { n: 2 }, '$r^3 = 8$'],
-      ['Cada salto es por 2.', { n: 3 }, '$r = \\sqrt[3]{8} = 2$'],
-      ['Un salto atrás, el primero.', { n: 4 }, '$a_1 = 5$'],
+    ['Con dos términos', xpMira('dibujo', 'Tercera idea: entre dos términos se **divide** y se saca la raíz de los saltos.', { dib: vRaiz, v: { e: 0 }, alto: 200 }, [
+      ['Del segundo al quinto hay tres saltos.', { e: 1 }, '$5 - 2 = 3$'],
+      ['Se multiplicó por 8 en tres saltos.', { e: 2 }, '$r^3 = 8$'],
+      ['Cada salto es por 2.', { e: 3 }, '$r = \\sqrt[3]{8} = 2$'],
+      ['Un salto atrás, el primero.', { e: 4 }, '$a_1 = 5$'],
     ], '$r^{\\,m-k} = \\tfrac{a_m}{a_k}$.'),
     xpFila('$a_2 = 12$ y $a_4 = 108$, con razón positiva. Pon $r^2$, r y $a_1$.', ['r²', 'r', 'primero'], ['9', '3', '4'], ['96', '48', '6'], 'Divide 108 entre 12.', '$r = 3$ y $12 \\div 3 = 4$.')],
     ['Ahora sí, un problema', xpMueve('Un rumor empieza con 4 personas y cada hora se multiplica igual. A las 2 horas lo saben **36** (tercer término). ¿Por cuánto?', 250, { a: 4, r: 1, n: 3, u: 1 }, [xpRegla('r', 1, 4, 'razón')], { r: 3 }, geo, '$4 \\cdot 3^2 = 36$.', { lee: v => `$4 \\cdot ${v.r}^2 = ${4 * v.r ** 2}$` })],
@@ -5974,13 +6468,34 @@ GAMES['cancela-factores'] = (() => {
 
   // ---------------------------------------------------------------------------------------------------------- alg-14d
   const cinta = (v, K) => { let x = 20, h = '', w = 150; for (let i = 0; i < Math.round(v.n); i++) { h += K.r(x, 60, w, 50, ['fa', 'fg', 'ff', 'fo'][i % 4]) + (w > 30 ? K.t(x + w / 2, 90, `1/${2 ** (i + 1)}`, 's') : ''); x += w; w /= 2; } return h + K.r(20, 60, 300, 50, 'fn') + K.t(170, 140, v.p, 'b ta'); };
+  // S y 3S corrida un puesto: al restar quedan las puntas.
+  const vCorre = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = k => 70 + k * 56;
+    const ficha = (x, y, s, t) => K.r(x - 25, y - 17, 50, 34, t, 8) + K.t(x, y + 5, s);
+    let h = K.t(24, 49, 'S', 'b ta') + [2, 6, 18, 54].map((n, k) => ficha(X(k), 44, n, 'fa')).join('');
+    h += K.f(c(v.e - 1), K.t(24, 109, '3S', 'b tg') + [6, 18, 54, 162].map((n, k) => ficha(X(k + v.q), 104, n, 'fg') + K.ar(X(k), 64, X(k + v.q), 84, 'lm')).join(''));
+    h += K.f(c(v.e - 2), [1, 2, 3].map(k => K.l(X(k) - 24, 122, X(k) + 24, 26, 'lf gr')).join('') + K.c(X(0), 44, 29, 'fn') + K.c(X(4), 104, 29, 'fn'));
+    return h + K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(170, 164, '3S − S = 162 − 2', 'b')) + K.f(c(1 - 2 * Math.abs(v.e - 4)), K.t(170, 164, '2S = 160 → S = 80', 'b to')) +
+      K.f(c((v.e - 4.4) * 2), VV.chip(170, 164, 'Sₙ = a₁ (rⁿ − 1) / (r − 1)', 'fa'));
+  };
+  // Cada acercamiento repite el 27 % de la ventana.
+  const vZoom = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), filas = [[30, '0 a 1', '27/100'], [86, 'de 0.27 a 0.28', '27/10 000'], [142, 'de 0.27 27 a 0.27 28', '27/1 000 000']];
+    let h = '';
+    filas.forEach(([y, rango, val], k) => {
+      h += K.f(c(v.e - k + 1), K.t(20, y - 6, rango, 's tm', 'start') + K.r(20, y, 300, 22, 'fc', 4) + K.r(20, y, 81, 22, k % 2 ? 'fg' : 'fa', 4) + K.t(320, y - 6, `+ ${val}`, 's ta', 'end') +
+        (k ? K.l(101, y - 34, 20, y - 18, 'lm d') + K.l(104, y - 34, 320, y - 18, 'lm d') : ''));
+    });
+    return K.f(c((3.6 - v.e) * 2), h) + K.f(c(v.e - 1) * c((3.6 - v.e) * 2), K.t(170, 200, 'cada vez, 100 veces más pequeño', 's tg')) +
+      K.f(c((v.e - 3.4) * 2), Array.from({ length: 11 }, (_, i) => K.r(20 + i * 300 / 11, 70, 300 / 11 - 2, 40, i < 3 ? 'fa' : 'fc', 4)).join('') + K.t(170, 48, '0.27 27 27… = 27/99 = 3/11', 'b ta') + K.t(170, 140, 'tres de once partes', 's tm'));
+  };
   xpLec('alg-14d', [
-    ['Multiplicar y restar', xpMira('dibujo', 'Empecemos por la idea: si se multiplica por r y se resta, **casi todo se cancela**.', { dib: (v, K) => XM.pasos(K, v, ['S = 2 + 6 + 18 + 54', '3S = 6 + 18 + 54 + 162', '3S − S = 162 − 2', 'S = 160 ÷ 2 = 80'], 34, 34), v: { n: 1 }, alto: 160 }, [
+    ['Multiplicar y restar', xpMira('dibujo', 'Empecemos por la idea: si se multiplica por r y se resta, **casi todo se cancela**.', { dib: vCorre, v: { e: 1, q: 0 }, alto: 186 }, [
       ['Una suma geométrica de razón 3.', {}, '$S$'],
-      ['Por 3, cada término se corre un puesto.', { n: 2 }, '$3S$'],
-      ['Al restar solo sobreviven los de las puntas.', { n: 3 }, '$2S = 162 - 2$'],
-      ['Y de ahí se despeja.', { n: 4 }, '$S = 80$'],
-      ['Con letras, la fórmula.', {}, '$S_n = a_1\\tfrac{r^n - 1}{r - 1}$'],
+      ['Por 3, cada término se corre un puesto.', { e: 2, q: 1 }, '$3S$'],
+      ['Al restar solo sobreviven los de las puntas.', { e: 3 }, '$2S = 162 - 2$'],
+      ['Y de ahí se despeja.', { e: 4 }, '$S = 80$'],
+      ['Con letras, la fórmula.', { e: 5 }, '$S_n = a_1\\tfrac{r^n - 1}{r - 1}$'],
     ], '$S_n = a_1\\tfrac{r^n - 1}{r - 1}$, si $r \\neq 1$.'),
     xpFila('$S = 2 + 8 + 32 + 128$. Pon el término que sobra al hacer 4S, la resta y S.', ['sobra', '3S', 'S'], ['512', '510', '170'], ['128', '168', '126'], 'El siguiente sería 128 por 4; menos 2.', '$510 \\div 3 = 170$.')],
     ['Infinitos y una suma finita', xpMira('dibujo', 'Segunda idea: si cada pedazo se encoge, infinitos pedazos **caben**.', { dib: cinta, v: { n: 0, p: '' }, alto: 160 }, [
@@ -5991,39 +6506,86 @@ GAMES['cancela-factores'] = (() => {
       ['Si la razón está entre −1 y 1, hay suma.', {}, '$S = \\tfrac{a_1}{1 - r}$'],
     ], 'Si $|r| < 1$: $S = \\tfrac{a_1}{1 - r}$.'),
     xpFila('$12 + 3 + \\tfrac34 + \\cdots$ Pon r, $1 - r$ y la suma.', ['r', '1 − r', 'suma'], ['1/4', '3/4', '16'], ['4', '9', '48'], 'Cada uno es un cuarto del anterior.', '$12 \\div \\tfrac34 = 16$.')],
-    ['Decimales periódicos', xpMira('dibujo', 'Tercera idea: un decimal periódico es una **suma infinita**.', { dib: (v, K) => XM.pasos(K, v, ['0.27 27 27…', '27/100 + 27/10 000 + …', 'a = 27/100,  r = 1/100', '27/99 = 3/11'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Cero punto 27 que se repite.', {}, '$0.\\overline{27}$'],
-      ['Es 27 centésimas, más 27 diezmilésimas…', { n: 2 }, '$\\tfrac{27}{100} + \\tfrac{27}{10\\,000} + \\cdots$'],
-      ['Geométrica de razón un centésimo.', { n: 3 }, '$r = \\tfrac{1}{100}$'],
-      ['La suma es 27 sobre 99.', { n: 4 }, '$\\tfrac{27}{99} = \\tfrac{3}{11}$'],
+    ['Decimales periódicos', xpMira('dibujo', 'Tercera idea: un decimal periódico es una **suma infinita**.', { dib: vZoom, v: { e: 0 }, alto: 212 }, [
+      ['Cero punto 27 que se repite.', { e: 1 }, '$0.\\overline{27}$'],
+      ['Es 27 centésimas, más 27 diezmilésimas…', { e: 2 }, '$\\tfrac{27}{100} + \\tfrac{27}{10\\,000} + \\cdots$'],
+      ['Geométrica de razón un centésimo.', { e: 3 }, '$r = \\tfrac{1}{100}$'],
+      ['La suma es 27 sobre 99.', { e: 4 }, '$\\tfrac{27}{99} = \\tfrac{3}{11}$'],
     ], 'El período sobre tantos nueves como cifras.'),
     xpFila('Pon cada fracción simplificada.', ['0.555…', '0.3636…'], ['5/9', '4/11'], ['55/100', '36/90', '5/10'], 'Cinco novenos y treinta y seis noventa y nueveavos.', '$\\tfrac59$ y $\\tfrac{36}{99} = \\tfrac{4}{11}$.')],
     ['Ahora sí, un problema', xpFila('Un péndulo recorre 20 cm y cada vez el 80 % del anterior. Pon $1 - r$ y el recorrido total (cm).', ['1 − r', 'total'], ['0.2', '100'], ['0.8', '25', '36'], 'La razón es 0.8.', '$20 \\div 0.2 = 100$ cm.')],
   ], 'Multiplicar y restar cancela; con $|r| < 1$ hay suma infinita.');
 
   // ---------------------------------------------------------------------------------------------------------- alg-15
+  // Sigma: una barra por cada k y al final se apilan.
+  const vSigma = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 6, base = 186, val = [2, 5, 8, 11], j = v.j > 0.5 ? 'j' : 'k';
+    let h = K.t(46, 120, 'Σ', 'B ta') + K.t(46, 88, '4', 's tg') + K.t(46, 142, `${j} = 1`, 's tg') + K.t(46, 170, `3${j} − 1`, '');
+    h += K.f(c(v.e) * c((1.6 - v.e) * 2), K.ar(98, 74, 62, 84, 'lg') + K.t(102, 74, 'hasta aquí', 's tg', 'start') + K.ar(110, 152, 76, 140, 'lg') + K.t(114, 160, 'desde aquí', 's tg', 'start'));
+    let acum = 0;
+    val.forEach((n, i) => {
+      const op = c(v.n - i), x = K.lerp(114 + i * 48, 292, v.s), y = K.lerp(base - n * U, base - (acum + n) * U, v.s);
+      h += K.f(op, K.r(x, y, 36, n * U - 1, i % 2 ? 'fg' : 'fa', 4) + (v.s < 0.5 ? K.t(x + 18, y - 6, n, '') + K.t(x + 18, base + 16, `${j}=${i + 1}`, 's tm') : ''));
+      acum += n;
+    });
+    return h + K.f(c(v.s * 2 - 1), VV.num(196, 120, 26, '', 'ta') + K.t(196, 142, '2 + 5 + 8 + 11', 's tm'));
+  };
+  // Cada término es 2k y 5: se separan las dos familias.
+  const vParte = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 4.6, base = 150;
+    let h = '';
+    for (let k = 1; k <= 10; k++) {
+      const x = 18 + (k - 1) * 31, a = 2 * k * U;
+      h += K.r(x, base - a, 24, a - 1, 'fa', 3) + K.r(x, K.lerp(base - a - 5 * U, base + 14, v.q), 24, 5 * U - 1, 'fg', 3) + K.t(x + 12, base + (v.q > 0.5 ? 52 : 16), k, 's tm');
+    }
+    h = K.f(c((3.6 - v.e) * 2), h);
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(18, 22, v.q > 0.5 ? '2 · Σk  +  Σ5' : 'Σ (2k + 5)', 'b ta', 'start'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 2)), K.t(18, 22, '2 · 55 = 110', 'b ta', 'start') + K.t(18, 46, '10 · 5 = 50', 'b tg', 'start'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(18, 30, '110 + 50 = 160', 'B', 'start'));
+    return h + K.f(c((v.e - 3.4) * 2), K.r(40, 60, 30, 30, 'fa', 2) + K.r(80, 60, 60, 60, 'fa', 2) + K.t(90, 144, '1·1 + 2·2 = 5', '') + K.r(200, 36, 90, 90, 'fg', 2) + K.l(230, 36, 230, 126, 'lm') + K.l(200, 66, 290, 66, 'lm') +
+      K.t(245, 144, '(1+2)(1+2) = 9', '') + K.t(170, 186, 'un producto no se parte', 'b tf'));
+  };
+  // Los pedazos se encadenan y solo quedan las puntas; Π multiplica.
+  const vCancela = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = t => 20 + 300 * t, A = c((2.6 - v.e) * 2);
+    let h = K.l(X(0), 100, X(1), 100, 'lm') + K.t(X(0), 124, '0', 's tm') + K.t(X(1), 124, '1', 's');
+    [[0.5, 1, 'fa', '1 − ½'], [1 / 3, 0.5, 'fg', '½ − ⅓'], [0.25, 1 / 3, 'ff', '']].forEach(([a, b, t, rot], i) => {
+      h += K.f(c(v.n - i), K.r(X(a), 88, X(b) - X(a), 24, t, 3) + (rot ? K.t(X((a + b) / 2), 72, rot, 's') : ''));
+    });
+    h += K.f(c(v.n - 2), K.t(X(0.29), 54, '⅓ − ¼', 's tf'));
+    h += K.t(X(0.5), 128, '½', 's tm') + K.t(X(1 / 3) + 4, 128, '⅓', 's tm') + K.t(X(0.25) - 6, 128, '¼', 's');
+    h += K.f(c(v.e - 1), K.c(X(1), 100, 8, 'fA') + K.c(X(0.25), 100, 8, 'fG') + K.t(170, 164, 'quedan las puntas: 1 − ¼', 'b ta'));
+    h = K.f(A, h);
+    let cad = '';
+    [1, 1, 2, 6, 24, 120].forEach((n, i) => {
+      const x = 26 + i * 57.6;
+      cad += VV.nodo(x, 90, 21, n, i ? 'fa' : v.e > 3.5 ? 'fg' : 'fc') + (i ? VV.flecha(x - 34, 90, x - 24, 90, 'lm') + K.t(x - 29, 62, `×${i}`, 's tg') : '');
+    });
+    h += K.f(c((v.e - 2.4) * 2), cad + K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(170, 160, '∏ de 1 a 5 = 5! = 120', 'b ta')));
+    return h + K.f(c((v.e - 3.4) * 2), K.t(26, 130, '0!', 'tg') + K.t(170, 160, 'sin factores queda 1: 0! = 1', 'b tg'));
+  };
   xpLec('alg-15', [
-    ['Sumar con instrucciones', xpMira('dibujo', 'Empecemos por la idea: **sigma** es una orden de sumar.', { dib: (v, K) => [1, 2, 3, 4].map((k, i) => K.f(v.n - i, K.r(30 + i * 74, 70, 60, 46, 'fa', 8) + K.t(60 + i * 74, 98, `${3 * k - 1}`, 'b') + K.t(60 + i * 74, 60, `k = ${k}`, 's tm'))).join('') + K.t(170, 30, 'Σ (3k − 1),  k de 1 a 4', 'b ta'), v: { n: 0 }, alto: 135 }, [
-      ['Abajo dice dónde empieza k; arriba, dónde acaba.', {}, '$\\sum_{k=1}^{4}(3k - 1)$'],
-      ['k vale 1: el término es 2.', { n: 1 }, '$3 \\cdot 1 - 1 = 2$'],
+    ['Sumar con instrucciones', xpMira('dibujo', 'Empecemos por la idea: **sigma** es una orden de sumar.', { dib: vSigma, v: { e: 0, n: 0, s: 0, j: 0 }, alto: 210 }, [
+      ['Abajo dice dónde empieza k; arriba, dónde acaba.', { e: 1 }, '$\\sum_{k=1}^{4}(3k - 1)$'],
+      ['k vale 1: el término es 2.', { n: 1, e: 2 }, '$3 \\cdot 1 - 1 = 2$'],
       ['k vale 2, 3 y 4: 5, 8 y 11.', { n: 4 }, '$5, 8, 11$'],
-      ['Al final se suman todos.', {}, '$2 + 5 + 8 + 11 = 26$'],
-      ['La letra k no importa: puede ser cualquiera.', {}, '$\\sum_{j=1}^{4}(3j - 1)$'],
+      ['Al final se suman todos.', { s: 1 }, '$2 + 5 + 8 + 11 = 26$'],
+      ['La letra k no importa: puede ser cualquiera.', { j: 1 }, '$\\sum_{j=1}^{4}(3j - 1)$'],
     ], 'Sigma: pon cada k en la receta y suma.'),
     xpFila('$\\sum_{k=2}^{4} k^2$: pon los términos y la suma.', ['k = 2', 'k = 3', 'k = 4', 'suma'], ['4', '9', '16', '29'], ['30', '6', '8'], 'Empieza en 2, no en 1.', '$4 + 9 + 16 = 29$.')],
-    ['Partir y sacar', xpMira('dibujo', 'Segunda idea: la suma se **parte** y el número sale.', { dib: (v, K) => XM.pasos(K, v, ['Σ (2k + 5), 10 términos', '2 Σ k + Σ 5', '2 · 55 + 10 · 5', '160'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Diez términos, cada uno con un 2k y un 5.', {}, '$\\sum_{k=1}^{10}(2k + 5)$'],
-      ['Se agrupan: el 2 sale y los cincos se suman aparte.', { n: 2 }, '$2\\sum k + \\sum 5$'],
-      ['La suma de 1 a 10 es 55; diez cincos, 50.', { n: 3 }, '$\\sum_{k=1}^{n} k = \\tfrac{n(n+1)}{2}$'],
-      ['En total son 160.', { n: 4 }, '$110 + 50$'],
-      ['Un producto no se parte: solo sumas.', {}, '$\\sum ab \\neq \\sum a \\sum b$'],
+    ['Partir y sacar', xpMira('dibujo', 'Segunda idea: la suma se **parte** y el número sale.', { dib: vParte, v: { e: 0, q: 0 }, alto: 208 }, [
+      ['Diez términos, cada uno con un 2k y un 5.', { e: 0.01 }, '$\\sum_{k=1}^{10}(2k + 5)$'],
+      ['Se agrupan: el 2 sale y los cincos se suman aparte.', { e: 1, q: 1 }, '$2\\sum k + \\sum 5$'],
+      ['La suma de 1 a 10 es 55; diez cincos, 50.', { e: 2 }, '$\\sum_{k=1}^{n} k = \\tfrac{n(n+1)}{2}$'],
+      ['En total son 160.', { e: 3 }, '$110 + 50$'],
+      ['Un producto no se parte: solo sumas.', { e: 4 }, '$\\sum ab \\neq \\sum a \\sum b$'],
     ], '$\\sum (ca_k + d) = c\\sum a_k + nd$.'),
     xpFila('$\\sum_{k=1}^{8}(3k + 2)$: pon $\\sum k$, la suma de los 2 y el total.', ['Σ k', 'los 2', 'total'], ['36', '16', '124'], ['52', '2', '110'], 'De 1 a 8; ocho veces 2; y tres por la primera.', '$3 \\cdot 36 + 16 = 124$.')],
-    ['Telescopios y productos', xpMira('dibujo', 'Tercera idea: a veces los de en medio **se cancelan**; y con Π se multiplica.', { dib: (v, K) => XM.pasos(K, v, ['(1/1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4)', '= 1 − 1/4 = 3/4', 'Π k, de 1 a 5 = 5! = 120'], 44, 38, 'x'), v: { n: 1 }, alto: 150 }, [
-      ['Cada pedazo quita lo que el siguiente pone.', {}, '$\\sum (\\tfrac1k - \\tfrac{1}{k+1})$'],
-      ['Sobreviven el primero y el último.', { n: 2 }, '$1 - \\tfrac14$'],
-      ['La letra pi mayúscula manda a multiplicar.', { n: 3 }, '$\\prod_{k=1}^{5} k = 5!$'],
-      ['El factorial de 0 es 1, por acuerdo.', {}, '$0! = 1$'],
+    ['Telescopios y productos', xpMira('dibujo', 'Tercera idea: a veces los de en medio **se cancelan**; y con Π se multiplica.', { dib: vCancela, v: { e: 0, n: 0 }, alto: 188 }, [
+      ['Cada pedazo quita lo que el siguiente pone.', { n: 3 }, '$\\sum (\\tfrac1k - \\tfrac{1}{k+1})$'],
+      ['Sobreviven el primero y el último.', { e: 2 }, '$1 - \\tfrac14$'],
+      ['La letra pi mayúscula manda a multiplicar.', { e: 3 }, '$\\prod_{k=1}^{5} k = 5!$'],
+      ['El factorial de 0 es 1, por acuerdo.', { e: 4 }, '$0! = 1$'],
     ], 'Telescópica: quedan las puntas. $\\prod$ multiplica.'),
     xpFila('$\\sum_{k=1}^{9}(\\tfrac1k - \\tfrac{1}{k+1})$: pon el primero, lo que se resta al final y la suma.', ['queda', 'se resta', 'suma'], ['1', '1/10', '9/10'], ['1/9', '8/9', '0'], 'El último término lleva 1/(9 + 1).', '$1 - \\tfrac{1}{10}$.')],
     ['Ahora sí, un problema', xpFila('Un taller paga 4k + 1 miles el día k, durante 6 días. Pon $\\sum k$, la suma de los 1 y el pago total.', ['Σ k', 'los 1', 'total'], ['21', '6', '90'], ['25', '85', '24'], 'De 1 a 6 la suma es 21.', '$4 \\cdot 21 + 6 = 90$.')],

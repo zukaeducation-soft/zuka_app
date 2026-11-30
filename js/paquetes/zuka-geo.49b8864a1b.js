@@ -6772,13 +6772,13 @@
   const P2 = pl({ x0: -6, x1: 6, y0: -4, y1: 4 }, 170, 124, 22);
   const OTRA = { uno: [1, -1, 0, 'x − y = 0', 'se cortan: una solución'], par: [2, 2, -2, '2x + 2y = −2', 'paralelas: ninguna solución'], misma: [2, 2, 8, '2x + 2y = 8', 'la misma recta: infinitas'] };
   const casos = (v, K) => { const o = OTRA[v.caso]; return rej(K, P2) + rec(K, P2, 1, 1, 4, 'la gr') + rec(K, P2, o[0], o[1], o[2], v.caso === 'misma' ? 'lf gr d' : 'lf gr')
-    + K.t(8, 16, 'x + y = 4', 's ta', 'start') + K.t(332, 16, o[3], 's tf', 'end') + K.t(170, 228, o[4], 's tm') + (v.caso === 'uno' ? K.c(P2.X(2), P2.Y(2), 6, 'fo') : ''); };
+    + K.t(8, 16, 'x + y = 4', 's ta', 'start') + K.t(332, 16, o[3], 's tf', 'end') + K.t(170, 242, o[4], 's tm') + (v.caso === 'uno' ? K.c(P2.X(2), P2.Y(2), 6, 'fo') : ''); };
   const P2b = pl({ x0: -6, x1: 6, y0: -4, y1: 4 }, 170, 120, 22);
 
   // 3 · eliminar: E₂ + k·E₁ gira alrededor del cruce
   const elim = (v, K) => { const r = [2 + v.k, -1 + v.k, 1 + 5 * v.k]; return rej(K, P2) + rec(K, P2, 1, 1, 5, 'lg') + rec(K, P2, 2, -1, 1, 'la')
     + K.t(8, 16, 'E₁: x + y = 5', 's tg', 'start') + K.t(332, 16, 'E₂: 2x − y = 1', 's ta', 'end')
-    + K.f(v.r, rec(K, P2, ...r, 'lf gr') + K.t(170, 228, v.k > 0.99 ? 'E₂ + E₁:  3x = 6' : 'E₂ + k·E₁', 's tf'))
+    + K.f(v.r, rec(K, P2, ...r, 'lf gr') + K.t(170, 242, v.k > 0.99 ? 'E₂ + E₁:  3x = 6' : 'E₂ + k·E₁', 's tf'))
     + K.c(P2.X(2), P2.Y(3), 5, 'fk') + K.f(v.y, K.t(P2.X(2) + 10, P2.Y(3) - 8, '(2, 3)', 's to', 'start')); };
   const elim2 = (v, K) => { const r = [1 + 2 * v.k, 3 + v.k, 5 + 5 * v.k]; return rej(K, P2b) + rec(K, P2b, 2, 1, 5, 'lg') + rec(K, P2b, 1, 3, 5, 'la')
     + (r[0] || r[1] ? rec(K, P2b, ...r, 'lf gr') : '') + K.c(P2b.X(2), P2b.Y(1), 5, 'fk')
@@ -6815,7 +6815,7 @@
         dice: v => (2 * v.x + v.y === 6 ? 'Cumple. Y no es el único: todos los puntos de esa recta cumplen.' : `Da ${2 * v.x + v.y}; tiene que dar 6.`) },
         'Cumplen $(0, 6)$, $(1, 4)$, $(2, 2)$ y $(3, 0)$: todos en la misma recta.')],
     ['Tres casos',
-      xpMira('dibujo', 'Dos rectas del plano solo pueden hacer **tres** cosas.', { dib: casos, v: { caso: 'uno' }, alto: 236 }, [
+      xpMira('dibujo', 'Dos rectas del plano solo pueden hacer **tres** cosas.', { dib: casos, v: { caso: 'uno' }, alto: 250 }, [
         ['Pueden cortarse en un solo punto: el sistema tiene una solución.', { caso: 'uno' }, '$x + y = 4,\\; x - y = 0 \\;\\Rightarrow\\; (2, 2)$'],
         ['O tener la misma inclinación y no tocarse nunca: paralelas, ninguna solución.', { caso: 'par' }],
         ['O ser la misma recta escrita de otra forma: infinitas soluciones.', { caso: 'misma' }, '$2x + 2y = 8$ es $x + y = 4$'],
@@ -6829,7 +6829,7 @@
         dice: v => (v.c === 6 ? 'Las dos son la misma recta: infinitas soluciones.' : 'Paralelas y distintas: no hay solución.') },
         '$3x - 6y = 6$ es $x - 2y = 2$ multiplicada por 3: la misma recta.')],
     ['Eliminar una incógnita',
-      xpMira('dibujo', 'Truco para no adivinar el cruce: **sumar** ecuaciones.', { dib: elim, v: { k: 0, r: 0, y: 0 }, alto: 236 }, [
+      xpMira('dibujo', 'Truco para no adivinar el cruce: **sumar** ecuaciones.', { dib: elim, v: { k: 0, r: 0, y: 0 }, alto: 250 }, [
         ['Dos ecuaciones, x + y = 5 y 2x − y = 1, se cruzan en un punto que aún no conocemos.', {}],
         ['Si un punto cumple las dos, también cumple su suma. Sumar da otra recta.', { r: 1 }],
         ['Al ir sumando, la recta nueva gira, pero siempre pasa por el mismo cruce.', { k: 1 }, '$(2x - y) + (x + y) = 1 + 5$'],
@@ -7755,8 +7755,9 @@
   ];
   const cuenta = (v, K) => {
     const q = k(v), [M, op, fac] = PASOS[Math.min(q, 3)];
-    let h = K.t(20, 24, q ? 'después de' : 'C =', 's tm', 'start') + (op ? K.t(20, 44, op, 's ta', 'start') : '') + mat(K, 150, 84, M, 's', 30, 24);
-    if (q >= 3) h += [0, 1, 2].map(i => K.c(150 + 30 * (i - 1), 84 + 24 * (i - 1), 13, 'fn')).join('') + mat(K, 150, 84, M, 's ta', 30, 24);
+    let h = K.t(20, 24, q ? 'después de' : 'C =', 's tm', 'start') + (op ? K.t(20, 44, op, 's ta', 'start') : '');
+    if (q >= 3) h += [0, 1, 2].map(i => K.c(150 + 30 * (i - 1), 84 + 24 * (i - 1), 13, 'fn')).join('');
+    h += mat(K, 150, 84, M, q >= 3 ? 's ta' : 's', 30, 24);
     h += K.r(232, 44, 92, 80, 'fn', 8) + K.t(278, 66, 'factor', 's tm') + K.t(278, 98, fac, 'ta');
     if (q >= 4) h += K.t(170, 162, 'diagonal: 1 · 2 · (−1) = −2', 's');
     if (q >= 5) h += K.t(170, 186, 'det C = −2 ÷ (−1) = 2', 's to');
@@ -9201,7 +9202,7 @@
   const P2a = pl({ x0: -3, x1: 6, y0: -3, y1: 6 }, 137, 150, 22);
   const cuenta = (v, K) => {
     const O = [P2a.ox, P2a.oy], U = P2(P2a, [1, 5]), V = P2(P2a, [2 * v.k, 2 * v.k]), F = P2(P2a, [3, 3]);
-    let h = pap(K, P2a) + recta(K, P2a, [0, 0], [1, 1], 'lm d') + K.ar(O[0], O[1], V[0], V[1], 'lg gr') + K.t(V[0] + 10, V[1] + 14, `${v.k === 1 ? '' : sg(r2(v.k))}v`, 's tg', 'start');
+    let h = pap(K, P2a) + recta(K, P2a, [0, 0], [1, 1], 'lm d') + K.ar(O[0], O[1], V[0], V[1], 'lg gr') + K.t(V[0] - 8, V[1] - 6, `${v.k === 1 ? '' : sg(r2(v.k))}v`, 's tg', 'end');
     h += K.ar(O[0], O[1], U[0], U[1], 'lf gr') + K.t(U[0] - 6, U[1] - 4, 'u', 's tf', 'end');
     if (v.k > 0) h += K.ang(O, U, V, 18, 'θ', 'fn', 's tm');
     h += K.f(v.som, K.l(U[0], U[1], F[0], F[1], 'lm d') + recto(K, F, [-1, 1], [U[0] - F[0], U[1] - F[1]]));
@@ -9771,8 +9772,8 @@
   const parametrica = (v, K) => {
     const q = k(v);
     if (q >= 4) {   // el piso z = 0 y la pared x + y = 4: se cortan en una recta
-      const S = vista([150, 140], 26);
-      let h = K.p([S([0, 0, 0]), S([4, 0, 0]), S([4, 6, 0]), S([0, 6, 0])], 'fn') + K.p([S([4, 0, 0]), S([0, 4, 0]), S([0, 4, 4]), S([4, 0, 4])], 'fa') + ejes(K, S, 5);
+      const S = vista([150, 158], 26);
+      let h = K.p([S([0, 0, 0]), S([4, 0, 0]), S([4, 4.4, 0]), S([0, 4.4, 0])], 'fn') + K.p([S([4, 0, 0]), S([0, 4, 0]), S([0, 4, 4]), S([4, 0, 4])], 'fa') + ejes(K, S, 5);
       if (q >= 5) h += ln(K, S([5, -1, 0]), S([-1, 5, 0]), 'lo gr') + fl(K, S([3, 1, 0]), S([2, 2, 0]), 'lo gr');
       return h + K.t(170, 16, q === 4 ? 'piso: z = 0; pared: x + y = 4' : 'n₁ × n₂ = (0, 0, 1) × (1, 1, 0) = (−1, 1, 0)', 's ta');
     }
@@ -9851,7 +9852,7 @@
         lee: v => `$\\vec n = (4, 1, ${v.c})$`, pista: 'La tercera componente de AB × AC tapa la columna de z: (−1)·0 − 2·(−1).' },
       '$(-1, 2, 1) \\times (-1, 0, 2) = (4 - 0,\\ -1 + 2,\\ 0 + 2) = (4, 1, 2)$.')],
     ['El plano en paramétrica y el pliegue',
-      xpMira('dibujo', 'Un plano también se **recorre**: un punto y dos direcciones. Y dos planos se cortan en una **recta**.', { dib: parametrica, v: { k: 0 }, alto: 210 }, [
+      xpMira('dibujo', 'Un plano también se **recorre**: un punto y dos direcciones. Y dos planos se cortan en una **recta**.', { dib: parametrica, v: { k: 0 }, alto: 228 }, [
         ['Un plano queda con un punto P y dos direcciones u y v que no sean paralelas.', {}],
         ['Cada punto del plano se alcanza con s pasos de u y t pasos de v.', { k: 1 }, '$X = P + s\\,\\vec u + t\\,\\vec v$'],
         ['Dos pasos de u y uno de v desde P llevan a (2, 1, 4).', { k: 2 }],

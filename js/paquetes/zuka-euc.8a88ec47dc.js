@@ -2621,6 +2621,20 @@
     return h + K.c(30, 100, 4, 'fk') + K.c(310, 100, 4, 'fk') + K.t(18, 105, 'A') + K.t(323, 105, 'B') + K.t(170, 20, 'cada rayita es 1 m', 's tm');
   };
 
+  // La demostración al lado de su figura: cada renglón recibe su razón y la figura señala de qué habla.
+  const vPrueba = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), V = [46, 96], P = g => K.at(...V, 78, g), e = Math.round(v.e);
+    let h = K.sec(...V, 38, 30, 90, e > 4 ? 'fo' : 'fa') + K.sec(...V, 50, 0, 30, 'fg') + K.l(...V, ...P(0)) + K.l(...V, ...P(90)) + K.l(...V, ...P(30), 'la gr') + K.pl([[56, 96], [56, 86], [46, 86]], 'lm');
+    h += K.t(...K.at(...V, 62, 62), v.e > 4.5 ? '60°' : '∠1', v.e > 4.5 ? 'to' : 'ta') + K.t(...K.at(V[0], V[1] + 5, 66, 14), v.e > 3.5 ? '30°' : '∠2', 'tg', 'start');
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(330, 36, 'hipótesis: lo que dan', 's tg', 'end') + K.t(330, 62, 'tesis: ∠1 = 60°', 's to', 'end'));
+    h += K.f(c(v.e - 2) * c((3.6 - v.e) * 2), K.arc(...V, 28, 0, 90, 'lf gr') + K.t(330, 48, 'juntos suman 90°', 's tf', 'end'));
+    const filas = [['1. ∠1 y ∠2 complementarios', 'hipótesis', 2], ['2. ∠1 + ∠2 = 90°', 'definición', 3], ['3. ∠2 = 30°', 'hipótesis', 4], ['4. ∠1 + 30° = 90°', 'sustitución', 4], ['5. ∠1 = 60°', 'resta', 5]];
+    filas.forEach(([t, r, desde], i) => {
+      const y = 126 + i * 28, on = v.e > desde - 0.5;
+      h += K.t(10, y + 4, t, on ? 's' : 's tm', 'start') + `<rect class="xf fn d" x="226" y="${y - 12}" width="106" height="24" rx="12"/>` + K.f(c(v.e - desde + 1), VV.chip(279, y, r, i === 4 ? 'fo' : 'fa'));
+    });
+    return h + K.f(c(v.e - 5), K.t(170, 20, 'sin razón no se afirma', 'to'));
+  };
   xpLec('euc-demostrar-1', [
     ['Medir o demostrar',
       xpMira('dibujo', 'En geometría hay dos maneras de saber algo: **medirlo** o **demostrarlo**.', { dib: cruce, v: { a: 50, num: 1 }, alto: 204 }, [
@@ -2647,14 +2661,13 @@
         fichas: ['teorema', 'postulado', 'corolario', 'definición', 'primitivo'], meta: ['primitivo', 'definición', 'postulado', 'teorema'], pista: 'Uno no se define, otro explica una palabra, otro se acepta y otro se demuestra.' },
       'Plano: primitivo. Ángulo recto: definición. Dos puntos y una recta: postulado. Opuestos por el vértice: teorema.')],
     ['Hipótesis, tesis y razones',
-      xpMira('fichas', 'Un teorema dice «si pasa esto, **entonces** pasa aquello». Míralo demostrado.', { slots: col(5, 34, 262, 140, 37), alto: 204, fichas: ['hipótesis', 'definición', 'hipótesis', 'sustitución', 'resta'],
-        fondo: K => K.t(10, 16, 'afirmación', 's tm', 'start') + K.t(262, 16, 'razón', 's tm') + izq(K, ['1. ∠1 y ∠2 complementarios', '2. ∠1 + ∠2 = 90°', '3. ∠2 = 30°', '4. ∠1 + 30° = 90°', '5. ∠1 = 60°'], 34, 37) }, [
-        ['Lo que va después del «si» es la hipótesis: lo que nos dan. Lo que sigue al «entonces» es la tesis.', {}],
-        ['Cada afirmación lleva al lado su razón. La primera es un dato: su razón es «hipótesis».', { pon: { 0: 'hipótesis' } }],
-        ['Complementarios quiere decir que suman 90°. Esa razón es una definición.', { pon: { 1: 'definición' } }],
-        ['El otro dato, 30°, se mete en la suma. Eso se llama sustituir.', { pon: { 2: 'hipótesis', 3: 'sustitución' } }],
-        ['Se resta 30° a los dos lados y aparece la tesis. Ahí termina la demostración.', { pon: { 4: 'resta' } }],
-        ['Regla de oro: ninguna afirmación va sin razón, y «se ve en el dibujo» no es una razón.', {}],
+      xpMira('dibujo', 'Un teorema dice «si pasa esto, **entonces** pasa aquello». Míralo demostrado.', { dib: vPrueba, v: { e: 0 }, alto: 254 }, [
+        ['Lo que va después del «si» es la hipótesis: lo que nos dan. Lo que sigue al «entonces» es la tesis.', { e: 1 }],
+        ['Cada afirmación lleva al lado su razón. La primera es un dato: su razón es «hipótesis».', { e: 2 }],
+        ['Complementarios quiere decir que suman 90°. Esa razón es una definición.', { e: 3 }],
+        ['El otro dato, 30°, se mete en la suma. Eso se llama sustituir.', { e: 4 }],
+        ['Se resta 30° a los dos lados y aparece la tesis. Ahí termina la demostración.', { e: 5 }],
+        ['Regla de oro: ninguna afirmación va sin razón, y «se ve en el dibujo» no es una razón.', { e: 6 }],
       ], 'Hipótesis: lo que se da. Tesis: lo que se demuestra. Cada afirmación lleva su razón.'),
       xpHaz('fichas', '∠1 y ∠2 forman par lineal (vecinos sobre una recta: suman 180°) y ∠1 mide 110°. Pon la razón de cada paso.', { slots: col(4, 36, 262, 140), alto: 180,
         fondo: K => tabla(K, ['1. ∠1 + ∠2 = 180°', '2. ∠1 = 110°', '3. 110° + ∠2 = 180°', '4. ∠2 = 70°']),
@@ -2699,6 +2712,22 @@
   };
   const giro = { k: 'a', min: 15, max: 165, paso: 5, en: v => XPK.at(170, 150, 112, v.a), de: (x, y) => (y > 150 ? (x < 170 ? 180 : 0) : Math.atan2(150 - y, x - 170) * 180 / Math.PI) };
 
+  // De la hipótesis a la tesis sobre la misma recta: se marca el trozo del que habla cada renglón.
+  const vDirecta = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = { A: 36, B: 112, C: 228, D: 304 }, y = 60;
+    let h = K.l(18, y, 322, y);
+    const tramo = (a, b, dy, cls) => K.l(X[a], y + dy, X[b], y + dy, cls) + K.l(X[a], y + dy - 5, X[a], y + dy + 5, cls) + K.l(X[b], y + dy - 5, X[b], y + dy + 5, cls);
+    h += K.f(c(v.e - 1) , tramo('A', 'B', 0, 'la gr') + tramo('C', 'D', 0, 'la gr') + K.t(74, y - 12, 'AB', 's ta') + K.t(266, y - 12, 'CD', 's ta'));
+    h += K.f(c(v.e - 2), tramo('B', 'C', 0, 'lg gr') + K.t(170, y - 12, 'BC', 's tg'));
+    h += K.f(c(v.e - 3), tramo('A', 'C', 22, 'lo gr') + tramo('B', 'D', 38, 'lf gr') + K.t(X.A + 40, y + 42, v.e > 4.5 ? 'AC' : 'AB + BC', 's to') + K.t(X.D - 30, y + 58, v.e > 4.5 ? 'BD' : 'CD + BC', 's tf'));
+    h += Object.entries(X).map(([n, x]) => K.c(x, y, 4.5, 'fk') + K.t(x, y - 28, n, 's')).join('');
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 12, 'dan AB = CD · piden AC = BD', 's tg'));
+    [['1. AB = CD', 'hipótesis', 2], ['2. BC = BC', 'reflexiva', 3], ['3. AB + BC = CD + BC', 'aditiva', 4], ['4. AC = BD', 'suma de segm.', 5]].forEach(([t, r, desde], i) => {
+      const fy = 132 + i * 28, on = v.e > desde - 0.5;
+      h += K.t(10, fy + 4, t, on ? 's' : 's tm', 'start') + `<rect class="xf fn d" x="216" y="${fy - 12}" width="116" height="24" rx="12"/>` + K.f(c(v.e - desde + 1), VV.chip(274, fy, r, i === 3 ? 'fo' : 'fa'));
+    });
+    return h;
+  };
   xpLec('euc-demostrar-2', [
     ['Las razones de la igualdad',
       xpMira('dibujo', 'Para demostrar con medidas hay **razones que siempre valen**: las propiedades de la igualdad.', { dib: barras, v: { k: 0 }, alto: 196 }, [
@@ -2726,13 +2755,12 @@
         fichas: ['no se sabe', 'son rectos', 'son congruentes', 'no son rectos los dos'], meta: ['son congruentes', 'no son rectos los dos', 'no se sabe'], pista: 'Dos ángulos de 40° son congruentes y no son rectos.' },
       'Ponens da «son congruentes»; tollens, «no son rectos los dos»; del tercero no sale nada.')],
     ['Directa: de la hipótesis a la tesis',
-      xpMira('fichas', 'La **demostración directa** camina de la hipótesis a la tesis, paso a paso.', { slots: col(4, 72, 262, 140, 37), alto: 204, fichas: ['hipótesis', 'reflexiva', 'aditiva', 'suma de segm.'],
-        fondo: K => recta4(K) + K.t(262, 52, 'razón', 's tm') + izq(K, ['1. AB = CD', '2. BC = BC', '3. AB + BC = CD + BC', '4. AC = BD'], 72, 37) }, [
-        ['Cuatro puntos en una recta, con AB = CD. Queremos demostrar que AC = BD.', {}],
-        ['Se empieza por lo que nos dan. Primera línea: AB = CD, razón «hipótesis».', { pon: { 0: 'hipótesis' } }],
-        ['El trozo BC es igual a sí mismo. Parece poco, pero es una razón: reflexiva.', { pon: { 1: 'reflexiva' } }],
-        ['A los dos iguales se les suma el mismo trozo BC. Razón: aditiva.', { pon: { 2: 'aditiva' } }],
-        ['AB + BC es AC, y CD + BC es BD: lo dice la suma de segmentos. Llegamos a la tesis.', { pon: { 3: 'suma de segm.' } }],
+      xpMira('dibujo', 'La **demostración directa** camina de la hipótesis a la tesis, paso a paso.', { dib: vDirecta, v: { e: 0 }, alto: 232 }, [
+        ['Cuatro puntos en una recta, con AB = CD. Queremos demostrar que AC = BD.', { e: 1 }],
+        ['Se empieza por lo que nos dan. Primera línea: AB = CD, razón «hipótesis».', { e: 2 }],
+        ['El trozo BC es igual a sí mismo. Parece poco, pero es una razón: reflexiva.', { e: 3 }],
+        ['A los dos iguales se les suma el mismo trozo BC. Razón: aditiva.', { e: 4 }],
+        ['AB + BC es AC, y CD + BC es BD: lo dice la suma de segmentos. Llegamos a la tesis.', { e: 5 }],
       ], 'Directa: se parte de la hipótesis y cada paso, con su razón, acerca a la tesis.'),
       xpHaz('fichas', 'Ordena esta demostración directa de arriba abajo: primero la hipótesis, al final la tesis.', { slots: [0, 1, 2].map(i => ({ x: 170, y: 24 + i * 44, w: 220, h: 34 })), alto: 136,
         fondo: K => K.ar(170, 42, 170, 50, 'la') + K.ar(170, 86, 170, 94, 'la'),
