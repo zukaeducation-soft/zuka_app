@@ -7,6 +7,17 @@
   const texto = (v, K) => v.l.map((t, i) => K.f(Math.max(0, Math.min(1, v.n - i)), K.t(170, 44 + i * 40, t, i === v.l.length - 1 ? 'B ta' : 'b'))).join('');
   const Z = [{ x: 88, y: 76, w: 160, h: 112, n: 4, et: 'par', ey: -62 }, { x: 252, y: 76, w: 160, h: 112, n: 4, et: 'impar', ey: -62 }];
 
+  const vUltima = (v, K) => {
+    const e = v.e, c = x => Math.max(0, Math.min(1, x));
+    const cif = (x, d, m) => K.r(x - 17, 22, 34, 44, m ? 'fg' : 'fc', 8) + K.t(x, 51, d, 'b');
+    const producto = (a, b, r, rot) => cif(80, a[0], 0) + cif(116, a[1], 1) + K.t(150, 51, '×', 'b') + cif(184, b[0], 0) + cif(220, b[1], 1) + K.f(r, K.l(116, 70, 154, 108, 'lg') + K.l(220, 70, 186, 108, 'lg') + VV.nodo(170, 126, 24, rot[0], 'fg') + K.t(170, 182, rot[1], 'b ta'));
+    let h = K.f(c((2.6 - e) * 2), producto(['4', '7'], ['8', '3'], c((e - 0.5) * 2), e > 1.5 ? ['1', 'termina en 1'] : ['21', '7 · 3 = 21']));
+    h += K.f(c(1 - 2 * Math.abs(e - 3)), producto(['4', '7'], ['4', '7'], 1, ['9', '7 · 7 = 49: en 9']));
+    const O = [110, 108], dia = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+    const rueda = (lista, p) => K.arc(...O, 60, 0, 360, 'lm') + lista.map((d, i) => VV.nodo(...K.at(...O, 60, 90 - i * 360 / lista.length), 15, d, Math.abs(((p % lista.length) + lista.length) % lista.length - i) < 0.5 ? 'fg' : 'fc')).join('') + K.ar(...O, ...K.at(...O, 40, 90 - p * 360 / lista.length), 'lg gr');
+    h += K.f(c((e - 3.4) * 2) * c((5.6 - e) * 2), rueda(['3', '9', '7', '1'], v.p) + K.t(262, 80, 'potencias', 's tm') + K.t(262, 100, 'de 3', 's tm') + K.f(c((e - 4.5) * 2), K.t(262, 134, '18 = 4·4 + 2', 's ta') + K.t(262, 162, 'acaba en 9', 'b tg')));
+    return h + K.f(c((e - 5.4) * 2), rueda(dia, v.p) + K.t(262, 80, 'los días', 's tm') + K.t(262, 108, 'cada 7 vuelven', 's ta') + K.t(262, 140, 'el residuo avanza', 's tg'));
+  };
   xpLec('pu-nu-3', [
     ['Par o impar',
       xpMira('dibujo', 'Empecemos por la idea: par es **todo en parejas**; impar es que sobra uno.', { dib: parejas, v: { a: 8, b: 0, j: 0, p: '' }, alto: 145 }, [
@@ -27,14 +38,14 @@
       ], 'Cambia cada número por su residuo, haz la cuenta con ellos y saca el residuo otra vez.'),
       xpHaz('fichas', 'Residuo de $38 + 29$ entre 5, sin sumar: pon el de cada uno y el de la suma.', { slots: [{ x: 66, y: 58, w: 84, et: 'de 38' }, { x: 170, y: 58, w: 84, et: 'de 29' }, { x: 274, y: 58, w: 84, et: 'de la suma' }], fichas: ['3', '4', '2', '1', '7', '0'], meta: ['3', '4', '2'], alto: 106, pista: '3 más 4 son 7, y 7 todavía tiene un grupo de 5.' }, '$3 + 4 = 7$, y 7 deja residuo 2.')],
     ['La última cifra',
-      xpMira('dibujo', 'Tercera idea: la última cifra de un producto **solo depende de las últimas cifras**.', { dib: texto, v: { l: ['47 · 83', '7 · 3 = 21', 'termina en 1'], n: 1 }, alto: 145 }, [
+      xpMira('dibujo', 'Tercera idea: la última cifra de un producto **solo depende de las últimas cifras**.', { dib: vUltima, v: { e: 0, p: 0 }, alto: 200 }, [
         ['¿En qué termina 47 por 83? No hace falta multiplicar todo.', {}],
-        ['Las decenas solo aportan decenas. Importan el 7 y el 3.', { n: 2 }, '$7 \\cdot 3 = 21$'],
-        ['21 termina en 1: el producto también.', { n: 3 }, '$47 \\cdot 83 = 3\\,901$'],
-        ['Con 47 al cuadrado: 7 por 7 son 49, termina en 9.', { l: ['47 · 47', '7 · 7 = 49', 'termina en 9'] }],
-        ['En las potencias de 3 la última cifra se repite cada cuatro: 3, 9, 7, 1, y otra vez 3.', { l: ['3, 9, 27, 81, 243', '3, 9, 7, 1, 3', 'se repite cada 4'] }],
-        ['Para 3 a la 18: 18 entre 4 deja residuo 2. Es la segunda del ciclo, 9.', {}, '$18 = 4 \\cdot 4 + 2$'],
-        ['Con los días es igual: cada 7 vuelve el mismo, y el residuo dice cuántos se avanzan.', { l: ['30 días', '30 = 7 · 4 + 2', 'se avanzan 2'] }],
+        ['Las decenas solo aportan decenas. Importan el 7 y el 3.', { e: 1 }, '$7 \\cdot 3 = 21$'],
+        ['21 termina en 1: el producto también.', { e: 2 }, '$47 \\cdot 83 = 3\\,901$'],
+        ['Con 47 al cuadrado: 7 por 7 son 49, termina en 9.', { e: 3 }],
+        ['En las potencias de 3 la última cifra se repite cada cuatro: 3, 9, 7, 1, y otra vez 3.', { e: 4, p: 4 }],
+        ['Para 3 a la 18: 18 entre 4 deja residuo 2. Es la segunda del ciclo, 9.', { e: 5, p: 5 }, '$18 = 4 \\cdot 4 + 2$'],
+        ['Con los días es igual: cada 7 vuelve el mismo, y el residuo dice cuántos se avanzan.', { e: 6, p: 9 }],
       ], 'Para la última cifra de sumas, productos y potencias basta usar las últimas cifras.'),
       xpHaz('fichas', '¿En qué termina $123 \\cdot 456$? Pon el producto de las últimas cifras y la respuesta.', { slots: [{ x: 110, y: 58, w: 110, et: 'últimas cifras' }, { x: 240, y: 58, w: 92, et: 'termina en' }], fichas: ['18', '8', '9', '1', '6'], meta: ['18', '8'], alto: 106, pista: 'Multiplica 3 por 6 y mira en qué termina.' }, '$3 \\cdot 6 = 18$: termina en 8.')],
     ['Ahora sí, un problema',

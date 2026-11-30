@@ -1,4 +1,4 @@
-// Explicaciones vivas (spec 2026-11-30-explicaciones-vivas): en Matemáticas y Ciencias del Preicfes los dibujos se ven y se
+// Explicaciones vivas (spec 2026-11-30-explicaciones-vivas): en matemáticas y ciencias los dibujos se ven y se
 // mueven como los laboratorios virtuales.
 //   VIVA  el motor: en vez de borrar y volver a pintar un dibujo, cambia solo lo que cambió; las piezas nuevas entran (las líneas
 //         se trazan, las figuras crecen, el texto sube) y las que sobran se desvanecen. Así los halos y el movimiento continuo
@@ -8,7 +8,8 @@
 const VIVA = (() => {
   const NS = 'http://www.w3.org/2000/svg';
   const V = {
-    prefijos: ['icf-ma-', 'icf-cn-'],
+    prefijos: ['icf-ma-', 'icf-cn-', 'alg-', 'trig-', 'geo-', 'euc-',
+      'pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-', 'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-'],
     aplica: id => typeof id === 'string' && V.prefijos.some(p => id.startsWith(p)),
     // Para cada pieza nueva, la vieja que se conserva (o −1): en orden, buscando la primera de la misma clave algo más adelante.
     empareja(viejas, nuevas, ventana = 16) {
@@ -188,6 +189,18 @@ const VV = (() => {
         s += `<circle class="xf ${tono} xv-p" cx="${n(cx)}" cy="${n(cy)}" r="${r}" style="--dx:${n(mx)}px;--dy:${n(my)}px;--t:${n(t * (0.7 + 0.6 * azar(i * 5 + sem)))}s;--xd:${n(-t * azar(i * 13 + sem))}s"/>`;
       }
       return s;
+    },
+    // Una persona de medio cuerpo, centrada en (x, y), con su nombre debajo. fantasma: no está (contorno punteado).
+    persona(x, y, nombre = '', tono = 'fa', fantasma = false) {
+      const t = fantasma ? 'fn d' : tono;
+      return `<circle class="xf ${t}" cx="${n(x)}" cy="${n(y - 14)}" r="8"/><path class="xf ${t}" d="M${n(x - 15)} ${n(y + 9)} C${n(x - 15)} ${n(y - 9)} ${n(x + 15)} ${n(y - 9)} ${n(x + 15)} ${n(y + 9)} Z"/>` +
+        (nombre !== '' ? `<text class="xt s${fantasma ? ' tm' : ''}" x="${n(x)}" y="${n(y + 25)}" style="text-anchor:middle">${nombre}</text>` : '');
+    },
+    // Dónde va algo que camina por unos puestos: s = −1 en su banca, 0 en puestos[0], 1.5 a medio camino entre el 1 y el 2.
+    camino(s, banca, puestos) {
+      const ult = puestos.length - 1, k = Math.max(-1, Math.min(ult, s)), i = Math.floor(k), f = k - i;
+      const a = i < 0 ? banca : puestos[i], b = puestos[Math.min(ult, i + 1)];
+      return [n(a[0] + (b[0] - a[0]) * f), n(a[1] + (b[1] - a[1]) * f)];
     },
     // Onda desde x hasta x + w alrededor de y. fase en vueltas (anímala con un valor de `v`).
     onda(x, y, w, amp, lambda, fase = 0, cls = 'la gr') {

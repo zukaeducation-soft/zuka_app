@@ -53,7 +53,7 @@
   const P2a = pl({ x0: -3, x1: 6, y0: -3, y1: 6 }, 137, 150, 22);
   const cuenta = (v, K) => {
     const O = [P2a.ox, P2a.oy], U = P2(P2a, [1, 5]), V = P2(P2a, [2 * v.k, 2 * v.k]), F = P2(P2a, [3, 3]);
-    let h = pap(K, P2a) + recta(K, P2a, [0, 0], [1, 1], 'lm d') + K.ar(O[0], O[1], V[0], V[1], 'lg gr') + K.t(V[0] + 10, V[1] + 14, `${v.k === 1 ? '' : sg(r2(v.k))}v`, 's tg', 'start');
+    let h = pap(K, P2a) + recta(K, P2a, [0, 0], [1, 1], 'lm d') + K.ar(O[0], O[1], V[0], V[1], 'lg gr') + K.t(V[0] - 8, V[1] - 6, `${v.k === 1 ? '' : sg(r2(v.k))}v`, 's tg', 'end');
     h += K.ar(O[0], O[1], U[0], U[1], 'lf gr') + K.t(U[0] - 6, U[1] - 4, 'u', 's tf', 'end');
     if (v.k > 0) h += K.ang(O, U, V, 18, 'θ', 'fn', 's tm');
     h += K.f(v.som, K.l(U[0], U[1], F[0], F[1], 'lm d') + recto(K, F, [-1, 1], [U[0] - F[0], U[1] - F[1]]));

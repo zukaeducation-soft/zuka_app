@@ -92,13 +92,26 @@
   ], 'Dos figuras bastan: medio cuadrado y medio equilátero.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-42c
+  // Cada razón y su recíproca: una barra y la que se obtiene al voltearla (su producto es 1).
+  const vSeis = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 56;
+    const filas = [['sen = 3/5', 'csc = 5/3', 0.6, 'fa'], ['cos = 4/5', 'sec = 5/4', 0.8, 'fg'], ['tan = 3/4', 'cot = 4/3', 0.75, 'ff']];
+    let h = '';
+    filas.forEach(([a, b, x, tono], i) => {
+      const y = 38 + i * 56;
+      h += K.t(20, y - 8, a, 's', 'start') + K.r(20, y, x * U, 20, tono, 4) + K.f(c(v.e - i), K.t(320, y - 8, b, 's', 'end') + K.r(320 - U / x, y, U / x, 20, tono, 4) + K.ar(76, y + 10, 314 - U / x, y + 10, 'lm'));
+    });
+    h = K.f(c((4.6 - v.e) * 2), h + K.f(c(1 - 2 * Math.abs(v.e - 4)), K.t(170, 206, 'seno con cosecante: van cruzadas', 'tg')));
+    const x = 0.6;
+    return h + K.f(c((v.e - 4.4) * 2), `<rect class="xf fn d" x="60" y="86" width="90" height="90"/>` + K.r(60, 26, 90 * x, 90 / x, 'fa', 3) + K.t(105, 196, 'área 1', 's tm') + K.t(240, 80, 'ancho 3/5', 's ta') + K.t(240, 104, 'alto 5/3', 's ta') + K.t(240, 150, 'sen · csc = 1', 'b'));
+  };
   xpLec('trig-42c', [
-    ['Las tres volteadas', xpMira('dibujo', 'Empecemos por la idea: hay **seis** razones: tres y sus recíprocas.', { dib: (v, K) => [['sen', 'csc'], ['cos', 'sec'], ['tan', 'cot']].map((r, i) => K.t(90, 50 + i * 42, r[0], 'b ta') + K.f(v.n - i, K.t(170, 50 + i * 42, '↔', 'b tm') + K.t(250, 50 + i * 42, r[1], 'b tf'))).join(''), v: { n: 0 }, alto: 160 }, [
-      ['La cosecante voltea al seno.', { n: 1 }, '$\\csc\\theta = \\tfrac{1}{\\operatorname{sen}\\theta}$'],
-      ['La secante voltea al **co**seno.', { n: 2 }, '$\\sec\\theta = \\tfrac{1}{\\cos\\theta}$'],
-      ['La cotangente voltea a la tangente.', { n: 3 }, '$\\cot\\theta = \\tfrac{1}{\\tan\\theta}$'],
-      ['Ojo: van cruzadas, seno con **co**secante.', {}, '$\\operatorname{sen} \\leftrightarrow \\csc$'],
-      ['Cada pareja multiplica 1.', {}, '$\\operatorname{sen}\\theta \\cdot \\csc\\theta = 1$'],
+    ['Las tres volteadas', xpMira('dibujo', 'Empecemos por la idea: hay **seis** razones: tres y sus recíprocas.', { dib: vSeis, v: { e: 0 }, alto: 216 }, [
+      ['La cosecante voltea al seno.', { e: 1 }, '$\\csc\\theta = \\tfrac{1}{\\operatorname{sen}\\theta}$'],
+      ['La secante voltea al **co**seno.', { e: 2 }, '$\\sec\\theta = \\tfrac{1}{\\cos\\theta}$'],
+      ['La cotangente voltea a la tangente.', { e: 3 }, '$\\cot\\theta = \\tfrac{1}{\\tan\\theta}$'],
+      ['Ojo: van cruzadas, seno con **co**secante.', { e: 4 }, '$\\operatorname{sen} \\leftrightarrow \\csc$'],
+      ['Cada pareja multiplica 1.', { e: 5 }, '$\\operatorname{sen}\\theta \\cdot \\csc\\theta = 1$'],
     ], 'csc con sen, sec con cos, cot con tan: productos 1.'),
     xpFila('Opuesto 7, adyacente 24, hipotenusa 25. Pon cada razón.', ['csc', 'sec', 'cot'], ['25/7', '25/24', '24/7'], ['7/25', '7/24'], 'Voltea seno, coseno y tangente.', 'Son las recíprocas.')],
     ['De una a todas', xpMira('dibujo', 'Segunda idea: con **una** razón se dibuja el triángulo y salen las demás.', { dib: (v, K) => tri(K, 60, 160, 150, 37, { a: 'θ', ca: v.a, co: v.o, hi: v.h }), v: { a: '', o: '3', h: '' }, alto: 190 }, [
@@ -148,6 +161,16 @@
   ], 'El punto de la rueda lleva el coseno y el seno.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-43b
+  // El mismo triángulo 3-4-5 se refleja al segundo cuadrante y cambian los signos.
+  const vCuadrante = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), O = [170, 156], R = 120, x = 0.8 * (1 - 2 * v.q), P = [O[0] + R * x, O[1] - R * 0.6];
+    let h = K.l(24, O[1], 316, O[1], 'lm') + K.l(O[0], 176, O[0], 20, 'lm') + K.arc(O[0], O[1], R, 0, 180, 'ls');
+    h += K.f(c(v.d), K.p([O, [O[0] + R * 0.8, O[1]], [O[0] + R * 0.8, O[1] - R * 0.6]], 'fc') + K.c(O[0] + R * 0.8, O[1] - R * 0.6, 5, 'fG') + K.t(O[0] + R * 0.8 + 8, P[1] - 4, '+4/5', 's tg', 'start'));
+    h += K.p([O, [P[0], O[1]], P], 'fa') + K.l(O[0], O[1], P[0], O[1], 'lg gr') + K.l(P[0], O[1], P[0], P[1], 'lf gr') + K.l(O[0], O[1], P[0], P[1], 'la gr') + VV.punto(P[0], P[1], 'fA');
+    h += K.t((O[0] + P[0]) / 2, O[1] + 18, v.q > 0.5 ? '−4' : '4', 's tg') + K.t(P[0] + (x > 0 ? 8 : -8), (O[1] + P[1]) / 2 + 4, '3', 's tf', x > 0 ? 'start' : 'end') + K.t((O[0] + P[0]) / 2 + (x > 0 ? -10 : 10), (O[1] + P[1]) / 2 - 12, '5', 's ta');
+    const rot = ['triángulo 3 · 4 · 5', 'II cuadrante: cos θ = −4/5', 'tan θ = −3/4', 'sin cuadrante: cos θ = ±4/5'][Math.round(v.e)];
+    return h + K.t(170, 206, rot, 'b');
+  };
   xpLec('trig-43b', [
     ['Los signos', xpMira('dibujo', 'Empecemos por la idea: el **cuadrante** decide los signos.', { dib: R, v: { g: 50, p: 'I', q: 'todas +' }, alto: 225 }, [
       ['Primero: derecha y arriba. Todo positivo.', {}, '$\\text{I: } +, +$'],
@@ -164,11 +187,11 @@
       ['El valor es el del ángulo de referencia; el signo, el del cuadrante.', {}, '$\\cos 240^\\circ = -\\cos 60^\\circ$'],
     ], 'Valor del de referencia con el signo del cuadrante.'),
     xpMueve('Lleva el ángulo al **tercer cuadrante** con referencia 30°.', 290, { g: 30 }, ang(360, 15), { g: 210 }, R, '$180^\\circ + 30^\\circ$.', { lee: v => `$\\theta = ${v.g}^\\circ$` })],
-    ['De un valor a los demás', xpMira('dibujo', 'Tercera idea: con una razón y el **cuadrante** salen las demás, con su signo.', { dib: (v, K) => P(K, v, ['sen θ = 3/5, cuadrante II', 'cateto: √(25 − 9) = 4', 'cos θ = −4/5', 'tan θ = −3/4'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['El triángulo de referencia es 3, 4, 5.', { n: 2 }, '$3, 4, 5$'],
-      ['En el segundo, el coseno es negativo.', { n: 3 }, '$\\cos\\theta = -\\tfrac45$'],
-      ['La tangente también es negativa.', { n: 4 }, '$-\\tfrac34$'],
-      ['Sin saber el cuadrante habría dos respuestas.', {}, '$\\pm\\tfrac45$'],
+    ['De un valor a los demás', xpMira('dibujo', 'Tercera idea: con una razón y el **cuadrante** salen las demás, con su signo.', { dib: vCuadrante, v: { e: 0, q: 0, d: 0 }, alto: 216 }, [
+      ['El triángulo de referencia es 3, 4, 5.', { e: 0.01 }, '$3, 4, 5$'],
+      ['En el segundo, el coseno es negativo.', { e: 1, q: 1 }, '$\\cos\\theta = -\\tfrac45$'],
+      ['La tangente también es negativa.', { e: 2 }, '$-\\tfrac34$'],
+      ['Sin saber el cuadrante habría dos respuestas.', { e: 3, d: 1 }, '$\\pm\\tfrac45$'],
     ], 'Triángulo para el tamaño; cuadrante para el signo.'),
     xpFila('$\\cos\\theta = \\tfrac{5}{13}$ en el cuarto. Pon sen y tan.', ['sen', 'tan'], ['−12/13', '−12/5'], ['12/13', '12/5', '−5/12'], 'En el cuarto el seno es negativo.', 'El cateto que falta es 12.')],
     ['Ahora sí, un problema', xpFila('Pon cada valor.', ['sen 330°', 'cos 135°', 'tan 225°'], ['−1/2', '−√2/2', '1'], ['1/2', '√2/2', '−1'], 'Referencias 30°, 45° y 45°.', 'Cada una con el signo de su cuadrante.')],
@@ -230,6 +253,18 @@
   ], 'Periodo por dentro, desfase con factor; la tangente va cada π.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-45
+  // La ventana del arcoseno: solo la media rueda de la derecha.
+  const vVentana = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), O = [130, 108], R = 88, P = K.at(O[0], O[1], R, v.g), fuera = v.g > 90.5;
+    const tri = c((v.e - 1.4) * 2);
+    let h = `<path class="xf fa sn" d="M${O[0]} ${O[1]} L${O[0]} ${O[1] + R} A${R} ${R} 0 0 0 ${O[0]} ${O[1] - R} Z" opacity="0.55"/>` + K.arc(O[0], O[1], R, 0, 360, 'lm') + K.l(30, O[1], 230, O[1], 'lm') + K.l(O[0], 12, O[0], 204, 'lm');
+    h += K.t(O[0] + 52, 200, 'ventana', 's ta') + K.f(tri, K.p([O, [P[0], O[1]], P], 'fg') + K.t(O[0] + 34, O[1] + 18, '4', 's tg') + K.t(P[0] + 8, (O[1] + P[1]) / 2 + 4, '3', 's tf', 'start'));
+    h += K.l(O[0], O[1], P[0], P[1], fuera ? 'lf gr' : 'la gr') + VV.punto(P[0], P[1], fuera ? 'fF' : 'fA') + K.arc(O[0], O[1], 24, 0, v.g, 'lg gr');
+    const T = K.at(O[0], O[1], R, 180 - v.g);
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.l(P[0], P[1], T[0], T[1], 'lg d') + K.c(T[0], T[1], 6, 'fA'));
+    const rot = [['40°', 'está dentro:', 'vuelve 40°'], ['140° está fuera', 'vuelve su gemelo', '180° − 140° = 40°'], ['sen θ = 3/5', 'un triángulo', '3 · 4 · 5'], ['cos θ = 4/5', '', '']][Math.round(v.e)];
+    return h + rot.map((t, i) => K.t(330, 50 + i * 24, t, i ? 's' : 'ta', 'end')).join('');
+  };
   xpLec('trig-45', [
     ['Preguntar por el ángulo', xpMira('dibujo', 'Empecemos por la idea: el inverso pregunta **¿de qué ángulo es?**', { dib: R, v: { g: 30, p: 'sen = 1/2', q: '' }, alto: 225 }, [
       ['Altura un medio. ¿Qué ángulo la da?', {}, '$\\operatorname{sen}\\theta = \\tfrac12$'],
@@ -246,17 +281,28 @@
       ['Si el coseno es negativo, el arcocoseno cae a la izquierda.', { a: 0, b: 180, g: 120, p: 'arccos' }, '$\\arccos(-\\tfrac12) = 120^\\circ$'],
     ], 'arcsen y arctan: derecha. arccos: arriba.'),
     xpFila('Pon cada ángulo.', ['arccos (−1)', 'arctan 1', 'arccos (−√2/2)'], ['180°', '45°', '135°'], ['0°', '225°', '−45°'], 'Arccos va de 0° a 180°.', 'Cada uno en su ventana.')],
-    ['Deshacer con cuidado', xpMira('dibujo', 'Tercera idea: deshace **solo dentro de la ventana**.', { dib: (v, K) => P(K, v, ['arcsen(sen 40°) = 40°', 'arcsen(sen 140°) = 40°', 'cos(arcsen 3/5) = 4/5'], 44, 38), v: { n: 0 }, alto: 150 }, [
-      ['40° está en la ventana: vuelve igual.', { n: 1 }, '$40^\\circ$'],
-      ['140° no: vuelve el gemelo que sí está.', { n: 2 }, '$180^\\circ - 140^\\circ$'],
-      ['Una mezcla se dibuja: seno tres quintos.', {}, '$3, 4, 5$'],
-      ['El coseno de ese ángulo es cuatro quintos.', { n: 3 }, '$\\tfrac45$'],
+    ['Deshacer con cuidado', xpMira('dibujo', 'Tercera idea: deshace **solo dentro de la ventana**.', { dib: vVentana, v: { g: 40, e: 0 }, alto: 212 }, [
+      ['40° está en la ventana: vuelve igual.', { e: 0.01 }, '$40^\\circ$'],
+      ['140° no: vuelve el gemelo que sí está.', { g: 140, e: 1 }, '$180^\\circ - 140^\\circ$'],
+      ['Una mezcla se dibuja: seno tres quintos.', { g: 36.87, e: 2 }, '$3, 4, 5$'],
+      ['El coseno de ese ángulo es cuatro quintos.', { e: 3 }, '$\\tfrac45$'],
     ], 'Si el ángulo está fuera, cambia por su gemelo.'),
     xpFila('Pon cada resultado.', ['arccos(cos 300°)', 'tan(arccos 5/13)'], ['60°', '12/5'], ['300°', '−60°', '5/12'], '¿Qué ángulo entre 0° y 180° tiene ese coseno?', '$\\cos 300^\\circ = \\cos 60^\\circ$.')],
     ['Ahora sí, un problema', xpFila('Una rampa sube 5 m en 5 m de piso; otra sube $\\sqrt3$ m por cada metro. Pon los ángulos.', ['primera', 'segunda'], ['45°', '60°'], ['30°', '90°', '1°'], 'arctan 1 y arctan √3.', '$\\arctan 1$ y $\\arctan\\sqrt3$.')],
   ], 'La inversa responde con un ángulo de su ventana.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-4
+  // El triángulo de la rueda, estirado: base 1 (se divide entre coseno) o altura 1 (entre seno).
+  const vTresPit = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), g = 36, co = Math.cos(g * Math.PI / 180), se = Math.sin(g * Math.PI / 180), U = 120, O = [60, 176];
+    const k = v.k < 1 ? K.lerp(1, 1 / co, v.k) : K.lerp(1 / co, 1 / se, v.k - 1), B = [O[0] + U * co * k, O[1]], T = [B[0], O[1] - U * se * k];
+    const e = Math.round(v.e), rot = [['cos', 'sen', '1'], ['1', 'sen/cos', '1/cos'], ['1', 'tan', 'sec'], ['cot', '1', 'csc'], ['cos', 'sen', '1']][e];
+    let h = K.arc(O[0], O[1], U, 0, 90, 'ls') + K.l(40, O[1], 300, O[1], 'lm') + K.f(c(1 - Math.abs(v.k - 1) + 0), K.l(O[0] + U, 40, O[0] + U, O[1], 'ls d'));
+    h += K.p([O, B, T], 'fa') + K.l(O[0], O[1], B[0], B[1], 'lg gr') + K.l(B[0], B[1], T[0], T[1], 'lf gr') + K.l(O[0], O[1], T[0], T[1], 'la gr') + K.ang(O, B, T, 22, 'θ', 'fa');
+    h += K.t((O[0] + B[0]) / 2, O[1] + 18, rot[0], 'tg') + K.t(B[0] + 9, (B[1] + T[1]) / 2 + 5, rot[1], 'tf', 'start') + K.t((O[0] + T[0]) / 2 - 10, (O[1] + T[1]) / 2 - 8, rot[2], 'ta', 'end');
+    const eq = ['cos² + sen² = 1', 'todo ÷ cos²', 'tan² + 1 = sec²', '1 + cot² = csc²', 'x² + y² = 1'][e];
+    return h + K.t(170, 222, eq, 'b') + K.f(c((v.e - 3.4) * 2), K.t(318, 40, 'tres vistas', 's tm', 'end'));
+  };
   xpLec('trig-4', [
     ['Pitágoras en la rueda', xpMira('dibujo', 'Empecemos por la idea: seno y coseno son **catetos de hipotenusa 1**.', { dib: R, v: { g: 35, p: 'c²+s²=1', q: '' }, alto: 225 }, [
       ['El triángulo de la rueda tiene hipotenusa 1.', {}, '$x^2 + y^2 = 1$'],
@@ -265,11 +311,11 @@
       ['Conocido uno, sale el otro, salvo el signo.', {}, '$\\operatorname{sen}\\theta = \\pm\\sqrt{1 - \\cos^2\\theta}$'],
     ], '$\\operatorname{sen}^2\\theta + \\cos^2\\theta = 1$.'),
     xpFila('$\\operatorname{sen}\\theta = 0.8$, agudo. Pon $\\operatorname{sen}^2\\theta$, $\\cos^2\\theta$ y $\\cos\\theta$.', ['sen²', 'cos²', 'cos'], ['0.64', '0.36', '0.6'], ['0.2', '0.4', '1.6'], 'Juntos suman 1.', '$1 - 0.64 = 0.36$.')],
-    ['Dividir por coseno', xpMira('dibujo', 'Segunda idea: al dividir todo entre cos² nace **otra pitagórica**.', { dib: (v, K) => P(K, v, ['sen² + cos² = 1', 'sen²/cos² + 1 = 1/cos²', 'tan² + 1 = sec²', '1 + cot² = csc²'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Se divide cada término entre coseno al cuadrado.', { n: 2 }, '$\\tfrac{\\operatorname{sen}^2}{\\cos^2} + 1 = \\tfrac{1}{\\cos^2}$'],
-      ['Seno sobre coseno es tangente; uno sobre coseno, secante.', { n: 3 }, '$\\tan^2\\theta + 1 = \\sec^2\\theta$'],
-      ['Si se divide entre seno al cuadrado, sale la otra.', { n: 4 }, '$1 + \\cot^2\\theta = \\csc^2\\theta$'],
-      ['Las tres son la misma, vista de tres maneras.', {}, '$x^2 + y^2 = 1$'],
+    ['Dividir por coseno', xpMira('dibujo', 'Segunda idea: al dividir todo entre cos² nace **otra pitagórica**.', { dib: vTresPit, v: { e: 0, k: 0 }, alto: 232 }, [
+      ['Se divide cada término entre coseno al cuadrado.', { e: 1, k: 1 }, '$\\tfrac{\\operatorname{sen}^2}{\\cos^2} + 1 = \\tfrac{1}{\\cos^2}$'],
+      ['Seno sobre coseno es tangente; uno sobre coseno, secante.', { e: 2 }, '$\\tan^2\\theta + 1 = \\sec^2\\theta$'],
+      ['Si se divide entre seno al cuadrado, sale la otra.', { e: 3, k: 2 }, '$1 + \\cot^2\\theta = \\csc^2\\theta$'],
+      ['Las tres son la misma, vista de tres maneras.', { e: 4, k: 0 }, '$x^2 + y^2 = 1$'],
     ], '$1 + \\tan^2 = \\sec^2$ y $1 + \\cot^2 = \\csc^2$.'),
     xpFila('$\\tan\\theta = 2$. Pon $\\sec^2\\theta$ y $\\cos^2\\theta$.', ['sec²', 'cos²'], ['5', '1/5'], ['3', '1/3', '4'], '1 + tan²; y su recíproco.', '$1 + 4 = 5$.')],
     ['Ángulos negativos', xpMira('dibujo', 'Tercera idea: al girar al revés, **el coseno queda y el seno cambia**.', { dib: R, v: { g: 40, p: '', q: '' }, alto: 225 }, [
@@ -284,26 +330,56 @@
   ], 'Una sola idea, Pitágoras en radio 1, da las identidades.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-47b
+  // tan · cos dibujado como barra: siempre mide lo mismo que sen.
+  const vPasa = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), R = 64, O = [24, 176], P = K.at(O[0], O[1], R, v.g), se = Math.sin(v.g * Math.PI / 180), H = 90;
+    let h = K.arc(O[0], O[1], R, 0, 90, 'lm') + K.l(O[0], O[1], O[0] + 80, O[1], 'lm') + K.l(O[0], O[1], P[0], P[1], 'la gr') + K.l(P[0], O[1], P[0], P[1], 'lf gr') + K.ang(O, [O[0] + 40, O[1]], P, 18, 'θ', 'fa');
+    const altas = (x, rot, tono, f) => K.r(x - 18, O[1] - H * se * f, 36, H * se * f, tono, 5) + K.t(x, O[1] + 18, rot, 's');
+    h += altas(170, v.e > 1.5 ? 'sen θ' : 'tan·cos', 'fa', c(v.e)) + altas(250, 'sen θ', 'ff', c(v.e - 1));
+    h += K.f(c((v.e - 1.5) * 2), K.l(188, O[1] - H * se, 232, O[1] - H * se, 'lg d') + K.t(210, O[1] - H * se - 8, '=', 'B tg'));
+    h += K.t(170, 24, v.e < 2.5 ? '(sen θ / cos θ) · cos θ' : 'sen θ', 'b') + K.f(c(v.e - 1) * c((2.6 - v.e) * 2), K.l(150, 34, 200, 10, 'lf gr') + K.l(212, 34, 262, 10, 'lf gr'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 3)), K.t(170, 48, 'pide cos θ ≠ 0', 's tf'));
+    return h + K.f(c((v.e - 3.4) * 2), K.t(170, 50, 'identidad: igual para todo θ', 'b to'));
+  };
+  // 1/cos − cos y sen²/cos miden lo mismo: se trabaja un solo lado.
+  const vUnLado = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 170, co = 0.643, X = 40;
+    const barra = (y, a, b, tono, rot) => K.r(X + a * U, y, (b - a) * U, 22, tono, 4) + K.t(X, y - 6, rot, 's', 'start');
+    let h = barra(34, 0, 1 / co, 'fa', '1 / cos θ') + K.f(c(v.e), barra(86, 0, co, 'fg', 'se le quita cos θ') + `<rect class="xf fn d" x="${X}" y="34" width="${co * U}" height="22"/>` + barra(138, co, 1 / co, 'ff', '(1 − cos²θ) / cos θ'));
+    h += K.f(c(v.e - 1), [[56, 78], [108, 130], [160, 182]].map(([a, b]) => K.l(X + co * U, a, X + co * U, b, 'lm d') + K.l(X + U / co, a, X + U / co, b, 'lm d')).join('') + barra(184, co, 1 / co, 'fo', 'sen²θ / cos θ  =  sen θ · tan θ'));
+    return h + K.f(c((v.e - 2.5) * 2), K.ar(22, 40, 22, 200, 'lg gr') + K.t(170, 228, 'un solo lado, paso a paso', 'tg'));
+  };
+  // Por el conjugado: del cuadrado de lado 1 se quita sen² y queda cos².
+  const vConjT = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 120, s = 0.6, x0 = 40, y0 = 40, A = c((1.6 - v.e) * 2);
+    let a = K.t(170, 24, 'por (1 + sen θ) / (1 + sen θ)', 's');
+    a += K.r(x0, y0, U, U, 'fa', 3) + K.f(c(v.e), K.r(x0, y0 + U * (1 - s), U * s, U * s, 'ff', 3) + K.t(x0 + U * s / 2, y0 + U * (1 - s) + U * s / 2 + 5, 'sen²', 'tf') + K.ar(172, 100, 202, 100, 'lm') + K.r(214, 60, U * 0.8, U * 0.8, 'fg', 3) + K.t(262, 113, 'cos²', 'tg'));
+    a += K.t(x0 + U / 2, y0 + U + 18, 'lado 1', 's tm') + K.f(c(v.e), K.t(170, 202, '(1 − sen)(1 + sen) = cos²θ', 'b'));
+    const b = K.t(170, 46, '(1 + sen θ) · cos θ', 'b') + K.l(70, 62, 270, 62, 'gr') + K.t(170, 90, 'cos θ · cos θ', 'b') + K.l(180, 60, 212, 34, 'lf gr') + K.l(104, 104, 136, 76, 'lf gr') + K.t(170, 150, '(1 + sen θ) / cos θ', 'B ta');
+    const barra = (y, l, tono, rot) => K.r(40, y, l * 200, 26, tono, 5) + K.t(44, y - 6, rot, 's', 'start');
+    const n = barra(60, 0.866, 'fa', 'sen 60° = 0.87') + barra(124, 1, 'ff', '2 · sen 30° = 1') + K.l(40 + 0.866 * 200, 48, 40 + 0.866 * 200, 166, 'lm d') + K.t(170, 196, 'un ángulo que falle basta', 'b tf');
+    return K.f(A, a) + K.f(c(1 - 2 * Math.abs(v.e - 2)), b) + K.f(c((v.e - 2.4) * 2), n);
+  };
   xpLec('trig-47b', [
-    ['Todo en senos y cosenos', xpMira('dibujo', 'Empecemos por la idea: si no se ve el camino, **pasa todo a seno y coseno**.', { dib: (v, K) => P(K, v, ['tan θ · cos θ', '(sen θ / cos θ) · cos θ', 'sen θ'], 44, 38), v: { n: 1 }, alto: 150 }, [
-      ['La tangente es seno sobre coseno.', { n: 2 }, '$\\tfrac{\\operatorname{sen}\\theta}{\\cos\\theta}\\cos\\theta$'],
-      ['Ahora el coseno se cancela.', { n: 3 }, '$\\operatorname{sen}\\theta$'],
-      ['Vale para todo θ donde las dos existan.', {}, '$\\cos\\theta \\neq 0$'],
-      ['Eso es una identidad: una igualdad que siempre se cumple.', {}, '$\\tan\\theta\\cos\\theta = \\operatorname{sen}\\theta$'],
+    ['Todo en senos y cosenos', xpMira('dibujo', 'Empecemos por la idea: si no se ve el camino, **pasa todo a seno y coseno**.', { dib: vPasa, v: { g: 40, e: 0 }, alto: 204 }, [
+      ['La tangente es seno sobre coseno.', { e: 1 }, '$\\tfrac{\\operatorname{sen}\\theta}{\\cos\\theta}\\cos\\theta$'],
+      ['Ahora el coseno se cancela.', { e: 2 }, '$\\operatorname{sen}\\theta$'],
+      ['Vale para todo θ donde las dos existan.', { g: 72, e: 3 }, '$\\cos\\theta \\neq 0$'],
+      ['Eso es una identidad: una igualdad que siempre se cumple.', { g: 52, e: 4 }, '$\\tan\\theta\\cos\\theta = \\operatorname{sen}\\theta$'],
     ], 'Cambia tan, cot, sec y csc por senos y cosenos.'),
     xpFila('Simplifica cada una.', ['sec θ · cot θ', 'csc θ · tan θ'], ['csc θ', 'sec θ'], ['1', 'sen θ', 'cos θ'], 'Escribe seno y coseno y cancela.', '$\\tfrac{1}{\\cos}\\tfrac{\\cos}{\\operatorname{sen}}$ y $\\tfrac{1}{\\operatorname{sen}}\\tfrac{\\operatorname{sen}}{\\cos}$.')],
-    ['Trabajar un solo lado', xpMira('dibujo', 'Segunda idea: se **transforma el lado largo** hasta llegar al otro.', { dib: (v, K) => P(K, v, ['sec θ − cos θ', '1/cos θ − cos θ', '(1 − cos² θ)/cos θ', 'sen² θ/cos θ = sen θ · tan θ'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Queremos llegar a seno por tangente.', { n: 2 }, '$\\tfrac{1}{\\cos\\theta} - \\cos\\theta$'],
-      ['Se suma con denominador común.', { n: 3 }, '$\\tfrac{1 - \\cos^2\\theta}{\\cos\\theta}$'],
-      ['Arriba aparece Pitágoras: sen².', { n: 4 }, '$\\tfrac{\\operatorname{sen}^2\\theta}{\\cos\\theta}$'],
-      ['No se pasan cosas de un lado al otro: aún no se sabe si son iguales.', {}, '$\\text{un solo lado}$'],
+    ['Trabajar un solo lado', xpMira('dibujo', 'Segunda idea: se **transforma el lado largo** hasta llegar al otro.', { dib: vUnLado, v: { e: 0 }, alto: 240 }, [
+      ['Queremos llegar a seno por tangente.', { e: 0.01 }, '$\\tfrac{1}{\\cos\\theta} - \\cos\\theta$'],
+      ['Se suma con denominador común.', { e: 1 }, '$\\tfrac{1 - \\cos^2\\theta}{\\cos\\theta}$'],
+      ['Arriba aparece Pitágoras: sen².', { e: 2 }, '$\\tfrac{\\operatorname{sen}^2\\theta}{\\cos\\theta}$'],
+      ['No se pasan cosas de un lado al otro: aún no se sabe si son iguales.', { e: 3 }, '$\\text{un solo lado}$'],
     ], 'Transforma un lado; no pases términos.'),
     xpFila('$\\tfrac{1 - \\operatorname{sen}^2\\theta}{\\cos\\theta}$: pon lo que hay arriba y el resultado.', ['arriba', 'resultado'], ['cos²θ', 'cos θ'], ['sen²θ', '1', 'tan θ'], 'Pitágoras arriba.', '$\\tfrac{\\cos^2\\theta}{\\cos\\theta}$.')],
-    ['El conjugado', xpMira('dibujo', 'Tercera idea: con 1 − seno abajo, multiplica por **1 + seno**.', { dib: (v, K) => P(K, v, ['cos θ/(1 − sen θ)', '· (1 + sen θ)/(1 + sen θ)', 'cos θ(1 + sen θ)/cos² θ', '(1 + sen θ)/cos θ'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['Se multiplica por un uno escogido.', { n: 2 }, '$\\tfrac{1 + \\operatorname{sen}\\theta}{1 + \\operatorname{sen}\\theta}$'],
-      ['Abajo queda 1 − sen²: coseno al cuadrado.', { n: 3 }, '$1 - \\operatorname{sen}^2\\theta = \\cos^2\\theta$'],
-      ['Por último se cancela un coseno.', { n: 4 }, '$\\tfrac{1 + \\operatorname{sen}\\theta}{\\cos\\theta}$'],
-      ['Para negar una identidad basta un ángulo que falle.', {}, '$\\operatorname{sen}2\\theta \\neq 2\\operatorname{sen}\\theta$'],
+    ['El conjugado', xpMira('dibujo', 'Tercera idea: con 1 − seno abajo, multiplica por **1 + seno**.', { dib: vConjT, v: { e: 0 }, alto: 214 }, [
+      ['Se multiplica por un uno escogido.', { e: 0.01 }, '$\\tfrac{1 + \\operatorname{sen}\\theta}{1 + \\operatorname{sen}\\theta}$'],
+      ['Abajo queda 1 − sen²: coseno al cuadrado.', { e: 1 }, '$1 - \\operatorname{sen}^2\\theta = \\cos^2\\theta$'],
+      ['Por último se cancela un coseno.', { e: 2 }, '$\\tfrac{1 + \\operatorname{sen}\\theta}{\\cos\\theta}$'],
+      ['Para negar una identidad basta un ángulo que falle.', { e: 3 }, '$\\operatorname{sen}2\\theta \\neq 2\\operatorname{sen}\\theta$'],
     ], 'El conjugado hace aparecer Pitágoras; un contraejemplo niega.'),
     xpFila('$(\\sec\\theta - 1)(\\sec\\theta + 1)$: pon el producto y su valor si $\\tan\\theta = 3$.', ['es igual a', 'vale'], ['tan²θ', '9'], ['sec²θ', '3', '10'], 'sec² − 1.', '$\\tan^2\\theta = 9$.')],
     ['Ahora sí, un problema', xpFila('Simplifica $\\tfrac{\\operatorname{sen}\\theta}{\\csc\\theta} + \\tfrac{\\cos\\theta}{\\sec\\theta}$. Pon cada término y la suma.', ['primero', 'segundo', 'suma'], ['sen²θ', 'cos²θ', '1'], ['0', 'sen θ', '2'], 'Dividir entre csc es multiplicar por sen.', '$\\operatorname{sen}^2\\theta + \\cos^2\\theta$.')],
@@ -311,6 +387,27 @@
 
   // ---------------------------------------------------------------------------------------------------------- trig-48a
   const dosA = (v, K) => { const [ax, ay] = K.at(60, 170, 150, v.a), [bx, by] = K.at(60, 170, 150, v.a + v.b); return K.l(50, 170, 320, 170, 'lm') + K.sec(60, 170, 60, 0, v.a, 'fa') + K.sec(60, 170, 60, v.a, v.a + v.b, 'fg') + K.l(60, 170, ax, ay, 'la gr') + K.l(60, 170, bx, by, 'lf gr') + K.l(bx, by, bx, 170, 'lf d') + K.t(250, 40, v.p || '', 'ta'); };
+  // En el seno las parejas se cruzan; en el coseno van derechas. 75° es 45° y luego 30°.
+  const vMezcla = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), A = c((1.6 - v.e) * 2), q = c(v.e);
+    const X = [90, 250], nodos = VV.chip(X[0], 50, 'sen a', 'fa') + VV.chip(X[1], 50, 'cos a', 'fa') + VV.chip(X[0], 150, 'sen b', 'fg') + VV.chip(X[1], 150, 'cos b', 'fg');
+    let a = nodos + K.f(1 - q, K.l(X[0], 64, X[1], 136, 'la gr xv-fluye') + K.l(X[1], 64, X[0], 136, 'la gr xv-fluye') + K.t(170, 190, 'sen(a ± b): cruzados, mismo signo', 'ta')) +
+      K.f(q, K.l(X[0], 64, X[0], 136, 'lg gr xv-fluye') + K.l(X[1], 64, X[1], 136, 'lg gr xv-fluye') + K.t(170, 190, 'cos(a ± b): parejas, signo contrario', 'tg'));
+    const O = [90, 176], R = 130, P = K.at(O[0], O[1], R, 75), M = K.at(O[0], O[1], R, 45);
+    const b = K.arc(O[0], O[1], R, 0, 90, 'lm') + K.l(O[0], O[1], O[0] + R + 8, O[1], 'lm') + K.sec(O[0], O[1], 46, 0, 45, 'fa') + K.sec(O[0], O[1], 62, 45, 75, 'fg') + K.l(O[0], O[1], M[0], M[1], 'la d') + K.l(O[0], O[1], P[0], P[1], 'la gr') + VV.punto(P[0], P[1], 'fA') +
+      K.t(154, 164, '45°', 's ta') + K.t(134, 106, '30°', 's tg', 'start') + K.t(240, 60, '75°', 'B', 'start') + K.f(c((v.e - 2.4) * 2), K.l(P[0], P[1], P[0], O[1], 'lf gr') + K.t(232, 110, 'sen 75° =', 'tf', 'start') + K.t(232, 134, '(√6 + √2)/4', 'tf', 'start'));
+    return K.f(A, a) + K.f(c((v.e - 1.4) * 2), b);
+  };
+  // 60° más 45°: la recta de 105° corta la tangente muy abajo.
+  const vTanSuma = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), A = c((1.6 - v.e) * 2);
+    const a = K.t(170, 40, 'sen(a + b)  /  cos(a + b)', 'b') + K.ar(170, 54, 170, 78, 'lm') + K.t(170, 100, 'todo ÷ (cos a · cos b)', 's tm') + K.f(c(v.e), K.t(170, 140, 'tan a + tan b', 'B ta') + K.l(70, 154, 270, 154, 'gr') + K.t(170, 184, '1 − tan a · tan b', 'B tg'));
+    const O = [150, 62], R = 40, g = v.g, P = K.at(O[0], O[1], R, g), t = c((v.e - 2.4) * 2);
+    let b = K.arc(O[0], O[1], R, 0, 360, 'lm') + K.l(80, O[1], 250, O[1], 'lm') + K.l(O[0], 14, O[0], 112, 'lm') + K.l(O[0], O[1], P[0], P[1], 'la gr') + VV.punto(P[0], P[1], 'fA', 4.5) + K.arc(O[0], O[1], 18, 0, g, 'lg gr') + K.t(20, 40, `${Math.round(g)}°`, 'B', 'start');
+    const Y = O[1] + R * 3.73;
+    b += K.f(t, K.l(O[0] + R, 14, O[0] + R, 224, 'lm d') + K.l(O[0], O[1], O[0] + R, Y, 'lf gr') + K.c(O[0] + R, Y, 6, 'fF') + K.t(O[0] + R + 12, Y + 4, '−2 − √3 ≈ −3.73', 'tf', 'start') + K.t(O[0] + R + 8, 34, 'tangente', 's tm', 'start'));
+    return K.f(A, a) + K.f(c((v.e - 1.4) * 2), b);
+  };
   xpLec('trig-48a', [
     ['No se reparte', xpMira('dibujo', 'Empecemos por la idea: el seno de una suma **no** es la suma de senos.', { dib: dosA, v: { a: 30, b: 0, p: '' }, alto: 190 }, [
       ['Un ángulo de 30° y otro de 30° encima.', { b: 30 }, '$30^\\circ + 30^\\circ$'],
@@ -319,37 +416,56 @@
       ['El segundo ángulo ya no parte de la horizontal: sube menos.', { p: '' }, '$\\operatorname{sen}(a+b) \\neq \\operatorname{sen}a + \\operatorname{sen}b$'],
     ], 'El seno no se distribuye.'),
     xpFila('Pon los dos valores.', ['cos(60° + 30°)', 'cos 60° + cos 30°'], ['0', '1/2 + √3/2'], ['1', '√3'], 'El primero es cos 90°.', 'No son iguales.')],
-    ['Las fórmulas', xpMira('dibujo', 'Segunda idea: en el seno se **mezclan**; en el coseno, no.', { dib: (v, K) => P(K, v, ['sen(a + b) = sen a cos b + cos a sen b', 'cos(a + b) = cos a cos b − sen a sen b', 'sen 75° = sen(45° + 30°)', '√2/2 · √3/2 + √2/2 · 1/2'], 34, 34, 's'), v: { n: 0 }, alto: 160 }, [
-      ['Seno: cruzados y con el mismo signo.', { n: 1 }, '$\\operatorname{sen}(a \\pm b)$'],
-      ['Coseno: iguales y con el signo contrario.', { n: 2 }, '$\\cos(a \\pm b)$'],
-      ['75° se arma con 45° y 30°.', { n: 3 }, '$75^\\circ = 45^\\circ + 30^\\circ$'],
-      ['Se reemplazan los valores notables.', { n: 4 }, '$\\tfrac{\\sqrt6 + \\sqrt2}{4}$'],
+    ['Las fórmulas', xpMira('dibujo', 'Segunda idea: en el seno se **mezclan**; en el coseno, no.', { dib: vMezcla, v: { e: 0 }, alto: 208 }, [
+      ['Seno: cruzados y con el mismo signo.', { e: 0.01 }, '$\\operatorname{sen}(a \\pm b)$'],
+      ['Coseno: iguales y con el signo contrario.', { e: 1 }, '$\\cos(a \\pm b)$'],
+      ['75° se arma con 45° y 30°.', { e: 2 }, '$75^\\circ = 45^\\circ + 30^\\circ$'],
+      ['Se reemplazan los valores notables.', { e: 3 }, '$\\tfrac{\\sqrt6 + \\sqrt2}{4}$'],
     ], 'Seno cruza y conserva signo; coseno no cruza y lo cambia.'),
     xpFila('$\\cos 75^\\circ = \\cos(45^\\circ + 30^\\circ)$: pon los dos productos y el resultado.', ['cos · cos', 'sen · sen', 'resultado'], ['√6/4', '√2/4', '(√6−√2)/4'], ['(√6+√2)/4', '1/2'], 'El coseno resta.', '$\\tfrac{\\sqrt6 - \\sqrt2}{4}$.')],
-    ['La tangente de una suma', xpMira('dibujo', 'Tercera idea: la tangente sale de **dividir** las dos.', { dib: (v, K) => P(K, v, ['tan(a + b) = sen(a+b)/cos(a+b)', '(tan a + tan b)/(1 − tan a tan b)', 'tan 105° = tan(60° + 45°)', '(√3 + 1)/(1 − √3) = −2 − √3'], 34, 34, 's'), v: { n: 1 }, alto: 160 }, [
-      ['Se divide todo entre coseno por coseno.', { n: 2 }, '$\\tfrac{\\tan a + \\tan b}{1 - \\tan a\\tan b}$'],
-      ['Arriba la suma; abajo, uno menos el producto.', {}, '$\\tan(a + b)$'],
-      ['Probemos con 60° y 45°.', { n: 3 }, '$105^\\circ$'],
-      ['Da negativo: 105° está en el segundo cuadrante.', { n: 4 }, '$-2 - \\sqrt3$'],
+    ['La tangente de una suma', xpMira('dibujo', 'Tercera idea: la tangente sale de **dividir** las dos.', { dib: vTanSuma, v: { e: 0, g: 60 }, alto: 232 }, [
+      ['Se divide todo entre coseno por coseno.', { e: 0.01 }, '$\\tfrac{\\tan a + \\tan b}{1 - \\tan a\\tan b}$'],
+      ['Arriba la suma; abajo, uno menos el producto.', { e: 1 }, '$\\tan(a + b)$'],
+      ['Probemos con 60° y 45°.', { e: 2, g: 105 }, '$105^\\circ$'],
+      ['Da negativo: 105° está en el segundo cuadrante.', { e: 3 }, '$-2 - \\sqrt3$'],
     ], '$\\tan(a \\pm b) = \\tfrac{\\tan a \\pm \\tan b}{1 \\mp \\tan a\\tan b}$.'),
     xpFila('$\\tan a = 2$, $\\tan b = 3$. Pon arriba, abajo y $\\tan(a+b)$.', ['arriba', 'abajo', 'resultado'], ['5', '−5', '−1'], ['6', '7', '1'], 'Uno menos seis.', '$\\tfrac{5}{-5}$.')],
     ['Ahora sí, un problema', xpFila('$\\operatorname{sen}a = \\tfrac35$ y $\\operatorname{sen}b = \\tfrac{5}{13}$, agudos. Pon $\\cos a$, $\\cos b$ y $\\operatorname{sen}(a+b)$.', ['cos a', 'cos b', 'sen(a+b)'], ['4/5', '12/13', '56/65'], ['16/65', '33/65', '3/4'], '$\\tfrac35\\cdot\\tfrac{12}{13} + \\tfrac45\\cdot\\tfrac{5}{13}$.', '$\\tfrac{36 + 20}{65}$.')],
   ], 'Con dos ángulos conocidos se arman otros.');
 
   // ---------------------------------------------------------------------------------------------------------- trig-48b
+  // El ángulo doble visto como figuras: dos triángulos, dos cuadrados y la prueba de que no es el doble.
+  const vDoble = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x));
+    const O = [90, 108], R = 150, a = 28, P = K.at(O[0], O[1], R, a), Q = K.at(O[0], O[1], R, -a), H = [P[0], O[1]];
+    let h = K.f(c((1.6 - v.e) * 2), K.p([O, H, P], 'fa') + K.p([O, H, Q], 'fg') + K.l(O[0], O[1], P[0], P[1], 'la gr') + K.l(O[0], O[1], Q[0], Q[1], 'la gr') + K.ang(O, H, P, 30, 'a', 'fa') + K.ang(O, H, Q, 38, 'a', 'fg') + K.t(P[0] + 8, 76, 'sen a', 's tf', 'start') + K.t(188, 103, 'cos a', 's tg') + K.t(170, 204, 'sen 2a = 2 · sen a · cos a', 'b'));
+    h += K.f(c((v.e - 1.4) * 2) * c((2.6 - v.e) * 2), K.r(40, 40, 130, 130, 'fa', 3) + K.r(222, 100, 70, 70, 'ff', 3) + K.t(105, 110, 'cos²a', 'ta') + K.t(257, 140, 'sen²a', 'tf') + K.t(196, 112, '−', 'B') + K.t(170, 204, 'cos 2a = cos²a − sen²a', 'b'));
+    h += K.f(c((v.e - 2.4) * 2) * c((3.6 - v.e) * 2), K.r(40, 60, 195, 60, 'fa', 3) + K.r(235, 60, 65, 60, 'ff', 3) + K.t(137, 95, 'cos²a', 'ta') + K.t(267, 95, 'sen²a', 'tf') + K.cota(40, 130, 300, 130, 'juntos son 1', '') + K.t(170, 180, '1 − 2·sen²a', 'b') + K.t(170, 204, '2·cos²a − 1', 'b'));
+    const barra = (y, l, tono, rot) => K.r(40, y, l * 200, 26, tono, 5) + K.t(44, y - 6, rot, 's', 'start');
+    return h + K.f(c((v.e - 3.4) * 2), barra(50, 0.866, 'fa', 'sen 60° = 0.87') + barra(114, 1, 'ff', '2 · sen 30° = 1') + K.l(213, 38, 213, 156, 'lm d') + K.t(170, 190, 'doblar el ángulo no dobla el seno', 'tf'));
+  };
+  // De cos 2a salen las mitades: la distancia a 1 y a −1, partida por la mitad.
+  const vMitad = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = t => 170 + 130 * t, y = 84;
+    let h = K.l(X(-1) - 10, y, X(1) + 10, y, 'lm') + [-1, 0, 1].map(t => K.l(X(t), y - 6, X(t), y + 6) + K.t(X(t), y + 24, K.sig(t), 's tm')).join('') + VV.punto(X(v.c), y, 'fA') + K.t(X(v.c), 24, 'cos 2a', 's ta') + K.l(X(v.c), 32, X(v.c), y - 10, 'la d');
+    h += K.f(c(1 - v.e * 0), K.cota(X(v.c), 52, X(1), 52, '', 'tf')) + K.r(X(v.c), y - 8, (1 - v.c) * 65, 16, 'ff', 3) + K.t(X(v.c) - 8, 50, 'mitad: sen²a', 's tf', 'end');
+    h += K.f(c(v.e), K.r(X(-1), y - 8, (1 + v.c) * 65, 16, 'fg', 3) + K.cota(X(-1), 130, X(v.c), 130, 'mitad: cos²a', 'tg'));
+    h += K.f(c(v.e - 1), K.t(170, 168, 'a = 15°:  cos 30° = √3/2', 'b'));
+    return h + K.f(c(v.e - 2), K.t(170, 194, 'sen 15° = +√(2 − √3) / 2', 'tf') + K.t(170, 216, '15° está en el I cuadrante', 's tm'));
+  };
   xpLec('trig-48b', [
-    ['El doble', xpMira('dibujo', 'Empecemos por la idea: el doble es **la suma consigo mismo**.', { dib: (v, K) => P(K, v, ['sen 2a = sen(a + a)', '= 2 sen a cos a', 'cos 2a = cos² a − sen² a', '= 1 − 2 sen² a = 2 cos² a − 1'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['Se usa la suma con b igual a a.', { n: 2 }, '$\\operatorname{sen}2a = 2\\operatorname{sen}a\\cos a$'],
-      ['El coseno da una resta de cuadrados.', { n: 3 }, '$\\cos 2a = \\cos^2 a - \\operatorname{sen}^2 a$'],
-      ['Con Pitágoras tiene otras dos caras.', { n: 4 }, '$1 - 2\\operatorname{sen}^2 a = 2\\cos^2 a - 1$'],
-      ['Doblar el ángulo no dobla el seno.', {}, '$\\operatorname{sen}60^\\circ \\neq 2\\operatorname{sen}30^\\circ$'],
+    ['El doble', xpMira('dibujo', 'Empecemos por la idea: el doble es **la suma consigo mismo**.', { dib: vDoble, v: { e: 0 }, alto: 214 }, [
+      ['Se usa la suma con b igual a a.', { e: 1 }, '$\\operatorname{sen}2a = 2\\operatorname{sen}a\\cos a$'],
+      ['El coseno da una resta de cuadrados.', { e: 2 }, '$\\cos 2a = \\cos^2 a - \\operatorname{sen}^2 a$'],
+      ['Con Pitágoras tiene otras dos caras.', { e: 3 }, '$1 - 2\\operatorname{sen}^2 a = 2\\cos^2 a - 1$'],
+      ['Doblar el ángulo no dobla el seno.', { e: 4 }, '$\\operatorname{sen}60^\\circ \\neq 2\\operatorname{sen}30^\\circ$'],
     ], '$\\operatorname{sen}2a = 2\\operatorname{sen}a\\cos a$; $\\cos 2a = \\cos^2a - \\operatorname{sen}^2a$.'),
     xpFila('$\\operatorname{sen}a = \\tfrac35$, agudo. Pon $\\cos a$, $\\operatorname{sen}2a$ y $\\cos 2a$.', ['cos a', 'sen 2a', 'cos 2a'], ['4/5', '24/25', '7/25'], ['6/5', '12/25', '8/5'], '$2\\cdot\\tfrac35\\cdot\\tfrac45$ y $\\tfrac{16}{25} - \\tfrac{9}{25}$.', '24/25 y 7/25.')],
-    ['La mitad', xpMira('dibujo', 'Segunda idea: de cos 2a se **despeja** la mitad.', { dib: (v, K) => P(K, v, ['cos 2a = 1 − 2 sen² a', 'sen² a = (1 − cos 2a)/2', 'sen² 15° = (1 − cos 30°)/2', '= (2 − √3)/4'], 34, 34, ''), v: { n: 1 }, alto: 160 }, [
-      ['Se despeja el seno al cuadrado.', { n: 2 }, '$\\operatorname{sen}^2 a = \\tfrac{1 - \\cos 2a}{2}$'],
-      ['El coseno al cuadrado lleva más.', {}, '$\\cos^2 a = \\tfrac{1 + \\cos 2a}{2}$'],
-      ['Con a = 15° se usa el coseno de 30°.', { n: 3 }, '$\\cos 30^\\circ = \\tfrac{\\sqrt3}{2}$'],
-      ['El signo de la raíz lo da el cuadrante de la mitad.', { n: 4 }, '$\\operatorname{sen}15^\\circ = \\tfrac{\\sqrt{2 - \\sqrt3}}{2}$'],
+    ['La mitad', xpMira('dibujo', 'Segunda idea: de cos 2a se **despeja** la mitad.', { dib: vMitad, v: { e: 0, c: -0.2 }, alto: 224 }, [
+      ['Se despeja el seno al cuadrado.', { e: 0.01, c: 0.3 }, '$\\operatorname{sen}^2 a = \\tfrac{1 - \\cos 2a}{2}$'],
+      ['El coseno al cuadrado lleva más.', { e: 1 }, '$\\cos^2 a = \\tfrac{1 + \\cos 2a}{2}$'],
+      ['Con a = 15° se usa el coseno de 30°.', { e: 2, c: 0.866 }, '$\\cos 30^\\circ = \\tfrac{\\sqrt3}{2}$'],
+      ['El signo de la raíz lo da el cuadrante de la mitad.', { e: 3 }, '$\\operatorname{sen}15^\\circ = \\tfrac{\\sqrt{2 - \\sqrt3}}{2}$'],
     ], '$\\operatorname{sen}^2a = \\tfrac{1 - \\cos2a}{2}$, $\\cos^2a = \\tfrac{1 + \\cos2a}{2}$.'),
     xpFila('$\\cos 2a = \\tfrac{7}{25}$, a agudo. Pon $\\operatorname{sen}^2a$ y $\\operatorname{sen}a$.', ['sen² a', 'sen a'], ['9/25', '3/5'], ['16/25', '4/5', '18/25'], 'Uno menos 7/25, la mitad.', '$\\tfrac{18/25}{2}$.')],
     ['Verlo en la rueda', xpMira('dibujo', 'Tercera idea: doblar el ángulo **salta** en la rueda.', { dib: (v, K) => XM.rueda(K, 130, 110, 84, v.g) + (([x, y]) => K.l(130, 110, x, y, 'lf gr') + K.c(x, y, 6, 'fF'))(K.at(130, 110, 84, 2 * v.g)), v: { g: 20 }, alto: 225 }, [
@@ -364,6 +480,25 @@
 
   // ---------------------------------------------------------------------------------------------------------- trig-49
   const red = (v, K) => { const p = XM.plano(K, 0, 12.57, -1.6, 1.6, { H: 180, g: 1.5708, gy: 1 }); return p.s + XM.curva(K, p, Math.sin) + K.l(18, p.Y(v.h), 322, p.Y(v.h), 'lf gr') + (Math.abs(v.h) <= 1 ? [Math.asin(v.h), Math.PI - Math.asin(v.h)].flatMap(x => [x, x + 2 * Math.PI, x + 4 * Math.PI]).filter(x => x >= -0.001 && x <= 12.57).map(x => K.c(p.X(x), p.Y(v.h), 5, 'fF')).join('') : ''); };
+  // cos x = −1/2: la recta vertical corta la rueda dos veces; sumar vueltas repite.
+  const vSolve = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), O = [150, 108], R = 84, P = K.at(O[0], O[1], R, 120), Q = K.at(O[0], O[1], R, 240);
+    let h = K.arc(O[0], O[1], R, 0, 360, 'lm') + K.l(48, O[1], 252, O[1], 'lm') + K.l(O[0], 14, O[0], 202, 'lm') + K.l(P[0], 18, P[0], 198, 'lg gr d') + K.t(P[0] - 6, 20, 'cos = −½', 's tg', 'end');
+    h += K.f(c(v.e), K.l(O[0], O[1], P[0], P[1], 'la gr') + K.l(O[0], O[1], Q[0], Q[1], 'la gr') + K.ang(O, [O[0] - 40, O[1]], P, 26, '', 'fg') + K.ang(O, [O[0] - 40, O[1]], Q, 26, '', 'fg') + K.t(86, 100, '60°', 's tg', 'end') + VV.punto(P[0], P[1], 'fA') + VV.punto(Q[0], Q[1], 'fA'));
+    h += K.f(c(v.e - 1), K.t(P[0] - 8, P[1] + 4, '120°', 'ta', 'end') + K.t(Q[0] - 8, Q[1] + 10, '240°', 'ta', 'end'));
+    h += K.f(c(v.e - 2), `<g class="xv-orbita" style="transform-origin:${O[0]}px ${O[1]}px;--t:4s">${VV.punto(O[0], O[1] - R - 0, 'fG', 5)}</g>` + K.t(330, 90, '+ 360°·k', 'tg', 'end') + K.t(330, 114, 'cada vuelta', 's tm', 'end'));
+    return h;
+  };
+  // Factorizar y mirar la onda: cuatro cruces en una vuelta.
+  const vFactor = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), X = g => 24 + g * 0.82, Y = s => 108 - s * 66, onda = [];
+    for (let g = 0; g <= 360; g += 6) onda.push([X(g), Y(Math.sin(g * Math.PI / 180))]);
+    let h = K.l(16, Y(0), 328, Y(0), v.e > 1.5 ? 'lg gr' : 'lm') + K.pl(onda, 'la gr') + [0, 180, 360].map(g => K.t(X(g), 190, `${g}°`, 's tm')).join('');
+    h += K.f(c(1 - v.e), [0, 180].map(g => K.c(X(g), Y(0), 7, 'fF') + K.l(X(g) - 10, Y(0) - 10, X(g) + 10, Y(0) + 10, 'lf gr')).join('') + K.t(170, 28, 'dividir entre sen x las borra', 'tf'));
+    h += K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(170, 28, 'sen x · (2 sen x − 1) = 0', 'b'));
+    h += K.f(c((v.e - 1.4) * 2), K.l(16, Y(0.5), 328, Y(0.5), 'lg gr d') + K.t(330, Y(0.5) - 8, '½', 'tg', 'end') + K.t(170, 28, 'sen x = 0  o  sen x = ½', 'b'));
+    return h + K.f(c((v.e - 2.4) * 2), [[0, 0], [30, 0.5], [150, 0.5], [180, 0]].map(([g, s]) => VV.punto(X(g), Y(s), 'fA') ).join('') + K.t(X(30) - 6, Y(0.5) - 10, '30°', 's ta', 'end') + K.t(X(150) + 6, Y(0.5) - 10, '150°', 's ta', 'start') + K.t(170, 218, '0°, 30°, 150° y 180°', 'b ta'));
+  };
   xpLec('trig-49', [
     ['Infinitas soluciones', xpMira('dibujo', 'Empecemos por la idea: una recta corta la ola **muchas veces**.', { dib: red, v: { h: 0.5 }, alto: 190 }, [
       ['Seno igual a un medio: cada cruce es una solución.', {}, '$\\operatorname{sen}x = \\tfrac12$'],
@@ -373,18 +508,18 @@
       ['Con más de 1, ninguna.', { h: 1.4 }, '$\\operatorname{sen}x = 1.4 \\ \\text{no}$'],
     ], 'Halla las de un ciclo y suma vueltas.'),
     xpMueve('Sube la recta hasta que haya **una sola** solución por ciclo, arriba.', 250, { h: 0 }, [xpRegla('h', -1, 1.5, 'altura', 0.5)], { h: 1 }, red, 'La recta apenas toca la cresta.', { lee: v => `$\\operatorname{sen}x = ${v.h}$` })],
-    ['Despejar primero', xpMira('dibujo', 'Segunda idea: se **despeja la función** y luego se busca el ángulo.', { dib: (v, K) => P(K, v, ['2 cos x + 1 = 0', 'cos x = −1/2', 'x = 120° o 240°'], 44, 38), v: { n: 1 }, alto: 150 }, [
-      ['Como si cos x fuera una letra.', { n: 2 }, '$\\cos x = -\\tfrac12$'],
-      ['Referencia 60°; el coseno es negativo en II y III.', { n: 3 }, '$120^\\circ, 240^\\circ$'],
-      ['Entre 0 y 360 esas son las dos.', {}, '$0 \\le x < 360^\\circ$'],
-      ['En general se suman vueltas completas.', {}, '$+\\ 360^\\circ k$'],
+    ['Despejar primero', xpMira('dibujo', 'Segunda idea: se **despeja la función** y luego se busca el ángulo.', { dib: vSolve, v: { e: 0 }, alto: 212 }, [
+      ['Como si cos x fuera una letra.', { e: 0.01 }, '$\\cos x = -\\tfrac12$'],
+      ['Referencia 60°; el coseno es negativo en II y III.', { e: 1 }, '$120^\\circ, 240^\\circ$'],
+      ['Entre 0 y 360 esas son las dos.', { e: 2 }, '$0 \\le x < 360^\\circ$'],
+      ['En general se suman vueltas completas.', { e: 3 }, '$+\\ 360^\\circ k$'],
     ], 'Despeja, referencia, cuadrantes, vueltas.'),
     xpFila('$2\\operatorname{sen}x - \\sqrt3 = 0$ entre 0° y 360°. Ponlas en orden.', ['menor', 'mayor'], ['60°', '120°'], ['30°', '240°', '150°'], 'sen x = √3/2: primero y segundo.', '60° y 120°.')],
-    ['Factorizar', xpMira('dibujo', 'Tercera idea: si hay cuadrados, se **factoriza** como cuadrática.', { dib: (v, K) => P(K, v, ['2 sen² x − sen x = 0', 'sen x (2 sen x − 1) = 0', 'sen x = 0  o  sen x = 1/2', '0°, 180°, 30°, 150°'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['No se divide entre seno: se perderían soluciones.', {}, '$\\operatorname{sen}x \\neq 0 \\ ?$'],
-      ['Mejor se saca factor común.', { n: 2 }, '$\\operatorname{sen}x(2\\operatorname{sen}x - 1)$'],
-      ['Cada factor da sus ángulos.', { n: 3 }, '$\\operatorname{sen}x = 0, \\tfrac12$'],
-      ['Son cuatro en una vuelta.', { n: 4 }, '$0^\\circ, 30^\\circ, 150^\\circ, 180^\\circ$'],
+    ['Factorizar', xpMira('dibujo', 'Tercera idea: si hay cuadrados, se **factoriza** como cuadrática.', { dib: vFactor, v: { e: 0 }, alto: 230 }, [
+      ['No se divide entre seno: se perderían soluciones.', { e: 0.01 }, '$\\operatorname{sen}x \\neq 0 \\ ?$'],
+      ['Mejor se saca factor común.', { e: 1 }, '$\\operatorname{sen}x(2\\operatorname{sen}x - 1)$'],
+      ['Cada factor da sus ángulos.', { e: 2 }, '$\\operatorname{sen}x = 0, \\tfrac12$'],
+      ['Son cuatro en una vuelta.', { e: 3 }, '$0^\\circ, 30^\\circ, 150^\\circ, 180^\\circ$'],
     ], 'Factoriza; si hay dos funciones, déjalas en una.'),
     xpFila('$\\cos^2x = 1$ entre 0° y 360° (sin 360°). Pon cuántas hay y la mayor.', ['cuántas', 'mayor'], ['2', '180°'], ['1', '4', '270°'], 'cos x = 1 o cos x = −1.', '0° y 180°.')],
     ['Ahora sí, un problema', xpFila('Una noria está a $h = 10 + 8\\operatorname{sen}x$. ¿A qué dos ángulos está a 14 m?', ['menor', 'mayor'], ['30°', '150°'], ['60°', '120°', '210°'], '8 sen x = 4.', '$\\operatorname{sen}x = \\tfrac12$.')],
@@ -421,6 +556,14 @@
 
   // ---------------------------------------------------------------------------------------------------------- trig-46b
   const bis = (v, K) => { const [x, y] = K.at(130, 160, 110, v.g); return K.l(130, 160, 280, 160, 'lg gr') + K.l(130, 160, x, y, 'la gr') + K.l(x, y, 280, 160, 'lf gr') + K.ang([130, 160], [280, 160], [x, y], 26, `${Math.round(v.g)}°`, 'fa') + K.t(240, 60, v.p || '', 'ta'); };
+  // Con tres lados: el ángulo C se abre cuando su lado opuesto crece.
+  const vCosC = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), U = 26, co = (61 - v.l * v.l) / 60, g = Math.acos(co) * 180 / Math.PI, C = [130, 168], B = [C[0] + 6 * U, C[1]], A = K.at(C[0], C[1], 5 * U, g);
+    let h = K.p([C, B, A], 'fc') + K.l(C[0], C[1], B[0], B[1], 'gr') + K.l(C[0], C[1], A[0], A[1], 'gr') + K.l(A[0], A[1], B[0], B[1], 'lg gr') + K.ang(C, B, A, 26, '', v.l > 7.9 ? 'ff' : 'fa') + K.t(C[0] - 10, C[1] + 18, 'C', 'ta');
+    h += K.t((C[0] + B[0]) / 2, C[1] + 20, '6') + K.t((C[0] + A[0]) / 2 - 10, (C[1] + A[1]) / 2, '5', '', 'end') + K.t((A[0] + B[0]) / 2 + 10, (A[1] + B[1]) / 2 - 4, K.sig(v.l), 'tg', 'start');
+    const e = Math.round(v.e), rot = ['el lado opuesto a C va solo', 'cos C = 12/60 = 0.2', `positivo: C ≈ ${Math.round(g)}°, agudo`, `negativo: C ≈ ${Math.round(g)}°, obtuso`][e];
+    return h + K.t(170, 22, rot, e > 2 ? 'b tf' : 'b') + K.f(c(1 - 2 * Math.abs(v.e - 1)), K.t(332, 46, '(25 + 36 − 49) / 60', 's tm', 'end'));
+  };
   xpLec('trig-46b', [
     ['Pitágoras con corrección', xpMira('dibujo', 'Empecemos por la idea: la ley de cosenos es **Pitágoras corregido**.', { dib: bis, v: { g: 90, p: '' }, alto: 185 }, [
       ['Con 90° vale Pitágoras.', {}, '$c^2 = a^2 + b^2$'],
@@ -429,11 +572,11 @@
       ['La corrección es 2ab por el coseno, que cambia de signo en 90°.', {}, '$c^2 = a^2 + b^2 - 2ab\\cos C$'],
     ], '$c^2 = a^2 + b^2 - 2ab\\cos C$.'),
     xpFila('Lados 3 y 8 con 60° entre ellos. Pon $2ab\\cos C$, $c^2$ y c.', ['corrección', 'c²', 'c'], ['24', '49', '7'], ['48', '97', '73'], '2 · 3 · 8 · ½; 9 + 64 − 24.', '$c = 7$.')],
-    ['Hallar un ángulo', xpMira('dibujo', 'Segunda idea: con tres lados se **despeja el coseno**.', { dib: (v, K) => P(K, v, ['lados 5, 6 y 7', '49 = 25 + 36 − 60 cos C', 'cos C = 12/60 = 1/5'], 44, 38), v: { n: 1 }, alto: 150 }, [
-      ['El lado solo a la izquierda es el opuesto al ángulo buscado.', { n: 2 }, '$7^2 = 5^2 + 6^2 - 2 \\cdot 5 \\cdot 6\\cos C$'],
-      ['De ahí se despeja el coseno.', { n: 3 }, '$\\cos C = \\tfrac{12}{60}$'],
-      ['Positivo: el ángulo es agudo.', {}, '$C < 90^\\circ$'],
-      ['Si sale negativo, es obtuso.', {}, '$C > 90^\\circ$'],
+    ['Hallar un ángulo', xpMira('dibujo', 'Segunda idea: con tres lados se **despeja el coseno**.', { dib: vCosC, v: { e: 0, l: 7 }, alto: 192 }, [
+      ['El lado solo a la izquierda es el opuesto al ángulo buscado.', { e: 0.01 }, '$7^2 = 5^2 + 6^2 - 2 \\cdot 5 \\cdot 6\\cos C$'],
+      ['De ahí se despeja el coseno.', { e: 1 }, '$\\cos C = \\tfrac{12}{60}$'],
+      ['Positivo: el ángulo es agudo.', { e: 2 }, '$C < 90^\\circ$'],
+      ['Si sale negativo, es obtuso.', { e: 3, l: 9.5 }, '$C > 90^\\circ$'],
     ], '$\\cos C = \\tfrac{a^2 + b^2 - c^2}{2ab}$.'),
     xpFila('Lados 5, 16 y 19. Para el ángulo opuesto a 19: pon arriba, abajo y el coseno.', ['a²+b²−c²', '2ab', 'cos C'], ['−80', '160', '−1/2'], ['80', '1/2', '642'], '25 + 256 − 361.', 'Ángulo de $120^\\circ$.')],
     ['El área', xpMira('dibujo', 'Tercera idea: el área es **medio lado por lado por seno**.', { dib: bis, v: { g: 30, p: '' }, alto: 185 }, [
@@ -476,6 +619,18 @@
 
   // ---------------------------------------------------------------------------------------------------------- trig-152
   const mul = (v, K) => { const p = XM.plano(K, -7.8, 7.8, -5, 5, { H: 210 }), q = (r, g) => [p.X(r * Math.cos(rad(g))), p.Y(r * Math.sin(rad(g)))]; return p.s + K.ar(p.X(0), p.Y(0), ...q(v.r, v.g), 'la gr') + K.ar(p.X(0), p.Y(0), ...q(v.s, v.h), 'lf gr') + K.t(14, 24, v.p || '', 'b ta', 'start'); };
+  // Las potencias de 1 + i: cada paso gira 45° y estira √2.
+  const vEspiral = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), O = [150, 110], U = 5.4, P = k => { const r = Math.SQRT2 ** k * U, a = k * Math.PI / 4; return [O[0] + r * Math.cos(a), O[1] - r * Math.sin(a)]; };
+    let h = K.l(40, O[1], 290, O[1], 'lm') + K.l(O[0], 16, O[0], 204, 'lm'), pts = [];
+    for (let t = 0; t <= v.n + 1e-9; t += 0.1) pts.push(P(t));
+    h += K.pl(pts, 'la gr');
+    for (let k = 0; k <= Math.floor(v.n + 1e-9); k++) h += K.c(...P(k), k === 8 ? 7 : 4, k === 8 ? 'fG' : 'fA');
+    const u = P(v.n);
+    h += K.l(O[0], O[1], u[0], u[1], 'lg d') + VV.punto(u[0], u[1], v.n > 7.9 ? 'fG' : 'fA', 5);
+    const e = Math.round(v.e), rot = [['(1 + i)⁸', ''], ['√2 · cis 45°', 'un paso'], ['16 · cis 360°', 'ocho pasos'], ['= 16', 'vuelta completa']][e];
+    return h + K.t(14, 30, rot[0], 'b ta', 'start') + K.t(14, 52, rot[1], 's tm', 'start') + K.f(c((v.n - 7.5) * 2), K.t(u[0] - 4, u[1] + 22, '16', 'b tg'));
+  };
   xpLec('trig-152', [
     ['Multiplicar es girar y estirar', xpMira('dibujo', 'Empecemos por la idea: los módulos **se multiplican** y los ángulos **se suman**.', { dib: mul, v: { r: 2, g: 30, s: 2, h: 30, p: '' }, alto: 220 }, [
       ['Empezamos en 2 cis 30°.', {}, '$2\\operatorname{cis}30^\\circ$'],
@@ -493,11 +648,11 @@
       ['Los puntos dibujan una espiral.', { s: 5, h: 120, p: 'z⁴' }, '$z^4$'],
     ], '$(r\\operatorname{cis}\\theta)^n = r^n\\operatorname{cis}(n\\theta)$.'),
     xpFila('$(2\\operatorname{cis}20^\\circ)^5$: pon el módulo y el ángulo.', ['módulo', 'ángulo'], ['32', '100°'], ['10', '25°', '160°'], '2 a la 5; cinco veces 20°.', '$32\\operatorname{cis}100^\\circ$.')],
-    ['Cuando conviene', xpMira('dibujo', 'Tercera idea: para potencias grandes, **pasa a polar**.', { dib: (v, K) => P(K, v, ['(1 + i)⁸', '√2 cis 45°', '(√2)⁸ cis 360°', '16'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Multiplicar ocho veces sería largo.', {}, '$(1 + i)^8$'],
-      ['En polar: raíz de dos, 45°.', { n: 2 }, '$\\sqrt2\\operatorname{cis}45^\\circ$'],
-      ['Módulo a la 8 es 16; ocho veces 45 es 360.', { n: 3 }, '$16\\operatorname{cis}360^\\circ$'],
-      ['Una vuelta completa: es el número 16.', { n: 4 }, '$16$'],
+    ['Cuando conviene', xpMira('dibujo', 'Tercera idea: para potencias grandes, **pasa a polar**.', { dib: vEspiral, v: { e: 0, n: 0 }, alto: 214 }, [
+      ['Multiplicar ocho veces sería largo.', { e: 0.01 }, '$(1 + i)^8$'],
+      ['En polar: raíz de dos, 45°.', { e: 1, n: 1 }, '$\\sqrt2\\operatorname{cis}45^\\circ$'],
+      ['Módulo a la 8 es 16; ocho veces 45 es 360.', { e: 2, n: 8 }, '$16\\operatorname{cis}360^\\circ$'],
+      ['Una vuelta completa: es el número 16.', { e: 3 }, '$16$'],
     ], 'Polar, De Moivre y volver.'),
     xpFila('$(1 + i)^4$: pon el módulo, el ángulo y el resultado.', ['módulo', 'ángulo', 'resultado'], ['4', '180°', '−4'], ['2', '45°', '4i'], '(√2)⁴ y 4 · 45°.', '$4\\operatorname{cis}180^\\circ = -4$.')],
     ['Ahora sí, un problema', xpFila('Un engranaje multiplica por $3\\operatorname{cis}40^\\circ$ en cada paso. Tras 3 pasos, pon el estiramiento y el giro.', ['estira', 'gira'], ['27', '120°'], ['9', '43°', '64°'], '3 al cubo; tres veces 40°.', '$27\\operatorname{cis}120^\\circ$.')],
@@ -505,12 +660,21 @@
 
   // ---------------------------------------------------------------------------------------------------------- trig-153
   const flor = (v, K) => { const n = Math.round(v.n); return K.c(120, 110, 80, 'fn') + Array.from({ length: n }, (_, k) => { const [x, y] = K.at(120, 110, 80, v.a + 360 * k / n); return K.l(120, 110, x, y, 'la') + K.c(x, y, 7, k ? 'fG' : 'fF'); }).join('') + K.l(20, 110, 225, 110, 'lm') + K.t(240, 70, v.p || '', 'ta', 'start'); };
+  // La raíz cúbica: el módulo se saca y el ángulo se parte en tres.
+  const vRaiz3 = (v, K) => {
+    const c = x => Math.max(0, Math.min(1, x)), O = [110, 170], U = 17, Z = K.at(O[0], O[1], 8 * U, 60), W = K.at(O[0], O[1], 2 * U, 20);
+    let h = K.l(30, O[1], 286, O[1], 'lm') + K.l(O[0], 208, O[0], 16, 'lm') + K.l(O[0], O[1], Z[0], Z[1], 'la gr') + VV.punto(Z[0], Z[1], 'fA') + K.t(Z[0] + 10, Z[1] + 4, 'z = 8 cis 60°', 'ta', 'start');
+    h += K.f(c(v.e), K.arc(O[0], O[1], 2 * U, -20, 100, 'lg d') + K.t(O[0] - 10, O[1] - 2 * U - 6, 'módulo ∛8 = 2', 's tg', 'end'));
+    h += K.f(c(v.e - 1), [0, 20, 40].map((g, i) => K.arc(O[0], O[1], 66, g + 1, g + 19, i ? 'lm' : 'lf gr')).join('') + K.t(O[0] + 90, O[1] - 14, '60° ÷ 3 = 20°', 's tf', 'start'));
+    h += K.f(c(v.e - 2), K.l(O[0], O[1], W[0], W[1], 'lf gr') + VV.punto(W[0], W[1], 'fF') + K.t(200, 130, 'w = 2 cis 20°', 'b tf', 'start'));
+    return h + K.f(c((v.e - 2.6) * 2.5), [140, 260].map(g => K.c(...K.at(O[0], O[1], 2 * U, g), 5, 'fM')).join('') + K.t(200, 196, 'y hay más', 's tm', 'start'));
+  };
   xpLec('trig-153', [
-    ['Deshacer la potencia', xpMira('dibujo', 'Empecemos por la idea: la raíz **parte el ángulo** y saca raíz del módulo.', { dib: (v, K) => P(K, v, ['w³ = 8 cis 60°', 'módulo: raíz cúbica de 8 = 2', 'ángulo: 60° ÷ 3 = 20°', 'w = 2 cis 20°'], 34, 34), v: { n: 1 }, alto: 160 }, [
-      ['Buscamos w que al cubo dé 8 cis 60°.', {}, '$w^3 = z$'],
-      ['El módulo: la raíz cúbica de 8.', { n: 2 }, '$\\sqrt[3]{8} = 2$'],
-      ['El ángulo: la tercera parte.', { n: 3 }, '$60^\\circ \\div 3 = 20^\\circ$'],
-      ['Esa es una raíz. Pero no la única.', { n: 4 }, '$2\\operatorname{cis}20^\\circ$'],
+    ['Deshacer la potencia', xpMira('dibujo', 'Empecemos por la idea: la raíz **parte el ángulo** y saca raíz del módulo.', { dib: vRaiz3, v: { e: 0 }, alto: 218 }, [
+      ['Buscamos w que al cubo dé 8 cis 60°.', { e: 0.01 }, '$w^3 = z$'],
+      ['El módulo: la raíz cúbica de 8.', { e: 1 }, '$\\sqrt[3]{8} = 2$'],
+      ['El ángulo: la tercera parte.', { e: 2 }, '$60^\\circ \\div 3 = 20^\\circ$'],
+      ['Esa es una raíz. Pero no la única.', { e: 3 }, '$2\\operatorname{cis}20^\\circ$'],
     ], 'Primera raíz: $\\sqrt[n]{r}\\operatorname{cis}\\tfrac{\\theta}{n}$.'),
     xpFila('Una raíz cuarta de $16\\operatorname{cis}80^\\circ$: pon módulo y ángulo.', ['módulo', 'ángulo'], ['2', '20°'], ['4', '320°', '40°'], 'Raíz cuarta de 16; la cuarta parte de 80.', '$2\\operatorname{cis}20^\\circ$.')],
     ['Las hermanas', xpMira('dibujo', 'Segunda idea: hay **n raíces**, repartidas como pétalos.', { dib: flor, v: { n: 1, a: 20, p: '' }, alto: 220 }, [

@@ -7,14 +7,27 @@
   const D = { f: 6, c: 6, filas: ['1', '2', '3', '4', '5', '6'], cols: ['1', '2', '3', '4', '5', '6'], izq: 30, cw: 42, ch: 32 }, sum = { ...D, celda: (i, r, c) => String(r + c + 2) };
   const con = f => Array.from({ length: 36 }, (_, i) => i).filter(i => f(Math.floor(i / 6) + 1, i % 6 + 1));
 
+  // Un dado de verdad: se encienden las caras que sirven.
+  const vDado = (v, K) => {
+    const PT = [[[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]], e = Math.round(v.e);
+    const sirve = n => (e === 1 || e === 2 ? n >= 3 : e === 3 ? n === 5 : true);
+    let h = '';
+    for (let n = 1; n <= 6; n++) {
+      const x = 31 + (n - 1) * 55.6, y = 60 - (sirve(n) && (e > 0 && e < 4) ? 10 : 0);
+      h += K.r(x - 23, y - 23, 46, 46, sirve(n) ? (e === 3 ? 'fg' : 'fa') : 'fc', 10) + PT[n - 1].map(([i, j]) => K.c(x + i * 12, y + j * 12, 4.2, 'fk')).join('');
+    }
+    const cuantos = e === 1 || e === 2 ? 4 : e === 3 ? 1 : 6;
+    for (let i = 0; i < 6; i++) h += K.r(20 + i * 50, 100, 48, 20, i < cuantos ? (e === 3 ? 'fg' : 'fa') : 'fc', 4);
+    return h + K.t(170, 146, ['6 resultados posibles', 'más de 2: sirven 4', 'P = 4/6 = 2/3', 'un 5: P = 1/6', 'favorables ÷ posibles'][e], 'b ta');
+  };
   xpLec('pu-pb-1', [
     ['Favorables sobre posibles',
-      xpMira('dibujo', 'Empecemos por la idea: la probabilidad es una **fracción** de los casos.', { dib: caras, v: { s: [], p: '' }, alto: 125 }, [
-        ['Un dado tiene seis resultados posibles, todos igual de fáciles.', {}, '$6 \\text{ posibles}$'],
-        ['¿Probabilidad de sacar más de 2? Sirven 3, 4, 5 y 6: cuatro casos.', { s: [3, 4, 5, 6], p: 'más de 2' }],
-        ['Cuatro de seis: dos tercios.', {}, '$P = \\tfrac46 = \\tfrac23$'],
-        ['¿Y de sacar un 5? Un caso de seis.', { s: [5], p: 'un 5' }, '$P = \\tfrac16$'],
-        ['Favorables arriba, posibles abajo. Vale si todos los casos son igual de fáciles.', {}],
+      xpMira('dibujo', 'Empecemos por la idea: la probabilidad es una **fracción** de los casos.', { dib: vDado, v: { e: 0 }, alto: 160 }, [
+        ['Un dado tiene seis resultados posibles, todos igual de fáciles.', { e: 0.01 }, '$6 \\text{ posibles}$'],
+        ['¿Probabilidad de sacar más de 2? Sirven 3, 4, 5 y 6: cuatro casos.', { e: 1 }],
+        ['Cuatro de seis: dos tercios.', { e: 2 }, '$P = \\tfrac46 = \\tfrac23$'],
+        ['¿Y de sacar un 5? Un caso de seis.', { e: 3 }, '$P = \\tfrac16$'],
+        ['Favorables arriba, posibles abajo. Vale si todos los casos son igual de fáciles.', { e: 4 }],
       ], '$P = \\tfrac{\\text{casos favorables}}{\\text{casos posibles}}$, con casos igual de fáciles.'),
       xpHaz('dibujo', 'Una urna tiene 5 bolas naranjas. Echa verdes hasta que sacar naranja tenga probabilidad un tercio.', { dib: urna, v: { r: 5, a: 2 }, metas: { a: 10 }, alto: 205, manijas: [{ k: 'a', min: 0, max: 16, paso: 1, et: 'verdes' }],
         lee: v => `$P(\\text{naranja}) = \\tfrac{5}{${5 + v.a}}$`, dice: v => `Hay ${5 + v.a} bolas y 5 son naranjas.` }, 'Un tercio: 5 de 15, así que hacen falta 10 verdes.')],

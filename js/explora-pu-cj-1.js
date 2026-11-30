@@ -17,14 +17,23 @@
   // Zona donde se suelta una ficha: según la distancia a los centros.
   const donde = (x, y) => { if (x < 10 || x > 330 || y < 4 || y > 202) return -1; const a = Math.hypot(x - AX, y - CY) <= R, b = Math.hypot(x - BX, y - CY) <= R; return a && b ? 1 : a ? 0 : b ? 2 : 3; };
 
+  // Cada número camina hasta su zona del diagrama.
+  const vZonas = (v, K) => {
+    let h = `<rect class="xf fn" x="6" y="36" width="328" height="186" rx="14" style="stroke:var(--line)"/>` + K.c(134, 112, 66, 'fa') + K.c(206, 112, 66, 'fg') + K.t(80, 56, 'A: pares', 's ta') + K.t(276, 56, 'B: de 5', 's tg') + K.t(318, 214, 'U', 's tm', 'end');
+    [['1', 0, [40, 204]], ['2', 'a', [96, 96]], ['4', 'a', [96, 134]], ['5', 'b', [244, 96]], ['10', 'i', [170, 112]], ['15', 'b', [244, 134]]].forEach(([n, z, d], i) => {
+      const k = z === 0 ? v.o : v[z], x = K.lerp(40 + i * 52, d[0], k), y = K.lerp(18, d[1], k);
+      h += VV.bola(x, y, 15, z === 'i' ? 'fo' : z === 'a' ? 'fa' : z === 'b' ? 'fg' : 'fc', n);
+    });
+    return h;
+  };
   xpLec('pu-cj-1', [
     ['Cada cosa en su zona',
-      xpMira('fichas', 'Empecemos por la idea: dos círculos hacen **cuatro zonas**.', { slots: Z.map((z, i) => (i === 3 ? { ...z, y: 180, h: 34 } : z)), fichas: ['1', '2', '4', '5', '10', '15'], alto: 202, fondo: K => venn({}, K) }, [
+      xpMira('dibujo', 'Empecemos por la idea: dos círculos hacen **cuatro zonas**.', { dib: vZonas, v: { a: 0, i: 0, b: 0, o: 0 }, alto: 230 }, [
         ['A son los pares y B, los múltiplos de 5. Repartimos algunos números.', {}],
-        ['El 2 y el 4 son pares y no múltiplos de 5: van solo en A.', { pon: { 0: ['2', '4'] } }],
-        ['El 10 cumple las dos cosas: va en el centro, en la intersección.', { pon: { 1: '10' } }],
-        ['El 5 y el 15, solo en B.', { pon: { 2: ['5', '15'] } }],
-        ['Y el 1 no cumple ninguna: queda afuera, en el universo.', { pon: { 3: '1' } }],
+        ['El 2 y el 4 son pares y no múltiplos de 5: van solo en A.', { a: 1 }],
+        ['El 10 cumple las dos cosas: va en el centro, en la intersección.', { i: 1 }],
+        ['El 5 y el 15, solo en B.', { b: 1 }],
+        ['Y el 1 no cumple ninguna: queda afuera, en el universo.', { o: 1 }],
       ], 'Pregunta dos veces: ¿está en A?, ¿está en B? Las respuestas dicen la zona.'),
       xpHaz('fichas', 'A: divisores de 12. B: impares. Ubica los números.', { slots: Z.map((z, i) => (i === 3 ? { ...z, y: 180, h: 34 } : z)), donde, fichas: ['1', '2', '3', '4', '5', '6', '7', '8'], meta: [['2', '4', '6'], ['1', '3'], ['5', '7'], '8'], alto: 202, fondo: K => venn({}, K), pista: 'El 1 y el 3 dividen a 12 y son impares.' }, 'Solo A: 2, 4, 6. Ambos: 1, 3. Solo B: 5, 7. Afuera: 8.')],
     ['Las operaciones se pintan',

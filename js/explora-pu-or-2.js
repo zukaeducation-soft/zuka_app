@@ -14,24 +14,43 @@
   };
   const pie = (...l) => (K, y) => l.map((t, i) => K.t(170, y + i * 17, t, 's')).join('');
 
+  // Mesa redonda: girar a todos no cambia quién está junto a quién.
+  const vGiro = (v, K) => {
+    const C = [170, 118], S = a => K.at(...C, 82, 90 - a);
+    let h = K.c(...C, 46, 'fc') + K.arc(...C, 32, 60, -60, 'lm') + K.ar(...K.at(...C, 32, -50), ...K.at(...C, 32, -62), 'lm');
+    for (let i = 0; i < 4; i++) h += `<circle class="xf fn d" cx="${K.n(S(i * 90)[0])}" cy="${K.n(S(i * 90)[1])}" r="31"/>`;
+    [['Ana', 'fa', 0, 1], ['Beto', 'fg', 1, v.b], ['Caro', 'ff', 2, v.c], ['Dani', 'fo', 3, v.d]].forEach(([n, t, i, op]) => {
+      const [x, y] = S((i + v.g) * 90);
+      h += K.f(op * v.on, VV.persona(x, y - 4, n, t));
+    });
+    return h + K.f(v.fijo, `<circle class="xl la gr xv-late" cx="${K.n(S(0)[0])}" cy="${K.n(S(0)[1])}" r="35"/>` + K.t(236, 30, 'fija', 's ta')) + K.f(v.igual, K.t(18, 22, 'mismos vecinos', 's tm', 'start'));
+  };
+  const vFrente = (v, K) => {
+    const C = [170, 118], S = i => K.at(...C, 84, 90 - i * 60);
+    let h = K.c(...C, 44, 'fc');
+    for (let i = 0; i < 6; i++) h += `<circle class="xf fn d" cx="${K.n(S(i)[0])}" cy="${K.n(S(i)[1])}" r="31"/>`;
+    h += K.f(v.h, K.l(...K.at(...C, 40, 90), ...K.at(...C, 40, -90), 'lg gr d') + K.t(C[0] + 6, C[1] + 5, '3 sillas', 's tg', 'start')) + K.f(v.gus * (1 - v.fl), K.arc(...C, 52, -30, -82, 'lf gr') + K.arc(...C, 52, 210, 262, 'lf gr'));
+    [['Eva', 'fa', 0, v.e], ['Flor', 'fg', 1, v.fl], ['Gus', 'ff', 2, v.fl], ['Hugo', 'fo', 3, v.h], ['Inés', 'fa', 4, v.in], ['Juan', 'fg', 5, v.in]].forEach(([n, t, i, op]) => { const [x, y] = S(i); h += K.f(op, VV.persona(x, y - 4, n, t)); });
+    return h;
+  };
   xpLec('pu-or-2', [
     ['Fija a uno',
-      xpMira('fichas', 'Empecemos por la idea: en una mesa redonda, **girar a todos** no cambia nada.', { slots: mesa(4), fichas: ['Ana', 'Beto', 'Caro', 'Dani'], alto: 220, fondo: tabla(4) }, [
-        ['Cuatro amigos en una mesa redonda. Se leen en el sentido del reloj: Ana, Beto, Caro, Dani.', { pon: { 0: 'Ana', 1: 'Beto', 2: 'Caro', 3: 'Dani' } }],
-        ['Si todos corren un puesto, cada uno conserva sus vecinos: es la misma mesa.', { saca: [0, 1, 2, 3], pon: { 1: 'Ana', 2: 'Beto', 3: 'Caro', 0: 'Dani' } }],
-        ['Por eso se fija a uno, el que quieras, y los demás se ubican respecto a él.', { saca: [0, 1, 2, 3], pon: { 0: 'Ana' }, marca: [0] }],
-        ['Beto sigue a Ana en el sentido del reloj: su puesto queda decidido.', { pon: { 1: 'Beto' } }],
-        ['Caro frente a Ana: al otro lado de la mesa. Dani va en el puesto que queda.', { pon: { 2: 'Caro', 3: 'Dani' } }],
+      xpMira('dibujo', 'Empecemos por la idea: en una mesa redonda, **girar a todos** no cambia nada.', { dib: vGiro, v: { g: 0, on: 0, b: 1, c: 1, d: 1, fijo: 0, igual: 0 }, alto: 236 }, [
+        ['Cuatro amigos en una mesa redonda. Se leen en el sentido del reloj: Ana, Beto, Caro, Dani.', { on: 1 }],
+        ['Si todos corren un puesto, cada uno conserva sus vecinos: es la misma mesa.', { g: 1, igual: 1 }],
+        ['Por eso se fija a uno, el que quieras, y los demás se ubican respecto a él.', { g: 4, b: 0, c: 0, d: 0, fijo: 1, igual: 0 }],
+        ['Beto sigue a Ana en el sentido del reloj: su puesto queda decidido.', { b: 1 }],
+        ['Caro frente a Ana: al otro lado de la mesa. Dani va en el puesto que queda.', { c: 1, d: 1 }],
       ], 'En círculo, fija a una persona: girar la mesa no crea un acomodo nuevo.'),
       xpHaz('fichas', 'Lía ya está sentada. Sienta a los demás; «sigue» es en el sentido del reloj.', { slots: mesa(4), fijas: { 0: 'Lía' }, fichas: ['Marta', 'Nico', 'Pol'], meta: ['Lía', 'Marta', 'Nico', 'Pol'], alto: 250,
         fondo: (K, v) => tabla(4)(K, v) + pie('Nico está frente a Lía.', 'Marta sigue a Lía.')(K, 226), pista: 'Frente a Lía es el puesto de abajo.' }, 'Con Lía fija: Nico enfrente, Marta le sigue y Pol toma el otro lado.')],
     ['Frente a frente',
-      xpMira('fichas', 'Segunda idea: «frente a» es **media mesa** de distancia.', { slots: mesa(6, 112, 84, 58), fichas: ['Eva', 'Flor', 'Gus', 'Hugo', 'Inés', 'Juan'], alto: 222, fondo: tabla(6, 112) }, [
-        ['Seis sillas. Fijamos a Eva arriba.', { pon: { 0: 'Eva' } }],
-        ['Frente a Eva está Hugo: se cuentan tres sillas, la mitad de seis. Da igual por qué lado.', { pon: { 3: 'Hugo' }, marca: [0, 3] }],
-        ['«Gus está entre Flor y Hugo»: Gus es vecino de Hugo, y Flor sigue después.', {}],
-        ['Puede ser por un lado o por el otro. Si además Flor sigue a Eva en el reloj, es por la derecha.', { pon: { 1: 'Flor', 2: 'Gus' } }],
-        ['Quedan dos sillas. Con «Inés junto a Hugo», todos tienen lugar.', { pon: { 4: 'Inés', 5: 'Juan' } }],
+      xpMira('dibujo', 'Segunda idea: «frente a» es **media mesa** de distancia.', { dib: vFrente, v: { e: 0, h: 0, gus: 0, fl: 0, in: 0 }, alto: 236 }, [
+        ['Seis sillas. Fijamos a Eva arriba.', { e: 1 }],
+        ['Frente a Eva está Hugo: se cuentan tres sillas, la mitad de seis. Da igual por qué lado.', { h: 1 }],
+        ['«Gus está entre Flor y Hugo»: Gus es vecino de Hugo, y Flor sigue después.', { gus: 1 }],
+        ['Puede ser por un lado o por el otro. Si además Flor sigue a Eva en el reloj, es por la derecha.', { fl: 1 }],
+        ['Quedan dos sillas. Con «Inés junto a Hugo», todos tienen lugar.', { in: 1 }],
       ], 'Con un número par de sillas, «frente a» es avanzar la mitad de ellas.'),
       xpHaz('fichas', 'Sienta a los cinco que faltan; «sigue» es en el sentido del reloj.', { slots: mesa(6, 108, 84, 58), fijas: { 0: 'Paz' }, fichas: ['Raúl', 'Inés', 'Toño', 'Vera', 'Beto'], meta: ['Paz', 'Inés', 'Beto', 'Raúl', 'Toño', 'Vera'], alto: 282,
         fondo: (K, v) => tabla(6, 108)(K, v) + pie('Raúl está frente a Paz. Inés sigue a Paz.', 'Beto está entre Inés y Raúl.', 'Toño es vecino de Raúl.')(K, 236), pista: 'Empieza por Raúl, frente a Paz: a tres sillas.' }, 'Raúl a media mesa, Inés después de Paz, Beto entre ellos, Toño al otro lado de Raúl y Vera donde queda.')],

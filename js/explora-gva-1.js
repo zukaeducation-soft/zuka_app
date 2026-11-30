@@ -35,13 +35,13 @@
   const P2 = pl({ x0: -6, x1: 6, y0: -4, y1: 4 }, 170, 124, 22);
   const OTRA = { uno: [1, -1, 0, 'x − y = 0', 'se cortan: una solución'], par: [2, 2, -2, '2x + 2y = −2', 'paralelas: ninguna solución'], misma: [2, 2, 8, '2x + 2y = 8', 'la misma recta: infinitas'] };
   const casos = (v, K) => { const o = OTRA[v.caso]; return rej(K, P2) + rec(K, P2, 1, 1, 4, 'la gr') + rec(K, P2, o[0], o[1], o[2], v.caso === 'misma' ? 'lf gr d' : 'lf gr')
-    + K.t(8, 16, 'x + y = 4', 's ta', 'start') + K.t(332, 16, o[3], 's tf', 'end') + K.t(170, 228, o[4], 's tm') + (v.caso === 'uno' ? K.c(P2.X(2), P2.Y(2), 6, 'fo') : ''); };
+    + K.t(8, 16, 'x + y = 4', 's ta', 'start') + K.t(332, 16, o[3], 's tf', 'end') + K.t(170, 242, o[4], 's tm') + (v.caso === 'uno' ? K.c(P2.X(2), P2.Y(2), 6, 'fo') : ''); };
   const P2b = pl({ x0: -6, x1: 6, y0: -4, y1: 4 }, 170, 120, 22);
 
   // 3 · eliminar: E₂ + k·E₁ gira alrededor del cruce
   const elim = (v, K) => { const r = [2 + v.k, -1 + v.k, 1 + 5 * v.k]; return rej(K, P2) + rec(K, P2, 1, 1, 5, 'lg') + rec(K, P2, 2, -1, 1, 'la')
     + K.t(8, 16, 'E₁: x + y = 5', 's tg', 'start') + K.t(332, 16, 'E₂: 2x − y = 1', 's ta', 'end')
-    + K.f(v.r, rec(K, P2, ...r, 'lf gr') + K.t(170, 228, v.k > 0.99 ? 'E₂ + E₁:  3x = 6' : 'E₂ + k·E₁', 's tf'))
+    + K.f(v.r, rec(K, P2, ...r, 'lf gr') + K.t(170, 242, v.k > 0.99 ? 'E₂ + E₁:  3x = 6' : 'E₂ + k·E₁', 's tf'))
     + K.c(P2.X(2), P2.Y(3), 5, 'fk') + K.f(v.y, K.t(P2.X(2) + 10, P2.Y(3) - 8, '(2, 3)', 's to', 'start')); };
   const elim2 = (v, K) => { const r = [1 + 2 * v.k, 3 + v.k, 5 + 5 * v.k]; return rej(K, P2b) + rec(K, P2b, 2, 1, 5, 'lg') + rec(K, P2b, 1, 3, 5, 'la')
     + (r[0] || r[1] ? rec(K, P2b, ...r, 'lf gr') : '') + K.c(P2b.X(2), P2b.Y(1), 5, 'fk')
@@ -78,7 +78,7 @@
         dice: v => (2 * v.x + v.y === 6 ? 'Cumple. Y no es el único: todos los puntos de esa recta cumplen.' : `Da ${2 * v.x + v.y}; tiene que dar 6.`) },
         'Cumplen $(0, 6)$, $(1, 4)$, $(2, 2)$ y $(3, 0)$: todos en la misma recta.')],
     ['Tres casos',
-      xpMira('dibujo', 'Dos rectas del plano solo pueden hacer **tres** cosas.', { dib: casos, v: { caso: 'uno' }, alto: 236 }, [
+      xpMira('dibujo', 'Dos rectas del plano solo pueden hacer **tres** cosas.', { dib: casos, v: { caso: 'uno' }, alto: 250 }, [
         ['Pueden cortarse en un solo punto: el sistema tiene una solución.', { caso: 'uno' }, '$x + y = 4,\\; x - y = 0 \\;\\Rightarrow\\; (2, 2)$'],
         ['O tener la misma inclinación y no tocarse nunca: paralelas, ninguna solución.', { caso: 'par' }],
         ['O ser la misma recta escrita de otra forma: infinitas soluciones.', { caso: 'misma' }, '$2x + 2y = 8$ es $x + y = 4$'],
@@ -92,7 +92,7 @@
         dice: v => (v.c === 6 ? 'Las dos son la misma recta: infinitas soluciones.' : 'Paralelas y distintas: no hay solución.') },
         '$3x - 6y = 6$ es $x - 2y = 2$ multiplicada por 3: la misma recta.')],
     ['Eliminar una incógnita',
-      xpMira('dibujo', 'Truco para no adivinar el cruce: **sumar** ecuaciones.', { dib: elim, v: { k: 0, r: 0, y: 0 }, alto: 236 }, [
+      xpMira('dibujo', 'Truco para no adivinar el cruce: **sumar** ecuaciones.', { dib: elim, v: { k: 0, r: 0, y: 0 }, alto: 250 }, [
         ['Dos ecuaciones, x + y = 5 y 2x − y = 1, se cruzan en un punto que aún no conocemos.', {}],
         ['Si un punto cumple las dos, también cumple su suma. Sumar da otra recta.', { r: 1 }],
         ['Al ir sumando, la recta nueva gira, pero siempre pasa por el mismo cruce.', { k: 1 }, '$(2x - y) + (x + y) = 1 + 5$'],

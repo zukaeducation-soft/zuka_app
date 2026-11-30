@@ -41,8 +41,8 @@
   const parametrica = (v, K) => {
     const q = k(v);
     if (q >= 4) {   // el piso z = 0 y la pared x + y = 4: se cortan en una recta
-      const S = vista([150, 140], 26);
-      let h = K.p([S([0, 0, 0]), S([4, 0, 0]), S([4, 6, 0]), S([0, 6, 0])], 'fn') + K.p([S([4, 0, 0]), S([0, 4, 0]), S([0, 4, 4]), S([4, 0, 4])], 'fa') + ejes(K, S, 5);
+      const S = vista([150, 158], 26);
+      let h = K.p([S([0, 0, 0]), S([4, 0, 0]), S([4, 4.4, 0]), S([0, 4.4, 0])], 'fn') + K.p([S([4, 0, 0]), S([0, 4, 0]), S([0, 4, 4]), S([4, 0, 4])], 'fa') + ejes(K, S, 5);
       if (q >= 5) h += ln(K, S([5, -1, 0]), S([-1, 5, 0]), 'lo gr') + fl(K, S([3, 1, 0]), S([2, 2, 0]), 'lo gr');
       return h + K.t(170, 16, q === 4 ? 'piso: z = 0; pared: x + y = 4' : 'n₁ × n₂ = (0, 0, 1) × (1, 1, 0) = (−1, 1, 0)', 's ta');
     }
@@ -121,7 +121,7 @@
         lee: v => `$\\vec n = (4, 1, ${v.c})$`, pista: 'La tercera componente de AB × AC tapa la columna de z: (−1)·0 − 2·(−1).' },
       '$(-1, 2, 1) \\times (-1, 0, 2) = (4 - 0,\\ -1 + 2,\\ 0 + 2) = (4, 1, 2)$.')],
     ['El plano en paramétrica y el pliegue',
-      xpMira('dibujo', 'Un plano también se **recorre**: un punto y dos direcciones. Y dos planos se cortan en una **recta**.', { dib: parametrica, v: { k: 0 }, alto: 210 }, [
+      xpMira('dibujo', 'Un plano también se **recorre**: un punto y dos direcciones. Y dos planos se cortan en una **recta**.', { dib: parametrica, v: { k: 0 }, alto: 228 }, [
         ['Un plano queda con un punto P y dos direcciones u y v que no sean paralelas.', {}],
         ['Cada punto del plano se alcanza con s pasos de u y t pasos de v.', { k: 1 }, '$X = P + s\\,\\vec u + t\\,\\vec v$'],
         ['Dos pasos de u y uno de v desde P llevan a (2, 1, 4).', { k: 2 }],

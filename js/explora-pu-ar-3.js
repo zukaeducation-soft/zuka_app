@@ -1,10 +1,21 @@
 // Preuniversitario · pu-ar-3 «Criptoaritmética» (Explora). Los ejemplos no son los de los ejercicios.
 {
   // Número de dos cifras en barras de 10 y cuadritos de 1.
-  const bloques = (v, K) => { let h = ''; const A = Math.round(v.a), B = Math.round(v.b); for (let i = 0; i < A; i++) h += K.r(34 + i * 18, 40, 14, 110, 'fa', 3); for (let i = 0; i < B; i++) h += K.r(230 + (i % 3) * 22, 40 + Math.floor(i / 3) * 22, 18, 18, 'fg', 3); return h + K.t(100, 172, `${A} decenas`, 'ta') + K.t(262, 172, `${B} unidades`, 'tg') + K.t(170, 24, v.t ?? `${A}${B}`, 'B'); };
+  const bloques = (v, K) => { let h = ''; const A = Math.round(v.a), B = Math.round(v.b); for (let i = 0; i < A; i++) h += K.r(34 + i * 18, 40, 14, 110, 'fa', 3); for (let i = 0; i < B; i++) h += K.r(230 + (i % 3) * 22, 40 + Math.floor(i / 3) * 22, 18, 18, 'fg', 3); return h + K.t(100, 172, `${A} decenas`, 'ta') + K.t(262, 172, `${B} unidades`, 'tg') + K.t(170, 30, v.t ?? `${A}${B}`, 'B'); };
   // Suma en columnas con llevada: filas de textos.
-  const suma = (v, K) => { const X = [150, 200], h = K.l(116, 112, 226, 112) + K.t(120, 96, '+', 'b'); const f = (r, y, c) => r.map((t, i) => (t === '' ? '' : K.t(X[i], y, t, `B ${c[i] || ''}`))).join(''); return h + f(v.r1, 58, v.c || []) + f(v.r2, 98, v.c || []) + f(v.r3, 148, v.c || []) + K.f(v.ll, K.t(X[0], 30, '1', 's tf') + K.t(X[0] + 44, 30, '← llevo 1', 's tf', 'start')); };
+  const suma = (v, K) => { const X = [150, 200], h = K.l(116, 112, 226, 112) + K.t(120, 96, '+', 'b'); const f = (r, y, c) => r.map((t, i) => (t === '' ? '' : K.t(X[i], y, t, `B ${c[i] || ''}`))).join(''); return h + f(v.r1, 62, v.c || []) + f(v.r2, 98, v.c || []) + f(v.r3, 148, v.c || []) + K.f(v.ll, K.t(X[0], 20, '1', 's tf') + K.t(X[0] + 44, 20, '← llevo 1', 's tf', 'start')); };
 
+  // AA + BB son once filas de A + B: sin saber cuánto vale cada letra.
+  const vOnce = (v, K) => {
+    const U = 30, x0 = 50, y0 = 44, H = 11, a = v.a * U, ancho = 8 * U, e = Math.round(v.e);
+    const bloque = (x, w, t) => { let s = K.r(x, y0, w - 1, H * 12, t, 4); for (let i = 1; i < H; i++) s += K.l(x + 2, y0 + i * 12, x + w - 3, y0 + i * 12, 'lr'); return s; };
+    const sep = K.lerp(10, 0, v.j);
+    let h = bloque(x0, a, 'fa') + bloque(x0 + a + sep, ancho - a, 'fg');
+    h += K.f(v.j < 0.5 ? 1 : 0, K.t(x0 + a / 2, 34, '11 · A', 'ta') + K.t(x0 + a + sep + (ancho - a) / 2, 34, '11 · B', 'tg')) + K.f(v.j, K.cota(x0, 34, x0 + ancho, 34, '', ''));
+    h += K.f(v.f, K.l(x0 - 12, y0, x0 - 12, y0 + H * 12, 'lm') + K.t(x0 - 18, y0 + H * 6 + 5, '11', 'b', 'end'));
+    const t = ['AA = 10·A + A = 11·A', 'BB = 11·B', '11 · A + 11 · B = 11 · (A + B)', 'A + B = 88 ÷ 11 = 8', 'AB + BA = 11 · (A + B)'][e];
+    return h + K.t(170, 204, t, 'b ta') + K.t(170, 226, e === 3 ? 'la raya puede estar en cualquier parte' : '', 's tm');
+  };
   xpLec('pu-ar-3', [
     ['Cada cifra según su puesto',
       xpMira('dibujo', 'Empecemos por la idea: el número $\\overline{AB}$ vale **10A + B**.', { dib: bloques, v: { a: 4, b: 7, t: '47' }, alto: 185 }, [
@@ -24,12 +35,12 @@
       ], 'Primero unidades; si pasan de 9, se lleva 1. Luego decenas, sumando lo que se llevó.'),
       xpHaz('fichas', '$\\overline{3A} + \\overline{B8} = 85$. Descubre A y B.', { slots: [{ x: 130, y: 190, w: 70, et: 'A' }, { x: 220, y: 190, w: 70, et: 'B' }], fichas: ['7', '4', '5', '3', '6'], meta: ['7', '4'], alto: 236, fondo: K => suma({ r1: ['3', 'A'], r2: ['B', '8'], r3: ['8', '5'], ll: 0, c: ['ta', 'tg'] }, K), pista: 'A + 8 termina en 5: es 15. Se lleva 1 a las decenas.' }, '$7 + 8 = 15$, se lleva 1; $1 + 3 + B = 8$, así que B = 4. Y $37 + 48 = 85$.')],
     ['Letras repetidas',
-      xpMira('dibujo', 'Tercera idea: si las letras se repiten, se **juntan** como en el álgebra.', { dib: (v, K) => v.l.map((t, i) => K.f(Math.max(0, Math.min(1, v.n - i)), K.t(170, 44 + i * 40, t, i === v.l.length - 1 ? 'B ta' : 'b'))).join(''), v: { l: ['AA + BB = 88', '11A + 11B = 88', '11 · (A + B) = 88', 'A + B = 8'], n: 1 }, alto: 180 }, [
+      xpMira('dibujo', 'Tercera idea: si las letras se repiten, se **juntan** como en el álgebra.', { dib: vOnce, v: { a: 3, j: 0, f: 0, e: 0 }, alto: 234 }, [
         ['AA más BB es 88. AA es diez A más una A: once A.', {}, '$\\overline{AA} = 10A + A = 11A$'],
-        ['Igual, BB son once B.', { n: 2 }],
-        ['Se saca el 11 común.', { n: 3 }],
-        ['Dividimos entre 11: A más B suman 8. Lo demás no se sabe, y no hacía falta.', { n: 4 }, '$88 \\div 11 = 8$'],
-        ['También $\\overline{AB} + \\overline{BA}$ es once veces A + B.', { l: ['AB + BA', '10A + B + 10B + A', '11A + 11B', '11 · (A + B)'] }],
+        ['Igual, BB son once B.', { e: 1 }],
+        ['Se saca el 11 común.', { j: 1, f: 1, e: 2 }],
+        ['Dividimos entre 11: A más B suman 8. Lo demás no se sabe, y no hacía falta.', { a: 5, e: 3 }, '$88 \\div 11 = 8$'],
+        ['También $\\overline{AB} + \\overline{BA}$ es once veces A + B.', { a: 2, e: 4 }],
       ], 'Escribe cada número con 10 y 1, junta las letras iguales y saca el factor común.'),
       xpHaz('fichas', '$\\overline{AB} + \\overline{BA} = 77$ y $A - B = 3$. Pon A + B y las dos cifras.', { slots: [{ x: 66, y: 58, w: 84, et: 'A + B' }, { x: 170, y: 58, w: 84, et: 'A' }, { x: 274, y: 58, w: 84, et: 'B' }], fichas: ['7', '5', '2', '4', '3', '11'], meta: ['7', '5', '2'], alto: 106, pista: '77 son once veces A + B. Dos cifras que suman 7 y se llevan 3.' }, '$77 \\div 11 = 7$; suman 7 y se llevan 3: 5 y 2.')],
     ['Ahora sí, un problema',

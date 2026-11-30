@@ -5,6 +5,14 @@
   const slots = (n, y) => Array.from({ length: n }, (_, i) => ({ x: 170 + (i - (n - 1) / 2) * 64, y, w: 56 }));
   const ej = (K, y, a, b) => K.t(120, y, a, 'b') + K.ar(156, y - 6, 188, y - 6, 'lm') + K.t(226, y, b, 'b ta');
 
+  // Las letras cambian de puesto: 1 con 2 y 3 con 4.
+  const vPuestos = (v, K) => {
+    const X = i => 74 + i * 64, ficha = (x, y, s, t) => K.r(x - 25, y - 25, 50, 50, t, 10) + K.t(x, y + 7, s, 'b');
+    const par = (a, b, p, l1, l2, t) => { const arco = 34 * Math.sin(Math.PI * p); return ficha(K.lerp(X(a), X(b), p), 104 - arco, l1, t) + ficha(K.lerp(X(b), X(a), p), 104 + arco * 0.6, l2, t); };
+    let h = K.t(170, 24, 'LAGO → ALOG', 'b ta') + [0, 1, 2, 3].map(i => `<rect class="xf fn d" x="${X(i) - 29}" y="75" width="58" height="58" rx="12"/>` + K.t(X(i), 170, i + 1, 's tm')).join('') + par(0, 1, v.p, 'L', 'A', 'fa') + par(2, 3, v.q, 'G', 'O', 'fg');
+    const doble = (a, b, cls) => K.pl([[X(a), 180], [X(a), 188], [X(b), 188], [X(b), 180]], cls);
+    return h + K.f(v.p, doble(0, 1, 'la gr')) + K.f(v.q, doble(2, 3, 'lg gr')) + K.f(v.r, K.t(170, 212, 'regla: 1 ↔ 2  y  3 ↔ 4', 'b tg'));
+  };
   xpLec('pu-cd-2', [
     ['La máquina de números',
       xpMira('dibujo', 'Empecemos por la idea: una regla se adivina con un ejemplo y se **comprueba** con los demás.', { dib: maq, v: { e: [['23', '6'], ['41', '4'], ['15', '5']], p: '' }, alto: 165 }, [
@@ -16,11 +24,11 @@
       ], 'Propón una regla con un ejemplo y pruébala con **todos**. Si falla en uno, se descarta.'),
       xpHaz('fichas', 'Una máquina hace 2 → 5, 4 → 17 y 5 → 26. ¿Qué entrega con el 7? Pon la cuenta y el resultado.', { slots: [{ x: 100, y: 138, w: 110, et: 'cuenta' }, { x: 246, y: 138, w: 84, et: 'resultado' }], fichas: ['7·7+1', '7·4+1', '50', '29', '36'], meta: ['7·7+1', '50'], alto: 186, fondo: K => ej(K, 34, 2, 5) + ej(K, 66, 4, 17) + ej(K, 98, 5, 26), pista: '2 · 2 + 1, 4 · 4 + 1… ¿y con 7?' }, 'La regla es multiplicar por sí mismo y sumar 1: $49 + 1 = 50$.')],
     ['Letras que cambian de puesto',
-      xpMira('fichas', 'Segunda idea: a veces las letras son las mismas, pero **cambian de puesto**.', { slots: slots(4, 110), fichas: ['L', 'A', 'G', 'O'], alto: 146, fondo: (K, v) => K.t(170, 34, 'LAGO → ALOG', 'b ta') + K.t(170, 66, v.p || '', 'tg') }, [
-        ['LAGO se escribe ALOG. Están las mismas cuatro letras: solo se movieron.', { pon: { 0: 'L', 1: 'A', 2: 'G', 3: 'O' } }],
-        ['Mira los puestos: la primera y la segunda se intercambiaron.', { saca: [0, 1], pon: { 0: 'A', 1: 'L' }, v: { p: 'puestos 1 y 2' } }],
-        ['La tercera y la cuarta también.', { saca: [2, 3], pon: { 2: 'O', 3: 'G' }, v: { p: 'puestos 3 y 4' } }],
-        ['La regla habla de puestos, no de letras. Sirve para cualquier palabra de cuatro.', { v: { p: '1 ↔ 2 y 3 ↔ 4' } }],
+      xpMira('dibujo', 'Segunda idea: a veces las letras son las mismas, pero **cambian de puesto**.', { dib: vPuestos, v: { p: 0, q: 0, r: 0 }, alto: 222 }, [
+        ['LAGO se escribe ALOG. Están las mismas cuatro letras: solo se movieron.', {}],
+        ['Mira los puestos: la primera y la segunda se intercambiaron.', { p: 1 }],
+        ['La tercera y la cuarta también.', { q: 1 }],
+        ['La regla habla de puestos, no de letras. Sirve para cualquier palabra de cuatro.', { r: 1 }],
       ], 'Si las letras son las mismas, numera los puestos y mira a dónde va cada uno.'),
       xpHaz('fichas', 'En ese código, LAGO se escribe ALOG. Escribe SOPA.', { slots: slots(4, 70), fichas: ['S', 'O', 'P', 'A'], meta: ['O', 'S', 'A', 'P'], alto: 106, fondo: K => K.t(170, 30, 'SOPA', 'b'), pista: 'Se cambian la 1 con la 2 y la 3 con la 4.' }, 'SOPA pasa a OSAP.')],
     ['El corrimiento que crece',

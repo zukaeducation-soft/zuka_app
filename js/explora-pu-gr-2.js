@@ -7,6 +7,17 @@
   // Balanza: grupos de n personas sentadas en su valor, y el apoyo.
   const bal = (v, K) => { const X = x => 30 + x * 28, y = 130; let h = K.l(X(0), y, X(10), y, 'gr'); for (let k = 0; k <= 10; k++) h += K.l(X(k), y, X(k), y + 5, 'lm') + K.t(X(k), y + 20, k, 's tm'); v.g.forEach(([n, x], j) => { for (let i = 0; i < n; i++) h += K.c(X(x), y - 10 - i * 17, 8, j ? 'fG' : 'fA'); }); return h + K.f(v.a ?? 1, K.p([[X(v.x), y + 26], [X(v.x) - 14, y + 50], [X(v.x) + 14, y + 50]], 'fF')); };
 
+  // Cinco salarios: ordenarlos, el del medio, el repetido y la línea del promedio.
+  const vMedidas = (v, K) => {
+    const datos = [[30, 4], [3, 1], [5, 3], [3, 2], [2, 0]], base = 168, H = x => x * 4, X = i => 58 + i * 56, e = Math.round(v.e);
+    let h = K.l(20, base, 320, base, 'lm');
+    datos.forEach(([val, orden], i) => {
+      const x = K.lerp(X(i), X(orden), v.o), t = (e === 1 && orden === 2) || (e === 2 && val === 3) ? 'fg' : (e === 3 && val === 30) ? 'ff' : 'fa';
+      h += K.r(x - 20, base - H(val), 40, H(val), t, 5) + K.t(x, base - H(val) - 7, val, '') + (e === 1 && orden === 2 ? VV.punto(x, base + 10, 'fG', 3) : '');
+    });
+    h += K.f(v.m, K.l(20, base - 8.6 * 4, 320, base - 8.6 * 4, 'lf gr d') + K.t(24, base - 8.6 * 4 - 8, '8.6', 'tf', 'start'));
+    return h + K.t(170, 20, ['en orden', 'mediana: 3, el del medio', 'moda: 3, el más repetido', 'promedio: 43 ÷ 5 = 8.6', 'promedio 8.6 · mediana 3'][e], 'b ta') + K.f(v.o, K.t(170, 196, 'de menor a mayor', 's tm'));
+  };
   xpLec('pu-gr-2', [
     ['Promedio: nivelar',
       xpMira('dibujo', 'Empecemos por la idea: el promedio es **repartir por igual**.', { dib: nivel, v: { d: [2, 8, 5, 9], t: 0, l: 0 }, alto: 200 }, [
@@ -19,12 +30,12 @@
       xpHaz('dibujo', 'Los datos son 5, 10, 6 y uno más. Súbelo hasta que el promedio sea 8.', { dib: (v, K) => nivel({ d: [5, 10, 6, v.x], t: 0, l: 1 }, K), v: { x: 1 }, metas: { x: 11 }, alto: 200, manijas: [{ k: 'x', min: 0, max: 13, paso: 1, r: 10, en: v => [60 + 3.5 * 55, 170 - v.x * 12], de: (x, y) => (170 - y) / 12 }],
         lee: v => `$\\tfrac{5 + 10 + 6 + ${v.x}}{4} = ${N((21 + v.x) / 4)}$`, dice: v => `La suma va en ${21 + v.x}. Para promedio 8 con 4 datos debe ser 32.` }, '$4 \\cdot 8 = 32$ y $32 - 21 = 11$.')],
     ['Mediana y moda',
-      xpMira('fichas', 'Segunda idea: la **mediana** es el del medio y la **moda**, el más repetido.', { slots: fila(5), fichas: ['30', '3', '5', '3', '2'], alto: 122, fondo: (K, v) => K.t(170, 34, v.p || '', 'ta') }, [
-        ['Cinco salarios. Para la mediana hay que ponerlos en orden.', { pon: { 0: '2', 1: '3', 2: '3', 3: '5', 4: '30' } }],
-        ['La mediana es el del medio: dos a un lado y dos al otro. Es 3.', { marca: [2], v: { p: 'mediana 3' } }],
-        ['La moda es el que más se repite: también 3.', { marca: [1, 2], v: { p: 'moda 3' } }],
-        ['El promedio es 43 entre 5: 8.6. El 30 lo jala hacia arriba.', { marca: [4], v: { p: 'promedio 8.6' } }, '$43 \\div 5 = 8.6$'],
-        ['Un dato exagerado mueve el promedio, pero casi no mueve la mediana.', { v: { p: 'promedio 8.6 · mediana 3' } }],
+      xpMira('dibujo', 'Segunda idea: la **mediana** es el del medio y la **moda**, el más repetido.', { dib: vMedidas, v: { o: 0, m: 0, e: 0 }, alto: 206 }, [
+        ['Cinco salarios. Para la mediana hay que ponerlos en orden.', { o: 1 }],
+        ['La mediana es el del medio: dos a un lado y dos al otro. Es 3.', { e: 1 }],
+        ['La moda es el que más se repite: también 3.', { e: 2 }],
+        ['El promedio es 43 entre 5: 8.6. El 30 lo jala hacia arriba.', { e: 3, m: 1 }, '$43 \\div 5 = 8.6$'],
+        ['Un dato exagerado mueve el promedio, pero casi no mueve la mediana.', { e: 4 }],
       ], 'Mediana: ordena y toma el del medio (con cantidad par, el promedio de los dos del medio). Moda: el más repetido.'),
       xpHaz('fichas', 'Los datos son 9, 3, 14, 3, 6 y 7. Pon el promedio, la mediana y la moda.', { slots: [{ x: 62, y: 58, w: 92, et: 'promedio' }, { x: 170, y: 58, w: 92, et: 'mediana' }, { x: 278, y: 58, w: 92, et: 'moda' }], fichas: ['7', '6.5', '3', '6', '14', '8.5'], meta: ['7', '6.5', '3'], alto: 106, pista: 'Ordena: 3, 3, 6, 7, 9, 14. Hay dos en el medio.' }, 'Suma 42 entre 6 es 7; en el medio están 6 y 7: 6.5; y el 3 se repite.')],
     ['No todos pesan igual',

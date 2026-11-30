@@ -9,25 +9,39 @@
   const fila = r => [0, 1, 2, 3].map(c => r * 4 + c);
   const zonas = (y = 128) => ['tiene que', 'podría', 'no puede'].map((et, i) => ({ x: 60 + i * 110, y, w: 108, h: 92, n: 3, et, ey: -54 }));
 
+  // Cuatro casos de «si va A, va B»: quién está y si la regla lo permite.
+  const casosVivos = (v, K, A, B) => {
+    const caso = [[1, 1], [1, 0], [0, 1], [0, 0]];
+    let h = K.t(170, 18, v.t > 0.5 ? `${A} va solo si va ${B}` : `si va ${A}, entonces va ${B}`, 'b tg');
+    caso.forEach(([a, b], i) => {
+      const x = 46 + i * 83, ve = Math.max(0, Math.min(1, v.n - i)), ok = !(a && !b);
+      h += `<rect class="xf fn d" x="${x - 39}" y="40" width="78" height="92" rx="12"/>` + VV.persona(x - 18, 84, A, 'fa', !a) + VV.persona(x + 18, 84, B, 'fg', !b);
+      h += K.f(ve, VV.chip(x, 156, ok ? 'se puede' : 'choca', ok ? 'fo' : 'ff'));
+      h += K.f(v.luz ? v.luz * (v.luz && (v.cual < 0.5 ? b : i === 3)) : 0, `<rect class="xf fn" x="${x - 41}" y="38" width="82" height="96" rx="13" style="stroke:var(--c-ink);stroke-width:3"/>`);
+    });
+    return h;
+  };
+  const vSiVa = (v, K) => casosVivos(v, K, 'A', 'B') + K.f(v.luz, K.t(170, 190, 'va B: A puede estar o no', 's ta'));
+  const vSoloSi = (v, K) => casosVivos(v, K, 'C', 'D') + K.f(v.luz, K.t(170, 190, 'sin D no va C: eso siempre vale', 's ta'));
   xpLec('pu-or-4', [
     ['Leer bien un «si…»',
-      xpMira('rejilla', 'Empecemos por la idea: «si va A, va B» solo **obliga** cuando A va.', casos('A', 'B', { estados: 3, rot: ['', 'se puede', 'choca'] }), [
+      xpMira('dibujo', 'Empecemos por la idea: «si va A, va B» solo **obliga** cuando A va.', { dib: vSiVa, v: { n: 0, luz: 0, cual: 0, t: 0 }, alto: 202 }, [
         ['La regla: «si va A, entonces va B». Hay cuatro casos. Los revisamos uno por uno.', {}],
-        ['Van los dos: A está y B también. Cumple.', { on: [0] }],
-        ['Va solo A: la regla pedía a B y no está. Choca.', { x: [1] }],
-        ['Va solo B: A no está, así que la regla no pide nada. Se puede.', { on: [2] }],
-        ['No va ninguno: tampoco pide nada. Se puede.', { on: [3] }],
-        ['Por eso, saber que va B no dice nada de A: puede ir o no.', { luz: [0, 2] }],
+        ['Van los dos: A está y B también. Cumple.', { n: 1 }],
+        ['Va solo A: la regla pedía a B y no está. Choca.', { n: 2 }],
+        ['Va solo B: A no está, así que la regla no pide nada. Se puede.', { n: 3 }],
+        ['No va ninguno: tampoco pide nada. Se puede.', { n: 4 }],
+        ['Por eso, saber que va B no dice nada de A: puede ir o no.', { luz: 1 }],
       ], '«Si A, entonces B» solo prohíbe un caso: que esté A sin B.'),
       xpHaz('rejilla', 'La regla es «si va M, entonces NO va N». Toca todos los casos que se pueden.', casos('M', 'N', { meta: [1, 2, 3], dice: c => `Marcaste ${c.filter(x => x).length} de los cuatro casos.` }), 'Solo choca que vayan los dos: con M presente, N no puede estar.')],
     ['«Solo si» y la vuelta',
-      xpMira('rejilla', 'Segunda idea: «C va **solo si** va D» quiere decir que C necesita a D.', casos('C', 'D', { estados: 3, rot: ['', 'se puede', 'choca'] }), [
+      xpMira('dibujo', 'Segunda idea: «C va **solo si** va D» quiere decir que C necesita a D.', { dib: vSoloSi, v: { n: 0, luz: 0, cual: 1, t: 1 }, alto: 202 }, [
         ['«C va solo si va D»: D es el permiso de C. Es igual a decir «si va C, va D».', {}],
-        ['Los dos juntos: C tiene su permiso. Se puede.', { on: [0] }],
-        ['Solo C, sin permiso: choca.', { x: [1] }],
-        ['Solo D: tener permiso no obliga a ir. Se puede.', { on: [2] }],
-        ['Y ninguno: se puede.', { on: [3] }],
-        ['Mira al revés: si D no va, C tampoco. Esa vuelta siempre vale.', { luz: [3] }, '$\\text{sin D} \\Rightarrow \\text{sin C}$'],
+        ['Los dos juntos: C tiene su permiso. Se puede.', { n: 1 }],
+        ['Solo C, sin permiso: choca.', { n: 2 }],
+        ['Solo D: tener permiso no obliga a ir. Se puede.', { n: 3 }],
+        ['Y ninguno: se puede.', { n: 4 }],
+        ['Mira al revés: si D no va, C tampoco. Esa vuelta siempre vale.', { luz: 1 }, '$\\text{sin D} \\Rightarrow \\text{sin C}$'],
       ], '«C solo si D» es «si C, entonces D». Y dado vuelta: sin D no hay C.'),
       xpHaz('rejilla', 'La regla es «E va solo si va F», y además F **no** va. Toca lo único que se puede.', casos('E', 'F', { meta: [3], dice: c => `Marcaste ${c.filter(x => x).length}. Recuerda: F no va.` }), 'Sin F no hay E: no va ninguno.')],
     ['Tiene que, podría, no puede',

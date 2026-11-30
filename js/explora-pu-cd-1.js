@@ -10,6 +10,20 @@
   const focos = (v, K) => [16, 8, 4, 2, 1].map((n, i) => K.c(50 + i * 60, 80, 22, v.b[i] === '1' ? 'fG' : 'fc') + K.t(50 + i * 60, 86, n, v.b[i] === '1' ? 'tc' : 'tm') + K.t(50 + i * 60, 126, v.b[i], 'b')).join('') + K.t(170, 34, v.p || '', 'ta');
   const tira = (v, K) => [...v.w].map((l, i) => { const x = 170 + (i - (v.w.length - 1) / 2) * 66; return K.r(x - 27, 34, 54, 48, 'fa', 10) + K.t(x, 66, l, 'B') + K.f(v.n, K.t(x, 112, ABC.indexOf(l) + 1, 'b tg')); }).join('') + K.t(170, 152, v.p || '', 'b ta');
 
+  // El alfabeto como una regla numerada.
+  const vAlfabeto = (v, K) => {
+    const X = n => 14 + (n - 1) * 12.5, y = 120, c = x => Math.max(0, Math.min(1, x));
+    let h = K.l(X(1) - 6, y, X(26) + 6, y, 'lm') + Array.from({ length: 26 }, (_, i) => K.l(X(i + 1), y - 4, X(i + 1), y + 4, 'lm')).join('') + K.t(X(1), y + 22, 'A=1', 's tm', 'start') + K.t(X(26), y + 22, 'Z=26', 's tm', 'end');
+    [['S', 19, 'fa', 170], ['O', 15, 'fg', 134], ['L', 12, 'ff', 98]].forEach(([l, n, t, x0], i) => {
+      const k = c(v.n - i * 0.0), x = K.lerp(x0 + (2 - i) * 0, X(n), c(v.n)), yy = K.lerp(40, 80, c(v.n));
+      const sx = K.lerp([134, 170, 206][i], X(n), c(v.n));
+      h += K.r(sx - 15, yy - 18, 30, 34, t, 7) + K.t(sx, yy + 5, l, 'b') + K.f(c(v.n), K.l(X(n), yy + 16, X(n), y - 6, 'la d') + K.t(X(n), y + 22, n, 's'));
+    });
+    let barras = '', x = 24;
+    for (const [n, t] of [[19, 'fa'], [15, 'fg'], [12, 'ff']]) { barras += K.r(x, 158, n * 6.3 - 2, 26, t, 5) + K.t(x + n * 3.15, 176, n, 's'); x += n * 6.3; }
+    h += K.f(c(v.s), barras + K.t(170, 210, '19 + 15 + 12 = 46', 'b ta'));
+    return h + K.f(c(v.a), [['E', 5], ['J', 10], ['O', 15], ['T', 20], ['Y', 25]].map(([l, n]) => VV.chip(X(n) + (n === 25 ? -4 : 0), 20, `${l} ${n}`, 'fg')).join(''));
+  };
   xpLec('pu-cd-1', [
     ['El alfabeto corrido',
       xpMira('dibujo', 'Empecemos por la idea: una clave antigua **corre** el alfabeto unos lugares.', { dib: disco, v: { k: 0, t: '', c: '' }, alto: 232 }, [
@@ -23,11 +37,11 @@
         manijas: [{ k: 'k', min: 0, max: 25, paso: 1, r: 10, en: v => XPK.at(170, 118, 44, 90 + v.k * 360 / 26), de: (x, y, v) => { const k = (Math.atan2(118 - y, x - 170) * 180 / Math.PI - 90) / (360 / 26); return v.k + ((((k - v.k) % 26) + 39) % 26) - 13; } }],
         lee: v => `$\\text{H} \\to \\text{${cif('H', v.k)}}$`, dice: v => `Corrido ${v.k} ${v.k === 1 ? 'lugar' : 'lugares'}: MAR se escribe ${cif('MAR', v.k)}.` }, 'De H a N hay 6 lugares: es la clave de todas las letras.')],
     ['Letras con valor',
-      xpMira('dibujo', 'Segunda idea: otras claves cambian cada letra por su **número**.', { dib: tira, v: { w: 'SOL', n: 0, p: '' }, alto: 168 }, [
+      xpMira('dibujo', 'Segunda idea: otras claves cambian cada letra por su **número**.', { dib: vAlfabeto, v: { n: 0, s: 0, a: 0 }, alto: 222 }, [
         ['A vale 1, B vale 2… hasta Z, que vale 26. ¿Cuánto vale SOL?', {}],
         ['S es la letra 19, O es la 15 y L es la 12.', { n: 1 }],
-        ['Se suman: 19 más 15 más 12 son 46.', { p: '46' }, '$19 + 15 + 12 = 46$'],
-        ['Atajo para contar: E es 5, J es 10, O es 15, T es 20 y Y es 25.', { p: 'E 5 · J 10 · O 15 · T 20 · Y 25' }],
+        ['Se suman: 19 más 15 más 12 son 46.', { s: 1 }, '$19 + 15 + 12 = 46$'],
+        ['Atajo para contar: E es 5, J es 10, O es 15, T es 20 y Y es 25.', { a: 1 }],
       ], 'Memoriza E 5, J 10, O 15, T 20 y cuenta desde la más cercana.'),
       xpHaz('fichas', 'Pon el valor de cada letra de MESA y el total.', { slots: [0, 1, 2, 3].map(i => ({ x: 46 + i * 62, y: 92, w: 56 })).concat([{ x: 302, y: 92, w: 64, et: 'total' }]), fichas: ['13', '5', '19', '1', '38', '37', '12'], meta: ['13', '5', '19', '1', '38'], alto: 140, fondo: K => [...'MESA'].map((l, i) => K.t(46 + i * 62, 58, l, 'B ta')).join(''), pista: 'M está después de la J (10): K 11, L 12, M 13.' }, '$13 + 5 + 19 + 1 = 38$.')],
     ['Bombillos: el binario',

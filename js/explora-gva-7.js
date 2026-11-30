@@ -61,8 +61,9 @@
   ];
   const cuenta = (v, K) => {
     const q = k(v), [M, op, fac] = PASOS[Math.min(q, 3)];
-    let h = K.t(20, 24, q ? 'después de' : 'C =', 's tm', 'start') + (op ? K.t(20, 44, op, 's ta', 'start') : '') + mat(K, 150, 84, M, 's', 30, 24);
-    if (q >= 3) h += [0, 1, 2].map(i => K.c(150 + 30 * (i - 1), 84 + 24 * (i - 1), 13, 'fn')).join('') + mat(K, 150, 84, M, 's ta', 30, 24);
+    let h = K.t(20, 24, q ? 'después de' : 'C =', 's tm', 'start') + (op ? K.t(20, 44, op, 's ta', 'start') : '');
+    if (q >= 3) h += [0, 1, 2].map(i => K.c(150 + 30 * (i - 1), 84 + 24 * (i - 1), 13, 'fn')).join('');
+    h += mat(K, 150, 84, M, q >= 3 ? 's ta' : 's', 30, 24);
     h += K.r(232, 44, 92, 80, 'fn', 8) + K.t(278, 66, 'factor', 's tm') + K.t(278, 98, fac, 'ta');
     if (q >= 4) h += K.t(170, 162, 'diagonal: 1 · 2 · (−1) = −2', 's');
     if (q >= 5) h += K.t(170, 186, 'det C = −2 ÷ (−1) = 2', 's to');

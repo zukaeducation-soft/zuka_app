@@ -18,6 +18,20 @@
     return h + ['coco', 'mora', 'uva', 'café'].map((t, i) => K.t(60, 50 + i * 30, t, 's', 'end')).join('') + K.t(70 + n * u / 2, 22, `${n} ${n === 1 ? 'salsa' : 'salsas'}`, 'tg');
   };
 
+  // Dos casillas y las cifras que caben en cada una.
+  const vCasillas = (v, K) => {
+    let h = K.t(170, 20, '¿cuántos números de 2 cifras distintas?', 's');
+    const filaC = (y, f, quita, tono) => Array.from({ length: 10 }, (_, d) => {
+      const x = 35 + d * 30, no = quita(d);
+      return VV.bola(x, y, 12, f > 0.5 && !no ? tono : 'fc', d) + K.f(f * (no ? 1 : 0), K.l(x - 9, y + 9, x + 9, y - 9, 'lf gr'));
+    }).join('');
+    h += K.t(18, 48, 'decenas: sin el 0', 's ta', 'start') + filaC(72, v.d, d => d === 0, 'fa');
+    h += K.f(v.u, `<circle class="xl lg gr" cx="155" cy="72" r="16"/>`);   // la que se usó de ejemplo
+      h += K.f(v.u, K.t(18, 112, 'unidades: sin la cifra ya usada', 's tg', 'start') + filaC(136, v.u, d => d === 4, 'fg'));
+    const caja = (x, val, t) => K.r(x - 34, 162, 68, 40, t, 10) + K.t(x, 188, val, 'b');
+    h += caja(116, v.d > 0.5 ? '9' : '?', 'fa') + caja(224, v.u > 0.5 ? '9' : '?', 'fg') + K.t(170, 189, '×', 'b');
+    return h + K.f(v.m, K.t(170, 228, '9 · 9 = 81 números', 'b ta'));
+  };
   xpLec('pu-co-1', [
     ['El árbol de opciones',
       xpMira('dibujo', 'Empecemos por la idea: cada decisión **abre ramas**.', { dib: arbol, v: { A: 3, b: 2, n1: 0, n2: 0, e1: ['trigo', 'maíz', 'avena'], e2: ['queso', 'huevo'] }, alto: 215 }, [
@@ -44,11 +58,11 @@
       ], 'Una cosa **o** la otra: se suma. Una cosa **y** después la otra: se multiplica.'),
       xpHaz('fichas', 'Lleva cada situación a su cuenta. Hay 5 camisetas, 3 gorras y 2 lápices.', { slots: [{ x: 88, y: 72, w: 156, h: 100, n: 3, et: 'se suma', ey: -56 }, { x: 252, y: 72, w: 156, h: 100, n: 3, et: 'se multiplica', ey: -56 }], fichas: ['gorra o lápiz', 'gorra y lápiz', 'una sola cosa', 'de cada una'], meta: [['gorra o lápiz', 'una sola cosa'], ['gorra y lápiz', 'de cada una']], alto: 126, pista: '¿Se hacen las dos cosas o solo una?' }, 'Elegir una sola: $3 + 2$ o $5 + 3 + 2$. Elegir de cada una: $3 \\cdot 2$ o $5 \\cdot 3 \\cdot 2$.')],
     ['Casilla por casilla',
-      xpMira('fichas', 'Tercera idea: dibuja **casillas** y escribe en cada una cuántas opciones quedan.', { slots: casa([130, 210], 100, ['decenas', 'unidades']), fichas: ['9', '9', '10'], alto: 150, fondo: (K, v) => K.t(170, 34, v.p || '', 'ta') }, [
+      xpMira('dibujo', 'Tercera idea: dibuja **casillas** y escribe en cada una cuántas opciones quedan.', { dib: vCasillas, v: { d: 0, u: 0, m: 0 }, alto: 236 }, [
         ['¿Cuántos números de dos cifras distintas hay? Dos casillas: decenas y unidades.', {}],
-        ['Se empieza por la casilla más exigente: las decenas no pueden ser 0. Quedan 9 opciones.', { pon: { 0: '9' }, v: { p: '1, 2, 3, 4, 5, 6, 7, 8, 9' } }],
-        ['Para las unidades sí sirve el 0, pero no la cifra ya usada: 10 menos 1 son 9.', { pon: { 1: '9' }, v: { p: '0 sí; la repetida no' } }],
-        ['Se multiplican: 9 por 9, ochenta y un números.', { v: { p: '9 · 9 = 81' } }, '$9 \\cdot 9 = 81$'],
+        ['Se empieza por la casilla más exigente: las decenas no pueden ser 0. Quedan 9 opciones.', { d: 1 }],
+        ['Para las unidades sí sirve el 0, pero no la cifra ya usada: 10 menos 1 son 9.', { u: 1 }],
+        ['Se multiplican: 9 por 9, ochenta y un números.', { m: 1 }, '$9 \\cdot 9 = 81$'],
       ], 'Una casilla por decisión, primero la más exigente, y se multiplican.'),
       xpHaz('fichas', 'Una clave lleva dos vocales distintas y después un dígito. Pon cuántas opciones hay en cada casilla y el total.', { slots: casa([46, 126, 206], 60, ['vocal 1', 'vocal 2', 'dígito']).concat([{ x: 296, y: 60, w: 72, et: 'total' }]), fichas: ['5', '4', '10', '200', '250', '9'], meta: ['5', '4', '10', '200'], alto: 106, fondo: K => K.t(86, 65, '·', 'b') + K.t(166, 65, '·', 'b') + K.t(248, 65, '=', 'b'), pista: 'La segunda vocal no puede ser la primera. Los dígitos van del 0 al 9.' }, '$5 \\cdot 4 \\cdot 10 = 200$ claves.')],
     ['Ahora sí, un problema',

@@ -49,3 +49,27 @@ Medida (30 mundos, 90 lecciones, 1 293 pasos): 263 dibujos, 204 explicaciones de
 
 `tests/explicaciones-vivas.test.js`: emparejado puro de `VIVA`, piezas de `VV` sin `NaN`, boceto sin trazo en estas lecciones, y
 ningún paso de explicación de solo texto fuera del examen en los mundos convertidos (todos al final).
+
+## Los demás cursos de matemáticas (2026-11-30)
+
+El pedido se extendió a Álgebra, Trigonometría, Geometría Vectorial, Geometría Euclidiana y el componente Razonamiento lógico.
+
+1. **Prefijos**: `VIVA.prefijos` suma `alg-`, `trig-`, `geo-`, `euc-` y los 16 mundos `pu-…` de razonamiento. La comprensión lectora
+   (`pu-el-`, `icf-lc-`…) no entra.
+2. **Redibujadas**: las explicaciones que corrían solas y eran renglones de fórmulas o fichas. Álgebra 50, Trigonometría 16,
+   Euclidiana 2 (las demostraciones, ahora con su figura) y Razonamiento lógico 28. Vectorial ya era toda de dibujo: solo se
+   corrieron rótulos que se pisaban (también cinco que venían de antes en Vectorial y Razonamiento). Prácticas sin cambios.
+3. **Se quedan como estaban**: las tablas (`rejilla`) de órdenes, lógica, conteo y dados —la tabla es el dibujo—, las escenas
+   propias (`conjunto`, `angulo`, `recta`, `barras`…) y los diagramas hechos solo de rectángulos (lista `BARRAS` de la prueba).
+4. **Razonamiento lógico pierde el boceto a mano** (spec `2026-11-30-boceto-geometria`): este pedido lo reemplaza por el trazo plano.
+   `js/boceto.js` sigue haciendo el encuadre de sus explicaciones; `BOCETO.on` no hizo falta tocarlo.
+5. **CSS**: las reglas `.lesson:is(...)` de `css/explora.css` solo afectan las ilustraciones `XLAB` y los párrafos de `hoja`, que estos
+   cursos no tienen; se quedan como estaban.
+6. **Pieza nueva**: `VV.persona(x, y, nombre, tono, fantasma)` y `VV.camino(s, banca, puestos)` para filas, mesas y zonas.
+
+Al escribir una escena en un archivo de `js/explora-pu-*.js`, ojo: los nombres de arriba del bloque no deben repetir los que ya hay
+(`fila`, `zonas`, `globo`, `casos`).
+
+Pruebas: la sección «los demás cursos» de `tests/explicaciones-vivas.test.js` (ninguna explicación es solo texto o fichas; cada
+redibujada tiene figura, cambia dos veces o más y no lleva párrafos). Robot: `tests/robot-vivas.js` con cada prefijo y
+`tests/robot-explora.js` (con el recorrido de bienvenida visto y, si el panel está oculto, `requestAnimationFrame` cambiado).
