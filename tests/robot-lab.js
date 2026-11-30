@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -19,6 +19,16 @@ window.__lab = (() => {
     if (filas() === antes) tecla($(sel), 'Enter');
   };
   const LABS = {
+    muestras: {
+      mundo: 'icf-ma-datos', modelo: () => ENCUESTA,
+      async ensayo(e) {
+        $(`.lab-donde [data-m="${e.m}"]`)?.click();
+        $(`.lab-cuantos [data-n="${e.n}"]`)?.click();
+        tecla($('.lab-medir'), 'Enter');   // encuesta y anota
+        await espera(30);
+      },
+      flojos: () => [{ m: 'todos', n: 10 }, { m: 'canchas', n: 25 }, { m: 'club', n: 50 }],
+    },
     doble: {
       mundo: 'icf-ma-proporcion', modelo: () => DOBLE,
       async ensayo(e) {

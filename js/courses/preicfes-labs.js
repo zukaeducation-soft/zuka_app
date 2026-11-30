@@ -15,6 +15,7 @@ const PI_LABS = (() => {
   const plan = (q, params, explain, hint) => ICF.x('lab-planes', q, params, explain, hint);
   const unPlan = { a: [4, 2], b: null, x: 5 };
   const dob = (q, params, explain, hint) => ICF.x('lab-doble', q, params, explain, hint);
+  const enc = (q, params, explain, hint) => ICF.x('lab-muestras', q, params, explain, hint);
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
@@ -77,6 +78,26 @@ const PI_LABS = (() => {
         { meta: 'moda', usa: ['d'], ini: { d: [4, 5, 6, 7, 8] }, pide: { media: 6, mediana: 5, moda: 3 } },
         'El 3 va dos veces y el 5 queda en el centro. Para sumar 30, los dos datos grandes quedan por encima del 5 y suman 19: por ejemplo 8 y 11.',
         'Empieza por la moda y la mediana, que dicen qué datos se repiten y cuál queda en el centro. Al final ajusta los dos más grandes para completar la suma.'),
+    ],
+  }, {
+    world: 'icf-ma-datos', id: 'icf-lab-muestras', lab: true, title: 'Muestras', resumen: 'Cuatro misiones: tamaño de la muestra y sesgo.', tras: 'icf-ma-datos-3',
+    ex: [
+      enc('¿Quiénes quieren un **huerto** en el colegio? Sorteando en **todo el colegio**, haz **3 encuestas de 10** personas y **3 de 50**, y compara cuánto cambian.',
+        { meta: 'tamano', usa: ['n'], ini: { m: 'todos', n: 10 }, frase: 'De una encuesta a otra, los resultados de las muestras de 50 cambian', ops: ['más que los de las muestras de 10', 'menos que los de las muestras de 10', 'nada: siempre dan igual'], va: 1 },
+        'Con 10 personas cada una vale 10 puntos y los resultados saltan mucho. Con 50 quedan juntos, cerca de lo que piensa todo el colegio: el 40 %.',
+        'Haz las tres de un tamaño y luego las tres del otro. En cada tamaño mira qué tan lejos quedan el resultado más alto y el más bajo.'),
+      enc('Compara el **sorteo en todo el colegio** con preguntar solo en el **club de ciencias**: haz **2 encuestas de cada uno** con la **misma cantidad** de personas.',
+        { meta: 'sesgo', usa: ['m', 'n'], ini: { m: 'todos', n: 10 }, frase: 'Preguntando solo en el club de ciencias sale un porcentaje', ops: ['parecido al del sorteo', 'mucho mayor que el del sorteo', 'mucho menor que el del sorteo'], va: 1 },
+        'En el club la mayoría quiere el huerto (cerca de 7 de cada 10), así que esa muestra no se parece al colegio: está sesgada. El sorteo en todo el colegio ronda el 40 %.',
+        'Escoge una cantidad de personas y no la cambies. Cambia solo el lugar y compara los porcentajes que quedan en el cuaderno.'),
+      enc('¿El problema del club se arregla preguntando a más gente? Haz una encuesta de **10** y otra de **50** en el **club de ciencias**, y una de **50** por **sorteo**.',
+        { meta: 'grande', usa: ['m', 'n'], ini: { m: 'club', n: 10 }, frase: 'Aunque se pregunte a 50 personas en el club, el resultado', ops: ['queda igual al del sorteo', 'sigue muy lejos, por arriba del sorteo', 'queda muy por debajo del sorteo'], va: 1 },
+        'Una muestra más grande hace que el resultado varíe menos, pero no corrige el sesgo: aun preguntando a todo el club, sus 50 personas, sale 72 %, lejos del 40 % del colegio.',
+        'Compara las tres filas: dos preguntan en el mismo lugar con distinta cantidad y la otra, en todo el colegio.'),
+      enc('El rector quiere saber qué porcentaje de **todo el colegio** quiere el huerto. Haz la encuesta **más confiable** que se pueda aquí. Cuenta tu **último ensayo**.',
+        { meta: 'mejor', usa: ['m', 'n'], ini: { m: 'canchas', n: 10 } },
+        'La más confiable junta dos cosas: sortear en todo el colegio, para que la muestra se le parezca, y preguntar a la mayor cantidad posible, para que varíe poco.',
+        'Piensa en dos cosas por separado: a quiénes hay que preguntar para que se parezcan al colegio y cuántos conviene que sean.'),
     ],
   }, {
     world: 'icf-cn-electrico', id: 'icf-lab-circuito', lab: true, title: 'Circuitos por casillas', resumen: 'Cuatro misiones: serie, paralelo y voltaje.',

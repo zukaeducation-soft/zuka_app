@@ -1785,6 +1785,11 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-muestras'] = [
+  ['tap', 'Toca las fichas para escoger dónde preguntar y a cuántas personas.', {}],
+  ['tap', 'Toca «Encuestar»: se encienden las personas preguntadas y se anota el resultado.', {}],
+];
+
 GUIDES['lab-doble'] = [
   ['drag', 'Arrastra el punto de arriba; si hay dos tiendas, toca una ficha para cambiar de tienda.', {}],
   ['tap', 'Toca «Medir» (o «Marcar»): tu ensayo se anota en el cuaderno.', {}],

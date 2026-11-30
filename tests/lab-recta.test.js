@@ -58,7 +58,7 @@ test('prueba justa de un solo dato: tres sitios y dos de ellos a 5 de distancia'
 
 test('el laboratorio cuelga de Datos y Gráficas con cuatro misiones completas', () => {
   const l = labDe();
-  assert.equal(U.labs.length, 1);
+  assert.equal(U.labs.filter(l => l.id === 'icf-lab-recta').length, 1);
   assert.equal(l.lab, true); assert.equal(l.llave, 'icf-ma-datos-2', 'se abre con el nivel de promedio y mediana');
   assert.ok(l.title && l.resumen.length > 15);
   assert.equal(l.ex.map(x => x.params.meta).join(), 'extremo,uno,media,moda');

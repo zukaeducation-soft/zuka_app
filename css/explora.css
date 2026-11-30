@@ -1045,3 +1045,14 @@
 .lab-dantes-p { fill: var(--gold); stroke: var(--ink); stroke-width: 1; pointer-events: none; }
 .lab-svg .lab-dq-t, .lab-svg .lab-dv { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lab-svg .lab-dv { fill: var(--c-ink); font-size: 17px; }
+
+/* muestras */
+.lab-persona { fill: var(--mute); opacity: .35; }
+.lab-si { fill: var(--c); stroke: var(--ink); stroke-width: 1.2; }
+.lab-no { fill: var(--bg); stroke: var(--gold); stroke-width: 2.6; }
+.lab-zona { fill: color-mix(in srgb, var(--c) 8%, transparent); stroke: var(--c-ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.lab-svg .lab-res-t { font-weight: 600; }
+.lab-lugares.lab-donde { gap: 6px; }
+.xg .lab-donde .xp-chip { min-width: 0; padding: 0 12px; }
+.lab-punto.otra { fill: none; stroke: var(--c-ink); stroke-width: 2.4; }
+.lab-punto.otra.on { fill: none; stroke: var(--gold); stroke-width: 3.4; }

@@ -356,7 +356,8 @@ cualquier `L(x) = R(x)`). Reutilizables:
   ven al tocar «Medir»; un punto de la gráfica puede decir su `serie` y su ensayo `i`) y `lab-planes` (Funciones Lineales,
   plan `2026-11-30-laboratorio-rectas-planes`: cargo fijo más valor por hora; su plano es la gráfica, `grafica` devuelve
   `null`) y `lab-doble` (Proporciones y Porcentajes, plan `2026-11-30-laboratorio-doble-recta`: abajo solo se ve el dato
-  conocido hasta tocar «Medir»).
+  conocido hasta tocar «Medir») y `lab-muestras` (Datos y Gráficas, plan `2026-11-30-laboratorio-muestras`: resultados de
+  listas fijas, no al azar). Con él queda completa la tanda 2.
   Un botón del aparato actúa **al soltar un toque quieto** (apoyar el dedo para desplazar no cuenta) y el ensayo se anota de
   una vez; la animación solo muestra. Un
   mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL
