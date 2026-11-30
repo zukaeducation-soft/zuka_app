@@ -391,6 +391,9 @@ const WORLDS = (() => {
       ${C(80, 38, 11, TEAL, 1.4)}${C(63, 50, 8, INK, 1)}${C(97, 50, 8, INK, 1)}${D(80, 38, 2, TEAL)}${D(63, 50, 1.4, INK)}${D(97, 50, 1.4, INK)}
       ${[[52, 20], [108, 22], [116, 62], [46, 66]].map(([x, y]) => C(x, y, 4, INK, .8) + L(`M${x - 9} ${y + 3}l5 -1.5`, TEAL, .7)).join('')}
       ${T(28, 44, 'H₂O', INK, 7.5)}${T(134, 44, '°C', TEAL, 8)}`) },
+    'icf-en-base': { name: 'Primeros Pasos', art: plate('icf-en-base', TEAL, `
+      ${L('M48 20h40v22H68l-7 8v-8H48z', INK, 1)}${T(68, 34, 'I am', INK, 8)}${L('M80 44h34v20H104l-6 7v-7H80z', TEAL, 1.2)}${T(97, 57, 'You are', TEAL, 6.5)}
+      ${C(122, 28, 10, INK, 1)}${L('M122 28v-6M122 28l5 2', TEAL, 1.1)}${L('M48 56h22', TEAL, .8)}${L('M48 62h14', INK, .8)}${D(74, 62, 1.6, TEAL)}${T(30, 44, 'Aa', TEAL, 11)}${T(132, 60, '1 2 3', INK, 6)}`) },
     'icf-cn-medir': { name: 'Medir y Leer Datos', art: plate('icf-cn-medir', TEAL, `
       ${L('M44 48h72v14H44z', INK, .9)}${[52, 64, 76, 88, 100, 108].map(x => L(`M${x} 48v6`, INK, .7)).join('')}
       ${L('M52 40V22', TEAL, 1.1)}${L('M52 40h30', TEAL, 1.1)}${L('M52 38l9 -8 8 4 11 -12', TEAL, 1.1)}${D(80, 22, 2, TEAL)}
