@@ -677,6 +677,7 @@ function startLesson(c, l) {
   tutorLeccion(c, l); ov.querySelectorAll('.tutor-btn').forEach(b => { b.onclick = openTutor; });   // tutor de dudas (js/tutor.js)
   document.body.classList.add('in-lesson');   // sin menú inferior: la lección ocupa toda la pantalla
   const root = $('.lesson', ov), body = $('.lesson-body', ov), btn = $('.btn.main', ov), fb = $('.feedback', ov);
+  root.dataset.leccion = l.id;   // la lección dice cuál es (js/boceto.js la reconoce)
   const bar = $('.pbar i', ov), hearts = $('.lesson-top .hearts b', ov);
 
   const revPos = $('.rev-pos', ov);
