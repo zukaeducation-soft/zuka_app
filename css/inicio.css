@@ -30,6 +30,7 @@
 .hc-esc { position: relative; display: block; height: 124px; overflow: hidden; background: radial-gradient(70% 80% at 50% 62%, color-mix(in srgb, var(--c) 34%, var(--card)), color-mix(in srgb, var(--c) 7%, var(--card)) 100%); }
 .hc-plato { --pl: var(--c); --pl-pozo: color-mix(in srgb, var(--c) 34%, var(--card)); position: absolute; left: 50%; bottom: 16px; width: 104px; height: 38px; translate: -50% 0; }
 .hc-plato .pl-lado { top: 5px; bottom: -8px; }
+.comp-plato .pl-lado { top: 4px; bottom: -7px; }
 .hm .hc-art { position: absolute; left: 50%; bottom: 30px; translate: -50% 0; } .hm .hc-art .cart.xl { width: 74px; height: 74px; filter: drop-shadow(0 8px 8px rgba(4, 10, 30, .35)); transition: translate .4s cubic-bezier(.2, 1.4, .4, 1); }
 @media (hover: hover) { .hm .hc-card:hover { border-color: var(--c); } .hm .hc-card:hover .hc-art .cart.xl { translate: 0 -8px; } }
 .hm .hc-body { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 12px 14px; min-width: 0; } .hm .hc-body b { font-size: 17px; line-height: 1.2; max-width: 100%; overflow-wrap: anywhere; } .hm .hc-stats { justify-content: flex-start; margin-top: auto; } .hm .hc-prog { width: 100%; margin-top: 0; } .hm .hc-go { justify-self: start; border: 0; padding: 4px 0 0; font-size: 15px; } .hc-go .i { transition: translate .2s; } .hc-card:hover .hc-go .i { translate: 5px 0; }

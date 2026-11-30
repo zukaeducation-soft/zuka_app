@@ -34,3 +34,10 @@ componente (`PI_BLOCKS`, `blocks` de `preuda.js`) lleva `libros` (Preicfes uno, 
 `libroBloqueHTML` (`js/tienda.js`) pone sus portadas arriba de los mundos: «Leer» con el curso pagado, «Ver muestra» sin él (el
 lector, que al final ofrece los precios); nada si el libro no está publicado o la cuenta es de un colegio. Si la tienda no cargó al
 entrar, `cuentaReintenta` la vuelve a pedir.
+
+## Pantalla «Elige un componente» (2026-11-30)
+
+Pedido: «quita esa opción de ver el paquete y mejora esta interfaz de este curso». Cada componente es una tarjeta (la misma pantalla
+la usa el Preicfes): portada con su figura sobre un plato, avance, «Sigue: …» y «Ver mundos»; sus mundos como láminas en aro que se
+tocan y abren el mundo (`compMundosHTML`, `js/escritorio.js`; fila deslizable en el celular, rejilla en computador); y al pie sus
+libros (`libroBloqueHTML(b, true)`). Se quitaron el estante del curso y «Ver el paquete»; `librosHTML` queda solo para «Mis libros».

@@ -123,7 +123,7 @@ test('la base lo comprueba igual y la app pide los accesos propios, sin los de l
   assert.match(sql, /add column if not exists curso/); assert.match(sql, /on conflict \(id\) do update set curso = excluded\.curso where public\.libros\.curso is null;/, 'se puede repetir');
   assert.match(js, /from\('accesos'\)\.select\('curso,tipo,hasta'\)\.eq\('usuario', uid\)/);
   for (const n of [5, 6, 7, 8, 9]) { assert.ok(fs.existsSync(path.join(ROOT, `brand/libros/${n}.webp`)), `portada ${n}`); assert.match(sql, new RegExp(`\(${n}, '[^']+', '[^']+', 'preicfes'\)`)); }
-  assert.match(read('js/app.js'), /c\.id === 'preicfes'\) && !cuentaDeColegio\(\) \? librosHTML\(false, c\.id\)/);
+  assert.match(read('js/app.js'), /libroBloqueHTML\(b, true\)/, 'cada componente trae sus libros');
   assert.match(js, /ls = Tienda\.libros\.filter\(l => ids\.includes\(l\.id\)\)/, 'el paquete lista, suma y muestra solo sus libros');
   assert.doesNotMatch(js, /tiendaCheck\(Tienda\.libros|librosPaginas\(\)/);
   assert.match(read('js/lector.js'), /l\.curso && !cuentaDeColegio\(\)/, 'a un colegio no se le promete');
@@ -195,4 +195,27 @@ test('si la tienda no cargó al entrar (red), se vuelve a pedir y la pantalla se
   await run(); assert.deepEqual([cargas, pintas], [2, 1]);
   await run(); assert.deepEqual([cargas, pintas], [2, 1], 'ya cargada: no insiste');
   c.Tienda.cargada = false; c.Cuenta.user.offline = true; await run(); assert.equal(cargas, 2, 'sin conexión no');
+});
+
+// ---- los libros del curso van en cada componente; ya no hay estante ni «Ver el paquete» (pedido del 2026-11-30) ----
+test('en la tarjeta del componente los libros van compactos y con su rótulo', () => {
+  ctx.esc = x => String(x); ctx.cuentaEsAdmin = () => true; ctx.cuentaDeColegio = () => false;
+  const T = f('Tienda'), card = f('libroBloqueHTML'), antes = T.libros, l = { curso: 'preuda', publicado: true, version: 1, paginas: 9, muestra: 2 };
+  T.libros = [{ ...l, id: 1, titulo: 'Uno' }, { ...l, id: 2, titulo: 'Dos' }];
+  const h = card({ id: 'r', name: 'Razonamiento lógico', libros: [1, 2] }, true);
+  assert.match(h, /class="td-del-bloques corto"><p>Libros<\/p>/); assert.doesNotMatch(h, /Libro de /); assert.equal((h.match(/data-leer=/g) || []).length, 2);
+  assert.match(card({ id: 'r', name: 'R', libros: [1] }, true), /<p>Libro<\/p>/);
+  T.libros = []; assert.equal(card({ id: 'r', name: 'R', libros: [1] }, true), '', 'sin libros no queda el rótulo suelto');
+  T.libros = antes;
+});
+test('«Mis libros» sigue en Tú y abre el libro; el estante del curso y «Ver el paquete» se quitaron', () => {
+  const T = f('Tienda'), estante = f('librosHTML'), antes = { libros: T.libros, mios: T.mios, propios: T.propios };
+  T.libros = [{ id: 1, curso: 'preuda', titulo: 'Uno', publicado: true, version: 1, paginas: 9 }, { id: 2, curso: 'preuda', titulo: 'Dos', publicado: true, version: 1, paginas: 9 }];
+  T.propios = []; T.mios = [{ libro: 2 }];
+  const h = estante();
+  assert.match(h, /Mis libros/); assert.equal([...h.matchAll(/data-leer="(\d)"/g)].map(m => m[1]).join(), '2');
+  T.mios = []; assert.equal(estante(), '');
+  Object.assign(T, antes);
+  assert.doesNotMatch(read('js/tienda.js'), /Ver el paquete|Libros del Preuniversitario|data-tienda="libros"/);
+  assert.doesNotMatch(read('js/app.js'), /librosHTML\(false|librosHTML\(true/);
 });

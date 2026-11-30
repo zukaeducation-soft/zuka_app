@@ -27,9 +27,14 @@ function dkTramos(c, hecha) {
 }
 
 // Dentro de un curso: los mundos de un componente, en su tarjeta, y de qué consta cada lección, en su fila.
-function dkMundosHTML(c, b) {
-  return `<span class="dk cv-mundos" aria-hidden="true">${c.units.filter(u => u.block === b.id).map(u =>
-    `<span${u.lessons.every(isDone) ? ' class="ok"' : ''}>${esc((WORLDS[u.world] || {}).name || u.title)}</span>`).join('')}</span>`;
+// Los mundos de un componente en su tarjeta (pantalla «Elige un componente»): su lámina en un aro con el avance; se tocan.
+function compMundosHTML(c, b) {
+  return `<div class="comp-mundos" role="group" aria-label="Mundos de ${esc(b.name)}">${c.units.map((u, ui) => {
+    if (u.block !== b.id) return '';
+    const { w, wDone, all, closed } = worldInfo(c, u), n = u.lessons.length;
+    return `<button type="button" class="comp-mundo${all ? ' todo' : ''}${closed ? ' cerrado' : ''}" data-cm="${ui}" style="--c:${mundoColor(c, ui)};--p:${(wDone / n).toFixed(3)}"
+      aria-label="Mundo ${worldNo(c, ui)}: ${esc(w.name)}, ${wDone} de ${n} lecciones${all ? ', completo' : closed ? ', cerrado' : ''}"><span class="cm-aro" aria-hidden="true"><span class="cm-art world-art">${w.art || ''}</span></span><span class="cm-t" aria-hidden="true"><b>${esc(w.name)}</b><small>${all ? 'Completo' : `${wDone} de ${n}`}</small></span></button>`;
+  }).join('')}</div>`;
 }
 function dkLeccionHTML(l) {
   // Las explicaciones se cargan con el curso (js/carga.js): antes de eso, la lista de paquetes dice cuáles lecciones tienen.
@@ -1286,22 +1291,27 @@ function renderComponents(c) {
     <div class="comp-list">${c.blocks.map((b, k) => {
       const bl = ls.filter(l => blockOf(c, l) === b.id), d = bl.filter(isDone).length, nw = c.units.filter(u => u.block === b.id).length;
       const nxt = currentLesson(c, b.id), here = b.id === last;
-      return `<button class="comp-card${here ? ' here' : ''}" data-block="${b.id}" type="button"
-        aria-label="Componente ${k + 1}: ${esc(b.name)}. ${nw} ${nw === 1 ? 'mundo' : 'mundos'}, ${d} de ${bl.length} lecciones${here ? ', aquí ibas' : ''}">
-        ${blockArt(c, b) || `<span class="comp-n" aria-hidden="true">${k + 1}</span>`}
-        <span class="comp-body"><small>Componente ${k + 1}${here ? ' · aquí ibas' : ''}</small><b>${esc(b.name)}</b><span class="comp-desc">${esc(b.desc)}</span>
-          <span class="comp-stats">${nw} ${nw === 1 ? 'mundo' : 'mundos'} · ${bl.length} lecciones${soonOf(c, b).length ? ` · ${soonOf(c, b).length} en preparación` : ''}</span>
-          <span class="comp-prog"><span class="mini-bar"><i style="width:${(d / bl.length) * 100}%"></i></span><small>${d}/${bl.length}</small></span>
-          <span class="comp-next">${nxt ? `${d ? 'Sigue' : 'Empieza'}: ${esc(nxt.title)}` : soonOf(c, b).length ? 'Al día con lo publicado' : 'Componente completado'}</span></span>
-        ${dkMundosHTML(c, b)}
-        <span class="comp-go" aria-hidden="true">${ICON.right}</span></button>`;
+      return `<article class="comp-card${here ? ' here' : ''}">
+        <button class="comp-open" data-block="${b.id}" type="button"
+          aria-label="Componente ${k + 1}: ${esc(b.name)}. ${nw} ${nw === 1 ? 'mundo' : 'mundos'}, ${d} de ${bl.length} lecciones${here ? ', aquí ibas' : ''}">
+          <span class="comp-esc" aria-hidden="true"><span class="comp-plato"><i class="pl-lado"></i><span class="pl-cara"></span></span>${blockArt(c, b) || `<span class="comp-n">${k + 1}</span>`}</span>
+          <span class="comp-body"><small>Componente ${k + 1}${here ? ' · aquí ibas' : ''}</small><b>${esc(b.name)}</b><span class="comp-desc">${esc(b.desc)}</span>
+            <span class="comp-stats">${nw} ${nw === 1 ? 'mundo' : 'mundos'} · ${bl.length} lecciones${soonOf(c, b).length ? ` · ${soonOf(c, b).length} en preparación` : ''}</span>
+            <span class="comp-prog"><span class="mini-bar"><i style="width:${(d / bl.length) * 100}%"></i></span><small>${d}/${bl.length}</small></span></span>
+          <span class="comp-go"><span class="comp-next">${nxt ? `${d ? 'Sigue' : 'Empieza'}: ${esc(nxt.title)}` : soonOf(c, b).length ? 'Al día con lo publicado' : 'Componente completado'}</span><span class="comp-entrar">Ver mundos ${ICON.right}</span></span></button>
+        ${compMundosHTML(c, b)}
+        ${libroBloqueHTML(b, true)}</article>`;
     }).join('')}</div>
     ${doneN === ls.length && !soonOf(c).length ? `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>` : ''}
-    ${simIcfHTML(c)}${(c.id === 'preuda' || c.id === 'preicfes') && !cuentaDeColegio() ? librosHTML(false, c.id) : ''}</div>
+    ${simIcfHTML(c)}</div>
     ${gymFabHTML(c, courseLevelUi(c, null, { done: S.done, last: S.lastLesson }))}
   </div>`;
   view.querySelectorAll('[data-block]').forEach(b => b.onclick = () => {
     openBlock = { course: c.id, id: b.dataset.block }; renderLearn(); $('[data-back]', view)?.focus({ preventScroll: true });
+  });
+  view.querySelectorAll('[data-cm]').forEach(b => b.onclick = () => {   // un mundo se abre de una vez
+    const i = +b.dataset.cm;
+    openBlock = { course: c.id, id: c.units[i].block }; openWorld = { course: c.id, i }; renderLearn(); $('[data-back]', view)?.focus({ preventScroll: true });
   });
   $('[data-continue]', view)?.addEventListener('click', () => startLesson(c, cur));
   bindCourseHead(); bindAccesoAviso(); bindGymFab(c); bindLibros(view); simIcfBind(view);
@@ -1830,7 +1840,7 @@ function renderProfile() {
   const sigue = pfGuarda();   // un repintado desde afuera no mueve la página, ni el foco, ni borra el nombre a medias
   view.innerHTML = `<div class="profile"><div class="pf">
     ${pfCarneHTML()}${tuInstHTML()}${pfMetaHTML()}${pfMapaHTML()}${pfLogrosHTML()}${pfCursosHTML()}
-    <div class="pf-cuenta">${cuentaCard()}</div>${librosHTML(true)}
+    <div class="pf-cuenta">${cuentaCard()}</div>${librosHTML()}
     ${saved.length ? `<section class="pf-c pf-saved"><div class="pf-cab"><h2>Clips guardados</h2></div>${saved.map(({ c, l }) =>
       `<button class="saved-row" data-${l.fact ? 'curio' : 'lesson'}="${l.id}" style="--c:${c.color}">${ICON.bookmark}<span><b>${esc(l.title)}</b><small>${esc(c.name)}</small></span></button>`).join('')}</section>` : ''}
   </div></div>`;

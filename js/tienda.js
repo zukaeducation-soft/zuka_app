@@ -490,32 +490,25 @@ function tiendaListo(p) {
 }
 
 // ---------- libros dentro de la app ----------
-// Estante en la portada del Preuniversitario o del Preicfes y en «Tú».
-function librosHTML(soloMios = false, curso = 'preuda') {
-  let ls = Tienda.libros.filter(l => (soloMios ? libroListo(l) && libroTengo(l.id) : cursoLibro(l) === curso));
-  const pre = curso === 'preuda';
-  if (!soloMios && !pre) ls = ls.filter(libroListo);   // del Preicfes solo los que ya se pueden leer
-  if (!ls.length || (!soloMios && pre && !Tienda.arts.length)) return '';
-  const que = l => (libroListo(l) && libroMio(l.id) ? 'leer' : cursoLibro(l) === 'preuda' ? 'ver en la tienda' : 'ver la muestra');
-  return `<section class="td-estante"><div class="acct-head"><h2>${soloMios ? 'Mis libros' : pre ? 'Libros del Preuniversitario' : 'Libros del Preicfes'}</h2>${soloMios || !pre ? '' : '<button class="link-btn" type="button" data-tienda="libros">Ver el paquete</button>'}</div>
-    ${!soloMios && cursoTraeLibros(curso) ? '<p class="td-incluye">Vienen en digital con el curso.</p>' : ''}
-    <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-libro="${l.id}" aria-label="${esc(l.titulo)}: ${que(l)}">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>${que(l) === 'leer' ? 'Leer' : esc(l.subtitulo)}</small></button>`).join('')}</div></section>`;
+// «Mis libros» en «Tú». Dentro del curso, cada componente muestra los suyos (libroBloqueHTML).
+function librosHTML() {
+  const ls = Tienda.libros.filter(l => libroListo(l) && libroTengo(l.id));
+  if (!ls.length) return '';
+  return `<section class="td-estante"><div class="acct-head"><h2>Mis libros</h2></div>
+    <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-leer="${l.id}" aria-label="${esc(l.titulo)}: leer">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>Leer</small></button>`).join('')}</div></section>`;
 }
-// Los libros del componente abierto, arriba de sus mundos: se leen de un toque, o se ve la muestra.
-function libroBloqueHTML(block) {
+// Los libros de un componente: arriba de sus mundos y, en versión corta, en su tarjeta. Se leen de un toque, o se ve la muestra.
+function libroBloqueHTML(block, corto = false) {
   if (!block || !block.libros || cuentaDeColegio()) return '';
   const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l)).map(l => {
-    const mio = libroMio(l.id);
+    const mio = libroMio(l.id), nota = mio ? `${l.paginas} páginas` : corto ? 'Muestra gratis' : 'Completo al comprar el curso';
     return `<button type="button" class="td-del-bloque" data-leer="${l.id}">${tiendaPortada(l.id)}
-      <span><small>Libro de ${esc(block.name)}</small><b>${esc(l.titulo)}</b><small>${mio ? `${l.paginas} páginas` : 'Completo al comprar el curso'}</small><em>${mio ? 'Leer' : 'Ver muestra'}</em></span></button>`;
+      <span>${corto ? '' : `<small>Libro de ${esc(block.name)}</small>`}<b>${esc(l.titulo)}</b><small>${nota}</small><em>${mio ? 'Leer' : 'Ver muestra'}</em></span></button>`;
   });
-  return cartas.length ? `<div class="td-del-bloques">${cartas.join('')}</div>` : '';
+  return cartas.length ? `<div class="td-del-bloques${corto ? ' corto' : ''}">${corto ? `<p>${cartas.length === 1 ? 'Libro' : 'Libros'}</p>` : ''}${cartas.join('')}</div>` : '';
 }
 function bindLibros(root) {
-  root.querySelectorAll('[data-tienda]').forEach(b => { b.onclick = () => openTienda(b.dataset.tienda); });
-  root.querySelectorAll('[data-leer]').forEach(b => { b.onclick = () => openLector(+b.dataset.leer); });   // en el componente: leer o muestra
-  // En el estante: lo propio se lee; del Preuniversitario sin comprar, a la tienda; de otro curso, la muestra.
-  root.querySelectorAll('[data-libro]').forEach(b => { b.onclick = () => { const l = Tienda.libros.find(x => x.id === +b.dataset.libro); return l && libroListo(l) && (libroMio(l.id) || cursoLibro(l) !== 'preuda') ? openLector(l.id) : openTienda('libros'); }; });
+  root.querySelectorAll('[data-leer]').forEach(b => { b.onclick = () => openLector(+b.dataset.leer); });
 }
 // Al cerrar sesión no queda nada de la cuenta.
 function tiendaFuera() {

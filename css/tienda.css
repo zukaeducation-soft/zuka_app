@@ -78,6 +78,15 @@
 .td-del-bloque b { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
 .td-del-bloque em { margin-top: 4px; padding: 8px 18px; border-radius: 10px; background: var(--brand); color: var(--on-brand); font-style: normal; font-weight: 600; font-size: 14px; }
 .td-del-bloque:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.td-del-bloques.corto { flex-direction: column; flex-wrap: nowrap; gap: 8px; margin: 0; padding: 14px; border-top: 1px solid var(--line); }
+.td-del-bloques.corto > p { margin: 0 2px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.corto .td-del-bloque { flex: none; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; max-width: none; padding: 10px 12px 10px 10px; background: color-mix(in srgb, var(--c, var(--brand)) 7%, var(--card)); }
+.corto .td-del-bloque .td-portada { width: 46px; }
+.corto .td-del-bloque > span { grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px; align-items: center; justify-items: start; }
+.corto .td-del-bloque b { grid-column: 1; font-size: 15.5px; } .corto .td-del-bloque small { grid-column: 1; }
+.corto .td-del-bloque em { grid-column: 2; grid-row: 1 / span 2; margin: 0; padding: 8px 14px; white-space: nowrap; }
+@media (max-width: 374px) { .corto .td-del-bloque > span { grid-template-columns: minmax(0, 1fr); } .corto .td-del-bloque em { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 4px; } }
+@media (hover: hover) { .td-del-bloque:hover { border-color: var(--brand); } }
 .td-lomo { display: grid; gap: 6px; align-content: start; max-width: 190px; text-align: left; color: var(--ink); }
 .td-lomo b { font-size: 14.5px; line-height: 1.2; }
 .td-lomo small { color: var(--mute); font-size: 13px; }
