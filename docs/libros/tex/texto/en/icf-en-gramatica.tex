@@ -1,0 +1,1065 @@
+% Capítulo «Gramática en contexto» (mundo icf-en-gramatica de la app). Libro 5, Inglés, capítulo 3.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Explicaciones en español; ejemplos, textos y
+% ejercicios en inglés. Todo original; no repite los ejemplos ni los textos de la app.
+% Comandos locales (prefijo \icfengramatica…):
+%   \icfengramaticaB            hueco sin número dentro de una oración
+%   \icfengramaticaHueco{n}     hueco numerado de un texto con huecos
+%   \icfengramaticaAviso{ancho}{texto}  aviso o letrero enmarcado
+\providecommand{\icfengramaticaB}{\rule[-.3ex]{9mm}{.4pt}}
+\providecommand{\icfengramaticaHueco}[1]{\mbox{\textbf{(#1)}\,\rule[-.3ex]{10mm}{.4pt}}}
+\providecommand{\icfengramaticaAviso}[2]{\begin{tikzpicture}\node[draw=znoche,line width=.9pt,rounded corners=2pt,
+  fill=zhielo!25,inner sep=2.5mm,text width=#1,align=center,font=\zsf\footnotesize] {#2};\end{tikzpicture}}
+%   \icfengramaticaSub{título}  como \subtitulo, pero sin dejar el título solo al pie de una columna
+\providecommand{\icfengramaticaSub}[1]{\par\vspace{3mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\nopagebreak[4]\vspace{1mm}}
+
+\capitulo{Gramática\\en contexto}{%
+  \lista{3.1}{Verbs and tenses}
+  \lista{3.2}{Small words that matter}
+  \lista{3.3}{Comparing things}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \draw[ztinta,line width=.6pt,-{Stealth[length=2mm]}] (0,22)--(82,22);
+    \foreach \x/\t in {12/yesterday,46/now,74/tomorrow}{\draw[ztinta,line width=.5pt] (\x,20.6)--(\x,23.4); \node[font=\zsf\tiny,text=zgris] at (\x,18.2) {\t};}
+    \fill[zcoral] (12,22) circle (1.3); \node[font=\zsf\scriptsize\itshape,text=zcoral,anchor=south] at (12,24) {went};
+    \draw[zverde,line width=2.2pt,line cap=round] (22,32)--(46,32); \fill[zverde] (22,32) circle (1.3);
+    \node[font=\zsf\scriptsize\itshape,text=zverde!80!black,anchor=south] at (34,34) {has lived \dots\ since};
+    \fill[zazul] (46,22) circle (1.3); \node[font=\zsf\scriptsize\itshape,text=zazul,anchor=south] at (46,24) {is reading};
+    \fill[zambar] (74,22) circle (1.3); \node[font=\zsf\scriptsize\itshape,text=zambar!80!black,anchor=south] at (74,24) {will call};
+    \foreach \x/\w/\t in {0/14/in,16/10/on,28/7/at}{\fill[zviol!18] (\x,3) rectangle ++(\w,7); \draw[zviol,line width=.5pt] (\x,3) rectangle ++(\w,7);
+      \node[font=\zsf\scriptsize\bfseries,text=zviol] at (\x+\w/2,6.5) {\t};}
+    \foreach \x/\h/\t in {48/4/tall,59/7/taller,70/10/the tallest}{\fill[zambar!25] (\x,3) rectangle ++(6,\h); \draw[zambar,line width=.5pt] (\x,3) rectangle ++(6,\h);
+      \node[font=\zsf\tiny,text=ztinta,anchor=north] at (\x+3,2.2) {\t};}
+  \end{tikzpicture}}{%
+  En la prueba de inglés hay preguntas que no piden saber qué significa una palabra, sino qué \emph{forma} debe tener. Aparece
+  un texto corto con huecos y, para cada hueco, varias formas de la misma palabra o varias palabras pequeñas parecidas. Todas
+  suenan a inglés; solo una encaja con el resto de la oración. Este capítulo trata de encontrar la pista que lo decide.
+
+  Primero estudiará el verbo: el presente simple y el continuo, el pasado, el presente perfecto, el pasado continuo y las
+  maneras de hablar del futuro, con las palabras de tiempo que escogen cada uno. Después, las palabras pequeñas que más se
+  confunden: \textit{in, on, at}, \textit{many} y \textit{much}, los conectores y los relativos \textit{who, which, where}. Al
+  final aprenderá a comparar: \textit{cheaper than}, \textit{as good as}, \textit{the best}, \textit{twice as big as}.
+
+  La regla de oro del capítulo es una sola: el hueco se decide mirando alrededor. Una palabra de tiempo (\textit{yesterday},
+  \textit{since}), el sujeto (\textit{she}, \textit{they}), lo que viene después (\textit{than}, \textit{of all}) o el sentido de
+  la oración. Las explicaciones van en español; los ejemplos y los ejercicios, en inglés y en el formato de la prueba: un texto,
+  un hueco y tres opciones.}
+
+% =====================================================================
+\seccion{Verbs and tenses}
+\begin{entrada}
+\begin{repaso}
+  \item Los pronombres sujeto: \textit{I, you, he, she, it, we, they}.
+  \item El verbo \textit{be}: \textit{am, is, are} en presente y \textit{was, were} en pasado.
+  \item En español el verbo también cambia con el tiempo: «trabajo», «trabajé», «he trabajado», «trabajaré».
+\end{repaso}
+\introduccion Dos amigos le escriben al mismo tiempo. Uno dice \textit{I lost my wallet}; el otro, \textit{I have lost my
+wallet}. En español los dos mensajes se traducirían casi igual, «perdí la billetera» y «he perdido la billetera». En inglés no
+son iguales: el primero cuenta algo que pasó; el segundo lo amarra al ahora ---la billetera sigue perdida y quizá su amigo
+necesite ayuda ya---. El inglés marca con mucho cuidado \emph{cuándo} pasa algo y si ya terminó; por eso en un texto con huecos
+casi siempre hay que escoger entre varias formas del mismo verbo. Esta sección responde:
+\begin{center}\itshape ¿Qué pista de la oración dice qué forma del verbo va en el hueco?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.1 de Inglés. En la app subrayas la forma del verbo en oraciones cortas y ubicas los hechos de un relato en su
+momento; aquí están las tablas de formas, las palabras de tiempo que deciden cada caso y muchos más textos con huecos.}
+
+\tema{El presente: lo de siempre y lo de ahora} En inglés hay dos presentes. El \textbf{presente simple} habla de costumbres,
+horarios y cosas que son verdad siempre; el \textbf{presente continuo} habla de lo que está pasando ahora mismo o en estos días.
+
+\begin{definicion}{Presente simple y presente continuo}
+{\small\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize\bfseries}p{15mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & {\zsf\footnotesize\bfseries Presente simple} & {\zsf\footnotesize\bfseries Presente continuo (\textit{am / is / are} + -ing)} \\ \midrule
+Afirmativa & \textit{I work. She works.} & \textit{I am working. She is working.} \\
+Negativa & \textit{I don't work. She doesn't work.} & \textit{I'm not working. She isn't working.} \\
+Pregunta & \textit{Do you work? Does she work?} & \textit{Are you working? Is she working?} \\ \midrule
+Uso & costumbres, horarios, verdades generales & lo que pasa en este momento o en esta temporada \\
+Pistas & \textit{every day, usually, often, always, never, on Mondays} & \textit{now, right now, at the moment, this week, Look!, Listen!} \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Con \textit{he, she, it} el presente simple lleva \textbf{-s}: \textit{works}. Se escribe \textbf{-es} después de \textit{s, sh,
+ch, x, o} (\textit{watches, goes}); consonante + \textit{y} pasa a \textbf{-ies} (\textit{studies}); \textit{have} pasa a
+\textit{has}.
+\end{definicion}
+
+La \textbf{-s} de la tercera persona es la letra que más se pierde en el examen. Hay una regla que evita el error: la oración
+lleva una sola marca de «él o ella». Si ya está en el auxiliar (\textit{does}, \textit{doesn't}), el verbo vuelve a la forma
+base, sin \textit{-s}.
+
+\begin{ejemplo}{La -s que se va al auxiliar}
+Complete con el verbo entre paréntesis. (a) \textit{My aunt \icfengramaticaB{} (sell) arepas near the stadium.}
+(b) \textit{She \icfengramaticaB{} (not / open) on Mondays.} (c) \textit{\icfengramaticaB{} she \icfengramaticaB{} (make) them
+with cheese?}
+
+\solucion (a) \textit{My aunt} equivale a \textit{she}, y es una costumbre: \textit{sells}. (b) La negación del presente simple
+se hace con \textit{doesn't} + forma base: \textit{She doesn't open on Mondays}. La marca de tercera persona ya está en
+\textit{doesn't}; por eso \textit{doesn't opens} es un error. (c) La pregunta funciona igual: \textit{Does she make them with
+cheese?} \fin
+\end{ejemplo}
+
+\tema{Simple o continuo} La pista casi siempre está escrita: una palabra de frecuencia (\textit{every Sunday}) pide el simple;
+una señal de ahora (\textit{Listen!}, \textit{at the moment}) pide el continuo. Hay además un grupo de verbos que describen
+estados y no acciones ---\textit{know, like, love, want, need, understand, believe, belong}---, y que casi nunca van en
+continuo aunque se hable de este momento.
+
+\begin{ejemplo}{Dos presentes en la misma casa}
+(a) \textit{Listen! My neighbour \icfengramaticaB{} (sing) again.} (b) \textit{My neighbour \icfengramaticaB{} (sing) in a choir
+every Sunday.} (c) \textit{Sorry, I \icfengramaticaB{} (not / understand) this word.}
+
+\solucion (a) \textit{Listen!} dice que está pasando ahora: \textit{is singing}. (b) \textit{Every Sunday} es una costumbre:
+\textit{sings}. (c) Aunque el problema es de este momento, \textit{understand} es un verbo de estado: \textit{I don't
+understand this word}. La forma \textit{I'm not understanding} se oye a veces, pero en el examen la respuesta esperada es el
+presente simple. \fin
+\end{ejemplo}
+
+\tema{El pasado simple} El pasado simple cuenta algo que empezó y terminó en un momento del pasado. Es el tiempo de los relatos.
+
+\begin{definicion}{Pasado simple}
+\textbf{Afirmativa}: los verbos regulares añaden \textbf{-ed} (\textit{worked, played}); se escribe \textit{-d} si el verbo
+termina en \textit{e} (\textit{lived}), \textit{-ied} tras consonante + \textit{y} (\textit{studied}) y se dobla la última
+consonante en verbos cortos como \textit{stop, plan} (\textit{stopped, planned}). Los irregulares tienen su propia forma.
+\textbf{Negativa}: \textit{didn't} + forma base (\textit{I didn't work}). \textbf{Pregunta}: \textit{Did} + sujeto + forma base
+(\textit{Did you work?}). La forma es la misma para todas las personas; solo \textit{be} cambia: \textit{I / he / she / it
+was}, \textit{you / we / they were}.
+\par\smallskip
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}X>{\itshape}X>{\itshape}X|>{\itshape}X>{\itshape}X>{\itshape}X@{}}\toprule
+\multicolumn{1}{@{}l}{\zsf\scriptsize\bfseries base} & \multicolumn{1}{l}{\zsf\scriptsize\bfseries pasado} & \multicolumn{1}{l|}{\zsf\scriptsize\bfseries participio} &
+\multicolumn{1}{l}{\zsf\scriptsize\bfseries base} & \multicolumn{1}{l}{\zsf\scriptsize\bfseries pasado} & \multicolumn{1}{l@{}}{\zsf\scriptsize\bfseries participio} \\ \midrule
+be & was / were & been & leave & left & left \\
+become & became & become & make & made & made \\
+begin & began & begun & meet & met & met \\
+buy & bought & bought & see & saw & seen \\
+come & came & come & take & took & taken \\
+find & found & found & teach & taught & taught \\
+give & gave & given & think & thought & thought \\
+go & went & gone & write & wrote & written \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Un viernes en pasado}
+Ponga los verbos en pasado. \textit{Last Friday our class (visit) a cheese farm. We (take) a bus at six, and the trip (last)
+three hours. The farmer (show) us her cows and (give) each of us a piece of fresh cheese. Nobody (want) to go home.}
+
+\solucion \textit{Last Friday} marca un momento terminado: todo el relato va en pasado simple. Los regulares añaden
+\textit{-ed}: \textit{visited, lasted, showed, wanted}. Los irregulares cambian: \textit{take} $\rightarrow$ \textit{took} y
+\textit{give} $\rightarrow$ \textit{gave}. Si alguien pregunta \textit{Did you like the cheese?}, el verbo va en forma base
+después de \textit{did}; \textit{Did you liked…?} lleva dos marcas de pasado y es un error. \fin
+\end{ejemplo}
+
+\tema{¿Terminó o llega hasta hoy?} El presente perfecto es el tiempo que más se confunde, porque se parece a «he trabajado»
+pero no se usa igual. Su idea central es que \emph{conecta el pasado con el ahora}.
+
+\begin{definicion}{Presente perfecto}
+Se forma con \textit{have} o \textit{has} + \textbf{participio}: \textit{I have worked, she has worked} (contracciones
+\textit{I've, she's}); negativa \textit{haven't, hasn't}; pregunta \textit{Have you…?, Has she…?} Se usa para
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item algo que empezó en el pasado y \textbf{sigue}: \textit{We have lived here since 2020};
+  \item una \textbf{experiencia}, sin decir cuándo: \textit{Have you ever tried lulo juice?};
+  \item un \textbf{resultado} que importa ahora: \textit{I have lost my wallet} (y no la encuentro).
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(42,0);
+  \draw[ztinta,line width=.5pt] (30,-1.2)--(30,1.2); \node[font=\zsf\tiny\bfseries,text=ztinta] at (30,-3.2) {now};
+  \foreach \x in {3,8,13}{\fill[zcoral] (\x,0) circle (.9);}
+  \node[font=\zsf\tiny,text=zcoral,align=left,anchor=north west] at (0,-2) {yesterday\\last week\\two days ago\\in 2019};
+  \draw[zverde,line width=1.6pt] (16,5)--(30,5); \fill[zverde] (16,5) circle (.9);
+  \node[font=\zsf\tiny,text=zverde!80!black,align=left,anchor=south west] at (14,7) {since, for, ever,\\already, yet, just};
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=south] at (8,1.5) {saw};
+  \node[font=\zsf\tiny\bfseries,text=zverde!80!black,anchor=north] at (23,4) {have seen};
+\end{tikzpicture}}{A la izquierda, momentos terminados: pasado simple. El puente que llega hasta ahora es el presente perfecto.}
+
+La pista, otra vez, es la palabra de tiempo (figura 3.1.1).
+
+\begin{propiedad}{Las palabras de tiempo escogen el tiempo}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries Pasado simple: terminó, tiene fecha} & {\zsf\footnotesize\bfseries Presente perfecto: llega hasta hoy o no tiene fecha} \\ \midrule
+\textit{yesterday, last week, last year, two days ago, in 2019, when I was a child, When…?, What time…?} &
+\textit{since, for, ever, never, already, yet, just, so far, recently, How long…?} \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+\textit{Since} va con el \textbf{punto} en que algo empezó (\textit{since 2019, since Monday, since I was ten}); \textit{for}
+va con la \textbf{duración} (\textit{for seven years, for two weeks}).
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(40,0);
+  \draw[ztinta,line width=.5pt] (6,-1.2)--(6,1.2); \node[font=\zsf\tiny,text=zgris] at (6,-3.4) {2019};
+  \draw[ztinta,line width=.5pt] (34,-1.2)--(34,1.2); \node[font=\zsf\tiny,text=zgris] at (34,-3.4) {now};
+  \draw[zverde,line width=1.8pt] (6,4)--(34,4);
+  \node[font=\zsf\tiny\itshape,text=zverde!80!black,anchor=north] at (20,3) {for seven years};
+  \fill[zcoral] (6,4) circle (1.1);
+  \draw[zcoral,-{Stealth[length=1.3mm]},line width=.5pt] (6,10.5)--(6,5.6);
+  \node[font=\zsf\tiny\itshape,text=zcoral,anchor=south] at (6,10.5) {since 2019};
+  \node[font=\zsf\tiny\itshape,text=ztinta,anchor=south] at (24,7) {has played};
+\end{tikzpicture}}{\textit{Since} señala el punto en que empezó; \textit{for} mide el tramo. Los dos llegan hasta ahora.}
+
+\begin{ejemplo}{Tres maneras de decir lo mismo}
+Daniela empezó a tocar el violín hace siete años, en 2019, y todavía lo toca. Escriba la idea con \textit{since}, con
+\textit{for} y con \textit{ago}.
+
+\solucion Mientras la actividad sigue, va el presente perfecto (figura 3.1.2):
+\begin{center}\itshape Daniela has played the violin since 2019.\\ Daniela has played the violin for seven years.\end{center}
+Con \textit{ago} se habla del momento en que empezó, que ya terminó; por eso va el pasado simple: \textit{Daniela started
+playing the violin seven years ago}. Las tres oraciones dicen lo mismo con tiempos distintos. También vale \textit{has been
+playing} (presente perfecto continuo), que subraya que la actividad no se ha detenido. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Pasado simple o presente perfecto?}
+(a) \textit{I \icfengramaticaB{} (see) a whale last December.} (b) \textit{I \icfengramaticaB{} (never / see) a whale.}
+(c) \textit{\icfengramaticaB{} you \icfengramaticaB{} (finish) the project yet?} (d) \textit{When \icfengramaticaB{} you
+\icfengramaticaB{} (arrive) in Cartagena?}
+
+\solucion (a) \textit{Last December} es un momento terminado: \textit{saw}. (b) Una experiencia de toda la vida, sin fecha:
+\textit{I have never seen a whale}. (c) \textit{Yet} pide presente perfecto: \textit{Have you finished the project yet?}
+(d) \textit{When} pregunta por un momento, y los momentos van en pasado: \textit{When did you arrive in Cartagena?} La forma
+\textit{When have you arrived?} es un error típico del hispanohablante. \fin
+\end{ejemplo}
+
+\tema{Lo que estaba pasando} Un relato tiene acciones cortas que hacen avanzar la historia y acciones largas que forman el
+fondo. Las largas van en pasado continuo.
+
+\begin{definicion}{Pasado continuo}
+Se forma con \textit{was} o \textit{were} + verbo con \textbf{-ing}: \textit{I / he / she / it was working}, \textit{you / we
+/ they were working}; negativa \textit{wasn't, weren't}; pregunta \textit{Was she working?, Were they working?} Se usa para
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item una acción larga que estaba en curso cuando otra corta (en pasado simple) la interrumpió;
+  \item dos acciones largas que pasaban al mismo tiempo: \textit{While I was studying, my sister was cooking};
+  \item describir la escena de fondo de un relato: \textit{It was raining and the streets were empty.}
+\end{itemize}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[ztinta,line width=.5pt,-{Stealth[length=1.6mm]}] (0,0)--(40,0);
+  \draw[zazul,line width=2.4pt,line cap=round] (4,4)--(34,4);
+  \node[font=\zsf\tiny\itshape,text=zazul,anchor=north] at (11,2.6) {was cooking};
+  \draw[zcoral,line width=.9pt,line join=round] (22,17)--(19.5,11)--(22.5,11)--(20,4.8);
+  \fill[zcoral] (20,4) circle (.9);
+  \node[font=\zsf\tiny\itshape,text=zcoral,anchor=south] at (21,17.3) {the lights went out};
+\end{tikzpicture}}{La acción larga (\textit{was} + -ing) ya estaba pasando; la corta (pasado simple) la interrumpe.}
+
+\textit{While} suele ir con la acción larga y \textit{when} con la corta (figura 3.1.3), pero lo que de verdad decide es la
+idea: ¿algo \emph{estaba pasando}, o \emph{pasó}?
+
+\begin{ejemplo}{When cambia el orden de los hechos}
+(a) \textit{The lights went out while I \icfengramaticaB{} (cook).} (b) \textit{When the teacher came in, the students
+\icfengramaticaB{} (talk).} (c) \textit{When the teacher came in, the students \icfengramaticaB{} (stand) up.}
+
+\solucion (a) \textit{While} anuncia la acción larga: \textit{was cooking}. (b) Los estudiantes ya hablaban antes de que
+entrara la profesora: \textit{were talking}. (c) Primero entró la profesora y \emph{después} se pusieron de pie:
+\textit{stood up}. Con \textit{when}, el pasado continuo dice «ya estaba pasando»; el pasado simple, «pasó enseguida». \fin
+\end{ejemplo}
+
+\tema{Mañana} El inglés no tiene un solo futuro. Escoge la forma según qué tan decidido o seguro está lo que va a pasar.
+
+\begin{definicion}{Formas del futuro}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape\raggedright\arraybackslash}p{19mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries\upshape Forma} & {\zsf\footnotesize\bfseries Uso} & {\zsf\footnotesize\bfseries Ejemplo} \\ \midrule
+will + base & predicción u opinión; decisión en el momento; promesa & \textit{I think it will be sunny. I'll help you.} \\
+be going to + base & plan ya decidido; predicción con una evidencia que se ve & \textit{We're going to paint the house. Look at those clouds: it's going to rain.} \\
+am / is / are + -ing & cita o compromiso acordado, con fecha & \textit{I'm seeing the dentist on Friday.} \\
+presente simple & horarios fijos & \textit{The train leaves at 6:15.} \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+\textbf{Primer condicional}: \textit{If} + presente, \textit{will} + base: \textit{If it rains, we will stay at home.}
+\end{definicion}
+
+Una trampa frecuente: en la parte del \textit{if}, y también después de \textit{when, before, after, as soon as} y
+\textit{until}, el futuro se dice con \textbf{presente}. Se escribe \textit{I'll call you when I arrive}, no \textit{when I will
+arrive}; \textit{If it rains}, no \textit{If it will rain}.
+
+\begin{ejemplo}{Cuatro futuros}
+(a) \textit{Look at that boy on the wall! He \icfengramaticaB{} (fall).} (b) \textit{A: The phone is ringing. B: I
+\icfengramaticaB{} (answer) it.} (c) \textit{I \icfengramaticaB{} (meet) Carolina at the library at four; we agreed
+yesterday.} (d) \textit{If the bus \icfengramaticaB{} (be) late, we \icfengramaticaB{} (miss) the first song.}
+
+\solucion (a) Hay una evidencia que se ve: \textit{He's going to fall}. (b) Una decisión tomada en el momento:
+\textit{I'll answer it}. (c) Una cita acordada: \textit{I'm meeting Carolina} (también vale \textit{I'm going to meet}).
+(d) Primer condicional: \textit{If the bus is late, we will miss the first song}. \fin
+\end{ejemplo}
+
+\tema{Formas casi iguales} Las opciones de un hueco suelen ser primas: \textit{became, become, has become}; \textit{still,
+already, yet}. Para el verbo, la regla es mecánica: después de \textit{have, has} o \textit{had} va el \textbf{participio}
+(\textit{has become, has gone, has written}); solo, con una fecha, va el \textbf{pasado} (\textit{became in 2017, went
+yesterday}). Para las palabras de tiempo, sirve esta tabla:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}>{\itshape}p{12mm}>{\raggedright\arraybackslash}p{27mm}>{\raggedright\arraybackslash}p{31mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries\upshape Palabra} & {\zsf\footnotesize\bfseries Significa} & {\zsf\footnotesize\bfseries Dónde va} & {\zsf\footnotesize\bfseries\upshape Ejemplo} \\ \midrule
+still & todavía, sigue igual & antes del verbo principal; después de \textit{be} & She still lives with her parents. It's still raining. \\
+already & ya (antes de lo esperado) & entre \textit{have} y el participio & I've already paid. \\
+yet & todavía no; ¿ya? & al final, en negativas y preguntas & I haven't paid yet. Have you paid yet? \\
+just & acaba de & entre \textit{have} y el participio & The bus has just left. \\ \bottomrule
+\end{tabularx}\end{center}
+
+\begin{ejemplo}{Un texto con huecos}
+Escoja la opción que completa cada hueco.
+\textit{Mónica \icfengramaticaHueco{1} a professional cyclist in 2017. Since then, she \icfengramaticaHueco{2} more than
+forty races. She is thirty-six now, but she \icfengramaticaHueco{3} trains six days a week.}
+\par\smallskip
+{\small\noindent
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{\quad}l@{}}
+(1) & A. \textit{become} & B. \textit{became} & C. \textit{has become} \\
+(2) & A. \textit{won} & B. \textit{has won} & C. \textit{wins} \\
+(3) & A. \textit{still} & B. \textit{already} & C. \textit{yet} \\
+\end{tabular}}
+
+\solucion (1) \textbf{B}. \textit{In 2017} es una fecha terminada: pasado simple. \textit{Become} es la forma base o el
+participio, y \textit{has become} choca con la fecha. (2) \textbf{B}. \textit{Since then} pide presente perfecto: desde 2017
+hasta hoy. (3) \textbf{A}. Sigue entrenando: \textit{still}. \textit{Already} va entre \textit{has} y el participio y dice
+«ya, antes de lo esperado»; \textit{yet} va al final de negativas y preguntas. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo decidir la forma del verbo en un hueco}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Busque la palabra de tiempo: \textit{yesterday, ago, since, for, now, tomorrow, if, when, while}.
+  \item Mire el sujeto: \textit{he, she, it} o un nombre en singular piden \textit{-s}, \textit{has}, \textit{was},
+    \textit{does}.
+  \item Mire el auxiliar que ya está: después de \textit{have / has} va el participio; después de \textit{do, does, did,
+    will, can, to}, la forma base; después de \textit{am, is, are, was, were}, la forma en \textit{-ing}.
+  \item Lea la oración entera con la opción puesta: ¿dice lo que el texto quiere decir?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item \textit{For} no siempre pide presente perfecto. \textit{I lived in Pasto for three years} dice que ya no vive allí;
+    \textit{I have lived in Pasto for three years} dice que sigue viviendo allí.
+  \item «Ya terminé» se dice \textit{I have already finished}; pero si se dice la hora, va el pasado: \textit{I finished at
+    five}.
+  \item Para algo que pasó \emph{antes} de otro hecho pasado se usa el pasado perfecto, \textit{had} + participio:
+    \textit{When we arrived at the cinema, the film had started.}
+  \item En el examen la opción equivocada casi nunca es absurda: es una forma real del mismo verbo puesta en el lugar
+    equivocado. Por eso no basta con que «suene bien».
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\textit{My neighbour Rosa is a nurse. She \icfengramaticaB{} at the city hospital since 2018.}
+\par\vspace{2mm}
+\opc{A}{\textit{works}}
+\opc{B}{\textit{has worked}}
+\opc{C}{\textit{worked}}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zcoral}{\textbf{A} es presente simple. En español se diría «trabaja en el hospital desde 2018», pero en inglés
+\textit{since} pide presente perfecto.}
+\trampa{zverde}{\textbf{B es la correcta.} Empezó en 2018 y sigue trabajando allí: \textit{since} + presente perfecto.}
+\trampa{zcoral}{\textbf{C} es pasado simple: diría que ya terminó, y \textit{since} llega hasta hoy.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba la forma correcta del verbo entre paréntesis.}
+\begin{probs}
+  \item \textit{Every morning my father \icfengramaticaB{} (drink) two cups of coffee.} \res{\textit{drinks}.}
+  \item \textit{Be quiet! The baby \icfengramaticaB{} (sleep).} \res{\textit{is sleeping}.}
+  \item \textit{We \icfengramaticaB{} (not / go) to school last Monday because it was a holiday.} \res{\textit{didn't go}.}
+  \item \textit{Laura \icfengramaticaB{} (know) the answer, but she is too shy to say it.} \res{\textit{knows} (verbo de estado).}
+  \item \textit{How long \icfengramaticaB{} you \icfengramaticaB{} (have) that jacket?} \res{\textit{have you had}.}
+  \item \textit{While we \icfengramaticaB{} (wait) for the bus, a dog came and sat next to us.} \res{\textit{were waiting}.}
+\end{probs}
+\grupo{En los problemas 7 a 12 complete con \textit{since, for, ago, already, still} o \textit{yet}.}
+\begin{probs}
+  \item \textit{I haven't eaten anything \icfengramaticaB{} breakfast.} \res{\textit{since}.}
+  \item \textit{They moved to Medellín three years \icfengramaticaB.} \res{\textit{ago}.}
+  \item \textit{My grandmother has had the same cat \icfengramaticaB{} twelve years.} \res{\textit{for}.}
+  \item \textit{Is your brother \icfengramaticaB{} at the university? He started ten years ago!} \res{\textit{still}.}
+  \item \textit{We don't need tickets: Pedro has \icfengramaticaB{} bought them.} \res{\textit{already}.}
+  \item \textit{The test results aren't on the website \icfengramaticaB.} \res{\textit{yet}.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{The Friday night market}{Texto original · crónica}
+Every Friday, the main street of my town \icfengramaticaHueco{1} (become) a night market. It \icfengramaticaHueco{2} (start)
+in 2015, when five families \icfengramaticaHueco{3} (decide) to sell food there. Since then, the market
+\icfengramaticaHueco{4} (grow) a lot: now there are more than forty stands. Last Friday, while I \icfengramaticaHueco{5} (buy)
+empanadas, I \icfengramaticaHueco{6} (meet) my old English teacher. Next month the town \icfengramaticaHueco{7} (celebrate)
+the market's birthday with a concert in the park.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 13 a 16 use el texto «The Friday night market».}
+\begin{probs}
+  \item Escriba los huecos (1) y (2) y diga qué palabra del texto decide cada uno. \res{(1) \textit{becomes}: \textit{every
+    Friday} es una costumbre y el sujeto es singular. (2) \textit{started}: \textit{in 2015} es una fecha terminada.}
+  \item Escriba los huecos (3) y (4).
+    \res{(3) \textit{decided}; (4) \textit{has grown}, por \textit{since then}.}
+  \item Escriba los huecos (5) y (6). ¿Cuál de las dos acciones era la larga? \res{(5) \textit{was buying}, la acción larga;
+    (6) \textit{met}, la corta que pasó en medio.}
+  \item Escriba el hueco (7). ¿Hay más de una forma correcta? \res{\textit{will celebrate} o \textit{is going to celebrate}
+    (también \textit{is celebrating}, si ya está acordado): es un plan para el mes próximo.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{A message from Valentina}{Texto original · mensaje}
+Hi, Sam! Sorry I \icfengramaticaHueco{17} your call yesterday. I \icfengramaticaHueco{18} dinner with my grandparents, and my
+phone was in my bag. Guess what? I \icfengramaticaHueco{19} a new job last week! I started on Monday, and I
+\icfengramaticaHueco{20} already met all my new colleagues. They are really nice. Talk soon!
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 17 a 20 escoja la opción que completa cada hueco del mensaje.}
+\begin{probs}
+  \item Hueco (17). \abc{\textit{miss}}{\textit{missed}}{\textit{have missed}} \res{B. \textit{Yesterday} pide pasado simple.}
+  \item Hueco (18). \abc{\textit{was having}}{\textit{have had}}{\textit{am having}} \res{A. Era la acción larga que estaba en curso cuando llegó la llamada.}
+  \item Hueco (19). \abc{\textit{find}}{\textit{found}}{\textit{have found}} \res{B. \textit{Last week} es un momento terminado.}
+  \item Hueco (20). \abc{\textit{have}}{\textit{has}}{\textit{am}} \res{A. Presente perfecto con \textit{I}: \textit{I have already met}.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué es incorrecta la oración \textit{Yesterday I have seen a very good film}? \res{\textit{Yesterday} es un momento
+    terminado y pide pasado simple: \textit{Yesterday I saw a very good film}. El presente perfecto no va con fechas ni momentos
+    terminados.}
+  \item Explique la diferencia entre \textit{When I arrived, my mother cooked dinner} y \textit{When I arrived, my mother was
+    cooking dinner}. \res{En la primera, la mamá empezó a cocinar después de que llegué; en la segunda, ya estaba cocinando
+    cuando llegué.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Small words that matter}
+\begin{entrada}
+\begin{repaso}
+  \item Sustantivos en singular y plural: \textit{a book, two books; a child, three children}.
+  \item Los artículos \textit{a, an, the}.
+  \item El pasado simple y el presente perfecto (sección 3.1).
+\end{repaso}
+\introduccion Una turista pregunta en la recepción de un hotel a qué hora abre el museo. Le contestan: \textit{It opens at nine
+on Sundays, but in December it opens every day.} En una sola oración hay tres palabras de dos letras ---\textit{at},
+\textit{on}, \textit{in}---, y cambiar una por otra la volvería rara o falsa. En español las tres se dirían «a», «los» y «en».
+Las palabras pequeñas del inglés (preposiciones, cuantificadores, conectores y relativos) no se traducen palabra por palabra;
+se escogen por lo que tienen alrededor. Esta sección responde:
+\begin{center}\itshape ¿Qué hay alrededor del hueco que decide la palabra pequeña?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.2 de Inglés. En la app subrayas la preposición, el cuantificador o el conector que completa oraciones cortas y
+unes las ideas de un texto; aquí están las tablas completas, las excepciones y muchos más ejercicios.}
+
+\tema{Dónde está algo} Las preposiciones de lugar se aprenden mejor con un dibujo que con una lista (figura 3.2.1).
+\begin{center}\small
+\begin{tabular}{@{}>{\itshape}l l@{\qquad}>{\itshape}l l@{}}\toprule
+in & dentro & between & entre dos \\
+on & encima, tocando & behind & detrás \\
+under & debajo & in front of & delante \\
+next to & al lado & opposite & enfrente, al otro lado \\ \bottomrule
+\end{tabular}\end{center}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zgris!25] (1,10) rectangle (35,11.6); \draw[ztinta,line width=.5pt] (1,10) rectangle (35,11.6);
+  \draw[ztinta,line width=.8pt] (3,10)--(3,0); \draw[ztinta,line width=.8pt] (33,10)--(33,0);
+  \draw[zambar,line width=.6pt,fill=zambar!10] (5,11.6) rectangle (16,20);
+  \fill[zcoral] (10.5,14.6) circle (2.2);
+  \fill[zazul!40] (5.5,20) rectangle (15.5,21.8); \draw[zazul,line width=.5pt] (5.5,20) rectangle (15.5,21.8);
+  \draw[zverde,line width=.6pt,fill=zverde!20] (19,11.6) -- (19.5,17) -- (24.5,17) -- (25,11.6) -- cycle;
+  \draw[zverde,line width=.6pt] (25,15.8) arc (90:-90:1.6 and 1.4);
+  \fill[zviol!40] (18,3.5) ellipse (5 and 2.6); \fill[zviol!40] (23.3,6) circle (1.9);
+  \node[font=\zsf\tiny\itshape,text=zcoral] at (10.5,18.4) {in};
+  \node[font=\zsf\tiny\itshape,text=zazul,anchor=south] at (10.5,22.2) {on};
+  \node[font=\zsf\tiny\itshape,text=zverde!80!black,anchor=south] at (22,17.4) {next to};
+  \node[font=\zsf\tiny\itshape,text=zviol,anchor=west] at (26,3) {under};
+\end{tikzpicture}}{La pelota está \textit{in the box}; el libro, \textit{on the box}; la taza, \textit{next to the box}; el gato,
+\textit{under the table}.}
+
+\begin{ejemplo}{Describir un dibujo}
+Mire la figura 3.2.1 y complete. (a) \textit{The ball is \icfengramaticaB{} the box.} (b) \textit{The book is \icfengramaticaB{}
+the box.} (c) \textit{The cup is \icfengramaticaB{} the box.} (d) \textit{The cat is \icfengramaticaB{} the table.}
+
+\solucion (a) \textit{in}, (b) \textit{on}, (c) \textit{next to}, (d) \textit{under}. Una precisión que el examen aprovecha:
+\textit{in front of} es «delante de» (\textit{the chair is in front of the window}), mientras que
+\textit{opposite} es «enfrente, al otro lado» (\textit{the bakery is opposite the bank}, al otro lado de la calle). En español
+ambas pueden decirse «frente a». \fin
+\end{ejemplo}
+
+\tema{In, on, at} Las tres sirven para el tiempo y para el lugar, y siguen la misma idea: \textit{in} para lo más grande o lo que
+encierra, \textit{on} para lo intermedio o una superficie, \textit{at} para un punto exacto (figura 3.2.2).
+
+\begin{definicion}{In, on, at}
+{\small\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize\bfseries}p{11mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & {\zsf\footnotesize\bfseries\itshape in} & {\zsf\footnotesize\bfseries\itshape on} & {\zsf\footnotesize\bfseries\itshape at} \\ \midrule
+Tiempo & meses, años, estaciones, partes del día: \textit{in May, in 2030, in winter, in the morning} &
+días y fechas: \textit{on Friday, on 3 June, on my birthday, on Monday morning} &
+horas y momentos: \textit{at 6:45, at noon, at night, at the end of the class} \\[2pt]
+Lugar & dentro de un espacio; ciudades y países: \textit{in the kitchen, in Pereira, in Peru} &
+superficies, pisos, líneas: \textit{on the wall, on the second floor, on the bus} &
+un punto o el sitio de una actividad: \textit{at the door, at the bus stop, at school, at home} \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\w/\p/\t/\c in {16/40/in/{2026, July, summer}/zazul,8/32/on/{Friday, 20 July}/zverde,0/24/at/{7:30, noon}/zambar}{%
+    \fill[\c!16] (20-\w/2,\y) rectangle (20+\w/2,\y+7); \draw[\c,line width=.5pt] (20-\w/2,\y) rectangle (20+\w/2,\y+7);
+    \node[font=\zsf\scriptsize\bfseries\itshape,text=\c,anchor=west] at (21-\w/2,\y+3.5) {\p};
+    \node[font=\zsf\tiny,text=ztinta,anchor=east] at (19+\w/2,\y+3.5) {\t};}
+\end{tikzpicture}}{Del más grande al más pequeño: \textit{in} un año o un mes, \textit{on} un día, \textit{at} una hora.}
+
+Hay palabras que ya traen su propio tiempo y van \textbf{sin preposición}: \textit{next, last, this, every, tomorrow,
+yesterday}. Se dice \textit{I'll see you next Friday}, no \textit{on next Friday}; \textit{We met last year}, no \textit{in last
+year}.
+
+\begin{ejemplo}{Del año al minuto}
+Complete con \textit{in}, \textit{on} o \textit{at}: \textit{My cousin was born \icfengramaticaB{} 2009, \icfengramaticaB{} a
+Tuesday in March, \icfengramaticaB{} ten past four \icfengramaticaB{} the morning, \icfengramaticaB{} a small hospital
+\icfengramaticaB{} Popayán.}
+
+\solucion Se baja de lo grande a lo pequeño: \textit{in 2009} (año), \textit{on a Tuesday} (día), \textit{at ten past four}
+(hora), \textit{in the morning} (parte del día), \textit{in a small hospital} (dentro de un edificio) e \textit{in Popayán}
+(ciudad). Observe que con un día concreto la parte del día cambia: \textit{in the morning}, pero \textit{on Tuesday morning}.
+\fin
+\end{ejemplo}
+
+\tema{¿Se puede contar?} En inglés, la palabra que dice «mucho» o «poco» depende de si el sustantivo se puede contar
+(\textit{one egg, two eggs}) o no (\textit{water}: no se dice \textit{two waters} para hablar del líquido).
+
+\begin{definicion}{Contables e incontables}
+{\small\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize\bfseries}p{20mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+ & {\zsf\footnotesize\bfseries Contables (tienen plural)} & {\zsf\footnotesize\bfseries Incontables (sin plural)} \\ \midrule
+Ejemplos & \textit{a book, two eggs, friends, people} & \textit{water, rice, money, information, advice, homework, furniture, news} \\
+¿Cuántos? & \textit{How many…?} & \textit{How much…?} \\
+Mucho & \textit{many} & \textit{much} \\
+Algunos, algo & \textit{a few} & \textit{a little} \\
+Pocos, poco & \textit{few} & \textit{little} \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Sirven para los dos: \textit{a lot of, some, any, no, enough}. \textit{Much} y \textit{many} se usan sobre todo en negativas y
+preguntas; en afirmativas es más natural \textit{a lot of}. Un incontable va con el verbo en singular: \textit{The news is
+good.}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\y in {2/2,7/2,12/2,4.5/7,9.5/7}{\draw[zambar,line width=.5pt,fill=zambar!15] (\x,\y) ellipse (2 and 2.5);}
+  \node[font=\zsf\tiny,text=zambar!80!black,align=center] at (7,15) {\textit{eggs}\\\textit{many, a few}};
+  \fill[zazul!25] (24.6,0) -- (33.4,0) -- (33.9,8) -- (24.1,8) -- cycle;
+  \draw[ztinta,line width=.6pt] (24,13)--(25,0)--(33,0)--(34,13);
+  \node[font=\zsf\tiny,text=zazul,align=center] at (29,17.5) {\textit{water}\\\textit{much, a little}};
+\end{tikzpicture}}{Los huevos se cuentan uno por uno; el agua se mide. Cada lado tiene sus palabras.}
+
+\begin{ejemplo}{Contar o medir}
+(a) \textit{How \icfengramaticaB{} brothers and sisters do you have?} (b) \textit{We don't have \icfengramaticaB{} time; the bus
+leaves in five minutes.} (c) \textit{Can I give you \icfengramaticaB{} advice?} (d) \textit{The news \icfengramaticaB{} (be)
+surprising.}
+
+\solucion (a) Hermanos se cuentan: \textit{many}. (b) El tiempo, en este sentido, no se cuenta: \textit{much}. (c)
+\textit{Advice} es incontable: \textit{some advice} o \textit{a piece of advice}; \textit{an advice} es un error, aunque en
+español se diga «un consejo». (d) \textit{News} termina en \textit{s} pero es incontable y singular: \textit{The news is
+surprising}. \fin
+\end{ejemplo}
+
+\begin{propiedad}{Con a o sin a}
+\textit{A few} y \textit{a little} tienen sentido \textbf{positivo}: hay algunos, alcanza. \textit{Few} y \textit{little} tienen
+sentido \textbf{negativo}: casi no hay, no alcanza. La diferencia es una sola letra, y cambia el mensaje.
+\end{propiedad}
+
+\begin{ejemplo}{Una letra cambia el mensaje}
+¿Cuáles de estas oraciones traen una buena noticia? (a) \textit{Few people came to the talk, so it was cancelled.} (b)
+\textit{A few people came to the talk, so we had a nice conversation.} (c) \textit{I have a little money: I can buy you a
+juice.} (d) \textit{I have little money: I can't buy anything today.}
+
+\solucion (b) y (c). En (b), \textit{a few} dice que vino algo de gente, suficiente para conversar; en (a), \textit{few} dice que
+casi nadie vino, y por eso se canceló. En (c), \textit{a little money} alcanza para un jugo; en (d), \textit{little money} no
+alcanza para nada. Los conectores \textit{so} y la segunda parte de cada oración confirman el sentido. \fin
+\end{ejemplo}
+
+\tema{Unir ideas} Un conector dice cómo se relacionan dos ideas. Para escogerlo hay que responder dos preguntas: qué relación
+hay entre ellas (el sentido) y qué viene después del hueco (la gramática).
+
+\begin{definicion}{Conectores}
+{\small\begin{tabularx}{\linewidth}{@{}>{\zsf\footnotesize\bfseries}p{16mm}>{\raggedright\arraybackslash}p{42mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+Relación & {\zsf\footnotesize\bfseries Conectores} & {\zsf\footnotesize\bfseries\upshape Ejemplo} \\ \midrule
+Suma & \textit{and, also, too, as well as} & She speaks French and Italian. \\
+Contraste & \textit{but}; \textit{although} + oración; \textit{However,} al empezar oración; \textit{despite} + sustantivo o -ing & Although it was late, the shop was open. Despite the rain, we played. \\
+Causa & \textit{because} + oración; \textit{because of} + sustantivo & We stayed in because of the storm. \\
+Resultado & \textit{so, therefore} & The road was closed, so we took the train. \\
+Propósito & \textit{to} + verbo; \textit{so that} + oración & I'm saving money to buy a bike. \\
+Condición & \textit{if}; \textit{unless} (= si no) & You can't enter unless you have a ticket. \\
+Tiempo & \textit{when, while, before, after, until} & Wait here until I come back. \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Sentido y gramática}
+(a) \textit{The match was cancelled \icfengramaticaB{} the storm.} (b) \textit{The match was cancelled \icfengramaticaB{} it was
+raining hard.} (c) \textit{\icfengramaticaB{} the storm, the fans stayed in the stadium.} (d) \textit{The tickets were
+expensive. \icfengramaticaB, we bought them.} (e) \textit{I was hungry, \icfengramaticaB{} I made a sandwich.}
+
+\solucion (a) y (b) expresan la misma causa, pero en (a) sigue un sustantivo (\textit{the storm}): \textit{because of}; en (b)
+sigue una oración con sujeto y verbo (\textit{it was raining}): \textit{because}. (c) Lo que pasó es contrario a lo esperado y
+sigue un sustantivo: \textit{Despite} (o \textit{In spite of}); \textit{Although the storm} no sirve, porque le falta el verbo.
+(d) Contraste al empezar una oración, con coma: \textit{However}. (e) Hambre $\rightarrow$ sándwich es un resultado:
+\textit{so}. \fin
+\end{ejemplo}
+
+\tema{Who, which, where} Los relativos unen una oración a un sustantivo para decir \emph{cuál} es o para dar un dato más de él.
+
+\begin{definicion}{Pronombres relativos}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}p{11mm}>{\raggedright\arraybackslash}p{40mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+who & personas & The man who called you is my uncle. \\
+which & cosas y animales & The shoes which I bought are too small. \\
+that & personas o cosas (nunca después de coma) & The film that we saw was long. \\
+where & lugares, cuando allí pasa algo & This is the school where my mother studied. \\
+whose & de quién es algo (posesión) & I know a girl whose brother plays in a band. \\
+when & momentos & I remember the day when we met. \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Si la información es un dato extra entre comas, se usa \textit{who} o \textit{which}, nunca \textit{that}:
+\textit{My school, which is very old, has a library.}
+\end{definicion}
+
+Entre \textit{where} y \textit{which} hay una prueba sencilla: si la oración que sigue queda completa añadiendo
+\textit{there} («allí»), va \textit{where}; si al verbo le falta un objeto (\textit{it}, «lo»), va \textit{which} o
+\textit{that}.
+
+\begin{ejemplo}{¿Persona, cosa o lugar?}
+(a) \textit{The woman \icfengramaticaB{} sold me this bike lives near the school.} (b) \textit{The bike \icfengramaticaB{} I
+bought is too small for me.} (c) \textit{That's the hospital \icfengramaticaB{} I was born.} (d) \textit{I have a friend
+\icfengramaticaB{} father is a pilot.} (e) \textit{Cartagena is a city \icfengramaticaB{} many tourists visit.}
+
+\solucion (a) Persona: \textit{who} (o \textit{that}). (b) Cosa: \textit{which} o \textit{that}. (c) \textit{I was born
+there} es completa: \textit{where}. (d) El papá es \emph{del} amigo: \textit{whose}. (e) La trampa: Cartagena es un lugar, pero
+el verbo \textit{visit} necesita un objeto (\textit{many tourists visit it}); por eso va \textit{which} o \textit{that}, no
+\textit{where}. Compare con \textit{a city where many tourists stay}, que sí queda completa con \textit{there}. \fin
+\end{ejemplo}
+
+\tema{Somebody, anybody, nobody} Estas palabras se arman con \textit{some, any, no, every} y un final:
+\textit{-body} o \textit{-one} (persona), \textit{-thing} (cosa), \textit{-where} (lugar).
+\begin{center}\small
+\begin{tabular}{@{}l>{\itshape}l>{\itshape}l>{\itshape}l@{}}\toprule
+{\zsf\footnotesize\bfseries Cuándo} & {\zsf\footnotesize\bfseries\upshape persona} & {\zsf\footnotesize\bfseries\upshape cosa} & {\zsf\footnotesize\bfseries\upshape lugar} \\ \midrule
+afirmativas y ofrecimientos & somebody, someone & something & somewhere \\
+negativas y preguntas & anybody, anyone & anything & anywhere \\
+con verbo afirmativo (ya niega) & nobody, no one & nothing & nowhere \\
+todos & everybody, everyone & everything & everywhere \\ \bottomrule
+\end{tabular}\end{center}
+En inglés estándar va \textbf{una sola negación} por oración: \textit{I didn't see anybody} o \textit{I saw nobody}, nunca
+\textit{I didn't see nobody}, aunque en español se diga «no vi a nadie». Y \textit{everybody} va con verbo en singular:
+\textit{Everybody is here}.
+
+\Needspace{35mm}\begin{ejemplo}{Una sola negación}
+(a) \textit{Is there \icfengramaticaB{} in the bathroom?} (b) \textit{\icfengramaticaB{} called you, but they didn't leave a
+name.} (c) \textit{I looked everywhere, but I found \icfengramaticaB.} (d) Corrija: \textit{I didn't tell nobody your secret.}
+(e) \textit{\icfengramaticaB{} in my family \icfengramaticaB{} (like) spicy food.}
+
+\solucion (a) Pregunta: \textit{anybody} (o \textit{anyone}). (b) Afirmativa, persona desconocida: \textit{Somebody}
+(o \textit{Someone}). (c) El verbo \textit{found} es afirmativo; la negación la pone la palabra: \textit{nothing}. (d)
+\textit{I didn't tell anybody your secret} o \textit{I told nobody your secret}. (e) \textit{Everybody in my family likes
+spicy food}: singular. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger la palabra pequeña}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mire qué viene después del hueco: una hora, un día o un mes (\textit{at, on, in}); un sustantivo (\textit{despite,
+    because of, during}); una oración con sujeto y verbo (\textit{although, because, while}).
+  \item Si es un sustantivo, pregúntese si se cuenta: \textit{many, a few} o \textit{much, a little}.
+  \item Si el hueco señala algo que se acaba de nombrar: ¿es persona, cosa o lugar? ¿Al verbo que sigue le falta un objeto?
+  \item Si el hueco une dos ideas: ¿se suman, se oponen, una causa la otra?
+  \item Lea la oración con la opción puesta: la correcta cumple la gramática \emph{y} el sentido.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item \textit{During} va con un sustantivo que nombra un evento (\textit{during the class}); \textit{for}, con una duración
+    (\textit{for two hours}). Se dice \textit{I slept during the film}, pero \textit{I slept for two hours}.
+  \item \textit{Home} es especial: \textit{at home}, pero \textit{go home} y \textit{come home}, sin \textit{to}.
+  \item \textit{People} es plural: \textit{many people}, \textit{people are}; \textit{a person} es el singular.
+  \item \textit{Although} y \textit{but} expresan el mismo contraste, pero no van juntos: \textit{Although it was late, but
+    the shop was open} es un error.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\textit{We wanted to make pancakes, but there was only \icfengramaticaB{} milk in the fridge, so we went to the shop.}
+\par\vspace{2mm}
+\opc{A}{\textit{a few}}
+\opc{B}{\textit{a little}}
+\opc{C}{\textit{many}}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zcoral}{\textbf{A} tiene un sentido parecido («unos pocos»), pero es para contables, y la leche no se cuenta.}
+\trampa{zverde}{\textbf{B es la correcta.} \textit{Milk} es incontable y \textit{only a little} dice que había algo, pero no
+alcanzaba: por eso fueron a la tienda.}
+\trampa{zcoral}{\textbf{C} es para contables y, además, choca con \textit{only} y con el sentido: si hubiera mucha leche, no
+habrían ido a comprar.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 complete con \textit{in, on} o \textit{at}.}
+\begin{probs}
+  \item \textit{The concert starts \icfengramaticaB{} 8:30.} \res{\textit{at}.}
+  \item \textit{We have English class \icfengramaticaB{} Tuesdays and Thursdays.} \res{\textit{on}.}
+  \item \textit{My birthday is \icfengramaticaB{} September.} \res{\textit{in}.}
+  \item \textit{There's a strange insect \icfengramaticaB{} the wall.} \res{\textit{on}.}
+  \item \textit{I'll meet you \icfengramaticaB{} the bus stop.} \res{\textit{at}.}
+  \item \textit{People here go to the beach \icfengramaticaB{} the afternoon.} \res{\textit{in}.}
+\end{probs}
+\grupo{En los problemas 7 a 10 escoja \textit{much, many, a few} o \textit{a little}.}
+\begin{probs}
+  \item \textit{How \icfengramaticaB{} money do you need?} \res{\textit{much}.}
+  \item \textit{I only have \icfengramaticaB{} friends in this city, but they are very good friends.} \res{\textit{a few}.}
+  \item \textit{Add \icfengramaticaB{} salt to the soup, but not too much.} \res{\textit{a little}.}
+  \item \textit{There weren't \icfengramaticaB{} people at the meeting.} \res{\textit{many}.}
+\end{probs}
+\grupo{En los problemas 11 a 14 complete con \textit{who, where, although} o \textit{so}.}
+\begin{probs}
+  \item \textit{This is the lake \icfengramaticaB{} my father taught me to swim.} \res{\textit{where}.}
+  \item \textit{The girl \icfengramaticaB{} won the race is only fourteen.} \res{\textit{who}.}
+  \item \textit{\icfengramaticaB{} it was very late, the bakery was still open.} \res{\textit{Although}.}
+  \item \textit{The bus didn't come, \icfengramaticaB{} we walked home.} \res{\textit{so}.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 15 y 16 use el aviso de la biblioteca.}
+{\centering\icfengramaticaAviso{50mm}{\textbf{SCHOOL LIBRARY}\\[1mm]
+Open (a)~\rule{6mm}{.4pt} weekdays, 7 a.m. -- 4 p.m.\\
+(b)~\rule{6mm}{.4pt} Saturdays: 8 a.m. -- 12 noon\\
+Closed (c)~\rule{6mm}{.4pt} December\\[1mm]
+Students (d)~\rule{6mm}{.4pt} lose a book must replace it.\\
+Please don't eat (e)~\rule{6mm}{.4pt} the reading room.}\par}
+\begin{probs}
+  \item Complete los huecos (a), (b) y (c). \res{(a) \textit{on}; (b) \textit{On}; (c) \textit{in}.}
+  \item Complete los huecos (d) y (e). ¿Puede un estudiante devolver un libro un sábado a la 1 p.m.? \res{(d) \textit{who};
+    (e) \textit{in}. No: los sábados la biblioteca cierra a las 12 del mediodía.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{The kite festival}{Texto original · blog de viajes}
+Every year \icfengramaticaHueco{17} August, my town has a kite festival. People \icfengramaticaHueco{18} live in the city come
+by the hundreds, \icfengramaticaHueco{19} the road from the city is long and bad. There are not \icfengramaticaHueco{20} hotels,
+so many visitors sleep in tents near the river. On the last night, everybody flies a kite with a small light, and the sky looks
+full of slow stars.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 17 a 20 escoja la opción que completa cada hueco del texto.}
+\begin{probs}
+  \item Hueco (17). \abc{\textit{on}}{\textit{in}}{\textit{at}} \res{B. Con un mes va \textit{in}.}
+  \item Hueco (18). \abc{\textit{which}}{\textit{who}}{\textit{where}}
+  \item Hueco (19). \abc{\textit{although}}{\textit{because}}{\textit{so}} \res{A. Vienen a pesar de que la carretera es mala: contraste.}
+  \item Hueco (20). \abc{\textit{much}}{\textit{many}}{\textit{little}}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué \textit{an information} es un error? ¿Cómo se dice «una información»? \res{\textit{Information} es incontable: no
+    lleva \textit{an} ni plural. Se dice \textit{some information} o \textit{a piece of information}.}
+  \item Explique por qué \textit{Despite it was cold, we went out} es incorrecta y escriba dos versiones correctas.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Comparing things}
+\begin{entrada}
+\begin{repaso}
+  \item Adjetivos comunes: \textit{big, small, cheap, expensive, old, new, good, bad}.
+  \item El verbo \textit{be} en presente y en pasado (sección 3.1).
+  \item \textit{Much} y \textit{a little} (sección 3.2).
+\end{repaso}
+\introduccion En una tienda, el vendedor le muestra dos celulares y dice: \textit{This one is cheaper, but that one is faster.
+And this is the most popular phone in the shop.} En dos oraciones comparó tres veces: más barato, más rápido, el más popular.
+En inglés el adjetivo cambia de forma (\textit{-er}, \textit{more}, \textit{-est}, \textit{most}) y casi siempre llega con una
+palabra compañera (\textit{than}, \textit{the}, \textit{as}) que lo delata. Esta sección responde:
+\begin{center}\itshape ¿Qué palabra vecina dice qué forma del adjetivo va en el hueco?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 3.3 de Inglés. En la app subrayas la comparación correcta en oraciones cortas y pintas lo que un texto dice de dos
+ciudades; aquí están las reglas de ortografía, los irregulares, las comparaciones con números y más textos.}
+
+\tema{El adjetivo: dónde va y qué no cambia} Antes de comparar hace falta el adjetivo, la palabra que dice cómo es algo. En
+inglés se comporta distinto que en español, y esas diferencias son trampas de examen.
+
+\begin{definicion}{El adjetivo}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{40mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries Regla} & {\zsf\footnotesize\bfseries\upshape Ejemplo} \\ \midrule
+Va \textbf{antes} del sustantivo o después de \textit{be, look, feel, seem, get, become} & a new car; The car is new. She looks tired. \\
+\textbf{No} tiene plural & two big houses (no \textit{bigs houses}) \\
+Varios adjetivos: opinión, tamaño, edad, color, origen, material & a beautiful old wooden table \\
+\textit{-ing}: lo que produce el efecto; \textit{-ed}: quien lo siente & The film was boring. I was bored. \\
+Adjetivo para cosas y personas; adverbio para acciones & She is a careful driver. She drives carefully. \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Cuatro errores frecuentes}
+Corrija cada oración. (a) \textit{She has a car new.} (b) \textit{They sell reds apples.} (c) \textit{The class was very bored,
+so I almost fell asleep.} (d) \textit{He speaks English very good.}
+
+\solucion (a) El adjetivo va antes: \textit{a new car}. (b) El adjetivo no tiene plural: \textit{red apples}. (c) La clase
+\emph{produce} el aburrimiento: \textit{The class was very boring}; \textit{I was bored} sería lo que yo sentí. (d) Se describe
+cómo habla, una acción: va el adverbio, \textit{He speaks English very well}. \textit{Good} es adjetivo
+(\textit{His English is very good}). \fin
+\end{ejemplo}
+
+\tema{Más que} Para decir que algo tiene una cualidad en mayor grado que otra cosa se usa el \textbf{comparativo}, seguido de
+\textit{than} («que»). Cómo se forma depende del largo del adjetivo.
+
+\begin{definicion}{Comparativo}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{46mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries Adjetivo} & {\zsf\footnotesize\bfseries\upshape Comparativo} \\ \midrule
+Corto (una sílaba): \textbf{-er} & cheap $\rightarrow$ cheaper; old $\rightarrow$ older \\
+Termina en \textit{e}: \textbf{-r} & nice $\rightarrow$ nicer; large $\rightarrow$ larger \\
+Consonante + vocal + consonante: se dobla & big $\rightarrow$ bigger; hot $\rightarrow$ hotter \\
+Dos sílabas terminado en \textit{y}: \textbf{-ier} & easy $\rightarrow$ easier; busy $\rightarrow$ busier \\
+Largo (dos sílabas o más): \textbf{more} + adjetivo & more expensive; more careful; more interesting \\
+Irregulares & good $\rightarrow$ better; bad $\rightarrow$ worse; far $\rightarrow$ farther / further \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Esquema: \textit{A is} + comparativo + \textit{than B}. Nunca las dos marcas juntas: \textit{more cheaper} es un error.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\h/\l/\t in {2/12/A/tall,14/18/B/taller,26/26/C/the tallest}{%
+    \fill[zazul!16] (\x,0) rectangle ++(8,\h); \draw[zazul,line width=.5pt] (\x,0) rectangle ++(8,\h);
+    \pgfmathtruncatemacro{\tope}{\h-4}
+    \foreach \yy in {3,7,...,\tope}{\fill[zazul!45] (\x+2,\yy) rectangle ++(1.4,1.6); \fill[zazul!45] (\x+4.6,\yy) rectangle ++(1.4,1.6);}
+    \node[font=\zsf\tiny\bfseries,text=ztinta] at (\x+4,-2.4) {\l};
+    \node[font=\zsf\tiny\itshape,text=zazul,anchor=south] at (\x+4,\h+.6) {\t};}
+  \draw[ztinta,line width=.5pt] (0,0)--(36,0);
+\end{tikzpicture}}{B es más alto que A (\textit{taller than A}); C es el más alto de los tres (\textit{the tallest of the three}).}
+
+\begin{ejemplo}{Cinco comparativos}
+Complete. (a) \textit{A motorbike is \icfengramaticaB{} (fast) than a bicycle.} (b) \textit{For me, chemistry is
+\icfengramaticaB{} (difficult) than art.} (c) \textit{This summer is \icfengramaticaB{} (hot) than last summer.} (d) \textit{My
+handwriting is \icfengramaticaB{} (bad) than yours.} (e) \textit{On Saturdays the bakery is \icfengramaticaB{} (busy) than on
+Mondays.}
+
+\solucion (a) Una sílaba: \textit{faster}. (b) Tres sílabas: \textit{more difficult}. (c) Consonante + vocal + consonante:
+\textit{hotter}, con doble \textit{t}. (d) Irregular: \textit{worse}. (e) Dos sílabas en \textit{y}: \textit{busier}. En todas,
+la palabra \textit{than} que viene después es la que avisa que el hueco pide comparativo. \fin
+\end{ejemplo}
+
+\tema{Igual o menos} No toda comparación dice «más». Para decir que dos cosas son iguales se usa \textit{as… as}; para decir que
+una tiene la cualidad en menor grado, \textit{not as… as} o \textit{less… than}.
+
+\begin{definicion}{Igualdad y desigualdad}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}p{24mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries Forma} & {\zsf\footnotesize\bfseries Significa} & {\zsf\footnotesize\bfseries\upshape Ejemplo} \\ \midrule
+\textit{as} + adjetivo + \textit{as} & tan… como & Tom is as tall as his father. \\
+\textit{not as} + adjetivo + \textit{as} & no tan… como (menos) & The bus isn't as fast as the metro. \\
+\textit{less} + adjetivo + \textit{than} & menos… que & This route is less dangerous than that one. \\
+\textit{the same} (+ sustantivo) \textit{as} & igual que, el mismo… que & My shoes are the same size as yours. \\
+\textit{different from} & distinto de & Her idea is different from mine. \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Entre los dos \textit{as} va la forma \textbf{base} del adjetivo: \textit{as cheap as}, nunca \textit{as cheaper as}.
+\end{definicion}
+
+\begin{propiedad}{Voltear una comparación}
+Si \textit{A is} + comparativo + \textit{than B}, entonces \textit{B isn't as} + adjetivo + \textit{as A}. Al cambiar el orden
+de los sujetos cambia la forma de la comparación, pero no la información.
+\end{propiedad}
+
+\begin{ejemplo}{Lo mismo de tres maneras}
+Escriba de otras dos maneras: \textit{My village is quieter than the city.}
+
+\solucion Si el pueblo es más tranquilo, la ciudad lo es menos. Volteando la comparación:
+\textit{The city isn't as quiet as my village}. Con el adjetivo contrario: \textit{The city is noisier than my village}. Una
+opción de examen que diga \textit{The city is as quiet as my village} o \textit{My village isn't as quiet as the city} dice lo
+contrario del original, aunque use las mismas palabras. \fin
+\end{ejemplo}
+
+\tema{El más de todos} Cuando se compara una cosa con todas las de su grupo se usa el \textbf{superlativo}, siempre con
+\textit{the}.
+
+\begin{definicion}{Superlativo}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{46mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+{\zsf\footnotesize\bfseries Adjetivo} & {\zsf\footnotesize\bfseries\upshape Superlativo} \\ \midrule
+Corto: \textit{the} + \textbf{-est} (mismas reglas de ortografía) & the cheapest; the biggest; the easiest \\
+Largo: \textit{the most} + adjetivo & the most expensive; the most interesting \\
+Irregulares & the best; the worst; the farthest / furthest \\
+Menor grado: \textit{the least} + adjetivo & the least expensive \\ \bottomrule
+\end{tabularx}}
+\par\smallskip
+Después suele venir el grupo: \textit{in} + lugar o grupo (\textit{the tallest in the class}), \textit{of} + un número o un
+periodo (\textit{the cheapest of the three}), o una oración con \textit{ever} (\textit{the best book I have ever read}).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \r/\a/\b/\c in {0/good/better/the best,7/bad/worse/the worst,14/far/farther/the farthest}{%
+    \node[font=\zsf\tiny\itshape,text=ztinta,anchor=west] at (0,14-\r) {\a};
+    \draw[zgris,-{Stealth[length=1mm]},line width=.4pt] (7,14-\r)--(10.5,14-\r);
+    \node[font=\zsf\tiny\itshape,text=zazul,anchor=west] at (11,14-\r) {\b};
+    \draw[zgris,-{Stealth[length=1mm]},line width=.4pt] (21,14-\r)--(24.5,14-\r);
+    \node[font=\zsf\tiny\itshape\bfseries,text=zcoral,anchor=west] at (25,14-\r) {\c};}
+\end{tikzpicture}}{Los tres irregulares más frecuentes: adjetivo, comparativo y superlativo.}
+
+\begin{ejemplo}{El primero de su grupo}
+Complete. (a) \textit{Of the three bakeries in my street, Panadería Sol is \icfengramaticaB{} (cheap).} (b) \textit{This is
+\icfengramaticaB{} (good) pizza I have ever eaten.} (c) \textit{February was \icfengramaticaB{} (dry) month of the year.} (d)
+\textit{She is \icfengramaticaB{} (talented) player in the team.}
+
+\solucion (a) \textit{the cheapest}: \textit{of the three} anuncia el grupo. (b) \textit{the best}: irregular, con \textit{ever}.
+(c) \textit{the driest}: \textit{y} tras consonante pasa a \textit{-iest}. (d) \textit{the most talented}: tres sílabas;
+el grupo va con \textit{in the team}. En las cuatro aparece \textit{the} antes del hueco o hay que ponerlo: sin \textit{the} el
+superlativo queda incompleto. \fin
+\end{ejemplo}
+
+\tema{Comparar con números} A veces la comparación trae una cantidad: el doble, la mitad, mucho más.
+
+\begin{propiedad}{Comparaciones con cantidad}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{42mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+\textit{twice as} + adjetivo + \textit{as} (el doble) & A is twice as big as B. \\
+\textit{three times as} + adjetivo + \textit{as} & A is three times as heavy as B. \\
+\textit{half as} + adjetivo + \textit{as} (la mitad) & B is half as big as A. \\
+\textit{much, far, a lot} + comparativo (mucho más) & A is much bigger than B. \\
+\textit{a bit, slightly} + comparativo (un poco más) & A is a bit older than B. \\
+\textit{the} + comparativo, \textit{the} + comparativo & The more you read, the better you write. \\ \bottomrule
+\end{tabularx}}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!25] (0,8) rectangle (36,13); \draw[zambar,line width=.5pt] (0,8) rectangle (36,13);
+  \fill[zazul!20] (0,0) rectangle (12,5); \draw[zazul,line width=.5pt] (0,0) rectangle (12,5);
+  \draw[zazul!50,line width=.4pt,dashed] (12,8)--(12,13); \draw[zazul!50,line width=.4pt,dashed] (24,8)--(24,13);
+  \node[font=\zsf\tiny,text=ztinta,anchor=south west] at (0,13.3) {cable car: 24,000};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (13,2.5) {bus: 8,000};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.2mm},line width=.5pt] (0,18)--(36,18);
+  \node[font=\zsf\tiny\itshape,text=zcoral,anchor=south] at (18,20) {three times as expensive};
+\end{tikzpicture}}{El pasaje del bus cabe tres veces en el del cable: el del cable es el triple, \textit{three times as expensive}.}
+
+\begin{ejemplo}{El cable y el bus}
+Un pasaje de cable aéreo cuesta $24\,000$ pesos y uno de bus, $8\,000$. Escriba tres comparaciones correctas.
+
+\solucion Como $24\,000 = 3 \cdot 8\,000$ (figura 3.3.3):
+\textit{The cable car ticket is three times as expensive as the bus ticket.} Al revés, el bus cuesta la tercera parte:
+\textit{The bus ticket costs a third of the cable car ticket.} Sin el número exacto: \textit{The bus ticket is much cheaper
+than the cable car ticket.} También se oye \textit{three times more expensive than}; la forma más segura en el examen es
+\textit{three times as… as}. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Cuanto más, más}
+Escriba con \textit{the… the…}: (a) \textit{If you practise more, you play better.} (b) \textit{As you go higher up the
+mountain, it gets colder.}
+
+\solucion (a) \textit{The more you practise, the better you play.} (b) \textit{The higher you go, the colder it gets.} Cada
+mitad empieza con \textit{the} + comparativo, y el orden de las palabras de la oración cambia: el comparativo va primero. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Ordenar con comparaciones}
+\textit{The library is older than the church. The church isn't as old as the bridge. The bridge is the oldest of the three
+buildings.} (a) ¿Cuál de los tres edificios es el más nuevo? (b) ¿Es cierto que \textit{the library is older than the
+bridge}?
+
+\solucion Se ordenan por edad. El puente es el más viejo de los tres; la biblioteca es más vieja que la iglesia, y la iglesia
+es menos vieja que el puente. De mayor a menor edad: puente, biblioteca, iglesia. (a) La iglesia: \textit{The church is the
+newest of the three}. (b) No: el puente es el más viejo, así que \textit{the library isn't as old as the bridge}. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo decidir la forma del adjetivo en un hueco}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item ¿Hay \textit{than} después? Va el comparativo: \textit{-er} o \textit{more}.
+  \item ¿Hay \textit{the} antes y \textit{in}, \textit{of} o \textit{ever} después? Va el superlativo: \textit{-est} o
+    \textit{most}.
+  \item ¿Hay \textit{as} antes y después? Va la forma base: \textit{as cheap as}.
+  \item Cuente sílabas: corto con \textit{-er / -est}, largo con \textit{more / most}; nunca las dos marcas.
+  \item Revise los irregulares: \textit{good, bad, far}.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item \textit{Than} («que», para comparar) no es \textit{then} («entonces», «después»). Se pronuncian parecido y el examen
+    los pone juntos.
+  \item Algunos adjetivos de dos sílabas admiten las dos formas: \textit{quieter} o \textit{more quiet}, \textit{simpler} o
+    \textit{more simple}. En el examen solo una de las opciones será gramatical.
+  \item Los adverbios también se comparan: \textit{well $\rightarrow$ better $\rightarrow$ the best}, \textit{fast
+    $\rightarrow$ faster}, \textit{carefully $\rightarrow$ more carefully}. \textit{She runs faster than me.}
+  \item Para comparar dos cosas va el comparativo, aunque en español se diga «el mejor de los dos»: \textit{Of the two
+    jackets, this one is better.} El superlativo es para tres o más.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\textit{Last year's trip to the coast was nice, but this year's trip was \icfengramaticaB{} than last year's.}
+\par\vspace{2mm}
+\opc{A}{\textit{better}}
+\opc{B}{\textit{more good}}
+\opc{C}{\textit{best}}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} \textit{Than} pide comparativo, y el de \textit{good} es irregular:
+\textit{better}.}
+\trampa{zcoral}{\textbf{B} aplica la regla de los adjetivos largos a un irregular: \textit{more good} no existe.}
+\trampa{zcoral}{\textbf{C} es superlativo: no va con \textit{than} y le falta \textit{the}.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba el comparativo o el superlativo del adjetivo entre paréntesis.}
+\begin{probs}
+  \item \textit{My new school is \icfengramaticaB{} (big) than my old one.} \res{\textit{bigger}.}
+  \item \textit{This is \icfengramaticaB{} (comfortable) chair in the house.} \res{\textit{the most comfortable}.}
+  \item \textit{Today the traffic is \icfengramaticaB{} (bad) than yesterday.} \res{\textit{worse}.}
+  \item \textit{For me, maths is \icfengramaticaB{} (easy) than history.} \res{\textit{easier}.}
+  \item \textit{Who is \icfengramaticaB{} (young) person in your family?} \res{\textit{the youngest}.}
+  \item \textit{Gold is \icfengramaticaB{} (expensive) than silver.} \res{\textit{more expensive}.}
+\end{probs}
+\grupo{En los problemas 7 a 10 escriba una oración que diga lo mismo, empezando como se indica.}
+\begin{probs}
+  \item \textit{Juice is cheaper than soda.} $\rightarrow$ \textit{Soda isn't …} \res{\textit{Soda isn't as cheap as juice.}}
+  \item \textit{My brother is 1.70 m tall, and I am 1.70 m tall too.} $\rightarrow$ \textit{I am …} \res{\textit{I am as tall as my brother.}}
+  \item \textit{No other river in the region is as long as the Río Verde.} $\rightarrow$ \textit{The Río Verde is …} \res{\textit{The Río Verde is the longest river in the region.}}
+  \item \textit{The red car costs 40 million pesos and the grey one costs 20 million.} $\rightarrow$ \textit{The red car is …} \res{\textit{The red car is twice as expensive as the grey one.}}
+\end{probs}
+\icfengramaticaSub{Problemas de aplicación}
+\grupo{En los problemas 11 a 15 use la tabla de tres hostales en la playa. Responda en inglés.}\nopagebreak[4]
+{\centering\zsf\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lccc@{}}\toprule
+Hostel & Price/night & To the beach & Rating \\ \midrule
+Coral & \$60,000 & 200 m & 4.5 \\ Brisa & \$45,000 & 900 m & 3.8 \\ Palma & \$90,000 & 50 m & 4.9 \\ \bottomrule\end{tabular}\par}
+\begin{probs}
+  \item Compare Coral y Brisa por el precio. \res{\textit{Brisa is cheaper than Coral} (o \textit{Coral is more expensive than Brisa}).}
+  \item ¿Cuál hostal es el más cercano a la playa?
+  \item Compare el precio de Palma con el de Brisa usando un número. \res{\textit{Palma is twice as expensive as Brisa}: $90\,000 = 2 \cdot 45\,000$.}
+  \item \textit{Is Brisa as good as Coral?} Responda con una oración completa.
+  \item Complete: \textit{Palma is \icfengramaticaB{} (good) of the three, but it is also \icfengramaticaB{} (expensive).}
+    \res{\textit{the best}; \textit{the most expensive}.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Two paths to the top}{Texto original · guía turística}
+There are two paths to the top of Cerro Azul. The north path is \icfengramaticaHueco{16} than the south path: it takes only two
+hours. The south path is not \icfengramaticaHueco{17} steep as the north path, so it is \icfengramaticaHueco{18} for families
+than the north path. From the top you can see the \icfengramaticaHueco{19} view in the whole valley, and on clear mornings even
+the snow on the far mountains.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 16 a 19 escoja la opción que completa cada hueco del texto.}
+\begin{probs}
+  \item Hueco (16). \abc{\textit{short}}{\textit{shorter}}{\textit{shortest}}
+  \item Hueco (17). \abc{\textit{as}}{\textit{more}}{\textit{than}} \res{A. \textit{Not as steep as}: no tan empinado como.}
+  \item Hueco (18). \abc{\textit{easy}}{\textit{easier}}{\textit{more easier}}
+  \item Hueco (19). \abc{\textit{most beautiful}}{\textit{more beautiful}}{\textit{beautifulest}} \res{A. \textit{The} y
+    \textit{in the whole valley} piden superlativo; \textit{beautiful} es largo: \textit{the most beautiful}.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique la diferencia entre \textit{I am bored} y \textit{I am boring}. \res{\textit{I am bored}: estoy aburrido, lo
+    siento. \textit{I am boring}: soy aburrido, aburro a los demás.}
+  \item ¿Qué quiere decir \textit{The more I study, the less I worry}? Escríbalo en español.
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Complete: \textit{She \icfengramaticaB{} (live) in Bucaramanga since 2022.} \resp{\textit{has lived} (o \textit{has been living}).}
+  \item Complete: \textit{Yesterday we \icfengramaticaB{} (see) a rainbow over the lake.} \resp{\textit{saw}.}
+  \item Complete: \textit{What \icfengramaticaB{} you \icfengramaticaB{} (do) when the earthquake started?} \resp{\textit{were you doing}.}
+  \item Complete: \textit{If you \icfengramaticaB{} (leave) now, you will catch the bus.} \resp{\textit{leave}: después de \textit{if}, presente.}
+  \item Complete con \textit{in, on} o \textit{at}: \textit{The meeting is \icfengramaticaB{} Friday \icfengramaticaB{} 10 a.m.} \resp{\textit{on}; \textit{at}.}
+  \item Complete: \textit{I need \icfengramaticaB{} information about the course} (\textit{some, an, many}). \resp{\textit{some}: \textit{information} es incontable.}
+  \item Corrija: \textit{I didn't see nobody at the park.} \resp{\textit{I didn't see anybody at the park} o \textit{I saw nobody at the park}.}
+  \item Una con \textit{although}: \textit{It was cold. We swam in the river.} \resp{\textit{Although it was cold, we swam in the river.}}
+  \item Complete: \textit{The shop \icfengramaticaB{} I bought my shoes has closed.} \resp{\textit{where}.}
+  \item Complete: \textit{An elephant is \icfengramaticaB{} (heavy) than a horse.} \resp{\textit{heavier}.}
+  \item Complete: \textit{It was \icfengramaticaB{} (bad) day of my life.} \resp{\textit{the worst}.}
+  \item Escriba lo mismo empezando por \textit{Your bag}: \textit{My bag isn't as heavy as yours.} \resp{\textit{Your bag is heavier than mine.}}
+  \item \textit{My cousin \icfengramaticaB{} to Canada two years ago.}
+    \abc{\textit{has moved}}{\textit{moved}}{\textit{moves}} \resp{B. \textit{Ago} pide pasado simple.}
+  \item \textit{There \icfengramaticaB{} much water in the bottle.}
+    \abc{\textit{isn't}}{\textit{aren't}}{\textit{don't}} \resp{A. \textit{Water} es incontable: verbo en singular.}
+  \item \textit{This exercise is \icfengramaticaB{} difficult than the last one.}
+    \abc{\textit{more}}{\textit{most}}{\textit{as}} \resp{A. \textit{Than} pide comparativo; \textit{difficult} es largo.}
+  \item Explique la diferencia entre \textit{Few students passed the test} y \textit{A few students passed the test}.
+    \resp{La primera dice que casi nadie aprobó (mala noticia); la segunda, que algunos sí aprobaron.}
+  \item Traduzca: «Llevo tres años estudiando inglés». \resp{\textit{I have studied English for three years} (o \textit{I have
+    been studying English for three years}).}
+\end{probs}
+\end{problemas}

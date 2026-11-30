@@ -1,0 +1,822 @@
+% Capítulo «Inferir y opinar» (mundo icf-en-inferencia de la app). Libro 5, Inglés, capítulo 7.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Explicaciones en español; ejemplos, textos y
+% ejercicios en inglés. Textos originales; no repiten los de la app.
+% Comandos locales (antes de \capitulo; se leen dos veces, por eso \providecommand):
+%   \icfeninferenciaEn{…}     palabra o frase en inglés dentro de la explicación en español (cursiva)
+%   \icfeninferenciaPista{…}  resalta en ámbar una pista dentro del enunciado de un ejemplo
+\providecommand{\icfeninferenciaEn}[1]{\textit{#1}}
+\providecommand{\icfeninferenciaPista}[1]{{\setlength{\fboxsep}{1pt}\colorbox{zambar!22}{\strut #1}}}
+\capitulo{Inferir y\\opinar}{%
+  \lista{7.1}{Reading between the lines}
+  \lista{7.2}{Opinions and facts}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[white] (0,0) rectangle (36,44); \draw[zlinea,line width=.5pt] (0,0) rectangle (36,44);
+    \foreach \y/\l in {38/28,34/30,30/26,26/29,22/24,18/30,14/27,10/22,6/28}{\draw[zgris!45,line width=1.2pt,line cap=round] (4,\y)--(4+\l,\y);}
+    \fill[zambar!30] (3,28) rectangle (31,32); \draw[zambar,line width=1.2pt,line cap=round] (4,30)--(30,30);
+    \fill[zambar!30] (3,12) rectangle (32,16); \draw[zambar,line width=1.2pt,line cap=round] (4,14)--(31,14);
+    \draw[zambar,-{Stealth[length=2mm]},line width=.7pt] (33,30) to[out=0,in=160] (48,24);
+    \draw[zambar,-{Stealth[length=2mm]},line width=.7pt] (34,14) to[out=0,in=200] (48,19);
+    \node[draw=zazul,line width=.8pt,fill=zhielo!25,rounded corners=3mm,font=\zsf\scriptsize,text=znoche,align=center,inner sep=2mm,anchor=west] at (49,21.5) {lo que el texto\\no dice};
+    \node[draw=zverde,line width=.7pt,fill=zverde!12,rounded corners=1.5mm,font=\zsf\scriptsize\bfseries,text=zverde!80!black,inner sep=1.6mm] at (52,39) {fact};
+    \node[font=\zsf\tiny,text=zgris] at (62,39) {or};
+    \node[draw=zcoral,line width=.7pt,fill=zcoral!10,rounded corners=1.5mm,font=\zsf\scriptsize\bfseries,text=zcoral,inner sep=1.6mm] at (74,39) {opinion?};
+    \shade[left color=zcoral!45,right color=zverde!45] (46,3) rectangle (86,6.5);
+    \draw[zlinea,line width=.4pt] (46,3) rectangle (86,6.5);
+    \foreach \x/\t in {48/can't,66/might,84/must}{\node[font=\zsf\tiny\bfseries,text=znoche,anchor=south] at (\x,7) {\t};}
+  \end{tikzpicture}}{%
+  Un buen escritor nunca lo dice todo. En lugar de escribir «Laura estaba nerviosa», escribe que se le cayó la silla al
+  levantarse; en lugar de «el señor es viejo», dice que lleva cincuenta años en el mismo apartamento y camina con bastón. El
+  lector junta las pistas y completa lo que falta. Este capítulo trata de esa parte invisible de los textos en inglés: lo que se
+  da a entender y lo que el autor piensa.
+
+  En la primera sección aprenderá a \emph{inferir}: unir dos pistas en una idea, leer las emociones en los gestos, medir qué tan
+  segura es una conclusión con \icfeninferenciaEn{must}, \icfeninferenciaEn{might} y \icfeninferenciaEn{can't}, y reconocer la
+  inferencia que se pasa de la raya. En la segunda separará los \emph{hechos} de las \emph{opiniones}, buscará las razones que
+  sostienen una opinión, distinguirá la voz del autor de la de las personas que cita y reconocerá su actitud y su propósito.
+
+  En el examen estas son las preguntas de comprensión más difíciles, porque la respuesta no está escrita en ningún renglón.
+  Empiezan con fórmulas como \icfeninferenciaEn{What can we infer…?}, \icfeninferenciaEn{The writer thinks that…} o
+  \icfeninferenciaEn{Why does the writer mention…?}, y sus opciones falsas se parecen a la verdadera. Por eso aquí cada
+  respuesta viene con las pistas que la prueban, y cada sección termina con las trampas típicas.}
+
+% =====================================================================
+\seccion{Reading between the lines}
+\begin{entrada}
+\begin{repaso}
+  \item Ubicar en un texto en inglés un dato que está escrito (capítulos 4 y 5).
+  \item El pasado simple: \icfeninferenciaEn{she opened}, \icfeninferenciaEn{he didn't answer}, \icfeninferenciaEn{they were}.
+  \item El participio de los verbos más comunes: \icfeninferenciaEn{seen}, \icfeninferenciaEn{left}, \icfeninferenciaEn{eaten},
+    \icfeninferenciaEn{gone}.
+\end{repaso}
+\introduccion Usted llega a casa y encuentra en la mesa dos platos sucios, dos vasos y una caja de pizza vacía. Su hermano le
+dice que pasó toda la tarde solo, estudiando. Nadie le contó que hubo visita, pero usted lo sabe: dos platos, dos vasos. Sin
+darse cuenta, acaba de hacer lo mismo que piden la mitad de las preguntas de comprensión del examen. Esta sección convierte ese
+instinto en un método, con una pregunta que la recorre de principio a fin:
+\begin{center}\itshape ¿Qué se puede saber de un texto que el texto no dice?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.1 de Inglés. En la app subrayas pistas en frases cortas y lees un cuento para separar lo que dice, lo que se
+deduce y lo que no está; aquí están las clases de inferencia, \textit{must}, \textit{might} y \textit{can't} con sus formas del
+pasado, y más textos para practicar.}
+
+\tema{Decir y dar a entender} En inglés hay un consejo famoso para los escritores: \icfeninferenciaEn{show, don't tell},
+«muestra, no lo digas». Por eso los cuentos, las crónicas y hasta los mensajes cortos dejan cosas sin decir y confían en que el
+lector las complete. Completarlas bien es inferir.
+
+\begin{definicion}{Inferencia}
+Una \textbf{inferencia} (en inglés, \icfeninferenciaEn{inference}) es una conclusión que \emph{no está escrita} en el texto,
+pero que se apoya en información que sí está escrita ---las \textbf{pistas}--- y en lo que cualquier lector sabe del mundo.
+Inferir es responder: «¿qué tiene que ser cierto para que el texto diga lo que dice?». Lo que el texto escribe con todas sus
+letras es un \textbf{dato explícito}; lo que se deduce de él es un \textbf{dato implícito}.
+\end{definicion}
+
+\begin{ejemplo}{Lo que dice y lo que da a entender}
+\textit{When Felipe got off the plane in Bogotá, he took a jacket out of his bag and put it on. In Cartagena he had worn shorts
+all week.} (a) What does the text say? (b) What can we infer? (c) What can't we know?
+
+\solucion (a) Lo explícito: Felipe bajó de un avión en Bogotá, sacó una chaqueta y se la puso, y en Cartagena usó pantalones
+cortos toda la semana. (b) Lo implícito: en Bogotá hacía más frío que en Cartagena; Felipe viajó de Cartagena a Bogotá (bajó
+del avión en Bogotá después de una semana allá). El texto no dice «frío» en ningún lado: lo dicen la chaqueta y los pantalones
+cortos juntos. (c) Lo que no se puede saber: si vive en Bogotá, si estaba de vacaciones o por trabajo. Puede ser cierto, pero
+ninguna pista lo exige. \fin
+\end{ejemplo}
+
+\tema{Pista más pista} Una pista sola casi nunca basta: un olor a quemado puede venir de cualquier cosa. Cuando dos o tres
+pistas apuntan al mismo lado, la conclusión se vuelve firme. Es la idea central de esta sección.
+
+\begin{propiedad}{Unir pistas}
+Una inferencia fuerte junta \textbf{dos o más pistas} del texto, más un saber común (no un saber de especialista), y llega a una
+idea con la que \textbf{todas} las pistas concuerdan:
+\[ \text{pista 1} \;+\; \text{pista 2} \;+\; \text{lo que todos saben} \;\longrightarrow\; \text{inferencia}. \]
+Si una sola pista contradice la idea, la idea está mal, por bien que encaje con las demás.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t in {26/burnt sugar,18/cookbook open,10/black cake tin}{%
+    \fill[zambar!18] (0,\y) rectangle (24,\y+5); \draw[zambar,line width=.45pt] (0,\y) rectangle (24,\y+5);
+    \node[font=\zsf\tiny,text=ztinta] at (12,\y+2.5) {\t};
+    \draw[zambar,-{Stealth[length=1.3mm]},line width=.45pt] (24.5,\y+2.5) to[out=0,in=180] (29,6);}
+  \node[draw=zazul,line width=.6pt,fill=zhielo!25,rounded corners=1.5mm,font=\zsf\tiny,text=znoche,align=center,inner sep=1.2mm,anchor=west] at (29,6) {a cake\\that\\burned};
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (0,35) {cada pista sola: débil};
+\end{tikzpicture}}{Tres pistas débiles apuntan a la misma idea: juntas la vuelven segura.}
+
+\begin{ejemplo}{Tres pistas, una idea}
+\textit{The kitchen \icfeninferenciaPista{smelled of burnt sugar}. On the table there was a \icfeninferenciaPista{cookbook
+open at page 54}, and Sara was \icfeninferenciaPista{scraping something black out of a cake tin}.} What happened?
+
+\solucion Cada pista sola deja muchas posibilidades: el olor a azúcar quemada podría venir de un dulce, el libro abierto solo
+dice que Sara iba a cocinar algo, y algo negro en un molde podría ser chocolate. Juntas (figura 7.1.1) solo dejan una
+historia: Sara intentó hacer una torta siguiendo una receta y se le quemó. La respuesta segura es \textit{Sara tried to bake a
+cake and it burned.} Observe que ninguna palabra del texto dice \textit{cake} sola: lo dice el molde
+(\icfeninferenciaEn{cake tin}). \fin
+\end{ejemplo}
+
+\tema{Qué se suele inferir} Las preguntas de inferencia del examen casi siempre buscan una de pocas cosas: dónde ocurre algo,
+quién habla o qué oficio tiene, cuándo pasa, qué relación hay entre dos personas, qué siente alguien o por qué hace lo que hace.
+
+Según lo que se busca, una inferencia es de \textbf{lugar} (\icfeninferenciaEn{Where…?}), de \textbf{persona u oficio}
+(\icfeninferenciaEn{Who…?}), de \textbf{tiempo} (\icfeninferenciaEn{When…?}), de \textbf{relación}, de \textbf{emoción}
+(\icfeninferenciaEn{How does… feel?}) o de \textbf{causa} (\icfeninferenciaEn{Why…?}). Cada clase tiene sus pistas típicas:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}ll@{}}\toprule
+Clase & Pistas típicas \\ \midrule
+Lugar & objetos, ruidos y olores del sitio \\
+Persona u oficio & ropa, herramientas, lo que dice \\
+Tiempo & luz, comidas, estación, horarios \\
+Relación & trato, apodos, confianza \\
+Emoción & gestos, acciones, tono de voz \\
+Causa & lo que pasó justo antes \\ \bottomrule
+\end{tabular}\end{center}
+
+\begin{ejemplo}{Dónde, quién y cuándo}
+(a) \textit{``Please fasten your seatbelts. We will be landing in twenty minutes. The temperature in Lima is eighteen
+degrees.''} Where are the listeners, and who is speaking? (b) \textit{``Open wide,'' she said, and turned on the small lamp
+above the chair. ``When did the pain start?''} What is her job? (c) \textit{The streets were empty, the shops had their
+shutters down and the only light came from the moon.} When does the scene happen?
+
+\solucion (a) Lugar: en un avión, a punto de aterrizar en Lima (cinturones, \icfeninferenciaEn{landing}). Quien habla es
+alguien de la tripulación, probablemente el piloto. (b) Oficio: es odontóloga. «Abra bien», la lámpara sobre la silla y la
+pregunta por el dolor juntos apuntan a un consultorio dental; solo «abra bien» podría ser de un médico general. (c) Tiempo: de
+noche, y tarde, porque las tiendas ya cerraron y no hay más luz que la de la luna. Ninguno de los tres textos nombra el avión,
+el consultorio ni la noche. \fin
+\end{ejemplo}
+
+\tema{Lo que alguien hace dice lo que siente} En un cuento los personajes rara vez anuncian sus emociones. Las muestran con el
+cuerpo y con lo que hacen. Leer esas acciones es la inferencia de emoción.
+
+\begin{definicion}{Pistas de emoción}
+Una \textbf{pista de emoción} es una acción, un gesto o una manera de hablar que revela lo que siente un personaje sin
+nombrarlo. Algunas frecuentes, con el adjetivo que les corresponde:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{38mm}l@{}}\toprule
+Lo que hace & Lo que siente \\ \midrule
+\textit{bites her nails, hands shaking} & \textit{nervous} (nervioso) \\
+\textit{slams the door, raises his voice} & \textit{angry} (enojado) \\
+\textit{turns red, looks at the floor} & \textit{embarrassed} (avergonzado) \\
+\textit{can't stop smiling, jumps up} & \textit{excited} (emocionado) \\
+\textit{breathes out slowly, relaxes} & \textit{relieved} (aliviado) \\
+\textit{stares at a friend's prize} & \textit{jealous} (celoso, envidioso) \\
+\textit{shows the photo to everyone} & \textit{proud} (orgulloso) \\ \bottomrule
+\end{tabular}\end{center}
+Una misma acción puede mostrar emociones distintas (bostezar: cansancio o aburrimiento); el resto del texto decide cuál.
+\end{definicion}
+
+\begin{ejemplo}{La lista del tablero}
+\textit{Diego read the list on the notice board twice, then \icfeninferenciaPista{a third time}, running his finger down
+the names. Then he put his headphones on, \icfeninferenciaPista{walked out} of the gym and \icfeninferenciaPista{didn't
+answer} when the coach called him.} How does Diego feel, and why?
+
+\solucion La lista con nombres en el gimnasio y la presencia del entrenador sugieren la lista de un equipo. Leerla tres veces,
+pasando el dedo, es buscar un nombre que no aparece. Ponerse los audífonos, irse y no contestar es querer estar solo. La
+inferencia segura: \textit{Diego wasn't chosen for the team and he is disappointed} (decepcionado). Lo que no se puede
+concluir: \textit{Diego hates the coach} o \textit{He will leave the sport}. No contestar una vez no es odiar; las pistas solo
+alcanzan para la decepción de ese momento. \fin
+\end{ejemplo}
+
+\tema{Must, might, can't} Una inferencia no siempre es igual de segura. El inglés tiene verbos para decir exactamente cuánto
+confía uno en lo que deduce. Son los \textbf{verbos modales de deducción}, y el examen los usa tanto en las preguntas de
+gramática como en las de comprensión.
+
+\begin{definicion}{Verbos modales de deducción}
+Para una deducción sobre el \textbf{presente} se usa modal $+$ verbo en forma base; sobre el \textbf{pasado}, modal $+$
+\textit{have} $+$ participio.
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Seguridad & Presente & Pasado \\ \midrule
+casi seguro que sí & \textit{must be} & \textit{must have been} \\
+posible, quizá & \textit{might / may / could be} & \textit{might / may / could have been} \\
+casi seguro que no & \textit{can't / couldn't be} & \textit{can't / couldn't have been} \\ \bottomrule
+\end{tabular}\end{center}
+\textit{She must be tired} (estoy casi seguro de que está cansada). \textit{He might be at home} (quizá está en casa).
+\textit{It can't be Ana} (es imposible que sea Ana).
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \shade[left color=zcoral!45,right color=zverde!45] (0,0) rectangle (36,5); \draw[zlinea,line width=.4pt] (0,0) rectangle (36,5);
+  \foreach \x/\t/\p in {2/can't/$\approx$ 0\,\%,18/might/en medio,34/must/$\approx$ 100\,\%}{%
+    \draw[znoche,line width=.5pt] (\x,5)--(\x,7);
+    \node[font=\zsf\scriptsize\bfseries,text=znoche,anchor=south] at (\x,7.3) {\t};
+    \node[font=\zsf\tiny,text=zgris,anchor=north] at (\x,-.8) {\p};}
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (0,16) {qué tan seguro estoy de que es cierto};
+\end{tikzpicture}}{Los tres modales son tres puntos de una misma escala de seguridad. \textit{May} y \textit{could} van con
+\textit{might}, en el medio.}
+
+\noindent Observe que lo contrario de \icfeninferenciaEn{must} en una deducción no es \icfeninferenciaEn{mustn't} sino
+\icfeninferenciaEn{can't} (figura 7.1.2). \icfeninferenciaEn{You mustn't run here} es una prohibición, no una deducción.
+
+\begin{ejemplo}{Escoger el modal}
+Complete with \textit{must}, \textit{might} or \textit{can't}. (a) \textit{The lights are off and nobody answers the door. They
+\rule{8mm}{.4pt} be out.} (b) \textit{Take an umbrella. It \rule{8mm}{.4pt} rain later; the sky is a bit grey.} (c) \textit{That
+\rule{8mm}{.4pt} be Carlos on the phone: he's sitting here next to me.}
+
+\solucion Se mide la fuerza de las pistas. (a) \textit{must}: luces apagadas y nadie abre son dos pistas que apuntan al mismo
+lado; casi seguro no están. (b) \textit{might}: un cielo «un poco gris» es una pista débil; lluvia posible, no segura.
+(c) \textit{can't}: la pista no apoya la idea, la destruye. Si Carlos está sentado al lado, no puede ser él quien llama. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Deducir lo que ya pasó}
+\textit{Mrs Ortiz's car was not in the garage. Her keys were not on the hook, and the coffee in her cup was still warm.} Write
+three deductions: one with \textit{must have}, one with \textit{might have} and one with \textit{can't have}.
+
+\solucion Como se habla de algo ya ocurrido, se usa modal $+$ \textit{have} $+$ participio.
+\textit{She must have left a few minutes ago} (sin carro ni llaves: salió; café tibio: hace poco). \textit{She might have gone
+to work} (es posible, pero el texto no dice adónde fue). \textit{She can't have left yesterday} (el café estaría frío). Fíjese
+en que la misma pista, el café tibio, sirve para afirmar con \textit{must} y para negar con \textit{can't}. \fin
+\end{ejemplo}
+
+\tema{La inferencia que se pasa} El error más común en el examen no es inferir poco, sino inferir de más. Una opción que
+exagera suele ser atractiva porque empieza bien: toma una pista cierta y la estira hasta donde ya no llega.
+
+\begin{propiedad}{La opción más segura}
+Entre varias inferencias, la correcta es la que (1) se apoya en las pistas, (2) no choca con ninguna y (3) no dice más de lo
+que las pistas permiten. Son señales de alarma las palabras absolutas: \textit{always}, \textit{never}, \textit{all},
+\textit{everybody}, \textit{nobody}, \textit{completely}, \textit{the only}, \textit{hates}, \textit{loves}, \textit{the best}.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t/\c/\m in {24/lo dice/zverde/\ding{51},16/se deduce/zverde/\ding{51},8/se pasa/zcoral/\ding{55},0/lo contradice/zcoral/\ding{55}}{%
+    \fill[\c!14] (0,\y) rectangle (26,\y+6); \draw[\c,line width=.45pt] (0,\y) rectangle (26,\y+6);
+    \node[font=\zsf\tiny,text=ztinta] at (13,\y+3) {\t}; \node[font=\zsf\scriptsize,text=\c] at (30,\y+3) {\m};}
+  \draw[zgris,line width=.4pt,dashed] (-2,14.9)--(34,14.9);
+  \node[font=\zsf\tiny,text=zgris,anchor=south east] at (34,31) {la raya};
+\end{tikzpicture}}{Cuatro escalones. La buena respuesta está por encima de la raya; la que «se pasa» empieza bien y termina
+por debajo.}
+
+\begin{ejemplo}{Cuatro opciones, una segura}
+\textit{Before the concert, Julián tuned his guitar for the fifth time and went to the bathroom twice.} Which is the best
+inference? (a) \textit{Julián was nervous before the concert.} (b) \textit{Julián is always nervous.} (c) \textit{Julián had
+never played in public before.} (d) \textit{Julián played badly that night.}
+
+\solucion (a) es la correcta: afinar cinco veces y salir dos veces al baño son pistas de nervios, y la opción se queda en ese
+concierto. (b) se pasa con \textit{always}: el texto habla de una sola noche. (c) también se pasa: alguien con experiencia
+puede ponerse nervioso; nada dice que fuera la primera vez. (d) no tiene ninguna pista: el texto termina antes del concierto.
+Las tres falsas empiezan en la misma pista cierta que la buena; por eso tientan (figura 7.1.3). \fin
+\end{ejemplo}
+
+\tema{Inferir en un texto completo} En el examen las inferencias no vienen en frases sueltas, sino dentro de un texto de varios
+párrafos, y las pistas de una misma idea suelen estar lejos una de otra. Lea este cuento completo antes de seguir.
+
+\begin{lectura}{The Piano Upstairs}{Texto original · cuento}
+When I moved into flat 3B in March, the first thing I noticed was the piano. \linelabel{einf-pia-siete}Every evening at seven,
+someone upstairs played the same slow piece. \linelabel{einf-pia-pared}It always stopped in the same place, after about a
+minute, as if the music had hit a wall. There was a silence, and then it started again from the beginning.
+
+\linelabel{einf-pia-manager}The building manager told me that 4B belonged to Mr Ospina, who had lived there for fifty years.
+\linelabel{einf-pia-wife}``Since his wife died, he hardly goes out,'' she said. ``His son brings the shopping on Saturdays.''
+
+\linelabel{einf-pia-lift}I only saw Mr Ospina once, in the lift. He was holding a bag of oranges in one hand and a walking stick in
+the other. \linelabel{einf-pia-case}He looked at the violin case on my back for a long time, but he didn't say anything.
+
+\linelabel{einf-pia-shelf}In May, on the recycling shelf by the stairs, I found a pile of old sheet music tied with string. The
+pages were for two instruments. \linelabel{einf-pia-elena}On the first one someone had written, in careful handwriting:
+\textit{For Elena, who always played the second part.}
+
+\linelabel{einf-pia-noche}That night, at seven, the piano started again. I took out my violin, opened my window and waited.
+\linelabel{einf-pia-notes}When the music reached the wall, I played the next notes, the ones I had read on the old paper that
+afternoon.
+
+\linelabel{einf-pia-stop}Upstairs, the piano stopped. For a moment nothing happened. \linelabel{einf-pia-final}Then it began
+again from the beginning, and this time it did not stop.
+\end{lectura}
+
+\begin{ejemplo}{La pared de la música}
+(a) \textit{Why does the music always stop in the same place?} (b) \textit{Who threw away the sheet music?}
+
+\solucion (a) El cuento no lo explica, pero deja tres pistas separadas. La partitura es para dos instrumentos
+(\renglon{einf-pia-shelf}); Elena «siempre tocaba la segunda parte» (\renglon{einf-pia-elena}), y el señor Ospina enviudó
+(\renglon{einf-pia-wife}). Juntas: Elena era casi seguro su esposa (\icfeninferenciaEn{must}), y la música se detiene donde
+empezaba la parte de ella. Sin Elena, el piano llega a esa «pared» (\renglon{einf-pia-pared}) y vuelve a empezar. Por eso,
+cuando el narrador toca las notas que siguen (\renglon{einf-pia-notes}), la pieza puede seguir.
+
+(b) Aquí la respuesta honesta es \textit{we can't be sure}. Pudo ser el señor Ospina; pudo ser su hijo, que entra al edificio
+cada sábado (\renglon{einf-pia-wife}). Se escribe con \textit{might}: \textit{Mr Ospina might have thrown it away.} Una opción
+que lo afirme como seguro se pasa. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo responder una pregunta de inferencia}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea la pregunta y diga qué clase de inferencia pide: lugar, persona, tiempo, relación, emoción o causa.
+  \item Busque en el texto todas las pistas sobre ese punto, aunque estén en párrafos distintos, y subráyelas.
+  \item Escriba con sus palabras la idea que une las pistas, antes de mirar las opciones.
+  \item Pase cada opción por tres filtros: ¿tiene pistas?, ¿choca con alguna?, ¿dice más de lo que las pistas permiten?
+  \item Entre las que quedan, escoja la más segura. Desconfíe de \textit{always}, \textit{never}, \textit{all} y \textit{only}.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item A veces las palabras dicen lo contrario de lo que se piensa: es la \textbf{ironía}. \textit{``Oh, great,'' said Lina,
+    looking at the flat tyre.} Una llanta pinchada no es una gran noticia: Lina está molesta. El contexto manda sobre la
+    palabra.
+  \item El saber del mundo que se usa para inferir debe ser de todos (la chaqueta abriga, el café se enfría). Si una opción
+    necesita un conocimiento de experto que el texto no da, está mal.
+  \item \textit{Must} sirve para deducir (\textit{He must be hungry}) y para obligar (\textit{You must wear a helmet}). En la
+    deducción, su contrario es \textit{can't}; en la obligación, \textit{mustn't} prohíbe y \textit{don't have to} dice que no
+    hace falta.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+According to ``The Piano Upstairs'', what can we infer from the last paragraph?
+\par\vspace{2mm}
+\opc{A}{Mr Ospina accepted the violin and played the whole piece with the narrator.}
+\opc{B}{Mr Ospina was angry that a neighbour was playing at night.}
+\opc{C}{Mr Ospina and the narrator became close friends.}
+\opc{D}{Mr Ospina decided never to play the piano again.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El piano se calla un momento, vuelve a empezar y esta vez no se detiene
+  (\renglon{einf-pia-final}): siguió tocando con el violín donde antes se paraba.}
+\trampa{zcoral}{\textbf{B} se apoya en una sola pista, el silencio de un momento (\renglon{einf-pia-stop}), y choca con lo
+  que sigue: quien está molesto no vuelve a tocar con el otro.}
+\trampa{zcoral}{\textbf{C} se pasa. Tocar juntos una vez no prueba una amistad; el texto termina esa misma noche.}
+\trampa{zcoral}{\textbf{D} contradice el último renglón: el piano \emph{volvió} a sonar.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 escriba en inglés una inferencia segura y diga qué pistas usó.}
+\begin{probs}
+  \item \textit{Tomás wiped the sweat from his face, put down his racket and drank a whole bottle of water.}
+    \res{He has been playing a racket sport (tennis, for example) and he is hot and thirsty. Clues: sweat, racket, a whole
+    bottle of water.}
+  \item \textit{There were candles on the cake and balloons on the door, and everybody shouted ``Surprise!'' when Paula came in.}
+    \res{It is a surprise party for Paula, probably her birthday, and she didn't know about it.}
+  \item \textit{The man in the white coat looked at the X-ray and said, ``No football for six weeks.''}
+    \res{He is a doctor, and the patient has a bone injury (probably a fracture).}
+  \item \textit{Mónica looked at the clock, jumped out of bed and ran to the shower without having breakfast.}
+    \res{She woke up late and is in a hurry.}
+\end{probs}
+\grupo{En los problemas 5 a 8 complete con \textit{must}, \textit{might} o \textit{can't}; añada \textit{have} si la oración
+habla del pasado.}
+\begin{probs}
+  \item \textit{Look at the long line outside that restaurant. The food \rule{8mm}{.4pt} be very good.} \res{\textit{must}.}
+  \item \textit{I'm not sure where Laura is. She \rule{8mm}{.4pt} be in the library, or maybe in the cafeteria.}
+    \res{\textit{might} (also \textit{may} or \textit{could}).}
+  \item \textit{Andrés \rule{8mm}{.4pt} be at the beach: I've just seen him in the classroom.} \res{\textit{can't}.}
+  \item \textit{The window is broken and there's a football on the floor. Someone \rule{8mm}{.4pt} kicked it through the
+    window.} \res{\textit{must have}.}
+\end{probs}
+\grupo{En los problemas 9 a 12 escoja el sentimiento: \textit{relieved, jealous, embarrassed, bored, proud}. Sobra una palabra.}
+\begin{probs}
+  \item \textit{When she dropped her tray in the cafeteria, Daniela's face turned red and she looked at the floor.}
+    \res{\textit{embarrassed}.}
+  \item \textit{Mr Gil showed the photo of his daughter's graduation to every customer that day.} \res{\textit{proud}.}
+  \item \textit{Kevin looked out of the window, drew circles in his notebook and yawned three times during the long talk.}
+    \res{\textit{bored}.}
+  \item \textit{When the nurse said the test was negative, Ana closed her eyes, breathed out slowly and smiled.}
+    \res{\textit{relieved} (sobra \textit{jealous}).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{The Interview}{Texto original · cuento}
+\linelabel{einf-ent-early}Laura got to the office forty minutes early. She walked around the block twice, checked her reflection
+in a shop window and practised her first sentence under her breath: \textit{Good morning, my name is Laura Mejía and I have
+always loved animals.}
+
+\linelabel{einf-ent-posters}The waiting room was full of posters of cats and dogs, and there was a bowl of water in the corner.
+Two other young women were waiting with folders on their knees. \linelabel{einf-ent-coat}One of them was wearing a white coat
+and reading a thick book about dog diseases. \linelabel{einf-ent-folder}Laura looked at her own folder, which was very thin, and
+put it under her bag.
+
+\linelabel{einf-ent-chair}When her name was called, she stood up so quickly that her chair fell over. The man behind the desk, Dr
+Rueda, smiled and helped her pick it up. \linelabel{einf-ent-photo}On his desk there was a photograph of an old grey dog with one
+ear up and one ear down.
+
+\linelabel{einf-ent-forgot}``Tell me about yourself,'' he said. Laura forgot her first sentence completely. Instead, she told him
+about Pepa, the three-legged dog that she had found in the street when she was twelve, and how she had taken her to the vet in a
+shopping trolley. \linelabel{einf-ent-listen}Dr Rueda stopped writing and listened.
+
+\linelabel{einf-ent-card}At the door, he gave her his card. ``We start at seven,'' he said. ``Bring comfortable shoes.''
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 13 a 17 use el texto «The Interview» y responda en inglés.}
+\begin{probs}
+  \item Where does the interview take place? Give two clues. \res{At a vet's clinic: posters of cats and dogs, a bowl of water,
+    a book about dog diseases, a doctor (\renglon{einf-ent-posters}).}
+  \item Why does Laura put her folder under her bag? \res{She feels embarrassed or less prepared: her folder is thin and the
+    other candidates look more experienced (\renglon{einf-ent-folder}).}
+  \item Which two actions show that Laura is nervous? \res{Any two: she arrives forty minutes early and walks around the block
+    twice, she practises her sentence, her chair falls over, she forgets her first sentence.}
+  \item Diga si para cada idea va \textit{must}, \textit{might} o \textit{can't}: (a) Laura got the job. (b) The woman in the white coat is a vet
+    student. (c) Laura has never had a pet. \res{(a) \textit{must}: he tells her when they start and what to bring
+    (\renglon{einf-ent-card}). (b) \textit{might}: the coat and the book are clues, but not proof. (c) \textit{can't}: she found
+    and took care of Pepa.}
+  \item Why does Dr Rueda stop writing and listen? \res{Laura's story interests and moves him; he loves dogs too, as the photo
+    on his desk shows (\renglon{einf-ent-photo}).}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba en inglés tres oraciones sobre un personaje preocupado sin usar las palabras \textit{worried},
+    \textit{nervous} ni \textit{afraid}. Después subraye sus pistas. \res{For example: \textit{Martín checked his phone every
+    two minutes. He didn't touch his lunch. When the door opened, he jumped.}}
+\end{probs}
+\columnbreak
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item From ``The Interview'', we can infer that Dr Rueda
+    \abcd{decided to give Laura the job}{never hires young people}{did not like Laura's story}{preferred the woman in the white coat}
+    \res{A. He tells her the starting time and what to wear (\renglon{einf-ent-card}). B, C and D have no clues, and C
+    contradicts \renglon{einf-ent-listen}.}
+  \item \textit{Every time the phone rang, Sebastián ran to answer it, and every time he came back to the sofa more slowly.}
+    What can we infer?
+    \abcd{He is waiting for a call that has not come}{He hates the telephone}{The phone is broken}{He never receives calls}
+    \res{A. Corre a contestar y vuelve cada vez más despacio: la llamada que espera no es la que entra. B y D son absolutas;
+    C choca con que el teléfono sí suena.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué \textit{Laura never gets nervous} es una mala inferencia, aun antes de leer el texto con cuidado? \res{Por la
+    palabra absoluta \textit{never}: un solo texto no prueba lo que alguien hace siempre o nunca. Además, el texto la muestra
+    nerviosa.}
+  \item Explique la diferencia entre \textit{She must be at home} y \textit{She must stay at home}. \res{La primera es una
+    deducción (casi seguro está en casa); la segunda, una obligación (tiene que quedarse en casa).}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Opinions and facts}
+\begin{entrada}
+\begin{repaso}
+  \item Inferencia, pistas y la opción más segura (sección 7.1).
+  \item Conectores básicos: \icfeninferenciaEn{but}, \icfeninferenciaEn{because}, \icfeninferenciaEn{so},
+    \icfeninferenciaEn{although}, \icfeninferenciaEn{however}.
+  \item Adjetivos de valoración: \icfeninferenciaEn{good, bad, boring, beautiful, expensive}.
+\end{repaso}
+\introduccion Usted busca un hostal para un paseo y lee una reseña: \textit{The hostel is 200 metres from the beach. Breakfast
+is included. It is the friendliest place in the whole town.} Las dos primeras oraciones se pueden comprobar con un mapa y con
+la factura; la tercera no: otro viajero podría pensar lo contrario y ninguno de los dos estaría mintiendo. Esta sección
+enseña a separar esas dos clases de oraciones y a responder la pregunta que más se repite sobre los textos de opinión:
+\begin{center}\itshape ¿Qué piensa el autor, y cómo lo sé?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 7.2 de Inglés. En la app separas hechos de opiniones, pintas las ideas de cada voz y pesas qué datos apoyan una
+opinión; aquí están las marcas del inglés para cada cosa, la concesión, la actitud y el propósito del autor, y más textos.}
+
+\tema{Se comprueba o se discute} La diferencia entre un hecho y una opinión no está en si a uno le parece verdad, sino en cómo
+se podría averiguar. Un hecho se resuelve mirando; una opinión, discutiendo.
+
+\begin{definicion}{Hecho y opinión}
+Un \textbf{hecho} (\icfeninferenciaEn{fact}) es una afirmación que se puede comprobar: medir, contar, fechar o buscar en un
+registro. Una \textbf{opinión} (\icfeninferenciaEn{opinion}) expresa un juicio, un gusto, una creencia o una recomendación;
+dos personas razonables pueden sostener opiniones contrarias sin que ninguna se equivoque en los datos. Marcas frecuentes en
+inglés:
+\par\smallskip\noindent
+\begin{tabularx}{\linewidth}{@{}>{\zsf\bfseries\footnotesize}p{16mm}X@{}}
+Opinión & \textit{I think, I believe, in my opinion, in my view, I feel, personally}; recomendaciones con \textit{should,
+ought to, had better}; adjetivos que juzgan (\textit{the best, amazing, boring, ugly, too expensive}); adverbios de actitud
+(\textit{sadly, fortunately, surprisingly}). \\[3pt]
+Hecho & números, fechas, medidas, nombres propios; verbos de sucesos (\textit{opened, was built, costs, measures}); fuentes
+(\textit{according to the 2024 report}). \\
+\end{tabularx}
+\par\smallskip
+Las marcas orientan, pero no deciden solas: la prueba definitiva es preguntarse si la oración se puede comprobar.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!14] (0,0) rectangle (17,30); \draw[zverde,line width=.5pt] (0,0) rectangle (17,30);
+  \fill[zcoral!10] (19,0) rectangle (36,30); \draw[zcoral,line width=.5pt] (19,0) rectangle (36,30);
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!80!black] at (8.5,26.5) {FACT};
+  \node[font=\zsf\scriptsize\bfseries,text=zcoral] at (27.5,26.5) {OPINION};
+  \foreach \y/\a/\b in {20/4\,500 books/the best,14/opens at 6:30/should,8/in 1998/boring,2/300 students/I think}{%
+    \node[font=\zsf\tiny,text=ztinta] at (8.5,\y) {\a}; \node[font=\zsf\tiny,text=ztinta] at (27.5,\y) {\b};}
+\end{tikzpicture}}{Lo que se cuenta, se mide o se fecha va a la izquierda; los juicios y las recomendaciones, a la derecha.}
+
+\begin{ejemplo}{Seis oraciones sobre una biblioteca}
+Fact or opinion? (a) \textit{Our school library has 4,500 books.} (b) \textit{The library is the most pleasant place in the
+school.} (c) \textit{It opens at 6:30 in the morning.} (d) \textit{Students should be allowed to eat there.} (e) \textit{Last
+year, 300 students borrowed at least one book.} (f) \textit{Reading on paper is better than reading on a screen.}
+
+\solucion Hechos: (a), (c) y (e); se cuentan los libros, se mira el horario y se revisa el registro de préstamos. Opiniones:
+(b) (\textit{the most pleasant} depende de quien la visite), (d) (\textit{should} es una recomendación) y (f) (\textit{better}
+es un juicio; hay buenas razones para las dos posturas). Observe que (e) tiene una cifra y por eso «suena» a hecho, pero lo
+que la hace un hecho es que hay un registro donde comprobarla (figura 7.2.1). \fin
+\end{ejemplo}
+
+\tema{Una oración, dos partes} Muchas oraciones no son puro hecho ni pura opinión: traen un dato y, pegado a él, un juicio. Las
+preguntas del examen suelen esconder la opinión justamente ahí.
+
+Si una oración contiene un dato comprobable y una palabra que juzga (un adjetivo, un adverbio de actitud, un \textit{too}), es
+\textbf{mixta}: el dato es un hecho y el juicio es una opinión. Para separarlos, borre la palabra que juzga y mire qué queda.
+
+\begin{ejemplo}{Borrar el juicio}
+Separate the fact from the opinion. (a) \textit{The new bridge, which cost twelve billion pesos, is a terrible waste of money.}
+(b) \textit{Unfortunately, the museum closes on Mondays.}
+
+\solucion (a) Hecho: el puente costó doce mil millones de pesos (hay contratos y facturas). Opinión: que sea
+\textit{a terrible waste of money}; alguien que lo cruza a diario podría pensar que valió cada peso. (b) Si se borra
+\textit{Unfortunately}, queda un hecho: el museo cierra los lunes. La palabra borrada no añade información sobre el museo;
+añade la \emph{actitud} del que escribe, a quien le parece una lástima. \fin
+\end{ejemplo}
+
+\tema{Opinión con razones} Una opinión sola es una afirmación desnuda. Con razones se vuelve un argumento, y el examen pregunta
+a menudo cuál oración del texto sostiene la opinión y cuál solo la acompaña.
+
+\begin{definicion}{Argumento}
+Un \textbf{argumento} es una opinión (la \textbf{tesis}, en inglés \icfeninferenciaEn{claim}) más una o varias
+\textbf{razones} que responden «¿por qué?». Las razones se anuncian con \textit{because}, \textit{since}, \textit{as},
+\textit{that's why}, \textit{for this reason}, \textit{first… second…}; los ejemplos y datos que las respaldan, con
+\textit{for example}, \textit{for instance}, \textit{according to}.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!18] (0,24) -- (18,31) -- (36,24) -- cycle; \draw[zazul,line width=.5pt] (0,24) -- (18,31) -- (36,24) -- cycle;
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (18,26.3) {more trees};
+  \foreach \x/\t/\c in {4/cooler/zverde,15/walk more/zverde}{\fill[\c!18] (\x,4) rectangle (\x+7,24); \draw[\c,line width=.45pt] (\x,4) rectangle (\x+7,24);
+    \node[font=\zsf\tiny,text=ztinta,rotate=90] at (\x+3.5,14) {\t};}
+  \foreach \x/\t in {26/1820}{\draw[zcoral,line width=.45pt,dashed] (\x,4) rectangle (\x+7,15); \node[font=\zsf\tiny,text=zcoral,rotate=90] at (\x+3.5,9.5) {\t};}
+  \fill[zgris!30] (-1,1) rectangle (37,4);
+\end{tikzpicture}}{Las razones sostienen la tesis como columnas. Un dato cierto que no responde «¿por qué?» no llega hasta el
+techo.}
+
+\begin{ejemplo}{¿Cuál es una razón?}
+\textit{Opinion: Our town needs more trees in its streets.} Which sentences are reasons for this opinion? (a) \textit{Trees make
+the streets cooler in summer.} (b) \textit{The town was founded in 1820.} (c) \textit{Shade encourages people to walk instead of
+driving.} (d) \textit{My favourite tree is the mango.}
+
+\solucion Se prueba cada una después de \textit{because}: \textit{Our town needs more trees because trees make the streets
+cooler} tiene sentido; también con (c). Son razones (figura 7.2.2). (b) es un hecho cierto del pueblo, pero no explica por qué
+hacen falta árboles. (d) es un gusto personal: no convence a nadie de nada. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Apoya, debilita o no pesa}
+\textit{Opinion: The school should open the sports field on weekends.} What does each fact do? (a) \textit{Many children in
+the neighbourhood have no safe place to play.} (b) \textit{Last year, someone broke two windows during a weekend event.}
+(c) \textit{The field was painted green in 2019.}
+
+\solucion (a) \textbf{apoya}: da una necesidad que la propuesta resuelve. (b) \textbf{debilita}: muestra un riesgo de abrir el
+fin de semana; alguien en contra lo usaría. (c) \textbf{no pesa}: es un hecho sobre la cancha, pero no dice nada a favor ni en
+contra de abrirla. Un mismo texto puede incluir datos de los tres tipos; el examen pregunta para qué está cada uno. \fin
+\end{ejemplo}
+
+\tema{Aceptar una parte} En una discusión real casi nadie dice solo «sí» o «no». Lo frecuente es reconocer algo de lo que dice
+el otro y, a pesar de eso, mantener la propia idea. Esa jugada se llama concesión, y confunde a quien lee rápido.
+
+\begin{definicion}{Concesión}
+Una \textbf{concesión} acepta una parte de la idea contraria sin abandonar la propia. La opinión del que habla va casi siempre
+\emph{después} del \textit{but}.
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}p{24mm}p{48mm}@{}}\toprule
+Postura & Expresiones \\ \midrule
+De acuerdo & \textit{I agree. You're right. Exactly.} \\
+En parte & \textit{It's true that…, but… I see your point, but… Although…} \\
+En desacuerdo & \textit{I don't think so. I'm afraid I disagree.} \\
+Cambia de idea & \textit{I used to think…, but now… You've convinced me.} \\ \bottomrule
+\end{tabular}\end{center}
+\end{definicion}
+
+\begin{ejemplo}{Lo que piensa B}
+\textit{A: Online classes are just as good as classes at school. B: It's true that they save time, and I liked not taking the
+bus. But I learned much less without my classmates.} What does B think?
+
+\solucion B concede dos ventajas (ahorran tiempo, no hay que tomar el bus) y después del \textit{But} dice lo que de verdad
+piensa: aprendió menos. Su opinión es que las clases en línea \emph{no} son igual de buenas para aprender. Una opción como
+\textit{B prefers online classes} toma solo la concesión; \textit{B hates online classes} se pasa: él mismo les reconoce
+ventajas. \fin
+\end{ejemplo}
+
+\tema{¿De quién es la opinión?} Un texto de opinión suele traer varias voces: la del autor y las de otras personas que él cita
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zgris,line width=.5pt,fill=zgris!10,rounded corners=2mm,font=\zsf\tiny,text=ztinta,align=center,inner sep=1.4mm] (o) at (11,24) {\textit{some parents}\\\textit{say…}};
+  \draw[zgris,line width=.5pt] ([xshift=-2mm]o.south) -- ++(-1,-3) -- ++(4,3);
+  \node[draw=zazul,line width=.7pt,fill=zhielo!25,rounded corners=2mm,font=\zsf\tiny,text=znoche,align=center,inner sep=1.4mm] (a) at (24,8) {\textit{in my view…}};
+  \draw[zazul,line width=.7pt] ([xshift=2mm]a.south) -- ++(1,-3) -- ++(-4,3);
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (22,26) {otros};
+  \node[font=\zsf\tiny\bfseries,text=zazul,anchor=east] at (12,8) {autor};
+\end{tikzpicture}}{Dos globos en un mismo texto. La pregunta por el autor solo mira el azul.}%
+para apoyarse o para responderles. La pregunta \textit{What does the writer think?} pide solo la primera.
+
+\begin{definicion}{Voces de un texto}
+La \textbf{voz del autor} es lo que el que escribe afirma por su cuenta (\textit{I think, I believe, in my view, I'd argue,
+personally}). Una \textbf{voz citada} es lo que el autor atribuye a otros (\textit{some people say, many claim, critics argue,
+according to…, it is often said that…}). Que el autor cite una idea no significa que la comparta: puede citarla para
+apoyarse o para contradecirla.
+\end{definicion}
+
+\begin{ejemplo}{Separar las voces}
+\textit{Some parents say that video games make teenagers aggressive. Researchers have studied this question for years and have
+not agreed. In my view, the real question is not whether teenagers play, but how many hours of sleep they lose doing it.}
+What does the writer think?
+
+\solucion Hay tres voces. Los padres: los videojuegos vuelven agresivos a los jóvenes (voz citada, \textit{some parents say}).
+Los investigadores: no se han puesto de acuerdo (un hecho sobre lo que han hecho). El autor, después de \textit{In my view}: lo
+importante no es jugar, sino las horas de sueño que se pierden (figura 7.2.3). La trampa típica es responder con la idea de los
+padres, que es la primera que aparece y la más fácil de recordar. \fin
+\end{ejemplo}
+
+\tema{Actitud y propósito} Además de qué opina, el examen pregunta \emph{cómo} se siente el autor frente a su tema y
+\emph{para qué} escribió. Son dos preguntas distintas.
+
+\begin{definicion}{Actitud y propósito del autor}
+La \textbf{actitud} es la postura emocional del autor frente a su tema: entusiasta (\textit{enthusiastic}), crítica
+(\textit{critical}), preocupada (\textit{worried}), agradecida (\textit{grateful}), neutral (\textit{neutral, objective}) o
+mezclada (\textit{cautious}). Se lee en los adjetivos, los adverbios y lo que elige contar. El \textbf{propósito} es lo que el
+texto quiere lograr en el lector: informar (\textit{to inform}), convencer (\textit{to persuade}), entretener (\textit{to
+entertain}), advertir (\textit{to warn}), quejarse (\textit{to complain}) o recomendar (\textit{to recommend}). La pista más
+clara del propósito es lo que el texto le pide al lector, casi siempre al final.
+\end{definicion}
+
+\noindent Lea esta columna de un periódico escolar; los dos ejemplos que siguen y la pregunta del examen trabajan sobre ella.
+
+\begin{lectura}{Let Us Sleep}{Texto original · columna de opinión}
+\linelabel{einf-sue-six}At my school, the first class starts at 6:15 a.m. To get there on time, many of us wake up before five.
+\linelabel{einf-sue-yawn}By the second class, half of my classmates are yawning, and the other half are pretending not to.
+
+\linelabel{einf-sue-teachers}Some teachers say the solution is simple: teenagers just need to go to bed earlier. I wish it were
+that easy. \linelabel{einf-sue-clock}Doctors explain that during adolescence the body clock moves later, so most teenagers do not
+feel sleepy until late at night. \linelabel{einf-sue-hours}Many of them also recommend around eight to ten hours of sleep a night at our age.
+If you do the maths with a 4:50 alarm, you will see the problem.
+
+\linelabel{einf-sue-phones}It's true that phones keep many of us awake, and I am not innocent: I have watched videos at midnight
+more than once. \linelabel{einf-sue-but}But turning off the phone does not change the time on the school clock. Even the students
+who put their phones away at nine are tired at seven in the morning.
+
+\linelabel{einf-sue-propose}I am not asking for fewer classes. I am asking for a later start: 7:30 instead of 6:15.
+\linelabel{einf-sue-buses}Of course, this would mean changing the bus timetable, and that will not be easy. Still, I believe a
+school that wants us to learn should first let us wake up.
+
+\linelabel{einf-sue-sign}On Friday, the student council will send a letter to the principal. If you agree, sign it at the
+library before Thursday.
+\end{lectura}
+
+\begin{ejemplo}{Las voces de la columna}
+In ``Let Us Sleep'', what do the teachers think, what do the doctors say and what does the writer think?
+
+\solucion Los profesores (voz citada, \renglon{einf-sue-teachers}): basta con acostarse más temprano. Los médicos
+(\renglon{einf-sue-clock} y siguiente): el reloj del cuerpo se corre en la adolescencia y se recomiendan de ocho a diez horas;
+la autora no los contradice, los usa como apoyo. La autora: la jornada debe empezar más tarde, a las 7:30
+(\renglon{einf-sue-propose}), y lo resume en \textit{I believe a school that wants us to learn should first let us wake up}.
+Observe la frase \textit{I wish it were that easy}: es la respuesta de ella a los profesores, una manera cortés de decir que
+no está de acuerdo. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Actitud, propósito y lo que no se puede concluir}
+(a) What is the writer's purpose? (b) What is the writer's attitude? (c) Can we conclude that the writer thinks phones are not a problem?
+
+\solucion (a) Convencer y, más precisamente, lograr una acción: el último párrafo pide firmar la carta antes del jueves
+(\renglon{einf-sue-sign}). Ese pedido es la pista más fuerte del propósito: \textit{to persuade students to sign the letter}.
+(b) Preocupada pero razonable: describe el cansancio con humor (\renglon{einf-sue-yawn}), reconoce sus propias faltas y admite
+que cambiar los buses no será fácil (\renglon{einf-sue-buses}). No es una actitud furiosa: no insulta ni exagera. (c) No. Ella
+dice lo contrario: \textit{It's true that phones keep many of us awake} (\renglon{einf-sue-phones}). Lo que sostiene es que el
+celular \emph{no es toda} la causa. Una opción que diga \textit{phones are not a problem} se pasa. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo encontrar la opinión del autor}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Marque las voces: quién dice cada cosa (\textit{some say, according to}) y dónde habla el autor (\textit{I think, in my
+    view}).
+  \item Busque la tesis del autor: suele estar al principio o al final, y casi siempre después de un \textit{but} o un
+    \textit{however}.
+  \item Separe en cada oración el dato del juicio: borre los adjetivos que juzgan y mire qué queda.
+  \item Para el propósito, lea el último párrafo: ¿qué le pide el texto al lector?
+  \item Descarte las opciones que le atribuyen al autor una voz citada o que exageran lo que concede.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Un hecho puede ser \emph{falso}. \textit{The library opens at 5:00} es una afirmación de hecho aunque el horario diga
+    6:30: se puede comprobar, y al comprobarla resulta falsa. «Hecho» habla de la forma de la oración, no de si es verdad.
+  \item \textit{Dr Rojas says the plan is dangerous} es un hecho (que lo dijo se puede comprobar); \textit{the plan is
+    dangerous} es la opinión de Rojas. Citar a un experto no convierte su opinión en hecho.
+  \item Una pregunta retórica, como \textit{Who wants to study with their eyes closed?}, no pregunta nada: es una opinión
+    disfrazada. Equivale a «nadie puede estudiar así».
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+In ``Let Us Sleep'', the writer mentions phones in the third paragraph in order to
+\par\vspace{2mm}
+\opc{A}{accept part of the other side's argument before answering it.}
+\opc{B}{show that phones are the main cause of the problem.}
+\opc{C}{ask students to stop using their phones at night.}
+\opc{D}{explain how the body clock works in adolescence.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Es una concesión: \textit{It's true that…} (\renglon{einf-sue-phones}) seguida de
+  \textit{But} y su respuesta (\renglon{einf-sue-but}).}
+\trampa{zcoral}{\textbf{B} toma la concesión como si fuera la tesis; la autora dice justo que el celular no explica el
+  cansancio de todos.}
+\trampa{zcoral}{\textbf{C} no está: el único pedido del texto es firmar la carta.}
+\trampa{zcoral}{\textbf{D} confunde párrafos: el reloj del cuerpo está en el segundo, y lo explican los médicos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga si la oración es un hecho (F, \textit{fact}), una opinión (O) o las dos cosas. Si es las
+dos, separe las partes.}
+\begin{probs}
+  \item \textit{The concert lasted two and a half hours.} \res{F.}
+  \item \textit{The band played its songs too slowly.} \res{O (\textit{too slowly} is a judgement).}
+  \item \textit{Tickets cost 40,000 pesos, which is far too expensive for students.} \res{Both. F: tickets cost 40,000 pesos.
+    O: far too expensive for students.}
+  \item \textit{The stadium has 12,000 seats.} \res{F.}
+  \item \textit{Everyone should see this band live at least once.} \res{O (\textit{should} is a recommendation).}
+  \item \textit{Sadly, the singer cancelled the second show because of a sore throat.} \res{Both: the cancellation and its
+    cause are facts; \textit{Sadly} shows the writer's attitude.}
+\end{probs}
+\grupo{En los problemas 7 a 9 diga qué piensan otras personas y qué piensa quien escribe.}
+\begin{probs}
+  \item \textit{Many tourists say Cartagena is too hot in April. I find that the sea breeze makes the evenings perfect.}
+    \res{Tourists: it is too hot in April. Writer: the evenings are perfect because of the breeze.}
+  \item \textit{According to the coach, we lost because of the rain. Personally, I think we lost because we stopped running in
+    the second half.} \res{Coach: the rain. Writer: the team stopped running in the second half.}
+  \item \textit{Critics have called the new film slow and confusing. I agree that it is slow, but I wouldn't call it confusing.}
+    \res{Critics: slow and confusing. Writer: slow, yes; confusing, no (a partial agreement).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Neighbourhood forum: a skate park in Las Palmas?}{Texto original · foro de vecinos}
+\textbf{Posted by Ramón, 61.} \linelabel{einf-ska-plan}The council plans to build a skate park in the corner of Las Palmas park,
+where the old basketball court is. \linelabel{einf-ska-thirty}I have lived across the street for thirty years, and I know what
+will happen: noise until midnight and rubbish everywhere. \linelabel{einf-ska-agree}Young people need places to go, I agree.
+\linelabel{einf-ska-why}But why here, next to the houses, when there is an empty plot behind the bus station?
+
+\textbf{Posted by Valeria, 16.} \linelabel{einf-ska-right}Mr Ramón is right about one thing: the old court is very close to the
+houses. \linelabel{einf-ska-plot}But the plot behind the bus station has no lights, and nobody walks there after six, so our
+parents would never let us go. \linelabel{einf-ska-forty}Last month, forty of us signed a letter asking for the skate park.
+\linelabel{einf-ska-clean}We have also offered to clean the area every Saturday. \linelabel{einf-ska-safer}In my opinion, a park
+full of skaters is safer than an empty one. \linelabel{einf-ska-nine}And if the council closes the skate park at nine, the noise
+problem is solved.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 10 a 14 use los mensajes del foro y responda en inglés.}
+\begin{probs}
+  \item Write one fact and one opinion from Ramón's post. \res{Fact: he has lived across the street for thirty years (or: the
+    council plans to build the skate park where the old court is). Opinion: there will be noise until midnight and rubbish
+    everywhere (\renglon{einf-ska-thirty}).}
+  \item What does Ramón accept from the other side? \res{That young people need places to go (\renglon{einf-ska-agree}).}
+  \item What reason does Valeria give against the plot behind the bus station? \res{It has no lights and nobody walks there after
+    six, so parents would not let them go (\renglon{einf-ska-plot}).}
+  \item How does Valeria answer each of Ramón's two worries? \res{Rubbish: they offer to clean every Saturday
+    (\renglon{einf-ska-clean}). Noise: the council can close the skate park at nine (\renglon{einf-ska-nine}).}
+  \item Is \textit{forty of us signed a letter} a fact or an opinion? What does it do in Valeria's post? \res{A fact (the letter
+    can be checked). It supports her opinion: it shows that many young people want the skate park.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba en inglés, en dos oraciones, su propia opinión sobre el parque de patinaje. Use una vez \textit{because} y una
+    concesión con \textit{It's true that…, but…}. \res{For example: \textit{It's true that skate parks can be noisy, but closing at nine
+    solves that. The park should be built in Las Palmas because young people need a safe place with lights.}}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item Valeria's attitude towards Ramón is best described as
+    \abcd{respectful, although she disagrees with him}{angry and impatient}{in complete agreement}{indifferent to his worries}
+    \res{A. She says he is right about one thing (\renglon{einf-ska-right}) and answers his worries one by one; she never
+    insults him.}
+  \item The main purpose of Ramón's post is to
+    \abcd{suggest a different place for the skate park}{tell how long he has lived there}{entertain the readers}{ask young people to clean the park}
+    \res{A. He ends with a question that proposes the plot behind the bus station (\renglon{einf-ska-why}); B is only a detail
+    that supports his worry.}
+  \item \textit{This phone has a 6.5-inch screen and a battery that lasts two days. Honestly, I can't think of a better phone for
+    this price.} The second sentence is
+    \abcd{the writer's opinion}{a fact about the battery}{an opinion of other buyers}{a fact about the price}
+    \res{A. \textit{Honestly, I can't think of a better phone} is a personal judgement; the first sentence has the facts.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede ser falso un hecho? Dé un ejemplo en inglés. \res{Sí. \textit{Bogotá is on the coast} es una afirmación de
+    hecho: se puede comprobar, y al comprobarla resulta falsa.}
+  \item ¿Por qué a veces quien escribe presenta la opinión contraria antes de dar la suya? \res{Para mostrarse justo y
+    parecer más creíble: reconoce lo razonable del otro lado y después responde, así su posición pesa más.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item \textit{The floor was covered in sand and there were two wet towels on the chairs.} Escriba en inglés una inferencia segura.
+    \resp{Someone (probably two people) has just come back from the beach or from swimming.}
+  \item Complete: \textit{He \rule{8mm}{.4pt} be the new teacher: he's only eleven years old.} \resp{\textit{can't}.}
+  \item Complete: \textit{The baby has been crying for an hour and hasn't eaten since the morning. She \rule{8mm}{.4pt} be
+    hungry.} \resp{\textit{must}.}
+  \item Complete: \textit{I can't find my keys. I \rule{8mm}{.4pt} left them in the car, or maybe at the office.}
+    \resp{\textit{might have} (also \textit{may have} or \textit{could have}).}
+  \item \textit{The cake is gone and there are crumbs on the dog's nose.} Escriba una deducción con \textit{must have}.
+    \resp{\textit{The dog must have eaten the cake.}}
+  \item \textit{Mateo sighed when the maths teacher came in.} Why is \textit{Mateo hates maths} not a safe inference?
+    \resp{It goes too far: a sigh can show tiredness or boredom at that moment, and \textit{hates} is an absolute that one
+    gesture can't prove.}
+  \item Separe el hecho de la opinión: \textit{The stupid rule says we can't wear caps in class.} \resp{Fact: a rule says
+    caps are not allowed in class. Opinion: the rule is stupid.}
+  \item \textit{Some say that learning Latin is useless today. I'd argue that it helps students with English vocabulary.} What
+    does the writer think? \resp{That Latin is useful because it helps with English vocabulary; \textit{useless} is the opinion
+    of others.}
+  \item \textit{You're right that the trip is expensive, but I still think it's worth it.} What does the speaker think?
+    \resp{The speaker accepts that the trip is expensive, but keeps the same opinion: it is worth it.}
+  \item \textit{I used to think podcasts were boring. Now I listen to one every morning.} What happened to the speaker's
+    opinion? \resp{The speaker changed their mind: now they like podcasts, or at least one.}
+  \item \textit{WARNING: Do not feed the monkeys. They can bite.} What is the purpose of this sign? \resp{To warn.}
+  \item \textit{Fortunately, nobody was hurt in the fire.} Which word shows the writer's attitude, and what attitude is it?
+    \resp{\textit{Fortunately}: relief that the result was not worse.}
+  \item \textit{Opinion: Our class should visit the botanical garden.} Which is a reason? (a) \textit{It is open on Tuesdays.}
+    (b) \textit{We could see the plants we are studying in biology.} \resp{(b). (a) is a fact, but it doesn't say why the visit is
+    a good idea.}
+  \item \textit{Carla says the new cafeteria menu is healthier. Each lunch now costs 3,000 pesos more. In my view, a healthy menu
+    that students can't pay for is not healthy for anyone.} Whose voice says the menu is healthier, and what does the writer
+    think? \resp{Carla's voice. The writer thinks the menu is too expensive to help students; the price is a fact that supports
+    that opinion.}
+\end{probs}
+\end{problemas}

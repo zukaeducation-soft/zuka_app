@@ -1,0 +1,950 @@
+% Capítulo «Textos largos» (mundo icf-en-largo de la app). Libro 5, Inglés, capítulo 5.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Explicaciones en español; textos, ejemplos y
+% ejercicios en inglés. Todos los textos son originales y no repiten los de la app.
+%
+% Comandos locales (antes de \capitulo; se leen dos veces):
+%   \icfenlargoIngles          usa los patrones de guiones del inglés dentro del grupo actual (los textos en inglés)
+%   \icfenlargoOpciones{A}{B}{C}{D}  cuatro opciones largas, una por renglón (para las columnas angostas de los ejercicios)
+\def\icfenlargoIngles{\ifcsname l@english\endcsname\language\csname l@english\endcsname\fi}
+\providecommand{\icfenlargoOpciones}[4]{\par\vspace{1pt}\noindent
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}\textbf{A.}&#1\\\textbf{B.}&#2\\\textbf{C.}&#3\\\textbf{D.}&#4\end{tabularx}}
+
+\capitulo{Textos largos\\en inglés}{%
+  \lista{5.1}{Main idea and details}
+  \lista{5.2}{The writer and the reader}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[white] (0,0) rectangle (42,46); \draw[zlinea,line width=.5pt] (0,0) rectangle (42,46);
+    \fill[znoche] (4,40.5) rectangle (30,42.3);
+    \foreach \y/\c [count=\i] in {33/zazul,27/zverde,21/zambar,15/zcoral,9/zviol,3/zazul}{%
+      \fill[\c!20] (4,\y) rectangle (38,\y+5); \draw[\c,line width=.4pt] (4,\y) rectangle (38,\y+5);
+      \draw[\c!75!black,line width=1pt,line cap=round] (6,\y+3.4)--(30,\y+3.4);
+      \draw[zgris!50,line width=.8pt,line cap=round] (6,\y+1.5)--(34,\y+1.5);
+      \node[font=\zsf\tiny,text=zgris] at (1.8,\y+2.5) {\i};}
+    \draw[zcoral,decorate,decoration={brace,amplitude=2mm},line width=.7pt] (45,38)--(45,3);
+    \node[font=\zsf\scriptsize\bfseries,text=zcoral,anchor=west] at (49,27) {main idea};
+    \node[font=\zsf\tiny,text=zgris,anchor=west] at (49,23.5) {cubre los seis párrafos};
+    \draw[zazul,-{Stealth[length=1.6mm]},line width=.6pt] (59,13)--(39.5,17.5);
+    \node[font=\zsf\scriptsize\bfseries,text=zazul,anchor=west] at (60,13) {detail};
+    \node[font=\zsf\tiny,text=zgris,anchor=west] at (60,9.5) {vive en uno solo};
+    \node[font=\zsf\scriptsize,text=znoche,anchor=west] at (49,41) {writer $\rightarrow$ reader};
+    \node[font=\zsf\tiny,text=zgris,anchor=west] at (49,37.5) {¿para qué escribe?};
+  \end{tikzpicture}}{%
+  Tarde o temprano la prueba de inglés pone delante una página entera: un reportaje, una carta, una reseña, una historia de
+  cinco o seis párrafos, seguida de varias preguntas. Muchos estudiantes se asustan antes de empezar y tratan de traducir
+  palabra por palabra. No hace falta. Un texto largo no es un muro: es una serie de párrafos, cada uno con un oficio, y casi
+  todas las preguntas se responden sabiendo dónde mirar.
+
+  En la primera sección aprenderá a hacer el mapa de un texto, a leerlo por encima para saber de qué trata, a reconocer la
+  misma idea escrita con otras palabras y a separar la idea principal de los detalles, que es también la clave para escoger el
+  mejor título. En la segunda pasará del texto a la persona que lo escribió: quién escribe, para quién, con qué propósito y con
+  qué tono; qué es un hecho y qué es una opinión, y qué hace un autor cuando primero reconoce algo y después dice «sin
+  embargo».
+
+  En el examen estas preguntas se ven así: «What is the text mainly about?», «What is the best title?», «Why does the writer
+  mention…?», «The writer's main purpose is to…». Ninguna pide entender cada palabra. Todas piden lo mismo: leer el texto como
+  un todo y comprobar cada opción contra un renglón. Por eso las explicaciones están en español, y los textos, los ejemplos y
+  los ejercicios, en inglés.}
+
+% =====================================================================
+\seccion{Main idea and details}
+\begin{entrada}
+\begin{repaso}
+  \item Presente y pasado simple: \emph{she works}, \emph{she worked}, \emph{they did not know} (capítulo 3).
+  \item Leer un mensaje corto y encontrar en él un dato (capítulo 4).
+  \item Pronombres en inglés: \emph{it}, \emph{they}, \emph{them}, \emph{he}, \emph{she}, \emph{this}, \emph{which}.
+\end{repaso}
+\introduccion Abre el cuadernillo y encuentra un texto en inglés de más de cuatrocientas palabras con siete preguntas debajo.
+En el segundo renglón aparece una palabra que no conoce, y en el tercero, otra. Si se detiene en cada una, el tiempo se acaba
+antes del cuarto párrafo. Pero quien escribió las preguntas no le está preguntando por esas palabras: le pregunta de qué trata
+el texto, por qué pasó algo, qué significa una idea. Esta sección enseña a leer un texto largo de afuera hacia adentro, con una
+pregunta guía:
+\begin{center}\itshape ¿Qué hace cada párrafo, y en cuál está la respuesta?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.1 de Inglés. En la app subrayas en el texto dónde está la respuesta, pones notas al margen y tachas los
+detalles de un resumen; aquí están las definiciones, las equivalencias más frecuentes y otros textos para practicar.}
+
+\tema{Un texto para trabajar} Lea primero el texto completo, sin diccionario, y subraye solo lo que entienda con seguridad.
+Los números de la izquierda cuentan los renglones de cinco en cinco; en el examen no aparecen, pero aquí sirven para señalar
+dónde está cada cosa.
+
+\begin{lectura}{The library that lends seeds}{Texto original · reportaje}
+\icfenlargoIngles
+On the first Saturday of every month, a small queue forms outside a green door in the village of La Esperanza. The people in
+the queue \linelabel{sem-books}are not waiting for books. They carry paper envelopes, jam jars and old plastic bottles, and
+inside them there are seeds: beans, maize, pumpkin, coriander. This is the Seed Library, and it works almost exactly like a
+library for books.
+
+\linelabel{sem-rosa}The idea belonged to Rosa Benítez, a retired science teacher. When she came back to her village after forty
+years in the city, she noticed something that worried her. \linelabel{sem-shop}The farmers bought new seeds at the shop every
+season, and \linelabel{sem-old}the old varieties that her grandparents had grown were disappearing. “Nobody had decided to lose
+them,” she says. \linelabel{sem-forgot}“They were simply forgotten, one harvest at a time.”
+
+\linelabel{sem-rules}The rules are simple. Anyone can borrow a handful of seeds for free. They plant them and grow them. After
+the harvest, \linelabel{sem-twice}they keep some of the new seeds for themselves and bring back twice as many as they took. In
+this way the library does not get smaller when people use it: \linelabel{sem-grows}it grows.
+
+\linelabel{sem-dry}The first year was almost a disaster. A long dry season destroyed many gardens, and fewer than half of the
+borrowers were able to return any seeds. \linelabel{sem-close}Rosa thought about closing the project. Instead,
+\linelabel{sem-school}she asked the local school for help. The students built a cool, dark cupboard
+\linelabel{sem-cupboard}where the seeds could stay alive for several years, and they started a notebook for every variety,
+with drawings, photos and the name of the family that had grown it.
+
+\linelabel{sem-today}Today the library has more than three hundred members and fifty-two kinds of seeds.
+\linelabel{sem-some}Some of them arrived in the pockets of old people who had kept them in their kitchens for decades without
+knowing why. \linelabel{sem-bean}One small black bean, which a farmer called Don Aurelio had saved since 1970, is now grown in
+eleven gardens. \linelabel{sem-market}Nobody in the village had seen it in a market for half a century.
+
+\linelabel{sem-hero}Rosa does not think of herself as a hero. “A library is a promise,” she explains.
+\linelabel{sem-promise}“You take something, and you promise to give it back, better. Seeds are the oldest library in the
+world. We only gave it a door.”
+\end{lectura}
+
+\tema{Cada párrafo, un oficio} Un texto largo bien escrito no amontona información: la reparte. Cada párrafo trata un aspecto
+del tema y lo trata entero, y casi siempre una de sus oraciones anuncia de qué se va a ocupar.
+
+\begin{definicion}{Párrafo y oración temática}
+Un \textbf{párrafo} (\emph{paragraph}) es un grupo de oraciones sobre un mismo aspecto del tema. La \textbf{oración temática}
+(\emph{topic sentence}) es la que dice ese aspecto; las demás lo explican, lo prueban o dan ejemplos. En los textos en inglés
+la oración temática suele ser la \emph{primera} del párrafo, y por eso las primeras oraciones, leídas seguidas, forman un
+resumen del texto.
+\end{definicion}
+
+Para entender un texto no basta preguntar \emph{de qué habla} cada párrafo, porque todos hablan de lo mismo; hay que
+preguntar \emph{qué hace}: si presenta, cuenta un origen, explica cómo funciona algo, plantea un problema, da resultados o
+cierra. A ese recorrido lo llamaremos \textbf{mapa del texto}.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t/\c [count=\i] in {30/presenta la escena/zazul,24/cuenta el origen/zverde,18/explica las reglas/zambar,12/problema y salida/zcoral,6/los resultados/zviol,0/lo que significa/zazul}{%
+    \fill[\c!14] (0,\y) rectangle (34,\y+5); \draw[\c,line width=.5pt] (0,\y) rectangle (34,\y+5);
+    \node[font=\zsf\tiny,text=ztinta] at (17,\y+2.5) {\t};
+    \node[font=\zsf\tiny\bfseries,text=zgris] at (-3,\y+2.5) {\i};}
+\end{tikzpicture}}{El mapa de «The library that lends seeds»: un oficio por párrafo, en orden.}
+
+\begin{ejemplo}{El mapa del texto}
+Diga qué hace cada uno de los seis párrafos de «The library that lends seeds».
+
+\solucion Basta leer la primera oración de cada párrafo y mirar de qué está hecho el resto (figura 5.1.1).
+Párrafo 1: \emph{presenta la escena}, una fila de personas con frascos y la idea de una biblioteca que no presta libros
+(\renglon{sem-books}). Párrafo 2: \emph{cuenta el origen}: quién tuvo la idea y qué problema vio (\renglon{sem-rosa}).
+Párrafo 3: \emph{explica las reglas}; lo anuncia «The rules are simple» (\renglon{sem-rules}). Párrafo 4: \emph{plantea un
+problema y su salida}: el mal primer año y la ayuda del colegio (\renglon{sem-dry}). Párrafo 5: \emph{da los resultados de
+hoy} (\renglon{sem-today}). Párrafo 6: \emph{cierra} con lo que el proyecto significa para Rosa.
+
+Con el mapa, una pregunta como «What happened in the first year?» ya no obliga a releer todo: la respuesta vive en el
+párrafo 4. \fin
+\end{ejemplo}
+
+\tema{Primero, de qué trata}\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[white] (0,0) rectangle (36,44); \draw[zlinea,line width=.5pt] (0,0) rectangle (36,44);
+  \fill[znoche] (3,40) rectangle (25,41.8);
+  \foreach \y in {32,26,20,14,8,2}{%
+    \fill[zambar!35] (3,\y+3.4) rectangle (33,\y+5.2);
+    \draw[zgris!45,line width=.9pt,line cap=round] (3.5,\y+2.3)--(32.5,\y+2.3);
+    \draw[zgris!45,line width=.9pt,line cap=round] (3.5,\y+.8)--(26,\y+.8);}
+  \draw[zcoral,line width=.7pt] (1.5,1) rectangle (34.5,8.6);
+\end{tikzpicture}}{Lectura global: el título, las primeras oraciones (en ámbar) y el último párrafo (en rojo) dan el mapa en menos de un minuto.}%
+Antes de responder conviene tener una idea general del texto en menos de un minuto. Para eso no
+se lee de corrido: se lee \emph{por encima}. Después, con cada pregunta, se vuelve al lugar exacto.
+
+\begin{definicion}{Lectura global y búsqueda}
+La \textbf{lectura global} (\emph{skimming}) es mirar el título, la primera oración de cada párrafo y el último párrafo para
+saber de qué trata el texto y cómo está organizado. La \textbf{búsqueda} (\emph{scanning}) es recorrer el texto con la vista
+buscando una sola cosa ---un número, un nombre, una fecha, una palabra de la pregunta--- y leer con cuidado solo alrededor de
+ella.
+\end{definicion}
+
+\begin{ejemplo}{Predecir antes de leer}
+Solo con el título y las primeras oraciones de los párrafos ---«The library that lends seeds», «On the first Saturday of every
+month…», «The idea belonged to Rosa Benítez…», «The rules are simple», «The first year was almost a disaster», «Today the
+library has…», «Rosa does not think of herself as a hero»--- diga en qué párrafo buscaría: (a) cuántos socios tiene la
+biblioteca; (b) por qué Rosa empezó el proyecto; (c) qué deben devolver quienes se llevan semillas.
+
+\solucion (a) «Today the library has…» anuncia cifras de hoy: párrafo 5. (b) «The idea belonged to Rosa» anuncia el origen:
+párrafo 2. (c) «The rules are simple» anuncia cómo funciona: párrafo 3. Sin haber leído una sola oración completa, ya se sabe
+dónde mirar. La lectura global no reemplaza la lectura cuidadosa; le dice dónde hacerla (figura 5.1.2). \fin
+\end{ejemplo}
+
+\tema{La misma idea, otras palabras} Casi nunca la opción correcta copia el texto. El examen dice la misma idea con otras
+palabras, y a menudo pone en las opciones falsas las palabras exactas del texto, pegadas a otra idea.
+
+\begin{definicion}{Paráfrasis}
+Una \textbf{paráfrasis} es una forma distinta de decir la misma idea, con otras palabras y a veces con otra estructura. Dos
+oraciones son paráfrasis si una es verdadera exactamente cuando la otra lo es. Algunas equivalencias frecuentes:
+\par\vspace{2mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\itshape}lX@{}}\toprule
+\upshape El texto dice & \upshape La pregunta puede decir & En español \\ \midrule
+were disappearing & were being lost, were dying out & estaban desapareciendo \\
+twice as many & double the number & el doble \\
+fewer than half & less than 50\% & menos de la mitad \\
+for decades & for many years & durante décadas \\
+came back & returned & volvió \\
+asked for help & looked for support & pidió ayuda \\
+thought about closing & considered stopping & pensó en cerrar \\
+nobody had seen it & it had disappeared & nadie lo había visto \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\begin{ejemplo}{La respuesta con otras palabras}
+Why did Rosa start the Seed Library?
+\par\smallskip
+\begin{tabular}{@{}ll@{}}
+A. & Because the shop sold seeds that were too expensive. \\
+B. & Because traditional kinds of plants were being lost. \\
+C. & Because the school asked her to teach farming. \\
+\end{tabular}
+
+\solucion La pregunta habla del origen: párrafo 2. Allí, en el \renglon{sem-old}, se dice que «the old varieties that her
+grandparents had grown were disappearing». La opción B dice lo mismo con otras palabras: \emph{old varieties} = \emph{traditional
+kinds of plants}; \emph{were disappearing} = \emph{were being lost}. La respuesta es B.
+
+La A es la trampa típica: usa una palabra del texto, \emph{shop} (\renglon{sem-shop}), y le pega una idea que el texto no
+dice; nadie habla de precios. La C toma otra palabra del texto, \emph{school}, que aparece dos párrafos después y con otro
+papel: el colegio ayudó, no pidió nada. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Una palabra que no está en el texto}
+What made it possible to store the seeds for a long time?
+
+\solucion La palabra \emph{store} (guardar, almacenar) no aparece en el texto. No hay que buscar la palabra, sino la idea:
+guardar las semillas por mucho tiempo. Esa idea está en el párrafo 4: los estudiantes construyeron «a cool, dark cupboard where
+the seeds could stay alive for several years» (\renglon{sem-cupboard}). \emph{Stay alive for several years} es la paráfrasis
+de \emph{store for a long time}. La respuesta: un armario fresco y oscuro que construyeron los estudiantes del colegio.
+
+Observe que la respuesta está en el párrafo 4, aunque la pregunta parece ser sobre las reglas (párrafo 3). Las preguntas
+\emph{no siguen siempre el orden del texto}. \fin
+\end{ejemplo}
+
+\tema{Palabras que señalan} Un texto largo no repite los nombres a cada rato: después de nombrar algo, lo señala con una
+palabra corta. Las preguntas de referencia piden decir a qué apunta esa palabra.
+
+\begin{definicion}{Referente}
+El \textbf{referente} de un pronombre (\emph{it, they, them, he, she, this, which, one}) es la palabra o la idea a la que
+remplaza. Casi siempre está antes, en la misma oración o en la anterior, y debe concordar en número: \emph{it} y \emph{this}
+apuntan a una sola cosa (o a una idea entera); \emph{they} y \emph{them}, a varias.
+\end{definicion}
+
+\begin{ejemplo}{¿A qué se refiere?}
+Diga a qué se refiere cada palabra: (a) \emph{They} en el \renglon{sem-forgot}; (b) \emph{it} en el \renglon{sem-grows};
+(c) \emph{them} en el \renglon{sem-some}; (d) \emph{which} en el \renglon{sem-bean}.
+
+\solucion (a) \emph{They} es plural y la oración anterior habla de lo que se perdía: \emph{the old varieties}. (b) \emph{It}
+es singular: \emph{the library} («the library does not get smaller… it grows»). (c) \emph{Some of them} apunta a lo último que
+se contó en plural, las \emph{fifty-two kinds of seeds}; no a los socios, porque los socios no llegan «en los bolsillos». (d)
+\emph{Which} remplaza a \emph{one small black bean}: el fríjol que Don Aurelio guardó.
+
+Un método seguro: ponga el candidato en lugar del pronombre y lea la oración. «The library grows» tiene sentido; «the seeds
+grows» no concuerda. \fin
+\end{ejemplo}
+
+\tema{Idea principal, detalle y título} La pregunta más frecuente sobre un texto largo es «What is the text mainly about?». La
+dificultad no está en encontrar una opción verdadera, porque suele haber dos o tres; está en encontrar la que tiene la
+\emph{talla} del texto.
+
+\begin{propiedad}{La talla de la idea principal}
+La \textbf{idea principal} de un texto es la afirmación que cubre todos sus párrafos. Un \textbf{detalle} es verdadero, pero
+cubre solo uno; una idea \textbf{demasiado amplia} serviría para muchos textos distintos. Un buen \textbf{título} cumple la
+misma regla: no es más amplio ni más estrecho que el texto.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x [count=\i] in {0,6,12,18,24,30}{\fill[zgris!15] (\x,0) rectangle (\x+5,5); \draw[zgris,line width=.4pt] (\x,0) rectangle (\x+5,5);
+    \node[font=\zsf\tiny,text=zgris] at (\x+2.5,2.5) {\i};}
+  \draw[zverde,line width=.9pt] (0,6) .. controls (4,16) and (31,16) .. (35,6);
+  \node[font=\zsf\tiny\bfseries,text=zverde!80!black] at (17.5,15.6) {idea principal};
+  \draw[zazul,line width=.7pt] (24,6) .. controls (25,9.5) and (28,9.5) .. (29,6);
+  \node[font=\zsf\tiny,text=zazul] at (26.5,10.3) {detalle};
+  \draw[zcoral,line width=.6pt,dashed] (-4,6) .. controls (0,27) and (35,27) .. (39,6);
+  \node[font=\zsf\tiny,text=zcoral] at (17.5,23.5) {demasiado amplia};
+\end{tikzpicture}}{La idea principal cubre los seis párrafos; el detalle, uno; la idea demasiado amplia sobra por todos lados.}
+
+\begin{ejemplo}{Cuatro opciones verdaderas o casi}
+What is the text mainly about?
+\par\smallskip
+\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+A. & A retired teacher started a project in which people borrow seeds and return more, and it now protects many old varieties. \\
+B. & A black bean that a farmer saved since 1970 is now grown in eleven gardens. \\
+C. & Farmers should stop buying seeds at shops. \\
+D. & A dry season destroyed all the gardens of a village. \\
+\end{tabularx}
+
+\solucion Pase cada opción por los párrafos (figura 5.1.3). A cubre el origen (párrafo 2), las reglas (3) y los resultados (5):
+es la idea principal. B es verdadera (\renglon{sem-bean}), pero es un \emph{detalle} del párrafo 5. C es una opinión que el
+texto no da; además sería demasiado amplia. D exagera: el texto dice \emph{many gardens}, no \emph{all} (\renglon{sem-dry}), y
+aun corregida sería un detalle del párrafo 4. La respuesta es A. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{El mejor título}
+Which is the best title for the text? A. Plants of the world. B. The worst dry season. C. Rosa's years in the city. D. A
+village library that keeps old seeds alive.
+
+\solucion A es \emph{demasiado amplio}: serviría para un libro de botánica. B es \emph{estrecho}: solo cubre el párrafo 4.
+C es todavía más estrecho, y además el texto apenas lo menciona: dice que Rosa vivió cuarenta años en la ciudad, y nada más. D
+tiene la talla justa: dice qué es (una biblioteca), dónde (un pueblo) y qué logra (conservar semillas antiguas). La respuesta
+es D. \fin
+\end{ejemplo}
+
+\tema{Lo que dice, lo que se deduce y lo que no está} Frente a una afirmación sobre el texto hay tres casos: está escrita (con
+esas u otras palabras), se deduce de lo escrito juntando datos, o no tiene de dónde salir. Una opción del tercer tipo es
+siempre falsa como respuesta, aunque suene razonable.
+
+\begin{ejemplo}{Tres casos}
+Clasifique cada afirmación: (a) The library opens at least once a month. (b) Some seeds were kept in people's houses for many
+years. (c) Rosa receives a salary from the village. (d) The project almost ended in its first year.
+
+\solucion (a) \emph{Se deduce}: el texto no dice «opens», pero cuenta que el primer sábado de cada mes se forma una fila en la
+puerta para llevar y traer semillas. (b) \emph{Lo dice}, con otras palabras: «kept them in their kitchens for decades»
+(\renglon{sem-some}). (c) \emph{No está}: el texto no habla de dinero. (d) \emph{Lo dice}: «Rosa thought about closing the
+project» (\renglon{sem-close}); \emph{almost ended} es la paráfrasis. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo leer un texto largo en el examen}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lectura global: título, primera oración de cada párrafo y último párrafo. Escriba al margen qué hace cada uno.
+  \item Lea la pregunta y subraye su palabra clave. Si la palabra no está en el texto, busque la \emph{idea}.
+  \item Vaya al párrafo que dice el mapa y lea la oración completa, con la anterior y la siguiente.
+  \item Compare cada opción con el renglón: ¿lo dice con otras palabras? Desconfíe de la que copia palabras sueltas.
+  \item Para «mainly about» o «best title», pruebe la talla: ¿cubre todos los párrafos, solo uno o mucho más?
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Los cuantificadores cambian todo. \emph{Few people came} (casi nadie, idea negativa) no es \emph{a few people came}
+    (unos pocos, idea positiva); \emph{many} no es \emph{all}; \emph{fewer than half} no es \emph{half}; \emph{hardly any}
+    significa «casi ninguno».
+  \item No traduzca el texto entero. Una palabra desconocida casi nunca impide responder: en el ejemplo 4 bastaba entender
+    \emph{cool, dark cupboard} como «un lugar para guardar», sin saber exactamente qué mueble es.
+  \item Una opción verdadera en el mundo no es por eso la respuesta. Que las semillas se guarden mejor en lugares secos es
+    cierto, pero el texto dice \emph{cool, dark}, y la pregunta es qué dice \emph{este} texto. En el capítulo 7 se estudia
+    hasta dónde se puede deducir.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+According to the text, why does the library grow when people use it?
+\par\vspace{2mm}
+\opc{A}{Because borrowers return more seeds than they take.}
+\opc{B}{Because the shop gives it new seeds every season.}
+\opc{C}{Because the school buys seeds for the library.}
+\opc{D}{Because every member must bring a new variety.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} El \renglon{sem-twice} dice «bring back twice as many as they took»: devolver el
+  doble es devolver más de lo que se lleva.}
+\trampa{zcoral}{\textbf{B} copia la palabra \emph{shop} y \emph{every season} del párrafo 2, donde se habla de lo que compraban
+  los campesinos, no de lo que recibe la biblioteca.}
+\trampa{zcoral}{\textbf{C} usa \emph{school}, pero el colegio construyó un armario y unos cuadernos; no compra semillas.}
+\trampa{zcoral}{\textbf{D} suena razonable y no está: las reglas piden devolver el doble, no traer variedades nuevas.}
+\end{asiexamen}
+
+\Needspace{90mm}\ejercicios
+\begin{lectura}{Counting frogs in the dark}{Texto original · reportaje}
+\icfenlargoIngles
+\linelabel{frog-thu}Every Thursday night, while most of their classmates are watching series or doing homework, six students
+from a secondary school in a mountain town put on rubber boots, switch on their head torches and walk down to the stream
+behind the school. They are not looking for adventure. They are counting frogs.
+
+\linelabel{frog-began}The project began three years ago, when their biology teacher, Mr Ocampo, showed them a news report about
+frogs disappearing around the world. “Are ours disappearing too?” asked one of the students, Juliana.
+\linelabel{frog-nobody}Nobody knew. There was no list of the frogs in the stream, so there was no way to compare.
+
+That is what the group does now. \linelabel{frog-walk}They walk the same 200 metres of stream for exactly one hour, always
+starting at eight o'clock. \linelabel{frog-touch}They do not touch the animals. They take a photo, write down the species and
+the place, and measure the temperature of the water. \linelabel{frog-sheet}Back at school, they put everything into a
+spreadsheet that a university checks every month.
+
+\linelabel{frog-cold}The work is less exciting than it sounds. On cold nights they sometimes find only two or three frogs, and
+\linelabel{frog-none}twice they have found none at all. “The empty nights are important too,” Juliana explains.
+\linelabel{frog-lie}“If we only counted on good nights, the numbers would lie.”
+
+\linelabel{frog-mixed}After three years, the results are mixed. Two species are as common as before, but
+\linelabel{frog-gold}a small green frog with gold eyes, which was easy to find in the first year, has not been seen for eight
+months. The scientists at the university do not know yet \linelabel{frog-it}if it has moved, if it is hiding or if it is in
+danger. \linelabel{frog-data}They need more data, and the students are the only people collecting it.
+
+\linelabel{frog-dec}Juliana will finish school in December, but she has already found two younger students to take her place.
+\linelabel{frog-care}“The frogs don't care who counts them,” she says, “as long as somebody does.”
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 1 a 6 use el texto «Counting frogs in the dark» y responda con sus palabras.}
+\begin{probs}
+  \item What is the text mainly about?
+    \icfenlargoOpciones{a group of students who count frogs regularly to find out if they are disappearing}{the dangers of walking next to a stream at night}{frogs that are disappearing all over the world}{a news report that a teacher showed his class}
+    \res{A. Cubre los seis párrafos. C es demasiado amplia y D es solo el comienzo del párrafo 2.}
+  \item Diga en español, con una frase, qué hace cada uno de los seis párrafos.
+    \res{1 presenta la escena; 2 cuenta el origen; 3 explica el método; 4 muestra lo difícil (las noches vacías); 5 da los
+    resultados; 6 cierra con el relevo de Juliana.}
+  \item Why did the group start counting frogs? Answer in English, with your own words.
+    \res{Because nobody knew if the frogs in their stream were disappearing: there was no list to compare with
+    (\renglon{frog-nobody}).}
+  \item How far do the students walk, and for how long?
+    \res{200 metres of stream, for exactly one hour (\renglon{frog-walk}).}
+  \item ¿Qué quiere decir Juliana con «the numbers would lie» (\renglon{frog-lie})?
+    \res{Que si solo contaran las noches buenas, los datos mostrarían más ranas de las que hay de verdad.}
+  \item ¿Por qué los resultados son \emph{mixed} (\renglon{frog-mixed})? Dé los dos lados.
+    \res{Porque dos especies siguen igual de comunes, pero una rana verde de ojos dorados no se ha visto en ocho meses.}
+\end{probs}
+\grupo{En los problemas 7 a 10 escoja o clasifique.}
+\begin{probs}
+  \item In line~\lineref{frog-none}, the words “none at all” mean
+    \abcd{very few frogs}{no frogs}{small frogs}{dead frogs}
+    \res{B. \emph{None at all}: ninguna.}
+  \item In line~\lineref{frog-it}, the word “it” refers to
+    \abcd{the university}{the stream}{the green frog}{the spreadsheet}
+    \res{C. La oración habla de la rana verde de ojos dorados.}
+  \item Diga si cada afirmación la dice el texto, se deduce o no está: (a) The group goes to the stream once a week. (b) The
+    university pays the students for their work. (c) One species has not been seen for months.
+    \res{(a) Se deduce: van «every Thursday night». (b) No está. (c) La dice: la rana verde no se ha visto en ocho meses
+    (\renglon{frog-gold}).}
+  \item According to the text, the students do all of these EXCEPT
+    \icfenlargoOpciones{take photos}{measure the water}{pick up the frogs}{write down the species}
+    \res{C. «They do not touch the animals» (\renglon{frog-touch}).}
+\end{probs}
+\columnbreak
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Diga qué significa cada oración y cuáles dos dicen casi lo mismo: (a) \emph{Few people came.} (b) \emph{A few people
+    came.} (c) \emph{Hardly anybody came.} (d) \emph{Most people came.}
+    \res{(a) y (c) dicen casi lo mismo: casi nadie vino. (b) Vinieron unos pocos, algunos. (d) Vino la mayoría.}
+  \item Write a summary of «Counting frogs in the dark» in no more than 30 words, in English.
+    \res{Por ejemplo: «Every week, six students count the frogs in a stream near their school. After three years, one species
+    has not been seen for months, and scientists need their data to understand why.»}
+  \item Traduzca al español «They need more data, and the students are the only people collecting it» y diga a qué se
+    refieren \emph{They} e \emph{it}.
+    \res{«Necesitan más datos, y los estudiantes son los únicos que los están recogiendo». \emph{They}: los científicos de la
+    universidad; \emph{it}: los datos (\emph{data}).}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item “Every evening at six, Don Julio's bakery puts the bread that was not sold on a table outside. Anyone can take it for
+    free. Nothing is wasted, and nobody has to ask.” The text is mainly about
+    \icfenlargoOpciones{a bakery that gives away the bread it did not sell}{the price of bread in the evening}{how to bake bread at home}{people who ask for food in the street}
+    \res{A. \emph{For free} y \emph{nothing is wasted}: regala el pan que no vendió.}
+  \item “Marta hardly ever eats meat.” This means that Marta
+    \icfenlargoOpciones{eats meat every day}{almost never eats meat}{eats meat very fast}{never cooks}
+    \res{B. \emph{Hardly ever} = casi nunca.}
+  \item “Although only a few people came to the first concerts, the band played in the square every Sunday. Two years later,
+    the square is full.” According to the text,
+    \icfenlargoOpciones{at first the audience was small}{the band stopped playing for two years}{the square is too small for the band}{nobody came to the first concerts}
+    \res{A. D exagera: \emph{a few} no es \emph{nobody}.}
+\columnbreak
+  \item “In 1950 the village had no doctor, and people walked six hours to the nearest hospital. Today there is a small health
+    centre, and a nurse visits every farm twice a year.” The best title for the text is
+    \icfenlargoOpciones{Health in the world}{A six-hour walk}{How health care came closer to a village}{The life of a nurse}
+    \res{C. A es demasiado amplio; B y D son estrechos.}
+\end{probs}
+\columnbreak
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una opción puede ser verdadera según el texto y aun así no ser la respuesta a «What is the text mainly
+    about?»? \res{Porque puede ser un detalle: es cierta, pero solo cubre una parte del texto.}
+  \item ¿Hace falta entender todas las palabras de un texto largo para responder bien? Explique con un ejemplo del texto de
+    las ranas.
+    \res{No. Quien no sepa qué es \emph{spreadsheet} puede responder igual qué hacen los estudiantes y por qué: la palabra no
+    cambia la idea del párrafo.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{The writer and the reader}
+\begin{entrada}
+\begin{repaso}
+  \item Mapa del texto, paráfrasis e idea principal (sección 5.1).
+  \item Pedir con cortesía: \emph{could you…?}, \emph{I would like…} (capítulo 2); aconsejar con \emph{should}.
+  \item Conectores de contraste: \emph{but}, \emph{however}, \emph{although}, \emph{still}.
+\end{repaso}
+\introduccion El mismo día dos personas escriben sobre el nuevo parque del barrio. Un periódico informa: «The park has 40
+trees and opens at 6 a.m.». Una vecina escribe en un grupo de mensajes: «Finally! The most beautiful place in town. Come
+tomorrow, please». Las dos hablan del mismo parque y no hacen lo mismo: una da datos, la otra quiere que usted vaya. Detrás de
+cada texto hay alguien que escribe, alguien que lee y algo que el primero quiere lograr en el segundo. Esta sección trata de
+leer eso, que casi nunca está dicho con todas sus letras:
+\begin{center}\itshape ¿Quién escribe, para quién, y qué quiere?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 5.2 de Inglés. En la app pintas hechos y opiniones, unes cada párrafo con su propósito y subrayas lo que pide
+quien escribe; aquí están las tablas de propósitos, tonos y conectores, y más textos de distintos géneros.}
+
+\tema{Un texto para trabajar} El texto de esta sección es una carta. Léala completa y fíjese en quién la firma y a quién va
+dirigida.
+
+\begin{lectura}{Please keep the library open on Saturdays}{Texto original · carta al concejo municipal}
+\icfenlargoIngles
+\noindent Dear members of the town council,
+
+\linelabel{car-who}My name is Valentina Mesa. I am seventeen, I am in my last year of school, and on weekdays I work in my
+family's shop from three to eight in the afternoon. \linelabel{car-about}I am writing about your decision to close the public
+library on Saturdays from next month.
+
+\linelabel{car-report}I have read the report that explains the decision, and some of its numbers are correct.
+\linelabel{car-open}The library is open six days a week, and Saturday is the most expensive day because the staff are paid
+extra. \linelabel{car-but}But the report forgets another number. \linelabel{car-180}According to the library's own register,
+about 180 people visit it on Saturdays, more than on any other day. \linelabel{car-many}Many of them are like me: students and
+workers who cannot come at any other time.
+
+\linelabel{car-underst}I understand that the town has less money this year, and \linelabel{car-expect}I do not expect the
+council to find money that does not exist. \linelabel{car-however}However, closing the library on the one day when it is
+fullest is the most painful way to save. \linelabel{car-hosp}It is like closing a hospital on the days when more people are
+ill.
+
+\linelabel{car-just}The library is not just a room with books. \linelabel{car-gloria}Last year, my neighbour Doña Gloria, who is
+seventy-two, learned to make video calls there so that she could see her grandchildren in Spain. \linelabel{car-brother}My
+younger brother found his first job through a notice on its wall. I prepared most of my exams at its tables, because at home
+there is not enough space or silence.
+
+\linelabel{car-suggest}I would like to suggest a different solution. \linelabel{car-volun}Several of us, students and retired
+teachers, are ready to work as volunteers on Saturday mornings, so the library could open from nine to one with only one paid
+employee. We have already written a list of twenty-three names. \linelabel{car-asking}All we are asking for is a meeting to
+discuss it.
+
+\linelabel{car-thanks}Thank you for reading this letter. I know that your job is not easy, and I hope that you will give our
+idea a chance.
+
+\noindent Yours faithfully,\\ Valentina Mesa
+\end{lectura}
+
+\tema{Quién escribe, para quién y para qué} Todo texto es un mensaje de alguien para alguien. Antes de responder cualquier
+pregunta sobre el autor, conviene contestar tres: quién escribe (y qué sabe o qué le pasa), quién lee (y qué puede hacer) y
+qué quiere lograr el primero en el segundo.
+
+\begin{definicion}{Propósito}
+El \textbf{propósito} (\emph{purpose}) de un texto es lo que quien escribe quiere lograr en quien lee: que sepa algo, que
+entienda algo, que haga algo, que cambie de opinión o que pase un buen rato. En las preguntas aparece como «The writer's main
+purpose is to…» seguido de un verbo:
+\par\vspace{2mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}lX>{\itshape\raggedright\arraybackslash}p{36mm}@{}}\toprule
+\upshape Verbo & Qué hace quien escribe & \upshape Pistas frecuentes \\ \midrule
+to inform & da datos nuevos & dates, numbers, places \\
+to explain & dice cómo funciona algo o por qué pasa & because, first, then, so \\
+to persuade & quiere que el lector piense o haga algo & should, must, please, I ask \\
+to complain & dice que algo está mal y pide que se arregle & unacceptable, still not \\
+to advise & aconseja & you should, my advice is \\
+to tell a story & cuenta lo que pasó & past tense, one day, then \\
+to thank, apologise, invite & agradece, se disculpa, invita & thank you, I'm sorry \\
+to warn & avisa de un peligro & be careful, do not \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \x/\t/\s/\c in {0/writer/quién escribe/zazul,14/text/palabras y tono/zgris,28/reader/para quién/zverde}{%
+    \node[draw=\c,fill=\c!12,line width=.5pt,minimum width=11mm,minimum height=9mm,align=center,font=\zsf\tiny,text=ztinta] at (\x,0) {\textbf{\t}\\\s};}
+  \draw[-{Stealth[length=1.3mm]},line width=.5pt,zgris] (5.7,0)--(8.3,0);
+  \draw[-{Stealth[length=1.3mm]},line width=.5pt,zgris] (19.7,0)--(22.3,0);
+  \draw[zcoral,line width=.7pt,-{Stealth[length=1.6mm]}] (0,5) .. controls (6,15) and (22,15) .. (28,5);
+  \node[font=\zsf\tiny\bfseries,text=zcoral] at (14,19) {purpose};
+  \node[font=\zsf\tiny,text=zcoral] at (14,15.6) {¿qué quiere lograr?};
+\end{tikzpicture}}{El propósito va de quien escribe a quien lee: es lo que el texto quiere producir en el lector.}
+
+\begin{ejemplo}{La carta de Valentina}
+¿Quién escribe la carta, para quién y con qué propósito?
+
+\solucion \emph{Quién}: Valentina Mesa, una estudiante de último año que además trabaja entre semana
+(\renglon{car-who}); por eso le importa el sábado. \emph{Para quién}: el concejo municipal, que es quien decide («Dear members
+of the town council»). \emph{Para qué}: el primer párrafo anuncia el tema (\renglon{car-about}), pero el propósito se ve
+completo en el quinto: propone voluntarios y pide una reunión (\renglon{car-asking}). Su propósito es \emph{persuadir} al
+concejo de no cerrar los sábados y \emph{pedir} una reunión para discutir otra solución (figura 5.2.1).
+
+Note que la carta también informa (el número de visitantes) y también agradece (último párrafo). Esos son medios; el propósito
+principal es aquello a lo que sirven todos. \fin
+\end{ejemplo}
+
+\begin{propiedad}{El propósito sale de todo el texto}
+El propósito principal es el que explica \emph{todos} los párrafos, no solo uno. Muchas veces se anuncia al comienzo y se
+vuelve explícito al final, donde quien escribe pide, aconseja o concluye. Una opción que describe lo que hace un solo párrafo
+es, para el propósito, lo que un detalle es para la idea principal.
+\end{propiedad}
+
+\begin{ejemplo}{El género da la primera pista}
+Diga el propósito de cada texto corto.
+\par\smallskip
+{\small\noindent\begin{tabularx}{\linewidth}{@{}lX@{}}
+(a) & “Mix the flour with the eggs. Then add the milk little by little and stir for two minutes.” \\
+(b) & “No swimming after 6 p.m. There are no lifeguards on the beach at night.” \\
+(c) & “I'm really sorry I missed your birthday. I was ill all weekend. Can I take you for an ice cream on Friday?” \\
+(d) & “The museum will open a new room on Monday with forty photographs of the river in the 1950s.” \\
+\end{tabularx}\par}
+
+\solucion (a) Una receta: imperativos en orden (\emph{mix}, \emph{then add}); su propósito es \emph{to explain how} to make
+something. (b) Un aviso con \emph{no} y una razón de peligro: \emph{to warn}. (c) Un mensaje personal con \emph{I'm sorry} y
+una excusa: \emph{to apologise}, y de paso \emph{to invite}. (d) Una noticia con fecha y cifra, sin opinión: \emph{to inform}.
+El género (receta, aviso, mensaje, noticia) adelanta el propósito; las palabras lo confirman. \fin
+\end{ejemplo}
+
+\tema{Hecho u opinión} Un texto persuasivo mezcla dos clases de oraciones: las que cualquiera puede comprobar y las que dicen lo
+que piensa quien escribe. Separarlas es la base de muchas preguntas.
+
+\begin{definicion}{Hecho y opinión}
+Un \textbf{hecho} (\emph{fact}) es una afirmación que se puede comprobar con un registro, una medida, un documento o una
+observación: es verdadera o falsa, piense lo que piense el lector. Una \textbf{opinión} (\emph{opinion}) es un juicio, una
+valoración o una recomendación: alguien razonable podría no estar de acuerdo.
+\par\vspace{2mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Pistas de hecho & Pistas de opinión \\ \midrule
+cifras, fechas, lugares, nombres & \emph{I think, I believe, in my view} \\
+\emph{according to the register, the report says} & \emph{should, must, ought to} \\
+lo que pasó: \emph{she learned, he found} & valoraciones: \emph{best, worst, wonderful, painful} \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zverde!14] (0,0) rectangle (17,26); \draw[zverde,line width=.5pt] (0,0) rectangle (17,26);
+  \fill[zambar!16] (19,0) rectangle (36,26); \draw[zambar,line width=.5pt] (19,0) rectangle (36,26);
+  \node[font=\zsf\tiny\bfseries,text=zverde!80!black] at (8.5,23) {FACT};
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black] at (27.5,23) {OPINION};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (8.5,13) {180 visitors\\open 6 days\\paid extra};
+  \node[font=\zsf\tiny,text=ztinta,align=center] at (27.5,13) {most painful\\not just a\\room with books};
+  \node[font=\zsf\tiny,text=zgris] at (8.5,3) {se comprueba};
+  \node[font=\zsf\tiny,text=zgris] at (27.5,3) {se discute};
+\end{tikzpicture}}{Algunas oraciones de la carta en sus dos columnas.}
+
+\begin{ejemplo}{Hechos y opiniones en la carta}
+Clasifique: (a) «about 180 people visit it on Saturdays»; (b) «closing the library on the one day when it is fullest is the
+most painful way to save»; (c) «Saturday is the most expensive day because the staff are paid extra»; (d) «The library is not
+just a room with books».
+
+\solucion (a) \emph{Hecho}: se comprueba en el registro de la biblioteca, que es justamente la fuente que cita
+(\renglon{car-180}). (b) \emph{Opinión}: \emph{the most painful} es una valoración; el concejo podría pensar que hay maneras
+peores de ahorrar (\renglon{car-however}). (c) \emph{Hecho}, aunque lleva \emph{most}: \emph{the most expensive} se
+comprueba con las cuentas de la nómina (\renglon{car-open}). (d) \emph{Opinión}: es lo que Valentina piensa, y por eso la
+apoya con ejemplos en el mismo párrafo (\renglon{car-just}). Una palabra como \emph{most} no basta para decidir: la pregunta
+es si se puede comprobar (figura 5.2.2). \fin
+\end{ejemplo}
+
+\tema{Reconocer y limitar} Quien quiere convencer a alguien que piensa distinto no empieza diciéndole que está equivocado.
+Primero le da la razón en algo, y después dice lo suyo. Esa maniobra tiene nombre, y en el examen es oro, porque la opinión del
+autor está siempre \emph{después} del conector.
+
+\begin{definicion}{Concesión}
+Una \textbf{concesión} es el momento en que quien escribe reconoce algo del otro lado antes de dar su posición. Tiene dos
+tiempos: lo que acepta y lo que de verdad piensa, unidos por un conector de contraste.
+\par\vspace{2mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape\raggedright\arraybackslash}X>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+\upshape Lo que acepta & \upshape Lo que piensa \\ \midrule
+I understand that… & However, … \\
+It is true that… & but… \\
+Of course… & Still, … \\
+Although… , & (la idea principal de la oración) \\
+I agree that… & On the other hand, … \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zgris,fill=zgris!10,line width=.4pt,text width=30mm,align=center,font=\zsf\tiny,text=ztinta] (a) at (0,22) {acepta\\\emph{I understand that the town has less money}};
+  \node[draw=zcoral,fill=zcoral!12,line width=.8pt,text width=30mm,align=center,font=\zsf\tiny,text=ztinta] (b) at (0,2) {\textbf{su posición}\\\emph{closing on Saturdays is the most painful way}};
+  \draw[zcoral,-{Stealth[length=1.6mm]},line width=.7pt] (a.south)--(b.north) node[midway,right,font=\zsf\tiny\bfseries,text=zcoral] {However};
+\end{tikzpicture}}{En una concesión lo que pesa va después del conector.}
+
+\begin{ejemplo}{Lo que Valentina acepta y lo que piensa}
+En el párrafo 3, ¿qué acepta Valentina y qué piensa de verdad? ¿Hay otra concesión en la carta?
+
+\solucion Acepta que el pueblo tiene menos dinero y que no se puede gastar lo que no hay (\renglon{car-underst}). Después de \emph{However} viene su posición: cerrar justo el día más lleno es la peor manera de
+ahorrar (\renglon{car-however}; figura 5.2.3). Una pregunta como «What does the writer think about the council's decision?» se
+responde con lo que va después del conector, no con lo que va antes.
+
+La otra concesión está en el párrafo 2: «some of its numbers are correct» (\renglon{car-report}) y, tras \emph{But}, «the
+report forgets another number» (\renglon{car-but}). Reconocer lo correcto del informe la hace más creíble cuando lo
+corrige. \fin
+\end{ejemplo}
+
+\tema{El tono} El tono es cómo suena quien escribe: amable, enojado, preocupado, entusiasmado, irónico. Casi nunca se dice
+(nadie escribe «estoy siendo cortés»), pero se oye en las palabras que escoge.
+
+\Needspace{62mm}
+\begin{definicion}{Tono}
+El \textbf{tono} (\emph{tone}) es la actitud de quien escribe hacia el tema o hacia el lector, tal como se nota en sus
+palabras, su puntuación y lo que decide decir o callar.
+\par\vspace{2mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X@{}}\toprule
+\upshape Tono & Palabras que lo delatan \\ \midrule
+polite (cortés) & \emph{please, thank you, I would like, I'm afraid, I hope} \\
+angry (enojado) & \emph{unacceptable, again, nobody, never}, signos de admiración \\
+worried (preocupado) & \emph{be careful, I'm afraid that, what if, dangerous} \\
+enthusiastic (entusiasmado) & \emph{amazing, finally, I can't wait}, signos de admiración \\
+ironic (irónico) & dice lo contrario de lo que quiere decir: \emph{Great, another Monday} \\
+neutral (neutro) & datos sin palabras de valor, como en una noticia \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \shade[left color=zcoral!60,right color=zverde!60] (0,0) rectangle (36,2.4);
+  \foreach \x/\t/\c/\p in {1/angry/zcoral/below,9.5/worried/zambar/above,18/neutral/zgris/below,26.5/polite/zazul/above,35/enthusiastic/zverde/below}{%
+    \fill[\c] (\x,1.2) circle (1mm);
+    \node[font=\zsf\tiny,text=\c,\p=1.6mm] at (\x,1.2) {\t};}
+\end{tikzpicture}}{Algunos tonos frecuentes. La carta de Valentina está en «polite», con un punto de firmeza.}
+
+\begin{ejemplo}{El tono de la carta}
+¿Cuál es el tono de la carta? A. angry. B. polite but firm. C. sad. D. humorous.
+
+\solucion Hay pistas de cortesía de principio a fin: «I understand» (\renglon{car-underst}), «I would like to suggest»
+(\renglon{car-suggest}), «Thank you for reading this letter» y «I hope» (\renglon{car-thanks}). Pero no es una carta sumisa:
+llama a la decisión «the most painful way to save», la compara con cerrar un hospital y dice «All we are asking for»
+(\renglon{car-asking}), que suena a pedido mínimo e irrenunciable. La respuesta es B. A exagera: no hay insultos, ni
+\emph{unacceptable}, ni signos de admiración. C y D no tienen ninguna pista en el texto. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Tres mensajes, tres tonos}
+Diga el tono de cada mensaje: (a) “Third time this month that the lift is broken! Nobody answers the phone. This is
+unacceptable.” (b) “I can't believe it, we won! See you all at the final!” (c) “The bridge looked weaker after the rain. Please
+be careful when you cross it with the children.”
+
+\solucion (a) \emph{Angry}: «third time», «nobody», «unacceptable» y el signo de admiración. (b) \emph{Enthusiastic}: «I can't
+believe it», la victoria y dos signos de admiración. (c) \emph{Worried}: avisa de un peligro (\emph{weaker}) y pide cuidado
+(«please be careful») sin enojo; el \emph{please} lo hace además cortés. Un mismo texto puede tener dos tonos a la vez. \fin
+\end{ejemplo}
+
+\tema{Lo que el autor pensaría} Dos preguntas exigen haber entendido al autor, no solo sus palabras: «Would the writer agree
+with…?» y «Why does the writer mention…?». La primera pide extender su posición a una frase nueva; la segunda, explicar para
+qué sirve un detalle dentro del texto.
+
+\begin{ejemplo}{¿Estaría de acuerdo?}
+¿Estaría Valentina de acuerdo con estas frases? (a) The library is important for people who work during the week. (b) The
+council should spend more money than it has. (c) Libraries are only useful for students. (d) Volunteers could help the library
+open on Saturdays.
+
+\solucion (a) \emph{Sí}: es el centro de su argumento (\renglon{car-many}). (b) \emph{No}: dice que no espera que el concejo
+encuentre dinero que no existe (\renglon{car-expect}). (c) \emph{No}: el caso de Doña Gloria, de setenta y dos años, muestra
+lo contrario (\renglon{car-gloria}). (d) \emph{Sí}: es su propuesta (\renglon{car-volun}). Para responder no se busca la frase
+en el texto, que no está; se compara con lo que ella defiende y con lo que rechaza. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Para qué menciona el hospital?}
+Why does Valentina compare the library with a hospital (\renglon{car-hosp})?
+
+\solucion La comparación no dice nada de hospitales: sirve para que el lector \emph{vea} lo absurdo de cerrar un servicio
+justo cuando más se necesita. Si cerrar un hospital los días con más enfermos parece obviamente mal, cerrar la biblioteca el
+día con más visitantes también debería parecerlo. Respuesta: para mostrar que cerrar el día de más demanda es una mala manera
+de ahorrar. En una pregunta «Why does the writer mention…?» la respuesta nunca es el contenido del detalle, sino su
+\emph{oficio}: dar un ejemplo, una prueba, una comparación, una excepción. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo responder preguntas sobre el autor}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Identifique el género y a quién va dirigido el texto (saludo, firma, fuente).
+  \item Lea el primer y el último párrafo: ahí suele estar lo que quien escribe quiere.
+  \item Marque las opiniones y los conectores de contraste; la posición está después de \emph{however}, \emph{but}, \emph{still}.
+  \item Para el tono, reúna tres pistas en el texto antes de escoger; si no las encuentra, la opción no es.
+  \item Para «Would the writer agree…?», compare con lo que defiende y lo que rechaza; para «Why does the writer mention…?»,
+    diga el oficio del detalle.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Lo que el autor \emph{reconoce} no es lo que \emph{piensa}. Una opción como «The writer thinks the town has enough
+    money» toma la parte aceptada de una concesión y la deforma; otra como «The writer agrees with closing on Saturdays»
+    confunde reconocer un dato con aprobar la decisión.
+  \item El propósito y el tema son cosas distintas. El tema de la carta es la biblioteca; el propósito es convencer al concejo.
+    Una opción que dice «to describe the library» habla del tema, no de lo que la carta quiere.
+  \item Un hecho puede estar mal: si el registro dijera 80 y no 180, la oración seguiría siendo un hecho, solo que falso. Hecho
+    no significa «verdadero», sino «comprobable». En el capítulo 7 se vuelve sobre esta distinción.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+Why does Valentina mention Doña Gloria and her own brother?
+\par\vspace{2mm}
+\opc{A}{To show that the library is useful for many different people.}
+\opc{B}{To complain about her neighbours and her family.}
+\opc{C}{To show that old people need new computers.}
+\opc{D}{To prove that the council's numbers are wrong.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Los dos casos apoyan la oración temática del párrafo 4, «The library is not just a
+  room with books» (\renglon{car-just}): una abuela que aprende a hacer videollamadas y un joven que consigue trabajo.}
+\trampa{zcoral}{\textbf{B} confunde mencionar a alguien con quejarse de él; el tono del párrafo es de gratitud.}
+\trampa{zcoral}{\textbf{C} es demasiado estrecha y va más allá del texto: habla de una sola persona y de algo que la carta no
+  pide.}
+\trampa{zcoral}{\textbf{D}: los números se discuten en el párrafo 2, con el registro de visitantes; los ejemplos del párrafo 4
+  tienen otro oficio.}
+\end{asiexamen}
+
+\Needspace{90mm}\ejercicios
+\begin{lectura}{Review: the new cable car to Cerro Azul}{Texto original · reseña en una página de viajes}
+\icfenlargoIngles
+\linelabel{cab-sun}Last Sunday I finally took the new cable car that goes from the bus station to the top of Cerro Azul. I had
+been waiting for it since the works began two years ago, and I went with my two nephews, who are nine and twelve.
+
+\linelabel{cab-good}First, the good news. \linelabel{cab-min}The ride is short, eleven minutes, and the views are wonderful. On a
+clear morning you can see the whole valley, the river and, on the left, the old railway bridge. The cabins are clean, and each
+one carries eight people. My nephews did not stop taking photos for a second.
+
+\linelabel{cab-bad}The bad news begins at the ticket office. \linelabel{cab-price}A return ticket costs eighteen thousand pesos
+for adults and twelve thousand for children, which is a lot for a family. \linelabel{cab-queue}We waited fifty minutes in the
+queue, under the sun, with no shade and nowhere to buy water. Several families decided to go home.
+
+\linelabel{cab-top}At the top there is a small park and a café. The park is pleasant, but \linelabel{cab-cafe}the café is
+expensive and closes at four, although the cable car runs until six.
+
+\linelabel{cab-know}I know that a new service always needs time to improve, and the staff were friendly and patient.
+\linelabel{cab-still}Still, the company should put a roof over the queue and sell tickets online.
+\linelabel{cab-it}If it does, I will happily give it five stars. \linelabel{cab-advice}For now, my advice is simple: go early
+on a weekday, take water and a hat, and buy your coffee before you leave the city.
+
+\noindent\textbf{Rating: 3 stars out of 5}
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 1 a 8 use la reseña «Review: the new cable car to Cerro Azul».}
+\begin{probs}
+  \item The writer's main purpose is to
+    \icfenlargoOpciones{give advice to people who want to visit the cable car}{complain about the nephews}{sell tickets for the cable car}{explain how a cable car is built}
+    \res{A. Todo el texto prepara el consejo del final (\renglon{cab-advice}).}
+  \item Diga si cada oración es un hecho o una opinión: (a) The ride takes eleven minutes. (b) The views are wonderful. (c) The
+    café closes at four. (d) The company should sell tickets online.
+    \res{(a) Hecho. (b) Opinión. (c) Hecho. (d) Opinión (\emph{should}).}
+  \item En el párrafo 5 la autora acepta algo antes de criticar. ¿Qué acepta y qué palabra introduce la crítica?
+    \res{Acepta que un servicio nuevo necesita tiempo para mejorar y que el personal fue amable; la crítica la introduce
+    \emph{Still} (\renglon{cab-still}).}
+  \item The tone of paragraph 3 is
+    \abcd{enthusiastic}{critical}{nostalgic}{frightened}
+    \res{B. «The bad news», «a lot for a family», cincuenta minutos al sol.}
+  \item ¿Estaría la autora de acuerdo? (a) The cable car is worth visiting. (b) The tickets are cheap for families. (c) The
+    queue needs some shade.
+    \res{(a) Sí: elogia el viaje y recomienda ir. (b) No: «a lot for a family» (\renglon{cab-price}). (c) Sí: pide un techo
+    sobre la fila.}
+  \item In line~\lineref{cab-it}, the word “it” refers to
+    \abcd{the queue}{the company}{the café}{the roof}
+    \res{B. «If it does» = si la empresa pone el techo y vende en línea.}
+  \item ¿Por qué la autora da tres estrellas y no cinco? \res{Porque el viaje y las vistas son buenos, pero el precio, la fila
+    al sol y el café caro que cierra temprano son problemas; dará cinco si la empresa los arregla.}
+  \item ¿Para quién se escribió la reseña? ¿Qué pista lo dice?
+    \res{Para quienes piensan visitar el teleférico, sobre todo familias: el consejo final les habla a ellos («go early, take
+    water»).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{To my neighbours in Building 4}{Texto original · nota en la cartelera de un edificio}
+\icfenlargoIngles
+Hello everyone,
+
+\linelabel{dog-felipe}I am Felipe, from flat 302, and I am the owner of Rufo, the brown dog that some of you have heard at
+night. Several neighbours have told the administrator about his barking, and \linelabel{dog-right}they are right: last week he
+barked for almost an hour on three different nights.
+
+\linelabel{dog-sorry}I am truly sorry. Rufo is only one year old and he is very afraid of fireworks, which have been frequent
+this month. I have started classes with a trainer, and now somebody always stays with him after nine.
+
+\linelabel{dog-knock}If he barks after ten, please knock on my door, at any time. I would prefer that to a letter from the
+administrator. Thank you for your patience, and happy new year.
+
+\noindent Felipe (302)
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 9 a 11 use la nota «To my neighbours in Building 4».}
+\begin{probs}
+  \item Why did Felipe write this note?
+    \icfenlargoOpciones{to apologise and explain what he is doing about the problem}{to complain about the fireworks}{to find a new home for his dog}{to ask the administrator for a meeting}
+    \res{A. Se disculpa (\renglon{dog-sorry}) y cuenta las clases y la compañía nocturna.}
+  \item How does Felipe feel about the complaints?
+    \icfenlargoOpciones{they are unfair}{they are right}{they are funny}{he does not care}
+    \res{B. «they are right» (\renglon{dog-right}).}
+  \item Copie dos expresiones que hacen cortés el tono de la nota.
+    \res{Por ejemplo: «I am truly sorry», «please knock on my door», «Thank you for your patience».}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba en inglés dos oraciones sobre su colegio: un hecho y una opinión.
+    \res{Por ejemplo: hecho, «Our school has two floors and a football field»; opinión, «Our school has the best teachers in
+    town».}
+  \item Reescriba con tono cortés: “Your music is too loud. Turn it down now.”
+    \res{Por ejemplo: «Excuse me, I'm sorry to bother you, but could you turn the music down a little, please? I have an exam
+    tomorrow.»}
+  \item “It is true that the new road is useful. However, it has destroyed the only park in the neighbourhood.” ¿Qué acepta
+    quien escribe y qué piensa de verdad?
+    \res{Acepta que la vía es útil; piensa que destruyó el único parque del barrio, y eso pesa más.}
+\end{probs}
+\columnbreak
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item “Dear Sir, I bought a pair of boots in your shop on 3 May. After two weeks, the left one broke. I would like a new pair
+    or my money back.” The writer wants to
+    \icfenlargoOpciones{thank the shop}{buy more boots}{get a solution to a problem}{describe the shop}
+    \res{C. Es una queja con un pedido concreto: zapatos nuevos o el dinero.}
+  \item “Of course, video games can be a waste of time. Still, my brother learned most of his English playing them.” The
+    writer thinks that video games
+    \icfenlargoOpciones{are always a waste of time}{can also be useful}{are only for children}{should be forbidden}
+    \res{B. Lo que va después de \emph{Still}.}
+  \item “Great. The bus is late again, and of course it's raining.” The tone of the speaker is
+    \abcd{happy}{ironic}{grateful}{neutral}
+    \res{B. \emph{Great} dice lo contrario de lo que siente.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Puede un texto informar y persuadir a la vez? Dé un ejemplo con la carta de Valentina.
+    \res{Sí: el párrafo 2 informa (unos 180 visitantes los sábados) y ese dato sirve para persuadir al concejo.}
+  \item ¿Por qué el propósito de un texto se ve muchas veces en el último párrafo?
+    \res{Porque al final quien escribe concluye: pide, aconseja o dice qué espera del lector, después de haber dado sus razones.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{lectura}{What a bus driver learns}{Texto original · blog}
+\icfenlargoIngles
+\linelabel{bus-22}For twenty-two years I drove the number 14 bus, from the hospital to the university and back, eight times a
+day. Last Friday was my last day. People keep asking me if I am happy to retire. \linelabel{bus-reason}I am, but not for the
+reason they think.
+
+\linelabel{bus-easy}Driving a bus is not difficult. The traffic is terrible, of course, and the seat destroyed my back years
+ago. But the hard part of the job is not the driving. \linelabel{bus-it}It is the people, and the people were also the best
+part.
+
+\linelabel{bus-seen}I have seen everything from my seat. I have seen students fall asleep on their books and wake up three
+stops too late. I have seen a man ask his girlfriend to marry him at a red light. \linelabel{bus-baby}Once, a woman had her baby
+in the last row, and we arrived at the hospital just in time. \linelabel{bus-him}She still sends me a photo of him every
+birthday.
+
+\linelabel{bus-rude}Some passengers say that drivers are rude, and it is true that some of us are.
+\linelabel{bus-however}However, try to be friendly after nine hours in the noise, when half the passengers do not say good
+morning. \linelabel{bus-thanks}A “thank you” costs nothing, and it changes a driver's whole day.
+
+\linelabel{bus-window}So I am happy to retire because now I can finally do what my passengers did for twenty-two years: sit by
+the window, look at the city and let somebody else worry about the traffic.
+\end{lectura}
+
+\begin{problemas}
+\begin{probs}
+  \item What is the text mainly about?
+    \icfenlargoOpciones{what a bus driver learned about people in twenty-two years of work}{the terrible traffic of the city}{a baby who was born on a bus}{why passengers are rude to drivers}
+    \resp{A. Cubre todos los párrafos; C es un detalle del párrafo 3 y B, otro del párrafo 2.}
+  \item ¿Qué hace el párrafo 3 dentro del texto?
+    \resp{Da ejemplos de lo que el conductor vio desde su puesto; apoyan la idea del párrafo 2: las personas eran lo más difícil
+    y lo mejor.}
+  \item How many times a day did he drive the route?
+    \resp{Eight times a day (\renglon{bus-22}).}
+  \item In line~\lineref{bus-him}, the word “him” refers to
+    \abcd{the driver}{the baby}{the bus}{a student}
+    \resp{B. El bebé que nació en la última fila.}
+  \item In line~\lineref{bus-it}, what does “It” refer to?
+    \resp{A \emph{the hard part of the job}: lo difícil del trabajo son las personas.}
+  \item Diga si es un hecho o una opinión: (a) He drove the number 14 bus for twenty-two years. (b) A “thank you” changes a
+    driver's whole day.
+    \resp{(a) Hecho: se comprueba. (b) Opinión: es lo que él piensa.}
+  \item En el párrafo 4, ¿qué acepta el conductor y qué dice después de \emph{However}?
+    \resp{Acepta que algunos conductores son groseros (\renglon{bus-rude}); después pide ponerse en su lugar: es difícil ser
+    amable tras nueve horas de ruido, cuando muchos pasajeros ni saludan.}
+  \item The writer's main purpose is to
+    \icfenlargoOpciones{share what his job taught him and ask passengers to be kind}{complain about his salary}{explain how to drive a bus}{advertise the number 14 route}
+    \resp{A. Cuenta su experiencia y pide un «thank you»; los demás no tienen apoyo en el texto.}
+  \item The tone of the text is
+    \icfenlargoOpciones{angry}{warm and a little humorous}{worried}{neutral}
+    \resp{B. Recuerda con cariño a sus pasajeros y bromea al final con que ahora otro se preocupará por el tráfico.}
+  \item Which is the best title for the text?
+    \icfenlargoOpciones{Traffic in the city}{A baby in the last row}{What twenty-two years at the wheel taught me}{How to retire}
+    \resp{C. A es amplio y lateral; B es un detalle; D promete algo que el texto no da.}
+  \item ¿Para qué escribe «not for the reason they think» en el párrafo 1?
+    \resp{Para crear una sorpresa que se resuelve al final: está feliz porque ahora podrá ser pasajero y mirar la ciudad
+    (\renglon{bus-window}).}
+  \item Would the writer agree with this sentence? “Passengers should greet the driver.”
+    \resp{Sí: dice que muchos no saludan y que un «thank you» le cambia el día al conductor (\renglon{bus-thanks}).}
+  \item “We arrived at the hospital just in time” means that they arrived
+    \icfenlargoOpciones{late}{almost too late, but on time}{very early}{at the wrong hospital}
+    \resp{B. \emph{Just in time}: justo a tiempo.}
+  \item According to the text, he has seen all of these EXCEPT
+    \icfenlargoOpciones{students sleeping}{a marriage proposal}{a baby being born}{a robbery}
+    \resp{D. No se menciona ningún robo; las otras tres están en el párrafo 3.}
+  \item Escriba en español, en una oración, la idea principal del texto.
+    \resp{Un conductor que se jubila cuenta que lo más difícil y lo mejor de su trabajo fueron las personas, y que ahora
+    disfrutará ser pasajero.}
+\end{probs}
+\end{problemas}

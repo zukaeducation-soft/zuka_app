@@ -64,7 +64,7 @@
 \fancyhfoffset[L]{47mm}
 \renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\ifodd\value{page}\else\zsf\footnotesize\bfseries\thepage\quad\textcolor{zcoral}{\textbullet}\quad
-  \mdseries\zcaps{Capítulo \thecapitulo}\enspace{\let\\\space\zcaps{\zcaptit}}\fi}
+  \mdseries\ifnum\value{capitulo}>0 \zcaps{Capítulo \thecapitulo}\enspace{\let\\\space\zcaps{\zcaptit}}\else\zcaps{Contenido}\fi\fi}
 \fancyhead[R]{\ifodd\value{page}\zsf\footnotesize\zsecnum\enspace\zcaps{\zsectit}\quad\textcolor{zcoral}{\textbullet}\quad
   \bfseries\thepage\fi}
 \fancyfoot[L]{\color{zgris}\zsf\scriptsize\raisebox{-.6mm}{\zukamarkc{3.4mm}}\enspace Preicfes Saber 11
@@ -169,7 +169,8 @@
   title={\zsf\bfseries\zcaps{Así lo pregunta el examen}\hfill\mdseries\footnotesize Una pregunta con sus trampas},
   colbacktitle=znoche,coltitle=white,toptitle=1.2mm,bottomtitle=1.2mm]}{\end{tcolorbox}}
 \newcommand{\opc}[3][]{\par\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\color{\ifx\relax#1\relax znoche\else zverde\fi}#2.}#3}
-\newcommand{\trampa}[2]{\par\vspace{1mm}\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\footnotesize\color{#1}\ifx zverde#1\ding{51}\else\ding{55}\fi}{\small #2}}
+\newcommand{\trampa}[2]{\par\vspace{1mm}\noindent\hangindent=7mm\makebox[7mm][l]{\zsf\bfseries\footnotesize\color{#1}\def\zuka@tr{#1}\ifx\zuka@tr\zuka@verde\ding{51}\else\ding{55}\fi}{\small #2}}
+\def\zuka@verde{zverde}% (antes \ifx zverde#1 comparaba solo las dos primeras letras y la correcta también salía con ✗)
 
 % ---------- ejercicios ----------
 \newcommand{\ejercicios}[1][Las respuestas a los problemas con número impar están al final del libro.]{\setcounter{zprob}{0}%
@@ -187,7 +188,7 @@
 \setlist[probs]{label={\zsf\bfseries\arabic*.},leftmargin=7mm,labelsep=2mm,itemsep=2.5pt,topsep=2pt,
   start=\numexpr\value{zprob}+1\relax,after={\setcounter{zprob}{\value{probsi}}}}
 \newcommand{\iniciaprobs}{}
-\newcommand{\abc}[3]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1\textbf{B.}~#2\textbf{C.}~#3\end{tabularx}}
+\newcommand{\abc}[3]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1\\\textbf{B.}~#2\\\textbf{C.}~#3\end{tabularx}}
 \newcommand{\abcd}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\textbf{A.}~#1&\textbf{B.}~#2\\\textbf{C.}~#3&\textbf{D.}~#4\end{tabularx}}
 
 % ---------- logo ----------

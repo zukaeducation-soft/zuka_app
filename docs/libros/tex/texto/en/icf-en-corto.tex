@@ -1,0 +1,883 @@
+% Capítulo «Textos cortos» (mundo icf-en-corto de la app). Libro 5, Inglés, capítulo 4.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Textos y mensajes originales; no repiten los de la app.
+% Comandos locales (prefijo \icfencorto): notas, correos y chats dibujados como recuadros.
+\providecommand{\icfencortoNota}[1]{\par\smallskip\noindent\fcolorbox{zambar}{zambar!9}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\zsf\small\raggedright #1}}\par\smallskip}
+\providecommand{\icfencortoCorreo}[2]{\par\smallskip\noindent\fcolorbox{zazul}{white}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\zsf\small\raggedright{\color{zazul}\footnotesize #1}\par\vspace{2pt}{\color{zlinea}\hrule}\vspace{3pt}#2}}\par\smallskip}
+\providecommand{\icfencortoChat}[1]{\par\smallskip\noindent\fcolorbox{zhielo!70!zazul}{zhielo!14}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\zsf\small\raggedright #1}}\par\smallskip}
+% Opciones de un problema una debajo de otra (las de \abcd a dos columnas no caben en la columna angosta), y tres opciones en
+% un renglón (\abc del estilo junta las letras sin espacio).
+\providecommand{\icfencortoABCD}[4]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}l@{\enspace}>{\raggedright\arraybackslash}X@{}}\textbf{A.}&#1\\\textbf{B.}&#2\\\textbf{C.}&#3\\\textbf{D.}&#4\end{tabularx}}
+\providecommand{\icfencortoABC}[3]{\par\vspace{1pt}\noindent\mbox{\textbf{A.}~#1}\hfill\mbox{\textbf{B.}~#2}\hfill\mbox{\textbf{C.}~#3}\hfill\null\par}
+% \icfencortoSub{título}: como \subtitulo, pero sin dejar el título solo al pie de una columna
+\providecommand{\icfencortoSub}[1]{\par\vspace{3mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\nopagebreak[4]\vspace{1mm}}
+\capitulo{Textos\\cortos}{%
+  \lista{4.1}{Short messages}
+  \lista{4.2}{What the text says}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    % celular con un chat
+    \draw[znoche,line width=.8pt,rounded corners=3mm] (0,0) rectangle (27,46);
+    \draw[zlinea,line width=.6pt,line cap=round] (10,43)--(17,43);
+    \fill[zhielo!40,rounded corners=1.5mm] (3,32) rectangle (20,38); \node[font=\zsf\tiny,text=ztinta] at (11.5,35) {Running late!};
+    \fill[zazul,rounded corners=1.5mm] (7,23) rectangle (24,29); \node[font=\zsf\tiny,text=white] at (15.5,26) {No problem};
+    \fill[zhielo!40,rounded corners=1.5mm] (3,14) rectangle (22,20); \node[font=\zsf\tiny,text=ztinta] at (12.5,17) {Room 12, not 8};
+    \node[font=\zsf\scriptsize,text=zgris] at (13.5,-4) {chat};
+    % nota pegada
+    \begin{scope}[shift={(34,9)},rotate=4]
+      \fill[zambar!25] (0,0) rectangle (26,27); \draw[zambar,line width=.5pt] (0,0) rectangle (26,27);
+      \node[font=\zsf\scriptsize,text=ztinta,anchor=north west,align=left] at (2,25) {Hi Sam,\\Back at 5.\\Feed the cat!\\[1mm] --- Mum};
+    \end{scope}
+    \node[font=\zsf\scriptsize,text=zgris] at (46,-4) {note};
+    % sobre
+    \begin{scope}[shift={(67,14)}]
+      \fill[white] (0,0) rectangle (24,16); \draw[zcoral,line width=.6pt] (0,0) rectangle (24,16) (0,16)--(12,7)--(24,16);
+      \node[font=\zsf\tiny,text=zcoral,anchor=west] at (0,-3) {Dear Ms Lee,};
+    \end{scope}
+    \node[font=\zsf\scriptsize,text=zgris] at (79,-4) {email};
+    \node[font=\zsf\scriptsize\bfseries,text=znoche] at (60,43) {Who? Why? What's new?};
+  \end{tikzpicture}}{%
+  Una nota en la nevera, un chat del grupo del colegio, un correo de la biblioteca: los mensajes cortos son los textos que más
+  leemos en cualquier idioma. En inglés pasa lo mismo, y por eso en el examen son la primera lectura de verdad: pocas líneas,
+  vocabulario sencillo y una pregunta que exige leer con precisión.
+
+  En la primera sección aprenderá a leer un mensaje corto con cuatro preguntas: quién escribe, a quién, para qué y qué hay que
+  hacer. Verá cómo el saludo y la despedida delatan la relación entre las personas, qué expresiones anuncian cada propósito y
+  cómo reconocer el dato que corrige a otro. En la segunda pasará a textos un poco más largos: separar el tema, la idea
+  principal y los detalles, decidir si una afirmación es \emph{correct}, \emph{wrong} o \emph{doesn't say}, adivinar una
+  palabra por el contexto y saber a qué se refieren \emph{it}, \emph{they} o \emph{there}.
+
+  Las explicaciones están en español; los mensajes, los textos y los ejercicios, en inglés, como en la prueba. En ella las
+  opciones falsas casi nunca son absurdas: usan las mismas palabras del texto con una pieza cambiada. Por eso aquí cada
+  respuesta viene con la palabra o el renglón que la prueba.}
+
+% =====================================================================
+\seccion{Short messages}
+\begin{entrada}
+\begin{repaso}
+  \item Pronombres personales: \emph{I} (yo), \emph{you} (tú, usted, ustedes), \emph{he}, \emph{she}, \emph{we}, \emph{they}.
+  \item Días, horas y preposiciones de tiempo: \emph{on Friday}, \emph{at 6:30}, \emph{in the morning}.
+  \item El imperativo: \emph{Call me}, \emph{Don't be late}, \emph{Please bring\ldots}
+\end{repaso}
+\introduccion Al llegar al colegio usted encuentra un papel pegado en la puerta del laboratorio: «Lab closed today. Science
+class in Room 9. Bring your notebook, not your lab coat. --- Mr Castaño». Son menos de veinte palabras y en diez segundos tiene que
+decidir a dónde ir y qué sacar de la maleta. Un mensaje corto se lee rápido, pero un solo dato mal leído ---el salón, la hora,
+un \emph{not}--- basta para equivocarse. Esta sección enseña a leerlos con cuatro preguntas:
+\begin{center}\itshape ¿Quién escribe? ¿A quién? ¿Para qué? ¿Qué hay que hacer, y cuándo?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 4.1 de Inglés. En la app subrayas en notas y chats quién escribe, para qué y cuál es el dato nuevo; aquí están
+las fórmulas de saludo y despedida, las expresiones de cada propósito, las palabras que corrigen un dato y muchos mensajes más.}
+
+\tema{Tres partes en pocas líneas} Quien escribe un mensaje corto tiene prisa, y quien lo lee también. Por eso casi todos tienen
+la misma forma: arriba, a quién va; en el medio, lo que se quiere decir; abajo, quién lo manda.
+
+\begin{definicion}{Mensaje corto y sus partes}
+Un \textbf{mensaje corto} es un texto de pocas líneas dirigido a una persona o a un grupo: una nota, un chat, un correo, una
+postal o una tarjeta. Tiene tres partes:
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=2pt]
+  \item el \textbf{saludo} (\emph{greeting}), que nombra a quien recibe: \emph{Hi Sam}, \emph{Dear Ms Lee};
+  \item el \textbf{cuerpo} (\emph{body}), que lleva el mensaje;
+  \item la \textbf{despedida y la firma} (\emph{sign-off}), una fórmula y el nombre de quien escribe: \emph{See you, Juan}.
+\end{itemize}
+En los chats el saludo y la firma suelen faltar: el nombre de quien escribe aparece encima de cada burbuja.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!22] (0,0) rectangle (30,32); \draw[zambar,line width=.5pt] (0,0) rectangle (30,32);
+  \node[font=\zsf\scriptsize,text=ztinta,anchor=west] at (2,28.5) {Hi Tomás,};
+  \node[font=\zsf\scriptsize,text=ztinta,anchor=north west,align=left] at (2,25) {The plumber is\\coming at 4. Please\\open the door\\for him.};
+  \node[font=\zsf\scriptsize,text=ztinta,anchor=west] at (2,4.5) {Thanks! Aunt Rosa};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.1mm},line width=.5pt] (31,30.5)--(31,26.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (33,28.5) {greeting};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.1mm},line width=.5pt] (31,25)--(31,9);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (33,17) {body};
+  \draw[zcoral,decorate,decoration={brace,amplitude=1.1mm},line width=.5pt] (31,6.5)--(31,2.5);
+  \node[font=\zsf\tiny,text=zcoral,anchor=west] at (33,4.5) {sign-off};
+\end{tikzpicture}}{Una nota con sus tres partes. El saludo dice a quién va; la firma, quién la escribe.}
+
+\begin{ejemplo}{Leer una nota en tres pasos}
+Lea la nota completa (figura 4.1.1 muestra su comienzo):
+\icfencortoNota{Hi Tomás,\\ The plumber is coming at 4. Please open the door for him and show him the kitchen sink. I'll be
+back at 6.\\ Thanks! Aunt Rosa}
+(a) ¿Quién escribe y a quién? (b) ¿Qué debe hacer Tomás? (c) ¿Quién llega a las 4 y quién a las 6?
+
+\solucion (a) La firma dice \emph{Aunt Rosa}: escribe la tía Rosa; el saludo dice \emph{Hi Tomás}: la nota es para Tomás.
+(b) Las dos órdenes del cuerpo: abrirle la puerta al plomero (\emph{open the door for him}) y mostrarle el lavaplatos
+(\emph{show him the kitchen sink}). (c) A las 4 llega el plomero. A las 6 llega «I», y en una nota \emph{I} es siempre quien
+firma: la tía Rosa. Quien responde «el plomero llega a las 6» ha pegado una hora a la persona equivocada. \fin
+\end{ejemplo}
+
+\tema{¿Quién le escribe a quién?} El saludo y la despedida no solo dicen nombres: también dicen qué relación hay entre las dos
+personas. No se escribe igual a un primo que a la administración de un edificio.
+
+\begin{definicion}{Registro formal e informal}
+Un mensaje es \textbf{informal} cuando se escribe a familiares, amigos o compañeros, y \textbf{formal} cuando se escribe a
+alguien con quien hay distancia o a una institución: un profesor, una empresa, una biblioteca. El registro se reconoce sobre
+todo en el saludo y en la despedida.
+\par\smallskip
+{\zsf\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X X@{}}\toprule
+ & Saludo & Despedida \\ \midrule
+Informal & Hi Lucy,\newline Hey!\newline Hello Lucy, & Love,\quad See you,\quad Cheers,\newline Take care,\quad Bye! \\ \midrule
+Formal & Dear Mr Ruiz,\newline Dear Ms Pérez,\newline Dear Sir or Madam, & Kind regards,\newline Best wishes,\newline Yours sincerely, \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+Observe que en el registro formal se usa el apellido: \emph{Dear Mr Ruiz}, nunca \emph{Dear Mr Carlos}. En el informal basta el
+nombre de pila, o ni eso.
+
+\begin{propiedad}{Los pronombres del mensaje}
+En un mensaje, \emph{I}, \emph{me}, \emph{my} y \emph{we} son de quien firma; \emph{you} y \emph{your} son de quien recibe;
+\emph{he}, \emph{she}, \emph{they}, \emph{him}, \emph{her} y \emph{them} son otras personas o cosas, que hay que buscar hacia
+atrás en el texto.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zazul,line width=.5pt] (0,0) rectangle (38,36);
+  \fill[zazul!12] (0,27) rectangle (38,36); \draw[zazul,line width=.5pt] (0,27)--(38,27);
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (1.5,33.6) {From: Camila Herrera};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (1.5,31.1) {To: City Library};
+  \node[font=\zsf\tiny,text=zazul,anchor=west] at (1.5,28.6) {Subject: A wet book};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,24) {Dear Mr Patel,};
+  \foreach \y/\l in {20/33,17/30,14/34,11/22}{\draw[zgris!45,line width=1pt,line cap=round] (2,\y)--(2+\l,\y);}
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,6.5) {Yours sincerely,};
+  \node[font=\zsf\tiny,text=ztinta,anchor=west] at (1.5,3) {Camila Herrera};
+  \draw[zcoral,-{Stealth[length=1.3mm]},line width=.45pt] (42,24)--(25,24); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (42,24) {formal};
+  \draw[zcoral,-{Stealth[length=1.3mm]},line width=.45pt] (42,6.5)--(27,6.5); \node[font=\zsf\tiny,text=zcoral,anchor=west] at (42,6.5) {formal};
+\end{tikzpicture}}{En un correo quien escribe aparece dos veces: en la línea \emph{From} y en la firma.}
+
+\begin{ejemplo}{Un correo formal}
+\icfencortoCorreo{From: Camila Herrera \quad To: City Library \quad Subject: A wet book}{Dear Mr Patel,\\ I borrowed two books
+from the library on 3 May. On my way home it started to rain and one of them got wet. The pages are dry now, but they are not
+flat any more. Can I pay for the book, or should I buy a new copy?\\ Yours sincerely,\\ Camila Herrera}
+(a) ¿Quién escribe, a quién y en qué registro? (b) ¿Cuántos libros se mojaron? (c) ¿Qué pregunta Camila?
+
+\solucion (a) Escribe Camila Herrera (línea \emph{From} y firma) al señor Patel, que trabaja en la biblioteca (\emph{To: City
+Library}). El registro es formal: \emph{Dear Mr} con apellido y \emph{Yours sincerely} (figura 4.1.2). (b) Uno solo:
+\emph{one of them got wet}, donde \emph{them} son los dos libros que prestó. Quien lee rápido ve «two books» y «wet» y responde
+«dos». (c) Si puede pagar el libro o si debe comprar una copia nueva. Fíjese además en \emph{they are not flat any more}:
+\emph{they} no son los libros sino \emph{the pages}, la última cosa en plural que se nombró. \fin
+\end{ejemplo}
+
+\begin{ejemplo}{Un chat con tres voces}
+\icfencortoChat{\textbf{Dani:} Who can bring the speaker on Friday?\par\textbf{Sara:} Not me, mine is broken. I can bring the
+cake.\par\textbf{Iván:} I'll bring it. Dani, can you get the balloons?\par\textbf{Dani:} Sure!}
+¿Quién lleva el parlante, quién el pastel y quién los globos?
+
+\solucion En un chat cada burbuja tiene su propio dueño, así que «I» cambia de persona en cada renglón. Sara dice \emph{Not me}:
+ella no lleva el parlante, porque el suyo (\emph{mine}, \emph{my speaker}) está dañado; ofrece el pastel. Iván dice \emph{I'll
+bring it}: \emph{it} es el parlante, lo único que se pidió y nadie había ofrecido. Dani responde \emph{Sure!} a la pregunta de
+Iván: lleva los globos. \fin
+\end{ejemplo}
+
+\tema{¿Para qué?} Todo mensaje corto existe porque alguien quiere algo: que el otro haga algo, que sepa algo o que sepa lo que
+uno siente. Reconocer ese propósito es la mitad de la lectura.
+
+\begin{definicion}{Propósito de un mensaje}
+El \textbf{propósito} es lo que quien escribe quiere lograr con el mensaje. Los más frecuentes tienen expresiones típicas:
+\par\smallskip
+{\zsf\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{28mm} X@{}}\toprule
+Propósito & Expresiones frecuentes \\ \midrule
+Pedir & Can you\ldots? · Could you\ldots? · Please\ldots{} · Would you mind\ldots? \\
+Invitar & Would you like to\ldots? · Do you want to come\ldots? · Join us\ldots \\
+Avisar, informar & Just to let you know\ldots{} · \ldots{} is cancelled · The meeting is at\ldots \\
+Recordar & Don't forget\ldots{} · Remember to\ldots \\
+Agradecer & Thanks for\ldots{} · Thank you so much for\ldots \\
+Disculparse & Sorry I\ldots{} · I'm sorry about\ldots{} · I apologise for\ldots \\
+Ofrecer & I can\ldots{} for you · Shall I\ldots? · Do you need\ldots? \\
+Quejarse & I'm not happy with\ldots{} · \ldots{} still doesn't work \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Cuatro mensajes, cuatro propósitos}
+Diga el propósito de cada mensaje. (a) \emph{Don't forget your swimming things tomorrow. The bus leaves at 7:30.} (b)
+\emph{Thanks a lot for the lift yesterday. I owe you a coffee!} (c) \emph{We're having a barbecue on Sunday. Can you come? Bring
+your cousin if you want.} (d) \emph{Sorry I didn't answer your call. My phone was dead all afternoon.}
+
+\solucion (a) \textbf{Recordar}: lo anuncia \emph{Don't forget}. (b) \textbf{Agradecer}: \emph{Thanks for}; \emph{a lift} es
+llevar a alguien en carro, y el café es una forma amable de devolver el favor. (c) \textbf{Invitar}. Atención: empieza con
+\emph{Can you\ldots?}, igual que un favor, pero no pide nada para quien escribe; le ofrece al lector ir a una fiesta. (d)
+\textbf{Disculparse}: \emph{Sorry I didn't\ldots}; \emph{dead} aquí significa «descargado», no «muerto». La forma gramatical
+ayuda, pero lo que decide es lo que quien escribe quiere. \fin
+\end{ejemplo}
+
+Muchos mensajes hacen dos o tres cosas a la vez: se disculpan, explican y proponen. En ese caso el \textbf{propósito
+principal} es lo que quien escribe espera que el lector haga o sepa al terminar de leer, y casi siempre está en la pregunta o
+en el imperativo del mensaje.
+
+\Needspace{45mm}\begin{ejemplo}{Disculpa con propuesta}
+\icfencortoNota{Hi Nico, sorry, I can't go to the concert tonight. My grandmother is visiting and my parents want me at home.
+Are you free on Saturday? There's another show at the park. Pau}
+¿Cuál es el propósito principal del mensaje?
+\opc{A}{Disculparse por no ir al concierto.}
+\opc{B}{Explicar que la abuela está de visita.}
+\opc{C}{Proponer otro plan para el sábado.}
+
+\solucion Pau hace las tres cosas, pero no en el mismo nivel. La visita de la abuela es la razón de la disculpa: un detalle
+(B). La disculpa (A) abre el mensaje, pero no es lo que Pau espera de Nico. Lo que espera es una respuesta a \emph{Are you free
+on Saturday?}: la respuesta es C. \fin
+\end{ejemplo}
+
+\tema{Qué, dónde, cuándo} Después de saber quién y para qué, se buscan los datos que el lector necesita para actuar: qué hacer,
+qué llevar, dónde y a qué hora. Y a veces, juntando dos datos, se entiende algo que el mensaje no escribe.
+
+\begin{definicion}{Dato explícito e inferencia}
+Un \textbf{dato explícito} está escrito en el mensaje, con esas palabras o con otras equivalentes. Una \textbf{inferencia} junta
+dos o más datos escritos y llega a algo que no está escrito, pero que tiene que ser cierto si los datos lo son. Lo que no sale
+de ningún dato no es una inferencia: es un invento.
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\t in {22/lift is broken,14/9th floor,6/comfortable shoes}{%
+    \fill[zverde!16] (0,\y) rectangle (24,\y+6); \draw[zverde,line width=.5pt] (0,\y) rectangle (24,\y+6);
+    \node[font=\zsf\tiny,text=ztinta] at (12,\y+3) {\t};
+    \draw[zgris,-{Stealth[length=1.3mm]},line width=.45pt] (24.5,\y+3)--(29.5,17);}
+  \fill[zambar!22] (30,13) rectangle (42,21); \draw[zambar,line width=.6pt] (30,13) rectangle (42,21);
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black,align=center] at (36,17) {stairs};
+  \node[font=\zsf\tiny,text=zgris,anchor=north] at (36,12) {no está escrito};
+\end{tikzpicture}}{Tres datos escritos y una conclusión que ninguno dice solo, pero que los tres juntos obligan.}
+
+\begin{ejemplo}{Unir los datos}
+\icfencortoNota{Hi everyone! The lift in our building is broken again, and we live on the ninth floor. Wear comfortable shoes
+for the party tonight! Lucía}
+(a) ¿Qué debe hacer el invitado? (b) ¿Qué se entiende aunque no esté escrito? (c) ¿Se puede concluir que en la fiesta van a
+bailar mucho?
+
+\solucion (a) Ponerse zapatos cómodos: es el único imperativo. (b) Que los invitados tendrán que subir a pie, por las
+escaleras, nueve pisos. La palabra \emph{stairs} no aparece, pero es la única manera de unir los tres datos: ascensor dañado,
+noveno piso y zapatos cómodos (figura 4.1.3). También se deduce que la fiesta es en el apartamento de Lucía: si fuera en otro
+lugar, el ascensor de su edificio no importaría. (c) No. Los zapatos cómodos ya se explican por las escaleras; decir que es por
+el baile no sale de ningún dato. \fin
+\end{ejemplo}
+
+\tema{Más difícil: el dato que cambia} Muchos mensajes existen solo para corregir otro. Entonces el texto trae dos datos sobre
+lo mismo ---el viejo y el nuevo--- y la pregunta casi siempre es por uno de ellos.
+
+\Needspace{60mm}
+\begin{definicion}{Marcadores de cambio}
+Un \textbf{marcador de cambio} es una palabra que avisa que un dato dejó de valer. Lo que va junto a ella es el dato viejo o el
+nuevo, según el marcador:
+\par\smallskip
+{\zsf\small\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule
+Marcador & Ejemplo & Lo que vale \\ \midrule
+not & at 5, not 6 & las 5 (lo que va con \emph{not} es lo viejo) \\
+instead of & on Friday instead of Thursday & el viernes \\
+not \ldots{} any more, no longer & It's not in Room 3 any more & ya no es en el salón 3 \\
+now & The meeting is now at 10 & las 10 \\
+moved to, changed to & moved to the gym & el gimnasio \\
+cancelled & Tuesday's class is cancelled & no hay clase el martes \\
+postponed, put off & postponed to May & más tarde: mayo \\
+brought forward & brought forward to 9 & más temprano: las 9 \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+La regla para responder es una sola: \emph{vale el dato más reciente}. El que va con \emph{not} o con \emph{instead of} es el
+que se corrige, y por eso es la trampa favorita: está escrito en el mensaje, pero ya no es verdad.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!20] (0,0) rectangle (36,26); \draw[zambar,line width=.5pt] (0,0) rectangle (36,26);
+  \node[font=\zsf\scriptsize\bfseries,text=ztinta,anchor=west] at (2,22.5) {Change of plan!};
+  \node[font=\zsf\scriptsize,text=zgris,anchor=west] (v1) at (2,16.5) {Sat 9 a.m.};
+  \draw[zcoral,line width=.8pt] (v1.west)--(v1.east);
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!80!black,anchor=west] (n1) at (20,16.5) {Sun 3 p.m.};
+  \draw[zgris,-{Stealth[length=1.2mm]},line width=.4pt] (v1.east)--(n1.west);
+  \node[font=\zsf\scriptsize,text=zgris,anchor=west] (v2) at (2,8.5) {school};
+  \draw[zcoral,line width=.8pt] (v2.west)--(v2.east);
+  \node[font=\zsf\scriptsize\bfseries,text=zverde!80!black,anchor=west] (n2) at (20,8.5) {north pitch};
+  \draw[zgris,-{Stealth[length=1.2mm]},line width=.4pt] (v2.east)--(n2.west);
+\end{tikzpicture}}{En un mensaje de cambio cada dato viejo tiene su reemplazo. La respuesta siempre está a la derecha de la flecha.}
+
+\begin{ejemplo}{El partido cambió}
+\icfencortoNota{Change of plan! The match is not on Saturday morning any more. We're playing on Sunday at 3, at the north pitch
+instead of the school. Bring your own water: the café there is closed. Mr Díaz}
+(a) ¿Cuándo y dónde es el partido? (b) ¿Qué debe llevar cada jugador, y por qué?
+
+\solucion (a) El domingo a las 3, en la cancha norte (figura 4.1.4). El sábado por la mañana es el dato viejo: lo marca
+\emph{not \ldots{} any more}. El colegio también es viejo: va con \emph{instead of}. (b) Su propia agua, porque la cafetería
+está cerrada. ¿Cuál cafetería? \emph{There} remite al último lugar nombrado: la de la cancha norte, no la del colegio. \fin
+\end{ejemplo}
+
+\tema{Comparar cada opción} En el examen se lee el mensaje y se escoge la frase que coincide con él. Las opciones falsas no se
+inventan de la nada: toman palabras del mensaje y cambian una sola pieza ---la persona, la hora, el lugar, una negación o una
+cantidad---.
+
+\begin{procedimiento}{Cómo leer un mensaje corto}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el saludo y la firma: quién escribe, a quién y en qué registro.
+  \item Busque la pregunta o el imperativo: ahí suele estar el propósito principal.
+  \item Subraye qué hacer, qué llevar, dónde y cuándo.
+  \item Busque marcadores de cambio (\emph{not}, \emph{instead of}, \emph{now}, \emph{cancelled}\ldots) y quédese con el dato
+    nuevo.
+  \item Compare cada opción con el mensaje pieza por pieza: persona, hora, lugar, negación, cantidad y tiempo verbal. Una sola
+    pieza cambiada vuelve falsa la opción.
+\end{enumerate}
+\end{procedimiento}
+
+\Needspace{50mm}\begin{ejemplo}{Una pieza cambiada}
+\icfencortoNota{Grandpa, I took your umbrella this morning because mine has a hole. I'll leave it by the door when I get back
+from school at 2. Sorry! Mariana}
+¿Cuál frase coincide con la nota?
+\opc{A}{Mariana's umbrella has a hole.}
+\opc{B}{Grandpa took Mariana's umbrella.}
+\opc{C}{Mariana will be back at 12.}
+\opc{D}{Mariana left the umbrella by the door this morning.}
+
+\solucion \textbf{A} coincide: \emph{mine has a hole}, y \emph{mine} es el paraguas de quien firma, Mariana. Las otras cambian
+una pieza cada una. B cambia la persona: fue Mariana quien tomó el del abuelo. C cambia la hora: vuelve a las 2. D cambia el
+tiempo verbal: \emph{I'll leave} es futuro; el paraguas estará junto a la puerta cuando ella vuelva, no esta mañana. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item \emph{Love,} antes de una firma no es una declaración de amor: es la despedida normal entre familiares y amigos.
+    Las \emph{xx} al final de un mensaje son besos.
+  \item En los chats abundan las abreviaturas: \emph{u} (you), \emph{r} (are), \emph{pls} (please), \emph{thx} (thanks),
+    \emph{tmrw} (tomorrow), \emph{b4} (before), \emph{l8r} (later), \emph{asap} (as soon as possible), \emph{btw} (by the way).
+  \item Las horas en palabras confunden: \emph{half past six} son las 6:30, \emph{quarter past nine} las 9:15 y \emph{quarter
+    to eight} las 7:45. Con \emph{a.m.} es de mañana; con \emph{p.m.}, de tarde o de noche.
+  \item Lo que va después de la firma con \emph{P.S.} también es parte del mensaje, y muchas veces trae el dato que corrige o
+    completa lo anterior.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\icfencortoNota{Valeria, I'm stuck in traffic, so I'll be about twenty minutes late. Start the meeting without me, but please
+don't vote on the budget until I arrive. Marcos}
+What does Marcos ask Valeria to do?
+\par\vspace{2mm}
+\opc{A}{Begin the meeting and leave the budget vote until he arrives.}
+\opc{B}{Wait for him before starting the meeting.}
+\opc{C}{Vote on the budget in twenty minutes.}
+\opc{D}{Tell everyone that he can't come to the meeting.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Junta las dos órdenes: \emph{Start the meeting without me} y \emph{don't vote on the
+  budget until I arrive}.}
+\trampa{zcoral}{\textbf{B} dice lo contrario de \emph{Start the meeting without me}.}
+\trampa{zcoral}{\textbf{C} pega «twenty minutes» a otra idea: los veinte minutos son su retraso, y lo que pide es no votar
+  hasta que llegue.}
+\trampa{zcoral}{\textbf{D} cambia el dato: Marcos sí va a la reunión; solo llega tarde.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga quién escribe, a quién, en qué registro y con qué propósito.}
+\begin{probs}
+  \item \emph{Dear Mr Ochoa, the light on the stairs between the third and fourth floors has not worked since Monday. It is very
+    dark at night. Could you send someone to fix it? Kind regards, Inés Mejía, flat 402.} \res{Inés Mejía, del apartamento 402,
+    a Mr Ochoa (seguramente el administrador del edificio). Formal: \emph{Dear Mr}, \emph{Kind regards}. Pide que arreglen la luz
+    de la escalera (y se queja de que no funciona).}
+  \item \emph{Hey Juanjo! Thx for the notes from maths. U saved my life. See u tmrw, Dani.}
+  \item \emph{Kids, pizza is in the oven. Take it out at 7:15 and don't open the door to anyone. Back at 9. Love, Dad.}
+    \res{El papá a sus hijos. Informal: \emph{Love, Dad}. Da instrucciones (sacar la pizza, no abrir la puerta) y avisa que vuelve
+    a las 9.}
+  \item \emph{Hi all, just to let you know that the school library will be closed next Monday for cleaning. Ms Arango,
+    Librarian.}
+  \item \emph{Would you like to come to my house on Saturday to watch the final? My mum is making empanadas! Felipe.}
+    \res{Felipe a un amigo; el mensaje no tiene saludo, así que no se sabe su nombre. Informal. Invitar.}
+  \item \emph{Shall I pick you up from the airport? My car is free on Friday. Text me your flight time. Aunt Gloria.}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga cuál es el dato que vale.}
+\begin{probs}
+  \item \emph{Rehearsal is on Wednesday instead of Tuesday, same time.} ¿Qué día es el ensayo? \res{El miércoles; el martes es
+    el dato viejo.}
+  \item \emph{The bus to the museum now leaves at 8:15, not 8:45.} ¿A qué hora sale el bus?
+  \item \emph{Tomorrow's chemistry test has been postponed to next Friday.} ¿Hay examen de química mañana? \res{No: se aplazó
+    para el viernes siguiente.}
+  \item \emph{Sorry, the party isn't at my house any more. It's at my cousin's flat, above the bakery.} ¿Dónde es la fiesta?
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Three messages about the trip}{Texto original · nota, chat y correo}
+\textbf{Note on the classroom board (Monday).} TRIP TO THE BOTANICAL GARDEN, 10th grade, Friday 14th.
+\linelabel{co-tr-gate}Meet at the school gate at 7:00. The bus leaves at 7:15 and it will not wait. Bring a packed lunch, a hat
+and \linelabel{co-tr-lapiz}two pencils, not pens: we will draw outside. \linelabel{co-tr-vuelta}Return: about 3 p.m.
+Ms Cárdenas.
+
+\textbf{Chat (Wednesday).}
+
+\noindent\linelabel{co-tr-lluvia}\textbf{Andrés:} Did u see the forecast? Rain all Friday.
+
+\noindent\textbf{Mariela:} Yes! Ms C just sent an email. Read it.
+
+\noindent\linelabel{co-tr-datos}\textbf{Andrés:} I can't, my phone has no data. What does it say?
+
+\noindent\linelabel{co-tr-inver}\textbf{Mariela:} The trip is on, but bring a raincoat. And we're going to draw in the
+greenhouse instead of the gardens.
+
+\noindent\linelabel{co-tr-presta}\textbf{Andrés:} Cool. Can u lend me a pencil? I only have pens.
+
+\noindent\textbf{Mariela:} Sure, I have five.
+
+\textbf{Email (Thursday).} From: Lucía Cárdenas. To: 10th grade parents. Subject: Tomorrow's trip. Dear parents, the bus company
+has changed our time: \linelabel{co-tr-ahora}the bus now leaves at 6:45, so students must be at the gate at 6:30.
+\linelabel{co-tr-igual}We will come back at the same time. Thank you for your help. Kind regards, Lucía Cárdenas.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 11 a 15 use los mensajes «Three messages about the trip».}
+\begin{probs}
+  \item ¿Quién escribe la nota del lunes y a quién va dirigida? \res{Ms Cárdenas (Lucía Cárdenas), a los estudiantes de grado
+    décimo.}
+  \item ¿Por qué Andrés no puede leer el correo de la profesora?
+  \item ¿A qué hora debe estar un estudiante en la puerta del colegio el viernes? ¿Por qué no a las 7:00? \res{A las 6:30. El
+    correo del jueves cambió la hora: \emph{the bus now leaves at 6:45} (\renglon{co-tr-ahora}). Las 7:00 de la nota del lunes
+    son el dato viejo.}
+  \item ¿Dónde dibujarán los estudiantes? ¿Qué palabras marcan el cambio?
+  \item Diga si cada afirmación la dicen los mensajes, se deduce o no está: (a) Mariela le prestará un lápiz a Andrés. (b) A
+    Andrés le gusta dibujar. (c) Los estudiantes volverán cerca de las 3 p.m. \res{(a) La dicen: \emph{Sure} responde a \emph{Can
+    u lend me a pencil?} (\renglon{co-tr-presta}). (b) No está. (c) Se deduce: la nota dice \emph{about 3 p.m.}
+    (\renglon{co-tr-vuelta}) y el correo, que vuelven \emph{at the same time} (\renglon{co-tr-igual}).}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba en inglés una nota de tres líneas para pedirle a un compañero que le devuelva un libro el lunes. Use saludo,
+    cuerpo y firma. \res{Por ejemplo: \emph{Hi Simón, can you bring my history book on Monday? I need it for the test. Thanks!
+    Camilo.}}
+  \item Traduzca al español: \emph{The meeting is on Thursday instead of Wednesday. Don't forget your ID.} \res{«La reunión es
+    el jueves en vez del miércoles. No olvide su documento de identidad.»}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item \emph{Hi Rosa, I can't find my keys. Did I leave them at your place last night? If you see them, put them in my mailbox,
+    please. Thanks, Leti.} Leti wants Rosa to
+    \icfencortoABCD{put the keys in her mailbox if she finds them}{bring the keys to her house tonight}{lend her another set of keys}{call her about the keys}
+    \res{A. Es la única petición del mensaje: \emph{If you see them, put them in my mailbox}.}
+  \item \emph{Dear customer, your order will arrive on 12 June, not on 10 June as we said before. We are sorry for the delay.}
+    According to the message,
+    \icfencortoABCD{the order arrives on 10 June}{the order will arrive two days later than planned}{the customer must pick up the order}{the order was cancelled}
+    \res{B. Del 10 al 12 de junio hay dos días; el 10 es el dato viejo.}
+  \item \emph{Swimming class is cancelled today because the pool is being cleaned. See you on Thursday! Ms Mejía.} Why is there
+    no class today?
+    \icfencortoABCD{The teacher is ill.}{The pool is being cleaned.}{Today is Thursday.}{The pool is closed for the holidays.}
+    \res{B. Lo dice \emph{because the pool is being cleaned}.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué en un chat de grupo la palabra \emph{I} puede referirse a una persona distinta en cada renglón? \res{Porque
+    cada burbuja la escribe una persona distinta: \emph{I} es siempre quien escribe esa burbuja, cuyo nombre aparece encima.}
+  \item Un mensaje dice \emph{Can you believe it? We won!} ¿Es una pregunta que espera una respuesta? ¿Cuál es su propósito?
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{What the text says}
+\begin{entrada}
+\begin{repaso}
+  \item Las partes y el propósito de un mensaje (sección 4.1).
+  \item Pasado simple de verbos frecuentes: \emph{was}, \emph{went}, \emph{found}, \emph{made}, \emph{started}.
+  \item Conectores básicos: \emph{and}, \emph{but}, \emph{so} (por eso), \emph{because} (porque).
+\end{repaso}
+\introduccion Su amiga leyó en inglés un artículo sobre la miel y, cuando usted le pregunta de qué trataba, responde: «De unos
+frascos de miel que encontraron unos arqueólogos». El artículo sí lo dice, pero en una sola oración: ella recordó el dato más
+llamativo y lo confundió con el tema. En el examen pasa lo mismo, y las opciones están hechas para aprovecharlo. Esta sección
+enseña a separar lo que un texto dice de todo lo demás: la idea que lo cubre entero, los detalles, lo que lo contradice y lo
+que, simplemente, no menciona.
+\end{entrada}
+
+\enlaapp{Lección 4.2 de Inglés. En la app subrayas la idea principal, marcas \emph{correct}, \emph{wrong} o \emph{doesn't say} y
+descubres palabras por el contexto; aquí están las definiciones, los tipos de pista y más textos para practicar.}
+
+\tema{Un texto para trabajar} Lea el texto con lápiz en la mano. Los números de la izquierda cuentan los renglones de cinco en
+cinco: en el examen no aparecen, pero aquí sirven para señalar dónde está cada cosa.
+
+\begin{lectura}{Why honey lasts so long}{Texto original · divulgación}
+\linelabel{co-mi-malo}Most food goes bad quickly. Milk goes sour in a few days, and fruit becomes soft and brown in a week or
+two. Honey is different. \linelabel{co-mi-anos}If you keep it in a closed jar, it can stay good for years.
+\linelabel{co-mi-pots}Some very old pots of honey found by archaeologists were still in good condition.
+
+\linelabel{co-mi-agua}The secret is that honey has very little water. \linelabel{co-mi-bact}Bacteria need water to live and
+grow, and they cannot get it from honey. \linelabel{co-mi-acido}Honey is also a little acidic, and bees add a substance to the
+nectar that helps to stop germs.
+
+\linelabel{co-mi-cristal}Sometimes honey crystallises: it becomes hard and white. \linelabel{co-mi-tira}Many people think this
+means that it is bad, so they throw it away. \linelabel{co-mi-bueno}In fact, it is still good to eat.
+\linelabel{co-mi-tibia}If you put the jar in warm water for a few minutes, the honey becomes soft and clear again.
+
+\linelabel{co-mi-peligro}There is one danger: water. \linelabel{co-mi-cuchara}If you leave the jar open in a wet kitchen, or use
+a wet spoon, the honey takes water from the air and can ferment. \linelabel{co-mi-agrio}Then it smells sour and you should not
+eat it. \linelabel{co-mi-regla}So the rule is simple: a dry spoon and a closed lid.
+\end{lectura}
+
+\tema{Tema, detalle e idea principal} Para hablar de un texto hacen falta tres palabras. Sirven igual en español que en inglés,
+y casi todas las preguntas del examen sobre «lo que dice el texto» usan una de ellas.
+
+\begin{definicion}{Tema, idea principal y detalle}
+\begin{itemize}[leftmargin=5mm,itemsep=1pt,topsep=0pt]
+  \item El \textbf{tema} (\emph{topic}) es de qué habla el texto, en dos o tres palabras: \emph{honey}.
+  \item La \textbf{idea principal} (\emph{main idea}) es lo que el texto dice sobre el tema, en una oración que sirve para todos
+    los párrafos.
+  \item Un \textbf{detalle} (\emph{detail}) es un dato que apoya, explica o ilustra una parte de la idea: una cifra, un ejemplo,
+    un nombre, una instrucción.
+\end{itemize}
+\end{definicion}
+
+\begin{ejemplo}{Las tres palabras en un texto}
+En «Why honey lasts so long», diga el tema, la idea principal y dos detalles.
+
+\solucion El \textbf{tema} es la miel; con un poco más de precisión, por qué la miel dura tanto. La \textbf{idea principal}
+tiene que recoger los cuatro párrafos: \emph{Honey stays good for a very long time because it has very little water, but water
+can spoil it}. Los \textbf{detalles} son, por ejemplo, los frascos antiguos de los arqueólogos (\renglon{co-mi-pots}) y el
+truco del agua tibia para la miel cristalizada (\renglon{co-mi-tibia}). Ninguno de los dos, solo, dice de qué trata el texto. \fin
+\end{ejemplo}
+
+\tema{La idea que cubre todo} La idea principal es como un paraguas: tiene que tapar todos los párrafos (figura 4.2.1). Si deja
+uno por fuera, se quedó corta; si tapa también cosas de las que el texto no habla, es demasiado grande.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zazul!16] (0,21) arc (180:0:18) -- cycle; \draw[zazul,line width=.6pt] (0,21) arc (180:0:18) -- cycle;
+  \draw[zazul,line width=.8pt] (18,39)--(18,41);
+  \node[font=\zsf\tiny\bfseries,text=zazul] at (18,28) {main idea};
+  \draw[ztinta,line width=.6pt] (18,21)--(18,2.2) arc (0:-180:1.3);
+  \foreach \x/\t in {1/P1,10/P2,19.5/P3,28.5/P4}{\fill[zgris!12] (\x,5) rectangle ++(6.5,12); \draw[zgris,line width=.4pt] (\x,5) rectangle ++(6.5,12); \node[font=\zsf\tiny,text=ztinta] at (\x+3.25,11) {\t};}
+  \fill[zcoral!18] (1,18.2) rectangle ++(6.5,1.6); \node[font=\zsf\tiny,text=zcoral,anchor=east] at (0.5,19) {detail};
+\end{tikzpicture}}{La idea principal tapa los cuatro párrafos; un detalle solo cubre un pedazo de uno.}
+
+\begin{propiedad}{La talla de la idea principal}
+Una opción es la idea principal de un texto solo si cumple tres condiciones: (1) no es un detalle, es decir, cubre todos los
+párrafos y no solo uno; (2) no es más amplia que el texto; (3) no dice nada que el texto no diga.
+\end{propiedad}
+
+\begin{ejemplo}{Cuatro tallas}
+What is the text «Why honey lasts so long» mainly about?
+\opc{A}{Old pots of honey found by archaeologists.}
+\opc{B}{Why honey stays good for so long and what can spoil it.}
+\opc{C}{How bees make honey from flowers.}
+\opc{D}{How to keep all kinds of food fresh.}
+
+\solucion A es un detalle de una sola oración (\renglon{co-mi-pots}): se queda corta. D es demasiado amplia: el texto
+menciona la leche y la fruta, pero solo para compararlas con la miel. C inventa: el texto nombra el néctar
+(\renglon{co-mi-acido}), pero nunca explica cómo se hace la miel. B cubre los cuatro párrafos: por qué dura (párrafos 1 y 2), un
+cambio que no la daña (párrafo 3) y lo que sí la daña (párrafo 4). La respuesta es B. \fin
+\end{ejemplo}
+
+\tema{Correct, wrong, doesn't say} Hay preguntas que dan una afirmación y piden decidir qué hace el texto con ella. Las tres
+respuestas posibles tienen nombre propio en inglés.
+
+\begin{definicion}{Correct, wrong y doesn't say}
+Frente a una afirmación sobre un texto:
+\par\smallskip
+{\zsf\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l X@{}}\toprule
+Correct & El texto lo dice, con las mismas palabras o con otras equivalentes. \\
+Wrong & El texto dice lo contrario: hay un renglón que lo desmiente. \\
+Doesn't say & El texto no habla de eso: no hay renglón que lo confirme ni que lo desmienta. \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \draw[zgris,line width=.4pt] (0,0) rectangle (17,30);
+  \foreach \y in {26,22,18,14,10,6}{\draw[zgris!40,line width=1pt,line cap=round] (2,\y)--(15,\y);}
+  \draw[zverde,line width=1.6pt,line cap=round] (2,22)--(15,22);
+  \draw[zcoral,line width=1.6pt,line cap=round] (2,10)--(15,10);
+  \node[font=\zsf\tiny\bfseries,text=zverde!80!black,anchor=west] (c) at (24,22) {correct};
+  \node[font=\zsf\tiny\bfseries,text=zcoral,anchor=west] (w) at (24,10) {wrong};
+  \node[font=\zsf\tiny\bfseries,text=zambar!80!black,anchor=west] (d) at (24,35) {doesn't say};
+  \draw[zverde,-{Stealth[length=1.2mm]},line width=.45pt] (c.west)--(15.5,22);
+  \draw[zcoral,-{Stealth[length=1.2mm]},line width=.45pt] (w.west)--(15.5,10);
+  \draw[zambar,line width=.45pt,dashed] (d.west)--(18,35);
+  \node[font=\zsf\tiny,text=zcoral] at (20.5,12.5) {$\neq$};
+\end{tikzpicture}}{\emph{Correct} y \emph{wrong} tienen un renglón al cual apuntar; \emph{doesn't say} apunta al vacío.}
+
+\begin{ejemplo}{Cinco afirmaciones}
+Diga si cada afirmación sobre el texto de la miel es \emph{correct}, \emph{wrong} o \emph{doesn't say}: (a) \emph{Honey has
+little water.} (b) \emph{Crystallised honey is bad.} (c) \emph{Honey is more expensive than sugar.} (d) \emph{You should use a
+dry spoon.} (e) \emph{Bacteria can live easily in honey.}
+
+\solucion (a) \textbf{Correct}: \emph{very little water} (\renglon{co-mi-agua}). (b) \textbf{Wrong}: el texto dice que mucha
+gente lo cree, pero lo corrige: \emph{In fact, it is still good to eat} (\renglon{co-mi-bueno}). (c) \textbf{Doesn't say}: no
+hay precios en el texto. (d) \textbf{Correct}, con otras palabras: \emph{a dry spoon and a closed lid} (\renglon{co-mi-regla}).
+(e) \textbf{Wrong}: las bacterias necesitan agua y no la consiguen en la miel (\renglon{co-mi-bact}). \fin
+\end{ejemplo}
+
+Observe la afirmación (b): las palabras \emph{it is bad} están en el texto (\renglon{co-mi-tira}), pero como opinión de
+\emph{many people}, que el texto corrige enseguida. Lo que un texto cuenta que otros creen no es lo que el texto afirma.
+
+\tema{La palabra por el contexto} En un texto en otro idioma siempre aparece alguna palabra desconocida. Casi nunca hace falta
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zgris!12] (0,0) rectangle (11,7); \draw[zgris,line width=.4pt] (0,0) rectangle (11,7); \node[font=\zsf\tiny,text=ztinta] at (5.5,3.5) {so};
+  \fill[zambar!25] (13,0) rectangle (27,7); \draw[zambar,line width=.6pt] (13,0) rectangle (27,7); \node[font=\zsf\tiny\bfseries,text=ztinta] at (20,3.5) {narrow};
+  \fill[zgris!12] (29,0) rectangle (42,7); \draw[zgris,line width=.4pt] (29,0) rectangle (42,7); \node[font=\zsf\tiny,text=ztinta,align=center] at (35.5,3.5) {one behind\\[-1pt]the other};
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.5pt] (5.5,7.5) to[bend left=40] (17,7.5);
+  \draw[zazul,-{Stealth[length=1.3mm]},line width=.5pt] (35.5,7.5) to[bend right=40] (23,7.5);
+  \node[font=\zsf\tiny,text=zazul] at (20,15) {?};
+  \node[font=\zsf\tiny,text=zgris] at (20,-3) {angosto};
+\end{tikzpicture}}{La palabra desconocida se lee entre sus vecinas: lo de antes y lo de después la explican.}%
+el diccionario: las palabras que la rodean suelen explicarla.
+
+\begin{definicion}{Pistas de contexto}
+Una \textbf{pista de contexto} es lo que, antes o después de una palabra desconocida, permite adivinar su significado. Las más
+frecuentes:
+\par\smallskip
+{\zsf\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{27mm} p{33mm} X@{}}\toprule
+Pista & Señales & Ejemplo \\ \midrule
+Definición & dos puntos · that is · which means · or & It crystallises: it becomes hard and white. \\
+Sinónimo & la misma idea dicha otra vez & He was furious, really angry. \\
+Contraste & but · unlike · however · instead & Unlike his talkative sister, Bruno hardly says a word. \\
+Ejemplo & such as · like · for example & Citrus fruits, such as oranges and lemons\ldots \\
+Causa y efecto & so · because · so\ldots{} that & We were exhausted, so we slept ten hours. \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Adivinar sin diccionario}
+Diga qué significa la palabra destacada y qué pista lo muestra. (a) \emph{The path was so \textbf{narrow} that we had to walk
+one behind the other.} (b) \emph{Unlike his \textbf{talkative} sister, Bruno hardly says a word.} (c) En el texto de la miel,
+\emph{\textbf{crystallises}} (\renglon{co-mi-cristal}).
+
+\solucion (a) \emph{Narrow} es «angosto»: es causa y efecto (\emph{so\ldots{} that}); si había que caminar uno detrás de otro,
+el camino no daba para dos (figura 4.2.3). (b) \emph{Talkative} es «conversador, hablador»: pista de contraste; \emph{unlike}
+dice que la hermana es lo opuesto de Bruno, que casi no habla. (c) \emph{Crystallises} es «se cristaliza»: el texto da la
+definición después de los dos puntos, \emph{it becomes hard and white}. \fin
+\end{ejemplo}
+
+\tema{¿A qué se refiere?} Un texto no repite los nombres en cada oración: los reemplaza por palabras cortas. Saber qué
+reemplaza cada una es indispensable, porque el examen pregunta por ellas.
+
+\begin{definicion}{Referente}
+Un \textbf{referente} es la palabra o la idea a la que remite un pronombre o una palabra corta: \emph{it}, \emph{they},
+\emph{them}, \emph{this}, \emph{that}, \emph{these}, \emph{there}, \emph{one}, \emph{he}, \emph{she}, \emph{his}, \emph{her}.
+Casi siempre está antes, y casi siempre es lo último que se nombró que concuerda en número (singular o plural) y en sentido.
+\end{definicion}
+
+\begin{ejemplo}{Reemplazar para comprobar}
+En el texto de la miel, ¿a qué se refieren (a) \emph{they} y \emph{it} en \emph{they cannot get it from honey}
+(\renglon{co-mi-bact}); (b) \emph{this} y \emph{they} en \emph{Many people think this means that it is bad, so they throw it
+away} (\renglon{co-mi-tira})?
+
+\solucion (a) \emph{They} es plural: lo último en plural es \emph{bacteria}. \emph{It} es lo que las bacterias necesitan y no
+consiguen: \emph{water}. Compruebe reemplazando: \emph{bacteria cannot get water from honey}. Tiene sentido. (b) \emph{This} no
+es una palabra sino una idea: el hecho de que la miel se ponga dura y blanca. \emph{They} son \emph{many people}, y no las
+bacterias, aunque también sean plural: reemplazar da \emph{many people throw it away}, que es lo que el texto quiere decir. \fin
+\end{ejemplo}
+
+\tema{Cierto en la vida, pero no en el texto} La opción más peligrosa no es la absurda: es la que es verdad. Si usted sabe que
+algo es cierto, eso no basta; la pregunta es qué dice \emph{este} texto.
+
+\begin{propiedad}{Si no se puede señalar, el texto no lo dice}
+Una afirmación es lo que el texto dice solo si se puede señalar el renglón que la sostiene. Si no hay renglón, la respuesta es
+\emph{doesn't say}, por cierta que sea en la vida real.
+\end{propiedad}
+
+\begin{ejemplo}{Tres verdades, una respuesta}
+Which of these does the text say?
+\opc{A}{Honey is sweeter than sugar.}
+\opc{B}{Babies under one year old should not eat honey.}
+\opc{C}{Honey can go bad if water gets into it.}
+
+\solucion Las tres son ciertas en la vida, y B es incluso un consejo médico importante. Pero el texto solo dice C: la miel que
+toma agua puede fermentarse y no se debe comer (\renglon{co-mi-cuchara} y siguiente). Sobre el dulzor y sobre los bebés no hay
+una palabra. La respuesta es C. \fin
+\end{ejemplo}
+
+\tema{Así lo pregunta el examen} En el examen la pregunta por la idea principal llega casi siempre como \emph{What is the text
+mainly about?}, y a veces viene acompañada de otra que pide entender lo que una oración deja ver.
+
+\begin{ejemplo}{Una historia de cuatro oraciones}
+\emph{When the power went off in the whole neighbourhood, Julián took his old guitar to the front steps of his building. One by
+one, the neighbours came out with candles. By ten o'clock, thirty people were singing together, and nobody wanted the lights to
+come back.}
+\par\smallskip\noindent(a) What is the text mainly about?
+\opc{A}{Julián's old guitar.}
+\opc{B}{How a power cut brought the neighbours together.}
+\opc{C}{Why the electricity often fails in the neighbourhood.}
+\opc{D}{How to play the guitar by candlelight.}
+\par\smallskip\noindent(b) ¿Qué se entiende de la última oración?
+
+\solucion (a) A es un detalle: la guitarra es solo el comienzo. C inventa: el texto no dice que la luz se vaya a menudo. D usa
+dos palabras del texto (\emph{guitar}, \emph{candles}) para hablar de algo que no trata. B recoge toda la historia: el apagón,
+los vecinos que salen y el canto. La respuesta es B. (b) Que la estaban pasando bien: si nadie quería que volviera la luz, la
+noche sin ella les gustaba más que una noche normal. Es una inferencia segura, porque sale de la oración misma. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo responder sobre lo que dice el texto}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el título y la primera oración: casi siempre anuncian el tema.
+  \item Lea todo el texto y diga en una palabra qué hace cada párrafo.
+  \item Para la idea principal, escoja la opción que cubre todos los párrafos: ni un detalle, ni algo más amplio, ni algo
+    inventado.
+  \item Para cada afirmación, busque el renglón. Si lo confirma, \emph{correct}; si lo contradice, \emph{wrong}; si no hay
+    renglón, \emph{doesn't say}.
+  \item Ante una palabra desconocida, lea la oración de antes y la de después y busque la pista: dos puntos, \emph{but},
+    \emph{so}, \emph{such as}.
+  \item Ante \emph{it}, \emph{they}, \emph{this} o \emph{there}, reemplace por el candidato y compruebe que la oración tenga sentido.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item \emph{Wrong} exige una oración que diga lo contrario. Si no la encuentra, la respuesta es \emph{doesn't say}, aunque la
+    afirmación le parezca falsa.
+  \item Los cuantificadores cambian todo: \emph{all}, \emph{most}, \emph{some}, \emph{no}; \emph{always}, \emph{usually},
+    \emph{sometimes}, \emph{never}. El texto dice que la miel \emph{can stay good for years} (\renglon{co-mi-anos}); una opción
+    que diga \emph{honey always stays good} exagera, y el último párrafo lo desmiente.
+  \item Cuidado con los falsos amigos: \emph{actually} es «en realidad» (no «actualmente»), \emph{library} es «biblioteca»,
+    \emph{sensible} es «sensato», \emph{assist} es «ayudar», \emph{realise} es «darse cuenta» y \emph{embarrassed} es
+    «avergonzado».
+  \item El título ayuda a predecir el tema, pero a veces es un juego de palabras. La idea principal se comprueba con los
+    párrafos, no con el título.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\emph{Once a month, the community hall becomes a ``repair café''. Volunteers fix broken lamps, toasters, bicycles and clothes
+for free. Visitors don't just leave their things there: they sit next to a volunteer and learn how to fix them. Last year the
+café saved more than four hundred objects from the rubbish bin.}
+\par\vspace{1mm}
+What is the text mainly about?
+\par\vspace{2mm}
+\opc{A}{A monthly event where volunteers repair things and teach visitors to do it.}
+\opc{B}{Volunteers who sell second-hand bicycles and lamps.}
+\opc{C}{How much rubbish the city produces every year.}
+\opc{D}{A visitor who learned to fix his own toaster.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} Cubre las cuatro oraciones: una vez al mes, voluntarios arreglan cosas, los
+  visitantes aprenden y se salvan objetos de la basura.}
+\trampa{zcoral}{\textbf{B} cambia una pieza: arreglan gratis (\emph{for free}); no venden nada.}
+\trampa{zcoral}{\textbf{C} es demasiado amplia: el texto habla de cuatrocientos objetos salvados, no de la basura de la ciudad.}
+\trampa{zcoral}{\textbf{D} inventa un personaje: el texto habla de los visitantes en general, y la tostadora es solo un ejemplo.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 lea el texto corto y responda.}
+\begin{probs}
+  \item \emph{Capybaras are the largest rodents in the world. They live near rivers and lakes in South America, and they are
+    excellent swimmers. They can stay under water for about five minutes.} (a) ¿Cuál es el tema? (b) Escriba un detalle.
+    \res{(a) Los capibaras. (b) Por ejemplo, que pueden estar unos cinco minutos bajo el agua, o que viven cerca de ríos y lagos.}
+  \item \emph{Our school started a ``no phones at lunch'' rule in March. At first many students complained. Now they talk and
+    play cards at lunch, and most of them say they like it.} ¿Cuál es la idea principal?
+  \item \emph{My grandfather has a small radio from 1970. It doesn't have a screen or a remote control, and one button is
+    missing. But every morning he listens to the news on it, and he says it never fails.} ¿Cuál es la idea principal y cuál
+    es un detalle? \res{Idea principal: la radio vieja del abuelo todavía funciona y él la usa todos los días. Detalle: por
+    ejemplo, que le falta un botón.}
+  \item \emph{Some people think that cacti don't need water at all. In fact, they need it, but not often: their thick stems store
+    water for many weeks.} ¿Qué creencia corrige el texto y con qué palabras lo anuncia?
+\end{probs}
+\grupo{En los problemas 5 a 8 diga qué significa la palabra destacada y qué tipo de pista lo muestra.}
+\begin{probs}
+  \item \emph{The museum was \textbf{crowded}: there were so many people that we couldn't see the paintings.}
+    \res{«Lleno de gente»; pista de definición (los dos puntos) y de causa y efecto.}
+  \item \emph{Unlike her brother, who is very messy, Paula keeps her room \textbf{tidy}.}
+  \item \emph{The film was so \textbf{dull} that half of the audience fell asleep.} \res{«Aburrida»; pista de causa y efecto
+    (\emph{so\ldots{} that}).}
+  \item \emph{We need a \textbf{ladder}, that is, a kind of stair that you can move, to reach the top shelf.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Football you can hear}{Texto original · reportaje}
+\linelabel{co-fu-jueves}Every Thursday evening, the lights go on at a small sports centre and five players walk onto the pitch.
+\linelabel{co-fu-antifaz}Four of them wear eyeshades, so they cannot see anything, not even the ones who can see a little without them.
+\linelabel{co-fu-arquero}Only the goalkeeper can see.
+
+How do they play? \linelabel{co-fu-balon}The ball has small metal pieces inside, so it makes a noise like a bell when it moves.
+\linelabel{co-fu-guia}A guide stands behind the other team's goal and shouts directions: ``Left! Two metres! Shoot!'' And every
+time a player goes towards the ball, he or she must say ``voy'', a Spanish word that means ``I'm going''.
+\linelabel{co-fu-voy}The rule is the same everywhere in the world, even in countries where people don't speak Spanish.
+
+\linelabel{co-fu-inicio}The coach, Wilson Peña, started the team six years ago with three players and a ball he made himself,
+with bottle tops inside a plastic bag. \linelabel{co-fu-hoy}Today the team has fourteen players, and two of them play for the
+national team.
+
+\linelabel{co-fu-silencio}There is one rule that surprises visitors more than any other: the people who watch must be silent.
+They can only shout when someone scores a goal. ``At first it feels strange,'' says the mother of one of the players. ``Then you
+realise that the silence is part of the game.''
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 9 a 15 use el texto «Football you can hear».}
+\begin{probs}
+  \item Según el texto, ¿quién es el único jugador que puede ver? \res{El arquero (\renglon{co-fu-arquero}).}
+  \item ¿Qué significa \emph{eyeshades} y qué parte del texto lo muestra?
+  \item ¿A qué se refiere \emph{it} en \emph{it makes a noise like a bell} (\renglon{co-fu-balon})? \res{A la pelota
+    (\emph{the ball}).}
+  \item Diga si cada afirmación es \emph{correct}, \emph{wrong} o \emph{doesn't say}: (a) \emph{The guide stands behind his own
+    team's goal.} (b) \emph{The team plays on Thursday evenings.} (c) \emph{The players train for two hours.}
+  \item Según el texto, ¿cómo era la primera pelota del equipo? \res{La hizo el entrenador: tapas de botella dentro de una bolsa
+    plástica (\renglon{co-fu-inicio}).}
+  \item ¿Qué hace el último párrafo dentro del texto?
+  \item What is the text mainly about?
+    \icfencortoABCD{a team that plays football by using sound}{how to become a goalkeeper}{the history of the national team}{why visitors don't like the silence}
+    \res{A. Las demás son detalles o inventos: el texto nunca dice que a los visitantes no les guste el silencio, sino que les
+    sorprende.}
+\end{probs}
+\icfencortoSub{Problemas de aplicación}
+\begin{probs}[beginpenalty=10000]
+  \item Escriba en inglés una oración que resuma el texto «Football you can hear». \res{Por ejemplo: \emph{A team of players who
+    cannot see plays football by listening to the ball, the guide and each other.}}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item \emph{Many people think that bats are blind. They are not: all bats can see. But many of them also use sound to find
+    insects in the dark.} According to the text, bats
+    \icfencortoABCD{are blind}{can see, and many of them also use sound to find insects}{only use sound to move}{hunt during the day}
+    \res{B. A es la creencia que el texto corrige; C contradice \emph{all bats can see}; D no está.}
+  \item \emph{Sebastián planted tomatoes on his balcony in April. He watered them every day, but he forgot to put them in the
+    sun. In July he had big green plants and no tomatoes.} \emph{Sebastián forgot to water his tomatoes.}
+    \icfencortoABC{Correct}{Wrong}{Doesn't say}
+  \item Con el mismo texto: \emph{Sebastián bought the tomato seeds at a supermarket.}
+    \icfencortoABC{Correct}{Wrong}{Doesn't say}
+    \res{C. El texto no dice dónde consiguió las semillas.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué una opción puede ser verdad en la vida real y aun así ser incorrecta en el examen?
+  \item Explique con un ejemplo propio sobre el texto «Football you can hear» la diferencia entre \emph{wrong} y
+    \emph{doesn't say}. \res{Por ejemplo, \emph{The fans shout during the whole game} es \emph{wrong}, porque el texto dice que
+    deben estar en silencio; \emph{The team trains in Bogotá} es \emph{doesn't say}, porque el texto no nombra la ciudad.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item \emph{Dear Mr Salinas, I am writing to ask if the sports hall is free on Saturday 20th for a volleyball tournament. Kind
+    regards, Luisa Giraldo, student council.} ¿Quién escribe, a quién, en qué registro y con qué propósito? \resp{Luisa
+    Giraldo, del consejo estudiantil, a Mr Salinas. Formal. Pedir: pregunta si el coliseo está libre el sábado 20.}
+  \item \emph{Hey! Movie night moved to Friday. Same place, 8 p.m. Bring snacks!} ¿Qué día es la noche de cine? ¿Qué día era
+    antes? \resp{El viernes. El mensaje no dice qué día era antes: \emph{moved to} solo da el dato nuevo.}
+  \item \emph{Thank you so much for the flowers. They made my week. Grandma Teresa.} ¿Cuál es el propósito? ¿A qué se refiere
+    \emph{they}? \resp{Agradecer. \emph{They} son las flores.}
+  \item Traduzca al español: \emph{Sorry, I can't make it tonight. Can we meet on Sunday instead?} \resp{«Lo siento, esta noche
+    no puedo ir. ¿Podemos vernos el domingo, mejor?»}
+  \item \emph{Laura: Has anyone seen my jacket? Pablo: I think it's in the music room. I saw it there after class.} ¿A qué se
+    refieren \emph{it} y \emph{there}? \resp{\emph{It} es la chaqueta de Laura; \emph{there} es el salón de música.}
+  \item \emph{The shop was so tiny that only three customers could fit inside.} ¿Qué significa \emph{tiny}? \resp{«Diminuta,
+    muy pequeña» (pista de causa y efecto).}
+  \item \emph{Bus 12 will no longer stop at Carrera 50. Please use the stop at Carrera 52.} ¿Dónde se debe esperar el bus 12?
+    \resp{En la parada de la carrera 52.}
+  \item \emph{In 2010 the river near our town was full of plastic. A group of fishermen started to collect bottles every
+    Sunday. Other people joined them. Today children swim in the river again.} The text is mainly about
+    \icfencortoABCD{fishermen who catch more fish on Sundays}{people who cleaned a river until children could swim in it again}{why plastic bottles are dangerous for fish}{children who like to swim}
+    \resp{B. Cubre las cuatro oraciones; A y C no están, y D es un detalle.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{Our first photo walk}{Texto original · correo}
+From: Photo Club. To: new members. Subject: Our first walk.
+
+Hi everyone, and welcome to the club! \linelabel{co-fo-sabado}Our first photo walk is on Saturday at 9 a.m.
+\linelabel{co-fo-entrada}We will meet at the main entrance of the park, not at the café as the poster says. You don't need an
+expensive camera: \linelabel{co-fo-celular}a phone is fine. \linelabel{co-fo-zapatos}Bring water and comfortable shoes, because
+we will walk about five kilometres.
+
+\linelabel{co-fo-almuerzo}The walk usually finishes at 12, and after that some of us have lunch together.
+\linelabel{co-fo-lluvia}If it rains, we'll meet in Room 4 of the cultural centre and look at the work of famous photographers
+instead. See you there! Martín (club coordinator)
+\end{lectura}
+
+\begin{problemas}
+\begin{probs}
+  \item ¿Quién escribe el correo y a quién? \resp{Martín, el coordinador del club de fotografía, a los miembros nuevos.}
+  \item Si no llueve, ¿dónde se encuentran el sábado? ¿Qué dato corrige el correo? \resp{En la entrada principal del parque
+    (\renglon{co-fo-entrada}). Corrige el afiche, que decía que era en el café.}
+  \item ¿Qué quiere decir \emph{a phone is fine} en este correo? \resp{Que basta con un celular: no hace falta una cámara
+    costosa.}
+  \item ¿Por qué hay que llevar zapatos cómodos? \resp{Porque caminarán unos cinco kilómetros (\renglon{co-fo-zapatos}).}
+  \item Diga si cada afirmación es \emph{correct}, \emph{wrong} o \emph{doesn't say}: (a) \emph{The walk starts at the café.}
+    (b) \emph{All the members have lunch together after the walk.} (c) \emph{The club has twenty members.} \resp{(a) Wrong: se
+    encuentran en la entrada del parque, no en el café. (b) Wrong: \emph{some of us}, solo algunos
+    (\renglon{co-fo-almuerzo}). (c) Doesn't say.}
+  \item ¿Qué harán si llueve? \resp{Se reunirán en el salón 4 del centro cultural para ver el trabajo de fotógrafos famosos
+    (\renglon{co-fo-lluvia}).}
+  \item The main purpose of the email is to
+    \icfencortoABCD{sell cameras to new members}{give new members the information for the first walk}{complain about the poster}{invite members to a lunch}
+    \resp{B. Corregir el afiche y mencionar el almuerzo son detalles dentro de esa información.}
+\end{probs}
+\end{problemas}

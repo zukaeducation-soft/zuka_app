@@ -1,0 +1,748 @@
+% Capítulo «Avisos y vocabulario» (mundo icf-en-avisos de la app). Libro 5, Inglés, capítulo 1.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Explicaciones en español; avisos, textos y
+% ejercicios en inglés, todos originales; no repiten los de la app.
+% ---------- comandos locales (antes de \capitulo; el libro los lee dos veces) ----------
+\tikzset{icfenavisos aviso/.style={draw=#1,line width=.9pt,fill=#1!8,rounded corners=1.5pt,inner xsep=2.2mm,inner ysep=1.6mm,
+  align=center,font=\zsf\scriptsize\bfseries,text=znoche},icfenavisos aviso/.default=zazul,
+  icfenavisos lugar/.style={font=\zsf\tiny,text=zgris,align=center}}
+% \icfenavisosAviso[color]{texto del aviso}: un letrero en línea o centrado
+\providecommand{\icfenavisosAviso}[2][zazul]{\tikz[baseline=(a.base)]\node[icfenavisos aviso=#1] (a) {#2};}
+% \icfenavisosTres{A}{B}{C}: tres opciones, una por renglón (formato de avisos con tres opciones)
+\providecommand{\icfenavisosTres}[3]{\par\vspace{1pt}\noindent\begin{tabularx}{\linewidth}{@{}l@{\ }>{\raggedright\arraybackslash}X@{}}%
+  \textbf{A.}&#1\\\textbf{B.}&#2\\\textbf{C.}&#3\end{tabularx}}
+% \icfenavisosSub{título}: como \subtitulo, pero sin dejar el título solo al pie de una columna
+\providecommand{\icfenavisosSub}[1]{\par\vspace{3mm}\noindent{\zsf\bfseries\color{zazul}#1}\par\nopagebreak[4]\vspace{1mm}}
+\capitulo{Avisos y\\vocabulario}{%
+  \lista{1.1}{Signs and notices}
+  \lista{1.2}{Words and meanings}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[zhielo!14] (0,0) rectangle (84,46); \draw[zlinea,line width=.4pt] (0,0) rectangle (84,46);
+    \node[icfenavisos aviso=zcoral,rotate=3] (s1) at (14,33) {STAFF\\ONLY};
+    \node[icfenavisos aviso=zazul] (s2) at (40,36) {OPEN DAILY\\8 a.m. -- 6 p.m.};
+    \node[icfenavisos aviso=zverde,rotate=-2] (s3) at (24,12) {PLEASE\\QUEUE HERE};
+    \foreach \s in {s1,s2,s3}{\fill[zgris] (\s.north) circle (.6mm);}
+    \node[draw=zambar,line width=.6pt,fill=white,text width=30mm,align=left,inner sep=1.8mm,font=\zsf\tiny,text=ztinta] (d) at (65,14)
+      {{\bfseries\scriptsize lighthouse} \emph{(n.)}\\[.5pt] a tower with a strong light\\ that guides ships at night};
+    \node[font=\zsf\scriptsize\bfseries,text=zcoral,anchor=west] at (58,40) {¿qué me pide?};
+    \node[font=\zsf\scriptsize\bfseries,text=zambar,anchor=west] at (56,29) {¿qué palabra es?};
+    \draw[zcoral,-{Stealth[length=1.5mm]},line width=.5pt] (57.5,40)--(52,37.5);
+    \draw[zambar,-{Stealth[length=1.5mm]},line width=.5pt] (65,26.5)--(65,22.5);
+  \end{tikzpicture}}{%
+  Un letrero de cuatro palabras en la puerta de un museo, una etiqueta en un frasco, una nota pegada en la reja de una tienda:
+  el inglés que más se lee en el mundo no está en los libros sino en las paredes. Este capítulo empieza por ahí, por los textos
+  más cortos que existen, y termina en las palabras sueltas que hacen falta para entender cualquier texto.
+
+  Primero aprenderá a leer un aviso: dónde está, si ordena, prohíbe, permite o solo informa, y cómo reconocer la frase que dice
+  lo mismo con otras palabras. Después pasará al vocabulario: cómo funciona una definición en inglés, qué dice el verbo sobre el
+  tiempo, a qué apuntan palabras como \emph{it}, \emph{they} o \emph{this}, y cuáles palabras se parecen al español pero
+  significan otra cosa.
+
+  En el examen estas preguntas son rápidas, y por eso engañan: muestran un aviso y varias frases, o una descripción y varias
+  palabras. Las opciones falsas copian palabras del aviso, dicen lo contrario o exageran. Aquí cada regla viene con sus trampas,
+  y cada sección termina con muchos avisos y textos para practicar.}
+
+% =====================================================================
+\seccion{Signs and notices}
+\begin{entrada}
+\begin{repaso}
+  \item La oración en inglés lleva casi siempre sujeto, verbo y complemento, en ese orden: \emph{The shop opens at nine}.
+  \item El imperativo es el verbo solo, sin sujeto: \emph{Wait}, \emph{Close}, \emph{Show}.
+  \item Las horas: \emph{a.m.} es antes del mediodía y \emph{p.m.} después.
+\end{repaso}
+\introduccion Usted aterriza en una ciudad donde se habla inglés. Entre la puerta del avión y el taxi lee más de veinte
+letreros: unos le dicen por dónde ir, otros qué no puede hacer, otros a qué hora cierra algo. Ninguno tiene más de diez
+palabras y casi ninguno es una oración completa. Aun así, si entiende mal uno solo, puede perder un vuelo o pagar una multa.
+Esta sección enseña a sacarle a un aviso, en segundos, las dos cosas que importan:
+\begin{center}\itshape ¿Dónde estoy y qué me piden?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.1 de Inglés. En la app subrayas lo que pide un aviso, señalas dónde se ve y comparas frases que dicen lo
+mismo; aquí están la gramática de los avisos (órdenes, prohibiciones, permisos), su vocabulario y muchos avisos más.}
+
+\tema{Qué es un aviso} Un aviso es el texto más corto que se lee con un propósito práctico. Está escrito para un lugar
+concreto y para alguien que pasa por ahí con prisa; por eso dice lo mínimo.
+
+\begin{definicion}{Aviso}
+Un \textbf{aviso} es un texto corto, puesto en un lugar, que da una orden, una prohibición, un permiso, una advertencia o una
+información a quien pasa por allí. En inglés se usan varias palabras:
+\par\vspace{1.5mm}{\centering\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Palabra & Qué es & Ejemplo \\ \midrule
+\emph{sign} & letrero fijo, de pocas palabras & \emph{No diving} \\
+\emph{notice} & aviso escrito, más largo, a veces temporal & \emph{Office moved to room 12} \\
+\emph{label} & etiqueta de un producto & \emph{Shake well before use} \\
+\emph{warning} & advertencia de un peligro & \emph{Caution: hot surface} \\ \bottomrule
+\end{tabular}\par}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zambar!18] (0,0)--(18,0)--(9,15.5)--cycle; \draw[zambar,line width=1.1pt,line join=round] (0,0)--(18,0)--(9,15.5)--cycle;
+  \node[font=\zsf\bfseries\large,text=znoche] at (9,5.2) {!};
+  \node[icfenavisos aviso=zambar,anchor=north] at (9,-2.5) {CAUTION\\HOT SURFACE};
+  \node[icfenavisos lugar] at (9,-15) {junto a una estufa o una plancha};
+\end{tikzpicture}}{Una advertencia: el triángulo y la palabra \emph{caution} anuncian un peligro antes de leer el resto.}
+
+Cada aviso hace \emph{una} de cinco cosas. Saber cuál es la mitad del trabajo, porque las opciones falsas del examen suelen
+cambiar justamente eso: convierten una prohibición en un permiso o una información en una orden.
+
+\tema{El estilo telegráfico} Los avisos ahorran palabras como los telegramas de antes, que se cobraban por palabra. Lo que se
+quita es lo que el lector puede reponer solo.
+
+\begin{definicion}{Lenguaje telegráfico}
+En el \textbf{lenguaje telegráfico} de los avisos se omiten los artículos (\emph{the, a}), el verbo \emph{to be} y muchos
+pronombres. Para entender un aviso, reponga esas palabras y lea la oración completa:
+\par\vspace{1.5mm}{\centering\zsf\footnotesize
+\begin{tabular}{@{}ll@{}}\toprule
+Aviso & Oración completa \\ \midrule
+\emph{Lift out of order} & \emph{The lift is out of order.} \\
+\emph{Road closed} & \emph{The road is closed.} \\
+\emph{Staff only} & \emph{Only the staff can go in.} \\
+\emph{Seats reserved for elderly} & \emph{These seats are reserved for old people.} \\
+\emph{Tickets sold out} & \emph{All the tickets have been sold.} \\ \bottomrule
+\end{tabular}\par}
+\end{definicion}
+
+\Needspace{32mm}\begin{ejemplo}{Reponer lo que falta}
+En la pantalla de un aeropuerto dice: \emph{Gate closes 20 minutes before departure.} Escriba la oración completa y diga qué
+debe hacer un pasajero.
+
+\solucion Falta el artículo del sujeto: \emph{The gate closes 20 minutes before departure} (o \emph{before the flight
+leaves}). Es decir, «la puerta de embarque se
+cierra 20 minutos antes de la salida del vuelo». El aviso está en presente simple, así que \emph{informa}; pero de esa
+información sale lo que hay que hacer: llegar a la puerta antes de esos 20 minutos. Si el vuelo sale a las 3:40 p.m., la puerta
+se cierra a las 3:20 p.m. \fin
+\end{ejemplo}
+
+\tema{Las palabras de los avisos} Un grupo pequeño de palabras aparece en casi todos los avisos. Conviene aprenderlas por
+familias, porque cada familia responde a una pregunta distinta.
+
+\begin{center}\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{23mm}X@{}}\toprule
+Acciones & \emph{keep} (mantener), \emph{mind} (tener cuidado con), \emph{queue} (hacer fila), \emph{switch off} (apagar),
+  \emph{fasten} (abrocharse), \emph{hold} (sostener), \emph{press} (oprimir), \emph{insert} (introducir), \emph{remove} (quitar) \\[2pt]
+Estados & \emph{out of order} (dañado), \emph{sold out} (agotado), \emph{engaged} / \emph{occupied} (ocupado), \emph{vacant}
+  (libre), \emph{full} (lleno), \emph{wet paint} (pintura fresca) \\[2pt]
+Personas & \emph{staff} (personal), \emph{visitors}, \emph{passengers}, \emph{guests} (huéspedes), \emph{members} (socios),
+  \emph{customers} (clientes), \emph{residents} (residentes) \\[2pt]
+Límites & \emph{only} (solo), \emph{except} (excepto), \emph{unless} (a menos que), \emph{until} (hasta), \emph{at all times}
+  (siempre), \emph{beyond this point} (de aquí en adelante) \\[2pt]
+Tiempo & \emph{daily} (todos los días), \emph{weekdays} (de lunes a viernes), \emph{last entry} (última entrada),
+  \emph{opening hours} (horario), \emph{back in\,\dots} (vuelvo en\,\dots) \\ \bottomrule
+\end{tabularx}
+\end{center}
+
+\Needspace{32mm}\begin{ejemplo}{Cuatro avisos de un edificio}
+Diga qué significa cada aviso: (a) \emph{Mind the step}; (b) \emph{Wet paint}; (c) \emph{Toilet engaged}; (d) \emph{Hold the
+handrail}.
+
+\solucion (a) \emph{Mind} no es «mente» aquí: es «tenga cuidado con». El aviso dice «cuidado con el escalón». (b) «Pintura
+fresca»: no toque la pared o la banca. (c) \emph{Engaged} no tiene que ver con un compromiso: «el baño está ocupado»; su
+contrario es \emph{vacant}. (d) «Agárrese del pasamanos», típico de las escaleras eléctricas. En los cuatro casos la palabra
+clave tiene otro significado en otros contextos; en un aviso manda el lugar. \fin
+\end{ejemplo}
+
+\tema{¿Dónde está el aviso?} Muchas preguntas piden reconocer el lugar donde se vería un aviso. Las palabras como \emph{open},
+\emph{closed}, \emph{please} o \emph{today} sirven en cualquier parte y no ayudan. Lo que ayuda es la palabra que solo tiene
+sentido en un lugar.
+
+\begin{propiedad}{La palabra que delata el lugar}
+En casi todo aviso hay un sustantivo o un verbo que pertenece a un solo lugar: \emph{boarding} (aeropuerto),
+\emph{prescription} (farmacia), \emph{check-out} (hotel), \emph{feed the animals} (zoológico). Encuéntrelo primero y no se
+deje distraer por las palabras que sirven en todas partes.
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[icfenavisos aviso=zazul,text width=30mm] at (0,0) {Do not \textcolor{zcoral}{feed}\\the \textcolor{zcoral}{animals}};
+  \node[icfenavisos lugar] at (0,-6.5) {zoológico};
+  \node[icfenavisos aviso=zazul,text width=30mm] at (0,-16) {\textcolor{zcoral}{Prescriptions}\\collected here};
+  \node[icfenavisos lugar] at (0,-22.5) {farmacia};
+  \node[icfenavisos aviso=zazul,text width=30mm] at (0,-32) {\textcolor{zcoral}{Check-out} time:\\11 a.m.};
+  \node[icfenavisos lugar] at (0,-38.5) {hotel};
+  \node[icfenavisos aviso=zazul,text width=30mm] at (0,-48) {Keep your \textcolor{zcoral}{seat belt}\\fastened};
+  \node[icfenavisos lugar] at (0,-54.5) {avión o bus};
+\end{tikzpicture}}{En rojo, la palabra que delata el lugar. Las demás palabras podrían estar en cualquier aviso.}
+
+\Needspace{32mm}\begin{ejemplo}{Cuatro lugares}
+¿Dónde se verían estos avisos? (a) \emph{Do not feed the animals}; (b) \emph{Prescriptions collected here}; (c)
+\emph{Check-out time: 11 a.m.}; (d) \emph{Keep your seat belt fastened}.
+
+\solucion Vea la figura 1.1.2. (a) \emph{Feed the animals}, «alimentar a los animales», delata un zoológico o una granja de
+visitas. (b) \emph{Prescription} es «fórmula médica»: una farmacia. (c) \emph{Check-out} es la hora de entregar la habitación:
+un hotel. (d) \emph{Seat belt}, «cinturón de seguridad», junto con \emph{keep\,\dots fastened}, «manténgalo abrochado»: un avión
+o un bus. Observe que \emph{time}, \emph{here} o \emph{keep} no dicen nada del lugar. \fin
+\end{ejemplo}
+
+\tema{¿Ordena o informa?} La segunda pregunta ante un aviso es qué hace: si pide algo, lo prohíbe, lo permite o solo informa.
+Eso lo dicen el verbo y unas pocas palabras de función.
+
+\begin{definicion}{Cómo ordena, prohíbe, permite o informa un aviso}
+\par\vspace{.5mm}{\centering\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{19mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash\itshape}p{38mm}@{}}\toprule
+\upshape Función & \upshape Formas & \upshape Ejemplo \\ \midrule
+Orden & imperativo; \emph{must} + verbo; \emph{have to}; \emph{\dots\ required} & Visitors must sign in. ID required. \\[2pt]
+Prohibición & \emph{No} + -ing; \emph{No} + sustantivo; \emph{Do not}; \emph{must not}; \emph{cannot}; \emph{\dots\ not
+  allowed / not permitted / prohibited} & No diving. Food is not allowed. \\[2pt]
+Permiso & \emph{can}; \emph{may}; \emph{\dots\ welcome}; \emph{\dots\ allowed} & Children welcome. You may sit here. \\[2pt]
+Petición & \emph{Please} + verbo; \emph{Thank you for} + -ing & Please wait here. \\[2pt]
+Consejo & \emph{should}; \emph{It is a good idea to} & You should book early. \\[2pt]
+Información & presente simple, \emph{there is / are}, horas y fechas & The bank opens at 9. \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\Needspace{32mm}\begin{ejemplo}{Clasificar seis avisos}
+Diga qué hace cada aviso: (a) \emph{Helmets must be worn at all times}; (b) \emph{Thank you for not eating in the
+laboratory}; (c) \emph{Guide dogs welcome}; (d) \emph{The pharmacy is on the ground floor}; (e) \emph{Photographs are not
+permitted}; (f) \emph{You should arrive 15 minutes early}.
+
+\solucion (a) Orden: \emph{must} obliga a llevar casco siempre. (b) Prohibición, aunque suene amable: «gracias por no comer»
+quiere decir que no se puede comer. (c) Permiso: los perros guía son bienvenidos. (d) Información: presente simple con
+\emph{is}, nadie pide nada. (e) Prohibición: \emph{not permitted}. (f) Consejo: \emph{should} recomienda, no obliga. \fin
+\end{ejemplo}
+
+Hay una pareja de formas que casi todos confunden y que el examen aprovecha: \emph{must not} y \emph{do not have to}. Se
+parecen porque las dos tienen un «no», pero dicen cosas muy distintas.
+
+\Needspace{32mm}\begin{ejemplo}{Prohibido o innecesario}
+Compare: (a) \emph{Members must not bring guests on Saturdays.} (b) \emph{Members do not have to book a court on weekdays.}
+
+\solucion (a) \emph{Must not} prohíbe: los sábados un socio \emph{no puede} llevar invitados. (b) \emph{Do not have to} dice
+que algo \emph{no es necesario}: entre semana no hace falta reservar cancha, aunque se puede. En la oración (b) no hay ninguna
+prohibición. La regla corta: \emph{mustn't} = está prohibido; \emph{don't have to} = no es obligatorio. \fin
+\end{ejemplo}
+
+\tema{Decirlo con otras palabras} En el examen casi nunca se pregunta por una palabra del aviso: se pregunta qué frase dice
+\emph{lo mismo}. La respuesta correcta suele usar otras palabras, porque decir lo mismo con otras palabras es la prueba de que se
+entendió.
+
+\begin{definicion}{Paráfrasis}
+Una \textbf{paráfrasis} de un aviso es una frase con otras palabras que tiene el mismo significado: la misma acción, la misma
+persona, el mismo momento y las mismas condiciones.
+\par\vspace{1.5mm}{\centering\zsf\footnotesize
+\begin{tabular}{@{}ll@{}}\toprule
+Aviso & Paráfrasis \\ \midrule
+\emph{Out of order} & \emph{It doesn't work.} \\
+\emph{No vacancies} & \emph{All the rooms are taken.} \\
+\emph{Sold out} & \emph{There are none left.} \\
+\emph{Keep refrigerated} & \emph{Store it in the fridge.} \\
+\emph{Not suitable for children under 3} & \emph{Very young children should not use it.} \\ \bottomrule
+\end{tabular}\par}
+\end{definicion}
+
+\begin{procedimiento}{Cómo escoger la frase que dice lo mismo}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea el aviso y dígase la idea en español, en una sola frase.
+  \item Identifique la función (orden, prohibición, permiso, información) y las condiciones: quién, cuándo, excepto qué.
+  \item Descarte la opción que copia palabras del aviso pero cambia el sentido.
+  \item Descarte la que dice lo contrario (un permiso donde había una prohibición, o al revés).
+  \item Descarte la que agrega o exagera algo que el aviso no dice.
+  \item Compruebe que la que queda dice lo mismo, sin sobrar ni faltar nada.
+\end{enumerate}
+\end{procedimiento}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \fill[zgris!12] (-14,-4) rectangle (14,30); \draw[zgris,line width=.6pt] (-14,-4) rectangle (14,30);
+  \draw[zgris,line width=.5pt] (0,-4)--(0,30);
+  \node[icfenavisos aviso=zcoral,text width=22mm,rotate=-4,font=\zsf\tiny\bfseries] at (0,14) {LIFT OUT\\OF ORDER\\[1pt]{\mdseries Please use\\the stairs}};
+  \draw[zgris,line width=.5pt] (-3,24.5) rectangle (3,28); \node[font=\zsf\tiny,text=zgris] at (0,26.2) {3};
+\end{tikzpicture}}{Un aviso de dos partes: la primera informa (el ascensor no funciona) y la segunda pide algo (use las escaleras).}
+
+\Needspace{32mm}\begin{ejemplo}{Tres frases para un ascensor}
+En la puerta de un ascensor hay un papel: \emph{Lift out of order. Please use the stairs} (figura 1.1.3). ¿Qué frase dice lo
+mismo? \emph{A.} The lift is slow, so use the stairs if you are in a hurry. \emph{B.} You have to walk because the lift is not
+working. \emph{C.} Please order the lift from the stairs.
+
+\solucion La idea en español: «el ascensor está dañado; use las escaleras». \emph{C} copia la palabra \emph{order}, pero
+\emph{out of order} es una expresión fija que significa «dañado»; \emph{order the lift} no quiere decir nada útil aquí. \emph{A}
+agrega algo que el aviso no dice: que el ascensor funciona, pero lento, y que las escaleras son para quien tiene prisa.
+\emph{B} dice lo mismo con otras palabras: \emph{not working} es \emph{out of order}, y \emph{have to walk} es la petición de
+usar las escaleras. La respuesta es B. \fin
+\end{ejemplo}
+
+Los avisos más difíciles tienen una condición: algo vale \emph{solo} en un caso, \emph{excepto} en otro o \emph{hasta} un
+momento. Una palabra como \emph{unless} o \emph{except} cambia el sentido de todo el aviso.
+
+\Needspace{32mm}\begin{ejemplo}{Una puerta con condición}
+En una oficina se lee: \emph{Do not open this door unless the alarm sounds.} ¿Cuándo se puede abrir la puerta?
+
+\solucion \emph{Unless} significa «a menos que»: la puerta no se abre, \emph{excepto} si suena la alarma. Dicho de otro modo:
+\emph{Only open this door if the alarm rings.} Una opción que diga «abra la puerta para que suene la alarma» invierte la causa;
+una que diga «la puerta está cerrada con alarma» cambia la función, de prohibición con condición a información. \fin
+\end{ejemplo}
+
+\tema{El lugar que comparte una palabra} Cuando la pregunta es «¿dónde lo vería?», las opciones falsas suelen repetir una
+palabra del aviso. Es la trampa más eficaz, porque el ojo busca palabras conocidas y se alegra al encontrarlas.
+
+\Needspace{32mm}\begin{ejemplo}{Boletos que se sellan}
+\emph{Train tickets must be stamped before boarding.} ¿Dónde se vería este aviso? \emph{A.} In a shop that prints tickets.
+\emph{B.} At a railway station. \emph{C.} In a post office that sells stamps.
+
+\solucion La opción \emph{A} repite \emph{tickets} y la \emph{C} se apoya en \emph{stamped} (\emph{stamp} es también
+«estampilla»). Las dos son trampas: comparten una palabra, pero no el sentido. El aviso habla de sellar el boleto del tren antes
+de subir (\emph{boarding}), y eso pasa en una estación. La respuesta es B. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una misma palabra cambia de sentido según el aviso: \emph{fine} es «bien» en una conversación y «multa» en \emph{Fine
+    for littering: \$200}; \emph{change} es «cambio» y también «las vueltas» en \emph{Exact change only}.
+  \item El inglés británico y el estadounidense usan palabras distintas en los avisos: \emph{lift / elevator}, \emph{toilets /
+    restroom}, \emph{queue / line}, \emph{car park / parking lot}, \emph{petrol / gas}. Las dos son correctas.
+  \item \emph{Thank you for not\,\dots} y \emph{Kindly do not\,\dots} son prohibiciones dichas con cortesía. La forma amable no
+    las convierte en un consejo.
+  \item Un aviso puede tener dos partes con funciones distintas, como el del ascensor: informa y luego pide. La pregunta puede
+    ir sobre cualquiera de las dos.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+En la salida de un supermercado hay este aviso:
+\par\vspace{1.5mm}{\centering\icfenavisosAviso[zcoral]{SHOPPERS: Trolleys must not be taken\\beyond the car park.}\par}
+\vspace{1.5mm}¿Qué dice el aviso?
+\par\vspace{2mm}
+\opc{A}{You can take a trolley home if you bring it back.}
+\opc{B}{Leave your trolley before you go out of the car park.}
+\opc{C}{Trolleys are only for customers who come by car.}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{B es la correcta.} \emph{Must not be taken beyond} prohíbe sacar el carrito más allá del
+  parqueadero: hay que dejarlo antes de salir de él.}
+\trampa{zcoral}{\textbf{A} dice lo contrario: convierte una prohibición en un permiso con condición.}
+\trampa{zcoral}{\textbf{C} se apoya en las palabras \emph{car park} y agrega una regla que el aviso no tiene.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 diga dónde es más probable ver cada aviso. Escoja entre: \emph{airport, bank, gym, hotel,
+petrol station, post office, theatre, zoo}. Sobran dos lugares.}
+\begin{probs}
+  \item \emph{Please have your boarding pass ready.} \res{\emph{Airport}: \emph{boarding pass} es el pase de abordar.}
+  \item \emph{Weights must be returned to the rack after use.} \res{\emph{Gym}: las pesas (\emph{weights}).}
+  \item \emph{Do not tap on the glass. The snakes are resting.} \res{\emph{Zoo}: las serpientes detrás de un vidrio.}
+  \item \emph{Fill up here. Pay at the kiosk.} \res{\emph{Petrol station}: \emph{fill up} es tanquear.}
+  \item \emph{Breakfast is served in the dining room from 6:30 to 10:00.} \res{\emph{Hotel}.}
+  \item \emph{Parcels over 2 kg: counter 3.} \res{\emph{Post office}: los paquetes (\emph{parcels}).}
+\end{probs}
+\grupo{En los problemas 7 a 12 diga si el aviso ordena, prohíbe, permite o informa, y tradúzcalo.}
+\begin{probs}
+  \item \emph{Thank you for not feeding the pigeons.} \res{Prohíbe: no les dé comida a las palomas.}
+  \item \emph{Pets welcome in the garden.} \res{Permite: las mascotas pueden estar en el jardín.}
+  \item \emph{The ticket office opens at 8:30.} \res{Informa: la taquilla abre a las 8:30.}
+  \item \emph{Visitors must wear a badge at all times.} \res{Ordena: los visitantes deben llevar la escarapela todo el tiempo.}
+  \item \emph{Mobile phones may not be used in this area.} \res{Prohíbe: en esta zona no se pueden usar celulares.}
+  \item \emph{You don't have to print your ticket.} \res{Informa (no obliga): no es necesario imprimir el boleto.}
+\end{probs}
+\grupo{En los problemas 13 a 16 escoja la frase que dice lo mismo que el aviso.}
+\begin{probs}
+  \item \emph{NO VACANCIES}
+    \icfenavisosTres{The hotel has no free rooms.}{There are no holidays this month.}{The hotel is empty.}
+    \res{A. \emph{Vacancy} es una habitación libre; B confunde con \emph{vacation}.}
+  \item \emph{SALE ENDS SATURDAY}
+    \icfenavisosTres{The sale starts on Saturday.}{After Saturday, prices will not be lower.}{The shop is closed on Saturday.}
+    \res{B. El sábado es el último día de rebajas.}
+  \item \emph{Keep out of reach of children.}
+    \icfenavisosTres{Children must not be able to get it.}{Children can reach it easily.}{Children must stay out of the room.}
+    \res{A. Guárdelo donde los niños no lo alcancen.}
+  \item \emph{LOCKERS: Insert a coin. It will be returned.}
+    \icfenavisosTres{In the end the locker costs nothing: you get your coin back.}{You pay a coin every hour.}{Return the locker key with a coin.}
+    \res{A. C copia \emph{returned} con otro sentido.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Escriba en inglés un aviso de no más de seis palabras para la puerta de un salón donde se está haciendo un examen.
+    \res{Por ejemplo: \emph{Exam in progress. Quiet, please.}}
+  \item Un amigo lee \emph{Fine for littering: \$200} y dice: «Qué bien, aquí se puede botar basura». Explíquele su error.
+    \res{\emph{Fine} aquí es «multa»: botar basura cuesta \$200.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item \emph{STAFF ONLY BEYOND THIS POINT.} What does this sign say?
+    \icfenavisosTres{Only people who work here can go past this sign.}{Workers will help you after this point.}{Stop here and show your ticket to a worker.}
+    \res{A. \emph{Staff only} = solo el personal; \emph{beyond this point} = de aquí en adelante.}
+  \item \emph{Gallery closed while new paintings are hung. Reopens Tuesday.} What does this notice say?
+    \icfenavisosTres{The gallery is open, but without paintings until Tuesday.}{You cannot visit the gallery before Tuesday.}{The new paintings are for sale on Tuesday.}
+    \res{B. Está cerrada mientras cuelgan los cuadros y abre de nuevo el martes.}
+  \item \emph{Please do not leave your towels on the sunbeds.} Where can you see this notice?
+    \icfenavisosTres{At a beach hotel.}{In a shop that sells beds.}{In a shop that sells towels.}
+    \res{A. B y C repiten palabras del aviso (\emph{beds}, \emph{towels}).}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item Explique la diferencia entre \emph{You mustn't pay here} y \emph{You don't have to pay here}. ¿En cuál de los dos
+    lugares le cobrarían si quisiera pagar? \res{La primera prohíbe pagar allí (hay que pagar en otro lado); la segunda dice que
+    no es necesario pagar. En el segundo lugar se puede pagar si uno quiere; en el primero no.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Words and meanings}
+\begin{entrada}
+\begin{repaso}
+  \item El estilo telegráfico de los avisos (sección 1.1).
+  \item Sustantivo, verbo y adjetivo: \emph{a driver} (persona), \emph{to drive} (acción), \emph{fast} (cualidad).
+  \item Los pronombres en español: él, ella, eso, ellos, lo, la, les.
+\end{repaso}
+\introduccion En el juego de adivinar palabras, un amigo describe sin decir el nombre: «tiene cuatro patas, uno se sienta en
+ella y no es un sofá». Usted contesta «una silla» antes de que termine, porque cada pista descarta algo. En inglés pasa lo
+mismo: una definición describe sin nombrar, un verbo dice cuándo pasó algo y un \emph{it} señala una cosa que ya se dijo. Esta
+sección enseña a seguir esas pistas.
+\begin{center}\itshape ¿Qué palabra cumple todas las pistas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 1.2 de Inglés. En la app unes descripciones con su palabra, ubicas hechos en el tiempo y señalas a qué
+apunta cada pronombre; aquí están las fórmulas de las definiciones, los tiempos verbales, los pronombres, los falsos amigos y
+mucha más práctica.}
+
+\tema{Definir sin nombrar} Las definiciones en inglés usan unas pocas fórmulas fijas. Reconocerlas es reconocer, desde la
+primera palabra, qué tipo de cosa se está buscando.
+
+\begin{definicion}{Las fórmulas de una definición}
+\par\vspace{.5mm}{\centering\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\itshape}p{36mm}>{\raggedright\arraybackslash}X@{}}\toprule
+\upshape Fórmula & Ejemplo \\ \midrule
+a person who + verbo & \emph{a plumber}: a person who repairs pipes \\
+a place where + oración & \emph{a stadium}: a place where people watch matches \\
+a thing (that) you use to + verbo & \emph{scissors}: a thing you use to cut paper \\
+an animal that + verbo & \emph{a bat}: an animal that flies at night \\
+something you + verbo & \emph{soup}: something you eat with a spoon \\
+a kind of / a type of & \emph{a sofa}: a kind of long, soft seat \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\Needspace{32mm}\begin{ejemplo}{Cuatro descripciones}
+Escriba la palabra de cada descripción: (a) \emph{A person who brings letters to your house.} (b) \emph{A place where you can
+see old and important objects.} (c) \emph{A thing you use to open a locked door.} (d) \emph{An animal that gives us wool.}
+
+\solucion (a) \emph{A person who} pide una persona: \emph{a postman} (o \emph{mail carrier}). (b) \emph{A place where} pide un
+lugar: \emph{a museum}. (c) \emph{A thing you use to} pide un objeto: \emph{a key}. (d) \emph{An animal that}: \emph{a sheep},
+la oveja, porque la lana es \emph{wool}. En los cuatro casos las tres primeras palabras ya reducen la búsqueda a la mitad. \fin
+\end{ejemplo}
+
+\tema{Persona, lugar o cosa} Además de la fórmula, la terminación de una palabra también dice qué clase de cosa es. Esto sirve
+en el sentido contrario: cuando se conoce la palabra pero no la definición.
+
+\begin{propiedad}{Las terminaciones que dicen la clase}
+\par\vspace{.5mm}{\centering\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{16mm}>{\raggedright\arraybackslash}X@{}}\toprule
+Persona & \emph{-er} (\emph{driver}), \emph{-or} (\emph{actor}), \emph{-ist} (\emph{scientist}), \emph{-ian}
+  (\emph{musician}), \emph{-ee} (\emph{employee}) \\
+Lugar & \emph{-room} (\emph{classroom}), \emph{-shop} (\emph{workshop}), \emph{-office}, \emph{-station}, \emph{-ery}
+  (\emph{gallery}) \\
+Cosa & \emph{-er} de aparato (\emph{charger}, \emph{opener}), \emph{-or} (\emph{calculator}), \emph{-ment}
+  (\emph{equipment}) \\
+Idea & \emph{-ness} (\emph{kindness}), \emph{-tion} (\emph{education}), \emph{-ship} (\emph{friendship}) \\ \bottomrule
+\end{tabularx}\par}
+\end{propiedad}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!10,rounded corners=1.5pt,font=\zsf\tiny\bfseries,text=znoche,inner sep=1.4mm] (p) at (0,22) {a person who\dots};
+  \node[draw=zverde,fill=zverde!10,rounded corners=1.5pt,font=\zsf\tiny\bfseries,text=znoche,inner sep=1.4mm] (l) at (0,11) {a place where\dots};
+  \node[draw=zambar,fill=zambar!12,rounded corners=1.5pt,font=\zsf\tiny\bfseries,text=znoche,inner sep=1.4mm] (c) at (0,0) {a thing you use\dots};
+  \foreach \n/\w/\c in {p/pianist/zazul,l/workshop/zverde,c/charger/zambar}{%
+    \draw[\c,-{Stealth[length=1.3mm]},line width=.5pt] (\n.east)--++(5,0) node[anchor=west,font=\zsf\tiny,text=\c] {\w};}
+\end{tikzpicture}}{La fórmula de la definición y la terminación de la palabra apuntan a la misma clase.}
+
+\Needspace{32mm}\begin{ejemplo}{La clase antes que el significado}
+Sin saber qué significan, diga si son persona, lugar o cosa: (a) \emph{cyclist}; (b) \emph{greenhouse}; (c)
+\emph{sharpener}; (d) \emph{trainee}.
+
+\solucion (a) \emph{-ist}: una persona, el ciclista. (b) \emph{-house}, «casa», indica un lugar: el invernadero, una «casa
+verde» para plantas. (c) \emph{-er} pegado a \emph{sharpen}, «afilar»: un aparato, el sacapuntas. (d) \emph{-ee}: una persona
+que recibe la acción de \emph{train}, «entrenar»; es el aprendiz o practicante. La terminación \emph{-er} puede ser persona
+(\emph{teacher}) o cosa (\emph{sharpener}): ahí decide el resto de la frase. \fin
+\end{ejemplo}
+
+\tema{Las pistas del verbo} En inglés el verbo dice cuándo pasa algo, y a veces dice más: si una acción ya terminó o si sigue
+hasta hoy. Muchas preguntas de vocabulario dependen de esa diferencia.
+
+\begin{definicion}{Los tiempos que dicen cuándo}
+\par\vspace{.5mm}{\centering\zsf\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{21mm}>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash\itshape}X@{}}\toprule
+\upshape Tiempo & \upshape Qué dice & \upshape Ejemplo \\ \midrule
+Presente simple & costumbre, horario, verdad general & She works on Saturdays. \\
+Presente continuo & pasa ahora & She is working now. \\
+Pasado simple & terminó en el pasado (\emph{-ed} o irregular; \emph{ago, last, in 2019}) & She worked there in 2019. \\
+Presente perfecto & empezó antes y sigue hasta hoy (\emph{has / have} + participio; \emph{for, since}) & She has worked
+  there since 2019. \\
+Futuro & todavía no pasa (\emph{will}, \emph{be going to}) & She will work there next year. \\ \bottomrule
+\end{tabularx}\par}
+\end{definicion}
+
+\Needspace{32mm}\begin{ejemplo}{¿Todavía toca?}
+(a) \emph{Sebastián has played the drums since he was twelve.} (b) \emph{Sebastián played the drums when he was twelve.} ¿En
+cuál de las dos oraciones Sebastián todavía toca la batería?
+
+\solucion En (a) el presente perfecto con \emph{since}, «desde», dice que empezó a los doce años y sigue tocando. En (b) el
+pasado simple \emph{played} habla de una época que terminó; la oración no dice si toca hoy, y lo más natural es entender que
+no. La respuesta es (a). Para el examen, \emph{has / have} + participio con \emph{for} o \emph{since} es la señal de «empezó y
+sigue». \fin
+\end{ejemplo}
+
+Muchos verbos frecuentes no hacen el pasado con \emph{-ed}. Los que más aparecen en textos cortos conviene saberlos de memoria:
+\begin{center}\zsf\footnotesize
+\begin{tabular}{@{}llll|llll@{}}\toprule
+go & went & gone & ir & buy & bought & bought & comprar \\
+take & took & taken & tomar & write & wrote & written & escribir \\
+make & made & made & hacer & leave & left & left & dejar, salir \\
+find & found & found & encontrar & think & thought & thought & pensar \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\Needspace{32mm}\begin{ejemplo}{Ordenar en el tiempo}
+Ordene del más antiguo al más reciente: (a) \emph{The new bridge will open in March.} (b) \emph{They built the old bridge in
+1950.} (c) \emph{Workers are painting the bridge today.}
+
+\solucion (b) está en pasado simple (\emph{built}, pasado irregular de \emph{build}) y tiene una fecha: es lo más antiguo. (c)
+está en presente continuo con \emph{today}: pasa ahora. (a) tiene \emph{will}: todavía no pasa. El orden es (b), (c), (a). \fin
+\end{ejemplo}
+
+\tema{Palabras que apuntan} Un texto no repite los nombres a cada rato: los cambia por palabras cortas que apuntan a lo ya
+dicho. Saber a qué apunta cada una es entender quién hace qué.
+
+\begin{definicion}{Pronombres y referentes}
+Un \textbf{referente} es la persona, cosa o idea a la que apunta un pronombre. Los pronombres cambian según su función:
+\par\vspace{1.5mm}{\centering\zsf\footnotesize
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Sujeto & I & you & he & she & it & we & they \\
+Objeto & me & you & him & her & it & us & them \\
+Posesivo + sust. & my & your & his & her & its & our & their \\
+Posesivo solo & mine & yours & his & hers & --- & ours & theirs \\ \bottomrule
+\end{tabular}\par}
+\par\vspace{1.5mm}\emph{He / him} apuntan a un hombre; \emph{she / her} a una mujer; \emph{it} a una cosa, un animal o una
+idea; \emph{they / them} a varios. \emph{This} y \emph{these} señalan lo cercano o lo que se acaba de decir; \emph{one} y
+\emph{ones} reemplazan un sustantivo ya nombrado.
+\end{definicion}
+
+\Needspace{58mm}Para practicar, lea el texto siguiente. Los números de la izquierda cuentan los renglones de cinco en cinco.
+
+\begin{lectura}{The bicycle doctor}{Texto original · crónica}
+Every morning, Mr.\ Ibáñez opens a small workshop under a bridge in Bucaramanga. He repairs bicycles, and
+he has done \linelabel{av-bici-it}it for twenty-two years. His customers are students, builders and delivery riders. Many of
+\linelabel{av-bici-them}them cannot pay much, so he often accepts what they have. ``A bicycle is not a toy here,'' he says.
+\linelabel{av-bici-job}``For these people, it is their job.''
+
+\linelabel{av-bici-web}Last year, his grandson Tomás built a website for the workshop. Now customers send photos of the broken
+part before they come. \linelabel{av-bici-this}This saves time for everyone. Tomás wants to teach other teenagers to repair
+their own bikes. He thinks they will learn faster if they practise with old \linelabel{av-bici-ones}ones.
+\end{lectura}
+
+\Needspace{32mm}\begin{ejemplo}{¿A qué apunta?}
+En el texto «The bicycle doctor», diga a qué apunta cada palabra: (a) \emph{it} en «has done it» (\renglon{av-bici-it}); (b)
+\emph{them} en «Many of them» (\renglon{av-bici-them}); (c) \emph{This} (\renglon{av-bici-this}); (d) \emph{ones}
+(\renglon{av-bici-ones}).
+
+\solucion (a) \emph{It} no apunta a una cosa sino a una acción: «reparar bicicletas»; ha hecho \emph{eso} durante veintidós
+años. (b) \emph{Them} son varios: los clientes (\emph{his customers}), que es el plural nombrado justo antes. (c) \emph{This}
+apunta a la idea de la oración anterior: que los clientes manden fotos de la pieza dañada antes de ir. (d) \emph{Ones}
+reemplaza un sustantivo plural: \emph{old ones} son \emph{old bikes}, bicicletas viejas. Regla práctica: el referente casi
+siempre está antes y concuerda en número (uno o varios) y en tipo (persona o cosa). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[anchor=west,font=\zsf\tiny,text=ztinta] (a) at (0,12) {Many of \textcolor{zcoral}{\bfseries them}\dots};
+  \node[anchor=west,font=\zsf\tiny,text=ztinta] (b) at (0,0) {His \textcolor{zazul}{\bfseries customers} are\dots};
+  \draw[zcoral,-{Stealth[length=1.4mm]},line width=.6pt] (11,10.5) to[out=-120,in=60] (8.5,1.6);
+  \node[font=\zsf\tiny,text=zgris,anchor=west] at (16,6) {plural, personas};
+\end{tikzpicture}}{El pronombre apunta hacia atrás, a un nombre que concuerda con él.}
+
+\tema{Opciones del mismo tema} La trampa más fina de estas preguntas es poner como opciones palabras del mismo tema: cuatro
+aparatos de cocina, cuatro oficios de un restaurante. Entonces no basta con reconocer el tema; hay que revisar cada pista.
+
+\begin{procedimiento}{Cómo hallar la palabra de una descripción}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mire la fórmula: ¿busca una persona, un lugar, una cosa o un animal?
+  \item Haga la lista de pistas: para qué sirve, dónde está, quién lo usa, qué tiene.
+  \item Pase cada opción por \emph{todas} las pistas; la que falla en una sola se descarta.
+  \item Desconfíe de las palabras que se parecen al español (los falsos amigos).
+  \item Relea la descripción con la palabra escogida: debe sonar bien completa.
+\end{enumerate}
+\end{procedimiento}
+
+\Needspace{32mm}\begin{ejemplo}{Cuatro aparatos de cocina}
+\emph{You use it in the kitchen to heat food very quickly. It has a door and a small window.} ¿Cuál es la palabra?
+\emph{oven, microwave, fridge, kettle}.
+
+\solucion Las cuatro están en la cocina, así que la primera pista no decide. \emph{Heat food}, «calentar comida», descarta
+\emph{fridge}, que enfría. \emph{Has a door} descarta \emph{kettle}, la jarra eléctrica, que no tiene puerta. Quedan
+\emph{oven} y \emph{microwave}; \emph{very quickly}, «muy rápido», inclina la balanza al microondas. La respuesta es
+\emph{microwave}: es la única que cumple las tres pistas (figura 1.2.3). \fin
+\end{ejemplo}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \w [count=\i] in {oven,microwave,fridge,kettle}{\node[anchor=east,font=\zsf\tiny,text=ztinta] at (0,-\i*5) {\w};}
+  \foreach \t [count=\j] in {heat,door,quick}{\node[font=\zsf\tiny\bfseries,text=zazul] at (\j*7,0) {\t};}
+  \foreach \i/\j/\s in {1/1/1,1/2/1,1/3/0,2/1/1,2/2/1,2/3/1,3/1/0,3/2/1,3/3/0,4/1/1,4/2/0,4/3/1}{%
+    \ifnum\s=1 \node[font=\small,text=zverde] at (\j*7,-\i*5) {\ding{51}};\else\node[font=\small,text=zcoral] at (\j*7,-\i*5) {\ding{55}};\fi}
+  \draw[zverde,line width=.6pt,rounded corners=1pt] (-14,-12.3) rectangle (24,-7.7);
+\end{tikzpicture}}{Cada opción contra cada pista: solo una tiene las tres marcas.}
+
+\Needspace{32mm}\begin{ejemplo}{Cuatro oficios de un restaurante}
+\emph{This person works in the kitchen of a restaurant and decides how each dish is prepared.} ¿Cuál es la palabra?
+\emph{waiter, chef, cashier, farmer}.
+
+\solucion La fórmula pide una persona, y las cuatro lo son. \emph{In the kitchen} descarta al mesero (\emph{waiter}), que
+trabaja en el comedor, y al cajero (\emph{cashier}); \emph{farmer}, el campesino, no trabaja en un restaurante. \emph{Decides how
+each dish is prepared} completa la descripción del \emph{chef}. \fin
+\end{ejemplo}
+
+\tema{Falsos amigos} Muchas palabras inglesas se parecen al español porque vienen del latín, y casi siempre ayudan:
+\emph{important}, \emph{family}, \emph{music}. Unas pocas, en cambio, se parecen y significan otra cosa. Son la trampa favorita
+de las preguntas de vocabulario.
+
+\begin{definicion}{Falso amigo}
+Un \textbf{falso amigo} es una palabra de otro idioma que se parece a una del nuestro pero tiene otro significado.
+\par\vspace{1.5mm}{\centering\zsf\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Inglés & Parece & Significa \\ \midrule
+\emph{actually} & actualmente & en realidad \\
+\emph{library} & librería & biblioteca (librería es \emph{bookshop}) \\
+\emph{carpet} & carpeta & alfombra \\
+\emph{embarrassed} & embarazada & avergonzado \\
+\emph{sensible} & sensible & sensato (sensible es \emph{sensitive}) \\
+\emph{attend} & atender & asistir a \\
+\emph{realize} & realizar & darse cuenta \\
+\emph{parents} & parientes & padres (papá y mamá) \\
+\emph{lecture} & lectura & conferencia, clase magistral \\
+\emph{success} & suceso & éxito (\emph{exit} es salida) \\ \bottomrule
+\end{tabular}\par}
+\end{definicion}
+
+\Needspace{32mm}\begin{ejemplo}{Una oración con tres trampas}
+Traduzca: \emph{My parents attended a lecture about the ocean, and actually they enjoyed it.}
+
+\solucion \emph{Parents} son los padres, no los parientes; \emph{attended} es «asistieron a», no «atendieron»; \emph{lecture}
+es una conferencia, no una lectura; \emph{actually} es «en realidad». Queda: «Mis papás asistieron a una conferencia sobre el
+océano y, en realidad, la disfrutaron». El \emph{it} final apunta a la conferencia. Quien traduce palabra por palabra por el
+parecido entiende una oración distinta. \fin
+\end{ejemplo}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item No todo \emph{it} apunta a algo. En \emph{It is raining} o \emph{It is late}, el \emph{it} está ahí porque la oración
+    en inglés necesita sujeto; no reemplaza ningún nombre.
+  \item Los prefijos cambian el sentido sin cambiar el tema: \emph{un-} y \emph{dis-} niegan (\emph{unhappy},
+    \emph{dislike}); \emph{re-} repite (\emph{rebuild}). Los sufijos \emph{-ful} y \emph{-less} son «con» y «sin»:
+    \emph{careful}, cuidadoso; \emph{careless}, descuidado.
+  \item Una definición puede ser verdadera para dos palabras. Por eso el examen da varias pistas: la buena es la que cumple
+    \emph{todas}, no la primera que cumple una.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\emph{You put this on your bed to keep warm on cold nights.} Which word is described?
+\par\vspace{2mm}
+\opc{A}{blanket}\quad\opc{B}{pillow}\quad\opc{C}{carpet}\quad\opc{D}{jacket}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La cobija (\emph{blanket}) va sobre la cama y abriga: cumple las dos pistas.}
+\trampa{zcoral}{\textbf{B}: la almohada está en la cama, pero sirve para la cabeza, no para abrigarse.}
+\trampa{zcoral}{\textbf{C} es un falso amigo: \emph{carpet} es alfombra y va en el piso.}
+\trampa{zcoral}{\textbf{D}: la chaqueta abriga, pero no se pone en la cama. Cumple una pista y falla la otra.}
+\end{asiexamen}
+
+\Needspace{60mm}\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 6 escriba la palabra de cada descripción. Escoja entre: \emph{ladder, vet, umbrella, kettle,
+passport, gym, stadium, nurse}. Sobran dos.}
+\begin{probs}
+  \item \emph{You climb it to reach high places.} \res{\emph{Ladder} (escalera de mano).}
+  \item \emph{This person takes care of sick animals.} \res{\emph{Vet} (veterinario).}
+  \item \emph{You need it to travel to another country.} \res{\emph{Passport}.}
+  \item \emph{A place where people lift weights and run on machines.} \res{\emph{Gym}.}
+  \item \emph{You open it when it starts to rain.} \res{\emph{Umbrella} (paraguas).}
+  \item \emph{You use it to boil water for tea.} \res{\emph{Kettle} (jarra eléctrica o tetera).}
+\end{probs}
+\grupo{En los problemas 7 a 10 diga qué dice el verbo sobre el tiempo.}
+\begin{probs}
+  \item \emph{Mariana has worked at the bank since 2021.} \res{Empezó en 2021 y todavía trabaja allí.}
+  \item \emph{Mariana worked at the bank in 2021.} \res{Trabajó allí en 2021; no dice que siga.}
+  \item \emph{The museum will open a new room next month.} \res{Todavía no pasa: es futuro.}
+  \item ¿Cuál oración dice que él todavía vive en Leticia?
+    \icfenavisosTres{He lived in Leticia for six years.}{He has lived in Leticia for six years.}{He is going to live in Leticia for six years.}
+    \res{B: presente perfecto con \emph{for}.}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{A garden at school}{Texto original · artículo}
+In a small village in Boyacá, the students of a rural school start their day in the garden. Before the first class, they
+water the lettuce, the beans and the carrots that they planted in February. \linelabel{av-huerta-idea}Their teacher, Ms.\
+Rojas, had the idea three years ago, when the school kitchen did not have enough vegetables for lunch.
+
+At first, many parents did not like it. \linelabel{av-huerta-they}They thought the children should study, not work.
+But Ms.\ Rojas showed them that the garden is also a classroom: the children measure the plants in
+mathematics and write about \linelabel{av-huerta-them}them in English.
+
+\linelabel{av-huerta-kilos}Now the garden gives the kitchen about forty kilos of vegetables every month. The older students
+\linelabel{av-huerta-left}give what is left to families who need it. \linelabel{av-huerta-next}Next year, the school is going
+to build a small greenhouse. \linelabel{av-huerta-it}It will protect the plants from the cold nights of the mountains.
+\end{lectura}
+
+\begin{problemas}
+\grupo{En los problemas 11 a 17 use el texto «A garden at school».}
+\begin{probs}
+  \item ¿A quiénes apunta \emph{They} en el \renglon{av-huerta-they}? \res{A los padres (\emph{many parents}).}
+  \item ¿A qué apunta \emph{them} en «write about them» (\renglon{av-huerta-them})? \res{A las plantas.}
+  \item ¿A qué apunta \emph{It} en el \renglon{av-huerta-it}? \res{Al invernadero (\emph{greenhouse}).}
+  \item ¿Cuándo tuvo la profesora la idea, y qué problema quería resolver? \res{Hace tres años, porque la cocina no tenía
+    suficientes verduras para el almuerzo (\renglon{av-huerta-idea}).}
+  \item En el texto, \emph{what is left} (\renglon{av-huerta-left}) significa
+    \abcd{lo que la cocina no usa}{lo que daña el frío}{lo que está a la izquierda}{lo que compran las familias}
+    \res{A. \emph{Left} es lo que sobra; C confunde con «izquierda».}
+  \item ¿Qué palabra del \renglon{av-huerta-kilos} dice que la cantidad no es exacta? \res{\emph{About}, «más o menos».}
+  \item ¿Qué cosa del texto todavía no ha pasado? ¿Qué forma verbal lo dice? \res{La construcción del invernadero: \emph{is
+    going to build} (\renglon{av-huerta-next}).}
+\end{probs}
+\icfenavisosSub{Problemas de aplicación}
+\begin{probs}[beginpenalty=10000]
+  \item Escriba en inglés una definición de \emph{toothbrush} sin usar esa palabra. \res{Por ejemplo: \emph{a thing you use
+    to clean your teeth}.}
+  \item Su compañero traduce \emph{She was embarrassed} como «Ella estaba embarazada». Corríjalo y explique el error.
+    \res{«Ella estaba avergonzada»: \emph{embarrassed} es un falso amigo; embarazada se dice \emph{pregnant}.}
+\end{probs}
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item \emph{This person writes the news for a newspaper or a website.} The word is
+    \abcd{journalist}{librarian}{postman}{reader}
+    \res{A. \emph{Librarian} trabaja en una biblioteca; \emph{reader} lee, no escribe.}
+  \item In \emph{Laura lent me her bike, but I gave it back the next day}, the word \emph{it} refers to
+    \abcd{the bike}{the day}{Laura}{the next day}
+    \res{A. Lo que se presta y se devuelve es la bicicleta; \emph{it} es una cosa, no una persona.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué \emph{actually} es un falso amigo peligroso en una pregunta sobre el tiempo de un texto? \res{Porque parece
+    decir «ahora» (actualmente) y en realidad significa «en realidad»: quien lo lee como «actualmente» ubica en el presente
+    algo que el texto no dice.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item Escriba la oración completa del aviso \emph{Bridge closed to heavy vehicles} y tradúzcala. \resp{\emph{The bridge is
+    closed to heavy vehicles}: los vehículos pesados no pueden pasar por el puente.}
+  \item ¿Dónde se vería el aviso \emph{Please do not touch the exhibits}? \resp{En un museo: \emph{exhibits} son los objetos
+    exhibidos.}
+  \item ¿Qué hace el aviso \emph{Helmets must be worn on this site}? \resp{Ordena: en esta obra hay que usar casco.}
+  \item ¿Qué hace el aviso \emph{Thank you for not using your phone during the show}? \resp{Prohíbe usar el celular durante la
+    función, con cortesía.}
+  \item ¿Qué dice \emph{Members don't have to pay for parking}? \resp{Que a los socios no les cobran el parqueadero; no es una
+    prohibición.}
+  \item Diga con otras palabras, en inglés, el aviso \emph{Sold out}. \resp{\emph{There are no tickets left} (o \emph{All the
+    tickets have been sold}).}
+  \item Traduzca: \emph{Do not use the lift in case of fire.} \resp{En caso de incendio, no use el ascensor.}
+  \item \emph{A place where planes land and take off.} ¿Cuál es la palabra? \resp{\emph{Airport}.}
+  \item \emph{A person who cuts hair.} ¿Cuál es la palabra? \resp{\emph{Hairdresser} (o \emph{barber}).}
+  \item ¿Qué dice \emph{They have known each other since primary school} sobre el tiempo? \resp{Se conocen desde la primaria y
+    se siguen conociendo hoy.}
+  \item En \emph{Pedro bought two lamps, but neither of them works}, ¿a qué apunta \emph{them}? \resp{A las dos lámparas.}
+  \item Traduzca: \emph{She realized she was embarrassed.} \resp{Se dio cuenta de que estaba avergonzada.}
+  \item ¿Cuál palabra no pertenece al grupo, y por qué? \emph{fridge, oven, microwave, ladder}. \resp{\emph{Ladder}: no es
+    un aparato de cocina.}
+  \item \emph{Children under 12 must be accompanied by an adult.} ¿Qué dice el aviso?
+    \icfenavisosTres{Children under 12 cannot come in alone.}{Adults must bring 12 children.}{Children under 12 cannot come in.}
+    \resp{A. C exagera: pueden entrar, pero con un adulto.}
+  \item \emph{Car park closes at midnight. Cars left after this time will be locked in.} ¿Qué pasa con un carro que sigue allí a
+    la una de la mañana? \resp{Se queda encerrado en el parqueadero hasta que vuelva a abrir.}
+  \item ¿Qué dice la terminación de \emph{pianist}? ¿Y la de \emph{kindness}? \resp{\emph{-ist}: una persona (el pianista);
+    \emph{-ness}: una idea o cualidad (la amabilidad).}
+\end{probs}
+\end{problemas}

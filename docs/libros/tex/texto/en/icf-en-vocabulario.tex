@@ -1,0 +1,842 @@
+% Capítulo «Palabras en contexto» (mundo icf-en-vocabulario de la app). Libro 5, Inglés, capítulo 6.
+% Formato libro de texto (spec 2026-11-29-libros-preicfes-formato-texto). Explicaciones en español; ejemplos, textos y
+% ejercicios en inglés. Todo original; no repite los ejemplos ni los textos de la app.
+% Comandos locales (se leen dos veces: solo \providecommand):
+%   \icfenvocabularioIngles         partición de palabras en inglés dentro del grupo (lecturas y listas de oraciones)
+%   \icfenvocabularioHueco          raya de un hueco para completar
+%   \icfenvocabularioTres{A}{B}{C}  tres opciones A–C cortas en un renglón, dentro de un problema
+%   \icfenvocabularioAviso{texto}   letrero o aviso dibujado con un marco
+\providecommand{\icfenvocabularioIngles}{\expandafter\ifx\csname l@english\endcsname\relax\else\language\csname l@english\endcsname\fi}
+\providecommand{\icfenvocabularioHueco}{\rule[-.4ex]{12mm}{.4pt}}
+\providecommand{\icfenvocabularioTres}[3]{\par\vspace{1pt}{\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000\noindent
+  \mbox{\textbf{A.}~#1}\hspace{5mm plus 2mm}\mbox{\textbf{B.}~#2}\hspace{5mm plus 2mm}\mbox{\textbf{C.}~#3}\par}}
+\providecommand{\icfenvocabularioAviso}[1]{\par\vspace{1.5mm}{\centering\begin{tikzpicture}
+  \node[draw=znoche,line width=.9pt,rounded corners=2pt,fill=zambar!12,inner sep=2.6mm,align=center,text width=38mm,
+    font=\zsf\footnotesize\bfseries,text=znoche] (a) {#1};
+  \draw[znoche,line width=.3pt,rounded corners=1.4pt] ([shift={(.8mm,.8mm)}]a.south west) rectangle ([shift={(-.8mm,-.8mm)}]a.north east);
+\end{tikzpicture}\par}\vspace{1.5mm}}
+\capitulo{Palabras en\\contexto}{%
+  \lista{6.1}{Choosing the right word}
+  \lista{6.2}{Word families and connectors}}{%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \fill[white] (0,21) rectangle (80,33); \draw[zlinea,line width=.5pt] (0,21) rectangle (80,33);
+    \node[font=\zsf\small,text=ztinta,anchor=east] at (32,27) {We sat on the};
+    \node[draw=zazul,line width=.7pt,fill=zhielo!45,rounded corners=1.5pt,font=\zsf\small\bfseries,text=znoche,inner sep=1.2mm] (w) at (39.5,27) {bank};
+    \node[font=\zsf\small,text=ztinta,anchor=west] at (47,27) {of the river.};
+    \draw[zambar,line width=.7pt,-{Stealth[length=1.6mm]}] (17,33.5) to[bend left=28] (36,31.2);
+    \draw[zambar,line width=.7pt,-{Stealth[length=1.6mm]}] (60,33.5) to[bend right=28] (43,31.2);
+    \node[font=\zsf\scriptsize\bfseries,text=zambar] at (39.5,42) {las palabras de alrededor deciden};
+    \node[draw=zverde,fill=zverde!12,rounded corners=1pt,font=\zsf\scriptsize,text=ztinta,inner sep=1.2mm] (o) at (20,8) {\textcolor{zverde}{\ding{51}}\ orilla};
+    \node[draw=zcoral,fill=zcoral!10,rounded corners=1pt,font=\zsf\scriptsize,text=ztinta,inner sep=1.2mm] (b) at (60,8) {\textcolor{zcoral}{\ding{55}}\ banco (de dinero)};
+    \draw[zverde,line width=.7pt,-{Stealth[length=1.6mm]}] (w.south) -- (o.north);
+    \draw[zcoral,line width=.6pt,dashed,-{Stealth[length=1.6mm]}] (w.south) -- (b.north);
+    \node[font=\zsf\tiny\itshape,text=zgris] at (20,1) {a river bank};
+    \node[font=\zsf\tiny\itshape,text=zgris] at (60,1) {a bank account};
+  \end{tikzpicture}}{%
+  Quien empieza a leer en inglés suele creer que su problema es de diccionario: «si supiera más palabras, entendería todo».
+  Pero muy pronto descubre algo más incómodo. Conoce la palabra y aun así no entiende la oración, porque la palabra tiene otro
+  sentido, porque va pegada a una partícula que la cambia o porque se parece al español y significa otra cosa. Este capítulo
+  trata de las palabras \emph{dentro} de la oración.
+
+  En la primera sección aprenderá a dejar que el contexto escoja el sentido, a reconocer las parejas fijas del inglés (por qué
+  se dice \emph{make a plan} y no \emph{do a plan}), a leer los verbos con partícula como una sola pieza y a desconfiar de los
+  falsos amigos. En la segunda verá que las palabras vienen en familias: el final de una palabra dice si es cosa, acción,
+  cualidad o manera, un prefijo le da la vuelta al sentido y un conector dice qué relación hay entre dos ideas.
+
+  En el examen estas preguntas casi nunca preguntan «¿qué significa…?». Presentan un texto con huecos y tres o cuatro palabras
+  parecidas, o una descripción para emparejar con su palabra. Gana quien mira lo que va antes y después del hueco. Por eso aquí
+  cada respuesta viene con la pista que la delata.}
+
+% =====================================================================
+\seccion{Choosing the right word}
+\begin{entrada}
+\begin{repaso}
+  \item Sustantivo, verbo y adjetivo en español: \emph{la carrera}, \emph{correr}, \emph{rápido}.
+  \item Pronombres objeto en inglés: \emph{me, you, him, her, it, us, them}.
+  \item Pasado de los verbos irregulares más comunes: \emph{say--said}, \emph{tell--told}, \emph{take--took}, \emph{make--made}.
+\end{repaso}
+\introduccion Una amiga de intercambio le escribe: \emph{«My bus broke down, so I'll be late. Can you save me a seat?»}.
+Usted conoce casi todas las palabras: \emph{bus}, \emph{broke} (de \emph{break}, romper), \emph{down} (abajo), \emph{save}
+(salvar). Si traduce palabra por palabra sale algo como «mi bus rompió abajo; ¿me puedes salvar un asiento?», que no quiere
+decir nada. Lo que dice es «el bus se varó, voy a llegar tarde; ¿me guardas un puesto?». Ninguna palabra era desconocida:
+lo que faltaba era leerlas juntas. Esta sección responde una sola pregunta:
+\begin{center}\itshape ¿Qué palabra encaja aquí, en esta oración?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.1 de Inglés. En la app subrayas en cada oración lo que encaja y armas parejas de palabras sobre un texto;
+aquí están las tablas de sentidos, de parejas fijas, de verbos con partícula y de falsos amigos, con muchos ejercicios más.}
+
+\tema{Una palabra, varios sentidos} Casi todas las palabras frecuentes del inglés tienen más de un sentido. El diccionario
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,line width=.6pt,fill=zhielo!45,rounded corners=1.5pt,font=\zsf\small\bfseries,text=znoche,inner sep=1.4mm] (m) at (19,24) {match};
+  \foreach \x/\t/\c/\n/\e in {2/partido/zverde/a/{a football\\match},19/fósforo/zambar/b/{light\\a match},36/combinar/zviol/c/{match the\\curtains}}{%
+    \node[draw=\c,fill=\c!12,rounded corners=1pt,font=\zsf\tiny,text=ztinta,inner sep=1mm] (\n) at (\x,10) {\t};
+    \draw[\c,-{Stealth[length=1.3mm]},line width=.5pt] (m.south) -- (\n.north);
+    \node[font=\zsf\tiny\itshape,text=zgris,align=center] at (\x,3) {\e};}
+\end{tikzpicture}}{Una palabra, tres sentidos. Lo que va al lado (\emph{football}, \emph{light}, \emph{the curtains}) escoge uno.}%
+los pone en lista, uno debajo del otro, pero en una oración solo vale uno, y lo escogen las palabras de alrededor (figura
+6.1.1).
+
+\begin{definicion}{Contexto y palabra polisémica}
+El \textbf{contexto} de una palabra son las palabras y las ideas que la rodean: la oración donde está, las oraciones
+vecinas y la situación de la que habla el texto. Una palabra es \textbf{polisémica} cuando tiene varios sentidos; en cada
+uso, el contexto decide cuál.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Palabra & Un sentido & Otro sentido \\ \midrule
+bank & banco (\emph{open a bank account}) & orilla (\emph{the bank of a river}) \\
+match & partido (\emph{a football match}) & fósforo; combinar, hacer juego \\
+fair & justo (\emph{that's not fair}) & feria (\emph{a book fair}) \\
+save & salvar; ahorrar (\emph{save money}) & guardar, apartar (\emph{save a seat}) \\
+miss & extrañar (\emph{I miss you}) & perder (un bus); fallar (un tiro) \\
+kind & amable (\emph{she is very kind}) & tipo, clase (\emph{what kind of…?}) \\
+right & correcto; tener razón & derecha (\emph{turn right}) \\
+spring & primavera & resorte; manantial \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Tres veces \emph{miss}}
+Diga qué significa \emph{miss} en cada oración. (a) \emph{Hurry up or we'll miss the train.} (b) \emph{I really miss my
+friends from Cali.} (c) \emph{The goalkeeper jumped, but he missed the ball.}
+
+\solucion Las tres usan la misma palabra; cambia lo que la acompaña. (a) Lo que se puede «perder» por no apurarse es un
+transporte: \emph{miss the train} es perder el tren. (b) A unos amigos que están lejos se les extraña: \emph{I miss my
+friends} es «extraño a mis amigos». (c) Un arquero que salta y no toca el balón falla: \emph{missed the ball} es «no alcanzó
+el balón». En las tres la pista está en el complemento: \emph{the train}, \emph{my friends}, \emph{the ball}. \fin
+\end{ejemplo}
+
+\tema{Antes y después del hueco} Cuando hay que escoger una palabra para un espacio en blanco, el sentido no basta: la
+palabra también tiene que \emph{encajar} con lo que va pegado a ella. Muchas veces dos o tres opciones dicen casi lo mismo y
+solo una cabe en la oración tal como está escrita.
+
+\begin{ejemplo}{Tres palabras que dicen lo mismo}
+\emph{The museum is free on Sundays, so it is always \icfenvocabularioHueco\ of visitors.} \quad
+A. \emph{full} \quad B. \emph{crowded} \quad C. \emph{busy}
+
+\solucion Mire antes del hueco: \emph{free on Sundays, so} anuncia una consecuencia. Si la entrada es gratis, hay mucha
+gente. Las tres opciones sirven para esa idea: un museo lleno, atestado, concurrido. Ahora mire después del hueco: viene
+\emph{of visitors}. En inglés se dice \emph{full of}, pero \emph{crowded with} y \emph{busy with}. La respuesta es A. Si el
+texto dijera \emph{crowded with visitors}, la respuesta sería B. Lo que decide no es el sentido sino la palabra que sigue. \fin
+\end{ejemplo}
+
+\tema{Cada palabra y su compañía} Algunas palabras andan casi siempre con las mismas compañeras. En español se dice «tomar
+una decisión» y «hacer una pregunta»; en inglés, \emph{make a decision} y \emph{ask a question}. No hay regla que lo
+explique del todo: son costumbres del idioma, y se aprenden en pareja.
+
+\begin{definicion}{Colocación}
+Una \textbf{colocación} es una combinación de palabras que los hablantes usan siempre juntas, como \emph{make a plan} o
+\emph{take a photo}. Cambiar una de las dos (\emph{do a plan}, \emph{make a photo}) no impide entender, pero suena mal y en el
+examen es la opción equivocada.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}p{30mm}>{\raggedright\arraybackslash}X@{}}\toprule
+Verbo & Idea & Compañeras frecuentes \\ \midrule
+make & crear o producir algo que no estaba & a plan, noise, money, friends, an effort, a phone call, a promise \\
+do & realizar una actividad o un trabajo & the dishes, exercise, a favour, business, research, your best \\
+take & tomar, usar, llevarse & a photo, a shower, a seat, a bus, time \\
+have & vivir una experiencia; comer & breakfast, a party, fun, a good time, a rest \\
+say & decir unas palabras & hello, goodbye, sorry, yes, something \\
+tell & contar o decir \emph{a alguien} & somebody something, a story, a joke, a lie, the time \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,fill=zazul!10,rounded corners=1pt,text width=16mm,align=center,font=\zsf\tiny,text=ztinta,inner sep=1.2mm] at (0,0)
+    {\textbf{MAKE}\\[.6mm] crear, producir\\[.8mm] \textit{a plan}\\ \textit{noise}\\ \textit{money}\\ \textit{friends}};
+  \node[draw=zverde,fill=zverde!10,rounded corners=1pt,text width=16mm,align=center,font=\zsf\tiny,text=ztinta,inner sep=1.2mm] at (20,0)
+    {\textbf{DO}\\[.6mm] tarea, actividad\\[.8mm] \textit{the dishes}\\ \textit{exercise}\\ \textit{a favour}\\ \textit{research}};
+\end{tikzpicture}}{\emph{Make} deja algo hecho que antes no existía; \emph{do} nombra la actividad.}
+
+Una guía útil, aunque no infalible: \emph{make} se usa cuando al final queda algo que antes no existía (un plan, un ruido,
+una amistad, dinero), y \emph{do} cuando se nombra una actividad o un trabajo (los platos, el ejercicio, una investigación)
+(figura 6.1.2). Las expresiones con \emph{do} suelen ser oficios de la casa y del estudio; las de \emph{make}, resultados.
+
+\begin{ejemplo}{\emph{Make} o \emph{do}}
+Complete con \emph{make} o \emph{do} en la forma correcta. (a) \emph{Could you \icfenvocabularioHueco\ me a favour?}
+(b) \emph{We have to \icfenvocabularioHueco\ a plan before the trip.} (c) \emph{My uncle \icfenvocabularioHueco\ business
+with companies in Ecuador.} (d) \emph{Last year they \icfenvocabularioHueco\ friends very quickly at their new school.}
+
+\solucion (a) \emph{do}: un favor es una acción que se hace por otro. (b) \emph{make}: el plan no existía y queda hecho.
+(c) \emph{does}: los negocios son una actividad; el sujeto \emph{my uncle} pide la \emph{-s} del presente. (d) \emph{made}:
+de la nada salen amigos, y \emph{last year} pide el pasado, que es irregular. \fin
+\end{ejemplo}
+
+La pareja que más se confunde es \emph{say} y \emph{tell}, porque las dos se traducen «decir».
+
+\begin{propiedad}{\emph{Say} y \emph{tell}}
+\emph{Tell} lleva casi siempre \emph{a quién} se le dice, sin preposición: \emph{tell me}, \emph{tell the class}, \emph{told
+us}. \emph{Say} lleva \emph{lo que} se dice, y si se nombra a la persona va con \emph{to}: \emph{say hello}, \emph{say
+something to her}. Por eso \emph{She told me that…} y \emph{She said that…} son correctas, pero \emph{She said me that…} no.
+\end{propiedad}
+
+\begin{ejemplo}{\emph{Say} o \emph{tell}}
+(a) \emph{The guide \icfenvocabularioHueco\ us that the museum closes at five.} (b) \emph{The guide
+\icfenvocabularioHueco\ that the museum closes at five.} (c) \emph{Excuse me, can you \icfenvocabularioHueco\ me the time?}
+(d) \emph{Don't forget to \icfenvocabularioHueco\ thank you.}
+
+\solucion (a) \emph{told}: después del hueco viene \emph{us}, a quién se le dijo. (b) \emph{said}: después viene directo lo
+dicho, \emph{that…}. (c) \emph{tell}: va \emph{me}, y además \emph{tell the time} es colocación. (d) \emph{say}: se dicen unas
+palabras, \emph{thank you}, igual que \emph{say hello} o \emph{say sorry}. Las cuatro se deciden mirando la palabra que sigue
+al hueco. \fin
+\end{ejemplo}
+
+\tema{Verbos con partícula} En inglés un verbo corto se junta con una palabrita ---\emph{up}, \emph{off}, \emph{out},
+\emph{on}, \emph{down}, \emph{in}, \emph{after}--- y entre los dos dicen algo que ninguno dice solo. \emph{Give} es dar, y
+\emph{give up} es rendirse. Son muy frecuentes en los textos sencillos, justo los del examen.%
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,line width=.6pt,fill=zhielo!45,rounded corners=1.5pt,font=\zsf\small\bfseries,text=znoche,inner sep=1.3mm] (t) at (19,15) {take};
+  \foreach \x/\y/\p/\c/\n in {3/26/off/zcoral/a,35/26/after/zverde/b,3/4/up/zambar/c,35/4/care of/zviol/d}{%
+    \node[draw=\c,fill=\c!12,rounded corners=1pt,font=\zsf\tiny\bfseries,text=ztinta,inner sep=.9mm] (\n) at (\x,\y) {\p};
+    \draw[\c,line width=.5pt] (t) -- (\n);}
+  \node[font=\zsf\tiny,text=zgris,align=center,anchor=south] at ([yshift=.5mm]a.north) {despegar;\\quitarse};
+  \node[font=\zsf\tiny,text=zgris,align=center,anchor=south] at ([yshift=.5mm]b.north) {parecerse\\a alguien};
+  \node[font=\zsf\tiny,text=zgris,align=center,anchor=north] at ([yshift=-.5mm]c.south) {empezar un\\pasatiempo};
+  \node[font=\zsf\tiny,text=zgris,align=center,anchor=north] at ([yshift=-.5mm]d.south) {cuidar};
+\end{tikzpicture}}{El mismo verbo con cuatro partículas: cuatro sentidos que no se adivinan sumando las partes.}
+
+\begin{definicion}{Verbo con partícula (\emph{phrasal verb})}
+Un \textbf{verbo con partícula} es un verbo seguido de una o dos partículas que juntos forman una sola unidad de sentido. Ese
+sentido muchas veces \textbf{no se deduce} de las partes: se aprende como una palabra nueva.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X>{\itshape}l>{\raggedright\arraybackslash}X@{}}\toprule
+\normalfont\bfseries Verbo & Significa & \normalfont\bfseries Verbo & Significa \\ \midrule
+give up & rendirse; dejar de hacer & set up & montar, fundar \\
+find out & averiguar, descubrir & come across & encontrar por casualidad \\
+put off & aplazar & look up & buscar (en un diccionario) \\
+run out of & quedarse sin & get along with & llevarse bien con \\
+carry on & seguir, continuar & call off & cancelar \\
+pick up & recoger & break down & dañarse, vararse \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Leer el verbo entero}
+\emph{The flight was delayed, but the plane finally took off at ten. While we were waiting, I came across an old friend from
+school.} ¿Qué pasó con el avión y con el amigo?
+
+\solucion Si se lee \emph{took} solo («tomó») y \emph{off} solo («fuera»), no sale nada. \emph{Take off}, hablando de un
+avión, es despegar (figura 6.1.3): el avión despegó a las diez. \emph{Come across} es encontrarse algo o a alguien sin
+buscarlo: el narrador se encontró por casualidad con un antiguo compañero del colegio. La palabra \emph{while} (mientras)
+confirma que fue durante la espera. \fin
+\end{ejemplo}
+
+Muchos de estos verbos se pueden partir: el objeto va después de la partícula o entre el verbo y la partícula. Con un
+pronombre no hay opción.
+
+\begin{propiedad}{El pronombre va en medio}
+En los verbos con partícula que se separan (\emph{pick up}, \emph{put off}, \emph{call off}, \emph{look up}, \emph{take
+off}), un sustantivo puede ir en cualquiera de los dos lugares, pero un pronombre va \textbf{entre el verbo y la partícula}:
+\[ \textit{pick up the pen} \;=\; \textit{pick the pen up} \;\longrightarrow\; \textit{pick it up} \qquad (\text{no } \textit{pick up it}). \]
+Los que no se separan (\emph{come across}, \emph{get along with}, \emph{run out of}) dejan el pronombre al final:
+\emph{I came across it}.
+\end{propiedad}
+
+\begin{ejemplo}{¿Dónde va \emph{it}?}
+Complete con el verbo y el pronombre en el orden correcto. (a) \emph{There's a pen on the floor. Can you} (pick up, it)?
+(b) \emph{I don't know this word. I'll} (look up, it). (c) \emph{The party was on Saturday, but they} (call off, it).
+
+\solucion (a) \emph{pick it up}. (b) \emph{look it up}. (c) \emph{called it off}, en pasado porque la fiesta ya pasó. En los
+tres el pronombre queda en el medio. \emph{Pick up it} se entiende, pero ningún hablante lo diría y en el examen aparece como
+trampa. \fin
+\end{ejemplo}
+
+\tema{Las palabras que se disfrazan} El inglés y el español comparten miles de palabras venidas del latín: \emph{family},
+\emph{important}, \emph{hospital}, \emph{music}. Son una ayuda enorme. El peligro está en un grupo pequeño que se parece
+mucho y significa otra cosa.%
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,line width=.6pt,fill=zhielo!45,rounded corners=1.5pt,font=\zsf\small\bfseries\itshape,text=znoche,inner sep=1.3mm] (l) at (18,22) {large};
+  \node[draw=zverde,fill=zverde!12,rounded corners=1pt,font=\zsf\scriptsize,text=ztinta,inner sep=1mm] (g) at (4,6) {\textcolor{zverde}{\ding{51}}\ grande};
+  \node[draw=zcoral,fill=zcoral!10,rounded corners=1pt,font=\zsf\scriptsize,text=ztinta,inner sep=1mm] (o) at (32,6) {\textcolor{zcoral}{\ding{55}}\ largo};
+  \draw[zverde,-{Stealth[length=1.3mm]},line width=.6pt] (l.south) -- (g.north);
+  \draw[zcoral,dashed,-{Stealth[length=1.3mm]},line width=.5pt] (l.south) -- (o.north);
+  \node[font=\zsf\tiny,text=zgris] at (4,0) {a large house};
+  \node[font=\zsf\tiny,text=zgris] at (32,0) {largo $=$ \textit{long}};
+\end{tikzpicture}}{Un falso amigo: se parece a «largo», pero dice «grande».}
+
+\begin{definicion}{Cognado y falso amigo}
+Un \textbf{cognado} es una palabra que se parece en los dos idiomas y significa lo mismo (\emph{animal}, \emph{natural},
+\emph{decision}). Un \textbf{falso amigo} es una palabra que se parece a una del español pero tiene otro significado.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+\normalfont\bfseries Inglés & Significa & Lo que parece se dice \\ \midrule
+large & grande & largo: \emph{long} \\
+realize & darse cuenta & realizar: \emph{carry out, do} \\
+assist & ayudar & asistir a: \emph{attend} \\
+sensible & sensato & sensible: \emph{sensitive} \\
+lecture & conferencia, clase magistral & lectura: \emph{reading} \\
+fabric & tela & fábrica: \emph{factory} \\
+exit & salida & éxito: \emph{success} \\
+parents & padres (papá y mamá) & parientes: \emph{relatives} \\
+eventually & al final, finalmente & eventualmente: \emph{possibly} \\
+sympathetic & comprensivo, compasivo & simpático: \emph{nice, friendly} \\
+pretend & fingir & pretender: \emph{intend, try} \\
+college & universidad, instituto & colegio: \emph{school} \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\begin{ejemplo}{Leer sin dejarse engañar}
+Traduzca. (a) \emph{My parents were very sympathetic when I failed the exam.} (b) \emph{We got lost three times, but
+eventually we found the hotel.} (c) \emph{When I got to the bus stop, I realized that my wallet was at home.}
+
+\solucion (a) «Mis papás fueron muy comprensivos cuando perdí el examen». No son «mis parientes» ni eran «simpáticos»: el
+contexto (perder un examen) pide apoyo, no simpatía. (b) «Nos perdimos tres veces, pero al final encontramos el hotel».
+\emph{Eventually} no es «quizás»: el \emph{but} anuncia que, después de tanto perderse, lo lograron. (c) «Cuando llegué al
+paradero, me di cuenta de que la billetera estaba en la casa». Nadie «realiza» que olvidó algo: lo nota. Los tres son del
+mismo tipo que \emph{large} (figura 6.1.4): la palabra parecida al español no encaja en la situación. \fin
+\end{ejemplo}
+
+\tema{Emparejar palabra y definición} Un formato frecuente del examen da varias descripciones cortas en inglés y una lista de
+palabras: hay que unir cada descripción con la palabra que describe. Sobran palabras, y las que sobran suelen ser falsos amigos
+o palabras de la misma familia.
+
+\begin{ejemplo}{Cuatro descripciones, seis palabras}
+Una cada descripción con una palabra de la lista. Sobran dos.\\[1mm]
+\emph{A. receipt \quad B. fabric \quad C. lecture \quad D. career \quad E. factory \quad F. reading}\\[1mm]
+(1) \emph{A long talk about a subject, often given at a university.} (2) \emph{The material that people use to make
+clothes and curtains.} (3) \emph{A piece of paper that shows what you paid for in a shop.} (4) \emph{The jobs that a person
+does during his or her working life.}
+
+\solucion Lea cada descripción buscando la pista fuerte. (1) \emph{talk} y \emph{university}: es una charla, C, \emph{lecture}.
+\emph{Reading} (F) atrae por parecerse a «lectura», pero leer no es dar una charla. (2) \emph{material… to make clothes}: B,
+\emph{fabric}, la tela. \emph{Factory} (E) es la trampa: se fabrica en ella, pero no es un material. (3) \emph{paper…
+paid}: A, \emph{receipt}, el recibo. (4) \emph{jobs… working life}: D, \emph{career}, la trayectoria laboral. Sobran E y F,
+justo las dos que imitaban al español. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo escoger la palabra de un hueco}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Lea la oración entera, y la anterior, antes de mirar las opciones: ¿de qué situación se habla?
+  \item Mire lo que va justo antes del hueco (\emph{a}, \emph{the}, \emph{to}, \emph{very}, un sujeto) y lo que va justo
+    después (\emph{of}, \emph{with}, \emph{me}, \emph{that}…).
+  \item Descarte las opciones que no forman pareja con esas palabras (\emph{full of}, \emph{tell me}, \emph{make a plan}).
+  \item Si una opción se parece mucho al español, revise si es un falso amigo.
+  \item Si es un verbo con partícula, léalo entero, como una sola palabra.
+  \item Relea la oración con la opción escogida: debe sonar como algo que alguien diría.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item El primer significado del diccionario no siempre es el que se necesita. Si la traducción que sale no tiene sentido
+    en la oración, pruebe el segundo o el tercero antes de concluir que no entendió.
+  \item No todo lo que se parece es falso amigo: \emph{family}, \emph{different} y \emph{possible} significan lo que parecen.
+    Desconfíe solo cuando la traducción parecida no encaja con el contexto.
+  \item El inglés británico y el estadounidense escriben distinto algunas palabras (\emph{favour}, \emph{favor};
+    \emph{centre}, \emph{center}) y a veces usan otras (\emph{flat}, \emph{apartment}). Las dos formas son correctas.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\emph{Last year my cousin \icfenvocabularioHueco\ a small business that sells fruit juice. Now it has three employees.}
+\par\vspace{2mm}
+\opc{A}{\emph{set up}}
+\opc{B}{\emph{gave up}}
+\opc{C}{\emph{made up}}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} \emph{Set up a business} es montar un negocio, y la oración siguiente lo confirma:
+  el negocio existe y hoy tiene tres empleados.}
+\trampa{zcoral}{\textbf{B}: \emph{give up} es dejar o abandonar. Un negocio abandonado no tendría hoy tres empleados.}
+\trampa{zcoral}{\textbf{C}: \emph{make up} es inventar (una historia, una excusa). Suena bien porque \emph{make} sugiere
+  «crear», pero un negocio inventado no vende jugos.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 3 diga qué significa en español la palabra en cursiva en cada oración.}
+\begin{probs}\icfenvocabularioIngles
+  \item (a) Can you \emph{save} me a place? I'll be there in five minutes. (b) I \emph{save} part of my pocket money every
+    week. \res{(a) Guardar, apartar. (b) Ahorrar.}
+  \item (a) That's not \emph{fair}! He got more than me. (b) The book \emph{fair} opens on Monday. \res{(a) Justo. (b) Feria.}
+  \item (a) My shoes don't \emph{match} my shirt. (b) We had no electricity, so we used a \emph{match} to light a candle.
+    \res{(a) Combinar, hacer juego. (b) Fósforo.}
+\end{probs}
+\grupo{En los problemas 4 a 6 complete con la forma correcta de \emph{make}, \emph{do}, \emph{say}, \emph{tell}, \emph{take}
+o \emph{have}.}
+\begin{probs}\icfenvocabularioIngles
+  \item I can't go out tonight. I have to \icfenvocabularioHueco\ the dishes and \icfenvocabularioHueco\ some exercise.
+    \res{\emph{do}, \emph{do}.}
+  \item Be quiet, please! The baby is sleeping. Don't \icfenvocabularioHueco\ any noise. \res{\emph{make}.}
+  \item Before the trip, Andrés \icfenvocabularioHueco\ us a funny story, and then he \icfenvocabularioHueco\ goodbye.
+    \res{\emph{told} (va \emph{us}), \emph{said} (\emph{say goodbye}).}
+\end{probs}
+\grupo{En los problemas 7 a 10 cambie lo que está en cursiva por un verbo de la lista, en el tiempo correcto. Sobran dos:
+\emph{give up, find out, put off, run out of, call off, get along with}.}
+\begin{probs}\icfenvocabularioIngles
+  \item We had to \emph{postpone} the meeting until Friday. \res{\emph{put off}: «We had to put off the meeting» (o «put the
+    meeting off»).}
+  \item I \emph{have a good relationship with} my sister. \res{\emph{get along with}.}
+  \item The car stopped because we \emph{had no more} petrol. \res{\emph{ran out of}.}
+  \item Never \emph{stop trying}! You can do it. \res{\emph{give up}. Sobran \emph{find out} y \emph{call off}.}
+\end{probs}
+\grupo{En los problemas 11 a 13 cada oración usa mal un falso amigo. Escriba la palabra correcta.}
+\begin{probs}\icfenvocabularioIngles
+  \item My little brother is very \emph{sensible}: he cries at every sad film. \res{\emph{sensitive} (\emph{sensible} es
+    sensato).}
+  \item Yesterday I \emph{assisted} a conference about the ocean. \res{\emph{attended} (\emph{assist} es ayudar).}
+  \item This street is very \emph{large}: it goes from the river to the hill. \res{\emph{long} (\emph{large} es grande).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{The Repair Café}{Texto original · artículo}\icfenvocabularioIngles
+Every first Saturday of the month, a small hall near the main square of Tunja becomes a workshop. People arrive with toasters
+that do not work, chairs with a broken leg and jackets with a torn pocket. Volunteers sit at long tables and help them fix
+these things for free.
+
+The café \linelabel{voc-rep-set}was set up four years ago by Nubia Castro, a retired electrician. One day her washing machine
+\linelabel{voc-rep-broke}broke down, and the shop told her that a new one would be cheaper than a repair. \linelabel{voc-rep-real}“I
+realized that we throw away things that only need a small part,” she says. She opened the hall the next month with three
+friends and a box of tools.
+
+The volunteers do not do the work for you. They sit next to you and explain each step, so the next time you can do it
+yourself. \linelabel{voc-rep-find}Some visitors find out that the problem was just a loose wire. \linelabel{voc-rep-give}Others
+give up after an hour, but most of them come back.
+
+\linelabel{voc-rep-money}The café does not make money. Visitors leave a coin in a jar if they want, and that pays for the
+coffee. Last year the volunteers fixed more than nine hundred objects. “Every lamp that shines again is one less lamp in the
+rubbish,” Nubia says.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Problemas de aplicación}
+\grupo{En los problemas 14 a 16 use el texto «The Repair Café».}
+\begin{probs}
+  \item ¿Qué quiere decir que el café \emph{was set up four years ago}? ¿Quién lo hizo? \res{Que fue fundado o montado hace
+    cuatro años, por Nubia Castro (\renglon{voc-rep-set}).}
+  \item Traduzca \emph{I realized that we throw away things that only need a small part} y explique por qué
+    \emph{realized} no es «realicé». \res{«Me di cuenta de que botamos cosas que solo necesitan una pieza pequeña»
+    (\renglon{voc-rep-real}). \emph{Realize} es un falso amigo: significa darse cuenta.}
+  \item Busque en el tercer párrafo un verbo con partícula que signifique «descubrir» y otro que signifique «rendirse».
+    \res{\emph{find out} (\renglon{voc-rep-find}) y \emph{give up} (\renglon{voc-rep-give}).}
+\end{probs}
+\columnbreak
+\subtitulo{Así lo pregunta el examen}
+\begin{probs}
+  \item ¿Qué quiere decir este aviso, en la puerta de un ascensor?
+    \icfenvocabularioAviso{LIFT OUT OF ORDER\\[1mm]\mdseries Please use the stairs}
+    {\icfenvocabularioIngles\par\noindent\textbf{A.}~The lift is not working, so you have to walk.\par\noindent\textbf{B.}~You
+    must wait in line to use the lift.\par\noindent\textbf{C.}~The stairs are closed today.\par}
+    \res{A. \emph{Out of order} es «fuera de servicio», dañado. B confunde \emph{order} con «orden, fila»; C dice lo contrario
+    del aviso.}
+  \item \emph{Something that people use to make clothes, such as cotton or wool.}
+    \icfenvocabularioTres{\emph{fabric}}{\emph{factory}}{\emph{lecture}} \res{A. \emph{Factory} es la fábrica, el lugar;
+    \emph{lecture}, una conferencia.}
+  \item \emph{Our team was losing 2--0 at half-time, but we didn't \icfenvocabularioHueco\ and we won 3--2 in the end.}
+    \icfenvocabularioTres{\emph{give up}}{\emph{set up}}{\emph{look up}} \res{A. No rendirse explica la remontada; \emph{set
+    up} es montar y \emph{look up}, buscar en un diccionario.}
+  \item \emph{When I got home, I \icfenvocabularioHueco\ that I had left my keys at school.}
+    \icfenvocabularioTres{\emph{realized}}{\emph{made}}{\emph{assisted}} \res{A. \emph{Realize that} es darse cuenta de que;
+    \emph{made} no lleva \emph{that} con ese sentido y \emph{assisted} es ayudó.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué no sirve traducir palabra por palabra \emph{run out of}? \res{Porque el verbo con partícula tiene un sentido
+    nuevo: no es «correr afuera de» sino «quedarse sin». Se aprende como una unidad y el contexto lo confirma.}
+  \item Escriba dos oraciones con \emph{kind}, una con cada sentido de la tabla. \res{Por ejemplo: «My neighbour is very
+    kind» (amable) y «What kind of films do you like?» (tipo).}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\seccion{Word families and connectors}
+\begin{entrada}
+\begin{repaso}
+  \item Clases de palabras en español: \emph{decidir} (verbo), \emph{decisión} (sustantivo), \emph{decidido} (adjetivo),
+    \emph{decididamente} (adverbio).
+  \item Mirar antes y después del hueco (sección 6.1).
+  \item Pasado regular con \emph{-ed}: \emph{work--worked}, \emph{decide--decided}.
+\end{repaso}
+\introduccion Una noticia dice: \emph{«After two days in the mountains, the climbers were found unharmed»}. Usted nunca ha
+visto \emph{unharmed}. Pero sí conoce \emph{harm}, «daño», y sabe que \emph{un-} niega, como en \emph{unhappy}. Con esas dos
+piezas y la terminación \emph{-ed} la palabra se abre sola: «sin daño», es decir, ilesos. Las palabras del inglés vienen en
+familias, y sus pedazos dicen qué son. Lo mismo pasa con los conectores, las palabras pequeñas que unen dos ideas y dicen qué
+relación hay entre ellas. Esta sección enseña a responder dos preguntas ante cada hueco:
+\begin{center}\itshape ¿Qué clase de palabra pide el hueco? ¿Qué relación hay entre las dos ideas?\end{center}
+\end{entrada}
+
+\enlaapp{Lección 6.2 de Inglés. En la app pintas cada palabra con su clase y pones conectores en los huecos de un texto;
+aquí están las tablas de sufijos, prefijos y conectores, la regla de \emph{-ed} e \emph{-ing} y muchos más huecos.}
+
+\tema{Las cuatro clases de palabras} Casi todas las palabras con significado de una oración pertenecen a una de cuatro
+clases. Saber cuál pide un hueco elimina, de entrada, las opciones de la misma familia que no caben.
+
+\begin{definicion}{Sustantivo, verbo, adjetivo y adverbio}
+Un \textbf{sustantivo} nombra una cosa, una persona o una idea; un \textbf{verbo} dice una acción o un estado; un
+\textbf{adjetivo} dice cómo es algo; un \textbf{adverbio} dice cómo, cuándo o cuánto se hace algo, o qué tanto es algo.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{19mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{36mm}@{}}\toprule
+Clase & Dónde suele ir (pistas del hueco) & Ejemplo \\ \midrule
+sustantivo & después de \emph{a, an, the, my, this, some}; antes de \emph{of} & \emph{the \textbf{decision} of the team} \\
+verbo & después del sujeto; después de \emph{to, can, will, don't} & \emph{we \textbf{decided} to stay} \\
+adjetivo & antes de un sustantivo; después de \emph{be, look, feel, seem, become} & \emph{a \textbf{difficult} choice}; \emph{it looks \textbf{easy}} \\
+adverbio & junto al verbo o al final; antes de un adjetivo & \emph{she spoke \textbf{softly}}; \emph{\textbf{really} cold} \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\figura{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[anchor=west,font=\zsf\normalsize,text=zgris,inner sep=1mm] (n1) at (0,0) {The};
+  \foreach \i/\j/\w/\c in {1/2/nervous/zverde,2/3/actor/zazul,3/4/quickly/zambar,4/5/forgot/zcoral,5/6/his/zgris,6/7/lines./zazul}{%
+    \node[anchor=west,font=\zsf\normalsize,text=znoche,inner sep=1mm,draw=\c,fill=\c!10,rounded corners=1pt] (n\j) at ([xshift=2.5mm]n\i.east) {\w};}
+  \foreach \j/\t/\c in {2/adjetivo/zverde,3/sustantivo/zazul,4/adverbio/zambar,5/verbo/zcoral,7/sustantivo/zazul}{%
+    \node[anchor=north,font=\zsf\scriptsize,text=\c] at ([yshift=-1.5mm]n\j.south) {\t};}
+  \draw[zverde,-{Stealth[length=1.6mm]},line width=.6pt] (n2.north) to[bend left=40] node[above,font=\zsf\scriptsize,text=zverde] {dice cómo es} (n3.north);
+  \draw[zambar,-{Stealth[length=1.6mm]},line width=.6pt] (n4.north) to[bend left=40] node[above,font=\zsf\scriptsize,text=zambar!80!black] {dice cómo lo hizo} (n5.north);
+\end{tikzpicture}}{Cada palabra con su clase. El adjetivo acompaña al sustantivo y el adverbio, al verbo.}
+
+\begin{ejemplo}{Las clases en una oración}
+Diga la clase de cada palabra con significado en \emph{The nervous actor quickly forgot his lines.} ¿Qué pista da la posición
+de cada una?
+
+\solucion \emph{Actor} y \emph{lines} son sustantivos: van después de \emph{the} y de \emph{his}. \emph{Nervous} es
+adjetivo: va antes del sustantivo \emph{actor} y dice cómo era. \emph{Forgot} es el verbo, el pasado de \emph{forget}: es lo
+que hizo el sujeto. \emph{Quickly} es adverbio: va junto al verbo y dice cómo lo olvidó (figura 6.2.1). Si se cambiara
+\emph{quickly} por \emph{quick}, la oración quedaría mal: un adjetivo no puede decir cómo se hace una acción. \fin
+\end{ejemplo}
+
+\tema{Familias de palabras} Una misma raíz da varias palabras, una de cada clase. La terminación, el \textbf{sufijo}, dice casi
+siempre cuál es cuál.
+
+\begin{definicion}{Familia de palabras y sufijo}
+Una \textbf{familia de palabras} es un grupo de palabras que comparten la raíz: \emph{create}, \emph{creation},
+\emph{creator}, \emph{creative}, \emph{creatively}. Un \textbf{sufijo} es la terminación que se agrega a la raíz y suele
+decir la clase de la palabra.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}p{36mm}>{\raggedright\arraybackslash}p{24mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+\normalfont\bfseries Termina en & Suele ser & \normalfont\bfseries Ejemplos \\ \midrule
+-tion, -sion, -ment, -ness, -ity, -dom, -ship, -ance, -ence & sustantivo (cosa o idea) & information, decision, movement,
+  darkness, activity, freedom, friendship, distance, difference \\
+-er, -or, -ist, -ian & sustantivo (persona) & teacher, actor, artist, musician \\
+-ful, -less, -ous, -able, -ible, -al, -ive, -y, -ic & adjetivo & helpful, useless, famous, comfortable, possible, natural,
+  active, noisy, scientific \\
+-ize, -en, -ify & verbo & organize, widen, simplify \\
+-ly & adverbio (casi siempre) & slowly, clearly, quietly \\ \bottomrule
+\end{tabularx}}
+\end{definicion}
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zazul,line width=.6pt,fill=zhielo!45,rounded corners=1.5pt,font=\zsf\scriptsize,text=znoche,align=center,inner sep=1.2mm] (r) at (0,13.5) {\textbf{create}\\verbo};
+  \foreach \y/\a/\b/\t/\n in {27/creat/ion/sustantivo/a,18/creat/or/persona/b,9/creat/ive/adjetivo/c,0/creative/ly/adverbio/d}{%
+    \node[anchor=west,draw=zlinea,fill=white,rounded corners=1pt,font=\zsf\scriptsize,text=znoche,inner sep=1mm] (\n) at (14,\y) {\a\textcolor{zcoral}{\textbf{\b}}};
+    \node[anchor=north west,font=\zsf\tiny,text=zgris,inner sep=0] at ([yshift=-.5mm]\n.south west) {\t};
+    \draw[zazul,line width=.45pt] (r.east) -- (\n.west);}
+\end{tikzpicture}}{Una familia: la raíz no cambia; el sufijo, en coral, dice la clase.}
+
+\begin{ejemplo}{La forma que pide el hueco}
+Escriba la forma correcta de la palabra entre paréntesis. (a) \emph{My grandfather has a lot of \icfenvocabularioHueco\
+(patient) with us.} (b) \emph{The river is very \icfenvocabularioHueco\ (danger) after a storm.} (c) \emph{Please speak more
+\icfenvocabularioHueco\ (slow).} (d) \emph{The text is too long; we need to \icfenvocabularioHueco\ (short) it.}
+
+\solucion (a) Después de \emph{a lot of} va un sustantivo: \emph{patience}. (b) Después de \emph{is very} va un adjetivo:
+\emph{dangerous}. (c) Se dice cómo hablar, junto al verbo \emph{speak}: el adverbio \emph{slowly}. (d) Después de \emph{to}
+va un verbo: \emph{shorten}, «acortar». En los cuatro casos la posición decidió la clase y el sufijo dio la forma
+(figura 6.2.2). \fin
+\end{ejemplo}
+
+El sufijo \emph{-ly} merece cuidado, porque tiene excepciones que el examen conoce bien.
+
+\begin{ejemplo}{Las trampas de \emph{-ly}}
+Explique la palabra en cursiva. (a) \emph{Our new neighbours are very \textup{friendly}.} (b) \emph{Have you seen Marta
+\textup{lately}?} (c) \emph{She plays the piano \textup{well} and works \textup{hard}.}
+
+\solucion (a) \emph{Friendly} termina en \emph{-ly} pero es adjetivo: va después de \emph{are very} y dice cómo son los
+vecinos, «amables». Lo mismo pasa con \emph{lovely}, \emph{lonely} y \emph{daily}. (b) \emph{Lately} no es «tardíamente»:
+significa «últimamente»; «tarde» es \emph{late}, sin \emph{-ly}. (c) Algunos adverbios no llevan \emph{-ly}: el de
+\emph{good} es \emph{well}, y \emph{hard} y \emph{fast} sirven igual de adjetivo y de adverbio. \fin
+\end{ejemplo}
+
+\tema{Prefijos que le dan la vuelta} Un \textbf{prefijo} es un pedazo que va al comienzo de la palabra y le cambia el
+sentido sin cambiarle la clase: \emph{happy} y \emph{unhappy} son los dos adjetivos.
+
+\begin{propiedad}{Los prefijos más útiles}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}p{24mm}>{\raggedright\arraybackslash}X>{\itshape\raggedright\arraybackslash}p{44mm}@{}}\toprule
+\normalfont\bfseries Prefijo & Quiere decir & \normalfont\bfseries Ejemplos \\ \midrule
+un-, dis- & no, lo contrario & unknown, unusual, unfair, dishonest, disobey, disappear \\
+in-, im-, il-, ir- & no (\emph{im-} antes de \emph{p, m, b}; \emph{il-} antes de \emph{l}; \emph{ir-} antes de \emph{r}) &
+  incorrect, impossible, illegal, irregular \\
+mis- & mal, por error & misspell, misread \\
+re- & otra vez & rewrite, rebuild \\
+over-, under- & demasiado, muy poco & overcook, underpaid \\ \bottomrule
+\end{tabularx}}
+\par\vspace{1mm}
+El sufijo \emph{-less} también niega, pero desde el final: \emph{useless} es «sin uso», inútil.
+\end{propiedad}
+
+\begin{ejemplo}{Palabras nuevas por sus pedazos}
+Escriba la palabra que pide el sentido. (a) \emph{The instructions were \icfenvocabularioHueco\ (clear), so we got lost.}
+(b) \emph{It is \icfenvocabularioHueco\ (legal) to park in front of a hospital.} (c) \emph{I \icfenvocabularioHueco\
+(understand) the question and answered something different.} (d) \emph{The story was so strange that it was almost
+\icfenvocabularioHueco\ (believe).}
+
+\solucion (a) Si se perdieron, las instrucciones no eran claras: \emph{unclear}. (b) Estacionar frente a un hospital está
+prohibido: \emph{illegal}, con \emph{il-} porque la palabra empieza por \emph{l}. (c) Respondió otra cosa porque entendió
+mal, y en pasado: \emph{misunderstood}. (d) Aquí hacen falta dos pedazos: \emph{believe} + \emph{-able} da \emph{believable},
+«creíble», y \emph{un-} lo niega: \emph{unbelievable}, «increíble». Al leer, el camino es el inverso: quitar las piezas
+para encontrar la raíz conocida. \fin
+\end{ejemplo}
+
+\tema{¿-ed o -ing?} Muchos adjetivos de sentimientos vienen en pareja: \emph{interested} e \emph{interesting},
+\emph{tired} y \emph{tiring}. Se parecen tanto que en el examen casi siempre aparecen juntos.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \node[draw=zcoral,fill=zcoral!10,rounded corners=1pt,font=\zsf\scriptsize,text=znoche,align=center,text width=30mm,inner sep=1.2mm] (s) at (0,16)
+    {\textit{a frighten\textcolor{zcoral}{\textbf{ing}} storm}\\ \textcolor{zgris}{\tiny lo que causa el miedo}};
+  \node[draw=zazul,fill=zazul!10,rounded corners=1pt,font=\zsf\scriptsize,text=znoche,align=center,text width=30mm,inner sep=1.2mm] (d) at (0,0)
+    {\textit{a frighten\textcolor{zazul}{\textbf{ed}} dog}\\ \textcolor{zgris}{\tiny quien siente el miedo}};
+  \draw[znoche,-{Stealth[length=1.6mm]},line width=.6pt] (s.south) -- node[right,font=\zsf\tiny,text=zgris] {produce} (d.north);
+\end{tikzpicture}}{La tormenta asusta (\emph{-ing}); el perro está asustado (\emph{-ed}).}
+
+\begin{propiedad}{\emph{-ed} siente, \emph{-ing} causa}
+Un adjetivo terminado en \textbf{-ed} dice cómo \textbf{se siente} una persona (o un animal). Uno terminado en \textbf{-ing}
+describe a la persona, la cosa o la situación que \textbf{produce} ese sentimiento.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\itshape}X>{\itshape}X>{\itshape}X>{\itshape}X@{}}\toprule
+\normalfont\bfseries -ed (siente) & \normalfont\bfseries -ing (causa) & \normalfont\bfseries -ed (siente) & \normalfont\bfseries -ing (causa) \\ \midrule
+interested & interesting & excited & exciting \\
+tired & tiring & worried & worrying \\
+confused & confusing & disappointed & disappointing \\
+frightened & frightening & relaxed & relaxing \\ \bottomrule
+\end{tabularx}}
+\end{propiedad}
+
+\begin{ejemplo}{Quién siente y qué lo causa}
+Complete con \emph{-ed} o \emph{-ing}. (a) \emph{The film was so \icfenvocabularioHueco\ (frighten) that my little
+brother closed his eyes.} (b) \emph{My little brother was \icfenvocabularioHueco\ (frighten).} (c) \emph{After walking for six
+hours, we were \icfenvocabularioHueco\ (exhaust).} (d) \emph{Our team lost again. The result was very
+\icfenvocabularioHueco\ (disappoint).}
+
+\solucion Pregunte en cada caso: ¿el sujeto siente o causa? (a) La película causa el miedo: \emph{frightening}. (b) El niño
+lo siente: \emph{frightened} (figura 6.2.3). (c) Las personas sienten el cansancio: \emph{exhausted}. (d) El resultado
+produce la decepción: \emph{disappointing}. Una frase como \emph{I am interesting} no está mal escrita, pero dice otra cosa:
+«yo soy interesante», no «estoy interesado». \fin
+\end{ejemplo}
+
+\tema{Los conectores} Entre dos ideas siempre hay una relación: la segunda añade algo, se opone a la primera, la explica o
+es su consecuencia. El conector es la palabra que la dice.
+
+\figmargen{\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \y/\s/\c/\t in {18/{$+$}/zverde/{suma: \textit{moreover},\\\textit{in addition}},9/{$\neq$}/zcoral/{contraste: \textit{however},\\\textit{although}},0/{$\Rightarrow$}/zazul/{resultado: \textit{so},\\\textit{therefore}}}{%
+    \fill[\c!15] (0,\y) circle (3.2); \draw[\c,line width=.6pt] (0,\y) circle (3.2);
+    \node[text=\c,font=\zsf\small\bfseries] at (0,\y) {\s};
+    \node[anchor=west,font=\zsf\tiny,align=left,text=ztinta] at (4.6,\y) {\t};}
+\end{tikzpicture}}{Tres relaciones que el examen pregunta mucho, con sus conectores típicos.}
+
+\begin{definicion}{Conector}
+Un \textbf{conector} es una palabra o expresión que une dos ideas y dice qué relación hay entre ellas.
+\par\vspace{1.5mm}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{22mm}>{\itshape\raggedright\arraybackslash}X@{}}\toprule
+Relación & \normalfont\bfseries Conectores \\ \midrule
+Suma & and, also, moreover, in addition, furthermore, besides \\
+Contraste & but, however, nevertheless, although, even though, despite, in spite of, whereas, while \\
+Causa & because, since, as, because of, due to \\
+Resultado & so, therefore, as a result, consequently \\
+Ejemplo & for example, for instance, such as \\
+Condición & if, unless (= si no), as long as \\
+Tiempo y orden & first, then, after that, finally, meanwhile, while \\ \bottomrule
+\end{tabularx}}
+\par\vspace{1.5mm}
+\textbf{Qué va después.} \emph{Although}, \emph{even though}, \emph{because}, \emph{since} y \emph{unless} van con una
+oración completa (sujeto y verbo). \emph{Despite}, \emph{in spite of}, \emph{because of} y \emph{due to} van con un
+sustantivo o con una forma en \emph{-ing}. \emph{However}, \emph{moreover}, \emph{therefore} y \emph{nevertheless} suelen abrir
+una oración nueva, seguidos de coma.
+\end{definicion}
+
+Los conectores se entienden mejor dentro de un texto. Lea este con atención a las palabras que unen las ideas.
+
+\begin{lectura}{Quieter streets}{Texto original · divulgación}\icfenvocabularioIngles
+Many cities are noisy, and most people think that is simply the price of living in them. \linelabel{voc-qui-how}However,
+noise is not only annoying; it can also be harmful. Doctors have found that people who live next to busy roads sleep worse
+and feel more stressed. \linelabel{voc-qui-more}Moreover, children in noisy schools often find it difficult to concentrate.
+
+Some cities have decided to act. In one of them, all the buses are now electric, \linelabel{voc-qui-so}so they are almost
+silent. \linelabel{voc-qui-add}In addition, the streets around hospitals and schools have a speed limit of thirty kilometres
+per hour. \linelabel{voc-qui-res}As a result, the traffic there is slower and much quieter.
+
+Not everybody is happy with these changes. Some drivers complain that their journeys are longer.
+\linelabel{voc-qui-alth}Although that is true, the journeys are only a few minutes longer, \linelabel{voc-qui-while}while the
+benefits for health are considerable. \linelabel{voc-qui-there}Therefore, more and more cities are following the example.
+\end{lectura}
+
+\begin{ejemplo}{Qué hace cada conector}
+En el texto «Quieter streets», diga qué relación marca cada conector: \emph{However} (\renglon{voc-qui-how}),
+\emph{Moreover} (\renglon{voc-qui-more}), \emph{As a result} (\renglon{voc-qui-res}) y \emph{while}
+(\renglon{voc-qui-while}).
+
+\solucion \emph{However} marca contraste: la gente cree que el ruido es solo el precio de vivir en la ciudad, y el texto
+responde que además es dañino. \emph{Moreover} suma un segundo daño (los niños no se concentran) al primero (dormir mal).
+\emph{As a result} presenta la consecuencia del límite de velocidad: tráfico más lento y silencioso. \emph{While} no
+significa aquí «mientras» (tiempo) sino «mientras que» (contraste): compara unos pocos minutos perdidos con beneficios
+grandes. Por eso el último conector, \emph{Therefore}, puede sacar la conclusión: más ciudades siguen el ejemplo. \fin
+\end{ejemplo}
+
+\tema{Lo que sigue al conector} Dos conectores pueden tener el mismo sentido y no caber en el mismo hueco. Lo decide la
+gramática de lo que viene después.
+
+\begin{ejemplo}{\emph{Although}, \emph{despite} o \emph{however}}
+Complete. (a) \emph{\icfenvocabularioHueco\ the rain, the parade went on.} (b) \emph{\icfenvocabularioHueco\ it was
+raining, the parade went on.} (c) \emph{It rained all afternoon. \icfenvocabularioHueco, the parade went on.}
+
+\solucion Las tres oraciones dicen lo mismo: llovió y aun así hubo desfile. Cambia la forma. (a) Después viene un
+sustantivo, \emph{the rain}: \emph{Despite} (o \emph{In spite of}). (b) Después viene una oración con sujeto y verbo,
+\emph{it was raining}: \emph{Although} (o \emph{Even though}). (c) El conector abre una oración nueva y lleva coma:
+\emph{However} (o \emph{Nevertheless}). \fin
+\end{ejemplo}
+
+\begin{ejemplo}{¿Se esperaba o sorprende?}
+(a) \emph{The tickets were very cheap. \icfenvocabularioHueco, the theatre was full.} (b) \emph{The tickets were very cheap.
+\icfenvocabularioHueco, the theatre was almost empty.} (c) \emph{The theatre was full \icfenvocabularioHueco\ the tickets
+were very cheap.}
+
+\solucion Pregunte si la segunda idea es lo que uno esperaría después de la primera. (a) Boletas baratas y teatro lleno: era
+de esperar, es una consecuencia: \emph{Therefore} (o \emph{As a result}). (b) Boletas baratas y teatro vacío: sorprende, es
+un contraste: \emph{However}. (c) Ahora el orden se invierte: primero el efecto y luego la razón: \emph{because} (o
+\emph{since}), seguido de una oración. \fin
+\end{ejemplo}
+
+\begin{procedimiento}{Cómo resolver un hueco de forma o de conector}
+\begin{enumerate}[leftmargin=6mm,itemsep=1pt,topsep=0pt,label=\textbf{\arabic*.}]
+  \item Mire la posición: ¿el hueco pide sustantivo, verbo, adjetivo o adverbio? (tabla de la definición 6.2.1).
+  \item Revise número y tiempo: plural en \emph{-s}, pasado en \emph{-ed}, tercera persona en \emph{-s}.
+  \item ¿El contexto pide lo positivo o lo contrario? Si es lo contrario, busque un prefijo (\emph{un-}, \emph{dis-},
+    \emph{im-}) o el sufijo \emph{-less}.
+  \item Si es un sentimiento: quien siente lleva \emph{-ed}; lo que lo causa, \emph{-ing}.
+  \item Si es un conector, diga en español la relación (pero, además, por eso, aunque) antes de mirar las opciones, y
+    revise qué va después: oración, sustantivo o coma.
+\end{enumerate}
+\end{procedimiento}
+
+\begin{comentarios}
+\begin{enumerate}[label=(\roman*),leftmargin=7mm,itemsep=2pt]
+  \item Una misma forma puede ser de dos clases: \emph{work} es sustantivo y verbo; \emph{fast} y \emph{hard}, adjetivo y
+    adverbio. La posición, otra vez, decide.
+  \item Algunos conectores tienen dos sentidos: \emph{while} es «mientras» o «mientras que»; \emph{since} es «desde» o «ya
+    que»; \emph{as} es «como» o «ya que». El contexto escoge, igual que con las palabras de la sección 6.1.
+  \item En español se oye «aunque llovió, pero salimos»; en inglés \emph{although} y \emph{but} no van en la misma oración.
+    \emph{Although it rained, we went out} o \emph{It rained, but we went out}.
+\end{enumerate}
+\end{comentarios}
+
+\begin{asiexamen}
+\emph{The new park is beautiful. \icfenvocabularioHueco, it is far from the bus stop, so few people visit it.}
+\par\vspace{2mm}
+\opc{A}{\emph{However}}
+\opc{B}{\emph{Therefore}}
+\opc{C}{\emph{Moreover}}
+\par\vspace{2mm}{\zsf\footnotesize\bfseries\color{zgris}POR QUÉ CADA OPCIÓN}
+\trampa{zverde}{\textbf{A es la correcta.} La primera idea es una ventaja (el parque es bonito) y la segunda, una desventaja
+  (queda lejos): es un contraste.}
+\trampa{zcoral}{\textbf{B}: \emph{therefore} presenta una consecuencia, y quedar lejos no es consecuencia de ser bonito.}
+\trampa{zcoral}{\textbf{C}: \emph{moreover} suma una idea del mismo lado. Serviría si la segunda idea fuera otra ventaja, como
+  \emph{it has a lake}.}
+\end{asiexamen}
+
+\ejercicios
+\begin{problemas}
+\grupo{En los problemas 1 a 4 escriba la forma correcta de la palabra entre paréntesis.}
+\begin{probs}\icfenvocabularioIngles
+  \item Thank you for your \icfenvocabularioHueco\ (kind). You helped me a lot. \res{\emph{kindness} (sustantivo después de
+    \emph{your}).}
+  \item The museum has a \icfenvocabularioHueco\ (wonder) collection of old maps. \res{\emph{wonderful} (adjetivo antes del
+    sustantivo).}
+  \item The children played \icfenvocabularioHueco\ (happy) in the park all afternoon. \res{\emph{happily} (adverbio: cómo
+    jugaron).}
+  \item Exercise helps to \icfenvocabularioHueco\ (strong) your bones. \res{\emph{strengthen} (verbo después de \emph{to}).}
+\end{probs}
+\grupo{En los problemas 5 y 6 escriba lo contrario de la palabra en cursiva con un prefijo.}
+\begin{probs}\icfenvocabularioIngles
+  \item My cousin is very \emph{patient}. \res{\emph{impatient}.}
+  \item I \emph{agree} with you. \res{\emph{disagree}.}
+\end{probs}
+\grupo{En los problemas 7 y 8 complete con la forma en \emph{-ed} o en \emph{-ing}.}
+\begin{probs}\icfenvocabularioIngles
+  \item The museum was \icfenvocabularioHueco\ (interest), but I was too \icfenvocabularioHueco\ (tire) to enjoy it.
+    \res{\emph{interesting} (el museo causa el interés), \emph{tired} (yo siento el cansancio).}
+  \item It was a very \icfenvocabularioHueco\ (relax) holiday: we slept and read all week. \res{\emph{relaxing}.}
+\end{probs}
+\grupo{En los problemas 9 a 12 complete con un conector de la lista. Sobran dos: \emph{however, therefore, unless, because
+of, in addition, although}.}
+\begin{probs}\icfenvocabularioIngles
+  \item \icfenvocabularioHueco\ the traffic, we arrived late. \res{\emph{Because of} (va un sustantivo, \emph{the
+    traffic}).}
+  \item You won't pass the course \icfenvocabularioHueco\ you study more. \res{\emph{unless} (= si no).}
+  \item My grandmother is eighty-five. \icfenvocabularioHueco, she walks five kilometres every morning. \res{\emph{However}
+    (sorprende a esa edad).}
+  \item The road was closed. \icfenvocabularioHueco, we had to take a different route. \res{\emph{Therefore}. Sobran
+    \emph{in addition} y \emph{although}.}
+\end{probs}
+\subtitulo{Problemas de aplicación}
+\begin{probs}
+  \item Complete la familia de \emph{employ} (emplear): la persona que contrata, la persona contratada, el empleo
+    (sustantivo) y «sin empleo» (adjetivo). \res{\emph{employer}, \emph{employee}, \emph{employment}, \emph{unemployed}.}
+  \item Escriba la oración con \emph{despite}: \emph{Although she was tired, she finished the race.} \res{\emph{Despite being
+    tired, she finished the race} (o \emph{Despite her tiredness, …}).}
+\end{probs}
+\end{problemas}
+
+\begin{lectura}{My first job}{Texto original · relato}\icfenvocabularioIngles
+Last December I worked in my uncle's ice-cream shop in Pasto. I was very \textbf{(15)}~\icfenvocabularioHueco\ on the first
+day, because I had never had a job before. My uncle was \textbf{(16)}~\icfenvocabularioHueco\ with me. He showed me how to use
+the machines and how to serve the customers.
+
+At first I dropped a few cones on the floor. \textbf{(17)}~\icfenvocabularioHueco, I learned quickly, and after a week I could
+do almost everything \textbf{(18)}~\icfenvocabularioHueco\ help. The most \textbf{(19)}~\icfenvocabularioHueco\ part of the job
+was cleaning the machines at night, after ten hours on my feet. Even so, I would do it again next year.
+\end{lectura}
+
+\begin{problemas}
+\subtitulo{Así lo pregunta el examen}
+\grupo{En los problemas 15 a 19 escoja la palabra que va en cada hueco del texto «My first job».}
+\begin{probs}\icfenvocabularioIngles
+  \item \icfenvocabularioTres{\emph{nervous}}{\emph{nervously}}{\emph{nervousness}} \res{A. Después de \emph{was very} va un
+    adjetivo.}
+  \item \icfenvocabularioTres{\emph{patience}}{\emph{patient}}{\emph{patiently}} \res{B. Después de \emph{was} va un
+    adjetivo: \emph{patient with me}.}
+  \item \icfenvocabularioTres{\emph{Therefore}}{\emph{Because}}{\emph{However}} \res{C. Se le caían los conos y aun así
+    aprendió rápido: contraste.}
+  \item \icfenvocabularioTres{\emph{without}}{\emph{despite}}{\emph{unless}} \res{A. Podía hacer casi todo sin ayuda.}
+  \item \icfenvocabularioTres{\emph{tired}}{\emph{tiring}}{\emph{tire}} \res{B. La parte del trabajo causa el cansancio.}
+  \item ¿Qué quiere decir este aviso, en una estación de buses?
+    \icfenvocabularioAviso{UNATTENDED BAGS\\WILL BE REMOVED}
+    {\icfenvocabularioIngles\par\noindent\textbf{A.}~Bags left without their owner will be taken away.\par\noindent
+    \textbf{B.}~You must take your bags off the bus.\par\noindent\textbf{C.}~Bags without a name will be opened.\par}
+    \res{A. \emph{Un-} + \emph{attended}: sin nadie que las cuide; \emph{remove} es retirar.}
+\end{probs}
+\subtitulo{Para pensar}
+\begin{probs}
+  \item ¿Por qué \emph{friendly} no es un adverbio aunque termine en \emph{-ly}? ¿Cómo se dice «de manera amable»?
+    \res{Porque describe a una persona o un animal (\emph{a friendly dog}): es adjetivo. «De manera amable» se dice \emph{in a
+    friendly way}.}
+  \item Explique la diferencia entre \emph{I'm interested} e \emph{I'm interesting}. \res{\emph{I'm interested} es «estoy
+    interesado»: digo lo que siento. \emph{I'm interesting} es «soy interesante»: digo que causo interés en otros.}
+\end{probs}
+\end{problemas}
+
+% =====================================================================
+\repasocapitulo
+\begin{problemas}
+\begin{probs}
+  \item ¿Qué significa \emph{right} en \emph{Turn right at the church} y en \emph{You're right}? \resp{«Derecha» y «tener
+    razón».}
+  \item Complete con \emph{make} o \emph{do}: \emph{\icfenvocabularioHueco\ your best} y \emph{\icfenvocabularioHueco\ a phone
+    call}. \resp{\emph{do your best}; \emph{make a phone call}.}
+  \item Complete con \emph{said} o \emph{told}: \emph{She \icfenvocabularioHueco\ me a secret yesterday.} \resp{\emph{told}:
+    después va \emph{me}.}
+  \item Cambie \emph{cancelled} por un verbo con partícula: \emph{The match was cancelled because of the storm.}
+    \resp{\emph{was called off}.}
+  \item Ordene: \emph{I don't know this word. I'll} (look up, it) \emph{in the dictionary.} \resp{\emph{I'll look it up}.}
+  \item ¿Qué significa \emph{lecture}? ¿Cómo se dice «lectura» en inglés? \resp{Una conferencia o clase magistral;
+    «lectura» es \emph{reading}.}
+  \item Traduzca: \emph{I realized that the shop was closed.} \resp{«Me di cuenta de que la tienda estaba cerrada».}
+  \item Complete con \emph{make} o \emph{do} en pasado: \emph{He \icfenvocabularioHueco\ a lot of money selling empanadas.}
+    \resp{\emph{made}.}
+  \item \emph{Her \icfenvocabularioHueco\ (happy) was obvious when she saw the results.} \resp{\emph{happiness}: sustantivo
+    después de \emph{her}.}
+  \item \emph{He answered the question \icfenvocabularioHueco\ (polite).} \resp{\emph{politely}: adverbio, cómo respondió.}
+  \item Escriba lo contrario de \emph{honest}, \emph{legal} y \emph{regular}. \resp{\emph{dishonest}, \emph{illegal},
+    \emph{irregular}.}
+  \item \emph{The news was \icfenvocabularioHueco\ (worry), so we were all \icfenvocabularioHueco\ (worry).}
+    \resp{\emph{worrying} (la noticia causa) y \emph{worried} (nosotros sentimos).}
+  \item Complete con \emph{Although} o \emph{Despite}: \emph{\icfenvocabularioHueco\ he was ill, he went to work.}
+    \resp{\emph{Although}: después viene una oración, \emph{he was ill}.}
+  \item Complete con \emph{However} o \emph{Therefore}: \emph{She was very tired. \icfenvocabularioHueco, she went to bed
+    early.} \resp{\emph{Therefore}: acostarse temprano es la consecuencia esperada.}
+  \item Complete: \emph{\icfenvocabularioHueco\ the cold, we swam in the lake.} \resp{\emph{Despite} (o \emph{In spite
+    of}): después va un sustantivo.}
+\end{probs}
+\end{problemas}
