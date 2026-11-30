@@ -501,6 +501,14 @@ function librosHTML(soloMios = false, curso = 'preuda') {
     ${!soloMios && cursoTraeLibros(curso) ? '<p class="td-incluye">Vienen en digital con el curso.</p>' : ''}
     <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-libro="${l.id}" aria-label="${esc(l.titulo)}: ${que(l)}">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>${que(l) === 'leer' ? 'Leer' : esc(l.subtitulo)}</small></button>`).join('')}</div></section>`;
 }
+// El libro del componente abierto (hoy, los del Preicfes), arriba de sus mundos: se lee de un toque, o se ve la muestra.
+function libroBloqueHTML(block) {
+  const l = block && block.libro && !cuentaDeColegio() && Tienda.libros.find(x => x.id === block.libro);
+  if (!l || !libroListo(l)) return '';
+  const mio = libroMio(l.id);
+  return `<button type="button" class="td-del-bloque" data-libro="${l.id}">${tiendaPortada(l.id)}
+    <span><small>Libro de ${esc(block.name)}</small><b>${esc(l.titulo)}</b><small>${mio ? `${l.paginas} páginas` : 'Completo al comprar el curso'}</small><em>${mio ? 'Leer' : 'Ver muestra'}</em></span></button>`;
+}
 function bindLibros(root) {
   root.querySelectorAll('[data-tienda]').forEach(b => { b.onclick = () => openTienda(b.dataset.tienda); });
   // Lo propio se lee; del Preuniversitario sin comprar, a la tienda; de otro curso, la muestra.

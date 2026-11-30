@@ -26,3 +26,10 @@ tendrán los 5 cuando se suban y publiquen; ninguna prueba gratuita los abre).
 
 `tests/tienda.test.js`; la migración se probó en PGlite (17 comprobaciones: quién lee qué, política de páginas como rol
 `authenticated`, repetible) contra la misma versión de `puede_leer` que tiene producción.
+
+## Un libro por componente (2026-11-30)
+
+Pedido: «en el curso de preicfes en cada componente salga su respectivo libro». Cada entrada de `PI_BLOCKS` lleva `libro` (5–9) y
+`libroBloqueHTML` (`js/tienda.js`) pone su portada arriba de los mundos del componente: «Leer» con el curso pagado, «Ver muestra»
+sin él; nada si el libro no está publicado o la cuenta es de un colegio. Si la tienda no cargó al entrar, `cuentaReintenta` la
+vuelve a pedir. El Preuniversitario no se cambió.

@@ -140,3 +140,45 @@ test('quien ya los lee por su curso no ve el botón de comprar el paquete digita
   assert.doesNotMatch(boton({ ...pack, nombre: 'P' }), /Ya los tienes/);
   Object.assign(T, antes);
 });
+
+// ---- cada componente del Preicfes muestra su libro (pedido del 2026-11-30) ----
+const bloquesIcf = () => get(loadScripts(['js/courses/preicfes-base.js']), 'PI_BLOCKS');
+test('cada componente del Preicfes tiene el libro de su área', () => {
+  const sql = read('supabase/migrations/20261130000001_libros_con_el_curso.sql'), bloques = bloquesIcf();
+  assert.equal(bloques.length, 5);
+  for (const b of bloques) assert.match(sql, new RegExp(`\(${b.libro}, '[^']+', '${b.name}', 'preicfes'\)`), b.name);
+});
+test('la tarjeta del componente: leer lo propio, la muestra a quien no lo tiene, y nada si no se puede abrir o es de colegio', () => {
+  ctx.esc = x => String(x); ctx.cuentaEsAdmin = () => false; ctx.cuentaDeColegio = () => false;
+  const T = f('Tienda'), card = f('libroBloqueHTML'), antes = { libros: T.libros, propios: T.propios, mios: T.mios };
+  const libro = { id: 5, curso: 'preicfes', titulo: 'Pensar con números', publicado: true, version: 1, paginas: 279, muestra: 8 };
+  const bloque = { id: 'matematicas', name: 'Matemáticas', libro: 5 };
+  T.libros = [libro]; T.mios = []; T.propios = [{ curso: 'preicfes', tipo: 'pago', hasta: '2999-01-01T00:00:00Z' }];
+  const mio = card(bloque);
+  assert.match(mio, /data-libro="5"/); assert.match(mio, /Libro de Matemáticas/); assert.match(mio, /Pensar con números/); assert.match(mio, />Leer</); assert.match(mio, /279 páginas/);
+  T.propios = [];
+  assert.match(card(bloque), /Ver muestra/); assert.doesNotMatch(card(bloque), />Leer</);
+  T.libros = [{ ...libro, publicado: false }]; assert.equal(card(bloque), '', 'sin publicar');
+  T.libros = []; assert.equal(card(bloque), '', 'sin cargar');
+  T.libros = [libro]; assert.equal(card({ id: 'razonamiento', name: 'R' }), '', 'componente sin libro'); assert.equal(card(null), '');
+  ctx.cuentaDeColegio = () => true; assert.equal(card(bloque), '', 'a un colegio no');
+  Object.assign(T, antes); ctx.cuentaDeColegio = () => false;
+});
+test('la pantalla del componente pone su libro arriba de los mundos y lo deja tocar', () => {
+  const app = read('js/app.js'), pantalla = app.slice(app.indexOf('function renderLearn('), app.indexOf('function renderWorld('));
+  assert.match(pantalla, /libroBloqueHTML\(block\)[\s\S]*?<h2 class="dk cv-title">/);
+  assert.match(pantalla, /bindLibros\(view\)/);
+  assert.match(read('css/tienda.css'), /\.td-del-bloque \{/);
+});
+
+test('si la tienda no cargó al entrar (red), se vuelve a pedir y la pantalla se repinta una vez', async () => {
+  const src = read('js/cuenta.js'), a = src.indexOf('async function cuentaReintenta()'), fn = src.slice(a, src.indexOf('\n}', a) + 2);
+  let cargas = 0, pintas = 0;
+  const c = require('vm').createContext({ Cuenta: { sb: {}, user: { id: 'u' } }, S: { cuenta: { uid: 'u' } }, lessonClose: null, Tienda: { cargada: false }, cuentaRepinta: () => { pintas++; }, cuentaSyncProgreso: async () => false, estadoSync: async () => {} });
+  c.tiendaCarga = async () => { cargas++; if (cargas > 1) c.Tienda.cargada = true; else throw new Error('sin red'); };
+  const run = require('vm').runInContext(`(${fn})`, c);
+  await run(); assert.deepEqual([cargas, pintas], [1, 0], 'falló: no repinta');
+  await run(); assert.deepEqual([cargas, pintas], [2, 1]);
+  await run(); assert.deepEqual([cargas, pintas], [2, 1], 'ya cargada: no insiste');
+  c.Tienda.cargada = false; c.Cuenta.user.offline = true; await run(); assert.equal(cargas, 2, 'sin conexión no');
+});

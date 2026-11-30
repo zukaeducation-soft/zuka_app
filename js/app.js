@@ -443,6 +443,7 @@ function renderLearn() {
       <button class="btn brand sm" data-install>Instalar</button>
       <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
     </section>` : ''}
+    ${typeof libroBloqueHTML === 'function' ? libroBloqueHTML(block) : ''}
     <h2 class="dk cv-title">${block ? 'Mundos del componente' : 'Mundos del curso'}</h2>
     <div class="world-map" role="list">
       <svg class="trail" width="1" height="1" overflow="visible" aria-hidden="true"><path d="${worldTrail(idx.map((_, k) => W_OFFSETS[k % W_OFFSETS.length]), WORLD_STEP, 64)}"/></svg>
@@ -475,7 +476,7 @@ function renderLearn() {
   });
   $('[data-install]', view)?.addEventListener('click', promptInstall);
   $('[data-hide-install]', view)?.addEventListener('click', () => { S.hideInstall = true; save(); renderLearn(); });
-  bindCourseHead(); bindAccesoAviso(); bindGymFab(c); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c);
+  bindCourseHead(); bindAccesoAviso(); bindGymFab(c); bindLibros(view); if (typeof gvaPruebasBind === 'function') gvaPruebasBind(view, c);
   view.scrollTop = 0;   // arriba queda «Sigue aquí»; el mapa de mundos está debajo
 }
 

@@ -342,7 +342,10 @@ async function cuentaSesion(ev, session) {
 }
 // Si la primera sincronización falló (sin red), se vuelve a intentar.
 async function cuentaReintenta() {
-  if (!Cuenta.sb || !Cuenta.user || Cuenta.user.offline || lessonClose || (S.cuenta || {}).uid === Cuenta.user.id) return;
+  if (!Cuenta.sb || !Cuenta.user || Cuenta.user.offline || lessonClose) return;
+  // La tienda (libros, artículos) se pide al entrar; si esa vez falló la red, el libro de cada componente no saldría nunca.
+  if (!Tienda.cargada) { await tiendaCarga().catch(() => {}); if (Tienda.cargada) cuentaRepinta(); }
+  if ((S.cuenta || {}).uid === Cuenta.user.id) return;
   if (await cuentaSyncProgreso((S.cuenta || {}).uid || null)) { await estadoSync(); cuentaRepinta(); }
 }
 if (typeof document !== 'undefined') setInterval(() => { if (!document.hidden) cuentaReintenta().catch(() => {}); }, 60000);

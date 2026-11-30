@@ -3,12 +3,13 @@
 // curso en el orden de los componentes. PI_HECHOS lista los mundos terminados (con el estándar de la spec y su evaluación).
 const PI_MUNDOS = [];
 const PI_HECHOS = [];
+// libro: el libro digital del componente (tabla `libros`); sale arriba de sus mundos (libroBloqueHTML, js/tienda.js).
 const PI_BLOCKS = [
-  { id: 'matematicas', name: 'Matemáticas', desc: '50 preguntas · datos, geometría, álgebra y finanzas' },
-  { id: 'lectura', name: 'Lectura Crítica', desc: '41 preguntas · textos continuos y discontinuos' },
-  { id: 'sociales', name: 'Sociales y Ciudadanas', desc: '50 preguntas · Constitución, historia y ciudadanía' },
-  { id: 'ciencias', name: 'Ciencias Naturales', desc: '58 preguntas · biología, química, física e indagación' },
-  { id: 'ingles', name: 'Inglés', desc: '55 preguntas · siete partes, del nivel A1 al B1' },
+  { id: 'matematicas', libro: 5, name: 'Matemáticas', desc: '50 preguntas · datos, geometría, álgebra y finanzas' },
+  { id: 'lectura', libro: 6, name: 'Lectura Crítica', desc: '41 preguntas · textos continuos y discontinuos' },
+  { id: 'sociales', libro: 7, name: 'Sociales y Ciudadanas', desc: '50 preguntas · Constitución, historia y ciudadanía' },
+  { id: 'ciencias', libro: 8, name: 'Ciencias Naturales', desc: '58 preguntas · biología, química, física e indagación' },
+  { id: 'ingles', libro: 9, name: 'Inglés', desc: '55 preguntas · siete partes, del nivel A1 al B1' },
 ];
 const ICF = (() => {
   const KIND = { matematicas: 'Matemáticas', lectura: 'Lectura Crítica', sociales: 'Sociales y Ciudadanas', ciencias: 'Ciencias Naturales', ingles: 'Inglés' };
