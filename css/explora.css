@@ -1013,3 +1013,23 @@
 .lab-svg .lab-moda-t { font-weight: 600; }
 .lab-punto.mediana { fill: none; stroke: var(--c-ink); stroke-width: 2; r: 8px; }
 .lab-punto.mediana.on { fill: none; stroke: var(--gold); }
+
+/* rectas y planes */
+.lab-svg .lab-izq { text-anchor: start; }
+.lab-plan { fill: none; stroke-width: 3; stroke-linecap: round; }
+.lab-plan-a { stroke: var(--c-ink); }
+.lab-plan-b { stroke: var(--gold); }
+.lab-sombra { fill: none; stroke: var(--mute); stroke-width: 1.6; stroke-dasharray: 4 4; }
+.lab-nudo { stroke: var(--ink); stroke-width: 1.6; }
+.lab-nudo-a { fill: var(--c); }
+.lab-nudo-b { fill: var(--gold); }
+.lab-x-l { stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.lab-x-k.fijo { opacity: .6; }
+.lab-svg .lab-x-t { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-marca-c { stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+.lab-marca-a { fill: var(--c); }
+.lab-marca-b { fill: var(--gold); }
+.lab-svg .lab-costo, .lab-svg .lab-nombre { font-weight: 600; }
+.lab-svg .lab-costo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lab-svg .lab-costo-a, .lab-svg .lab-nombre-a { fill: var(--c-ink); }
+.lab-svg .lab-costo-b, .lab-svg .lab-nombre-b { fill: var(--gold-ink); }

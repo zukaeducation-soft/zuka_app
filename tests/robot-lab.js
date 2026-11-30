@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -19,6 +19,19 @@ window.__lab = (() => {
     if (filas() === antes) tecla($(sel), 'Enter');
   };
   const LABS = {
+    planes: {
+      mundo: 'icf-ma-lineal', modelo: () => TARIFAS,
+      async ensayo(e) {
+        for (const l of ['a', 'b']) if (e[l]) {
+          lleva(`.lab-pf-${l}.lab-asa`, e[l][0], 'ArrowUp', 'ArrowDown');
+          lleva(`.lab-pt-${l}.lab-asa`, e[l][1], 'ArrowUp', 'ArrowDown');
+        }
+        lleva('.lab-x-k.lab-asa', e.x, 'ArrowRight', 'ArrowLeft');
+        tecla($('.lab-medir'), 'Enter');   // cotiza y anota
+        await espera(30);
+      },
+      flojos: p => (p.meta === 'cruce' ? [1, 2, 3].map(x => ({ ...p.ini, x })) : [[0, 1], [4, 2], [8, 3]].map(v => ({ ...p.ini, [p.meta === 'armar' ? 'b' : 'a']: v }))),
+    },
     recta: {
       mundo: 'icf-ma-datos', modelo: () => RECTA,   // (promedio, mediana y moda)
       async ensayo(e) {

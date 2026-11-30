@@ -349,7 +349,9 @@ cualquier `L(x) = R(x)`). Reutilizables:
   y `lab-circuito` (Electricidad, plan `2026-11-30-laboratorio-circuitos`: tres ramas de tres casillas, bombillos de 4 Ω; una
   rama cerrada sin bombillo es cortocircuito). Con él queda completa la tanda 1 de la spec. **Tanda 2 (Matemáticas)**:
   `lab-recta` (Datos y Gráficas, plan `2026-11-30-laboratorio-recta-datos`: cinco datos de 0 a 12; media, mediana y moda se
-  ven al tocar «Medir»; un punto de la gráfica puede decir su `serie` y su ensayo `i`).
+  ven al tocar «Medir»; un punto de la gráfica puede decir su `serie` y su ensayo `i`) y `lab-planes` (Funciones Lineales,
+  plan `2026-11-30-laboratorio-rectas-planes`: cargo fijo más valor por hora; su plano es la gráfica, `grafica` devuelve
+  `null`).
   Un botón del aparato actúa **al soltar un toque quieto** (apoyar el dedo para desplazar no cuenta) y el ensayo se anota de
   una vez; la animación solo muestra. Un
   mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL

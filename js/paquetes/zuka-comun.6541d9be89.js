@@ -4920,7 +4920,7 @@ const LAB = (() => {
           if (!marcadas.length) filas.scrollTop = filas.scrollHeight;
           const g = d.grafica(ensayos, p);
           // Un punto puede decir su serie y de qué ensayo es (q.i); si no, es el del mismo puesto.
-          lamina.innerHTML = graficaSVG({ ...g, puntos: g.puntos.map((q, i) => ({ ...q, cls: [q.serie, marcadas.includes(q.i ?? i) ? 'on' : ''].filter(Boolean).join(' ') })) });
+          lamina.innerHTML = g ? graficaSVG({ ...g, puntos: g.puntos.map((q, i) => ({ ...q, cls: [q.serie, marcadas.includes(q.i ?? i) ? 'on' : ''].filter(Boolean).join(' ') })) }) : '';
           borra.hidden = !ensayos.length || ui.locked;
         }
         // La frase se arma una vez y después solo cambia: así el foco del teclado se queda en la ficha escogida.

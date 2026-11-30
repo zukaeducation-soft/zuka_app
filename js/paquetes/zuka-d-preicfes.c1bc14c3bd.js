@@ -99,10 +99,32 @@ const PI_LABS = (() => {
   // Un circuito de arranque: n bombillos en la primera rama (los datos no pueden usar el juego, que se carga después).
   const foco = (V, n) => ({ V, on: [true, false, false], s: [[1, 2, 3].map(k => (k <= n ? 1 : 0)), [0, 0, 0], [0, 0, 0]] });
   const rec = (q, params, explain, hint) => ICF.x('lab-recta', q, params, explain, hint);
+  const plan = (q, params, explain, hint) => ICF.x('lab-planes', q, params, explain, hint);
+  const unPlan = { a: [4, 2], b: null, x: 5 };
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
   return [{
+    world: 'icf-ma-lineal', id: 'icf-lab-planes', lab: true, title: 'Rectas y planes', resumen: 'Cuatro misiones: cargo fijo, valor por hora y empate.', tras: 'icf-ma-lineal-3',
+    ex: [
+      plan('Una bicicleta se alquila con un **cargo fijo** más un valor **por hora**. Cotiza con **3 cargos fijos** distintos, **sin cambiar** el valor por hora ni las horas.',
+        { meta: 'fijo', usa: ['a', 'x'], ini: unPlan, frase: 'Si solo sube el cargo fijo, la recta', ops: ['se inclina más', 'sube toda sin cambiar su inclinación', 'se queda igual'], va: 1 },
+        'El cargo fijo es donde empieza la recta. Al subirlo, todos sus puntos suben lo mismo y la inclinación no cambia: las rectas quedan paralelas.',
+        'No toques el punto de la mitad de la recta ni el marcador de las horas: arrastra solo el punto del comienzo, cotiza cada vez y compara las rectas que van quedando.'),
+      plan('Ahora cambia lo que cobra **por hora**: cotiza con **3 valores** distintos, con el **mismo cargo fijo** y las **mismas horas** (más de cero).',
+        { meta: 'tasa', usa: ['a', 'x'], ini: unPlan, frase: 'Si solo sube lo que se cobra por hora, la recta', ops: ['sube toda sin cambiar su inclinación', 'se inclina más y sale del mismo punto', 'sale de más arriba y queda igual de inclinada'], va: 1 },
+        'Lo que se cobra por hora es la pendiente: cuánto sube la recta en cada hora. Al subirlo la recta se inclina más, pero sale del mismo punto, que es el cargo fijo.',
+        'Deja quietos el punto del comienzo y las horas; arrastra solo el punto de la mitad de la recta y cotiza en cada posición. Mira desde dónde sale cada recta.'),
+      plan('Hay dos planes, **A** y **B**. Cotiza con unas horas **antes** de que las rectas se crucen, otra vez **justo en el cruce** y otra **después**.',
+        { meta: 'cruce', usa: ['x'], ini: { a: [24, 1], b: [12, 3], x: 2 }, frase: 'El plan B, de menor cargo fijo y más por hora, cuesta menos que A', ops: ['siempre', 'solo antes del cruce', 'solo después del cruce'], va: 1 },
+        'A cobra 24 fijos y 1 por hora; B, 12 fijos y 3 por hora. Con 6 horas los dos cuestan 30. Antes conviene B, el de menor cargo fijo; después conviene A, que sube más despacio.',
+        'Arrastra el marcador de las horas bajo la gráfica y cotiza a cada lado del punto donde las rectas se juntan y justo encima de él. Compara las dos columnas.'),
+      plan('Arma el plan **B** para que con **8 horas** cueste **lo mismo que A** y tenga un **cargo fijo menor** que el de A. Cotízalo con **8 horas**; cuenta tu **último ensayo**.',
+        { meta: 'armar', usa: ['b', 'x'], ini: { a: [20, 1], b: [0, 4], x: 8 }, x: 8 },
+        'Con 8 horas A cuesta 20 + 8 = 28. Un plan B con menos cargo fijo tiene que cobrar más por hora: 12 fijos y 2 por hora, o 4 fijos y 3 por hora, también dan 28.',
+        'Calcula primero cuánto cuesta A con 8 horas. Después escoge un cargo fijo más bajo para B y ajusta lo que cobra por hora hasta llegar a ese mismo total.'),
+    ],
+  }, {
     world: 'icf-ma-datos', id: 'icf-lab-recta', lab: true, title: 'Recta de datos', resumen: 'Cuatro misiones: promedio, mediana y moda.', tras: 'icf-ma-datos-2',
     ex: [
       rec('¿Qué les pasa a los centros si **crece solo el dato más grande**? Mide con ese dato en **3 sitios distintos**, **sin mover** los otros cuatro.',
