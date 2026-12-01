@@ -13,11 +13,11 @@ const ctx = loadScripts([...all, ...exp]);
 const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), EXPLORA = get(ctx, 'EXPLORA'), MUNDOS = get(ctx, 'PU_LEC_EXPLORA'), HOJA = get(ctx, 'HOJA');
 const units = get(ctx, 'COURSES').find(c => c.id === 'preuda').units.filter(u => MUNDOS.includes(u.world));
 const lecciones = units.flatMap(u => u.lessons), EX = lecciones.flatMap(l => l.ex.map(e => [l, e]));
-const ANTES = ['pu-el-1', 'pu-el-2', 'pu-el-3'], TODAS = lecciones.map(l => l.id);
+const ANTES = ['pu-os-1', 'pu-os-2', 'pu-os-3', 'pu-el-1', 'pu-el-2', 'pu-el-3'], TODAS = lecciones.map(l => l.id);
 const J = x => JSON.stringify(x);
 
-test('el mundo 1 de lectura está rehecho: explicación y 8 juegos distintos por lección, con pista', () => {
-  assert.deepEqual(lecciones.slice(0, 3).map(l => l.id).join(), ANTES.join());
+test('los mundos de lectura están rehechos: explicación y 8 juegos distintos por lección, con pista', () => {
+  assert.deepEqual(lecciones.slice(0, 6).map(l => l.id).join(), ANTES.join());
   for (const l of lecciones) {
     assert.ok(EXPLORA[l.id], `${l.id} sin explicación`);
     assert.equal(l.ex.length, 8, l.id);

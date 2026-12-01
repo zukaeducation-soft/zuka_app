@@ -4,6 +4,26 @@
 // encontrarla. Usa las ayudas PU_* de preuda-razonamiento.js.
 
 const PU_LECTURA = [
+  // ---------------- 0 · La oración y sus signos (spec 2026-12-01-vacios-preuda): primero del componente ----------------
+  // Los ejercicios están en preuda-l-oracion.js.
+  { world: 'pu-oracion', title: 'La oración y sus signos', block: 'lectura', lessons: [
+    PU_L('pu-os-1', 'Quién hace qué', [
+      sc(6, 'Una **oración** cuenta algo completo. Su corazón es el **verbo**: la palabra que dice lo que pasa y que cambia con el tiempo.', { title: 'El verbo' }),
+      sc(7, 'Quien hace la acción es el **sujeto**. Se halla preguntando quién, junto al verbo. No siempre va de primero y a veces ni se nombra.', { title: 'El sujeto' }),
+      sc(7, 'Quien recibe la acción suele llevar **a** delante: en «A Rita la llama su hermano», quien llama es el hermano.', { title: 'A quién le pasa' }),
+    ], []),
+    PU_L('pu-os-2', 'Dónde termina una idea', [
+      sc(6, 'El **punto** cierra una idea. La **coma** hace una pausa corta dentro de ella, y según dónde vaya cambia lo que se entiende.', { title: 'Punto y coma' }),
+      sc(7, 'Un dato entre dos comas se puede plegar: lo que queda es la **idea principal**, quién y qué pasa.', { title: 'El dato añadido' }),
+      sc(6, 'En una frase larga se busca primero el verbo principal y su sujeto; lo demás dice cuándo, cómo o con qué dificultad.', { title: 'El esqueleto' }),
+    ], []),
+    PU_L('pu-os-3', 'Palabras que voltean la frase', [
+      sc(6, '**No**, **nunca**, **nadie** y **ninguno** voltean lo que se afirma. Una sola de esas palabras cambia toda la regla.', { title: 'Negar' }),
+      sc(7, '**Solo** limita lo que tiene delante; **salvo** saca un caso de la regla y **a menos que** pone la única condición que la cambia.', { title: 'Limitar y exceptuar' }),
+      sc(6, 'Dos negaciones sobre la misma idea se cancelan: «no es cierto que no llueva» quiere decir que llueve.', { title: 'Doble negación' }),
+    ], []),
+  ] },
+
   // ---------------- 17 · Estrategias de lectura ----------------
   { world: 'pu-estrategias', title: 'Estrategias de lectura', block: 'lectura', lessons: [
     PU_L('pu-el-1', 'Prelectura', [

@@ -1126,3 +1126,75 @@
 .lab-n-a, .lab-n-b { cursor: grab; }
 .lab-menos-a, .lab-menos-b, .lab-mas-a, .lab-mas-b { cursor: pointer; }
 .lab-tabla th small { display: block; font-size: 12px; font-weight: 400; }
+
+/* ---- «La Oración y sus Signos» (js/games/lectura-oracion-escena.js) ---- */
+.os-pic { width: 44px; height: 44px; fill: none; stroke: var(--c-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.os-pic.si { stroke: var(--ok); } .os-pic.no { stroke: var(--bad); stroke-width: 3.2; }
+.os-pic.recibe { stroke: var(--gold); }
+.os-elenco { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.os-actor { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.25; text-align: center; }
+.os-actor.hj-atada { border-color: var(--c-ink); }
+.os-cajas { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.os-cajas > div, .os-hueso > div { display: grid; gap: 6px; align-content: start; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.os-cajas small, .os-hueso small { font-size: 12px; color: var(--mute); text-align: center; }
+.os-cajas .hj-dentro { min-height: 54px; align-content: center; justify-content: center; }
+.os-hueso { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.os-lupa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; justify-items: end; }
+.os-lupa > .hj-hoja { justify-self: stretch; }
+.os-lupa .os-pic { width: 34px; height: 34px; }
+.os-frases p { margin: 0; padding: 4px 0; font-size: 18px; line-height: 2.1; }
+.os-frases p + p { border-top: 1px solid var(--line); }
+.os-frases .hj-t, .os-chorro .hj-t { display: inline-block; padding: 0 2px; }
+.os-frases .hj-t.on { outline: 2px solid var(--c-ink); outline-offset: -1px; border-radius: 999px; }
+.os-chorro p { margin: 0; font-size: 17px; line-height: 2.3; }
+.os-larga > p { margin: 0; font-size: 16px; line-height: 2.1; }
+.hj-esc .os-vivo { margin: 6px 0 0; padding: 8px 12px; border-left: 3px solid var(--c-ink); border-radius: 4px 10px 10px 4px; background: color-mix(in srgb, var(--c) 10%, transparent); font-size: 14.5px; line-height: 1.45; }
+.os-cambio { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.os-oracion { margin: 0; font-size: 16px; line-height: 1.4; }
+.os-flecha { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); gap: 6px; align-items: center; }
+.os-flecha > div { display: grid; justify-items: center; gap: 4px; }
+.os-flecha > div > .hj-z { justify-self: stretch; }
+.os-flecha > div > .hj-z .hj-dentro { justify-content: center; }
+.os-flecha small { font-size: 12px; color: var(--mute); }
+.os-flecha > i { position: relative; height: 2px; background: var(--c-ink); }
+.os-flecha > i::after { content: ''; position: absolute; right: -1px; top: -5px; border-block: 6px solid transparent; border-left: 9px solid var(--c-ink); }
+.os-dib { margin: 0; padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.os-dib svg { display: block; width: 100%; max-width: 360px; margin: 0 auto; fill: none; stroke: var(--c-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.os-dib .fruta { stroke: var(--gold); fill: color-mix(in srgb, var(--gold) 22%, transparent); }
+.os-dib .tenue { stroke: var(--mute); stroke-width: 1.6; }
+.os-margenes p small { display: block; font-size: 12px; color: var(--mute); }
+.os-gente { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.hj-toca .os-gente .hj-t[role=button] { display: grid; justify-items: center; gap: 4px; padding: 10px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.3; text-align: center; text-decoration: none; }
+.hj-toca .os-gente .hj-t.on { border-color: var(--c-ink); background: color-mix(in srgb, var(--c) 20%, var(--card)); }
+.hj-toca .os-gente .hj-t.hj-bien { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--card)); }
+.hj-toca .os-gente .hj-t.hj-mal { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, var(--card)); }
+.os-destinos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.os-destino { display: grid; justify-items: center; gap: 4px; padding: 14px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 15px; text-align: center; }
+.os-destino.d0 .os-pic { stroke: var(--ok); } .os-destino.d1 .os-pic { stroke: var(--bad); }
+.os-fila { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.os-fila p { margin: 0; font-size: 15px; line-height: 1.45; }
+.hj-interruptor-no .os-fila { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.os-vista { display: flex; justify-content: center; align-items: center; gap: 4px; }
+.os-llave { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: 600 15px/1.2 var(--font); cursor: pointer; }
+.os-llave::before { content: ''; width: 34px; height: 18px; border: 1.5px solid var(--mute); border-radius: 999px; background: radial-gradient(circle at 9px 50%, var(--mute) 0 6px, transparent 7px); }
+.os-llave.on { border-color: var(--c-ink); }
+.os-llave.on::before { border-color: var(--c-ink); background: radial-gradient(circle at 23px 50%, var(--c-ink) 0 6px, transparent 7px); }
+.os-llave:focus-visible, .os-hueco:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+.os-movil .os-pide { font-weight: 600; }
+.os-tira { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.os-cuadro { position: relative; display: grid; justify-items: center; gap: 2px; min-width: 76px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 10px; transition: opacity .3s, border-color .3s; }
+.os-cuadro small { font-size: 12px; color: var(--mute); text-align: center; }
+.os-cuadro.foco { border-color: var(--c-ink); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.os-cuadro.duda { border-style: dashed; }
+.os-cuadro.fuera { opacity: .6; }
+.os-cuadro.fuera::after { content: ''; position: absolute; left: 12%; right: 12%; top: 46%; border-top: 3px solid var(--bad); transform: rotate(-24deg); }
+.os-huecos { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 17px; line-height: 1.4; }
+.os-hueco { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 40px; border: 1.5px dashed var(--line); border-radius: 8px; cursor: pointer; }
+.os-hueco.lleno { border-style: solid; border-color: transparent; }
+.os-hueco.over { border-color: var(--c-ink); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.os-movil .os-ficha { min-width: 40px; min-height: 38px; text-align: center; font-size: 18px; }
+.os-mano { display: flex; justify-content: center; min-height: 40px; }
+.hj-fin .os-mano:empty { display: none; }
+.hj-fin .os-llave, .hj-fin .os-hueco, .hj-fin .os-ficha { cursor: default; }
+.hj-arma-vagones .hj-tira { border-left: 3px solid var(--c-ink); }
+.hj-arma-vagones .hj-tira + .hj-tira::before { content: ''; position: absolute; left: 20px; top: -9px; height: 8px; border-left: 2px solid var(--mute); }

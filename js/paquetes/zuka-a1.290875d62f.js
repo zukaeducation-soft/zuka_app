@@ -1446,6 +1446,11 @@ const WORLDS = (() => {
       ${T(80, 68, 'P = 6 / 36', TEAL, 6.5)}${T(80, 20, 'favorables / posibles', INK, 4.8)}`) },
 
     // ---------- Preuniversitario UdeA · Comprensión lectora ----------
+    'pu-oracion': { name: 'La Oración y sus Signos', art: plate('pu-oracion', TEAL, `
+      ${T(58, 34, 'Ana', INK, 8)}${T(84, 34, 'riega', TEAL, 8)}${T(108, 34, 'solo', INK, 6)}
+      ${L('M48 40h20', INK, .8)}${L('M72 40h24', TEAL, 1.8)}${Ld('M100 40h18')}
+      ${A(58, 54, 58, 44, INK, .8)}${T(58, 62, 'quién', INK, 4.8)}${A(84, 54, 84, 44, TEAL, .8)}${T(84, 62, 'qué hace', TEAL, 4.8)}
+      ${C(112, 56, 7, TEAL, 1)}${T(112, 59, ',', TEAL, 10)}${T(30, 36, '¿ ?', INK, 7)}${D(122, 33, 1.8, TEAL)}${T(136, 62, 'no · ni', INK, 5)}`) },
     'pu-estrategias': { name: 'Estrategias de Lectura', art: plate('pu-estrategias', TEAL, `
       ${L('M56 18h48v46H56z', INK, 1)}${L('M62 26h24', TEAL, 1.5)}
       ${[34, 40, 46, 52].map(y => L(`M62 ${y}h36`, INK, .6)).join('')}
