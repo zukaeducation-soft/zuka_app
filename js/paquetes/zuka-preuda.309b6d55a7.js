@@ -2786,6 +2786,279 @@ GAMES['arbol-potencia'] = (() => {
   return { ...game, powersOf };
 })();
 ;
+//#archivo js/games/preuda-cuentas-escena.js
+// Ejercicios de «Cuentas desde Cero» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
+// la tabla, platos y grupos de la división, y puntos decimales. Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta) y
+// proposiciones-escena (XG.renglones, XG.frases). Todo lo que cambia entre una ronda y otra va en `params`.
+(() => {
+  const R = Math.round, N = x => String(R(x * 10000) / 10000);
+  // El aviso del primer lugar que no cuadra: el de su trampa o, si no, el de ese lugar.
+  const avisa = (metas, q, p) => { const i = metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
+  const rango = n => Array.from({ length: Math.max(0, n) }, (_, i) => i);
+  // Casillas que se rellenan arrastrando: cada juego solo dice dónde van y qué se dibuja detrás.
+  const rotula = (nombre, d) => XG.rotula(nombre, {
+    slots: d.slots, fichas: p => p.fichas, metas: d.metas || (p => p.metas), alto: d.alto, fondo: d.fondo, aviso: (q, p) => avisa(d.metas ? d.metas(p) : p.metas, q, p), bien: p => p.ok,
+    texto: p => (d.metas ? d.metas(p) : p.metas).join(', '),
+  });
+
+  // ----------------------------------------------------------------------------------------- pu-ct-1 · sumar y restar por columnas
+  const vale = v => 100 * R(v.c) + 10 * R(v.d) + R(v.u);
+  XG.figura('ct-arma-billetes', {
+    ini: () => ({ c: 0, d: 0, u: 0 }),
+    manijas: p => [{ k: 'c', min: 0, max: p.maxC, paso: 1, et: 'billetes de 100' }, { k: 'd', min: 0, max: p.maxD, paso: 1, et: 'billetes de 10' }, { k: 'u', min: 0, max: 9, paso: 1, et: 'monedas de 1' }],
+    ok: (v, p) => vale(v) === p.meta,
+    sol(p) { for (let c = Math.min(p.maxC, Math.floor(p.meta / 100)); c >= 0; c--) { const r = p.meta - 100 * c, d = Math.min(p.maxD, Math.floor(r / 10)), u = r - 10 * d; if (u <= 9) return { c, d, u }; } return null; },
+    texto: p => { const s = GAMES['ct-arma-billetes'].solve(p); return `${s.c} de 100, ${s.d} de 10 y ${s.u} de 1`; }, alto: () => 270, ms: 900, pie: 'Mueve las tres filas.',
+    dib(v, K, p, f) {
+      let h = rango(R(v.c)).map(i => K.r(12 + i * 50, 8, 44, 24, 'fg', 4) + K.t(34 + i * 50, 25, '100', 's')).join('');
+      h += rango(R(v.d)).map(i => { const x = 12 + (i % 10) * 30, y = 40 + Math.floor(i / 10) * 24; return K.r(x, y, 26, 19, 'fa', 3) + K.t(x + 13, y + 14, '10', 's'); }).join('');
+      h += rango(R(v.u)).map(i => K.c(22 + i * 24, 102, 10, 'ff') + K.t(22 + i * 24, 107, '1', 's')).join('');
+      return h + K.f(f, K.t(328, 26, vale(v), 'b ta', 'end'));
+    },
+    aviso: (v, p) => { const t = vale(v), d = Math.abs(t - p.meta); return `Así tienes ${t}: ${t < p.meta ? 'faltan' : 'sobran'} ${d}.`; },
+    bien: v => `${R(v.c)} de 100, ${R(v.d)} de 10 y ${R(v.u)} de 1 suman ${vale(v)}.`,
+  });
+
+  XG.cuenta('ct-valor-puesto', 62, (K, p) => p.digs.map((t, i) => { const x = R(170 + (i - (p.digs.length - 1) / 2) * (324 / p.digs.length)); return K.r(x - 24, 8, 48, 46, 'fc', 8) + K.t(x, 40, t, 'B'); }).join(''));
+
+  // Columnas de centenas, decenas y sueltas con sus piezas.
+  const COL = [58, 170, 282];
+  const columnas = (K, c, d, u) => ['centenas', 'decenas', 'sueltas'].map((t, i) => K.t(COL[i], 14, t, 's tm')).join('')
+    + rango(c).map(i => K.r(COL[0] - 40 + (i % 3) * 28, 24 + Math.floor(i / 3) * 28, 24, 24, 'fg', 3)).join('')
+    + rango(d).map(i => K.r(COL[1] - 46 + (i % 10) * 9.4, 24 + Math.floor(i / 10) * 34, 6.5, 28, 'fa', 2)).join('')
+    + rango(u).map(i => K.c(COL[2] - 32 + (i % 5) * 16, 29 + Math.floor(i / 5) * 12.5, 5, 'ff')).join('')
+    + K.l(114, 20, 114, 118, 'lm d') + K.l(226, 20, 226, 118, 'lm d');
+  const funde = (v, p) => { const a = R(v.a), b = R(v.b); return [p.c + b, p.d + a - 10 * b, p.u - 10 * a]; };
+  XG.figura('ct-funde-diez', {
+    ini: () => ({ a: 0, b: 0 }),
+    manijas: p => [{ k: 'a', min: 0, max: 2, paso: 1, et: 'paquetes de diez sueltas', limita: v => p.u - 10 * v.a >= 0 && p.d + v.a - 10 * v.b >= 0 }, { k: 'b', min: 0, max: 2, paso: 1, et: 'paquetes de diez decenas', limita: v => p.d + v.a - 10 * v.b >= 0 }],
+    ok: (v, p) => { const [, d, u] = funde(v, p); return u >= 0 && d >= 0 && u < 10 && d < 10; },
+    sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
+    texto: p => { const [c, d, u] = funde(GAMES['ct-funde-diez'].solve(p), p); return `${c} centenas, ${d} decenas y ${u} sueltas`; }, alto: () => 236, ms: 900, pie: 'Cambia cada grupo de diez por una pieza más grande.',
+    dib(v, K, p, f) { const [c, d, u] = funde(v, p); return columnas(K, c, d, u) + [c, d, u].map((n, i) => K.t(COL[i], 134, n, 'b')).join('') + K.f(f, K.t(330, 134, 100 * c + 10 * d + u, 'b ta', 'end')); },
+    aviso: (v, p) => { const [, d, u] = funde(v, p); return u > 9 ? `Quedan ${u} sueltas: con diez de ellas se arma otra decena.` : `Quedan ${d} decenas: con diez de ellas se arma una centena.`; },
+    bien: (v, p) => { const [c, d, u] = funde(v, p); return `Ninguna columna pasa de 9: el número es ${100 * c + 10 * d + u}.`; },
+  });
+
+  const rota = (v, p) => { const k = R(v.k), j = R(v.j); return [p.c - k, p.d + 10 * k - j, p.u + 10 * j]; };
+  const justo = p => { const j = Math.max(0, Math.ceil((p.q[2] - p.u) / 10)); return { k: Math.max(0, Math.ceil((p.q[1] - (p.d - j)) / 10)), j }; };
+  XG.figura('ct-rompe-diez', {
+    ini: () => ({ k: 0, j: 0 }),
+    manijas: p => [{ k: 'k', min: 0, max: 2, paso: 1, et: 'centenas que rompes', limita: v => p.c - v.k >= 0 && p.d + 10 * v.k - v.j >= 0 }, { k: 'j', min: 0, max: 2, paso: 1, et: 'decenas que rompes', limita: v => p.d + 10 * v.k - v.j >= 0 }],
+    ok: (v, p) => { const s = justo(p); return v.k === s.k && v.j === s.j; }, sol: p => justo(p),
+    texto: p => { const s = justo(p); return `se rompen ${s.k} ${s.k === 1 ? 'centena' : 'centenas'} y ${s.j} ${s.j === 1 ? 'decena' : 'decenas'}`; }, alto: () => 256, ms: 900, pie: 'Rompe solo lo necesario para poder quitar.',
+    dib(v, K, p, f) {
+      const c = rota(v, p);
+      return columnas(K, ...c) + c.map((n, i) => K.t(COL[i], 134, `${n}, quitar ${p.q[i]}`, 's') + K.f(f, K.t(COL[i], 151, n >= p.q[i] ? `queda ${n - p.q[i]}` : 'no alcanza', n >= p.q[i] ? 's to' : 's tf'))).join('');
+    },
+    aviso: (v, p) => { const [, d, u] = rota(v, p); return u < p.q[2] ? `En las sueltas hay ${u} y hay que quitar ${p.q[2]}: rompe una decena.` : d < p.q[1] ? `Hay ${d} decenas y hay que quitar ${p.q[1]}: rompe una centena.` : 'Alcanza, pero rompiste de más: rompe solo lo necesario.'; },
+    bien: (v, p) => { const c = rota(v, p); return `Ahora alcanza en cada columna: quedan ${c.reduce((a, n, i) => a + (n - p.q[i]) * 10 ** (2 - i), 0)}.`; },
+  });
+
+  // Suma con cifras borradas: «?» marca las casillas, de arriba abajo y de izquierda a derecha.
+  const CX = [150, 200, 250], CY = [32, 80, 138];
+  const huecos = p => p.filas.flatMap((r, i) => r.map((c, j) => (c === '?' ? [CX[j], CY[i]] : null)).filter(Boolean));
+  rotula('ct-cifra-escondida', {
+    slots: p => huecos(p).map(([x, y]) => ({ x, y, w: 40, h: 38 })), alto: () => 168,
+    fondo: (K, p, f) => rango(3).map(k => K.f(3 * f - k, K.r(CX[2 - k] - 23, 8, 46, 154, 'fn', 10))).join('')
+      + p.filas.map((r, i) => r.map((c, j) => (c === '?' ? '' : K.t(CX[j], CY[i] + 9, c, 'B'))).join('')).join('')
+      + K.t(100, 89, p.sg, 'b') + K.l(86, 108, 282, 108),
+  });
+  XG.frases('ct-resta-comprobada');
+
+  // En movimiento: la ficha salta por la recta de 0 a 1000 hasta el resultado.
+  XG.tiros('ct-tira-recta', {
+    perilla: () => ({ et: 'Número donde cae', min: 0, max: 100, cara: v => v * 10, lee: v => `${v * 10}` }), meta: t => t.r / 10, alto: 150, ms: 1500,
+    dib(t, v, K, p, f) {
+      const X = n => 22 + n * 0.296;
+      let h = K.t(170, 28, t.s, 'B ta') + K.l(14, 104, 326, 104);
+      for (let n = 0; n <= 1000; n += 100) h += K.l(X(n), n % 200 ? 100 : 96, X(n), n % 200 ? 108 : 112, 'lm') + (n % 200 ? '' : K.t(X(n), 130, n, 's tm'));
+      if (v == null) return h + K.c(X(0), 104, 8, 'fa');
+      const n = v * 10, x = X(n * f);
+      return h + K.c(x, 104 - 46 * Math.sin(Math.PI * f), 8, f >= 1 ? (n === t.r ? 'fo' : 'ff') : 'fa') + K.f(f >= 1 ? 1 : 0, K.t(Math.max(30, Math.min(310, x)), 82, n, 'b'));
+    },
+    falla: (t, v) => t.e?.[v * 10] || (v * 10 > t.r ? `Cayó en ${v * 10}: te pasaste.` : `Cayó en ${v * 10}: te quedaste corto.`),
+    cuenta: t => `$${t.c} = ${t.r}$`, pie: 'Estira hasta el resultado y suelta: la ficha salta.',
+  });
+
+  // ---------------------------------------------------------------------------------------------- pu-ct-2 · tablas y multiplicación
+  const OX = 70, OY = 14, U = 18;
+  XG.figura('ct-estira-rectangulo', {
+    ini: () => ({ w: 1, h: 1 }),
+    manijas: () => [{ k: ['w', 'h'], min: [1, 1], max: [10, 10], paso: [1, 1], en: v => [OX + v.w * U, OY + v.h * U], de: (x, y) => [(x - OX) / U, (y - OY) / U] }],
+    ok: (v, p) => v.w * v.h === p.n && v.w > v.h && v.h > 1,
+    sol(p) { for (let h = 2; h <= 10; h++) for (let w = h + 1; w <= 10; w++) if (w * h === p.n) return { w, h }; return null; },
+    texto: p => { const s = GAMES['ct-estira-rectangulo'].solve(p); return `${s.h} filas de ${s.w}`; }, alto: () => 228, ms: 900, pie: 'Arrastra la esquina que brilla.',
+    dib(v, K, p, f) {
+      const w = R(v.w), h = R(v.h);
+      let s = rango(11).map(i => K.l(OX + i * U, OY, OX + i * U, OY + 10 * U, 'ls') + K.l(OX, OY + i * U, OX + 10 * U, OY + i * U, 'ls')).join('');
+      s += K.r(OX, OY, v.w * U, v.h * U, 'fa', 2) + rango(w - 1).map(i => K.l(OX + (i + 1) * U, OY, OX + (i + 1) * U, OY + h * U, 'lr')).join('') + rango(h - 1).map(i => K.l(OX, OY + (i + 1) * U, OX + w * U, OY + (i + 1) * U, 'lr')).join('');
+      return s + K.t(OX + 5 * U, OY + 10 * U + 24, `${w} de ancho`, 's ta') + K.t(OX - 8, OY + 5 * U, `${h} filas`, 's tg', 'end') + K.f(f, K.t(296, 110, w * h, 'B ta'));
+    },
+    aviso: (v, p) => (v.w * v.h !== p.n ? `Ese rectángulo tiene ${v.w * v.h} casillas y se piden ${p.n}.` : v.h < 2 ? 'Una sola fila no vale: se piden al menos dos.' : 'Tiene las casillas, pero debe ser más ancho que alto.'),
+    bien: v => `${v.h} filas de ${v.w} son ${v.w * v.h} casillas.`,
+  });
+
+  const SR = i => [i % 2 ? 254 : 86, 32 + Math.floor(i / 2) * 60];
+  XG.marca('ct-todos-rectangulos', {
+    sitios: p => p.casos.map((_, i) => ({ x: SR(i)[0], y: SR(i)[1], w: 160, h: 54 })), alto: p => Math.ceil(p.casos.length / 2) * 60 + 6,
+    nombre: (p, i) => `${p.casos[i][0]} filas de ${p.casos[i][1]}`,
+    cara(K, p, i) { const [x, y] = SR(i), [a, b] = p.casos[i], c = Math.min(84 / b, 40 / a, 6), x0 = x - 12, y0 = y - a * c / 2; return K.t(x - 46, y + 5, `${a} × ${b}`) + K.r(x0, y0, b * c, a * c, 'fa', 1) + rango(b - 1).map(j => K.l(x0 + (j + 1) * c, y0, x0 + (j + 1) * c, y0 + a * c, 'lr')).join('') + rango(a - 1).map(j => K.l(x0, y0 + (j + 1) * c, x0 + b * c, y0 + (j + 1) * c, 'lr')).join(''); },
+    sol: p => rango(p.casos.length).filter(i => p.casos[i][0] * p.casos[i][1] === p.n),
+    aviso(on, p) { const i = on.findIndex((x, k) => x && p.casos[k][0] * p.casos[k][1] !== p.n); return i >= 0 ? `${p.casos[i][0]} × ${p.casos[i][1]} son ${p.casos[i][0] * p.casos[i][1]} casillas, no ${p.n}.` : 'Falta alguno: mira también los acostados y los muy largos.'; },
+    bien: p => p.ok, texto: p => p.casos.filter(([a, b]) => a * b === p.n).map(([a, b]) => `${a} × ${b}`).join(', '), pie: 'Toca todos los rectángulos pedidos. Otro toque los quita.',
+  });
+
+  const TX = c => 127 + c * 72, TY = r => 64 + r * 44;
+  rotula('ct-tabla-huecos', {
+    slots: p => p.huecos.map(([r, c]) => ({ x: TX(c), y: TY(r), w: 54, h: 36 })), metas: p => p.huecos.map(([r, c]) => String(p.filas[r] * p.cols[c])), alto: p => p.filas.length * 44 + 48,
+    fondo: (K, p, f) => K.t(58, 24, '×', 'b tm') + p.cols.map((c, j) => K.t(TX(j), 24, c, 'b ta')).join('') + p.filas.map((n, r) => K.t(58, TY(r) + 6, n, 'b tg') + p.cols.map((c, j) => K.r(TX(j) - 33, TY(r) - 21, 66, 42, 'fn', 8) + (p.huecos.some(([a, b]) => a === r && b === j) ? K.f(f, K.r(TX(j) - 33, TY(r) - 21, 66, 42, 'fa', 8)) : K.t(TX(j), TY(r) + 6, n * c))).join('')).join('') + K.l(36, 38, 330, 38, 'lm') + K.l(82, 10, 82, TY(p.filas.length - 1) + 22, 'lm'),
+  });
+
+  // Tres montones: la misma fila de arriba, cada vez el doble de columnas.
+  XG.cuenta('ct-dobla-tabla', 80, (K, p) => p.g.map((g, i) => { const x = 170 + (i - 1) * 108; return rango(g).map(c => rango(p.b).map(r => K.c(x - (g - 1) * 4.2 + c * 8.4, 8 + r * 7.4, 2.9, i === 2 ? 'fg' : 'fa')).join('')).join('') + K.t(x, 76, `${g} × ${p.b}`, 's'); }).join(''));
+
+  const partes = n => [n - (n % 10), n % 10];
+  const BX = [26, 226, 316], BY = [30, 134, 186];
+  rotula('ct-bloques-producto', {
+    slots: () => [[126, 82], [271, 82], [126, 160], [271, 160]].map(([x, y]) => ({ x, y, w: 62, h: 36 })).concat({ x: 170, y: 218, w: 84, h: 38 }),
+    metas: p => { const [at, au] = partes(p.a), [bt, bu] = partes(p.b); return [at * bt, at * bu, au * bt, au * bu, p.a * p.b].map(String); }, alto: () => 242,
+    fondo(K, p, f) {
+      const [at, au] = partes(p.a), [bt, bu] = partes(p.b);
+      const caja = (i, j, cl) => K.r(BX[j], BY[i], BX[j + 1] - BX[j], BY[i + 1] - BY[i], cl, 3);
+      return [[0, 0], [0, 1], [1, 0], [1, 1]].map(([i, j], k) => caja(i, j, 'fc') + K.f(4 * f - k, caja(i, j, k % 3 ? 'fg' : 'fa'))).join('')
+        + K.t(126, 22, bt, 'ta') + K.t(271, 22, bu, 'ta') + K.t(20, 87, at, 'tg', 'end') + K.t(20, 165, au, 'tg', 'end') + K.t(114, 223, 'total', 's tm', 'end');
+    },
+  });
+
+  rotula('ct-producto-dos-cifras', {
+    slots: () => [{ x: 244, y: 106, w: 84, h: 38 }, { x: 244, y: 152, w: 84, h: 38 }, { x: 244, y: 210, w: 84, h: 38 }],
+    metas: p => [p.a * (p.b % 10), p.a * (p.b - (p.b % 10)), p.a * p.b].map(String), alto: () => 234,
+    fondo: (K, p, f) => K.t(274, 34, p.a, 'B', 'end') + K.t(274, 68, `× ${p.b}`, 'B', 'end') + K.l(178, 80, 306, 80) + K.l(178, 180, 306, 180)
+      + K.t(188, 111, `${p.a} × ${p.b % 10}`, '', 'end') + K.t(188, 157, `${p.a} × ${p.b - (p.b % 10)}`, '', 'end') + K.t(188, 215, 'se suman', 's tm', 'end') + K.f(f, K.r(196, 83, 96, 94, 'fn', 8)),
+  });
+
+  XG.tiros('ct-lanza-tablas', {
+    perilla: () => ({ et: 'Casillas que lanzas', min: 0, max: 100, cara: v => v, lee: v => `${v}` }), meta: t => t.r, alto: 178, ms: 1500,
+    dib(t, v, K, p, f) {
+      const n = v == null ? 0 : R(v * f), filas = Math.max(t.a, Math.ceil((v || 0) / t.b)), s = Math.min(14, 134 / filas, 280 / t.b), x0 = 170 - t.b * s / 2;
+      return K.r(x0 - 3, 7, t.b * s + 6, t.a * s + 6, 'fn', 4) + rango(n).map(i => K.c(x0 + (i % t.b + 0.5) * s, 10 + (Math.floor(i / t.b) + 0.5) * s, s * 0.36, i < t.r ? (f >= 1 && v === t.r ? 'fo' : 'fa') : 'ff')).join('')
+        + K.t(170, 168, `${t.a} filas de ${t.b}`, 'ta');
+    },
+    falla: (t, v) => (v > t.r ? `${v} no cabe en el rectángulo: se pasó.` : `Con ${v} quedan casillas vacías.`), cuenta: t => `$${t.c} = ${t.r}$`, pie: 'Estira hasta el producto y suelta: caen las casillas.',
+  });
+
+  // -------------------------------------------------------------------------------------------------------- pu-ct-3 · dividir
+  XG.figura('ct-reparte-platos', {
+    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.max, paso: 1, et: 'galletas en cada plato', limita: v => v.a * p.k <= p.n }],
+    ok: (v, p) => v.a === Math.floor(p.n / p.k), sol: p => ({ a: Math.floor(p.n / p.k) }), texto: p => `${Math.floor(p.n / p.k)} por plato y sobran ${p.n % p.k}`, alto: () => 220, ms: 900, pie: 'Reparte lo máximo posible, igual en cada plato.',
+    dib(v, K, p, f) {
+      const a = R(v.a), w = Math.min(72, 320 / p.k), queda = p.n - a * p.k;
+      let h = rango(p.k).map(i => { const x = 170 + (i - (p.k - 1) / 2) * (w + 6); return K.r(x - w / 2, 8, w, 66, 'fn', 22) + rango(a).map(j => K.c(x - 16 + (j % 3) * 16, 24 + Math.floor(j / 3) * 16, 6, j * p.k + i < p.n ? 'fg' : 'fn')).join(''); }).join('');
+      h += K.t(20, 94, 'en el montón', 's tm', 'start') + rango(queda).map(i => K.c(24 + (i % 16) * 19, 110 + Math.floor(i / 16) * 18, 6, 'fa')).join('');
+      return h + K.f(f, K.t(320, 94, queda < 0 ? `faltan ${-queda}` : `quedan ${queda}`, 's tg', 'end'));
+    },
+    aviso: (v, p) => (v.a * p.k > p.n ? `Para poner ${v.a} en cada plato se necesitan ${v.a * p.k} y solo hay ${p.n}.` : `Quedan ${p.n - v.a * p.k} en el montón: alcanza para una más en cada plato.`), bien: (v, p) => `${v.a} en cada plato y sobran ${p.n - v.a * p.k}, que no alcanzan para otra vuelta.`,
+  });
+
+  XG.figura('ct-arma-grupos', {
+    ini: () => ({ g: 0 }), manijas: p => [{ k: 'g', min: 0, max: p.max, paso: 1, et: 'grupos armados', limita: v => v.g * p.d <= p.n }],
+    ok: (v, p) => v.g === Math.floor(p.n / p.d), sol: p => ({ g: Math.floor(p.n / p.d) }), texto: p => `${Math.floor(p.n / p.d)} grupos y sobran ${p.n % p.d}`, alto: () => 214, ms: 900, pie: 'Arma todos los grupos completos que se pueda.',
+    dib(v, K, p, f) {
+      const g = R(v.g);
+      return rango(p.n).map(i => { const x = 35 + (i % 10) * 30, y = 18 + Math.floor(i / 10) * 25, k = Math.floor(i / p.d), en = k < g; return K.c(x, y, 9, en ? (k % 2 ? 'fg' : 'fa') : 'fc') + (en ? K.t(x, y + 4, k + 1, 's') : ''); }).join('')
+        + K.t(24, 140, `grupos de ${p.d}: ${g}`, 's ta', 'start') + K.f(f, K.t(316, 140, g * p.d > p.n ? `faltan ${g * p.d - p.n}` : `sueltas: ${p.n - g * p.d}`, 's tg', 'end'));
+    },
+    aviso: (v, p) => (v.g * p.d > p.n ? `${v.g} grupos de ${p.d} piden ${v.g * p.d} y solo hay ${p.n}: el último queda incompleto.` : `Quedan ${p.n - v.g * p.d} sueltas: todavía sale otro grupo de ${p.d}.`), bien: (v, p) => `${v.g} grupos de ${p.d} y sobran ${p.n - v.g * p.d}.`,
+  });
+
+  // División larga de un número de tres cifras entre una: cada paso reparte una columna y «baja» la siguiente.
+  const larga = (n, d) => { const c = String(n).split('').map(Number), q1 = Math.floor(c[0] / d), p2 = (c[0] % d) * 10 + c[1], q2 = Math.floor(p2 / d), p3 = (p2 % d) * 10 + c[2], q3 = Math.floor(p3 / d); return [q1, p2, q2, p3, q3, p3 % d].map(String); };
+  rotula('ct-division-larga', {
+    slots: () => [{ x: 224, y: 30, w: 38, h: 38 }, { x: 250, y: 108, w: 56, h: 38 }, { x: 268, y: 30, w: 38, h: 38 }, { x: 250, y: 154, w: 56, h: 38 }, { x: 312, y: 30, w: 38, h: 38 }, { x: 250, y: 200, w: 56, h: 38 }],
+    metas: p => larga(p.n, p.d), alto: () => 224,
+    fondo(K, p, f) { const c = String(p.n).split(''); return c.map((t, i) => K.t(36 + i * 34, 40, t, 'B') + K.f(3 * f - i, K.r(21 + i * 34, 14, 30, 36, 'fn', 8))).join('') + K.t(160, 38, `÷ ${p.d}`, 'b ta') + K.t(268, 66, 'cociente', 's tm') + K.t(214, 113, `sobra, y baja el ${c[1]}:`, '', 'end') + K.t(214, 159, `sobra, y baja el ${c[2]}:`, '', 'end') + K.t(214, 205, 'al final sobra:', '', 'end'); },
+  });
+  XG.cuenta('ct-devuelve-dividendo', 56, (K, p) => K.t(170, 24, p.s, 'ta') + K.t(170, 46, p.s2, 's tm'));
+  XG.frases('ct-division-comprobada');
+  XG.renglones('ct-que-hago-residuo', { w: 52, x: 296 });
+
+  XG.tiros('ct-lanza-cociente', {
+    perilla: () => ({ et: 'Grupos completos', min: 0, max: 20, cara: v => v, lee: v => `${v}` }), meta: t => t.r, alto: 150, ms: 1600,
+    dib(t, v, K, p, f) {
+      const u = 280 / t.n, k = v == null ? 0 : v * f;
+      let h = K.t(170, 28, `${t.n} en grupos de ${t.d}`, 'b ta') + K.r(24, 56, 280, 40, 'fn', 4);
+      for (let i = 0; i < Math.ceil(k - 1e-9); i++) { const a = i * t.d * u, w = Math.min(1, k - i) * t.d * u, pasa = (i + 1) * t.d > t.n; h += K.r(24 + a + 0.5, 60, w - 1, 32, pasa ? 'ff' : i % 2 ? 'fg' : 'fa', 2); }
+      return h + K.l(304, 48, 304, 106, 'lg gr') + K.t(304, 124, t.n, 's tg') + K.t(24, 124, '0', 's tm') + (v != null && f >= 1 ? K.t(164, 140, `${v} × ${t.d} = ${v * t.d}`, v === t.r ? 's to' : 's tf') : '');
+    },
+    falla: (t, v) => (v * t.d > t.n ? `${v} grupos de ${t.d} son ${v * t.d}: se pasa de ${t.n}.` : `${v} grupos son ${v * t.d}: sobran ${t.n - v * t.d} y todavía cabe otro.`), cuenta: t => `$${t.c} = ${t.r}$`, pie: 'Estira hasta el número de grupos y suelta.',
+  });
+
+  // ------------------------------------------------------------------------------------------------------- pu-ct-4 · decimales
+  const PA = 4, DX = c => 54 + c * 32;   // columna donde está el punto del número de arriba
+  const cifras = (K, s, punto, y, cls = 'B') => s.split('').map((c, i) => K.t(DX(punto - s.indexOf('.') + i), y, c, cls)).join('');
+  XG.figura('ct-alinea-puntos', {
+    ini: p => ({ k: PA + (p.a.length - p.a.indexOf('.')) - (p.b.length - p.b.indexOf('.')) }),   // las últimas cifras, una debajo de otra
+    manijas: () => [{ k: 'k', min: 2, max: 6, paso: 1, et: 'mueve el número de abajo', rot: () => '↔' }],
+    ok: v => v.k === PA, sol: () => ({ k: PA }), texto: p => `punto debajo de punto: la suma es ${p.suma}`, alto: () => 200, ms: 900, pie: 'Desliza el número de abajo.',
+    dib(v, K, p, f) {
+      const k = R(v.k);
+      return cifras(K, p.a, PA, 42) + cifras(K, p.b, v.k, 88) + K.t(28, 88, '+', 'b') + K.l(20, 102, 322, 102)
+        + K.f(f, k === PA ? cifras(K, p.suma, PA, 136, 'B to') : K.t(170, 134, 'columnas mezcladas', 'tf'));
+    },
+    aviso: () => 'Quedaron mezclados décimos con unidades: pon un punto justo debajo del otro.', bien: (v, p) => `Cada cifra con las de su mismo tamaño: ${p.a} + ${p.b} = ${p.suma}.`,
+  });
+
+  const PIEZAS = [5000, 1000, 100, 50], KS = ['a', 'b', 'c', 'e'];
+  const cambio = p => R((p.paga - p.vale) * 1000);
+  const justaDevuelta = p => { let r = cambio(p); const s = {}; PIEZAS.forEach((v, i) => { const n = Math.min(p.max[i], Math.floor(r / v)); s[KS[i]] = n; r -= n * v; }); return s; };
+  const suma = v => PIEZAS.reduce((s, x, i) => s + x * R(v[KS[i]]), 0), cuantas = v => KS.reduce((s, k) => s + R(v[k]), 0);
+  XG.figura('ct-devuelta-monedas', {
+    ini: () => ({ a: 0, b: 0, c: 0, e: 0 }),
+    manijas: p => ['billetes de 5 mil', 'billetes de 1 mil', 'monedas de 0.1 mil', 'monedas de 0.05 mil'].map((et, i) => ({ k: KS[i], min: 0, max: p.max[i], paso: 1, et })),
+    ok: (v, p) => suma(v) === cambio(p) && cuantas(v) === cuantas(justaDevuelta(p)), sol: justaDevuelta,
+    texto: p => { const s = justaDevuelta(p); return PIEZAS.map((x, i) => (s[KS[i]] ? `${s[KS[i]]} de ${N(x / 1000)}` : '')).filter(Boolean).join(', ') + ' (mil)'; }, alto: () => 290, ms: 900, pie: 'Arma la devuelta con la menor cantidad de piezas.',
+    dib(v, K, p, f) {
+      let h = K.t(170, 15, `compra ${p.vale} mil, pagas ${p.paga} mil`, 's ta');
+      h += rango(R(v.a)).map(i => K.r(10 + i * 46, 28, 42, 24, 'fg', 4) + K.t(31 + i * 46, 45, '5', 's')).join('') + rango(R(v.b)).map(i => K.r(158 + i * 34, 28, 30, 24, 'fa', 4) + K.t(173 + i * 34, 45, '1', 's')).join('');
+      h += rango(R(v.c)).map(i => K.c(22 + i * 22, 72, 10, 'ff') + K.t(22 + i * 22, 76, '.1', 's')).join('') + rango(R(v.e)).map(i => K.c(240 + i * 30, 72, 13, 'fc') + K.t(240 + i * 30, 76, '.05', 's')).join('');
+      return h + K.f(f, K.t(170, 100, `entregas ${N(suma(v) / 1000)} mil`, suma(v) === cambio(p) ? 's to' : 's tf'));
+    },
+    aviso: (v, p) => { const t = suma(v), d = N(Math.abs(t - cambio(p)) / 1000); return t === cambio(p) ? 'El valor es justo, pero se puede con menos piezas: usa primero las grandes.' : `Entregas ${N(t / 1000)} mil: ${t < cambio(p) ? 'faltan' : 'sobran'} ${d} mil.`; },
+    bien: (v, p) => `La devuelta es ${N(cambio(p) / 1000)} mil, con ${cuantas(v)} piezas.`,
+  });
+
+  // Rectángulo de a × b (una cifra entera y una decimal), cortado en enteros y décimos. 110 puntos por unidad.
+  const ent = x => [Math.floor(x), R((x - Math.floor(x)) * 10) / 10];
+  rotula('ct-area-decimales', {
+    slots(p) { const [at] = ent(p.a), [bt] = ent(p.b), x = [36 + bt * 55, 36 + bt * 110 + ent(p.b)[1] * 55], y = [28 + at * 55, 28 + at * 110 + ent(p.a)[1] * 55]; return [[0, 0], [1, 0], [0, 1], [1, 1]].map(([i, j]) => ({ x: R(x[i]), y: R(y[j]), w: 44, h: 36 })).concat({ x: 170, y: 218, w: 84, h: 38 }); },
+    metas: p => { const [at, au] = ent(p.a), [bt, bu] = ent(p.b); return [at * bt, at * bu, au * bt, au * bu, p.a * p.b].map(N); }, alto: () => 242,
+    fondo(K, p, f) {
+      const [at, au] = ent(p.a), [bt, bu] = ent(p.b), W = p.b * 110, H = p.a * 110, xm = 36 + bt * 110, ym = 28 + at * 110;
+      let h = [[36, 28, xm - 36, ym - 28], [xm, 28, 36 + W - xm, ym - 28], [36, ym, xm - 36, 28 + H - ym], [xm, ym, 36 + W - xm, 28 + H - ym]].map(([x, y, w, a], k) => K.r(x, y, w, a, 'fc', 2) + K.f(4 * f - k, K.r(x, y, w, a, k % 3 ? 'fg' : 'fa', 2))).join('');
+      h += rango(R(p.b * 10) - 1).map(i => K.l(36 + (i + 1) * 11, 28, 36 + (i + 1) * 11, 28 + H, 'ls')).join('') + rango(R(p.a * 10) - 1).map(i => K.l(36, 28 + (i + 1) * 11, 36 + W, 28 + (i + 1) * 11, 'ls')).join('');
+      return h + K.l(xm, 24, xm, 28 + H, 'gr') + K.l(32, ym, 36 + W, ym, 'gr') + K.t(36 + bt * 55, 18, bt, 'ta') + K.t(xm + bu * 55, 18, N(bu), 'ta') + K.t(28, 33 + at * 55, at, 'tg', 'end') + K.t(30, ym + au * 55 + 5, N(au), 's tg', 'end') + K.t(114, 223, 'total', 's tm', 'end');
+    },
+  });
+  XG.cuenta('ct-reparte-decimales', 56, (K, p) => rango(p.n).map(i => { const x = 170 + (i - (p.n - 1) / 2) * 34; return K.c(x, 18, 9, 'fa') + K.r(x - 10, 30, 20, 16, 'fa', 7); }).join(''));
+  XG.renglones('ct-punto-estima', { w: 70, x: 282 });
+  XG.frases('ct-compara-decimales');
+
+  XG.tiros('ct-lanza-decimal', {
+    perilla: () => ({ et: 'Número donde cae', min: 0, max: 100, cara: v => N(v / 20), lee: v => N(v / 20) }), meta: t => R(t.r * 20), alto: 150, ms: 1500,
+    dib(t, v, K, p, f) {
+      const X = n => 20 + n * 60;
+      let h = K.t(170, 28, t.s, 'B ta') + K.l(12, 104, 328, 104);
+      for (let i = 0; i <= 50; i++) h += K.l(X(i / 10), i % 10 ? 101 : 95, X(i / 10), i % 10 ? 107 : 113, 'lm') + (i % 10 ? '' : K.t(X(i / 10), 131, i / 10, 's tm'));
+      if (v == null) return h + K.c(X(0), 104, 7, 'fa');
+      const n = v / 20, x = X(n * f);
+      return h + K.c(x, 104 - 46 * Math.sin(Math.PI * f), 7, f >= 1 ? (v === R(t.r * 20) ? 'fo' : 'ff') : 'fa') + K.f(f >= 1 ? 1 : 0, K.t(Math.max(30, Math.min(310, x)), 80, N(n), 'b'));
+    },
+    falla: (t, v) => t.e?.[N(v / 20)] || (v / 20 > t.r ? `Cayó en ${N(v / 20)}: te pasaste.` : `Cayó en ${N(v / 20)}: te quedaste corto.`),
+    cuenta: t => `$${t.c} = ${N(t.r)}$`, pie: 'Estira hasta el resultado y suelta: la ficha salta.',
+  });
+})();
+;
 //#archivo js/games/suma-poligono.js
 // Parte el polígono (Preuniversitario UdeA, pu-ge-1; spec 2026-11-18-preuda-geometria): por qué los ángulos de un
 // polígono de n lados suman (n − 2)·180°. Desde el vértice marcado se arrastran diagonales hasta los demás vértices:
@@ -3072,6 +3345,806 @@ GAMES['capas-operacion'] = (() => {
     },
   }), { parse, legal, why, apply, show, value });
 })();
+;
+//#archivo js/explora-pu-ct-1.js
+// Preuniversitario · pu-ct-1 «Sumar y restar por columnas» (Explora muy detallada, spec 2026-12-01-lecciones-detalladas): para quien
+// casi no sabe nada. Piezas de 100, 10 y 1; llevar, prestar, comprobar y ubicar en la recta. Los ejercicios van intercalados.
+// Los ejemplos no son los de los ejercicios.
+{
+  const R = Math.round, rango = n => Array.from({ length: Math.max(0, R(n)) }, (_, i) => i);
+  // Tres columnas de piezas: centenas (cuadros), decenas (barras) y unidades (puntos).
+  const piezas = (v, K) => {
+    let h = K.t(170, 20, v.t || '', 'ta') + ['centenas', 'decenas', 'unidades'].map((n, i) => K.t([62, 172, 282][i], 42, n, 's tm')).join('');
+    h += rango(v.c).map(i => K.r(18 + (i % 3) * 31, 52 + Math.floor(i / 3) * 31, 27, 27, 'fg', 3)).join('');
+    h += rango(v.d).map(i => K.r(127 + (i % 10) * 9.2, 52 + Math.floor(i / 10) * 38, 6, 32, 'fa', 2)).join('');
+    h += rango(v.u).map(i => K.c(250 + (i % 5) * 16, 59 + Math.floor(i / 5) * 18, 6, 'ff')).join('');
+    h += K.l(116, 32, 116, 150, 'lm d') + K.l(228, 32, 228, 150, 'lm d');
+    h += [v.c, v.d, v.u].map((n, i) => K.t([62, 172, 282][i], 162, R(n), 'b')).join('');
+    return h + K.t(170, 188, v.r || '', 'b tg');
+  };
+  // Cuenta en vertical: a y b en columnas C, D y U. v.k = columnas del resultado que ya se ven (desde la derecha);
+  // v.m2, v.m1, v.m0: lo que se anota arriba de las centenas, decenas y unidades (lo que se lleva o lo que queda al prestar).
+  const CX = [140, 190, 240];
+  const cuenta = (a, b, res, sg) => (v, K) => {
+    const col = (s, y, cls) => String(s).padStart(3, ' ').split('').map((c, i) => (c === ' ' ? '' : K.t(CX[i], y, c, cls))).join('');
+    let h = K.t(170, 18, v.t || '', 'ta') + ['C', 'D', 'U'].map((n, i) => K.t(CX[i], 38, n, 's tm')).join('');
+    const hi = R(v.hi);
+    if (hi) h += K.r(CX[3 - hi] - 19, 44, 38, 128, 'fn', 10);
+    h += [v.m2, v.m1, v.m0].map((m, i) => (m ? K.t(CX[i], 58, m, 'tf') : '')).join('');
+    h += col(a, 88, 'B') + col(b, 122, 'B') + K.t(98, 122, sg, 'b') + K.l(86, 134, 266, 134);
+    const r = String(res).padStart(3, ' ').split('');
+    h += r.map((c, i) => (c !== ' ' && 3 - i <= R(v.k) ? K.t(CX[i], 164, c, 'B to') : '')).join('');
+    return h + K.t(170, 194, v.n || '', 's tg');
+  };
+  const C0 = { t: '', hi: 0, k: 0, m2: '', m1: '', m0: '', n: '' };
+  // Recta de 0 a 1000 con una ficha en v.p y, si v.de >= 0, el arco del salto desde v.de.
+  const recta = (v, K) => {
+    const X = n => 22 + n * 0.296;
+    let h = K.t(170, 24, v.t || '', 'ta') + K.l(14, 110, 326, 110);
+    for (let n = 0; n <= 1000; n += 100) h += K.l(X(n), n % 200 ? 106 : 102, X(n), n % 200 ? 114 : 118, 'lm') + (n % 200 ? '' : K.t(X(n), 136, n, 's tm'));
+    if (v.de >= 0 && Math.abs(v.p - v.de) > 4) h += `<path class="xl lg" d="M${XPK.n(X(v.de))} 100 Q${XPK.n((X(v.de) + X(v.p)) / 2)} 44 ${XPK.n(X(v.p))} 100"/>`;
+    return h + K.c(X(v.p), 110, 7, 'fa') + K.t(Math.max(30, Math.min(310, X(v.p))), 56, R(v.p), 'b') + K.t(170, 164, v.r || '', 'tg');
+  };
+  const P0 = { c: 0, d: 0, u: 0, t: '', r: '' };
+  const mano = (c, d, u) => [c * 100 + d * 10 + u];
+
+  xpLec('pu-ct-1', [
+    ['Desde cero: contar con piezas',
+      xpMira('dibujo', 'Empecemos desde cero: ¿cómo se cuentan muchas cosas? Armando **paquetes de diez**.', { dib: piezas, v: P0, alto: 200 }, [
+        ['Cada punto es una cosa suelta, por ejemplo una moneda de 1 peso.', { u: 1, t: 'una suelta vale 1' }],
+        ['Contamos: 1, 2, 3, hasta 9. En una sola columna caben nueve.', { u: 9, r: '9' }],
+        ['Llega una más y son diez. Se amarran en un paquete: una **decena**.', { u: 0, d: 1, t: '10 sueltas = 1 decena', r: '10' }],
+        ['Dos paquetes y tres sueltas son 23: veinte y tres.', { d: 2, u: 3, t: '2 decenas y 3 unidades', r: '23' }],
+        ['Diez paquetes de diez forman un cuadro de cien: una **centena**.', { c: 1, d: 0, u: 0, t: '10 decenas = 1 centena', r: '100' }],
+        ['Las sueltas también se llaman **unidades**. Es la misma palabra.', { c: 1, d: 4, u: 6, t: 'centena, decena y unidad', r: '146' }],
+      ], 'Diez unidades hacen una decena, y diez decenas hacen una centena.'),
+      xpHaz('casillas', 'Mira cuánto vale cada paquete y pon el número que se forma.',
+        { filas: [{ tex: '$\\text{4 decenas}$', r: '40' }, { tex: '$\\text{3 centenas y 5 unidades}$', r: '305' }], fichas: ['4', '40', '305', '35', '350'], pista: 'Una decena vale diez y una centena vale cien.' },
+        'Cuatro paquetes de diez son 40. Tres centenas y cinco sueltas son 305.')],
+    ['El puesto de cada cifra',
+      xpMira('dibujo', 'Un número se escribe con **cifras**, del 0 al 9. Lo importante es **dónde** está cada una.', { dib: piezas, v: { c: 3, d: 5, u: 2, t: '352', r: '' }, alto: 200 }, [
+        ['En 352 hay tres cifras. Se leen de izquierda a derecha: 3, 5 y 2.', {}],
+        ['La de la derecha cuenta unidades: aquí hay 2.', { r: '2 vale 2' }],
+        ['La del medio cuenta decenas: 5 paquetes de diez valen 50.', { r: '5 vale 50' }],
+        ['La de la izquierda cuenta centenas: 3 cuadros valen 300.', { r: '3 vale 300' }],
+        ['Todo junto: 300 más 50 más 2 da 352.', { r: '300 + 50 + 2' }],
+        ['Si no hay decenas, se escribe un 0 para guardar el puesto: 302.', { d: 0, t: '302', r: '300 + 0 + 2' }],
+      ], 'La misma cifra vale distinto según el puesto. El 0 guarda un puesto vacío.'),
+      xpHaz('dibujo', 'Arma el número **407** moviendo las centenas, las decenas y las unidades.', {
+        dib: (v, K) => piezas({ ...v, t: 'arma el número', r: String(mano(v.c, v.d, v.u)[0]) }, K), v: { c: 0, d: 0, u: 0 }, metas: { c: 4, d: 0, u: 7 }, alto: 336,
+        manijas: [{ k: 'c', min: 0, max: 9, paso: 1, et: 'centenas' }, { k: 'd', min: 0, max: 9, paso: 1, et: 'decenas' }, { k: 'u', min: 0, max: 9, paso: 1, et: 'unidades' }],
+        dice: v => `Llevas ${mano(v.c, v.d, v.u)[0]}.`, pista: 'El cero del medio dice que no hay ninguna decena.' }, '407 es 4 centenas, 0 decenas y 7 unidades.')],
+    ['Paso a paso: armar y cambiar billetes',
+      xpMira('dibujo', 'Con **dinero** pasa igual: un billete de 10 vale lo mismo que diez monedas de 1.', { dib: piezas, v: { c: 1, d: 3, u: 4, t: '134 pesos', r: '' }, alto: 200 }, [
+        ['Tienes 134 pesos: un billete de 100, tres de 10 y cuatro monedas.', { r: '100 + 30 + 4' }],
+        ['Cambias el billete de 100 por diez billetes de 10. No ganas ni pierdes.', { c: 0, d: 13, t: 'cambiamos 100 por diez de 10', r: '130 + 4' }],
+        ['Siguen siendo 134, aunque ahora son trece billetes de 10.', { r: '134' }],
+        ['Cambias uno de 10 por diez monedas. Ahora hay 14 monedas.', { d: 12, u: 14, t: 'cambiamos 10 por diez de 1', r: '120 + 14' }],
+        ['Un número se puede armar de muchas maneras sin cambiar su valor.', { r: '134 en las tres formas' }],
+      ], 'Cambiar una pieza por diez más pequeñas no cambia el total.'),
+      xpHaz('casillas', 'Sin billetes de 100: ¿cuántos billetes de 10 faltan para completar cada número?',
+        { filas: [{ tex: '$216 = \\square \\text{ de 10} + 6$', r: '21' }, { tex: '$140 = \\square \\text{ de 10}$', r: '14' }], fichas: ['21', '14', '2', '1', '4'], pista: 'Cada centena se vuelve diez billetes de 10.' },
+        '216 son 21 billetes de 10 y 6 monedas. 140 son 14 billetes de 10.')],
+    ['Sumar por columnas',
+      xpMira('dibujo', '**Sumar** es juntar. Se juntan piezas del mismo tamaño: unidades con unidades.', { dib: cuenta(243, 135, 378, '+'), v: C0, alto: 205 }, [
+        ['Escribimos 243 y debajo 135, cada cifra en su columna.', { t: '243 + 135' }],
+        ['Empezamos por la derecha, las unidades: 3 más 5 da 8.', { hi: 1, k: 1, n: '3 + 5 = 8' }],
+        ['Seguimos con las decenas: 4 más 3 da 7.', { hi: 2, k: 2, n: '4 + 3 = 7' }],
+        ['Y por último las centenas: 2 más 1 da 3.', { hi: 3, k: 3, n: '2 + 1 = 3' }],
+        ['El resultado se llama **suma** o total: 378.', { hi: 0, n: 'total: 378' }],
+        ['Se alinea por la derecha: unidad debajo de unidad, nunca corrido.', { n: 'columnas ordenadas' }],
+      ], 'Se suma columna por columna, empezando por las unidades de la derecha.'),
+      xpHaz('casillas', 'Suma columna por columna y pon cada total.',
+        { filas: [{ tex: '$52 + 36$', r: '88' }, { tex: '$614 + 205$', r: '819' }], fichas: ['88', '819', '78', '809', '864'], pista: 'Empieza por las unidades y no corras las cifras.' },
+        '52 + 36 = 88 y 614 + 205 = 819.')],
+    ['Paso a paso: llevar',
+      xpMira('dibujo', '¿Y si una columna pasa de 9? Se **lleva**: diez unidades se vuelven una decena.', { dib: piezas, v: { c: 0, d: 7, u: 13, t: '46 + 37', r: '' }, alto: 200 }, [
+        ['46 más 37: juntamos 7 decenas y 13 unidades.', { r: '6 + 7 = 13 unidades' }],
+        ['13 no cabe en una sola cifra. Sacamos diez unidades.', { t: '13 unidades no caben' }],
+        ['Esas diez forman una decena: quedan 3 unidades y 8 decenas.', { u: 3, d: 8, t: 'diez unidades = una decena', r: '8 decenas y 3' }],
+        ['El resultado es 83. A eso se le dice «llevar una».', { r: '46 + 37 = 83' }],
+      ], 'Cuando una columna llega a diez o más, diez piezas pasan como una a la columna de la izquierda.'),
+      xpMira('dibujo', 'Ahora en la cuenta escrita, donde se puede llevar **dos veces**.', { dib: cuenta(268, 157, 425, '+'), v: C0, alto: 205 }, [
+        ['268 más 157. Unidades: 8 más 7 da 15.', { t: '268 + 157', hi: 1, n: '8 + 7 = 15' }],
+        ['Se escribe el 5 y la decena sube a la columna del medio.', { k: 1, m1: '1', n: 'escribo 5, llevo 1' }],
+        ['Decenas: 6 más 5 más la 1 que llegó da 12.', { hi: 2, n: '6 + 5 + 1 = 12' }],
+        ['Se escribe el 2 y una centena sube a la izquierda.', { k: 2, m2: '1', n: 'escribo 2, llevo 1' }],
+        ['Centenas: 2 más 1 más la que llegó da 4.', { hi: 3, k: 3, n: '2 + 1 + 1 = 4' }],
+        ['La suma es 425. Nunca olvides sumar lo que llevaste.', { hi: 0, n: 'total: 425' }],
+      ], 'Se escribe la unidad de cada columna y lo que se lleva se suma en la siguiente.'),
+      xpHaz('casillas', 'Suma con cuidado de lo que llevas.',
+        { filas: [{ tex: '$29 + 45$', r: '74' }, { tex: '$187 + 236$', r: '423' }], fichas: ['74', '423', '64', '313', '414'], pista: 'Cuando una columna pase de nueve, anota la que llevas arriba de la siguiente.' },
+        '29 + 45 = 74 y 187 + 236 = 423.')],
+    ['Restar por columnas',
+      xpMira('dibujo', '**Restar** es quitar. Se quita columna por columna, también desde la derecha.', { dib: cuenta(587, 243, 344, '−'), v: C0, alto: 205 }, [
+        ['Tienes 587 y quitas 243. El de arriba es el que se tiene.', { t: '587 − 243' }],
+        ['Unidades: a 7 le quitas 3 y quedan 4.', { hi: 1, k: 1, n: '7 − 3 = 4' }],
+        ['Decenas: a 8 le quitas 4 y quedan 4.', { hi: 2, k: 2, n: '8 − 4 = 4' }],
+        ['Centenas: a 5 le quitas 2 y quedan 3.', { hi: 3, k: 3, n: '5 − 2 = 3' }],
+        ['Lo que queda se llama **resta** o diferencia: 344.', { hi: 0, n: 'quedan 344' }],
+        ['El orden importa: se quita el de abajo al de arriba, nunca al revés.', { n: 'arriba menos abajo' }],
+      ], 'Se resta columna por columna: la cifra de arriba menos la de abajo.'),
+      xpHaz('casillas', 'Resta columna por columna.',
+        { filas: [{ tex: '$78 - 35$', r: '43' }, { tex: '$695 - 421$', r: '274' }], fichas: ['43', '274', '113', '216', '33'], pista: 'La cifra de arriba menos la de abajo, de derecha a izquierda.' },
+        '78 − 35 = 43 y 695 − 421 = 274.')],
+    ['Paso a paso: prestar',
+      xpMira('dibujo', '¿Y si arriba hay **menos** que abajo? Se **rompe** una decena en diez unidades.', { dib: piezas, v: { c: 0, d: 6, u: 3, t: '63 − 28', r: '' }, alto: 200 }, [
+        ['63 menos 28. Hay 3 unidades y toca quitar 8: no alcanza.', { r: '3 es menos que 8' }],
+        ['Rompemos una decena: se convierte en diez unidades.', { d: 5, u: 13, t: 'rompemos una decena', r: '5 decenas y 13' }],
+        ['Ahora sí: a 13 le quitamos 8 y quedan 5.', { u: 5, r: '13 − 8 = 5' }],
+        ['A las 5 decenas que quedaron les quitamos 2: quedan 3.', { d: 3, r: '5 − 2 = 3' }],
+        ['Quedan 3 decenas y 5 unidades: 35. A esto se le dice «prestar».', { t: '63 − 28 = 35', r: '35' }],
+      ], 'Si una columna no alcanza, se rompe una pieza de la columna de la izquierda.'),
+      xpMira('dibujo', 'El caso difícil: la columna vecina está en **cero**. Hay que ir una columna más.', { dib: cuenta(305, 168, 137, '−'), v: C0, alto: 205 }, [
+        ['305 menos 168. A 5 unidades no se les puede quitar 8.', { t: '305 − 168', hi: 1, n: '5 es menos que 8' }],
+        ['Las decenas son 0: no hay nada que prestar. Vamos a las centenas.', { hi: 2, n: 'en las decenas no hay' }],
+        ['Rompemos una centena: quedan 2 centenas y aparecen 10 decenas.', { m2: '2', m1: '10', n: '3 centenas → 2 y 10 decenas' }],
+        ['Ahora rompemos una de esas decenas: quedan 9 y las unidades son 15.', { m1: '9', m0: '15', n: '10 decenas → 9 y 15 unidades' }],
+        ['15 menos 8 es 7, 9 menos 6 es 3 y 2 menos 1 es 1.', { hi: 0, k: 3, n: '15−8, 9−6, 2−1' }],
+        ['El resultado es 137. Lo prestado ya no está en su columna.', { n: 'quedan 137' }],
+      ], 'Con un cero en medio, se rompe una centena en decenas y después una decena en unidades.'),
+      xpHaz('casillas', 'Presta donde haga falta.',
+        { filas: [{ tex: '$74 - 29$', r: '45' }, { tex: '$600 - 241$', r: '359' }], fichas: ['45', '359', '55', '441', '369'], pista: 'Después de prestar, la columna que prestó tiene una menos.' },
+        '74 − 29 = 45 y 600 − 241 = 359.')],
+    ['Comprobar una resta',
+      xpMira('dibujo', 'Una resta se revisa con una **suma**: lo que quedó más lo que quitaste.', { dib: cuenta(137, 168, 305, '+'), v: C0, alto: 205 }, [
+        ['Antes restamos 305 menos 168 y dio 137. ¿Estará bien?', { t: '¿305 − 168 = 137?' }],
+        ['Sumamos lo que quedó, 137, con lo que se quitó, 168.', { n: '137 + 168' }],
+        ['Unidades: 7 más 8 da 15: escribo 5 y llevo 1.', { hi: 1, k: 1, m1: '1', n: '7 + 8 = 15' }],
+        ['Decenas: 3 más 6 más 1 da 10: escribo 0 y llevo 1.', { hi: 2, k: 2, m2: '1', n: '3 + 6 + 1 = 10' }],
+        ['Centenas: 1 más 1 más 1 da 3.', { hi: 3, k: 3, n: '1 + 1 + 1 = 3' }],
+        ['Volvió el 305 del principio: la resta estaba bien.', { hi: 0, n: 'sí, está bien' }],
+      ], 'Si resultado más lo quitado devuelve el primer número, la resta está bien.'),
+      xpHaz('casillas', 'Pon el número que **comprueba** cada resta.',
+        { filas: [{ tex: '$91 - 46 = 45 \\;\\Rightarrow\\; 45 + 46$', r: '91' }, { tex: '$230 - 75 = 155 \\;\\Rightarrow\\; 155 + 75$', r: '230' }], fichas: ['91', '230', '45', '1', '155'], pista: 'La suma debe devolver el número del principio.' },
+        'Al sumar de vuelta aparecen 91 y 230.')],
+    ['La recta de los números grandes',
+      xpMira('dibujo', 'Los números también viven en una **recta**: de izquierda a derecha van creciendo.', { dib: recta, v: { p: 0, de: -1, t: '', r: '' }, alto: 180 }, [
+        ['Esta recta va de 0 a 1000. Cada marca pequeña son 100.', { t: 'de cien en cien', r: '' }],
+        ['El 500 está justo en la mitad, entre 0 y 1000.', { p: 500, r: 'la mitad de mil' }],
+        ['El 750 está entre 700 y 800, justo a mitad de camino.', { p: 750, t: '750', r: 'entre 700 y 800' }],
+        ['Sumar es saltar a la derecha: desde 200, sumar 300 llega a 500.', { p: 500, de: 200, t: '200 + 300', r: '500' }],
+        ['Restar es saltar a la izquierda: desde 900, quitar 250 llega a 650.', { p: 650, de: 900, t: '900 − 250', r: '650' }],
+        ['Saber dónde cae un número ayuda a ver si un resultado tiene sentido.', { r: 'estimar' }],
+      ], 'En la recta, sumar salta a la derecha y restar salta a la izquierda.'),
+      xpHaz('dibujo', 'Lleva la ficha al resultado de $400 + 350$.', {
+        dib: (v, K) => recta({ p: v.p, de: v.p > 400 ? 400 : -1, t: '400 + 350', r: '' }, K), v: { p: 400 }, metas: { p: 750 }, alto: 200,
+        manijas: [{ k: 'p', min: 0, max: 1000, paso: 50, et: 'ficha' }], dice: v => `La ficha va en ${v.p}.`, pista: 'Desde 400, tres saltos de cien y uno de cincuenta.' },
+        'Desde 400 se saltan 300 y 50: se llega a 750.')],
+    ['Errores que quitan puntos',
+      xpMira('dibujo', 'Antes del problema, los **tres errores** más comunes. Míralos para no caer.', {
+        dib: (v, K) => {
+          const fila = (y, mal, bien, f) => K.f(f, K.r(14, y - 22, 150, 34, 'ff', 8) + K.t(89, y, mal) + K.l(26, y - 5, 152, y - 5, 'lf') + K.r(176, y - 22, 150, 34, 'fo', 8) + K.t(251, y, bien));
+          return K.t(89, 22, 'mal', 's tf') + K.t(251, 22, 'bien', 's to') + fila(60, v.m1, v.b1, v.f1) + fila(112, v.m2, v.b2, v.f2) + fila(164, v.m3, v.b3, v.f3);
+        }, v: { m1: '58 + 27 = 75', b1: '58 + 27 = 85', f1: 0, m2: '41 − 18 = 37', b2: '41 − 18 = 23', f2: 0, m3: '30 + 5 = 80', b3: '30 + 5 = 35', f3: 0 }, alto: 190 }, [
+        ['Error 1: olvidar la que se lleva. 8 más 7 da 15: hay una decena más.', { f1: 1 }],
+        ['Por eso 58 más 27 es 85 y no 75.', {}],
+        ['Error 2: restar la cifra pequeña de la grande para no prestar.', { f2: 1 }],
+        ['A 1 no se le quita 8: se presta una decena y queda 23.', {}],
+        ['Error 3: correr una cifra de columna. El 5 va en las unidades.', { f3: 1 }],
+        ['Alineando bien, 30 más 5 es 35.', {}],
+      ], 'Cuida lo que llevas, presta cuando toque y alinea las columnas por la derecha.'),
+      xpHaz('casillas', 'Resuelve sin caer en las trampas.',
+        { filas: [{ tex: '$66 + 18$', r: '84' }, { tex: '$52 - 34$', r: '18' }, { tex: '$200 + 9$', r: '209' }], fichas: ['84', '18', '209', '74', '22', '290'], pista: 'Revisa la que se lleva, el préstamo y las columnas.' },
+        '66 + 18 = 84, 52 − 34 = 18 y 200 + 9 = 209.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Una vendedora tiene 403 pesos y entrega 167. Después recibe 90. Pon cuánto queda al entregar, cuánto tiene al final y la comprobación.', {
+        slots: [{ x: 60, y: 58, w: 96, et: 'queda' }, { x: 170, y: 58, w: 96, et: 'al final' }, { x: 280, y: 58, w: 96, et: '236 + 167' }], fichas: ['236', '326', '403', '244', '146', '313'], meta: ['236', '326', '403'], alto: 106, pista: 'Entregar resta, recibir suma, y la comprobación devuelve lo del principio.' },
+        '403 − 167 = 236, 236 + 90 = 326 y la comprobación 236 + 167 = 403.')],
+  ], 'Piezas de 100, 10 y 1: se junta llevando, se quita prestando y se comprueba al revés.');
+
+  xpDetalla('pu-ct-1', {
+    practica: {
+      'Paso a paso: armar y cambiar billetes': ['ct-arma-billetes', 'ct-valor-puesto'],
+      'Paso a paso: llevar': ['ct-funde-diez', 'ct-cifra-escondida'],
+      'Paso a paso: prestar': ['ct-rompe-diez'],
+      'Comprobar una resta': ['ct-resta-comprobada'],
+      'La recta de los números grandes': ['ct-tira-recta'],
+      'Errores que quitan puntos': ['completa-solucion', 'caza-error'],
+      'Ahora sí, un problema': ['opcion-examen'],
+    },
+  });
+}
+;
+//#archivo js/explora-pu-ct-2.js
+// Preuniversitario · pu-ct-2 «Tablas y multiplicación» (Explora muy detallada, spec 2026-12-01-lecciones-detalladas): grupos iguales,
+// filas por columnas, apoyos para las tablas, bloques y columnas, para quien casi no sabe nada. Los ejemplos no son los de los ejercicios.
+{
+  const R = Math.round, rango = n => Array.from({ length: Math.max(0, R(n)) }, (_, i) => i);
+  // Rectángulo de v.f filas por v.c columnas de puntos; v.g resalta las primeras v.g filas con otro color.
+  const rejilla = (v, K) => {
+    const f = R(v.f), c = R(v.c), s = Math.min(26, 120 / Math.max(1, f), 280 / Math.max(1, c)), x0 = 170 - c * s / 2, y0 = 36;
+    let h = K.t(170, 20, v.t || '', 'ta');
+    for (let i = 0; i < f; i++) for (let j = 0; j < c; j++) h += K.c(x0 + (j + 0.5) * s, y0 + (i + 0.5) * s, s * 0.33, i < R(v.g || 0) ? 'fg' : 'fa');
+    if (f && c) h += K.r(x0 - 4, y0 - 4, c * s + 8, f * s + 8, 'fn', 8);
+    return h + K.t(170, 176, v.r || '', 'b') + K.t(170, 200, v.n || '', 's tm');
+  };
+  // Cuatro bloques de (v.a10 + v.a1) por (v.b10 + v.b1): cada uno aparece con su producto cuando v.k lo alcanza.
+  const bloques = (v, K) => {
+    const B = [[40, 38, 200, 82], [244, 38, 70, 82], [40, 124, 200, 46], [244, 124, 70, 46]];
+    const t = [`${R(v.a10)} × ${R(v.b10)}`, `${R(v.a10)} × ${R(v.b1)}`, `${R(v.a1)} × ${R(v.b10)}`, `${R(v.a1)} × ${R(v.b1)}`];
+    const p = [v.a10 * v.b10, v.a10 * v.b1, v.a1 * v.b10, v.a1 * v.b1].map(R), cl = ['fa', 'fg', 'fg', 'fa'];
+    let h = K.t(170, 16, v.top || '', 'ta') + K.t(140, 32, R(v.b10), 's') + K.t(279, 32, R(v.b1), 's') + K.t(30, 84, R(v.a10), 's', 'end') + K.t(30, 152, R(v.a1), 's', 'end');
+    B.forEach(([x, y, w, a], i) => { h += K.r(x, y, w, a, R(v.k) > i ? cl[i] : 'fc', 6) + K.t(x + w / 2, y + a / 2 - 2, t[i], 's') + K.f(R(v.k) - i, K.t(x + w / 2, y + a / 2 + 18, p[i], '')); });
+    return h + K.t(170, 192, v.r || '', 'b tg');
+  };
+  // Multiplicación en columnas: a por b, con las filas parciales que se van mostrando.
+  const colum = (a, b, p1, p2, tot) => (v, K) => {
+    let h = K.t(170, 18, v.t || '', 'ta') + K.t(230, 48, a, 'B', 'end') + K.t(230, 80, `× ${b}`, 'B', 'end') + K.l(130, 92, 244, 92);
+    h += K.f(v.k1, K.t(230, 120, p1, 'B', 'end')) + K.f(v.k2, K.t(230, 150, p2, 'B', 'end') + K.l(130, 160, 244, 160)) + K.f(v.k3, K.t(230, 188, tot, 'B to', 'end'));
+    h += K.f(v.k1, K.t(255, 118, v.e1 || '', 's tm', 'start')) + K.f(v.k2, K.t(255, 148, v.e2 || '', 's tm', 'start'));
+    return h + K.t(70, 60, v.n || '', 's tg');
+  };
+  const V = { f: 0, c: 0, g: 0, t: '', r: '', n: '' };
+  const B0 = { a10: 10, a1: 6, b10: 10, b1: 2, k: 0, top: '16 × 12', r: '' };
+  const C0 = { k1: 0, k2: 0, k3: 0, t: '', n: '', e1: '', e2: '' };
+
+  xpLec('pu-ct-2', [
+    ['Desde cero: grupos iguales',
+      xpMira('dibujo', 'Empecemos desde cero: **multiplicar** es contar grupos iguales sin contar de uno en uno.', { dib: rejilla, v: V, alto: 210 }, [
+        ['Un grupo de 5 puntos. Son 5.', { f: 1, c: 5, t: '1 grupo de 5', r: '5' }],
+        ['Dos grupos iguales: 5 y 5. Son 10.', { f: 2, t: '2 grupos de 5', r: '5 + 5 = 10' }],
+        ['Tres grupos: 5 y 5 y 5. Son 15.', { f: 3, t: '3 grupos de 5', r: '5 + 5 + 5 = 15' }],
+        ['Escribimos 3 × 5. El signo × se lee «por».', { r: '3 × 5 = 15', n: '× quiere decir «por»' }],
+        ['También se escribe con un punto en el medio: 3 · 5.', { n: '3 · 5 es lo mismo' }],
+        ['Los números que se multiplican se llaman factores, y el resultado, producto.', { n: 'factores y producto' }],
+      ], 'Multiplicar es sumar el mismo número varias veces: $3 \\cdot 5 = 5 + 5 + 5 = 15$.'),
+      xpHaz('casillas', 'Cada suma se puede escribir corto. Pon el producto.',
+        { filas: [{ tex: '$4 + 4 + 4$', r: '12' }, { tex: '$8 + 8 + 8 + 8$', r: '32' }], fichas: ['12', '32', '16', '14', '24'], pista: 'Cuenta cuántos grupos hay y de cuánto es cada uno.' },
+        'Son 3 grupos de 4, que dan 12, y 4 grupos de 8, que dan 32.'),
+      xpMira('dibujo', 'Dos casos especiales que conviene tener claros: multiplicar por **1** y por **0**.', { dib: rejilla, v: V, alto: 210 }, [
+        ['Un solo grupo de 8 puntos: 1 × 8 es 8.', { f: 1, c: 8, t: 'un grupo', r: '1 × 8 = 8' }],
+        ['Multiplicar por 1 no cambia el número: es tenerlo una sola vez.', { n: 'por 1 queda igual' }],
+        ['Ocho grupos de un punto también son 8.', { f: 8, c: 1, t: 'ocho grupos de 1', r: '8 × 1 = 8' }],
+        ['Cero grupos de 8 es no tener nada: da 0.', { f: 0, c: 8, t: 'ningún grupo', r: '0 × 8 = 0' }],
+        ['Cualquier número por 0 es 0, por grande que sea.', { n: 'por 0 siempre da 0' }],
+      ], 'Por 1 el número queda igual; por 0 el resultado siempre es 0.'),
+      xpHaz('casillas', 'Pon cada producto.',
+        { filas: [{ tex: '$1 \\cdot 19$', r: '19' }, { tex: '$57 \\cdot 0$', r: '0' }], fichas: ['19', '0', '20', '57', '1'], pista: 'Una vez algo es ese mismo número; ninguna vez es nada.' },
+        '1 · 19 = 19 y 57 · 0 = 0.')],
+    ['Filas por columnas',
+      xpMira('dibujo', 'Los grupos puestos en orden forman un **rectángulo**: filas acostadas y columnas paradas.', { dib: rejilla, v: { f: 4, c: 5, g: 0, t: '', r: '', n: '' }, alto: 210 }, [
+        ['Una fila es la línea acostada. Aquí hay 4 filas.', { g: 1, t: 'una fila', n: '4 filas' }],
+        ['Cada fila tiene 5 puntos: son 5 columnas.', { g: 0, t: 'columnas', n: '5 columnas' }],
+        ['Las casillas son filas por columnas: 4 × 5 = 20.', { r: '4 × 5 = 20', t: 'filas × columnas' }],
+        ['Si lo giramos, quedan 5 filas de 4.', { f: 5, c: 4, t: 'girado', r: '5 × 4 = 20', n: '5 filas de 4' }],
+        ['Son los mismos puntos: el orden de los factores no cambia el producto.', { r: '4 × 5 = 5 × 4', n: 'se puede cambiar el orden' }],
+        ['Con eso, cada tabla que aprendes sirve para dos cuentas.', { n: 'la mitad del trabajo' }],
+      ], 'Un rectángulo tiene filas × columnas casillas, y girarlo no cambia cuántas son.'),
+      xpHaz('dibujo', 'Arma un rectángulo de **15** puntos con **3** filas.', {
+        dib: (v, K) => rejilla({ f: v.f, c: v.c, t: 'filas × columnas', r: `${v.f} × ${v.c} = ${v.f * v.c}`, n: '' }, K), v: { f: 1, c: 1 }, metas: { f: 3, c: 5 }, alto: 296,
+        manijas: [{ k: 'f', min: 1, max: 6, paso: 1, et: 'filas' }, { k: 'c', min: 1, max: 8, paso: 1, et: 'columnas' }], dice: v => `Llevas ${v.f * v.c} puntos.`, pista: 'Fija las filas que se piden y estira las columnas.' },
+        '3 filas de 5 son 15 puntos.')],
+    ['Las tablas sin sufrir: diez y cinco',
+      xpMira('dibujo', 'Dos tablas son **fáciles** y sirven de apoyo: la del 10 y la del 5.', { dib: rejilla, v: { f: 3, c: 10, g: 0, t: '', r: '', n: '' }, alto: 210 }, [
+        ['3 filas de 10 son 30: tres decenas.', { t: '3 × 10', r: '30' }],
+        ['Por 10 es correr las cifras: 3 se vuelve 30 y 8 se vuelve 80.', { n: 'se agrega un cero' }],
+        ['Por 5 es la mitad de por 10.', { c: 5, t: '3 × 5', r: '15', n: 'la mitad de 30' }],
+        ['Y 9 filas son 10 filas menos una.', { f: 6, c: 9, g: 5, t: '9 por algo = 10 veces menos 1', r: '', n: 'diez menos una' }],
+        ['Para 9 × 6: diez veces 6 es 60, quito un 6 y queda 54.', { r: '9 × 6 = 60 − 6 = 54', n: '' }],
+      ], 'Por 10 se agrega un cero; por 5 es la mitad; por 9 es diez veces menos una vez.'),
+      xpHaz('casillas', 'Usa los apoyos: diez, la mitad y diez menos uno.',
+        { filas: [{ tex: '$5 \\cdot 14$', r: '70' }, { tex: '$9 \\cdot 4$', r: '36' }], fichas: ['70', '36', '140', '45', '40'], pista: 'Por cinco es la mitad de por diez. Por nueve, diez veces y quitar una.' },
+        '5 · 14 es la mitad de 140, 70. 9 · 4 es 40 − 4 = 36.'),
+      xpMira('dibujo', 'La tabla del **11** y la del **2** también son amigas.', { dib: rejilla, v: { f: 2, c: 7, g: 0, t: '', r: '', n: '' }, alto: 210 }, [
+        ['Por 2 es el doble: dos filas de 7 son 14.', { t: 'el doble', r: '2 × 7 = 14' }],
+        ['El doble de 9 es 18: dos filas de 9.', { c: 9, r: '2 × 9 = 18' }],
+        ['Por 11 es diez veces más una vez.', { f: 3, c: 11, g: 3, t: 'once veces', n: 'diez veces y una más' }],
+        ['3 × 11: diez veces 3 es 30, más otro 3, son 33.', { r: '3 × 11 = 33' }],
+        ['Con dos cifras iguales en el resultado es fácil de recordar: 33.', { n: '33, 44, 55' }],
+      ], 'Por 2 es doblar; por 11 es diez veces y una vez más.')],
+    ['Paso a paso: una tabla desde otra',
+      xpMira('dibujo', 'Si no te sabes un producto, sal de uno **vecino** y suma o dobla.', { dib: rejilla, v: { f: 5, c: 6, g: 5, t: '', r: '', n: '' }, alto: 210 }, [
+        ['¿Cuánto es 6 × 6? Quizá sepas 5 × 6: son 30.', { t: '5 × 6', r: '30' }],
+        ['Agregamos una fila más de 6.', { f: 6, g: 5, t: 'una fila más', r: '30 + 6' }],
+        ['Entonces 6 × 6 es 36.', { r: '6 × 6 = 36' }],
+        ['Otro truco: doblar. 2 filas de 4 son 8.', { f: 2, c: 4, g: 0, t: 'doblar', r: '2 × 4 = 8', n: '' }],
+        ['4 filas son el doble: 16.', { f: 4, g: 2, r: '4 × 4 = 16', n: 'el doble de 8' }],
+        ['Y 8 filas se obtienen doblando otra vez: 32.', { f: 8, g: 4, r: '8 × 4 = 32', n: 'el doble de 16' }],
+      ], 'Un producto difícil sale de uno fácil: agrega una fila o dobla el resultado.'),
+      xpHaz('casillas', 'Saca cada producto desde el de arriba.',
+        { filas: [{ tex: '$9 \\cdot 5 = 45 \\;\\Rightarrow\\; 9 \\cdot 6$', r: '54' }, { tex: '$4 \\cdot 9 = 36 \\;\\Rightarrow\\; 8 \\cdot 9$', r: '72' }], fichas: ['54', '72', '51', '46', '40'], pista: 'La primera agrega un grupo de nueve; la segunda dobla.' },
+        '45 + 9 = 54 y el doble de 36 es 72.')],
+    ['Multiplicar por diez y por cien',
+      xpMira('dibujo', 'Los productos grandes empiezan por saber qué pasa con los **ceros**.', { dib: (v, K) => K.t(170, 30, v.t || '', 'ta') + K.t(170, 82, v.a || '', 'B') + K.t(170, 128, v.b || '', 'B tg') + K.l(40, 146, 300, 146, 'lm') + K.t(170, 172, v.n || '', 's tm'), v: { t: '', a: '', b: '', n: '' }, alto: 190 }, [
+        ['24 × 10 son 24 decenas, o sea 240.', { t: 'por 10', a: '24 × 10', b: '240' }],
+        ['Por 100 son 24 centenas: 2 400.', { t: 'por 100', a: '24 × 100', b: '2 400' }],
+        ['¿Y 3 × 40? Son 3 veces 4 decenas.', { t: 'con cero al final', a: '3 × 40', b: '12 decenas' }],
+        ['12 decenas son 120. Se multiplica 3 × 4 y se pone el cero.', { b: '120', n: '3 × 4, y un cero' }],
+        ['Con dos ceros igual: 20 × 30 es 6 y dos ceros, 600.', { t: 'dos ceros', a: '20 × 30', b: '600', n: '2 × 3, y dos ceros' }],
+      ], 'Multiplica las cifras sin ceros y al final pon todos los ceros de los dos factores.'),
+      xpHaz('casillas', 'Multiplica y cuenta los ceros.',
+        { filas: [{ tex: '$30 \\cdot 7$', r: '210' }, { tex: '$40 \\cdot 50$', r: '2000' }], fichas: ['210', '2000', '21', '200', '2100'], pista: 'Haz el producto sin ceros y luego agrégalos todos.' },
+        '3 · 7 = 21 y un cero: 210. 4 · 5 = 20 y dos ceros: 2000.')],
+    ['Paso a paso: partir en bloques',
+      xpMira('dibujo', 'Para 16 × 12 se parte cada número en **decenas y sueltas**: 10 + 6 y 10 + 2.', { dib: bloques, v: B0, alto: 205 }, [
+        ['El rectángulo de 16 por 12 se corta en cuatro bloques.', {}],
+        ['Primer bloque: 10 filas de 10 son 100.', { k: 1 }],
+        ['Segundo: 10 filas de 2 son 20.', { k: 2 }],
+        ['Tercero: 6 filas de 10 son 60.', { k: 3 }],
+        ['Cuarto: 6 filas de 2 son 12.', { k: 4 }],
+        ['Se suman los cuatro: 100 + 20 + 60 + 12 = 192.', { r: '16 × 12 = 192' }],
+      ], 'Un producto grande es la suma de cuatro productos pequeños: uno por cada bloque.'),
+      xpHaz('fichas', 'Parte $15 \\cdot 13$ en bloques: pon los cuatro productos y el total.', {
+        slots: [{ x: 62, y: 38, w: 88, et: '10 × 10' }, { x: 170, y: 38, w: 88, et: '10 × 3' }, { x: 278, y: 38, w: 88, et: '5 × 10' }, { x: 100, y: 108, w: 88, et: '5 × 3' }, { x: 240, y: 108, w: 88, et: 'total' }],
+        fichas: ['100', '30', '50', '15', '195', '8', '180'], meta: ['100', '30', '50', '15', '195'], alto: 150, pista: 'Cada bloque es un lado por el otro; el total junta los cuatro.' },
+        '100 + 30 + 50 + 15 = 195.')],
+    ['Paso a paso: por columnas',
+      xpMira('dibujo', 'La forma escrita hace lo mismo que los bloques, **fila por fila**. Empecemos con 34 × 6.', { dib: colum(34, 6, 24, 180, 204), v: C0, alto: 205 }, [
+        ['34 son 30 y 4. El 6 multiplica a cada parte.', { t: '34 × 6' }],
+        ['Primero las sueltas: 6 × 4 = 24.', { k1: 1, e1: '6 × 4' }],
+        ['Luego las decenas: 6 × 30 = 180.', { k2: 1, e2: '6 × 30' }],
+        ['Se suman las dos filas: 24 + 180 = 204.', { k3: 1, n: 'total' }],
+        ['En la forma corta se escribe 4 y se lleva 2 para las decenas.', { n: 'llevo 2' }],
+      ], 'Cada cifra multiplica por separado y las filas se suman.'),
+      xpMira('dibujo', 'Ahora con **dos cifras** abajo: 32 × 24. La cifra de las decenas vale diez veces más.', { dib: colum(32, 24, 128, 640, 768), v: C0, alto: 205 }, [
+        ['32 × 24: el 24 son 4 sueltas y 2 decenas.', { t: '32 × 24' }],
+        ['Primera fila: 32 por las 4 sueltas, que da 128.', { k1: 1, e1: '32 × 4' }],
+        ['Segunda fila: 32 por 20, no por 2. Da 640.', { k2: 1, e2: '32 × 20' }],
+        ['El cero de 640 viene de que ese 2 son dos decenas.', { n: 'es por veinte' }],
+        ['Se suman las filas: 128 + 640 = 768.', { k3: 1, n: 'total' }],
+      ], 'La segunda fila multiplica por las decenas: lleva un cero más.'),
+      xpHaz('casillas', 'Multiplica por partes y suma.',
+        { filas: [{ tex: '$47 \\cdot 3$', r: '141' }, { tex: '$21 \\cdot 32$', r: '672' }], fichas: ['141', '672', '121', '105', '641'], pista: 'En la segunda, una fila es por dos y la otra por treinta.' },
+        '47 · 3 = 141; 21 · 32 = 42 + 630 = 672.')],
+    ['Comprobar el tamaño',
+      xpMira('dibujo', 'Antes de dar un producto, **estima**: redondea a números fáciles.', { dib: (v, K) => K.r(30, 44, 280, 128, 'fn', 12) + K.t(170, 28, v.t || '', 'ta') + K.t(170, 78, v.a || '', 'B') + K.t(170, 124, v.b || '', 'B tg') + K.t(170, 160, v.c || '', 'b to') + K.t(170, 184, v.n || '', 's tm'), v: { t: '', a: '', b: '', c: '', n: '' }, alto: 195 }, [
+        ['Queremos saber si 19 × 21 da 399 o da 99.', { t: '¿399 o 99?', a: '19 × 21' }],
+        ['19 es casi 20 y 21 es casi 20.', { b: '20 × 20' }],
+        ['20 × 20 da 400. El resultado debe estar cerca.', { c: '400', n: 'estimación' }],
+        ['99 está lejísimos: es imposible. 399 sí tiene sentido.', { t: 'es 399' }],
+        ['Esta revisión toma segundos y atrapa errores grandes.', { n: 'redondea y compara' }],
+      ], 'Redondea los factores, multiplica de cabeza y mira si tu resultado está cerca.'),
+      xpHaz('casillas', 'Escoge el producto que tiene **sentido** para cada cuenta.',
+        { filas: [{ tex: '$31 \\cdot 9$', r: '279' }, { tex: '$48 \\cdot 52$', r: '2496' }], fichas: ['279', '2496', '39', '249', '2796'], pista: 'Treinta por nueve ronda trescientos; cincuenta por cincuenta, dos mil quinientos.' },
+        '31 · 9 está cerca de 270 y 48 · 52 cerca de 2500.'),
+      xpMira('dibujo', 'También se estima cuando uno de los números es de **dos cifras** y el otro de una.', { dib: (v, K) => K.r(30, 44, 280, 128, 'fn', 12) + K.t(170, 28, v.t || '', 'ta') + K.t(170, 78, v.a || '', 'B') + K.t(170, 124, v.b || '', 'B tg') + K.t(170, 160, v.c || '', 'b to') + K.t(170, 184, v.n || '', 's tm'), v: { t: '', a: '', b: '', c: '', n: '' }, alto: 195 }, [
+        ['En una finca hay 29 surcos con 8 matas cada uno.', { t: 'una historia', a: '29 × 8' }],
+        ['29 es casi 30: se calcula 30 × 8.', { b: '30 × 8 = 240' }],
+        ['Como 29 es una vez menos que 30, se quita un 8.', { c: '240 − 8', n: 'quitar un grupo' }],
+        ['240 menos 8 son 232 matas.', { c: '232', n: 'resultado exacto' }],
+        ['Redondear y corregir es una forma rápida de multiplicar.', { t: 'redondea y corrige' }],
+      ], 'Multiplica por el número redondo y quita o agrega los grupos que sobran o faltan.')],
+    ['Errores que quitan puntos',
+      xpMira('dibujo', 'Antes del problema, los **tres errores** más comunes. Míralos para no caer.', {
+        dib: (v, K) => {
+          const fila = (y, mal, bien, f) => K.f(f, K.r(14, y - 22, 150, 34, 'ff', 8) + K.t(89, y, mal) + K.l(26, y - 5, 152, y - 5, 'lf') + K.r(176, y - 22, 150, 34, 'fo', 8) + K.t(251, y, bien));
+          return K.t(89, 22, 'mal', 's tf') + K.t(251, 22, 'bien', 's to') + fila(60, v.m1, v.b1, v.f1) + fila(112, v.m2, v.b2, v.f2) + fila(164, v.m3, v.b3, v.f3);
+        }, v: { m1: '3 × 4 = 7', b1: '3 × 4 = 12', f1: 0, m2: '12 × 13 = 126', b2: '12 × 13 = 156', f2: 0, m3: '40 × 20 = 80', b3: '40 × 20 = 800', f3: 0 }, alto: 190 }, [
+        ['Error 1: sumar en vez de multiplicar. Son 3 grupos de 4.', { f1: 1 }],
+        ['Por eso 3 × 4 es 12 y no 7.', {}],
+        ['Error 2: olvidar bloques. 12 × 13 tiene cuatro, no dos.', { f2: 1 }],
+        ['100 + 30 + 20 + 6 da 156.', {}],
+        ['Error 3: perder un cero. 4 × 2 da 8 y van dos ceros.', { f3: 1 }],
+        ['Por eso 40 × 20 son 800.', {}],
+      ], 'No confundas sumar con multiplicar, no saltes bloques y cuenta los ceros.'),
+      xpHaz('casillas', 'Resuelve sin caer en las trampas.',
+        { filas: [{ tex: '$6 \\cdot 5$', r: '30' }, { tex: '$14 \\cdot 11$', r: '154' }, { tex: '$50 \\cdot 30$', r: '1500' }], fichas: ['30', '154', '1500', '11', '140', '150'], pista: 'Cuenta grupos, parte en bloques y mira los ceros.' },
+        '30, 154 y 1500.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'En una bodega hay 18 estantes con 15 cajas cada uno. Ya salieron 5 estantes completos. Pon las cajas por estante usadas, los estantes que quedan y las cajas que quedan.', {
+        slots: [{ x: 60, y: 58, w: 96, et: 'salieron' }, { x: 170, y: 58, w: 96, et: 'quedan estantes' }, { x: 280, y: 58, w: 96, et: 'quedan cajas' }], fichas: ['75', '13', '195', '270', '23', '85'], meta: ['75', '13', '195'], alto: 106, pista: 'Multiplica los estantes por las cajas de cada uno, primero los que salieron y luego los que quedan.' },
+        'Salieron 5 · 15 = 75; quedan 18 − 5 = 13 estantes y 13 · 15 = 195 cajas.')],
+  ], 'Filas por columnas: se apoya en tablas fáciles, se parte en bloques y se estima el tamaño.');
+
+  xpDetalla('pu-ct-2', {
+    practica: {
+      'Filas por columnas': ['ct-estira-rectangulo', 'ct-todos-rectangulos'],
+      'Paso a paso: una tabla desde otra': ['ct-tabla-huecos', 'ct-dobla-tabla'],
+      'Paso a paso: partir en bloques': ['ct-bloques-producto'],
+      'Paso a paso: por columnas': ['ct-producto-dos-cifras'],
+      'Comprobar el tamaño': ['ct-lanza-tablas'],
+      'Errores que quitan puntos': ['completa-solucion', 'caza-error'],
+      'Ahora sí, un problema': ['opcion-examen'],
+    },
+  });
+}
+;
+//#archivo js/explora-pu-ct-3.js
+// Preuniversitario · pu-ct-3 «Dividir y comprobar» (Explora muy detallada, spec 2026-12-01-lecciones-detalladas): repartir y agrupar,
+// residuo, división larga, prueba y qué hacer con lo que sobra, para quien casi no sabe nada. Los ejemplos no son los de los ejercicios.
+{
+  const R = Math.round, rango = n => Array.from({ length: Math.max(0, R(n)) }, (_, i) => i);
+  // v.n cosas; v.k platos con v.a en cada uno; el resto, en el montón.
+  const platos = (v, K) => {
+    const k = Math.max(1, R(v.k)), a = R(v.a), n = R(v.n), w = Math.min(64, 300 / k), queda = Math.max(0, n - a * k);
+    let h = K.t(170, 20, v.t || '', 'ta');
+    for (let i = 0; i < k; i++) { const x = 170 + (i - (k - 1) / 2) * (w + 6); h += K.r(x - w / 2, 32, w, 74, 'fn', 20); for (let j = 0; j < a && j < 12; j++) h += K.c(x - 14 + (j % 3) * 14, 46 + Math.floor(j / 3) * 15, 5.5, 'fg'); }
+    h += K.t(20, 126, `en el montón: ${queda}`, 's tm', 'start') + rango(queda).map(i => K.c(24 + (i % 16) * 19, 142 + Math.floor(i / 16) * 17, 5.5, 'fa')).join('');
+    return h + K.t(170, 192, v.r || '', 'b tg');
+  };
+  // v.n puntos en filas de 10, agrupados de a v.d; v.g grupos coloreados.
+  const grupos = (v, K) => {
+    const n = R(v.n), d = Math.max(1, R(v.d)), g = R(v.g);
+    return K.t(170, 20, v.t || '', 'ta') + rango(n).map(i => { const k = Math.floor(i / d), en = k < g; return K.c(35 + (i % 10) * 30, 42 + Math.floor(i / 10) * 24, 8.5, en ? (k % 2 ? 'fg' : 'fa') : 'fc') + (en ? K.t(35 + (i % 10) * 30, 46 + Math.floor(i / 10) * 24, k + 1, 's') : ''); }).join('') + K.t(170, 176, v.r || '', 'b tg') + K.t(170, 196, v.n2 || '', 's tm');
+  };
+  // División larga de n (tres cifras) entre d. v.k = pasos visibles (0 a 6).
+  const larga = (n, d) => (v, K) => {
+    const c = String(n).split('').map(Number), q = [], t = [], r = [];
+    let sobra = 0;
+    c.forEach((x, i) => { const parcial = sobra * 10 + x; t[i] = parcial; q[i] = Math.floor(parcial / d); sobra = parcial % d; r[i] = sobra; });
+    const k = R(v.k), X = i => 80 + i * 34;
+    let h = K.t(170, 18, v.t || '', 'ta') + c.map((x, i) => K.t(X(i), 56, x, 'B')).join('') + K.t(196, 54, `÷ ${d}`, 'b ta') + K.l(210, 66, 320, 66, 'lm') + K.t(214, 90, 'cociente:', 's tm', 'start');
+    for (let i = 0; i < 3; i++) if (k > 2 * i) { h += K.t(240 + i * 28, 122, q[i], 'B to'); if (k === 2 * i + 1) h += K.r(X(i) - 15, 28, 30, 36, 'fn', 8); }
+    for (let i = 0; i < 3; i++) if (k > 2 * i + 1) h += K.t(24, 104 + i * 30, `${t[i]} entre ${d}: ${q[i]}, sobran ${r[i]}`, 's', 'start');
+    return h + K.t(170, 194, v.r || '', 's tg');
+  };
+  const frase = (v, K) => K.t(170, 28, v.t || '', 'ta') + K.t(170, 76, v.a || '', 'B') + K.t(170, 116, v.b || '', 'b tg') + K.t(170, 150, v.c || '', 'b to') + K.l(40, 164, 300, 164, 'lm') + K.t(170, 186, v.n || '', 's tm');
+  const F0 = { t: '', a: '', b: '', c: '', n: '' };
+  const P0 = { n: 12, k: 3, a: 0, t: '', r: '' };
+  const G0 = { n: 20, d: 5, g: 0, t: '', r: '', n2: '' };
+  const L0 = { k: 0, t: '', r: '' };
+
+  xpLec('pu-ct-3', [
+    ['Desde cero: repartir',
+      xpMira('dibujo', 'Empecemos desde cero: **dividir** es repartir en partes iguales. Tenemos 12 galletas y 3 niños.', { dib: platos, v: P0, alto: 205 }, [
+        ['Hay 12 galletas en el montón y 3 platos vacíos.', { t: '12 galletas, 3 platos' }],
+        ['Damos una a cada plato. Gastamos 3 y quedan 9.', { a: 1, t: 'primera vuelta' }],
+        ['Segunda vuelta: otra a cada uno. Quedan 6.', { a: 2, t: 'segunda vuelta' }],
+        ['Tercera y cuarta vuelta: el montón queda vacío.', { a: 4, t: 'cuarta vuelta' }],
+        ['Cada plato quedó con 4. Se escribe 12 ÷ 3 = 4.', { r: '12 ÷ 3 = 4' }],
+        ['El signo ÷ se lee «dividido entre». Todos reciben lo mismo.', { t: 'partes iguales' }],
+      ], 'Dividir es repartir en partes iguales: $12 \\div 3 = 4$ significa 4 para cada uno.'),
+      xpHaz('dibujo', 'Reparte **15** galletas en **5** platos, todas las que puedas.', {
+        dib: (v, K) => platos({ n: 15, k: 5, a: v.a, t: '15 galletas, 5 platos', r: '' }, K), v: { a: 0 }, metas: { a: 3 }, alto: 250,
+        manijas: [{ k: 'a', min: 0, max: 3, paso: 1, et: 'en cada plato' }], dice: v => `Van ${v.a} en cada plato.`, pista: 'Sube de una en una hasta que el montón quede vacío.' },
+        '15 ÷ 5 = 3: tres para cada plato.'),
+      xpMira('dibujo', 'Tres casos que conviene conocer: entre **1**, entre **sí mismo** y entre **0**.', { dib: platos, v: { n: 6, k: 1, a: 0, t: '', r: '' }, alto: 205 }, [
+        ['Repartir 6 entre 1 solo plato: ese plato recibe las 6.', { a: 6, t: '6 entre 1', r: '6 ÷ 1 = 6' }],
+        ['Repartir 6 entre 6 platos: cada uno recibe 1.', { k: 6, a: 1, t: '6 entre 6', r: '6 ÷ 6 = 1' }],
+        ['Si no hay nada que repartir, cada plato queda en 0.', { n: 0, k: 3, a: 0, t: '0 entre 3', r: '0 ÷ 3 = 0' }],
+        ['Pero entre 0 platos no se puede repartir: no tiene sentido.', { n: 6, k: 1, t: '¿entre 0?', r: 'no se puede' }],
+        ['Por eso nunca se divide entre cero.', { t: 'regla', r: 'nunca entre 0' }],
+      ], 'Entre 1 queda igual, entre sí mismo da 1, y entre 0 no se puede dividir.'),
+      xpHaz('casillas', 'Pon cada cociente.',
+        { filas: [{ tex: '$14 \\div 1$', r: '14' }, { tex: '$25 \\div 25$', r: '1' }], fichas: ['14', '1', '0', '25', '15'], pista: 'Un solo plato recibe todo; y si hay tantos platos como cosas, a cada uno le toca poco.' },
+        '14 ÷ 1 = 14 y 25 ÷ 25 = 1.')],
+    ['Agrupar: cuántos caben',
+      xpMira('dibujo', 'Dividir también es **agrupar**: ¿cuántos grupos de 5 caben en 20?', { dib: grupos, v: G0, alto: 205 }, [
+        ['Tenemos 20 puntos sueltos y queremos grupos de 5.', { t: 'grupos de 5' }],
+        ['Armamos el primer grupo: se usan 5.', { g: 1 }],
+        ['Otro grupo, y van 10 puntos usados.', { g: 2, r: 'van 10' }],
+        ['Dos grupos más completan los 20.', { g: 4, r: '4 grupos' }],
+        ['Caben 4 grupos: 20 ÷ 5 = 4.', { r: '20 ÷ 5 = 4' }],
+        ['Y se revisa multiplicando: 4 grupos de 5 son 20.', { n2: '4 × 5 = 20' }],
+      ], 'La división pregunta cuántos grupos caben; la multiplicación la comprueba.'),
+      xpHaz('casillas', 'Pregúntate cuántos grupos caben.',
+        { filas: [{ tex: '$24 \\div 6$', r: '4' }, { tex: '$35 \\div 5$', r: '7' }], fichas: ['4', '7', '6', '5', '30'], pista: 'Busca por cuánto hay que multiplicar el segundo número para llegar al primero.' },
+        '6 · 4 = 24 y 5 · 7 = 35.')],
+    ['Paso a paso: lo que sobra',
+      xpMira('dibujo', '¿Y si no alcanza justo? Lo que sobra tiene nombre: **residuo**.', { dib: platos, v: { n: 17, k: 5, a: 0, t: '17 entre 5', r: '' }, alto: 205 }, [
+        ['17 galletas y 5 platos.', {}],
+        ['Una vuelta: quedan 12.', { a: 1 }],
+        ['Dos vueltas: quedan 7.', { a: 2 }],
+        ['Tres vueltas: quedan 2. No alcanza para otra vuelta.', { a: 3 }],
+        ['Cada plato tiene 3 y sobran 2.', { r: '3 y sobran 2' }],
+        ['El 3 es el cociente y el 2 es el residuo.', { r: 'cociente 3, residuo 2' }],
+      ], 'El residuo es lo que sobra cuando no alcanza para otra vuelta.'),
+      xpHaz('casillas', 'Halla cuántos caben y cuánto sobra.',
+        { filas: [{ tex: '$\\text{23 entre 4: cociente}$', r: '5' }, { tex: '$\\text{23 entre 4: residuo}$', r: '3' }], fichas: ['5', '3', '4', '6', '1'], pista: 'Busca el múltiplo de cuatro más grande que no pase de veintitrés.' },
+        '4 · 5 = 20 y 23 − 20 = 3.')],
+    ['Las cuatro partes',
+      xpMira('dibujo', 'Cada número de una división tiene **nombre**. Conviene saberlos porque aparecen en los problemas.', { dib: frase, v: F0, alto: 195 }, [
+        ['En 29 entre 6, el número que se reparte es el dividendo.', { a: '29 ÷ 6', b: '29: dividendo' }],
+        ['El que dice en cuántas partes, o de a cuánto, es el divisor.', { b: '6: divisor' }],
+        ['Cuántos caben es el cociente: 4, porque 6 × 4 = 24.', { b: '4: cociente', c: '6 × 4 = 24' }],
+        ['Lo que falta de 24 a 29 es el residuo: 5.', { b: '5: residuo', c: '29 − 24 = 5' }],
+        ['El residuo siempre es menor que el divisor.', { n: '5 es menor que 6' }],
+        ['Si sobrara 6 o más, todavía cabría otro grupo.', { n: 'si no, falta repartir' }],
+      ], 'Dividendo entre divisor da cociente y residuo, y el residuo es menor que el divisor.'),
+      xpHaz('fichas', 'En $43 \\div 8$, pon el divisor, el cociente y el residuo.', {
+        slots: [{ x: 60, y: 58, w: 96, et: 'divisor' }, { x: 170, y: 58, w: 96, et: 'cociente' }, { x: 280, y: 58, w: 96, et: 'residuo' }], fichas: ['8', '5', '3', '43', '40', '11'], meta: ['8', '5', '3'], alto: 106, pista: 'Ocho por un número que no pase de cuarenta y tres; lo que falta es el residuo.' },
+        '8 · 5 = 40 y faltan 3: divisor 8, cociente 5 y residuo 3.')],
+    ['Paso a paso: división larga',
+      xpMira('dibujo', 'Con números grandes se reparte **por puestos**: primero las centenas. Mira 745 entre 5.', { dib: larga(745, 5), v: L0, alto: 205 }, [
+        ['Empezamos por las centenas: 7 entre 5. Cabe una vez.', { k: 1, t: '7 centenas entre 5' }],
+        ['Sobran 2 centenas, que son 20 decenas.', { k: 2 }],
+        ['Con las 4 decenas hay 24 decenas. Entre 5 caben 4.', { k: 3, t: '24 decenas entre 5' }],
+        ['Sobran 4 decenas, que son 40 unidades.', { k: 4 }],
+        ['Con las 5 unidades hay 45. Entre 5 caben 9.', { k: 5, t: '45 unidades entre 5' }],
+        ['No sobra nada: el cociente es 149.', { k: 6, r: '745 ÷ 5 = 149' }],
+      ], 'Lo que sobra en un puesto pasa al siguiente multiplicado por diez.'),
+      xpMira('dibujo', 'Otro ejemplo, ahora con **residuo** al final: 857 entre 6.', { dib: larga(857, 6), v: L0, alto: 205 }, [
+        ['8 centenas entre 6: cabe 1 y sobran 2.', { k: 2, t: '8 centenas entre 6' }],
+        ['2 centenas son 20 decenas; con las 5 hay 25.', { k: 3, t: '25 decenas entre 6' }],
+        ['En 25 el 6 cabe 4 veces y sobra 1.', { k: 4 }],
+        ['Esa decena son 10 unidades; con las 7 hay 17.', { k: 5, t: '17 unidades entre 6' }],
+        ['Caben 2 y sobran 5. Se escribe cociente 142.', { k: 6, r: '857 ÷ 6: 142 y sobran 5' }],
+      ], 'Al final puede quedar un residuo, siempre menor que el divisor.'),
+      xpHaz('casillas', 'Divide por puestos: centenas, decenas y unidades.',
+        { filas: [{ tex: '$648 \\div 3$', r: '216' }, { tex: '$952 \\div 7$', r: '136' }], fichas: ['216', '136', '226', '126', '206'], pista: 'Reparte las centenas y junta lo que sobre con las decenas.' },
+        '648 ÷ 3 = 216 y 952 ÷ 7 = 136.')],
+    ['El cero del cociente',
+      xpMira('dibujo', 'Cuidado: a veces en un puesto **no cabe ninguna** vez. Hay que escribir un 0.', { dib: larga(824, 8), v: L0, alto: 205 }, [
+        ['8 centenas entre 8: cabe 1 y no sobra.', { k: 2, t: '8 entre 8' }],
+        ['Quedan las decenas: 2 entre 8. No cabe ni una vez.', { k: 3, t: '2 decenas entre 8' }],
+        ['Se escribe 0 en el cociente y las 2 decenas siguen.', { k: 4, r: 'va un cero' }],
+        ['Son 20 unidades; con las 4 hay 24.', { k: 5, t: '24 unidades entre 8' }],
+        ['Caben 3. El cociente es 103, no 13.', { k: 6, r: '824 ÷ 8 = 103' }],
+      ], 'Si en un puesto no cabe, se escribe 0 en el cociente y se sigue.'),
+      xpHaz('casillas', 'No olvides el cero.',
+        { filas: [{ tex: '$612 \\div 6$', r: '102' }, { tex: '$540 \\div 5$', r: '108' }], fichas: ['102', '108', '12', '18', '120'], pista: 'Piensa cuántas centenas le tocan a cada parte: el cociente tiene tres cifras.' },
+        '612 ÷ 6 = 102 y 540 ÷ 5 = 108.')],
+    ['Comprobar la división',
+      xpMira('dibujo', 'Toda división se **comprueba**: se vuelven a juntar los grupos y se agrega lo que sobró.', { dib: frase, v: F0, alto: 195 }, [
+        ['Dividimos 38 entre 4 y salió cociente 9 con residuo 2.', { a: '38 ÷ 4', b: 'cociente 9, residuo 2' }],
+        ['Juntamos los grupos: 4 × 9 = 36.', { c: '4 × 9 = 36' }],
+        ['Agregamos lo que sobró: 36 + 2 = 38.', { c: '36 + 2 = 38' }],
+        ['Salió el número del principio: está bien.', { n: 'sí, está bien' }],
+        ['Además el residuo 2 es menor que 4: las dos cosas se cumplen.', { n: 'residuo menor que el divisor' }],
+      ], 'Divisor por cociente más residuo debe devolver el dividendo.'),
+      xpHaz('casillas', 'Reconstruye el número que se dividió.',
+        { filas: [{ tex: '$\\text{divisor 6, cociente 8, residuo 3}$', r: '51' }, { tex: '$\\text{divisor 11, cociente 4, residuo 9}$', r: '53' }], fichas: ['51', '53', '17', '24', '44'], pista: 'Multiplica el divisor por el cociente y suma lo que sobró.' },
+        '6 · 8 + 3 = 51 y 11 · 4 + 9 = 53.'),
+      xpMira('dibujo', 'La prueba también **descubre errores**. Revisemos una cuenta mal hecha.', { dib: frase, v: F0, alto: 195 }, [
+        ['Alguien escribió: 58 entre 7 da 7 y sobran 9.', { t: 'revisemos', a: '58 ÷ 7', b: 'cociente 7, residuo 9' }],
+        ['Multiplica y suma: 7 × 7 es 49, más 9 son 58.', { c: '49 + 9 = 58', n: 'la suma sí cuadra' }],
+        ['Pero el residuo 9 es mayor que el divisor 7.', { n: '9 es mayor que 7' }],
+        ['Todavía cabe otro grupo de 7 dentro de ese 9.', { b: 'cabe uno más' }],
+        ['Lo correcto es cociente 8 y residuo 2.', { b: 'cociente 8, residuo 2', c: '56 + 2 = 58' }],
+      ], 'Que la suma cuadre no basta: el residuo debe ser menor que el divisor.')],
+    ['Qué hacer con lo que sobra',
+      xpMira('dibujo', 'En los problemas, **la historia decide** qué pasa con el residuo. Una misma cuenta, tres respuestas.', { dib: grupos, v: { n: 23, d: 5, g: 4, t: '23 ÷ 5: 4 y sobran 3', r: '', n2: '' }, alto: 205 }, [
+        ['23 personas van en botes de 5. Salen 4 botes llenos.', { r: '4 llenos', n2: 'sobran 3 personas' }],
+        ['Si todas deben ir, se necesita otro bote: 5 botes.', { r: 'se piden 5 botes' }],
+        ['Ahora, 23 flores en ramos de 5: cuántos ramos completos.', { r: '4 ramos', n2: 'las 3 sobrantes no hacen ramo' }],
+        ['Y si preguntan cuántas flores sueltas quedan, la respuesta es 3.', { r: '3 sueltas' }],
+        ['Lee la pregunta antes de contestar.', { r: '¿llenos, todos o sobran?' }],
+      ], 'Según la pregunta se sube un grupo, se ignora el residuo o el residuo es la respuesta.'),
+      xpHaz('casillas', 'Cada historia usa distinto el residuo.',
+        { filas: [{ tex: '$\\text{30 sillas en filas de 7: filas llenas}$', r: '4' }, { tex: '$\\text{30 niños en mesas de 7: mesas}$', r: '5' }], fichas: ['4', '5', '2', '7', '3'], pista: 'Una pregunta por filas completas y otra en la que nadie puede quedar de pie.' },
+        '30 ÷ 7 = 4 y sobran 2: 4 filas llenas, pero 5 mesas.')],
+    ['Apoyarse en diez grupos',
+      xpMira('dibujo', 'Para dividir de cabeza, arma primero **diez grupos** y mira cuánto falta.', { dib: frase, v: F0, alto: 195 }, [
+        ['¿Cuántos grupos de 7 caben en 91?', { a: '91 ÷ 7' }],
+        ['Diez grupos de 7 son 70. Todavía falta.', { b: '10 grupos: 70' }],
+        ['De 70 a 91 faltan 21.', { b: 'faltan 21' }],
+        ['En 21 caben 3 grupos de 7.', { c: '3 grupos más' }],
+        ['En total son 10 + 3 = 13 grupos.', { c: '10 + 3 = 13', n: '91 ÷ 7 = 13' }],
+      ], 'Diez veces el divisor es un buen primer paso; luego se completa lo que falta.'),
+      xpHaz('casillas', 'Usa el apoyo de los diez grupos.',
+        { filas: [{ tex: '$78 \\div 6$', r: '13' }, { tex: '$128 \\div 8$', r: '16' }], fichas: ['13', '16', '12', '18', '14'], pista: 'Resta diez veces el divisor y mira cuántos más caben en lo que queda.' },
+        '78 = 60 + 18, son 10 + 3. 128 = 80 + 48, son 10 + 6.'),
+      xpMira('dibujo', 'También sirve para **estimar** antes de dividir en columnas.', { dib: frase, v: F0, alto: 195 }, [
+        ['¿Cuántas cajas de 5 salen de 430 cosas?', { t: 'estimar', a: '430 ÷ 5' }],
+        ['Cien cajas serían 500: es demasiado.', { b: '100 cajas: 500', n: 'se pasa' }],
+        ['Entonces salen menos de 100, pero más de 80.', { b: '80 cajas: 400' }],
+        ['De 400 a 430 faltan 30, que son 6 cajas más.', { c: '80 + 6 = 86' }],
+        ['Salen 86 cajas: el tamaño quedó como esperábamos.', { n: '430 ÷ 5 = 86' }],
+      ], 'Busca un múltiplo grande y cercano y completa lo que falta.')],
+    ['Errores que quitan puntos',
+      xpMira('dibujo', 'Antes del problema, los **tres errores** más comunes. Míralos para no caer.', {
+        dib: (v, K) => {
+          const fila = (y, mal, bien, f) => K.f(f, K.r(14, y - 22, 150, 34, 'ff', 8) + K.t(89, y, mal) + K.l(26, y - 5, 152, y - 5, 'lf') + K.r(176, y - 22, 150, 34, 'fo', 8) + K.t(251, y, bien));
+          return K.t(89, 22, 'mal', 's tf') + K.t(251, 22, 'bien', 's to') + fila(60, v.m1, v.b1, v.f1) + fila(112, v.m2, v.b2, v.f2) + fila(164, v.m3, v.b3, v.f3);
+        }, v: { m1: '29÷5: 4 y 9', b1: '29÷5: 5 y 4', f1: 0, m2: '416÷4: 14', b2: '416÷4: 104', f2: 0, m3: '26 en 8: 3', b3: '26 en 8: 4', f3: 0 }, alto: 190 }, [
+        ['Error 1: dejar un residuo mayor que el divisor.', { f1: 1 }],
+        ['En 9 cabe otro 5: son 5 y sobran 4.', {}],
+        ['Error 2: saltarse el cero del cociente.', { f2: 1 }],
+        ['416 entre 4 es 104: en las decenas va un cero.', {}],
+        ['Error 3: no subir un grupo cuando todos deben caber.', { f3: 1 }],
+        ['26 personas en carros de 8 necesitan 4 carros.', {}],
+      ], 'Revisa el residuo, no olvides el cero y lee qué pide la historia.'),
+      xpHaz('casillas', 'Resuelve sin caer en las trampas.',
+        { filas: [{ tex: '$728 \\div 7$', r: '104' }, { tex: '$\\text{residuo de } 44 \\div 6$', r: '2' }, { tex: '$\\text{carros de 6 para 44}$', r: '8' }], fichas: ['104', '2', '8', '14', '7', '1'], pista: 'Escribe el cero que haga falta y revisa quién se queda por fuera.' },
+        '104, 2 y 8 carros.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Se guardan 138 libros en cajas de 12 y ninguno puede quedar por fuera. Pon las cajas llenas, los libros que sobran y las cajas que hacen falta.', {
+        slots: [{ x: 60, y: 58, w: 96, et: 'llenas' }, { x: 170, y: 58, w: 96, et: 'sobran' }, { x: 280, y: 58, w: 96, et: 'hacen falta' }], fichas: ['11', '6', '12', '10', '18', '13'], meta: ['11', '6', '12'], alto: 106, pista: 'Diez cajas llevan ciento veinte libros: mira cuántos faltan y cuántas cajas más se llenan.' },
+        '138 = 12 · 11 + 6: son 11 llenas, sobran 6 y hacen falta 12 cajas.')],
+  ], 'Se reparte o se agrupa, se revisa que lo que sobra sea pequeño y se comprueba multiplicando.');
+
+  xpDetalla('pu-ct-3', {
+    practica: {
+      'Paso a paso: lo que sobra': ['ct-reparte-platos', 'ct-arma-grupos'],
+      'Paso a paso: división larga': ['ct-division-larga'],
+      'Comprobar la división': ['ct-devuelve-dividendo', 'ct-division-comprobada'],
+      'Qué hacer con lo que sobra': ['ct-que-hago-residuo'],
+      'Apoyarse en diez grupos': ['ct-lanza-cociente'],
+      'Errores que quitan puntos': ['completa-solucion', 'caza-error'],
+      'Ahora sí, un problema': ['opcion-examen'],
+    },
+  });
+}
+;
+//#archivo js/explora-pu-ct-4.js
+// Preuniversitario · pu-ct-4 «Cuentas con decimales» (Explora muy detallada, spec 2026-12-01-lecciones-detalladas): décimos y
+// centésimos, comparar, alinear el punto, multiplicar, dividir y estimar, para quien casi no sabe nada. Los ejemplos no son los de
+// los ejercicios.
+{
+  const R = Math.round, rango = n => Array.from({ length: Math.max(0, R(n)) }, (_, i) => i), N = x => String(R(x * 100) / 100);
+  // Una barra que vale 1, partida en 10: v.k décimos pintados.
+  const barra = (v, K) => {
+    const k = R(v.k);
+    return K.t(170, 24, v.t || '', 'ta') + rango(10).map(i => K.r(20 + i * 30, 46, 28, 46, i < k ? 'fa' : 'fc', 4)).join('') + K.t(20, 112, '0', 's tm') + K.t(320, 112, '1', 's tm') + K.t(170, 146, v.r || '', 'B') + K.t(170, 176, v.n || '', 's tg');
+  };
+  // Cuadro de 100 casillas (1 entero): v.a columnas y v.b filas marcadas; la zona común es la que cuenta.
+  const cien = (v, K) => {
+    const a = R(v.a), b = R(v.b), S = 13, x0 = 105, y0 = 34;
+    let h = K.t(170, 20, v.t || '', 'ta');
+    for (let f = 0; f < 10; f++) for (let c = 0; c < 10; c++) h += K.r(x0 + c * S, y0 + f * S, S - 2, S - 2, c < a && f < b ? 'fo' : c < a || f < b ? 'fa' : 'fc', 2);
+    return h + K.t(170, 188, v.r || '', 'b') + K.t(40, 100, v.n || '', 's tg');
+  };
+  // Cuenta en vertical con el punto alineado: tres renglones de texto con el punto en la columna x = 190.
+  const vert = (v, K) => {
+    const col = (s, y, cls) => (s ? String(s).split('').map((c, i) => K.t(190 + (i - String(s).indexOf('.')) * 22, y, c, cls)).join('') : '');
+    return K.t(170, 20, v.t || '', 'ta') + col(v.a, 62, 'B') + col(v.b, 98, 'B') + K.t(86, 98, v.s || '', 'b') + K.l(76, 112, 280, 112) + col(v.c, 144, 'B to') + K.f(v.g, K.r(179, 40, 22, 118, 'fn', 8)) + K.t(170, 184, v.n || '', 's tg');
+  };
+  const frase = (v, K) => K.t(170, 28, v.t || '', 'ta') + K.t(170, 76, v.a || '', 'B') + K.t(170, 116, v.b || '', 'b tg') + K.t(170, 150, v.c || '', 'b to') + K.l(40, 164, 300, 164, 'lm') + K.t(170, 186, v.n || '', 's tm');
+  // Rectángulo de 3.5 × 1.2 en cuatro bloques; v.k = cuántos ya se calcularon.
+  const bloques = (v, K) => {
+    const B = [[40, 40, 190, 96], [232, 40, 60, 96], [40, 138, 190, 48], [232, 138, 60, 48]], t = ['3 × 1', '3 × 0.2', '0.5 × 1', '0.5 × 0.2'], p = ['3', '0.6', '0.5', '0.1'];
+    let h = K.t(135, 28, '1', 's') + K.t(262, 28, '0.2', 's') + K.t(30, 92, '3', 's', 'end') + K.t(30, 168, '0.5', 's', 'end') + K.t(170, 16, v.top || '', 'ta');
+    B.forEach(([x, y, w, a], i) => { h += K.r(x, y, w, a, R(v.k) > i ? (i % 3 ? 'fg' : 'fa') : 'fc', 5) + K.t(x + w / 2, y + a / 2 - 4, t[i], 's') + K.f(R(v.k) - i, K.t(x + w / 2, y + a / 2 + 14, p[i])); });
+    return h + K.t(170, 208, v.r || '', 'b tg');
+  };
+  const B0 = { k: 0, top: '3.5 × 1.2', r: '' };
+  const V0 = { t: '', a: '', b: '', c: '', s: '', n: '', g: 0 };
+  const F0 = { t: '', a: '', b: '', c: '', n: '' };
+
+  xpLec('pu-ct-4', [
+    ['Desde cero: partir la unidad',
+      xpMira('dibujo', 'Empecemos desde cero. ¿Cómo escribimos algo **más pequeño que 1**? Partiendo la unidad.', { dib: barra, v: { k: 0, t: '', r: '', n: '' }, alto: 190 }, [
+        ['Esta barra completa vale 1: un entero.', { k: 10, t: 'un entero', r: '1' }],
+        ['La partimos en 10 pedazos iguales. Cada uno es una décima.', { k: 1, t: 'una décima', r: '0.1' }],
+        ['El punto separa los enteros, a la izquierda, de los pedazos, a la derecha.', { t: 'el punto decimal', n: '0 enteros, 1 décima' }],
+        ['Tres pedazos son tres décimas: 0.3.', { k: 3, t: 'tres décimas', r: '0.3' }],
+        ['Cinco décimas son la mitad: 0.5.', { k: 5, t: 'la mitad', r: '0.5', n: '' }],
+        ['Diez décimas completan de nuevo el entero, que se escribe 1 o también 1.0.', { k: 10, t: 'diez décimas', r: '1.0 = 1' }],
+      ], 'La primera cifra después del punto cuenta décimas: pedazos de un entero partido en 10.'),
+      xpHaz('dibujo', 'Pinta **0.7** de la barra.', {
+        dib: (v, K) => barra({ k: v.k, t: 'pinta las décimas', r: N(v.k / 10), n: '' }, K), v: { k: 0 }, metas: { k: 7 }, alto: 240,
+        manijas: [{ k: 'k', min: 0, max: 10, paso: 1, et: 'décimas pintadas' }], dice: v => `Van ${v.k} décimas.`, pista: 'La cifra después del punto dice cuántos pedazos.' },
+        'Siete décimas son 0.7.'),
+      xpMira('dibujo', 'Un decimal puede tener **enteros** delante: se juntan barras completas y pedazos.', { dib: frase, v: F0, alto: 195 }, [
+        ['El número 2.4 se lee «dos unidades y cuatro décimas».', { t: 'cómo se lee', a: '2.4' }],
+        ['Son dos barras completas y cuatro pedazos de otra.', { b: '1 + 1 + 0.4' }],
+        ['El número 0.8 no llega a una barra: tiene 0 enteros.', { a: '0.8', b: 'menos de un entero' }],
+        ['Un número sin punto, como 7, es lo mismo que 7.0.', { a: '7 = 7.0', b: 'el punto va al final' }],
+        ['También se usa la coma en vez del punto; aquí usamos el punto.', { n: '2,4 es 2.4' }],
+      ], 'Antes del punto van los enteros y después los pedazos; un entero es como terminar en .0.'),
+      xpHaz('casillas', 'Escribe cada número con cifras.',
+        { filas: [{ tex: '$\\text{tres enteros y dos décimas}$', r: '3.2' }, { tex: '$\\text{cero enteros y cinco décimas}$', r: '0.5' }], fichas: ['3.2', '0.5', '32', '5.0', '2.3'], pista: 'Antes del punto, los enteros; después, las décimas.' },
+        '3.2 y 0.5.')],
+    ['Centésimas y dinero',
+      xpMira('dibujo', 'Cada décima se parte otra vez en 10: aparecen las **centésimas**.', { dib: cien, v: { a: 0, b: 10, t: '', r: '', n: '' }, alto: 200 }, [
+        ['Este cuadro es 1 entero partido en 100 casillas.', { a: 10, t: 'un entero: 100 casillas', r: '1.00' }],
+        ['Una columna completa son 10 casillas: una décima.', { a: 1, t: 'una columna', r: '0.1' }],
+        ['Una sola casilla es una centésima: 0.01.', { a: 1, b: 1, t: 'una casilla', r: '0.01' }],
+        ['Cuatro columnas son 0.4, o también 0.40.', { a: 4, b: 10, t: 'cuatro columnas', r: '0.4 = 0.40' }],
+        ['En dinero escrito en miles, 0.25 mil son 250 pesos.', { a: 10, b: 0, t: 'en miles', r: '0.25 mil = 250' }],
+      ], 'La segunda cifra cuenta centésimas, y un cero al final no cambia el valor.'),
+      xpHaz('casillas', 'Escribe en pesos cada cantidad que está en miles.',
+        { filas: [{ tex: '$\\text{3.2 mil}$', r: '3200' }, { tex: '$\\text{0.75 mil}$', r: '750' }], fichas: ['3200', '750', '320', '75', '32'], pista: 'Un mil son mil pesos: una décima de mil son cien pesos.' },
+        '3.2 mil son 3200 pesos y 0.75 mil son 750 pesos.')],
+    ['Comparar decimales',
+      xpMira('dibujo', 'Para saber cuál es mayor se comparan **cifra por cifra**, desde la izquierda.', { dib: vert, v: V0, alto: 190 }, [
+        ['¿Qué es más, 0.6 o 0.55? El más largo no siempre gana.', { t: '¿0.6 o 0.55?', a: '0.6', b: '0.55' }],
+        ['Igualamos las cifras: 0.6 es lo mismo que 0.60.', { a: '0.60', n: 'agregamos un cero' }],
+        ['Ahora se ve: 60 centésimas contra 55.', { n: '60 contra 55' }],
+        ['Gana 0.60, así que 0.6 es mayor que 0.55.', { c: '0.60', n: '0.6 es mayor' }],
+        ['También sirve mirar las décimas: 6 es más que 5.', { n: 'primero las décimas' }],
+      ], 'Iguala la cantidad de cifras después del punto y compara como números enteros.'),
+      xpHaz('casillas', 'Escribe el número **mayor** de cada pareja.',
+        { filas: [{ tex: '$0.8 \\;\\text{o}\\; 0.79$', r: '0.8' }, { tex: '$1.04 \\;\\text{o}\\; 1.4$', r: '1.4' }], fichas: ['0.8', '0.79', '1.4', '1.04'], pista: 'Pon las dos con dos cifras después del punto.' },
+        '0.80 es más que 0.79 y 1.40 más que 1.04.')],
+    ['Paso a paso: sumar con el punto',
+      xpMira('dibujo', 'Para sumar, **el punto va debajo del punto**. Así cada tamaño queda en su columna.', { dib: vert, v: V0, alto: 190 }, [
+        ['Queremos sumar 5.3 y 2.45.', { t: '5.3 + 2.45', a: '5.3', b: '2.45', s: '+' }],
+        ['Los puntos quedan en la misma columna.', { g: 1, n: 'punto debajo del punto' }],
+        ['Donde falta una cifra se pone un cero: 5.30.', { a: '5.30', g: 0, n: 'completo con cero' }],
+        ['Sumamos desde la derecha: 0 y 5 es 5; 3 y 4 es 7.', { n: 'centésimas y décimas' }],
+        ['Los enteros: 5 y 2 es 7. El resultado es 7.75.', { c: '7.75', n: 'el punto baja en su columna' }],
+      ], 'Se alinea el punto, se completa con ceros y se suma como siempre.'),
+      xpHaz('casillas', 'Suma alineando el punto.',
+        { filas: [{ tex: '$4.2 + 0.35$', r: '4.55' }, { tex: '$6 + 1.8$', r: '7.8' }], fichas: ['4.55', '7.8', '0.77', '1.86', '4.37'], pista: 'Un entero también lleva punto al final: seis es 6.0.' },
+        '4.20 + 0.35 = 4.55 y 6.0 + 1.8 = 7.8.')],
+    ['Restar y dar la devuelta',
+      xpMira('dibujo', 'Restar es igual: puntos alineados y, si hace falta, **se presta**.', { dib: vert, v: V0, alto: 190 }, [
+        ['Pagas con 10 mil algo de 6.4 mil.', { t: '10 − 6.4', a: '10.0', b: '6.4', s: '−' }],
+        ['10 se escribe 10.0 para tener décimas.', { g: 1, n: 'mismas columnas' }],
+        ['A 0 décimas no se le quitan 4: se presta un entero.', { g: 0, n: 'quedan 9 y 10 décimas' }],
+        ['A las 10 décimas que prestamos les quitamos 4 y quedan 6 décimas.', { n: '10 − 4 = 6 décimas' }],
+        ['Y 9 menos 6 es 3. La devuelta es 3.6 mil.', { c: '3.6', n: 'devuelta: 3.6 mil' }],
+      ], 'La devuelta es lo que pagas menos lo que vale, con los puntos alineados.'),
+      xpHaz('casillas', 'Halla cada devuelta, en miles.',
+        { filas: [{ tex: '$\\text{pagas 5, vale 3.7}$', r: '1.3' }, { tex: '$\\text{pagas 20, vale 12.25}$', r: '7.75' }], fichas: ['1.3', '7.75', '2.7', '8.25', '2.3'], pista: 'Escribe lo pagado con los mismos decimales y presta.' },
+        '5.0 − 3.7 = 1.3 y 20.00 − 12.25 = 7.75.'),
+      xpMira('dibujo', 'Ahora una suma de precios en la que además hay que **llevar** de las décimas a los enteros.', { dib: vert, v: V0, alto: 190 }, [
+        ['Compramos algo de 2.3 mil y otra cosa de 4.85 mil.', { t: '2.3 + 4.85', a: '2.3', b: '4.85', s: '+' }],
+        ['Igualamos cifras: 2.3 es 2.30.', { a: '2.30', g: 1, n: 'completo con cero' }],
+        ['Centésimas: 0 y 5 es 5. Décimas: 3 y 8 es 11, llevo 1.', { g: 0, n: 'llevo una unidad' }],
+        ['Enteros: 2 más 4 más la que llevé son 7.', { c: '7.15' }],
+        ['En total son 7.15 mil, o sea 7 150 pesos.', { n: '7 150 pesos' }],
+      ], 'Se puede llevar de las décimas a los enteros, igual que de las unidades a las decenas.')],
+    ['Multiplicar décimas',
+      xpMira('dibujo', '¿Cuánto es **0.5 × 0.6**? Es la zona donde se cruzan medio cuadro y seis décimas.', { dib: cien, v: { a: 0, b: 0, t: '', r: '', n: '' }, alto: 200 }, [
+        ['Marcamos 6 columnas: 0.6 del cuadro.', { a: 6, t: '0.6', r: '0.6' }],
+        ['Ahora 5 filas: 0.5 del cuadro.', { b: 5, t: '0.5 y 0.6' }],
+        ['Lo común son 5 filas de 6 casillas: 30.', { t: 'zona común', r: '30 casillas' }],
+        ['30 de 100 casillas son 0.30.', { r: '0.5 × 0.6 = 0.30' }],
+        ['Regla: 5 × 6 = 30 y se ponen dos decimales, uno por cada factor.', { n: 'dos cifras' }],
+      ], 'Multiplica sin puntos y pon tantos decimales como tengan los dos factores juntos.'),
+      xpHaz('casillas', 'Multiplica y cuenta los decimales.',
+        { filas: [{ tex: '$0.2 \\cdot 0.8$', r: '0.16' }, { tex: '$3 \\cdot 0.9$', r: '2.7' }], fichas: ['0.16', '2.7', '1.6', '0.27', '27'], pista: 'La primera lleva dos decimales y la segunda, uno.' },
+        '2 · 8 = 16 con dos decimales; 3 · 9 = 27 con uno.')],
+    ['Paso a paso: área por bloques',
+      xpMira('dibujo', 'Para **3.5 × 1.2** se parte cada número en enteros y décimas.', { dib: bloques, v: B0, alto: 220 }, [
+        ['3.5 es 3 y 0.5; 1.2 es 1 y 0.2.', {}],
+        ['Primer bloque: 3 × 1 = 3.', { k: 1 }],
+        ['Segundo: 3 × 0.2 son tres veces dos décimas: 0.6.', { k: 2 }],
+        ['Tercero: 0.5 × 1 = 0.5, la mitad de 1.', { k: 3 }],
+        ['Cuarto: la mitad de 0.2 es 0.1.', { k: 4 }],
+        ['Sumamos los cuatro bloques, de a dos: 3 + 0.6 + 0.5 + 0.1 da 4.2.', { r: '3.5 × 1.2 = 4.2' }],
+      ], 'Un producto con decimales también es la suma de sus cuatro bloques.'),
+      xpHaz('fichas', 'Parte $2.5 \\cdot 1.4$ en bloques y suma.', {
+        slots: [{ x: 62, y: 38, w: 88, et: '2 × 1' }, { x: 170, y: 38, w: 88, et: '2 × 0.4' }, { x: 278, y: 38, w: 88, et: '0.5 × 1' }, { x: 100, y: 108, w: 88, et: '0.5 × 0.4' }, { x: 240, y: 108, w: 88, et: 'total' }],
+        fichas: ['2', '0.8', '0.5', '0.2', '3.5', '8', '2.9'], meta: ['2', '0.8', '0.5', '0.2', '3.5'], alto: 150, pista: 'Multiplicar por 0.5 es sacar la mitad; al final se juntan los cuatro.' },
+        '2 + 0.8 + 0.5 + 0.2 = 3.5.')],
+    ['Dividir y seguir repartiendo',
+      xpMira('dibujo', 'Si algo no se reparte justo, lo que sobra se **cambia por décimas** y se sigue.', { dib: frase, v: F0, alto: 195 }, [
+        ['Repartimos 15 mil entre 4 personas.', { t: 'repartir 15 entre 4', a: '15 ÷ 4' }],
+        ['A cada una 3 enteros: se usan 12 y sobran 3.', { b: '3 y sobran 3' }],
+        ['Los 3 enteros son 30 décimas: 7 por persona y sobran 2.', { b: '30 décimas: 7 c/u', n: 'sobran 2 décimas' }],
+        ['Las 2 décimas son 20 centésimas: 5 por persona.', { b: '20 centésimas: 5', n: 'ya no sobra nada' }],
+        ['Juntamos lo de cada persona: 3 enteros, 7 décimas y 5 centésimas, o sea 3.75 mil.', { c: '3.75' }],
+      ], 'Cada vez que sobre algo, se vuelve diez veces más en piezas diez veces más pequeñas.'),
+      xpHaz('casillas', 'Sigue repartiendo hasta que no sobre.',
+        { filas: [{ tex: '$13 \\div 2$', r: '6.5' }, { tex: '$9 \\div 6$', r: '1.5' }], fichas: ['6.5', '1.5', '6', '1.3', '15'], pista: 'Lo que sobra se cambia por décimas y se vuelve a repartir.' },
+        '13 ÷ 2 = 6.5 y 9 ÷ 6 = 1.5.')],
+    ['Estimar dónde va el punto',
+      xpMira('dibujo', 'Para ubicar el punto, **estima** con números redondos.', { dib: frase, v: F0, alto: 195 }, [
+        ['2.9 × 5.2 tiene las cifras 1508. ¿Dónde va el punto?', { t: 'cifras: 1508', a: '2.9 × 5.2' }],
+        ['2.9 es casi 3 y 5.2 es casi 5.', { b: '3 × 5 = 15' }],
+        ['El resultado debe estar cerca de 15.', { n: 'cerca de 15' }],
+        ['Si fuera 150.8 sería diez veces demasiado, y 1.508 sería diez veces muy poco.', { b: '150.8 es demasiado' }],
+        ['Entonces el resultado es 15.08.', { c: '15.08', b: '3 × 5 = 15' }],
+      ], 'La estimación dice el tamaño: el punto va donde el número queda de ese tamaño.'),
+      xpHaz('casillas', 'Ubica cada punto estimando.',
+        { filas: [{ tex: '$7.8 \\cdot 2.1 \\;(1638)$', r: '16.38' }, { tex: '$41.5 \\div 5 \\;(83)$', r: '8.3' }], fichas: ['16.38', '8.3', '1.638', '83', '163.8'], pista: 'Ocho por dos ronda dieciséis; cuarenta entre cinco ronda ocho.' },
+        '16.38 y 8.3 tienen el tamaño esperado.'),
+      xpMira('dibujo', 'Un apoyo: multiplicar o dividir por **10** solo corre el punto.', { dib: frase, v: F0, alto: 195 }, [
+        ['3.47 × 10 corre el punto un puesto a la derecha.', { t: 'por 10', a: '3.47 × 10', b: '34.7' }],
+        ['Por 100 son dos puestos: 347.', { t: 'por 100', a: '3.47 × 100', b: '347' }],
+        ['Dividir entre 10 lo corre un puesto a la izquierda.', { t: 'entre 10', a: '52 ÷ 10', b: '5.2' }],
+        ['Entre 100 son dos puestos: 0.52.', { t: 'entre 100', a: '52 ÷ 100', b: '0.52' }],
+        ['El número crece al multiplicar y se achica al dividir por 10.', { n: 'revisa el sentido' }],
+      ], 'Por 10 el punto se corre un puesto a la derecha; entre 10, uno a la izquierda.')],
+    ['Errores que quitan puntos',
+      xpMira('dibujo', 'Antes del problema, los **tres errores** más comunes. Míralos para no caer.', {
+        dib: (v, K) => {
+          const fila = (y, mal, bien, f) => K.f(f, K.r(14, y - 22, 150, 34, 'ff', 8) + K.t(89, y, mal) + K.l(26, y - 5, 152, y - 5, 'lf') + K.r(176, y - 22, 150, 34, 'fo', 8) + K.t(251, y, bien));
+          return K.t(89, 22, 'mal', 's tf') + K.t(251, 22, 'bien', 's to') + fila(60, v.m1, v.b1, v.f1) + fila(112, v.m2, v.b2, v.f2) + fila(164, v.m3, v.b3, v.f3);
+        }, v: { m1: '2.5 + 1.35 = 1.60', b1: '2.5 + 1.35 = 3.85', f1: 0, m2: '0.4 × 0.2 = 0.8', b2: '0.4 × 0.2 = 0.08', f2: 0, m3: '0.4 < 0.12', b3: '0.4 > 0.12', f3: 0 }, alto: 190 }, [
+        ['Error 1: alinear el final en vez del punto.', { f1: 1 }],
+        ['Con punto debajo de punto sale 3.85.', {}],
+        ['Error 2: perder un decimal al multiplicar.', { f2: 1 }],
+        ['Son dos decimales en total: 0.08.', {}],
+        ['Error 3: creer que 0.12 es mayor por ser más largo.', { f3: 1 }],
+        ['40 centésimas son más que 12.', {}],
+      ], 'Alinea el punto, cuenta decimales y compara con la misma cantidad de cifras.'),
+      xpHaz('casillas', 'Resuelve sin caer en las trampas.',
+        { filas: [{ tex: '$1.5 + 0.25$', r: '1.75' }, { tex: '$0.3 \\cdot 0.3$', r: '0.09' }, { tex: '$8 \\div 5$', r: '1.6' }], fichas: ['1.75', '0.09', '1.6', '0.4', '0.9', '1.3'], pista: 'Alinea, cuenta decimales y sigue repartiendo lo que sobre.' },
+        '1.75, 0.09 y 1.6.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Tres amigos pagan en partes iguales algo de 7.5 mil, y uno entrega 4 mil. Pon lo que pone cada uno y lo que le devuelven a él.', {
+        slots: [{ x: 90, y: 58, w: 110, et: 'cada uno' }, { x: 250, y: 58, w: 110, et: 'le devuelven' }], fichas: ['2.5', '1.5', '3.5', '0.5', '22.5'], meta: ['2.5', '1.5'], alto: 106, pista: 'Reparte primero los enteros y luego lo que sobre en décimas; la devuelta es lo que entregó menos su parte.' },
+        '7.5 ÷ 3 = 2.5 y 4 − 2.5 = 1.5.')],
+  ], 'Punto debajo de punto, decimales contados, lo que sobra se reparte y siempre se estima el tamaño.');
+
+  xpDetalla('pu-ct-4', {
+    practica: {
+      'Comparar decimales': ['ct-compara-decimales'],
+      'Paso a paso: sumar con el punto': ['ct-alinea-puntos'],
+      'Restar y dar la devuelta': ['ct-devuelta-monedas'],
+      'Paso a paso: área por bloques': ['ct-area-decimales'],
+      'Dividir y seguir repartiendo': ['ct-reparte-decimales'],
+      'Estimar dónde va el punto': ['ct-punto-estima', 'ct-lanza-decimal'],
+      'Errores que quitan puntos': ['completa-solucion', 'caza-error'],
+      'Ahora sí, un problema': ['opcion-examen'],
+    },
+  });
+}
 ;
 //#archivo js/explora-pu-ge-1.js
 // Preuniversitario · pu-ge-1 «Ángulos y paralelas» (Explora, escena «dibujo»). Los ejemplos no son los de los ejercicios.

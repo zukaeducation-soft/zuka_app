@@ -2290,8 +2290,8 @@ const BOCETO = (() => {
   const B = {
     on: true,
     encuadra: true,
-    // Razonamiento lógico del Preuniversitario: sus 16 mundos (la lectura no dibuja figuras).
-    prefijos: ['pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-',
+    // Razonamiento lógico del Preuniversitario: sus 17 mundos (la lectura no dibuja figuras).
+    prefijos: ['pu-ct-', 'pu-cm-', 'pu-ge-', 'pu-nu-', 'pu-cj-', 'pu-ec-', 'pu-ar-', 'pu-op-', 'pu-lo-', 'pu-gr-', 'pu-cd-', 'pu-se-', 'pu-es-',
       'pu-co-', 'pu-pr-', 'pu-or-', 'pu-pb-',
       'icf-ma-', 'icf-cn-'],   // y Matemáticas y Ciencias del Preicfes (pedidos del 2026-11-30)
     aplica: id => typeof id === 'string' && B.prefijos.some(p => id.startsWith(p)),

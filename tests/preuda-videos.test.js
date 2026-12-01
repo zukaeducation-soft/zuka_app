@@ -35,7 +35,8 @@ for (const name of films) {
     assert.ok(D.DUR >= 240 && D.DUR <= 300, String(D.DUR));
     assert.equal(D.SCENES.length, 10);
     assert.equal(D.SCENES[0].id, 'reto'); assert.equal(D.SCENES.at(-1).id, 'cierre');
-    const n = C.units.filter(u => u.block === 'razonamiento').indexOf(L.unit) + 1;
+    // El número que muestra el video es el de cuando se grabó: «Cuentas desde Cero» (sin videos) entró después, de primero.
+    const n = C.units.filter(u => u.block === 'razonamiento' && u.world !== 'pu-cuentas').indexOf(L.unit) + 1;
     assert.equal(D.WORLD, `RAZONAMIENTO LÓGICO · MUNDO ${n}`);
     for (const s of D.SCENES) {
       assert.ok(film.includes(`\n  ${s.id}(t) {`), `falta la escena ${s.id}`);

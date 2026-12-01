@@ -15,7 +15,7 @@ const C = COURSES.find(c => c.id === 'preuda');
 const lessons = C ? C.units.flatMap(u => u.lessons) : [];
 const exercises = lessons.flatMap(l => l.ex.map((e, i) => ({ l, e, i })));
 
-const RAZ = ['Cálculo Mental', 'Geometría Plana y Sólida', 'Acertijos de Orden', 'Proporcionalidad', 'Conteo y Combinatoria',
+const RAZ = ['Cuentas desde Cero', 'Cálculo Mental', 'Geometría Plana y Sólida', 'Acertijos de Orden', 'Proporcionalidad', 'Conteo y Combinatoria',
   'Razonamiento Espacial', 'Secuencias y Patrones', 'Códigos y Claves', 'Tablas y Gráficas', 'Lógica Proposicional',
   'Operadores Definidos', 'Aritmética y Promedios', 'Ecuaciones con Contexto', 'Conjuntos y Encuestas', 'Teoría de Números',
   'Azar y Probabilidad'];
@@ -34,18 +34,19 @@ test('el curso Preuniversitario UdeA existe, está registrado y nace en borrador
   assert.ok(!/CURSOS_LISTOS = \[[^\]]*'preuda'/.test(read('js/cuenta.js')), 'borrador hasta revisión docente');
 });
 
-test('dos componentes: 16 mundos de razonamiento y 12 de lectura, en el orden del temario', () => {
+test('dos componentes: 17 mundos de razonamiento y 12 de lectura, en el orden del temario', () => {
   assert.equal(C.blocks.map(b => b.id).join(), 'razonamiento,lectura');
   assert.equal(C.units.map(u => WORLDS[u.world].name).join('|'), [...RAZ, ...LEC].join('|'));
   assert.equal(C.units.map(u => u.block).join(), [...RAZ.map(() => 'razonamiento'), ...LEC.map(() => 'lectura')].join());
   for (const u of C.units) assert.ok(u.world.startsWith('pu-'), u.world);
 });
 
-test('90 lecciones: 57 de razonamiento y 33 de lectura, cada una con escenas y al menos dos ejercicios', () => {
+test('94 lecciones: 61 de razonamiento y 33 de lectura, cada una con escenas y al menos dos ejercicios', () => {
   const n = b => C.units.filter(u => u.block === b).flatMap(u => u.lessons).length;
-  assert.equal(n('razonamiento'), 57);
+  assert.equal(n('razonamiento'), 61);
   assert.equal(n('lectura'), 33);
   assert.equal(new Set(lessons.map(l => l.id)).size, lessons.length);
+  assert.equal(lessons.length, 94);
   for (const l of lessons) {
     assert.ok(l.id.startsWith('pu-'), l.id);
     assert.ok(l.clip.scenes.length >= 3, `${l.id}: escenas`);
@@ -159,7 +160,7 @@ test('al entrar al curso se elige primero el componente y luego se ven solo sus 
   for (const k of ['.comp-list', '.comp-card']) assert.ok(css.includes(k), k);
   // worldNo cuenta dentro del componente: el primer mundo de Lectura es el 1.
   const worldNo = (c, ui) => (c.blocks ? c.units.slice(0, ui + 1).filter(u => u.block === c.units[ui].block).length : ui + 1);
-  assert.equal(worldNo(C, 0), 1); assert.equal(worldNo(C, 15), 16); assert.equal(worldNo(C, 16), 1); assert.equal(worldNo(C, 27), 12);
+  assert.equal(worldNo(C, 0), 1); assert.equal(worldNo(C, 16), 17); assert.equal(worldNo(C, 17), 1); assert.equal(worldNo(C, 28), 12);
   assert.ok(app.includes(`const worldNo = ${worldNo.toString()};`), 'la app usa esta misma worldNo');
 });
 
@@ -172,7 +173,7 @@ test('cada componente se abre por su cuenta, gratis, y «Sigue aquí» no salta 
   assert.match(read('js/inicio.js'), /next = nx && c\.units\.find\(x => x\.lessons\.includes\(nx\)\)\?\.block === u\.block \? nx : null/);
   // Un código de prueba abre el primer mundo de cada componente.
   const rows = get(ctx, 'catalogo')([C]).filter(r => r.tipo === 'leccion' && r.prueba).map(r => r.id);
-  assert.ok(rows.includes('pu-cm-1') && rows.includes('pu-el-1') && rows.every(id => /^pu-(cm|el)-/.test(id)));
+  assert.ok(rows.includes('pu-ct-1') && rows.includes('pu-el-1') && rows.every(id => /^pu-(ct|el)-/.test(id)));
   const css = read('css/styles.css');
 });
 

@@ -12,6 +12,55 @@ const PU_SUB = (q, rounds, explain, hint) => play('subraya-texto', q, { rounds }
 const PU_L = (id, title, scenes, ex, video) => ({ id, title, clip: { ...video, scenes }, ex });
 
 const PU_RAZONAMIENTO = [
+  // ---------------- 0 · Cuentas desde cero (spec 2026-12-01-vacios-preuda): primero del componente ----------------
+  // Los ejercicios y la evaluación de este mundo van en preuda-r-cuentas.js.
+  { world: 'pu-cuentas', title: 'Cuentas desde cero', block: 'razonamiento', lessons: [
+    PU_L('pu-ct-1', 'Sumar y restar por columnas', [
+      sc(6, 'Un problema para empezar: una vendedora tiene 403 pesos en la caja y entrega 167. En la caja no hay ningún billete de diez, y aun así puede saber cuánto queda. Al final se sabe cómo.', { title: 'La caja sin decenas' }),
+      sc(6, 'Un número se arma con **piezas**: sueltas que valen 1, decenas que valen 10 y centenas que valen 100. En $347$ hay tres centenas, cuatro decenas y siete sueltas.', { title: 'Cada puesto, su valor' }),
+      sc(6, 'El **cero** guarda un puesto vacío: $305$ tiene tres centenas, ninguna decena y cinco sueltas. Sin el cero sería otro número.', { title: 'El cero ocupa un puesto' }),
+      sc(7, 'Para sumar se juntan las piezas del mismo tamaño, **columna por columna** desde la derecha. En $38 + 24$ hay 12 sueltas: diez de ellas se vuelven una decena y quedan 2.', { title: 'Diez sueltas, una decena' }),
+      sc(7, 'Eso es **llevar**: $38 + 24 = 62$. La decena nueva se suma con las otras: $1 + 3 + 2 = 6$.', { title: '$38 + 24 = 62$' }),
+      sc(7, 'Para restar a veces hay que **romper** una pieza grande. En $52 - 27$ no alcanzan las 2 sueltas: una decena se vuelve diez sueltas y quedan 4 decenas y 12 sueltas.', { title: 'Romper una decena' }),
+      sc(7, 'El error típico es restar la cifra pequeña de la grande: en $52 - 27$ escribir 35. Lo correcto es 25, y se comprueba sumando: $25 + 27 = 52$.', { title: 'El error típico' }),
+      sc(6, 'En el examen las cuentas vienen dentro de una historia: lo que **entra** se suma y lo que **sale** se resta, un movimiento a la vez.', { title: 'Cómo lo pregunta el examen' }),
+      sc(7, 'La caja: de 4 centenas se rompe una en 10 decenas y de esas, una en 10 sueltas. Quedan 3, 9 y 13; al quitar 167 queda $236$.', { title: '$403 - 167 = 236$' }),
+    ], []),
+    PU_L('pu-ct-2', 'Tablas y multiplicación', [
+      sc(6, 'Un problema para empezar: un salón tiene 12 filas con 15 puestos y hay que saber cuántos son sin contarlos uno por uno. Al final se sabe.', { title: 'El salón de puestos' }),
+      sc(6, 'Multiplicar es contar **filas iguales**: 3 filas de 4 son $3 \\cdot 4 = 12$. Es la suma $4 + 4 + 4$.', { title: 'Filas por columnas' }),
+      sc(6, 'Si el rectángulo se gira, las filas se vuelven columnas y no cambia cuántas casillas hay: $3 \\cdot 4 = 4 \\cdot 3$.', { title: 'El orden no importa' }),
+      sc(7, 'Una tabla difícil sale de una fácil. Doblando: $2 \\cdot 4 = 8$, $4 \\cdot 4 = 16$ y $8 \\cdot 4 = 32$.', { title: 'Doblar' }),
+      sc(7, 'Con el diez: $9 \\cdot 8$ son diez ochos menos un ocho, $80 - 8 = 72$. Y $5 \\cdot 8$ es la mitad de diez ochos: 40.', { title: 'Apoyarse en el diez' }),
+      sc(7, 'Un número grande se parte: $16 \\cdot 7 = 10 \\cdot 7 + 6 \\cdot 7 = 70 + 42 = 112$.', { title: 'Partir en decenas y sueltas' }),
+      sc(7, 'El error típico con dos cifras es olvidar que la cifra de las decenas vale diez veces más: en $21 \\cdot 34$, la segunda fila es $20 \\cdot 34 = 680$ y no 68.', { title: 'El error típico' }),
+      sc(6, 'En el examen la multiplicación aparece en grupos iguales: viajes, cajas, filas o días que se repiten.', { title: 'Cómo lo pregunta el examen' }),
+      sc(7, 'El salón: $12 \\cdot 15 = 10 \\cdot 15 + 2 \\cdot 15 = 150 + 30 = 180$ puestos.', { title: '$12 \\cdot 15 = 180$' }),
+    ], []),
+    PU_L('pu-ct-3', 'Dividir y comprobar', [
+      sc(6, 'Un problema para empezar: 138 libros se guardan en cajas de 12 y ninguno puede quedar por fuera. Al final se sabe cuántas cajas hacen falta.', { title: 'Las cajas de libros' }),
+      sc(6, 'Dividir es **repartir** en partes iguales: 20 entre 4 da 5 para cada uno.', { title: 'Repartir' }),
+      sc(6, 'También es **agrupar**: cuántos grupos de 4 caben en 20. Caben 5.', { title: 'Armar grupos' }),
+      sc(7, 'Lo que no alcanza para otra vuelta es el **residuo**: 23 entre 4 da 5 y sobran 3. El residuo siempre es menor que el divisor.', { title: 'Lo que sobra' }),
+      sc(7, 'Toda división se comprueba: $4 \\cdot 5 + 3 = 23$. Se juntan los grupos y se agrega lo que sobró.', { title: 'La prueba' }),
+      sc(7, 'Los números grandes se reparten por puestos: primero las centenas, lo que sobra pasa a decenas y al final a sueltas. Así $852 \\div 6 = 142$.', { title: 'La división larga' }),
+      sc(7, 'El error típico es olvidar el cero del cociente: $618 \\div 6$ es 103 y no 13, porque en las decenas caben cero grupos.', { title: 'El error típico' }),
+      sc(6, 'En el examen la historia decide qué hacer con el residuo: a veces pide una caja más, a veces solo las llenas y a veces lo que sobra.', { title: 'Cómo lo pregunta el examen' }),
+      sc(7, 'Las cajas: $138 \\div 12 = 11$ y sobran 6. Esos 6 libros necesitan otra caja: son 12.', { title: 'Hacen falta 12 cajas' }),
+    ], []),
+    PU_L('pu-ct-4', 'Cuentas con decimales', [
+      sc(6, 'Un problema para empezar: tres amigos compran algo de 7.5 mil y pagan en partes iguales. Al final se sabe cuánto pone cada uno.', { title: 'La cuenta entre tres' }),
+      sc(6, 'Un **decimal** parte la unidad en diez: $0.1$ es una décima. Y cada décima se parte en diez centésimas: $0.01$.', { title: 'Partir la unidad' }),
+      sc(6, 'En dinero escrito en miles, $2.5$ mil son dos mil quinientos pesos.', { title: 'Miles con decimales' }),
+      sc(7, 'Los ceros al final no cambian el valor: $0.4 = 0.40$. Así se compara: $0.40$ es mayor que $0.38$.', { title: 'Comparar' }),
+      sc(7, 'Para sumar y restar se pone **punto debajo de punto**: $6.2 + 1.35 = 7.55$.', { title: 'Alinear el punto' }),
+      sc(7, 'Para multiplicar se opera sin puntos y se estima el tamaño: $2.1 \\cdot 3.9$ está cerca de $2 \\cdot 4 = 8$, así que es $8.19$.', { title: 'Estimar' }),
+      sc(7, 'El error típico es sumar alineando el final: $3.5 + 1.25$ no es $1.60$, es $4.75$.', { title: 'El error típico' }),
+      sc(6, 'En el examen los decimales aparecen en precios, medidas y devueltas, y las opciones se parecen salvo por el lugar del punto.', { title: 'Cómo lo pregunta el examen' }),
+      sc(7, 'La cuenta: 7.5 entre 3 son 2 mil enteros y sobran 1.5, que dan 0.5 más. Cada uno pone $2.5$ mil.', { title: '$7.5 \\div 3 = 2.5$' }),
+    ], []),
+  ] },
+
   // ---------------- 1 · Cálculo mental ----------------
   { world: 'pu-calculo', title: 'Cálculo mental', block: 'razonamiento', lessons: [
     // Video: video/preuda-cosmos, película «enteros» (spec 2026-11-18-preuda-enteros). Las escenas cuentan lo mismo.
