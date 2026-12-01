@@ -1082,3 +1082,28 @@
 .xg .lab-mat .xp-chip { min-width: 0; padding: 0 9px; font-size: 14px; }
 /* En el celular más angosto los cuatro materiales van de dos en dos, no tres arriba y uno suelto. */
 @media (max-width: 340px) { .xg .lab-mat .xp-chip { flex: 0 1 calc(50% - 6px); } }
+
+/* Rampa de energía: la pista, el carrito y las tres barras (potencial, cinética y calor). */
+.lab-tierra { fill: color-mix(in srgb, var(--mute) 14%, transparent); }
+.lab-pista { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lab-tramo.liso { fill: color-mix(in srgb, var(--c) 30%, var(--card)); }
+.lab-tramo.poco { fill: color-mix(in srgb, var(--gold) 32%, var(--card)); }
+.lab-tramo.mucho { fill: color-mix(in srgb, var(--gold) 62%, var(--card)); }
+.lab-arena { fill: var(--ink); opacity: .55; }
+.lab-carro { cursor: grab; }
+.lab-chasis { fill: var(--c); stroke: var(--ink); stroke-width: 1.4; }
+.lab-rueda { fill: var(--card); stroke: var(--ink); stroke-width: 1.8; }
+.lab-caja { fill: color-mix(in srgb, var(--gold) 60%, var(--card)); stroke: var(--ink); stroke-width: 1.2; }
+.lab-bandera-p { stroke: var(--ink); stroke-width: 2; }
+.lab-bandera { fill: var(--gold); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.lab-svg .lab-fin { text-anchor: end; font-weight: 600; }
+.lab-svg .lab-alturas text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lab-riel { fill: color-mix(in srgb, var(--mute) 18%, transparent); }
+.lab-barra.pot { fill: var(--c); }
+.lab-barra.cin { fill: var(--gold); }
+.lab-barra.cal { fill: var(--bad); }
+.lab-svg .lab-en-n { text-anchor: start; }
+.lab-svg .lab-en-v { text-anchor: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-total { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-lugares.lab-cargas, .lab-lugares.lab-tramos { gap: 6px; }
+.xg .lab-cargas .xp-chip, .xg .lab-tramos .xp-chip { min-width: 72px; padding: 0 10px; }
