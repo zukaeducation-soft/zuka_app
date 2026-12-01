@@ -2786,6 +2786,265 @@ GAMES['arbol-potencia'] = (() => {
   return { ...game, powersOf };
 })();
 ;
+//#archivo js/games/lectura-oracion-escena.js
+// Ejercicios de «La Oración y sus Signos» (mundo pu-oracion, Preuniversitario): quién hace qué, dónde termina una idea y las
+// palabras que voltean la frase. Armazones de hoja-kit.js y tres escenas propias sobre XG.juego (interruptor-no, mueve-coma,
+// mueve-solo). Dibujos en pictogramas de línea que toman el color del tema (estilos .os-* en css/explora.css).
+{
+  const { esc, fmt, completo, zona, zonas, toca, hilos, ordena, pinta, regla, prende } = HOJA;
+  const doc = p => (p.doc?.paras ? completo(p.docs || p.doc, p.luz) : '');
+  const mayus = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+  // -------------------------------------------------------------------------------------------------------- pictogramas
+  const FIG = {
+    persona: '<circle cx="24" cy="11" r="7"/><path d="M13 44V29q0-9 11-9t11 9v15M20 44V32M28 44V32"/>',
+    nina: '<circle cx="24" cy="13" r="7"/><path d="M17 8q-6 4-5 12M31 8q6 4 5 12M16 36l8-15 8 15zM21 36v8M27 36v8"/>',
+    mayor: '<circle cx="22" cy="11" r="7"/><path d="M12 44V29q0-9 10-9t10 9v15M35 27v17M31 27h4"/>',
+    gente: '<circle cx="16" cy="13" r="6"/><circle cx="33" cy="13" r="6"/><path d="M7 42V29q0-8 9-8t9 8v13M24 42V29q0-8 9-8t9 8v13"/>',
+    perro: '<path d="M8 22l6-9 4 9h14q6 0 6 7v13M18 22v20M32 32H18M38 29l5-8"/><circle cx="14" cy="24" r="1.5"/>',
+    carreta: '<path d="M5 14h27l-4 16H11zM32 14l11-4"/><circle cx="19" cy="38" r="6"/>',
+    fruta: '<circle cx="17" cy="30" r="10"/><circle cx="33" cy="33" r="8"/><path d="M17 20q0-7 7-9M33 25l3-6"/>',
+    reja: '<path d="M8 8v34M40 8v34M8 14h32M8 36h32M16 14v22M24 14v22M32 14v22"/>',
+    abierta: '<path d="M8 8v34M40 8v34M8 14l8 4v22l-8-4M40 14l-8 4v22l8-4"/>',
+    bici: '<circle cx="12" cy="32" r="8"/><circle cx="36" cy="32" r="8"/><path d="M12 32l7-14h13l4 14M19 18l7 14h10M17 14h6M32 18l-2-6h6"/>',
+    llave: '<circle cx="15" cy="24" r="9"/><path d="M24 24h19M36 24v8M43 24v6"/>',
+    escoba: '<path d="M36 6L22 28M16 24l14 9-6 10q-9 0-16-8z"/>',
+    brocha: '<path d="M10 8h24v12H10zM22 20v8M18 28h8v15h-8z"/>',
+    balon: '<circle cx="24" cy="24" r="16"/><path d="M24 14l9 7-3 11H18l-3-11zM24 8v6M33 21l7-2M30 32l4 7M18 32l-4 7M15 21l-7-2"/>',
+    regadera: '<path d="M12 20h18v22H12zM30 24l13-9M30 34l11-17M12 26q-9 3 0 11M17 20q4-10 9 0"/>',
+    lupa: '<circle cx="20" cy="20" r="12"/><path d="M29 29l13 13"/>',
+    noche: '<path d="M31 8a17 17 0 1 0 10 27A20 20 0 0 1 31 8z"/>',
+    puente: '<path d="M4 26h40M8 26v-9M24 26v-9M40 26v-9M4 17h40M10 40q14-18 28 0"/>',
+  };
+  const pic = (k, cls = '') => `<svg class="os-pic ${cls}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${FIG[k] || FIG.persona}</svg>`;
+  const elenco = p => `<div class="os-elenco">${p.actores.map((a, i) => `<div class="os-actor" data-t="${i}" tabindex="0" role="button">${pic(a.pic)}<span>${esc(a.n)}</span></div>`).join('')}</div>`;
+  const cajas = p => `<div class="os-cajas">${p.rot.map((t, i) => `<div><small>${esc(t)}</small>${zona(i, '', '', t)}</div>`).join('')}</div>`;
+  const regl = (p, rot) => `<p class="hj-apuesta"><small>${rot}</small>${esc(p.base)}</p>`;
+  const lineas = (p, T) => `<article class="hj-hoja hj-lineas">${p.lineas.map((t, i) => T(i, t)).join('')}</article>`;
+  const arriba = p => `<p class="hj-apuesta"><small>las oraciones</small>${p.oraciones.map(esc).join(' ')}</p>`;
+
+  // ------------------------------------------------------------------------------------------------- 1 · quién hace qué
+  const palabras = f => f.split(' ');
+  const limpia = w => w.replace(/[.,:;]/g, '');
+  const claveW = p => p.renglones.flatMap((f, i) => palabras(f).map((_, k) => `${i}.${k}`));
+  const palabraDe = (p, k) => { const [i, n] = k.split('.'); return limpia(palabras(p.renglones[+i])[+n]); };
+  toca('lupa-verbo', {
+    modo: 'subraya', claves: claveW, texto: p => `Los verbos: ${p.va.map(k => palabraDe(p, k)).join(' · ')}`,
+    escena: (p, T) => `<div class="os-lupa">${pic('lupa')}<article class="hj-hoja os-frases">${p.renglones.map((f, i) => `<p>${palabras(f).map((w, k) => T(`${i}.${k}`, w)).join(' ')}</p>`).join('')}</article></div>${doc(p)}`,
+    ayuda: 'Toca una palabra para ponerle la lupa; otro toque la quita.',
+  });
+  hilos('quien-lo-hace', {
+    destinos: p => p.actores.length, rot: (p, i) => p.actores[i].n, escena: p => elenco(p) + doc(p),
+    ayuda: 'Tira un hilo desde cada acción hasta quien la hace.',
+  });
+  pinta('pinta-oracion', { escena: (p, T) => arriba(p) + lineas(p, T) + doc(p) });
+
+  // Quién hace y a quién le pasa: al poner las fichas, la escena se lee en orden.
+  const plural = s => /^(los|las) /i.test(s);
+  const aQuien = s => (/^el /i.test(s) ? `al ${s.slice(3)}` : `a ${s}`);
+  zonas('voltea-escena', {
+    rot: (p, i) => `${i % 2 ? 'le pasa' : 'lo hace'} (oración ${Math.floor(i / 2) + 1})`,
+    escena: p => `${p.escenas.map((f, k) => `<section class="os-cambio"><p class="os-oracion">«${esc(f.t)}»</p><div class="os-flecha"><div>${pic('persona')}<small>quién lo hace</small>${zona(2 * k, '¿quién?', '', `quién lo hace en la oración ${k + 1}`)}</div><i aria-hidden="true"></i><div>${pic('persona', 'recibe')}<small>a quién le pasa</small>${zona(2 * k + 1, '¿a quién?', '', `a quién le pasa en la oración ${k + 1}`)}</div></div><p class="os-vivo" data-d="${k}" aria-live="polite"></p></section>`).join('')}${doc(p)}`,
+    vivo: (root, p, s) => p.escenas.forEach((f, k) => {
+      const en = z => p.fichas[s.en.indexOf(z)], a = en(2 * k), b = en(2 * k + 1);
+      root.querySelector(`.os-vivo[data-d="${k}"]`).textContent = a && b ? `${mayus(a)} ${f.verbo[plural(a) ? 1 : 0]} ${aQuien(b)}.` : 'Llena los dos lados y la oración se escribe en orden.';
+    }),
+    ayuda: 'Pon quién lo hace y a quién le pasa. Sobra una ficha.',
+  });
+
+  // La oración se arma mirando el dibujo.
+  const o = (x, y, r, c = '') => `<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+  const d = (t, c = '') => `<path class="${c}" d="${t}"/>`;
+  const DIBUJOS = {
+    persigue: ['Una niña corre detrás de unas frutas que ruedan por el pasillo.',
+      d('M8 108H312', 'tenue') + o(74, 36, 13) + d('M62 28q-14 2-18 12M66 25q-16-8-26 0M72 49l-8 30M64 79l-20 28M64 79l24 10 4 19M70 56l24 10 18-8M70 56l-24 4-12-12')
+      + o(184, 95, 13, 'fruta') + o(232, 97, 11, 'fruta') + o(280, 99, 9, 'fruta') + d('M154 90h12M150 99h16M206 92h10M255 95h10', 'tenue')],
+  };
+  zonas('arma-dibujo', {
+    rot: (p, i) => p.rot[i],
+    escena: p => `<figure class="os-dib"><svg viewBox="0 0 320 120" role="img" aria-label="${esc(DIBUJOS[p.dibujo][0])}">${DIBUJOS[p.dibujo][1]}</svg></figure><p class="hj-frase">${p.rot.map((r, i) => zona(i, r, 'en-linea')).join(' ')}.</p>${doc(p)}`,
+    ayuda: 'Arma la oración que cuenta el dibujo. Sobran fichas.',
+  });
+  zonas('sujeto-margen', {
+    rot: (p, i) => { const w = p.lineas[i][0].replace(/\.$/, '').split(' '); return `«${w.slice(0, 3).join(' ')}${w.length > 3 ? '…' : ''}»`; },
+    escena: p => `<div class="hj-pares os-margenes">${p.lineas.map(([t, n], i) => `<p><small>párrafo ${n}</small> ${esc(t)} ${zona(i, '¿quién?', 'en-linea', `quién, en la oración ${i + 1}`)}</p>`).join('')}</div>${doc(p)}`,
+    ayuda: 'Pon al margen quién hace la acción en cada oración. Sobra un nombre.',
+  });
+  zonas('misma-escena', { varias: true, rot: (p, i) => p.rot[i], escena: p => regl(p, 'la escena') + cajas(p) + doc(p) });
+  regla('perilla-quien', { tras: p => doc(p) });
+
+  // ------------------------------------------------------------------------------------------- 2 · dónde termina una idea
+  const sueltas = p => p.chorro.split(' ');
+  function escrito(p, cortes) {
+    let nueva = true;
+    return sueltas(p).map((w, i, l) => {
+      const t = nueva ? mayus(w) : w, fin = cortes.includes(String(i)) || i === l.length - 1;
+      nueva = fin;
+      return fin ? `${t}.` : t;
+    }).join(' ');
+  }
+  toca('corta-ideas', {
+    modo: 'subraya', claves: p => sueltas(p).slice(0, -1).map((_, i) => i), texto: p => `Las ideas terminan en: ${p.va.map(i => sueltas(p)[+i]).join(' · ')}`,
+    escena: (p, T) => `<article class="hj-hoja os-chorro"><p>${sueltas(p).map((w, i, l) => (i < l.length - 1 ? T(i, w) : esc(w))).join(' ')}</p></article><p class="os-vivo" aria-live="polite"></p>${doc(p)}`,
+    vivo: (root, p, s) => { root.querySelector('.os-vivo').textContent = escrito(p, s.m); },
+    ayuda: 'Toca la última palabra de cada idea: abajo aparece el punto.',
+  });
+
+  const claveF = p => p.cortadas.flatMap((f, i) => f.map((_, k) => `${i}.${k}`));
+  const trozo = (p, k) => { const [i, n] = k.split('.'); return p.cortadas[+i][+n]; };
+  // Lo que queda de una frase al plegar trozos: sin la coma que abría el dato.
+  const queda = (f, i, m) => {
+    const l = f.filter((_, k) => !m.includes(`${i}.${k}`)), t = l.map(x => (l.length < f.length ? x.replace(/,$/, '') : x)).join(' ');
+    return t ? mayus(t) : 'No queda nada.';
+  };
+  toca('pliega-incisos', {
+    modo: 'tacha', claves: claveF, texto: p => `Se pliegan: ${p.va.map(k => trozo(p, k).replace(/,$/, '')).join(' · ')}`,
+    escena: (p, T) => `${p.cortadas.map((f, i) => `<article class="hj-hoja os-larga"><p>${f.map((t, k) => T(`${i}.${k}`, t)).join(' ')}</p><p class="os-vivo" data-v="${i}" aria-live="polite"></p></article>`).join('')}${doc(p)}`,
+    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${queda(f, i, s.m)}`; }),
+    ayuda: 'Toca el dato que se puede plegar; otro toque lo devuelve.',
+  });
+  hilos('dato-a-quien', {
+    destinos: p => p.actores.length, rot: (p, i) => p.actores[i].n, escena: p => elenco(p) + doc(p),
+    ayuda: 'Tira un hilo desde cada dato hasta quien describe.',
+  });
+  zonas('cuenta-ideas', { varias: true, rot: (p, i) => p.rot[i], escena: p => cajas(p) + doc(p) });
+  pinta('pinta-esqueleto', { escena: (p, T) => arriba(p) + lineas(p, T) + doc(p) });
+  zonas('esqueleto-largo', {
+    rot: (p, i) => p.rot[i],
+    escena: p => `${regl(p, 'la frase larga')}<div class="os-hueso">${p.rot.map((t, i) => `<div><small>${esc(t)}</small>${zona(i, '', '', t)}</div>`).join('')}</div>${doc(p)}`,
+    ayuda: 'Deja solo el esqueleto de la frase. Sobran fichas.',
+  });
+  ordena('arma-vagones', {
+    tiras: p => p.tiras,
+    cabeza: () => '<p class="hj-apuesta"><small>una sola frase larga</small>La primera tira es la locomotora. Engancha los demás vagones guiándote por las comas y el punto.</p>',
+  });
+
+  // ----------------------------------------------------------------------------------- 3 · palabras que voltean la frase
+  toca('pinta-gente', {
+    modo: 'subraya', claves: p => p.gente.map((_, i) => i), texto: p => `La regla se cumple para: ${p.va.map(i => p.gente[+i].t).join(' · ')}`,
+    escena: p => `${regl(p, 'la regla')}<div class="os-gente">${p.gente.map((g, i) => `<div class="hj-t" data-k="${i}" role="button" tabindex="0" aria-pressed="false">${pic(g.pic)}<span>${esc(g.t)}</span></div>`).join('')}</div>${doc(p)}`,
+    ayuda: 'Toca a cada persona que sí puede; otro toque la suelta.',
+  });
+  // Dos negaciones sobre la misma idea se apagan juntas: entonces la frase se escribe en afirmativo.
+  function dicho(p, i, m) {
+    const va = p.va.filter(k => k.startsWith(`${i}.`)), fuera = m.filter(k => k.startsWith(`${i}.`));
+    if (va.length === fuera.length && va.every(k => fuera.includes(k))) return p.afirma[i];
+    return queda(p.cortadas[i], i, m);
+  }
+  toca('apaga-negaciones', {
+    modo: 'tacha', claves: claveF, texto: p => `Quedan así: ${p.afirma.join(' ')}`,
+    escena: (p, T) => `${p.cortadas.map((f, i) => `<article class="hj-hoja os-larga"><p>${f.map((t, k) => T(`${i}.${k}`, t)).join(' ')}</p><p class="os-vivo" data-v="${i}" aria-live="polite"></p></article>`).join('')}${doc(p)}`,
+    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${dicho(p, i, s.m)}`; }),
+    ayuda: 'Toca las dos negaciones que se cancelan en cada oración.',
+  });
+  hilos('caso-regla', {
+    destinos: p => p.destinos.length, rot: (p, i) => p.destinos[i],
+    escena: p => `${regl(p, 'las reglas')}<div class="os-destinos">${p.destinos.map((t, i) => `<div class="os-destino d${i}" data-t="${i}" tabindex="0" role="button">${pic(i ? 'reja' : 'abierta')}<span>${esc(t)}</span></div>`).join('')}</div>${doc(p)}`,
+    ayuda: 'Tira un hilo desde cada caso hasta lo que le pasa según las reglas.',
+  });
+  zonas('dice-o-contrario', { varias: true, rot: (p, i) => p.rot[i], escena: p => regl(p, 'la regla') + cajas(p) + doc(p) });
+  toca('falsa-palabra', {
+    modo: 'subraya', claves: claveF, texto: p => `Hay que cambiar: ${p.va.map(k => trozo(p, k).replace(/[.,]$/, '')).join(' · ')}`,
+    escena: (p, T) => `${p.cortadas.map((f, i) => `<article class="hj-hoja os-larga"><p>${f.map((t, k) => T(`${i}.${k}`, t)).join(' ')}</p></article>`).join('')}${doc(p)}`,
+    ayuda: 'En cada resumen, toca el trozo que lo vuelve falso.',
+  });
+
+  // ------------------------------------------------------------------------------------------------------ escenas propias
+  // Cierre común: se marca fila por fila, se dice qué falló y, si hizo falta, se muestra la buena.
+  function cierre(ui, root, p, bienEn, pintaTodo, buena) {
+    return ok => {
+      root.classList.add('hj-fin'); ui.nota('');
+      const marca = () => p.filas.forEach((f, i) => { const el = root.querySelector(`[data-fila="${i}"]`); el.classList.remove('hj-mal', 'hj-bien'); el.classList.add(bienEn(i) ? 'hj-bien' : 'hj-mal'); });
+      marca();
+      const fin = () => { prende(root); ui.nota(p.bien); };
+      if (ok) { XS.pop(); return ui.espera(500, fin); }
+      XS.nope();
+      ui.nota(p.mira[p.filas.findIndex((_, i) => !bienEn(i))] || '', true);
+      ui.espera(2400, () => { ui.muestra(buena); pintaTodo(); marca(); fin(); });
+    };
+  }
+
+  // Un interruptor de «no» en cada oración: la reja, la bicicleta o el perro cambian a la vez.
+  const oracion = (f, on) => `${f.antes} ${on ? `${f.llave} ` : ''}${f.despues}`;
+  const marcaDe = si => `<svg class="os-pic ${si ? 'si' : 'no'}" viewBox="0 0 48 48" aria-hidden="true">${si ? '<path d="M10 25l10 10 18-21"/>' : '<path d="M12 12l24 24M36 12L12 36"/>'}</svg>`;
+  XG.juego('interruptor-no', {
+    tipo: 'interruptor', ini: p => ({ v: p.filas.map(() => 0), t: false }), listo: s => s.t,
+    ok: (s, p) => p.filas.every((f, i) => s.v[i] === f.va), sol: p => ({ v: p.filas.map(f => f.va), t: true }),
+    texto: p => p.filas.map(f => oracion(f, f.va)).join(' '),
+    monta(stage, p, ui) {
+      stage.innerHTML = `<div class="hj hj-interruptor-no"><div class="hj-esc">${p.filas.map((f, i) => `<section class="os-fila" data-fila="${i}"><div class="os-vista"></div><p></p><button type="button" class="os-llave" role="switch" aria-checked="false" data-i="${i}">«${esc(f.llave)}»</button></section>`).join('')}${doc(p)}</div></div>`;
+      const root = stage.firstChild;
+      const pintaTodo = () => p.filas.forEach((f, i) => {
+        const el = root.querySelector(`[data-fila="${i}"]`), on = ui.s.v[i] === 1, b = el.querySelector('.os-llave');
+        el.querySelector('.os-vista').innerHTML = pic(f.pic === 'reja' ? (on ? 'reja' : 'abierta') : f.pic) + marcaDe(!on);
+        el.querySelector('p').textContent = oracion(f, on ? 1 : 0);
+        b.setAttribute('aria-checked', on); b.classList.toggle('on', on); b.setAttribute('aria-label', `«${f.llave}» en la oración ${i + 1}`);
+      });
+      root.addEventListener('click', e => {
+        const b = e.target.closest('.os-llave'); if (!b || ui.locked) return;
+        const v = [...ui.s.v]; v[+b.dataset.i] ^= 1; ui.set({ v, t: true }); XS.pop(); pintaTodo();
+      });
+      pintaTodo(); ui.nota('Prende o apaga cada interruptor hasta que el dibujo diga lo mismo que las reglas.');
+      return cierre(ui, root, p, i => ui.s.v[i] === p.filas[i].va, pintaTodo, { v: p.filas.map(f => f.va), t: true });
+    },
+  });
+
+  // Un tablero común para arrastrar una ficha por los huecos de una frase (la coma o la palabra «solo»).
+  function movil(nombre, d) {
+    XG.juego(nombre, {
+      tipo: 'mueve', ini: p => ({ c: p.filas.map(() => -1) }), listo: s => s.c.every(x => x >= 0),
+      ok: (s, p) => p.filas.every((f, i) => s.c[i] === f.va), sol: p => ({ c: p.filas.map(f => f.va) }),
+      texto: p => p.filas.map(f => d.frase(f, f.va)).join(' '),
+      monta(stage, p, ui) {
+        stage.innerHTML = `<div class="hj hj-${nombre}"><div class="hj-esc">${p.filas.map((f, i) => `<section class="os-fila os-movil" data-fila="${i}"><p class="os-pide">${esc(f.pide)}</p><div class="os-vista"></div><div class="os-huecos"></div><p class="os-vivo" aria-live="polite"></p><div class="os-mano"></div></section>`).join('')}${doc(p)}</div></div>`;
+        const root = stage.firstChild, F = i => root.querySelector(`[data-fila="${i}"]`);
+        const ficha = i => `<button type="button" class="hj-f os-ficha" data-c="${i}" aria-label="${d.ficha}, oración ${i + 1}">${d.cara}</button>`;
+        const pintaTodo = () => p.filas.forEach((f, i) => {
+          const el = F(i), pos = ui.s.c[i], foco = document.activeElement;
+          const tenia = foco && el.contains(foco) ? foco.dataset.drop : null;
+          el.querySelector('.os-vista').innerHTML = d.vista(f, pos);
+          el.querySelector('.os-huecos').innerHTML = f.palabras.map((w, k) => {
+            const hueco = d.hueco(f, k) ? `<span class="os-hueco${pos === k ? ' lleno' : ''}" data-drop="${i}:${k}" tabindex="0" role="button" aria-label="${d.sitio(f, k)}${pos === k ? ', aquí está' : ''}">${pos === k ? ficha(i) : ''}</span>` : '';
+            return d.antes ? hueco + `<span class="os-w">${esc(w)}</span>` : `<span class="os-w">${esc(w)}</span>` + hueco;
+          }).join('');
+          el.querySelector('.os-vivo').textContent = d.frase(f, pos);
+          el.querySelector('.os-mano').innerHTML = pos < 0 ? ficha(i) : '';
+          if (tenia) el.querySelector(`[data-drop="${tenia}"]`)?.focus({ preventScroll: true });
+        });
+        const pon = (i, k) => { const c = [...ui.s.c]; c[i] = c[i] === k ? -1 : k; ui.set({ c }); XS.pop(); pintaTodo(); };
+        XG.arrastra(ui, root, '[data-c]', {
+          onDrop: (el, z) => { const [i, k] = z.dataset.drop.split(':').map(Number); if (i === +el.dataset.c && ui.s.c[i] !== k) pon(i, k); },
+          onTap: () => {},
+        });
+        root.addEventListener('click', e => {
+          if (ui.locked || root.dataset.dragged) return;
+          const z = e.target.closest('[data-drop]'); if (!z) return;
+          const [i, k] = z.dataset.drop.split(':').map(Number); pon(i, k);
+        });
+        root.addEventListener('keydown', e => { if (ui.locked || e.target.dataset?.drop == null || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); e.target.click(); });
+        pintaTodo(); ui.nota(d.ayuda);
+        return cierre(ui, root, p, i => ui.s.c[i] === p.filas[i].va, pintaTodo, { c: p.filas.map(f => f.va) });
+      },
+    });
+  }
+  const escena = lista => `<div class="os-tira">${lista.map(([k, cls, t]) => `<span class="os-cuadro ${cls || ''}">${pic(k)}<small>${esc(t)}</small></span>`).join('')}</div>`;
+  // La coma va después de la palabra elegida; cada posición dibuja otra cosa.
+  movil('mueve-coma', {
+    ficha: 'la coma', cara: ',', antes: false, hueco: (f, k) => k < f.palabras.length - 1, sitio: (f, k) => `después de «${f.palabras[k]}»`,
+    frase: (f, pos) => `${f.palabras.map((w, k) => (k === pos ? `${w},` : w)).join(' ')}.`,
+    vista: (f, pos) => escena(f.vistas[pos < 0 ? 'sin' : pos]),
+    ayuda: 'Arrastra la coma, o toca un hueco: el dibujo muestra lo que entiende quien lee.',
+  });
+  // «Solo» va antes del trozo elegido y el dibujo tacha las otras posibilidades de ese trozo.
+  movil('mueve-solo', {
+    ficha: 'la palabra solo', cara: 'solo', antes: true, hueco: () => true, sitio: (f, k) => `antes de «${f.palabras[k]}»`,
+    // Con «solo» al comienzo, la primera palabra pasa a minúscula (salvo un nombre propio).
+    frase: (f, pos) => `${mayus(f.palabras.map((w, k) => (k ? w : f.propio ? w : w.charAt(0).toLowerCase() + w.slice(1))).map((w, k) => (k === pos ? `solo ${w}` : w)).join(' '))}.`,
+    vista: (f, pos) => escena(f.partes.flatMap(([k, t, otro, otroT], j) => (j === pos ? [[k, 'foco', t], [otro, 'fuera', otroT]] : [[k, '', t]]))),
+    ayuda: 'Arrastra «solo», o toca un hueco: el dibujo tacha lo que la frase deja por fuera.',
+  });
+}
+;
 //#archivo js/games/suma-poligono.js
 // Parte el polígono (Preuniversitario UdeA, pu-ge-1; spec 2026-11-18-preuda-geometria): por qué los ángulos de un
 // polígono de n lados suman (n − 2)·180°. Desde el vértice marcado se arrastran diagonales hasta los demás vértices:
@@ -7816,5 +8075,719 @@ xpLec('pu-lf-2', [
       'Paso a paso: desmentir una opción': ['descarta-prueba'],
     },
     cierre: 'Reparte el tiempo, entiende la orden, busca la prueba de cada opción y distingue lo dicho de lo inventado.',
+  });
+}
+;
+//#archivo js/explora-det-pu-os.js
+// Explora · mundo «pu-oracion», La Oración y sus Signos (specs 2026-12-01-vacios-preuda y 2026-12-01-lecciones-detalladas):
+// el primer mundo de Comprensión lectora, para quien casi no sabe nada. Cada palabra se explica antes de usarse, cada capítulo
+// termina en «tu turno» y los ejercicios van intercalados (`practica`). Escenas: la hoja (el texto) y dibujos propios.
+{
+  const frase = (texto, paras, momentos, idea, extra = {}) => xpMira('hoja', texto, { paras, ...extra }, momentos, idea);
+  const toca = (texto, paras, meta, pista, idea, modo = 'toca') => xpHaz('hoja', texto, { modo, paras, meta, pista }, idea);
+  // Un rótulo distinto al margen de cada renglón.
+  const margen = (texto, lineas, rotulos, meta, pista, idea) => xpHaz('hoja', texto,
+    { modo: 'margen', letras: ['A', 'B', 'C', 'D'].slice(0, lineas.length), paras: lineas.map(t => [t]), rotulos, meta, pista }, idea);
+  // Fichas a tres casilleros en fila.
+  const tres = (texto, rotulos, fichas, meta, pista, idea) => xpHaz('fichas', texto,
+    { alto: 104, fichas, slots: rotulos.map((et, i) => ({ x: 58 + i * 112, y: 44, w: 108, h: 44, et })), meta, pista }, idea);
+  const dibujo = (texto, dib, v, alto, momentos, idea) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
+
+  // ------------------------------------------------------------------------------------------------------------ dibujos
+  // Una escena: quién, la flecha de lo que pasa y a quién le llega (dir = −1 la voltea).
+  const accion = (v, K) => {
+    const L = 62, R = 278, Y = 92, de = v.dir < 0 ? R : L, a = v.dir < 0 ? L : R, s = v.dir < 0 ? -1 : 1;
+    const muneco = (x, cls, lin) => K.c(x, Y - 34, 13, cls) + K.l(x, Y - 21, x, Y + 8, lin) + K.l(x - 14, Y - 6, x + 14, Y - 6, lin) + K.l(x, Y + 8, x - 11, Y + 26, lin) + K.l(x, Y + 8, x + 11, Y + 26, lin);
+    return K.t(170, 22, v.s) + muneco(L, v.dir < 0 ? 'fg' : 'fa', v.dir < 0 ? 'lg' : 'la') + muneco(R, v.dir < 0 ? 'fa' : 'fg', v.dir < 0 ? 'la' : 'lg')
+      + (v.fl > 0.5 ? K.ar(de + 30 * s, Y - 8, a - 30 * s, Y - 8, 'la') : K.l(94, Y - 8, 246, Y - 8, 'lm'))
+      + K.t(170, Y - 20, v.vb, 'ta') + K.t(L, 140, v.a) + K.t(R, 140, v.b)
+      + (v.q > 0.5 ? K.t(de, 162, 'quién lo hace', 's ta') : '') + (v.r > 0.5 ? K.t(a, 162, 'a quién le pasa', 's tg') : '');
+  };
+  const esc0 = { s: '', a: '', b: '', vb: '', fl: 0, q: 0, r: 0, dir: 1 };
+  // Una persona ante un letrero: se queda quieta o sigue.
+  const letrero = (v, K) => {
+    const x = 80 + v.anda * 170;
+    return K.t(170, 26, v.s, 'b') + K.l(24, 140, 316, 140, 'lm') + K.c(x, 80, 13, 'fa') + K.l(x, 93, x, 117, 'la') + K.l(x, 117, x - 8 - 6 * v.anda, 140, 'la')
+      + K.l(x, 117, x + 8 + 6 * v.anda, 140, 'la') + K.l(x, 100, x + 14, 108, 'la')
+      + (v.luz > 1.5 ? K.t(170, 162, 'la orden: correr', 's to') : v.luz > 0.5 ? K.t(170, 162, 'la orden: no correr', 's tf') : K.t(170, 162, 'la pausa agrupa las palabras', 's tm'));
+  };
+  // La semana: cada casilla encendida es un día en que se puede.
+  const semana = (v, K) => K.t(170, 28, v.s) + [...'LMXJVSD'].map((d, i) => {
+    const x = 12 + i * 46, on = v.on[i] === '1';
+    return K.r(x, 52, 40, 54, on ? 'fo' : 'fc', 8) + K.t(x + 20, 76, d) + K.t(x + 20, 98, on ? 'sí' : 'no', on ? 's to' : 's tf');
+  }).join('');
+  // Una puerta que se abre o se cierra según la regla.
+  const puerta = (v, K) => K.t(170, 24, v.s) + K.r(120, 44, 100, 118, 'fn', 4) + K.r(122, 46, 96 - 70 * v.ab, 114, v.ab > 0.5 ? 'fo' : 'ff', 3)
+    + K.c(122 + (96 - 70 * v.ab) - 10, 104, 4, 'fa') + K.t(170, 186, v.q, 's ta') + K.t(274, 108, v.ab > 0.5 ? 'abierta' : 'cerrada', v.ab > 0.5 ? 's to' : 's tf');
+  // Cinco personas: las encendidas cumplen.
+  const cinco = (v, K) => [0, 1, 2, 3, 4].map(i => {
+    const x = 50 + i * 60, on = i < Math.round(v.k);
+    return K.c(x, 50, 14, on ? 'fo' : 'fc') + K.r(x - 18, 68, 36, 30, on ? 'fo' : 'fc', 12) + K.t(x, 118, on ? '♪' : '–', on ? 'to' : 'tm');
+  }).join('') + K.t(170, 144, v.s, 'ta');
+  // «Solo» delante de la persona, de la acción o de la cosa.
+  const unico = (v, K) => K.t(170, 26, v.s) + [['q', 'Pablo', 'nadie más'], ['a', 'regala', 'nada más hace'], ['c', 'flores', 'nada distinto']].map(([k, t, otro], i) => {
+    const x = 12 + i * 110, on = v.f === k;
+    return K.r(x, 50, 96, 40, on ? 'fa' : 'fc', 9) + K.t(x + 48, 75, t) + (on ? K.t(x + 48, 116, otro, 's tf') + K.l(x + 8, 130, x + 88, 130, 'lf') : '');
+  }).join('');
+  // Dos negaciones: cada interruptor voltea el foco.
+  const interruptores = (v, K) => {
+    const on = (Math.round(v.a) + Math.round(v.b)) % 2 === 0;
+    const sw = (x, p, t) => K.r(x, 66, 64, 30, p > 0.5 ? 'ff' : 'fc', 15) + K.c(x + 16 + 32 * p, 81, 11, 'fa') + K.t(x + 32, 118, t, 's tm');
+    return K.t(170, 28, v.s) + sw(30, v.a, '1.ª negación') + sw(138, v.b, '2.ª negación') + K.c(280, 78, 22, on ? 'fg' : 'fc') + K.t(280, 84, on ? 'sí' : 'no', on ? 'tg' : 'tf') + K.t(280, 124, 'queda', 's tm');
+  };
+
+  // ----------------------------------------------------------------------------------------------- pu-os-1 Quién hace qué
+  xpLec('pu-os-1', [
+    ['Desde cero: qué es una oración',
+      frase('Empecemos desde cero. Leemos **palabras**, y las palabras se juntan en **oraciones**. Mira estas.', [['El gato duerme.'], ['La lluvia golpea el techo.'], ['Sobre la mesa azul']], [
+        ['Cada grupo de letras separado por un espacio es una palabra.'],
+        ['Una oración es un grupo de palabras que cuenta algo completo.', { luz: [0] }],
+        ['«El gato duerme» dice de quién hablamos y qué pasa con él.', { luz: [0], sello: { 0: 'oración' } }],
+        ['«La lluvia golpea el techo» es otra oración, con su propia noticia.', { luz: [1], sello: { 1: 'oración' } }],
+        ['En cambio, «Sobre la mesa azul» deja la idea en el aire: falta qué pasa.', { luz: [2], sello: { 2: 'incompleto' } }],
+        ['Una oración escrita empieza con mayúscula y suele terminar en punto.', { luz: [0, 1] }],
+      ], 'Una oración cuenta algo completo: empieza con mayúscula y suele terminar en punto.'),
+      dibujo('Dentro de muchas oraciones hay una **escena**: alguien, algo que pasa y, a veces, a quién le pasa.', accion, esc0, 176, [
+        ['Mira esta escena: hay un personaje a cada lado.', { s: 'Nico peina al perro.', a: 'Nico', b: 'el perro' }],
+        ['La flecha es lo que pasa entre los dos: peinar.', { vb: 'peina', fl: 1 }],
+        ['La flecha sale de quien hace la acción: Nico mueve el peine.', { q: 1 }],
+        ['Y llega a quien la recibe: el perro, que queda peinado.', { r: 1 }],
+        ['En esta lección vas a encontrar esas tres piezas en cualquier oración.', { s: '¿Quién? ¿Qué hace? ¿A quién?' }],
+      ], 'En la oración hay una escena: quién, qué hace y a quién le pasa.'),
+      toca('Subraya los **dos** grupos de palabras que sí son oraciones completas.', [['Mi tío cocina arroz.'], ['Detrás de la casa vieja'], ['El niño bosteza.'], ['Un martes por la']], [0, 2],
+        'Pregunta en cada uno si cuenta algo que pasa. Si te quedas esperando el resto, todavía no es una oración.', 'Oración es lo que ya cuenta algo completo, sea corto o largo.')],
+
+    ['El verbo: lo que pasa',
+      frase('La pieza central es el **verbo**: la palabra que dice **lo que pasa**, lo que alguien hace o cómo está.', [['Rita canta en el patio.'], ['El perro corre.'], ['Mi abuela está cansada.']], [
+        ['¿Qué hace Rita? Canta. Esa palabra es el verbo.', { luz: [0], nota: { 0: 'verbo: canta' } }],
+        ['El perro corre: aquí el verbo es «corre».', { luz: [1], nota: { 1: 'verbo: corre' } }],
+        ['No todo verbo es un movimiento: «está» también es un verbo.', { luz: [2], nota: { 2: 'verbo: está' } }],
+        ['«Es», «está», «parece» o «tiene» dicen cómo es o cómo se halla alguien.', { luz: [2] }],
+        ['Sin verbo no se sabe qué ocurre: «Rita en el patio» se queda corto.', { luz: [0] }],
+      ], 'El verbo dice lo que pasa, lo que alguien hace o cómo está.'),
+      frase('¿Y si dudas? Hay un truco: **cambia el tiempo** de la oración con «ayer» y «mañana».', [['Hoy Rita canta.'], ['Ayer Rita cantó.'], ['Mañana Rita cantará.']], [
+        ['Vamos a mirar la misma oración en tres momentos distintos.'],
+        ['Hoy decimos que Rita canta.', { luz: [0] }],
+        ['Ayer, en cambio, Rita cantó: esa palabra tuvo que cambiar.', { luz: [1] }],
+        ['Mañana Rita cantará: volvió a cambiar la misma palabra.', { luz: [2] }],
+        ['«Rita» no cambió ni una letra. Solo cambió el verbo.', { sello: { 0: 'canta', 1: 'cantó', 2: 'cantará' } }],
+      ], 'La palabra que cambia al decir «ayer» o «mañana» es el verbo.'),
+      toca('Subraya **el verbo** de cada renglón: la palabra que cambiaría si dijeras «ayer».', [['El panadero', 'amasa', 'la harina.'], ['Los pájaros', 'anidan', 'en el alero.'], ['Mi hermana', 'parece', 'dormida.']], [1, 4, 7],
+        'Di cada renglón empezando por «ayer» y fíjate cuál de los pedazos se ve obligado a cambiar.', 'Amasa, anidan y parece cambian con el tiempo: son los verbos.')],
+
+    ['Paso a paso: cazar el verbo',
+      frase('Cacemos el verbo **muy despacio** en una oración larga, pedazo por pedazo.', [['En la tarde,', 'el abuelo', 'riega', 'las matas', 'de su balcón.']], [
+        ['«En la tarde» dice cuándo. Si digo «ayer», eso no cambia por dentro.', { luz: [0], sello: { 0: 'cuándo' } }],
+        ['«El abuelo» nombra a una persona. Tampoco cambia con el tiempo.', { luz: [1], sello: { 1: 'persona' } }],
+        ['«Riega» sí cambia: ayer regó, mañana regará. ¡Ese es el verbo!', { luz: [2], sello: { 2: 'verbo' } }],
+        ['«Las matas» nombra unas cosas: no es una acción.', { luz: [3] }],
+        ['«De su balcón» aclara dónde están las matas.', { luz: [4], sello: { 4: 'dónde' } }],
+        ['Ojo: «el riego» nombra una cosa; «riega» cuenta lo que alguien hace.', { luz: [2] }],
+      ], 'Prueba cada palabra con «ayer»: la que cambia y cuenta lo que pasa es el verbo.'),
+      frase('A veces hay **varios verbos** en una sola oración: cada uno cuenta una cosa que pasa.', [['Julián', 'abre', 'la ventana,', 'mira', 'la calle', 'y', 'saluda.']], [
+        ['Esta oración cuenta varias cosas seguidas sobre Julián.'],
+        ['Primero, Julián abre la ventana.', { luz: [1], sello: { 1: '1' } }],
+        ['Después mira la calle: ahí hay otro verbo.', { luz: [3], sello: { 3: '2' } }],
+        ['Al final saluda, y ya van tres verbos.', { luz: [6], sello: { 6: '3' } }],
+        ['La «y» no es verbo: solo une lo último con lo anterior.', { luz: [5] }],
+      ], 'Una oración puede tener varios verbos: uno por cada cosa que pasa.'),
+      toca('Subraya los **dos** verbos de esta oración.', [['La profesora', 'escribe', 'una fecha', 'y', 'borra', 'el tablero.']], [1, 4],
+        'Busca las palabras que cuentan algo que la profesora hace. Prueba cada pedazo diciendo «ayer».', 'Escribe y borra son las dos cosas que hace.')],
+
+    ['El sujeto: quién lo hace',
+      dibujo('Ya tienes el verbo. Ahora pregunta **¿quién?** junto a él. La respuesta se llama **sujeto**.', accion, esc0, 176, [
+        ['Miremos «La vecina barre el andén». El verbo es «barre».', { s: 'La vecina barre el andén.', vb: 'barre' }],
+        ['Arma la pregunta con el verbo: ¿quién barre?', { a: '¿quién?', q: 1 }],
+        ['La respuesta es la vecina: ella es el sujeto.', { a: 'la vecina' }],
+        ['La flecha sale de ella, porque ella hace la acción.', { fl: 1 }],
+        ['El andén no barre nada: solo recibe la barrida.', { b: 'el andén', r: 1 }],
+      ], 'El sujeto responde «¿quién?» o «¿qué?» hace lo que dice el verbo.'),
+      frase('El sujeto puede ser una persona, un animal o una **cosa**. Y puede ocupar varias palabras.', [['El viento de agosto', 'levanta', 'las cometas.'], ['La nieta del carpintero', 'pinta', 'un banco.']], [
+        ['Primera oración. Verbo «levanta». Preguntemos qué cosa levanta.', { luz: [1] }],
+        ['El viento de agosto levanta: una cosa también puede ser sujeto.', { luz: [0], nota: { 0: 'sujeto: 4 palabras' } }],
+        ['En la segunda oración preguntamos quién pinta.', { luz: [4] }],
+        ['La nieta del carpintero: el sujeto es todo ese grupo de palabras.', { luz: [3], nota: { 1: 'sujeto: la nieta' } }],
+        ['El carpintero no pinta: solo sirve para decir de quién es nieta.', { luz: [3] }],
+      ], 'El sujeto puede ser largo, y dentro puede haber nombres que no actúan.'),
+      toca('En cada oración, subraya **quién hace** la acción.', [['El perro del portero', 'ladra', 'a la moto.'], ['La lluvia', 'moja', 'las sábanas.'], ['Los primos de Rita', 'arman', 'un rompecabezas.']], [0, 3, 6],
+        'Haz la pregunta «¿quién?» o «¿qué?» con cada verbo. La respuesta es el grupo completo de palabras.', 'El sujeto es el grupo entero que responde a la pregunta.')],
+
+    ['A quién le pasa',
+      dibujo('La tercera pieza es **a qué o a quién le pasa** la acción. Se pregunta «¿qué?» o «¿a quién?».', accion, esc0, 176, [
+        ['Miremos «Un niño lanza la pelota». El verbo es «lanza».', { s: 'Un niño lanza la pelota.', vb: 'lanza' }],
+        ['¿Quién lanza? Un niño: ese es el sujeto.', { a: 'un niño', q: 1, fl: 1 }],
+        ['¿Qué lanza? La pelota: eso recibe la acción.', { b: 'la pelota', r: 1 }],
+        ['La flecha va desde el sujeto hasta lo que recibe.'],
+        ['Lo que recibe la acción también se llama objeto.', { s: 'pelota = lo que recibe' }],
+      ], 'Quién hace, qué hace y qué lo recibe: tres preguntas, tres piezas.'),
+      frase('Cuando quien recibe es una **persona** o un animal querido, el español le pone delante la palabra **a**.', [['La enfermera', 'abraza', 'a su hijo.'], ['El niño', 'come', 'una arepa.'], ['Rita', 'llama', 'al médico.']], [
+        ['Mira las tres oraciones: en cada una alguien hace algo.'],
+        ['El hijo recibe el abrazo, y por eso lleva la «a» delante.', { luz: [2], sello: { 2: 'lleva a' } }],
+        ['La arepa es una cosa: la recibe, pero no necesita «a».', { luz: [5] }],
+        ['«Al» es la unión de «a» y «el»: Rita llama al médico.', { luz: [8], sello: { 8: 'a + el' } }],
+        ['Esa «a» es una señal: quien la lleva no está haciendo la acción.', { luz: [2, 8] }],
+      ], 'La «a» (o «al») marca a la persona o animal que recibe la acción.'),
+      tres('Arma las tres piezas de «El gato persigue un ovillo».', ['¿quién?', '¿qué hace?', '¿a qué?'], ['un ovillo', 'El gato', 'persigue'], ['El gato', 'persigue', 'un ovillo'],
+        'Pregunta quién lo hace, qué hace y qué cosa recibe esa acción.', 'El gato es el sujeto, persigue el verbo y el ovillo lo que recibe.')],
+
+    ['Cuando el orden se voltea',
+      dibujo('El español permite **cambiar el orden**: quien recibe puede ir de primero, y ahí muchos se confunden.', accion, esc0, 176, [
+        ['En «Marta saluda a Luis», Marta actúa y Luis recibe.', { s: 'Marta saluda a Luis.', a: 'Marta', b: 'Luis', vb: 'saluda', fl: 1, q: 1, r: 1 }],
+        ['Ahora volteemos la frase: «A Luis lo saluda Marta».', { s: 'A Luis lo saluda Marta.' }],
+        ['La escena no cambió: Marta sigue saludando y Luis recibiendo.'],
+        ['La señal está en la «a»: Luis la lleva, así que recibe.', { q: 0 }],
+        ['Además aparece «lo», que repite a Luis: otra pista de quien recibe.', { s: 'A Luis ← lo' }],
+        ['Al revés diríamos «A Marta la saluda Luis»: ahora actúa Luis.', { s: 'A Marta la saluda Luis.', a: 'Luis', b: 'Marta', q: 1 }],
+      ], 'El primero de la frase no siempre actúa: mira quién lleva la «a».'),
+      frase('Las palabritas **lo, la, los, las** y **le, les** repiten a quien recibe. Veámoslas.', [['A mi tía', 'la', 'visitan', 'los sobrinos.'], ['Al cartero', 'le', 'ofrecen', 'agua.']], [
+        ['«A mi tía» va de primera, pero lleva «a»: ella recibe la visita.', { luz: [0] }],
+        ['Ese «la» está en lugar de la tía y confirma que ella recibe.', { luz: [1], sello: { 1: 'la tía' } }],
+        ['¿Quiénes visitan? Los sobrinos: van al final y sin «a».', { luz: [3], nota: { 0: 'actúan: los sobrinos' } }],
+        ['En la segunda, «le» repite al cartero: a él le ofrecen agua.', { luz: [4, 5] }],
+        ['Quien ofrece no se nombra, pero «ofrecen» dice que son varios.', { luz: [6], nota: { 1: 'actúan: ellos' } }],
+      ], '«Lo», «la» y «le» repiten a quien recibe; quien actúa va sin «a».'),
+      toca('Subraya en cada oración **quién hace** la acción, aunque vaya al final.', [['A los turistas', 'los guía', 'un pescador.'], ['El arreglo del techo', 'lo paga', 'la dueña.'], ['A la bebé', 'la arrulla', 'su papá.']], [2, 5, 8],
+        'Descarta lo que lleva «a» delante o lo que se repite con «lo»: quien actúa es el otro grupo.', 'El pescador guía, la dueña paga y el papá arrulla.')],
+
+    ['Paso a paso: la prueba del plural',
+      frase('Una prueba segura: el verbo **concuerda** con el sujeto. Si uno habla de varios, el otro también.', [['El niño salta.'], ['Los niños saltan.'], ['A los niños los asusta el trueno.']], [
+        ['Plural quiere decir más de uno; singular, uno solo.'],
+        ['Con un niño, el verbo dice «salta».', { luz: [0], sello: { 0: 'uno' } }],
+        ['Con varios niños, el verbo cambia a «saltan».', { luz: [1], sello: { 1: 'varios' } }],
+        ['En la tercera, «asusta» habla de uno solo, aunque hay varios niños.', { luz: [2] }],
+        ['Entonces los niños no son el sujeto: quien asusta es el trueno.', { nota: { 2: 'sujeto: el trueno' } }],
+        ['Con varios truenos diríamos «a los niños los asustan los truenos».'],
+      ], 'El verbo copia el número del sujeto: úsalo para comprobar quién actúa.'),
+      frase('Dos frases pueden **contar lo mismo** en otro orden; otras, muy parecidas, cuentan lo contrario.', [['Lola empuja a Tito.'], ['A Tito lo empuja Lola.'], ['A Lola la empuja Tito.'], ['Tito recibe un empujón de Lola.']], [
+        ['Partimos de aquí: Lola empuja y Tito recibe el empujón.', { luz: [0] }],
+        ['La segunda voltea el orden, pero Tito conserva la «a»: es igual.', { luz: [1], sello: { 1: 'igual' } }],
+        ['La tercera pasó la «a» a Lola: ahora ella recibe. Es lo contrario.', { luz: [2], sello: { 2: 'cambia' } }],
+        ['«Tito recibe un empujón de Lola» también cuenta lo del principio.', { luz: [3], sello: { 3: 'igual' } }],
+        ['Para comparar, pregunta de quién sale la acción y a quién le llega.'],
+      ], 'Dos frases dicen lo mismo si la acción sale del mismo y llega al mismo.'),
+      toca('Subraya las **dos** frases que cuentan lo mismo que «El mono moja al elefante».', [['Al elefante lo moja el mono.'], ['Al mono lo moja el elefante.'], ['El elefante recibe agua del mono.'], ['El elefante moja al mono.']], [0, 2],
+        'En cada frase pregunta de quién sale el agua y a quién le cae; compara con la frase de arriba.', 'En las dos el agua sale del mono y le cae al elefante.')],
+
+    ['El sujeto callado',
+      frase('Muchas veces el sujeto **no se escribe**. Se llama sujeto callado, o **tácito**, y aun así existe.', [['Tomás llegó temprano.', 'Dejó la maleta.', 'Pidió un vaso de agua.']], [
+        ['La primera oración nombra a Tomás: él llegó.', { luz: [0], sello: { 0: 'Tomás' } }],
+        ['La segunda dice «Dejó la maleta» y no repite quién fue.', { luz: [1] }],
+        ['No hace falta: seguimos hablando de Tomás.', { luz: [1], sello: { 1: '(Tomás)' } }],
+        ['En la tercera pasa lo mismo: quien pidió agua es Tomás.', { luz: [2], sello: { 2: '(Tomás)' } }],
+        ['El texto se ahorra el nombre y tú tienes que guardarlo en la cabeza.'],
+      ], 'Si el sujeto no está escrito, suele ser el último que se nombró.'),
+      frase('El **final del verbo** también ayuda: dice si actúo yo, actúas tú, actuamos o actúan varios.', [['Canto en la ducha.'], ['Cantas muy bien.'], ['Cantamos juntos.'], ['Cantan temprano.']], [
+        ['«Canto» solo lo puedo decir yo: el sujeto callado soy yo.', { luz: [0], sello: { 0: 'yo' } }],
+        ['«Cantas» le habla a alguien: el sujeto es tú.', { luz: [1], sello: { 1: 'tú' } }],
+        ['«Cantamos» termina en -mos: somos nosotros.', { luz: [2], sello: { 2: 'nosotros' } }],
+        ['«Cantan» termina en -n: son varios, como ellos o ustedes.', { luz: [3], sello: { 3: 'ellos' } }],
+        ['«Canta» o «cantó», en cambio, hablan de uno: él, ella o usted.'],
+      ], 'El final del verbo dice quién actúa: -o yo, -s tú, -mos nosotros, -n varios.'),
+      margen('Pon al margen quién hace cada acción, aunque no se escriba.', ['Limpiamos el acuario.', 'Escribes con la zurda.', 'Llegaron empapados.'], ['yo', 'ellos', 'nosotros', 'tú'], [2, 3, 1],
+        'Mira la última parte de cada verbo y piensa quién podría decir la frase así.', 'Limpiamos: nosotros. Escribes: tú. Llegaron: ellos.')],
+
+    ['Paso a paso: seguir al sujeto callado',
+      frase('Cuando hay **varios personajes**, el sujeto callado puede cambiar. Sigámoslo muy despacio.', [['La profesora entró al salón.', 'Traía una caja.', 'Dos alumnos corrieron a ayudarla.', 'Le quitaron la caja de las manos.', 'Ella sonrió.']], [
+        ['Empieza la profesora: ella entró al salón.', { luz: [0] }],
+        ['En «Traía una caja» no entró nadie nuevo: la trae la profesora.', { luz: [1], sello: { 1: 'la profesora' } }],
+        ['Aparecen dos alumnos: ahora ellos son los que corren.', { luz: [2] }],
+        ['«Le quitaron» habla de varios: actúan los alumnos.', { luz: [3], sello: { 3: 'los alumnos' } }],
+        ['Ese «le» es la profesora: a ella le quitaron la caja.', { luz: [3] }],
+        ['«Ella sonrió» regresa a la profesora y la nombra para no confundir.', { luz: [4] }],
+      ], 'Cada vez que entra un personaje, revisa de nuevo quién hace cada verbo.'),
+      frase('Otra pista: a veces quien actúa se nombra **después**, en la frase siguiente.', [['Llegó sin avisar.', 'El aguacero tumbó dos ramas.'], ['Se sienta en el primer puesto y saluda.', 'Es Camila.']], [
+        ['«Llegó sin avisar»: todavía no sabemos quién o qué llegó.', { luz: [0] }],
+        ['La frase que sigue lo aclara: fue el aguacero.', { luz: [1], nota: { 0: 'el aguacero' } }],
+        ['En el segundo caso alguien se sienta y saluda, sin nombre todavía.', { luz: [2] }],
+        ['Al final se revela quién es: Camila.', { luz: [3], nota: { 1: 'Camila' } }],
+        ['Si no lo hallas antes, sigue leyendo: el texto suele decirlo pronto.'],
+      ], 'El sujeto callado casi siempre está antes; si no, búscalo justo después.'),
+      toca('Subraya la oración cuyo sujeto callado es **el cocinero**.', [['El cocinero encendió el horno.', 'Midió la sal con cuidado.'], ['Los meseros doblaban servilletas.', 'Hablaban en voz baja.']], [1],
+        'La que buscas no nombra a nadie: mira de quién se hablaba justo antes y si el verbo habla de uno.', '«Midió» sigue hablando del cocinero; «Hablaban», de los meseros.')],
+
+    ['Errores comunes',
+      frase('Primer error de casi todos: creer que **lo primero** que se lee es el sujeto.', [['Mañana llega mi primo.'], ['A Sofía le gustan los mangos.'], ['En el parque juegan los niños.']], [
+        ['«Mañana» va de primera, pero dice cuándo: quien llega es mi primo.', { luz: [0], nota: { 0: 'sujeto: mi primo' } }],
+        ['«A Sofía» lleva «a»: ella no es el sujeto de «gustan».', { luz: [1] }],
+        ['Lo que gusta, y son varios, son los mangos: ellos son el sujeto.', { nota: { 1: 'sujeto: los mangos' } }],
+        ['«En el parque» dice dónde. Quienes juegan son los niños.', { luz: [2], nota: { 2: 'sujeto: los niños' } }],
+        ['El puesto engaña. La pregunta «¿quién?» junto al verbo no engaña.'],
+      ], 'El sujeto no se halla por su puesto, sino preguntando junto al verbo.'),
+      frase('Segundo error: creer que el sujeto **siempre actúa**. A veces solo está, o le pasa algo.', [['El vaso se rompió.'], ['La sopa está fría.'], ['Llovió toda la noche.']], [
+        ['El vaso no quiso romperse, pero de él se habla: es el sujeto.', { luz: [0] }],
+        ['La sopa no hace nada, solo está fría. También es sujeto.', { luz: [1] }],
+        ['Con «llover», «nevar» o «amanecer» no hay sujeto: nadie llueve.', { luz: [2] }],
+        ['Entonces el sujeto es aquello de lo que habla el verbo.'],
+        ['Y algunas oraciones sobre el clima se quedan sin ninguno.', { luz: [2], sello: { 2: 'sin sujeto' } }],
+      ], 'El sujeto es aquello de lo que habla el verbo, aunque no haga nada.'),
+      margen('Pon al margen el **sujeto** de cada oración. No te fíes del orden.', ['Ayer cantó mi abuela.', 'A Pedro le duelen las muelas.', 'En esa casa vive un loro.'], ['un loro', 'mi abuela', 'las muelas', 'Pedro'], [1, 2, 0],
+        'Pregunta «¿quién?» o «¿qué?» con cada verbo y descarta lo que lleve «a» delante.', 'Cantó mi abuela, duelen las muelas y vive un loro.')],
+
+    ['Paso a paso: del dibujo a la frase',
+      dibujo('Ahora al revés: **mirar una escena** y contarla con una oración bien armada.', accion, esc0, 176, [
+        ['Mira el dibujo: dos personajes y una flecha entre ellos.', { s: '¿Qué pasa aquí?', a: 'el niño', b: 'la abuela', vb: '…', fl: 1 }],
+        ['Primero decide quién actúa: de él sale la flecha.', { q: 1 }],
+        ['Después di la acción con un verbo: aquí, ayudar.', { vb: 'ayuda' }],
+        ['Luego nombra a quien la recibe, con «a» si es una persona.', { r: 1, s: 'El niño ayuda a la abuela.' }],
+        ['Si la flecha se voltea, cambia la oración: ahora ayuda la abuela.', { dir: -1, s: 'La abuela ayuda al niño.' }],
+        ['Con las mismas personas, la «a» decide toda la historia.'],
+      ], 'Sujeto, verbo que concuerde y quién recibe: así se cuenta una escena.'),
+      frase('Antes de dar por buena tu oración, revisa que **concuerden** el sujeto y el verbo.', [['Los patos cruza el camino.'], ['Los patos cruzan el camino.'], ['Un pato cruza el camino.']], [
+        ['La primera suena rara: son varios patos y «cruza» habla de uno.', { luz: [0], sello: { 0: 'mal' } }],
+        ['Con «cruzan», el sujeto y el verbo concuerdan.', { luz: [1], sello: { 1: 'bien' } }],
+        ['Si es un solo pato, el verbo vuelve a ser «cruza».', { luz: [2], sello: { 2: 'bien' } }],
+        ['Una pieza que no concuerda con el verbo no puede ser su sujeto.'],
+      ], 'Sujeto en plural pide verbo en plural; sujeto en singular, verbo en singular.'),
+      tres('Escena: varias abejas van cargadas de polen. Arma la oración.', ['¿quiénes?', '¿qué hacen?', '¿qué?'], ['lleva', 'polen', 'Las abejas', 'llevan', 'El polen'], ['Las abejas', 'llevan', 'polen'],
+        'Las que actúan son varias: escoge el verbo que concuerde con ellas y deja al final lo que cargan.', 'Las abejas llevan polen: plural con plural.')],
+
+    ['Ahora sí, un problema',
+      toca('Don Julio y su nieta arreglan una cometa. Subraya las **dos** oraciones donde quien actúa es la nieta.', [['Don Julio buscó el pegante.', 'A la niña le entregó las varillas.', 'Ella cortó el papel.', 'Luego amarró la cola.']], [2, 3],
+        'Sigue quién actúa, una por una: «le entregó» tiene dueño, y la última no presenta a nadie nuevo.', 'Quien actúa se sigue oración por oración, aunque no se nombre.')],
+  ], 'Para entender una oración: halla el verbo, pregunta quién y a quién, desconfía del orden y sigue al sujeto callado.');
+
+  // -------------------------------------------------------------------------------------- pu-os-2 Dónde termina una idea
+  xpLec('pu-os-2', [
+    ['Desde cero: ideas y signos',
+      frase('Empecemos desde cero. Los textos traen unos **signos** pequeños que dicen cómo leerlos.', [['Sale el sol', '. ', 'Canta el gallo', '.'], ['Compré pan', ', ', 'queso y café.']], [
+        ['Los signos de puntuación no se pronuncian: indican dónde pausar.'],
+        ['Este punto cierra una idea: «Sale el sol».', { luz: [0, 1] }],
+        ['Empieza otra idea, con mayúscula: «Canta el gallo».', { luz: [2, 3] }],
+        ['La coma es una pausa más corta, dentro de la misma idea.', { luz: [5] }],
+        ['Aquí separa las cosas de una lista: pan, queso y café.', { luz: [4, 5, 6] }],
+        ['Saber dónde termina cada idea es la primera llave de un texto largo.'],
+      ], 'El punto cierra una idea; la coma hace una pausa pequeña dentro de ella.', { unidos: true }),
+      frase('¿Y qué es una **idea**? Algo que se afirma de alguien o de algo, casi siempre con un verbo.', [['El tren frena.'], ['El tren largo y rojo de la tarde'], ['Mi perro ronca.']], [
+        ['«El tren frena» afirma algo completo del tren: es una idea.', { luz: [0], sello: { 0: 'idea' } }],
+        ['«El tren largo y rojo de la tarde» solo lo describe: falta qué pasa.', { luz: [1], sello: { 1: 'falta' } }],
+        ['Describir mucho no basta: hace falta un verbo que diga qué ocurre.', { luz: [1] }],
+        ['«Mi perro ronca» es muy corta, pero está completa.', { luz: [2], sello: { 2: 'idea' } }],
+        ['El tamaño no dice nada: lo que cuenta es que haya verbo.'],
+      ], 'Una idea completa afirma algo: suele tener un quién y un verbo.'),
+      toca('Subraya las **dos** que sí son ideas completas, sin importar su tamaño.', [['Hierve el agua.'], ['La olla grande de aluminio con tapa'], ['El gato de mi vecina maúlla.'], ['Debajo del puesto de flores']], [0, 2],
+        'Busca en cada una un verbo que diga qué pasa; lo que solo describe o ubica no alcanza.', 'Hierve y maúlla dicen qué pasa: ahí hay idea.')],
+
+    ['El punto cierra la idea',
+      frase('Mira qué pasa si **faltan los puntos**: todo se vuelve un chorro difícil de entender.', [['la profe llegó', 'temprano', 'abrió las ventanas', 'el salón olía a humedad']], [
+        ['Aquí no hay puntos ni mayúsculas: cuesta saber dónde parar.'],
+        ['La primera idea es que la profe llegó temprano.', { luz: [0, 1], sello: { 1: 'punto' } }],
+        ['Después viene otra cosa que hizo: abrió las ventanas.', { luz: [2], sello: { 2: 'punto' } }],
+        ['Luego se habla de otro asunto: el salón olía a humedad.', { luz: [3], sello: { 3: 'punto' } }],
+        ['Son tres ideas, y cada una tiene su verbo.', { luz: [0, 2, 3] }],
+        ['Queda así: La profe llegó temprano. Abrió las ventanas. El salón olía a humedad.'],
+      ], 'El punto va donde una idea queda completa y empieza otra.'),
+      frase('Para cortar bien, lee hasta que la idea quede **completa** y mira qué viene después.', [['El panadero', 'prendió el horno', 'de leña', 'el humo', 'subió', 'al techo']], [
+        ['«El panadero», solo, deja en el aire qué hizo: sigue leyendo.', { luz: [0] }],
+        ['«El panadero prendió el horno» ya se entiende, pero mira lo siguiente.', { luz: [0, 1] }],
+        ['«De leña» todavía describe el horno: no cortes aún.', { luz: [2], sello: { 2: 'sigue' } }],
+        ['«El humo» abre otro asunto con su propio verbo: el punto va antes.', { luz: [3] }],
+        ['La segunda idea es que el humo subió al techo.', { luz: [3, 4, 5] }],
+      ], 'Antes de cortar, mira si la palabra siguiente todavía completa la idea.'),
+      toca('Toca la **última palabra** de la primera idea.', [['la', 'niña', 'pintó', 'un', 'sol', 'amarillo', 'su', 'hermano', 'aplaudió']], [5],
+        'Lee palabra por palabra y detente donde empieza a hablarse de otra persona: justo antes va el punto.', 'La primera idea termina en «amarillo»: después habla el hermano.')],
+
+    ['Paso a paso: contar ideas',
+      frase('Para saber **cuántas acciones** hay en una frase, cuenta los verbos, no las comas.', [['Ana,', 'la menor de la casa,', 'lava', 'los platos.'], ['Ana', 'lava,', 'seca', 'y', 'guarda.']], [
+        ['La primera oración tiene dos comas. ¿Cuántas cosas pasan?', { luz: [0, 1] }],
+        ['Solo una: Ana lava. Entre las comas hay un dato sobre ella.', { luz: [2], sello: { 2: '1' } }],
+        ['La segunda trae menos adornos, pero más acciones.'],
+        ['Lava, seca y guarda: tres verbos, tres acciones.', { luz: [5, 6, 8], sello: { 5: '1', 6: '2', 8: '3' } }],
+        ['La coma y la «y» separan o unen: no son acciones.', { luz: [7] }],
+      ], 'Cuenta verbos para contar acciones; las comas no cuentan nada.'),
+      frase('Cuidado con palabras que **parecen** acciones pero nombran cosas, como «la entrada» o «la cena».', [['La entrada del cine', 'abre', 'a las seis.'], ['La cena', 'huele', 'bien.']], [
+        ['«La entrada» no es una acción aquí: es la puerta del cine.', { luz: [0] }],
+        ['Prueba con «ayer»: «la entrada» no cambia, pero «abre» sí.', { luz: [1], sello: { 1: 'verbo' } }],
+        ['En la segunda, «la cena» nombra la comida.', { luz: [3] }],
+        ['El verbo es «huele»: eso es lo que pasa.', { luz: [4], sello: { 4: 'verbo' } }],
+        ['Cada una de estas oraciones cuenta una sola acción.'],
+      ], 'Si no cambia al decir «ayer», no es verbo, aunque suene a acción.'),
+      margen('Pon al margen cuántas **acciones** tiene cada oración.', ['Tito corre y grita.', 'El abuelo de Tito, un hombre calmado, espera.', 'La olla pita, tiembla y se apaga.'], ['una', 'dos', 'tres'], [1, 0, 2],
+        'Cuenta las palabras que cambiarían al decir «ayer» en cada oración, sin fijarte en las comas.', 'Corre y grita: dos. Espera: una. Pita, tiembla y se apaga: tres.')],
+
+    ['La coma cambia el sentido',
+      dibujo('Una sola **coma** puede voltear lo que se entiende. Mira estas dos órdenes.', letrero, { s: '', anda: 0, luz: 0 }, 176, [
+        ['La frase «No corra» le pide a la persona que no corra.', { s: 'No corra.', luz: 1 }],
+        ['Ahora escribimos las mismas palabras con una coma: «No, corra».', { s: 'No, corra.', luz: 0 }],
+        ['La coma separa el «no», que responde algo, y luego manda correr.', { anda: 1, luz: 2 }],
+        ['Las palabras son las mismas, pero la orden es la contraria.', { anda: 1, s: 'No, corra.' }],
+        ['La pausa de la coma agrupa lo que va junto: por eso importa.', { luz: 0 }],
+      ], 'La coma agrupa las palabras: moverla puede cambiar la orden.'),
+      frase('Otro oficio: la coma separa **el nombre de quien escucha** cuando le hablamos.', [['Come, Pedro.'], ['Come Pedro.'], ['Ya llegamos, abuela.']], [
+        ['«Come, Pedro»: le hablamos a Pedro para que coma.', { luz: [0], sello: { 0: 'le pide' } }],
+        ['Sin coma, «Come Pedro» cuenta que Pedro está comiendo.', { luz: [1], sello: { 1: 'cuenta' } }],
+        ['«Ya llegamos, abuela»: le contamos a la abuela que llegamos.', { luz: [2] }],
+        ['A ese nombre de quien escucha se le llama vocativo.'],
+        ['El vocativo no hace la acción: solo recibe el mensaje.', { luz: [2] }],
+      ], 'Un nombre separado por coma puede ser la persona a quien se le habla.'),
+      toca('Subraya la frase que **le habla** a Marta para pedirle que escuche.', [['Marta escucha.'], ['Escucha, Marta.'], ['Marta, la que escucha, calla.']], [1],
+        'Busca la que le pide algo a Marta y separa su nombre con una coma.', '«Escucha, Marta» le habla a ella; las otras cuentan lo que hace.')],
+
+    ['La coma de las listas',
+      frase('La coma también separa las cosas de una **lista**. Antes de la última suele ir «y», sin coma.', [['Empacó', 'medias,', 'un cepillo,', 'dos libros', 'y', 'la linterna.']], [
+        ['La lista empieza después de la palabra «empacó».', { luz: [0] }],
+        ['Cada coma separa una cosa de la que sigue.', { luz: [1, 2] }],
+        ['Antes de la última cosa va «y», sin coma.', { luz: [4, 5] }],
+        ['Son cuatro cosas empacadas, pero una sola acción.', { sello: { 1: '1', 2: '2', 3: '3', 5: '4' } }],
+        ['Si falta una coma, dos cosas se pegan y parecen una sola.', { luz: [2, 3] }],
+      ], 'En una lista, la coma separa cada cosa; la acción sigue siendo una.'),
+      frase('Compara dos frases casi iguales: las **comas** dicen cuántas cosas distintas se nombran.', [['Trajo arroz con leche y dulce.'], ['Trajo arroz, leche y dulce.']], [
+        ['«Arroz con leche» es un solo plato.', { luz: [0] }],
+        ['Con el dulce, la primera frase habla de dos cosas.', { nota: { 0: '2 cosas' } }],
+        ['La segunda separa el arroz y la leche con una coma.', { luz: [1] }],
+        ['Ahora son tres cosas distintas.', { nota: { 1: '3 cosas' } }],
+        ['Una coma puede convertir un plato en dos ingredientes.'],
+      ], 'Las comas de una lista dicen cuántas cosas se nombran.'),
+      margen('Pon al margen **cuántas cosas** compró cada quien.', ['Lía compró pan, huevos y sal.', 'Beto compró jugo de mora con hielo.', 'Pía compró tiza, cinta, hilo y pegante.'], ['una', 'tres', 'cuatro'], [1, 0, 2],
+        'Cuenta lo que queda separado por comas o por «y»; «de» y «con» unen dentro de una misma cosa.', 'Tres, una y cuatro: las comas y la «y» separan cosas.')],
+
+    ['El dato añadido',
+      frase('A veces, en medio de una frase aparece un **dato añadido** entre dos comas. Se llama **inciso**.', [['El río,', 'que baja de la montaña,', 'amaneció turbio.']], [
+        ['La frase habla del río y cuenta cómo amaneció.'],
+        ['Entre las dos comas hay un dato extra sobre el río.', { luz: [1], sello: { 1: 'inciso' } }],
+        ['Tapemos el dato: «El río amaneció turbio» sigue completo.', { tacha: [1] }],
+        ['Eso prueba que era un añadido y no la noticia principal.', { luz: [0, 2] }],
+        ['Las dos comas funcionan como paréntesis: abren y cierran el dato.'],
+      ], 'Un inciso va entre dos comas: si lo pliegas, la oración sigue en pie.'),
+      frase('El inciso también puede ir entre **rayas** o **paréntesis**. La prueba es la misma: quitarlo.', [['Mi hermano —el que estudia música— llegó tarde.'], ['La plaza (recién pintada) abrió el lunes.']], [
+        ['Las rayas largas guardan un dato sobre mi hermano.', { luz: [0] }],
+        ['Sin ese dato queda: «Mi hermano llegó tarde».', { nota: { 0: 'llegó tarde' } }],
+        ['Los paréntesis hacen lo mismo con la plaza.', { luz: [1] }],
+        ['Sin ellos queda: «La plaza abrió el lunes».', { nota: { 1: 'abrió el lunes' } }],
+        ['Primero entiende lo que queda y después suma el dato.'],
+      ], 'Comas, rayas o paréntesis pueden encerrar datos que se pliegan.'),
+      toca('**Tacha** el dato añadido de cada oración.', [['El doctor,', 'un hombre alto,', 'llamó a la paciente.'], ['La bicicleta,', 'que era de mi mamá,', 'perdió una llanta.']], [1, 4],
+        'Tacha el pedazo que está entre las dos comas y comprueba que lo que queda cuenta quién y qué pasó.', 'Sin el inciso queda el hecho: quién y qué pasó.', 'tacha')],
+
+    ['¿De quién habla el dato?',
+      frase('Un inciso casi siempre describe al **grupo que está justo antes** de la primera coma.', [['Vi a la hija', 'del carnicero,', 'una niña curiosa,', 'mirando hormigas.']], [
+        ['En esta frase se habla de una niña curiosa. ¿Quién es?'],
+        ['Antes de la coma está el grupo «la hija del carnicero».', { luz: [0, 1] }],
+        ['«Una niña» es mujer: habla de la hija, no del carnicero.', { luz: [0, 2] }],
+        ['El género, él o ella, y el número ayudan a atar el dato.', { luz: [2] }],
+        ['Si dijera «un hombre amable», hablaría del carnicero.', { luz: [1] }],
+      ], 'El dato describe al grupo de antes; el género y el número dicen a quién.'),
+      frase('Cuando el dato empieza con **que**, esa palabra ocupa el lugar del nombre anterior.', [['El árbol,', 'que perdió las hojas,', 'parece dormido.'], ['Las cartas,', 'que llegaron tarde,', 'siguen cerradas.']], [
+        ['En la primera, «que» es el árbol: el árbol perdió las hojas.', { luz: [0, 1] }],
+        ['En la segunda, «que» son las cartas: ellas llegaron tarde.', { luz: [3, 4] }],
+        ['El verbo ayuda: «perdió» habla de uno y «llegaron», de varias.', { luz: [1, 4] }],
+        ['Cambia «que» por el nombre y el dato se entiende solo.'],
+        ['Así no le cuelgas el dato a quien no es.'],
+      ], '«Que» repite al nombre de antes: cámbialo por el nombre para comprobar.'),
+      toca('Subraya **de quién** habla el dato «cansado de tanto remar».', [['Las turistas miraban', 'a un pescador,', 'cansado de tanto remar,', 'desde el muelle.']], [1],
+        'El dato habla de uno solo y en masculino: busca quién coincide, justo antes de la coma.', 'Va pegado a «un pescador» y concuerda con él.')],
+
+    ['Idea principal y lo añadido',
+      frase('En una frase larga hay una **idea principal** y pedazos que la acompañan: cuándo, cómo o por qué.', [['Cuando suena el timbre,', 'los estudiantes salen', 'corriendo', 'porque tienen hambre.']], [
+        ['La idea principal es la que podría quedarse sola.'],
+        ['«Los estudiantes salen» se entiende por sí misma.', { luz: [1], sello: { 1: 'principal' } }],
+        ['«Cuando suena el timbre» dice cuándo; solo, deja la frase colgando.', { luz: [0], sello: { 0: 'cuándo' } }],
+        ['«Porque tienen hambre» da la razón; tampoco va solo.', { luz: [3], sello: { 3: 'por qué' } }],
+        ['«Corriendo» cuenta cómo salen.', { luz: [2], sello: { 2: 'cómo' } }],
+      ], 'La idea principal se entiende sola; lo demás dice cuándo, cómo o por qué.'),
+      frase('Hay palabras que **avisan** que un pedazo depende de otro: cuando, porque, aunque, si, mientras.', [['Aunque hacía frío,', 'salimos a caminar.'], ['Mientras hierve la leche,', 'mi papá lee.'], ['Si llueve,', 'cancelan el paseo.']], [
+        ['«Aunque» anuncia una dificultad que no impide lo principal.', { luz: [0] }],
+        ['Lo principal ahí es «salimos a caminar».', { luz: [1] }],
+        ['«Mientras» dice que pasa a la vez; lo principal: mi papá lee.', { luz: [2, 3] }],
+        ['«Si» pone una condición; lo principal: cancelan el paseo.', { luz: [4, 5] }],
+        ['Cuando veas esas palabras, busca la otra parte: ahí está el centro.'],
+      ], 'Tras «aunque», «cuando», «si» o «porque» hay un pedazo que depende de otro.'),
+      toca('Subraya la **idea principal** de cada oración.', [['Porque olvidó la llave,', 'Nora llamó a su vecino.'], ['El mercado cierra temprano', 'cuando hay feria.'], ['Aunque estaba lejos,', 'el faro se veía.']], [1, 2, 5],
+        'Busca en cada oración el pedazo que no empieza con «porque», «cuando» ni «aunque» y se entiende solo.', 'Nora llamó, el mercado cierra y el faro se veía.')],
+
+    ['Paso a paso: el esqueleto',
+      frase('Hagamos el **esqueleto** de una frase larga: quitar de a uno lo que acompaña hasta ver el hueso.', [['Al amanecer,', 'el viejo pescador,', 'que no había dormido,', 'recogió la red', 'con cuidado.']], [
+        ['Primero se ubican los verbos: «había dormido» y «recogió».', { luz: [2, 3] }],
+        ['Plegamos «al amanecer», que solo dice cuándo.', { tacha: [0] }],
+        ['Plegamos el inciso «que no había dormido», que aclara cómo estaba.', { tacha: [2] }],
+        ['Plegamos «con cuidado», que dice de qué manera.', { tacha: [4] }],
+        ['Queda el hueso: el viejo pescador recogió la red.', { luz: [1, 3] }],
+        ['Entendido el hueso, los detalles vuelven y ya no confunden.', { limpia: true }],
+      ], 'Primero el esqueleto (quién y qué hizo); después, los detalles.'),
+      frase('Si aparece **pero**, la frase tiene dos huesos: lo que se esperaba y lo que pasó al final.', [['La torre de cartas', 'tembló con el viento,', 'pero', 'no se cayó.']], [
+        ['El primer hueso es que la torre tembló.', { luz: [0, 1] }],
+        ['«Pero» anuncia un giro: viene algo contrario a lo esperado.', { luz: [2], sello: { 2: 'giro' } }],
+        ['El segundo hueso: no se cayó.', { luz: [3] }],
+        ['Los dos importan, y lo que sigue al «pero» suele pesar más.'],
+        ['El sujeto de «no se cayó» está callado: sigue siendo la torre.', { luz: [0] }],
+      ], 'Con «pero» hay dos ideas, y la segunda voltea lo que se esperaba.'),
+      toca('**Tacha** todo lo que acompaña y deja el hueso: quién y qué hizo.', [['Esa noche,', 'la enfermera,', 'que hacía turno doble,', 'cerró la puerta', 'sin hacer ruido.']], [0, 2, 4],
+        'Quita lo que dice cuándo, de qué manera o aclara con «que»: deben quedar la persona y su acción.', 'El hueso: la enfermera cerró la puerta.', 'tacha')],
+
+    ['Errores comunes',
+      frase('Un error muy común: creer que **cada coma** cierra una idea. La coma solo hace una pausa.', [['Rosa,', 'la modista del segundo piso,', 'cose de noche.']], [
+        ['Alguien podría ver tres ideas porque ve tres pedazos.'],
+        ['Pero hay un solo verbo: «cose».', { luz: [2] }],
+        ['«La modista del segundo piso» solo dice quién es Rosa.', { luz: [1] }],
+        ['Es una sola idea: Rosa cose de noche.', { luz: [0, 2] }],
+        ['Las comas encierran el dato; no parten la frase en dos.'],
+      ], 'Una coma no cierra la idea: eso lo hace el punto.'),
+      frase('Otro error: tomar **lo primero** que se lee como lo principal. A veces lo principal llega al final.', [['Después de dos horas de fila,', 'con los pies cansados,', 'compramos las boletas.']], [
+        ['La frase empieza con un largo rato en la fila.', { luz: [0] }],
+        ['Sigue contando cómo estaban los pies.', { luz: [1] }],
+        ['Ninguna de esas dos partes dice qué se hizo.', { luz: [0, 1] }],
+        ['Lo principal viene al final: compramos las boletas.', { luz: [2], sello: { 2: 'principal' } }],
+        ['Lee hasta el punto antes de decidir de qué trata la frase.'],
+      ], 'Lo principal puede venir al final: lee hasta el punto.'),
+      toca('Subraya **lo principal** de esta frase.', [['Entre risas y empujones,', 'mientras sonaba la campana,', 'los niños formaron la fila.']], [2],
+        'Busca el pedazo que se entiende solo y dice quién hizo algo; los otros solo ambientan.', 'Lo principal: los niños formaron la fila.')],
+
+    ['Paso a paso: armar la frase larga',
+      frase('Una frase larga es como un **tren**: la primera pieza abre, las comas enganchan y el punto cierra.', [['Cuando bajó la niebla,', 'los excursionistas,', 'que iban sin linterna,', 'se sentaron a esperar.']], [
+        ['El vagón con mayúscula va primero: abre diciendo cuándo.', { luz: [0], sello: { 0: 'abre' } }],
+        ['Luego se dice quiénes: los excursionistas, seguidos de coma.', { luz: [1] }],
+        ['El vagón con «que» se engancha al nombre que describe.', { luz: [2] }],
+        ['Después llega lo principal: qué hicieron.', { luz: [3] }],
+        ['El punto marca el último vagón: después no cabe nada.', { luz: [3], sello: { 3: 'cierra' } }],
+      ], 'La mayúscula abre, «que» se pega a su nombre y el punto cierra.'),
+      frase('Si mueves el vagón con **que**, el dato pasa a describir a otro y la historia cambia.', [['El perro,', 'que traía un collar rojo,', 'siguió al ladrón.'], ['El perro siguió al ladrón,', 'que traía un collar rojo.']], [
+        ['En la primera, el collar rojo lo lleva el perro.', { luz: [0, 1] }],
+        ['En la segunda, el mismo vagón va detrás de «ladrón».', { luz: [3, 4] }],
+        ['Ahora el collar rojo lo lleva el ladrón.', { luz: [4], nota: { 1: 'cambió el dueño' } }],
+        ['Mismas palabras, otro enganche, otra historia.'],
+        ['El puesto del dato importa tanto como sus palabras.'],
+      ], 'El dato se pega al nombre de antes: si lo mueves, cambia a quién describe.'),
+      margen('Pon al margen **quién** usa gorra en cada oración.', ['El vigilante, que usaba gorra, saludó al cartero.', 'El vigilante saludó al cartero, que usaba gorra.'], ['el cartero', 'el vigilante'], [1, 0],
+        'Mira qué nombre está justo antes del dato que empieza con «que» en cada oración.', 'En la primera usa gorra el vigilante; en la segunda, el cartero.')],
+
+    ['Ahora sí, un problema',
+      toca('Subraya los **dos** pedazos que forman el hueso de la frase: quiénes y qué lograron.', [['Tras la granizada,', 'las hermanas Ruiz,', 'que apenas dormían,', 'salvaron la cosecha', 'aunque perdieron las flores.']], [1, 3],
+        'Pliega lo que dice cuándo, el dato con «que» y lo que empieza con «aunque».', 'Las hermanas Ruiz salvaron la cosecha: ese es el hueso.')],
+  ], 'Para no perderte en una frase larga: corta donde termina cada idea, pliega lo añadido y busca quién hace qué.');
+
+  // ------------------------------------------------------------------------------- pu-os-3 Palabras que voltean la frase
+  xpLec('pu-os-3', [
+    ['Desde cero: afirmar y negar',
+      frase('Empecemos desde cero. Una frase puede **afirmar** que algo pasa o **negar** que pase.', [['La carta llegó.'], ['La carta no llegó.'], ['El museo abre.'], ['El museo no abre.']], [
+        ['Afirmar es decir que algo sí es o sí pasa.', { luz: [0] }],
+        ['Negar es decir que no: basta poner «no» antes del verbo.', { luz: [1], sello: { 1: 'niega' } }],
+        ['«El museo abre» afirma: se puede entrar.', { luz: [2] }],
+        ['«El museo no abre» niega: no se puede entrar.', { luz: [3], sello: { 3: 'niega' } }],
+        ['Una palabra de dos letras cambia por completo lo que se cuenta.'],
+      ], 'Afirmar dice que sí; negar dice que no. El «no» suele ir antes del verbo.'),
+      dibujo('Mira una **semana**: cada casilla dice si el museo abre ese día.', semana, { on: '1111111', s: '' }, 130, [
+        ['Si decimos «el museo abre», quedan encendidos los siete días.', { on: '1111111', s: 'El museo abre.' }],
+        ['«No abre los lunes» apaga solamente la casilla del lunes.', { on: '0111111', s: 'No abre los lunes.' }],
+        ['«No abre lunes ni martes» apaga dos casillas.', { on: '0011111', s: 'No abre lunes ni martes.' }],
+        ['«No abre», sin más palabras, apaga la semana entera.', { on: '0000000', s: 'El museo no abre.' }],
+        ['Lee siempre hasta dónde llega el «no»: a todo o a unos días.', { on: '0111111', s: 'No abre los lunes.' }],
+      ], 'Un «no» puede apagar todo o solo una parte: mira hasta dónde llega.'),
+      toca('Subraya las **dos** frases que niegan algo.', [['Mi hermana vende flores.'], ['El gato no sube al techo.'], ['Hace calor.'], ['No hay clase mañana.']], [1, 3],
+        'Busca en cada una la palabra que dice que algo no pasa o no existe.', 'Con «no», la frase dice que algo no ocurre o no existe.')],
+
+    ['El «no» y su alcance',
+      frase('El «no» voltea **lo que toca**. Pregunta siempre qué es exactamente lo que no pasó.', [['No llamó Sara.'], ['Sara no llamó.'], ['Sara llamó, pero no a su jefe.']], [
+        ['«No llamó Sara» y «Sara no llamó» dicen que ella no llamó.', { luz: [0, 1] }],
+        ['En la tercera sí hubo una llamada.', { luz: [2] }],
+        ['Lo negado es solo «a su jefe»: llamó a otra persona.', { nota: { 2: 'negado: a su jefe' } }],
+        ['Antes de decidir, pregunta qué es exactamente lo que se niega.'],
+        ['Cuando el «no» va pegado a una parte, suele negar esa parte.', { luz: [2] }],
+      ], 'Pregunta qué es lo negado: toda la acción o solo una parte.'),
+      dibujo('Las **prohibiciones** son negaciones que cierran puertas. Mira esta.', puerta, { ab: 0, s: '', q: '' }, 196, [
+        ['«Se permite entrar con mochila»: la puerta se abre.', { ab: 1, s: 'Se permite la mochila.', q: 'con mochila' }],
+        ['«No se permite entrar con mochila»: la puerta se cierra.', { ab: 0, s: 'No se permite la mochila.' }],
+        ['«Se entra sin mochila»: se abre para quien no la trae.', { ab: 1, s: 'Se entra sin mochila.', q: 'sin mochila' }],
+        ['«Sin» también niega: quiere decir que algo falta.'],
+        ['Parientes del «no»: «sin», «jamás» y «tampoco», que suma otra negación.', { s: 'sin · jamás · tampoco', q: '' }],
+      ], '«No», «sin», «jamás» y «tampoco» niegan: cambian lo que se permite.'),
+      toca('Subraya las **dos** frases que **prohíben** algo.', [['Se pueden tomar fotos.'], ['No se puede comer en la sala.'], ['Tampoco se puede correr.'], ['Está permitido sentarse.']], [1, 2],
+        'Prohibir es decir que no se puede, con «no» o con una palabra que sume otra negación.', '«No se puede» y «tampoco se puede» cierran la puerta.')],
+
+    ['Nunca, nadie, ninguno',
+      frase('Algunas palabras niegan solas: **nunca** (ni una vez), **nadie** (ni una persona), **ninguno** (ni uno).', [['Nadie contestó.'], ['Nunca graniza ahí.'], ['Ningún asiento quedó libre.']], [
+        ['«Nadie contestó»: de todas las personas, cero contestaron.', { luz: [0], sello: { 0: '0 personas' } }],
+        ['«Nunca graniza ahí»: no pasa en ningún momento.', { luz: [1], sello: { 1: '0 veces' } }],
+        ['«Ningún asiento quedó libre»: hay cero asientos libres.', { luz: [2], sello: { 2: '0 asientos' } }],
+        ['Estas palabras no dejan ninguna excepción por su cuenta.'],
+        ['Si la hay, el texto tiene que anunciarla con otra palabra.'],
+      ], '«Nunca», «nadie» y «ninguno» significan cero: ni una vez, ni una persona.'),
+      frase('Ojo: «**no vino nadie**» es **una sola** negación. En español se juntan para reforzar.', [['No vino nadie.'], ['Nadie vino.'], ['No tengo ninguna duda.'], ['No es nada fácil.']], [
+        ['«No vino nadie» y «Nadie vino» dicen exactamente lo mismo.', { luz: [0, 1], sello: { 0: 'igual', 1: 'igual' } }],
+        ['El «no» y el «nadie» no se anulan: empujan para el mismo lado.', { luz: [0] }],
+        ['«No tengo ninguna duda» significa que tengo cero dudas.', { luz: [2] }],
+        ['«No es nada fácil» significa que es difícil.', { luz: [3] }],
+        ['«No» antes del verbo y «nadie», «ninguno» o «nada» después: una negación.'],
+      ], '«No… nadie», «no… ninguno» o «no… nada» es una sola negación.'),
+      toca('Subraya las **dos** frases que significan que **cero** personas llegaron.', [['No llegó nadie.'], ['Llegaron algunos.'], ['Nadie llegó.'], ['No llegaron todos.']], [0, 2],
+        'Piensa cuántas personas pudieron llegar según cada frase; mira bien la que dice «todos».', '«No llegó nadie» y «Nadie llegó» son lo mismo.')],
+
+    ['Todos, algunos, ninguno',
+      dibujo('Para decir **cuántos** hay escalones: ninguno, algunos, la mayoría, todos.', cinco, { k: 0, s: '' }, 156, [
+        ['Hay cinco personas. «Ninguna canta»: cero encendidas.', { k: 0, s: 'ninguna canta' }],
+        ['«Algunas cantan»: al menos una, sin decir cuántas.', { k: 2, s: 'algunas cantan' }],
+        ['«La mayoría canta»: más de la mitad.', { k: 4, s: 'la mayoría canta' }],
+        ['«Todas cantan»: no falta ninguna.', { k: 5, s: 'todas cantan' }],
+        ['Ahora negamos «todas»: «No todas cantan». Falta al menos una.', { k: 4, s: 'no todas cantan' }],
+        ['También sería verdad si cantaran solo dos: no dice que ninguna.', { k: 2, s: 'no todas cantan' }],
+      ], '«No todos» no significa «ninguno»: significa que falta al menos uno.'),
+      frase('Un **tope** dice hasta dónde se puede llegar: «máximo», «no más de», «a lo sumo».', [['No más de tres libros.'], ['Máximo tres libros.'], ['Mínimo tres libros.'], ['Exactamente tres libros.']], [
+        ['«No más de tres» deja llevar cero, uno, dos o tres.', { luz: [0] }],
+        ['«Máximo tres» dice exactamente lo mismo.', { luz: [1], sello: { 0: 'igual', 1: 'igual' } }],
+        ['«Mínimo tres» es al revés: tres o más.', { luz: [2], sello: { 2: 'otra cosa' } }],
+        ['«Exactamente tres» no deja ni más ni menos.', { luz: [3] }],
+        ['Al comparar dos reglas, mira si ponen techo, piso o número fijo.'],
+      ], 'Máximo es un techo, mínimo es un piso y «exactamente», un número fijo.'),
+      toca('«Máximo dos personas en el ascensor». Subraya las **dos** frases que dicen **lo mismo**.', [['No pueden subir más de dos.'], ['Deben subir dos justas.'], ['A lo sumo suben dos.'], ['Suben dos o más.']], [0, 2],
+        'Busca las que ponen un techo en dos sin obligar a llegar hasta él.', 'El máximo es un techo: se puede subir con menos, nunca con más.')],
+
+    ['«Solo»: lo único',
+      dibujo('«**Solo**» dice que algo es **lo único**. Cambia según delante de qué lo pongas.', unico, { f: '', s: '' }, 150, [
+        ['Partimos de una frase sin límites: «Pablo regala flores».', { f: '', s: 'Pablo regala flores.' }],
+        ['«Solo Pablo regala flores»: nadie más lo hace.', { f: 'q', s: 'Solo Pablo regala flores.' }],
+        ['«Pablo solo regala flores»: con ellas no hace otra cosa.', { f: 'a', s: 'Pablo solo regala flores.' }],
+        ['«Pablo regala solo flores»: no regala nada distinto.', { f: 'c', s: 'Pablo regala solo flores.' }],
+        ['La misma palabra cuenta tres historias distintas.', { f: '', s: '¿Delante de qué va «solo»?' }],
+      ], '«Solo» limita, por lo general, lo que tiene justo delante.'),
+      frase('Delante del verbo, «solo» a veces **se entiende de dos maneras**: el contexto decide.', [['Mi tío solo come arroz.'], ['Mi tío come solo arroz.'], ['Mi tío come solo.']], [
+        ['La primera puede querer decir que no come nada distinto del arroz.', { luz: [0] }],
+        ['La segunda lo dice sin duda: la palabra va pegada a «arroz».', { luz: [1], sello: { 1: 'clara' } }],
+        ['«Come solo», al final, cambia de sentido: come sin compañía.', { luz: [2], sello: { 2: 'sin nadie' } }],
+        ['Quien escribe con cuidado pega «solo» a lo que quiere limitar.'],
+        ['«Únicamente» y «solamente» significan lo mismo que «solo» limitador.'],
+      ], '«Solo» pegado a una palabra la limita; al final puede ser «sin compañía».'),
+      toca('Subraya la frase que dice que **ninguna otra persona** tiene la receta.', [['Mi abuela tiene solo la receta.'], ['Solo mi abuela tiene la receta.'], ['Mi abuela solo tiene la receta.']], [1],
+        'Lo único debe ser la persona: la palabra tiene que ir pegada delante de ella.', '«Solo mi abuela» limita quién la tiene.')],
+
+    ['«Salvo» y «excepto»',
+      dibujo('«**Salvo**» y «**excepto**» sacan un caso de una regla general: todo, menos eso.', semana, { on: '1111111', s: '' }, 130, [
+        ['«El museo abre todos los días»: siete casillas encendidas.', { on: '1111111', s: 'Abre todos los días.' }],
+        ['Si agregamos «salvo los lunes», se apaga solo el lunes.', { on: '0111111', s: 'Salvo los lunes.' }],
+        ['Con «excepto el fin de semana» se apagan sábado y domingo.', { on: '1111100', s: 'Excepto el fin de semana.' }],
+        ['«Menos» y «a excepción de» quieren decir lo mismo.', { on: '1111100', s: 'menos · a excepción de' }],
+        ['La regla general sigue valiendo para todo lo que no se sacó.', { on: '1101111', s: 'Salvo los miércoles.' }],
+      ], '«Salvo» y «excepto» apagan un caso; el resto de la regla sigue igual.'),
+      frase('La excepción puede ir **antes** o **después**. Búscala siempre antes de responder.', [['Salvo los jueves,', 'hay ensayo del coro.'], ['Todos entregaron la tarea,', 'menos Iván.']], [
+        ['La primera frase empieza por la excepción: los jueves.', { luz: [0] }],
+        ['Los demás días sí hay ensayo del coro.', { luz: [1] }],
+        ['En la segunda, la excepción llega al final.', { luz: [3] }],
+        ['«Todos… menos Iván» significa que Iván no la entregó.', { nota: { 1: 'Iván: no' } }],
+        ['Si lees solo el comienzo, creerás que no faltó nadie.', { luz: [2] }],
+      ], 'La excepción puede ir al principio o al final: lee la regla completa.'),
+      toca('«La piscina abre todo el año, excepto en enero». Subraya los días en que está **abierta**.', [['Un lunes de julio.'], ['Un lunes de enero.'], ['Un sábado de diciembre.']], [0, 2],
+        'La regla deja por fuera un solo mes: revisa el mes de cada día, no el día de la semana.', 'Solo enero queda fuera de la regla.')],
+
+    ['«A menos que»: la condición',
+      dibujo('«**A menos que**» abre una salida en una prohibición: dice la **condición** que la cambia.', puerta, { ab: 0, s: '', q: '' }, 196, [
+        ['«No se entra al laboratorio»: la puerta está cerrada.', { ab: 0, s: 'No se entra.' }],
+        ['«…a menos que lleves bata»: existe una forma de abrirla.', { s: 'A menos que lleves bata.', q: '¿tienes bata?' }],
+        ['Si llevas bata, la puerta se abre.', { ab: 1, q: 'con bata' }],
+        ['Sin bata sigue cerrada, porque la condición no se cumple.', { ab: 0, q: 'sin bata' }],
+        ['Es como decir «solo entras si llevas bata».', { ab: 1, s: 'Solo entras con bata.', q: 'con bata' }],
+      ], '«A menos que» da la condición con la que la prohibición deja de valer.'),
+      frase('Aplica una norma con **tres preguntas**: ¿habla de este caso?, ¿se cumple la condición?, ¿qué pasa?', [['Nadie nada en el lago,', 'a menos que use chaleco.'], ['Leo, con chaleco.', 'Ada, sin chaleco.', 'Un pez.']], [
+        ['La regla prohíbe a las personas nadar en el lago.', { luz: [0] }],
+        ['La condición que abre la salida es usar chaleco.', { luz: [1] }],
+        ['Leo cumple la condición: él sí puede nadar.', { luz: [2], sello: { 2: 'puede' } }],
+        ['Ada no la cumple: ella no puede nadar.', { luz: [3], sello: { 3: 'no puede' } }],
+        ['El pez no es una persona: la regla ni siquiera habla de él.', { luz: [4], sello: { 4: 'no aplica' } }],
+      ], 'Aplica en orden: a quién le habla, qué condición pide y si se cumple.'),
+      toca('«No se presta la moto, a menos que tengas licencia». Subraya a quienes **sí** se la pueden prestar.', [['Dora, que tiene licencia.'], ['Raúl, sin licencia.'], ['Inés, que estrena su licencia.']], [0, 2],
+        'La única condición que abre la salida es tener la licencia: mira quién la tiene.', 'Quien cumple la condición queda fuera de la prohibición.')],
+
+    ['Paso a paso: leer una norma completa',
+      frase('Una norma puede juntar **regla, excepción y condición**. Léela por pedazos y en orden.', [['No se aceptan mascotas,', 'salvo los perros guía,', 'y solo con su arnés puesto.']], [
+        ['La regla general es que no se aceptan mascotas.', { luz: [0], sello: { 0: 'regla' } }],
+        ['La excepción deja entrar a los perros guía.', { luz: [1], sello: { 1: 'excepción' } }],
+        ['La condición: únicamente si llevan puesto su arnés.', { luz: [2], sello: { 2: 'condición' } }],
+        ['Un gato no entra, porque no es un perro guía.', { luz: [0, 1] }],
+        ['Un perro guía sin arnés tampoco entra: falta la condición.', { luz: [2] }],
+      ], 'Regla, excepción y condición: revisa las tres antes de decidir.'),
+      frase('Las palabras que marcan **orden** también mandan: primero, después, solo si.', [['Primero se avisa.', 'Solo si vuelve a pasar,', 'se cobra una multa.']], [
+        ['«Primero» dice qué ocurre al principio: un aviso.', { luz: [0] }],
+        ['«Solo si» pone la condición para lo que viene.', { luz: [1] }],
+        ['La multa llega únicamente cuando la falta se repite.', { luz: [2] }],
+        ['Sería falso decir que se multa desde la primera vez.'],
+        ['Respeta el orden y la condición, y no inventes castigos.'],
+      ], '«Primero» y «solo si» marcan orden y condición: no se pueden borrar.'),
+      toca('«No se atiende sin cita, salvo las urgencias». Subraya a quienes **sí** atienden.', [['Una persona con cita.'], ['Una urgencia sin cita.'], ['Alguien sin cita y sin urgencia.']], [0, 1],
+        'La regla frena solo a quien no tiene cita y además no llega por una urgencia.', 'Con cita se atiende; la urgencia es la excepción.')],
+
+    ['Dos negaciones que se cancelan',
+      dibujo('Si una negación **niega otra negación**, se cancelan: como mover dos veces un interruptor.', interruptores, { a: 0, b: 0, s: '' }, 140, [
+        ['Partimos de la afirmación «llueve»: queda un sí.', { s: 'Llueve.' }],
+        ['Con un «no» decimos «no llueve»: queda un no.', { a: 1, s: 'No llueve.' }],
+        ['Ponemos otra negación encima: «no es cierto que no llueva».', { b: 1, s: 'No es cierto que no llueva.' }],
+        ['La segunda negación vuelve a voltear: otra vez queda un sí.'],
+        ['La frase larga quiere decir lo mismo que «llueve».', { s: '= Llueve.' }],
+      ], 'Dos negaciones, una encima de la otra, se cancelan: queda la afirmación.'),
+      frase('Hay negaciones escondidas en expresiones: «**es falso que**» o «**no es verdad que**».', [['Es falso que no estudie.'], ['No es verdad que nunca llame.'], ['No vino nadie.']], [
+        ['«Es falso que» niega todo lo que viene después.', { luz: [0] }],
+        ['Adentro hay un «no»: las dos se cancelan, así que sí estudia.', { nota: { 0: 'sí estudia' } }],
+        ['«No es verdad que nunca llame» niega el «nunca»: alguna vez llama.', { luz: [1], nota: { 1: 'sí llama' } }],
+        ['La tercera es distinta: «no… nadie» sigue siendo una sola negación.', { luz: [2] }],
+        ['La clave es que una expresión niegue una frase que ya venía negada.'],
+      ], 'Si «no es verdad que» envuelve una frase negada, el resultado es afirmativo.'),
+      toca('Subraya la frase que quiere decir que **sí hay pan**.', [['No hay nada de pan.'], ['No es cierto que no haya pan.'], ['Es falso que haya pan.']], [1],
+        'Cuenta las negaciones que se envuelven una a otra: cuando son dos, queda la afirmación.', '«No es cierto que no haya» es lo mismo que «sí hay».')],
+
+    ['Paso a paso: paráfrasis fieles',
+      frase('**Parafrasear** es decir lo mismo con otras palabras. Para ser fiel no se cambia cuántos ni cuándo.', [['Casi todos los vecinos votaron.'], ['La gran mayoría de los vecinos votó.'], ['Todos los vecinos votaron.']], [
+        ['La frase original dice «casi todos»: faltaron pocos.', { luz: [0] }],
+        ['«La gran mayoría» conserva la idea: muchos, pero no todos.', { luz: [1], sello: { 1: 'fiel' } }],
+        ['«Todos» cambia la cantidad: ya no dice lo mismo.', { luz: [2], sello: { 2: 'infiel' } }],
+        ['Un trozo pequeño basta para volver falso un resumen entero.'],
+        ['Revisa las palabras que niegan, miden, excluyen o condicionan.'],
+      ], 'Una paráfrasis fiel respeta cantidades, tiempos, negaciones y excepciones.'),
+      frase('Para cazar trampas, compara el resumen con el original **trozo por trozo**.', [['El teatro cobra la entrada,', 'salvo a los abuelos.'], ['El teatro cobra la entrada,', 'incluso a los abuelos.']], [
+        ['El original dice que cobran, salvo a los abuelos.', { luz: [0, 1] }],
+        ['El resumen repite el comienzo: ese trozo es fiel.', { luz: [2] }],
+        ['Cambió «salvo» por «incluso» y ahora dice lo contrario.', { luz: [3], sello: { 3: 'trampa' } }],
+        ['«Salvo» saca un caso de la regla; «incluso» lo mete.'],
+        ['Con una sola de esas palabras, la regla queda al revés.'],
+      ], '«Salvo» excluye e «incluso» incluye: confundirlas voltea la frase.'),
+      toca('La frase original es «A veces el metro se atrasa». Subraya el **trozo falso** de este resumen.', [['El metro', 'siempre', 'se atrasa.']], [1],
+        'Compara cada trozo con la frase original: uno de ellos cambia cada cuánto pasa.', '«A veces» no es «siempre»: la frecuencia se respeta.')],
+
+    ['Errores comunes',
+      frase('Antes del problema, **cuatro trampas** típicas. Míralas una por una.', [['«No todos» no es «ninguno».'], ['«No vino nadie» no es «vino alguien».'], ['«Salvo» no es «incluso».'], ['«Máximo» no es «obligatorio».']], [
+        ['Primera trampa: «no todos» solo dice que falta alguno.', { luz: [0] }],
+        ['Segunda: «no vino nadie» es una sola negación; no llegó ni una persona.', { luz: [1] }],
+        ['Tercera: «salvo» saca un caso, mientras que «incluso» lo mete.', { luz: [2] }],
+        ['Cuarta: un máximo es un tope, no la obligación de llegar a él.', { luz: [3] }],
+        ['Cuando una opción te suene bien, revisa primero estas palabras.'],
+      ], 'Las trampas viven en las palabras pequeñas: revísalas siempre.'),
+      toca('«No todos aprobaron». Subraya la **única** frase que seguro es verdad.', [['Nadie aprobó.'], ['Al menos uno no aprobó.'], ['La mayoría perdió.']], [1],
+        'Quédate con lo mínimo que la frase asegura, sin agregar cuántos fueron.', '«No todos» asegura que al menos uno no aprobó.')],
+
+    ['Ahora sí, un problema',
+      toca('«Los sábados nadie usa el horno, salvo la jefa, y solo si ya revisó el gas». Subraya el **único** caso permitido.', [['Un sábado, un aprendiz.'], ['Un sábado, la jefa sin revisar el gas.'], ['Un sábado, la jefa con el gas revisado.']], [2],
+        'El caso debe pasar las tres partes: la regla, la excepción y la condición.', 'Solo la jefa, y solo con el gas revisado.')],
+  ], 'Las palabras pequeñas mandan: mira qué niega cada «no», qué limita «solo», qué sacan «salvo» y «a menos que».');
+
+  // ---------------------------------------------------------------------------------- los ejercicios, entre los conceptos
+  xpDetalla('pu-os-1', {
+    practica: {
+      'Paso a paso: cazar el verbo': ['lupa-verbo'],
+      'El sujeto: quién lo hace': ['quien-lo-hace'],
+      'A quién le pasa': ['pinta-oracion'],
+      'Cuando el orden se voltea': ['voltea-escena'],
+      'Paso a paso: la prueba del plural': ['misma-escena'],
+      'El sujeto callado': ['sujeto-margen'],
+      'Paso a paso: seguir al sujeto callado': ['perilla-quien'],
+      'Paso a paso: del dibujo a la frase': ['arma-dibujo'],
+    },
+  });
+  xpDetalla('pu-os-2', {
+    practica: {
+      'El punto cierra la idea': ['corta-ideas'],
+      'Paso a paso: contar ideas': ['cuenta-ideas'],
+      'La coma cambia el sentido': ['mueve-coma'],
+      'El dato añadido': ['pliega-incisos'],
+      '¿De quién habla el dato?': ['dato-a-quien'],
+      'Idea principal y lo añadido': ['pinta-esqueleto'],
+      'Paso a paso: el esqueleto': ['esqueleto-largo'],
+      'Paso a paso: armar la frase larga': ['arma-vagones'],
+    },
+  });
+  xpDetalla('pu-os-3', {
+    practica: {
+      'Nunca, nadie, ninguno': ['interruptor-no'],
+      'Todos, algunos, ninguno': ['dice-o-contrario'],
+      '«Solo»: lo único': ['mueve-solo'],
+      '«A menos que»: la condición': ['pinta-gente'],
+      'Paso a paso: leer una norma completa': ['caso-regla'],
+      'Dos negaciones que se cancelan': ['apaga-negaciones'],
+      'Paso a paso: paráfrasis fieles': ['falsa-palabra'],
+      'Errores comunes': ['ajusta-alcance'],
+    },
   });
 }
