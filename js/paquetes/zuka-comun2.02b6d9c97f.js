@@ -4821,12 +4821,6 @@ const VV = (() => {
 //#archivo js/explora-det-icf-en-corto.js
 // Lecciones muy detalladas del mundo «icf-en-corto» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
-//#archivo js/explora-det-icf-en-dialogos.js
-// Lecciones muy detalladas del mundo «icf-en-dialogos» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-en-gramatica.js
-// Lecciones muy detalladas del mundo «icf-en-gramatica» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-icf-en-inferencia.js
 // Lecciones muy detalladas del mundo «icf-en-inferencia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
@@ -4859,9 +4853,6 @@ const VV = (() => {
 ;
 //#archivo js/explora-det-icf-ma-argumenta.js
 // Lecciones muy detalladas del mundo «icf-ma-argumenta» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-ma-azar.js
-// Lecciones muy detalladas del mundo «icf-ma-azar» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
 //#archivo js/explora-det-icf-ma-base.js
 // Lecciones muy detalladas del mundo «icf-ma-base» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para quien
@@ -8163,9 +8154,6 @@ const VV = (() => {
 ;
 //#archivo js/explora-det-pu-op.js
 // Lecciones muy detalladas del mundo «pu-op» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-pu-or.js
-// Lecciones muy detalladas del mundo «pu-or» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
 //#archivo js/explora-det-pu-pb.js
 // Lecciones muy detalladas del mundo «pu-pb» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
