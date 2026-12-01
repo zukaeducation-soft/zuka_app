@@ -7,7 +7,7 @@ const path = require('path');
 const vm = require('vm');
 const { ROOT } = require('./load');
 const { archivoDe } = require('../tools/explora-frases');
-const { paquete, leeVoces, escribeVoces, CDN } = require('../tools/subir-voz');
+const { paquete, leeVoces, escribeVoces, huecos, avisoHuecos, CDN } = require('../tools/subir-voz');
 
 const lee = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 const src = lee('js/explora.js');
@@ -31,6 +31,13 @@ test('no se publica un audio vacío, perdido o sin duración', () => {
   assert.throws(() => paquete({ x: { f: 'a', d: 1 } }, () => Buffer.alloc(0)), /vacío/);
   assert.throws(() => paquete({ x: { f: 'a', d: 0 } }, () => Buffer.from('x')), /duración/);
   assert.throws(() => paquete({}, () => Buffer.from('x')), /vacía/);
+});
+
+test('se avisa cuántas frases de la lección quedan sin voz', () => {
+  const fr = [{ t: 'Hola' }, { t: 'Adiós' }, { t: 'Otra' }];
+  assert.equal(huecos(fr, { Hola: { f: 'a', d: 1 } }).map(f => f.t).join(), 'Adiós,Otra');
+  assert.equal(avisoHuecos(fr, { Hola: 1, Adiós: 1, Otra: 1 }), '');
+  assert.match(avisoHuecos(fr, { Hola: 1 }), /faltan 2 de 3 frases/);
 });
 
 test('js/explora-voces.js se lee y se escribe igual, y apunta a listas con huella', () => {

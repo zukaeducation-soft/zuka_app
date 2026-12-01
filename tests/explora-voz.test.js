@@ -10,6 +10,27 @@ const { frases } = require('../tools/explora-frases');
 
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
 
+test('la lista de frases incluye las ampliaciones de la lección, que viven en otros archivos', () => {
+  // icf-ma-base-1: la explicación original más js/explora-det-icf-ma-base.js.
+  const todas = frases('icf-ma-base-1'), base = frases('icf-ma-base-1', { soloBase: true });
+  assert.ok(todas.some(f => f.t.startsWith('Antes de seguir: ¿qué es **multiplicar**?') || /qué es .*multiplicar/.test(f.t)), 'falta la ampliación');
+  assert.ok(todas.length > base.length + 50, `${todas.length} frente a ${base.length}`);
+  // Lecciones que usan kits de otros archivos ya no fallan.
+  for (const id of ['alg-11', 'trig-1']) assert.ok(frases(id).length > 0, id);
+  assert.throws(() => frases('no-existe'), /No hay explicación/);
+});
+
+test('las barras del valor absoluto y un menos suelto también se dicen', () => {
+  assert.equal(hablar('Un solo número, como |−6|.'), 'Un solo número, como valor absoluto de menos 6.');
+  assert.equal(hablar('Si son distintos queda −.'), 'Si son distintos queda menos.');
+  assert.equal(hablar('El signo − va delante.'), 'El signo menos va delante.');
+  assert.equal(hablar('Su área es |ad − bc|.'), 'Su área es valor absoluto de ad menos bc.');
+  assert.equal(hablar('Con área ½|det| basta.'), 'Con área ½ valor absoluto de det basta.');
+  assert.equal(hablar('Entonces |AB| = 7.'), 'Entonces la longitud de AB igual a 7.');
+  // Una barra suelta entre espacios es otra cosa (la raya de una matriz aumentada): no es valor absoluto.
+  assert.doesNotMatch(hablar('Se escribe [A | I] y queda [I | B].'), /valor absoluto/);
+});
+
 test('las fórmulas y los símbolos se dicen con palabras', () => {
   assert.equal(hablar('Salimos de −4: llegamos a 1.'), 'Salimos de menos 4: llegamos a 1.');
   assert.equal(hablar('$-4 + 5 = 1$'), 'menos 4 más 5 igual a 1');
@@ -26,11 +47,11 @@ test('los rótulos repetidos se leen pero no se dicen', () => {
   assert.equal(hablar('**Tu turno.** Haz 3 − 7 con la ficha.'), 'Haz 3 menos 7 con la ficha.');
   assert.equal(hablar('Segunda idea: **el opuesto**.'), 'El opuesto.');
   assert.equal(hablar('Empecemos por la idea: ¿qué es?'), '¿Qué es?');
-  for (const id of ['pu-cm-2', 'pu-cm-3', 'pu-cm-4', 'icf-ma-datos-1', 'icf-ma-datos-2', 'icf-ma-datos-3']) for (const { h } of frases(id)) assert.ok(!/tu turno|(primera|segunda|tercera|cuarta|última) idea/i.test(h), h);
+  for (const id of ['pu-cm-2', 'pu-cm-3', 'pu-cm-4', 'icf-ma-datos-1', 'icf-ma-datos-2', 'icf-ma-datos-3']) for (const { h } of frases(id, { soloBase: true })) assert.ok(!/tu turno|(primera|segunda|tercera|cuarta|última) idea/i.test(h), h);
   // Sin muletillas: ningún arranque se repite más de dos veces en la lección.
   for (const id of ['pu-cm-2', 'pu-cm-3', 'pu-cm-4', 'icf-ma-datos-1', 'icf-ma-datos-2', 'icf-ma-datos-3']) {
     const n = {};
-    for (const { h } of frases(id)) { const k = h.split(/\s+/)[0].toLowerCase(); n[k] = (n[k] || 0) + 1; }
+    for (const { h } of frases(id, { soloBase: true })) { const k = h.split(/\s+/)[0].toLowerCase(); n[k] = (n[k] || 0) + 1; }
     for (const [k, v] of Object.entries(n)) assert.ok(v <= 2, `${v} frases empiezan con «${k}»`);
   }
 });

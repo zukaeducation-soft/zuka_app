@@ -42,6 +42,13 @@ const escribeVoces = v => `// GENERADO por tools/subir-voz.js: no editar a mano.
 const EXPLORA_VOCES = ${JSON.stringify(Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))), null, 2)};
 `;
 
+// Las frases de la lección (las que muestra la app) que no tienen audio, y el aviso que lo dice. Puras.
+const huecos = (frases, man) => frases.filter(f => !man[f.t]);
+const avisoHuecos = (frases, man) => {
+  const n = huecos(frases, man).length;
+  return n ? `faltan ${n} de ${frases.length} frases sin audio` : '';
+};
+
 async function pide(url, opts, intentos = 4) {
   for (let k = 1; ; k++) {
     try {
@@ -85,14 +92,15 @@ async function comprueba(id, nombre, huella) {
 async function sube(id, parcial) {
   const dir = path.join(ROOT, 'media', 'voz', id);
   const man = JSON.parse(fs.readFileSync(path.join(dir, 'voz.json'), 'utf8'));
-  const faltan = require('./explora-frases').frases(id).filter(f => !man[f.t]).length;
-  if (faltan && !parcial) throw new Error(`${id}: ${faltan} frases sin audio (--parcial para subir así)`);
+  const frases = require('./explora-frases').frases(id);
+  const faltan = huecos(frases, man).length, aviso = avisoHuecos(frases, man);
+  if (faltan && !parcial) throw new Error(`${id}: ${aviso} (--parcial para subir así)`);
   const { archivos, lista } = paquete(man, f => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f)) : null));
   const AccessKey = llave();
   const antes = leeVoces(fs.readFileSync(VOCES, 'utf8'))[id];
   if (antes && faltan) {   // con --parcial, nunca menos frases que las ya publicadas
     const pub = JSON.parse(await comprueba(id, antes));
-    const pierde = require('./explora-frases').frases(id).filter(f => pub[f.t] && !man[f.t]).length;
+    const pierde = frases.filter(f => pub[f.t] && !man[f.t]).length;
     if (pierde) throw new Error(`${id}: se perderían ${pierde} frases que ya están publicadas`);
   }
   const r = await pide(`${ZONA}${id}/`, { headers: { AccessKey, accept: 'application/json' } });
@@ -112,6 +120,7 @@ async function sube(id, parcial) {
   const cambio = voces[id] !== lista.nombre;
   if (cambio) { voces[id] = lista.nombre; fs.writeFileSync(VOCES, escribeVoces(voces)); }
   console.log(`${id}: ${archivos.length} audios (${subidos} archivos subidos), comprobados en el CDN → ${lista.nombre}${cambio ? '' : ' (sin cambios)'}`);
+  if (aviso) console.log(`⚠ ${id}: ${aviso}`);
   return cambio;
 }
 
@@ -124,9 +133,9 @@ async function revisa(id) {
     const d = await comprueba(id, f);
     if (!f.startsWith(sha(d).slice(0, 16))) throw new Error(`${id}/${f}: contenido distinto`);
   });
-  const faltan = require('./explora-frases').frases(id).filter(f => !j[f.t]).length;
-  if (faltan) process.exitCode = 1;
-  console.log(`${id}: ${fs_.length} audios bien${faltan ? `; ✗ ${faltan} frases de la lección sin audio` : ''}`);
+  const aviso = avisoHuecos(require('./explora-frases').frases(id), j);
+  if (aviso) process.exitCode = 1;
+  console.log(`${id}: ${fs_.length} audios bien${aviso ? `; ✗ ${aviso}` : ''}`);
 }
 
 async function main(args) {
@@ -148,4 +157,4 @@ async function main(args) {
 }
 
 if (require.main === module) main(process.argv.slice(2)).catch(e => { console.error(`✗ ${e.message}`); process.exitCode = 1; });
-module.exports = { paquete, leeVoces, escribeVoces, CDN };
+module.exports = { paquete, leeVoces, escribeVoces, huecos, avisoHuecos, CDN };
