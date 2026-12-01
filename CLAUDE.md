@@ -130,7 +130,7 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   y después ejercicios: `xpRuta` (`js/explora.js`) parte la explicación por capítulos y pone los ejercicios entre ellos. Se asume que
   el estudiante no sabe casi nada; no importa que queden largas. Cada mundo se amplía en `js/explora-det-<mundo>.js` con
   `xpDetalla` (capítulos «Desde cero», «Paso a paso», errores comunes y `practica`: qué ejercicio va tras qué capítulo); modelo
-  `js/explora-det-pu-cm-1.js`. Lección nueva de esos cursos = detallada. El usuario pidió además crear los mundos de base que falten: diagnóstico en `2026-12-01-vacios-preuda.md` y `-preicfes.md` (22 mundos; hechos `pu-cuentas` «Las Cuatro Cuentas», `pu-oracion`, `icf-ma-cuentas`, `icf-cn-organelos` «Dentro de la Célula» e `icf-en-palabras` «Everyday Words»). Robot de textos encimados: `tests/robot-detalle.js`.
+  `js/explora-det-pu-cm-1.js`. Lección nueva de esos cursos = detallada. El usuario pidió además crear los mundos de base que falten: diagnóstico en `2026-12-01-vacios-preuda.md` y `-preicfes.md` (22 mundos; hechos `pu-cuentas` «Las Cuatro Cuentas», `pu-oracion`, `icf-ma-cuentas`, `icf-cn-organelos` «Dentro de la Célula», `icf-en-palabras` «Everyday Words», `icf-ma-frecuencias` «Contar y Graficar» e `icf-en-modales` «Advice, Rules and If»). Robot de textos encimados: `tests/robot-detalle.js`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

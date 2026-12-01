@@ -5066,8 +5066,8 @@
         mira('Un corral de **12 m por 9 m** lleva **2 vueltas** de alambre, sin tapar una puerta de **2 m**. El metro vale **3 mil**.',
           corral, { v: 0, p: 0, n: 0 }, 180, [
             ['El alambre va por el borde, así que se trabaja con el perímetro.', {}],
-            ['Los cuatro lados suman 12 + 9 + 12 + 9: son 42 metros.', { v: 1, p: 1, n: 1 }, '$2 \\cdot (12 + 9) = 42$'],
-            ['En esa cuenta, el paréntesis se resuelve primero y luego se duplica.', {}],
+            ['Los cuatro lados suman 12 + 9 + 12 + 9: son 42 metros.', { v: 1, p: 1, n: 1 }, '$12 + 9 + 12 + 9 = 42$'],
+            ['En corto: 2 · (12 + 9). El paréntesis va primero, 21, y luego se duplica.', {}, '$2 \\cdot (12 + 9) = 2 \\cdot 21 = 42$'],
             ['La puerta no lleva alambre: cada vuelta usa 40 metros.', { n: 2 }, '$42 - 2 = 40$'],
             ['Son dos vueltas: 80 metros de alambre.', { n: 3 }, '$2 \\cdot 40 = 80$'],
             ['A 3 mil el metro, cuesta 240 mil pesos.', { n: 4 }, '$80 \\cdot 3 = 240$'],
@@ -5085,9 +5085,9 @@
             ['Un cuadrado de lado 2 cubre 4; con lado 10 cubre 100: 25 veces más.', { r: '100 ÷ 4 = 25' }, '$100 \\div 4 = 25$'],
             ['Antes de calcular, pregunta: ¿se rodea o se cubre?', { r: '¿rodear o cubrir?' }],
           ], 'Distingue borde de superficie, usa la altura derecha y recuerda que al agrandar lados el área crece al cuadrado.'),
-        casillas('Un cuadrado de lado **3** se agranda a lado **12**. Completa.',
-          [[T('área de antes'), '9'], [T('área nueva'), '144'], [T('veces que creció'), '16']], ['9', '144', '16', '4', '36', '12'],
-          'Halla las dos áreas, cada lado por sí mismo, y divide la nueva entre la de antes.', '9, 144 y 144 ÷ 9 = 16.')],
+        casillas('Un cuadrado de lado **5** se agranda a lado **20**. Completa.',
+          [[T('área de antes'), '25'], [T('área nueva'), '400'], [T('veces que creció'), '16']], ['25', '400', '16', '4', '100', '20'],
+          'Halla las dos áreas, cada lado por sí mismo, y divide la nueva entre la de antes.', '25, 400 y 400 ÷ 25 = 16.')],
       ],
     },
     practica: {
@@ -5165,7 +5165,7 @@
             ['El borde son cuatro lados: 4 · l, que aquí es 24.', { b: 1, n: 2 }, '$4 \\cdot 6 = 24$'],
             ['Sin punto es lo mismo: 4l quiere decir 4 por l.', { n: 3 }],
             ['El 2 pequeño de l² se lee «al cuadrado»: l por l, o sea 36.', { n: 4 }, '$6^2 = 36$'],
-            ['El signo ≈ se lee «es casi»: sirve para números que no terminan.', { n: 5 }],
+            ['El signo ≈ se lee «es casi»: une un número con un valor cercano, como π ≈ 3.14.', { n: 5 }],
           ], 'Una fórmula es una receta: cambia cada letra por su número y haz la cuenta.'),
         casillas('Ahora la letra es **a = 7**. Completa.',
           [['$4a$', '28'], ['$a^2$', '49'], ['$2a$', '14']], ['28', '49', '14', '11', '47', '9'],
@@ -5219,9 +5219,9 @@
         mira('En un círculo de **radio 9** se quiere un arco que mida **3π**. ¿Cuántos **grados** hay que abrir?',
           arcos, { a: 0, n: 0 }, 190, [
             ['El borde completo mide 2 por π por el radio: 18π.', { n: 1 }, '$2\\pi \\cdot 9 = 18\\pi$'],
-            ['El arco pedido es 3π, un pedazo de ese borde.', { a: 30, n: 2 }],
+            ['El arco pedido es 3π, un pedazo de ese borde.', { n: 2 }],
             ['3 de 18 partes es lo mismo que 1 de 6: la sexta parte.', { n: 3 }, '$\\tfrac{3}{18} = \\tfrac{1}{6}$'],
-            ['El ángulo es esa misma parte de la vuelta, que mide 360°.', { a: 45 }],
+            ['El ángulo es esa misma parte de la vuelta, que mide 360°.', {}],
             ['360 entre 6 son 60: se abre 60 grados.', { a: 60, n: 4 }, '$360 \\div 6 = 60$'],
             ['Con ese ángulo, el arco mide justo 3π.', { n: 5 }],
           ], 'Arco entre borde dice qué parte es; esa misma parte de 360° es el ángulo.'),
@@ -5254,7 +5254,7 @@
             ['La mitad es 3π: ese es el largo de la curva.', { t: 'curva: 3π' }, '$6\\pi \\div 2 = 3\\pi$'],
             ['El borde mide 30 + 3π. Son clases distintas: se deja así.', { t: 'borde: 30 + 3π' }, '$30 + 3\\pi$'],
           ], 'Recorre el borde: suma los lados rectos de afuera y la parte curva, sin la línea interna.'),
-        casillas('Una ventana: rectángulo de **8** de ancho y **3** de alto, con medio círculo **arriba**. Completa.',
+        casillas('Un tapete: rectángulo de **8** de largo y **3** de ancho, con medio círculo pegado al lado de **8**. Completa.',
           [[T('lados rectos de afuera'), '14'], [T('la curva'), '4π'], [T('borde'), '14 + 4π']], ['14', '4π', '14 + 4π', '22', '8π', '22 + 8π'],
           'El lado donde se apoya el medio círculo queda adentro. La curva es media vuelta.', '3 + 8 + 3 = 14 y 8π ÷ 2 = 4π.')],
       ['Paso a paso: el hueco cuadrado',
@@ -5355,12 +5355,37 @@
     return h + columna(K, 270, 48, ['240 000 cm³', '240 000 ÷ 5', 'un quinto: 48 000', 'dos: 96 000', '96 litros'], v.n, 30);
   };
 
+  // Cuatro sólidos con su nombre, que aparecen de a uno; p marca los que terminan en punta.
+  const solidos = (v, K) => {
+    const el = (x, y, rx, ry, cls) => `<ellipse class="xf ${cls}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+    let h = K.f(v.a, el(46, 120, 30, 9, 'fa') + K.p([[16, 120], [76, 120], [46, 50]], 'fa') + K.t(46, 152, 'cono', 's'));
+    h += K.f(v.b, K.p([[96, 118], [140, 132], [128, 46]], 'fg') + K.p([[140, 132], [160, 108], [128, 46]], 'fa') + K.t(128, 152, 'pirámide', 's'));
+    h += K.f(v.c, K.r(186, 62, 44, 66, 'fc', 2) + K.p([[186, 62], [204, 46], [248, 46], [230, 62]], 'fa') + K.p([[230, 62], [248, 46], [248, 112], [230, 128]], 'fg') + K.t(216, 152, 'prisma', 's'));
+    h += K.f(v.d, K.c(298, 92, 30, 'fa') + el(298, 92, 30, 9, 'fn d') + K.t(298, 152, 'esfera', 's'));
+    return h + K.f(v.p, K.c(46, 50, 5, 'fk') + K.c(128, 46, 5, 'fk') + K.t(170, 176, 'con punta: cono y pirámide', 's tf'));
+  };
+
   xpDetalla('icf-ma-medida-3', {
+    previo: {
+      'La tercera parte': [['Antes: sólidos con punta',
+        mira('Antes de llenar sólidos, sus nombres: **cono**, **pirámide**, **prisma** y **esfera**.',
+          solidos, { a: 0, b: 0, c: 0, d: 0, p: 0 }, 188, [
+            ['Un cono tiene base redonda y termina en punta.', { a: 1 }],
+            ['Una pirámide tiene base plana y caras que se juntan arriba en punta.', { b: 1 }],
+            ['Un prisma tiene dos bases iguales y paredes derechas, como una columna cuadrada.', { c: 1 }],
+            ['Una esfera es redonda por todos lados y no tiene caras planas.', { d: 1 }],
+            ['Terminan en punta el cono y la pirámide. El prisma y la esfera no.', { p: 1 }],
+          ], 'Con punta: cono, de base redonda, y pirámide. Sin punta: prisma, de paredes derechas, y esfera.'),
+        xpHaz('fichas', 'Pon el nombre de la forma de cada objeto.', { slots: [{ x: 60, y: 44, w: 100, et: 'un ladrillo' }, { x: 170, y: 44, w: 100, et: 'un balón' }, { x: 280, y: 44, w: 100, et: 'gorro de fiesta' }],
+          fichas: ['cono', 'pirámide', 'esfera', 'prisma'], meta: ['prisma', 'esfera', 'cono'], alto: 96, pista: 'Fíjate en cuál termina en punta y cuál es redondo por todos lados.' },
+          'Ladrillo: prisma. Balón: esfera. Gorro de fiesta: cono.')],
+      ],
+    },
     antes: [
       ['Desde cero: largo, ancho y alto',
         mira('Empecemos desde cero. Una hoja es **plana**, pero una caja ocupa **espacio**: tiene tres medidas.',
           dimensiones, { c: 0, l: 0, t: 0, s: 'una figura plana', r: '' }, 200, [
-            ['Una superficie plana tiene dos medidas: largo y ancho.', { l: 1 }],
+            ['Una superficie plana tiene dos medidas: largo y ancho. Cada lado plano de una caja se llama cara.', { l: 1 }],
             ['Una caja tiene además alto: son tres medidas en direcciones distintas.', { c: 3, s: 'una caja: tres medidas' }],
             ['Se mide en centímetros, cm, o en metros, m. Un metro son 100 cm.', { r: '1 m = 100 cm' }],
             ['El área cuenta cuadritos, en cm². Un 3 arriba, en cm³, habla de cubitos.', { r: 'cm² cuadritos, cm³ cubitos' }],
@@ -5452,7 +5477,7 @@
             ['Cada litro son 1 000 cm³: al dividir se quitan tres ceros.', { n: 5 }, '$96\\,000 \\div 1\\,000 = 96$'],
             ['El acuario tiene 96 litros de agua.', {}],
           ], 'Volumen total, la parte llena y de cm³ a litros dividiendo entre 1 000.'),
-        casillas('Una pecera de **40 por 20 por 30 cm** está llena hasta la **mitad**. Completa.',
+        casillas('Un tanque de vidrio de **40 por 20 por 30 cm** está lleno hasta la **mitad**. Completa.',
           [[T('volumen total en cm³'), '24 000'], [T('agua en cm³'), '12 000'], [T('agua en litros'), '12']], ['24 000', '12 000', '12', '120', '2 400', '48 000'],
           'Multiplica las tres medidas, toma la mitad y pasa a litros.', '24 000, la mitad 12 000 y 12 litros.')],
       ['Errores que quitan puntos',
@@ -5626,13 +5651,13 @@
           'Primero multiplica sin signos; luego mira si los dos signos son iguales o distintos.', '(−5) · 3 = −15, (−5) · (−4) = 20 y (−1) · (−9) = 9.')],
       ],
       'Raíces que no son exactas': [['Antes: números con punto',
-        mira('Entre dos números enteros hay más números. Se escriben con un **punto**, como **4.5**.',
-          decimas(4), { x: 4, t: 'entre 4 y 5', r: '', s: '' }, 188, [
-            ['El espacio entre 4 y 5 se parte en 10 pedazos iguales: son las décimas.', {}],
-            ['4.5 se lee «cuatro punto cinco»: cuatro enteros y cinco décimas.', { x: 4.5, r: '4.5: justo en la mitad' }],
-            ['4.9 tiene nueve décimas: está muy cerca del 5.', { x: 4.9, r: '4.9: casi 5' }],
+        mira('Entre dos números enteros hay más números. Se escriben con un **punto**, como **1.5**.',
+          decimas(1), { x: 1, t: 'entre 1 y 2', r: '', s: '' }, 188, [
+            ['El espacio entre 1 y 2 se parte en 10 pedazos iguales: son las décimas.', {}],
+            ['1.5 se lee «uno punto cinco»: un entero y cinco décimas.', { x: 1.5, r: '1.5: justo en la mitad' }],
+            ['1.9 tiene nueve décimas: está muy cerca del 2.', { x: 1.9, r: '1.9: casi 2' }],
             ['Para multiplicar 1.2 · 1.2, primero olvida el punto: 12 · 12 es 144.', { r: 'sin puntos: 12 · 12 = 144', s: '' }, '$12 \\cdot 12 = 144$'],
-            ['Cada factor tiene una cifra tras el punto, así que el resultado lleva dos.', { r: '1.2 · 1.2 = 1.44', s: 'dos cifras tras el punto' }, '$1.2^2 = 1.44$'],
+            ['Cada factor tiene una cifra tras el punto, así que el resultado lleva dos.', { x: 1.44, r: '1.2 · 1.2 = 1.44', s: 'dos cifras tras el punto' }, '$1.2^2 = 1.44$'],
           ], 'Las décimas parten cada unidad en 10; al multiplicar se cuentan las cifras tras el punto de los dos factores.'),
         casillas('Calcula.',
           [['$1.5 \\cdot 1.5$', '2.25'], ['$0.5 \\cdot 0.5$', '0.25'], [T('la mitad del camino de 2 a 3'), '2.5']], ['2.25', '0.25', '2.5', '1.0', '22.5'],
@@ -5854,7 +5879,7 @@
             ['En corto: 3 multiplicado cuatro veces por 10.', { r: '3 · 10⁴ = 30 000' }, '$3 \\cdot 10^4 = 30\\,000$'],
           ], 'Cuando algo se multiplica por 10 cada vez, los pasos son los ceros nuevos que aparecen.'),
         xpHaz('dibujo', 'Una página tiene **8** visitas y cada semana se multiplican por **10**. Pon las semanas para llegar a **8 000 000**.',
-          { dib: (v, K) => K.t(170, 22, 'meta: 8 000 000', 'b tg') + caja(K, 80, 40, 180, 40, mil(8 * 10 ** ent(v.d)), 'fa', 'b') + K.t(170, 100, `semanas: ${ent(v.d)}`, 's tm'),
+          { dib: (v, K) => K.t(170, 22, 'meta: 8 000 000', 'b tg') + caja(K, 80, 40, 180, 40, `8 · 10${SUP(ent(v.d))}`, 'fa', 'b') + K.t(170, 100, `semanas: ${ent(v.d)}`, 's tm'),
             v: { d: 0 }, metas: { d: 6 }, alto: 164, manijas: [{ k: 'd', min: 0, max: 8, paso: 1, et: 'semanas' }], pista: 'Compara cuántos ceros tiene la meta: cada semana pone uno.' },
           '8 · 10⁶ = 8 000 000: seis semanas.')],
       ],
@@ -6000,7 +6025,7 @@
   const paradas = (v, K) => red(K) + punto(K, -2, -4, '(−2, −4)', -8, 4, 'end') + punto(K, -2, 2, '(−2, 2)', -8, -5, 'end') +
     (v.d > 0.1 ? K.l(PX(-2), PY(-4), PX(-2), PY(-4 + v.d), 'lg gr') + K.t(PX(-2) - 12, PY(-2.4), ent(v.d), 'b tg', 'end') : '');
   const terreno = (v, K) => red(K) + poli(K, [[-4, -1], [2, -1], [2, 4], [-4, 4]], 'fa') +
-    K.f(v.l, K.l(PX(-4), PY(4), PX(2), PY(4), 'lg gr') + K.t(PX(-2), PY(4) - 7, 'largo: 6', 's tg')) +
+    K.f(v.l, K.l(PX(-4), PY(4), PX(2), PY(4), 'lg gr') + K.t(PX(-3), PY(4) - 7, 'largo: 6', 's tg')) +
     K.f(v.a, K.l(PX(-4), PY(-1), PX(-4), PY(4), 'lf gr') + K.t(PX(-4) - 7, PY(1.5) - 6, 'ancho: 5', 's tf', 'end')) +
     K.f(v.s, K.t(PX(-2), PY(2) + 5, '30', 'B'));
 
@@ -6083,7 +6108,7 @@
             ['Restar un negativo es sumar. Y una distancia nunca es negativa.', {}],
           ], 'Resta el número menor al mayor; si uno es negativo y el otro positivo, los dos tramos se suman.'),
         xpHaz('dibujo', 'Mide la distancia de $(-6, -3)$ a $(5, -3)$: alarga la cinta.',
-          { dib: (v, K) => red(K) + (v.d > 0.1 ? K.l(PX(-6), PY(-3), PX(-6 + v.d), PY(-3), 'lg gr') : '') + punto(K, -6, -3, '(−6, −3)', 0, 19, 'middle') + punto(K, 5, -3, '(5, −3)', 0, 19, 'middle'),
+          { dib: (v, K) => red(K) + (v.d > 0.1 ? K.l(PX(-6), PY(-3), PX(-6 + v.d), PY(-3), 'lg gr') : '') + punto(K, -6, -3, '(−6, −3)', 0, 19, 'middle'),
             v: { d: 0 }, metas: { d: 11 }, alto: 250, manijas: [{ k: 'd', min: 0, max: 12, paso: 1, et: 'largo de la cinta' }], pista: 'Cuenta desde un punto hasta el cero y suma lo que falta hasta el otro.' },
           '6 hasta el cero y 5 más: 5 − (−6) = 11.')]],
       'Más difícil: por las calles y a mitad de camino': [['Paso a paso: el área de un terreno',
@@ -8694,7 +8719,7 @@
           ['«Can use», «ken yus», puede usar: todos pueden usar la cafetería.', [1]],
           ['«Because», «bicós», es porque: da la razón.', [3]],
           ['«Enjoy», «enyói», es disfruta; «first day», «ferst déi», primer día.', [5, 6]],
-          ['«These», «dis», es estos o estas, y «message», «mésich», mensaje.', []],
+          ['«These», «díis», es estos o estas, y «message», «mésich», mensaje.', []],
         ], 'everybody todos, can use puede usar, because porque, enjoy disfruta, first day primer día.'),
         toca('Toca el verbo que quiere decir **quedarse**.', [1], [['show'], ['stay'], ['swim']], 'No es mostrar ni nadar.', '«Stay» es quedarse.')],
     ],
@@ -8717,11 +8742,11 @@
           ], 'sleep well dormir bien, smoke fumar, player jugador, on time puntual, uniform uniforme.'),
           margen('Pon al margen la fuerza de cada una.', ['prohíbe', 'libera', 'obliga'], [2, 0, 1], [['Visitors have to pay.'], ["Visitors mustn't swim."], ["Visitors don't have to stay."]], "Busca «have to», «mustn't» y «don't».", 'Have to obliga, mustn\'t prohíbe y don\'t have to libera.')],
         ['Paso a paso: leer un letrero',
-          mira('Un letrero dice **a quién** le habla, qué **fuerza** tiene y qué **acción**.', [['At the library:'], ['Readers', 'have to', 'be quiet.'], ['Children', "don't have to", 'pay.'], ['You', "mustn't", 'eat here.']], [
-            ['«Library», «láibrari», es biblioteca; «reader», «ríder», lector.', [0, 1]],
-            ['«Readers have to be quiet»: los lectores tienen que estar en silencio.', [1, 2, 3]],
-            ["«Children don't have to pay»: los niños no tienen que pagar.", [4, 5, 6]],
-            ["«You mustn't eat here»: aquí está prohibido comer.", [7, 8, 9]],
+          mira('Un letrero dice **a quién** le habla, qué **fuerza** tiene y qué **acción**.', [['At the cinema:'], ['Visitors', 'have to', 'be quiet.'], ['Babies', "don't have to", 'buy tickets.'], ['You', "mustn't", 'use phones.']], [
+            ['«Cinema», «sínema», es cine; «visitor», «vísitor», visitante.', [0, 1]],
+            ['«Visitors have to be quiet»: los visitantes tienen que estar en silencio.', [1, 2, 3]],
+            ["«Babies don't have to buy tickets»: los bebés no tienen que comprar boleta.", [4, 5, 6]],
+            ["«You mustn't use phones»: está prohibido usar el teléfono.", [7, 8, 9]],
             ['Con «I», «you» o varios va «have to»; con he, she o un solo nombre, «has to».', [2]],
           ], 'Lee quién, luego la fuerza y al final la acción.'),
           mira('Más palabras de **letreros**: cansancio, ser nuevo y llegar temprano.', [['tired', 'rest'], ['new', 'first day'], ['group', 'arrive early'], ['borrow', 'adult', 'under ten']], [
@@ -8735,13 +8760,13 @@
         ['Paso a paso: dar el consejo justo',
           mira('Primero entiende **qué le pasa** a la persona.', [['I am thirsty.', 'I am hungry.'], ['I have a fever.', 'I am tired.'], ['Where is my group?', 'soon'], ['something light', 'today']], [
             ['«Thirsty», «zérsti», es tener sed, y «hungry», «jángri», tener hambre.', [0, 1]],
-            ['«I have a fever», «ai jaf a fíver», tengo fiebre; «tired», cansado.', [2, 3]],
+            ['«I have a fever», «ai jav a fíver», tengo fiebre; «tired», cansado.', [2, 3]],
             ['«Where is my group?» pregunta dónde está mi grupo; «soon», «sun», pronto.', [4, 5]],
             ['«Something light», «sámzin láit», algo ligero; «today», «tudéi», hoy.', [6, 7]],
             ['«I am new» es: soy nuevo. Un nuevo todavía no conoce a su grupo.', []],
           ], 'thirsty con sed, hungry con hambre, fever fiebre, something light algo ligero, soon pronto.'),
           mira('Después busca el consejo que lo **resuelve**.', [['I have a cold.'], ['You should stay home.'], ["You shouldn't go swimming."], ['My eyes hurt.'], ['You should close them.']], [
-            ['«I have a cold», «ai jaf a cóuld», estoy resfriado.', [0]],
+            ['«I have a cold», «ai jav a cóuld», estoy resfriado.', [0]],
             ['Conviene quedarse en casa: «You should stay home».', [1]],
             ['Y no conviene nadar: «You shouldn\'t go swimming».', [2]],
             ['Si duelen los ojos, conviene cerrarlos: «You should close them».', [3, 4]],
@@ -8767,24 +8792,24 @@
       ],
       'Más difícil: preguntas con have to': [
         ['Paso a paso: armar preguntas y negaciones',
-          mira('Las preguntas y las negaciones se arman por **pedazos**, en orden.', [['Do I', 'have to', 'wait here?'], ['My sister', "doesn't", 'have to cook.'], ['You', 'have to be', 'kind.']], [
+          mira('Las preguntas y las negaciones se arman por **pedazos**, en orden.', [['Do I', 'have to', 'wait here?'], ['My cousin', "doesn't", 'have to run.'], ['You', 'have to be', 'kind.']], [
             ['Pregunta: primero «Do I», luego «have to» y al final la acción.', [0, 1, 2]],
             ['«Do I have to wait here?»: ¿tengo que esperar aquí? «Wait», esperar.', [0, 1, 2]],
-            ["Negación: la persona, «doesn't» y «have to»: mi hermana no tiene que cocinar.", [3, 4, 5]],
+            ["Negación: la persona, «doesn't» y «have to»: mi primo no tiene que correr.", [3, 4, 5]],
             ['Para «ser», se dice «have to be»: «have to be kind», tienes que ser amable.', [7, 8]],
             ["Después de «doesn't» va «have», nunca «has».", [4, 5]],
           ], 'Pregunta: Do + persona + have to + acción. Negación: persona + doesn\'t + have to.'),
-          xpHaz('fichas', 'Arma: **Mi tía no tiene que venir.**', { slots: [{ x: 60, y: 46, w: 92 }, { x: 160, y: 46, w: 84 }, { x: 272, y: 46, w: 126 }], fichas: ['My aunt', "doesn't", 'have to come.', "don't"], meta: ['My aunt', "doesn't", 'have to come.'], alto: 90, pista: 'La tía es una sola persona.' }, "«My aunt doesn't have to come.»")],
+          xpHaz('fichas', 'Arma: **Nuestro profe no tiene que esperar.**', { slots: [{ x: 60, y: 46, w: 92 }, { x: 160, y: 46, w: 84 }, { x: 272, y: 46, w: 126 }], fichas: ['Our teacher', "doesn't", 'have to wait.', "don't"], meta: ['Our teacher', "doesn't", 'have to wait.'], alto: 90, pista: 'El profe es una sola persona.' }, "«Our teacher doesn't have to wait.»")],
         ['Paso a paso: escoger la forma',
           mira('Primero mira **de quién** se habla: así se escoge la forma.', [['I · you · we · they'], ['have to', 'Do', "don't"], ['he · she · it'], ['has to', 'Does', "doesn't"]], [
             ['Para «I», «you», «we», «they» y varios: «have to», «Do» y «don\'t».', [0, 1, 2, 3]],
             ['Para una sola persona (he, she, it): «has to», «Does» y «doesn\'t».', [4, 5, 6, 7]],
             ['«My friend has to practise»: mi amigo es uno solo.', [5]],
             ['«Do my cousins have to come?»: los primos son varios.', [2]],
-            ["Respuesta: «No, they don't have to», no, no tienen que hacerlo.", [3]],
+            ['Respuesta corta: «Yes, they do», sí, sí tienen que hacerlo.', [2]],
             ["Después de «Do», «Does», «don't» y «doesn't» siempre va «have to».", [2, 6]],
           ], "Varios: have to, Do, don't. Uno solo: has to, Does, doesn't."),
-          margen('Pon al margen la palabra que va.', ['has to', 'Do', "doesn't"], [1, 2, 0], [['___ your friends have to go?'], ["Julia ___ have to wait."], ['My dad ___ get up early.']], 'Cuenta de quién se habla en cada oración.', "Do your friends, Julia doesn't y my dad has to.")],
+          margen('Pon al margen la palabra que va.', ['has to', 'Do', "doesn't"], [1, 2, 0], [['___ the boys have to run?'], ["Julia ___ have to wait."], ['My dad ___ get up early.']], 'Cuenta de quién se habla en cada oración.', "Do the boys, Julia doesn't y my dad has to.")],
         ['Errores comunes',
           mira('Cuatro errores que se repiten mucho. Mira la forma **correcta**.', [['She have to', 'She has to'], ["don't have to", "mustn't"], ['You should to sleep', 'You should sleep'], ['Does he has to', 'Does he have to']], [
             ['Con «she» no va «have to»: se dice «She has to».', [1], { 0: 'she: has' }],
@@ -8800,7 +8825,7 @@
             ['«Se deduce»: no está escrito, pero las pistas lo muestran.', [0]],
             ['Si a Tom le dan la bienvenida, se deduce que acaba de llegar.', [0]],
             ['«No aparece»: el texto no habla de eso ni con pistas.', [3]],
-            ['«Father», «fáder», es papá; «Tom\'s father», el papá de Tom.', [3]],
+            ['«Father», «fáder», es papá; «the teacher\'s father», el papá del profesor.', [3]],
           ], 'Lo dice: está escrito. Se deduce: lo muestran pistas. No aparece: ni una cosa ni la otra.'),
           toca('«Rosa has a card. Only members have cards.» Toca lo que **se deduce**.', [1], [['Rosa has a card.'], ['Rosa is a member.'], ['Rosa has a dog.']], 'Junta las dos oraciones: «only» es solo.', 'Que Rosa es socia se deduce de las dos pistas.')],
       ],
@@ -8861,7 +8886,7 @@
           mDib(causa, 'Si quieres un **resultado**, busca la **causa** que lo trae.', { on: 0, c: '', e: '', r: '' }, [
             ['Imagina que quieres prender la luz: ese es el resultado.', { e: 'I will turn on the light.', r: 'el resultado que quiero' }],
             ['¿Qué causa lo trae? «If it is dark», si está oscuro.', { c: 'If it is dark,', r: 'la causa' }],
-            ['Cuando la causa pasa, el resultado se cumple.', { on: 1, r: 'It is dark, so it happens.' }],
+            ['Cuando la causa pasa, el resultado se cumple.', { on: 1, r: 'It is dark, so I turn it on.' }],
             ['Otra causa trae otro resultado: si tengo frío, cerraré la puerta.', { c: 'If I am cold,', e: 'I will close the door.', r: 'otra causa, otro resultado' }],
             ['No actives causas que traen cosas que nadie pidió.', { on: 0, r: 'solo las causas necesarias' }],
           ], 'Para lograr un resultado, activa solo la condición que lo trae.', 178),
@@ -8917,20 +8942,20 @@
       ],
       'Más difícil: el orden y la negación': [
         ['Paso a paso: completar con if',
-          mira('Antes de completar, mira **en qué mitad** está el hueco.', [['If the phone ___,', 'I will answer.'], ['If they ___ not come,', 'we will start.'], ['If we run, we ___ be late.']], [
+          mira('Antes de completar, mira **en qué mitad** está el hueco.', [['If the phone ___,', 'I will answer.'], ['If she ___ not eat,', 'she will be weak.'], ['If we take the bus, we ___ arrive early.']], [
             ['Hueco junto al «if» y una sola cosa: presente con -s: «rings».', [0]],
-            ["Para negar varios junto al «if»: «do not come», no vienen.", [2]],
+            ['Una sola persona se niega con «does not eat», no come; «weak», «uik», débil.', [2]],
             ['Hueco en el resultado: «will» si pasa y «won\'t» si no pasa.', [4]],
-            ['Si corremos, no llegaremos tarde: «we won\'t be late».', [4]],
+            ['Si tomamos el bus, llegaremos temprano: «we will arrive early».', [4]],
             ['Siempre revisa si la oración completa tiene sentido.', [1, 3]],
           ], "Junto al if: presente (do o does + not). En el resultado: will o won't."),
           mira('Palabras para estas **oraciones**.', [['shine', 'practise'], ['play better', 'worry'], ['outside', 'tomorrow', 'every day']], [
             ['«Shine», «sháin», brillar; «practise», «práctis», practicar.', [0, 1]],
-            ['«Play better», «pléi béter», jugar mejor; «worry», «uóri», preocuparse.', [2, 3]],
+            ['«Play better», «pléi béter», jugar mejor; «worry», «uári», preocuparse.', [2, 3]],
             ['«Outside», «áutsaid», afuera; «tomorrow», «tumórou», mañana.', [4, 5]],
             ['«Every day» es todos los días; «now», ahora.', [6]],
           ], 'shine brillar, practise practicar, better mejor, worry preocuparse, tomorrow mañana.'),
-          margen('Pon al margen la palabra que va.', ['rains', 'will', "won't"], [2, 0, 1], [['If we start now, we ___ be late.'], ['If it ___, I will take an umbrella.'], ['If I have money, I ___ buy bread.']], 'Mira si el hueco está junto al «if» y si la cosa pasa o no.', "Won't be late, it rains y I will buy.")],
+          margen('Pon al margen la palabra que va.', ['rains', 'will', "won't"], [1, 0, 2], [['If you sleep now, you ___ feel better.'], ['If it ___, I will take an umbrella.'], ['If he is ill, he ___ go to school.']], 'Mira si el hueco está junto al «if» y si la cosa pasa o no. «Ill» es enfermo.', "Will feel better, it rains y he won't go.")],
         ['Errores comunes',
           mira('Errores que se repiten con **if**. Mira la forma buena.', [['If it will rain', 'If it rains'], ['we will goes', 'we will go'], ['She might goes', 'She might go'], ['will not', "won't"]], [
             ['Junto al «if» va el presente: «If it rains», no «will rain».', [1], { 0: 'sin will' }],
@@ -8971,13 +8996,13 @@
           ['«Chocolate», «chócolet»; «cocoa», «cóucou», cacao; «factory», «fáctori», fábrica.', [0, 1, 2]],
           ['«Guide», «gáid», guía; «room», «rum», salón; «visit», visitar.', [3, 4, 5]],
           ['«Farm», «farm», finca; «river», «ríver», río; «farmer», campesino.', [6, 7, 8]],
-          ['El cacao crece en un árbol: «tree». Su fruto es una vaina: «pod», «pod».', [9, 10]],
+          ['El cacao crece en un árbol: «tree». Su fruto es una mazorca: «pod».', [9, 10]],
           ['Adentro del «pod» hay granos: «beans», «bins».', [11]],
-        ], 'cocoa cacao, factory fábrica, guide guía, farm finca, pod vaina, bean grano.'),
+        ], 'cocoa cacao, factory fábrica, guide guía, farm finca, pod mazorca, bean grano.'),
         mira('Dentro de la fábrica hay **cosas** para transformar los granos.', [['oven', 'machine'], ['shell', 'paste'], ['sugar', 'milk'], ['mould', 'bar', 'wooden box']], [
-          ['«Oven», «óven», es horno, y «machine», «mashín», máquina.', [0, 1]],
+          ['«Oven», «áven», es horno, donde se hornea: «baked», «béikt». «Machine», máquina.', [0, 1]],
           ['«Shell», «shel», cáscara; «paste», «péist», pasta.', [2, 3]],
-          ['«Sugar», «shúgar», azúcar, y «milk», leche.', [4, 5]],
+          ['«Sugar», «shúgar», azúcar; «milk», leche; «mixing», «míksing», mezclando.', [4, 5]],
           ['«Mould», «móuld», molde; «bar», «bar», barra de chocolate.', [6, 7]],
           ['«Wooden box», «úden boks», caja de madera.', [8]],
           ['Además: «thick», «zik», espeso; «brown», café; «warm», «uorm», tibio.', []],
@@ -9040,7 +9065,7 @@
             ['«Bread», pan; «boxes», cajas; «walls», «uols», paredes.', [6, 7, 8]],
             ['Fíjate en cuántas cosas pasan al frente: eso pide «is» o «are».', [6, 7]],
           ], 'aunt tía, boys niños, carry cargar, paint pintar, walls paredes; made, carried, painted.'),
-          xpHaz('fichas', 'Pasa a pasiva: **Girls paint the walls.**', { slots: [{ x: 64, y: 46, w: 100 }, { x: 170, y: 46, w: 100 }, { x: 277, y: 46, w: 106 }], fichas: ['The walls', 'are painted', 'by girls.', 'is painted'], meta: ['The walls', 'are painted', 'by girls.'], alto: 90, pista: 'Las paredes son varias.' }, '«The walls are painted by girls.»')],
+          xpHaz('fichas', 'Pasa a pasiva: **Girls paint the doors.**', { slots: [{ x: 64, y: 46, w: 100 }, { x: 170, y: 46, w: 100 }, { x: 277, y: 46, w: 106 }], fichas: ['The doors', 'are painted', 'by girls.', 'is painted'], meta: ['The doors', 'are painted', 'by girls.'], alto: 90, pista: '«Doors» son puertas: son varias.' }, '«The doors are painted by girls.»')],
         ['Paso a paso: tapar a quien actúa',
           mira('Para hallar **quién actúa**, pregunta después de «by».', [['The room is painted', 'by my father.'], ['The cake is cut', 'by hand.'], ['The bikes are kept', 'by the tree.'], ['The trees are planted', 'by the neighbours.']], [
             ['«By my father», por mi papá: es una persona, quien actúa.', [1]],
@@ -9084,20 +9109,20 @@
           ], 'pot olla, filled llenado, painted pintado, cleaned limpiado, here aquí.'),
           margen('Pon al margen la palabra que va.', ['were', 'will be', 'is'], [2, 1, 0], [['Now the soup ___ made.'], ['Tomorrow the cake ___ made.'], ['Yesterday the cakes ___ made.']], 'Mira la palabra de tiempo y cuántas cosas son.', 'Now is, tomorrow will be y yesterday were.')],
         ['Paso a paso: completar un aviso',
-          mira('En un **aviso** la pasiva dice qué se hace con algo.', [['Tickets are bought', 'at the desk.'], ['Food is not allowed', 'in the museum.'], ['The gate is closed', 'at noon.'], ['A pen is given', 'to every student.']], [
-            ['«Bought», «bot», comprado: los tiquetes se compran en el mostrador, «desk».', [0, 1]],
-            ['«Is not allowed»: no se permite.', [2, 3]],
-            ['«Closed», cerrado: la reja, «gate», se cierra al mediodía.', [4, 5]],
-            ['«Is given»: se entrega, se regala. «Free», «fri», gratis.', [6]],
-            ['Siempre «is» o «are» más participio; «gave» es el pasado, no el participio.', [6]],
-          ], 'Is o are + participio: bought, allowed, closed, given.'),
+          mira('En un **aviso** la pasiva dice qué se hace con algo.', [['Bags are checked', 'at the door.'], ['Shoes are left', 'outside.'], ['The garden is opened', 'at nine.'], ['Lunch is served', 'to every student.']], [
+            ['«Bags are checked», «bags ar chekt»: las maletas se revisan en la puerta.', [0, 1]],
+            ['«Shoes are left outside»: los zapatos se dejan afuera. «Left», dejado.', [2, 3]],
+            ['«Opened», «óupend», abierto: el jardín se abre a las nueve.', [4, 5]],
+            ['«Served», «sérvd», servido: el almuerzo se sirve a cada estudiante.', [6, 7]],
+            ['Siempre «is» o «are» más participio: una cosa pide «is» y varias, «are».', [0, 6]],
+          ], 'Is o are + participio: checked, left, opened, served.'),
           mira('Algunas palabras para **avisos** de la fábrica.', [['pay', 'desk'], ['dogs', 'map'], ['night', 'room'], ['sell', 'sold']], [
             ['«Pay», pagar; «desk», «desk», mostrador.', [0, 1]],
             ['«Dogs», perros; «map», «map», mapa.', [2, 3]],
             ['«Night», «náit», noche; «this room», este salón.', [4, 5]],
             ['«Sell» es la acción de vender; «sold», lo vendido.', [6, 7]],
           ], 'pay pagar, desk mostrador, map mapa, night noche, sell vender, sold vendido.'),
-          toca('«Los boletos se **venden** aquí.» Toca la pasiva.', [1], [['Tickets sell here.'], ['Tickets are sold here.'], ['Tickets are sell here.']], 'Busca «are» más participio.', '«Tickets are sold here.»')],
+          toca('«El almuerzo se **sirve** aquí.» Toca la pasiva.', [1], [['Lunch serves here.'], ['Lunch is served here.'], ['Lunch is serve here.']], 'Busca «is» más participio.', '«Lunch is served here.»')],
         ['Errores comunes',
           mira('Cuatro errores de la **pasiva**.', [['The cake is make', 'The cake is made'], ['The doors is closed', 'The doors are closed'], ['by the table', '≠ quién'], ['I am washing the car.', 'activa']], [
             ['Después de «is» va el participio: «made», no «make».', [1], { 0: 'participio' }],
@@ -9111,7 +9136,7 @@
           mira('Para saberlo, pregunta: ¿el de adelante **hace** o **le hacen**?', [['Pedro grows carrots.'], ['Carrots are grown here.'], ['We are cooking lunch.'], ['Lunch will be cooked.'], ['A girl sold the cake.'], ['The cake was sold.']], [
             ['«Pedro grows»: Pedro hace. Es activa.', [0]],
             ['«Carrots are grown»: las zanahorias reciben. Pasiva.', [1]],
-            ['«We are cooking»: cocinamos, con -ing: activa. Igual «mixing», mezclando.', [2]],
+            ['«We are cooking»: cocinamos, con -ing: activa.', [2]],
             ['«Lunch will be cooked»: el almuerzo recibe la acción. Pasiva.', [3]],
             ['«A girl sold»: la niña hace. «The cake was sold»: al pastel le hacen.', [4, 5]],
           ], 'Activa: quien va adelante hace. Pasiva: le hacen, con be + participio.'),

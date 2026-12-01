@@ -8648,9 +8648,6 @@ const VV = (() => {
 //#archivo js/explora-det-pu-fu.js
 // Lecciones muy detalladas del mundo «pu-fu» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
-//#archivo js/explora-det-pu-ge.js
-// Lecciones muy detalladas del mundo «pu-ge» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-pu-gr.js
 // Lecciones muy detalladas del mundo «pu-gr» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
