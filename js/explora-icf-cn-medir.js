@@ -148,7 +148,7 @@
         ['Y cada centímetro tiene diez milímetros: un metro son mil milímetros.', { k: 4, t: 'mili = milésima' }],
         ['Los mismos prefijos sirven con gramos y litros: kilogramo, mililitro.', { k: 4, t: 'kg y mL' }],
       ], 'Kilo: ×1 000. Centi: ÷100. Mili: ÷1 000. Sirven con metros, gramos y litros.'),
-      xpHaz('fichas', 'Pon qué significa cada prefijo.', { slots: fila('kilo', 'centi', 'mili'), fichas: ['mil veces', 'la centésima', 'la milésima', 'cien veces', 'diez veces'], meta: ['mil veces', 'la centésima', 'la milésima'], alto: 96, pista: 'Recuerda: un kilómetro son muchos metros; un centímetro es un pedacito.' }, 'Kilo: mil veces; centi: la centésima; mili: la milésima.')],
+      xpHaz('fichas', 'Pon qué significa cada prefijo.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'kilo', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'centi', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'mili', ex: -166, ey: 5 }], fichas: ['mil veces', 'la centésima', 'la milésima', 'cien veces', 'diez veces'], meta: ['mil veces', 'la centésima', 'la milésima'], alto: 168, pista: 'Recuerda: un kilómetro son muchos metros; un centímetro es un pedacito.' }, 'Kilo: mil veces; centi: la centésima; mili: la milésima.')],
     ['Convertir sin enredos',
       xpMira('dibujo', 'Si la unidad nueva es **más pequeña**, salen más: se multiplica. Si es **más grande**, se divide.', { dib: escalera, v: EV({ k: 4 }), alto: 196 }, [
         ['Convirtamos 6 kilómetros: bajamos un escalón y multiplicamos por mil.', { k: 4, val: ['6', '6 000'], t: '6 km = 6 000 m' }],
@@ -169,7 +169,7 @@
           ['Esta barra roja se va a medir con la regla.', { l: 0 }],
           ['Contamos centímetros uno por uno: 1, 2, 3…', { l: 3, t: '3 cm' }],
           ['Llegamos al final: 5 centímetros. La barra mide 5 cm.', { l: 5, t: '5 cm' }],
-          ['Entre dos centímetros hay diez rayitas: cada una es un milímetro.', { l: 5, t: '1 cm = 10 mm' }],
+          ['Entre dos centímetros hay diez espacios iguales: cada uno es un milímetro.', { l: 5, t: '1 cm = 10 mm' }],
         ], 'Medir es comparar con una unidad: en la regla, centímetros y sus diez milímetros.'),
         xpHaz('dibujo', 'Arrastra la barra azul hasta que mida lo mismo que la roja.', { dib: regla, v: RV({ a: 0, b: 7.5, l: 0 }), metas: { l: 7.5 }, alto: 200,
           manijas: [{ k: 'l', min: 0, max: 10, paso: 0.5, et: 'largo (cm)' }], lee: v => `$${un(v.l)}$ cm` }, 'La barra roja mide 7.5 cm: 7 centímetros y 5 milímetros.')],
@@ -403,7 +403,7 @@
         ['La B no sale de multiplicar el factor por sí mismo.', { luz: [2], nota: { 2: 'no es el cuadrado' } }],
         ['2 por 2 es 4: la C es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
       ], 'Al cuadrado: multiplica el factor por sí mismo.'),
-      xpHaz('hoja', 'Con el mismo gas y temperatura, si la presión se duplica, el volumen:', { modo: 'toca', letras: ABCD, meta: [1], paras: [['se duplica'], ['se reduce a la mitad'], ['se multiplica por 4'], ['no cambia']], pista: 'Presión y volumen se mueven en sentido contrario con el mismo producto.' }, 'El producto presión × volumen se mantiene: el volumen queda a la mitad.')],
+      xpHaz('hoja', 'En un gas, apretar más (presión) achica el volumen en la misma proporción. Con el doble de presión, el volumen:', { modo: 'toca', letras: ABCD, meta: [1], paras: [['se duplica'], ['se reduce a la mitad'], ['se multiplica por 4'], ['no cambia']], pista: 'Presión y volumen se mueven en sentido contrario con el mismo producto.' }, 'El producto presión × volumen se mantiene: el volumen queda a la mitad.')],
     cierre: 'Directa: cociente fijo. Inversa: producto fijo. Al cuadrado: la otra crece con el cuadrado.',
   });
 }

@@ -88,4 +88,7 @@ textos encimados.
 
 ## Estado
 
-Hechas: `pu-cm-1`.
+Hechas:
+Primera tanda (26 lecciones): `pu-cm-1`…`4`, `pu-el-1`…`3`, `icf-ma-base`, `icf-lc-bases`, `icf-sc-bases`, `icf-cn-medir` e
+`icf-en-base`, con dos revisiones independientes. Robot de encimados: `tests/robot-detalle.js`. Mundos que faltan:
+`2026-12-01-vacios-preuda.md` y `2026-12-01-vacios-preicfes.md`.

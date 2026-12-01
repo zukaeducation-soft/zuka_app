@@ -35,7 +35,7 @@
     [-77.9, 7.2], [-77.4, 8.6], [-76.8, 8.0], [-76.3, 8.9], [-75.6, 9.5], [-75.5, 10.4], [-74.8, 11.0], [-74.2, 11.2], [-73.3, 11.3], [-72.6, 11.7]];
   const MX = lon => 110 + (lon + 79) * 11.5, MY = lat => 12 + (12.6 - lat) * 11.5;
   const CIU = [['Bogotá', -74.08, 4.6, 1], ['Medellín', -75.57, 6.25], ['Cali', -76.53, 3.45], ['Barranquilla', -74.8, 10.97], ['Leticia', -69.94, -4.15]];
-  const REG = [['Caribe', -74.3, 9.4], ['Andina', -74.6, 6.6], ['Pacífica', -75.9, 5.0], ['Orinoquía', -70.4, 4.6], ['Amazonía', -71.6, 0.2]];
+  const REG = [['Caribe', -74.3, 9.4], ['Andina', -73.5, 7.4], ['Pacífica', -75.9, 5.0], ['Orinoquía', -70.2, 5.6], ['Amazonía', -71.6, 0.2]];
   const rosa = (x, y) => `<circle cx="${x}" cy="${y}" r="16" fill="#f6efdc" stroke="#6b4f22"/><path d="M${x} ${y - 14} L${x + 4} ${y} L${x} ${y + 14} L${x - 4} ${y} Z" fill="#a3242a"/><path d="M${x - 14} ${y} L${x} ${y - 4} L${x + 14} ${y} L${x} ${y + 4} Z" fill="#6b4f22" opacity=".7"/>` +
     T(x, y - 19, 'N', '#a3242a', 9) + T(x, y + 27, 'S', '#3b2a12', 9) + T(x + 22, y + 3, 'E', '#3b2a12', 9) + T(x - 22, y + 3, 'O', '#3b2a12', 9);
   // Un país vecino: su nombre sobre una placa color tierra, para que no se confunda con el mar.
@@ -141,7 +141,7 @@
         ['La A usa las dos cifras sin sumar uno: ese es el error común.', { luz: [1], nota: { 1: '18 sin sumar' } }],
         ['La C se pasa un siglo hacia adelante y la D, dos hacia atrás.', { luz: [3, 4], nota: { 3: 'muy tarde', 4: 'muy temprano' } }],
       ], 'Antes de elegir, haz la cuenta: dos primeras cifras más uno.'),
-      xpHaz('hoja', 'La rebelión de los Comuneros fue en 1781. Eso fue en el siglo:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['XVII'], ['VIII'], ['XVIII'], ['XIX']], pista: 'Toma las dos primeras cifras de 1781 y súmales uno.' }, '14 más uno es 15: siglo XV.')],
+      xpHaz('hoja', 'La rebelión de los Comuneros fue en 1781. Eso fue en el siglo:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['XVII'], ['VIII'], ['XVIII'], ['XIX']], pista: 'Toma las dos primeras cifras de 1781 y súmales uno.' }, '17 más uno es 18: siglo XVIII.')],
     cierre: 'Década: diez años; siglo: cien. Siglo de un año: dos primeras cifras más uno (salvo los terminados en 00). Duración: una resta.',
   });
 
@@ -189,7 +189,7 @@
           ['El cuadro de convenciones explica los símbolos: punto, ciudad; estrella, capital.', { rosa: 1, ciu: 1, conv: 1, t: 'las convenciones' }],
           ['La escala dice cuánto mide de verdad cada centímetro.', { rosa: 1, ciu: 1, conv: 1, escala: 1, t: 'la escala' }],
         ], 'Un mapa trae título, orientación, convenciones y escala.'),
-        xpHaz('fichas', 'Pon cada ayuda del mapa en lo que hace.', { slots: fila('dice qué muestra', 'dice dónde está el norte', 'explica los símbolos'), fichas: ['el título', 'la rosa de los vientos', 'las convenciones', 'la escala'], meta: ['el título', 'la rosa de los vientos', 'las convenciones'], alto: 96, pista: 'Una de las cuatro ayudas sobra: piensa qué hace cada una.' }, 'Título, rosa de los vientos y convenciones; la escala mide distancias.')],
+        xpHaz('fichas', 'Pon cada ayuda del mapa en lo que hace.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'dice qué muestra', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'señala el norte', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'explica símbolos', ex: -166, ey: 5 }], fichas: ['el título', 'la rosa de los vientos', 'las convenciones', 'la escala'], meta: ['el título', 'la rosa de los vientos', 'las convenciones'], alto: 168, pista: 'Una de las cuatro ayudas sobra: piensa qué hace cada una.' }, 'Título, rosa de los vientos y convenciones; la escala mide distancias.')],
     ],
     despues: [
       ['Más difícil: dónde queda una cosa respecto a otra',
@@ -199,7 +199,7 @@
           ['Abajo es sur y a la derecha es oriente: Leticia queda al suroriente de Bogotá.', { rosa: 1, ciu: 1, t: 'suroriente' }],
           ['Barranquilla, en cambio, está arriba: al norte de Bogotá.', { rosa: 1, ciu: 1, t: 'Barranquilla: norte' }],
         ], 'Para decir dónde queda algo, primero fija desde dónde miras y luego combina norte o sur con oriente u occidente.'),
-        xpHaz('fichas', 'Mirando desde Bogotá, pon dónde queda cada ciudad.', { slots: fila('Barranquilla', 'Leticia', 'Cali'), fichas: ['al norte', 'al suroriente', 'al suroccidente', 'al nororiente'], meta: ['al norte', 'al suroriente', 'al suroccidente'], alto: 96, pista: 'Mira el mapa: arriba es norte, abajo sur, derecha oriente e izquierda occidente.' }, 'Barranquilla al norte, Leticia al suroriente y Cali al suroccidente de Bogotá.')],
+        xpHaz('fichas', 'Mirando desde Bogotá, pon dónde queda cada ciudad.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'Barranquilla', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'Leticia', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'Cali', ex: -166, ey: 5 }], fichas: ['al norte', 'al suroriente', 'al suroccidente', 'al nororiente'], meta: ['al norte', 'al suroriente', 'al suroccidente'], alto: 168, pista: 'Mira el mapa: arriba es norte, abajo sur, derecha oriente e izquierda occidente.' }, 'Barranquilla al norte, Leticia al suroriente y Cali al suroccidente de Bogotá.')],
     ],
     examen: ['Así lo pregunta el examen',
       xpMira('hoja', 'En el examen se pregunta por direcciones, regiones o distancias con la escala.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['En un mapa, 1 cm equivale a 20 km. Dos pueblos están separados por 6 cm. La distancia real es de:'], ['26 km'], ['120 km'], ['3.3 km'], ['600 km']] }, [
@@ -237,7 +237,7 @@
         ['Y un poder político organizado, que en Colombia sigue la Constitución.', { cancha: 1, gente: 1, plaza: 1, r: 'poder político' }],
         ['Cuando un conflicto supera al barrio, se acude a una autoridad del Estado.', { cancha: 1, gente: 1, plaza: 1, lider: 'junta', r: 'se acude al Estado' }],
       ], 'Estado: territorio, población y poder político organizado según la Constitución.'),
-      xpHaz('fichas', 'Pon cada cosa en el elemento del Estado al que pertenece.', { slots: fila('territorio', 'población', 'poder político'), fichas: ['los ríos y las montañas', 'los habitantes', 'el gobierno y las autoridades', 'el himno', 'los equipos de fútbol'], meta: ['los ríos y las montañas', 'los habitantes', 'el gobierno y las autoridades'], alto: 96, pista: 'Piensa en la tierra, en la gente y en quien toma las decisiones.' }, 'Los ríos y montañas son territorio; los habitantes, población; el gobierno, poder político.')],
+      xpHaz('fichas', 'Pon cada cosa en el elemento del Estado al que pertenece.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'territorio', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'población', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'poder político', ex: -166, ey: 5 }], fichas: ['ríos y montañas', 'los habitantes', 'las autoridades', 'el himno', 'los equipos de fútbol'], meta: ['ríos y montañas', 'los habitantes', 'las autoridades'], alto: 168, pista: 'Piensa en la tierra, en la gente y en quien toma las decisiones.' }, 'Los ríos y montañas son territorio; los habitantes, población; el gobierno, poder político.')],
     ['Ahora sí, un problema',
       xpHaz('hoja', 'Un vecino dañó el andén y no quiere arreglarlo. La junta no puede multarlo. Subraya a quién puede **acudir** para que cumpla.', { modo: 'toca', meta: [2], paras: [['El vecino más fuerte de la cuadra'], ['Los jugadores de la cancha'], ['La inspección de policía'], ['El dueño de la tienda']], pista: 'Solo una de estas es una autoridad que puede hacer cumplir una norma.' }, 'La inspección de policía es una autoridad del Estado: puede hacer cumplir la norma.')],
   ], 'Hay normas morales, sociales y jurídicas; la autoridad es legítima si llega bien y respeta las reglas; el Estado reúne territorio, población y poder.');
@@ -252,7 +252,7 @@
           ['Los vecinos se reúnen y acuerdan turnos, basura y horario.', { cancha: 1, gente: 1, r: 'acuerdo' }],
           ['Escriben las reglas en un cartel: ahora todos las conocen.', { cancha: 1, gente: 1, cartel: 1, r: 'reglas claras' }],
         ], 'Una norma dice cómo comportarse y permite compartir sin pelear.'),
-        xpHaz('fichas', 'Pon cada regla del cartel en el problema que resuelve.', { slots: fila('nadie suelta la cancha', 'queda basura', 'ruido de noche'), fichas: ['turnos de una hora', 'recoger la basura', 'hasta las diez de la noche', 'usar uniforme'], meta: ['turnos de una hora', 'recoger la basura', 'hasta las diez de la noche'], alto: 96, pista: 'Cada regla responde a una queja. El uniforme no responde a ninguna.' }, 'Turnos contra el acaparamiento, basura contra el desorden y horario contra el ruido.')],
+        xpHaz('fichas', 'Pon cada regla del cartel en el problema que resuelve.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'cancha acaparada', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'queda basura', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'ruido de noche', ex: -166, ey: 5 }], fichas: ['turnos de una hora', 'recoger la basura', 'cerrar a las diez', 'usar uniforme'], meta: ['turnos de una hora', 'recoger la basura', 'cerrar a las diez'], alto: 168, pista: 'Cada regla responde a una queja. El uniforme no responde a ninguna.' }, 'Turnos contra el acaparamiento, basura contra el desorden y horario contra el ruido.')],
     ],
     despues: [
       ['Más difícil: cuando una autoridad se pasa',

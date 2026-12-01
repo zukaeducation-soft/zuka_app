@@ -131,7 +131,7 @@ PU_LEC_JUEGOS.push(({ setLesson, setExam }) => {
   // ---------------- Lección 3 · Tiempo y preguntas EXCEPTO ----------------
   setLesson('pu-el-3', [
     play('reparte-tiempo', 'Tienes **20** minutos para un texto y sus preguntas. Lees en **4** o más, respondes en **12** o más y te sobran al menos **2** para repasar. Reparte.', { total: 20, leer: 4, resp: 12, rep: 2 },
-      'Con 4 a 6 minutos de lectura y 12 a 14 para responder, quedan 2 o más para volver a las marcadas. Si leer y responder llenan los 20, no hay repaso.',
+      'Sirve, por ejemplo, leer en 4, responder en 13 y repasar en 3. Leer y responder juntos no pueden pasar de 18, o no queda repaso.',
       { hint: 'Aparta primero lo del repaso: leer y responder tienen que caber en lo que queda.' }),
     play('ruta-preguntas', 'Ordena la ruta de un buen lector en el examen. El primer paso está en su puesto.', { fija: 1, ini: [0, 3, 1, 5, 2, 4], tiras: ['Reparto los minutos.', 'Leo el texto completo una vez.', 'Leo la orden de la pregunta y subrayo qué pide.', 'Llevo cada opción al párrafo donde debería estar.', 'Si sigo con dudas, marco la pregunta y paso a la siguiente.', 'Al final vuelvo a las marcadas y no dejo nada en blanco.'],
       mira: ['', 'Las preguntas se responden sobre un texto ya leído.', 'La orden se lee con el texto ya leído una vez.', 'Para llevar una opción a su párrafo hay que haber leído antes el texto y la orden.', 'Se duda después de haber buscado, no antes.', 'Lo que queda «al final» no puede ir antes.'], bien: 'Leer, entender la orden, buscar, marcar la dudosa y volver.' },
