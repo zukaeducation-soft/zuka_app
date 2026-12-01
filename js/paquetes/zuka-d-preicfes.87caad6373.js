@@ -105,6 +105,7 @@ const PI_LABS = (() => {
   const enc = (q, params, explain, hint) => ICF.x('lab-muestras', q, params, explain, hint);
   const flot = (q, params, explain, hint) => ICF.x('lab-flotar', q, params, explain, hint);
   const bloque = { m: 'madera', v: 20, l: 'agua' };
+  const ramp = (q, params, explain, hint) => ICF.x('lab-rampa', q, params, explain, hint);
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
@@ -187,6 +188,26 @@ const PI_LABS = (() => {
         { meta: 'mejor', usa: ['m', 'n'], ini: { m: 'canchas', n: 10 } },
         'La más confiable junta dos cosas: sortear en todo el colegio, para que la muestra se le parezca, y preguntar a la mayor cantidad posible, para que varíe poco.',
         'Piensa en dos cosas por separado: a quiénes hay que preguntar para que se parezcan al colegio y cuántos conviene que sean.'),
+    ],
+  }, {
+    world: 'icf-cn-energia', id: 'icf-lab-rampa', lab: true, title: 'Rampa de energía', resumen: 'Cuatro misiones: carga, altura, roce y calor.', tras: 'icf-cn-energia-1',
+    ex: [
+      ramp('¿Una carga **más pesada** llega abajo más rápido? Con la pista **sin roce**, suelta el carrito con **3 cargas** distintas desde la **misma altura**.',
+        { meta: 'm', usa: ['h', 'm'], ini: { h: 1.2, m: 20, r: 'liso' }, frase: 'Desde la misma altura y sin roce, un carrito con más masa llega abajo', ops: ['más rápido y con más energía', 'igual de rápido y con más energía', 'igual de rápido y con la misma energía'], va: 1 },
+        'La rapidez abajo no depende de la masa: con 20 o con 60 kg, desde 1.2 m pasa a 4.9 m/s. La energía sí: con el triple de masa hay el triple de potencial arriba y de cinética abajo.',
+        'Deja el carrito a la misma altura, cambia solo la carga y suéltalo cada vez. Después compara las dos últimas columnas.'),
+      ramp('¿Cuánto cambia la rapidez al salir **más arriba**? Suelta el carrito desde **3 alturas**; en dos de ellas una altura debe ser **4 veces** la otra.',
+        { meta: 'h', usa: ['h'], ini: { h: 1.25, m: 40, r: 'liso' }, alturas: [0.2, 0.45, 0.8, 1.25, 1.8, 2.45, 3.2], frase: 'Si la altura de salida se multiplica por 4, la rapidez abajo', ops: ['también se multiplica por 4', 'se multiplica por 2', 'se multiplica por 16'], va: 1 },
+        'Con 4 veces la altura hay 4 veces la energía, pero la cinética va con el cuadrado de la rapidez: la rapidez solo se duplica. De 0.45 a 1.8 m pasa de 3 a 6 m/s.',
+        'Arrastra el carrito para cambiar la altura. Busca dos salidas donde una sea cuatro veces la otra y compara sus rapideces.'),
+      ramp('¿Qué pasa con la energía cuando hay **roce**? Suelta el carrito desde la **misma altura** en los **3 tramos**: sin roce, con poco y con mucho.',
+        { meta: 'r', usa: ['h', 'r'], ini: { h: 2, m: 40, r: 'liso' }, frase: 'Con más roce en el tramo, la suma de potencial, cinética y calor', ops: ['es menor', 'es la misma: solo pasa más a calor', 'es mayor'], va: 1 },
+        'El roce no destruye energía: convierte en calor parte de la que traía el carrito. Por eso sube menos, pero las tres siguen sumando lo mismo: con 40 kg desde 2 m, 800 J.',
+        'No toques la altura: cambia solo el tramo y suelta el carrito en cada uno. Compara hasta dónde sube y qué dice la columna del total.'),
+      ramp('El carrito de **20 kg** debe subir hasta la **bandera**, a **1.4 m**, y el tramo con roce convierte en calor **200 J**. Con g = 10 m/s², pon la altura de salida y toca **Marcar**: la bajada se ve al comprobar. Cuenta tu **último ensayo**.',
+        { meta: 'altura', usa: ['h'], ini: { h: 1, m: 20, r: 'mucho' }, bandera: 1.4 },
+        'Para subir 1.4 m necesita 20 × 10 × 1.4 = 280 J. Con los 200 J que se van en calor, debe salir con 480 J, y 480 ÷ (20 × 10) = 2.4 m.',
+        'Calcula cuánta energía necesita arriba, al otro lado, y súmale la que se queda en el tramo: con ese total sale la altura.'),
     ],
   }, {
     world: 'icf-cn-materia', id: 'icf-lab-flotar', lab: true, title: 'Flotar y medir', resumen: 'Cuatro misiones: masa, volumen y densidad.', tras: 'icf-cn-materia-1',

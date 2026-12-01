@@ -365,7 +365,9 @@ cualquier `L(x) = R(x)`). Reutilizables:
   conocido hasta tocar «Medir») y `lab-muestras` (Datos y Gráficas, plan `2026-11-30-laboratorio-muestras`: resultados de
   listas fijas, no al azar). Con él queda completa la tanda 2. **Tanda 3 (más ciencias)**: `lab-flotar` (Materia y Mezclas,
   plan `2026-11-30-laboratorio-flotar`: el bloque se arrastra de la balanza a la probeta; la gráfica solo compara los ensayos
-  que coinciden en lo demás; la densidad de la pieza final no se confirma hasta comprobar).
+  que coinciden en lo demás; la densidad de la pieza final no se confirma hasta comprobar) y `lab-rampa` (Energía y Calor,
+  plan `2026-12-01-laboratorio-rampa`: el carrito se arrastra para escoger la altura y rueda al tocarlo; g = 10; una misión
+  puede traer sus `alturas`; en la de la bandera no se ve energía ni bajada hasta comprobar).
   Un botón del aparato actúa **al soltar un toque quieto** (apoyar el dedo para desplazar no cuenta) y el ensayo se anota de
   una vez; la animación solo muestra. Un
   mundo puede tener varios laboratorios (las pruebas y el robot buscan el suyo por `id`). Se escriben desde la spec y ciencia pública: **nunca copiar código, arte, textos ni marca de PhET** (casi todo es GPL

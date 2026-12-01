@@ -3908,6 +3908,11 @@ GUIDES['lab-pendulo'] = [
   ['drag', 'Hala la pesa hacia un lado y suéltala: el ensayo se anota solo en el cuaderno.', {}],
 ];
 
+GUIDES['lab-rampa'] = [
+  ['drag', 'Arrastra el carrito hacia arriba o abajo para escoger la altura; − y + la afinan.', {}],
+  ['tap', 'Toca «Soltar» para verlo rodar. En la última misión se toca «Marcar».', {}],
+];
+
 GUIDES['lab-flotar'] = [
   ['tap', 'Toca las fichas, cuando las haya, para escoger el bloque y el líquido.', {}],
   ['drag', 'Arrastra el bloque a la probeta y mira qué pasa. En la última misión, además marca la densidad.', {}],

@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras', 'flotar')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras', 'flotar', 'rampa')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -24,6 +24,19 @@ window.__lab = (() => {
     if ($('.lab-bloque').getAttribute('data-dentro') !== '1') tecla($('.lab-bloque'), 'Enter');
   };
   const LABS = {
+    rampa: {
+      mundo: 'icf-cn-energia', modelo: () => RAMPA,
+      async ensayo(e) {
+        const carro = () => $('.lab-carro'), medir = () => tecla($('.lab-medir'), 'Enter');
+        $(`.lab-cargas [data-m="${e.m}"]`)?.click();
+        $(`.lab-tramos [data-r="${e.r}"]`)?.click();
+        if (carro().getAttribute('data-fase') === 'llego') medir();   // vuelve a la salida
+        lleva('.lab-carro', e.h, 'ArrowUp', 'ArrowDown');
+        anotaYa('.lab-medir');   // suelta (o marca) y anota
+        await espera(30);
+      },
+      flojos: p => (p.meta === 'altura' ? [{ h: 1.4 }] : (p.alturas ? [0.2, 0.45, 1.25] : [1, 1.4, 2.2]).map(h => ({ ...p.ini, h }))),
+    },
     flotar: {
       mundo: 'icf-cn-materia', modelo: () => FLOTA,
       async ensayo(e) {
