@@ -312,6 +312,7 @@ function openTutor() {
       const msg = r && r.ok ? { rol: 'tutor', texto: r.respuesta } : { rol: 'tutor', mal: true, texto: TUTOR_ERR[r && r.error] || TUTOR_ERR.servidor };
       Tutor.hilo.splice(i, 1, msg);
       if (r && (r.ok || r.error === 'limite')) Tutor.quedan = r.quedan ?? 0;
+      else if (r && r.error === 'bloqueo' && r.quedan != null) Tutor.quedan = r.quedan;   // la función vieja no lo manda: se deja el que había
       pinta(); avisa(msg.texto);
     };
     sh.querySelectorAll('.tutor-chip').forEach(c => { c.onclick = () => pregunta(c.textContent); });

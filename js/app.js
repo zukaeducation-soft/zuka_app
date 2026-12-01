@@ -496,6 +496,16 @@ const mundoColor = (c, ui) => MUNDO_TINTAS[(Math.max(1, worldNo(c, ui)) - 1) % M
 const plato = x => `<i class="pl-lado" aria-hidden="true"></i><span class="pl-cara">${x}</span>`;
 
 // Vista de un mundo: su tarjeta y el camino de sus niveles (lecciones).
+// Los PDF de resumen no van a GitHub y pueden no estar publicados todavía (QA de lanzamiento 2026-12-01): si el servidor
+// responde que no está, el enlace se cambia por un aviso en vez de llevar a una página de error. Sin conexión no se juzga.
+async function resumenRevisa(a) {
+  let r;
+  try { r = await fetch(a.href, { method: 'HEAD', cache: 'no-store' }); } catch (e) { return; }
+  if (r.ok || !a.isConnected) return;
+  a.removeAttribute('href'); a.removeAttribute('download'); a.setAttribute('aria-disabled', 'true'); a.classList.add('locked');
+  const small = a.querySelector('small');
+  if (small) small.textContent = 'PDF con la teoría, gráficas y un taller de 10 ejercicios · en preparación';
+}
 function renderWorld(c, ui) {
   const u = c.units[ui], cur = currentLesson(c, u.block);   // la que toca en el componente de este mundo
   const { w, wDone, all, closed } = worldInfo(c, u);
@@ -549,6 +559,7 @@ function renderWorld(c, ui) {
   view.querySelectorAll('.node[data-id]').forEach(b => b.onclick = () => openLessonSheet(c, findLesson(b.dataset.id).l));
   $('[data-exam]', view)?.addEventListener('click', () => (planMotivo(u.exam.id) ? openBloqueo(u.exam.id) : openExamSheet(c, u)));
   $('[data-summary-lock]', view)?.addEventListener('click', () => openBloqueo(`resumen-${u.world}`));
+  const resumenA = $('a.world-summary', view); if (resumenA) resumenRevisa(resumenA);
   $('[data-boss]', view)?.addEventListener('click', () => openBossSheet(c, u));
   view.querySelectorAll('[data-lab]').forEach(b => { b.onclick = () => {
     const l = u.labs.find(x => x.id === b.dataset.lab);
@@ -748,10 +759,20 @@ function startLesson(c, l) {
     const advance = () => { btn.classList.remove('pulse'); forward(); };
     root.classList.add('clip-fresh');
     clipTimer = setTimeout(() => root.classList.remove('clip-fresh'), 2500);
-    player = makePlayer(body, l, c, { clip: clips[n], onEnd: () => {
+    const onEnd = () => {
       root.classList.add('clip-ended'); btn.classList.add('pulse');
       clearTimeout(clipTimer); clipTimer = setTimeout(advance, 600);
+    };
+    // Si el video no carga (Bunny caído, sin red), la lección sigue con sus escenas de respaldo (QA 2026-12-01).
+    const conVideo = clips[n];
+    const conVideoPlayer = makePlayer(body, l, c, { clip: conVideo, onEnd, onFail: () => {
+      // Solo si sigue en pantalla (el estudiante pudo pasar a otra parte) y hay escenas a las que cambiar.
+      if (player !== conVideoPlayer || !conVideo.scenes?.length || !(conVideo.bunny || conVideo.video)) return;
+      conVideoPlayer.destroy();
+      player = makePlayer(body, l, c, { clip: { scenes: conVideo.scenes, duration: conVideo.duration }, onEnd });
+      player.play();
     } });
+    player = conVideoPlayer;
     // El botón anuncia lo que sigue: otro video (en repaso, el siguiente video ya visto) o los ejercicios.
     const clipAt = i => (queue[i]?.k === 'clip' ? queue[i] : null);
     const after = review >= 0 ? queue.find((t, i) => i > reviewPos && i < pos && t.k === 'clip') ?? clipAt(pos) : clipAt(pos + 1);

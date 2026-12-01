@@ -82,3 +82,13 @@ test('el botón solo se enciende cuando existe el ajuste tutor_diario y es mayor
   assert.equal(on({}), false, 'sin la migración no sale'); assert.equal(on({ tutor_diario: '0' }), false, '0 lo apaga');
   assert.equal(on({ tutor_diario: '20' }), true); assert.equal(on(null), false);
 });
+
+// QA de lanzamiento (2026-12-01): una pregunta que Gemini bloquea igual se cobra en tokens de entrada. Si se devolviera,
+// alguien podría mandar preguntas bloqueables sin fin y gastar la cuenta de Google sin llegar nunca al tope diario.
+test('una pregunta bloqueada cuenta para el tope; solo se devuelve la que falla del lado del servidor', () => {
+  const f = require('fs').readFileSync(require('path').join(__dirname, '../supabase/functions/tutor/index.ts'), 'utf8');
+  const bloque = f.slice(f.indexOf('if (!respuesta)'), f.indexOf('if (c?.finishReason === "MAX_TOKENS")'));
+  const iBloqueo = bloque.indexOf('"bloqueo"'), iDevuelve = bloque.indexOf('devuelve()');
+  assert.ok(iBloqueo > 0, 'responde «bloqueo»');
+  assert.ok(iDevuelve < 0 || iDevuelve > iBloqueo, 'la respuesta bloqueada sale antes de devolver la pregunta');
+});

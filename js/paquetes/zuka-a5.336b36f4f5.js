@@ -499,11 +499,12 @@ const diasTexto = n => (n === 1 ? '1 día' : `${n} días`);
 function tipoCuenta(perfil, inst) {
   if (!perfil) return null;
   if (perfil.rol === 'admin') return { tipo: 'admin', destino: 'admin' };
-  const eq = (inst && inst.equipo) || [], g = eq.find(e => e.papel === 'gestor'), nom = x => (typeof x === 'string' ? x : (x && (x.institucion || x.nombre)) || '');
+  const lista = x => (Array.isArray(x) ? x : []);   // una copia vieja o dañada en el celular no debe tumbar la entrada
+  const eq = lista(inst && inst.equipo).filter(Boolean), g = eq.find(e => e.papel === 'gestor'), nom = x => (typeof x === 'string' ? x : (x && (x.institucion || x.nombre)) || '');
   if (g) return { tipo: 'gestor', destino: 'portal', inst: nom(g) };
   if (eq.length) return { tipo: 'docente', destino: 'portal', inst: nom(eq[0]) };
   if (perfil.rol === 'gestor') return { tipo: 'gestor', destino: 'portal' };
-  const n = (inst && inst.nombres) || [];
+  const n = lista(inst && inst.nombres);
   return n.length ? { tipo: 'colegio', destino: 'app', inst: nom(n[0]) } : { tipo: 'independiente', destino: 'app' };
 }
 function bienvenidaCuenta(t) {

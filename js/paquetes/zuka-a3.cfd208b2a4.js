@@ -1828,7 +1828,7 @@ class VideoClip {
     this.v.addEventListener('playing', () => loading(false));
     this.v.addEventListener('waiting', () => loading(this.wantPlay && !this.opts.feed));
     // Si el video no carga, quien creó el reproductor puede cambiarlo por las escenas de respaldo (opts.onFail).
-    this.v.addEventListener('error', () => { this.stall(); opts.onFail?.(); });
+    this.v.addEventListener('error', () => this.fallo());
     this.v.addEventListener('ended', () => {
       opts.onEnd?.();
       if (opts.loop) { this.v.currentTime = 0; this.play(); } else this.el.classList.add('paused');
@@ -1857,7 +1857,7 @@ class VideoClip {
     const ya = cuentaVideoBaseYa(clip.bunny);
     if (ya) return attach(ya);   // ya se pidió al abrir la hoja de la lección: arranca en el mismo toque
     this.pending = true;
-    cuentaVideoBase(clip.bunny).then(attach, () => { if (!this.dead) { this.pending = false; this.stall(); opts.onFail?.(); } });
+    cuentaVideoBase(clip.bunny).then(attach, () => { if (!this.dead) { this.pending = false; this.fallo(); } });
   }
 
   // hls.js se carga con la app (index.html), así el video arranca en el mismo toque que abre
@@ -1876,7 +1876,7 @@ class VideoClip {
       this.hls.on(Hls.Events.MANIFEST_PARSED, () => this.setupQuality());
       this.hls.on(Hls.Events.LEVEL_SWITCHED, () => this.showQuality());
       // Sin red o sin el video, hls.js no dispara 'error' en el <video>: se avisa aquí.
-      this.hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) this.stall(); });
+      this.hls.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) this.fallo(); });   // y quien lo creó pasa a las escenas (onFail)
     } else {
       // Safari en iPhone reproduce HLS por sí mismo; ahí la calidad es siempre automática.
       this.v.src = src;
@@ -1953,6 +1953,8 @@ class VideoClip {
 
   // El video no pudo cargar: sin rueda, con el botón de reproducir para reintentar.
   stall() { this.wantPlay = false; this.el.classList.remove('loading'); this.el.classList.add('paused'); }
+  // El video no se puede ver (Bunny caído, sin red, sin permiso): se detiene y se avisa una sola vez.
+  fallo() { this.stall(); if (this.dead || this.fallado) return; this.fallado = true; this.opts.onFail?.(); }
 
   pause() { this.wantPlay = false; this.v.autoplay = false; this.v.pause(); this.el.classList.add('paused'); this.el.classList.remove('loading'); }
   speak() {}

@@ -126,7 +126,7 @@ select ok(position('Va muy bien' in public.mi_institucion()::text) = 0, 'las obs
 reset role; update public.instituciones set cursos = '{preicfes,algebra}' where id = pg_temp.de('A')::uuid; set local role authenticated;
 select pg_temp.soy('dM'); select is((select string_agg(x ->> 'curso', ',') from jsonb_array_elements(public.mi_institucion() -> 'accesos') x), 'preicfes', 'responsable: solo el Preicfes');
 select is(public.mi_institucion() -> 'equipo' -> 0 -> 'componentes', '["matematicas"]', 'y su componente');
-select pg_temp.soy('gA'); select is(jsonb_array_length(public.mi_institucion() -> 'accesos'), 2, 'el gestor, todo el contrato'); select is(public.mi_institucion() -> 'equipo' -> 0 ->> 'papel', 'gestor', 'y su papel');
+select pg_temp.soy('gA'); select is((select string_agg(x ->> 'curso', ',' order by x ->> 'curso') from jsonb_array_elements(public.mi_institucion() -> 'accesos') x), 'algebra,aritmetica,preicfes', 'el gestor, todo el contrato (Álgebra trae Aritmética: migración 20261201000001)'); select is(public.mi_institucion() -> 'equipo' -> 0 ->> 'papel', 'gestor', 'y su papel');
 select pg_temp.soy('uAna'); select is(public.mi_institucion() -> 'equipo', '[]', 'un estudiante no es del equipo');
 select throws_ok('select * from privado.inst_cursos(auth.uid())', '42501', null, 'auxiliar cerrada');
 

@@ -10,7 +10,7 @@ function loadScripts(files) {
   const doc = { createElement: () => ({}), head: { appendChild() {} } };
   const ctx = vm.createContext({ document: doc, console, Math, setTimeout, clearTimeout });
   ctx.window = ctx;
-  for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+  for (const f of files) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: path.join(ROOT, f) });
   return ctx;
 }
 

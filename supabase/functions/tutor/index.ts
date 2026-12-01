@@ -1,6 +1,6 @@
 // Tutor de dudas (spec 2026-11-28-tutor-de-dudas): responde con Gemini la duda de un estudiante sobre el paso o el ejercicio
 // que tiene delante. Solo con sesión; cada pregunta se reserva antes de llamar a Gemini (tutor_reserva: tope diario sin
-// carreras) y se devuelve si Gemini falla o bloquea la respuesta.
+// carreras) y se devuelve si Gemini falla; si la bloquea, cuenta (QA 2026-12-01).
 //
 // Secretos de la función (Supabase → Edge Functions → Secrets):
 //   GEMINI_API_KEY  llave de la API de Gemini. Sin ella la función responde { ok: false, error: "apagado" }.
@@ -81,9 +81,9 @@ Deno.serve(async (req: Request) => {
     const g = await r.json(), c = g?.candidates?.[0];
     let respuesta = String((c?.content?.parts ?? []).filter((p: { thought?: boolean }) => !p.thought).map((p: { text?: string }) => p.text ?? "").join("")).trim();
     if (!respuesta) {
-      await devuelve();
-      if (g?.promptFeedback?.blockReason || /SAFETY|PROHIBITED|BLOCKLIST|SPII|RECITATION/.test(String(c?.finishReason ?? ""))) return json({ ok: false, error: "bloqueo" });
-      throw new Error(`vacia ${c?.finishReason ?? ""}`);
+      // Bloqueada: cuenta para el tope (Google cobra la entrada igual; devolverla daría preguntas sin fin).
+      if (g?.promptFeedback?.blockReason || /SAFETY|PROHIBITED|BLOCKLIST|SPII|RECITATION/.test(String(c?.finishReason ?? ""))) return json({ ok: false, error: "bloqueo", quedan: res.quedan });
+      throw new Error(`vacia ${c?.finishReason ?? ""}`);   // el catch la devuelve: falló del lado de Zuka o de Google
     }
     if (c?.finishReason === "MAX_TOKENS") respuesta = recorta(respuesta);
     await admin.from("tutor_preguntas").update({ largo: respuesta.length }).eq("id", res.id);

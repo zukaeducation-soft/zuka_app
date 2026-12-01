@@ -77,7 +77,8 @@ test('curiosidades.js está cargado en index.html y en el SHELL; el mp4 no se pr
 });
 
 test('si el video no carga, el feed cambia a las escenas de respaldo', () => {
-  assert.match(read('js/player.js'), /addEventListener\('error', \(\) => \{ this\.stall\(\); opts\.onFail\?\.\(\); \}\)/);
+  assert.match(read('js/player.js'), /addEventListener\('error', \(\) => this\.fallo\(\)\)/);
+  assert.match(read('js/player.js'), /fallo\(\) \{ this\.stall\(\);[^\n]*this\.opts\.onFail\?\.\(\)/, 'fallo() detiene y avisa una vez (QA 2026-12-01)');
   const app = read('js/app.js');
   assert.match(app, /onFail: \(\) => \{[\s\S]{0,260}mountClip\(host, c, l, \{ scenes: clip\.scenes \}\)/);
 });
