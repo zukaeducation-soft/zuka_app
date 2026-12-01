@@ -166,10 +166,10 @@
     };
     // Reloj: horas h, minutos m. Los ángulos se miden desde el 12, girando como las agujas.
     const reloj = (v, K) => {
-      const C = [170, 118], gm = 90 - 120, gh = 90 - (210 + 10 * v.mv);
+      const C = [170, 118], gm = 90 - 300, gh = 90 - (120 + 25 * v.mv);
       let h = tit(v, K) + K.c(...C, 84, 'fn') + K.f(v.u, abre(K, C, 60, 90, 56, '', 'fo'));
       for (let i = 1; i <= 12; i++) { const [x, y] = K.at(...C, 69, 90 - i * 30); h += K.t(x, y + 4, i, 's'); }
-      h += K.f(v.sec, abre(K, C, gh, gm, 22, '', 'fg') + K.t(C[0] + 4, C[1] + 45, '100°', 'tg'));
+      h += K.f(v.sec, abre(K, C, gm, gh, 22, '', 'fg') + K.t(140, 160, '155°', 'tg'));
       h += K.f(v.mi, rayo(K, C, gm, 56, 'la gr')) + K.f(v.ho, rayo(K, C, gh, 38, 'gr'));
       return h + K.c(...C, 4, 'fk') + pie(v, K, 222);
     };
@@ -210,7 +210,7 @@
             ['En los dibujos, un cuadrito en el vértice avisa que ahí hay 90°.', { a: 90, sq: 1, t: 'el cuadrito avisa: 90°' }],
           ], 'Agudo: menos de 90°. Recto: 90°. Obtuso: entre 90° y 180°. Llano: 180°. Vuelta: 360°.'),
           cas('Calcula cuánto mide cada abertura.', [['tres rectos juntos', '270°'], ['un tercio de un recto', '30°']], ['270°', '30°', '120°', '60°', '93°'],
-            'Un recto mide 90°. En una junta tres; en la otra, repártelo en tres partes iguales.', 'Tres rectos son $3 \\cdot 90 = 270$ grados (el punto · quiere decir «por»); un tercio es $90 \\div 3 = 30$.')],
+            'Un recto mide 90°. En una junta tres; en la otra, repártelo en tres partes iguales.', 'Tres rectos son $3 \\cdot 90 = 270$ grados (el punto · quiere decir «por»); un tercio es 90 repartido en 3 partes: 30.')],
       ],
       previo: {
         'Paralelas y transversal': [['Desde cero: rectas paralelas',
@@ -292,7 +292,7 @@
               ['El correspondiente está en la misma esquina del otro cruce: también 112°.', { co: 1, t: 'correspondiente: igual' }],
               ['Los vecinos sobre una recta completan 180°: miden 180 menos 112, o sea 68°.', { ve: 1, t: 'vecino: 180 − 112 = 68' }],
               ['Abajo se repite la historia: ya están los ocho ángulos.', { re: 1, t: 'los ocho' }],
-              ['Solo salen dos medidas: todos los obtusos son iguales y todos los agudos también.', { r: '112° y 68°' }],
+              ['Solo salen dos medidas: todos los obtusos son iguales y todos los agudos también.', { t: 'solo 112° y 68°' }],
             ], 'Un ángulo da los ocho: los obtusos miden igual, los agudos también, y uno de cada tipo suman 180°.'),
             cas('Las rectas son paralelas. Pon cada medida.', [['conjugado de 124°', '56°'], ['conjugado de 47°', '133°'], ['conjugado del alterno de 98°', '82°']], ['56°', '133°', '82°', '98°', '43°'],
               'Los alternos y los correspondientes copian la medida; los conjugados completan 180°.', '$180 - 124 = 56$ y $180 - 47 = 133$. El alterno de 98° mide 98°, y su conjugado, $82^\\circ$.')],
@@ -369,11 +369,11 @@
           ['Paso a paso: las agujas del reloj',
             xpMira('dibujo', 'Un reloj de agujas también tiene ángulos. La **larga** marca minutos y la **corta**, horas.', { dib: reloj, v: { u: 0, mi: 0, ho: 0, mv: 0, sec: 0, t: '', r: '' }, alto: 230 }, [
               ['Entre un número y el siguiente hay 360 entre 12: son 30°.', { u: 1, r: '360 ÷ 12 = 30' }],
-              ['Veamos las 7:20. A los 20 minutos la larga apunta al 4: 4 por 30, 120°.', { u: 0, mi: 1, t: '7:20, la larga', r: '4 · 30 = 120' }],
-              ['A las 7 en punto la corta estaba en el 7: 7 por 30, 210° desde el 12.', { ho: 1, t: 'la corta a las 7:00', r: '7 · 30 = 210' }],
+              ['Veamos las 4:50. A los 50 minutos la larga apunta al 10: 10 por 30, 300°.', { u: 0, mi: 1, t: '4:50, la larga', r: '10 · 30 = 300' }],
+              ['A las 4 en punto la corta estaba en el 4: 4 por 30, 120° desde el 12.', { ho: 1, t: 'la corta a las 4:00', r: '4 · 30 = 120' }],
               ['Pero no se queda quieta: avanza 30° en 60 minutos, medio grado por minuto.', { t: 'la corta también camina', r: '30 ÷ 60 = 0.5' }],
-              ['En 20 minutos avanza 20 por 0.5, que son 10°. Queda en 220°.', { mv: 1, t: 'la corta a las 7:20', r: '210 + 10 = 220' }],
-              ['El ángulo entre las dos es la resta: 220 menos 120, o sea 100°.', { sec: 1, t: 'entre las agujas', r: '220 − 120 = 100' }],
+              ['En 50 minutos avanza 50 por 0.5, que son 25°. Queda en 145°.', { mv: 1, t: 'la corta a las 4:50', r: '120 + 25 = 145' }],
+              ['El ángulo entre las dos es la resta: 300 menos 145, o sea 155°.', { sec: 1, t: 'entre las agujas', r: '300 − 145 = 155' }],
             ], 'Larga: 6° por minuto. Corta: 30° por hora más 0.5° por minuto. Resta las dos posiciones.'),
             cas('Son las **10:40**. Mide desde el 12, girando como las agujas.', [['la aguja larga', '240°'], ['la aguja corta', '320°'], ['ángulo entre las dos', '80°']], ['240°', '320°', '80°', '300°', '60°', '200°'],
               'La corta ya pasó del 10: suma lo que caminó durante los 40 minutos.', 'Larga: $40 \\cdot 6 = 240$. Corta: $300 + 40 \\cdot 0.5 = 320$. Resta: $80^\\circ$.')],
@@ -413,10 +413,10 @@
       + K.f(v.cat, K.l(...A, ...C, 'lg gr') + K.l(...C, ...B, 'lg gr') + K.t(66, 108, 'cateto', 's tg') + K.t(252, 100, 'cateto', 's tg'))
       + K.f(v.hip, K.l(...A, ...B, 'lf gr') + K.t(176, 188, 'hipotenusa', 's tf'));
     const cuadro = (v, K) => {
-      const n = N(v.n), u = 24, x = 170 - n * u / 2;
+      const n = N(v.n), u = 23, x = 170 - n * u / 2;
       let h = tit(v, K);
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) h += K.f(j < v.llena ? 1 : 0.18, K.r(x + i * u + 2, 40 + j * u + 2, u - 4, u - 4, 'fa', 4));
-      return h + K.r(x, 40, n * u, n * u, 'fn', 4) + K.t(170, 40 + n * u + 18, n, 's tm') + K.t(x - 12, 40 + n * u / 2 + 5, n, 's tm') + pie(v, K, 218);
+      return h + K.r(x, 40, n * u, n * u, 'fn', 4) + K.t(170, 40 + n * u + 18, n, 's tm') + K.t(x - 12, 40 + n * u / 2 + 5, n, 's tm') + pie(v, K, 224);
     };
     // Lista de cuadrados del 1 al 11.
     const lista = (v, K) => {
@@ -479,11 +479,10 @@
     };
     // Isósceles 65, 65, 32: altura 63.
     const isos = (v, K) => {
-      const P = [122, 196], Q = [218, 196], R = [170, 7], M = [170, 196], T = y => y + 26;
-      const p = [P[0], T(P[1])], q = [Q[0], T(Q[1])], r = [R[0], T(R[1])], m = [M[0], T(M[1])];
-      return tit(v, K) + K.p([p, q, r], 'fa') + K.f(v.lado, K.t(128, 126, '65', 'b', 'end') + K.t(212, 126, '65', 'b', 'start'))
-        + K.f(v.base, K.t(170, 246, v.med > 0.5 ? '16  y  16' : '32', 'b')) + K.f(v.al, K.l(...r, ...m, 'lf gr') + esquina(K, m, r, p, 9))
-        + K.f(v.num, K.t(250, 176, 'altura', 's tf', 'start') + K.t(250, 196, v.sab > 0.5 ? '63' : '?', 'b tf', 'start')) + pie(v, K, 268);
+      const p = [130, 190], q = [210, 190], r = [170, 32.5], m = [170, 190];
+      return tit(v, K) + K.p([p, q, r], 'fa') + K.f(v.lado, K.t(142, 112, '65', 'b', 'end') + K.t(198, 112, '65', 'b', 'start'))
+        + K.f(v.base, K.t(170, 208, v.med > 0.5 ? '16  y  16' : '32', 'b')) + K.f(v.al, K.l(...r, ...m, 'lf gr') + esquina(K, m, r, p, 9))
+        + K.f(v.num, K.t(250, 120, 'altura', 's tf', 'start') + K.t(250, 140, v.sab > 0.5 ? '63' : '?', 'b tf', 'start')) + pie(v, K, 230);
     };
     const err2 = errores([['restar los lados', 'restar los cuadrados'], ['sumar siempre', 'cateto: se resta'], ['usar la base entera', 'usar media base'], ['parar a medias', 'releer la pregunta']]);
     // Triángulo con letras en los lados (la esquina recta queda abajo a la derecha).
@@ -624,7 +623,7 @@
             cas('Decide si sumas o restas.', [['catetos 13 y 84: hipotenusa', '85'], ['hip. 97 y cateto 65: el otro', '72']], ['85', '72', '97', '32', '162'],
               'La hipotenusa siempre es la más larga; mira cuál de los lados te piden.', '$13^2 + 84^2 = 7225 = 85^2$ y $97^2 - 65^2 = 5184 = 72^2$.')],
           ['Paso a paso: la altura escondida',
-            xpMira('dibujo', 'A veces el triángulo rectángulo está **dentro** de otro. Un isósceles esconde dos.', { dib: isos, v: { lado: 0, base: 0, med: 0, al: 0, num: 0, sab: 0, t: '', r: '' }, alto: 274 }, [
+            xpMira('dibujo', 'A veces el triángulo rectángulo está **dentro** de otro. Un isósceles esconde dos.', { dib: isos, v: { lado: 0, base: 0, med: 0, al: 0, num: 0, sab: 0, t: '', r: '' }, alto: 236 }, [
               ['Isósceles quiere decir con dos lados iguales. Aquí miden 65, y la base, 32.', { lado: 1, base: 1, t: 'lados 65, 65 y base 32' }],
               ['El área de un triángulo es base por altura, partido en dos. Falta la altura.', { num: 1, al: 1, t: 'falta la altura' }],
               ['La altura cae en la mitad de la base: quedan 16 a cada lado.', { med: 1, r: '32 ÷ 2 = 16' }],
@@ -662,6 +661,8 @@
     });
     // En «El lado que falta» el dibujo casi no cambiaba: al dar las áreas, se rotulan los cuadrados de los lados conocidos.
     mueve('pu-ge-2', 'El lado que falta', 1, { lc: '29² = 841', lb: '21² = 441' });
+    // Al restar los lados, los rótulos vuelven a ser los lados.
+    mueve('pu-ge-2', 'El lado que falta', 4, { lc: '29', lb: '21' });
   }
 
   // ================================================================================================ pu-ge-3 · semejanza
@@ -705,11 +706,11 @@
     // Un camino de 9 cm en un mapa 1 : 30 000.
     const mapa = (v, K) => {
       const p = N(v.p);
-      let h = tit(v, K) + K.r(40, 34, 260, 74, 'fn', 8) + K.l(80, 80, 260, 80, 'lg gr') + K.c(80, 80, 5, 'fk') + K.c(260, 80, 5, 'fk') + K.t(170, 68, '9 cm en el mapa', 's tg') + K.t(170, 100, '1 : 30 000', 's tm');
-      if (p >= 1) h += K.r(100, 120, 140, 26, 'fa', 7) + K.t(170, 138, '270 000 cm', 's');
-      if (p >= 2) h += K.ar(170, 148, 170, 160, 'lm') + K.r(100, 162, 140, 26, 'fg', 7) + K.t(170, 180, '2 700 m', 's') + K.t(252, 158, '÷ 100', 's ta', 'start');
-      if (p >= 3) h += K.ar(170, 190, 170, 202, 'lm') + K.r(100, 204, 140, 26, 'fo', 7) + K.t(170, 222, '2.7 km', 's') + K.t(252, 200, '÷ 1 000', 's ta', 'start');
-      return h + pie(v, K, 250);
+      let h = tit(v, K) + K.r(40, 30, 260, 62, 'fn', 8) + K.l(80, 70, 260, 70, 'lg gr') + K.c(80, 70, 5, 'fk') + K.c(260, 70, 5, 'fk') + K.t(170, 58, '9 cm en el mapa', 's tg') + K.t(170, 86, '1 : 30 000', 's tm');
+      if (p >= 1) h += K.r(100, 98, 140, 26, 'fa', 7) + K.t(170, 116, '270 000 cm', 's');
+      if (p >= 2) h += K.ar(170, 126, 170, 136, 'lm') + K.r(100, 138, 140, 26, 'fg', 7) + K.t(170, 156, '2 700 m', 's') + K.t(252, 134, '÷ 100', 's ta', 'start');
+      if (p >= 3) h += K.ar(170, 166, 170, 176, 'lm') + K.r(100, 178, 140, 26, 'fo', 7) + K.t(170, 196, '2.7 km', 's') + K.t(252, 174, '÷ 1 000', 's ta', 'start');
+      return h + pie(v, K, 226);
     };
     // Un tapete cuadrado que crece 7 veces el lado.
     const tapete = (v, K) => {
@@ -805,7 +806,7 @@
             cas('Tres paralelas. Izquierda: trozos **8** y **14**. Derecha: el primero mide **12**.', [['factor de izquierda a derecha', '1.5'], ['trozo que falta', '21']], ['1.5', '21', '18', '4', '2'],
               'Compara los primeros trozos y usa el mismo número con los segundos.', '$12 \\div 8 = 1.5$ y $14 \\cdot 1.5 = 21$.')],
           ['Paso a paso: escalas y unidades',
-            xpMira('dibujo', 'Un mapa es una copia semejante muy pequeña. Su factor se llama **escala**.', { dib: mapa, v: { p: 0, t: '', r: '' }, alto: 258 }, [
+            xpMira('dibujo', 'Un mapa es una copia semejante muy pequeña. Su factor se llama **escala**.', { dib: mapa, v: { p: 0, t: '', r: '' }, alto: 232 }, [
               ['1 : 30 000 se lee «uno a treinta mil»: 1 cm del mapa son 30 000 cm de verdad.', { t: 'la escala' }],
               ['Un camino de 9 cm en el mapa mide 9 por 30 000: son 270 000 cm.', { p: 1, r: '9 · 30 000' }],
               ['Cambiamos de unidad. Como 100 cm hacen 1 m, son 2 700 m.', { p: 2, r: '100 cm = 1 m' }],
@@ -831,7 +832,7 @@
           ['Paso a paso: tres crecimientos',
             xpMira('dibujo', 'Un mismo cubo, tres preguntas distintas: **borde**, **cara** y **relleno**.', { dib: cubo, v: { p: 0, t: '', r: '' }, alto: 220 }, [
               ['Copiamos un cubo con la arista, que es cada borde, 7 veces más larga.', { t: 'arista por 7' }],
-              ['Una cinta que va por un borde es un largo: se multiplica por 7.', { p: 1, t: 'cinta: un largo', r: '× 7' }],
+              ['Una cinta que va por un borde es un largo: se multiplica por 7. El signo × también dice «por».', { p: 1, t: 'cinta: un largo', r: '× 7' }],
               ['La pintura cubre una cara, que es área: por 7 y otra vez por 7.', { p: 2, t: 'pintura: un área', r: '7 · 7 = 49' }],
               ['La arena llena el cubo, que es volumen: por 7 tres veces.', { p: 3, t: 'arena: un volumen', r: '7 · 7 · 7 = 343' }],
               ['Eso se escribe 7³ y se lee siete al cubo.', { r: '7³ = 343' }],
@@ -846,7 +847,7 @@
               ['Cada lado quedó partido en 3: la copia usa un tercio de cada lado.', { r: 'lados entre 3' }],
               ['Un tercio por un tercio es un noveno. Así sale el factor.', { r: '1/3 · 1/3 = 1/9' }],
               ['21 entre 3 son 7 y 15 entre 3 son 5: la copia mide 7 por 5.', { med: 1, r: '7 · 5 = 35' }],
-              ['Si dividieras los lados entre 9, el área quedaría 81 veces más pequeña.', { r: '315 ÷ 9 = 35' }],
+              ['Si dividieras los lados entre 9, el área quedaría 81 veces más pequeña.', { r: '1/9 · 1/9 = 1/81' }],
             ], 'Para la novena parte del área, cada lado va entre 3: el número que usado dos veces da 9.'),
             cas('Una lámina de **48 por 32** se copia con la misma forma y **1/16** del área.', [['ancho de la copia', '12'], ['alto de la copia', '8']], ['12', '8', '3', '2', '16'],
               'Busca el número que usado dos veces dé 16 y reparte cada lado entre él.', 'Cada lado va entre 4: $48 \\div 4 = 12$ y $32 \\div 4 = 8$.')],
@@ -859,8 +860,8 @@
               ['Una estaca de 1 m da 4 m de sombra, y un muro da 24 m.', { p: 3, s: 0, t: 'dos sombras', r: '24 ÷ 4 = 6' }],
               ['La sombra del muro es 6 veces la otra: el muro mide 6 m.', { s: 1, r: '1 · 6 = 6' }],
             ], 'Plano, copia o sombra: divide dos medidas que se corresponden y multiplica la que falta.'),
-            cas('Tres seguidas.', [['1 : 600, 5 cm: metros', '30'], ['6 pasa a 21; 10 pasa a', '35'], ['estaca 2, sombra 5; sombra 45', '18']], ['30', '35', '18', '25', '3 000', '17'],
-              'En la primera cambia de centímetros a metros; en las otras halla antes el factor.', '$5 \\cdot 6 = 30$; $10 \\cdot 3.5 = 35$; $2 \\cdot 9 = 18$.')],
+            cas('Tres seguidas.', [['1 : 600, 8 cm: metros', '48'], ['6 pasa a 21; 10 pasa a', '35'], ['estaca 3, sombra 4; sombra 36', '27']], ['48', '35', '27', '25', '4 800', '17'],
+              'En la primera cambia de centímetros a metros; en las otras halla antes el factor.', '$8 \\cdot 6 = 48$; $10 \\cdot 3.5 = 35$; $3 \\cdot 9 = 27$.')],
           ['Errores que quitan puntos',
             xpMira('dibujo', 'Antes de los retos finales, los **cuatro tropiezos** de la semejanza.', { dib: err3, v: { f1: 0, f2: 0, f3: 0, f4: 0, t: '' }, alto: 214 }, [
               ['Error 1: sumar lo mismo a todos los lados. La forma se conserva multiplicando.', { f1: 1 }],
@@ -911,7 +912,7 @@
     const igualar = (v, K) => {
       const u = 11, x = 80;
       return tit(v, K) + K.r(x, 30, 12 * u, 5 * u, 'fa', 0) + K.t(x - 8, 62, '5', 's', 'end') + K.t(x + 6 * u, 100, '12', 's') + K.t(x + 6 * u, 63, v.a || '', 'b')
-        + K.f(v.tri, K.p([[x, 198], [x + 15 * u, 198], [x + 4 * u, 198 - 8 * u]], 'fg') + K.t(x + 7.5 * u, 215, '15', 's tg') + K.l(x + 4 * u, 198 - 8 * u, x + 4 * u, 198, 'lf d') + K.t(x + 4 * u + 6, 174, v.h || '?', 'b tf', 'start')) + pie(v, K, 232);
+        + K.f(v.tri, K.p([[x, 192], [x + 15 * u, 192], [x + 4 * u, 192 - 8 * u]], 'fg') + K.t(x + 7.5 * u, 209, '15', 's tg') + K.l(x + 4 * u, 192 - 8 * u, x + 4 * u, 192, 'lf d') + K.t(x + 4 * u + 6, 168, v.h || '?', 'b tf', 'start')) + pie(v, K, 234);
     };
     // Triángulo 5-12-13.
     const pit = (v, K) => {
@@ -1032,7 +1033,7 @@
             xpMira('dibujo', 'El siguiente reto necesita una regla de los triángulos con **esquina recta**.', { dib: pit, v: { h: 0, f: 0, t: '', r: '' }, alto: 210 }, [
               ['Un triángulo rectángulo tiene una esquina de 90°, como la de una hoja.', { t: 'esquina recta' }],
               ['El lado frente a ella es la hipotenusa. Los otros dos son los catetos.', { h: 1, t: 'catetos e hipotenusa' }],
-              ['Pitágoras: cateto al cuadrado más cateto al cuadrado da hipotenusa al cuadrado.', { r: '5² + 12² = 13²' }],
+              ['Pitágoras: cateto al cuadrado más cateto al cuadrado da hipotenusa al cuadrado.', { r: '5 · 5 + 12 · 12 = 13 · 13' }],
               ['5² es 5 por 5, 25. Y 25 más 144 dan 169, que es 13 por 13.', { r: '25 + 144 = 169' }],
               ['Si falta un cateto, se resta: 169 menos 25 son 144.', { f: 1, t: 'falta un cateto', r: '169 − 25 = 144' }],
               ['El número que por sí mismo da 144 es 12: es la raíz cuadrada, √144.', { r: '√144 = 12' }],
@@ -1065,7 +1066,7 @@
           xpMira('dibujo', 'Un trapecio ocupa lo mismo que un **rectángulo** de base intermedia.', { dib: gemelo, v: { rec: 0, base: 0, t: '', r: '' }, alto: 186 }, [
             ['Un trapecio de bases 13 y 7, con altura 4.', { t: 'bases 13 y 7' }],
             ['El promedio de dos números es su suma partida en dos.', { t: 'promedio de las bases' }],
-            ['13 más 7 son 20, y la mitad es 10.', { r: '(13 + 7) ÷ 2 = 10' }],
+            ['13 más 7 son 20, y la mitad es 10.', { r: '13 + 7 = 20 y 20 ÷ 2 = 10' }],
             ['Un rectángulo de base 10 y la misma altura ocupa lo mismo.', { rec: 1, base: 1, r: '10 · 4 = 40' }],
             ['Lo que le sobra al trapecio por abajo es lo que le falta por arriba.', { t: 'sobra abajo, falta arriba' }],
             ['El paréntesis dice qué se hace primero: aquí, la suma.', { r: '(13 + 7) · 4 ÷ 2 = 40' }],
@@ -1090,7 +1091,7 @@
               ['Con radio 1, cada vuelta avanza 2π.', { n: 2, r: '2 vueltas: 4π' }],
               ['Para avanzar 10π, ¿cuántas veces cabe 2π en 10π?', { n: 5, t: 'meta: 10π', r: '10π ÷ 2π = 5' }],
               ['Si te dan el diámetro, no lo dupliques: con diámetro 6, cada vuelta es 6π.', { t: 'diámetro 6: 6π por vuelta' }],
-            ], 'Vueltas = distancia entre el borde de la rueda; con radio, el borde es el doble por π.'),
+            ], 'Vueltas = distancia ÷ borde de la rueda; con el radio, el borde es 2 · π · r.'),
             cas('Una rueda de **radio 6** debe avanzar **84π**.', [['avance de una vuelta', '12π'], ['número de vueltas', '7']], ['12π', '7', '14', '6π', '24π'],
               'Primero cuánto mide el borde; después cuántas veces cabe en la distancia.', '$2 \\cdot 6 = 12$, así que una vuelta es $12\\pi$ y $84\\pi \\div 12\\pi = 7$.')],
         ],
@@ -1159,7 +1160,7 @@
   {
     const sombreado = (v, K) => {
       const x = 65, y = 36, u = 30;
-      let h = tit(v, K) + K.r(x, y, 7 * u, 4 * u, v.so > 0.5 ? 'fa' : 'fn', 0) + K.f(v.hu, K.r(x + 2 * u, y + u, 3 * u, 2 * u, 'fz', 0)) + malla(K, x, y, 7, 4, u);
+      let h = tit(v, K) + K.r(x, y, 7 * u, 4 * u, v.so > 0.5 ? 'fa' : 'fn', 0) + K.f(v.hu, K.r(x + 2 * u, y + u, 2 * u, 2 * u, 'fz', 0)) + malla(K, x, y, 7, 4, u);
       return h + K.t(170, 174, '7', 's') + K.t(53, 101, '4', 's') + pie(v, K, 204);
     };
     // El mismo triángulo con su copia girada (paralelogramo de base 10 y altura 3, a 15 px).
@@ -1172,9 +1173,9 @@
     };
     // Lámina de 11 × 6 a la que se le quita un cuadrado.
     const lamina = (v, K) => {
-      const x = 38, y = 34, u = 24;
-      return tit(v, K) + K.r(x, y, 11 * u, 6 * u, 'fa', 0) + K.f(v.hu, K.r(x + 3 * u, y + u, 4 * u, 4 * u, 'fz', 0)) + malla(K, x, y, 11, 6, u)
-        + K.t(x + 5.5 * u, y + 6 * u + 17, '11', 's') + K.t(x - 8, y + 3 * u + 5, '6', 's', 'end') + K.f(v.lado, K.t(x + 5 * u, y + 3 * u + 5, '4 × 4', 'b')) + pie(v, K, 222);
+      const x = 40, y = 26, u = 19;
+      return tit(v, K) + K.r(x, y, 13 * u, 8 * u, 'fa', 0) + K.f(v.hu, K.r(x + 3 * u, y + u, 6 * u, 6 * u, 'fz', 0)) + malla(K, x, y, 13, 8, u)
+        + K.t(x + 6.5 * u, y + 8 * u + 17, '13', 's') + K.t(x - 8, y + 4 * u + 5, '8', 's', 'end') + K.f(v.lado, K.t(x + 6 * u, y + 4 * u + 5, '6 · 6', 'b')) + pie(v, K, 222);
     };
     const anillo = (v, K) => {
       const C = [170, 114];
@@ -1214,7 +1215,7 @@
     };
     // Tres figuras con piezas quitadas, a 18 px.
     const quitar = (v, K) => {
-      const p = N(v.p), u = 17;
+      const p = N(v.p), u = 16;
       let h = tit(v, K);
       if (p === 1) h += K.r(94, 36, 9 * u, 9 * u, 'fa', 0) + K.r(94 + 2 * u, 36 + 3 * u, 5 * u, 2 * u, 'fz', 0) + K.t(94 + 4.5 * u, 36 + 9 * u + 17, '9', 's') + K.t(86, 117, '9', 's', 'end') + K.t(94 + 4.5 * u, 36 + 4 * u + 5, '5 × 2', 's');
       if (p === 2) { const X = x => 68 + x * 20, Y = y => 180 - y * 20; h += K.p([[X(0), Y(0)], [X(10), Y(0)], [X(5), Y(6)]], 'fa') + K.r(X(4), Y(2.5), 40, 40, 'fz', 0) + K.t(X(5), Y(0) + 17, '10', 's') + K.l(X(5), Y(6), X(5), Y(2.5), 'lf d') + K.t(X(5) + 8, Y(4), '6', 's tf', 'start') + K.t(X(5), Y(1.5) + 5, '2×2', 's'); }
@@ -1246,8 +1247,8 @@
             ['El área de una figura es cuántos cuadritos caben dentro de ella.', { t: 'área: cuadritos' }],
             ['En un rectángulo se cuenta rápido: base por altura. 7 por 4 son 28.', { so: 1, r: '7 · 4 = 28' }],
             ['El punto · quiere decir «por». Sombreado quiere decir pintado.', { t: 'sombreado: pintado' }],
-            ['Si se recorta un hueco, esos cuadritos ya no cuentan.', { hu: 1, t: 'el hueco no cuenta', r: 'hueco: 3 · 2 = 6' }],
-            ['Pintado y hueco juntos forman la figura entera.', { r: '28 − 6 = 22 pintados' }],
+            ['Si se recorta un hueco, esos cuadritos ya no cuentan.', { hu: 1, t: 'el hueco no cuenta', r: 'hueco: 2 · 2 = 4' }],
+            ['Pintado y hueco juntos forman la figura entera.', { r: '28 − 4 = 24 pintados' }],
           ], 'Sombreado: lo pintado. Es la figura entera menos lo que está en blanco.'),
           cas('Una lámina de **12 por 5** tiene un hueco de **14** cuadros.', [['lámina entera', '60'], ['parte pintada', '46']], ['60', '46', '74', '34', '17'],
             'Primero la figura entera; después quita lo que no está pintado.', '$12 \\cdot 5 = 60$ y $60 - 14 = 46$.')],
@@ -1271,7 +1272,7 @@
             ['Es la distancia horizontal desde la punta hasta la línea de la base.', { t: 'de la punta a la base' }],
             ['Para un área de 14, base por altura debe dar 28: la altura es 7.', { num: 1, r: '4 · 7 ÷ 2 = 14' }],
             ['Si la punta sube o baja, esa distancia no cambia, ni el área.', { y: 1, t: 'subir no cambia', r: 'sigue en 14' }],
-            ['Solo alejarla o acercarla a la base cambia el área.', { y: 5, t: 'bajar tampoco' }],
+            ['Y si baja, tampoco cambia: solo alejarla de la base cambia el área.', { y: 5, t: 'bajar tampoco' }],
           ], 'La altura es la distancia en esquina recta de la punta a la línea de la base, esté como esté.'),
           cas('Dos triángulos con la **base parada**. La distancia se mide desde la punta hasta la línea de la base.', [['área: base 12, distancia 6', '36'], ['distancia: base 10, área 45', '9']], ['36', '9', '72', '4.5', '18'],
             'En uno aplica la fórmula; en el otro devuélvete: duplica el área y divide.', '$12 \\cdot 6 \\div 2 = 36$ y $2 \\cdot 45 \\div 10 = 9$.')]],
@@ -1280,12 +1281,12 @@
         'La grande menos lo que falta': [
           ['Paso a paso: el hueco cuadrado',
             xpMira('dibujo', 'Ahora al revés: sabemos lo que **queda** y buscamos el tamaño del hueco.', { dib: lamina, v: { hu: 0, lado: 0, t: '', r: '' }, alto: 228 }, [
-              ['A una lámina de 11 por 6 se le quita un cuadrado y quedan 50 cuadros.', { t: 'quedan 50' }],
-              ['La lámina entera son 11 por 6: 66.', { r: '11 · 6 = 66' }],
-              ['Lo que se fue es la diferencia: 66 menos 50, o sea 16.', { r: '66 − 50 = 16' }],
-              ['Un cuadrado de área 16 tiene lado 4, porque 4 por 4 son 16.', { hu: 1, lado: 1, r: '√16 = 4' }],
-              ['Ese signo √ es la raíz cuadrada: busca el lado a partir del área.', { t: '√ : del área al lado' }],
-              ['Comprueba: 66 menos 16 son 50.', { r: '66 − 16 = 50' }],
+              ['A una lámina de 13 por 8 se le quita un cuadrado y quedan 68 cuadros.', { t: 'quedan 68' }],
+              ['La lámina entera son 13 por 8: 104.', { r: '13 · 8 = 104' }],
+              ['Lo que se fue es la diferencia: 104 menos 68, o sea 36.', { r: '104 − 68 = 36' }],
+              ['Un cuadrado de área 36 tiene lado 6, porque 6 por 6 son 36.', { hu: 1, lado: 1, r: '6 · 6 = 36' }],
+              ['Ese signo √ es la raíz cuadrada: busca el lado a partir del área.', { t: '√ : del área al lado', r: '√36 = 6' }],
+              ['Comprueba: 104 menos 36 son 68.', { r: '104 − 36 = 68' }],
             ], 'Hueco = entera menos lo que queda; si es cuadrado, su lado es la raíz de esa área.'),
             cas('A una lámina de **10 por 9** se le abre un hueco rectangular de **7** de ancho y quedan **55** cuadros.', [['cuadros que se quitaron', '35'], ['alto del hueco', '5']], ['35', '5', '55', '145', '7'],
               'Mira cuántos cuadros faltan en la lámina; ese es el rectángulo del hueco.', '$90 - 55 = 35$ y $35 \\div 7 = 5$.')],
@@ -1362,7 +1363,7 @@
               ['Cada esquina vale 3 por 6 entre dos: 9. Son dos esquinas.', { r: '2 · 9 = 18' }],
               ['Quedan 66 menos 18, o sea 48.', { r: '66 − 18 = 48' }],
             ], 'Calcula la figura completa y resta cada pieza que falta, sin olvidar ninguna.'),
-            cas('Tres figuras con piezas quitadas.', [['lado 7, hueco 2 por 6', '37'], ['triáng. 14 y 5, hueco 4 por 3', '23'], ['10 por 7, esquinas 4 por 3', '58']], ['37', '23', '58', '49', '64', '47'],
+            cas('Tres figuras con piezas quitadas.', [['lado 7, hueco 2 por 6', '37'], ['triáng. 14 y 5, hueco 4 por 3', '23'], ['10 por 7 sin 2 triáng. de 4 y 3', '58']], ['37', '23', '58', '49', '64', '47'],
               'La primera es un cuadrado y la tercera pierde dos esquinas triangulares: resta todo lo que falta.', '$49 - 12 = 37$; $35 - 12 = 23$; $70 - 6 - 6 = 58$.')],
           ['Paso a paso: puntos con coordenadas',
             xpMira('dibujo', 'En una cuadrícula, cada punto tiene una **dirección**: dos números entre paréntesis.', { dib: coord, v: { p1: 0, p2: 0, p3: 0, tri: 0, al: 0, ba: 0, t: '', r: '' }, alto: 240 }, [
@@ -1439,11 +1440,11 @@
     // Tarro de radio 5 y altura 7 (12 px por unidad).
     const tarro = (v, K) => tit(v, K) + cil(K, 170, 160, 60, 84, 'fa') + K.l(170, 76, 230, 76, 'lf gr') + K.t(200, 72, '5', 's tf') + K.f(v.h, K.l(244, 76, 244, 160, 'lm') + K.t(254, 124, v.num > 0.5 ? '7' : '?', 'b tg', 'start'))
       + K.f(v.base, K.t(100, 124, '25π', 'b', 'end')) + pie(v, K, 206);
-    // Tanque de fondo 4 × 5 con agua hasta la altura n (en metros).
+    // Tanque de fondo 4 × 3 con agua hasta la altura n (en metros).
     const tanque = (v, K) => {
       const o = [186, 176], u = 24, I = (x, y, z) => XPK.iso(o, u, x, y, z), L = (P, Q) => K.l(...P, ...Q, 'lm');
-      return tit(v, K) + K.f(v.ag, XPK.caja(o, u, 4, 5, v.n, 'fa', false)) + L(I(0, 0, 0), I(4, 0, 0)) + L(I(0, 0, 0), I(0, 5, 0)) + L(I(0, 0, 0), I(0, 0, 2.5)) + L(I(4, 0, 0), I(4, 0, 2.5)) + L(I(0, 5, 0), I(0, 5, 2.5))
-        + L(I(0, 0, 2.5), I(4, 0, 2.5)) + L(I(0, 0, 2.5), I(0, 5, 2.5)) + K.t(250, 178, '4 m', 's') + K.t(112, 174, '5 m', 's') + K.f(v.num, K.t(336, 112, '1.5 m', 'b ta', 'end')) + pie(v, K, 214);
+      return tit(v, K) + K.f(v.ag, XPK.caja(o, u, 4, 3, v.n, 'fa', false)) + L(I(0, 0, 0), I(4, 0, 0)) + L(I(0, 0, 0), I(0, 3, 0)) + L(I(0, 0, 0), I(0, 0, 2.5)) + L(I(4, 0, 0), I(4, 0, 2.5)) + L(I(0, 3, 0), I(0, 3, 2.5))
+        + L(I(0, 0, 2.5), I(4, 0, 2.5)) + L(I(0, 0, 2.5), I(0, 3, 2.5)) + K.t(250, 178, '4 m', 's') + K.t(140, 180, '3 m', 's') + K.f(v.num, K.t(336, 112, '1.5 m', 'b ta', 'end')) + pie(v, K, 214);
     };
     // Cilindro de 9 de alto (14 px) que recibe conos de la misma base.
     const vaciar = (v, K) => {
@@ -1557,9 +1558,9 @@
             xpMira('dibujo', 'El agua se compra en **litros**, pero los tanques se miden en metros. Hay que traducir.', { dib: tanque, v: { n: 0.05, ag: 0, num: 0, t: '', r: '' }, alto: 220 }, [
               ['Un metro cúbico, m³, es un cubo de 1 metro por lado.', { t: '1 m³' }],
               ['Ahí caben 1 000 litros de agua: como mil botellas de un litro.', { t: '1 m³ = 1 000 litros' }],
-              ['A un tanque de fondo 4 por 5 m se le echan 30 000 litros: son 30 m³.', { r: '30 000 ÷ 1 000 = 30' }],
-              ['El fondo mide 20 metros cuadrados, m².', { r: '4 · 5 = 20' }],
-              ['El nivel es el volumen entre el área del fondo: 30 entre 20, 1.5 m.', { n: 1.5, ag: 1, num: 1, r: '30 ÷ 20 = 1.5' }],
+              ['A un tanque de fondo 4 por 3 m se le echan 18 000 litros: son 18 m³.', { r: '18 000 ÷ 1 000 = 18' }],
+              ['El fondo mide 12 metros cuadrados, m².', { r: '4 · 3 = 12' }],
+              ['El nivel es el volumen entre el área del fondo: 18 entre 12, 1.5 m.', { n: 1.5, ag: 1, num: 1, r: '18 ÷ 12 = 1.5' }],
               ['En pequeño: 1 litro son 1 000 cm³, un cubo de 10 cm por lado.', { t: '1 litro = 1 000 cm³' }],
             ], 'Pasa los litros a metros cúbicos dividiendo entre 1 000 y luego divide entre el área del fondo.'),
             cas('Un tanque de fondo **5 por 3 m** recibe **12 000 litros**.', [['área del fondo (m²)', '15'], ['altura del agua (m)', '0.8']], ['15', '0.8', '8', '1.25', '80'],

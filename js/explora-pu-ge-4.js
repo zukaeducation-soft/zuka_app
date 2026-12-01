@@ -77,7 +77,7 @@
         ['Ese paralelogramo vale 14 por 6, o sea 84. El trapecio es la mitad: 42.', {}, '$\\tfrac{(9 + 5) \\cdot 6}{2} = 42$'],
         ['Es lo mismo que usar el promedio de las bases, 7, por la altura.', {}, '$7 \\cdot 6 = 42$'],
       ], 'Área del trapecio: promedio de las bases por la altura, $\\tfrac{(B + b)\\,h}{2}$.'),
-      xpHaz('dibujo', 'Las bases miden 10 y 4. Ajusta la altura hasta que el área sea 35.', { dib: trap, v: { B: 10, b: 4, h: 2 }, metas: { h: 5 }, alto: 190,
+      xpHaz('dibujo', 'Las bases miden 10 y 4. Ajusta la altura hasta que el área sea 35.', { dib: trap, v: { B: 10, b: 4, h: 2 }, metas: { h: 5 }, alto: 196,
         manijas: [{ k: 'h', min: 1, max: 9, paso: 1, en: v => [102, 170 - v.h * 15], de: (x, y) => (170 - y) / 15, r: 10 }],
         lee: v => `$\\tfrac{(10 + 4) \\cdot ${v.h}}{2} = ${7 * v.h}$`, dice: v => `El promedio de las bases es 7, y la altura va en ${v.h}.` }, 'Promedio 7 por altura 5: $7 \\cdot 5 = 35$.')],
     ['El círculo',
