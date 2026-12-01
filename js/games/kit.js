@@ -43,7 +43,7 @@ const LECCION_PALETA = {
   },
 };
 const COURSE_PALETTES = Object.fromEntries(
-  ['algebra', 'trig', 'calc', 'geo', 'fis', 'int', 'euc', 'preuda', 'preicfes', 'lin'].map(id => [id, LECCION_PALETA]));
+  ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'fis', 'int', 'euc', 'preuda', 'preicfes', 'lin'].map(id => [id, LECCION_PALETA]));
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
 // interfaz (los mismos valores de css/styles.css :root) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {

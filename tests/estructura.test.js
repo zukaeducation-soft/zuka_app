@@ -4,18 +4,24 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadScripts, get } = require('./load');
 
-const ctx = loadScripts(['js/content.js', 'js/courses/algebra.js', 'js/courses/trig.js', 'js/courses/trig-juegos.js', 'js/courses/calculo.js', 'js/courses/geometria.js', 'js/courses/preuda-razonamiento.js', 'js/courses/preuda-lectura.js', 'js/courses/preuda.js', 'js/data.js']);
-const alg = get(ctx, 'COURSE_ALGEBRA'), trig = get(ctx, 'COURSE_TRIG'), calc = get(ctx, 'COURSE_CALC');
+const ctx = loadScripts(['js/content.js', 'js/courses/algebra.js', 'js/courses/trig.js', 'js/courses/trig-juegos.js', 'js/courses/calculo.js', 'js/courses/geometria.js', 'js/courses/preuda-razonamiento.js', 'js/courses/preuda-lectura.js', 'js/courses/preuda.js', 'js/data.js', 'js/curso-aritmetica.js']);
+const ari = get(ctx, 'COURSE_ARITMETICA'), alg = get(ctx, 'COURSE_ALGEBRA'), trig = get(ctx, 'COURSE_TRIG'), calc = get(ctx, 'COURSE_CALC');
 const ids = c => c.units.flatMap(u => u.lessons.map(l => l.id));
 const plan = c => Array.from(c.units, u => `${u.title}: ${u.lessons.map(l => l.id).join(' ')}`);
 
-// Spec 2026-11-07-cronograma-algebra-calculo: clases 1–19 del cronograma de Álgebra y Trigonometría.
-test('álgebra: Conjuntos, números y axiomas, razones y porcentajes, y luego el cronograma 2026-2', () => {
-  assert.deepEqual([...plan(alg)], [
+// Specs 2026-11-07-cronograma-algebra-calculo (clases 1–19 del cronograma) y 2026-12-01-curso-aritmetica (los mundos de
+// números forman su propio curso).
+test('aritmética: conjuntos, números y axiomas, razones y porcentajes, y potencias', () => {
+  assert.deepEqual([...plan(ari)], [
     'Conjuntos: alg-0a alg-0b alg-0c',
     'Sistemas numéricos y axiomas: alg-11 alg-11b alg-11c alg-12b alg-12c alg-12d',
     'Razones, proporciones y porcentajes: alg-12 alg-12e alg-12f alg-13 alg-13c alg-13d',
     'Potenciación y radicación: alg-21a alg-21b alg-22a alg-22b',
+  ]);
+});
+
+test('álgebra: sigue el cronograma 2026-2 desde progresiones', () => {
+  assert.deepEqual([...plan(alg)], [
     'Progresiones y sumatoria: alg-14 alg-14b alg-14c alg-14d alg-15',
     'Polinomios: productos notables y factorización: alg-23a alg-3 alg-24c alg-24b',
     'Números complejos y ecuaciones cuadráticas: alg-23c alg-1 alg-4a alg-4',
@@ -55,13 +61,13 @@ test('ninguna lección anterior se perdió al reorganizar', () => {
   const before = ['alg-32', 'alg-51', 'alg-52', 'alg-53', 'alg-61', 'alg-62', 'alg-11', 'alg-12', 'alg-13', 'alg-13b', 'alg-14', 'alg-15', 'alg-21a', 'alg-21b', 'alg-22a', 'alg-22b', 'alg-23a', 'alg-23b',
     'alg-3', 'alg-24b', 'alg-24c', 'alg-25a', 'alg-25b', 'alg-1', 'alg-4', 'alg-26c'];
   const beforeTrig = ['trig-41a', 'trig-41b', 'trig-1', 'trig-2', 'trig-42c', 'trig-3', 'trig-43b', 'trig-44a', 'trig-44b', 'trig-45', 'trig-46a', 'trig-46b', 'trig-4', 'trig-47b', 'trig-48a', 'trig-48b', 'trig-49'];
-  for (const id of before) assert.ok([...ids(alg), ...ids(calc)].includes(id), id);
+  for (const id of before) assert.ok([...ids(ari), ...ids(alg), ...ids(calc)].includes(id), id);
   for (const id of beforeTrig) assert.ok(ids(trig).includes(id), id);
 });
 
 test('las lecciones nuevas del libro existen, con video y ejercicios', () => {
   const nuevas = ['alg-12b', 'alg-23c', 'alg-32', 'alg-51', 'alg-52', 'alg-53', 'alg-61', 'alg-62', 'alg-71', 'alg-72', 'alg-92', 'alg-93', 'alg-101', 'alg-102', 'trig-151', 'trig-152', 'trig-153'];
-  const all = [alg, trig, calc].flatMap(c => c.units.flatMap(u => u.lessons));
+  const all = [ari, alg, trig, calc].flatMap(c => c.units.flatMap(u => u.lessons));
   for (const id of nuevas) {
     const l = all.find(l => l.id === id);
     assert.ok(l, id);

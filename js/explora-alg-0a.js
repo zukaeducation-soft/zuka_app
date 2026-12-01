@@ -7,7 +7,7 @@ EXPLORA['alg-0a'] = {
   pasos: [
     // ---- ¿Qué es un conjunto? ----
     { cap: 0, tipo: 'muestra', escena: 'conjunto', en: { nombre: 'B', items: ['verde', 'amarillo', 'negro', 'azul', 'blanco', 'rojo'] },
-      texto: 'Empecemos por la idea más básica del álgebra: **qué es un conjunto**.',
+      texto: 'Empecemos por la idea más básica de las matemáticas: **qué es un conjunto**.',
       momentos: [
         { dice: 'Un conjunto es una colección de objetos. A cada objeto que está en él se le llama **elemento**.' },
         { pon: ['amarillo', 'azul', 'rojo'], cuenta: '$B = \\{\\text{amarillo}, \\text{azul}, \\text{rojo}\\}$',

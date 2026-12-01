@@ -16,6 +16,32 @@ function accesoCurso(accesos, curso, now = Date.now()) {
   const ok = vigente(a.hasta, now), dias = a.hasta ? Math.max(0, Math.ceil((new Date(a.hasta).getTime() - now) / DIA_MS)) : null;
   return { estado: a.tipo === 'pago' ? (ok ? 'pago' : 'vencido') : ok ? 'prueba' : 'prueba_vencida', dias, desde: a.desde, hasta: a.hasta };
 }
+// ---------- cursos que vienen dentro de otro ----------
+// Aritmética salió de Álgebra (spec 2026-12-01-curso-aritmetica) y nadie pierde lo que tenía: quien tiene el curso de la
+// derecha tiene el de la izquierda, en las mismas condiciones. La base repite la regla (privado.puede).
+const INCLUIDOS = { aritmetica: 'algebra' };
+const cursosIncluidosEn = id => Object.keys(INCLUIDOS).filter(c => INCLUIDOS[c] === id);
+const pesoAcceso = (a, now) => ({ pago: 4, vencido: 3, prueba: 2, prueba_vencida: 1 })[accesoCurso([a], a.curso, now).estado];
+const finAcceso = a => (a.hasta ? new Date(a.hasta).getTime() : Infinity);
+// A las filas de la cuenta les suma las de los cursos incluidos (marcadas con `incluido`). Si ya hay una propia, gana la
+// mejor: primero el estado, luego la que más dura. Repetirlo da lo mismo.
+function conIncluidos(accesos, now = Date.now()) {
+  const out = (accesos || []).filter(a => !a.incluido);
+  Object.entries(INCLUIDOS).forEach(([hijo, padre]) => {
+    const p = out.find(a => a.curso === padre);
+    if (!p) return;
+    const i = out.findIndex(a => a.curso === hijo), fila = { ...p, curso: hijo, incluido: padre };
+    if (i < 0) { out.push(fila); return; }
+    const d = pesoAcceso(out[i], now) - pesoAcceso(p, now);
+    if (d < 0 || (!d && finAcceso(out[i]) < finAcceso(p))) out[i] = fila;
+  });
+  return out;
+}
+// Dónde se compra: un curso incluido sin producto propio se compra con el que lo incluye.
+const cursoQueSeCompra = (id, productos) => (INCLUIDOS[id] && !(productos || []).some(p => p.curso === id && p.activo) ? INCLUIDOS[id] : id);
+// ¿Publicado? Un curso incluido que aún no tiene fila en la tabla `cursos` sigue la publicación del que lo incluye.
+const cursoPublicado = (mapa, id) => (mapa[id] ?? mapa[INCLUIDOS[id]]) === true;
+
 // Comprado: lo pagó, esté vigente o vencido (la prueba no cuenta). Con `alDia`, solo vigente.
 const comprado = (accesos, curso, alDia = false, now = Date.now()) => { const e = accesoCurso(accesos, curso, now).estado; return e === 'pago' || (!alDia && e === 'vencido'); };
 const tienePago = (accesos, now = Date.now()) => (accesos || []).some(a => a.tipo === 'pago' && vigente(a.hasta, now));

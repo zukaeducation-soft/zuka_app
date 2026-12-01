@@ -112,7 +112,7 @@ test('la app no cuenta como estudio la pantalla quieta', () => {
 });
 test('el catálogo para Supabase trae todas las evaluaciones que la app muestra', () => {
   const s = require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'tools/sync-lecciones.js')], { encoding: 'utf8', maxBuffer: 1e7 });
-  for (const c of ['preuda', 'algebra', 'preicfes']) assert.ok((s.match(new RegExp(`'evaluacion', '${c}'`, 'g')) || []).length >= 10, c);
+  for (const [c, n] of [['preuda', 10], ['aritmetica', 4], ['algebra', 6], ['preicfes', 10]]) assert.ok((s.match(new RegExp(`'evaluacion', '${c}'`, 'g')) || []).length >= n, c);
 });
 test('un estudiante de colegio no compra; quien compró por su cuenta conserva la tienda', () => {
   const m = g('instManda'), e = { rol: 'estudiante' }, inst = { nombres: ['Colegio X'] }, now = Date.parse('2026-11-25');

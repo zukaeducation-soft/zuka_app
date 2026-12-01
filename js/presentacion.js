@@ -73,9 +73,9 @@ const PZ_MUNDOS = 12;   // mundos a la vista por curso; los demás se cuentan
 // ---- tu camino: del colegio al grado (spec 2026-11-24-portada-aliado) ----
 // Cada etapa nombra los cursos que la sirven; el que aún no está publicado sale como «Muy pronto».
 const PZ_ETAPAS = [
-  { id: 'colegio', name: 'Colegio', h: 'Llega con bases', p: 'Cierra los vacíos desde cero, con la idea antes que la fórmula.', cursos: ['algebra', 'trig', 'preicfes'] },
+  { id: 'colegio', name: 'Colegio', h: 'Llega con bases', p: 'Cierra los vacíos desde cero, con la idea antes que la fórmula.', cursos: ['aritmetica', 'algebra', 'trig', 'preicfes'] },
   { id: 'admision', name: 'Admisión', h: 'Presenta el examen sabiendo qué esperar', p: 'Razonamiento lógico y comprensión lectora, explicados paso a paso y con la forma en que se preguntan.', cursos: ['preuda'], mas: [{ t: 'Libros impresos' }, { t: 'Asesorías' }] },
-  { id: 'semestres', name: 'Semestres', h: 'Que las matemáticas no te frenen la carrera', p: 'Temas que siguen el programa de la Universidad de Antioquia y ejercicios para llegar preparado al parcial.', cursos: ['algebra', 'trig', 'calc', 'geo'], mas: [{ t: 'Asesorías' }] },
+  { id: 'semestres', name: 'Semestres', h: 'Que las matemáticas no te frenen la carrera', p: 'Temas que siguen el programa de la Universidad de Antioquia y ejercicios para llegar preparado al parcial.', cursos: ['aritmetica', 'algebra', 'trig', 'calc', 'geo'], mas: [{ t: 'Asesorías' }] },
   { id: 'grado', name: 'Grado', h: 'Alguien a quien preguntarle', p: 'Cálculo, Física y Álgebra Lineal, con asesorías virtuales de una hora para cuando una materia se ponga difícil.', cursos: ['int', 'lin', 'fis'], mas: [{ t: 'Asesorías de universidad' }] },
 ];
 const PZ_PARADAS = [.1, .37, .64, .9];
@@ -110,14 +110,14 @@ const PZ_PROG = {
   preicfes: { foto: '<img class="pz-img-saber" src="brand/saber11.webp" alt="Una mano rellena con lápiz una hoja de respuestas" width="1200" height="900" loading="lazy">', tag: 'Grado 11', h: 'Las cinco pruebas del Saber 11, una por una', meta: 'Prepara el Saber 11 área por área, con problemas en contexto.', trae: 'Matemáticas, Lectura, Sociales, Ciencias e Inglés' },
 };
 // Cursos de fundamentación en Ingeniería y Ciencias: van juntos en una lámina y una tarjeta ancha.
-const PZ_FUND = ['algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis'], PZ_FUND_N = 'Fundamentación en Ingeniería y Ciencias', PZ_FUND_C = '#5eead4';
-const PZ_CORTO = { algebra: 'Álgebra', trig: 'Trigo', calc: 'Cálculo', geo: 'Geometría', int: 'Integral', lin: 'Lineal', fis: 'Física' };
-const PZ_ORDEN = ['preuda', 'preicfes', 'algebra', 'trig'];
+const PZ_FUND = ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis'], PZ_FUND_N = 'Fundamentación en Ingeniería y Ciencias', PZ_FUND_C = '#5eead4';
+const PZ_CORTO = { aritmetica: 'Aritmética', algebra: 'Álgebra', trig: 'Trigo', calc: 'Cálculo', geo: 'Geometría', int: 'Integral', lin: 'Lineal', fis: 'Física' };
+const PZ_ORDEN = ['preuda', 'preicfes', 'aritmetica', 'algebra', 'trig'];
 // ---- tutorías individuales y fundamentación (pedido del 2026-11-30) ----
 const PZ_TUT = [['Uno a uno', 'Una persona solo para ti, en vivo.'], ['Una hora virtual', 'Desde donde estés.'], ['Tú eliges', 'La materia, los temas, el día y la hora.']];
-const PZ_TUT_M = ['Preuniversitario UdeA', 'Álgebra', 'Trigonometría', 'Geometría', 'Cálculo', 'Física', 'Álgebra Lineal'];
+const PZ_TUT_M = ['Preuniversitario UdeA', 'Aritmética', 'Álgebra', 'Trigonometría', 'Geometría', 'Cálculo', 'Física', 'Álgebra Lineal'];
 // Áreas del banner de fundamentación: cursos de la app y, al final, los que se anuncian y aún no están (siempre «Muy pronto»).
-const PZ_AREAS = [['Matemáticas', ['algebra', 'trig', 'geo', 'euc']], ['Cálculo y álgebra lineal', ['calc', 'int', 'lin']], ['Física', ['fis']], ['Estadística', [], ['Estadística']]];
+const PZ_AREAS = [['Matemáticas', ['aritmetica', 'algebra', 'trig', 'geo', 'euc']], ['Cálculo y álgebra lineal', ['calc', 'int', 'lin']], ['Física', ['fis']], ['Estadística', [], ['Estadística']]];
 const pzOrdena = cs => [...cs].sort((a, b) => ((PZ_ORDEN.indexOf(a.id) + 1) || 99) - ((PZ_ORDEN.indexOf(b.id) + 1) || 99));
 const PZ_TABS = { 'Zuka, tu aliado': 'Inicio', 'Estudia desde cualquier lugar': 'Donde quieras', 'Preuniversitario UdeA': 'UdeA', 'Preicfes Saber 11': 'Saber 11', 'Tutorías individuales': 'Tutorías', 'Fundamentación en Ingeniería y Ciencias': 'Ingeniería', 'Libros con tu curso': 'Libros', 'Zuka para instituciones': 'Colegios' };
 // Precio más bajo que se vende hoy, de lo que publica la tienda: { precio, meses } o null (entonces no se muestra nada).
@@ -318,7 +318,9 @@ const PZ_INST = [['cupos', 'Tú registras', 'Pegas la lista de Excel y cada estu
 const PZ_INST_I = { capacita: '<path d="M3 5h18v11H3zM8 20h8M12 16v4M8.500 10.500l2.500 2.500 4.500-5"/>', cupos: '<path d="M4 7h10M4 12h7M4 17h5M16 13v8M12 17h8"/>', ve: '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>', meta: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>', docente: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M17 6v8M13.500 10H21"/>' };
 // Un portal en pequeño (datos de ejemplo).
 const pzInstMini = () => `<div class="pz-ip" role="img" aria-label="Ejemplo del portal: cupos usados, actividad de la semana y avance por grupo"><p class="pz-ip-t"><b>Tu institución</b><small>Ejemplo</small></p><div class="pz-ip-k"><span class="pz-ip-a"><b>84</b><small>de 100 cupos</small></span><div class="pz-ip-b">${[38, 62, 50, 88, 74, 30, 22].map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('')}</div></div>${[['11A', 72], ['11B', 54], ['10A', 38]].map(([g, p]) => `<p class="pz-ip-g"><span>${g}</span><i style="--p:${p}%"></i><b>${p} %</b></p>`).join('')}</div>`;
-function pzInstHTML(cursos) {
+function pzInstHTML(todos) {
+  // Lo que viene dentro de otro curso (Aritmética en Álgebra) no se cotiza aparte.
+  const cursos = typeof cursoQueSeCompra === 'function' ? todos.filter(c => cursoQueSeCompra(c.id, Cuenta.productos) === c.id) : todos;
   return `<section class="pz-sec pz-in pz-inst" id="pz-inst"><header class="pz-head pz-rev"><h2>Para colegios e instituciones</h2><p>Compra cupos para tus estudiantes y administra todo desde un portal. Mueve la barra y mira el precio.</p></header>
     <div class="pz-inst-g pz-rev"><div class="pz-inst-c"><p class="pz-inst-n"><output>60</output> estudiantes</p><input class="pz-inst-r" type="range" min="0" max="100" value="36" aria-label="Número de estudiantes">
         <div class="pz-inst-cs" role="group" aria-label="Cursos">${cursos.map((c, i) => `<button type="button" data-ic="${c.id}" aria-pressed="${!i}" style="--c:${c.color}">${pzEsc(c.name)}</button>`).join('')}</div>

@@ -8,7 +8,7 @@ const { loadScripts, get } = require('../tests/load');
 const html = require('fs').readFileSync(require('path').join(__dirname, '../index.html'), 'utf8');
 const deIndex = [...html.matchAll(/src="(js\/[^"]+\.js)"/g)].map(m => m[1]);
 const ctx = loadScripts(['js/ui.js', 'js/worlds.js', 'js/content.js', 'js/curiosidades.js', 'js/acceso.js',
-  ...deIndex.filter(f => /^js\/(games\/(kit|formula|arma-la-cuenta|escala-solucion)\.js$|courses\/|data\.js$)/.test(f) && !/sin-escribir/.test(f))]);
+  ...deIndex.filter(f => /^js\/(games\/(kit|formula|arma-la-cuenta|escala-solucion)\.js$|courses\/|data\.js$|curso-aritmetica\.js$)/.test(f) && !/sin-escribir/.test(f))]);
 const rows = get(ctx, 'catalogo(COURSES, CURIOS, summaryOf)');
 
 const q = s => `'${String(s).replace(/'/g, "''")}'`;

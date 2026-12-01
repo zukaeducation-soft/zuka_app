@@ -82,7 +82,7 @@ const hmSaludo = h => (h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 1
 // Título del Inicio: el día de hoy («Domingo 30 de noviembre»). Pura.
 const hmFecha = d => { const t = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''); return t[0].toUpperCase() + t.slice(1); };
 // Filtros del Inicio: para qué sirve cada curso. Pura.
-const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
+const HM_FILTROS = [['todos', 'Todos'], ['entrar', 'Entrar a la U', ['preuda', 'preicfes']], ['carrera', 'Para la carrera', ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis']]];
 const hmPasa = (c, f) => { const x = HM_FILTROS.find(y => y[0] === f); return !x || !x[2] || x[2].includes(c.id); };
 let hmFiltro = 'todos';
 // Tarjeta de un curso (rediseño del 2026-11-30): su figura sobre un plato en 3D, como los niveles. La usan el Inicio del
@@ -329,6 +329,32 @@ function accesoCurso(accesos, curso, now = Date.now()) {
   const ok = vigente(a.hasta, now), dias = a.hasta ? Math.max(0, Math.ceil((new Date(a.hasta).getTime() - now) / DIA_MS)) : null;
   return { estado: a.tipo === 'pago' ? (ok ? 'pago' : 'vencido') : ok ? 'prueba' : 'prueba_vencida', dias, desde: a.desde, hasta: a.hasta };
 }
+// ---------- cursos que vienen dentro de otro ----------
+// Aritmética salió de Álgebra (spec 2026-12-01-curso-aritmetica) y nadie pierde lo que tenía: quien tiene el curso de la
+// derecha tiene el de la izquierda, en las mismas condiciones. La base repite la regla (privado.puede).
+const INCLUIDOS = { aritmetica: 'algebra' };
+const cursosIncluidosEn = id => Object.keys(INCLUIDOS).filter(c => INCLUIDOS[c] === id);
+const pesoAcceso = (a, now) => ({ pago: 4, vencido: 3, prueba: 2, prueba_vencida: 1 })[accesoCurso([a], a.curso, now).estado];
+const finAcceso = a => (a.hasta ? new Date(a.hasta).getTime() : Infinity);
+// A las filas de la cuenta les suma las de los cursos incluidos (marcadas con `incluido`). Si ya hay una propia, gana la
+// mejor: primero el estado, luego la que más dura. Repetirlo da lo mismo.
+function conIncluidos(accesos, now = Date.now()) {
+  const out = (accesos || []).filter(a => !a.incluido);
+  Object.entries(INCLUIDOS).forEach(([hijo, padre]) => {
+    const p = out.find(a => a.curso === padre);
+    if (!p) return;
+    const i = out.findIndex(a => a.curso === hijo), fila = { ...p, curso: hijo, incluido: padre };
+    if (i < 0) { out.push(fila); return; }
+    const d = pesoAcceso(out[i], now) - pesoAcceso(p, now);
+    if (d < 0 || (!d && finAcceso(out[i]) < finAcceso(p))) out[i] = fila;
+  });
+  return out;
+}
+// Dónde se compra: un curso incluido sin producto propio se compra con el que lo incluye.
+const cursoQueSeCompra = (id, productos) => (INCLUIDOS[id] && !(productos || []).some(p => p.curso === id && p.activo) ? INCLUIDOS[id] : id);
+// ¿Publicado? Un curso incluido que aún no tiene fila en la tabla `cursos` sigue la publicación del que lo incluye.
+const cursoPublicado = (mapa, id) => (mapa[id] ?? mapa[INCLUIDOS[id]]) === true;
+
 // Comprado: lo pagó, esté vigente o vencido (la prueba no cuenta). Con `alDia`, solo vigente.
 const comprado = (accesos, curso, alDia = false, now = Date.now()) => { const e = accesoCurso(accesos, curso, now).estado; return e === 'pago' || (!alDia && e === 'vencido'); };
 const tienePago = (accesos, now = Date.now()) => (accesos || []).some(a => a.tipo === 'pago' && vigente(a.hasta, now));
@@ -497,6 +523,19 @@ const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak'
 
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
 
+// Aritmética salió de Álgebra (spec 2026-12-01-curso-aritmetica): quien venía en Álgebra y su última lección se mudó, sigue
+// en Aritmética. Una sola vez (después ya está en «Mis cursos» y no se le vuelve a mover). Pura sobre `s`.
+function cursoPartido(s, idsAritmetica) {
+  if (s.course !== 'algebra' || !idsAritmetica.includes(s.lastLesson) || (s.misCursos || []).includes('aritmetica')) return false;
+  s.course = 'aritmetica'; s.misCursos = [...(s.misCursos || []), 'aritmetica'];
+  return true;
+}
+// Lo mismo sobre el avance de este celular, con los cursos ya cargados.
+function cursoMudado() {
+  const c = typeof COURSES === 'undefined' ? null : COURSES.find(x => x.id === 'aritmetica');
+  return !!c && cursoPartido(S, c.units.flatMap(u => u.lessons.map(l => l.id)));
+}
+
 const estadoDia = d => Math.round(Date.parse(`${d}T00:00:00Z`) / 86400000);
 // Resultados de diagnóstico y simulacros ({ prueba: { área: { best, first, last } } }): son un registro, así que se juntan siempre,
 // aunque alguien haya reiniciado su progreso. Queda el primer intento más viejo, el último más nuevo y el mejor. Pura.
@@ -579,7 +618,7 @@ async function estadoSync() {
       let datos = nube ? estadoMezcla(estadoToma(S), nube) : estadoToma(S);
       ((nube && nube._unir) || []).forEach(x => { datos = estadoMezcla(datos, { ...x, reinicio: datos.reinicio }); });
       const ans = S.answered || 0, cor = S.correct || 0;
-      Object.assign(S, datos); save();
+      Object.assign(S, datos); cursoMudado(); save();
       if (uso.ans != null) { uso.ans += (S.answered || 0) - ans; uso.ok += (S.correct || 0) - cor; }   // lo hecho en otro dispositivo no cuenta como de hoy
       const texto = estadoTexto();
       const up = await Cuenta.sb.from('estado_app').upsert({ usuario: uid, datos, actualizado_en: new Date().toISOString() });
@@ -610,6 +649,7 @@ function estadoRecupera(uid) {
     Object.assign(S.done, x.done);
     Object.entries(x.secs || {}).forEach(([k, n]) => { S.secs[k] = Math.max(S.secs[k] || 0, n); });
     Object.assign(S, estadoMezcla(estadoToma(S), x.estado));
+    cursoMudado();
     localStorage.removeItem(`zuka-pend-${uid}`); save();
   } catch (e) { /* sin copia */ }
 }
@@ -881,9 +921,9 @@ async function entrarConCodigo(codigo) {
 // El estudiante ve los cursos de su cuenta y, para comprarlos, los que el administrador publicó (tabla `cursos`).
 // El administrador los ve todos, con la marca «Borrador» en los que aún no habilita. Sin datos del servidor valen los
 // de CURSOS_LISTOS.
-const CURSOS_LISTOS = ['algebra', 'trig'];
+const CURSOS_LISTOS = ['aritmetica', 'algebra', 'trig'];
 try { Cuenta.cursos = JSON.parse(localStorage.getItem('zuka-cursos')) || null; } catch (e) { /* sin copia */ }
-const cursoBorrador = c => (Cuenta.cursos ? Cuenta.cursos[c.id] !== true : !CURSOS_LISTOS.includes(c.id));
+const cursoBorrador = c => (Cuenta.cursos ? !cursoPublicado(Cuenta.cursos, c.id) : !CURSOS_LISTOS.includes(c.id));
 const cursoVisible = c => (portalMios() ? c.id === 'preicfes' : SIN_CANDADOS || cuentaEsAdmin() || (Cuenta.accesos || []).some(a => a.curso === c.id) || (!cuentaDeColegio() && !cursoBorrador(c)));
 // «Mis cursos», el perfil y las asesorías: solo lo comprado (pedido del 2026-11-24). La prueba se abre desde Inicio.
 const cursoComprado = (c, alDia = false) => SIN_CANDADOS || cuentaEsAdmin() || comprado(Cuenta.accesos, c.id, alDia);
@@ -933,7 +973,7 @@ function cuentaInit() {
   // Lo último que se supo de la cuenta: sirve para abrir sin conexión.
   if (S.cuenta && S.cuenta.sesion && S.cuenta.perfil) {
     Cuenta.user = { id: S.cuenta.perfil.id, offline: true }; Cuenta.perfil = S.cuenta.perfil;
-    Cuenta.accesos = S.cuenta.accesos || []; Cuenta.inst = S.cuenta.inst || { nombres: [], metas: [] }; Cuenta.codigo = S.cuenta.codigo || '';
+    Cuenta.accesos = conIncluidos(S.cuenta.accesos || []); Cuenta.inst = S.cuenta.inst || { nombres: [], metas: [] }; Cuenta.codigo = S.cuenta.codigo || '';
   }
   cuentaRol();
   if (!window.supabase || !window.supabase.createClient) return;
@@ -1028,7 +1068,7 @@ async function cuentaPerfil() {
   if (!Cuenta.user || Cuenta.user.id !== uid) return null;   // mientras tanto cambió de cuenta
   if (Cuenta.perfil && Cuenta.perfil.id !== uid) Cuenta.inst = { nombres: [], metas: [] };   // otra cuenta
   const deInst = ins.data ? ins.data.accesos : (Cuenta.perfil?.id === uid ? Cuenta.accesos || [] : []).filter(a => a.institucion);
-  if (acc.data) Cuenta.accesos = instJunta(acc.data, deInst);
+  if (acc.data) Cuenta.accesos = conIncluidos(instJunta(acc.data, deInst));
   if (ins.data) Cuenta.inst = { nombres: ins.data.instituciones || [], metas: ins.data.metas || [], simulacros: ins.data.simulacros || [], avisos: ins.data.avisos || [], equipo: ins.data.equipo || [], persona: ins.data.persona || null, fija: ins.data.fija };
   if (!cod.error) Cuenta.codigo = cod.data || '';
   if (data) {
@@ -1201,8 +1241,10 @@ async function cuentaTienda() {
 async function openComprar(id, elegido) {
   if (!Cuenta.user) return openEntrar();
   if (cuentaDeColegio()) return colegioAvisa();
+  id = cursoQueSeCompra(id, Cuenta.productos);   // Aritmética se compra con Álgebra
   const a = accesoCurso(Cuenta.accesos, id), renueva = !accesoCursoFila(id)?.institucion && (a.estado === 'pago' || a.estado === 'vencido'), curso = cursoNombre(id);
-  openSheet(`<div class="acct-form compra"><h3 class="sheet-title">${renueva ? 'Renovar' : 'Comprar'} ${esc(curso)}</h3>
+  const trae = cursosIncluidosEn(id).map(cursoNombre).join(' y ');
+  openSheet(`<div class="acct-form compra"><h3 class="sheet-title">${renueva ? 'Renovar' : 'Comprar'} ${esc(curso)}</h3>${trae ? `<p class="muted">Incluye el curso de ${esc(trae)}.</p>` : ''}
     <p class="muted">${a.estado === 'pago' ? `Te quedan ${diasTexto(a.dias)}: los que compres se suman.` : 'Se activa en tu mismo código y sigues donde vas: no pierdes nada de tu avance.'}</p>
     <div class="compra-lista" role="radiogroup" aria-label="Duración">${silueta('opciones', 3)}</div>
     <p class="form-msg" role="alert" hidden></p></div>`);
@@ -1284,7 +1326,7 @@ function cuentaCard() {
       return `<li style="--c:${cu?.color || 'var(--brand)'}">${cu ? aroHTML(pfQueda(x, a), courseArt(cu, 'md')) : ''}<div class="acct-head"><b>${esc(cursoNombre(x.curso))}</b>${accesoPill(a)}</div>
         <p class="muted">${a.estado === 'pago' ? `Del ${fechaCorta(a.desde)} al ${fechaCorta(a.hasta)} · <b class="${a.dias <= 7 ? 'warn' : ''}">${a.dias === 1 ? 'queda' : 'quedan'} ${diasTexto(a.dias)}</b>`
         : a.estado === 'prueba' ? `Primer mundo abierto${a.hasta ? ` hasta el ${fechaCorta(a.hasta)}` : ''}.` : `Terminó el ${fechaCorta(a.hasta)}. Tu avance sigue guardado.`}</p>
-        ${x.institucion ? `<p class="muted">Con ${esc(x.institucion)}</p>` : `<button class="btn sm ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-acct="comprar" data-curso="${esc(x.curso)}">${x.tipo === 'pago' ? 'Renovar' : 'Comprar acceso'}</button>`}</li>`;
+        ${x.institucion ? `<p class="muted">Con ${esc(x.institucion)}</p>` : x.incluido ? `<p class="muted">Incluido con ${esc(cursoNombre(x.incluido))}.</p>` : `<button class="btn sm ${a.estado === 'pago' ? 'ghost' : 'main brand'}" type="button" data-acct="comprar" data-curso="${esc(x.curso)}">${x.tipo === 'pago' ? 'Renovar' : 'Comprar acceso'}</button>`}</li>`;
     }).join('')}</ul>` : '<p class="muted">Aún no tienes cursos en tu cuenta.</p>'}
     ${admin ? `<nav class="adm-atajos" aria-label="Administración">${[['estudiantes', 'Estudiantes', 'user'], ['codigos', 'Códigos', 'lock'], ['solicitudes', 'Solicitudes', 'bag'], ['pedidos', 'Pedidos', 'doc'], ['asesorias', 'Asesorías', 'calendar'], ['ventas', 'Ventas', 'trophy']].map(([h, t, i]) => `<a href="admin/#${h}">${ICON[i]}<span>${t}</span></a>`).join('')}</nav><a class="btn brand" href="admin/">Panel de administración</a>` : `<div class="acct-actions"><button class="btn brand" data-acct="tienda">Tienda</button><button class="btn ghost" data-acct="canje">Añadir código</button></div>`}
     <div class="acct-foot">${admin || cuentaFija() ? '<span></span>' : '<button class="link-btn" data-acct="datos">Mis datos</button>'}<button class="link-btn" data-acct="salir">Cerrar sesión</button></div></section>`;
@@ -1666,7 +1708,7 @@ function tiendaPaqHTML(a) {
     <div class="td-escena${(d.libros || d.fisicos || []).length ? '' : ' luz'}">${a.destacado ? '<span class="td-top">Recomendado</span>' : ''}${tiendaAhorroHTML(a)}
       <span class="td-artes">${(d.libros || d.fisicos || []).length ? tiendaPila(d.libros || d.fisicos) : cs.map(c => courseArt(c, 'xl')).join('')}</span></div>
     <div class="td-cont"><h3>${esc(a.nombre)}</h3>
-      ${tiendaCheck([...cs.map(c => `${esc(c.name)}${meses ? `, ${mesesTexto(meses)}` : ''}`), (d.fisicos || []).length && `${d.fisicos.length} ${d.fisicos.length === 1 ? 'libro impreso' : 'libros impresos'} a color, en tu casa`,
+      ${tiendaCheck([...cs.map(c => `${esc(c.name)}${tiendaTrae(c.id) ? ` y ${esc(tiendaTrae(c.id))}` : ''}${meses ? `, ${mesesTexto(meses)}` : ''}`), (d.fisicos || []).length && `${d.fisicos.length} ${d.fisicos.length === 1 ? 'libro impreso' : 'libros impresos'} a color, en tu casa`,
     (d.libros || []).length && `${d.libros.length} ${d.libros.length === 1 ? 'libro digital' : 'libros digitales'} para leer en la app`, d.horas && `${d.horas === 1 ? '1 hora' : `${d.horas} horas`} de asesoría`])}
       <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div></article>`;
 }
@@ -1678,6 +1720,7 @@ function tiendaCursoHTML(c) {
     <div class="td-cont"><h3>${esc(c.name)}</h3><p>${esc(c.tagline || '')}</p>
       <p class="td-datos"><span><b>${c.units.length}</b> ${c.units.length === 1 ? 'mundo' : 'mundos'}</span><span><b>${lessonsOf(c).length}</b> lecciones</span><span><b>${ex}</b> ejercicios</span></p>
       ${cursoTraeLibros(c.id) ? '<p class="td-incluye">Incluye sus libros digitales mientras dure el curso.</p>' : ''}
+      ${tiendaTrae(c.id) ? `<p class="td-incluye">Incluye el curso de ${esc(tiendaTrae(c.id))}.</p>` : ''}
       <div class="td-mundos" tabindex="0" role="group" aria-label="Mundos de ${esc(c.name)}">${c.units.slice(0, 14).map(u => { const w = WORLDS[u.world] || { name: u.title }; return `<figure><span class="world-art" aria-hidden="true">${w.art || ''}</span><figcaption>${esc(w.name)}</figcaption></figure>`; }).join('')}${c.units.length > 14 ? `<p>y ${c.units.length - 14} más</p>` : ''}</div>
       ${ps.length > 1 ? `<div class="td-dur" role="radiogroup" aria-label="Duración de ${esc(c.name)}">${ps.map(p => `<button type="button" role="radio" aria-checked="${p === sel}" data-dur="${esc(p.id)}" data-de="${esc(c.id)}">${mesesTexto(p.meses)}</button>`).join('')}</div>` : ''}
       <div class="td-pie"><span><strong class="td-precio" data-v-precio="${sel && sel.precio != null ? sel.precio : ''}">${sel && sel.precio != null ? cop(sel.precio) : 'Por WhatsApp'}</strong><small class="td-plan">${!sel ? '' : sel.precio != null && sel.meses > 1 ? `${mesesTexto(sel.meses)} · ${cop(sel.precio / sel.meses)} al mes` : mesesTexto(sel.meses)}</small></span>
@@ -1707,7 +1750,10 @@ function tiendaHoraHTML(a) {
 }
 const tiendaSec = (t, html, v = '', sub = '') => (html ? `<section><div class="td-tit"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div>${v ? `<button class="link-btn" type="button" data-v="${v}">Ver todo</button>` : ''}</div>${html}</section>` : '');
 const tiendaLista = (cls, html) => (html ? `<div class="${cls}">${html}</div>` : '');
-const tiendaCursosHTML = () => tiendaLista('td-cursos', cursosVisibles().map(tiendaCursoHTML).join(''));
+// Los cursos que se venden: uno que viene dentro de otro (Aritmética en Álgebra) no tiene tarjeta mientras no tenga precio propio.
+const tiendaCursos = () => cursosVisibles().filter(c => cursoQueSeCompra(c.id, Cuenta.productos) === c.id);
+const tiendaTrae = id => cursosIncluidosEn(id).filter(h => cursoQueSeCompra(h, Cuenta.productos) === id).map(h => COURSES.find(c => c.id === h)?.name).filter(Boolean).join(' y ');
+const tiendaCursosHTML = () => tiendaLista('td-cursos', tiendaCursos().map(tiendaCursoHTML).join(''));
 
 // ---------- vitrina: los productos en una rueda que se desliza ----------
 // Qué sale y en qué orden: el Preuniversitario si no lo tiene, los paquetes, el juego impreso, los demás cursos y las horas.
@@ -1716,7 +1762,7 @@ function tiendaVitrinaItems() {
     const pr = productosDe(c.id).filter(p => p.precio != null).sort((x, y) => x.precio / x.meses - y.precio / y.meses)[0];
     return { k: 'curso', id: c.id, pal: c.id, t: c.name, p: c.tagline || '', fig: courseArt(c, 'xl'), precio: pr ? pr.precio / pr.meses : null, nota: pr ? `al mes, en el plan de ${mesesTexto(pr.meses)}` : '', desde: !!pr };
   };
-  const noTiene = cs.filter(c => !comprado(Cuenta.accesos, c.id, true)), primero = noTiene.filter(c => c.id === 'preuda'), otros = noTiene.filter(c => c.id !== 'preuda');
+  const noTiene = tiendaCursos().filter(c => !comprado(Cuenta.accesos, c.id, true)), primero = noTiene.filter(c => c.id === 'preuda'), otros = noTiene.filter(c => c.id !== 'preuda');
   const libros = ids => tiendaPila(ids.slice(0, 4));
   const art = a => { const c = cs.find(x => x.id === (a.da.cursos || [])[0]), ids = a.da.fisicos || a.da.libros || []; return { k: 'art', id: a.id, a, pal: (c || { id: 'preuda' }).id, t: a.nombre, p: a.detalle, fig: ids.length ? libros(ids) + (c ? `<span class="vt-mini">${courseArt(c, 'xl')}</span>` : '') : (a.da.cursos || []).map(id => cs.find(x => x.id === id)).filter(Boolean).map(x => courseArt(x, 'xl')).join(''), precio: tiendaPrecio(a, conPlan()), nota: '' }; };
   const A = arts.map(art), B = otros.map(curso1), mez = [];   // intercalados: el color cambia de uno a otro
@@ -2255,9 +2301,9 @@ const PZ_MUNDOS = 12;   // mundos a la vista por curso; los demás se cuentan
 // ---- tu camino: del colegio al grado (spec 2026-11-24-portada-aliado) ----
 // Cada etapa nombra los cursos que la sirven; el que aún no está publicado sale como «Muy pronto».
 const PZ_ETAPAS = [
-  { id: 'colegio', name: 'Colegio', h: 'Llega con bases', p: 'Cierra los vacíos desde cero, con la idea antes que la fórmula.', cursos: ['algebra', 'trig', 'preicfes'] },
+  { id: 'colegio', name: 'Colegio', h: 'Llega con bases', p: 'Cierra los vacíos desde cero, con la idea antes que la fórmula.', cursos: ['aritmetica', 'algebra', 'trig', 'preicfes'] },
   { id: 'admision', name: 'Admisión', h: 'Presenta el examen sabiendo qué esperar', p: 'Razonamiento lógico y comprensión lectora, explicados paso a paso y con la forma en que se preguntan.', cursos: ['preuda'], mas: [{ t: 'Libros impresos' }, { t: 'Asesorías' }] },
-  { id: 'semestres', name: 'Semestres', h: 'Que las matemáticas no te frenen la carrera', p: 'Temas que siguen el programa de la Universidad de Antioquia y ejercicios para llegar preparado al parcial.', cursos: ['algebra', 'trig', 'calc', 'geo'], mas: [{ t: 'Asesorías' }] },
+  { id: 'semestres', name: 'Semestres', h: 'Que las matemáticas no te frenen la carrera', p: 'Temas que siguen el programa de la Universidad de Antioquia y ejercicios para llegar preparado al parcial.', cursos: ['aritmetica', 'algebra', 'trig', 'calc', 'geo'], mas: [{ t: 'Asesorías' }] },
   { id: 'grado', name: 'Grado', h: 'Alguien a quien preguntarle', p: 'Cálculo, Física y Álgebra Lineal, con asesorías virtuales de una hora para cuando una materia se ponga difícil.', cursos: ['int', 'lin', 'fis'], mas: [{ t: 'Asesorías de universidad' }] },
 ];
 const PZ_PARADAS = [.1, .37, .64, .9];
@@ -2292,14 +2338,14 @@ const PZ_PROG = {
   preicfes: { foto: '<img class="pz-img-saber" src="brand/saber11.webp" alt="Una mano rellena con lápiz una hoja de respuestas" width="1200" height="900" loading="lazy">', tag: 'Grado 11', h: 'Las cinco pruebas del Saber 11, una por una', meta: 'Prepara el Saber 11 área por área, con problemas en contexto.', trae: 'Matemáticas, Lectura, Sociales, Ciencias e Inglés' },
 };
 // Cursos de fundamentación en Ingeniería y Ciencias: van juntos en una lámina y una tarjeta ancha.
-const PZ_FUND = ['algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis'], PZ_FUND_N = 'Fundamentación en Ingeniería y Ciencias', PZ_FUND_C = '#5eead4';
-const PZ_CORTO = { algebra: 'Álgebra', trig: 'Trigo', calc: 'Cálculo', geo: 'Geometría', int: 'Integral', lin: 'Lineal', fis: 'Física' };
-const PZ_ORDEN = ['preuda', 'preicfes', 'algebra', 'trig'];
+const PZ_FUND = ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'euc', 'int', 'lin', 'fis'], PZ_FUND_N = 'Fundamentación en Ingeniería y Ciencias', PZ_FUND_C = '#5eead4';
+const PZ_CORTO = { aritmetica: 'Aritmética', algebra: 'Álgebra', trig: 'Trigo', calc: 'Cálculo', geo: 'Geometría', int: 'Integral', lin: 'Lineal', fis: 'Física' };
+const PZ_ORDEN = ['preuda', 'preicfes', 'aritmetica', 'algebra', 'trig'];
 // ---- tutorías individuales y fundamentación (pedido del 2026-11-30) ----
 const PZ_TUT = [['Uno a uno', 'Una persona solo para ti, en vivo.'], ['Una hora virtual', 'Desde donde estés.'], ['Tú eliges', 'La materia, los temas, el día y la hora.']];
-const PZ_TUT_M = ['Preuniversitario UdeA', 'Álgebra', 'Trigonometría', 'Geometría', 'Cálculo', 'Física', 'Álgebra Lineal'];
+const PZ_TUT_M = ['Preuniversitario UdeA', 'Aritmética', 'Álgebra', 'Trigonometría', 'Geometría', 'Cálculo', 'Física', 'Álgebra Lineal'];
 // Áreas del banner de fundamentación: cursos de la app y, al final, los que se anuncian y aún no están (siempre «Muy pronto»).
-const PZ_AREAS = [['Matemáticas', ['algebra', 'trig', 'geo', 'euc']], ['Cálculo y álgebra lineal', ['calc', 'int', 'lin']], ['Física', ['fis']], ['Estadística', [], ['Estadística']]];
+const PZ_AREAS = [['Matemáticas', ['aritmetica', 'algebra', 'trig', 'geo', 'euc']], ['Cálculo y álgebra lineal', ['calc', 'int', 'lin']], ['Física', ['fis']], ['Estadística', [], ['Estadística']]];
 const pzOrdena = cs => [...cs].sort((a, b) => ((PZ_ORDEN.indexOf(a.id) + 1) || 99) - ((PZ_ORDEN.indexOf(b.id) + 1) || 99));
 const PZ_TABS = { 'Zuka, tu aliado': 'Inicio', 'Estudia desde cualquier lugar': 'Donde quieras', 'Preuniversitario UdeA': 'UdeA', 'Preicfes Saber 11': 'Saber 11', 'Tutorías individuales': 'Tutorías', 'Fundamentación en Ingeniería y Ciencias': 'Ingeniería', 'Libros con tu curso': 'Libros', 'Zuka para instituciones': 'Colegios' };
 // Precio más bajo que se vende hoy, de lo que publica la tienda: { precio, meses } o null (entonces no se muestra nada).
@@ -2500,7 +2546,9 @@ const PZ_INST = [['cupos', 'Tú registras', 'Pegas la lista de Excel y cada estu
 const PZ_INST_I = { capacita: '<path d="M3 5h18v11H3zM8 20h8M12 16v4M8.500 10.500l2.500 2.500 4.500-5"/>', cupos: '<path d="M4 7h10M4 12h7M4 17h5M16 13v8M12 17h8"/>', ve: '<path d="M4 20V11M10 20V5M16 20v-7M21 20H3"/>', meta: '<circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500"/>', docente: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M17 6v8M13.500 10H21"/>' };
 // Un portal en pequeño (datos de ejemplo).
 const pzInstMini = () => `<div class="pz-ip" role="img" aria-label="Ejemplo del portal: cupos usados, actividad de la semana y avance por grupo"><p class="pz-ip-t"><b>Tu institución</b><small>Ejemplo</small></p><div class="pz-ip-k"><span class="pz-ip-a"><b>84</b><small>de 100 cupos</small></span><div class="pz-ip-b">${[38, 62, 50, 88, 74, 30, 22].map((h, i) => `<i style="--h:${h}%;--i:${i}"></i>`).join('')}</div></div>${[['11A', 72], ['11B', 54], ['10A', 38]].map(([g, p]) => `<p class="pz-ip-g"><span>${g}</span><i style="--p:${p}%"></i><b>${p} %</b></p>`).join('')}</div>`;
-function pzInstHTML(cursos) {
+function pzInstHTML(todos) {
+  // Lo que viene dentro de otro curso (Aritmética en Álgebra) no se cotiza aparte.
+  const cursos = typeof cursoQueSeCompra === 'function' ? todos.filter(c => cursoQueSeCompra(c.id, Cuenta.productos) === c.id) : todos;
   return `<section class="pz-sec pz-in pz-inst" id="pz-inst"><header class="pz-head pz-rev"><h2>Para colegios e instituciones</h2><p>Compra cupos para tus estudiantes y administra todo desde un portal. Mueve la barra y mira el precio.</p></header>
     <div class="pz-inst-g pz-rev"><div class="pz-inst-c"><p class="pz-inst-n"><output>60</output> estudiantes</p><input class="pz-inst-r" type="range" min="0" max="100" value="36" aria-label="Número de estudiantes">
         <div class="pz-inst-cs" role="group" aria-label="Cursos">${cursos.map((c, i) => `<button type="button" data-ic="${c.id}" aria-pressed="${!i}" style="--c:${c.color}">${pzEsc(c.name)}</button>`).join('')}</div>

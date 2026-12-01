@@ -85,7 +85,7 @@ test('la lección y la evaluación avisan el curso a los juegos, y el marco toma
 
 test('cada curso tiene su entrada y todos juegan con la paleta de lección (hielo de la app): el color del curso queda para el mapa', () => {
   const all = [...require('fs').readFileSync(require('path').join(__dirname, '..', 'index.html'), 'utf8').matchAll(/src="(js\/[^"]+)"/g)].map(m => m[1])
-    .filter(f => /content|games\/|courses\/|data\.js|worlds/.test(f));
+    .filter(f => /content|games\/|courses\/|data\.js|worlds|curso-aritmetica/.test(f));
   const COURSES = get(loadScripts(all), 'COURSES');
   assert.equal(Object.keys(COURSE_PALETTES).sort().join(), COURSES.map(c => c.id).sort().join());
   for (const c of COURSES) for (const theme of ['dark', 'light'])

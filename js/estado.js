@@ -8,6 +8,19 @@ const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak'
 
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
 
+// Aritmética salió de Álgebra (spec 2026-12-01-curso-aritmetica): quien venía en Álgebra y su última lección se mudó, sigue
+// en Aritmética. Una sola vez (después ya está en «Mis cursos» y no se le vuelve a mover). Pura sobre `s`.
+function cursoPartido(s, idsAritmetica) {
+  if (s.course !== 'algebra' || !idsAritmetica.includes(s.lastLesson) || (s.misCursos || []).includes('aritmetica')) return false;
+  s.course = 'aritmetica'; s.misCursos = [...(s.misCursos || []), 'aritmetica'];
+  return true;
+}
+// Lo mismo sobre el avance de este celular, con los cursos ya cargados.
+function cursoMudado() {
+  const c = typeof COURSES === 'undefined' ? null : COURSES.find(x => x.id === 'aritmetica');
+  return !!c && cursoPartido(S, c.units.flatMap(u => u.lessons.map(l => l.id)));
+}
+
 const estadoDia = d => Math.round(Date.parse(`${d}T00:00:00Z`) / 86400000);
 // Resultados de diagnóstico y simulacros ({ prueba: { área: { best, first, last } } }): son un registro, así que se juntan siempre,
 // aunque alguien haya reiniciado su progreso. Queda el primer intento más viejo, el último más nuevo y el mejor. Pura.
@@ -90,7 +103,7 @@ async function estadoSync() {
       let datos = nube ? estadoMezcla(estadoToma(S), nube) : estadoToma(S);
       ((nube && nube._unir) || []).forEach(x => { datos = estadoMezcla(datos, { ...x, reinicio: datos.reinicio }); });
       const ans = S.answered || 0, cor = S.correct || 0;
-      Object.assign(S, datos); save();
+      Object.assign(S, datos); cursoMudado(); save();
       if (uso.ans != null) { uso.ans += (S.answered || 0) - ans; uso.ok += (S.correct || 0) - cor; }   // lo hecho en otro dispositivo no cuenta como de hoy
       const texto = estadoTexto();
       const up = await Cuenta.sb.from('estado_app').upsert({ usuario: uid, datos, actualizado_en: new Date().toISOString() });
@@ -121,6 +134,7 @@ function estadoRecupera(uid) {
     Object.assign(S.done, x.done);
     Object.entries(x.secs || {}).forEach(([k, n]) => { S.secs[k] = Math.max(S.secs[k] || 0, n); });
     Object.assign(S, estadoMezcla(estadoToma(S), x.estado));
+    cursoMudado();
     localStorage.removeItem(`zuka-pend-${uid}`); save();
   } catch (e) { /* sin copia */ }
 }

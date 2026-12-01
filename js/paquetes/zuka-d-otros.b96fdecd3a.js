@@ -1,6 +1,6 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 (function () {
-var COURSE_ALGEBRA = { units: [] }, COURSE_TRIG = { units: [] }, COURSE_CALC = { units: [] }, COURSE_GEO = { units: [] }, COURSE_PREUDA = { units: [] }, COURSE_PREICFES = { units: [] }, COURSE_EUC = { units: [] };
+var COURSE_ALGEBRA = { units: [] }, COURSE_TRIG = { units: [] }, COURSE_CALC = { units: [] }, COURSE_GEO = { units: [] }, COURSE_PREUDA = { units: [] }, COURSE_PREICFES = { units: [] }, COURSE_EUC = { units: [] }, COURSE_ARITMETICA = { units: [] };
 ;
 //#archivo js/data.js
 // Contenido de Zuka: cursos → unidades → lecciones. Cada lección = 1 clip vertical + ejercicios.

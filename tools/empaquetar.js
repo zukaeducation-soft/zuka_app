@@ -41,7 +41,7 @@ const esDiferido = f => (f.startsWith('js/games/') || /^js\/explora/.test(f)) &&
 //   · retos de gimnasio y simulacros (EXTRA): un archivo puede servir a varios cursos, así que no viaja su código sino el
 //     resultado: cada paquete lleva, como datos, los retos (y sus conceptos) y los simulacros de sus cursos.
 const DATOS = [
-  ['algebra', /^js\/(courses\/(algebra|mundos-altos)|alg-practica)/],
+  ['algebra', /^js\/(courses\/(algebra|mundos-altos)|alg-practica|curso-aritmetica)/],
   ['trig', /^js\/courses\/trig/],
   ['calc', /^js\/courses\/calculo/],
   ['geo', /^js\/courses\/(geometria|vectorial)/],
@@ -49,6 +49,9 @@ const DATOS = [
   ['preuda', /^js\/courses\/preuda/],
   ['preicfes', /^js\/courses\/preicfes/],
 ];
+// Cursos que viven en los archivos de otro y comparten su paquete de datos: Aritmética se reparte desde Álgebra
+// (js/curso-aritmetica.js).
+const DATOS_COMPARTIDOS = { aritmetica: 'algebra' };
 const DATOS_OTROS = 'js/data.js';                       // arma COURSES y trae los cursos pequeños (grupo «otros»)
 const DATOS_DE_TODOS = new Set(['js/courses/sin-escribir.js']);   // retoca el curso que encuentre: va en cada paquete
 const DATOS_EN_ARRANQUE = new Set(['js/courses/preicfes-base.js']);   // ICF: ayudantes que comparten Preicfes y las geometrías
@@ -229,7 +232,7 @@ function plan() {
     if (g && g !== '*') (datosDe[g] = datosDe[g] || []).push(f);
   }
   for (const g of Object.keys(datosDe)) datosDe[g] = lista.filter(f => datosDe[g].includes(f) || grupoDeDato(f) === '*');
-  for (const c of cursos) cursoDatos[c] = datosDe[c] ? c : 'otros';
+  for (const c of cursos) cursoDatos[c] = datosDe[c] ? c : DATOS_COMPARTIDOS[c] || 'otros';
   // Fuera de los datos nadie puede usar un nombre que declaran: dejaría de existir en el arranque. (Los de CON_ESQUELETO sí.)
   const declDatos = {};
   for (const f of lista.filter(x => esDato(x) || esExtra(x))) for (const n of declara(lee(f))) if (n.length > 2) declDatos[n] = f;

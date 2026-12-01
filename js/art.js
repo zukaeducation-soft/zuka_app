@@ -4,6 +4,7 @@
 
 const ART_C = { blue: '#2f5bff', deep: '#1c3dc4', soft: '#6f8fff', pale: '#8aa6ff', sun: '#ffc531', sunDeep: '#d99a00' };
 const ART_PAL = {
+  aritmetica: { blue: '#ff7a6b', deep: '#c2473b', soft: '#ffa99f', pale: '#ffd5d0', sun: '#ffc857', sunDeep: '#d99a1f' },   // coral + oro
   algebra: { blue: '#7c6cf5', deep: '#4b3bb8', soft: '#a99cff', pale: '#cfc8ff', sun: '#ff8fc7', sunDeep: '#d0599b' },   // morado + rosa
   trig:    { blue: '#1bb6dc', deep: '#0c7c9e', soft: '#67e0f5', pale: '#b3f0fb', sun: '#5b8cff', sunDeep: '#3560d8' },   // cian + azul
   calc:    { blue: '#ee5fa7', deep: '#b3387a', soft: '#f99bcb', pale: '#fdc9e2', sun: '#a78bfa', sunDeep: '#7a5ee0' },   // rosa + violeta
@@ -22,6 +23,18 @@ const ART_AXES = `<path d="M9 6v49h50" fill="none" stroke="${ART_C.blue}" stroke
 const ART_GRID = `<path d="M21 6v49M33 6v49M45 6v49M9 19h50M9 31h50M9 43h50" stroke="${ART_C.pale}" stroke-width="1.2" opacity=".35"/>`;
 
 const COURSE_ART_BASE = {
+  // Aritmética: tres regletas (1, 2 y 3 unidades) y el signo más.
+  aritmetica: artSvg(`
+    <rect x="9" y="43" width="14" height="16" rx="3" fill="${ART_C.deep}"/>
+    <rect x="25" y="29" width="14" height="30" rx="3" fill="${ART_C.deep}"/>
+    <rect x="41" y="15" width="14" height="44" rx="3" fill="${ART_C.deep}"/>
+    <rect x="6" y="40" width="14" height="16" rx="3" fill="${ART_C.soft}"/>
+    <rect x="22" y="26" width="14" height="30" rx="3" fill="${ART_C.blue}"/>
+    <rect x="38" y="12" width="14" height="44" rx="3" fill="${ART_C.blue}"/>
+    <path d="M22 41h14M38 27h14M38 41h14" stroke="${ART_C.pale}" stroke-width="2"/>
+    <circle cx="15" cy="17" r="11" fill="${ART_C.sunDeep}"/><circle cx="13" cy="15" r="11" fill="${ART_C.sun}"/>
+    <path d="M13 9v12M7 15h12" stroke="${ART_C.deep}" stroke-width="3.5" stroke-linecap="round"/>`),
+
   // Álgebra: modelo de área de (x + 1)² con fichas.
   algebra: artSvg(`
     <rect x="9" y="15" width="28" height="28" rx="3" fill="${ART_C.deep}"/>

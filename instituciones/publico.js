@@ -3,8 +3,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const sb = window.supabase ? window.supabase.createClient(SUPA_URL, SUPA_KEY, { auth: { persistSession: false, storageKey: 'zuka-publico' } }) : null;
-const COLOR = { preuda: '#a3e635', preicfes: '#f08cff', algebra: '#b3a7ff', trig: '#5fdcf2', calc: '#ff9dcb', geo: '#8fb8ff', euc: '#5eead4', fis: '#ffcf5c', int: '#6ee7a8', lin: '#ffb27a' };
-const TXT = { preuda: 'El examen de admisión a la UdeA: razonamiento lógico y comprensión lectora.', preicfes: 'Las cinco pruebas de Saber 11.', algebra: 'De los conjuntos a los logaritmos, desde cero.', trig: 'Ángulos, triángulos y ondas.' };
+const COLOR = { aritmetica: '#ffa99f', preuda: '#a3e635', preicfes: '#f08cff', algebra: '#b3a7ff', trig: '#5fdcf2', calc: '#ff9dcb', geo: '#8fb8ff', euc: '#5eead4', fis: '#ffcf5c', int: '#6ee7a8', lin: '#ffb27a' };
+const TXT = { preuda: 'El examen de admisión a la UdeA: razonamiento lógico y comprensión lectora.', preicfes: 'Las cinco pruebas de Saber 11.', algebra: 'Ecuaciones, polinomios y funciones, desde cero. Incluye el curso de Aritmética.', trig: 'Ángulos, triángulos y ondas.' };
 let CURSOS = [['preuda', 'Preuniversitario UdeA'], ['preicfes', 'Preicfes Saber 11'], ['algebra', 'Álgebra'], ['trig', 'Trigonometría']].map(([id, nombre]) => ({ id, nombre })), PRODUCTOS = null, AJUSTES = {};
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const q = new URLSearchParams(location.search), nDe = v => Math.max(1, Math.min(5000, Math.round(+v) || 60));
@@ -144,8 +144,8 @@ function listo(r, v) {
 // ---- datos ----
 pintaCursos(); cotizador();
 if (sb) Promise.all([sb.from('cursos').select('id,nombre,publicado,orden').order('orden'), sb.from('productos').select('curso,meses,precio,activo'), sb.from('ajustes').select('*')]).then(([c, p, a]) => {
-  if (c.data?.length) { CURSOS = c.data.filter(x => x.publicado); st.cursos = st.cursos.filter(x => CURSOS.some(y => y.id === x)); if (!st.cursos.length && CURSOS[0]) st.cursos = [CURSOS[0].id]; }
   if (p.data) PRODUCTOS = p.data;
+  if (c.data?.length) { CURSOS = c.data.filter(x => x.publicado && cursoQueSeCompra(x.id, PRODUCTOS) === x.id); st.cursos = st.cursos.filter(x => CURSOS.some(y => y.id === x)); if (!st.cursos.length && CURSOS[0]) st.cursos = [CURSOS[0].id]; }
   if (a.data) AJUSTES = Object.fromEntries(a.data.map(x => [x.clave, x.valor]));
   const u = waLink(AJUSTES.whatsapp, 'Hola, represento a una institución y quiero información de Zuka.'), w = $('.pi-wa'); if (u) { w.href = u; w.hidden = false; }
   pintaCursos(); if ($('.pc-res')) pinta();
