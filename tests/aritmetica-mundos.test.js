@@ -183,6 +183,18 @@ test('figuras: pocas respuestas valen, cada error tiene aviso, la escena se dibu
   }
 });
 
+// La solución tiene que poder ponerse con las manijas: dentro del recorrido y en un paso de la rejilla.
+test('figuras: la respuesta está al alcance de las manijas', () => {
+  for (const { id, G, p } of usados().filter(j => j.G.figura)) {
+    const sol = G.solve(p);
+    for (const m of G.manijas(p)) arr(m.k).forEach((k, i) => {
+      const mn = arr(m.min)[i] ?? arr(m.min)[0], mx = arr(m.max)[i] ?? arr(m.max)[0], ps = arr(m.paso ?? 1)[i] ?? arr(m.paso ?? 1)[0], v = sol[k];
+      assert.ok(v >= mn - 1e-9 && v <= mx + 1e-9, `${id}: ${k} = ${v} fuera de ${mn}…${mx}`);
+      assert.ok(Math.abs((v - mn) / ps - Math.round((v - mn) / ps)) < 1e-6, `${id}: ${k} = ${v} no cae en la rejilla (paso ${ps})`);
+    });
+  }
+});
+
 test('rótulos: las fichas alcanzan, sobran errores, los lugares no se pisan y solo hay una respuesta', () => {
   for (const { id, G, p } of usados().filter(j => j.G.rotula)) {
     const f = [...G.fichas(p)], m = G.metas(p), sl = G.slots(p);

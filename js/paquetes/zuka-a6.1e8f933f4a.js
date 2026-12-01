@@ -2682,7 +2682,6 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-escenas.js
 //#convertido js/gimnasio-lectura.js
 //#convertido js/gimnasio-mate.js
-//#convertido js/gimnasio-ari-base.js
 //#convertido js/gimnasio-ari-operar.js
 //#convertido js/gimnasio-ari-divisibilidad.js
 //#convertido js/gimnasio-ari-signos.js

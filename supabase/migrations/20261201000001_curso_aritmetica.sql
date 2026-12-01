@@ -13,12 +13,12 @@ on conflict (id) do nothing;
 update public.lecciones l set curso = 'aritmetica', orden = v.orden, prueba = v.prueba
 from (values
   ('alg-0a', 0, true), ('alg-0b', 1, true), ('alg-0c', 2, true), ('exam-alg-0', 3, true),
-  ('resumen-conjuntos', 3, true), ('alg-11', 3, false), ('alg-11b', 4, false), ('alg-11c', 5, false),
-  ('alg-12b', 6, false), ('alg-12c', 7, false), ('alg-12d', 8, false), ('exam-alg-1', 9, false),
-  ('resumen-numeros', 9, false), ('alg-12', 9, false), ('alg-12e', 10, false), ('alg-12f', 11, false),
-  ('alg-13', 12, false), ('alg-13c', 13, false), ('alg-13d', 14, false), ('exam-alg-2', 15, false),
-  ('resumen-razones', 15, false), ('alg-21a', 15, false), ('alg-21b', 16, false), ('alg-22a', 17, false),
-  ('alg-22b', 18, false), ('exam-alg-3', 19, false), ('resumen-potencias', 19, false)
+  ('resumen-conjuntos', 3, true), ('alg-11', 25, false), ('alg-11b', 26, false), ('alg-11c', 27, false),
+  ('alg-12b', 28, false), ('alg-12c', 29, false), ('alg-12d', 30, false), ('exam-alg-1', 31, false),
+  ('resumen-numeros', 31, false), ('alg-12', 31, false), ('alg-12e', 32, false), ('alg-12f', 33, false),
+  ('alg-13', 34, false), ('alg-13c', 35, false), ('alg-13d', 36, false), ('exam-alg-2', 37, false),
+  ('resumen-razones', 37, false), ('alg-21a', 37, false), ('alg-21b', 38, false), ('alg-22a', 39, false),
+  ('alg-22b', 40, false), ('exam-alg-3', 41, false), ('resumen-potencias', 41, false)
 ) v(id, orden, prueba)
 where l.id = v.id;
 -- fin mudadas
@@ -31,6 +31,49 @@ update public.lecciones set prueba = true where id in (
   'alg-14', 'alg-14b', 'alg-14c', 'alg-14d',
   'alg-15', 'exam-alg-progresiones', 'resumen-progresiones');
 -- fin primer mundo
+
+-- ---------- las lecciones de los mundos propios ----------
+-- (spec docs/superpowers/specs/2026-12-01-aritmetica-mundos.md). Aún sin video.
+-- nuevas
+insert into public.lecciones (id, tipo, curso, titulo, orden, prueba, videos) values
+  ('ari-operar-1', 'leccion', 'aritmetica', 'El sistema decimal y el redondeo', 3, false, '{}'),
+  ('ari-operar-2', 'leccion', 'aritmetica', 'Sumar y restar', 4, false, '{}'),
+  ('ari-operar-3', 'leccion', 'aritmetica', 'Multiplicar', 5, false, '{}'),
+  ('ari-operar-4', 'leccion', 'aritmetica', 'Dividir: cociente y residuo', 6, false, '{}'),
+  ('ari-operar-5', 'leccion', 'aritmetica', 'El orden de las operaciones', 7, false, '{}'),
+  ('exam-ari-operar', 'evaluacion', 'aritmetica', 'Evaluación · Operaciones con Naturales', 8, false, '{}'),
+  ('ari-divisibilidad-1', 'leccion', 'aritmetica', 'Múltiplos y divisores', 8, false, '{}'),
+  ('ari-divisibilidad-2', 'leccion', 'aritmetica', 'Criterios de divisibilidad', 9, false, '{}'),
+  ('ari-divisibilidad-3', 'leccion', 'aritmetica', 'Números primos y factorización', 10, false, '{}'),
+  ('ari-divisibilidad-4', 'leccion', 'aritmetica', 'Máximo común divisor', 11, false, '{}'),
+  ('ari-divisibilidad-5', 'leccion', 'aritmetica', 'Mínimo común múltiplo', 12, false, '{}'),
+  ('exam-ari-divisibilidad', 'evaluacion', 'aritmetica', 'Evaluación · Divisibilidad y Primos', 13, false, '{}'),
+  ('ari-signos-1', 'leccion', 'aritmetica', 'Negativos, orden y valor absoluto', 13, false, '{}'),
+  ('ari-signos-2', 'leccion', 'aritmetica', 'Sumar y restar con signos', 14, false, '{}'),
+  ('ari-signos-3', 'leccion', 'aritmetica', 'Multiplicar y dividir con signos', 15, false, '{}'),
+  ('exam-ari-signos', 'evaluacion', 'aritmetica', 'Evaluación · Números con Signo', 16, false, '{}'),
+  ('ari-fracciones-1', 'leccion', 'aritmetica', 'Qué es una fracción', 16, false, '{}'),
+  ('ari-fracciones-2', 'leccion', 'aritmetica', 'Equivalentes, simplificar y comparar', 17, false, '{}'),
+  ('ari-fracciones-3', 'leccion', 'aritmetica', 'Sumar y restar fracciones', 18, false, '{}'),
+  ('ari-fracciones-4', 'leccion', 'aritmetica', 'Multiplicar y dividir fracciones', 19, false, '{}'),
+  ('ari-fracciones-5', 'leccion', 'aritmetica', 'Problemas con fracciones', 20, false, '{}'),
+  ('exam-ari-fracciones', 'evaluacion', 'aritmetica', 'Evaluación · Fracciones', 21, false, '{}'),
+  ('ari-decimales-1', 'leccion', 'aritmetica', 'Décimas, centésimas y milésimas', 21, false, '{}'),
+  ('ari-decimales-2', 'leccion', 'aritmetica', 'Sumar y restar decimales', 22, false, '{}'),
+  ('ari-decimales-3', 'leccion', 'aritmetica', 'Multiplicar y dividir decimales', 23, false, '{}'),
+  ('ari-decimales-4', 'leccion', 'aritmetica', 'Fracciones, decimales y notación científica', 24, false, '{}'),
+  ('exam-ari-decimales', 'evaluacion', 'aritmetica', 'Evaluación · Decimales', 25, false, '{}'),
+  ('ari-logaritmos-1', 'leccion', 'aritmetica', 'Qué es un logaritmo', 41, false, '{}'),
+  ('ari-logaritmos-2', 'leccion', 'aritmetica', 'Leyes de los logaritmos', 42, false, '{}'),
+  ('ari-logaritmos-3', 'leccion', 'aritmetica', 'Potencias, raíces y logaritmos juntos', 43, false, '{}'),
+  ('exam-ari-logaritmos', 'evaluacion', 'aritmetica', 'Evaluación · Logaritmos desde Cero', 44, false, '{}'),
+  ('ari-medidas-1', 'leccion', 'aritmetica', 'Longitud, masa y capacidad', 44, false, '{}'),
+  ('ari-medidas-2', 'leccion', 'aritmetica', 'Área y volumen', 45, false, '{}'),
+  ('ari-medidas-3', 'leccion', 'aritmetica', 'Tiempo y velocidad', 46, false, '{}'),
+  ('exam-ari-medidas', 'evaluacion', 'aritmetica', 'Evaluación · Magnitudes y Medidas', 47, false, '{}')
+on conflict (id) do update set tipo = excluded.tipo, curso = excluded.curso, titulo = excluded.titulo,
+  orden = excluded.orden, prueba = excluded.prueba;
+-- fin nuevas
 
 -- ---------- permisos ----------
 -- La misma regla de la app (INCLUIDOS en js/acceso.js): lo que abre Álgebra, abre también Aritmética.

@@ -1183,7 +1183,7 @@ const WORLDS = (() => {
 
     'ari-decimales': { name: 'Decimales', art: plate('ari-decimales', AMBER, `
       ${F('M56 16h14.4v48h-14.4z', AMBER, .4)}${F('M70.4 16h4.8v24h-4.8z', AMBER, .6)}${L('M56 16h48v48h-48z', INK, 1.1)}${L([1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `M${56 + i * 4.8} 16v48`).join(''), INK, .4)}
-      ${T(28, 44, '0.35', AMBER, 10)}${T(132, 34, '10⁻²', INK, 8)}${T(132, 54, '0.01', INK, 7)}`) },
+      ${D(63, 58, 1.6, AMBER)}${C(72.8, 28, 5, INK, .8)}${C(63, 58, 3.4, INK, .6)}${T(28, 44, '0.35', AMBER, 10)}${T(132, 34, '10⁻²', INK, 8)}${T(132, 54, '0.01', INK, 7)}`) },
 
     'ari-logaritmos': { name: 'Logaritmos desde Cero', art: plate('ari-logaritmos', VIOLET, `
       ${[[46, 58, 4], [60, 52, 10], [74, 42, 20], [88, 26, 36]].map(([x, y, h]) => F(`M${x} ${y}h10v${h > 36 ? 36 : h}h-10z`, VIOLET, .3) + L(`M${x} ${y}h10v${62 - y}h-10z`, INK, .9)).join('')}

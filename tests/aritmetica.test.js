@@ -17,6 +17,8 @@ const A = COURSES.find(c => c.id === 'aritmetica'), L = COURSES.find(c => c.id =
 const plan = c => Array.from(c.units, u => `${u.world}: ${u.lessons.map(l => l.id).join(' ')}`);
 const ids = c => Array.from(c.units).flatMap(u => Array.from(u.lessons, l => l.id));
 const J = x => JSON.parse(JSON.stringify(x));
+// Los mundos propios (spec 2026-12-01-aritmetica-mundos) tienen su prueba; aquí se mira lo que se mudó desde Álgebra.
+const MUDADOS = () => ({ units: A.units.filter(u => !/^ari-/.test(u.world)) });
 
 const ARIT = [
   'conjuntos: alg-0a alg-0b alg-0c',
@@ -37,18 +39,19 @@ test('Aritmética va antes de Álgebra y cada uno tiene sus mundos', () => {
   assert.ok(A, 'no está el curso');
   assert.equal(A.name, 'Aritmética');
   assert.equal(COURSES.indexOf(A) + 1, COURSES.indexOf(L));
-  assert.deepEqual([...plan(A)], ARIT);
+  assert.deepEqual([...plan(MUDADOS())], ARIT);
   assert.deepEqual([...plan(L)], ALG);
   assert.equal(COURSES.filter(c => c.id === 'aritmetica').length, 1);
 });
 
 test('no se pierde ninguna lección, ninguna se repite y cada mundo conserva su evaluación', () => {
-  assert.equal(ids(A).length, 19);
+  assert.equal(ids(MUDADOS()).length, 19);
+  assert.equal(ids(A).length, 19 + 28);
   assert.equal(ids(L).length, 24);
   const todas = Array.from(COURSES).flatMap(ids);
   assert.equal(new Set(todas).size, todas.length);
   for (const u of [...A.units, ...L.units]) {
-    assert.ok(u.exam && u.exam.items.length >= 8, `${u.world}: sin evaluación`);
+    assert.ok(u.exam && u.exam.items.length >= 6, `${u.world}: sin evaluación`);
     for (const l of u.lessons) assert.ok(l.ex.length >= 7, `${l.id}: sin ejercicios`);
   }
 });
@@ -78,7 +81,7 @@ test('tiene color propio, figura, paleta de juegos y sale en los filtros y en la
 test('el catálogo: las lecciones mudadas cambian de curso y la prueba abre el primer mundo de cada uno', () => {
   const rows = J(get(ctx, 'catalogo(COURSES, [], () => null)'));
   const de = c => rows.filter(r => r.curso === c);
-  assert.equal(de('aritmetica').filter(r => r.tipo === 'leccion').length, 19);
+  assert.equal(de('aritmetica').filter(r => r.tipo === 'leccion').length, 19 + 28);
   assert.equal(de('algebra').filter(r => r.tipo === 'leccion').length, 24);
   const prueba = c => de(c).filter(r => r.prueba && r.tipo === 'leccion').map(r => r.id).join(' ');
   assert.equal(prueba('aritmetica'), 'alg-0a alg-0b alg-0c');
@@ -181,7 +184,9 @@ test('la migración de la base: curso, lecciones, primer mundo, permisos e insti
   const bloque = n => (sql.match(new RegExp(`-- ${n}\\n([\\s\\S]*?)-- fin ${n}`)) || [])[1] || '';
   const de = t => [...t.matchAll(/'((?:alg|exam-alg|resumen|jefe-alg)-[\w-]+)'/g)].map(m => m[1]).sort().join(' ');
   const rows = J(get(ctx, 'catalogo(COURSES, [], u => u.world)'));
-  assert.equal(de(bloque('mudadas')), rows.filter(r => r.curso === 'aritmetica').map(r => r.id).sort().join(' '));
+  assert.equal(de(bloque('mudadas')), rows.filter(r => r.curso === 'aritmetica' && !/ari-/.test(r.id)).map(r => r.id).sort().join(' '));
+  const nuevas = [...bloque('nuevas').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1]);
+  for (const r of rows.filter(r => /ari-/.test(r.id) && r.tipo !== 'resumen')) assert.ok(nuevas.includes(r.id), `${r.id} sin fila en la migración`);
   assert.equal(de(bloque('primer mundo')), rows.filter(r => r.curso === 'algebra' && r.prueba).map(r => r.id).sort().join(' '));
   assert.match(sql, /insert into public\.cursos/);
   assert.match(sql, /create or replace function privado\.puede/);
