@@ -21,15 +21,15 @@
     'Pablo cumple las reglas; quizá oigan aves, no usarán teléfonos y, si hace sol, comerán afuera.', 'Cada palabra pequeña cambia lo que se puede o lo que va a pasar.');
 
   const PAN = D('pan-temprano', 'Open day at the bread shop', [
-    'The bread is made early. First, water and sugar are mixed in a big pot. Then milk is added. Next, everything is left on a table. Finally, the bread is cooked in the oven.',
-    'If you come early, you will see the oven. If you are late, all the bread will be sold.']);
+    'The bread is made early. First, water and sugar are mixed in a big pot. Then milk is added. Next, everything is left on a table. Finally, the bread is baked in the oven.',
+    'If you come early, you will see the oven. If you come late, all the bread will be sold out.']);
   reto('modales-2', ['icf-en-modales-2', 'icf-en-modales-3'], 3, 'Visita a la panadería', 'Proceso y condición', 'Una panadería abre sus puertas. Pon en orden su proceso y arma el aviso para no perdértelo.', [
     ['El proceso', 'Sigue las palabras First, Then, Next y Finally.', 'md-fabrica', 'Pon cada paso del pan en su **máquina**, en orden.',
-      { doc: PAN, estaciones: 4, ...F(['Water and sugar are mixed.', 0, 'Es lo que abre el proceso: busca «First».'], ['Milk is added.', 1, 'Busca qué pasa después de «Then».'], ['Everything is left on a table.', 2, 'Busca qué pasa después de «Next».'], ['The bread is cooked in the oven.', 3, 'Busca qué pasa al final.']), bien: 'Mezclar, agregar, dejar y cocinar.' },
-      'Se mezclan agua y azúcar, se agrega la leche, todo se deja sobre una mesa y al final se cocina en el horno.', ['El texto marca el orden con cuatro palabras.', '«Finally» señala el último paso.'], 'mixed, added, left, cooked'],
+      { doc: PAN, estaciones: 4, ...F(['Water and sugar are mixed.', 0, 'Es lo que abre el proceso: busca «First».'], ['Milk is added.', 1, 'Busca qué pasa después de «Then».'], ['Everything is left on a table.', 2, 'Busca qué pasa después de «Next».'], ['The bread is baked in the oven.', 3, 'Busca qué pasa al final.']), bien: 'Mezclar, agregar, dejar y hornear.' },
+      'Se mezclan agua y azúcar, se agrega la leche, todo se deja sobre una mesa y al final se hornea.', ['El texto marca el orden con cuatro palabras.', '«Finally» señala el último paso.'], 'mixed, added, left, baked'],
     ['El aviso', 'Junto al «if» va el presente; en el resultado, «will».', 'md-camino', 'Escoge las ramas **bien dichas** para contar lo que pasa.',
-      { doc: PAN, cruces: [{ antes: 'If you', ramas: ['will come late,', 'come late,'], va: 1 }, { antes: 'the bread', ramas: ['will be sold.', 'will sold.'], va: 0 }],
-        mira: ['Junto al «if», en estas oraciones, el verbo va sin «will».', 'En la pasiva futura hace falta «be» antes del participio.'], bien: 'Quedó: «If you come late, the bread will be sold».' },
-      'Queda «If you come late, the bread will be sold»: presente junto al «if» y «will be sold» en el resultado.', ['Revisa qué verbo va junto al «if».', 'La pasiva en futuro lleva «will be».'], 'come late, will be sold']],
+      { doc: PAN, cruces: [{ antes: 'If you', ramas: ['will come late,', 'come late,'], va: 1 }, { antes: 'all the bread', ramas: ['will be sold out.', 'will sold out.'], va: 0 }],
+        mira: ['Junto al «if», en estas oraciones, el verbo va sin «will».', 'En la pasiva futura hace falta «be» antes del participio.'], bien: 'Quedó: «If you come late, all the bread will be sold out».' },
+      'Queda «If you come late, all the bread will be sold out»: presente junto al «if» y «will be sold out», se agotará, en el resultado.', ['Revisa qué verbo va junto al «if».', 'La pasiva en futuro lleva «will be».'], 'come late, will be sold out']],
     'El pan se mezcla, recibe la leche, reposa y va al horno; si llegas tarde, ya estará vendido.', 'La pasiva cuenta el proceso y «if» avisa lo que pasará.');
 }

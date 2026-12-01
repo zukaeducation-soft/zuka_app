@@ -53,7 +53,7 @@ PI_MUNDOS.push((() => {
     ['No hace falta', '**Don\'t have to** y **doesn\'t have to** quieren decir que no es necesario.'],
     ['Prohibido', '**Mustn\'t** quiere decir que está prohibido.'],
     ['Un consejo', '**Should** es «deberías»: conviene hacerlo; **shouldn\'t**, no conviene.']), [
-    x('md-medidor', '¿Cuánto obliga cada oración? Mueve cada medidor.', { doc: CLUB,
+    x('md-medidor', '¿Qué fuerza tiene cada oración? Mueve cada medidor de «prohibido» a «obligatorio».', { doc: CLUB,
       oraciones: ['You should sleep well.', "You mustn't smoke here.", 'Players have to be on time.', "You don't have to wear a uniform."], meta: [3, 1, 4, 2],
       mira: ['Piensa si «should» es una orden o solo una sugerencia.', '«Mustn\'t» lleva una negación: piensa qué permite.', 'Recuerda qué quiere decir «have to» cuando no lleva negación.', 'Mira las primeras palabras: «don\'t» cambia el sentido de «have to».'],
       bien: 'Prohibido, no hace falta, conviene y obligatorio.' },
@@ -89,14 +89,14 @@ PI_MUNDOS.push((() => {
       luz: [[1, 'Welcome to the Blue Club'], [1, 'your first day'], [3, 'the club gives you one']], bien: 'Escrito, pensado con pistas o ausente.' },
       'Que los padres miran desde el café y lo de la toalla están escritos; que ella es nueva se deduce de la bienvenida; lo del padre no aparece.', 'Busca la palabra principal de cada frase; si no está dicho, mira si dos pistas juntas lo muestran.'),
     x('sella-parrafo', 'Todo está en el texto, **EXCEPTO** una cosa. Ata cada frase a su párrafo o a «No está».', { doc: CLUB,
-      ...T(['The club has a gym.', 0, 'Busca la palabra «gym».'], ["You can't run beside the water.", 1, 'Busca la regla sobre correr.'], ['The floor is wet.', 4, 'Busca la palabra «wet».'], ['The club opens at six.', 6, '¿Algún párrafo habla de la hora en que abren?']),
+      ...T(['The club has a gym.', 0, 'Busca la palabra «gym».'], ["You can't run near the water.", 1, 'Busca la regla sobre correr.'], ['The floor is wet.', 4, 'Busca la palabra «wet».'], ['The club opens at six.', 6, '¿Algún párrafo habla de la hora en que abren?']),
       luz: [[1, 'a gym'], [2, "You mustn't run near the pool"], [5, 'the floor is wet']], bien: 'De la hora de abrir no se dice nada.' },
       'El gimnasio está en el párrafo 1, la regla de correr en el 2 y el piso mojado en el 5; no se dice a qué hora abren.', 'Busca la palabra principal de cada frase; una frase puede decir lo mismo con otras palabras.'),
   ]);
 
   // ------------------------------------------------------------------------------------------------------------- 2 · if and will
   const l2 = leccion('icf-en-modales-2', 'If and will', guion(
-    ['La condición', '**If** es «si»: lo que tiene que pasar primero. Va con el verbo en presente.'],
+    ['La condición', '**If** es «si»: lo que tiene que pasar primero. En las oraciones con will, va con el verbo en presente.'],
     ['El resultado', '**Will** habla de lo que pasará; **won\'t** es «will not», no pasará.'],
     ['Quizá', '**Might** quiere decir que algo puede pasar, pero no es seguro.'],
     ['El orden', 'Puede ir primero el «if» o primero el resultado. La coma va cuando «if» abre.']), [
@@ -176,14 +176,14 @@ PI_MUNDOS.push((() => {
     x('genero-o-cita', '¿La oración es **activa** (alguien hace) o **pasiva** (a algo le hacen)?', { doc: FABRICA, rot: ['activa', 'pasiva'],
       ...F(['Farmers grow cocoa.', 0, 'Quien hace la acción va primero.'], ['The bars were sold.', 1, 'Mira «were» seguido de un participio.'], ['We are mixing sugar.', 0, 'Mira la terminación -ing: nosotros lo estamos haciendo.'], ['The beans are washed.', 1, 'Los granos no lavan nada: algo les pasa.'], ['The guide shows the rooms.', 0, 'Alguien es quien muestra algo.'], ['A shop will be opened.', 1, 'Mira «will be» seguido de un participio.']),
       bien: 'La pasiva lleva be y participio.' },
-      'Son activas «Farmers grow», «We are mixing» y «The guide shows»; pasivas «were sold», «are washed» y «will be opened».', 'La pasiva junta «to be» con un participio. En «we are mixing», quienes van delante mezclan: es activa.'),
+      'Son activas «Farmers grow», «We are mixing» y «The guide shows»; pasivas «were sold», «are washed» y «will be opened».', 'La pasiva junta «to be» con un participio (sold, washed). En cada oración pregúntate: ¿el de adelante hace la acción o la recibe?'),
     x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: FABRICA, nums: [5, 6], rot: DDN,
       ...F(['The bars are wrapped by hand.', 0, 'Busca la palabra «wrapped».'], ['Mariana did not take photos there.', 1, 'Junta la regla de las fotos con lo que hizo ella.'], ['The new shop will sell ice cream.', 2, '¿Se dice qué venderá la tienda nueva?'], ['Hot chocolate was served.', 0, 'Busca la palabra «served».']),
       luz: [[5, 'the bars are wrapped by hand'], [6, 'Photos are not allowed inside the factory, so I drew pictures'], [6, 'hot chocolate was served']], bien: 'Escrito, pensado con pistas o ausente.' },
       'Lo de envolver y servir está escrito; que no pudo tomar fotos se deduce de la regla; del helado no se habla.', 'Busca cada dato; para lo que no está escrito, mira qué se sigue de una regla del texto.'),
-    x('tira-referente', 'Ata cada palabra a aquello de lo que habla.', { doc: FABRICA, texto: '|The pods| are heavy, and |the farmers| cut them. |The beans| are dried before they travel to |the factory|. It is near our town. |Mrs. Ortiz| works there, and she knows every room.',
-      ...T(['«them», en «the farmers cut them»', 0, 'Es algo que se puede cortar y son varios.'], ['«they», en «before they travel»', 2, 'Mira de quién habla la oración justo antes.'], ['«It», en «It is near our town»', 3, 'Es un solo lugar.'], ['«she», en «she knows every room»', 4, 'Es una mujer.']), bien: 'Cada palabra apunta hacia atrás.' },
-      '«Them» son las vainas, «they» los granos, «it» la fábrica y «she» la señora Ortiz.', 'Mira si la palabra habla de uno o de varios y busca antes de ella algo que encaje.'),
+    x('tira-referente', 'Ata cada palabra a aquello de lo que habla.', { doc: FABRICA, texto: '|The pods| are big, and |the farmers| cut them. |The beans| are dried before they travel to |the factory|. It is near our town. |Mrs. Ortiz| works there, and she knows every room.',
+      ...T(['«them», en «the farmers cut them»', 0, 'Es algo que se puede cortar y son varios.'], ['«they», en «before they travel»', 2, 'Mira quién es el sujeto de esa misma oración: ¿qué se seca antes de viajar?'], ['«It», en «It is near our town»', 3, 'Es un solo lugar.'], ['«she», en «she knows every room»', 4, 'Es una mujer.']), bien: 'Cada palabra apunta hacia atrás.' },
+      '«Them» son las mazorcas, «they» los granos, «it» la fábrica y «she» la señora Ortiz.', 'Mira si la palabra habla de uno o de varios y busca antes de ella algo que encaje.'),
   ]);
 
   // ------------------------------------------------------------------------------------------------------------- evaluación

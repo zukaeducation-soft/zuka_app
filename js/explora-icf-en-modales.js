@@ -108,7 +108,7 @@
         ['«It will grow», «it uil gróu»: crecerá.', [3, 4]],
         ["«Won't», «uóunt», es «will not»: no pasará.", [8]],
         ["«If you forget it, it won't grow»: si la olvidas, no crecerá.", [5, 6, 7, 8]],
-        ['Ojo: junto al «if» va el presente; «will» va en el resultado.', [1, 4]],
+        ['Ojo: en estas oraciones con will, junto al «if» va el presente.', [1, 4]],
       ], "Junto al if, presente; en el resultado, will o won't y el verbo sin cambios."),
       toca('Toca la oración **bien** armada.', [1], [['If it will snow, we stay.'], ['If it snows, we will stay.'], ['If it snows, we will stays.']], 'Revisa el verbo junto al «if» y el que sigue a «will».', '«If it snows, we will stay».')],
     ['Might: quizá',
@@ -225,7 +225,7 @@
           ['El participio no cambia: siempre «sent», enviado.', [2, 5, 8]],
           ['La palabra de tiempo avisa: yesterday, today, tomorrow.', [1, 4, 7]],
         ], 'Was o were para el pasado; will be para el futuro; el participio sigue igual.'),
-        margen('Pon al margen cuándo pasa.', ['mañana', 'ayer'], [1, 0], [['The tree was planted.'], ['The tree will be planted.']], '«Will» mira hacia adelante.', 'Was planted es ayer; will be planted, después.')],
+        margen('Pon al margen cuándo pasa.', ['después', 'antes'], [1, 0], [['The tree was planted.'], ['The tree will be planted.']], '«Will» mira hacia adelante.', 'Was planted ya pasó; will be planted, después.')],
     ],
     examen: ['Así lo pregunta el examen',
       examen('En el examen te muestran un **aviso** en pasiva y buscas lo que quiere decir.', ['Bikes are repaired here on Saturdays.', 'You can buy a new bike here.', "You mustn't ride a bike here.", 'The shop is closed on Saturdays.', 'Someone will fix your bike on a Saturday.'], [
