@@ -54,3 +54,16 @@ Inicio, Mis cursos, un curso, un mundo, Tutorías, Tienda y Perfil en claro y os
 1440 px con Álgebra, Preuniversitario y Preicfes. No mide el número de nivel sobre su plato (`.node-n`: se mira a ojo).
 
 No se aplicó de la skill: sus paletas y tipografías sugeridas (manda la identidad de Zuka) ni lo que es de apps nativas.
+
+## Platillos y láminas (2026-12-01, pedido del usuario: «también a las figuras de los mundos y a los platillos»)
+
+Cada mundo teñía sus platillos y su lámina de un solo tono (uno todo lima, otro todo cian). Ahora son iguales en todos:
+
+- **Platillos** (niveles, evaluación, el que va bajo la figura de un curso o componente y el de resultados): el aro es el
+  degradado de la marca (`--pl-aro`), el canto su versión honda (`--pl-canto`) y el pozo azul profundo `#0c2344` (blanco en
+  claro). Por hacer: número claro sobre el pozo; el que toca: pozo claro `#eaf8ff`; hecho: pozo `#082344` con la marca en
+  blanco; cerrado: gris, como antes. Los platos de los días de la semana no cambian (su fuego es un estado).
+- **Láminas** (`.world-art`, `.wnode-art`): fondo `#0c2a55` → `#030a14`, dibujo en `#eaf3ff` y un solo acento, cian; en tema
+  claro, papel `#ffffff` → `#dcebff`, tinta `#082344` y acento azul `#0061f2`.
+
+El tono de cada mundo (`MUNDO_TINTAS`) queda para sus rótulos y detalles.

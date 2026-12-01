@@ -331,6 +331,36 @@ h3 { font-weight: 600; }
   :where(.hm-filtros button, .hm-vertodos, .node-wrap, .comp-card, .mc-row):active, .hm .hc-card:active, .learn.cv .wnode-wrap:active { scale: none; }
 }
 
+/* ---------- platillos y láminas con la identidad (pedido del 2026-12-01; spec 2026-12-01-identidad-zuka) ----------
+   Antes cada mundo teñía sus platillos y su lámina de un solo tono. Ahora todos llevan lo mismo: el aro del platillo es el
+   degradado de la marca (azul, cian, turquesa, lima), el pozo es azul profundo (o blanco en claro) y la lámina va sobre
+   azul profundo con su dibujo en tinta clara y un solo acento (cian; azul en tema claro). */
+.node, .hc-plato, .comp-plato, .fin-plato {
+  --pl-aro: linear-gradient(100deg, #0066ff 0%, #00c9ef 36%, #00c990 68%, #78e600 100%);
+  --pl-canto: linear-gradient(90deg, #003d99 0%, #00788f 36%, #007856 68%, #488a00 100%);
+  --pl-borde: rgba(3, 10, 20, .5);
+}
+:is(.node, .hc-plato, .comp-plato, .fin-plato) .pl-lado { background: var(--pl-canto); }
+:is(.node, .hc-plato, .comp-plato, .fin-plato) .pl-cara { background:
+    radial-gradient(40% 22% at 36% 20%, rgba(255, 255, 255, .5), transparent 70%),
+    radial-gradient(34% 32% at 50% 56%, var(--pl-pozo) 0 88%, var(--pl-borde) 97%, transparent 100%),
+    var(--pl-aro); }
+/* niveles: por hacer, el que toca, hecho y cerrado */
+.node { --pl-pozo: #0c2344; --pl-tinta: #f2f7ff; }
+:root[data-theme="light"] .node { --pl-pozo: #ffffff; --pl-tinta: #082344; --pl-borde: rgba(8, 35, 68, .28); }
+.node.current, :root[data-theme="light"] .node.current { --pl-pozo: #eaf8ff; --pl-tinta: #082344; }
+.node.done, :root[data-theme="light"] .node.done { --pl-pozo: #082344; --pl-tinta: #ffffff; }
+.node.locked, :root[data-theme="light"] .node.locked { --pl-aro: linear-gradient(var(--pl), var(--pl)); --pl-canto: linear-gradient(color-mix(in srgb, var(--pl) 60%, #000), color-mix(in srgb, var(--pl) 60%, #000));
+  --pl-pozo: var(--bg); --pl-tinta: var(--locked); }
+.node.current::after { border-color: #00c9ef; }
+/* el platillo bajo la figura de un curso o de un componente: pozo azul profundo (blanco en claro) */
+.hc-plato, .comp-plato { --pl-pozo: #0c2344; }
+:root[data-theme="light"] :is(.hc-plato, .comp-plato) { --pl-pozo: #eaf4ff; --pl-borde: rgba(8, 35, 68, .28); }
+/* láminas de los mundos */
+.world-art, .wnode-art { --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-ac: #00c9ef; }   /* el mismo acento en todos los mundos: cian */
+:root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art { --plate-bg0: #ffffff; --plate-bg1: #dcebff; --plate-ink: #082344; --plate-ac: #0061f2; }   /* en papel claro, el azul */
+.world-card, .learn.cv .wnode-wrap:not(:has(.wnode.current)) { border-color: var(--line); }
+
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }
   .hm .hc-card, .btn { transition: none; }
