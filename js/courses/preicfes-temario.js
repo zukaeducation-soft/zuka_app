@@ -56,6 +56,7 @@ const PI_TEMARIO = {
     ['icf-cn-atomo', 'Átomo y Enlaces', ['El átomo y la tabla periódica', 'Tipos de enlace'], 'Químico'],
     ['icf-cn-energia', 'Energía y Calor', ['Energía mecánica', 'Calor y temperatura'], 'Físico'],
     ['icf-cn-celula', 'Célula y Organismos', ['Célula y transporte', 'Sistemas del cuerpo y homeostasis', 'Del ADN a la proteína'], 'Biológico'],
+    ['icf-cn-organelos', 'Dentro de la Célula', ['Las partes de la célula', 'Respiración celular', 'Fotosíntesis', 'Alimento y enzimas'], 'Biológico'],
     ['icf-cn-reacciones', 'Reacciones y Cantidades', ['Reacciones y conservación', 'Estequiometría', 'Ácidos, bases y pH'], 'Químico'],
     ['icf-cn-ecosistemas', 'Ecosistemas y Energía', ['Cadenas y pirámides tróficas', 'Ciclos de la materia', 'Relaciones entre especies'], 'Biológico'],
     ['icf-cn-gases', 'Gases y Disoluciones', ['Leyes de los gases', 'Concentración'], 'Químico'],

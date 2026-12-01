@@ -1,5 +1,284 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/explora-icf-lc-bases.js
+// Preicfes · Lectura Crítica · mundo base «Leer por Partes» (spec 2026-11-30-preicfes-lc-bases): explicación de cada lección,
+// desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso), con la escena «hoja»: el texto es la escena. Los «Tu turno»
+// se hacen sobre el texto (subrayar, tachar, poner una nota al margen); solo la práctica del examen trae opciones A–D. Textos
+// breves propios, distintos de los de los ejercicios (js/courses/preicfes-lc-bases.js).
+{
+  const ABCD = ['A', 'B', 'C', 'D'];
+
+  // ------------------------------------------------------------------------------------------- 1 · tema e idea principal
+  xpLec('icf-lc-bases-1', [
+    ['Tema e idea principal',
+      xpMira('hoja', 'El **tema** dice de qué habla un texto. La **idea principal** dice qué afirma el texto sobre ese tema.', { paras: [['Las abejas visitan miles de flores al día.'], ['Al pasar de una a otra, llevan polen.'], ['Sin ese polen, muchas plantas no darían fruto.']] }, [
+        ['El tema es fácil de ver: las abejas.', { luz: [0], nota: { 0: 'tema' } }],
+        ['Pero ¿qué dice el texto de las abejas?', {}],
+        ['Que llevan polen de una flor a otra.', { luz: [1] }],
+        ['Y que sin ese polen muchas plantas no darían fruto.', { luz: [2] }],
+        ['La idea principal: las abejas ayudan a que las plantas den fruto.', { luz: [1, 2], nota: { 2: 'idea principal' } }],
+      ], 'El tema dice de qué habla el texto; la idea principal, qué dice de ese tema.'),
+      xpHaz('hoja', 'Subraya la oración que dice la **idea principal**: las demás son ejemplos.', { modo: 'toca', meta: [0], paras: [['Los perros hacen muchos trabajos.', 'Guían a personas que no ven,', 'buscan gente bajo los escombros', 'y cuidan rebaños.']], pista: 'Esa es un ejemplo. Busca la oración que reúne a todas las demás.' }, 'Los tres trabajos son ejemplos de la primera oración: los perros hacen muchos trabajos.')],
+    ['Dónde se esconde la idea',
+      xpMira('hoja', 'La idea principal suele estar **al comienzo** o **al final**. Es la oración que recoge a las demás.', { paras: [['Antes, en la vereda, los niños estudiaban con velas.'], ['El año pasado llegaron paneles solares a cada casa.'], ['Ahora hay luz para leer y la tienda abre de noche.'], ['La energía del sol cambió la vida de la vereda.']] }, [
+        ['A veces la idea principal va primero y después vienen los ejemplos.', {}],
+        ['Otras veces llega al final, después de contar lo que pasó.', {}],
+        ['Aquí las tres primeras cuentan los hechos: antes, la llegada y ahora.', { luz: [0, 1, 2] }],
+        ['La última los recoge todos: esa es la idea principal.', { luz: [3], nota: { 3: 'idea principal' } }],
+        ['Pregúntale a cada oración: ¿esta resume a las otras?', {}],
+      ], 'La idea principal suele estar al comienzo o al final: es la oración que recoge a las demás.'),
+      xpHaz('hoja', 'Subraya la oración que **recoge** a las demás.', { modo: 'toca', meta: [3], paras: [['El parque tenía basura en los prados.'], ['Los vecinos hicieron una jornada de limpieza.'], ['Sembraron flores y pintaron las bancas.'], ['Entre todos, el parque volvió a ser un lugar bonito.']], pista: 'Esa cuenta un solo hecho. Busca la que dice lo que lograron todos esos hechos juntos.' }, 'La última recoge la basura, la limpieza y las flores: el parque volvió a ser bonito.')],
+    ['Ni detalle ni exageración',
+      xpMira('hoja', 'Una buena idea principal tiene la **talla justa**: no se queda en un detalle ni dice más que el texto.', { letras: ['texto', '1', '2', '3'], paras: [['Las lluvias dañaron la vía y varias veredas quedaron incomunicadas una semana.'], ['La vía se dañó.'], ['Las lluvias dejaron incomunicadas varias veredas.'], ['Las lluvias destruyeron todo el país.']] }, [
+        ['Arriba, el texto. Abajo, tres resúmenes.', { luz: [0] }],
+        ['El primero es cierto, pero se queda en una parte: un detalle.', { luz: [1], nota: { 1: 'detalle' } }],
+        ['El tercero dice «todo el país»: el texto habla de varias veredas.', { luz: [3], nota: { 3: 'exagera' } }],
+        ['El segundo cubre todo el texto sin agregar nada: es el justo.', { luz: [2], nota: { 2: 'justa' } }],
+        ['Desconfía de palabras como «todo», «siempre» o «nunca».', {}],
+      ], 'La idea justa cubre todo el texto; un detalle se queda corto y una exageración dice más de lo escrito.'),
+      xpHaz('hoja', '«El colegio abrió una biblioteca con libros de las familias y los niños leen más». Pon al margen la talla de cada resumen.', { modo: 'margen', rotulos: ['justa', 'dice de más', 'se queda en un detalle'], meta: [2, 0, 1], paras: [['Las familias donaron libros.'], ['Una biblioteca nueva hizo que los niños leyeran más.'], ['Ahora todos los niños del país leen.']], pista: 'Ese resumen no tiene esa talla. Compara cuánto del texto cubre cada uno.' }, 'Los libros donados son un detalle; «todos los niños del país» exagera; la del medio es la justa.')],
+    ['Ahora sí, un problema',
+      xpHaz('hoja', 'Subraya la oración que dice la idea principal de **todo** el texto.', { modo: 'toca', meta: [4], paras: [['Doña Inés vende empanadas en la esquina del colegio.', 'Las hace desde las cuatro de la mañana.'], ['Con ese negocio pagó el estudio de sus tres hijos.'], ['Hoy uno es enfermero y otra, profesora.'], ['Su puesto de empanadas le cambió el futuro a su familia.']], pista: 'Esa oración cuenta un hecho. Busca la que reúne todo lo que pasó.' }, 'La última oración recoge todo: el puesto de empanadas le cambió el futuro a su familia.')],
+  ], 'El tema es de qué habla el texto; la idea principal, qué dice de él, con la talla justa.');
+
+  xpAmplia('icf-lc-bases-1', {
+    conecta: null,
+    desde: [
+      ['Desde cero: de qué habla un texto',
+        xpMira('hoja', 'Antes de responder nada, una pregunta sencilla: **¿de qué hablan todas las oraciones?** Eso es el tema.', { paras: [['Título: Gatos de día, gatos de noche'], ['Los gatos duermen casi todo el día.'], ['Cazan de noche, cuando hay silencio.'], ['Por eso, de día, buscan un rincón tibio.']] }, [
+          ['Antes de leer, el título ya avisa de qué se va a hablar.', { luz: [0], nota: { 0: 'el aviso' } }],
+          ['Tres oraciones. ¿De qué hablan todas?', { luz: [1, 2, 3] }],
+          ['La primera habla de gatos que duermen; la segunda, de gatos que cazan.', { luz: [1, 2] }],
+          ['La tercera, de gatos que buscan dónde dormir.', { luz: [3] }],
+          ['Todas hablan de lo mismo, como anunciaba el título: los gatos. Ese es el tema.', { luz: [0, 1, 2, 3], nota: { 1: 'tema: los gatos' } }],
+        ], 'El tema es de qué hablan todas las oraciones. El título suele anunciarlo antes de leer.'),
+        xpHaz('hoja', 'Pon al margen el **tema** de cada grupo de oraciones.', { modo: 'margen', rotulos: ['la lluvia', 'un partido', 'las abejas'], meta: [0, 2, 1], paras: [['Ayer llovió toda la tarde.', 'Las calles se llenaron de charcos.'], ['Las abejas visitan las flores.', 'Con el néctar hacen miel.'], ['El partido terminó dos a uno.', 'El gol llegó en el último minuto.']], pista: 'Ese no es el tema de ese grupo. Mira de qué hablan sus dos oraciones.' }, 'Cada grupo habla de una sola cosa: la lluvia, las abejas y un partido.'),
+        xpHaz('hoja', 'Una oración se coló. Subraya la que **no habla del tema**.', { modo: 'toca', meta: [2], paras: [['El río Magdalena es el principal río de Colombia.'], ['Atraviesa el país de sur a norte.'], ['Mi primo tiene una bicicleta roja.'], ['Desemboca en el mar Caribe, cerca de Barranquilla.']], pista: 'Esa sí habla del río. Busca la que habla de otra cosa.' }, 'Todas hablan del río Magdalena, menos la de la bicicleta.')],
+    ],
+    despues: [
+      ['Más difícil: la idea que no está escrita',
+        xpMira('hoja', 'A veces **ninguna oración** dice la idea principal. Entonces hay que armarla con lo que tienen en común todas.', { paras: [['En marzo, la quebrada se secó.'], ['En abril, se murieron los peces.'], ['En mayo, los vecinos tuvieron que comprar agua.']] }, [
+          ['Ninguna de las tres resume a las otras.', {}],
+          ['Hay que juntarlas: ¿qué tienen en común?', { luz: [0, 1, 2] }],
+          ['Todo empezó cuando la quebrada se secó.', { luz: [0], nota: { 0: 'la causa' } }],
+          ['Los peces y la compra de agua son sus consecuencias.', { luz: [1, 2] }],
+          ['Idea armada: la sequía de la quebrada trajo problemas al pueblo.', { luz: [0, 1, 2] }],
+        ], 'Si ninguna oración dice la idea principal, se arma juntando lo que tienen en común todas.'),
+        xpHaz('hoja', '«El bus pasa cada hora. La carretera tiene huecos. El puesto de salud queda a dos horas.» **Tacha** las dos que no sirven como idea principal.', { modo: 'tacha', meta: [1, 2], paras: [['Llegar a los servicios es difícil en la vereda.'], ['El bus es amarillo.'], ['En la vereda nadie se enferma.']], pista: 'Esa sí junta las tres oraciones. Tacha las que no salen del texto.' }, 'La idea armada es que llegar a los servicios es difícil. El color del bus no está y que nadie se enferme es inventado.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen, la idea principal se pregunta así: «¿Cuál enunciado expresa mejor la idea principal del texto?».', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['La radio comunitaria transmite las noticias de la vereda, avisa cuándo llega el médico y pone la música de las fiestas. Para muchos, es la voz del pueblo.'], ['La radio pone música en las fiestas.'], ['La radio comunitaria es la voz que une al pueblo.'], ['Todas las radios del país son comunitarias.'], ['El médico llega a la vereda.']] }, [
+        ['Primero, el tema: la radio comunitaria.', { luz: [0] }],
+        ['La A es un detalle: la música es solo una de las tres cosas.', { luz: [1], nota: { 1: 'detalle' } }],
+        ['La C exagera: el texto habla de una radio, no de todas.', { luz: [3], nota: { 3: 'exagera' } }],
+        ['La D no habla del tema: habla del médico.', { luz: [4], nota: { 4: 'otro tema' } }],
+        ['La B recoge todo el texto. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Descarta los detalles, las exageraciones y lo que habla de otro tema: queda la idea justa.'),
+      xpHaz('hoja', '«Los manglares frenan las olas y son casa de peces y cangrejos. Sin ellos, la costa quedaría desprotegida.» Toca la idea principal.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['Los cangrejos viven en los manglares.'], ['Los manglares protegen la costa y la vida que hay en ella.'], ['Todas las costas del mundo tienen manglares.'], ['Las olas son muy fuertes.']], pista: 'Esa opción es un detalle o dice de más. Busca la que recoge todo el texto.' }, 'Los manglares protegen la costa y a los animales: eso recoge las dos oraciones.')],
+    cierre: 'El tema es de qué habla el texto; la idea principal, qué dice de él: al comienzo, al final o armada, con la talla justa.',
+  });
+
+  // ------------------------------------------------------------------------------------- 2 · palabras que no conozco
+  xpLec('icf-lc-bases-2', [
+    ['Las pistas alrededor',
+      xpMira('hoja', 'El texto deja **pistas** junto a la palabra difícil: la explica, da un ejemplo o dice lo contrario.', { paras: [['La niña era', 'tímida:', 'casi nunca hablaba en clase.'], ['Hay animales', 'nocturnos,', 'como el búho y el murciélago.'], ['El arcoíris es', 'efímero;', 'las montañas, en cambio, duran siempre.']] }, [
+        ['Tímida: lo que sigue a los dos puntos la explica.', { luz: [1, 2], nota: { 0: 'explica' } }],
+        ['Nocturnos: el búho y el murciélago son ejemplos.', { luz: [4, 5], nota: { 1: 'ejemplo' } }],
+        ['Efímero: «en cambio» lo opone a algo que dura siempre.', { luz: [7, 8], nota: { 2: 'contraste' } }],
+        ['Así se sabe que efímero es lo que dura poco.', { sello: { 7: 'dura poco' } }],
+        ['Ojo: «como» también compara con algo de otra clase: «suave como una almohada».', {}],
+        ['Explicación, ejemplo, comparación y contraste: pistas distintas.', {}],
+      ], 'Las pistas están alrededor de la palabra: una explicación, un ejemplo o un contraste.'),
+      xpHaz('hoja', 'Pon al margen qué tipo de pista ayuda en cada oración.', { modo: 'margen', rotulos: ['contrasta', 'explica', 'da un ejemplo'], meta: [1, 2, 0], paras: [['La fruta estaba', 'madura,', 'es decir, lista para comer.'], ['Hay deportes', 'acuáticos,', 'como la natación y el remo.'], ['Juan es', 'locuaz;', 'su hermano, en cambio, casi no habla.']], pista: 'Esa pista es de otro tipo. Mira la palabra que viene después: «es decir», «como» o «en cambio».' }, '«Es decir» explica, «como» da ejemplos y «en cambio» contrasta.')],
+    ['Palabras que apuntan',
+      xpMira('hoja', 'Palabras como **lo**, **ella**, **esos** o **uno** no dicen nada solas: **apuntan** a algo dicho antes.', { paras: [['Laura', 'encontró', 'un perro', 'en la calle.'], ['Lo', 'llevó a su casa', 'y le puso agua.']] }, [
+        ['¿Qué llevó Laura a su casa? El texto dice «lo».', { luz: [4] }],
+        ['Busca hacia atrás algo masculino y singular.', {}],
+        ['«Un perro»: es masculino, es uno y se puede llevar.', { luz: [2, 4], sello: { 4: 'el perro' } }],
+        ['Ponlo en su lugar: «llevó el perro a su casa». Tiene sentido.', {}],
+      ], 'Una palabra que apunta se entiende buscando hacia atrás lo que concuerda en género, número y sentido.'),
+      xpHaz('hoja', 'Subraya a qué apunta **«ella»** en «… y ella les dio la bienvenida».', { modo: 'toca', meta: [2], paras: [['Los niños', 'llegaron a la escuela.', 'La maestra', 'los esperaba en la puerta', 'y ella les dio la bienvenida.']], pista: 'Debe ser femenino, singular y poder dar la bienvenida.' }, '«Ella» es femenino y singular, y quien da la bienvenida es la maestra.')],
+    ['Probar el significado',
+      xpMira('hoja', 'Una palabra puede tener **varios significados**. Se queda el que encaja en la oración.', { paras: [['Me senté en el', 'banco', 'del parque.'], ['Fui al', 'banco', 'a pagar la luz.']] }, [
+        ['La misma palabra, dos veces: banco.', { luz: [1, 4] }],
+        ['En el parque, un banco es un asiento.', { luz: [0, 1, 2], nota: { 0: 'asiento' } }],
+        ['Para pagar, un banco es una entidad de dinero.', { luz: [3, 4, 5], nota: { 1: 'entidad' } }],
+        ['La prueba: cambia la palabra por el significado y lee toda la oración.', {}],
+      ], 'Se prueba cada significado dentro de la oración: se queda el que no cambia el sentido.'),
+      xpHaz('hoja', 'Pon al margen qué quiere decir **«pesado»** en cada oración.', { modo: 'margen', rotulos: ['muy profundo', 'que pesa mucho', 'cansón, aburrido'], meta: [1, 2, 0], paras: [['La maleta estaba', 'pesada.'], ['El viaje fue', 'pesado', 'y largo.'], ['Tenía un sueño', 'pesado', 'y no oyó la alarma.']], pista: 'Ese significado no encaja en esa oración. Ponlo en lugar de la palabra y léela.' }, 'La maleta pesa, el viaje cansa y el sueño es profundo.')],
+    ['Ahora sí, un problema',
+      xpHaz('hoja', 'No sabes qué es **reciclar**. Subraya el trozo que lo explica.', { modo: 'toca', meta: [1], paras: [['En la escuela aprendimos a reciclar:', 'transformar el papel y el plástico usados en cosas nuevas', 'en vez de botarlos.']], pista: 'Ese trozo no dice qué es reciclar. Mira lo que viene justo después de los dos puntos.' }, 'Los dos puntos anuncian la explicación: reciclar es transformar lo usado en cosas nuevas.')],
+  ], 'No te detengas: busca la pista alrededor, tira el hilo hacia atrás y prueba el significado en la oración.');
+
+  xpAmplia('icf-lc-bases-2', {
+    conecta: 'icf-lc-bases-1',
+    desde: [
+      ['Desde cero: no te detengas',
+        xpMira('hoja', 'Una palabra que no conoces **no es una pared**. Sigue leyendo: casi siempre la explicación está al lado.', { paras: [['El cóndor es un ave', 'carroñera:', 'se alimenta de animales muertos.'], ['La guadua', '(una caña gigante)', 'crece en el Eje Cafetero.']] }, [
+          ['En la lección anterior buscamos el tema. Ahora, una palabra rara: carroñera.', { luz: [1] }],
+          ['Muchos dejan de leer aquí. No hace falta.', {}],
+          ['Sigue leyendo: los dos puntos traen la explicación.', { luz: [2] }],
+          ['Carroñera: que se alimenta de animales muertos.', { luz: [1, 2], sello: { 1: 'come animales muertos' } }],
+          ['Los paréntesis también aclaran: la guadua es una caña gigante.', { luz: [3, 4], sello: { 4: 'aclara' } }],
+        ], 'Ante una palabra rara, sigue leyendo: la explicación suele estar al lado.'),
+        xpHaz('hoja', 'No sabes qué es una **vereda**. Subraya el trozo que lo explica.', { modo: 'toca', meta: [1], paras: [['Mi tía vive en una vereda,', 'una zona del campo con casas separadas,', 'a una hora del pueblo.']], pista: 'Ese trozo no dice qué es una vereda. Busca el que viene justo después de la palabra.' }, 'Después de la coma viene la explicación: una zona del campo con casas separadas.'),
+        xpHaz('hoja', 'Subraya la palabra que el texto explica con **«es decir»**.', { modo: 'toca', meta: [1], paras: [['El río estaba', 'crecido,', 'es decir,', 'tenía mucha más agua que de costumbre.']], pista: 'Esa no es la palabra que se explica. Busca la que va justo antes de «es decir».' }, '«Es decir» explica la palabra anterior: crecido, con mucha más agua que de costumbre.')],
+    ],
+    despues: [
+      ['Más difícil: palabras que no se dicen en serio',
+        xpMira('hoja', 'A veces una expresión **no se dice en serio**: no hay que leerla al pie de la letra.', { paras: [['Esa noticia', 'cayó como un baldado de agua fría', 'en la familia.']] }, [
+          ['¿Alguien echó agua fría? No.', { luz: [1] }],
+          ['Es una forma de decir: la noticia llegó de golpe y dolió.', { sello: { 1: 'sorpresa triste' } }],
+          ['La pista es la situación: una noticia y una familia.', { luz: [0, 2] }],
+          ['Pregúntate qué sentiría alguien en esa situación.', {}],
+        ], 'Si una expresión no tiene sentido al pie de la letra, piensa qué se quiere decir en esa situación.'),
+        xpHaz('hoja', 'Pon al margen qué quiere decir cada expresión.', { modo: 'margen', rotulos: ['lo regañó', 'es muy hábil', 'se puso muy nervioso'], meta: [1, 2, 0], paras: [['Mi abuelo tiene', 'manos de oro', 'para arreglar radios.'], ['Antes del examen,', 'se le hizo un nudo en el estómago.'], ['El profesor', 'le jaló las orejas', 'por llegar tarde.']], pista: 'Esa no es la idea de esa expresión. Piensa en la situación de la oración.' }, 'Manos de oro es ser hábil; el nudo en el estómago son los nervios; jalar las orejas es regañar.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Se pregunta: «En el texto, la palabra **húmedo** significa». Se prueba cada opción en la oración.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['El bosque de niebla es húmedo: las nubes lo atraviesan casi todos los días.'], ['Seco'], ['Con mucha agua en el aire'], ['Muy oscuro'], ['Lleno de animales']] }, [
+        ['Los dos puntos traen la pista: las nubes lo atraviesan.', { luz: [0] }],
+        ['La A dice lo contrario: con nubes todos los días no es seco.', { luz: [1], nota: { 1: 'contrario' } }],
+        ['La C y la D pueden ser ciertas de un bosque, pero no son lo que dice la palabra.', { luz: [3, 4], nota: { 3: 'otra idea', 4: 'otra idea' } }],
+        ['La B encaja con la pista: nubes es agua en el aire. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'La opción correcta encaja con la pista del texto y no cambia el sentido de la oración.'),
+      xpHaz('hoja', '«Tras la sequía, el río quedó exhausto: apenas un hilo de agua bajaba entre las piedras.» Toca lo que significa **exhausto** aquí.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['Muy limpio'], ['Casi sin agua'], ['Muy ruidoso'], ['Lleno de peces']], pista: 'Esa opción no encaja con «apenas un hilo de agua». Lee lo que viene después de los dos puntos.' }, 'Después de los dos puntos dice que apenas bajaba un hilo de agua: exhausto es casi sin agua.')],
+    cierre: 'Ante una palabra rara, sigue leyendo: busca la pista, tira el hilo hacia atrás y prueba el significado en la oración.',
+  });
+
+  // ------------------------------------------------------------------------------------------ 3 · conectores básicos
+  xpLec('icf-lc-bases-3', [
+    ['Sumar y oponer',
+      xpMira('hoja', 'Algunos conectores **suman** una idea y otros la **oponen**.', { paras: [['Ana estudia de día', 'y además', 'trabaja de noche.'], ['Ana estudia mucho;', 'sin embargo,', 'perdió el examen.']] }, [
+        ['«Y además» suma: Ana hace las dos cosas.', { luz: [1], nota: { 0: 'suma' } }],
+        ['«Sin embargo» opone: se esperaba otra cosa.', { luz: [4], nota: { 1: 'opone' } }],
+        ['Quien estudia mucho debería pasar. Por eso sorprende.', { luz: [3, 5] }],
+        ['Otros que suman: también, y. Otros que oponen: pero, en cambio.', {}],
+      ], '«Y», «además» y «también» suman; «pero», «sin embargo» y «en cambio» oponen.'),
+      xpHaz('hoja', 'Pon al margen qué hace el conector de cada oración.', { modo: 'margen', rotulos: ['opone', 'suma'], meta: [1, 0], paras: [['El pan estaba caliente', 'y además', 'era barato.'], ['El pan estaba caliente,', 'pero', 'se había quemado.']], pista: 'Ese conector hace otra cosa. ¿Lo segundo se agrega a lo primero o va en contra?' }, '«Y además» agrega algo bueno; «pero» presenta algo en contra.')],
+    ['Ejemplo y orden',
+      xpMira('hoja', 'Hay conectores que traen un **ejemplo** y otros que ponen las cosas **en orden**.', { paras: [['Hay frutas de clima frío,', 'por ejemplo,', 'la fresa y la mora.'], ['Primero', 'se lava la fruta;', 'luego', 'se pica;', 'finalmente', 'se sirve.']] }, [
+        ['«Por ejemplo» trae casos de lo que se acaba de decir.', { luz: [1, 2], nota: { 0: 'ejemplo' } }],
+        ['«Primero», «luego» y «finalmente» ordenan en el tiempo.', { luz: [3, 5, 7], nota: { 1: 'orden' } }],
+        ['Con ellos se sabe qué va antes y qué va después.', {}],
+        ['Para ordenar razones se usa «en primer lugar» y «en segundo lugar».', {}],
+      ], '«Por ejemplo» y «como» traen un caso; «primero», «luego» y «finalmente» ordenan.'),
+      xpHaz('hoja', 'Subraya el conector que anuncia un **ejemplo**.', { modo: 'toca', meta: [1], paras: [['Hay deportes de equipo,', 'como', 'el fútbol,', 'y además', 'deportes individuales.']], pista: 'Ese no presenta un caso. Busca la palabra que va justo antes del fútbol.' }, '«Como» presenta el fútbol como ejemplo de deporte de equipo.')],
+    ['Ahora sí, un problema',
+      xpHaz('hoja', 'Pon al margen qué hace cada párrafo según el conector con que empieza.', { modo: 'margen', rotulos: ['muestra lo contrario', 'agrega otra razón', 'presenta una consecuencia'], meta: [1, 2, 0], paras: [['Además,', 'la bicicleta no contamina.'], ['Por eso,', 'cada vez más gente la usa.'], ['Sin embargo,', 'faltan ciclorrutas seguras.']], pista: 'Ese no es el oficio de ese conector. Léelo y di si suma, concluye u opone.' }, '«Además» agrega, «por eso» concluye y «sin embargo» opone.')],
+  ], 'Los conectores dicen cómo se unen las ideas: suman, oponen, explican, concluyen, dan ejemplos u ordenan.');
+
+  xpAmplia('icf-lc-bases-3', {
+    conecta: 'icf-lc-bases-2',
+    desde: [
+      ['Desde cero: qué es un conector',
+        xpMira('hoja', 'Un **conector** es una palabra que une dos ideas y dice **cómo** se relacionan, como una bisagra.', { paras: [['Llovió mucho.', 'Por eso', 'se suspendió el partido.']] }, [
+          ['Antes leímos palabras sueltas. Ahora miramos las que unen ideas.', {}],
+          ['Dos ideas: llovió y se suspendió el partido.', { luz: [0, 2] }],
+          ['En medio hay una bisagra: «por eso».', { luz: [1] }],
+          ['Dice que lo segundo pasó a causa de lo primero.', { sello: { 1: 'consecuencia' } }],
+          ['Si cambias la bisagra, cambia la relación entre las ideas.', {}],
+        ], 'Un conector une dos ideas y dice cómo se relacionan.'),
+        xpHaz('hoja', 'Subraya el **conector** que une estas dos ideas.', { modo: 'toca', meta: [1], paras: [['Quería ir al río,', 'pero', 'empezó a llover.']], pista: 'Ese trozo es una idea. Busca la palabra pequeña que las une.' }, '«Pero» une las dos ideas: quería ir y empezó a llover.')],
+      ['Por qué y entonces: causa y consecuencia',
+        xpMira('hoja', 'Otros conectores dicen **por qué** pasa algo (la causa) o **qué resulta** (la consecuencia).', { paras: [['El puente se cayó', 'porque', 'el río creció.'], ['El río creció;', 'por eso', 'el puente se cayó.']] }, [
+          ['La misma historia, contada de dos maneras.', {}],
+          ['«Porque» presenta la causa: el río creció.', { luz: [1, 2], nota: { 0: 'causa' } }],
+          ['«Por eso» presenta la consecuencia: el puente se cayó.', { luz: [4, 5], nota: { 1: 'consecuencia' } }],
+          ['Causa: porque, pues, ya que. Consecuencia: por eso, así que, por lo tanto.', {}],
+        ], '«Porque», «pues» y «ya que» dan la causa; «por eso», «así que» y «por lo tanto», la consecuencia.'),
+        xpHaz('hoja', 'Pon al margen qué presenta el conector en cada oración.', { modo: 'margen', rotulos: ['la consecuencia', 'la causa'], meta: [1, 0], paras: [['No salimos', 'porque', 'hacía frío.'], ['Hacía frío,', 'así que', 'no salimos.']], pista: 'Ese no es. ¿Lo que sigue al conector dice por qué pasó o qué resultó?' }, '«Porque» da la causa (el frío); «así que» da la consecuencia (no salir).')],
+    ],
+    despues: [
+      ['Más difícil: «aunque» y lo que de verdad importa',
+        xpMira('hoja', '**«Aunque»** reconoce algo, pero lo importante viene en la **otra parte** de la oración.', { paras: [['Aunque', 'el camino era largo,', 'llegamos a tiempo.']] }, [
+          ['«Aunque» reconoce algo: el camino era largo.', { luz: [0, 1] }],
+          ['Pero lo que importa viene después: llegamos a tiempo.', { luz: [2], sello: { 2: 'lo importante' } }],
+          ['Es como decir: era largo, pero llegamos.', {}],
+          ['«Sin embargo» funciona igual: lo que sigue pesa más.', {}],
+        ], 'Con «aunque» o «sin embargo», lo que de verdad dice el autor está en la otra parte.'),
+        xpHaz('hoja', 'Subraya la parte que dice **lo que de verdad importa** para quien escribe.', { modo: 'toca', meta: [2], paras: [['Aunque', 'la película era larga,', 'nadie se aburrió.']], pista: 'Esa parte solo se reconoce. Busca lo que viene después de la coma.' }, 'Que la película era larga se reconoce; lo importante es que nadie se aburrió.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen se pregunta qué conector completa una oración o qué relación marca uno.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['El café es una bebida muy popular; ___, muchas personas no lo toman de noche.'], ['por eso'], ['además'], ['sin embargo'], ['por ejemplo']] }, [
+        ['Primero di tú qué hace la segunda idea: ¿suma, opone o resulta?', { luz: [0] }],
+        ['Es popular, pero de noche no lo toman: las ideas chocan.', {}],
+        ['La A diría que no tomarlo de noche resulta de ser popular. No.', { luz: [1], nota: { 1: 'no resulta' } }],
+        ['La B y la D suman o dan un caso, y aquí las ideas chocan.', { luz: [2, 4], nota: { 2: 'no suma', 4: 'no es caso' } }],
+        ['La C opone. Es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
+      ], 'Antes de mirar las opciones, di qué hace la segunda idea frente a la primera.'),
+      xpHaz('hoja', '«La carretera estaba cerrada; ___, tuvimos que dar la vuelta por el pueblo.» Toca el conector que completa la oración.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['sin embargo'], ['por lo tanto'], ['por ejemplo'], ['además']], pista: 'Ese conector no marca un resultado. ¿Dar la vuelta es consecuencia de que la vía esté cerrada?' }, 'Dar la vuelta es la consecuencia de la carretera cerrada: «por lo tanto».')],
+    cierre: 'Los conectores dicen cómo se unen las ideas: suman, oponen, explican, concluyen u ordenan. Con «aunque», lo importante va después.',
+  });
+
+  // ---------------------------------------------------------------------------- 4 · un texto largo, párrafo a párrafo
+  xpLec('icf-lc-bases-4', [
+    ['Primero la pregunta',
+      xpMira('hoja', 'Ante un texto largo, se lee **primero la pregunta**: dice dónde buscar y qué buscar.', { paras: [['Según', 'el párrafo 2,', '¿qué hacen', 'los voluntarios', 'los sábados?']] }, [
+        ['La pregunta tiene partes que guían.', {}],
+        ['«El párrafo 2» dice dónde buscar.', { luz: [1], sello: { 1: 'dónde' } }],
+        ['«Los voluntarios» dice de quién se habla.', { luz: [3], sello: { 3: 'de quién' } }],
+        ['«Qué hacen los sábados» dice qué se busca.', { luz: [2, 4], sello: { 4: 'qué' } }],
+        ['Con eso no hay que releer todo: se va directo al párrafo 2.', {}],
+      ], 'Antes de leer las opciones, mira qué pide la pregunta: dónde buscar y qué buscar.'),
+      xpHaz('hoja', 'Subraya el trozo de la pregunta que dice **dónde** buscar.', { modo: 'toca', meta: [1], paras: [['¿Qué dice', 'el último párrafo', 'sobre', 'los precios?']], pista: 'Ese trozo dice qué se busca, no dónde. Busca el que nombra una parte del texto.' }, '«El último párrafo» dice dónde buscar; «los precios», qué buscar.')],
+    ['Resumir cada parte',
+      xpMira('hoja', 'Cada etiqueta del mapa es una **idea pequeña**. Juntas, en orden, son el **resumen** del texto.', { paras: [['1 · empezó con diez mesas'], ['2 · llegaron editoriales de otras ciudades'], ['3 · hoy recibe miles de visitantes'], ['4 · quieren llevarla a los barrios']] }, [
+        ['Este es el mapa de un texto sobre una feria del libro.', { luz: [0, 1, 2, 3] }],
+        ['Cada etiqueta dice lo que hace un párrafo.', { luz: [0] }],
+        ['Se juntan en orden: empezó pequeña y creció.', { luz: [0, 1] }],
+        ['Hoy es grande y quiere ir a los barrios.', { luz: [2, 3] }],
+        ['Lo que no está en el mapa, como un detalle, no va en el resumen.', {}],
+      ], 'Un resumen junta las etiquetas del mapa en orden; los detalles se quedan por fuera.'),
+      xpHaz('hoja', 'Este resumen tiene dos oraciones que sobran: **tacha** las dos.', { modo: 'tacha', meta: [1, 3], paras: [['El salón no tenía ventiladores.'], ['La pintura era verde.'], ['Los padres compraron tres en un bazar.'], ['Un padre llevó tamales.'], ['Ahora los niños se concentran mejor.']], pista: 'Esa oración hace falta. Tacha las que son detalles.' }, 'El problema, la compra y el resultado hacen falta; la pintura y los tamales son detalles.')],
+    ['El mapa lleva a la respuesta',
+      xpMira('hoja', 'Con el mapa no hay que releer todo: se va **directo** al párrafo donde está la respuesta.', { paras: [['1 · el comienzo de la feria'], ['2 · cómo creció'], ['3 · cómo es hoy'], ['4 · los planes']] }, [
+        ['Pregunta: ¿qué quieren hacer los organizadores?', {}],
+        ['Querer hacer algo es un plan.', {}],
+        ['El mapa dice que los planes están en el párrafo 4.', { luz: [3], nota: { 3: 'aquí' } }],
+        ['Se lee solo ese párrafo, con calma.', {}],
+      ], 'El mapa sirve para ir directo al párrafo de la respuesta.'),
+      xpHaz('hoja', 'Con este mapa, ¿en qué párrafo buscas **cuánto costaron** los ventiladores? Tócalo.', { modo: 'toca', meta: [1], paras: [['1 · el calor del salón'], ['2 · el bazar y la compra'], ['3 · los niños ahora']], pista: 'Ese párrafo no habla de comprar. Busca el que habla de la compra.' }, 'El precio está donde se cuenta la compra: el párrafo 2.')],
+    ['Ahora sí, un problema',
+      xpHaz('hoja', 'Pregunta: ¿qué hizo el pueblo **después** de la inundación? Toca el párrafo donde está la respuesta.', { modo: 'toca', meta: [2], paras: [['El río se desbordó en octubre.'], ['El agua entró a cuarenta casas.'], ['Después, los vecinos sembraron árboles en la orilla.'], ['Hoy el río tiene un muro de árboles.']], pista: 'Ese párrafo no cuenta lo que hizo el pueblo. Busca el que empieza con «Después».' }, '«Después» anuncia lo que hicieron los vecinos: sembrar árboles en la orilla.')],
+  ], 'Lee primero la pregunta, ponle una etiqueta a cada párrafo y usa el mapa para ir directo a la respuesta.');
+
+  xpAmplia('icf-lc-bases-4', {
+    conecta: 'icf-lc-bases-3',
+    desde: [
+      ['Desde cero: un párrafo a la vez',
+        xpMira('hoja', 'Un texto largo asusta, pero no se lee de un tirón: se lee **un párrafo a la vez** y se le pone una etiqueta.', { paras: [['La feria del libro empezó con diez mesas en la plaza.'], ['Al año siguiente llegaron editoriales de otras ciudades.'], ['Hoy recibe miles de visitantes y tiene talleres para niños.'], ['Los organizadores quieren llevarla a los barrios.']] }, [
+          ['Los conectores ya nos ayudaron a unir ideas. Ahora, párrafos enteros.', {}],
+          ['Lee el primero y ponle una etiqueta: cómo empezó.', { luz: [0], nota: { 0: 'el comienzo' } }],
+          ['El siguiente: cómo creció.', { luz: [1], nota: { 1: 'crece' } }],
+          ['Luego, cómo es hoy.', { luz: [2], nota: { 2: 'hoy' } }],
+          ['Y al final, lo que viene: los planes.', { luz: [3], nota: { 3: 'los planes' } }],
+        ], 'Un texto largo se lee párrafo a párrafo, poniéndole a cada uno una etiqueta corta.'),
+        xpHaz('hoja', 'Pon al margen la etiqueta de cada párrafo.', { modo: 'margen', rotulos: ['el resultado', 'el problema', 'la solución'], meta: [1, 2, 0], paras: [['El salón no tenía ventiladores y hacía mucho calor.'], ['Los padres hicieron un bazar y compraron tres.'], ['Ahora los niños se concentran mejor en las tardes.']], pista: 'Esa etiqueta no va con ese párrafo. ¿Cuenta lo que pasaba, lo que se hizo o lo que cambió?' }, 'Primero el problema, luego la solución y al final el resultado.')],
+    ],
+    despues: [
+      ['Más difícil: las preguntas EXCEPTO',
+        xpMira('hoja', 'En una pregunta **EXCEPTO** se busca cada opción en el texto. La que **no está** es la respuesta.', { paras: [['El mercado vende', 'frutas,', 'verduras', 'y queso.']] }, [
+          ['La pregunta: el mercado vende todo esto, EXCEPTO… frutas, verduras, queso o pescado.', {}],
+          ['Se busca cada opción. Frutas: sí está.', { luz: [1] }],
+          ['Verduras: sí. Queso: también.', { luz: [2, 3] }],
+          ['Pescado no aparece: esa es la respuesta.', {}],
+          ['En un texto largo, el mapa dice en qué párrafo buscar cada opción.', {}],
+        ], 'En una pregunta EXCEPTO se busca cada opción; la que no está en el texto es la respuesta.'),
+        xpHaz('hoja', '«(1) El barrio tiene biblioteca. (2) También tiene un parque.» Pon al margen dónde está cada cosa.', { modo: 'margen', rotulos: ['no está', 'párrafo 2', 'párrafo 1'], meta: [2, 1, 0], paras: [['Una biblioteca'], ['Un parque'], ['Un cine']], pista: 'Revisa: ¿el texto nombra eso y en qué parte?' }, 'La biblioteca está en el 1 y el parque en el 2; el cine no está: en una pregunta EXCEPTO, esa sería la respuesta.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'Con un texto largo, el examen pregunta qué hace un párrafo o dónde está un dato. El mapa responde.', { letras: ['mapa', 'A', 'B', 'C', 'D'], paras: [['1 · cómo nació el club · 2 · quiénes van · 3 · qué leen · 4 · qué les falta'], ['párrafo 1'], ['párrafo 2'], ['párrafo 3'], ['párrafo 4']] }, [
+        ['La pregunta: para saber qué libros leen, ¿a qué párrafo vas?', { luz: [0] }],
+        ['La A habla de cómo nació el club, no de los libros.', { luz: [1], nota: { 1: 'el origen' } }],
+        ['La B habla de las personas, no de los libros.', { luz: [2], nota: { 2: 'las personas' } }],
+        ['La D habla de lo que falta.', { luz: [4], nota: { 4: 'lo que falta' } }],
+        ['«Qué leen» está en el párrafo 3. La C es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
+      ], 'Ponle etiqueta a cada párrafo y la pregunta te dice a cuál ir.'),
+      xpHaz('hoja', 'Mapa: 1 · la idea; 2 · cómo funciona; 3 · los resultados; 4 · los problemas. ¿Dónde se habla de lo que le falta al proyecto? Tócalo.', { modo: 'toca', letras: ABCD, meta: [3], paras: [['párrafo 1'], ['párrafo 2'], ['párrafo 3'], ['párrafo 4']], pista: 'Ese párrafo habla de otra cosa. ¿Lo que falta es un resultado o un problema?' }, 'Lo que le falta al proyecto es un problema: párrafo 4.')],
+    cierre: 'Lee primero la pregunta, avanza un párrafo a la vez con su etiqueta y usa el mapa para responder, también en las preguntas EXCEPTO.',
+  });
+}
+;
 //#archivo js/explora-icf-lc-inferir.js
 // Preicfes · Lectura Crítica · mundo base «Leer entre Líneas» (spec 2026-11-30-preicfes-lc-inferir): explicación de cada
 // lección, desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso), con la escena «hoja». Los «Tu turno» se hacen sobre
@@ -5093,6 +5372,479 @@ xpLec('icf-sc-modelos-2', [
   });
 }
 ;
+//#archivo js/explora-icf-cn-organelos.js
+// Preicfes · Ciencias · mundo «Dentro de la Célula» (spec 2026-12-01-preicfes-cn-organelos): explicación de cada lección,
+// desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso). Las células se dibujan con sus partes que van apareciendo,
+// los procesos como cajas y flechas y cada lección tiene una ilustración XLAB. Los «Tu turno» se hacen sobre la escena; solo la
+// práctica del examen es A–D. Ejemplos propios, distintos de los de los ejercicios. Las piezas de dibujo (OGX) las usa también
+// js/explora-det-icf-cn-organelos.js.
+const OGX = (() => {
+  const n = v => Math.round(v * 100) / 100;
+  const el = (x, y, rx, ry, cls) => `<ellipse class="xf ${cls}" cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}"/>`;
+  const aro = (x, y, rx, ry, cls) => `<ellipse class="xl ${cls}" cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}"/>`;
+  const via = (d, cls) => `<path class="${cls}" d="${d}"/>`;
+  const mito = (K, x, y, s = 1) => el(x, y, 17 * s, 10 * s, 'ff') + K.pl([[x - 11 * s, y], [x - 7 * s, y - 5 * s], [x - 3 * s, y + 5 * s], [x + s, y - 5 * s], [x + 5 * s, y + 5 * s], [x + 9 * s, y - 2 * s]], 'lf');
+  const cloro = (K, x, y, s = 1) => el(x, y, 16 * s, 10 * s, 'fo') + [-7, 0, 7].map(d => K.l(x + d * s, y - 5 * s, x + d * s, y + 5 * s, 'lo')).join('');
+  const nucleo = (K, x, y, r = 20) => K.c(x, y, r, 'fv') + K.c(x + r * 0.25, y - r * 0.2, r * 0.28, 'fv');
+  const ribos = (K, l) => l.map(([x, y]) => K.c(x, y, 2.4, 'fk')).join('');
+
+  // Dónde está cada parte y a qué altura va su nombre, a la derecha.
+  const NOMBRE = { par: 'pared', mem: 'membrana', cit: 'citoplasma', nuc: 'núcleo', mit: 'mitocondria', rib: 'ribosomas', vac: 'vacuola', clo: 'cloroplasto', adn: 'ADN', fla: 'flagelo' };
+  const SITIO = {
+    animal: { mem: [[150, 46], 40], rib: [[142, 76], 72], nuc: [[90, 96], 104], mit: [[130, 134], 136], cit: [[100, 164], 170] },
+    vegetal: { par: [[160, 22], 22], mem: [[168, 36], 46], rib: [[140, 66], 70], vac: [[104, 92], 94], clo: [[150, 128], 118], nuc: [[60, 146], 142], cit: [[96, 168], 166], mit: [[116, 150], 190] },
+    bacteria: { par: [[150, 55], 34], mem: [[158, 66], 62], adn: [[96, 100], 90], rib: [[144, 112], 118], cit: [[80, 124], 146], fla: [[190, 100], 174] },
+  };
+  const nombres = (v, K, tipo) => String(v.l || '').split(' ').filter(k => SITIO[tipo][k]).map(k => {
+    const [[x, y], yl] = SITIO[tipo][k];
+    return K.l(x, y, 212, yl, 'lm') + K.c(x, y, 3.5, 'fk') + K.t(218, yl + 4, NOMBRE[k], 's', 'start');
+  }).join('');
+  // v: par, mem, cit, nuc, mit, rib, vac, clo de 0 a 1 · l: partes con nombre · t: rótulo de abajo.
+  const celula = (v, K) => K.f(v.cit, el(100, 104, 80, 72, 'fa')) + K.f(v.mem, aro(100, 104, 80, 72, 'la gr')) + K.f(v.nuc, nucleo(K, 88, 94, 27)) +
+    K.f(v.mit, mito(K, 130, 134) + mito(K, 54, 132, 0.9)) + K.f(v.rib, ribos(K, [[142, 76], [152, 94], [56, 66], [48, 98], [110, 52]])) + nombres(v, K, 'animal') + (v.t ? K.t(100, 200, v.t, 's ta') : '');
+  const vegetal = (v, K) => K.f(v.par, via('M34 22 H164 Q182 22 182 40 V166 Q182 184 164 184 H34 Q16 184 16 166 V40 Q16 22 34 22 Z', 'xl lg gr')) +
+    K.f(v.cit, K.r(26, 32, 146, 142, 'fa', 14)) + K.f(v.mem, via('M40 32 H158 Q172 32 172 46 V160 Q172 174 158 174 H40 Q26 174 26 160 V46 Q26 32 40 32 Z', 'xl la')) +
+    K.f(v.vac, el(92, 92, 44, 34, 'fc') + aro(92, 92, 44, 34, 'la')) + K.f(v.clo, cloro(K, 150, 128) + cloro(K, 146, 52) + cloro(K, 44, 122, 0.9)) +
+    K.f(v.nuc, nucleo(K, 60, 150, 17)) + K.f(v.mit, mito(K, 116, 150, 0.85)) + K.f(v.rib, ribos(K, [[140, 66], [156, 90], [40, 62], [96, 46], [150, 156]])) + nombres(v, K, 'vegetal') + (v.t ? K.t(99, 204, v.t, 's ta') : '');
+  const bacteria = (v, K) => K.f(v.par, K.r(22, 50, 168, 100, 'fn', 48) + via('M70 50 H142 Q190 50 190 100 Q190 150 142 150 H70 Q22 150 22 100 Q22 50 70 50 Z', 'xl lg gr')) +
+    K.f(v.cit, K.r(30, 58, 152, 84, 'fa', 40)) + K.f(v.mem, K.r(30, 58, 152, 84, 'fn', 40) + via('M70 58 H142 Q182 58 182 100 Q182 142 142 142 H70 Q30 142 30 100 Q30 58 70 58 Z', 'xl la')) +
+    K.f(v.adn, via('M66 92 C80 70 110 120 118 92 C128 66 96 72 98 100 C100 130 62 122 66 92 Z', 'xl lf')) + K.f(v.rib, ribos(K, [[52, 84], [140, 80], [144, 112], [124, 126], [60, 118], [158, 96]])) +
+    K.f(v.fla, via('M190 100 q7 -16 3 -28 q-4 -14 6 -22', 'xl la gr')) + nombres(v, K, 'bacteria') + (v.t ? K.t(106, 196, v.t, 's ta') : '');
+
+  // Cajas con texto y flechas que van apareciendo según v.k. caja: [x, y, ancho, texto, tono, turno, segundo renglón].
+  const pasos = (cajas, flechas = []) => (v, K) => cajas.map(([x, y, w, t, tono, k, t2]) => K.f((v.k || 0) - k + 1,
+    K.r(x - w / 2, y - (t2 ? 22 : 15), w, t2 ? 44 : 30, tono, 9) + K.t(x, y + (t2 ? -3 : 5), t, 's') + (t2 ? K.t(x, y + 15, t2, 's tm') : ''))).join('') +
+    flechas.map(([a, b, c, d, cls, k]) => K.f((v.k || 0) - k + 1, K.ar(a, b, c, d, cls))).join('') + (v.t ? K.t(170, v.ty || 190, v.t, 's ta') : '');
+  // Tabla «mal / bien»: cada fila aparece con v.f1, v.f2…
+  const malBien = filas => (v, K) => {
+    let h = K.t(89, 20, 'mal', 's tf') + K.t(251, 20, 'bien', 's to');
+    filas.forEach(([m, b], i) => {
+      const y = 54 + i * 40;
+      h += K.f(v[`f${i + 1}`], K.r(8, y - 22, 162, 32, 'ff', 8) + K.t(89, y - 2, m, 's') + K.r(174, y - 22, 162, 32, 'fo', 8) + K.t(255, y - 2, b, 's'));
+    });
+    return h;
+  };
+  return { n, el, aro, via, mito, cloro, nucleo, ribos, celula, vegetal, bacteria, pasos, malBien };
+})();
+
+{
+  const X = XLAB, ABCD = ['A', 'B', 'C', 'D'];
+  const { el, aro, via, mito, cloro, nucleo, ribos, celula, vegetal, bacteria, pasos } = OGX;
+  const fila = (...et) => et.map((e, i) => ({ x: Math.round(340 * (i + 0.5) / et.length), y: 46, w: Math.min(150, Math.floor(340 / et.length) - 6), et: e }));
+
+  // =================================================================================================== 1 · las partes
+  const CA = o => ({ cit: 0, mem: 0, nuc: 0, mit: 0, rib: 0, l: '', t: '', ...o });
+  // Microscopio y lo que se ve por él: v.k 0 nada, 1 célula animal, 2 célula de planta.
+  const ocular = (v, K) => {
+    let s = X.microscopio(78, 168, 1.05) + `<path d="M96 52 L176 62 M96 64 L176 122" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 4" opacity=".7"/>` +
+      `<circle cx="236" cy="92" r="66" fill="#f6f3e8" stroke="#2f3539" stroke-width="6"/>`;
+    if (Math.round(v.k) === 1) s += X.celula(232, 92, 44, 'animal');
+    if (Math.round(v.k) === 2) s += X.celula(236, 92, 44, 'vegetal');
+    if (v.r) s += X.rot(236, 182, v.r, 'oscuro');
+    return X.foto(s, 200, 'lab');
+  };
+  // Dos células lado a lado: a la de la planta se le suman pared, vacuola y cloroplastos.
+  const dos = (v, K) => {
+    let h = el(82, 96, 62, 56, 'fa') + aro(82, 96, 62, 56, 'la gr') + nucleo(K, 74, 88, 18) + mito(K, 106, 122, 0.8) + mito(K, 52, 118, 0.7);
+    h += K.r(194, 40, 126, 112, 'fa', 14) + aro(0, -99, 1, 1, 'la') + nucleo(K, 218, 132, 14) + mito(K, 266, 134, 0.7);
+    h += K.f(v.p, K.r(188, 34, 138, 124, 'fn', 18) + via('M206 34 H308 Q326 34 326 52 V140 Q326 158 308 158 H206 Q188 158 188 140 V52 Q188 34 206 34 Z', 'xl lg gr'));
+    h += K.f(v.v, el(246, 88, 32, 26, 'fc') + aro(246, 88, 32, 26, 'la'));
+    h += K.f(v.c, cloro(K, 300, 110, 0.9) + cloro(K, 296, 58, 0.9) + cloro(K, 212, 62, 0.8));
+    return h + K.t(82, 20, 'célula animal', 's') + K.t(257, 20, 'célula vegetal', 's to') + (v.t ? K.t(170, 188, v.t, 's ta') : '');
+  };
+
+  xpLec('icf-cn-organelos-1', [
+    ['Membrana, citoplasma y núcleo',
+      xpMira('dibujo', 'Casi todas las células de animales y plantas tienen **tres partes** básicas. Míralas aparecer una por una.', { dib: celula, v: CA({}), alto: 210 }, [
+        ['La membrana es una capa muy fina que envuelve toda la célula.', { mem: 1, l: 'mem' }],
+        ['Funciona como una portería: deja pasar unas sustancias y frena otras.', { l: 'mem', t: 'controla el paso' }],
+        ['Dentro está el citoplasma: un relleno gelatinoso, casi todo agua.', { cit: 1, l: 'mem cit', t: 'ahí ocurren reacciones' }],
+        ['El núcleo es una bolsa redonda que guarda casi todo el ADN.', { nuc: 1, l: 'mem cit nuc', t: 'las instrucciones' }],
+        ['ADN es la molécula que lleva las instrucciones para construir y mantener la célula.', { l: 'mem cit nuc', t: 'ADN: instrucciones' }],
+      ], 'Membrana envuelve, citoplasma rellena y núcleo guarda casi todo el ADN.'),
+      xpHaz('hoja', 'Pon al margen el nombre de cada parte.', { modo: 'margen', rotulos: ['membrana', 'citoplasma', 'núcleo'], meta: [2, 0, 1], paras: [['La esfera con las instrucciones'], ['El borde que decide quién pasa'], ['El gel que llena el interior']], pista: 'Una está por fuera, otra rellena y otra guarda instrucciones.' }, 'El ADN va en el núcleo, el borde es la membrana y el relleno es el citoplasma.')],
+    ['Organelos con oficio',
+      xpMira('dibujo', 'Dentro del citoplasma hay **organelos**: partes pequeñas, cada una con su propio oficio.', { dib: celula, v: CA({ cit: 1, mem: 1, nuc: 1 }), alto: 210 }, [
+        ['Organelo quiere decir pequeño órgano: una parte que hace una tarea.', { t: 'cada uno, su oficio' }],
+        ['Las mitocondrias sacan del alimento energía que la célula puede usar.', { mit: 1, l: 'mit', t: 'energía útil' }],
+        ['Los ribosomas son puntitos que arman las proteínas, como una máquina de ensamblar.', { rib: 1, l: 'mit rib', t: 'fabrican proteínas' }],
+        ['Los ribosomas no tienen membrana, y por eso muchos libros los llaman estructuras.', { l: 'mit rib', t: 'están en toda célula' }],
+        ['El núcleo, con su ADN, da las instrucciones que los ribosomas siguen.', { l: 'nuc mit rib', t: 'trabajan en equipo' }],
+      ], 'Mitocondrias: energía útil. Ribosomas: proteínas. Núcleo: instrucciones.'),
+      xpHaz('fichas', 'Pon quién hace cada oficio en la célula.', { slots: fila('proteínas', 'energía útil'), fichas: ['ribosomas', 'mitocondrias', 'membrana'], meta: ['ribosomas', 'mitocondrias'], alto: 96, pista: 'Unos son puntitos que arman; los otros tienen pliegues por dentro.' }, 'Los ribosomas arman proteínas y las mitocondrias entregan energía útil.')],
+    ['Animal y vegetal',
+      xpMira('dibujo', 'La célula de una **planta** tiene lo mismo que la animal y, además, **tres cosas** propias.', { dib: dos, v: { p: 0, v: 0, c: 0, t: '' }, alto: 200 }, [
+        ['Las dos tienen membrana, citoplasma, núcleo, mitocondrias y ribosomas.', { t: 'en común' }],
+        ['La vegetal suma una pared firme por fuera de la membrana: le da forma.', { p: 1, t: '1 · pared' }],
+        ['Suma una vacuola grande: una bolsa de agua que la mantiene firme.', { v: 1, t: '2 · vacuola grande' }],
+        ['Y en sus partes verdes tiene cloroplastos, que usan la luz para hacer azúcar.', { c: 1, t: '3 · cloroplastos' }],
+        ['Por eso un tallo se sostiene sin huesos: pared y agua lo mantienen derecho.', { t: 'se sostiene' }],
+      ], 'La vegetal añade pared, vacuola grande y, en lo verde, cloroplastos.'),
+      xpHaz('hoja', 'Toca lo que tiene la célula de una **hoja** y **no** la célula de tu piel.', { modo: 'toca', meta: [0, 2], paras: [['Pared firme'], ['Membrana'], ['Cloroplastos'], ['Mitocondrias']], pista: 'Descarta lo que tienen las dos clases de célula.' }, 'La pared y los cloroplastos son de la hoja; membrana y mitocondrias están en las dos.')],
+    ['La bacteria: sin núcleo',
+      xpMira('dibujo', 'Una **bacteria** es un ser vivo de **una sola célula**, mucho más pequeña y sencilla.', { dib: bacteria, v: { par: 0, cit: 0, mem: 0, adn: 0, rib: 0, fla: 0, l: '', t: '' }, alto: 204 }, [
+        ['También tiene membrana y citoplasma, y casi siempre una pared por fuera.', { mem: 1, cit: 1, par: 1, l: 'par mem cit' }],
+        ['Su ADN no está encerrado: flota en una zona del citoplasma.', { adn: 1, l: 'mem adn', t: 'sin núcleo' }],
+        ['Tiene ribosomas, porque necesita fabricar proteínas como todas.', { rib: 1, l: 'adn rib' }],
+        ['No tiene mitocondrias ni cloroplastos. Algunas nadan con una cola, el flagelo.', { fla: 1, l: 'adn rib fla' }],
+        ['A las células sin núcleo se les llama procariotas; a las que sí lo tienen, eucariotas.', { l: 'adn', t: 'procariota: sin núcleo' }],
+      ], 'Bacteria: célula procariota, sin núcleo ni mitocondrias, con ADN en el citoplasma.'),
+      xpHaz('fichas', 'Pon el nombre de cada clase de célula.', { slots: fila('con núcleo', 'sin núcleo'), fichas: ['eucariota', 'procariota', 'organelo'], meta: ['eucariota', 'procariota'], alto: 96, pista: 'La bacteria es de las que no tienen núcleo y su nombre empieza por «pro».' }, 'Con núcleo: eucariota. Sin núcleo: procariota.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Tres muestras: una con núcleo y **sin** pared, otra con pared y cloroplastos y otra **sin** núcleo. Pon de qué es cada una.', { slots: fila('muestra 1', 'muestra 2', 'muestra 3'), fichas: ['animal', 'planta', 'bacteria', 'virus'], meta: ['animal', 'planta', 'bacteria'], alto: 96, pista: 'Mira primero cuál no tiene núcleo y cuál tiene partes verdes.' }, 'Sin pared: animal. Con cloroplastos: planta. Sin núcleo: bacteria.')],
+  ], 'La célula tiene partes con oficios, y según cuáles tenga se sabe de qué clase es.');
+
+  xpAmplia('icf-cn-organelos-1', {
+    conecta: 'icf-cn-celula-3',
+    desde: [
+      ['Desde cero: la célula por el microscopio',
+        xpMira('dibujo', 'Un **microscopio** es un aparato con lentes que **agranda** lo diminuto. Con él se ven las células.', { dib: ocular, v: { k: 0, r: '' }, alto: 200 }, [
+          ['Ya viste que el ADN de una célula lleva las recetas. Ahora miremos la célula entera.', { k: 0 }],
+          ['A simple vista, la piel de tu mejilla se ve lisa y sin divisiones.', { k: 0, r: 'a simple vista' }],
+          ['Al microscopio aparecen unidades separadas: esta es una célula animal.', { k: 1, r: 'célula animal' }],
+          ['En una hoja se ven otras, con forma más de caja: son células vegetales.', { k: 2, r: 'célula vegetal' }],
+          ['Cada una está viva: toma sustancias, gasta energía y puede dar origen a otras.', { k: 2, r: 'unidad viva' }],
+        ], 'La célula es la unidad más pequeña que está viva; el microscopio permite verla.'),
+        xpHaz('hoja', 'Toca las frases **ciertas** sobre las células.', { modo: 'toca', meta: [0, 2], paras: [['Una célula está viva'], ['Solo los animales tienen células'], ['Casi todas necesitan microscopio para verse'], ['Una piedra está hecha de células']], pista: 'Piensa qué seres están hechos de células y qué tan grandes son.' }, 'Las células están vivas y casi todas son diminutas.')],
+    ],
+    despues: [
+      ['Más difícil: células que se salen de la regla',
+        xpMira('dibujo', 'No todas las células tienen todo. Cada una conserva lo que sirve para **su trabajo**.', { dib: pasos([
+          [80, 40, 140, 'glóbulo rojo', 'ff', 1, 'sin núcleo al madurar'], [260, 40, 140, 'célula de raíz', 'fg', 2, 'sin cloroplastos'],
+          [80, 116, 140, 'hongo', 'fa', 3, 'no hace fotosíntesis'], [260, 116, 140, 'virus', 'fc', 4, 'no es una célula']]), v: { k: 0, t: '', ty: 172 }, alto: 184 }, [
+          ['El glóbulo rojo de las personas pierde su núcleo al madurar: así carga más oxígeno.', { k: 1 }],
+          ['La célula de una raíz es vegetal, pero no tiene cloroplastos: bajo tierra no hay luz.', { k: 2 }],
+          ['Los hongos tienen núcleo y pared, pero no cloroplastos: no hacen fotosíntesis.', { k: 3 }],
+          ['Un virus no tiene membrana propia de célula ni ribosomas: solo se copia dentro de otra.', { k: 4 }],
+          ['Por eso, ante un caso nuevo, mira qué partes tiene y para qué le sirven.', { t: 'mira las partes y su oficio' }],
+        ], 'Una célula puede carecer de una parte si su trabajo no la necesita.'),
+        xpHaz('fichas', 'Pon qué le **falta** a cada célula.', { slots: fila('de raíz', 'glóbulo rojo'), fichas: ['cloroplastos', 'núcleo', 'membrana'], meta: ['cloroplastos', 'núcleo'], alto: 96, pista: 'Una vive a oscuras y la otra deja espacio para llevar oxígeno.' }, 'La raíz no tiene cloroplastos y el glóbulo rojo maduro no tiene núcleo.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen describen lo que se ve al microscopio y preguntan **de qué ser vivo** puede venir.', { letras: ['caso', 'A', 'B', 'C', 'D'], paras: [['Se ven células sin núcleo, con pared y ribosomas. Provienen de:'], ['un perro'], ['una planta'], ['una bacteria'], ['un hongo']] }, [
+        ['La pista más fuerte es que no hay núcleo.', { luz: [0] }],
+        ['El perro y el hongo tienen células con núcleo: quedan fuera.', { luz: [1, 4], nota: { 1: 'con núcleo', 4: 'con núcleo' } }],
+        ['La planta tiene pared, pero también núcleo.', { luz: [2], nota: { 2: 'con núcleo' } }],
+        ['Solo la bacteria no tiene núcleo. La C es correcta.', { luz: [3], nota: { 3: 'correcta' } }],
+      ], 'Busca primero la característica que descarta más opciones.'),
+      xpHaz('hoja', 'Se ven células con núcleo y sin pared ni cloroplastos. Provienen de:', { modo: 'toca', letras: ABCD, meta: [1], paras: [['una hoja de lechuga'], ['el hígado de una vaca'], ['una bacteria del suelo'], ['el tallo de un frijol']], pista: 'Con núcleo descartas una opción; sin pared descartas las plantas.' }, 'Núcleo sin pared ni cloroplastos: una célula animal.')],
+    cierre: 'Membrana, citoplasma y ADN en toda célula; núcleo en las eucariotas; cada organelo, su oficio.',
+  });
+
+  // =============================================================================================== 2 · respiración celular
+  // Lo que entra y sale de la célula en la respiración: v.k cuántas cajas van.
+  const RESP = pasos([[70, 36, 108, 'glucosa', 'fg', 1], [70, 86, 108, 'oxígeno', 'fa', 2], [270, 36, 108, 'CO₂', 'fc', 4], [270, 86, 108, 'agua', 'fv', 5], [170, 140, 150, 'energía útil', 'fo', 6]],
+    [[126, 42, 150, 54, 'la gr', 1], [126, 82, 150, 70, 'la gr', 2], [192, 54, 214, 42, 'lg gr', 4], [192, 70, 214, 82, 'lg gr', 5], [170, 90, 170, 122, 'lo gr', 6]]);
+  const resp = (v, K) => K.f((v.k || 0) - 2, K.c(170, 62, 24, 'ff') + K.t(170, 67, 'célula', 's')) + RESP(v, K);
+  // Una mitocondria por dentro y las moneditas de energía (ATP) que salen.
+  const dentro = (v, K) => {
+    let h = el(104, 84, 86, 52, 'ff') + aro(104, 84, 86, 52, 'lf gr') + K.pl([[36, 84], [52, 52], [70, 116], [90, 48], [110, 120], [130, 52], [150, 114], [168, 80]], 'lf');
+    h += K.t(104, 156, 'mitocondria', 's tf') + K.f(v.a, K.ar(2, 36, 36, 56, 'la gr') + K.t(26, 20, 'oxígeno', 's ta')) + K.f(v.b, K.t(30, 180, 'glucosa ya partida', 's tg', 'start') + K.ar(34, 164, 50, 126, 'lg gr'));
+    for (let i = 0; i < 6; i++) h += K.f((v.n || 0) - i, K.c(234 + (i % 2) * 44, 40 + Math.floor(i / 2) * 42, 17, 'fo') + K.t(234 + (i % 2) * 44, 44 + Math.floor(i / 2) * 42, 'ATP', 's'));
+    return h + K.f(v.n, K.t(256, 180, 'energía en moléculas', 's to'));
+  };
+  // Una persona que va del reposo a la carrera: v.e de 0 a 1.
+  const correr = (v, K) => {
+    const e = v.e || 0, x = 66 + 70 * e;
+    const s = X.persona(x, 150, 1 + 0.05 * e, '#c8553d') + X.cronometro(280, 60, 24, v.r || '00:00') + X.rot(262, 112, `aire: ${Math.round(12 + 28 * e)} veces/min`, 'oscuro') +
+      X.rot(104, 24, e < 0.2 ? 'en reposo' : e < 0.7 ? 'caminando rápido' : 'corriendo', 'claro');
+    return X.foto(s, 186, 'campo');
+  };
+
+  xpLec('icf-cn-organelos-2', [
+    ['La respiración celular',
+      xpMira('dibujo', 'La **respiración celular** es la reacción con la que la célula saca energía de su alimento usando oxígeno.', { dib: resp, v: { k: 0, t: '', ty: 176 }, alto: 190 }, [
+        ['Entra glucosa, el azúcar que viene de la comida.', { k: 1 }],
+        ['Entra oxígeno, el gas que tomas del aire.', { k: 2 }],
+        ['Dentro de la célula, los átomos se reorganizan paso a paso.', { k: 3 }],
+        ['Sale dióxido de carbono, que se escribe CO₂, y sale agua.', { k: 5 }],
+        ['Y se libera energía: una parte la aprovecha la célula y otra se vuelve calor.', { k: 6 }],
+      ], 'Glucosa y oxígeno entran; CO₂, agua y energía salen.'),
+      xpHaz('hoja', 'Pon al margen si cada sustancia **entra** o **sale** de la respiración.', { modo: 'margen', rotulos: ['la célula la gasta', 'sale como producto'], meta: [1, 0, 1, 0], paras: [['Dióxido de carbono'], ['Oxígeno'], ['Agua'], ['Glucosa']], pista: 'La célula gasta su azúcar y el gas que respiras; lo demás resulta.' }, 'Se gastan glucosa y oxígeno; salen CO₂ y agua.')],
+    ['La mitocondria y el ATP',
+      xpMira('dibujo', 'La mayor parte de la respiración ocurre en las **mitocondrias**. Allí la energía se guarda en **ATP**.', { dib: dentro, v: { a: 0, b: 0, n: 0 }, alto: 190 }, [
+        ['La respiración empieza en el citoplasma, donde la glucosa se parte en dos.', { b: 1 }],
+        ['Esos pedazos entran a la mitocondria, y allí se usa el oxígeno.', { a: 1 }],
+        ['Los pliegues de adentro dan mucha superficie para hacer reacciones.', {}],
+        ['La energía queda guardada en moléculas pequeñas llamadas ATP.', { n: 3 }],
+        ['El ATP es como monedas: la célula las gasta para moverse, construir y transportar.', { n: 6 }],
+      ], 'En la mitocondria se usa el oxígeno y se carga ATP, la energía que la célula gasta.'),
+      xpHaz('fichas', 'Completa la idea de la energía.', { slots: fila('se hace en', 'se guarda como'), fichas: ['mitocondria', 'ATP', 'núcleo', 'agua'], meta: ['mitocondria', 'ATP'], alto: 96, pista: 'El primero es un organelo con pliegues; el segundo, una molécula con tres letras.' }, 'La mayor parte ocurre en la mitocondria y la energía queda como ATP.')],
+    ['Más esfuerzo, más respiración',
+      xpMira('dibujo', 'Cuando te mueves más, tus músculos gastan más ATP y por eso **respiran** más.', { dib: correr, v: { e: 0, r: '' }, alto: 186 }, [
+        ['En reposo, el cuerpo respira despacio: gasta poca energía.', { e: 0 }],
+        ['Al caminar rápido, los músculos necesitan más ATP.', { e: 0.45, r: '02:00' }],
+        ['Para hacerlo piden más glucosa y más oxígeno.', { e: 0.45, r: '02:00' }],
+        ['Al correr, respiras y late tu corazón más rápido para llevar el oxígeno.', { e: 1, r: '05:00' }],
+        ['También sale más CO₂ y sientes calor: parte de la energía se libera así.', { e: 1, r: '05:00' }],
+      ], 'A más actividad, más oxígeno y glucosa gastados, más CO₂ y más calor.'),
+      xpHaz('hoja', 'Un ciclista acelera. Toca lo que **aumenta** en sus piernas.', { modo: 'toca', meta: [0, 1, 3], paras: [['El oxígeno que gastan'], ['El CO₂ que producen'], ['La cantidad de núcleos'], ['El calor que liberan']], pista: 'Piensa en la reacción: más trabajo es más reacción.' }, 'Gastan más oxígeno, sacan más CO₂ y sueltan más calor.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Una lombriz en un frasco cerrado: pon qué gas **baja** y qué gas **sube** en el aire del frasco.', { slots: fila('baja', 'sube'), fichas: ['oxígeno', 'CO₂', 'glucosa'], meta: ['oxígeno', 'CO₂'], alto: 96, pista: 'La lombriz respira: uno lo gasta y el otro lo suelta.' }, 'Baja el oxígeno y sube el dióxido de carbono.')],
+  ], 'La respiración celular convierte glucosa y oxígeno en CO₂, agua y energía útil.');
+
+  xpAmplia('icf-cn-organelos-2', {
+    conecta: 'icf-cn-organelos-1',
+    desde: [
+      ['Desde cero: glucosa y oxígeno',
+        xpMira('dibujo', 'Antes de la reacción, los dos ingredientes: la **glucosa** y el **oxígeno**.', { dib: pasos([
+          [90, 40, 150, 'pan, arroz, fruta', 'fg', 1], [250, 40, 130, 'aire', 'fa', 3], [90, 112, 130, 'glucosa', 'fg', 2, 'un azúcar: C₆H₁₂O₆'], [250, 112, 130, 'oxígeno', 'fa', 4, 'un gas: O₂']],
+        [[90, 58, 90, 88, 'lg gr', 2], [250, 58, 250, 88, 'la gr', 4]]), v: { k: 0, t: '', ty: 166 }, alto: 178 }, [
+          ['Recuerda las partes de la célula: ahora veremos qué hace en las mitocondrias.', { k: 0 }],
+          ['De alimentos como el pan o la fruta el cuerpo obtiene azúcares.', { k: 1 }],
+          ['El más usado es la glucosa. Su fórmula dice 6 carbonos, 12 hidrógenos y 6 oxígenos.', { k: 2 }],
+          ['El otro ingrediente está en el aire que inhalas.', { k: 3 }],
+          ['Es el oxígeno, O₂: dos átomos de oxígeno unidos.', { k: 4, t: 'los dos llegan por la sangre' }],
+        ], 'Glucosa: el azúcar que sale de la comida. Oxígeno: el gas que llega con el aire.'),
+        xpHaz('fichas', 'Pon de dónde sale cada ingrediente.', { slots: fila('glucosa', 'oxígeno'), fichas: ['comida', 'aire', 'huesos'], meta: ['comida', 'aire'], alto: 96, pista: 'Uno se come y el otro se inhala.' }, 'La glucosa viene de la comida y el oxígeno del aire.')],
+    ],
+    despues: [
+      ['Más difícil: contar moléculas',
+        xpMira('dibujo', 'La reacción tiene una **receta fija**: por cada glucosa van **seis** de cada una de las otras.', { dib: pasos([
+          [60, 40, 92, '1 glucosa', 'fg', 1], [170, 40, 106, '6 de oxígeno', 'fa', 2], [100, 130, 92, '6 de CO₂', 'fc', 3], [240, 130, 92, '6 de agua', 'fv', 4]],
+        [[170, 62, 170, 104, 'la gr', 3]]), v: { k: 0, t: '', ty: 178 }, alto: 190 }, [
+          ['Con una glucosa se empieza.', { k: 1 }],
+          ['La acompañan seis moléculas de oxígeno.', { k: 2 }],
+          ['De la reacción salen seis moléculas de dióxido de carbono.', { k: 3 }],
+          ['Y salen seis moléculas de agua.', { k: 4 }],
+          ['Con varias glucosas, cada seis se repite: con 5 glucosas son 30 de cada una.', { t: '5 glucosas: 5 × 6 = 30' }],
+        ], 'C₆H₁₂O₆ + 6 O₂ da 6 CO₂ + 6 H₂O + energía: la regla del seis.'),
+        xpHaz('casillas', 'Usa la regla del seis y completa.', { filas: [{ tex: 'Oxígeno, 4 glucosas', r: '24' }, { tex: 'CO₂, 7 glucosas', r: '42' }], fichas: ['24', '42', '10', '13', '36'], pista: 'Multiplica seis por el número de glucosas.' }, '$4 \\cdot 6 = 24$ y $7 \\cdot 6 = 42$.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen suelen **medir un gas** en un experimento y preguntar qué proceso lo explica.', { letras: ['caso', 'A', 'B', 'C', 'D'], paras: [['En un frasco con grillos baja el oxígeno. La mejor explicación es:'], ['los grillos fabrican oxígeno'], ['los grillos hacen respiración celular'], ['el frasco absorbe el gas'], ['los grillos hacen fotosíntesis']] }, [
+        ['El dato es que el oxígeno disminuye.', { luz: [0] }],
+        ['Si lo fabricaran, subiría; la A dice lo contrario del dato.', { luz: [1], nota: { 1: 'al revés' } }],
+        ['El vidrio no gasta oxígeno y los animales no hacen fotosíntesis.', { luz: [3, 4], nota: { 3: 'sin razón', 4: 'no pueden' } }],
+        ['Sus células gastan oxígeno al respirar. La B es correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Relaciona el gas que cambia con el proceso que lo gasta o lo produce.'),
+      xpHaz('hoja', 'Una levadura en agua con azúcar produce burbujas de un gas. Lo más probable es que sea:', { modo: 'toca', letras: ABCD, meta: [0], paras: [['CO₂ que sueltan sus células'], ['oxígeno de su fotosíntesis'], ['nitrógeno que sale del azúcar'], ['aire que fabrica el vaso']], pista: 'La levadura es un hongo: no hace fotosíntesis.' }, 'La levadura gasta azúcar y suelta CO₂.')],
+    cierre: 'Toda célula viva gasta glucosa para cargar ATP; con oxígeno, deja CO₂ y agua.',
+  });
+
+  // ====================================================================================================== 3 · fotosíntesis
+  const hoja = (K, x, y, w, ang = 0, cls = 'fo') => `<g transform="rotate(${ang} ${x} ${y})">${via(`M${x} ${y} C${x + w * 0.25} ${y - w * 0.36} ${x + w * 0.75} ${y - w * 0.36} ${x + w} ${y} C${x + w * 0.75} ${y + w * 0.36} ${x + w * 0.25} ${y + w * 0.36} ${x} ${y} Z`, `xf ${cls}`)}${K.l(x + 4, y, x + w - 6, y, 'lo')}</g>`;
+  // La receta sobre una hoja: v.l luz, v.c CO₂, v.a agua, v.g glucosa, v.o oxígeno.
+  const receta = (v, K) => {
+    let h = hoja(K, 90, 96, 160, 0) + K.l(30, 150, 92, 98, 'lo gr');
+    h += K.f(v.l, K.c(170, 18, 11, 'fG') + K.ar(170, 32, 170, 60, 'lg gr') + K.t(190, 22, 'luz', 's tg', 'start'));
+    h += K.f(v.c, K.ar(54, 40, 104, 70, 'la gr') + K.t(46, 32, 'CO₂', 's ta'));
+    h += K.f(v.a, K.ar(24, 176, 56, 140, 'la gr') + K.t(14, 194, 'agua', 's ta', 'start'));
+    h += K.f(v.g, K.r(176, 160, 96, 28, 'fg', 9) + K.t(224, 179, 'glucosa', 's') + K.ar(180, 128, 204, 156, 'lg gr'));
+    h += K.f(v.o, K.ar(236, 70, 286, 40, 'lg gr') + K.t(296, 32, 'oxígeno', 's tg'));
+    return h + (v.t ? K.t(170, 212, v.t, 's ta') : '');
+  };
+  // El cloroplasto con sus pilas verdes donde está la clorofila.
+  const cp = (v, K) => {
+    let h = el(150, 90, 120, 58, 'fo') + aro(150, 90, 120, 58, 'lo gr');
+    for (let i = 0; i < 4; i++) h += K.f(v.p, [0, 1, 2, 3].map(j => K.r(66 + i * 46, 68 + j * 12, 30, 8, 'fo', 4)).join(''));
+    h += K.f(v.luz, K.ar(28, 16, 66, 54, 'lg gr') + K.t(30, 14, 'luz', 's tg'));
+    h += K.f(v.cl, K.l(228, 74, 282, 42, 'lm') + K.t(280, 34, 'clorofila', 's to'));
+    h += K.f(v.g, K.ar(230, 140, 286, 168, 'lg gr') + K.t(290, 186, 'azúcar', 's tg'));
+    return h + K.t(120, 172, 'cloroplasto', 's to') + (v.t ? K.t(170, 202, v.t, 's ta') : '');
+  };
+  // Una planta con su lámpara: v.d distancia (0 cerca, 1 lejos), v.b burbujas.
+  const luzPlanta = (v, K) => {
+    const d = v.d || 0, lx = 36 + 70 * d;
+    let s = X.vaso(244, 162, 96, 112, 0.8, 'agua') + `<path d="M244 156 q-8 -30 6 -62" stroke="#2f7d2a" stroke-width="3" fill="none"/>`;
+    for (let i = 0; i < 5; i++) s += `<ellipse cx="${232 + (i % 2) * 26}" cy="${148 - i * 12}" rx="13" ry="5" transform="rotate(${i % 2 ? -25 : 25} ${232 + (i % 2) * 26} ${148 - i * 12})" fill="url(#xlb-hoja)"/>`;
+    for (let i = 0; i < Math.round(v.b || 0); i++) s += `<circle cx="${226 + (i * 17) % 40}" cy="${64 + (i * 23) % 60}" r="2.4" fill="none" stroke="#ffffff" stroke-width="1.1"/>`;
+    s += X.lampara(lx, 166, 1) + X.rot(170, 22, v.r || 'planta de agua', 'oscuro');
+    return X.foto(s, 196, 'lab');
+  };
+
+  xpLec('icf-cn-organelos-3', [
+    ['La receta de la fotosíntesis',
+      xpMira('dibujo', 'La **fotosíntesis** es la reacción con la que la planta **fabrica su alimento** usando luz.', { dib: receta, v: { l: 0, c: 0, a: 0, g: 0, o: 0, t: '' }, alto: 222 }, [
+        ['La hoja recibe luz, del sol o de una lámpara.', { l: 1 }],
+        ['Toma del aire dióxido de carbono, CO₂.', { c: 1 }],
+        ['Recibe agua, que sube desde la raíz por el tallo.', { a: 1 }],
+        ['Con la energía de la luz une esos átomos y forma glucosa, un azúcar.', { g: 1, t: 'la luz queda guardada' }],
+        ['Y libera oxígeno al aire.', { o: 1, t: 'CO₂ + agua + luz → glucosa + oxígeno' }],
+      ], 'CO₂ y agua, con la energía de la luz, dan glucosa y oxígeno.'),
+      xpHaz('fichas', 'Pon lo que **entra** y lo que **sale**.', { slots: fila('entra gas', 'sale gas'), fichas: ['CO₂', 'oxígeno', 'helio'], meta: ['CO₂', 'oxígeno'], alto: 96, pista: 'Es al revés de lo que haces al respirar.' }, 'Entra dióxido de carbono y sale oxígeno.')],
+    ['El cloroplasto y la clorofila',
+      xpMira('dibujo', 'La fotosíntesis ocurre en los **cloroplastos**, gracias a un pigmento verde: la **clorofila**.', { dib: cp, v: { p: 0, luz: 0, cl: 0, g: 0, t: '' }, alto: 212 }, [
+        ['Un cloroplasto es un organelo con membranas apiladas por dentro.', { p: 1 }],
+        ['En esas pilas está la clorofila, un pigmento: una sustancia que da color.', { cl: 1, t: 'pigmento verde' }],
+        ['La clorofila capta la energía de la luz, sobre todo roja y azul.', { luz: 1 }],
+        ['La luz verde la refleja más, y por eso vemos verdes las hojas.', { t: 'refleja el verde' }],
+        ['Con esa energía el cloroplasto fabrica el azúcar.', { g: 1, t: 'aquí se hace el azúcar' }],
+      ], 'La clorofila del cloroplasto capta la luz y con esa energía se fabrica azúcar.'),
+      xpHaz('hoja', 'Toca las frases **ciertas**.', { modo: 'toca', meta: [1, 3], paras: [['La clorofila está en el núcleo'], ['La clorofila capta la luz'], ['Los animales tienen cloroplastos'], ['El cloroplasto fabrica azúcar']], pista: 'Recuerda dónde está el pigmento verde y quién lo tiene.' }, 'La clorofila está en el cloroplasto, capta luz y allí se fabrica azúcar.')],
+    ['La luz marca el ritmo',
+      xpMira('dibujo', 'Mientras más **luz** recibe una planta, más rápido hace fotosíntesis, **hasta cierto punto**.', { dib: luzPlanta, v: { d: 1, b: 1, r: '' }, alto: 196 }, [
+        ['Una planta de agua suelta burbujas de oxígeno: se pueden contar.', { d: 1, b: 2 }],
+        ['Con la lámpara lejos llega poca luz y salen pocas burbujas.', { d: 1, b: 3, r: 'lejos: pocas' }],
+        ['Al acercarla llega más luz y salen más burbujas.', { d: 0.4, b: 8, r: 'más cerca: más' }],
+        ['Muy cerca ya no sube mucho: otra cosa, como el CO₂, empieza a faltar.', { d: 0, b: 9, r: 'hasta un tope' }],
+        ['Para saber si fue la luz, solo se cambia la distancia y se deja igual lo demás.', { d: 0, b: 9, r: 'control: lo demás igual' }],
+      ], 'Más luz, más fotosíntesis, hasta que otro factor la limita.'),
+      xpHaz('fichas', 'Con la misma planta, pon las burbujas de cada montaje.', { slots: fila('lámpara cerca', 'lámpara lejos'), fichas: ['40', '8', '0'], meta: ['40', '8'], alto: 96, pista: 'Con la lámpara encendida siempre llega algo de luz.' }, 'Cerca salen más: 40; lejos, menos: 8.')],
+    ['De día y de noche',
+      xpMira('dibujo', 'La planta **respira siempre** y hace **fotosíntesis solo con luz**.', { dib: pasos([
+        [90, 34, 150, 'de día con sol', 'fg', 1], [250, 34, 150, 'de noche', 'fc', 3], [90, 90, 150, 'fotosíntesis', 'fo', 2, 'y respiración'], [250, 90, 150, 'respiración', 'ff', 4, 'sin fotosíntesis'],
+        [90, 148, 150, 'sale oxígeno', 'fa', 5, 'en total'], [250, 148, 150, 'sale CO₂', 'fa', 6, 'en total']]), v: { k: 0, t: '', ty: 192 }, alto: 204 }, [
+        ['De día, con buena luz, ocurren los dos procesos al tiempo.', { k: 2 }],
+        ['De noche no hay luz: la fotosíntesis se detiene.', { k: 3 }],
+        ['La respiración continúa, porque las células siguen gastando energía.', { k: 4 }],
+        ['Con mucho sol la fotosíntesis va más rápido: en total sale oxígeno.', { k: 5 }],
+        ['A oscuras solo respira: toma oxígeno y suelta CO₂.', { k: 6 }],
+      ], 'Respiración: todo el día. Fotosíntesis: solo con luz.'),
+      xpHaz('hoja', 'Pon al margen qué ocurre en la mata.', { modo: 'margen', rotulos: ['solo respiración', 'los dos procesos'], meta: [1, 0], paras: [['A mediodía, al sol'], ['A las dos de la madrugada']], pista: 'Uno de los dos procesos necesita luz.' }, 'Con sol ocurren los dos; a oscuras, solo respira.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'En una pecera con plantas, al sol hay burbujas y a oscuras no. Pon qué gas forma las burbujas y qué las hace posibles.', { slots: fila('gas', 'necesita'), fichas: ['oxígeno', 'luz', 'CO₂', 'sal'], meta: ['oxígeno', 'luz'], alto: 96, pista: 'Piensa en el producto gaseoso de la fotosíntesis.' }, 'Las burbujas son oxígeno de la fotosíntesis, que necesita luz.')],
+  ], 'La fotosíntesis usa luz, agua y CO₂ para fabricar azúcar y liberar oxígeno.');
+
+  xpAmplia('icf-cn-organelos-3', {
+    conecta: 'icf-cn-organelos-2',
+    desde: [
+      ['Desde cero: lo que entra a la planta',
+        xpMira('dibujo', 'Una planta toma cosas por **dos puertas**: las **hojas** y las **raíces**.', { dib: receta, v: { l: 0, c: 0, a: 0, g: 0, o: 0, t: '' }, alto: 222 }, [
+          ['En la respiración viste células que gastan azúcar. Ahora veremos quién lo fabrica.', {}],
+          ['Las raíces absorben agua del suelo, con sales minerales disueltas.', { a: 1, t: 'raíz: agua y sales' }],
+          ['En las hojas hay poros diminutos llamados estomas.', { c: 1, t: 'estomas: poros' }],
+          ['Por los estomas entra el CO₂ del aire.', { c: 1, t: 'CO₂ entra por la hoja' }],
+          ['Y la hoja, plana y delgada, recibe mucha luz.', { l: 1, t: 'la hoja capta la luz' }],
+        ], 'Raíz: agua y sales. Hoja: CO₂ por los estomas, y luz.'),
+        xpHaz('fichas', 'Pon por dónde entra cada cosa.', { slots: fila('el agua', 'el CO₂'), fichas: ['raíz', 'hoja', 'flor'], meta: ['raíz', 'hoja'], alto: 96, pista: 'Una está en el suelo y la otra en el aire.' }, 'El agua entra por la raíz y el CO₂ por la hoja.')],
+    ],
+    despues: [
+      ['Más difícil: un ciclo con la respiración',
+        xpMira('dibujo', 'Fotosíntesis y respiración forman un **ciclo**: lo que sale de una entra en la otra.', { dib: pasos([
+          [170, 26, 170, 'fotosíntesis', 'fo', 1, 'en el cloroplasto'], [170, 154, 170, 'respiración', 'ff', 3, 'en la mitocondria'], [48, 90, 92, 'azúcar', 'fg', 2, 'y oxígeno'], [292, 90, 92, 'CO₂', 'fa', 4, 'y agua']],
+        [[86, 30, 56, 66, 'lg gr', 2], [56, 114, 86, 148, 'lg gr', 3], [254, 148, 284, 114, 'la gr', 4], [284, 66, 254, 30, 'la gr', 5]]), v: { k: 0, t: '', ty: 194 }, alto: 206 }, [
+          ['La fotosíntesis ocurre en el cloroplasto.', { k: 1 }],
+          ['Sus productos son glucosa y oxígeno.', { k: 2 }],
+          ['La respiración los gasta en la mitocondria.', { k: 3 }],
+          ['De ella salen dióxido de carbono y agua.', { k: 4 }],
+          ['La planta puede usarlos otra vez en la fotosíntesis. La luz pone la energía.', { k: 5, t: 'la luz mantiene el ciclo' }],
+        ], 'Los productos de un proceso son los ingredientes del otro; la energía entra como luz.'),
+        xpHaz('fichas', 'Pon lo que fabrica cada organelo para el otro.', { slots: fila('cloroplasto', 'mitocondria'), fichas: ['oxígeno', 'CO₂', 'luz'], meta: ['oxígeno', 'CO₂'], alto: 96, pista: 'El gas que respiras sale de uno; el que exhalas, del otro.' }, 'El cloroplasto entrega oxígeno y la mitocondria CO₂.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen cambian **una condición** en un experimento y preguntan qué explica el resultado.', { letras: ['caso', 'A', 'B', 'C', 'D'], paras: [['Dos plantas iguales: una al sol y otra en un armario. Solo la primera creció. Lo mejor es decir que:'], ['la oscura no recibió agua'], ['sin luz no hay fotosíntesis'], ['la oscura no respira'], ['el sol le da tierra']] }, [
+        ['Lo único distinto entre las dos fue la luz.', { luz: [0] }],
+        ['El agua no se cambió: la A inventa una diferencia.', { luz: [1], nota: { 1: 'no cambió' } }],
+        ['La C es falsa: respira siempre. La D no tiene sentido.', { luz: [3, 4], nota: { 3: 'falsa', 4: 'no' } }],
+        ['Sin luz no fabrica alimento y crece menos. La B es correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      ], 'Mira qué variable cambió: la explicación tiene que salir de ella.'),
+      xpHaz('hoja', 'A dos peceras con plantas se les pone luz. Solo a una se le quita el CO₂ del agua. Esa suelta menos burbujas porque:', { modo: 'toca', letras: ABCD, meta: [2], paras: [['el CO₂ le daba calor'], ['la luz se apagó'], ['falta un ingrediente de la fotosíntesis'], ['el agua se volvió sal']], pista: 'Piensa en el papel del gas que se quitó en la receta.' }, 'Sin CO₂ falta un ingrediente y la fotosíntesis va más lento.')],
+    cierre: 'La planta toma agua y CO₂, usa luz en sus cloroplastos y entrega azúcar y oxígeno.',
+  });
+
+  // ================================================================================================== 4 · alimento y enzimas
+  // Tres grupos de alimentos que van apareciendo.
+  const GRUPOS = pasos([[62, 34, 108, 'carbohidratos', 'fg', 1], [62, 76, 108, 'arroz, yuca', 'fc', 1], [62, 118, 108, 'energía rápida', 'fc', 2],
+    [170, 34, 100, 'grasas', 'fa', 3], [170, 76, 100, 'aceite, maní', 'fc', 3], [170, 118, 100, 'reserva', 'fc', 4],
+    [278, 34, 108, 'proteínas', 'ff', 5], [278, 76, 108, 'fríjol, carne', 'fc', 5], [278, 118, 108, 'construyen', 'fc', 6]]);
+  // Una enzima con su hueco: v.a acerca la molécula, v.b la corta, v.m acerca una que no encaja.
+  const enzima = (v, K) => {
+    const a = v.a || 0, b = v.b || 0, m = v.m || 0;
+    let h = via('M40 62 H128 L128 82 L104 100 L128 118 L128 146 H40 Q24 146 24 130 V78 Q24 62 40 62 Z', 'xf fv') + K.t(70, 108, 'enzima', 's');
+    const x = 232 - 124 * a;
+    h += K.f(1 - m, `<g transform="translate(${OGX.n(b * 54)} ${OGX.n(-b * 26)})">${via(`M${x} 100 L${x + 24} 82 L${x + 24} 100 Z`, 'xf fg')}</g><g transform="translate(${OGX.n(b * 54)} ${OGX.n(b * 26)})">${via(`M${x} 100 L${x + 24} 100 L${x + 24} 118 Z`, 'xf fg')}</g>`);
+    h += K.f(m, K.r(236 - 84 * m, 82, 36, 36, 'ff', 4) + K.f(2 * m - 1, K.t(188, 142, 'no encaja', 's tf')));
+    return h + (v.t ? K.t(170, 178, v.t, 's ta') : '') + K.f(1 - b - m, K.t(240, 146, 'su molécula', 's tg'));
+  };
+  // Cuánto trabaja una enzima del cuerpo según la temperatura.
+  const PTS = [[0, 5], [10, 15], [20, 35], [30, 75], [37, 100], [45, 55], [55, 8], [70, 0]];
+  const curva = (v, K) => {
+    const g = VV.ejes(52, 150, 250, 116, { xmax: 70, ymax: 100, xp: 10, yp: 25, xl: '°C', yl: 'actividad' });
+    const k = Math.max(0, Math.min(PTS.length, Math.round(v.k || 0)));
+    return g.h + VV.curva(PTS.slice(0, k).map(([t, a]) => [g.px(t), g.py(a)])) + PTS.slice(0, k).map(([t, a]) => K.c(g.px(t), g.py(a), 3.5, 'fA')).join('') +
+      K.f(v.o, K.l(g.px(37), g.py(100), g.px(37), 150, 'lo d')) + (v.t ? K.t(214, 22, v.t, 's ta') : '');
+  };
+  // El mismo almidón en dos tubos de saliva: uno con saliva fresca y otro con saliva hervida.
+  const saliva = (v, K) => {
+    const c = v.c || 0;
+    const s = X.tubo(104, 154, 100, 0.5, c > 0.5 ? 'te' : 'morado') + X.tubo(236, 154, 100, 0.5, 'morado') + X.termometro(40, 154, 100, 0.37, '37 °C') +
+      X.rot(104, 176, 'saliva fresca') + X.rot(236, 176, 'saliva hervida') + (v.r ? X.rot(170, 26, v.r, 'oscuro') : '');
+    return X.foto(s, 196, 'lab');
+  };
+
+  xpLec('icf-cn-organelos-4', [
+    ['Tres grupos de alimentos',
+      xpMira('dibujo', 'La comida trae tres grandes clases de moléculas: **carbohidratos**, **grasas** y **proteínas**.', { dib: GRUPOS, v: { k: 0, t: '', ty: 176 }, alto: 150 }, [
+        ['Los carbohidratos son azúcares y almidones, como el arroz o la yuca.', { k: 1 }],
+        ['Son la fuente de energía que el cuerpo usa más rápido.', { k: 2 }],
+        ['Las grasas están en el aceite, el maní o el aguacate.', { k: 3 }],
+        ['Guardan mucha energía de reserva. Sustancias parecidas forman las membranas.', { k: 4 }],
+        ['Las proteínas vienen en el fríjol, la carne, el huevo o la leche.', { k: 5 }],
+        ['Sirven sobre todo para construir y reparar el cuerpo.', { k: 6 }],
+      ], 'Carbohidratos: energía rápida. Grasas: reserva. Proteínas: construir y reparar.'),
+      xpHaz('hoja', 'Pon al margen el grupo que más aporta cada alimento.', { modo: 'margen', rotulos: ['carbohidratos', 'grasas', 'proteínas'], meta: [2, 0, 1], paras: [['Pescado'], ['Plátano maduro'], ['Mantequilla']], pista: 'Piensa cuál es dulce o harinoso, cuál es grasoso y cuál construye el cuerpo.' }, 'Pescado: proteínas. Plátano: carbohidratos. Mantequilla: grasas.')],
+    ['Cortar para absorber',
+      xpMira('dibujo', 'Las moléculas grandes **no pasan** a la sangre: la **digestión** las corta en pedazos pequeños.', { dib: pasos([
+        [60, 34, 100, 'boca', 'fa', 1], [170, 34, 100, 'estómago', 'fa', 2], [280, 34, 100, 'intestino', 'fa', 3, 'delgado'], [280, 112, 100, 'sangre', 'ff', 4], [150, 112, 120, 'células', 'fo', 5]],
+      [[112, 34, 118, 34, 'la gr', 2], [222, 34, 228, 34, 'la gr', 3], [280, 60, 280, 94, 'lf gr', 4], [228, 112, 212, 112, 'lf gr', 5]]), v: { k: 0, t: '', ty: 170 }, alto: 182 }, [
+        ['La digestión empieza en la boca: se mastica y la saliva empieza a cortar el almidón.', { k: 1 }],
+        ['En el estómago, que es ácido, empiezan a cortarse las proteínas.', { k: 2 }],
+        ['En el intestino delgado se termina de cortar casi todo, incluidas las grasas.', { k: 3 }],
+        ['Los pedazos pequeños atraviesan la pared del intestino y terminan en la sangre.', { k: 4 }],
+        ['Cada célula los recibe para sacar energía o armar sus propias moléculas.', { k: 5 }],
+      ], 'Digerir es cortar moléculas grandes en piezas que puedan pasar a la sangre.'),
+      xpHaz('fichas', 'Pon dónde empieza a cortarse cada cosa.', { slots: fila('el almidón', 'la proteína'), fichas: ['boca', 'estómago', 'pulmón'], meta: ['boca', 'estómago'], alto: 96, pista: 'Uno empieza donde masticas y el otro donde hay ácido.' }, 'El almidón empieza en la boca y la proteína en el estómago.')],
+    ['Las enzimas y su forma',
+      xpMira('dibujo', 'Las **enzimas** son los obreros de ese trabajo: **aceleran** reacciones. Cada una tiene **forma propia**.', { dib: enzima, v: { a: 0, b: 0, m: 0, t: '' }, alto: 190 }, [
+        ['Casi todas las enzimas son proteínas, con un hueco de forma precisa.', { t: 'sitio activo: el hueco' }],
+        ['Su molécula encaja en el hueco, como una llave en su cerradura.', { a: 1, t: 'encaja' }],
+        ['Allí la reacción ocurre muchísimo más rápido: la molécula se corta.', { a: 1, b: 1, t: 'se corta' }],
+        ['Los pedazos salen y la enzima queda igual, lista para otra.', { a: 0, b: 1, t: 'no se gasta' }],
+        ['Una molécula con otra forma no encaja: esa enzima no la corta.', { b: 0, m: 1, t: 'cada una, la suya' }],
+      ], 'Una enzima acelera una reacción, encaja con su molécula y no se gasta.'),
+      xpHaz('hoja', 'Toca las frases **ciertas** sobre una enzima.', { modo: 'toca', meta: [0, 2], paras: [['Acelera una reacción'], ['Se gasta toda al primer uso'], ['Encaja con ciertas moléculas'], ['Sirve igual para cualquier cosa']], pista: 'Recuerda la llave y la cerradura.' }, 'Acelera y encaja con su molécula; no se gasta ni sirve para todo.')],
+    ['El calor y la acidez',
+      xpMira('dibujo', 'La forma de una enzima es delicada: la **temperatura** cambia cuánto trabaja.', { dib: curva, v: { k: 0, o: 0, t: '' }, alto: 192 }, [
+        ['En frío las moléculas se mueven poco y la enzima trabaja despacio.', { k: 2, t: 'frío: lenta' }],
+        ['Al calentar, chocan más y la actividad sube.', { k: 4, t: 'sube' }],
+        ['Cerca de 37 grados, la de tu cuerpo trabaja mejor: es su temperatura óptima.', { k: 5, o: 1, t: 'óptima: 37 °C' }],
+        ['Mucho más caliente, la proteína pierde su forma: se desnaturaliza.', { k: 7, o: 1, t: 'pierde la forma' }],
+        ['Sin forma ya no encaja nada y la actividad cae a cero.', { k: 8, o: 1, t: 'no trabaja' }],
+      ], 'Frío: lenta. Temperatura óptima: máxima. Calor fuerte: pierde la forma.'),
+      xpHaz('fichas', 'Una enzima del cuerpo en tres baños. Pon cómo trabaja.', { slots: fila('a 4 °C', 'a 37 °C', 'a 90 °C'), fichas: ['lenta', 'muy bien', 'dañada', 'crece'], meta: ['lenta', 'muy bien', 'dañada'], alto: 96, pista: 'Mira la gráfica: dos extremos y una temperatura ideal.' }, 'Lenta en frío, muy bien a 37 °C y dañada al calor fuerte.')],
+    ['Ahora sí, un problema',
+      xpHaz('fichas', 'Un ablandador de carne trae una enzima. Pon qué molécula corta y qué le pasa si se hierve antes.', { slots: fila('corta', 'si se hierve'), fichas: ['proteínas', 'no funciona', 'almidón', 'mejora'], meta: ['proteínas', 'no funciona'], alto: 96, pista: 'La carne es sobre todo de un grupo; el calor fuerte daña la forma.' }, 'Corta proteínas y, hervida, pierde su forma.')],
+  ], 'La comida se corta en piezas con enzimas que encajan y que el calor fuerte puede dañar.');
+
+  xpAmplia('icf-cn-organelos-4', {
+    conecta: 'icf-cn-organelos-2',
+    desde: [
+      ['Desde cero: moléculas hechas de piezas',
+        xpMira('dibujo', 'Muchas moléculas de la comida son **cadenas** de piezas pequeñas, como un collar.', { dib: pasos([
+          [60, 36, 92, 'glucosa', 'fg', 1], [170, 36, 92, 'glucosa', 'fg', 1], [280, 36, 92, 'glucosa', 'fg', 1], [60, 114, 92, 'amino-', 'ff', 3, 'ácido 1'], [170, 114, 92, 'amino-', 'ff', 3, 'ácido 2'], [280, 114, 92, 'amino-', 'ff', 3, 'ácido 3']],
+        [[108, 36, 122, 36, 'lg gr', 2], [218, 36, 232, 36, 'lg gr', 2], [108, 114, 122, 114, 'lf gr', 4], [218, 114, 232, 114, 'lf gr', 4]]), v: { k: 0, t: '', ty: 168 }, alto: 180 }, [
+          ['Ya viste que las células gastan glucosa. Ahora veamos de dónde la sacan.', { k: 0 }],
+          ['El almidón de la comida está hecho de muchas glucosas.', { k: 1 }],
+          ['Van unidas en cadenas muy largas: aquí se dibujan solo tres.', { k: 2, t: 'almidón' }],
+          ['Las proteínas son cadenas de otras piezas: los aminoácidos.', { k: 3 }],
+          ['Hay unos veinte aminoácidos comunes, y su orden decide qué proteína es.', { k: 4, t: 'proteína' }],
+        ], 'El almidón es una cadena de glucosas; una proteína, de aminoácidos.'),
+        xpHaz('fichas', 'Pon de qué piezas está hecha cada cadena.', { slots: fila('almidón', 'proteína'), fichas: ['glucosas', 'aminoácidos', 'células'], meta: ['glucosas', 'aminoácidos'], alto: 96, pista: 'Una es de un azúcar y la otra de piezas con «amino».' }, 'Almidón: glucosas. Proteína: aminoácidos.')],
+    ],
+    despues: [
+      ['Más difícil: leer un experimento',
+        xpMira('dibujo', 'Con **yodo** el almidón se pone azul oscuro. Si el almidón ya se cortó, ese color **no aparece**.', { dib: saliva, v: { c: 0, r: '' }, alto: 196 }, [
+          ['Dos tubos con almidón y saliva a 37 grados. Al probarlos con yodo, ambos se ven oscuros.', { c: 0, r: 'al empezar' }],
+          ['En la saliva fresca hay amilasa activa.', { c: 0, r: 'amilasa' }],
+          ['Minutos después, la prueba de ese tubo sale clara: el almidón fue cortado.', { c: 1, r: 'sale claro' }],
+          ['En el tubo con saliva hervida la prueba sigue oscura: su amilasa se dañó.', { c: 1, r: 'sigue oscuro' }],
+          ['Como solo cambió el hervido, el calor es la causa de la diferencia.', { c: 1, r: 'una sola variable' }],
+        ], 'Para atribuir el resultado a una causa, los tubos deben diferir solo en ella.'),
+        xpHaz('fichas', 'Pon el color final de cada tubo.', { slots: fila('con enzima', 'sin enzima'), fichas: ['claro', 'oscuro', 'verde'], meta: ['claro', 'oscuro'], alto: 96, pista: 'El color oscuro indica que todavía hay almidón.' }, 'Con enzima se aclara; sin ella sigue oscuro.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen muestran resultados de una enzima y preguntan **qué se puede concluir**.', { letras: ['caso', 'A', 'B', 'C', 'D'], paras: [['Una enzima cortó mucho a pH 2 y casi nada a pH 8. Se puede concluir que:'], ['trabaja mejor en medio ácido'], ['trabaja mejor en medio básico'], ['el pH no le importa'], ['es un carbohidrato']] }, [
+        ['El pH dice qué tan ácido es un medio: bajo es ácido.', { luz: [0] }],
+        ['La B invierte los datos: a pH 8 casi no cortó.', { luz: [2], nota: { 2: 'al revés' } }],
+        ['La C contradice los resultados y la D no se midió.', { luz: [3, 4], nota: { 3: 'sí cambió', 4: 'no se midió' } }],
+        ['Cortó mucho a pH 2: prefiere el medio ácido. La A es correcta.', { luz: [1], nota: { 1: 'correcta' } }],
+      ], 'Escoge solo lo que los datos muestran, sin añadir nada que no se midió.'),
+      xpHaz('hoja', 'Una enzima cortó 2, 9 y 3 gramos a 15, 35 y 55 °C. Lo mejor es concluir que:', { modo: 'toca', letras: ABCD, meta: [3], paras: [['el calor siempre ayuda'], ['a 15 °C está destruida'], ['trabaja igual a todo'], ['de las tres, a 35 °C trabajó más']], pista: 'Compara las tres cantidades sin ir más allá de lo medido.' }, 'Con los tres datos, el máximo fue a 35 °C.')],
+    cierre: 'Comer es recibir moléculas grandes; las enzimas las cortan y la célula usa las piezas.',
+  });
+}
+;
 //#archivo js/explora-icf-cn-2.js
 // Preicfes · Ciencias Naturales, mundo 2 «Célula y Organismos» (Explora, escenas «hoja» y «dibujo»). Ejemplos propios.
 {
@@ -7133,872 +7885,4 @@ xpLec('icf-sc-modelos-2', [
       xpHaz('hoja', 'Dos sólidos grises: X conduce y se dobla; Y no conduce sólido y se parte al golpearlo. Subraya lo que se **concluye**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Los dos son metales, porque son grises.'], ['Y es metálico, porque es muy duro.'], ['X es iónico, porque conduce.'], ['X es metálico y Y puede ser iónico.']], pista: 'El color no dice el enlace. Mira quién conduce sólido y quién se parte.' }, 'Conducir sólido y doblarse: metálico. Partirse sin conducir: puede ser iónico.')],
     cierre: 'Regalar, compartir o juntar electrones: se descubre mirando si conduce, cuándo, y cómo se funde.',
   });
-}
-;
-//#archivo js/explora-icf-cn-8.js
-// Preicfes · Ciencias Naturales, mundo 8 «Herencia y Evolución» (Explora, escenas «dibujo», «fichas» y «hoja»). Ejemplos propios.
-{
-  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
-  // Cuadro de cruces: padre p1 p2 arriba, madre m1 m2 a la izquierda; n casillas llenas.
-  const cuadro = (v, K) => { const u = 56, x = 124, y = 44, P = v.p, M = v.m; let h = ''; for (let i = 0; i < 2; i++) { h += K.t(x + u * (i + 0.5), 34, P[i], 'b ta') + K.t(x - 14, y + u * (i + 0.5) + 5, M[i], 'b tg'); for (let j = 0; j < 2; j++) { const k = i * 2 + j, g = [P[j], M[i]].sort().join(''); h += K.r(x + u * j, y + u * i, u - 3, u - 3, v.n > k ? (/[A-Z]/.test(g) ? 'fa' : 'ff') : 'fn', 3) + K.f(v.n - k, K.t(x + u * (j + 0.5) - 2, y + u * (i + 0.5) + 4, g, 'b')); } } return h + K.t(170, 186, v.t || '', 'ta'); };
-  // Población: k oscuros entre 20.
-  const pob = (v, K) => Array.from({ length: 20 }, (_, i) => K.c(70 + (i % 5) * 50, 34 + Math.floor(i / 5) * 34, 11, i < Math.round(v.k) ? 'fF' : 'fA')).join('') + K.t(170, 184, v.t || '', 'ta');
-  // División celular: n células con c cromosomas.
-  const celulas = (v, K) => Array.from({ length: Math.round(v.n) }, (_, i) => { const n = Math.round(v.n), x = 170 + (i - (n - 1) / 2) * 74; return K.c(x, 92, n > 2 ? 30 : 34, 'fn') + Array.from({ length: Math.round(v.c) }, (_, j) => K.l(x - 12 + j * 8, 80, x - 12 + j * 8, 104, j % 2 ? 'lg gr' : 'la gr')).join(''); }).join('') + K.t(170, 176, v.t || '', 'ta');
-
-  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
-  const tope = x => Math.max(0, Math.min(1, x));
-  const petalos = (K, x, y, r, tono) => [0, 72, 144, 216, 288].map(g => { const [a, b] = K.at(x, y, r * 1.25, g + 90); return K.c(a, b, r, tono); }).join('');
-  // Tres parejas de alelos y la flor que se ve con cada una.
-  const alelos = (v, K) => {
-    let h = [['AA', 70, v.c, 'fa'], ['Aa', 170, v.a, 'fa'], ['aa', 270, v.b, 'ff']].map(([g, x, f, t], i) =>
-      `<g class="xv-flota" style="--xd:${-i}s">${petalos(K, x, 52, 11, 'fc') + K.f(f, petalos(K, x, 52, 11, t)) + K.c(x, 52, 7, 'fG')}</g>` +
-      [...g].map((l, j) => K.r(x - 18 + j * 21, 88, 15, 48, l === 'A' ? 'fa' : 'ff', 7) + K.t(x - 10.5 + j * 21, 117, l, '')).join('') + K.t(x, 160, g, 'b')).join('');
-    h += K.f(v.c, K.cota(70, 174, 170, 174, 'se ven iguales', 'ta')) + K.f(v.d, K.c(270, 52, 32, 'fn d') + VV.chip(270, 184, 'solo aa', 'ff'));
-    return h + K.f(v.e, K.t(170, 219, 'letras: genotipo · flor: fenotipo', 's tg'));
-  };
-  // Lo esperado, dos camadas pequeñas, 400 hijos a escala y dos casos especiales.
-  const muchos = (v, K) => {
-    const punto = (x, y, r, rec) => K.c(x, y, r, rec ? 'fF' : 'fA');
-    let h = K.t(14, 32, 'esperado', 's tm', 'start') + K.f(v.a, [0, 1, 2, 3].map(i => punto(110 + i * 30, 28, 11, i === 3)).join('') + K.t(240, 33, '1 de 4', 'tf', 'start'));
-    h += K.t(14, 70, 'camadas', 's tm', 'start') + K.f(v.b, [0, 1, 2, 3].map(i => punto(92 + i * 19, 66, 7.5, 0) + punto(212 + i * 19, 66, 7.5, i === 1 || i === 3)).join('') + K.t(120, 92, '0 de 4', 's ta') + K.t(240, 92, '2 de 4', 's tf'));
-    h += K.f(v.c, K.t(14, 112, '400 hijos', 's tm', 'start') + K.r(20, 119, 300, 18, 'fa', 5) + K.r(20, 119, 73.5 * v.c, 18, 'fF', 5) + K.l(95, 113, 95, 144, 'lg gr') + K.t(20, 156, '98 recesivos', 's tf', 'start') + K.t(106, 156, 'esperado: 100', 's tg', 'start'));
-    h += K.l(14, 168, 326, 168, 'ls d');
-    h += K.f(v.d, petalos(K, 32, 196, 6.5, 'fF') + petalos(K, 74, 196, 6.5, 'fn') + K.t(53, 201, '×', '') + VV.flecha(92, 196, 116, 196, 'lm', { fluye: true }) +
-      `<g class="xv-flota">${petalos(K, 142, 196, 9, 'fn') + K.f(0.45 * v.d, petalos(K, 142, 196, 9, 'fF'))}</g>` + K.t(90, 231, 'flores rosadas', 's'));
-    const equis = (x, marca) => K.l(x - 7, 183, x + 7, 209, 'la gr') + K.l(x + 7, 183, x - 7, 209, 'la gr') + (marca ? K.c(x + 5, 186, 4.5, 'fF') : '');
-    return h + K.f(v.x, equis(208, 1) + K.l(228, 188, 234, 197, 'lg gr') + K.l(240, 188, 234, 197, 'lg gr') + K.l(234, 197, 234, 209, 'lg gr') + K.t(221, 231, 'XY: se ve', 's tf') + equis(278, 1) + equis(304, 0) + K.t(292, 231, 'XX: se tapa', 's ta'));
-  };
-  // Uno o dos progenitores: copias iguales a un lado, hijos variados al otro.
-  const repro = (v, K) => {
-    let h = K.l(170, 8, 170, 232, 'ls d') + K.t(85, 18, 'un progenitor', 's ta') + K.t(255, 18, 'dos progenitores', 's tf');
-    h += [-1, 1].map(s => K.r(67 + 30 * s * v.a, 40, 36, 22, 'fa', 11)).join('');
-    h += [-1, 1].map(s => { const x = 85 + 30 * s * v.b; return K.l(x, 100, x, 100 - 20 * v.b, 'lo gr') + K.c(x + 6, 100 - 20 * v.b, 6 * v.b, 'fo') + K.c(x, 113, 14, 'fg'); }).join('');
-    h += K.f(v.b, [0, 1, 2, 3].map(i => `<g class="xv-flota" style="--xd:${-i * 0.5}s">${K.c(37 + i * 32, 174, 10, 'fg') + K.c(42 + i * 32, 161, 5, 'fo')}</g>`).join(''));
-    h += [210, 300].map(x => petalos(K, x, 56, 8, 'fv') + K.c(x, 56, 6, 'fG')).join('') + K.f(tope(v.c * 5), K.c(210 + 90 * v.c, 38 - 8 * Math.sin(Math.PI * v.c), 4.5, 'fG'));
-    h += K.f(v.c, VV.flecha(232, 56, 278, 56, 'lg', { fluye: true }));
-    const sx = 196 + 54 * v.d;
-    h += K.c(272, 116, 20, 'fv') + K.t(272, 148, 'óvulo', 's tm') + `<path class="xl la" d="M${K.n(sx - 6)} 116 q-5 -7 -10 0 t-10 0"/>` + K.c(sx, 116, 6, 'fa');
-    h += K.f(v.d, [[196, 10, 'fa'], [232, 14, 'fg'], [270, 8, 'ff'], [306, 12, 'fv']].map(([x, r, t], i) => `<g class="xv-flota" style="--xd:${-i * 0.5}s">${K.c(x, 173, r, t)}</g>`).join(''));
-    return h + K.f(v.e, VV.chip(85, 214, 'rápida, iguales', 'fa') + VV.chip(255, 214, 'variadas', 'ff'));
-  };
-  // Un cultivo de plantas iguales y otro variado ante la misma plaga.
-  const variedad = (v, K) => {
-    const viva = (x, b, a, forma, t) => K.l(x, b, x, b - a, 'lo gr') + (forma === 0 ? K.c(x - 9, b - a * 0.55, 7, 'fo') + K.c(x + 9, b - a * 0.55, 7, 'fo') : forma === 1 ? K.p([[x, b - a * 0.75], [x - 17, b - a * 0.3], [x, b - a * 0.35]], 'fo') + K.p([[x, b - a * 0.6], [x + 17, b - a * 0.2], [x, b - a * 0.2]], 'fo') : K.r(x - 15, b - a * 0.5, 30, 9, 'fo', 4.5)) + K.c(x, b - a, 6.5, t);
-    const caida = (x, b, a) => `<path class="xl lm gr" d="M${K.n(x)} ${b} q0 ${K.n(-a * 0.8)} 18 ${K.n(-a * 0.45)}"/>` + K.c(x + 19, b - a * 0.45 + 3, 6, 'fz') + K.c(x - 6, b - 7, 6, 'fz');
-    let h = K.t(14, 16, 'iguales', 's ta', 'start') + K.t(14, 116, 'variadas', 's tf', 'start') + K.l(14, 92, 326, 92, 'lm') + K.l(14, 192, 326, 192, 'lm');
-    for (let i = 0; i < 6; i++) {
-      const x = 48 + i * 48, a = 18 + 30 * v.g, b = [38, 52, 32, 46, 56, 36][i] * (0.45 + 0.55 * v.g), forma = [1, 0, 2, 1, 2, 0][i], t = ['fA', 'fG', 'fF', 'fA', 'fG', 'fF'][i], resiste = i === 1 || i === 4, w = resiste ? 0 : v.s;
-      h += K.f(1 - v.w, viva(x, 92, a, 0, 'fA')) + K.f(v.w, caida(x, 92, a)) + K.f(1 - w, viva(x, 192, b, forma, t)) + K.f(w, caida(x, 192, b)) + (resiste ? K.f(v.s, K.c(x, 192 - b * 0.6, 24, 'fn d')) : '');
-    }
-    h += K.f(v.p, VV.particulas(30, 28, 280, 40, 14, { tono: 'fF', r: 3, t: 0.8, a: 14 }) + VV.particulas(30, 128, 280, 40, 14, { tono: 'fF', r: 3, t: 0.8, a: 14, semilla: 7 }));
-    return h + K.f(v.j, K.t(224, 220, 'semillas guardadas', 's tg', 'end') + K.r(232, 199, 90, 34, 'fn', 9) + Array.from({ length: 12 }, (_, i) => K.c(244 + (i % 6) * 13.5, 210 + Math.floor(i / 6) * 13, 5, ['fa', 'fg', 'ff', 'fv'][(i * 3 + Math.floor(i / 6)) % 4])).join(''));
-  };
-  // La mutación aparece al azar y cada suelo favorece a unos.
-  const mutsel = (v, K) => {
-    const bicho = (x, y, t) => K.l(x - 8, y - 14, x - 3, y - 8, 'lm') + K.l(x + 4, y - 14, x + 1, y - 8, 'lm') + K.l(x - 8, y + 14, x - 3, y + 8, 'lm') + K.l(x + 4, y + 14, x + 1, y + 8, 'lm') + K.c(x + 11, y, 5.5, t) + K.c(x, y, 10, t);
-    let h = K.t(89, 26, 'suelo naranja', 's tf') + K.t(251, 26, 'suelo azul', 's ta') + K.r(14, 36, 150, 124, 'ff', 14) + K.r(176, 36, 150, 124, 'fa', 14);
-    [[14, v.a, false], [176, v.b, true]].forEach(([x0, sel, azul]) => {
-      [[28, 28], [82, 24], [122, 48], [40, 76], [90, 70], [118, 100]].forEach(([dx, dy], i) => {
-        const x = x0 + dx, y = 36 + dy, muta = i % 2 === 1, pierdeA = !muta !== azul, pierdeN = muta && azul, pierde = azul ? pierdeN : !muta, f = pierde ? sel : 0;
-        h += `<g class="xv-flota" style="--xd:${-i * 0.5}s">` + K.f(1 - 0.78 * f, K.f(muta ? 1 - v.m : 1, bicho(x, y, 'fA')) + (muta ? K.f(v.m, bicho(x, y, 'fF')) : '')) + '</g>' +
-          (muta ? K.f(v.m * (1 - v.a), K.c(x + 3, y, 19, 'fn d')) : '') + K.f(f, K.l(x - 9, y - 10, x + 13, y + 10, 'gr') + K.l(x + 13, y - 10, x - 9, y + 10, 'gr'));
-      });
-    });
-    h += K.f(v.m * (1 - v.a), K.t(170, 180, 'aparece al azar', 's tg'));
-    h += K.f(v.x, K.r(80, 196, 180, 28, 'fc', 14) + K.t(170, 214, '«cambió porque quería»', 's tm') + K.l(86, 226, 254, 194, 'lf gr'));
-    return h + K.f(v.f, VV.chip(89, 176, 'gana naranja', 'ff') + VV.chip(251, 176, 'gana azul', 'fa'));
-  };
-  // Cuatro clases de pruebas: fósiles, huesos, ADN y lo que ocurre hoy.
-  const pruebas = (v, K) => {
-    let h = K.l(170, 8, 170, 244, 'ls d') + K.l(12, 126, 328, 126, 'ls d');
-    h += K.f(v.a, K.t(85, 16, 'fósiles', 's tg') + [2, 5, 9].map((pata, i) => { const y = 24 + i * 29; return K.r(20, y, 130, 26, 'fc', 5) + [66, 76, 88, 98].map(x => K.l(x, y + 14, x - 2, y + 14 + pata, 'lg gr')).join('') + K.r(60, y + 6, 44, 10, 'fg', 5) + K.c(109, y + 9, 6, 'fg'); }).join('') + K.t(85, 120, 'abajo: lo más antiguo', 's tm'));
-    h += K.f(v.b, K.t(255, 16, 'huesos', 's ta') + [[202, 'brazo', 5, [12, 16, 18, 16, 11], ''], [253, 'ala', 11, [14, 24, 28, 24, 16], ''], [306, 'aleta', 5, [9, 13, 15, 12, 8], ' gr']].map(([x, s, ab, L, g]) =>
-      K.l(x, 26, x, 46, 'la gr') + K.l(x - 3, 50, x - 5, 70, 'lg gr') + K.l(x + 3, 50, x + 5, 70, 'lg gr') + L.map((l, k) => K.l(x + (k - 2) * 3, 74, x + (k - 2) * ab, 74 + l, 'lf' + g)).join('') + K.t(x, 118, s, 's tm')).join(''));
-    h += K.f(v.c, K.t(85, 142, 'ADN', 's tf') + [['A', []], ['B', [4]], ['C', [1, 3, 4]]].map(([s, dif], f) => { const y = 150 + f * 23; return K.t(24, y + 13, s, 's') + [0, 1, 2, 0, 2, 1].map((c, j) => K.r(40 + j * 19.5, y, 17, 17, ['fa', 'fg', 'ff'][dif.includes(j) ? (c + 1) % 3 : c], 4)).join(''); }).join('') + K.t(85, 236, 'B se parece más a A', 's tm'));
-    h += K.f(tope(v.d * 4), K.t(255, 142, 'bacterias hoy', 's ta') + K.c(255, 188, 39, 'fn') +
-      K.f(1 - v.d, [[236, 170], [256, 160], [274, 172], [232, 192], [252, 182], [278, 194], [244, 208], [266, 210]].map(([x, y]) => K.c(x, y, 5, 'fA')).join('')) +
-      [[240, 180], [268, 186], [248, 196], [260, 170], [280, 182], [228, 184], [256, 214], [262, 198], [238, 160], [274, 204]].map(([x, y], i) => (i < 2 ? `<g class="xv-late">${K.c(x, y, 5, 'fF')}</g>` : K.f(tope(v.d * 10 - i), K.c(x, y, 5, 'fF')))).join(''));
-    return h + K.f(v.e, K.t(255, 245, 'con receta, no al gusto', 's ta'));
-  };
-
-  xpLec('icf-cn-herencia-1', [
-    ['Dos alelos',
-      xpMira('dibujo', 'Empecemos por la idea: de cada gen recibes **dos alelos**, uno de cada progenitor.', { dib: alelos, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 228 }, [
-        ['Con uno dominante basta.', { a: 1 }],
-        ['El recesivo necesita dos.', { b: 1 }],
-        ['Estos dos se ven iguales.', { c: 1 }],
-        ['Solo este muestra lo recesivo.', { d: 1 }],
-        ['Genotipo son las letras; fenotipo, lo que se ve.', { e: 1 }],
-      ], 'Letras: genotipo. Lo que se ve: fenotipo.'),
-      xpHaz('hoja', 'En la arveja, la semilla lisa (R) domina a la rugosa. Subraya el genotipo de una planta de semilla **rugosa**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['RR'], ['Rr'], ['rr']], pista: 'Lo recesivo necesita dos iguales.' }, 'Sin ninguna R se ve lo recesivo.')],
-    ['El cuadro',
-      xpMira('dibujo', 'Segunda idea: el **cuadro** muestra las cuatro combinaciones.', { dib: cuadro, v: { p: ['B', 'b'], m: ['B', 'b'], n: 0, t: '' }, alto: 196 }, [
-        ['El padre puede dar B o b; la madre también.', {}],
-        ['Primera casilla: una B de cada uno.', { n: 1 }],
-        ['Las otras tres se llenan igual.', { n: 4 }],
-        ['Tres llevan alguna B: se ve lo dominante.', { t: '3 de 4' }],
-        ['Solo una es bb: la cuarta parte.', { t: '1 de 4' }],
-      ], 'Bb con Bb: tres a uno.'),
-      xpHaz('fichas', 'Se cruza Rr con rr. Pon cuántas casillas de cuatro son Rr y cuántas rr.', { slots: fila('Rr', 'rr'), fichas: ['2', '2', '1', '3', '4'], meta: ['2', '2'], alto: 96, pista: 'Uno da R o r; el otro, solo r.' }, 'La mitad de cada una.')],
-    ['Lo que se espera',
-      xpMira('dibujo', 'Tercera idea: la probabilidad vale en **muchos** nacimientos, no en cada camada.', { dib: muchos, v: { a: 0, b: 0, c: 0, d: 0, x: 0 }, alto: 240 }, [
-        ['Se espera uno recesivo de cada cuatro.', { a: 1 }],
-        ['En una camada de cuatro puede salir otra cosa.', { b: 1 }],
-        ['En cuatrocientas se acerca a cien.', { c: 1 }, '$400 \\div 4 = 100$'],
-        ['También hay genes sin dominancia: flores rosadas.', { d: 1 }],
-        ['Y genes recesivos en el cromosoma X: más frecuentes en hombres.', { x: 1 }],
-      ], 'Mientras más nacimientos, más se acerca.'),
-      xpHaz('fichas', 'Dos Aa tienen 240 hijos (son plantas). Pon los recesivos y los dominantes que se esperan.', { slots: fila('recesivos', 'dominantes'), fichas: ['60', '180', '120', '80', '240'], meta: ['60', '180'], alto: 96, pista: 'La cuarta parte y el resto.' }, '$240 \\div 4 = 60$ y $240 - 60 = 180$.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Dos cobayos negros tienen una cría blanca. El negro domina. Subraya los genotipos de los padres.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['NN y NN'], ['Nn y Nn'], ['NN y nn']], pista: 'La cría es nn: recibió una n de cada uno.' }, 'Cada padre tiene una n escondida.')],
-  ], 'Dos alelos, cuatro casillas y muchos nacimientos.');
-
-  xpLec('icf-cn-herencia-2', [
-    ['Uno o dos progenitores',
-      xpMira('dibujo', 'Empecemos por la idea: hay reproducción con **uno** o con **dos** progenitores.', { dib: repro, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 234 }, [
-        ['Aquí hay un solo progenitor.', { a: 1 }],
-        ['Aquí también: hijas iguales.', { b: 1 }],
-        ['Aquí hay dos progenitores.', { c: 1 }],
-        ['Y aquí: hijos variados.', { d: 1 }],
-        ['Una es rápida; la otra da variedad.', { e: 1 }],
-      ], 'Asexual: uno, iguales. Sexual: dos, variados.'),
-      xpHaz('hoja', 'Subraya la ventaja de la reproducción **asexual**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Es rápida y no necesita pareja.'], ['Da hijos muy distintos.'], ['Protege de enfermedades nuevas.']], pista: 'Las otras dos son de la sexual.' }, 'Rápida y sin pareja, pero sin variedad.')],
-    ['Dos divisiones',
-      xpMira('dibujo', 'Segunda idea: **mitosis** copia; **meiosis** reduce a la mitad.', { dib: celulas, v: { n: 1, c: 4, t: 'una célula, 4 cromosomas' }, alto: 186 }, [
-        ['Una célula con cuatro cromosomas.', {}],
-        ['Por mitosis: dos iguales, con cuatro.', { n: 2, t: 'mitosis: 2 células, 4 cada una' }],
-        ['Sirve para crecer y reparar.', {}],
-        ['Por meiosis: cuatro, con la mitad.', { n: 4, c: 2, t: 'meiosis: 4 células, 2 cada una' }],
-        ['Sirve para formar gametos, y casi siempre son distintos.', {}],
-      ], 'Mitosis: dos iguales. Meiosis: cuatro con la mitad.'),
-      xpHaz('fichas', 'Una especie tiene 20 cromosomas. Pon los de sus gametos y los del cigoto.', { slots: fila('gameto', 'cigoto'), fichas: ['10', '20', '40', '5', '80'], meta: ['10', '20'], alto: 96, pista: 'El gameto lleva la mitad; dos gametos se juntan.' }, '$20 \\div 2 = 10$ y $10 + 10 = 20$.')],
-    ['El seguro de la variedad',
-      xpMira('dibujo', 'Tercera idea: la **variedad** protege cuando algo cambia.', { dib: variedad, v: { g: 0, p: 0, w: 0, s: 0, j: 0 }, alto: 238 }, [
-        ['Iguales: si nada cambia, van bien.', { g: 1 }],
-        ['Pero llega una plaga.', { p: 1 }],
-        ['Si una cae, caen todas.', { w: 1 }],
-        ['Entre distintas, alguna aguanta.', { s: 1 }],
-        ['Por eso se guardan semillas viejas.', { j: 1 }],
-      ], 'Variedad: el seguro de vida de una especie.'),
-      xpHaz('hoja', 'Subraya el cultivo con **menor** riesgo ante un hongo nuevo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Mil matas de un mismo esqueje'], ['Mil matas de semillas de muchas plantas'], ['Mil matas de estolones de una sola planta']], pista: '¿Dónde hay plantas distintas?' }, 'La variedad aumenta la opción de que alguna resista.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Una mula nace de yegua (64 cromosomas) y burro (62). Subraya cuántos tiene.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['126'], ['64'], ['63']], pista: 'Cada gameto lleva la mitad.' }, '$32 + 31 = 63$.')],
-  ], 'Uno o dos, copiar o reducir, y variar.');
-
-  xpLec('icf-cn-herencia-3', [
-    ['La población cambia',
-      xpMira('dibujo', 'Empecemos por la idea: no cambia el individuo, cambia la **proporción**.', { dib: pob, v: { k: 2, t: '2 oscuros de 20' }, alto: 194 }, [
-        ['Dos escarabajos de veinte son oscuros.', {}],
-        ['Los pájaros ven mejor a los claros.', { t: 'cazan más claros' }],
-        ['Los oscuros dejan más crías oscuras.', { k: 8, t: '8 de 20' }],
-        ['Generación tras generación aumentan.', { k: 15, t: '15 de 20' }],
-        ['Ninguno cambió de color.', {}],
-      ], 'Variación, herencia, más nacen y unos se reproducen más.'),
-      xpHaz('hoja', 'Subraya la explicación **correcta** de por qué hoy hay más ratones de pelo grueso en el frío.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Les creció porque lo necesitaban.'], ['Los de pelo grueso sobrevivieron y tuvieron más crías.'], ['El frío les cambió los genes a todos.']], pista: '¿Cambia el individuo o la población?' }, 'La variación ya existía y fue seleccionada.')],
-    ['Al azar y escogido',
-      xpMira('dibujo', 'Segunda idea: la mutación es **al azar**; el ambiente **selecciona**.', { dib: mutsel, v: { m: 0, a: 0, b: 0, x: 0, f: 0 }, alto: 232 }, [
-        ['La mutación no la pide nadie.', { m: 1 }],
-        ['Luego el lugar decide cuál conviene.', { a: 1 }],
-        ['En otra parte conviene lo contrario.', { b: 1 }],
-        ['Este es el error típico.', { x: 1 }],
-        ['Estar adaptado es estarlo a un lugar.', { f: 1 }],
-      ], 'Primero la variación; después, la selección.'),
-      xpHaz('hoja', 'Pon al margen qué es cada cosa.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['selección', 'mutación'], meta: [1, 0], paras: [['Un cambio en el ADN de una cría'], ['Los peces rápidos escapan y se reproducen más']], pista: 'Alguna no va ahí: ¿aparece al azar o se favorece?' }, 'El ADN muta; los rápidos son seleccionados.')],
-    ['Las pruebas',
-      xpMira('dibujo', 'Tercera idea: muchas **pruebas** apuntan a lo mismo.', { dib: pruebas, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 252 }, [
-        ['La roca guarda formas de paso.', { a: 1 }],
-        ['Un mismo plan, acomodado distinto.', { b: 1 }],
-        ['Mientras más cercanos, más parecido.', { c: 1 }],
-        ['Y lo vemos ocurrir hoy.', { d: 1 }],
-        ['Por eso el antibiótico se usa como lo ordene el médico.', { e: 1 }],
-      ], 'Roca, huesos, ADN y lo que pasa hoy.'),
-      xpHaz('hoja', 'La aleta de la ballena y el ala del murciélago tienen los mismos huesos. Subraya lo que sugiere.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Tienen un antepasado común.'], ['Viven en el mismo lugar.'], ['Comen lo mismo.']], pista: 'Una nada y el otro vuela: ¿de dónde viene el plan?' }, 'Un mismo plan heredado, acomodado distinto.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'De 100 insectos, 5 resisten un veneno. Tras fumigar quedan 4 resistentes y 6 que no. Pon el porcentaje de resistentes antes y después.', { slots: fila('antes (%)', 'después (%)'), fichas: ['5', '40', '4', '10', '60'], meta: ['5', '40'], alto: 96, pista: 'Compara con el total de cada momento.' }, '5 de 100 y 4 de 10.')],
-  ], 'Cambia la proporción, el ambiente escoge y hay pruebas.');
-}
-;
-//#archivo js/explora-icf-cn-8-pasos.js
-// Preicfes · Ciencias Naturales, mundo 8 «Herencia y Evolución», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
-// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
-{
-  const X = XLAB;
-  // Cromosoma en forma de X, con su letra (alelo) opcional.
-  const crom = (x, y, c, et = '') => `<g transform="rotate(-14 ${x} ${y})"><rect x="${x - 4}" y="${y - 15}" width="8" height="30" rx="4" fill="${c}" stroke="#00000055"/></g>` +
-    `<g transform="rotate(14 ${x} ${y})"><rect x="${x - 4}" y="${y - 15}" width="8" height="30" rx="4" fill="${c}" stroke="#00000055"/></g><circle cx="${x}" cy="${y}" r="3" fill="#ffffffaa"/>` +
-    (et ? `<text x="${x}" y="${y + 30}" fill="#1d2328" font-size="11" font-weight="700" style="text-anchor:middle;font-family:Jost,sans-serif">${et}</text>` : '');
-  // Papá, mamá e hija con sus pares de cromosomas; k: 1 pares, 3 la hija recibe uno de cada uno, 4 letras.
-  const familia = (v, K) => {
-    const k = v.k || 0, L = k >= 4;
-    let s = X.persona(70, 166, 1, '#3f6fb5') + X.persona(140, 166, 1, '#b5517a') + X.persona(262, 166, 0.82, '#4f9a55');
-    if (k >= 1) s += crom(60, 36, '#3d73c9', L ? 'A' : '') + crom(80, 36, '#8db8f2', L ? 'a' : '') + crom(130, 36, '#c9497a', L ? 'a' : '') + crom(150, 36, '#f2a3c0', L ? 'a' : '');
-    if (k >= 2) s += X.flecha(60, 14, 246, 14) + X.flecha(160, 58, 268, 58);
-    if (k >= 3) s += crom(252, 36, '#3d73c9', L ? 'A' : '') + crom(272, 36, '#c9497a', L ? 'a' : '');
-    return X.foto(s + (v.r ? X.rot(170, 190, v.r, 'oscuro') : ''), 200, 'campo', 170);
-  };
-  // Cruce de prueba: un negro (NN si g = 0, Nn si g = 1) con un blanco nn; n casillas llenas.
-  const prueba = (v, K) => {
-    const P = v.g > 0.5 ? ['N', 'n'] : ['N', 'N'], u = 52, x = 118, y = 40;
-    let h = '';
-    for (let i = 0; i < 2; i++) {
-      h += K.t(x + u * (i + 0.5), 32, P[i], 'b ta') + K.t(x - 14, y + u * (i + 0.5) + 5, 'n', 'b tg');
-      for (let j = 0; j < 2; j++) { const k = i * 2 + j, g = P[j] + 'n'; h += K.r(x + u * j, y + u * i, u - 3, u - 3, v.n > k ? (g.includes('N') ? 'fa' : 'ff') : 'fn', 3) + K.f(v.n - k, K.t(x + u * (j + 0.5) - 2, y + u * (i + 0.5) + 4, g, 'b')); }
-    }
-    return h + K.t(170, 172, v.t || '', 'ta');
-  };
-
-  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
-  const tope = x => Math.max(0, Math.min(1, x));
-  // Los cromosomas del gato, uno por rayita: piel, copia por mitosis, gametos y cigoto.
-  const ciclo38 = (v, K) => {
-    const rayas = (cx, cy, n, cols, tono) => Array.from({ length: n }, (_, i) => { const x = cx + ((i % cols) - (cols - 1) / 2) * 6, y = cy + (Math.floor(i / cols) - (Math.ceil(n / cols) - 1) / 2) * 9; return K.l(x, y - 3, x, y + 3, tono(i)); }).join('');
-    const cel = (x, y, r, n, cols, tono, borde = 'fc') => K.c(x, y, r, borde) + rayas(x, y, n, cols, tono);
-    let h = K.f(v.a, cel(50, 62, 34, 38, 8, () => 'la') + K.t(50, 18, 'piel', 's tm') + K.t(50, 117, '38', 'b ta'));
-    h += K.f(v.m, cel(50 + 104 * v.m, 62, 34, 38, 8, () => 'la') + K.t(110, 18, 'mitosis', 's ta') + K.t(50 + 104 * v.m, 117, '38', 'b ta')) + K.f(tope(v.m * 3 - 2), VV.flecha(88, 62, 116, 62, 'la gr', { fluye: true }));
-    const x1 = 46 + 42 * v.z, x2 = 294 - 42 * v.z;
-    h += K.f(v.g, cel(x1, 172, 25, 19, 5, () => 'la') + cel(x2, 172, 25, 19, 5, () => 'lg') + K.t(x1, 216, '19', 'b ta') + K.t(x2, 216, '19', 'b tg') + K.t(x1, 140, 'gameto', 's tm') + K.t(x2, 140, 'gameto', 's tm'));
-    h += K.f(v.z, cel(170, 172, 36, 38, 8, i => (i < 19 ? 'la' : 'lg'), 'fv') + K.t(170, 227, 'cigoto: 38', 'tf') + VV.flecha(x1 + 28, 172, 131, 172, 'la gr', { fluye: true }) + VV.flecha(x2 - 28, 172, 209, 172, 'lg gr', { fluye: true }));
-    return h + K.f(v.l, VV.flecha(200, 144, 238, 88, 'lf gr', { fluye: true }) + VV.chip(266, 66, 'siempre 38', 'ff'));
-  };
-
-  xpAmplia('icf-cn-herencia-1', {
-    conecta: 'icf-cn-celula-3',
-    desde: [
-      ['Desde cero: qué se hereda',
-        xpMira('dibujo', 'Antes de las letras: **heredar** es recibir de tus papás las instrucciones que arman tu cuerpo. Mira dónde están y cómo llegan.', { dib: familia, v: { k: 0, r: '' }, alto: 200 }, [
-          ['En la lección del ADN viste que el ADN guarda las recetas para hacer proteínas.', { k: 0 }],
-          ['Cada receta se llama gen: por ejemplo, la del color de los ojos.', { k: 1, r: 'gen: una receta' }],
-          ['Los genes van en cromosomas, que vienen en pares.', { k: 1, r: 'cromosomas en pares' }],
-          ['De cada par, la hija recibe uno del papá y uno de la mamá.', { k: 3, r: 'uno de cada uno' }],
-          ['Las dos copias pueden ser versiones distintas: se llaman alelos.', { k: 4, r: 'alelos: A y a' }],
-          ['Es como un recetario con dos copias de cada receta, una de cada familia.', { k: 4, r: 'dos copias' }],
-        ], 'Gen: una receta. Alelo: una versión de esa receta. Recibes un alelo de cada progenitor.'),
-        xpHaz('hoja', 'Subraya lo que es un **alelo**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Una versión de un gen, como ojos café u ojos azules.'], ['Un cromosoma entero.'], ['Una célula del cuerpo.']], pista: 'El alelo es más pequeño que un cromosoma: es una de las formas de un mismo gen.' }, 'Un gen puede venir en versiones: esas son los alelos.')],
-    ],
-    despues: [
-      ['Más difícil: el cruce de prueba',
-        xpMira('dibujo', 'Un paso más: lo dominante **esconde** a lo recesivo. ¿Cómo saber qué letras tiene un animal que se ve dominante?', { dib: prueba, v: { g: 0, n: 0, t: '' }, alto: 184 }, [
-          ['Un conejo negro puede ser NN o Nn: por fuera se ven iguales.', { t: '¿NN o Nn?' }],
-          ['El truco: cruzarlo con uno blanco, nn, que solo puede dar n.', { t: 'cruce con nn' }],
-          ['Si era NN, todas las crías salen Nn: negras.', { n: 4, t: 'NN: todas negras' }],
-          ['Si era Nn, la mitad sale nn: blanca.', { g: 1, n: 4, t: 'Nn: la mitad blancas' }],
-          ['Basta una cría blanca para saber que tenía una n escondida.', { g: 1, n: 4, t: 'una blanca lo delata' }],
-        ], 'Para destapar el genotipo se cruza con un recesivo: si aparece lo recesivo, había una letra escondida.'),
-        xpHaz('hoja', 'Una planta alta (T domina) se cruza con una enana (tt). Salen 50 altas y 48 enanas. Subraya el genotipo de la alta.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['TT'], ['Tt'], ['tt']], pista: 'Las enanas recibieron una t de cada planta. ¿Pudo darla la alta?' }, 'Salen mitad y mitad: la alta era Tt.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Se cruzan dos moscas de alas largas y nacen 300 de alas largas y 100 de alas cortas. ¿Qué se **concluye**?', { letras: ['A', 'B', 'C', 'D'], paras: [['Alas cortas es dominante, porque volvió a aparecer.'], ['Los dos padres son Aa: sale una corta de cada cuatro.'], ['Un padre es AA y el otro es aa.'], ['Es puro azar: con otros 400 hijos podría salir cualquier cosa.']] }, [
-        ['Antes de leer opciones, saca tu cuenta: 300 a 100 es 3 a 1.', {}, '$300 \\div 100 = 3$'],
-        ['La A invierte: lo que reaparece es lo recesivo que estaba escondido.', { luz: [0], nota: { 0: 'invierte' } }],
-        ['La C no da cortas: AA con aa da todas Aa.', { luz: [2], nota: { 2: 'no cuadra' } }],
-        ['La D olvida que con 400 hijos la proporción ya se cumple.', { luz: [3], nota: { 3: 'azar' } }],
-        ['La B explica el 3 a 1: Aa con Aa.', { luz: [1], nota: { 1: 'sirve' } }],
-      ], 'Saca tu cuenta antes de leer: 3 a 1 dice que los dos padres esconden un recesivo.'),
-      xpHaz('hoja', 'En el ganado, sin cuernos (S) domina. Un toro sin cuernos y una vaca con cuernos tienen 6 terneros sin cuernos. Subraya lo que tiene más apoyo.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El toro es SS con total seguridad.'], ['El toro es ss.'], ['El toro quizá es SS, pero con 6 terneros no es seguro.'], ['La vaca es SS.']], pista: 'Con pocos terneros, una cría con cuernos pudo no salir por azar. Desconfía de «total seguridad».' }, 'Seis crías apuntan a SS, pero no lo prueban: con Ss, cada cría tenía 1 de 2 de salir sin cuernos.')],
-    cierre: 'Dos alelos por gen, uno de cada padre; lo dominante esconde, y la proporción se lee en muchas crías.',
-  });
-
-  // Sábila con hijuelo a la izquierda; a la derecha dos flores y una abeja que lleva polen (a de 0 a 1).
-  const abeja = (x, y) => `<ellipse cx="${x - 3}" cy="${y - 7}" rx="6" ry="4" fill="#e8f4fb" opacity=".85"/><ellipse cx="${x + 4}" cy="${y - 8}" rx="6" ry="4" fill="#e8f4fb" opacity=".85"/>` +
-    `<ellipse cx="${x}" cy="${y}" rx="10" ry="6.5" fill="#f2c230" stroke="#6b4f12" stroke-width=".8"/><path d="M${x - 3} ${y - 6} V${y + 6} M${x + 3} ${y - 6} V${y + 6}" stroke="#2b2b2b" stroke-width="2.2"/><circle cx="${x + 10}" cy="${y - 1}" r="3.2" fill="#2b2b2b"/>`;
-  const sabila = (x, y, s) => { let q = `<path d="M${x - 16 * s} ${y} H${x + 16 * s} L${x + 12 * s} ${y - 24 * s} H${x - 12 * s}Z" fill="url(#xlb-barro)"/>`; [-40, -20, 0, 20, 40].forEach((a, i) => { q += `<path d="M${x} ${y - 22 * s} Q${x + a * 0.9 * s} ${y - 50 * s} ${x + a * 1.1 * s} ${y - (66 - Math.abs(a) * 0.4) * s} Q${x + a * 0.5 * s} ${y - 40 * s} ${x + 4 * s} ${y - 22 * s}Z" fill="${i % 2 ? '#5f9a6a' : '#78b27f'}" stroke="#3d6b45" stroke-width=".7"/>`; }); return q; };
-  const dosCaminos = (v, K) => {
-    const k = v.k || 0, a = v.a || 0;
-    let s = sabila(70, 168, 1) + (k >= 1 ? sabila(122, 168, 0.55) : '') + X.planta(232, 168, 58, 1, { flor: 1 }) + X.planta(306, 168, 50, 1, { flor: 1 });
-    if (a > 0.01) { const bx = 238 + a * 64, by = 88 - Math.sin(a * Math.PI) * 30; s += abeja(bx, by) + `<circle cx="${bx - 6}" cy="${by + 8}" r="1.6" fill="#ffd23f"/><circle cx="${bx - 1}" cy="${by + 9}" r="1.6" fill="#ffd23f"/>`; }
-    return X.foto(s + (v.r1 ? X.rot(90, 190, v.r1, 'oscuro') : '') + (v.r2 ? X.rot(262, 190, v.r2, 'oscuro') : ''), 200, 'campo', 172);
-  };
-
-  xpAmplia('icf-cn-herencia-2', {
-    conecta: 'icf-cn-herencia-1',
-    desde: [
-      ['Desde cero: copiar o mezclar',
-        xpMira('dibujo', 'Antes de las divisiones: todo ser vivo viene de otro. La pregunta es si viene de **uno** o de **dos**.', { dib: dosCaminos, v: { k: 0, a: 0, r1: '', r2: '' }, alto: 200 }, [
-          ['En la lección anterior viste que recibes un alelo de cada progenitor.', { k: 0 }],
-          ['Un progenitor es el ser vivo que da origen a otro.', { k: 0 }],
-          ['La sábila saca hijuelos: una sola planta, hijas iguales a ella.', { k: 1, r1: 'un progenitor' }],
-          ['Es como sacar fotocopias: reproducción asexual.', { k: 1, r1: 'asexual: copias' }],
-          ['La abeja lleva polen de una flor a otra: hay dos progenitores.', { k: 1, a: 1, r1: 'asexual: copias', r2: 'dos progenitores' }],
-          ['El polen lleva la célula sexual masculina; el óvulo es la femenina: son gametos.', { k: 1, a: 1, r1: 'asexual: copias', r2: 'gametos' }],
-          ['Es como barajar dos mazos: reproducción sexual, hijos variados.', { k: 1, a: 1, r1: 'asexual: copias', r2: 'sexual: mezcla' }],
-        ], 'Asexual: un progenitor, copias. Sexual: dos progenitores que aportan gametos, hijos variados.'),
-        xpHaz('hoja', 'Subraya qué es un **gameto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Una célula sexual con la mitad de los cromosomas, como el óvulo.'], ['Un hijo recién nacido.'], ['Una célula cualquiera de la piel.']], pista: 'El gameto es la célula que se une con otra para formar un hijo.' }, 'Óvulo y espermatozoide: gametos con la mitad.')],
-    ],
-    despues: [
-      ['Más difícil: contar cromosomas en cada paso',
-        xpMira('dibujo', 'Un paso más: te preguntan cuántos cromosomas hay en **cada célula** del ciclo. La trampa es duplicar o dividir donde no toca.', { dib: ciclo38, v: { a: 0, m: 0, g: 0, z: 0, l: 0 }, alto: 234 }, [
-          ['Una célula de la piel de un gato tiene 38 cromosomas.', { a: 1 }],
-          ['La mitosis copia: cada célula nueva de piel también tiene 38.', { m: 1 }],
-          ['La meiosis reparte: cada gameto lleva 19.', { g: 1 }, '$38 \\div 2 = 19$'],
-          ['Dos gametos se unen: el cigoto vuelve a 38.', { z: 1 }, '$19 + 19 = 38$'],
-          ['Así el número no se duplica en cada generación.', { l: 1 }],
-        ], 'Mitosis: el mismo número. Meiosis: la mitad. Fecundación: se suman dos mitades.'),
-        xpHaz('hoja', 'Por un error en la meiosis, un óvulo humano lleva 24 cromosomas. Lo fecunda un espermatozoide normal, de 23. Subraya los del cigoto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['46'], ['47'], ['48']], pista: 'Suma lo que trae cada gameto, sin suponer que todo salió normal.' }, '$24 + 23 = 47$: un cromosoma de más.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un vivero propaga rosas solo por esquejes, pedazos de tallo. ¿Las hijas tendrán flores de otro color que la madre? Mira las opciones «Sí/No, porque…».', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque cada esqueje mezcla genes de dos plantas.'], ['Sí, porque el ambiente del vivero cambia sus genes.'], ['No, porque vienen de un solo progenitor y copian sus genes por mitosis.'], ['No, porque las rosas no tienen genes del color.']] }, [
-        ['Decide primero el Sí o el No con lo que sabes: es asexual.', {}],
-        ['La A describe la reproducción sexual, no el esqueje.', { luz: [0], nota: { 0: 'otra cosa' } }],
-        ['La B suena científica, pero el ambiente no reescribe genes así.', { luz: [1], nota: { 1: 'suena bien' } }],
-        ['La D dice No, pero con una razón falsa.', { luz: [3], nota: { 3: 'razón falsa' } }],
-        ['La C tiene el No y también la razón buena.', { luz: [2], nota: { 2: 'sirve' } }],
-      ], 'En «Sí/No, porque…» decide primero con tu cuenta y luego revisa que la razón también sea cierta.'),
-      xpHaz('hoja', 'Las bacterias se reproducen partiéndose en dos. Aun así aparecen bacterias distintas. Subraya **por qué**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Porque se aparean de dos en dos.'], ['Porque a veces hay errores al copiar el ADN: mutaciones.'], ['Porque la meiosis las mezcla.'], ['Porque crecen muy rápido.']], pista: 'Sin pareja no hay mezcla. Piensa qué puede cambiar al copiar.' }, 'Las mutaciones dan variedad aunque haya un solo progenitor.')],
-    cierre: 'Uno o dos progenitores; la mitosis copia, la meiosis reduce a la mitad, y la variedad protege.',
-  });
-
-  // Peces variados en un río; una red (red de 0 a 1) se lleva los grandes (q de 0 a 1); g = 1 la generación siguiente.
-  const PECES = [[50, 60, 1.3, '#f39c32'], [120, 92, 0.7, '#e8d44d'], [200, 52, 1.1, '#d9643a'], [272, 100, 0.6, '#f0b35a'], [80, 140, 0.65, '#c9a23a'], [176, 132, 1.25, '#f39c32'], [252, 150, 0.75, '#e07b39'], [300, 58, 0.9, '#f2c14e']];
-  const HIJOS = [[50, 64, 0.62, '#e8d44d'], [112, 100, 0.7, '#f0b35a'], [196, 56, 0.66, '#c9a23a'], [276, 96, 0.6, '#e07b39'], [80, 140, 0.72, '#f2c14e'], [170, 134, 0.95, '#d9643a'], [250, 150, 0.64, '#e8d44d'], [302, 60, 0.68, '#f0b35a']];
-  const rio = (v, K) => {
-    let s = '';
-    if ((v.g || 0) < 0.5) PECES.forEach(([x, y, e, c]) => { const op = e >= 0.9 ? 1 - (v.q || 0) : 1; if (op > 0.02) s += `<g opacity="${op.toFixed(2)}">${X.pez(x, y, e, c)}</g>`; });
-    else HIJOS.forEach(([x, y, e, c]) => { s += X.pez(x, y, e, c); });
-    if ((v.red || 0) > 0.01) { let m = ''; for (let x = 150; x <= 340; x += 22) m += `<path d="M${x} 0 V200" stroke="#7a5230" stroke-width="1.6"/>`; for (let y = 10; y <= 200; y += 22) m += `<path d="M150 ${y} H340" stroke="#7a5230" stroke-width="1.6"/>`; s += `<g opacity="${(0.8 * v.red).toFixed(2)}">${m}</g>`; }
-    return X.foto(s + (v.r ? X.rot(170, 188, v.r) : ''), 200, 'agua');
-  };
-  // Porcentaje de peces pequeños por generación, dibujado hasta la generación x.
-  const PCT = [20, 35, 55, 70, 78, 80];
-  const curva = (v, K) => {
-    const X0 = 50, Y0 = 150, gx = i => X0 + i * 50, gy = p => Y0 - p * 1.2, x = Math.max(0, Math.min(5, v.x || 0));
-    let h = K.l(X0, Y0, 310, Y0, 'lm') + K.l(X0, Y0, X0, 20, 'lm') + K.t(X0 - 6, gy(100) + 4, '100', 's tm', 'end') + K.t(X0 - 6, gy(50) + 4, '50', 's tm', 'end') + K.t(X0 - 6, Y0 + 4, '0', 's tm', 'end') +
-      K.l(X0, gy(50), 310, gy(50), 'ls d') + K.t(180, Y0 + 18, 'generación', 's tm') + K.t(X0 + 4, 16, '% de peces pequeños', 's tm', 'start');
-    const pts = []; for (let i = 0; i <= Math.floor(x); i++) pts.push([gx(i), gy(PCT[i])]);
-    const f = x - Math.floor(x); if (f > 0.01 && x < 5) { const i = Math.floor(x); pts.push([gx(i + f), gy(PCT[i] + (PCT[i + 1] - PCT[i]) * f)]); }
-    if (pts.length > 1) h += K.pl(pts, 'la gr');
-    pts.forEach(p => { h += K.c(p[0], p[1], 4, 'fA'); });
-    return h + K.t(180, 188, v.t || '', 'ta');
-  };
-
-  xpAmplia('icf-cn-herencia-3', {
-    conecta: 'icf-cn-herencia-2',
-    desde: [
-      ['Desde cero: una población que cambia',
-        xpMira('dibujo', 'Antes de Darwin: una **población** cambia cuando algo hace que unos tengan más crías que otros. Mira un río.', { dib: rio, v: { red: 0, q: 0, g: 0, r: '' }, alto: 200 }, [
-          ['En la lección anterior viste que la reproducción sexual da hijos variados.', {}],
-          ['Una población son todos los de una especie que viven en un lugar.', { r: 'población' }],
-          ['Estos peces no son iguales: unos grandes, otros pequeños. Es la variación.', { r: 'variación' }],
-          ['Llega una red con huecos grandes: atrapa a los grandes.', { red: 1, r: 'la red escoge' }],
-          ['Los pequeños escapan y tienen más crías.', { red: 1, q: 1, r: 'sobreviven los pequeños' }],
-          ['Años después la población tiene más peces pequeños.', { red: 0, q: 1, g: 1, r: 'cambió la población' }],
-          ['Ningún pez se encogió: cambió cuántos hay de cada tipo.', { red: 0, q: 1, g: 1, r: 'selección' }],
-        ], 'Variación, algo que escoge y herencia: cambia la población, no cada individuo.'),
-        xpHaz('hoja', 'Subraya lo que es una **población**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Todos los peces de una misma especie que viven en un río.'], ['Un solo pez muy grande.'], ['Todos los animales del planeta.']], pista: 'Población: una especie, un lugar, muchos individuos.' }, 'Misma especie y mismo lugar: una población.')],
-    ],
-    despues: [
-      ['Más difícil: leer la gráfica del cambio',
-        xpMira('dibujo', 'Un paso más: el cambio se muestra en una **gráfica**. Mira el punto de partida, cómo sube y dónde se aplana.', { dib: curva, v: { x: 0, t: '' }, alto: 198 }, [
-          ['La gráfica cuenta el porcentaje de peces pequeños en cada generación.', { x: 0, t: 'empieza en 20 %' }],
-          ['Primero sube rápido: la red sigue escogiendo.', { x: 3, t: 'sube' }],
-          ['Después casi no cambia: ya casi todos son pequeños.', { x: 5, t: 'se aplana cerca de 80 %' }],
-          ['Mira dónde empieza: no arranca en cero, ya había pequeños.', { x: 5, t: 'la variación ya existía' }],
-          ['Si se deja de pescar así, la ventaja desaparece y puede bajar.', { x: 5, t: 'sin red, sin ventaja' }],
-        ], 'En la gráfica: punto de partida, subida y meseta. Lo que se favorece depende de lo que escoge.'),
-        xpHaz('hoja', 'Si se prohíbe pescar con esa red, subraya lo que se espera con **más sentido**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Que el porcentaje de pequeños siga subiendo siempre.'], ['Que ser pequeño deje de dar ventaja y el porcentaje pueda bajar.'], ['Que los peces pequeños crezcan de golpe.']], pista: 'Sin la red, ¿qué escoge ahora a unos más que a otros?' }, 'Sin la presión que escogía, el rasgo ya no tiene ventaja.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Hoy casi todos los colibríes de una isla tienen pico largo, que alcanza el néctar de flores hondas. ¿Qué **explica** mejor el cambio?', { letras: ['A', 'B', 'C', 'D'], paras: [['Estiraron el pico al comer y se lo heredaron a sus crías.'], ['Los de pico largo comían mejor, tenían más crías y les heredaban el rasgo.'], ['Las flores cambiaron los genes de todos para que comieran mejor.'], ['Los colibríes decidieron tener crías de pico largo.']] }, [
-        ['Busca la opción con variación, ventaja y herencia.', {}],
-        ['La A: lo que se estira en vida no pasa a los genes.', { luz: [0], nota: { 0: 'no se hereda' } }],
-        ['La C: el ambiente escoge, pero no fabrica mutaciones a la medida.', { luz: [2], nota: { 2: 'suena bien' } }],
-        ['La D le pone intención: nadie decide sus genes.', { luz: [3], nota: { 3: 'intención' } }],
-        ['La B tiene las tres piezas: esa es la selección natural.', { luz: [1], nota: { 1: 'sirve' } }],
-      ], 'Desconfía de «se estiró», «lo necesitaba» o «decidió»: la selección escoge entre lo que ya varía.'),
-      xpHaz('hoja', 'Un herbicida mataba casi toda la maleza de una finca; años después casi no hace efecto. Subraya la **mejor** explicación.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['El herbicida le enseñó a la maleza a resistir.'], ['La maleza se volvió resistente porque lo necesitaba.'], ['Todas las plantas mutaron a la vez el mismo día.'], ['Las pocas que ya resistían sobrevivieron y se multiplicaron.']], pista: 'La resistencia tuvo que existir antes del herbicida, en unas pocas.' }, 'El herbicida no crea la resistencia: deja vivas a las que ya la tenían.')],
-    cierre: 'Hay variación, el ambiente escoge y se hereda: así cambia la población, y fósiles, huesos y ADN lo muestran.',
-  });
-}
-;
-//#archivo js/explora-icf-cn-9.js
-// Preicfes · Ciencias Naturales, mundo 9 «Reacciones y Cantidades» (Explora, escenas «dibujo», «fichas» y «hoja»). Ejemplos propios.
-{
-  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
-  // 2 CO + O2 → 2 CO2 con bolas: a moléculas de CO, b de O2, z de CO2.
-  const C = (K, x, y) => K.c(x, y, 9, 'ff'), O = (K, x, y) => K.c(x, y, 9, 'fa');
-  const bolas = (v, K) => Array.from({ length: 2 }, (_, i) => K.f(v.a - i, C(K, 40, 50 + i * 50) + O(K, 57, 50 + i * 50)) + K.f(v.z - i, O(K, 246, 50 + i * 50) + C(K, 263, 50 + i * 50) + O(K, 280, 50 + i * 50))).join('') + K.f(v.b, O(K, 118, 75) + O(K, 135, 75)) + K.l(164, 75, 206, 75, 'gr') + K.l(206, 75, 198, 69, 'gr') + K.l(206, 75, 198, 81, 'gr') + K.t(170, 150, v.t, 'ta');
-  // Recetas: p de A (2 por receta), q de B (1 por receta), n recetas usadas.
-  const receta = (v, K) => Array.from({ length: 8 }, (_, i) => K.c(50 + i * 32, 46, 11, i < v.n * 2 ? 'ff' : 'fa')).join('') + Array.from({ length: 5 }, (_, i) => K.r(40 + i * 32, 86, 20, 20, i < v.n ? 'ff' : 'fg', 3)).join('') + K.t(20, 22, 'A', 'b') + K.t(20, 101, 'B', 'b') + K.t(170, 150, v.t, 'ta');
-  // Escala de pH con una marca.
-  const escala = (v, K) => Array.from({ length: 15 }, (_, i) => K.r(21 + i * 20, 60, 18, 28, i < 7 ? 'ff' : i > 7 ? 'fg' : 'fc', 2) + K.t(30 + i * 20, 80, i, 's')).join('') + K.c(30 + v.h * 20, 44, 7, 'fF') + K.t(170, 124, v.t, 'ta');
-
-  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
-  const clip = x => Math.max(0, Math.min(1, x));
-  // Una llama con su punto más caliente, centrada en (x, y).
-  const llama = (x, y, k = 1) => [['ff', k, 0], ['fg', k * 0.5, 4]].map(([t, e, b]) => {
-    const X = a => Math.round((x + a * e) * 10) / 10, Y = a => Math.round((y + b + a * e) * 10) / 10;
-    return `<path class="xf ${t}" d="M${X(0)} ${Y(-14)} Q${X(14)} ${Y(0)} ${X(8)} ${Y(8)} Q${X(0)} ${Y(13)} ${X(-8)} ${Y(8)} Q${X(-14)} ${Y(0)} ${X(0)} ${Y(-14)}Z"/>`;
-  }).join('');
-  // Cuatro cambios: un vaso que se parte, alcohol que se evapora, un fósforo que arde y una fruta que se pudre.
-  const transforma = (v, K) => {
-    const caja = (x, y, tit) => K.r(x, y, 156, 102, 'fc', 12) + K.t(x + 78, y + 17, tit, 's tm');
-    const fin = (x, y, f, quim) => K.f(clip(f * 3 - 2), VV.chip(x + 78, y + 86, quim ? 'químico' : 'físico', quim ? 'ff' : 'fa'));
-    const trozo = (pts, dx, dy) => K.p(pts.map(q => [q[0] + dx, q[1] + dy]), 'fa');
-    let h = caja(10, 6, 'un vaso se parte') + trozo([[68, 32], [86, 32], [80, 52], [70, 48]], -26 * v.a, 4 * v.a) +
-      trozo([[86, 32], [108, 32], [104, 60], [88, 54], [80, 52]], 24 * v.a, -2 * v.a) + trozo([[70, 48], [80, 52], [88, 54], [104, 60], [102, 74], [74, 74]], 0, 2 * v.a) +
-      fin(10, 6, v.a, false);
-    h += caja(174, 6, 'alcohol se evapora') + K.r(227, 61 + 10 * v.b, 50, 13 - 10 * v.b, 'fa', 1) + K.pl([[222, 56], [226, 74], [278, 74], [282, 56]], 'gr') +
-      K.f(v.b, VV.particulas(222, 29, 60, 26, 9, { tono: 'fa', r: 3, t: 1.2, a: 8 })) + fin(174, 6, v.b, false);
-    h += caja(10, 112, 'un fósforo arde') + K.l(42, 174, 100, 162, 'lg gr') + K.f(v.c, K.l(76, 167, 100, 162, 'gr')) + K.c(104, 161, 5, 'fF') +
-      K.f(v.c, `<g class="xv-late">${llama(105, 149)}</g>` +
-        VV.particulas(118, 134, 38, 36, 7, { tono: 'fM', r: 3, t: 1.5, a: 8, semilla: 3 }) + K.c(66, 180, 2.5, 'fM') + K.c(74, 182, 3, 'fM') + K.c(83, 180, 2, 'fM')) + fin(10, 112, v.c, true);
-    h += caja(174, 112, 'una fruta se pudre') + K.c(240, 160, 20, 'ff') + K.l(240, 140, 244, 133, 'lo gr') +
-      K.f(v.d, K.c(232, 153, 6, 'fz') + K.c(247, 168, 7, 'fz') + K.c(251, 152, 4, 'fz') + K.c(231, 170, 3.5, 'fz') +
-        VV.particulas(266, 134, 52, 40, 8, { tono: 'fg', r: 3, t: 1.6, a: 8, semilla: 5 })) + fin(174, 112, v.d, true);
-    return h + K.f(v.p, VV.chip(84, 232, '¿gas?', 'fg') + VV.chip(170, 232, '¿color?', 'fg') + VV.chip(256, 232, '¿calor?', 'fg'));
-  };
-  // Un recipiente sobre la balanza: m lectura, s sólido, gas (v visible, g qué tan arriba), h calor, t tapa, o oxígeno que entra.
-  const pesada = (v, K) => {
-    let h = K.p([[58, 148], [100, 148 - v.s * 0.9], [142, 148]], 'fg') + K.l(52, 54, 52, 150, 'gr') + K.l(52, 150, 148, 150, 'gr') + K.l(148, 54, 148, 150, 'gr');
-    h += K.f(v.h, `<g class="xv-late">${llama(32, 137, 1.35)}</g>`);
-    let gas = '';
-    for (let i = 0; i < 8; i++) {
-      const x = K.lerp(82 + (i % 4) * 12, 64 + (i % 4) * 24, v.g), y = K.lerp(142 - Math.floor(i / 4) * 7, 42 - Math.floor(i / 4) * 21, v.g);
-      gas += `<g class="xv-vibra" style="--xd:-${i * 5 / 100}s">${K.c(x, y, 5, 'ff')}</g>`;
-    }
-    h += K.f(v.v, gas) + K.f(v.t, K.r(46, 46, 108, 9, 'fk', 3));
-    let oxi = '';
-    for (let i = 0; i < 6; i++) oxi += K.c(K.lerp(150 + (i % 3) * 18, 78 + i * 9, v.o), K.lerp(24 + Math.floor(i / 3) * 18, 141 - (i % 2) * 8, v.o), 5, 'fA');
-    h += K.f(v.o, oxi);
-    h += K.r(40, 153, 120, 8, 'fc', 3) + K.r(30, 163, 140, 34, 'fc', 8) + K.t(100, 186, v.o > 0.02 ? 'pesa más' : `${Math.round(v.m)} g`, 'b ta');
-    h += K.l(190, 195, 316, 195, 'lm') + K.r(212, 85, 28, 110, 'fa', 3) + K.r(266, 195 - v.m * 2.2, 28, v.m * 2.2, 'fg', 3) + K.l(206, 85, 304, 85, 'lm d') +
-      K.t(226, 77, '50 g', 's ta') + K.t(280, 187 - v.m * 2.2, v.o > 0.02 ? 'más' : `${Math.round(v.m)} g`, 's tg') + K.t(226, 213, 'antes', 's tm') + K.t(280, 213, 'ahora', 's tm');
-    return h + K.f(v.f, VV.chip(204, 32, 'gas: 22 g', 'ff')) + K.f(v.o, VV.chip(226, 32, 'oxígeno', 'fa'));
-  };
-  // Un mol de C, de O₂ y de CO₂: la barra es la masa, a la misma escala.
-  const paquete = (v, K) => {
-    const C = x => K.c(x, 42, 9, 'ff'), O = x => K.c(x, 42, 9, 'fa'), co2 = x => O(x - 18) + C(x) + O(x + 18);
-    const col = (x, f, capas, mol, nombre) => {
-      let y = 180, s = '';
-      for (const [g, tono] of capas) { const a = g * 2.1 * f; y -= a; s += K.r(x - 20, y, 40, a, tono, 3); }
-      const total = capas.reduce((a, c) => a + c[0], 0);
-      return K.f(f, s + mol + K.t(x, y - 8, `${total} g`, 's') + K.t(x, 198, nombre, 's tm'));
-    };
-    const tres = [[12, 'ff'], [16, 'fa'], [16, 'fa']];
-    return K.l(18, 180, 322, 180, 'lm') + col(48, v.a, [[12, 'ff']], C(48), 'C') + col(128, v.b, [[16, 'fa'], [16, 'fa']], O(119) + O(137), 'O₂') +
-      K.f(v.c, K.t(86, 47, '+', 'b') + K.ar(150, 42, 176, 42, 'lm')) + col(210, v.c, tres, co2(210), 'CO₂') + col(286, v.d, tres, co2(286), 'CO₂') +
-      K.f(v.d * clip(1 - 2 * v.e), K.t(250, 18, '88 g = 2 mol', 'tg')) +
-      K.f(v.e, [48, 128, 210, 286].map(x => VV.chip(x, 220, '6·10²³', 'fg')).join('')) + K.f(clip(2 * v.e - 1), K.t(170, 20, 'cada mol: el mismo número', 's tg'));
-  };
-  // La receta 2Al + 3Cl₂ → 2AlCl₃ en paquetes de un mol: p, q y r cuántos hay de cada uno.
-  const paqMol = (v, K) => {
-    const col = (x, n, tono) => Array.from({ length: Math.round(n) }, (_, i) => K.r(x - 34 + (i % 3) * 23, 52 + Math.floor(i / 3) * 29, 20, 23, tono, 6)).join('') +
-      (n > 0.5 ? K.t(x, 160, `${Math.round(n)} mol`, 'b') : '');
-    let h = VV.chip(62, 24, '2Al', 'fa') + K.t(116, 29, '+') + VV.chip(170, 24, '3Cl₂', 'fg') + K.t(224, 29, '→') + VV.chip(278, 24, '2AlCl₃', 'ff');
-    h += col(62, v.p, 'fa') + col(170, v.q, 'fg') + col(278, v.r, 'ff') + K.f(clip(v.p / 2), K.t(116, 96, '+', 'b') + K.ar(210, 90, 240, 90, 'lm'));
-    h += K.f(v.k, K.t(116, 186, 'receta × 3', 'tg'));
-    return h + K.f(v.x, VV.chip(92, 214, '2 g y 3 g', 'fc', 'tm') + K.l(50, 214, 134, 214, 'lf gr') + VV.chip(246, 214, 'son moles', 'fo'));
-  };
-  // Escalera de pH: 1, 10 y 100 partes de H⁺ en el mismo volumen.
-  const partesPH = (v, K) => {
-    const caja = (c, tit) => K.t(c, 36, tit, 'b') + K.r(c - 48, 46, 96, 96, 'fc', 10);
-    const sitio = (c, i) => [c - 39.6 + (i % 10) * 8.8, 54.4 + Math.floor(i / 10) * 8.8];
-    const diez = [4, 17, 23, 38, 41, 55, 62, 79, 86, 90];
-    let h = caja(62, 'pH 6') + caja(170, 'pH 5') + caja(278, 'pH 4');
-    h += K.f(v.u, K.c(62, 94, 4.5, 'fF') + K.t(62, 162, '1 parte', 's'));
-    h += diez.slice(0, Math.round(v.n)).map(i => K.c(...sitio(170, i), 3.5, 'fF')).join('') + K.f(v.n / 10, K.t(170, 162, '10 partes', 's') + K.t(116, 15, '× 10', 'tg') + K.ar(96, 24, 138, 24, 'lg'));
-    for (let i = 0; i < Math.round(v.m); i++) h += K.c(...sitio(278, i), 3, 'fF');
-    h += K.f(v.m / 100, K.t(278, 162, '100 partes', 's') + K.t(224, 15, '× 10', 'tg') + K.ar(204, 24, 246, 24, 'lg'));
-    h += K.f(v.x, VV.chip(88, 192, 'resta: 2 más', 'fc', 'tm') + K.l(36, 192, 140, 192, 'lf gr') + VV.chip(252, 192, '10 · 10', 'fg'));
-    return h + K.f(v.y, `<rect class="xl la gr xv-late" x="226" y="42" width="104" height="104" rx="12"/>` + VV.chip(170, 226, '2 pasos: 100 veces más', 'ff'));
-  };
-  // Dos vasos con ácido: al de la izquierda se le agrega base (a, c); al de la derecha, agua (b, d). p y q son sus pH.
-  const dosVasos = (v, K) => {
-    const l2 = 50 + 35 * v.b + 10 * v.d, vaso = x => K.pl([[x, 40], [x, 140], [x + 130, 140], [x + 130, 40]], 'gr');
-    let h = K.t(85, 22, 'agregar base', 's tg') + K.t(255, 22, 'agregar agua', 's ta') + K.r(21, 90, 128, 49, 'fa', 0) + K.r(191, 140 - l2, 128, l2 - 1, 'fa', 0) + vaso(20) + vaso(190);
-    for (let i = 0; i < 6; i++) {
-      const x = 35 + i * 20, y = 110 + (i % 2) * 18;
-      h += K.c(x, y, 6, 'fF') + K.f(v.a, K.c(x + 9, K.lerp(38, y, v.a), 6, 'fG')) + K.f(clip(v.a * 4 - 3), `<ellipse class="xl lm" cx="${x + 4.5}" cy="${y}" rx="11.5" ry="9"/>`);
-      h += K.c(K.lerp(237 + (i % 3) * 18, 208 + (i % 3) * 46, v.b), K.lerp(112 + Math.floor(i / 3) * 16, 154 - l2 + Math.floor(i / 3) * (l2 - 30), v.b), 6, 'fF');
-    }
-    for (let i = 0; i < 4; i++) h += K.f(v.c, `<g class="xv-flota" style="--xd:-${i * 4 / 10}s">${K.c(44 + i * 28, K.lerp(34, 97, v.c), 6, 'fG')}</g>`);
-    const regla = (x, ph) => { const m = x + ph / 14 * 130; return K.r(x, 158, 65, 10, 'ff', 2) + K.r(x + 65, 158, 65, 10, 'fg', 2) + K.p([[m, 157], [m - 6, 146], [m + 6, 146]], 'fk') +
-      K.t(x + 18, 184, 'ácido', 's tm') + K.t(x + 65, 184, '7', 's') + K.t(x + 112, 184, 'básico', 's tm'); };
-    h += regla(20, v.p) + regla(190, v.q) + K.c(118, 207, 6, 'fF') + K.t(130, 211, 'H⁺', 's', 'start') + K.c(192, 207, 6, 'fG') + K.t(204, 211, 'OH⁻', 's', 'start');
-    return h + K.f(v.e, `<g class="xv-late">${VV.chip(170, 238, 'ácido fuerte: siempre con cuidado', 'ff')}</g>`);
-  };
-
-  xpLec('icf-cn-reacciones-1', [
-    ['Físico o químico',
-      xpMira('dibujo', 'Empecemos por la idea: en una **reacción** aparecen sustancias **nuevas**.', { dib: transforma, v: { a: 0, b: 0, c: 0, d: 0, p: 0 }, alto: 250 }, [
-        ['El vaso roto sigue siendo vidrio.', { a: 1 }],
-        ['El vapor sigue siendo alcohol.', { b: 1 }],
-        ['Salen gases y ceniza: algo nuevo.', { c: 1 }],
-        ['También aparecen sustancias nuevas.', { d: 1 }],
-        ['Gas, color o calor son pistas, no pruebas.', { p: 1 }],
-      ], 'Misma sustancia: físico. Sustancia nueva: químico.'),
-      xpHaz('hoja', 'Subraya el cambio **químico**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Moler café'], ['Fermentar jugo de uva'], ['Congelar agua']], pista: '¿Dónde aparece algo que no estaba?' }, 'Al fermentar aparece alcohol.')],
-    ['Los átomos se reacomodan',
-      xpMira('dibujo', 'Segunda idea: los átomos **no se crean ni se destruyen**.', { dib: bolas, v: { a: 1, b: 1, z: 0, t: 'CO + O₂ → CO₂' }, alto: 164 }, [
-        ['Un carbono con un oxígeno, y un par de oxígenos.', {}],
-        ['Si sale una molécula, sobra un oxígeno.', { z: 1, t: 'antes 3 oxígenos, después 2' }],
-        ['Se pone otra molécula a la izquierda.', { a: 2, t: '2CO + O₂ → ?' }],
-        ['Ahora salen dos y todo cuadra.', { z: 2, t: '2CO + O₂ → 2CO₂' }],
-        ['Dos carbonos y cuatro oxígenos en cada lado.', {}],
-      ], 'Los mismos átomos antes y después.'),
-      xpHaz('fichas', 'Balancea: ? Na + Cl₂ → ? NaCl. Pon los dos números.', { slots: fila('Na', 'NaCl'), fichas: ['2', '2', '1', '3', '4'], meta: ['2', '2'], alto: 96, pista: 'El par de cloros necesita dos sodios.' }, '$2Na + Cl_2 \\to 2NaCl$.')],
-    ['La masa no cambia',
-      xpMira('dibujo', 'Tercera idea: en un recipiente **cerrado** la masa es la misma.', { dib: pesada, v: { s: 50, m: 50, h: 0, v: 0, g: 0, f: 0, t: 0, o: 0 }, alto: 222 }, [
-        ['Se calientan 50 gramos de un mineral.', { h: 1 }],
-        ['Queda un sólido de 28 gramos.', { s: 28, m: 28, v: 1, g: 1 }],
-        ['Lo que falta se fue como gas.', { f: 1 }, '$50 - 28 = 22$'],
-        ['Con tapa, la balanza no cambia.', { t: 1, g: 0.45, m: 50, h: 0, f: 0 }],
-        ['Y si se une oxígeno del aire, pesa más.', { t: 0, v: 0, s: 58, m: 58, o: 1 }],
-      ], 'Entra lo mismo que sale.'),
-      xpHaz('fichas', 'Se queman 12 g de carbono y salen 44 g de gas. Pon el oxígeno que se unió y el total de reactivos.', { slots: fila('oxígeno', 'reactivos'), fichas: ['32', '44', '56', '12', '28'], meta: ['32', '44'], alto: 96, pista: 'Los reactivos juntos pesan lo que el gas.' }, '$44 - 12 = 32$.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Una lana de acero se quema en una balanza al aire y pesa **más**. Subraya la explicación.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['El fuego pesa'], ['Se crearon átomos'], ['Se le unió oxígeno del aire']], pista: '¿De dónde pueden venir esos átomos?' }, 'El oxígeno que se unió ya estaba en el aire.')],
-  ], 'Algo nuevo, los mismos átomos y la misma masa.');
-
-  xpLec('icf-cn-reacciones-2', [
-    ['El mol',
-      xpMira('dibujo', 'Empecemos por la idea: el **mol** es un paquete; su masa se **suma** con los átomos.', { dib: paquete, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 238 }, [
-        ['Un mol de carbono pesa 12 gramos.', { a: 1 }],
-        ['Dos oxígenos de 16 pesan 32.', { b: 1 }, '$2 \\cdot 16 = 32$'],
-        ['Juntos, un mol pesa 44 gramos.', { c: 1 }, '$12 + 32 = 44$'],
-        ['Con 88 gramos hay dos moles.', { d: 1 }, '$88 \\div 44 = 2$'],
-        ['Mismo número de partículas, distinta masa.', { e: 1 }],
-      ], 'Gramos entre masa molar: moles.'),
-      xpHaz('fichas', 'Con H = 1, C = 12: pon la masa de un mol de CH₄ y los moles que hay en 48 g.', { slots: fila('un mol (g)', 'moles'), fichas: ['16', '3', '13', '4', '48'], meta: ['16', '3'], alto: 96, pista: 'Suma un carbono y cuatro hidrógenos.' }, '$12 + 4 = 16$ y $48 \\div 16 = 3$.')],
-    ['La receta',
-      xpMira('dibujo', 'Segunda idea: los coeficientes son la **receta**, en moles.', { dib: paqMol, v: { p: 0, q: 0, r: 0, k: 0, x: 0 }, alto: 232 }, [
-        ['Esta es la ecuación balanceada.', {}],
-        ['Se lee como una receta.', { p: 2, q: 3 }],
-        ['Con el triple, todo se triplica.', { p: 6, q: 9, k: 1 }],
-        ['También lo que sale.', { r: 6 }],
-        ['No se lee en gramos: son moles.', { x: 1 }],
-      ], 'Cuántas veces se hace la receta.'),
-      xpHaz('fichas', 'En 4Fe + 3O₂ → 2Fe₂O₃, con 8 moles de Fe, pon los de O₂ y los de Fe₂O₃.', { slots: fila('O₂', 'Fe₂O₃'), fichas: ['6', '4', '3', '2', '8'], meta: ['6', '4'], alto: 96, pista: '8 es el doble de 4.' }, 'Receta doble: 6 y 4.')],
-    ['El que limita',
-      xpMira('dibujo', 'Tercera idea: el que se **acaba primero** decide cuánto sale.', { dib: receta, v: { n: 0, t: 'cada receta: 2 de A y 1 de B' }, alto: 164 }, [
-        ['Hay ocho de A y cinco de B.', {}],
-        ['Cada receta gasta dos de A y uno de B.', { n: 1 }],
-        ['Ya van tres recetas completas.', { n: 3 }],
-        ['A la cuarta se acaba A.', { n: 4, t: 'A se acabó; sobra 1 de B' }],
-        ['A limita, aunque había más de A que de B.', {}],
-      ], 'Divide lo que hay entre lo que pide la receta.'),
-      xpHaz('hoja', 'La receta pide 3 de P y 2 de Q. Hay 12 de P y 10 de Q. Subraya el que limita.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['P'], ['Q'], ['Ninguno']], pista: 'Cuenta cuántas recetas permite cada uno.' }, 'P permite 4 recetas; Q, 5.')],
-    ['Ahora sí, un problema',
-      xpHaz('fichas', 'Se esperaban 60 g y se obtuvieron 45 g. Pon lo que faltó y el rendimiento en %.', { slots: fila('faltó (g)', 'rendimiento'), fichas: ['15', '75', '25', '45', '133'], meta: ['15', '75'], alto: 96, pista: 'Divide lo obtenido entre lo esperado.' }, '$45 \\div 60 = 0.75$.')],
-  ], 'Paquetes, receta y el que se acaba.');
-
-  xpLec('icf-cn-reacciones-3', [
-    ['La escala',
-      xpMira('dibujo', 'Empecemos por la idea: el **pH** dice qué tan ácida o básica es una disolución.', { dib: escala, v: { h: 7, t: 'neutra' }, alto: 136 }, [
-        ['En la mitad está el 7: neutra.', {}],
-        ['El vinagre tiene cerca de 3: ácido.', { h: 3, t: 'ácida' }],
-        ['Un limpiador de hornos llega a 13: básico.', { h: 13, t: 'básica' }],
-        ['A menor pH, más iones H⁺.', { h: 2, t: 'muchos H⁺' }],
-        ['A mayor pH, menos.', { h: 11, t: 'pocos H⁺' }],
-      ], 'Menos de 7 ácida; más de 7 básica.'),
-      xpHaz('dibujo', 'Arrastra la marca a un pH **neutro**.', { dib: escala, v: { h: 4, t: '' }, metas: { h: 7 }, manijas: [{ k: 'h', min: 0, max: 14, paso: 1, et: 'pH' }], alto: 190, pista: 'Es el punto medio de la escala.' }, 'El 7 es neutro.')],
-    ['Por diez',
-      xpMira('dibujo', 'Segunda idea: cada paso de pH es **por diez**.', { dib: partesPH, v: { u: 0, n: 0, m: 0, x: 0, y: 0 }, alto: 244 }, [
-        ['Tomemos la de pH 6 como una parte.', { u: 1 }],
-        ['Un paso más ácida: diez veces.', { n: 10 }],
-        ['Dos pasos: cien veces.', { m: 100 }, '$10 \\cdot 10 = 100$'],
-        ['No se restan: se multiplican dieces.', { x: 1 }],
-        ['Pequeños cambios de pH son grandes.', { y: 1 }],
-      ], 'Cuenta los pasos: un diez por cada uno.'),
-      xpHaz('hoja', 'P tiene pH 8 y Q, pH 5. Subraya cuántas veces más H⁺ tiene Q.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['3'], ['30'], ['1 000']], pista: 'Son tres pasos.' }, '$10 \\cdot 10 \\cdot 10$.')],
-    ['Neutralizar y diluir',
-      xpMira('dibujo', 'Tercera idea: **neutralizar** no es lo mismo que **diluir**.', { dib: dosVasos, v: { a: 0, b: 0, c: 0, d: 0, e: 0, p: 3, q: 3 }, alto: 256 }, [
-        ['Los H⁺ y los OH⁻ forman agua.', { a: 1, p: 7 }],
-        ['Aquí solo se reparten más.', { b: 1, q: 5 }],
-        ['Si se pasa, cambia de lado.', { c: 1, p: 10 }],
-        ['Con agua nunca cambia de lado.', { d: 1, q: 6.7 }],
-        ['Ante un ácido fuerte, siempre con cuidado.', { e: 1 }],
-      ], 'Con base se puede pasar de 7; con agua, no.'),
-      xpHaz('hoja', 'Pon al margen qué se hizo.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['diluir', 'neutralizar'], meta: [1, 0], paras: [['Echar bicarbonato a un jugo ácido'], ['Echarle agua al jugo ácido']], pista: 'Alguna no va ahí: ¿se agregó una base o agua?' }, 'Con base se neutraliza; con agua se diluye.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Un cultivo necesita pH entre 6 y 7; el suelo tiene 8.5. Subraya lo que conviene agregar.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Cal, que es básica'], ['Un abono ácido'], ['Jabón']], pista: '¿Hacia qué lado hay que moverlo?' }, 'Está básico: hay que bajarlo con algo ácido.')],
-  ], 'La escala, por diez y neutralizar.');
-}
-;
-//#archivo js/explora-icf-cn-9-pasos.js
-// Preicfes · Ciencias Naturales, mundo 9 «Reacciones y Cantidades», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
-// explicación empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen. Fotos dibujadas con XLAB.
-{
-  const X = XLAB;
-  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
-  const r2 = x => Math.round(x * 100) / 100;
-
-  // De gramos a gramos pasando por moles: 2H₂ + O₂ → 2H₂O (spec 2026-11-30-explicaciones-vivas).
-  const puente = (v, K) => {
-    const mol = (x, f, tono, rot) => K.f(f, K.r(x, 36, 110, 66, 'fc', 12) + Array.from({ length: Math.round(4 * f) }, (_, i) => K.r(x + 12 + i * 23, 46, 18, 20, tono, 5)).join('') + K.t(x + 55, 90, rot, 's'));
-    const gramos = (x, f, tono, rot) => K.f(f, K.r(x, 152, 110, 42, tono, 12) + K.t(x + 55, 178, rot));
-    const via = (a, b, f, rot, x, y, tono) => K.f(f, VV.flecha(a[0], a[1], b[0], b[1], `${tono} gr`, { fluye: v.f > 0.5 }) + K.t(x, y, rot, 'b tg'));
-    return gramos(20, 1, 'fa', '8 g de H₂') + via([75, 148], [75, 108], v.a, '÷ 2', 106, 132, 'la') + mol(20, v.a, 'fa', '4 mol de H₂') +
-      K.f(v.r, VV.flecha(136, 70, 204, 70, 'lg gr', { fluye: v.f > 0.5 }) + K.t(170, 58, 'receta', 's tm') + K.t(170, 92, '2 : 2', 'b tg')) +
-      mol(210, v.w, 'fg', '4 mol de agua') + via([265, 108], [265, 148], v.g, '· 18', 232, 132, 'lg') + gramos(210, v.g, 'fg', '72 g de agua') +
-      K.f(v.f, VV.chip(170, 216, 'gramos → moles → moles → gramos', 'fc'));
-  };
-
-  // Pastilla efervescente que cae (c de 0 a 1) en un vaso, burbujea (b) y se deshace (d); un clavo que se oxida (o).
-  const pastilla = (v, K) => {
-    const c = v.c || 0, d = v.d || 0, o = v.o || 0, y = 40 + c * 92, rr = 13 * (1 - d * 0.85);
-    let s = X.vaso(120, 166, 84, 104, 0.65, 'agua', { burbujas: Math.round((v.b || 0) * 16) });
-    if (rr > 1.5) s += `<ellipse cx="120" cy="${r2(y)}" rx="${r2(rr)}" ry="${r2(rr * 0.4)}" fill="#f7f7f2" stroke="#b9b6aa"/>`;
-    if ((v.b || 0) > 0.5) for (let i = 0; i < 6; i++) s += `<circle cx="${100 + i * 8}" cy="${92 - (i % 3) * 7}" r="1.8" fill="none" stroke="#ffffff" stroke-width=".9"/>`;
-    s += `<path d="M232 158 L300 150" stroke="#6f787e" stroke-width="7" stroke-linecap="round"/><path d="M232 158 L300 150" stroke="url(#xlb-metal)" stroke-width="5" stroke-linecap="round"/><rect x="296" y="142" width="7" height="18" rx="2" fill="#8d969c" transform="rotate(-7 300 151)"/>`;
-    if (o > 0.01) s += `<path d="M236 157 L298 150" stroke="#a0522d" stroke-width="6" stroke-linecap="round" opacity="${r2(0.9 * o)}" stroke-dasharray="7 3"/>`;
-    return X.foto(s + (v.r ? X.rot(250, 40, v.r, 'oscuro') : ''), 200, 'lab');
-  };
-  // Matraz con agua y pastilla sobre una balanza; con tapón (tap) el gas no sale. l = lectura.
-  const balanza = (v, K) => {
-    const tap = (v.tap || 0) > 0.5, b = (v.b || 0) > 0.5;
-    let s = X.balanza(170, 168, v.l || '0.0 g') + X.matraz(170, 146, 0.9, 0.4, 'agua', { tapon: tap, burbujas: b ? 7 : 0 });
-    if (b && !tap) s += `<circle cx="166" cy="62" r="2.4" fill="none" stroke="#fff"/><circle cx="174" cy="50" r="3" fill="none" stroke="#fff"/><circle cx="168" cy="38" r="3.4" fill="none" stroke="#fff"/>` + X.flecha(196, 64, 220, 30);
-    return X.foto(s + (v.r ? X.rot(270, 40, v.r, 'oscuro') : ''), 200, 'lab');
-  };
-
-  xpAmplia('icf-cn-reacciones-1', {
-    conecta: 'icf-cn-atomo-2',
-    desde: [
-      ['Desde cero: qué es una reacción',
-        xpMira('dibujo', 'Antes de las ecuaciones: una **reacción química** es cuando unas sustancias se convierten en otras distintas. Se nota en el vaso.', { dib: pastilla, v: { c: 0, b: 0, d: 0, o: 0, r: '' }, alto: 200 }, [
-          ['En la lección de enlaces viste que los átomos se unen regalando o compartiendo electrones.', {}],
-          ['Una pastilla efervescente cae al agua.', { c: 1 }],
-          ['Salen burbujas de un gas que no estaba: dióxido de carbono.', { c: 1, b: 1, d: 0.5, r: 'gas nuevo' }],
-          ['Los átomos de la pastilla rompen sus enlaces y se unen de otra forma.', { c: 1, b: 1, d: 1, r: 'enlaces nuevos' }],
-          ['Lo que entra se llama reactivo; lo que sale, producto.', { c: 1, b: 1, d: 1, r: 'reactivos → productos' }],
-          ['El clavo que se oxida también es una reacción, solo que lenta.', { c: 1, b: 1, d: 1, o: 1, r: 'óxido: sustancia nueva' }],
-        ], 'Reacción: los átomos rompen enlaces y forman otros. Entran reactivos, salen productos nuevos.'),
-        xpHaz('hoja', 'Pon al margen qué es cada cosa en la pastilla que burbujea.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['reactivo', 'producto'], meta: [1, 0], paras: [['El gas de las burbujas'], ['La pastilla antes de caer']], pista: 'Alguna no va ahí: ¿estaba antes o apareció después?' }, 'La pastilla entra; el gas sale.')],
-    ],
-    despues: [
-      ['Más difícil: abierto o cerrado',
-        xpMira('dibujo', 'Un paso más: se compara una reacción **abierta** con una **cerrada** sobre una balanza. La diferencia es si el gas escapa.', { dib: balanza, v: { tap: 0, b: 0, l: '150.0 g', r: '' }, alto: 200 }, [
-          ['Matraz abierto con agua y una pastilla: la balanza marca 150.0 g.', { tap: 0, b: 0, l: '150.0 g' }],
-          ['Burbujea y el gas se escapa por la boca.', { b: 1, l: '149.2 g' }],
-          ['Baja la lectura, pero la materia no se destruyó: se fue al aire.', { b: 1, l: '149.2 g', r: 'el gas salió' }],
-          ['Se repite con tapón: el gas queda adentro.', { tap: 1, b: 1, l: '150.0 g', r: 'nada sale' }],
-          ['Con todo encerrado, la masa no cambia: se conserva.', { tap: 1, b: 1, l: '150.0 g', r: 'masa igual' }],
-        ], 'Si un gas escapa, la balanza baja; con todo cerrado, la masa se conserva.'),
-        xpHaz('fichas', 'En un frasco cerrado se mezclan 80 g de reactivos y sale gas. Pon la masa final cerrado, y la que marca abierto si escapan 6 g.', { slots: fila('cerrado', 'abierto'), fichas: ['80', '74', '86', '6', '0'], meta: ['80', '74'], alto: 96, pista: 'Cerrado no sale nada; abierto, resta lo que escapó.' }, 'Cerrado: 80 g. Abierto: $80 - 6 = 74$ g.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una vela encendida en un plato pesa 30 g al empezar y 21 g al apagarse. ¿Qué conclusión es **correcta**?', { letras: ['A', 'B', 'C', 'D'], paras: [['Se destruyeron 9 g de materia.'], ['Fue un cambio físico, porque la vela solo se derritió.'], ['La parafina que falta se volvió gases que salieron al aire.'], ['La vela pesa menos porque el fuego la empujó hacia arriba.']] }, [
-        ['Recuerda: la masa no se destruye, pero puede escaparse.', {}],
-        ['La A contradice la conservación de la masa.', { luz: [0], nota: { 0: 'imposible' } }],
-        ['La B mira solo la cera derretida; la que ardió formó gases nuevos.', { luz: [1], nota: { 1: 'incompleta' } }],
-        ['La D suena a física, pero no explica la masa que falta.', { luz: [3], nota: { 3: 'suena bien' } }],
-        ['La C: se formaron dióxido de carbono y vapor que se fueron.', { luz: [2], nota: { 2: 'sirve' } }],
-      ], 'Si la masa baja en un sistema abierto, busca qué gas se escapó.'),
-      xpHaz('hoja', 'Se disuelve azúcar en agua y nada nuevo aparece; se calienta azúcar sola y queda un carbón negro. Subraya lo **correcto**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Los dos son químicos, porque el azúcar desaparece.'], ['Disolver es químico, porque ya no se ve el azúcar.'], ['Disolver es físico; calentar hasta carbón es químico.'], ['Calentar es físico, porque solo cambia el color.']], pista: 'Pregunta en cada caso si apareció una sustancia que no estaba.' }, 'El azúcar disuelto sigue siendo azúcar; el carbón es nuevo.')],
-    cierre: 'Sustancias nuevas, los mismos átomos reacomodados y la misma masa si nada se escapa.',
-  });
-
-  // Cartón de huevos, balanza con carbón (k = 2) o con hierro (k = 3).
-  const paquetes = (v, K) => {
-    const k = v.k || 0;
-    let s = '';
-    if (k >= 1) { s += `<path d="M22 150 H118 L112 166 H28Z" fill="#b9ad97" stroke="#7d7360"/>`; for (let i = 0; i < 12; i++) s += `<ellipse cx="${30 + (i % 6) * 15}" cy="${146 - Math.floor(i / 6) * 9}" rx="6.5" ry="8" fill="#f3e3c3" stroke="#c9b48c" stroke-width=".7"/>`; }
-    s += X.balanza(220, 168, v.l || '0.0 g');
-    if (k >= 2 && k < 3) s += `<path d="M190 146 Q220 120 250 146Z" fill="#2b2b2b"/><path d="M200 140 Q215 130 226 138" stroke="#555" fill="none"/>`;
-    if (k >= 3) for (let i = 0; i < 6; i++) s += `<path d="M${194 + i * 9} 146 L${200 + i * 9} 118" stroke="#6f787e" stroke-width="4" stroke-linecap="round"/><path d="M${194 + i * 9} 146 L${200 + i * 9} 118" stroke="url(#xlb-metal)" stroke-width="2.6"/>`;
-    return X.foto(s + (v.r ? X.rot(170, 34, v.r, 'oscuro') : ''), 200, 'mesa', 168);
-  };
-
-  xpAmplia('icf-cn-reacciones-2', {
-    conecta: 'icf-cn-reacciones-1',
-    desde: [
-      ['Desde cero: contar por paquetes',
-        xpMira('dibujo', 'Antes de las cuentas: los químicos cuentan átomos **por paquetes**, como los huevos por docenas. Ese paquete se llama **mol**.', { dib: paquetes, v: { k: 0, l: '0.0 g', r: '' }, alto: 200 }, [
-          ['En la lección anterior viste que una ecuación se balancea contando átomos.', {}],
-          ['Los huevos se cuentan por docenas: un paquete de 12.', { k: 1, r: '1 docena = 12 huevos' }],
-          ['Los átomos son tantos que se cuentan por moles, un paquete gigante.', { k: 1, r: '1 mol ≈ 6 · 10²³ partículas' }],
-          ['Un mol de carbono pesa 12 gramos.', { k: 2, l: '12.0 g', r: '1 mol de carbono' }],
-          ['Un mol de hierro pesa casi 56 gramos: sus átomos pesan más.', { k: 3, l: '55.8 g', r: '1 mol de hierro' }],
-          ['Mismo número de partículas, distinta masa: cada átomo pesa diferente.', { k: 3, l: '55.8 g', r: 'igual número, otra masa' }],
-        ], 'Un mol es un paquete con el mismo número de partículas; su masa en gramos sale de sumar los átomos.'),
-        xpHaz('hoja', 'Subraya lo que tienen **igual** un mol de hierro y un mol de agua.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La masa en gramos.'], ['El número de partículas.'], ['El color.']], pista: 'Una docena de huevos y una de naranjas no pesan igual. ¿Qué tienen igual?' }, 'Un mol de lo que sea tiene el mismo número de partículas.')],
-    ],
-    despues: [
-      ['Más difícil: de gramos a gramos',
-        xpMira('dibujo', 'Un paso más: te dan **gramos** de un reactivo y piden **gramos** de producto. Hay que pasar por moles: 2H₂ + O₂ → 2H₂O.', { dib: puente, v: { a: 0, r: 0, w: 0, g: 0, f: 0 }, alto: 232 }, [
-          ['Hay 8 gramos de hidrógeno, H₂, que pesa 2 gramos por mol.', { a: 1 }, '$8 \\div 2 = 4$'],
-          ['La receta dice: 2 de H₂ dan 2 de agua.', { r: 1 }],
-          ['Entonces 4 moles de H₂ dan 4 moles de agua.', { w: 1 }],
-          ['Cada mol de agua pesa 18 gramos.', { g: 1 }, '$4 \\cdot 18 = 72$'],
-          ['Gramos, moles, receta y otra vez gramos.', { f: 1 }],
-        ], 'Gramos a moles, la receta en moles, y de vuelta a gramos.'),
-        xpHaz('fichas', 'C + O₂ → CO₂, con C = 12 y O = 16. Con 60 g de carbono, pon los moles de CO₂ y sus gramos.', { slots: fila('mol CO₂', 'g CO₂'), fichas: ['5', '220', '60', '44', '1'], meta: ['5', '220'], alto: 96, pista: 'Pasa los 60 g a moles; un mol de CO₂ pesa 44 g.' }, '$60 \\div 12 = 5$ y $5 \\cdot 44 = 220$.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un estudiante calcula el oxígeno que sale al separar 54 g de agua: 2H₂O → 2H₂ + O₂. ¿En qué paso está el **error**?', { letras: ['A', 'B', 'C', 'D'], paras: [['Paso 1: un mol de agua pesa 18 g.'], ['Paso 2: 54 g de agua son 3 moles.'], ['Paso 3: 3 moles de agua dan 3 moles de O₂.'], ['Paso 4: 3 moles de O₂ pesan 96 g.']] }, [
-        ['Revisa cada paso con tu propia cuenta, de arriba abajo.', {}],
-        ['El paso 1 está bien: dos hidrógenos de 1 más un oxígeno de 16.', { luz: [0], nota: { 0: 'bien' } }, '$2 + 16 = 18$'],
-        ['El paso 2 también: 54 entre 18.', { luz: [1], nota: { 1: 'bien' } }, '$54 \\div 18 = 3$'],
-        ['El 3 copia mal la receta: 2 de agua dan solo 1 de O₂.', { luz: [2], nota: { 2: 'error' } }],
-        ['El 4 hace bien su cuenta, pero arrastra el error anterior.', { luz: [3], nota: { 3: 'arrastra' } }],
-      ], 'En «¿en qué paso está el error?», la respuesta es el primer paso que falla, aunque los siguientes cuadren.'),
-      xpHaz('hoja', 'N₂ + 3H₂ → 2NH₃. Hay 6 moles de H₂ y nitrógeno de sobra. Subraya cuántos moles de NH₃ salen y por qué.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['6, porque sale lo mismo que entra.'], ['2, porque ese es el coeficiente.'], ['12, porque se multiplica 6 por 2.'], ['4, porque cada 3 de H₂ dan 2 de NH₃.']], pista: '6 moles de H₂ alcanzan para hacer la receta dos veces.' }, 'Receta doble: 6 de H₂ dan 4 de NH₃.')],
-    cierre: 'El mol es un paquete; los coeficientes, la receta en moles; y el que se acaba primero decide.',
-  });
-
-  // Tres tubos (limón, agua, jabón) y sus tiras de tornasol; k: 1 limón, 2 jabón, 3 agua.
-  const tornasol = (v, K) => {
-    const k = v.k || 0;
-    let s = X.gradilla(96, 166, [[0.6, 'aceite'], [0.6, 'agua'], [0.6, 'leche']]);
-    [[200, 'limón', 1, '#e0473f'], [248, 'agua', 3, '#8d63b8'], [296, 'jabón', 2, '#3a64c9']].forEach(([x, et, desde, col]) => {
-      s += `<rect x="${x - 7}" y="64" width="14" height="66" rx="1.5" fill="#efe6cf" stroke="#b9ab88" stroke-width=".7"/>`;
-      if (k >= desde) s += `<rect x="${x - 7}" y="96" width="14" height="34" rx="1.5" fill="${col}"/>`;
-      s += X.rot(x, 150, et);
-    });
-    return X.foto(s + (v.r ? X.rot(248, 34, v.r, 'oscuro') : ''), 200, 'lab');
-  };
-  // pH mientras se agrega base (x de 0 a 20 mL): sube despacio, salta cerca de 10 mL y termina básico.
-  const ph = x => 2 + 10 / (1 + Math.exp(-(x - 10) * 1.3));
-  const curvaPH = (v, K) => {
-    const X0 = 50, Y0 = 156, gx = x => X0 + x * 12.5, gy = p => Y0 - p * 9.6, x = Math.max(0, Math.min(20, v.x || 0));
-    let h = K.l(X0, Y0, 310, Y0, 'lm') + K.l(X0, Y0, X0, 14, 'lm') + K.l(X0, gy(7), 310, gy(7), 'ls d') + K.t(X0 - 6, gy(7) + 4, '7', 's tm', 'end') + K.t(X0 - 6, gy(14) + 8, '14', 's tm', 'end') + K.t(X0 - 6, Y0 + 4, '0', 's tm', 'end') +
-      K.t(180, Y0 + 18, 'base agregada (mL)', 's tm') + K.t(X0 + 4, 14, 'pH', 's tm', 'start');
-    const pts = []; for (let i = 0; i <= 40; i++) { const xx = x * i / 40; pts.push([gx(xx), gy(ph(xx))]); }
-    if (x > 0.05) h += K.pl(pts, 'la gr');
-    h += K.c(gx(x), gy(ph(x)), 5, 'fA');
-    return h + K.t(190, 196, v.t || '', 'ta');
-  };
-
-  xpAmplia('icf-cn-reacciones-3', {
-    conecta: 'icf-cn-reacciones-1',
-    desde: [
-      ['Desde cero: ácido, básico y neutro',
-        xpMira('dibujo', 'Antes del número: hay sustancias **ácidas**, **básicas** y **neutras**. Se reconocen con un papel que cambia de color, el indicador.', { dib: tornasol, v: { k: 0, r: '' }, alto: 200 }, [
-          ['En la lección de reacciones viste que al reaccionar aparecen sustancias nuevas.', {}],
-          ['El limón y el vinagre saben agrios: son ácidos.', { k: 1, r: 'ácido: agrio' }],
-          ['El jabón se siente resbaloso: es una base.', { k: 2, r: 'base: resbalosa' }],
-          ['El agua pura no es ni lo uno ni lo otro: es neutra.', { k: 3, r: 'neutra' }],
-          ['El papel tornasol avisa: rojo con ácido, azul con base.', { k: 3, r: 'indicador' }],
-          ['Nunca se prueba con la lengua: para eso está el indicador.', { k: 3, r: 'sin probar' }],
-        ], 'Ácido: agrio, como el limón. Base: resbalosa, como el jabón. Neutra: el agua pura. El indicador lo muestra.'),
-        xpHaz('hoja', 'Pon al margen qué es cada sustancia según su tornasol.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['ácida', 'básica'], meta: [1, 0], paras: [['Agua con cal: el papel se pone azul.'], ['Jugo de naranja: el papel se pone rojo.']], pista: 'Alguna no va ahí: rojo es ácido; azul, básico.' }, 'Azul: básica. Rojo: ácida.')],
-    ],
-    despues: [
-      ['Más difícil: la curva de una neutralización',
-        xpMira('dibujo', 'Un paso más: una gráfica muestra cómo cambia el pH mientras se agrega una base. Mira dónde empieza, dónde salta y dónde termina.', { dib: curvaPH, v: { x: 0, t: '' }, alto: 206 }, [
-          ['Un vaso con ácido: el pH empieza en 2.', { x: 0, t: 'empieza ácido' }],
-          ['Se agrega base poco a poco: al principio casi no sube.', { x: 8, t: 'sube despacio' }],
-          ['Cerca del punto neutro, unas gotas lo hacen saltar.', { x: 10, t: 'pH 7: neutro' }],
-          ['Si se sigue echando base, pasa de 7 y queda básico.', { x: 20, t: 'se pasó: básico' }],
-          ['Por eso se neutraliza gota a gota, midiendo.', { x: 20, t: 'gota a gota' }],
-        ], 'Al neutralizar, el pH cambia poco, salta cerca de 7 y, si sobra base, termina básico.'),
-        xpHaz('hoja', 'A un limpiador de pH 12 se le agrega vinagre gota a gota. Subraya cómo cambia el pH.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Sube hasta 14.'], ['Se queda en 12.'], ['Baja y, si sobra vinagre, pasa de 7 a ácido.']], pista: 'El vinagre es ácido: ¿hacia qué lado empuja?' }, 'Ahora va al revés: de básico a neutro y luego a ácido.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una hormiga pica y deja ácido en la piel. Hay leche de magnesia (pH 10), vinagre (pH 3), agua (pH 7) y limpiador (pH 13). ¿Qué conviene aplicar?', { letras: ['A', 'B', 'C', 'D'], paras: [['Vinagre, porque es un líquido que limpia.'], ['Agua, porque neutraliza cualquier cosa.'], ['Leche de magnesia, una base suave.'], ['Limpiador, porque es la base más fuerte.']] }, [
-        ['Qué se pide: algo que neutralice un ácido sin dañar la piel.', {}],
-        ['La A agrega más ácido: empeora.', { luz: [0], nota: { 0: 'más ácido' } }],
-        ['La B confunde diluir con neutralizar.', { luz: [1], nota: { 1: 'diluye' } }],
-        ['La D sí es una base, pero tan fuerte que quema.', { luz: [3], nota: { 3: 'demasiado' } }],
-        ['La C es base y suave: neutraliza sin hacer daño.', { luz: [2], nota: { 2: 'sirve' } }],
-      ], 'Para neutralizar se usa lo contrario, pero suave: una opción puede ser cierta y aun así peligrosa.'),
-      xpHaz('hoja', 'El agua de un acuario tiene pH 8 y los peces necesitan pH 7. Subraya la acción **correcta**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['Agregar bicarbonato, que es básico.'], ['Agregar sal de cocina.'], ['Esperar a que el pH llegue solo a 7.'], ['Agregar poco a poco algo ácido y medir otra vez.']], pista: 'Está básica: ¿qué la mueve hacia 7 sin pasarse?' }, 'Para bajar el pH, un ácido en pequeñas cantidades, midiendo.')],
-    cierre: 'Menos de 7, ácido; más de 7, básico; cada paso es por diez, y se neutraliza con lo contrario, despacio.',
-  });
-}
-;
-//#archivo js/explora-icf-cn-10.js
-// Preicfes · Ciencias Naturales, mundo 10 «Ondas, Luz y Sonido» (Explora, escenas «dibujo», «fichas» y «hoja»). Ejemplos propios.
-{
-  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
-  // Onda con n vueltas, amplitud A y fase g; un corcho en x = 170.
-  const onda = (v, K) => { const y = x => 80 - v.A * Math.sin(2 * Math.PI * (v.n * (x - 24) / 292 - v.g)); return K.l(24, 80, 316, 80, 'lm') + K.pl(Array.from({ length: 121 }, (_, i) => { const x = 24 + 292 * i / 120; return [x, y(x)]; }), 'la gr') + K.f(v.k, K.c(170, y(170), 8, 'ff')) + K.t(170, 160, v.t, 'ta'); };
-  // Espejo: llega a g de la normal y sale a s.
-  const espejo = (v, K) => { const c = [170, 140]; return K.l(40, 140, 300, 140, 'gr') + K.f(v.nn, K.l(170, 20, 170, 140, 'lm d') + K.t(178, 26, 'normal', 's tm', 'start')) + K.l(...K.at(...c, 110, 90 + v.g), ...c, 'la gr') + K.f(v.s, K.l(...c, ...K.at(...c, 110, 90 - v.g), 'lg gr')) + K.t(170, 170, v.t, 'ta'); };
-  // Aire arriba, agua abajo: entra a g, sale a r.
-  const agua = (v, K) => { const c = [170, 90]; return K.r(20, 90, 300, 86, 'fa', 0) + K.l(170, 14, 170, 172, 'lm d') + K.l(...K.at(...c, 84, 90 + v.g), ...c, 'gr') + K.f(v.s, K.l(...c, ...K.at(...c, 84, 270 + v.r), 'lg gr')) + K.t(30, 24, 'aire', 's tm', 'start') + K.t(30, 168, 'agua', 's tm', 'start') + K.t(170, 196, v.t, 'ta'); };
-
-  // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
-  // Sonido en el aire sobre una regla de 4 m (70 por metro): r rapidez, a/f frecuencia, m/l longitud, g avance, u mismo medio.
-  const regla = (v, K) => {
-    const L = v.l * 70, uno = x => Math.round(x * 10) / 10;
-    const x0 = 40 + L * ((((0.25 + v.g) % 1) + 1) % 1);
-    let h = `<g class="xv-vibra">${K.c(24, 80, 11, 'ff')}</g>` + VV.onda(40, 80, 280, 26, L, v.g, 'la gr') + VV.punto(180, 80 - 26 * Math.sin(2 * Math.PI * (140 / L - v.g)), 'fA', 5);
-    h += K.l(40, 124, 320, 124, 'lm') + [0, 1, 2, 3, 4].map(k => K.l(40 + 70 * k, 118, 40 + 70 * k, 130, 'lm') + K.t(40 + 70 * k, 144, `${k} m`, 's tm')).join('');
-    h += K.f(v.r, VV.flecha(40, 20, 132, 20, 'la gr', { fluye: true }) + K.t(142, 25, 'rapidez', 's ta', 'start'));
-    h += K.f(v.m, K.l(x0, 46, x0 + L, 46, 'lg') + K.l(x0, 41, x0, 52, 'lg') + K.l(x0 + L, 41, x0 + L, 52, 'lg') + K.t(x0 + L / 2, 40, `${uno(v.l)} m`, 's tg'));
-    h += K.f(v.r, VV.chip(62, 172, '340 m/s', 'fa') + K.t(112, 177, '=', 'b')) + K.f(v.m, VV.chip(160, 172, `${uno(v.l)} m`, 'fg') + K.t(208, 177, '×', 'b')) +
-      K.f(v.a, VV.chip(262, 172, `${Math.round(340 / v.l)} Hz`, 'ff'));
-    return h + K.f(v.u, VV.chip(170, 210, 'mismo medio, misma rapidez', 'fa'));
-  };
-  // El eco: el pulso sale (t de 0 a 0.5), rebota en la pared y vuelve (hasta 1).
-  const eco = (v, K) => {
-    const ida = v.t <= 0.5, px = ida ? 58 + 456 * v.t : 286 - 456 * (v.t - 0.5);
-    let h = VV.suelo(130, 14, 326) + K.c(34, 78, 10, 'fa') + K.l(34, 88, 34, 112) + K.l(34, 112, 24, 129) + K.l(34, 112, 44, 129) + K.l(34, 96, 48, 92) +
-      K.r(300, 36, 24, 94, 'fc', 3) + [54, 74, 94, 114].map(y => K.l(300, y, 324, y, 'ls')).join('');
-    if (v.t > 0.01) h += [12, 20, 28].map(r => (ida ? K.arc(px - 14, 98, r, -38, 38, 'la gr') : K.arc(px + 14, 98, r, 142, 218, 'lg gr'))).join('');
-    h += K.t(170, 20, `t = ${(Math.round(v.t * 10) / 10).toFixed(1)} s`, 'b ta');
-    h += K.f(v.r, VV.flecha(62, 50, 290, 50, 'la gr', { fluye: true }) + VV.flecha(290, 66, 62, 66, 'lg gr', { fluye: true }) + K.t(170, 154, 'recorrido: 340 m', 'tg'));
-    h += K.f(v.i, K.t(176, 43, 'ida', 's ta') + K.t(176, 83, 'vuelta', 's tg'));
-    h += K.f(v.d, K.cota(34, 168, 300, 168, 'distancia a la pared: 170 m', 'ta'));
-    return h + K.f(v.b, VV.onda(44, 212, 96, 3, 24, v.b, 'la') + K.p([[66, 202], [118, 202], [106, 214], [78, 214]], 'fa') + K.l(92, 202, 92, 193) +
-      [10, 19].map(r => K.arc(92, 216, r, 230, 310, 'lg gr')).join('') + K.t(92, 253, 'barcos', 's tm') +
-      `<g class="xv-flota">${K.p([[240, 214], [214, 202], [224, 214], [218, 222], [234, 218]], 'fc') + K.p([[240, 214], [266, 202], [256, 214], [262, 222], [246, 218]], 'fc') + K.c(240, 215, 7, 'fc')}</g>` +
-      [14, 22].map(r => K.arc(266, 218, r, -35, 35, 'lg gr')).join('') + K.t(246, 253, 'murciélagos', 's tm'));
-  };
-
-  xpLec('icf-cn-ondas-1', [
-    ['Viaja la energía',
-      xpMira('dibujo', 'Empecemos por la idea: la onda **viaja**; la materia **vibra** y se queda.', { dib: onda, v: { n: 3, A: 34, g: 0, k: 0, t: '' }, alto: 172 }, [
-        ['Una onda avanza por el agua.', { g: 1 }],
-        ['Hay un corcho flotando.', { k: 1 }],
-        ['Cuando pasa la cresta, sube.', { g: 1.25, t: 'sube y baja' }],
-        ['Después baja, en el mismo sitio.', { g: 1.75 }],
-        ['Lo que avanzó fue la energía.', { t: 'viaja la energía' }],
-      ], 'Viaja la energía, no la materia.'),
-      xpHaz('hoja', 'En un estadio, la gente hace «la ola» sin moverse de su puesto. Subraya lo que viaja.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Las personas'], ['El movimiento que pasa de uno a otro'], ['Las sillas']], pista: '¿Alguien cambia de puesto?' }, 'La perturbación pasa; cada quien se queda.')],
-    ['Medir una onda',
-      xpMira('dibujo', 'Segunda idea: **amplitud**, **longitud** y **frecuencia** son medidas distintas.', { dib: onda, v: { n: 2, A: 20, g: 0, k: 0, t: '' }, alto: 172 }, [
-        ['De cresta a cresta: la longitud de onda.', { t: 'longitud: cresta a cresta' }],
-        ['Si crece la altura, crece la amplitud.', { A: 46, t: 'más amplitud: más fuerte' }],
-        ['Si hay más crestas, la longitud es menor.', { A: 30, n: 5, t: 'menos longitud' }],
-        ['La frecuencia cuenta vibraciones por segundo.', { t: 'frecuencia en hertz' }],
-        ['El periodo es lo que tarda una.', {}, '$T = \\tfrac{1}{f}$'],
-      ], 'Altura, distancia y cuántas por segundo.'),
-      xpHaz('fichas', 'Un punto vibra 30 veces en 6 s. Pon la frecuencia (Hz) y el periodo (s).', { slots: fila('frecuencia', 'periodo'), fichas: ['5', '0.2', '6', '30', '2'], meta: ['5', '0.2'], alto: 96, pista: 'Divide las vibraciones entre los segundos.' }, '$30 \\div 6 = 5$ Hz y $1 \\div 5 = 0.2$ s.')],
-    ['La rapidez',
-      xpMira('dibujo', 'Tercera idea: **rapidez = longitud por frecuencia**, y la pone el **medio**.', { dib: regla, v: { r: 0, a: 0, f: 170, m: 0, l: 2, g: 0, u: 0 }, alto: 230 }, [
-        ['En el aire el sonido va a 340.', { r: 1, g: 1 }],
-        ['Con 170 vibraciones por segundo…', { a: 1, g: 2 }],
-        ['…cada onda mide dos metros.', { m: 1, g: 3 }, '$2 \\cdot 170 = 340$'],
-        ['Con el doble de frecuencia mediría uno.', { f: 340, l: 1, g: 4 }, '$1 \\cdot 340 = 340$'],
-        ['La rapidez no cambió: el medio es el mismo.', { u: 1, g: 5 }],
-      ], 'Si una sube, la otra baja.'),
-      xpHaz('fichas', 'Una ola viaja a 6 m/s con longitud de 3 m. Pon la frecuencia, y la longitud si la frecuencia sube a 6 Hz.', { slots: fila('frecuencia', 'nueva longitud'), fichas: ['2', '1', '18', '3', '6'], meta: ['2', '1'], alto: 96, pista: 'El producto debe dar 6.' }, '$3 \\cdot 2 = 6$ y $1 \\cdot 6 = 6$.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'En el mismo aire, un pito agudo y un tambor grave. Subraya lo correcto.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['El pito llega primero'], ['El tambor llega primero'], ['Llegan a la vez, si suenan juntos y a igual distancia']], pista: '¿Quién pone la rapidez?' }, 'El medio pone la rapidez: es la misma.')],
-  ], 'Energía, medidas y rapidez.');
-
-  xpLec('icf-cn-ondas-2', [
-    ['Rebotar',
-      xpMira('dibujo', 'Empecemos por la idea: en la **reflexión** sale con el **mismo ángulo**.', { dib: espejo, v: { g: 30, nn: 0, s: 0, t: '' }, alto: 180 }, [
-        ['Un rayo llega a un espejo.', {}],
-        ['La normal es perpendicular al espejo.', { nn: 1 }],
-        ['Sale al otro lado, con el mismo ángulo.', { s: 1, t: '30° y 30°' }],
-        ['Si llega más inclinado, sale más inclinado.', { g: 60, t: '60° y 60°' }],
-        ['Los ángulos se miden desde la normal.', {}],
-      ], 'El ángulo que llega es igual al que sale.'),
-      xpHaz('fichas', 'Un rayo llega a 25° de la normal. Pon el ángulo de salida y el que hay entre los dos rayos.', { slots: fila('sale', 'entre los dos'), fichas: ['25', '50', '65', '90', '130'], meta: ['25', '50'], alto: 96, pista: 'La normal está en medio de los dos.' }, '25° a cada lado: 50°.')],
-    ['El eco',
-      xpMira('dibujo', 'Segunda idea: el **eco** recorre **ida y vuelta**.', { dib: eco, v: { t: 0, r: 0, i: 0, d: 0, b: 0 }, alto: 260 }, [
-        ['El eco vuelve en un segundo.', { t: 1 }],
-        ['El sonido recorrió 340 metros.', { r: 1 }],
-        ['Pero fue y volvió.', { i: 1 }],
-        ['La pared está a la mitad.', { d: 1 }, '$340 \\div 2 = 170$'],
-        ['Así miden los barcos y los murciélagos.', { b: 1 }],
-      ], 'Recorrido entre dos.'),
-      xpHaz('fichas', 'En el agua (1 500 m/s) el eco vuelve en 2 s. Pon el recorrido y la profundidad, en metros.', { slots: fila('recorrido', 'profundidad'), fichas: ['3 000', '1 500', '750', '6 000', '2'], meta: ['3 000', '1 500'], alto: 96, pista: 'Multiplica y después parte en dos.' }, '$1\\,500 \\cdot 2 = 3\\,000$; la mitad, 1 500.')],
-    ['Doblarse',
-      xpMira('dibujo', 'Tercera idea: en la **refracción** cambia la rapidez y, si entra inclinada, la **dirección**.', { dib: agua, v: { g: 50, r: 35, s: 0, t: '' }, alto: 206 }, [
-        ['Un rayo llega inclinado al agua.', {}],
-        ['En el agua va más despacio.', { t: 'más despacio' }],
-        ['Por eso se acerca a la normal.', { s: 1, t: 'se acerca a la normal' }],
-        ['Si llega derecho, no se desvía.', { g: 0, r: 0, t: 'derecho: sin desvío' }],
-        ['Al salir al aire ocurre lo contrario.', { g: 50, r: 35, t: 'al salir, se aleja' }],
-      ], 'Más despacio, se acerca; más rápido, se aleja.'),
-      xpHaz('hoja', 'La luz sale inclinada de un diamante al aire, donde va más rápido. Subraya lo que hace.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Se aleja de la normal'], ['Se acerca a la normal'], ['Cambia de color']], pista: '¿Va más rápido o más despacio al salir?' }, 'Al ir más rápido se aleja de la normal.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Pon al margen qué fenómeno hace posible cada cosa.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['reflexión total', 'refracción', 'absorción'], meta: [1, 0, 2], paras: [['Una lupa que agranda'], ['La luz que viaja por una fibra óptica'], ['Un estudio de grabación con espumas, sin eco']], pista: 'Alguna no va ahí: ¿se dobla, rebota adentro o se queda?' }, 'Se dobla, rebota toda adentro y se queda en la espuma.')],
-  ], 'Rebotar, volver y doblarse.');
 }
