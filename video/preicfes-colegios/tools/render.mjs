@@ -11,6 +11,9 @@ import { renderMedia, selectComposition } from '@remotion/renderer';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FF = process.env.FFMPEG || 'ffmpeg';
 const tmp = path.join(root, 'out', 'tramos');
+// Los tramos de un render anterior se borran (si no, un cambio en las tomas no llega al video); SIGUE=1 los reutiliza
+// para continuar un render que se cortó.
+if (!process.env.SIGUE) fs.rmSync(tmp, { recursive: true, force: true });
 fs.mkdirSync(tmp, { recursive: true });
 const serveUrl = await bundle({ entryPoint: path.join(root, 'src', 'index.ts') });
 const inputProps = { bgm: false };
