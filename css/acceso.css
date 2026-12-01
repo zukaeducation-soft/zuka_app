@@ -1,33 +1,26 @@
 /* Entrada con código, compra, «Mi plan» y datos personales (js/cuenta.js, js/datos.js; spec 2026-11-24-acceso-por-codigo). */
 .auth-in a.btn, .acct-form a.btn { text-align: center; text-decoration: none; }
 .auth-otro { justify-self: center; align-self: center; }
-/* Entrada (spec 2026-11-30-entrada-diseno): en el celular llena la pantalla (foto arriba, formulario abajo); en computador, una
-   ventana de dos paneles sobre la presentación. Los altos usan --dvh porque en computador la app va con zoom. */
+/* Entrada minimalista (pedido del 2026-12-01, spec 2026-12-01-entrada-animada; reemplaza los dos paneles con foto del
+   2026-11-30): una sola tarjeta con el logo, el eslogan, el título y el formulario. En el celular llena la pantalla; en
+   computador es una tarjeta angosta y centrada sobre la portada. Los altos usan --dvh porque en computador la app va con zoom. */
 .auth-in.auth-acceso {
-  --margen-acceso: clamp(20px, 5.5vw, 34px);
-  position: relative; display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 640px; min-height: 100%; margin: 0 auto; padding: 0;
+  --margen-acceso: clamp(22px, 6.5vw, 40px);
+  position: relative; display: flex; flex-direction: column; gap: 0; width: 100%; max-width: 440px; min-height: 100%; margin: 0 auto; padding: 0;
   background: var(--card); border: 0; border-radius: 0;
 }
-.auth-arte {
-  position: relative; isolation: isolate; overflow: hidden; flex: none; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-  height: clamp(210px, calc(36 * var(--dvh)), 400px); padding: max(18px, env(safe-area-inset-top)) var(--margen-acceso) 42px; background: #06101f; color: #fff;
-}
-.auth-arte > img { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 22%; }
-.auth-arte::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, rgba(4, 10, 22, .66) 0%, rgba(4, 10, 22, .12) 36%, rgba(4, 10, 22, .55) 66%, rgba(4, 10, 22, .92) 100%); }
-.auth-arte .auth-brand { padding: 0; }
-.auth-arte .logo { color: #fff; height: 28px; gap: 8px; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
-.auth-lema-t { margin: 0; max-width: 21ch; font: 600 clamp(19px, 5.6vw, 27px)/1.2 var(--display); letter-spacing: -.015em; text-shadow: 0 1px 12px rgba(0, 0, 0, .55); text-wrap: balance; }
-.auth-lema-t b { font-weight: inherit; color: #78e600; }
-.auth-ventajas { display: none; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
-.auth-ventajas li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.35; }
-.auth-ventajas .i { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(120, 230, 0, .18); color: #78e600; stroke-width: 3; }
-.auth-cerrar { position: absolute; z-index: 3; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(4, 10, 22, .6); color: #fff; backdrop-filter: blur(4px); }
+/* un solo detalle de marca: la raya con el degradado arriba de la tarjeta */
+.auth-in.auth-acceso::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 3px; background: var(--grad, linear-gradient(100deg, #0066ff, #00c9ef, #00c990, #78e600)); }
+.auth-cerrar { position: absolute; z-index: 3; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); transition: background-color .2s, rotate .25s cubic-bezier(.2, .8, .2, 1); }
 .auth-cerrar .i { width: 18px; height: 18px; }
-.auth-cerrar:hover { background: rgba(4, 10, 22, .82); }
-.auth-cerrar:focus-visible { outline: 2px solid #a1e4ff; outline-offset: 2px; }
-.auth-cuerpo { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; gap: 16px; margin-top: -22px; padding: 28px var(--margen-acceso) max(22px, env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; background: var(--card); }
-.auth-in .auth-cuerpo h1 { margin: 0; font: 600 clamp(28px, 7.4vw, 36px)/1.1 var(--display); letter-spacing: -.025em; color: var(--ink); outline: 0; }
-.auth-intro { margin: -6px 0 2px; color: var(--mute); font-size: 15.5px; line-height: 1.5; }
+.auth-cerrar:hover { background: color-mix(in srgb, var(--ink) 14%, transparent); rotate: 90deg; }
+.auth-cerrar:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.auth-cuerpo { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: safe center; gap: 18px;
+  padding: max(56px, calc(env(safe-area-inset-top) + 44px)) var(--margen-acceso) max(28px, env(safe-area-inset-bottom)); background: var(--card); }
+.auth-brand { display: grid; justify-items: center; gap: 12px; padding: 0; margin-bottom: 6px; text-align: center; }
+.auth-brand .logo { height: 46px; gap: 11px; }
+.auth-eslogan { margin: 0; font: 500 15.5px/1.35 var(--font); letter-spacing: .005em; color: var(--mute); }
+.auth-in .auth-cuerpo h1 { margin: 0; font: 600 clamp(26px, 6.6vw, 30px)/1.15 var(--display); letter-spacing: -.02em; color: var(--ink); text-align: center; outline: 0; }
 .auth-acceso .acct-form { gap: 14px; padding: 0; }
 .auth-acceso .fld { color: var(--ink); font-size: 14px; gap: 8px; }
 .auth-acceso .fld input, .auth-secreto input {
@@ -41,50 +34,39 @@
 .auth-secreto input { padding-right: 76px; font: inherit; font-size: 17px; }
 .auth-secreto button { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); padding-inline: 8px; min-width: 44px; min-height: 44px; color: var(--brand); font-weight: 600; }
 .auth-clave .link-btn { min-height: 44px; padding: 6px 0; }
-.auth-acceso:has(.auth-clave:not([hidden])) .auth-intro { display: none; }   /* con la contraseña a la vista, lo demás cabe */
 .auth-entrar { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; border-radius: 13px; font-size: 16.5px; }
 .auth-entrar .i { width: 17px; height: 17px; }
 .auth-entrar[aria-busy] .i { display: none; }
-.auth-acceso .auth-guest { margin-top: auto; padding-top: 18px; gap: 12px; justify-items: stretch; text-align: center; }
-.auth-guest p { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.45; text-wrap: balance; }
-.auth-guest p b { color: var(--ink); font-weight: 600; }
-.auth-acceso .auth-guest .wa { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line)); border-radius: 13px; background: transparent; box-shadow: none; color: var(--brand); font-size: 15px; font-weight: 600; }
-.auth-acceso .auth-guest .wa:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
+/* la única ayuda: una línea con su enlace */
+.auth-acceso .auth-guest { margin: 2px 0 0; padding: 0; border: 0; display: block; text-align: center; color: var(--mute); font-size: 14.5px; line-height: 1.5; text-wrap: balance; }
+.auth-pedir { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; color: var(--brand); font-weight: 600; text-decoration: none; border-radius: 8px; }
+a.auth-pedir:hover { text-decoration: underline; text-underline-offset: 3px; }
+a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 @media (max-width: 999px) {
-  #auth:has(> .auth-acceso) { display: flex; flex-direction: column; padding: 0; background: var(--bg); }
+  #auth:has(> .auth-acceso) { display: flex; flex-direction: column; padding: 0; background: var(--card); }
   .auth-acceso { flex: 1 0 auto; }
 }
-@media (min-width: 600px) and (max-width: 999px) and (min-height: 880px) {
-  .auth-ventajas { display: grid; }
-}
-/* poco alto (celular pequeño o acostado): la foto se encoge y el formulario sube. Con el teclado abierto la pantalla se desplaza. */
+/* poco alto (celular pequeño o acostado, o con el teclado abierto): el logo se encoge y todo sube */
 @media (max-width: 999px) and (max-height: 660px) {
-  .auth-arte { height: 128px; padding-bottom: 34px; justify-content: flex-start; }
-  .auth-lema { display: none; }
-  .auth-cuerpo { gap: 12px; padding-top: 20px; }
+  .auth-cuerpo { gap: 13px; padding-top: max(34px, calc(env(safe-area-inset-top) + 26px)); }
+  .auth-brand { gap: 8px; margin-bottom: 0; } .auth-brand .logo { height: 38px; }
 }
 @media (max-width: 999px) and (max-height: 480px) {
-  .auth-arte { height: 74px; justify-content: center; padding-block: 12px 28px; }
-  .auth-intro { display: none; }
+  .auth-eslogan { display: none; }
+  .auth-brand .logo { height: 32px; }
+  .auth-in .auth-cuerpo h1 { font-size: 23px; }
 }
 @media (min-width: 1000px) {
-  .auth-in.auth-acceso { flex-direction: row; width: min(1080px, 100%); max-width: none; height: min(680px, calc(92 * var(--dvh))); min-height: 0; margin: auto; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 28px; }
-  .auth-arte { flex: 1 1 0; min-width: 0; height: auto; padding: 32px 38px 34px; }
-  .auth-arte > img { object-position: 38% 50%; }
-  .auth-arte .logo { height: 32px; }
-  .auth-lema-t { font-size: 31px; max-width: 18ch; }
-  .auth-ventajas { display: grid; }
-  .auth-cuerpo { flex: 0 0 440px; min-height: 0; justify-content: safe center; margin: 0; padding: 40px 44px; overflow-y: auto; border-radius: 0; }
-  .auth-acceso .auth-guest { margin-top: 6px; border-top: 1px solid var(--line); }
-  .auth-cerrar { top: 14px; right: 14px; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); backdrop-filter: none; }
-  .auth-cerrar:hover { background: color-mix(in srgb, var(--ink) 16%, transparent); }
-  .auth-cerrar:focus-visible { outline-color: var(--brand); }
+  .auth-in.auth-acceso { width: min(440px, 100%); min-height: 0; max-height: calc(92 * var(--dvh)); margin: auto; overflow: hidden auto; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 30px 80px -30px rgba(3, 10, 20, .7); }
+  .auth-cuerpo { flex: 0 0 auto; padding: 48px 44px 34px; }
+  .auth-cerrar { top: 14px; right: 14px; }
+  /* El velo sobre la portada es liso: con desenfoque (backdrop-filter) y el zoom de la portada, el navegador pintaba la página
+     de atrás repetida y al revés. */
+  #auth:has(> .auth-acceso) { background: rgba(3, 10, 20, .72); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @media (min-width: 1000px) and (max-height: 680px) {
-  .auth-ventajas { display: none; }
-  .auth-lema-t { font-size: 26px; }
-  .auth-cuerpo { gap: 11px; padding-block: 24px; }
-  .auth-intro { display: none; }
+  .auth-cuerpo { gap: 13px; padding-block: 34px 24px; }
+  .auth-brand .logo { height: 40px; }
 }
 .fld select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 16px; font-weight: 600; }
 .fld select:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
@@ -141,10 +123,10 @@
 /* ---------- Entrada con animación y formulario interactivo (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----------
    Al tocar «Plataforma virtual»: el cerebro llega, aparece ZUKA y el eslogan entra palabra por palabra sobre el azul profundo
    de la marca; una raya con el degradado marca cuánto falta. Después el formulario entra por partes. */
-.auth-anim { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; overflow: hidden; cursor: pointer; outline: 0;
+.auth-anim { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; overflow: hidden; outline: 0;
   background: radial-gradient(110% 80% at 50% 38%, #0c2a55 0%, #061630 46%, #030a14 100%); color: #f2f7ff; text-align: center;
   --zg0: #0066ff; --zg1: #00c9ef; --zg2: #00c9c0; --zg3: #00c990; --zg4: #4fdc40; --zg5: #78e600;
-  transition: opacity .45s cubic-bezier(.4, 0, 1, 1), scale .45s cubic-bezier(.4, 0, 1, 1), visibility 0s .45s; }
+  transition: opacity .5s cubic-bezier(.4, 0, 1, 1), scale .5s cubic-bezier(.4, 0, 1, 1), visibility 0s .5s; }   /* = ENTRADA_SALIDA_MS (js/acceso.js) */
 .auth-anim.sale { opacity: 0; scale: 1.05; visibility: hidden; pointer-events: none; }
 .aa-halo { position: absolute; left: 50%; top: 38%; width: min(520px, 110vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
   background: conic-gradient(from 210deg, #0066ff, #00c9ef, #00c990, #78e600, #0066ff); filter: blur(70px); opacity: 0;
@@ -167,18 +149,15 @@
 .aa-lema span:last-child { color: #78e600; font-weight: 600; }
 @keyframes aa-sube { from { opacity: 0; translate: 0 14px; filter: blur(4px); } }
 .aa-barra { position: relative; display: block; width: min(180px, 46vw); height: 3px; margin-top: 10px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
-.aa-barra::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grad, linear-gradient(100deg, #0066ff, #00c9ef, #00c990, #78e600)); transform-origin: 0 50%; animation: aa-llena 2.4s linear both; }
+.aa-barra b { position: absolute; inset: 0; border-radius: inherit; background: var(--grad, linear-gradient(100deg, #0066ff, #00c9ef, #00c990, #78e600)); transform-origin: 0 50%; animation: aa-llena var(--aa-ms, 3.2s) linear both; }
 @keyframes aa-llena { from { transform: scaleX(0); } }
-.aa-salta { position: absolute; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); font-size: 13.5px; color: #a6b8d6; animation: aa-sube .5s ease-out 1.5s both; }
-/* mientras dura, la entrada de atrás no se ve; al terminar, sus partes entran una tras otra */
+/* mientras dura (y mientras se va), la entrada de atrás no se ve; solo después sus partes entran una tras otra */
 #auth.con-anim > .auth-acceso { visibility: hidden; }
-#auth.entra .auth-cuerpo > *, #auth.entra .auth-arte > :not(img) { animation: auth-entra .5s cubic-bezier(.2, .8, .2, 1) both; }
-#auth.entra .auth-cuerpo > :nth-child(2) { animation-delay: .06s; } #auth.entra .auth-cuerpo > :nth-child(3) { animation-delay: .12s; } #auth.entra .auth-cuerpo > :nth-child(4) { animation-delay: .18s; }
+#auth.entra .auth-cuerpo > * { animation: auth-entra .55s cubic-bezier(.2, .8, .2, 1) both; }
+#auth.entra > .auth-acceso { animation: auth-tarjeta .5s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes auth-tarjeta { from { opacity: 0; scale: .97; } }
+#auth.entra .auth-cuerpo > :nth-child(1) { animation-delay: .08s; } #auth.entra .auth-cuerpo > :nth-child(2) { animation-delay: .16s; } #auth.entra .auth-cuerpo > :nth-child(3) { animation-delay: .24s; } #auth.entra .auth-cuerpo > :nth-child(4) { animation-delay: .32s; }
 @keyframes auth-entra { from { opacity: 0; translate: 0 14px; } }
-
-/* el eslogan, bajo el logo del panel de la foto */
-.auth-arte .auth-brand { display: grid; gap: 6px; justify-items: start; }
-.auth-eslogan { margin: 0; font: 500 14.5px/1.3 var(--font); letter-spacing: .01em; color: #e6f1ff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
 
 /* campo con icono que dice qué se escribe (llave: código; sobre: correo) y marca cuando está completo */
 .auth-caja { position: relative; display: block; border-radius: 13px; transition: box-shadow .2s; }
@@ -209,6 +188,6 @@
 .auth-entrar[aria-busy] { opacity: 1; cursor: progress; }
 @media (prefers-reduced-motion: reduce) {
   .auth-anim { display: none; }
-  #auth.entra .auth-cuerpo > *, #auth.entra .auth-arte > :not(img), .auth-caja.tiembla, .auth-secreto.tiembla { animation: none; }
+  #auth.entra .auth-cuerpo > *, #auth.entra > .auth-acceso, .auth-caja.tiembla, .auth-secreto.tiembla { animation: none; }
   .auth-entrar[aria-busy] .auth-giro { animation-duration: 1.6s; }
 }

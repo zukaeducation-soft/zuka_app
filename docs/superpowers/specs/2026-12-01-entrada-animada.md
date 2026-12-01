@@ -30,3 +30,23 @@ sueños»**, y después un formulario de inicio de sesión más profesional e in
 
 `tests/entrada-animada.test.js` (7): eslogan y duración, una vez por visita y nunca con reducir movimiento, solo la portada la
 pide, partes de la animación y cómo se salta, la pista del campo, las piezas del formulario y los estilos.
+
+## Segunda entrega (2026-12-01): la animación termina sola y el login es minimalista
+
+Pedido: «deja que termine la animación y después muestras el formulario de login; quita la imagen de los estudiantes del
+login y coloca el logo y un formulario más minimalista».
+
+- **La animación termina sola.** Dura 3.2 s (`ENTRADA_INTRO_MS`) y la cierra el final de su propia raya (`animationend` de
+  `aa-llena`), no un reloj: si el equipo va lento, no se corta. Hay un reloj de respaldo 2 s después. Un toque ya no la salta
+  (se quitó «Toca para continuar»); con teclado, Escape, Entrar o espacio.
+- **Después, el formulario.** Al terminar, la animación se desvanece (`ENTRADA_SALIDA_MS`, 0.52 s) con el formulario todavía
+  oculto; solo cuando se quitó de la página aparece la tarjeta y sus partes entran una tras otra. Medido en el navegador:
+  eslogan completo a los 2.2 s, raya a los 3.4 s, formulario visible a los 3.9 s.
+- **Login sin foto.** Se fueron la foto de los estudiantes, el lema largo y la lista de ventajas. Queda una sola tarjeta: el
+  logo con el eslogan debajo, «Entra a Zuka», el campo, el botón y una línea «¿Aún no tienes código? Pide uno de prueba». En el
+  celular llena la pantalla; en computador es una tarjeta de 440 px centrada sobre la portada, con una raya del degradado
+  arriba como único adorno.
+- **Velo liso.** El velo sobre la portada llevaba desenfoque (`backdrop-filter`) y, con el zoom de la portada, el navegador
+  pintaba la página de atrás repetida y al revés. Ahora es un velo liso en azul profundo.
+
+`tests/entrada-diseno.test.js` se reescribió para este diseño (antes exigía la foto y los dos paneles).

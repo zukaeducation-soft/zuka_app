@@ -8,7 +8,7 @@ const fn = (src, nombre) => { const i = src.indexOf(`function ${nombre}(`); asse
 
 test('el eslogan es «Te acercamos a tus sueños» y la animación dura poco', () => {
   assert.equal(LEMA, 'Te acercamos a tus sueños');
-  assert.ok(MS >= 1800 && MS <= 3000, `dura ${MS} ms`);
+  assert.ok(MS >= 2600 && MS <= 4000, `dura ${MS} ms: alcanza a verse entera`);
 });
 
 test('la animación sale una vez por visita y nunca con «reducir movimiento»', () => {
@@ -27,7 +27,7 @@ test('solo «Plataforma virtual» (la portada) pide la animación; las demás en
   assert.match(fn(cuenta, 'authScreen'), /if \(opts\.intro\) authIntro\(el\)/);
 });
 
-test('la animación: logo, palabra y eslogan palabra por palabra; se salta con un toque o una tecla y devuelve el foco', () => {
+test('la animación: logo, palabra y eslogan palabra por palabra; termina sola y solo entonces aparece el formulario', () => {
   const h = fn(cuenta, 'authIntroHTML');
   assert.match(h, /class="auth-anim"/); assert.match(h, /brainSVG\(\)/); assert.match(h, /WORDMARK/);
   assert.match(h, /ENTRADA_LEMA\.split\(' '\)/, 'cada palabra entra por separado');
@@ -36,9 +36,18 @@ test('la animación: logo, palabra y eslogan palabra por palabra; se salta con u
   assert.match(a, /entradaIntroToca\(/); assert.match(a, /prefers-reduced-motion: reduce/);
   assert.match(a, /panel\.inert = true/, 'mientras dura, el formulario no se alcanza');
   assert.match(a, /panel\.inert = false/); assert.match(a, /#auth-title[^\n]*focus/);
-  assert.match(a, /onclick = /); assert.match(a, /onkeydown = /);
-  assert.match(a, /setTimeout\(cierra, ENTRADA_INTRO_MS\)/);
+  // «Deja que termine la animación» (pedido del 2026-12-01): la cierra el final de su propia raya, no un reloj; un toque no la salta.
+  assert.match(a, /addEventListener\('animationend', [^\n]*aa-llena/, 'termina cuando termina la raya');
+  assert.doesNotMatch(a, /onclick = /, 'un toque no la salta');
+  assert.doesNotMatch(h, /Toca para continuar/);
+  assert.match(a, /setTimeout\(cierra, ENTRADA_INTRO_MS \+ 2000\)/, 'reloj de respaldo, después del final, por si el navegador no avisa');
+  assert.match(h, /<i class="aa-barra" aria-hidden="true"><b><\/b><\/i>/, 'la raya es un elemento: su final se avisa en todos los navegadores');
+  assert.match(a, /\['Escape', 'Enter', ' '\]\.includes\(e\.key\)/, 'con teclado se puede saltar');
+  // primero se va la animación; cuando ya no se ve, entra el formulario
+  const iSale = a.indexOf("classList.add('sale')"), iEntra = a.indexOf("classList.add('entra')"), iEspera = a.indexOf('ENTRADA_SALIDA_MS');
+  assert.ok(iSale > 0 && iEspera > iSale && iEntra > iEspera, 'sale, espera y después entra el formulario');
   assert.match(a, /\.remove\(\)/, 'al terminar no deja nada en la página');
+  assert.match(h, /style="--aa-ms:\$\{ENTRADA_INTRO_MS\}ms"/, 'la raya dura lo mismo que dice el código');
 });
 
 test('la pista del campo dice qué se está escribiendo y si ya está completo', () => {
@@ -59,7 +68,7 @@ test('el formulario: campo con icono que cambia, pista en vivo, aviso de mayúsc
   assert.match(s, /entradaPista\(/);
   assert.match(s, /class="auth-mayus"[^>]*hidden/); assert.match(s, /getModifierState\('CapsLock'\)/);
   assert.match(s, /class="auth-giro"/, 'el botón muestra que está entrando');
-  assert.match(s, /class="auth-eslogan">\$\{ENTRADA_LEMA\}/);
+  assert.match(s, /class="auth-eslogan">\$\{ENTRADA_LEMA\}/, 'el eslogan va bajo el logo');
   assert.match(s, /name="codigo"[^>]*autocomplete="username"/, 'los gestores de contraseñas siguen funcionando');
   assert.match(s, /classList\.add\('tiembla'\)/, 'un error sacude el campo, además de decirlo');
 });
@@ -68,6 +77,8 @@ test('estilos: la animación tapa la entrada, usa el degradado de la marca y cal
   assert.match(css, /\.auth-anim \{[^}]*position: (fixed|absolute)[^}]*z-index/);
   assert.match(css, /\.aa-lema span \{[^}]*animation:[^}]*calc\(/, 'las palabras entran escalonadas');
   assert.match(css, /\.auth-anim\.sale \{[^}]*opacity: 0/);
+  assert.match(css, /\.aa-barra b \{[^}]*aa-llena var\(--aa-ms/);
+  assert.match(css, /#auth\.con-anim > \.auth-acceso \{ visibility: hidden; \}/, 'mientras dura, el formulario no se ve');
   assert.match(css, /\.aa-barra[^{]*\{[^}]*var\(--grad/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^@]*\.auth-anim \{ display: none; \}/);
   assert.match(css, /\.auth-caja:focus-within \{/);

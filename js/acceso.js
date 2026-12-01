@@ -102,12 +102,13 @@ const muestraCodigo = c => `${c.slice(0, 5)}-${c.slice(5)}`;
 // ---- entrada con animación (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----
 // Al tocar «Plataforma virtual» sale el logo con el eslogan y después el formulario. Sale una vez por visita y nunca con
 // «reducir movimiento». Pura.
-const ENTRADA_LEMA = 'Te acercamos a tus sueños', ENTRADA_INTRO_MS = 2400;
+// ENTRADA_INTRO_MS: lo que dura la animación (su raya); ENTRADA_SALIDA_MS: lo que tarda en irse antes de que entre el formulario.
+const ENTRADA_LEMA = 'Te acercamos a tus sueños', ENTRADA_INTRO_MS = 3200, ENTRADA_SALIDA_MS = 520;
 const entradaIntroToca = ({ vista = false, quieto = false } = {}) => !vista && !quieto;
 // Pista en vivo del campo «Código o correo»: qué se está escribiendo y si ya está completo. Pura.
 function entradaPista(valor) {
   const v = String(valor || '').trim();
-  if (!v) return { tipo: 'vacio', ok: false, texto: 'Tu código tiene 10 letras y números: ABCDE-FGH23.' };
+  if (!v) return { tipo: 'vacio', ok: false, texto: 'Tu código de 10 caracteres o tu correo.' };
   if (v.includes('@')) {
     const ok = /^\S+@\S+\.\S+$/.test(v);
     return { tipo: 'correo', ok, texto: ok ? 'Correo listo. Ahora escribe tu contraseña.' : 'Sigue con tu correo: nombre@colegio.edu.co.' };

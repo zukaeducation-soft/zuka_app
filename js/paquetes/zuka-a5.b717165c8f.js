@@ -428,12 +428,13 @@ const muestraCodigo = c => `${c.slice(0, 5)}-${c.slice(5)}`;
 // ---- entrada con animación (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----
 // Al tocar «Plataforma virtual» sale el logo con el eslogan y después el formulario. Sale una vez por visita y nunca con
 // «reducir movimiento». Pura.
-const ENTRADA_LEMA = 'Te acercamos a tus sueños', ENTRADA_INTRO_MS = 2400;
+// ENTRADA_INTRO_MS: lo que dura la animación (su raya); ENTRADA_SALIDA_MS: lo que tarda en irse antes de que entre el formulario.
+const ENTRADA_LEMA = 'Te acercamos a tus sueños', ENTRADA_INTRO_MS = 3200, ENTRADA_SALIDA_MS = 520;
 const entradaIntroToca = ({ vista = false, quieto = false } = {}) => !vista && !quieto;
 // Pista en vivo del campo «Código o correo»: qué se está escribiendo y si ya está completo. Pura.
 function entradaPista(valor) {
   const v = String(valor || '').trim();
-  if (!v) return { tipo: 'vacio', ok: false, texto: 'Tu código tiene 10 letras y números: ABCDE-FGH23.' };
+  if (!v) return { tipo: 'vacio', ok: false, texto: 'Tu código de 10 caracteres o tu correo.' };
   if (v.includes('@')) {
     const ok = /^\S+@\S+\.\S+$/.test(v);
     return { tipo: 'correo', ok, texto: ok ? 'Correo listo. Ahora escribe tu contraseña.' : 'Sigue con tu correo: nombre@colegio.edu.co.' };
@@ -822,17 +823,18 @@ const waBoton = (texto, rotulo, cls = 'ghost') => {
 // Entrada única (spec 2026-11-26-entrada-unica): estudiantes, colegios, docentes, gestores y administración entran aquí. Un
 // solo campo: un código entra con entrar-codigo; un correo (lleva «@») abre la contraseña en el mismo formulario. Al entrar,
 // tipoCuenta decide adónde va cada uno (cuentaSesion). modo 'correo' abre la contraseña desde el principio.
-// Animación de entrada (pedido del 2026-12-01, spec 2026-12-01-entrada-animada): el cerebro aparece, llega ZUKA y el
-// eslogan entra palabra por palabra; después se abre el formulario. Sale al tocar «Plataforma virtual» en la portada, una vez
-// por visita; se salta con un toque o cualquier tecla, y con «reducir movimiento» no sale.
+// Animación de entrada (pedido del 2026-12-01, spec 2026-12-01-entrada-animada): el cerebro llega, aparece ZUKA y el
+// eslogan entra palabra por palabra; una raya marca cuánto falta. Sale al tocar «Plataforma virtual» en la portada, una vez
+// por visita, y con «reducir movimiento» no sale. **Termina sola**: la cierra el final de su raya (no un reloj, así no se
+// corta si el equipo va lento) y un toque no la salta; con teclado, Escape, Entrar o espacio. Solo cuando ya se fue aparece
+// el formulario.
 let authIntroVista = false;
 function authIntroHTML() {
-  return `<div class="auth-anim" tabindex="-1" role="img" aria-label="Zuka. ${ENTRADA_LEMA}">
+  return `<div class="auth-anim" tabindex="-1" role="img" aria-label="Zuka. ${ENTRADA_LEMA}" style="--aa-ms:${ENTRADA_INTRO_MS}ms">
     <span class="aa-halo" aria-hidden="true"></span>
     <div class="aa-marca" aria-hidden="true"><span class="aa-logo">${brainSVG()}</span><span class="aa-palabra">${WORDMARK}</span></div>
     <p class="aa-lema" aria-hidden="true">${ENTRADA_LEMA.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')}</p>
-    <i class="aa-barra" aria-hidden="true"></i>
-    <small class="aa-salta" aria-hidden="true">Toca para continuar</small>
+    <i class="aa-barra" aria-hidden="true"><b></b></i>
   </div>`;
 }
 function authIntro(el) {
@@ -844,18 +846,20 @@ function authIntro(el) {
   const an = $('.auth-anim', el);
   el.classList.add('con-anim'); panel.inert = true;
   let fin = false, reloj = 0;
+  const tecla = e => { if (fin) return; e.stopPropagation(); if (['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); cierra(); } };
   const cierra = () => {
-    if (fin) return; fin = true; clearTimeout(reloj);
-    an.classList.add('sale'); el.classList.remove('con-anim'); el.classList.add('entra');
-    panel.inert = false; $('#auth-title', el)?.focus({ preventScroll: true });
-    setTimeout(() => { an.remove(); el.classList.remove('entra'); }, 700);
+    if (fin) return; fin = true; clearTimeout(reloj); el.removeEventListener('keydown', tecla, true);
+    an.classList.add('sale');
+    // Primero se va la animación; cuando ya no se ve (ENTRADA_SALIDA_MS), se quita y el formulario entra por partes.
+    setTimeout(() => {
+      an.remove(); el.classList.remove('con-anim'); el.classList.add('entra');
+      panel.inert = false; $('#auth-title', el)?.focus({ preventScroll: true });
+      setTimeout(() => el.classList.remove('entra'), 900);
+    }, ENTRADA_SALIDA_MS);
   };
-  reloj = setTimeout(cierra, ENTRADA_INTRO_MS);
-  an.onclick = cierra;
-  // Cualquier tecla la salta, esté donde esté el foco (la portada intenta ponerlo en el título justo después de abrir).
-  const tecla = e => { if (fin) return; e.stopPropagation(); if (e.key !== 'Tab') e.preventDefault(); el.removeEventListener('keydown', tecla, true); cierra(); };
-  an.onkeydown = tecla;
-  el.addEventListener('keydown', tecla, true);
+  an.addEventListener('animationend', e => { if (e.animationName === 'aa-llena') cierra(); });
+  reloj = setTimeout(cierra, ENTRADA_INTRO_MS + 2000);   // respaldo, por si el navegador no avisa el final
+  el.addEventListener('keydown', tecla, true);   // esté donde esté el foco (la portada intenta ponerlo en el título)
   an.focus({ preventScroll: true });
   return true;
 }
@@ -867,21 +871,12 @@ function authScreen(modo = 'codigo', aviso = '', opts = {}) {
   let el = $('#auth');
   if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
   const volver = typeof pzDesde !== 'undefined' && pzDesde;   // se llegó desde la presentación: se puede volver a ella
-  const pedir = waBoton(WA.prueba(), 'Pedir un código de prueba');
-  const VENTAJAS = ['Lecciones con ejercicios que se juegan', 'Libros digitales con el Preicfes y el Preuniversitario', 'Tutorías con profesores'];
+  const pedirUrl = waLink(Cuenta.ajustes.whatsapp, WA.prueba());
   el.innerHTML = `<section class="auth-in auth-acceso" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     ${volver ? `<button class="auth-cerrar" type="button" data-pz-volver aria-label="Volver a la portada de Zuka">${ICON.x}</button>` : ''}
-    <div class="auth-arte">
-      <img src="brand/libros-estudiantes.webp" alt="" width="1400" height="788" decoding="async">
-      <div class="auth-brand">${zukaWord()}<p class="auth-eslogan">${ENTRADA_LEMA}</p></div>
-      <div class="auth-lema">
-        <p class="auth-lema-t">Tu aliado para <b>entrar</b> a la universidad y <b>terminarla</b></p>
-        <ul class="auth-ventajas">${VENTAJAS.map(v => `<li>${ICON.check}<span>${v}</span></li>`).join('')}</ul>
-      </div>
-    </div>
     <div class="auth-cuerpo">
+      <div class="auth-brand">${zukaWord()}<p class="auth-eslogan">${ENTRADA_LEMA}</p></div>
       <h1 id="auth-title" tabindex="-1">Entra a Zuka</h1>
-      <p class="auth-intro">Usa tu código de acceso o el correo de tu cuenta.</p>
       <form class="acct-form" novalidate>
         <label class="fld auth-quien"><span>Código o correo</span>
           <span class="auth-caja" data-tipo="vacio"><span class="auth-ico" aria-hidden="true">${AUTH_ICO.llave}${AUTH_ICO.sobre}</span>
@@ -898,8 +893,7 @@ function authScreen(modo = 'codigo', aviso = '', opts = {}) {
         <p id="auth-error" class="form-msg${aviso ? ' bad' : ''}" role="alert"${aviso ? '' : ' hidden'}>${esc(aviso)}</p>
         <button class="btn main auth-entrar" type="submit"><i class="auth-giro" aria-hidden="true"></i><span>Entrar</span>${ICON.right}</button>
       </form>
-      <div class="auth-guest"><p><b>¿Aún no tienes código?</b> Te lo entrega tu colegio, o Zuka cuando compras un curso.</p>
-        ${pedir || '<p class="muted">Pídelo por el WhatsApp de Zuka.</p>'}</div>
+      <p class="auth-guest">¿Aún no tienes código? ${pedirUrl ? `<a class="auth-pedir" href="${esc(pedirUrl)}" target="_blank" rel="noopener">Pide uno de prueba</a>` : '<span class="auth-pedir">Pídelo por el WhatsApp de Zuka.</span>'}</p>
     </div>
   </section>`;
   const f = $('form', el), msg = $('.form-msg', el), b = $('button[type=submit]', el), clave = $('.auth-clave', el), quien = f.codigo;
@@ -1074,8 +1068,8 @@ function cuentaInit() {
   Cuenta.sb.auth.onAuthStateChange((ev, session) => setTimeout(() => cuentaSesion(ev, session), 0));
   // Al llegar el WhatsApp por primera vez, la entrada lo muestra (sin borrar lo que ya se estaba escribiendo).
   cuentaTienda().then(() => {
-    const pie = $('#auth .auth-guest'), pedir = waBoton(WA.prueba(), 'Pedir un código de prueba');
-    if (pie && pedir && !$('.wa', pie)) { pie.querySelector('.muted')?.remove(); pie.insertAdjacentHTML('beforeend', pedir); }
+    const sinEnlace = $('#auth .auth-guest span.auth-pedir'), u = waLink(Cuenta.ajustes.whatsapp, WA.prueba());
+    if (sinEnlace && u) sinEnlace.outerHTML = `<a class="auth-pedir" href="${esc(u)}" target="_blank" rel="noopener">Pide uno de prueba</a>`;
   }, () => {});
   Cuenta.sb.from('cursos').select('id,publicado').then(({ data }) => {
     if (!data || !data.length) return;
