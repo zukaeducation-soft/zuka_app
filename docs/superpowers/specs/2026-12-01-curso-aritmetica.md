@@ -44,7 +44,7 @@ datos `zuka-d-algebra` (`DATOS_COMPARTIDOS` en `tools/empaquetar.js`). Las prueb
 
 `supabase/migrations/20261201000001_curso_aritmetica.sql`: fila en `cursos` (publicada como Álgebra), `lecciones`
 al curso nuevo, primer mundo de cada curso abierto en la prueba, `privado.puede` y las instituciones. **Se aplica con
-permiso del usuario** (cambia los permisos en producción).
+permiso del usuario** (cambia los permisos en producción). **Aplicada el 2026-12-01.**
 
 ## Al aplicar la migración
 
