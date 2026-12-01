@@ -1,4 +1,4 @@
-// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): el primero de la ruta, para un
+// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): sigue a «Cuentas desde Cero», para un
 // estudiante de nivel muy bajo. Enteros, fracciones, decimales y porcentaje como factor, orden de operaciones y despeje. Siete juegos
 // de concepto por lección (los cinco primeros quedan en la lección), uno en movimiento y la zona de examen. Números y contextos propios.
 PI_MUNDOS.push((() => {

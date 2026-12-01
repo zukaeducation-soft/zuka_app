@@ -299,10 +299,11 @@
   ], 'Sumar mueve, restar va al revés, multiplicar repite y los signos menos se cuentan.');
 
   xpAmplia('icf-ma-base-1', {
-    conecta: null,
+    conecta: 'icf-ma-cuentas-2',
     desde: [
       ['Desde cero: deber y tener',
         xpMira('dibujo', 'Los números con signo dicen **de qué lado del cero** está algo: tener o deber, arriba o abajo.', { dib: lados, v: { e: 0, x: 0, t: 0, d: 0, c: 0, r: 0 }, alto: 224 }, [
+          ['Ya sumas y restas. ¿Y si hay que quitar más de lo que se tiene?', {}],
           ['El cero es la frontera: ni tienes ni debes.', { e: 1 }],
           ['A la derecha están los positivos: tener 1, 2, 3 o 4 mil pesos.', { x: 4, t: 1 }, '$+4$'],
           ['A la izquierda, los negativos: −3 es deber 3 mil, o estar 3 grados bajo cero.', { x: -3, d: 1 }, '$-3$'],
