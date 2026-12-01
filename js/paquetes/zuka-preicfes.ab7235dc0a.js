@@ -4789,6 +4789,407 @@ LAB.juego('lab-reactivo', {
   XG.renglones('fuerza-cambia', { w: 96, x: 278 });
 })();
 ;
+//#archivo js/games/organelos-escena.js
+// Preicfes · Ciencias · mundo «Dentro de la Célula» (spec 2026-12-01-preicfes-cn-organelos): partes de la célula, respiración
+// celular, fotosíntesis, alimento y enzimas. Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo
+// que armó el estudiante. Va después de conteo-escena.js y proposiciones-escena.js (usa sus armazones).
+//   og-arma-celula     params { tipo: 'animal'|'vegetal', puntos: [parte], metas, fichas, mira, ok }         (XG.rotula)
+//   og-quien-hace      params { et, metas, fichas, mira, ok }                                                 (XG.renglones)
+//   og-convierte       params { piezas: [{ k, et, va, falta, sobra }], bien }              v { [k]: 0|1 }  dentro o fuera
+//   og-caben           params { grande, chico, uno, otro, max }                             v { n }        cuántos caben en fila
+//   og-apaga           params { organos: [k], apaga: k }                                     v { [k]: 0|1 }  cuál se apaga
+//   og-tamanos         (XG.renglones)       og-bacteria  (XG.frases)
+//   og-lanza-tarea     params { tiros: [{ q, r }] }   r: 1 a 4 (PARTES)
+//   og-ecuacion        params { metas: [entra, entra, sale, sale], fichas, ok }   (en cualquier orden dentro de cada lado)
+//   og-camino-o2       params { metas, fichas, mira, ok }                                                     (XG.rotula)
+//   og-reparte-mito    (XG.renglones)
+//   og-corredor        params { tabla: [[actividad, porciones por minuto]], min, total }      v { a }
+//   og-mete            params { g, max }                                                      v { o, c, h }  moléculas
+//   og-respiran        (XG.frases)          og-fermenta (XG.renglones)    og-sube-oxigeno (XG.ascensor)
+//   og-entradas        params { metas: [hoja, hoja, raíz, raíz], fichas, ok }
+//   og-cloroplastos    params { partes: [{ t, x, y, si, no }], falta, ok }                                    (XG.marca)
+//   og-lampara         params { cuentas: [n, n, n] }                                          v { a, b, c }  1 cerca · 3 lejos
+//   og-dia-noche       params { noche }                                                       v { o, c }     0 entra · 1 sale
+//   og-ciclo           params { metas: [baja, baja, sube, sube], fichas, ok }
+//   og-frases-foto     (XG.frases)          og-azucar-destino (XG.renglones)
+//   og-burbujas        params { tiros: [{ q, r, c }] }
+//   og-cadena          params { metas: [3 de almidón, 3 de proteína], fichas, ok }
+//   og-plato           params { comidas: [{ k, et, da: [c, p, g] }], meta: [c, p, g], max }   v { [k] }  porciones
+//   og-digestion       (XG.renglones)
+//   og-encaja          params { enzimas: [nombre], metas: [sustancia], fichas, mira, ok }                     (XG.rotula)
+//   og-temperatura     params { tubos: [{ et, l1, l2, va }] }                                 v { t0, t1, t2 }  0 nada · 1 poco · 2 normal
+//   og-proteinas, og-frases-enzima  (XG.frases)
+//   og-corta           params { tiros: [{ q, n, k }] }   cortes para trozos de k piezas
+(() => {
+  const R = Math.round, n2 = x => Math.round(x * 100) / 100, idx = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f);
+  const el = (x, y, rx, ry, cls) => `<ellipse class="xf ${cls}" cx="${n2(x)}" cy="${n2(y)}" rx="${n2(Math.max(0, rx))}" ry="${n2(Math.max(0, ry))}"/>`;
+  const ruta = (d, cls) => `<path class="${cls}" d="${d}"/>`;
+  const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.mira[i]; };
+  // Organelos dibujados: mitocondria (con su membrana plegada), cloroplasto (con pilas verdes), núcleo y ribosomas.
+  const mito = (K, x, y, s = 1) => el(x, y, 17 * s, 10 * s, 'ff') + K.pl([[x - 11 * s, y], [x - 7 * s, y - 5 * s], [x - 3 * s, y + 5 * s], [x + 1 * s, y - 5 * s], [x + 5 * s, y + 5 * s], [x + 9 * s, y - 2 * s]], 'lf');
+  const cloro = (K, x, y, s = 1) => el(x, y, 16 * s, 10 * s, 'fo') + [-7, 0, 7].map(d => K.l(x + d * s, y - 5 * s, x + d * s, y + 5 * s, 'lo')).join('');
+  const nucleo = (K, x, y, r = 20) => K.c(x, y, r, 'fv') + K.c(x + r * 0.25, y - r * 0.2, r * 0.28, 'fv');
+  const ribos = (K, l) => l.map(([x, y]) => K.c(x, y, 2.4, 'fk')).join('');
+
+  // ============================================================================================ 1 · las partes de la célula
+  // Célula animal o vegetal con una línea desde cada parte hasta su casilla.
+  const PUNTOS = {
+    animal: { membrana: [150, 40], nucleo: [88, 92], mitocondria: [136, 136], citoplasma: [104, 168] },
+    vegetal: { pared: [150, 22], vacuola: [96, 86], cloroplasto: [150, 140], nucleo: [66, 164] },
+  };
+  const celulaFondo = (K, p) => {
+    let h = '';
+    if (p.tipo === 'vegetal') h += K.r(14, 20, 170, 174, 'fn', 20) + ruta('M34 22 H164 Q182 22 182 40 V174 Q182 192 164 192 H34 Q16 192 16 174 V40 Q16 22 34 22 Z', 'xl lg gr') +
+      K.r(26, 32, 146, 150, 'fa', 14) + el(92, 88, 48, 36, 'fc') + cloro(K, 150, 140) + cloro(K, 150, 54) + cloro(K, 44, 130, 0.9) + nucleo(K, 66, 160, 17) + mito(K, 110, 156, 0.8);
+    else h += el(100, 106, 86, 82, 'fa') + `<ellipse class="xl la gr" cx="100" cy="106" rx="86" ry="82"/>` + nucleo(K, 88, 92, 28) + mito(K, 136, 136) + mito(K, 52, 140, 0.9) + ribos(K, [[140, 72], [152, 92], [60, 60], [50, 100], [100, 50]]);
+    return h + p.puntos.map((q, i) => { const [x, y] = PUNTOS[p.tipo][q]; return K.l(x, y, 208, 34 + i * 48, 'lm') + K.c(x, y, 4, 'fk'); }).join('');
+  };
+  XG.rotula('og-arma-celula', {
+    slots: p => p.puntos.map((_, i) => ({ x: 270, y: 34 + i * 48, w: 124, h: 38 })), fichas: p => p.fichas, metas: p => p.metas,
+    texto: p => p.metas.join('; '), alto: () => 204, fondo: celulaFondo, aviso: avisa, bien: p => p.ok,
+  });
+  XG.renglones('og-quien-hace', { w: 112, x: 270 });
+
+  // Arrastrar a la célula animal lo que le falta (o dejarlo fuera).
+  const DENTRO = { pared: [170, 18], vacuola: [128, 80], cloroplasto: [222, 118], flagelo: [292, 86], nucleo2: [200, 50] };
+  const bandeja = i => [34 + i * 66, 196];
+  const pieza = (K, k, on) => {
+    if (!on) return '';
+    if (k === 'pared') return ruta('M86 14 H254 Q272 14 272 32 V148 Q272 166 254 166 H86 Q68 166 68 148 V32 Q68 14 86 14 Z', 'xl lg gr');
+    if (k === 'vacuola') return el(128, 80, 36, 30, 'fc') + `<ellipse class="xl la" cx="128" cy="80" rx="36" ry="30"/>`;
+    if (k === 'cloroplasto') return cloro(K, 222, 118) + cloro(K, 198, 142, 0.9) + cloro(K, 160, 38, 0.9);
+    if (k === 'flagelo') return ruta('M252 90 q10 -18 20 0 t20 0 t20 0 t20 0', 'xl la gr');
+    return nucleo(K, 200, 50, 16);
+  };
+  XG.figura('og-convierte', {
+    ini: p => Object.fromEntries(p.piezas.map(q => [q.k, 0])),
+    manijas: p => p.piezas.map((q, i) => ({ k: q.k, min: 0, max: 1, paso: 1, en: v => (v[q.k] > 0.5 ? DENTRO[q.k] : bandeja(i)), de: (x, y) => (y < 172 ? 1 : 0) })),
+    ok: (v, p) => p.piezas.every(q => R(v[q.k]) === q.va), sol: p => Object.fromEntries(p.piezas.map(q => [q.k, q.va])),
+    texto: p => `Dentro van: ${p.piezas.filter(q => q.va).map(q => q.et).join(', ')}`, alto: () => 248, ms: 1100, pie: 'Arrastra cada pieza dentro del dibujo, o déjala abajo.',
+    dib(v, K, p, f) {
+      let h = el(170, 90, 94, 68, 'fa') + `<ellipse class="xl la gr" cx="170" cy="90" rx="94" ry="68"/>` + nucleo(K, 164, 130, 19) + mito(K, 232, 70, 0.9) + mito(K, 104, 132, 0.8);
+      h += p.piezas.map((q, i) => { const [x, y] = bandeja(i); return pieza(K, q.k, v[q.k] > 0.5) + K.c(x, y, 15, 'fn d') + K.t(x, y + (i % 2 ? 44 : 29), q.et, 's tm'); }).join('');
+      const bien = p.piezas.every(q => R(v[q.k]) === q.va);
+      return h + K.f(2 * f - 1, K.t(34, 94, bien ? '✓ sí' : '✗ no', bien ? 'b to' : 'b tg'));
+    },
+    aviso: (v, p) => { const q = p.piezas.find(q => R(v[q.k]) !== q.va); return q ? (q.va ? q.falta : q.sobra) : p.bien; },
+    bien: (v, p) => p.bien,
+  });
+
+  // Cuántas cosas pequeñas caben en fila a lo ancho de una grande.
+  const razon = p => p.grande / p.chico;
+  XG.figura('og-caben', {
+    ini: () => ({ n: 1 }), manijas: p => [{ k: 'n', min: 1, max: p.max, paso: 1, et: `${p.otro} en fila` }],
+    ok: (v, p) => R(v.n) === razon(p), sol: p => ({ n: razon(p) }), texto: p => `$${p.grande} \\div ${p.chico} = ${razon(p)}$`, alto: () => 236, ms: 1700, pie: 'Mueve cuántos van en fila.',
+    dib(v, K, p, f) {
+      const n = R(v.n), W = 200, x0 = 40, uw = W * p.chico / p.grande;
+      let h = K.r(x0, 28, W, 44, 'fa', 22) + K.t(x0 + W / 2, 18, `${p.uno}: ${p.grande} µm de ancho`, 's ta') + K.l(x0, 80, x0 + W, 80, 'lm') + K.l(x0, 75, x0, 85, 'lm') + K.l(x0 + W, 75, x0 + W, 85, 'lm');
+      if (f <= 0) {
+        h += K.t(170, 110, `${p.otro}: ${p.chico} µm cada una`, 's tg');
+        for (let i = 0; i < n; i++) h += K.r(70 + (i % 8) * 26, 124 + Math.floor(i / 8) * 18, 22, 11, 'fg', 5);
+        return h + K.t(170, 170, `${n} en la mano`, 's tm');
+      }
+      const ver = Math.ceil(n * Math.min(1, f * 1.1));
+      for (let i = 0; i < Math.min(ver, n); i++) h += K.r(x0 + i * uw + 0.6, 42, Math.max(2, uw - 1.2), 16, i < razon(p) ? 'fg' : 'ff', 5);
+      return h + K.f(2 * f - 1, K.t(170, 130, `${n} × ${p.chico} = ${n * p.chico} µm`, n === razon(p) ? 'b to' : 'b tg'));
+    },
+    aviso: (v, p) => (v.n > razon(p) ? `${v.n} en fila miden ${v.n * p.chico} µm: se salen de los ${p.grande} µm.` : `${v.n} en fila miden ${v.n * p.chico} µm: todavía sobra espacio.`),
+    bien: (v, p) => `Caben ${razon(p)}: ${razon(p)} × ${p.chico} = ${p.grande} µm.`,
+  });
+
+  // Apagar un organelo: solo uno explica lo que dejó de ocurrir.
+  const ORG = {
+    cloroplasto: { n: 'cloroplastos', sin: 'Sin cloroplastos', hace: 'hacer azúcar con la luz', pos: [92, 46] },
+    mitocondria: { n: 'mitocondrias', sin: 'Sin mitocondrias', hace: 'sacar casi toda la energía útil', pos: [246, 46] },
+    ribosoma: { n: 'ribosomas', sin: 'Sin ribosomas', hace: 'fabricar proteínas', pos: [246, 94] },
+    vacuola: { n: 'vacuola', sin: 'Sin vacuola', hace: 'guardar agua y sostener firme', pos: [92, 94] },
+  };
+  const organo = (K, k, [x, y], on) => {
+    if (!on) return el(x, y, 20, 13, 'fn d') + K.l(x - 7, y - 6, x + 7, y + 6, 'lm') + K.l(x - 7, y + 6, x + 7, y - 6, 'lm');
+    if (k === 'cloroplasto') return cloro(K, x, y, 1.2);
+    if (k === 'mitocondria') return mito(K, x, y, 1.2);
+    if (k === 'ribosoma') return ribos(K, [[x - 14, y - 4], [x - 5, y + 6], [x + 4, y - 6], [x + 13, y + 3], [x - 2, y - 1]]);
+    return el(x, y, 24, 17, 'fc') + `<ellipse class="xl la" cx="${x}" cy="${y}" rx="24" ry="17"/>`;
+  };
+  const apagados = (v, p) => p.organos.filter(k => R(v[k]) === 0);
+  XG.figura('og-apaga', {
+    ini: p => Object.fromEntries(p.organos.map(k => [k, 1])),
+    manijas: p => p.organos.map(k => ({ k, min: 0, max: 1, paso: 1, et: `${ORG[k].n}: ¿funciona? sí o no`, rot: v => (v[k] > 0.5 ? 'sí' : 'no') })),
+    ok: (v, p) => apagados(v, p).join() === p.apaga, sol: p => Object.fromEntries(p.organos.map(k => [k, k === p.apaga ? 0 : 1])),
+    texto: p => `Se apagan los de «${ORG[p.apaga].n}»`, alto: p => 152 + p.organos.length * 44, ms: 1300, pie: 'Apaga la parte que explica el daño.',
+    dib(v, K, p, f) {
+      let h = ruta('M30 24 H310 Q326 24 326 40 V112 Q326 128 310 128 H30 Q14 128 14 112 V40 Q14 24 30 24 Z', 'xl lg gr') + nucleo(K, 170, 76, 24) + K.t(170, 16, 'célula de una hoja', 's tm');
+      h += p.organos.map(k => { const [x, y] = ORG[k].pos; return organo(K, k, [x, y], v[k] > 0.5) + K.t(x < 170 ? x - 20 : x + 20, y + 26, ORG[k].n, 's'); }).join('');
+      const l = apagados(v, p), bien = l.join() === p.apaga;
+      return h + K.f(2 * f - 1, K.t(170, 142, l.length === 1 ? `se detiene: ${ORG[l[0]].hace}` : l.length ? 'se detienen varias tareas' : 'todo sigue igual', bien ? 's to' : 's tg'));
+    },
+    aviso: (v, p) => {
+      const l = apagados(v, p);
+      if (!l.length) return 'Así todo sigue funcionando: apaga una parte.';
+      if (l.length > 1) return 'Apaga una sola parte: las demás tareas tienen que seguir.';
+      return `Al apagar «${ORG[l[0]].n}» se detiene ${ORG[l[0]].hace}, y eso no es lo que pasó.`;
+    },
+    bien: (v, p) => `${ORG[p.apaga].sin}, se detiene esto: ${ORG[p.apaga].hace}.`,
+  });
+  XG.renglones('og-tamanos', { w: 140, x: 256 });
+  XG.frases('og-bacteria');
+
+  // En movimiento: la señal vuela hasta la parte que hace la tarea.
+  const PARTES = ['membrana', 'núcleo', 'mitocondria', 'ribosoma', 'pared'];
+  const HACE = ['la membrana controla qué entra y sale', 'el núcleo guarda el ADN', 'la mitocondria saca energía útil', 'el ribosoma fabrica proteínas', 'la pared da forma y sostén'];
+  const PX = i => 44 + i * 63;
+  XG.tiros('og-lanza-tarea', {
+    perilla: () => ({ et: 'hacia cuál', min: 0, max: PARTES.length, cara: v => v, lee: v => (v ? PARTES[v - 1] : 'estira y suelta') }), meta: t => t.r, alto: 168, ms: 1300,
+    dib(t, v, K, p, f) {
+      let h = PARTES.map((n, i) => {
+        const x = PX(i), llega = v != null && f >= 1 && v === i + 1;
+        return K.c(x, 56, 26, llega ? (v === t.r ? 'fo' : 'ff') : 'fc') + K.t(x, 62, i + 1, 'b') + K.t(x, i % 2 ? 114 : 98, n, 's');
+      }).join('');
+      if (v == null) return h + K.c(20, 150, 9, 'fA') + K.t(36, 155, 'la señal sale de aquí', 's tm', 'start');
+      const x = 20 + (PX(v - 1) - 20) * f, y = 150 + (56 - 150) * f - 30 * Math.sin(Math.PI * f);
+      return h + (f < 1 ? K.c(x, y, 9, 'fA') : '');
+    },
+    falla: (t, v) => `Ahí no: ${HACE[v - 1]}.`,
+    cuenta: t => `${PARTES[t.r - 1]}`, pie: 'Estira hasta el número de la parte y suelta.',
+  });
+
+  // ================================================================================================== 2 · respiración celular
+  // Dos lados que aceptan sus fichas en cualquier orden.
+  const lados = (q, p) => { const v = q.map(l => l[0]); return [0, 2].flatMap(a => { const queda = p.metas.slice(a, a + 2); return [a, a + 1].map(i => { const j = queda.indexOf(v[i]); if (j < 0) return false; queda.splice(j, 1); return true; }); }); };
+  XG.rotula('og-ecuacion', {
+    slots: () => [{ x: 90, y: 44, w: 112, h: 38 }, { x: 250, y: 44, w: 112, h: 38 }, { x: 90, y: 134, w: 112, h: 38 }, { x: 250, y: 134, w: 112, h: 38 }],
+    fichas: p => p.fichas, metas: p => p.metas, texto: p => `${p.metas[0]} + ${p.metas[1]} → ${p.metas[2]} + ${p.metas[3]} + energía`, alto: () => 182, juzga: lados,
+    fondo: K => K.t(170, 14, 'lo que la célula gasta', 's tm') + K.t(170, 50, '+', 'B') + K.ar(110, 70, 110, 108, 'la gr') + K.t(124, 94, 'respiración', 's ta', 'start') + K.t(170, 140, '+', 'B') + K.t(170, 174, 'lo que sale, además de energía', 's tm'),
+    aviso: (q, p) => (q.some(l => !p.metas.includes(l[0])) ? 'Hay una ficha que no es de la respiración: ¿qué gasta la célula y qué le queda?' : 'Arriba va lo que la célula gasta (el alimento y el gas que lo acompaña) y abajo lo que resulta.'),
+    bien: p => p.ok,
+  });
+  XG.rotula('og-camino-o2', {
+    slots: () => [{ x: 80, y: 46, w: 124, h: 40 }, { x: 262, y: 46, w: 124, h: 40 }, { x: 262, y: 134, w: 124, h: 40 }, { x: 80, y: 134, w: 124, h: 40 }],
+    fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(' → '), alto: () => 184, aviso: avisa, bien: p => p.ok,
+    fondo: K => K.t(80, 16, '1 · empieza aquí', 's ta') + K.t(262, 16, '2', 's tm') + K.t(262, 176, '3', 's tm') + K.t(80, 176, '4 · se usa aquí', 's ta') +
+      K.ar(146, 46, 196, 46, 'la gr') + K.ar(262, 70, 262, 110, 'la gr') + K.ar(196, 134, 146, 134, 'la gr') + K.t(171, 94, 'O₂', 'b tg'),
+  });
+  XG.renglones('og-reparte-mito', { w: 112, x: 270 });
+
+  // El esfuerzo de quien corre: cuál actividad gasta lo que se midió.
+  const meta = p => p.tabla.findIndex(([, r]) => r * p.min === p.total);
+  XG.figura('og-corredor', {
+    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.tabla.length - 1, paso: 1, et: 'actividad (número de la tabla)', rot: v => String(R(v.a) + 1) }],
+    ok: (v, p) => R(v.a) === meta(p), sol: p => ({ a: meta(p) }), texto: p => `$${p.total} \\div ${p.min} = ${p.total / p.min}$: ${p.tabla[meta(p)][0]}`, alto: () => 250, ms: 1500, pie: 'Mueve la actividad que hacía.',
+    dib(v, K, p, f) {
+      const a = R(v.a);
+      let h = K.t(170, 14, 'oxígeno que gasta el músculo cada minuto', 's tm');
+      p.tabla.forEach(([n, r], i) => {
+        const x = 36 + i * 67;
+        h += K.r(x - 31, 24, 62, 62, i === a ? 'fa' : 'fc', 10) + K.t(x, 40, i + 1, 's tm') + K.t(x, 57, r, 'b') + K.t(x, 76, n, 's');
+      });
+      // La persona que corre: se mueve más cuanto más intensa es la actividad elegida.
+      const x = 60 + f * a * 55, y = 142;
+      h += K.l(20, 164, 320, 164, 'lm') + K.c(x, y - 26, 7, 'fA') + K.l(x, y - 18, x - a * 2, y + 2, 'la gr') + K.l(x - a * 2, y + 2, x - 12 - a * 2, y + 20, 'la gr') + K.l(x - a * 2, y + 2, x + 10, y + 20, 'la gr') + K.l(x - a, y - 10, x + 13, y - 2 - a * 2, 'la gr') + K.l(x - a, y - 10, x - 14, y - 4, 'la gr');
+      return h + (f < 1 ? K.t(170, 188, `midieron ${p.total} porciones en ${p.min} minutos`, 's tg') : K.t(170, 188, `${p.min} × ${p.tabla[a][1]} = ${p.min * p.tabla[a][1]} porciones`, a === meta(p) ? 'to' : 'tg'));
+    },
+    aviso: (v, p) => (p.tabla[R(v.a)][1] * p.min > p.total ? `En ${p.min} minutos, esa actividad gastaría más de ${p.total}. Reparte lo medido entre los minutos.` : `En ${p.min} minutos, esa actividad gastaría menos de ${p.total}. Reparte lo medido entre los minutos.`),
+    bien: (v, p) => `Cada minuto gastó ${p.total / p.min} porciones: estaba en «${p.tabla[meta(p)][0]}».`,
+  });
+
+  // La mitocondria: para g glucosas, cuántas moléculas entran y salen.
+  const glu = (K, x, y, r = 10) => K.p(idx(6, () => true).map(i => [x + r * Math.cos(i * Math.PI / 3), y + r * Math.sin(i * Math.PI / 3)]), 'fg');
+  const monton = (K, x, y, n, cls) => idx(n, () => true).map(i => K.c(x + (i % 6) * 12.5, y + Math.floor(i / 6) * 12.5, 5, cls)).join('');
+  const MOL = ['o', 'c', 'h'];
+  XG.figura('og-mete', {
+    ini: () => ({ o: 0, c: 0, h: 0 }),
+    manijas: p => [{ k: 'o', et: 'oxígeno que entra' }, { k: 'c', et: 'CO₂ que sale' }, { k: 'h', et: 'agua que sale' }].map(m => ({ ...m, min: 0, max: p.max, paso: 1 })),
+    ok: (v, p) => MOL.every(k => R(v[k]) === 6 * p.g), sol: p => ({ o: 6 * p.g, c: 6 * p.g, h: 6 * p.g }), texto: p => `Por cada glucosa son 6: $${p.g} \\cdot 6 = ${6 * p.g}$ de cada una`, alto: () => 284, ms: 1400, pie: 'Cuenta las moléculas para todas las glucosas.',
+    dib(v, K, p, f) {
+      let h = el(168, 72, 54, 36, 'ff') + K.pl([[128, 72], [142, 54], [156, 90], [170, 54], [184, 90], [198, 54], [208, 72]], 'lf') + K.t(168, 124, 'mitocondria', 's tf');
+      h += K.t(48, 14, `glucosa: ${p.g}`, 's tg') + idx(p.g, () => true).map(i => glu(K, 24 + i * 24, 34)).join('') + K.t(48, 66, `oxígeno: ${R(v.o)}`, 's ta') + monton(K, 16, 80, R(v.o), 'fa');
+      h += K.t(290, 14, `CO₂: ${R(v.c)}`, 's') + monton(K, 259, 28, R(v.c), 'fc') + K.t(290, 76, `agua: ${R(v.h)}`, 's ta') + monton(K, 259, 90, R(v.h), 'fv');
+      h += K.ar(92, 72, 110, 72, 'la') + K.ar(226, 72, 246, 72, 'la');
+      return h + K.f(2 * f - 1, K.t(168, 24, MOL.every(k => R(v[k]) === 6 * p.g) ? 'completo' : 'no cuadra', MOL.every(k => R(v[k]) === 6 * p.g) ? 'to' : 'tg'));
+    },
+    aviso: (v, p) => { if (p.g > 1 && MOL.every(k => R(v[k]) === 6)) return 'Eso es lo de una sola glucosa: mira cuántas llegaron.'; const k = MOL.find(k => R(v[k]) !== 6 * p.g); return `Revisa ${k === 'o' ? 'el oxígeno' : k === 'c' ? 'el CO₂' : 'el agua'}: piensa cuántas van por cada glucosa y cuántas glucosas hay.`; },
+    bien: (v, p) => `Con ${p.g} glucosas son ${6 * p.g} de oxígeno, ${6 * p.g} de CO₂ y ${6 * p.g} de agua.`,
+  });
+  XG.frases('og-respiran');
+  XG.renglones('og-fermenta', { w: 124, x: 266 });
+  XG.ascensor('og-sube-oxigeno', 40, 1, ['Subió de más: revisa cuántas van por cada glucosa.', 'Se quedó corto: revisa cuántas van por cada glucosa.']);
+
+  // ===================================================================================================== 3 · fotosíntesis
+  const hoja = (K, x, y, w, ang = 0, cls = 'fo') => `<g transform="rotate(${ang} ${x} ${y})">${ruta(`M${x} ${y} C${x + w * 0.25} ${y - w * 0.34} ${x + w * 0.75} ${y - w * 0.34} ${x + w} ${y} C${x + w * 0.75} ${y + w * 0.34} ${x + w * 0.25} ${y + w * 0.34} ${x} ${y} Z`, `xf ${cls}`)}${K.l(x + 4, y, x + w - 6, y, 'lo')}</g>`;
+  const planta = K => K.l(90, 150, 90, 38, 'lo gr') + hoja(K, 90, 62, 74, -14) + hoja(K, 90, 94, 62, 196) + hoja(K, 90, 44, 46, 218) +
+    K.l(14, 150, 176, 150, 'lg gr') + [[-34, 44], [-14, 54], [4, 58], [22, 50], [40, 38]].map(([dx, dy]) => ruta(`M90 150 q${dx * 0.4} ${dy * 0.5} ${dx} ${dy}`, 'xl lg')).join('');
+  XG.rotula('og-entradas', {
+    slots: () => [{ x: 272, y: 46, w: 108, h: 36 }, { x: 272, y: 88, w: 108, h: 36 }, { x: 272, y: 160, w: 108, h: 36 }, { x: 272, y: 202, w: 108, h: 36 }],
+    fichas: p => p.fichas, metas: p => p.metas, texto: p => `Por la hoja: ${p.metas.slice(0, 2).join(' y ')}. Por la raíz: ${p.metas.slice(2).join(' y ')}.`, alto: () => 226, juzga: lados,
+    fondo: K => planta(K) + K.t(272, 18, 'por la hoja', 's to') + K.t(272, 132, 'por la raíz', 's tg') + K.l(168, 48, 214, 58, 'lm') + K.l(114, 188, 214, 180, 'lm'),
+    aviso: (q, p) => (q.some(l => !p.metas.includes(l[0])) ? 'Una ficha no entra: la planta la fabrica o la suelta.' : 'Piensa qué está en el aire y arriba, y qué está en el suelo.'),
+    bien: p => p.ok,
+  });
+  XG.marca('og-cloroplastos', {
+    sitios: p => p.partes.map(q => ({ x: q.x, y: q.y, w: 104, h: 40 })), cara: (K, p, i) => K.t(p.partes[i].x, p.partes[i].y + 5, p.partes[i].t, 's'), alto: () => 236,
+    fondo: (K, p) => p.partes.map(q => K.l(q.x, q.y, q.a[0], q.a[1], 'lm d')).join('') + K.l(14, 150, 326, 150, 'lg gr') + K.t(318, 144, 'suelo', 's tg', 'end') + K.l(170, 150, 170, 30, 'lo gr') + hoja(K, 170, 58, 56, -20) + hoja(K, 170, 82, 56, 200) +
+      [[-40, 40], [0, 66], [40, 44]].map(([dx, dy]) => ruta(`M170 150 q${dx * 0.4} ${dy * 0.5} ${dx} ${dy}`, 'xl lg')).join('') + el(212, 196, 18, 12, 'fg'),
+    sol: p => idx(p.partes.length, i => p.partes[i].si), nombre: (p, i) => p.partes[i].t,
+    aviso(on, p) { const i = on.findIndex((x, k) => x && !p.partes[k].si); return i >= 0 ? p.partes[i].no : p.falta; },
+    bien: p => p.ok, texto: p => p.partes.filter(q => q.si).map(q => q.t).join('; '), pie: 'Toca todas las partes que cumplen.',
+  });
+
+  // Tres montajes iguales con distinta cantidad de burbujas: ¿a qué distancia estaba cada lámpara?
+  const LAMP = ['a', 'b', 'c'];
+  const lejos = p => p.cuentas.map(n => 1 + p.cuentas.filter(m => m > n).length);
+  XG.figura('og-lampara', {
+    ini: () => ({ a: 2, b: 2, c: 2 }),
+    manijas: () => LAMP.map(k => ({ k, min: 1, max: 3, paso: 1, et: `vaso ${k.toUpperCase()}: 1 cerca · 3 lejos` })),
+    ok: (v, p) => LAMP.every((k, i) => R(v[k]) === lejos(p)[i]), sol: p => Object.fromEntries(LAMP.map((k, i) => [k, lejos(p)[i]])),
+    texto: p => LAMP.map((k, i) => `${k.toUpperCase()}: distancia ${lejos(p)[i]}`).join('; '), alto: () => 304, ms: 1600, pie: 'Pon la lámpara de cada vaso a su distancia.',
+    dib(v, K, p, f) {
+      return LAMP.map((k, i) => {
+        const x = 60 + i * 110, y = 14 + (v[k] - 1) * 18;
+        let h = K.c(x, y + 8, 9, 'fG') + K.p([[x - 14, y], [x + 14, y], [x + 7, y - 9], [x - 7, y - 9]], 'fc') + K.l(x, y + 20, x, y + 27, 'lg') + K.l(x - 13, y + 18, x - 17, y + 24, 'lg') + K.l(x + 13, y + 18, x + 17, y + 24, 'lg');
+        h += K.r(x - 34, 80, 68, 62, 'fa', 8) + hoja(K, x - 18, 128, 36, -30);
+        for (let j = 0; j < Math.round(p.cuentas[i] / 3); j++) h += K.c(x - 24 + (j * 17) % 50, 90 + (j * 11) % 34 - (f * 6) % 5, 2.6, 'fc');
+        return h + K.t(x, 160, `${p.cuentas[i]} por minuto`, 's') + K.t(x - 44, 116, k.toUpperCase(), 'ta') + K.f(2 * f - 1, K.t(x + 44, 116, R(v[k]) === lejos(p)[i] ? '✓' : '✗', R(v[k]) === lejos(p)[i] ? 'to' : 'tg'));
+      }).join('');
+    },
+    aviso: (v, p) => { const i = LAMP.findIndex((k, i) => R(v[k]) !== lejos(p)[i]); return `Revisa el vaso ${LAMP[i].toUpperCase()}: compara sus burbujas con las de los otros dos. ¿Más luz da más o menos burbujas?`; },
+    bien: () => 'Cuanto más cerca la lámpara, más luz llega y más burbujas de oxígeno salen.',
+  });
+
+  // De día con buena luz o de noche: hacia dónde van los dos gases en la hoja.
+  const solGas = p => (p.noche ? { o: 0, c: 1 } : { o: 1, c: 0 });
+  // lado: −1 a la izquierda de la hoja, 1 a la derecha. La flecha entra a la hoja o sale de ella.
+  const flechaGas = (K, lado, v, nombre) => {
+    const lejos = 170 + lado * 132, cerca = 170 + lado * 62;
+    return K.t(170 + lado * 108, 152, nombre, 's ta') + (v === 0 ? K.ar(lejos, 46, cerca, 94, 'la gr') + K.t(lejos, 34, 'entra', 's')
+      : v === 1 ? K.ar(cerca, 94, lejos, 46, 'lg gr') + K.t(lejos, 34, 'sale', 's') : K.t(lejos, 66, '?', 'B tm'));
+  };
+  XG.figura('og-dia-noche', {
+    ini: () => ({ o: 2, c: 2 }),
+    manijas: () => [{ k: 'o', et: 'oxígeno: ↓ entra · ↑ sale', min: 0, max: 2, paso: 1, rot: v => ['↓', '↑', '?'][R(v.o)] }, { k: 'c', et: 'CO₂: ↓ entra · ↑ sale', min: 0, max: 2, paso: 1, rot: v => ['↓', '↑', '?'][R(v.c)] }],
+    ok: (v, p) => R(v.o) === solGas(p).o && R(v.c) === solGas(p).c, sol: p => solGas(p),
+    texto: p => (p.noche ? 'De noche: entra oxígeno y sale CO₂' : 'Con buena luz: sale oxígeno y entra CO₂'), alto: () => 264, ms: 1300, pie: 'Apunta cada gas.',
+    dib(v, K, p, f) {
+      let h = p.noche ? K.c(170, 24, 15, 'fc') + K.c(178, 18, 12, 'fop') : K.c(170, 24, 13, 'fG') + idx(8, () => true).map(i => { const [x, y] = K.at(170, 24, 20, i * 45), [a, b] = K.at(170, 24, 26, i * 45); return K.l(x, y, a, b, 'lg'); }).join('');
+      h += hoja(K, 102, 106, 136, 0) + K.t(170, 60, p.noche ? 'noche' : 'mucha luz', 's tm');
+      h += flechaGas(K, -1, R(v.o), 'oxígeno') + flechaGas(K, 1, R(v.c), 'CO₂');
+      const bien = R(v.o) === solGas(p).o && R(v.c) === solGas(p).c;
+      return h + K.f(2 * f - 1, K.t(170, 160, bien ? 'así respira la hoja' : 'así no es', bien ? 'to' : 'tg'));
+    },
+    aviso: (v, p) => (v.o === 2 || v.c === 2 ? 'Falta apuntar un gas: muévelo.' : p.noche ? 'Sin luz no hay fotosíntesis, pero la respiración sigue. ¿Qué gasta y qué suelta al respirar?' : 'Con buena luz la fotosíntesis le gana a la respiración. ¿Qué gasta la fotosíntesis y qué suelta?'),
+    bien: (v, p) => (p.noche ? 'De noche solo respira: toma oxígeno y suelta CO₂.' : 'Con buena luz toma CO₂ y suelta oxígeno.'),
+  });
+  XG.rotula('og-ciclo', {
+    slots: () => [{ x: 64, y: 82, w: 106, h: 36 }, { x: 64, y: 126, w: 106, h: 36 }, { x: 276, y: 82, w: 106, h: 36 }, { x: 276, y: 126, w: 106, h: 36 }],
+    fichas: p => p.fichas, metas: p => p.metas, texto: p => `Bajan ${p.metas[0]} y ${p.metas[1]}; suben ${p.metas[2]} y ${p.metas[3]}.`, alto: () => 208, juzga: lados,
+    fondo: K => K.r(80, 6, 180, 34, 'fo', 12) + K.t(170, 28, 'cloroplasto', '') + K.r(80, 168, 180, 34, 'ff', 12) + K.t(170, 190, 'mitocondria', '') +
+      K.ar(138, 46, 138, 162, 'la gr') + K.ar(202, 162, 202, 46, 'lg gr') + K.t(64, 56, 'bajan', 's ta') + K.t(276, 56, 'suben', 's tg'),
+    aviso: (q, p) => (q.some(l => !p.metas.includes(l[0])) ? 'Una ficha no viaja entre los dos: busca lo que uno fabrica y el otro gasta.' : 'Lo que baja sale de la fotosíntesis; lo que sube sale de la respiración.'),
+    bien: p => p.ok,
+  });
+  XG.frases('og-frases-foto');
+  XG.renglones('og-azucar-destino', { w: 112, x: 270 });
+  // En movimiento: las burbujas suben desde la planta de agua.
+  XG.tiros('og-burbujas', {
+    perilla: () => ({ et: 'burbujas', min: 0, max: 45, cara: v => v, lee: v => `${v} burbujas` }), meta: t => t.r, alto: 176, ms: 1500,
+    dib(t, v, K, p, f) {
+      let h = K.r(70, 14, 200, 152, 'fa', 14) + hoja(K, 118, 146, 62, -38) + hoja(K, 152, 148, 62, -90) + hoja(K, 178, 146, 54, -140) + K.l(78, 30, 262, 30, 'la d');
+      if (v != null) for (let i = 0; i < v; i++) {
+        const x = 90 + (i % 9) * 20, destino = 44 + Math.floor(i / 9) * 17, y = 132 + (destino - 132) * Math.min(1, f * 1.5 - i / v * 0.5);
+        if (f > i / v * 0.33) h += K.c(x, Math.min(132, y), 6, f >= 1 ? (v === t.r ? 'fo' : 'ff') : 'fc');
+      }
+      return h + (v != null && f >= 1 ? K.t(306, 92, v, v === t.r ? 'b to' : 'b tg') : '');
+    },
+    falla: (t, v) => (v > t.r ? 'Son demasiadas: calcula cuántos tramos de tiempo iguales hay.' : 'Faltan burbujas: calcula cuántos tramos de tiempo iguales hay.'),
+    cuenta: t => `$${t.c} = ${t.r}$`, pie: 'Estira hasta tu cuenta y suelta: suben las burbujas.',
+  });
+
+  // ================================================================================================= 4 · alimento y enzimas
+  XG.rotula('og-cadena', {
+    slots: () => [0, 1].flatMap(f => [0, 1, 2].map(i => ({ x: 60 + i * 110, y: 48 + f * 80, w: 100, h: 38 }))),
+    fichas: p => p.fichas, metas: p => p.metas, texto: p => `Almidón: ${p.metas[0]}, ${p.metas[1]}, ${p.metas[2]}. Proteína: ${p.metas[3]}, ${p.metas[4]}, ${p.metas[5]}.`, alto: () => 156,
+    fondo: K => [0, 1].map(f => K.t(170, 18 + f * 80, f ? 'un trozo de proteína' : 'un trozo de almidón', f ? 's tf' : 's tg') + K.l(110, 48 + f * 80, 120, 48 + f * 80, 'gr') + K.l(220, 48 + f * 80, 230, 48 + f * 80, 'gr')).join(''),
+    aviso: q => (q.slice(0, 3).some(l => l[0] !== 'glucosa') ? 'Revisa el almidón: es una cadena hecha de un solo tipo de azúcar.' : 'Revisa la proteína: sus piezas son las que llevan «amino» en el nombre.'),
+    bien: p => p.ok,
+  });
+  // Servir el plato: las porciones deben llenar justo las tres barras.
+  const NUT = [['C', 'fg', 'carbohidratos'], ['P', 'ff', 'proteínas'], ['G', 'fa', 'grasas']];
+  const suma = (v, p) => [0, 1, 2].map(j => p.comidas.reduce((s, c) => s + R(v[c.k]) * c.da[j], 0));
+  const solPlato = p => {
+    const m = p.max + 1;
+    for (let a = 0; a < m; a++) for (let b = 0; b < m; b++) for (let c = 0; c < m; c++) {
+      const v = { [p.comidas[0].k]: a, [p.comidas[1].k]: b, [p.comidas[2].k]: c };
+      if (suma(v, p).join() === p.meta.join()) return v;
+    }
+    return null;
+  };
+  XG.figura('og-plato', {
+    ini: p => Object.fromEntries(p.comidas.map(c => [c.k, 0])),
+    manijas: p => p.comidas.map(c => ({ k: c.k, min: 0, max: p.max, paso: 1, et: `porciones de ${c.et}` })),
+    ok: (v, p) => suma(v, p).join() === p.meta.join(), sol: p => solPlato(p),
+    texto: p => p.comidas.map(c => `${solPlato(p)[c.k]} de ${c.et}`).join('; '), alto: () => 268, ms: 1500, pie: 'Sirve las porciones; las barras se llenan al comprobar.',
+    dib(v, K, p, f) {
+      let h = K.t(10, 14, 'una porción da', 's tm', 'start') + NUT.map(([n], j) => K.t(106 + j * 26, 14, n, 's')).join('');
+      p.comidas.forEach((c, i) => { h += K.t(10, 36 + i * 20, c.et, 's', 'start') + c.da.map((q, j) => K.t(106 + j * 26, 36 + i * 20, q, 's')).join(''); });
+      const tot = suma(v, p);
+      NUT.forEach(([n, cls, nom], j) => {
+        const y = 22 + j * 32, u = 9;
+        h += K.t(192, y + 4, nom, 's tm', 'start') + K.r(192, y + 9, 12 * u, 11, 'fc', 5) + K.l(192 + p.meta[j] * u, y + 5, 192 + p.meta[j] * u, y + 24, 'lo gr') + K.t(318, y + 18, p.meta[j], 's to', 'start');
+        if (f > 0) h += K.r(192, y + 9, Math.min(12.6, tot[j] * f) * u, 11, cls, 5);
+      });
+      return h + K.f(2 * f - 1, K.t(90, 102, `C ${tot[0]} · P ${tot[1]} · G ${tot[2]}`, tot.join() === p.meta.join() ? 's to' : 's tg'));
+    },
+    aviso: (v, p) => { const t = suma(v, p), j = [0, 1, 2].find(j => t[j] !== p.meta[j]); return `En ${NUT[j][2]} llevas ${t[j]} y la raya pide ${p.meta[j]}. Cambia las porciones que dan ${NUT[j][0]}.`; },
+    bien: () => 'Las tres barras quedaron justo en su raya.',
+  });
+  XG.renglones('og-digestion', { w: 176, x: 224 });
+  // Cada enzima tiene un hueco con su forma.
+  const HUECO = [x => `L${x} -14 L${x - 16} 0 L${x} 14`, x => `L${x} -12 L${x - 18} -12 L${x - 18} 12 L${x} 12`, x => `L${x} -13 C${x - 24} -13 ${x - 24} 13 ${x} 13`];
+  const enzima = (K, y, k, nombre) => `<g transform="translate(0 ${y})">${ruta(`M26 -22 H104 ${HUECO[k % 3](104)} L104 22 H26 Q12 22 12 8 V-8 Q12 -22 26 -22 Z`, 'xf fv')}</g>` + K.t(50, y + 5, nombre, 's');
+  XG.rotula('og-encaja', {
+    slots: p => p.enzimas.map((_, i) => ({ x: 256, y: 34 + i * 58, w: 116, h: 38 })), fichas: p => p.fichas, metas: p => p.metas,
+    texto: p => p.enzimas.map((e, i) => `${e}: ${p.metas[i]}`).join('; '), alto: p => p.enzimas.length * 58 + 8, aviso: avisa, bien: p => p.ok,
+    fondo: (K, p) => p.enzimas.map((e, i) => enzima(K, 34 + i * 58, i, e) + K.l(112, 34 + i * 58, 192, 34 + i * 58, 'lm d')).join(''),
+  });
+  // Tres tubos con historias distintas: cuánto trabaja la enzima ahora.
+  const TUBOS = ['t0', 't1', 't2'], NIVEL = ['nada', 'poco', 'normal'];
+  XG.figura('og-temperatura', {
+    ini: () => ({ t0: 1, t1: 1, t2: 1 }),
+    manijas: p => p.tubos.map((t, i) => ({ k: TUBOS[i], min: 0, max: 2, paso: 1, et: `tubo ${t.et}: 0 nada · 1 poco · 2 normal` })),
+    ok: (v, p) => p.tubos.every((t, i) => R(v[TUBOS[i]]) === t.va), sol: p => Object.fromEntries(p.tubos.map((t, i) => [TUBOS[i], t.va])),
+    texto: p => p.tubos.map(t => `${t.et}: ${NIVEL[t.va]}`).join('; '), alto: () => 320, ms: 1600, pie: 'Marca cuánto trabaja ahora la enzima de cada tubo.',
+    dib(v, K, p, f) {
+      return p.tubos.map((t, i) => {
+        const x = 60 + i * 110, q = R(v[TUBOS[i]]), bien = q === t.va;
+        let h = K.t(x, 14, `tubo ${t.et}`, 'ta') + ruta(`M${x - 17} 24 V96 Q${x - 17} 112 ${x} 112 Q${x + 17} 112 ${x + 17} 96 V24`, 'xl') + ruta(`M${x - 15} 52 V96 Q${x - 15} 110 ${x} 110 Q${x + 15} 110 ${x + 15} 96 V52 Z`, 'xf fa');
+        for (let j = 0; f > 0 && j < t.va * 4; j++) h += K.f(2 * f - 1, K.c(x - 8 + (j * 9) % 18, 100 - j * 6, 2.8, 'fc'));
+        return h + K.t(x, 130, t.l1, 's') + K.t(x, 147, t.l2, 's') + K.t(x, 168, NIVEL[q], f >= 1 ? (bien ? 'to' : 'tg') : 'tm');
+      }).join('');
+    },
+    aviso: (v, p) => { const i = p.tubos.findIndex((t, i) => R(v[TUBOS[i]]) !== t.va); return `Tubo ${p.tubos[i].et}: ¿su enzima solo pasó o está en frío, o llegó a hervir y perdió la forma?`; },
+    bien: () => 'El frío solo frena; hervir daña la forma, y esa enzima ya no trabaja.',
+  });
+  XG.frases('og-proteinas');
+  XG.frases('og-frases-enzima');
+  // En movimiento: las tijeras cortan la cadena tantas veces como diga la perilla.
+  const cortes = t => t.n / t.k - 1;
+  XG.tiros('og-corta', {
+    perilla: () => ({ et: 'cortes', min: 0, max: 14, cara: v => v, lee: v => `${v} cortes` }), meta: t => cortes(t), alto: 150, ms: 1600,
+    dib(t, v, K, p, f) {
+      const paso = 300 / t.n, X = i => 20 + paso * (i + 0.5), r = Math.min(10, paso * 0.34), hechos = v == null ? 0 : Math.min(t.n - 1, Math.ceil(v * f));
+      // Los cortes caen entre trozos de k piezas; los que sobran parten un trozo.
+      const buenos = idx(t.n - 1, i => (i + 1) % t.k === 0), otros = idx(t.n - 1, i => (i + 1) % t.k !== 0);
+      const donde = new Set([...buenos, ...otros].slice(0, hechos));
+      let h = K.t(170, 20, `cadena de ${t.n} piezas`, 's tm');
+      for (let i = 0; i < t.n - 1; i++) if (!donde.has(i)) h += K.l(X(i) + r, 70, X(i + 1) - r, 70, 'gr');
+      for (let i = 0; i < t.n; i++) h += K.c(X(i), 70, r, v != null && f >= 1 ? (v === cortes(t) ? 'fo' : 'ff') : 'fg');
+      for (const i of donde) { const x = (X(i) + X(i + 1)) / 2; h += K.l(x, 48, x, 92, 'lf d'); }
+      return h + (v != null && f >= 1 ? K.t(170, 128, `${v} cortes dejan ${Math.min(t.n, v + 1)} trozos`, v === cortes(t) ? 'to' : 'tg') : K.t(170, 128, t.k > 1 ? `se piden trozos de ${t.k} piezas` : 'se piden piezas sueltas', 's tg'));
+    },
+    falla: (t, v) => (v > cortes(t) ? 'Cortaste de más: cuenta cuántos trozos deben quedar. Cada corte agrega un solo trozo.' : 'Faltan cortes: cuenta cuántos trozos deben quedar. Cada corte agrega un solo trozo.'),
+    cuenta: t => `$${t.n} \\div ${t.k} - 1 = ${cortes(t)}$`, pie: 'Estira hasta el número de cortes y suelta.',
+  });
+})();
+;
 //#archivo js/games/inferir-escena.js
 // Ejercicios de lectura sobre la hoja · Preicfes «Leer entre Líneas» (spec 2026-11-30-preicfes-lc-inferir). Van por datos.
 {
@@ -10391,284 +10792,5 @@ xpLec('icf-lc-literal-2', [
       ], 'Pon cada opción en la oración: la que no cambia el sentido es la buena.'),
       xpHaz('hoja', '«La rectora habló con los padres. Ellos le contaron que el bus llega tarde». Subraya a quién se refiere «ellos».', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['A la rectora'], ['A los padres'], ['Al bus'], ['A los niños del bus']], pista: '«Ellos» es masculino y plural: busca quién se nombró antes y cabe en esa forma.' }, 'Los padres son los únicos nombrados en masculino plural.')],
     cierre: 'Prueba cada palabra en su oración, busca el referente hacia atrás y no te fíes del sinónimo del diccionario.',
-  });
-}
-;
-//#archivo js/explora-icf-lc-bases.js
-// Preicfes · Lectura Crítica · mundo base «Leer por Partes» (spec 2026-11-30-preicfes-lc-bases): explicación de cada lección,
-// desde cero y paso a paso (spec 2026-11-28-preicfes-paso-a-paso), con la escena «hoja»: el texto es la escena. Los «Tu turno»
-// se hacen sobre el texto (subrayar, tachar, poner una nota al margen); solo la práctica del examen trae opciones A–D. Textos
-// breves propios, distintos de los de los ejercicios (js/courses/preicfes-lc-bases.js).
-{
-  const ABCD = ['A', 'B', 'C', 'D'];
-
-  // ------------------------------------------------------------------------------------------- 1 · tema e idea principal
-  xpLec('icf-lc-bases-1', [
-    ['Tema e idea principal',
-      xpMira('hoja', 'El **tema** dice de qué habla un texto. La **idea principal** dice qué afirma el texto sobre ese tema.', { paras: [['Las abejas visitan miles de flores al día.'], ['Al pasar de una a otra, llevan polen.'], ['Sin ese polen, muchas plantas no darían fruto.']] }, [
-        ['El tema es fácil de ver: las abejas.', { luz: [0], nota: { 0: 'tema' } }],
-        ['Pero ¿qué dice el texto de las abejas?', {}],
-        ['Que llevan polen de una flor a otra.', { luz: [1] }],
-        ['Y que sin ese polen muchas plantas no darían fruto.', { luz: [2] }],
-        ['La idea principal: las abejas ayudan a que las plantas den fruto.', { luz: [1, 2], nota: { 2: 'idea principal' } }],
-      ], 'El tema dice de qué habla el texto; la idea principal, qué dice de ese tema.'),
-      xpHaz('hoja', 'Subraya la oración que dice la **idea principal**: las demás son ejemplos.', { modo: 'toca', meta: [0], paras: [['Los perros hacen muchos trabajos.', 'Guían a personas que no ven,', 'buscan gente bajo los escombros', 'y cuidan rebaños.']], pista: 'Esa es un ejemplo. Busca la oración que reúne a todas las demás.' }, 'Los tres trabajos son ejemplos de la primera oración: los perros hacen muchos trabajos.')],
-    ['Dónde se esconde la idea',
-      xpMira('hoja', 'La idea principal suele estar **al comienzo** o **al final**. Es la oración que recoge a las demás.', { paras: [['Antes, en la vereda, los niños estudiaban con velas.'], ['El año pasado llegaron paneles solares a cada casa.'], ['Ahora hay luz para leer y la tienda abre de noche.'], ['La energía del sol cambió la vida de la vereda.']] }, [
-        ['A veces la idea principal va primero y después vienen los ejemplos.', {}],
-        ['Otras veces llega al final, después de contar lo que pasó.', {}],
-        ['Aquí las tres primeras cuentan los hechos: antes, la llegada y ahora.', { luz: [0, 1, 2] }],
-        ['La última los recoge todos: esa es la idea principal.', { luz: [3], nota: { 3: 'idea principal' } }],
-        ['Pregúntale a cada oración: ¿esta resume a las otras?', {}],
-      ], 'La idea principal suele estar al comienzo o al final: es la oración que recoge a las demás.'),
-      xpHaz('hoja', 'Subraya la oración que **recoge** a las demás.', { modo: 'toca', meta: [3], paras: [['El parque tenía basura en los prados.'], ['Los vecinos hicieron una jornada de limpieza.'], ['Sembraron flores y pintaron las bancas.'], ['Entre todos, el parque volvió a ser un lugar bonito.']], pista: 'Esa cuenta un solo hecho. Busca la que dice lo que lograron todos esos hechos juntos.' }, 'La última recoge la basura, la limpieza y las flores: el parque volvió a ser bonito.')],
-    ['Ni detalle ni exageración',
-      xpMira('hoja', 'Una buena idea principal tiene la **talla justa**: no se queda en un detalle ni dice más que el texto.', { letras: ['texto', '1', '2', '3'], paras: [['Las lluvias dañaron la vía y varias veredas quedaron incomunicadas una semana.'], ['La vía se dañó.'], ['Las lluvias dejaron incomunicadas varias veredas.'], ['Las lluvias destruyeron todo el país.']] }, [
-        ['Arriba, el texto. Abajo, tres resúmenes.', { luz: [0] }],
-        ['El primero es cierto, pero se queda en una parte: un detalle.', { luz: [1], nota: { 1: 'detalle' } }],
-        ['El tercero dice «todo el país»: el texto habla de varias veredas.', { luz: [3], nota: { 3: 'exagera' } }],
-        ['El segundo cubre todo el texto sin agregar nada: es el justo.', { luz: [2], nota: { 2: 'justa' } }],
-        ['Desconfía de palabras como «todo», «siempre» o «nunca».', {}],
-      ], 'La idea justa cubre todo el texto; un detalle se queda corto y una exageración dice más de lo escrito.'),
-      xpHaz('hoja', '«El colegio abrió una biblioteca con libros de las familias y los niños leen más». Pon al margen la talla de cada resumen.', { modo: 'margen', rotulos: ['justa', 'dice de más', 'se queda en un detalle'], meta: [2, 0, 1], paras: [['Las familias donaron libros.'], ['Una biblioteca nueva hizo que los niños leyeran más.'], ['Ahora todos los niños del país leen.']], pista: 'Ese resumen no tiene esa talla. Compara cuánto del texto cubre cada uno.' }, 'Los libros donados son un detalle; «todos los niños del país» exagera; la del medio es la justa.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Subraya la oración que dice la idea principal de **todo** el texto.', { modo: 'toca', meta: [4], paras: [['Doña Inés vende empanadas en la esquina del colegio.', 'Las hace desde las cuatro de la mañana.'], ['Con ese negocio pagó el estudio de sus tres hijos.'], ['Hoy uno es enfermero y otra, profesora.'], ['Su puesto de empanadas le cambió el futuro a su familia.']], pista: 'Esa oración cuenta un hecho. Busca la que reúne todo lo que pasó.' }, 'La última oración recoge todo: el puesto de empanadas le cambió el futuro a su familia.')],
-  ], 'El tema es de qué habla el texto; la idea principal, qué dice de él, con la talla justa.');
-
-  xpAmplia('icf-lc-bases-1', {
-    conecta: null,
-    desde: [
-      ['Desde cero: de qué habla un texto',
-        xpMira('hoja', 'Antes de responder nada, una pregunta sencilla: **¿de qué hablan todas las oraciones?** Eso es el tema.', { paras: [['Título: Gatos de día, gatos de noche'], ['Los gatos duermen casi todo el día.'], ['Cazan de noche, cuando hay silencio.'], ['Por eso, de día, buscan un rincón tibio.']] }, [
-          ['Antes de leer, el título ya avisa de qué se va a hablar.', { luz: [0], nota: { 0: 'el aviso' } }],
-          ['Tres oraciones. ¿De qué hablan todas?', { luz: [1, 2, 3] }],
-          ['La primera habla de gatos que duermen; la segunda, de gatos que cazan.', { luz: [1, 2] }],
-          ['La tercera, de gatos que buscan dónde dormir.', { luz: [3] }],
-          ['Todas hablan de lo mismo, como anunciaba el título: los gatos. Ese es el tema.', { luz: [0, 1, 2, 3], nota: { 1: 'tema: los gatos' } }],
-        ], 'El tema es de qué hablan todas las oraciones. El título suele anunciarlo antes de leer.'),
-        xpHaz('hoja', 'Pon al margen el **tema** de cada grupo de oraciones.', { modo: 'margen', rotulos: ['la lluvia', 'un partido', 'las abejas'], meta: [0, 2, 1], paras: [['Ayer llovió toda la tarde.', 'Las calles se llenaron de charcos.'], ['Las abejas visitan las flores.', 'Con el néctar hacen miel.'], ['El partido terminó dos a uno.', 'El gol llegó en el último minuto.']], pista: 'Ese no es el tema de ese grupo. Mira de qué hablan sus dos oraciones.' }, 'Cada grupo habla de una sola cosa: la lluvia, las abejas y un partido.'),
-        xpHaz('hoja', 'Una oración se coló. Subraya la que **no habla del tema**.', { modo: 'toca', meta: [2], paras: [['El río Magdalena es el principal río de Colombia.'], ['Atraviesa el país de sur a norte.'], ['Mi primo tiene una bicicleta roja.'], ['Desemboca en el mar Caribe, cerca de Barranquilla.']], pista: 'Esa sí habla del río. Busca la que habla de otra cosa.' }, 'Todas hablan del río Magdalena, menos la de la bicicleta.')],
-    ],
-    despues: [
-      ['Más difícil: la idea que no está escrita',
-        xpMira('hoja', 'A veces **ninguna oración** dice la idea principal. Entonces hay que armarla con lo que tienen en común todas.', { paras: [['En marzo, la quebrada se secó.'], ['En abril, se murieron los peces.'], ['En mayo, los vecinos tuvieron que comprar agua.']] }, [
-          ['Ninguna de las tres resume a las otras.', {}],
-          ['Hay que juntarlas: ¿qué tienen en común?', { luz: [0, 1, 2] }],
-          ['Todo empezó cuando la quebrada se secó.', { luz: [0], nota: { 0: 'la causa' } }],
-          ['Los peces y la compra de agua son sus consecuencias.', { luz: [1, 2] }],
-          ['Idea armada: la sequía de la quebrada trajo problemas al pueblo.', { luz: [0, 1, 2] }],
-        ], 'Si ninguna oración dice la idea principal, se arma juntando lo que tienen en común todas.'),
-        xpHaz('hoja', '«El bus pasa cada hora. La carretera tiene huecos. El puesto de salud queda a dos horas.» **Tacha** las dos que no sirven como idea principal.', { modo: 'tacha', meta: [1, 2], paras: [['Llegar a los servicios es difícil en la vereda.'], ['El bus es amarillo.'], ['En la vereda nadie se enferma.']], pista: 'Esa sí junta las tres oraciones. Tacha las que no salen del texto.' }, 'La idea armada es que llegar a los servicios es difícil. El color del bus no está y que nadie se enferme es inventado.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen, la idea principal se pregunta así: «¿Cuál enunciado expresa mejor la idea principal del texto?».', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['La radio comunitaria transmite las noticias de la vereda, avisa cuándo llega el médico y pone la música de las fiestas. Para muchos, es la voz del pueblo.'], ['La radio pone música en las fiestas.'], ['La radio comunitaria es la voz que une al pueblo.'], ['Todas las radios del país son comunitarias.'], ['El médico llega a la vereda.']] }, [
-        ['Primero, el tema: la radio comunitaria.', { luz: [0] }],
-        ['La A es un detalle: la música es solo una de las tres cosas.', { luz: [1], nota: { 1: 'detalle' } }],
-        ['La C exagera: el texto habla de una radio, no de todas.', { luz: [3], nota: { 3: 'exagera' } }],
-        ['La D no habla del tema: habla del médico.', { luz: [4], nota: { 4: 'otro tema' } }],
-        ['La B recoge todo el texto. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
-      ], 'Descarta los detalles, las exageraciones y lo que habla de otro tema: queda la idea justa.'),
-      xpHaz('hoja', '«Los manglares frenan las olas y son casa de peces y cangrejos. Sin ellos, la costa quedaría desprotegida.» Toca la idea principal.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['Los cangrejos viven en los manglares.'], ['Los manglares protegen la costa y la vida que hay en ella.'], ['Todas las costas del mundo tienen manglares.'], ['Las olas son muy fuertes.']], pista: 'Esa opción es un detalle o dice de más. Busca la que recoge todo el texto.' }, 'Los manglares protegen la costa y a los animales: eso recoge las dos oraciones.')],
-    cierre: 'El tema es de qué habla el texto; la idea principal, qué dice de él: al comienzo, al final o armada, con la talla justa.',
-  });
-
-  // ------------------------------------------------------------------------------------- 2 · palabras que no conozco
-  xpLec('icf-lc-bases-2', [
-    ['Las pistas alrededor',
-      xpMira('hoja', 'El texto deja **pistas** junto a la palabra difícil: la explica, da un ejemplo o dice lo contrario.', { paras: [['La niña era', 'tímida:', 'casi nunca hablaba en clase.'], ['Hay animales', 'nocturnos,', 'como el búho y el murciélago.'], ['El arcoíris es', 'efímero;', 'las montañas, en cambio, duran siempre.']] }, [
-        ['Tímida: lo que sigue a los dos puntos la explica.', { luz: [1, 2], nota: { 0: 'explica' } }],
-        ['Nocturnos: el búho y el murciélago son ejemplos.', { luz: [4, 5], nota: { 1: 'ejemplo' } }],
-        ['Efímero: «en cambio» lo opone a algo que dura siempre.', { luz: [7, 8], nota: { 2: 'contraste' } }],
-        ['Así se sabe que efímero es lo que dura poco.', { sello: { 7: 'dura poco' } }],
-        ['Ojo: «como» también compara con algo de otra clase: «suave como una almohada».', {}],
-        ['Explicación, ejemplo, comparación y contraste: pistas distintas.', {}],
-      ], 'Las pistas están alrededor de la palabra: una explicación, un ejemplo o un contraste.'),
-      xpHaz('hoja', 'Pon al margen qué tipo de pista ayuda en cada oración.', { modo: 'margen', rotulos: ['contrasta', 'explica', 'da un ejemplo'], meta: [1, 2, 0], paras: [['La fruta estaba', 'madura,', 'es decir, lista para comer.'], ['Hay deportes', 'acuáticos,', 'como la natación y el remo.'], ['Juan es', 'locuaz;', 'su hermano, en cambio, casi no habla.']], pista: 'Esa pista es de otro tipo. Mira la palabra que viene después: «es decir», «como» o «en cambio».' }, '«Es decir» explica, «como» da ejemplos y «en cambio» contrasta.')],
-    ['Palabras que apuntan',
-      xpMira('hoja', 'Palabras como **lo**, **ella**, **esos** o **uno** no dicen nada solas: **apuntan** a algo dicho antes.', { paras: [['Laura', 'encontró', 'un perro', 'en la calle.'], ['Lo', 'llevó a su casa', 'y le puso agua.']] }, [
-        ['¿Qué llevó Laura a su casa? El texto dice «lo».', { luz: [4] }],
-        ['Busca hacia atrás algo masculino y singular.', {}],
-        ['«Un perro»: es masculino, es uno y se puede llevar.', { luz: [2, 4], sello: { 4: 'el perro' } }],
-        ['Ponlo en su lugar: «llevó el perro a su casa». Tiene sentido.', {}],
-      ], 'Una palabra que apunta se entiende buscando hacia atrás lo que concuerda en género, número y sentido.'),
-      xpHaz('hoja', 'Subraya a qué apunta **«ella»** en «… y ella les dio la bienvenida».', { modo: 'toca', meta: [2], paras: [['Los niños', 'llegaron a la escuela.', 'La maestra', 'los esperaba en la puerta', 'y ella les dio la bienvenida.']], pista: 'Debe ser femenino, singular y poder dar la bienvenida.' }, '«Ella» es femenino y singular, y quien da la bienvenida es la maestra.')],
-    ['Probar el significado',
-      xpMira('hoja', 'Una palabra puede tener **varios significados**. Se queda el que encaja en la oración.', { paras: [['Me senté en el', 'banco', 'del parque.'], ['Fui al', 'banco', 'a pagar la luz.']] }, [
-        ['La misma palabra, dos veces: banco.', { luz: [1, 4] }],
-        ['En el parque, un banco es un asiento.', { luz: [0, 1, 2], nota: { 0: 'asiento' } }],
-        ['Para pagar, un banco es una entidad de dinero.', { luz: [3, 4, 5], nota: { 1: 'entidad' } }],
-        ['La prueba: cambia la palabra por el significado y lee toda la oración.', {}],
-      ], 'Se prueba cada significado dentro de la oración: se queda el que no cambia el sentido.'),
-      xpHaz('hoja', 'Pon al margen qué quiere decir **«pesado»** en cada oración.', { modo: 'margen', rotulos: ['muy profundo', 'que pesa mucho', 'cansón, aburrido'], meta: [1, 2, 0], paras: [['La maleta estaba', 'pesada.'], ['El viaje fue', 'pesado', 'y largo.'], ['Tenía un sueño', 'pesado', 'y no oyó la alarma.']], pista: 'Ese significado no encaja en esa oración. Ponlo en lugar de la palabra y léela.' }, 'La maleta pesa, el viaje cansa y el sueño es profundo.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'No sabes qué es **reciclar**. Subraya el trozo que lo explica.', { modo: 'toca', meta: [1], paras: [['En la escuela aprendimos a reciclar:', 'transformar el papel y el plástico usados en cosas nuevas', 'en vez de botarlos.']], pista: 'Ese trozo no dice qué es reciclar. Mira lo que viene justo después de los dos puntos.' }, 'Los dos puntos anuncian la explicación: reciclar es transformar lo usado en cosas nuevas.')],
-  ], 'No te detengas: busca la pista alrededor, tira el hilo hacia atrás y prueba el significado en la oración.');
-
-  xpAmplia('icf-lc-bases-2', {
-    conecta: 'icf-lc-bases-1',
-    desde: [
-      ['Desde cero: no te detengas',
-        xpMira('hoja', 'Una palabra que no conoces **no es una pared**. Sigue leyendo: casi siempre la explicación está al lado.', { paras: [['El cóndor es un ave', 'carroñera:', 'se alimenta de animales muertos.'], ['La guadua', '(una caña gigante)', 'crece en el Eje Cafetero.']] }, [
-          ['En la lección anterior buscamos el tema. Ahora, una palabra rara: carroñera.', { luz: [1] }],
-          ['Muchos dejan de leer aquí. No hace falta.', {}],
-          ['Sigue leyendo: los dos puntos traen la explicación.', { luz: [2] }],
-          ['Carroñera: que se alimenta de animales muertos.', { luz: [1, 2], sello: { 1: 'come animales muertos' } }],
-          ['Los paréntesis también aclaran: la guadua es una caña gigante.', { luz: [3, 4], sello: { 4: 'aclara' } }],
-        ], 'Ante una palabra rara, sigue leyendo: la explicación suele estar al lado.'),
-        xpHaz('hoja', 'No sabes qué es una **vereda**. Subraya el trozo que lo explica.', { modo: 'toca', meta: [1], paras: [['Mi tía vive en una vereda,', 'una zona del campo con casas separadas,', 'a una hora del pueblo.']], pista: 'Ese trozo no dice qué es una vereda. Busca el que viene justo después de la palabra.' }, 'Después de la coma viene la explicación: una zona del campo con casas separadas.'),
-        xpHaz('hoja', 'Subraya la palabra que el texto explica con **«es decir»**.', { modo: 'toca', meta: [1], paras: [['El río estaba', 'crecido,', 'es decir,', 'tenía mucha más agua que de costumbre.']], pista: 'Esa no es la palabra que se explica. Busca la que va justo antes de «es decir».' }, '«Es decir» explica la palabra anterior: crecido, con mucha más agua que de costumbre.')],
-    ],
-    despues: [
-      ['Más difícil: palabras que no se dicen en serio',
-        xpMira('hoja', 'A veces una expresión **no se dice en serio**: no hay que leerla al pie de la letra.', { paras: [['Esa noticia', 'cayó como un baldado de agua fría', 'en la familia.']] }, [
-          ['¿Alguien echó agua fría? No.', { luz: [1] }],
-          ['Es una forma de decir: la noticia llegó de golpe y dolió.', { sello: { 1: 'sorpresa triste' } }],
-          ['La pista es la situación: una noticia y una familia.', { luz: [0, 2] }],
-          ['Pregúntate qué sentiría alguien en esa situación.', {}],
-        ], 'Si una expresión no tiene sentido al pie de la letra, piensa qué se quiere decir en esa situación.'),
-        xpHaz('hoja', 'Pon al margen qué quiere decir cada expresión.', { modo: 'margen', rotulos: ['lo regañó', 'es muy hábil', 'se puso muy nervioso'], meta: [1, 2, 0], paras: [['Mi abuelo tiene', 'manos de oro', 'para arreglar radios.'], ['Antes del examen,', 'se le hizo un nudo en el estómago.'], ['El profesor', 'le jaló las orejas', 'por llegar tarde.']], pista: 'Esa no es la idea de esa expresión. Piensa en la situación de la oración.' }, 'Manos de oro es ser hábil; el nudo en el estómago son los nervios; jalar las orejas es regañar.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Se pregunta: «En el texto, la palabra **húmedo** significa». Se prueba cada opción en la oración.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['El bosque de niebla es húmedo: las nubes lo atraviesan casi todos los días.'], ['Seco'], ['Con mucha agua en el aire'], ['Muy oscuro'], ['Lleno de animales']] }, [
-        ['Los dos puntos traen la pista: las nubes lo atraviesan.', { luz: [0] }],
-        ['La A dice lo contrario: con nubes todos los días no es seco.', { luz: [1], nota: { 1: 'contrario' } }],
-        ['La C y la D pueden ser ciertas de un bosque, pero no son lo que dice la palabra.', { luz: [3, 4], nota: { 3: 'otra idea', 4: 'otra idea' } }],
-        ['La B encaja con la pista: nubes es agua en el aire. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
-      ], 'La opción correcta encaja con la pista del texto y no cambia el sentido de la oración.'),
-      xpHaz('hoja', '«Tras la sequía, el río quedó exhausto: apenas un hilo de agua bajaba entre las piedras.» Toca lo que significa **exhausto** aquí.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['Muy limpio'], ['Casi sin agua'], ['Muy ruidoso'], ['Lleno de peces']], pista: 'Esa opción no encaja con «apenas un hilo de agua». Lee lo que viene después de los dos puntos.' }, 'Después de los dos puntos dice que apenas bajaba un hilo de agua: exhausto es casi sin agua.')],
-    cierre: 'Ante una palabra rara, sigue leyendo: busca la pista, tira el hilo hacia atrás y prueba el significado en la oración.',
-  });
-
-  // ------------------------------------------------------------------------------------------ 3 · conectores básicos
-  xpLec('icf-lc-bases-3', [
-    ['Sumar y oponer',
-      xpMira('hoja', 'Algunos conectores **suman** una idea y otros la **oponen**.', { paras: [['Ana estudia de día', 'y además', 'trabaja de noche.'], ['Ana estudia mucho;', 'sin embargo,', 'perdió el examen.']] }, [
-        ['«Y además» suma: Ana hace las dos cosas.', { luz: [1], nota: { 0: 'suma' } }],
-        ['«Sin embargo» opone: se esperaba otra cosa.', { luz: [4], nota: { 1: 'opone' } }],
-        ['Quien estudia mucho debería pasar. Por eso sorprende.', { luz: [3, 5] }],
-        ['Otros que suman: también, y. Otros que oponen: pero, en cambio.', {}],
-      ], '«Y», «además» y «también» suman; «pero», «sin embargo» y «en cambio» oponen.'),
-      xpHaz('hoja', 'Pon al margen qué hace el conector de cada oración.', { modo: 'margen', rotulos: ['opone', 'suma'], meta: [1, 0], paras: [['El pan estaba caliente', 'y además', 'era barato.'], ['El pan estaba caliente,', 'pero', 'se había quemado.']], pista: 'Ese conector hace otra cosa. ¿Lo segundo se agrega a lo primero o va en contra?' }, '«Y además» agrega algo bueno; «pero» presenta algo en contra.')],
-    ['Ejemplo y orden',
-      xpMira('hoja', 'Hay conectores que traen un **ejemplo** y otros que ponen las cosas **en orden**.', { paras: [['Hay frutas de clima frío,', 'por ejemplo,', 'la fresa y la mora.'], ['Primero', 'se lava la fruta;', 'luego', 'se pica;', 'finalmente', 'se sirve.']] }, [
-        ['«Por ejemplo» trae casos de lo que se acaba de decir.', { luz: [1, 2], nota: { 0: 'ejemplo' } }],
-        ['«Primero», «luego» y «finalmente» ordenan en el tiempo.', { luz: [3, 5, 7], nota: { 1: 'orden' } }],
-        ['Con ellos se sabe qué va antes y qué va después.', {}],
-        ['Para ordenar razones se usa «en primer lugar» y «en segundo lugar».', {}],
-      ], '«Por ejemplo» y «como» traen un caso; «primero», «luego» y «finalmente» ordenan.'),
-      xpHaz('hoja', 'Subraya el conector que anuncia un **ejemplo**.', { modo: 'toca', meta: [1], paras: [['Hay deportes de equipo,', 'como', 'el fútbol,', 'y además', 'deportes individuales.']], pista: 'Ese no presenta un caso. Busca la palabra que va justo antes del fútbol.' }, '«Como» presenta el fútbol como ejemplo de deporte de equipo.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Pon al margen qué hace cada párrafo según el conector con que empieza.', { modo: 'margen', rotulos: ['muestra lo contrario', 'agrega otra razón', 'presenta una consecuencia'], meta: [1, 2, 0], paras: [['Además,', 'la bicicleta no contamina.'], ['Por eso,', 'cada vez más gente la usa.'], ['Sin embargo,', 'faltan ciclorrutas seguras.']], pista: 'Ese no es el oficio de ese conector. Léelo y di si suma, concluye u opone.' }, '«Además» agrega, «por eso» concluye y «sin embargo» opone.')],
-  ], 'Los conectores dicen cómo se unen las ideas: suman, oponen, explican, concluyen, dan ejemplos u ordenan.');
-
-  xpAmplia('icf-lc-bases-3', {
-    conecta: 'icf-lc-bases-2',
-    desde: [
-      ['Desde cero: qué es un conector',
-        xpMira('hoja', 'Un **conector** es una palabra que une dos ideas y dice **cómo** se relacionan, como una bisagra.', { paras: [['Llovió mucho.', 'Por eso', 'se suspendió el partido.']] }, [
-          ['Antes leímos palabras sueltas. Ahora miramos las que unen ideas.', {}],
-          ['Dos ideas: llovió y se suspendió el partido.', { luz: [0, 2] }],
-          ['En medio hay una bisagra: «por eso».', { luz: [1] }],
-          ['Dice que lo segundo pasó a causa de lo primero.', { sello: { 1: 'consecuencia' } }],
-          ['Si cambias la bisagra, cambia la relación entre las ideas.', {}],
-        ], 'Un conector une dos ideas y dice cómo se relacionan.'),
-        xpHaz('hoja', 'Subraya el **conector** que une estas dos ideas.', { modo: 'toca', meta: [1], paras: [['Quería ir al río,', 'pero', 'empezó a llover.']], pista: 'Ese trozo es una idea. Busca la palabra pequeña que las une.' }, '«Pero» une las dos ideas: quería ir y empezó a llover.')],
-      ['Por qué y entonces: causa y consecuencia',
-        xpMira('hoja', 'Otros conectores dicen **por qué** pasa algo (la causa) o **qué resulta** (la consecuencia).', { paras: [['El puente se cayó', 'porque', 'el río creció.'], ['El río creció;', 'por eso', 'el puente se cayó.']] }, [
-          ['La misma historia, contada de dos maneras.', {}],
-          ['«Porque» presenta la causa: el río creció.', { luz: [1, 2], nota: { 0: 'causa' } }],
-          ['«Por eso» presenta la consecuencia: el puente se cayó.', { luz: [4, 5], nota: { 1: 'consecuencia' } }],
-          ['Causa: porque, pues, ya que. Consecuencia: por eso, así que, por lo tanto.', {}],
-        ], '«Porque», «pues» y «ya que» dan la causa; «por eso», «así que» y «por lo tanto», la consecuencia.'),
-        xpHaz('hoja', 'Pon al margen qué presenta el conector en cada oración.', { modo: 'margen', rotulos: ['la consecuencia', 'la causa'], meta: [1, 0], paras: [['No salimos', 'porque', 'hacía frío.'], ['Hacía frío,', 'así que', 'no salimos.']], pista: 'Ese no es. ¿Lo que sigue al conector dice por qué pasó o qué resultó?' }, '«Porque» da la causa (el frío); «así que» da la consecuencia (no salir).')],
-    ],
-    despues: [
-      ['Más difícil: «aunque» y lo que de verdad importa',
-        xpMira('hoja', '**«Aunque»** reconoce algo, pero lo importante viene en la **otra parte** de la oración.', { paras: [['Aunque', 'el camino era largo,', 'llegamos a tiempo.']] }, [
-          ['«Aunque» reconoce algo: el camino era largo.', { luz: [0, 1] }],
-          ['Pero lo que importa viene después: llegamos a tiempo.', { luz: [2], sello: { 2: 'lo importante' } }],
-          ['Es como decir: era largo, pero llegamos.', {}],
-          ['«Sin embargo» funciona igual: lo que sigue pesa más.', {}],
-        ], 'Con «aunque» o «sin embargo», lo que de verdad dice el autor está en la otra parte.'),
-        xpHaz('hoja', 'Subraya la parte que dice **lo que de verdad importa** para quien escribe.', { modo: 'toca', meta: [2], paras: [['Aunque', 'la película era larga,', 'nadie se aburrió.']], pista: 'Esa parte solo se reconoce. Busca lo que viene después de la coma.' }, 'Que la película era larga se reconoce; lo importante es que nadie se aburrió.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En el examen se pregunta qué conector completa una oración o qué relación marca uno.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['El café es una bebida muy popular; ___, muchas personas no lo toman de noche.'], ['por eso'], ['además'], ['sin embargo'], ['por ejemplo']] }, [
-        ['Primero di tú qué hace la segunda idea: ¿suma, opone o resulta?', { luz: [0] }],
-        ['Es popular, pero de noche no lo toman: las ideas chocan.', {}],
-        ['La A diría que no tomarlo de noche resulta de ser popular. No.', { luz: [1], nota: { 1: 'no resulta' } }],
-        ['La B y la D suman o dan un caso, y aquí las ideas chocan.', { luz: [2, 4], nota: { 2: 'no suma', 4: 'no es caso' } }],
-        ['La C opone. Es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
-      ], 'Antes de mirar las opciones, di qué hace la segunda idea frente a la primera.'),
-      xpHaz('hoja', '«La carretera estaba cerrada; ___, tuvimos que dar la vuelta por el pueblo.» Toca el conector que completa la oración.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['sin embargo'], ['por lo tanto'], ['por ejemplo'], ['además']], pista: 'Ese conector no marca un resultado. ¿Dar la vuelta es consecuencia de que la vía esté cerrada?' }, 'Dar la vuelta es la consecuencia de la carretera cerrada: «por lo tanto».')],
-    cierre: 'Los conectores dicen cómo se unen las ideas: suman, oponen, explican, concluyen u ordenan. Con «aunque», lo importante va después.',
-  });
-
-  // ---------------------------------------------------------------------------- 4 · un texto largo, párrafo a párrafo
-  xpLec('icf-lc-bases-4', [
-    ['Primero la pregunta',
-      xpMira('hoja', 'Ante un texto largo, se lee **primero la pregunta**: dice dónde buscar y qué buscar.', { paras: [['Según', 'el párrafo 2,', '¿qué hacen', 'los voluntarios', 'los sábados?']] }, [
-        ['La pregunta tiene partes que guían.', {}],
-        ['«El párrafo 2» dice dónde buscar.', { luz: [1], sello: { 1: 'dónde' } }],
-        ['«Los voluntarios» dice de quién se habla.', { luz: [3], sello: { 3: 'de quién' } }],
-        ['«Qué hacen los sábados» dice qué se busca.', { luz: [2, 4], sello: { 4: 'qué' } }],
-        ['Con eso no hay que releer todo: se va directo al párrafo 2.', {}],
-      ], 'Antes de leer las opciones, mira qué pide la pregunta: dónde buscar y qué buscar.'),
-      xpHaz('hoja', 'Subraya el trozo de la pregunta que dice **dónde** buscar.', { modo: 'toca', meta: [1], paras: [['¿Qué dice', 'el último párrafo', 'sobre', 'los precios?']], pista: 'Ese trozo dice qué se busca, no dónde. Busca el que nombra una parte del texto.' }, '«El último párrafo» dice dónde buscar; «los precios», qué buscar.')],
-    ['Resumir cada parte',
-      xpMira('hoja', 'Cada etiqueta del mapa es una **idea pequeña**. Juntas, en orden, son el **resumen** del texto.', { paras: [['1 · empezó con diez mesas'], ['2 · llegaron editoriales de otras ciudades'], ['3 · hoy recibe miles de visitantes'], ['4 · quieren llevarla a los barrios']] }, [
-        ['Este es el mapa de un texto sobre una feria del libro.', { luz: [0, 1, 2, 3] }],
-        ['Cada etiqueta dice lo que hace un párrafo.', { luz: [0] }],
-        ['Se juntan en orden: empezó pequeña y creció.', { luz: [0, 1] }],
-        ['Hoy es grande y quiere ir a los barrios.', { luz: [2, 3] }],
-        ['Lo que no está en el mapa, como un detalle, no va en el resumen.', {}],
-      ], 'Un resumen junta las etiquetas del mapa en orden; los detalles se quedan por fuera.'),
-      xpHaz('hoja', 'Este resumen tiene dos oraciones que sobran: **tacha** las dos.', { modo: 'tacha', meta: [1, 3], paras: [['El salón no tenía ventiladores.'], ['La pintura era verde.'], ['Los padres compraron tres en un bazar.'], ['Un padre llevó tamales.'], ['Ahora los niños se concentran mejor.']], pista: 'Esa oración hace falta. Tacha las que son detalles.' }, 'El problema, la compra y el resultado hacen falta; la pintura y los tamales son detalles.')],
-    ['El mapa lleva a la respuesta',
-      xpMira('hoja', 'Con el mapa no hay que releer todo: se va **directo** al párrafo donde está la respuesta.', { paras: [['1 · el comienzo de la feria'], ['2 · cómo creció'], ['3 · cómo es hoy'], ['4 · los planes']] }, [
-        ['Pregunta: ¿qué quieren hacer los organizadores?', {}],
-        ['Querer hacer algo es un plan.', {}],
-        ['El mapa dice que los planes están en el párrafo 4.', { luz: [3], nota: { 3: 'aquí' } }],
-        ['Se lee solo ese párrafo, con calma.', {}],
-      ], 'El mapa sirve para ir directo al párrafo de la respuesta.'),
-      xpHaz('hoja', 'Con este mapa, ¿en qué párrafo buscas **cuánto costaron** los ventiladores? Tócalo.', { modo: 'toca', meta: [1], paras: [['1 · el calor del salón'], ['2 · el bazar y la compra'], ['3 · los niños ahora']], pista: 'Ese párrafo no habla de comprar. Busca el que habla de la compra.' }, 'El precio está donde se cuenta la compra: el párrafo 2.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', 'Pregunta: ¿qué hizo el pueblo **después** de la inundación? Toca el párrafo donde está la respuesta.', { modo: 'toca', meta: [2], paras: [['El río se desbordó en octubre.'], ['El agua entró a cuarenta casas.'], ['Después, los vecinos sembraron árboles en la orilla.'], ['Hoy el río tiene un muro de árboles.']], pista: 'Ese párrafo no cuenta lo que hizo el pueblo. Busca el que empieza con «Después».' }, '«Después» anuncia lo que hicieron los vecinos: sembrar árboles en la orilla.')],
-  ], 'Lee primero la pregunta, ponle una etiqueta a cada párrafo y usa el mapa para ir directo a la respuesta.');
-
-  xpAmplia('icf-lc-bases-4', {
-    conecta: 'icf-lc-bases-3',
-    desde: [
-      ['Desde cero: un párrafo a la vez',
-        xpMira('hoja', 'Un texto largo asusta, pero no se lee de un tirón: se lee **un párrafo a la vez** y se le pone una etiqueta.', { paras: [['La feria del libro empezó con diez mesas en la plaza.'], ['Al año siguiente llegaron editoriales de otras ciudades.'], ['Hoy recibe miles de visitantes y tiene talleres para niños.'], ['Los organizadores quieren llevarla a los barrios.']] }, [
-          ['Los conectores ya nos ayudaron a unir ideas. Ahora, párrafos enteros.', {}],
-          ['Lee el primero y ponle una etiqueta: cómo empezó.', { luz: [0], nota: { 0: 'el comienzo' } }],
-          ['El siguiente: cómo creció.', { luz: [1], nota: { 1: 'crece' } }],
-          ['Luego, cómo es hoy.', { luz: [2], nota: { 2: 'hoy' } }],
-          ['Y al final, lo que viene: los planes.', { luz: [3], nota: { 3: 'los planes' } }],
-        ], 'Un texto largo se lee párrafo a párrafo, poniéndole a cada uno una etiqueta corta.'),
-        xpHaz('hoja', 'Pon al margen la etiqueta de cada párrafo.', { modo: 'margen', rotulos: ['el resultado', 'el problema', 'la solución'], meta: [1, 2, 0], paras: [['El salón no tenía ventiladores y hacía mucho calor.'], ['Los padres hicieron un bazar y compraron tres.'], ['Ahora los niños se concentran mejor en las tardes.']], pista: 'Esa etiqueta no va con ese párrafo. ¿Cuenta lo que pasaba, lo que se hizo o lo que cambió?' }, 'Primero el problema, luego la solución y al final el resultado.')],
-    ],
-    despues: [
-      ['Más difícil: las preguntas EXCEPTO',
-        xpMira('hoja', 'En una pregunta **EXCEPTO** se busca cada opción en el texto. La que **no está** es la respuesta.', { paras: [['El mercado vende', 'frutas,', 'verduras', 'y queso.']] }, [
-          ['La pregunta: el mercado vende todo esto, EXCEPTO… frutas, verduras, queso o pescado.', {}],
-          ['Se busca cada opción. Frutas: sí está.', { luz: [1] }],
-          ['Verduras: sí. Queso: también.', { luz: [2, 3] }],
-          ['Pescado no aparece: esa es la respuesta.', {}],
-          ['En un texto largo, el mapa dice en qué párrafo buscar cada opción.', {}],
-        ], 'En una pregunta EXCEPTO se busca cada opción; la que no está en el texto es la respuesta.'),
-        xpHaz('hoja', '«(1) El barrio tiene biblioteca. (2) También tiene un parque.» Pon al margen dónde está cada cosa.', { modo: 'margen', rotulos: ['no está', 'párrafo 2', 'párrafo 1'], meta: [2, 1, 0], paras: [['Una biblioteca'], ['Un parque'], ['Un cine']], pista: 'Revisa: ¿el texto nombra eso y en qué parte?' }, 'La biblioteca está en el 1 y el parque en el 2; el cine no está: en una pregunta EXCEPTO, esa sería la respuesta.')],
-    ],
-    examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Con un texto largo, el examen pregunta qué hace un párrafo o dónde está un dato. El mapa responde.', { letras: ['mapa', 'A', 'B', 'C', 'D'], paras: [['1 · cómo nació el club · 2 · quiénes van · 3 · qué leen · 4 · qué les falta'], ['párrafo 1'], ['párrafo 2'], ['párrafo 3'], ['párrafo 4']] }, [
-        ['La pregunta: para saber qué libros leen, ¿a qué párrafo vas?', { luz: [0] }],
-        ['La A habla de cómo nació el club, no de los libros.', { luz: [1], nota: { 1: 'el origen' } }],
-        ['La B habla de las personas, no de los libros.', { luz: [2], nota: { 2: 'las personas' } }],
-        ['La D habla de lo que falta.', { luz: [4], nota: { 4: 'lo que falta' } }],
-        ['«Qué leen» está en el párrafo 3. La C es la correcta.', { luz: [3], nota: { 3: 'correcta' } }],
-      ], 'Ponle etiqueta a cada párrafo y la pregunta te dice a cuál ir.'),
-      xpHaz('hoja', 'Mapa: 1 · la idea; 2 · cómo funciona; 3 · los resultados; 4 · los problemas. ¿Dónde se habla de lo que le falta al proyecto? Tócalo.', { modo: 'toca', letras: ABCD, meta: [3], paras: [['párrafo 1'], ['párrafo 2'], ['párrafo 3'], ['párrafo 4']], pista: 'Ese párrafo habla de otra cosa. ¿Lo que falta es un resultado o un problema?' }, 'Lo que le falta al proyecto es un problema: párrafo 4.')],
-    cierre: 'Lee primero la pregunta, avanza un párrafo a la vez con su etiqueta y usa el mapa para responder, también en las preguntas EXCEPTO.',
   });
 }
