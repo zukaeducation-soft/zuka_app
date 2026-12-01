@@ -124,7 +124,7 @@ test('rótulos: las claves salen de la cuenta', () => {
   const [a, b, s] = c.filas.map(f => +f.map(x => (x === '?' ? c.metas[k++] : x)).join(''));
   assert.equal(a + b, s);
   for (const it of U.exam.items.filter(x => x.ex.game === 'ct-cifra-escondida')) { let j = 0; const [x, y, z] = it.ex.params.filas.map(f => +f.map(v => (v === '?' ? it.ex.params.metas[j++] : v)).join('')); assert.equal(x + y, z); }
-  const t = P('ct-tabla-huecos'); assert.equal(GAMES['ct-tabla-huecos'].metas(t).join(), '42,63,48,49');
+  const t = P('ct-tabla-huecos'); assert.equal(GAMES['ct-tabla-huecos'].metas(t).join(), '54,63,48,49');
   assert.equal(P('ct-dobla-tabla').metas.join(), '14,28,56');
   for (const j of J.filter(x => x.e.game === 'ct-bloques-producto')) { const m = j.G.metas(j.p).map(Number); assert.equal(m.slice(0, 4).reduce((x, y) => x + y), m[4]); assert.equal(m[4], j.p.a * j.p.b); }
   assert.equal(GAMES['ct-producto-dos-cifras'].metas(P('ct-producto-dos-cifras')).join(), '115,920,1035');
@@ -173,7 +173,7 @@ test('explicación: detallada, con los ejercicios intercalados y los ejemplos di
     const E = EXPLORA[id];
     assert.ok(E?.detalle && E.practica, id);
     const texto = JSON.stringify(E.pasos.map(p => [p.texto, p.idea, p.momentos?.map(m => [m.dice, m.cuenta])]));
-    const usadas = { 'pu-ct-1': ['86 + 59', '302 − 158', '350 + 280'], 'pu-ct-2': ['13 × 14', '23 × 45', '6 × 7 = 42'], 'pu-ct-3': ['936', '29 galletas'], 'pu-ct-4': ['12.4 + 3.75', '13.65', '1.5 × 2.4'] }[id];
+    const usadas = { 'pu-ct-1': ['86 + 59', '302 − 158', '350 + 280'], 'pu-ct-2': ['13 × 14', '23 × 45', '6 × 9 = 54'], 'pu-ct-3': ['936', '29 galletas'], 'pu-ct-4': ['12.4 + 3.75', '13.65', '1.5 × 2.4'] }[id];
     for (const u of usadas) assert.ok(!texto.includes(u), `${id} repite «${u}»`);
   }
 });

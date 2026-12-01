@@ -136,16 +136,10 @@
     escena: p => `${regl(p, 'la regla')}<div class="os-gente">${p.gente.map((g, i) => `<div class="hj-t" data-k="${i}" role="button" tabindex="0" aria-pressed="false">${pic(g.pic)}<span>${esc(g.t)}</span></div>`).join('')}</div>${doc(p)}`,
     ayuda: 'Toca a cada persona que sí puede; otro toque la suelta.',
   });
-  // Dos negaciones sobre la misma idea se apagan juntas: entonces la frase se escribe en afirmativo.
-  function dicho(p, i, m) {
-    const va = p.va.filter(k => k.startsWith(`${i}.`)), fuera = m.filter(k => k.startsWith(`${i}.`));
-    if (va.length === fuera.length && va.every(k => fuera.includes(k))) return p.afirma[i];
-    return queda(p.cortadas[i], i, m);
-  }
   toca('apaga-negaciones', {
     modo: 'tacha', claves: claveF, texto: p => `Quedan así: ${p.afirma.join(' ')}`,
     escena: (p, T) => `${p.cortadas.map((f, i) => `<article class="hj-hoja os-larga"><p>${f.map((t, k) => T(`${i}.${k}`, t)).join(' ')}</p><p class="os-vivo" data-v="${i}" aria-live="polite"></p></article>`).join('')}${doc(p)}`,
-    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${dicho(p, i, s.m)}`; }),
+    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${queda(p.cortadas[i], i, s.m)}`; }),
     ayuda: 'Toca las dos negaciones que se cancelan en cada oración.',
   });
   hilos('caso-regla', {

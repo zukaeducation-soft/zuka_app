@@ -1,4 +1,4 @@
-// Ejercicios de «Cuentas desde Cero» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
+// Ejercicios de «Las Cuatro Cuentas» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
 // la tabla, platos y grupos de la división, y puntos decimales. Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta) y
 // proposiciones-escena (XG.renglones, XG.frases). Todo lo que cambia entre una ronda y otra va en `params`.
 (() => {
@@ -42,12 +42,12 @@
   const funde = (v, p) => { const a = R(v.a), b = R(v.b); return [p.c + b, p.d + a - 10 * b, p.u - 10 * a]; };
   XG.figura('ct-funde-diez', {
     ini: () => ({ a: 0, b: 0 }),
-    manijas: p => [{ k: 'a', min: 0, max: 2, paso: 1, et: 'paquetes de diez sueltas', limita: v => p.u - 10 * v.a >= 0 && p.d + v.a - 10 * v.b >= 0 }, { k: 'b', min: 0, max: 2, paso: 1, et: 'paquetes de diez decenas', limita: v => p.d + v.a - 10 * v.b >= 0 }],
+    manijas: p => [{ k: 'a', min: 0, max: 2, paso: 1, et: 'paquetes de diez sueltas' }, { k: 'b', min: 0, max: 2, paso: 1, et: 'paquetes de diez decenas' }],
     ok: (v, p) => { const [, d, u] = funde(v, p); return u >= 0 && d >= 0 && u < 10 && d < 10; },
     sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
     texto: p => { const [c, d, u] = funde(GAMES['ct-funde-diez'].solve(p), p); return `${c} centenas, ${d} decenas y ${u} sueltas`; }, alto: () => 236, ms: 900, pie: 'Cambia cada grupo de diez por una pieza más grande.',
     dib(v, K, p, f) { const [c, d, u] = funde(v, p); return columnas(K, c, d, u) + [c, d, u].map((n, i) => K.t(COL[i], 134, n, 'b')).join('') + K.f(f, K.t(330, 134, 100 * c + 10 * d + u, 'b ta', 'end')); },
-    aviso: (v, p) => { const [, d, u] = funde(v, p); return u > 9 ? `Quedan ${u} sueltas: con diez de ellas se arma otra decena.` : `Quedan ${d} decenas: con diez de ellas se arma una centena.`; },
+    aviso: (v, p) => { const [, d, u] = funde(v, p); if (u < 0) return 'No hay tantas sueltas para armar esos paquetes.'; if (d < 0) return 'No hay tantas decenas para armar esos paquetes.'; return u > 9 ? `Quedan ${u} sueltas: con diez de ellas se arma otra decena.` : `Quedan ${d} decenas: con diez de ellas se arma una centena.`; },
     bien: (v, p) => { const [c, d, u] = funde(v, p); return `Ninguna columna pasa de 9: el número es ${100 * c + 10 * d + u}.`; },
   });
 
@@ -161,7 +161,7 @@
 
   // -------------------------------------------------------------------------------------------------------- pu-ct-3 · dividir
   XG.figura('ct-reparte-platos', {
-    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.max, paso: 1, et: 'galletas en cada plato', limita: v => v.a * p.k <= p.n }],
+    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.max, paso: 1, et: 'galletas en cada plato' }],
     ok: (v, p) => v.a === Math.floor(p.n / p.k), sol: p => ({ a: Math.floor(p.n / p.k) }), texto: p => `${Math.floor(p.n / p.k)} por plato y sobran ${p.n % p.k}`, alto: () => 220, ms: 900, pie: 'Reparte lo máximo posible, igual en cada plato.',
     dib(v, K, p, f) {
       const a = R(v.a), w = Math.min(72, 320 / p.k), queda = p.n - a * p.k;
@@ -173,7 +173,7 @@
   });
 
   XG.figura('ct-arma-grupos', {
-    ini: () => ({ g: 0 }), manijas: p => [{ k: 'g', min: 0, max: p.max, paso: 1, et: 'grupos armados', limita: v => v.g * p.d <= p.n }],
+    ini: () => ({ g: 0 }), manijas: p => [{ k: 'g', min: 0, max: p.max, paso: 1, et: 'grupos armados' }],
     ok: (v, p) => v.g === Math.floor(p.n / p.d), sol: p => ({ g: Math.floor(p.n / p.d) }), texto: p => `${Math.floor(p.n / p.d)} grupos y sobran ${p.n % p.d}`, alto: () => 214, ms: 900, pie: 'Arma todos los grupos completos que se pueda.',
     dib(v, K, p, f) {
       const g = R(v.g);

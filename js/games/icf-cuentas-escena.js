@@ -98,10 +98,9 @@
 
   // Canjear: diez unidades por una decena y diez decenas por una centena.
   const queda = (v, p) => [p.c + R(v.b), p.d + R(v.a) - 10 * R(v.b), p.u - 10 * R(v.a)];
-  const sinNegativos = p => v => queda(v, p).every(x => x >= 0);
   XG.figura('mc-canjea', {
     ini: () => ({ a: 0, b: 0 }),
-    manijas: p => [{ k: 'a', min: 0, max: 3, paso: 1, et: '10 unidades → 1 decena', limita: sinNegativos(p) }, { k: 'b', min: 0, max: 3, paso: 1, et: '10 decenas → 1 centena', limita: sinNegativos(p) }],
+    manijas: p => [{ k: 'a', min: 0, max: 3, paso: 1, et: '10 unidades → 1 decena' }, { k: 'b', min: 0, max: 3, paso: 1, et: '10 decenas → 1 centena' }],
     ok: (v, p) => { const [, d, u] = queda(v, p); return d >= 0 && u >= 0 && d <= 9 && u <= 9; },
     sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
     texto: p => { const a = Math.floor(p.u / 10), b = Math.floor((p.d + a) / 10), [c, d, u] = queda({ a, b }, p); return `${c} centenas, ${d} decenas y ${u} unidades: ${miles(100 * c + 10 * d + u)}`; },
@@ -116,7 +115,7 @@
       });
       return h;
     },
-    aviso: (v, p) => (queda(v, p)[2] > 9 ? 'En las unidades quedan 10 o más: junta otras 10 y cámbialas por una decena.' : 'En las decenas quedan 10 o más: 10 decenas hacen una centena.'),
+    aviso: (v, p) => (queda(v, p).some(x => x < 0) ? 'No hay suficientes piezas para tantos canjes: baja uno.' : queda(v, p)[2] > 9 ? 'En las unidades quedan 10 o más: junta otras 10 y cámbialas por una decena.' : 'En las decenas quedan 10 o más: 10 decenas hacen una centena.'),
     bien: (v, p) => { const [c, d, u] = queda(v, p); return `Quedan ${c}, ${d} y ${u}: el número es ${miles(100 * c + 10 * d + u)}.`; },
   });
 
@@ -156,10 +155,9 @@
 
   // Repartir dinero: billetes de 10 mil y de mil; los de 10 que sobran se cambian.
   const rotos = (v, p) => Math.max(0, Math.ceil((p.n * R(v.u) - p.total % 10) / 10));
-  const alcanza = p => v => p.n * (10 * R(v.d) + R(v.u)) <= p.total && p.n * R(v.d) + rotos(v, p) <= Math.floor(p.total / 10);
   XG.figura('mc-billetes', {
     ini: () => ({ d: 0, u: 0 }),
-    manijas: p => [{ k: 'd', min: 0, max: 5, paso: 1, et: 'billetes de 10 mil a cada uno', limita: alcanza(p) }, { k: 'u', min: 0, max: 9, paso: 1, et: 'billetes de mil a cada uno', limita: alcanza(p) }],
+    manijas: p => [{ k: 'd', min: 0, max: 5, paso: 1, et: 'billetes de 10 mil a cada uno' }, { k: 'u', min: 0, max: 9, paso: 1, et: 'billetes de mil a cada uno' }],
     ok: (v, p) => p.n * (10 * v.d + v.u) === p.total, sol: p => { const c = p.total / p.n; return { d: Math.floor(c / 10), u: c % 10 }; },
     texto: p => `$${p.total} \\div ${p.n} = ${p.total / p.n}$`, alto: () => 262, ms: 900, pie: 'Reparte con las dos perillas hasta que no sobre nada.',
     dib(v, K, p, f) {
@@ -177,7 +175,7 @@
       }
       return h + K.f(f, K.t(170, 162, `a cada uno: ${10 * d + u} mil`, p.n * (10 * d + u) === p.total ? 'to' : 'tg'));
     },
-    aviso: (v, p) => `Falta repartir ${p.total - p.n * (10 * v.d + v.u)} mil. Un billete de 10 que sobre se cambia por 10 de mil.`,
+    aviso: (v, p) => (p.n * (10 * v.d + v.u) > p.total ? `No alcanza: así se necesitan ${p.n * (10 * v.d + v.u)} mil y solo hay ${p.total}.` : `Falta repartir ${p.total - p.n * (10 * v.d + v.u)} mil. Un billete de 10 que sobre se cambia por 10 de mil.`),
     bien: (v, p) => `Cada uno recibe ${p.total / p.n} mil: ${p.n} × ${p.total / p.n} = ${p.total}.`,
   });
 

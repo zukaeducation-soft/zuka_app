@@ -96,6 +96,7 @@
         ['A 0 décimas no se le quitan 4: se presta un entero.', { g: 0, n: 'quedan 9 y 10 décimas' }],
         ['A las 10 décimas que prestamos les quitamos 4 y quedan 6 décimas.', { n: '10 − 4 = 6 décimas' }],
         ['Y 9 menos 6 es 3. La devuelta es 3.6 mil.', { c: '3.6', n: 'devuelta: 3.6 mil' }],
+        ['Se entrega con piezas de 5, 1, 0.1 y 0.05 mil: primero la más grande.', { n: 'piezas: 5, 1, 0.1, 0.05' }],
       ], 'La devuelta es lo que pagas menos lo que vale, con los puntos alineados.'),
       xpHaz('casillas', 'Halla cada devuelta, en miles.',
         { filas: [{ tex: '$\\text{pagas 5, vale 3.7}$', r: '1.3' }, { tex: '$\\text{pagas 20, vale 12.25}$', r: '7.75' }], fichas: ['1.3', '7.75', '2.7', '8.25', '2.3'], pista: 'Escribe lo pagado con los mismos decimales y presta.' },
@@ -135,7 +136,7 @@
       xpMira('dibujo', 'Si algo no se reparte justo, lo que sobra se **cambia por décimas** y se sigue.', { dib: frase, v: F0, alto: 195 }, [
         ['Repartimos 15 mil entre 4 personas.', { t: 'repartir 15 entre 4', a: '15 ÷ 4' }],
         ['A cada una 3 enteros: se usan 12 y sobran 3.', { b: '3 y sobran 3' }],
-        ['Los 3 enteros son 30 décimas: 7 por persona y sobran 2.', { b: '30 décimas: 7 c/u', n: 'sobran 2 décimas' }],
+        ['Los 3 enteros son 30 décimas: 7 por persona y sobran 2.', { b: '30 décimas: 7 cada una', n: 'sobran 2 décimas' }],
         ['Las 2 décimas son 20 centésimas: 5 por persona.', { b: '20 centésimas: 5', n: 'ya no sobra nada' }],
         ['Juntamos lo de cada persona: 3 enteros, 7 décimas y 5 centésimas, o sea 3.75 mil.', { c: '3.75' }],
       ], 'Cada vez que sobre algo, se vuelve diez veces más en piezas diez veces más pequeñas.'),

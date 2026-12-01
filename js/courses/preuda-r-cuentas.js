@@ -1,5 +1,5 @@
 // Preuniversitario · mundo «Las Cuatro Cuentas» (spec 2026-12-01-vacios-preuda): el primero de Razonamiento lógico, para quien casi
-// no sabe nada. Columnas, tablas, división y decimales: siete juegos dibujados y de arrastrar (js/games/cuentas-escena.js) por
+// no sabe nada. Columnas, tablas, división y decimales: siete juegos dibujados y de arrastrar (js/games/preuda-cuentas-escena.js) por
 // lección, el último en movimiento, y la zona de examen; después la evaluación del mundo.
 PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
   const P = (game, q, params, explain, hint) => play(game, q, params, explain, { hint });
@@ -63,7 +63,7 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
 
   // ---------------------------------------------------------------------------------------------- pu-ct-2 · tablas y multiplicación
   setLesson('pu-ct-2', [
-    P('ct-estira-rectangulo', 'Estira un rectángulo de **36 casillas** que tenga al menos 2 filas y sea **más ancho que alto**.', { n: 36 },
+    P('ct-estira-rectangulo', 'Estira un rectángulo de **36 casillas** que tenga al menos 2 filas, sea **más ancho que alto** y quepa en la cuadrícula de 10 × 10.', { n: 36 },
       'Con 36 casillas y hasta 10 de ancho solo sirven 4 filas de 9: 4 × 9 = 36. El de 6 por 6 es igual de ancho que de alto.',
       'Piensa qué parejas de números multiplicados dan 36 y descarta las que no cumplen lo demás.'),
     P('ct-todos-rectangulos', 'Toca **todos** los rectángulos que tienen **24** casillas. El primer número son las filas.', {
@@ -71,10 +71,10 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       '3 × 8, 4 × 6, 2 × 12, 1 × 24 y 8 × 3 dan 24. Girar un rectángulo no cambia cuántas casillas tiene.',
       'En cada tarjeta multiplica las filas por las columnas, o suma una fila tantas veces como filas haya.'),
     P('ct-tabla-huecos', 'A este pedazo de la tabla le faltan **cuatro** productos. Complétalos.', {
-      filas: [6, 7, 8], cols: [6, 7, 9], huecos: [[0, 1], [1, 2], [2, 0], [1, 1]], fichas: ['42', '63', '48', '49', '54', '56', '36', '64'],
-      mira: ['Es la fila del 6 con la columna del 7.', 'Fila del 7 y columna del 9: diez sietes menos un siete.', 'Fila del 8 y columna del 6: el doble de 4 × 6.', 'Es siete veces siete: súmale un 7 a seis veces siete.'],
-      trampas: { '1:54': '54 es 6 × 9; aquí la fila es la del 7.', '2:56': '56 es 8 × 7; aquí la columna es la del 6.' }, ok: 'Cada casilla es su fila por su columna.' },
-      'Cada casilla es su fila por su columna: 6 × 7 = 42, 7 × 9 = 63, 8 × 6 = 48 y 7 × 7 = 49.',
+      filas: [6, 7, 8], cols: [6, 7, 9], huecos: [[0, 2], [1, 2], [2, 0], [1, 1]], fichas: ['42', '63', '48', '49', '54', '56', '36', '64'],
+      mira: ['Es la fila del 6 con la columna del 9: diez seises menos un seis.', 'Fila del 7 y columna del 9: diez sietes menos un siete.', 'Fila del 8 y columna del 6: el doble de 4 × 6.', 'Es siete veces siete: súmale un 7 a seis veces siete.'],
+      trampas: { '1:56': '56 es 7 × 8; aquí la columna es la del 9.', '2:56': '56 es 8 × 7; aquí la columna es la del 6.' }, ok: 'Cada casilla es su fila por su columna.' },
+      'Cada casilla es su fila por su columna: 6 × 9 = 54, 7 × 9 = 63, 8 × 6 = 48 y 7 × 7 = 49.',
       'Mira el número de la izquierda y el de arriba. Si no recuerdas un producto, súmalo desde un vecino que ya esté escrito.'),
     P('ct-dobla-tabla', 'La tabla del 8 sale **doblando**: halla dos veces 7, luego el doble y luego el doble del doble.', {
       b: 7, g: [2, 4, 8], et: ['2 veces', '4 veces', '8 veces'], ops: ['→', '→'], metas: ['14', '28', '56'], fichas: ['14', '28', '56', '16', '21', '54'],
@@ -147,7 +147,7 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       'Una división está bien si divisor × cociente + residuo da el número y además el residuo es menor que el divisor.',
       'Revisa dos cosas en cada una: que al juntar los grupos y lo que sobra salga el número, y que lo que sobra no alcance para otro grupo.'),
     P('ct-que-hago-residuo', 'La misma clase de cuenta pide cosas distintas. Pon la respuesta de cada historia.', {
-      et: ['Carros de 4 para 50 niños', 'Cubetas llenas: 50 huevos de a 6', 'Sobran: 50 fichas en grupos de 8', 'Billetes de mil: 50 entre 4'],
+      et: ['Carros de 4 para 50 niños', 'Cubetas llenas: 50 huevos de a 6', 'Sobran: 50 fichas en grupos de 8', 'Mil por persona: 50 mil entre 4'],
       metas: ['13', '8', '2', '12'], fichas: ['13', '8', '2', '12', '14', '9', '6'],
       mira: ['Todos deben ir: mira si los que sobran necesitan otro carro.', 'Solo cuentan las cubetas que quedan completas.', 'Aquí se pregunta lo que sobra, no cuántos grupos salen.', 'Billetes enteros para cada uno, sin pasarse.'],
       trampas: { '0:12': 'En 12 carros caben 48: dos niños quedan sin puesto.', '1:9': 'Nueve cubetas llenas necesitarían 54 huevos.' }, ok: 'La historia decide qué hacer con lo que sobra.' },
@@ -183,16 +183,16 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       casos: [
         { t: '0.5 es mayor que 0.45', si: true },
         { t: '0.30 vale lo mismo que 0.3', si: true },
-        { t: '2.05 es mayor que 2.5', si: false, no: '2.05 no tiene décimos y 2.5 tiene cinco: es menor.' },
-        { t: '1.2 + 0.08 = 1.28', si: true },
-        { t: '0.7 es menor que 0.19', si: false, no: '0.7 son 70 centésimos y 0.19 son solo 19.' },
-        { t: '3.4 + 0.6 = 3.10', si: false, no: 'Cuatro décimos y seis décimos completan un entero: da 4.' },
-      ], falta: 'Falta una verdadera: iguala la cantidad de cifras después del punto.', ok: 'Se compara y se suma décimos con décimos y centésimos con centésimos.' },
-      '0.5 = 0.50, que es más que 0.45; 0.30 y 0.3 son lo mismo; y 1.2 + 0.08 = 1.28.',
+        { t: '2.05 es mayor que 2.5', si: false, no: '2.05 no tiene décimas y 2.5 tiene cinco: es menor.' },
+        { t: '1.30 vale lo mismo que 1.3', si: true },
+        { t: '0.7 es menor que 0.19', si: false, no: '0.7 son 70 centésimas y 0.19 son solo 19.' },
+        { t: '0.09 es mayor que 0.1', si: false, no: '0.09 son 9 centésimas y 0.1 son 10: es menor.' },
+      ], falta: 'Falta una verdadera: iguala la cantidad de cifras después del punto.', ok: 'Se comparan décimas con décimas y centésimas con centésimas.' },
+      '0.5 = 0.50, que es más que 0.45; 0.30 y 0.3 son lo mismo, igual que 1.30 y 1.3.',
       'Escribe los dos números con la misma cantidad de cifras después del punto, agregando ceros al final.'),
     P('ct-alinea-puntos', 'Para sumar **12.4 + 3.75**, desliza el número de abajo hasta que las columnas queden bien.', { a: '12.4', b: '3.75', suma: '16.15' },
-      'Con punto debajo de punto quedan décimos con décimos: 12.40 + 3.75 = 16.15.',
-      'Cada columna debe juntar cifras del mismo tamaño: unidades con unidades y décimos con décimos.'),
+      'Con punto debajo de punto quedan décimas con décimas: 12.40 + 3.75 = 16.15.',
+      'Cada columna debe juntar cifras del mismo tamaño: unidades con unidades y décimas con décimas.'),
     P('ct-devuelta-monedas', 'Pagas con **20 mil** una compra de **13.65 mil**. Arma la devuelta con la **menor** cantidad de piezas.', { paga: 20, vale: 13.65, max: [3, 4, 9, 3] },
       '20 − 13.65 = 6.35 mil: un billete de 5, uno de 1, tres monedas de 0.1 y una de 0.05.',
       'Halla primero cuánto va de lo que cuesta a lo que pagaste, y empieza por la pieza más grande que quepa.'),
@@ -202,10 +202,10 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       trampas: { '3:20': 'La mitad de 0.4 es más pequeña que 0.4: no puede dar 20.' }, ok: '2 + 0.4 + 1 + 0.2 = 3.6 metros cuadrados.' },
       '1 × 2 = 2, 1 × 0.4 = 0.4, 0.5 × 2 = 1 y 0.5 × 0.4 = 0.2: en total 3.6 metros cuadrados.',
       'Cada bloque es su lado izquierdo por su borde de arriba. Multiplicar por 0.5 es sacar la mitad.'),
-    P('ct-reparte-decimales', 'Reparte **27 mil** entre **6** personas, cambiando en décimos lo que sobre.', {
-      n: 6, et: ['enteros', 'sobran', 'décimos', 'c/u', 'total'], ops: ['→', '→', '→', '→'], metas: ['4', '3', '30', '5', '4.5'], fichas: ['4', '3', '30', '5', '4.5', '4.3', '0.3', '27'],
-      mira: ['Cuántos miles enteros recibe cada una de las seis.', 'Resta de 27 lo que ya se entregó.', 'Cada mil que sobra se cambia por diez décimos.', 'Reparte los décimos entre las seis personas.', 'Junta los enteros y los décimos de cada persona.'], ok: 'Cada persona recibe 4.5 mil.' },
-      '6 × 4 = 24 y sobran 3 mil, que son 30 décimos: 5 para cada una. En total 4.5 mil.',
+    P('ct-reparte-decimales', 'Reparte **27 mil** entre **6** personas, cambiando en décimas lo que sobre.', {
+      n: 6, et: ['enteros', 'sobran', 'décimas', 'cada una', 'total'], ops: ['→', '→', '→', '→'], metas: ['4', '3', '30', '5', '4.5'], fichas: ['4', '3', '30', '5', '4.5', '4.3', '0.3', '27'],
+      mira: ['Cuántos miles enteros recibe cada una de las seis.', 'Resta de 27 lo que ya se entregó.', 'Cada mil que sobra se cambia por diez décimas.', 'Reparte las décimas entre las seis personas.', 'Junta los enteros y las décimas de cada persona.'], ok: 'Cada persona recibe 4.5 mil.' },
+      '6 × 4 = 24 y sobran 3 mil, que son 30 décimas: 5 para cada una. En total 4.5 mil.',
       'Primero entrega miles enteros. Lo que no alcance se cambia por piezas diez veces más pequeñas y se reparte otra vez.'),
     P('ct-punto-estima', 'Las cifras ya están: pon cada resultado con el punto en su lugar **estimando** su tamaño.', {
       et: ['6.2 × 3.1: cifras 1922', '0.48 × 52: cifras 2496', '98.4 ÷ 4: cifras 246', '0.5 × 0.7: cifras 35'],
@@ -217,7 +217,7 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
     P('ct-lanza-decimal', 'Salta en la recta hasta cada resultado con decimales. Puedes fallar **una** vez.', {
       tiros: [
         { q: 'Primer salto', s: '1.4 + 0.85', c: '1.4 + 0.85', r: 2.25 },
-        { q: 'Segundo salto', s: '5 − 1.7', c: '5 - 1.7', r: 3.3, e: { '4.3': 'Cayó en 4.3: faltó descontar el entero que se rompió en décimos.' } },
+        { q: 'Segundo salto', s: '5 − 1.7', c: '5 - 1.7', r: 3.3, e: { '4.3': 'Cayó en 4.3: faltó descontar el entero que se rompió en décimas.' } },
         { q: 'Tercer salto', s: '0.6 × 4', c: '0.6 \\cdot 4', r: 2.4 },
       ] },
       '1.4 + 0.85 = 2.25, 5 − 1.7 = 3.3 y 0.6 × 4 = 2.4.',
@@ -228,9 +228,9 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       '3 × 4.5 = 13.5; con el estuche son 22.25; y 30 − 22.25 = 7.75 mil.',
       'Primero lo que cuestan las cosas repetidas, después se suma lo demás con punto debajo de punto y al final se resta del pago.'),
     err('Una cinta de 9 m se corta en 4 partes iguales. ¿Cuánto mide cada parte?',
-      ['A cada parte le tocan 2 m enteros y sobra 1 m', 'El metro que sobra son 10 décimos', 'De los 10 décimos van 2 a cada parte y sobran 2 décimos', 'Cada parte mide 2.2 m y los 2 décimos ya no se pueden repartir'], 3,
-      ['Los 2 décimos son 20 centésimos, 5 por parte: mide 2.25 m', 'Los 2 décimos se le dan a una parte: mide 2.4 m', 'Los 2 décimos se botan y cada parte mide 2.1 m'],
-      'Lo que sobra se cambia por piezas diez veces más pequeñas: 20 centésimos entre 4 son 5. Cada parte mide 2.25 m.',
+      ['A cada parte le tocan 2 m enteros y sobra 1 m', 'El metro que sobra son 10 décimas', 'De los 10 décimas van 2 a cada parte y sobran 2 décimas', 'Cada parte mide 2.2 m y los 2 décimas ya no se pueden repartir'], 3,
+      ['Los 2 décimas son 20 centésimas, 5 por parte: mide 2.25 m', 'Los 2 décimas se le dan a una parte: mide 2.4 m', 'Los 2 décimas se botan y cada parte mide 2.1 m'],
+      'Lo que sobra se cambia por piezas diez veces más pequeñas: 20 centésimas entre 4 son 5. Cada parte mide 2.25 m.',
       'Cuando sobra algo, ¿se puede cambiar por piezas más pequeñas y seguir repartiendo?'),
     opc('Una bebida cuesta 2.4 mil y un pan cuesta 0.85 mil. Si se compran 2 bebidas y 4 panes, ¿cuánto se paga en total?',
       ['3.25 mil', '6.5 mil', '19.5 mil', '8.2 mil'], 3,
@@ -239,7 +239,7 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
   ]);
 
   // ------------------------------------------------------------------------------------------------------------------- evaluación
-  setExam('pu-cuentas', 'Cuentas desde cero', [
+  setExam('pu-cuentas', 'Las Cuatro Cuentas', [
     ['pu-ct-1', 'En una suma, lo que pasa de 9 viaja a la columna de la izquierda.',
       P('ct-cifra-escondida', 'A esta suma le faltan **tres** cifras. Ponlas.', {
         filas: [['5', '?', '8'], ['1', '4', '?'], ['?', '2', '3']], sg: '+', metas: ['7', '5', '7'], fichas: ['7', '5', '7', '2', '8', '6'],
@@ -287,14 +287,14 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
       P('ct-punto-estima', 'Pon cada resultado con su punto.', {
         et: ['4.9 × 6.1: cifras 2989', '0.9 × 45: cifras 405', '63 ÷ 6: cifras 105', '0.3 × 0.4: cifras 12'],
         metas: ['29.89', '40.5', '10.5', '0.12'], fichas: ['29.89', '40.5', '10.5', '0.12', '298.9', '4.05', '1.05', '1.2'],
-        mira: ['Está cerca de 5 veces 6.', 'Es casi todo el 45.', 'Está cerca de 60 entre 6.', 'Tres décimos de 0.4 son menos que 0.4.'], ok: 'Los tamaños redondos ubican el punto.' },
+        mira: ['Está cerca de 5 veces 6.', 'Es casi todo el 45.', 'Está cerca de 60 entre 6.', 'Tres décimas de 0.4 son menos que 0.4.'], ok: 'Los tamaños redondos ubican el punto.' },
         '29.89, 40.5, 10.5 y 0.12.', 'Redondea, calcula de cabeza y compara tamaños.')],
     ['pu-ct-4', 'La devuelta es lo pagado menos lo que vale, y se arma de mayor a menor.',
       P('ct-devuelta-monedas', 'Pagas con **10 mil** algo de **3.8 mil**. Arma la devuelta con **pocas** piezas.', { paga: 10, vale: 3.8, max: [1, 4, 9, 3] },
         '10 − 3.8 = 6.2 mil: un billete de 5, uno de 1 y dos monedas de 0.1.', 'Resta primero y empieza por la pieza más grande que quepa.')],
-    ['pu-ct-4', 'En decimales se divide igual: lo que sobra se vuelve décimos.',
+    ['pu-ct-4', 'En decimales se divide igual: lo que sobra se vuelve décimas.',
       opc('Tres amigos pagan en partes iguales una cuenta de 40.5 mil. ¿Cuánto pone cada uno de ellos?', ['13.05 mil', '135 mil', '13.5 mil', '12.5 mil'], 2,
-        '40.5 entre 3: 13 mil cada uno y sobran 1.5, que dan 0.5 más: 13.5 mil.', 'Reparte los enteros y después lo que sobre, en décimos.')],
+        '40.5 entre 3: 13 mil cada uno y sobran 1.5, que dan 0.5 más: 13.5 mil.', 'Reparte los enteros y después lo que sobre, en décimas.')],
   ]);
   diez('pu-cuentas');
 });

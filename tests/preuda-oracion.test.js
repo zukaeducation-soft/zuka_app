@@ -60,7 +60,7 @@ test('escenas propias: cada fila tiene su aviso, no nace resuelta y un solo camb
   const coma = ex('pu-os-2', 'mueve-coma');
   assert.equal(GAMES['mueve-coma'].grade(GAMES['mueve-coma'].solve(coma.params), coma.params).solution, 'Espere, no cruce. Vamos a pintar, niños.');
   const solo = ex('pu-os-3', 'mueve-solo');
-  assert.match(GAMES['mueve-solo'].texto(solo.params), /^Solo los entrenadores abren la reja\. Los vecinos pintan solo la reja\. Salomé solo barre la cancha\.$/);
+  assert.match(GAMES['mueve-solo'].texto(solo.params), /^Solo los entrenadores abren la reja\. Los vecinos pintan solo la reja\. Los adultos juegan solo de noche\.$/);
   // Cada hueco dibuja algo distinto de los demás.
   for (const f of coma.params.filas) assert.equal(new Set(Object.values(f.vistas).map(v => JSON.stringify(v))).size, f.palabras.length);
 });

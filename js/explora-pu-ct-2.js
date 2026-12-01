@@ -21,9 +21,9 @@
   };
   // Multiplicación en columnas: a por b, con las filas parciales que se van mostrando.
   const colum = (a, b, p1, p2, tot) => (v, K) => {
-    let h = K.t(170, 18, v.t || '', 'ta') + K.t(230, 48, a, 'B', 'end') + K.t(230, 80, `× ${b}`, 'B', 'end') + K.l(130, 92, 244, 92);
-    h += K.f(v.k1, K.t(230, 120, p1, 'B', 'end')) + K.f(v.k2, K.t(230, 150, p2, 'B', 'end') + K.l(130, 160, 244, 160)) + K.f(v.k3, K.t(230, 188, tot, 'B to', 'end'));
-    h += K.f(v.k1, K.t(255, 118, v.e1 || '', 's tm', 'start')) + K.f(v.k2, K.t(255, 148, v.e2 || '', 's tm', 'start'));
+    let h = K.t(170, 18, v.t || '', 'ta') + K.t(230, 48, a, 'B', 'end') + K.t(230, 86, `× ${b}`, 'B', 'end') + K.l(130, 97, 244, 97);
+    h += K.f(v.k1, K.t(230, 124, p1, 'B', 'end')) + K.f(v.k2, K.t(230, 158, p2, 'B', 'end') + K.l(130, 167, 244, 167)) + K.f(v.k3, K.t(230, 196, tot, 'B to', 'end'));
+    h += K.f(v.k1, K.t(255, 122, v.e1 || '', 's tm', 'start')) + K.f(v.k2, K.t(255, 156, v.e2 || '', 's tm', 'start'));
     return h + K.t(70, 60, v.n || '', 's tg');
   };
   const V = { f: 0, c: 0, g: 0, t: '', r: '', n: '' };
@@ -121,14 +121,14 @@
         fichas: ['100', '30', '50', '15', '195', '8', '180'], meta: ['100', '30', '50', '15', '195'], alto: 150, pista: 'Cada bloque es un lado por el otro; el total junta los cuatro.' },
         '100 + 30 + 50 + 15 = 195.')],
     ['Paso a paso: por columnas',
-      xpMira('dibujo', 'La forma escrita hace lo mismo que los bloques, **fila por fila**. Empecemos con 34 × 6.', { dib: colum(34, 6, 24, 180, 204), v: C0, alto: 205 }, [
+      xpMira('dibujo', 'La forma escrita hace lo mismo que los bloques, **fila por fila**. Empecemos con 34 × 6.', { dib: colum(34, 6, 24, 180, 204), v: C0, alto: 208 }, [
         ['34 son 30 y 4. El 6 multiplica a cada parte.', { t: '34 × 6' }],
         ['Primero las sueltas: 6 × 4 = 24.', { k1: 1, e1: '6 × 4' }],
         ['Luego las decenas: 6 × 30 = 180.', { k2: 1, e2: '6 × 30' }],
         ['Se suman las dos filas: 24 + 180 = 204.', { k3: 1, n: 'total' }],
         ['En la forma corta se escribe 4 y se lleva 2 para las decenas.', { n: 'llevo 2' }],
       ], 'Cada cifra multiplica por separado y las filas se suman.'),
-      xpMira('dibujo', 'Ahora con **dos cifras** abajo: 32 × 24. La cifra de las decenas vale diez veces más.', { dib: colum(32, 24, 128, 640, 768), v: C0, alto: 205 }, [
+      xpMira('dibujo', 'Ahora con **dos cifras** abajo: 32 × 24. La cifra de las decenas vale diez veces más.', { dib: colum(32, 24, 128, 640, 768), v: C0, alto: 208 }, [
         ['32 × 24: el 24 son 4 sueltas y 2 decenas.', { t: '32 × 24' }],
         ['Primera fila: 32 por las 4 sueltas, que da 128.', { k1: 1, e1: '32 × 4' }],
         ['Segunda fila: 32 por 20, no por 2. Da 640.', { k2: 1, e2: '32 × 20' }],
@@ -173,7 +173,7 @@
         { filas: [{ tex: '$6 \\cdot 5$', r: '30' }, { tex: '$14 \\cdot 11$', r: '154' }, { tex: '$50 \\cdot 30$', r: '1500' }], fichas: ['30', '154', '1500', '11', '140', '150'], pista: 'Cuenta grupos, parte en bloques y mira los ceros.' },
         '30, 154 y 1500.')],
     ['Ahora sí, un problema',
-      xpHaz('fichas', 'En una bodega hay 18 estantes con 15 cajas cada uno. Ya salieron 5 estantes completos. Pon las cajas por estante usadas, los estantes que quedan y las cajas que quedan.', {
+      xpHaz('fichas', 'En una bodega hay 18 estantes con 15 cajas cada uno. Ya salieron 5 estantes completos. Pon las cajas que salieron, los estantes que quedan y las cajas que quedan.', {
         slots: [{ x: 60, y: 58, w: 96, et: 'salieron' }, { x: 170, y: 58, w: 96, et: 'quedan estantes' }, { x: 280, y: 58, w: 96, et: 'quedan cajas' }], fichas: ['75', '13', '195', '270', '23', '85'], meta: ['75', '13', '195'], alto: 106, pista: 'Multiplica los estantes por las cajas de cada uno, primero los que salieron y luego los que quedan.' },
         'Salieron 5 · 15 = 75; quedan 18 − 5 = 13 estantes y 13 · 15 = 195 cajas.')],
   ], 'Filas por columnas: se apoya en tablas fáciles, se parte en bloques y se estima el tamaño.');
