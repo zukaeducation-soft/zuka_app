@@ -19,7 +19,7 @@
   reto('medidas-2', ['ari-medidas-1', 'ari-medidas-3'], 2, 'La caminata al mirador', 'Convierte, reparte y suma',
     'Un grupo camina 8 000 metros hasta un mirador. Anda dos horas a ritmo parejo y además descansa 25 minutos.', [
     ['En kilómetros', 'Del metro al kilómetro se suben tres escalones de la tabla.', 'md-tabla-punto',
-      'En la tabla están los **8000 m** del camino. Corre el punto para leerlos en **kilómetros**.', { n: '8000', de: 'm', a: 'km', us: UNIDADES }, '$8\\,000 \\div 1\\,000 = 8$ km.',
+      'En la tabla están los **8 000 m** del camino. Corre el punto para leerlos en **kilómetros**.', { n: '8000', de: 'm', a: 'km', us: UNIDADES }, '$8\\,000 \\div 1\\,000 = 8$ km.',
       ['El punto va justo después de la columna del kilómetro.', 'Mil metros forman un kilómetro.'], '8 000 m ÷ 1 000 = 8'],
     ['El ritmo', 'La distancia se reparte por igual entre las horas caminadas.', 'md-rapidez-hora',
       'Caminan **8 km** en **2 horas**. ¿Cuántos kilómetros hacen en cada hora?', { d: 8, t: 2, max: 12 }, '$8 \\div 2 = 4$ km/h.',

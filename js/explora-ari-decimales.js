@@ -516,7 +516,7 @@
         ['Los puntos suspensivos dicen que sigue para siempre: 0.444…', { n: 6, b: 'nunca termina' }],
         ['Lo que se repite es el **período** y se marca con una raya encima.', { raya: 1, b: 'período: 4' }],
         ['En 5 entre 11 se repite un grupo de dos cifras: 45.', { a: '5 ÷ 11', s: '454545', largo: 2, b: 'período: 45', c: 'los restos se turnan' }],
-        ['En cambio, si el de abajo cabe en 10, 100 o 1000, el decimal sí termina.', { b: 'como 1/4 = 25/100', c: 'esos decimales se acaban' }],
+        ['Ya simplificada, si el número de abajo divide exacto a 10, 100 o 1000, el decimal termina.', { b: 'como 1/4 = 25/100', c: 'esos decimales se acaban' }],
       ], 'Si el resto se repite, las cifras también: ese grupo es el período.'),
       xpHaz('casillas', '¿Cuál es el **período** de cada decimal?',
         { filas: [{ tex: '$0.636363\\ldots$', r: '63' }, { tex: '$0.1666\\ldots$', r: '6' }], fichas: ['63', '6', '36', '1', '16'], pista: 'Busca el grupo más corto que vuelve sin fin; algunas cifras del principio pueden salir una sola vez.' },
@@ -575,8 +575,8 @@
     'La vuelta en la tienda': ['de-vuelta-saltos', 'de-tiquete-tienda'], 'Estimar antes de pagar': ['de-alcanza-plata'], 'Ahora sí, un problema': ['de-sirve-jarra'],
   };
   EXPLORA['ari-decimales-3'].practica = {
-    'Por 10, 100 y 1000': ['corre-coma', 'de-cuentas-iguales'], 'Por un decimal: contar cuadritos': ['de-area-decimal'], 'Dónde va el punto': ['de-punto-producto', 'de-agranda-achica'],
-    'Dividir entre un decimal': ['de-corre-los-dos'], 'Cuántas veces cabe': ['de-cuantas-caben'], 'Ahora sí, un problema': ['de-cohete-cuenta'],
+    'Por 10, 100 y 1000': ['corre-coma', 'de-cuentas-iguales'], 'Por un decimal: contar cuadritos': ['de-area-decimal'], 'Dónde va el punto': ['de-punto-producto'],
+    'Dividir entre un decimal': ['de-corre-los-dos'], 'Cuántas veces cabe': ['de-cuantas-caben', 'de-agranda-achica'], 'Ahora sí, un problema': ['de-cohete-cuenta'],
   };
   EXPLORA['ari-decimales-4'].practica = {
     'De fracción a decimal': ['de-amplifica-cien', 'fraccion-decimal'], 'Decimales que no terminan': ['de-sombrero-periodo', 'de-acaba-repite'], 'Potencias de diez': ['saltos-de-diez'],

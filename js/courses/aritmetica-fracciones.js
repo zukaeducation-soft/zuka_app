@@ -34,7 +34,7 @@ ARI_MUNDOS.push((() => {
       trampas: { '0:3/5': 'Abajo van todas las partes de la barra, no solo las que quedaron sin pintar.', '1:1/6': 'Ese número es lo que quedó sin pintar.', '2:5/6': 'La unidad es un solo círculo, que está en 3 partes, no en 6.' }, ok: 'El denominador sale de una unidad; el numerador cuenta lo pintado.' },
       'La barra tiene 3 de 8 partes; el círculo, 5 de 6; y en el último hay 5 tercios, más que un entero: $\\tfrac{5}{3}$.',
       'El número de abajo sale de cuántas partes iguales tiene **una** unidad. El de arriba cuenta las pintadas.'),
-    x('fr-mixto', 'Un domicilio llega con $\\tfrac{11}{4}$ de pizza: son **11** porciones de un cuarto. Arma las **pizzas completas** y las porciones **sueltas**, sin que sobren sueltas para otra pizza.', { n: 11, d: 4, maxE: 4 },
+    x('fr-mixto', 'Un domicilio llega con $\\tfrac{11}{4}$ de pizza: son **11** porciones de un cuarto. Arma las **pizzas completas** y las porciones **sueltas**, sin que sobren sueltas para otra pizza.', { n: 11, d: 4, maxE: 4, cosa: 'pizzas' },
       'Cada pizza completa gasta 4 porciones: $11 = 2 \\cdot 4 + 3$. Son 2 pizzas y 3 cuartos: $2\\,\\tfrac{3}{4}$.',
       'Cuenta cuántos grupos de 4 porciones se pueden formar con 11 y cuántas porciones sobran.'),
     x('fr-tiro-saltos', 'La rana salta pedazos iguales desde el 0. Estira hasta **cuántos saltos** necesita para llegar a la meta. Puedes fallar **una** vez.', { tiros: [
@@ -120,8 +120,8 @@ ARI_MUNDOS.push((() => {
     x('fr-tiro-suma', 'Llena el frasco hasta el resultado de la cuenta. Puedes fallar **una** vez.', { tiros: [
       { q: '¿Cuántos **sextos** son $\\tfrac{1}{3} + \\tfrac{1}{6}$?', d: 6, a: 2, b: 1, c: '\\tfrac{2}{6} + \\tfrac{1}{6} = \\tfrac{3}{6}' },
       { q: '¿Cuántos **octavos** son $\\tfrac{3}{4} - \\tfrac{1}{8}$?', d: 8, a: 6, b: -1, c: '\\tfrac{6}{8} - \\tfrac{1}{8} = \\tfrac{5}{8}' },
-      { q: '¿Cuántos **décimos** son $\\tfrac{2}{5} + \\tfrac{3}{10}$?', d: 10, a: 4, b: 3, c: '\\tfrac{4}{10} + \\tfrac{3}{10} = \\tfrac{7}{10}' }] },
-      '$\\tfrac13 = \\tfrac26$ da $\\tfrac36$; $\\tfrac34 = \\tfrac68$ da $\\tfrac58$; y $\\tfrac25 = \\tfrac{4}{10}$ da $\\tfrac{7}{10}$.',
+      { q: '¿Cuántos **décimos** son $\\tfrac{1}{2} + \\tfrac{1}{10}$?', d: 10, a: 5, b: 1, c: '\\tfrac{5}{10} + \\tfrac{1}{10} = \\tfrac{6}{10}' }] },
+      '$\\tfrac13 = \\tfrac26$ da $\\tfrac36$; $\\tfrac34 = \\tfrac68$ da $\\tfrac58$; y $\\tfrac12 = \\tfrac{5}{10}$ da $\\tfrac{6}{10}$.',
       'Primero cambia la fracción que no está en el tamaño de las rayas; después suma o resta los de arriba.'),
   ]);
 
@@ -133,7 +133,7 @@ ARI_MUNDOS.push((() => {
     x('fr-veces', 'Para un jugo se echan **4** vasos de $\\tfrac{2}{5}$ de litro cada uno. Mueve la perilla hasta llenar las jarras con **todo** el jugo, medido en quintos de litro.', { a: [2, 5], m: 4 },
       '$4 \\cdot \\tfrac{2}{5} = \\tfrac{8}{5}$ de litro: la primera jarra queda llena (5 quintos) y la segunda con 3 quintos.',
       'Cada vaso aporta la misma cantidad de quintos. Cuenta los quintos de los cuatro vasos.'),
-    x('parte-de-parte', 'En un lote, $\\tfrac{3}{5}$ tienen árboles frutales y $\\tfrac{3}{4}$ **de los frutales** son naranjos. Marca los naranjos.', { cols: 5, filas: 4, de: [3, 5], parte: [3, 4] },
+    x('parte-de-parte', 'Una finca está partida en 20 lotes iguales. $\\tfrac{3}{5}$ de los lotes tienen árboles frutales y $\\tfrac{3}{4}$ **de los frutales** son naranjos. Marca los naranjos.', { cols: 5, filas: 4, de: [3, 5], parte: [3, 4] },
       '$\\tfrac{3}{4} \\cdot \\tfrac{3}{5} = \\tfrac{9}{20}$: 9 de las 20 casillas del lote.',
       'Primero ubica los frutales en el lote y, solo dentro de ellos, toma los tres cuartos.'),
     x('fr-producto', 'Multiplica $\\tfrac{5}{6} \\cdot \\tfrac{3}{10}$: arrastra el número de **arriba**, el de **abajo** y la fracción **simplificada**.', {
@@ -221,7 +221,7 @@ ARI_MUNDOS.push((() => {
       '24 se divide entre 6 y entre 8: $\\tfrac16 = \\tfrac{4}{24}$ y $\\tfrac38 = \\tfrac{9}{24}$.', 'Busca el primer número que se divide exacto entre los dos de abajo.')],
     ['ari-fracciones-3', 'Los mixtos se pasan a pedazos del mismo tamaño antes de sumar.', x('fr-cinta', 'De **3 metros** de cable se usan $1\\,\\tfrac{1}{3}$ m y $\\tfrac{1}{2}$ m. Marca hasta dónde llega **lo usado**.', { d: 6, hi: 3, u: [8, 3], t: ['8/6', '3/6'] },
       '$1\\,\\tfrac13 = \\tfrac{8}{6}$ y $\\tfrac12 = \\tfrac{3}{6}$: juntos $\\tfrac{11}{6}$ de metro.', 'Cada marca es un sexto de metro. Pasa las dos medidas a sextos.')],
-    ['ari-fracciones-4', 'Dividir es preguntar cuántas veces cabe.', x('fr-cabe', 'Hay $\\tfrac{3}{2}$ litros de leche y pocillos de $\\tfrac{3}{10}$ de litro. ¿Cuántos pocillos se llenan?', { a: [3, 2], b: [3, 10], max: 10 },
+    ['ari-fracciones-4', 'Dividir es preguntar cuántas veces cabe.', x('fr-cabe', 'Hay $\\tfrac{3}{2}$ litros de leche y pocillos de $\\tfrac{3}{10}$ de litro. ¿Cuántos pocillos se llenan?', { a: [3, 2], b: [3, 10], max: 10, vaso: 'pocillo' },
       '$\\tfrac32 = \\tfrac{15}{10}$ y $15 \\div 3 = 5$ pocillos.', 'Pasa la leche a décimos de litro.')],
     ['ari-fracciones-4', 'Al multiplicar: arriba por arriba, abajo por abajo, y se simplifica.', x('fr-producto', 'Multiplica $\\tfrac{4}{9} \\cdot \\tfrac{3}{8}$.', {
       a: [4, 9], b: [3, 8], metas: ['12', '72', '1/6'], fichas: ['12', '72', '1/6', '7', '17', '32/27'],

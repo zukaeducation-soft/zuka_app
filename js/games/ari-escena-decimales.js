@@ -238,10 +238,10 @@
   // Lo que falta para llenar la jarra.  params { hay, meta, max (centésimas de litro), paso }  v { x }
   fig('de-jarra-falta', {
     ini: () => ({ x: 0 }),
-    manijas: p => [{ k: 'x', min: 0, max: p.max - p.hay, paso: p.paso, et: 'centilitros que echas' }],
+    manijas: p => [{ k: 'x', min: 0, max: p.max - p.hay, paso: p.paso, et: 'centésimas de litro que echas' }],
     ok: (v, p) => v.x === p.meta - p.hay, sol: p => ({ x: p.meta - p.hay }),
     texto: p => `$${corto(p.meta, 2)} - ${corto(p.hay, 2)} = ${corto(p.meta - p.hay, 2)}$ L`,
-    alto: () => 232, ms: 1500, pie: 'Elige cuánto echar. 100 centilitros son 1 litro.',
+    alto: () => 232, ms: 1500, pie: 'Elige cuánto echar. 100 centésimas de litro son 1 litro.',
     dib(v, K, p, f) {
       const Y = c => 166 - Math.min(p.max, c) / p.max * 148, x = R(v.x);
       let h = K.r(92, 14, 84, 152, 'fc', 8) + K.r(94, Y(p.hay), 80, 166 - Y(p.hay), 'fa', 3);
@@ -563,18 +563,21 @@
     if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
     return s.replace(/^0+(?=\d)/, '');
   };
+  // Para mostrar: los miles con espacio (25 000); en TeX, con espacio fino.
+  const miles = s => String(s).replace(/^\d{4,}(?=\.|$)/, x => x.replace(/\B(?=(\d{3})+$)/g, ' '));
+  const milesTex = s => miles(s).replace(/ /g, '\\,');
   fig('de-exponente-diez', {
     ini: () => ({ e: 0 }),
     manijas: p => [{ k: 'e', min: p.lo, max: p.hi, paso: 1, et: 'exponente del 10' }],
     ok: (v, p) => v.e === p.e, sol: p => ({ e: p.e }),
-    texto: p => `$${p.n} = ${p.m} \\times 10^{${p.e}}$`,
+    texto: p => `$${milesTex(p.n)} = ${p.m} \\times 10^{${p.e}}$`,
     alto: () => 204, ms: 1300, pie: 'Mueve el exponente.',
     dib(v, K, p, f) {
       const e = R(v.e), sale = corre(p.m, R(e * Math.min(1, f)));
-      let h = K.t(170, 30, p.n, 'B ta') + K.t(170, 52, 'se quiere escribir así:', 's tm') + K.r(70, 62, 200, 44, 'fc', 10) + K.t(170, 92, `${p.m} × 10${SUP(e)}`, 'b');
-      return h + K.f(f * 3, K.t(170, 130, `eso vale ${sale}`, `b ${f >= 1 ? (e === p.e ? 'to' : 'tg') : 'tm'}`));
+      let h = K.t(170, 30, miles(p.n), 'B ta') + K.t(170, 52, 'se quiere escribir así:', 's tm') + K.r(70, 62, 200, 44, 'fc', 10) + K.t(170, 92, `${p.m} × 10${SUP(e)}`, 'b');
+      return h + K.f(f * 3, K.t(170, 130, `eso vale ${miles(sale)}`, `b ${f >= 1 ? (e === p.e ? 'to' : 'tg') : 'tm'}`));
     },
-    lee: (v, p) => `$${p.m} \\times 10^{${R(v.e)}} = ${corre(p.m, R(v.e))}$`,
+    lee: (v, p) => `$${p.m} \\times 10^{${R(v.e)}} = ${milesTex(corre(p.m, R(v.e)))}$`,
     aviso: (v, p) => (Math.sign(v.e) !== Math.sign(p.e) ? 'Mira si el número es mayor que 10 o menor que 1: eso decide el signo.'
       : Math.abs(v.e) > Math.abs(p.e) ? 'El punto corrió lugares de más.' : 'Al punto le faltó correr lugares.'),
     bien: (v, p) => `El punto corre ${Math.abs(p.e)} lugares a la ${p.e > 0 ? 'derecha' : 'izquierda'}.`,
@@ -584,8 +587,8 @@
   const metasN = p => [p.m, M(p.e)];
   rot('de-arma-cientifica', {
     slots: () => [{ x: 108, y: 104, w: 80, h: 40 }, { x: 262, y: 80, w: 56, h: 36 }], fichas: p => [...metasN(p), ...p.extra], metas: metasN,
-    texto: p => `$${p.n} = ${p.m} \\times 10^{${p.e}}$`, alto: () => 132,
-    fondo: (K, p) => K.t(170, 32, p.n, 'B ta') + K.t(44, 110, '=', 'b') + K.t(196, 110, '× 10', 'b'),
+    texto: p => `$${milesTex(p.n)} = ${p.m} \\times 10^{${p.e}}$`, alto: () => 132,
+    fondo: (K, p) => K.t(170, 32, miles(p.n), 'B ta') + K.t(44, 110, '=', 'b') + K.t(196, 110, '× 10', 'b'),
     aviso: (q, p) => (q[0][0] !== p.m ? 'El primer número lleva una sola cifra distinta de cero antes del punto.'
       : 'Cuenta los lugares que corre el punto. Si el número es menor que 1, el exponente es negativo.'),
     bien: p => `${p.m} por 10 a la ${M(p.e)} es otra forma de escribir ${p.n}.`,

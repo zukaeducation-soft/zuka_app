@@ -51,7 +51,7 @@ ARI_MUNDOS.push((() => {
     x('lg-tacha-factores', 'Halla $\\log_3 (729 \\div 9)$ **sin dividir** los números.', { b: 3, m: 6, n: 2, max: 12 },
       '729 son 6 factores de 3 y 9 son 2. Al dividir se tachan dos parejas: quedan $6 - 2 = 4$, así que $\\log_3(729 \\div 9) = 4$.',
       'Cuenta los factores de 3 de arriba y los de abajo. Cada factor de abajo se lleva uno de arriba.'),
-    x('lg-copia-grupos', 'Arma $25^4$ con **grupos de cincos** para hallar $\\log_5 (25^4)$: escoge cuántos grupos y cuántos factores tiene cada uno.', { b: 5, base: 25, n: 2, e: 4, max: 6 },
+    x('lg-copia-grupos', 'Arma $25^4$ con **grupos de cincos**: cada grupo es **un 25**. Escoge cuántos grupos hay y cuántos cincos tiene cada uno, para hallar $\\log_5 (25^4)$.', { b: 5, base: 25, n: 2, e: 4, max: 6 },
       '$25^4$ son 4 copias de 25 y cada 25 es $5 \\cdot 5$: 4 grupos de 2 factores, $\\log_5(25^4) = 4 \\cdot 2 = 8$.',
       'Una perilla sale del exponente y la otra de descomponer el número que se repite. No las confundas.'),
     x('lg-un-solo-log', 'Junta cada pareja en **un solo logaritmo** y después calcúlalo.', { filas: [{ t: 'log 4 + log 25', b: 10, op: '+' }, { t: 'log₃ 54 − log₃ 2', b: 3, op: '−' }],

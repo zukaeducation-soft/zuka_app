@@ -13,10 +13,10 @@ ARI_MUNDOS.push((() => {
     x('regla-mide', 'La crayola no empieza en el cero. Deja la perilla en su **largo** en centímetros.', { a: 20, b: 83, max: 100, et: 'una crayola' },
       'Empieza en la marca 2 y termina en 8.3: $8.3 - 2 = 6.3$ cm.', 'Mira la marca donde empieza y la marca donde termina: el largo es lo que hay entre las dos.'),
     x('md-que-unidad', 'Cada medida perdió su unidad. Arrastra a cada renglón la que tiene sentido.', {
-      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['cuchara', 'Cucharadita de jarabe: 5'], ['via', 'De un pueblo a otro: 18']],
+      cosas: [['puerta', 'Alto de una puerta: 2'], ['huevo', 'Masa de un huevo: 60'], ['cuchara', 'Frasco de jarabe: 120'], ['via', 'De un pueblo a otro: 18']],
       fichas: ['m', 'g', 'mL', 'km', 'kg', 'cm', 'L'], metas: ['m', 'g', 'mL', 'km'],
-      mira: ['Una puerta es un poco más alta que una persona.', 'Un huevo pesa muy poco: se cuenta en una unidad pequeña de masa.', 'Una cucharadita guarda muy poco líquido.', 'Entre dos pueblos hay una distancia muy larga.'],
-      trampas: { '0:cm': 'Una puerta de 2 centímetros sería más baja que un dedo.', '1:kg': 'Sesenta kilos es la masa de una persona, no de un huevo.', '2:L': 'Cinco litros no caben en una cuchara.' },
+      mira: ['Una puerta es un poco más alta que una persona.', 'Un huevo pesa muy poco: se cuenta en una unidad pequeña de masa.', 'Un frasco pequeño guarda poco líquido: más que una cuchara, mucho menos que un litro.', 'Entre dos pueblos hay una distancia muy larga.'],
+      trampas: { '0:cm': 'Una puerta de 2 centímetros sería más baja que un dedo.', '1:kg': 'Sesenta kilos es la masa de una persona, no de un huevo.', '2:L': 'Ciento veinte litros no caben en un frasco de jarabe.' },
       ok: 'Cada medida quedó con una unidad de su tamaño.' },
       'Puerta: 2 m. Huevo: 60 g. Cucharadita: 5 mL. De un pueblo a otro: 18 km.', 'Primero decide qué se mide (largo, masa o líquido) y después qué tan grande es la unidad.'),
     x('convierte-unidades', 'Arrastra a cada igualdad la medida que vale **lo mismo**.', {
@@ -118,7 +118,7 @@ ARI_MUNDOS.push((() => {
   return mundo('ari-medidas', [l1, l2, l3], [
     ['ari-medidas-1', 'Convierte a la misma unidad antes de repartir.', x('md-balanza-bolsas', 'Equilibra una caja de **1.5 kg** de panela con paquetes de **300 g**.', { total: 1500, bolsa: 300, max: 10, et: '1.5 kg', cada: '300 g', que: 'panela', uno: 'paquete' },
       '$1\\,500 \\div 300 = 5$ paquetes.', 'Escribe la masa de la caja en gramos antes de repartir.')],
-    ['ari-medidas-1', 'Cada escalón de la tabla multiplica o divide por 10.', x('md-tabla-punto', 'En la tabla está escrito **4200 mm**. Corre el punto para leerlo en **metros**.', { n: '4200', de: 'mm', a: 'm', us: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'] },
+    ['ari-medidas-1', 'Cada escalón de la tabla multiplica o divide por 10.', x('md-tabla-punto', 'En la tabla está escrito **4 200 mm**. Corre el punto para leerlo en **metros**.', { n: '4200', de: 'mm', a: 'm', us: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'] },
       '$4\\,200 \\div 1\\,000 = 4.2$ m.', 'El punto queda después de la columna de la unidad pedida.')],
     ['ari-medidas-2', 'Un metro cuadrado son 100 decímetros cuadrados.', x('md-pinta-dm', 'Pinta **0.8 m²** del piso de 1 m² en baldosas de 1 dm².', { m2: '0.8', k: 80 },
       '$0.8 \\cdot 100 = 80$ dm².', 'Un metro cuadrado entero tiene cien baldosas.')],

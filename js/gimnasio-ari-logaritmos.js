@@ -80,7 +80,7 @@
       'Un cuadrado mide **7 m** de lado. La ampliación debe tener **9 veces** su área. Mueve el lado nuevo.',
       { veces: 9, max: 8, lado: 7 }, 'El lado se multiplica por $\\sqrt9 = 3$: $7 \\cdot 3 = 21$ m, y $21^2 = 441 = 9 \\cdot 49$.',
       ['No multipliques el lado por las veces del área.', 'Piensa en el número que al cuadrado da nueve y úsalo en el lado.'], '7 · 3 = 21'],
-    ['La diagonal de adorno', 'Una raíz que no es exacta se encierra entre dos enteros y se afina.', 'raiz-bandera',
+    ['El lado de la jardinera', 'Una raíz que no es exacta se encierra entre dos enteros y se afina.', 'raiz-bandera',
       'Una jardinera cuadrada tiene **70 m²**. Marca en la recta cuánto mide su lado, en décimas.',
       { n: 70, min: 6, max: 10, tol: 0.06 }, '$8^2 = 64$ y $9^2 = 81$; $8.4^2 = 70.56$ es lo más cercano: $\\sqrt{70} \\approx 8.4$.',
       ['Busca entre qué cuadrados exactos queda 70.', 'Está más cerca de uno de esos dos cuadrados: afina hacia ese lado probando décimas.'], '√70 ≈ 8.4']],

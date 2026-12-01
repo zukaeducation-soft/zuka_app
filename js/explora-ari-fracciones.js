@@ -530,11 +530,11 @@
       ], 'Parte de: por. Cuántos caben: entre. Juntar: más. Quitar: menos.'),
       xpHaz('casillas', 'Elige la cuenta de cada pregunta.', { filas: [{ tex: '$\\text{¿Cuántas porciones de }\\tfrac{1}{8}\\text{ hay en 2 pizzas?}$', r: 'dividir' }, { tex: '$\\tfrac{2}{3}\\text{ de 30 alumnos}$', r: 'multiplicar' }], fichas: ['dividir', 'multiplicar', 'sumar', 'restar'], pista: 'Mira si piden contar pedazos o tomar una parte.' }, 'Contar pedazos es dividir; una parte es multiplicar.')],
     ['Errores comunes',
-      mira(todo, 'Tres errores en los problemas. El más común: **usar el todo equivocado**.', { d: 4, n: 1, cada: 12, e: 3, m: 1, t: '', r: '' }, [
-        ['48 mil: se gasta 1/4 y luego 1/3 de lo que queda.', { t: '48 mil', r: '12 y 12' }],
-        ['Error: sacar el segundo tercio de los 48. Sería 16.', { t: 'mal: 1/3 de 48', r: '16 no es' }],
-        ['El tercio es de los 36 que quedan: 12.', { t: 'bien: 1/3 de 36', r: '36 ÷ 3 = 12' }],
-        ['Otro error: quedarse con lo gastado cuando se pregunta lo que queda.', { t: 'lee qué piden', r: 'quedan 24' }],
+      mira(todo, 'Tres errores en los problemas. El más común: **usar el todo equivocado**.', { d: 4, n: 1, cada: 15, e: 3, m: 1, t: '', r: '' }, [
+        ['60 mil: se gasta 1/4 y luego 1/3 de lo que queda.', { t: '60 mil', r: '15 y 15' }],
+        ['Error: sacar el segundo tercio de los 60. Sería 20.', { t: 'mal: 1/3 de 60', r: '20 no es' }],
+        ['El tercio es de los 45 que quedan: 15.', { t: 'bien: 1/3 de 45', r: '45 ÷ 3 = 15' }],
+        ['Otro error: quedarse con lo gastado cuando se pregunta lo que queda.', { t: 'lee qué piden', r: 'quedan 30' }],
         ['Y, al buscar el total, multiplicar por la fracción en vez de dividir.', { t: 'al revés para el total' }],
         ['Comprueba: tu respuesta debe cumplir la frase del problema.', { t: 'comprobar siempre' }],
       ], 'Comprueba leyendo la frase otra vez con tu respuesta.'),

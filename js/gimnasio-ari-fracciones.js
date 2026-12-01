@@ -36,7 +36,7 @@
         '$3 \\cdot \\tfrac{3}{4} = \\tfrac{9}{4}$ de litro.',
         ['Repite la cantidad de una jarra tantas veces como jarras haya.', 'Cuenta cuántos cuartos aporta cada jarra y multiplícalos por las jarras.'], '3 · 3/4 = 9/4'],
       ['Servir lo que queda', 'Quita lo derramado antes de contar los vasos.', 'fr-cabe',
-        'Se derraman $\\tfrac{3}{4}$ de litro. Con lo que queda, ¿cuántos vasos de $\\tfrac{1}{4}$ de litro se llenan?', { a: [3, 2], b: [1, 4], max: 10 },
+        'Se derraman $\\tfrac{3}{4}$ de litro. Con lo que queda, ¿cuántos vasos de $\\tfrac{1}{4}$ de litro se llenan?', { a: [3, 2], b: [1, 4], max: 10, oculta: true },
         'Quedan $\\tfrac{9}{4} - \\tfrac{3}{4} = \\tfrac{3}{2}$ de litro, y en él caben $\\tfrac{3}{2} \\div \\tfrac{1}{4} = 6$ vasos.',
         ['Primero averigua cuántos cuartos de litro quedan.', 'Cada vaso gasta un cuarto de litro: cuenta cuántos cuartos hay.'], '9/4 − 3/4 = 3/2 y 3/2 ÷ 1/4 = 6']],
     'Se sirven seis vasos de jugo.', 'Multiplicar repite, restar quita y dividir cuenta cuántas veces cabe.');
