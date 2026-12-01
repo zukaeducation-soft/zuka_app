@@ -60,3 +60,10 @@ test('evaluaciones y superficies neutras llevan el degradado; acierto, error y a
   assert.match(css, /\.mini-bar i \{ background: var\(--c, var\(--grad\)\); \}/);
   assert.match(css, /\.btn\.ghost:where\(:not\(#landing \*\)\)/, 'la portada conserva sus píldoras');
 });
+
+test('el Inicio trae «Continúa aprendiendo» con la lección que sigue del último curso abierto', () => {
+  const ini = read('js/inicio.js');
+  assert.match(ini, /\$\{hmSigueHTML\(mine\)\}/);
+  assert.match(ini, /Continúa aprendiendo/);
+  assert.match(css, /\.hm-sigue \.home-continue > \.btn \{ --top: transparent; color: var\(--on-brand\); \}/);
+});

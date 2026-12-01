@@ -40,3 +40,14 @@ recorrido, guía y entrada fijan `--c: var(--brand)` y salían planos: ahora lle
 los diálogos de peligro conservan su color. La portada conserva sus botones en píldora. El avance de un curso o mundo conserva
 su color. XP en claro más oscuro (`#0f8f4c`), ola del menú más tenue (se ve el perfil) y en el celular la experiencia no se
 repite en la tarjeta de bienvenida.
+
+## Inicio y pantalla del curso como la referencia «Fundamentos de Álgebra» (2026-12-01, segunda entrega)
+
+El usuario pasó una octava referencia y aclaró que corresponde al **Inicio**. En computador el Inicio queda sin caja
+arriba (rótulo en mayúsculas, título grande, la meta como bajada y el personaje a la derecha sobre manchas suaves de la
+marca), los filtros son pestañas en caja (la elegida rellena de tinta con una raya del degradado), las tarjetas de curso
+son horizontales (figura, cifras como rótulo, nombre y barra en degradado) y al final va **«Continúa aprendiendo»**
+(`hmSigueHTML` en `js/inicio.js`: la lección que sigue del último curso abierto, si es suyo) con el botón en píldora y
+«Ver todos mis cursos». En el celular esa tarjeta va justo después de la bienvenida. La pantalla de un curso usa el
+mismo lenguaje: cabecera a lo ancho con la figura grande, mundos en tarjetas horizontales y «Continúa» al final.
+`tests/curso-continuar.test.js` ya no prohíbe la tarjeta en el Inicio.

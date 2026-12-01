@@ -70,6 +70,15 @@ function continueCardHTML(c, cur, ls) {
   </section>`;
 }
 
+// «Continúa aprendiendo» del Inicio (referencia del 2026-12-01): la lección que sigue en el último curso abierto, si es
+// uno de los suyos. Sin curso o sin lección pendiente, no sale.
+const hmSigue = mine => { const c = typeof courseById === 'function' && courseById(S.course); if (!c || !mine.includes(c)) return null; const cur = currentLesson(c); return cur ? { c, cur } : null; };
+function hmSigueHTML(mine) {
+  const sg = hmSigue(mine); if (!sg) return '';
+  const blk = typeof blockOf === 'function' && sg.c.blocks ? blockOf(sg.c, sg.cur) : null, ls = lessonsOf(sg.c).filter(l => !blk || blockOf(sg.c, l) === blk);
+  return `<section class="hm-sigue" style="--c:${sg.c.color}"><div class="hm-fila"><h2 class="home-h2">Continúa aprendiendo</h2><button class="hm-vertodos" type="button" data-dk-cursos>Ver todos mis cursos ${ICON.right}</button></div>${continueCardHTML(sg.c, sg.cur, ls)}</section>`;
+}
+
 // Saludo según la hora. Pura.
 const hmSaludo = h => (h < 5 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches');
 // Título del Inicio: el día de hoy («Domingo 30 de noviembre»). Pura.
@@ -117,11 +126,15 @@ function renderHome() {
     ${simDiagInicioHTML()}${simulacrosHTML()}${metasHTML()}
     <section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">Cursos</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => cursosVisibles().some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
       <div class="home-courses"></div></section>
+    ${hmSigueHTML(mine)}
     <section class="hm-ase"><span class="hm-cal" aria-hidden="true">${(() => { const d = b ? tuDate(b.date) : nx ? tuDate(nx.date) : now; return `<small>${TU_MON[d.getMonth()]}</small><b>${d.getDate()}</b>`; })()}</span><div><h2>${b ? 'Tu próxima asesoría' : '¿Te enredas con un tema?'}</h2>
         <p>${b ? `<b>${esc(dayLabel(b.date, +now))}, ${hourLabel(b.time)}</b> · ${esc(tuCourse(b.course)?.name || 'Asesoría')}` : nx ? `Hay cupo con un profe: <b>${esc(dayLabel(nx.date, +now))}, ${hourLabel(nx.time)}</b>` : 'No quedan cupos esta semana.'}</p>
         <button class="btn ghost" type="button" data-dk="tutorias">${b ? 'Ver mi asesoría' : 'Separar asesoría'}</button></div></section>
   </div></div>`;
   metasBind(view); simulacrosBind(view); simIcfBind(view);
+  const sg = hmSigue(mine);
+  $('.hm-sigue [data-continue]', view)?.addEventListener('click', () => startLesson(sg.c, sg.cur));
+  $('.hm-sigue [data-dk-cursos]', view)?.addEventListener('click', () => go('cursos'));
   const pintaCursos = () => {
     if (!cursosVisibles().some(c => hmPasa(c, hmFiltro))) hmFiltro = 'todos';
     // primero los cursos que ya está estudiando (ocupan una fila ancha)

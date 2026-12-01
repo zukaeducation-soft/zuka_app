@@ -17,7 +17,8 @@ test('la tarjeta va en la portada del curso, en la de sus componentes y en un co
   const card = fn(ini, 'continueCardHTML');
   assert.match(card, /Sigue aprendiendo/);
   assert.match(card, /data-continue/);
-  assert.doesNotMatch(fn(ini, 'renderHome') + fn(ini, 'renderMyCourses'), /continue/);
+  // Desde el 2026-12-01 el Inicio también la lleva («Continúa aprendiendo», referencia del usuario; tests/marca-ui.test.js).
+  assert.doesNotMatch(fn(ini, 'renderMyCourses'), /continue/);
 });
 
 test('Tutorías y Perfil usan la letra de Inicio y Mis cursos', () => {

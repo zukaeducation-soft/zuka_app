@@ -156,6 +156,130 @@ h3 { font-weight: 600; }
   .hm-hero::before { width: 520px; height: 300px; right: -40px; top: -90px; }
 }
 
+/* ---------- Inicio en computador (referencia del 2026-12-01: cabecera grande, pestañas, tarjetas horizontales y
+   «Continúa aprendiendo»; spec 2026-12-01-interfaz-marca) ---------- */
+.hm-sigue { display: grid; gap: 14px; } .hm-sigue .home-continue { margin: 0; }
+.hm-vertodos { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--brand); font-weight: 600; font-size: 15.5px; }
+.hm-vertodos .i { width: 18px; height: 18px; transition: translate .2s; } @media (hover: hover) { .hm-vertodos:hover .i { translate: 4px 0; } }
+.hm-sigue .home-continue > .btn { --top: transparent; color: var(--on-brand); }
+.hm-sigue .mini-bar i { background: var(--grad); }
+.hm-sigue .hk-title { font-family: var(--display); font-weight: 600; }
+/* En el celular, «Continúa» va justo después de la bienvenida (referencia de celular: «Continúa donde quedaste»). */
+@media (max-width: 999px) { .hm-sigue { order: 1; } .hm-cursos { order: 2; } .hm-ase { order: 3; } }
+@media (min-width: 1000px) {
+  .hm { gap: 34px; }
+  /* cabecera sin caja: rótulo, título grande, la meta como bajada y el personaje a la derecha sobre manchas suaves */
+  .hm-hero { background: transparent; border-color: transparent; box-shadow: none; padding: 4px 0 6px; overflow: visible; grid-template-columns: minmax(0, 1fr) auto; }
+  :root[data-theme="light"] .hm-hero { box-shadow: none; }
+  .hm .hm-hero::before { -webkit-mask: none; mask: none; animation: none; filter: none; opacity: 1; right: -80px; top: -110px; width: 680px; height: 380px;
+    background: radial-gradient(42% 52% at 78% 48%, color-mix(in srgb, #2ee87e 17%, transparent), transparent 72%),
+                radial-gradient(38% 50% at 52% 58%, color-mix(in srgb, #0a74ff 11%, transparent), transparent 72%); }
+  .hm-hero .home-head p { margin-bottom: 8px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .hm-hero .home-head h1 { font-size: clamp(44px, 3.9vw, 60px); }
+  .hm-meta { font-size: 19px; }
+  .hm-aro .aro { width: 158px; }
+
+  /* filtros como pestañas: cajas finas; la elegida, rellena de tinta con una raya del degradado debajo */
+  .hm-cursos { gap: 22px; }
+  .hm .home-h2 { font-size: 28px; }
+  .hm-filtros { gap: 14px; }
+  .hm-filtros button { position: relative; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 500; box-shadow: var(--card-sh);
+    transition: background-color .2s, color .2s, border-color .2s, translate .2s; }
+  @media (hover: hover) { .hm-filtros button:hover { translate: 0 -2px; border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); } }
+  .hm-filtros [aria-pressed="true"] { background: #0b1b3f; border-color: #0b1b3f; color: #ffffff; box-shadow: 0 12px 24px -14px rgba(11, 27, 63, .7); }
+  :root[data-theme="dark"] .hm-filtros [aria-pressed="true"] { background: #e9f1ff; border-color: #e9f1ff; color: #07122b; box-shadow: none; }
+  .hm-filtros [aria-pressed="true"]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -11px; height: 3px; border-radius: 3px; background: var(--grad); }
+
+  /* tarjetas de curso horizontales: figura a la izquierda, cifras como rótulo, nombre y barra */
+  .hm .home-courses { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+  .hm .hc-card, .hm .hc-card.mio { grid-column: auto; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto; align-items: center; column-gap: 18px;
+    padding: 18px 20px 18px 18px; border-radius: 18px; border: 1px solid var(--line); }
+  :root[data-theme="light"] .hm .hc-card { border-color: #e6ecf4; }
+  .hm .hc-esc, .hm .mio .hc-esc { height: 112px; min-height: 0; border-radius: 16px; }
+  .hm .hc-plato, .hm .mio .hc-plato { width: 80px; height: 28px; bottom: 14px; }
+  .hm .hc-art, .hm .mio .hc-art { bottom: 26px; } .hm .hc-art .cart.xl { width: 66px; height: 66px; }
+  .hm .hc-body, .hm .mio .hc-body { padding: 0; gap: 6px; justify-content: center; }
+  .hm .hc-card .hc-tag, .hm .hc-card:not(.mio) .hc-tag, .hm .hc-card .hc-go, .hm .hc-card:not(.mio) .hc-go { display: none; }
+  .hm .hc-stats { order: -1; margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .hm .hc-stats .i, .hm .hc-card .hc-ex { display: none; }
+  .hm .hc-body b { font-size: 21px; line-height: 1.18; }
+  .hm .hc-prog { margin-top: 8px; } .hm .hc-prog .mini-bar { height: 7px; } .hm .hc-prog .mini-bar i { background: var(--grad); }
+
+  /* «Continúa aprendiendo»: figura, lección, barra y el botón en píldora a la derecha */
+  .hm-sigue { gap: 18px; }
+  .hm-sigue .home-continue { display: grid; padding: 22px 26px; column-gap: 28px; row-gap: 6px; align-items: center;
+    grid-template: "art top btn" auto "art prog btn" auto "art next btn" auto / 116px minmax(0, 1fr) auto;
+    border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--card-sh); }
+  :root[data-theme="light"] .hm-sigue .home-continue { border-color: #e6ecf4; }
+  .hm-sigue .hk-top { display: contents; }
+  .hm-sigue .hk-top > .cart { grid-area: art; width: 100px; height: 100px; justify-self: center; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--c) 32%, transparent)); }
+  .hm-sigue .hk-top > div { grid-area: top; } .hm-sigue .hk-title { font-size: 22px; }
+  .hm-sigue .hk-prog { grid-area: prog; max-width: 520px; } .hm-sigue .hk-next { grid-area: next; }
+  .hm-sigue .home-continue > .btn { grid-area: btn; width: auto; min-width: 250px; padding: 17px 32px; border-radius: 999px; font-size: 17px; }
+}
+
+/* ---------- pantalla del curso en computador (referencia del 2026-12-01: «Fundamentos de Álgebra») ----------
+   Arriba a lo ancho: rótulo, título grande, descripción y la figura del curso a la derecha. Debajo, los mundos en
+   tarjetas horizontales (lámina, rótulo, nombre y barra) y al final «Continúa» a lo ancho con el botón en degradado. */
+@media (min-width: 1000px) {
+  .learn.cv { grid-template-columns: minmax(0, 1fr); grid-template-areas: "back" "head" "main" "cont"; gap: 0; }
+  .learn.cv > .cv-side { display: contents; }
+  .learn.cv .ch-back { grid-area: back; justify-self: start; margin: 0 0 6px; }
+  .learn.cv .course-head { grid-area: head; position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "eye art" "tit art" "sub art" "sta art"; align-content: center; column-gap: 32px; row-gap: 0;
+    width: 100%; min-height: 230px; padding: 8px 0 30px; text-align: left; justify-items: start; }
+  .learn.cv .course-head::before { content: ''; position: absolute; z-index: -1; right: -40px; top: -40px; width: 560px; height: 320px; pointer-events: none;
+    background: radial-gradient(48% 60% at 72% 45%, color-mix(in srgb, #2ee87e 16%, transparent), transparent 70%),
+                radial-gradient(40% 55% at 40% 55%, color-mix(in srgb, #0a74ff 12%, transparent), transparent 70%); }
+  .learn.cv .course-head .cart.xl { grid-area: art; align-self: center; width: 190px; height: 190px; margin: 0 24px 0 0;
+    filter: drop-shadow(0 22px 26px color-mix(in srgb, var(--c) 38%, transparent)); animation: mk-flota 6s ease-in-out infinite alternate; }
+  @keyframes mk-flota { to { translate: 0 -8px; rotate: -2deg; } }
+  .learn.cv .ch-eyebrow { grid-area: eye; margin: 0 0 6px; font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .learn.cv .course-head h1 { grid-area: tit; font-size: clamp(40px, 3.6vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -.025em; }
+  .learn.cv .ch-sub { grid-area: sub; max-width: 640px; margin-top: 12px; font-size: 18px; line-height: 1.5; color: var(--mute); }
+  .learn.cv .ch-stats { grid-area: sta; margin-top: 16px; justify-content: flex-start; }
+
+  .learn.cv > .cv-main { grid-area: main; }
+  .learn.cv .cv-title { font-weight: 700; font-size: 26px; letter-spacing: -.012em; margin-bottom: 16px; }
+  .learn.cv .world-map { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .learn.cv .wnode-wrap { grid-template: "art lab" auto "bar bar" auto / 96px minmax(0, 1fr); align-items: center; column-gap: 16px;
+    padding: 18px 20px 18px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--card-sh);
+    transition: translate .25s cubic-bezier(.2, .9, .3, 1), box-shadow .25s, border-color .25s; }
+  :root[data-theme="light"] .learn.cv .wnode-wrap { border-color: #e6ecf4; }
+  .learn.cv .wnode, .learn.cv .wnode.current { grid-area: art; }
+  .learn.cv .wnode-art { width: 96px; aspect-ratio: 1; border-radius: 16px; overflow: hidden; display: block; }
+  .learn.cv .wnode-art svg { width: 100%; height: 100%; display: block; }
+  .learn.cv .wnode-label { grid-area: lab; padding: 0; font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+  .learn.cv .wnode-label small { margin-bottom: 6px; font-family: var(--font); font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .learn.cv .wnode-wrap > .mini-bar { grid-area: bar; height: 7px; margin: 16px 0 0; }
+  .learn.cv .wnode-wrap > .mini-bar i { background: var(--grad); }
+  .learn.cv .wnode-wrap .start-bubble { position: absolute; right: 12px; top: 12px; margin: 0; z-index: 2; }
+  .learn.cv .wnode-wrap { position: relative; }
+  .learn.cv .wnode-wrap:has(.wnode.current) { border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; }
+  @media (hover: hover) {
+    .learn.cv .wnode-wrap:hover { translate: 0 -3px; box-shadow: var(--card-sh-hi); border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); }
+  }
+
+  .learn.cv .home-continue { grid-area: cont; display: grid; width: 100%; margin: 34px 0 0; padding: 22px 26px; column-gap: 26px; row-gap: 6px;
+    grid-template: "art top btn" auto "art prog btn" auto "art next btn" auto / 110px minmax(0, 1fr) auto; align-items: center;
+    border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--card-sh); }
+  :root[data-theme="light"] .learn.cv .home-continue { border-color: #e6ecf4; }
+  .learn.cv .home-continue::before { content: 'Continúa aprendiendo'; position: absolute; translate: 0 -64px; font: 700 26px/1.2 var(--display); letter-spacing: -.012em; color: var(--ink); }
+  .learn.cv .home-continue { position: relative; }
+  .learn.cv .hk-top { display: contents; }
+  .learn.cv .hk-top > .cart { display: block; grid-area: art; width: 96px; height: 96px; justify-self: center; filter: drop-shadow(0 12px 14px color-mix(in srgb, var(--c) 32%, transparent)); }
+  .learn.cv .hk-top > div { grid-area: top; }
+  .learn.cv .hk-prog { grid-area: prog; max-width: 520px; }
+  .learn.cv .hk-prog .mini-bar i { background: var(--grad); }
+  .learn.cv .hk-next { grid-area: next; }
+  .learn.cv .home-continue > .btn { grid-area: btn; width: auto; min-width: 240px; padding: 16px 30px; border-radius: 999px; font-size: 17px;
+    --top: transparent; color: var(--on-brand); }
+}
+@media (min-width: 1000px) and (prefers-reduced-motion: reduce) { .learn.cv .course-head .cart.xl { animation: none; } }
+/* Perfil al pie del menú: círculo verde, como la referencia. */
+@media (min-width: 1000px) { #tabbar .yo-ini { border-radius: 50%; background: linear-gradient(140deg, #2ee87e, #12a85a); color: #04210f; }
+  #tabbar button .yo-ini .i, #tabbar button.on .yo-ini .i { color: #04210f !important; } }
+
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }
   .hm .hc-card, .btn { transition: none; }
