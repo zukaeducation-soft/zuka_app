@@ -173,7 +173,7 @@ ARI_MUNDOS.push((() => {
     x('dv-calendario', 'En una huerta **riegan cada 3 días** y **abonan cada 5 días**. Hoy, día 0, hicieron las dos cosas. Marca el **próximo** día en que coinciden.', { a: 3, b: 5, max: 30, na: 'regar', nb: 'abonar' },
       'Regar toca en 3, 6, 9, 12, 15… y abonar en 5, 10, 15… El primer día común es el 15.',
       'Anota los días de cada tarea y busca el primer número que está en las dos listas.'),
-    x('hora-del-cruce', 'Dos buses salen juntos a las **6:00**: uno cada **12** minutos y otro cada **18**. ¿Cada cuántos minutos coinciden, a qué hora vuelven a hacerlo y cuántas salidas hizo el de 12?', { a: 'cada 12', b: 'cada 18', et: ['minutos', 'hora', 'salidas'], metas: ['36', '6:36', '3'], fichas: ['36', '6:36', '3', '30', '6:30', '216', '2'],
+    x('hora-del-cruce', 'Dos buses salen juntos a las **6:00**: uno cada **12** minutos y otro cada **18**. ¿Cada cuántos minutos coinciden, a qué hora vuelven a hacerlo y cuántas salidas hizo el de 12 **después de las 6:00**?', { a: 'cada 12', b: 'cada 18', et: ['minutos', 'hora', 'salidas'], metas: ['36', '6:36', '3'], fichas: ['36', '6:36', '3', '30', '6:30', '216', '2'],
       mira: ['Busca el primer múltiplo común de 12 y 18.', 'Suma esos minutos a las 6:00.', '¿Cuántas veces cabe el 12 en ese tiempo?'], trampas: { '0:30': 'Se sumaron: 30 no es múltiplo de 12 ni de 18.', '0:216': 'Es múltiplo común, pero no el primero.', '2:2': 'Esas son las salidas del de 18.' }, ok: '3 · 12 = 36 y 2 · 18 = 36.' },
       'MCM(12, 18) = 36 minutos: vuelven a salir juntos a las 6:36. El de 12 hace $36 \\div 12 = 3$ salidas después de las 6:00.',
       'Coincidir es mirar hacia adelante: escribe los múltiplos del mayor hasta que uno sirva al otro.'),

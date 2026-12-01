@@ -310,8 +310,8 @@
         { filas: [{ tex: '$-7 + 4$', r: '−3' }, { tex: '$-2 - 5$', r: '−7' }, { tex: '$1 - (-6)$', r: '7' }], fichas: ['−3', '3', '−7', '7', '−11'], pista: 'Convierte las restas en sumas y mira si los signos son iguales o distintos.' },
         '−7 + 4 = −3; −2 + (−5) = −7; 1 + 6 = 7.')],
     ['Ahora sí, un problema',
-      xpHaz('casillas', 'Una cuenta tiene **15** mil. Pagan un recibo de **22**, llegan **4** y cobran **6**. Pon el saldo después de cada paso, en miles.',
-        { filas: [{ tex: '$\\text{tras el recibo}$', r: '−7' }, { tex: '$\\text{tras lo que llega}$', r: '−3' }, { tex: '$\\text{tras el cobro}$', r: '−9' }], fichas: ['−7', '−3', '−9', '7', '9', '3'], pista: 'Pagar y cobrar restan; lo que llega suma. Cada paso parte del saldo anterior.' },
+      xpHaz('casillas', 'Una cuenta tiene **15** mil. Pagan un recibo de **22**, llegan **4** y el banco les **descuenta 6**. Pon el saldo después de cada paso, en miles.',
+        { filas: [{ tex: '$\\text{tras el recibo}$', r: '−7' }, { tex: '$\\text{tras lo que llega}$', r: '−3' }, { tex: '$\\text{tras el descuento}$', r: '−9' }], fichas: ['−7', '−3', '−9', '7', '9', '3'], pista: 'Pagar y descontar restan; lo que llega suma. Cada paso parte del saldo anterior.' },
         '15 − 22 = −7, después −7 + 4 = −3 y al final −3 − 6 = −9.')],
   ], 'Signos iguales se suman; distintos se cancelan. Restar es sumar el opuesto.');
   EXPLORA['ari-signos-2'].practica = { 'Fichas que se cancelan': ['sg-neutros'], 'Caminar por la recta': ['termometro-cambio'], 'El número que falta': ['sg-salto-falta'], 'Restar es sumar el opuesto': ['sg-opuesto-suma', 'arma-viaje'], 'Cuentas largas': ['sg-magico', 'sg-piramide'], 'Ahora sí, un problema': ['sg-ascensor'] };

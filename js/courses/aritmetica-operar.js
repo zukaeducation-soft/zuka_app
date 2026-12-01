@@ -44,7 +44,7 @@ ARI_MUNDOS.push((() => {
     ['Juntar y quitar', 'Sumar es juntar cantidades; restar es quitar, o averiguar cuánto falta o cuánto sobra.'],
     ['Llevar', 'Cuando en un puesto se juntan diez o más, diez de ellos se cambian por una pieza del puesto de la izquierda.'],
     ['Prestar', 'Si en un puesto no alcanza para quitar, se rompe una pieza del puesto de la izquierda en diez más pequeñas. La cantidad no cambia.'],
-    ['Una deshace la otra', 'Como $54 + 29 = 83$, entonces $83 - 29 = 54$. Así se comprueba una resta y se inventan atajos: $+298$ es $+300$ y $-2$.']), [
+    ['Una deshace la otra', 'Como $46 + 37 = 83$, entonces $83 - 37 = 46$. Así se comprueba una resta y se inventan atajos: $+199$ es $+200$ y $-1$.']), [
     x('op-junta-bloques', 'En una huerta se recogieron **47** limones en la mañana y **38** en la tarde. Arma el total **sin dejar 10 o más** cuadritos sueltos.', { a: 47, b: 38 },
       'Los sueltos son $7 + 8 = 15$: diez forman una barra y quedan 5. Las barras son $4 + 3 + 1 = 8$. Total, $47 + 38 = 85$.',
       'Junta primero los cuadritos sueltos. Si pasan de nueve, cambia diez por una barra y cuenta esa barra con las demás.'),
@@ -80,9 +80,9 @@ ARI_MUNDOS.push((() => {
   ]);
 
   const l3 = leccion('ari-operar-3', 'Multiplicar', guion(
-    ['Grupos iguales', 'Multiplicar es juntar grupos del mismo tamaño: $4 \\times 6$ son 4 grupos de 6, o sea $6 + 6 + 6 + 6 = 24$.'],
-    ['El rectángulo', 'Filas por columnas cuenta los cuadros de un rectángulo. Girarlo no cambia la cantidad: $4 \\times 6 = 6 \\times 4$.'],
-    ['Repartir', 'Un rectángulo se puede cortar en partes: $7 \\times 13 = 7 \\times 10 + 7 \\times 3$.'],
+    ['Grupos iguales', 'Multiplicar es juntar grupos del mismo tamaño: $3 \\times 5$ son 3 grupos de 5, o sea $5 + 5 + 5 = 15$.'],
+    ['El rectángulo', 'Filas por columnas cuenta los cuadros de un rectángulo. Girarlo no cambia la cantidad: $3 \\times 5 = 5 \\times 3$.'],
+    ['Repartir', 'Un rectángulo se puede cortar en partes: $6 \\times 14 = 6 \\times 10 + 6 \\times 4$.'],
     ['Dos cifras', 'Se multiplica por las unidades, luego por las decenas y se suman los dos resultados.']), [
     x('op-rectangulo', 'Un jardinero siembra **42** matas en un rectángulo con **más matas en cada fila que filas**, y máximo 10 en cada una. Arma el rectángulo.', { n: 42 },
       'Con máximo 10 filas y 10 por fila, 42 sale como $6 \\times 7$ o $7 \\times 6$. Con más en cada fila que filas: 6 filas de 7.',
@@ -122,7 +122,7 @@ ARI_MUNDOS.push((() => {
   const l4 = leccion('ari-operar-4', 'Dividir: cociente y residuo', guion(
     ['Repartir y agrupar', 'Dividir es repartir en partes iguales, o averiguar cuántos grupos del mismo tamaño se arman.'],
     ['Cociente y residuo', 'El cociente dice cuántos tocan; el residuo, lo que sobra. El residuo siempre es menor que el divisor.'],
-    ['La comprobación', 'Dividendo igual a divisor por cociente más residuo: $53 = 8 \\times 6 + 5$.'],
+    ['La comprobación', 'Dividendo igual a divisor por cociente más residuo: $38 = 5 \\times 7 + 3$.'],
     ['Qué hacer con lo que sobra', 'Según la pregunta se ignora, se pide un grupo más o es justo la respuesta.']), [
     x('op-reparte-platos', 'Reparte **29** mandarinas entre **4** platos: la misma cantidad en cada uno y **la mayor posible**.', { total: 29, n: 4, cosa: 'mandarinas' },
       'Con 7 en cada plato se usan $4 \\times 7 = 28$ y sobra 1. Con 8 se necesitarían 32, más de las que hay.',
