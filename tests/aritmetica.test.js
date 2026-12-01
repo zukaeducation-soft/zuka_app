@@ -188,3 +188,34 @@ test('la migración de la base: curso, lecciones, primer mundo, permisos e insti
   assert.match(sql, /on public\.instituciones/);
   assert.match(sql, /on public\.inst_estudiantes/);
 });
+
+// ---------- revisión independiente ----------
+test('quien compró Álgebra separa asesorías de Aritmética: la solicitud sale con el curso que pagó', () => {
+  assert.ok(read('js/tutorias.js').includes('curso: accesoCursoFila(req.course)?.incluido || req.course'));
+});
+
+test('quien ya terminó Aritmética no se devuelve a ella', () => {
+  const partido = get(ctx, 'cursoPartido'), arit = ids(A);
+  const s = { course: 'algebra', lastLesson: 'alg-22b', misCursos: ['algebra'], done: Object.fromEntries(arit.map(id => [id, { score: 1 }])) };
+  assert.equal(partido(s, arit), false); assert.equal(s.course, 'algebra');
+  delete s.done['alg-21a'];
+  assert.equal(partido(s, arit), true); assert.equal(s.course, 'aritmetica');
+});
+
+test('el SQL de las lecciones no se puede correr antes de la migración', () => {
+  const sql = require('child_process').execFileSync(process.execPath, [path.join(ROOT, 'tools/sync-lecciones.js')], { encoding: 'utf8', maxBuffer: 1e7 });
+  const guarda = sql.indexOf("raise exception 'Primero aplica"), filas = sql.indexOf('insert into public.lecciones');
+  assert.ok(guarda >= 0 && guarda < filas, 'sin aviso antes de cambiar las filas');
+});
+
+test('lo que viene incluido no sale «por cotizar» a las instituciones', () => {
+  const c = loadScripts(['js/acceso.js', 'js/instituciones.js']), precio = get(c, 'instPrecio');
+  const p = [{ curso: 'algebra', meses: 6, precio: 99000, activo: true }];
+  const r = J(precio({ n: 10, meses: 6, cursos: ['aritmetica', 'algebra'] }, p));
+  assert.equal(r.total, 990000); assert.deepEqual(r.sinPrecio, []);
+  assert.deepEqual(J(precio({ n: 10, meses: 6, cursos: ['aritmetica'] }, p)).sinPrecio, ['aritmetica'], 'sola sí se cotiza');
+  const con = J(precio({ n: 10, meses: 6, cursos: ['aritmetica', 'algebra'] }, [...p, { curso: 'aritmetica', meses: 6, precio: 1000, activo: true }]));
+  assert.equal(con.total, 1000000, 'con precio propio, se cobra');
+  assert.match(read('supabase/migrations/20261201000001_curso_aritmetica.sql'), /create or replace function privado\.inst_estimado/);
+  assert.doesNotMatch(read('instituciones/publico.js'), /de Álgebra para 11A/);
+});

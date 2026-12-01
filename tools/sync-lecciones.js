@@ -15,7 +15,14 @@ const q = s => `'${String(s).replace(/'/g, "''")}'`;
 const values = rows.map(r =>
   `(${q(r.id)}, ${q(r.tipo)}, ${q(r.curso)}, ${q(r.titulo)}, ${r.orden}, ${r.prueba}, array[${r.videos.map(q).join(', ')}]::text[])`);
 
-process.stdout.write(`insert into public.lecciones (id, tipo, curso, titulo, orden, prueba, videos) values
+// Guarda: sin la migración del curso de Aritmética (curso y permisos), cambiar `curso` en estas filas les cerraría los
+// videos a quienes tienen Álgebra. El editor de SQL corre todo en una sola transacción: si falta, no cambia nada.
+process.stdout.write(`do $$ begin
+  if not exists (select 1 from public.cursos where id = 'aritmetica') then
+    raise exception 'Primero aplica supabase/migrations/20261201000001_curso_aritmetica.sql';
+  end if;
+end $$;
+insert into public.lecciones (id, tipo, curso, titulo, orden, prueba, videos) values
 ${values.join(',\n')}
 on conflict (id) do update set tipo = excluded.tipo, curso = excluded.curso, titulo = excluded.titulo,
   orden = excluded.orden, prueba = excluded.prueba, videos = excluded.videos;

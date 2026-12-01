@@ -153,9 +153,12 @@ const instDescuento = (n, conf = INST_PRECIOS) => conf.tramos.reduce((d, [desde,
 // Precio por estudiante y total. productos: filas { curso, meses, precio, activo } de la tienda. Un año = dos periodos de 6 meses.
 function instPrecio({ n, meses, cursos }, productos, conf = INST_PRECIOS) {
   const de = c => (productos || []).find(p => p.curso === c && p.meses === 6 && p.activo)?.precio ?? null;
-  const base = cursos.reduce((t, c) => t + (de(c) || 0), 0) * (meses === 12 ? 2 : 1), descuento = instDescuento(n, conf), anio = meses === 12 ? conf.anio : 0;
+  // Lo que viene dentro de otro curso del contrato (Aritmética en Álgebra) y no tiene precio propio no se cotiza aparte.
+  const dentro = c => typeof INCLUIDOS !== 'undefined' && cursos.includes(INCLUIDOS[c]) && de(c) == null;
+  const aparte = cursos.filter(c => !dentro(c));
+  const base = aparte.reduce((t, c) => t + (de(c) || 0), 0) * (meses === 12 ? 2 : 1), descuento = instDescuento(n, conf), anio = meses === 12 ? conf.anio : 0;
   const unitario = Math.round(base * (100 - descuento) * (100 - anio) / 1e6) * 100;
-  return { base, descuento, anio, unitario, total: unitario * n, sinPrecio: cursos.filter(c => de(c) == null) };
+  return { base, descuento, anio, unitario, total: unitario * n, sinPrecio: aparte.filter(c => de(c) == null) };
 }
 // Cuánto falta para el siguiente descuento: [estudiantes, %] o null.
 const instSiguiente = (n, conf = INST_PRECIOS) => { const d = instDescuento(n, conf); return conf.tramos.find(t => t[0] > n && t[1] > d) || null; };

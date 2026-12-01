@@ -36,7 +36,8 @@ datos `zuka-d-algebra` (`DATOS_COMPARTIDOS` en `tools/empaquetar.js`). Las prueb
 - Mientras la base no tenga la fila de Aritmética en `cursos`, su publicación sigue la de Álgebra. La app funciona
   sin la migración: el servidor mira `lecciones.curso`, que sigue en `algebra`.
 - Quien iba por una lección que se mudó, abre la app en Aritmética (una sola vez, `cursoPartido`).
-- Instituciones: un contrato o estudiante con Álgebra recibe también Aritmética (disparador en la base); las metas
+- Instituciones: un contrato o estudiante con Álgebra recibe también Aritmética (disparador en la base; para quitarla
+  se quitan las dos), que no se cotiza aparte; las metas
   hechas solo con lecciones mudadas pasan a Aritmética.
 
 ## Base de datos
@@ -44,6 +45,14 @@ datos `zuka-d-algebra` (`DATOS_COMPARTIDOS` en `tools/empaquetar.js`). Las prueb
 `supabase/migrations/20261201000001_curso_aritmetica.sql`: fila en `cursos` (publicada como Álgebra), `lecciones`
 al curso nuevo, primer mundo de cada curso abierto en la prueba, `privado.puede` y las instituciones. **Se aplica con
 permiso del usuario** (cambia los permisos en producción).
+
+## Al aplicar la migración
+
+- `tools/sync-lecciones.js` se niega a cambiar filas mientras falte la migración (cerraría videos a quien tiene Álgebra).
+- Conviene aplicarla cuando la mayoría ya tenga la versión nueva: una app vieja no muestra las metas que pasan a
+  Aritmética. Mientras no se aplique, quien prueba Álgebra ve abierto Sucesiones y Series, pero su video no carga.
+- El panel de administración muestra los accesos tal como se dieron (no añade la fila incluida).
+- Las asesorías de Aritmética de quien pagó Álgebra se separan a nombre de Álgebra (`js/tutorias.js`).
 
 ## Fuera de este cambio
 

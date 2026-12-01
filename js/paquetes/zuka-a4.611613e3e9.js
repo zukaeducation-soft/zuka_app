@@ -1238,7 +1238,7 @@ async function tuSepara() {
   const srv = tuServidor(), uid = tuUid();
   if (srv) {
     tuOcupado = true; ok.disabled = true; ok.textContent = 'Un momento…';
-    const x = await Cuenta.sb.rpc('separar_asesoria', { p: { curso: req.course, temas: req.topics, fecha: req.date, hora: req.time, nota: req.note } }).then(y => y, y => ({ error: y }));
+    const x = await Cuenta.sb.rpc('separar_asesoria', { p: { curso: accesoCursoFila(req.course)?.incluido || req.course, temas: req.topics, fecha: req.date, hora: req.time, nota: req.note } }).then(y => y, y => ({ error: y }));
     const [cargo] = await Promise.all([asesoriasCarga().catch(() => false), tiendaMios().catch(() => {})]);
     tuOcupado = false;
     if (uid !== tuUid()) { if (tab === 'tutorias') renderTutorias(); return; }   // cambió de cuenta mientras tanto

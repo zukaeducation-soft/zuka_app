@@ -527,6 +527,7 @@ const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== un
 // en Aritmética. Una sola vez (después ya está en «Mis cursos» y no se le vuelve a mover). Pura sobre `s`.
 function cursoPartido(s, idsAritmetica) {
   if (s.course !== 'algebra' || !idsAritmetica.includes(s.lastLesson) || (s.misCursos || []).includes('aritmetica')) return false;
+  if (idsAritmetica.every(id => (s.done || {})[id])) return false;   // ya la terminó: lo que sigue está en Álgebra
   s.course = 'aritmetica'; s.misCursos = [...(s.misCursos || []), 'aritmetica'];
   return true;
 }
