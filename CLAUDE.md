@@ -125,6 +125,12 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   una escena `dibujo` que muestra la idea y se mueve, con las piezas planas `VV` (flechas, ejes, carros, partículas, ondas,
   nodos…) y las clases de movimiento `xv-*`. Mundo nuevo de esos componentes = igual (la prueba lo exige).
   Siguiente, cuando el usuario lo pida: Sociales, Lectura, Inglés y los demás cursos.
+- **Preicfes y Preuniversitario: muy detalladas, desde casi cero y con los ejercicios mezclados** (pedido del 2026-12-01,
+  spec `2026-12-01-lecciones-detalladas`, pruebas `tests/lecciones-detalladas.test.js`): la lección **no** es explicación completa
+  y después ejercicios: `xpRuta` (`js/explora.js`) parte la explicación por capítulos y pone los ejercicios entre ellos. Se asume que
+  el estudiante no sabe casi nada; no importa que queden largas. Cada mundo se amplía en `js/explora-det-<mundo>.js` con
+  `xpDetalla` (capítulos «Desde cero», «Paso a paso», errores comunes y `practica`: qué ejercicio va tras qué capítulo); modelo
+  `js/explora-det-pu-cm-1.js`. Lección nueva de esos cursos = detallada.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

@@ -777,10 +777,47 @@ XPD.cierre = (stage, p, s, api) => {
 // La explicación como «reproductor»: mismo contrato que los videos (play, destroy, opts.onEnd). Devuelve null si la
 // lección no tiene explicación (o se pide otra parte, o es el feed de Clips): makePlayer sigue con el video.
 
-// Tramo t (0, 1 o 2) de una explicación con cortes (xpAmplia): los pasos [desde, hasta] que se ven antes de cada práctica. Sin
-// cortes o sin tramo, la explicación entera. Spec 2026-11-30-preicfes-formato-unico.
+// Ruta intercalada (spec 2026-12-01-lecciones-detalladas): en el Preicfes y el Preuniversitario no se ve la explicación entera y
+// después los ejercicios. Se corta por capítulos y entre uno y otro van los ejercicios que practican esa idea.
+const XP_RUTA = /^(pu|icf)-/;
+const XP_ZONA = new Set(['completa-solucion', 'caza-error', 'opcion-examen']);   // la zona de examen cierra la lección
+// Los ejercicios que se hacen al terminar cada capítulo (un arreglo por capítulo). Con `def.practica` ({ título: [juego…] })
+// manda la lección; sin ella, se reparten en orden entre los capítulos de ideas y la zona de examen queda al final.
+function xpReparte(def, ex) {
+  const ult = def.caps.length - 1, porCap = def.caps.map(() => []);
+  if (def.practica) {
+    const queda = [...ex];
+    def.caps.forEach((t, k) => (def.practica[t] || []).forEach(g => { const i = queda.findIndex(e => e.game === g); if (i >= 0) porCap[k].push(...queda.splice(i, 1)); }));
+    porCap[ult].push(...queda);
+    return porCap;
+  }
+  const zona = ex.filter(e => XP_ZONA.has(e.game)), juegos = ex.filter(e => !XP_ZONA.has(e.game));
+  let ideas = def.caps.map((_, k) => k).filter(k => k < ult && !/^(Desde cero|Así lo pregunta)/.test(def.caps[k]));
+  if (!ideas.length) ideas = [Math.max(0, ult - 1)];
+  const fin = zona.length ? zona : juegos.length > ideas.length ? juegos.splice(-1) : [];
+  const m = ideas.length, base = Math.floor(juegos.length / m), mas = juegos.length % m;
+  let i = 0;
+  ideas.forEach((k, j) => { porCap[k] = juegos.slice(i, i += base + (j >= m - mas ? 1 : 0)); });   // lo que sobra, en las últimas
+  porCap[ult].push(...fin);
+  return porCap;
+}
+// La lección como se recorre: los ejercicios en el orden de la ruta, la explicación partida (def.cortes) y cada parte
+// siguiente metida en la cola (`more`, content.js). Las demás lecciones salen igual.
+function xpRuta(l) {
+  const def = EXPLORA[l.id];
+  if (!def || l.lab || !XP_RUTA.test(l.id) || !l.ex?.length) return l;
+  const ex = [], cortes = [], more = [];
+  xpReparte(def, l.ex).forEach((lista, k) => {
+    ex.push(...lista);
+    if (lista.length && k < def.caps.length - 1) { cortes.push(k + 1); more.push({ after: ex.length, xp: cortes.length, scenes: [] }); }
+  });
+  def.cortes = cortes;
+  if (more.length && more.at(-1).after === ex.length) more.at(-1).fin = true;   // tras la última parte no queda nada por practicar
+  return { ...l, ex, clip: { ...l.clip, xp: 0 }, more };
+}
+// Parte t de una explicación cortada: los pasos [desde, hasta]. Sin cortes o sin parte, la explicación entera.
 function xpTramo(def, t) {
-  const n = def.pasos.length, c = def.amplia?.cortes;
+  const n = def.pasos.length, c = def.cortes;
   if (t == null || !c) return [0, n - 1];
   const bordes = [0, ...c, def.caps.length], primero = cap => def.pasos.findIndex(p => p.cap >= cap);
   const a = primero(bordes[t]), b = t + 1 < bordes.length - 1 ? primero(bordes[t + 1]) - 1 : n - 1;
@@ -866,7 +903,7 @@ function exploraPlayer(host, lesson, course, opts) {
     $x('.xp-ideas b').textContent = ideas().length;
     back.disabled = i === lo;
     next.disabled = !hechos[i];
-    next.textContent = i === hi ? 'A practicar' : 'Seguir';
+    next.textContent = i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
     idea.classList.toggle('show', !!hechos[i]);
     if (hayVideo) $x('.xp-video').hidden = i > 0;
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.

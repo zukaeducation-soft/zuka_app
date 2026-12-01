@@ -8,7 +8,7 @@ const { loadScripts, get, ROOT } = require('./load');
 
 const leer = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const html = leer('index.html');
-const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces/.test(f));
+const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces|explora-det-/.test(f));   // las ampliaciones se revisan en lecciones-detalladas
 const ctx = loadScripts(['js/courses/preicfes-temario.js', ...exp]);
 const EXPLORA = get(ctx, 'EXPLORA'), T = get(ctx, 'PI_TEMARIO'), XPK = get(ctx, 'XPK'), VIVA = get(ctx, 'VIVA'), VV = get(ctx, 'VV'), XLAB = get(ctx, 'XLAB');
 const MUNDOS = ['matematicas', 'ciencias'].flatMap(b => T[b]).map(w => w[0]).filter(w => EXPLORA[`${w}-1`]);

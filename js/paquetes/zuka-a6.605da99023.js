@@ -1737,8 +1737,11 @@ function startLesson(c, l) {
   const back = tab;
   cleanup?.(); cleanup = null;
 
-  const clips = clipsOf(l);
-  const queue = buildQueue(l);
+  // En el Preicfes y el Preuniversitario la explicación y los ejercicios van intercalados (xpRuta, js/explora.js). `l` sigue
+  // siendo la lección del curso; `ruta` es cómo se recorre hoy.
+  const ruta = typeof xpRuta === 'function' ? xpRuta(l) : l;
+  const clips = clipsOf(ruta);
+  const queue = buildQueue(ruta);
   const total = queue.length, t0 = Date.now();
   let pos = 0, solved = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null;
 
@@ -1897,7 +1900,7 @@ function startLesson(c, l) {
     if (item.k === 'clip') {
       showClip(item.n, () => { solved++; pos++; step(); });
     } else {
-      const ex = l.ex[item.i];
+      const ex = ruta.ex[item.i];
       btn.textContent = 'Comprobar'; btn.disabled = true;
       handle = renderExercise(body, ex, ok => { btn.disabled = !ok; });
       const q = conExplora && typeof xpPalabras === 'function' ? body.querySelector('.ex-q') : null;

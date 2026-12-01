@@ -784,10 +784,47 @@ XPD.cierre = (stage, p, s, api) => {
 // La explicación como «reproductor»: mismo contrato que los videos (play, destroy, opts.onEnd). Devuelve null si la
 // lección no tiene explicación (o se pide otra parte, o es el feed de Clips): makePlayer sigue con el video.
 
-// Tramo t (0, 1 o 2) de una explicación con cortes (xpAmplia): los pasos [desde, hasta] que se ven antes de cada práctica. Sin
-// cortes o sin tramo, la explicación entera. Spec 2026-11-30-preicfes-formato-unico.
+// Ruta intercalada (spec 2026-12-01-lecciones-detalladas): en el Preicfes y el Preuniversitario no se ve la explicación entera y
+// después los ejercicios. Se corta por capítulos y entre uno y otro van los ejercicios que practican esa idea.
+const XP_RUTA = /^(pu|icf)-/;
+const XP_ZONA = new Set(['completa-solucion', 'caza-error', 'opcion-examen']);   // la zona de examen cierra la lección
+// Los ejercicios que se hacen al terminar cada capítulo (un arreglo por capítulo). Con `def.practica` ({ título: [juego…] })
+// manda la lección; sin ella, se reparten en orden entre los capítulos de ideas y la zona de examen queda al final.
+function xpReparte(def, ex) {
+  const ult = def.caps.length - 1, porCap = def.caps.map(() => []);
+  if (def.practica) {
+    const queda = [...ex];
+    def.caps.forEach((t, k) => (def.practica[t] || []).forEach(g => { const i = queda.findIndex(e => e.game === g); if (i >= 0) porCap[k].push(...queda.splice(i, 1)); }));
+    porCap[ult].push(...queda);
+    return porCap;
+  }
+  const zona = ex.filter(e => XP_ZONA.has(e.game)), juegos = ex.filter(e => !XP_ZONA.has(e.game));
+  let ideas = def.caps.map((_, k) => k).filter(k => k < ult && !/^(Desde cero|Así lo pregunta)/.test(def.caps[k]));
+  if (!ideas.length) ideas = [Math.max(0, ult - 1)];
+  const fin = zona.length ? zona : juegos.length > ideas.length ? juegos.splice(-1) : [];
+  const m = ideas.length, base = Math.floor(juegos.length / m), mas = juegos.length % m;
+  let i = 0;
+  ideas.forEach((k, j) => { porCap[k] = juegos.slice(i, i += base + (j >= m - mas ? 1 : 0)); });   // lo que sobra, en las últimas
+  porCap[ult].push(...fin);
+  return porCap;
+}
+// La lección como se recorre: los ejercicios en el orden de la ruta, la explicación partida (def.cortes) y cada parte
+// siguiente metida en la cola (`more`, content.js). Las demás lecciones salen igual.
+function xpRuta(l) {
+  const def = EXPLORA[l.id];
+  if (!def || l.lab || !XP_RUTA.test(l.id) || !l.ex?.length) return l;
+  const ex = [], cortes = [], more = [];
+  xpReparte(def, l.ex).forEach((lista, k) => {
+    ex.push(...lista);
+    if (lista.length && k < def.caps.length - 1) { cortes.push(k + 1); more.push({ after: ex.length, xp: cortes.length, scenes: [] }); }
+  });
+  def.cortes = cortes;
+  if (more.length && more.at(-1).after === ex.length) more.at(-1).fin = true;   // tras la última parte no queda nada por practicar
+  return { ...l, ex, clip: { ...l.clip, xp: 0 }, more };
+}
+// Parte t de una explicación cortada: los pasos [desde, hasta]. Sin cortes o sin parte, la explicación entera.
 function xpTramo(def, t) {
-  const n = def.pasos.length, c = def.amplia?.cortes;
+  const n = def.pasos.length, c = def.cortes;
   if (t == null || !c) return [0, n - 1];
   const bordes = [0, ...c, def.caps.length], primero = cap => def.pasos.findIndex(p => p.cap >= cap);
   const a = primero(bordes[t]), b = t + 1 < bordes.length - 1 ? primero(bordes[t + 1]) - 1 : n - 1;
@@ -873,7 +910,7 @@ function exploraPlayer(host, lesson, course, opts) {
     $x('.xp-ideas b').textContent = ideas().length;
     back.disabled = i === lo;
     next.disabled = !hechos[i];
-    next.textContent = i === hi ? 'A practicar' : 'Seguir';
+    next.textContent = i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
     idea.classList.toggle('show', !!hechos[i]);
     if (hayVideo) $x('.xp-video').hidden = i > 0;
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
@@ -993,26 +1030,45 @@ function xpAmplia(id, o) {
   if (L.amplia) throw new Error(`xpAmplia: ${id} ya se amplió`);
   const ult = L.caps.length - 1, fin = L.pasos.at(-1);
   const viejo = L.caps.map((t, c) => [t, ...L.pasos.filter(p => p.cap === c && p.tipo !== 'cierre')]);
-  // En un dibujo que se anima, un valor que aparece en un momento arranca en 0 (así se puede interpolar).
+  const nuevo = xpCapNuevo;
+  const caps = (o.desde || []).map(nuevo);
+  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); });
+  (o.despues || []).forEach(x => caps.push(nuevo(x)));
+  if (o.examen) caps.push(nuevo(o.examen));
+  caps.push(viejo[ult]);
+  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null },
+    pasos: [...caps.flatMap(([, ...ps], c) => ps.map(p => ({ ...p, cap: c }))), { ...fin, cap: caps.length - 1, idea: o.cierre || fin.idea }] };
+  XP_PASOS[id] = caps.length;
+}
+// Un capítulo que se añade a una explicación ya escrita: la práctica dice «Tu turno» y, en un dibujo que se anima, un valor que
+// aparece en un momento arranca en 0 (así se puede interpolar).
+function xpCapNuevo([titulo, ...ps]) {
   const desde0 = p => {
     if (p.escena !== 'dibujo' || !p.momentos) return p;
     const v = { ...(p.en.v || {}) };
     for (const m of p.momentos) for (const k in m.v) if (!(k in v) && typeof m.v[k] === 'number') v[k] = 0;
     return { ...p, en: { ...p.en, v } };
   };
-  const nuevo = ([t, ...ps]) => [t, ...ps.map(p => (p.tipo === 'muestra' ? desde0(p) : { ...p, texto: `**Tu turno.** ${p.texto}` }))];
-  const caps = (o.desde || []).map(nuevo);
-  // Cortes de los tres tramos (spec 2026-11-30-preicfes-formato-unico): desde cero + la primera idea | las demás ideas | lo difícil,
-  // el examen y el problema. Entre un tramo y otro la lección pone práctica (xpTramo y piFormato).
-  const cortes = [];
-  viejo.slice(0, ult).forEach((c, k) => { caps.push(c); (o.entre?.[k] || []).forEach(x => caps.push(nuevo(x))); if (k === 0) cortes.push(caps.length); });
-  cortes.push(caps.length);
-  (o.despues || []).forEach(x => caps.push(nuevo(x)));
-  if (o.examen) caps.push(nuevo(o.examen));
-  caps.push(viejo[ult]);
-  EXPLORA[id] = { caps: caps.map(c => c[0]), amplia: { conecta: o.conecta || null, cortes },
-    pasos: [...caps.flatMap(([, ...ps], c) => ps.map(p => ({ ...p, cap: c }))), { ...fin, cap: caps.length - 1, idea: o.cierre || fin.idea }] };
-  XP_PASOS[id] = caps.length;
+  return [titulo, ...ps.map(p => (p.tipo === 'muestra' ? desde0(p) : { ...p, texto: `**Tu turno.** ${p.texto}` }))];
+}
+// xpDetalla(id, { antes, previo, luego, practica, cierre }) vuelve muy detallada una explicación (spec
+// 2026-12-01-lecciones-detalladas), para quien casi no sabe nada. `antes`: capítulos nuevos al principio; `previo` y `luego`:
+// { 'Título de un capítulo que ya está': [capítulos nuevos] } justo antes o después de él; `practica`: { 'Título': ['juego', …] }
+// los ejercicios que se hacen al terminar ese capítulo (xpReparte, explora.js); `cierre`: la idea final nueva.
+const XP_DETALLE = {};   // lecciones detalladas (el empaquetador las reconoce por aquí)
+function xpDetalla(id, { antes = [], previo = {}, luego = {}, practica, cierre }) {
+  const L = EXPLORA[id];
+  if (!L) throw new Error(`xpDetalla: ${id} no tiene explicación`);
+  if (L.detalle) throw new Error(`xpDetalla: ${id} ya se detalló`);
+  for (const t of [...Object.keys(previo), ...Object.keys(luego)]) if (!L.caps.includes(t)) throw new Error(`xpDetalla: ${id} no tiene el capítulo «${t}»`);
+  const viejos = L.caps.map((t, c) => [t, ...L.pasos.filter(p => p.cap === c && p.tipo !== 'cierre')]);
+  const caps = [...antes.map(xpCapNuevo), ...viejos.flatMap(c => [...(previo[c[0]] || []).map(xpCapNuevo), c, ...(luego[c[0]] || []).map(xpCapNuevo)])];
+  const titulos = caps.map(c => c[0]);
+  for (const t of Object.keys(practica || {})) if (!titulos.includes(t)) throw new Error(`xpDetalla: ${id} practica en un capítulo que no existe: «${t}»`);
+  const fin = L.pasos.at(-1);
+  EXPLORA[id] = { caps: titulos, amplia: L.amplia, detalle: true, practica,
+    pasos: [...caps.flatMap(([, ...ps], c) => ps.map(p => ({ ...p, cap: c }))), { ...fin, cap: caps.length - 1, idea: cierre || fin.idea }] };
+  XP_DETALLE[id] = caps.length;
 }
 // Explicación: momentos [lo que dice, lo que cambia en la escena, cuenta].
 const xpMira = (escena, texto, en, momentos, idea) => ({ tipo: 'muestra', escena, texto, en, idea,
