@@ -643,7 +643,7 @@ function tourTipPos(hole, tipW, tipH, vw, vh, bounds, gap = 14, edge = 8) {
 }
 
 const TOUR_ART = {
-  mascot: () => mascotSVG('cheer', 'tour-mascot'),   // el personaje (js/mascota.js)
+  mascot: () => mascotSVG('hola', 'tour-mascot'),   // el personaje (js/mascota.js)
   // Los videos siempre son oscuros: la ilustración usa colores fijos, como el reproductor.
   video: () => `<div class="tour-video" aria-hidden="true"><span class="tv-skip">Ejercicios →</span>
     <span class="tv-play">${ICON.play}</span><span class="tv-seek"><b></b></span></div>`,
@@ -1007,7 +1007,7 @@ function renderTutorias() {
       ${srv && (courses.length || Tienda.saldo.general + Tienda.saldo.universidad) ? `<div class="tu-horas">${fichas(Tienda.saldo.general, Tienda.saldo.general === 1 ? 'hora general' : 'horas generales')}${Tienda.saldo.universidad ? fichas(Tienda.saldo.universidad, 'de universidad') : ''}<button class="btn sm ghost" type="button" data-horas>Comprar horas</button></div>` : ''}</header>
     ${tuProximaHTML(mine, now)}
     ${courses.length ? `<section class="tu-arma" aria-label="Arma tu clase"><h2 class="tu-t">${mine.length ? 'Arma otra clase' : 'Arma tu clase'}</h2><div class="tu-cols"><div class="tu-pasos"></div><aside class="tu-boleto" aria-label="Tu boleto"></aside></div></section>`
-    : `<div class="m-empty tu-vacio">${mascotSVG('think')}<p>Las asesorías son de los cursos que tienes comprados. Compra uno y sepáralas aquí.</p><button class="btn brand" type="button" data-cursos>Ver los cursos</button></div>`}
+    : `<div class="m-empty tu-vacio">${mascotSVG('duda')}<p>Las asesorías son de los cursos que tienes comprados. Compra uno y sepáralas aquí.</p><button class="btn brand" type="button" data-cursos>Ver los cursos</button></div>`}
     ${srv || tutoriaLink('x') ? '' : '<p class="tu-note">Por ahora la asesoría se guarda solo en este dispositivo.</p>'}
   </div></div>`;
   $('[data-cursos]', view)?.addEventListener('click', () => openTienda('cursos'));

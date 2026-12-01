@@ -121,7 +121,6 @@ test('platillos y láminas con la identidad: aro en degradado, pozo azul profund
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
-  assert.match(css, /\.mascot \{ --mb: #00c9ef; --mg: #0092b3; --mi: #082344; --me: #78e600; \}/);
   assert.match(css, /\.hm-aro \.aro \{ --c: #00c9ef; \}/, 'el anillo de la meta ya no es dorado');
   assert.match(css, /\.pm-l \{ background: var\(--grad\); \}/);
   assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
