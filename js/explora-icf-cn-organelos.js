@@ -93,7 +93,7 @@ const OGX = (() => {
         ['Organelo quiere decir pequeño órgano: una parte que hace una tarea.', { t: 'cada uno, su oficio' }],
         ['Las mitocondrias sacan del alimento energía que la célula puede usar.', { mit: 1, l: 'mit', t: 'energía útil' }],
         ['Los ribosomas son puntitos que arman las proteínas, como una máquina de ensamblar.', { rib: 1, l: 'mit rib', t: 'fabrican proteínas' }],
-        ['Los ribosomas no tienen membrana, y por eso muchos libros los llaman estructuras.', { l: 'mit rib', t: 'están en toda célula' }],
+        ['Los ribosomas no tienen membrana, y por eso muchos libros los llaman estructuras.', { l: 'mit rib', t: 'en casi toda célula' }],
         ['El núcleo, con su ADN, da las instrucciones que los ribosomas siguen.', { l: 'nuc mit rib', t: 'trabajan en equipo' }],
       ], 'Mitocondrias: energía útil. Ribosomas: proteínas. Núcleo: instrucciones.'),
       xpHaz('fichas', 'Pon quién hace cada oficio en la célula.', { slots: fila('proteínas', 'energía útil'), fichas: ['ribosomas', 'mitocondrias', 'membrana'], meta: ['ribosomas', 'mitocondrias'], alto: 96, pista: 'Unos son puntitos que arman; los otros tienen pliegues por dentro.' }, 'Los ribosomas arman proteínas y las mitocondrias entregan energía útil.')],
@@ -153,7 +153,7 @@ const OGX = (() => {
         ['Solo la bacteria no tiene núcleo. La C es correcta.', { luz: [3], nota: { 3: 'correcta' } }],
       ], 'Busca primero la característica que descarta más opciones.'),
       xpHaz('hoja', 'Se ven células con núcleo y sin pared ni cloroplastos. Provienen de:', { modo: 'toca', letras: ABCD, meta: [1], paras: [['una hoja de lechuga'], ['el hígado de una vaca'], ['una bacteria del suelo'], ['el tallo de un frijol']], pista: 'Con núcleo descartas una opción; sin pared descartas las plantas.' }, 'Núcleo sin pared ni cloroplastos: una célula animal.')],
-    cierre: 'Membrana, citoplasma y ADN en toda célula; núcleo en las eucariotas; cada organelo, su oficio.',
+    cierre: 'Membrana y citoplasma en toda célula; ADN en casi todas; núcleo en las eucariotas; cada organelo, su oficio.',
   });
 
   // =============================================================================================== 2 · respiración celular
@@ -284,7 +284,7 @@ const OGX = (() => {
         ['La hoja recibe luz, del sol o de una lámpara.', { l: 1 }],
         ['Toma del aire dióxido de carbono, CO₂.', { c: 1 }],
         ['Recibe agua, que sube desde la raíz por el tallo.', { a: 1 }],
-        ['Con la energía de la luz une esos átomos y forma glucosa, un azúcar.', { g: 1, t: 'la luz queda guardada' }],
+        ['Con la energía de la luz une esos átomos y forma glucosa, un azúcar.', { g: 1, t: 'su energía queda guardada' }],
         ['Y libera oxígeno al aire.', { o: 1, t: 'CO₂ + agua + luz → glucosa + oxígeno' }],
       ], 'CO₂ y agua, con la energía de la luz, dan glucosa y oxígeno.'),
       xpHaz('fichas', 'Pon lo que **entra** y lo que **sale**.', { slots: fila('entra gas', 'sale gas'), fichas: ['CO₂', 'oxígeno', 'helio'], meta: ['CO₂', 'oxígeno'], alto: 96, pista: 'Es al revés de lo que haces al respirar.' }, 'Entra dióxido de carbono y sale oxígeno.')],

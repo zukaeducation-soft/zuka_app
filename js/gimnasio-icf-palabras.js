@@ -22,7 +22,7 @@
   const VIAJE = D('viaje-abuela', 'A message for Grandma', [
     'Grandma, it is rainy here. Pack your raincoat and your boots.',
     'Do not pack your sandals.',
-    'Your bus leaves on Friday at half past seven. Your seat is number thirty.']);
+    'Your bus leaves on Friday at half past seven. Your seat is number forty.']);
   reto('palabras-2', ['icf-en-palabras-3', 'icf-en-palabras-4'], 3, 'El viaje de la abuela', 'Maleta y tiquete', 'La abuela va de visita. Arma su maleta y su tiquete según el mensaje.', [
     ['La maleta', 'Una frase empaca y la otra no.', 'ew-maleta', 'Arma la maleta de la abuela.',
       { doc: VIAJE, lugares: [['suitcase', 'en la maleta'], ['house', 'se queda en casa']], pics: [['raincoat'], ['boots'], ['sandals']],
@@ -30,7 +30,7 @@
       '«Pack your raincoat and your boots» las empaca; «Do not pack your sandals» deja las sandalias.', ['Busca la frase que empieza con «Do not».', 'Lo demás que se nombra con «Pack» sí va.'], 'raincoat y boots; sandals no'],
     ['El tiquete', 'Ojo con -teen y -ty.', 'ew-tiquete', 'Llena el tiquete de la abuela.',
       { doc: VIAJE, campos: ['Day', 'Leaves', 'Seat'],
-        ...F(['Friday', 0, '«Day» es el día del viaje.'], ['7:30', 1, '«Half past» es y media.'], ['30', 2, 'Busca la palabra del puesto: termina en -ty.'], ['Sunday', null, 'El mensaje nombra otro día.'], ['13', null, '«Thirteen» sería otra palabra, que no está en el mensaje.']), bien: 'Viernes, 7:30 y puesto 30.' },
-      'El bus sale el Friday a las 7:30 y el puesto es thirty, el 30.', ['Busca cada dato en la última parte del mensaje.', '«Half past seven» son las siete y media.'], 'Friday, 7:30, 30']],
-    'La abuela lleva impermeable y botas y viaja el viernes a las 7:30 en el puesto 30.', 'Leer una instrucción completa evita empacar lo que no era.');
+        ...F(['Friday', 0, '«Day» es el día del viaje.'], ['7:30', 1, '«Half past» es y media.'], ['40', 2, 'Busca la palabra del puesto: termina en -ty.'], ['Sunday', null, 'El mensaje nombra otro día.'], ['14', null, '«Fourteen» sería otra palabra, que no está en el mensaje.']), bien: 'Viernes, 7:30 y puesto 40.' },
+      'El bus sale el Friday a las 7:30 y el puesto es forty, el 40.', ['Busca cada dato en la última parte del mensaje.', '«Half past seven» son las siete y media.'], 'Friday, 7:30, 40']],
+    'La abuela lleva impermeable y botas y viaja el viernes a las 7:30 en el puesto 40.', 'Leer una instrucción completa evita empacar lo que no era.');
 }

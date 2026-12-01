@@ -25,7 +25,7 @@
       'Otros tres tubos con amilasa. Marca **cuánto trabaja ahora** la enzima de cada uno.', { tubos: [{ et: 'A', l1: 'hirvió', l2: 'hoy a 37 °C', va: 0 }, { et: 'B', l1: 'siempre', l2: 'a 37 °C', va: 2 }, { et: 'C', l1: 'está ahora', l2: 'a 2 °C', va: 1 }] },
       'A hirvió y no trabaja; B está en su temperatura óptima; C, en frío, trabaja poco.', ['El hervor deforma la proteína.', 'El frío solo hace lentas las moléculas.'], 'A nada, B normal, C poco'],
     ['Las tijeras', 'Cuenta los trozos antes de cortar.', 'og-corta',
-      'Corta las cadenas del laboratorio. Puedes fallar **una** vez.', { tiros: [{ q: 'Deja una cadena de **8** en trozos de **2**', n: 8, k: 2 }, { q: 'Deja en piezas **sueltas** una cadena de **9**', n: 9, k: 1 }] },
-      'Ocho en trozos de 2 son 4 trozos: 3 cortes. Nueve sueltas: 8 cortes.', ['Divide para saber cuántos trozos quedan.', 'Los cortes son uno menos que los trozos.'], '3 y 8 cortes']],
+      'Corta las cadenas del laboratorio. Puedes fallar **una** vez.', { tiros: [{ q: 'Deja una cadena de **10** en trozos de **2**', n: 10, k: 2 }, { q: 'Deja en piezas **sueltas** una cadena de **9**', n: 9, k: 1 }] },
+      'Diez en trozos de 2 son 5 trozos: 4 cortes. Nueve sueltas: 8 cortes.', ['Divide para saber cuántos trozos quedan.', 'Los cortes son uno menos que los trozos.'], '4 y 8 cortes']],
     'La luz decidió las burbujas, el hervor dañó la enzima y los cortes son los trozos menos uno.', 'Cambiar una sola variable y leer lo que cambia.');
 }

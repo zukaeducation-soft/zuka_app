@@ -368,8 +368,8 @@
           ['«Trip», «trip», es un viaje corto o paseo.', [4]],
           ['Cuando viajas a otra ciudad, el clima cambia y la ropa también.', [4]],
         ], 'hot calor, cold frío, weather clima, different diferente, trip viaje.'),
-        mira('Estas palabras cuentan un **viaje**.', [['My family', 'has a trip.'], ['On Friday', 'we are in Neiva.'], ['because', 'I need']], [
-          ['«My family», mi familia; «has a trip», tiene un viaje.', [0, 1]],
+        mira('Estas palabras cuentan un **viaje**.', [['My family', 'is on a trip.'], ['On Friday', 'we are in Neiva.'], ['because', 'I need']], [
+          ['«My family», mi familia; «is on a trip», está de viaje.', [0, 1]],
           ['«On Friday», el viernes, estamos en Neiva.', [2, 3]],
           ['«We» ya lo viste: es nosotros.', [3]],
           ['«Because», porque, da la razón.', [4]],

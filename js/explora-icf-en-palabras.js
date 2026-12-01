@@ -99,7 +99,7 @@
         ['«Head», que suena «jed», es la cabeza.', { p: 0, r: 'head: cabeza' }],
         ['«Arm», que suena «arm», es el brazo, y «hand», «jand», la mano.', { p: 1, r: 'arm: brazo' }],
         ['La mano termina el brazo: «hand».', { p: 2, r: 'hand: mano' }],
-        ['«Stomach», «stómak», es el estómago o la barriga.', { p: 3, r: 'stomach: estómago' }],
+        ['«Stomach», «stámak», es el estómago o la barriga.', { p: 3, r: 'stomach: estómago' }],
         ['«Leg», «leg», es la pierna, y «foot», «fut», el pie.', { p: 4, r: 'leg: pierna' }],
         ['«Foot» es un pie; dos pies son «feet», que suena «fit».', { p: 5, r: 'foot: pie · feet: pies' }],
       ], 'Head cabeza, arm brazo, hand mano, stomach estómago, leg pierna, foot pie.'),
