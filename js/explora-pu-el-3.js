@@ -3,7 +3,7 @@
   // Barra de minutos: l lectura, q preguntas, r repaso; m: la pregunta difícil que se come el resto.
   const barra = (v, K) => {
     const T = v.t, X = x => 24 + 292 * x / T, tr = (a, b, cls, s) => (b - a > 0.1 ? K.r(X(a), 70, X(b) - X(a), 46, cls, 6) + (b - a > 1.6 ? K.t(X((a + b) / 2), 98, s, 's') : '') : '');
-    let h = K.r(24, 70, 292, 46, 'fn', 6) + tr(0, v.l, 'fa', 'leer') + tr(v.l, v.l + v.q, 'fg', 'responder') + tr(v.l + v.q, v.l + v.q + v.r, 'fA', 'repasar') + K.f(v.m, K.r(X(v.l), 70, (X(T) - X(v.l)) * v.m, 46, 'fF', 6) + K.t(X(v.l) + (X(T) - X(v.l)) / 2, 98, 'una sola pregunta', 's'));
+    let h = K.r(24, 70, 292, 46, 'fn', 6) + tr(0, v.l, 'fa', 'leer') + tr(v.l, v.l + v.q, 'fg', v.m > 0.5 ? '' : 'responder') + tr(v.l + v.q, v.l + v.q + v.r, 'fA', v.m > 0.5 ? '' : 'repasar') + K.f(v.m, K.r(X(v.l), 70, (X(T) - X(v.l)) * v.m, 46, 'fF', 6) + K.t(X(v.l) + (X(T) - X(v.l)) / 2, 98, 'una sola pregunta', 's'));
     for (let k = 0; k <= T; k += T > 12 ? 2 : 1) h += K.l(X(k), 120, X(k), 126, 'lm') + (k % (T > 12 ? 4 : 2) === 0 ? K.t(X(k), 142, k, 's tm') : '');
     return h + K.t(170, 46, `${T} minutos`, 's ta');
   };
@@ -15,7 +15,7 @@
         ['Después, las preguntas, volviendo siempre al texto: once minutos.', { q: 11 }],
         ['Y dos minutos para repasar las que quedaron marcadas.', { r: 2 }],
         ['El error es quedarse en una difícil: se come el tiempo de las demás.', { m: 1 }],
-        ['Mejor: marcarla, seguir y volver. Y responder todas, porque fallar no resta.', { m: 0 }],
+        ['Mejor: marcarla, seguir y volver al final con el tiempo que quede.', { m: 0 }],
       ], 'Leer una vez, responder volviendo al texto, marcar la difícil y no dejar nada en blanco.'),
       xpHaz('dibujo', 'Tienes **12** minutos. Deja **4** para leer y **1** para repasar; lo demás es para responder. Mueve los dos deslizadores.', { dib: (v, K) => barra({ t: 12, l: v.l, q: v.q, r: 12 - v.l - v.q, m: 0 }, K), v: { l: 1, q: 3 }, alto: 260, manijas: [{ k: 'l', min: 1, max: 6, paso: 1, et: 'minutos para leer' }, { k: 'q', min: 2, max: 8, paso: 1, et: 'minutos para responder', limita: v => v.l + v.q <= 12 }], metas: { l: 4, q: 7 }, limita: v => v.l + v.q <= 12 }, 'La mayor parte del tiempo es para responder con el texto a la vista.')],
     ['Volver al párrafo',

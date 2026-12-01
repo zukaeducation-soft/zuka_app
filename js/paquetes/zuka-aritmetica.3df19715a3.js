@@ -4227,7 +4227,7 @@ GAMES['detective-pasos'] = (() => {
   // De fracción impropia a número mixto.  params { n, d, maxE }   v { e, s }
   figura('fr-mixto', {
     ini: () => ({ e: 0, s: 0 }),
-    manijas: p => [{ k: 'e', min: 0, max: p.maxE, paso: 1, et: 'tortas completas' }, { k: 's', min: 0, max: p.d + 2, paso: 1, et: 'porciones sueltas' }],
+    manijas: p => [{ k: 'e', min: 0, max: p.maxE, paso: 1, et: `${p.cosa || 'tortas'} completas` }, { k: 's', min: 0, max: p.d + 2, paso: 1, et: 'porciones sueltas' }],
     ok: (v, p) => v.e === Math.floor(p.n / p.d) && v.s === p.n % p.d, sol: p => ({ e: Math.floor(p.n / p.d), s: p.n % p.d }),
     texto: p => `$${tf(p.n, p.d)} = ${Math.floor(p.n / p.d)}\\,${tf(p.n % p.d, p.d)}$`, alto: () => 220, ms: 1100, pie: 'Arma las completas y las sueltas.',
     dib(v, K, p, f) {
@@ -4444,15 +4444,18 @@ GAMES['detective-pasos'] = (() => {
     },
   });
 
-  // Cuántas veces cabe un vaso.  params { a: [n, d], b: [n, d], max }   v { k }.  b[1] es múltiplo de a[1].
+  // Cuántas veces cabe un vaso.  params { a: [n, d], b: [n, d], max, vaso, oculta }   v { k }.  b[1] es múltiplo de a[1].
+  // `vaso`: cómo se llama el recipiente; `oculta`: cuánto hay no se ve hasta comprobar (primero hay que calcularlo).
+  const vaso = (p, n) => `${p.vaso || 'vaso'}${n === 1 ? '' : 's'}`;
   const cabe = p => p.a[0] * p.b[1] / (p.a[1] * p.b[0]);
   figura('fr-cabe', {
-    ini: () => ({ k: 0 }), manijas: p => [{ k: 'k', min: 0, max: p.max, paso: 1, et: 'vasos que se llenan' }],
-    ok: (v, p) => v.k === cabe(p), sol: p => ({ k: cabe(p) }), texto: p => `$${tf(...p.a)} \\div ${tf(...p.b)} = ${cabe(p)}$ vasos`, alto: () => 198, ms: 1800, pie: 'Mueve cuántos vasos.',
+    ini: () => ({ k: 0 }), manijas: p => [{ k: 'k', min: 0, max: p.max, paso: 1, et: `${vaso(p)} que se llenan` }],
+    ok: (v, p) => v.k === cabe(p), sol: p => ({ k: cabe(p) }), texto: p => `$${tf(...p.a)} \\div ${tf(...p.b)} = ${cabe(p)}$ ${vaso(p, cabe(p))}`, alto: () => 198, ms: 1800, pie: 'Mueve cuántos vasos.',
     dib(v, K, p, f) {
       const k = R(v.k), d = p.b[1], L = Math.ceil(p.a[0] / p.a[1]), T = L * d, u = 300 / T, hay = p.a[0] * d / p.a[1], w = p.b[0] * u;
-      let h = K.t(20, 18, `hay ${p.a.join('/')} L`, 'ta', 'start') + K.t(320, 18, `vaso: ${p.b.join('/')} L`, 'tg', 'end');
-      h += K.r(20, 28, 300, 30, 'fc', 3) + K.r(20, 28, hay * u, 30, 'fa', 3);
+      const ver = !p.oculta || f > 0;
+      let h = K.t(20, 18, ver ? `hay ${p.a.join('/')} L` : 'hay: calcúlalo', 'ta', 'start') + K.t(320, 18, `${vaso(p, 1)}: ${p.b.join('/')} L`, 'tg', 'end');
+      h += K.r(20, 28, 300, 30, 'fc', 3) + (ver ? K.r(20, 28, hay * u, 30, 'fa', 3) : '');
       for (let i = 0; i <= T; i++) h += i % d ? K.l(20 + i * u, 52, 20 + i * u, 58, 'lm') : K.l(20 + i * u, 28, 20 + i * u, 64, '') + K.t(20 + i * u, 79, `${i / d} L`, 's tm');
       for (const i of rango(k)) {
         const q = Math.max(0, Math.min(1, f * 1.4 - i * 0.04)), x0 = 170 + (i - (k - 1) / 2) * 28 - 10, y0 = 98;
@@ -4460,9 +4463,9 @@ GAMES['detective-pasos'] = (() => {
       }
       return h + K.f(f * 2 - 1, K.t(170, 134, k === cabe(p) ? `caben ${k} veces justas` : k > cabe(p) ? 'se salen de lo que hay' : 'queda sin servir', k === cabe(p) ? 'to' : 'tf'));
     },
-    lee: v => `$${R(v.k)} \\text{ ${R(v.k) === 1 ? 'vaso' : 'vasos'}}$`,
-    aviso: (v, p) => (v.k > cabe(p) ? 'Con tantos vasos se necesita más de lo que hay.' : 'Todavía alcanza para llenar más vasos.'),
-    bien: (v, p) => `En ${p.a.join('/')} L cabe ${v.k} veces un vaso de ${p.b.join('/')} L.`,
+    lee: (v, p) => `$${R(v.k)} \\text{ ${vaso(p, R(v.k))}}$`,
+    aviso: (v, p) => (v.k > cabe(p) ? `Con tantos ${vaso(p)} se necesita más de lo que hay.` : `Todavía alcanza para llenar más ${vaso(p)}.`),
+    bien: (v, p) => `En ${p.a.join('/')} L cabe ${v.k} veces un ${vaso(p, 1)} de ${p.b.join('/')} L.`,
   });
 
   // Dividir es multiplicar por la fracción volteada.  params { a, b, metas, fichas, mira, trampas, ok }
@@ -4839,10 +4842,10 @@ GAMES['detective-pasos'] = (() => {
   // Lo que falta para llenar la jarra.  params { hay, meta, max (centésimas de litro), paso }  v { x }
   fig('de-jarra-falta', {
     ini: () => ({ x: 0 }),
-    manijas: p => [{ k: 'x', min: 0, max: p.max - p.hay, paso: p.paso, et: 'centilitros que echas' }],
+    manijas: p => [{ k: 'x', min: 0, max: p.max - p.hay, paso: p.paso, et: 'centésimas de litro que echas' }],
     ok: (v, p) => v.x === p.meta - p.hay, sol: p => ({ x: p.meta - p.hay }),
     texto: p => `$${corto(p.meta, 2)} - ${corto(p.hay, 2)} = ${corto(p.meta - p.hay, 2)}$ L`,
-    alto: () => 232, ms: 1500, pie: 'Elige cuánto echar. 100 centilitros son 1 litro.',
+    alto: () => 232, ms: 1500, pie: 'Elige cuánto echar. 100 centésimas de litro son 1 litro.',
     dib(v, K, p, f) {
       const Y = c => 166 - Math.min(p.max, c) / p.max * 148, x = R(v.x);
       let h = K.r(92, 14, 84, 152, 'fc', 8) + K.r(94, Y(p.hay), 80, 166 - Y(p.hay), 'fa', 3);
@@ -5164,18 +5167,21 @@ GAMES['detective-pasos'] = (() => {
     if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
     return s.replace(/^0+(?=\d)/, '');
   };
+  // Para mostrar: los miles con espacio (25 000); en TeX, con espacio fino.
+  const miles = s => String(s).replace(/^\d{4,}(?=\.|$)/, x => x.replace(/\B(?=(\d{3})+$)/g, ' '));
+  const milesTex = s => miles(s).replace(/ /g, '\\,');
   fig('de-exponente-diez', {
     ini: () => ({ e: 0 }),
     manijas: p => [{ k: 'e', min: p.lo, max: p.hi, paso: 1, et: 'exponente del 10' }],
     ok: (v, p) => v.e === p.e, sol: p => ({ e: p.e }),
-    texto: p => `$${p.n} = ${p.m} \\times 10^{${p.e}}$`,
+    texto: p => `$${milesTex(p.n)} = ${p.m} \\times 10^{${p.e}}$`,
     alto: () => 204, ms: 1300, pie: 'Mueve el exponente.',
     dib(v, K, p, f) {
       const e = R(v.e), sale = corre(p.m, R(e * Math.min(1, f)));
-      let h = K.t(170, 30, p.n, 'B ta') + K.t(170, 52, 'se quiere escribir así:', 's tm') + K.r(70, 62, 200, 44, 'fc', 10) + K.t(170, 92, `${p.m} × 10${SUP(e)}`, 'b');
-      return h + K.f(f * 3, K.t(170, 130, `eso vale ${sale}`, `b ${f >= 1 ? (e === p.e ? 'to' : 'tg') : 'tm'}`));
+      let h = K.t(170, 30, miles(p.n), 'B ta') + K.t(170, 52, 'se quiere escribir así:', 's tm') + K.r(70, 62, 200, 44, 'fc', 10) + K.t(170, 92, `${p.m} × 10${SUP(e)}`, 'b');
+      return h + K.f(f * 3, K.t(170, 130, `eso vale ${miles(sale)}`, `b ${f >= 1 ? (e === p.e ? 'to' : 'tg') : 'tm'}`));
     },
-    lee: (v, p) => `$${p.m} \\times 10^{${R(v.e)}} = ${corre(p.m, R(v.e))}$`,
+    lee: (v, p) => `$${p.m} \\times 10^{${R(v.e)}} = ${milesTex(corre(p.m, R(v.e)))}$`,
     aviso: (v, p) => (Math.sign(v.e) !== Math.sign(p.e) ? 'Mira si el número es mayor que 10 o menor que 1: eso decide el signo.'
       : Math.abs(v.e) > Math.abs(p.e) ? 'El punto corrió lugares de más.' : 'Al punto le faltó correr lugares.'),
     bien: (v, p) => `El punto corre ${Math.abs(p.e)} lugares a la ${p.e > 0 ? 'derecha' : 'izquierda'}.`,
@@ -5185,8 +5191,8 @@ GAMES['detective-pasos'] = (() => {
   const metasN = p => [p.m, M(p.e)];
   rot('de-arma-cientifica', {
     slots: () => [{ x: 108, y: 104, w: 80, h: 40 }, { x: 262, y: 80, w: 56, h: 36 }], fichas: p => [...metasN(p), ...p.extra], metas: metasN,
-    texto: p => `$${p.n} = ${p.m} \\times 10^{${p.e}}$`, alto: () => 132,
-    fondo: (K, p) => K.t(170, 32, p.n, 'B ta') + K.t(44, 110, '=', 'b') + K.t(196, 110, '× 10', 'b'),
+    texto: p => `$${milesTex(p.n)} = ${p.m} \\times 10^{${p.e}}$`, alto: () => 132,
+    fondo: (K, p) => K.t(170, 32, miles(p.n), 'B ta') + K.t(44, 110, '=', 'b') + K.t(196, 110, '× 10', 'b'),
     aviso: (q, p) => (q[0][0] !== p.m ? 'El primer número lleva una sola cifra distinta de cero antes del punto.'
       : 'Cuenta los lugares que corre el punto. Si el número es menor que 1, el exponente es negativo.'),
     bien: p => `${p.m} por 10 a la ${M(p.e)} es otra forma de escribir ${p.n}.`,
@@ -6959,7 +6965,7 @@ EXPLORA['alg-0a'] = {
         'La cuenta completa: $20\\,000 - (4 \\times 3\\,000 + 2 \\times 1\\,500) = 5\\,000$.')],
   ], 'El orden es paréntesis, potencias, por y entre, más y menos; entre iguales, de izquierda a derecha.');
   EXPLORA['ari-operar-5'].practica = {
-    'Por y entre van primero': ['op-primero-toca'], 'Los paréntesis': ['parentesis-justo', 'op-signos-recibo'], 'Las potencias': ['op-baldosas-potencia'],
+    'De izquierda a derecha': ['op-primero-toca'], 'Los paréntesis': ['parentesis-justo', 'op-signos-recibo'], 'Las potencias': ['op-baldosas-potencia'],
     'Paso a paso: un renglón a la vez': ['op-por-capas'], 'Armar cuentas': ['op-pon-signos', 'op-mismo-valor'], 'Ahora sí, un problema': ['op-tiro-orden'],
   };
 }
@@ -7875,8 +7881,8 @@ EXPLORA['alg-0a'] = {
         { filas: [{ tex: '$-7 + 4$', r: '−3' }, { tex: '$-2 - 5$', r: '−7' }, { tex: '$1 - (-6)$', r: '7' }], fichas: ['−3', '3', '−7', '7', '−11'], pista: 'Convierte las restas en sumas y mira si los signos son iguales o distintos.' },
         '−7 + 4 = −3; −2 + (−5) = −7; 1 + 6 = 7.')],
     ['Ahora sí, un problema',
-      xpHaz('casillas', 'Una cuenta tiene **15** mil. Pagan un recibo de **22**, llegan **4** y cobran **6**. Pon el saldo después de cada paso, en miles.',
-        { filas: [{ tex: '$\\text{tras el recibo}$', r: '−7' }, { tex: '$\\text{tras lo que llega}$', r: '−3' }, { tex: '$\\text{tras el cobro}$', r: '−9' }], fichas: ['−7', '−3', '−9', '7', '9', '3'], pista: 'Pagar y cobrar restan; lo que llega suma. Cada paso parte del saldo anterior.' },
+      xpHaz('casillas', 'Una cuenta tiene **15** mil. Pagan un recibo de **22**, llegan **4** y el banco les **descuenta 6**. Pon el saldo después de cada paso, en miles.',
+        { filas: [{ tex: '$\\text{tras el recibo}$', r: '−7' }, { tex: '$\\text{tras lo que llega}$', r: '−3' }, { tex: '$\\text{tras el descuento}$', r: '−9' }], fichas: ['−7', '−3', '−9', '7', '9', '3'], pista: 'Pagar y descontar restan; lo que llega suma. Cada paso parte del saldo anterior.' },
         '15 − 22 = −7, después −7 + 4 = −3 y al final −3 − 6 = −9.')],
   ], 'Signos iguales se suman; distintos se cancelan. Restar es sumar el opuesto.');
   EXPLORA['ari-signos-2'].practica = { 'Fichas que se cancelan': ['sg-neutros'], 'Caminar por la recta': ['termometro-cambio'], 'El número que falta': ['sg-salto-falta'], 'Restar es sumar el opuesto': ['sg-opuesto-suma', 'arma-viaje'], 'Cuentas largas': ['sg-magico', 'sg-piramide'], 'Ahora sí, un problema': ['sg-ascensor'] };
@@ -8591,11 +8597,11 @@ EXPLORA['alg-0a'] = {
       ], 'Parte de: por. Cuántos caben: entre. Juntar: más. Quitar: menos.'),
       xpHaz('casillas', 'Elige la cuenta de cada pregunta.', { filas: [{ tex: '$\\text{¿Cuántas porciones de }\\tfrac{1}{8}\\text{ hay en 2 pizzas?}$', r: 'dividir' }, { tex: '$\\tfrac{2}{3}\\text{ de 30 alumnos}$', r: 'multiplicar' }], fichas: ['dividir', 'multiplicar', 'sumar', 'restar'], pista: 'Mira si piden contar pedazos o tomar una parte.' }, 'Contar pedazos es dividir; una parte es multiplicar.')],
     ['Errores comunes',
-      mira(todo, 'Tres errores en los problemas. El más común: **usar el todo equivocado**.', { d: 4, n: 1, cada: 12, e: 3, m: 1, t: '', r: '' }, [
-        ['48 mil: se gasta 1/4 y luego 1/3 de lo que queda.', { t: '48 mil', r: '12 y 12' }],
-        ['Error: sacar el segundo tercio de los 48. Sería 16.', { t: 'mal: 1/3 de 48', r: '16 no es' }],
-        ['El tercio es de los 36 que quedan: 12.', { t: 'bien: 1/3 de 36', r: '36 ÷ 3 = 12' }],
-        ['Otro error: quedarse con lo gastado cuando se pregunta lo que queda.', { t: 'lee qué piden', r: 'quedan 24' }],
+      mira(todo, 'Tres errores en los problemas. El más común: **usar el todo equivocado**.', { d: 4, n: 1, cada: 15, e: 3, m: 1, t: '', r: '' }, [
+        ['60 mil: se gasta 1/4 y luego 1/3 de lo que queda.', { t: '60 mil', r: '15 y 15' }],
+        ['Error: sacar el segundo tercio de los 60. Sería 20.', { t: 'mal: 1/3 de 60', r: '20 no es' }],
+        ['El tercio es de los 45 que quedan: 15.', { t: 'bien: 1/3 de 45', r: '45 ÷ 3 = 15' }],
+        ['Otro error: quedarse con lo gastado cuando se pregunta lo que queda.', { t: 'lee qué piden', r: 'quedan 30' }],
         ['Y, al buscar el total, multiplicar por la fracción en vez de dividir.', { t: 'al revés para el total' }],
         ['Comprueba: tu respuesta debe cumplir la frase del problema.', { t: 'comprobar siempre' }],
       ], 'Comprueba leyendo la frase otra vez con tu respuesta.'),
@@ -9146,7 +9152,7 @@ EXPLORA['alg-0a'] = {
         ['Los puntos suspensivos dicen que sigue para siempre: 0.444…', { n: 6, b: 'nunca termina' }],
         ['Lo que se repite es el **período** y se marca con una raya encima.', { raya: 1, b: 'período: 4' }],
         ['En 5 entre 11 se repite un grupo de dos cifras: 45.', { a: '5 ÷ 11', s: '454545', largo: 2, b: 'período: 45', c: 'los restos se turnan' }],
-        ['En cambio, si el de abajo cabe en 10, 100 o 1000, el decimal sí termina.', { b: 'como 1/4 = 25/100', c: 'esos decimales se acaban' }],
+        ['Ya simplificada, si el número de abajo divide exacto a 10, 100 o 1000, el decimal termina.', { b: 'como 1/4 = 25/100', c: 'esos decimales se acaban' }],
       ], 'Si el resto se repite, las cifras también: ese grupo es el período.'),
       xpHaz('casillas', '¿Cuál es el **período** de cada decimal?',
         { filas: [{ tex: '$0.636363\\ldots$', r: '63' }, { tex: '$0.1666\\ldots$', r: '6' }], fichas: ['63', '6', '36', '1', '16'], pista: 'Busca el grupo más corto que vuelve sin fin; algunas cifras del principio pueden salir una sola vez.' },
@@ -9205,8 +9211,8 @@ EXPLORA['alg-0a'] = {
     'La vuelta en la tienda': ['de-vuelta-saltos', 'de-tiquete-tienda'], 'Estimar antes de pagar': ['de-alcanza-plata'], 'Ahora sí, un problema': ['de-sirve-jarra'],
   };
   EXPLORA['ari-decimales-3'].practica = {
-    'Por 10, 100 y 1000': ['corre-coma', 'de-cuentas-iguales'], 'Por un decimal: contar cuadritos': ['de-area-decimal'], 'Dónde va el punto': ['de-punto-producto', 'de-agranda-achica'],
-    'Dividir entre un decimal': ['de-corre-los-dos'], 'Cuántas veces cabe': ['de-cuantas-caben'], 'Ahora sí, un problema': ['de-cohete-cuenta'],
+    'Por 10, 100 y 1000': ['corre-coma', 'de-cuentas-iguales'], 'Por un decimal: contar cuadritos': ['de-area-decimal'], 'Dónde va el punto': ['de-punto-producto'],
+    'Dividir entre un decimal': ['de-corre-los-dos'], 'Cuántas veces cabe': ['de-cuantas-caben', 'de-agranda-achica'], 'Ahora sí, un problema': ['de-cohete-cuenta'],
   };
   EXPLORA['ari-decimales-4'].practica = {
     'De fracción a decimal': ['de-amplifica-cien', 'fraccion-decimal'], 'Decimales que no terminan': ['de-sombrero-periodo', 'de-acaba-repite'], 'Potencias de diez': ['saltos-de-diez'],

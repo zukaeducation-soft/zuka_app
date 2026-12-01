@@ -18,6 +18,7 @@ const PI_LABS = (() => {
   const enc = (q, params, explain, hint) => ICF.x('lab-muestras', q, params, explain, hint);
   const flot = (q, params, explain, hint) => ICF.x('lab-flotar', q, params, explain, hint);
   const bloque = { m: 'madera', v: 20, l: 'agua' };
+  const reac = (q, params, explain, hint) => ICF.x('lab-reactivo', q, params, explain, hint);
   const ramp = (q, params, explain, hint) => ICF.x('lab-rampa', q, params, explain, hint);
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
@@ -101,6 +102,26 @@ const PI_LABS = (() => {
         { meta: 'mejor', usa: ['m', 'n'], ini: { m: 'canchas', n: 10 } },
         'La más confiable junta dos cosas: sortear en todo el colegio, para que la muestra se le parezca, y preguntar a la mayor cantidad posible, para que varíe poco.',
         'Piensa en dos cosas por separado: a quiénes hay que preguntar para que se parezcan al colegio y cuántos conviene que sean.'),
+    ],
+  }, {
+    world: 'icf-cn-reacciones', id: 'icf-lab-reactivo', lab: true, title: 'Reactivo límite', resumen: 'Cuatro misiones: quién limita, qué sobra y la masa.', tras: 'icf-cn-reacciones-2',
+    ex: [
+      reac('La receta es **2 NO + O₂ → 2 NO₂**. Haz **3 reacciones** distintas: que en una **sobre NO** y que en otra **sobre O₂** aunque hayas puesto **menos O₂ que NO**.',
+        { meta: 'limite', ini: { r: 'no', a: 2, b: 6 }, frase: 'El reactivo límite, el que se agota, es el que', ops: ['tiene menos moles', 'alcanza para menos veces la receta', 'está escrito primero en la ecuación'], va: 1 },
+        'Con 6 mol de NO y 5 de O₂, el NO alcanza para 3 veces la receta y el O₂ para 5: se agota el NO aunque había más moles. Limita el que alcanza para menos veces, esté donde esté escrito.',
+        'Arrastra los puntos para cambiar los moles. Después de cada reacción mira qué reactivo sobró y compáralo con lo que habías puesto de cada uno.'),
+      reac('Con **H₂ + Cl₂ → 2 HCl**: **sin cambiar el H₂**, prueba **3 cantidades de Cl₂** con las que **sobre Cl₂** y compara cuánto HCl sale.',
+        { meta: 'exceso', ini: { r: 'hcl', a: 4, b: 4 }, frase: 'Si se pone más del reactivo que ya sobra, la cantidad de producto', ops: ['aumenta', 'no cambia: solo sobra más', 'disminuye'], va: 1 },
+        'El H₂ limita: con 4 mol salen 8 mol de HCl, pongas 6, 8 o 10 de Cl₂. Cuando el H₂ se acaba la reacción se detiene, y lo único que crece es lo que sobra.',
+        'No toques el deslizador del H₂: cambia solo el del Cl₂, con cantidades grandes, reacciona cada vez y compara la columna del producto.'),
+      reac('En **CO + 2 H₂ → CH₃OH**, haz **3 reacciones** distintas y que en **alguna sobre** un reactivo. Compara la masa que hay en el reactor antes y después.',
+        { meta: 'masa', ini: { r: 'met', a: 2, b: 4 }, frase: 'La masa que hay dentro del reactor después de reaccionar', ops: ['es menor, porque los reactivos se gastan', 'es igual a la de antes, contando lo que sobra', 'es la del producto, aunque sobre un reactivo'], va: 1 },
+        'Los átomos solo se reacomodan. Con 3 mol de CO y 8 de H₂ entran 100 g; salen 96 g de CH₃OH y sobran 4 g de H₂: otra vez 100 g.',
+        'Haz reacciones con cantidades distintas y compara la primera columna con la última, también cuando quede un reactivo sin gastar.'),
+      reac('Se necesitan **480 g de SO₃** y que al final sobren **2 mol de O₂**. Con **2 SO₂ + O₂ → 2 SO₃** (S = 32, O = 16), pon los moles de cada reactivo y toca **Marcar**: la reacción se ve al comprobar. Cuenta tu **último ensayo**.',
+        { meta: 'armar', ini: { r: 'so3', a: 2, b: 2 }, gramos: 480, sobra: 2 },
+        'Un mol de SO₃ pesa 32 + 3 × 16 = 80 g, así que 480 g son 6 mol. Formarlos gasta 6 mol de SO₂ y 3 de O₂; con los 2 que deben sobrar, se ponen 5 de O₂.',
+        'Pasa primero los gramos a moles de producto. Con la ecuación halla cuánto se gasta de cada reactivo y no olvides lo que debe quedar.'),
     ],
   }, {
     world: 'icf-cn-energia', id: 'icf-lab-rampa', lab: true, title: 'Rampa de energía', resumen: 'Cuatro misiones: carga, altura, roce y calor.', tras: 'icf-cn-energia-1',

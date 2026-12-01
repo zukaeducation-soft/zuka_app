@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras', 'flotar', 'rampa')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras', 'flotar', 'rampa', 'reactivo')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -24,6 +24,17 @@ window.__lab = (() => {
     if ($('.lab-bloque').getAttribute('data-dentro') !== '1') tecla($('.lab-bloque'), 'Enter');
   };
   const LABS = {
+    reactivo: {
+      mundo: 'icf-cn-reacciones', modelo: () => REACTOR,
+      async ensayo(e) {
+        if ($('.lab-medir').getAttribute('data-fase') === 'despues') tecla($('.lab-medir'), 'Enter');   // vuelve a los reactivos
+        lleva('.lab-n-a', e.a, 'ArrowRight', 'ArrowLeft');
+        lleva('.lab-n-b', e.b, 'ArrowRight', 'ArrowLeft');
+        anotaYa('.lab-medir');   // reacciona (o marca) y anota
+        await espera(30);
+      },
+      flojos: p => (p.meta === 'armar' ? [{ a: 6, b: 3 }] : [{ a: 2, b: 2 }, { a: 4, b: 4 }, { a: 6, b: 6 }]),
+    },
     rampa: {
       mundo: 'icf-cn-energia', modelo: () => RAMPA,
       async ensayo(e) {
