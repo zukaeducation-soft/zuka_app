@@ -2710,6 +2710,7 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-ari-medidas.js
 //#convertido js/gimnasio-icf.js
 //#convertido js/gimnasio-icf-cuentas.js
+//#convertido js/gimnasio-icf-frecuencias.js
 //#convertido js/gimnasio-icf-base.js
 //#convertido js/gimnasio-icf-potencias.js
 //#convertido js/gimnasio-icf-leer.js
