@@ -1,0 +1,62 @@
+// Interfaz con los colores de la marca (spec 2026-12-01-interfaz-marca): capa css/marca-ui.css sobre las demás hojas.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { ROOT } = require('./load');
+
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r\n/g, '\n');
+const css = read('css/marca-ui.css'), index = read('index.html'), sw = require('./load').shell();
+const block = sel => (css.match(new RegExp(sel.replace(/[.#[\]=":*()]/g, '\\$&') + '\\s*\\{([^}]*)\\}')) || [])[1] || '';
+const v = (b, name) => (b.match(new RegExp(`${name}:\\s*([^;]+);`)) || [])[1];
+const dark = block(':root'), light = block(':root[data-theme="light"]');
+
+// Contraste WCAG entre dos colores #rrggbb.
+const lum = h => { const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(x => (x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const stops = g => (g.match(/#[0-9a-f]{6}/gi) || []);
+
+test('la hoja va de última, en la página y en la caché del service worker', () => {
+  const links = [...index.matchAll(/<link rel="stylesheet" href="(css\/[^"]+)">/g)].map(m => m[1]);
+  assert.equal(links[links.length - 1], 'css/marca-ui.css');
+  assert.ok(sw.includes("'css/marca-ui.css'"));
+});
+
+test('los dos temas definen el degradado de la marca, del azul al verde', () => {
+  for (const b of [dark, light]) {
+    for (const k of ['--grad', '--grad-btn', '--brand', '--on-brand', '--card-sh']) assert.ok(v(b, k), k);
+    const s = stops(v(b, '--grad'));
+    assert.ok(s.length >= 3, 'tres colores o más');
+    const [r0, g0, b0] = [1, 3, 5].map(i => parseInt(s[0].slice(i, i + 2), 16));
+    const [r1, g1, b1] = [1, 3, 5].map(i => parseInt(s.at(-1).slice(i, i + 2), 16));
+    assert.ok(b0 > r0 && b0 > g0, 'empieza azul');
+    assert.ok(g1 > r1 && g1 > b1, 'termina verde');
+  }
+});
+
+test('la tinta del botón se lee sobre todo su degradado', () => {
+  for (const b of [dark, light]) {
+    const ink = v(b, '--on-brand');
+    for (const c of stops(v(b, '--grad-btn'))) assert.ok(ratio(ink, c) >= 4.2, `${ink} sobre ${c}: ${ratio(ink, c).toFixed(2)}`);
+  }
+  // El acento como letra (enlaces «Empezar») se lee sobre la tarjeta.
+  assert.ok(ratio(v(dark, '--brand'), v(dark, '--card')) >= 4.5);
+  assert.ok(ratio(v(light, '--brand'), v(light, '--card')) >= 4.5);
+});
+
+test('el botón respeta el color de su contexto y pesa lo mismo que .btn', () => {
+  assert.match(css, /\.btn:where\(:not\(:disabled\):not\(\.ghost\):not\(\.danger\)\) \{/);
+  assert.match(css, /--top: var\(--c, transparent\)/);
+});
+
+test('ninguna sombra dura ni peso 800, y lo que se mueve calla con «reducir movimiento»', () => {
+  assert.doesNotMatch(css, /box-shadow:[^;}]*(?:^|[\s,])0 [1-9]\d*px 0 (?:var|color-mix|#|rgb)/);
+  assert.doesNotMatch(css, /font-weight:\s*800/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.hm-hero::before[^}]*animation: none/);
+});
+
+test('evaluaciones y superficies neutras llevan el degradado; acierto, error y avance de curso conservan su color', () => {
+  assert.match(css, /\.lx \.btn\.main:where\(:not\(:disabled\):not\(\.feedback \*\)\) \{ --top: transparent; color: var\(--on-brand\); \}/);
+  assert.match(css, /\.mini-bar i \{ background: var\(--c, var\(--grad\)\); \}/);
+  assert.match(css, /\.btn\.ghost:where\(:not\(#landing \*\)\)/, 'la portada conserva sus píldoras');
+});

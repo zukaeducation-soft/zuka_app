@@ -8,7 +8,7 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v498';
+const VERSION = 'zuka-v499';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
@@ -25,7 +25,7 @@ const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);
 const deCurso = url => (/zuka-(d-[a-z0-9]+)\.[0-9a-f]{10}\.js/.exec(url) || [])[1];
 const SHELL = [
-  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css',
+  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css', 'css/marca-ui.css',
   'js/paquetes/lista.js',
   'icons/zuka-color-192.png', 'icons/zuka-color-512.png', 'icons/zuka-color-maskable-512.png', 'icons/zuka-color-apple-180.png', 'icons/zuka-color-favicon-48.png', 'icons/zuka-color-favicon.svg',
   'brand/pago-breb.png', 'brand/libros/1.webp', 'brand/libros/2.webp', 'brand/libros/3.webp', 'brand/libros/4.webp', 'brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/cerebro.svg',

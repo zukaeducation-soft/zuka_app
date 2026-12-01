@@ -1,0 +1,162 @@
+/* Zuka · interfaz con los colores de la marca (spec 2026-12-01-interfaz-marca; referencias del usuario del 2026-12-01).
+   Capa que va DESPUÉS de las demás hojas: cambia el acento hielo por el degradado del logo (azul → cian → menta), da
+   títulos con más peso, tarjetas con relieve suave (claro) o borde fino que se enciende (oscuro), botones con el
+   degradado de la marca y respuesta al pasar el cursor o tocar. El color de cada curso sigue igual: solo se usa para
+   reconocerlo en el mapa y el inicio. Pruebas: tests/marca-ui.test.js. */
+
+/* ---------- tokens ---------- */
+:root {
+  --bg: #060910; --bg2: #0a0f1a; --card: #0d1320; --card2: #151d2e; --line: #1d2740;
+  --ink: #f2f6ff; --mute: #8f9bbd;
+  --brand: #2fd0f5; --on-brand: #03150c;           /* cian del logo: enlaces, anillos, lo elegido (la menta se confundía con --ok) */
+  --brand2: #1a8cff;                               /* azul del logo: segundo acento (lo activo del menú) */
+  --grad: linear-gradient(100deg, #0a74ff 0%, #00b8f5 38%, #00dcc8 62%, #2ee87e 100%);
+  --grad-btn: linear-gradient(100deg, #12c6ee 0%, #1fdca8 50%, #4ef07a 100%);   /* botón: claro para tinta oscura */
+  --grad-soft: linear-gradient(100deg, color-mix(in srgb, #0a74ff 22%, transparent), color-mix(in srgb, #2ee87e 16%, transparent));
+  --card-sh: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 18px 40px -26px rgba(0, 0, 0, .9);
+  --card-sh-hi: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 26px 50px -24px rgba(0, 0, 0, .95);
+  --wave-o: .55;
+}
+:root[data-theme="light"] {
+  --bg: #f5f8fc; --bg2: #ffffff; --card: #ffffff; --card2: #eef3fa; --line: #e1e8f2;
+  --ink: #0b1b3f; --mute: #5b6886;
+  --brand: #0a5bd6; --on-brand: #ffffff;
+  --brand2: #0a5bd6;
+  --grad: linear-gradient(100deg, #0a5bd6 0%, #0a86d0 40%, #0aa58f 70%, #23b85a 100%);
+  --grad-btn: linear-gradient(100deg, #0a5bd6 0%, #0a75c2 45%, #087f58 100%);    /* tinta blanca encima: ≥ 4.8 : 1 */
+  --grad-soft: linear-gradient(100deg, color-mix(in srgb, #0a5bd6 10%, transparent), color-mix(in srgb, #23b85a 10%, transparent));
+  --card-sh: 0 1px 2px rgba(11, 27, 63, .05), 0 10px 28px -18px rgba(11, 27, 63, .22);
+  --card-sh-hi: 0 2px 4px rgba(11, 27, 63, .06), 0 22px 44px -22px rgba(11, 27, 63, .32);
+  --wave-o: .5;
+}
+
+/* ---------- letra ---------- */
+h1, h2, .home-h2, .sheet-title { font-weight: 700; letter-spacing: -.012em; }
+h3 { font-weight: 600; }
+
+/* ---------- botones: el degradado de la marca, con un brillo que cruza al pasar el cursor ---------- */
+/* Con :where el peso es el de .btn: cualquier regla más precisa (aviso de actualización, portada) sigue mandando.
+   Si el botón vive dentro de algo con color propio (--c: un curso, un aviso de acierto o error), la capa de arriba lo
+   tapa con ese color, como antes; si no, se ve el degradado. */
+.btn:where(:not(:disabled):not(.ghost):not(.danger)) {
+  --top: var(--c, transparent);
+  background:
+    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%) var(--sheen, 160%) 0 / 260% 100% no-repeat,
+    linear-gradient(var(--top), var(--top)),
+    var(--grad-btn);
+  color: var(--c-on, var(--on-brand));
+  border-radius: 14px;
+  transition: transform .14s cubic-bezier(.22, 1, .36, 1), filter .14s, background-position .6s ease, box-shadow .2s;
+}
+.btn.brand:where(:not(:disabled)) { --top: transparent; color: var(--on-brand); }
+/* Superficies neutras que fijan --c: var(--brand) (diálogos, recorrido, guía, entrada, lección y evaluación): el degradado.
+   Nunca la barra de acierto o error ni un diálogo de peligro, que conservan su color. */
+:is(.dialog-actions, .tour-actions, .acc-aviso, .tu-vacio, .acct-form, .clave, .update-bar) .btn:where(:not(:disabled):not(.ghost):not(.danger):not(.small:not(.main)):not(.danger *):not(.feedback *)),
+.guide-next:where(:not(:disabled)), .lx .btn.main:where(:not(:disabled):not(.feedback *)) { --top: transparent; color: var(--on-brand); }
+@media (hover: hover) {
+  .btn:where(:not(:disabled):not(.ghost):not(.danger)):hover { --sheen: -60%; box-shadow: 0 10px 26px -14px color-mix(in srgb, var(--c, #1fdca8) 70%, transparent); filter: brightness(1.04); }
+}
+.btn.ghost:where(:not(#landing *)) { border-radius: 14px; transition: border-color .2s, background-color .2s, transform .14s; }
+@media (hover: hover) { .btn.ghost:where(:not(#landing *)):hover:not(:disabled) { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); background: color-mix(in srgb, var(--brand) 7%, transparent); } }
+
+/* ---------- barras de avance: del azul al verde ---------- */
+.bar i { background: var(--grad); }
+.mini-bar i { background: var(--c, var(--grad)); }   /* el avance de un curso o mundo conserva su color */
+
+/* ---------- píldoras de racha y experiencia ---------- */
+.tb-stat { background: var(--card); border-color: var(--line); transition: border-color .2s, transform .14s, box-shadow .2s; }
+.xp { color: var(--brand); }
+:root[data-theme="light"] .xp { color: #0f8f4c; }
+@media (hover: hover) { button.tb-stat:hover, .tb-stat:hover { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--brand) 80%, transparent); } }
+
+/* ---------- barra inferior del celular ---------- */
+@media (max-width: 999px) { body:not([data-tab=clips]) #tabbar { background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
+#tabbar button { transition: color .2s; }
+#tabbar button .i { transition: background-color .25s, transform .25s cubic-bezier(.2, 1.4, .4, 1); }
+#tabbar button.on { color: var(--brand); }
+#tabbar button.on .i { color: var(--brand); background: color-mix(in srgb, var(--brand) 15%, transparent); transform: translateY(-1px); }
+:root[data-theme="light"] #tabbar button.on .i { background: color-mix(in srgb, var(--brand) 11%, transparent); }
+#tabbar button:active .i { transform: scale(.9); }
+
+/* ---------- celular: el inicio lleva arriba el logo, la racha y la experiencia (como en la referencia) ---------- */
+@media (max-width: 999px) {
+  body[data-tab=home]:not(.in-lesson) #topbar { display: flex; border-bottom: 0; padding: max(12px, env(safe-area-inset-top)) 18px 4px; background: var(--bg); }
+  body[data-tab=home] .tb-logo-d { display: flex; align-items: center; padding: 2px 0; }
+  body[data-tab=home] .tb-logo-d .logo { height: 30px; }
+  body[data-tab=home] #topbar .tb-stats { margin-left: auto; width: auto; justify-content: flex-end; gap: 8px; }
+  body[data-tab=home] #topbar .tb-stat { padding: 6px 13px 6px 10px; font-size: 16px; }
+  body[data-tab=home] #topbar .tb-stat .i { width: 21px; height: 21px; }
+  body[data-tab=home]:not(.in-lesson) #view { padding-top: 0; }
+  .hm-chips .hm-total { display: none; }   /* la experiencia ya está en la barra de arriba */
+  .hm .hm-hero::before { width: 230px; height: 140px; right: -70px; top: -46px; opacity: calc(var(--wave-o) * .8); }
+}
+
+/* ---------- tarjetas del inicio ---------- */
+.hm-hero, .hm-ase, .hm .hc-card { border-color: var(--line); box-shadow: var(--card-sh); }
+:root[data-theme="light"] .hm-hero, :root[data-theme="light"] .hm-ase, :root[data-theme="light"] .hm .hc-card { border-color: transparent; }
+.hm-hero { overflow: hidden; isolation: isolate; border-radius: 24px;
+  background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, #00b8f5 9%, transparent), transparent 55%), var(--card); }
+/* La ola de la marca en la esquina (referencia: inicio en celular y computador); se mueve despacio. */
+.hm-hero::before { content: ''; position: absolute; z-index: -1; right: -60px; top: -70px; width: 380px; height: 230px; pointer-events: none;
+  background: var(--grad); opacity: var(--wave-o);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 230'%3E%3Cpath d='M20 210 C 90 200 120 120 190 110 S 300 120 360 20' fill='none' stroke='%23000' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M120 228 C 180 214 220 160 280 150 S 360 110 384 70' fill='none' stroke='%23000' stroke-width='10' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 230'%3E%3Cpath d='M20 210 C 90 200 120 120 190 110 S 300 120 360 20' fill='none' stroke='%23000' stroke-width='26' stroke-linecap='round'/%3E%3Cpath d='M120 228 C 180 214 220 160 280 150 S 360 110 384 70' fill='none' stroke='%23000' stroke-width='10' stroke-linecap='round' opacity='.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: blur(.3px); animation: mk-ola 9s ease-in-out infinite alternate; }
+@keyframes mk-ola { to { translate: -14px 10px; rotate: -3deg; } }
+.hm-hero .home-head h1 { font-weight: 700; letter-spacing: -.02em; }
+.hm-sem .today > span:nth-child(2) { box-shadow: inset 0 0 0 2px var(--brand); }
+.hm-racha { background: var(--card2); border-color: var(--line); transition: border-color .2s, transform .14s; }
+@media (hover: hover) { .hm-racha:hover { border-color: color-mix(in srgb, var(--brand) 60%, var(--line)); } }
+.hm-racha:active { transform: scale(.98); }
+
+.hm-filtros button { transition: color .2s, background-color .2s; }
+.hm-filtros [aria-pressed="true"] { color: var(--brand); background: color-mix(in srgb, var(--brand) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent); }
+
+/* Tarjetas de curso: al pasar el cursor se levantan y el borde toma el degradado de la marca. */
+.hm .hc-card { border-radius: 22px; border: 1px solid var(--line);
+  transition: transform .18s ease-out, box-shadow .25s, border-color .25s, translate .25s cubic-bezier(.2, .9, .3, 1); }
+@media (hover: hover) {
+  .hm .hc-card:hover { translate: 0 -4px; box-shadow: var(--card-sh-hi);
+    border-color: transparent; background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; }
+}
+.hm .hc-card:active { translate: 0 -1px; }
+.hm .hc-body b { font-family: var(--display); font-weight: 700; letter-spacing: -.01em; }
+.hm .hc-go { color: var(--brand); font-weight: 600; }
+
+/* ---------- computador: menú lateral como en la referencia ---------- */
+@media (min-width: 1000px) {
+  #topbar, body:not([data-tab=learn]):not([data-tab=gym]) #topbar, body[data-tab=clips] #topbar {
+    background: var(--bg2); border-right-color: var(--line); overflow: hidden; isolation: isolate;
+  }
+  :root[data-theme="light"] #topbar { background: #ffffff; }
+  /* La ola de la marca abajo a la izquierda del menú (solo en oscuro: en claro el menú queda limpio, como la referencia). */
+  :root[data-theme="dark"] #topbar::after { content: ''; position: absolute; z-index: -1; left: -40px; bottom: -40px; width: calc(var(--side) + 40px); height: 260px; pointer-events: none;
+    background: linear-gradient(175deg, #0a74ff 10%, #00b8f5 45%, #2ee87e 95%); opacity: .26;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 284 260' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C 50 90 90 170 170 196 C 220 212 260 214 284 222 L284 260 L0 260 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 284 260' preserveAspectRatio='none'%3E%3Cpath d='M0 60 C 50 90 90 170 170 196 C 220 212 260 214 284 222 L284 260 L0 260 Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+  :root[data-theme="dark"] #topbar::before { content: ''; position: absolute; z-index: -1; left: -60px; bottom: -80px; width: 260px; height: 260px; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(0, 184, 245, .28), transparent); }
+  #tabbar button, body[data-tab=clips] #tabbar button { position: relative; border: 1px solid transparent; transition: background-color .2s, color .2s, border-color .2s; }
+  #tabbar button .i { transition: transform .25s cubic-bezier(.2, 1.4, .4, 1); }
+  @media (hover: hover) { #tabbar button:hover .i { transform: translateX(2px); } }
+  /* Activo en oscuro: fondo azul tenue, borde fino y una raya con el degradado a la izquierda. */
+  #tabbar button.on, body[data-tab=clips] #tabbar button.on { color: var(--ink); font-weight: 600;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--brand2) 20%, transparent), color-mix(in srgb, var(--brand2) 6%, transparent));
+    border-color: color-mix(in srgb, var(--brand2) 45%, transparent); }
+  #tabbar button.on::before { content: ''; position: absolute; left: -1px; top: 9px; bottom: 9px; width: 3px; border-radius: 3px; background: var(--grad); }
+  #tabbar button.on .i, body[data-tab=clips] #tabbar button.on .i { color: var(--ink) !important; }
+  /* Activo en claro: píldora verde muy suave, como la referencia. */
+  :root[data-theme="light"] #tabbar button.on { background: #e8f7ee; border-color: transparent; color: #0b1b3f; }
+  :root[data-theme="light"] #tabbar button.on::before { display: none; }
+  :root[data-theme="light"] #tabbar button.on .i { color: #12924f !important; }
+  #topbar .tb-stat { background: var(--card); }
+  :root[data-theme="light"] #topbar .tb-stat { background: var(--bg); }
+
+  .hm-hero { padding: 30px 32px; }
+  .hm-hero::before { width: 520px; height: 300px; right: -40px; top: -90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero::before { animation: none; }
+  .hm .hc-card, .btn { transition: none; }
+}
