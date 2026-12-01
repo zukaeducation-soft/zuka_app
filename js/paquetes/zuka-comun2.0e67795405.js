@@ -4082,9 +4082,6 @@ const VV = (() => {
 //#archivo js/explora-det-icf-cn-reacciones.js
 // Lecciones muy detalladas del mundo «icf-cn-reacciones» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
-//#archivo js/explora-det-icf-en-avisos.js
-// Lecciones muy detalladas del mundo «icf-en-avisos» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-icf-en-corto.js
 // Lecciones muy detalladas del mundo «icf-en-corto» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
@@ -4099,9 +4096,6 @@ const VV = (() => {
 ;
 //#archivo js/explora-det-icf-en-largo.js
 // Lecciones muy detalladas del mundo «icf-en-largo» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-en-verbos.js
-// Lecciones muy detalladas del mundo «icf-en-verbos» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
 //#archivo js/explora-det-icf-en-vocabulario.js
 // Lecciones muy detalladas del mundo «icf-en-vocabulario» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
