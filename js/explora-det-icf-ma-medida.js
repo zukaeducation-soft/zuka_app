@@ -202,8 +202,8 @@
         mira('Un corral de **12 m por 9 m** lleva **2 vueltas** de alambre, sin tapar una puerta de **2 m**. El metro vale **3 mil**.',
           corral, { v: 0, p: 0, n: 0 }, 180, [
             ['El alambre va por el borde, así que se trabaja con el perímetro.', {}],
-            ['Los cuatro lados suman 12 + 9 + 12 + 9: son 42 metros.', { v: 1, p: 1, n: 1 }, '$2 \\cdot (12 + 9) = 42$'],
-            ['En esa cuenta, el paréntesis se resuelve primero y luego se duplica.', {}],
+            ['Los cuatro lados suman 12 + 9 + 12 + 9: son 42 metros.', { v: 1, p: 1, n: 1 }, '$12 + 9 + 12 + 9 = 42$'],
+            ['En corto: 2 · (12 + 9). El paréntesis va primero, 21, y luego se duplica.', {}, '$2 \\cdot (12 + 9) = 2 \\cdot 21 = 42$'],
             ['La puerta no lleva alambre: cada vuelta usa 40 metros.', { n: 2 }, '$42 - 2 = 40$'],
             ['Son dos vueltas: 80 metros de alambre.', { n: 3 }, '$2 \\cdot 40 = 80$'],
             ['A 3 mil el metro, cuesta 240 mil pesos.', { n: 4 }, '$80 \\cdot 3 = 240$'],
@@ -221,9 +221,9 @@
             ['Un cuadrado de lado 2 cubre 4; con lado 10 cubre 100: 25 veces más.', { r: '100 ÷ 4 = 25' }, '$100 \\div 4 = 25$'],
             ['Antes de calcular, pregunta: ¿se rodea o se cubre?', { r: '¿rodear o cubrir?' }],
           ], 'Distingue borde de superficie, usa la altura derecha y recuerda que al agrandar lados el área crece al cuadrado.'),
-        casillas('Un cuadrado de lado **3** se agranda a lado **12**. Completa.',
-          [[T('área de antes'), '9'], [T('área nueva'), '144'], [T('veces que creció'), '16']], ['9', '144', '16', '4', '36', '12'],
-          'Halla las dos áreas, cada lado por sí mismo, y divide la nueva entre la de antes.', '9, 144 y 144 ÷ 9 = 16.')],
+        casillas('Un cuadrado de lado **5** se agranda a lado **20**. Completa.',
+          [[T('área de antes'), '25'], [T('área nueva'), '400'], [T('veces que creció'), '16']], ['25', '400', '16', '4', '100', '20'],
+          'Halla las dos áreas, cada lado por sí mismo, y divide la nueva entre la de antes.', '25, 400 y 400 ÷ 25 = 16.')],
       ],
     },
     practica: {
@@ -301,7 +301,7 @@
             ['El borde son cuatro lados: 4 · l, que aquí es 24.', { b: 1, n: 2 }, '$4 \\cdot 6 = 24$'],
             ['Sin punto es lo mismo: 4l quiere decir 4 por l.', { n: 3 }],
             ['El 2 pequeño de l² se lee «al cuadrado»: l por l, o sea 36.', { n: 4 }, '$6^2 = 36$'],
-            ['El signo ≈ se lee «es casi»: sirve para números que no terminan.', { n: 5 }],
+            ['El signo ≈ se lee «es casi»: une un número con un valor cercano, como π ≈ 3.14.', { n: 5 }],
           ], 'Una fórmula es una receta: cambia cada letra por su número y haz la cuenta.'),
         casillas('Ahora la letra es **a = 7**. Completa.',
           [['$4a$', '28'], ['$a^2$', '49'], ['$2a$', '14']], ['28', '49', '14', '11', '47', '9'],
@@ -355,9 +355,9 @@
         mira('En un círculo de **radio 9** se quiere un arco que mida **3π**. ¿Cuántos **grados** hay que abrir?',
           arcos, { a: 0, n: 0 }, 190, [
             ['El borde completo mide 2 por π por el radio: 18π.', { n: 1 }, '$2\\pi \\cdot 9 = 18\\pi$'],
-            ['El arco pedido es 3π, un pedazo de ese borde.', { a: 30, n: 2 }],
+            ['El arco pedido es 3π, un pedazo de ese borde.', { n: 2 }],
             ['3 de 18 partes es lo mismo que 1 de 6: la sexta parte.', { n: 3 }, '$\\tfrac{3}{18} = \\tfrac{1}{6}$'],
-            ['El ángulo es esa misma parte de la vuelta, que mide 360°.', { a: 45 }],
+            ['El ángulo es esa misma parte de la vuelta, que mide 360°.', {}],
             ['360 entre 6 son 60: se abre 60 grados.', { a: 60, n: 4 }, '$360 \\div 6 = 60$'],
             ['Con ese ángulo, el arco mide justo 3π.', { n: 5 }],
           ], 'Arco entre borde dice qué parte es; esa misma parte de 360° es el ángulo.'),
@@ -390,7 +390,7 @@
             ['La mitad es 3π: ese es el largo de la curva.', { t: 'curva: 3π' }, '$6\\pi \\div 2 = 3\\pi$'],
             ['El borde mide 30 + 3π. Son clases distintas: se deja así.', { t: 'borde: 30 + 3π' }, '$30 + 3\\pi$'],
           ], 'Recorre el borde: suma los lados rectos de afuera y la parte curva, sin la línea interna.'),
-        casillas('Una ventana: rectángulo de **8** de ancho y **3** de alto, con medio círculo **arriba**. Completa.',
+        casillas('Un tapete: rectángulo de **8** de largo y **3** de ancho, con medio círculo pegado al lado de **8**. Completa.',
           [[T('lados rectos de afuera'), '14'], [T('la curva'), '4π'], [T('borde'), '14 + 4π']], ['14', '4π', '14 + 4π', '22', '8π', '22 + 8π'],
           'El lado donde se apoya el medio círculo queda adentro. La curva es media vuelta.', '3 + 8 + 3 = 14 y 8π ÷ 2 = 4π.')],
       ['Paso a paso: el hueco cuadrado',
@@ -491,12 +491,37 @@
     return h + columna(K, 270, 48, ['240 000 cm³', '240 000 ÷ 5', 'un quinto: 48 000', 'dos: 96 000', '96 litros'], v.n, 30);
   };
 
+  // Cuatro sólidos con su nombre, que aparecen de a uno; p marca los que terminan en punta.
+  const solidos = (v, K) => {
+    const el = (x, y, rx, ry, cls) => `<ellipse class="xf ${cls}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+    let h = K.f(v.a, el(46, 120, 30, 9, 'fa') + K.p([[16, 120], [76, 120], [46, 50]], 'fa') + K.t(46, 152, 'cono', 's'));
+    h += K.f(v.b, K.p([[96, 118], [140, 132], [128, 46]], 'fg') + K.p([[140, 132], [160, 108], [128, 46]], 'fa') + K.t(128, 152, 'pirámide', 's'));
+    h += K.f(v.c, K.r(186, 62, 44, 66, 'fc', 2) + K.p([[186, 62], [204, 46], [248, 46], [230, 62]], 'fa') + K.p([[230, 62], [248, 46], [248, 112], [230, 128]], 'fg') + K.t(216, 152, 'prisma', 's'));
+    h += K.f(v.d, K.c(298, 92, 30, 'fa') + el(298, 92, 30, 9, 'fn d') + K.t(298, 152, 'esfera', 's'));
+    return h + K.f(v.p, K.c(46, 50, 5, 'fk') + K.c(128, 46, 5, 'fk') + K.t(170, 176, 'con punta: cono y pirámide', 's tf'));
+  };
+
   xpDetalla('icf-ma-medida-3', {
+    previo: {
+      'La tercera parte': [['Antes: sólidos con punta',
+        mira('Antes de llenar sólidos, sus nombres: **cono**, **pirámide**, **prisma** y **esfera**.',
+          solidos, { a: 0, b: 0, c: 0, d: 0, p: 0 }, 188, [
+            ['Un cono tiene base redonda y termina en punta.', { a: 1 }],
+            ['Una pirámide tiene base plana y caras que se juntan arriba en punta.', { b: 1 }],
+            ['Un prisma tiene dos bases iguales y paredes derechas, como una columna cuadrada.', { c: 1 }],
+            ['Una esfera es redonda por todos lados y no tiene caras planas.', { d: 1 }],
+            ['Terminan en punta el cono y la pirámide. El prisma y la esfera no.', { p: 1 }],
+          ], 'Con punta: cono, de base redonda, y pirámide. Sin punta: prisma, de paredes derechas, y esfera.'),
+        xpHaz('fichas', 'Pon el nombre de la forma de cada objeto.', { slots: [{ x: 60, y: 44, w: 100, et: 'un ladrillo' }, { x: 170, y: 44, w: 100, et: 'un balón' }, { x: 280, y: 44, w: 100, et: 'gorro de fiesta' }],
+          fichas: ['cono', 'pirámide', 'esfera', 'prisma'], meta: ['prisma', 'esfera', 'cono'], alto: 96, pista: 'Fíjate en cuál termina en punta y cuál es redondo por todos lados.' },
+          'Ladrillo: prisma. Balón: esfera. Gorro de fiesta: cono.')],
+      ],
+    },
     antes: [
       ['Desde cero: largo, ancho y alto',
         mira('Empecemos desde cero. Una hoja es **plana**, pero una caja ocupa **espacio**: tiene tres medidas.',
           dimensiones, { c: 0, l: 0, t: 0, s: 'una figura plana', r: '' }, 200, [
-            ['Una superficie plana tiene dos medidas: largo y ancho.', { l: 1 }],
+            ['Una superficie plana tiene dos medidas: largo y ancho. Cada lado plano de una caja se llama cara.', { l: 1 }],
             ['Una caja tiene además alto: son tres medidas en direcciones distintas.', { c: 3, s: 'una caja: tres medidas' }],
             ['Se mide en centímetros, cm, o en metros, m. Un metro son 100 cm.', { r: '1 m = 100 cm' }],
             ['El área cuenta cuadritos, en cm². Un 3 arriba, en cm³, habla de cubitos.', { r: 'cm² cuadritos, cm³ cubitos' }],
@@ -588,7 +613,7 @@
             ['Cada litro son 1 000 cm³: al dividir se quitan tres ceros.', { n: 5 }, '$96\\,000 \\div 1\\,000 = 96$'],
             ['El acuario tiene 96 litros de agua.', {}],
           ], 'Volumen total, la parte llena y de cm³ a litros dividiendo entre 1 000.'),
-        casillas('Una pecera de **40 por 20 por 30 cm** está llena hasta la **mitad**. Completa.',
+        casillas('Un tanque de vidrio de **40 por 20 por 30 cm** está lleno hasta la **mitad**. Completa.',
           [[T('volumen total en cm³'), '24 000'], [T('agua en cm³'), '12 000'], [T('agua en litros'), '12']], ['24 000', '12 000', '12', '120', '2 400', '48 000'],
           'Multiplica las tres medidas, toma la mitad y pasa a litros.', '24 000, la mitad 12 000 y 12 litros.')],
       ['Errores que quitan puntos',

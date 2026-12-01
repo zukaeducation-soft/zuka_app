@@ -45,7 +45,7 @@
       h += K.f(v.u, K.p([[150, 70], [180, 70], [180, 100], [150, 100]], 'fa') + K.p([[150, 70], [162, 58], [192, 58], [180, 70]], 'fa') + K.p([[180, 70], [192, 58], [192, 88], [180, 100]], 'fa') + K.t(170, 142, 'cm³', 's'));
       h += K.f(v.u - 1, K.t(170, 120, 'lado: 1 cm', 's tm'));
       h += K.f(v.t, K.r(273, 46, 14, 62, 'fc', 7) + K.r(276, 76, 8, 38, 'fF', 3) + K.c(280, 116, 11, 'fF') + K.t(280, 142, 'grados: °C', 's'));
-      return h + K.f(v.r, K.t(170, 176, 'cuánta masa, espacio y calor', 's tg'));
+      return h + K.f(v.r, K.t(170, 176, 'masa, espacio y qué tan caliente', 's tg'));
     };
     // Los tres estados y una olla que hierve.
     const estados = (v, K) => {
@@ -182,7 +182,7 @@
               ['Con agua casi no se mueve: sus partículas ya están muy juntas.', { d: 1 }],
               ['El hecho «el agua casi no se deja apretar» tumba la frase.', { e: 1 }],
             ], 'Para desmentir: toma la palabra clave y busca un hecho sobre eso que diga lo contrario.'),
-            xpHaz('hoja', 'Frase falsa: «un sólido toma la forma del vaso». Toca la oración que la **desmiente**.', { modo: 'toca', meta: [1], paras: [['El jugo se puede pasar de un vaso a otro'], ['Una piedra conserva su forma al meterla en un vaso'], ['Hay vasos de vidrio y de plástico']], pista: 'La prueba debe hablar de un sólido y de su forma.' }, 'La piedra es un sólido y no tomó la forma del vaso.')],
+            xpHaz('hoja', 'Frase falsa: «un sólido toma la forma del vaso». Toca la oración que la **desmiente**.', { modo: 'toca', meta: [1], paras: [['El jugo se puede pasar de un vaso a otro'], ['Una piedra conserva su forma al meterla en un vaso'], ['Hay vasos de vidrio y de plástico']], pista: 'Busca el hecho que no puede ser cierto al mismo tiempo que la frase.' }, 'La piedra es un sólido y no tomó la forma del vaso.')],
           ['Paso a paso: calcular una densidad',
             xpMira('dibujo', 'La **densidad** es la masa que le toca a cada cm³. Se calcula **dividiendo**: masa entre volumen.', { dib: vela, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 230 }, [
               ['Su unidad es g/cm³, que se lee gramos por cada centímetro cúbico.', {}],
@@ -199,7 +199,7 @@
               ['Error 1: creer que al calentar cada partícula crece. Cambia la separación.', { f1: 1 }],
               ['Error 2: creer que lo evaporado desaparece. Pasó al aire como gas.', { f2: 1 }],
               ['Error 3: creer que ocupar más es tener más masa. Una almohada esponjada pesa igual.', { f3: 1 }],
-              ['Error 4: en un frasco bien tapado la masa no cambia: nada entra ni sale.', { f4: 1 }],
+              ['Error 4: creer que un frasco tapado gana materia al calentarlo. Nada entra ni sale.', { f4: 1 }],
               ['Un dato especial: el agua, al congelarse, ocupa un poco más de espacio.', { w: 1 }],
             ], 'Masa y volumen son distintos: sin que nada entre ni salga, la masa se queda igual.'),
             xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Una bolsa cerrada con 200 g de mantequilla sigue en 200 g al derretirse'], ['Al calentar un clavo, cada partícula se agranda'], ['Cuando un trapo se seca, su agua sigue existiendo, repartida en el aire'], ['Calentar un frasco tapado le agrega materia']], pista: 'Revisa si algo entra o sale, y qué les pasa de verdad a las partículas.' }, 'Cerrada, la masa no cambia; lo evaporado sigue existiendo en el aire.')],
@@ -237,12 +237,12 @@
     // Cada método con la diferencia que usa.
     const metodoProp = (v, K) => {
       let h = K.t(68, 18, 'mezcla', 's tm') + K.t(172, 18, 'diferencia', 's tm') + K.t(274, 18, 'método', 's tm');
-      [['a', 'hierro en harina', 'lo atrae', 'imán'], ['b', 'semillas en jugo', 'tamaño', 'filtro o colador'], ['c', 'vinagre y aceite', 'densidad', 'decantación'], ['d', 'agua y acetona', 'hervor', 'destilación']].forEach(([k, caso, dif, met], i) => {
+      [['a', 'hierro en harina', 'lo atrae', 'imán'], ['b', 'semillas en jugo', 'tamaño', 'filtro o colador'], ['c', 'vinagre y aceite', 'densidad', 'decantación'], ['d', 'agua y metanol', 'hervor', 'destilación']].forEach(([k, caso, dif, met], i) => {
         const y = 26 + i * 40;
         h += K.r(8, y, 120, 32, 'fc d', 8) + K.r(134, y, 76, 32, 'fc d', 8) + K.r(216, y, 116, 32, 'fc d', 8);
         h += K.f(v[k], K.r(8, y, 120, 32, 'fc', 8) + K.t(68, y + 20, caso, 's') + K.r(134, y, 76, 32, 'fg', 8) + K.t(172, y + 20, dif, 's') + K.r(216, y, 116, 32, 'fo', 8) + K.t(274, y + 20, met, 's'));
       });
-      return h + K.f(v.e, K.t(170, 204, 'acetona: 56 °C · agua: 100 °C', 's ta'));
+      return h + K.f(v.e, K.t(170, 204, 'metanol: 65 °C · agua: 100 °C', 's ta'));
     };
     // Un relato con palabras guía.
     const relato = (v, K) => {
@@ -311,8 +311,8 @@
             ['Limaduras de hierro en harina: al hierro lo atrae el imán.', { a: 1 }],
             ['Semillas en un jugo: son grandes y no se disuelven. Se filtran o cuelan.', { b: 1 }],
             ['Vinagre y aceite no se mezclan: quedan en capas según su densidad. Se decantan.', { c: 1 }],
-            ['Agua y acetona hierven a temperaturas distintas: se destilan.', { d: 1 }],
-            ['Al destilar, el primer vapor trae sobre todo lo que hierve antes: acetona.', { e: 1 }],
+            ['Agua y metanol hierven a temperaturas distintas: se destilan.', { d: 1 }],
+            ['Al destilar, el primer vapor trae sobre todo lo que hierve antes: metanol.', { e: 1 }],
           ], 'Imán: atracción. Filtro: tamaño. Decantación: densidad. Destilación: temperatura de ebullición.'),
           xpHaz('hoja', 'Pon al margen la **diferencia** que usarías para separar cada mezcla.', { modo: 'margen', rotulos: ['densidad', 'atracción del imán', 'tamaño de los trozos'], meta: [2, 1, 0], paras: [['Cáscaras sueltas en una aromática'], ['Grapas de acero regadas entre granos de arroz'], ['Petróleo que flota sobre el agua de un tanque']], pista: 'Imagina cómo sacarías una cosa sin la otra.' }, 'Las cáscaras se cuelan por tamaño, las grapas salen con imán y el petróleo flota.')]],
         'Más difícil: separar en varios pasos': [
@@ -344,7 +344,7 @@
               ['Un caso a favor no la prueba entera: ya hubo otro en contra.', {}],
               ['«El aceite era amarillo»: no dice dónde quedó. No pesa.', { e: 1 }],
             ], 'Supón que el dato es cierto y pregunta: ¿la afirmación gana, pierde o queda igual?'),
-            xpHaz('hoja', 'Afirmación: «el hierro se pega al imán». Pon qué hace cada dato.', { modo: 'margen', rotulos: ['la apoya', 'la debilita', 'no pesa'], meta: [2, 0, 1], paras: [['El trozo de hierro medía 5 cm'], ['Diez trozos de hierro se pegaron'], ['Un trozo de hierro puro no se pegó']], pista: 'Pregunta si cada dato habla de pegarse o no pegarse.' }, 'El largo no pesa; los diez la apoyan y el que no se pegó la debilita.')],
+            xpHaz('hoja', 'Afirmación: «todos los metales se pegan al imán». Pon qué hace cada dato.', { modo: 'margen', rotulos: ['la apoya', 'la debilita', 'no pesa'], meta: [2, 0, 1], paras: [['El trozo de hierro medía 5 cm'], ['Diez puntillas de hierro se pegaron'], ['Un alambre de cobre no se pegó']], pista: 'Pregunta si cada dato habla de pegarse o no pegarse.' }, 'El largo no pesa; las puntillas la apoyan y el cobre la debilita.')],
           ['Paso a paso: qué parte del total',
             xpMira('dibujo', 'Un **porcentaje**, %, dice cuántos gramos de cada **100 gramos de mezcla** son de una sustancia.', { dib: parte, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 214 }, [
               ['Se calcula en tres pasos: total, división y multiplicar por cien.', {}],
@@ -354,8 +354,8 @@
               ['Paso 3: por cien. 0.05 por 100 son 5: hay un 5 % de azúcar.', { d: 1 }, '$0.05 \\times 100 = 5$'],
               ['Compruébalo: 5 g por cada 100, tres veces, son los 15 g.', { e: 1 }],
             ], 'Porcentaje: la parte dividida entre el total de la mezcla, por cien.'),
-            xpHaz('dibujo', 'Prepara **80 g** de mezcla con **25 %** de sal. Pon cuántos gramos de **sal** lleva.', { dib: (v, K) => K.r(30, 50, 280, 44, 'fa', 3) + K.r(30, 50, v.s * 3.5, 44, 'fg', 3) + K.t(30, 38, `sal: ${R(v.s)} g`, 'tg', 'start') + K.t(310, 38, `agua: ${80 - R(v.s)} g`, 'ta', 'end') + K.cota(30, 112, 310, 112, 'mezcla: 80 g', 'tm'), v: { s: 40 }, metas: { s: 20 }, alto: 210,
-              manijas: [{ k: 's', min: 0, max: 80, paso: 5, et: 'sal (g)' }], pista: 'Averigua cuántas veces cabe 25 en 100 y parte el total de esa misma manera.' }, '$20 \\div 80 = 0.25$, o sea 25 %: lleva 20 g de sal y 60 g de agua.')],
+            xpHaz('dibujo', 'Prepara **60 g** de mezcla con **30 %** de sal. Pon cuántos gramos de **sal** lleva.', { dib: (v, K) => K.r(30, 50, 280, 44, 'fa', 3) + K.r(30, 50, v.s * 280 / 60, 44, 'fg', 3) + K.t(30, 38, `sal: ${R(v.s)} g`, 'tg', 'start') + K.t(310, 38, `agua: ${60 - R(v.s)} g`, 'ta', 'end') + K.cota(30, 112, 310, 112, 'mezcla: 60 g', 'tm'), v: { s: 30 }, metas: { s: 18 }, alto: 210,
+              manijas: [{ k: 's', min: 0, max: 60, paso: 3, et: 'sal (g)' }], pista: 'Busca primero cuánto es el 10 % de la mezcla y repítelo las veces que haga falta.' }, '$18 \\div 60 = 0.3$, o sea 30 %: lleva 18 g de sal y 42 g de agua.')],
           ['Errores al separar mezclas',
             xpMira('dibujo', 'Antes del final, **cuatro errores** muy comunes con las mezclas y su separación.', { dib: malBien([['parejo es puro', 'puede ser mezcla'], ['todo metal se pega', 'no todos'], ['dividir entre el agua', 'entre el total'], ['evaporar da agua', 'enfriar el vapor']]), v: { f1: 0, f2: 0, f3: 0, f4: 0 }, alto: 190 }, [
               ['Error 1: creer que lo que se ve parejo es una sola sustancia.', { f1: 1 }],
@@ -364,7 +364,7 @@
               ['Error 4: evaporar a olla abierta y esperar guardar el agua.', { f4: 1 }],
               ['El vapor se va al aire: solo se recupera si se enfría y se recoge.', {}],
             ], 'Revisa qué hay dentro, qué atrae el imán, cuál es el total y adónde va el vapor.'),
-            xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Un imán no sirve para sacar alambres de cobre de la arena'], ['Toda mezcla homogénea es una sustancia pura'], ['Con 5 g de sal y 45 g de agua, la sal es el 10 %'], ['Hervir a olla abierta sirve para guardar el agua']], pista: 'Piensa qué atrae el imán y, en la cuenta, suma primero las dos masas.' }, '$5 \\div 50 = 0.1$, que es 10 %, y el cobre no es atraído.')],
+            xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Un imán no sirve para sacar alambres de cobre de la arena'], ['Toda mezcla homogénea es una sustancia pura'], ['Con 9 g de sal y 51 g de agua, la sal es el 15 %'], ['Hervir a olla abierta sirve para guardar el agua']], pista: 'Piensa qué atrae el imán y, en la cuenta, suma primero las dos masas.' }, '$9 \\div 60 = 0.15$, que es 15 %, y el cobre no es atraído.')],
         ],
       },
       practica: {
@@ -445,7 +445,7 @@
     const triple = (v, K) => {
       let h = K.f(v.a, vaso(K, 34, 34, 56, 50, 0.8, 6, 0) + K.t(62, 102, '100 g de agua', 's') + K.t(62, 118, 'caben 60 g', 's tg'));
       h += K.f(v.b, [0, 1, 2].map(i => vaso(K, 134 + i * 64, 34, 56, 50, 0.8, 5, 0)).join('') + K.t(226, 102, '300 g de agua', 's') + K.t(226, 118, 'caben 3 × 60 = 180 g', 's tg'));
-      h += K.f(v.c, K.r(30, 130, 280, 28, 'ff', 8) + K.t(170, 149, 'echas 150 g: aún caben 180 − 150 = 30', 's'));
+      h += K.f(v.c, K.r(30, 130, 280, 28, 'ff', 8) + K.t(170, 149, 'echas 130 g: aún caben 180 − 130 = 50', 's'));
       h += K.f(v.d, K.t(170, 180, 'aún cabe más: está insaturada', 's to'));
       return h + K.f(v.e, K.t(170, 202, 'siempre a la misma temperatura', 's tm'));
     };
@@ -453,7 +453,7 @@
     xpDetalla('icf-cn-materia-3', {
       antes: [
         ['Desde cero: pesar, medir y calentar',
-          xpMira('dibujo', 'Para estudiar cuánto se disuelve una sustancia se anotan **tres datos**: cuánto polvo, cuánta agua y qué temperatura.', { dib: datos, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 210 }, [
+          xpMira('dibujo', 'Antes de hablar de **disolver**, tres datos que se anotan en un vaso: cuánto polvo, cuánta agua y qué temperatura.', { dib: datos, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 210 }, [
             ['Todo pasa en un vaso, y de ese vaso se toman medidas.', {}],
             ['El polvo se mide en gramos, g. Una cucharadita de azúcar tiene unos 4 g.', { a: 1 }],
             ['El agua también. 100 g de agua llenan cerca de medio vaso corriente.', { b: 1 }],
@@ -461,7 +461,7 @@
             ['Máximo quiere decir lo más que se puede: el tope de lo que cabe.', { d: 1 }],
             ['Para comparar dos sustancias, usa la misma agua y la misma temperatura.', { e: 1 }],
           ], 'Gramos de polvo, gramos de agua y grados: con esos tres datos se compara.'),
-          xpHaz('hoja', 'Vas a comparar cuánta sal y cuánta azúcar se disuelven. Toca las **dos** cosas que deben ser **iguales** en ambos vasos.', { modo: 'toca', meta: [0, 2], paras: [['La cantidad de agua'], ['La sustancia que se echa'], ['La temperatura del agua'], ['El color de la cuchara']], pista: 'Debe cambiar solo lo que quieres comparar; iguala lo demás que sí influye.' }, 'Misma agua y misma temperatura; la sustancia es justo lo que cambia.')],
+          xpHaz('hoja', 'Vas a comparar cuánta sal y cuánta azúcar caben revueltas en agua. Toca las **dos** cosas que deben ser **iguales** en ambos vasos.', { modo: 'toca', meta: [0, 2], paras: [['La cantidad de agua'], ['La sustancia que se echa'], ['La temperatura del agua'], ['El color de la cuchara']], pista: 'Debe cambiar solo lo que quieres comparar; iguala lo demás que sí influye.' }, 'Misma agua y misma temperatura; la sustancia es justo lo que cambia.')],
       ],
       luego: {
         'Desde cero: qué es disolver': [['Paso a paso: a qué párrafo ir',
@@ -497,20 +497,20 @@
           xpHaz('hoja', 'Antes de cada cambio sobraban 8 g y tardaba 60 s. Toca los **dos** cambios que logran que **quepa más**.', { modo: 'toca', meta: [1, 3], paras: [['Cambio P: tarda 10 s y sobran 8 g'], ['Cambio Q: tarda 60 s y no sobra nada'], ['Cambio R: tarda 45 s y sobran 8 g'], ['Cambio S: tarda 70 s y sobran 2 g']], pista: 'No te guíes por el reloj: mira cuánto queda sin disolver.' }, 'Con Q y con S sobra menos: se disolvió más. P y R solo cambian el tiempo.')]],
         'Gases y semejantes': [['Paso a paso: desmentir con una oración',
           xpMira('dibujo', '**Desmentir** una frase es hallar una oración que no permite que sea cierta. Se busca por su **palabra clave**.', { dib: grasa, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 214 }, [
-            ['Frase para revisar: «el agua sola quita bien la grasa».', { a: 1 }],
+            ['Frase para revisar: «el agua sola quita la grasa».', { a: 1 }],
             ['La palabra clave es grasa. En un texto aparece esta oración.', { b: 1 }],
             ['Las dos no pueden ser ciertas a la vez: la frase queda desmentida.', { c: 1 }],
             ['Una oración sobre la sal habla de otra cosa: no sirve de prueba.', { d: 1 }],
             ['La prueba debe tocar el mismo asunto y decir lo contrario.', { e: 1 }],
           ], 'Busca la oración que habla de lo mismo que la frase falsa y la contradice.'),
-          xpHaz('hoja', 'Frase falsa: «el alcohol y el agua no se mezclan». Toca la oración que la **desmiente**.', { modo: 'toca', meta: [0], paras: [['El alcohol antiséptico trae alcohol y agua bien repartidos'], ['El alcohol se evapora pronto sobre la piel'], ['El agua hierve a 100 °C junto al mar']], pista: 'Solo una habla de los dos líquidos juntos.' }, 'Si vienen bien repartidos en un mismo frasco, sí se mezclan.')]],
+          xpHaz('hoja', 'Frase falsa: «el alcohol y el agua no se mezclan». Toca la oración que la **desmiente**.', { modo: 'toca', meta: [0], paras: [['El alcohol antiséptico trae alcohol y agua bien repartidos'], ['El alcohol se evapora pronto sobre la piel'], ['El agua hierve a 100 °C junto al mar']], pista: 'Pregunta cuál de los hechos choca de frente con la frase.' }, 'Si vienen bien repartidos en un mismo frasco, sí se mezclan.')]],
         'Más difícil: leer la curva y enfriar': [
           ['Paso a paso: comparar dos series',
             xpMira('dibujo', 'Una **serie** es la misma medida repetida en varias condiciones. Aquí: cuánto cabe en 100 g de agua.', { dib: series, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 224 }, [
               ['Hay un polvo Y y un gas G, medidos a tres temperaturas.', {}],
               ['Del polvo Y caben 20 g a 10 °C, 40 a 40 y 80 a 70.', { a: 1 }],
               ['Compara el primero con el último: 80 es cuatro veces 20.', { b: 1 }, '$80 \\div 20 = 4$'],
-              ['Del gas G caben 12, 8 y 5 mg, miligramos: al calentar, baja.', { c: 1 }],
+              ['Del gas G caben 12, 8 y 5 mg, milésimas de gramo: al calentar, baja.', { c: 1 }],
               ['Si a 40 °C echas 30 g de Y, caben 40: se disuelve todo.', { d: 1 }],
               ['Antes de afirmar, mira de qué sustancia y de qué temperatura se habla.', { e: 1 }],
             ], 'Compara extremos para ver cómo cambia, y compara lo que echas con el máximo de esa temperatura.'),
@@ -520,7 +520,7 @@
               ['Las tablas hablan de 100 g de agua, pero puedes tener otra cantidad.', {}],
               ['En 100 g de agua caben 60 g de un polvo.', { a: 1 }],
               ['Con 300 g de agua, tres veces más, caben tres veces 60: 180 g.', { b: 1 }, '$3 \\times 60 = 180$'],
-              ['Si echas 150 g, se disuelven todos y todavía caben 30.', { c: 1 }, '$180 - 150 = 30$'],
+              ['Si echas 130 g, se disuelven todos y todavía caben 50.', { c: 1 }, '$180 - 130 = 50$'],
               ['Como aún cabe más, esa disolución está insaturada.', { d: 1 }],
               ['Todo vale a la misma temperatura: si cambia, cambia el máximo.', { e: 1 }],
             ], 'Ajusta el máximo a la cantidad de agua y después compáralo con lo que echaste.'),
