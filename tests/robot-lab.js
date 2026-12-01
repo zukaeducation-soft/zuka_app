@@ -1,6 +1,6 @@
 // Robot de los laboratorios virtuales. En la página (servidor local):
 //   eval(await (await fetch('/tests/robot-lab.js')).text());
-//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras')
+//   await __lab.corre('pendulo')                     → las cuatro misiones bien resueltas (o 'disolucion', 'piston', 'empuje', 'circuito', 'recta', 'planes', 'doble', 'muestras', 'flotar')
 //   await __lab.corre('disolucion', { mal: true })   → con ensayos que no sirven
 // Maneja el aparato con el teclado (lo mismo que hace el dedo) y devuelve lo que dijo la app en cada misión.
 window.__lab = (() => {
@@ -18,7 +18,30 @@ window.__lab = (() => {
     tecla($(sel), 'Enter');
     if (filas() === antes) tecla($(sel), 'Enter');
   };
+  // Mete el bloque en la probeta; un segundo Enter lo hace llegar ya, si iba cayendo.
+  const metes = () => {
+    tecla($('.lab-bloque'), 'Enter');
+    if ($('.lab-bloque').getAttribute('data-dentro') !== '1') tecla($('.lab-bloque'), 'Enter');
+  };
   const LABS = {
+    flotar: {
+      mundo: 'icf-cn-materia', modelo: () => FLOTA,
+      async ensayo(e) {
+        if (e.d != null) {   // la pieza: se mira en la probeta y se marca la densidad
+          if ($('.lab-bloque').getAttribute('data-dentro') !== '1') metes();
+          lleva('.lab-dens', e.d, 'ArrowRight', 'ArrowLeft');
+          tecla($('.lab-medir'), 'Enter');
+        } else {
+          $(`.lab-mat [data-m="${e.m}"]`)?.click();
+          $(`.lab-tam [data-v="${e.v}"]`)?.click();
+          $(`.lab-liq [data-l="${e.l}"]`)?.click();
+          if ($('.lab-bloque').getAttribute('data-dentro') === '1') tecla($('.lab-bloque'), 'Enter');   // vuelve a la balanza
+          metes();
+        }
+        await espera(30);
+      },
+      flojos: p => (p.meta === 'densidad' ? [{ d: 1.5 }] : [{ m: 'madera', v: 20, l: 'agua' }, { m: 'madera', v: 50, l: 'agua' }, { m: 'aluminio', v: 50, l: 'agua' }]),
+    },
     muestras: {
       mundo: 'icf-ma-datos', modelo: () => ENCUESTA,
       async ensayo(e) {

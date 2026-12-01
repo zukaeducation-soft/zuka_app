@@ -1056,3 +1056,29 @@
 .xg .lab-donde .xp-chip { min-width: 0; padding: 0 12px; }
 .lab-punto.otra { fill: none; stroke: var(--c-ink); stroke-width: 2.4; }
 .lab-punto.otra.on { fill: none; stroke: var(--gold); stroke-width: 3.4; }
+/* Flotar y medir: la balanza, la probeta y el bloque. El líquido se pinta encima del bloque y no atrapa toques. */
+.lab-balanza { fill: var(--card); stroke: var(--mute); stroke-width: 1.4; stroke-linejoin: round; }
+.lab-pantalla { fill: var(--bg); stroke: var(--mute); stroke-width: 1; }
+.lab-svg .lab-lectura, .lab-svg .lab-que, .lab-svg .lab-nivel-t, .lab-svg .lab-dens-t { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-lectura { font-size: 13px; }
+.lab-bloque { cursor: grab; }
+.lab-cubo { stroke: var(--ink); stroke-width: 1.4; }
+.lab-cubo.madera { fill: color-mix(in srgb, var(--gold) 65%, var(--card)); }
+.lab-cubo.plastico { fill: color-mix(in srgb, var(--ok) 50%, var(--card)); }
+.lab-cubo.nailon { fill: color-mix(in srgb, var(--ink) 16%, var(--card)); }
+.lab-cubo.aluminio { fill: color-mix(in srgb, var(--mute) 60%, var(--card)); }
+.lab-cubo.pieza { fill: var(--mute); }
+.lab-liquido.aceite, .lab-liquido.agua, .lab-liquido.salada { pointer-events: none; }
+.lab-liquido.aceite { fill: color-mix(in srgb, var(--gold) 28%, transparent); }
+.lab-liquido.salada { fill: color-mix(in srgb, var(--c) 32%, transparent); }
+.lab-dens { cursor: grab; }
+.lab-menos, .lab-mas { cursor: pointer; }
+.lab-paso { fill: var(--card); stroke: var(--c-ink); stroke-width: 1.6; }
+.lab-svg .lab-paso-t { fill: var(--c-ink); font-size: 22px; font-weight: 600; }
+.lab-linea { stroke: var(--gold-ink); stroke-width: 1.6; stroke-dasharray: 6 4; }
+.lab-graf .lab-pt { font-size: 13px; fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.lab-lugares.lab-mat, .lab-lugares.lab-tam, .lab-lugares.lab-liq { gap: 6px; }
+.xg .lab-tam .xp-chip, .xg .lab-liq .xp-chip { min-width: 72px; padding: 0 10px; }
+.xg .lab-mat .xp-chip { min-width: 0; padding: 0 9px; font-size: 14px; }
+/* En el celular más angosto los cuatro materiales van de dos en dos, no tres arriba y uno suelto. */
+@media (max-width: 340px) { .xg .lab-mat .xp-chip { flex: 0 1 calc(50% - 6px); } }

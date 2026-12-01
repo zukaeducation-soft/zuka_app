@@ -35,16 +35,19 @@ const LAB = (() => {
       `<tr class="${f.cls || ''}"><th scope="row">${i + 1}</th>${f.celdas.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   }
 
-  // Un punto por ensayo. { xs: [[valor, rótulo]], ymax, puntos: [{ x, y, cls }], et (eje vertical), banda: [lo, hi] }.
-  function graficaSVG({ xs, ymax, puntos, et, banda, aria }) {
+  // Un punto por ensayo. { xs: [[valor, rótulo]], ymax, puntos: [{ x, y, cls, t (su valor escrito) }], et (eje vertical),
+  // banda: [lo, hi], linea: y de una raya de comparación }.
+  function graficaSVG({ xs, ymax, puntos, et, banda, linea, aria }) {
     const W = 340, H = 156, X0 = 44, X1 = 312, Y0 = 126, Y1 = 32, vals = xs.map(x => x[0]), lo = Math.min(...vals), hi = Math.max(...vals);
     const n = v => Math.round(v * 10) / 10, X = v => n(X0 + (v - lo) / (hi - lo || 1) * (X1 - X0)), Y = v => n(Y0 - v / ymax * (Y0 - Y1));
     let h = banda ? `<rect class="lab-banda" x="${X0 - 8}" y="${Y(banda[1])}" width="${X1 - X0 + 16}" height="${n(Y(banda[0]) - Y(banda[1]))}"/>` : '';
     const paso = ymax <= 4 ? 1 : ymax <= 8 ? 2 : ymax / 4;
     for (let v = 0; v <= ymax; v += paso) h += `<line class="lab-reja" x1="${X0 - 8}" y1="${Y(v)}" x2="${X1 + 8}" y2="${Y(v)}"/><text class="lab-lb" x="${X0 - 22}" y="${n(Y(v) + 4)}">${v}</text>`;
     for (const [v, t] of xs) h += `<text class="lab-lb" x="${X(v)}" y="${Y0 + 20}">${t}</text>`;
+    if (linea != null) h += `<line class="lab-linea" x1="${X0 - 8}" y1="${Y(linea)}" x2="${X1 + 8}" y2="${Y(linea)}"/>`;
     const con = puntos.filter(p => p.y != null);   // un ensayo sin valor (un cortocircuito) no tiene punto
     for (const p of con) h += `<circle class="lab-punto ${p.cls || ''}" cx="${X(p.x)}" cy="${Y(Math.min(p.y, ymax))}" r="5"/>`;
+    for (const p of con) if (p.t) h += `<text class="lab-pt" x="${X(p.x)}" y="${n(Y(Math.min(p.y, ymax)) - 9)}">${p.t}</text>`;
     return `<svg class="lab-graf" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria || `Gráfica de ${et} con ${con.length} ${con.length === 1 ? 'punto' : 'puntos'}`}"><text class="lab-et" x="6" y="12">${et}</text>${h}</svg>`;
   }
 

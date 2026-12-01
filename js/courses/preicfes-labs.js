@@ -16,6 +16,8 @@ const PI_LABS = (() => {
   const unPlan = { a: [4, 2], b: null, x: 5 };
   const dob = (q, params, explain, hint) => ICF.x('lab-doble', q, params, explain, hint);
   const enc = (q, params, explain, hint) => ICF.x('lab-muestras', q, params, explain, hint);
+  const flot = (q, params, explain, hint) => ICF.x('lab-flotar', q, params, explain, hint);
+  const bloque = { m: 'madera', v: 20, l: 'agua' };
   const tierra = { L: 1, m: 100, g: 'tierra' }, muestra = { V: 6, n: 20, T: 300 };
   const quieta = { F: 60, m: 20, s: 'madera', v0: 0 };
 
@@ -98,6 +100,26 @@ const PI_LABS = (() => {
         { meta: 'mejor', usa: ['m', 'n'], ini: { m: 'canchas', n: 10 } },
         'La más confiable junta dos cosas: sortear en todo el colegio, para que la muestra se le parezca, y preguntar a la mayor cantidad posible, para que varíe poco.',
         'Piensa en dos cosas por separado: a quiénes hay que preguntar para que se parezcan al colegio y cuántos conviene que sean.'),
+    ],
+  }, {
+    world: 'icf-cn-materia', id: 'icf-lab-flotar', lab: true, title: 'Flotar y medir', resumen: 'Cuatro misiones: masa, volumen y densidad.', tras: 'icf-cn-materia-1',
+    ex: [
+      flot('¿Un bloque **más pesado** se hunde? Con un material que **flote en agua**, mete en la probeta **3 tamaños** distintos, **sin cambiar el material**.',
+        { meta: 'v', usa: ['m', 'v'], ini: bloque, frase: 'Un bloque más grande del mismo material, aunque pese más,', ops: ['se hunde', 'flota con la misma parte bajo el agua', 'flota, pero con una parte mayor bajo el agua'], va: 1 },
+        'Al crecer el bloque crecen en la misma proporción la masa y el volumen. Por eso la madera queda 60 % bajo el agua tanto si pesa 12 g como si pesa 60 g.',
+        'Escoge un material que se quede arriba, cambia únicamente el tamaño y mete cada bloque en la probeta. Compara la última columna.'),
+      flot('Ahora, en agua, mete **3 materiales del mismo tamaño**, con alguno que **flote** y alguno que **se hunda**. Ten presente que **cada cm³ de agua tiene 1 g**.',
+        { meta: 'm', usa: ['m', 'v'], ini: { ...bloque, v: 50 }, frase: 'Con el mismo volumen, se hunden en agua los bloques que tienen', ops: ['más masa que ese volumen de agua', 'menos masa que ese volumen de agua', 'una masa distinta a la de los demás'], va: 0 },
+        '50 cm³ de agua tienen 50 g. Los bloques de 50 cm³ que pasan de 50 g, como el de nailon (55 g) o el de aluminio (135 g), se hunden; los que no llegan, como el de madera (30 g), flotan.',
+        'No cambies el tamaño. Piensa cuánta masa tendría un poco de agua que ocupe lo mismo que el bloque y compárala con lo que marca la balanza en cada caso.'),
+      flot('¿Importa **el líquido**? Mete **el mismo bloque** en los **3 líquidos**. Escoge uno que **flote en alguno** y **se hunda en otro**.',
+        { meta: 'l', usa: ['m', 'l'], ini: { m: 'madera', v: 50, l: 'aceite' }, frase: 'Un mismo bloque flota con más facilidad en un líquido', ops: ['de menor densidad', 'de mayor densidad', 'cualquiera: el líquido no influye'], va: 1 },
+        'El bloque no cambia; cambia aquello con lo que se compara. El plástico, un poco menos denso que el agua y algo más que el aceite, se hunde en aceite (0.9 g/cm³), pero flota en agua (1) y en agua con sal (1.2).',
+        'Un bloque que haga lo mismo en los tres no te dice nada: prueba otro material. Después compara la densidad escrita en cada líquido con lo que pasó.'),
+      flot('Mira la **masa** de esta pieza en la balanza, métela en la **probeta** para hallar su volumen, pon su **densidad** con el deslizador y toca **Marcar**. Cuenta tu **último ensayo**.',
+        { meta: 'densidad', usa: ['d'], ini: { d: 1 }, pieza: { masa: 175, vol: 70 } },
+        'El agua subió de 200 a 270 mL: la pieza ocupa 70 cm³. Su densidad es 175 ÷ 70 = 2.5 g/cm³; como pasa de 1 g/cm³, en agua se hunde.',
+        'El agua sube justo lo que ocupa la pieza: resta los dos niveles. Después reparte la masa entre ese volumen.'),
     ],
   }, {
     world: 'icf-cn-electrico', id: 'icf-lab-circuito', lab: true, title: 'Circuitos por casillas', resumen: 'Cuatro misiones: serie, paralelo y voltaje.',
