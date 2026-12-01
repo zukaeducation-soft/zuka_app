@@ -1,0 +1,103 @@
+{
+ "comps": [
+  {
+   "id": "matematicas",
+   "name": "Matemáticas",
+   "desc": "50 preguntas · datos, geometría, álgebra y finanzas",
+   "mundos": 14,
+   "lecciones": 47
+  },
+  {
+   "id": "lectura",
+   "name": "Lectura Crítica",
+   "desc": "41 preguntas · textos continuos y discontinuos",
+   "mundos": 8,
+   "lecciones": 20
+  },
+  {
+   "id": "sociales",
+   "name": "Sociales y Ciudadanas",
+   "desc": "50 preguntas · Constitución, historia y ciudadanía",
+   "mundos": 10,
+   "lecciones": 27
+  },
+  {
+   "id": "ciencias",
+   "name": "Ciencias Naturales",
+   "desc": "58 preguntas · biología, química, física e indagación",
+   "mundos": 13,
+   "lecciones": 33
+  },
+  {
+   "id": "ingles",
+   "name": "Inglés",
+   "desc": "55 preguntas · siete partes, del nivel A1 al B1",
+   "mundos": 7,
+   "lecciones": 16
+  }
+ ],
+ "explica": {
+  "card": {
+   "x": 20,
+   "y": 230.96875,
+   "w": 350,
+   "h": 210
+  }
+ },
+ "examen": {
+  "tag": {
+   "x": 21,
+   "y": 187,
+   "w": 156.1875,
+   "h": 26
+  },
+  "q": {
+   "x": 21,
+   "y": 223,
+   "w": 348,
+   "h": 108.0625
+  },
+  "steps": {
+   "x": null,
+   "y": null,
+   "w": null,
+   "h": null
+  },
+  "tray": {
+   "x": 21,
+   "y": 631.59375,
+   "w": 348,
+   "h": 114
+  },
+  "check": {
+   "x": 20,
+   "y": 779,
+   "w": 350,
+   "h": 49
+  },
+  "taps": [
+   {
+    "x": 182.421875,
+    "y": 664.59375
+   },
+   {
+    "x": 302.421875,
+    "y": 664.59375
+   },
+   {
+    "x": 195,
+    "y": 712.59375
+   },
+   {
+    "x": 85.0078125,
+    "y": 664.59375
+   }
+  ]
+ },
+ "portal-docente": {
+  "h": 4200
+ },
+ "portal-gestor": {
+  "h": 4200
+ }
+}
