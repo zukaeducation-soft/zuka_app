@@ -436,6 +436,11 @@ const WORLDS = (() => {
     'icf-en-verbos': { name: 'El Verbo Paso a Paso', art: plate('icf-en-verbos', TEAL, `
       ${L('M40 52h80', INK, .9)}${[52, 80, 108].map(x => L(`M${x} 48v8`, INK, .7)).join('')}${D(80, 52, 2.4, TEAL)}${L('M56 30q24 -18 48 0', TEAL, 1.2)}${L('M104 30l-7 -1M104 30l-2 -7', TEAL, 1.1)}
       ${T(52, 68, 'went', INK, 6)}${T(80, 68, 'is going', TEAL, 6)}${T(108, 68, 'goes', INK, 6)}${T(30, 36, '-ed', INK, 7)}${T(132, 36, '-ing', TEAL, 7)}`) },
+    'icf-en-palabras': { name: 'Everyday Words', art: plate('icf-en-palabras', TEAL, `
+      ${L('M56 34h48l-6 28H62z', INK, 1)}${L('M66 34q0-16 14-16t14 16', TEAL, 1.2)}${C(72, 29, 5, TEAL, 1.1)}${C(88, 28, 6, INK, 1)}
+      ${L('M72 24l2-4M88 22l1-4', TEAL, .9)}${L('M68 40v16M80 40v16M92 40v16', INK, .6)}${T(80, 72, 'words', TEAL, 7)}
+      ${L('M26 28l-8 6 4 5 4-3v14h14V36l4 3 4-5-8-6q-3 3-7 3t-7-3z', INK, .9)}
+      ${L('M120 40h20v18h-20zM117 40l13-12 13 12M127 58V48h6v10', INK, .9)}${D(130, 18, 2.4, TEAL)}${T(32, 64, 'food', INK, 5.5)}${T(130, 70, 'town', INK, 5.5)}`) },
     'icf-en-base': { name: 'Primeros Pasos', art: plate('icf-en-base', TEAL, `
       ${L('M48 20h40v22H68l-7 8v-8H48z', INK, 1)}${T(68, 34, 'I am', INK, 8)}${L('M80 44h34v20H104l-6 7v-7H80z', TEAL, 1.2)}${T(97, 57, 'You are', TEAL, 6.5)}
       ${C(122, 28, 10, INK, 1)}${L('M122 28v-6M122 28l5 2', TEAL, 1.1)}${L('M48 56h22', TEAL, .8)}${L('M48 62h14', INK, .8)}${D(74, 62, 1.6, TEAL)}${T(30, 44, 'Aa', TEAL, 11)}${T(132, 60, '1 2 3', INK, 6)}`) },

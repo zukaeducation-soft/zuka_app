@@ -1,0 +1,270 @@
+// Preicfes · Inglés · mundo base «Everyday Words» (spec 2026-12-01-preicfes-en-palabras): el vocabulario de todos los días para
+// quien no sabe inglés, después de «Primeros Pasos». Comida y compras; cuerpo y salud; ropa y clima; pueblo, viaje y ratos
+// libres. Instrucciones, pistas y explicaciones en español; los textos, en inglés muy sencillo y en presente. Cada lección
+// trabaja un texto original con ocho juegos (siete en la lección, uno en el gimnasio); la evaluación usa otro texto.
+PI_MUNDOS.push((() => {
+  const { leccion, mundo, x, F, T, preg, guion } = ICF;
+
+  const MERCADO = {
+    id: 'icf-en-mercado', title: 'Saturday at the market',
+    ficha: { autor: 'Andrés Rojas', fuente: 'Family diary', fecha: 'April 2026' },
+    paras: [
+      'Hello! Today is Saturday. Mrs. Rojas and her son Andrés are at the market. The market is big and busy. The vegetables are fresh and the fruit is sweet. They need food for the week, and Andrés has the shopping list.',
+      'The list says: three apples, two bananas, a bottle of milk, four eggs and a bag of rice. This week they do not need potatoes.',
+      'The apples are three thousand pesos. The milk is four thousand pesos. The eggs are two thousand pesos and the rice is five thousand pesos. "The rice is cheap today," says Mrs. Rojas. Then she pays and says thank you.',
+      'At one o\'clock they are hungry. They sit at a small table in a restaurant. Andrés says to the waiter: "I would like chicken soup and orange juice, please. No salad, thank you." His mother would like fish with rice and a cup of coffee.',
+      'At home, Andrés helps his mother. "Put the milk and the apples in the fridge," she says. "Put the rice and the bread in the cupboard. Please leave the eggs and the bananas on the table."',
+      'Andrés likes fruit, but he does not like onions. His favourite dinner is eggs with bread and a glass of milk. What is your favourite food?',
+    ],
+  };
+
+  const SALUD = {
+    id: 'icf-en-salud', title: 'A busy morning at school',
+    ficha: { autor: 'Mrs. Lara, school nurse', fuente: 'Health notebook', fecha: 'May 2026' },
+    paras: [
+      'It is Monday morning, and the school nurse, Mrs. Lara, is very busy. Many students are sick today. They sit on the chairs near her door and they wait.',
+      'Tomás is the first one. "What is the matter?" asks the nurse. "My head hurts and I am very hot," he says. He has a fever and a cough.',
+      'Then Laura comes in. "My tooth hurts," she says. Diego cannot walk well, because his knee hurts. Sofia is not hungry: her stomach hurts.',
+      'Mrs. Lara helps everybody. Tomás needs a doctor. Laura needs a dentist. The nurse puts ice on Diego\'s knee, and she gives Sofia a glass of water.',
+      'At ten o\'clock the doctor sees Tomás. "Take one pill every eight hours," she says. "Tomorrow, take the first pill at six in the morning. Take the syrup twice a day, after breakfast and after dinner. Drink water and rest in bed."',
+      'In the gym, the other students are healthy. The teacher says: "Raise your right arm. Put your left hand on your head. Bend your left knee." Then they wash their hands and drink some water.',
+    ],
+  };
+
+  const CLIMA = {
+    id: 'icf-en-clima', title: 'Two cities, two climates',
+    ficha: { autor: 'Elena, eleven years old', fuente: 'Travel blog', fecha: 'June 2026' },
+    paras: [
+      'Hi! My name is Elena. This week my family has a trip. On Friday we are in Cartagena and on Sunday we are in Tunja. The weather is very different!',
+      'In Cartagena it is hot and sunny. There I wear a yellow T-shirt, blue shorts and white sandals. I also need a pink cap, because the sun is strong.',
+      'In Tunja it is cold and rainy. There I wear a green sweater, black trousers, a brown jacket and boots. My mother takes a red umbrella.',
+      'My suitcase is small. I pack the T-shirt, the shorts, the sweater, the jacket and two pairs of socks. I do not pack my grey coat or my long dress, because my suitcase is full.',
+      'My little brother Pablo gets dressed slowly. First, he puts on a white shirt. Then he puts on grey trousers. After that, he puts on his socks and shoes. Finally, he puts on his cap.',
+      'At the airport it is windy. "Put on your jacket!" says Mum. "And do not take off your shoes here!" What is the weather like in your town today?',
+    ],
+  };
+
+  const PUEBLO = {
+    id: 'icf-en-pueblo', title: 'A weekend in Villa Clara',
+    ficha: { autor: 'Villa Clara town office', fuente: 'Visitor guide', fecha: 'July 2026' },
+    paras: [
+      'Welcome to Villa Clara! It is a small town with a big square. The church is on the square, next to the bank. Many people visit us on holiday.',
+      'To find the museum, start at the bus station and go straight on. Pass the first corner. At the second corner, turn left. Walk to the next corner. The museum is there.',
+      'There are four places on Green Street. The bakery is the first building on the left. The library is next to the bakery. The cinema is between the library and the drugstore.',
+      'The bus to the city leaves on Sunday at half past five. It arrives at eight o\'clock. A ticket is twelve thousand pesos. Your seat is number fourteen.',
+      'Camilo\'s weekend is fun. On Saturday morning he plays football. In the afternoon he reads at the library. In the evening he goes to the cinema. On Sunday morning he rides his bike.',
+      'Many people work in the town. Mr. Soto is a waiter and carries a tray. Mrs. Ruiz is a librarian and loves books. Julia is a farmer and drives a tractor. Her brother is a bus driver.',
+    ],
+  };
+
+  const DDN = ['lo dice', 'se deduce', 'no aparece'];
+
+  // ------------------------------------------------------------------------------------------------------ 1 · food and shopping
+  const l1 = leccion('icf-en-palabras-1', 'Food and shopping', guion(
+    ['La comida', '**Apple** es manzana; **bread**, pan; **milk**, leche; **rice**, arroz, y **eggs**, huevos.'],
+    ['Cuántas cosas', '**A** o **an** es una cosa; **some** es unos o un poco de; **a bag of rice** es una bolsa de arroz.'],
+    ['En la tienda', '**How much** pregunta el precio; **cheap** es barato y **expensive**, caro.'],
+    ['Pedir con cortesía', '**I would like** es «quisiera» y **Can I have…?** es «¿me da…?». Cierra con **please**.']), [
+    x('ew-canasta', 'Llena la canasta con lo que pide la **shopping list** del párrafo 2.', { doc: MERCADO,
+      items: [['apple', 'manzana'], ['banana', 'banano'], ['milk', 'botella de leche'], ['eggs', 'huevo'], ['rice', 'bolsa de arroz'], ['potato', 'papa'], ['bread', 'pan'], ['tomato', 'tomate']],
+      meta: [3, 2, 1, 4, 1, 0, 0, 0],
+      mira: ['Cuenta otra vez las manzanas: busca el número que va antes de «apples».', 'Cuenta otra vez los bananos: busca el número que va antes de «bananas».', '«A bottle of milk» habla de las botellas: revisa cuántas pide.', 'Cuenta otra vez los huevos: busca el número que va antes de «eggs».', '«A bag of rice» habla de las bolsas: revisa cuántas pide.', 'Lee la última oración del párrafo 2 antes de echar papas.', 'Mira si la lista nombra «bread».', 'Mira si la lista nombra «tomatoes».'],
+      luz: [[2, 'three apples, two bananas, a bottle of milk, four eggs and a bag of rice'], [2, 'they do not need potatoes']], bien: 'La canasta lleva justo lo de la lista.' },
+      'La lista pide tres manzanas, dos bananos, una botella de leche, cuatro huevos y una bolsa de arroz; no se necesitan papas.', 'Lee la lista palabra por palabra: primero el número y después la cosa. Lo que no se nombra no va.'),
+    x('genero-o-cita', '¿Es una **fruta**, una **verdura** o una **bebida**?', { doc: MERCADO, rot: ['fruta', 'verdura', 'bebida'],
+      ...F(['apple', 0, 'Es roja o verde y se come como postre.'], ['onion', 1, 'Se pica para la sopa y hace llorar.'], ['orange juice', 2, '«Juice» se toma en vaso.'], ['banana', 0, 'Es amarillo y dulce.'], ['potato', 1, 'Sale de la tierra y se cocina.'], ['milk', 2, 'Es blanca y se toma en vaso.'], ['carrot', 1, 'Es larga, anaranjada y sale de la tierra.'], ['coffee', 2, 'Se toma caliente en una taza.']),
+      bien: 'Las frutas son dulces, las verduras se cocinan y las bebidas se toman.' },
+      'Apple y banana son frutas; onion, potato y carrot, verduras; orange juice, milk y coffee, bebidas.', 'Di qué quiere decir cada palabra en español y piensa si se muerde, se cocina o se toma.'),
+    x('ew-precios', 'Pon a cada producto su **precio**, según el párrafo 3.', { doc: MERCADO,
+      productos: [['apple', 'manzanas'], ['milk', 'leche'], ['eggs', 'huevos'], ['rice', 'arroz']],
+      ...F(['$3 000', 0, 'Busca en el párrafo 3 la palabra del tres: «three thousand».'], ['$4 000', 1, 'Busca en el párrafo 3 la palabra del cuatro: «four thousand».'], ['$2 000', 2, 'Busca en el párrafo 3 la palabra del dos: «two thousand».'], ['$5 000', 3, 'Busca en el párrafo 3 la palabra del cinco: «five thousand».'], ['$8 000', null, 'Ningún producto del texto cuesta ocho mil.']),
+      luz: [[3, 'three thousand pesos'], [3, 'four thousand pesos'], [3, 'two thousand pesos'], [3, 'five thousand pesos']], bien: 'Cada precio quedó con su producto.' },
+      'Las manzanas valen three thousand, la leche four thousand, los huevos two thousand y el arroz five thousand.', 'En cada oración del párrafo 3 hay un producto y un número escrito en palabras antes de «thousand».'),
+    x('llena-hueco', 'Completa con **a**, **an** o **some**.', { doc: MERCADO, lineas: [['I need', 'apple.'], ['She buys', 'bag of potatoes.'], ['We have', 'bananas.']],
+      ...F(['an', 0, '¿Cuál va antes de una sola cosa que empieza con sonido de vocal?'], ['a', 1, '¿Cuál va antes de una sola cosa que empieza con consonante?'], ['some', 2, '¿Cuál va antes de varias cosas?'], ['is', null, '«Is» es un verbo y no cuenta cosas.'], ['much', null, '«Much» sirve para preguntar el precio con «how».']),
+      bien: 'Una cosa lleva a o an; varias, some.' },
+      'Queda «I need an apple», «She buys a bag of potatoes» y «We have some bananas».', 'Mira la palabra que sigue al hueco: cuenta si es una sola cosa y con qué sonido empieza.'),
+    x('ew-pedido', 'Sirve el almuerzo: pon en cada bandeja lo que pidió, según el párrafo 4.', { doc: MERCADO,
+      lugares: [['tray2', 'Andrés'], ['tray2', 'su mamá']],
+      pics: [['soup'], ['juice'], ['fish'], ['rice'], ['coffee'], ['salad']],
+      ...F(['sopa de pollo', 0, 'Busca quién dice «chicken soup».'], ['jugo de naranja', 0, 'Busca quién dice «orange juice».'], ['pescado', 1, 'Busca quién quiere «fish».'], ['arroz', 1, 'El arroz acompaña a «fish»: mira de quién es ese plato.'], ['café', 1, 'Busca quién quiere «a cup of coffee».'], ['ensalada', null, 'Lee lo que va justo después de «No» en el párrafo 4.']),
+      luz: [[4, 'I would like chicken soup and orange juice'], [4, 'No salad'], [4, 'His mother would like fish with rice and a cup of coffee']], bien: 'Cada bandeja lleva su pedido y la ensalada se queda.' },
+      'Andrés pide chicken soup y orange juice; su mamá, fish con rice y a cup of coffee. «No salad» quiere decir sin ensalada.', 'Separa el párrafo 4 en dos pedidos: lo que dice Andrés y lo que quiere «his mother». Fíjate en la palabra «No».'),
+    x('ew-nevera', 'Guarda las compras donde dice el párrafo 5.', { doc: MERCADO,
+      lugares: [['fridge', 'nevera'], ['cupboard', 'alacena'], ['table', 'mesa']],
+      pics: [['milk'], ['apple'], ['rice'], ['bread'], ['eggs'], ['banana']],
+      ...F(['leche', 0, 'Busca «milk» y mira dónde termina esa oración.'], ['manzanas', 0, 'Busca «apples» y mira dónde termina esa oración.'], ['arroz', 1, 'Busca «rice» y mira dónde termina esa oración.'], ['pan', 1, 'Busca «bread» y mira dónde termina esa oración.'], ['huevos', 2, 'Busca «eggs» y mira dónde termina esa oración.'], ['bananos', 2, 'Busca «bananas» y mira dónde termina esa oración.']),
+      luz: [[5, 'in the fridge'], [5, 'in the cupboard'], [5, 'on the table']], bien: 'Todo quedó en su sitio.' },
+      'Leche y manzanas van «in the fridge»; arroz y pan, «in the cupboard»; huevos y bananos, «on the table».', 'Cada oración nombra dos cosas y al final dice el lugar: fridge, cupboard o table.'),
+    x('ew-frase', 'Arma las dos frases que se dicen en la tienda.', { doc: MERCADO,
+      globos: [{ es: '¿Cuánto valen los huevos?', huecos: [0, 1, 2], fin: '?' }, { es: '¿Me da un café, por favor?', huecos: [3, 4, 5], fin: ', please?' }],
+      ...F(['How much', 0, 'Es la pareja de palabras que pregunta el precio y abre la pregunta.'], ['are', 1, 'Es el verbo para varias cosas y va antes de ellas.'], ['the eggs', 2, 'La cosa por la que se pregunta va al final.'], ['Can I', 3, 'La petición empieza preguntando «puedo».'], ['have', 4, 'Es el verbo que acompaña a «Can I» cuando pides algo.'], ['a coffee', 5, 'Lo que pides va antes de «please».'], ['is', null, '«Is» es para una sola cosa y aquí no sirve.'], ['has', null, 'Después de «Can I» el verbo no lleva -s.']),
+      bien: 'Quedaron la pregunta del precio y la petición.' },
+      'Las frases son «How much are the eggs?» y «Can I have a coffee, please?».', 'Para el precio: primero la pareja que pregunta cuánto, luego el verbo y al final la cosa. Para pedir: empieza con «Can I».'),
+    x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: MERCADO, nums: [1, 6], rot: DDN,
+      ...F(['Andrés has the shopping list.', 0, 'Busca «shopping list» en el párrafo 1.'], ['Mrs. Rojas and Andrés are family.', 1, 'Junta «her son» con lo que eso significa.'], ['Andrés has a sister.', 2, '¿Algún párrafo habla de una hermana?'], ['Andrés does not like onions.', 0, 'Busca «onions».']),
+      luz: [[1, 'her son Andrés'], [6, 'he does not like onions']], bien: 'Escrito, pensado con el texto o ausente.' },
+      'La lista y las cebollas están escritas; que son familia se deduce de «her son», y la hermana no aparece.', 'Busca cada dato; si no está con esas palabras, piensa si dos palabras del texto juntas lo muestran.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------------ 2 · body and health
+  const l2 = leccion('icf-en-palabras-2', 'My body and health', guion(
+    ['El cuerpo', '**Head** es cabeza; **hand**, mano; **knee**, rodilla; **foot**, pie, y **stomach**, estómago.'],
+    ['Me duele', '**My head hurts** es «me duele la cabeza»; **I have a fever** es «tengo fiebre».'],
+    ['Quién atiende', '**Doctor** es médico; **dentist**, dentista, y **pharmacist**, el de la droguería.'],
+    ['Órdenes', '**Raise** es levanta; **bend**, dobla; **touch**, toca; **left**, izquierda, y **right**, derecha.']), [
+    x('ew-silueta', 'Pon cada palabra en su parte del cuerpo.', { doc: SALUD, puntos: ['head', 'shoulder', 'stomach', 'hand', 'knee', 'foot'],
+      ...F(['head', 0, 'Es lo que le duele a Tomás en el párrafo 2.'], ['shoulder', 1, 'Une el cuello con el brazo.'], ['stomach', 2, 'Allí llega la comida.'], ['hand', 3, 'Con ella se escribe.'], ['knee', 4, 'Se dobla en la mitad de la pierna.'], ['foot', 5, 'Es la parte que pisa el suelo.'], ['ear', null, 'Con esa se oye y no tiene punto en este dibujo.']),
+      bien: 'Cada parte tiene su nombre.' },
+      'Head es cabeza, shoulder hombro, stomach estómago, hand mano, knee rodilla y foot pie; sobra ear, la oreja.', 'Di cada palabra con su sentido en español y búscale el punto. Empieza por las que ya conoces.'),
+    x('genero-o-cita', '¿Es parte de la **cabeza**, del **brazo** o de la **pierna**?', { doc: SALUD, rot: ['cabeza', 'brazo y mano', 'pierna y pie'],
+      ...F(['eye', 0, 'Sirve para ver.'], ['finger', 1, 'Son cinco en cada mano.'], ['nose', 0, 'Sirve para oler.'], ['foot', 2, 'Pisa el suelo.'], ['mouth', 0, 'Con ella se come.'], ['hand', 1, 'Con ella se saluda.'], ['knee', 2, 'Se dobla para sentarse.'], ['ear', 0, 'Sirve para oír.']),
+      bien: 'Cabeza, brazo y pierna con sus partes.' },
+      'Eye, nose, mouth y ear son de la cabeza; finger y hand, del brazo; foot y knee, de la pierna.', 'Tócate la parte que nombra cada palabra: así sabes a qué grupo pertenece.'),
+    x('ew-duele', '¿Qué le duele a cada uno? Lleva su nombre al punto, según los párrafos 2 y 3.', { doc: SALUD, puntos: ['head', 'mouth', 'stomach', 'knee', 'hand', 'foot'],
+      ...F(['Tomás', 0, 'Busca lo que Tomás dice que «hurts».'], ['Laura', 1, '«Tooth» es diente: piensa dónde están los dientes.'], ['Sofia', 2, 'Lee la última oración del párrafo 3.'], ['Diego', 3, 'Lee por qué Diego no puede caminar bien.']),
+      luz: [[2, 'My head hurts'], [3, 'My tooth hurts'], [3, 'his knee hurts'], [3, 'her stomach hurts']], bien: 'Cada dolor quedó en su sitio.' },
+      'A Tomás le duele head (cabeza), a Laura un tooth (diente, en la boca), a Sofia el stomach y a Diego la knee (rodilla).', 'Busca en cada oración la palabra que va justo antes de «hurts»: esa es la parte que duele.'),
+    x('llena-hueco', 'Completa lo que se dice en la enfermería.', { doc: SALUD, lineas: [['My feet', '.'], ['His head', '.'], ['She has a', '.'], ['What is the', '?']],
+      ...F(['hurt', 0, '¿Qué forma va con varias partes, como «feet»?'], ['hurts', 1, '¿Qué forma va con una sola parte, como «head»?'], ['fever', 2, 'Después de «has a» va el nombre de un mal.'], ['matter', 3, 'Es la pregunta de la enfermera: ¿qué te pasa?'], ['sick', null, '«Sick» dice cómo está alguien y no va después de «a».'], ['have', null, '«Have» es tener y aquí no completa ninguna frase.']),
+      bien: 'Feet hurt, head hurts, a fever y What is the matter.' },
+      'Queda «My feet hurt», «His head hurts», «She has a fever» y «What is the matter?».', 'Cuenta si la parte que duele es una o varias y recuerda la pregunta que hace la enfermera.'),
+    x('ew-atiende', '¿Quién atiende cada caso? Lleva cada paciente con **doctor**, **dentist** o **pharmacist**.', { doc: SALUD,
+      lugares: [['doctor', 'doctor'], ['dentist', 'dentist'], ['pharmacist', 'pharmacist']],
+      ...F(['My tooth hurts.', 1, 'Busca quién cuida los dientes.'], ['I have a fever and a cough.', 0, 'La fiebre la revisa quien examina enfermos.'], ['I want to buy some syrup.', 2, '«Buy» es comprar: piensa quién vende remedios.'], ['Two of my teeth hurt.', 1, '«Teeth» es el plural de «tooth».'], ['I am very sick.', 0, 'Quien está muy enfermo necesita que lo examinen.'], ['Can I have a box of pills?', 2, 'Pide una caja de pastillas, como en una tienda.']),
+      bien: 'Cada paciente llegó a quien lo atiende.' },
+      'El dentist atiende los dientes, el doctor examina a los enfermos y el pharmacist vende jarabes y pastillas.', 'Pregúntate si la frase habla de dientes, de estar enfermo o de comprar un remedio.'),
+    x('ew-pastillas', '**Take one pill every eight hours.** La primera es a las **6:00**. Pon las otras dos del día.', { doc: SALUD, inicio: 6, cada: 8, meta: [14, 22] },
+      '«Every eight hours» es cada ocho horas: después de las 6:00 vienen las 14:00 y las 22:00.', '«Every» quiere decir cada. Cuenta desde la primera pastilla las horas que dice la frase, dos veces.'),
+    x('ew-muneco', 'El muñeco te da la espalda. Haz que obedezca las órdenes del párrafo 6.', { doc: SALUD, meta: { i: 2, d: 3, r: 1 } },
+      '«Raise your right arm» sube el brazo derecho; «Put your left hand on your head» pone la mano izquierda en la cabeza y «Bend your left knee» dobla la rodilla izquierda.', 'Haz una orden a la vez: primero busca «right» o «left» y después el verbo: raise, put o bend.'),
+    x('sella-parrafo', 'Ata cada frase al párrafo que lo cuenta, o a «No está».', { doc: SALUD,
+      ...T(['Many students are sick.', 0, 'Busca «Many students».'], ['Diego cannot walk well.', 2, 'Busca el nombre Diego y su rodilla.'], ['The nurse uses ice.', 3, 'Busca la palabra «ice», que es hielo.'], ['Tomás takes a bus.', 6, '¿Algún párrafo habla de un bus?']),
+      luz: [[1, 'Many students are sick'], [3, 'Diego cannot walk well'], [4, 'The nurse puts ice']], bien: 'Del bus no se dice nada.' },
+      'Los enfermos están en el párrafo 1, la rodilla de Diego en el 3 y el hielo en el 4; ningún párrafo habla de un bus.', 'Busca la palabra principal de cada frase en los párrafos.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------------ 3 · clothes and weather
+  const l3 = leccion('icf-en-palabras-3', 'Clothes and weather', guion(
+    ['La ropa', '**T-shirt** es camiseta; **trousers**, pantalón; **jacket**, chaqueta; **boots**, botas, y **socks**, medias.'],
+    ['Los colores', '**Red** rojo, **blue** azul, **green** verde, **yellow** amarillo, **black** negro, **white** blanco.'],
+    ['El clima', '**It is hot / cold** (hace calor / frío) y **sunny, cloudy, rainy, windy** (soleado, nublado, lluvioso, ventoso).'],
+    ['Vestirse', '**Wear** es llevar puesto; **put on**, ponerse; **take off**, quitarse; **pack**, empacar.']), [
+    x('ew-viste', 'Es viernes y Elena está en Cartagena. Vístela como dice el párrafo 2.', { doc: CLIMA, puntos: ['hair', 'top', 'legs', 'feet'],
+      pics: [['cap', 'ew-t-pink'], ['tshirt', 'ew-t-yellow'], ['shorts', 'ew-t-blue'], ['sandals', 'ew-t-white'], ['sweater', 'ew-t-green'], ['boots', 'ew-t-brown'], ['trousers', 'ew-t-black']],
+      ...F(['gorra rosada', 0, 'Busca «cap»: es para la cabeza.'], ['camiseta amarilla', 1, 'Busca «T-shirt»: va en el pecho.'], ['pantaloneta azul', 2, 'Busca «shorts»: van en las piernas.'], ['sandalias blancas', 3, 'Busca «sandals»: van en los pies.'], ['saco verde', null, 'Ese saco es para otra ciudad: lee solo el párrafo 2.'], ['botas', null, 'Las botas no salen en el párrafo 2.'], ['pantalón negro', null, 'Ese pantalón no sale en el párrafo 2.']),
+      luz: [[2, 'a yellow T-shirt, blue shorts and white sandals'], [2, 'a pink cap']], bien: 'Elena quedó lista para el calor.' },
+      'En Cartagena lleva a pink cap, a yellow T-shirt, blue shorts y white sandals.', 'Lee solo el párrafo 2 y busca cada prenda con su color; las demás son para el frío.'),
+    x('genero-o-cita', '¿Es una **prenda**, un **color** o una palabra del **clima**?', { doc: CLIMA, rot: ['prenda', 'color', 'clima'],
+      ...F(['sweater', 0, 'Se pone cuando hace frío.'], ['green', 1, 'Así es el pasto.'], ['rainy', 2, 'Viene de «rain», la lluvia.'], ['socks', 0, 'Van en los pies, dentro del zapato.'], ['grey', 1, 'Así se ve una nube oscura.'], ['windy', 2, 'Viene de «wind», el viento.'], ['boots', 0, 'Se calzan en los pies.'], ['sunny', 2, 'Viene de «sun», el sol.'], ['brown', 1, 'Así es el chocolate.']),
+      bien: 'Ropa, colores y clima separados.' },
+      'Sweater, socks y boots son prendas; green, grey y brown, colores; rainy, windy y sunny hablan del clima.', 'Las palabras del clima suelen terminar en -y; las demás se visten o se pintan.'),
+    x('ew-clima', 'Haz que el dibujo diga lo mismo que la frase del párrafo 3.', { doc: CLIMA, frase: 'It is cold and rainy.', meta: { t: 0, c: 2 } },
+      '«Cold» es frío y «rainy», lluvioso: termómetro abajo y cielo con lluvia.', 'La frase tiene dos palabras de clima: una habla de cómo se siente el aire y otra de lo que pasa en el cielo.'),
+    x('ew-maleta', 'Haz la maleta de Elena según el párrafo 4.', { doc: CLIMA,
+      lugares: [['suitcase', 'en la maleta'], ['house', 'se queda en casa']],
+      pics: [['tshirt'], ['shorts'], ['sweater'], ['jacket'], ['socks'], ['coat'], ['dress']],
+      ...F(['camiseta', 0, 'Mira si «T-shirt» va después de «I pack».'], ['pantaloneta', 0, 'Mira si «shorts» va después de «I pack».'], ['saco', 0, 'Mira si «sweater» va después de «I pack».'], ['chaqueta', 0, 'Mira si «jacket» va después de «I pack».'], ['medias', 0, 'Mira si «socks» va después de «I pack».'], ['abrigo', 1, 'Busca «coat» y lee qué dice la oración antes.'], ['vestido', 1, 'Busca «dress» y lee qué dice la oración antes.']),
+      luz: [[4, 'I pack the T-shirt, the shorts, the sweater, the jacket and two pairs of socks'], [4, 'I do not pack my grey coat or my long dress']], bien: 'La maleta quedó como dice Elena.' },
+      'Elena empaca la camiseta, la pantaloneta, el saco, la chaqueta y las medias; «I do not pack» deja en casa el abrigo y el vestido.', 'El párrafo tiene una oración con «I pack» y otra con «I do not pack».'),
+    x('ew-pinta', 'Es domingo en Tunja. Pinta cada cosa del color que dice el párrafo 3.', { doc: CLIMA,
+      prendas: [['sweater', 'saco'], ['trousers', 'pantalón'], ['jacket', 'chaqueta'], ['umbrella', 'paraguas de la mamá']],
+      meta: ['green', 'black', 'brown', 'red'],
+      mira: ['Busca la palabra de color que va antes de «sweater».', 'Busca la palabra de color que va antes de «trousers».', 'Busca la palabra de color que va antes de «jacket».', 'Busca la palabra de color que va antes de «umbrella».'],
+      luz: [[3, 'a green sweater, black trousers, a brown jacket'], [3, 'a red umbrella']], bien: 'Cada prenda quedó de su color.' },
+      'En inglés el color va antes de la cosa: green sweater (verde), black trousers (negro), brown jacket (café) y red umbrella (rojo).', 'El color se escribe antes de la prenda: busca la prenda y lee la palabra que está justo antes.'),
+    x('llena-hueco', 'Completa las frases sobre la ropa y el clima.', { doc: CLIMA, lineas: [['In the morning I', 'a sweater.'], ['It', 'windy today.'], ['Put', 'your boots.'], ['What is the weather', '?']],
+      ...F(['wear', 0, '¿Qué verbo quiere decir llevar puesto?'], ['is', 1, '¿Cuál es la forma de «to be» para «it»?'], ['on', 2, '¿Qué palabrita completa «ponerse»?'], ['like', 3, '¿Con qué palabra termina la pregunta por el clima?'], ['are', null, '«Are» va con varios y con «you», no con «it».'], ['wears', null, 'Con «I» el verbo no lleva -s.']),
+      bien: 'Wear, is, on y like en su lugar.' },
+      'Queda «I wear a sweater», «It is windy», «Put on your boots» y «What is the weather like?».', 'Mira qué falta en cada una: un verbo de ropa, una forma de «to be», la pareja de «put» o el final de la pregunta.'),
+    x('pasos-del-proceso', 'Ordena cómo se viste Pablo.', { doc: CLIMA, que: 'la rutina de Pablo', de: 'De primero a último', fija: 1, ini: [0, 3, 1, 2],
+      tiras: ['He puts on a white shirt.', 'He puts on grey trousers.', 'He puts on his socks and shoes.', 'He puts on his cap.'],
+      mira: ['La camisa es lo primero que se pone.', 'Busca qué hace después de «Then».', 'Busca qué hace después de «After that».', 'Busca qué hace al final, después de «Finally».'],
+      luz: [[5, 'First'], [5, 'Then'], [5, 'After that'], [5, 'Finally']], bien: 'First, then, after that y finally dan el orden.' },
+      'Primero la camisa, luego el pantalón, después las medias y los zapatos y por último la gorra.', 'Las palabras First, Then, After that y Finally del párrafo 5 marcan el orden.'),
+    x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: CLIMA, nums: [1, 3], rot: DDN,
+      ...F(['On Sunday Elena is in Tunja.', 0, 'Busca «Sunday».'], ['Elena needs warm clothes in Tunja.', 1, 'Junta el clima de Tunja con la ropa que se pone.'], ['Elena has a dog.', 2, '¿Algún párrafo habla de un perro?'], ['Her mother takes an umbrella.', 0, 'Busca «umbrella».']),
+      luz: [[1, 'on Sunday we are in Tunja'], [3, 'cold and rainy']], bien: 'Escrito, pensado con el texto o ausente.' },
+      'El domingo y el paraguas están escritos; que necesita ropa abrigada se deduce del frío, y el perro no aparece.', 'Busca cada dato; para lo que no está escrito, piensa qué se sigue del clima.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------------ 4 · town, travel, free time
+  const l4 = leccion('icf-en-palabras-4', 'Town, travel and free time', guion(
+    ['El pueblo', '**Square** es plaza; **church**, iglesia; **bank**, banco; **library**, biblioteca; **corner**, esquina.'],
+    ['Cómo llegar', '**Go straight on** (sigue derecho), **turn left** (gira a la izquierda) y **turn right** (a la derecha).'],
+    ['El viaje', '**Leave** es salir; **arrive**, llegar; **ticket**, tiquete, y **seat**, puesto.'],
+    ['Ratos libres y oficios', '**Play football**, **read**, **ride a bike**; **waiter** es mesero y **farmer**, campesino.']), [
+    x('ew-mapa', 'Sigue las indicaciones del párrafo 2 y lleva al viajero hasta el museo.', { doc: PUEBLO, meta: { x: 0, y: 2 }, lugar: 'el museo' },
+      'Desde el terminal se sigue derecho, se pasa la primera esquina, en la segunda se gira a la izquierda y se camina una cuadra más.', 'Haz una instrucción a la vez: cuántas esquinas avanzas, hacia qué lado giras y cuánto caminas después.'),
+    x('ew-letreros', 'Pon el letrero a cada edificio de **Green Street**, según el párrafo 3.', { doc: PUEBLO, n: 4,
+      ...F(['bakery', 0, 'Busca «the first building on the left».'], ['library', 1, 'Mira qué queda «next to» la panadería.'], ['cinema', 2, '«Between» es en medio de dos: lee de cuáles.'], ['drugstore', 3, 'Está al otro lado del que queda en medio.'], ['church', null, 'La iglesia queda en la plaza, no en Green Street.']),
+      luz: [[3, 'The bakery is the first building on the left'], [3, 'The library is next to the bakery'], [3, 'between the library and the drugstore']], bien: 'La calle quedó rotulada.' },
+      'De izquierda a derecha: bakery, library, cinema y drugstore. El cine queda entre la biblioteca y la droguería.', 'Empieza por el edificio que el texto pone primero y sigue con las palabras «next to» y «between».'),
+    x('genero-o-cita', '¿Es un **lugar**, un **oficio** o una **actividad**?', { doc: PUEBLO, rot: ['lugar', 'oficio', 'actividad'],
+      ...F(['church', 0, 'Queda en la plaza.'], ['waiter', 1, 'Es el trabajo de Mr. Soto.'], ['swim', 2, 'Se hace en el agua.'], ['bank', 0, 'Allí se guarda dinero.'], ['farmer', 1, 'Es el trabajo de Julia.'], ['dance', 2, 'Se hace con música.'], ['museum', 0, 'Allí se miran cosas antiguas.'], ['librarian', 1, 'Es el trabajo de Mrs. Ruiz.'], ['read', 2, 'Se hace con un libro.']),
+      bien: 'Lugares, oficios y actividades separados.' },
+      'Church, bank y museum son lugares; waiter, farmer y librarian, oficios; swim, dance y read, actividades.', 'Pregúntate si la palabra es un sitio al que vas, un trabajo de alguien o algo que se hace.'),
+    x('ew-tiquete', 'Llena el tiquete del bus con los datos del párrafo 4.', { doc: PUEBLO, campos: ['Day', 'Leaves', 'Arrives', 'Price', 'Seat'],
+      ...F(['Sunday', 0, '«Day» es el día del viaje.'], ['5:30', 1, '«Leaves» es la hora de salida: busca «half past».'], ['8:00', 2, '«Arrives» es la hora de llegada: busca «o\'clock».'], ['$12 000', 3, '«Price» es el precio: busca «thousand».'], ['14', 4, '«Seat» es el puesto: busca «number».'], ['Saturday', null, 'El texto dice otro día para el bus.'], ['$2 000', null, '«Twelve» no es dos.'], ['40', null, '«Fourteen» termina en -teen: no es cuarenta.']),
+      luz: [[4, 'on Sunday at half past five'], [4, 'at eight o\'clock'], [4, 'twelve thousand pesos'], [4, 'number fourteen']], bien: 'El tiquete quedó completo.' },
+      'Sale el Sunday a las 5:30 (half past five), llega a las 8:00, vale $12 000 (twelve thousand) y el puesto es el 14 (fourteen).', 'Busca en el párrafo el verbo de cada hora: «leaves» es salir y «arrives», llegar. Ojo con -teen y -ty.'),
+    x('ew-agenda', 'Arma la agenda del fin de semana de Camilo, según el párrafo 5.', { doc: PUEBLO,
+      momentos: ['Saturday morning', 'Saturday afternoon', 'Saturday evening', 'Sunday morning'],
+      pics: [['football'], ['book'], ['cinema'], ['bike'], ['guitar']],
+      ...F(['jugar fútbol', 0, 'Busca «football» y mira cuándo.'], ['leer', 1, 'Busca «reads» y mira cuándo.'], ['ir a cine', 2, 'Busca «cinema» y mira cuándo.'], ['montar en bici', 3, 'Busca «bike» y mira cuándo.'], ['tocar guitarra', null, 'El párrafo no habla de ninguna guitarra.']),
+      luz: [[5, 'On Saturday morning he plays football'], [5, 'In the afternoon he reads'], [5, 'In the evening he goes to the cinema'], [5, 'On Sunday morning he rides his bike']], bien: 'La agenda quedó llena.' },
+      'Sábado: fútbol en la mañana, leer en la tarde y cine al anochecer; domingo en la mañana, bicicleta.', 'Cada oración del párrafo empieza con el momento y después dice la actividad.'),
+    x('ew-oficios', '¿Con qué trabaja cada uno? Une cada oficio con su cosa.', { doc: PUEBLO,
+      destinos: [['books', 'libros'], ['bus', 'bus'], ['pan', 'olla'], ['tray', 'bandeja'], ['tractor', 'tractor']],
+      ...T(['The waiter', 3, 'El mesero lleva platos y vasos de mesa en mesa.'], ['The librarian', 0, 'Trabaja en la «library».'], ['The farmer', 4, 'Trabaja la tierra: mira qué maneja Julia.'], ['The bus driver', 1, '«Driver» es quien maneja: la palabra de antes dice qué.'], ['The cook', 2, '«Cook» es cocinar: piensa con qué se cocina.']),
+      bien: 'Cada oficio con su cosa.' },
+      'El waiter usa la bandeja, el librarian los libros, el farmer el tractor, el bus driver el bus y el cook la olla.', 'Piensa qué hace cada persona en su trabajo y qué cosa necesita para hacerlo.'),
+    x('llena-hueco', 'Completa las frases del pueblo.', { doc: PUEBLO, lineas: [['The bus', 'at six o\'clock.'], ['The bank is', 'the church.'], ['Go straight on and', 'right.'], ['My sister', 'the guitar.']],
+      ...F(['leaves', 0, '¿Qué verbo dice que un bus se va?'], ['next to', 1, '¿Qué expresión quiere decir al lado de?'], ['turn', 2, '¿Qué verbo quiere decir girar?'], ['plays', 3, '¿Qué verbo va con un instrumento y con una sola persona?'], ['between', null, '«Between» necesita dos cosas, y aquí solo hay una.'], ['play', null, '«My sister» es una sola persona: falta algo al final del verbo.']),
+      bien: 'Leaves, next to, turn y plays.' },
+      'Queda «The bus leaves», «The bank is next to the church», «Go straight on and turn right» y «My sister plays the guitar».', 'Busca el verbo o la expresión de lugar que le falta a cada frase y cuenta cuántas personas hacen la acción.'),
+    x('subraya-rasgo', 'Subraya la oración del párrafo 4 que dice cuándo **llega** el bus.', { doc: PUEBLO, nums: [4], n: 1, va: ['4.1'],
+      mira: { '4.0': 'Esa dice cuándo sale: usa «leaves».', '4.2': 'Habla del precio del tiquete.', '4.3': 'Habla del puesto.' }, bien: '«It arrives at eight o\'clock»: llega a las ocho.', falta: 'Busca el verbo que quiere decir llegar.' },
+      'La frase «It arrives at eight o\'clock» dice que el bus llega a las ocho en punto.', 'Recuerda que «leaves» es salir y «arrives», llegar: busca la oración con ese segundo verbo.'),
+  ]);
+
+  // ------------------------------------------------------------------------------------------------------------- evaluación
+  const CARTA = {
+    id: 'icf-en-carta', title: 'A letter from San Roque',
+    ficha: { autor: 'Julián', fuente: 'Letter to grandma', fecha: 'August 2026' },
+    paras: [
+      'Hi, Grandma! Now I live in San Roque, a small town near the mountains. It is cool and cloudy here, so I wear a sweater every day. My new school is next to the park and my teacher is very friendly.',
+      'On Saturdays I go to the market with my father. We buy a bag of potatoes, some tomatoes and a bottle of juice. The tomatoes are cheap there. Then we eat soup in a small restaurant.',
+      'Today my little sister is sick: she has a stomach ache. She takes a syrup three times a day. She does not eat meat today, only vegetable soup.',
+      'Our house is on Clover Street, between the church and the drugstore. From the square, go straight on and turn right. You can see a green door and a small garden.',
+      'On Sunday afternoon I play football in the park, and then I read a book. Please visit us soon, and bring your coat! Love, Julián',
+    ],
+  };
+  const Q = preg(CARTA, 'ingles');
+  return mundo('icf-en-palabras', 'Everyday Words', 'ingles', [l1, l2, l3, l4], [
+    ['icf-en-palabras-1', 'A bag of, a bottle of y some cuentan la comida.',
+      Q('¿Qué compran Julián y su papá en el mercado?', ['Potatoes, onions and milk', 'Apples, rice and juice', 'Potatoes, tomatoes and juice', 'Tomatoes, bread and coffee'], 2, 'El párrafo 2 nombra «a bag of potatoes, some tomatoes and a bottle of juice».', 'Busca el párrafo del mercado y compara cada comida de las opciones.')],
+    ['icf-en-palabras-1', '«Cheap» es barato y «expensive», caro.',
+      Q('En la carta, ¿qué quiere decir «cheap»?', ['Barato', 'Caro', 'Gratis', 'Fresco'], 0, '«Cheap» quiere decir barato: cuesta poco.', 'Recuerda la pareja de palabras que hablan del precio.')],
+    ['icf-en-palabras-1', '«How much are…?» pregunta el precio de varias cosas.',
+      Q('Quieres saber cuánto valen unos huevos. ¿Qué preguntas?', ['How are the eggs?', 'How much are the eggs?', 'How much is eggs?', 'Where are the eggs?'], 1, 'Para el precio de varias cosas se dice «How much are the eggs?».', 'Busca las dos palabras que preguntan «cuánto» y mira si los huevos son uno o varios.')],
+    ['icf-en-palabras-2', '«Stomach ache» es dolor de estómago.',
+      Q('¿Qué le pasa a la hermana de Julián?', ['Her tooth hurts', 'She has a fever', 'Her knee hurts', 'She has a stomach ache'], 3, 'El párrafo 3 dice «she has a stomach ache»: le duele el estómago.', 'Busca la palabra «sick» y lee lo que va después de los dos puntos.')],
+    ['icf-en-palabras-2', '«Once», «twice» y «three times» dicen cuántas veces.',
+      Q('¿Cada cuánto toma el jarabe la hermana?', ['Once a day', 'Three times a day', 'Twice a day', 'Every eight hours'], 1, '«Three times a day» quiere decir tres veces al día.', 'Busca la palabra «syrup» y lee lo que viene después.')],
+    ['icf-en-palabras-2', '«Touch», «shoulder» y «right» forman una orden.',
+      Q('Un médico te dice «Touch your right shoulder». ¿Qué haces?', ['Tocas tu hombro derecho', 'Levantas tu rodilla derecha', 'Tocas tu hombro izquierdo', 'Cierras tu ojo derecho'], 0, '«Touch» es tocar, «right» derecho y «shoulder» hombro.', 'Traduce las tres palabras: el verbo, el lado y la parte del cuerpo.')],
+    ['icf-en-palabras-3', '«Cool» es fresco y «cloudy», nublado.',
+      Q('Según la carta, ¿cómo está el clima en San Roque?', ['Hot and sunny', 'Cold and rainy', 'Cool and cloudy', 'Warm and windy'], 2, 'El párrafo 1 dice «It is cool and cloudy here».', 'Busca en el primer párrafo la oración que habla del clima.')],
+    ['icf-en-palabras-3', '«Wear» es llevar puesto.',
+      Q('¿Qué usa Julián todos los días?', ['A raincoat', 'A T-shirt', 'Sandals', 'A sweater'], 3, '«I wear a sweater every day»: usa un saco.', 'Busca el verbo «wear» y la prenda que lo sigue.')],
+    ['icf-en-palabras-3', '«Coat» es abrigo.',
+      Q('Julián le pide a su abuela que traiga una cosa. ¿Cuál?', ['Un abrigo', 'Un paraguas', 'Unas botas', 'Una gorra'], 0, '«Bring your coat» le pide traer el abrigo.', 'Busca el verbo «bring» en el último párrafo.')],
+    ['icf-en-palabras-4', '«Between» es entre dos cosas.',
+      Q('¿Dónde queda la casa de Julián?', ['Next to the school, on the square', 'Between the church and the drugstore', 'Next to the bank', 'Opposite the library'], 1, '«Our house is on Clover Street, between the church and the drugstore».', 'Busca la palabra «house» y lee entre qué dos lugares está.')],
+    ['icf-en-palabras-4', '«Go straight on» y «turn right» son indicaciones.',
+      Q('Desde la plaza, ¿cómo se llega a la casa?', ['Turn left and then go straight on', 'Go straight on and turn left', 'Turn right at the school', 'Go straight on and turn right'], 3, 'El párrafo 4 dice «go straight on and turn right».', 'Busca «From the square» y lee las dos instrucciones en orden.')],
+    ['icf-en-palabras-4', '«Then» marca lo que pasa después.',
+      Q('El domingo en la tarde, ¿qué hace Julián primero?', ['He reads a book', 'He rides his bike', 'He plays football', 'He goes to the cinema'], 2, '«I play football… and then I read a book»: primero juega fútbol.', 'Fíjate en la palabra «then», que separa lo primero de lo segundo.')],
+  ]);
+})());

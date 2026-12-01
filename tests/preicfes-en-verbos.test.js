@@ -19,21 +19,23 @@ const usos = () => [...U.lessons.flatMap(todo), ...retos().flatMap(r => r.steps.
 // Palabras que solo salen si algo quedó escrito solo en inglés.
 const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|puedes|debes|pregunta|pasado|ahora|son|revisa|lleva|va|solo|habla|esa|dice|yo|nosotros|estoy|negar|preguntar|pasa|quedan|queda|ir|comer|comprar|ver)\b/i;
 
-test('el mundo base va entre Avisos y Gramática, con sus tres lecciones del temario y su lámina', () => {
+test('el mundo base va entre Everyday Words y Avisos, con sus tres lecciones del temario y su lámina', () => {
   assert.ok(U, 'falta el mundo');
   const en = C.units.filter(u => u.block === 'ingles').map(u => u.world);
-  assert.equal(en.indexOf('icf-en-verbos'), en.indexOf('icf-en-avisos') + 1);
-  assert.equal(en.indexOf('icf-en-gramatica'), en.indexOf('icf-en-verbos') + 1);
+  assert.equal(en.indexOf('icf-en-verbos'), en.indexOf('icf-en-palabras') + 1);
+  assert.equal(en.indexOf('icf-en-avisos'), en.indexOf('icf-en-verbos') + 1);
+  assert.equal(en.indexOf('icf-en-gramatica'), en.indexOf('icf-en-avisos') + 1);
   assert.equal(U.title, 'El Verbo Paso a Paso');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.equal(C.soon.length, 0, 'ya no queda ningún mundo «En preparación»');
   assert.ok(get(ctx, 'WORLDS')['icf-en-verbos'].art.includes('data-style="neon"'));
 });
 
-test('la ruta sigue: recuerda los avisos, y Gramática y Diálogos recuerdan los verbos', () => {
-  assert.equal(EXPLORA['icf-en-verbos-1'].amplia.conecta, 'icf-en-avisos-2');
+test('la ruta sigue: recuerda las palabras, los avisos recuerdan los verbos y Gramática los avisos', () => {
+  assert.equal(EXPLORA['icf-en-verbos-1'].amplia.conecta, 'icf-en-palabras-4');
+  assert.equal(EXPLORA['icf-en-avisos-1'].amplia.conecta, 'icf-en-verbos-3');
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
-  assert.equal(EXPLORA['icf-en-gramatica-1'].amplia.conecta, 'icf-en-verbos-3');
+  assert.equal(EXPLORA['icf-en-gramatica-1'].amplia.conecta, 'icf-en-avisos-2');
   assert.equal(EXPLORA['icf-en-dialogos-1'].amplia.conecta, 'icf-en-verbos-1');
 });
 

@@ -110,7 +110,8 @@ const HOJA = (() => {
   const base = c => (c == null ? -1 : Array.isArray(c) ? c[0] : c);
 
   // ------------------------------------------------------------------------------------------------ fichas a zonas o huecos
-  // d: { escena(p) → html con HOJA.zona(i, rótulo); varias; minimo(p); vivo(root, p, s); final(root, p); rot(p, i) }
+  // d: { escena(p) → html con HOJA.zona(i, rótulo); varias; minimo(p); vivo(root, p, s); final(root, p); rot(p, i); cara(p, k) }
+  // Con `cara` la ficha se dibuja (un dibujo y su nombre) y p.fichas[k] es como se llama.
   // p: { fichas, va: [zona | [zonas] | null por ficha], mira, bien, luz }
   const zona = (i, rot = '', cls = '', nombre = '') => `<span class="hj-z ${cls}" data-drop="${i}" tabindex="0" role="button" data-nom="${esc(nombre || rot || `lugar ${i + 1}`)}" aria-label="${esc(nombre || rot || `lugar ${i + 1}`)}"><span class="hj-dentro" data-z="${i}" data-rot="${esc(rot)}"></span></span>`;
   function zonas(nombre, d) {
@@ -125,7 +126,7 @@ const HOJA = (() => {
         tapa(root, true);
         const pinta = () => {
           const s = ui.s, foco = document.activeElement?.dataset?.f;
-          const ficha = k => `<button type="button" class="hj-f" data-f="${k}">${esc(p.fichas[k])}</button>`;
+          const ficha = k => (d.cara ? `<button type="button" class="hj-f hj-dibujo" data-f="${k}" aria-label="${esc(p.fichas[k])}">${d.cara(p, k)}</button>` : `<button type="button" class="hj-f" data-f="${k}">${esc(p.fichas[k])}</button>`);
           band.innerHTML = orden.filter(k => s.en[k] < 0).map(ficha).join('');
           root.classList.toggle('hj-vacia', !band.innerHTML);
           root.querySelectorAll('[data-z]').forEach(z => {
