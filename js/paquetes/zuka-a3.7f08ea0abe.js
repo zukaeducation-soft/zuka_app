@@ -836,7 +836,6 @@ function exploraPlayer(host, lesson, course, opts) {
   const tramo = (opts.clip || lesson.clip).xp;
   if (!def || opts.feed || (opts.clip && opts.clip !== lesson.clip && tramo == null)) return null;
   const [lo, hi] = xpTramo(def, tramo);
-  const hayVideo = !!(lesson.clip.bunny || lesson.clip.video || lesson.clip.youtube);
   // Lo construido se recuerda mientras la app esté abierta: al volver a la explicación desde un ejercicio (repaso)
   // se retoma donde iba, con «A practicar» a la mano, y no hay que rehacer los pasos.
   const mem = XP_MEM[lesson.id] ||= { memo: {}, estados: [], hechos: [], i: 0 };
@@ -866,7 +865,7 @@ function exploraPlayer(host, lesson, course, opts) {
     return !!callar;
   };
   const { memo, estados, hechos } = mem;
-  let i = mem.i >= lo && mem.i <= hi ? mem.i : lo, clean = null, video = null;   // cada tramo retoma dentro de lo suyo
+  let i = mem.i >= lo && mem.i <= hi ? mem.i : lo, clean = null;   // cada tramo retoma dentro de lo suyo
   const lesEl = host.closest('.lesson');
   lesEl?.classList.add('has-explora');
   // Las teclas de la lección (Enter, flechas) saltarían la explicación: aquí no pasan de este punto.
@@ -881,12 +880,11 @@ function exploraPlayer(host, lesson, course, opts) {
   host.innerHTML = `<div class="explora">
     <header class="xp-top">
       <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
-      <div class="xp-meta"><span class="xp-cap"></span>${typeof tutorBoton === 'function' ? tutorBoton('tutor-xp') : ''}<button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
+      <div class="xp-meta"><span class="xp-cap"></span><button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
     </header>
     <div class="xp-step"><p class="xp-text"></p><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
       <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p></div></div>
     <footer class="xp-foot"><button type="button" class="xp-back" aria-label="Paso anterior">‹</button><button type="button" class="btn xp-next" disabled>Seguir</button></footer>
-    ${hayVideo ? '<button type="button" class="xp-video">Prefiero ver el video</button>' : ''}
     <div class="xp-sheet" hidden><div class="xp-sheet-in"><h4>Lo que llevas construido</h4><ol></ol><button type="button" class="btn ghost xp-sheet-x">Volver</button></div></div>
   </div>`;
   const $x = q => host.querySelector(q);
@@ -894,7 +892,6 @@ function exploraPlayer(host, lesson, course, opts) {
   const idea = $x('.xp-idea'), next = $x('.xp-next'), back = $x('.xp-back'), sheet = $x('.xp-sheet');
   // La lección pasa de video a ejercicios deslizando: aquí el dedo es para la escena, así que el gesto no sale.
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
-  $x('.tutor-xp')?.addEventListener('click', () => openTutor());   // tutor de dudas en la cabecera (en el celular la barra de la lección no se ve)
 
   // El andamio: si la lección tiene explicaciones (`muestra`), guarda sus ideas (los conceptos); si no, las de cada paso.
   const conMuestra = def.pasos.some(p => p.tipo === 'muestra');
@@ -912,7 +909,6 @@ function exploraPlayer(host, lesson, course, opts) {
     next.disabled = !hechos[i];
     next.textContent = i !== hi ? 'Seguir' : opts.clip?.fin ? 'Terminar' : 'A practicar';
     idea.classList.toggle('show', !!hechos[i]);
-    if (hayVideo) $x('.xp-video').hidden = i > 0;
     // En computador (js/escritorio.js): riel con los capítulos y las ideas, y la escena del tamaño del panel.
     if (typeof exploraRiel === 'function') exploraRiel(root, { lesson, course, pasos: def.pasos, caps: def.caps, cap: p.cap, hechos, ideas: ideas(), rango: [lo, hi], ir: k => { if (k !== i && k >= lo && k <= hi) { const d = k > i ? 1 : -1; i = k; show(d); } } });
   }
@@ -933,7 +929,6 @@ function exploraPlayer(host, lesson, course, opts) {
     const k = i, p = def.pasos[i], t = XP[p.tipo];   // k: este paso; una escena vieja no escribe en el paso que se ve ahora
     let s = estados[i] ?? t.ini(p);
     $x('.xp-text').innerHTML = xpPalabras(p.texto, 22);
-    if (typeof tutorEnfoca === 'function') tutorEnfoca({ tipo: 'explica', texto: p.texto, ideas: ideas() });   // el tutor de dudas sabe qué paso se ve
     XS.whoosh(dir);
     idea.lastElementChild.innerHTML = tex(p.idea); idea.classList.remove('gana');
     nota.textContent = '';
@@ -987,17 +982,11 @@ function exploraPlayer(host, lesson, course, opts) {
   };
   pinta();
   sheet.onclick = e => { if (e.target === sheet || e.target.closest('.xp-sheet-x')) sheet.hidden = true; };
-  if (hayVideo) {
-    $x('.xp-video').onclick = () => {
-      clean?.(); clean = null; silencio(); suelta(); host.innerHTML = '';
-      video = makeClipPlayer(host, lesson, course, opts); video.play();
-    };
-  }
 
   return {
     // Se empieza cuando llega la lista de voces (o a los 0.8 s, sin voz): así el primer enunciado también se dice.
     play() { let ya = false; const va = () => { if (!ya && !muerto) { ya = true; show(1); } }; lista.then(va); setTimeout(va, 800); },
-    destroy() { muerto = true; clean?.(); clean = null; silencio(); suelta(); if (video) video.destroy(); else host.innerHTML = ''; },
+    destroy() { muerto = true; clean?.(); clean = null; silencio(); suelta(); host.innerHTML = ''; },
   };
 }
 ;

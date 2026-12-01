@@ -42,7 +42,6 @@ select throws_ok(format($$ insert into public.accesos (usuario, curso, tipo, has
 select throws_ok($$ update public.accesos set hasta = now() + interval '10 years' $$, '42501', null, 'ni alarga el suyo');
 select throws_ok($$ update public.codigos set usado_por = null $$, '42501', null, 'ni libera códigos');
 select throws_ok($$ select public.admin('resumen') $$, null, null, 'el panel de administración la rechaza');
-select throws_ok(format($$ select public.tutor_reserva(%L, '', '', 'explica', 'hola') $$, pg_temp.de('ana')), '42501', null, 'no reserva preguntas del tutor saltándose el servidor');
 select throws_ok(format($$ select public.codigo_vincular('BCDEFGHJ23', %L) $$, pg_temp.de('ana')), '42501', null, 'no estrena códigos por su cuenta');
 
 -- Canje: un código ajeno no se toma, y a los cinco fallos se frena.
