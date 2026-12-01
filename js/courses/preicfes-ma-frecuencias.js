@@ -15,7 +15,7 @@ PI_MUNDOS.push((() => {
       'Recorre la lista contando una sola respuesta cada vez. Al final, las tres columnas deben sumar 15.'),
     x('fr-cuantitativas', 'Toca **todas** las preguntas que dan una variable **cuantitativa**.', { casos: [
       { t: 'la edad de cada persona, en años', si: true },
-      { t: 'el número de la ruta del bus que toma', no: 'Ese número solo es el nombre de la ruta: no cuenta ni mide nada.' },
+      { t: 'el número de su casillero', no: 'Ese número solo identifica el casillero: no cuenta ni mide nada.' },
       { t: 'los minutos que espera en la fila', si: true },
       { t: 'el barrio en el que vive', no: 'El barrio es un nombre: describe una cualidad.' },
       { t: 'la cantidad de mascotas de la casa', si: true },
@@ -64,9 +64,9 @@ PI_MUNDOS.push((() => {
   ]);
 
   const l2 = leccion('icf-ma-frecuencias-2', 'Histogramas y líneas', guion(
-    ['Intervalos', 'Cuando hay muchas medidas distintas se agrupan en intervalos. $[20, 30)$ incluye el 20 y llega hasta antes del 30.'],
+    ['Intervalos', 'Cuando hay muchas medidas distintas se agrupan en intervalos. $[60, 80)$ incluye el 60 y llega hasta antes del 80.'],
     ['Histograma', 'Es una gráfica de barras pegadas, una por intervalo. Con intervalos iguales, la altura dice cuántos datos cayeron ahí.'],
-    ['El ancho', 'Con intervalos más anchos hay menos barras y más altas. Los datos son los mismos.'],
+    ['El ancho', 'Con intervalos más anchos hay menos barras, y por lo general más altas. Los datos son los mismos.'],
     ['Líneas', 'Una gráfica de líneas muestra cómo cambia una cantidad en el tiempo: dónde sube, baja o se queda igual.']), [
     x('fr-intervalo', 'Toca **todos** los tiempos que caen en el intervalo **de 20 a menos de 30** minutos.', { lo: 20, hi: 30, uni: 'min', nums: [19, 20, 24, 30, 29, 35, 27, 12, 31], ok: 'Entra el borde izquierdo y no el derecho.' },
       'Entran 20, 24, 29 y 27. El 30 no entra: pertenece al intervalo que sigue.',
@@ -98,7 +98,7 @@ PI_MUNDOS.push((() => {
       { q: '¿Cuántas tardan **de 10 a menos de 30**?', h: [3, 5, 7, 4], a: 1, b: 3 }] },
       '$5 + 4 = 9$, $8 + 3 = 11$ y $5 + 7 = 12$: se suman las barras que cumplen.',
       'Marca con el dedo los intervalos que sirven y suma solamente sus alturas.'),
-    sol('Los minutos que esperaron 25 personas quedaron así: de 0 a 10, 6; de 10 a 20, 11; de 20 a 30, 5; y el resto de 30 a 40.',
+    sol('Los minutos que esperaron 25 personas quedaron así: de 0 a menos de 10, 6; de 10 a menos de 20, 11; de 20 a menos de 30, 5; y el resto de 30 a menos de 40.',
       ['En el último intervalo hay $25 - 6 - 11 - 5 =$ [[3]] personas', 'Esperaron menos de 20 minutos $6 + 11 =$ [[17]]', 'Esa parte, 17 de 25, es el [[68]] %', 'El ancho de cada intervalo es de [[10]] minutos'], ['8', '22', '17 %'],
       '$25 - 22 = 3$; $6 + 11 = 17$; $17 \\div 25 = 68\\,\\%$; y cada intervalo va de diez en diez.',
       'Las frecuencias suman el total. El ancho es la resta entre los dos bordes de un intervalo.'),
@@ -118,9 +118,9 @@ PI_MUNDOS.push((() => {
     ['Grupos distintos', 'Si dos grupos no tienen el mismo tamaño, se comparan en porcentajes, no solo en cantidades.'],
     ['El eje', 'En un eje, rayas igual de separadas deben avanzar lo mismo. En barras, además, se empieza en cero.'],
     ['Barras apiladas', 'Una barra del 100 % por grupo deja comparar sus partes aunque los grupos sean de distinto tamaño.']), [
-    x('fr-elige', 'Escoge para cada información la gráfica que la muestra **más directamente**.', { et: ['temperatura hora a hora', 'partes de un gasto total', 'inscritos en 8 clubes', 'estaturas en intervalos'],
+    x('fr-elige', 'Escoge para cada información la gráfica que la muestra **más directamente**.', { et: ['temperatura hora a hora', 'partes de un gasto total', 'pasajes en 8 ciudades', 'estaturas en intervalos'],
       metas: ['líneas', 'circular', 'barras', 'histograma'], fichas: ['líneas', 'circular', 'barras', 'histograma', 'circular'],
-      mira: ['La temperatura cambia con el tiempo: ¿qué gráfica sigue un cambio?', 'Son pedazos que juntos forman un todo.', 'Son ocho categorías cuyas cantidades se quieren comparar.', 'Son medidas agrupadas en tramos que se tocan.'], ok: 'La pregunta decide la gráfica.' },
+      mira: ['La temperatura cambia con el tiempo: ¿qué gráfica sigue un cambio?', 'Son pedazos que juntos forman un todo.', 'Son ocho precios que se comparan; sumarlos no da un total con sentido.', 'Son medidas agrupadas en tramos que se tocan.'], ok: 'La pregunta decide la gráfica.' },
       'El cambio en el tiempo va en líneas; las partes de un total, en circular; las cantidades por categoría, en barras; y las medidas en intervalos, en histograma.',
       'Piensa qué quiere ver el lector: un cambio, una parte del total, una comparación o un reparto de medidas.'),
     x('fr-porcientos', 'Compara dos salones. Pon el **porcentaje** de cada uno y cuál tiene la **mayor parte**.', { grupos: [['salón A', 18, 24], ['salón B', 22, 40]], que: 'leen en casa', et: ['salón A', 'salón B', 'mayor parte'],

@@ -168,12 +168,12 @@ const FRX = {
           '$0.35 \\cdot 40 = 14$, $18 \\div 40 = 0.45$ y $40 - 14 - 18 = 8$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En un grupo de 40 personas, 14 prefieren el cine. ¿Cuál es la frecuencia relativa de «cine»?', { letras: ABCD, paras: [['14'], ['0.35'], ['0.14'], ['35']] }, [
-        ['Piden la parte del total: 14 de 40 personas.', {}, '$14 \\div 40$'],
+      xpMira('hoja', 'En un grupo de 50 personas, 16 prefieren el cine. ¿Cuál es la frecuencia relativa de «cine»?', { letras: ABCD, paras: [['16'], ['0.32'], ['0.16'], ['32']] }, [
+        ['Piden la parte del total: 16 de 50 personas.', {}, '$16 \\div 50$'],
         ['La A es la frecuencia absoluta: solo cuenta.', { luz: [0], nota: { 0: 'absoluta' } }],
-        ['La C trata el 14 como si fuera de cada cien.', { luz: [2], nota: { 2: 'sin dividir' } }],
-        ['La D olvida la coma: una parte no pasa de 1.', { luz: [3], nota: { 3: 'es 35 %' } }],
-        ['14 entre 40 da 0.35. La correcta es la B.', { luz: [1], nota: { 1: 'correcta' } }, '$14 \\div 40 = 0.35$'],
+        ['La C trata el 16 como si fuera de cada cien.', { luz: [2], nota: { 2: 'sin dividir' } }],
+        ['La D olvida la coma: una parte no pasa de 1.', { luz: [3], nota: { 3: 'es 32 %' } }],
+        ['16 entre 50 da 0.32. La correcta es la B.', { luz: [1], nota: { 1: 'correcta' } }, '$16 \\div 50 = 0.32$'],
       ], 'Lee si piden cantidad, parte del total o suma hasta un valor.'),
       xpHaz('hoja', 'Edades de un equipo: 6 tienen 15 años, 10 tienen 16 y 4 tienen 17. ¿Qué porcentaje tiene 16 años o menos?', { modo: 'toca', letras: ABCD, meta: [1], paras: [['50 %'], ['80 %'], ['16 %'], ['20 %']], pista: '«16 o menos» junta dos edades. Después compara con todo el equipo.' }, '$6 + 10 = 16$ de $20$: el 80 %.')],
     cierre: 'Variable, dato, frecuencia absoluta, relativa y acumulada: con esas cinco palabras se arma cualquier tabla.',
@@ -291,7 +291,7 @@ const FRX = {
     despues: [
       ['Más difícil: lo que el histograma calla',
         xpMira('dibujo', 'Un histograma dice **cuántos** datos hay en cada tramo, pero no **cuánto vale** cada uno.', { dib: calla, v: { s: 0, q: 0, m: 0 }, alto: 214 }, [
-          ['Hay 4 datos entre 0 y 10, y 6 entre 10 y 20.', {}],
+          ['Hay 4 datos de 0 a menos de 10, y 6 de 10 a menos de 20.', {}],
           ['Sí se puede saber cuántos son menores que 20.', { s: 1 }, '$4 + 6 = 10$'],
           ['No se sabe cuántos valen exactamente 15.', { s: 0, q: 1 }],
           ['Tampoco cuántos hay de 5 a 15: esos números parten las barras.', { q: 0.4, m: 1 }],
@@ -334,7 +334,7 @@ const FRX = {
     const mal = v.m > 0.5, et = mal ? [0, 50, 100, 200, 250] : [0, 50, 100, 150, 200];
     let h = K.l(80, 20, 80, 160);
     for (let k = 0; k < 5; k++) { const y = 160 - k * 34; h += K.l(76, y, 300, y, k ? 'ls' : 'lm') + K.f(v.e, K.t(60, y + 4, et[k], mal && k === 3 ? 'tf' : '')); }
-    h += K.f(v.b, K.r(130, 160 - 68, 46, 68, 'fa', 0) + K.r(220, 160 - 136, 46, 136, 'fg', 0) + K.t(153, 178, '100', 's') + K.t(243, 178, '200', 's'));
+    h += K.f(v.b, K.r(130, 160 - 68, 46, 68, 'fa', 0) + K.r(220, 160 - (mal ? 102 : 136), 46, mal ? 102 : 136, 'fg', 0) + K.t(153, 178, '100', 's') + K.t(243, 178, '200', 's'));
     return h + K.t(180, 198, mal ? 'un salto es más grande: engaña' : v.b > 0.5 ? 'doble dato, doble altura' : 'de raya a raya, siempre igual', mal ? 's tf' : 's ta');
   };
   const tiendas = (v, K) => {
@@ -353,9 +353,9 @@ const FRX = {
         ['Para ver las partes de un total, la gráfica circular.', { q: 3 }],
         ['Para ver cómo se reparten medidas en tramos, el histograma.', { q: 4 }],
       ], 'Cambio: líneas. Comparación: barras. Partes de un todo: circular. Medidas por tramos: histograma.'),
-      xpHaz('fichas', 'Pon la gráfica que responde mejor a cada pregunta.', { slots: [{ x: 90, y: 46, w: 120, et: 'bebé, mes a mes' }, { x: 250, y: 46, w: 120, et: 'goles de 6 equipos' }],
+      xpHaz('fichas', 'Pon la gráfica que responde mejor a cada pregunta.', { slots: [{ x: 90, y: 46, w: 120, et: 'bebé, mes a mes' }, { x: 250, y: 46, w: 120, et: 'estatura de 6 jugadores' }],
         fichas: ['líneas', 'barras', 'circular'], meta: ['líneas', 'barras'], alto: 96, pista: 'Una pregunta sigue un cambio y la otra compara cantidades.' },
-        'El crecimiento va en líneas y la comparación de equipos en barras.')],
+        'El crecimiento va en líneas y la comparación de jugadores en barras.')],
     ['Grupos de distinto tamaño',
       xpMira('dibujo', 'Si dos grupos **no miden lo mismo**, las cantidades solas pueden confundir.', { dib: veredas, v: { b: 0, p: 0 }, alto: 194 }, [
         ['Comparamos cuántas familias tienen huerta en dos veredas.', {}],
@@ -397,7 +397,7 @@ const FRX = {
     let h = K.t(170, 16, 'pedidos: arepa 12, jugo 6, café 6', 's');
     h += K.f(v.b, K.l(18, 150, 118, 150, 'lm') + barras(K, d, { base: 150, u: 7, x0: 36, paso: 32, w: 24, cls: i => C[i], num: i => d[i] }) + K.t(68, 172, 'barras', 's tm'));
     h += K.f(v.c, torta(K, 176, 104, 44, [50, 25, 25], {}) + K.t(176, 172, 'circular', 's tm'));
-    h += K.f(v.l, K.l(236, 150, 326, 150, 'lm') + linea(K, [8, 11, 14], i => 248 + i * 33, n => 150 - n * 6, { num: false }) + K.t(281, 172, 'líneas', 's tm'));
+    h += K.f(v.l, K.l(236, 150, 326, 150, 'lm') + linea(K, [8, 11, 14], i => 248 + i * 33, n => 150 - n * 6, { num: false }) + K.t(281, 172, 'líneas: clientes', 's tm'));
     return h + K.f(v.n, nom.map((t, i) => K.r(60 + i * 86, 188, 12, 12, C[i], 3) + K.t(78 + i * 86, 198, t, 's', 'start')).join(''));
   };
   const sostiene = (v, K) => {
@@ -412,11 +412,11 @@ const FRX = {
     conecta: 'icf-ma-frecuencias-2',
     desde: [
       ['Desde cero: tres figuras',
-        xpMira('dibujo', 'Los mismos datos se pueden dibujar de **varias formas**. Recordemos tres figuras.', { dib: trio, v: { b: 0, c: 0, l: 0, n: 0 }, alto: 206 }, [
+        xpMira('dibujo', 'Hay **varias formas** de dibujar datos. Recordemos tres figuras.', { dib: trio, v: { b: 0, c: 0, l: 0, n: 0 }, alto: 206 }, [
           ['En una cafetería se anotaron los pedidos de una mañana.', {}],
           ['Las barras muestran cada cantidad con una altura.', { b: 1, n: 1 }],
           ['La circular reparte un círculo: la mitad es arepa.', { c: 1 }, '$12 \\div 24 = 50\\,\\%$'],
-          ['Las líneas unen medidas tomadas en momentos seguidos.', { l: 1 }],
+          ['Las líneas siguen otro dato: clientes a las 7, 8 y 9.', { l: 1 }],
           ['Cada figura deja ver con facilidad una cosa distinta.', { n: 0.99, l: 0.5 }],
         ], 'Barras: alturas. Circular: partes de un total. Líneas: medidas seguidas en el tiempo.'),
         xpHaz('casillas', '¿Qué figura es?', { filas: [{ tex: '$\\text{un círculo en sectores}$', r: 'circular' }, { tex: '$\\text{rectángulos separados}$', r: 'barras' }, { tex: '$\\text{puntos unidos en orden}$', r: 'líneas' }], fichas: ['circular', 'barras', 'líneas', 'tabla'], pista: 'Piensa en la forma que tiene cada dibujo.' },

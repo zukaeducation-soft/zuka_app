@@ -468,8 +468,8 @@
           ['Si se comparan cantidades de categorías, barras.', { q: 4, k: 4 }],
           ['Una misma tabla puede admitir otra figura, pero una se lee mejor.', { q: 0, t: 1 }],
         ], 'Tiempo: líneas. Partes: circular. Tramos de medida: histograma. Categorías: barras.'),
-        casillas('Escoge la figura para cada caso.', [[T('peso de una cría cada semana'), 'líneas'], [T('masas en tramos de 10 g'), 'histograma'], [T('votos de siete candidatos'), 'barras']], ['barras', 'líneas', 'histograma', 'circular'],
-          'Fíjate en si hay tiempo, tramos de medida o categorías.', 'Líneas para el tiempo, histograma para los tramos y barras para los candidatos.')]],
+        casillas('Escoge la figura para cada caso.', [[T('peso de una cría cada semana'), 'líneas'], [T('masas en tramos de 10 g'), 'histograma'], [T('pasaje en siete ciudades'), 'barras']], ['barras', 'líneas', 'histograma', 'circular'],
+          'Fíjate en si hay tiempo, tramos de medida o categorías.', 'Líneas para el tiempo, histograma para los tramos y barras para las ciudades.')]],
       'Grupos de distinto tamaño': [['Paso a paso: de cantidades a porcentajes',
         mira('Cambiar **cantidades por porcentajes** es medir a los dos grupos con la misma regla: de cada cien.', pasar, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 184, [
           ['Dos cursos dicen cuántos traen botella de agua.', {}],
@@ -559,8 +559,8 @@
           ['Los sectores de un círculo deben sumar el 100 %.', { f4: 1 }],
           ['Antes de creerle a una gráfica, lee el eje y los totales.', { f1: 0.4, f2: 0.4 }],
         ], 'Revisa totales, el cero del eje, los saltos y que las partes sumen 100 %.'),
-        casillas('Revisa y completa.', [[T('45 + 35 + ? = 100'), '20 %'], [T('eje 0, ?, 30, 45'), '15'], [T('eje 0, 35, ?, 105'), '70']], ['20 %', '15', '70', '10', '30 %', '40'],
-          'Las partes suman cien y el eje avanza de a lo mismo.', 'Falta el 20 %, y en los ejes van el 15 y el 70.')]],
+        casillas('Revisa y completa.', [[T('45 + 35 + ? = 100'), '20 %'], [T('eje 0, ?, 18, 27'), '9'], [T('eje 0, 35, ?, 105'), '70']], ['20 %', '9', '70', '10', '30 %', '40'],
+          'Las partes suman cien y el eje avanza de a lo mismo.', 'Falta el 20 %, y en los ejes van el 9 y el 70.')]],
     },
     practica: {
       'Paso a paso: escoger la gráfica': ['fr-elige'], 'Paso a paso: de cantidades a porcentajes': ['fr-porcientos'], 'Paso a paso: completar el eje': ['fr-eje'],

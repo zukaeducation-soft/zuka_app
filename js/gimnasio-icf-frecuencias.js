@@ -13,7 +13,7 @@
       'Se acumula 4, $4 + 7 = 11$, $11 + 2 = 13$ y $13 + 5 = 18$ familias.', ['El primer escalón solo tiene su fila.', 'Suma cada fila al escalón que ya tenías.'], '4, 11, 13, 18']],
     'La comedia es la más pedida y, de 18 familias, 13 compraron 3 boletas o menos.', 'Contar por categoría y acumular en orden.');
 
-  reto('fr-2', ['icf-ma-frecuencias-2', 'icf-ma-frecuencias-3'], 3, 'La piscina de las dos sedes', 'Leer la figura y comparar partes', 'Una escuela de natación revisa cuánto entrenan sus estudiantes y compara dos sedes.', [
+  reto('fr-2', ['icf-ma-frecuencias-2', 'icf-ma-frecuencias-3'], 3, 'La piscina de las dos sedes', 'Leer la figura y comparar partes', 'Una escuela de natación revisa cuánto entrenó un grupo de 20 estudiantes y compara dos sedes.', [
     ['El entrenamiento', 'Lee cada barra y al final suma.', 'fr-lee-histo',
       'El histograma muestra los minutos que nadó cada estudiante. **Reconstruye** la tabla y el total.', { h: [2, 6, 9, 3], desde: 0, ancho: 15, uni: 'minutos', et: ['[0, 15)', '[15, 30)', '[30, 45)', '[45, 60)', 'total'],
         metas: ['2', '6', '9', '3', '20'], fichas: ['2', '6', '9', '3', '20', '60', '15', '8', '18'],
@@ -24,5 +24,5 @@
         metas: ['80 %', '60 %', 'A'], fichas: ['80 %', '60 %', 'A', 'B', '16 %', '33 %', '40 %'],
         mira: ['Los que nadan en A entre los 20 de A.', 'Los que nadan en B entre los 55 de B.', 'Compara los dos porcentajes.'], ok: 'La sede A tiene la mayor parte.' },
       '$16 \\div 20 = 80\\,\\%$ y $33 \\div 55 = 60\\,\\%$: la parte es mayor en A, aunque en B naden más personas.', ['Divide cada cantidad entre el total de su sede.', 'Decide con los porcentajes, no con las cantidades.'], 'A 80 %, B 60 %']],
-    'En la piscina entrenan 20 estudiantes y la sede A tiene la mayor proporción de nadadores.', 'Reconstruir una tabla y comparar grupos de distinto tamaño.');
+    'El grupo revisado tiene 20 estudiantes, y la sede A tiene la mayor proporción de nadadores.', 'Reconstruir una tabla y comparar grupos de distinto tamaño.');
 }
