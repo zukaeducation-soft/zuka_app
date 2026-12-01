@@ -3,18 +3,20 @@
 // acento que combina con él.
 
 const ART_C = { blue: '#2f5bff', deep: '#1c3dc4', soft: '#6f8fff', pale: '#8aa6ff', sun: '#ffc531', sunDeep: '#d99a00' };
+// Desde el 2026-12-01 todos los cursos se pintan con la identidad de Zuka (azul #0066FF, cian #00C9EF, turquesa #00C990,
+// lima #78E600): cada uno con un tono propio de esa gama y otro color de la marca como acento (spec 2026-12-01-identidad-zuka).
 const ART_PAL = {
-  aritmetica: { blue: '#ff7a6b', deep: '#c2473b', soft: '#ffa99f', pale: '#ffd5d0', sun: '#ffc857', sunDeep: '#d99a1f' },   // coral + oro
-  algebra: { blue: '#7c6cf5', deep: '#4b3bb8', soft: '#a99cff', pale: '#cfc8ff', sun: '#ff8fc7', sunDeep: '#d0599b' },   // morado + rosa
-  trig:    { blue: '#1bb6dc', deep: '#0c7c9e', soft: '#67e0f5', pale: '#b3f0fb', sun: '#5b8cff', sunDeep: '#3560d8' },   // cian + azul
-  calc:    { blue: '#ee5fa7', deep: '#b3387a', soft: '#f99bcb', pale: '#fdc9e2', sun: '#a78bfa', sunDeep: '#7a5ee0' },   // rosa + violeta
-  geo:     { blue: '#4f93f0', deep: '#2a62bd', soft: '#8dbdfc', pale: '#c5dcfd', sun: '#5eead4', sunDeep: '#2bb39c' },   // azul + turquesa
-  fis:     { blue: '#f2b705', deep: '#b48200', soft: '#fbd94a', pale: '#fde99a', sun: '#fb7a3c', sunDeep: '#cf541c' },   // amarillo + naranja
-  int:     { blue: '#22c087', deep: '#11845a', soft: '#6ee7b7', pale: '#b6f3da', sun: '#d9f25e', sunDeep: '#a4bd2c' },   // verde + lima
-  euc:     { blue: '#14b8a6', deep: '#0f766e', soft: '#5eead4', pale: '#ccfbf1', sun: '#fb923c', sunDeep: '#c2540a' },   // turquesa + naranja
-  preuda:  { blue: '#84cc16', deep: '#4d7c0f', soft: '#bef264', pale: '#d9f99d', sun: '#38bdf8', sunDeep: '#0284c7' },   // lima + celeste
-  preicfes: { blue: '#e879f9', deep: '#a21caf', soft: '#f0abfc', pale: '#fae8ff', sun: '#fbbf24', sunDeep: '#d97706' },   // fucsia + ámbar
-  lin:     { blue: '#f5822a', deep: '#b9580f', soft: '#fdb070', pale: '#fed3ab', sun: '#ff5d7a', sunDeep: '#d23a58' },   // naranja + rojo rosado
+  aritmetica: { blue: '#00b4d8', deep: '#007e97', soft: '#61d0e7', pale: '#b2e8f3', sun: '#78e600', sunDeep: '#58a800' },   // cian hondo + lima
+  algebra:  { blue: '#0066ff', deep: '#0047b2', soft: '#61a0ff', pale: '#b2d1ff', sun: '#78e600', sunDeep: '#58a800' },   // azul + lima
+  trig:     { blue: '#00c9ef', deep: '#008da7', soft: '#61def5', pale: '#b2effa', sun: '#0066ff', sunDeep: '#004aba' },   // cian + azul
+  calc:     { blue: '#2b8cff', deep: '#1e62b2', soft: '#7cb8ff', pale: '#bfdcff', sun: '#00c990', sunDeep: '#009369' },   // azul claro + turquesa
+  geo:      { blue: '#3d6bff', deep: '#2b4bb2', soft: '#87a3ff', pale: '#c5d3ff', sun: '#00c9ef', sunDeep: '#0093ae' },   // azul + cian
+  fis:      { blue: '#3fd46a', deep: '#2c944a', soft: '#88e4a3', pale: '#c5f2d2', sun: '#0066ff', sunDeep: '#004aba' },   // verde + azul
+  int:      { blue: '#00b386', deep: '#007d5e', soft: '#61d0b4', pale: '#b2e8db', sun: '#78e600', sunDeep: '#58a800' },   // turquesa hondo + lima
+  euc:      { blue: '#00d2c0', deep: '#009386', soft: '#61e3d8', pale: '#b2f2ec', sun: '#0066ff', sunDeep: '#004aba' },   // aguamarina + azul
+  preuda:   { blue: '#78e600', deep: '#54a100', soft: '#abf061', pale: '#d6f8b2', sun: '#0066ff', sunDeep: '#004aba' },   // lima + azul
+  preicfes: { blue: '#00c990', deep: '#008d65', soft: '#61deba', pale: '#b2efde', sun: '#0066ff', sunDeep: '#004aba' },   // turquesa + azul
+  lin:      { blue: '#5aa0ff', deep: '#3f70b2', soft: '#99c4ff', pale: '#cee2ff', sun: '#00c990', sunDeep: '#009369' },   // azul cielo + turquesa
 };
 const artTint = (svg, pal) => (pal ? svg.replace(/#[0-9a-f]{6}/g, h => { const k = Object.keys(ART_C).find(n => ART_C[n] === h); return k ? pal[k] : h; }) : svg);
 const artSvg = body => `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;

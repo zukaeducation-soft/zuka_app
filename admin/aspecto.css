@@ -2,25 +2,25 @@
    «Seguimiento institucional» que pasó el usuario): menú azul oscuro, fondo claro, tarjetas blancas con borde fino, cifras con
    icono y tendencia y gráficas suaves. Va de último en las dos páginas; sus colores salen de estas variables. */
 :root body.admin {
-  --bg: #050a14; --bg2: #0a1120; --card: #0d1526; --card2: #14203a; --line: #1c2943; --ink: #e8eefc; --mute: #93a2c4;
-  --brand: #4a92ff; --on-brand: #06122b; --ok-ink: #34d399; --bad-ink: #fb7185; --boton: #e8eefc; --sobre-boton: #0b1530;
+  --bg: #030a14; --bg2: #05101f; --card: #081830; --card2: #0c2344; --line: #143258; --ink: #f2f7ff; --mute: #8fa3c4;
+  --brand: #00c9ef; --on-brand: #041225; --ok-ink: #2fe0a8; --bad-ink: #fb7185; --boton: #f2f7ff; --sobre-boton: #082344;
   --sombra: 0 1px 2px rgba(0, 0, 0, .35);
-  /* marca: el degradado del cerebro (tools/marca.js); t1 y t2 son los tonos para letra */
-  --z1: #3d8bff; --z2: #00b5fa; --z3: #00e0d0; --z4: #50f81c; --t1: #00b5fa; --t2: #50f81c; --tinta-grad: #04121f;
+  /* identidad de Zuka (2026-12-01): azul, cian, turquesa y lima; t1 y t2 son los tonos para letra */
+  --z1: #2b8cff; --z2: #00c9ef; --z3: #00c990; --z4: #78e600; --t1: #00c9ef; --t2: #78e600; --tinta-grad: #041225;
 }
 :root[data-theme="light"] body.admin {
-  --bg: #f5f7fb; --bg2: #ffffff; --card: #ffffff; --card2: #f1f4f9; --line: #e4e9f2; --ink: #0f172a; --mute: #5b6880;
-  --brand: #0057f0; --on-brand: #ffffff; --ok-ink: #047857; --bad-ink: #be123c; --boton: #0f172a; --sobre-boton: #ffffff;
-  --sombra: 0 1px 2px rgba(15, 23, 42, .05);
-  --z1: #0057f0; --z2: #0284c7; --z3: #00a184; --z4: #14a84a; --t1: #0050d8; --t2: #00795c; --tinta-grad: #ffffff;
+  --bg: #f5f8fc; --bg2: #ffffff; --card: #ffffff; --card2: #eef3fa; --line: #e1e8f2; --ink: #082344; --mute: #55678a;
+  --brand: #0066ff; --on-brand: #ffffff; --ok-ink: #00755a; --bad-ink: #be123c; --boton: #082344; --sobre-boton: #ffffff;
+  --sombra: 0 1px 2px rgba(8, 35, 68, .05);
+  --z1: #0066ff; --z2: #009dc4; --z3: #00a577; --z4: #58ad00; --t1: #0058dc; --t2: #00755a; --tinta-grad: #ffffff;
 }
 body.admin { --display: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
 body.admin :is(h1, h2, h3) { font-family: var(--display); letter-spacing: -.01em; }
 body.admin h1 { font-weight: 700; }
 
 /* ---- menú lateral: negro azulado en los dos temas, con la marca y el verde institucional en lo elegido ---- */
-body.admin .pn-side { --ink: #ffffff; --mute: #93a5cf; --card: #111c33; --card2: #172644; --line: rgba(255, 255, 255, .09); --brand: #4a92ff; --on-brand: #04121f;
-  background: #060c18; color: #c3cfea; border-color: var(--line); }
+body.admin .pn-side { --ink: #ffffff; --mute: #93a5cf; --card: #111c33; --card2: #172644; --line: rgba(255, 255, 255, .09); --brand: #00c9ef; --on-brand: #041225;
+  background: #082344; color: #c3cfea; border-color: var(--line); }
 body.admin .pn-brand { display: flex; align-items: center; gap: 11px; }
 .pn-marca { flex: none; width: 44px; height: 44px; border-radius: 12px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
 .pn-nom { display: grid; min-width: 0; line-height: 1.25; }

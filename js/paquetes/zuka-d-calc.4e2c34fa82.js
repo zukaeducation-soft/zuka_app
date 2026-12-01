@@ -7,7 +7,7 @@
 // para no perder el progreso guardado. Spec: docs/superpowers/specs/2026-11-07-cronograma-algebra-calculo-design.md
 
 const COURSE_CALC = {
-  id: 'calc', level: 'Semestre 1', name: 'Cálculo Diferencial', icon: 'dx', color: '#f472b6',
+  id: 'calc', level: 'Semestre 1', name: 'Cálculo Diferencial', icon: 'dx', color: '#2b8cff',
   tagline: 'La matemática del cambio: qué tan rápido crece, cae o se mueve algo.',
   units: [
     {

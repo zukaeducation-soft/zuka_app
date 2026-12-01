@@ -8,7 +8,7 @@ const COURSES = [
   COURSE_GEO,
   COURSE_PREUDA,
   {
-    id: 'fis', level: 'Semestre 1', name: 'Física Mecánica', icon: 'F', color: '#facc15',
+    id: 'fis', level: 'Semestre 1', name: 'Física Mecánica', icon: 'F', color: '#3fd46a',
     tagline: 'Por qué las cosas se mueven: fuerzas, energía y movimiento.',
     units: [
       {
@@ -103,7 +103,7 @@ const COURSES = [
     ],
   },
   {
-    id: 'int', level: 'Semestre 2', name: 'Cálculo Integral', icon: '∫', color: '#34d399',
+    id: 'int', level: 'Semestre 2', name: 'Cálculo Integral', icon: '∫', color: '#00b386',
     tagline: 'Sumar lo infinitamente pequeño: áreas, volúmenes y acumulación.',
     units: [
       {
@@ -144,7 +144,7 @@ const COURSES = [
     ],
   },
   {
-    id: 'lin', level: 'Semestre 2', name: 'Álgebra Lineal', icon: 'M', color: '#fb923c',
+    id: 'lin', level: 'Semestre 2', name: 'Álgebra Lineal', icon: 'M', color: '#5aa0ff',
     tagline: 'Vectores y matrices: el idioma del espacio y sus transformaciones.',
     units: [
       {

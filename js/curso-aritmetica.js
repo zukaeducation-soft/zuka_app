@@ -5,7 +5,7 @@
 // Quién abre este curso: ver INCLUIDOS en js/acceso.js.
 
 const COURSE_ARITMETICA = {
-  id: 'aritmetica', level: 'Fundamentos', name: 'Aritmética', icon: '½', color: '#ff7a6b',
+  id: 'aritmetica', level: 'Fundamentos', name: 'Aritmética', icon: '½', color: '#00b4d8',
   tagline: 'Los números desde cero: operaciones, fracciones, decimales, porcentajes y medidas.',
   units: [],
 };

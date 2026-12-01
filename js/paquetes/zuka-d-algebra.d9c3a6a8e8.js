@@ -8,7 +8,7 @@
 // Spec: docs/superpowers/specs/2026-11-07-cronograma-algebra-calculo-design.md
 
 const COURSE_ALGEBRA = {
-  id: 'algebra', level: 'Fundamentos', name: 'Álgebra', icon: 'x²', color: '#8b7bff',
+  id: 'algebra', level: 'Fundamentos', name: 'Álgebra', icon: 'x²', color: '#0066ff',
   tagline: 'El lenguaje de las matemáticas: números, ecuaciones y funciones para describir el mundo.',
   units: [
     {
@@ -6688,7 +6688,7 @@ const AP = (() => {
 // Quién abre este curso: ver INCLUIDOS en js/acceso.js.
 
 const COURSE_ARITMETICA = {
-  id: 'aritmetica', level: 'Fundamentos', name: 'Aritmética', icon: '½', color: '#ff7a6b',
+  id: 'aritmetica', level: 'Fundamentos', name: 'Aritmética', icon: '½', color: '#00b4d8',
   tagline: 'Los números desde cero: operaciones, fracciones, decimales, porcentajes y medidas.',
   units: [],
 };

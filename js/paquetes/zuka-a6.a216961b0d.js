@@ -1562,7 +1562,7 @@ function renderLearn() {
 // Color de cada mundo (pedido del 2026-11-30): el del curso sirve para reconocer el curso; cada mundo lleva el suyo, que tiñe
 // su lámina, su tarjeta y los platos de sus lecciones. Se turnan por el número del mundo en su componente, así dos vecinos
 // nunca se parecen.
-const MUNDO_TINTAS = ['#4cc9f0', '#9b8cff', '#3ddc97', '#ffb648', '#ff7a90', '#2dd4bf', '#f472b6', '#a3e635', '#fb923c', '#60a5fa'];
+const MUNDO_TINTAS = ['#00c9ef', '#78e600', '#0066ff', '#00c990', '#5aa0ff', '#3fd46a', '#00d2c0', '#2b8cff'];   // la gama de la identidad de Zuka
 const mundoColor = (c, ui) => MUNDO_TINTAS[(Math.max(1, worldNo(c, ui)) - 1) % MUNDO_TINTAS.length];
 // Plato en 3D de un nivel: canto (debajo) y cara con el ícono.
 const plato = x => `<i class="pl-lado" aria-hidden="true"></i><span class="pl-cara">${x}</span>`;

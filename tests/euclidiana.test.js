@@ -24,7 +24,7 @@ const SOURCE = /londo[ñn]o|ude@|del libro|m[óo]dulo \d|cap[íi]tulo \d|examen 
 test('el curso está registrado: después de Geometría Vectorial, con arte, paleta, borrador y archivos en la app', () => {
   assert.ok(C, 'no hay curso euc');
   assert.equal(COURSES.indexOf(C), COURSES.findIndex(c => c.id === 'geo') + 1);
-  assert.equal(C.color, '#2dd4bf');
+  assert.equal(C.color, '#00d2c0');   // aguamarina de la identidad de Zuka (2026-12-01)
   assert.ok(C.tagline.length >= 30 && C.tagline.length <= 90 && !/UdeA|libro/i.test(C.tagline));
   assert.ok(/^<svg viewBox="0 0 64 64"/.test(get(ctx, 'COURSE_ART').euc || ''), 'sin figura');
   assert.ok(get(ctx, 'ART_PAL').euc, 'sin paleta del arte');

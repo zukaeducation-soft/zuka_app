@@ -10470,7 +10470,7 @@ const piPractica = units => Object.fromEntries(PI_BLOCKS.map(b => [b.id, units.f
   (l.simu || []).map(e => ({ m: u.world, q: e.params.q, o: e.params.options, r: e.params.answer, e: e.explain, d: null }))))]));
 
 const COURSE_PREICFES = {
-  id: 'preicfes', level: 'Saber 11', name: 'Preicfes Saber 11', icon: '11', color: '#e879f9',
+  id: 'preicfes', level: 'Saber 11', name: 'Preicfes Saber 11', icon: '11', color: '#00c990',
   tagline: 'Las cinco pruebas del examen de grado 11, una por una.',
   blocks: PI_BLOCKS,
   units: PI_BLOCKS.flatMap(b => PI_MUNDOS.filter(u => u.block === b.id).sort((x, y) => piOrden(b.id, x) - piOrden(b.id, y))

@@ -26,7 +26,7 @@ function vistaOk(k) {
   if (['componente', 'alumno', 'simulacros', 'simulacro', 'nuevo', 'avisos'].includes(k)) return !!X && (gestor() || resp);
   return true;
 }
-const COMP_C = { matematicas: '#2f7cf6', lectura: '#d0387f', sociales: '#c77700', ciencias: '#0f9960', ingles: '#7a5af8' };
+const COMP_C = { matematicas: 'var(--z1)', lectura: 'var(--z2)', sociales: 'var(--z4)', ciencias: 'var(--z3)', ingles: '#5aa0ff' };
 const compDe = id => B.componentes.find(c => c.id === id), cNombre = id => compDe(id)?.nombre || id;
 const compsMios = () => (gestor() ? B.componentes : B.componentes.filter(c => X.asignaciones.some(a => a.componente === c.id)));
 const deQuien = id => { const xs = X ? [...new Set(X.asignaciones.filter(a => a.gestor === id).map(a => cNombre(a.componente)))] : []; return xs.length ? ` · Responsable de ${esc(xs.join(', '))}` : ''; };
@@ -69,7 +69,7 @@ function atencion(c, comp) {
 }
 // Tablero del docente (spec 2026-11-30-tableros-bi): la actividad del grupo por día y cómo va, con el reparto por zona del salón.
 function biComp(c, zs) {
-  const z = k => zs.filter(x => x.z === k).length, COL = { bien: '#0f9960', fallan: '#c77700', lento: '#2f7cf6', apoyo: '#d0387f', sin: '#94a3b8' };
+  const z = k => zs.filter(x => x.z === k).length, COL = { bien: 'var(--z3)', fallan: '#c77700', lento: 'var(--z1)', apoyo: '#d0387f', sin: '#94a3b8' };
   const dona = ZONAS.filter(([k]) => z(k)).map(([k, t]) => ({ t, n: z(k), c: COL[k] }));
   const area = c.serie.map(s => ({ k: fecha(s.d), v: s.min, t: `${fecha(s.d)}|${s.min} min · ${plural(s.activos, 'estudiante', 'estudiantes')}` }));
   return `<div class="bx"><section class="bx-c s8"><header><h2>Minutos del grupo por día</h2><small>${plural(c.filas.length, 'estudiante', 'estudiantes')}</small></header>${c.serie.some(s => s.min) ? biArea(area) : '<p class="bi-vacio">Sin actividad en este periodo.</p>'}</section>

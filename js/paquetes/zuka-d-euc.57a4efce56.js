@@ -1393,7 +1393,7 @@ const COURSES = [];
 // lo pone en COURSES después de Geometría Vectorial. Nace en borrador
 // (supabase/migrations/20261126000003_curso_euclidiana.sql) hasta la revisión docente.
 const COURSE_EUC = {
-  id: 'euc', level: 'Semestre 1', name: 'Geometría Euclidiana', icon: '△', color: '#2dd4bf',
+  id: 'euc', level: 'Semestre 1', name: 'Geometría Euclidiana', icon: '△', color: '#00d2c0',
   tagline: 'Figuras, medidas y razones: aprende a demostrar lo que ves.',
   units: EUC_TEMARIO.map(([w]) => EUC_MUNDOS.find(u => u.world === w)).filter(Boolean),
   soon: EUC.pendientes(EUC_MUNDOS),

@@ -44,9 +44,10 @@ test('la tinta del botón se lee sobre todo su degradado', () => {
   assert.ok(ratio(v(light, '--brand'), v(light, '--card')) >= 4.5);
 });
 
-test('el botón respeta el color de su contexto y pesa lo mismo que .btn', () => {
+test('el botón lleva el degradado en toda la interfaz y pesa lo mismo que .btn', () => {
   assert.match(css, /\.btn:where\(:not\(:disabled\):not\(\.ghost\):not\(\.danger\)\) \{/);
-  assert.match(css, /--top: var\(--c, transparent\)/);
+  assert.match(css, /--top: transparent;/, 'el degradado en toda la interfaz');
+  assert.match(css, /\.feedback \.btn:where\(:not\(:disabled\)\), \.dialog-card\.danger \.dialog-actions \[data-ok\] \{ --top: var\(--c\); \}/, 'acierto, error y peligro conservan su color');
 });
 
 test('ninguna sombra dura ni peso 800, y lo que se mueve calla con «reducir movimiento»', () => {
@@ -66,4 +67,23 @@ test('el Inicio trae «Continúa aprendiendo» con la lección que sigue del úl
   assert.match(ini, /\$\{hmSigueHTML\(mine\)\}/);
   assert.match(ini, /Continúa aprendiendo/);
   assert.match(css, /\.hm-sigue \.home-continue > \.btn \{ --top: transparent; color: var\(--on-brand\); \}/);
+});
+
+test('identidad de Zuka: la interfaz, los cursos, los mundos y los tableros usan la gama oficial', () => {
+  const ID = ['#0066ff', '#00c9ef', '#00c990', '#78e600'];
+  for (const c of ID) assert.ok(v(dark, '--grad').includes(c), `el degradado lleva ${c}`);
+  assert.equal(v(light, '--ink'), '#082344');
+  // hue de un color #rrggbb
+  const hue = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn || 1; return ((mx === r ? (g - b) / d : mx === g ? 2 + (b - r) / d : 4 + (r - g) / d) * 60 + 360) % 360; };
+  const enGama = h => hue(h) >= 85 && hue(h) <= 230;   // de la lima al azul
+  const art = read('js/art.js'), pal = art.slice(art.indexOf('const ART_PAL = {'), art.indexOf('const artTint'));
+  const cols = pal.match(/#[0-9a-f]{6}/g);
+  assert.ok(cols.length >= 66);
+  for (const c of cols) assert.ok(enGama(c), `ilustración fuera de la gama: ${c}`);
+  const tintas = read('js/app.js').match(/const MUNDO_TINTAS = \[([^\]]+)\]/)[1].match(/#[0-9a-f]{6}/g);
+  for (const c of tintas) assert.ok(enGama(c), `mundo fuera de la gama: ${c}`);
+  const asp = read('admin/aspecto.css');
+  assert.match(asp, /--z1: #0066ff; --z2: #009dc4; --z3: #00a577; --z4: #58ad00;/);
+  assert.match(asp, /--z1: #2b8cff; --z2: #00c9ef; --z3: #00c990; --z4: #78e600;/);
+  assert.match(read('admin/bi.js'), /const BI_COL = \['var\(--z1\)', 'var\(--z3\)', 'var\(--z2\)'/);
 });

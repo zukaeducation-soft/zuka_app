@@ -31,7 +31,7 @@ const SOURCE = /icfes|saber 11|saber11|cuadernillo|simulacro|examen de (estado|a
 test('el curso está registrado: después del Preuniversitario, con arte, paleta, borrador y archivos en la app', () => {
   assert.ok(C, 'no hay curso preicfes');
   assert.equal(COURSES.indexOf(C), COURSES.findIndex(c => c.id === 'preuda') + 1);
-  assert.equal(C.color, '#e879f9');
+  assert.equal(C.color, '#00c990');   // turquesa de la identidad de Zuka (2026-12-01)
   assert.ok(/^<svg viewBox="0 0 64 64"/.test(get(ctx, 'COURSE_ART').preicfes || ''), 'sin figura');
   assert.ok(get(ctx, 'ART_PAL').preicfes, 'sin paleta del arte');
   const P = get(ctx, 'COURSE_PALETTES').preicfes;

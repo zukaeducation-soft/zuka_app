@@ -4,7 +4,7 @@
 // componente, que el mapa muestra como encabezado. Nace en borrador (js/cuenta.js): se habilita tras revisión docente.
 
 const COURSE_PREUDA = {
-  id: 'preuda', level: 'Admisión', name: 'Preuniversitario UdeA', icon: 'pU', color: '#a3e635',
+  id: 'preuda', level: 'Admisión', name: 'Preuniversitario UdeA', icon: 'pU', color: '#78e600',
   tagline: 'El examen de admisión: razonamiento lógico y comprensión lectora.',
   blocks: [
     { id: 'razonamiento', libros: [1, 2], name: 'Razonamiento lógico', desc: '40 preguntas sin calculadora · la mitad del puntaje' },

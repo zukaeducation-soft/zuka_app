@@ -4,7 +4,7 @@
 // sus escenas. Spec: docs/superpowers/specs/2026-11-11-geometria-vectorial-design.md
 
 const COURSE_GEO = {
-  id: 'geo', level: 'Semestre 1', name: 'Geometría Vectorial y Analítica', icon: '↗', color: '#60a5fa',
+  id: 'geo', level: 'Semestre 1', name: 'Geometría Vectorial y Analítica', icon: '↗', color: '#3d6bff',
   tagline: 'Flechas, matrices y curvas: la geometría hecha con álgebra.',
   units: [
     // ---------------------------------------------------------------- Parcial 1 (semanas 1–4)

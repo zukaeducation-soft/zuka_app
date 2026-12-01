@@ -4,7 +4,7 @@
 const PI = Math.PI;
 
 const COURSE_TRIG = {
-  id: 'trig', level: 'Fundamentos', name: 'Trigonometría', icon: 'θ', color: '#22d3ee',
+  id: 'trig', level: 'Fundamentos', name: 'Trigonometría', icon: 'θ', color: '#00c9ef',
   tagline: 'Ángulos, triángulos y ondas: medir lo que no se puede alcanzar con una regla.',
   units: [
     {

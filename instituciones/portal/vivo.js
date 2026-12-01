@@ -17,7 +17,7 @@ window.portalRefresca = async () => { if (!D || Date.now() - leido < 60000 || do
 const QUIETO = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const APP_ICO = { home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', cursos: '<path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 21V5M6 19h14v2H6"/>', profile: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', portal: '<path d="M3 21h18M5 21V9l7-5 7 5v12M9.500 21v-6h5v6M9 11h.01M15 11h.01"/>', mas: '<circle cx="5" cy="12" r="1.600"/><circle cx="12" cy="12" r="1.600"/><circle cx="19" cy="12" r="1.600"/>' };
 const aico = k => `<svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true">${APP_ICO[k]}</svg>`;
-const NAV_C = { resumen: '#2f7cf6', componente: '#2f7cf6', estudiantes: '#0f9960', contenido: '#7a5af8', simulacros: '#d0387f', avisos: '#c77700', metas: '#0891b2', responsables: '#7a5af8', equipo: '#0f9960', contrato: '#64748b' };
+const NAV_C = { resumen: 'var(--z1)', componente: 'var(--z1)', estudiantes: 'var(--z3)', contenido: 'var(--z2)', simulacros: '#5aa0ff', avisos: '#c77700', metas: 'var(--z4)', responsables: 'var(--z2)', equipo: 'var(--z3)', contrato: '#64748b' };
 const navT = (k, t) => (k === 'componente' && gestor() ? 'Preicfes' : t);
 const CORTO = { componente: 'Componente', contenido: 'Lecciones', responsables: 'Docentes' };
 const navPend = k => (k === 'simulacros' && X ? X.simulacros.filter(s => simEstado(s) === 'abierto').length : 0);
@@ -45,7 +45,7 @@ function menuOn(k) {
   $$('.pn-nav a, .pv-tab a').forEach(a => { const on = a.getAttribute('href') === `#${k}`; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
   $('.pv-tab [data-mas]')?.classList.toggle('on', !$('.pv-tab').dataset.pri.split(',').includes(k));
   const h = $('.pn-head h1', view);   // cada vista con el dibujo de su opción
-  if (h && !h.closest('.pv-hero') && !h.closest('.pn-quien') && ICO[k] && !$('.pv-ic', view)) { const c = h.closest('.pn-head').firstElementChild; c.classList.add('pv-con'); c.insertAdjacentHTML('afterbegin', `<span class="pv-ic" style="--nc1:${NAV_C[k] || '#2f7cf6'}">${ico(k)}</span>`); }
+  if (h && !h.closest('.pv-hero') && !h.closest('.pn-quien') && ICO[k] && !$('.pv-ic', view)) { const c = h.closest('.pn-head').firstElementChild; c.classList.add('pv-con'); c.insertAdjacentHTML('afterbegin', `<span class="pv-ic" style="--nc1:${NAV_C[k] || 'var(--z1)'}">${ico(k)}</span>`); }
 }
 // Al llegar a una vista: entra por partes y los números suben.
 function anima() {

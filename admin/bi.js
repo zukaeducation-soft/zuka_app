@@ -2,7 +2,8 @@
 // semana y filtros segmentados. Solo construyen texto (HTML y SVG) y colocan el globo de cada dato; no guardan nada ni llaman a la red.
 // Va antes de admin/panel.js y de instituciones/portal/gestor.js. Las pruebas lo cargan en Node (tests/bi.test.js).
 const biEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const BI_COL = ['#2f7cf6', '#0f9960', '#7a5af8', '#c77700', '#d0387f', '#0891b2'];
+// Series con la identidad de Zuka (variables de admin/aspecto.css, una por tema); la 4 y la 5 son estados: aviso y riesgo.
+const BI_COL = ['var(--z1)', 'var(--z3)', 'var(--z2)', '#e89b0c', '#e5484d', 'var(--z4)'];
 // Cambio frente al periodo anterior, en porcentaje. null si no hay base.
 const biCambio = (a, b) => (b ? Math.round(100 * (a - b) / b) : null);
 // Insignia de tendencia: ▲ verde si sube, ▼ si baja, = si no cambia. Sin base no pinta nada.
@@ -76,7 +77,7 @@ function biColumnas(xs, { fmt = v => v } = {}) {
 // Anillo con partes. p: [{ t, n, c }]; centro y sub van dentro del anillo; la lista de abajo dice cuántos y qué porcentaje.
 function biDona(p, centro, sub = '') {
   const tot = p.reduce((t, x) => t + x.n, 0), R = 52, C = 2 * Math.PI * R; let off = 0;
-  const arcos = tot ? p.filter(x => x.n).map(x => { const len = C * x.n / tot, s = `<circle class="seg" r="${R}" cx="70" cy="70" stroke="${x.c}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${biEsc(x.t)}: ${x.n}</title></circle>`; off += len; return s; }).join('') : '';
+  const arcos = tot ? p.filter(x => x.n).map(x => { const len = C * x.n / tot, s = `<circle class="seg" r="${R}" cx="70" cy="70" style="stroke:${x.c}" stroke-dasharray="${len.toFixed(2)} ${(C - len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"><title>${biEsc(x.t)}: ${x.n}</title></circle>`; off += len; return s; }).join('') : '';
   return `<div class="bi-dona"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="base" r="${R}" cx="70" cy="70"/>${arcos}</svg><div class="bi-dc"><b>${centro}</b>${sub ? `<small>${sub}</small>` : ''}</div><ul>${p.map(x => `<li><i style="--c:${x.c}"></i><span>${biEsc(x.t)}</span><b>${x.n}</b><small>${tot ? Math.round(100 * x.n / tot) : 0} %</small></li>`).join('')}</ul></div>`;
 }
 // Ranking de barras. xs: [{ t, p (0 a 1, el largo), v (el número que se lee), s (detalle opcional) }]. Las barras se pintan en orden.
