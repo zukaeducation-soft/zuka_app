@@ -1,4 +1,4 @@
-// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): primero de la ruta del componente,
+// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): sigue a «Cuentas desde Cero»,
 // cuatro lecciones con explicación desde cero, «Tu turno» sobre la escena (sin «subraya A, B o C»), tres juegos nuevos que no dicen
 // el resultado mientras se responde, y la primera lección de Proporciones que ahora recuerda las fracciones.
 const test = require('node:test');
@@ -17,9 +17,9 @@ const U = C.units.find(u => u.world === 'icf-ma-base');
 const IDS = ['icf-ma-base-1', 'icf-ma-base-2', 'icf-ma-base-3', 'icf-ma-base-4'];
 const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 
-test('el mundo base abre Matemáticas, con sus cuatro lecciones del temario y su lámina', () => {
+test('el mundo base va justo después de «Cuentas desde Cero», con sus cuatro lecciones del temario y su lámina', () => {
   assert.ok(U, 'falta el mundo');
-  assert.equal(C.units.find(u => u.block === 'matematicas'), U, 'va primero en Matemáticas');
+  assert.equal(C.units.filter(u => u.block === 'matematicas').indexOf(U), 1, 'va segundo en Matemáticas');
   assert.equal(U.title, 'Operar sin Miedo');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.ok(!C.soon.some(s => s.world === 'icf-ma-base'), 'ya no sale «En preparación»');
@@ -34,8 +34,8 @@ test('cada «Tu turno» se responde sobre la escena: la A–D solo en «Así lo 
   }
 });
 
-test('la ruta sigue: la base empieza desde cero y Proporciones recuerda las fracciones', () => {
-  assert.equal(EXPLORA['icf-ma-base-1'].amplia.conecta, null);
+test('la ruta sigue: la base recuerda las cuentas y Proporciones recuerda las fracciones', () => {
+  assert.equal(EXPLORA['icf-ma-base-1'].amplia.conecta, 'icf-ma-cuentas-2');
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
   assert.equal(EXPLORA['icf-ma-proporcion-1'].amplia.conecta, 'icf-ma-base-2');
 });

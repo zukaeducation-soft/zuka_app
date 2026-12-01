@@ -4,6 +4,7 @@
 // [id, nombre, [lecciones], qué practica del examen]
 const PI_TEMARIO = {
   matematicas: [
+    ['icf-ma-cuentas', 'Cuentas desde Cero', ['Valor posicional', 'Operar por partes', 'Múltiplos, divisores y primos'], 'Álgebra y cálculo'],
     ['icf-ma-base', 'Operar sin Miedo', ['Enteros: deber y tener', 'Fracciones con barras', 'Decimales y el porcentaje como factor', 'Orden de operaciones y despeje'], 'álgebra y cálculo'],
     ['icf-ma-proporcion', 'Proporciones y Porcentajes', ['Razones y escalas', 'Porcentajes y cambios', 'Regla de tres directa e inversa', 'Tasas: velocidad, precio y moneda'], 'Álgebra y cálculo'],
     ['icf-ma-datos', 'Datos y Gráficas', ['Leer tablas y gráficas', 'Promedio, mediana y moda', 'Muestras y conclusiones'], 'Estadística'],

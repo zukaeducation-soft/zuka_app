@@ -1544,6 +1544,10 @@ const WORLDS = (() => {
       ${C(30, 34, 9, TEAL, 1.1)}${L('M24 40l12-12', TEAL, 1.3)}
       ${T(130, 30, 'word', INK, 6)}${A(130, 36, 130, 46, TEAL, .9)}${T(130, 56, 'meaning', INK, 5)}`) },
     // ---------- segundos mundos (spec 2026-11-25-preicfes-estructura) ----------
+    'icf-ma-cuentas': { name: 'Cuentas desde Cero', art: plate('icf-ma-cuentas', TEAL, `
+      ${L('M46 22h28v28H46z', INK, .9)}${F('M46 22h28v28H46z', TEAL, .2)}${L('M53 22v28M60 22v28M67 22v28M46 29h28M46 36h28M46 43h28', INK, .35)}
+      ${[82, 89, 96].map(x => L(`M${x} 22h4v28h-4z`, TEAL, 1)).join('')}${[104, 112].map(x => L(`M${x} 44h6v6h-6z`, INK, .9)).join('')}
+      ${T(80, 66, '347', TEAL, 8)}${T(30, 40, '× ÷', INK, 9)}${T(134, 40, '+ −', TEAL, 9)}`) },
     'icf-ma-base': { name: 'Operar sin Miedo', art: plate('icf-ma-base', TEAL, `
       ${L('M44 40h72', INK, .9)}${[52, 64, 76, 88, 100, 112].map(x => L(`M${x} 37v6`, INK, .7)).join('')}${L('M80 34v12', TEAL, 1.3)}
       ${D(64, 40, 1.8, TEAL)}${A(64, 32, 100, 32, TEAL, .9)}${T(82, 28, '+ 3', TEAL, 5.5)}
