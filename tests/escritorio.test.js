@@ -65,7 +65,8 @@ test('arriba va el logo: el cerebro de un trazo y ZUKA (spec 2026-11-24-logo-nue
   const pz = read('js/presentacion.js');
   assert.match(pz, /const zukaWord = \(\) => logoHTML\(\);/);
   assert.match(pz, /const logo = zukaWord\(\);/);
-  assert.match(read('js/cuenta.js'), /<div class="auth-brand">\$\{zukaWord\(\)\}<\/div>/);
+  // Desde el 2026-12-01 el eslogan va debajo del logo (spec 2026-12-01-entrada-animada).
+  assert.match(read('js/cuenta.js'), /<div class="auth-brand">\$\{zukaWord\(\)\}<p class="auth-eslogan">\$\{ENTRADA_LEMA\}<\/p><\/div>/);
   assert.match(read('js/app.js'), /data-home aria-label="Ir al inicio">\$\{zukaWord\(\)\}<\/button>/);
   assert.doesNotMatch(read('css/presentacion.css'), /zk-word/);
 });

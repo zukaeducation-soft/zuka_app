@@ -17,10 +17,10 @@
 .auth-arte .auth-brand { padding: 0; }
 .auth-arte .logo { color: #fff; height: 28px; gap: 8px; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .5)); }
 .auth-lema-t { margin: 0; max-width: 21ch; font: 600 clamp(19px, 5.6vw, 27px)/1.2 var(--display); letter-spacing: -.015em; text-shadow: 0 1px 12px rgba(0, 0, 0, .55); text-wrap: balance; }
-.auth-lema-t b { font-weight: inherit; color: #7afb1f; }
+.auth-lema-t b { font-weight: inherit; color: #78e600; }
 .auth-ventajas { display: none; gap: 9px; margin: 16px 0 0; padding: 0; list-style: none; }
 .auth-ventajas li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; line-height: 1.35; }
-.auth-ventajas .i { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(122, 251, 31, .18); color: #7afb1f; stroke-width: 3; }
+.auth-ventajas .i { flex: none; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: rgba(120, 230, 0, .18); color: #78e600; stroke-width: 3; }
 .auth-cerrar { position: absolute; z-index: 3; top: max(10px, env(safe-area-inset-top)); right: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(4, 10, 22, .6); color: #fff; backdrop-filter: blur(4px); }
 .auth-cerrar .i { width: 18px; height: 18px; }
 .auth-cerrar:hover { background: rgba(4, 10, 22, .82); }
@@ -138,3 +138,77 @@
 /* Portal dentro de la app (spec 2026-11-25-portal-en-la-app): un marco a pantalla completa con su propio menú */
 #portal { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; border: 0; background: var(--bg); } #portal[hidden], #tabbar [data-tab="portal"][hidden] { display: none !important; }
 #portal:not([data-listo]) { visibility: hidden; pointer-events: none; } .portal-espera { display: grid; justify-items: center; align-content: center; gap: 16px; min-height: 60%; padding: 40px 20px; text-align: center; color: var(--mute); font-size: 17px; } .portal-espera .btn { width: auto; }
+/* ---------- Entrada con animación y formulario interactivo (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----------
+   Al tocar «Plataforma virtual»: el cerebro llega, aparece ZUKA y el eslogan entra palabra por palabra sobre el azul profundo
+   de la marca; una raya con el degradado marca cuánto falta. Después el formulario entra por partes. */
+.auth-anim { position: fixed; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 18px; padding: 24px; overflow: hidden; cursor: pointer; outline: 0;
+  background: radial-gradient(110% 80% at 50% 38%, #0c2a55 0%, #061630 46%, #030a14 100%); color: #f2f7ff; text-align: center;
+  --zg0: #0066ff; --zg1: #00c9ef; --zg2: #00c9c0; --zg3: #00c990; --zg4: #4fdc40; --zg5: #78e600;
+  transition: opacity .45s cubic-bezier(.4, 0, 1, 1), scale .45s cubic-bezier(.4, 0, 1, 1), visibility 0s .45s; }
+.auth-anim.sale { opacity: 0; scale: 1.05; visibility: hidden; pointer-events: none; }
+.aa-halo { position: absolute; left: 50%; top: 38%; width: min(520px, 110vw); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 210deg, #0066ff, #00c9ef, #00c990, #78e600, #0066ff); filter: blur(70px); opacity: 0;
+  animation: aa-halo 2.2s cubic-bezier(.2, .8, .2, 1) .05s both, aa-gira 9s linear infinite; }
+@keyframes aa-halo { from { opacity: 0; scale: .4; } to { opacity: .34; scale: 1; } }
+@keyframes aa-gira { to { rotate: 360deg; } }
+.aa-marca { position: relative; display: grid; justify-items: center; gap: 14px; }
+.aa-logo { display: block; width: clamp(112px, 30vw, 156px); filter: drop-shadow(0 10px 30px rgba(0, 201, 239, .35));
+  animation: aa-logo .9s cubic-bezier(.2, 1.35, .35, 1) both, aa-flota 3.2s ease-in-out .9s infinite alternate; }
+.aa-logo .brain { display: block; width: 100%; height: auto; overflow: visible; }
+.aa-logo .rays { transform-box: fill-box; transform-origin: 0% 100%; animation: aa-rayos .5s cubic-bezier(.2, 1.4, .4, 1) .62s both; }
+@keyframes aa-logo { from { opacity: 0; scale: .5; rotate: -14deg; } }
+@keyframes aa-flota { to { translate: 0 -6px; } }
+@keyframes aa-rayos { from { opacity: 0; scale: .2; } }
+.aa-palabra { display: block; height: clamp(26px, 6.4vw, 34px); color: #ffffff; animation: aa-palabra .6s cubic-bezier(.2, .8, .2, 1) .5s both; }
+.aa-palabra .wordmark { display: block; height: 100%; width: auto; }
+@keyframes aa-palabra { from { opacity: 0; clip-path: inset(0 100% 0 0); translate: -10px 0; } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+.aa-lema { position: relative; margin: 2px 0 0; font: 500 clamp(19px, 5.2vw, 26px)/1.25 var(--display); letter-spacing: -.01em; color: #dbe8ff; text-wrap: balance; }
+.aa-lema span { display: inline-block; animation: aa-sube .55s cubic-bezier(.2, .8, .2, 1) calc(.95s + var(--i) * .13s) both; }
+.aa-lema span:last-child { color: #78e600; font-weight: 600; }
+@keyframes aa-sube { from { opacity: 0; translate: 0 14px; filter: blur(4px); } }
+.aa-barra { position: relative; display: block; width: min(180px, 46vw); height: 3px; margin-top: 10px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.aa-barra::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--grad, linear-gradient(100deg, #0066ff, #00c9ef, #00c990, #78e600)); transform-origin: 0 50%; animation: aa-llena 2.4s linear both; }
+@keyframes aa-llena { from { transform: scaleX(0); } }
+.aa-salta { position: absolute; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); font-size: 13.5px; color: #a6b8d6; animation: aa-sube .5s ease-out 1.5s both; }
+/* mientras dura, la entrada de atrás no se ve; al terminar, sus partes entran una tras otra */
+#auth.con-anim > .auth-acceso { visibility: hidden; }
+#auth.entra .auth-cuerpo > *, #auth.entra .auth-arte > :not(img) { animation: auth-entra .5s cubic-bezier(.2, .8, .2, 1) both; }
+#auth.entra .auth-cuerpo > :nth-child(2) { animation-delay: .06s; } #auth.entra .auth-cuerpo > :nth-child(3) { animation-delay: .12s; } #auth.entra .auth-cuerpo > :nth-child(4) { animation-delay: .18s; }
+@keyframes auth-entra { from { opacity: 0; translate: 0 14px; } }
+
+/* el eslogan, bajo el logo del panel de la foto */
+.auth-arte .auth-brand { display: grid; gap: 6px; justify-items: start; }
+.auth-eslogan { margin: 0; font: 500 14.5px/1.3 var(--font); letter-spacing: .01em; color: #e6f1ff; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); }
+
+/* campo con icono que dice qué se escribe (llave: código; sobre: correo) y marca cuando está completo */
+.auth-caja { position: relative; display: block; border-radius: 13px; transition: box-shadow .2s; }
+.auth-acceso .auth-caja input { padding-left: 48px; padding-right: 46px; transition: border-color .2s, background-color .2s; }
+.auth-ico { position: absolute; left: 14px; top: 50%; width: 22px; height: 22px; translate: 0 -50%; color: var(--mute); pointer-events: none; transition: color .2s; }
+.auth-ico .i { position: absolute; inset: 0; width: 22px; height: 22px; transition: opacity .25s, scale .25s cubic-bezier(.2, 1.4, .4, 1), rotate .25s; }
+.auth-ico [data-ico="correo"], .auth-caja[data-tipo="correo"] .auth-ico [data-ico="codigo"] { opacity: 0; scale: .5; rotate: -30deg; }
+.auth-caja[data-tipo="correo"] .auth-ico [data-ico="correo"] { opacity: 1; scale: 1; rotate: 0deg; }
+.auth-caja:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent); }
+.auth-caja:focus-within .auth-ico { color: var(--brand); }
+.auth-listo { position: absolute; right: 12px; top: 50%; display: grid; place-items: center; width: 24px; height: 24px; translate: 0 -50%; border-radius: 50%; background: var(--ok); color: #041225; opacity: 0; scale: .3; pointer-events: none;
+  transition: opacity .2s, scale .3s cubic-bezier(.2, 1.5, .4, 1); }
+.auth-listo .i { width: 15px; height: 15px; stroke-width: 3; }
+.auth-caja.ok .auth-listo { opacity: 1; scale: 1; }
+.auth-caja.ok input { border-color: var(--ok-ink); }
+.auth-pista { display: block; min-height: 1.4em; font-size: 13.5px; font-weight: 400; line-height: 1.4; color: var(--mute); transition: color .2s; }
+.auth-caja.ok + .auth-pista { color: var(--ok-ink); }
+.auth-caja.tiembla, .auth-secreto.tiembla { animation: auth-tiembla .38s cubic-bezier(.36, .07, .19, .97); }
+@keyframes auth-tiembla { 20% { translate: -6px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+.auth-secreto { border-radius: 13px; transition: box-shadow .2s; } .auth-secreto:focus-within { box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 16%, transparent); }
+.auth-mayus { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 13.5px; color: var(--gold-ink); }
+.auth-mayus[hidden] { display: none; } .auth-mayus .i { width: 16px; height: 16px; flex: none; }
+/* botón: la flecha avanza al pasar el cursor y, mientras entra, gira un aro */
+.auth-entrar .i { transition: translate .2s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .auth-entrar:hover:not(:disabled) .i { translate: 4px 0; } }
+.auth-giro { display: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, currentColor 30%, transparent); border-top-color: currentColor; }
+.auth-entrar[aria-busy] .auth-giro { display: inline-block; animation: aa-gira .7s linear infinite; }
+.auth-entrar[aria-busy] { opacity: 1; cursor: progress; }
+@media (prefers-reduced-motion: reduce) {
+  .auth-anim { display: none; }
+  #auth.entra .auth-cuerpo > *, #auth.entra .auth-arte > :not(img), .auth-caja.tiembla, .auth-secreto.tiembla { animation: none; }
+  .auth-entrar[aria-busy] .auth-giro { animation-duration: 1.6s; }
+}

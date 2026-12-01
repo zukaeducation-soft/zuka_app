@@ -628,7 +628,7 @@ function presentacionAbrir() {
     // En el computador la entrada es una ventana sobre la presentación (css/escritorio.css); en el celular la reemplaza.
     const encima = esEscritorio();
     if (!encima) presentacionCerrar();
-    pzDesde = true; authScreen(); applyTheme();
+    pzDesde = true; authScreen('codigo', '', { intro: true }); applyTheme();   // con la animación del logo (spec 2026-12-01-entrada-animada)
     const auth = document.getElementById('auth'), h1 = auth.querySelector('h1');
     h1.tabIndex = -1;
     if (encima) {

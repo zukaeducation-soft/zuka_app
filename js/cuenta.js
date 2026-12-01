@@ -93,7 +93,48 @@ const waBoton = (texto, rotulo, cls = 'ghost') => {
 // Entrada única (spec 2026-11-26-entrada-unica): estudiantes, colegios, docentes, gestores y administración entran aquí. Un
 // solo campo: un código entra con entrar-codigo; un correo (lleva «@») abre la contraseña en el mismo formulario. Al entrar,
 // tipoCuenta decide adónde va cada uno (cuentaSesion). modo 'correo' abre la contraseña desde el principio.
-function authScreen(modo = 'codigo', aviso = '') {
+// Animación de entrada (pedido del 2026-12-01, spec 2026-12-01-entrada-animada): el cerebro aparece, llega ZUKA y el
+// eslogan entra palabra por palabra; después se abre el formulario. Sale al tocar «Plataforma virtual» en la portada, una vez
+// por visita; se salta con un toque o cualquier tecla, y con «reducir movimiento» no sale.
+let authIntroVista = false;
+function authIntroHTML() {
+  return `<div class="auth-anim" tabindex="-1" role="img" aria-label="Zuka. ${ENTRADA_LEMA}">
+    <span class="aa-halo" aria-hidden="true"></span>
+    <div class="aa-marca" aria-hidden="true"><span class="aa-logo">${brainSVG()}</span><span class="aa-palabra">${WORDMARK}</span></div>
+    <p class="aa-lema" aria-hidden="true">${ENTRADA_LEMA.split(' ').map((w, i) => `<span style="--i:${i}">${w}</span>`).join(' ')}</p>
+    <i class="aa-barra" aria-hidden="true"></i>
+    <small class="aa-salta" aria-hidden="true">Toca para continuar</small>
+  </div>`;
+}
+function authIntro(el) {
+  const quieto = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!entradaIntroToca({ vista: authIntroVista, quieto })) return false;
+  authIntroVista = true;
+  const panel = $('.auth-acceso', el);
+  el.insertAdjacentHTML('beforeend', authIntroHTML());
+  const an = $('.auth-anim', el);
+  el.classList.add('con-anim'); panel.inert = true;
+  let fin = false, reloj = 0;
+  const cierra = () => {
+    if (fin) return; fin = true; clearTimeout(reloj);
+    an.classList.add('sale'); el.classList.remove('con-anim'); el.classList.add('entra');
+    panel.inert = false; $('#auth-title', el)?.focus({ preventScroll: true });
+    setTimeout(() => { an.remove(); el.classList.remove('entra'); }, 700);
+  };
+  reloj = setTimeout(cierra, ENTRADA_INTRO_MS);
+  an.onclick = cierra;
+  // Cualquier tecla la salta, esté donde esté el foco (la portada intenta ponerlo en el título justo después de abrir).
+  const tecla = e => { if (fin) return; e.stopPropagation(); if (e.key !== 'Tab') e.preventDefault(); el.removeEventListener('keydown', tecla, true); cierra(); };
+  an.onkeydown = tecla;
+  el.addEventListener('keydown', tecla, true);
+  an.focus({ preventScroll: true });
+  return true;
+}
+const AUTH_ICO = {
+  llave: '<svg class="i" data-ico="codigo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>',
+  sobre: '<svg class="i" data-ico="correo" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg>',
+};
+function authScreen(modo = 'codigo', aviso = '', opts = {}) {
   let el = $('#auth');
   if (!el) { el = document.createElement('div'); el.id = 'auth'; document.body.appendChild(el); }
   const volver = typeof pzDesde !== 'undefined' && pzDesde;   // se llegó desde la presentación: se puede volver a ella
@@ -103,7 +144,7 @@ function authScreen(modo = 'codigo', aviso = '') {
     ${volver ? `<button class="auth-cerrar" type="button" data-pz-volver aria-label="Volver a la portada de Zuka">${ICON.x}</button>` : ''}
     <div class="auth-arte">
       <img src="brand/libros-estudiantes.webp" alt="" width="1400" height="788" decoding="async">
-      <div class="auth-brand">${zukaWord()}</div>
+      <div class="auth-brand">${zukaWord()}<p class="auth-eslogan">${ENTRADA_LEMA}</p></div>
       <div class="auth-lema">
         <p class="auth-lema-t">Tu aliado para <b>entrar</b> a la universidad y <b>terminarla</b></p>
         <ul class="auth-ventajas">${VENTAJAS.map(v => `<li>${ICON.check}<span>${v}</span></li>`).join('')}</ul>
@@ -113,15 +154,20 @@ function authScreen(modo = 'codigo', aviso = '') {
       <h1 id="auth-title" tabindex="-1">Entra a Zuka</h1>
       <p class="auth-intro">Usa tu código de acceso o el correo de tu cuenta.</p>
       <form class="acct-form" novalidate>
-        ${campo('codigo', 'Código o correo', 'text', 'autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="ABCDE-FGH23" required')}
+        <label class="fld auth-quien"><span>Código o correo</span>
+          <span class="auth-caja" data-tipo="vacio"><span class="auth-ico" aria-hidden="true">${AUTH_ICO.llave}${AUTH_ICO.sobre}</span>
+            <input name="codigo" type="text" aria-label="Código o correo" aria-describedby="auth-pista" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="ABCDE-FGH23" required>
+            <span class="auth-listo" aria-hidden="true">${ICON.check}</span></span>
+          <small class="auth-pista" id="auth-pista" aria-live="polite">${esc(entradaPista('').texto)}</small></label>
         <div class="auth-clave"${modo === 'correo' ? '' : ' hidden'}>
           <label class="fld" for="auth-password">Contraseña</label>
           <div class="auth-secreto"><input id="auth-password" name="clave" type="password" autocomplete="current-password">
             <button type="button" aria-controls="auth-password" aria-label="Mostrar contraseña" aria-pressed="false">Ver</button></div>
+          <p class="auth-mayus" role="status" hidden>${ICON.lock}<span>Tienes las mayúsculas activadas.</span></p>
           <button class="link-btn" type="button" data-olvide>Olvidé mi contraseña</button>
         </div>
         <p id="auth-error" class="form-msg${aviso ? ' bad' : ''}" role="alert"${aviso ? '' : ' hidden'}>${esc(aviso)}</p>
-        <button class="btn main auth-entrar" type="submit"><span>Entrar</span>${ICON.right}</button>
+        <button class="btn main auth-entrar" type="submit"><i class="auth-giro" aria-hidden="true"></i><span>Entrar</span>${ICON.right}</button>
       </form>
       <div class="auth-guest"><p><b>¿Aún no tienes código?</b> Te lo entrega tu colegio, o Zuka cuando compras un curso.</p>
         ${pedir || '<p class="muted">Pídelo por el WhatsApp de Zuka.</p>'}</div>
@@ -136,17 +182,25 @@ function authScreen(modo = 'codigo', aviso = '') {
   };
   ver.onclick = () => muestraClave(f.clave.type === 'password');
   const esCorreo = () => quien.value.includes('@');
+  const caja = $('.auth-caja', el), pistaEl = $('#auth-pista', el), mayus = $('.auth-mayus', el);
+  const pinta = () => { const p = entradaPista(quien.value); caja.dataset.tipo = p.tipo; caja.classList.toggle('ok', p.ok); pistaEl.textContent = p.texto; };
   quien.oninput = () => {
     quien.classList.toggle('es-correo', esCorreo());
     clave.hidden = !esCorreo() && modo !== 'correo';
     if (clave.hidden) muestraClave(false);
+    pinta();
   };
+  // Aviso de mayúsculas mientras se escribe la contraseña (las contraseñas distinguen mayúsculas).
+  const miraMayus = e => { mayus.hidden = !(e.getModifierState && e.getModifierState('CapsLock')); };
+  f.clave.addEventListener('keydown', miraMayus); f.clave.addEventListener('keyup', miraMayus);
+  f.clave.addEventListener('blur', () => { mayus.hidden = true; });
   const limpiaError = () => {
     msg.hidden = true; msg.textContent = '';
     for (const campo of [quien, f.clave]) {
       campo.removeAttribute('aria-invalid');
       campo.removeAttribute('aria-describedby');
     }
+    quien.setAttribute('aria-describedby', 'auth-pista');
   };
   f.oninput = limpiaError;
   $('[data-olvide]', el).addEventListener('click', openOlvide);
@@ -168,6 +222,8 @@ function authScreen(modo = 'codigo', aviso = '') {
       campo.setAttribute('aria-invalid', 'true');
       campo.setAttribute('aria-describedby', 'auth-error');
       campo.focus();
+      const sacude = campo.closest('.auth-caja, .auth-secreto');
+      if (sacude) { sacude.classList.remove('tiembla'); void sacude.offsetWidth; sacude.classList.add('tiembla'); }
     }
   };
   f.onsubmit = async e => {
@@ -197,6 +253,7 @@ function authScreen(modo = 'codigo', aviso = '') {
     b.disabled = false; b.removeAttribute('aria-busy'); rotulo.textContent = 'Entrar';
     if (mal) { entrando = false; error(mal); }   // con sesión, la pantalla la cierra cuentaSesion
   };
+  if (opts.intro) authIntro(el);
 }
 // Este navegador, para el límite de dispositivos por código.
 function dispositivoId() {

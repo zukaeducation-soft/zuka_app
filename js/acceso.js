@@ -99,6 +99,26 @@ const limpiaCodigo = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''
 const codigoValido = s => /^[A-HJ-NP-Z2-9]{10}$/.test(s);
 const muestraCodigo = c => `${c.slice(0, 5)}-${c.slice(5)}`;
 
+// ---- entrada con animación (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----
+// Al tocar «Plataforma virtual» sale el logo con el eslogan y después el formulario. Sale una vez por visita y nunca con
+// «reducir movimiento». Pura.
+const ENTRADA_LEMA = 'Te acercamos a tus sueños', ENTRADA_INTRO_MS = 2400;
+const entradaIntroToca = ({ vista = false, quieto = false } = {}) => !vista && !quieto;
+// Pista en vivo del campo «Código o correo»: qué se está escribiendo y si ya está completo. Pura.
+function entradaPista(valor) {
+  const v = String(valor || '').trim();
+  if (!v) return { tipo: 'vacio', ok: false, texto: 'Tu código tiene 10 letras y números: ABCDE-FGH23.' };
+  if (v.includes('@')) {
+    const ok = /^\S+@\S+\.\S+$/.test(v);
+    return { tipo: 'correo', ok, texto: ok ? 'Correo listo. Ahora escribe tu contraseña.' : 'Sigue con tu correo: nombre@colegio.edu.co.' };
+  }
+  const c = limpiaCodigo(v);
+  if (/[IO01]/.test(c)) return { tipo: 'codigo', ok: false, texto: 'Los códigos no llevan I, O, 0 ni 1. Revisa esa letra.' };
+  if (codigoValido(c)) return { tipo: 'codigo', ok: true, texto: 'Código completo. Toca Entrar.' };
+  const faltan = 10 - c.length;
+  return { tipo: 'codigo', ok: false, texto: faltan > 0 ? `Código: faltan ${faltan} ${faltan === 1 ? 'carácter' : 'caracteres'}.` : 'El código tiene 10 caracteres: sobran algunos.' };
+}
+
 const CANJE_ERRORES = {
   formato: 'El código tiene 10 letras y números. Revísalo: no lleva la letra I, la O, el 0 ni el 1.',
   no_existe: 'Ese código no existe. Revisa que esté escrito igual que te lo enviaron.',
