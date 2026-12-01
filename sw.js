@@ -8,7 +8,7 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v496';
+const VERSION = 'zuka-v497';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
@@ -17,8 +17,8 @@ const VERSION = 'zuka-v496';
 // al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
 // y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.b47fb14b86.js","js/paquetes/zuka-a2.df5381373d.js","js/paquetes/zuka-a3.6693a6ed58.js","js/paquetes/zuka-a4.1c0a9d5df2.js","js/paquetes/zuka-a5.53521fe4cb.js","js/paquetes/zuka-a6.81cb272b5e.js"];
-const DIFERIDOS = ["js/paquetes/zuka-comun.0276e02bca.js","js/paquetes/zuka-comun2.23c7c3e143.js","js/paquetes/zuka-aritmetica.3df19715a3.js","js/paquetes/zuka-algebra.bc21a30b5d.js","js/paquetes/zuka-trig.40c8618f02.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.49b8864a1b.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.6cf2d17d29.js","js/paquetes/zuka-preuda2.9bbf66b3da.js","js/paquetes/zuka-preicfes.b13c568e2f.js","js/paquetes/zuka-preicfes2.504c177a63.js","js/paquetes/zuka-preicfes3.1c6474f48d.js","js/paquetes/zuka-preicfes4.aefde7be58.js","js/paquetes/zuka-preicfes5.8edfb7a5c0.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.b47fb14b86.js","js/paquetes/zuka-a2.df5381373d.js","js/paquetes/zuka-a3.a5c9573a71.js","js/paquetes/zuka-a4.1c0a9d5df2.js","js/paquetes/zuka-a5.53521fe4cb.js","js/paquetes/zuka-a6.81cb272b5e.js"];
+const DIFERIDOS = ["js/paquetes/zuka-comun.0276e02bca.js","js/paquetes/zuka-comun2.fbce8db85b.js","js/paquetes/zuka-aritmetica.3df19715a3.js","js/paquetes/zuka-algebra.bc21a30b5d.js","js/paquetes/zuka-trig.40c8618f02.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.49b8864a1b.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.6cf2d17d29.js","js/paquetes/zuka-preuda2.9bbf66b3da.js","js/paquetes/zuka-preicfes.b13c568e2f.js","js/paquetes/zuka-preicfes2.504c177a63.js","js/paquetes/zuka-preicfes3.1c6474f48d.js","js/paquetes/zuka-preicfes4.aefde7be58.js","js/paquetes/zuka-preicfes5.8edfb7a5c0.js"];
 const DATOS = ["js/paquetes/zuka-d-algebra.570c326f7f.js","js/paquetes/zuka-d-trig.26a1bc95f0.js","js/paquetes/zuka-d-calc.b7dc879e32.js","js/paquetes/zuka-d-geo.2a8dddbdb3.js","js/paquetes/zuka-d-euc.1a169c5355.js","js/paquetes/zuka-d-preuda.644306ff16.js","js/paquetes/zuka-d-preicfes.21e1d8de01.js","js/paquetes/zuka-d-otros.b96fdecd3a.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
@@ -35,7 +35,7 @@ const SHELL = [
 // bloquean la instalación. Sin esto la primera visita no las guarda (el SW aún no controla la página).
 const VOZ = 'zuka-voz-v2';
 const CDN_CACHE = 'zuka-cdn-v1';
-const VOZ_CDN = 'https://zukavoz.b-cdn.net';   // la misma dirección de EXPLORA_VOZ (js/explora.js)
+const VOZ_CDN = 'https://zukavozprueba.b-cdn.net';   // la misma dirección de EXPLORA_VOZ (js/explora.js)
 const DEV = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:|$)/.test(self.location.origin) && !/[?&]cache\b/.test(self.location.search || '');
 // «?sri»: dirección distinta de la que guardaron las versiones viejas, que pudieron guardar una copia opaca (sin CORS)
 // que el navegador rechazaría al comprobar la huella «integrity» de index.html.

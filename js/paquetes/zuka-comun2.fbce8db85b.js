@@ -2701,6 +2701,7 @@ XPD.hoja = (stage, p, s, api) => {
 //#archivo js/explora-voces.js
 // GENERADO por tools/subir-voz.js: no editar a mano. Lecciones narradas → su lista de audios en Bunny (EXPLORA_VOZ).
 const EXPLORA_VOCES = {
+  "icf-ma-base-1": "voz-181f34707e2a.json",
   "icf-ma-datos-1": "voz-731e1dfbbf53.json",
   "icf-ma-datos-2": "voz-bcff10db21d7.json",
   "icf-ma-datos-3": "voz-a5a8fb7e3bc1.json",

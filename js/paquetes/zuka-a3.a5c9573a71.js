@@ -15,7 +15,7 @@ const GVA_PRUEBAS = JSON.parse('[{"id":"geo-parcial-1","tipo":"parcial","n":1,"t
 // Va después de ui.js y antes de player.js (makePlayer llama a exploraPlayer).
 
 const EXPLORA = {};
-const EXPLORA_VOZ = 'https://zukavoz.b-cdn.net/';   // Bunny Storage (tools/subir-voz.js): <base><lección>/<lista de js/explora-voces.js>
+const EXPLORA_VOZ = 'https://zukavozprueba.b-cdn.net/';   // Bunny Storage (tools/subir-voz.js): <base><lección>/<lista de js/explora-voces.js>
 const XP_VOZ_PLAZO = 6000;   // si una frase no empieza a sonar en este tiempo, la explicación sigue con el tiempo de lectura
 
 // De dónde sale la voz de una lección, en orden: lo publicado en Bunny y, si no responde, la copia propia. Sin narración

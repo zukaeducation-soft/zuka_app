@@ -15,8 +15,8 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
-const ZONA = 'https://ny.storage.bunnycdn.com/zukavoz/';
-const CDN = 'https://zukavoz.b-cdn.net/';
+const ZONA = 'https://ny.storage.bunnycdn.com/zukavozprueba/';
+const CDN = 'https://zukavozprueba.b-cdn.net/';
 const VOCES = path.join(ROOT, 'js', 'explora-voces.js');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const espera = ms => new Promise(r => setTimeout(r, ms));
@@ -74,7 +74,7 @@ async function comprueba(id, nombre, huella) {
     catch (e) { por = e.message; await espera(1500 * k); continue; }
     const cors = r.headers.get('access-control-allow-origin');
     if (!r.ok) por = `responde ${r.status}`;
-    else if (cors !== '*') por = `sin CORS (añade ${path.extname(nombre).slice(1)} en CDN → zukavoz → Headers)`;
+    else if (cors !== '*') por = `sin CORS (añade ${path.extname(nombre).slice(1)} en CDN → zukavozprueba → Headers)`;
     else if (huella && sha(datos) !== huella) por = 'contenido distinto';
     else return datos;
     await espera(1500 * k);
