@@ -8,6 +8,7 @@ const PI_TEMARIO = {
     ['icf-ma-base', 'Operar sin Miedo', ['Enteros: deber y tener', 'Fracciones con barras', 'Decimales y el porcentaje como factor', 'Orden de operaciones y despeje'], 'álgebra y cálculo'],
     ['icf-ma-proporcion', 'Proporciones y Porcentajes', ['Razones y escalas', 'Porcentajes y cambios', 'Regla de tres directa e inversa', 'Tasas: velocidad, precio y moneda'], 'Álgebra y cálculo'],
     ['icf-ma-datos', 'Datos y Gráficas', ['Leer tablas y gráficas', 'Promedio, mediana y moda', 'Muestras y conclusiones'], 'Estadística'],
+    ['icf-ma-frecuencias', 'Contar y Graficar', ['Variables y frecuencias', 'Histogramas y líneas', 'Escoger y comparar gráficas'], 'Estadística'],
     ['icf-ma-azar', 'Conteo y Probabilidad', ['Sumar o multiplicar casos', 'Permutaciones y combinaciones', 'Probabilidad simple', 'Tablas y eventos dependientes'], 'Estadística'],
     ['icf-ma-potencias', 'Potencias, Raíces y Plano', ['Cuadrado y raíz cuadrada', 'Potencias de diez', 'El plano cartesiano'], 'álgebra y geometría'],
     ['icf-ma-medida', 'Áreas y Volúmenes', ['Perímetro y área', 'Figuras compuestas y círculos', 'Volumen y capacidad'], 'Geometría'],

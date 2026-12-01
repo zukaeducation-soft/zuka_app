@@ -1570,6 +1570,11 @@ const WORLDS = (() => {
       ${C(30, 34, 9, TEAL, 1.1)}${L('M24 40l12-12', TEAL, 1.3)}
       ${T(130, 30, 'word', INK, 6)}${A(130, 36, 130, 46, TEAL, .9)}${T(130, 56, 'meaning', INK, 5)}`) },
     // ---------- segundos mundos (spec 2026-11-25-preicfes-estructura) ----------
+    'icf-ma-frecuencias': { name: 'Contar y Graficar', art: plate('icf-ma-frecuencias', TEAL, `
+      ${[46, 51, 56, 61].map(x => L(`M${x} 24v18`, INK, 1)).join('')}${L('M43 38l21-10', TEAL, 1.2)}${T(54, 56, '5', TEAL, 9)}
+      ${L('M72 58h42', INK, .9)}${[[72, 46, 12], [82, 34, 24], [92, 22, 36], [102, 40, 18]].map(([x, y, h]) => `${F(`M${x} ${y}h10v${h}h-10z`, TEAL, .22)}${L(`M${x} ${y}h10v${h}h-10z`, TEAL, .9)}`).join('')}
+      ${L('M77 38l10-12 10-12 10 18', INK, .9)}${[[77, 38], [87, 26], [97, 14], [107, 32]].map(([x, y]) => D(x, y, 1.6, INK)).join('')}
+      ${T(30, 40, 'f', INK, 11)}${T(134, 40, '%', TEAL, 10)}`) },
     'icf-ma-cuentas': { name: 'Cuentas desde Cero', art: plate('icf-ma-cuentas', TEAL, `
       ${L('M46 22h28v28H46z', INK, .9)}${F('M46 22h28v28H46z', TEAL, .2)}${L('M53 22v28M60 22v28M67 22v28M46 29h28M46 36h28M46 43h28', INK, .35)}
       ${[82, 89, 96].map(x => L(`M${x} 22h4v28h-4z`, TEAL, 1)).join('')}${[104, 112].map(x => L(`M${x} 44h6v6h-6z`, INK, .9)).join('')}

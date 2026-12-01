@@ -5332,12 +5332,6 @@ const VV = (() => {
 //#archivo js/explora-det-icf-cn-herencia.js
 // Lecciones muy detalladas del mundo «icf-cn-herencia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
-//#archivo js/explora-det-icf-cn-materia.js
-// Lecciones muy detalladas del mundo «icf-cn-materia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-movimiento.js
-// Lecciones muy detalladas del mundo «icf-cn-movimiento» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-icf-cn-ondas.js
 // Lecciones muy detalladas del mundo «icf-cn-ondas» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
@@ -6873,14 +6867,8 @@ const VV = (() => {
 //#archivo js/explora-det-icf-ma-lineal.js
 // Lecciones muy detalladas del mundo «icf-ma-lineal» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
-//#archivo js/explora-det-icf-ma-medida.js
-// Lecciones muy detalladas del mundo «icf-ma-medida» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-icf-ma-numeros.js
 // Lecciones muy detalladas del mundo «icf-ma-numeros» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-ma-potencias.js
-// Lecciones muy detalladas del mundo «icf-ma-potencias» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
 //#archivo js/explora-det-icf-ma-proporcion.js
 // Lecciones muy detalladas del mundo «icf-ma-proporcion» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para

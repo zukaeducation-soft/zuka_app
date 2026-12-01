@@ -286,7 +286,7 @@
           ['Seis factores: un millón. No hace falta contar, basta mirar el exponente.', { e: 6 }, '$10^6 = 1\\,000\\,000$'],
           ['Y sin ningún factor, diez a la cero vale 1.', { e: 0 }, '$10^0 = 1$'],
         ], 'En una potencia de diez el exponente cuenta los ceros: $10^4 = 10\\,000$, y $10^0 = 1$.'),
-        xpHaz('potencia', 'Arrastra el exponente hasta **100 000**.', { base: 10, meta: 5, max: 7 }, '$10^5 = 100\\,000$: cinco ceros.')],
+        xpHaz('potencia', 'Arrastra el exponente hasta **diez millones**.', { base: 10, meta: 7, max: 8 }, '$10^7 = 10\\,000\\,000$: siete ceros.')],
     ],
     despues: [
       ['Más difícil: operar en notación científica',
