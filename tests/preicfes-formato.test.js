@@ -1,5 +1,5 @@
-// Preicfes · formato único de lección (spec 2026-11-30-preicfes-formato-unico): la explicación va en tres tramos con práctica entre
-// ellos, siete ejercicios en la lección, la pregunta A–D a la práctica tipo examen de los simulacros y lo demás al calentamiento del
+// Preicfes · formato único de lección (spec 2026-11-30-preicfes-formato-unico): la explicación va intercalada con la práctica,
+// siete ejercicios en la lección, la pregunta A–D a la práctica tipo examen de los simulacros y lo demás al calentamiento del
 // gimnasio. Cada componente sigue su ruta de prerrequisitos (PI_TEMARIO) y nada se pierde al repartir.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -11,40 +11,39 @@ const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const all = require('./load').enRepo(html).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|acceso|conceptos|gimnasio/.test(f));
 const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filter(f => !/voces/.test(f));
 const ctx = loadScripts(['js/art.js', ...all, ...exp, 'js/simulacros.js', 'js/simulacros-icf.js']);
-const C = get(ctx, 'COURSES').find(c => c.id === 'preicfes'), EXPLORA = get(ctx, 'EXPLORA'), xpTramo = get(ctx, 'xpTramo');
+const C = get(ctx, 'COURSES').find(c => c.id === 'preicfes'), EXPLORA = get(ctx, 'EXPLORA'), xpTramo = get(ctx, 'xpTramo'), xpRuta = get(ctx, 'xpRuta');
 const MUNDOS = get(ctx, 'PI_MUNDOS'), T = get(ctx, 'PI_TEMARIO');
 const lessons = () => C.units.flatMap(u => u.lessons.map(l => [u, l]));
 const original = id => MUNDOS.flatMap(u => u.lessons).find(l => l.id === id);
 
-test('la explicación de cada lección se parte en tres tramos seguidos que la cubren entera', () => {
+test('cada lección intercala la explicación con sus ejercicios y la cubre entera', () => {
   for (const [, l] of lessons()) {
-    const L = EXPLORA[l.id], tr = [0, 1, 2].map(t => xpTramo(L, t));
-    assert.ok(L.amplia?.cortes?.length === 2, `${l.id} sin cortes`);
-    assert.equal(tr[0][0], 0, l.id);
-    assert.equal(tr[2][1], L.pasos.length - 1, l.id);
-    tr.forEach(([a, b], t) => {
-      assert.ok(a <= b, `${l.id}: tramo ${t + 1} vacío`);
-      if (t) assert.equal(a, tr[t - 1][1] + 1, `${l.id}: tramo ${t + 1} no sigue al anterior`);
-      assert.equal(L.pasos[a].tipo, 'muestra', `${l.id}: el tramo ${t + 1} abre explicando`);
-      assert.notEqual(L.pasos[b].tipo, 'muestra', `${l.id}: el tramo ${t + 1} termina en «tu turno» o en el problema`);
+    const r = xpRuta(l), L = EXPLORA[l.id], partes = [r.clip, ...r.more].map(c => xpTramo(L, c.xp));
+    assert.ok(partes.length >= 4, `${l.id}: solo ${partes.length} partes`);
+    assert.equal(partes[0][0], 0, l.id);
+    assert.equal(partes.at(-1)[1], L.pasos.length - 1, l.id);
+    partes.forEach(([a, b], t) => {
+      assert.ok(a <= b, `${l.id}: parte ${t + 1} vacía`);
+      if (t) assert.equal(a, partes[t - 1][1] + 1, `${l.id}: la parte ${t + 1} no sigue a la anterior`);
+      assert.ok(L.pasos[a].tipo === 'muestra' || t === partes.length - 1, `${l.id}: la parte ${t + 1} abre explicando`);
     });
-    assert.equal(L.pasos[tr[2][1]].tipo, 'cierre', l.id);
     assert.equal(xpTramo(L, undefined).join(), `0,${L.pasos.length - 1}`);
   }
 });
 
-test('cada lección: siete ejercicios distintos repartidos dos, tres y dos entre los tramos', () => {
+test('cada lección: siete ejercicios distintos y nunca más de dos seguidos', () => {
   for (const [u, l] of lessons()) {
     const g = l.ex.map(e => e.game);
     assert.equal(l.ex.length, 7, `${l.id}: ${g}`);
     assert.equal(new Set(g).size, 7, `${l.id}: juego repetido`);
-    assert.equal(l.clip.xp, 0, l.id);
-    assert.equal(l.more.map(m => `${m.after}:${m.xp}`).join(), '2:1,5:2', l.id);
     assert.ok(!g.includes('opcion-examen'), `${l.id}: la A–D va al simulacro`);
     assert.ok(!l.ex.some(e => e.params.tiros), `${l.id}: el de movimiento va al gimnasio`);
-    if (['matematicas', 'ciencias'].includes(u.block)) assert.equal(g.slice(-2).join(), 'completa-solucion,caza-error', `${l.id}: la zona de examen cierra`);
-    const q = get(ctx, 'buildQueue')(l).map(t => (t.k === 'clip' ? `c${t.n}` : 'e')).join('');
-    assert.equal(q, 'c0eec1eeec2ee', `${l.id}: ${q}`);
+    const r = xpRuta(l), h = r.ex.map(e => e.game);
+    assert.equal([...h].sort().join(), [...g].sort().join(), `${l.id}: la ruta pierde ejercicios`);
+    if (['matematicas', 'ciencias'].includes(u.block)) assert.equal(h.slice(-2).join(), 'completa-solucion,caza-error', `${l.id}: la zona de examen cierra`);
+    const q = get(ctx, 'buildQueue')(r).map(t => (t.k === 'clip' ? 'c' : 'e')).join('');
+    assert.match(q, /^c/, l.id);
+    assert.ok(!/eee/.test(q), `${l.id}: ${q}`);
   }
 });
 

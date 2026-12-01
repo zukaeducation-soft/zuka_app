@@ -3,9 +3,9 @@
 // sus mundos. Va después de data.js: arma el curso con los mundos de js/courses/preicfes-*.js y lo pone en COURSES después del
 // Preuniversitario. Nace en borrador (supabase/migrations/20261120000001_curso_preicfes.sql) hasta la revisión docente.
 
-// Formato único de lección (spec 2026-11-30-preicfes-formato-unico): la explicación va en tres tramos y entre uno y otro se
-// practica; quedan siete ejercicios en la lección (dos, tres y dos). Lo que sale de la lección no se pierde: la pregunta A–D va a
-// la práctica tipo examen de los simulacros (`simu`) y los demás juegos, con el de movimiento, al calentamiento del gimnasio (`gym`).
+// Formato único de lección (spec 2026-11-30-preicfes-formato-unico): quedan siete ejercicios en la lección, que al abrirla se
+// intercalan con la explicación (xpRuta, js/explora.js). Lo que sale de la lección no se pierde: la pregunta A–D va a la
+// práctica tipo examen de los simulacros (`simu`) y los demás juegos, con el de movimiento, al calentamiento del gimnasio (`gym`).
 const PI_EN_LECCION = 7;
 const PI_ZONA = new Set(['completa-solucion', 'caza-error']);
 function piFormato(l) {
@@ -13,9 +13,7 @@ function piFormato(l) {
   const tiros = ex.filter(e => e.params?.tiros && !simu.includes(e) && !zona.includes(e));
   const juegos = ex.filter(e => !simu.includes(e) && !zona.includes(e) && !tiros.includes(e));
   const k = Math.max(1, PI_EN_LECCION - zona.length), queda = [...juegos.slice(0, k), ...zona];
-  const c2 = queda.length - Math.min(2, Math.max(1, queda.length - 2)), c1 = Math.max(1, Math.min(2, c2 - 1));
-  return { ...l, ex: queda, gym: [...juegos.slice(k), ...tiros], simu,
-    clip: { ...l.clip, xp: 0 }, more: [{ after: c1, xp: 1, scenes: [] }, { after: c2, xp: 2, scenes: [] }] };
+  return { ...l, ex: queda, gym: [...juegos.slice(k), ...tiros], simu };
 }
 // En el mapa, cada componente va en el orden de su ruta (PI_TEMARIO), no en el orden en que se cargan los archivos.
 const piOrden = (b, u) => PI_TEMARIO[b].findIndex(t => t[0] === u.world);
