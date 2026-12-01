@@ -1,5 +1,5 @@
 // Pistas: cada ejercicio puede llevar `hint`, un empujón que el estudiante abre si se atasca.
-// La lección 1.1 (alg-11) tiene el video de conceptos, el de ejemplos y luego sus ejercicios, todos con pista.
+// La lección 1.1 (alg-11) tiene sus ejercicios, todos con pista.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { loadScripts, get } = require('./load');
@@ -16,13 +16,13 @@ test('mc, num, ord y play aceptan { hint } al final', () => {
   assert.equal(mc('q', ['a'], 0, 'e').hint, undefined);
 });
 
-// Spec 2026-11-11-sistemas-numericos-desde-cero: alg-11 es la parte 1 (naturales y enteros), con su video
-// nuevo (N1) y luego sus ejercicios; mientras llega su ID de Bunny usa escenas de respaldo.
-test('alg-11: un solo video y luego todos los ejercicios', () => {
+// Spec 2026-11-11-sistemas-numericos-desde-cero. Desde el 2026-12-01 las lecciones no tienen video: alg-11 va directo a sus
+// ejercicios (la explicación es Explora, que no está en este contexto de prueba).
+test('alg-11: sin video, la cola trae solo sus ejercicios', () => {
   assert.ok(!l.more || l.more.length === 0, 'sin videos adicionales');
   const q = JSON.parse(JSON.stringify(buildQueue(l)));
-  assert.deepEqual(q[0], { k: 'clip', n: 0 });
-  assert.equal(q.length, l.ex.length + 1);
+  assert.equal(q.length, l.ex.length);
+  assert.ok(q.every(t => t.k === 'ex'), 'ninguna tarea es un video');
 });
 
 test('alg-11: todos sus ejercicios son juegos interactivos', () => {

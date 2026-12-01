@@ -2787,7 +2787,7 @@ GAMES['arbol-potencia'] = (() => {
 })();
 ;
 //#archivo js/games/preuda-cuentas-escena.js
-// Ejercicios de «Cuentas desde Cero» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
+// Ejercicios de «Las Cuatro Cuentas» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
 // la tabla, platos y grupos de la división, y puntos decimales. Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta) y
 // proposiciones-escena (XG.renglones, XG.frases). Todo lo que cambia entre una ronda y otra va en `params`.
 (() => {
@@ -2831,12 +2831,12 @@ GAMES['arbol-potencia'] = (() => {
   const funde = (v, p) => { const a = R(v.a), b = R(v.b); return [p.c + b, p.d + a - 10 * b, p.u - 10 * a]; };
   XG.figura('ct-funde-diez', {
     ini: () => ({ a: 0, b: 0 }),
-    manijas: p => [{ k: 'a', min: 0, max: 2, paso: 1, et: 'paquetes de diez sueltas', limita: v => p.u - 10 * v.a >= 0 && p.d + v.a - 10 * v.b >= 0 }, { k: 'b', min: 0, max: 2, paso: 1, et: 'paquetes de diez decenas', limita: v => p.d + v.a - 10 * v.b >= 0 }],
+    manijas: p => [{ k: 'a', min: 0, max: 2, paso: 1, et: 'paquetes de diez sueltas' }, { k: 'b', min: 0, max: 2, paso: 1, et: 'paquetes de diez decenas' }],
     ok: (v, p) => { const [, d, u] = funde(v, p); return u >= 0 && d >= 0 && u < 10 && d < 10; },
     sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
     texto: p => { const [c, d, u] = funde(GAMES['ct-funde-diez'].solve(p), p); return `${c} centenas, ${d} decenas y ${u} sueltas`; }, alto: () => 236, ms: 900, pie: 'Cambia cada grupo de diez por una pieza más grande.',
     dib(v, K, p, f) { const [c, d, u] = funde(v, p); return columnas(K, c, d, u) + [c, d, u].map((n, i) => K.t(COL[i], 134, n, 'b')).join('') + K.f(f, K.t(330, 134, 100 * c + 10 * d + u, 'b ta', 'end')); },
-    aviso: (v, p) => { const [, d, u] = funde(v, p); return u > 9 ? `Quedan ${u} sueltas: con diez de ellas se arma otra decena.` : `Quedan ${d} decenas: con diez de ellas se arma una centena.`; },
+    aviso: (v, p) => { const [, d, u] = funde(v, p); if (u < 0) return 'No hay tantas sueltas para armar esos paquetes.'; if (d < 0) return 'No hay tantas decenas para armar esos paquetes.'; return u > 9 ? `Quedan ${u} sueltas: con diez de ellas se arma otra decena.` : `Quedan ${d} decenas: con diez de ellas se arma una centena.`; },
     bien: (v, p) => { const [c, d, u] = funde(v, p); return `Ninguna columna pasa de 9: el número es ${100 * c + 10 * d + u}.`; },
   });
 
@@ -2950,7 +2950,7 @@ GAMES['arbol-potencia'] = (() => {
 
   // -------------------------------------------------------------------------------------------------------- pu-ct-3 · dividir
   XG.figura('ct-reparte-platos', {
-    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.max, paso: 1, et: 'galletas en cada plato', limita: v => v.a * p.k <= p.n }],
+    ini: () => ({ a: 0 }), manijas: p => [{ k: 'a', min: 0, max: p.max, paso: 1, et: 'galletas en cada plato' }],
     ok: (v, p) => v.a === Math.floor(p.n / p.k), sol: p => ({ a: Math.floor(p.n / p.k) }), texto: p => `${Math.floor(p.n / p.k)} por plato y sobran ${p.n % p.k}`, alto: () => 220, ms: 900, pie: 'Reparte lo máximo posible, igual en cada plato.',
     dib(v, K, p, f) {
       const a = R(v.a), w = Math.min(72, 320 / p.k), queda = p.n - a * p.k;
@@ -2962,7 +2962,7 @@ GAMES['arbol-potencia'] = (() => {
   });
 
   XG.figura('ct-arma-grupos', {
-    ini: () => ({ g: 0 }), manijas: p => [{ k: 'g', min: 0, max: p.max, paso: 1, et: 'grupos armados', limita: v => v.g * p.d <= p.n }],
+    ini: () => ({ g: 0 }), manijas: p => [{ k: 'g', min: 0, max: p.max, paso: 1, et: 'grupos armados' }],
     ok: (v, p) => v.g === Math.floor(p.n / p.d), sol: p => ({ g: Math.floor(p.n / p.d) }), texto: p => `${Math.floor(p.n / p.d)} grupos y sobran ${p.n % p.d}`, alto: () => 214, ms: 900, pie: 'Arma todos los grupos completos que se pueda.',
     dib(v, K, p, f) {
       const g = R(v.g);
@@ -3198,16 +3198,10 @@ GAMES['arbol-potencia'] = (() => {
     escena: p => `${regl(p, 'la regla')}<div class="os-gente">${p.gente.map((g, i) => `<div class="hj-t" data-k="${i}" role="button" tabindex="0" aria-pressed="false">${pic(g.pic)}<span>${esc(g.t)}</span></div>`).join('')}</div>${doc(p)}`,
     ayuda: 'Toca a cada persona que sí puede; otro toque la suelta.',
   });
-  // Dos negaciones sobre la misma idea se apagan juntas: entonces la frase se escribe en afirmativo.
-  function dicho(p, i, m) {
-    const va = p.va.filter(k => k.startsWith(`${i}.`)), fuera = m.filter(k => k.startsWith(`${i}.`));
-    if (va.length === fuera.length && va.every(k => fuera.includes(k))) return p.afirma[i];
-    return queda(p.cortadas[i], i, m);
-  }
   toca('apaga-negaciones', {
     modo: 'tacha', claves: claveF, texto: p => `Quedan así: ${p.afirma.join(' ')}`,
     escena: (p, T) => `${p.cortadas.map((f, i) => `<article class="hj-hoja os-larga"><p>${f.map((t, k) => T(`${i}.${k}`, t)).join(' ')}</p><p class="os-vivo" data-v="${i}" aria-live="polite"></p></article>`).join('')}${doc(p)}`,
-    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${dicho(p, i, s.m)}`; }),
+    vivo: (root, p, s) => p.cortadas.forEach((f, i) => { root.querySelector(`.os-vivo[data-v="${i}"]`).textContent = `Queda: ${queda(p.cortadas[i], i, s.m)}`; }),
     ayuda: 'Toca las dos negaciones que se cancelan en cada oración.',
   });
   hilos('caso-regla', {
@@ -3787,8 +3781,8 @@ GAMES['capas-operacion'] = (() => {
         { filas: [{ tex: '$66 + 18$', r: '84' }, { tex: '$52 - 34$', r: '18' }, { tex: '$200 + 9$', r: '209' }], fichas: ['84', '18', '209', '74', '22', '290'], pista: 'Revisa la que se lleva, el préstamo y las columnas.' },
         '66 + 18 = 84, 52 − 34 = 18 y 200 + 9 = 209.')],
     ['Ahora sí, un problema',
-      xpHaz('fichas', 'Una vendedora tiene 403 pesos y entrega 167. Después recibe 90. Pon cuánto queda al entregar, cuánto tiene al final y la comprobación.', {
-        slots: [{ x: 60, y: 58, w: 96, et: 'queda' }, { x: 170, y: 58, w: 96, et: 'al final' }, { x: 280, y: 58, w: 96, et: '236 + 167' }], fichas: ['236', '326', '403', '244', '146', '313'], meta: ['236', '326', '403'], alto: 106, pista: 'Entregar resta, recibir suma, y la comprobación devuelve lo del principio.' },
+      xpHaz('fichas', 'Una vendedora tiene 403 pesos y entrega 167. Después recibe 90. Pon cuánto queda al entregar, cuánto tiene al final y la suma que comprueba la resta.', {
+        slots: [{ x: 60, y: 58, w: 96, et: 'queda' }, { x: 170, y: 58, w: 96, et: 'al final' }, { x: 280, y: 58, w: 96, et: 'comprobación' }], fichas: ['236', '326', '403', '244', '146', '313'], meta: ['236', '326', '403'], alto: 106, pista: 'Entregar resta, recibir suma, y la comprobación devuelve lo del principio.' },
         '403 − 167 = 236, 236 + 90 = 326 y la comprobación 236 + 167 = 403.')],
   ], 'Piezas de 100, 10 y 1: se junta llevando, se quita prestando y se comprueba al revés.');
 
@@ -3829,9 +3823,9 @@ GAMES['capas-operacion'] = (() => {
   };
   // Multiplicación en columnas: a por b, con las filas parciales que se van mostrando.
   const colum = (a, b, p1, p2, tot) => (v, K) => {
-    let h = K.t(170, 18, v.t || '', 'ta') + K.t(230, 48, a, 'B', 'end') + K.t(230, 80, `× ${b}`, 'B', 'end') + K.l(130, 92, 244, 92);
-    h += K.f(v.k1, K.t(230, 120, p1, 'B', 'end')) + K.f(v.k2, K.t(230, 150, p2, 'B', 'end') + K.l(130, 160, 244, 160)) + K.f(v.k3, K.t(230, 188, tot, 'B to', 'end'));
-    h += K.f(v.k1, K.t(255, 118, v.e1 || '', 's tm', 'start')) + K.f(v.k2, K.t(255, 148, v.e2 || '', 's tm', 'start'));
+    let h = K.t(170, 18, v.t || '', 'ta') + K.t(230, 48, a, 'B', 'end') + K.t(230, 86, `× ${b}`, 'B', 'end') + K.l(130, 97, 244, 97);
+    h += K.f(v.k1, K.t(230, 124, p1, 'B', 'end')) + K.f(v.k2, K.t(230, 158, p2, 'B', 'end') + K.l(130, 167, 244, 167)) + K.f(v.k3, K.t(230, 196, tot, 'B to', 'end'));
+    h += K.f(v.k1, K.t(255, 122, v.e1 || '', 's tm', 'start')) + K.f(v.k2, K.t(255, 156, v.e2 || '', 's tm', 'start'));
     return h + K.t(70, 60, v.n || '', 's tg');
   };
   const V = { f: 0, c: 0, g: 0, t: '', r: '', n: '' };
@@ -3929,14 +3923,14 @@ GAMES['capas-operacion'] = (() => {
         fichas: ['100', '30', '50', '15', '195', '8', '180'], meta: ['100', '30', '50', '15', '195'], alto: 150, pista: 'Cada bloque es un lado por el otro; el total junta los cuatro.' },
         '100 + 30 + 50 + 15 = 195.')],
     ['Paso a paso: por columnas',
-      xpMira('dibujo', 'La forma escrita hace lo mismo que los bloques, **fila por fila**. Empecemos con 34 × 6.', { dib: colum(34, 6, 24, 180, 204), v: C0, alto: 205 }, [
+      xpMira('dibujo', 'La forma escrita hace lo mismo que los bloques, **fila por fila**. Empecemos con 34 × 6.', { dib: colum(34, 6, 24, 180, 204), v: C0, alto: 208 }, [
         ['34 son 30 y 4. El 6 multiplica a cada parte.', { t: '34 × 6' }],
         ['Primero las sueltas: 6 × 4 = 24.', { k1: 1, e1: '6 × 4' }],
         ['Luego las decenas: 6 × 30 = 180.', { k2: 1, e2: '6 × 30' }],
         ['Se suman las dos filas: 24 + 180 = 204.', { k3: 1, n: 'total' }],
         ['En la forma corta se escribe 4 y se lleva 2 para las decenas.', { n: 'llevo 2' }],
       ], 'Cada cifra multiplica por separado y las filas se suman.'),
-      xpMira('dibujo', 'Ahora con **dos cifras** abajo: 32 × 24. La cifra de las decenas vale diez veces más.', { dib: colum(32, 24, 128, 640, 768), v: C0, alto: 205 }, [
+      xpMira('dibujo', 'Ahora con **dos cifras** abajo: 32 × 24. La cifra de las decenas vale diez veces más.', { dib: colum(32, 24, 128, 640, 768), v: C0, alto: 208 }, [
         ['32 × 24: el 24 son 4 sueltas y 2 decenas.', { t: '32 × 24' }],
         ['Primera fila: 32 por las 4 sueltas, que da 128.', { k1: 1, e1: '32 × 4' }],
         ['Segunda fila: 32 por 20, no por 2. Da 640.', { k2: 1, e2: '32 × 20' }],
@@ -3981,7 +3975,7 @@ GAMES['capas-operacion'] = (() => {
         { filas: [{ tex: '$6 \\cdot 5$', r: '30' }, { tex: '$14 \\cdot 11$', r: '154' }, { tex: '$50 \\cdot 30$', r: '1500' }], fichas: ['30', '154', '1500', '11', '140', '150'], pista: 'Cuenta grupos, parte en bloques y mira los ceros.' },
         '30, 154 y 1500.')],
     ['Ahora sí, un problema',
-      xpHaz('fichas', 'En una bodega hay 18 estantes con 15 cajas cada uno. Ya salieron 5 estantes completos. Pon las cajas por estante usadas, los estantes que quedan y las cajas que quedan.', {
+      xpHaz('fichas', 'En una bodega hay 18 estantes con 15 cajas cada uno. Ya salieron 5 estantes completos. Pon las cajas que salieron, los estantes que quedan y las cajas que quedan.', {
         slots: [{ x: 60, y: 58, w: 96, et: 'salieron' }, { x: 170, y: 58, w: 96, et: 'quedan estantes' }, { x: 280, y: 58, w: 96, et: 'quedan cajas' }], fichas: ['75', '13', '195', '270', '23', '85'], meta: ['75', '13', '195'], alto: 106, pista: 'Multiplica los estantes por las cajas de cada uno, primero los que salieron y luego los que quedan.' },
         'Salieron 5 · 15 = 75; quedan 18 − 5 = 13 estantes y 13 · 15 = 195 cajas.')],
   ], 'Filas por columnas: se apoya en tablas fáciles, se parte en bloques y se estima el tamaño.');
@@ -4305,6 +4299,7 @@ GAMES['capas-operacion'] = (() => {
         ['A 0 décimas no se le quitan 4: se presta un entero.', { g: 0, n: 'quedan 9 y 10 décimas' }],
         ['A las 10 décimas que prestamos les quitamos 4 y quedan 6 décimas.', { n: '10 − 4 = 6 décimas' }],
         ['Y 9 menos 6 es 3. La devuelta es 3.6 mil.', { c: '3.6', n: 'devuelta: 3.6 mil' }],
+        ['Se entrega con piezas de 5, 1, 0.1 y 0.05 mil: primero la más grande.', { n: 'piezas: 5, 1, 0.1, 0.05' }],
       ], 'La devuelta es lo que pagas menos lo que vale, con los puntos alineados.'),
       xpHaz('casillas', 'Halla cada devuelta, en miles.',
         { filas: [{ tex: '$\\text{pagas 5, vale 3.7}$', r: '1.3' }, { tex: '$\\text{pagas 20, vale 12.25}$', r: '7.75' }], fichas: ['1.3', '7.75', '2.7', '8.25', '2.3'], pista: 'Escribe lo pagado con los mismos decimales y presta.' },
@@ -4344,7 +4339,7 @@ GAMES['capas-operacion'] = (() => {
       xpMira('dibujo', 'Si algo no se reparte justo, lo que sobra se **cambia por décimas** y se sigue.', { dib: frase, v: F0, alto: 195 }, [
         ['Repartimos 15 mil entre 4 personas.', { t: 'repartir 15 entre 4', a: '15 ÷ 4' }],
         ['A cada una 3 enteros: se usan 12 y sobran 3.', { b: '3 y sobran 3' }],
-        ['Los 3 enteros son 30 décimas: 7 por persona y sobran 2.', { b: '30 décimas: 7 c/u', n: 'sobran 2 décimas' }],
+        ['Los 3 enteros son 30 décimas: 7 por persona y sobran 2.', { b: '30 décimas: 7 cada una', n: 'sobran 2 décimas' }],
         ['Las 2 décimas son 20 centésimas: 5 por persona.', { b: '20 centésimas: 5', n: 'ya no sobra nada' }],
         ['Juntamos lo de cada persona: 3 enteros, 7 décimas y 5 centésimas, o sea 3.75 mil.', { c: '3.75' }],
       ], 'Cada vez que sobre algo, se vuelve diez veces más en piezas diez veces más pequeñas.'),

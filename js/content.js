@@ -38,12 +38,13 @@ const sld = (q, o) => ({ type: 'slider', q, ...o });
 // Minijuego de p5.js (js/games/<game>.js); params depende de cada juego.
 const play = (game, q, params, explain, extra = {}) => ({ type: 'play', game, q, params, explain, ...extra });
 
-// Videos de una lección: el principal (clip) y, si hay, sus partes siguientes (more).
-const clipsOf = l => [l.clip, ...(l.more || [])];
+// Las lecciones ya no tienen video (desde el 2026-12-01): su explicación es la interactiva (Explora, js/explora.js).
+// Sin ella no hay nada que mostrar antes de los ejercicios. En Preicfes y Preuniversitario, xpRuta reparte esa explicación en
+// partes con `xp` (van en `more`); los videos sueltos de `more` no se muestran.
+const clipsOf = l => (typeof EXPLORA === 'undefined' || !EXPLORA[l.id] ? [] : [l.clip, ...(l.more || []).filter(m => m.xp != null)]);
 
-// Orden de las tareas de una lección: { k: 'clip', n } (índice en clipsOf) y { k: 'ex', i }.
-// Un video de `more` con `after: n` va justo antes del ejercicio n (o al final si n ≥ ex.length);
-// los demás videos van tras el principal, en su orden.
+// Orden de las tareas de una lección: { k: 'clip', n } (índice en clipsOf: la explicación) y { k: 'ex', i }.
+// Una parte de explicación con `after: n` va justo antes del ejercicio n (o al final si n ≥ ex.length).
 // Gesto de la lección: se pasa del video a los ejercicios deslizando en vertical, como al hacer scroll.
 // El dedo sube → 'next'; el dedo baja → 'prev' (el video anterior). En un ejercicio el gesto vertical es
 // primero para desplazar el contenido: solo cuenta arriba del todo (volver) o, ya respondido, al final (seguir).

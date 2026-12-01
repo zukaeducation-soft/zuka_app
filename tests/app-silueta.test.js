@@ -28,5 +28,7 @@ test('late con opacidad, quieta con «reducir movimiento», colores del tema', (
   assert.ok(i > 0);
   assert.match(s, /@keyframes sk-late \{[^}]*opacity/);
   assert.match(s, /prefers-reduced-motion: reduce\) \{[^}]*\.sk[^}]*animation: none/);
-  assert.doesNotMatch(s.split('\n').slice(0, 20).join('\n'), /#[0-9a-f]{3,8}\b/i);
+  // Solo la sección de la silueta: hasta el siguiente encabezado (después van colores de marca, otra sección).
+  const fin = s.indexOf('\n/* ', 5);
+  assert.doesNotMatch(fin > 0 ? s.slice(0, fin) : s, /#[0-9a-f]{3,8}\b/i);
 });
