@@ -37,11 +37,11 @@
   ], 'Presente simple: costumbres; -s con he, she, it; do y does para preguntar y negar.');
 
   xpAmplia('icf-en-verbos-1', {
-    conecta: 'icf-en-avisos-2',
+    conecta: 'icf-en-palabras-4',
     desde: [
       ['Desde cero: lo que se hace siempre',
         xpMira('hoja', 'Para lo que pasa **todos los días** o por costumbre se usa el **presente simple**.', { paras: [['I', 'get up', 'early.'], ['We', 'eat', 'rice.'], ['They', 'play', 'football.']] }, [
-          ['En la lección de palabras viste cómo describir. Ahora, lo de cada día.', {}],
+          ['En la lección anterior viste actividades como «play» y «read». Ahora, lo de cada día.', {}],
           ['«I get up early»: yo me levanto temprano.', { luz: [0, 1, 2] }],
           ['«We eat rice»: nosotros comemos arroz.', { luz: [3, 4, 5] }],
           ['«They play football»: ellos juegan fútbol.', { luz: [6, 7, 8] }],

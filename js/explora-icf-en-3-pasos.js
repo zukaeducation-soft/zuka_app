@@ -2,11 +2,11 @@
 // empieza desde cero, sube hasta lo más difícil y termina mostrando cómo lo pregunta el examen (un texto con huecos, A–D).
 {
   xpAmplia('icf-en-gramatica-1', {
-    conecta: 'icf-en-verbos-3',
+    conecta: 'icf-en-avisos-2',
     desde: [
       ['Desde cero: el verbo cambia con el tiempo',
         xpMira('hoja', 'Antes de todo: en inglés el **mismo verbo** cambia un poquito según el día del que hablas.', { paras: [['Today', 'I walk', 'to school.'], ['Yesterday', 'I walked', 'to school.'], ['Tomorrow', 'I will walk', 'to school.']] }, [
-          ['En la lección de ayer viste «-ed» y «went»: así se cuenta el pasado.', {}],
+          ['En el mundo de los verbos viste «-ed» y «went»: así se cuenta el pasado.', {}],
           ['Aquí se arma la idea completa: el verbo cambia según el día.', {}],
           ['Hoy: «walk», el verbo tal cual.', { luz: [0, 1], nota: { 0: 'presente' } }],
           ['Ayer: se le pega «-ed» y queda «walked».', { luz: [3, 4], nota: { 1: 'pasado' } }],

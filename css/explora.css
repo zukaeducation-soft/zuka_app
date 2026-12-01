@@ -242,6 +242,79 @@
   .xv-flota, .xv-late, .xd .xv-fluye, .xv-gira, .xv-orbita, .xv-vibra, .xv-vaiven, .xv-p, .lesson:is([data-leccion^="icf-ma-"], [data-leccion^="icf-cn-"]) .hj-mira .hj-p { animation: none; }
 }
 
+/* ---- Inglés «Everyday Words» (js/games/icf-palabras-escena.js): pictogramas y escenas. Los colores de los dibujos son parte
+   de lo que muestran (la manzana es roja); la línea toma el color del tema. ---- */
+.ew-pic { width: 44px; height: 44px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ew-pic .ew-rojo { fill: #e0535b; } .ew-pic .ew-verde { fill: #4caf6d; } .ew-pic .ew-amarillo { fill: #f2c94c; }
+.ew-pic .ew-blanco { fill: color-mix(in srgb, #fff 62%, var(--card)); } .ew-pic .ew-crema { fill: #ecd9ae; } .ew-pic .ew-cafe { fill: #b07a47; }
+.ew-pic .ew-azul { fill: #5a9fe0; } .ew-pic .ew-naranja { fill: #f29b38; } .ew-pic .ew-morado { fill: #a978c9; }
+.ew-pic .ew-fill { fill: color-mix(in srgb, var(--c) 22%, var(--card)); }
+.ew-pic.ew-t-red .ew-fill { fill: #d8343f; } .ew-pic.ew-t-blue .ew-fill { fill: #2f6fd6; } .ew-pic.ew-t-green .ew-fill { fill: #2f9a55; }
+.ew-pic.ew-t-yellow .ew-fill { fill: #f4cc2f; } .ew-pic.ew-t-black .ew-fill { fill: #15171c; } .ew-pic.ew-t-white .ew-fill { fill: #ffffff; }
+.ew-pic.ew-t-brown .ew-fill { fill: #8a5a2e; } .ew-pic.ew-t-grey .ew-fill { fill: #8d949e; } .ew-pic.ew-t-pink .ew-fill { fill: #f08cc0; }
+.hj-dibujo { display: grid; justify-items: center; gap: 2px; min-width: 68px; max-width: 100%; padding: 5px 6px; text-align: center; }
+.hj-dibujo small { font-size: 12px; line-height: 1.2; overflow-wrap: anywhere; }
+.ew-estante { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ew-estante section, .ew-lugares section { display: grid; justify-items: center; align-content: start; gap: 4px; min-width: 0; padding: 8px 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.ew-estante small, .ew-lugares small { font-size: 13px; line-height: 1.25; text-align: center; }
+.ew-estante .hj-z, .ew-lugares .hj-z { width: 100%; }
+.ew-lugares { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ew-lugares.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ew-lugares .hj-dentro { justify-content: center; min-height: 64px; }
+.ew-lugares.n3 .hj-f { min-width: 0; padding: 5px 4px; font-size: 13px; }
+.ew-globo { padding: 8px 10px; border: 1px solid var(--line); border-radius: 14px 14px 14px 3px; background: var(--card); }
+.ew-globo.der { border-radius: 14px 14px 3px 14px; }
+.ew-globo small { font-size: 13px; color: var(--mute); }
+.ew-globo p { margin: 6px 0 0; line-height: 2.8; }
+.ew-globo .hj-z.en-linea { min-width: 74px; }
+.ew-figura { position: relative; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 340 / 300; min-height: 300px; }
+.ew-figura > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ew-muneco { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ew-muneco circle:first-child { fill: var(--card); }
+.ew-ojo { fill: var(--ink); stroke: none; }
+.ew-guia { fill: none; stroke: var(--mute); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.ew-punto { fill: var(--c); stroke: var(--bg); stroke-width: 1.5; }
+.ew-sitio { position: absolute; width: 30%; transform: translateY(-50%); }
+.ew-sitio.izq { left: 0; } .ew-sitio.der { right: 0; }
+.ew-sitio .hj-dentro { justify-content: center; }
+.ew-sitio .hj-f { min-width: 0; width: 100%; padding: 4px; font-size: 13px; text-align: center; }
+.ew-sitio .hj-dibujo .ew-pic { width: 30px; height: 30px; }
+.ew-calle { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-items: end; border-bottom: 3px solid var(--mute); }
+.ew-calle section { display: grid; justify-items: stretch; gap: 4px; min-width: 0; text-align: center; }
+.ew-calle .hj-f { width: 100%; min-width: 0; padding: 5px 2px; font-size: 12px; text-align: center; overflow-wrap: anywhere; }
+.ew-calle small { font-size: 13px; color: var(--mute); }
+.ew-edif { width: 100%; max-width: 80px; margin: 0 auto; fill: none; stroke: var(--ink); stroke-width: 2; }
+.ew-edif .ew-blanco { fill: color-mix(in srgb, var(--c) 14%, var(--card)); }
+.ew-pie { margin: 0; font-size: 13px; text-align: center; color: var(--mute); }
+.ew-tiquete { display: grid; gap: 6px; padding: 10px 12px; border: 1.5px dashed var(--c-ink); border-radius: 14px; background: var(--card); }
+.ew-tiquete header { display: flex; align-items: center; gap: 10px; }
+.ew-tiquete > div, .ew-agenda > div { display: grid; grid-template-columns: minmax(96px, 40%) minmax(0, 1fr); align-items: center; gap: 8px; }
+.ew-tiquete span, .ew-agenda span { font-size: 14px; font-weight: 600; }
+.ew-agenda { display: grid; gap: 8px; }
+.ew-agenda .hj-dibujo { grid-auto-flow: column; justify-content: start; gap: 8px; }
+.ew-objetos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ew-objeto { display: grid; justify-items: center; gap: 4px; padding: 12px 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 14px; text-align: center; cursor: pointer; }
+.ew-repisa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ew-prod, .ew-lleva, .ew-prenda { display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; padding: 6px 3px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 12px/1.2 var(--font); cursor: pointer; }
+.ew-canasta { padding: 8px; border: 2px solid var(--c-ink); border-top-width: 6px; border-radius: 6px 6px 22px 22px; }
+.ew-canasta b { display: block; font-size: 14px; }
+.ew-canasta > div { display: flex; flex-wrap: wrap; gap: 6px; min-height: 52px; margin-top: 6px; align-items: center; }
+.ew-canasta em { font-style: normal; font-size: 13px; color: var(--mute); }
+.ew-lleva { grid-template-columns: auto auto auto; gap: 6px; padding: 4px 8px; }
+.ew-lleva .ew-pic { width: 28px; height: 28px; }
+.ew-lleva i { font: 600 14px/1 var(--display); font-style: normal; }
+.ew-prendas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ew-prenda .ew-pic { width: 62px; height: 62px; }
+.ew-prenda.over { border-color: var(--c-ink); }
+.ew-tarros { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ew-tarro { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: var(--card); cursor: grab; touch-action: none; }
+.ew-tarro i { width: 28px; height: 28px; border: 1.5px solid var(--ink); border-radius: 50%; }
+.ew-tarro.hj-sel { border: 3px solid var(--c-ink); }
+.ew-tarro.lift { opacity: .3; }
+.ew-t-red i { background: #d8343f; } .ew-t-blue i { background: #2f6fd6; } .ew-t-green i { background: #2f9a55; } .ew-t-yellow i { background: #f4cc2f; }
+.ew-t-black i { background: #15171c; } .ew-t-white i { background: #ffffff; } .ew-t-brown i { background: #8a5a2e; } .ew-t-grey i { background: #8d949e; } .ew-t-pink i { background: #f08cc0; }
+.hj-fin .ew-prod, .hj-fin .ew-lleva, .hj-fin .ew-prenda, .hj-fin .ew-objeto { cursor: default; }
+
 /* ---- escena «conjunto» (alg-0a): membrana y fichas que se arrastran ---- */
 .xc { position: relative; width: 100%; max-width: 440px; height: 196px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   transition: height .35s cubic-bezier(.2,.8,.2,1); }

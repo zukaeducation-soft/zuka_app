@@ -29,10 +29,10 @@ test('el mundo base abre Inglés, con sus cuatro lecciones del temario y su lám
   assert.ok(get(ctx, 'WORLDS')['icf-en-base'].art.includes('data-style="neon"'));
 });
 
-test('la ruta sigue: la base empieza desde cero y los avisos recuerdan las órdenes', () => {
+test('la ruta sigue: la base empieza desde cero y las palabras de todos los días recuerdan las órdenes', () => {
   assert.equal(EXPLORA['icf-en-base-1'].amplia.conecta, null);
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
-  assert.equal(EXPLORA['icf-en-avisos-1'].amplia.conecta, 'icf-en-base-4');
+  assert.equal(EXPLORA['icf-en-palabras-1'].amplia.conecta, 'icf-en-base-4');
 });
 
 test('instrucciones, pistas, explicaciones y avisos van en español', () => {
