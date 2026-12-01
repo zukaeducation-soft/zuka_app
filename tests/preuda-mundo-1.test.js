@@ -12,7 +12,8 @@ const html = require('./load').htmlRepo(), sw = require('./load').shell(true);
 const all = require('./load').enRepo(html).filter(f => /content|games\/|courses\/|data\.js|worlds|guia/.test(f));
 const ctx = loadScripts(all);
 const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES');
-const U = get(ctx, 'COURSES').find(c => c.id === 'preuda').units[0];
+// El mundo de Cálculo Mental (antes el primero; desde «Las Cuatro Cuentas» es el segundo del componente).
+const U = get(ctx, 'COURSES').find(c => c.id === 'preuda').units.find(u => u.world === 'pu-calculo');
 // Juegos en movimiento (algo corre, vuela o se desliza solo): van de último.
 const MOVING = ['lanza-ficha', 'lanza-fraccion', 'lanza-porciento', 'lanza-potencia', 'salta-signos', 'carrera-fracciones', 'vuela-precios', 'serpiente-orden', 'buzo-enteros', 'dispara-inverso', 'rompe-cambios', 'corta-proporciones'];
 // Desde el 2026-11-20 (spec preuda-razonamiento-diez) cada lección cierra con la zona de examen, después del juego en movimiento.

@@ -265,6 +265,12 @@ const WORLDS = (() => {
       ${T(100, 46, 'T(e₁)', INK, 5.5, 'start')}${T(84, 20, 'T(e₂)', VIOLET, 5.5)}`) },
 
     // ---------- Preuniversitario UdeA · Razonamiento lógico ----------
+    'pu-cuentas': { name: 'Las Cuatro Cuentas', art: plate('pu-cuentas', TEAL, `
+      ${[0, 1, 2].map(i => [0, 1, 2, 3].map(j => L(`M${46 + j * 8} ${22 + i * 8}h6v6h-6z`, i === 2 ? TEAL : INK, .8)).join('')).join('')}
+      ${F('M46 38h30v6h-30z', TEAL, .3)}${T(61, 56, '3 × 4', INK, 6.5)}
+      ${T(100, 28, '47', INK, 9)}${T(100, 41, '+ 38', INK, 9)}${L('M88 46h24', INK, .9)}${T(101, 58, '85', TEAL, 10)}
+      ${C(92, 15, 4.5, TEAL, .9)}${T(92, 17.5, '1', TEAL, 6)}
+      ${T(28, 40, '÷', TEAL, 13)}${T(132, 40, '0.5', INK, 9)}${A(60, 68, 100, 68, TEAL, .9)}`) },
     'pu-calculo': { name: 'Cálculo Mental', art: plate('pu-calculo', TEAL, `
       ${L('M50 22h60M50 58h60', INK, .8)}${T(80, 34, '8 − 2·(5 − 7)²', INK, 8)}
       ${A(80, 40, 80, 48, TEAL, 1)}${T(80, 55, '= 0', TEAL, 9)}

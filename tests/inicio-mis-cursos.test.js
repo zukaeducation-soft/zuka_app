@@ -54,7 +54,7 @@ test('el nivel que lleva el estudiante: el mundo abierto, o el de la lección qu
   const courseLevelUi = get(ctx, 'courseLevelUi');
   const s = (done, openWorld = null) => ({ done, open: openWorld });
   assert.equal(courseLevelUi(PU, null, s({})), 0);
-  assert.equal(courseLevelUi(PU, null, s({ 'pu-cm-1': true, 'pu-cm-2': true, 'pu-cm-3': true, 'pu-cm-4': true })), 1, 'mundo 1 terminado: el mundo 2');
+  assert.equal(courseLevelUi(PU, null, s({ 'pu-ct-1': true, 'pu-ct-2': true, 'pu-ct-3': true, 'pu-ct-4': true })), 1, 'mundo 1 terminado: el mundo 2');
   assert.equal(courseLevelUi(PU, null, s({}, 5)), 5, 'dentro de un mundo, ese mundo');
   const lec = PU.units.findIndex(u => u.block === 'lectura');
   assert.equal(courseLevelUi(PU, PU.blocks.find(b => b.id === 'lectura'), s({})), lec, 'con un componente abierto, su primer mundo pendiente');

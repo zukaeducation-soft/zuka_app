@@ -16,13 +16,13 @@ test('Rough.js viene con la app, con su licencia, antes del boceto', () => {
   assert.ok(shell().includes("'js/vendor/rough.min.js'") && shell().includes("'js/boceto.js'"));
 });
 
-test('se aplica a los 16 mundos de Razonamiento lógico, no a la lectura ni a otros cursos', () => {
+test('se aplica a los 17 mundos de Razonamiento lógico, no a la lectura ni a otros cursos', () => {
   const B = get(loadScripts(['js/boceto.js']), 'BOCETO');
   assert.strictEqual(B.on, true);
   assert.strictEqual(B.encuadra, true);
   const raz = fs.readFileSync(path.join(ROOT, 'js/courses/preuda-razonamiento.js'), 'utf8');
   const mundos = [...new Set([...raz.matchAll(/'(pu-[a-z]{2}-)\d/g)].map(m => m[1]))];
-  assert.strictEqual(mundos.length, 16);
+  assert.strictEqual(mundos.length, 17);
   for (const m of mundos) assert.ok(B.aplica(m + '1'), m);
   const lec = fs.readFileSync(path.join(ROOT, 'js/courses/preuda-lectura.js'), 'utf8');
   for (const m of new Set([...lec.matchAll(/'(pu-[a-z]{2}-)\d/g)].map(x => x[1]))) assert.ok(!B.aplica(m + '1'), m);
