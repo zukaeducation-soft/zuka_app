@@ -88,3 +88,17 @@ cuáles solo adornan.
 
 Los dos robots quedan vacíos a 375 y a 1440 px, en claro y oscuro. No se revisaron con robot: evaluaciones, clips, la
 entrada con código, las hojas emergentes ni la portada pública.
+
+## Portada pública, entrada con código, hojas y evaluación (2026-12-01)
+
+Los clips no van en la app por ahora (decisión del usuario): no se revisaron.
+
+- **Portada** (`css/presentacion.css`, `js/presentacion.js`): tenía su propia capa de azul `#0b5ed7`, lima `#a3e635` y negro
+  `#07080f`. Pasó a la gama: azul `#0066ff`, lima `#78e600`, cian `#00c9ef` y azul profundo `#082344` donde iba negro
+  (`--hz-tinta` incluido; `--hz-noche` no cambia). El rótulo de la franja de colegios daba 2.78 : 1 (azul sobre azul noche):
+  ahora va en lima.
+- **Entrada con código, hoja de racha, hoja de la evaluación, Ajustes y una evaluación en curso**: sin colores fuera de la
+  gama. Único hallazgo: el rojo de relleno usado como letra daba 4.16 : 1 en claro («Reiniciar progreso», fichas marcadas
+  como error); ahora usa `--bad-ink`.
+
+Robots vacíos en claro y oscuro: portada a 1440 y 375 px; entrada, hojas, Ajustes y evaluación a 1440 px.

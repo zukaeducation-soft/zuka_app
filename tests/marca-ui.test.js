@@ -134,3 +134,12 @@ test('las demás vistas: personaje, adornos y juegos de la lección en la gama; 
   assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);
   for (const f of ['tests/robot-gama.js', 'tests/robot-contraste.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
 });
+
+test('portada, entrada, hojas y evaluación: la portada usa la gama oficial y el rojo como letra usa su tinta', () => {
+  const pz = read('css/presentacion.css').toLowerCase();
+  for (const viejo of ['#a3e635', '#0b5ed7', '#7afb1f', '#0045fa', '#002454', '#07080f', '#6fd3ff']) assert.ok(!pz.includes(viejo), `la portada ya no usa ${viejo}`);
+  for (const c of ['#78e600', '#0066ff', '#082344']) assert.ok(pz.includes(c), `la portada usa ${c}`);
+  assert.ok(ratio('#78e600', '#001634') >= 4.5, 'rótulo de colegios sobre azul noche');
+  assert.ok(ratio('#ffffff', '#0066ff') >= 4.5 && ratio('#082344', '#78e600') >= 4.5);
+  assert.match(css, /\.set-row\.danger b, \.btn\.danger[^{]*\{ color: var\(--bad-ink\); \}/);
+});

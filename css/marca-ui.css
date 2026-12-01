@@ -405,6 +405,10 @@ h3 { font-weight: 600; }
   :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row):active { scale: none; }
 }
 
+/* el rojo como letra usa su tinta (en claro, --bad daba 4.16 : 1 en «Reiniciar progreso» y en fichas marcadas como error) */
+.set-row.danger b, .btn.danger, .xc-chip.bad, .xg-dos .xp-coin.bad b, .hj-tacha .hj-t.hj-mal { color: var(--bad-ink); }
+.set-row.danger .i { color: var(--bad-ink); }
+
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }
   .hm .hc-card, .btn { transition: none; }

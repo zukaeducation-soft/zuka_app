@@ -5,7 +5,7 @@ const capa = css.slice(css.indexOf('/* ---- Capa Holcim'));
 
 test('la capa existe y va al final, para mandar sobre lo anterior', () => {
   assert.ok(css.indexOf('/* ---- Capa Holcim') > 0, 'falta la capa');
-  assert.match(capa, /--hz-noche: #001634/); assert.match(capa, /--hz-tinta: #002454/);
+  assert.match(capa, /--hz-noche: #001634/); assert.match(capa, /--hz-tinta: #082344/);
 });
 
 test('barra azul noche con letras blancas y el logo con su palabra blanca', () => {
