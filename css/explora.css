@@ -1107,3 +1107,22 @@
 .lab-svg .lab-total { font-weight: 600; font-variant-numeric: tabular-nums; }
 .lab-lugares.lab-cargas, .lab-lugares.lab-tramos { gap: 6px; }
 .xg .lab-cargas .xp-chip, .xg .lab-tramos .xp-chip { min-width: 72px; padding: 0 10px; }
+
+/* Reactivo límite: el reactor, las moléculas (un color por átomo) y un deslizador de moles por reactivo. */
+.lab-reactor { fill: color-mix(in srgb, var(--mute) 10%, transparent); stroke: var(--mute); stroke-width: 1.4; }
+.lab-div { stroke: var(--mute); stroke-width: 1; stroke-dasharray: 4 4; }
+.lab-moles { pointer-events: none; }
+.lab-at { stroke: var(--ink); stroke-width: 1; }
+.lab-at.H { fill: var(--ink); stroke: var(--mute); }
+:root[data-theme="light"] .lab-at.H { fill: var(--card); stroke: var(--ink); }
+.lab-at.O { fill: var(--bad); }
+.lab-at.C { fill: var(--mute); }
+.lab-at.N { fill: var(--c); }
+.lab-at.Cl { fill: var(--ok); }
+.lab-at.S { fill: var(--gold); }
+.lab-svg .lab-form { text-anchor: start; font-weight: 600; }
+.lab-svg .lab-cuanto { text-anchor: end; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-svg .lab-masa-t { font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-n-a, .lab-n-b { cursor: grab; }
+.lab-menos-a, .lab-menos-b, .lab-mas-a, .lab-mas-b { cursor: pointer; }
+.lab-tabla th small { display: block; font-size: 12px; font-weight: 400; }
