@@ -2856,6 +2856,59 @@ const COURSE_ALGEBRA = {
   for (const [w, e] of Object.entries(EXAM)) U(w).exam = { id: e.id, title: e.title, minutes: 12, items: e.items.map(([lesson, review, ex]) => ({ lesson, review, ex })) };
 })();
 ;
+//#archivo js/courses/aritmetica-base.js
+// Curso de Aritmética, mundos propios (spec 2026-12-01-aritmetica-mundos): operaciones, divisibilidad, signos, fracciones,
+// decimales, logaritmos y medidas. Cada mundo vive en js/courses/aritmetica-<mundo>.js y hace ARI_MUNDOS.push(ARI.mundo(…));
+// js/curso-aritmetica.js los pone en el curso junto a los cuatro que salieron de Álgebra. Va después de preicfes-base.js:
+// los ejercicios se escriben con los mismos ayudantes (x, guion, leccion). ARI_HECHOS lista los mundos terminados.
+const ARI_MUNDOS = [];
+const ARI_HECHOS = [];
+// Temario de los mundos propios: [mundo, título, [lecciones]]. Los ids de lección son <mundo>-1, -2…
+const ARI_TEMARIO = [
+  ['ari-operar', 'Operaciones con Naturales', ['El sistema decimal y el redondeo', 'Sumar y restar', 'Multiplicar', 'Dividir: cociente y residuo', 'El orden de las operaciones']],
+  ['ari-divisibilidad', 'Divisibilidad y Primos', ['Múltiplos y divisores', 'Criterios de divisibilidad', 'Números primos y factorización', 'Máximo común divisor', 'Mínimo común múltiplo']],
+  ['ari-signos', 'Números con Signo', ['Negativos, orden y valor absoluto', 'Sumar y restar con signos', 'Multiplicar y dividir con signos']],
+  ['ari-fracciones', 'Fracciones', ['Qué es una fracción', 'Equivalentes, simplificar y comparar', 'Sumar y restar fracciones', 'Multiplicar y dividir fracciones', 'Problemas con fracciones']],
+  ['ari-decimales', 'Decimales', ['Décimas, centésimas y milésimas', 'Sumar y restar decimales', 'Multiplicar y dividir decimales', 'Fracciones, decimales y notación científica']],
+  ['ari-logaritmos', 'Logaritmos desde Cero', ['Qué es un logaritmo', 'Leyes de los logaritmos', 'Potencias, raíces y logaritmos juntos']],
+  ['ari-medidas', 'Magnitudes y Medidas', ['Longitud, masa y capacidad', 'Área y volumen', 'Tiempo y velocidad']],
+];
+const ARI = (() => {
+  const KIND = 'Aritmética';
+  // Mundo con su evaluación: items = [[lección, nota de repaso, ejercicio]]; 1.5 minutos por pregunta.
+  const mundo = (world, lessons, items) => {
+    const fila = ARI_TEMARIO.find(t => t[0] === world), order = lessons.map(l => l.id);
+    const exam = { id: `exam-${world}`, title: `Evaluación · ${fila[1]}`, minutes: 0, items: items.map(([lesson, review, ex]) => ({ lesson, review,
+      ex: { ...ex, kind: ex.kind || KIND, canvasGuide: true, exam: true, params: { ...ex.params, autoDemo: false } } })) };
+    exam.items.sort((a, b) => order.indexOf(a.lesson) - order.indexOf(b.lesson));
+    exam.minutes = Math.max(8, Math.ceil(exam.items.length * 1.5));
+    ARI_HECHOS.push(world);
+    return { world, title: fila[1], lessons, exam };
+  };
+  return { ...ICF, mundo, KIND };
+})();
+;
+//#archivo js/courses/aritmetica-operar.js
+// Lecciones y evaluación del mundo ari-operar de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-divisibilidad.js
+// Lecciones y evaluación del mundo ari-divisibilidad de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-signos.js
+// Lecciones y evaluación del mundo ari-signos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-fracciones.js
+// Lecciones y evaluación del mundo ari-fracciones de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-decimales.js
+// Lecciones y evaluación del mundo ari-decimales de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-logaritmos.js
+// Lecciones y evaluación del mundo ari-logaritmos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/courses/aritmetica-medidas.js
+// Lecciones y evaluación del mundo ari-medidas de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
 const COURSES = [COURSE_ALGEBRA];
 ;
 //#archivo js/courses/sin-escribir.js
@@ -5351,21 +5404,25 @@ const AP = (() => {
 }
 ;
 //#archivo js/curso-aritmetica.js
-// Curso de Aritmética (spec 2026-12-01-curso-aritmetica): los mundos de números salen de Álgebra y forman su propio curso.
+// Curso de Aritmética (specs 2026-12-01-curso-aritmetica y 2026-12-01-aritmetica-mundos): los mundos de números que salen
+// de Álgebra y los mundos propios.
 // Va después del último archivo que modifica Álgebra (alg-practica-3.js): todo se sigue escribiendo en los archivos de
 // Álgebra y aquí solo se reparten los mundos, con los mismos objetos y sin cambiar ningún id (así se conserva el avance).
 // Quién abre este curso: ver INCLUIDOS en js/acceso.js.
 
 const COURSE_ARITMETICA = {
   id: 'aritmetica', level: 'Fundamentos', name: 'Aritmética', icon: '½', color: '#ff7a6b',
-  tagline: 'Los números desde cero: conjuntos, fracciones, porcentajes, potencias y raíces.',
+  tagline: 'Los números desde cero: operaciones, fracciones, decimales, porcentajes y medidas.',
   units: [],
 };
 
 (() => {
   const MUNDOS = ['conjuntos', 'numeros', 'razones', 'potencias'];
+  // El camino del curso: los mundos que vinieron de Álgebra y los propios (js/courses/aritmetica-*.js).
+  const ORDEN = ['conjuntos', 'ari-operar', 'ari-divisibilidad', 'ari-signos', 'ari-fracciones', 'ari-decimales', 'numeros', 'razones', 'potencias', 'ari-logaritmos', 'ari-medidas'];
   const todos = COURSE_ALGEBRA.units;
-  COURSE_ARITMETICA.units = todos.filter(u => MUNDOS.includes(u.world));
+  const mios = [...todos.filter(u => MUNDOS.includes(u.world)), ...(typeof ARI_MUNDOS === 'undefined' ? [] : ARI_MUNDOS)];
+  COURSE_ARITMETICA.units = ORDEN.map(w => mios.find(u => u.world === w)).filter(Boolean);
   COURSE_ALGEBRA.units = todos.filter(u => !MUNDOS.includes(u.world));
   COURSE_ALGEBRA.tagline = 'El lenguaje de las matemáticas: ecuaciones, polinomios y funciones para describir el mundo.';
   COURSES.splice(COURSES.indexOf(COURSE_ALGEBRA), 0, COURSE_ARITMETICA);

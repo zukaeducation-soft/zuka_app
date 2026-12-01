@@ -3794,3 +3794,24 @@ const VV = (() => {
 ;
 //#archivo js/explora-det-pu-vo.js
 // Lecciones muy detalladas del mundo «pu-vo» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
+;
+//#archivo js/explora-ari-operar.js
+// Explicaciones del mundo ari-operar de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-divisibilidad.js
+// Explicaciones del mundo ari-divisibilidad de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-signos.js
+// Explicaciones del mundo ari-signos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-fracciones.js
+// Explicaciones del mundo ari-fracciones de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-decimales.js
+// Explicaciones del mundo ari-decimales de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-logaritmos.js
+// Explicaciones del mundo ari-logaritmos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/explora-ari-medidas.js
+// Explicaciones del mundo ari-medidas de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.

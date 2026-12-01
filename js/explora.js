@@ -779,7 +779,7 @@ XPD.cierre = (stage, p, s, api) => {
 
 // Ruta intercalada (spec 2026-12-01-lecciones-detalladas): en el Preicfes y el Preuniversitario no se ve la explicación entera y
 // después los ejercicios. Se corta por capítulos y entre uno y otro van los ejercicios que practican esa idea.
-const XP_RUTA = /^(pu|icf)-/;
+const XP_RUTA = /^(pu|icf|ari)-/;
 const XP_ZONA = new Set(['completa-solucion', 'caza-error', 'opcion-examen']);   // la zona de examen cierra la lección
 // Los ejercicios que se hacen al terminar cada capítulo (un arreglo por capítulo). Con `def.practica` ({ título: [juego…] })
 // manda la lección; sin ella, se reparten en orden entre los capítulos de ideas y la zona de examen queda al final.

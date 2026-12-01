@@ -1163,6 +1163,37 @@ const WORLDS = (() => {
       ${T(63, 70, 'a', ROSE, 6.5)}${T(80, 77, '2a', INK, 6.5)}${T(85, 55, 'h', ROSE, 6.5)}${T(121, 45, '2h', INK, 6.5)}
       ${T(26, 26, 'a : b', INK, 7)}${T(26, 36, '= c : d', INK, 7)}`) },
 
+    // ---------- Aritmética: mundos propios ----------
+    'ari-operar': { name: 'Operaciones con Naturales', art: plate('ari-operar', SKY, `
+      ${[0, 1, 2].map(i => L(`M${50 + i * 22} 22h16v36h-16z`, INK, .8)).join('')}${[0, 1, 2, 3].map(i => D(58, 52 - i * 8, 2.4, SKY)).join('')}${[0, 1].map(i => D(80, 52 - i * 8, 2.4)).join('')}${[0, 1, 2].map(i => D(102, 52 - i * 8, 2.4)).join('')}
+      ${T(58, 68, 'c', INK, 6)}${T(80, 68, 'd', INK, 6)}${T(102, 68, 'u', INK, 6)}${T(28, 34, '+ −', SKY, 10)}${T(132, 52, '× ÷', INK, 10)}`) },
+
+    'ari-divisibilidad': { name: 'Divisibilidad y Primos', art: plate('ari-divisibilidad', TEAL, `
+      ${L('M80 20L62 40M80 20L98 40M62 40L50 60M62 40L74 60', INK, 1)}${C(80, 18, 7, INK)}${C(62, 40, 7, INK)}${C(98, 40, 7, TEAL, 1.6)}${C(50, 61, 7, TEAL, 1.6)}${C(74, 61, 7, TEAL, 1.6)}
+      ${T(80, 20.5, '12', INK, 6.5)}${T(62, 42.5, '4', INK, 7)}${T(98, 42.5, '3', TEAL, 7)}${T(50, 63.5, '2', TEAL, 7)}${T(74, 63.5, '2', TEAL, 7)}
+      ${T(28, 30, 'mcd', INK, 8)}${T(130, 58, 'mcm', INK, 8)}`) },
+
+    'ari-signos': { name: 'Números con Signo', art: plate('ari-signos', SKY, `
+      ${L('M44 44H116', INK, 1)}${[0, 1, 2, 3, 4, 5, 6].map(i => L(`M${50 + i * 10} 41v6`, INK, .8)).join('')}${D(80, 44, 2.4)}${T(80, 57, '0', INK, 7)}${T(60, 57, '−2', SKY, 7)}${T(100, 57, '+2', INK, 7)}
+      ${A(80, 30, 60, 30, SKY, 1.4)}${A(80, 22, 100, 22, INK, 1.1)}${T(28, 44, '−', SKY, 16)}${T(132, 44, '+', INK, 16)}`) },
+
+    'ari-fracciones': { name: 'Fracciones', art: plate('ari-fracciones', ROSE, `
+      ${F('M80 40L80 18A22 22 0 0 1 102 40Z', ROSE, .45)}${F('M80 40L102 40A22 22 0 0 1 80 62Z', ROSE, .45)}${F('M80 40L80 62A22 22 0 0 1 58 40Z', ROSE, .45)}
+      ${C(80, 40, 22, INK, 1.2)}${L('M58 40H102M80 18V62', INK, .9)}${T(28, 36, '3', ROSE, 11)}${L('M20 40H36', INK, 1)}${T(28, 52, '4', INK, 11)}${T(131, 43, '= ¾', INK, 8)}`) },
+
+    'ari-decimales': { name: 'Decimales', art: plate('ari-decimales', AMBER, `
+      ${F('M56 16h14.4v48h-14.4z', AMBER, .4)}${F('M70.4 16h4.8v24h-4.8z', AMBER, .6)}${L('M56 16h48v48h-48z', INK, 1.1)}${L([1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => `M${56 + i * 4.8} 16v48`).join(''), INK, .4)}
+      ${T(28, 44, '0.35', AMBER, 10)}${T(132, 34, '10⁻²', INK, 8)}${T(132, 54, '0.01', INK, 7)}`) },
+
+    'ari-logaritmos': { name: 'Logaritmos desde Cero', art: plate('ari-logaritmos', VIOLET, `
+      ${[[46, 58, 4], [60, 52, 10], [74, 42, 20], [88, 26, 36]].map(([x, y, h]) => F(`M${x} ${y}h10v${h > 36 ? 36 : h}h-10z`, VIOLET, .3) + L(`M${x} ${y}h10v${62 - y}h-10z`, INK, .9)).join('')}
+      ${L('M44 62H114', INK, 1)}${T(51, 70, '1', INK, 5.5)}${T(65, 70, '2', INK, 5.5)}${T(79, 70, '3', INK, 5.5)}${T(93, 70, '4', INK, 5.5)}${T(28, 36, 'log', VIOLET, 11)}${T(132, 34, '2³ = 8', INK, 7)}${T(132, 52, '→ 3', VIOLET, 8)}`) },
+
+    'ari-medidas': { name: 'Magnitudes y Medidas', art: plate('ari-medidas', TEAL, `
+      ${L('M44 52h72v12h-72z', INK, 1.1)}${L([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => `M${44 + i * 6} 52v${i % 2 ? 4 : 7}`).join(''), INK, .6)}
+      ${C(66, 30, 14, INK, 1.2)}${L('M66 30V20M66 30l7 4', TEAL, 1.5)}${L('M92 20h18v18h-18zM92 20l6-5h18l-6 5M116 15v18l-6 5', TEAL, 1)}
+      ${T(28, 42, 'm', TEAL, 11)}${T(132, 42, 'kg', INK, 10)}`) },
+
     potencias: { name: 'Exponentes y Radicales', art: plate('potencias', VIOLET, `
       ${[[48, .1], [24, .18], [12, .3], [6, .5]].map(([s, o]) => F(`M52 ${66 - s}h${s}v${s}h-${s}z`, VIOLET, o) + L(`M52 ${66 - s}h${s}v${s}h-${s}z`, s === 48 ? VIOLET : INK, s === 48 ? 1.3 : .8)).join('')}
       ${[[6, '1'], [12, '2'], [24, '4'], [48, '8']].map(([s, t]) => T(52 + s, 73, t, INK, 5.5)).join('')}

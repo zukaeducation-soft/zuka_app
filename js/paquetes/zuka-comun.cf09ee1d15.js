@@ -10357,6 +10357,37 @@ GAMES['toca-lados'] = (() => {
 })();
 // Juego con `questGame` y las ayudas `TK` del kit (spec 2026-11-22-trigonometria-juegos).   params = { rounds: [{ title, items }], lives? }   state = { done: [n] }
 ;
+//#archivo js/games/ari-kit.js
+// Guías de los juegos de los mundos propios de Aritmética (spec 2026-12-01-aritmetica-mundos). Un juego nuevo llama
+// ariGuia(nombre, armazón) con 'figura', 'rotula', 'tiros' o 'marca' (GUIDE_ARMAZON, js/guia.js). Suelto, el juego se
+// carga antes que guia.js y la guía queda anotada en ARI_GUIAS; en la app publicada llega después y se pone de una vez.
+const ARI_GUIAS = {};
+const ariGuia = (nombre, armazon) => {
+  if (typeof GUIDES !== 'undefined' && typeof GUIDE_ARMAZON !== 'undefined') GUIDES[nombre] = GUIDE_ARMAZON[armazon];
+  else ARI_GUIAS[nombre] = armazon;
+};
+;
+//#archivo js/games/ari-escena-operar.js
+// Juegos del mundo ari-operar de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-divisibilidad.js
+// Juegos del mundo ari-divisibilidad de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-signos.js
+// Juegos del mundo ari-signos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-fracciones.js
+// Juegos del mundo ari-fracciones de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-decimales.js
+// Juegos del mundo ari-decimales de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-logaritmos.js
+// Juegos del mundo ari-logaritmos de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
+//#archivo js/games/ari-escena-medidas.js
+// Juegos del mundo ari-medidas de Aritmética (spec 2026-12-01-aritmetica-mundos). Por escribir.
+;
 //#archivo js/explora-angulo.js
 // Explora · escena «angulo» (spec 2026-11-23-explora-leccion-interactiva, lección trig-41a): una rueda donde el lado terminal
 // se arrastra con el dedo. Se puede girar más de una vuelta y hacia atrás; una espiral muestra el giro (positivo, color del

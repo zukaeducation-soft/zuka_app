@@ -41,7 +41,7 @@ const esDiferido = f => (f.startsWith('js/games/') || /^js\/explora/.test(f)) &&
 //   · retos de gimnasio y simulacros (EXTRA): un archivo puede servir a varios cursos, así que no viaja su código sino el
 //     resultado: cada paquete lleva, como datos, los retos (y sus conceptos) y los simulacros de sus cursos.
 const DATOS = [
-  ['algebra', /^js\/(courses\/(algebra|mundos-altos)|alg-practica|curso-aritmetica)/],
+  ['algebra', /^js\/(courses\/(algebra|mundos-altos|aritmetica)|alg-practica|curso-aritmetica)/],
   ['trig', /^js\/courses\/trig/],
   ['calc', /^js\/courses\/calculo/],
   ['geo', /^js\/courses\/(geometria|vectorial)/],

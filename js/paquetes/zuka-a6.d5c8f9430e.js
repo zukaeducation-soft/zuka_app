@@ -2682,6 +2682,14 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-escenas.js
 //#convertido js/gimnasio-lectura.js
 //#convertido js/gimnasio-mate.js
+//#convertido js/gimnasio-ari-base.js
+//#convertido js/gimnasio-ari-operar.js
+//#convertido js/gimnasio-ari-divisibilidad.js
+//#convertido js/gimnasio-ari-signos.js
+//#convertido js/gimnasio-ari-fracciones.js
+//#convertido js/gimnasio-ari-decimales.js
+//#convertido js/gimnasio-ari-logaritmos.js
+//#convertido js/gimnasio-ari-medidas.js
 //#convertido js/gimnasio-icf.js
 //#convertido js/gimnasio-icf-base.js
 //#convertido js/gimnasio-icf-potencias.js
