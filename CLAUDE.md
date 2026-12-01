@@ -391,7 +391,8 @@ niveles por prueba (`SABER_CORTES`; los de Inglés no están confirmados en un d
 con la fila `saber11_nacional` de `ajustes`) y `saberRadar`. Prueba diagnóstica `PI_DIAG` (`js/diagnostico-icf.js`: 8 preguntas por
 área, un intento, sin candado). `S.simIcf` sube en `estado_app`; el colegio ve el **primer intento**. Portal:
 `instituciones/portal/saber.js` (radar por estudiante, evolución, niveles, comparativo, horarios, alertas y ranking; el docente
-solo sus componentes) sobre la función `inst_saber` (migración `20261130000003_saber11.sql`; sin ella el portal sigue como antes).
+solo sus componentes) sobre la función `inst_saber` (migración `20261130000003_saber11.sql`, **aplicada el 2026-11-30**; las
+horas de uso se anotan desde ese día).
 
 ## Interfaz compacta en computador
 
