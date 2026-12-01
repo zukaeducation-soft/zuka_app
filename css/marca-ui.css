@@ -312,22 +312,22 @@ h3 { font-weight: 600; }
 :where(.hm .hc-body b, .hk-title, .wnode-label, .node-label, .course-head h1, .home-head h1) { text-wrap: balance; overflow-wrap: anywhere; }
 /* movimiento con sentido: las listas entran escalonadas (40 ms por tarjeta, hasta 12) y salen de su estado más rápido de lo que llegan */
 @keyframes mk-entra { from { opacity: 0; translate: 0 12px; } }
-.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row { animation: mk-entra var(--mk-lento) var(--mk-llega) both; animation-delay: calc(min(var(--mk-i, 0), 12) * 40ms); }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(2) { --mk-i: 1; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(3) { --mk-i: 2; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(4) { --mk-i: 3; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(5) { --mk-i: 4; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(6) { --mk-i: 5; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(7) { --mk-i: 6; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(8) { --mk-i: 7; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(9) { --mk-i: 8; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(10) { --mk-i: 9; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(11) { --mk-i: 10; }
-:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row):nth-child(n + 12) { --mk-i: 11; }
+.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv { animation: mk-entra var(--mk-lento) var(--mk-llega) both; animation-delay: calc(min(var(--mk-i, 0), 12) * 40ms); }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(2) { --mk-i: 1; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(3) { --mk-i: 2; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(4) { --mk-i: 3; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(5) { --mk-i: 4; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(6) { --mk-i: 5; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(7) { --mk-i: 6; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(8) { --mk-i: 7; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(9) { --mk-i: 8; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(10) { --mk-i: 9; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(11) { --mk-i: 10; }
+:where(.hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv):nth-child(n + 12) { --mk-i: 11; }
 /* al pasar el cursor llega despacio; al soltar, vuelve rápido */
 .hm .hc-card, .learn.cv .wnode-wrap { transition: transform var(--mk-medio) ease-out, translate var(--mk-medio) var(--mk-llega), scale var(--mk-rapido) var(--mk-sale), box-shadow var(--mk-medio), border-color var(--mk-medio); }
 @media (prefers-reduced-motion: reduce) {
-  .hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row { animation: none; }
+  .hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv { animation: none; }
   :where(.hm-filtros button, .hm-vertodos, .node-wrap, .comp-card, .mc-row):active, .hm .hc-card:active, .learn.cv .wnode-wrap:active { scale: none; }
 }
 
@@ -360,6 +360,50 @@ h3 { font-weight: 600; }
 .world-art, .wnode-art { --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-ac: #00c9ef; }   /* el mismo acento en todos los mundos: cian */
 :root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art { --plate-bg0: #ffffff; --plate-bg1: #dcebff; --plate-ink: #082344; --plate-ac: #0061f2; }   /* en papel claro, el azul */
 .world-card, .learn.cv .wnode-wrap:not(:has(.wnode.current)) { border-color: var(--line); }
+
+/* ---------- las demás vistas con la identidad (pedido del 2026-12-01; robot tests/robot-gama.js) ----------
+   El dorado y el rojo quedan para lo que son estados (racha, medallas, error). Lo que solo adornaba pasa a la gama. */
+/* personaje: cuerpo cian, surcos cian hondo, antifaz y extremidades azul profundo, ojos lima; contorno azul cielo */
+.mascot { --mb: #00c9ef; --mg: #0092b3; --mi: #082344; --me: #78e600; }
+.mascot feFlood { flood-color: #8fc4ff; }
+.m-win { filter: drop-shadow(0 8px 18px color-mix(in srgb, #00c9ef 34%, transparent)); }
+/* meta de hoy: el anillo y el rayo de la experiencia */
+.hm-aro .aro { --c: #00c9ef; } .hm-aro .aro.lleno { --c: #00c990; }
+:root[data-theme="light"] .hm-aro .aro { --c: #0061f2; } :root[data-theme="light"] .hm-aro .aro.lleno { --c: #00a577; }
+.hm-total .i { color: #78e600; } :root[data-theme="light"] .hm-total .i { color: #3f8a00; }
+/* calendario de la asesoría: cabecera azul, no roja */
+.hm-cal small { background: #0066ff; color: #ffffff; }
+/* perfil: el riel de la meta diaria */
+.pm-l { background: var(--grad); } .pm-k { background: #00c9ef; } :root[data-theme="light"] .pm-k { background: #0066ff; }
+/* lección: las negritas de una explicación se turnan entre el acento, el turquesa y la lima (antes hielo, oro y naranja) */
+.lx { --lx2: #00c990; --lx3: #78e600; } :root[data-theme="light"] .lx { --lx2: #00755a; --lx3: #3f7a00; }
+/* tienda: la etiqueta de ahorro es buena noticia, va en lima */
+.td-ahorro { background: #78e600; color: #082344; }
+
+/* ---------- las demás vistas responden igual que el Inicio (Tienda, Tutorías, Perfil, Gimnasio, Mis cursos) ----------
+   Misma superficie, mismo levantarse al pasar el cursor, misma respuesta al presionar y mismo anillo de foco. La entrada
+   escalonada de arriba ya las incluye. */
+:is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .mc-esc, .cn-zona) { border-color: var(--line); box-shadow: var(--card-sh); }
+:root[data-theme="light"] :is(.td-paq, .td-curso, .td-banda, .td-hora, .pf-c, .gym-item, .mc-esc, .cn-zona) { border-color: #e6ecf4; }
+:is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .gym-item, .gym-lv, .lg-b, .mc-row) {
+  transition: translate var(--mk-medio) var(--mk-llega), scale var(--mk-rapido) var(--mk-sale), box-shadow var(--mk-medio), border-color var(--mk-medio), background-color var(--mk-medio); }
+@media (hover: hover) {
+  :is(.td-paq, .td-curso, .td-banda, .td-hora, .gym-item):hover { translate: 0 -4px; box-shadow: var(--card-sh-hi); border-color: color-mix(in srgb, var(--brand) 50%, var(--line)); }
+  :is(.tu-mat, .gym-lv, .lg-b, .mc-row):hover { translate: 0 -2px; }
+  .tu-uni:hover { border-color: color-mix(in srgb, var(--brand) 45%, var(--line)); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+  .set-row:hover { background: color-mix(in srgb, var(--brand) 6%, transparent); }
+}
+:is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row):active { scale: .985; }
+:where(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .tu-lec, .gym-item, .gym-lv, .lg-b, .set-row, .td-filtros button, .seg button):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+:where(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row) { -webkit-tap-highlight-color: transparent; }
+/* títulos de sección de estas vistas, con el peso del Inicio */
+:is(.td, .tu, .pf, .gym, .mc) :is(h1, h2) { font-weight: 700; letter-spacing: -.012em; }
+/* hojas y diálogos: entran desde abajo frenando y el velo no tapa el foco */
+.sheet, .dialog-card { box-shadow: var(--card-sh-hi); }
+@media (prefers-reduced-motion: reduce) {
+  :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .gym-item, .gym-lv, .lg-b, .mc-row) { transition: none; }
+  :is(.td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .tu-uni, .gym-item, .gym-lv, .lg-b, .set-row):active { scale: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }

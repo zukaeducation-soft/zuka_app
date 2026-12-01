@@ -119,3 +119,18 @@ test('platillos y láminas con la identidad: aro en degradado, pozo azul profund
   assert.match(css, /\.world-art, \.wnode-art \{ --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-ac: #00c9ef; \}/);
   assert.match(css, /--plate-ink: #082344; --plate-ac: #0061f2; \}/);
 });
+
+test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {
+  assert.match(css, /\.mascot \{ --mb: #00c9ef; --mg: #0092b3; --mi: #082344; --me: #78e600; \}/);
+  assert.match(css, /\.hm-aro \.aro \{ --c: #00c9ef; \}/, 'el anillo de la meta ya no es dorado');
+  assert.match(css, /\.pm-l \{ background: var\(--grad\); \}/);
+  assert.match(css, /\.td-ahorro \{ background: #78e600; color: #082344; \}/);
+  assert.ok(ratio('#082344', '#78e600') >= 4.5 && ratio('#ffffff', '#0066ff') >= 4.5);
+  assert.match(css, /\.lx \{ --lx2: #00c990; --lx3: #78e600; \}/);
+  const kit = read('js/games/kit.js');
+  assert.match(kit, /brand: '#00C9EF', bg: '#030A14'/);
+  assert.match(kit, /brand: '#0061F2', bg: '#F5F8FC'/);
+  for (const sel of ['.td-paq', '.td-curso', '.tu-mat', '.pf-c', '.lg-b', '.gym-item']) assert.ok(css.includes(`${sel}`), sel);
+  assert.match(css, /:is\(\.td-paq, \.td-curso, \.td-banda, \.td-hora, \.gym-item\):hover \{ translate: 0 -4px;/);
+  for (const f of ['tests/robot-gama.js', 'tests/robot-contraste.js']) assert.ok(fs.existsSync(path.join(ROOT, f)), f);
+});

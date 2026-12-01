@@ -2081,24 +2081,25 @@ const PALETTE = { ...PALETTES.dark };
 // como acento y el oro y el verde menta de apoyo para distinguir las partes de una explicación. El verde y el rojo de acertar y
 // fallar no cambian. COURSE_PALETTES conserva una entrada por curso (la misma) para que un curso nuevo se note si falta.
 const LECCION_PALETA = {
+  // Identidad de Zuka (2026-12-01): cian (azul en claro) de acento, turquesa y lima de apoyo, sobre las superficies de la interfaz.
   dark: {
-    brand: '#6FD3FF', bg: '#0B0D16', card: '#141826', line: '#2A3048', ink: '#EDF1FF', mute: '#8B93B8',
-    mint: '#5EE6B0', sky: '#F2CF73', cream: '#EDF1FF', creamD: '#AEB5D3', night: '#0B0D16', star: '#222840', halo: '#121624',
+    brand: '#00C9EF', bg: '#030A14', card: '#081830', line: '#143258', ink: '#F2F7FF', mute: '#A6B8D6',
+    mint: '#00C990', sky: '#78E600', cream: '#F2F7FF', creamD: '#A6B8D6', night: '#030A14', star: '#0C2344', halo: '#05101F',
   },
   light: {
-    brand: '#0B5ED7', bg: '#F4F6FB', card: '#FFFFFF', line: '#D9DEEC', ink: '#0A1230', mute: '#58618A',
-    mint: '#0F8A5F', sky: '#9A6400', creamD: '#CBD2E6', night: '#0A1230', star: '#E3E7F2', halo: '#EDF0F7',
+    brand: '#0061F2', bg: '#F5F8FC', card: '#FFFFFF', line: '#E1E8F2', ink: '#082344', mute: '#55678A',
+    mint: '#008F68', sky: '#3F8A00', creamD: '#CBD6E6', night: '#082344', star: '#E1E8F2', halo: '#EEF3FA',
   },
 };
 const COURSE_PALETTES = Object.fromEntries(
   ['aritmetica', 'algebra', 'trig', 'calc', 'geo', 'fis', 'int', 'euc', 'preuda', 'preicfes', 'lin'].map(id => [id, LECCION_PALETA]));
 // Lecciones con explicación Explora (js/explora.js): sus juegos usan el fondo, las superficies, las líneas y la tinta de la
-// interfaz (los mismos valores de css/styles.css :root) para verse como la explicación; el acento sigue siendo el del curso.
+// interfaz (los mismos valores de css/marca-ui.css :root; --ok y --bad, de css/styles.css) para verse como la explicación; el acento sigue siendo el del curso.
 const EXPLORA_TOKENS = {
-  dark: { bg: '#07080f', card: '#10131f', line: '#262b44', ink: '#edf1ff', mute: '#8b93b8', ok: '#3ddc97', bad: '#ff6178',
-    night: '#07080f', halo: '#10131f', star: '#262b44' },
-  light: { bg: '#f4f6fb', card: '#ffffff', line: '#d9deec', ink: '#0a1230', mute: '#58618a', ok: '#12a865', bad: '#e23d5b',
-    night: '#0a1230', halo: '#e9edf6', star: '#d9deec' },
+  dark: { bg: '#030a14', card: '#081830', line: '#143258', ink: '#f2f7ff', mute: '#a6b8d6', ok: '#3ddc97', bad: '#ff6178',
+    night: '#030a14', halo: '#081830', star: '#143258' },
+  light: { bg: '#f5f8fc', card: '#ffffff', line: '#e1e8f2', ink: '#082344', mute: '#55678a', ok: '#12a865', bad: '#e23d5b',
+    night: '#082344', halo: '#eef3fa', star: '#e1e8f2' },
 };
 let gameTheme = 'dark', gameCourse = null, gameExplora = false;
 // Todos los cursos con fondo plano (sin brillo de color detrás del juego).

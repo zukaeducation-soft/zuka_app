@@ -67,3 +67,24 @@ Cada mundo teñía sus platillos y su lámina de un solo tono (uno todo lima, ot
   claro, papel `#ffffff` → `#dcebff`, tinta `#082344` y acento azul `#0061f2`.
 
 El tono de cada mundo (`MUNDO_TINTAS`) queda para sus rótulos y detalles.
+
+## Las demás vistas (2026-12-01, pedido: «revisa las demás vistas… muy interactivo y profesional»)
+
+Se recorrieron Mis cursos, Tutorías, Tienda, Perfil, Gimnasio y la lección con un robot nuevo, `tests/robot-gama.js`
+(`eval` en la página y `await __gama.run(idCurso)`): lista los colores vivos que se ven y no son de la gama (de la lima al
+azul) ni un estado (rojo de error, ámbar de racha y medallas). Con `{ estados: true }` lista también esos, para decidir
+cuáles solo adornan.
+
+- **Fuera de la gama no quedaba nada** tras recolorear los cursos. Lo que adornaba en dorado o rojo pasó a la gama: el
+  anillo de la meta de hoy y el rayo de la experiencia (Inicio), la cabecera del calendario de la asesoría, el riel de la
+  meta diaria (Perfil) y la etiqueta de ahorro (Tienda). Quedan en ámbar o rojo la racha, las estrellas y medallas del
+  gimnasio, las insignias de pendientes y los errores.
+- **Personaje**: por variables (`--mb`, `--mg`, `--mi`, `--me`), cuerpo cian, surcos cian hondo, antifaz y extremidades azul
+  profundo y ojos lima. El dibujo no cambia.
+- **Juegos dentro de la lección** (`LECCION_PALETA` y `EXPLORA_TOKENS` en `js/games/kit.js`): acento cian (azul en claro),
+  apoyos turquesa y lima, y las superficies de la interfaz. Las negritas de una explicación (`--lx2`, `--lx3`) también.
+- **Interacción**: las tarjetas de Tienda, Tutorías, Perfil (logros incluidos), Gimnasio y Mis cursos entran escalonadas, se
+  levantan al pasar el cursor, se encogen al presionar y llevan el anillo de foco de la marca, como las del Inicio.
+
+Los dos robots quedan vacíos a 375 y a 1440 px, en claro y oscuro. No se revisaron con robot: evaluaciones, clips, la
+entrada con código, las hojas emergentes ni la portada pública.

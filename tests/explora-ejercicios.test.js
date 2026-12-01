@@ -23,8 +23,11 @@ test('los colores de los juegos en una lección Explora son los mismos de la int
   const bloque = sel => css.slice(css.indexOf(sel), css.indexOf('}', css.indexOf(sel)));
   const oscuro = bloque(':root {'), claro = bloque(':root[data-theme="light"] {');
   for (const [tema, b] of [['dark', oscuro], ['light', claro]]) {
+    // Desde la identidad del 2026-12-01 las superficies salen de css/marca-ui.css; acertar y fallar, de css/styles.css.
+    const marca = require('fs').readFileSync(require('path').join(require('./load').ROOT, 'css/marca-ui.css'), 'utf8');
+    const sel = tema === 'dark' ? ':root {' : ':root[data-theme="light"] {', bm = marca.slice(marca.indexOf(sel), marca.indexOf('}', marca.indexOf(sel)));
     for (const k of ['bg', 'card', 'line', 'ink', 'mute', 'ok', 'bad']) {
-      const m = new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(b);
+      const m = new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(bm) || new RegExp(`--${k}: (#[0-9a-fA-F]{6})`).exec(b);
       assert.ok(m, `--${k} en ${tema}`);
       assert.equal(T[tema][k].toLowerCase(), m[1].toLowerCase(), `${k} en ${tema}`);
     }
