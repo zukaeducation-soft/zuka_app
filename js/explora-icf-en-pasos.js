@@ -10,11 +10,11 @@
   };
 
   xpAmplia('icf-en-avisos-1', {
-    conecta: 'icf-en-verbos-3',
+    conecta: 'icf-en-modales-3',
     desde: [
       ['Desde cero: qué es un aviso',
         xpMira('dibujo', 'Antes de todo: un **aviso** es un letrero corto que te dice qué hacer o qué saber.', { dib: unAviso, v: { i: 0 }, alto: 200 }, [
-          ['Ya viste órdenes con «don\'t» y los verbos de cada día: los avisos usan todo eso.', { i: 0 }],
+          ['Ya viste «mustn\'t», «should» y la pasiva: los avisos usan todo eso.', { i: 0 }],
           ['Un aviso es un letrero corto que te habla en la calle, en un bus o en una tienda.', { i: 0 }],
           ['Usa muy pocas palabras porque se lee de pasada, en dos segundos.', { i: 0 }],
           ['«No parking» significa no parquear: no dejes el carro aquí.', { i: 0, r: 'no parquear' }],

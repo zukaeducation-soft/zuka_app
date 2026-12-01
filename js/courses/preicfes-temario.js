@@ -69,6 +69,7 @@ const PI_TEMARIO = {
     ['icf-en-base', 'Primeros Pasos', ['I am, you are', 'Numbers, time and days', 'My world', "Do it, don't do it"], 'Pre A1'],
     ['icf-en-palabras', 'Everyday Words', ['Food and shopping', 'My body and health', 'Clothes and weather', 'Town, travel and free time'], 'Pre A1 y A1'],
     ['icf-en-verbos', 'El Verbo Paso a Paso', ['Every day', 'Right now', 'Yesterday'], 'A1'],
+    ['icf-en-modales', 'Advice, Rules and If', ['Should and have to', 'If and will', 'It is made'], 'A2'],
     ['icf-en-avisos', 'Avisos y Vocabulario', ['Signs and notices', 'Words and meanings'], 'Partes 1 y 2 · Pre A1 y A1'],
     ['icf-en-gramatica', 'Gramática en Contexto', ['Verbs and tenses', 'Small words that matter', 'Comparing things'], 'Parte 4 · A1 y A2'],
     ['icf-en-dialogos', 'Conversaciones Cortas', ['Everyday replies', 'Polite answers', 'Feelings and plans'], 'Parte 3 · Pre A1 a A2'],

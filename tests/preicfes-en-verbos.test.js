@@ -23,7 +23,8 @@ test('el mundo base va entre Everyday Words y Avisos, con sus tres lecciones del
   assert.ok(U, 'falta el mundo');
   const en = C.units.filter(u => u.block === 'ingles').map(u => u.world);
   assert.equal(en.indexOf('icf-en-verbos'), en.indexOf('icf-en-palabras') + 1);
-  assert.equal(en.indexOf('icf-en-avisos'), en.indexOf('icf-en-verbos') + 1);
+  assert.equal(en.indexOf('icf-en-modales'), en.indexOf('icf-en-verbos') + 1);
+  assert.equal(en.indexOf('icf-en-avisos'), en.indexOf('icf-en-modales') + 1);
   assert.equal(en.indexOf('icf-en-gramatica'), en.indexOf('icf-en-avisos') + 1);
   assert.equal(U.title, 'El Verbo Paso a Paso');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
@@ -31,9 +32,9 @@ test('el mundo base va entre Everyday Words y Avisos, con sus tres lecciones del
   assert.ok(get(ctx, 'WORLDS')['icf-en-verbos'].art.includes('data-style="neon"'));
 });
 
-test('la ruta sigue: recuerda las palabras, los avisos recuerdan los verbos y Gramática los avisos', () => {
+test('la ruta sigue: recuerda las palabras, los avisos recuerdan los modales y Gramática los avisos', () => {
   assert.equal(EXPLORA['icf-en-verbos-1'].amplia.conecta, 'icf-en-palabras-4');
-  assert.equal(EXPLORA['icf-en-avisos-1'].amplia.conecta, 'icf-en-verbos-3');
+  assert.equal(EXPLORA['icf-en-avisos-1'].amplia.conecta, 'icf-en-modales-3');
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
   assert.equal(EXPLORA['icf-en-gramatica-1'].amplia.conecta, 'icf-en-avisos-2');
   assert.equal(EXPLORA['icf-en-dialogos-1'].amplia.conecta, 'icf-en-verbos-1');

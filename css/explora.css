@@ -315,6 +315,73 @@
 .ew-t-black i { background: #15171c; } .ew-t-white i { background: #ffffff; } .ew-t-brown i { background: #8a5a2e; } .ew-t-grey i { background: #8d949e; } .ew-t-pink i { background: #f08cc0; }
 .hj-fin .ew-prod, .hj-fin .ew-lleva, .hj-fin .ew-prenda, .hj-fin .ew-objeto { cursor: default; }
 
+/* ---- Inglés «Advice, Rules and If» (js/games/icf-modales-escena.js): medidores, letreros, caras, puertas, interruptores,
+   camino, pasiva y banda de la fábrica. Solo colores del tema. ---- */
+.md-med { display: grid; gap: 4px; min-width: 0; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); }
+.md-med p { margin: 0; font-size: 15px; line-height: 1.35; }
+.md-med p b { color: var(--c-ink); font-weight: 600; }
+.md-barra { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; height: 10px; }
+.md-barra i { border-radius: 3px; background: color-mix(in srgb, var(--mute) 28%, transparent); transition: background .25s; }
+.md-barra i.on { background: var(--c-ink); }
+.md-per .xg-per { max-width: 340px; margin: 0 auto; }
+.md-letreros { display: grid; gap: 10px; }
+.md-letreros section { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: center; padding: 8px 10px; border: 2px solid color-mix(in srgb, var(--c-ink) 55%, var(--line)); border-radius: 12px; background: var(--card); }
+.md-letreros p { margin: 0; font-size: 15px; line-height: 2.5; }
+.md-dib { width: 40px; height: 40px; flex: none; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.md-gente { display: grid; gap: 10px; }
+.md-persona { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.md-persona > .hj-z { grid-column: 1 / -1; }
+.md-persona small { display: block; font-size: 13px; color: var(--mute); }
+.md-persona q { font-size: 15px; line-height: 1.35; }
+.md-cara { width: 44px; height: 44px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.md-cara .md-ojo { fill: var(--ink); stroke: none; }
+.md-cara .md-feliz, .md-cara .md-triste { display: none; }
+.md-persona:has(.hj-bien) .md-feliz, .md-persona:has(.hj-mal) .md-triste { display: inline; }
+.md-persona:has(.hj-bien) .md-igual, .md-persona:has(.hj-mal) .md-igual { display: none; }
+.md-persona:has(.hj-bien) .md-cara { stroke: var(--ok); }
+.md-persona:has(.hj-mal) .md-cara { stroke: var(--bad); }
+.md-puerta { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 14px/1.35 var(--font); text-align: left; cursor: pointer; }
+.md-puerta svg { grid-row: span 2; width: 44px; height: 50px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.md-puerta .md-hoja-ab, .md-puerta .md-hoja-ce { fill: color-mix(in srgb, var(--c) 26%, var(--card)); }
+.md-puerta .md-perno { fill: var(--ink); stroke: none; }
+.md-puerta .md-guiones { stroke-dasharray: 4 4; }
+.md-puerta text { fill: var(--mute); stroke: none; font: 600 18px/1 var(--font); text-anchor: middle; }
+.md-puerta i { font-style: normal; font-size: 13px; color: var(--c-ink); }
+.md-quiero { padding: 8px 10px; border: 2px dashed var(--c-ink); border-radius: 12px; }
+.md-quiero small { font-size: 13px; color: var(--mute); }
+.md-quiero p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; margin: 6px 0 0; font-size: 15px; line-height: 1.35; }
+.md-quiero p i { width: 14px; height: 14px; border: 1.5px solid var(--mute); border-radius: 50%; transition: background .3s, border-color .3s; }
+.md-quiero p.on i { border-color: var(--ok); background: var(--ok); }
+.md-llave { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; align-items: center; width: 100%; min-height: 48px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: 500 15px/1.35 var(--font); text-align: left; cursor: pointer; }
+.md-llave b { display: block; width: 42px; height: 24px; padding: 3px; border: 1.5px solid var(--mute); border-radius: 12px; }
+.md-llave b i { display: block; width: 15px; height: 15px; border-radius: 50%; background: var(--mute); transition: transform .25s, background .25s; }
+.md-llave[aria-checked="true"] b { border-color: var(--c-ink); }
+.md-llave[aria-checked="true"] b i { transform: translateX(18px); background: var(--c-ink); }
+.md-llave em { grid-column: 2; font-style: normal; font-size: 13px; color: var(--c-ink); }
+.md-llave em:empty { display: none; }
+.md-finales { display: grid; gap: 8px; }
+.md-final { padding: 10px 44px 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); font-size: 15px; line-height: 1.35; cursor: pointer; }
+.md-camino ol { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.md-camino li { position: relative; padding: 6px 8px 8px; border: 1px solid var(--line); border-radius: 12px; }
+.md-camino li small { display: block; margin-bottom: 4px; font-size: 13px; color: var(--mute); text-align: center; }
+.md-camino li > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.md-rama { min-width: 0; min-height: 44px; padding: 6px 4px; border: 1.5px solid var(--line); border-radius: 22px; background: var(--card); color: var(--ink); font: 500 14px/1.25 var(--font); cursor: pointer; }
+.md-rama.on { border: 2.5px solid var(--c-ink); background: color-mix(in srgb, var(--c) 18%, var(--card)); }
+.md-frase { margin: 0; padding: 10px 12px; border-left: 3px solid var(--c-ink); font-size: 16px; line-height: 1.5; }
+.md-giro { display: grid; gap: 8px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.md-activa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; }
+.md-activa span { display: grid; gap: 2px; min-width: 0; padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--c) 14%, transparent); font-size: 14px; line-height: 1.25; text-align: center; }
+.md-activa small { font-size: 12px; color: var(--mute); }
+.md-pasiva { display: grid; gap: 6px; }
+.md-tapas { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.md-tapas li { padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); font-size: 16px; line-height: 2.1; }
+.md-tapas .hj-t { padding: 4px 3px; border-bottom: 1.5px dashed var(--line); }
+.md-banda { display: grid; gap: 8px; margin: 0; padding: 0 0 0 8px; list-style: none; border-left: 4px dotted var(--mute); }
+.md-banda li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.md-maq { width: 40px; height: 40px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.md-maq text { fill: var(--ink); stroke: none; font: 600 12px/1 var(--font); text-anchor: middle; }
+.hj-fin .md-puerta, .hj-fin .md-llave, .hj-fin .md-rama, .hj-fin .md-final { cursor: default; }
+
 /* ---- escena «conjunto» (alg-0a): membrana y fichas que se arrastran ---- */
 .xc { position: relative; width: 100%; max-width: 440px; height: 196px; touch-action: pan-y; user-select: none; -webkit-user-select: none;
   transition: height .35s cubic-bezier(.2,.8,.2,1); }

@@ -442,6 +442,10 @@ const WORLDS = (() => {
     'icf-en-verbos': { name: 'El Verbo Paso a Paso', art: plate('icf-en-verbos', TEAL, `
       ${L('M40 52h80', INK, .9)}${[52, 80, 108].map(x => L(`M${x} 48v8`, INK, .7)).join('')}${D(80, 52, 2.4, TEAL)}${L('M56 30q24 -18 48 0', TEAL, 1.2)}${L('M104 30l-7 -1M104 30l-2 -7', TEAL, 1.1)}
       ${T(52, 68, 'went', INK, 6)}${T(80, 68, 'is going', TEAL, 6)}${T(108, 68, 'goes', INK, 6)}${T(30, 36, '-ed', INK, 7)}${T(132, 36, '-ing', TEAL, 7)}`) },
+    'icf-en-modales': { name: 'Advice, Rules and If', art: plate('icf-en-modales', TEAL, `
+      ${L('M80 18l24 22-24 22-24-22z', INK, 1)}${T(80, 44, 'if', TEAL, 12)}${A(104, 40, 116, 24, TEAL, 1)}${A(104, 40, 116, 56, INK, .9)}
+      ${C(124, 20, 7, TEAL, 1.1)}${L('M121 20l2 2 4-4', TEAL, 1)}${C(124, 60, 7, INK, 1)}${L('M121 57l6 6M127 57l-6 6', INK, .9)}
+      ${L('M22 24h22v16H22zM33 40v12', INK, .9)}${T(33, 35, '!', TEAL, 9)}${T(32, 66, 'should', TEAL, 6)}${T(80, 74, 'is made', INK, 6)}${D(44, 40, 2, TEAL)}`) },
     'icf-en-palabras': { name: 'Everyday Words', art: plate('icf-en-palabras', TEAL, `
       ${L('M56 34h48l-6 28H62z', INK, 1)}${L('M66 34q0-16 14-16t14 16', TEAL, 1.2)}${C(72, 29, 5, TEAL, 1.1)}${C(88, 28, 6, INK, 1)}
       ${L('M72 24l2-4M88 22l1-4', TEAL, .9)}${L('M68 40v16M80 40v16M92 40v16', INK, .6)}${T(80, 72, 'words', TEAL, 7)}

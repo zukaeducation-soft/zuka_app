@@ -23,7 +23,7 @@ const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|n
 test('el mundo va entre «Primeros Pasos» y los verbos, con sus cuatro lecciones, lámina y evaluación', () => {
   assert.ok(U, 'falta el mundo');
   const en = C.units.filter(u => u.block === 'ingles').map(u => u.world);
-  assert.equal(en.slice(0, 4).join(), 'icf-en-base,icf-en-palabras,icf-en-verbos,icf-en-avisos');
+  assert.equal(en.slice(0, 5).join(), 'icf-en-base,icf-en-palabras,icf-en-verbos,icf-en-modales,icf-en-avisos');
   assert.equal(U.title, 'Everyday Words');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.equal(U.lessons.map(l => l.title).join('|'), 'Food and shopping|My body and health|Clothes and weather|Town, travel and free time');
