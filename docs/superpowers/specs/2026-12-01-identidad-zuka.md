@@ -29,3 +29,28 @@ cursos y los tableros sigan esos colores.
 
 `tests/marca-ui.test.js`: el degradado lleva los cuatro colores, la tinta clara es `#082344`, todo color de `ART_PAL` y de
 `MUNDO_TINTAS` cae entre la lima y el azul en la rueda de color, y los tableros usan las variables de la gama.
+
+## Auditoría con las reglas de ui-ux-pro-max (2026-12-01)
+
+El usuario pidió usar la skill `ui-ux-pro-max` (github.com/nextlevelbuilder/ui-ux-pro-max-skill). Se leyeron sus guías
+(`SKILL.md`, `references/quick-reference.md`, `references/pro-rules.md`) **sin instalarla ni ejecutar sus scripts**, y se
+auditó la interfaz por su orden de prioridad.
+
+| Regla | Qué se encontró | Qué se hizo |
+|---|---|---|
+| Contraste de texto 4.5 : 1 | El azul de marca como letra daba 4.34 sobre `--card2` en claro; el gris de apoyo, 4.21 sobre tarjetas teñidas en oscuro; la pestaña elegida del celular, 4.1; tinta oscura sobre el azul puro, 4.0 | `--brand` claro `#0061f2`; `--mute` oscuro `#a6b8d6`; pestaña elegida rellena de tinta; el `color` de Álgebra (`#2079ff`), Geometría Vectorial (`#4a7dff`) y la tinta azul de los mundos, un punto más claros (las ilustraciones conservan `#0066FF`) |
+| Contraste de controles 3 : 1 | El borde de los campos de formulario daba 1.2 | `--line-ctl` por tema para `input`, `select` y `textarea` |
+| Toque de 44 px | Las pestañas del Inicio medían 42 px en el celular | `min-height: 44px` |
+| Respuesta al presionar | Solo los botones respondían | Tarjetas, pestañas y filas se encogen a .985 sin mover lo de alrededor |
+| Foco visible | Anillo pegado al borde en tarjetas | Anillo de la marca a 3 px |
+| Cifras tabulares | Los contadores bailaban al cambiar | `tabular-nums` en racha, XP, avances y cifras de los tableros |
+| Movimiento con fichas comunes | Cada regla con su duración | `--mk-rapido`, `--mk-medio`, `--mk-lento`, `--mk-llega`, `--mk-sale`; al soltar vuelve más rápido de lo que llega |
+| Entrada escalonada | Las tarjetas entraban todas a la vez | 40 ms por tarjeta, hasta 12 (cursos, mundos, lecciones) |
+| Ritmo 4/8 | Separaciones de 14, 18, 22, 26 y 34 px en la capa | Pasaron a 12, 16, 24 y 32 |
+
+**Robot nuevo**: `tests/robot-contraste.js` (en la página: `eval` del archivo y `await __contraste.run(idCurso)`) recorre
+Inicio, Mis cursos, un curso, un mundo, Tutorías, Tienda y Perfil en claro y oscuro y lista los textos que no llegan a
+4.5 : 1 (3 : 1 los grandes). Sobre un degradado mide contra su peor color; sobre una foto no mide. Queda en cero a 375 y a
+1440 px con Álgebra, Preuniversitario y Preicfes. No mide el número de nivel sobre su plato (`.node-n`: se mira a ojo).
+
+No se aplicó de la skill: sus paletas y tipografías sugeridas (manda la identidad de Zuka) ni lo que es de apps nativas.

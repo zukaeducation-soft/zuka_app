@@ -4,7 +4,7 @@
 // Spec: docs/superpowers/specs/2026-11-07-cronograma-algebra-calculo-design.md
 
 const COURSE_ALGEBRA = {
-  id: 'algebra', level: 'Fundamentos', name: 'Álgebra', icon: 'x²', color: '#0066ff',
+  id: 'algebra', level: 'Fundamentos', name: 'Álgebra', icon: 'x²', color: '#2079ff',
   tagline: 'El lenguaje de las matemáticas: números, ecuaciones y funciones para describir el mundo.',
   units: [
     {

@@ -87,3 +87,24 @@ test('identidad de Zuka: la interfaz, los cursos, los mundos y los tableros usan
   assert.match(asp, /--z1: #2b8cff; --z2: #00c9ef; --z3: #00c990; --z4: #78e600;/);
   assert.match(read('admin/bi.js'), /const BI_COL = \['var\(--z1\)', 'var\(--z3\)', 'var\(--z2\)'/);
 });
+
+test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas comunes', () => {
+  // la tinta oscura de las fichas (#0b0d1a) se lee sobre el color de cada curso y de cada mundo
+  const { loadScripts } = require('./load');
+  const tintas = read('js/app.js').match(/const MUNDO_TINTAS = \[([^\]]+)\]/)[1].match(/#[0-9a-f]{6}/g);
+  const cursos = ['js/courses/algebra.js', 'js/courses/calculo.js', 'js/courses/euclidiana.js', 'js/courses/geometria.js', 'js/courses/preicfes.js', 'js/courses/preuda.js', 'js/courses/trig.js', 'js/curso-aritmetica.js', 'js/data.js']
+    .flatMap(f => [...read(f).matchAll(/id: '\w+', level: [^\n]*?color: '(#[0-9a-f]{6})'/g)].map(m => m[1]));
+  assert.ok(cursos.length >= 11, `colores de curso: ${cursos.length}`);
+  for (const c of [...tintas, ...cursos]) assert.ok(ratio('#0b0d1a', c) >= 4.5, `tinta oscura sobre ${c}: ${ratio('#0b0d1a', c).toFixed(2)}`);
+  // el acento como letra también sobre --card2, y el gris de apoyo sobre la tarjeta
+  for (const b of [dark, light]) {
+    assert.ok(ratio(v(b, '--brand'), v(b, '--card2')) >= 4.5, 'acento sobre --card2');
+    assert.ok(ratio(v(b, '--mute').match(/#[0-9a-f]{6}/)[0], v(b, '--card')) >= 4.5, 'gris de apoyo');
+    assert.ok(ratio(v(b, '--line-ctl'), v(b, '--card')) >= 3, 'borde de los campos 3 : 1');
+  }
+  assert.match(css, /--mk-rapido: \.12s; --mk-medio: \.2s; --mk-lento: \.32s;/, 'duraciones comunes');
+  assert.match(css, /animation-delay: calc\(min\(var\(--mk-i, 0\), 12\) \* 40ms\)/, 'entrada escalonada');
+  assert.match(css, /@media \(max-width: 999px\) \{ \.hm-filtros button \{ min-height: 44px; \}/, 'toque de 44 px');
+  assert.match(css, /font-variant-numeric: tabular-nums/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-contraste.js')));
+});
