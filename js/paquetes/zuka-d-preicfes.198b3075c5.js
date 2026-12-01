@@ -8118,7 +8118,7 @@ PI_MUNDOS.push((() => {
     x('pon-gato', 'Pon el gato **under the table**.', { doc: CASA, meta: 'under' },
       '«Under» quiere decir debajo: el gato va debajo de la mesa.', 'Recuerda dónde dice el texto que están los zapatos: «under the bed».'),
     x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: CASA, nums: [3, 5], rot: ['lo dice', 'se deduce', 'no aparece'],
-      ...F(["Nico's father is a cook.", 0, 'Busca «cook».'], ['People can buy medicine in the street.', 1, '¿Qué tienda de la calle vende remedios?'], ['The bakery sells chocolate cake.', 2, '¿Algún párrafo habla de tortas?'], ['The school is opposite the park.', 0, 'Busca «opposite».']),
+      ...F(["Nico's father is a cook.", 0, 'Busca «cook».'], ["People can buy medicine on Nico's street.", 1, '¿Qué tienda de la calle vende remedios?'], ['The bakery sells chocolate cake.', 2, '¿Algún párrafo habla de tortas?'], ['The school is opposite the park.', 0, 'Busca «opposite».']),
       luz: [[3, 'a cook in a restaurant'], [5, 'a drugstore']], bien: 'Escrito, pensado con el texto o ausente.' },
       'El cocinero y el colegio frente al parque están escritos; que se compren remedios se deduce de la droguería; la torta no aparece.', 'Busca cada dato; si no está tal cual, piensa qué lugar de la calle sirve para eso.'),
     x('descarta-prueba', 'Estas tres frases son falsas. Ata cada una a la oración que la desmiente.', { doc: CASA, nums: [4], pregunta: 'Es verdad', queda: "Nico's room has a bed, a desk and a chair.",

@@ -4180,132 +4180,6 @@ LAB.juego('lab-reactivo', {
   aparato: REACTOR.aparato,
 });
 ;
-//#archivo js/games/base-escena.js
-// Preicfes · Matemáticas · mundo base «Operar sin Miedo» (spec 2026-11-30-preicfes-ma-base): tres juegos dibujados sobre XG.figura.
-// Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
-//   termometro-cambio  params { desde, cambios: [±n…], min, max }            v { t }  temperatura final
-//   corre-coma         params { n: '0.36', por: 100 | 10 | 0.1 | 0.01 … }     v { k }  lugares que se corre el punto (+ derecha)
-//   maquina-formula    params { a, b, meta, min, max, et }                  v { x }  lo que entra a «× a, luego + b»
-(() => {
-  const M = n => String(n).replace('-', '−');                         // menos tipográfico en el dibujo
-  const S = n => (n < 0 ? `− ${-n}` : `+ ${n}`);                      // cambio con su signo, para los textos
-  const ST = n => (n < 0 ? `- ${-n}` : `+ ${n}`);                     // lo mismo en TeX
-  const fin = p => p.cambios.reduce((a, c) => a + c, p.desde);
-
-  // ---------------------------------------------------------------------------------------------- termómetro
-  const X = (t, p) => 34 + (t - p.min) / (p.max - p.min) * 272;
-  XG.figura('termometro-cambio', {
-    ini: p => ({ t: p.desde }),
-    manijas: p => [{ k: 't', min: p.min, max: p.max, paso: 1, et: 'temperatura al final (°C)' }],
-    ok: (v, p) => v.t === fin(p), sol: p => ({ t: fin(p) }),
-    texto: p => `$${p.desde} ${p.cambios.map(ST).join(' ')} = ${fin(p)}$ °C`,
-    alto: () => 236,
-    pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      const y = 132, paso = p.max - p.min > 16 ? 5 : 2;
-      let h = p.cambios.map((c, i) => K.r(24 + i * 104, 10, 96, 28, 'fc', 8) + K.t(72 + i * 104, 29, `${i ? 'luego ' : ''}${c < 0 ? 'baja' : 'sube'} ${Math.abs(c)} °C`, `s ${c < 0 ? 'tg' : 'ta'}`)).join('');
-      // tubo con el cero marcado: a la izquierda, bajo cero
-      h += K.r(30, y - 9, 280, 18, 'fc', 9) + K.r(30, y - 9, Math.max(0, X(Math.min(0, p.max), p) - 30), 18, 'fg sn', 9);
-      h += K.r(33, y - 5, Math.max(0, X(v.t, p) - 33), 10, v.t < 0 ? 'fG' : 'fA', 5);
-      for (let t = Math.ceil(p.min / paso) * paso; t <= p.max; t += paso) h += K.l(X(t, p), y + 11, X(t, p), y + 17, t ? 'lm' : 'la gr') + K.t(X(t, p), y + 31, M(t), `s ${t ? 'tm' : 'ta'}`);
-      // el punto de partida
-      h += K.l(X(p.desde, p), y - 30, X(p.desde, p), y - 11, 'la d') + K.t(X(p.desde, p), y - 36, `antes ${M(p.desde)}`, 's ta');
-      if (f > 0) {   // los cambios recorren el termómetro, uno tras otro
-        let a = p.desde;
-        p.cambios.forEach((c, i) => {
-          const k = Math.max(0, Math.min(1, f * p.cambios.length - i)), b = a + c * k, yy = y - 54 - i * 14;
-          if (k > 0) h += K.l(X(a, p), yy, X(b, p), yy, `${c < 0 ? 'lg' : 'la'} gr`) + K.c(X(b, p), yy, 3.5, c < 0 ? 'fG' : 'fA');
-          a += c;
-        });
-        if (f >= 1) h += K.l(X(fin(p), p), y - 80, X(fin(p), p), y + 11, `${v.t === fin(p) ? 'lo' : 'lg'} d`);
-      }
-      return h;
-    },
-    lee: (v, p) => `$\\text{de } ${p.desde} \\text{ a } ${v.t}\\text{: cambió } ${v.t - p.desde > 0 ? '+' : ''}${v.t - p.desde}$`,
-    aviso: (v, p) => (v.t > fin(p) ? 'Quedó más caliente de la cuenta. Recorre los cambios uno por uno desde el principio.' : 'Quedó más frío de la cuenta. Recorre los cambios uno por uno desde el principio.'),
-    bien: (v, p) => `Desde ${M(p.desde)} °C ${p.cambios.map(c => (c < 0 ? `baja ${-c}` : `sube ${c}`)).join(' y luego ')}: termina en ${M(fin(p))} °C.`,
-  });
-
-  // ---------------------------------------------------------------------------------------------- correr el punto
-  const lugares = por => Math.round(Math.log10(por));
-  function corre(n, k) {
-    const [e, d = ''] = String(n).split('.'), dig = e + d;
-    let pos = e.length + k, s;
-    if (pos <= 0) s = `0.${'0'.repeat(-pos)}${dig}`;
-    else if (pos >= dig.length) s = dig + '0'.repeat(pos - dig.length);
-    else s = `${dig.slice(0, pos)}.${dig.slice(pos)}`;
-    if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
-    s = s.replace(/^0+(?=\d)/, '');
-    return s;
-  }
-  XG.figura('corre-coma', {
-    ini: () => ({ k: 0 }),
-    manijas: () => [{ k: 'k', min: -3, max: 3, paso: 1, et: '← corre el punto →' }],
-    ok: (v, p) => v.k === lugares(p.por), sol: p => ({ k: lugares(p.por) }),
-    texto: p => `$${p.n} \\times ${p.por} = ${corre(p.n, lugares(p.por))}$`,
-    alto: () => 214,
-    pie: 'Mueve la perilla: a la derecha el punto corre a la derecha.',
-    dib(v, K, p, f) {
-      // Siete casillas a cada lado del punto de antes: las cifras se quedan quietas y el punto se mueve.
-      const [e, d = ''] = String(p.n).split('.'), W = 26, x0 = 170, y = 96;
-      const cx = i => x0 + (i - 0.5) * W;   // i = 1 la primera cifra después del punto de antes
-      let h = K.t(170, 28, `${p.n} × ${p.por}`, 'b');
-      // Casilla i: i ≤ 0 la parte entera (0 es la última cifra), i ≥ 1 los decimales. El punto queda entre las casillas k y k + 1.
-      // Los ceros que hay que agregar salen en gris: a la derecha si el punto pasa los decimales, a la izquierda si pasa la parte entera.
-      for (let i = -4; i <= 5; i++) {
-        const c = i <= 0 ? e[e.length - 1 + i] : d[i - 1], tiene = c != null;
-        const cero = !tiene && ((i > d.length && i <= v.k) || (i <= -e.length && i >= v.k));
-        h += K.r(cx(i) - 11, y - 18, 22, 30, tiene ? 'fa' : 'fc d', 5);
-        if (tiene) h += K.t(cx(i), y + 4, c, 'b');
-        else if (cero) h += K.t(cx(i), y + 4, '0', 'b tm');
-      }
-      const px = x0 + v.k * W;   // el punto, entre casillas
-      h += K.c(px, y + 10, 4.6, 'fA');
-      if (f > 0) {   // el punto salta de casilla en casilla hasta donde quedó
-        const n = Math.abs(v.k), k = Math.min(n, f * n), dir = Math.sign(v.k);
-        for (let j = 0; j < Math.floor(k); j++) { const a = x0 + dir * j * W, b = a + dir * W; h += `<path class="xl la" d="M${K.n(a)} ${y + 20} Q ${K.n((a + b) / 2)} ${y + 40} ${K.n(b)} ${y + 20}"/>`; }
-        h += K.c(x0, y + 10, 3, 'fM');
-        if (f >= 1) h += K.t(170, 154, `= ${corre(p.n, v.k)}`, `b ${v.k === lugares(p.por) ? 'to' : 'tg'}`);
-      }
-      return h;
-    },
-    lee: v => (v.k ? `$\\text{el punto corre } ${Math.abs(v.k)} \\text{ ${Math.abs(v.k) === 1 ? 'lugar' : 'lugares'} a la ${v.k > 0 ? 'derecha' : 'izquierda'}}$` : ''),
-    aviso: (v, p) => (Math.sign(v.k) !== Math.sign(lugares(p.por))
-      ? (p.por > 1 ? 'Multiplicar por más de 1 agranda: el punto va a la derecha.' : 'Multiplicar por menos de 1 achica: el punto va a la izquierda.')
-      : `Cuenta los ceros de ${p.por}: dicen cuántos lugares corre el punto.`),
-    bien: (v, p) => `${p.n} × ${p.por} = ${corre(p.n, lugares(p.por))}: el punto corre ${Math.abs(lugares(p.por))} ${Math.abs(lugares(p.por)) === 1 ? 'lugar' : 'lugares'}.`,
-  });
-
-  // ---------------------------------------------------------------------------------------------- máquina de dos pasos
-  const sale = (x, p) => p.a * x + p.b;
-  XG.figura('maquina-formula', {
-    ini: p => ({ x: p.min }),
-    manijas: p => [{ k: 'x', min: p.min, max: p.max, paso: 1, et: p.et || 'lo que entra' }],
-    ok: (v, p) => sale(v.x, p) === p.meta, sol: p => ({ x: (p.meta - p.b) / p.a }),
-    texto: p => `$${p.a} \\cdot ${(p.meta - p.b) / p.a} ${ST(p.b)} = ${p.meta}$, así que entra $${(p.meta - p.b) / p.a}$`,
-    alto: () => 196,
-    pie: 'Elige lo que entra y comprueba: la máquina lo procesa.',
-    dib(v, K, p, f) {
-      const y = 70, m = p.a * v.x, s = sale(v.x, p);
-      let h = K.c(36, y, 22, 'fc') + K.t(36, y + 6, M(v.x), 'b ta');
-      h += K.l(58, y, 90, y, 'lm') + K.r(90, y - 24, 70, 48, 'fa', 10) + K.t(125, y + 7, `× ${p.a}`, 'b');
-      h += K.l(160, y, 192, y, 'lm') + K.r(192, y - 24, 70, 48, 'fg', 10) + K.t(227, y + 7, `${p.b < 0 ? '−' : '+'} ${Math.abs(p.b)}`, 'b');
-      h += K.l(262, y, 284, y, 'lm') + K.c(306, y, 22, 'fc');
-      h += K.t(306, y + 44, `debe salir ${M(p.meta)}`, 's tm');
-      if (f > 0) {
-        const k1 = Math.min(1, f * 2), k2 = Math.max(0, f * 2 - 1);
-        h += K.c(58 + 32 * k1, y - 34, 4, 'fA') + K.t(176, y - 34, k1 >= 1 ? M(m) : '', 's ta');
-        if (k2 > 0) h += K.c(262 + 22 * k2, y - 34, 4, 'fG');
-        if (f >= 1) h += K.t(306, y + 6, M(s), `b ${s === p.meta ? 'to' : 'tg'}`);
-      } else h += K.t(306, y + 6, '?', 'b tm');
-      return h;
-    },
-    lee: v => `$\\text{entra } ${v.x}$`,
-    aviso: (v, p) => (sale(v.x, p) > p.meta ? `Con ${M(v.x)} sale ${M(sale(v.x, p))}: se pasa. Deshaz los pasos al revés: primero quita el ${p.b}.` : `Con ${M(v.x)} sale ${M(sale(v.x, p))}: no alcanza. Deshaz los pasos al revés: primero quita el ${p.b}.`),
-    bien: (v, p) => `${M(p.meta)} ${p.b < 0 ? '+' : '−'} ${Math.abs(p.b)} = ${M(p.meta - p.b)} y ${M(p.meta - p.b)} ÷ ${p.a} = ${M((p.meta - p.b) / p.a)}: al revés, en orden inverso.`,
-  });
-})();
-;
 //#archivo js/games/potencias-plano-escena.js
 // Preicfes · Matemáticas · mundo base «Potencias, Raíces y Plano» (spec 2026-11-30-preicfes-ma-potencias): cuatro juegos sobre
 // XG.figura. Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que eligió el estudiante.
@@ -10902,3 +10776,94 @@ xpLec('icf-lc-literal-2', [
   ['Ahora sí, un problema',
     xpHaz('hoja', '«La ley buscaba frenar la tala; no obstante, esta aumentó». Subraya a qué apunta **«esta»**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['la ley'], ['la tala'], ['la búsqueda']], pista: 'Ponla en su lugar: ¿qué pudo aumentar, si la ley quería frenarlo?' }, '«Esta» recoge lo más cercano, y solo la tala aumenta.')],
 ], 'Prueba la palabra en su oración, tira el hilo hacia atrás y lee los conectores.');
+;
+//#archivo js/explora-icf-lc-pasos.js
+// Preicfes · Lectura Crítica, mundo 1 «Lo que Dice el Texto», paso a paso (spec 2026-11-28-preicfes-paso-a-paso): cada
+// explicación empieza desde cero (dato, oración, párrafo, contexto, referente), sube al caso que despista y termina mostrando cómo
+// lo pregunta el examen, con las trampas de cada opción. Textos breves propios.
+{
+  xpAmplia('icf-lc-literal-1', {
+    conecta: 'icf-lc-bases-4',
+    desde: [
+      ['Desde cero: qué es un dato',
+        xpMira('hoja', 'Antes de las palabras difíciles: un **texto** es un grupo de oraciones sobre algo. Cada **dato** es una cosa que el texto afirma.', { paras: [['La tienda de doña Rosa abre a las seis.'], ['Vende pan, leche y huevos.'], ['Los sábados les fía a los vecinos.']] }, [
+          ['Ya leíste por párrafos. Ahora, más de cerca: un texto corto de tres oraciones.', { luz: [0, 1, 2] }],
+          ['Cada oración afirma algo: eso es un dato.', { luz: [0], nota: { 0: 'dato' } }],
+          ['Este dato dice qué vende la tienda.', { luz: [1], nota: { 1: 'dato' } }],
+          ['Y este dice cuándo fía y a quién.', { luz: [2], nota: { 2: 'dato' } }],
+          ['Una pregunta literal pide un dato que está escrito.', {}],
+          ['Leer con lupa es buscar ese dato, palabra por palabra.', {}],
+        ], 'Un dato es lo que el texto afirma; la pregunta literal lo pide tal cual.'),
+        xpHaz('hoja', 'Pregunta: **¿quién** viaja gratis? Subraya la oración que lo responde.', { modo: 'toca', meta: [2], paras: [['El bus a Girardot sale cada hora.'], ['El pasaje cuesta 35 000 pesos.'], ['Los niños menores de cinco años no pagan.']], pista: 'Esa oración habla del horario o del precio. Busca la que dice quién no paga.' }, 'La respuesta está escrita: los niños menores de cinco años.')],
+      ['Desde cero: oración y párrafo',
+        xpMira('hoja', 'Otra pieza básica: la **oración** y el **párrafo**. Con ellas se arma todo texto.', { paras: [['Mi barrio tiene una cancha.', 'Allí juegan los niños por la tarde.'], ['El año pasado se dañó la malla.', 'Los vecinos hicieron una rifa para arreglarla.']] }, [
+          ['Una oración empieza con mayúscula y termina en punto.', { luz: [0] }],
+          ['Esta es otra oración: dice algo más.', { luz: [1] }],
+          ['Juntas forman un párrafo: las dos hablan de la cancha.', { luz: [0, 1], nota: { 0: 'párrafo 1' } }],
+          ['Con el punto aparte empieza otro párrafo.', { luz: [2], nota: { 1: 'párrafo 2' } }],
+          ['Este segundo párrafo cuenta un problema y su arreglo.', { luz: [2, 3] }],
+        ], 'Oración: una idea con su punto. Párrafo: varias oraciones sobre lo mismo.'),
+        xpHaz('hoja', 'Pon al margen de qué habla cada párrafo.', { modo: 'margen', rotulos: ['lo que cambió', 'cómo es el lugar'], meta: [1, 0], paras: [['La biblioteca queda junto al parque.', 'Tiene dos pisos.'], ['En enero pintaron las paredes.', 'También cambiaron las sillas.']], pista: 'Alguno no va ahí: uno describe el lugar y otro cuenta lo que se hizo.' }, 'Uno describe y el otro cuenta un cambio.')],
+    ],
+    despues: [
+      ['Más difícil: cierto, pero no está',
+        xpMira('hoja', 'Un paso más: la opción más peligrosa es la que **es verdad en el mundo**, pero el texto no la dice.', { letras: ['texto', 'a', 'b', 'c'], paras: [['El café crece mejor a la sombra de árboles altos, que lo protegen del sol fuerte.'], ['La sombra protege al café del sol fuerte.'], ['Colombia vende mucho café a otros países.'], ['El café nunca crece al sol.']] }, [
+          ['Arriba, el texto. Abajo, tres opciones.', { luz: [0] }],
+          ['La primera dice lo mismo con otras palabras.', { luz: [1], nota: { 1: 'lo dice' } }],
+          ['La segunda es cierta en el mundo, pero el texto no la dice.', { luz: [2], tacha: [2], nota: { 2: 'no está' } }],
+          ['La tercera usa «nunca»: el texto dice «mejor», no «solo».', { luz: [3], tacha: [3], nota: { 3: 'exagera' } }],
+          ['Palabras como nunca, siempre y todos piden una prueba igual de fuerte.', {}],
+        ], 'Que algo sea verdad en el mundo no basta: tiene que estar en el texto.'),
+        xpHaz('hoja', 'Texto: «La guadua crece rápido y se usa para construir casas en el Eje Cafetero». **Tacha** las dos que el texto no dice.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [1, 2], paras: [['La guadua sirve para construir.'], ['La guadua es la planta más rápida del mundo.'], ['La guadua es más barata que el ladrillo.']], pista: 'Una de las tachadas sí está en el texto, dicha de otra forma.' }, 'Lo del mundo entero y lo del ladrillo nadie lo escribió.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen la pregunta literal empieza con «Según el texto…». Las opciones falsas casi siempre **suenan bien**.', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['En la vereda, la escuela tiene una sola maestra. Ella enseña a los cinco grados en el mismo salón, por turnos.'], ['La maestra enseña a varios grados en un salón.'], ['La escuela necesita más maestras.'], ['Todos los niños de la vereda estudian allí.'], ['Los cinco grados tienen salones distintos.']] }, [
+        ['La pregunta: según el texto, ¿qué es cierto de la escuela?', { luz: [0] }],
+        ['B puede ser verdad, pero el texto no lo dice: es una opinión.', { luz: [2], nota: { 2: 'no está' } }],
+        ['C usa «todos»: el texto no habla de todos los niños.', { luz: [3], nota: { 3: 'absoluto' } }],
+        ['D usa las palabras del texto, pero dice lo contrario.', { luz: [4], nota: { 4: 'lo cambia' } }],
+        ['A dice lo mismo con otras palabras: esa es.', { luz: [1], nota: { 1: 'lo dice' } }],
+        ['Antes de elegir, señala en el texto la frase que la respalda.', { luz: [0, 1] }],
+      ], 'La correcta se puede señalar en el texto; las trampas suenan bien, pero no.'),
+      xpHaz('hoja', 'Texto: «El mercado campesino llega a la plaza cada quince días, con frutas de seis veredas». Según el texto, ¿qué es cierto?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El mercado es más barato que el supermercado.'], ['Llega todas las semanas.'], ['Trae frutas de varias veredas.'], ['Todas las frutas del pueblo vienen de ahí.']], pista: 'Esa opción suena posible, pero no la puedes señalar en el texto. Busca la que repite el dato con otras palabras.' }, 'Seis veredas son varias: el dato está escrito.')],
+    cierre: 'Señala el dato en el texto, mira qué hace cada párrafo y desconfía de lo que suena bien pero no está.',
+  });
+
+  xpAmplia('icf-lc-literal-2', {
+    conecta: 'icf-lc-literal-1',
+    desde: [
+      ['Desde cero: contexto y referente',
+        xpMira('hoja', 'Antes de las palabras difíciles: una palabra puede tener **varios sentidos**, y algunas palabras solo **apuntan** a otras.', { paras: [['Juan', 'tomó', 'el bus.'], ['Juan', 'tomó', 'una decisión.'], ['Juan', 'lo', 'perdió por llegar tarde.']] }, [
+          ['En la lección de datos del texto viste que la respuesta se señala, no se recuerda.', {}],
+          ['Aquí «tomó» significa subirse al bus.', { luz: [1, 2], nota: { 0: 'se subió' } }],
+          ['Aquí la misma palabra significa decidir.', { luz: [4, 5], nota: { 1: 'decidió' } }],
+          ['El sentido depende de las palabras vecinas: eso es el contexto.', { luz: [1, 4] }],
+          ['«Lo» no dice nada solo: apunta al bus, su referente.', { luz: [7], sello: { 7: 'el bus' } }],
+          ['Contexto para el sentido; referente para lo que se apunta.', {}],
+        ], 'Contexto: las palabras vecinas dan el sentido. Referente: aquello a lo que apunta un «lo» o un «ella».'),
+        xpHaz('hoja', '«Marta compró una mesa y la pintó de verde». Subraya el **referente** de «la».', { modo: 'toca', meta: [2], paras: [['Marta', 'compró', 'una mesa', 'y la pintó de verde.']], pista: 'Pon cada opción en lugar de «la»: ¿qué se pinta de verde?' }, 'Lo que se pinta de verde es la mesa.')],
+    ],
+    despues: [
+      ['Más difícil: el sinónimo que no encaja',
+        xpMira('hoja', 'Un paso más: un sinónimo de diccionario puede **romper** la oración. Siempre se prueba en el texto.', { letras: ['texto', 'a', 'b', 'c'], paras: [['El equipo', 'sufrió', 'una dura', 'derrota.'], ['El equipo sufrió una rígida derrota.'], ['El equipo sufrió una lenta derrota.'], ['El equipo sufrió una dolorosa derrota.']] }, [
+          ['Te piden cambiar «dura» sin cambiar el sentido.', { luz: [2] }],
+          ['«Rígida» es sinónimo de dura, pero de una piedra.', { luz: [4], tacha: [4], nota: { 1: 'otro sentido' } }],
+          ['«Lenta» cabe en la oración, pero dice otra cosa.', { luz: [5], tacha: [5], nota: { 2: 'cambia' } }],
+          ['En una derrota, «dura» habla de dolor, no de algo sólido.', { luz: [2] }],
+          ['«Dolorosa» conserva lo que la oración quería decir.', { luz: [6], nota: { 3: 'encaja' } }],
+        ], 'El sinónimo correcto es el que sirve en esa oración, no en el diccionario.'),
+        xpHaz('hoja', '«La empresa **despidió** a veinte trabajadores». Subraya lo que significa en esta oración.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Les dijo adiós.'], ['Los sacó del empleo.'], ['Los acompañó a la puerta.']], pista: 'Esa opción es otro sentido de «despedir», el de las visitas. Piensa en un trabajo.' }, 'Con «trabajadores» al lado, despedir es quitar el empleo.')],
+    ],
+    examen: ['Así lo pregunta el examen',
+      xpMira('hoja', 'En el examen: «En el texto, la palabra X puede reemplazarse por…» o «la expresión Y se refiere a…».', { letras: ['texto', 'A', 'B', 'C', 'D'], paras: [['La junta pidió arreglar la vía. El municipio aceptó, pero la obra se frenó por falta de plata.'], ['se detuvo'], ['se calmó'], ['se aceleró'], ['se canceló para siempre']] }, [
+        ['La pregunta: ¿qué palabra puede reemplazar a «frenó»?', { luz: [0] }],
+        ['B sirve para calmar a una persona brava, no para una obra.', { luz: [2], nota: { 2: 'otro sentido' } }],
+        ['C dice lo contrario: sentido opuesto en la misma oración.', { luz: [3], nota: { 3: 'al revés' } }],
+        ['D exagera: el texto no dice que no vuelva a empezar.', { luz: [4], nota: { 4: 'absoluto' } }],
+        ['A conserva el sentido: la obra se detuvo.', { luz: [1], nota: { 1: 'encaja' } }],
+        ['Método: lee la oración con cada opción y escucha si cambia.', {}],
+      ], 'Pon cada opción en la oración: la que no cambia el sentido es la buena.'),
+      xpHaz('hoja', '«La rectora habló con los padres. Ellos le contaron que el bus llega tarde». Subraya a quién se refiere «ellos».', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['A la rectora'], ['A los padres'], ['Al bus'], ['A los niños del bus']], pista: '«Ellos» es masculino y plural: busca quién se nombró antes y cabe en esa forma.' }, 'Los padres son los únicos nombrados en masculino plural.')],
+    cierre: 'Prueba cada palabra en su oración, busca el referente hacia atrás y no te fíes del sinónimo del diccionario.',
+  });
+}
