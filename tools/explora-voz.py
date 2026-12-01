@@ -68,7 +68,7 @@ def recorta(x, r):
 def parte(x, r, n, palabras):
     # Corta una tanda leída de corrido en sus n frases: los n − 1 silencios más largos (entre frases la voz respira más
     # que en una coma). Devuelve None si algún pedazo no se parece a su frase (segundos por palabra fuera de lo normal):
-    # entonces esas frases se piden una por una.
+    # entonces esa tanda se pide en dos mitades.
     if n == 1: return [x]
     v = int(0.02 * r); e = np.array([np.sqrt(np.mean(x[k:k + v] ** 2)) for k in range(0, len(x) - v, v)])
     calla = e < max(1e-4, e.max() * 0.03)
@@ -142,14 +142,16 @@ def main(lid):
         man_p.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding='utf8')   # se guarda a cada paso: se puede seguir donde iba
 
     # Las cuentas gratuitas permiten pocas llamadas al día: se piden tandas de hasta 10 frases (unas 1000 letras) leídas de
-    # corrido, una por párrafo, y se cortan en los silencios. Si el corte no cuadra, esa tanda se pide frase por frase.
+    # corrido, una por párrafo, y se cortan en los silencios. Si el corte no cuadra, esa tanda se pide en dos mitades.
     tandas, t = [], []
     for fr in faltan:
         if t and (len(t) == 10 or sum(len(x['h']) for x in t) + len(fr['h']) > 1000): tandas.append(t); t = []
         t.append(fr)
     if t: tandas.append(t)
-    for k, tanda in enumerate(tandas, 1):
-        print(f'[tanda {k}/{len(tandas)}] {len(tanda)} frases: {tanda[0]["h"][:50]}…', flush=True)
+    k = 0
+    while tandas:
+        tanda = tandas.pop(0); k += 1
+        print(f'[tanda {k}/{k + len(tandas)}] {len(tanda)} frases: {tanda[0]["h"][:50]}…', flush=True)
         # El audio de la tanda se guarda: si el corte falla o se acaba la cuota, no hay que volver a pedirlo.
         texto = '\n\n'.join(fr['h'] for fr in tanda)
         tw = out / 'tandas' / (hashlib.sha1(f'{MODEL}|{VOICE}|{TEMP}|{texto}'.encode()).hexdigest()[:12] + '.wav')
@@ -162,8 +164,10 @@ def main(lid):
             w = parte_whisper(x, r, tanda)
             if w: trozos, r = w
         if trozos is None:
-            print('  el corte no cuadra: frase por frase', flush=True)
-            for fr in tanda: guarda(fr, *pide(fr['h']))
+            # Frase por frase gastaría la cuota de una llave entera: se pide la tanda en dos mitades (y así hasta una).
+            print('  el corte no cuadra: la tanda se parte en dos', flush=True)
+            m = len(tanda) // 2
+            tandas[:0] = [tanda[:m], tanda[m:]]
             continue
         for fr, tz in zip(tanda, trozos): guarda(fr, tz, r)
     vivos = {fr['t'] for fr in frases}

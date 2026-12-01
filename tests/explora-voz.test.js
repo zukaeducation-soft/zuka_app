@@ -98,5 +98,7 @@ test('los archivos de trabajo no van a GitHub, la lección 1 queda de respaldo y
   const py = read('tools/explora-voz.py');
   assert.match(py, /MODEL, VOICE, TEMP = 'gemini-3\.8-flash-tts', 'Cruz', 1\.45/);
   assert.match(py, /'api_version': 'v1beta'/);
+  assert.doesNotMatch(py, /pide\(fr\[/, 'un corte que falla parte la tanda en dos; frase por frase gasta la cuota de una llave');
+  assert.match(py, /la tanda se parte en dos/);
   assert.ok(!/AIza[0-9A-Za-z_-]{20,}/.test(py), 'ninguna llave en el repositorio');
 });
