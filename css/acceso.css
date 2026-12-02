@@ -118,7 +118,7 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
 .de-colegio #tabbar { grid-template-columns: repeat(3, 1fr); }
 
 /* Portal dentro de la app (spec 2026-11-25-portal-en-la-app): un marco a pantalla completa con su propio menú */
-#portal { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; border: 0; background: var(--bg); } #portal[hidden], #tabbar [data-tab="portal"][hidden] { display: none !important; }
+#portal { position: fixed; inset: 0; z-index: 45; width: 100%; height: 100%; border: 0; background: var(--bg); } #portal[hidden], #tabbar [data-tab][hidden] { display: none !important; }
 #portal:not([data-listo]) { visibility: hidden; pointer-events: none; } .portal-espera { display: grid; justify-items: center; align-content: center; gap: 16px; min-height: 60%; padding: 40px 20px; text-align: center; color: var(--mute); font-size: 17px; } .portal-espera .btn { width: auto; }
 /* ---------- Entrada con animación y formulario interactivo (pedido del 2026-12-01, spec 2026-12-01-entrada-animada) ----------
    Al tocar «Plataforma virtual»: el cerebro llega, aparece ZUKA y el eslogan entra palabra por palabra sobre el azul profundo
@@ -191,3 +191,5 @@ a.auth-pedir:focus-visible { outline: 2px solid var(--brand); outline-offset: 2p
   #auth.entra .auth-cuerpo > *, #auth.entra > .auth-acceso, .auth-caja.tiembla, .auth-secreto.tiembla { animation: none; }
   .auth-entrar[aria-busy] .auth-giro { animation-duration: 1.6s; }
 }
+/* gestor: un solo «Inicio» en el menú de la app, y de primero (el de la app se esconde: arreglo del 2026-12-01) */
+body.gestor-unico #tabbar [data-tab="portal"] { order: -1; }

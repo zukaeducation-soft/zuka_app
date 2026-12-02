@@ -1085,7 +1085,7 @@ async function cuentaSesion(ev, session) {
   const antes = Cuenta.user && !Cuenta.user.offline ? Cuenta.user.id : null;
   if (!session) {
     if (ev === 'INITIAL_SESSION' && !navigator.onLine) return;   // sin red: vale lo guardado
-    Cuenta.user = null; Cuenta.perfil = null; Cuenta.accesos = []; Cuenta.inst = { nombres: [], metas: [] }; Cuenta.codigo = ''; tiendaFuera(); Cuenta.bases.clear(); cuentaCola.clear();
+    Cuenta.user = null; Cuenta.perfil = null; Cuenta.accesos = []; Cuenta.inst = { nombres: [], metas: [] }; Cuenta.codigo = ''; tiendaFuera(!!antes); Cuenta.bases.clear(); cuentaCola.clear();
     cuentaCache(); cuentaRol(); cuentaRepinta();
     if (!SIN_CANDADOS && !Clave.vista) { const tapa = datosAbierta; datosAbierta = false; if (tapa || (!$('#auth') && !$('#landing') && !lessonClose)) authScreen(); }
     return;
@@ -1760,10 +1760,10 @@ function tiendaBotonIn(a) {
     if (a.da.libros.every(id => delCurso.includes(id))) return '<small class="td-plan td-solo">Ya los tienes con tu curso</small>';
   }
   if (a.tipo === 'asesoria' && !n && !tiendaHorasOk()) return '<small class="td-plan td-solo">Con un curso comprado</small>';
-  if (!n) return `<button class="btn sm main brand" type="button" data-mas="${a.id}">Añadir<span class="td-sr"> ${esc(a.nombre)}</span></button>`;
+  if (!n) return `<button class="btn sm main brand td-add" type="button" data-mas="${a.id}">${TD_CARRITO}<span>Añadir</span><span class="td-sr"> ${esc(a.nombre)} al carrito</span></button>`;
   return a.tipo === 'fisico' || a.tipo === 'asesoria'
     ? `<span class="td-cant" role="group" aria-label="Cantidad de ${esc(a.nombre)}"><button type="button" data-menos="${a.id}" aria-label="Quitar uno">−</button><b>${n}</b><button type="button" data-mas="${a.id}" aria-label="Añadir uno"${n >= 10 ? ' disabled' : ''}>+</button></span>`
-    : `<button class="btn sm ghost" type="button" data-menos="${a.id}">Quitar</button>`;
+    : `<span class="td-enc">${ICON.check}<span>En el carrito</span></span><button class="td-quita" type="button" data-menos="${a.id}" aria-label="Quitar ${esc(a.nombre)} del carrito">Quitar</button>`;
 }
 function tiendaPrecioHTML(a) {
   const p = tiendaPrecio(a, conPlan());
@@ -1790,7 +1790,7 @@ const tiendaPila = ids => `<span class="td-pila" aria-hidden="true">${ids.map((i
 // Paquete: banda de color con lo que trae, lista y precio con su ahorro.
 function tiendaPaqHTML(a) {
   const d = a.da || {}, cs = (d.cursos || []).map(id => COURSES.find(c => c.id === id)).filter(Boolean), meses = Math.round((d.dias || 0) / 30);
-  return `<article class="td-paq${a.destacado ? ' top' : ''}${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" data-lleva="${esc(a.id)}" style="${tiendaColor((cs[0] || {}).id)}">
+  return `<article class="td-paq${a.destacado ? ' top' : ''}${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" style="${tiendaColor((cs[0] || {}).id)}">
     <div class="td-escena${(d.libros || d.fisicos || []).length ? '' : ' luz'}">${a.destacado ? '<span class="td-top">Recomendado</span>' : ''}${tiendaAhorroHTML(a)}
       <span class="td-artes">${(d.libros || d.fisicos || []).length ? tiendaPila(d.libros || d.fisicos) : cs.map(c => courseArt(c, 'xl')).join('')}</span></div>
     <div class="td-cont"><h3>${esc(a.nombre)}</h3>
@@ -1815,7 +1815,7 @@ function tiendaCursoHTML(c) {
 const tiendaJuegos = tipo => tiendaDe(tipo).filter(a => ((tipo === 'fisico' ? a.da.fisicos : a.da.libros) || []).length > 1);
 const librosPaginas = ls => ls.reduce((s, l) => s + (l.paginas || 0), 0);
 // Paquete de libros: banda ancha con los tomos abiertos en abanico y lo que trae.
-const tiendaJuegoHTML = a => { const ids = a.da.fisicos || a.da.libros || [], ls = Tienda.libros.filter(l => ids.includes(l.id)), pags = librosPaginas(ls); return `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" data-lleva="${esc(a.id)}" style="${tiendaColor('preuda')}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(ls.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${pags ? `<p class="td-pags"><b>${pags}</b> páginas a color en total</p>` : ''}
+const tiendaJuegoHTML = a => { const ids = a.da.fisicos || a.da.libros || [], ls = Tienda.libros.filter(l => ids.includes(l.id)), pags = librosPaginas(ls); return `<article class="td-banda${Tienda.carro[a.id] ? ' on' : ''}" data-art="${esc(a.id)}" style="${tiendaColor('preuda')}"><div class="td-cont"><span class="td-tipo">${a.tipo === 'fisico' ? 'Impresos, con envío' : 'Digitales, en la app'}</span><h3>${esc(a.nombre)}</h3><p>${esc(a.detalle)}</p>${tiendaCheck(ls.map(l => `${esc(l.titulo)}${l.paginas ? `, ${l.paginas} páginas` : ''}`))}${pags ? `<p class="td-pags"><b>${pags}</b> páginas a color en total</p>` : ''}
   <div class="td-pie"><span>${tiendaPrecioHTML(a)}</span>${tiendaBoton(a)}</div></div><div class="td-escena">${tiendaPila(ids)}</div></article>`; };
 const tiendaBandas = () => tiendaLista('td-bandas', [...tiendaJuegos('fisico'), ...tiendaJuegos('digital')].map(tiendaJuegoHTML).join(''));
 // Cada tomo se mira y se gira; se compra el paquete.
@@ -1929,20 +1929,49 @@ function tiendaDialVivo(el) {
   d.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
 }
 
-// ---------- morral: lo que se lleva ----------
+// ---------- carrito: lo que se lleva (spec 2026-12-01-tienda-carrito) ----------
 const tiendaMini = a => { const d = a.da || {}, id = (d.fisicos || d.libros || [])[0], c = (d.cursos || [])[0]; return id ? tiendaPortada(id) : c && typeof courseArt === 'function' ? courseArt({ id: c }, 'md') : `<b>${d.horas || 1} h</b>`; };
-const TD_MORRAL = '<svg class="td-morral" viewBox="0 0 64 64" aria-hidden="true"><path class="a" d="M22 16a10 10 0 0 1 20 0"/><path class="b" d="M12 30a16 16 0 0 1 16-16h8a16 16 0 0 1 16 16v22a6 6 0 0 1-6 6H18a6 6 0 0 1-6-6z"/><path class="c" d="M20 38h24v14a3 3 0 0 1-3 3H23a3 3 0 0 1-3-3z"/><path class="d" d="M20 44h24M32 42v5"/></svg>';
-function tiendaCarroHTML() {
-  const items = carroItems(), n = items.reduce((t, x) => t + x.cantidad, 0), k = tiendaCuenta(items, Tienda.arts, conPlan()), ver = Tienda.vista !== 'pedidos';
-  if (!ver || !Tienda.cargada) return '';
-  const abierto = n && Tienda.abierto;
-  return `<footer class="td-carro${n ? '' : ' vacio'}${abierto ? ' abierto' : ''}">
-    ${abierto ? `<div class="td-dentro"><ul>${items.map(x => { const a = Tienda.arts.find(y => y.id === x.id); return `<li><span class="td-mi">${tiendaMini(a)}</span><span class="td-mn">${esc(a.nombre)}<small>${cop(tiendaPrecio(a, conPlan()) * x.cantidad)}</small></span>${tiendaBoton(a)}</li>`; }).join('')}</ul></div>` : ''}
-    <button class="td-bolsa" type="button" data-bolsa aria-expanded="${!!abierto}"${n ? '' : ' disabled'} aria-label="${n ? `${abierto ? 'Cerrar' : 'Ver'} tu morral, ${n} ${n === 1 ? 'artículo' : 'artículos'}` : 'Tu morral está vacío'}">${TD_MORRAL}${n ? `<b class="td-n">${n}</b>` : ''}</button>
-    <span class="td-tot">${n ? `<small>${n} ${n === 1 ? 'artículo' : 'artículos'}${k.fisicos ? ' · envío aparte' : ''}</small><b>${cop(k.subtotal)}</b>` : '<small>Arrastra aquí lo que quieras llevar, o tócalo para añadirlo</small>'}</span>
-    ${n ? '<button class="btn main brand" type="button" data-td="pedir">Continuar</button>' : ''}</footer>`;
+const TD_CARRITO = '<svg class="td-carrito" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 3.5h2.6l2.3 11.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L20.5 7H6"/><circle cx="9.5" cy="19.6" r="1.4"/><circle cx="17.5" cy="19.6" r="1.4"/></svg>';
+// Lo guardado se limpia contra el catálogo: lo que ya no se vende se va, lo digital va de a uno, impresos y horas hasta diez. Pura.
+function carroLimpio(guardado, arts) {
+  const out = {};
+  if (!guardado || typeof guardado !== 'object') return out;
+  for (const a of arts || []) {
+    const n = Math.floor(+guardado[a.id]);
+    if (n >= 1) out[a.id] = Math.min(a.tipo === 'fisico' || a.tipo === 'asesoria' ? 10 : 1, n);
+  }
+  return out;
 }
-// Suma o resta sin redibujar la página: cambia los huecos de ese artículo, las horas y el morral.
+// El carrito se conserva en este dispositivo: si la página se recarga, sigue ahí.
+function carroGuarda() { if (typeof S === 'undefined') return; S.carro = { ...Tienda.carro }; save(); }
+const carroN = items => items.reduce((t, x) => t + x.cantidad, 0);
+// El carrito de arriba: siempre a la vista, con cuántas cosas lleva y cuánto suman.
+function tiendaCarritoBtn() {
+  if (!Tienda.cargada || Tienda.vista === 'pedidos') return '';
+  const items = carroItems(), n = carroN(items), k = tiendaCuenta(items, Tienda.arts, conPlan());
+  return `<button class="td-carritob${n ? '' : ' vacio'}" type="button" data-carrito aria-expanded="${!!(n && Tienda.abierto)}" aria-label="${n ? `Ver tu carrito: ${n} ${n === 1 ? 'artículo' : 'artículos'}, ${cop(k.subtotal)}` : 'Tu carrito está vacío'}">${TD_CARRITO}${n ? `<b class="td-n">${n}</b><span class="td-ct">${cop(k.subtotal)}</span>` : '<span class="td-ct">Carrito</span>'}</button>`;
+}
+function tiendaCarroHTML() {
+  const items = carroItems(), n = carroN(items), k = tiendaCuenta(items, Tienda.arts, conPlan()), ver = Tienda.vista !== 'pedidos';
+  if (!ver || !Tienda.cargada) return '';
+  const abierto = n && Tienda.abierto, cuantos = `${n} ${n === 1 ? 'artículo' : 'artículos'}`;
+  const fila = x => { const a = Tienda.arts.find(y => y.id === x.id), u = tiendaPrecio(a, conPlan()); return `<li><span class="td-mi">${tiendaMini(a)}</span><span class="td-mn">${esc(a.nombre)}<small>${x.cantidad > 1 ? `${cop(u)} cada uno` : cop(u)}</small></span>${tiendaBoton(a)}<b class="td-lt">${cop(u * x.cantidad)}</b></li>`; };
+  // Abierto: panel a la derecha (computador) u hoja desde abajo (celular), con un velo que lo cierra al tocar afuera.
+  if (abierto) return `<footer class="td-carro abierto"><button class="td-fondo" data-carrito type="button" tabindex="-1" aria-label="Cerrar el carrito"></button>
+    <div class="td-panel" role="dialog" aria-label="Tu carrito">
+      <div class="td-dcab"><h2>Tu carrito</h2><small>${cuantos}</small><button class="icon-btn" type="button" data-carrito aria-label="Cerrar el carrito">${ICON.x}</button></div>
+      <ul class="td-dentro">${items.map(fila).join('')}</ul>
+      <div class="td-dpie"><p class="td-sub"><span>Subtotal</span><b>${cop(k.subtotal)}</b></p>${k.fisicos ? '<small>El envío se calcula en el siguiente paso.</small>' : ''}
+        <button class="btn main brand" type="button" data-td="pedir">Ir a pagar</button>
+        <div class="td-dlinks"><button class="link-btn" type="button" data-carrito>Seguir comprando</button><button class="link-btn td-vacia" type="button" data-vaciar>Vaciar carrito</button></div></div>
+    </div></footer>`;
+  // Cerrado: una barra abajo con el total y el botón de pagar. Vacío no ocupa la pantalla (queda el carrito de arriba).
+  return `<footer class="td-carro${n ? '' : ' vacio'}">
+    <button class="td-bolsa" type="button" data-carrito aria-expanded="false"${n ? '' : ' disabled'} aria-label="${n ? `Ver tu carrito, ${cuantos}` : 'Tu carrito está vacío'}">${TD_CARRITO}${n ? `<b class="td-n">${n}</b>` : ''}</button>
+    <span class="td-tot">${n ? `<small>${cuantos}${k.fisicos ? ' · envío aparte' : ''}</small><b>${cop(k.subtotal)}</b>` : '<small>Tu carrito está vacío</small>'}</span>
+    ${n ? '<button class="btn main brand" type="button" data-td="pedir">Ir a pagar</button>' : ''}</footer>`;
+}
+// Suma o resta sin redibujar la página: cambia los huecos de ese artículo, las horas y el carrito.
 function tiendaCambia(id, delta, desde) {
   const a = Tienda.arts.find(x => x.id === id); if (!a) return;
   if (delta > 0 && a.tipo === 'asesoria' && !Tienda.carro[id] && !tiendaHorasOk()) return toast('Las asesorías son para cursos comprados. Añade primero un curso o un paquete.');
@@ -1950,20 +1979,22 @@ function tiendaCambia(id, delta, desde) {
   if (n === (Tienda.carro[id] || 0)) return;
   if (n) Tienda.carro[id] = n; else delete Tienda.carro[id];
   if (!carroItems().length) Tienda.abierto = false;
+  carroGuarda();
   if (delta > 0) tiendaVuela(a, desde);
   tiendaRefresca(delta > 0);
 }
 function tiendaRefresca(suma = false) {
-  const act = document.activeElement, hueco0 = act?.closest?.('[data-ctl]'), foco = act?.dataset && (act.dataset.mas || act.dataset.menos), enCarro = act?.closest?.('.td-carro'), bolsa = act?.hasAttribute?.('data-bolsa');
+  const act = document.activeElement, hueco0 = act?.closest?.('[data-ctl]'), foco = act?.dataset && (act.dataset.mas || act.dataset.menos), enCarro = act?.closest?.('.td-carro'), bolsa = act?.hasAttribute?.('data-carrito');
   view.querySelectorAll('[data-art]').forEach(x => x.classList.toggle('on', !!Tienda.carro[x.dataset.art]));
   const hueco = $('.td-carrohueco', view); hueco.innerHTML = tiendaCarroHTML();
+  const arriba = $('.td-carritohueco', view); if (arriba) arriba.innerHTML = tiendaCarritoBtn();
   view.querySelectorAll('[data-ctl]').forEach(x => { const a = Tienda.arts.find(y => y.id === x.dataset.ctl); if (a) x.innerHTML = tiendaBotonIn(a); });
-  if (suma) { const b = $('.td-bolsa', hueco); b?.classList.add('salta'); }
-  if (foco) { (enCarro ? hueco.querySelector(`[data-ctl="${CSS.escape(foco)}"] button:not(:disabled)`) : hueco0?.querySelector('button:not(:disabled)') || $('[data-bolsa]:not(:disabled)', hueco) || $('.td-tabs [aria-current]', view))?.focus({ preventScroll: true }); } else if (bolsa) $('[data-bolsa]', hueco)?.focus({ preventScroll: true });
+  if (suma) { $('.td-carritob', view)?.classList.add('salta'); $('.td-bolsa', hueco)?.classList.add('salta'); }
+  if (foco) { (enCarro ? hueco.querySelector(`[data-ctl="${CSS.escape(foco)}"] button:not(:disabled)`) : hueco0?.querySelector('button:not(:disabled)') || $('[data-carrito]:not(:disabled)', hueco) || $('.td-carritob', view) || $('.td-tabs [aria-current]', view))?.focus({ preventScroll: true }); } else if (bolsa) (Tienda.abierto ? $('.td-panel .icon-btn', hueco) : $('.td-carritob', view) || $('[data-carrito]', hueco))?.focus({ preventScroll: true });
 }
-// La figura del artículo vuela al morral.
+// La figura del artículo vuela al carrito de arriba.
 function tiendaVuela(a, desde) {
-  const dest = $('.td-bolsa', view);
+  const dest = $('.td-carritob', view) || $('.td-bolsa', view);
   if (!desde || !dest || !dest.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const r = desde.getBoundingClientRect(), d = dest.getBoundingClientRect(), f = document.createElement('span');
   f.className = 'td-vuela'; f.innerHTML = tiendaMini(a); f.style.left = `${(r.left + r.width / 2) / zk()}px`; f.style.top = `${(r.top + r.height / 2) / zk()}px`;
@@ -1971,22 +2002,6 @@ function tiendaVuela(a, desde) {
   const dx = (d.left + d.width / 2 - r.left - r.width / 2) / zk(), dy = (d.top + d.height / 2 - r.top - r.height / 2) / zk();
   f.animate([{ transform: 'translate(-50%, -50%) scale(1)' }, { transform: `translate(calc(-50% + ${dx * .45}px), calc(-50% + ${dy * .45 - 110}px)) scale(1.15) rotate(-8deg)`, offset: .45 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(.25) rotate(14deg)`, opacity: .6 }], { duration: 720, easing: 'cubic-bezier(.4, 0, .3, 1)' }).onfinish = () => f.remove();
   setTimeout(() => f.remove(), 1200);
-}
-// Con el ratón: una tarjeta se arrastra hasta el morral.
-function tiendaArrastra(el) {
-  el.querySelectorAll('[data-lleva] .td-escena').forEach(s => {
-    let id = null, x0 = 0, y0 = 0, f = null;
-    const art = s.closest('[data-lleva]').dataset.lleva, quita = () => { f?.remove(); f = null; view.classList.remove('llevando'); };
-    const sobre = e => { const r = $('.td-carro', view)?.getBoundingClientRect(); return r && e.clientY > r.top - 40 && e.clientX > r.left && e.clientX < r.right; };
-    s.onpointerdown = e => { if (e.button || e.pointerType !== 'mouse') return; id = e.pointerId; x0 = e.clientX; y0 = e.clientY; e.preventDefault(); s.setPointerCapture(id); };
-    s.onpointermove = e => {
-      if (e.pointerId !== id) return;
-      if (!f && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) { f = document.createElement('span'); f.className = 'td-vuela mano'; f.innerHTML = $('.td-artes, .td-pila', s).outerHTML; document.body.append(f); view.classList.add('llevando'); }
-      if (f) { f.style.left = `${e.clientX / zk()}px`; f.style.top = `${e.clientY / zk()}px`; $('.td-carro', view)?.classList.toggle('sobre', sobre(e)); }
-    };
-    const fin = e => { if (e.pointerId !== id) return; id = null; const dentro = f && e.type === 'pointerup' && sobre(e), de = f; if (dentro) tiendaCambia(art, 1, de); quita(); $('.td-carro', view)?.classList.remove('sobre'); };
-    s.onpointerup = fin; s.onpointercancel = fin;
-  });
 }
 // Los libros giran con el dedo; se quedan donde se sueltan.
 function tiendaGira(el) {
@@ -2046,12 +2061,14 @@ function tiendaVistaHTML() {
 const TD_ICO = { todo: 'bag', cursos: 'book', libros: 'doc', asesorias: 'calendar', pedidos: 'check' };
 function tiendaPinta(foco = '', mueve = true) {
   if (tab !== 'tienda') return;
+  // Con el catálogo ya cargado se recupera el carrito guardado (una sola vez por cuenta).
+  if (Tienda.cargada && !Tienda.leido && typeof S !== 'undefined') { Tienda.leido = true; if (!carroItems().length) Tienda.carro = carroLimpio(S.carro, Tienda.arts); }
   const el = view, y = $('.tienda', el) ? el.scrollTop : 0;
   const porPagar = Tienda.pedidos.filter(p => p.estado === 'pendiente').length;
   const V = [['todo', 'Todo'], ['cursos', 'Cursos'], ['libros', 'Libros'], ['asesorias', 'Asesorías'], ['pedidos', `Mis pedidos${porPagar ? ` (${porPagar})` : ''}`]];
   const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
-  el.dataset.vista = Tienda.vista; el.classList.remove('llevando'); document.querySelectorAll('.td-vuela.mano').forEach(x => x.remove());
-  el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Tienda</h1></header>
+  el.dataset.vista = Tienda.vista;
+  el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Tienda</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
     <nav class="td-tabs" aria-label="Secciones de la tienda">${V.map(([id, t]) => `<button type="button" data-v="${id}"${id === Tienda.vista ? ' aria-current="page"' : ''}>${ICON[TD_ICO[id]] || ''}${t}</button>`).join('')}</nav>
     <div class="td-in">${tiendaVistaHTML()}</div>
     <div class="td-carrohueco">${tiendaCarroHTML()}</div></div>`;
@@ -2069,9 +2086,11 @@ function tiendaPinta(foco = '', mueve = true) {
     if (d.compra) return openComprar(d.compra, (Tienda.plan || {})[d.compra]);
     if (d.dur) { Tienda.plan = { ...Tienda.plan, [d.de]: d.dur }; return tiendaTarjeta(`[data-curso="${d.de}"]`, tiendaCursoHTML(courseById(d.de)), '[data-dur][aria-checked="true"]'); }
     if (d.hora) { Tienda.dial = d.hora; const c = $('.td-dialhueco', el); c.innerHTML = tiendaDialHTML(); tiendaDialVivo(el); tiendaLigaRadios(c); tiendaRefresca(); return $('[data-hora][aria-checked="true"]', c).focus({ preventScroll: true }); }
-    if ('bolsa' in d) { Tienda.abierto = !Tienda.abierto; return tiendaRefresca(); }
+    if ('carrito' in d) { Tienda.abierto = !Tienda.abierto && carroItems().length > 0; return tiendaRefresca(); }
+    if ('vaciar' in d) { Tienda.carro = {}; Tienda.abierto = false; carroGuarda(); tiendaRefresca(); toast('Carrito vacío.'); return $('.td-carritob', el)?.focus({ preventScroll: true }); }
   };
-  tiendaVitrinaViva(el); tiendaDialVivo(el); tiendaArrastra(el); tiendaGira(el); tiendaLigaRadios(el);
+  $('.tienda', el).onkeydown = e => { if (e.key === 'Escape' && Tienda.abierto) { e.stopPropagation(); Tienda.abierto = false; tiendaRefresca(); $('.td-carritob', el)?.focus({ preventScroll: true }); } };
+  tiendaVitrinaViva(el); tiendaDialVivo(el); tiendaGira(el); tiendaLigaRadios(el);
   el.querySelectorAll('[data-v]').forEach(b => { b.onclick = () => { Tienda.vista = b.dataset.v; tiendaPinta(`.td-tabs [data-v="${b.dataset.v}"]`); el.scrollTop = 0; $('.td-tabs [aria-current]', el)?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }; });
   el.querySelectorAll('[data-pago]').forEach(b => { b.onclick = () => { const p = Tienda.pedidos.find(x => x.id === +b.dataset.pago); if (p) openPago(p.total, pedidoTexto(p)); }; });
   el.querySelectorAll('[data-cancela]').forEach(b => { b.onclick = () => ask({ title: '¿Cancelar este pedido?', text: 'Si ya pagaste, no lo canceles: envíanos el comprobante.', ok: 'Sí, cancelar', cancel: 'Conservarlo', danger: true }).then(async si => {
@@ -2085,6 +2104,8 @@ function tiendaPinta(foco = '', mueve = true) {
 // ---------- pedido: dirección (si hay impresos) → confirmar ----------
 const DIR = [['nombre', 'Quién recibe', 'autocomplete="name" maxlength="80"'], ['telefono', 'Celular', 'type="tel" inputmode="tel" autocomplete="tel" maxlength="30"'], ['documento', 'Cédula o documento (opcional)', 'inputmode="numeric" maxlength="20"'],
   ['departamento', 'Departamento', 'autocomplete="address-level1" maxlength="60"'], ['ciudad', 'Ciudad o municipio', 'autocomplete="address-level2" maxlength="80"'], ['direccion', 'Dirección', 'autocomplete="street-address" maxlength="120"'], ['detalle', 'Barrio, apartamento o indicaciones (opcional)', 'maxlength="120"']];
+// Pasos de la compra, arriba del pedido: Carrito, Entrega (solo si hay impresos) y Pago. `en`: 1, 2 o 3.
+const tiendaPasos = (en, conEntrega) => `<ol class="td-pasos" aria-label="Pasos de la compra">${['Carrito', 'Entrega', 'Pago'].map((t, i) => (i === 1 && !conEntrega ? '' : `<li class="${i + 1 < en ? 'hecho' : i + 1 === en ? 'aqui' : ''}"${i + 1 === en ? ' aria-current="step"' : ''}><i>${i + 1 < en ? ICON.check : (conEntrega ? i + 1 : i === 2 ? 2 : 1)}</i><span>${t}</span></li>`)).join('')}</ol>`;
 function tiendaCapa(paso) {
   let el = $('#tienda');
   if (!el) {
@@ -2108,15 +2129,16 @@ function tiendaPedir() {
   let zona = Tienda.envios.find(z => z.id === (S.envio || {}).zona) || null;
   el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="volver" aria-label="Volver a la tienda">${ICON.back}</button><h1 tabindex="-1">Tu pedido</h1></header>
     <div class="td-cuerpo"><form class="td-in td-form acct-form" novalidate>
-      <section><h2>Resumen</h2><ul class="td-res">${items.map(x => { const a = Tienda.arts.find(y => y.id === x.id); return `<li><span>${x.cantidad > 1 ? `${x.cantidad} × ` : ''}${esc(a.nombre)}</span><b>${cop(tiendaPrecio(a, conPlan()) * x.cantidad)}</b></li>`; }).join('')}</ul></section>
+      ${tiendaPasos(fis ? 2 : 3, !!fis)}
+      <section><div class="td-rcab"><h2>Resumen</h2><button class="link-btn" type="button" data-td="volver">Editar carrito</button></div><ul class="td-res">${items.map(x => { const a = Tienda.arts.find(y => y.id === x.id); return `<li><span>${x.cantidad > 1 ? `${x.cantidad} × ` : ''}${esc(a.nombre)}</span><b>${cop(tiendaPrecio(a, conPlan()) * x.cantidad)}</b></li>`; }).join('')}</ul></section>
       ${fis ? `<section><h2>¿A dónde lo enviamos?</h2><div class="compra-lista" role="radiogroup" aria-label="Zona de envío">${Tienda.envios.map(z => `<button type="button" role="radio" class="compra-op" data-z="${esc(z.id)}" aria-checked="${zona === z}"><span><b>${esc(z.nombre)}</b><small>${esc(z.detalle)}</small></span><strong>${cop(z.precio * Math.ceil(fis / 8))}</strong></button>`).join('')}</div>
         <div class="td-dir">${DIR.map(([k, t, x]) => `<label class="fld"><span>${t}</span><input name="${k}" value="${esc(d[k] || '')}" ${x}></label>`).join('')}</div></section>` : ''}
       <section class="td-total"></section>
-      <p class="form-msg bad" role="alert" hidden></p><button class="btn main brand" type="submit">Hacer pedido</button></form></div>`;
+      <p class="form-msg bad" role="alert" hidden></p><button class="btn main brand td-confirma" type="submit">Confirmar pedido</button></form></div>`;
   const f = $('form', el), msg = $('.form-msg', el), b = $('[type=submit]', el);
   const cuenta = () => { const k = tiendaCuenta(items, Tienda.arts, conPlan(), zona); $('.td-total', el).innerHTML = `<ul class="td-res">${fis ? `<li><span>Envío</span><b>${zona ? cop(k.envio) : 'Elige la zona'}</b></li>` : ''}<li class="t"><span>Total</span><b>${cop(k.total)}</b></li></ul>`; };
   const guarda = () => { if (!fis) return; DIR.forEach(([k]) => { d[k] = f[k].value; }); S.envio = { ...d, zona: zona ? zona.id : '' }; save(); };
-  $('[data-td]', el).onclick = () => { if (b.disabled) return; guarda(); tiendaCerrar(); tiendaPinta(); };
+  el.querySelectorAll('[data-td="volver"]').forEach(x => { x.onclick = () => { if (b.disabled) return; guarda(); tiendaCerrar(); tiendaPinta(); }; });
   const zs = [...el.querySelectorAll('[data-z]')];
   const elige = i => { zona = Tienda.envios[i]; zs.forEach((x, k) => x.setAttribute('aria-checked', k === i)); cuenta(); };
   zs.forEach((x, i) => { x.onclick = () => elige(i); });
@@ -2132,9 +2154,9 @@ function tiendaPedir() {
     b.disabled = true; b.textContent = 'Un momento…'; el.dataset.paso = 'enviando';
     let r;
     try { r = await Cuenta.sb.rpc('crear_pedido', { p: { clave, items, zona: zona ? zona.id : '', direccion: fis ? d : {} } }); } catch (x) { r = { error: x }; }
-    if (!r.error) { Tienda.carro = {}; tiendaMios().catch(() => {}); }
+    if (!r.error) { Tienda.carro = {}; carroGuarda(); tiendaMios().catch(() => {}); }
     if (!f.isConnected) return;
-    el.dataset.paso = 'pedir'; b.disabled = false; b.textContent = 'Hacer pedido';
+    el.dataset.paso = 'pedir'; b.disabled = false; b.textContent = 'Confirmar pedido';
     if (r.error) return error(/fetch|network/i.test(r.error.message || '') ? canjeError('red') : r.error.message || 'No se pudo hacer el pedido.');
     tiendaListo(r.data);
   };
@@ -2143,7 +2165,7 @@ function tiendaPedir() {
 function tiendaListo(p) {
   const el = tiendaCapa('listo');
   el.innerHTML = `<header class="td-bar"><button class="icon-btn" type="button" data-td="cerrar" aria-label="Cerrar">${ICON.x}</button><h1 tabindex="-1">Pedido ${p.id}</h1></header>
-    <div class="td-cuerpo"><div class="td-in td-listo"><span class="canje-check">${ICON.check}</span><h2>Pedido recibido</h2>
+    <div class="td-cuerpo"><div class="td-in td-listo">${tiendaPasos(3, !!p.envio)}<span class="canje-check">${ICON.check}</span><h2>Pedido recibido</h2>
       <p class="muted">Paga y envíanos el comprobante por WhatsApp. Al confirmarlo, lo digital se abre aquí mismo${p.envio ? ' y te avisamos el envío' : ''}.</p>
       ${Cuenta.ajustes.pago_info ? `<p class="td-info">${esc(Cuenta.ajustes.pago_info)}</p>` : ''}
       ${pagoHTML(p.total)}
@@ -2175,10 +2197,11 @@ function bindLibros(root) {
   root.querySelectorAll('[data-leer]').forEach(b => { b.onclick = () => openLector(+b.dataset.leer); });
 }
 // Al cerrar sesión no queda nada de la cuenta.
-function tiendaFuera() {
+function tiendaFuera(cambia = true) {   // cambia: había otra cuenta (sin sesión desde el inicio, el carrito se queda)
   if (lector) lectorCerrar();
   tiendaCerrar();
-  Object.assign(Tienda, { mios: [], propios: [], pedidos: [], carro: {}, saldo: { general: 0, universidad: 0, grupo: 0 } });
+  Object.assign(Tienda, { mios: [], propios: [], pedidos: [], carro: {}, abierto: false, leido: cambia, saldo: { general: 0, universidad: 0, grupo: 0 } });
+  if (cambia && typeof S !== 'undefined') S.carro = {};
   delete S.envio;
 }
 ;

@@ -96,7 +96,7 @@ test('la rueda no se sale y el reloj cae en la opción más cercana', () => {
 });
 test('añadir no redibuja la página y todo se puede hacer sin arrastrar', () => {
   const s = read('js/tienda.js');
-  for (const k of ['data-ctl', 'tiendaRefresca', 'data-bolsa', 'ArrowRight', 'data-hora', 'aria-valuetext']) assert.ok(s.includes(k), k);
+  for (const k of ['data-ctl', 'tiendaRefresca', 'data-carrito', 'ArrowRight', 'data-hora', 'aria-valuetext']) assert.ok(s.includes(k), k);
   assert.match(read('css/tienda.css'), /prefers-reduced-motion: reduce\) \{ \.vt-fondo/);
 });
 test('el botón de la vitrina no queda blanco sobre blanco', () => {

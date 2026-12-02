@@ -73,3 +73,18 @@ test('el panel abre con los servicios adquiridos por la institución', () => {
   assert.match(p, /gestor\(\) \? 'Panel de <span class="bi-grad">gestión<\/span>'/);
   assert.match(read('instituciones/portal/gestor.css'), /\.gs-serv \{/);
 });
+
+test('en la app el gestor ve un solo «Inicio»: el de la app se esconde de verdad y el del panel va de primero', () => {
+  const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '..');
+  const css = fs.readFileSync(path.join(raiz, 'css/acceso.css'), 'utf8'), js = fs.readFileSync(path.join(raiz, 'js/portal.js'), 'utf8');
+  assert.match(css, /#tabbar \[data-tab\]\[hidden\] \{ display: none/, 'hidden vale para cualquier botón del menú, no solo para el del portal');
+  assert.match(js, /classList\.toggle\('gestor-unico', !!unico\)/);
+  assert.match(css, /body\.gestor-unico #tabbar \[data-tab="portal"\] \{ order: -1; \}/);
+});
+
+test('vigencia del contrato: «Hoy» va arriba de la barra y no pisa la fecha de inicio', () => {
+  const css = require('fs').readFileSync(require('path').join(__dirname, '..', 'instituciones/portal/gestor.css'), 'utf8');
+  assert.match(css, /\.gs-tl \.h \{ top: 0;/);
+  assert.match(css, /\.gs-tl i::after \{/, 'el punto va en la barra, no en el rótulo');
+  assert.match(css, /\.gs-tl span \{ position: absolute; top: 64px;/);
+});
