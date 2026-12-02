@@ -22,3 +22,30 @@
 
 /* contraste medido con axe (WCAG AA) */
 :root[data-theme="light"] body.portal { --bad: #b3213d; --ok: #0a6b41; } .portal .pn-av { background: hsl(var(--h) 55% 27%); } .portal .pill.ok { color: var(--ink); }
+/* ---------- cursos y lecciones sin saturar (spec 2026-12-01-portal-contenido): componentes en pestañas, mundos plegables ---------- */
+.po-comps { display: flex; gap: 6px; margin: 4px 0 14px; padding: 4px; overflow-x: auto; scrollbar-width: none; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.po-comps::-webkit-scrollbar { display: none; }
+.po-comps button { flex: 1 0 auto; display: grid; gap: 1px; justify-items: start; min-height: 48px; padding: 7px 14px; border-radius: 10px; color: var(--mute); font-size: 14px; font-weight: 500; text-align: left; white-space: nowrap; transition: background-color .15s, color .15s; }
+.po-comps button small { font-size: 12px; font-variant-numeric: tabular-nums; }
+.po-comps button:hover { color: var(--ink); }
+.po-comps button[aria-selected="true"] { color: var(--ink); font-weight: 600; background: var(--card); box-shadow: 0 1px 3px rgba(8, 35, 68, .12), inset 0 0 0 1px var(--line); }
+.po-comps button[aria-selected="true"] small { color: var(--brand); }
+.po-comps button:focus-visible, .po-mundo summary:focus-visible, .po-lecs button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.po-mundos { display: grid; }
+.po-mundo { border-top: 1px solid var(--line); } .po-mundo:first-child { border-top: 0; }
+.po-mundo summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 180px) 48px 18px; align-items: center; gap: 14px; min-height: 60px; padding: 8px 4px; cursor: pointer; list-style: none; border-radius: 10px; }
+.po-mundo summary::-webkit-details-marker { display: none; }
+.po-mundo summary::after { content: ""; width: 8px; height: 8px; justify-self: center; border-right: 2px solid var(--mute); border-bottom: 2px solid var(--mute); rotate: 45deg; translate: 0 -2px; transition: rotate .2s; }
+.po-mundo[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.po-mundo summary:hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.po-mn { display: grid; gap: 2px; min-width: 0; } .po-mn b { font-weight: 600; font-size: 15.5px; color: var(--ink); } .po-mn small { color: var(--mute); font-size: 13px; }
+.po-mp { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.po-lecs { list-style: none; margin: 0 0 10px; padding: 0 0 0 14px; display: grid; border-left: 2px solid color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.po-lecs button { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(60px, 140px) 48px; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 6px 8px; border-radius: 10px; text-align: left; color: var(--ink); font-size: 14.5px; }
+.po-lecs button:hover { background: color-mix(in srgb, var(--brand) 8%, transparent); }
+.po-lecs small { color: var(--mute); font-size: 12.5px; font-variant-numeric: tabular-nums; } .po-lecs b { text-align: right; font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .po-mundo summary { grid-template-columns: minmax(0, 1fr) 44px 16px; row-gap: 6px; } .po-mundo summary .po-bar { grid-column: 1 / -1; grid-row: 2; }
+  .po-lecs { padding-left: 8px; } .po-lecs button { grid-template-columns: 22px minmax(0, 1fr) 40px; } .po-lecs button .po-bar { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .po-mundo summary::after, .po-comps button { transition: none; } }

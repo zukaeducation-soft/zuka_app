@@ -200,3 +200,27 @@ function instPorMundo(dets, id) {
   dets.forEach(d => { const r = d.resultados.find(x => x.estudiante === id && x.entregado); if (!r) return; d.preguntas.forEach((p, i) => { const x = out.get(p.m) || { m: p.m, n: 0, ok: 0, lecciones: new Set() }; x.n++; if (r.respuestas[i] === p.r) x.ok++; else if (p.l) x.lecciones.add(p.l); out.set(p.m, x); }); });
   return [...out.values()].map(x => ({ ...x, lecciones: [...x.lecciones] })).sort((a, b) => a.ok / a.n - b.ok / b.n);
 }
+
+// «Cursos y lecciones» sin saturar (spec 2026-12-01-portal-contenido): las lecciones de un curso (mapa de instCalcula, cada una
+// con n = cuántos la hicieron) agrupadas por componente y mundo (comps = B.componentes del Preicfes; los mundos extra no
+// cuentan). Lo que no cae en ningún mundo va en tramos de seis. Cada mundo trae su avance p, cuántas lecciones ya hicieron
+// todos y el número de su primera lección en el curso.
+function instGrupos(mapa, n, comps) {
+  const pos = new Map(mapa.map((l, i) => [l.id, i])), usadas = new Set();
+  const mundo = (nombre, ls) => { const h = ls.reduce((t, l) => t + l.n, 0); return { nombre, ls, desde: pos.get(ls[0].id) + 1, hechas: h, p: n && ls.length ? h / (n * ls.length) : 0, todos: n ? ls.filter(l => l.n >= n).length : 0 }; };
+  const grupo = (id, nombre, mundos) => { const t = mundos.reduce((a, m) => a + m.ls.length, 0), h = mundos.reduce((a, m) => a + m.hechas, 0); return { id, nombre, mundos, total: t, p: n && t ? h / (n * t) : 0 }; };
+  const out = (comps || []).map(c => grupo(c.id, c.nombre, c.mundos.filter(m => !m.extra).map(m => {
+    const ls = m.lecciones.filter(id => pos.has(id) && !usadas.has(id)).map(id => (usadas.add(id), mapa[pos.get(id)]));
+    return ls.length ? mundo(m.nombre, ls) : null;
+  }).filter(Boolean))).filter(g => g.mundos.length);
+  const resto = mapa.filter(l => !usadas.has(l.id));
+  if (resto.length) {
+    const ms = [];
+    for (let i = 0; i < resto.length; i += 6) {
+      const ls = resto.slice(i, i + 6), a = pos.get(ls[0].id) + 1, b = pos.get(ls[ls.length - 1].id) + 1;
+      ms.push(mundo(ls.length === 1 ? `Lección ${a}` : b === a + 1 ? `Lecciones ${a} y ${b}` : `Lecciones ${a} a ${b}`, ls));
+    }
+    out.push(grupo('', out.length ? 'Otras lecciones' : 'Lecciones', ms));
+  }
+  return out;
+}
