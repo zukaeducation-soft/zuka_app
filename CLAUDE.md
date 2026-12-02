@@ -155,8 +155,15 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `xpLinea` arma una línea de tiempo con `fichas` (Sociales). **`mapa`** (`js/explora-mapa.js`): texto arriba y su esqueleto abajo
   (tesis, «porque» razones, «aunque» contraargumento, «pero» respuesta); la oración que no entra lleva `nota` y dice por qué. Contenido
   en `js/explora-sim-icf-cn.js` (9 lecciones de Ciencias), `-sc.js` (economía, historia, fuentes) y `-lc.js` (argumentación), después
-  de los `explora-det-*`. Siguiente: el resto del plan de la spec (más mundos de Ciencias, `simMira`, Matemáticas e Inglés); los
-  libros dibujados y la voz aún no conocen estos pasos.
+  de los `explora-det-*`. **Segunda entrega (2026-12-02, «mejorar inglés» y «añade ilustraciones al curso de inglés»; pruebas
+  `tests/explora-charla.test.js`, robot `tests/robot-simula.js`: `__sim.todo()` recorre todos los pasos de `XP_SUMA`)**: Inglés en
+  situación con `js/explora-charla.js`: **`charla`** (conversación con huecos y, arriba, la situación dibujada con `XLAB`:
+  `xpEscena`, `XP_ESCENA`; la respuesta que no va lleva `nota`; al acertar sale el sentido en español) y **`letrero`** (avisos como
+  placas que se cuelgan en su lugar, `XP_LUGAR`; se resalta la palabra que delata). Contenido en `js/explora-sim-icf-en.js` y
+  `-en-2.js` (10 lecciones, ayudantes `enCharla`, `enDice`, `enHueco`). Más modelos en `js/explora-simula-2.js` (`mezcla`,
+  `osmosis`, `rayo`, `atomo`, `diluye`, `precios`, `interes`, `media`) con contenido en `-cn-2.js`, `-sc-2.js` (inflación y tres
+  líneas de tiempo) y `-ma.js` (finanzas y datos). Lección nueva de Inglés con diálogo o aviso = con su situación. Siguiente: lo
+  que lista la sección 8 de la spec; los libros dibujados y la voz aún no conocen estos pasos.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

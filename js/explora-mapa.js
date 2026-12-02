@@ -101,7 +101,7 @@ XPD.mapa = (stage, p, s, api) => {
     if (q && root.contains(q)) pon(d.k, +q.dataset.n); else pinta();
   };
   window.addEventListener('pointermove', mueve, { passive: false }); window.addEventListener('pointerup', deja); window.addEventListener('pointercancel', deja);
-  if (!s.n.includes(-1) && !XP.mapa.ok(s, p)) marca();   // se volvió a un mapa lleno y equivocado: se explica otra vez
   pinta();
+  if (!s.n.includes(-1) && !XP.mapa.ok(s, p)) setTimeout(() => { marca(); pinta(); }, 0);   // se volvió a un mapa lleno y equivocado: se explica otra vez
   return () => { clearTimeout(timer); dedo?.g?.remove(); window.removeEventListener('pointermove', mueve); window.removeEventListener('pointerup', deja); window.removeEventListener('pointercancel', deja); };
 };

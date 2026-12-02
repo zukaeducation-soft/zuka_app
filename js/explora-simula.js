@@ -82,10 +82,10 @@ XPD.simula = (stage, p, s, api) => {
 // ------------------------------------------------------------------------------------------------- línea de tiempo
 // Los hitos van en su orden verdadero; las fichas salen revueltas. Los años ya están en la línea: se ordena por causa.
 function xpLinea(texto, o, idea) {
-  const n = o.hitos.length, x = i => 50 + i * 240 / (n - 1), cx = i => xpClamp(x(i), 64, 276), y = i => (i % 2 ? 150 : 42);
+  const n = o.hitos.length, w = Math.min(136, 480 / (n - 1) - 20), x = i => 50 + i * 240 / (n - 1), cx = i => xpClamp(x(i), w / 2 + 2, 338 - w / 2), y = i => (i % 2 ? 150 : 42);
   const fichas = o.hitos.map((_, i) => o.hitos[(i + 2) % n][1]);   // revueltas, siempre igual
   return xpHaz('fichas', texto, { linea: o.hitos, alto: 192, v: {}, pista: o.pista,
-    slots: o.hitos.map((h, i) => ({ x: cx(i), y: y(i), w: 124, h: 40 })),
+    slots: o.hitos.map((h, i) => ({ x: cx(i), y: y(i), w, h: 40 })),
     fichas: [...fichas, ...(o.sobra || [])], meta: o.hitos.map(h => h[1]),
     fondo: K => K.ar(16, 96, 326, 96, 'lm') + o.hitos.map((h, i) => K.l(x(i), i % 2 ? 96 : 62, x(i), i % 2 ? 130 : 96, 'la') + K.c(x(i), 96, 4.5, 'fA')
       + K.t(x(i), i % 2 ? 86 : 116, h[0], 's')).join(''),
@@ -215,7 +215,7 @@ SIM.modelos.piramide = {
     c.niv.forEach((e, k) => {
       const y = 132 - k * 40, w = an[k];
       h += K.r(cx - w / 2, y, w, 34, k === v.n - 1 ? 'fa' : 'fc', 7) + K.t(cx, y + 22, `${simMil(e)} kJ`, k === v.n - 1 ? '' : 's') + K.t(cx - w / 2 - 6, y + 22, SIM_NIVEL[k], `s${k === v.n - 1 ? '' : ' tm'}`, 'end');
-      if (k) h += K.t(cx + w / 2 + 8, y + 40, '÷ 10', 's tf', 'start');
+      if (k) h += K.t(cx + w / 2 + 8, y + 22, '÷ 10', 's tf', 'start');
     });
     return h;
   },
@@ -273,14 +273,14 @@ SIM.modelos.energia = {
   dice: v => (v.h === 10 ? 'Arriba y quieto: toda la energía es potencial.' : v.h === 0 ? 'Abajo: toda se volvió cinética. Va a su máxima rapidez.' : 'Lo que pierde de potencial lo gana de cinética: la suma no cambia.'),
 };
 
-// Hielo a −20 °C en la estufa: sube, se queda en 0 mientras se derrite, sube y se queda en 100 mientras hierve.
+// Hielo a −40 °C en la estufa: sube, se queda en 0 mientras se derrite, sube y se queda en 100 mientras hierve.
 SIM.modelos.calienta = {
   alto: 170, v: { t: 0 },
   mandos: { t: { min: 0, max: 12, paso: 1, et: 'Minutos en la estufa' } },
   calc(v) {
-    const t = v.t, T = t <= 2 ? -20 + 10 * t : t <= 5 ? 0 : t <= 9 ? (t - 5) * 25 : 100;
-    return { T, plano: (t > 2 && t < 5) || t > 9, estado: t <= 2 ? 'sólido' : t < 5 ? 'se derrite' : t <= 9 ? 'líquido' : 'hierve',
-      sueltas: xpClamp(Math.round((t - 2) * 3), 0, 9), gas: xpClamp(Math.round((t - 9) * 3), 0, 9) };
+    const t = v.t, T = t <= 1 ? -40 + 40 * t : t <= 5 ? 0 : t <= 9 ? (t - 5) * 25 : 100;   // el hielo se calienta más rápido que el agua
+    return { T, plano: (t > 1 && t < 5) || t > 9, estado: t <= 1 ? 'sólido' : t < 5 ? 'se derrite' : t <= 9 ? 'líquido' : 'hierve',
+      sueltas: xpClamp(Math.round((t - 1) * 9 / 4), 0, 9), gas: xpClamp(Math.round((t - 9) * 3), 0, 9) };
   },
   dib(v, K, c) {
     const T = t => SIM.modelos.calienta.calc({ t }).T, px = t => 160 + t * 13.5, py = g => 136 - (g + 20) * 0.78;

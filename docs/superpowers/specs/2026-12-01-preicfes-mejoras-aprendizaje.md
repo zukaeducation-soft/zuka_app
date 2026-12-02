@@ -189,3 +189,57 @@ partículas) y, para Sociales, `mercado` (oferta, demanda, sobrante y faltante).
 - Un modelo nuevo dibuja dentro de 340 × `alto`, no deja nada en `NaN` en ningún valor de sus mandos (la prueba recorre todos)
   y dice una frase distinta cuando el caso es especial (equilibrio, tramo plano, tope).
 - Nunca copiar código, arte ni textos de simuladores ajenos: se escribe desde la ciencia pública.
+
+## 8. Segunda entrega (2026-12-02): Inglés ilustrado y el resto del plan
+
+Pedido del usuario al revisar el plan: «sobre todo mejorar inglés también» y «añade ilustraciones al curso de inglés».
+Pruebas: `tests/explora-charla.test.js`; robot en la página: `tests/robot-simula.js` (`__sim.todo()`, `__sim.abre(id)`).
+
+### Inglés: el idioma en su situación (`js/explora-charla.js`)
+
+- **`charla`**: una conversación ilustrada con huecos. Arriba, la situación dibujada con las piezas `XLAB` (`xpEscena`: el
+  letrero del lugar, lo que hay allí y las dos personas, con la ropa del color de sus globos; `XP_ESCENA` trae paradero,
+  colegio, tienda, ropa, café, calle, consultorio, club, casa y mercado). Se toca o se arrastra la respuesta natural a su hueco.
+  Siempre sobra al menos una respuesta que suena parecida y no contesta, y esa dice por qué: son las trampas del examen
+  (repetir una palabra, cambiar el auxiliar, contestar otra pregunta). Al acertar aparece debajo de cada frase lo que quiere decir.
+- **`letrero`**: avisos con forma de placa que se cuelgan en el lugar donde se verían (`XP_LUGAR`: diez lugares dibujados a
+  línea). Al acertar se resalta la palabra que delata el lugar.
+- Las dos comparten lógica (`xpEncaja`) e interacción (`xpEncajaUI`); lo que queda fuera de sitio tiembla, se explica y vuelve
+  con el siguiente toque.
+
+| Lección | Capítulo | Situación |
+|---|---|---|
+| `icf-en-base-1` | Preguntar y contestar | primer día de clase (am, is, are) |
+| `icf-en-palabras-1` | En la tienda: precios | la plaza de mercado |
+| `icf-en-palabras-2` | Me duele | el consultorio |
+| `icf-en-palabras-4` | Cómo llegar | un turista en la calle |
+| `icf-en-verbos-1` | Do y does | la rutina en casa |
+| `icf-en-modales-1` | Should: un consejo | el club deportivo |
+| `icf-en-avisos-1` | ¿Dónde está el aviso?, El lugar que comparte una palabra | dos tandas de avisos |
+| `icf-en-dialogos-1` | La palabra que pregunta, El auxiliar se repite, La trampa de la palabra repetida | paradero, colegio, tienda |
+| `icf-en-dialogos-2` | Pedir y ofrecer, Quejas, gracias y disculpas | tienda de ropa, cafetería |
+| `icf-en-dialogos-3` | Cómo se siente, Planes y promesas | después de clase, por teléfono |
+
+### Más modelos (`js/explora-simula-2.js`)
+
+`mezcla` (agua a dos temperaturas), `osmosis`, `rayo` (reflexión y refracción), `atomo` (protones, neutrones, electrones),
+`diluye`, `precios` (inflación y salario real), `interes` (simple contra compuesto) y `media` (el dato que jala). Quedaron en
+`icf-cn-energia-2`, `icf-cn-celula-1`, `icf-cn-ondas-2`, `icf-cn-atomo-1`, `icf-cn-gases-2` (`js/explora-sim-icf-cn-2.js`),
+`icf-sc-economia-2` y líneas de tiempo en `icf-sc-historia-2`, `-3` e `icf-sc-mundo-2` (`-sc-2.js`), e `icf-ma-finanzas-1` e
+`icf-ma-datos-2` (`-ma.js`).
+
+### Detalles corregidos
+
+El «÷ 10» de la pirámide ya no toca la barra; el hielo de la curva de calentamiento arranca en −40 °C y se calienta más
+rápido que el agua; `xpLinea` ajusta el ancho de sus casillas al número de hitos (probado con 4, 5 y 6).
+
+### Lo que sigue pendiente
+
+1. Ciencias: `icf-cn-movimiento-1` y `-3`, `icf-cn-electrico-2`, `icf-cn-ecosistemas-3`, `icf-cn-herencia-3`,
+   `icf-cn-reacciones-2`, `icf-cn-materia-3`; y `simMira` en las explicaciones que corren solas.
+2. Inglés: los mundos de textos (`corto`, `largo`, `vocabulario`, `inferencia`, `gramatica`) siguen sin situación dibujada;
+   les sirve la misma `charla` (un chat de celular para los mensajes cortos) y el mapa de argumento para hecho y opinión.
+3. Sociales: organigrama del Estado, caricatura por capas, pirámide de población.
+4. Matemáticas: `recta` (dos planes) y `urna` (probabilidad).
+5. Voz: las frases nuevas no tienen audio. Libros dibujados: `docs/libros/arte/pasos.js` no conoce `simula`, `mapa`,
+   `charla` ni `letrero`.

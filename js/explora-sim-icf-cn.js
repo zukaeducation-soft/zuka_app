@@ -40,7 +40,7 @@ xpSuma('icf-cn-ondas-1', {
 // ---------------------------------------------------------------------------------- Materia: el tramo plano y la densidad
 xpSuma('icf-cn-materia-1', {
   'El tramo plano': [
-    simHaz('calienta', 'Sacas hielo a −20 °C y lo pones en la estufa. Avanza el **tiempo** hasta que todo el hielo se haya derretido.',
+    simHaz('calienta', 'Sacas hielo a −40 °C y lo pones en la estufa. Avanza el **tiempo** hasta que todo el hielo se haya derretido.',
       { v: { t: 0 }, hasta: (c, v) => v.t >= 5, sol: { t: 5 },
         predice: { q: 'Mientras el hielo se derrite, la temperatura…', ops: ['se queda en 0 °C', 'sube poco a poco', 'baja'], bien: 0,
           porque: 'El calor que entra se gasta en soltar las partículas, no en subir la temperatura.' } },

@@ -125,7 +125,7 @@ test('lo añadido es práctica dentro de un capítulo que ya explicaba la idea',
   assert.ok(Object.keys(XP_SUMA).length >= 12);
   for (const id of Object.keys(XP_SUMA)) {
     const L = EXPLORA[id], ult = L.caps.length - 1;
-    const nuevos = L.pasos.filter(p => p.tipo === 'simula' || p.tipo === 'mapa' || p.linea);
+    const nuevos = L.pasos.filter(p => ['simula', 'mapa', 'charla', 'letrero'].includes(p.tipo) || p.linea);
     assert.equal(nuevos.length, XP_SUMA[id], id);
     for (const p of nuevos) {
       assert.ok(p.cap < ult, `${id}: no va en el problema final`);
@@ -144,7 +144,7 @@ test('Sociales: la línea de tiempo se arma arrastrando y sus fichas caben', () 
     assert.equal(años.join(), [...años].sort((a, b) => a - b).join(), `${id}: los años van en orden`);
     assert.equal(p.meta.join('|'), p.linea.map(h => h[1]).join('|'));
     assert.notEqual(p.fichas.slice(0, p.meta.length).join('|'), p.meta.join('|'), `${id}: las fichas no salen ordenadas`);
-    for (const f of p.fichas) assert.ok(f.length <= 14, `${id}: ficha larga «${f}»`);
+    for (const f of p.fichas) assert.ok(f.length * 8 + 16 <= p.slots[0].w, `${id}: ficha larga «${f}»`);
     assert.ok(p.pista && typeof p.fondo(XPK, {}, []) === 'string');
     assert.equal(XP.fichas.ok(XP.fichas.sol(p), p), true);
   }
