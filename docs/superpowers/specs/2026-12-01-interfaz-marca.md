@@ -51,3 +51,20 @@ son horizontales (figura, cifras como rótulo, nombre y barra en degradado) y al
 «Ver todos mis cursos». En el celular esa tarjeta va justo después de la bienvenida. La pantalla de un curso usa el
 mismo lenguaje: cabecera a lo ancho con la figura grande, mundos en tarjetas horizontales y «Continúa» al final.
 `tests/curso-continuar.test.js` ya no prohíbe la tarjeta en el Inicio.
+
+## Tarjetas de curso con el nombre completo y letra de títulos nueva (2026-12-01, tercera entrega)
+
+El usuario mostró una captura del Inicio en computador con los nombres partidos a mitad de palabra («Preuniversita-rio»,
+«Trigonometrí-a») y pidió que se vean completos en computador y en celular, con una letra y un panel más profesionales.
+
+- **Causa**: cinco columnas angostas (mínimo de 290 px), figura de 112 px, nombre en Jost a 21 px (una letra ancha) y
+  `overflow-wrap: anywhere`, que deja cortar en cualquier letra.
+- **Letra**: `--display` pasa a **Plus Jakarta Sans** (la misma familia del texto, más compacta), en toda la interfaz. Jost
+  sigue en los juegos y los videos, que la piden por nombre.
+- **Computador**: columnas de 330 px o más (cuatro en una pantalla grande), figura de 96 px y nombre a 18.5 px. El nombre
+  nunca se parte dentro de una palabra: pasa entero al renglón siguiente.
+- **Celular**: una fila por curso (figura de 84 px a la izquierda, lecciones como rótulo, nombre y avance) en vez de dos
+  columnas apretadas.
+- **Robot** `tests/robot-nombres.js` (`eval` en la página y `__nombres.mira()`): mide cada palabra de los nombres de curso,
+  mundo y lección que haya en pantalla contra el ancho de su caja; debe devolver una lista vacía. Queda vacío a 320, 375,
+  768, 1024, 1280, 1612 y 1920 px.

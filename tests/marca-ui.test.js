@@ -142,3 +142,16 @@ test('portada, entrada, hojas y evaluación: la portada usa la gama oficial y el
   assert.ok(ratio('#ffffff', '#0066ff') >= 4.5 && ratio('#082344', '#78e600') >= 4.5);
   assert.match(css, /\.set-row\.danger b, \.btn\.danger[^{]*\{ color: var\(--bad-ink\); \}/);
 });
+
+test('tarjetas de curso: los nombres se ven completos (no se parten a mitad de palabra) y la letra de títulos es Plus Jakarta Sans', () => {
+  // Pedido del 2026-12-01: «Preuniversita-rio» y «Trigonometrí-a» salían partidos con cinco columnas angostas.
+  assert.match(v(dark, '--display'), /^'Plus Jakarta Sans'/, 'títulos con la letra del texto, más compacta que Jost');
+  assert.match(css, /\.hm \.hc-card \.hc-body b \{[^}]*overflow-wrap: normal[^}]*word-break: normal[^}]*hyphens: none/);
+  assert.doesNotMatch(css, /:where\([^)]*\.hm \.hc-body b[^)]*\) \{[^}]*overflow-wrap: anywhere/, 'ya no se permite partir en cualquier letra');
+  // computador: columnas de 330 px o más (cuatro, no cinco, en una pantalla grande) y figura más pequeña para darle sitio al nombre
+  assert.match(css, /\.hm \.home-courses \{ grid-template-columns: repeat\(auto-fill, minmax\(330px, 1fr\)\)/);
+  // celular: una fila por curso, con la figura a la izquierda y el nombre a todo lo ancho
+  assert.match(css, /@media \(max-width: 599px\) \{[^@]*\.hm \.home-courses \{ grid-template-columns: minmax\(0, 1fr\)/);
+  assert.match(css, /@media \(max-width: 599px\) \{[^@]*\.hm \.hc-card, \.hm \.hc-card\.mio \{[^}]*grid-template-columns: 84px minmax\(0, 1fr\)/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-nombres.js')), 'robot que mide los nombres en la página');
+});

@@ -8,6 +8,7 @@
 /* Identidad visual de Zuka (2026-12-01): azul #0066FF, cian #00C9EF, turquesa #00C990, verde lima #78E600 y azul profundo
    #082344. De ahí salen el degradado, los acentos, la tinta del tema claro y las superficies del tema oscuro. */
 :root {
+  --display: 'Plus Jakarta Sans', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;   /* títulos: la misma familia del texto (2026-12-01). Jost sigue en los juegos y los videos */
   --z-azul: #0066ff; --z-cian: #00c9ef; --z-turquesa: #00c990; --z-lima: #78e600; --z-profundo: #082344;
   --bg: #030a14; --bg2: #05101f; --card: #081830; --card2: #0c2344; --line: #143258;
   --ink: #f2f7ff; --mute: #a6b8d6;   /* 4.5 : 1 también sobre tarjetas teñidas con el color de un curso */
@@ -203,18 +204,18 @@ h3 { font-weight: 600; }
   .hm-filtros [aria-pressed="true"]::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: -11px; height: 3px; border-radius: 3px; background: var(--grad); }
 
   /* tarjetas de curso horizontales: figura a la izquierda, cifras como rótulo, nombre y barra */
-  .hm .home-courses { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-  .hm .hc-card, .hm .hc-card.mio { grid-column: auto; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto; align-items: center; column-gap: 16px;
+  .hm .home-courses { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  .hm .hc-card, .hm .hc-card.mio { grid-column: auto; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto; align-items: center; column-gap: 16px;
     padding: 16px 20px 16px 16px; border-radius: 18px; border: 1px solid var(--line); }
   :root[data-theme="light"] .hm .hc-card { border-color: #e6ecf4; }
-  .hm .hc-esc, .hm .mio .hc-esc { height: 112px; min-height: 0; border-radius: 16px; }
-  .hm .hc-plato, .hm .mio .hc-plato { width: 80px; height: 28px; bottom: 14px; }
-  .hm .hc-art, .hm .mio .hc-art { bottom: 26px; } .hm .hc-art .cart.xl { width: 66px; height: 66px; }
+  .hm .hc-esc, .hm .mio .hc-esc { height: 96px; min-height: 0; border-radius: 16px; }
+  .hm .hc-plato, .hm .mio .hc-plato { width: 70px; height: 24px; bottom: 12px; }
+  .hm .hc-art, .hm .mio .hc-art { bottom: 23px; } .hm .hc-art .cart.xl { width: 56px; height: 56px; }
   .hm .hc-body, .hm .mio .hc-body { padding: 0; gap: 6px; justify-content: center; }
   .hm .hc-card .hc-tag, .hm .hc-card:not(.mio) .hc-tag, .hm .hc-card .hc-go, .hm .hc-card:not(.mio) .hc-go { display: none; }
   .hm .hc-stats { order: -1; margin: 0; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
   .hm .hc-stats .i, .hm .hc-card .hc-ex { display: none; }
-  .hm .hc-body b { font-size: 21px; line-height: 1.18; }
+  .hm .hc-body b { font-size: 18.5px; line-height: 1.25; }
   .hm .hc-prog { margin-top: 8px; } .hm .hc-prog .mini-bar { height: 7px; } .hm .hc-prog .mini-bar i { background: var(--grad); }
 
   /* «Continúa aprendiendo»: figura, lección, barra y el botón en píldora a la derecha */
@@ -309,7 +310,7 @@ h3 { font-weight: 600; }
 /* cifras: ancho fijo para que no bailen al cambiar */
 :where(.tb-stat b, .hc-prog small, .hk-prog small, .hm-xp, .hm-total, .cv-meta, .wnode-label small, .ch-stats, .hc-stats, .stat b, .bi-kpi > b, .bi-rv) { font-variant-numeric: tabular-nums; }
 /* títulos: renglones parejos, y los nombres largos se parten antes de salirse */
-:where(.hm .hc-body b, .hk-title, .wnode-label, .node-label, .course-head h1, .home-head h1) { text-wrap: balance; overflow-wrap: anywhere; }
+:where(.hk-title, .wnode-label, .node-label, .course-head h1, .home-head h1) { text-wrap: balance; overflow-wrap: break-word; }
 /* movimiento con sentido: las listas entran escalonadas (40 ms por tarjeta, hasta 12) y salen de su estado más rápido de lo que llegan */
 @keyframes mk-entra { from { opacity: 0; translate: 0 12px; } }
 .hm .hc-card, .learn.cv .wnode-wrap, .cv-world .node-wrap, .comp-list > *, .mc .mc-row, .td-paq, .td-curso, .td-banda, .td-hora, .tu-mat, .pf-c, .lg-b, .gym-item, .gym-lv { animation: mk-entra var(--mk-lento) var(--mk-llega) both; animation-delay: calc(min(var(--mk-i, 0), 12) * 40ms); }
@@ -457,6 +458,26 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 .vj-meta small { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a6b8d6; }
 .vj-meta b { font: 700 clamp(22px, 5.4vw, 30px)/1.15 var(--display); letter-spacing: -.015em; color: #f2f7ff; }
 .vj-paso { justify-self: center; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(0, 201, 239, .5); font-size: 13px; font-weight: 600; color: #00c9ef; font-variant-numeric: tabular-nums; }
+
+/* ---------- tarjetas de curso: nombres completos y letra sobria (pedido del 2026-12-01; robot tests/robot-nombres.js) ----------
+   «Preuniversita-rio» y «Trigonometrí-a» salían partidos: cinco columnas angostas, letra ancha y permiso para cortar en
+   cualquier letra. Ahora el nombre nunca se parte dentro de una palabra: pasa al renglón siguiente entero. */
+.hm .hc-card .hc-body b { font-family: var(--display); font-weight: 700; letter-spacing: -.015em; overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: balance; }
+.hm .hc-card .hc-body { min-width: 0; }
+.hm .hc-prog small { font-size: 12.5px; font-weight: 600; color: var(--mute); }
+/* celular: una fila por curso (figura a la izquierda, lecciones como rótulo, nombre y avance), no dos columnas apretadas */
+@media (max-width: 599px) {
+  .hm .home-courses { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hm .hc-card, .hm .hc-card.mio { grid-column: auto; grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto; align-items: center; column-gap: 14px; padding: 12px 16px 12px 12px; border-radius: 18px; }
+  .hm .hc-esc, .hm .mio .hc-esc { height: 84px; min-height: 0; border-radius: 14px; }
+  .hm .hc-plato, .hm .mio .hc-plato { width: 62px; height: 22px; bottom: 10px; }
+  .hm .hc-art, .hm .mio .hc-art { bottom: 20px; } .hm .hc-art .cart.xl { width: 50px; height: 50px; }
+  .hm .hc-body, .hm .mio .hc-body { padding: 0; gap: 4px; justify-content: center; }
+  .hm .hc-card .hc-tag, .hm .hc-card .hc-go, .hm .hc-card .hc-ex, .hm .hc-stats .i { display: none; }
+  .hm .hc-stats { order: -1; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  .hm .hc-card .hc-body b { font-size: 17px; line-height: 1.25; }
+  .hm .hc-prog { margin-top: 6px; } .hm .hc-prog .mini-bar { height: 6px; } .hm .hc-prog .mini-bar i { background: var(--grad); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }
