@@ -109,15 +109,15 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
   assert.ok(fs.existsSync(path.join(ROOT, 'tests/robot-contraste.js')));
 });
 
-test('platillos y láminas con la identidad: aro en degradado, pozo azul profundo y un solo acento en las láminas', () => {
+test('platillos y láminas con la identidad: aro en degradado, pozo azul profundo y láminas sobre azul profundo', () => {
   const aro = (css.match(/--pl-aro: (linear-gradient\([^;]+\));/) || [])[1] || '';
   for (const c of ['#0066ff', '#00c9ef', '#00c990', '#78e600']) assert.ok(aro.includes(c), `el aro lleva ${c}`);
   assert.match(css, /:is\(\.node, \.hc-plato, \.comp-plato, \.fin-plato\) \.pl-cara \{[^}]*var\(--pl-aro\)/);
   assert.match(css, /\.node\.locked[^{]*\{ --pl-aro: linear-gradient\(var\(--pl\), var\(--pl\)\)/, 'el cerrado sigue gris');
   // el número se lee sobre el pozo en cada estado
   assert.ok(ratio('#f2f7ff', '#0c2344') >= 4.5 && ratio('#082344', '#ffffff') >= 4.5 && ratio('#082344', '#eaf8ff') >= 4.5 && ratio('#ffffff', '#082344') >= 4.5);
-  assert.match(css, /\.world-art, \.wnode-art \{ --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-ac: #00c9ef; \}/);
-  assert.match(css, /--plate-ink: #082344; --plate-ac: #0061f2; \}/);
+  assert.match(css, /\.world-art, \.wnode-art \{ --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff;/);
+  assert.match(css, /--plate-ink: #082344; --plate-g0: #0052cc; --plate-ac: #0061f2;/);
 });
 
 test('las demás vistas: personaje, adornos y juegos de la lección en la gama; mismas respuestas que el Inicio', () => {

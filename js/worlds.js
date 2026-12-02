@@ -12,15 +12,33 @@ const WORLDS = (() => {
   // Los cuatro colores salen como variables CSS con su valor por defecto: la app (css/styles.css, .world-art y .wnode-art)
   // pone en --plate-ac el color del curso y, en tema claro, cambia fondo y tinta. Sin esas variables se ve en neón hielo.
   const VARS = { '#141A33': '--plate-bg0', '#07080F': '--plate-bg1', '#E6ECFF': '--plate-ink', '#6FD3FF': '--plate-ac' };
-  const themed = svg => svg.replace(/#141A33|#07080F|#E6ECFF|#6FD3FF/g, h => `var(${VARS[h]}, ${h})`);
-  const plate = (id, ac, body) => themed(plateRaw(id, ac, body));
+  // Desde el 2026-12-01 (spec 2026-12-01-laminas-y-viaje) el acento no es un color plano: cada trazo o relleno de acento usa
+  // el degradado `ac-<id>` de la lámina (cuatro paradas: --plate-g0, --plate-ac, --plate-g2 y --plate-g3, que css/marca-ui.css
+  // llena con el azul, el cian, el turquesa y la lima de la identidad).
+  const themed = (svg, id) => svg.replace(/#141A33|#07080F|#E6ECFF|#6FD3FF/g, h => `var(${VARS[h]}, ${h})`)
+    .replace(/(stroke|fill)="var\(--plate-ac, #6FD3FF\)"/g, (_, k) => `${k}="url(#ac-${id})"`);
+  const plate = (id, ac, body) => themed(plateRaw(id, ac, body), id);
+  // Polvo: unos puntos pequeños a los lados (nunca sobre la idea, que va en x entre 44 y 116), propios de cada lámina y
+  // siempre los mismos (salen del nombre, no del azar).
+  const polvo = id => {
+    let h = 2166136261; for (const ch of String(id)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+    const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; h = (h ^ (h >>> 16)) >>> 0; return h / 4294967296; };
+    return Array.from({ length: 7 }, (_, i) => {
+      const izq = i % 2 === 0, x = izq ? 4 + rnd() * 34 : 122 + rnd() * 34, y = 6 + rnd() * 68;
+      return `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r2(.45 + rnd() * .55)}" opacity="${r2(.22 + rnd() * .4)}"/>`;
+    }).join('');
+  };
   const plateRaw = (id, ac, body) => `<svg viewBox="0 0 160 80" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" data-style="neon">
   <defs><radialGradient id="bg-${id}" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#141A33"/><stop offset="1" stop-color="#07080F"/></radialGradient>
+  <linearGradient id="ac-${id}" gradientUnits="userSpaceOnUse" x1="34" y1="72" x2="126" y2="8"><stop offset="0" stop-color="var(--plate-g0, #6FD3FF)"/><stop offset=".36" stop-color="#6FD3FF"/><stop offset=".7" stop-color="var(--plate-g2, #6FD3FF)"/><stop offset="1" stop-color="var(--plate-g3, #6FD3FF)"/></linearGradient>
+  <radialGradient id="l1-${id}" cx=".2" cy=".16" r=".6"><stop offset="0" stop-color="var(--plate-g0, #6FD3FF)" stop-opacity="var(--plate-luz, .3)"/><stop offset="1" stop-color="var(--plate-g0, #6FD3FF)" stop-opacity="0"/></radialGradient>
+  <radialGradient id="l2-${id}" cx=".84" cy=".9" r=".55"><stop offset="0" stop-color="var(--plate-g3, #6FD3FF)" stop-opacity="var(--plate-luz, .3)"/><stop offset="1" stop-color="var(--plate-g3, #6FD3FF)" stop-opacity="0"/></radialGradient>
   <filter id="glow-${id}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.1" result="b"/><feColorMatrix in="b" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .7 0" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-  <rect width="160" height="80" fill="url(#bg-${id})"/>
+  <rect width="160" height="80" fill="url(#bg-${id})"/><rect width="160" height="80" fill="url(#l1-${id})"/><rect width="160" height="80" fill="url(#l2-${id})"/>
+  <g class="lam-polvo" fill="#E6ECFF" stroke="none">${polvo(id)}</g>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow-${id})">${body}</g></svg>`;
   // Trazo, trazo punteado, relleno, círculo, punto, punto hueco, letra en cursiva de libro y flecha.
-  const L = (d, c = INK, w = 1.3) => `<path d="${d}" stroke="${c}" stroke-width="${w}"/>`;
+  const L = (d, c = INK, w = 1.3) => `<path d="${d}" stroke="${c}" stroke-width="${w}" pathLength="1"/>`;   // pathLength: la app lo dibuja trazo a trazo
   const Ld = (d, c = INK, w = .9) => `<path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="2.5 2.5" opacity=".75"/>`;
   const F = (d, c, o = .28) => `<path d="${d}" fill="${c}" fill-opacity="${o}" stroke="none"/>`;
   const C = (x, y, r, c = INK, w = 1.2, dash) => `<circle cx="${r2(x)}" cy="${r2(y)}" r="${r}" stroke="${c}" stroke-width="${w}"${dash ? ' stroke-dasharray="2.5 2.5" opacity=".75"' : ''}/>`;

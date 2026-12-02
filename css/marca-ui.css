@@ -356,9 +356,19 @@ h3 { font-weight: 600; }
 /* el platillo bajo la figura de un curso o de un componente: pozo azul profundo (blanco en claro) */
 .hc-plato, .comp-plato { --pl-pozo: #0c2344; }
 :root[data-theme="light"] :is(.hc-plato, .comp-plato) { --pl-pozo: #eaf4ff; --pl-borde: rgba(8, 35, 68, .28); }
-/* láminas de los mundos */
-.world-art, .wnode-art { --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-ac: #00c9ef; }   /* el mismo acento en todos los mundos: cian */
-:root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art { --plate-bg0: #ffffff; --plate-bg1: #dcebff; --plate-ink: #082344; --plate-ac: #0061f2; }   /* en papel claro, el azul */
+/* láminas de los mundos (js/worlds.js; spec 2026-12-01-laminas-y-viaje): fondo azul profundo con dos luces suaves, polvo de
+   puntos y el diagrama en tinta clara; el acento es el degradado de la identidad (cuatro paradas). En papel claro, más hondo. */
+.world-art, .wnode-art { --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-g0: #2b8cff; --plate-ac: #00c9ef; --plate-g2: #00c990; --plate-g3: #78e600; --plate-luz: .34; }
+:root[data-theme="light"] .world-art, :root[data-theme="light"] .wnode-art { --plate-bg0: #ffffff; --plate-bg1: #dcebff; --plate-ink: #082344; --plate-g0: #0052cc; --plate-ac: #0061f2; --plate-g2: #00866a; --plate-g3: #3f8a00; --plate-luz: .2; }
+.lam-polvo { transition: opacity .3s; }
+/* el diagrama se dibuja trazo a trazo al aparecer la lámina grande (en un mundo y en el viaje) y al pasar el cursor por una tarjeta */
+@keyframes lam-traza { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+:is(.world-art, .vj-planeta) path[pathLength] { animation: lam-traza 1.1s cubic-bezier(.4, 0, .2, 1) both; }
+@media (hover: hover) { .wnode-wrap:hover .wnode-art path[pathLength] { animation: lam-traza .9s cubic-bezier(.4, 0, .2, 1) both; } }
+/* la lámina respira: al pasar el cursor por su tarjeta se acerca un poco */
+.wnode-art > svg, .world-art > svg { transition: scale .5s cubic-bezier(.2, .8, .2, 1); }
+@media (hover: hover) { .wnode-wrap:hover .wnode-art > svg { scale: 1.07; } .world-card:hover .world-art > svg { scale: 1.03; } }
+@media (prefers-reduced-motion: reduce) { :is(.world-art, .vj-planeta, .wnode-art) path[pathLength] { animation: none; } .wnode-art > svg, .world-art > svg { transition: none; } }
 .world-card, .learn.cv .wnode-wrap:not(:has(.wnode.current)) { border-color: var(--line); }
 
 /* ---------- las demás vistas con la identidad (pedido del 2026-12-01; robot tests/robot-gama.js) ----------
@@ -420,6 +430,33 @@ img.mascot.gana { animation: m-hop 1.1s cubic-bezier(.3, .7, .3, 1) 2; }
 /* el rojo como letra usa su tinta (en claro, --bad daba 4.16 : 1 en «Reiniciar progreso» y en fichas marcadas como error) */
 .set-row.danger b, .btn.danger, .xc-chip.bad, .xg-dos .xp-coin.bad b, .hj-tacha .hj-t.hj-mal { color: var(--bad-ink); }
 .set-row.danger .i { color: var(--bad-ink); }
+
+/* ---------- viaje a la lección (js/viaje.js; spec 2026-12-01-laminas-y-viaje) ----------
+   Siempre de noche, en el azul profundo de la marca (también en tema claro): es el mismo momento de marca que la entrada.
+   El robot vuela al planeta del mundo; el planeta lleva un aro que gira con el degradado y, al llegar, hay un destello. */
+.viaje { background: radial-gradient(120% 90% at 50% 36%, #0c2a55 0%, #061630 48%, #030a14 100%); color: #f2f7ff; --vj-estrella: #eaf3ff; --line: #143258; }
+.viaje .wnode-art, :root[data-theme="light"] .viaje .wnode-art { --plate-bg0: #0c2a55; --plate-bg1: #030a14; --plate-ink: #eaf3ff; --plate-g0: #2b8cff; --plate-ac: #00c9ef; --plate-g2: #00c990; --plate-g3: #78e600; --plate-luz: .34; }
+.vj-halo { position: absolute; left: 50%; top: 36%; width: min(92vw, 460px); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 201, 239, .45), rgba(0, 102, 255, .22) 55%, transparent 72%); filter: blur(10px); }
+.vj-planeta .wnode-art { position: relative; display: block; width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 0; box-shadow: 0 0 0 3px #030a14, 0 0 40px rgba(0, 201, 239, .35); }
+.vj-planeta .wnode-art > svg { display: block; width: 100%; height: 100%; }
+:root[data-theme="light"] .viaje svg[data-style="neon"] > g { filter: revert-layer; }
+.vj-aro { position: absolute; inset: -9px; border-radius: 50%; background: conic-gradient(from 0deg, #0066ff, #00c9ef, #00c990, #78e600, #0066ff); animation: vj-gira 2.4s linear infinite;
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); mask: radial-gradient(closest-side, transparent calc(100% - 5px), #000 calc(100% - 4px)); }
+@keyframes vj-gira { to { rotate: 360deg; } }
+.vj-orbita { border-color: rgba(234, 243, 255, .38); }
+.vj-destello { position: absolute; left: 50%; top: 36%; width: min(52vw, 240px); aspect-ratio: 1; border-radius: 50%; opacity: 0; pointer-events: none;
+  border: 3px solid #78e600; box-shadow: 0 0 0 2px rgba(0, 201, 239, .6), 0 0 34px rgba(120, 230, 0, .55), inset 0 0 26px rgba(0, 201, 239, .5); }
+.vj-vuelo { position: absolute; left: 50%; bottom: 18%; width: min(34vw, 150px); opacity: 0; transform: translate(-50%, 70px); transform-origin: 50% 60%; will-change: transform, opacity; }
+.vj-vuelo img.vj-robot { aspect-ratio: auto; width: 100%; height: auto; animation: none; filter: drop-shadow(0 0 18px rgba(0, 201, 239, .45)); }
+/* la estela: un chorro con el degradado, bajo los pies del robot */
+.vj-estela { position: absolute; left: 50%; top: 82%; width: 34%; height: 78%; translate: -50% 0; border-radius: 50% 50% 46% 46% / 12% 12% 88% 88%; pointer-events: none;
+  background: linear-gradient(180deg, rgba(234, 243, 255, .95), #00c9ef 22%, #00c990 52%, rgba(120, 230, 0, 0) 100%); filter: blur(5px); opacity: .85; transform-origin: 50% 0; animation: vj-estela .16s ease-in-out infinite alternate; }
+@keyframes vj-estela { from { scale: .86 .9; } to { scale: 1.1 1.08; } }
+.vj-meta { bottom: calc(6% + env(safe-area-inset-bottom)); gap: 6px; }
+.vj-meta small { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #a6b8d6; }
+.vj-meta b { font: 700 clamp(22px, 5.4vw, 30px)/1.15 var(--display); letter-spacing: -.015em; color: #f2f7ff; }
+.vj-paso { justify-self: center; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(0, 201, 239, .5); font-size: 13px; font-weight: 600; color: #00c9ef; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) {
   .hm-hero::before { animation: none; }
