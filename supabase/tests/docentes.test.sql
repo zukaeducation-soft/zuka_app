@@ -95,6 +95,12 @@ select is(pg_temp.doc('datos') -> 'resultados' -> 0 -> 5, '2', 'y guarda las sal
 select is(pg_temp.doc('simulacro', jsonb_build_object('id', pg_temp.de('s'))) -> 'resultados' -> 0 -> 'respuestas', '[0,1]', 'con lo que marcó');
 select lives_ok(format('select pg_temp.doc(''simulacro_editar'', ''{"id":%s,"muestra":"entregar"}'')', pg_temp.de('s')), 'publica resultados');
 select pg_temp.soy('uAna'); select is(pg_temp.sim('revisar', jsonb_build_object('id', pg_temp.de('s'))) ->> 'aciertos', '2', 'y Ana los ve');
+-- cada responsable gestiona los de su componente, aunque los haya creado el gestor (2026-12-01)
+select pg_temp.soy('gA'); insert into quien select 'sg', pg_temp.doc('simulacro_crear', pg_temp.nuevo('matematicas', '["11A"]', '1 day', '2 day')::jsonb) ->> 'id';
+select pg_temp.soy('dM'); select lives_ok(format('select pg_temp.doc(''simulacro_editar'', ''{"id":%s,"titulo":"Repaso de mate"}'')', pg_temp.de('sg')), 'el responsable gestiona el del gestor en su componente');
+select is((select x ->> 'mio' from jsonb_array_elements(pg_temp.doc('datos') -> 'simulacros') x where x ->> 'id' = pg_temp.de('sg')), 'true', 'y figura como suyo');
+select pg_temp.soy('dL'); select throws_ok(format('select pg_temp.doc(''simulacro_editar'', ''{"id":%s,"titulo":"Otro"}'')', pg_temp.de('sg')), '22023', null, 'otro componente no lo gestiona');
+select pg_temp.soy('dM'); select lives_ok(format('select pg_temp.doc(''simulacro_borrar'', ''{"id":%s}'')', pg_temp.de('sg')), 'y lo puede borrar');
 select pg_temp.soy('dM'); select lives_ok(format('select pg_temp.doc(''intento_nuevo'', ''{"id":%s,"estudiante":%s}'')', pg_temp.de('s'), pg_temp.de('Ana Uno')), 'da otro intento');
 select pg_temp.soy('uAna'); select lives_ok(format('select pg_temp.sim(''empezar'', ''{"id":%s}'')', pg_temp.de('s')), 'y Ana empieza de nuevo');
 select pg_temp.sim('guardar', jsonb_build_object('id', pg_temp.de('s'), 'respuestas', '[0,0]'::jsonb));

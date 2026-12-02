@@ -363,6 +363,14 @@ function instGrupos(mapa, n, comps) {
   }
   return out;
 }
+
+// Quién gestiona un simulacro del Preicfes (spec 2026-12-01-simulacros-por-componente): el gestor o Zuka (todo), o el docente que
+// responde por ese componente en TODOS sus grupos, lo haya creado o no. Igual que la base (privado.docencia).
+function instSimPuede(s, asignaciones, todo) {
+  if (todo) return true;
+  const gs = (s && s.grupos) || [];
+  return gs.length > 0 && gs.every(g => (asignaciones || []).some(a => a.componente === s.componente && a.grupo === g));
+}
 ;
 //#archivo js/metas.js
 // Metas que pone la institución del estudiante (spec 2026-11-25-instituciones): tarjeta en Inicio. Va después de inicio.js.
