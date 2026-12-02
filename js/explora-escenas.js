@@ -138,7 +138,7 @@ function xpManijas(p) {
     const ks = xpArr(m.k), g = (q, d) => { const a = xpArr(m[q] ?? d); return ks.map((_, i) => a[i] ?? a.at(-1)); };
     const b = { ...m, ks, mn: g('min', 0), mx: g('max', 10), ps: g('paso', 1) };
     if (m.en) return b;
-    const y = H - 20 - (n - 1 - sl.indexOf(m)) * 44;
+    const y = H - 20 - (n - 1 - sl.indexOf(m)) * (p.sep || 44);   // sep: separación entre reglas (más, si los rótulos son largos)
     return { ...b, regla: true, y, en: v => [34 + (v[ks[0]] - b.mn[0]) / (b.mx[0] - b.mn[0]) * 272, y], de: x => b.mn[0] + (x - 34) / 272 * (b.mx[0] - b.mn[0]) };
   });
 }

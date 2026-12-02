@@ -143,6 +143,20 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   el estudiante no sabe casi nada; no importa que queden largas. Cada mundo se amplía en `js/explora-det-<mundo>.js` con
   `xpDetalla` (capítulos «Desde cero», «Paso a paso», errores comunes y `practica`: qué ejercicio va tras qué capítulo); modelo
   `js/explora-det-pu-cm-1.js`. Lección nueva de esos cursos = detallada. El usuario pidió además crear los mundos de base que falten: diagnóstico en `2026-12-01-vacios-preuda.md` y `-preicfes.md` (22 mundos; hechos `pu-cuentas` «Las Cuatro Cuentas», `pu-oracion`, `icf-ma-cuentas`, `icf-cn-organelos` «Dentro de la Célula», `icf-en-palabras` «Everyday Words», `icf-ma-frecuencias` «Contar y Graficar» e `icf-en-modales` «Advice, Rules and If»). Robot de textos encimados: `tests/robot-detalle.js`.
+- **Preicfes: simulaciones dentro de la explicación, línea de tiempo y mapa de argumento** (pedido del 2026-12-01: revisar los cinco
+  componentes y que «realmente aprendan»; spec `2026-12-01-preicfes-mejoras-aprendizaje`, con el diagnóstico, el tipo de ilustración
+  de cada componente y el plan que sigue; pruebas `tests/explora-simula.test.js`). El «Tu turno» de Ciencias y Sociales era casi
+  siempre tocar un texto. Ahora: kit `SIM` y tipo de paso **`simula`** (`js/explora-simula.js`, después de `explora-viva.js`): el
+  estudiante mueve un mando y la escena responde, la cuenta se escribe sola y, con `predice`, antes elige qué cree que pasará y al
+  final se le explica por qué (una predicción equivocada no impide seguir). Un modelo son datos (`SIM.modelos[n] = { alto, v, mandos,
+  calc, dib, lee, dice }`) y se dibuja con el motor de `dibujo` (`sep` separa sus reglas); hechos `circuito`, `onda`, `flota`, `ph`,
+  `neutraliza`, `punnett`, `piramide`, `gas`, `fuerzas`, `energia`, `calienta` y `mercado`. `simHaz` crea el paso, `simMira` la
+  explicación, **`xpSuma(id, { 'Capítulo': [pasos] })`** añade práctica a un capítulo de una lección ya escrita (`XP_SUMA`) y
+  `xpLinea` arma una línea de tiempo con `fichas` (Sociales). **`mapa`** (`js/explora-mapa.js`): texto arriba y su esqueleto abajo
+  (tesis, «porque» razones, «aunque» contraargumento, «pero» respuesta); la oración que no entra lleva `nota` y dice por qué. Contenido
+  en `js/explora-sim-icf-cn.js` (9 lecciones de Ciencias), `-sc.js` (economía, historia, fuentes) y `-lc.js` (argumentación), después
+  de los `explora-det-*`. Siguiente: el resto del plan de la spec (más mundos de Ciencias, `simMira`, Matemáticas e Inglés); los
+  libros dibujados y la voz aún no conocen estos pasos.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

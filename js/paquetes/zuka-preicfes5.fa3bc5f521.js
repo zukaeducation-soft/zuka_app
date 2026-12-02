@@ -571,3 +571,246 @@
     },
   });
 }
+;
+//#archivo js/explora-sim-icf-cn.js
+// Preicfes · Ciencias Naturales: simulaciones dentro de la explicación (spec 2026-12-01-preicfes-mejoras-aprendizaje).
+// Cada idea que antes solo se leía ahora se prueba: se mueve una variable y se ve el efecto. Va después de las lecciones
+// detalladas (explora-det-icf-cn-*.js): xpSuma añade la práctica al final del capítulo que explica esa idea.
+
+// ---------------------------------------------------------------------------------------------- Electricidad: circuitos
+xpSuma('icf-cn-electrico-1', {
+  Ohm: [
+    simHaz('circuito', 'La pila es de 6 V. Mueve la **resistencia** hasta que por el bombillo pasen exactamente **3 A**.',
+      { v: { V: 6, R: 6 }, mueve: ['R'], hasta: c => simCasi(c.I, 3), sol: { R: 2 } },
+      'Con el mismo voltaje, menos resistencia deja pasar más corriente.'),
+    simHaz('circuito', 'La resistencia se queda en 4 Ω. Sube el **voltaje** de 4 V a 12 V y mira la corriente.',
+      { v: { V: 4, R: 4 }, mueve: ['V'], hasta: (c, v) => v.V === 12, sol: { V: 12 },
+        predice: { q: 'Si el voltaje se triplica, la corriente…', ops: ['se triplica', 'no cambia', 'baja a la tercera parte'], bien: 0,
+          porque: 'Con la misma resistencia, la corriente crece en la misma proporción que el voltaje.' } },
+      'Con la resistencia fija, corriente y voltaje son directamente proporcionales.'),
+  ],
+  Potencia: [
+    simHaz('circuito', 'La resistencia es de 3 Ω. Busca el **voltaje** con que el bombillo gasta **12 W**.',
+      { v: { V: 3, R: 3 }, mueve: ['V'], hasta: c => simCasi(c.P, 12), sol: { V: 6 } },
+      'Potencia es voltaje por corriente: al doblar el voltaje, la potencia se multiplica por cuatro.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------------ Ondas: medir una onda
+xpSuma('icf-cn-ondas-1', {
+  'Medir una onda': [
+    simHaz('onda', 'Arma una onda con **4 m** de longitud de onda y **3 cuadros** de amplitud.',
+      { v: { f: 1, A: 1 }, hasta: (c, v) => simCasi(c.lam, 4) && v.A === 3, sol: { f: 2, A: 3 } },
+      'La longitud de onda va de cresta a cresta; la amplitud, del centro a la cresta.'),
+  ],
+  'La rapidez': [
+    simHaz('onda', 'La cuerda es la misma. Sube la **frecuencia** de 2 a 4 ondas por segundo y mira la longitud de onda.',
+      { v: { f: 2, A: 2 }, mueve: ['f'], hasta: (c, v) => v.f === 4, sol: { f: 4 },
+        predice: { q: 'En la misma cuerda, si la frecuencia se duplica, la longitud de onda…', ops: ['baja a la mitad', 'se duplica', 'queda igual'], bien: 0,
+          porque: 'La rapidez la pone la cuerda: más ondas por segundo tienen que ser más cortas.' } },
+      'En un mismo medio la rapidez no cambia: si sube la frecuencia, baja la longitud de onda.'),
+  ],
+});
+
+// ---------------------------------------------------------------------------------- Materia: el tramo plano y la densidad
+xpSuma('icf-cn-materia-1', {
+  'El tramo plano': [
+    simHaz('calienta', 'Sacas hielo a −20 °C y lo pones en la estufa. Avanza el **tiempo** hasta que todo el hielo se haya derretido.',
+      { v: { t: 0 }, hasta: (c, v) => v.t >= 5, sol: { t: 5 },
+        predice: { q: 'Mientras el hielo se derrite, la temperatura…', ops: ['se queda en 0 °C', 'sube poco a poco', 'baja'], bien: 0,
+          porque: 'El calor que entra se gasta en soltar las partículas, no en subir la temperatura.' } },
+      'Durante un cambio de estado la temperatura no cambia: la energía separa las partículas.'),
+  ],
+  Densidad: [
+    simHaz('flota', 'El bloque pesa 100 g. Cambia su **volumen** hasta que flote con justo la **mitad** bajo el agua.',
+      { v: { m: 100, vol: 50 }, mueve: ['vol'], hasta: c => simCasi(c.d, 0.5), sol: { vol: 200 } },
+      'Lo que se hunde de un cuerpo que flota es su densidad comparada con la del agua.'),
+    simHaz('flota', 'El volumen queda en 100 cm³. Sube la **masa** de 80 g a 160 g y mira qué hace el bloque.',
+      { v: { m: 80, vol: 100 }, mueve: ['m'], hasta: (c, v) => v.m === 160, sol: { m: 160 },
+        predice: { q: 'Mismo tamaño y el doble de masa. El bloque…', ops: ['se hunde', 'flota igual', 'flota más alto'], bien: 0,
+          porque: 'El doble de masa en el mismo espacio es el doble de densidad: de 0.8 pasa a 1.6.' } },
+      'No se hunde lo pesado sino lo denso: mucha masa en poco espacio.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------- Reacciones: ácidos, bases y pH
+xpSuma('icf-cn-reacciones-3', {
+  'Por diez': [
+    simHaz('ph', 'El agua pura tiene pH 7. Busca el **pH** de una sustancia **1 000 veces más ácida**.',
+      { v: { pH: 7 }, hasta: (c, v) => v.pH === 4, sol: { pH: 4 } },
+      'Cada unidad de pH es un factor de 10: tres unidades son 10 · 10 · 10 = 1 000.'),
+  ],
+  'Neutralizar y diluir': [
+    simHaz('neutraliza', 'En el vaso hay 6 gotas de ácido. Agrega **base** hasta que la mezcla quede **neutra**.',
+      { v: { ac: 6, ba: 0 }, mueve: ['ba'], hasta: c => c.sobra === 0, sol: { ba: 6 } },
+      'Neutralizar es emparejar: cada H⁺ con un OH⁻. Si sobra de alguno, ese manda.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------------ Herencia: genes y cruces
+xpSuma('icf-cn-herencia-1', {
+  'El cuadro': [
+    simHaz('punnett', 'Cambia a los **dos progenitores** hasta que 1 de cada 4 hijos muestre el rasgo recesivo.',
+      { v: { a: 0, b: 0 }, hasta: c => c.dom === 3, sol: { a: 1, b: 1 } },
+      'Tres dominantes por cada recesivo solo sale de dos progenitores Aa.'),
+  ],
+  'Más difícil: el cruce de prueba': [
+    simHaz('punnett', 'El progenitor 2 es **aa**. Mueve el **progenitor 1** hasta que salgan hijos de los dos rasgos.',
+      { v: { a: 0, b: 2 }, mueve: ['a'], hasta: c => c.dom === 2, sol: { a: 1 },
+        predice: { q: 'Si el progenitor 1 es Aa y el otro aa, los hijos con el rasgo recesivo serán…', ops: ['la mitad', 'ninguno', 'todos'], bien: 0,
+          porque: 'El aa siempre da una a; el Aa da una A la mitad de las veces y una a la otra mitad.' } },
+      'Cruzar con un aa delata al dominante: si aparece un recesivo, era Aa.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------ Ecosistemas: pirámide de energía
+xpSuma('icf-cn-ecosistemas-1', {
+  'La décima parte': [
+    simHaz('piramide', 'Los productores captan 10 000 kJ. Busca el **nivel** al que solo llegan **10 kJ**.',
+      { v: { E: 10000, n: 1 }, mueve: ['n'], hasta: c => simCasi(c.llega, 10), sol: { n: 4 } },
+      'Tres pasos de la cadena dividen la energía entre 1 000: por eso hay pocos depredadores.'),
+    simHaz('piramide', 'Una sequía deja a los productores con la mitad. Baja su **energía** de 10 000 a 5 000 kJ y mira a los carnívoros.',
+      { v: { E: 10000, n: 3 }, mueve: ['E'], hasta: (c, v) => v.E === 5000, sol: { E: 5000 },
+        predice: { q: 'Si los productores captan la mitad, a los carnívoros les llega…', ops: ['la mitad', 'lo mismo', 'la décima parte'], bien: 0,
+          porque: 'Cada nivel recibe la décima parte del anterior: la mitad abajo es la mitad arriba.' } },
+      'Lo que pasa en la base de la pirámide se siente, en la misma proporción, en todos los niveles.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------------------ Gases: las leyes
+xpSuma('icf-cn-gases-1', {
+  Boyle: [
+    simHaz('gas', 'El gas está a 2 atm. Empuja el pistón: cambia el **volumen** hasta que la presión sea de **8 atm**.',
+      { v: { V: 4, T: 300 }, mueve: ['V'], hasta: c => simCasi(c.P, 8), sol: { V: 1 },
+        predice: { q: 'Si el volumen baja a la mitad (sin calentar), la presión…', ops: ['se duplica', 'baja a la mitad', 'no cambia'], bien: 0,
+          porque: 'En la mitad del espacio, las partículas chocan el doble contra las paredes.' } },
+      'A temperatura fija, presión por volumen no cambia: si uno se divide, la otra se multiplica.'),
+  ],
+  'Recipiente rígido': [
+    simHaz('gas', 'El recipiente no cambia de tamaño. Sube la **temperatura** hasta que la presión sea el **doble**.',
+      { v: { V: 4, T: 300 }, mueve: ['T'], hasta: c => simCasi(c.P, 4), sol: { T: 600 } },
+      'A volumen fijo, la presión crece en la misma proporción que la temperatura en kelvin.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------- Movimiento: fuerzas y equilibrio
+xpSuma('icf-cn-movimiento-2', {
+  'Juntar las fuerzas': [
+    simHaz('fuerzas', 'Alguien empuja a la derecha con 8 N. Ajusta el **empuje a la izquierda** hasta dejar el bloque en equilibrio.',
+      { v: { F1: 8, F2: 2, m: 2 }, mueve: ['F2'], hasta: c => c.neta === 0, sol: { F2: 8 } },
+      'Equilibrio no es que no haya fuerzas: es que se anulan y la neta vale cero.'),
+  ],
+  'Fuerza, masa y aceleración': [
+    simHaz('fuerzas', 'La fuerza neta es de 8 N. Sube la **masa** de 2 kg a 4 kg y mira la aceleración.',
+      { v: { F1: 8, F2: 0, m: 2 }, mueve: ['m'], hasta: (c, v) => v.m === 4, sol: { m: 4 },
+        predice: { q: 'Con la misma fuerza neta, si la masa se duplica, la aceleración…', ops: ['baja a la mitad', 'se duplica', 'no cambia'], bien: 0,
+          porque: 'La misma fuerza repartida en el doble de masa acelera la mitad.' } },
+      'La aceleración es la fuerza neta entre la masa: más masa, más cuesta cambiar el movimiento.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------------------------- Energía mecánica
+xpSuma('icf-cn-energia-1', {
+  'Dos formas': [
+    simHaz('energia', 'El carro está quieto a 10 m. Baja su **altura** hasta que la energía cinética iguale a la potencial.',
+      { v: { h: 10 }, hasta: c => simCasi(c.Ep, c.Ec), sol: { h: 5 } },
+      'Sin roce, lo que baja la energía potencial es exactamente lo que sube la cinética.'),
+  ],
+  'El cuadrado': [
+    simHaz('energia', 'Abajo el carro va a 14.1 m/s. Súbelo de 0 m hasta la **altura** donde va a la mitad: 7.1 m/s.',
+      { v: { h: 0 }, hasta: c => simCasi(c.Ec, 50), sol: { h: 7.5 },
+        predice: { q: 'Para ir a la mitad de la rapidez máxima, el carro necesita…', ops: ['un cuarto de la energía cinética', 'la mitad de la energía cinética', 'la misma energía cinética'], bien: 0,
+          porque: 'La energía cinética va con el cuadrado de la rapidez: la mitad de rapidez es un cuarto.' } },
+      'La energía cinética depende del cuadrado de la rapidez: doble rapidez, cuatro veces la energía.'),
+  ],
+});
+;
+//#archivo js/explora-sim-icf-sc.js
+// Preicfes · Sociales y Ciudadanas: modelos manipulables dentro de la explicación (spec 2026-12-01-preicfes-mejoras-aprendizaje).
+// Tres clases de ilustración para el componente: el modelo que se mueve (mercado), la línea de tiempo que se arma por causas
+// y la fuente que se desarma en su argumento. Va después de las lecciones detalladas (explora-det-icf-sc-*.js).
+
+// ------------------------------------------------------------------------------------------ Economía: oferta y demanda
+xpSuma('icf-sc-economia-1', {
+  'Oferta y demanda': [
+    simHaz('mercado', 'La libra de fresa está a 9 mil pesos y sobra en los puestos. Mueve el **precio** hasta que no sobre ni falte.',
+      { v: { p: 9, dem: 0, ofe: 0 }, mueve: ['p'], hasta: c => c.dif === 0, sol: { p: 6 } },
+      'El precio de equilibrio es aquel donde lo que se ofrece iguala lo que se pide.'),
+    simHaz('mercado', 'Llega una cosecha enorme. Sube la **cosecha** al máximo y busca el **precio** donde otra vez no sobra ni falta.',
+      { v: { p: 6, dem: 0, ofe: 0 }, mueve: ['ofe', 'p'], hasta: (c, v) => v.ofe === 2 && c.dif === 0, sol: { ofe: 2, p: 4 },
+        predice: { q: 'Hay mucha más fresa y las mismas ganas de comprarla. El precio de equilibrio…', ops: ['baja', 'sube', 'queda igual'], bien: 0,
+          porque: 'Con más producto y la misma demanda, sobra: solo se vende todo a menor precio.' } },
+      'Cuando la oferta crece y la demanda no, el precio de equilibrio baja y se vende más.'),
+  ],
+  'Más difícil: dos cambios a la vez': [
+    simHaz('mercado', 'Mejora la cosecha y la fresa se pone de moda. Sube al máximo la **cosecha** y las **ganas**, y busca el equilibrio.',
+      { v: { p: 9, dem: 0, ofe: 0 }, hasta: (c, v) => v.ofe === 2 && v.dem === 2 && c.dif === 0, sol: { ofe: 2, dem: 2, p: 6 },
+        predice: { q: 'Suben a la vez la oferta y la demanda. Lo único seguro es que sube…', ops: ['la cantidad que se vende', 'el precio', 'nada: todo queda igual'], bien: 0,
+          porque: 'La cosecha empuja el precio abajo y la moda arriba; las dos hacen vender más.' } },
+      'Con dos cambios a la vez, mira hacia dónde empuja cada uno: pueden sumarse o anularse.'),
+  ],
+});
+
+// ------------------------------------------------------------------------------- Historia: la independencia en una línea
+xpSuma('icf-sc-historia-1', {
+  'Más difícil: razones de afuera y de adentro': [
+    xpLinea('Arma la cadena en la línea: el malestar que venía **de fondo**, el **detonante**, la respuesta criolla y la batalla que la decidió.',
+      { hitos: [[1781, 'Comuneros'], [1808, 'Rey preso'], [1810, 'Juntas'], [1819, 'Boyacá']],
+        pista: 'Primero la protesta comunera por los impuestos; luego España queda sin rey; después, las juntas.' },
+      'El malestar venía de lejos; el rey preso en 1808 fue el detonante de las juntas de 1810.'),
+  ],
+});
+
+// ---------------------------------------------------------------------------------- Fuentes: qué sostiene un discurso
+xpSuma('icf-sc-fuentes-3', {
+  'Más difícil: qué sostiene un discurso': [
+    xpHaz('mapa', 'Un concejal habla en la plaza. Arma el **esqueleto** de su discurso: qué pide y con qué lo sostiene.', { oraciones: [
+      { t: 'Vecinos, hoy cumplimos cien años como municipio.', nota: 'Es el saludo y la ocasión: ambienta el discurso, pero no pide ni sostiene nada.' },
+      { t: 'Este municipio debe arreglar la vía al río antes que la plaza.', rol: 'tesis' },
+      { t: 'Por esa vía sale toda la cosecha.', rol: 'razon' },
+      { t: 'Cada invierno deja incomunicadas a tres veredas.', rol: 'razon' },
+      { t: 'Dirán que la plaza es la cara del pueblo.', rol: 'objecion' },
+      { t: 'Pero una cara bonita no llena los camiones.', rol: 'respuesta' },
+    ] }, 'En un discurso, separa lo que emociona de lo que sostiene: la petición, sus razones y a quién contesta.'),
+  ],
+});
+;
+//#archivo js/explora-sim-icf-lc.js
+// Preicfes · Lectura Crítica: el mapa de argumento (spec 2026-12-01-preicfes-mejoras-aprendizaje). El texto sigue siendo la
+// escena, y ahora se le arma el esqueleto: tesis, razones, contraargumento y respuesta. Las oraciones que no entran (el tema,
+// un recuerdo, un adorno) son las trampas de siempre y dicen por qué no sostienen nada.
+// Va después de las lecciones detalladas (explora-det-icf-lc-*.js).
+xpSuma('icf-lc-argumento-1', {
+  'El otro lado': [
+    xpHaz('mapa', 'Arma el **mapa** de este texto: qué defiende, con qué razones, qué le objetan y qué responde.', { oraciones: [
+      { t: 'Muchos colegios prohíben el celular en clase.', nota: 'Eso dice de qué se habla: es el tema. Todavía no defiende nada.' },
+      { t: 'El celular debería poder usarse en algunas clases.', rol: 'tesis' },
+      { t: 'Con él se consulta un dato en segundos.', rol: 'razon' },
+      { t: 'Además, casi todos los trabajos de hoy lo exigen.', rol: 'razon' },
+      { t: 'Es cierto que distrae.', rol: 'objecion' },
+      { t: 'Pero el profesor puede fijar los momentos de uso.', rol: 'respuesta' },
+    ] }, 'Un argumento completo: tesis, razones que responden «¿por qué?», lo que diría el otro y su respuesta.'),
+  ],
+  'Más difícil: la tesis que llega al final': [
+    xpHaz('mapa', 'Aquí la tesis **no** va de primera. Arma el mapa: busca la oración que todas las demás sostienen.', { oraciones: [
+      { t: 'Mi abuela recuerda el barrio lleno de guayabos.', nota: 'Es un recuerdo que ambienta: no responde por qué hace falta la sombra.' },
+      { t: 'A mediodía el cemento del parque quema y nadie sale.', rol: 'razon' },
+      { t: 'Los niños terminan jugando en la calle, entre los carros.', rol: 'razon' },
+      { t: 'Algunos dirán que sembrar árboles cuesta mucho.', rol: 'objecion' },
+      { t: 'Pero más cuesta un parque que nadie puede usar.', rol: 'respuesta' },
+      { t: 'Por eso el parque nuevo debe tener sombra antes que otra cancha.', rol: 'tesis' },
+    ] }, 'La tesis no se reconoce por su lugar sino por su papel: es lo que las demás oraciones sostienen.'),
+  ],
+});
+
+xpSuma('icf-lc-argumento-2', {
+  'Más firme o más débil': [
+    xpHaz('mapa', 'Antes de pesar un argumento hay que verlo armado. Pon cada oración en su casilla.', { oraciones: [
+      { t: 'La ciclovía de los domingos debería extenderse al sábado.', rol: 'tesis' },
+      { t: 'El domingo pasado la usaron doce mil personas.', rol: 'razon' },
+      { t: 'A mí me encanta montar en bicicleta.', nota: 'Es un gusto de quien escribe: no le da a nadie más un motivo para aceptar la tesis.' },
+      { t: 'Quienes la usan visitan menos al médico, según el hospital.', rol: 'razon' },
+      { t: 'Los comerciantes temen perder clientes.', rol: 'objecion' },
+    ] }, 'Un gusto personal no es una razón: una razón tiene que servirle también a quien no piensa igual.'),
+  ],
+});

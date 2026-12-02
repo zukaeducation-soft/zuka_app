@@ -46,7 +46,13 @@ window.__robot = async (id, curso) => {
       const svg = document.querySelector('.xpw'), max = p.max ?? (p.modo === 'lado' ? 10 : 6), min = p.modo === 'lado' ? 1 : 0;
       const X = v => 30 + (v - min) / (max - min) * 280;
       await arrastra(svg, [svgPt(svg, X(p.desde ?? 1), 196), svgPt(svg, X(p.meta), 196)]);   // sobre la regla (debajo de 165)
-    } else if (p.tipo === 'dibujo') {
+    } else if (p.tipo === 'mapa') {
+      // Mapa de argumento: se toca cada oración y luego su casilla.
+      const sol = XP.mapa.sol(p).n;
+      for (let j = 0; j < sol.length; j++) { document.querySelector(`.xm-o[data-o="${sol[j]}"]`).click(); await w(40); document.querySelector(`.xm-nodo[data-n="${j}"]`).click(); await w(60); }
+    } else if (p.tipo === 'dibujo' || p.tipo === 'simula') {
+      // Simulación: primero se predice (se elige una equivocada a propósito: igual debe dejar seguir) y luego se mueven los mandos.
+      if (p.predice) { document.querySelectorAll('.xs-op')[(p.predice.bien + 1) % 3].click(); await w(80); }
       for (const m of xpManijas(p)) {
         const v = XP_MEM[id].estados[i]?.v || XP.dibujo.ini(p).v, ida = { ...v }, s1 = XP.dibujo.sol(p).v;
         m.ks.forEach(k => { ida[k] = s1[k]; });
