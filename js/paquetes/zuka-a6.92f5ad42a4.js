@@ -203,6 +203,20 @@ function instLista(texto) {
 const instDia = (d, n) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 const instEntre = (a, b) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86400000);
 const instBogota = iso => (iso ? new Date(iso).toLocaleDateString('en-CA', { timeZone: 'America/Bogota' }) : '');
+// Servicios que adquirió la institución, listos para pintar en el Inicio del gestor (spec 2026-12-01-gestor-panel-unico): cupos,
+// vigencia del contrato, cursos contratados (con sus estudiantes activos y sus lecciones) y equipo activo. Pura.
+function instServicios(D) {
+  const i = D.institucion || {}, cupos = +i.cupos || 0, usados = +i.usados || 0;
+  const total = i.desde && i.hasta ? Math.max(1, instEntre(i.desde, i.hasta)) : 1, quedan = i.hasta ? Math.max(0, instEntre(D.hoy, i.hasta)) : 0;
+  const van = i.desde ? Math.max(0, Math.min(total, instEntre(i.desde, D.hoy))) : 0;
+  return {
+    nombre: i.nombre || '',
+    cupos: { usados, total: cupos, libres: Math.max(0, cupos - usados), p: cupos ? Math.min(1, usados / cupos) : 0 },
+    vigencia: { vigente: !!i.vigente, desde: i.desde || '', hasta: i.hasta || '', quedan, total, p: van / total, porVencer: !!i.vigente && quedan <= 30 },
+    cursos: (D.cursos || []).map(c => ({ id: c.id, nombre: c.nombre, estudiantes: (D.estudiantes || []).filter(e => e.activo && (e.cursos || []).includes(c.id)).length, lecciones: (D.lecciones || []).filter(l => l.curso === c.id).length })),
+    equipo: (D.equipo || []).filter(x => x.activo || x.entro).length,
+  };
+}
 // La base manda el uso y lo hecho compactos (un texto por estudiante); el formato de antes también sirve.
 function instAbre(D) {
   const lee = (o, f) => (Array.isArray(o) ? o : Object.entries(o || {}).flatMap(([id, t]) => t.split(';').map(x => f(+id, x.split(',')))));
@@ -849,6 +863,9 @@ function portalRecorta(cs = portalMios(), c = COURSES.find(x => x.id === 'preicf
 }
 function portalMarca() {
   const b = document.querySelector('#tabbar [data-tab="portal"]'); if (b) b.hidden = !portalPuede();
+  // Gestor: un solo panel. El «Inicio» de la app se esconde y el del panel toma su nombre (el docente no cambia).
+  const unico = typeof panelGestor === 'function' && panelGestor(), ini = document.querySelector('#tabbar [data-tab="home"]'); if (ini) ini.hidden = unico;
+  const rot = b && [...b.childNodes].filter(n => n.nodeType === 3).pop(); if (rot) rot.nodeValue = unico ? 'Inicio' : 'Portal';
   portalRecorta();
   const f = document.querySelector('#portal'); if (f && f.dataset.de !== (Cuenta.user || {}).id) f.remove();   // otra cuenta: nada de la anterior
 }
@@ -899,6 +916,8 @@ function portalAbre() {
 function rolDe(perfil, equipo) { return !perfil || perfil.rol !== 'gestor' ? '' : !(equipo || []).length ? 'equipo' : equipo.every(e => e.papel === 'docente') ? 'docente' : 'gestor'; }
 const rolEquipo = () => (Cuenta.user ? rolDe(Cuenta.perfil, enEquipo()) : '');
 const ROL_T = { docente: 'Docente', gestor: 'Gestor', equipo: '' };
+// El gestor tiene un solo panel (spec 2026-12-01-gestor-panel-unico): su Inicio es el portal de gestión; go('home') lo lleva allí.
+const panelGestor = () => rolEquipo() === 'gestor' && portalPuede();
 const equipoYo = () => enEquipo()[0] || { nombre: (Cuenta.perfil || {}).nombre || '', institucion: '' };
 const equipoNombre = () => (equipoYo().nombre || (Cuenta.perfil || {}).nombre || S.name || '').trim();
 function renderHomeEquipo() {
@@ -1224,6 +1243,7 @@ let tab = 'learn', cleanup = null;
 let lessonClose = null;
 function go(t) {
   if (['tienda', 'tutorias'].includes(t) && cuentaDeColegio()) t = 'home';   // un estudiante de colegio no compra ni separa asesorías
+  if (t === 'home' && typeof panelGestor === 'function' && panelGestor()) t = 'portal';   // el Inicio del gestor es su panel de gestión
   if (t === 'portal' && !portalPuede()) t = 'home';
   if (t !== 'portal') portalVe(false);
   cleanup?.(); cleanup = null;

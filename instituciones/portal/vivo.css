@@ -38,3 +38,10 @@ body.portal:not(.dentro) .pv-tab { display: none; }
 @media (min-width: 900px) { body.admin.portal.dentro { grid-template-columns: 244px minmax(0, 1fr); } .dentro .pn-side { background: color-mix(in srgb, var(--card) 55%, var(--bg)); } .portal.dentro :is(.pn-top, .pn-nav) { background: none; border: 0; } }
 @media (max-width: 420px) { .portal .pv-tab > * { font-size: 10.5px; } } @media (max-width: 340px) { .portal .pv-tab > * { font-size: 9.5px; letter-spacing: -.02em; } .pv-tab .pn-i { padding: 4px 12px; } }
 @media (max-width: 600px) { .pv-zs { display: grid; grid-template-columns: 1fr 1fr; } .portal .pv-zs button { padding: 8px 10px; font-size: 13.5px; line-height: 1.2; } .pv-hero .pd-acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .portal .pv-hero .btn { width: 100%; padding-inline: 8px; font-size: 14px; text-align: center; } .portal .pv-hero .btn.main { grid-column: 1 / -1; } } @media (max-width: 340px) { .portal .pv-tab > * { font-size: 8.8px; } }
+
+/* Gestor: un solo menú (spec 2026-12-01-gestor-panel-unico). «Inicio» es una opción principal y sus secciones no van sangradas. */
+.pn-nav a.pv-inicio { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; font-size: 16px; font-weight: 600; text-decoration: none; }
+.pn-nav a.pv-inicio .pn-i { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dentro .pn-nav .pv-sub.pv-una { flex: none; overflow: visible; margin-left: 0; padding-left: 0; border-left: 0; }   /* no se encoge: si no cabe, el menú se desplaza */
+.dentro .pn-nav > .pv-inicio, .dentro .pn-nav > .pv-app { flex: none; }
+.pv-sub.pv-una::before { display: none; }

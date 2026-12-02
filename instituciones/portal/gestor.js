@@ -34,6 +34,22 @@ const bxBar = (p, col) => `<span class="bx-bar" role="img" aria-label="${pc(p)}"
 const bxAro = (p, t, col) => `<span class="bx-aro" style="--p:${Math.min(1, p).toFixed(3)}${col ? `;--ac:${col}` : ''}" role="img" aria-label="${t}"><b>${t}</b></span>`;
 // Tablero del gestor y del docente sin componente (spec 2026-11-30-tableros-bi): filtros arriba, cifras con tendencia, gráficas que
 // se leen al pasar el puntero y se filtran tocando, y las tablas con barras. Todo sale de instCalcula; aquí solo se pinta.
+// Servicios adquiridos por la institución (spec 2026-12-01-gestor-panel-unico): lo primero que ve el gestor en su Inicio.
+// Cuatro fichas (cupos, vigencia, cursos, equipo) y, debajo, cada curso contratado con sus estudiantes y lecciones.
+function serviciosH() {
+  const s = instServicios(D), v = s.vigencia;
+  const ficha = (ic, col, t, valor, sub, extra, ir, ac) => `<a class="gs-sv" href="${ir}" style="--kc:${col}"><span class="gs-ki">${ico(ic)}</span><span class="gs-kt">${t}</span><b>${valor}</b><em>${sub}</em>${extra}<i class="gs-ir">${ac}</i></a>`;
+  return `<section class="gs-serv" aria-labelledby="gs-serv-t"><header><div><h2 id="gs-serv-t">Servicios de tu institución</h2><small>${esc(s.nombre)} · lo que tiene contratado con Zuka</small></div><span class="pill ${v.vigente ? 'ok' : 'bad'}">${v.vigente ? 'Contrato vigente' : 'Contrato no vigente'}</span></header>
+    <div class="gs-svs">
+      ${ficha('estudiantes', 'var(--z1)', 'Cupos', `${s.cupos.usados}<small> de ${s.cupos.total}</small>`, `${plural(s.cupos.libres, 'cupo libre', 'cupos libres')}`, barra(s.cupos.p), '#estudiantes', 'Estudiantes')}
+      ${ficha('contrato', 'var(--z3)', 'Vigencia', `${v.quedan}<small> ${v.quedan === 1 ? 'día' : 'días'}</small>`, v.hasta ? `hasta el ${larga(v.hasta)}` : 'sin fecha de cierre', barra(v.p), '#contrato', 'Contrato')}
+      ${ficha('contenido', 'var(--z2)', 'Cursos contratados', s.cursos.length, s.cursos.map(c => esc(c.nombre)).join(' · ') || 'ninguno todavía', '', '#contenido', 'Lecciones')}
+      ${ficha('equipo', 'var(--z4)', 'Equipo', s.equipo, `${plural(s.equipo, 'persona activa', 'personas activas')} entre gestores y docentes`, '', '#equipo', 'Equipo')}
+    </div>
+    ${v.porVencer ? `<p class="po-aviso mal">Quedan ${plural(v.quedan, 'día', 'días')} de contrato. <a href="#contrato">Pide la renovación</a> para no cortar el estudio.</p>` : ''}
+    ${s.cursos.length ? `<ul class="gs-svc">${s.cursos.map(c => `<li><b>${esc(c.nombre)}</b><span>${plural(c.estudiantes, 'estudiante', 'estudiantes')} · ${c.lecciones} lecciones</span>${barra(s.cupos.total ? Math.min(1, c.estudiantes / s.cupos.total) : 0)}</li>`).join('')}</ul>` : ''}
+  </section>`;
+}
 let PAN = { orden: 'avance' };
 function vPanorama() {
   const c = C = instCalcula(D, F), t = F.grupo || F.curso ? instCalcula(D, { dias: F.dias, grupo: '', curso: '' }) : c, i = D.institucion, quedan = Math.max(0, instEntre(D.hoy, i.hasta)), ps = gestor() ? pasosGestor(t) : [], hora = +new Date().toLocaleString('en-US', { hour: 'numeric', hour12: false, timeZone: 'America/Bogota' }) % 24, cuota = i.cupos ? i.usados / i.cupos : 0;
@@ -82,7 +98,8 @@ function vPanorama() {
   const saber = SB && icf && (!F.curso || F.curso === 'preicfes') ? { gente: act.filter(e => e.cursos.includes('preicfes')), todos: (F.grupo ? t : c).filas.filter(e => e.cursos.includes('preicfes')), comps: mias, comp: uno, ficha: 'estudiante', grupo: F.grupo, dentro: true, sufijo: mixto ? ' · Preicfes' : '' } : null;
   const tarjeta = (cls, tit, sub, cuerpo, der = '') => `<section class="bx-c ${cls}"><header><div><h2>${tit}</h2>${sub ? `<small>${sub}</small>` : ''}</div>${der}</header>${cuerpo}</section>`;
   const herr = vacio ? '' : `<div class="bi-herr" role="group" aria-label="Filtros">${sel('Grupo', 'Grupo', [['', 'Todos los grupos'], ...grupos().map(g => [g || SIN, gNom(g)])])}${D.cursos.length > 1 ? sel('Curso', 'Curso', [['', 'Todos los cursos'], ...D.cursos.map(x => [x.id, x.nombre])]) : ''}${biSeg('gsd', [[7, '7 días'], [28, '28 días'], [90, '90 días']], F.dias, 'Periodo')}<button class="bi-exp" type="button" data-exp>${ico('contrato')}Exportar</button></div>`;
-  view.innerHTML = `${avisos()}<header class="bi-cab"><div><p>${esc(gestor() ? i.nombre : 'Tu clase')} · ${D.hoy.slice(0, 4)}</p><h1>Seguimiento de la <span class="bi-grad">plataforma</span></h1><small>${hmSaludo(hora)}, ${esc((D.yo.nombre || '').split(' ')[0] || 'equipo')} · ${hoyL}${gestor() ? ` · ${quedan} ${quedan === 1 ? 'día' : 'días'} de contrato` : ''}</small></div>${herr}</header>
+  view.innerHTML = `${avisos()}<header class="bi-cab"><div><p>${esc(gestor() ? i.nombre : 'Tu clase')} · ${D.hoy.slice(0, 4)}</p><h1>${gestor() ? 'Panel de <span class="bi-grad">gestión</span>' : 'Seguimiento de la <span class="bi-grad">plataforma</span>'}</h1><small>${hmSaludo(hora)}, ${esc((D.yo.nombre || '').split(' ')[0] || 'equipo')} · ${hoyL}${gestor() ? ` · ${quedan} ${quedan === 1 ? 'día' : 'días'} de contrato` : ''}</small></div>${herr}</header>
+    ${gestor() ? serviciosH() : ''}
     <div class="bx">
       ${vacio ? '' : `<div class="bi-kpis s12">
         ${biKpi({ t: 'Estudiantes activos', v: c.activos, d: biDelta(c.activos, c.activosAntes), sub: `${n ? Math.round(100 * c.activos / n) : 0} % de ${n} · ${c.entraron} ya entraron`, ico: 'usuarios', col: 'var(--z1)' })}

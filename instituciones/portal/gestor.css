@@ -49,3 +49,23 @@
 .bx-hola .gs-herr { margin-left: auto; } @media (max-width: 719px) { .bx-hola .gs-herr { margin-left: 0; } .gs-seg { flex: 1 1 100%; } .gs-seg label { flex: 1; text-align: center; } .gs-sel { flex: 1; } .gs-sel select { width: 100%; } }
 .portal .bx-a { min-height: 112px; }
 .portal .gs-gb { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; } .gs-gb:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; } .portal .bx-c .po-gra { height: 150px !important; }
+
+/* Servicios de la institución, arriba del Inicio del gestor (spec 2026-12-01-gestor-panel-unico): cuatro fichas que llevan a su
+   sección y, debajo, cada curso contratado. */
+.gs-serv { display: grid; gap: 14px; margin: 0 0 18px; padding: 20px; border-radius: 22px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--sombra); }
+.gs-serv > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.gs-serv h2 { margin: 0; font: 700 20px/1.2 var(--display); letter-spacing: -.01em; } .gs-serv header small { display: block; margin-top: 2px; color: var(--mute); font-size: 13.5px; }
+.gs-svs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); }
+.gs-sv { position: relative; display: grid; gap: 4px; align-content: start; padding: 16px 16px 14px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; overflow: hidden;
+  transition: translate .2s cubic-bezier(.2, .8, .2, 1), border-color .2s, box-shadow .2s; }
+.gs-sv::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--kc), color-mix(in srgb, var(--kc) 25%, transparent)); }
+.gs-sv .gs-ki { margin-bottom: 4px; } .gs-sv > b { font: 700 30px/1.05 var(--display); font-variant-numeric: tabular-nums; } .gs-sv > b small { font: 500 15px var(--display); color: var(--mute); }
+.gs-sv > em { font-style: normal; font-size: 13px; line-height: 1.35; color: var(--mute); overflow-wrap: break-word; } .gs-sv .po-bar { margin-top: 8px; }
+.gs-ir { margin-top: 8px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--t1, var(--brand)); } .gs-ir::after { content: " →"; display: inline-block; transition: translate .2s; }
+@media (hover: hover) { .gs-sv:hover { translate: 0 -3px; border-color: color-mix(in srgb, var(--kc) 55%, var(--line)); box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--kc) 70%, transparent); } .gs-sv:hover .gs-ir::after { translate: 4px 0; } }
+.gs-sv:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; } .gs-sv:active { scale: .985; }
+.gs-svc { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.gs-svc li { display: grid; gap: 3px; padding: 10px 0; border-top: 1px solid var(--line); } .gs-svc b { font-weight: 600; font-size: 15px; } .gs-svc span:not(.po-bar) { font-size: 13px; color: var(--mute); }
+.gs-serv .po-aviso { margin: 0; }
+@media (max-width: 560px) { .gs-serv { padding: 16px; } .gs-svs { grid-template-columns: 1fr 1fr; gap: 10px; } .gs-sv { padding: 14px 12px 12px; } .gs-sv > b { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .gs-sv, .gs-ir::after { transition: none; } .gs-sv:active { scale: none; } }

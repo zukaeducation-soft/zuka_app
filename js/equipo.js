@@ -4,6 +4,8 @@
 function rolDe(perfil, equipo) { return !perfil || perfil.rol !== 'gestor' ? '' : !(equipo || []).length ? 'equipo' : equipo.every(e => e.papel === 'docente') ? 'docente' : 'gestor'; }
 const rolEquipo = () => (Cuenta.user ? rolDe(Cuenta.perfil, enEquipo()) : '');
 const ROL_T = { docente: 'Docente', gestor: 'Gestor', equipo: '' };
+// El gestor tiene un solo panel (spec 2026-12-01-gestor-panel-unico): su Inicio es el portal de gestión; go('home') lo lleva allí.
+const panelGestor = () => rolEquipo() === 'gestor' && portalPuede();
 const equipoYo = () => enEquipo()[0] || { nombre: (Cuenta.perfil || {}).nombre || '', institucion: '' };
 const equipoNombre = () => (equipoYo().nombre || (Cuenta.perfil || {}).nombre || S.name || '').trim();
 function renderHomeEquipo() {

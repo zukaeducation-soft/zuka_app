@@ -152,6 +152,7 @@ let tab = 'learn', cleanup = null;
 let lessonClose = null;
 function go(t) {
   if (['tienda', 'tutorias'].includes(t) && cuentaDeColegio()) t = 'home';   // un estudiante de colegio no compra ni separa asesorías
+  if (t === 'home' && typeof panelGestor === 'function' && panelGestor()) t = 'portal';   // el Inicio del gestor es su panel de gestión
   if (t === 'portal' && !portalPuede()) t = 'home';
   if (t !== 'portal') portalVe(false);
   cleanup?.(); cleanup = null;

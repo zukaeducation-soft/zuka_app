@@ -9,7 +9,9 @@ const appNueva = () => { try { return localStorage.getItem('zuka-portal') === '1
 const pila = [], anota = () => { const h = location.hash.slice(1); if (pila[pila.length - 1] !== h) pila.push(h); if (pila.length > 30) pila.shift(); };
 const irA = h => (MARCO ? location.replace(`#${h}`) : (location.hash = h));
 addEventListener('hashchange', anota);
-document.addEventListener('click', e => { const a = MARCO && !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && e.target.closest?.('a[href^="#"], .pn-brand'); if (!a) return; e.preventDefault(); a.matches('.pn-brand') ? irApp('home') : irA(a.getAttribute('href').slice(1)); });
+document.addEventListener('click', e => { const a = MARCO && !e.defaultPrevented && e.button === 0 && !e.ctrlKey && !e.metaKey && e.target.closest?.('a[href^="#"], .pn-brand'); if (!a) return; e.preventDefault(); a.matches('.pn-brand') ? (esGestor() ? irA('resumen') : irApp('home')) : irA(a.getAttribute('href').slice(1)); });
+// ¿Es el panel de un gestor? (los datos llegan después de este archivo: se mira al usarlo)
+const esGestor = () => { try { return !!D && gestor(); } catch (e) { return false; } };
 window.portalVuelve = () => { const d = [...document.querySelectorAll('dialog[open]')].pop(); if (d) { d.close(); return true; } if (pila.length < 2) return false; pila.pop(); irA(pila[pila.length - 1] || 'resumen'); return true; };
 // La app lo vuelve a mostrar: si pasó un rato, se lee otra vez (sin interrumpir lo que se esté escribiendo).
 let leido = Date.now();
@@ -25,17 +27,23 @@ const globo = k => (navPend(k) ? `<i class="pv-gl" aria-label="${navPend(k)} abi
 function menu() {
   const ops = NAV.filter(([k]) => vistaOk(k)), n = $('.pn-nav'), app = (k, t) => `<button class="pv-app" type="button" data-app="${k}">${aico(k)}<span>${t}</span></button>`;
   n.hidden = false; n.setAttribute('aria-label', 'Menú');
-  n.innerHTML = `${app('home', 'Inicio')}${app('cursos', 'Mis cursos')}<p class="pv-portal">${aico('portal')}<span>Portal</span></p><div class="pv-sub" role="group" aria-label="Portal">${secciones(ops).map(([s, xs]) => `${s ? `<small class="pv-sec">${s}</small>` : ''}${xs.map(([k, t]) => `<a href="#${k}" style="--nc1:${NAV_C[k]}">${ico(k)}<span>${navT(k, t)}</span>${globo(k)}</a>`).join('')}`).join('')}</div>${app('profile', 'Tú')}`;
+  const enlace = ([k, t]) => `<a href="#${k}" style="--nc1:${NAV_C[k]}">${ico(k)}<span>${navT(k, t)}</span>${globo(k)}</a>`;
+  // Gestor: un solo menú (spec 2026-12-01-gestor-panel-unico). «Inicio» es el panel de gestión (antes «Portal > Resumen»),
+  // debajo van sus secciones y, al final, los cursos como los ve un estudiante. El docente conserva el menú de la app.
+  n.innerHTML = gestor()
+    ? `<a class="pv-inicio" href="#resumen" style="--nc1:${NAV_C.resumen}">${aico('home')}<span>Inicio</span></a><div class="pv-sub pv-una" role="group" aria-label="Gestión">${secciones(ops.filter(([k]) => k !== 'resumen')).map(([s, xs]) => `${s ? `<small class="pv-sec">${s}</small>` : ''}${xs.map(enlace).join('')}`).join('')}<small class="pv-sec">Zuka</small><button class="pv-app" type="button" data-app="cursos">${aico('cursos')}<span>Ver los cursos</span></button></div>${app('profile', 'Tú')}`
+    : `${app('home', 'Inicio')}${app('cursos', 'Mis cursos')}<p class="pv-portal">${aico('portal')}<span>Portal</span></p><div class="pv-sub" role="group" aria-label="Portal">${secciones(ops).map(([s, xs]) => `${s ? `<small class="pv-sec">${s}</small>` : ''}${xs.map(enlace).join('')}`).join('')}</div>${app('profile', 'Tú')}`;
   // Celular: abajo, lo que más se usa; el resto (y la app) en «Más».
   const pri = (gestor() ? ['resumen', 'estudiantes', 'simulacros'] : ['componente', 'estudiantes', 'simulacros', 'resumen', 'metas']).filter(k => vistaOk(k)).slice(0, 3);
   let b = $('.pv-tab'); if (!b) { b = document.createElement('nav'); b.className = 'pv-tab'; b.setAttribute('aria-label', 'Menú del portal'); document.body.appendChild(b); }
-  b.innerHTML = `<button type="button" data-app="home">${aico('home')}<span>Inicio</span></button>${pri.map(k => `<a href="#${k}">${ico(k)}<span>${CORTO[k] || NAV.find(x => x[0] === k)[1]}</span>${globo(k)}</a>`).join('')}<button type="button" data-mas aria-haspopup="dialog">${aico('mas')}<span>Más</span></button>`;
-  b.dataset.pri = pri.join();
+  const priG = pri.filter(k => k !== 'resumen');
+  b.innerHTML = `${gestor() ? `<a href="#resumen">${aico('home')}<span>Inicio</span></a>` : `<button type="button" data-app="home">${aico('home')}<span>Inicio</span></button>`}${(gestor() ? priG : pri).map(k => `<a href="#${k}">${ico(k)}<span>${CORTO[k] || NAV.find(x => x[0] === k)[1]}</span>${globo(k)}</a>`).join('')}<button type="button" data-mas aria-haspopup="dialog">${aico('mas')}<span>Más</span></button>`;
+  b.dataset.pri = (gestor() ? ['resumen', ...priG] : pri).join();
   $('[data-mas]', b).onclick = () => hojaMas(ops);
   $$('[data-app]').forEach(x => { x.onclick = () => irApp(x.dataset.app); });
 }
 function hojaMas(ops) {
-  const d = ventana(`<div class="pv-hoja">${secciones(ops).map(([s, xs], j) => `<h2>${s || 'Portal'}</h2><div class="pv-grid">${xs.map(([k, t], i) => `<a href="#${k}" style="--nc1:${NAV_C[k]};--i:${i + j * 2}"><i>${ico(k)}</i><span>${navT(k, t)}</span>${globo(k)}</a>`).join('')}</div>`).join('')}<h2>Zuka</h2><div class="pv-grid">${[['home', 'Inicio'], ['cursos', 'Mis cursos'], ['profile', 'Tú']].map(([k, t], i) => `<button type="button" data-app="${k}" style="--i:${ops.length + i}"><i>${aico(k)}</i><span>${t}</span></button>`).join('')}</div>${MARCO ? '' : '<button class="link-btn" type="button" data-fuera>Salir</button>'}</div>`, w => {
+  const d = ventana(`<div class="pv-hoja">${secciones(ops).map(([s, xs], j) => `<h2>${s || (esGestor() ? 'Gestión' : 'Portal')}</h2><div class="pv-grid">${xs.map(([k, t], i) => `<a href="#${k}" style="--nc1:${NAV_C[k]};--i:${i + j * 2}"><i>${ico(k)}</i><span>${navT(k, t)}</span>${globo(k)}</a>`).join('')}</div>`).join('')}<h2>Zuka</h2><div class="pv-grid">${(esGestor() ? [['cursos', 'Ver los cursos'], ['profile', 'Tú']] : [['home', 'Inicio'], ['cursos', 'Mis cursos'], ['profile', 'Tú']]).map(([k, t], i) => `<button type="button" data-app="${k}" style="--i:${ops.length + i}"><i>${aico(k)}</i><span>${t}</span></button>`).join('')}</div>${MARCO ? '' : '<button class="link-btn" type="button" data-fuera>Salir</button>'}</div>`, w => {
     $$('a', w).forEach(a => { a.onclick = () => w.close(); }); $$('[data-app]', w).forEach(x => { x.onclick = () => { w.close(); irApp(x.dataset.app); }; });
     const s = $('[data-fuera]', w); if (s) s.onclick = () => $('[data-salir]').click();
   });
