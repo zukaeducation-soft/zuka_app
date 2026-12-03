@@ -64,7 +64,7 @@ window.__tacto = (() => {
       btn().click();
       await hasta(() => document.querySelector('.feedback.show'), 5000);
       const fb = document.querySelector('.feedback.show');
-      out.push([e.game, fb && /bien|Correcto|Excelente|Muy/i.test(fb.textContent) && !/Incorrecto/.test(fb.textContent) ? 'ok' : `falló: ${(fb?.textContent || 'sin aviso').slice(0, 80)}`]);
+      out.push([e.game, fb && /bien|Correcto|Excelente|Muy|Perfecto|Así se hace|Genial|Eso es/i.test(fb.textContent) && !/Incorrecto/.test(fb.textContent) ? 'ok' : `falló: ${(fb?.textContent || 'sin aviso').slice(0, 80)}`]);
     }
     return out;
   }
