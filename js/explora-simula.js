@@ -11,6 +11,35 @@
 // El paso es de tipo `simula` y se dibuja con el motor de `dibujo` (manijas, teclado, VIVA): un modelo nuevo solo trae datos.
 const SIM = { modelos: {} };
 const XP_SUMA = {};   // lecciones con práctica añadida (el empaquetador las reconoce por aquí)
+const XP_CAMBIA = {};   // lecciones con pasos cambiados por xpCambia (también las reconoce el empaquetador)
+
+// Cambia pasos de una explicación ya escrita (spec 2026-12-03-ma-hilo), sin tocar su archivo. La clave es un trozo del texto
+// del paso viejo que aparece en un solo paso; el valor, el paso nuevo, una lista (para meter pasos antes o después) o una
+// función (viejo) → paso | lista | null (null lo quita). Cada paso nuevo queda en el capítulo del viejo; si el viejo empezaba
+// con «Tu turno.», el nuevo también. La clave '^' añade al principio (después de la primera explicación) y '$', antes del cierre.
+function xpCambia(id, cambios) {
+  const L = EXPLORA[id];
+  if (!L) throw new Error(`xpCambia: ${id} no tiene explicación`);
+  const turno = '**Tu turno.** ';
+  for (const [clave, nuevo] of Object.entries(cambios)) {
+    let i, quita = 1;
+    if (clave === '^') { i = 1; quita = 0; } else if (clave === '$') { i = L.pasos.findIndex(p => p.tipo === 'cierre'); quita = 0; if (i < 0) i = L.pasos.length; } else {
+      const hay = L.pasos.map((p, k) => ((p.texto || '').includes(clave) ? k : -1)).filter(k => k >= 0);
+      if (hay.length !== 1) throw new Error(`xpCambia: «${clave}» aparece en ${hay.length} pasos de ${id}`);
+      i = hay[0];
+    }
+    const viejo = quita ? L.pasos[i] : null, cap = viejo ? viejo.cap : (L.pasos[Math.max(0, i - 1)] || {}).cap || 0;
+    const r = typeof nuevo === 'function' ? nuevo(viejo) : nuevo;
+    const lista = (Array.isArray(r) ? r : [r]).filter(Boolean).map(p => {
+      if (p === viejo) return p;
+      const q = { ...p, cap: p.cap ?? cap };
+      if (viejo && (viejo.texto || '').startsWith(turno) && q.texto && !q.texto.startsWith(turno) && q.tipo !== 'muestra') q.texto = turno + q.texto;
+      return q;
+    });
+    L.pasos.splice(i, quita, ...lista);
+  }
+  XP_CAMBIA[id] = (XP_CAMBIA[id] || 0) + 1;
+}
 
 function xpSuma(id, porCap) {
   const L = EXPLORA[id];

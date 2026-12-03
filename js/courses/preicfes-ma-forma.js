@@ -34,7 +34,7 @@ PI_MUNDOS.push((() => {
     ['Falta un lado', 'Para la hipotenusa se suma; para un cateto se resta.'],
     ['Familias', '3-4-5, 5-12-13, 8-15-17 y sus múltiplos.'],
     ['En la vida', 'Diagonales, escaleras, atajos y alturas.']), [
-    x('cuadrados-vivos', 'Estira los dos catetos hasta que el cuadrado de la **hipotenusa** valga **80**.', { c2: 80, sol: [4, 8] },
+    x('cuadrados-vivos', 'Estira los dos catetos hasta que el cuadrado de la **hipotenusa** valga **80**.', { c2: 80, sol: [4, 8], varias: 2 },
       '$4^2 + 8^2 = 16 + 64 = 80$: la hipotenusa mide $\\sqrt{80}$, casi 8.9.', 'Haz la lista de los cuadrados (1, 4, 9, 16…) y busca dos que juntos den lo pedido.'),
     x('llena-cuadrado', 'La hipotenusa mide **26** y un cateto, **24**: su cuadrado ya está dentro del grande. Estira el cuadrado del **otro cateto** hasta el tamaño que llena el grande justo, sin huecos y sin rebosar.', { c: 26, a: 24, max: 16 },
       '$26^2 - 24^2 = 676 - 576 = 100 = 10^2$: el otro cateto mide 10.', 'Al cuadrado grande quítale lo que ya entró: lo que falta es el cuadrado del otro cateto.'),
@@ -44,7 +44,7 @@ PI_MUNDOS.push((() => {
       'Si la esquina es recta, la cinta mide $\\sqrt{100 + 56.25} = \\sqrt{156.25} = 12.5$. Con cualquier otro ángulo marca otra cosa.', 'Calcula cuánto mediría la hipotenusa con esos dos catetos y busca esa medida en la cinta.'),
     x('sube-cumbrera', 'Un techo de dos aguas tiene **32 m** de base y dos vigas iguales de **34 m**. Sube la punta hasta la altura que debe tener.', { base: 32, L: 34, max: 33, u: 5.5 },
       'La altura parte la base en dos de 16: $34^2 - 16^2 = 1156 - 256 = 900$, y la altura es 30 m.', 'La altura cae en la mitad de la base y arma dos triángulos rectángulos: mira uno solo.'),
-    x('cuerda-diez', 'Arrastra el punto hasta que quede exactamente a **5** cuadros de A en línea recta, pero en diagonal: ni en su fila ni en su columna.', { d: 5, sol: [3, 4] },
+    x('cuerda-diez', 'Arrastra el punto hasta que quede exactamente a **5** cuadros de A en línea recta, pero en diagonal: ni en su fila ni en su columna.', { d: 5, sol: [3, 4], varias: 2 },
       'Con 3 hacia un lado y 4 hacia el otro: $9 + 16 = 25 = 5^2$.', 'Busca dos catetos enteros cuyos cuadrados sumen el cuadrado de la distancia pedida.'),
     x('encaja-viga', 'Saca la cinta hasta el largo del lado que falta y suéltala. Puedes fallar **una** vez.', { tiros: [
       { q: 'Catetos **12** y **16**: falta la hipotenusa.', a: 12, b: 16, c: 20, falta: 'c' },

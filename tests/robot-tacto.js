@@ -1,13 +1,18 @@
 // Galería de los juegos de manipulación directa (spec 2026-12-03-ma-interactiva). En la página: fetch + eval de este archivo y
 // `__tacto.galeria(idLección | null, tema)`: cada juego al empezar (con sus asas) y resuelto, con el ambiente de su lección.
-// `__tacto.resuelve(estado?)` arrastra las asas del juego abierto hasta la solución (o hasta `estado`), como un dedo.
+// `__tacto.resuelve(estado?)` arrastra las asas del juego abierto hasta la solución (o hasta `estado`), como un dedo; en un
+// ensayo (XG.ensayo), además lo lanza. `__tacto.probar(lección)` abre cada juego de la lección en la lección real, lo resuelve
+// como un dedo, comprueba y dice si ganó (await; devuelve [[juego, 'ok' | lo que falló]]).
 window.__tacto = (() => {
   const curso = () => COURSES.find(c => c.id === 'preicfes');
-  const todos = () => curso().units.flatMap(u => u.lessons.flatMap(l => [...l.ex, ...(l.gym || [])].map(e => [l.id, e]))).filter(([, e]) => GAMES[e.game]?.tacto || GAMES[e.game]?.suelta);
+  const todos = () => curso().units.flatMap(u => u.lessons.flatMap(l => [...l.ex, ...(l.gym || [])].map(e => [l.id, e]))).filter(([, e]) => GAMES[e.game]?.tacto || GAMES[e.game]?.suelta || GAMES[e.game]?.ensayo);
   const cara = (x, y, c) => `<g class="xt-asa">${c}</g>`;
   function cuadro(id, e, fin) {
     const g = GAMES[e.game], p = e.params; let H, h;
-    if (g.tacto) {
+    if (g.ensayo) {
+      const v = fin ? g.solve(p).v : g.ini(p).v; H = g.alto(p); h = g.dib(v, XPK, p, fin ? 1 : 0, {});
+      if (!fin) { xpManijas({ alto: H, manijas: g.manijas(p) }).forEach(m => { const [x, y] = m.en(v, p); h += cara(x, y, (m.cara || XG.asa.punto)(x, y, v, p)); }); const [lx, ly] = g.lanza(p); h += `<circle cx="${lx}" cy="${ly}" r="17" class="xf fA"/>`; }
+    } else if (g.tacto) {
       const v = fin ? g.solve(p) : g.ini(p); H = g.alto(p); h = g.dib(v, XPK, p, fin ? 1 : 0, {});
       if (!fin) xpManijas({ alto: H, manijas: g.manijas(p) }).forEach(m => { const [x, y] = m.en(v, p); h += cara(x, y, (m.cara || XG.asa.punto)(x, y, v, p)); });
     } else {
@@ -33,13 +38,35 @@ window.__tacto = (() => {
     const svg = document.querySelector('.lesson .xt-svg'), name = svg.closest('.xg').className.match(/xg-([a-z-]+)/)[1];
     const e = todos().map(q => q[1]).find(q => q.game === name), g = GAMES[name], p = e.params;
     if (g.suelta) { const s = [...document.querySelectorAll('.xp-dots i')].findIndex(i => i.classList.contains('now')), t = p.tiros[Math.max(0, s)], a = g.asa(t, p), x = estado ?? g.meta(t, p), de = a.en(a.ini, t, p), a2 = a.en(x, t, p); pt(svg, 'pointerdown', de[0], de[1], g.alto); pt(svg, 'pointermove', a2[0], a2[1], g.alto); pt(svg, 'pointerup', a2[0], a2[1], g.alto); return `${name}: ${x}`; }
-    const H = g.alto(p), sol = estado || g.solve(p); let cur = g.ini(p);
+    const H = g.alto(p), sol = estado || (g.ensayo ? g.solve(p).v : g.solve(p)); let cur = g.ensayo ? { ...GAMES[name].ini(p).v, ...(window.__tactoV || {}) } : g.ini(p);
     xpManijas({ alto: H, manijas: g.manijas(p) }).forEach(m => {
       const a = m.en(cur, p), fin = { ...cur }; m.ks.forEach(k => { fin[k] = sol[k]; });
       const b = m.en(fin, p);
       pt(svg, 'pointerdown', a[0], a[1], H); pt(svg, 'pointermove', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, H); pt(svg, 'pointermove', b[0], b[1], H); pt(svg, 'pointerup', b[0], b[1], H); cur = fin;
     });
+    if (g.ensayo) { window.__tactoV = cur; const [lx, ly] = g.lanza(p); pt(svg, 'pointerdown', lx, ly, H); pt(svg, 'pointerup', lx, ly, H); }
     return name;
   }
-  return { galeria, resuelve, todos, cierra: () => document.getElementById('__tacto')?.remove() };
+  const w = ms => new Promise(r => setTimeout(r, ms));
+  const hasta = async (f, ms = 15000) => { for (let t = 0; t < ms; t += 60) { if (f()) return true; await w(60); } return false; };
+  async function probar(leccion) {
+    const c = curso(), l = c.units.flatMap(u => u.lessons).find(q => q.id === leccion), out = [];
+    for (const e of [...l.ex, ...(l.gym || [])].filter(q => GAMES[q.game]?.tacto || GAMES[q.game]?.suelta || GAMES[q.game]?.ensayo)) {
+      window.__tactoV = null;
+      startLesson(c, { ...l, clip: { scenes: l.clip.scenes }, ex: [e], more: [] });
+      await hasta(() => document.querySelector('.clip-skip')); document.querySelector('.clip-skip')?.click();
+      if (!await hasta(() => document.querySelector('.lesson .xt-svg'))) { out.push([e.game, 'no se montó']); continue; }
+      const g = GAMES[e.game];
+      if (g.suelta) for (let k = 0; k < e.params.tiros.length; k++) { resuelve(); await hasta(() => !document.querySelector('.lesson .xp-nota')?.textContent || /Justo|todos|Comprueba/.test(document.querySelector('.lesson .xp-nota').textContent), 6000); await w(2400); }
+      else resuelve();
+      const btn = () => [...document.querySelectorAll('.lesson button')].find(b => /Comprobar/.test(b.textContent));
+      if (!await hasta(() => btn() && !btn().disabled, 9000)) { out.push([e.game, `no deja comprobar: ${document.querySelector('.lesson .xp-nota')?.textContent || ''}`]); continue; }
+      btn().click();
+      await hasta(() => document.querySelector('.feedback.show'), 5000);
+      const fb = document.querySelector('.feedback.show');
+      out.push([e.game, fb && /bien|Correcto|Excelente|Muy/i.test(fb.textContent) && !/Incorrecto/.test(fb.textContent) ? 'ok' : `falló: ${(fb?.textContent || 'sin aviso').slice(0, 80)}`]);
+    }
+    return out;
+  }
+  return { galeria, resuelve, todos, probar, cierra: () => document.getElementById('__tacto')?.remove() };
 })();

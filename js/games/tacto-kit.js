@@ -10,6 +10,16 @@
 //       (p.tiros, cada uno con su enunciado `q`), con un fallo perdonado.
 //       d = { asa(t, p) → { min, max, paso, ini, en(x, t, p) → [x, y], de(px, py, t, p) → valor, cara(px, py, x, t) },
 //             meta(t, p), alto, dib(t, x, K, p, f), falla(t, x, p), cuenta(t, p) → TeX, pie, ms }
+//   XG.ensayo(nombre, d)   prueba y ajusta: se arma la escena con sus asas y se lanza (tocando el disparador ▶ de la escena o
+//       con Enter); la simulación corre de verdad y se ve qué pasó. Pocos intentos (p.intentos o d.intentos, 3 si no): cada
+//       intento fallido deja su rastro en la escena. Se gana cuando una corrida logra la meta. Sirve para predecir, diseñar
+//       con condiciones y reparar: lo que cuenta es la propiedad (`logra`), no un número dictado.
+//       d = { ini(p) → v, asas(p), alto(p), dib(v, K, p, t, mem) (t = 0 armando, de 0 a 1 corriendo; mem.rastros = corridas
+//             anteriores [{ v, logro }]), logra(v, p), resultado(v, p) → qué pasó en la corrida, sol(p) → v, texto(p),
+//             bien(v, p), aviso(v, p), lee(v, p), lanza(p) → [x, y] del disparador, pie, ms, intentos }
+// Todos aceptan `guia: [[escena, texto, opciones]]` (la de «Cómo se juega», que así vive con el juego) y `vive: true`: la
+// escena se mueve sola (agua, nubes, un péndulo…) con `mem.reloj` en segundos; con «reducir movimiento» se queda quieta.
+const XG_GUIAS = {};   // guías que llegan antes que js/guia.js (en la app publicada los juegos llegan después y van directo)
 Object.assign(XG, (() => {
   const igual = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
   const arr = x => (Array.isArray(x) ? x : [x]);
@@ -29,8 +39,21 @@ Object.assign(XG, (() => {
     punto: (x, y) => `<g class="xp-tok"><circle cx="${n(x)}" cy="${n(y)}" r="9"/></g>`,
   };
   const halo = (x, y, r) => `<circle class="xp-halo" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+  const guia = (name, d) => { if (!d.guia) return; if (typeof GUIDES !== 'undefined') GUIDES[name] = d.guia; else XG_GUIAS[name] = d.guia; };
+  const quieta = () => typeof xpStill === 'function' && xpStill();
+  // La escena que vive: un reloj que corre mientras el ejercicio está en pantalla (unos 30 cuadros por segundo).
+  const late = (ui, mem, pinta) => {
+    if (quieta() || typeof requestAnimationFrame === 'undefined') return;
+    let id = 0, t0 = 0, ult = 0;
+    const paso = ts => { if (!t0) t0 = ts; if (ts - ult > 33) { ult = ts; mem.reloj = (ts - t0) / 1000; pinta(); } id = requestAnimationFrame(paso); };
+    id = requestAnimationFrame(paso);
+    ui.limpia(() => cancelAnimationFrame(id));
+  };
+  // El disparador: un círculo con ▶ dentro de la escena; se toca o se suelta encima.
+  const disparo = (x, y, on) => `<g class="xt-lanza${on ? ' on' : ''}"><circle cx="${n(x)}" cy="${n(y)}" r="17"/><path d="M${n(x - 5)} ${n(y - 7.5)} L${n(x + 8)} ${n(y)} L${n(x - 5)} ${n(y + 7.5)}Z"/></g>`;
 
   function tacto(name, d) {
+    guia(name, d);
     XG.juego(name, {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
@@ -41,8 +64,10 @@ Object.assign(XG, (() => {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = {};
         stage.innerHTML = '<div class="xg-lona xg-tacto"></div>';
         const svg = lona(stage.firstChild, H, `${d.pie || 'Figura'} Se mueve con el dedo o con las flechas${ms.length > 1 ? '; espacio cambia de punto' : ''}.`);
-        let v = { ...ui.s }, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false;
-        const pinta = (f = 0) => {
+        let v = { ...ui.s }, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false, fa = 0;
+        mem.reloj = 0;
+        const pinta = (f = fa) => {
+          fa = f;
           let h = d.dib(v, XPK, p, f, mem);
           if (!ui.locked) ms.forEach((m, i) => {
             const [x, y] = m.en(v, p), r = m.r || 13;
@@ -83,6 +108,7 @@ Object.assign(XG, (() => {
         };
         svg.style.touchAction = 'none';
         pinta(); ui.nota('');   // la instrucción la da la guía sobre el juego (d.pie queda para lectores de pantalla)
+        if (d.vive) late(ui, mem, () => { if (dedo == null) pinta(); });
         const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
         return ok => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
@@ -101,6 +127,7 @@ Object.assign(XG, (() => {
   }
 
   function suelta(name, d) {
+    guia(name, d);
     XG.juego(name, {
       ini: () => ({ n: 0, fallos: 0 }),
       listo: (s, p) => s.n >= p.tiros.length || s.fallos >= MAXF,
@@ -175,5 +202,118 @@ Object.assign(XG, (() => {
     });
   }
 
-  return { tacto, suelta, asa };
+  function ensayo(name, d) {
+    guia(name, d);
+    const tope = p => p.intentos || d.intentos || 3;
+    XG.juego(name, {
+      ini: p => ({ v: d.ini(p), n: 0, hecho: false }),
+      listo: (s, p) => s.hecho || s.n >= tope(p),
+      ok: (s, p) => !!s.hecho && !!d.logra(s.v, p),
+      sol: p => ({ v: d.sol(p), n: 1, hecho: true }), texto: p => d.texto(p),
+      ensayo: true, manijas: p => d.asas(p), logra: (v, p) => !!d.logra(v, p), resultado: (v, p) => d.resultado(v, p),
+      aviso: (v, p) => d.aviso(v, p), bien: (v, p) => d.bien(v, p), lee: (v, p) => d.lee?.(v, p) || '', intentos: tope,
+      dib: (v, K, p, t, mem = {}) => d.dib(v, K, p, t, { rastros: [], reloj: 0, ...mem }), alto: p => d.alto(p),
+      lanza: p => (d.lanza ? d.lanza(p) : [312, d.alto(p) - 24]),
+      monta(stage, p, ui) {
+        const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = { rastros: [], reloj: 0 };
+        stage.innerHTML = '<div class="xg-lona xg-tacto xg-ensayo"></div><div class="xp-dots xt-intentos" aria-hidden="true"></div>';
+        const [box, dots] = stage.children;
+        const svg = lona(box, H, `${d.pie || 'Escena'} Se mueve con el dedo o con las flechas${ms.length > 1 ? '; espacio cambia de punto' : ''}. Enter la pone a correr.`);
+        const L = d.lanza ? d.lanza(p) : [312, H - 24];
+        let s = { ...ui.s, v: { ...ui.s.v } }, v = s.v, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false, corriendo = false, enLanza = false, ta = 0;
+        const quieto = () => ui.locked || corriendo || s.hecho || s.n >= tope(p);
+        const punto = () => { dots.innerHTML = Array.from({ length: tope(p) }, (_, k) => `<i class="${k < s.n ? 'gast' : s.hecho && k === s.n ? 'done' : ''}"></i>`).join(''); };
+        const pinta = (t = ta) => {
+          ta = t;
+          let h = d.dib(v, XPK, p, t, mem);
+          if (!quieto() && t === 0) {
+            ms.forEach((m, i) => {
+              const [x, y] = m.en(v, p), r = m.r || 13;
+              if (!tocado) h += halo(x, y, r + 2);
+              if (teclas && foco === i) h += `<circle class="xl la" cx="${n(x)}" cy="${n(y)}" r="${r + 5}"/>`;
+              h += `<g class="xt-asa${act === m ? ' on' : ''}">${(m.cara || asa.punto)(x, y, v, p)}</g>`;
+            });
+            h += disparo(L[0], L[1], enLanza);
+          }
+          svg.innerHTML = h;
+        };
+        const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 340 / r.width, (e.clientY - r.top) * H / r.height]; };
+        const pon = (m, raw) => {
+          const nv = { ...v };
+          m.ks.forEach((k, i) => { if (Number.isFinite(raw[i])) nv[k] = xpPaso(raw[i], m.mn[i], m.mx[i], m.ps[i]); });
+          if (igual(v, nv) || (m.limita && !m.limita(nv, p))) return;
+          v = nv; s = { ...s, v }; XS.tick((nv[m.ks[0]] - m.mn[0]) / ((m.mx[0] - m.mn[0]) || 1) * 18 - 6); xpTick(); ui.set(s); pinta(0);
+        };
+        const corre = (vv, fin) => { let u = -1; ui.tween(0, 1, d.ms || 1600, t => { const k = Math.floor(t * 8); if (k !== u) { u = k; XS.tick(k * 2); } pinta(Math.max(0.001, t)); }, () => { pinta(1); fin(); }); };
+        function lanza() {
+          if (quieto()) return;
+          const ult = mem.rastros[mem.rastros.length - 1];
+          if (ult && igual(ult.v, v)) return ui.nota('Así ya lo probaste: cambia algo antes de lanzar otra vez.', true);
+          corriendo = true; enLanza = false; ui.nota(''); ui.lee('');
+          const vv = { ...v };
+          corre(vv, () => {
+            corriendo = false;
+            if (ui.locked) return;
+            const logro = !!d.logra(vv, p);
+            s = logro ? { v: vv, n: s.n, hecho: true } : { v: vv, n: s.n + 1, hecho: false };
+            ui.set(s); punto();
+            ui.lee(d.lee?.(vv, p) || '');
+            if (logro) { XS.merge(); ui.nota(`${d.resultado(vv, p)} Ahora comprueba.`); return pinta(1); }
+            XS.nope();
+            const quedan = tope(p) - s.n;
+            ui.nota(`${d.resultado(vv, p)} ${quedan > 0 ? (quedan === 1 ? 'Te queda un intento.' : `Te quedan ${quedan} intentos.`) : 'Se acabaron los intentos: comprueba para ver cómo era.'}`, true);
+            ui.espera(quedan > 0 ? 1500 : 400, () => { mem.rastros = [...mem.rastros, { v: vv, logro }]; if (!ui.locked) pinta(quedan > 0 ? 0 : 1); });
+          });
+        }
+        svg.onpointerdown = e => {
+          if (quieto() || dedo != null) return;
+          const [x, y] = at(e);
+          if (Math.hypot(L[0] - x, L[1] - y) <= 26) { dedo = e.pointerId; enLanza = true; try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ } return pinta(0); }
+          const c = ms.map((m, i) => { const q = m.en(v, p); return { i, q, d: Math.hypot(q[0] - x, q[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
+          if (!c || c.d > 48) return;
+          dedo = e.pointerId; foco = c.i; act = ms[c.i]; tocado = true; teclas = false;
+          [dx, dy] = [c.q[0] - x, c.q[1] - y];
+          try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ }
+          svg.classList.add('drag'); pinta(0);
+        };
+        svg.onpointermove = e => { if (e.pointerId !== dedo || quieto() || !act) return; const [x, y] = at(e); pon(act, arr(act.de(x + dx, y + dy, v, p))); };
+        svg.onpointerup = e => {
+          if (e.pointerId !== dedo) return;
+          const [x, y] = at(e), dispara = enLanza && Math.hypot(L[0] - x, L[1] - y) <= 30;
+          dedo = act = null; enLanza = false; svg.classList.remove('drag');
+          if (dispara) return lanza();
+          if (!quieto()) pinta(0);
+        };
+        svg.onpointercancel = e => { if (e.pointerId !== dedo) return; dedo = act = null; enLanza = false; svg.classList.remove('drag'); if (!quieto()) pinta(0); };
+        svg.onkeydown = e => {
+          if (quieto()) { if (!ui.locked && /^(Arrow|Enter)/.test(e.key)) { e.preventDefault(); e.stopPropagation(); } return; }
+          if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return lanza(); }
+          const k = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+          if (e.key === ' ') { e.preventDefault(); e.stopPropagation(); foco = (foco + 1) % ms.length; teclas = true; return pinta(0); }
+          if (!k) return;
+          e.preventDefault(); e.stopPropagation(); teclas = tocado = true;
+          const m = ms[foco];
+          pon(m, m.ks.map((q, i) => v[q] + m.ps[i] * (m.ks.length > 1 ? k[i] : (m.teclaH ? k[0] : k[0] + k[1] * (m.inv ? -1 : 1)))));
+          pinta(0);
+        };
+        svg.style.touchAction = 'none';
+        punto(); pinta(0); ui.nota('');
+        if (d.vive) late(ui, mem, () => { if (dedo == null && !corriendo) pinta(); });
+        return ok => {
+          dedo = act = null; svg.classList.remove('drag');
+          if (ok) { pinta(1); return ui.nota(d.bien(v, p)); }
+          ui.nota(d.aviso(v, p), true);
+          ui.espera(2200, () => {
+            const a = { ...v }, b = d.sol(p);
+            ui.muestra({ v: b, n: s.n, hecho: true }); ui.lee('');
+            ui.tween(0, 1, 800, t => { for (const k in b) v[k] = a[k] + (b[k] - a[k]) * t; pinta(0); }, () => {
+              v = { ...b }; corre(v, () => { ui.lee(d.lee?.(v, p) || ''); ui.nota(d.bien(v, p)); });
+            });
+          });
+        };
+      },
+    });
+  }
+
+  return { tacto, suelta, ensayo, asa };
 })());

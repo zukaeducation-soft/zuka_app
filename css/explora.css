@@ -1466,3 +1466,65 @@
 :root[data-theme="light"] .lesson[data-leccion="icf-ma-curvas-1"] .xp-svg.xd {
   background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 26%, white) 0%, color-mix(in srgb, var(--gold) 14%, white) 100%);
 }
+
+/* ── Juegos dinámicos de Matemáticas (spec 2026-12-03-ma-hilo): el disparador ▶ de XG.ensayo y sus intentos. ── */
+.xt-lanza { cursor: pointer; }
+.xt-lanza circle { fill: var(--c-ink); stroke: color-mix(in srgb, var(--c-ink) 40%, transparent); stroke-width: 6; paint-order: stroke; }
+.xt-lanza path { fill: var(--c-on); }
+.xt-lanza.on circle { stroke-width: 10; }
+.xt-intentos { margin-top: 8px; }
+.xt-intentos i { width: 10px; height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--c-ink) 55%, transparent); }
+.xt-intentos i.gast { background: color-mix(in srgb, var(--bad) 35%, var(--track)); width: 10px; }
+.xt-intentos i.done { background: var(--ok); width: 22px; }
+.xd .xf.rastro, .xd .xl.rastro { opacity: .32; }
+
+/* ── mundo cuentas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo cuentas */
+
+/* ── mundo base: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo base */
+
+/* ── mundo proporcion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo proporcion */
+
+/* ── mundo potencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo potencias */
+
+/* ── mundo numeros: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo numeros */
+
+/* ── mundo ecuaciones: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo ecuaciones */
+
+/* ── mundo lineal: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo lineal */
+
+/* ── mundo finanzas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo finanzas */
+
+/* ── mundo medida: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo medida */
+
+/* ── mundo forma: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo forma */
+
+/* ── mundo espacio: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo espacio */
+
+/* ── mundo curvas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo curvas */
+
+/* ── mundo frecuencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo frecuencias */
+
+/* ── mundo datos: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo datos */
+
+/* ── mundo dispersion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo dispersion */
+
+/* ── mundo azar: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo azar */
+
+/* ── mundo argumenta: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* fin del mundo argumenta */

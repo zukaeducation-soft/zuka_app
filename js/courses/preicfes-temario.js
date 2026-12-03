@@ -3,24 +3,26 @@
 // pregunta en los cuadernillos. Un mundo que aún no tiene su archivo sale en el mapa como «En preparación» (COURSE_PREICFES.soon).
 // [id, nombre, [lecciones], qué practica del examen]
 const PI_TEMARIO = {
+  // Matemáticas sigue un hilo (spec 2026-12-03-ma-hilo): número → operación → proporción → potencia → número real →
+  // ecuación → función lineal → dinero → medida → forma → espacio → curvas → datos → dispersión → azar → argumento.
   matematicas: [
     ['icf-ma-cuentas', 'Cuentas desde Cero', ['Valor posicional', 'Operar por partes', 'Múltiplos, divisores y primos'], 'Álgebra y cálculo'],
     ['icf-ma-base', 'Operar sin Miedo', ['Enteros: deber y tener', 'Fracciones con barras', 'Decimales y el porcentaje como factor', 'Orden de operaciones y despeje'], 'álgebra y cálculo'],
     ['icf-ma-proporcion', 'Proporciones y Porcentajes', ['Razones y escalas', 'Porcentajes y cambios', 'Regla de tres directa e inversa', 'Tasas: velocidad, precio y moneda'], 'Álgebra y cálculo'],
-    ['icf-ma-datos', 'Datos y Gráficas', ['Leer tablas y gráficas', 'Promedio, mediana y moda', 'Muestras y conclusiones'], 'Estadística'],
-    ['icf-ma-frecuencias', 'Contar y Graficar', ['Variables y frecuencias', 'Histogramas y líneas', 'Escoger y comparar gráficas'], 'Estadística'],
-    ['icf-ma-azar', 'Conteo y Probabilidad', ['Sumar o multiplicar casos', 'Permutaciones y combinaciones', 'Probabilidad simple', 'Tablas y eventos dependientes'], 'Estadística'],
     ['icf-ma-potencias', 'Potencias, Raíces y Plano', ['Cuadrado y raíz cuadrada', 'Potencias de diez', 'El plano cartesiano'], 'álgebra y geometría'],
-    ['icf-ma-medida', 'Áreas y Volúmenes', ['Perímetro y área', 'Figuras compuestas y círculos', 'Volumen y capacidad'], 'Geometría'],
-    ['icf-ma-lineal', 'Funciones Lineales', ['Pendiente como razón de cambio', 'De la situación a la ecuación', 'Comparar planes'], 'Álgebra y cálculo'],
-    ['icf-ma-forma', 'Triángulos y Semejanza', ['Ángulos y desigualdad triangular', 'Pitágoras', 'Tales y semejanza', 'Razones trigonométricas'], 'Geometría'],
-    ['icf-ma-ecuaciones', 'Ecuaciones en Contexto', ['Plantear ecuaciones', 'Expresiones algebraicas', 'Sistemas', 'Desigualdades'], 'Álgebra y cálculo'],
-    ['icf-ma-argumenta', 'Validar Procedimientos', ['¿Es correcto el razonamiento?', 'Contraejemplos', '¿Alcanza la información?'], 'Argumentación'],
-    ['icf-ma-finanzas', 'Dinero y Créditos', ['Interés simple y compuesto', 'Cuotas, IVA y descuentos'], 'Álgebra y cálculo'],
-    ['icf-ma-dispersion', 'Dispersión y Comparación', ['Rango, varianza y desviación', 'Percentiles y cajas', 'Correlación'], 'Estadística'],
-    ['icf-ma-curvas', 'Funciones que Curvan', ['Cuadráticas: trayectorias y máximos', 'Exponenciales y logarítmicas', 'Trigonométricas y periódicas', 'Dominio, rango y cortes'], 'Álgebra y cálculo'],
-    ['icf-ma-espacio', 'Movimientos y Vistas', ['Traslación, rotación, reflexión y homotecia', 'Vistas y desarrollos planos', 'Coordenadas cartesianas, polares y en 3D'], 'Geometría'],
     ['icf-ma-numeros', 'Números y Sucesiones', ['Fracciones, decimales y notación científica', 'Conjuntos y diagramas', 'Sucesiones y sus límites'], 'Álgebra y cálculo'],
+    ['icf-ma-ecuaciones', 'Ecuaciones en Contexto', ['Plantear ecuaciones', 'Expresiones algebraicas', 'Sistemas', 'Desigualdades'], 'Álgebra y cálculo'],
+    ['icf-ma-lineal', 'Funciones Lineales', ['Pendiente como razón de cambio', 'De la situación a la ecuación', 'Comparar planes'], 'Álgebra y cálculo'],
+    ['icf-ma-finanzas', 'Dinero y Créditos', ['Interés simple y compuesto', 'Cuotas, IVA y descuentos'], 'Álgebra y cálculo'],
+    ['icf-ma-medida', 'Áreas y Volúmenes', ['Perímetro y área', 'Figuras compuestas y círculos', 'Volumen y capacidad'], 'Geometría'],
+    ['icf-ma-forma', 'Triángulos y Semejanza', ['Ángulos y desigualdad triangular', 'Pitágoras', 'Tales y semejanza', 'Razones trigonométricas'], 'Geometría'],
+    ['icf-ma-espacio', 'Movimientos y Vistas', ['Traslación, rotación, reflexión y homotecia', 'Vistas y desarrollos planos', 'Coordenadas cartesianas, polares y en 3D'], 'Geometría'],
+    ['icf-ma-curvas', 'Funciones que Curvan', ['Cuadráticas: trayectorias y máximos', 'Exponenciales y logarítmicas', 'Trigonométricas y periódicas', 'Dominio, rango y cortes'], 'Álgebra y cálculo'],
+    ['icf-ma-frecuencias', 'Contar y Graficar', ['Variables y frecuencias', 'Histogramas y líneas', 'Escoger y comparar gráficas'], 'Estadística'],
+    ['icf-ma-datos', 'Datos y Gráficas', ['Leer tablas y gráficas', 'Promedio, mediana y moda', 'Muestras y conclusiones'], 'Estadística'],
+    ['icf-ma-dispersion', 'Dispersión y Comparación', ['Rango, varianza y desviación', 'Percentiles y cajas', 'Correlación'], 'Estadística'],
+    ['icf-ma-azar', 'Conteo y Probabilidad', ['Sumar o multiplicar casos', 'Permutaciones y combinaciones', 'Probabilidad simple', 'Tablas y eventos dependientes'], 'Estadística'],
+    ['icf-ma-argumenta', 'Validar Procedimientos', ['¿Es correcto el razonamiento?', 'Contraejemplos', '¿Alcanza la información?'], 'Argumentación'],
   ],
   lectura: [
     ['icf-lc-bases', 'Leer por Partes', ['Tema e idea principal', 'Palabras que no conozco', 'Conectores básicos', 'Un texto largo, párrafo a párrafo'], 'contenidos locales'],
