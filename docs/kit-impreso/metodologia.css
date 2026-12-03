@@ -1,0 +1,46 @@
+:root { --ink: #10223f; --mute: #5b6b82; --line: #d6dce6; --soft: #f5f7fb; --ac: #a21caf; --acs: #fbeefd; }
+@page { size: A4; margin: 18mm 16mm 17mm;
+  @top-left { content: 'Metodología Zuka para colegios · Preicfes Saber 11'; font-family: 'Jost', sans-serif; font-size: 7.5pt; color: #5b6b82; vertical-align: bottom; padding-bottom: 3mm; }
+  @bottom-right { content: counter(page); font-family: 'Jost', sans-serif; font-size: 8pt; color: #5b6b82; vertical-align: top; padding-top: 3mm; }
+}
+@page :first { @top-left { content: none; } @bottom-right { content: none; } }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Source Serif 4', serif; color: var(--ink); font-size: 10.2pt; line-height: 1.5; }
+.logo { display: inline-flex; align-items: center; gap: 2.4mm; color: var(--ink); }
+.logo svg { display: block; width: auto; }
+
+.portada { height: 258mm; position: relative; break-after: page; padding-top: 4mm; font-family: 'Jost', sans-serif; }
+.pt-logo { margin-bottom: 42mm; }
+.kicker { font-size: 10pt; font-weight: 600; color: var(--ac); letter-spacing: .04em; margin: 0; }
+h1 { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 42pt; line-height: 1.02; margin: 3mm 0 6mm; max-width: 150mm; }
+.lead { font-size: 12.5pt; color: var(--mute); margin: 0 0 14mm; max-width: 150mm; line-height: 1.45; }
+.indice { margin: 0; padding: 5mm 0 0 6mm; border-top: .4mm solid var(--ink); columns: 2; column-gap: 12mm; font-size: 10.5pt; }
+.indice li { margin-bottom: 2mm; break-inside: avoid; padding-left: 1mm; }
+.indice li::marker { color: var(--ac); font-weight: 600; }
+.pt-pie { position: absolute; bottom: 0; left: 0; font-size: 8.5pt; color: var(--mute); margin: 0; }
+
+.sec { margin-bottom: 7mm; }
+h2 { font-family: 'Jost', sans-serif; font-weight: 500; font-size: 19pt; line-height: 1.15; margin: 0 0 4mm; padding-bottom: 2.2mm; border-bottom: .5mm solid var(--ink); break-after: avoid; break-inside: avoid; }
+h2 .num { display: inline-flex; vertical-align: middle; margin: -1mm 3mm 0 0; width: 8.5mm; height: 8.5mm; border-radius: 50%; background: var(--ac); color: #fff; font-size: 11pt; font-weight: 600; align-items: center; justify-content: center; }
+h3 { font-family: 'Jost', sans-serif; font-weight: 600; font-size: 12pt; margin: 6mm 0 2mm; break-after: avoid; }
+p { margin: 0 0 2.6mm; }
+p + .t, h3 + .t { margin-top: 1mm; }
+ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.4mm; }
+li::marker { color: var(--ac); font-weight: 600; font-family: 'Jost', sans-serif; }
+b { font-weight: 600; }
+
+.t { border-collapse: collapse; width: 100%; font-family: 'Jost', sans-serif; font-size: 8.8pt; line-height: 1.38; margin: 0 0 4.5mm; }
+.t th { text-align: left; font-weight: 600; color: var(--mute); font-size: 8pt; border-bottom: .4mm solid var(--ink); padding: 1.4mm 2mm; vertical-align: bottom; }
+.t td { border-bottom: .25mm solid var(--line); padding: 1.35mm 2mm; vertical-align: top; }
+.t td:first-child { background: var(--soft); }
+.t td:first-child b { color: var(--ink); }
+.t tr { break-inside: avoid; }
+.t thead { display: table-header-group; }
+.t.c2 td:first-child { width: 26%; } .t.c3 td:first-child { width: 20%; }
+.t.c4 td:first-child { width: 17%; } .t.c5 td:first-child { width: 15%; } .t.c6 td:first-child { width: 13%; }
+.t.c5, .t.c6 { font-size: 8.3pt; }
+/* un título no se queda solo al pie de la página: reserva 45 mm debajo */
+h2::after, h3::after { content: ''; display: block; height: 26mm; margin-bottom: -26mm; }
+h2::after { height: 40mm; margin-top: 2.2mm; margin-bottom: -42.2mm; }
