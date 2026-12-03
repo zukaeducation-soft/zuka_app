@@ -15,3 +15,13 @@ sh docs/kit-impreso/pdf.sh 1      # PDF con Edge → Descargas/Zuka_Kit_Impreso_
 El simulacro 1 tiene 120 preguntas originales (24 por prueba), escritas y revisadas por separado: sesión 1 = Matemáticas,
 Lectura crítica y Sociales (72); sesión 2 = Ciencias e Inglés (48). Falta en el portal «Simulacros → Registrar hojas», que
 califique la hoja con los datos de `simulacros/impreso-N/` (mismo formato que `PI_SIMULACROS`).
+
+## Cartilla de clase y guías del docente (muestra del 2026-12-03)
+
+- `metodologia.md` → `node metodologia.js` → `out/metodologia.html`: la metodología para colegios (semana, clase, cortes y rutas).
+- `cartilla/FORMATO.md`: formato de un mundo (dos páginas del estudiante y una del docente, del mismo archivo).
+- `cartilla/bloque-1/<componente>.js`: un mundo de muestra por componente. `cartilla.js` + `cartilla.css` arman la cartilla del
+  estudiante (los cinco componentes en un cuaderno) y una guía del docente por componente; `sh cartilla.sh 1` las imprime a PDF
+  en `Downloads/Zuka_Kit_Impreso_Preicfes/Muestra_Cartilla_1` (para el QR, `NODE_PATH` con `qrcode`).
+- El Simulacro 1 es el **simulacro diagnóstico** de la semana 1 (`pdf.sh 1` lo deja en `Simulacro_diagnostico/`).
+- Falta, cuando se apruebe la muestra: los otros 9 mundos del bloque 1 y los bloques 2 y 3.

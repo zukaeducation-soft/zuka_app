@@ -8,6 +8,8 @@ const vm = require('vm');
 const QR = require('qrcode');
 
 const N = process.argv[2] || '1';
+// El primero es el diagnóstico de la semana 1 (docs/kit-impreso/metodologia.md).
+const NOM = N === '1' ? 'Simulacro diagnóstico' : `Simulacro ${N}`;
 const RAIZ = path.join(__dirname, '../..');
 const DIR = path.join(__dirname, 'simulacros', `impreso-${N}`);
 const OUT = path.join(__dirname, 'out', `simulacro-${N}`);
@@ -144,7 +146,7 @@ function portadaSesion(s, rangos) {
   const min = total * MIN_POR_PREGUNTA;
   return `<section class="portada">
   <div class="pt-logo">${LOGO}</div>
-  <p class="kicker">Preicfes Saber 11 · Simulacro ${N}</p>
+  <p class="kicker">Preicfes Saber 11 · ${NOM}</p>
   <h1>Sesión ${s.n}</h1>
   <p class="lead">${s.pruebas.map((k) => PRUEBAS[k]).join(' · ')}</p>
   <div class="pt-datos"><p><span>Nombre</span><i></i></p><p><span>Grupo</span><i></i><span>Fecha</span><i></i></p></div>
@@ -172,7 +174,7 @@ function hoja(s, rangos, qr) {
   const bloques = rangos.map((r) => `<div class="bloque"><p class="mini-t">${PRUEBAS[r.k]}</p>${Array.from({ length: r.n }, (_, i) => `<div class="fila"><span class="nq">${r.desde + i}</span>${'ABCD'.split('').map((l) => `<span class="bb">${l}</span>`).join('')}</div>`).join('')}</div>`).join('');
   return `<section class="hoja-p"><div class="hoja">
     <span class="reg r1"></span><span class="reg r2"></span><span class="reg r3"></span><span class="reg r4"></span>
-    <div class="hj-cab">${LOGO}<div><p class="kicker">Hoja de respuestas</p><p class="hj-t">Simulacro ${N} · Sesión ${s.n}</p></div><span class="hj-id">ZK-SIM${N}-S${s.n}</span></div>
+    <div class="hj-cab">${LOGO}<div><p class="kicker">Hoja de respuestas</p><p class="hj-t">${NOM} · Sesión ${s.n}</p></div><span class="hj-id">ZK-SIM${N}-S${s.n}</span></div>
     <div class="hj-top">
       <div class="hj-datos">
         <p><span class="lbl">Nombre</span><span class="lin"></span></p>
@@ -189,7 +191,7 @@ function hoja(s, rangos, qr) {
 
 // ---------- clave del docente ----------
 function clave(rangosPorSesion) {
-  let h = `<section class="portada clave-port"><div class="pt-logo">${LOGO}</div><p class="kicker">Preicfes Saber 11 · Simulacro ${N}</p><h1>Clave del docente</h1>
+  let h = `<section class="portada clave-port"><div class="pt-logo">${LOGO}</div><p class="kicker">Preicfes Saber 11 · ${NOM}</p><h1>Clave del docente</h1>
   <p class="lead">Respuestas, el mundo de la app que evalúa cada pregunta y por qué es correcta. No se entrega a los estudiantes.</p>
   <div class="caja"><p class="mini-t">Cómo usarla</p><ol>
     <li>Registra las hojas en el portal: la calificación, los puntajes y el informe de cada estudiante se hacen solos.</li>
@@ -240,13 +242,13 @@ async function main() {
     porSesion.push({ s, rangos });
     LOGO = LOGO_F();
     const cuerpo = portadaSesion(s, rangos) + rangos.map((r) => prueba(r.k, r.desde)).join('') + `<section class="fin"><p>Fin de la sesión ${s.n}.</p><p class="nota">Revisa que todas tus respuestas estén en la hoja de respuestas.</p></section>`;
-    fs.writeFileSync(path.join(OUT, `sesion-${s.n}.html`), doc(`Simulacro ${N} · Sesión ${s.n}`, cuerpo, `Zuka · Preicfes Saber 11 · Simulacro ${N} · Sesión ${s.n}`));
+    fs.writeFileSync(path.join(OUT, `sesion-${s.n}.html`), doc(`${NOM} · Sesión ${s.n}`, cuerpo, `Zuka · Preicfes Saber 11 · ${NOM} · Sesión ${s.n}`));
     LOGO = LOGO_F();
     hojas += hoja(s, rangos, qrH);
   }
-  fs.writeFileSync(path.join(OUT, 'hojas.html'), doc(`Simulacro ${N} · Hojas de respuestas`, hojas, ''));
+  fs.writeFileSync(path.join(OUT, 'hojas.html'), doc(`${NOM} · Hojas de respuestas`, hojas, ''));
   LOGO = LOGO_F();
-  fs.writeFileSync(path.join(OUT, 'clave.html'), doc(`Simulacro ${N} · Clave del docente`, clave(porSesion), `Zuka · Simulacro ${N} · Clave del docente · No entregar a estudiantes`));
+  fs.writeFileSync(path.join(OUT, 'clave.html'), doc(`${NOM} · Clave del docente`, clave(porSesion), `Zuka · ${NOM} · Clave del docente · No entregar a estudiantes`));
   console.log('ok', OUT, porSesion.map(({ s, rangos }) => `S${s.n}: ${rangos.map((r) => `${r.k} ${r.n}`).join(', ')}`).join(' | '));
 }
 main();
