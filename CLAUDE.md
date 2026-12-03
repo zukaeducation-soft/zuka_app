@@ -164,6 +164,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `osmosis`, `rayo`, `atomo`, `diluye`, `precios`, `interes`, `media`) con contenido en `-cn-2.js`, `-sc-2.js` (inflación y tres
   líneas de tiempo) y `-ma.js` (finanzas y datos). Lección nueva de Inglés con diálogo o aviso = con su situación. Siguiente: lo
   que lista la sección 8 de la spec; los libros dibujados y la voz aún no conocen estos pasos.
+- **Matemáticas del Preicfes con manipulación directa** (pedido del 2026-12-03, spec `2026-12-03-ma-interactiva`, pruebas
+  `tests/ma-interactiva.test.js`, galería y robot `tests/robot-tacto.js`: `__tacto.galeria(lección | null, tema)`): el usuario no quiere
+  ejercicios «de llenar o pulsar un botón» ni que todas las lecciones se vean igual. Muestra de tres lecciones (espera su visto bueno
+  para seguir): `icf-ma-lineal-1` (ambiente «agua»), `icf-ma-forma-2` («plano de constructor») e `icf-ma-curvas-1` («campo abierto»).
+  Armazones `XG.tacto` (se arrastra la figura misma: un punto, el final de una recta, una llama; al comprobar `f` va de 0 a 1 y la
+  escena muestra lo que escondía) y `XG.suelta` (en movimiento: al soltar, la escena corre) en `js/games/tacto-kit.js`; juegos en
+  `js/games/<tema>-tacto.js`; el ambiente de cada lección va al final de `css/explora.css` con `.lesson[data-leccion="…"] .xp-svg.xd`
+  (claro y oscuro). En Explora, una manija con `cara: 'v' | 'h' | 'xy'` y `en`/`de` va sobre la figura (`xpAsa`).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

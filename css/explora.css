@@ -1422,3 +1422,47 @@
 .xc-f.xc-aviso.sel { border-color: var(--c-ink); background: rgb(255 255 255); }
 .xc-aviso mark { background: rgb(255 210 63); color: rgb(29 35 40); border-radius: 3px; padding: 0 2px; }
 @media (prefers-reduced-motion: reduce) { .xc-hueco.mal, .xc-lug.mal { animation: none; } }
+
+/* ── Manipulación directa (spec 2026-12-03-ma-interactiva): se arrastra la figura misma. Asas con flechitas y un ambiente
+   propio por lección: el agua de Pendiente, el plano de constructor de Pitágoras y el campo abierto de Trayectorias. ── */
+.xt-ch { fill: none; stroke: var(--c-on); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.xt-asa { cursor: grab; transform-box: fill-box; transform-origin: center; transition: scale .12s ease-out; }
+.xt-asa.on { scale: 1.14; cursor: grabbing; }
+.xg-tacto .xp-svg.xt-svg { touch-action: none; cursor: default; overflow: hidden; border: 1px solid var(--line); }
+.xd .xf.ag { fill: color-mix(in srgb, var(--c) 30%, transparent); stroke: none; }
+.xd .xf.ag2 { fill: color-mix(in srgb, var(--c) 58%, transparent); stroke: none; }
+.xd .xf.su { fill: color-mix(in srgb, var(--ok) 20%, var(--card)); }
+@media (prefers-reduced-motion: reduce) { .xt-asa { transition: none; } }
+
+/* Pendiente · «agua»: franjas de nivel, como la pared de un tanque. */
+.lesson[data-leccion="icf-ma-lineal-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--brand) 9%, transparent) 25px 26px), linear-gradient(180deg, color-mix(in srgb, var(--brand) 4%, var(--card)), color-mix(in srgb, var(--brand) 13%, var(--card)));
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-lineal-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--brand) 16%, transparent) 25px 26px), linear-gradient(180deg, var(--card), color-mix(in srgb, var(--brand) 12%, var(--card)));
+}
+
+/* Pitágoras · «plano de constructor»: papel azul con cuadrícula fina y trazo claro, de regla. */
+.lesson[data-leccion="icf-ma-forma-2"] .xp-svg.xd {
+  --pl: color-mix(in srgb, var(--brand) 20%, transparent);
+  --card: color-mix(in srgb, var(--brand) 20%, var(--bg));
+  background: linear-gradient(var(--pl) 1px, transparent 1px) 0 0 / 17px 17px, linear-gradient(90deg, var(--pl) 1px, transparent 1px) 0 0 / 17px 17px, color-mix(in srgb, var(--brand) 20%, var(--bg));
+  border-radius: 4px; outline: 1px solid color-mix(in srgb, var(--brand) 50%, transparent); outline-offset: -5px;
+}
+.lesson[data-leccion="icf-ma-forma-2"] .xp-svg.xd .xl { stroke-linecap: square; stroke-linejoin: miter; }
+.lesson[data-leccion="icf-ma-forma-2"] .xp-svg.xd .xf { stroke-linejoin: miter; }
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-forma-2"] .xp-svg.xd {
+  --pl: color-mix(in srgb, var(--brand) 34%, transparent);
+  --card: color-mix(in srgb, var(--brand) 12%, white);
+  background: linear-gradient(var(--pl) 1px, transparent 1px) 0 0 / 17px 17px, linear-gradient(90deg, var(--pl) 1px, transparent 1px) 0 0 / 17px 17px, color-mix(in srgb, var(--brand) 12%, white);
+}
+
+/* Trayectorias · «campo abierto»: cielo que aclara hacia el horizonte y suelo de pasto. */
+.lesson[data-leccion="icf-ma-curvas-1"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 22%, var(--bg)) 0%, color-mix(in srgb, var(--gold) 10%, var(--card)) 100%);
+  border-radius: 18px 18px 6px 6px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-curvas-1"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 26%, white) 0%, color-mix(in srgb, var(--gold) 14%, white) 100%);
+}

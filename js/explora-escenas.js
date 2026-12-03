@@ -142,6 +142,12 @@ function xpManijas(p) {
     return { ...b, regla: true, y, en: v => [34 + (v[ks[0]] - b.mn[0]) / (b.mx[0] - b.mn[0]) * 272, y], de: x => b.mn[0] + (x - 34) / 272 * (b.mx[0] - b.mn[0]) };
   });
 }
+// Manija con flechitas (cara: 'v' sube y baja, 'h' va de lado, 'xy' va a cualquier parte): se arrastra sobre la figura misma.
+const xpAsa = (x, y, cara, r = 13) => {
+  const n = XPK.n, g = ([a, b]) => `M${n(x + a * 3 - b * 4)} ${n(y + b * 3 - a * 4)} L${n(x + a * 7)} ${n(y + b * 7)} L${n(x + a * 3 + b * 4)} ${n(y + b * 3 + a * 4)}`;
+  const dirs = { v: [[0, -1], [0, 1]], h: [[-1, 0], [1, 0]], xy: [[0, -1], [0, 1], [-1, 0], [1, 0]] }[cara] || [];
+  return `<g class="xp-tok"><circle cx="${n(x)}" cy="${n(y)}" r="${Math.max(r, 13)}"/><path class="xt-ch" d="${dirs.map(g).join(' ')}"/></g>`;
+};
 const xpPaso = (x, mn, mx, ps) => Math.round((Math.round((xpClamp(x, mn, mx) - mn) / ps) * ps + mn) * 1000) / 1000;
 
 XP.dibujo = {
@@ -170,7 +176,7 @@ XPD.dibujo = (stage, p, s, api) => {
       const t = m.rot ? m.rot(vis) : m.regla ? XPK.sig(vis[m.ks[0]]) : '', r = m.r || (t.length > 2 ? 16 : 12);
       if (!tocado) h += `<circle class="xp-halo" cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r}"/>`;
       if (teclas && ms[foco] === m) h += `<circle class="xl la" cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r + 4}"/>`;
-      h += `<g class="xp-tok"><circle cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r}"/>${t ? `<text x="${XPK.n(x)}" y="${XPK.n(y + 5)}"${t.length > 3 ? ' style="font-size:11px"' : ''}>${t}</text>` : ''}</g>`;
+      h += m.cara ? xpAsa(x, y, m.cara, r) : `<g class="xp-tok"><circle cx="${XPK.n(x)}" cy="${XPK.n(y)}" r="${r}"/>${t ? `<text x="${XPK.n(x)}" y="${XPK.n(y + 5)}"${t.length > 3 ? ' style="font-size:11px"' : ''}>${t}</text>` : ''}</g>`;
     });
     if (!(typeof VIVA !== 'undefined' && VIVA.pinta(svg, h))) svg.innerHTML = h;   // vivo: cambia solo lo que cambió
   }
