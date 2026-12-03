@@ -1512,6 +1512,45 @@
 /* fin del mundo espacio */
 
 /* ── mundo curvas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Exponenciales · «laboratorio»: mesa de trabajo fría, con el brillo de la lámpara arriba y las placas de cultivo. */
+.lesson[data-leccion="icf-ma-curvas-2"] .xp-svg.xd {
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--ok) 16%, var(--card)) 0%, color-mix(in srgb, var(--bg) 92%, var(--ok)) 70%);
+  border-radius: 10px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-curvas-2"] .xp-svg.xd {
+  background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--ok) 12%, white) 0%, color-mix(in srgb, var(--ok) 5%, white) 70%);
+}
+/* Periódicas · «feria y puerto»: cielo de atardecer arriba, mar abajo. */
+.lesson[data-leccion="icf-ma-curvas-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fire) 18%, var(--bg)) 0%, color-mix(in srgb, var(--c) 8%, var(--bg)) 55%, color-mix(in srgb, var(--brand) 20%, var(--bg)) 100%);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-curvas-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--fire) 14%, white) 0%, white 55%, color-mix(in srgb, var(--brand) 18%, white) 100%);
+}
+/* Dominio y rango · «mesa de recortes»: tablero de corte con su cuadrícula. */
+.lesson[data-leccion="icf-ma-curvas-4"] .xp-svg.xd {
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--gold) 9%, transparent) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 9%, transparent) 0 1px, transparent 1px 20px),
+    color-mix(in srgb, var(--gold) 8%, var(--card));
+  border-radius: 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-curvas-4"] .xp-svg.xd {
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--gold) 18%, transparent) 0 1px, transparent 1px 20px),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 18%, transparent) 0 1px, transparent 1px 20px),
+    color-mix(in srgb, var(--gold) 7%, white);
+}
+/* Piezas de los juegos del mundo (js/games/ma-curvas.js): la placa de Petri, la colonia, los focos de la noria y la niebla. */
+.xd .xf.cv-agar { fill: color-mix(in srgb, var(--gold) 16%, var(--card)); stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.2; }
+.xd .xf.cv-col { fill: color-mix(in srgb, var(--ok) 34%, transparent); stroke: var(--ok); stroke-width: 1.2; }
+.xd .xf.cv-pt { fill: var(--ok); stroke: none; opacity: .75; }
+.xd .xl.cv-luz { stroke: color-mix(in srgb, white 70%, transparent); stroke-width: 3; opacity: .5; }
+.xd .xf.cv-foco { fill: color-mix(in srgb, var(--gold) 40%, var(--card)); stroke: none; }
+.xd .xf.cv-foco.on { fill: var(--gold); }
+.xd .xf.cv-niebla { fill: color-mix(in srgb, var(--mute) 55%, var(--card)); stroke: none; opacity: .92; }
+:root[data-theme="light"] .xd .xl.cv-luz { stroke: color-mix(in srgb, var(--gold) 60%, transparent); }
 /* fin del mundo curvas */
 
 /* ── mundo frecuencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
