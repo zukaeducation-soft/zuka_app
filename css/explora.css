@@ -1479,6 +1479,32 @@
 .xd .xf.rastro, .xd .xl.rastro { opacity: .32; }
 
 /* ── mundo cuentas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Valor posicional · «puesto del mercado»: toldo a rayas arriba y mostrador de madera abajo. */
+.lesson[data-leccion="icf-ma-cuentas-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 16%, transparent) 0 22px, transparent 22px 44px) top / 100% 12px no-repeat, linear-gradient(0deg, color-mix(in srgb, var(--gold) 14%, var(--card)) 0 18px, transparent 18px), linear-gradient(180deg, color-mix(in srgb, var(--gold) 5%, var(--card)), var(--card));
+  border-radius: 12px 12px 4px 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-cuentas-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 28%, transparent) 0 22px, transparent 22px 44px) top / 100% 12px no-repeat, linear-gradient(0deg, color-mix(in srgb, var(--gold) 20%, white) 0 18px, transparent 18px), linear-gradient(180deg, color-mix(in srgb, var(--gold) 7%, white), white);
+}
+/* Operar por partes · «banco de taller»: lámina metálica con remaches en las esquinas. */
+.lesson[data-leccion="icf-ma-cuentas-2"] .xp-svg.xd {
+  --rm: color-mix(in srgb, var(--c-ink) 30%, transparent);
+  background: radial-gradient(circle at 10px 10px, var(--rm) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 10px) 10px, var(--rm) 2.5px, transparent 3px), radial-gradient(circle at 10px calc(100% - 10px), var(--rm) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), var(--rm) 2.5px, transparent 3px), repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--c-ink) 4%, transparent) 6px 7px), color-mix(in srgb, var(--brand) 6%, var(--card));
+  border-radius: 6px; outline: 1px solid color-mix(in srgb, var(--c-ink) 22%, transparent); outline-offset: -4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-cuentas-2"] .xp-svg.xd {
+  --rm: color-mix(in srgb, var(--c-ink) 36%, transparent);
+  background: radial-gradient(circle at 10px 10px, var(--rm) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 10px) 10px, var(--rm) 2.5px, transparent 3px), radial-gradient(circle at 10px calc(100% - 10px), var(--rm) 2.5px, transparent 3px), radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), var(--rm) 2.5px, transparent 3px), repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--c-ink) 6%, transparent) 6px 7px), color-mix(in srgb, var(--brand) 8%, white);
+}
+/* Múltiplos y primos · «relojería»: esfera con anillo de marcas, como el fondo de un reloj. */
+.lesson[data-leccion="icf-ma-cuentas-3"] .xp-svg.xd {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--gold) 10%, transparent) 0 1deg, transparent 1deg 30deg), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 9%, var(--card)) 0 40%, var(--card) 72%);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-cuentas-3"] .xp-svg.xd {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, color-mix(in srgb, var(--gold) 20%, transparent) 0 1deg, transparent 1deg 30deg), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 12%, white) 0 40%, white 72%);
+}
 /* fin del mundo cuentas */
 
 /* ── mundo base: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
