@@ -1506,6 +1506,36 @@
 /* fin del mundo medida */
 
 /* ── mundo forma: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Ángulos · «el taller de Iván»: madera tibia con las rayas de un transportador que abren desde abajo. */
+.lesson[data-leccion="icf-ma-forma-1"] .xp-svg.xd {
+  background: repeating-conic-gradient(from -90deg at 50% 100%, color-mix(in srgb, var(--gold) 13%, transparent) 0deg 0.6deg, transparent 0.6deg 10deg),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--fire) 14%, var(--bg)) 0%, color-mix(in srgb, var(--gold) 6%, var(--bg)) 70%);
+  border-radius: 16px 16px 6px 6px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-forma-1"] .xp-svg.xd {
+  background: repeating-conic-gradient(from -90deg at 50% 100%, color-mix(in srgb, var(--fire) 22%, transparent) 0deg 0.6deg, transparent 0.6deg 10deg),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--gold) 18%, var(--card)) 0%, color-mix(in srgb, var(--fire) 6%, var(--card)) 70%);
+}
+/* Semejanza · «la ciudad de las sombras»: atardecer con franjas de sombra largas y oblicuas. */
+.lesson[data-leccion="icf-ma-forma-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(118deg, transparent 0 34px, color-mix(in srgb, var(--ink) 5%, transparent) 34px 52px),
+    linear-gradient(180deg, color-mix(in srgb, var(--fire) 18%, var(--bg)) 0%, color-mix(in srgb, var(--gold) 9%, var(--bg)) 55%, var(--bg) 100%);
+  border-radius: 10px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-forma-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(118deg, transparent 0 34px, color-mix(in srgb, var(--ink) 6%, transparent) 34px 52px),
+    linear-gradient(180deg, color-mix(in srgb, var(--fire) 20%, var(--card)) 0%, color-mix(in srgb, var(--gold) 14%, var(--card)) 55%, var(--card) 100%);
+}
+/* Razones trigonométricas · «el farero»: mar de noche y el abanico tenue de un haz que sale de arriba a la izquierda. */
+.lesson[data-leccion="icf-ma-forma-4"] .xp-svg.xd {
+  background: conic-gradient(from 100deg at 14% 18%, transparent 0deg, color-mix(in srgb, var(--gold) 12%, transparent) 14deg, transparent 30deg 360deg),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 8%, var(--bg)) 0%, var(--bg) 62%, color-mix(in srgb, var(--brand) 18%, var(--bg)) 100%);
+  border-radius: 6px 6px 18px 18px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-forma-4"] .xp-svg.xd {
+  background: conic-gradient(from 100deg at 14% 18%, transparent 0deg, color-mix(in srgb, var(--gold) 22%, transparent) 14deg, transparent 30deg 360deg),
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, var(--card)) 0%, var(--card) 62%, color-mix(in srgb, var(--brand) 24%, var(--card)) 100%);
+}
 /* fin del mundo forma */
 
 /* ── mundo espacio: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
