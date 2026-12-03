@@ -58,7 +58,7 @@ Object.assign(XG, (() => {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
-      figura: true, tacto: true, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
+      figura: true, tacto: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
       vivo: (s, p) => d.vivo?.(s, p) || '', dib: (v, K, p, f, mem = {}) => d.dib(v, K, p, f, mem), alto: p => d.alto(p),
       monta(stage, p, ui) {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = {};
@@ -138,7 +138,7 @@ Object.assign(XG, (() => {
         return x === d.meta(p.tiros[s.n], p) ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
       },
       texto: p => p.tiros.map(t => d.cuenta(t, p)).join('; '),
-      suelta: true, asa: (t, p) => d.asa(t, p), meta: (t, p) => d.meta(t, p), dib: (t, x, K, p, f) => d.dib(t, x, K, p, f), falla: (t, x, p) => d.falla(t, x, p), alto: d.alto,
+      suelta: true, vive: !!d.vive, asa: (t, p) => d.asa(t, p), meta: (t, p) => d.meta(t, p), dib: (t, x, K, p, f) => d.dib(t, x, K, p, f), falla: (t, x, p) => d.falla(t, x, p), alto: d.alto,
       monta(stage, p, ui) {
         const G = GAMES[name], H = d.alto;
         stage.innerHTML = '<div class="xg-pide"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona xg-tacto"></div>';
@@ -210,7 +210,7 @@ Object.assign(XG, (() => {
       listo: (s, p) => s.hecho || s.n >= tope(p),
       ok: (s, p) => !!s.hecho && !!d.logra(s.v, p),
       sol: p => ({ v: d.sol(p), n: 1, hecho: true }), texto: p => d.texto(p),
-      ensayo: true, manijas: p => d.asas(p), logra: (v, p) => !!d.logra(v, p), resultado: (v, p) => d.resultado(v, p),
+      ensayo: true, vive: !!d.vive, manijas: p => d.asas(p), logra: (v, p) => !!d.logra(v, p), resultado: (v, p) => d.resultado(v, p),
       aviso: (v, p) => d.aviso(v, p), bien: (v, p) => d.bien(v, p), lee: (v, p) => d.lee?.(v, p) || '', intentos: tope,
       dib: (v, K, p, t, mem = {}) => d.dib(v, K, p, t, { rastros: [], reloj: 0, ...mem }), alto: p => d.alto(p),
       lanza: p => (d.lanza ? d.lanza(p) : [312, d.alto(p) - 24]),
