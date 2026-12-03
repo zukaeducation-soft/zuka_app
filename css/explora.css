@@ -1488,6 +1488,34 @@
 /* fin del mundo proporcion */
 
 /* ── mundo potencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Cuadrado y raíz · «taller de baldosas»: piso de baldosas grandes con su boquilla, en tono arcilla. */
+.lesson[data-leccion="icf-ma-potencias-1"] .xp-svg.xd {
+  --bq: color-mix(in srgb, var(--gold) 16%, transparent);
+  background: linear-gradient(var(--bq) 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(90deg, var(--bq) 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(135deg, color-mix(in srgb, var(--fire) 8%, var(--card)), color-mix(in srgb, var(--gold) 10%, var(--bg)));
+  border-radius: 8px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-potencias-1"] .xp-svg.xd {
+  --bq: color-mix(in srgb, var(--gold) 30%, transparent);
+  background: linear-gradient(var(--bq) 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(90deg, var(--bq) 2px, transparent 2px) 0 0 / 34px 34px, linear-gradient(135deg, color-mix(in srgb, var(--fire) 7%, white), color-mix(in srgb, var(--gold) 12%, white));
+}
+/* Potencias de diez · «platina del microscopio»: un círculo de luz en el centro que se apaga hacia los bordes. */
+.lesson[data-leccion="icf-ma-potencias-2"] .xp-svg.xd {
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--brand) 16%, var(--card)) 0%, color-mix(in srgb, var(--brand) 6%, var(--bg)) 58%, var(--bg) 100%);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-potencias-2"] .xp-svg.xd {
+  background: radial-gradient(circle at 50% 45%, white 0%, color-mix(in srgb, var(--brand) 10%, white) 60%, color-mix(in srgb, var(--brand) 22%, white) 100%);
+}
+/* El plano cartesiano · «ciudad en cuadrícula»: avenidas anchas cada cinco cuadras sobre un plano de barrio. */
+.lesson[data-leccion="icf-ma-potencias-3"] .xp-svg.xd {
+  --cl: color-mix(in srgb, var(--ok) 12%, transparent);
+  background: linear-gradient(var(--cl) 3px, transparent 3px) 0 0 / 100px 100px, linear-gradient(90deg, var(--cl) 3px, transparent 3px) 0 0 / 100px 100px, color-mix(in srgb, var(--ok) 5%, var(--card));
+  border-radius: 2px; outline: 1px dashed color-mix(in srgb, var(--ok) 30%, transparent); outline-offset: -4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-potencias-3"] .xp-svg.xd {
+  --cl: color-mix(in srgb, var(--ok) 22%, transparent);
+  background: linear-gradient(var(--cl) 3px, transparent 3px) 0 0 / 100px 100px, linear-gradient(90deg, var(--cl) 3px, transparent 3px) 0 0 / 100px 100px, color-mix(in srgb, var(--ok) 6%, white);
+}
 /* fin del mundo potencias */
 
 /* ── mundo numeros: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
