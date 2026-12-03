@@ -1497,6 +1497,32 @@
 /* fin del mundo ecuaciones */
 
 /* ── mundo lineal: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* De la situación a la ecuación · «el taxi de noche»: asfalto que oscurece hacia abajo, la raya del carril y el brillo de un
+   semáforo; en tema claro, una calle de día con el andén. */
+.lesson[data-leccion="icf-ma-lineal-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 55%, transparent) 0 22px, transparent 22px 40px) 0 calc(100% - 7px) / 40px 3px repeat-x,
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 34%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 4%, var(--card)), color-mix(in srgb, var(--ink) 11%, var(--bg)));
+  border-radius: 10px; border-bottom: 3px solid color-mix(in srgb, var(--gold) 40%, var(--line));
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-lineal-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--gold) 70%, transparent) 0 22px, transparent 22px 40px) 0 calc(100% - 7px) / 40px 3px repeat-x,
+    radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 34%),
+    linear-gradient(180deg, var(--card), color-mix(in srgb, var(--ink) 7%, var(--card)));
+}
+
+/* Comparar planes · «la pantalla del celular»: vidrio con una barra de estado arriba, esquinas de teléfono y un reflejo suave. */
+.lesson[data-leccion="icf-ma-lineal-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 16%, var(--card)) 0 9px, transparent 9px),
+    linear-gradient(125deg, color-mix(in srgb, var(--ink) 6%, transparent) 0 30%, transparent 30% 100%),
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 12%, var(--card)), var(--card));
+  border-radius: 22px; outline: 2px solid color-mix(in srgb, var(--ink) 18%, transparent); outline-offset: -4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-lineal-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--c) 22%, white) 0 9px, transparent 9px),
+    linear-gradient(125deg, color-mix(in srgb, var(--c) 7%, transparent) 0 30%, transparent 30% 100%),
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--c) 10%, white), white);
+}
 /* fin del mundo lineal */
 
 /* ── mundo finanzas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
