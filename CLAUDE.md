@@ -186,7 +186,7 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   (`errores: [{ si, dice, ej }]` en el juego o el ejercicio; si no, el `aviso` del armazón) y deja «Intentar otra vez» o «Empezar
   de nuevo»; al segundo fallo sale la solución. Un mensaje de error nunca trae la respuesta. `js/medida.js` cuenta por lección y
   juego (a la primera, al segundo, fallado, dejado, con pista; sin datos del estudiante) y `/admin#aprendizaje` lo muestra;
-  migración `20261204000002_medida_ejercicios.sql`, **pendiente de aplicar en Supabase**. Faltan las fases 2 a 6 de la spec y pasar
+  migración `20261204000002_medida_ejercicios.sql`, **aplicada en Supabase el 2026-12-04** (con permiso del usuario). Faltan las fases 2 a 6 de la spec y pasar
   las demás lecciones (añadir el id al piloto y escribir lo que pida la prueba).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que

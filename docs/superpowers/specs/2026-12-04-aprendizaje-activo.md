@@ -34,8 +34,7 @@ con el mismo estado, así que `monta` debe dibujar desde `ui.s`. Ya lo hacen los
 **Fase 0, cómo quedó.** `js/medida.js` junta en el equipo, por lección y juego: vistos, a la primera, al segundo
 intento, fallados, con pista y dejados (sin nada del estudiante), y lo sube sumado con `medida_guardar` al terminar o
 dejar la lección. No mide en `localhost` ni en modo revisión. Tabla `medida_ejercicios` (migración
-`20261204000002_medida_ejercicios.sql`, **pendiente de aplicar en Supabase**: hasta entonces la app no guarda nada y no
-falla) y pantalla **Aprendizaje** en `/admin#aprendizaje` (últimos 30 días, primero lo que más se falla o se deja).
+`20261204000002_medida_ejercicios.sql`, **aplicada en Supabase el 2026-12-04** y probada allí con una transacción que se deshizo) y pantalla **Aprendizaje** en `/admin#aprendizaje` (últimos 30 días, primero lo que más se falla o se deja).
 
 **Para pasar otra lección al formato:** añadir su id a `ACTIVO_PILOTO`, correr la prueba y escribir los `errores` (o
 `aviso`) y el `ensaya` que pida para sus juegos.
