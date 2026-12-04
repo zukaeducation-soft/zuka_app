@@ -211,7 +211,7 @@ Object.assign(EJ, {
     ['La punta completa los 180°: 110°.', { f: 1, t: '35 + 35 + 110 = 180' }, '$180 - 70 = 110$'],
     ['Con la punta de 100° quedan 80° para la base, repartidos en dos ángulos iguales.', { a: 40, b: 40, t: '40 + 40 + 100 = 180' }, '$(180 - 100) \\div 2 = 40$'],
   ], r: 'La punta mide 110°; con la punta de 100°, cada ángulo de la base mide 40°.' }],
-  'icf-ma-forma-2': [{ t: 'La escalera contra la pared', q: 'Una escalera de 6.5 m se apoya en una pared vertical con el pie a 2.5 m de ella. ¿A qué altura de la pared llega?', de: 2, en: { fichas: ['42.25', '6.25', '36', '6'] }, m: [
+  'icf-ma-forma-2': [{ t: 'La escalera contra la pared', q: 'Una escalera de 6.5 m se apoya en una pared vertical con el pie a 2.5 m de ella. ¿A qué altura de la pared llega?', escena: 'fichas', en: { slots: angosta(fila('escalera²', 'piso²', 'altura²', 'altura')), fichas: ['42.25', '6.25', '36', '6'], alto: 96 }, m: [
     ['La escalera queda frente al ángulo recto del piso con la pared: es la hipotenusa.', {}],
     ['El cuadrado de la escalera mide 42.25.', { pon: { 0: '42.25' } }, '$6.5^2 = 42.25$'],
     ['El del tramo del piso, 6.25.', { pon: { 1: '6.25' } }, '$2.5^2 = 6.25$'],

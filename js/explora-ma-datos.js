@@ -83,6 +83,26 @@
     'Esa altura pareja es el **promedio**: la próxima lección empieza justo aquí.'), prepara: 'icf-ma-datos-2' },
   });
 
+  // Un eje que no empieza en cero, antes de rotula-eje (que pide hallar el piso y lo que vale cada raya).
+  const PISO = ['', 'el eje empieza en 200, no en 0', 'cada raya suma 10', 'A: 200 + 1.5 · 10 = 215', 'de A a B: 2.5 rayas y 25 más', 'piso: 215 − 1.5 · 10 = 200'];
+  const pisoDib = (v, K) => barras(K, { lo: 200, hi: 260, st: 10, rot: ['A', 'B', 'C'], vals: [215, 240, 225], on: v.f === 3 || v.f === 5 ? 0 : v.f === 4 ? [0, 1] : -1, nota: PISO[v.f] })
+    + (v.f === 1 || v.f === 5 ? K.l(X0 - 6, Y0, 320, Y0, 'la gr') : '') + (v.f === 2 ? K.l(X0 + 2, yDe({ lo: 200, hi: 260 }, 210), X0 + 2, yDe({ lo: 200, hi: 260 }, 220), 'la gr') : '');
+  const T1 = { lo: 40, hi: 70, st: 5, rot: ['A', 'B'] };
+  if (det('icf-ma-datos-1')) xpCambia('icf-ma-datos-1', {
+    'Aquí las rayas van de **12** en 12': viejo => [viejo,
+      xpMira('dibujo', 'Algunos ejes **no empiezan en cero**. Antes de leer una barra, mira el número de abajo: ese es el **piso** del eje.', { dib: pisoDib, v: { f: 0 }, alto: 195 }, [
+        ['Mira primero el número de abajo del eje. Aquí no es cero: es doscientos.', { f: 1 }],
+        ['Cada raya suma diez: doscientos diez, doscientos veinte, y así hasta doscientos sesenta.', { f: 2 }],
+        ['La barra A sube raya y media sobre el piso: 200 más 1.5 por 10 da 215.', { f: 3 }, '$200 + 1.5 \\cdot 10 = 215$'],
+        ['Al revés: si A vale 215 y B vale 240, entre ellas hay 2.5 rayas y 25 de diferencia.', { f: 4 }, '$25 \\div 2.5 = 10$ por raya'],
+        ['Para hallar el piso, bájate desde A: le quitas sus 1.5 rayas de 10 y llegas a 200.', { f: 5 }, '$215 - 1.5 \\cdot 10 = 200$'],
+      ], 'Valor = piso + rayas · lo que vale cada raya. Con dos barras conocidas salen la raya y el piso.'),
+      xpHaz('dibujo', 'Este eje empieza en **40** y cada raya vale **5**. Sube la barra B hasta **57.5**.', {
+        dib: (v, K) => barras(K, { ...T1, vals: [50, v.b], on: 1 }), v: { b: 45 }, metas: { b: 57.5 }, alto: 195, manijas: [asaBarra('b', 1, T1, 2.5, 40)],
+        lee: v => `$40 + ${N((v.b - 40) / 5)} \\cdot 5 = ${N(v.b)}$`, dice: v => `B sube ${N((v.b - 40) / 5)} rayas sobre el piso: vale ${N(v.b)}.` },
+      'Se cuenta desde el piso: 40 + 3.5 · 5 = 57.5. Leída desde cero, la barra engaña.')],
+  });
+
   // ============================================================== Lección 2 · Promedio, mediana y moda (el estadio)
   const G2 = { hi: 8, st: 2, rot: ['1', '2', '3', '4'] };
   const D2 = { hi: 8, st: 2, rot: ['Ana', 'Beto', 'Caro', 'Dani', 'cada uno'] };

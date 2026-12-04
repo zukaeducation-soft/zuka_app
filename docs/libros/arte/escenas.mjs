@@ -104,7 +104,19 @@ const man = await pg.evaluate(async ({ ids }) => {
       if (p.tipo === 'muestra') await mira(`${id}/${k}`, p); else if (p.tipo !== 'cierre') await haz(`${id}/${k}`, p);
     }
     for (let k = 0; k < (EJ[id] || []).length; k++) {
-      const x = EJ[id][k], base = x.de != null ? X[id].pasos[x.de] : null;
+      const x = EJ[id][k];
+      // `de` es un índice: si la lección ganó pasos antes (xpDetalla, xpCambia), el ejemplo apunta a otra escena. Si su `v` no
+      // cabe en ese paso, se busca el paso cuyo `v` tiene todas sus claves (el de menos claves de sobra) y `de` se corrige.
+      if (x.de != null && x.v && !(x.en && x.en.dib)) {
+        const vk = q => { const e = q && (q.en || q); return e && e.v ? Object.keys(e.v) : null; }, ks = Object.keys(x.v);
+        const cabe = q => { const v = vk(q); return v && ks.every(c => v.includes(c)); };
+        if (!cabe(X[id].pasos[x.de])) {
+          let mejor = -1, sobra = Infinity;
+          X[id].pasos.forEach((q, i) => { if (cabe(q) && vk(q).length < sobra) { mejor = i; sobra = vk(q).length; } });
+          if (mejor >= 0) x.de = mejor;
+        }
+      }
+      const base = x.de != null ? X[id].pasos[x.de] : null;
       if (x.de != null && !base) { man.push({ key: `${id}/e${k}`, err: 'paso ' + x.de }); continue; }
       const escena = x.escena || (base.tipo === 'muestra' ? base.escena : base.tipo), en0 = base ? (base.en || base) : {};
       const en = { ...en0, ...x.en, ...(escena === 'dibujo' ? { v: { ...en0.v, ...(x.en && x.en.v), ...x.v } } : {}) };

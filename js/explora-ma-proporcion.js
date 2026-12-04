@@ -94,7 +94,7 @@ SIM.modelos['pr-maqueta'] = {
   dib(v, K, c) {
     let h = K.r(24, 60, 24, 24, 'fg', 2) + K.t(36, 104, 'baldosa', 's tm');
     for (let i = 0; i < v.k; i++) for (let j = 0; j < v.k; j++) h += K.r(130 + i * 24, 18 + j * 24, 23, 23, i === 0 && j === 0 ? 'fg' : 'fa', 2);
-    return h + K.t(250, 60, `lado × ${v.k}`, 's ta', 'start') + K.t(250, 82, `área × ${c.area}`, 's tg', 'start') + K.t(178, 140, `caben ${c.area} baldosas`, 's tm');
+    return h + K.t(250, 60, `lado × ${v.k}`, 's ta', 'start') + K.t(250, 82, `área × ${c.area}`, 's tg', 'start') + K.t(178, 140, c.area === 1 ? 'cabe 1 baldosa' : `caben ${c.area} baldosas`, 's tm');
   },
   lee: (v, c) => `$\\text{lado} \\cdot ${v.k} \\;\\Rightarrow\\; \\text{área} \\cdot ${v.k}^2 = ${c.area}$`,
   dice: (v, c) => (v.k === 1 ? 'Lado por 1: la baldosa grande es igual a la pequeña.' : `El lado creció ${v.k} veces y caben ${v.k} filas de ${v.k}: el área creció ${c.area} veces.`),
@@ -340,6 +340,73 @@ SIM.modelos['pr-grafica'] = {
   dice: v => `A ${v.vel} km/h la recta sube ${v.vel} km por cada hora: más rápido, más empinada.`,
 };
 
+// La persecución en la gráfica distancia–tiempo: el camión sale con ventaja y el carro del cero; se cruzan donde lo alcanza.
+SIM.modelos['pr-persigue'] = {
+  alto: 170, v: { vent: 30, va: 40, vb: 20, T: 3, c: 1, a: 1, m: 1, x: 1, s: 0 },
+  mandos: { vb: { min: 20, max: 100, paso: 5, et: 'Velocidad del carro (km/h)' } },
+  calc: v => { const km = v.vent + v.va * v.T; return { km, t: v.vb > v.va ? v.vent / (v.vb - v.va) : Infinity, junto: simCasi(v.vb * v.T, km) }; },
+  dib(v, K, c) {
+    const X = h => 40 + h * 66, Y = km => 146 - km / 300 * 128, fin = Math.min(4, 300 / v.vb);
+    let h = PRX.ejes(K, 40, 146, 280, 132, 'horas', 'km');
+    for (let k = 1; k <= 4; k++) h += K.l(X(k), 146, X(k), 150, 'lm') + (k < 4 ? K.t(X(k), 162, k, 's tm') : '');   // el 4 queda bajo el rótulo «horas»
+    for (let km = 100; km <= 300; km += 100) h += K.l(36, Y(km), 40, Y(km), 'lm') + K.t(34, Y(km) + 4, km, 's tm', 'end');
+    if (v.c) h += K.l(X(0), Y(v.vent), X(4), Y(v.vent + 4 * v.va), 'lg gr') + K.t(X(0) + 6, Y(v.vent + v.va * 0.7) - 15, 'camión', 's tg', 'start');
+    if (v.m) h += K.l(X(v.T), 146, X(v.T), Y(c.km), 'lm d') + K.c(X(v.T), Y(c.km), 4, 'fG') + K.t(X(v.T) - 8, Y(c.km) - 8, `${c.km} km`, 's tg', 'end');
+    if (v.a) h += K.l(X(0), Y(0), X(fin), Y(v.vb * fin), 'la gr') + K.t(X(fin) - 4, Y(v.vb * fin) + 17, v.s ? `carro: ${v.vb} km/h` : 'carro', 's ta', 'end');
+    if (v.x && c.t <= 4) h += K.c(X(c.t), Y(v.vb * c.t), 6, 'fo') + K.t(X(c.t), Y(v.vb * c.t) - 12, 'lo alcanza', 's to');
+    return h;
+  },
+  lee: (v, c) => `$${v.vent} + ${v.va} \\cdot ${v.T} = ${c.km}$, carro: $${v.vb} \\cdot ${v.T} = ${v.vb * v.T}$`,
+  dice: (v, c) => (c.junto ? `A las ${v.T} h los dos están en el km ${c.km}: las rectas se cruzan ahí.`
+    : v.vb * v.T < c.km ? `A las ${v.T} h el carro va en ${v.vb * v.T} km y el camión en ${c.km}: le falta.` : `A las ${v.T} h el carro ya va en ${v.vb * v.T} km: lo pasó antes de esa hora.`),
+};
+
+// Dos llaves a la vez: el tanque partido en cuadritos; cada hora A llena los suyos y B los suyos, y se suman.
+const prMcd = (a, b) => (b ? prMcd(b, a % b) : a);
+SIM.modelos['pr-llaves'] = {
+  alto: 160, v: { a: 10, b: 15, h: 0, s: 1, f: 0 },
+  mandos: { h: { min: 0, max: 8, paso: 1, et: 'Horas abiertas las dos' } },
+  calc: v => { const N = v.a * v.b / prMcd(v.a, v.b), pa = N / v.a, pb = N / v.b, echan = (pa + pb) * v.h; return { N, pa, pb, echan, llenos: Math.min(N, echan) }; },
+  dib(v, K, c) {
+    const cols = c.N <= 12 ? c.N : 10, filas = Math.ceil(c.N / cols), u = Math.min(26, 220 / cols), x0 = 170 - cols * u / 2, base = 132;
+    let h = K.t(20, 18, `A sola: ${v.a} h`, 's ta', 'start') + K.t(320, 18, `B sola: ${v.b} h`, 's tg', 'end');
+    if (!v.s) h += K.r(x0, base - filas * u, cols * u, filas * u, 'fc', 3);
+    else for (let i = 0; i < c.N; i++) {
+      const hora = i % (c.pa + c.pb), cls = i >= c.llenos ? 'fc' : hora < c.pa ? 'fA' : 'fG';
+      h += K.r(x0 + (i % cols) * u, base - (Math.floor(i / cols) + 1) * u, u - 2, u - 2, cls, 2);
+    }
+    if (v.f) h += K.t(170, 38, `juntas: ${c.N / (c.pa + c.pb)} h, no ${v.a + v.b} h`, 's to');
+    return h + K.t(170, 152, v.s ? `${Math.round(v.h)} h: ${Math.round(c.llenos)} de ${c.N} cuadritos${c.echan > c.N ? ', se rebosa' : ''}` : 'el tanque', 's');
+  },
+  lee: (v, c) => `$\\tfrac{1}{${v.a}} + \\tfrac{1}{${v.b}} = \\tfrac{${c.pa}}{${c.N}} + \\tfrac{${c.pb}}{${c.N}} = \\tfrac{${c.pa + c.pb}}{${c.N}}$`,
+  dice: (v, c) => (v.h === 0 ? `Cada hora A llena ${c.pa} de ${c.N} cuadritos y B, ${c.pb}. Pasa las horas.`
+    : c.echan > c.N ? `En ${v.h} h echarían ${c.echan} cuadritos y el tanque tiene ${c.N}: se rebosó.`
+      : c.echan === c.N ? `En ${v.h} h llenan los ${c.N} cuadritos: el tanque entero.` : `En ${v.h} h llevan ${c.llenos} de ${c.N} cuadritos: falta.`),
+};
+
+// La pintura de una pared ampliada: la pequeña (2 cuadros) gasta 1 tarro; la grande se mide por cuántas pequeñas caben.
+const prPared = (v0, K) => {
+  const v = { ...v0, w: Math.round(v0.w), h: Math.round(v0.h) };
+  const u = 20, cols = 2 * v.w, x0 = 120, base = 140;
+  let h = K.t(46, 22, 'pequeña', 's tm') + K.t(46, base + 18, '1 tarro', 's tg');
+  for (let i = 0; i < 2; i++) h += K.r(26 + i * u, base - u, u - 2, u - 2, 'fa', 2);
+  for (let i = 0; i < cols; i++) for (let j = 0; j < v.h; j++) h += K.r(x0 + i * u, base - (j + 1) * u, u - 2, u - 2, (Math.floor(i / 2) + j * v.w) % 2 ? 'fA' : 'fa', 2);
+  h += K.t(x0 + cols * u / 2, 22, 'grande', 's tm') + K.t(x0 + cols * u / 2, base + 18, `ancho × ${v.w}`, 's ta') + K.t(x0 + cols * u + 8, base - v.h * u / 2 + 4, `alto × ${v.h}`, 's ta', 'start');
+  if (v.t) { for (let k = 0; k < v.w * v.h; k++) h += K.r(278 + (k % 2) * 22, 34 + Math.floor(k / 2) * 26, 16, 20, 'fG', 3); h += K.t(298, 104, `${v.w * v.h} tarros`, 's tg'); }
+  return h;
+};
+
+// Un capítulo nuevo detrás de otro de una lección ya detallada: los pasos de los capítulos siguientes corren un número.
+const prCapitulo = (id, tras, titulo, pasos) => {
+  const L = EXPLORA[id], c = L ? L.caps.indexOf(tras) : -1;
+  if (c < 0) return void XP_CAMBIA_FALLA.push(`${id} no tiene el capítulo «${tras}»`);
+  L.caps.splice(c + 1, 0, titulo);
+  L.pasos = L.pasos.map(p => (p.cap > c ? { ...p, cap: p.cap + 1 } : p));
+  const fin = L.pasos.reduce((k, p, i) => (p.cap === c ? i : k), -1);
+  L.pasos.splice(fin + 1, 0, ...pasos.map(p => ({ ...p, cap: c + 1 })));
+  if (XP_DETALLE[id]) XP_DETALLE[id] = L.caps.length;
+};
+
 // ═══════════════════════════════════════════════════════ los cambios a cada explicación ══════════════════════════════════════
 xpCambia('icf-ma-proporcion-1', {
   'Simplifica cada pareja': {
@@ -421,10 +488,56 @@ xpCambia('icf-ma-proporcion-4', {
     'La velocidad es la pendiente de la recta distancia–tiempo.'), prepara: 'icf-ma-lineal-1' },
 });
 
+// Lo que los ejercicios piden y la explicación aún no enseñaba en su sitio: el área al ampliar (maqueta-pintura), la persecución
+// en la gráfica (grafica-persecucion) y sumar lo que llena cada llave en una hora (llaves-juntas y la evaluación).
+prCapitulo('icf-ma-proporcion-1', 'Paso a paso: del mapa a los kilómetros', 'Escala y área', [
+  xpMira('dibujo', 'Cuando un dibujo se amplía, ¿cuánta **pintura** más gasta? La pintura cubre el **área**, y el área no crece igual que el lado.',
+    { dib: prPared, v: { w: 1, h: 1, t: 0 }, alto: 170 }, [
+      ['Una pared pequeña de dos cuadros se pinta con un tarro. Vamos a copiarla en grande.', {}],
+      ['Si solo el ancho crece al doble, caben dos paredes pequeñas: dos tarros.', { w: 2 }],
+      ['Pero en una ampliación crecen las dos medidas: el doble de ancho y el doble de alto.', { h: 2 }],
+      ['Ahora caben dos filas de dos paredes pequeñas: son cuatro, no dos.', { t: 1 }, '$2 \\cdot 2 = 4$'],
+      ['La pintura cubre el área, así que crece dos por dos: cuatro tarros.', {}, '$1 \\cdot 2^2 = 4$'],
+    ], 'Si cada medida se multiplica por k, el área (y la pintura que la cubre) se multiplica por k · k.'),
+  simHaz('pr-maqueta', '**Tu turno.** Una baldosa se amplía hasta que su **área** es **16** veces mayor. Mueve cuántas veces crece cada lado.',
+    { mueve: ['k'], hasta: (c, v) => v.k === 4, sol: { k: 4 }, predice: { q: 'Para que el área crezca 16 veces, cada lado crece…', ops: ['16 veces', '8 veces', '4 veces'], bien: 2, porque: 'Caben 4 filas de 4 baldosas: el lado crece 4 veces y el área 4 · 4 = 16.' } },
+    'Área 16 veces mayor: el lado crece 4 veces, porque 4 · 4 = 16.'),
+]);
+xpCambia('icf-ma-proporcion-4', {
+  'Hay **120 km** de ventaja': viejo => [viejo,
+    simMira('pr-persigue', 'La persecución también se **dibuja**: el tiempo va abajo, los kilómetros a la izquierda y cada vehículo es una **recta**.',
+      { vent: 30, va: 40, vb: 50, T: 3, c: 0, a: 0, m: 0, x: 0, s: 0 }, [
+        ['El tiempo va abajo, en horas, y la distancia a la izquierda, en kilómetros.', {}],
+        ['El camión lleva 30 km de ventaja: su recta arranca en el 30 y sube 40 por hora.', { c: 1 }],
+        ['A las 3 horas el camión va en 30 más 3 por 40: 150 km.', { m: 1 }, '$30 + 3 \\cdot 40 = 150$'],
+        ['El carro sale del cero. Para alcanzarlo a las 3 h, su recta debe llegar a ese punto.', { a: 1 }],
+        ['Donde las dos rectas se cruzan, los dos están en el mismo kilómetro a la misma hora.', { x: 1 }],
+        ['La inclinación del carro es su velocidad: 150 entre 3, 50 km por cada hora.', { s: 1 }, '$150 \\div 3 = 50$'],
+      ], 'En la gráfica distancia–tiempo, alcanzar es cruzarse; la velocidad es lo que sube la recta en una hora.'),
+    simHaz('pr-persigue', '**Tu turno.** Un camión lleva **40 km** de ventaja a **50** km/h. Sube la velocidad del carro hasta que su recta corte la del camión a las **2** h.',
+      { v: { vent: 40, va: 50, vb: 20, T: 2, c: 1, a: 1, m: 1, x: 1, s: 1 }, mueve: ['vb'], hasta: c => c.junto, sol: { vb: 70 } },
+      'La recta del carro pasa por el punto del camión: 40 + 2 · 50 = 140 km, y 140 ÷ 2 = 70 km/h.')],
+});
+prCapitulo('icf-ma-proporcion-4', 'Paso a paso: salir más tarde', 'Trabajar juntas: sumar lo de una hora', [
+  simMira('pr-llaves', 'Dos llaves llenan un tanque. Para saber cuánto tardan **juntas** no se suman las horas: se suma la **parte** del tanque que llena cada una en **una hora**.',
+    { a: 10, b: 15, h: 0, s: 0, f: 0 }, [
+      ['La llave A sola llena el tanque en 10 horas y la B sola, en 15. ¿Y abiertas las dos?', {}],
+      ['Partimos el tanque en 30 cuadritos iguales, porque 30 se divide entre 10 y entre 15.', { s: 1 }],
+      ['En una hora A llena la décima parte, 3 cuadritos, y B la quinceava parte, 2.', { h: 1 }, '$30 \\div 10 = 3,\\ 30 \\div 15 = 2$'],
+      ['Juntas, en una hora llenan 3 más 2: 5 de 30, la sexta parte del tanque.', {}, '$\\tfrac{1}{10} + \\tfrac{1}{15} = \\tfrac{5}{30} = \\tfrac{1}{6}$'],
+      ['Cada hora suman otros 5 cuadritos. A las 6 horas hay 30: el tanque está lleno.', { h: 6 }, '$30 \\div 5 = 6$'],
+      ['Juntas tardan 6 horas, menos que la más rápida sola. Se suman las partes, no las horas.', { f: 1 }],
+    ], 'Juntas llenan en una hora la suma de lo que llena cada una; el tanque entero tarda 1 entre esa suma.'),
+  simHaz('pr-llaves', '**Tu turno.** Una llave sola llena un tanque en **3** horas y otra en **6**. Pasa las horas hasta que, abiertas las dos, quede lleno.',
+    { v: { a: 3, b: 6, h: 0, s: 1, f: 0 }, mueve: ['h'], hasta: (c, v) => v.h === 2, sol: { h: 2 },
+      predice: { q: 'Abiertas las dos, ¿cuánto tardan?', ops: ['9 horas: 3 + 6', 'Menos de 3 horas', '4.5 horas: el promedio'], bien: 1, porque: 'En una hora llenan 1/3 + 1/6 = 1/2 del tanque: tardan 2 horas.' } },
+    'En una hora llenan $\\tfrac13 + \\tfrac16 = \\tfrac12$ del tanque: el tanque entero, en 2 horas.'),
+]);
+
 // Los ejercicios nuevos, cada uno detrás del capítulo que lo prepara.
 EXPLORA['icf-ma-proporcion-1'].practica = {
   'Paso a paso: ¿saben igual?': ['jarra-sabor'], 'Paso a paso: partir de una parte': ['foto-marco'],
-  'Paso a paso: del mapa a los kilómetros': ['pueblo-mapa', 'plano-repara'], 'Más difícil: la parte y el total': ['maqueta-pintura'],
+  'Paso a paso: del mapa a los kilómetros': ['pueblo-mapa', 'plano-repara'], 'Escala y área': ['maqueta-pintura'],
   'Paso a paso: escribir la solución': ['completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
 };
 EXPLORA['icf-ma-proporcion-2'].practica = {

@@ -39,17 +39,28 @@ Revisado: 56 lecciones, unos 1 400 pasos de explicación, los 560 ejercicios, 17
 
 Decisiones de autor aplicadas después (21): ver el informe de la entrega en el mensaje del commit.
 
-## 3. Lo que queda apuntado (no se hizo en esta entrega)
+## 3. Pendientes
 
-- **Finanzas no tiene la ampliación «Desde cero»** (`js/explora-det-icf-ma-finanzas.js` está vacío).
-- **Evaluaciones**: varias siguen con juegos viejos de p5 de otro estilo, y en Dispersión, Lineal y Finanzas hay preguntas
-  que repasan otro mundo en vez del propio.
-- **Simulacros**: 72 preguntas de solo texto, sin tablas ni gráficas; dificultad baja en el tercero; cinco moldes repetidos
-  con el diagnóstico.
-- **Se pide algo que no se enseña**: `maqueta-pintura` y `grafica-persecucion` (el tema va en el último paso), sumar tasas de
-  dos llaves, `rotula-eje` con eje desde 50 en la primera lección de datos, `primo-impostor`.
-- **Repetición de mecánica** dentro de una lección («sube la barra», «lleva la marca») y los capítulos «errores comunes» y
-  «Así lo pregunta el examen», que son texto sin escena: es la fase 2 de `2026-12-04-aprendizaje-activo`.
+**Cerrados el 2026-12-04** (segunda entrega, pedido «Pendientes de Matemáticas»):
+
+- **Finanzas ya tiene «Desde cero»**: `js/explora-det-icf-ma-finanzas.js` amplía las dos lecciones con `xpDetalla` (24 pasos
+  nuevos: 12 dibujos y 12 «Tu turno» manipulables; 13 capítulos por lección, con «Errores comunes» dibujados).
+- **Evaluaciones de Dispersión, Lineal y Finanzas**: las nueve preguntas que repasaban otro mundo o usaban juegos viejos se
+  cambiaron por juegos del propio mundo con datos nuevos. Salieron de la app cinco juegos que ya nadie usa
+  (`cadena-cambios`, `puntos-o-porciento`, `ordena-mediana`, `porcentaje-cambio`, `dos-bancos`).
+- **Simulacros**: 8 preguntas de Matemáticas reescritas en cada uno de los tres, 7 con tabla (tres textos con tabla por
+  simulacro, con `simT`); más difíciles en el tercero y sin los moldes repetidos del diagnóstico.
+- **Se enseña antes de pedir**: capítulo «Escala y área» (proporción 1), gráfica de persecución `pr-persigue` (proporción 4),
+  «Trabajar juntas: sumar lo de una hora» (`pr-llaves`), el eje que no empieza en cero (datos 1) y el factor común con
+  6n + 5 (argumentación 2).
+- **Libro**: los 14 cuadros `e0-N` que no se dibujaban (`docs/libros/arte/escenas.mjs` corrige el índice `de` cuando la
+  lección ganó pasos).
+
+**Siguen abiertos:**
+
+- **Evaluaciones de otros mundos** con juegos viejos de p5 de otro estilo.
+- **Repetición de mecánica** dentro de una lección («sube la barra», «lleva la marca») y los capítulos «Así lo pregunta el
+  examen», que son texto sin escena: es la fase 2 de `2026-12-04-aprendizaje-activo`.
 - `XG.suelta`: tras fallar, tres juegos de Curvas dicen dónde caía el tiro y repiten el mismo tiro.
 
 ## 4. Diseño: la atmósfera de cada mundo

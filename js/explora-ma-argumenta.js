@@ -173,6 +173,44 @@
     return h + K.f(v.u, K.l(X(0), Y(2), X(8), Y(2), 'lg d') + K.c(X(6), Y(2), 7, 'fg') + K.t(X(8), Y(2) - 8, 'y = 2', 's tg', 'end'));
   };
 
+  // Antes de primo-impostor: por qué una fórmula de primos falla. Si n es el número que se suma, todos los sumandos lo
+  // tienen de factor y el resultado se arma en rectángulo. Puntos en filas (primo: una sola fila).
+  const menor = m => { for (let d = 2; d * d <= m; d++) if (m % d === 0) return d; return 1; };
+  const filas = (K, m, d) => {
+    const cols = d > 1 ? m / d : m, sp = Math.min(14, 280 / cols);
+    let h = '';
+    for (let i = 0; i < m; i++) h += K.c(30 + (i % cols) * sp + sp / 2, 56 + Math.floor(i / cols) * sp, sp * 0.33, d > 1 ? 'fo' : 'fa');
+    return h;
+  };
+  const seisN = (v, K) => {
+    const n = Math.round(v.n), m = 6 * n + 5;
+    let h = K.r(20, 10, 300, 28, 'fc', 8) + K.t(170, 29, '«6n + 5 es primo para todo n»', 's ta') + filas(K, m, v.f ? 5 : 1);
+    h += K.t(170, 160, `n = ${n}: 6 · ${n} + 5 = ${m}`, 'b');
+    return h + K.t(170, 184, v.f ? `${m} = 5 · ${m / 5}: no es primo` : 'solo en fila: primo', v.f ? 's to' : 's tm');
+  };
+  const dosN = (v, K) => {
+    const m = 2 * v.n * v.n + 3, d = menor(m);
+    let h = K.r(20, 10, 300, 28, 'fc', 8) + K.t(170, 29, '«2n² + 3 es primo para todo n»', 's ta') + filas(K, m, d);
+    h += K.t(170, 150, d > 1 ? `${m} = ${d} · ${m / d}` : `${m}: solo en fila`, d > 1 ? 'b to' : 'b') + K.l(70, 180, 270, 180, 'lm');
+    for (let n = 0; n <= 4; n++) h += K.l(70 + n * 50, 175, 70 + n * 50, 185, 'lm') + K.t(70 + n * 50, 200, n, 's tm');
+    return h;
+  };
+
+  const ARG2_PRIMO = {
+    'El primero es 3: mueve el segundo': viejo => [viejo,
+      xpMira('dibujo', 'Que una fórmula funcione en los primeros casos no prueba nada. Para hallar el caso que falla, busca un n que deje sacar un **factor común**.', { dib: seisN, v: { n: 0, f: 0 }, alto: 200 }, [
+        ['La afirmación: seis n más cinco es primo. Con n igual a cero da 5, que es primo.', {}],
+        ['Con n igual a 1, 2, 3 y 4 salen 11, 17, 23 y 29: todos primos. Parece que siempre.', { n: 4 }],
+        ['Prueba n igual a 5, el mismo número que se suma: los dos sumandos tienen el factor 5.', { n: 5 }, '$6 \\cdot 5 + 5$'],
+        ['Se saca el 5 de factor común: 5 por 7 da 35, y los puntos se arman en rectángulo.', { f: 1 }, '$5 \\cdot (6 + 1) = 35$'],
+        ['Con cuadrados pasa igual: si todos los sumandos comparten un factor, el resultado no es primo.', {}],
+      ], 'Si n hace que todos los sumandos compartan un factor, se saca de factor común y el resultado no es primo.'),
+      xpHaz('dibujo', '«2n² + 3 es primo para todo n». Mueve n hasta un caso que **no** sea primo: busca un factor que compartan los sumandos.', { dib: dosN, v: { n: 1 }, cumple: v => menor(2 * v.n * v.n + 3) > 1, sol: { n: 3 }, alto: 210,
+        manijas: [{ k: 'n', min: 0, max: 4, paso: 1, cara: 'h', en: v => [70 + v.n * 50, 180], de: x => (x - 70) / 50 }],
+        lee: v => `$2 \\cdot ${v.n}^2 + 3 = ${2 * v.n * v.n + 3}$`, dice: () => 'Con 0, 1 y 2 sale primo. ¿Qué n comparte factor con el 3?' },
+      'Con n = 3 los dos sumandos tienen el factor 3: 2 · 9 + 3 = 3 · (6 + 1) = 21, que no es primo.')],
+  };
+
   xpCambia('icf-ma-argumenta-2', {
     '^': { ...xpMira('dibujo', 'Viene de los primos: en la criba casi todos los primos son impares. Pero «casi todos» no es «todos»: uno solo basta para tumbar la frase.', { dib: criba, v: { p: 0, d: 0 }, alto: 206 }, [
       ['Los números del uno al veinticuatro.', {}],
@@ -205,6 +243,8 @@
       ['Un dato dejaba nueve respuestas; dos datos, una sola.', { r: 1, p: 1, u: 1 }],
     ], 'Si con los datos salen varias respuestas, la información no alcanza.'), prepara: 'icf-ma-argumenta-3' },
   });
+
+  xpCambia('icf-ma-argumenta-2', ARG2_PRIMO);   // después: la clave es el texto que deja el cambio de arriba
 
   // ================================================================================== lección 3: el expediente
   // Promedio (mundo 14): el promedio por la cantidad de datos da la suma, aunque no se sepa cada dato.
