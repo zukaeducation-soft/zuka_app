@@ -1574,6 +1574,41 @@
 /* fin del mundo numeros */
 
 /* ── mundo ecuaciones: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Plantear · «latón de la plaza»: luz cálida desde arriba, como el puesto donde cuelga la balanza, y un mostrador abajo. */
+.lesson[data-leccion="icf-ma-ecuaciones-1"] .xp-svg.xd {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--gold) 12%, var(--card)) 0 12%, transparent 12%), radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--gold) 16%, var(--card)) 0%, var(--card) 62%);
+  border-radius: 10px; box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--gold) 30%, transparent);
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-ecuaciones-1"] .xp-svg.xd {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--gold) 16%, white) 0 12%, transparent 12%), radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--gold) 20%, white) 0%, white 64%);
+}
+
+/* Expresiones · «taller»: lámina de metal con remaches y rayado fino, y el borde punteado de un banco de trabajo. */
+.lesson[data-leccion="icf-ma-ecuaciones-2"] .xp-svg.xd {
+  background: radial-gradient(circle at 10px 10px, color-mix(in srgb, var(--ink) 16%, transparent) 1.6px, transparent 2.2px) 0 0 / 28px 28px, repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--ink) 4%, transparent) 9px 10px), color-mix(in srgb, var(--c) 7%, var(--card));
+  border-radius: 6px; outline: 2px dashed color-mix(in srgb, var(--c) 32%, transparent); outline-offset: -6px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-ecuaciones-2"] .xp-svg.xd {
+  background: radial-gradient(circle at 10px 10px, color-mix(in srgb, var(--ink) 18%, transparent) 1.6px, transparent 2.2px) 0 0 / 28px 28px, repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--ink) 5%, transparent) 9px 10px), color-mix(in srgb, var(--c) 6%, white);
+}
+
+/* Sistemas · «puerto de noche»: cielo hondo con el resplandor de un faro arriba a la derecha y agua quieta abajo. */
+.lesson[data-leccion="icf-ma-ecuaciones-3"] .xp-svg.xd {
+  background: radial-gradient(60% 45% at 88% 12%, color-mix(in srgb, var(--gold) 22%, transparent) 0%, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, var(--bg)) 0%, var(--bg) 70%, color-mix(in srgb, var(--brand) 16%, var(--bg)) 100%);
+  border-radius: 16px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-ecuaciones-3"] .xp-svg.xd {
+  background: radial-gradient(60% 45% at 88% 12%, color-mix(in srgb, var(--gold) 26%, transparent) 0%, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--brand) 14%, white) 0%, white 68%, color-mix(in srgb, var(--brand) 18%, white) 100%);
+}
+
+/* Desigualdades · «zona de carga»: franja de seguridad arriba y piso de concreto con juntas. */
+.lesson[data-leccion="icf-ma-ecuaciones-4"] .xp-svg.xd {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--gold) 34%, transparent) 0 7px, transparent 7px 14px) 0 0 / 100% 6px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1px) 0 0 / 56px 100%, color-mix(in srgb, var(--ink) 5%, var(--card));
+  border-radius: 3px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-ecuaciones-4"] .xp-svg.xd {
+  background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--gold) 46%, transparent) 0 7px, transparent 7px 14px) 0 0 / 100% 6px no-repeat, linear-gradient(90deg, color-mix(in srgb, var(--ink) 8%, transparent) 1px, transparent 1px) 0 0 / 56px 100%, color-mix(in srgb, var(--ink) 4%, white);
+}
 /* fin del mundo ecuaciones */
 
 /* ── mundo lineal: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
