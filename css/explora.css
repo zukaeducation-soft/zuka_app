@@ -1770,6 +1770,32 @@
 /* fin del mundo forma */
 
 /* ── mundo espacio: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Movimientos · «estudio de espejos»: facetas de caleidoscopio muy tenues que salen de una esquina, con marco de espejo. */
+.lesson[data-leccion="icf-ma-espacio-1"] .xp-svg.xd {
+  background: repeating-conic-gradient(from 8deg at 0% 100%, color-mix(in srgb, var(--brand) 9%, transparent) 0deg 6deg, transparent 6deg 15deg), radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--brand) 14%, var(--card)), var(--card) 70%);
+  border-radius: 10px; outline: 2px solid color-mix(in srgb, var(--brand) 26%, transparent); outline-offset: -4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-espacio-1"] .xp-svg.xd {
+  background: repeating-conic-gradient(from 8deg at 0% 100%, color-mix(in srgb, var(--brand) 13%, transparent) 0deg 6deg, transparent 6deg 15deg), radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--brand) 12%, white), white 70%);
+}
+
+/* Vistas y moldes · «taller de cajas»: cartón con líneas de doblez en diagonal, punteadas. */
+.lesson[data-leccion="icf-ma-espacio-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, transparent 0 34px, color-mix(in srgb, var(--gold) 14%, transparent) 34px 35px, transparent 35px 38px, color-mix(in srgb, var(--gold) 14%, transparent) 38px 39px), linear-gradient(180deg, color-mix(in srgb, var(--gold) 9%, var(--card)), color-mix(in srgb, var(--gold) 16%, var(--bg)));
+  border-radius: 6px; border: 1px dashed color-mix(in srgb, var(--gold) 40%, transparent);
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-espacio-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, transparent 0 34px, color-mix(in srgb, var(--gold) 26%, transparent) 34px 35px, transparent 35px 38px, color-mix(in srgb, var(--gold) 26%, transparent) 38px 39px), linear-gradient(180deg, color-mix(in srgb, var(--gold) 12%, white), color-mix(in srgb, var(--gold) 20%, white));
+}
+
+/* Coordenadas · «sala de radar»: anillos concéntricos que salen del centro sobre una pantalla verde oscura. */
+.lesson[data-leccion="icf-ma-espacio-3"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 31px, color-mix(in srgb, var(--ok) 12%, transparent) 31px 32px), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ok) 12%, var(--bg)), var(--bg) 80%);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-espacio-3"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 31px, color-mix(in srgb, var(--ok) 20%, transparent) 31px 32px), radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--ok) 10%, white), white 80%);
+}
 /* fin del mundo espacio */
 
 /* ── mundo curvas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
