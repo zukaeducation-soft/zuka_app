@@ -44,7 +44,7 @@ const out = ['% GENERADO por docs/libros/arte/desde_app.js desde js/explora-*.js
 for (const id of ids) {
   const l = X[id];
   out.push(`\\rutade{${id}}{${l.caps.map(c => `{${tex(c)}}`).join(',')}}`);
-  out.push(`\\andamiode{${id}}{${l.pasos.filter(p => p.tipo === 'muestra').map(p => `\\item ${tex(p.idea)}`).join('\n  ')}}`);
+  out.push(`\\andamiode{${id}}{${l.pasos.filter(p => p.tipo === 'muestra').map(p => `\\item{} ${tex(p.idea)}`).join('\n  ')}}`);
 }
 fs.writeFileSync(path.join(TEX, 'explora-rl.tex'), out.join('\n') + '\n');
 console.log(`zuka-logo.tex y explora-rl.tex (${ids.length} lecciones)`);
