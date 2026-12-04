@@ -890,4 +890,4 @@ Personas) quién usa la app ahora, como en Teams: en línea, en pausa o no conec
 panel también lo carga) manda un latido cada 45 s con `presencia_marca` (`activo` / `pausa` / `fuera` y dónde está) y tiene las reglas
 puras (`presenciaEstado`: en línea hasta 100 s de un latido activo, pausa hasta 3 min, luego no conectado); el panel lee
 `admin_presencia()` cada 20 s y decide con la hora del servidor. En `localhost` no late (`?presencia` lo prueba). Migración
-`20261204000003_presencia.sql`: **pendiente de aplicar en Supabase**. Maqueta: `/tests/admin-maqueta.html#enlinea`.
+`20261204000003_presencia.sql`: **aplicada en Supabase el 2026-12-04** (con permiso del usuario). Maqueta: `/tests/admin-maqueta.html#enlinea`.

@@ -42,5 +42,5 @@ con tres estados parecidos a los de Teams: **en línea** (usando la app), **en p
 
 ## Estado
 
-Código subido el 2026-12-04. **La migración está pendiente de aplicar en Supabase**; mientras tanto la app no falla (el
-latido se pierde en silencio) y la pantalla dice que falta aplicarla.
+Código subido el 2026-12-04 y **migración aplicada en Supabase ese mismo día** (con permiso del usuario; se comprobó RLS,
+que solo se escribe por la función y que la lista se niega a quien no es administrador).
