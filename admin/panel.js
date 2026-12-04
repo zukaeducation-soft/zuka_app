@@ -311,7 +311,12 @@ const filas = () => $$('tr[data-id]', view).forEach(tr => { tr.onclick = e => { 
 // ---------- 2. estudiantes ----------
 const fil = { q: '', estado: '', curso: '', orden: 'reciente' };
 function vEstudiantes() {
-  carga(async () => { const [us, de] = await Promise.all([admin('usuarios'), instAdm('de_estudiantes').catch(() => ({}))]); us.forEach(u => { u.inst = de[u.id] || ''; }); return us; }, us => {
+  carga(async () => {
+    // El punto de estado (en línea, en pausa, no conectado) es el de la carga: si la presencia falla, la lista sale igual, sin puntos.
+    const [us, de, pr] = await Promise.all([admin('usuarios'), instAdm('de_estudiantes').catch(() => ({})), lineaLee().catch(() => null)]);
+    const est = new Map(pr ? pr.filas.map(f => [f.id, f.e]) : []);
+    us.forEach(u => { u.inst = de[u.id] || ''; u.linea = pr ? est.get(u.id) || 'fuera' : ''; }); return us;
+  }, us => {
     us.forEach(u => { u.e = estadoDe(u); });
     const el = new Set();
     view.innerHTML = `<div class="pn-head"><h1>Estudiantes</h1><div class="pn-acc"><button class="btn ghost" type="button" data-csv>Descargar Excel</button><button class="btn main" type="button" data-gen>Crear código</button></div></div>
@@ -334,7 +339,7 @@ function vEstudiantes() {
       $('.pn-count', view).textContent = `${rows.length} ${rows.length === 1 ? 'resultado' : 'resultados'}`;
       $('.pn-list', view).innerHTML = tabla([{ t: '<input type="checkbox" data-todos aria-label="Elegir todos">' }, { t: 'Estudiante' }, { t: 'Código' }, { t: 'Estado' }, { t: 'Cursos' }, { t: 'Último ingreso' }, { t: 'Lecciones', n: 1 }], rows.map(u => `<tr data-id="${u.id}">
         ${td('Elegir', u.rol === 'admin' ? '' : `<input type="checkbox" data-el="${u.id}" aria-label="Elegir a ${esc(u.nombre || 'sin nombre')}"${el.has(u.id) ? ' checked' : ''}>`, 'pn-check')}
-        <td class="pn-main"><span class="pn-per">${avatar(u.nombre)}<span><a href="#estudiante/${u.id}">${esc(u.nombre || 'Sin nombre')}</a>${u.rol === 'admin' ? ' <span class="pill">Admin</span>' : u.inst ? ` <span class="pill ok">${esc(u.inst)}</span>` : ''}<span class="pn-sub">${esc([u.telefono, u.correo].filter(Boolean).join(', ') || 'Sin datos de contacto')}</span></span></span></td>
+        <td class="pn-main"><span class="pn-per">${lineaPunto(u.nombre, u.linea)}<span><a href="#estudiante/${u.id}">${esc(u.nombre || 'Sin nombre')}</a>${u.rol === 'admin' ? ' <span class="pill">Admin</span>' : u.inst ? ` <span class="pill ok">${esc(u.inst)}</span>` : ''}<span class="pn-sub">${esc([u.telefono, u.correo].filter(Boolean).join(', ') || 'Sin datos de contacto')}</span></span></span></td>
         ${td('Código', u.codigo ? `<span class="pn-code">${muestraCodigo(u.codigo)}</span>` : '—')}${td('Estado', u.rol === 'admin' ? '—' : pillEstado(u.e))}${td('Cursos', u.accesos.length ? `<span class="pn-pills">${u.accesos.slice(0, 3).map(a => pillAcceso(a)).join('')}${u.accesos.length > 3 ? `<span class="pill">+${u.accesos.length - 3}</span>` : ''}</span>` : '—')}
         ${td('Último ingreso', hace(u.ultima_vez))}${td('Lecciones', u.lecciones, 'pn-num')}</tr>`), us.length ? 'Nadie coincide con el filtro.' : 'Aún no hay estudiantes. Crea el primer código.');
       filas();
@@ -624,6 +629,8 @@ async function lineaLee() {
   const ahora = Date.parse(r.data.ahora) || Date.now();
   return { ahora, filas: (r.data.filas || []).map(f => ({ ...f, e: presenciaEstado(f, ahora) })) };
 }
+// Las iniciales con el punto de estado encima; sin dato de presencia (e vacío), las iniciales solas.
+const lineaPunto = (nombre, e) => (e ? `<span class="ln-av">${avatar(nombre)}<i class="ln-punto ${e}" aria-hidden="true"></i><span class="pn-oculto">${LINEA[e][0]}. </span></span>` : avatar(nombre));
 function lineaInsignia(n) { const x = $('.pn-nav [data-linea]'); if (!x) return; x.textContent = n || ''; x.hidden = !n; x.setAttribute('aria-label', `${n} en línea`); }
 async function lineaConteo() {
   const r = await sb.from('presencia').select('usuario', { count: 'exact', head: true }).eq('estado', 'activo').gte('visto', new Date(Date.now() - PRES_LINEA).toISOString());

@@ -99,3 +99,11 @@ test('panel: «En línea» en el menú, con su vista, sus tres estados con texto
   for (const c of ['.ln-punto', '.ln-punto.linea', '.ln-punto.pausa', '.ln-punto.fuera']) assert.ok(css.includes(c), c);
   assert.ok(!/#[0-9a-f]{3,8}\b/i.test(css.slice(css.indexOf('/* ── en línea'))), 'los colores salen de las variables del panel');
 });
+
+test('panel: la lista de estudiantes lleva el punto de estado sobre las iniciales, con su texto para lectores de pantalla', () => {
+  const js = lee('admin/panel.js'), v = js.slice(js.indexOf('function vEstudiantes()'), js.indexOf('async function cargaLecciones()'));
+  assert.match(v, /lineaLee\(\)\.catch\(/, 'si la presencia falla, la lista sale igual');
+  assert.match(v, /lineaPunto\(/);
+  const p = js.slice(js.indexOf('const lineaPunto'), js.indexOf('const lineaPunto') + 400);
+  assert.match(p, /ln-av/); assert.match(p, /ln-punto \$\{/); assert.match(p, /pn-oculto/);
+});
