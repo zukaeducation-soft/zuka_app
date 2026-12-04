@@ -2322,7 +2322,7 @@ function startLesson(c, l) {
 
 // ---- pestaña Perfil ----
 // Lo que «Reiniciar progreso» no toca.
-const RESET_KEEP = ['tourDone', 'carne', 'simIcf', 'diagIcf', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides'];
+const RESET_KEEP = ['tourDone', 'carne', 'simIcf', 'diagIcf', 'tutorias', 'cuenta', 'unlockAll', 'theme', 'name', 'goal', 'voice', 'sfx', 'videoQuality', 'videoMuted', 'videoSpeed', 'hideInstall', 'guides', 'ruta'];
 let profileSub = null;   // 'settings': pantalla de Ajustes dentro de la pestaña Perfil (null = el perfil)
 function renderProfile() {
   if (profileSub === 'settings') return renderSettings();

@@ -3,7 +3,7 @@
 // Se junta con lo que haya en la nube: ningún dispositivo borra lo que hizo otro.
 
 const ESTADO_MAPAS = ['saved', 'likes', 'watched', 'guides'];
-const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak', 'maxStreak', 'lastDay', 'goal', 'course', 'lastLesson', 'misCursos', 'libros',
+const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak', 'maxStreak', 'lastDay', 'goal', 'course', 'lastLesson', 'misCursos', 'libros', 'ruta', 'rutaSe',
   'today', 'tourDone', 'carne', 'days', 'exams', 'gym', 'simIcf', 'diagIcf', ...ESTADO_MAPAS];
 
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
