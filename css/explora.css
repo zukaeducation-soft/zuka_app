@@ -1606,6 +1606,27 @@
 /* fin del mundo lineal */
 
 /* ── mundo finanzas: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Interés · «bóveda de alcancías»: penumbra dorada con un relieve de monedas, esquinas de caja fuerte. */
+.lesson[data-leccion="icf-ma-finanzas-1"] .xp-svg.xd {
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 14%, transparent) 0 3px, transparent 3.5px) 0 0 / 22px 22px, radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--gold) 20%, var(--card)), var(--card) 70%);
+  border-radius: 22px;
+  outline: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  outline-offset: -5px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-finanzas-1"] .xp-svg.xd {
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gold) 18%, transparent) 0 3px, transparent 3.5px) 0 0 / 22px 22px, radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--gold) 16%, var(--card)), var(--card) 70%);
+  outline-color: color-mix(in srgb, var(--gold) 45%, transparent);
+}
+/* Cuotas e IVA · «recibo de caja»: papel térmico con renglones finos y bordes picados arriba y abajo. */
+.lesson[data-leccion="icf-ma-finanzas-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--ink) 7%, transparent) 21px 22px), linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, var(--card)), var(--card));
+  border-top: 2px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-bottom: 2px dashed color-mix(in srgb, var(--ink) 22%, transparent);
+  border-radius: 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-finanzas-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--ink) 9%, transparent) 21px 22px), linear-gradient(180deg, var(--card), color-mix(in srgb, var(--c) 5%, var(--card)));
+}
 /* fin del mundo finanzas */
 
 /* ── mundo medida: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
