@@ -1,6 +1,7 @@
-// Preicfes · Matemáticas · mundo «Contar y Graficar» (spec 2026-12-01-preicfes-ma-frecuencias): entre «Datos y Gráficas» y «Conteo
-// y Probabilidad». Tres lecciones muy detalladas, veinticuatro juegos propios (prefijo fr-) que no dicen la respuesta antes de
-// comprobar, y las cuentas de todo lo que se pregunta revisadas por el computador.
+// Preicfes · Matemáticas · mundo «Contar y Graficar» (spec 2026-12-01-preicfes-ma-frecuencias): en el hilo de la ruta, después de
+// «Curvas» y antes de «Datos y Gráficas». Tres lecciones muy detalladas. Desde la spec 2026-12-03-ma-hilo sus lecciones usan los
+// juegos de manipulación directa de js/games/ma-frecuencias.js (los revisa tests/ma-hilo.test.js); los juegos propios de antes
+// (prefijo fr-) quedan en la evaluación y en los retos del gimnasio, y aquí se revisan sus cuentas.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -19,10 +20,10 @@ const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const retos = () => get(ctx, 'GYM_RETOS').filter(r => /^gym-i-fr-/.test(r.id));
 const usos = () => [...U.lessons.flatMap(todo), ...U.exam.items.map(i => i.ex), ...retos().flatMap(r => r.steps.map(s => s.ex))].filter(e => e.game.startsWith('fr-'));
 
-test('el mundo va entre Datos y Azar, con las tres lecciones del temario, su lámina, dos retos y su evaluación', () => {
+test('el mundo va entre Curvas y Datos, con las tres lecciones del temario, su lámina, dos retos y su evaluación', () => {
   assert.ok(U, 'falta el mundo');
   const ma = C.units.filter(u => u.block === 'matematicas').map(u => u.world), i = ma.indexOf(U.world);
-  assert.equal([ma[i - 1], ma[i + 1]].join(), 'icf-ma-datos,icf-ma-azar');
+  assert.equal([ma[i - 1], ma[i + 1]].join(), 'icf-ma-curvas,icf-ma-datos');
   assert.equal(U.title, 'Contar y Graficar');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.equal(U.lessons.map(l => l.title).join('|'), 'Variables y frecuencias|Histogramas y líneas|Escoger y comparar gráficas');
@@ -32,17 +33,18 @@ test('el mundo va entre Datos y Azar, con las tres lecciones del temario, su lá
   assert.equal(retos().map(r => r.level).join(), '2,3');
 });
 
-test('cada lección: cinco juegos y la zona de examen; dos más y uno en movimiento en el gimnasio', () => {
+test('cada lección: cinco juegos y la zona de examen; dos más (uno en movimiento) en el gimnasio', () => {
   for (const l of U.lessons) {
     assert.equal(l.ex.length, 7, l.id);
-    assert.equal(l.gym.length, 3, l.id);
+    assert.equal(l.gym.length, 2, l.id);
+    assert.ok(todo(l).every(e => !e.game.startsWith('fr-')), `${l.id}: los juegos fr- ya no van en la lección`);
     assert.equal(l.gym.filter(e => e.params.tiros).length, 1, `${l.id}: uno en movimiento`);
     assert.equal(l.simu.length, 1, l.id);
   }
 });
 
 test('la ruta: cada lección recuerda una anterior y es muy detallada', () => {
-  assert.equal(EXPLORA[IDS[0]].amplia.conecta, 'icf-ma-datos-3');
+  assert.equal(EXPLORA[IDS[0]].amplia.conecta, 'icf-ma-proporcion-2');
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
   for (const id of IDS) {
     const L = EXPLORA[id], ex = L.caps.length - 2;
@@ -65,9 +67,9 @@ const posiciones = (g, p) => g.manijas(p).reduce((out, m) => {
   return out.flatMap(o => Array.from({ length: n }, (_, k) => ({ ...o, [m.k]: m.min + k * m.paso })));
 }, [g.ini(p)]);
 
-test('juegos propios: veinticuatro, puros, con guía, una sola respuesta y sin números rotos', () => {
+test('juegos fr- de la evaluación y los retos: puros, con guía, una sola respuesta y sin números rotos', () => {
   const l = usos();
-  assert.equal(new Set(l.map(e => e.game)).size, 24);
+  assert.ok(new Set(l.map(e => e.game)).size >= 6, 'la evaluación y los retos siguen usando varios');
   for (const e of l) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
     assert.ok(g.xp && GUIDES[e.game], `${e.game} sin guía`);
@@ -182,19 +184,27 @@ test('las cuentas: lo que dicen los datos es lo que da la matemática', () => {
     }
     if (g === 'fr-corta') assert.ok(p.k.every(n => (100 * n / suma(p.k)) % 5 === 0));
   }
-  const por = (i, g) => todo(U.lessons[i]).find(e => e.game === g).params;
-  assert.equal(JSON.stringify(GAMES['fr-apila'].solve(por(0, 'fr-apila'))), '{"c0":7,"c1":5,"c2":3}');
-  assert.equal(GAMES['fr-muestra'].solve(por(0, 'fr-muestra')).n, 60);
-  assert.equal(JSON.stringify(GAMES['fr-corta'].solve(por(0, 'fr-corta'))), '{"a":20,"b":45}');
-  assert.equal(Object.values(GAMES['fr-peldanos'].solve(por(0, 'fr-peldanos'))).join(), '3,8,14,16');
-  assert.equal(por(0, 'fr-tiro-parte').tiros.map(t => 100 * t.f / t.n).join(), '25,70,15');
-  assert.equal(por(1, 'fr-intervalo').nums.filter(n => n >= 20 && n < 30).join(), '20,24,29,27');
-  assert.equal(Object.values(GAMES['fr-histograma'].solve(por(1, 'fr-histograma'))).join(), '2,4,4,2,2');
-  assert.equal(JSON.stringify(GAMES['fr-corchete'].solve(por(1, 'fr-corchete'))), '{"a":2,"b":6}');
-  assert.equal(por(1, 'fr-tiro-cuantos').tiros.map(t => GAMES['fr-tiro-cuantos'].meta(t)).join(), '9,11,12');
-  assert.equal(JSON.stringify(GAMES['fr-apilada'].solve(por(2, 'fr-apilada'))), '{"a1":25,"b1":75,"a2":40,"b2":90}');
-  assert.equal(JSON.stringify(GAMES['fr-pastel'].solve(por(2, 'fr-pastel'))), '{"a":120,"b":300}');
-  assert.equal(por(2, 'fr-tiro-puntos').tiros.map(t => 5 * GAMES['fr-tiro-puntos'].meta(t)).join(), '20,30,25');
+  // Las cuentas de los juegos nuevos de las lecciones (manipulación directa).
+  const de = (i, g) => todo(U.lessons[i]).find(e => e.game === g);
+  const sol = (i, g) => { const e = de(i, g), G = GAMES[g], r = G.solve(e.params); return JSON.stringify(G.ensayo ? r.v : r); };
+  assert.equal(sol(0, 'escrutinio-urna'), '{"a":32,"b":80}');
+  assert.equal(sol(0, 'arma-encuesta'), '{"f0":4,"f1":8,"f2":5,"f3":3}');
+  assert.equal(sol(0, 'voto-tardio'), '{"pa":40,"pb":44}');
+  assert.equal(sol(0, 'torniquete'), '{"h0":18,"h1":27,"h2":18,"h3":17}');
+  assert.equal(sol(0, 'urnas-gemelas'), '{"s":14}');
+  assert.equal(sol(0, 'colegio-entero'), '{"c":180}');
+  assert.equal(de(0, 'urna-total').params.tiros.map(t => GAMES['urna-total'].meta(t)).join(), '40,60,30');
+  assert.equal(sol(1, 'funde-intervalos'), '{"n0":8,"n1":8,"n2":5}');
+  assert.equal(sol(1, 'ancho-justo'), '{"w":8}');
+  assert.equal(sol(1, 'cota-histograma'), '{"lo":6,"hi":15}');
+  assert.equal(sol(1, 'lupa-tramos'), '{"k":3,"m":10}');
+  assert.equal(de(1, 'cae-en-barra').params.tiros.map(t => GAMES['cae-en-barra'].meta(t)).join(), '2,0,3');
+  assert.equal(sol(2, 'estira-al-cien'), '{"c0":60,"c1":50}');
+  assert.equal(sol(2, 'eje-cortado'), '{"b":0,"t":220}');
+  assert.equal(sol(2, 'torta-al-reves'), '{"a":20,"b":25}');
+  assert.equal(sol(2, 'bolsa-area'), '{"k":2}');
+  assert.equal(sol(2, 'eje-estirado'), '{"t0":2,"t1":4,"t2":10}');
+  assert.equal(de(2, 'abanico-grados').params.tiros.map(t => GAMES['abanico-grados'].meta(t)).join(), '126,81,45');
 });
 
 test('ningún ejercicio, reto ni pregunta de la evaluación repite los datos de otro', () => {

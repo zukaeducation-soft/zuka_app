@@ -1873,6 +1873,32 @@
 /* fin del mundo curvas */
 
 /* ── mundo frecuencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Variables y frecuencias · «jornada electoral»: cartulina del jurado con franjas de mesa de votación y borde de urna. */
+.lesson[data-leccion="icf-ma-frecuencias-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 56px, color-mix(in srgb, var(--c) 7%, transparent) 56px 112px), linear-gradient(180deg, color-mix(in srgb, var(--c) 10%, var(--card)), var(--card));
+  border-radius: 10px; outline: 2px dashed color-mix(in srgb, var(--c) 30%, transparent); outline-offset: -6px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-frecuencias-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 56px, color-mix(in srgb, var(--c) 9%, transparent) 56px 112px), linear-gradient(180deg, color-mix(in srgb, var(--c) 8%, white), white);
+}
+
+/* Histogramas y líneas · «pista de atletismo»: carriles curvos de tartán y líneas blancas de meta. */
+.lesson[data-leccion="icf-ma-frecuencias-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 30px, color-mix(in srgb, var(--ink) 9%, transparent) 30px 31px), radial-gradient(140% 90% at 50% 120%, color-mix(in srgb, var(--fire) 22%, var(--card)), color-mix(in srgb, var(--fire) 6%, var(--card)));
+  border-radius: 40px 40px 12px 12px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-frecuencias-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 30px, color-mix(in srgb, var(--ink) 12%, transparent) 30px 31px), radial-gradient(140% 90% at 50% 120%, color-mix(in srgb, var(--fire) 20%, white), color-mix(in srgb, var(--fire) 5%, white));
+}
+
+/* Escoger y comparar gráficas · «sala de redacción»: papel de periódico con columnas y una regla de imprenta arriba. */
+.lesson[data-leccion="icf-ma-frecuencias-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 22%, transparent) 0 3px, transparent 3px 7px, color-mix(in srgb, var(--ink) 12%, transparent) 7px 8px, transparent 8px), repeating-linear-gradient(90deg, transparent 0 84px, color-mix(in srgb, var(--ink) 7%, transparent) 84px 85px), color-mix(in srgb, var(--ink) 4%, var(--card));
+  border-radius: 2px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-frecuencias-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 30%, transparent) 0 3px, transparent 3px 7px, color-mix(in srgb, var(--ink) 16%, transparent) 7px 8px, transparent 8px), repeating-linear-gradient(90deg, transparent 0 84px, color-mix(in srgb, var(--ink) 9%, transparent) 84px 85px), color-mix(in srgb, var(--gold) 6%, white);
+}
 /* fin del mundo frecuencias */
 
 /* ── mundo datos: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
