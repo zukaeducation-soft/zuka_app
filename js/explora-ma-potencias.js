@@ -148,8 +148,7 @@
       { lo: -8, hi: 4, meta: -3, cab: '0.003 = 3 · 10^?', pista: 'Cuenta cuántos lugares corre el punto hasta dejar el 3 adelante.', dice: v => `3 · 10${SP(v.e)}` }, '0.003 = 3 · 10⁻³: el punto corre tres lugares.'), prepara: 'icf-ma-numeros-1' },
   });
   EXPLORA[P2].practica = {
-    'Paso a paso: la cadena que crece': ['pila-de-hojas'], 'Paso a paso: estimar redondeando': ['regla-de-tamanos'],
-    'Paso a paso: por 0.1 y por 0.01': ['diluye-gotas'], 'Paso a paso: contar los lugares': ['rotula-muestra'],
+    'Paso a paso: por 0.1 y por 0.01': ['diluye-gotas', 'pila-de-hojas'], 'Paso a paso: contar los lugares': ['rotula-muestra', 'regla-de-tamanos'],
     'Paso a paso: tamaños muy pequeños': ['zoom-de-diez'], 'Paso a paso: dividir y repartir': ['completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
   };
 
@@ -177,6 +176,6 @@
   EXPLORA[P3].practica = {
     'Paso a paso: ubicar con signos': ['dron-programa'], 'Paso a paso: deslizar una figura': ['repara-traslado'],
     'Paso a paso: el espejo acostado': ['doble-espejo'], 'Paso a paso: la cuarta esquina': ['lote-esquinas'],
-    'Paso a paso: cruzar el cero': ['punto-de-encuentro'], 'Paso a paso: el área de un terreno': ['completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
+    'Paso a paso: el área de un terreno': ['punto-de-encuentro', 'completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
   };
 })();

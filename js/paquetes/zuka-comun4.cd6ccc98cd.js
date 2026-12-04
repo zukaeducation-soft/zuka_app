@@ -7294,9 +7294,9 @@ xpSuma('icf-ma-datos-2', {
         const c = n(v.c), w = 3.5, fa = q => q <= 9 || q % 10 === 0;
         return K.r(30, 40, c * w, 50, 'fg', 2) + K.r(30 + c * w + 6, 40, (73 - c) * w, 50, 'fg', 2)
           + K.t(30 + c * w / 2, 110, `6 · ${c}`, fa(c) ? 's to' : 's tf') + K.t(36 + c * w + (73 - c) * w / 2, 128, `6 · ${73 - c}`, fa(73 - c) ? 's to' : 's tf');
-      }, v: { c: 36 }, metas: { c: 70 }, alto: 190,
+      }, v: { c: 36 }, cumple: v => [3, 70].includes(n(v.c)), sol: { c: 70 }, alto: 190,
       manijas: [{ k: 'c', min: 1, max: 72, paso: 1, cara: 'h', r: 11, en: v => [33 + v.c * 3.5, 24], de: x => (x - 33) / 3.5 }],
-      dice: v => (v.c === 70 ? '6 · 70 = 420 y 6 · 3 = 18: 438.' : 'Corta en decenas justas.') }, '$6 \\cdot 73 = 6 \\cdot 70 + 6 \\cdot 3 = 438$.'),
+      dice: v => ([3, 70].includes(v.c) ? '6 · 70 = 420 y 6 · 3 = 18: 438.' : 'Corta en decenas justas.') }, '$6 \\cdot 73 = 6 \\cdot 70 + 6 \\cdot 3 = 438$.'),
     'Reparte 26 colores entre 3 niños': xpHaz('dibujo', 'Reparte **26 colores** entre **3 niños**, igual para todos y lo más que se pueda. Mueve lo que recibe cada uno.', {
       dib: (v, K) => {
         const c = n(v.c), quedan = 26 - 3 * c;
@@ -7757,18 +7757,18 @@ xpSuma('icf-ma-datos-2', {
     L.practica = { ...L.practica, ...juegos };
   };
   practica('icf-ma-base-1', {
-    'Paso a paso: ubicar en la recta': ['ciudad-mas-fria'], 'Paso a paso: varios cambios seguidos': ['extracto-roto'],
+    'Paso a paso: ubicar en la recta': ['ciudad-mas-fria'], 'Paso a paso: varios cambios seguidos': [], 'Restar es al revés': ['extracto-roto'],
     'Paso a paso: armar un viaje': ['ascensor-ordenes'], 'Paso a paso: elegir salto y veces': ['tanque-del-pasado'],
     'Paso a paso: producto y suma': ['caja-fuerte-signos'],
   });
   practica('icf-ma-base-2', {
-    'Paso a paso: cortar en partes iguales': ['pizza-para-dos'], 'Paso a paso: simplificar y agrandar': ['jarras-iguales'],
+    'Paso a paso: cortar en partes iguales': [], 'Paso a paso: hallar el pedazo común': ['pizza-para-dos'], 'Paso a paso: simplificar y agrandar': ['jarras-iguales'],
     'Paso a paso: una fracción en medio': ['cucharadas-exactas'], 'Paso a paso: restar pedazos': ['jarra-completa'],
     'Paso a paso: la parte de una parte': ['bandeja-galletas'],
   });
   practica('icf-ma-base-3', {
     'Paso a paso: decimales en la recta': ['pesas-decimales'], 'Paso a paso: hacia dónde y cuánto': ['bascula-dos-pantallas'],
-    'Paso a paso: 10 %, 5 % y 1 %': ['sala-y-cien'], 'Paso a paso: armar un porcentaje': ['arriendo-de-antes'],
+    'Paso a paso: 10 %, 5 % y 1 %': ['sala-y-cien'], 'Paso a paso: armar un porcentaje': [], 'Más difícil: volver al precio de antes': ['arriendo-de-antes'],
     'Paso a paso: dos cambios seguidos': ['descuento-que-devuelve'],
   });
   practica('icf-ma-base-4', {
@@ -7849,7 +7849,7 @@ SIM.modelos['pr-reparto'] = {
     return h + K.t(170, 124, `${v.T} en razón ${v.a} : ${v.b}: los trazos marcan ${v.a + v.b} partes`, 's tm');
   },
   lee: (v, c) => `$${Math.min(v.c, v.T)} : ${Math.max(0, v.T - v.c)}$${v.c === c.meta ? ` $= ${v.a} : ${v.b}$` : ''}`,
-  dice: (v, c) => (c.sale ? `El corte se salió: la barra solo tiene ${v.T}.` : v.c === c.meta ? `Una parte vale ${c.parte}: ${v.a} partes son ${c.meta} y ${v.b} partes son ${v.T - c.meta}.`
+  dice: (v, c) => (c.sale ? `El corte se salió: la barra solo tiene ${v.T}.` : v.c === c.meta ? `Una parte vale ${c.parte}: ${v.a} ${v.a === 1 ? 'parte es' : 'partes son'} ${c.meta} y ${v.b} partes son ${v.T - c.meta}.`
     : `Queda ${v.c} : ${v.T - v.c}; a la izquierda van ${v.a} de las ${v.a + v.b} partes iguales.`),
 };
 
@@ -8372,8 +8372,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
       { lo: -8, hi: 4, meta: -3, cab: '0.003 = 3 · 10^?', pista: 'Cuenta cuántos lugares corre el punto hasta dejar el 3 adelante.', dice: v => `3 · 10${SP(v.e)}` }, '0.003 = 3 · 10⁻³: el punto corre tres lugares.'), prepara: 'icf-ma-numeros-1' },
   });
   EXPLORA[P2].practica = {
-    'Paso a paso: la cadena que crece': ['pila-de-hojas'], 'Paso a paso: estimar redondeando': ['regla-de-tamanos'],
-    'Paso a paso: por 0.1 y por 0.01': ['diluye-gotas'], 'Paso a paso: contar los lugares': ['rotula-muestra'],
+    'Paso a paso: por 0.1 y por 0.01': ['diluye-gotas', 'pila-de-hojas'], 'Paso a paso: contar los lugares': ['rotula-muestra', 'regla-de-tamanos'],
     'Paso a paso: tamaños muy pequeños': ['zoom-de-diez'], 'Paso a paso: dividir y repartir': ['completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
   };
 
@@ -8401,7 +8400,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
   EXPLORA[P3].practica = {
     'Paso a paso: ubicar con signos': ['dron-programa'], 'Paso a paso: deslizar una figura': ['repara-traslado'],
     'Paso a paso: el espejo acostado': ['doble-espejo'], 'Paso a paso: la cuarta esquina': ['lote-esquinas'],
-    'Paso a paso: cruzar el cero': ['punto-de-encuentro'], 'Paso a paso: el área de un terreno': ['completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
+    'Paso a paso: el área de un terreno': ['punto-de-encuentro', 'completa-solucion'], 'Errores que quitan puntos': ['caza-error'],
   };
 })();
 ;
@@ -8490,7 +8489,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
     '$': xpMira('dibujo', 'La curadora cerró la sala: cada pieza quedó en su potencia. En la escalera del museo esas fracciones vuelven, cada vez más pequeñas.', { dib: reglaMuseo, v: { k: 5, t: '' }, alto: 146 }, [
       ['Fracción, decimal o potencia: el mismo número se puede escribir de varias formas.', { t: 'mismo número, otra forma' }],
       ['Para comparar, todo a decimal; para lo enorme o lo diminuto, potencias de diez.', { t: 'comparar: a decimal' }],
-      ['En «Sucesiones y sus límites», una pelota que rebota a dos tercios deja alturas cada vez menores.', { t: '9, 6, 4, …' }],
+      ['En «Sucesiones y sus límites», una pelota que rebota a la mitad deja alturas cada vez menores.', { t: '8, 4, 2, …' }],
       ['Esas alturas son fracciones que se acercan a cero sin llegar nunca.', { k: 1, t: 'se acercan a cero' }],
     ], 'Las fracciones de hoy son los pasos de las sucesiones de mañana.'),
   });
@@ -8977,7 +8976,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
     '^': { ...xpMira('dibujo', 'En la lección de plantear ecuaciones, la balanza buscaba un solo número. En la zona de carga de Julián lo que importa es otra cosa: un límite.',
       { dib: carga, v: { a: 0, b: 0, c: 0, d: 0, n: 0 }, alto: 226 }, [
         ['En la balanza de la plaza se buscaba el único peso que la dejaba derecha.', { a: 1 }],
-        ['En la zona de carga, Julián maneja un montacargas que aguanta como máximo 300 kg.', { b: 1, n: 7 }],
+        ['Julián maneja desde afuera un montacargas que sube solo las cajas y aguanta como máximo 300 kg.', { b: 1, n: 7 }],
         ['Con cajas de 40 kg sube con 1, con 2… hasta con 7: no hay una respuesta, hay muchas.', { c: 1 }],
         ['Sorpresa: con 7 cajas son 280 kg y sube; con 8 serían 320 y pita. El límite queda entre las dos.', { d: 1 }],
       ], 'Una desigualdad no busca un número: dice hasta dónde se puede llegar.'), conecta: 'icf-ma-ecuaciones-1' },
@@ -9194,7 +9193,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
       manijas: [{ k: 'e', min: 0, max: 24000, paso: 500, cara: 'v', en: v => [X(10, 10), Y(v.e, 24000)], de: (x, y) => (176 - y) / 144 * 24000 }],
       lee: v => `$${tmil(v.e)} \\div 10 = ${tmil(v.e / 10)} \\text{ por GB}$`, dice: () => 'Las dos rectas tienen que juntarse justo en la raya de 8 GB.',
     }, 'Con 8 GB el Fijo cobra 14 000, y $14\\,000 \\div 8 = 1\\,750$ por GB. Antes de 8 GB, gana el plan nuevo.'),
-    '$': { ...xpHaz('dibujo', 'No todo crece en recta: unas bacterias se duplican cada hora. Otro cultivo empieza en **40** y suma **10** por hora. Arrastra a la **primera** hora en que ganan las bacterias.', {
+    '$': { ...xpHaz('dibujo', 'Unas bacterias empiezan en **1** y se duplican cada hora; otro cultivo empieza en **40** y suma **10** por hora. Arrastra a la **primera** hora en que ganan las bacterias.', {
       dib: compara(PB, h => 2 ** h, h => 40 + 10 * h, 'h'), v: { h: 0 }, metas: { h: 7 }, alto: 204, manijas: [raya('h', PB)],
       lee: v => `$2^{${v.h}} = ${2 ** v.h};\\; 40 + 10 \\cdot ${v.h} = ${40 + 10 * v.h}$`, dice: () => 'La curva A empieza abajo, pero cada hora se duplica.',
     }, 'En 6 horas: 64 contra 100; en 7: 128 contra 110. Lo que se duplica termina ganándole a cualquier recta.'), prepara: 'icf-ma-curvas-2' },
@@ -9870,7 +9869,7 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
       dib: inclina, v: { g: 10 }, metas: { g: 30 }, alto: 226,
       manijas: [{ k: 'g', min: 5, max: 80, paso: 5, cara: 'xy', en: v => XPK.at(IO[0], IO[1], IL, v.g), de: (x, y) => giro(IO, x, y) }] },
     '$12 \\cdot 0.5 = 6$: a 30° la rampa sube la mitad de su largo.'),
-    '$': { ...xpHaz('dibujo', 'Lo que sigue son las funciones **periódicas**: la altura de un punto que gira es radio por seno. Gíralo hasta **medio radio**, del lado derecho.', {
+    '$': { ...xpHaz('dibujo', 'Lo que sigue son las funciones **periódicas**: la altura de un punto que gira es radio por seno. Gíralo hasta **medio radio** sobre el eje, del lado derecho.', {
       dib: rueda, v: { a: 0 }, metas: { a: 30 }, alto: 226,
       manijas: [{ k: 'a', min: 0, max: 345, paso: 15, cara: 'xy', en: v => XPK.at(RC[0], RC[1], RR, v.a), de: (x, y) => g360(RC, x, y) }] },
     'sen 30° = 1/2: a 30° el punto está a medio radio. Si sigue girando, su altura se repite en cada vuelta.'), prepara: 'icf-ma-curvas-3' },

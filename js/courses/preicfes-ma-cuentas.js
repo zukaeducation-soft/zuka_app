@@ -76,7 +76,7 @@ PI_MUNDOS.push((() => {
       { invitados: 60, smin: 5, smax: 9, mmax: 10, smaxR: 12, mmaxR: 15 },
       '60 = 6 · 10: seis sillas por mesa y diez mesas. Con 5 sillas serían 12 mesas, que no caben; 7, 8 y 9 no dividen a 60.',
       'Busca las parejas de números que multiplicados dan los invitados y quédate con la que cumple a la vez lo de las sillas y lo del salón.'),
-    x('reparte-billetes', 'Una abuela reparte **8 billetes de 10 mil** y **7 de mil** entre sus **3 nietos**, en partes iguales y lo más que se pueda. Arma lo que recibe el primero; los otros reciben lo mismo. Lo que sobre de los de 10 mil se puede cambiar por billetes de mil.',
+    x('reparte-billetes', 'Una abuela reparte **8 billetes de 10 mil** y **7 de mil** entre sus **3 nietos**, en partes iguales y lo más que se pueda. Arma lo que recibe el primero; los otros reciben lo mismo. Lo que sobre de los de 10 mil se puede cambiar por billetes de mil. En las pilas, «de 10» son los billetes de 10 mil y «de 1», los de mil.',
       { diez: 8, uno: 7, personas: 3 },
       'De los 8 de diez, cada nieto recibe 2 y sobran 2, que se cambian por 20 de mil; con los 7 son 27, nueve para cada uno. Cada nieto recibe 29 mil y no sobra nada.',
       'Reparte primero los billetes grandes. Lo que sobre de ellos se cambia por billetes de mil antes de seguir repartiendo.'),

@@ -379,7 +379,7 @@ const MAFIN = (() => {
       }
       return s;
     },
-    aviso: (v, p) => { const q = (1 - v.a / 100) * (1 - v.b / 100) * 100; return Math.abs(q - (100 - p.meta)) < 1e-9 ? 'Ese par da el descuento, pero la segunda rebaja debe ser la mayor.' : `${100 - v.a} % de ${100 - v.b} % deja ${N(q)} %: un descuento de ${N(100 - q)} %, no de ${p.meta} %.`; },
+    aviso: (v, p) => { const q = (1 - v.a / 100) * (1 - v.b / 100) * 100; return Math.abs(q - (100 - p.meta)) < 1e-9 ? 'Ese par da el descuento, pero el porcentaje de la segunda rebaja debe ser el mayor.' : `${100 - v.a} % de ${100 - v.b} % deja ${N(q)} %: un descuento de ${N(100 - q)} %, no de ${p.meta} %.`; },
     bien: (v, p) => `${N(1 - v.a / 100)} · ${N(1 - v.b / 100)} = ${N(1 - p.meta / 100)}: queda el ${100 - p.meta} %. Sumar ${v.a} + ${v.b} = ${v.a + v.b} no da el descuento.`,
     lee: v => `$${N(1 - v.a / 100)} \\cdot ${N(1 - v.b / 100)} = ${N((1 - v.a / 100) * (1 - v.b / 100))}$`,
   });

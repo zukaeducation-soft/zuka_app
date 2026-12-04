@@ -172,7 +172,7 @@ const FRX = {
         ['Piden la parte del total: 16 de 50 personas.', {}, '$16 \\div 50$'],
         ['La A es la frecuencia absoluta: solo cuenta.', { luz: [0], nota: { 0: 'absoluta' } }],
         ['La C trata el 16 como si fuera de cada cien.', { luz: [2], nota: { 2: 'sin dividir' } }],
-        ['La D olvida la coma: una parte no pasa de 1.', { luz: [3], nota: { 3: 'es 32 %' } }],
+        ['La D confunde 0.32 con 32: una parte no pasa de 1.', { luz: [3], nota: { 3: 'es 32 %' } }],
         ['16 entre 50 da 0.32. La correcta es la B.', { luz: [1], nota: { 1: 'correcta' } }, '$16 \\div 50 = 0.32$'],
       ], 'Lee si piden cantidad, parte del total o suma hasta un valor.'),
       xpHaz('hoja', 'Edades de un equipo: 6 tienen 15 años, 10 tienen 16 y 4 tienen 17. ¿Qué porcentaje tiene 16 años o menos?', { modo: 'toca', letras: ABCD, meta: [1], paras: [['50 %'], ['80 %'], ['16 %'], ['20 %']], pista: '«16 o menos» junta dos edades. Después compara con todo el equipo.' }, '$6 + 10 = 16$ de $20$: el 80 %.')],

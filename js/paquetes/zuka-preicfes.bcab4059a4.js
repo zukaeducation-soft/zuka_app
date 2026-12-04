@@ -5432,7 +5432,7 @@ const MAEC = (() => {
     },
     sol: p => ({ qa: p.c, qb: p.b, qc: p.c, qd: p.b }),
     texto: p => `cada caja pesa ${p.x}`,
-    aviso: (v, p) => `Quita lo mismo de los dos platos: ${p.c === 1 ? 'una caja' : `${p.c} cajas`} de cada lado deja las cajas solo a la izquierda, y ${p.b} pesas de cada lado deja las pesas solo a la derecha.`,
+    aviso: () => 'Quita lo mismo de los dos platos, cajas de los dos lados y pesas de los dos lados, hasta dejar las cajas solas en un plato y las pesas solas en el otro.',
     bien: (v, p) => { const q = quedan(v, p), k = q.A || q.C, m = q.D || q.B; return `Lo mismo en los dos platos: ${k} ${k === 1 ? 'caja pesa' : 'cajas pesan'} ${m}, así que cada caja pesa ${N(m / k)}.`; },
     lee: (v, p) => { const q = quedan(v, p); return `$${expr(p.a, p.b)} = ${expr(p.c, p.d)} \\;\\to\\; ${expr(q.A, q.B)} = ${expr(q.C, q.D)}$`; },
     dib(v, K, p, t, mem) {
@@ -7106,7 +7106,7 @@ const MAFIN = (() => {
       }
       return s;
     },
-    aviso: (v, p) => { const q = (1 - v.a / 100) * (1 - v.b / 100) * 100; return Math.abs(q - (100 - p.meta)) < 1e-9 ? 'Ese par da el descuento, pero la segunda rebaja debe ser la mayor.' : `${100 - v.a} % de ${100 - v.b} % deja ${N(q)} %: un descuento de ${N(100 - q)} %, no de ${p.meta} %.`; },
+    aviso: (v, p) => { const q = (1 - v.a / 100) * (1 - v.b / 100) * 100; return Math.abs(q - (100 - p.meta)) < 1e-9 ? 'Ese par da el descuento, pero el porcentaje de la segunda rebaja debe ser el mayor.' : `${100 - v.a} % de ${100 - v.b} % deja ${N(q)} %: un descuento de ${N(100 - q)} %, no de ${p.meta} %.`; },
     bien: (v, p) => `${N(1 - v.a / 100)} · ${N(1 - v.b / 100)} = ${N(1 - p.meta / 100)}: queda el ${100 - p.meta} %. Sumar ${v.a} + ${v.b} = ${v.a + v.b} no da el descuento.`,
     lee: v => `$${N(1 - v.a / 100)} \\cdot ${N(1 - v.b / 100)} = ${N((1 - v.a / 100) * (1 - v.b / 100))}$`,
   });
@@ -7416,8 +7416,8 @@ const MAFORMA = (() => {
   const CC = { A: [64, 176], u: 10 };
   const ccB = p => [CC.A[0] + p.c * CC.u, CC.A[1]];
   const giros = (x, p) => {
-    if (x <= p.c - p.a) return [90, 90];
-    if (x >= p.c + p.a) return [0, 180];
+    if (x < p.c - p.a) return [90, 90];
+    if (x >= p.c + p.a || x === p.c - p.a) return [0, 180];
     const cA = (p.a * p.a + p.c * p.c - x * x) / (2 * p.a * p.c), cB = (x * x + p.c * p.c - p.a * p.a) / (2 * x * p.c);
     return [Math.acos(cA) * 180 / Math.PI, 180 - Math.acos(cB) * 180 / Math.PI];
   };
@@ -7429,8 +7429,8 @@ const MAFORMA = (() => {
     asas: () => [{ k: 'x', min: 1, max: 14, paso: 1, teclaH: true, cara: XG.asa.h, en: (v, p) => [ccB(p)[0] + v.x * CC.u, CC.A[1]], de: (x, y, v, p) => (x - ccB(p)[0]) / CC.u }],
     logra: (v, p) => v.x === p.c - p.a + 1,
     resultado: (v, p) => {
-      if (v.x <= p.c - p.a) return `Con ${v.x} no se alcanzan: arriba queda un hueco.`;
-      if (v.x >= p.c + p.a) return `Con ${v.x} se acuestan sobre la base: queda una línea, no un triángulo.`;
+      if (v.x < p.c - p.a) return `Con ${v.x} no se alcanzan: arriba queda un hueco.`;
+      if (v.x >= p.c + p.a || v.x === p.c - p.a) return `Con ${v.x} se acuestan sobre la base: queda una línea, no un triángulo.`;
       return v.x === p.c - p.a + 1 ? `Con ${v.x} se juntan arriba: el marco cierra.` : `Con ${v.x} el marco cierra, pero una varilla más corta también cerraría.`;
     },
     sol: p => ({ x: p.c - p.a + 1 }), texto: p => `una varilla de ${p.c - p.a + 1}`,
@@ -8308,7 +8308,7 @@ const MACUR = (() => {
       if (Math.abs(h - p.y) > 1e-9) return `A ${v.g}° la altura es ${p.c} + ${p.r} · sen ${v.g}° = ${N(h)} m, no ${p.y}.`;
       return `A ${v.g}° está a ${p.y} m, pero ${Math.cos(rad(v.g)) > 0 ? 'subiendo: todavía no ha pasado por arriba' : 'bajando'}. Busca el otro lugar con la misma altura.`;
     },
-    bien: (v, p) => `Le faltan ${p.y - p.c} m sobre el centro, de un radio de ${p.r}: sen θ = ${N((p.y - p.c) / p.r)}. Eso pasa a ${180 - cbSol(p)}° (subiendo) y a ${cbSol(p)}° (bajando, después de la cima).`,
+    bien: (v, p) => `Está ${p.y - p.c} m por encima del centro, con un radio de ${p.r}: sen θ = ${N((p.y - p.c) / p.r)}. Eso pasa a ${180 - cbSol(p)}° (subiendo) y a ${cbSol(p)}° (bajando, después de la cima).`,
   });
 
   // 4 · El tambor registrador: la manivela pinta una onda. Se ajustan su radio (la amplitud) y lo que tarda una vuelta (el
@@ -9377,7 +9377,7 @@ const MAARG = (() => {
       return s + K.f(f, K.t(280, 128, `rojo: ${3 * v.a}°`, ok ? 'b to' : 'b tf') + K.t(280, 148, 'de 360°', 's tm') + K.t(280, 170, `${3 * v.a} ÷ 360 = ${N(3 * v.a / 360)}`, 's'));
     },
     aviso: (v, p) => `Los rojos ocupan ${3 * v.a}° de 360°: la fracción la decide el ángulo. Para ${p.num} de cada ${p.den}, entre los tres deben llenar esa parte de la vuelta.`,
-    bien: (v, p) => `Tres sectores de ${v.a}° son ${3 * v.a}°, ${p.num} de cada ${p.den} vueltas: contar sectores no basta, pesa su ángulo.`,
+    bien: (v, p) => `Tres sectores de ${v.a}° son ${3 * v.a}° de 360°: el rojo sale ${p.num} de cada ${p.den} veces. Contar sectores no basta, pesa su ángulo.`,
     lee: v => `$P(\\text{rojo}) = \\tfrac{${3 * v.a}}{360}$`,
   });
 
@@ -9659,7 +9659,7 @@ const MAARG = (() => {
       }
       return s;
     },
-    falla: (t, x) => (x < t.r ? `Con ${x} la frase todavía se cumple: prueba más arriba.` : `Revisa: ¿${x} cumple la condición y falla la conclusión? ¿Hay uno menor que lo haga?`),
+    falla: (t, x) => (x < t.r ? `Con ${x} la frase no cae: no cumple la condición o sí cumple la conclusión. Prueba más arriba.` : `Revisa: ¿${x} cumple la condición y falla la conclusión? ¿Hay uno menor que lo haga?`),
     cuenta: t => t.c,
   });
 
@@ -9848,7 +9848,7 @@ const MAARG = (() => {
       if (f > 0) { const y = 20 + 140 * Math.min(1, f * 1.3); s += K.r(K7x(x) - 10, y - 14, 20, 14, f >= 1 ? (x === t.r ? 'bien' : 'mal') : 'fo', 3); }
       return s;
     },
-    falla: (t, x) => (x < t.r ? 'Se puede llegar más lejos: lleva los demás al otro extremo.' : 'Ahí ya no cabe: revisa la condición con ese número.'),
+    falla: (t, x) => ((/mínimo/.test(t.q) ? x > t.r : x < t.r) ? 'Se puede llegar más lejos: lleva los demás al otro extremo.' : 'Ahí ya no cabe: revisa la condición con ese número.'),
     cuenta: t => t.c,
   });
 

@@ -131,7 +131,7 @@
       manijas: [{ k: 'n', min: 0, max: 7, paso: 1, cara: 'h', en: v => [34 + v.n * 38, 120], de: x => (x - 34) / 38 }],
       lee: v => `$10^{${v.n}} = ${mil(10 ** v.n)}$`, dice: () => 'Cuenta los ceros: cada salto añade uno.' }, '$\\log_{10} 100\\,000 = 5$: el logaritmo cuenta los saltos.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: en las gráficas de datos verás este crecimiento. Lo que se duplica no sube en escalera: empieza despacio y se dispara.', { dib: datos, v: { m: 0, l: 0, e: 0, s: 0 }, alto: 206 }, [
-      ['Un histograma de un cultivo, día por día: barras que se duplican.', { m: 1 }],
+      ['Una gráfica de barras de un cultivo, día por día: barras que se duplican.', { m: 1 }],
       ['Lo que suma lo mismo cada día dibuja una línea recta.', { l: 1 }],
       ['Lo que se duplica empieza por debajo y después la pasa.', { e: 1 }],
       ['Así se reconoce una exponencial en los datos, sin hacer la cuenta.', { s: 1 }],

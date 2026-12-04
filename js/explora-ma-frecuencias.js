@@ -190,18 +190,18 @@
   // ═════════════ 3 · Escoger y comparar gráficas: la sala de redacción ═════════════
   const sala = (v, K) => {
     let s = K.r(14, 10, 312, 34, 'fc', 6) + K.t(26, 32, '«Norte triplica a Sur»', 'b', 'start');
-    const b = v.r > 0.5 ? 0 : 100, Y = q => 170 - (q - b) / (220 - b) * 110;
+    const b = v.r > 0.5 ? 0 : 120, Y = q => 170 - (q - b) / (220 - b) * 110;
     s += K.l(60, 170, 300, 170, 'lm') + K.t(54, 174, b, 's tm', 'end');
     [[150, 'Sur'], [210, 'Norte']].forEach(([q, nm], i) => { s += K.r(100 + i * 100, Y(q), 60, 170 - Y(q), 'fa', 0) + K.t(130 + i * 100, 188, nm, 's'); });
     if (b) s += K.pl([[54, 164], [60, 160], [66, 168]], 'lf');
-    s += K.f(v.o, K.t(316, 80, 'el eje', 's tf', 'end') + K.t(316, 96, 'empieza en 100', 's tf', 'end'));
+    s += K.f(v.o, K.t(316, 80, 'el eje', 's tf', 'end') + K.t(316, 96, 'empieza en 120', 's tf', 'end'));
     return s + K.f(v.r * v.c, K.t(170, 214, 'desde 0: Norte es 1.4 veces Sur', 's to'));
   };
   xpCambia('icf-ma-frecuencias-3', {
     '^': [
       mira('En la sala de redacción del periódico escolar, una gráfica puede decir la verdad o exagerarla.', sala, { o: 0, r: 0, c: 0 }, 222, [
         ['El titular dice que Norte triplica a Sur, y la gráfica parece darle la razón.', {}],
-        ['Pero el eje no empieza en 0: empieza en 100.', { o: 1 }],
+        ['Pero el eje no empieza en 0: empieza en 120.', { o: 1 }],
         ['Se repara el eje: desde 0, cada barra mide su dato completo.', { o: 1, r: 1 }],
         ['Ahora se ve la verdad: 210 frente a 150 es 1.4 veces, no 3.', { o: 1, r: 1, c: 1 }],
       ], 'Una gráfica honesta empieza sus barras en 0 y avanza lo mismo en cada raya.'),

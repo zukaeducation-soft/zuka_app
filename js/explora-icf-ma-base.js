@@ -317,7 +317,7 @@
       ['Más difícil: la distancia entre dos números',
         xpMira('dibujo', 'A veces no importa el lado sino **cuánto separa** dos números: cuánto subió una temperatura.', { dib: separa, v: { p: 0, x: -5, t: 0, u: 0, w: 0 }, alto: 216 }, [
           ['De madrugada hacía −5 grados y al mediodía, 2. ¿Cuánto subió?', { p: 1 }],
-          ['Caminemos de −5 a 2 y contemos los pasos.', { x: 2 }, '$|2 - (-5)| = 7$'],
+          ['Caminemos de −5 a 2 y contemos los pasos.', { x: 2 }, '$2 - (-5) = 7$'],
           ['Son 5 pasos hasta el cero y 2 más: 7 grados en total.', { t: 1 }, '$5 + 2 = 7$'],
           ['La cuenta es el mayor menos el menor: 2 − (−5) = 2 + 5 = 7.', { u: 1 }, '$2 - (-5) = 7$'],
           ['Quien hace 5 − 2 = 3 olvida el tramo que va bajo el cero.', { w: 1 }, '$5 - 2 = 3 \\text{ no}$'],

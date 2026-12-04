@@ -114,7 +114,7 @@
     desde: [
       ['Desde cero: contar parejas en una tabla',
         xpMira('dibujo', 'Contar combinaciones es contar **casillas**: cada fila es una opción de una cosa y cada columna, una opción de la otra.', { dib: combos, v: { g: 0, i: 0, h: 0, n: 0, x: 0 }, alto: 244 }, [
-          ['En la lección de regla de tres viste que un rectángulo de 4 por 6 tiene 24 cuadros.', { g: 1 }],
+          ['En «Regla de tres directa e inversa» viste que un rectángulo de 4 por 6 tiene 24 cuadros.', { g: 1 }],
           ['Contar combinaciones es lo mismo. Tienes 3 camisas y 2 gorras.', { i: 1 }],
           ['Cada fila es una camisa y cada columna, una gorra.', { h: 1 }],
           ['Cada casilla es una pinta: camisa naranja con la gorra 1, por ejemplo.', { n: 1 }],

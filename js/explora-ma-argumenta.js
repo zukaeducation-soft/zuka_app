@@ -198,9 +198,9 @@
     'Subraya el cambio que la tumba': xpHaz('dibujo', 'En la terminal sale un bus cada 4 minutos y un tren cada 6. El cartel: «si salen juntos, pasó un múltiplo de 24 minutos». Lleva la marca al minuto que lo tumba.', { dib: tablero, v: { c: 1, f: 2 }, cumple: v => { const n = v.f * 6 + v.c + 1; return n % 12 === 0 && n % 24 !== 0; }, sol: { c: 5, f: 1 }, alto: 200,
       manijas: [{ k: ['c', 'f'], min: [0, 0], max: [5, 5], paso: [1, 1], cara: 'xy', en: v => [30 + v.c * 38, 31 + v.f * 30], de: (x, y) => [(x - 30) / 38, (y - 31) / 30] }],
       lee: v => `minuto ${v.f * 6 + v.c + 1}`, dice: () => 'Salen juntos cuando el minuto está en las dos tablas.' }, 'Salen juntos a los 12 minutos, que no es múltiplo de 24: el cartel cae.'),
-    '$': { ...xpMira('dibujo', 'Lo que viene: a veces lo que falla no es el razonamiento sino los datos. Con «x + y = 8» salen nueve parejas; hace falta otro dato para dejar una.', { dib: recta8, v: { r: 0, p: 0, u: 0 }, alto: 206 }, [
+    '$': { ...xpMira('dibujo', 'Lo que viene: a veces lo que falla no es el razonamiento sino los datos. Con «x + y = 8» y enteros desde 0 salen nueve parejas; hace falta otro dato para dejar una.', { dib: recta8, v: { r: 0, p: 0, u: 0 }, alto: 206 }, [
       ['Un solo dato: x más y es ocho.', { r: 1 }],
-      ['Con números enteros caben nueve parejas sobre la recta.', { r: 1, p: 1 }],
+      ['Con enteros desde cero caben nueve parejas sobre la recta.', { r: 1, p: 1 }],
       ['Si además y es dos, queda una sola: seis y dos.', { r: 1, p: 1, u: 1 }],
       ['Un dato dejaba nueve respuestas; dos datos, una sola.', { r: 1, p: 1, u: 1 }],
     ], 'Si con los datos salen varias respuestas, la información no alcanza.'), prepara: 'icf-ma-argumenta-3' },

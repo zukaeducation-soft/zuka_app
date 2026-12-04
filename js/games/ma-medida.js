@@ -213,7 +213,7 @@ const MAMED = (() => {
     sol: p => { const q = Math.sqrt(p.k); return { w: p.a * q, h: p.b * q }; },
     texto: p => { const q = Math.sqrt(p.k); return `${p.a * q} m por ${p.b * q} m`; },
     aviso: () => 'Misma forma quiere decir que los dos lados crecen por igual. Si cada lado se multiplica por un número, el abono se multiplica por ese número dos veces.',
-    bien: (v, p) => `Lados por ${N(v.w / p.a)}: ${v.w} por ${v.h}. El abono se multiplica por ${p.k} (${v.w * v.h} sacos) y la cerca solo por ${N(v.w / p.a)} (${2 * (v.w + v.h)} m).`,
+    bien: (v, p) => `Lados por ${N(Math.sqrt(p.k))}: ${v.w} por ${v.h}. El abono se multiplica por ${p.k} (${v.w * v.h} sacos) y la cerca solo por ${N(Math.sqrt(p.k))} (${2 * (v.w + v.h)} m).`,
     lee: v => `$${N(v.w)} \\cdot ${N(v.h)} = ${N(v.w * v.h)}$ sacos`,
     dib(v, K, p, t, mem) {
       const { x0, y0, u } = HE;
@@ -268,7 +268,7 @@ const MAMED = (() => {
       s += K.r(gx - 6, g0 - x * gu, 12, x * gu, 'fz', 2) + K.t(gx, g0 + 18, 'sacos', 's tm');
       return s + K.t(18, 226, 'un saco por metro cuadrado', 's tm', 'start');
     },
-    falla: (t, x) => { const m = areaDe(t), e = (t.e || {})[x]; return `${x < m ? `Con ${x} sacos queda tierra sin abono.` : `Sobran ${x - m} sacos.`}${e ? ` ${e}` : ''}`; },
+    falla: (t, x) => { const m = areaDe(t), e = (t.e || {})[x]; return `${x < m ? `Con ${x} sacos queda tierra sin abono.` : 'Sobran sacos: el abono se sale del cantero.'}${e ? ` ${e}` : ''}`; },
     cuenta: t => `${t.c} = ${areaDe(t)}`,
   });
 
@@ -492,7 +492,7 @@ const MAMED = (() => {
       s += K.r(x0, y - 3, n * u, 6, 'fa', 2) + K.t(x0 + 12 * u + 6, y - 8, 'vueltas', 's tm', 'end');
       return s;
     },
-    falla: (t, n) => { const m = t.L / t.c, e = (t.e || {})[n]; return `Con ${n} vueltas avanza ${piS(n * t.c)} y el camino mide ${piS(t.L)}: ${n < m ? 'se quedó corta' : 'se pasó'}.${e ? ` ${e}` : ''}`; },
+    falla: (t, n) => { const m = t.L / t.c, e = (t.e || {})[n]; return `Con ${n} vueltas ${n < m ? 'se quedó corta' : 'se pasó'}. Compara lo que avanza una vuelta (el borde de la rueda) con lo que mide el camino.${e ? ` ${e}` : ''}`; },
     cuenta: t => `\\dfrac{${piT(t.L)}}{${piT(t.c)}} = ${t.L / t.c}`,
   });
 

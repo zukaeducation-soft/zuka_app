@@ -10706,7 +10706,9 @@ const MABASE = (() => {
     logra: (v, p) => (100 + p.sube) * (100 - v.d) === 10000,
     resultado: (v, p) => `Con ${v.d} % de descuento quedó en ${N(p.base * (1 + p.sube / 100) * (1 - v.d / 100))} mil.`,
     sol: p => ({ d: 100 * p.sube / (100 + p.sube) }), texto: p => `${100 * p.sube / (100 + p.sube)} % de descuento`,
-    aviso: (v, p) => `El descuento se saca del precio ya subido, que es más grande: quitarle ${p.sube} % de ese precio le quita más de lo que subió.`,
+    aviso: (v, p) => (v.d > 100 * p.sube / (100 + p.sube)
+      ? 'Ese descuento quita más de lo que subió: el precio quedó por debajo del de antes. El descuento se saca del precio ya subido, que es más grande.'
+      : 'Ese descuento se queda corto: el precio sigue por encima del de antes. Busca qué parte del precio subido es justo lo que subió.'),
     bien: (v, p) => `${N(p.base * (1 + p.sube / 100))} · ${N(1 - v.d / 100)} = ${p.base}: el ${v.d} % del precio subido es justo lo que subió.`,
     lee: (v, p) => `$${T(p.base * (1 + p.sube / 100))} \\cdot ${T(1 - v.d / 100)} = ${T(p.base * (1 + p.sube / 100) * (1 - v.d / 100))}$`,
     dib(v, K, p, t, mem) {

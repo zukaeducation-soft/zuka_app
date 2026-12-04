@@ -108,8 +108,8 @@
       ['En «Operar por partes» un rectángulo de 3 por 4 tenía 12 cuadritos. Aquí cada cuadrito es una copa.', {}],
       ['Con 1 sabor y 1 topping hay una sola copa.', {}],
       ['Con 3 sabores, una columna de tres copas.', { a: 3 }],
-      ['Con 4 toppings, cada sabor sale cuatro veces: 3 · 4 = 12 copas.', { b: 4 }, '3 \\cdot 4 = 12'],
-      ['Si en cambio se pide una sola cosa suelta, hay 3 + 4 = 7 pedidos.', { s: 1 }, '3 + 4 = 7'],
+      ['Con 4 toppings, cada sabor sale cuatro veces: 3 · 4 = 12 copas.', { b: 4 }, '$3 \\cdot 4 = 12$'],
+      ['Si en cambio se pide una sola cosa suelta, hay 3 + 4 = 7 pedidos.', { s: 1 }, '$3 + 4 = 7$'],
     ], 'Sabor **y** topping: se multiplica. Un sabor **o** un topping solo: se suma.'),
     'Una bicicleta lleva **5** colores': xpHaz('dibujo', 'Una bicicleta lleva **5** colores, **3** sillas y un tipo de llanta: hay **45** modelos. Arrastra cuántas llantas hay.', {
       dib: llantas, v: { c: 1 }, alto: 168, metas: { c: 3 }, manijas: [man('c', 1, 6, 45, 48, 124)],
@@ -251,7 +251,7 @@
       ['En «Sumar o multiplicar casos» cada casilla tenía sus opciones, y se multiplicaban.', {}],
       ['Para el oro sirve cualquiera de los 6 finalistas.', { k: 1 }],
       ['Quien ganó el oro ya no compite por la plata: quedan 5.', { k: 2 }],
-      ['Para el bronce quedan 4: hay 6 · 5 · 4 podios.', { k: 3 }, '6 \\cdot 5 \\cdot 4 = 120'],
+      ['Para el bronce quedan 4: hay 6 · 5 · 4 podios.', { k: 3 }, '$6 \\cdot 5 \\cdot 4 = 120$'],
     ], 'Cada puesto gasta a una persona: $6 \\cdot 5 \\cdot 4 = 120$ podios.'),
     'Entre **12** personas': xpHaz('dibujo', 'Entre **5** personas se elige quien cocina y luego quien lava; nadie hace las dos. Arrastra cuántas ramas salen de cada cocinero.', {
       dib: ramas, v: { r: 1 }, alto: 186, metas: { r: 4 }, manijas: [man('r', 1, 5, 210, 25, 172)],
@@ -298,9 +298,8 @@
   });
   fija('icf-ma-azar-2', 'icf-ma-azar-1', 'icf-ma-azar-3');
   EXPLORA['icf-ma-azar-2'].practica = {
-    'Paso a paso: hallar cuántos eran': ['podio-o-comite'],
     'Antes: veces repetidas': ['fichas-iguales'],
-    'Sin orden se divide': ['torneo-cruces'],
+    'Sin orden se divide': ['podio-o-comite', 'torneo-cruces'],
     'Paso a paso: grupos sin cargos': ['jurado-bancas', 'lleva-o-deja'],
     'Paso a paso: escribir la solución': ['completa-solucion'],
     'Errores que quitan puntos': ['caza-error'],
@@ -385,7 +384,7 @@
     '^': xpMira('dibujo', 'La **ruleta nocturna** de la feria tiene 8 casillas iguales. Antes de girarla ya se puede decir qué parte de las veces saldrá oro.', { dib: ruletaMira, v: { k: 0, g: 0 }, alto: 196 }, [
       ['En «Variables y frecuencias» la frecuencia relativa era una parte del total.', {}],
       ['Aquí se pintan 3 de las 8 casillas de oro.', { k: 3 }],
-      ['Cada casilla es igual de posible: el oro es 3 de 8 casos.', {}, '\\tfrac38'],
+      ['Cada casilla es igual de posible: el oro es 3 de 8 casos.', {}, '$\\tfrac38$'],
       ['Al girarla 80 veces, la frecuencia del oro queda cerca de 3/8.', { g: 1 }],
       ['La probabilidad dice qué parte de las veces se espera.', {}],
     ], 'Probabilidad: casos que sirven entre casos posibles, todos igual de probables.'),
@@ -434,7 +433,7 @@
     'Paso a paso: dos urnas parejas': ['urnas-parejas'],
     'Paso a paso: la tabla de dos dados': ['dados-suma'],
     'Paso a paso: lo que falta': ['chinche-mil'],
-    'Paso a paso: sumar los que sirven': ['rifa-minima', 'completa-solucion'],
+    'Paso a paso: comparar dos urnas': ['rifa-minima', 'completa-solucion'],
     'Errores que quitan puntos': ['caza-error'],
   };
 
@@ -515,8 +514,8 @@
     '^': xpMira('dibujo', 'La **libreta de doble entrada** reparte a 40 estudiantes en cuatro casillas: jornada y bus. Mira cómo cambia la respuesta según el total de abajo.', { dib: libreta, v: { f: 0 }, alto: 186 }, [
       ['En «Probabilidad simple» se dividían los casos que sirven entre todos los casos.', {}],
       ['La libreta reparte a los 40 estudiantes por jornada y por bus.', { f: 1 }],
-      ['Entre todos, usar bus es 16 de 40.', { f: 2 }, '\\tfrac{16}{40}'],
-      ['Pero entre los de la tarde es 10 de 15: cambió el total de abajo.', { f: 3 }, '\\tfrac{10}{15}'],
+      ['Entre todos, usar bus es 16 de 40.', { f: 2 }, '$\\tfrac{16}{40}$'],
+      ['Pero entre los de la tarde es 10 de 15: cambió el total de abajo.', { f: 3 }, '$\\tfrac{10}{15}$'],
       ['La pregunta «¿sobre quiénes?» decide qué va abajo.', {}],
     ], 'El total de abajo es el grupo entre el que se escoge.'),
     'De 30 trabajan 12 de noche': xpHaz('dibujo', 'De **30** empleados, **12** son de noche. Arrastra cuántos de la noche van en moto hasta que, **entre los de la noche**, moto valga $\\tfrac14$.', {

@@ -337,18 +337,18 @@
     L.practica = { ...L.practica, ...juegos };
   };
   practica('icf-ma-base-1', {
-    'Paso a paso: ubicar en la recta': ['ciudad-mas-fria'], 'Paso a paso: varios cambios seguidos': ['extracto-roto'],
+    'Paso a paso: ubicar en la recta': ['ciudad-mas-fria'], 'Paso a paso: varios cambios seguidos': [], 'Restar es al revés': ['extracto-roto'],
     'Paso a paso: armar un viaje': ['ascensor-ordenes'], 'Paso a paso: elegir salto y veces': ['tanque-del-pasado'],
     'Paso a paso: producto y suma': ['caja-fuerte-signos'],
   });
   practica('icf-ma-base-2', {
-    'Paso a paso: cortar en partes iguales': ['pizza-para-dos'], 'Paso a paso: simplificar y agrandar': ['jarras-iguales'],
+    'Paso a paso: cortar en partes iguales': [], 'Paso a paso: hallar el pedazo común': ['pizza-para-dos'], 'Paso a paso: simplificar y agrandar': ['jarras-iguales'],
     'Paso a paso: una fracción en medio': ['cucharadas-exactas'], 'Paso a paso: restar pedazos': ['jarra-completa'],
     'Paso a paso: la parte de una parte': ['bandeja-galletas'],
   });
   practica('icf-ma-base-3', {
     'Paso a paso: decimales en la recta': ['pesas-decimales'], 'Paso a paso: hacia dónde y cuánto': ['bascula-dos-pantallas'],
-    'Paso a paso: 10 %, 5 % y 1 %': ['sala-y-cien'], 'Paso a paso: armar un porcentaje': ['arriendo-de-antes'],
+    'Paso a paso: 10 %, 5 % y 1 %': ['sala-y-cien'], 'Paso a paso: armar un porcentaje': [], 'Más difícil: volver al precio de antes': ['arriendo-de-antes'],
     'Paso a paso: dos cambios seguidos': ['descuento-que-devuelve'],
   });
   practica('icf-ma-base-4', {

@@ -55,7 +55,7 @@ const MAEC = (() => {
     },
     sol: p => ({ qa: p.c, qb: p.b, qc: p.c, qd: p.b }),
     texto: p => `cada caja pesa ${p.x}`,
-    aviso: (v, p) => `Quita lo mismo de los dos platos: ${p.c === 1 ? 'una caja' : `${p.c} cajas`} de cada lado deja las cajas solo a la izquierda, y ${p.b} pesas de cada lado deja las pesas solo a la derecha.`,
+    aviso: () => 'Quita lo mismo de los dos platos, cajas de los dos lados y pesas de los dos lados, hasta dejar las cajas solas en un plato y las pesas solas en el otro.',
     bien: (v, p) => { const q = quedan(v, p), k = q.A || q.C, m = q.D || q.B; return `Lo mismo en los dos platos: ${k} ${k === 1 ? 'caja pesa' : 'cajas pesan'} ${m}, así que cada caja pesa ${N(m / k)}.`; },
     lee: (v, p) => { const q = quedan(v, p); return `$${expr(p.a, p.b)} = ${expr(p.c, p.d)} \\;\\to\\; ${expr(q.A, q.B)} = ${expr(q.C, q.D)}$`; },
     dib(v, K, p, t, mem) {

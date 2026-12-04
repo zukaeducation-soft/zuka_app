@@ -56,10 +56,11 @@
   const datoRaro = (v, K) => {
     const X = x => 30 + x * 13;
     let h = regla(K, X, 150, 0, 22, 1, 4);
-    [4, 5, 5, 6].forEach((x, i) => { h += K.c(X(x), 136 - i * 12, 5, 'fa'); });
+    const pila = {};
+    [4, 4, 5, 5, 6, 6].forEach(x => { const k = pila[x] = (pila[x] || 0) + 1; h += K.c(X(x), 136 - (k - 1) * 12, 5, 'fa'); });
     h += K.f(v.r, K.c(X(20), 136, 6, 'fF') + K.t(X(20), 118, 'dato raro', 's tf'));
     h += K.f(v.m, K.l(X(5), 50, X(5), 160, 'lg') + K.t(X(5), 44, 'mediana 5', 's tg'));
-    h += K.f(v.p, K.l(X(8), 70, X(8), 160, 'lo d') + K.t(X(8) + 6, 66, 'promedio 8', 's to', 'start'));
+    h += K.f(v.p, K.l(X(50 / 7), 70, X(50 / 7), 160, 'lo d') + K.t(X(50 / 7) + 6, 66, 'promedio 7.1', 's to', 'start'));
     return h + K.f(v.c, K.r(X(4), 172, X(6) - X(4), 12, 'fg', 3) + K.t(170, 200, 'cuartiles: no les importa el raro', 's tg'));
   };
   xpCambia('icf-ma-dispersion-1', {
@@ -76,9 +77,9 @@
       manijas: [{ k: 's', min: 1, max: 5, paso: 1, cara: 'h', en: v => [40 + (6 + v.s) * 22, 168], de: x => (x - 40) / 22 - 6 }],
       lee: v => `$\\tfrac{${v.s}^2 + ${v.s}^2}{2} = ${v.s * v.s}$`, dice: v => `Cada flecha está a ${v.s} del centro.` }, 'La varianza promedia los cuadrados de las distancias; la desviación es su raíz y vuelve a las unidades de los datos.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: un solo dato raro infla el promedio y la desviación. La mediana y los cuartiles casi no se mueven: por eso se usan en cajas.', { dib: datoRaro, v: { r: 0, m: 0, p: 0, c: 0 }, alto: 206 }, [
-      ['Cuatro tiros juntos y uno muy lejos, en veinte.', { r: 1 }],
+      ['Seis tiros juntos y uno muy lejos, en veinte.', { r: 1 }],
       ['La mediana sigue en cinco: el raro solo cuenta como uno más a la derecha.', { m: 1 }],
-      ['El promedio salta hasta ocho: el raro lo arrastra.', { p: 1 }],
+      ['El promedio salta de cinco a más de siete: el raro lo arrastra.', { p: 1 }],
       ['Los cuartiles miran posiciones, no tamaños: la caja casi no cambia.', { c: 1 }],
     ], 'Contra datos raros, la mediana y los cuartiles resisten mejor que el promedio.'), prepara: 'icf-ma-dispersion-2' },
   });
@@ -151,7 +152,7 @@
       lee: v => `$Q_1 = ${v.a},\\ Q_3 = ${v.b},\\ Q_3 - Q_1 = ${v.b - v.a}$`, dice: () => 'Mitad de abajo: 2, 4, 5, 7, 8. Mitad de arriba: 11, 12, 14, 15, 17.' }, 'La caja va de Q1 a Q3; su largo, Q3 − Q1, es el rango intercuartílico.'),
     'Datos: 1, 4, 4, 7, 8, 10 y 13': xpHaz('dibujo', 'Cinco piezas: 2, 3, 5, 6 y una defectuosa. Arrastra la defectuosa hasta que el promedio llegue a 9; mira la mediana.', { dib: raroFabrica, v: { x: 9 }, metas: { x: 29 }, alto: 176,
       manijas: [{ k: 'x', min: 6, max: 40, paso: 1, cara: 'h', en: v => [20 + v.x * 7.5, 136], de: x => (x - 20) / 7.5 }],
-      lee: v => `$\\tfrac{16 + ${v.x}}{5} = ${N((16 + v.x) / 5)}$`, dice: () => 'La mediana sigue en 5 aunque la pieza se vaya lejos.' }, 'Un dato raro arrastra el promedio; la mediana y la caja casi no se mueven.'),
+      lee: v => `$\\tfrac{16 + ${v.x}}{5} = ${N((16 + v.x) / 5)}$`, dice: () => 'La mediana sigue en 5 aunque la pieza se vaya lejos.' }, 'Un dato raro arrastra el promedio; la mediana no se mueve.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: hasta aquí, una variable a la vez. Si se mide a la vez el largo y el peso, la pregunta es si suben juntos: la correlación.', { dib: dosVariables, v: { u: 0, n: 0, r: 0 }, alto: 214 }, [
       ['Con una sola medida, la caja resume todo.', { u: 1 }],
       ['Con dos medidas por pieza, cada pieza es un punto.', { n: 1 }],

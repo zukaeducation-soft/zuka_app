@@ -199,6 +199,14 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   explicación: un aparato reconocible con piezas que pertenecen al mecanismo (en `empuje`, cada pesa del carrito es 1 kg). Muestra
   en `icf-cn-movimiento-2`; **espera el visto bueno del usuario** para pasar más lecciones (lista en la spec). Para abrir un paso
   suelto en el navegador: `XP_MEM[id] = { memo: {}, estados: [], hechos: […], i }` antes de `startLesson`.
+- **Matemáticas del Preicfes revisada y con atmósfera** (pedido del 2026-12-04, spec `2026-12-04-matematicas-lista`, pruebas
+  `tests/atmosfera.test.js`): primer componente de la revisión de contenido para usar el curso con estudiantes reales. Método: un
+  revisor por mundo resuelve todo sin mirar la clave, verifica la explicación armada y corrige lo claramente mal (ninguna clave
+  estaba equivocada; unas 60 correcciones de avisos, enunciados y orden). Lo que quedó apuntado está en la sección 3 de la spec.
+  Diseño: `js/explora-atmosfera.js` (`ATM`, después de `explora-viva.js`) pone detrás de la explicación un **motivo propio por
+  mundo**, a línea fina, que se mueve despacio y se corre al pasar de paso; en `icf-ma-` la cuenta
+  va en un visor. Mundo nuevo de Matemáticas = su motivo en `ATM.motivos` (la prueba lo exige). Siguen Ciencias, Inglés, Lectura
+  y Sociales con el mismo método.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

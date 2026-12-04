@@ -97,7 +97,7 @@
     desde: [
       ['Desde cero: la letra y despejar',
         xpMira('dibujo', 'Antes de plantear: una **letra** es una caja cerrada que guarda un número que todavía no sabemos.', { dib: caja, v: { n: 0, r: 0, k: 0, t: '' }, alto: 160 }, [
-          ['En «De la situación a la ecuación» viste que una letra representa lo que no se sabe.', {}],
+          ['En matemáticas, una letra representa lo que todavía no se sabe.', {}],
           ['Aquí la letra es una caja cerrada: adentro hay dulces que no vemos.', { t: 'x = ¿cuántos hay?' }],
           ['La caja y tres dulces sueltos pesan como once dulces.', { n: 3, r: 11, t: 'x + 3 = 11' }],
           ['Despejar es dejar sola la caja: se quitan tres dulces de cada lado.', { n: 0, r: 8, t: 'x = 11 − 3' }],
@@ -171,7 +171,7 @@
     desde: [
       ['Desde cero: dos pistas a la vez',
         xpMira('dibujo', 'Un **sistema** son dos pistas que deben cumplirse al mismo tiempo. Cada pista es una recta.', { dib: cruce, v: { a: 0, b: 0, p: 0, t: '' }, alto: 190 }, [
-          ['En «Comparar planes» viste que dos rectas se cruzan donde los planes cuestan igual.', {}],
+          ['Cada pista se puede dibujar como una recta en el plano.', {}],
           ['Pista uno: dos números suman diez. Hay muchas parejas.', { a: 1 }],
           ['Pista dos: el primero tiene cuatro más. También hay muchas.', { b: 1 }],
           ['Solo una pareja cumple las dos: donde se cruzan.', { p: 1, t: '(7, 3)' }],

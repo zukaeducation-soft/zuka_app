@@ -174,8 +174,8 @@ const MAFORMA = (() => {
   const CC = { A: [64, 176], u: 10 };
   const ccB = p => [CC.A[0] + p.c * CC.u, CC.A[1]];
   const giros = (x, p) => {
-    if (x <= p.c - p.a) return [90, 90];
-    if (x >= p.c + p.a) return [0, 180];
+    if (x < p.c - p.a) return [90, 90];
+    if (x >= p.c + p.a || x === p.c - p.a) return [0, 180];
     const cA = (p.a * p.a + p.c * p.c - x * x) / (2 * p.a * p.c), cB = (x * x + p.c * p.c - p.a * p.a) / (2 * x * p.c);
     return [Math.acos(cA) * 180 / Math.PI, 180 - Math.acos(cB) * 180 / Math.PI];
   };
@@ -187,8 +187,8 @@ const MAFORMA = (() => {
     asas: () => [{ k: 'x', min: 1, max: 14, paso: 1, teclaH: true, cara: XG.asa.h, en: (v, p) => [ccB(p)[0] + v.x * CC.u, CC.A[1]], de: (x, y, v, p) => (x - ccB(p)[0]) / CC.u }],
     logra: (v, p) => v.x === p.c - p.a + 1,
     resultado: (v, p) => {
-      if (v.x <= p.c - p.a) return `Con ${v.x} no se alcanzan: arriba queda un hueco.`;
-      if (v.x >= p.c + p.a) return `Con ${v.x} se acuestan sobre la base: queda una línea, no un triángulo.`;
+      if (v.x < p.c - p.a) return `Con ${v.x} no se alcanzan: arriba queda un hueco.`;
+      if (v.x >= p.c + p.a || v.x === p.c - p.a) return `Con ${v.x} se acuestan sobre la base: queda una línea, no un triángulo.`;
       return v.x === p.c - p.a + 1 ? `Con ${v.x} se juntan arriba: el marco cierra.` : `Con ${v.x} el marco cierra, pero una varilla más corta también cerraría.`;
     },
     sol: p => ({ x: p.c - p.a + 1 }), texto: p => `una varilla de ${p.c - p.a + 1}`,

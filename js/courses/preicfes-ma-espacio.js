@@ -23,7 +23,7 @@ PI_MUNDOS.push((() => {
       { q: 'El viento cambió: gira la veleta contra el reloj hasta la silueta punteada.', b: 90, g: 270 },
       { q: 'Otra ráfaga: lleva la veleta, contra el reloj, a la silueta punteada.', b: 0, g: 135 },
       { q: 'Una ráfaga más: gira la veleta contra el reloj hasta taparla con la silueta.', b: 225, g: 180 }] },
-      'Tres cuartos de vuelta son $270^\\circ$; media vuelta y un octavo, $135^\\circ$; y media vuelta, $180^\\circ$.', 'Cuenta cuartos de vuelta desde donde apunta el mástil hasta la silueta, siempre subiendo desde la derecha.'),
+      'Tres cuartos de vuelta son $270^\\circ$; un cuarto de vuelta y un octavo, $135^\\circ$; y media vuelta, $180^\\circ$.', 'Cuenta cuartos de vuelta desde donde apunta el mástil hasta la silueta, siempre subiendo desde la derecha.'),
     sol('A $(2, 5)$ se refleja en el eje x y después se traslada 3 a la izquierda.', ['Al reflejar, la y cambia de signo: $(2,$ [[−5]]$)$', 'Al trasladar, $x = 2 - 3 =$ [[−1]]', 'Queda en el cuadrante [[tercero]]'], ['5', '1', 'segundo'], 'Queda en $(-1, -5)$: x y y negativas.', 'Haz un movimiento a la vez.'),
     err('Se aplica una homotecia de centro en el origen y factor 2 a $(3, -4)$.', ['Se multiplica cada coordenada por 2', 'Queda $(6, -8)$', 'La distancia al origen pasa de 5 a 7'], 2, ['La distancia al origen pasa de 5 a 10', 'La distancia al origen sigue en 5', 'La distancia al origen pasa de 5 a 25'], 'Todas las distancias al centro se multiplican por 2.', '¿Qué les hace la homotecia a las distancias?'),
     opc('Al girar 180° alrededor del origen el punto $(-5, 2)$, queda en:', ['$(5, 2)$', '$(5, -2)$', '$(-5, -2)$', '$(2, -5)$'], 1, 'En una media vuelta cambian los dos signos.', 'Media vuelta: pasa al lado opuesto del origen.'),

@@ -138,7 +138,7 @@ const MAARG = (() => {
       return s + K.f(f, K.t(280, 128, `rojo: ${3 * v.a}°`, ok ? 'b to' : 'b tf') + K.t(280, 148, 'de 360°', 's tm') + K.t(280, 170, `${3 * v.a} ÷ 360 = ${N(3 * v.a / 360)}`, 's'));
     },
     aviso: (v, p) => `Los rojos ocupan ${3 * v.a}° de 360°: la fracción la decide el ángulo. Para ${p.num} de cada ${p.den}, entre los tres deben llenar esa parte de la vuelta.`,
-    bien: (v, p) => `Tres sectores de ${v.a}° son ${3 * v.a}°, ${p.num} de cada ${p.den} vueltas: contar sectores no basta, pesa su ángulo.`,
+    bien: (v, p) => `Tres sectores de ${v.a}° son ${3 * v.a}° de 360°: el rojo sale ${p.num} de cada ${p.den} veces. Contar sectores no basta, pesa su ángulo.`,
     lee: v => `$P(\\text{rojo}) = \\tfrac{${3 * v.a}}{360}$`,
   });
 
@@ -420,7 +420,7 @@ const MAARG = (() => {
       }
       return s;
     },
-    falla: (t, x) => (x < t.r ? `Con ${x} la frase todavía se cumple: prueba más arriba.` : `Revisa: ¿${x} cumple la condición y falla la conclusión? ¿Hay uno menor que lo haga?`),
+    falla: (t, x) => (x < t.r ? `Con ${x} la frase no cae: no cumple la condición o sí cumple la conclusión. Prueba más arriba.` : `Revisa: ¿${x} cumple la condición y falla la conclusión? ¿Hay uno menor que lo haga?`),
     cuenta: t => t.c,
   });
 
@@ -609,7 +609,7 @@ const MAARG = (() => {
       if (f > 0) { const y = 20 + 140 * Math.min(1, f * 1.3); s += K.r(K7x(x) - 10, y - 14, 20, 14, f >= 1 ? (x === t.r ? 'bien' : 'mal') : 'fo', 3); }
       return s;
     },
-    falla: (t, x) => (x < t.r ? 'Se puede llegar más lejos: lleva los demás al otro extremo.' : 'Ahí ya no cabe: revisa la condición con ese número.'),
+    falla: (t, x) => ((/mínimo/.test(t.q) ? x > t.r : x < t.r) ? 'Se puede llegar más lejos: lleva los demás al otro extremo.' : 'Ahí ya no cabe: revisa la condición con ese número.'),
     cuenta: t => t.c,
   });
 

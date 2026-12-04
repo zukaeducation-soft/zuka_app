@@ -399,7 +399,7 @@ const MACUR = (() => {
       if (Math.abs(h - p.y) > 1e-9) return `A ${v.g}° la altura es ${p.c} + ${p.r} · sen ${v.g}° = ${N(h)} m, no ${p.y}.`;
       return `A ${v.g}° está a ${p.y} m, pero ${Math.cos(rad(v.g)) > 0 ? 'subiendo: todavía no ha pasado por arriba' : 'bajando'}. Busca el otro lugar con la misma altura.`;
     },
-    bien: (v, p) => `Le faltan ${p.y - p.c} m sobre el centro, de un radio de ${p.r}: sen θ = ${N((p.y - p.c) / p.r)}. Eso pasa a ${180 - cbSol(p)}° (subiendo) y a ${cbSol(p)}° (bajando, después de la cima).`,
+    bien: (v, p) => `Está ${p.y - p.c} m por encima del centro, con un radio de ${p.r}: sen θ = ${N((p.y - p.c) / p.r)}. Eso pasa a ${180 - cbSol(p)}° (subiendo) y a ${cbSol(p)}° (bajando, después de la cima).`,
   });
 
   // 4 · El tambor registrador: la manivela pinta una onda. Se ajustan su radio (la amplitud) y lo que tarda una vuelta (el

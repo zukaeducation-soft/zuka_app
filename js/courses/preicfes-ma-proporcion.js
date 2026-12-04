@@ -74,7 +74,7 @@ PI_MUNDOS.push((() => {
     ['El valor de uno', 'En una directa, halla lo que vale una unidad y multiplica.'],
     ['El trabajo total', 'En una inversa, 6 obreros en 10 días son 60 días de trabajo: ese total no cambia.'],
     ['Con tres cantidades', 'Si cambian máquinas, horas y piezas, halla lo que hace una máquina en una hora.']), [
-    x('cuadrilla-plazo', '**5** obreros, trabajando **8** horas al día, levantan un muro en **9** días. Hay que terminar otro igual en **4** días, con jornadas de **6 a 9** horas y como máximo **12** obreros. Arma la cuadrilla y empieza la obra. Tienes tres intentos.', { o: 5, h: 8, d: 9, plazo: 4, nmax: 12, hmin: 6, hmax: 9 },
+    x('cuadrilla-plazo', '**5** obreros, trabajando **8** horas al día, levantan un muro en **9** días. Hay que terminar otro igual en **4** días exactos, con jornadas de **6 a 9** horas y como máximo **12** obreros. Arma la cuadrilla y empieza la obra. Tienes tres intentos.', { o: 5, h: 8, d: 9, plazo: 4, nmax: 12, hmin: 6, hmax: 9 },
       'El muro pide $5 \\cdot 8 \\cdot 9 = 360$ horas de obrero; en 4 días son 90 por día: 10 obreros de 9 horas. Con 6 horas harían falta 15, más de los que hay.', 'Cuenta el trabajo total en horas de obrero; ese total no cambia aunque cambie el equipo.'),
     x('bascula-mango', 'En el mercado, **3** kilos de mango cuestan **12** mil. Tienes **30** mil. Pon en la báscula todo el mango que alcanzas a pagar.', { kg: 3, precio: 12, paga: 30, max: 12 },
       'Un kilo vale $12 \\div 3 = 4$ mil: con 30 mil alcanzan $30 \\div 4 = 7.5$ kg.', 'Halla primero cuánto vale un solo kilo de mango en ese puesto.'),
@@ -131,7 +131,7 @@ PI_MUNDOS.push((() => {
       ['500 dólares son $500 \\cdot 4\\,200 =$ [[2 100 000]] pesos', 'Como es más que 1 800 000, [[sí]] le alcanza', 'Le sobran [[300 000]] pesos'], ['no', '210 000', '3 900 000'],
       'Se multiplica por la tasa para pasar a pesos: 2 100 000. Al pagar 1 800 000 le quedan 300 000.', 'Pasa los dólares a pesos antes de comparar.'),
     err('Un ciclista recorre 30 km en 1 hora y 15 minutos. ¿Cuál es su velocidad media?',
-      ['La velocidad es distancia entre tiempo', '1 hora y 15 minutos son 1.15 horas', 'La velocidad es $30 \\div 1.15 \\approx 26$ km/h'], 1,
+      ['La velocidad es distancia entre tiempo', '1 hora y 15 minutos son 1.15 horas', 'La velocidad es 30 dividido entre ese número de horas'], 1,
       ['1 hora y 15 minutos son 1.25 horas', '1 hora y 15 minutos son 1.5 horas', '1 hora y 15 minutos son 75 horas'],
       '15 minutos son un cuarto de hora: 0.25. La velocidad es $30 \\div 1.25 = 24$ km/h.', '¿Qué fracción de una hora son 15 minutos?'),
     opc('Un paquete A de 400 g de café cuesta 12 000 pesos y un paquete B de 250 g cuesta 8 000. Según el precio por gramo, es correcto afirmar que:',

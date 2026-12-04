@@ -439,7 +439,7 @@
       manijas: [{ k: 'n', min: 0, max: 7, paso: 1, cara: 'h', en: v => [34 + v.n * 38, 120], de: x => (x - 34) / 38 }],
       lee: v => `$10^{${v.n}} = ${mil(10 ** v.n)}$`, dice: () => 'Cuenta los ceros: cada salto añade uno.' }, '$\\log_{10} 100\\,000 = 5$: el logaritmo cuenta los saltos.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: en las gráficas de datos verás este crecimiento. Lo que se duplica no sube en escalera: empieza despacio y se dispara.', { dib: datos, v: { m: 0, l: 0, e: 0, s: 0 }, alto: 206 }, [
-      ['Un histograma de un cultivo, día por día: barras que se duplican.', { m: 1 }],
+      ['Una gráfica de barras de un cultivo, día por día: barras que se duplican.', { m: 1 }],
       ['Lo que suma lo mismo cada día dibuja una línea recta.', { l: 1 }],
       ['Lo que se duplica empieza por debajo y después la pasa.', { e: 1 }],
       ['Así se reconoce una exponencial en los datos, sin hacer la cuenta.', { s: 1 }],
@@ -812,18 +812,18 @@
   // ═════════════ 3 · Escoger y comparar gráficas: la sala de redacción ═════════════
   const sala = (v, K) => {
     let s = K.r(14, 10, 312, 34, 'fc', 6) + K.t(26, 32, '«Norte triplica a Sur»', 'b', 'start');
-    const b = v.r > 0.5 ? 0 : 100, Y = q => 170 - (q - b) / (220 - b) * 110;
+    const b = v.r > 0.5 ? 0 : 120, Y = q => 170 - (q - b) / (220 - b) * 110;
     s += K.l(60, 170, 300, 170, 'lm') + K.t(54, 174, b, 's tm', 'end');
     [[150, 'Sur'], [210, 'Norte']].forEach(([q, nm], i) => { s += K.r(100 + i * 100, Y(q), 60, 170 - Y(q), 'fa', 0) + K.t(130 + i * 100, 188, nm, 's'); });
     if (b) s += K.pl([[54, 164], [60, 160], [66, 168]], 'lf');
-    s += K.f(v.o, K.t(316, 80, 'el eje', 's tf', 'end') + K.t(316, 96, 'empieza en 100', 's tf', 'end'));
+    s += K.f(v.o, K.t(316, 80, 'el eje', 's tf', 'end') + K.t(316, 96, 'empieza en 120', 's tf', 'end'));
     return s + K.f(v.r * v.c, K.t(170, 214, 'desde 0: Norte es 1.4 veces Sur', 's to'));
   };
   xpCambia('icf-ma-frecuencias-3', {
     '^': [
       mira('En la sala de redacción del periódico escolar, una gráfica puede decir la verdad o exagerarla.', sala, { o: 0, r: 0, c: 0 }, 222, [
         ['El titular dice que Norte triplica a Sur, y la gráfica parece darle la razón.', {}],
-        ['Pero el eje no empieza en 0: empieza en 100.', { o: 1 }],
+        ['Pero el eje no empieza en 0: empieza en 120.', { o: 1 }],
         ['Se repara el eje: desde 0, cada barra mide su dato completo.', { o: 1, r: 1 }],
         ['Ahora se ve la verdad: 210 frente a 150 es 1.4 veces, no 3.', { o: 1, r: 1, c: 1 }],
       ], 'Una gráfica honesta empieza sus barras en 0 y avanza lo mismo en cada raya.'),
@@ -1163,10 +1163,11 @@
   const datoRaro = (v, K) => {
     const X = x => 30 + x * 13;
     let h = regla(K, X, 150, 0, 22, 1, 4);
-    [4, 5, 5, 6].forEach((x, i) => { h += K.c(X(x), 136 - i * 12, 5, 'fa'); });
+    const pila = {};
+    [4, 4, 5, 5, 6, 6].forEach(x => { const k = pila[x] = (pila[x] || 0) + 1; h += K.c(X(x), 136 - (k - 1) * 12, 5, 'fa'); });
     h += K.f(v.r, K.c(X(20), 136, 6, 'fF') + K.t(X(20), 118, 'dato raro', 's tf'));
     h += K.f(v.m, K.l(X(5), 50, X(5), 160, 'lg') + K.t(X(5), 44, 'mediana 5', 's tg'));
-    h += K.f(v.p, K.l(X(8), 70, X(8), 160, 'lo d') + K.t(X(8) + 6, 66, 'promedio 8', 's to', 'start'));
+    h += K.f(v.p, K.l(X(50 / 7), 70, X(50 / 7), 160, 'lo d') + K.t(X(50 / 7) + 6, 66, 'promedio 7.1', 's to', 'start'));
     return h + K.f(v.c, K.r(X(4), 172, X(6) - X(4), 12, 'fg', 3) + K.t(170, 200, 'cuartiles: no les importa el raro', 's tg'));
   };
   xpCambia('icf-ma-dispersion-1', {
@@ -1183,9 +1184,9 @@
       manijas: [{ k: 's', min: 1, max: 5, paso: 1, cara: 'h', en: v => [40 + (6 + v.s) * 22, 168], de: x => (x - 40) / 22 - 6 }],
       lee: v => `$\\tfrac{${v.s}^2 + ${v.s}^2}{2} = ${v.s * v.s}$`, dice: v => `Cada flecha está a ${v.s} del centro.` }, 'La varianza promedia los cuadrados de las distancias; la desviación es su raíz y vuelve a las unidades de los datos.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: un solo dato raro infla el promedio y la desviación. La mediana y los cuartiles casi no se mueven: por eso se usan en cajas.', { dib: datoRaro, v: { r: 0, m: 0, p: 0, c: 0 }, alto: 206 }, [
-      ['Cuatro tiros juntos y uno muy lejos, en veinte.', { r: 1 }],
+      ['Seis tiros juntos y uno muy lejos, en veinte.', { r: 1 }],
       ['La mediana sigue en cinco: el raro solo cuenta como uno más a la derecha.', { m: 1 }],
-      ['El promedio salta hasta ocho: el raro lo arrastra.', { p: 1 }],
+      ['El promedio salta de cinco a más de siete: el raro lo arrastra.', { p: 1 }],
       ['Los cuartiles miran posiciones, no tamaños: la caja casi no cambia.', { c: 1 }],
     ], 'Contra datos raros, la mediana y los cuartiles resisten mejor que el promedio.'), prepara: 'icf-ma-dispersion-2' },
   });
@@ -1258,7 +1259,7 @@
       lee: v => `$Q_1 = ${v.a},\\ Q_3 = ${v.b},\\ Q_3 - Q_1 = ${v.b - v.a}$`, dice: () => 'Mitad de abajo: 2, 4, 5, 7, 8. Mitad de arriba: 11, 12, 14, 15, 17.' }, 'La caja va de Q1 a Q3; su largo, Q3 − Q1, es el rango intercuartílico.'),
     'Datos: 1, 4, 4, 7, 8, 10 y 13': xpHaz('dibujo', 'Cinco piezas: 2, 3, 5, 6 y una defectuosa. Arrastra la defectuosa hasta que el promedio llegue a 9; mira la mediana.', { dib: raroFabrica, v: { x: 9 }, metas: { x: 29 }, alto: 176,
       manijas: [{ k: 'x', min: 6, max: 40, paso: 1, cara: 'h', en: v => [20 + v.x * 7.5, 136], de: x => (x - 20) / 7.5 }],
-      lee: v => `$\\tfrac{16 + ${v.x}}{5} = ${N((16 + v.x) / 5)}$`, dice: () => 'La mediana sigue en 5 aunque la pieza se vaya lejos.' }, 'Un dato raro arrastra el promedio; la mediana y la caja casi no se mueven.'),
+      lee: v => `$\\tfrac{16 + ${v.x}}{5} = ${N((16 + v.x) / 5)}$`, dice: () => 'La mediana sigue en 5 aunque la pieza se vaya lejos.' }, 'Un dato raro arrastra el promedio; la mediana no se mueve.'),
     '$': { ...xpMira('dibujo', 'Lo que viene: hasta aquí, una variable a la vez. Si se mide a la vez el largo y el peso, la pregunta es si suben juntos: la correlación.', { dib: dosVariables, v: { u: 0, n: 0, r: 0 }, alto: 214 }, [
       ['Con una sola medida, la caja resume todo.', { u: 1 }],
       ['Con dos medidas por pieza, cada pieza es un punto.', { n: 1 }],
@@ -1443,8 +1444,8 @@
       ['En «Operar por partes» un rectángulo de 3 por 4 tenía 12 cuadritos. Aquí cada cuadrito es una copa.', {}],
       ['Con 1 sabor y 1 topping hay una sola copa.', {}],
       ['Con 3 sabores, una columna de tres copas.', { a: 3 }],
-      ['Con 4 toppings, cada sabor sale cuatro veces: 3 · 4 = 12 copas.', { b: 4 }, '3 \\cdot 4 = 12'],
-      ['Si en cambio se pide una sola cosa suelta, hay 3 + 4 = 7 pedidos.', { s: 1 }, '3 + 4 = 7'],
+      ['Con 4 toppings, cada sabor sale cuatro veces: 3 · 4 = 12 copas.', { b: 4 }, '$3 \\cdot 4 = 12$'],
+      ['Si en cambio se pide una sola cosa suelta, hay 3 + 4 = 7 pedidos.', { s: 1 }, '$3 + 4 = 7$'],
     ], 'Sabor **y** topping: se multiplica. Un sabor **o** un topping solo: se suma.'),
     'Una bicicleta lleva **5** colores': xpHaz('dibujo', 'Una bicicleta lleva **5** colores, **3** sillas y un tipo de llanta: hay **45** modelos. Arrastra cuántas llantas hay.', {
       dib: llantas, v: { c: 1 }, alto: 168, metas: { c: 3 }, manijas: [man('c', 1, 6, 45, 48, 124)],
@@ -1586,7 +1587,7 @@
       ['En «Sumar o multiplicar casos» cada casilla tenía sus opciones, y se multiplicaban.', {}],
       ['Para el oro sirve cualquiera de los 6 finalistas.', { k: 1 }],
       ['Quien ganó el oro ya no compite por la plata: quedan 5.', { k: 2 }],
-      ['Para el bronce quedan 4: hay 6 · 5 · 4 podios.', { k: 3 }, '6 \\cdot 5 \\cdot 4 = 120'],
+      ['Para el bronce quedan 4: hay 6 · 5 · 4 podios.', { k: 3 }, '$6 \\cdot 5 \\cdot 4 = 120$'],
     ], 'Cada puesto gasta a una persona: $6 \\cdot 5 \\cdot 4 = 120$ podios.'),
     'Entre **12** personas': xpHaz('dibujo', 'Entre **5** personas se elige quien cocina y luego quien lava; nadie hace las dos. Arrastra cuántas ramas salen de cada cocinero.', {
       dib: ramas, v: { r: 1 }, alto: 186, metas: { r: 4 }, manijas: [man('r', 1, 5, 210, 25, 172)],
@@ -1633,9 +1634,8 @@
   });
   fija('icf-ma-azar-2', 'icf-ma-azar-1', 'icf-ma-azar-3');
   EXPLORA['icf-ma-azar-2'].practica = {
-    'Paso a paso: hallar cuántos eran': ['podio-o-comite'],
     'Antes: veces repetidas': ['fichas-iguales'],
-    'Sin orden se divide': ['torneo-cruces'],
+    'Sin orden se divide': ['podio-o-comite', 'torneo-cruces'],
     'Paso a paso: grupos sin cargos': ['jurado-bancas', 'lleva-o-deja'],
     'Paso a paso: escribir la solución': ['completa-solucion'],
     'Errores que quitan puntos': ['caza-error'],
@@ -1720,7 +1720,7 @@
     '^': xpMira('dibujo', 'La **ruleta nocturna** de la feria tiene 8 casillas iguales. Antes de girarla ya se puede decir qué parte de las veces saldrá oro.', { dib: ruletaMira, v: { k: 0, g: 0 }, alto: 196 }, [
       ['En «Variables y frecuencias» la frecuencia relativa era una parte del total.', {}],
       ['Aquí se pintan 3 de las 8 casillas de oro.', { k: 3 }],
-      ['Cada casilla es igual de posible: el oro es 3 de 8 casos.', {}, '\\tfrac38'],
+      ['Cada casilla es igual de posible: el oro es 3 de 8 casos.', {}, '$\\tfrac38$'],
       ['Al girarla 80 veces, la frecuencia del oro queda cerca de 3/8.', { g: 1 }],
       ['La probabilidad dice qué parte de las veces se espera.', {}],
     ], 'Probabilidad: casos que sirven entre casos posibles, todos igual de probables.'),
@@ -1769,7 +1769,7 @@
     'Paso a paso: dos urnas parejas': ['urnas-parejas'],
     'Paso a paso: la tabla de dos dados': ['dados-suma'],
     'Paso a paso: lo que falta': ['chinche-mil'],
-    'Paso a paso: sumar los que sirven': ['rifa-minima', 'completa-solucion'],
+    'Paso a paso: comparar dos urnas': ['rifa-minima', 'completa-solucion'],
     'Errores que quitan puntos': ['caza-error'],
   };
 
@@ -1850,8 +1850,8 @@
     '^': xpMira('dibujo', 'La **libreta de doble entrada** reparte a 40 estudiantes en cuatro casillas: jornada y bus. Mira cómo cambia la respuesta según el total de abajo.', { dib: libreta, v: { f: 0 }, alto: 186 }, [
       ['En «Probabilidad simple» se dividían los casos que sirven entre todos los casos.', {}],
       ['La libreta reparte a los 40 estudiantes por jornada y por bus.', { f: 1 }],
-      ['Entre todos, usar bus es 16 de 40.', { f: 2 }, '\\tfrac{16}{40}'],
-      ['Pero entre los de la tarde es 10 de 15: cambió el total de abajo.', { f: 3 }, '\\tfrac{10}{15}'],
+      ['Entre todos, usar bus es 16 de 40.', { f: 2 }, '$\\tfrac{16}{40}$'],
+      ['Pero entre los de la tarde es 10 de 15: cambió el total de abajo.', { f: 3 }, '$\\tfrac{10}{15}$'],
       ['La pregunta «¿sobre quiénes?» decide qué va abajo.', {}],
     ], 'El total de abajo es el grupo entre el que se escoge.'),
     'De 30 trabajan 12 de noche': xpHaz('dibujo', 'De **30** empleados, **12** son de noche. Arrastra cuántos de la noche van en moto hasta que, **entre los de la noche**, moto valga $\\tfrac14$.', {
@@ -2106,9 +2106,9 @@
     'Subraya el cambio que la tumba': xpHaz('dibujo', 'En la terminal sale un bus cada 4 minutos y un tren cada 6. El cartel: «si salen juntos, pasó un múltiplo de 24 minutos». Lleva la marca al minuto que lo tumba.', { dib: tablero, v: { c: 1, f: 2 }, cumple: v => { const n = v.f * 6 + v.c + 1; return n % 12 === 0 && n % 24 !== 0; }, sol: { c: 5, f: 1 }, alto: 200,
       manijas: [{ k: ['c', 'f'], min: [0, 0], max: [5, 5], paso: [1, 1], cara: 'xy', en: v => [30 + v.c * 38, 31 + v.f * 30], de: (x, y) => [(x - 30) / 38, (y - 31) / 30] }],
       lee: v => `minuto ${v.f * 6 + v.c + 1}`, dice: () => 'Salen juntos cuando el minuto está en las dos tablas.' }, 'Salen juntos a los 12 minutos, que no es múltiplo de 24: el cartel cae.'),
-    '$': { ...xpMira('dibujo', 'Lo que viene: a veces lo que falla no es el razonamiento sino los datos. Con «x + y = 8» salen nueve parejas; hace falta otro dato para dejar una.', { dib: recta8, v: { r: 0, p: 0, u: 0 }, alto: 206 }, [
+    '$': { ...xpMira('dibujo', 'Lo que viene: a veces lo que falla no es el razonamiento sino los datos. Con «x + y = 8» y enteros desde 0 salen nueve parejas; hace falta otro dato para dejar una.', { dib: recta8, v: { r: 0, p: 0, u: 0 }, alto: 206 }, [
       ['Un solo dato: x más y es ocho.', { r: 1 }],
-      ['Con números enteros caben nueve parejas sobre la recta.', { r: 1, p: 1 }],
+      ['Con enteros desde cero caben nueve parejas sobre la recta.', { r: 1, p: 1 }],
       ['Si además y es dos, queda una sola: seis y dos.', { r: 1, p: 1, u: 1 }],
       ['Un dato dejaba nueve respuestas; dos datos, una sola.', { r: 1, p: 1, u: 1 }],
     ], 'Si con los datos salen varias respuestas, la información no alcanza.'), prepara: 'icf-ma-argumenta-3' },

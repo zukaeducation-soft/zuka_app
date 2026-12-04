@@ -82,7 +82,7 @@ PI_MUNDOS.push((() => {
     x('copia-baldosas', 'Un mosaico de 3 por 2 baldosas se copia más grande, sin deformarlo y con baldosas del **mismo tamaño**. La copia debe gastar **54** baldosas. Estira la copia por su esquina.', { w: 3, h: 2, n: 54 },
       '54 entre 6 es 9: lo cubierto creció 9 veces. El área crece por el factor dos veces (k · k), así que el lado creció por 3.',
       'Primero mira cuántas veces más baldosas gasta la copia; luego piensa qué número multiplicado por sí mismo da eso.'),
-    x('maqueta-tanque', 'La maqueta de un tanque guarda **3 L**. El tanque real es una copia de la maqueta y con la maqueta le echarán **81 L**, que deben llenarlo justo. Estira el tanque real y lánzalo.', { litros: 3, meta: 81 },
+    x('maqueta-tanque', 'La maqueta de un tanque guarda **3 L**. El tanque real es una copia ampliada de la maqueta. Usando la maqueta como balde, le echarán **81 L** al tanque real, que deben llenarlo justo. Estira el tanque real y lánzalo.', { litros: 3, meta: 81 },
       'El volumen crece por k · k · k. 81 entre 3 es 27, y 3 · 3 · 3 = 27: el lado del tanque es 3 veces el de la maqueta.',
       'Lo que guarda un tanque crece en tres direcciones a la vez: divide los litros y busca qué número, multiplicado tres veces por sí mismo, da eso.'),
     x('linterna-pared', 'Una linterna está a **10** pasos de la pared. La sombra de la figura de cartón debe salir **5 veces** más alta que la figura y llenar el marco. Corre la figura por el riel y enciende.', { D: 10, veces: 5 },

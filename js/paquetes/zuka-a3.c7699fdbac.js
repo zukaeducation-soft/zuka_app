@@ -892,6 +892,7 @@ function exploraPlayer(host, lesson, course, opts) {
   const idea = $x('.xp-idea'), next = $x('.xp-next'), back = $x('.xp-back'), sheet = $x('.xp-sheet');
   // La lección pasa de video a ejercicios deslizando: aquí el dedo es para la escena, así que el gesto no sale.
   root.addEventListener('touchstart', e => e.stopPropagation(), { passive: true });
+  if (typeof ATM !== 'undefined') ATM.pon(root, lesson.id);   // el motivo del mundo, detrás de todo (js/explora-atmosfera.js)
 
   // El andamio: si la lección tiene explicaciones (`muestra`), guarda sus ideas (los conceptos); si no, las de cada paso.
   const conMuestra = def.pasos.some(p => p.tipo === 'muestra');
@@ -926,6 +927,7 @@ function exploraPlayer(host, lesson, course, opts) {
   function show(dir = 1) {
     clean?.(); clean = null; silencio();
     mem.i = i;
+    if (typeof ATM !== 'undefined') ATM.mueve(root, i);
     const k = i, p = def.pasos[i], t = XP[p.tipo];   // k: este paso; una escena vieja no escribe en el paso que se ve ahora
     let s = estados[i] ?? t.ini(p);
     $x('.xp-text').innerHTML = xpPalabras(p.texto, 22);

@@ -154,6 +154,6 @@ PI_MUNDOS.push((() => {
     ['icf-ma-datos-3', 'Una muestra sirve para la población a la que se parece.',
       opc('De 200 personas encuestadas en un centro comercial, 150 dijeron que compran ropa por internet. El municipio tiene 40 000 habitantes. La afirmación más razonable es:',
         ['Exactamente 30 000 habitantes compran ropa por internet', 'El 75 % de la muestra compra por internet, pero la muestra puede no representar al municipio', 'El 25 % de los habitantes nunca compra ropa', 'La encuesta no sirve porque 200 es menos del 1 % de la población'], 1,
-        'El 75 % es cierto para la muestra. Quien está en un centro comercial no representa necesariamente a todo el municipio, y el 25 % que no compra por internet sí compra ropa.', 'Separa lo que dicen los números de la muestra de lo que se puede decir de todo el municipio.')],
+        'El 75 % es cierto para la muestra. Quien está en un centro comercial no representa necesariamente a todo el municipio, y que el 25 % no compre por internet no dice que nunca compre ropa.', 'Separa lo que dicen los números de la muestra de lo que se puede decir de todo el municipio.')],
   ]);
 })());
