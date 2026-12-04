@@ -914,6 +914,111 @@ GAMES['cuadricula-cien'] = (() => {
   return { grade, create };
 })();
 ;
+//#archivo js/games/mezcla.js
+// El químico (lección 1.3): un vaso con 40 g de alcohol al que se le añade agua con un grifo
+// (de 10 en 10 g); un medidor muestra el % de alcohol de la mezcla en vivo. Hay que dejar la
+// mezcla con el porcentaje pedido (ejercicio 1.12 del texto guía).
+// params = { solute, target, step, max }   state = { water }
+
+GAMES['mezcla'] = (() => {
+  const pctOf = (p, water) => (p.solute / (p.solute + water)) * 100;
+  const answerOf = p => (100 * p.solute) / p.target - p.solute;
+
+  function grade(state, params) {
+    const ok = Math.abs(pctOf(params, state.water) - params.target) < 1e-9;
+    const total = (100 * params.solute) / params.target;
+    return { ok, solution: `$\\dfrac{100 \\cdot ${params.solute}}{${params.target}} = ${total}$ g de mezcla, así que ${answerOf(params)} g de agua` };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { water: 0 };
+    let locked = false, W = 0, H = 0, beaker = null, gauge = null, buttons = [], timer = null;
+    const WATER = '#5FB8FF', ALCOHOL = C.R;
+
+    function layout(w, h) {
+      W = w; H = h;
+      beaker = { x: w * 0.1, y: 56, w: w * 0.42, h: h * 0.56 };
+      gauge = { x: w * 0.68, y: 56, w: 26, h: h * 0.56 };
+      buttons = [
+        { d: params.step, x: beaker.x, y: beaker.y + beaker.h + 42, w: beaker.w / 2 - 4, h: 36, t: `+ ${params.step} g` },
+        { d: -params.step, x: beaker.x + beaker.w / 2 + 4, y: beaker.y + beaker.h + 42, w: beaker.w / 2 - 4, h: 36, t: `− ${params.step} g` },
+      ];
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    function add(d) {
+      st.water = Math.max(0, Math.min(params.max, st.water + d));
+      api.ready(st.water > 0);
+    }
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      p.draw = () => {
+        p.background(C.bg);
+        const pct = pctOf(params, st.water), good = Math.abs(pct - params.target) < 1e-9 && !VELO.on;
+        const col = locked ? (good ? C.ok : C.bad) : good ? C.ok : C.brand;
+        p.noStroke(); p.fill(C.N); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.BOLD); p.textSize(14);
+        p.text(`${params.solute} g de alcohol. Añade agua hasta que sea el ${params.target} % de la mezcla`, 12, 8, W - 24, 40);
+        // Vaso: capa de alcohol y capa de agua (escala: max + solute = vaso lleno).
+        const full = params.max + params.solute, unit = beaker.h / full;
+        const hA = params.solute * unit, hW = st.water * unit, bottom = beaker.y + beaker.h;
+        p.noStroke(); p.fill(ALCOHOL); p.rect(beaker.x, bottom - hA, beaker.w, hA);
+        p.fill(WATER); p.rect(beaker.x, bottom - hA - hW, beaker.w, hW);
+        p.stroke(C.ink); p.strokeWeight(3); p.noFill(); p.rect(beaker.x, beaker.y, beaker.w, beaker.h, 0, 0, 14, 14);
+        for (let g = 100; g < full; g += 100) { const y = bottom - g * unit; p.strokeWeight(1); p.line(beaker.x, y, beaker.x + 10, y); }
+        p.noStroke(); p.fill(C.ink); p.textSize(12); p.textAlign(p.LEFT, p.CENTER); p.textStyle(p.BOLD);
+        p.text(`alcohol ${params.solute} g`, beaker.x + 14, bottom - hA / 2);
+        if (st.water > 0) p.text(`agua ${st.water} g`, beaker.x + 14, bottom - hA - hW / 2);
+        p.fill(C.mute); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.NORMAL); p.textSize(11);
+        p.text(`mezcla: ${params.solute + st.water} g`, beaker.x + beaker.w / 2, bottom + 8);
+        // Grifo sobre el vaso.
+        p.stroke(C.mute); p.strokeWeight(6); p.line(beaker.x + beaker.w / 2, beaker.y - 22, beaker.x + beaker.w / 2, beaker.y - 6);
+        if (timer) { p.stroke(WATER); p.strokeWeight(4); p.line(beaker.x + beaker.w / 2, beaker.y - 4, beaker.x + beaker.w / 2, bottom - hA - hW); }
+        // Medidor de % de alcohol.
+        p.stroke(C.line); p.strokeWeight(2); p.fill(C.card); p.rect(gauge.x, gauge.y, gauge.w, gauge.h, 8);
+        const yOf = v => gauge.y + gauge.h - (v / 100) * gauge.h;
+        p.noStroke(); p.fill(col); p.rect(gauge.x + 3, yOf(pct), gauge.w - 6, gauge.y + gauge.h - yOf(pct) - 3, 4);
+        p.stroke(C.ok); p.strokeWeight(2); p.line(gauge.x - 8, yOf(params.target), gauge.x + gauge.w + 8, yOf(params.target));
+        p.noStroke(); p.fill(C.ok); p.textSize(11); p.textAlign(p.LEFT, p.CENTER);
+        // Si «meta 20 %» no cabe a la derecha del medidor, queda solo el número.
+        const meta = `meta ${params.target} %`;
+        p.text(gauge.x + gauge.w + 12 + p.textWidth(meta) > W - 4 ? `${params.target} %` : meta, gauge.x + gauge.w + 12, yOf(params.target));
+        p.fill(col); p.textSize(20); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.BOLD);
+        p.text(`${pct.toFixed(1)} %`, gauge.x + gauge.w / 2, gauge.y + gauge.h + 8);
+        p.fill(C.mute); p.textSize(10); p.textStyle(p.NORMAL); p.text('de alcohol', gauge.x + gauge.w / 2, gauge.y + gauge.h + 32);
+        [0, 50, 100].forEach(v => { p.fill(C.mute); p.textSize(10); p.textAlign(p.RIGHT, p.CENTER); p.text(v, gauge.x - 4, yOf(v)); });
+        buttons.forEach(b => {
+          drawTile(p, C, b, b.t, { fill: locked ? C.card : C.sky, ink: locked ? C.mute : undefined, size: 14 });
+        });
+        p.fill(C.mute); p.textSize(11); p.textStyle(p.NORMAL); p.textAlign(p.CENTER, p.CENTER);
+        p.text(locked && !good ? `Hacían falta ${answerOf(params)} g de agua` : 'Toca o mantén el grifo para añadir agua', W / 2, H - 12);
+      };
+
+      p.mousePressed = () => {
+        if (locked) return;
+        const b = buttons.find(b => inside(b, p.mouseX, p.mouseY));
+        if (!b) return;
+        add(b.d); api.sfx?.tap?.();
+        stop(); timer = setInterval(() => add(b.d), 140);
+        return false;
+      };
+      p.mouseReleased = () => { if (!timer) return; stop(); return false; };
+    }, 1.15);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ ...st }),
+      lock() { locked = true; stop(); },
+      destroy: () => { stop(); m.remove(); },
+    };
+  }
+
+  return { grade, create };
+})();
+;
 //#archivo js/games/cascada.js
 // Descuentos en cascada (lección 1.3, ejercicio 1.10): una etiqueta de precio a la que se le pegan
 // stickers de descuento en cualquier orden (el precio cae con cada uno) y un deslizador para fijar
@@ -4221,6 +4326,59 @@ GAMES['area-probabilidad'] = (() => {
   return Object.assign(game, { answer: r => ({ v: need(r) }) });
 })();
 ;
+//#archivo js/games/mueve-kit.js
+// Kit de los juegos en movimiento por preguntas (Preuniversitario UdeA, razonamiento; spec 2026-11-20-preuda-movimiento).
+// Seis juegos que reciben lo mismo que vuela-precios y rompe-cambios, pero con una mecánica física distinta cada uno:
+// params = { rounds: [{ title, items: [{ ask, options: [...], answer }] }], miss? }. Va después de kit.js.
+// Nada se mueve si no lo mueve el estudiante: lo que avanza solo (un aro en el aire, una carga que baja) se detiene y espera.
+// s = { pick: opción elegida (índice de `options`) o −1, order: orden en pantalla, wrong: posición en pantalla del último
+// error }. ok(s, item) = s.pick === item.answer.
+const MV = (() => {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const orderOf = it => shuffledOrder(it.options.length, it.ask);
+  // Definición para questGame (cada juego hace questGame(MV.quiz({ … }))): el enunciado es la pregunta y la solución,
+  // «pregunta: respuesta».
+  function quiz(def) {
+    return {
+      aspect: 1.3,
+      idle: 'Sin prisa: solo se mueve lo que tú muevas',
+      prompt: it => it.ask,
+      solution: it => `${it.ask}: ${it.options[it.answer]}`,
+      ok: (s, it) => !!s && s.pick === it.answer,
+      answer: it => ({ pick: it.answer }),
+      yes: it => `${it.options[it.answer]}. ¡Bien!`,
+      ...def,
+      init: (it, r, G) => ({ pick: -1, wrong: -1, order: orderOf(it), ...(def.init ? def.init(it, r, G) : {}) }),
+      retry: G => { const w = G.s.wrong, s = def.init ? def.init(G.item, G.round, G) : {}; G.s = { pick: -1, wrong: w, order: G.s.order, ...s }; G._gl = null; },
+    };
+  }
+  // El objeto llegó a la opción de la posición k: se califica. Fallar quita una vida y vuelve todo al inicio.
+  function choose(G, k) {
+    const s = G.s, it = G.item;
+    s.pick = s.order[k]; s.wrong = k;
+    const miss = G.params.miss;
+    return G.submit(`«${it.options[s.pick]}» no es${miss ? `: ${miss}` : ''}`);
+  }
+  // Tono de la opción k: verde al acertar, rojo la del último error.
+  const toneOf = (G, k) => (G.solved && G.s.order[k] === G.item.answer ? G.C.ok : G.s.wrong === k && !G.solved ? G.C.bad : null);
+  // Rótulo de una opción: tarjeta con borde; si no cabe en un renglón, en dos.
+  function tag(p, C, txt, cx, cy, w, h, tone) {
+    drawPracticePanel(p, { x: cx - w / 2, y: cy - h / 2, w, h }, C.card, tone ?? C.line, 8, tone ? 2 : 1);
+    p.noStroke(); p.fill(tone === C.ok ? C.ok : C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD);
+    const s = String(txt);
+    p.textSize(13);
+    if (p.textWidth(s) <= w - 10 || !s.includes(' ') || (typeof formulaWanted === 'function' && formulaWanted(s))) { fitText(p, s, cx, cy + 1, w - 10, 13, h - 4); return; }
+    p.textSize(12);
+    const lines = wrapWords(s, w - 10, t => p.textWidth(t)).slice(0, 2);
+    lines.forEach((ln, i) => fitText(p, ln, cx, cy + 1 + (i - (lines.length - 1) / 2) * 14, w - 8, 12));
+  }
+  // Puntos de un camino para el robot (cajas de tamaño cero, como las de questGame).
+  const pt = (x, y) => ({ x, y, w: 0, h: 0 });
+  // Color con transparencia (0 a 255).
+  const alpha = (p, col, a) => { const c = p.color(col); c.setAlpha(a); return c; };
+  return { clamp, orderOf, quiz, choose, toneOf, tag, pt, alpha };
+})();
+;
 //#archivo js/games/pinta-personas.js
 // Pinta a las personas (Álgebra, porcentajes). Un grupo de personitas que no son 100 (20, 25, 40, 8): se tocan para
 // pintarlas hasta tener el porcentaje pedido. El porcentaje es «de cada 100», así que hay que pasarlo a este total:
@@ -6209,6 +6367,16 @@ XG.juego('potencia-signo', {
 //       (p.tiros, cada uno con su enunciado `q`), con un fallo perdonado.
 //       d = { asa(t, p) → { min, max, paso, ini, en(x, t, p) → [x, y], de(px, py, t, p) → valor, cara(px, py, x, t) },
 //             meta(t, p), alto, dib(t, x, K, p, f), falla(t, x, p), cuenta(t, p) → TeX, pie, ms }
+//   XG.ensayo(nombre, d)   prueba y ajusta: se arma la escena con sus asas y se lanza (tocando el disparador ▶ de la escena o
+//       con Enter); la simulación corre de verdad y se ve qué pasó. Pocos intentos (p.intentos o d.intentos, 3 si no): cada
+//       intento fallido deja su rastro en la escena. Se gana cuando una corrida logra la meta. Sirve para predecir, diseñar
+//       con condiciones y reparar: lo que cuenta es la propiedad (`logra`), no un número dictado.
+//       d = { ini(p) → v, asas(p), alto(p), dib(v, K, p, t, mem) (t = 0 armando, de 0 a 1 corriendo; mem.rastros = corridas
+//             anteriores [{ v, logro }]), logra(v, p), resultado(v, p) → qué pasó en la corrida, sol(p) → v, texto(p),
+//             bien(v, p), aviso(v, p), lee(v, p), lanza(p) → [x, y] del disparador, pie, ms, intentos }
+// Todos aceptan `guia: [[escena, texto, opciones]]` (la de «Cómo se juega», que así vive con el juego) y `vive: true`: la
+// escena se mueve sola (agua, nubes, un péndulo…) con `mem.reloj` en segundos; con «reducir movimiento» se queda quieta.
+const XG_GUIAS = {};   // guías que llegan antes que js/guia.js (en la app publicada los juegos llegan después y van directo)
 Object.assign(XG, (() => {
   const igual = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
   const arr = x => (Array.isArray(x) ? x : [x]);
@@ -6228,20 +6396,35 @@ Object.assign(XG, (() => {
     punto: (x, y) => `<g class="xp-tok"><circle cx="${n(x)}" cy="${n(y)}" r="9"/></g>`,
   };
   const halo = (x, y, r) => `<circle class="xp-halo" cx="${n(x)}" cy="${n(y)}" r="${r}"/>`;
+  const guia = (name, d) => { if (!d.guia) return; if (typeof GUIDES !== 'undefined') GUIDES[name] = d.guia; else XG_GUIAS[name] = d.guia; };
+  const quieta = () => typeof xpStill === 'function' && xpStill();
+  // La escena que vive: un reloj que corre mientras el ejercicio está en pantalla (unos 30 cuadros por segundo).
+  const late = (ui, mem, pinta) => {
+    if (quieta() || typeof requestAnimationFrame === 'undefined') return;
+    let id = 0, t0 = 0, ult = 0;
+    const paso = ts => { if (!t0) t0 = ts; if (ts - ult > 33) { ult = ts; mem.reloj = (ts - t0) / 1000; pinta(); } id = requestAnimationFrame(paso); };
+    id = requestAnimationFrame(paso);
+    ui.limpia(() => cancelAnimationFrame(id));
+  };
+  // El disparador: un círculo con ▶ dentro de la escena; se toca o se suelta encima.
+  const disparo = (x, y, on) => `<g class="xt-lanza${on ? ' on' : ''}"><circle cx="${n(x)}" cy="${n(y)}" r="17"/><path d="M${n(x - 5)} ${n(y - 7.5)} L${n(x + 8)} ${n(y)} L${n(x - 5)} ${n(y + 7.5)}Z"/></g>`;
 
   function tacto(name, d) {
+    guia(name, d);
     XG.juego(name, {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
-      figura: true, tacto: true, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
+      figura: true, tacto: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
       vivo: (s, p) => d.vivo?.(s, p) || '', dib: (v, K, p, f, mem = {}) => d.dib(v, K, p, f, mem), alto: p => d.alto(p),
       monta(stage, p, ui) {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = {};
         stage.innerHTML = '<div class="xg-lona xg-tacto"></div>';
         const svg = lona(stage.firstChild, H, `${d.pie || 'Figura'} Se mueve con el dedo o con las flechas${ms.length > 1 ? '; espacio cambia de punto' : ''}.`);
-        let v = { ...ui.s }, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false;
-        const pinta = (f = 0) => {
+        let v = { ...ui.s }, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false, fa = 0;
+        mem.reloj = 0;
+        const pinta = (f = fa) => {
+          fa = f;
           let h = d.dib(v, XPK, p, f, mem);
           if (!ui.locked) ms.forEach((m, i) => {
             const [x, y] = m.en(v, p), r = m.r || 13;
@@ -6282,6 +6465,7 @@ Object.assign(XG, (() => {
         };
         svg.style.touchAction = 'none';
         pinta(); ui.nota('');   // la instrucción la da la guía sobre el juego (d.pie queda para lectores de pantalla)
+        if (d.vive) late(ui, mem, () => { if (dedo == null) pinta(); });
         const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
         return ok => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
@@ -6300,6 +6484,7 @@ Object.assign(XG, (() => {
   }
 
   function suelta(name, d) {
+    guia(name, d);
     XG.juego(name, {
       ini: () => ({ n: 0, fallos: 0 }),
       listo: (s, p) => s.n >= p.tiros.length || s.fallos >= MAXF,
@@ -6310,7 +6495,7 @@ Object.assign(XG, (() => {
         return x === d.meta(p.tiros[s.n], p) ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
       },
       texto: p => p.tiros.map(t => d.cuenta(t, p)).join('; '),
-      suelta: true, asa: (t, p) => d.asa(t, p), meta: (t, p) => d.meta(t, p), dib: (t, x, K, p, f) => d.dib(t, x, K, p, f), falla: (t, x, p) => d.falla(t, x, p), alto: d.alto,
+      suelta: true, vive: !!d.vive, asa: (t, p) => d.asa(t, p), meta: (t, p) => d.meta(t, p), dib: (t, x, K, p, f) => d.dib(t, x, K, p, f), falla: (t, x, p) => d.falla(t, x, p), alto: d.alto,
       monta(stage, p, ui) {
         const G = GAMES[name], H = d.alto;
         stage.innerHTML = '<div class="xg-pide"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona xg-tacto"></div>';
@@ -6374,7 +6559,120 @@ Object.assign(XG, (() => {
     });
   }
 
-  return { tacto, suelta, asa };
+  function ensayo(name, d) {
+    guia(name, d);
+    const tope = p => p.intentos || d.intentos || 3;
+    XG.juego(name, {
+      ini: p => ({ v: d.ini(p), n: 0, hecho: false }),
+      listo: (s, p) => s.hecho || s.n >= tope(p),
+      ok: (s, p) => !!s.hecho && !!d.logra(s.v, p),
+      sol: p => ({ v: d.sol(p), n: 1, hecho: true }), texto: p => d.texto(p),
+      ensayo: true, vive: !!d.vive, manijas: p => d.asas(p), logra: (v, p) => !!d.logra(v, p), resultado: (v, p) => d.resultado(v, p),
+      aviso: (v, p) => d.aviso(v, p), bien: (v, p) => d.bien(v, p), lee: (v, p) => d.lee?.(v, p) || '', intentos: tope,
+      dib: (v, K, p, t, mem = {}) => d.dib(v, K, p, t, { rastros: [], reloj: 0, ...mem }), alto: p => d.alto(p),
+      lanza: p => (d.lanza ? d.lanza(p) : [312, d.alto(p) - 24]),
+      monta(stage, p, ui) {
+        const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = { rastros: [], reloj: 0 };
+        stage.innerHTML = '<div class="xg-lona xg-tacto xg-ensayo"></div><div class="xp-dots xt-intentos" aria-hidden="true"></div>';
+        const [box, dots] = stage.children;
+        const svg = lona(box, H, `${d.pie || 'Escena'} Se mueve con el dedo o con las flechas${ms.length > 1 ? '; espacio cambia de punto' : ''}. Enter la pone a correr.`);
+        const L = d.lanza ? d.lanza(p) : [312, H - 24];
+        let s = { ...ui.s, v: { ...ui.s.v } }, v = s.v, dedo = null, act = null, dx = 0, dy = 0, tocado = false, foco = 0, teclas = false, corriendo = false, enLanza = false, ta = 0;
+        const quieto = () => ui.locked || corriendo || s.hecho || s.n >= tope(p);
+        const punto = () => { dots.innerHTML = Array.from({ length: tope(p) }, (_, k) => `<i class="${k < s.n ? 'gast' : s.hecho && k === s.n ? 'done' : ''}"></i>`).join(''); };
+        const pinta = (t = ta) => {
+          ta = t;
+          let h = d.dib(v, XPK, p, t, mem);
+          if (!quieto() && t === 0) {
+            ms.forEach((m, i) => {
+              const [x, y] = m.en(v, p), r = m.r || 13;
+              if (!tocado) h += halo(x, y, r + 2);
+              if (teclas && foco === i) h += `<circle class="xl la" cx="${n(x)}" cy="${n(y)}" r="${r + 5}"/>`;
+              h += `<g class="xt-asa${act === m ? ' on' : ''}">${(m.cara || asa.punto)(x, y, v, p)}</g>`;
+            });
+            h += disparo(L[0], L[1], enLanza);
+          }
+          svg.innerHTML = h;
+        };
+        const at = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 340 / r.width, (e.clientY - r.top) * H / r.height]; };
+        const pon = (m, raw) => {
+          const nv = { ...v };
+          m.ks.forEach((k, i) => { if (Number.isFinite(raw[i])) nv[k] = xpPaso(raw[i], m.mn[i], m.mx[i], m.ps[i]); });
+          if (igual(v, nv) || (m.limita && !m.limita(nv, p))) return;
+          v = nv; s = { ...s, v }; XS.tick((nv[m.ks[0]] - m.mn[0]) / ((m.mx[0] - m.mn[0]) || 1) * 18 - 6); xpTick(); ui.set(s); pinta(0);
+        };
+        const corre = (vv, fin) => { let u = -1; ui.tween(0, 1, d.ms || 1600, t => { const k = Math.floor(t * 8); if (k !== u) { u = k; XS.tick(k * 2); } pinta(Math.max(0.001, t)); }, () => { pinta(1); fin(); }); };
+        function lanza() {
+          if (quieto()) return;
+          const ult = mem.rastros[mem.rastros.length - 1];
+          if (ult && igual(ult.v, v)) return ui.nota('Así ya lo probaste: cambia algo antes de lanzar otra vez.', true);
+          corriendo = true; enLanza = false; ui.nota(''); ui.lee('');
+          const vv = { ...v };
+          corre(vv, () => {
+            corriendo = false;
+            if (ui.locked) return;
+            const logro = !!d.logra(vv, p);
+            s = logro ? { v: vv, n: s.n, hecho: true } : { v: vv, n: s.n + 1, hecho: false };
+            ui.set(s); punto();
+            ui.lee(d.lee?.(vv, p) || '');
+            if (logro) { XS.merge(); ui.nota(`${d.resultado(vv, p)} Ahora comprueba.`); return pinta(1); }
+            XS.nope();
+            const quedan = tope(p) - s.n;
+            ui.nota(`${d.resultado(vv, p)} ${quedan > 0 ? (quedan === 1 ? 'Te queda un intento.' : `Te quedan ${quedan} intentos.`) : 'Se acabaron los intentos: comprueba para ver cómo era.'}`, true);
+            ui.espera(quedan > 0 ? 1500 : 400, () => { mem.rastros = [...mem.rastros, { v: vv, logro }]; if (!ui.locked) pinta(quedan > 0 ? 0 : 1); });
+          });
+        }
+        svg.onpointerdown = e => {
+          if (quieto() || dedo != null) return;
+          const [x, y] = at(e);
+          if (Math.hypot(L[0] - x, L[1] - y) <= 26) { dedo = e.pointerId; enLanza = true; try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ } return pinta(0); }
+          const c = ms.map((m, i) => { const q = m.en(v, p); return { i, q, d: Math.hypot(q[0] - x, q[1] - y) }; }).sort((a, b) => a.d - b.d)[0];
+          if (!c || c.d > 48) return;
+          dedo = e.pointerId; foco = c.i; act = ms[c.i]; tocado = true; teclas = false;
+          [dx, dy] = [c.q[0] - x, c.q[1] - y];
+          try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ }
+          svg.classList.add('drag'); pinta(0);
+        };
+        svg.onpointermove = e => { if (e.pointerId !== dedo || quieto() || !act) return; const [x, y] = at(e); pon(act, arr(act.de(x + dx, y + dy, v, p))); };
+        svg.onpointerup = e => {
+          if (e.pointerId !== dedo) return;
+          const [x, y] = at(e), dispara = enLanza && Math.hypot(L[0] - x, L[1] - y) <= 30;
+          dedo = act = null; enLanza = false; svg.classList.remove('drag');
+          if (dispara) return lanza();
+          if (!quieto()) pinta(0);
+        };
+        svg.onpointercancel = e => { if (e.pointerId !== dedo) return; dedo = act = null; enLanza = false; svg.classList.remove('drag'); if (!quieto()) pinta(0); };
+        svg.onkeydown = e => {
+          if (quieto()) { if (!ui.locked && /^(Arrow|Enter)/.test(e.key)) { e.preventDefault(); e.stopPropagation(); } return; }
+          if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); return lanza(); }
+          const k = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+          if (e.key === ' ') { e.preventDefault(); e.stopPropagation(); foco = (foco + 1) % ms.length; teclas = true; return pinta(0); }
+          if (!k) return;
+          e.preventDefault(); e.stopPropagation(); teclas = tocado = true;
+          const m = ms[foco];
+          pon(m, m.ks.map((q, i) => v[q] + m.ps[i] * (m.ks.length > 1 ? k[i] : (m.teclaH ? k[0] : k[0] + k[1] * (m.inv ? -1 : 1)))));
+          pinta(0);
+        };
+        svg.style.touchAction = 'none';
+        punto(); pinta(0); ui.nota('');
+        if (d.vive) late(ui, mem, () => { if (dedo == null && !corriendo) pinta(); });
+        return ok => {
+          dedo = act = null; svg.classList.remove('drag');
+          if (ok) { pinta(1); return ui.nota(d.bien(v, p)); }
+          ui.nota(d.aviso(v, p), true);
+          ui.espera(2200, () => {
+            const a = { ...v }, b = d.sol(p);
+            ui.muestra({ v: b, n: s.n, hecho: true }); ui.lee('');
+            ui.tween(0, 1, 800, t => { for (const k in b) v[k] = a[k] + (b[k] - a[k]) * t; pinta(0); }, () => {
+              v = { ...b }; corre(v, () => { ui.lee(d.lee?.(v, p) || ''); ui.nota(d.bien(v, p)); });
+            });
+          });
+        };
+      },
+    });
+  }
+
+  return { tacto, suelta, ensayo, asa };
 })());
 ;
 //#archivo js/games/geo-escena-1.js
@@ -9409,1320 +9707,750 @@ const TRAY = (() => {
   return { geo, campo, curva, bandera, alt, N };
 })();
 ;
-//#archivo js/games/espacio-escena.js
-// Ejercicios de «Movimientos y Vistas» (Preicfes, icf-ma-espacio; spec 2026-11-25-preicfes-estructura): movimientos en el plano y
-// coordenadas. Armazones en figura-kit, conteo-escena y proposiciones-escena. La imagen completa aparece al comprobar.
-(() => {
-  const neutro = ['Se pasó. Vuelve a mirar.', 'Le faltó. Vuelve a mirar.'], M = 6, U = 17, X = x => 170 + x * U, Y = y => 112 - y * U;
-  const red = K => { let h = ''; for (let i = -M; i <= M; i++) h += K.l(X(i), Y(-M), X(i), Y(M), i ? 'lr' : 'lm') + K.l(X(-M), Y(i), X(M), Y(i), i ? 'lr' : 'lm'); for (const i of [-4, -2, 2, 4]) h += K.t(X(i), Y(0) + 14, i, 's tm') + K.t(X(0) - 6, Y(i) + 4, i, 's tm', 'end'); return h; };
-  const poli = (K, ps, cls) => K.p(ps.map(([x, y]) => [X(x), Y(y)]), cls);
-  // Un punto de la figura y su imagen: se arrastra la imagen de A.  T(q, p) lleva cada punto a su imagen.
-  const imagen = (nombre, d) => XG.figura(nombre, {
-    ini: () => ({ x: 0, y: 0 }), alto: () => 224, ms: 1100, pie: 'Arrastra el punto a donde queda A.',
-    manijas: () => [{ k: ['x', 'y'], min: [-M, -M], max: [M, M], paso: 1, r: 10, en: v => [X(v.x), Y(v.y)], de: (x, y) => [(x - 170) / U, (112 - y) / U] }],
-    ok(v, p) { const [x, y] = d.T(p.A, p); return v.x === x && v.y === y; }, sol(p) { const [x, y] = d.T(p.A, p); return { x, y }; }, texto: p => `(${d.T(p.A, p).join(', ')})`,
-    dib: (v, K, p, f) => red(K) + (d.fondo?.(K, p) || '') + poli(K, [p.A, ...p.otros], 'fa') + K.t(X(p.A[0]), Y(p.A[1]) - 8, 'A', 'b ta') + K.f(f, poli(K, [p.A, ...p.otros].map(q => d.T(q, p)), 'fg')),
-    aviso: (v, p) => d.aviso?.(v, p) || 'A no queda ahí.', bien: (v, p) => `A queda en (${d.T(p.A, p).join(', ')}).`,
-  });
-  imagen('traslada-punto', { T: ([x, y], p) => [x + p.v[0], y + p.v[1]], aviso: (v, p) => (v.x === p.A[0] + p.v[0] ? 'El movimiento de lado está bien: mira cuánto sube o baja.' : v.y === p.A[1] + p.v[1] ? 'La altura está bien: mira cuánto va de lado.' : 'Cuenta los cuadros desde A, no desde el origen.') });
-  imagen('refleja-punto', { T: ([x, y], p) => (p.eje === 'y' ? [-x, y] : p.eje === 'x' ? [x, -y] : [y, x]), fondo: (K, p) => (p.eje === 'y' ? K.l(X(0), Y(-M), X(0), Y(M), 'lg gr') : p.eje === 'x' ? K.l(X(-M), Y(0), X(M), Y(0), 'lg gr') : K.l(X(-M), Y(-M), X(M), Y(M), 'lg gr')), aviso: () => 'La imagen queda igual de lejos de la línea, justo al frente.' });
-  imagen('rota-punto', { T: ([x, y], p) => (p.g === 90 ? [-y || 0, x] : p.g === 180 ? [-x, -y] : [y, -x || 0]), fondo: K => K.c(X(0), Y(0), 5, 'fF'), aviso: (v, p) => (Math.abs(v.x ** 2 + v.y ** 2 - p.A[0] ** 2 - p.A[1] ** 2) < 1e-9 ? 'Está a la misma distancia del centro, pero no es ese giro.' : 'Al girar no cambia la distancia al centro.') });
-  imagen('homotecia-punto', { T: ([x, y], p) => [x * p.k, y * p.k], fondo: K => K.c(X(0), Y(0), 5, 'fF'), aviso: (v, p) => (p.k < 0 && v.x === p.A[0] * -p.k && v.y === p.A[1] * -p.k ? 'Con factor negativo pasa al otro lado del centro.' : 'Multiplica la distancia desde el centro, en la misma recta.') });
-  XG.renglones('que-movimiento', { w: 108, x: 274 });
-  XG.frases('que-se-conserva');
-  XG.ascensor('sube-movimiento', 100, 2, neutro);
-
-  // ---------------------------------------------------------------------------------------------------------- coordenadas
-  const libre = (nombre, d) => XG.figura(nombre, {
-    ini: () => ({ x: 0, y: 0 }), alto: () => 224, ms: 900, pie: d.pie, manijas: () => [{ k: ['x', 'y'], min: [-M, -M], max: [M, M], paso: 1, r: 10, en: v => [X(v.x), Y(v.y)], de: (x, y) => [(x - 170) / U, (112 - y) / U] }],
-    ok(v, p) { const [x, y] = d.meta(p); return v.x === x && v.y === y; }, sol(p) { const [x, y] = d.meta(p); return { x, y }; }, texto: p => `(${d.meta(p).join(', ')})`, dib: (v, K, p, f) => red(K) + d.dib(v, K, p, f), aviso: d.aviso, bien: d.bien,
-  });
-  // Cuarto vértice de un paralelogramo ABCD: D = A + C − B.
-  const cuarto = p => [p.A[0] + p.C[0] - p.B[0], p.A[1] + p.C[1] - p.B[1]];
-  libre('cuarto-vertice', { pie: 'Arrastra el vértice D.', meta: cuarto, dib: (v, K, p, f) => K.pl([p.A, p.B, p.C].map(([x, y]) => [X(x), Y(y)]), 'la gr') + [['A', p.A], ['B', p.B], ['C', p.C]].map(([t, [x, y]]) => K.c(X(x), Y(y), 4, 'fa') + K.t(X(x) + 9, Y(y) - 7, t, 'b ta')).join('') + K.f(f, K.pl([p.C, [v.x, v.y], p.A].map(([x, y]) => [X(x), Y(y)]), 'lg gr')),
-    aviso: () => 'Los lados opuestos deben ir igual: lo que se camina de B a A, se camina de C a D.', bien: (v) => `D = (${v.x}, ${v.y}).` });
-  // Punto del segmento AB que lo parte en dos.
-  libre('punto-medio', { pie: 'Arrastra el punto medio.', meta: p => [(p.A[0] + p.B[0]) / 2, (p.A[1] + p.B[1]) / 2], dib: (v, K, p, f) => [['A', p.A], ['B', p.B]].map(([t, [x, y]]) => K.c(X(x), Y(y), 5, 'fa') + K.t(X(x) + 9, Y(y) - 7, t, 'b ta')).join('') + K.f(f, K.l(X(p.A[0]), Y(p.A[1]), X(p.B[0]), Y(p.B[1]), 'la gr')),
-    aviso: (v, p) => (2 * v.x === p.A[0] + p.B[0] ? 'La x está bien; promedia las y.' : 2 * v.y === p.A[1] + p.B[1] ? 'La y está bien; promedia las x.' : 'Promedia las x y promedia las y.'), bien: v => `(${v.x}, ${v.y}) está a igual distancia de A y de B.` });
-  // Coordenadas polares de un punto sobre un eje.  params { P: [x, y], r, g }
-  XG.figura('polar-gira', {
-    ini: () => ({ g: 0, r: 1 }), alto: () => 312, ms: 1000, pie: 'Mueve el giro y los pasos.', manijas: () => [{ k: 'g', min: 0, max: 345, paso: 15, et: 'giro (°)' }, { k: 'r', min: 1, max: 6, paso: 1, et: 'pasos' }],
-    ok: (v, p) => v.g === p.g && v.r === p.r, sol: p => ({ g: p.g, r: p.r }), texto: p => `${p.r} pasos a ${p.g}°`,
-    dib(v, K, p, f) { const q = K.at(X(0), Y(0), 70, v.g); return red(K) + K.c(X(p.P[0]), Y(p.P[1]), 6, 'fa') + K.l(X(0), Y(0), ...q, 'lg gr') + K.c(X(0), Y(0), 4, 'fF') + K.f(f, K.c(...K.at(X(0), Y(0), v.r * U, v.g), 8, 'fg')); },
-    aviso: (v, p) => (v.g !== p.g ? 'No mira hacia el punto: el giro empieza a la derecha y va contra el reloj.' : 'Mira bien, pero camina otra distancia.'), bien: (v, p) => `(${p.P.join(', ')}) es ${p.r} pasos a ${p.g}°.`,
-  });
-  XG.renglones('polar-a-cartesiana', { w: 92, x: 274 });
-  XG.frases('mismo-polar');
-  XG.rotula('caja-coordenadas', {
-    slots: p => p.metas.map((_, i) => ({ x: 262, y: 34 + i * 48, w: 112, h: 40 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), alto: p => Math.max(190, 34 + p.metas.length * 48 - 18),
-    fondo(K, p) { const o = [84, 156], u = 22, c = (x, y, z) => K.iso(o, u, x, y, z), L = (a, b) => K.l(...c(...a), ...c(...b), 'gr'), [a, b, h] = p.d, V = [[0, 0, 0], [a, 0, 0], [0, b, 0], [0, 0, h], [a, b, 0], [a, 0, h], [0, b, h], [a, b, h]]; return [[0, 1], [0, 2], [0, 3], [1, 4], [1, 5], [2, 4], [2, 6], [3, 5], [3, 6], [4, 7], [5, 7], [6, 7]].map(([i, j]) => L(V[i], V[j])).join('') + p.ver.map(([t, q], i) => { const [x, y] = c(...q); return K.c(x, y, 5, 'fF') + K.t(x + 8, y - 6, t, 'b ta', 'start'); }).join('') + K.t(c(a + 0.6, 0, 0)[0], c(a + 0.6, 0, 0)[1] + 10, 'x', 's tm') + K.t(c(0, b + 0.6, 0)[0], c(0, b + 0.6, 0)[1], 'y', 's tm') + K.t(c(0, 0, h + 0.5)[0], c(0, 0, h + 0.5)[1], 'z', 's tm') + p.ver.map(([t], i) => K.t(196, 39 + i * 48, t, 'b', 'end')).join(''); },
-    aviso(q, p) { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; }, bien: p => p.ok,
-  });
-  XG.ascensor('sube-distancia', 60, 1, neutro);
-})();
-;
-//#archivo js/games/medir-escena.js
-// Preicfes · Ciencias · mundo base «Medir y Leer Datos» (spec 2026-11-30-preicfes-cn-medir): instrumentos de medida y gráficas de
-// dos ejes sobre XG.figura. Ninguno dice el resultado mientras se responde; al comprobar, la escena ejecuta lo que se eligió.
-// Va después de conteo-escena.js, proposiciones-escena.js y espacio-escena.js (usa sus armazones).
-//   regla-mide       params { a, b, max, et }            v { l }  largo en cm (a y b en mm, el objeto va de a a b)
-//   probeta-desplaza params { antes, despues, max, paso } v { v }  volumen de la piedra en mL
-//   llena-probeta    params { meta, max, paso, pide }     v { v }  mL que se llenan
-//   balanza-masa     params { pesas: [g…], max, paso }    v { g }  masa del objeto en gramos
-//   peso-planeta     params { m, g, lugar, max, paso }    v { w }  peso en newtons (m en kg)
-//   pon-dato         params { xm, ym, sx, sy, ex, ey, x, y, otros } v { x, y }  el punto del dato
-//   caida-cuadrado   params { k, t, max, paso }           v { d }  distancia caída: k · t²
-(() => {
-  const N = x => String(Math.round(x * 100) / 100);
-  const mil = x => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+//#archivo js/games/ma-cuentas.js
+// Preicfes · Matemáticas · mundo icf-ma-cuentas: juegos dinámicos de sus lecciones (spec 2026-12-03-ma-hilo). Va después de
+// js/games/tacto-kit.js (XG.tacto, XG.suelta, XG.ensayo); cada juego trae su guía (`guia`).
+// Tres ambientes: el mercado de las cajas (valor posicional), el taller de cuentas por partes (operar) y la relojería de
+// engranajes (múltiplos, divisores y primos). En ninguno la escena dice la respuesta mientras se arma: se ve al lanzar o al
+// comprobar. Lo que se logra es una propiedad (el número quedó bien escrito, la máquina no se trabó, las marcas coinciden).
+const MCU = (() => {
   const R = Math.round;
-
-  // ------------------------------------------------------------------------------------------------------ la regla
-  const RX = (mm, p) => 30 + mm / p.max * 280;
-  XG.figura('regla-mide', {
-    ini: () => ({ l: 0 }),
-    manijas: p => [{ k: 'l', min: 0, max: p.max / 10, paso: 0.1, et: 'largo (cm)' }],
-    ok: (v, p) => R(v.l * 10) === p.b - p.a, sol: p => ({ l: (p.b - p.a) / 10 }),
-    texto: p => `$${N(p.b / 10)} - ${N(p.a / 10)} = ${N((p.b - p.a) / 10)}$ cm`,
-    alto: () => 200, ms: 1500, pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      const y = 96;
-      let h = K.r(RX(p.a, p), 30, RX(p.b, p) - RX(p.a, p), 22, 'fa', 6) + K.t((RX(p.a, p) + RX(p.b, p)) / 2, 22, p.et, 's ta');
-      h += K.l(RX(p.a, p), 52, RX(p.a, p), y, 'lm d') + K.l(RX(p.b, p), 52, RX(p.b, p), y, 'lm d');
-      h += K.r(22, y, 296, 46, 'fc', 4);
-      for (let mm = 0; mm <= p.max; mm++) {
-        const big = mm % 10 === 0, med = mm % 5 === 0;
-        h += K.l(RX(mm, p), y, RX(mm, p), y + (big ? 18 : med ? 13 : 8), big ? 'la' : 'lm');
-        if (big) h += K.t(RX(mm, p), y + 34, mm / 10, 's');
-      }
-      h += K.t(170, y + 62, 'cm', 's tm');
-      if (f > 0) {
-        const x2 = RX(p.a + R(v.l * 10) * Math.min(1, f), p), ok = R(v.l * 10) === p.b - p.a;
-        h += K.l(RX(p.a, p), 70, x2, 70, `${ok && f >= 1 ? 'lo' : 'lg'} gr`);
-        if (f >= 1) h += K.t((RX(p.a, p) + x2) / 2, 66, `${N(v.l)} cm`, `s ${ok ? 'to' : 'tg'}`);
-      }
-      return h;
-    },
-    lee: v => `$${N(v.l)}$ cm`,
-    aviso: (v, p) => (R(v.l * 10) === p.b && p.a ? 'Esa es la marca donde termina: el objeto no empieza en el cero.' : R(v.l * 10) > p.b - p.a ? 'Quedó más largo que el objeto.' : 'Quedó más corto que el objeto.'),
-    bien: (v, p) => `Mide ${N((p.b - p.a) / 10)} cm.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ la probeta
-  // Una probeta: marcas cada (max/10); nivel en mL; piedra opcional dentro.
-  const probeta = (K, x, mL, p, cls, rotulo, piedra) => {
-    const Y = v => 188 - v / p.max * 150;
-    let h = K.r(x - 26, 36, 52, 154, 'fc', 6) + K.r(x - 24, Y(mL), 48, 188 - Y(mL), cls, 3);
-    for (let i = 1; i <= 10; i++) h += K.l(x - 26, Y(p.max * i / 10), x - (i % 5 ? 18 : 12), Y(p.max * i / 10), 'lm');
-    for (const i of [5, 10]) h += K.t(x - 30, Y(p.max * i / 10) + 4, mil(p.max * i / 10), 's tm', 'end');
-    if (piedra) h += K.c(x, 176, 11, 'fF');
-    return h + K.t(x, 206, rotulo, 's tm');
-  };
-  XG.figura('probeta-desplaza', {
-    ini: () => ({ v: 0 }),
-    manijas: p => [{ k: 'v', min: 0, max: p.max, paso: p.paso, et: 'volumen de la piedra (mL)' }],
-    ok: (v, p) => v.v === p.despues - p.antes, sol: p => ({ v: p.despues - p.antes }),
-    texto: p => `$${p.despues} - ${p.antes} = ${p.despues - p.antes}$ mL`,
-    alto: () => 240, ms: 1500, pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      const Y = q => 188 - q / p.max * 150;
-      let h = probeta(K, 92, p.antes, p, 'fa', 'antes') + probeta(K, 248, p.despues, p, 'fa', 'con la piedra', true);
-      h += K.t(92, Y(p.antes) - 6, `${p.antes} mL`, 's ta') + K.t(248, Y(p.despues) - 6, `${p.despues} mL`, 's ta');
-      if (f > 0) {
-        const alto = Math.min(1, f) * v.v, ok = v.v === p.despues - p.antes;
-        h += K.l(290, Y(p.antes), 290, Y(p.antes + alto), `${ok && f >= 1 ? 'lo' : 'lg'} gr`);
-        if (f >= 1) h += K.t(296, Y(p.antes + v.v / 2) + 4, `${v.v}`, `s ${ok ? 'to' : 'tg'}`, 'start');
-      }
-      return h;
-    },
-    lee: v => `$${v.v}$ mL`,
-    aviso: (v, p) => (v.v === p.despues ? 'Ese es el nivel con la piedra: falta quitar el agua que ya había.' : v.v > p.despues - p.antes ? 'La piedra subió menos que eso.' : 'La piedra hizo subir más el agua.'),
-    bien: (v, p) => `La piedra ocupa ${v.v} mL.`,
-  });
-  XG.figura('llena-probeta', {
-    ini: () => ({ v: 0 }),
-    manijas: p => [{ k: 'v', min: 0, max: p.max, paso: p.paso, et: 'mililitros' }],
-    ok: (v, p) => v.v === p.meta, sol: p => ({ v: p.meta }),
-    texto: p => `${p.pide} son $${mil(p.meta)}$ mL`,
-    alto: () => 240, ms: 1400, pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      const Y = q => 188 - q / p.max * 150;
-      let h = K.r(100, 8, 140, 22, 'fc', 8) + K.t(170, 24, `Pide: ${p.pide}`, 's ta') + probeta(K, 170, v.v, p, 'fa', `${mil(v.v)} mL`);
-      if (f >= 1) h += K.l(140, Y(p.meta), 200, Y(p.meta), `${v.v === p.meta ? 'lo' : 'lg'} d gr`) + K.t(208, Y(p.meta) + 4, 'la raya buena', 's tm', 'start');
-      return h;
-    },
-    lee: v => `$${mil(v.v)}$ mL`,
-    aviso: (v, p) => (v.v > p.meta ? 'Pasaste la cantidad pedida: revisa cuántos mililitros tiene un litro.' : 'Falta líquido: revisa cuántos mililitros tiene un litro.'),
-    bien: (v, p) => `${p.pide}: ${mil(v.v)} mL.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ la balanza
-  XG.figura('balanza-masa', {
-    ini: () => ({ g: 0 }),
-    manijas: p => [{ k: 'g', min: 0, max: p.max, paso: p.paso, et: 'masa del objeto (g)' }],
-    ok: (v, p) => v.g === p.pesas.reduce((a, b) => a + b, 0), sol: p => ({ g: p.pesas.reduce((a, b) => a + b, 0) }),
-    texto: p => `$${p.pesas.join(' + ')} = ${mil(p.pesas.reduce((a, b) => a + b, 0))}$ g`,
-    alto: () => 206, ms: 1500, pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      // Mientras se responde, la balanza está derecha. Al comprobar, a la izquierda va la masa dicha: el lado pesado baja.
-      const total = p.pesas.reduce((a, b) => a + b, 0), g = f >= 1 ? (v.g === total ? 0 : v.g < total ? -12 : 12) : 0, yl = 112 + g, yr = 112 - g;
-      let h = K.p([[150, 188], [190, 188], [170, 130]], 'fa') + K.l(40, yl, 300, yr, 'la gr');
-      h += K.r(24, yl - 46, 72, 44, 'fa', 8) + K.t(60, yl - 19, '?', 'B') + K.t(60, yl - 52, 'objeto', 's tm');
-      const w = Math.min(34, 110 / p.pesas.length);
-      p.pesas.forEach((m, i) => { const x = 252 - p.pesas.length * w / 2 + i * w; h += K.r(x + 1, yr - 24 - (i % 2) * 28, w - 2, 22, 'fg', 4) + K.t(x + w / 2, yr - 8 - (i % 2) * 28, m, 's'); });
-      if (f >= 1) h += K.t(170, 204, v.g === total ? 'quedó derecha' : 'se inclinó', `s ${v.g === total ? 'to' : 'tg'}`);
-      return h;
-    },
-    lee: v => `$${mil(v.g)}$ g`,
-    aviso: (v, p) => (v.g > p.pesas.reduce((a, b) => a + b, 0) ? 'Ese objeto tendría más masa que las pesas: la balanza bajaría de su lado.' : 'Faltan gramos: suma todas las pesas.'),
-    bien: v => `El objeto tiene ${mil(v.g)} g.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ el dinamómetro
-  XG.figura('peso-planeta', {
-    ini: () => ({ w: 0 }),
-    manijas: p => [{ k: 'w', min: 0, max: p.max, paso: p.paso, et: 'peso (newtons)' }],
-    ok: (v, p) => Math.abs(v.w - p.m * p.g) < 1e-6, sol: p => ({ w: R(p.m * p.g * 100) / 100 }),
-    texto: p => `$P = m \\cdot g = ${p.m} \\cdot ${p.g} = ${N(p.m * p.g)}$ N`,
-    alto: () => 220, ms: 1600, pie: 'Mueve la perilla.',
-    dib(v, K, p, f) {
-      const total = p.m * p.g, y = 60 + (f >= 1 ? Math.min(70, 70 * v.w / p.max) : 40) * 1;
-      let h = K.r(10, 8, 320, 30, 'fc', 8) + K.t(170, 28, `${p.lugar}: g = ${p.g} N por cada kg`, 's ta') + K.l(110, 44, 230, 44, 'la gr') + K.l(170, 44, 170, 56, 'lm');
-      let zig = []; for (let i = 0; i <= 10; i++) zig.push([170 + (i % 2 ? 12 : -12), 56 + (y - 56) * i / 10]);
-      h += K.pl(zig, 'lm') + K.r(130, y, 80, 46, 'fa', 8) + K.t(170, y + 28, `${p.m} kg`, 'b');
-      if (f >= 1) h += K.t(170, 214, v.w === total ? `el resorte marca ${N(total)} N` : 'el resorte marca otra cosa', `s ${v.w === total ? 'to' : 'tg'}`);
-      return h;
-    },
-    lee: v => `$${N(v.w)}$ N`,
-    aviso: (v, p) => (v.w === p.m ? 'Esa es la masa en kilogramos: el peso es la masa multiplicada por g.' : v.w > p.m * p.g ? 'Quedó más peso del que corresponde.' : 'Quedó menos peso del que corresponde.'),
-    bien: (v, p) => `${p.m} kg pesan ${N(v.w)} N allí.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ el dato en el plano
-  const PX = (x, p) => 52 + x / p.xm * 262, PY = (y, p) => 172 - y / p.ym * 142;
-  XG.figura('pon-dato', {
-    ini: () => ({ x: 0, y: 0 }), alto: () => 224, ms: 1200, pie: 'Arrastra el punto.',
-    manijas: p => [{ k: ['x', 'y'], min: [0, 0], max: [p.xm, p.ym], paso: [p.sx, p.sy], r: 10, en: v => [PX(v.x, p), PY(v.y, p)], de: (a, b) => [(a - 52) / 262 * p.xm, (172 - b) / 142 * p.ym] }],
-    ok: (v, p) => v.x === p.x && v.y === p.y, sol: p => ({ x: p.x, y: p.y }),
-    texto: p => `${p.ex} $${p.x}$ y ${p.ey} $${p.y}$`,
-    dib(v, K, p, f) {
-      let h = '';
-      for (let x = 0; x <= p.xm; x += p.sx) h += K.l(PX(x, p), 30, PX(x, p), 172, x ? 'lr' : 'lm') + K.t(PX(x, p), 188, x, 's tm');
-      for (let y = 0; y <= p.ym; y += p.sy) h += K.l(52, PY(y, p), 314, PY(y, p), y ? 'lr' : 'lm') + K.t(46, PY(y, p) + 4, y, 's tm', 'end');
-      h += K.t(188, 206, p.ex, 's ta') + K.t(54, 20, p.ey, 's ta', 'start');
-      h += (p.otros || []).map(([a, b]) => K.c(PX(a, p), PY(b, p), 4.5, 'fa')).join('');
-      if (f >= 1) h += K.l(PX(p.x, p), PY(0, p), PX(p.x, p), PY(p.y, p), 'lo d') + K.l(PX(0, p), PY(p.y, p), PX(p.x, p), PY(p.y, p), 'lo d');
-      return h;
-    },
-    lee: (v, p) => `$(${v.x}, ${v.y})$`,
-    aviso: (v, p) => (v.x === p.y && v.y === p.x ? 'Quedaron cambiados: el primer valor va en el eje de abajo.' : v.x !== p.x ? `Revisa el eje de abajo: ${p.ex}.` : `Revisa el eje de la izquierda: ${p.ey}.`),
-    bien: (v, p) => `Ese dato va en ${p.ex} ${v.x} y ${p.ey} ${v.y}.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ al cuadrado
-  XG.figura('caida-cuadrado', {
-    ini: () => ({ d: 0 }),
-    manijas: p => [{ k: 'd', min: 0, max: p.max, paso: p.paso, et: 'metros caídos' }],
-    ok: (v, p) => v.d === p.k * p.t * p.t, sol: p => ({ d: p.k * p.t * p.t }),
-    texto: p => `$${p.k} \\cdot ${p.t}^2 = ${p.k * p.t * p.t}$ m`,
-    alto: () => 246, ms: 1700, pie: 'Mueve la perilla. Al comprobar, la pelota cae.',
-    dib(v, K, p, f) {
-      const top = 34, H = 170, Y = m => top + m / p.max * H;
-      let h = K.t(84, 22, 'segundos → metros', 's tm') + K.l(190, top, 190, top + H, 'lm');
-      for (let t = 1; t < p.t; t++) h += K.c(190, Y(p.k * t * t), 5, 'fa') + K.t(206, Y(p.k * t * t) + 4, `${t} s: ${p.k * t * t} m`, 's', 'start');
-      h += K.c(190, Y(0), 5, 'fa') + K.t(174, Y(0) + 4, '0 s: 0 m', 's', 'end') + K.t(206, top + H + 22, `${p.t} s: ¿cuántos metros?`, 's ta', 'middle');
-      const d = f > 0 ? v.d * Math.min(1, f) : 0;
-      h += K.c(190, Y(d), 9, 'fF');
-      if (f >= 1) h += K.l(160, Y(p.k * p.t * p.t), 220, Y(p.k * p.t * p.t), `${v.d === p.k * p.t * p.t ? 'lo' : 'lg'} d gr`);
-      return h;
-    },
-    lee: v => `$${v.d}$ m`,
-    aviso: (v, p) => { const k = p.k, t = p.t; return v.d === k * (t - 1) ** 2 + k * (2 * t - 3) ? 'No suma lo mismo cada segundo: las diferencias van creciendo.' : v.d === k * t * (t - 1) || v.d === k * t ? 'No es proporcional al tiempo: crece con el tiempo al cuadrado.' : v.d > k * t * t ? 'Cayó menos que eso.' : 'Cayó más que eso.'; },
-    bien: (v, p) => `En ${p.t} segundos cae ${v.d} m.`,
-  });
-
-  // ------------------------------------------------------------------------------------------------------ renglones, frases y cuenta
-  XG.renglones('convierte-unidades', { w: 84, x: 270 });
-  XG.renglones('que-mide', { w: 112, x: 264 });
-  XG.renglones('tipo-relacion', { w: 100, x: 270 });
-  XG.frases('elige-unidad', 'Toca todas las medidas razonables.');
-  XG.frases('toca-ejes', 'Toca todas las oraciones correctas.');
-  XG.cuenta('escalera-unidades', 108, (K, p, f) => {
-    const w = 320 / p.escalones.length;
-    return p.escalones.map((t, i) => K.r(10 + i * w + 3, 16 + i * 14, w - 6, 34, i === 0 ? 'fa' : 'fc', 8) + K.t(10 + (i + 0.5) * w, 38 + i * 14, t, 'b') + (i ? K.t(10 + (i + 0.5) * w, 66 + i * 14, p.por[i - 1], 's ta') : '')).join('');
-  });
-  XG.ascensor('sube-medida', 400, 10, ['Subió de más: revisa por cuánto se multiplica o se divide.', 'Se quedó corto: revisa por cuánto se multiplica o se divide.']);
-  XG.ascensor('sube-dato', 60, 1, ['Te pasaste: vuelve a leer los datos.', 'Te quedaste corto: vuelve a leer los datos.']);
-})();
-;
-//#archivo js/games/dispersion-escena.js
-// Ejercicios de «Dispersión y Comparación», «Números y Sucesiones» y «Ciencia y Sociedad» (Preicfes; spec
-// 2026-11-25-preicfes-estructura). Armazones en figura-kit, conteo-escena, logica-kit y proposiciones-escena. La escena no dice el
-// resultado mientras se responde.
-(() => {
-  const neutro = ['Se pasó. Vuelve a mirar.', 'Le faltó. Vuelve a mirar.'], N = x => Math.round(x * 100) / 100, sum = d => d.reduce((a, b) => a + b, 0);
-  const EJE = (K, hi, y, paso = 1, lo = 0) => { const X = x => 24 + (x - lo) / (hi - lo) * 292; let h = K.l(24, y, 316, y, 'lm'); for (let i = lo; i <= hi; i += paso) h += K.l(X(i), y - 4, X(i), y + 4, 'lm') + K.t(X(i), y + 18, i, 's tm'); return [X, h]; };
-  const puntos = (K, d, X, y, cls = 'fa') => { const n = {}; return d.map(x => { n[x] = (n[x] || 0) + 1; return K.c(X(x), y - 4 - n[x] * 13, 6, cls); }).join(''); };
-  // ---------------------------------------------------------------------------------------------- rango, varianza, desviación
-  // Punto de equilibrio: las desviaciones suman 0.  params { d, hi }
-  XG.figura('desvios-cero', {
-    ini: () => ({ m: 0 }), alto: () => 210, ms: 1000, pie: 'Mueve el punto de apoyo.', manijas: p => [{ k: 'm', min: 0, max: p.hi, paso: 1, et: 'apoyo' }], ok: (v, p) => v.m * p.d.length === sum(p.d), sol: p => ({ m: sum(p.d) / p.d.length }), texto: p => `${sum(p.d) / p.d.length}`,
-    dib(v, K, p, f) { const [X, h] = EJE(K, p.hi, 92, p.hi > 12 ? 2 : 1), s = sum(p.d.map(x => x - v.m)); return h + puntos(K, p.d, X, 92) + K.l(X(v.m), 92, X(v.m), 70, 'lg d') + K.p([[X(v.m), 115], [X(v.m) - 8, 129], [X(v.m) + 8, 129]], 'fg') + K.f(f, K.t(170, 148, `desviaciones: ${s > 0 ? '+' : ''}${N(s)}`, 'b')); },
-    aviso: (v, p) => (v.m * p.d.length < sum(p.d) ? 'Las desviaciones de la derecha pesan más.' : 'Las desviaciones de la izquierda pesan más.'), bien: (v) => `Alrededor de ${v.m} las desviaciones suman 0: es el promedio.`,
-  });
-  // Cambia el dato mayor hasta un rango pedido.  params { d (sin el mayor), rango, hi }
-  XG.figura('mueve-rango', {
-    ini: p => ({ x: Math.max(...p.d) }), alto: () => 190, ms: 900, pie: 'Mueve el dato mayor.', manijas: p => [{ k: 'x', min: Math.max(...p.d), max: p.hi, paso: 1, et: 'dato mayor' }], ok: (v, p) => v.x - Math.min(...p.d) === p.rango, sol: p => ({ x: Math.min(...p.d) + p.rango }), texto: p => `${Math.min(...p.d) + p.rango}`,
-    dib(v, K, p, f) { const [X, h] = EJE(K, p.hi, 92, p.hi > 12 ? 2 : 1); return h + puntos(K, p.d, X, 92) + K.c(X(v.x), 75, 6, 'ff') + K.f(f, K.l(X(Math.min(...p.d)), 120, X(v.x), 120, 'la gr') + K.t(170, 138, `${N(v.x)} − ${Math.min(...p.d)} = ${N(v.x - Math.min(...p.d))}`, 'b')); },
-    aviso: (v, p) => (v.x === p.rango ? 'Ese es el rango: falta contarlo desde el dato menor.' : v.x - Math.min(...p.d) < p.rango ? 'Con ese dato el rango es menor.' : 'Con ese dato el rango es mayor.'), bien: (v, p) => `De ${Math.min(...p.d)} a ${v.x} hay ${p.rango}.`,
-  });
-  XG.renglones('varianza-pasos', { w: 80, x: 280 });
-  XG.frases('mas-disperso');
-  XG.renglones('suma-igual', { w: 84, x: 278 });
-  XG.renglones('elige-regular', { w: 92, x: 276 });
-  XG.ascensor('sube-varianza', 60, 1, neutro);
-  // --------------------------------------------------------------------------------------------------- percentiles y cajas
-  const mediana = d => (d.length % 2 ? d[(d.length - 1) / 2] : (d[d.length / 2 - 1] + d[d.length / 2]) / 2), cuart = d => { const m = Math.floor(d.length / 2); return [mediana(d.slice(0, m)), mediana(d), mediana(d.slice(-m))]; };
-  // Arma la caja de unos datos ordenados.  params { d, hi }
-  XG.figura('arma-caja', {
-    ini: () => ({ a: 0, b: 0, c: 0 }), alto: () => 300, ms: 1000, pie: 'Mueve los tres cortes.', manijas: p => [['a', 'primer cuartil'], ['b', 'mediana'], ['c', 'tercer cuartil']].map(([k, et]) => ({ k, min: 0, max: p.hi, paso: 1, et })),
-    ok(v, p) { const q = cuart(p.d); return v.a === q[0] && v.b === q[1] && v.c === q[2]; }, sol(p) { const [a, b, c] = cuart(p.d); return { a, b, c }; }, texto: p => cuart(p.d).join(', '),
-    dib(v, K, p, f) { const [X, h] = EJE(K, p.hi, 84, p.hi > 12 ? 2 : 1), lo = Math.min(...p.d), hi = Math.max(...p.d); return h + puntos(K, p.d, X, 84) + K.f(f, K.l(X(lo), 124, X(hi), 124, 'gr') + K.r(X(Math.min(v.a, v.c)), 110, Math.abs(X(v.c) - X(v.a)), 28, 'fa', 2) + K.l(X(v.b), 110, X(v.b), 138, 'lg gr')); },
-    aviso(v, p) { const q = cuart(p.d); return v.b !== q[1] ? 'La mediana deja la misma cantidad de datos a cada lado.' : v.a !== q[0] ? 'El primer cuartil es la mediana de la mitad de abajo.' : 'El tercer cuartil es la mediana de la mitad de arriba.'; }, bien: (v) => `Cuartiles ${v.a}, ${v.b} y ${v.c}.`,
-  });
-  const caja = (K, q, X, y, cls) => K.l(X(q[0]), y, X(q[4]), y, 'gr') + K.l(X(q[0]), y - 8, X(q[0]), y + 8, 'gr') + K.l(X(q[4]), y - 8, X(q[4]), y + 8, 'gr') + K.r(X(q[1]), y - 12, X(q[3]) - X(q[1]), 24, cls, 2) + K.l(X(q[2]), y - 12, X(q[2]), y + 12, 'lg gr');
-  XG.renglones('lee-caja', { w: 72, x: 282, y0: 118, fondo(K, p) { const [X, h] = EJE(K, p.hi, 58, p.paso); return h + caja(K, p.q, X, 26, 'fa'); } });
-  XG.renglones('compara-cajas', { w: 72, x: 282, y0: 148, fondo(K, p) { const [X, h] = EJE(K, p.hi, 92, p.paso); return h + caja(K, p.A, X, 20, 'fa') + caja(K, p.B, X, 60, 'ff') + K.t(10, 24, 'A', 'b ta', 'start') + K.t(10, 64, 'B', 'b tf', 'start'); } });
-  // Cuántos quedan por debajo de un percentil.  params { n, pc, max }
-  XG.figura('percentil-puesto', {
-    ini: () => ({ k: 0 }), alto: () => 190, ms: 900, pie: 'Mueve cuántos quedan por debajo.', manijas: p => [{ k: 'k', min: 0, max: p.n, paso: p.paso || 1, et: 'por debajo' }], ok: (v, p) => v.k * 100 === p.n * p.pc, sol: p => ({ k: p.n * p.pc / 100 }), texto: p => `${p.n * p.pc / 100}`,
-    dib(v, K, p, f) { const w = 292 * v.k / p.n; return K.r(24, 40, 292, 34, 'fc', 3) + K.r(24, 40, w, 34, 'fa', 3) + K.t(24, 30, '0', 's tm') + K.t(316, 30, `${p.n} personas`, 's tm', 'end') + K.f(f, K.t(170, 104, `${N(v.k)} de ${p.n}: ${N(v.k / p.n * 100)} %`, 'b')); },
-    aviso: (v, p) => (v.k === p.pc ? 'El percentil es un porcentaje, no el número de personas.' : v.k * 100 < p.n * p.pc ? 'Son menos que ese porcentaje.' : 'Son más que ese porcentaje.'), bien: (v, p) => `${v.k} de ${p.n} es el ${p.pc} %.`,
-  });
-  XG.frases('dice-la-caja');
-  XG.ascensor('sube-percentil', 100, 2, neutro);
-  // ------------------------------------------------------------------------------------------------------------ correlación
-  // Predice con la tendencia.  params { pts, m, b, x, tol, hx, hy }
-  XG.figura('predice-nube', {
-    ini: () => ({ y: 0 }), alto: () => 224, ms: 1000, pie: 'Mueve la predicción.', manijas: p => [{ k: 'y', min: 0, max: p.hy, paso: 1, et: 'predicción' }], ok: (v, p) => Math.abs(v.y - (p.m * p.x + p.b)) <= p.tol, sol: p => ({ y: p.m * p.x + p.b }), texto: p => `cerca de ${p.m * p.x + p.b}`,
-    dib(v, K, p, f) { const X = x => 36 + x / p.hx * 280, Y = y => 140 - y / p.hy * 124; return K.l(36, 140, 320, 140, 'lm') + K.l(36, 10, 36, 140, 'lm') + p.pts.map(([x, y]) => K.c(X(x), Y(y), 5, 'fa')).join('') + K.l(X(p.x), 140, X(p.x), 12, 'lm d') + K.t(X(p.x), 156, p.x, 's tm') + K.c(X(p.x), Y(v.y), 7, 'ff') + [p.hy / 2, p.hy].map(y => K.t(30, Y(y) + 4, y, 's tm', 'end')).join('') + K.f(f, K.l(X(0), Y(p.b), X(p.hx), Y(p.m * p.hx + p.b), 'lg d')); },
-    aviso: (v, p) => (v.y < p.m * p.x + p.b ? 'Queda por debajo de la tendencia.' : 'Queda por encima de la tendencia.'), bien: (v, p) => `La tendencia pasa cerca de ${p.m * p.x + p.b}.`,
-  });
-  // El punto que se sale de la tendencia.  params { pts: [[x, y]], raro, hx, hy }
-  const PX = (p, q) => [40 + q[0] / p.hx * 264, 150 - q[1] / p.hy * 130];
-  XG.marca('punto-raro', {
-    sitios: p => p.pts.map(q => ({ x: PX(p, q)[0], y: PX(p, q)[1], w: 24, h: 24 })), cara: (K, p, i) => K.c(...PX(p, p.pts[i]), 5, 'fa'), alto: () => 176, nombre: (p, i) => `punto ${i + 1}`, fondo: K => K.l(30, 160, 320, 160, 'lm') + K.l(30, 8, 30, 160, 'lm'),
-    sol: p => [p.raro], aviso: () => 'Ese sigue la tendencia de los demás, o falta uno: busca el que está lejos del grupo.', bien: p => p.ok, texto: p => `(${p.pts[p.raro].join(', ')})`, pie: 'Toca el punto que se sale.',
-  });
-  XG.renglones('signo-correlacion', { w: 92, x: 276 });
-  XG.renglones('fuerza-r', { w: 116, x: 270 });
-  XG.renglones('tercer-factor', { w: 130, x: 262 });
-  XG.frases('causa-o-no');
-  XG.ascensor('sube-nube', 60, 1, neutro);
-
-  // ===================================================================================== Números y Sucesiones
-  // Punto de una fracción en la recta.  params { n, d, hi }
-  XG.figura('fraccion-recta', {
-    ini: () => ({ k: 0 }), alto: () => 180, ms: 900, pie: 'Mueve el punto.', manijas: p => [{ k: 'k', min: 0, max: p.hi * p.partes, paso: 1, et: 'marcas' }], ok: (v, p) => v.k * p.d === p.n * p.partes, sol: p => ({ k: p.n * p.partes / p.d }), texto: p => `${p.n * p.partes / p.d} marcas`,
-    dib(v, K, p, f) { const T = p.hi * p.partes, X = k => 30 + k / T * 280; let h = K.l(30, 60, 310, 60, 'gr'); for (let i = 0; i <= T; i++) h += K.l(X(i), i % p.partes ? 55 : 50, X(i), i % p.partes ? 65 : 70, 'lm') + (i % p.partes ? '' : K.t(X(i), 86, i / p.partes, 's')); return h + K.c(X(v.k), 60, 7, 'ff') + K.t(170, 24, p.et, 'b') + K.f(f, K.t(170, 110, `${N(v.k)} de ${p.partes}: ${N(v.k / p.partes)}`, 'b')); },
-    aviso: (v, p) => (v.k * p.d < p.n * p.partes ? 'Ese punto vale menos.' : 'Ese punto vale más.'), bien: (v, p) => `${v.k} marcas de ${p.partes} por unidad.`,
-  });
-  // Exponente de una notación científica.  params { m, et, e, lo, hi }
-  const SUP = n => [...String(n)].map(c => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('');
-  XG.figura('coma-cientifica', {
-    ini: () => ({ e: 0 }), alto: () => 170, ms: 900, pie: 'Mueve el exponente.', manijas: p => [{ k: 'e', min: p.lo, max: p.hi, paso: 1, et: 'exponente' }], ok: (v, p) => v.e === p.e, sol: p => ({ e: p.e }), texto: p => `${p.m} · 10${SUP(p.e)}`,
-    dib(v, K, p, f) { const e = Math.round(v.e); return K.t(170, 40, p.et, 'B') + K.t(170, 84, `${p.m} · 10${SUP(e)}`, 'B ta') + K.f(f, K.t(170, 112, e === p.e ? 'son iguales' : 'no son iguales', 's tm')); },
-    aviso: (v, p) => (Math.sign(v.e) !== Math.sign(p.e) ? 'Mira si el número es mayor que 10 o menor que 1.' : Math.abs(v.e) > Math.abs(p.e) ? 'Corriste la coma de más.' : 'A la coma le faltó correr.'), bien: (v, p) => `La coma corre ${Math.abs(p.e)} lugares.`,
-  });
-  XG.renglones('fraccion-decimal', { w: 76, x: 280 });
-  XG.renglones('opera-cientifica', { w: 96, x: 272 });
-  XG.frases('entre-los-dos');
-  XG.renglones('a-que-conjunto', { w: 112, x: 270 });
-  XG.ascensor('sube-fraccion', 100, 2, neutro);
-  // Cuánto se cruzan dos grupos.  params { a, b, total, A, B, fuera }
-  XG.figura('cruce-grupos', {
-    ini: () => ({ k: 0 }), alto: () => 200, ms: 1000, pie: 'Mueve los que están en los dos.', manijas: p => [{ k: 'k', min: 0, max: Math.min(p.a, p.b), paso: 1, et: 'en los dos' }], ok: (v, p) => p.a + p.b - v.k + p.fuera === p.total, sol: p => ({ k: p.a + p.b + p.fuera - p.total }), texto: p => `${p.a + p.b + p.fuera - p.total}`,
-    dib(v, K, p, f) { return K.r(20, 10, 300, 126, 'fn', 6) + K.c(130, 74, 50, 'fa') + K.c(210, 74, 50, 'fg') + K.t(28, 26, `${p.A}: ${p.a}`, 's ta', 'start') + K.t(312, 26, `${p.B}: ${p.b}`, 's tg', 'end') + K.t(170, 79, Math.round(v.k), 'b') + K.t(300, 128, p.fuera, 's tm') + K.f(f, K.t(112, 79, p.a - Math.round(v.k), 'b') + K.t(228, 79, p.b - Math.round(v.k), 'b')); },
-    aviso(v, p) { const t = p.a + p.b - v.k + p.fuera; return t > p.total ? 'Así habría más personas que el total: se están contando dos veces.' : 'Así sobrarían personas sin ubicar.'; }, bien: (v, p) => `${p.a} + ${p.b} − ${v.k} + ${p.fuera} = ${p.total}.`,
-  });
-  // Zonas de dos conjuntos.  params { pide, zonas, mira: [por zona], ok }
-  const ZN = [[104, 84, 'solo A'], [170, 84, 'A y B'], [236, 84, 'solo B'], [298, 146, 'fuera']];
-  XG.marca('pinta-zona', {
-    sitios: () => ZN.map(([x, y]) => ({ x, y, w: 44, h: 40 })), cara: (K, p, i, on) => K.t(ZN[i][0], ZN[i][1] + 6, on ? '✓' : '', 'b ta'), alto: () => 176, nombre: (p, i) => ZN[i][2], fondo: K => K.r(12, 8, 316, 160, 'fn', 8) + K.c(134, 84, 62, 'fa') + K.c(206, 84, 62, 'fg') + K.t(70, 30, 'A', 'b ta') + K.t(270, 30, 'B', 'b tg'),
-    sol: p => p.zonas, aviso(on, p) { const i = on.findIndex((x, k) => x !== p.zonas.includes(k)); return p.mira[i]; }, bien: p => p.ok, texto: p => p.zonas.map(i => ZN[i][2]).join('; '), pie: 'Toca todas las zonas que cumplen.',
-  });
-  XG.rotula('llena-zonas', {
-    slots: () => [{ x: 102, y: 84, w: 50, h: 38 }, { x: 170, y: 84, w: 46, h: 38 }, { x: 238, y: 84, w: 50, h: 38 }, { x: 290, y: 146, w: 50, h: 34 }], fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.map((m, i) => `${ZN[i][2]}: ${m}`).join('; '), alto: () => 176, fondo: (K, p) => K.r(12, 8, 316, 160, 'fn', 8) + K.c(134, 84, 62, 'fa') + K.c(206, 84, 62, 'fg') + K.t(66, 28, p.A, 's ta') + K.t(274, 28, p.B, 's tg'),
-    aviso(q, p) { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; }, bien: p => p.ok,
-  });
-  XG.renglones('cuantos-conjunto', { w: 64, x: 284 });
-  XG.frases('verdad-conjuntos');
-  XG.ascensor('sube-conjunto', 60, 1, neutro);
-  // Qué término vale lo pedido.  params { a, d (suma) | r (razón), meta, max }
-  const term = (p, n) => (p.r ? p.a * p.r ** (n - 1) : p.a + p.d * (n - 1)), cual = p => { let n = 1; while (n < p.max && Math.abs(term(p, n) - p.meta) > 1e-9) n++; return n; };
-  XG.figura('que-termino', {
-    ini: () => ({ n: 1 }), alto: () => 176, ms: 900, pie: 'Mueve el lugar.', manijas: p => [{ k: 'n', min: 1, max: p.max, paso: 1, et: 'lugar' }], ok: (v, p) => Math.abs(term(p, v.n) - p.meta) < 1e-9, sol: p => ({ n: cual(p) }), texto: p => `el lugar ${cual(p)}`,
-    dib(v, K, p, f) { const n = Math.round(v.n); return [1, 2, 3].map(i => K.r(28 + (i - 1) * 62, 30, 54, 38, 'fa', 5) + K.t(55 + (i - 1) * 62, 55, N(term(p, i)), 'b')).join('') + K.t(224, 55, '…', 'b') + K.r(246, 30, 66, 38, 'ff', 5) + K.t(279, 55, p.meta, 'b') + K.t(279, 84, `lugar ${n}`, 's tm') + K.f(f, K.t(170, 110, `en el lugar ${n} está ${N(term(p, n))}`, 's')); },
-    aviso(v, p) { return `En el lugar ${v.n} está ${N(term(p, v.n))}.`; }, bien: (v, p) => `En el lugar ${v.n} está ${p.meta}.`,
-  });
-  XG.renglones('suma-o-multiplica', { w: 108, x: 272 });
-  XG.renglones('se-acerca-a', { w: 76, x: 280 });
-  XG.renglones('lugar-lejano', { w: 76, x: 280 });
-  XG.frases('tiene-limite');
-  // Cuántas mitades hasta que falte a lo sumo 1/tope.  params { tope, max }
-  XG.figura('mitades-faltan', {
-    ini: () => ({ n: 0 }), alto: () => 176, ms: 1000, pie: 'Mueve cuántos pasos.', manijas: p => [{ k: 'n', min: 0, max: p.max, paso: 1, et: 'pasos' }], ok: (v, p) => v.n === Math.ceil(Math.log2(p.tope)), sol: p => ({ n: Math.ceil(Math.log2(p.tope)) }), texto: p => `${Math.ceil(Math.log2(p.tope))} pasos`,
-    dib(v, K, p, f) { const n = Math.round(v.n); return K.l(30, 60, 310, 60, 'lm') + K.t(30, 84, '0', 's') + K.t(310, 84, 'meta', 's') + [1, 2, 3].map(i => K.c(30 + 280 * (1 - 0.5 ** i), 60, 4, 'fa')).join('') + K.f(f, K.r(30, 54, 280 * (1 - 0.5 ** n), 12, 'fg', 2) + K.t(170, 110, n ? `falta 1/${2 ** n}` : 'falta todo', 'b')); },
-    aviso: (v, p) => (2 ** v.n < p.tope ? `Con ${v.n} todavía falta ${v.n ? `1/${2 ** v.n}` : 'todo'}.` : 'Ya alcanzaba con menos pasos.'), bien: (v) => `Falta 1/${2 ** v.n}.`,
-  });
-  XG.ascensor('sube-sucesion', 100, 2, neutro);
-
-  // ======================================================================================== Ciencia y Sociedad
-  XG.renglones('riesgo-grupos', { w: 84, x: 278 });
-  XG.renglones('solida-o-no', { w: 100, x: 276 });
-  XG.frases('buena-evidencia');
-  // Huella: cuántos para compensar.  params { gasta, cada, max, et, u }
-  XG.figura('compensa-justo', {
-    ini: () => ({ n: 0 }), alto: () => 170, ms: 900, pie: 'Mueve la cantidad.', manijas: p => [{ k: 'n', min: 0, max: p.max, paso: 1, et: p.et }], ok: (v, p) => v.n * p.cada === p.gasta, sol: p => ({ n: p.gasta / p.cada }), texto: p => `${p.gasta / p.cada} ${p.et}`,
-    dib(v, K, p, f) { const u = 270 / (p.max * p.cada), n = Math.round(v.n), w = p.cada * u; return K.r(30, 22, p.gasta * u, 26, 'ff', 2) + K.t(34, 40, `${p.gasta} ${p.u}`, 's', 'start') + Array.from({ length: n }, (_, i) => K.r(30 + i * (f ? w : 5), 58, f ? Math.max(2, w - 1) : 4, 26, 'fa', 1)).join('') + K.f(f, K.t(170, 104, `${n} · ${p.cada} = ${n * p.cada} ${p.u}`, 'b')); },
-    aviso: (v, p) => (v.n * p.cada < p.gasta ? 'No alcanza.' : 'Sobra: se puede con menos.'), bien: (v, p) => `${v.n} por ${p.cada}: ${p.gasta} ${p.u}.`,
-  });
-  XG.ascensor('sube-evidencia', 100, 2, neutro);
-})();
-;
-//#archivo js/games/conjuntos-escena.js
-// Ejercicios de «Conjuntos» (pu-cj-1 y pu-cj-2) con las escenas de la explicación: los círculos y sus zonas, y las barras que se solapan.
-// Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta, XG.ascensor) y proposiciones-escena (XG.renglones, XG.frases).
-(() => {
-  const R = Math.round, idx = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f);
-  const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
-  const neutro = ['Se pasó: algo se contó dos veces o de sobra.', 'Le faltó: algo quedó sin contar.'];
-  // Dos círculos: a = solo A, i = los dos, b = solo B, o = afuera.  Centro (x, y), radio r, separados d a cada lado.
-  const zona = (k, x, y, r, d) => { const h = Math.sqrt(r * r - d * d), u = y - h, v = y + h, A = `A${r} ${r} 0`; return k === 'a' ? `M${x} ${u} ${A} 1 0 ${x} ${v} ${A} 0 1 ${x} ${u} Z` : k === 'i' ? `M${x} ${u} ${A} 0 0 ${x} ${v} ${A} 0 0 ${x} ${u} Z` : `M${x} ${u} ${A} 1 1 ${x} ${v} ${A} 0 0 ${x} ${u} Z`; };
-  const pz = (k, cls, ...g) => `<path class="xf ${cls}" d="${zona(k, ...g)}"/>`;
-  const mini = (K, ks, x, y) => K.r(x - 62, y - 30, 124, 60, ks.includes('o') ? 'fa' : 'fc', 6) + ['a', 'i', 'b'].map(k => pz(k, ks.includes(k) ? 'fa' : 'fop', x, y, 23, 13)).join('') + K.c(x - 13, y, 23, 'fn') + K.c(x + 13, y, 23, 'fn') + K.t(x - 50, y - 14, 'A', 's') + K.t(x + 50, y - 14, 'B', 's');
-  const venn = K => K.r(16, 8, 308, 168, 'fc', 10) + K.c(130, 92, 66, 'fa') + K.c(210, 92, 66, 'fg');
-
-  // ----------------------------------------------------------------------------------------------------- pu-cj-1 · operaciones y Venn
-  const DON = (x, y) => { if (x < 16 || x > 324 || y < 8 || y > 176) return -1; const a = Math.hypot(x - 130, y - 92) <= 66, b = Math.hypot(x - 210, y - 92) <= 66; return a && b ? 1 : a ? 0 : b ? 2 : 3; };
-  const SITIO = [[[92, 68], [92, 112]], [[170, 70], [170, 114]], [[248, 68], [248, 112]], [[46, 152], [294, 152]]], NZ = ['solo en A', 'en los dos', 'solo en B', 'afuera'];
-  XG.figura('ubica-cada', {
-    ini: p => Object.assign({}, ...p.els.map((_, i) => ({ [`x${i}`]: 50 + i * 60, [`y${i}`]: 206 }))),
-    manijas: p => p.els.map((e, i) => ({ k: [`x${i}`, `y${i}`], min: [20, 16], max: [320, 206], paso: 2, rot: () => e.t, en: v => [v[`x${i}`], v[`y${i}`]], de: (x, y) => [x, y] })),
-    ok: (v, p) => p.els.every((e, i) => DON(v[`x${i}`], v[`y${i}`]) === e.z),
-    sol: p => { const n = [0, 0, 0, 0]; return Object.assign({}, ...p.els.map((e, i) => { const [x, y] = SITIO[e.z][n[e.z]++]; return { [`x${i}`]: x, [`y${i}`]: y }; })); },
-    texto: p => p.els.map(e => `${e.t} ${NZ[e.z]}`).join('; '), alto: () => 226, ms: 500, pie: 'Arrastra cada número a su zona.',
-    dib: (v, K, p, f) => venn(K) + K.t(60, 30, p.a, 's ta') + K.t(280, 30, p.b, 's tg') + (f ? p.els.map((e, i) => { const x = v[`x${i}`], y = v[`y${i}`]; return K.f(f, K.c(x, y, 16, DON(x, y) === e.z ? 'fo' : 'ff') + K.t(x, y + 5, e.t, 'b')); }).join('') : ''),
-    aviso(v, p) { const f = p.els.find((e, i) => DON(v[`x${i}`], v[`y${i}`]) < 0); if (f) return `El ${f.t} quedó fuera del recuadro: todos van en alguna zona.`; const i = p.els.findIndex((e, k) => DON(v[`x${k}`], v[`y${k}`]) !== e.z); return `El ${p.els[i].t} quedó ${NZ[DON(v[`x${i}`], v[`y${i}`])]}: ${p.pr}`; }, bien: (v, p) => 'Cada número cayó en una sola zona.',
-  });
-  const ORD = ['o', 'a', 'i', 'b'], PZ = { o: [46, 152], a: [100, 92], i: [170, 92], b: [240, 92] };
-  XG.marca('pinta-operacion', {
-    sitios: () => ORD.map(k => ({ x: PZ[k][0], y: PZ[k][1], w: 36, h: 34 })), alto: () => 184, nombre: (p, i) => ['afuera', 'solo A', 'los dos', 'solo B'][i],
-    cara: (K, p, i, on) => { const k = ORD[i]; return (k === 'o' ? K.r(16, 8, 308, 168, on ? 'fa' : 'fc', 10) : pz(k, 'fop', 170, 92, 66, 40) + pz(k, on ? 'fa' : 'fn', 170, 92, 66, 40)) + (k === 'b' ? K.t(66, 34, 'A', 'b ta') + K.t(274, 34, 'B', 'b tg') : '') + `<rect class="caja" x="${PZ[k][0] - 18}" y="${PZ[k][1] - 17}" width="36" height="34" rx="10"/>` + K.t(PZ[k][0], PZ[k][1] + 6, on ? '✓' : '·', 'b'); },   // la caja va encima: la zona la taparía
-    sol: p => idx(4, i => p.zonas.includes(ORD[i])), aviso(on, p) { return p.mira[ORD[on.findIndex((x, i) => x !== p.zonas.includes(ORD[i]))]]; }, bien: p => p.ok, texto: p => p.texto, pie: 'Toca las zonas.',
-  });
-  XG.rotula('nombra-dibujo', {
-    slots: () => [0, 1, 2, 3].map(i => ({ x: 88 + (i % 2) * 164, y: 84 + Math.floor(i / 2) * 100, w: 92, h: 32 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), alto: () => 204, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => p.ks.map((ks, i) => mini(K, ks, 88 + (i % 2) * 164, 34 + Math.floor(i / 2) * 100)).join(''),
-  });
-  XG.cuenta('zonas-y-total', 66, K => K.c(150, 32, 30, 'fa') + K.c(190, 32, 30, 'fg') + K.t(112, 20, 'A', 's ta', 'end') + K.t(228, 20, 'B', 's tg', 'start'));
-  XG.frases('ciertas-siempre');
-  XG.marca('elementos-de', {
-    sitios: p => p.nums.map((_, i) => ({ x: 38 + (i % 5) * 66, y: 34 + Math.floor(i / 5) * 60, w: 56, h: 48 })), cara: (K, p, i) => K.t(38 + (i % 5) * 66, 41 + Math.floor(i / 5) * 60, p.nums[i], 'b'), alto: () => 128,
-    sol: p => idx(p.nums.length, i => p.si(p.nums[i])), aviso(on, p) { const i = on.findIndex((x, k) => x && !p.si(p.nums[k])); return i < 0 ? 'Falta otro: recorre los de A uno por uno.' : !p.A.includes(p.nums[i]) ? `El ${p.nums[i]} no está en A, y de A se parte.` : `El ${p.nums[i]} está en A, pero es de los que se quitan.`; }, bien: p => p.ok, texto: p => p.nums.filter(p.si).join(', '), pie: 'Toca los elementos que quedan.',
-  });
-  XG.frases('misma-zona');
-  XG.ascensor('sube-union', 40, 1, neutro);
-
-  // -------------------------------------------------------------------------------------------------------------- pu-cj-2 · encuestas
-  XG.rotula('llena-encuesta', {
-    slots: () => [{ x: 98, y: 92, w: 46 }, { x: 170, y: 92, w: 44 }, { x: 242, y: 92, w: 46 }, { x: 46, y: 154, w: 46, h: 34 }].map(s => ({ h: 40, ...s })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(', '), alto: () => 184, fondo: (K, p) => venn(K) + K.t(60, 28, p.a, 's ta') + K.t(280, 28, p.b, 's tg'),
-    aviso: (q, p) => { const i = [1, 0, 2, 3].find(k => q[k][0] !== p.metas[k]); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; }, bien: p => p.ok,   // se llena desde el centro
-  });
-  XG.figura('corre-solape', {
-    ini: () => ({ s: 0 }), manijas: p => [{ k: 's', min: 0, max: p.b, paso: 1, rot: v => R(v.s), en: v => [24 + (p.a + p.b - v.s) * 290 / (p.a + p.b), 118], de: x => p.a + p.b - (x - 24) * (p.a + p.b) / 290 }], ok: (v, p) => p.a + p.b - v.s + p.n === p.T, sol: p => ({ s: p.a + p.b + p.n - p.T }), texto: p => `${p.a + p.b + p.n - p.T}`, alto: () => 168, ms: 900, pie: 'Corre la barra de abajo: la ficha dice cuántos se solapan.',
-    dib(v, K, p, f) { const u = 290 / (p.a + p.b), xb = 24 + (p.a - v.s) * u; return K.r(24, 40, p.a * u, 34, 'fa') + K.t(30, 62, `${p.na}: ${p.a}`, 's', 'start') + K.r(xb, 84, p.b * u, 34, 'fg') + K.t(xb + 8, 106, `${p.nb}: ${p.b}`, 's', 'start') + (v.s > 0.3 ? K.r(xb, 40, v.s * u, 78, 'ff d') : '') + K.f(f, K.l(24 + (p.T - p.n) * u, 26, 24 + (p.T - p.n) * u, 128, 'lo gr') + K.t(24 + (p.T - p.n) * u, 20, `${p.T - p.n} hacen alguna`, 's')); },
-    aviso: (v, p) => `Así harían algo ${p.a + p.b - v.s}, y con los ${p.n} que no hacen ninguna serían ${p.a + p.b - v.s + p.n} personas.`, bien: (v, p) => `${p.a} + ${p.b} − ${v.s} = ${p.T - p.n}.`,
-  });
-  const C3 = [[138, 66], [202, 66], [170, 120]], tres = (K, p) => K.c(...C3[0], 54, 'fa') + K.c(...C3[1], 54, 'fg') + K.c(...C3[2], 54, 'ff') + K.t(76, 22, p.e[0], 's ta', 'end') + K.t(264, 22, p.e[1], 's tg', 'start') + K.t(232, 164, p.e[2], 's tf', 'start');
-  const Z3 = [[170, 46], [133, 102], [207, 102], [104, 54], [236, 54], [170, 152], [170, 80], [40, 140]];
-  XG.rotula('tres-circulos', {
-    slots: () => Z3.slice(0, 6).map(([x, y]) => ({ x, y, w: 36, h: 32 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(', '), alto: () => 178, fondo: (K, p) => tres(K, p) + K.t(170, 87, p.c, 'b'), aviso: avisa, bien: p => p.ok,
-  });
-  XG.marca('pinta-tres', {
-    sitios: () => Z3.map(([x, y]) => ({ x, y, w: 32, h: 30 })), cara: (K, p, i, on) => K.t(Z3[i][0], Z3[i][1] + 6, on ? '✓' : '·', 'b'), alto: () => 180, nombre: (p, i) => ['A y B', 'A y C', 'B y C', 'solo A', 'solo B', 'solo C', 'los tres', 'ninguno'][i], fondo: (K, p) => tres(K, p),
-    sol: p => p.zonas, aviso(on, p) { return p.mira[on.findIndex((x, i) => x !== p.zonas.includes(i))]; }, bien: p => p.ok, texto: p => p.texto, pie: 'Toca todas las zonas que cumplen.',
-  });
-  XG.rotula('lee-encuesta', {
-    slots: p => p.metas.map((_, i) => ({ x: 306, y: 26 + i * 48, w: 52, h: 38 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.map((m, i) => `${p.et[i]}: ${m}`).join('; '), alto: () => 196, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => K.r(4, 34, 156, 130, 'fc', 8) + K.c(62, 94, 42, 'fa') + K.c(102, 94, 42, 'fg') + K.t(24, 52, 'A', 's ta') + K.t(140, 52, 'B', 's tg') + [[40, 94], [82, 94], [124, 94], [24, 152]].map(([x, y], i) => K.t(x, y + (i < 3 ? 6 : 0), p.z[i], 'b')).join('') + p.et.map((t, i) => K.t(274, 31 + i * 48, t, 's', 'end')).join(''),
-  });
-  XG.cuenta('desde-los-totales', 62, (K, p) => K.c(150, 30, 28, 'fa') + K.c(190, 30, 28, 'fg') + K.t(112, 35, p.a, 's ta', 'end') + K.t(228, 35, p.b, 's tg', 'start'));
-  XG.cuenta('porciento-comun', 62, (K, p) => K.c(150, 30, 28, 'fa') + K.c(190, 30, 28, 'fg') + K.t(112, 35, p.a, 's ta', 'end') + K.t(228, 35, p.b, 's tg', 'start'));
-  XG.ascensor('sube-encuesta', 60, 1, neutro);
-})();
-;
-//#archivo js/games/numeros-escena.js
-// Ejercicios de «Teoría de números» (pu-nu-1 a pu-nu-3) con las escenas de la explicación: el árbol de primos, los criterios, los saltos que
-// coinciden, las baldosas y los residuos. Armazones en figura-kit, logica-kit, conteo-escena y proposiciones-escena.
-(() => {
-  const R = Math.round, idx = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f), cifras = n => [...String(n)].reduce((a, c) => a + +c, 0);
-  const divisor = n => { for (let d = 2; d * d <= n; d++) if (n % d === 0) return d; return 0; }, primo = n => n > 1 && !divisor(n);
-  const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
-  const neutro = ['Se pasó. Vuelve a hacer la cuenta.', 'Le faltó. Vuelve a hacer la cuenta.'];
-  const G3 = i => [62 + (i % 3) * 108, 34 + Math.floor(i / 3) * 60], G5 = i => [38 + (i % 5) * 66, 34 + Math.floor(i / 5) * 60];
-
-  // ------------------------------------------------------------------------------------------------- pu-nu-1 · primos y divisibilidad
-  XG.marca('toca-primos', {
-    sitios: p => p.nums.map((_, i) => ({ x: G3(i)[0], y: G3(i)[1], w: 92, h: 48 })), cara: (K, p, i) => K.t(G3(i)[0], G3(i)[1] + 7, p.nums[i], 'b'), alto: () => 128, sol: p => idx(p.nums.length, i => primo(p.nums[i])),
-    aviso(on, p) { const i = on.findIndex((x, k) => x && !primo(p.nums[k])), n = p.nums[i]; return i < 0 ? 'Falta otro que solo se acomoda en una fila.' : n === 1 ? 'El 1 tiene un solo divisor: no es primo.' : `El ${n} se acomoda en filas: ${divisor(n)} · ${n / divisor(n)}.`; }, bien: p => p.ok, texto: p => p.nums.filter(primo).join(', '), pie: 'Toca todos los primos.',
-  });
-  XG.rotula('arbol-primos', {
-    slots: () => [[84, 58], [178, 58], [132, 108], [226, 108], [180, 158], [274, 158]].map(([x, y]) => ({ x, y, w: 48, h: 36 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.filter((_, i) => i !== 1 && i !== 3).join(' · '), alto: () => 180, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => K.t(131, 26, p.n, 'B ta') + [[131, 30, 58], [178, 76, 108], [226, 126, 158]].map(([x, a, y]) => K.l(x - 8, a, x - 38, y - 20, 'lm') + K.l(x + 8, a, x + 38, y - 20, 'lm')).join(''),
-  });
-  XG.cuenta('opciones-divisor', 56, (K, p) => K.t(170, 38, p.s, 'B ta'));
-  XG.marca('cifra-que-falta', {
-    sitios: () => Array.from({ length: 10 }, (_, i) => ({ x: G5(i)[0], y: G5(i)[1] + 40, w: 56, h: 44 })), cara: (K, p, i) => K.t(G5(i)[0], G5(i)[1] + 46, i, 'b'), alto: () => 162, fondo: (K, p) => K.t(170, 30, `${p.a} _`, 'B ta'), nombre: (p, i) => `cifra ${i}`,
-    sol: p => idx(10, d => (p.a.replace(/\D/g, '') * 10 + d) % p.by === 0), aviso(on, p) { const n = d => p.a.replace(/\D/g, '') * 10 + d, i = on.findIndex((x, d) => x && n(d) % p.by); return i < 0 ? 'Falta otra cifra que también sirve.' : i % 2 ? `Con ${i} queda impar.` : `Con ${i} las cifras suman ${cifras(n(i))}, que no es múltiplo de 3.`; }, bien: p => p.ok, texto: p => idx(10, d => (p.a.replace(/\D/g, '') * 10 + d) % p.by === 0).join(' y '), pie: 'Toca todas las cifras que sirven.',
-  });
-  const CX = j => 130 + j * 56, CY = i => 60 + i * 50;
-  XG.marca('tabla-criterios', {
-    sitios: p => p.f.flatMap((_, i) => p.c.map((_, j) => ({ x: CX(j), y: CY(i), w: 48, h: 42 }))), cara: (K, p, k, on) => K.t(CX(k % p.c.length), CY(Math.floor(k / p.c.length)) + 6, on ? '✓' : '·', 'b'), alto: p => CY(p.f.length - 1) + 28, nombre: (p, k) => `${p.f[Math.floor(k / p.c.length)]} entre ${p.c[k % p.c.length]}`,
-    fondo: (K, p) => K.t(50, 22, 'entre', 's tm') + p.c.map((c, j) => K.t(CX(j), 24, c, 'b ta')).join('') + p.f.map((n, i) => K.t(84, CY(i) + 6, n, 'b', 'end')).join(''),
-    sol: p => idx(p.f.length * p.c.length, k => p.f[Math.floor(k / p.c.length)] % p.c[k % p.c.length] === 0), aviso(on, p) { const m = p.c.length, k = on.findIndex((x, k) => x !== (p.f[Math.floor(k / m)] % p.c[k % m] === 0)), n = p.f[Math.floor(k / m)], d = p.c[k % m]; return d === 3 || d === 9 ? `Las cifras de ${n} suman ${cifras(n)}: ¿es múltiplo de ${d}?` : d === 4 ? `Las dos últimas cifras de ${n} son ${String(n % 100).padStart(2, '0')}: ¿es múltiplo de 4?` : `Mira en qué termina ${n}.`; }, bien: p => p.ok, texto: p => p.f.map(n => `${n} entre ${p.c.filter(d => n % d === 0).join(', ')}`).join('; '), pie: 'Toca las casillas en las que la división es exacta.',
-  });
-  XG.frases('siempre-multiplo'); XG.frases('basta-con');
-  XG.ascensor('sube-divisores', 40, 1, neutro);
-
-  // ------------------------------------------------------------------------------------------------------------- pu-nu-2 · MCM y MCD
-  XG.figura('saltos-cada-una', {
-    ini: () => ({ x: 1, y: 1 }), manijas: p => [{ k: 'x', min: 1, max: p.max, paso: 1, et: `saltos de la que avanza ${p.a}` }, { k: 'y', min: 1, max: p.max, paso: 1, et: `saltos de la que avanza ${p.b}` }], ok: (v, p) => { for (let t = p.a; ; t += p.a) if (t % p.b === 0) return v.x * p.a === t && v.y * p.b === t; }, sol(p) { for (let t = p.a; ; t += p.a) if (t % p.b === 0) return { x: t / p.a, y: t / p.b }; }, texto(p) { for (let t = p.a; ; t += p.a) if (t % p.b === 0) return `${t / p.a} y ${t / p.b} saltos, en el ${t}`; }, alto: () => 206, ms: 1100, pie: 'Mueve los saltos de cada rana.',
-    dib(v, K, p, f) { const M = Math.max(p.a, p.b) * p.max, X = t => 20 + t * 300 / M; return [[p.a, v.x, 40, 'la', 'fA', 'ta'], [p.b, v.y, 86, 'lg', 'fG', 'tg']].map(([m, n, y, l, c, tc]) => { let h = K.l(X(0), y, X(M), y, 'lm') + K.c(X(0), y, 5, c) + K.t(X(M), y - 24, `de ${m} en ${m}`, `s ${tc}`, 'end'), k = f * n; for (let i = 0; i < Math.floor(k + 1e-6); i++) h += `<path class="xl ${l}" d="M${K.n(X(i * m))} ${y} Q${K.n(X((i + 0.5) * m))} ${y - 20} ${K.n(X((i + 1) * m))} ${y}"/>`; return h + (f >= 1 ? K.c(X(R(n) * m), y, 5, c) + K.t(X(R(n) * m), y + 18, R(n) * m, 's') : ''); }).join(''); },
-    aviso: (v, p) => (v.x * p.a === v.y * p.b ? `Coinciden en el ${v.x * p.a}, pero ya habían coincidido antes.` : `Una llega al ${v.x * p.a} y la otra al ${v.y * p.b}: no es el mismo lugar.`), bien: (v, p) => `Las dos llegan al ${v.x * p.a}, y antes no coinciden.`,
-  });
-  XG.cuenta('paquetes-iguales', 56, K => Array.from({ length: 9 }, (_, i) => K.r(30 + i * 32, 4, 24, 18, 'fa', 5) + K.c(42 + i * 32, 38, 9, 'fg')).join(''));
-  XG.rotula('exponentes-mcd', {
-    slots: () => [[150, 118], [214, 118], [150, 178], [214, 178]].map(([x, y]) => ({ x, y: y - 14, w: 36, h: 32 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(', '), alto: () => 192, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => K.t(170, 28, p.n[0], 'b ta') + K.t(170, 60, p.n[1], 'b tg') + [['MCD =', 122, ''], ['MCM =', 182, p.r]].map(([t, y, r]) => K.t(96, y, t, 'b', 'end') + K.t(122, y, '2', 'b') + K.t(176, y, '·', 'b') + K.t(189, y, '3', 'b') + K.t(240, y, r, 'b', 'start')).join(''),
-  });
-  XG.renglones('cual-de-los-dos', { w: 60, x: 306 });
-  XG.figura('baldosa-mayor', {
-    ini: () => ({ s: 1 }), manijas: p => [{ k: 's', min: 1, max: p.max, paso: 1, et: 'lado de la baldosa' }], ok: (v, p) => p.a % v.s === 0 && p.b % v.s === 0 && !idx(p.a + 1, d => d > v.s && p.a % d === 0 && p.b % d === 0).length, sol(p) { let m = 1; for (let d = 1; d <= p.a; d++) if (p.a % d === 0 && p.b % d === 0) m = d; return { s: m }; }, texto(p) { let m = 1; for (let d = 1; d <= p.a; d++) if (p.a % d === 0 && p.b % d === 0) m = d; return `lado ${m}`; }, alto: () => 192, ms: 1200, pie: 'Mueve el lado.',
-    dib(v, K, p, f) { const u = Math.min(260 / p.b, 112 / p.a), x0 = 170 - p.b * u / 2, y0 = 12, s = R(v.s), nx = Math.floor(p.b / s), ny = Math.floor(p.a / s); let h = K.r(x0, y0, p.b * u, p.a * u, f >= 1 && (p.a % s || p.b % s) ? 'ff' : 'fc', 0); const n = f ? Math.ceil(f * nx * ny) : 1; for (let i = 0; i < n; i++) h += K.r(x0 + (i % nx) * s * u, y0 + Math.floor(i / nx) * s * u, s * u, s * u, 'fa', 0); return h + K.t(x0 - 8, y0 + p.a * u / 2 + 5, p.a, 's', 'end') + K.t(170, y0 + p.a * u + 16, p.b, 's'); },
-    aviso: (v, p) => (p.b % v.s ? `A lo largo sobran ${p.b % v.s}.` : p.a % v.s ? `A lo ancho sobran ${p.a % v.s}.` : 'Cabe exacta, pero hay otra más grande que también.'), bien: (v, p) => `${p.b / v.s} por ${p.a / v.s} baldosas, sin cortar ninguna.`,
-  });
-  XG.cuenta('producto-mcd', 56, (K, p) => K.t(170, 36, p.s, 'b ta'));
-  XG.cuenta('hora-del-cruce', 60, (K, p) => [[110, p.a, 'fa'], [230, p.b, 'fg']].map(([x, t, c]) => K.r(x - 46, 10, 92, 34, c, 8) + K.c(x - 24, 46, 7, 'fk') + K.c(x + 24, 46, 7, 'fk') + K.t(x, 32, t, 's')).join(''));
-  XG.ascensor('sube-mcm', 120, 2, neutro);
-
-  // -------------------------------------------------------------------------------------- pu-nu-3 · paridad, residuos y última cifra
-  XG.frases('siempre-par');
-  XG.figura('dos-residuos', {
-    ini: p => ({ n: p.min }), manijas: p => [{ k: 'n', min: p.min, max: p.max, paso: 1, et: 'número' }], ok: (v, p) => p.c.every(([d, r]) => v.n % d === r), sol(p) { for (let n = p.min; n <= p.max; n++) if (p.c.every(([d, r]) => n % d === r)) return { n }; return null; }, texto(p) { for (let n = p.min; n <= p.max; n++) if (p.c.every(([d, r]) => n % d === r)) return `${n}`; return ''; }, alto: () => 182, ms: 900, pie: 'Mueve el número.',
-    dib(v, K, p, f) { const n = R(v.n); return p.c.map(([d, r], k) => { const y = 14 + k * 58, q = Math.floor(n / d), g = Math.min(8, 300 / (n + q + 2)); let h = K.t(20, y, `en grupos de ${d}`, 's tm', 'start'), x = 24; for (let i = 0; i < n; i++) { if (f && i && i % d === 0) x += g * 0.9 * Math.min(1, f); h += K.c(x, y + 18, g * 0.4, f >= 1 && i >= q * d ? 'fF' : 'fA'); x += g; } return h + (f >= 1 ? K.t(320, y + 38, `sobran ${n % d}`, n % d === r ? 's to' : 's tf', 'end') : ''); }).join(''); },
-    aviso: (v, p) => `El ${v.n} deja ${v.n % p.c[0][0]} entre ${p.c[0][0]} y ${v.n % p.c[1][0]} entre ${p.c[1][0]}.`, bien: (v, p) => `${v.n} cumple las dos condiciones.`,
-  });
-  XG.cuenta('opera-residuos', 50, (K, p) => K.t(170, 34, p.s, 'B ta'));
-  XG.rotula('ciclo-ultima', {
-    slots: p => p.metas.map((_, i) => ({ x: 84 + i * 56, y: 78, w: 48, h: 40 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(', '), alto: () => 112, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => p.et.map((t, i) => K.t(28 + i * 56, 36, t, 'b ta')).join('') + K.t(28, 84, p.a, 'b') + K.l(6, 48, 336, 48, 'lm'),
-  });
-  const DIAS = ['lun', 'mar', 'mié', 'jue', 'vie', 'sáb', 'dom'], ang = k => 90 - k * 360 / 7;
-  XG.figura('rueda-semana', {
-    ini: p => ({ k: p.hoy }), manijas: () => [{ k: 'k', min: 0, max: 6, paso: 1, r: 12, en: v => { const a = ang(v.k) * Math.PI / 180; return [170 + 46 * Math.cos(a), 104 - 46 * Math.sin(a)]; }, de: (x, y) => { const g = Math.atan2(104 - y, x - 170) * 180 / Math.PI; return Math.round(((90 - g + 360) % 360) / (360 / 7)) % 7; } }], ok: (v, p) => v.k === (p.hoy + p.n) % 7, sol: p => ({ k: (p.hoy + p.n) % 7 }), texto: p => DIAS[(p.hoy + p.n) % 7], alto: () => 208, ms: 1300, pie: 'Gira la aguja hasta el día.',
-    dib(v, K, p, f) { const k = R(v.k); return K.c(170, 104, 94, 'fc') + DIAS.map((d, i) => { const [x, y] = K.at(170, 104, 74, ang(i)); return K.c(x, y, 19, i === p.hoy ? 'fg' : f >= 1 && i === k ? (k === (p.hoy + p.n) % 7 ? 'fo' : 'ff') : 'fn') + K.t(x, y + 4, d, 's'); }).join('') + K.l(170, 104, ...K.at(170, 104, 46, ang(v.k)), 'la gr') + K.c(170, 104, 6, 'fA') + K.t(20, 20, 'hoy', 's tg', 'start') + K.c(12, 16, 5, 'fG'); },
-    aviso: (v, p) => `De ${DIAS[p.hoy]} a ${DIAS[v.k]} se avanzan ${(v.k - p.hoy + 7) % 7} días, además de las semanas completas.`, bien: p => 'Las semanas completas no cambian el día: solo cuenta lo que sobra.',
-  });
-  XG.cuenta('ultima-por-partes', 50, (K, p) => K.t(170, 34, p.s, 'B ta'));
-  XG.cuenta('arma-dividendo', 50, (K, p) => K.t(170, 34, p.s, 'b ta'));
-  XG.ascensor('sube-sobrante', 30, 1, neutro);
-})();
-;
-//#archivo js/games/icf-cuentas-escena.js
-// Preicfes · Matemáticas · mundo «Cuentas desde Cero» (spec 2026-12-01-preicfes-ma-cuentas): lo anterior a «Operar sin Miedo».
-// Valor posicional, las cuatro operaciones por partes y múltiplos, divisores y primos. Ninguno dice el resultado mientras se
-// responde; al comprobar, la escena ejecuta lo que armó el estudiante. Va después de conteo-escena.js y proposiciones-escena.js.
-//   mc-bloques       params { c, d, u, et, metas, fichas, mira, ok }            (XG.cuenta: bloques de cien, de diez y sueltos)
-//   mc-ruedas        params { meta, frase, n }                                  v { m?, c, d, u }
-//   mc-ubica         params { min, max, paso, rotulos, meta }                   v { x }
-//   mc-redondea      params { n, a, min, max }                                  v { r }  el redondeo de n a la unidad a
-//   mc-canjea        params { c, d, u }                                         v { a, b }  canjes de unidades y de decenas
-//   mc-vale          params { n, et, metas, fichas, mira, ok }                  (XG.renglones)
-//   mc-mayores       params { ref, nums, ok }
-//   mc-lanza-redondeo params { tiros: [{ q, n, a, lo, hi }] }
-//   mc-areas         params { a, b, metas: [diez…, unidades, total], fichas, mira, ok }
-//   mc-billetes      params { total, n }                                        v { d, u }  billetes de 10 y de 1 para cada uno
-//   mc-resta         params { a, b, et, metas, fichas, mira, trampas?, ok }     (XG.cuenta)
-//   mc-empaca        params { n, k, max, uno, paq }                             v { q }  paquetes llenos
-//   mc-area-pedida   params { a, meta, max }                                    v { b }
-//   mc-tabla         params { f, c, meta, ok }
-//   mc-suma          params { a, b, metas: [llevaC, llevaD, C, D, U], fichas, mira, trampas?, ok }
-//   mc-sube-reparto  params { tiros }                                           (XG.ascensor)
-//   mc-rectangulos   params { n, anchos, ok }
-//   mc-criba         params { nums, ok }
-//   mc-cintas        params { a, b, max }                                       v { s }  largo del trozo
-//   mc-primas        params { n, metas, fichas, ok }                            (en cualquier orden)
-(() => {
-  const R = Math.round, idx = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f);
-  const miles = n => String(R(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-  const primo = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
-  const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
-
-  // ====================================================================================== 1 · valor posicional
-  // Bloques: placas de 100 (10 × 10), barras de 10 y cubitos sueltos.
-  XG.cuenta('mc-bloques', 70, (K, p) => {
-    let h = '';
-    for (let i = 0; i < p.c; i++) { const x = 12 + i * 50; h += K.r(x, 12, 44, 44, 'fa', 2); for (let j = 1; j < 10; j++) h += K.l(x + j * 4.4, 12, x + j * 4.4, 56, 'lr') + K.l(x, 12 + j * 4.4, x + 44, 12 + j * 4.4, 'lr'); }
-    for (let i = 0; i < p.d; i++) { const x = 172 + i * 10; h += K.r(x, 12, 7, 44, 'fg', 1); for (let j = 1; j < 10; j++) h += K.l(x, 12 + j * 4.4, x + 7, 12 + j * 4.4, 'lr'); }
-    for (let i = 0; i < p.u; i++) h += K.r(272 + (i % 4) * 15, 14 + Math.floor(i / 4) * 15, 10, 10, 'ff', 1);
-    return h;
-  });
-
-  // Ruedas de cifras: en cada columna se sube o baja la perilla de 0 a 9.
-  const COL = ['m', 'c', 'd', 'u'], NOM = { m: 'millar', c: 'centena', d: 'decena', u: 'unidad' }, PLU = { m: 'miles', c: 'centenas', d: 'decenas', u: 'unidades' };
-  const POT = { m: 1000, c: 100, d: 10, u: 1 };
-  const cols = p => COL.slice(4 - p.n), RX = (p, i) => 170 + (i - (p.n - 1) / 2) * 76, RY = v => 198 - v * 13.4;
-  const valor = (v, p) => cols(p).reduce((s, k) => s + R(v[k]) * POT[k], 0);
-  const digito = (n, k) => Math.floor(n / POT[k]) % 10;
-  XG.figura('mc-ruedas', {
-    ini: p => Object.fromEntries(cols(p).map(k => [k, 0])),
-    manijas: p => cols(p).map((k, i) => ({ k, min: 0, max: 9, paso: 1, rot: v => String(R(v[k])), en: v => [RX(p, i), RY(v[k])], de: (x, y) => (198 - y) / 13.4 })),
-    ok: (v, p) => valor(v, p) === p.meta, sol: p => Object.fromEntries(cols(p).map(k => [k, digito(p.meta, k)])),
-    texto: p => `El número es ${miles(p.meta)}`, alto: () => 244, ms: 900, pie: 'Sube o baja cada perilla.',
-    dib(v, K, p, f) {
-      let h = '';
-      cols(p).forEach((k, i) => {
-        const x = RX(p, i);
-        h += K.t(x, 16, NOM[k], 's tm') + K.l(x, RY(9), x, RY(0), 'lm');
-        for (let d = 0; d <= 9; d++) h += K.l(x - 4, RY(d), x + 4, RY(d), 'lm');
-        h += K.t(x - 24, RY(9) + 4, '9', 's tm') + K.t(x - 24, RY(0) + 4, '0', 's tm') + K.r(x - 22, 24, 44, 34, 'fc', 8) + K.t(x, 49, R(v[k]), 'B');
-      });
-      return h + K.f(f, K.t(170, 232, `se formó ${miles(valor(v, p))}`, valor(v, p) === p.meta ? 'to' : 'tg'));
-    },
-    lee: (v, p) => `$\\text{se formó ${miles(valor(v, p))}}$`,
-    aviso: (v, p) => { const k = cols(p).find(q => R(v[q]) !== digito(p.meta, q)) || cols(p)[0]; return `Revisa las ${PLU[k]}: ¿cuántas dice la frase? Si no las nombra, ahí va un 0.`; },
-    bien: (v, p) => `${miles(p.meta)}: ${cols(p).map(k => `${digito(p.meta, k)} en ${PLU[k]}`).join(', ')}.`,
-  });
-
-  // Ubicar un número en una recta que solo tiene escritos algunos rótulos.
-  const UX = (n, p) => 26 + (n - p.min) / (p.max - p.min) * 288;
-  XG.figura('mc-ubica', {
-    ini: p => ({ x: p.min }), manijas: p => [{ k: 'x', min: p.min, max: p.max, paso: p.paso, r: 12, en: v => [UX(v.x, p), 96], de: x => p.min + (x - 26) / 288 * (p.max - p.min) }],
-    ok: (v, p) => R(v.x) === p.meta, sol: p => ({ x: p.meta }), texto: p => `${miles(p.meta)} queda ${(p.meta - p.min) / p.paso} rayitas después de ${miles(p.min)}`, alto: () => 168, ms: 1100, pie: 'Arrastra el punto por la recta.',
-    dib(v, K, p, f) {
-      let h = K.t(170, 28, `Ubica el ${miles(p.meta)}`, 'ta') + K.l(18, 96, 322, 96, 'lm');
-      for (let n = p.min; n <= p.max; n += p.paso) { const g = p.rotulos.includes(n); h += K.l(UX(n, p), 96 - (g ? 9 : 5), UX(n, p), 96 + (g ? 9 : 5), g ? '' : 'lm') + (g ? K.t(UX(n, p), 126, miles(n), 's') : ''); }
-      if (f > 0) { const x = p.min + (v.x - p.min) * f; h += K.l(UX(p.min, p), 66, UX(x, p), 66, 'la gr'); }
-      return h + K.f(2 * f - 1, K.t(Math.max(40, Math.min(300, UX(v.x, p))), 56, miles(v.x), R(v.x) === p.meta ? 'to' : 'tg')) + K.t(170, 154, `cada rayita vale lo mismo`, 's tm');
-    },
-    aviso: (v, p) => (v.x > p.meta ? 'Quedaste a la derecha. Halla cuánto vale cada rayita: divide el tramo entre sus rayitas.' : 'Quedaste a la izquierda. Halla cuánto vale cada rayita: divide el tramo entre sus rayitas.'),
-    bien: (v, p) => `Cada rayita vale ${miles(p.paso)}: ${miles(p.meta)} está en su sitio.`,
-  });
-
-  // Redondear: entre qué dos marcas grandes está el número y cuál queda más cerca.
-  const redondeo = p => R(p.n / p.a) * p.a, RDX = (n, p) => 34 + (n - p.min) / (p.max - p.min) * 272;
-  XG.figura('mc-redondea', {
-    ini: p => ({ r: p.min }), manijas: p => [{ k: 'r', min: p.min, max: p.max, paso: p.a, r: 12, en: v => [RDX(v.r, p), 152], de: x => p.min + (x - 34) / 272 * (p.max - p.min) }],
-    ok: (v, p) => R(v.r) === redondeo(p), sol: p => ({ r: redondeo(p) }), texto: p => `${miles(p.n)} se redondea a ${miles(redondeo(p))}`, alto: () => 196, ms: 1200, pie: 'Arrastra el punto de abajo hasta la marca grande.',
-    dib(v, K, p, f) {
-      const y = 110, lo = Math.floor(p.n / p.a) * p.a, hi = lo + p.a, xn = RDX(p.n, p);
-      let h = K.l(26, y, 314, y, 'lm');
-      for (let n = p.min; n <= p.max + 1e-9; n += p.a / 10) h += K.l(RDX(n, p), y - 3, RDX(n, p), y + 3, 'ls');
-      for (let n = p.min; n <= p.max; n += p.a) h += K.l(RDX(n, p), y - 8, RDX(n, p), y + 8) + K.t(RDX(n, p), y + 26, miles(n), 's');
-      h += K.l(xn, 40, xn, y, 'lg') + K.c(xn, y, 4.5, 'fG') + K.t(Math.max(36, Math.min(304, xn)), 30, miles(p.n), 'tg');
-      if (f > 0) h += K.l(RDX(lo, p), 66, RDX(lo, p) + (xn - RDX(lo, p)) * f, 66, 'la gr') + K.l(RDX(hi, p), 80, RDX(hi, p) - (RDX(hi, p) - xn) * f, 80, 'lf gr');
-      return h + K.f(2 * f - 1, K.t(Math.max(60, RDX(lo, p) - 4), 60, `a ${p.n - lo}`, 's ta') + K.t(Math.min(290, RDX(hi, p) + 4), 74, `a ${hi - p.n}`, 's tf')) + K.t(170, 188, 'tu redondeo', 's tm');
-    },
-    aviso: (v, p) => { const lo = Math.floor(p.n / p.a) * p.a; return v.r !== lo && v.r !== lo + p.a ? `El ${miles(v.r)} no es vecino de ${miles(p.n)}: mira entre qué dos marcas grandes está.` : `De ${miles(p.n)} a ${miles(v.r)} hay ${Math.abs(p.n - v.r)}: la otra vecina queda más cerca.`; },
-    bien: (v, p) => `${miles(p.n)} queda a ${Math.abs(p.n - redondeo(p))} de ${miles(redondeo(p))}: es su marca más cercana.`,
-  });
-
-  // Canjear: diez unidades por una decena y diez decenas por una centena.
-  const queda = (v, p) => [p.c + R(v.b), p.d + R(v.a) - 10 * R(v.b), p.u - 10 * R(v.a)];
-  XG.figura('mc-canjea', {
-    ini: () => ({ a: 0, b: 0 }),
-    manijas: p => [{ k: 'a', min: 0, max: 3, paso: 1, et: '10 unidades → 1 decena' }, { k: 'b', min: 0, max: 3, paso: 1, et: '10 decenas → 1 centena' }],
-    ok: (v, p) => { const [, d, u] = queda(v, p); return d >= 0 && u >= 0 && d <= 9 && u <= 9; },
-    sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
-    texto: p => { const a = Math.floor(p.u / 10), b = Math.floor((p.d + a) / 10), [c, d, u] = queda({ a, b }, p); return `${c} centenas, ${d} decenas y ${u} unidades: ${miles(100 * c + 10 * d + u)}`; },
-    alto: () => 246, ms: 900, pie: 'Mueve los canjes hasta que ninguna columna pase de 9.',
-    dib(v, K, p, f) {
-      const q = queda(v, p);
-      let h = '';
-      ['centenas', 'decenas', 'unidades'].forEach((t, i) => {
-        const x = 8 + i * 110;
-        h += K.t(x + 52, 15, f >= 1 ? `${t}: ${q[i]}` : t, 's tm') + K.r(x, 22, 104, 108, 'fc', 8);
-        for (let k = 0; k < q[i]; k++) h += K.c(x + 14 + (k % 5) * 19, 36 + Math.floor(k / 5) * 19, 7.5, ['fa', 'fg', 'ff'][i]);
-      });
-      return h;
-    },
-    aviso: (v, p) => (queda(v, p).some(x => x < 0) ? 'No hay suficientes piezas para tantos canjes: baja uno.' : queda(v, p)[2] > 9 ? 'En las unidades quedan 10 o más: junta otras 10 y cámbialas por una decena.' : 'En las decenas quedan 10 o más: 10 decenas hacen una centena.'),
-    bien: (v, p) => { const [c, d, u] = queda(v, p); return `Quedan ${c}, ${d} y ${u}: el número es ${miles(100 * c + 10 * d + u)}.`; },
-  });
-
-  XG.renglones('mc-vale', { w: 120, x: 250, y0: 78, fondo: (K, p) => K.t(170, 34, p.n, 'B ta') });
-
-  const G3 = i => [62 + (i % 3) * 108, 62 + Math.floor(i / 3) * 56];
-  XG.marca('mc-mayores', {
-    sitios: p => p.nums.map((_, i) => ({ x: G3(i)[0], y: G3(i)[1], w: 96, h: 46 })), cara: (K, p, i) => K.t(G3(i)[0], G3(i)[1] + 6, miles(p.nums[i]), 'b'), alto: p => 34 + Math.ceil(p.nums.length / 3) * 56,
-    fondo: (K, p) => K.t(170, 24, `¿Cuáles pasan de ${miles(p.ref)}?`, 'ta'), sol: p => idx(p.nums.length, i => p.nums[i] > p.ref), nombre: (p, i) => miles(p.nums[i]),
-    aviso(on, p) { const i = on.findIndex((x, k) => x && p.nums[k] <= p.ref); return i < 0 ? 'Falta otro mayor: cuenta primero las cifras y luego compara de izquierda a derecha.' : `El ${miles(p.nums[i])} no pasa de ${miles(p.ref)}: compáralos cifra por cifra desde la izquierda.`; },
-    bien: p => p.ok, texto: p => p.nums.filter(n => n > p.ref).map(miles).join('; '), pie: 'Toca todos los números mayores.',
-  });
-
-  // En movimiento: la bola salta desde el comienzo de la recta hasta el redondeo.
-  XG.tiros('mc-lanza-redondeo', {
-    perilla: t => ({ et: 'redondeo', min: 0, max: (t.hi - t.lo) / t.a, cara: v => t.lo + v * t.a, lee: v => miles(t.lo + v * t.a) }), meta: t => (R(t.n / t.a) * t.a - t.lo) / t.a, alto: 150, ms: 1400,
-    dib(t, v, K, p, f) {
-      const X = n => 28 + (n - t.lo) / (t.hi - t.lo) * 284, y = 104, meta = R(t.n / t.a) * t.a;
-      let h = K.l(18, y, 322, y, 'lm');
-      for (let n = t.lo; n <= t.hi; n += t.a) h += K.l(X(n), y - 6, X(n), y + 6) + K.t(X(n), y + 24, miles(n), 's tm');
-      h += K.l(X(t.n), 30, X(t.n), y, 'lg d') + K.c(X(t.n), y, 4, 'fG') + K.t(Math.max(32, Math.min(308, X(t.n))), 22, miles(t.n), 'tg');
-      if (v == null) return h + K.c(X(t.lo), y - 9, 8, 'fA');
-      const fin = t.lo + v * t.a, x = t.lo + (fin - t.lo) * f;
-      return h + K.c(X(x), y - 9 - 46 * Math.sin(Math.PI * f), 8, f >= 1 ? (fin === meta ? 'fo' : 'ff') : 'fA');
-    },
-    falla: (t, v) => { const x = t.lo + v * t.a, d = Math.abs(t.n - x); return d * 2 === t.a ? 'Justo en la mitad se redondea hacia arriba.' : `De ${miles(t.n)} a ${miles(x)} hay ${d}: hay una marca más cercana.`; },
-    cuenta: t => `$${t.n} \\approx ${R(t.n / t.a) * t.a}$`, pie: 'Estira hasta el redondeo y suelta.',
-  });
-
-  // ====================================================================================== 2 · operar por partes
-  // El rectángulo a × b partido en decenas y unidades de b: cada pedazo es un producto fácil.
-  XG.rotula('mc-areas', {
-    slots: () => [{ x: 132, y: 78, w: 84, h: 38 }, { x: 274, y: 78, w: 66, h: 38 }, { x: 214, y: 156, w: 96, h: 40 }], fichas: p => p.fichas, metas: p => p.metas, texto: p => `${p.metas[0]} + ${p.metas[1]} = ${p.metas[2]}`, alto: () => 184,
-    fondo: (K, p) => { const d = p.b - p.b % 10; return K.t(132, 22, d, 'ta') + K.t(274, 22, p.b % 10, 'tg') + K.t(18, 83, p.a, 'b') + K.r(36, 34, 192, 88, 'fa', 3) + K.r(232, 34, 84, 88, 'fg', 3) + K.t(158, 162, `${p.a} × ${p.b} =`, 'b', 'end'); },
-    aviso: avisa, bien: p => p.ok,
-  });
-
-  // Repartir dinero: billetes de 10 mil y de mil; los de 10 que sobran se cambian.
-  const rotos = (v, p) => Math.max(0, Math.ceil((p.n * R(v.u) - p.total % 10) / 10));
-  XG.figura('mc-billetes', {
-    ini: () => ({ d: 0, u: 0 }),
-    manijas: p => [{ k: 'd', min: 0, max: 5, paso: 1, et: 'billetes de 10 mil a cada uno' }, { k: 'u', min: 0, max: 9, paso: 1, et: 'billetes de mil a cada uno' }],
-    ok: (v, p) => p.n * (10 * v.d + v.u) === p.total, sol: p => { const c = p.total / p.n; return { d: Math.floor(c / 10), u: c % 10 }; },
-    texto: p => `$${p.total} \\div ${p.n} = ${p.total / p.n}$`, alto: () => 262, ms: 900, pie: 'Reparte con las dos perillas hasta que no sobre nada.',
-    dib(v, K, p, f) {
-      const d = R(v.d), u = R(v.u), k = rotos(v, p), diez = Math.max(0, Math.floor(p.total / 10) - p.n * d - k), uno = Math.max(0, p.total % 10 + 10 * k - p.n * u);
-      let h = K.t(14, 14, 'sin repartir', 's tm', 'start');
-      for (let i = 0; i < diez; i++) h += K.r(14 + i * 22, 22, 19, 18, 'fa', 3) + K.t(23.5 + i * 22, 35, '10', 's');
-      for (let i = 0; i < uno; i++) h += K.r(14 + diez * 22 + 8 + i * 12, 22, 10, 18, 'fg', 2);
-      if (!diez && !uno) h += K.t(170, 35, 'no sobra nada', 's to');
-      const w = 320 / p.n;
-      for (let j = 0; j < p.n; j++) {
-        const x = 10 + j * w;
-        h += K.r(x + 3, 50, w - 6, 94, 'fc', 8) + K.c(x + w / 2, 60, 6, 'fk');
-        for (let i = 0; i < d; i++) h += K.r(x + 10, 71 + i * 14, 24, 11, 'fa', 2);
-        for (let i = 0; i < u; i++) h += K.r(x + w - 38 + (i % 3) * 10, 71 + Math.floor(i / 3) * 14, 8, 11, 'fg', 1);
-      }
-      return h + K.f(f, K.t(170, 162, `a cada uno: ${10 * d + u} mil`, p.n * (10 * d + u) === p.total ? 'to' : 'tg'));
-    },
-    aviso: (v, p) => (p.n * (10 * v.d + v.u) > p.total ? `No alcanza: así se necesitan ${p.n * (10 * v.d + v.u)} mil y solo hay ${p.total}.` : `Falta repartir ${p.total - p.n * (10 * v.d + v.u)} mil. Un billete de 10 que sobre se cambia por 10 de mil.`),
-    bien: (v, p) => `Cada uno recibe ${p.total / p.n} mil: ${p.n} × ${p.total / p.n} = ${p.total}.`,
-  });
-
-  // Restar prestando: las cuatro casillas de la cuenta en columna.
-  XG.cuenta('mc-resta', 112, (K, p) => {
-    const [a, b] = [String(p.a), String(p.b)];
-    return K.t(150, 18, 'D', 's tm') + K.t(192, 18, 'U', 's tm') + K.t(150, 42, a[0], 'b') + K.t(192, 42, a[1], 'b') + K.t(112, 70, '−', 'b') + K.t(150, 70, b[0], 'b') + K.t(192, 70, b[1], 'b') + K.l(100, 80, 214, 80) +
-      K.t(89, 106, 'tras prestar, arriba', 's ta') + K.t(251, 106, 'resultado', 's tg') + K.l(170, 94, 170, 112, 'lm');
-  });
-
-  // Empacar: se escoge cuántos paquetes llenos salen; lo que no cabe queda suelto.
-  XG.figura('mc-empaca', {
-    ini: () => ({ q: 0 }), manijas: p => [{ k: 'q', min: 0, max: p.max, paso: 1, et: `número de ${p.paq}` }],
-    ok: (v, p) => v.q === Math.floor(p.n / p.k), sol: p => ({ q: Math.floor(p.n / p.k) }), texto: p => `$${p.n} = ${p.k} \\cdot ${Math.floor(p.n / p.k)} + ${p.n % p.k}$`, alto: () => 226, ms: 900, pie: 'Mueve la cantidad de paquetes llenos.',
-    dib(v, K, p, f) {
-      const q = R(v.q), sueltos = Math.max(0, p.n - q * p.k), porFila = Math.ceil(p.k / 2);
-      let h = '';
-      for (let i = 0; i < q; i++) {
-        const x = 12 + (i % 5) * 64, y = 8 + Math.floor(i / 5) * 40;
-        h += K.r(x, y, 58, 34, 'fn', 6);
-        for (let j = 0; j < p.k; j++) h += K.c(x + 29 + (j % porFila - (porFila - 1) / 2) * 12, y + 10 + Math.floor(j / porFila) * 14, 4.6, i * p.k + j < p.n ? 'fa' : 'fc d');
-      }
-      h += K.t(14, 102, f >= 1 ? `paquetes: ${q}; sin empacar: ${sueltos}` : 'sin empacar', f >= 1 ? (q === Math.floor(p.n / p.k) ? 'to' : 'tg') : 's tm', 'start');
-      for (let i = 0; i < sueltos; i++) h += K.c(18 + (i % 16) * 20, 114 + Math.floor(i / 16) * 13, 4.6, 'fg');
-      return h;
-    },
-    aviso: (v, p) => (v.q * p.k > p.n ? `No alcanza: ${v.q} ${p.paq} piden ${v.q * p.k} ${p.uno} y solo hay ${p.n}.` : `Quedan ${p.n - v.q * p.k} sin empacar: todavía alcanza para otro paquete.`),
-    bien: (v, p) => `${v.q} ${p.paq} de ${p.k} son ${v.q * p.k} y sobran ${p.n - v.q * p.k}, menos de ${p.k}.`,
-  });
-
-  // El factor que falta: con las filas fijas, cuántas columnas dan el área pedida.
-  XG.figura('mc-area-pedida', {
-    ini: () => ({ b: 1 }), manijas: p => [{ k: 'b', min: 1, max: p.max, paso: 1, et: 'columnas' }],
-    ok: (v, p) => p.a * v.b === p.meta, sol: p => ({ b: p.meta / p.a }), texto: p => `$${p.a} \\cdot ${p.meta / p.a} = ${p.meta}$`, alto: () => 214, ms: 900, pie: 'Mueve las columnas.',
-    dib(v, K, p, f) {
-      const b = R(v.b), s = Math.min(280 / p.max, 118 / p.a), x0 = 170 - p.max * s / 2;
-      let h = K.t(170, 18, `${p.a} filas · la meta: ${p.meta} cuadritos`, 's ta');
-      for (let i = 0; i < p.a; i++) for (let j = 0; j < p.max; j++) h += K.r(x0 + j * s + 1, 28 + i * s + 1, s - 2, s - 2, j < b ? (f >= 1 ? (p.a * b === p.meta ? 'fo' : 'ff') : 'fa') : 'fn d', 2);
-      return h + K.f(f, K.t(170, 158, `${p.a} × ${b} = ${p.a * b}`, p.a * b === p.meta ? 'to' : 'tg'));
-    },
-    aviso: (v, p) => (p.a * v.b > p.meta ? `Así hay ${p.a * v.b} cuadritos: se pasa de ${p.meta}.` : `Así hay ${p.a * v.b} cuadritos: todavía no se llega a ${p.meta}.`),
-    bien: (v, p) => `${p.a} × ${v.b} = ${p.meta}, y por eso ${p.meta} ÷ ${p.a} = ${v.b}.`,
-  });
-
-  // Un pedazo de las tablas: se tocan las casillas que dan el producto pedido.
-  const TX = j => 100 + j * 50, TY = i => 66 + i * 46;
-  XG.marca('mc-tabla', {
-    sitios: p => p.f.flatMap((_, i) => p.c.map((__, j) => ({ x: TX(j), y: TY(i), w: 44, h: 40 }))), cara: (K, p, k, on) => K.t(TX(k % p.c.length), TY(Math.floor(k / p.c.length)) + 6, on ? '✓' : '·', 'b'),
-    alto: p => TY(p.f.length - 1) + 28, nombre: (p, k) => `${p.f[Math.floor(k / p.c.length)]} por ${p.c[k % p.c.length]}`,
-    fondo: (K, p) => K.t(48, 30, `da ${p.meta}`, 'ta') + p.c.map((c, j) => K.t(TX(j), 30, c, 'b tg')).join('') + p.f.map((n, i) => K.t(48, TY(i) + 6, n, 'b tg')).join('') + K.l(72, 14, 72, TY(p.f.length - 1) + 22, 'lm') + K.l(20, 40, 322, 40, 'lm'),
-    sol: p => idx(p.f.length * p.c.length, k => p.f[Math.floor(k / p.c.length)] * p.c[k % p.c.length] === p.meta),
-    aviso(on, p) { const m = p.c.length, k = on.findIndex((x, i) => x && p.f[Math.floor(i / m)] * p.c[i % m] !== p.meta); if (k < 0) return 'Falta otra casilla: revisa fila por fila.'; const a = p.f[Math.floor(k / m)], b = p.c[k % m]; return `${a} × ${b} da ${a * b}, no ${p.meta}.`; },
-    bien: p => p.ok, texto: p => p.f.flatMap(a => p.c.filter(b => a * b === p.meta).map(b => `${a} × ${b}`)).join('; '), pie: 'Cruza fila y columna: toca las casillas que dan ese número.',
-  });
-
-  // Sumar llevando: lo que se lleva arriba y las tres cifras del resultado.
-  const SX = [130, 190, 250];
-  XG.rotula('mc-suma', {
-    slots: () => [{ x: 190, y: 26, w: 38, h: 34 }, { x: 130, y: 26, w: 38, h: 34 }, { x: 130, y: 164, w: 44, h: 38 }, { x: 190, y: 164, w: 44, h: 38 }, { x: 250, y: 164, w: 44, h: 38 }],
-    fichas: p => p.fichas, metas: p => p.metas, texto: p => `$${p.a} + ${p.b} = ${p.a + p.b}$`, alto: () => 188, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => K.t(58, 31, 'se lleva', 's tm') + ['C', 'D', 'U'].map((t, i) => K.t(SX[i], 62, t, 's tm') + K.t(SX[i], 92, String(p.a)[i], 'b') + K.t(SX[i], 120, String(p.b)[i], 'b')).join('') + K.t(78, 120, '+', 'b') + K.l(64, 134, 278, 134),
-  });
-
-  XG.ascensor('mc-sube-reparto', 14, 1, ['Subió de más: haz la multiplicación para comprobar y verás que se pasa.', 'Le faltó: comprueba multiplicando; todavía queda por repartir.']);
-
-  // ====================================================================================== 3 · múltiplos, divisores y primos
-  const AX = i => [50 + (i % 4) * 80, 86 + Math.floor(i / 4) * 54];
-  XG.marca('mc-rectangulos', {
-    sitios: p => p.anchos.map((_, i) => ({ x: AX(i)[0], y: AX(i)[1], w: 70, h: 44 })), cara: (K, p, i) => K.t(AX(i)[0], AX(i)[1] + 6, `de a ${p.anchos[i]}`, 'b'), alto: p => 62 + Math.ceil(p.anchos.length / 4) * 54,
-    fondo: (K, p) => K.t(170, 18, `${p.n} baldosas`, 'ta') + Array.from({ length: p.n }, (_, i) => { const f = Math.min(18, p.n - Math.floor(i / 18) * 18); return K.r(170 - f * 8.5 + (i % 18) * 17 + 1, 28 + Math.floor(i / 18) * 17, 15, 15, 'fa', 3); }).join(''),
-    sol: p => idx(p.anchos.length, i => p.n % p.anchos[i] === 0), nombre: (p, i) => `filas de ${p.anchos[i]}`,
-    aviso(on, p) { const i = on.findIndex((x, k) => x && p.n % p.anchos[k]); if (i < 0) return 'Falta otro ancho que también llena el rectángulo sin sobrar.'; const w = p.anchos[i]; return `De a ${w} salen filas completas: ${Math.floor(p.n / w)}. Quedan baldosas sueltas: ${p.n % w}.`; },
-    bien: p => p.ok, texto: p => p.anchos.filter(w => p.n % w === 0).map(w => `${p.n / w} filas de ${w}`).join('; '), pie: 'Toca todos los anchos con los que se arma un rectángulo completo.',
-  });
-
-  const CXY = i => [38 + (i % 5) * 66, 60 + Math.floor(i / 5) * 48];
-  XG.marca('mc-criba', {
-    sitios: p => p.nums.map((_, i) => ({ x: CXY(i)[0], y: CXY(i)[1], w: 58, h: 40 })), cara: (K, p, i) => K.t(CXY(i)[0], CXY(i)[1] + 6, p.nums[i], 'b'), alto: p => 36 + Math.ceil(p.nums.length / 5) * 48,
-    fondo: K => K.t(170, 22, 'Ya se tacharon las tablas del 2 y del 3', 's ta'), sol: p => idx(p.nums.length, i => !primo(p.nums[i])), nombre: (p, i) => `número ${p.nums[i]}`,
-    aviso(on, p) {
-      const i = on.findIndex((x, k) => x && primo(p.nums[k]));
-      if (i >= 0) return `El ${p.nums[i]} solo se divide exacto entre 1 y entre él mismo: es primo, se queda.`;
-      return p.nums.some((n, k) => n === 1 && !on[k]) ? 'Piensa en el 1: ¿cuántos divisores tiene?' : 'Falta tachar uno: recorre las tablas del 5 y del 7.';
-    },
-    bien: p => p.ok, texto: p => p.nums.filter(n => !primo(n)).join(', '), pie: 'Toca los que todavía hay que tachar para que queden solo primos.',
-  });
-
-  // Dos cintas que se cortan en trozos iguales, los más largos posibles.
+  const mil = x => String(R(x)).replace(/\B(?=(\d{3})+$)/g, ' ');   // 4 350 (espacio que no se parte)
+  const V = s => (s && typeof s.v === 'object' && s.v ? s.v : s);   // las pruebas pasan el estado; la escena, los valores
+  const lim = (x, a, b) => Math.max(a, Math.min(b, x));
   const mcd = (a, b) => (b ? mcd(b, a % b) : a);
-  XG.figura('mc-cintas', {
-    ini: () => ({ s: 1 }), manijas: p => [{ k: 's', min: 1, max: p.max, paso: 1, et: 'largo de cada trozo (cm)' }],
-    ok: (v, p) => v.s === mcd(p.a, p.b), sol: p => ({ s: mcd(p.a, p.b) }), texto: p => `trozos de ${mcd(p.a, p.b)} cm`, alto: () => 208, ms: 1100, pie: 'Mueve el largo del trozo.',
+  const mcm = (a, b) => a / mcd(a, b) * b;
+  const divs = n => Array.from({ length: Math.max(0, R(n)) }, (_, i) => i + 1).filter(d => n % d === 0);
+  const primo = n => n > 1 && divs(n).length === 2;
+  const cif = (n, k) => Math.floor(n / 10 ** k) % 10;
+  // XG.ensayo con los textos a salvo del estado o de los valores.
+  const ensayo = (name, d) => XG.ensayo(name, { ...d, resultado: (v, p) => d.resultado(V(v), p), aviso: (v, p) => d.aviso(V(v), p),
+    bien: (v, p) => d.bien(V(v), p), lee: (v, p) => (d.lee ? d.lee(V(v), p) : '') });
+  // Un riel horizontal (palanca del tablero) con las huellas de los intentos anteriores.
+  const riel = (K, y, x0, w, mn, mx, et, val, rastros, k) => {
+    let s = K.t(14, y + 4, et, 's tm', 'start') + K.l(x0, y, x0 + w, y, 'lm gr');
+    const n = mx - mn;
+    if (n <= 24) for (let q = 0; q <= n; q++) s += K.l(x0 + q / n * w, y - 3, x0 + q / n * w, y + 3, 'lm');
+    (rastros || []).forEach(r => { s += K.c(x0 + (r.v[k] - mn) / (mx - mn) * w, y, 5, 'fM rastro'); });
+    return s + (val == null ? '' : K.t(x0 + w + 9, y + 4, val, 's ta', 'start'));
+  };
+  const enRiel = (x0, w, mn, mx) => ({ en: x => x0 + (x - mn) / (mx - mn) * w, de: px => mn + (px - x0) / w * (mx - mn) });
+
+  // Piezas del mercado: placa de cien, barra de diez y cubito. `pila` los acomoda en una caja sin salirse.
+  const placa = (K, x, y, s = 22) => K.r(x, y, s, s, 'fa', 2) + K.l(x + s / 2, y + 2, x + s / 2, y + s - 2, 'lr') + K.l(x + 2, y + s / 2, x + s - 2, y + s / 2, 'lr');
+  const barra = (K, x, y, h = 30) => K.r(x, y, 4, h, 'fg', 1);
+  const cubo = (K, x, y, s = 7) => K.r(x, y, s, s, 'ff', 1);
+  function pila(K, tipo, n, x, y, w, h) {
+    n = Math.max(0, R(n));
+    const [pw, ph, gx, gy] = { p: [22, 22, 26, 26], b: [4, 30, 5.2, 34], c: [7, 7, 9, 9] }[tipo];
+    const fila = Math.max(1, Math.floor((w + gx - pw) / gx)), filas = Math.max(1, Math.floor((h + gy - ph) / gy)), cabe = fila * filas;
+    let s = '';
+    for (let i = 0; i < Math.min(n, cabe); i++) {
+      const px = x + (i % fila) * gx, py = y + Math.floor(i / fila) * gy;
+      s += tipo === 'p' ? placa(K, px, py) : tipo === 'b' ? barra(K, px, py) : cubo(K, px, py);
+    }
+    if (n > cabe) s += K.t(x + w, y + h, `+${n - cabe}`, 's tf', 'end');
+    return s;
+  }
+  // Las tres cajas del mercado (placas, barras, cubos) con lo que hay en cada una.
+  const CAJAS = [[14, 'p', 'placas · 100'], [118, 'b', 'barras · 10'], [222, 'c', 'cubos · 1']];
+  const cajas = (K, n, y = 28, h = 116, marca = []) => CAJAS.map(([x, t, et], i) => K.r(x, y, 104, h, marca[i] || 'fc', 8) + K.t(x + 52, y - 8, et, 's tm')
+    + pila(K, t, n[i], x + 8, y + 8, 88, h - 30) + K.t(x + 52, y + h - 8, `× ${Math.max(0, R(n[i]))}`, 's')).join('');
+
+  // ================================================================================================ 1 · valor posicional
+  // 1 · La máquina de canjes (cadena): cuántos canjes de diez cubos por una barra y cuántos de diez barras por una placa. Los
+  // primeros canjes suben barras, así que el segundo número depende del primero. Se logra si el número queda bien escrito
+  // (ninguna caja pasa de 9) sin que la máquina se trabe.
+  const canjea = (v, p, t = 1) => {
+    let [c, d, u] = [p.c, p.d, p.u], jam = '';
+    const a = R(v.a), b = R(v.b), k1 = t >= 0.5 ? a : Math.floor(a * t * 2 + 1e-9), k2 = t >= 1 ? b : t < 0.5 ? 0 : Math.floor(b * (t - 0.5) * 2 + 1e-9);
+    for (let i = 0; i < k1; i++) { if (u < 10) { jam = 'cubos'; break; } u -= 10; d += 1; }
+    if (!jam) for (let i = 0; i < k2; i++) { if (d < 10) { jam = 'barras'; break; } d -= 10; c += 1; }
+    return { c, d, u, jam };
+  };
+  const C1 = { a: 150, w: 120, y1: 196, y2: 232 };
+  ensayo('maquina-canje', {
+    guia: [['drag', 'Mueve las dos palancas: cuántos canjes de cubos y cuántos de barras. Luego toca ▶.', { tile: '10', slot: '1' }]],
+    pie: 'Decide los canjes con las dos palancas y pon a correr la máquina.', alto: () => 262, ms: 2400, intentos: 3,
+    lanza: () => [316, 214],
+    ini: () => ({ a: 0, b: 0 }),
+    asas: p => [['a', C1.y1, p.amax], ['b', C1.y2, p.bmax]].map(([k, y, mx]) => { const r = enRiel(C1.a, C1.w, 0, mx); return { k, min: 0, max: mx, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [r.en(v[k]), y], de: x => r.de(x) }; }),
+    logra: (v, p) => { const q = canjea(v, p); return !q.jam && q.u <= 9 && q.d <= 9; },
+    resultado: (v, p) => { const q = canjea(v, p); return q.jam ? `La máquina se trabó: no había diez ${q.jam} para tantos canjes.` : q.u > 9 || q.d > 9 ? `Quedaron ${q.c} placas, ${q.d} barras y ${q.u} cubos: una caja pasa de 9.` : `Quedaron ${q.c} placas, ${q.d} barras y ${q.u} cubos: el número quedó bien escrito.`; },
+    sol: p => { const a = Math.floor(p.u / 10); return { a, b: Math.floor((p.d + a) / 10) }; },
+    texto: p => { const a = Math.floor(p.u / 10), b = Math.floor((p.d + a) / 10); return `${a} canjes de cubos y ${b} de barras: ${mil(p.c * 100 + p.d * 10 + p.u)}`; },
+    aviso: () => 'Cada canje de cubos sube una barra: cuenta las barras después de esos canjes, no antes.',
+    bien: (v, p) => { const a = Math.floor(p.u / 10), b = Math.floor((p.d + a) / 10), q = canjea({ a, b }, p); return `${p.u} cubos dan ${a} barras y sobran ${q.u}; las barras llegan a ${p.d + a}, que dan ${b} placas y sobran ${q.d}: ${mil(p.c * 100 + p.d * 10 + p.u)}.`; },
+    lee: (v, p) => `$${p.c} \\cdot 100 + ${p.d} \\cdot 10 + ${p.u} = ${p.c * 100 + p.d * 10 + p.u}$`,
+    dib(v, K, p, t, mem) {
+      const q = canjea(v, p, t || 0), fin = t >= 1;
+      const marca = fin ? [q.c, q.d, q.u].map(x => (x > 9 || x < 0 ? 'mal' : 'bien')) : [];
+      let s = cajas(K, [q.c, q.d, q.u], 28, 118, marca);
+      if (t > 0 && !fin) s += K.t(170, 168, q.jam ? 'se trabó' : t < 0.5 ? 'diez cubos → una barra' : 'diez barras → una placa', 's tg');
+      if (fin) s += K.t(170, 168, q.jam ? `se trabó: faltaron ${q.jam}` : `${q.c} placas · ${q.d} barras · ${q.u} cubos`, q.jam ? 's tf' : 's ta');
+      s += riel(K, C1.y1, C1.a, C1.w, 0, p.amax, 'cubos → barra', `${R(v.a)}`, mem.rastros, 'a');
+      s += riel(K, C1.y2, C1.a, C1.w, 0, p.bmax, 'barras → placa', `${R(v.b)}`, mem.rastros, 'b');
+      return s;
+    },
+  });
+
+  // 2 · El ábaco de las cinco cuentas (construye con condiciones): se usan exactamente las cuentas dadas y se arma el número
+  // más grande que no llega al tope. La misma cuenta vale mil, cien, diez o uno según la varilla. Las cuentas se mecen.
+  const AB = { x: [82, 142, 202, 262], base: 193, h: 14, et: ['UM', 'C', 'D', 'U'], k: ['m', 'c', 'd', 'u'] };
+  const valAb = v => R(v.m) * 1000 + R(v.c) * 100 + R(v.d) * 10 + R(v.u);
+  const sumAb = v => R(v.m) + R(v.c) + R(v.d) + R(v.u);
+  const mejorAb = p => { let b = null; for (let m = 0; m <= 9; m++) for (let c = 0; c <= 9; c++) for (let d = 0; d <= 9; d++) { const u = p.cuentas - m - c - d; if (u < 0 || u > 9) continue; const n = m * 1000 + c * 100 + d * 10 + u; if (n < p.tope && (!b || n > valAb(b))) b = { m, c, d, u }; } return b; };
+  XG.tacto('abaco-cinco-cuentas', {
+    guia: [['drag', 'Sube o baja las cuentas de cada varilla. Usa todas las cuentas que dice el enunciado.', { tile: '●', slot: 'C' }]],
+    pie: 'Mueve las cuentas de cada varilla.', alto: () => 236, vive: true,
+    ini: () => ({ m: 0, c: 0, d: 0, u: 0 }),
+    asas: p => AB.k.map((k, i) => ({ k, min: 0, max: 9, paso: 1, cara: XG.asa.v, r: 12, en: v => [AB.x[i], AB.base - v[k] * AB.h], de: (x, y) => (AB.base - y) / AB.h, limita: v => sumAb(v) <= p.cuentas })),
+    ok: (v, p) => { const b = mejorAb(p); return sumAb(v) === p.cuentas && AB.k.every(k => v[k] === b[k]); },
+    sol: p => mejorAb(p), texto: p => mil(valAb(mejorAb(p))),
+    vivo: (v, p) => `Usas ${sumAb(v)} de ${p.cuentas} cuentas`,
+    dib(v, K, p, f, mem) {
+      const ola = f ? 0 : Math.sin((mem.reloj || 0) * 2.2);
+      let s = K.r(40, 34, 260, 174, 'fc', 12) + K.r(46, AB.base + 1, 248, 10, 'fz', 3);
+      AB.x.forEach((x, i) => {
+        const n = R(v[AB.k[i]]);
+        s += K.l(x, 44, x, AB.base, 'lm gr') + K.t(x, 224, AB.et[i], 's tm');
+        for (let j = 1; j <= n; j++) s += K.r(x - 19 + ola * 1.1 * Math.sin(i + j), AB.base - j * AB.h - 6, 38, 12, j % 2 ? 'fA' : 'ff', 6);
+      });
+      const n = valAb(v);
+      s += K.t(52, 24, `tope: menos de ${mil(p.tope)}`, 's tm', 'start');
+      return s + K.f(f, K.t(288, 24, `${mil(n)} ${n < p.tope ? '<' : '≥'} ${mil(p.tope)}`, n < p.tope ? 's to' : 's tf', 'end'));
+    },
+    aviso: (v, p) => (sumAb(v) !== p.cuentas ? `Usa exactamente las ${p.cuentas} cuentas: llevas ${sumAb(v)}.` : valAb(v) >= p.tope ? `${mil(valAb(v))} no es menor que ${mil(p.tope)}.` : `${mil(valAb(v))} cumple, pero cabe uno mayor: una cuenta vale más en una varilla de más a la izquierda.`),
+    bien: (v, p) => { const b = mejorAb(p); return `Lo más que permite el tope en los miles es ${b.m}; las cuentas que quedan van en las centenas: ${mil(valAb(b))}.`; },
+    lee: (v, p) => { const b = mejorAb(p); return `$${b.m} \\cdot 1000 + ${b.c} \\cdot 100 = ${valAb(b)}$`; },
+  });
+
+  // 3 · Las tarjetas (construye con condiciones): con las tres tarjetas se arma el número de tres cifras más cercano a la meta.
+  const TJ = { col: [110, 170, 230], y: 70, yc: 166 };
+  const numTj = (v, p) => { const d = [null, null, null]; p.cartas.forEach((c, i) => { const q = R(v[`c${i}`]); if (q < 3) d[q] = c; }); return d; };
+  const mejorTj = p => { let b = null; const [x, y, z] = p.cartas; [[x, y, z], [x, z, y], [y, x, z], [y, z, x], [z, x, y], [z, y, x]].forEach(d => { if (!d[0]) return; const n = d[0] * 100 + d[1] * 10 + d[2]; if (b == null || Math.abs(n - p.meta) < Math.abs(b - p.meta)) b = n; }); return b; };
+  XG.tacto('tarjetas-cerca', {
+    guia: [['drag', 'Arrastra cada tarjeta a una casilla: centenas, decenas o unidades.', { tile: '7', slot: 'C' }]],
+    pie: 'Lleva las tarjetas a las casillas.', alto: () => 240,
+    ini: p => Object.fromEntries(p.cartas.map((_, i) => [`c${i}`, 3])),
+    asas: p => p.cartas.map((c, i) => ({ k: `c${i}`, min: 0, max: 3, paso: 1, r: 22,
+      en: v => (R(v[`c${i}`]) < 3 ? [TJ.col[R(v[`c${i}`])], TJ.y] : [TJ.col[i], TJ.yc]),
+      de: (x, y) => (y < 124 ? [0, 1, 2].sort((a, b) => Math.abs(TJ.col[a] - x) - Math.abs(TJ.col[b] - x))[0] : 3),
+      cara: (x, y) => `<rect class="xf fn" x="${XPK.n(x - 20)}" y="${XPK.n(y - 26)}" width="40" height="52" rx="6" style="stroke:none"/>`,
+      limita: v => { const u = p.cartas.map((_, j) => R(v[`c${j}`])).filter(q => q < 3); return new Set(u).size === u.length; } })),
+    ok: (v, p) => { const d = numTj(v, p); return d.every(x => x != null) && d[0] !== 0 && d[0] * 100 + d[1] * 10 + d[2] === mejorTj(p); },
+    sol: p => { const b = String(mejorTj(p)).split('').map(Number), usado = new Set(); return Object.fromEntries(p.cartas.map((c, i) => { const q = b.findIndex((x, j) => x === c && !usado.has(j)); usado.add(q); return [`c${i}`, q]; })); },
+    texto: p => `${mejorTj(p)}`,
+    vivo: (v, p) => `Tarjetas en el tablero: ${numTj(v, p).filter(x => x != null).length} de 3`,
     dib(v, K, p, f) {
-      const s = R(v.s), u = 300 / Math.max(p.a, p.b);
-      return [p.a, p.b].map((n, i) => {
-        const y = 36 + i * 68, q = Math.floor(n / s), r = n % s;
-        let h = K.t(20, y - 10, `cinta de ${n} cm`, 's tm', 'start');
-        const hasta = f > 0 ? Math.ceil(f * q) : q;
-        for (let j = 0; j < q; j++) h += K.r(20 + j * s * u + 0.8, y, s * u - 1.6, 26, j < hasta ? (i ? 'fg' : 'fa') : 'fc', 3);
-        if (r) h += K.r(20 + q * s * u + 0.8, y, r * u - 1.6, 26, 'ff', 3);
-        return h + K.f(2 * f - 1, K.t(320, y - 10, r ? `resto: ${r} cm` : `trozos: ${q}`, `s ${r ? 'tf' : 'to'}`, 'end'));
-      }).join('');
+      let s = K.r(70, 30, 200, 80, 'fc', 10) + K.r(60, 138, 220, 56, 'fz', 8);
+      ['C', 'D', 'U'].forEach((et, i) => { s += K.t(TJ.col[i], 24, et, 's tm') + `<rect class="xf fn d" x="${TJ.col[i] - 22}" y="${TJ.y - 28}" width="44" height="56" rx="7" style="stroke:var(--mute)"/>`; });
+      s += K.t(170, 132, 'mesa', 's tm');
+      p.cartas.forEach((c, i) => { const q = R(v[`c${i}`]), [x, y] = q < 3 ? [TJ.col[q], TJ.y] : [TJ.col[i], TJ.yc]; s += K.r(x - 20, y - 26, 40, 52, 'fg', 6) + K.t(x, y + 9, c, 'B'); });
+      // La recta de 0 a 1000 con la meta: el número armado aparece en ella al comprobar.
+      const X = n => 30 + n / 1000 * 280, d = numTj(v, p), n = d.every(x => x != null) ? d[0] * 100 + d[1] * 10 + d[2] : null;
+      s += K.l(30, 222, 310, 222, 'lm') + [0, 500, 1000].map(m => K.l(X(m), 218, X(m), 226, 'lm')).join('') + K.t(X(0), 236, '0', 's tm') + K.t(X(1000), 236, '1000', 's tm');
+      s += K.p([[X(p.meta) - 6, 210], [X(p.meta) + 6, 210], [X(p.meta), 218]], 'fG') + K.t(X(p.meta), 205, `${p.meta}`, 's tg');
+      if (n != null) s += K.f(f, K.c(X(n), 222, 5, 'fA') + K.l(X(n), 222, X(p.meta), 222, 'la gr') + K.t((X(n) + X(p.meta)) / 2, 236, `a ${Math.abs(n - p.meta)}`, 's ta'));
+      return s;
     },
-    aviso: (v, p) => (p.a % v.s ? `En la cinta de ${p.a} cm queda un resto de ${p.a % v.s} cm.` : p.b % v.s ? `En la cinta de ${p.b} cm queda un resto de ${p.b % v.s} cm.` : 'Las dos quedan exactas, pero se pueden cortar trozos más largos.'),
-    bien: (v, p) => `${v.s} cm: salen ${p.a / v.s} y ${p.b / v.s} trozos, sin sobrar nada.`,
+    aviso: (v, p) => { const d = numTj(v, p); if (d.some(x => x == null)) return 'Usa las tres tarjetas: cada casilla lleva una.'; if (d[0] === 0) return 'Un número de tres cifras no empieza en 0.'; const n = d[0] * 100 + d[1] * 10 + d[2]; return `${n} queda a ${Math.abs(n - p.meta)} de ${p.meta}; con las mismas tarjetas hay otro más cerca.`; },
+    bien: (v, p) => { const b = mejorTj(p); return `${b} queda a ${Math.abs(b - p.meta)} de ${p.meta}: la cifra de las centenas decide casi todo y después se afina con las demás.`; },
+    lee: (v, p) => `$|${mejorTj(p)} - ${p.meta}| = ${Math.abs(mejorTj(p) - p.meta)}$`,
   });
 
-  // Armar un número solo con factores primos, en cualquier orden.
-  const producto = l => l.reduce((a, x) => a * +x, 1);
-  const PX = (p, i) => 170 + (i - (p.metas.length - 1) / 2) * 70;
-  XG.rotula('mc-primas', {
-    slots: p => p.metas.map((_, i) => ({ x: PX(p, i), y: 92, w: 50, h: 40 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => `$${p.n} = ${p.metas.join(' \\cdot ')}$`, alto: () => 124,
-    fondo: (K, p) => K.t(170, 36, `${p.n} =`, 'B ta') + p.metas.slice(1).map((_, i) => K.t(PX(p, i) + 35, 99, '·', 'b')).join(''),
-    juzga(q, p) {
-      const v = q.map(l => l[0]);
-      if (v.every(x => x != null && primo(+x)) && producto(v) === p.n) return v.map(() => true);
-      const resto = [...p.metas];
-      return v.map(x => { const i = resto.indexOf(x); if (i < 0) return false; resto.splice(i, 1); return true; });
+  // 4 · Los valles del redondeo (predice y mira): la canica cae sobre el precio y rueda al valle de su centena; en una cima
+  // exacta rueda a la derecha. Se busca el precio más bajo que cae en el valle pedido.
+  const VA = { x0: 24, w: 266, ry: 36 };
+  const vaX = (n, p) => VA.x0 + (n - p.lo) / (p.hi - p.lo) * VA.w;
+  const vaY = (n, p) => 150 + 22 * Math.cos(2 * Math.PI * (n - p.lo) / p.a);
+  const redo = (n, p) => Math.floor((n + p.a / 2) / p.a) * p.a;
+  ensayo('valles-redondeo', {
+    guia: [['drag', 'Mueve el soltador sobre el precio y toca ▶: la canica cae y rueda a un valle.', { dot: true }]],
+    pie: 'Mueve el soltador y suelta la canica.', alto: () => 262, ms: 2200, intentos: 3,
+    lanza: () => [316, 240],
+    ini: p => ({ x: p.lo }),
+    asas: p => [{ k: 'x', min: p.lo, max: p.hi, paso: p.paso, teclaH: true, cara: XG.asa.h, en: v => [vaX(v.x, p), VA.ry], de: x => p.lo + (x - VA.x0) / VA.w * (p.hi - p.lo) }],
+    logra: (v, p) => v.x === p.meta - p.a / 2,
+    resultado: (v, p) => { const d = redo(v.x, p); return `Cayó al valle del ${mil(d)}${d === p.meta ? (v.x === p.meta - p.a / 2 ? ': justo en la orilla.' : ', pero hay precios más bajos que también caen ahí.') : '.'}`; },
+    sol: p => ({ x: p.meta - p.a / 2 }), texto: p => mil(p.meta - p.a / 2),
+    aviso: (v, p) => `Busca la cima que separa el valle del ${mil(p.meta - p.a)} del valle del ${mil(p.meta)}: lo que cae justo en ella rueda a la derecha.`,
+    bien: (v, p) => `Desde ${mil(p.meta - p.a / 2)} todo rueda al ${mil(p.meta)}; ${mil(p.meta - p.a / 2 - p.paso)} todavía rueda al ${mil(p.meta - p.a)}.`,
+    lee: (v, p) => `$${p.meta - p.a / 2} \\approx ${p.meta}$`,
+    dib(v, K, p, t, mem) {
+      const pts = []; for (let n = p.lo; n <= p.hi + 1e-9; n += 5) pts.push([vaX(n, p), vaY(n, p)]);
+      let s = K.p([[VA.x0, 192], ...pts, [VA.x0 + VA.w, 192]], 'fg sn') + K.pl(pts, 'lg gr');
+      s += K.l(VA.x0, 192, VA.x0 + VA.w, 192, 'lm');
+      for (let n = p.lo; n <= p.hi + 1e-9; n += p.paso) s += K.l(vaX(n, p), 192, vaX(n, p), (n - p.lo) % p.a ? 196 : 200, 'lm');
+      for (let n = p.lo; n <= p.hi + 1e-9; n += p.a) s += K.t(vaX(n, p), 214, mil(n), 's tm');
+      s += K.l(VA.x0, VA.ry, VA.x0 + VA.w, VA.ry, 'lm') + K.t(14, 248, 'Si cae justo en una cima, rueda a la derecha.', 's tm', 'start');
+      mem.rastros.forEach(r => { const d = redo(r.v.x, p); s += K.l(vaX(r.v.x, p), VA.ry + 6, vaX(r.v.x, p), VA.ry + 14, 'lm rastro') + K.c(vaX(d, p), vaY(d, p) - 7, 6, 'fM rastro'); });
+      if (t > 0) {
+        const x0 = v.x, d = redo(x0, p), u = lim((t - 0.35) / 0.65, 0, 1), e = 1 - (1 - u) * (1 - u), n = x0 + (d - x0) * e;
+        const y = t < 0.35 ? VA.ry + (vaY(x0, p) - 7 - VA.ry) * (t / 0.35) ** 2 : vaY(n, p) - 7;
+        s += K.c(vaX(t < 0.35 ? x0 : n, p), y, 7, 'fA');
+      } else s += K.t(vaX(v.x, p), 20, mil(v.x), 's ta') + K.c(vaX(v.x, p), VA.ry + 16, 6, 'fA');
+      return s;
     },
-    aviso: (q, p) => { const v = q.map(l => l[0]), mala = v.find(x => !primo(+x)); return mala ? `El ${mala} no es primo: se puede partir en factores más pequeños.` : `Esas fichas multiplican ${producto(v)}, no ${p.n}.`; },
-    bien: p => p.ok,
   });
-})();
-;
-//#archivo js/games/probabilidad-escena.js
-// Ejercicios de «Probabilidad» (pu-pb-1 y pu-pb-2) con las escenas de la explicación: la ruleta, las urnas, la tabla de dos dados, la escala
-// de 0 a 1, el cuadro de casillas y la bolsa que cambia. Armazones en figura-kit, logica-kit, conteo-escena y proposiciones-escena.
-(() => {
-  const R = Math.round, N = x => String(R(x * 100) / 100), idx = (n, f) => Array.from({ length: n }, (_, i) => i).filter(f);
-  const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
-  const neutro = ['Se pasó. Vuelve a contar.', 'Le faltó. Vuelve a contar.'];
-  const bolas = (K, n, k, x, y, cols, cls) => Array.from({ length: R(n) }, (_, i) => K.c(x + (i % cols) * 22, y + Math.floor(i / cols) * 22, 9, i < k ? 'fF' : cls || 'fA')).join('');
 
-  // -------------------------------------------------------------------------------------------- pu-pb-1 · espacio muestral y Laplace
-  const RU = (i, n, r) => { const a = (90 - (i + 0.5) * 360 / n) * Math.PI / 180; return [170 + r * Math.cos(a), 104 - r * Math.sin(a)]; };
-  XG.marca('ruleta-favorables', {
-    sitios: p => p.nums.map((_, i) => { const [x, y] = RU(i, p.nums.length, 70); return { x, y, w: 36, h: 36, red: true }; }), cara: (K, p, i) => { const [x, y] = RU(i, p.nums.length, 70); return K.t(x, y + 6, p.nums[i], 'b'); }, alto: () => 208,
-    fondo: (K, p) => K.c(170, 104, 100, 'fc') + p.nums.map((_, i) => K.l(170, 104, ...K.at(170, 104, 100, 90 - i * 360 / p.nums.length), 'lm')).join(''),
-    sol: p => idx(p.nums.length, i => p.f(p.nums[i])), aviso(on, p) { const i = on.findIndex((x, k) => x && !p.f(p.nums[k])); return i < 0 ? 'Falta otro: basta con que cumpla una de las dos cosas.' : `El ${p.nums[i]} no cumple ninguna de las dos cosas.`; }, bien: p => p.ok, texto: p => p.nums.filter(p.f).join(', '), pie: 'Toca todos los favorables.',
+  // 5 · Cajas de a diez (predice y mira): se pide en el contador cuántas cajas de diez se van a llenar con todos los huevos.
+  // La banda llena las cajas y las apila en tarimas de cien, pilas de diez y sueltas: el número de cajas son las cifras de la
+  // izquierda del total, no la cifra de las decenas.
+  const CD = { win: [166, 220, 274], slot: [196, 250, 304], y0: 150, h: 10 };
+  const cajasDe = v => R(v.c) * 100 + R(v.d) * 10 + R(v.u);
+  ensayo('cajas-de-diez', {
+    guia: [['drag', 'Mueve las tres perillas para pedir las cajas y toca ▶: la banda las llena.', { tile: '8', slot: 'U' }]],
+    pie: 'Pide en el contador cuántas cajas se van a llenar.', alto: () => 262, ms: 2400, intentos: 3,
+    lanza: () => [316, 238],
+    ini: () => ({ c: 0, d: 0, u: 0 }),
+    asas: () => ['c', 'd', 'u'].map((k, i) => ({ k, min: 0, max: 9, paso: 1, cara: XG.asa.v, r: 11, en: v => [CD.slot[i], CD.y0 - v[k] * CD.h], de: (x, y) => (CD.y0 - y) / CD.h })),
+    logra: (v, p) => cajasDe(v) === Math.floor(p.huevos / p.k),
+    resultado: (v, p) => { const B = cajasDe(v), H = p.huevos; return B * p.k > H ? `Faltaron huevos: ${mil(B - Math.floor(H / p.k))} cajas quedaron sin llenar.` : H - B * p.k >= p.k ? `Sobraron ${mil(H - B * p.k)} huevos: alcanzaba para más cajas.` : `Se llenaron ${mil(B)} cajas y sobraron ${H - B * p.k} huevos.`; },
+    sol: p => { const B = Math.floor(p.huevos / p.k); return { c: Math.floor(B / 100) % 10, d: Math.floor(B / 10) % 10, u: B % 10 }; },
+    texto: p => `${mil(Math.floor(p.huevos / p.k))} cajas`,
+    aviso: () => 'Cada caja lleva diez: cuenta cuántos grupos de diez caben en todos los huevos, no solo en la cifra de las decenas.',
+    bien: (v, p) => { const B = Math.floor(p.huevos / p.k); return `${mil(p.huevos)} huevos son ${mil(B)} grupos de diez y ${p.huevos % p.k} sueltos: las cajas son las cifras de la izquierda del total.`; },
+    lee: (v, p) => { const B = Math.floor(p.huevos / p.k); return `$${p.huevos} = ${B} \\cdot ${p.k} + ${p.huevos - B * p.k}$`; },
+    dib(v, K, p, t, mem) {
+      let s = '';
+      [9, 7, 5, 3, 2].forEach((n, fila) => { for (let j = 0; j < n; j++) s += `<ellipse class="xf fc" cx="${K.n(66 + (j - (n - 1) / 2) * 10)}" cy="${K.n(130 - fila * 12)}" rx="5.5" ry="7"/>`; });
+      s += K.t(66, 152, `${mil(p.huevos)} huevos`, 's') + K.t(220, 30, 'cajas que pides', 's tm');
+      ['C', 'D', 'U'].forEach((et, i) => {
+        s += K.r(CD.win[i] - 15, 60, 30, 42, 'fz', 5) + K.t(CD.win[i], 90, R(v['cdu'[i]]), 'B') + K.t(CD.win[i], 52, et, 's tm');
+        s += K.l(CD.slot[i], CD.y0, CD.slot[i], CD.y0 - 9 * CD.h, 'lm');
+        mem.rastros.forEach(r => { s += K.l(CD.slot[i] - 5, CD.y0 - r.v['cdu'[i]] * CD.h, CD.slot[i] + 5, CD.y0 - r.v['cdu'[i]] * CD.h, 'lm rastro'); });
+      });
+      // La banda y lo que sale: tarimas de cien cajas, pilas de diez y cajas sueltas.
+      s += K.l(14, 178, 296, 178, 'lm gr') + K.c(22, 184, 5, 'fc') + K.c(288, 184, 5, 'fc');
+      if (t > 0) {
+        const B = cajasDe(v), llenas = Math.min(B, Math.floor(p.huevos / p.k)), hechas = Math.floor(llenas * Math.min(1, t * 1.15)), vac = t >= 1 ? B - llenas : 0;
+        const [c, d, u] = [Math.floor(hechas / 100), Math.floor(hechas / 10) % 10, hechas % 10];
+        let x = 18;
+        for (let i = 0; i < Math.min(c, 9); i++, x += 22) s += K.r(x, 192, 18, 22, 'fa', 2) + K.l(x, 199, x + 18, 199, 'lr') + K.l(x, 206, x + 18, 206, 'lr');
+        x += 4; for (let i = 0; i < d; i++, x += 8) s += K.r(x, 192, 6, 22, 'fg', 1);
+        x += 4; for (let i = 0; i < u; i++, x += 8) s += K.r(x, 206, 6, 8, 'fo', 1);
+        if (vac > 0) s += K.r(x + 2, 204, 14, 10, 'mal', 2);
+        s += K.t(18, 234, t >= 1 ? `${c} tarimas de cien, ${d} pilas de diez y ${u} sueltas` : 'llenando…', 's tm', 'start');
+      }
+      return s;
+    },
   });
-  XG.figura('iguala-urnas', {
-    ini: () => ({ x: 0 }), manijas: p => [{ k: 'x', min: 0, max: p.max, paso: 1, et: 'verdes en la urna B' }], ok: (v, p) => p.b * p.t === p.a * (p.b + v.x), sol: p => ({ x: p.b * p.t / p.a - p.b }), texto: p => `${p.b * p.t / p.a - p.b} verdes`, alto: () => 196, ms: 900, pie: 'Echa verdes en la urna B.',
-    dib: (v, K, p, f) => K.r(12, 24, 148, 98, 'fn', 14) + K.r(180, 24, 148, 98, 'fn', 14) + K.t(86, 16, 'urna A', 's tm') + K.t(254, 16, 'urna B', 's tm') + bolas(K, p.t, p.a, 30, 42, 6) + bolas(K, p.b + R(v.x), p.b, 198, 42, 6) + K.f(f, K.t(86, 140, `${p.a}/${p.t}`, 'b') + K.t(254, 140, `${p.b}/${p.b + R(v.x)}`, 'b')),
-    aviso: (v, p) => `En la B quedan ${p.b} naranjas de ${p.b + v.x}, y esa parte es ${p.b * p.t > p.a * (p.b + v.x) ? 'mayor' : 'menor'} que ${p.a} de ${p.t}.`, bien: (v, p) => `${p.a} de ${p.t} es la misma parte que ${p.b} de ${p.b + v.x}.`,
+
+  // 6 · El estante de precios: las etiquetas cuelgan de cinco ganchos y se ordenan de la más barata a la más cara (cualquier
+  // gancho sirve: lo que cuenta es el orden). Las etiquetas se mecen.
+  const ES = { x: [40, 105, 170, 235, 300], y: 96 };
+  const etiqueta = (K, x, y, pr, a) => `<g transform="rotate(${K.n(a)} ${K.n(x)} ${y - 32})">${K.l(x, y - 32, x, y - 17, 'lm')}${K.r(x - 28, y - 17, 56, 34, 'fg', 5)}${K.t(x, y + 5, mil(pr))}</g>`;
+  const ordenEs = (v, p) => p.precios.map((pr, j) => [pr, R(v[`t${j}`])]).sort((a, b) => a[1] - b[1]).map(q => q[0]);
+  XG.tacto('estante-precios', {
+    guia: [['drag', 'Arrastra cada etiqueta a un gancho. Hay un gancho de más para hacer espacio.', { tile: '599', slot: '←' }]],
+    pie: 'Cuelga las etiquetas en orden.', alto: () => 222, vive: true,
+    ini: p => Object.fromEntries(p.precios.map((_, j) => [`t${j}`, p.ini ? p.ini[j] : j])),
+    asas: p => p.precios.map((pr, j) => ({ k: `t${j}`, min: 0, max: 4, paso: 1, teclaH: true,
+      en: v => [ES.x[R(v[`t${j}`])], ES.y - 24], de: x => ES.x.map((q, i) => [Math.abs(q - x), i]).sort((a, b) => a[0] - b[0])[0][1],
+      limita: v => new Set(p.precios.map((_, i) => R(v[`t${i}`]))).size === p.precios.length })),
+    ok: (v, p) => { const o = ordenEs(v, p); return o.every((x, i) => !i || o[i - 1] < x); },
+    sol: p => { const s = [...p.precios].sort((a, b) => a - b); return Object.fromEntries(p.precios.map((pr, j) => [`t${j}`, s.indexOf(pr)])); },
+    texto: p => [...p.precios].sort((a, b) => a - b).map(mil).join(' < '),
+    dib(v, K, p, f, mem) {
+      let s = K.r(18, 52, 304, 8, 'fz', 3) + K.t(24, 34, '← más barato', 's tm', 'start') + K.t(316, 34, 'más caro →', 's tm', 'end');
+      ES.x.forEach(x => { s += K.c(x, 64, 3, 'fk'); });
+      p.precios.forEach((pr, j) => { const a = f ? 0 : Math.sin((mem.reloj || 0) * 1.5 + j * 1.7) * 4; s += etiqueta(K, ES.x[R(v[`t${j}`])], ES.y, pr, a); });
+      const o = p.precios.map((pr, j) => [pr, R(v[`t${j}`])]).sort((a, b) => a[1] - b[1]);
+      if (f) o.forEach((q, i) => { if (!i) return; const x = (ES.x[o[i - 1][1]] + ES.x[q[1]]) / 2; s += K.f(f, K.t(x, 160, o[i - 1][0] < q[0] ? '<' : '>', o[i - 1][0] < q[0] ? 'b to' : 'b tf')); });
+      return s + K.t(170, 206, 'compara primero cuántas cifras tiene cada precio', 's tm');
+    },
+    aviso: (v, p) => { const o = ordenEs(v, p), i = o.findIndex((x, k) => k && o[k - 1] > x); return i > 0 ? `${mil(o[i - 1])} quedó antes que ${mil(o[i])}, pero vale más: compara primero cuántas cifras tienen.` : 'Ordénalas de la más barata a la más cara, de izquierda a derecha.'; },
+    bien: p0 => `Primero manda el número de cifras y, si empatan, la cifra de más a la izquierda.`,
+    lee: (v, p) => `$${[...p.precios].sort((a, b) => a - b).join(' < ')}$`,
   });
-  const DX = j => 64 + j * 48, DY = i => 42 + i * 32;
-  XG.marca('tabla-diferencia', {
-    sitios: () => idx(36, () => true).map(k => ({ x: DX(k % 6), y: DY(Math.floor(k / 6)), w: 44, h: 30 })), cara: (K, p, k, on) => K.t(DX(k % 6), DY(Math.floor(k / 6)) + 5, on ? '✓' : '·', 'b'), alto: () => 220, nombre: (p, k) => `${Math.floor(k / 6) + 1} y ${k % 6 + 1}`,
-    fondo: K => [1, 2, 3, 4, 5, 6].map(n => K.t(DX(n - 1), 20, n, 's ta') + K.t(24, DY(n - 1) + 5, n, 's tg')).join(''),
-    sol: p => idx(36, k => p.f(Math.floor(k / 6) + 1, k % 6 + 1)), aviso(on, p) { const k = on.findIndex((x, i) => x && !p.f(Math.floor(i / 6) + 1, i % 6 + 1)); return k < 0 ? 'Faltan parejas: recuerda que cada una sale también al revés.' : `Con ${Math.floor(k / 6) + 1} y ${k % 6 + 1} la diferencia es ${Math.abs(Math.floor(k / 6) - k % 6)}.`; }, bien: p => p.ok, texto: p => p.texto, pie: 'Fila: primer dado. Columna: segundo dado.',
+
+  // 7 · En movimiento: el camión lleva el pedido a la casa que dice su carga (bandejas de cien, cajas de diez y sueltos).
+  const CM = { x0: 24, w: 292, y: 176 };
+  const cmX = (x, t) => CM.x0 + (x - t.lo) / (t.hi - t.lo) * CM.w;
+  XG.suelta('camion-pedido', {
+    guia: [['drag', 'Arrastra el camión por la calle hasta la casa del pedido y suéltalo: sale a entregar.', { tile: '▶', slot: 'casa' }]],
+    pie: 'Lleva el camión a la casa del pedido.', alto: 232, ms: 1500,
+    asa: t => ({ min: t.lo, max: t.hi, paso: 1, ini: t.lo, cara: XG.asa.h, en: x => [cmX(x, t), CM.y], de: px => t.lo + (px - CM.x0) / CM.w * (t.hi - t.lo) }),
+    meta: t => t.c * 100 + t.d * 10 + t.u,
+    dib(t, x, K, p, f) {
+      let s = K.t(20, 20, 'la carga', 's tm', 'start');
+      s += pila(K, 'p', t.c, 20, 30, 90, 50) + pila(K, 'b', t.d, 116, 30, 110, 70) + pila(K, 'c', t.u, 236, 30, 90, 70);
+      s += K.t(64, 118, `${t.c} de cien`, 's') + K.t(170, 118, `${t.d} de diez`, 's') + K.t(280, 118, `${t.u} sueltos`, 's');
+      s += K.l(CM.x0, CM.y, CM.x0 + CM.w, CM.y, 'lm gr');
+      for (let n = t.lo; n <= t.hi; n++) s += K.l(cmX(n, t), CM.y, cmX(n, t), CM.y + (n % 10 ? 4 : 9), 'lm');
+      for (let n = Math.ceil(t.lo / 10) * 10; n <= t.hi; n += 10) s += K.t(cmX(n, t), CM.y + 24, n, 's tm');
+      const pos = f ? t.lo + (x - t.lo) * Math.min(1, f * 1.1) : x, X = cmX(pos, t);
+      s += K.r(X - 16, CM.y - 32, 24, 16, 'fA', 3) + K.r(X + 8, CM.y - 27, 10, 11, 'fA', 2) + K.c(X - 8, CM.y - 14, 4, 'fk') + K.c(X + 10, CM.y - 14, 4, 'fk');
+      if (f >= 1) { const ok = x === t.c * 100 + t.d * 10 + t.u, hx = cmX(x, t); s += K.p([[hx - 12, CM.y - 44], [hx, CM.y - 58], [hx + 12, CM.y - 44]], ok ? 'bien' : 'mal') + K.t(hx, CM.y + 40, `casa ${x}`, ok ? 's to' : 's tf'); }
+      return s;
+    },
+    falla: (t, x) => `${x > t.c * 100 + t.d * 10 + t.u ? 'Te pasaste' : 'Te quedaste corto'}: suma lo que aporta cada empaque; cada caja vale diez.`,
+    cuenta: t => `$${t.c} \\cdot 100 + ${t.d} \\cdot 10 + ${t.u} = ${t.c * 100 + t.d * 10 + t.u}$`,
   });
-  XG.renglones('cuantas-parejas', { w: 64, x: 270 });
-  XG.renglones('cero-a-uno', { w: 60, x: 274 });
-  XG.figura('punto-escala', {
-    ini: () => ({ x: 0 }), manijas: () => [{ k: 'x', min: 0, max: 1, paso: 0.05, r: 12, en: v => [30 + v.x * 280, 112], de: x => (x - 30) / 280 }], ok: (v, p) => Math.abs(v.x - p.k / p.n) < 1e-9, sol: p => ({ x: p.k / p.n }), texto: p => `${p.k}/${p.n} = ${N(p.k / p.n)}`, alto: () => 152, ms: 900, pie: 'Arrastra el punto.',
-    dib: (v, K, p, f) => bolas(K, p.n, p.k, 170 - (p.n - 1) * 11, 24, 20) + K.l(30, 112, 310, 112, 'gr') + [['0', 0], ['1/2', 0.5], ['1', 1]].map(([t, x]) => K.l(30 + x * 280, 106, 30 + x * 280, 118) + K.t(30 + x * 280, 142, t)).join('') + Array.from({ length: 21 }, (_, i) => K.l(30 + i * 14, 109, 30 + i * 14, 115, 'lm')).join('') + K.t(30, 84, 'imposible', 's tm') + K.t(306, 84, 'seguro', 's tm') + K.f(f, K.t(Math.max(30, Math.min(300, 30 + v.x * 280)), 66, N(v.x), 'b')),
-    aviso: (v, p) => `Pusiste ${N(v.x)}: así sería más ${v.x > p.k / p.n ? 'fácil' : 'difícil'} de lo que es. Compara las naranjas con todas las bolas.`, bien: (v, p) => `${p.k} de ${p.n} es ${N(v.x)}.`,
+
+  // ================================================================================================ 2 · operar por partes
+  // 8 · La tijera (corta para poder contar): el rectángulo de baldosas se parte en dos; la calculadora del taller solo sabe las
+  // tablas (hasta 9) y multiplicar por decenas justas. Se logra si los dos pedazos se pueden contar.
+  const TP = { x0: 20, w: 300, y0: 70, ch: 10 };
+  const facil = w => w >= 1 && (w <= 9 || w % 10 === 0);
+  ensayo('tijera-por-partes', {
+    guia: [['drag', 'Corre la tijera por el borde de arriba y toca ▶: el rectángulo se parte en dos.', { tile: '✂', slot: 'corte' }]],
+    pie: 'Mueve la tijera y corta el rectángulo.', alto: () => 250, ms: 2200, intentos: 3,
+    lanza: () => [316, 226],
+    ini: () => ({ c: 1 }),
+    asas: p => [{ k: 'c', min: 1, max: p.cols - 1, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [TP.x0 + v.c * TP.w / p.cols, 48], de: x => (x - TP.x0) / (TP.w / p.cols) }],
+    logra: (v, p) => facil(v.c) && facil(p.cols - v.c),
+    resultado: (v, p) => { const a = v.c, b = p.cols - v.c; return facil(a) && facil(b) ? `${p.filas} · ${a} y ${p.filas} · ${b} salen de tablas: ${p.filas * p.cols} baldosas.` : `El pedazo de ${facil(a) ? b : a} columnas no sale de ninguna tabla fácil.`; },
+    sol: p => ({ c: p.cols - p.cols % 10 }),
+    texto: p => `${p.cols - p.cols % 10} + ${p.cols % 10}`,
+    aviso: () => 'Parte el ancho en decenas justas y lo que sobra: así cada pedazo sale de una tabla.',
+    bien: (v, p) => { const D = p.cols - p.cols % 10, U = p.cols % 10; return `${p.cols} = ${D} + ${U}: ${p.filas} · ${D} = ${p.filas * D} y ${p.filas} · ${U} = ${p.filas * U}; juntos, ${p.filas * p.cols}.`; },
+    lee: (v, p) => { const D = p.cols - p.cols % 10, U = p.cols % 10; return `$${p.filas} \\cdot ${p.cols} = ${p.filas} \\cdot ${D} + ${p.filas} \\cdot ${U} = ${p.filas * p.cols}$`; },
+    dib(v, K, p, t, mem) {
+      const cw = TP.w / p.cols, H = p.filas * TP.ch, c = R(v.c), sep = t > 0 ? 14 * Math.min(1, t / 0.35) : 0;
+      let s = '';
+      for (let i = 0; i <= p.cols; i += 5) s += K.l(TP.x0 + i * cw, 62, TP.x0 + i * cw, i % 10 ? 65 : 67, 'lm');
+      [[0, c, 0], [c, p.cols, sep]].forEach(([a, b, dx]) => {
+        const x = TP.x0 + a * cw + dx, w = (b - a) * cw;
+        s += K.r(x, TP.y0, w, H, 'fg', 2);
+        for (let i = 1; i < b - a; i++) s += K.l(x + i * cw, TP.y0, x + i * cw, TP.y0 + H, 'lr');
+        for (let j = 1; j < p.filas; j++) s += K.l(x, TP.y0 + j * TP.ch, x + w, TP.y0 + j * TP.ch, 'lr');
+        if (t > 0.4) { const n = b - a, ok = facil(n); s += K.f((t - 0.4) / 0.3, K.t(Math.min(300, Math.max(40, x + w / 2)), TP.y0 + H + 18 + (a ? 16 : 0), `${p.filas} · ${n} = ${ok ? p.filas * n : '?'}`, ok ? 's to' : 's tf')); }
+      });
+      if (t >= 1 && facil(c) && facil(p.cols - c)) s += K.t(170, TP.y0 + H + 62, `${p.filas * c} + ${p.filas * (p.cols - c)} = ${p.filas * p.cols}`, 'b ta');
+      mem.rastros.forEach(r => { s += K.l(TP.x0 + r.v.c * cw, TP.y0 - 6, TP.x0 + r.v.c * cw, TP.y0 + H + 6, 'lm d rastro'); });
+      if (!t) s += K.l(TP.x0 + c * cw, TP.y0 - 6, TP.x0 + c * cw, TP.y0 + H + 6, 'la d');
+      s += K.t(TP.x0, 24, `${p.filas} filas de ${p.cols} baldosas`, 's tm', 'start');
+      return s + K.t(14, 226, 'La calculadora sabe las tablas hasta el 9', 's tm', 'start') + K.t(14, 242, 'y multiplicar por decenas justas.', 's tm', 'start');
+    },
   });
-  XG.cuenta('grupo-gafas', 62, (K, p) => Array.from({ length: p.n }, (_, i) => { const m = i < p.m, g = m ? i < p.mg : i - p.m < p.hg, x = 34 + (i % 15) * 19.4, y = 12 + Math.floor(i / 15) * 32; return K.c(x, y, 8, m ? 'fa' : 'fg') + (g ? K.l(x - 6, y - 1, x + 6, y - 1, 'gr') : ''); }).join(''));
-  XG.ascensor('sube-favorables', 40, 1, neutro);
 
-  // ----------------------------------------------------------------------------------------- pu-pb-2 · complemento e independencia
-  XG.renglones('lo-que-falta', { w: 64, x: 284 });
-  const GX = j => 84 + j * 50, GY = i => 52 + i * 42;
-  XG.marca('cruce-sin-b', {
-    sitios: p => idx(p.c * p.f, () => true).map(k => ({ x: GX(k % p.c), y: GY(Math.floor(k / p.c)), w: 46, h: 38 })), cara: (K, p, k, on) => K.t(GX(k % p.c), GY(Math.floor(k / p.c)) + 6, on ? '✓' : '·', 'b'), alto: p => GY(p.f - 1) + 26, nombre: (p, k) => `${k % p.c < p.a ? 'A' : 'no A'} y ${Math.floor(k / p.c) < p.b ? 'B' : 'no B'}`,
-    fondo: (K, p) => idx(p.c, () => true).map(j => K.t(GX(j), 24, j < p.a ? 'A' : 'no A', j < p.a ? 's ta' : 's tm')).join('') + idx(p.f, () => true).map(i => K.t(50, GY(i) + 5, i < p.b ? 'B' : 'no B', i < p.b ? 's tg' : 's tm', 'end')).join(''),
-    sol: p => idx(p.c * p.f, k => k % p.c < p.a && Math.floor(k / p.c) >= p.b), aviso(on, p) { const k = on.findIndex((x, i) => x && !(i % p.c < p.a && Math.floor(i / p.c) >= p.b)); return k < 0 ? 'Faltan casillas que están en A y no en B.' : k % p.c >= p.a ? 'Marcaste una columna en la que A no pasa.' : 'Marcaste una fila en la que B sí pasa.'; }, bien: p => p.ok, texto: p => p.texto, pie: 'Toca las casillas.',
+  // 9 · La sumadora de engranes (repara la máquina): la palanca entre dos columnas dice cuánto se lleva. La máquina escribe
+  // cada cifra con lo que le llega; si una palanca miente, la cifra de al lado sale mal.
+  const SG = { x: [76, 140, 204, 268], pal: [108, 172, 236], y0: 226, h: 26, gy: 136 };
+  const suma = (v, p) => { const ks = [R(v.k3), R(v.k2), R(v.k1), 0]; let r = 0; for (let i = 0; i < 4; i++) { const s = cif(p.a, i) + cif(p.b, i) + ks[3 - i]; r += (i === 3 ? s : s % 10) * 10 ** i; } return r; };
+  const lleva = p => { const k = []; let c = 0; for (let i = 0; i < 3; i++) { c = Math.floor((cif(p.a, i) + cif(p.b, i) + c) / 10); k.push(c); } return { k1: k[0], k2: k[1], k3: k[2] }; };
+  ensayo('sumadora-engranes', {
+    guia: [['drag', 'Pon cada palanca en lo que se lleva entre dos columnas y toca ▶ para sumar.', { tile: '1', slot: 'lleva' }]],
+    pie: 'Ajusta las palancas de lo que se lleva y pon a sumar la máquina.', alto: () => 262, ms: 2600, intentos: 3,
+    lanza: () => [316, 238],
+    ini: () => ({ k1: 0, k2: 0, k3: 0 }),
+    asas: () => ['k3', 'k2', 'k1'].map((k, i) => ({ k, min: 0, max: 2, paso: 1, cara: XG.asa.v, r: 11, en: v => [SG.pal[i], SG.y0 - v[k] * SG.h], de: (x, y) => (SG.y0 - y) / SG.h })),
+    logra: (v, p) => suma(v, p) === p.a + p.b,
+    resultado: (v, p) => `La sumadora escribió ${mil(suma(v, p))}${suma(v, p) === p.a + p.b ? '.' : '; alguna palanca no lleva lo que debe.'}`,
+    sol: p => lleva(p), texto: p => { const k = lleva(p); return `lleva ${k.k1}, ${k.k2} y ${k.k3}: ${mil(p.a + p.b)}`; },
+    aviso: () => 'Lo que se lleva sale de la columna de la derecha, y solo si allí la suma pasa de 9.',
+    bien: (v, p) => { let c = 0; const t = []; for (let i = 0; i < 3; i++) { const s = cif(p.a, i) + cif(p.b, i) + c; t.push(`${s}${s > 9 ? ', lleva 1' : ', no lleva'}`); c = Math.floor(s / 10); } return `De derecha a izquierda: ${t.join('; ')}. Total: ${mil(p.a + p.b)}.`; },
+    lee: (v, p) => `$${p.a} + ${p.b} = ${p.a + p.b}$`,
+    dib(v, K, p, t, mem) {
+      let s = K.t(32, 86, '+', 'B');
+      SG.x.forEach((x, j) => { const i = 3 - j; s += K.t(x, 50, cif(p.a, i), 'B') + K.t(x, 88, cif(p.b, i), 'B') + K.c(x, SG.gy, 20, 'fc') + K.t(x, 20, ['UM', 'C', 'D', 'U'][j], 's tm'); });
+      s += K.l(50, 100, 296, 100, 'la gr');
+      SG.pal.forEach((x, i) => {
+        s += K.l(x, SG.y0, x, SG.y0 - 2 * SG.h, 'lm') + K.t(x, SG.y0 + 20, 'lleva', 's tm');
+        [0, 1, 2].forEach(q => { s += K.t(x + 15, SG.y0 - q * SG.h + 4, q, 's tm', 'start'); });
+        mem.rastros.forEach(r => { s += K.c(x, SG.y0 - r.v[['k3', 'k2', 'k1'][i]] * SG.h, 5, 'fM rastro'); });
+      });
+      // La máquina escribe de derecha a izquierda; la canica de lo que se lleva cruza a la columna de al lado.
+      const ks = [R(v.k3), R(v.k2), R(v.k1), 0], hecho = Math.floor(lim(t, 0, 1) * 4 + 1e-9);
+      for (let i = 0; i < 4; i++) {
+        const j = 3 - i, x = SG.x[j], gira = t > 0 ? (t * 720 + i * 30) % 360 : 0;
+        s += `<g transform="rotate(${K.n(gira)} ${x} ${SG.gy})">${[0, 60, 120].map(a => { const c = Math.cos(a * Math.PI / 180) * 16, sn = Math.sin(a * Math.PI / 180) * 16; return K.l(x + c, SG.gy + sn, x - c, SG.gy - sn, 'lr'); }).join('')}</g>`;
+        if (t > 0 && i < hecho) { const sm = cif(p.a, i) + cif(p.b, i) + ks[j]; s += K.t(x, SG.gy + 7, i === 3 ? sm : sm % 10, 'b ta'); }
+        if (t > 0 && t < 1 && i === hecho && i > 0 && ks[j] > 0) { const u = t * 4 - i; s += K.c(SG.x[j + 1] - (SG.x[j + 1] - x) * lim(u * 2, 0, 1), 112, 5, 'fG'); }
+      }
+      return s;
+    },
   });
-  XG.cuenta('fallan-todos', 52, (K, p) => [[110, p.x, 'fa'], [230, p.y, 'fg']].map(([x, t, c]) => K.r(x - 50, 8, 100, 36, c, 8) + K.t(x, 31, t, 's')).join(''));
-  XG.frases('no-se-afectan');
-  XG.rotula('arbol-bolsa', {
-    slots: () => [36, 80, 126, 170].map(y => ({ x: 236, y, w: 56, h: 36 })), fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join(', '), alto: () => 198, aviso: avisa, bien: p => p.ok,
-    fondo: (K, p) => bolas(K, p.n + p.v, p.n, 18, 88, 3) + K.l(82, 103, 126, 58, 'lm') + K.l(82, 103, 126, 148, 'lm') + K.c(138, 58, 11, 'fF') + K.c(138, 148, 11, 'fA') + K.t(96, 70, p.p1[0], 's', 'end') + K.t(96, 144, p.p1[1], 's', 'end') + [[58, 36, 'fF'], [58, 80, 'fA'], [148, 126, 'fF'], [148, 170, 'fA']].map(([a, b, c]) => K.l(150, a, 206, b, 'lm') + K.c(290, b, 11, c)).join('') + K.t(138, 16, '1.ª', 's tm') + K.t(290, 16, '2.ª', 's tm'),
+
+  // 10 · Romper para quitar (cadena): cuántas placas romper en barras y cuántas barras romper en cubos. Después la máquina quita
+  // lo de abajo columna por columna. Se logra si alcanza en cada columna y no se rompe de más.
+  const RB = { a: 150, w: 120, y1: 204, y2: 238 };
+  const rompe = (v, p) => { const pl = R(v.pl), ba = R(v.ba); return [cif(p.a, 2) - pl, cif(p.a, 1) + 10 * pl - ba, cif(p.a, 0) + 10 * ba]; };
+  const quita = p => [cif(p.b, 2), cif(p.b, 1), cif(p.b, 0)];
+  const NOM = ['placas', 'barras', 'cubos'];
+  const rompeOk = (v, p) => { const h = rompe(v, p), q = quita(p); return h.every((x, i) => x >= q[i] && x - q[i] <= 9); };
+  ensayo('rompe-barras', {
+    guia: [['drag', 'Decide con las palancas cuántas placas y cuántas barras romper; luego toca ▶.', { tile: '100', slot: '10' }]],
+    pie: 'Decide qué romper y pon a correr la resta.', alto: () => 262, ms: 2600, intentos: 3,
+    lanza: () => [316, 221],
+    ini: () => ({ pl: 0, ba: 0 }),
+    asas: p => [['pl', RB.y1, cif(p.a, 2)], ['ba', RB.y2, 10]].map(([k, y, mx]) => { const r = enRiel(RB.a, RB.w, 0, mx); return { k, min: 0, max: mx, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [r.en(v[k]), y], de: x => r.de(x), limita: v => v.ba <= cif(p.a, 1) + 10 * v.pl }; }),
+    logra: (v, p) => rompeOk(v, p),
+    resultado: (v, p) => { const h = rompe(v, p), q = quita(p), i = h.findIndex((x, k) => x < q[k]); if (i >= 0) return `En las ${NOM[i]} no alcanzó para quitar ${q[i]}.`; const j = h.findIndex((x, k) => x - q[k] > 9); return j >= 0 ? `Se pudo quitar, pero quedaron ${h[j] - q[j]} ${NOM[j]}: rompiste de más.` : `Quedaron ${h[0] - q[0]} placas, ${h[1] - q[1]} barras y ${h[2] - q[2]} cubos.`; },
+    sol: p => { for (let pl = 0; pl <= cif(p.a, 2); pl++) for (let ba = 0; ba <= Math.min(10, cif(p.a, 1) + 10 * pl); ba++) if (rompeOk({ pl, ba }, p)) return { pl, ba }; return { pl: 0, ba: 0 }; },
+    texto: p => `${mil(p.a)} − ${mil(p.b)} = ${mil(p.a - p.b)}`,
+    aviso: () => 'Rompe solo lo necesario: una placa da diez barras, y una de esas barras da diez cubos.',
+    bien: (v, p) => `Una placa se vuelve diez barras y una barra, diez cubos; así alcanza en cada columna: ${mil(p.a)} − ${mil(p.b)} = ${mil(p.a - p.b)}.`,
+    lee: (v, p) => `$${p.a} - ${p.b} = ${p.a - p.b}$`,
+    dib(v, K, p, t, mem) {
+      const h = rompe(v, p), q = quita(p), a0 = [cif(p.a, 2), cif(p.a, 1), cif(p.a, 0)];
+      const u1 = lim(t / 0.4, 0, 1), u2 = lim((t - 0.45) / 0.55, 0, 1);
+      const n = t <= 0 ? a0 : t < 0.45 ? a0.map((x, i) => R(x + (h[i] - x) * u1)) : h.map((x, i) => (x >= q[i] ? R(x - q[i] * u2) : x));
+      const marca = t >= 1 ? h.map((x, i) => (x < q[i] || x - q[i] > 9 ? 'mal' : 'bien')) : [];
+      let s = cajas(K, n, 30, 120, marca);
+      q.forEach((x, i) => { s += K.t(66 + i * 104, 166, `quitar ${x}`, 's tf'); });
+      s += K.t(170, 186, `${mil(p.a)} − ${mil(p.b)}`, 'b ta');
+      s += riel(K, RB.y1, RB.a, RB.w, 0, cif(p.a, 2), 'romper placas', `${R(v.pl)}`, mem.rastros, 'pl');
+      s += riel(K, RB.y2, RB.a, RB.w, 0, 10, 'romper barras', `${R(v.ba)}`, mem.rastros, 'ba');
+      return s;
+    },
   });
-  XG.renglones('devuelve-o-no', { w: 64, x: 290 });
-  XG.figura('falla-cuadrado', {
-    ini: () => ({ q: 0.9 }), manijas: () => [{ k: 'q', min: 0.02, max: 1, paso: 0.02, et: 'probabilidad de que falle uno' }], ok: (v, p) => Math.abs(1 - v.q * v.q - p.al) < 1e-9, sol: p => ({ q: Math.sqrt(1 - p.al) }), texto: p => N(Math.sqrt(1 - p.al)), alto: () => 208, ms: 900, pie: 'Mueve la probabilidad de fallar.',
-    dib(v, K, p, f) { const L = 130, s = v.q * L; return K.r(105, 14, L, L, 'fa', 2) + K.r(105, 14, s, s, 'ff', 2) + K.t(105 + s / 2, 18 + s / 2, s > 92 ? 'fallan los dos' : '', 's') + K.f(f, K.t(96, 60, N(v.q * v.q), 'b tf', 'end') + K.t(244, 130, N(1 - v.q * v.q), 'b ta', 'start')); },
-    aviso: (v, p) => `Fallarían los dos con probabilidad ${N(v.q * v.q)}, y acertaría al menos uno con ${N(1 - v.q * v.q)}.`, bien: (v, p) => `${N(v.q)} · ${N(v.q)} = ${N(v.q * v.q)}, y 1 − ${N(v.q * v.q)} = ${N(p.al)}.`,
+
+  // 11 · El banquete (construye con condiciones): mesas iguales, todas llenas, con un mínimo y un máximo de sillas por mesa y
+  // un salón con lugar para pocas mesas. La cuenta de puestos sale al comprobar.
+  const BQ = { a: 150, w: 130, y1: 200, y2: 234, sx: [52, 111, 170, 229, 288], sy: [52, 112] };
+  const banq = p => { for (let s = p.smax; s >= p.smin; s--) if (p.invitados % s === 0 && p.invitados / s <= p.mmax) return { s, m: p.invitados / s }; return { s: 1, m: 1 }; };
+  XG.tacto('mesa-banquete', {
+    guia: [['drag', 'Mueve las dos palancas: sillas por mesa y número de mesas.', { tile: '●', slot: 'mesa' }]],
+    pie: 'Arma las mesas con las dos palancas.', alto: () => 250,
+    ini: () => ({ s: 1, m: 1 }),
+    asas: p => [['s', BQ.y1, p.smaxR], ['m', BQ.y2, p.mmaxR]].map(([k, y, mx]) => { const r = enRiel(BQ.a, BQ.w, 1, mx); return { k, min: 1, max: mx, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [r.en(v[k]), y], de: x => r.de(x) }; }),
+    ok: (v, p) => v.s * v.m === p.invitados && v.s >= p.smin && v.s <= p.smax && v.m <= p.mmax,
+    sol: p => banq(p), texto: p => `${banq(p).m} mesas de ${banq(p).s}`,
+    vivo: v => { const m = R(v.m), s = R(v.s); return `${m} ${m === 1 ? "mesa" : "mesas"} de ${s} ${s === 1 ? "silla" : "sillas"}`; },
+    dib(v, K, p, f) {
+      const s = R(v.s), m = R(v.m), tot = s * m;
+      let h = K.r(18, 20, 304, 128, 'fc', 10);
+      h += f ? K.t(24, 14, `${tot} puestos para ${p.invitados} invitados`, tot === p.invitados ? 's to' : 's tf', 'start') : K.t(24, 14, `el salón: lugar para ${p.mmax} mesas`, 's tm', 'start');
+      const mesa = (x, y, r, fuera) => {
+        let q = K.c(x, y, r, fuera ? 'mal' : 'fg');
+        for (let k = 0; k < s; k++) { const a = 2 * Math.PI * k / s - Math.PI / 2; q += K.c(x + (r + 7) * Math.cos(a), y + (r + 7) * Math.sin(a), 3.4, 'fA'); }
+        return q;
+      };
+      for (let i = 0; i < Math.min(m, p.mmax); i++) h += mesa(BQ.sx[i % 5], BQ.sy[Math.floor(i / 5)], 13, false);
+      for (let i = p.mmax; i < m; i++) h += mesa(28 + (i - p.mmax) * 26, 168, 7, true);
+      if (m > p.mmax) h += K.t(326, 172, 'en el pasillo', 's tf', 'end');
+      return h + riel(K, BQ.y1, BQ.a, BQ.w, 1, p.smaxR, 'sillas por mesa', `${s}`, [], 's') + riel(K, BQ.y2, BQ.a, BQ.w, 1, p.mmaxR, 'mesas', `${m}`, [], 'm');
+    },
+    aviso: (v, p) => (v.s * v.m !== p.invitados ? `${v.m} mesas de ${v.s} son ${v.s * v.m} puestos: con ${p.invitados} invitados no quedan todas llenas.` : v.s < p.smin || v.s > p.smax ? `Cada mesa debe tener entre ${p.smin} y ${p.smax} sillas.` : `Así son ${v.m} mesas, y el salón solo tiene lugar para ${p.mmax}.`),
+    bien: (v, p) => `${p.invitados} = ${v.m} · ${v.s}: todas llenas, con las sillas permitidas, y caben en el salón.`,
+    lee: (v, p) => `$${v.m} \\cdot ${v.s} = ${p.invitados}$`,
   });
-  XG.ascensor('sube-por-ciento', 100, 2, neutro);
-})();
-;
-//#archivo js/games/hoja-kit.js
-// Kit de los ejercicios de lectura en los que el texto es la escena (spec 2026-11-24-lectura-explora). Va después de
-// explora-kit.js y lectura-kit.js. Armazones sobre XG.juego (estado puro; nada dice si va bien hasta comprobar):
-//   HOJA.toca(nombre, d)    se tocan trozos del texto (subrayar, tachar).            estado { m: [claves] }
-//   HOJA.zonas(nombre, d)   fichas que van al margen o a huecos de la escena.        estado { en: [zona por ficha, −1 = bandeja] }
-//   HOJA.pinta(nombre, d)   se pintan oraciones con marcadores.                      estado { c: [marcador por línea, −1] }
-//   HOJA.regla(nombre, d)   perillas que recorren palabras que miden.                   estado { v: [tope por fila] }
-//   HOJA.hilos(nombre, d)   se tira un hilo de cada tarjeta a un punto del texto.    estado { a: [destino por tarjeta, −1] }
-//   HOJA.ordena(nombre, d)  tiras que se mueven hasta que el orden tiene sentido.    estado { o: [índices], t: ya se movió }
-// `p.mira[i]` es el aviso de la ficha o tarjeta i cuando quedó mal: cierto en cualquier sitio equivocado y sin dar la respuesta.
-// `p.luz` = [[párrafo, trozo literal]]: las palabras que lo prueban, que se encienden al final.
-const HOJA = (() => {
-  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
-  const luzDe = (t, n, luz = []) => luz.filter(l => l[0] === n).reduce((h, l) => h.replace(esc(l[1]), m => `<mark class="hj-luz">${m}</mark>`), fmt(t));
-  // Un texto dibujado (discontinuo-kit.js, `doc.piezas`) tiene por oraciones los letreros de cada pieza.
-  const oraciones = (p, n) => (p.trozos?.[n] ? p.trozos[n].split('|') : p.doc.piezas?.[n - 1]?.f || LEC.sentences(p.doc.paras[n - 1]));
-  const parr = (n, dentro, o = {}) => `<div class="hj-p ${o.cls || ''}${o.dib ? ' hj-dib' : ''}" data-p="${n}" ${o.attr || ''}><b class="hj-n" aria-label="párrafo ${n}">${n}</b>${o.antes || ''}${o.dib ? dentro : `<p>${dentro}</p>`}</div>`;
-  const cabeza = d => `<header class="hj-cab"><h4 data-b="titulo">${esc(d.title)}</h4>${d.ficha ? `<p>${['autor', 'fuente', 'fecha'].map(k => `<span data-b="${k}">${esc(d.ficha[k])}</span>`).join('<i>·</i>')}</p>` : ''}</header>`;
-  // La hoja: título y párrafos (todos, o los `nums`). `trozo(n, i, t)` envuelve cada oración.
-  function hoja(p, o = {}) {
-    const d = p.doc, nums = o.nums || d.paras.map((_, i) => i + 1);
-    const parrafo = n => {
-      const z = d.piezas?.[n - 1];
-      if (z) return parr(n, DIB.pieza(z, i => (o.trozo ? o.trozo(n, i, z.f[i]) : luzDe(z.f[i], n, p.luz)), { luz: DIB.deLuz(p.luz, n) }), { ...o.parr?.(n), dib: true });
-      return parr(n, o.trozo ? oraciones(p, n).map((t, i) => o.trozo(n, i, t)).join(p.trozos?.[n] ? '' : ' ') : luzDe(d.paras[n - 1], n, p.luz), o.parr?.(n));
-    };
-    return `<article class="hj-hoja ${d.piezas ? 'dibujada ' : ''}${o.cls || ''}" ${o.attr || ''}>${o.cab ?? cabeza(d)}${nums.map(parrafo).join('')}</article>`;
-  }
-  // El texto entero, plegado: en el examen siempre se puede volver a él.
-  const completo = (d, luz) => (Array.isArray(d) ? d.map((x, i) => completo(x, i ? [] : luz).replace('Ver el texto completo', `Ver el Texto ${['Uno', 'Dos'][i]}`)).join('') : `<details class="hj-todo"><summary>Ver el texto completo</summary>${hoja({ doc: d, luz })}</details>`);
-  // Los juegos que preguntan por el dibujo sin escribir el texto lo dejan a un toque (solo si está dibujado).
-  const dibujo = p => (p.doc?.piezas ? completo(p.docs || p.doc) : '');
-  // El número de un trozo cuando se cuentan seguidos los de los párrafos `p.nums`.
-  const indice = (p, n, i) => p.nums.slice(0, p.nums.indexOf(n)).reduce((s, k) => s + oraciones(p, k).length, 0) + i;
-  // Lo tapado tampoco se lee con lector de pantalla hasta que se destapa.
-  const tapa = (root, si) => root.querySelectorAll('.hj-hoja.cortina .hj-p, .hj-velo, .hj-queda').forEach(x => (si ? x.setAttribute('aria-hidden', 'true') : x.removeAttribute('aria-hidden')));
-  const prende = root => tapa(root, false) || root.querySelectorAll('.hj-luz').forEach((m, i) => { m.style.setProperty('--d', `${i * 260}ms`); m.classList.add('on'); if (!i) aVer(root, m); });
-  // En un texto largo, lo primero que se enciende queda a la vista (el aviso tapa la mitad de abajo en el celular).
-  const aVer = (root, m) => setTimeout(() => {
-    const s = root.isConnected && quienRueda(root); if (!s) return;
-    const r = s.getBoundingClientRect(), y = m.getBoundingClientRect().top, fb = document.querySelector('.feedback.show')?.getBoundingClientRect();
-    const abajo = fb && fb.left < r.right && fb.right > r.left ? Math.min(r.bottom, fb.top) : r.bottom;
-    if (y < r.top + 10 || y > abajo - 30) s.scrollBy({ top: (y - r.top - (abajo - r.top) / 3) / zk(), behavior: quieto() ? 'auto' : 'smooth' });
-  }, 700);
-  const quieto = () => typeof xpStill === 'function' && xpStill();
-  const tactil = () => { if (typeof xpTick === 'function') xpTick(); };
 
-  // Se arrastra la ficha, o se toca la ficha y luego el sitio (dedo, ratón o teclado). Cerca del borde, la hoja se desplaza sola.
-  function manos(ui, root, pon) {
-    let sel = null;
-    const elige = el => { root.querySelectorAll('.hj-sel').forEach(x => x.classList.remove('hj-sel')); sel = el ? el.dataset.f : null; el?.classList.add('hj-sel'); root.querySelectorAll('[data-f]').forEach(x => x.setAttribute('aria-pressed', x === el)); root.classList.toggle('hj-lleva', !!el); };
-    XG.arrastra(ui, root, '[data-f]', {
-      onDrop: (el, z) => { elige(null); pon(+el.dataset.f, +z.dataset.drop); },
-      onTap: el => {
-        const z = el.closest('[data-drop]');
-        if (sel === el.dataset.f) { elige(null); return pon(+el.dataset.f, -1); }
-        if (sel != null && z && z.dataset.drop !== '-1') { const f = +sel; elige(null); return pon(f, +z.dataset.drop); }
-        elige(el); XS.tick(2);
-      },
-    });
-    root.addEventListener('click', e => {
-      if (ui.locked || root.dataset.dragged || sel == null || e.target.closest('[data-f]')) return;
-      const z = e.target.closest('[data-drop]');
-      if (z && root.contains(z)) { const f = +sel; elige(null); pon(f, +z.dataset.drop); }
-    });
-    root.addEventListener('keydown', e => {
-      if (ui.locked || e.target.dataset?.drop == null || (e.key !== 'Enter' && e.key !== ' ')) return;
-      e.stopPropagation(); e.preventDefault(); e.target.click();
-    });
-    desplaza(ui, root);
-  }
-  const quienRueda = root => { const h = root.querySelector('.hj-esc'); return h && h.scrollHeight > h.clientHeight + 6 && getComputedStyle(h).overflowY === 'auto' ? h : root.closest('.lesson-body'); };
-  function desplaza(ui, root, llevando = () => !!document.querySelector('.exq-ghost')) {
-    let y = 0, t = 0;
-    const paso = () => {
-      t = 0;
-      if (!llevando()) return;
-      const s = quienRueda(root); if (!s) return;
-      const r = s.getBoundingClientRect(), m = root.querySelector('.hj-mesa')?.getBoundingClientRect();
-      const abajo = m && m.top > r.top + 120 && m.left < r.left + 20 && m.top < r.bottom ? m.top : r.bottom;
-      const v = y < r.top + 54 ? -7 : y > abajo - 54 && y < abajo ? 7 : 0;
-      if (v) s.scrollTop += v;
-      t = requestAnimationFrame(paso);
-    };
-    const mueve = e => { y = e.clientY; if (!t && llevando()) t = requestAnimationFrame(paso); };
-    window.addEventListener('pointermove', mueve);
-    ui.limpia(() => { window.removeEventListener('pointermove', mueve); cancelAnimationFrame(t); });
-  }
-  // Se revisa marca por marca: `lista` = [[elemento, si va bien]].
-  function revisa(ui, lista, fin) {
-    let i = 0;
-    const cada = quieto() ? 0 : Math.max(160, Math.min(420, 2200 / Math.max(1, lista.length)));
-    (function sig() {
-      if (i >= lista.length) return ui.espera(quieto() ? 0 : 380, fin);
-      const [el, ok] = lista[i++];
-      if (el) { el.classList.add(ok ? 'hj-bien' : 'hj-mal'); if (ok) XS.pop(); else XS.nope(); }
-      ui.espera(cada, sig);
-    })();
-  }
-  // Lo que pasa al comprobar, igual en todos: revisar, decir, y si falló mostrar la buena.
-  function cierra(ui, ok, { lista, aviso, bien, buena, final }) {
-    ui.nota('');
-    revisa(ui, lista(), () => {
-      if (ok) { final(); return ui.nota(bien); }
-      ui.nota(aviso, true);
-      ui.espera(2400, () => { buena(); final(); ui.nota(bien); });
-    });
-  }
-  const igual = (c, z) => (c == null ? z === -1 : Array.isArray(c) ? c.includes(z) : c === z);
-  const base = c => (c == null ? -1 : Array.isArray(c) ? c[0] : c);
+  // 12 · Repartir billetes (cadena con canje): se arma lo de la primera persona (billetes de diez y de uno) y las demás copian.
+  // El repartidor da primero los de diez; lo que sobra de diez se cambia por billetes de uno y sigue repartiendo.
+  const RP = { y0: 150, h: 7, xa: 44, xb: 92, gente: [68, 168, 268] };
+  const reparto = (v, p) => {
+    const a = R(v.a), b = R(v.b), P = p.personas;
+    if (a * P > p.diez) return { jam: 'diez', a, b };
+    const sobran10 = p.diez - a * P, unos = p.uno + 10 * sobran10;
+    if (b * P > unos) return { jam: 'uno', a, b, sobran10, unos };
+    return { a, b, sobran10, unos, resto: unos - b * P, per: 10 * a + b };
+  };
+  const repSol = p => { const per = Math.floor((10 * p.diez + p.uno) / p.personas), a = Math.min(Math.floor(per / 10), Math.floor(p.diez / p.personas)); return { a, b: per - 10 * a }; };
+  ensayo('reparte-billetes', {
+    guia: [['drag', 'Arma lo de la primera persona con las dos pilas; las demás copian. Toca ▶ para repartir.', { tile: '10', slot: '1' }]],
+    pie: 'Arma lo de la primera persona y reparte.', alto: () => 262, ms: 2600, intentos: 3,
+    lanza: () => [316, 236],
+    ini: () => ({ a: 0, b: 0 }),
+    asas: p => [['a', RP.xa, Math.ceil(p.diez / p.personas) + 1], ['b', RP.xb, 12]].map(([k, x, mx]) => ({ k, min: 0, max: mx, paso: 1, cara: XG.asa.v, r: 11, en: v => [x, RP.y0 - v[k] * RP.h], de: (px, py) => (RP.y0 - py) / RP.h })),
+    logra: (v, p) => { const r = reparto(v, p); return !r.jam && r.resto < p.personas; },
+    resultado: (v, p) => { const r = reparto(v, p); return r.jam === 'diez' ? `No alcanzan los billetes de 10 para darle ${r.a} a cada uno.` : r.jam === 'uno' ? `Después del cambio no alcanzan los de 1 para darle ${r.b} a cada uno.` : r.resto >= p.personas ? `A cada uno le tocaron ${r.per} mil y sobraron ${r.resto}: alcanzaba para otra vuelta.` : `A cada uno le tocaron ${r.per} mil y sobraron ${r.resto}.`; },
+    sol: p => repSol(p),
+    texto: p => `${Math.floor((10 * p.diez + p.uno) / p.personas)} mil a cada uno`,
+    aviso: () => 'Lo que sobre de los billetes de diez se cambia por billetes de uno antes de seguir repartiendo.',
+    bien: (v, p) => { const tot = 10 * p.diez + p.uno, { a, b } = repSol(p), s = p.diez - a * p.personas; return `${p.diez} de diez: ${a} a cada uno y sobran ${s}, que se cambian por ${10 * s} de uno; con los ${p.uno} son ${10 * s + p.uno}: ${b} a cada uno. ${tot} ÷ ${p.personas} = ${10 * a + b}.`; },
+    lee: (v, p) => `$${10 * p.diez + p.uno} \\div ${p.personas} = ${Math.floor((10 * p.diez + p.uno) / p.personas)}$`,
+    dib(v, K, p, t, mem) {
+      const bill = (x, y, cls) => K.r(x - 15, y - 6, 30, 12, cls, 2);
+      let s = K.t(250, 18, 'el montón', 's tm');
+      const r = reparto(v, p), u1 = lim(t / 0.35, 0, 1), u3 = lim((t - 0.55) / 0.45, 0, 1), sigue = t > 0 && !r.jam;
+      const quedan10 = sigue ? p.diez - Math.round(r.a * p.personas * u1) : p.diez;
+      for (let i = 0; i < (sigue && t >= 0.55 ? 0 : quedan10); i++) s += bill(214 + (i % 3) * 34, 34 + Math.floor(i / 3) * 14, 'fa') + K.t(214 + (i % 3) * 34, 38 + Math.floor(i / 3) * 14, '10', 's');
+      const unos = sigue && t >= 0.55 ? r.unos - Math.round(r.b * p.personas * u3) : p.uno;
+      for (let i = 0; i < Math.min(unos, 32); i++) s += K.r(206 + (i % 8) * 15, 92 + Math.floor(i / 8) * 9, 12, 7, 'fg', 1);
+      if (sigue && t >= 0.35 && t < 0.55) s += K.t(250, 136, `${r.sobran10} de diez → ${10 * r.sobran10} de uno`, 's tg');
+      RP.gente.forEach((x, k) => {
+        s += K.c(x, 188, 10, 'fc') + K.r(x - 13, 200, 26, 30, 'fc', 8);
+        if (t > 0) { const da = r.jam === 'diez' ? 0 : Math.round(r.a * u1), db = r.jam ? 0 : Math.round(r.b * u3); for (let i = 0; i < da; i++) s += K.r(x - 22, 172 - i * 5, 16, 4, 'fa', 1); for (let i = 0; i < db; i++) s += K.r(x + 6, 172 - i * 5, 14, 4, 'fg', 1); }
+      });
+      if (!t) {
+        for (let i = 0; i < R(v.a); i++) s += bill(RP.xa, RP.y0 - i * RP.h + 6, 'fa');
+        for (let i = 0; i < R(v.b); i++) s += K.r(RP.xb - 12, RP.y0 - i * RP.h + 2, 24, 6, 'fg', 1);
+        s += K.t(RP.xa, RP.y0 + 22, 'de 10', 's tm') + K.t(RP.xb, RP.y0 + 22, 'de 1', 's tm');
+        mem.rastros.forEach(q => { s += K.l(RP.xa - 18, RP.y0 - q.v.a * RP.h, RP.xa + 18, RP.y0 - q.v.a * RP.h, 'lm rastro') + K.l(RP.xb - 16, RP.y0 - q.v.b * RP.h, RP.xb + 16, RP.y0 - q.v.b * RP.h, 'lm rastro'); });
+      }
+      if (t >= 1) s += K.t(18, 252, r.jam ? 'no alcanzó' : `a cada uno ${r.per} · sobran ${r.resto}`, r.jam || r.resto >= p.personas ? 's tf' : 's to', 'start');
+      return s;
+    },
+  });
 
-  // ------------------------------------------------------------------------------------------------ fichas a zonas o huecos
-  // d: { escena(p) → html con HOJA.zona(i, rótulo); varias; minimo(p); vivo(root, p, s); final(root, p); rot(p, i); cara(p, k) }
-  // Con `cara` la ficha se dibuja (un dibujo y su nombre) y p.fichas[k] es como se llama.
-  // p: { fichas, va: [zona | [zonas] | null por ficha], mira, bien, luz }
-  const zona = (i, rot = '', cls = '', nombre = '') => `<span class="hj-z ${cls}" data-drop="${i}" tabindex="0" role="button" data-nom="${esc(nombre || rot || `lugar ${i + 1}`)}" aria-label="${esc(nombre || rot || `lugar ${i + 1}`)}"><span class="hj-dentro" data-z="${i}" data-rot="${esc(rot)}"></span></span>`;
-  function zonas(nombre, d) {
-    XG.juego(nombre, {
-      tipo: 'zonas', varias: !!d.varias, ini: p => ({ en: p.fichas.map(() => -1) }), ok: (s, p) => p.va.every((c, f) => igual(c, s.en[f])),
-      listo: (s, p) => s.en.filter(z => z >= 0).length >= p.va.filter(c => c != null).length,
-      sol: p => ({ en: p.va.map(base) }), rot: (p, i) => d.rot(p, i),
-      texto: p => p.va.map((c, f) => (c == null ? '' : `${d.rot(p, base(c))} → ${p.fichas[f]}`)).filter(Boolean).join(' · '),
-      monta(stage, p, ui) {
-        stage.innerHTML = `<div class="hj hj-${nombre}"><div class="hj-esc">${d.escena(p)}</div><div class="hj-mesa"><div class="hj-band" data-drop="-1" aria-label="fichas"></div></div></div>`;
-        const root = stage.firstChild, band = root.querySelector('.hj-band'), orden = LEC.mix(p.fichas);
-        tapa(root, true);
-        const pinta = () => {
-          const s = ui.s, foco = document.activeElement?.dataset?.f;
-          const ficha = k => (d.cara ? `<button type="button" class="hj-f hj-dibujo" data-f="${k}" aria-label="${esc(p.fichas[k])}">${d.cara(p, k)}</button>` : `<button type="button" class="hj-f" data-f="${k}">${esc(p.fichas[k])}</button>`);
-          band.innerHTML = orden.filter(k => s.en[k] < 0).map(ficha).join('');
-          root.classList.toggle('hj-vacia', !band.innerHTML);
-          root.querySelectorAll('[data-z]').forEach(z => {
-            const l = orden.filter(k => s.en[k] === +z.dataset.z);
-            z.innerHTML = l.map(ficha).join('') || (z.dataset.rot ? `<em>${esc(z.dataset.rot)}</em>` : '');
-            z.parentElement.classList.toggle('hj-llena', l.length > 0);
-            z.parentElement.setAttribute('aria-label', `${z.parentElement.dataset.nom}${l.length ? `: ${l.map(k => p.fichas[k]).join(', ')}` : ''}`);
-          });
-          if (foco != null) root.querySelector(`[data-f="${foco}"]`)?.focus({ preventScroll: true });
-          d.vivo?.(root, p, s);
-        };
-        pinta();
-        ui.nota(p.ayuda || d.ayuda || 'Arrastra cada ficha, o tócala y luego toca su lugar.');
-        manos(ui, root, (f, z) => {
-          const en = [...ui.s.en], antes = en[f];
-          if (z >= 0 && !d.varias) { const otra = en.findIndex((q, k) => q === z && k !== f); if (otra >= 0) en[otra] = antes; }
-          en[f] = z; ui.set({ en }); XS.pop(); tactil(); pinta();
-        });
-        const el = f => root.querySelector(`[data-f="${f}"]`);
-        return okk => {
-          const s = ui.s; root.classList.add('hj-fin');
-          const malas = p.va.map((c, f) => (igual(c, s.en[f]) ? -1 : f)).filter(f => f >= 0);
-          cierra(ui, okk, {
-            lista: () => s.en.map((z, f) => [z, f]).filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]).map(([, f]) => [el(f), !malas.includes(f)]),
-            aviso: p.mira?.[malas.find(f => s.en[f] >= 0) ?? malas[0]] || '', bien: p.bien,
-            buena() { ui.muestra({ en: p.va.map(base) }); pinta(); p.va.forEach((c, f) => c != null && el(f)?.classList.add('hj-bien')); },
-            final() { prende(root); d.final?.(root, p, ui); },
-          });
-        };
-      },
-    });
-  }
+  // 13 · ¿Cuánto alcanza? (cadena): una compra con un valor fijo y cuadernos de un mismo precio. Se pone en el mostrador lo más
+  // que alcanza con la plata; la caja cobra al comprobar.
+  const AP = { x: 230, y0: 206, h: 8 };
+  XG.tacto('alcanza-plata', {
+    guia: [['drag', 'Sube o baja la pila de cuadernos del mostrador.', { tile: '▤', slot: 'pila' }]],
+    pie: 'Pon en el mostrador los cuadernos.', alto: () => 232,
+    ini: () => ({ n: 0 }),
+    asas: p => [{ k: 'n', min: 0, max: p.max, paso: 1, cara: XG.asa.v, r: 12, en: v => [AP.x, AP.y0 - v.n * AP.h], de: (x, y) => (AP.y0 - y) / AP.h }],
+    ok: (v, p) => v.n === Math.floor((p.plata - p.fijo) / p.precio),
+    sol: p => ({ n: Math.floor((p.plata - p.fijo) / p.precio) }), texto: p => `${Math.floor((p.plata - p.fijo) / p.precio)} cuadernos`,
+    vivo: v => `${R(v.n)} cuadernos en el mostrador`,
+    dib(v, K, p, f) {
+      const n = R(v.n);
+      let s = K.t(64, 26, 'la billetera', 's tm');
+      for (let i = 0; i < p.plata / 20; i++) s += K.r(14 + (i % 2) * 50, 34 + Math.floor(i / 2) * 26, 46, 22, 'fo', 3) + K.t(37 + (i % 2) * 50, 49 + Math.floor(i / 2) * 26, '20 mil', 's');
+      s += K.r(14, 216, 312, 8, 'fz', 2);
+      s += K.r(120, 150, 52, 56, 'fa', 10) + K.l(132, 150, 146, 132, 'la') + K.l(160, 150, 146, 132, 'la') + K.t(146, 184, `${p.fijo} mil`, 's');
+      for (let i = 0; i < n; i++) s += K.r(AP.x - 26, AP.y0 - (i + 1) * AP.h + 1, 52, AP.h - 1, i % 2 ? 'fg' : 'fc', 2);
+      s += K.t(AP.x + 36, AP.y0 - 4, `${p.precio} mil c/u`, 's tm', 'start');
+      const tot = p.fijo + n * p.precio, ok = tot <= p.plata && tot + p.precio > p.plata;
+      return s + K.f(f, K.r(14, 104, 96, 40, ok ? 'bien' : 'mal', 6) + K.t(62, 121, `${tot} mil`, 's') + K.t(62, 137, tot > p.plata ? 'no alcanza' : `vuelto ${p.plata - tot}`, 's tm'));
+    },
+    aviso: (v, p) => (p.fijo + v.n * p.precio > p.plata ? `Con ${v.n} cuadernos la cuenta pasa de ${p.plata} mil.` : `Con ${v.n} cuadernos todavía alcanza para otro.`),
+    bien: (v, p) => `Sin la mochila quedan ${p.plata - p.fijo}; caben ${v.n} cuadernos de ${p.precio} (${v.n * p.precio}) y sobran ${p.plata - p.fijo - v.n * p.precio}.`,
+    lee: (v, p) => `$${p.fijo} + ${v.n} \\cdot ${p.precio} = ${p.fijo + v.n * p.precio} \\le ${p.plata}$`,
+  });
 
-  // ------------------------------------------------------------------------------------------------------- tocar trozos
-  // d: { escena(p, T) con T(clave, texto) → trozo; claves(p); texto(p); modo: 'subraya' | 'tacha'; ayuda; final }
-  // p: { va: [claves], n, mira: { clave: aviso }, falta }
-  function toca(nombre, d) {
-    XG.juego(nombre, {
-      tipo: 'toca', ini: () => ({ m: [] }), claves: p => d.claves(p).map(String),
-      listo: (s, p) => (p.n ? s.m.length === p.n : s.m.length > 0),
-      ok: (s, p) => [...s.m].sort().join() === p.va.map(String).sort().join(),
-      sol: p => ({ m: p.va.map(String) }), texto: p => d.texto(p),
-      monta(stage, p, ui) {
-        stage.innerHTML = `<div class="hj hj-${nombre} hj-toca hj-${d.modo}"><div class="hj-esc">${d.escena(p, (k, t) => `<span class="hj-t" data-k="${k}" role="button" tabindex="0" aria-pressed="false">${fmt(t)}</span>`)}</div></div>`;
-        const root = stage.firstChild, q = k => root.querySelector(`.hj-t[data-k="${k}"]`), va = p.va.map(String);
-        const pinta = () => {
-          root.querySelectorAll('.hj-t').forEach(t => { const on = ui.s.m.includes(t.dataset.k); t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); });
-          d.vivo?.(root, p, ui.s);
-        };
-        const pon = k => {
-          if (ui.locked) return;
-          const m = ui.s.m.includes(k) ? ui.s.m.filter(x => x !== k) : p.n && ui.s.m.length >= p.n ? [...ui.s.m.slice(1), k] : [...ui.s.m, k];
-          ui.set({ m }); XS.pop(); tactil(); pinta();
-        };
-        root.addEventListener('click', e => { const t = e.target.closest('.hj-t'); if (t) pon(t.dataset.k); });
-        root.addEventListener('keydown', e => { const t = e.target.closest?.('.hj-t'); if (t && !ui.locked && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); pon(t.dataset.k); } });
-        ui.nota((p.ayuda || d.ayuda || 'Toca una oración para subrayarla; otro toque la suelta.') + (p.n > 1 ? ` Son ${p.n}.` : ''));
-        pinta();
-        return okk => {
-          const m = ui.s.m; root.classList.add('hj-fin');
-          const mala = m.find(k => !va.includes(k));
-          cierra(ui, okk, {
-            lista: () => [...root.querySelectorAll('.hj-t')].filter(t => m.includes(t.dataset.k)).map(t => [t, va.includes(t.dataset.k)]),
-            aviso: (mala != null && p.mira?.[mala]) || p.falta || '', bien: p.bien,
-            buena() { ui.muestra({ m: va }); pinta(); root.querySelectorAll('.hj-mal').forEach(t => t.classList.remove('hj-mal')); va.forEach(k => q(k)?.classList.add('hj-bien')); },
-            final() { prende(root); d.final?.(root, p, ui); },
-          });
-        };
-      },
-    });
-  }
+  // 14 · En movimiento: la tolva suelta las piezas en cajas; se ponen en la banda las cajas que pide cada pregunta.
+  const TV = { x0: 34, gap: 22, y: 150 };
+  XG.suelta('tolva-panes', {
+    guia: [['drag', 'Corre la compuerta para poner las cajas en la banda y suéltala: la tolva las llena.', { tile: '▢', slot: 'banda' }]],
+    pie: 'Pon las cajas en la banda y suelta.', alto: 224, ms: 1700,
+    asa: () => ({ min: 1, max: 12, paso: 1, ini: 1, cara: XG.asa.h, en: x => [TV.x0 + x * TV.gap, TV.y + 30], de: px => (px - TV.x0) / TV.gap }),
+    meta: t => (t.modo === 'todas' ? Math.ceil(t.n / t.k) : Math.floor(t.n / t.k)),
+    dib(t, x, K, p, f) {
+      let s = K.p([[20, 18], [100, 18], [74, 70], [46, 70]], 'fc') + K.t(60, 40, `${t.n}`, 'b') + K.t(60, 58, t.uno, 's tm');
+      s += K.t(326, 30, `de a ${t.k} por ${t.caja}`, 's tm', 'end');
+      s += K.l(14, TV.y + 14, 326, TV.y + 14, 'lm gr');
+      const dentro = f ? Math.min(t.n, R(t.n * Math.min(1, f * 1.1))) : 0;
+      for (let i = 0; i < x; i++) {
+        const bx = TV.x0 + (i + 1) * TV.gap - 20, en = Math.max(0, Math.min(t.k, dentro - i * t.k));
+        const marca = f >= 1 ? (t.modo === 'todas' ? (en ? 'fc' : 'mal') : en === t.k ? 'bien' : 'mal') : 'fc';
+        s += K.r(bx, TV.y - 20, 18, 34, marca, 3) + K.r(bx + 2, TV.y + 12 - 32 * en / t.k, 14, 32 * en / t.k, 'fg sn', 1);
+      }
+      const fuera = Math.max(0, dentro - x * t.k);
+      if (f > 0 && f < 1) s += K.l(60, 72, 60, TV.y - 24, 'la d');
+      if (fuera) s += K.t(326, TV.y - 30, `${fuera} sin caja`, 's tf', 'end');
+      return s;
+    },
+    falla: (t, x) => (t.modo === 'todas' ? (x * t.k < t.n ? `Con ${x} ${t.caja}s no caben todas.` : `Con ${x} ${t.caja}s sobra al menos una vacía.`) : x > Math.floor(t.n / t.k) ? `Con ${x} ${t.caja}s alguna queda sin llenar.` : `Con ${x} ${t.caja}s sobran para llenar otra.`),
+    cuenta: t => (t.modo === 'todas' ? `$${t.k} \\cdot ${Math.ceil(t.n / t.k)} = ${t.k * Math.ceil(t.n / t.k)} \\ge ${t.n}$` : `$${t.n} = ${t.k} \\cdot ${Math.floor(t.n / t.k)} + ${t.n % t.k}$`),
+  });
 
-  // ------------------------------------------------------------------------------------------------ pintar con marcadores
-  // Se escoge un marcador y se tocan oraciones (o se arrastra el marcador hasta la oración).
-  // d: { escena(p, T) }   p: { lineas, plumas, va: [pluma por línea], mira }    estado { c: [pluma por línea, −1 sin pintar] }
-  function pinta(nombre, d) {
-    XG.juego(nombre, {
-      tipo: 'pinta', ini: p => ({ c: p.lineas.map(() => -1) }), listo: s => s.c.every(x => x >= 0),
-      ok: (s, p) => s.c.join() === p.va.join(), sol: p => ({ c: [...p.va] }),
-      texto: p => p.lineas.map((t, i) => `${t.length > 34 ? `«${t.split(' ').slice(0, 4).join(' ')}…»` : `«${t}»`} → ${p.plumas[p.va[i]]}`).join(' · '),
-      monta(stage, p, ui) {
-        stage.innerHTML = `<div class="hj hj-${nombre} hj-pinta"><div class="hj-esc">${d.escena(p, (i, t) => `<p class="hj-linea" data-drop="${i}" data-l="${i}" tabindex="0" role="button"><span>${fmt(t)}</span><small></small></p>`)}</div><div class="hj-mesa"><div class="hj-band">${p.plumas.map((t, k) => `<button type="button" class="hj-f hj-pluma m${k}" data-f="${k}" aria-pressed="${!k}"><i></i>${esc(t)}</button>`).join('')}</div></div></div>`;
-        const root = stage.firstChild, L = i => root.querySelector(`[data-l="${i}"]`);
-        let pluma = 0;
-        const draw = () => {
-          p.lineas.forEach((t, i) => {
-            const k = ui.s.c[i], el = L(i);
-            el.className = `hj-linea${k >= 0 ? ` m${k}` : ''}`; el.lastChild.textContent = k >= 0 ? p.plumas[k] : '';
-            el.setAttribute('aria-label', `${t} ${k >= 0 ? p.plumas[k] : 'sin pintar'}`);
-          });
-          root.querySelectorAll('.hj-pluma').forEach((b, k) => { b.classList.toggle('hj-sel', k === pluma); b.setAttribute('aria-pressed', k === pluma); });
-        };
-        const pon = (i, k) => { const c = [...ui.s.c]; c[i] = c[i] === k ? -1 : k; ui.set({ c }); XS.pop(); tactil(); draw(); };
-        XG.arrastra(ui, root, '[data-f]', { onDrop: (el, z) => { pluma = +el.dataset.f; if (ui.s.c[+z.dataset.drop] !== pluma) pon(+z.dataset.drop, pluma); else draw(); }, onTap: el => { pluma = +el.dataset.f; XS.tick(pluma * 3); draw(); } });
-        const linea = e => (ui.locked || root.dataset.dragged ? null : e.target.closest?.('.hj-linea'));
-        root.addEventListener('click', e => { const x = linea(e); if (x) pon(+x.dataset.l, pluma); });
-        root.addEventListener('keydown', e => { const x = linea(e); if (x && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); pon(+x.dataset.l, pluma); } });
-        desplaza(ui, root);
-        draw();
-        ui.nota('Escoge un marcador y toca las oraciones; con otro toque se borra.');
-        return okk => {
-          const s = ui.s; root.classList.add('hj-fin');
-          const mala = s.c.findIndex((k, i) => k !== p.va[i]);
-          cierra(ui, okk, {
-            lista: () => s.c.map((k, i) => [L(i), k === p.va[i]]), aviso: p.mira[mala] || '', bien: p.bien,
-            buena() { ui.muestra({ c: [...p.va] }); draw(); p.va.forEach((_, i) => L(i).classList.add('hj-bien')); }, final() { prende(root); },
-          });
-        };
-      },
-    });
-  }
+  // ================================================================================================ 3 · múltiplos y primos
+  // 15 · Los engranajes (predice y mira): dos ruedas engranadas con una marca cada una en el punto de contacto. Se decide
+  // cuántos dientes avanzan; se logra si las marcas vuelven a encontrarse por primera vez.
+  const EG = { a: 120, w: 140, y: 214, cA: [92, 104], esc: 3 };
+  const rueda = (K, cx, cy, n, r, giro, cls) => {
+    let s = K.c(cx, cy, r, cls);
+    for (let k = 0; k < n; k++) { const a = (giro + k * 360 / n) * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a); s += K.p([[cx + (r - 1) * c - 3 * sn, cy + (r - 1) * sn + 3 * c], [cx + (r + 6) * c - 2 * sn, cy + (r + 6) * sn + 2 * c], [cx + (r + 6) * c + 2 * sn, cy + (r + 6) * sn - 2 * c], [cx + (r - 1) * c + 3 * sn, cy + (r - 1) * sn - 3 * c]], cls); }
+    return s + K.c(cx, cy, 4, 'fk');
+  };
+  ensayo('engranajes-coinciden', {
+    guia: [['drag', 'Decide en el riel cuántos dientes avanzan las ruedas y toca ▶ para girarlas.', { tile: '⚙', slot: 'dientes' }]],
+    pie: 'Decide cuántos dientes avanzan y gira las ruedas.', alto: () => 250, ms: 2800, intentos: 3,
+    lanza: () => [316, 214],
+    ini: () => ({ n: 1 }),
+    asas: p => [{ k: 'n', min: 1, max: p.max, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [EG.a + (v.n - 1) / (p.max - 1) * EG.w, EG.y], de: x => 1 + (x - EG.a) / EG.w * (p.max - 1) }],
+    logra: (v, p) => v.n === mcm(p.a, p.b),
+    resultado: (v, p) => { const A = v.n % p.a === 0, B = v.n % p.b === 0; return A && B ? (v.n === mcm(p.a, p.b) ? `Las dos marcas se juntan otra vez a los ${v.n} dientes.` : 'Las marcas se juntaron, pero ya se habían juntado antes.') : A ? 'La rueda chica volvió a su marca; la grande no.' : B ? 'La rueda grande volvió a su marca; la chica no.' : 'Ninguna marca volvió al punto de contacto.'; },
+    sol: p => ({ n: mcm(p.a, p.b) }), texto: p => `${mcm(p.a, p.b)} dientes`,
+    aviso: () => 'Una marca vuelve cada vez que pasan todos sus dientes: busca el primer número que esté en las dos tablas.',
+    bien: (v, p) => { const l = mcm(p.a, p.b); return `${l} es el primer múltiplo común de ${p.a} y ${p.b}: la chica da ${l / p.a} vueltas y la grande ${l / p.b}.`; },
+    lee: (v, p) => `$\\text{mcm}(${p.a}, ${p.b}) = ${mcm(p.a, p.b)}$`,
+    dib(v, K, p, t, mem) {
+      const rA = p.a * EG.esc, rB = p.b * EG.esc, [ax, ay] = EG.cA, bx = ax + rA + rB + 6, n = t > 0 ? v.n * t : 0;
+      const gA = -n * 360 / p.a, gB = 180 + n * 360 / p.b;
+      let s = rueda(K, ax, ay, p.a, rA, gA, 'fc') + rueda(K, bx, ay, p.b, rB, gB, 'fc');
+      const mA = [ax + (rA - 9) * Math.cos(gA * Math.PI / 180), ay + (rA - 9) * Math.sin(gA * Math.PI / 180)], mB = [bx + (rB - 9) * Math.cos(gB * Math.PI / 180), ay + (rB - 9) * Math.sin(gB * Math.PI / 180)];
+      s += K.c(mA[0], mA[1], 5, 'fG') + K.c(mB[0], mB[1], 5, 'fF') + K.p([[ax + rA + 3, ay - rB - 2], [ax + rA - 3, ay - rB - 10], [ax + rA + 9, ay - rB - 10]], 'fk');
+      s += K.t(ax, ay + rA + 26, `${p.a} dientes`, 's tm') + K.t(bx, Math.min(194, ay + rB + 22), `${p.b} dientes`, 's tm');
+      s += riel(K, EG.y, EG.a, EG.w, 1, p.max, 'dientes', null, [], 'n');
+      mem.rastros.forEach(r => { s += K.c(EG.a + (r.v.n - 1) / (p.max - 1) * EG.w, EG.y, 5, 'fM rastro'); });
+      s += K.t(EG.a + (v.n - 1) / (p.max - 1) * EG.w, EG.y + 28, `${R(v.n)}`, 's ta');
+      if (t >= 1) s += K.t(326, 22, `${Math.floor(v.n / p.a)} y ${Math.floor(v.n / p.b)} vueltas`, 's tg', 'end');
+      return s;
+    },
+  });
 
-  // ------------------------------------------------------------------------------------------------ ajustar con perillas
-  // Cada perilla recorre palabras que miden (algunos … todos) y la oración se escribe sola.
-  // d: { tras(p) }   p: { filas: [{ antes, topes, despues, va, ini }], mira }    estado { v: [tope por fila, −1 sin tocar] }
-  function regla(nombre, d) {
-    const ini = f => f.ini ?? (f.va === 0 ? f.topes.length - 1 : 0);
-    XG.juego(nombre, {
-      tipo: 'regla', ini: p => ({ v: p.filas.map(ini), t: false }), inicio: ini, listo: s => s.t,
-      ok: (s, p) => p.filas.every((f, i) => s.v[i] === f.va), sol: p => ({ v: p.filas.map(f => f.va), t: true }),
-      texto: p => p.filas.map(f => `${f.antes} ${f.topes[f.va]}${f.despues ? ` ${f.despues}` : ''}`).join(' · '),
-      monta(stage, p, ui) {
-        stage.innerHTML = `<div class="hj hj-${nombre} hj-reglas"><div class="hj-esc">${d.cabeza?.(p) || ''}${p.filas.map((f, i) => `<section class="hj-regla" data-i="${i}"><p>${esc(f.antes)} <b></b> ${esc(f.despues || '')}</p><div></div></section>`).join('')}${d.tras(p)}</div></div>`;
-        const root = stage.firstChild, S1 = i => root.querySelector(`.hj-regla[data-i="${i}"]`);
-        const di = () => p.filas.forEach((f, i) => { S1(i).querySelector('b').textContent = f.topes[ui.s.v[i]]; });
-        const ps = p.filas.map((f, i) => XG.perilla(ui, S1(i).lastElementChild, { et: '', min: 0, max: f.topes.length - 1, v: ini(f), cara: () => '', lee: v => f.topes[v], on: v => { const q = [...ui.s.v]; q[i] = v; ui.set({ v: q, t: true }); di(); } }));
-        di(); ui.nota('Mueve las perillas: la oración cambia sola.');
-        return okk => {
-          const s = ui.s; root.classList.add('hj-fin');
-          const mala = p.filas.findIndex((f, i) => s.v[i] !== f.va);
-          cierra(ui, okk, {
-            lista: () => p.filas.map((f, i) => [S1(i), s.v[i] === f.va]), aviso: p.mira[mala] || '', bien: p.bien,
-            buena() { ui.muestra({ v: p.filas.map(f => f.va), t: true }); p.filas.forEach((f, i) => { ps[i].set(f.va); S1(i).classList.remove('hj-mal'); S1(i).classList.add('hj-bien'); }); di(); }, final() { prende(root); },
-          });
-        };
-      },
-    });
-  }
+  // 16 · El tamiz de primos: se escoge hasta qué tamiz se instala (2, 3, 5, 7…). Cada tamiz tacha los múltiplos de su primo.
+  // Se logra si al final quedan solo primos usando los tamices justos (el siguiente ya no tacharía nada nuevo).
+  const TZ = { x0: 14, y0: 22, cw: 30, ch: 24, rx: 316, ry0: 34, rh: 19 };
+  const necesarios = p => p.tamices.filter(q => q * q <= p.hasta).length;
+  const tachado = (n, ks) => ks.some(q => n !== q && n % q === 0);
+  ensayo('tamiz-primos', {
+    guia: [['drag', 'Sube o baja la palanca para instalar tamices y toca ▶: el tamiz se sacude.', { tile: '2', slot: '7' }]],
+    pie: 'Instala los tamices y sacude.', alto: () => 250, ms: 2800, intentos: 3,
+    lanza: () => [316, 228],
+    ini: () => ({ k: 1 }),
+    asas: p => [{ k: 'k', min: 1, max: p.tamices.length, paso: 1, cara: XG.asa.v, r: 11, inv: true, en: v => [TZ.rx, TZ.ry0 + (v.k - 1) * TZ.rh], de: (x, y) => 1 + (y - TZ.ry0) / TZ.rh }],
+    logra: (v, p) => v.k === necesarios(p),
+    resultado: (v, p) => { const ks = p.tamices.slice(0, v.k), cola = Array.from({ length: p.hasta - 1 }, (_, i) => i + 2).find(n => !primo(n) && !tachado(n, ks)); return cola ? `Se coló el ${cola}, que no es primo.` : v.k > necesarios(p) ? 'Quedaron solo primos, pero sobraban tamices: los de más no tacharon nada nuevo.' : 'Quedaron solo primos, con los tamices justos.'; },
+    sol: p => ({ k: necesarios(p) }), texto: p => `hasta el tamiz del ${p.tamices[necesarios(p) - 1]}`,
+    aviso: () => 'Un compuesto siempre tiene un divisor primo cuyo cuadrado no pasa del último número de la tabla.',
+    bien: (v, p) => { const q = p.tamices[necesarios(p)]; return `Con ${p.tamices.slice(0, necesarios(p)).join(', ')} basta: el siguiente, ${q}, ya da ${q} · ${q} = ${q * q}, más que ${p.hasta}.`; },
+    lee: (v, p) => { const u = p.tamices[necesarios(p) - 1], q = p.tamices[necesarios(p)]; return `$${u} \\cdot ${u} = ${u * u} \\le ${p.hasta} < ${q} \\cdot ${q}$`; },
+    dib(v, K, p, t, mem) {
+      const k = R(v.k), ks = p.tamices.slice(0, k), cuantos = t > 0 ? Math.min(k, Math.floor(t * k * 1.05 + 1e-9)) : 0, hechos = ks.slice(0, cuantos);
+      let s = '';
+      for (let n = 2; n <= p.hasta; n++) {
+        const i = n - 2, x = TZ.x0 + (i % 7) * TZ.cw, y = TZ.y0 + Math.floor(i / 7) * TZ.ch, x2 = tachado(n, hechos);
+        const cls = t >= 1 && !x2 && !primo(n) ? 'mal' : x2 ? 'fn' : 'fc';
+        s += K.r(x, y, TZ.cw - 3, TZ.ch - 3, cls, 4) + K.t(x + (TZ.cw - 3) / 2, y + 15, n, x2 ? 's tm' : 's');
+        if (x2) s += K.l(x + 4, y + TZ.ch - 7, x + TZ.cw - 7, y + 4, 'lf');
+      }
+      p.tamices.forEach((q, i) => { const y = TZ.ry0 + i * TZ.rh; s += K.r(238, y - 8, 62, 16, i < k ? 'fa' : 'fc', 4) + K.t(269, y + 4, `tamiz ${q}`, i < k ? 's' : 's tm'); });
+      s += K.l(TZ.rx, TZ.ry0, TZ.rx, TZ.ry0 + (p.tamices.length - 1) * TZ.rh, 'lm');
+      mem.rastros.forEach(r => { s += K.l(TZ.rx - 7, TZ.ry0 + (r.v.k - 1) * TZ.rh, TZ.rx + 7, TZ.ry0 + (r.v.k - 1) * TZ.rh, 'lm rastro'); });
+      if (t > 0 && t < 1) s += K.t(112, 210, `sacude el tamiz del ${ks[Math.min(cuantos, k - 1)]}`, 's tg');
+      return s;
+    },
+  });
 
-  // ------------------------------------------------------------------------------------------------------- tirar hilos
-  // d: { escena(p) con [data-t="i"] en los destinos; destinos(p) → cuántos; rot(p, i) }   p: { tarjetas, va: [destino | [destinos]], mira }
-  function hilos(nombre, d) {
-    XG.juego(nombre, {
-      tipo: 'hilos', ini: p => ({ a: p.tarjetas.map(() => -1) }), listo: s => s.a.every(x => x >= 0),
-      ok: (s, p) => p.va.every((c, i) => igual(c, s.a[i])), sol: p => ({ a: p.va.map(base) }), destinos: p => d.destinos(p),
-      texto: p => p.tarjetas.map((t, i) => `${t} → ${d.rot(p, base(p.va[i]))}`).join(' · '),
-      monta(stage, p, ui) {
-        const orden = LEC.mix(p.tarjetas);
-        stage.innerHTML = `<div class="hj hj-${nombre} hj-hilos"><div class="hj-esc">${d.escena(p)}</div><div class="hj-mesa"><div class="hj-orig">${orden.map((k, n) => `<button type="button" class="hj-o c${n % 4}" data-o="${k}"><i class="hj-nudo"></i><span>${esc(p.tarjetas[k])}</span></button>`).join('')}</div></div><svg class="hj-svg" aria-hidden="true"></svg></div>`;
-        const root = stage.firstChild, svg = root.lastElementChild, escena = root.firstChild, ver = {};
-        let dedo = null, sel = null, guia = null;
-        tapa(root, true);
-        const T = i => root.querySelector(`[data-t="${i}"]`), O = i => root.querySelector(`[data-o="${i}"]`), color = k => `c${orden.indexOf(k) % 4}`;
-        const curva = (a, b) => { const m = (a[1] + b[1]) / 2; return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} C${a[0].toFixed(1)} ${m.toFixed(1)} ${b[0].toFixed(1)} ${m.toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; };
-        function pinta() {
-          const b = root.getBoundingClientRect(), e = escena.getBoundingClientRect(), dentro = escena.scrollHeight > escena.clientHeight + 6;
-          const nudo = k => { const r = O(k).querySelector('.hj-nudo').getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; };
-          svg.setAttribute('viewBox', `0 0 ${Math.max(1, b.width)} ${Math.max(1, b.height)}`);
-          let g = '';
-          p.tarjetas.forEach((_, k) => {
-            const t = ui.s.a[k];
-            O(k).classList.toggle('on', t >= 0);
-            O(k).setAttribute('aria-label', `${p.tarjetas[k]}${t >= 0 ? `, atada a ${d.rot(p, t)}` : ''}`);
-            if (t < 0 || !T(t)) return;
-            // El hilo llega a la primera línea del destino.
-            const r = (T(t).getClientRects()[0] || T(t).getBoundingClientRect()), bloque = getComputedStyle(T(t)).display !== 'inline', rango = orden.indexOf(k);
-            const w = bloque ? [r.right - 16 - rango * 18 - b.left, r.top + Math.min(r.height / 2, 16) - b.top] : [r.left + 4 - b.left, r.top + 3 - b.top];   // en los bloques, a la derecha y en abanico: no tapa las letras
-            if (dentro) w[1] = XG.clamp(w[1], e.top - b.top + 4, e.bottom - b.top - 4);
-            if (!bloque) w[0] += ui.s.a.slice(0, k).filter(x => x === t).length * 14;
-            g += `<path class="hj-hilo ${color(k)} ${ver[k] || ''}" d="${curva(nudo(k), w)}"/><circle class="hj-pin ${color(k)} ${ver[k] || ''}" cx="${w[0].toFixed(1)}" cy="${w[1].toFixed(1)}" r="5"/>`;
-          });
-          if (guia) g += `<path class="hj-hilo vivo" d="${curva(nudo(guia.k), guia.q)}"/>`;
-          svg.innerHTML = g;
-          root.querySelectorAll('[data-t]').forEach(t => t.classList.toggle('hj-atada', ui.s.a.includes(+t.dataset.t)));
+  // 17 · El patio (construye con condiciones): con todas las baldosas, un patio rectangular que no sea cuadrado y que se le
+  // parezca lo más posible. Solo se ve el marco: las baldosas se ponen al comprobar.
+  const PB = { x0: 112, y0: 34, u: 16 };
+  const patioOk = (w, p) => { w = R(w); if (w < 1 || p.n % w || w * w === p.n) return false; const dif = q => Math.abs(q - p.n / q), m = Math.min(...divs(p.n).filter(q => q * q !== p.n).map(dif)); return dif(w) === m; };
+  XG.tacto('patio-rectangulos', {
+    guia: [['drag', 'Corre el borde derecho del patio para escoger cuántas baldosas van en cada fila.', { tile: '▦', slot: 'borde' }]],
+    pie: 'Escoge el ancho del patio.', alto: () => 236,
+    ini: () => ({ w: 1 }),
+    asas: p => [{ k: 'w', min: 1, max: p.max, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [PB.x0 + v.w * PB.u, PB.y0 - 12], de: x => (x - PB.x0) / PB.u }],
+    ok: (v, p) => patioOk(v.w, p),
+    sol: p => ({ w: divs(p.n).find(w => w <= p.max && patioOk(w, p)) }), texto: p => { const w = divs(p.n).find(q => patioOk(q, p)); return `${w} por ${p.n / w}`; },
+    vivo: v => `Filas de ${R(v.w)} baldosas`,
+    dib(v, K, p, f) {
+      const w = R(v.w), filas = Math.ceil(p.n / w), vis = Math.min(filas, 11), H = vis * PB.u;
+      let s = K.t(56, 90, `${p.n} baldosas`, 's tm');
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 6; j++) s += K.p([[24 + i * 18, 150 - j * 8], [42 + i * 18, 150 - j * 8], [48 + i * 18, 144 - j * 8], [30 + i * 18, 144 - j * 8]], 'fg');
+      s += K.l(PB.x0, PB.y0 - 12, PB.x0 + p.max * PB.u, PB.y0 - 12, 'lm');
+      s += `<rect class="xf fn" x="${PB.x0}" y="${PB.y0}" width="${w * PB.u}" height="${H}" rx="2" style="stroke:var(--c-ink);stroke-width:2"/>`;
+      if (filas > vis) s += K.t(PB.x0 + w * PB.u / 2 + 10, PB.y0 + H + 14, `… ${filas} filas`, 's tm', 'start');
+      if (f) {
+        let q = '';
+        for (let i = 0; i < Math.min(p.n, vis * w); i++) { const fila = Math.floor(i / w), ult = fila === filas - 1 && p.n % w; q += K.r(PB.x0 + (i % w) * PB.u + 1, PB.y0 + fila * PB.u + 1, PB.u - 2, PB.u - 2, ult ? 'mal' : 'fg', 2); }
+        s += K.f(f, q);
+      }
+      return s;
+    },
+    aviso: (v, p) => (p.n % v.w ? `Con filas de ${v.w} queda una fila incompleta: ${v.w} no divide a ${p.n}.` : v.w * v.w === p.n ? 'Así sale un cuadrado, y el patio no puede ser cuadrado.' : 'Sale completo, pero hay otro rectángulo más parecido a un cuadrado.'),
+    bien: (v, p) => `${p.n} = ${v.w} · ${p.n / v.w}: es la pareja de divisores más cercana entre sí sin que el patio sea cuadrado.`,
+    lee: (v, p) => `$${p.n} = ${v.w} \\cdot ${p.n / v.w}$`,
+  });
+
+  // 18 · Las tablas del carpintero (ensayo): se escoge el largo de la plantilla y la sierra corta las dos tablas. Se logra si no
+  // sobra nada en ninguna y los trozos son lo más largos posible.
+  const CT = { x0: 26, w: 280, ry: 166 };
+  ensayo('corta-tablas', {
+    guia: [['drag', 'Estira la plantilla hasta el largo del trozo y toca ▶: la sierra corta las dos tablas.', { tile: '▬', slot: 'largo' }]],
+    pie: 'Escoge el largo de los trozos y corta.', alto: () => 240, ms: 2400, intentos: 3,
+    lanza: () => [316, 214],
+    ini: () => ({ L: 1 }),
+    asas: p => { const s = CT.w / Math.max(p.a, p.b); return [{ k: 'L', min: 1, max: Math.min(p.a, p.b), paso: 1, teclaH: true, cara: XG.asa.h, en: v => [CT.x0 + v.L * s, CT.ry], de: x => (x - CT.x0) / s }]; },
+    logra: (v, p) => v.L === mcd(p.a, p.b),
+    resultado: (v, p) => { const ra = p.a % v.L, rb = p.b % v.L; return ra || rb ? `Sobró un pedazo de ${ra || rb} cm en la tabla de ${ra ? p.a : p.b}.` : v.L === mcd(p.a, p.b) ? `Trozos de ${v.L} cm: ${p.a / v.L} y ${p.b / v.L}, sin sobrante.` : 'Sin sobrantes, pero los trozos pueden ser más largos.'; },
+    sol: p => ({ L: mcd(p.a, p.b) }), texto: p => `${mcd(p.a, p.b)} cm`,
+    aviso: () => 'El largo tiene que caber exacto en las dos tablas; entre los que caben, escoge el más largo.',
+    bien: (v, p) => `${mcd(p.a, p.b)} divide a ${p.a} y a ${p.b}, y ninguno más largo lo hace: es el máximo común divisor.`,
+    lee: (v, p) => `$\\text{MCD}(${p.a}, ${p.b}) = ${mcd(p.a, p.b)}$`,
+    dib(v, K, p, t, mem) {
+      const s0 = CT.w / Math.max(p.a, p.b), L = R(v.L);
+      let s = '';
+      [[p.a, 40], [p.b, 100]].forEach(([n, y]) => {
+        s += K.t(CT.x0, y - 8, `tabla de ${n} cm`, 's tm', 'start') + K.r(CT.x0, y, n * s0, 22, 'fg', 3);
+        for (let k = 1; k * 4 < n; k++) s += K.l(CT.x0 + k * 4 * s0, y + 5, CT.x0 + k * 4 * s0 + 6, y + 17, 'lr');
+        if (t > 0) {
+          const cortes = Math.floor(n / L), hechos = Math.min(cortes, Math.floor(cortes * Math.min(1, t * 1.1)));
+          for (let k = 1; k <= hechos; k++) s += K.l(CT.x0 + k * L * s0, y - 4, CT.x0 + k * L * s0, y + 26, 'la');
+          if (t >= 1 && n % L) s += K.r(CT.x0 + cortes * L * s0, y, (n % L) * s0, 22, 'mal', 2);
         }
-        const pon = (k, t) => { const a = [...ui.s.a]; a[k] = t; ui.set({ a }); XS.pop(); tactil(); pinta(); };
-        const elige = k => { sel = k; root.querySelectorAll('.hj-o').forEach(o => { const on = k != null && +o.dataset.o === k; o.classList.toggle('hj-sel', on); o.setAttribute('aria-pressed', on); }); root.classList.toggle('hj-lleva', k != null); };
-        const meta = e => { const t = document.elementFromPoint(e.clientX, e.clientY)?.closest('[data-t]'); return t && root.contains(t) ? t : null; };
-        root.addEventListener('pointerdown', e => { const o = e.target.closest('.hj-o'); if (!o || ui.locked || dedo) return; dedo = { id: e.pointerId, k: +o.dataset.o, x: e.clientX, y: e.clientY, mov: false }; });
-        const mueve = e => {
-          if (!dedo || e.pointerId !== dedo.id) return;
-          if (!dedo.mov && Math.hypot(e.clientX - dedo.x, e.clientY - dedo.y) < 8) return;
-          dedo.mov = true; e.preventDefault();
-          const b = root.getBoundingClientRect(), t = meta(e);
-          guia = { k: dedo.k, q: [e.clientX - b.left, e.clientY - b.top] };
-          root.querySelectorAll('.over').forEach(o => o !== t && o.classList.remove('over'));
-          t?.classList.add('over');
-          pinta();
-        };
-        const deja = e => {
-          if (!dedo || e.pointerId !== dedo.id) return;
-          const g = dedo; dedo = null; guia = null;
-          root.querySelectorAll('.over').forEach(o => o.classList.remove('over'));
-          if (!g.mov) return;
-          root.dataset.dragged = '1'; setTimeout(() => { delete root.dataset.dragged; }, 60);
-          const t = e.type === 'pointerup' && !ui.locked && meta(e);
-          if (t) { elige(null); pon(g.k, +t.dataset.t); } else pinta();
-        };
-        const oye = [[window, 'pointermove', mueve, { passive: false }], [window, 'pointerup', deja], [window, 'pointercancel', deja], [window, 'resize', pinta], [document, 'scroll', pinta, true], [root, 'toggle', pinta, true]];
-        oye.forEach(([o, t, f, c]) => o.addEventListener(t, f, c));
-        ui.limpia(() => oye.forEach(([o, t, f, c]) => o.removeEventListener(t, f, c)));
-        desplaza(ui, root, () => !!dedo?.mov);
-        root.addEventListener('click', e => {
-          if (ui.locked || root.dataset.dragged) return;
-          const o = e.target.closest('.hj-o'), t = e.target.closest('[data-t]');
-          if (o) { XS.tick(2); return elige(sel === +o.dataset.o ? null : +o.dataset.o); }
-          if (t && sel != null) { const k = sel; elige(null); pon(k, +t.dataset.t); }
-        });
-        root.addEventListener('keydown', e => { if (ui.locked || e.target.dataset?.t == null || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); e.stopPropagation(); e.target.click(); });
-        ui.nota(p.ayuda || d.ayuda || 'Tira un hilo desde cada tarjeta hasta el texto, o toca la tarjeta y luego el texto.');
-        ui.espera(60, pinta);
-        return okk => {
-          const s = ui.s; root.classList.add('hj-fin');
-          const malas = p.va.map((c, k) => (igual(c, s.a[k]) ? -1 : k)).filter(k => k >= 0);
-          let i = 0;
-          const marca = (k, bien) => { ver[k] = bien ? 'good' : 'bad'; O(k).classList.remove('hj-mal'); O(k).classList.add(bien ? 'hj-bien' : 'hj-mal'); };
-          const cierre = () => { prende(root); d.final?.(root, p, ui); ui.nota(p.bien); ui.espera(80, pinta); ui.espera(700, pinta); };
-          ui.nota('');
-          (function sig() {
-            if (i < orden.length) { const k = orden[i++], bien = !malas.includes(k); marca(k, bien); if (bien) XS.pop(); else XS.nope(); pinta(); return ui.espera(quieto() ? 0 : 420, sig); }
-            if (okk) return cierre();
-            ui.nota(p.mira?.[malas[0]] || '', true);
-            ui.espera(2400, () => { ui.muestra({ a: p.va.map(base) }); orden.forEach(k => marca(k, true)); pinta(); cierre(); });
-          })();
-        };
-      },
-    });
-  }
+      });
+      s += K.r(CT.x0, CT.ry - 8, L * s0, 16, 'fa', 3) + K.t(CT.x0, CT.ry - 16, 'plantilla', 's tm', 'start');
+      mem.rastros.forEach(r => { s += K.l(CT.x0 + r.v.L * s0, CT.ry - 12, CT.x0 + r.v.L * s0, CT.ry + 12, 'lm rastro'); });
+      return s + K.t(CT.x0 + L * s0 / 2, CT.ry + 30, `${L} cm`, 's ta');
+    },
+  });
 
-  // -------------------------------------------------------------------------------------------------------- mover tiras
-  // d: { tiras(p) en el orden bueno; cabeza(p) }   p: { ini: permutación, fija: las primeras n no se mueven, mira, bien }
-  function ordena(nombre, d) {
-    XG.juego(nombre, {
-      tipo: 'ordena', ini: p => ({ o: [...p.ini], t: false }), listo: s => s.t, ok: (s, p) => s.o.join() === p.ini.map((_, i) => i).join(),
-      sol: p => ({ o: p.ini.map((_, i) => i), t: true }), tiras: p => d.tiras(p),
-      texto: p => d.tiras(p).map((t, i) => `${i + 1}. ${t.length > 60 ? `${t.split(' ').slice(0, 7).join(' ')}…` : t}`).join(' '),
-      monta(stage, p, ui) {
-        const tiras = d.tiras(p), fija = p.fija || 0;
-        stage.innerHTML = `<div class="hj hj-${nombre} hj-ordena"><div class="hj-esc">${d.cabeza?.(p) || ''}<ol class="hj-tiras"></ol></div></div>`;
-        const root = stage.firstChild, ol = root.querySelector('ol');
-        ol.innerHTML = tiras.map((t, i) => `<li class="hj-tira" data-i="${i}"><button type="button" class="hj-asa" aria-label="Mover: ${esc(t.split(' ').slice(0, 5).join(' '))}"><i></i></button><span>${luzDe(t, i + 1, p.luz)}</span></li>`).join('');
-        const li = i => ol.querySelector(`[data-i="${i}"]`);
-        // Cambia el orden y cada tira se desliza hasta su nuevo puesto.
-        const acomoda = (ms = 220, menos = null) => {
-          const antes = new Map([...ol.children].map(x => [x, x.getBoundingClientRect().top]));
-          ui.s.o.forEach(i => ol.appendChild(li(i)));
-          [...ol.children].forEach((x, n) => {
-            x.classList.toggle('fija', n < fija);
-            const dy = (antes.get(x) - x.getBoundingClientRect().top) / zk();
-            if (!dy || x === menos || quieto() || !x.animate) return;
-            x.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: ms, easing: 'cubic-bezier(.2,.8,.2,1)' });
-          });
-        };
-        acomoda(0);
-        const lleva = (i, a) => { a = XG.clamp(a, fija, tiras.length - 1); const o = ui.s.o.filter(x => x !== i); o.splice(a, 0, i); if (o.join() === ui.s.o.join()) return false; ui.set({ o, t: true }); XS.tick(a); tactil(); return true; };
-        let dedo = null;
-        ol.addEventListener('pointerdown', e => {
-          const x = e.target.closest('.hj-tira'); if (!x || ui.locked || dedo || x.classList.contains('fija')) return;
-          if (e.pointerType !== 'mouse' && !e.target.closest('.hj-asa')) return;   // con el dedo, del asa: el resto deja desplazar
-          dedo = { id: e.pointerId, x, i: +x.dataset.i }; x.classList.add('lift'); e.preventDefault(); x.querySelector('.hj-asa').focus({ preventScroll: true });
-        });
-        const mueve = e => {
-          if (!dedo || e.pointerId !== dedo.id || ui.locked) return;
-          e.preventDefault();
-          const n = [...ol.children].filter(x => x !== dedo.x).filter(x => { const r = x.getBoundingClientRect(); return e.clientY > r.top + r.height / 2; }).length;
-          if (lleva(dedo.i, n)) acomoda();
-        };
-        const deja = e => { if (!dedo || e.pointerId !== dedo.id) return; dedo.x.classList.remove('lift'); dedo = null; };
-        window.addEventListener('pointermove', mueve, { passive: false }); window.addEventListener('pointerup', deja); window.addEventListener('pointercancel', deja);
-        ui.limpia(() => { window.removeEventListener('pointermove', mueve); window.removeEventListener('pointerup', deja); window.removeEventListener('pointercancel', deja); });
-        desplaza(ui, root, () => !!dedo);
-        ol.addEventListener('keydown', e => {
-          const x = e.target.closest('.hj-tira'); if (!x || ui.locked || !['ArrowUp', 'ArrowDown'].includes(e.key) || x.classList.contains('fija')) return;
-          e.preventDefault(); e.stopPropagation();
-          const i = +x.dataset.i;
-          if (lleva(i, ui.s.o.indexOf(i) + (e.key === 'ArrowUp' ? -1 : 1))) { acomoda(); x.querySelector('.hj-asa').focus({ preventScroll: true }); }
-        });
-        ui.nota(p.ayuda || d.ayuda || 'Arrastra cada tira de su asa, o usa las flechas del teclado.');
-        return okk => {
-          root.classList.add('hj-fin');
-          const s = ui.s;
-          cierra(ui, okk, {
-            lista: () => s.o.map((i, n) => [li(i), i === n]).slice(fija),
-            aviso: p.mira?.[s.o.find((i, n) => i !== n)] || '', bien: p.bien,
-            buena() { ui.muestra({ o: p.ini.map((_, i) => i), t: true }); root.querySelectorAll('.hj-mal').forEach(x => x.classList.remove('hj-mal')); acomoda(700); },
-            final() { [...ol.children].forEach(x => x.classList.add('hj-bien')); prende(root); },
-          });
-        };
-      },
-    });
-  }
+  // 19 · El candado (dos condiciones): a la clave le faltan dos cifras; abre con el número más grande que se divide a la vez
+  // entre los dos números del enunciado. El arco tiembla mientras está cerrado.
+  const CN = { x: [80, 140, 200, 260], y0: 240, h: 6 };
+  const clave = (v, p) => p.pre.map((c, i) => (c == null ? R(v[i === 1 ? 'a' : 'b']) : c));
+  const numCn = (v, p) => Number(clave(v, p).join(''));
+  const abre = (n, p) => p.div.every(d => n % d === 0);
+  const mejorCn = p => { let b = null; for (let a = 0; a <= 9; a++) for (let c = 0; c <= 9; c++) { const n = numCn({ a, b: c }, p); if (abre(n, p) && (!b || n > numCn(b, p))) b = { a, b: c }; } return b; };
+  XG.tacto('candado-divisible', {
+    guia: [['drag', 'Sube o baja las dos ruedas del candado para armar la clave.', { tile: '9', slot: '?' }]],
+    pie: 'Gira las dos ruedas del candado.', alto: () => 250, vive: true,
+    ini: () => ({ a: 0, b: 0 }),
+    asas: () => [['a', 1], ['b', 3]].map(([k, i]) => ({ k, min: 0, max: 9, paso: 1, cara: XG.asa.v, r: 11, en: v => [CN.x[i], CN.y0 - v[k] * CN.h], de: (x, y) => (CN.y0 - y) / CN.h })),
+    ok: (v, p) => { const b = mejorCn(p); return v.a === b.a && v.b === b.b; },
+    sol: p => mejorCn(p), texto: p => mil(numCn(mejorCn(p), p)),
+    vivo: (v, p) => `Clave: ${clave(v, p).join(' ')}`,
+    dib(v, K, p, f, mem) {
+      const n = numCn(v, p), ok = abre(n, p) && numCn(mejorCn(p), p) === n, sube = f && ok ? -14 * f : 0, tiembla = f ? 0 : Math.sin((mem.reloj || 0) * 9) * 0.8;
+      let s = `<g transform="translate(${K.n(tiembla)} ${K.n(sube)})"><path class="xl lm gr" d="M120 78 L120 50 A50 40 0 0 1 220 50 L220 78" style="stroke-width:9"/></g>`;
+      s += K.r(40, 74, 260, 86, 'fz', 14);
+      clave(v, p).forEach((c, i) => { s += K.r(CN.x[i] - 20, 94, 40, 46, p.pre[i] == null ? 'fc' : 'fg', 6) + K.t(CN.x[i], 126, c, 'B'); });
+      [1, 3].forEach(i => { s += K.l(CN.x[i], CN.y0, CN.x[i], CN.y0 - 9 * CN.h, 'lm'); });
+      s += K.t(170, 178, `abre con la mayor clave que se divide entre ${p.div.join(' y entre ')}`, 's tm');
+      return s + K.f(f, K.t(326, 24, ok ? 'abrió' : 'no abre', ok ? 's to' : 's tf', 'end'));
+    },
+    aviso: (v, p) => { const n = numCn(v, p), s = clave(v, p).reduce((a, b) => a + b, 0); if (p.div.includes(5) && n % 5) return 'Para dividirse entre 5 tiene que terminar en 0 o en 5.'; if (p.div.includes(9) && n % 9) return `Sus cifras suman ${s}: para dividirse entre 9, esa suma tiene que estar en la tabla del 9.`; return 'Esa clave cumple las dos, pero hay una mayor que también las cumple.'; },
+    bien: (v, p) => { const n = numCn(mejorCn(p), p), s = String(n).split('').reduce((a, b) => a + Number(b), 0); return `${mil(n)} termina en ${n % 10} y sus cifras suman ${s}, que está en la tabla del 9; ninguna clave mayor cumple las dos.`; },
+    lee: (v, p) => { const n = numCn(mejorCn(p), p); return `$${n} = 9 \\cdot ${n / 9} = 5 \\cdot ${n / 5}$`; },
+  });
 
-  return { esc, fmt, hoja, completo, dibujo, indice, cabeza, parr, zona, zonas, toca, pinta, regla, hilos, ordena, oraciones, prende, luzDe, igual, base };
+  // 20 · En movimiento: dos faros destellan cada cierto tiempo. Se lleva el cursor del tiempo al primer instante en que
+  // destellan juntos y, al soltar, el tiempo corre.
+  const FD = { x0: 26, u: 6, y: 186 };
+  XG.suelta('faros-destellos', {
+    guia: [['drag', 'Lleva el cursor del tiempo al primer destello juntos y suéltalo: el tiempo corre.', { tile: '|', slot: 's' }]],
+    pie: 'Lleva el cursor del tiempo y suéltalo.', alto: 224, ms: 2000,
+    asa: () => ({ min: 1, max: 48, paso: 1, ini: 1, cara: XG.asa.h, en: x => [FD.x0 + x * FD.u, FD.y + 18], de: px => (px - FD.x0) / FD.u }),
+    meta: t => mcm(t.a, t.b),
+    dib(t, x, K, p, f) {
+      let s = '';
+      [[t.a, 96, 'fG'], [t.b, 140, 'fF']].forEach(([c, y, cls]) => {
+        s += K.r(10, y - 30, 12, 30, 'fc', 2) + K.p([[8, y - 30], [24, y - 30], [16, y - 40]], cls) + K.t(326, y - 10, `cada ${c} s`, 's tm', 'end');
+        s += K.l(FD.x0, y, FD.x0 + 48 * FD.u, y, 'ls');
+        const hasta = f ? x * Math.min(1, f * 1.08) : 0;
+        for (let k = c; k <= hasta + 1e-9; k += c) s += K.c(FD.x0 + k * FD.u, y, 5, cls);
+      });
+      s += K.l(FD.x0, FD.y, FD.x0 + 48 * FD.u, FD.y, 'lm');
+      for (let k = 0; k <= 48; k++) s += K.l(FD.x0 + k * FD.u, FD.y, FD.x0 + k * FD.u, FD.y + (k % 4 ? 3 : 6), 'lm');
+      for (let k = 0; k <= 48; k += 8) s += K.t(FD.x0 + k * FD.u, FD.y - 6, k, 's tm');
+      s += K.l(FD.x0 + x * FD.u, 60, FD.x0 + x * FD.u, FD.y, 'la d');
+      if (f >= 1 && x % t.a === 0 && x % t.b === 0) s += `<circle class="xf fn" cx="${K.n(FD.x0 + x * FD.u)}" cy="118" r="30" style="stroke:var(--gold);stroke-width:2"/>`;
+      return s + K.t(326, 24, 'segundos', 's tm', 'end');
+    },
+    falla: (t, x) => (x % t.a === 0 && x % t.b === 0 ? `En ${x} sí destellan juntos, pero antes ya lo habían hecho.` : `En ${x} no destellan los dos a la vez.`),
+    cuenta: t => `$\\text{mcm}(${t.a}, ${t.b}) = ${mcm(t.a, t.b)}$`,
+  });
+
+  // 21 · El número de los muchos rectángulos: entre dos números, el que se puede armar en rectángulo de más maneras (el que
+  // tiene más divisores). Se ve el montón de fichas, que se mueve; los rectángulos salen al comprobar.
+  const NR = { x0: 30, w: 280, y: 206 };
+  const mejorNr = p => { let b = p.lo; for (let n = p.lo; n <= p.hi; n++) if (divs(n).length > divs(b).length) b = n; return b; };
+  XG.tacto('numero-mas-rectangulos', {
+    guia: [['drag', 'Corre el número por el riel: el montón de fichas cambia.', { tile: '●', slot: 'n' }]],
+    pie: 'Escoge el número con el riel.', alto: () => 236, vive: true,
+    ini: p => ({ n: p.lo }),
+    asas: p => [{ k: 'n', min: p.lo, max: p.hi, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [NR.x0 + (v.n - p.lo) / (p.hi - p.lo) * NR.w, NR.y], de: x => p.lo + (x - NR.x0) / NR.w * (p.hi - p.lo) }],
+    ok: (v, p) => v.n === mejorNr(p),
+    sol: p => ({ n: mejorNr(p) }), texto: p => `${mejorNr(p)}, con ${divs(mejorNr(p)).length} anchos`,
+    vivo: v => `Montón de ${R(v.n)} fichas`,
+    dib(v, K, p, f, mem) {
+      const n = R(v.n), ola = f ? 0 : (mem.reloj || 0);
+      let s = '';
+      if (!f) for (let i = 0; i < n; i++) { const a = i * 2.39996, r = 7 * Math.sqrt(i + 1); s += K.r(170 + r * Math.cos(a) - 5, 100 + r * Math.sin(a) * 0.62 - 5 + Math.sin(ola * 2 + i) * 0.8, 10, 10, i % 3 ? 'fg' : 'fa', 2); }
+      else {
+        const ds = divs(n).filter(d => d * d <= n), u = Math.min(5, 140 / n);
+        let x = 16;
+        ds.forEach(d => { const w = Math.max(d * u, 3), h = Math.max(n / d * u, 3); s += K.f(f, K.r(x, 30, w, h, 'fa', 2) + K.t(x + w / 2, 30 + h + 14, `${d}·${n / d}`, 's')); x += w + 22; });
+        s += K.f(f, K.t(326, 18, `${divs(n).length} anchos distintos`, 's ta', 'end'));
+      }
+      s += K.l(NR.x0, NR.y, NR.x0 + NR.w, NR.y, 'lm gr');
+      for (let k = p.lo; k <= p.hi; k++) s += K.l(NR.x0 + (k - p.lo) / (p.hi - p.lo) * NR.w, NR.y - 3, NR.x0 + (k - p.lo) / (p.hi - p.lo) * NR.w, NR.y + 3, 'lm');
+      s += K.t(NR.x0, NR.y + 22, p.lo, 's tm') + K.t(NR.x0 + NR.w, NR.y + 22, p.hi, 's tm');
+      return s + K.t(NR.x0 + (v.n - p.lo) / (p.hi - p.lo) * NR.w, NR.y - 18, n, 's ta');
+    },
+    aviso: v => `${v.n} se arma de ${divs(v.n).length} anchos distintos; hay otro número del riel que se arma de más.`,
+    bien: (v, p) => `${v.n} tiene ${divs(v.n).length} divisores: ${divs(v.n).join(', ')}. Ninguno entre ${p.lo} y ${p.hi} tiene más.`,
+    lee: v => `$${v.n}$ tiene ${divs(v.n).length} divisores`,
+  });
+
+  return { mil, mcd, mcm, divs, primo, pila, placa, barra, cubo, cajas };
 })();

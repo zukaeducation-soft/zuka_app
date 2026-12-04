@@ -1,5 +1,603 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/explora-det-icf-en-verbos.js
+// Lecciones muy detalladas del mundo «icf-en-verbos» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para
+// quien casi no sabe inglés: cada forma del verbo se construye desde cero, en español, con la palabra inglesa a la vista; los
+// ejercicios van intercalados (`practica`) y los ejemplos son distintos de los de los ejercicios, el gimnasio y la evaluación.
+{
+  // ------------------------------------------------------------------------------------------------ ayudas de la hoja
+  const filas = ps => ps.map(p => [].concat(p));
+  // momento: [lo que dice, trozos encendidos, notas al margen { párrafo: rótulo }, trozos tachados]
+  const mira = (texto, paras, momentos, idea) => xpMira('hoja', texto, { paras: filas(paras) },
+    momentos.map(([dice, luz = [], nota, tacha]) => [dice, { luz, ...(nota ? { nota } : {}), ...(tacha ? { tacha } : {}) }]), idea);
+  const margen = (texto, rotulos, meta, paras, pista, idea) => xpHaz('hoja', texto, { modo: 'margen', rotulos, meta, paras: filas(paras), pista }, idea);
+  const toca = (texto, meta, paras, pista, idea, quietos) => xpHaz('hoja', texto, { modo: 'toca', meta, paras: filas(paras), pista, ...(quietos ? { quietos } : {}) }, idea);
+
+  // ------------------------------------------------------------------------------------------------ dibujos
+  // Una semana con v.n días marcados y la palabra v.w.
+  const ORDEN = [0, 3, 5, 1, 4, 2, 6];
+  const semana = (v, K) => {
+    const n = Math.round(v.n), marcados = ORDEN.slice(0, n);
+    let h = K.t(170, 20, 'Lina eats fruit …', 's ta');
+    ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach((d, i) => {
+      const x = 14 + i * 45, si = marcados.includes(i);
+      h += K.r(x, 32, 40, 52, si ? 'fa' : 'fc', 8) + K.t(x + 20, 52, d, 's tm') + (si ? K.t(x + 20, 74, '✓', 'b') : '');
+    });
+    return h + K.t(170, 112, v.w || '', 'b tg') + K.t(170, 136, `${n} de 7 días`, 's tm');
+  };
+  // La línea del tiempo: la oración número v.i y la marca en v.p (−1 sin poner, 0 pasado, 1 costumbre, 2 ahora).
+  const CUANDO = ['in the past', 'usually', 'right now'], EN = [62, 170, 278];
+  const linea = frases => (v, K) => {
+    const p = Math.max(-1, Math.min(2, v.p)), a = Math.floor(p), b = Math.ceil(p), f = p - a;
+    const donde = i => (i < 0 ? [170, 66] : [EN[i], 100]), x = K.lerp(donde(a)[0], donde(b)[0], f), y = K.lerp(donde(a)[1], donde(b)[1], f);
+    let h = K.r(10, 8, 320, 30, 'fc', 8) + K.t(170, 28, frases[Math.round(v.i)], 's ta') + K.l(30, 100, 310, 100, 'lm');
+    EN.forEach((q, i) => { h += K.c(q, 100, 7, 'fa') + K.t(q, 134, CUANDO[i], 's'); });
+    return h + K.c(x, y, 12, 'fg');
+  };
+  const mDib = (dib, texto, v, momentos, idea, alto) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
+  const marca = (dib, texto, v, p, alto, pista, idea) => xpHaz('dibujo', texto,
+    { dib, v, metas: { p }, manijas: [{ k: 'p', min: 0, max: 2, paso: 1, et: 'momento' }], alto, pista }, idea);
+
+  // ============================================================================================================ 1 · Every day
+  const L2 = linea(['She cooked yesterday.', 'She cooks on Mondays.', 'She is cooking now.', 'He plays every afternoon.', 'They are resting at the moment.', 'Lina washes her bike on Fridays.']);
+  const L3 = linea(['We rode horses last Sunday.', 'We ride horses on Sundays.', 'We are riding horses now.', 'He gave me a mango.', 'He often gives me mangoes.', 'The cat drank my milk.']);
+
+  xpDetalla('icf-en-verbos-1', {
+    antes: [
+      ['Desde cero: qué es un verbo',
+        mira('Empecemos desde cero. Un **verbo** es la palabra de la **acción**: lo que alguien hace.', [['wake up', 'eat', 'drink'], ['walk', 'drive', 'work'], ['talk', 'laugh', 'sleep'], ['Samuel', 'swims.']], [
+          ['«Wake up», que suena «uéik ap», es despertarse.', [0]],
+          ['«Eat» es comer y «drink», beber o tomar.', [1, 2]],
+          ['«Walk» es caminar, «drive», manejar, y «work», trabajar.', [3, 4, 5]],
+          ['«Talk» es hablar, «laugh», que suena «laf», reírse, y «sleep», dormir.', [6, 7, 8]],
+          ['En «Samuel swims», Samuel hace la acción: «swims» es el verbo, nada.', [9, 10]],
+        ], 'El verbo dice la acción: wake up despertarse, eat comer, drive manejar, laugh reírse, sleep dormir.'),
+        mira('Quien hace la acción es el **sujeto**. En inglés va **antes** del verbo y no se puede quitar.', [['Valentina', 'dances.'], ['My cousins', 'laugh.'], ['It', 'rains.'], 'sleeps.'], [
+          ['«Valentina dances»: primero quien baila y después la acción.', [0, 1]],
+          ['«My cousins laugh»: mis primos se ríen. El sujeto tiene dos palabras.', [2, 3]],
+          ['Hasta la lluvia necesita sujeto: «It rains» quiere decir llueve.', [4, 5]],
+          ['Decir solo «sleeps» no sirve: falta saber quién duerme.', [6], undefined, [6]],
+          ['Antes de mirar el verbo, pregunta siempre: ¿quién?', [0, 2, 4]],
+        ], 'En inglés va primero el sujeto (quién) y luego el verbo (qué hace). El sujeto no se quita.'),
+        toca('Toca el **verbo** de cada oración: la palabra de la acción.', [1, 4], [['Iván', 'drinks', 'water.'], ['The babies', 'sleep.']],
+          'Busca en cada línea la palabra que dice qué se hace.', '«Drinks» es toma y «sleep», duermen: son las acciones.')],
+      ['Desde cero: uno o varios',
+        mira('Para el presente importa **quién** hace la acción. Hay dos grupos de sujetos.', [['I', 'you', 'we', 'they'], ['he', 'she', 'it'], ['Mr. Silva', '= he'], ['Mrs. Castro', '= she'], ['the dog', '= it'], ['my parents', '= they']], [
+          ['Primer grupo: «I», «you», «we» y «they», o sea yo, tú, nosotros y ellos.', [0, 1, 2, 3]],
+          ['Segundo grupo: «he», «she» e «it»: él, ella y una cosa o animal.', [4, 5, 6]],
+          ['«Mr. Silva», el señor Silva, es un solo hombre: vale por «he».', [7, 8]],
+          ['«Mrs. Castro», la señora Castro, vale por «she», y «the dog», el perro, por «it».', [9, 10, 11, 12]],
+          ['«My parents», mis papás, son dos: valen por «they».', [13, 14]],
+          ['Cambia el nombre por su pronombre y sabrás de qué grupo es.', [7, 13]],
+        ], 'Un grupo: I, you, we y they. El otro: he, she, it y lo que se pueda cambiar por uno de esos tres.'),
+        margen('Pon al margen el pronombre que reemplaza a cada sujeto.', ['he', 'she', 'it', 'they'], [1, 3, 2, 0],
+          ['My sister Paola', 'The two boys', 'Our bus', 'Mateo'], 'Cuenta primero; después mira si es hombre, mujer o cosa.',
+          'Paola es «she», los dos niños «they», el bus «it» y Mateo «he».')],
+      ['Desde cero: las acciones de un día',
+        mira('Un **día normal** tiene acciones que se repiten. Estas son de las que más salen.', [['get up', 'have breakfast', 'go to work'], ['have lunch', 'visit', 'read'], ['cook', 'watch', 'go to bed'], ['say hello', 'turn off the light', 'stop']], [
+          ['«Get up» es levantarse y «have breakfast», desayunar.', [0, 1]],
+          ['«Go to work» es ir al trabajo y «have lunch», almorzar.', [2, 3]],
+          ['«Visit» es visitar y «read», leer.', [4, 5]],
+          ['«Cook» es cocinar, «watch», ver, y «go to bed», acostarse.', [6, 7, 8]],
+          ['«Say hello» es saludar y «turn off the light», apagar la luz.', [9, 10]],
+          ['«Stop» es parar, como un bus que se detiene un rato.', [11]],
+        ], 'get up es levantarse, have lunch almorzar, go to bed acostarse, say hello saludar, stop parar.'),
+        mira('Y la **gente y las cosas** de un día de trabajo.', [['wife', 'son', 'neighbour'], ['bus driver', 'job', 'village'], ['a cup of coffee', 'fast food', 'fish soup'], ['the news', 'film', 'phone'], ['first', 'then', 'at noon', 'on the way']], [
+          ['«Wife» es esposa, «son», hijo, y «neighbour», vecino.', [0, 1, 2]],
+          ['«Bus driver» es conductor de bus, «job», empleo, y «village», pueblito.', [3, 4, 5]],
+          ['«A cup of coffee» es un pocillo de café y «fast food», comida rápida.', [6, 7]],
+          ['«Fish soup» es sopa de pescado y «the news», las noticias.', [8, 9]],
+          ['«Film» es película y «phone», celular.', [10, 11]],
+          ['«First» es primero, «then», luego, y «at noon», al mediodía.', [12, 13, 14]],
+          ['«On the way» quiere decir por el camino, mientras vas.', [15]],
+        ], 'wife esposa, son hijo, neighbour vecino, village pueblito, first primero, then luego.'),
+        margen('Pon al margen qué quiere decir cada oración.', ['saluda a un vecino', 'leo las noticias', 'mi hijo almuerza'], [1, 0, 2],
+          ['Then I read the news.', 'She says hello to her neighbour.', 'My son has lunch at school.'], 'En cada línea busca la acción y la persona.',
+          '«Read the news», «says hello» y «has lunch»: leer, saludar y almorzar.')],
+    ],
+    luego: {
+      'Desde cero: lo que se hace siempre': [
+        ['Paso a paso: contar un día en orden',
+          mira('Para contar una rutina, pon las acciones **en orden** y di a qué hora pasa cada una.', ['I get up at six.', 'First, I take a shower.', 'Then I have breakfast.', 'I work from eight to four.', 'At night I call my friend.', 'every day'], [
+            ['«I get up at six»: me levanto a las seis. «At» marca la hora.', [0]],
+            ['«First» ordena: primero me baño. «Take a shower» es ducharse.', [1]],
+            ['«Then» sigue la cadena: luego desayuno. «Finally» cerraría: por último.', [2]],
+            ['«From eight to four»: trabajo desde las ocho hasta las cuatro.', [3]],
+            ['«At night» es por la noche: llamo a mi amigo.', [4]],
+            ['«Every day» es todos los días: todo esto es costumbre.', [5]],
+          ], 'First y then ordenan; at marca la hora; from… to dice desde y hasta; every day es costumbre.'),
+          margen('Pon en orden la mañana de Sara.', ['primero', 'segundo', 'tercero'], [1, 2, 0],
+            ['Then she drinks hot chocolate.', 'Finally, she goes to school.', 'First, she gets up.'], 'Busca las palabras que ordenan: una dice primero y otra al final.',
+            '«First» abre, «then» sigue y «finally», al final, cierra.')],
+      ],
+      'La -s de he y she': [
+        ['Paso a paso: cómo se escribe la -s',
+          mira('La -s del presente se pega al verbo con **pequeñas reglas**, según cómo termine.', [['work', 'works'], ['wash', 'washes'], ['go', 'goes'], ['try', 'tries'], ['play', 'plays'], ['have', 'has']], [
+            ['La mayoría solo suma -s: «work» se vuelve «works».', [0, 1]],
+            ['Tras «sh», «ch», «s» o «x» se suma «es»: «washes», lava.', [2, 3]],
+            ['«Go» también recibe «es»: «goes», que suena «gous».', [4, 5]],
+            ['Consonante y «y»: se quita la «y» y va «ies»: «tries», intenta.', [6, 7]],
+            ['Pero vocal y «y» solo suma -s: «plays».', [8, 9]],
+            ['«Have», tener, es especial: con he o she es «has».', [10, 11]],
+          ], 'works, washes, goes, tries, plays y has: la terminación depende de cómo acaba el verbo.'),
+          margen('Pon al margen la forma que va con «she».', ['teaches', 'carries', 'buys'], [0, 2, 1],
+            ['teach (enseñar)', 'buy (comprar)', 'carry (cargar)'], 'Mira cómo termina cada verbo y aplica su regla.',
+            '«Teaches» suma es, «buys» solo s y «carries» cambia la y.')],
+        ['Paso a paso: ¿con -s o sin -s?',
+          mira('Dos pasos: mira **cómo termina** la forma y escoge el grupo de sujetos que la acompaña.', [['I, you, we, they'], ['he, she, it'], ['clean', 'cleans', 'teach', 'teaches', 'study', 'studies']], [
+            ['Hay dos cajas: la de «I, you, we, they» y la de «he, she, it».', [0, 1]],
+            ['«Clean», limpiar, sin -s: va en la primera caja.', [2, 0]],
+            ['«Cleans», con -s, va con «he», «she» o «it».', [3, 1]],
+            ['«Teach» no tiene -s: primera caja. «Teaches» va en la segunda.', [4, 5]],
+            ['«Study» va solo y «studies», con «ies», es la forma de él o ella.', [6, 7]],
+          ], 'Sin -s: I, you, we, they. Con -s, -es o -ies: he, she, it.'),
+          toca('Toca las formas que van con **he** o **she**.', [0, 2], ['sings', 'dance', 'flies', 'write'],
+            'Mira solo la terminación de cada forma.', '«Sings» y «flies» llevan la marca de él o ella.')],
+        ['Paso a paso: poner el verbo',
+          mira('En una oración, primero **cuenta el sujeto** y luego escoge la forma del verbo.', [['Every morning my aunt', '___', 'the bus.'], ['take', 'takes', 'taking'], ['Her students', '___', 'in the yard.'], ['runs', 'running', 'run']], [
+            ['«My aunt» es mi tía: una sola mujer, así que es como decir ella.', [0]],
+            ['Para el hueco hay tres formas: «take», «takes» y «taking».', [3, 4, 5]],
+            ['Con una persona y una costumbre va «takes»: toma el bus.', [4, 1], { 0: 'takes' }],
+            ['«Taking», con -ing, no va solo: lo verás en otra lección.', [5], undefined, [5]],
+            ['«Her students», sus estudiantes, son varios: va sin -s.', [6]],
+            ['Así queda «run»: corren en el «yard», el patio.', [11, 7, 8], { 2: 'run' }],
+          ], 'Una persona: verbo con -s; varias: sin -s. La forma en -ing no va sola.'),
+          toca('Toca la forma que falta en cada línea.', [2, 5], [['My neighbour', 'grow', 'grows', 'tomatoes.'], ['The girls', 'dance', 'dances', 'well.']],
+            'Cuenta quién hace la acción en cada línea.', '«My neighbour grows» y «The girls dance».', [0, 3, 4, 7])],
+      ],
+      'Do y does': [
+        ['Paso a paso: preguntar con do y does',
+          mira('Para preguntar, una palabra **de ayuda** va al comienzo: **do** o **does**.', [['Do', 'your friends', 'play', 'chess?'], ['Does', 'Mr. Silva', 'play', 'chess?'], ['When', 'does', 'she', 'study?']], [
+            ['«Do» y «does» no se traducen: avisan que viene una pregunta.', [0, 4]],
+            ['«Friends» son varios: «Do your friends play chess?», ¿juegan ajedrez?', [0, 1, 2, 3]],
+            ['El señor Silva es uno solo: se usa «Does».', [4, 5]],
+            ['Con «does», el verbo se queda sin -s: «play».', [6]],
+            ['Si hay «when», cuándo, esa palabra va antes de «does».', [8, 9]],
+          ], 'Do para I, you y varios; does para uno. El verbo principal queda sin -s.'),
+          toca('Toca las preguntas **bien hechas**.', [0, 3], ['Does your cat sleep a lot?', 'Do your father cook?', 'Does you swim?', 'Do they live here?'],
+            'Mira el sujeto de cada una y decide cuál palabra le toca.', 'El gato es uno: «Does». «They» son varios: «Do».')],
+        ['Paso a paso: negar con don\'t y doesn\'t',
+          mira('Para negar se pone **don\'t** o **doesn\'t** antes del verbo, que queda sin cambios.', [['do not', '=', "don't"], ['does not', '=', "doesn't"], ['I', "don't", 'drive.'], ['Lina', "doesn't", 'cook.'], "Lina isn't cook."], [
+            ['«Don\'t» es «do not» pegado y suena «dóunt».', [2, 0]],
+            ['«Doesn\'t» es «does not» junto y suena «dásent».', [5, 3]],
+            ['«I don\'t drive»: yo no manejo. Con «I» va «don\'t».', [6, 7, 8]],
+            ['«Lina doesn\'t cook»: Lina no cocina. Es una persona: «doesn\'t».', [9, 10, 11]],
+            ["Aquí no sirve «isn't»: «Lina isn't cook» está mal dicho.", [12], undefined, [12]],
+            ['Después de «don\'t» y «doesn\'t», el verbo nunca lleva -s.', [8, 11]],
+          ], "Don't con I, you, we y they; doesn't con he, she, it; el verbo queda sin -s."),
+          margen('Completa cada oración: pon al margen lo que falta.', ['Do', 'Does', "don't", "doesn't"], [1, 2, 0, 3],
+            ['___ your teacher walk to school?', 'We ___ like noise (ruido).', '___ the shops open early?', 'The cat ___ eat bread.'],
+            'Dos preguntan y dos niegan. En cada una cuenta el sujeto.', "El maestro pide «Does»; «we», «don't»; las tiendas, «Do», y el gato, «doesn't».")],
+        ['Paso a paso: pregunta y respuesta corta',
+          mira('Convirtamos una **afirmación** en **pregunta** y contestemos en corto.', [['Paola', 'sells', 'cheese.'], ['Does', 'Paola', 'sell', 'cheese?'], ['Yes,', 'she', 'does.'], ['No,', 'she', "doesn't."], ['Yes,', 'they', 'do.']], [
+            ['«Paola sells cheese», Paola vende queso, es una afirmación: cuenta algo.', [0, 1, 2]],
+            ['Para preguntar, «Does» va adelante y «sells» pierde la -s.', [3, 5]],
+            ['«Does Paola sell cheese?» quiere decir: ¿Paola vende queso?', [3, 4, 5, 6]],
+            ['Respuesta corta con sí: «Yes, she does», sin repetir «sell».', [7, 8, 9]],
+            ['Respuesta corta con no: «No, she doesn\'t».', [10, 11, 12]],
+            ['Para varios se usa «do»: «Yes, they do».', [13, 14, 15]],
+          ], "Pregunta: Does + sujeto + verbo sin -s. Respuesta: Yes, she does / No, she doesn't."),
+          toca('Toca la respuesta corta de «Does your brother cook?», si él **no** cocina.', [2], ["No, he isn't.", "No, he don't.", "No, he doesn't.", 'No, he does.'],
+            'La respuesta repite la palabra que ayuda en la pregunta.', "«Does» se contesta con «doesn't» cuando la respuesta es no.")],
+      ],
+      'Siempre, a veces, nunca': [
+        ['Paso a paso: contar los días',
+          mDib(semana, 'Para elegir la palabra de **frecuencia**, cuenta cuántos días de la semana pasa algo.', { n: 0, w: '' }, [
+            ['Los días van de «Mon», lunes, a «Sun», domingo; Lina come fruta los siete: «always».', { n: 7, w: 'always' }],
+            ['Cinco de siete días es casi siempre: «usually».', { n: 5, w: 'usually' }],
+            ['Un solo día es a veces: «sometimes».', { n: 1, w: 'sometimes' }],
+            ['Ningún día marcado es «never», nunca.', { n: 0, w: 'never' }],
+            ['Tres días no es casi siempre: sigue siendo «sometimes».', { n: 3, w: 'sometimes' }],
+            ['Seis de siete son casi todos: otra vez «usually».', { n: 6, w: 'usually' }],
+          ], 'Todos los días: always; casi todos: usually; unos pocos: sometimes; ninguno: never.', 150),
+          xpHaz('dibujo', 'Mueve el control hasta que la semana muestre **sometimes**.', { dib: semana, v: { n: 0, w: '' }, cumple: v => v.n >= 1 && v.n <= 3, sol: { n: 3 },
+            manijas: [{ k: 'n', min: 0, max: 7, paso: 1, et: 'días con fruta' }], alto: 206, pista: 'Esa palabra habla de unas pocas veces: ni ninguna ni casi todas.' },
+            '«Sometimes» es a veces: unos pocos días de la semana.')],
+        ['Paso a paso: never ya niega',
+          mira('**Never** ya quiere decir «nunca»: la oración niega sin usar **don\'t** ni **doesn\'t**.', ['Iván lives far from school.', 'He never walks there.', 'He goes by bike.', "He doesn't never walk.", ['by car', 'by bike', 'on foot']], [
+            ['«Far from» es lejos de: Iván vive lejos del colegio.', [0]],
+            ['«He never walks there»: nunca va caminando. «There» es allá.', [1]],
+            ['«By bike» es en bicicleta: así sí va.', [2, 5]],
+            ['«By car» es en carro y «on foot», a pie.', [4, 6]],
+            ['No juntes dos negaciones: «doesn\'t never» está mal.', [3], undefined, [3]],
+            ['Si preguntan cómo no va, busca «never» junto al transporte.', [1]],
+          ], 'Never niega por sí solo. By car en carro, by bike en bicicleta, on foot a pie.'),
+          toca('Toca la oración que dice que Sara **no** va en bus.', [1], ['Her brother goes by bus.', 'Sara never takes the bus.', 'The bus stop is near.'],
+            'Busca la que habla de Sara y niega.', '«Never takes the bus» dice que nunca toma el bus.')],
+      ],
+      'Más difícil: preguntas con wh': [
+        ['Paso a paso: deducir con horarios',
+          mira('Juntando **horas** puedes saber cosas que nadie escribió. Eso es deducir.', [['Mrs. Ruiz is a nurse.', 'She works from 10 p.m. to 6 a.m.', 'She sleeps in the morning.'], 'Mrs. Ruiz sleeps in the morning.', 'She is at work at midnight.', 'She loves her job.'], [
+            ['El texto: es enfermera, trabaja de 10 de la noche a 6 y duerme de mañana.', [0, 1, 2]],
+            ['La primera frase está escrita casi igual: el texto lo dice.', [3, 2], { 1: 'it says so' }],
+            ['«At midnight», a medianoche, trabaja: eso no está escrito así.', [4]],
+            ['Pero la medianoche cae entre las 10 y las 6: se deduce.', [4, 1], { 2: 'you can deduce it' }],
+            ['«She loves her job», le encanta su trabajo: nadie lo cuenta.', [5], { 3: 'it does not say' }],
+            ['Ser enfermera no dice si le gusta: no aparece.', [0, 5]],
+          ], 'Con las horas se deduce dónde está alguien; de gustos que nadie cuenta no se sabe nada.'),
+          margen('«Felipe has classes from 7 to 12. Then he helps in his parents\' shop.» Pon qué pasa con cada frase.', ['it says so', 'you can deduce it', 'it does not say'], [2, 1, 0],
+            ['The shop sells shoes.', 'Felipe is in class at nine.', 'He helps in the shop.'], 'Compara cada frase con el texto y con sus horas.',
+            'Ayudar en la tienda está escrito; estar en clase a las nueve se deduce; de zapatos no se habla.')],
+        ['Errores que quitan puntos',
+          mira('Estos son los **tropiezos** más comunes del presente. Se tacha lo malo y queda lo bueno.', [['He walk home.', 'He walks home.'], ['Does she walks?', 'Does she walk?'], ["She don't know.", "She doesn't know."], ['I go never.', 'I never go.'], ['Do he swim?', 'Does he swim?']], [
+            ['Con «he» no olvides la -s: «He walks home».', [1], undefined, [0]],
+            ['Tras «Does», el verbo va sin -s: «Does she walk?».', [3], undefined, [2]],
+            ['Con «she» se niega con «doesn\'t», no con «don\'t».', [5], undefined, [4]],
+            ['«Never» va antes del verbo: «I never go».', [7], undefined, [6]],
+            ['Un solo hombre pregunta con «Does», no con «Do».', [9], undefined, [8]],
+          ], 'He y she piden -s o does; después de does no hay -s; never va antes del verbo.'),
+          toca('Toca las oraciones **bien escritas**.', [1, 2], ['My cat sleep all day.', 'My cat sleeps all day.', "They don't smoke.", "He don't smoke."],
+            'En cada una mira el sujeto y la forma que lo sigue.', 'Un gato lleva -s y «they» se niega con «don\'t».')],
+      ],
+    },
+    practica: {
+      'Paso a paso: ¿con -s o sin -s?': ['genero-o-cita'],
+      'Paso a paso: poner el verbo': ['pon-verbo'],
+      'Paso a paso: negar con don\'t y doesn\'t': ['llena-hueco'],
+      'Paso a paso: pregunta y respuesta corta': ['cambia-tipo'],
+      'Paso a paso: contar los días': ['frecuencia'],
+      'Paso a paso: never ya niega': ['subraya-rasgo'],
+      'Paso a paso: deducir con horarios': ['dice-deduce'],
+    },
+    cierre: 'Sujeto y verbo, la -s, do y does para preguntar y negar, la frecuencia y cómo deducir con horas.',
+  });
+
+  // ============================================================================================================ 2 · Right now
+  xpDetalla('icf-en-verbos-2', {
+    antes: [
+      ['Desde cero: siempre o en este momento',
+        mira('Empecemos desde cero. Hay cosas que haces **siempre** y cosas que pasan **en este momento**.', [['every day', 'on Sundays', 'usually'], ['now', 'right now', 'today'], 'I drink coffee every day.', 'I am drinking coffee now.'], [
+          ['«Every day» es todos los días y «on Sundays», los domingos.', [0, 1]],
+          ['«Usually» es casi siempre: habla de lo que se repite.', [2]],
+          ['«Now» es ahora, «right now», ahora mismo, y «today», hoy.', [3, 4, 5]],
+          ['«I drink coffee every day»: tomo café todos los días. Es costumbre.', [6]],
+          ['«I am drinking coffee now»: estoy tomando café. Pasa ya.', [7]],
+          ['En español también cambia: «tomo» no es lo mismo que «estoy tomando».', [6, 7]],
+        ], 'Costumbre: I drink. En este momento: I am drinking. Las palabras de tiempo avisan cuál es.'),
+        margen('Pon si cada oración habla de **costumbre** o de **ahora**.', ['costumbre', 'ahora'], [1, 0],
+          ['I am washing my hands.', 'We play on Fridays.'], 'Busca la forma del verbo y la palabra de tiempo.',
+          '«Am washing» pasa ahora; «on Fridays» es costumbre.')],
+      ['Desde cero: am, is y are otra vez',
+        mira('Para lo de ahora se usa primero el verbo **to be**, que ya conoces: am, is, are.', [['I', 'am'], ['he, she, it', 'is'], ['you, we, they', 'are'], ['My brother and I', '= we', 'are'], ['not', "isn't", "aren't"]], [
+          ['«I» solo puede ir con «am».', [0, 1]],
+          ['«He», «she» e «it», y cualquier persona sola, van con «is».', [2, 3]],
+          ['«You», «we», «they» y todos los plurales van con «are».', [4, 5]],
+          ['«My brother and I» es mi hermano y yo, nosotros: lleva «are».', [6, 7, 8]],
+          ['Para negar se suma «not»: las formas cortas son «isn\'t» y «aren\'t».', [9, 10, 11]],
+        ], "I am; he, she, it is; you, we, they are. Con not: I am not, isn't y aren't."),
+        toca('Toca las oraciones con la forma de **to be** bien puesta.', [0, 2], ['The babies are tired.', 'My sister are here.', 'I am in the kitchen.', 'We is late.'],
+          'Cuenta el sujeto de cada una antes de decidir.', 'Varios bebés: «are». «I»: «am».')],
+      ['Desde cero: las acciones de la casa',
+        mira('Estas son **acciones** de un día en casa. Te harán falta para entender los textos.', [['paint', 'wear', 'sing'], ['fix', 'give', 'whistle'], ['cut', 'look for', 'watch'], ['write', 'take care of', 'send'], ['help', 'finish', 'shine']], [
+          ['«Paint» es pintar, «wear», llevar puesto, y «sing», cantar.', [0, 1, 2]],
+          ['«Fix» es arreglar, «give», dar, y «whistle», silbar.', [3, 4, 5]],
+          ['«Cut» es cortar, «look for», buscar, y «watch», mirar.', [6, 7, 8]],
+          ['«Write» es escribir y «take care of», cuidar.', [9, 10]],
+          ['«Send» es enviar y «help», ayudar.', [11, 12]],
+          ['«Finish» es terminar y «shine», brillar, como el sol.', [13, 14]],
+        ], 'paint es pintar, fix arreglar, cut cortar, look for buscar, take care of cuidar, send enviar.'),
+        mira('Y las **cosas** de un sábado en casa.', [['kitchen', 'bicycle', 'tools'], ['neighbour', 'lemon', 'lemonade'], ['sugar', 'cartoons', 'floor'], ['busy', 'hot', 'sticky'], ['asleep', 'outside', 'before lunch']], [
+          ['«Kitchen» es cocina, «bicycle», bicicleta, y «tools», herramientas.', [0, 1, 2]],
+          ['«Neighbour» es vecino, «lemon», limón, y «lemonade», limonada.', [3, 4, 5]],
+          ['«Sugar» es azúcar, «cartoons», dibujos animados, y «floor», piso.', [6, 7, 8]],
+          ['«Busy» es ocupado, «hot», caliente o con calor, y «sticky», pegajoso.', [9, 10, 11]],
+          ['«Asleep» es dormido y «outside», afuera.', [12, 13]],
+          ['«Before lunch» es antes del almuerzo.', [14]],
+        ], 'tools herramientas, sugar azúcar, cartoons dibujos, busy ocupado, asleep dormido, outside afuera.'),
+        margen('Pon al margen qué quiere decir cada oración.', ['Busco mis llaves.', 'Cuido a mi gato.', 'Pintan la puerta.'], [0, 2, 1],
+          ['I look for my keys.', 'They paint the door.', 'I take care of my cat.'], 'Busca el verbo de cada oración y recuerda su sentido.',
+          '«Look for» es buscar, «paint» pintar y «take care of» cuidar.')],
+    ],
+    luego: {
+      'Desde cero: lo que pasa ahora': [
+        ['Paso a paso: elegir am, is o are',
+          mira('Para llenar el hueco antes de un verbo en **-ing**: halla el sujeto y cuéntalo.', [['I', '___', 'opening the window.'], ['The baby', '___', 'crying.'], ['Felipe and Nico', '___', 'dancing.'], ['do', 'be']], [
+            ['«I am opening the window»: estoy abriendo la ventana. Con «I», «am».', [0, 1, 2], { 0: 'am' }],
+            ['«The baby», el bebé, es uno: está llorando, «crying», y lleva «is».', [3, 4, 5], { 1: 'is' }],
+            ['«Felipe and Nico» son dos y están bailando, «dancing»: va «are».', [6, 7, 8], { 2: 'are' }],
+            ['«Do» no sirve aquí: ayuda en las costumbres, no con -ing.', [9], undefined, [9]],
+            ['«Be» es solo el nombre del verbo: tampoco va así en la oración.', [10], undefined, [10]],
+          ], 'I va con am; una persona o cosa, con is; varias, con are. Después, el verbo con -ing.'),
+          margen('Pon la forma que va en cada línea.', ['am', 'is', 'are'], [2, 1, 0],
+            ['My grandparents ___ resting.', 'The radio ___ playing.', 'I ___ studying.'], 'Cuenta cuántos son en cada línea.',
+            'Los abuelos van con «are», la radio con «is» e «I» con «am».')],
+      ],
+      'La terminación -ing': [
+        ['Paso a paso: armar el verbo con -ing',
+          mira('Después de **am**, **is** o **are**, el verbo se pone con **-ing**: ni solo ni con -s.', [['Mónica is', 'read', 'reads', 'reading', 'a letter.'], ['open', 'opening'], ['run', 'running'], ['drive', 'driving']], [
+            ['«Mónica is…»: después de «is» hay que escoger entre tres formas.', [0, 1, 2, 3]],
+            ['«Read» solo no cabe: «is read» no dice que está leyendo.', [1], undefined, [1]],
+            ['«Reads», con -s, es de costumbre: tampoco cabe tras «is».', [2], undefined, [2]],
+            ['«Reading» sí: Mónica está leyendo una carta, «a letter».', [3, 4]],
+            ['Lo normal es sumar -ing: «opening», abriendo.', [5, 6]],
+            ['«Run» dobla la «n»: «running». «Drive» pierde la «e»: «driving».', [7, 8, 9, 10]],
+          ], 'Am, is, are + verbo con -ing; a veces se dobla la última letra o se quita la e.'),
+          toca('Toca la forma que falta en cada línea.', [2, 5], [['Dad is', 'wash', 'washing', 'the car.'], ['We are', 'swimming', 'swims', 'now.']],
+            'Mira lo que está antes del hueco: is o are.', '«Dad is washing» y «We are swimming».', [0, 3, 4, 7])],
+      ],
+      'Negar y preguntar': [
+        ['Paso a paso: negar lo de ahora',
+          mira('Para decir que algo **no** está pasando se pone **not** después de am, is o are.', [['She', 'is', 'not', 'studying.'], ['She', "isn't", 'studying.'], ['They', "aren't", 'resting.'], ['I am not', 'joking.']], [
+            ['«She is not studying»: ella no está estudiando.', [0, 1, 2, 3]],
+            ['La forma corta es «isn\'t», que junta «is not».', [5]],
+            ['Para varios es «aren\'t», que suena «arnt»: no están descansando.', [7, 8, 9]],
+            ['Con «I» se dice «I am not joking»: no estoy bromeando.', [10, 11]],
+            ['El verbo sigue con -ing: el «not» no lo cambia.', [3, 6, 9]],
+          ], "Is not o isn't, are not o aren't, y am not; el verbo sigue con -ing."),
+          margen('Pon cómo se niega cada una.', ["isn't", "aren't", 'am not'], [1, 2, 0],
+            ['The girls ___ shouting.', 'I ___ crying.', 'The phone ___ ringing.'], 'Cuenta el sujeto de cada línea.',
+            'Las niñas: «aren\'t». «I»: «am not». El celular: «isn\'t».')],
+        ['Paso a paso: preguntar y contestar',
+          mira('En la pregunta, **am, is o are** pasa al comienzo. La respuesta corta repite esa palabra.', [['Sara', 'is', 'baking.'], ['Is', 'Sara', 'baking?'], ['Yes,', 'she is.'], ['No,', "she isn't."], ['Are they studying?', "No, they aren't."], ['does', "doesn't"]], [
+            ['«Sara is baking» quiere decir: Sara está horneando.', [0, 1, 2]],
+            ['«Is» pasa al comienzo: «Is Sara baking?», ¿Sara está horneando?', [3, 4, 5]],
+            ['Si es verdad: «Yes, she is», completa, sin juntar.', [6, 7]],
+            ['Si no: «No, she isn\'t». Se usa la misma palabra de la pregunta.', [8, 9]],
+            ['Con varios: «Are they studying?», «No, they aren\'t».', [10, 11]],
+            ['A una pregunta con «is» no se responde con «does» ni «doesn\'t».', [12, 13], undefined, [12, 13]],
+          ], "Pregunta: Is o Are + sujeto + verbo en -ing. Respuesta: Yes, she is / No, she isn't."),
+          toca('Toca la respuesta correcta a «Are your cousins dancing?», si **sí** están bailando.', [1], ['Yes, they do.', 'Yes, they are.', 'Yes, they is.', "No, they aren't."],
+            'Mira con qué palabra empieza la pregunta.', 'Se pregunta con «Are» y se contesta «Yes, they are».')],
+      ],
+      'Ahora o siempre': [
+        ['Paso a paso: la línea del tiempo',
+          mDib(L2, 'Toda oración cabe en un punto de esta línea. Mira la **forma del verbo**.', { i: 0, p: -1 }, [
+            ['La línea tiene tres puntos: «in the past», «usually» y «right now».', { i: 0, p: -1 }],
+            ['«In the past» es en el pasado: «cooked», cocinó, ya pasó.', { i: 0, p: 0 }],
+            ['«Usually» es lo de siempre: «cooks on Mondays» es costumbre.', { i: 1, p: 1 }],
+            ['«Right now» es ahora mismo: «is cooking» tiene «is» y -ing.', { i: 2, p: 2 }],
+            ['«Every afternoon», todas las tardes, se repite: es costumbre.', { i: 3, p: 1 }],
+            ['«At the moment» es en este momento: va en «right now».', { i: 4, p: 2 }],
+          ], 'Verbo en -ed: pasado. Presente simple: usually. Am, is o are con -ing: right now.', 160),
+          marca(L2, 'Lleva la marca al momento de la oración.', { i: 5, p: 2 }, 1, 224, 'Mira si el verbo tiene -ing, -ed o solo una -s, y la palabra de tiempo.',
+            '«Washes … on Fridays» es costumbre: va en «usually».')],
+        ['Paso a paso: ¿ahora o costumbre?',
+          mira('Para separarlas, mira **la forma** del verbo antes que la palabra de tiempo.', [['ahora mismo', 'costumbre'], 'Nico is skating.', 'Nico skates.', 'I am resting.', 'We rest on Sundays.'], [
+            ['Hay dos cajas: la de «ahora mismo» y la de la costumbre.', [0, 1]],
+            ['«Is skating» tiene «is» y -ing: está patinando ahora.', [2], { 1: 'ahora' }],
+            ['«Skates», solo con -s, cuenta lo que hace en general.', [3], { 2: 'costumbre' }],
+            ['«I am resting»: estoy descansando. Es de ahora.', [4], { 3: 'ahora' }],
+            ['«We rest on Sundays»: descansamos los domingos. Es costumbre.', [5], { 4: 'costumbre' }],
+            ['La -s sola no significa ahora: sin «is» delante, es costumbre.', [3]],
+          ], 'Am, is o are con -ing: ahora. Verbo solo o con -s: costumbre.'),
+          toca('Toca lo que pasa **ahora mismo**.', [0, 2], ['Lina is brushing her hair.', 'Lina brushes her teeth.', 'The dogs are barking.', 'The dogs bark at night.'],
+            'Busca la pareja de to be con un verbo terminado en -ing.', '«Is brushing» y «are barking» pasan ahora.')],
+        ['Paso a paso: de quién habla cada párrafo',
+          mira('En un mensaje, cada párrafo suele hablar de **alguien**. Su comienzo dice de quién.', ['Hello, Nico! Today is our school party.', 'My teacher is hanging balloons.', 'My friend Iván is playing the drums.', 'And me? I am taking photos.', ['greeting', 'plan', 'me']], [
+            ['«Hello» es hola: el párrafo trae el saludo, «greeting», y el «plan».', [0, 4, 5], { 0: 'saludo y plan' }],
+            ['«My teacher» es mi profesor, que cuelga globos, «balloons».', [1], { 1: 'profesor' }],
+            ['Aquí manda «my friend Iván»: toca la batería, «the drums».', [2], { 2: 'Iván' }],
+            ['«And me?» es ¿y yo?: el párrafo es de quien escribe.', [3, 6], { 3: 'quien escribe' }],
+            ['No inventes: si nadie habla de deportes, ningún párrafo trata de eso.', [0, 1, 2, 3]],
+          ], 'Busca en cada párrafo la persona. El primero suele saludar y «And me?» habla de quien escribe.'),
+          margen('Pon de qué habla cada párrafo.', ['lo que hace el abuelo', 'el saludo y el plan', 'lo que hace quien escribe'], [2, 0, 1],
+            ['And I am cleaning my room.', 'My grandfather is watering the plants.', 'Hi, Sara! We are very busy today.'], 'Mira cómo empieza cada uno: yo, otra persona o un saludo.',
+            '«I»: quien escribe. «Grandfather»: el abuelo. «Hi»: saludo y plan.')],
+        ['Paso a paso: desmentir una frase',
+          mira('Una frase falsa cambia **quién**, **qué** o **cuándo**. Busca la oración que dice la verdad.', [['Valentina is sweeping.', 'Her brother is drying the plates.', 'They usually listen to music.'], 'Her brother is sweeping.', 'They never listen to music.'], [
+            ['El texto: Valentina barre, su hermano seca platos y suelen oír música.', [0, 1, 2]],
+            ['Primera frase falsa: dice que su hermano barre, «sweeping».', [3]],
+            ['Cambió el quién: la que barre es Valentina. Esa oración la desmiente.', [0, 3], undefined, [3]],
+            ['«Drying the plates», secar los platos: eso es lo que hace el hermano.', [1]],
+            ['Segunda frase falsa: dice que nunca oyen música, «never».', [4]],
+            ['«Usually listen» es que casi siempre oyen: lo contrario de «never».', [2, 4], undefined, [4]],
+          ], 'Compara quién, qué y cuándo: la oración que dice otra cosa es la que desmiente.'),
+          toca('Es falso que «Mateo is making the bed». Toca la oración que lo desmiente.', [0], ['Mateo is washing the windows.', 'His mum is happy.', 'The bed is new.'],
+            'Busca la que dice qué está haciendo Mateo.', 'Está lavando ventanas, así que no está tendiendo la cama.')],
+      ],
+      'Más difícil: verbos que cambian': [
+        ['Errores que quitan puntos',
+          mira('Estos son los **tropiezos** más comunes. Se tacha lo malo y queda lo bueno.', [['She singing.', 'She is singing.'], ['I am work.', 'I am working.'], ['They is eating.', 'They are eating.'], ['Do you coming?', 'Are you coming?'], ['I am like it.', 'I like it.']], [
+            ['Falta «is»: sin él, «singing» no arma la oración.', [1], undefined, [0]],
+            ['Con «am», el verbo lleva -ing: «I am working».', [3], undefined, [2]],
+            ['Varios van con «are»: «They are eating».', [5], undefined, [4]],
+            ['La pregunta con -ing empieza con «Are», no con «Do».', [7], undefined, [6]],
+            ['«Like», gustar, no lleva «am»: se dice «I like it».', [9], undefined, [8]],
+          ], 'Lo de ahora lleva am, is o are con -ing; gustar se dice en presente simple.'),
+          toca('Toca las oraciones **bien escritas**.', [0, 2], ['He is playing.', 'We are play.', "She isn't sleeping.", 'Is they running?'],
+            'Revisa que estén las dos piezas y que to be concuerde.', "«He is playing» y «She isn't sleeping» tienen todo.")],
+      ],
+    },
+    practica: {
+      'Paso a paso: elegir am, is o are': ['llena-hueco'],
+      'Paso a paso: armar el verbo con -ing': ['pon-verbo'],
+      'Paso a paso: preguntar y contestar': ['cambia-tipo'],
+      'Paso a paso: la línea del tiempo': ['linea-tiempo'],
+      'Paso a paso: ¿ahora o costumbre?': ['genero-o-cita'],
+      'Paso a paso: de quién habla cada párrafo': ['mapa-margen'],
+      'Paso a paso: desmentir una frase': ['descarta-prueba'],
+    },
+    cierre: 'Am, is, are con -ing; negar, preguntar, distinguir ahora de costumbre y comprobar en un texto.',
+  });
+
+  // ============================================================================================================ 3 · Yesterday
+  xpDetalla('icf-en-verbos-3', {
+    antes: [
+      ['Desde cero: ayer, hoy y mañana',
+        mira('Empecemos desde cero: el **pasado** es lo que ya terminó. Hay palabras que lo anuncian.', [['yesterday', 'today', 'tomorrow'], ['last night', 'last week', 'last weekend'], ['two days ago', 'a year ago'], ['on Friday night', 'in the evening']], [
+          ['«Yesterday» es ayer, «today», hoy, y «tomorrow», mañana.', [0, 1, 2]],
+          ['«Last night» es anoche y «last week», la semana pasada.', [3, 4]],
+          ['«Weekend» es fin de semana: «last weekend», el fin de semana pasado.', [5]],
+          ['«Ago» quiere decir hace: «two days ago», hace dos días.', [6]],
+          ['«A year ago» es hace un año.', [7]],
+          ['«On Friday night» es el viernes en la noche; «in the evening», al anochecer.', [8, 9]],
+        ], 'yesterday ayer, last pasado, ago hace: con ellas la oración habla de algo que ya terminó.'),
+        toca('Toca las frases que hablan del **pasado**.', [1, 3], ['next Monday', 'three weeks ago', 'at this moment', 'last month'],
+          'Una apunta a lo que viene y otra a este instante: descártalas.', '«Ago» y «last» miran hacia atrás.')],
+      ['Desde cero: un paseo al campo',
+        mira('Un viaje al **campo** usa estas palabras. Con ellas entenderás las historias.', [['farm', 'grandparents', 'cousins'], ['cow', 'milk', 'river'], ['tree', 'mango', 'banana', 'cheese'], ['weather', 'sunny', 'fresh'], ['warm', 'cold'], ['story', 'funny', 'scary', 'boring']], [
+          ['«Farm» es finca, «grandparents», abuelos, y «cousins», primos.', [0, 1, 2]],
+          ['«Cow» es vaca, «milk», leche u ordeñar, y «river», río.', [3, 4, 5]],
+          ['«Tree» es árbol; «mango», «banana» y «cheese» son cosas de comer.', [6, 7, 8, 9]],
+          ['«Weather» es el clima: «sunny», soleado, y «fresh», fresco.', [10, 11, 12]],
+          ['«Warm» es tibio y «cold», frío.', [13, 14]],
+          ['«Story» es cuento; «funny», divertido; «scary», que asusta; «boring», aburrido.', [15, 16, 17, 18]],
+        ], 'farm finca, cow vaca, river río, weather clima, warm tibio, scary que asusta, boring aburrido.'),
+        mira('Y los **verbos** del paseo, primero en su forma normal.', [['arrive', 'show', 'walk'], ['swim', 'drink', 'eat'], ['lose', 'find', 'look for'], ['cook', 'tell', 'give'], ['laugh', 'leave', 'think']], [
+          ['«Arrive» es llegar, «show», mostrar, y «walk», caminar.', [0, 1, 2]],
+          ['«Swim» es nadar, «drink», beber, y «eat», comer.', [3, 4, 5]],
+          ['«Lose» es perder, «find», encontrar, y «look for», buscar.', [6, 7, 8]],
+          ['«Cook» es cocinar, «tell», contar, y «give», dar.', [9, 10, 11]],
+          ['«Laugh» es reírse, «leave», irse, y «think», pensar.', [12, 13, 14]],
+        ], 'Primero los verbos en su forma normal; en el pasado algunos cambiarán.'),
+        margen('Pon al margen qué quiere decir cada grupo.', ['contar un cuento', 'perder las llaves', 'mostrar la finca'], [2, 0, 1],
+          ['show the farm', 'tell a story', 'lose the keys'], 'Empieza por el verbo de cada grupo.', '«Show» es mostrar, «tell» contar y «lose» perder.')],
+    ],
+    luego: {
+      'Desde cero: ayer': [
+        ['Paso a paso: was y were',
+          mira('Para decir **cómo estaba** algo en el pasado se usa **was** o **were**. Cuenta el sujeto.', [['I', 'was', 'at the river.'], ['The soup', 'was', 'hot.'], ['The boys', 'were', 'tired.'], ['You', 'were', 'late.'], ['am, is → was', 'are → were']], [
+            ['«I was at the river» quiere decir: yo estaba en el río.', [0, 1, 2]],
+            ['La sopa es una sola: «The soup was hot», estaba caliente.', [3, 4, 5]],
+            ['Los niños son varios: «The boys were tired», estaban cansados.', [6, 7, 8]],
+            ['«You» siempre va con «were», aunque sea una sola persona.', [9, 10, 11]],
+            ['Truco: si hoy dirías «am» o «is», en el pasado es «was».', [12]],
+            ['Y si hoy dirías «are», en el pasado es «were».', [13]],
+          ], 'Was con I, he, she, it y una cosa; were con you, we, they y los plurales.'),
+          margen('Pon «was» o «were» según va cada oración.', ['was', 'were'], [1, 0],
+            ['The streets ___ wet.', 'My grandfather ___ happy.'], 'Cuenta cuántos hay en cada línea.', 'Las calles son varias: «were». El abuelo es uno: «was».')],
+        ["Paso a paso: wasn't y weren't",
+          mira('Para negar el pasado de **to be** se le pega **not**: wasn\'t y weren\'t.', [['was not', "wasn't"], ['were not', "weren't"], ['The coffee', "wasn't", 'sweet.'], ['The dogs', "weren't", 'inside.'], 'is'], [
+            ['«Wasn\'t» junta «was not» y suena «uósent».', [1, 0]],
+            ['«Weren\'t» junta «were not» y suena «uernt».', [3, 2]],
+            ['«The coffee wasn\'t sweet»: el café no estaba dulce.', [4, 5, 6]],
+            ['«The dogs weren\'t inside»: los perros no estaban adentro.', [7, 8, 9]],
+            ['«Is» es de hoy: en una historia del pasado no sirve.', [10], undefined, [10]],
+            ['Mira primero si la frase dice que sí o que no, y luego cuenta.', [1, 3]],
+          ], "Sí y uno: was. Sí y varios: were. No y uno: wasn't. No y varios: weren't."),
+          margen('Completa cada oración. Entre paréntesis dice si es sí o no.', ['was', 'were', "wasn't", "weren't"], [2, 1, 3, 0],
+            ['The film ___ short. (no)', 'My parents ___ at home. (sí)', 'The cakes ___ cheap. (no)', 'The room ___ clean. (sí)'],
+            'Primero mira el sí o el no; después cuenta el sujeto.', "Película: «wasn't». Papás: «were». Tortas: «weren't». Cuarto: «was».")],
+      ],
+      'El pasado con -ed': [
+        ['Paso a paso: escribir y oír -ed',
+          mira('La **-ed** sigue pequeñas reglas al escribirse, y casi siempre suena como una «t» o una «d».', [['help', 'helped'], ['live', 'lived'], ['try', 'tried'], ['stop', 'stopped'], ['want', 'wanted']], [
+            ['Lo normal: «help» se vuelve «helped», ayudó. Suena «jelpt».', [0, 1]],
+            ['Si termina en «e», solo se agrega una «d»: «lived», vivió.', [2, 3]],
+            ['Consonante y «y»: queda «ied», como en «tried», intentó.', [4, 5]],
+            ['Consonante, vocal y consonante: se dobla: «stopped», paró.', [6, 7]],
+            ['Tras «t» o «d» suena una sílaba más: «wanted» es «uónted».', [8, 9]],
+          ], 'helped, lived, tried, stopped, wanted: la escritura cambia según el final del verbo.'),
+          margen('Pon al margen el pasado de cada verbo.', ['carried', 'smiled', 'planned', 'needed'], [2, 3, 0, 1],
+            ['plan (planear)', 'need (necesitar)', 'carry (cargar)', 'smile (sonreír)'], 'Mira cómo termina cada verbo y aplica su regla.',
+            '«Planned» dobla, «needed» suma ed, «carried» cambia la y y «smiled» suma d.')],
+        ['Paso a paso: poner el pasado',
+          mira('Si la frase habla de **ayer**, el verbo va en pasado: ni solo, ni con -s, ni con -ing.', [['Yesterday', 'Mateo', 'play', 'plays', 'played', 'tennis.'], ['Last night', 'we', 'watched', 'a film.']], [
+            ['«Yesterday» manda: lo que viene ya pasó.', [0]],
+            ['«Play» es la forma normal: no dice que ya pasó. Se descarta.', [2], undefined, [2]],
+            ['«Plays», con -s, es de costumbre: tampoco sirve.', [3], undefined, [3]],
+            ['«Played», con -ed, es jugó: esa es.', [4, 5]],
+            ['«Last night» es anoche: «we watched a film», vimos una película.', [6, 7, 8, 9]],
+            ['El pasado no cambia: Mateo, yo o ellos usan la misma forma.', [4, 8]],
+          ], 'Con yesterday o last, el verbo va en pasado, igual para todas las personas.'),
+          toca('Toca la forma que falta en cada línea.', [2, 6], [['Last Monday I', 'clean', 'cleaned', 'my room.'], ['Two days ago Sara', 'opens', 'opened', 'a shop.']],
+            'Las dos frases ya pasaron: mira la terminación.', '«I cleaned» y «Sara opened».', [0, 3, 4, 7])],
+      ],
+      'Los irregulares': [
+        ['Paso a paso: más irregulares',
+          mira('Los **irregulares** no suman -ed: cambian. Aprende estas parejas de presente y pasado.', [['get up', 'got up'], ['drink', 'drank'], ['swim', 'swam'], ['lose', 'lost'], ['tell', 'told'], ['give', 'gave'], ['find', 'found']], [
+            ['El pasado de «get up», levantarse, es «got up».', [0, 1]],
+            ['El pasado de «drink», beber, es «drank», y el de «swim», nadar, «swam».', [2, 3, 4, 5]],
+            ['«Lose», perder, pasa a «lost»; «tell», contar, a «told».', [6, 7, 8, 9]],
+            ['«Give», dar, pasa a «gave»; «find», encontrar, a «found».', [10, 11, 12, 13]],
+            ['Fíjate: ninguno de estos pasados termina en -ed.', [1, 3, 5, 7, 9, 11, 13]],
+            ['Se aprenden de memoria, de a pocos y en voz alta.', [0, 1]],
+          ], 'got up, drank, swam, lost, told, gave y found: pasados propios, sin -ed.'),
+          margen('Cada oración ya pasó. Pon la palabra que la completa.', ['drank', 'told', 'found', 'gave'], [2, 1, 3, 0],
+            ['I ___ my keys under the bed.', 'Last night Dad ___ us a story.', 'She ___ me a present (regalo) on Monday.', 'We ___ cold water after the match.'],
+            'Piensa qué se hace con las llaves, un cuento, un regalo y el agua.', 'Las llaves piden «found»; el cuento, «told»; el regalo, «gave», y el agua, «drank».')],
+        ['Paso a paso: ¿regular o irregular?',
+          mira('Para clasificar un pasado, mira **cómo termina** y compáralo con su forma normal.', [['regular', 'irregular'], 'open → opened', 'see → saw', 'jump → jumped', 'buy → bought'], [
+            ['«Regular» sigue la regla y suma -ed. «Irregular» cambia a su manera.', [0, 1]],
+            ['«Opened» es «open» más -ed: es regular.', [2], { 1: 'regular' }],
+            ['«Saw», vio, no suma -ed a «see»: es irregular.', [3], { 2: 'irregular' }],
+            ['«Jumped» es saltó: «jump» más -ed, regular.', [4], { 3: 'regular' }],
+            ['«Bought», compró, cambia mucho frente a «buy»: es irregular.', [5], { 4: 'irregular' }],
+            ['Si termina en -ed, es regular: «lived» y «tried» también lo son.', [2, 4]],
+          ], 'Regular: verbo con -ed, -d o -ied. Irregular: cambia de otra forma.'),
+          toca('Toca los pasados **irregulares**.', [1, 3], ['called', 'came', 'closed', 'made'],
+            'Mira si cada forma termina en -ed: si no, es irregular.', '«Came» (de come) y «made» (de make) no suman -ed.')],
+        ['Paso a paso: la línea del tiempo',
+          mDib(L3, 'Volvamos a la línea del tiempo, ahora con el **pasado** incluido.', { i: 0, p: -1 }, [
+            ['«Rode», montamos, es pasado, y «last Sunday» lo confirma.', { i: 0, p: 0 }],
+            ['«We ride horses on Sundays» es lo de cada domingo: «usually».', { i: 1, p: 1 }],
+            ['«We are riding» es estamos montando: «right now».', { i: 2, p: 2 }],
+            ['Sin palabra de tiempo manda el verbo: «gave», dio, es pasado.', { i: 3, p: 0 }],
+            ['«Gives» con «often», a menudo, vuelve a ser costumbre.', { i: 4, p: 1 }],
+          ], 'Pasado, con -ed o irregular: in the past. Presente: usually. Am, is o are con -ing: right now.', 160),
+          marca(L3, 'Lleva la marca al momento de la oración.', { i: 5, p: 2 }, 0, 224, 'No hay palabra de tiempo: fíjate en la forma del verbo.',
+            '«Drank» es el pasado de «drink»: va en «in the past».')],
+      ],
+      'Did: preguntar y negar': [
+        ['Paso a paso: did en una historia',
+          mira('En una historia en pasado, **did** pregunta y **didn\'t** niega. El verbo vuelve a su forma normal.', [['Did', 'you', 'swim?'], ['Yes,', 'I did.'], ['No,', "I didn't."], ['We', "didn't", 'find', 'the ball.'], "We didn't found it."], [
+            ['«Did you swim?» quiere decir ¿nadaste? «Did» abre la pregunta.', [0, 1, 2]],
+            ['La respuesta corta es «Yes, I did» o «No, I didn\'t».', [3, 4, 5, 6]],
+            ['«We didn\'t find the ball» es: no encontramos el balón.', [7, 8, 9, 10]],
+            ['«Didn\'t» ya marca el pasado: por eso «find» va normal.', [8, 9]],
+            ['Poner dos pasados está mal: «didn\'t found» no se dice.', [11], undefined, [11]],
+          ], "Did + sujeto + verbo normal para preguntar; didn't + verbo normal para negar."),
+          toca('Toca las oraciones **bien escritas**.', [0, 2], ['Did they arrive early?', "I didn't ate the cake.", "She didn't call me.", 'Did you saw it?'],
+            'Tras did y tras su negación, mira la forma del verbo.', "«Did they arrive» y «She didn't call» dejan el verbo normal.")],
+      ],
+      'Más difícil: una historia en pasado': [
+        ['Paso a paso: ordenar lo que pasó',
+          mira('Para ordenar una historia, busca las **palabras de tiempo**: dicen qué fue antes y qué después.', ['In the morning we packed our bags.', 'After breakfast we took the bus.', 'At noon we arrived at the beach.', 'In the evening we ate fish.', 'The next day we came back.'], [
+            ['«In the morning»: por la mañana empacamos, «packed».', [0], { 0: '1' }],
+            ['«After breakfast», después del desayuno, tomamos el bus.', [1], { 1: '2' }],
+            ['«At noon», al mediodía, llegamos a la playa, «the beach».', [2], { 2: '3' }],
+            ['«In the evening», al anochecer, comimos pescado.', [3], { 3: '4' }],
+            ['«The next day», al día siguiente, regresamos: «came back».', [4], { 4: '5' }],
+          ], 'Morning, after breakfast, noon, evening y the next day ordenan la historia.'),
+          margen('Pon el orden en que pasó: 1, 2 o 3.', ['1', '2', '3'], [2, 1, 0],
+            ['At night they slept.', 'In the afternoon they played.', 'In the morning they got up.'], '«Afternoon» es la tarde y «slept», durmieron: primero la mañana.',
+            'Mañana, tarde y noche: 1, 2 y 3.')],
+        ['Paso a paso: lo dice o se deduce',
+          mira('En una historia hay cosas **escritas**, cosas que **se deducen** y cosas que **no aparecen**.', [['Mateo forgot his lunch at home.', 'A friend gave him half a sandwich.'], 'Mateo forgot his lunch.', 'His friend was kind to him.', 'The sandwich had cheese.'], [
+            ['«Forgot» es olvidó y «half», la mitad: así va la historia.', [0, 1]],
+            ['Que olvidó su almuerzo está escrito casi igual: «it says so».', [2, 0], { 1: 'it says so' }],
+            ['«Kind» es amable. Esa palabra no está en la historia.', [3]],
+            ['Pero compartir su comida muestra que fue amable: se deduce.', [1, 3], { 2: 'you can deduce it' }],
+            ['Sobre el queso no hay ni una pista: no aparece.', [4], { 3: 'it does not say' }],
+          ], 'Escrito: it says so. Mostrado por los hechos: you can deduce it. Sin pista: it does not say.'),
+          margen('«Sara got up at four and took the first bus to Tunja.» Pon qué pasa con cada frase.', ['it says so', 'you can deduce it', 'it does not say'], [1, 2, 0],
+            ['Sara got up very early.', 'Sara lives near a bakery.', 'She took a bus.'], 'Una está escrita, otra sale de la hora y de otra no hay pista.',
+            'Las cuatro de la mañana es muy temprano; de la panadería no se habla; lo del bus está escrito.')],
+        ['Paso a paso: todas menos una',
+          mira('Cuando dicen **EXCEPT**, busca cada frase en su párrafo. La que no está en ninguno es la respuesta.', ['In the morning we planted corn.', 'Later, a dog followed us.', 'At night we made a fire.', 'There was a dog.', 'Someone planted something.', 'They flew a kite.'], [
+            ['Tres párrafos: sembraron maíz, un perro los siguió y hubo fogata.', [0, 1, 2]],
+            ['«There was a dog» quiere decir hubo un perro: está en el segundo.', [3, 1], { 3: 'párrafo 2' }],
+            ['«Someone planted something», alguien sembró algo: es el primero.', [4, 0], { 4: 'párrafo 1' }],
+            ['«They flew a kite» es elevaron una cometa. ¿Algún párrafo habla de eso?', [5]],
+            ['Ninguno: esa es la excepción, la que no está.', [5], { 5: 'no está' }],
+          ], 'EXCEPT: ata cada frase a su párrafo; la que no tiene dónde ir es la respuesta.'),
+          toca('«I rode a bike. Then I drank juice.» Toca lo que **no** pasó.', [2], ['I had something to drink.', 'I rode a bike.', 'I cooked dinner.'],
+            'Busca cada frase en la historia.', 'De cocinar la cena no se cuenta nada.')],
+        ['Errores que quitan puntos',
+          mira('Estos son los **tropiezos** más comunes del pasado. Se tacha lo malo y queda lo bueno.', [['I goed home.', 'I went home.'], ['They was late.', 'They were late.'], ['Did she came?', 'Did she come?'], ['He no played.', "He didn't play."], ['Yesterday I walk.', 'Yesterday I walked.']], [
+            ['«Go» es irregular: su pasado es «went», no «goed».', [1], undefined, [0]],
+            ['Los plurales van con «were»: «They were late».', [3], undefined, [2]],
+            ['Tras «Did» va el verbo normal: «Did she come?».', [5], undefined, [4]],
+            ['Negar pide «didn\'t», no un «no» delante del verbo.', [7], undefined, [6]],
+            ['Con «yesterday», el verbo va en pasado: «walked».', [9], undefined, [8]],
+          ], "Irregulares sin -ed, were para varios, did con verbo normal y didn't para negar."),
+          toca('Toca las oraciones **bien escritas**.', [1, 2], ['She buyed bread.', 'We were hungry.', 'Did you eat?', 'I no saw it.'],
+            'Revisa el pasado de cada verbo y cómo se niega.', '«We were hungry» y «Did you eat?» siguen las reglas.')],
+      ],
+    },
+    practica: {
+      "Paso a paso: wasn't y weren't": ['llena-hueco'],
+      'Paso a paso: poner el pasado': ['pon-verbo'],
+      'Paso a paso: ¿regular o irregular?': ['genero-o-cita'],
+      'Paso a paso: la línea del tiempo': ['linea-tiempo'],
+      'Paso a paso: ordenar lo que pasó': ['pasos-del-proceso'],
+      'Paso a paso: lo dice o se deduce': ['dice-deduce'],
+      'Paso a paso: todas menos una': ['sella-parrafo'],
+    },
+    cierre: 'Was y were, -ed e irregulares, did y didn\'t, y cómo ordenar y comprobar una historia.',
+  });
+}
+;
 //#archivo js/explora-det-icf-lc-bases.js
 // Lecciones muy detalladas del mundo «icf-lc-bases» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para quien
 // casi no sabe nada: cada palabra se explica antes de usarse, antes de cada ejercicio hay un ejemplo resuelto despacio y los
@@ -1383,903 +1981,6 @@
       'Paso a paso: tumbar opciones falsas': ['descarta-prueba'],
     },
     cierre: 'La palabra se prueba en su oración, el referente por género, número y sentido, y toda opción falsa cae con el texto.',
-  });
-}
-;
-//#archivo js/explora-det-icf-ma-azar.js
-// Lecciones muy detalladas del mundo «icf-ma-azar» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para quien
-// casi no sabe nada: cada palabra y cada signo se explican, antes de cada ejercicio hay un «Paso a paso» y los ejercicios van
-// intercalados (`practica`). Ejemplos propios, distintos de los de los ejercicios, el gimnasio y la explicación original.
-{
-  const clip = x => Math.max(0, Math.min(1, x));
-  const ent = x => Math.round(x) || 0;
-  const mez = (a, b, t) => a + (b - a) * clip(t);
-  const mira = (texto, dib, v, alto, momentos, idea) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
-  // El rótulo de una casilla en TeX: el «por», el «entre», el «menos» y el tanto por ciento salen del texto.
-  const tx = t => `$\\text{${t.replace(/%/g, '\\%').replace(/·/g, '}\\cdot\\text{').replace(/÷/g, '}\\div\\text{').replace(/−/g, '}-\\text{')}}$`;
-  const casillas = (texto, filas, fichas, pista, idea) => xpHaz('casillas', texto, { filas: filas.map(([t, r]) => ({ tex: tx(t), r })), fichas, pista }, idea);
-  const toca = (texto, opciones, bien, pista, idea) =>
-    xpHaz('hoja', texto, { modo: 'toca', letras: ['A', 'B', 'C', 'D'].slice(0, opciones.length), meta: bien, paras: opciones.map(o => [o]), pista }, idea);
-  // Fichas con los casilleros en una sola fila.
-  const enFila = (texto, rotulos, fichas, meta, pista, idea) => {
-    const n = rotulos.length, w = Math.min(92, Math.floor(340 / n) - 8);
-    return xpHaz('fichas', texto, { slots: rotulos.map((et, i) => ({ x: 340 * (i + 0.5) / n, y: 36, w, et })), fichas, meta, alto: 80, pista }, idea);
-  };
-  // Un casillero redondeado con su texto en el centro.
-  const caja = (K, x, y, w, h, s, tono = 'fc', cls = '') => K.r(x, y, w, h, tono, 8) + K.t(x + w / 2, y + h / 2 + 5, s, cls);
-  // Renglones de una solución: [rótulo, cuenta, color]; aparecen de a uno (f = cuántos se ven).
-  const tablero = filas => (v, K) => {
-    let h = K.t(170, 20, v.t, 'ta') + K.r(10, 32, 320, filas.length * 40 + 4, 'fn d', 10);
-    filas.forEach(([rot, cuenta, tono], i) => {
-      const y = 38 + i * 40;
-      h += K.f(clip(v.f - i), caja(K, 16, y, 96, 32, rot, 'fc', 's') + caja(K, 118, y, 206, 32, cuenta, tono || 'fa'));
-    });
-    return h + K.t(170, filas.length * 40 + 60, v.r, 'tg');
-  };
-  // Cuatro errores comunes: a la izquierda lo que está mal y a la derecha lo correcto; aparecen de a uno (f1…f4).
-  const errores = (v, K) => {
-    let h = K.t(87, 18, 'así no', 's tf') + K.t(253, 18, 'así sí', 's to');
-    for (let i = 1; i <= 4; i++) {
-      const y = 28 + (i - 1) * 42;
-      h += K.f(v[`f${i}`], caja(K, 6, y, 160, 32, v[`m${i}`], 'ff', 's') + K.l(26, y + 28, 146, y + 28, 'lf') + caja(K, 174, y, 160, 32, v[`b${i}`], 'fo', 's'));
-    }
-    return h;
-  };
-  const cuatro = lista => lista.reduce((o, [m, b], i) => ({ ...o, [`m${i + 1}`]: m, [`b${i + 1}`]: b, [`f${i + 1}`]: 0 }), {});
-  // Puestos en fila: rótulo arriba y, al llegar su turno (k), cuántas opciones tiene cada uno.
-  const puestos = (rotulos, nums) => (v, K) => {
-    const n = rotulos.length, w = Math.min(64, (324 - (n - 1) * 5) / n), x0 = 170 - (n * w + (n - 1) * 5) / 2;
-    let h = '';
-    rotulos.forEach((r, i) => {
-      const x = x0 + i * (w + 5);
-      h += K.t(x + w / 2, 26, r, 's tm') + K.r(x, 36, w, 48, 'fc', 8) + K.f(clip(v.k - i), K.r(x, 36, w, 48, 'fa', 8) + K.t(x + w / 2, 67, nums[i], 'b'));
-      if (i) h += K.f(clip(v.k - i), K.t(x - 2.5, 104, '·', 'b tg'));
-    });
-    return h + K.t(170, 132, v.r, 'b') + K.t(170, 160, v.s, 's tg');
-  };
-  // Tres casillas de una clave: rótulo, lo que cabe y cuántas opciones son.
-  const clave = (rotulos, dentro, nums, ri = -1) => (v, K) => {
-    let h = '';
-    [20, 128, 236].forEach((x, i) => {
-      const f = [v.a, v.b, v.c][i], n = i === ri && v.rep > 0.5 ? nums[0] : nums[i];
-      h += K.t(x + 42, 22, rotulos[i], 's tm') + K.r(x, 32, 84, 40, 'fc', 8) + K.f(v.ej, K.t(x + 42, 57, dentro[i], ''));
-      h += K.f(f, K.r(x + 20, 80, 44, 32, i === 2 ? 'fg' : 'fa', 8) + K.t(x + 42, 102, n, 'b'));
-    });
-    h += K.f(v.b, K.t(116, 102, '·', 'b tg')) + K.f(v.c, K.t(224, 102, '·', 'b tg'));
-    let d = '';
-    for (let i = 0; i < 10; i++) d += K.r(22 + i * 30, 124, 26, 28, 'fa', 6) + K.t(35 + i * 30, 143, i, 's');
-    return h + K.f(v.d, d) + K.t(170, 180, v.r, 'tg') + K.t(170, 206, v.s, 's tm');
-  };
-
-  // ============================================================================================ 1 · sumar o multiplicar
-  const signos1 = (v, K) => {
-    let h = K.t(170, 22, v.t, 'ta');
-    ['banano', 'pera', 'uva', 'galleta', 'galleta'].forEach((n, i) => {
-      const x = [12, 76, 140, 214, 278][i];
-      h += K.f(i < 3 ? v.a : v.b, caja(K, x, 36, 56, 34, n, i < 3 ? 'fa' : 'fg', 's'));
-    });
-    h += K.f(v.q, K.l(282, 72, 330, 34, 'lf gr'));
-    for (let g = 0; g < 3; g++) h += K.f(v.g, K.r(44 + g * 90, 86, 72, 34, 'fc', 12) + K.c(66 + g * 90, 103, 9, 'fA') + K.c(94 + g * 90, 103, 9, 'fA'));
-    return h + K.t(170, 154, v.r, 'b') + K.t(170, 182, v.n, 's tg');
-  };
-  const helado = (v, K) => {
-    let h = caja(K, 10, 14, 78, 36, '4 sabores', 'fa', 's') + caja(K, 104, 14, 78, 36, '2 tamaños', 'fa', 's') + caja(K, 198, 14, 78, 36, v.s > 0.5 ? '5 salsas' : '? salsas', 'fg', 's');
-    h += K.t(96, 38, '·', 'b') + K.t(190, 38, '·', 'b') + K.f(v.tot, K.t(308, 38, '= 40', 'b'));
-    for (let f = 0; f < 5; f++) for (let c = 0; c < 8; c++) {
-      h += K.f(f ? clip(v.k - f) : v.a, K.r(66 + c * 26, 64 + f * 24, 22, 18, f ? 'fg' : 'fa', 4));
-    }
-    return h + K.t(170, 208, v.r, 'tg');
-  };
-  const cosas = (v, K) => {
-    let h = K.t(87, 20, 'las dos cosas: ·', 's to') + K.t(253, 20, 'una sola: +', 's tg');
-    h += K.l(170, 30, 170, 156, 'lm d');
-    h += K.f(v.a, caja(K, 6, 32, 156, 34, 'buñuelo y café', 'fo', 's'));
-    h += K.f(v.b, caja(K, 178, 32, 156, 34, 'buñuelo o café: uno', 'fg', 's'));
-    h += K.f(v.c, caja(K, 6, 74, 156, 34, 'cine hoy y río mañana', 'fo', 's'));
-    h += K.f(v.d, caja(K, 6, 116, 156, 34, 'libro, lápiz y regla', 'fo', 's'));
-    return h + K.t(170, 186, v.r, 'tg');
-  };
-  const caminos = (v, K) => {
-    let h = '';
-    [-16, 0, 16].forEach(d => { h += K.f(v.a, K.pl([[40, 108], [105, 82 + d], [170, 62]], 'la')); });
-    [-26, -13, 0, 13, 26].forEach(d => { h += K.f(v.b, K.pl([[170, 62], [235, 86 + d], [300, 108]], 'lg')); });
-    [150, 170].forEach(y => { h += K.f(v.d, K.pl([[40, 108], [95, y], [245, y], [300, 108]], 'lf')); });
-    h += K.c(40, 108, 9, 'fA') + K.c(170, 62, 9, 'fG') + K.c(300, 108, 9, 'fF');
-    h += K.t(26, 88, 'casa', 's') + K.t(170, 24, 'parque', 's') + K.t(308, 136, 'estadio', 's');
-    h += K.f(v.a, K.t(82, 46, '3 calles', 's ta')) + K.f(v.b, K.t(272, 46, '5 calles', 's tg')) + K.f(v.d, K.t(170, 190, '2 avenidas directas', 's tf'));
-    return h + K.t(170, 216, v.r, 'tg');
-  };
-  const claveRST = clave(['letra', 'otra letra', 'número'], ['R a V', 'R a V', '1 a 3'], ['5', '4', '3'], 1);
-  const clavePar = clave(['rueda 1', 'rueda 2', 'rueda 3'], ['1 a 8', '1 a 8', 'solo pares'], ['8', '8', '4']);
-  const luces = (v, K) => {
-    const n = Math.max(1, ent(v.n)), m = 2 ** n;
-    let h = '';
-    for (let j = 0; j < n; j++) h += K.c(170 - (n - 1) * 17 + j * 34, 36, 12, 'fG');
-    h += K.t(16, 20, `luces: ${n}`, 's tm', 'start');
-    for (let i = 0; i < m; i++) {
-      const x = 40 + (i % 4) * 68, y = 60 + Math.floor(i / 4) * 24;
-      h += K.r(x, y, 58, 20, 'fc', 6);
-      for (let j = 0; j < n; j++) h += K.c(x + 9 + j * 13, y + 10, 5, (i >> j) & 1 ? 'fG' : 'fn');
-    }
-    return h + K.t(170, 180, v.r, 'b') + K.t(170, 210, v.s, 's tg');
-  };
-  const soloLuces = (v, K) => {
-    const n = ent(v.n);
-    let h = K.t(170, 24, 'meta: 128 maneras', 'tg');
-    for (let j = 0; j < n; j++) h += K.c(170 - (n - 1) * 17 + j * 34, 62, 13, 'fG') + K.r(163 - (n - 1) * 17 + j * 34, 76, 14, 10, 'fc', 2);
-    return h;
-  };
-  const siNo = (v, K) => {
-    let h = K.t(170, 22, 'dos preguntas de sí o no', 'ta');
-    ['sí, sí', 'sí, no', 'no, sí', 'no, no'].forEach((s, i) => {
-      const x = 10 + i * 82;
-      h += caja(K, x, 44, 74, 42, s, 'fc') + (i < 3 ? K.f(v.al, caja(K, x, 44, 74, 42, s, 'fo')) : K.f(v.nin, caja(K, x, 44, 74, 42, s, 'ff')));
-    });
-    h += K.f(v.al, K.t(133, 112, 'al menos un sí: 3', 's to')) + K.f(v.nin, K.t(293, 112, 'ningún sí: 1', 's tf'));
-    return h + K.t(170, 146, v.r, 'b') + K.t(170, 176, v.s, 's tg');
-  };
-
-  xpDetalla('icf-ma-azar-1', {
-    antes: [
-      ['Desde cero: casos y signos',
-        mira('Empecemos desde cero. **Contar casos** es averiguar de cuántas **maneras distintas** puede pasar algo. Para eso hay unos **signos**.',
-          signos1, { a: 0, b: 0, g: 0, q: 0, t: 'cada manera distinta es un caso', r: '', n: '' }, 196, [
-            ['Un caso es una de las maneras distintas en que puede pasar algo.', {}],
-            ['Con 3 frutas, escoger una puede pasar de 3 maneras: son 3 casos.', { a: 1, t: '3 frutas: 3 casos' }],
-            ['El signo + se lee «más» y junta: 3 frutas más 2 galletas son 5 cosas.', { b: 1, t: 'juntar', r: '3 + 2 = 5', n: '+ se lee «más»' }, '$3 + 2 = 5$'],
-            ['El punto · se lee «por». Quiere decir grupos iguales: 3 grupos de 2.', { g: 1, t: '3 grupos de 2', r: '3 · 2 = 6', n: '· se lee «por»' }, '$3 \\cdot 2 = 6$'],
-            ['El signo − se lee «menos» y quita: de 5 cosas, si quitas 1, quedan 4.', { g: 0, q: 1, t: 'quitar 1', r: '5 − 1 = 4', n: '− se lee «menos»' }, '$5 - 1 = 4$'],
-            ['El signo ÷ se lee «entre» y deshace el «por»: 6 entre 3 grupos da 2.', { q: 0, g: 1, t: 'repartir', r: '6 ÷ 3 = 2', n: '÷ se lee «entre»' }, '$6 \\div 3 = 2$'],
-            ['El signo = se lee «es igual a»: los dos lados valen lo mismo.', { t: 'los dos lados valen igual', r: '3 · 2 = 6', n: '= se lee «es igual a»' }],
-          ], 'Más junta, por repite grupos, menos quita, entre reparte e igual dice que dos cosas valen lo mismo.'),
-        casillas('Calcula cada cuenta.', [['5 + 8', '13'], ['5 · 8', '40'], ['40 ÷ 5', '8']], ['40', '3', '13', '45', '8'],
-          'Más junta los dos números, por repite grupos y entre reparte en partes iguales.', '5 + 8 = 13, 5 · 8 = 40 y 40 ÷ 5 = 8.')],
-    ],
-    luego: {
-      'Y multiplica': [['Paso a paso: el número que falta',
-        mira('Un helado lleva **sabor, tamaño y salsa**. Con 4 sabores y 2 tamaños salen **40** helados. ¿Cuántas **salsas** hay?',
-          helado, { a: 0, k: 1, s: 0, tot: 0, r: 'tres decisiones seguidas' }, 224, [
-            ['Armar el helado son tres decisiones, y todas se hacen: se multiplica.', {}],
-            ['Primero lo que ya se sabe: 4 sabores por 2 tamaños son 8 parejas.', { a: 1, r: '4 · 2 = 8' }, '$4 \\cdot 2 = 8$'],
-            ['El problema dice que en total salen 40 helados distintos.', { tot: 1, r: 'en total: 40 helados' }],
-            ['Cada salsa repite las 8 parejas una vez más: aquí van dos tandas.', { k: 2, r: 'una tanda de 8 por cada salsa' }],
-            ['Falta el número que por 8 da 40. Se halla dividiendo: 40 entre 8.', { r: '8 · ? = 40' }, '$40 \\div 8 = 5$'],
-            ['Caben justo 5 tandas: hay 5 salsas.', { k: 5, s: 1, r: '40 ÷ 8 = 5 salsas' }],
-            ['Comprueba multiplicando las tres decisiones: 4 por 2 por 5 son 40.', { r: '4 · 2 · 5 = 40' }, '$4 \\cdot 2 \\cdot 5 = 40$'],
-          ], 'Multiplica lo que conoces y divide el total entre ese resultado: sale la decisión que falta.'),
-        enFila('Una bicicleta lleva **5** colores, **3** sillas y varios tipos de llanta: hay **45** modelos. Pon colores por sillas y las llantas.',
-          ['color · silla', 'llantas'], ['8', '3', '40', '15', '5'], ['15', '3'],
-          'Primero multiplica lo que conoces. Luego busca el número que por ese resultado da el total.', '$5 \\cdot 3 = 15$ y $45 \\div 15 = 3$.')],
-      ],
-      'O suma': [
-        ['Paso a paso: ¿una cosa o varias?',
-          mira('Antes de hacer la cuenta, lee la situación y pregunta: ¿al final hago **las dos cosas** o escojo **una sola**?',
-            cosas, { a: 0, b: 0, c: 0, d: 0, r: '¿las dos o una sola?' }, 196, [
-              ['La clave no está en los números, sino en lo que se hace con ellos.', {}],
-              ['Llevarse un buñuelo y un café son dos elecciones: se multiplica.', { a: 1, r: 'dos elecciones: ·' }],
-              ['Pedir un solo producto, buñuelo o café, es una elección: se suma.', { b: 1, r: 'una elección: +' }],
-              ['Si pasan en días distintos, igual son dos elecciones: se multiplica.', { c: 1, r: 'dos días, dos elecciones' }],
-              ['Tres elecciones seguidas también se multiplican, una tras otra.', { d: 1, r: 'tres elecciones: · y ·' }],
-              ['No cuentes cuántas cosas se nombran: cuenta con cuántas te quedas.', { r: '¿con cuántas me quedo?' }],
-            ], 'Si se hacen todas las elecciones, se multiplica; si se toma una sola entre varios grupos, se suma.'),
-          toca('Toca las **dos** situaciones en que los números se **multiplican**.',
-            ['Donar un solo juguete: un balón o un trompo', 'Elegir una camiseta y unos tenis', 'Pedir una sola bebida: un jugo o una gaseosa', 'Ir al museo temprano y al parque en la tarde'],
-            [1, 3], 'En dos de ellas al final se tienen dos cosas o se hacen dos planes.', 'Camiseta y tenis, museo y parque: dos elecciones en cada una.')],
-        ['Paso a paso: caminos con paradas',
-          mira('Un viaje puede tener **tramos**: pedazos de camino que se recorren uno después del otro. ¿Cuántas maneras hay de llegar?',
-            caminos, { a: 0, b: 0, d: 0, r: 'de la casa al estadio' }, 224, [
-              ['Hay que ir de la casa al estadio. En la mitad queda un parque.', {}],
-              ['De la casa al parque hay 3 calles. Del parque al estadio, 5.', { a: 1, b: 1, r: 'dos tramos seguidos' }],
-              ['Pasando por el parque se hacen los dos tramos: 3 por 5 son 15.', { r: 'por el parque: 3 · 5 = 15' }, '$3 \\cdot 5 = 15$'],
-              ['También hay 2 avenidas que van directo, sin pasar por el parque.', { d: 1, r: 'directo: 2' }],
-              ['En un viaje se va por el parque o directo, no por ambos: se suma.', { r: 'uno u otro: se suma' }],
-              ['En total hay 15 más 2: 17 maneras de llegar.', { r: '15 + 2 = 17 maneras' }, '$15 + 2 = 17$'],
-            ], 'Tramos seguidos se multiplican; caminos entre los que se escoge se suman.'),
-          enFila('Del colegio a la biblioteca: pasando por la plaza hay **4** calles y luego **3**; directo hay **6**. Pon cada cantidad y el total.',
-            ['por la plaza', 'directo', 'en total'], ['7', '6', '72', '18', '12', '13'], ['12', '6', '18'],
-            'Por la plaza se recorren los dos tramos. Al final escoges un lado u otro.', '$4 \\cdot 3 = 12$, directo 6 y $12 + 6 = 18$.')],
-        ['Paso a paso: casillas sin repetir',
-          mira('Una **clave** se cuenta casilla por casilla: se escribe cuántas opciones caben en cada una y luego se **multiplica**.',
-            claveRST, { a: 0, b: 0, c: 0, d: 0, ej: 0, rep: 0, r: 'una casilla por cada decisión', s: '' }, 218, [
-              ['Cada casilla de la clave es una decisión, y todas se llenan.', {}],
-              ['Dígitos son los signos 0, 1, 2 y así hasta 9. Con el cero son diez.', { d: 1, r: 'del 0 al 9 hay 10 dígitos' }],
-              ['Ejemplo: dos letras distintas entre R, S, T, U y V, y un número del 1 al 3.', { d: 0, ej: 1, r: 'qué cabe en cada casilla' }],
-              ['En la primera caben 5 letras. «Distintas» prohíbe repetir: en la segunda quedan 4.', { a: 1, b: 1, r: 'primero 5 y después 4' }],
-              ['El número no choca con las letras: tiene sus 3 opciones.', { c: 1, r: 'número: 3' }],
-              ['Se multiplican las tres casillas: 5 por 4 por 3 son 60 claves.', { r: '5 · 4 · 3 = 60 claves' }, '$5 \\cdot 4 \\cdot 3 = 60$'],
-              ['Si dijera «se pueden repetir», la segunda tendría otra vez 5.', { rep: 1, r: 'repitiendo: 5 en la segunda', s: 'lee si deja repetir' }],
-            ], 'Una casilla por decisión; sin repetir, la siguiente casilla del mismo tipo tiene una opción menos.'),
-          enFila('Un casillero usa dos letras **distintas** entre M, N, P, Q, R, S y T, y un número del 1 al 4. Pon cada casilla y el total.',
-            ['letra', 'otra', 'número', 'claves'], ['196', '6', '4', '17', '168', '7', '49'], ['7', '6', '4', '168'],
-            'Cuenta las letras de la lista. La segunda no puede copiar a la primera; el número va aparte.', '$7 \\cdot 6 \\cdot 4 = 168$ claves.')],
-        ['Paso a paso: duplicar y duplicar',
-          mira('Cada **luz** puede estar prendida o apagada. ¿De cuántas maneras puede quedar un grupo de luces?',
-            luces, { n: 1, r: '1 luz: 2 maneras', s: 'prendida o apagada' }, 224, [
-              ['Con una sola luz hay 2 maneras: apagada o prendida.', {}],
-              ['Con dos luces, cada estado de una va con cada estado de la otra.', { n: 2, r: '2 · 2 = 4', s: '4 maneras' }, '$2 \\cdot 2 = 4$'],
-              ['Con tres, las 4 de antes salen con la nueva apagada y con ella prendida.', { n: 3, r: '2 · 2 · 2 = 8', s: '8 maneras' }, '$4 \\cdot 2 = 8$'],
-              ['Cada luz nueva duplica, o sea multiplica por 2, lo que había.', { s: 'cada luz: el doble' }],
-              ['2 · 2 · 2 se escribe corto 2³. El numerito dice cuántos doses se multiplican.', { r: '2³ = 8', s: '2³ es 2 · 2 · 2' }, '$2^3 = 8$'],
-              ['Al revés: si hay 16 maneras, se multiplicaron cuatro doses. Son 4 luces.', { n: 4, r: '2⁴ = 16: son 4 luces', s: '2 · 2 · 2 · 2 = 16' }, '$2^4 = 16$'],
-            ], 'Para saber cuántas luces hay, multiplica doses hasta llegar al total y cuenta cuántos usaste.'),
-          xpHaz('dibujo', 'Un tablero de luces puede quedar de **128** maneras. Mueve el control hasta las **luces** que tiene.',
-            { dib: soloLuces, v: { n: 1 }, metas: { n: 7 }, alto: 172, manijas: [{ k: 'n', min: 1, max: 9, paso: 1, et: 'luces' }],
-              dice: () => 'Cada luz nueva duplica las maneras.', pista: 'Empieza en 2 con una luz y ve doblando; cuenta las luces que gastas hasta la meta.' },
-            'Siete doses multiplicados dan 128: son 7 luces.')],
-        ['Paso a paso: una casilla con regla',
-          mira('A veces **una casilla** trae su propia regla. Esa casilla pierde opciones y las demás quedan **igual**.',
-            clavePar, { a: 0, b: 0, c: 0, d: 0, ej: 0, rep: 0, r: 'tres ruedas con números', s: '' }, 218, [
-              ['Un candado tiene tres ruedas con los números del 1 al 8.', { ej: 1 }],
-              ['La regla de este candado: la última rueda solo acepta números pares.', { r: 'la regla es de la última', s: 'pares: 2, 4, 6 y 8' }],
-              ['La primera y la segunda no tienen regla: cada una tiene 8 opciones.', { a: 1, b: 1, r: 'sin regla: 8 y 8' }],
-              ['La última se queda con 2, 4, 6 y 8: son 4 opciones.', { c: 1, r: 'con regla: 4' }],
-              ['Se permite repetir, así que usar un número no le quita nada a otra rueda.', { r: 'repetir permitido', s: 'no se resta nada más' }],
-              ['Se multiplica rueda por rueda: 8 por 8 por 4 son 256 claves.', { r: '8 · 8 · 4 = 256 claves' }, '$8 \\cdot 8 \\cdot 4 = 256$'],
-              ['Otra regla común, «no puede ser 0», quita una sola opción a esa casilla.', { s: '«no puede ser 0»: una menos' }],
-            ], 'Primero mira qué casilla tiene regla, cuenta sus opciones y después multiplica todas.'),
-          casillas('Dos ruedas del 1 al 7, se puede repetir, y la **segunda** solo acepta **impares**. Completa.',
-            [['opciones de la primera', '7'], ['opciones de la segunda', '4'], ['claves en total', '28']], ['4', '49', '28', '3', '7', '11'],
-            'Cuenta los impares uno por uno: 1, 3 y los que siguen. La primera rueda no tiene regla.', 'La segunda tiene 1, 3, 5 y 7: $7 \\cdot 4 = 28$.')],
-      ],
-      'Más difícil: al menos uno': [['Errores que quitan puntos',
-        mira('Estos son los **cuatro errores** más comunes al contar casos. Míralos despacio.',
-          errores, cuatro([['sumar dos elecciones', 'multiplicarlas'], ['repetir si es distinto', 'quitar esa opción'], ['sumar y no restar', 'quitar los de ambos'], ['pasar del total', 'revisar el doble']]), 196, [
-            ['Error 1: sumar cuando se hacen dos elecciones. Ahí se multiplica.', { f1: 1 }],
-            ['Error 2: contar igual las casillas cuando el enunciado dice «distintos».', { f2: 1 }],
-            ['Error 3: sumar dos grupos sin restar a quienes están en los dos.', { f3: 1 }],
-            ['Error 4: dar un resultado mayor que todo lo que había. Algo se contó dos veces.', { f4: 1 }],
-            ['Con las cifras 1, 2, 3 y 4, dos distintas dan 4 por 3: son 12 y no 16.', {}, '$4 \\cdot 3 = 12$'],
-            ['Si dos grupos comparten gente, resta los repetidos una sola vez.', {}],
-          ], 'Revisa si son dos elecciones o una, si se puede repetir y si alguien quedó contado dos veces.'),
-        casillas('De **45** clientes, **28** compraron pan, **21** leche y **9** las dos cosas. Completa.',
-          [['solo pan', '19'], ['solo leche', '12'], ['ninguna de las dos', '5']], ['5', '28', '19', '4', '12'],
-          'A cada grupo quítale los que están en ambos. Después mira cuántos clientes faltan por contar.', '$28 - 9 = 19$, $21 - 9 = 12$ y $45 - 19 - 12 - 9 = 5$.')],
-      ],
-    },
-    previo: {
-      'Más difícil: al menos uno': [['Antes: alguno y ninguno',
-        mira('Pronto saldrá la frase «**al menos uno**». Entendamos qué quiere decir y cuál es su **contrario**.',
-          siNo, { al: 0, nin: 0, r: '4 formas de responder', s: '2 · 2 = 4' }, 188, [
-            ['Dos preguntas de sí o no se pueden responder de 2 por 2 maneras.', {}, '$2 \\cdot 2 = 4$'],
-            ['«Al menos uno» quiere decir uno o más: con uno ya se cumple.', { al: 1, r: 'al menos un sí', s: 'uno, dos o más' }],
-            ['Las tres primeras tienen al menos un «sí», aunque una tenga dos.', { r: '3 tienen algún sí' }],
-            ['Lo contrario es «ninguno»: ni un solo «sí». Solo la última cumple eso.', { nin: 1, r: 'ningún sí: no, no', s: 'el contrario' }],
-            ['Juntas completan todo: las 4 formas menos la de ningún «sí» dejan 3.', { r: '4 − 1 = 3', s: 'todas − ninguno' }, '$4 - 1 = 3$'],
-          ], '«Al menos uno» y «ninguno» son contrarios: juntos completan todos los casos.'),
-        enFila('Ahora son **tres** preguntas de sí o no. Pon cuántas formas hay, cuántas sin ningún «sí» y cuántas con **al menos uno**.',
-          ['formas', 'ningún sí', 'algún sí'], ['6', '1', '7', '9', '8', '3'], ['8', '1', '7'],
-          'Cada pregunta nueva duplica las formas. Solo una forma es toda de «no».', '$2 \\cdot 2 \\cdot 2 = 8$, una es toda de «no» y $8 - 1 = 7$.')],
-      ],
-    },
-    practica: {
-      'Paso a paso: el número que falta': ['arbol-ramas'],
-      'Paso a paso: ¿una cosa o varias?': ['se-multiplica'],
-      'Paso a paso: caminos con paradas': ['rutas-tramos'],
-      'Paso a paso: casillas sin repetir': ['placa-casillas'],
-      'Paso a paso: duplicar y duplicar': ['interruptores'],
-      'Paso a paso: una casilla con regla': ['completa-solucion'],
-      'Errores que quitan puntos': ['caza-error'],
-    },
-    cierre: 'Contar casillas, multiplicar elecciones seguidas, sumar caminos aparte y restar lo que se contó dos veces.',
-  });
-
-  // ============================================================================================ 2 · permutaciones y combinaciones
-  const oficios = (v, K) => {
-    let h = '';
-    [105, 235].forEach((x, i) => { h += K.r(x - 42, 104, 84, 44, 'fc', 10) + K.t(x, 166, i ? 'trapea' : 'barre', 's tm'); });
-    for (let i = 0; i < 5; i++) {
-      const t = i === 0 ? clip(v.a) : i === 1 ? clip(v.b) : 0, x = mez(70 + i * 50, i ? 235 : 105, t), y = mez(36, 126, t);
-      h += K.c(x, y, 15, i === 0 ? 'fa' : i === 1 ? 'fg' : 'fc') + K.t(x, y + 5, i + 1, '');
-    }
-    h += K.f(v.a, K.t(105, 92, '5 opciones', 's ta')) + K.f(v.b, K.t(235, 92, '4 opciones', 's tg'));
-    return h + K.t(170, 196, v.r, 'tg');
-  };
-  const siete = puestos(['1.º', '2.º', '3.º', '4.º', '5.º', '6.º', '7.º'], ['7', '6', '5', '4', '3', '2', '1']);
-  const cuadros = puestos(['lugar 1', 'lugar 2', 'lugar 3', 'lugar 4'], ['8', '7', '6', '5']);
-  const prueba = (v, K) => {
-    const ficha = (x, y, s, tono) => caja(K, x - 34, y - 14, 68, 28, s, tono, 's');
-    let h = K.t(90, 18, 'presidente', 's tm') + K.t(250, 18, 'vocero', 's tm') + K.r(48, 26, 84, 40, 'fc', 8) + K.r(208, 26, 84, 40, 'fc', 8);
-    const a = clip(v.a), b = clip(v.b), salto = Math.sin(Math.PI * a) * 12;
-    h += ficha(mez(90, 250, a), 46 - salto, 'Ana', 'fa') + ficha(mez(250, 90, a), 46 + salto, 'Luis', 'fg');
-    h += K.f(v.va, K.t(170, 86, 'al cambiar: otro resultado', 's tf'));
-    const s2 = Math.sin(Math.PI * b) * 12;
-    h += K.r(70, 100, 200, 52, 'fc', 24) + ficha(mez(120, 220, b), 126 - s2, 'atlas', 'fa') + ficha(mez(220, 120, b), 126 + s2, 'novela', 'fg');
-    h += K.f(v.vb, K.t(170, 176, 'al cambiar: llevas lo mismo', 's to'));
-    return h + K.t(170, 206, v.r, 'tg');
-  };
-  const premios = (v, K) => {
-    let h = '';
-    const usados = [v.a, v.b, v.c].filter(x => x > 0.5).length;
-    for (let i = 0; i < 9; i++) h += K.c(34 + i * 34, 34, 14, i < usados ? 'fn d' : 'fa') + K.t(34 + i * 34, 39, i + 1, 's');
-    [[v.a, 80, '9', '1.º premio', 'fg'], [v.b, 170, '8', '2.º premio', 'fa'], [v.c, 260, '7', '3.º premio', 'ff']].forEach(([f, x, n, rot, tono]) => {
-      h += K.r(x - 36, 74, 72, 48, 'fc', 8) + K.f(f, K.r(x - 36, 74, 72, 48, tono, 8) + K.t(x, 105, n, 'b')) + K.t(x, 140, rot, 's tm');
-    });
-    h += K.f(v.b, K.t(125, 105, '·', 'b')) + K.f(v.c, K.t(215, 105, '·', 'b'));
-    return h + K.t(170, 168, v.r, 'b') + K.t(170, 196, v.s, 's tg');
-  };
-  const buscar = tablero([['la meta', '132 maneras', 'fg'], ['10 personas', '10 · 9 = 90: falta', 'ff'], ['11 personas', '11 · 10 = 110: falta', 'ff'], ['12 personas', '12 · 11 = 132: es', 'fo']]);
-  const veces = tablero([['2 personas', '2 · 1 = 2 órdenes'], ['3 personas', '3 · 2 · 1 = 6 órdenes'], ['4 personas', '4 · 3 · 2 · 1 = 24 órdenes'], ['los grupos', 'con orden ÷ veces', 'fo']]);
-  const juntar = (v, K) => {
-    let h = K.t(170, 20, '9 poemas, se publican 3', 'ta') + K.f(v.a, K.t(170, 48, 'con orden: 9 · 8 · 7 = 504', ''));
-    ['PQR', 'PRQ', 'QPR', 'QRP', 'RPQ', 'RQP'].forEach((s, i) => { h += K.f(clip(v.b * 6 - i), caja(K, 13 + i * 53, 62, 49, 28, s, v.c > 0.5 ? 'fa' : 'fc', 's')); });
-    h += K.f(v.c, `<rect class="xl lg d gr" x="7" y="56" width="327" height="40" rx="14"/>` + K.t(170, 116, 'los mismos 3 poemas: 6 veces', 's tg'));
-    h += K.f(v.d, K.t(170, 150, '504 ÷ 6 = 84', 'b to'));
-    return h + K.t(170, 180, v.r, 's tm');
-  };
-
-  xpDetalla('icf-ma-azar-2', {
-    antes: [
-      ['Desde cero: puestos y decisiones',
-        mira('Empecemos desde cero. Un **puesto** es un lugar que hay que llenar: una silla, un cargo o una posición en una fila.',
-          oficios, { a: 0, b: 0, r: 'dos puestos por llenar' }, 210, [
-            ['Aquí hay 5 voluntarios y dos puestos: quien barre y quien trapea.', {}],
-            ['Llenar un puesto es tomar una decisión: ¿quién va ahí?', { r: 'un puesto, una decisión' }],
-            ['Para barrer sirve cualquiera: hay 5 opciones.', { a: 1, r: 'primero: 5 opciones' }],
-            ['Para trapear quedan 4, porque quien barre ya está ocupado.', { b: 1, r: 'después: 4 opciones' }],
-            ['Son decisiones seguidas, así que se multiplican con el punto, «por».', { r: '5 · 4' }],
-            ['5 por 4 son 20 maneras de repartir los dos oficios.', { r: '5 · 4 = 20 maneras' }, '$5 \\cdot 4 = 20$'],
-            ['Como nadie ocupa dos puestos, las opciones bajan de una en una.', { r: 'nadie repite: baja de a 1' }],
-          ], 'Cada puesto es una decisión; si nadie repite, el siguiente tiene una opción menos.'),
-        casillas('Entre **12** personas se eligen quien cocina y quien lava, y nadie hace las dos cosas. Completa.',
-          [['opciones para cocinar', '12'], ['opciones para lavar', '11'], ['maneras en total', '132']], ['144', '11', '132', '23', '12'],
-          'Después de elegir a quien cocina, esa persona ya no está disponible.', '$12 \\cdot 11 = 132$ maneras.')],
-    ],
-    luego: {
-      'Desde cero: ordenar en fila': [['Paso a paso: la fila completa',
-        mira('Cuando se acomodan **todas** las cosas en fila, hay tantos puestos como cosas. Llenemos **7** puestos despacio.',
-          siete, { k: 0, r: '7 cuadernos, 7 puestos', s: '' }, 172, [
-            ['Hay 7 cuadernos distintos y un estante con 7 puestos.', {}],
-            ['En el primer puesto sirven los 7; en el segundo, los 6 que quedan.', { k: 2, r: '7 y luego 6' }],
-            ['Siguen 5, 4, 3 y 2: cada puesto gasta un cuaderno.', { k: 6, r: 'baja de uno en uno' }],
-            ['En el último queda 1: solo hay una manera de llenarlo.', { k: 7, r: 'el último: 1' }],
-            ['Se multiplica por partes: 42, luego 210, 840 y 2 520.', { r: '7 · 6 = 42, 42 · 5 = 210', s: '210 · 4 = 840, 840 · 3 = 2 520' }],
-            ['Por 2 da 5 040, y multiplicar por 1 no cambia nada.', { r: '2 520 · 2 = 5 040', s: 'por 1 queda igual' }, '$2\\,520 \\cdot 2 = 5\\,040$'],
-            ['A toda esa cadena se le llama 7 factorial y se escribe 7!.', { r: '7! = 5 040', s: 'se lee «7 factorial»' }, '$7! = 5\\,040$'],
-          ], 'En una fila con todas las cosas se multiplica desde la cantidad que hay hasta llegar a 1.'),
-        enFila('**Seis** bailarines entran en fila, uno por puesto. ¿Cuántas opciones quedan en el **tercer** puesto y en el **último**?',
-          ['tercer puesto', 'último'], ['6', '1', '3', '4', '2'], ['4', '1'],
-          'Ve restando: antes del tercero ya pasaron dos bailarines.', 'Para el tercero quedan 4 y para el último, 1.')],
-      ],
-      '¿Importa el orden?': [['Paso a paso: la prueba del cambio',
-        mira('Para saber si **importa el orden** hay una prueba: arma un resultado, **cambia dos de lugar** y compara.',
-          prueba, { a: 0, b: 0, va: 0, vb: 0, r: 'cambia dos y compara' }, 220, [
-            ['Primer caso: Ana queda de presidenta y Luis de vocero.', {}],
-            ['Cambiemos: ahora preside Luis y habla Ana. Es otro resultado.', { a: 1, va: 1, r: 'otro resultado' }],
-            ['Entonces el orden importa: hay cargos o puestos distintos.', { r: 'cargos distintos: importa' }],
-            ['Segundo caso: sacas de la biblioteca un atlas y una novela. Cambiémoslos.', { r: 'ahora, los libros' }],
-            ['Te llevas exactamente los mismos libros: no pasó nada nuevo.', { b: 1, vb: 1, r: 'el mismo resultado' }],
-            ['Cuando todos cumplen el mismo papel, el orden no importa.', { r: 'mismo papel: no importa' }],
-            ['Palabras como «turno» o «puesto» avisan, pero haz siempre el cambio.', { r: 'ante la duda, cambia' }],
-          ], 'Si al cambiar dos de lugar sale algo distinto, importa; si queda igual, no importa.'),
-        toca('Toca las **dos** situaciones en que el orden **sí** importa.',
-          ['Repartir los turnos del lunes y del martes', 'Dos vecinos que cargan juntos una mesa', 'Fijar a qué pueblo se va primero y a cuál después', 'Tres colores de témpera para llevar a clase'],
-          [0, 2], 'Cambia dos de lugar en cada una y mira si alguien nota la diferencia.', 'Cambiar los turnos o el recorrido da otro resultado.')],
-      ],
-      'Con orden': [
-        ['Paso a paso: tres premios distintos',
-          mira('**Nueve** poemas compiten por tres premios distintos. Solo hay **3** puestos: no se llenan los demás.',
-            premios, { a: 0, b: 0, c: 0, r: '9 poemas, 3 premios', s: '' }, 208, [
-              ['Hay primero, segundo y tercer premio. Los otros poemas no reciben nada.', {}],
-              ['Para el primer premio sirven los 9 poemas.', { a: 1, r: '9' }],
-              ['Para el segundo quedan 8: el que ganó ya no puede repetir.', { b: 1, r: '9 · 8' }],
-              ['Para el tercero quedan 7.', { c: 1, r: '9 · 8 · 7' }],
-              ['9 por 8 son 72, y 72 por 7 son 504 maneras.', { r: '9 · 8 · 7 = 504', s: '72 · 7 = 504' }, '$9 \\cdot 8 \\cdot 7 = 504$'],
-              ['Se para en tres números porque son tres premios: no se baja hasta 1.', { s: 'tres premios, tres números' }],
-              ['Y no se divide: si dos poemas cambian de premio, el resultado es otro.', { s: 'con premios no se divide' }],
-            ], 'Con orden, multiplica tantos números como puestos haya, bajando de uno en uno.'),
-          enFila('**Seis** danzas compiten por **cuatro** premios distintos. Pon las opciones de cada premio y el total.',
-            ['1.º', '2.º', '3.º', '4.º', 'total'], ['18', '5', '360', '3', '6', '120', '4'], ['6', '5', '4', '3', '360'],
-            'Son tantos números como premios, y cada premio entregado deja una danza menos.', '$6 \\cdot 5 \\cdot 4 \\cdot 3 = 360$ maneras.')],
-        ['Paso a paso: hallar cuántos eran',
-          mira('Ahora **al revés**: se sabe cuántas maneras hay de elegir **monitor y secretario**, y falta saber cuántas personas son.',
-            buscar, { f: 0, t: 'monitor y secretario', r: '' }, 232, [
-              ['Son dos cargos distintos, así que no se divide nada.', {}],
-              ['Hay 132 maneras. El total es un número por el que le sigue hacia abajo.', { f: 1, r: 'personas · (una menos)' }],
-              ['Probemos con 10 personas: 10 por 9 son 90. Se queda corto.', { f: 2, r: 'hay que subir' }, '$10 \\cdot 9 = 90$'],
-              ['Con 11 personas: 11 por 10 son 110. Todavía falta.', { f: 3 }, '$11 \\cdot 10 = 110$'],
-              ['Con 12 personas: 12 por 11 son 132. Justo la meta.', { f: 4, r: 'son 12 personas' }, '$12 \\cdot 11 = 132$'],
-              ['La respuesta es la cantidad de personas, el número mayor de la cuenta.', { r: 'respuesta: 12' }],
-            ], 'Busca dos números seguidos que multiplicados den el total; el mayor es la cantidad de personas.'),
-          enFila('Hay **182** maneras de elegir capitán y suplente. Pon cuántas **personas** son y cuántas quedan para **suplente**.',
-            ['personas', 'para suplente'], ['12', '13', '91', '14', '180'], ['14', '13'],
-            'Prueba con números mayores que 12 y multiplica cada uno por el anterior.', '$14 \\cdot 13 = 182$.')],
-      ],
-      'Sin orden se divide': [
-        ['Paso a paso: grupos sin cargos',
-          mira('Ahora de **9** poemas se escogen **3** para publicar, **sin premios**. Se hace en tres pasos.',
-            juntar, { a: 0, b: 0, c: 0, d: 0, r: 'sin premios: el orden no importa' }, 192, [
-              ['Los tres elegidos reciben lo mismo: es un grupo sin orden.', {}],
-              ['Paso 1: cuenta como si importara el orden: 9 por 8 por 7, son 504.', { a: 1, r: 'paso 1: con orden' }, '$9 \\cdot 8 \\cdot 7 = 504$'],
-              ['Mira los poemas P, Q y R: en esa cuenta salieron en 6 órdenes.', { b: 1, r: 'paso 2: los repetidos' }],
-              ['Pero son el mismo grupo. Tres cosas se ordenan de 3 · 2 · 1 maneras.', { c: 1, r: '3 · 2 · 1 = 6' }, '$3 \\cdot 2 \\cdot 1 = 6$'],
-              ['Paso 3: como cada grupo se contó 6 veces, divide 504 entre 6.', { d: 1, r: 'paso 3: dividir' }, '$504 \\div 6 = 84$'],
-              ['Son 84 grupos. Ojo: se divide entre 6, no entre 3.', { r: 'entre 6, no entre 3' }],
-            ], 'Cuenta con orden, halla en cuántos órdenes sale un mismo grupo y divide.'),
-          enFila('De **13** láminas se escogen **2** para regalar juntas. Pon las parejas con orden, las veces que se repite cada una y los grupos.',
-            ['con orden', 'se repite', 'grupos'], ['26', '2', '312', '78', '156', '13'], ['156', '2', '78'],
-            'Dos láminas se pueden nombrar empezando por cualquiera de las dos.', '$13 \\cdot 12 = 156$ y $156 \\div 2 = 78$.')],
-        ['Paso a paso: escribir la solución',
-          mira('Una solución se escribe por renglones. Primero lee si el enunciado pide **decidir el orden** de lo que se escoge.',
-            cuadros, { k: 0, r: 'de 8 cuadros, 4 en fila', s: '' }, 172, [
-              ['De 8 cuadros se escogen 4 y se cuelgan en orden en una pared.', {}],
-              ['Como se decide qué va en cada lugar, el orden importa.', { s: 'importa: no se divide' }],
-              ['Primer renglón: para el primer lugar hay 8 opciones.', { k: 1, r: 'primer lugar: 8' }],
-              ['Segundo renglón: para los siguientes quedan 7, luego 6 y luego 5.', { k: 4, r: 'después: 7, 6 y 5' }],
-              ['Último renglón: se multiplican los cuatro y salen 1 680.', { r: '8 · 7 · 6 · 5 = 1 680' }, '$8 \\cdot 7 \\cdot 6 \\cdot 5 = 1\\,680$'],
-              ['No se divide: los mismos 4 cuadros en otro orden forman otra pared.', { s: 'otro orden, otra pared' }],
-            ], 'Si se pide el orden, escribe las opciones de cada lugar, multiplícalas y no dividas.'),
-          casillas('De **16** fotos se escogen una para la portada y otra para la contraportada. Completa.',
-            [['opciones para la portada', '16'], ['opciones para la otra', '15'], ['maneras en total', '240']], ['120', '15', '240', '16', '31'],
-            'Portada y contraportada son lugares distintos. La foto usada ya no se repite.', '$16 \\cdot 15 = 240$, sin dividir.')],
-      ],
-      'Más difícil: filas con condiciones': [['Errores que quitan puntos',
-        mira('Estos son los **cuatro errores** más comunes al contar órdenes y grupos.',
-          errores, cuatro([['sumar los puestos', 'multiplicarlos'], ['repetir a una persona', 'una opción menos'], ['dividir con cargos', 'solo si no hay orden'], ['no dividir en grupos', 'quitar repetidos']]), 196, [
-            ['Error 1: sumar las opciones de los puestos. Se multiplican.', { f1: 1 }],
-            ['Error 2: dejar que una misma persona llene dos puestos.', { f2: 1 }],
-            ['Error 3: dividir cuando hay cargos o premios distintos.', { f3: 1 }],
-            ['Error 4: contar parejas sin cargos como si hubiera orden.', { f4: 1 }],
-            ['Con 18 personas, jefe y ayudante no son 18 + 17: son 18 por 17.', {}, '$18 \\cdot 17 = 306$'],
-            ['Antes de dividir, cambia dos de lugar: si sale otra cosa, no dividas.', {}],
-          ], 'Pregunta siempre si importa el orden: de eso depende que se divida o no.'),
-        casillas('Hay **20** personas. Compara: elegir **capitán y suplente**, o elegir **dos que carguen juntos**.',
-          [['capitán y suplente', '380'], ['dos que cargan juntos', '190']], ['39', '190', '400', '380', '760'],
-          'En un caso cambiar los nombres da otro resultado; en el otro, no.', '$20 \\cdot 19 = 380$ y, sin orden, $380 \\div 2 = 190$.')],
-      ],
-    },
-    previo: {
-      'Sin orden se divide': [['Antes: veces repetidas',
-        mira('Para contar **grupos** hay que usar **÷**, que se lee «entre», y saber en cuántos órdenes sale un mismo grupo.',
-          veces, { f: 0, t: 'un mismo grupo, varios órdenes', r: '' }, 232, [
-            ['Dividir es repartir en montones iguales: 12 fichas de a 2 son 6 montones.', {}, '$12 \\div 2 = 6$'],
-            ['Una pareja, Sol y Luz, se puede nombrar de 2 maneras.', { f: 1 }, '$2 \\cdot 1 = 2$'],
-            ['Tres personas se pueden nombrar de 6 maneras distintas.', { f: 2 }, '$3 \\cdot 2 \\cdot 1 = 6$'],
-            ['Con cuatro personas ya son 24 maneras de nombrar el mismo grupo.', { f: 3 }, '$4 \\cdot 3 \\cdot 2 \\cdot 1 = 24$'],
-            ['Si cuentas con orden, cada grupo aparece todas esas veces.', { r: 'cada grupo sale repetido' }],
-            ['Para contar grupos, divide la cuenta con orden entre las veces repetidas.', { f: 4, r: 'así quedan los grupos' }],
-          ], 'Un grupo de 2 se repite 2 veces; de 3, 6 veces; de 4, 24 veces.'),
-        casillas('Calcula cada cuenta.', [['5 · 4 · 3 · 2 · 1', '120'], ['60 ÷ 2', '30'], ['72 ÷ 6', '12']], ['30', '15', '120', '12', '66', '20'],
-          'La primera es una cadena que baja de uno en uno. Las otras reparten en montones iguales.', '120 órdenes; 60 ÷ 2 = 30 y 72 ÷ 6 = 12.')],
-      ],
-    },
-    practica: {
-      'Paso a paso: la fila completa': ['fila-factorial'],
-      'Paso a paso: la prueba del cambio': ['orden-no-importa'],
-      'Paso a paso: tres premios distintos': ['podio-puestos'],
-      'Paso a paso: hallar cuántos eran': ['cuantos-candidatos'],
-      'Paso a paso: grupos sin cargos': ['divide-ordenes'],
-      'Paso a paso: escribir la solución': ['completa-solucion'],
-      'Errores que quitan puntos': ['caza-error'],
-    },
-    cierre: 'Llenar puestos, probar si el orden importa, multiplicar bajando y dividir los grupos repetidos.',
-  });
-
-  // ============================================================================================ 3 · probabilidad simple
-  const partes = (v, K) => {
-    const n = Math.max(1, ent(v.n)), w = 280 / n;
-    let h = K.t(170, 20, 'una barra en partes iguales', 's tm');
-    for (let i = 0; i < n; i++) h += K.r(30 + i * w, 32, w - 3, 42, i < ent(v.k) ? 'fA' : 'fc', 6);
-    return h + K.t(170, 106, v.a, 'b') + K.t(170, 138, v.b, 'ta') + K.t(170, 166, v.c, 's tg');
-  };
-  const escala = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 20; i++) h += K.f(v.d, K.c(44 + (i % 10) * 28, 24 + Math.floor(i / 10) * 26, 10, i < ent(v.k) ? 'fG' : 'fc'));
-    h += K.l(30, 112, 310, 112, 'gr');
-    for (let i = 0; i <= 10; i++) h += K.l(30 + i * 28, i % 5 ? 107 : 103, 30 + i * 28, i % 5 ? 117 : 121, 'lm');
-    h += K.t(30, 138, '0', '') + K.t(170, 138, '0.5', '') + K.t(310, 138, '1', '') + K.f(v.p, K.t(58, 138, '0.1', 's ta') + K.t(114, 138, '0.3', 's ta') + K.t(142, 138, '0.4', 's ta'));
-    h += K.f(v.q, K.c(30 + 280 * v.m, 112, 8, 'fF') + K.l(30 + 280 * v.m, 90, 30 + 280 * v.m, 102, 'lf gr') + K.t(30 + 280 * v.m, 84, '0.35', 's tf'));
-    return h + K.t(170, 174, v.r, 'tg');
-  };
-  const tuEscala = (v, K) => {
-    let h = K.t(170, 20, '20 canicas: 13 doradas', 'ta');
-    for (let i = 0; i < 20; i++) h += K.c(44 + (i % 10) * 28, 40 + Math.floor(i / 10) * 24, 9, i < 13 ? 'fG' : 'fc');
-    h += K.l(30, 122, 310, 122, 'gr');
-    for (let i = 0; i <= 20; i++) h += K.l(30 + i * 14, i % 2 ? 119 : 115, 30 + i * 14, i % 2 ? 125 : 129, 'lm');
-    h += K.t(30, 152, '0', '') + K.t(170, 152, '0.5', '') + K.t(310, 152, '1', '');
-    return h + K.t(170, 180, `tu punto: ${Math.round(v.x * 100) / 100}`, 's tg');
-  };
-  const dosUrnas = (v, K) => {
-    const n = ent(v.n);
-    let h = K.f(v.a, K.t(170, 18, 'urna A: 4 naranjas de 16', 's'));
-    for (let i = 0; i < 16; i++) h += K.f(v.a, K.c(40 + (i % 8) * 37, 36 + Math.floor(i / 8) * 22, 9, i < 4 ? 'ff' : 'fo'));
-    h += K.l(20, 76, 320, 76, 'lm d') + K.f(v.b, K.t(170, 94, `urna B: ${n} bolas`, 's'));
-    for (let i = 0; i < n; i++) h += K.f(v.b, K.c(40 + (i % 8) * 37, 112 + Math.floor(i / 8) * 22, 9, i < 6 ? 'ff' : 'fo'));
-    return h + K.t(170, 196, v.r, 'tg');
-  };
-  const tuUrnas = (v, K) => {
-    let h = K.t(170, 18, 'urna A: 5 naranjas de 8', 's');
-    for (let i = 0; i < 8; i++) h += K.c(40 + i * 37, 38, 10, i < 5 ? 'ff' : 'fo');
-    h += K.l(20, 58, 320, 58, 'lm d') + K.t(170, 78, 'urna B: 10 naranjas y tus verdes', 's');
-    for (let i = 0; i < 10 + ent(v.g); i++) h += K.c(40 + (i % 8) * 37, 98 + Math.floor(i / 8) * 24, 10, i < 10 ? 'ff' : 'fo');
-    return h;
-  };
-  const doce = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 12; i++) {
-      const n = i + 1, x = 22 + (i % 6) * 50, y = 22 + Math.floor(i / 6) * 44;
-      const on = Math.max(n % 2 === 0 ? v.p : 0, n % 4 === 0 ? v.m : 0, v.todas, n > 9 ? v.g : 0);
-      h += caja(K, x, y, 44, 36, n, 'fc') + K.f(on, caja(K, x, y, 44, 36, n, 'fa'));
-    }
-    return h + K.t(170, 134, v.r, '') + K.t(170, 162, v.s, 's tg');
-  };
-  const dados = (v, K) => {
-    let h = K.t(152, 16, 'filas: dado 1, columnas: dado 2', 's tm');
-    for (let a = 1; a <= 6; a++) {
-      h += K.t(92 + (a - 1) * 24, 36, a, 's tg') + K.t(66, 56 + (a - 1) * 24, a, 's ta');
-      for (let b = 1; b <= 6; b++) {
-        const x = 80 + (b - 1) * 24, y = 41 + (a - 1) * 24, s = a + b;
-        const on = Math.max((a === 2 && b === 4) || (a === 4 && b === 2) ? v.par : 0, s === 6 ? v.s6 : 0, s === 11 ? v.s11 : 0, a > 4 && b > 4 ? v.g : 0);
-        h += K.r(x, y, 22, 20, 'fc', 4) + K.f(on, K.r(x, y, 22, 20, 'fA', 4)) + (a === 3 && b === 3 ? K.f(v.t3, K.r(x, y, 22, 20, 'fG', 4)) : '');
-      }
-    }
-    h += K.f(v.s6, K.t(282, 74, 'suma 6: 5', 's ta')) + K.f(v.s11, K.t(282, 104, 'suma 11: 2', 's tf')) + K.f(v.g, K.t(282, 134, 'ambos 5 o 6: 4', 's tg'));
-    return h + K.t(170, 208, v.r, 'tg');
-  };
-  const completa = (v, K) => {
-    const w = 280 * v.a;
-    let h = K.r(30, 40, 280, 48, 'fc', 8);
-    for (let i = 1; i < 8; i++) h += K.f(v.u, K.l(30 + i * 35, 40, 30 + i * 35, 88, 'lm'));
-    h += K.r(30, 40, w, 48, 'fg', 8) + K.t(30 + w / 2, 112, v.x, 's tg') + K.t(30 + w + (280 - w) / 2, 28, v.y, 's ta');
-    return h + K.t(170, 144, v.r, 'b') + K.t(170, 172, v.s, 's tm');
-  };
-  const quince = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 15; i++) {
-      const x = 82 + (i % 5) * 44, y = 26 + Math.floor(i / 5) * 30;
-      h += K.c(x, y, 11, i < 9 ? 'fa' : i < 13 ? 'ff' : 'fG') + (i < 9 ? K.f(v.x, K.l(x - 12, y + 12, x + 12, y - 12, 'lf gr')) : '');
-    }
-    return h + K.t(170, 132, v.a, '') + K.t(170, 160, v.b, 'ta') + K.t(170, 188, v.c, 'tg');
-  };
-  const comparar = (v, K) => {
-    const n = Math.max(5, ent(v.n)), k = Math.round(n * 0.6);
-    let h = K.t(170, 20, `urna A: ${k} doradas de ${n}`, 's');
-    for (let i = 0; i < n; i++) h += K.r(30 + i * 280 / n, 30, 280 / n - 2, 30, i < k ? 'fG' : 'fc', 3);
-    h += K.f(v.b, K.t(170, 86, 'urna B: 13 doradas de 20', 's'));
-    for (let i = 0; i < 20; i++) h += K.f(v.b, K.r(30 + i * 14, 96, 12, 30, i < 13 ? 'fG' : 'fc', 3));
-    return h + K.t(170, 154, v.r, 'b') + K.t(170, 182, v.s, 's tg');
-  };
-
-  xpDetalla('icf-ma-azar-3', {
-    antes: [
-      ['Desde cero: partes de un total',
-        mira('Empecemos desde cero. Para medir qué tan fácil es algo se usan **partes de un total**: fracciones, decimales y porcentajes.',
-          partes, { n: 4, k: 0, a: '4 partes iguales', b: '', c: '' }, 180, [
-            ['Una barra se corta en 4 partes del mismo tamaño: ese es el total.', {}],
-            ['Si pintas 3 de las 4, tienes la fracción 3/4, «tres de cuatro».', { k: 3, a: '3/4', b: '3 de 4' }, '$\\tfrac34$'],
-            ['Arriba van las partes pintadas y abajo todas las partes. La raya es «entre».', { b: 'arriba pintadas, abajo todas', c: '3/4 es 3 ÷ 4' }],
-            ['Al dividir 3 entre 4 sale 0.75: es el decimal de la misma parte.', { a: '3 ÷ 4 = 0.75', b: 'decimal', c: 'el punto separa las partes' }, '$3 \\div 4 = 0.75$'],
-            ['Multiplicado por 100 es el porcentaje: 75 %, o sea 75 de cada 100.', { a: '75 %', b: '75 de cada 100', c: '0.75 · 100 = 75' }, '$0.75 \\cdot 100 = 75$'],
-            ['Si cortas cada parte en dos, ves 6/8: la zona pintada es la misma.', { n: 8, k: 6, a: '6/8 = 3/4', b: 'la misma parte', c: '' }],
-            ['Simplificar es dividir arriba y abajo entre el mismo número: aquí, 2.', { c: 'simplificar: ambos ÷ 2' }, '$\\tfrac68 = \\tfrac34$'],
-          ], 'Una misma parte se escribe como fracción, como decimal o como porcentaje.'),
-        casillas('Escribe la misma parte de otras formas.', [['7 ÷ 10', '0.7'], ['0.7 en porcentaje', '70 %'], ['10/16 simplificada', '5/8']], ['70 %', '7 %', '0.7', '5/8', '1.7', '4/8'],
-          'Divide para el decimal, multiplica por 100 para el porcentaje y reparte arriba y abajo para simplificar.', '0.7 es 70 %, y 10/16 entre 2 es 5/8.')],
-    ],
-    luego: {
-      'Favorables entre posibles': [
-        ['Paso a paso: la escala de 0 a 1',
-          mira('La probabilidad se puede marcar en una **escala**: una recta que va de **0** a **1** partida en pasos iguales.',
-            escala, { d: 0, k: 0, p: 0, q: 0, m: 0, r: 'una recta de 0 a 1' }, 190, [
-              ['En la punta izquierda está el 0 y en la derecha el 1.', {}],
-              ['La recta tiene 10 pasos iguales y cada paso vale 0.1.', { p: 1, r: 'cada paso: 0.1' }],
-              ['Una caja tiene 20 fichas y 7 son doradas: 7 favorables de 20.', { d: 1, k: 7, r: '7 de 20' }, '$\\tfrac{7}{20}$'],
-              ['Para ponerla en la recta se divide 7 entre 20: sale 0.35.', { r: '7 ÷ 20 = 0.35' }, '$7 \\div 20 = 0.35$'],
-              ['0.35 queda justo a la mitad entre 0.3 y 0.4.', { q: 1, m: 0.35, r: 'entre 0.3 y 0.4' }],
-              ['Está antes de 0.5: sacar dorada es menos fácil que no sacarla.', { r: 'menos de la mitad' }],
-            ], 'Divide favorables entre posibles y busca ese decimal en la recta de 0 a 1.'),
-          xpHaz('dibujo', 'En una bolsa hay **20** canicas y **13** son doradas. Arrastra el punto hasta la probabilidad de sacar **dorada**.',
-            { dib: tuEscala, v: { x: 0 }, metas: { x: 0.65 }, alto: 196,
-              manijas: [{ k: 'x', min: 0, max: 1, paso: 0.05, r: 10, en: v => [30 + 280 * v.x, 122], de: x => (x - 30) / 280 }],
-              pista: 'Divide las doradas entre todas las canicas y busca ese decimal en la recta.' },
-            '13 ÷ 20 = 0.65, un poco más de la mitad.')],
-        ['Paso a paso: dos urnas parejas',
-          mira('Una **urna** es una caja de la que se saca una bola sin mirar. Dos son **igual de probables** si la parte naranja es igual.',
-            dosUrnas, { a: 0, b: 0, n: 6, r: '«igual de probable»' }, 210, [
-              ['«Igual de probable» quiere decir que las dos urnas dan la misma fracción.', {}],
-              ['La urna A tiene 4 naranjas entre 16 bolas, y simplificando es 1/4.', { a: 1, r: '4/16 = 1/4' }, '$\\tfrac{4}{16} = \\tfrac14$'],
-              ['O sea que, de cada cuatro bolas, una es naranja.', { r: 'una de cada cuatro' }],
-              ['La urna B solo tiene sus 6 naranjas. Deben ser la cuarta parte.', { b: 1, r: '6 deben ser 1/4' }],
-              ['Si 6 es un cuarto, el total son cuatro veces 6: 24 bolas.', { n: 24, r: '6 · 4 = 24 bolas' }, '$6 \\cdot 4 = 24$'],
-              ['Las 24 incluyen las naranjas, así que las verdes son 24 − 6 = 18.', { r: 'verdes: 24 − 6 = 18' }, '$24 - 6 = 18$'],
-              ['Comprueba: 6 de 24 también es 1/4. Las dos urnas quedan parejas.', { r: '6/24 = 1/4' }, '$\\tfrac{6}{24} = \\tfrac14$'],
-            ], 'Halla la fracción de la primera urna, busca el total de la otra y resta las que ya había.'),
-          xpHaz('dibujo', 'La urna A tiene **5** naranjas de **8** bolas. Ponle **verdes** a la B, que tiene **10** naranjas, hasta que queden parejas.',
-            { dib: tuUrnas, v: { g: 0 }, metas: { g: 6 }, alto: 204, manijas: [{ k: 'g', min: 0, max: 12, paso: 1, et: 'verdes en B' }],
-              pista: 'Las naranjas de B son el doble que las de A. Piensa cuántas bolas debe tener B en total.' },
-            '10 de 16 es lo mismo que 5 de 8: van 6 verdes.')],
-      ],
-      'De 0 a 1': [['Paso a paso: tarjetas numeradas',
-        mira('Con tarjetas numeradas hay que saber qué es **par**, **impar**, **múltiplo**, **mayor que** y **menor que**.',
-          doce, { p: 0, m: 0, todas: 0, g: 0, r: 'tarjetas del 1 al 12', s: '12 casos posibles' }, 176, [
-            ['Se saca una tarjeta entre 12, todas igual de fáciles de salir.', {}],
-            ['Par es el que se reparte en dos sin que sobre; impar, el que deja 1.', { p: 1, r: 'pares: 2, 4, 6, 8, 10, 12', s: 'los demás son impares' }],
-            ['Múltiplo de 4 es lo que sale al contar de 4 en 4.', { p: 0, m: 1, r: 'múltiplos de 4: 4, 8, 12', s: 'contar de 4 en 4' }],
-            ['Sirven 3 de 12: la probabilidad es 3/12, que es 1/4.', { s: '3/12 = 1/4' }, '$\\tfrac{3}{12} = \\tfrac14$'],
-            ['Que salga el 15 no lo cumple ninguna: 0 de 12 es 0, algo imposible.', { m: 0, r: 'el 15: ninguna', s: '0/12 = 0' }],
-            ['«Menor que 20» lo cumplen todas: 12 de 12 es 1, algo seguro.', { todas: 1, r: 'menor que 20: todas', s: '12/12 = 1' }],
-            ['«Mayor que 9» no incluye al 9: sirven solo el 10, el 11 y el 12.', { todas: 0, g: 1, r: 'mayor que 9: 10, 11 y 12', s: '3 de 12' }],
-          ], 'Marca las tarjetas que cumplen, cuéntalas y divide entre todas.'),
-        enFila('Tarjetas del **1 al 8**. Pon la probabilidad de **múltiplo de 5**, de **menor que 4** y de que sea **del 1 al 8**.',
-          ['múltiplo de 5', 'menor que 4', 'del 1 al 8'], ['4/8', '1', '3/8', '0', '1/8', '5'], ['1/8', '3/8', '1'],
-          'Escribe los números del 1 al 8 y marca los que cumplen cada condición. El 4 no es menor que 4.', 'Sirve el 5; luego 1, 2 y 3; y al final las ocho.')],
-      ],
-      'Lo contrario y dos dados': [
-        ['Paso a paso: la tabla de dos dados',
-          mira('Con **dos dados** conviene una tabla. La pareja **(2, 4)** quiere decir 2 en el primer dado y 4 en el segundo.',
-            dados, { par: 0, s6: 0, t3: 0, s11: 0, g: 0, r: 'cada casilla es una pareja' }, 222, [
-              ['La tabla tiene 6 filas y 6 columnas: 36 parejas, todas igual de fáciles.', {}, '$6 \\cdot 6 = 36$'],
-              ['(2, 4) y (4, 2) caen en casillas distintas: cuentan por separado.', { par: 1, r: '(2, 4) y (4, 2): dos casos' }],
-              ['Para que sumen 6: (1, 5), (2, 4), (3, 3), (4, 2) y (5, 1).', { par: 0, s6: 1, r: 'suma 6: 5 parejas' }],
-              ['La pareja doble (3, 3) tiene una sola casilla: se cuenta una vez.', { t3: 1, r: '(3, 3) una sola vez' }],
-              ['Para que sumen 11 solo sirven (5, 6) y (6, 5): son 2 de 36.', { s6: 0, t3: 0, s11: 1, r: 'suma 11: 2 de 36' }],
-              ['Los dos dados con 5 o 6: dos opciones en cada uno, 4 parejas.', { s11: 0, g: 1, r: '2 · 2 = 4 parejas' }, '$2 \\cdot 2 = 4$'],
-              ['La probabilidad siempre va sobre las 36 parejas, como 4/36.', { r: 'favorables sobre 36' }, '$\\tfrac{4}{36}$'],
-            ], 'Cuenta las casillas que cumplen y escribe ese número sobre 36.'),
-          xpHaz('rejilla', 'Toca **todas** las parejas en que los dos dados **suman 8**. Filas: primer dado; columnas: segundo.',
-            { f: 6, c: 6, cw: 40, ch: 30, izq: 40, filas: ['1', '2', '3', '4', '5', '6'], cols: ['1', '2', '3', '4', '5', '6'], meta: [11, 16, 21, 26, 31], unoAUno: true,
-              pista: 'Recorre el primer dado del 1 al 6 y pregunta qué le falta para 8. La pareja volteada es otra.' },
-            'Son (2, 6), (3, 5), (4, 4), (5, 3) y (6, 2): 5 de 36.')],
-        ['Paso a paso: lo que falta',
-          mira('Algo **pasa** o **no pasa**. Las dos probabilidades juntas son **todo**: 1, o también 100 %.',
-            completa, { a: 0, u: 0, x: '', y: '', r: 'todo es 1', s: '' }, 188, [
-              ['La barra entera es todo lo que puede ocurrir.', {}],
-              ['Ese todo se escribe 1, o 8/8 si hay ocho partes, o 100 %.', { u: 1, r: '1 = 8/8 = 100 %' }],
-              ['Si graniza con 3/8, no graniza con lo que falta: 5/8.', { a: 0.375, x: 'sí: 3/8', y: 'no: 5/8', r: '8/8 − 3/8 = 5/8' }, '$1 - \\tfrac38 = \\tfrac58$'],
-              ['Si un tiro entra con 70 %, falla con 100 % menos 70 %: 30 %.', { u: 0, a: 0.7, x: 'entra: 70 %', y: 'falla: 30 %', r: '100 % − 70 % = 30 %' }],
-              ['Lo contrario de «todos llegan» es «alguno no llega», no «nadie llega».', { r: 'todos / alguno no', s: 'son contrarios' }],
-              ['Lo contrario de «ninguno» es «al menos uno». Si ninguno es 4/11, falta 7/11.', { a: 0.36, x: 'ninguno: 4/11', y: 'al menos uno: 7/11', r: '11/11 − 4/11 = 7/11', s: '' }, '$1 - \\tfrac{4}{11} = \\tfrac{7}{11}$'],
-            ], 'La probabilidad de lo contrario es 1 menos la que ya conoces, o 100 % menos ella.'),
-          casillas('Pon en cada renglón la probabilidad de lo **contrario**.',
-            [['si pasa 4/7, no pasa', '3/7'], ['si acierta 65 %, falla', '35 %'], ['ninguno 5/12, alguno', '7/12']], ['35 %', '7/4', '3/7', '5/12', '7/12', '45 %'],
-            'Piensa cuánto le falta a cada una para completar el todo.', '$\\tfrac77 - \\tfrac47$, 100 % − 65 % y $\\tfrac{12}{12} - \\tfrac{5}{12}$.')],
-        ['Paso a paso: sumar los que sirven',
-          mira('Cuando sirven **varias clases** a la vez, se resuelve en tres renglones: el **total**, los que **sirven** y la **fracción**.',
-            quince, { x: 0, a: '', b: '', c: '' }, 202, [
-              ['Una caja tiene 9 canicas azules, 4 naranjas y 2 doradas.', {}],
-              ['Renglón 1, el total: 9 más 4 más 2 son 15 canicas.', { a: '9 + 4 + 2 = 15' }, '$9 + 4 + 2 = 15$'],
-              ['Piden naranja o dorada: las azules no sirven.', { x: 1, b: 'sirven naranjas o doradas' }],
-              ['Renglón 2: sirven 4 naranjas más 2 doradas, que son 6.', { b: 'sirven: 4 + 2 = 6' }, '$4 + 2 = 6$'],
-              ['Renglón 3: la probabilidad es 6 de 15.', { c: '6/15' }, '$\\tfrac{6}{15}$'],
-              ['6 y 15 se pueden dividir entre 3: queda 2/5.', { c: '6/15 = 2/5' }, '$\\tfrac{6}{15} = \\tfrac25$'],
-              ['«Que no sea azul» pide lo mismo. Revisa: 15/15 menos 9/15 da 6/15.', { b: '15/15 − 9/15 = 6/15' }],
-            ], 'Suma el total, suma las clases que sirven, divide y simplifica.'),
-          casillas('Hay **7** galletas de avena, **8** de coco y **5** de limón. Se quiere una **de coco o de limón**. Completa.',
-            [['total de galletas', '20'], ['las que sirven', '13'], ['probabilidad', '13/20']], ['13', '7/20', '20', '13/20', '8', '15'],
-            'Junta las tres clases para el total y solo las dos que se nombran para las que sirven.', '8 + 5 = 13, así que es 13 de 20.')],
-      ],
-      'Más difícil: casos igual de probables': [
-        ['Paso a paso: comparar dos urnas',
-          mira('¿En cuál urna es **más fácil** sacar dorada? No se decide contando doradas, sino comparando **qué parte** son.',
-            comparar, { n: 5, b: 0, r: '¿cuál conviene?', s: '' }, 196, [
-              ['La urna A tiene 3 doradas de 5 bolas.', {}],
-              ['La urna B tiene 13 doradas de 20 bolas.', { b: 1, r: 'A: 3/5 y B: 13/20' }],
-              ['Contar doradas no basta, porque las urnas tienen distinto tamaño.', { r: 'distinto tamaño' }],
-              ['Para compararlas se ponen sobre el mismo total: A pasa a 20 partes.', { n: 20, r: '3/5 = 12/20', s: 'arriba y abajo por 4' }, '$\\tfrac35 = \\tfrac{12}{20}$'],
-              ['Ahora es fácil: 13 de 20 es un poco más que 12 de 20.', { r: '13/20 es mayor que 12/20', s: 'conviene B' }],
-              ['Con decimales sale igual: A es 0.6 y B es 0.65.', { r: '0.6 contra 0.65', s: 'conviene B' }, '$0.6 \\quad 0.65$'],
-            ], 'Compara fracciones con el mismo total, o como decimales: gana la mayor.'),
-          toca('Premio en la rifa A: **2** de 5 sobres. En la B: **5** de 10. En la C: **9** de 20. Subraya en cuál conviene sacar.',
-            ['En la A', 'En la B', 'En la C', 'Da lo mismo en cualquiera'],
-            [1], 'Escribe las tres rifas con el mismo número abajo antes de comparar.', 'Sobre 20 son 8, 10 y 9: gana la B.')],
-        ['Errores que quitan puntos',
-          mira('Estos son los **cuatro errores** más comunes en probabilidad.',
-            errores, cuatro([['contar favorables', 'comparar fracciones'], ['dividir entre las otras', 'dividir entre todas'], ['dar más que 1', 'quedar entre 0 y 1'], ['creer que «ya toca»', 'cada vez empieza igual']]), 196, [
-              ['Error 1: escoger la urna con más doradas sin mirar cuántas bolas tiene.', { f1: 1 }],
-              ['Error 2: con 3 doradas y 7 azules, dorada es 3/10, no 3/7.', { f2: 1 }, '$\\tfrac{3}{10}$'],
-              ['Error 3: responder 10/3. Una probabilidad nunca pasa de 1.', { f3: 1 }],
-              ['Error 4: pensar que, tras varios sellos, la cara «ya tiene que salir».', { f4: 1 }],
-              ['Antes de marcar, pregunta: ¿cuál es el total?, ¿cuáles sirven?', {}],
-              ['Si te dan fracciones, compáralas con el mismo total o como decimales.', {}],
-            ], 'Total de casos abajo, resultado entre 0 y 1 y comparación por la parte, no por la cantidad.'),
-          casillas('Una bolsa tiene **2** fichas doradas y **6** azules. Completa.',
-            [['sacar dorada', '1/4'], ['que no sea dorada', '3/4'], ['¿puede valer 5/4?', 'no']], ['3/4', 'sí', '1/3', '1/4', 'no'],
-            'El total incluye los dos colores. Una probabilidad tiene un tope.', '2 de 8 es 1/4; lo contrario, 3/4; y nada pasa de 1.')],
-      ],
-    },
-    practica: {
-      'Paso a paso: la escala de 0 a 1': ['punto-escala'],
-      'Paso a paso: dos urnas parejas': ['iguala-urnas'],
-      'Paso a paso: tarjetas numeradas': ['cero-a-uno'],
-      'Paso a paso: la tabla de dos dados': ['cuantas-parejas'],
-      'Paso a paso: lo que falta': ['lo-que-falta'],
-      'Paso a paso: sumar los que sirven': ['completa-solucion'],
-      'Errores que quitan puntos': ['caza-error'],
-    },
-    cierre: 'Contar favorables y posibles, marcar de 0 a 1, usar la tabla de dados, restar lo contrario y comparar partes.',
-  });
-
-  // ============================================================================================ 4 · tablas y eventos dependientes
-  const cuadrito = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 3; i++) h += K.f(v.t, K.r(90 + i * 54, 40, 50, 60, i < 2 ? 'fa' : 'fc', 5));
-    for (let f = 0; f < 2; f++) for (let c = 0; c < 4; c++) {
-      const x = 90 + c * 40, y = 28 + f * 42;
-      h += K.f(v.g, K.r(x, y, 38, 40, 'fc', 5)) + (c < 3 ? K.f(v.a, K.r(x, y, 38, 40, 'fa', 5)) : '');
-      h += (c < 3 && !f ? K.f(v.b, K.r(x, y, 38, 40, 'fG', 5)) : '') + (c === 3 || f ? K.f(v.c, K.r(x, y, 38, 40, 'ff', 5)) : '');
-    }
-    return h + K.t(170, 142, v.r, 'b') + K.t(170, 170, v.s, 's tg');
-  };
-  const gorras = (v, K) => {
-    let h = K.t(20, 20, 'niñas: 28 (con gorra: 12)', 's', 'start') + K.t(20, 82, 'niños: 20 (con gorra: 6)', 's', 'start');
-    h += K.r(20, 28, 196, 32, 'fc', 6) + K.r(20, 90, 140, 32, 'fc', 6);
-    h += K.f(v.m, K.r(20, 90, 140, 32, 'fa', 6)) + K.f(v.g, K.r(20, 28, 84, 32, 'fG', 6) + K.r(20, 90, 42, 32, 'fG', 6));
-    h += K.f(v.s, K.r(104, 28, 112, 32, 'ff', 6) + K.r(62, 90, 98, 32, 'ff', 6)) + K.f(v.h, K.r(104, 28, 112, 32, 'ff', 6));
-    h += K.l(104, 28, 104, 60, 'lm') + K.l(62, 90, 62, 122, 'lm');
-    return h + K.t(170, 156, v.r, 'b') + K.t(170, 186, v.t, 's tg');
-  };
-  const arbol = (v, K) => {
-    let h = K.f(v.a, K.l(30, 112, 130, 58, 'la gr') + K.l(30, 112, 130, 166, 'lg gr') + K.t(68, 72, '6/9', '') + K.t(68, 162, '3/9', ''));
-    h += K.f(v.b, K.l(130, 58, 250, 32, 'la') + K.l(130, 58, 250, 84, 'lg') + K.t(184, 34, '5/8', '') + K.t(184, 90, '3/8', '') + K.c(250, 32, 9, 'fA') + K.c(250, 84, 9, 'fG') + K.t(266, 37, 'azul', 's', 'start') + K.t(266, 89, 'dorada', 's', 'start'));
-    h += K.f(v.c, K.l(130, 166, 250, 140, 'la') + K.l(130, 166, 250, 192, 'lg') + K.t(184, 142, '6/8', '') + K.t(184, 198, '2/8', '') + K.c(250, 140, 9, 'fA') + K.c(250, 192, 9, 'fG') + K.t(266, 145, 'azul', 's', 'start') + K.t(266, 197, 'dorada', 's', 'start'));
-    h += K.c(30, 112, 8, 'fk') + K.f(v.a, K.c(130, 58, 11, 'fA') + K.c(130, 166, 11, 'fG'));
-    return h + K.t(170, 224, v.r, 'tg');
-  };
-  const sacar = (v, K) => {
-    let h = K.t(170, 18, '3 doradas y 5 azules', 's tm');
-    for (let i = 0; i < 8; i++) {
-      const x = 65 + i * 30, sale = i === 0 ? clip(v.q) : 0;
-      h += K.f(sale, K.c(x, 40, 11, 'fn d')) + K.c(x, mez(40, 82, sale), 11, i < 3 ? 'fG' : 'fa');
-    }
-    h += K.f(v.q, K.t(120, 87, 'se queda afuera', 's tf', 'start')) + K.f(v.d, K.t(170, 87, 'vuelve a la bolsa', 's to'));
-    return h + K.t(170, 120, v.a, '') + K.t(170, 150, v.b, 'b') + K.t(170, 180, v.r, 's tg');
-  };
-  const dosLados = (v, K) => {
-    let h = K.t(87, 20, 'no cambia', 's to') + K.t(253, 20, 'sí cambia', 's tf') + K.l(170, 28, 170, 118, 'lm d');
-    h += K.f(v.a, caja(K, 6, 32, 156, 36, 'un dado, dos veces', 'fo', 's')) + K.f(v.b, caja(K, 178, 32, 156, 36, 'dos monitores', 'ff', 's'));
-    h += K.f(v.c, caja(K, 6, 78, 156, 36, 'papelito que regresa', 'fo', 's')) + K.f(v.d, caja(K, 178, 78, 156, 36, 'dos galletas comidas', 'ff', 's'));
-    return h + K.t(170, 148, v.r, '') + K.t(170, 176, v.s, 's tg');
-  };
-  const aro = (v, K) => {
-    let h = K.t(130, 20, 'Ana sí', 's ta') + K.t(210, 20, 'Ana no: 3/4', 's tm') + K.t(100, 63, 'Beto sí', 's tg', 'end') + K.t(100, 135, 'Beto no: 3/5', 's tm', 'end');
-    for (let f = 0; f < 5; f++) for (let c = 0; c < 4; c++) {
-      const x = 110 + c * 40, y = 30 + f * 28, ninguno = c > 0 && f > 1;
-      h += K.r(x, y, 38, 26, 'fc', 4) + (c === 0 ? K.f(v.a, K.r(x, y, 38, 26, 'fa', 4)) : '') + (f < 2 ? K.f(v.b, K.r(x, y, 38, 26, 'fG', 4)) : '');
-      h += ninguno ? K.f(v.n, K.r(x, y, 38, 26, 'ff', 4)) : K.f(v.al, K.r(x, y, 38, 26, 'fo', 4));
-    }
-    return h + K.t(170, 196, v.r, 'b') + K.t(170, 224, v.s, 's tg');
-  };
-  const club = (v, K) => {
-    let h = K.t(20, 20, 'mujeres: 14', 's', 'start') + K.t(20, 76, 'hombres: 16', 's', 'start');
-    [[14, 6, 28], [16, 4, 84]].forEach(([n, a, y], f) => {
-      for (let i = 0; i < n; i++) {
-        const x = 20 + i * 19;
-        h += K.r(x, y, 16, 24, 'fc', 4) + (i < a ? K.f(v.a, K.r(x, y, 16, 24, 'fG', 4)) : K.f(f ? v.no : Math.max(v.no, v.m), K.r(x, y, 16, 24, !f && v.m > 0.5 ? 'fo' : 'fa', 4)));
-      }
-    });
-    h += K.f(v.a, K.t(320, 20, 'dorado: juega ajedrez', 's tg', 'end'));
-    return h + K.t(170, 144, v.r, 'b') + K.t(170, 174, v.s, 's tg');
-  };
-
-  xpDetalla('icf-ma-azar-4', {
-    antes: [
-      ['Desde cero: partes de partes',
-        mira('Empecemos desde cero. En este tema se usan **fracciones**: hay que saber **multiplicarlas**, **simplificarlas** y restarlas de 1.',
-          cuadrito, { t: 1, g: 0, a: 0, b: 0, c: 0, r: '2/3', s: 'de 3 partes iguales, 2' }, 180, [
-            ['La fracción 2/3 dice: de 3 partes iguales, toma 2.', {}],
-            ['Ahora un cuadro de 8 partes con 3 de sus 4 columnas pintadas: es 3/4.', { t: 0, g: 1, a: 1, r: '3/4', s: '3 de 4 columnas' }],
-            ['La mitad de esos 3/4 es la fila de arriba de lo pintado.', { b: 1, r: '1/2 de 3/4', s: '«de» se vuelve «por»' }],
-            ['Se multiplica arriba con arriba y abajo con abajo: quedan 3 de 8.', { r: '1/2 · 3/4 = 3/8', s: '1 · 3 = 3 y 2 · 4 = 8' }, '$\\tfrac12 \\cdot \\tfrac34 = \\tfrac38$'],
-            ['El todo es 1, aquí 8/8. Lo que no es esa parte son 5/8.', { c: 1, r: '1 − 3/8 = 5/8', s: 'lo que falta para el todo' }, '$1 - \\tfrac38 = \\tfrac58$'],
-            ['Simplificar es dividir arriba y abajo entre lo mismo: 8/14 es 4/7.', { r: '8/14 = 4/7', s: 'los dos entre 2' }, '$\\tfrac{8}{14} = \\tfrac47$'],
-            ['«Entre los de la noche» quiere decir que abajo van solo los de la noche.', { r: 'entre los de noche', s: 'cambia el número de abajo' }],
-          ], 'Para multiplicar fracciones, arriba con arriba y abajo con abajo; para lo contrario, resta de 1.'),
-        casillas('Calcula cada resultado.', [['2/3 · 4/7', '8/21'], ['6/21 simplificada', '2/7'], ['1 − 4/9', '5/9']], ['5/9', '6/10', '8/21', '2/7', '4/9', '3/7'],
-          'Multiplica de frente, divide los dos números entre 3 y piensa el 1 como nueve novenos.', '$\\tfrac{2 \\cdot 4}{3 \\cdot 7} = \\tfrac{8}{21}$, $\\tfrac27$ y $\\tfrac59$.')],
-    ],
-    luego: {
-      '¿Sobre quiénes?': [['Paso a paso: escoger entre todos',
-        mira('Si la persona se escoge **entre todas**, abajo de la fracción va **todo el grupo**, aunque preguntes por una parte pequeña.',
-          gorras, { m: 0, g: 0, s: 0, h: 0, r: '28 + 20 = 48', t: 'personas en total' }, 198, [
-            ['Hay 28 niñas y 20 niños: en total, 48 personas.', {}, '$28 + 20 = 48$'],
-            ['Usan gorra 12 niñas y 6 niños. Se escoge una persona entre todas.', { g: 1, r: 'abajo siempre 48' }],
-            ['Que sea niño: 20 de 48. Dividiendo los dos entre 4 queda 5/12.', { g: 0, m: 1, r: '20/48 = 5/12', t: 'niño' }, '$\\tfrac{20}{48} = \\tfrac{5}{12}$'],
-            ['Que no use gorra: usan 12 más 6, o sea 18; no usan 48 menos 18.', { m: 0, s: 1, r: '48 − 18 = 30', t: 'sin gorra, de los dos grupos' }, '$48 - 18 = 30$'],
-            ['Entonces es 30 de 48, que dividiendo entre 6 queda 5/8.', { r: '30/48 = 5/8', t: 'sin gorra' }, '$\\tfrac{30}{48} = \\tfrac58$'],
-            ['Niña sin gorra: de las 28 niñas quita las 12 que sí usan. Quedan 16.', { s: 0, h: 1, r: '28 − 12 = 16', t: 'niña sin gorra' }, '$28 - 12 = 16$'],
-            ['Es 16 de 48, o sea 1/3: abajo siguen las 48 personas.', { r: '16/48 = 1/3', t: 'niña sin gorra' }, '$\\tfrac{16}{48} = \\tfrac13$'],
-          ], 'Cuenta quiénes cumplen, sumando o restando grupos, y divide entre todas las personas.'),
-        enFila('Hay **15** mujeres y **25** hombres. Van en bici **5** mujeres y **9** hombres. Escoge **entre todos** y completa.',
-          ['mujer', 'sin bici', 'mujer en bici'], ['1/3', '1/8', '3/8', '3/5', '13/20', '7/20'], ['3/8', '13/20', '1/8'],
-          'Suma primero a todas las personas. «Sin bici» son todas menos las que sí van en bici.', '15/40, 26/40 y 5/40, simplificadas.')],
-      ],
-      'Con o sin devolver': [
-        ['Paso a paso: el árbol de la bolsa',
-          mira('Un **árbol** dibuja dos pasos seguidos: cada **rama** es algo que puede salir y lleva escrita su probabilidad.',
-            arbol, { a: 0, b: 0, c: 0, r: '6 azules y 3 doradas' }, 236, [
-              ['La bolsa tiene 6 bolas azules y 3 doradas. Se sacan dos sin devolver.', {}],
-              ['Primera rama: azul con 6 de 9 y dorada con 3 de 9.', { a: 1, r: 'primera vez: sobre 9' }],
-              ['Si salió azul, quedan 5 azules y 3 doradas: 8 bolas.', { r: 'tras azul quedan 8' }],
-              ['Desde ahí, azul vale 5/8 y dorada 3/8.', { b: 1, r: 'tras azul: 5/8 y 3/8' }],
-              ['Si en cambio salió dorada, quedan 6 azules y 2 doradas: otra vez 8.', { r: 'tras dorada quedan 8' }],
-              ['Desde esa rama, azul vale 6/8 y dorada 2/8.', { c: 1, r: 'tras dorada: 6/8 y 2/8' }],
-              ['Revisa: las dos ramas que salen de un mismo punto suman 1.', { r: '5/8 + 3/8 = 8/8 = 1' }, '$\\tfrac58 + \\tfrac38 = 1$'],
-            ], 'En la segunda rama hay una bola menos en total, y una menos del color que ya salió.'),
-          xpHaz('fichas', 'Ahora son **7** azules y **4** doradas, **sin devolver**. Pon la probabilidad de cada segunda rama.',
-            { slots: [{ x: 90, y: 24, w: 90, et: 'azul tras azul' }, { x: 250, y: 24, w: 90, et: 'dorada tras azul' }, { x: 90, y: 94, w: 90, et: 'azul tras dorada' }, { x: 250, y: 94, w: 90, et: 'dorada tras dorada' }],
-              fichas: ['3/10', '7/11', '4/10', '6/10', '4/11', '7/10'], meta: ['6/10', '4/10', '7/10', '3/10'], alto: 134,
-              pista: 'Había 11 bolas y ya salió una. Resta solo del color que salió.' },
-            'Quedan 10 bolas: 6 y 4 tras azul; 7 y 3 tras dorada.')],
-        ['Paso a paso: dos veces seguidas',
-          mira('Para que pasen **dos cosas seguidas** se multiplica la primera probabilidad por la segunda. Ojo a si **se devuelve**.',
-            sacar, { q: 0, d: 0, a: 'dos bolas, una tras otra', b: '', r: '' }, 192, [
-              ['Queremos dos doradas seguidas, sacando de esta bolsa.', {}],
-              ['La primera dorada: 3 de las 8 bolas.', { a: 'primera dorada: 3/8' }, '$\\tfrac38$'],
-              ['Si se devuelve, la bolsa queda igual y la segunda vuelve a ser 3/8.', { d: 1, a: 'segunda, devolviendo: 3/8' }],
-              ['Entonces las dos son 3/8 por 3/8: arriba 9 y abajo 64.', { b: '3/8 · 3/8 = 9/64', r: 'devolviendo' }, '$\\tfrac38 \\cdot \\tfrac38 = \\tfrac{9}{64}$'],
-              ['Sin devolver, la dorada que salió falta: quedan 2 doradas de 7 bolas.', { d: 0, q: 1, a: 'segunda, sin devolver: 2/7', b: '', r: '' }, '$\\tfrac27$'],
-              ['Las dos son 3/8 por 2/7: sale 6/56, que dividido entre 2 es 3/28.', { b: '3/8 · 2/7 = 3/28', r: 'sin devolver' }, '$\\tfrac38 \\cdot \\tfrac27 = \\tfrac{3}{28}$'],
-              ['Si lo segundo es de otro color, cuenta cuántas de ese color quedan.', { r: 'cuenta el color que se pide' }],
-            ], 'Devolviendo, la bolsa no cambia; sin devolver, la segunda fracción se calcula con lo que queda.'),
-          casillas('Hay **3** fichas rojas y **4** blancas. Se quiere **roja y después blanca**. Completa.',
-            [['blanca, devolviendo', '4/7'], ['blanca, sin devolver', '2/3'], ['las dos, devolviendo', '12/49'], ['las dos, sin devolver', '2/7']], ['2/7', '4/7', '12/49', '7/49', '2/3', '3/7'],
-            'Mira qué queda en la caja antes del segundo turno y luego multiplica con la primera.', '3/7 · 4/7 = 12/49, y 3/7 · 4/6 = 2/7.')],
-        ['Paso a paso: ¿cambia o no cambia?',
-          mira('Dos cosas son **independientes** cuando lo primero que pasa **no cambia** la probabilidad de lo segundo.',
-            dosLados, { a: 0, b: 0, c: 0, d: 0, r: '¿lo primero cambia lo segundo?', s: '' }, 188, [
-              ['La pregunta es siempre: la segunda vez, ¿hay los mismos casos?', {}],
-              ['Tirar un dado dos veces: el segundo tiro tiene las mismas 6 caras.', { a: 1, r: 'mismos casos', s: 'independientes' }],
-              ['Dos monitores del curso: para el segundo hay uno menos. Eso es ser dependientes.', { b: 1, r: 'cambian los casos', s: 'dependientes' }],
-              ['Sacar un papelito, anotarlo y meterlo otra vez: la bolsa queda igual.', { c: 1, r: 'regresa: todo igual', s: 'independientes' }],
-              ['Comerse dos galletas de una caja: la primera ya no puede volver a salir.', { d: 1, r: 'no regresa: cambia', s: 'dependientes' }],
-              ['Si dependen, igual se multiplica, pero con la segunda ya cambiada.', { r: 'cambiada: otra fracción', s: 'dependientes' }],
-            ], 'Son independientes si la segunda vez hay exactamente los mismos casos que la primera.'),
-          toca('Toca las **dos** en que lo primero **no cambia** lo segundo.',
-            ['Repartir dos turnos sin repetir persona', 'Lanzar un dado y después una moneda', 'Prestar dos libros de un estante, uno tras otro', 'Sacar una ficha, regresarla, revolver y sacar otra'],
-            [1, 3], 'En dos de ellas algo se gasta y no vuelve.', 'El dado no toca la moneda, y la ficha regresa.')],
-      ],
-      'Al menos uno': [
-        ['Paso a paso: que fallen los dos',
-          mira('Dos personas lanzan **cada una por su lado**. Para saber si **alguna** acierta, primero se calcula que **fallen las dos**.',
-            aro, { a: 0, b: 0, n: 0, al: 0, r: '4 · 5 = 20 casillas', s: '' }, 236, [
-              ['Ana encesta con 1/4: una columna de cuatro. Beto con 2/5: dos filas de cinco.', { a: 1, b: 1, r: 'aciertos: 1/4 y 2/5' }],
-              ['Fallar es lo contrario: Ana falla con 3/4 y Beto con 3/5.', { r: 'fallos: 3/4 y 3/5' }, '$1 - \\tfrac14 = \\tfrac34$'],
-              ['Las casillas donde fallan los dos son 9 de las 20.', { n: 1, r: '3/4 · 3/5 = 9/20', s: 'fallan los dos' }, '$\\tfrac34 \\cdot \\tfrac35 = \\tfrac{9}{20}$'],
-              ['«Alguno acierta» son todas las demás casillas.', { a: 0, b: 0, al: 1, r: 'alguno: lo demás', s: 'todo menos «fallan los dos»' }],
-              ['Se resta del todo, que es 20/20, y quedan 11/20.', { r: '20/20 − 9/20 = 11/20', s: 'al menos uno acierta' }, '$1 - \\tfrac{9}{20} = \\tfrac{11}{20}$'],
-              ['No sumes 1/4 y 2/5: contarías dos veces las casillas donde aciertan ambos.', { al: 0, a: 1, b: 1, r: 'no se suman', s: 'la esquina se repite' }],
-            ], 'Alguno acierta = 1 menos (falla el primero por falla el segundo).'),
-          enFila('Dos timbres suenan con **1/2** y **2/7**, cada uno por su lado. Pon que **fallen** ambos, que suene **alguno** y que **suenen** ambos.',
-            ['fallan ambos', 'alguno', 'suenan ambos'], ['11/14', '1/7', '9/14', '1/2', '5/14', '2/7'], ['5/14', '9/14', '1/7'],
-            'Para los fallos usa lo contrario de cada uno. Para que suenen ambos, multiplica los aciertos.', '$\\tfrac12 \\cdot \\tfrac57 = \\tfrac{5}{14}$, alguno $\\tfrac{9}{14}$ y ambos $\\tfrac12 \\cdot \\tfrac27 = \\tfrac17$.')],
-        ['Paso a paso: escoger dentro de un grupo',
-          mira('En un club hay **14** mujeres y **16** hombres; juegan ajedrez **6** mujeres y **4** hombres. Escojamos entre quienes **no** juegan.',
-            club, { a: 0, no: 0, m: 0, r: '14 y 16 personas', s: '' }, 190, [
-              ['Pinta primero a quienes juegan ajedrez: 6 mujeres y 4 hombres.', { a: 1, r: 'juegan: 6 y 4' }],
-              ['La elección es solo entre quienes no juegan. Ese es el nuevo total.', { no: 1, r: 'entre quienes no juegan' }],
-              ['No juegan 14 − 6 = 8 mujeres y 16 − 4 = 12 hombres.', { r: '8 mujeres y 12 hombres' }, '$14 - 6 = 8$'],
-              ['Renglón 1: el grupo tiene 8 más 12, o sea 20 personas.', { r: 'total: 8 + 12 = 20' }, '$8 + 12 = 20$'],
-              ['Renglón 2: queremos que sea mujer; dentro del grupo hay 8.', { m: 1, r: 'sirven: 8', s: 'mujeres que no juegan' }],
-              ['Renglón 3: 8 de 20, que dividiendo entre 4 es 2/5.', { r: '8/20 = 2/5', s: 'los 30 del club no van abajo' }, '$\\tfrac{8}{20} = \\tfrac25$'],
-            ], 'La frase «entre quienes…» fija el total; después se cuenta cuántos de ese grupo sirven.'),
-          casillas('Hay **20** niñas y **15** niños varones; llevan lonchera **7** niñas y **5** niños. Se escoge **entre los varones**. Probabilidad de **lonchera**.',
-            [['total del grupo', '15'], ['llevan lonchera', '5'], ['probabilidad de lonchera', '1/3']], ['5', '35', '1/7', '15', '1/3', '12'],
-            'Solo cuenta el grupo que se nombra al escoger; lo demás no entra.', 'Entre los 15 niños, 5: es 1/3.')],
-      ],
-      'Más difícil: completar la tabla': [['Errores que quitan puntos',
-        mira('Estos son los **cuatro errores** más comunes con tablas y dos cosas seguidas.',
-          errores, cuatro([['bajar solo arriba', 'bajar arriba y abajo'], ['dividir entre todos', 'entre el grupo dicho'], ['sumar dos seguidos', 'multiplicarlos'], ['sumar los aciertos', '1 − fallan todos']]), 196, [
-            ['Error 1: sin devolver, restar 1 arriba y olvidar restar 1 también abajo.', { f1: 1 }],
-            ['Error 2: usar todo el grupo cuando se escoge solo entre algunos.', { f2: 1 }],
-            ['Error 3: sumar las probabilidades de dos cosas seguidas.', { f3: 1 }],
-            ['Error 4: sumar aciertos para saber si alguno acierta.', { f4: 1 }],
-            ['Moneda y dado: cara y un 6 son 1/2 por 1/6, que da 1/12.', {}, '$\\tfrac12 \\cdot \\tfrac16 = \\tfrac{1}{12}$'],
-            ['Sumar daría 4/6: lograr las dos no puede ser más fácil que solo la cara.', {}],
-          ], 'Revisa el total de cada paso y recuerda que dos cosas seguidas se multiplican.'),
-        casillas('Hay **5** doradas y **4** azules. Se sacan dos **sin devolver**: primero **azul** y después **dorada**.',
-          [['primera azul', '4/9'], ['segunda dorada', '5/8'], ['en ese orden', '5/18']], ['5/9', '5/8', '5/18', '4/9', '20/81'],
-          'Después de la primera hay una bola menos, pero las doradas siguen completas.', '4/9 · 5/8 = 20/72, que es 5/18.')],
-      ],
-    },
-    practica: {
-      'Paso a paso: escoger entre todos': ['grupo-gafas'],
-      'Paso a paso: el árbol de la bolsa': ['arbol-bolsa'],
-      'Paso a paso: dos veces seguidas': ['devuelve-o-no'],
-      'Paso a paso: ¿cambia o no cambia?': ['no-se-afectan'],
-      'Paso a paso: que fallen los dos': ['fallan-todos'],
-      'Paso a paso: escoger dentro de un grupo': ['completa-solucion'],
-      'Errores que quitan puntos': ['caza-error'],
-    },
-    cierre: 'Mirar entre quiénes se escoge, ver qué queda, multiplicar los pasos y usar «todo menos ninguno».',
   });
 }
 ;
@@ -5294,578 +4995,6 @@
       'Paso a paso: lo dice o se deduce': ['dice-deduce'],
     },
     cierre: 'Ya pasas oraciones a la pasiva, sigues procesos y sabes quién actúa y cuándo pasa.',
-  });
-}
-;
-//#archivo js/explora-det-icf-ma-frecuencias.js
-// Lecciones muy detalladas del mundo «icf-ma-frecuencias» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Se
-// supone que no se sabe nada de tablas ni de gráficas: cada palabra y cada signo se explica, antes de cada ejercicio hay un «Paso a
-// paso» y los ejercicios van intercalados (`practica`). Ejemplos propios, distintos de los de los ejercicios, el gimnasio y la
-// explicación. Usa las piezas de dibujo FRX (js/explora-icf-ma-frecuencias.js).
-{
-  const { N, clip, fila, caja, chips, tabla, rayas, barras, histo, cien, torta, linea } = FRX, R = Math.round;
-  const mira = (texto, dib, v, alto, momentos, idea) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
-  const casillas = (texto, filas, fichas, pista, idea) => xpHaz('casillas', texto, { filas: filas.map(([t, r]) => ({ tex: t, r })), fichas, pista }, idea);
-  const T = t => `$\\text{${t.replace(/%/g, '\\%')}}$`;   // en TeX, el % suelto es un comentario
-  // Cuatro errores comunes: a la izquierda lo que está mal y a la derecha lo correcto; aparecen de a uno (f1…f4).
-  const errores = (v, K) => {
-    let h = K.t(87, 18, 'así no', 's tf') + K.t(253, 18, 'así sí', 's to');
-    for (let i = 1; i <= 4; i++) {
-      const y = 28 + (i - 1) * 42;
-      h += K.f(v[`f${i}`], caja(K, 8, y, 158, 32, v[`m${i}`], 'ff') + K.l(26, y + 28, 148, y + 28, 'lf') + caja(K, 174, y, 158, 32, v[`b${i}`], 'fo'));
-    }
-    return h;
-  };
-  // Manija de la punta de una barra: i-ésima de las que empiezan en x0, separadas `paso`.
-  const man = (k, x, base, u, max, paso = 1) => ({ k, min: 0, max, paso, r: 11, en: v => [x, base - v[k] * u], de: (px, y) => (base - y) / u });
-
-  // ============================================================================================ 1 · variables y frecuencias
-  const numeros = (v, K) => {
-    let h = K.f(v.c, K.t(60, 24, 'se cuenta', 's ta') + [0, 1, 2].map(i => K.c(36 + i * 24, 48, 9, 'fa')).join('') + K.t(60, 80, '3 gatos', 's') + K.t(60, 100, '0, 1, 2, 3…', 's tm'));
-    h += K.f(v.m, K.t(180, 24, 'se mide', 's tg') + K.r(140, 40, 80, 16, 'fg', 4) + [0, 1, 2, 3, 4].map(i => K.l(140 + i * 20, 40, 140 + i * 20, 50)).join('') + K.t(180, 80, '3.7 metros', 's') + K.t(180, 100, 'admite coma', 's tm'));
-    h += K.f(v.n, K.t(288, 24, 'solo nombra', 's tf') + K.r(258, 32, 60, 40, 'ff', 8) + K.t(288, 58, '47', 'b') + K.t(288, 90, 'ruta 47', 's') + K.t(288, 108, 'cualitativa', 's tf'));
-    h += K.f(v.r, K.l(14, 124, 232, 124, 'la gr') + K.t(122, 146, 'cuantitativas', 'ta'));
-    return h + K.f(v.d, K.t(60, 172, 'discreta', 's ta') + K.t(180, 172, 'continua', 's tg'));
-  };
-  const VIAJES = ['metro', 'moto', 'metro', 'a pie', 'moto', 'metro', 'metro', 'moto', 'a pie', 'metro', 'moto', 'metro'];
-  const columnas = (v, K) => {
-    const cats = ['metro', 'moto', 'a pie'], usadas = R(v.k);
-    let h = chips(K, VIAJES, 4, 6, 50, i => (i < usadas ? 'fc d' : 'fc')) + rayas(K, 50, 310, 172, 16, 6, 1);
-    cats.forEach((c, j) => { const n = VIAJES.slice(0, usadas).filter(x => x === c).length; h += K.r(76 + j * 80, 172 - n * 16, 48, n * 16, ['fa', 'fg', 'ff'][j], 0) + K.t(100 + j * 80, 190, c, 's'); });
-    return h + K.f(v.t, K.t(170, 70, '6 + 4 + 2 = 12', 'to'));
-  };
-  const partes = (v, K) => {
-    let h = '';
-    for (let i = 0; i < 20; i++) h += K.r(25 + i % 10 * 29, 34 + Math.floor(i / 10) * 32, 26, 28, i < v.k - 0.01 ? 'fg' : 'fc', 4);
-    h += K.f(v.a, K.t(170, 22, '5 de 20 cuadros', 's tg'));
-    h += K.f(v.f, K.t(60, 126, '5/20', 'b ta') + K.t(60, 148, 'fracción', 's tm'));
-    h += K.f(v.d, K.t(170, 126, '0.25', 'b ta') + K.t(170, 148, '5 ÷ 20', 's tm'));
-    h += K.f(v.p, K.t(280, 126, '25 %', 'b ta') + K.t(280, 148, '25 de cada 100', 's tm'));
-    return h + K.f(v.t, K.t(170, 182, 'tres formas de decir la misma parte', 's'));
-  };
-  const tablaBebida = (v, K) => {
-    const a = v.a > 0.5, b = v.b > 0.5, c = v.c > 0.5, d = v.d > 0.5;
-    return tabla(K, [60, 170, 275], 22, [['bebida', 'cuántos', 'relativa'], ['agua', '11', a ? '44 %' : '?'], ['avena', b ? '5' : '?', '20 %'], ['leche', c ? '9' : '?', d ? '36 %' : '?'], ['total', '25', '100 %']], 30,
-      (r, k) => (r === 1 && k === 2 && a ? 'fg' : r === 2 && k === 1 && b ? 'fg' : r === 3 && ((k === 1 && c) || (k === 2 && d)) ? 'fo' : '')) +
-      K.t(170, 184, d ? '9 ÷ 25 = 0.36' : c ? '25 − 11 − 5 = 9' : b ? '0.20 · 25 = 5' : a ? '11 ÷ 25 = 0.44' : 'faltan datos', 'ta');
-  };
-  const barraMusica = (v, K) => {
-    const pc = [16, 44, 40], nom = ['salsa', 'cumbia', 'rock'];
-    let h = K.t(170, 18, '25 personas: salsa 4, cumbia 11, rock 10', 's');
-    h += K.r(20, 54, 300, 36, 'fc', 5);
-    for (let n = 0; n <= 100; n += 10) h += K.l(20 + 3 * n, 94, 20 + 3 * n, 100, 'lm');
-    h += [0, 50, 100].map(n => K.t(20 + 3 * n, 118, `${n} %`, 's tm')).join('');
-    let a = 0;
-    pc.forEach((n, i) => { h += K.f(clip(v.k - i), K.r(20 + 3 * a, 54, 3 * n, 36, ['fa', 'fg', 'ff'][i], 3) + K.t(20 + 3 * a + 1.5 * n, 77, `${n} %`, 's') + K.t(20 + 3 * a + 1.5 * n, 44, nom[i], 's tm')); a += n; });
-    h += K.f(v.u, K.l(68, 54, 68, 136, 'la gr') + K.t(68, 152, 'corte en 16', 's ta'));
-    h += K.f(v.s, K.l(200, 54, 200, 136, 'lg gr') + K.t(200, 152, 'corte en 60', 's tg'));
-    return h + K.f(v.t, K.t(170, 180, '16 + 44 = 60', 'b to'));
-  };
-  const todo = (v, K) => {
-    let h = K.t(170, 18, '6 respuestas son el 30 %', 'ta') + K.r(20, 42, 300, 32, 'fc', 5);
-    for (let i = 0; i < 10; i++) h += K.f(clip(v.k - i), K.r(20 + i * 30, 42, 30, 32, i < 3 && v.k <= 3.01 ? 'fg' : i < 3 ? 'fg' : 'fa', 2));
-    for (let i = 0; i < 10; i++) h += K.f(clip(v.n - i), K.t(35 + i * 30, 63, 2, 's'));
-    h += K.f(v.a, K.t(65, 96, '30 %: 6', 's tg')) + K.f(v.b, K.t(170, 120, 'cada 10 %: 6 ÷ 3 = 2', 's'));
-    return h + K.f(v.t, K.t(170, 156, 'el 100 %: 10 · 2 = 20', 'b to') + K.t(170, 180, 'respondieron 20 personas', 's tm'));
-  };
-  const escalera = (v, K) => {
-    const f = [6, 2, 7, 3], ac = [6, 8, 15, 18];
-    let h = tabla(K, [60, 130, 190, 250, 308], 20, [['viajes', 1, 2, 3, 4], ['personas', ...f]], 24) + rayas(K, 50, 330, 176, 6, 18, 3);
-    ac.forEach((n, i) => {
-      const q = clip(v.k - i), viejo = i ? ac[i - 1] : 0;
-      h += K.f(q, K.r(106 + i * 60, 176 - viejo * 6, 48, viejo * 6, 'fa', 0) + K.r(106 + i * 60, 176 - n * 6, 48, f[i] * 6, 'fg', 0) + K.t(130 + i * 60, 171 - n * 6, n, 's') + K.t(130 + i * 60, 192, `hasta ${i + 1}`, 's tm'));
-    });
-    return h + K.f(v.t, K.t(100, 78, 'azul: lo anterior', 's ta') + K.t(100, 96, 'oro: lo nuevo', 's tg'));
-  };
-  const motos = (v, K) => {
-    const q = R(v.q), ac = [7, 15, 21, 25];
-    const luz = i => (q === 1 ? (i <= 1 ? 'fg' : 'fc') : q === 2 ? (i > 1 ? 'ff' : 'fc') : q === 3 ? (i === 1 ? 'fa' : 'fc') : q === 4 ? (i >= 1 ? 'fo' : 'fc') : 'fc');
-    let h = K.t(170, 18, 'motos por casa, en 25 casas', 's tm') + K.t(18, 54, 'casas con', 's tm', 'start');
-    h += ['0', '1', '2', '3'].map((t, i) => K.t(122 + i * 58, 54, t, 'b') + K.r(98 + i * 58, 68, 48, 34, luz(i), 6) + K.t(122 + i * 58, 90, [7, 8, 6, 4][i], 's') + K.t(122 + i * 58, 126, ac[i], 'ta')).join('');
-    h += K.t(18, 90, 'cuántas', 's tm', 'start') + K.t(18, 126, 'acumulada', 's tm', 'start');
-    return h + K.t(170, 160, ['', 'como máximo 1: 15', 'más de 1: 25 − 15 = 10', 'exactamente 1: 15 − 7 = 8', 'al menos 1: 25 − 7 = 18'][q] || 'cuatro frases distintas', 'b') + K.t(170, 186, ['', 'incluye 0 y 1', 'no incluye el 1', 'solo la fila del 1', 'incluye 1, 2 y 3'][q] || '', 's tm');
-  };
-  const bus = (v, K) => {
-    let h = K.f(v.a, K.t(170, 20, '30 estudiantes', 'b ta') + caja(K, 14, 34, 100, 32, 'bus: 9', 'fa') + caja(K, 120, 34, 100, 32, 'a pie: 15', 'fg') + caja(K, 226, 34, 100, 32, 'bici: ?', 'fc'));
-    h += K.f(v.b, caja(K, 40, 78, 260, 30, 'bici: 30 − 9 − 15 = 6', 'fc', ''));
-    h += K.f(v.c, caja(K, 40, 114, 260, 30, 'relativa: 6 ÷ 30 = 0.2', 'fc', ''));
-    h += K.f(v.d, caja(K, 40, 150, 260, 30, 'porcentaje: 20 %', 'fo', ''));
-    return h + K.f(v.e, K.t(170, 200, 'cada renglón usa el anterior', 's tm'));
-  };
-
-  xpDetalla('icf-ma-frecuencias-1', {
-    previo: {
-      'La parte del total: frecuencia relativa': [['Desde cero: partes de un total',
-        mira('Antes de seguir: ¿cómo se nombra una **parte** de algo? Con una fracción, un decimal o un porcentaje.', partes, { k: 0, a: 0, f: 0, d: 0, p: 0, t: 0 }, 194, [
-          ['Hay 20 cuadros iguales y pinto 5 de ellos.', { k: 5, a: 1 }],
-          ['La fracción dice cuántos pinté, sobre cuántos hay: 5 de 20.', { f: 1 }, '$\\tfrac{5}{20}$'],
-          ['Si hago la división 5 entre 20, obtengo el decimal 0.25.', { d: 1 }, '$5 \\div 20 = 0.25$'],
-          ['El signo % se lee «por ciento»: de cada cien. 0.25 es 25 %.', { p: 1 }, '$0.25 = 25\\,\\%$'],
-          ['Las tres formas dicen lo mismo: la cuarta parte.', { t: 1 }],
-        ], 'Parte ÷ total da el decimal; multiplicado por 100 es el porcentaje.'),
-        casillas('Escribe cada parte como **porcentaje**.', [[T('7 de 10'), '70 %'], [T('1 de 5'), '20 %'], [T('3 de 4'), '75 %']], ['70 %', '20 %', '75 %', '7 %', '15 %', '34 %'],
-          'Divide la parte entre el total y piensa cuántos serían de cada cien.', '7 de 10 es 70 %; 1 de 5, 20 %; y 3 de 4, 75 %.')]],
-    },
-    luego: {
-      'Qué es una variable': [['Paso a paso: contar, medir o nombrar',
-        mira('Que haya un número **no basta**: pregunta si el número **cuenta**, **mide** o solo **nombra**.', numeros, { c: 0, m: 0, n: 0, r: 0, d: 0 }, 186, [
-          ['La cantidad de gatos se cuenta: 0, 1, 2, 3.', { c: 1 }],
-          ['El largo de un salón se mide y puede llevar decimales.', { m: 1 }, '$3.7 \\text{ m}$'],
-          ['El 47 de una ruta de bus es su nombre: no cuenta nada.', { n: 1 }],
-          ['Contar y medir dan cantidades: son variables cuantitativas.', { r: 1, n: 0.4 }],
-          ['La que se cuenta se llama discreta; la que se mide, continua.', { d: 1 }],
-        ], 'Prueba: si sumar o promediar las respuestas tiene sentido, es cuantitativa.'),
-        casillas('¿Qué hace el número o la respuesta en cada caso?', [[T('goles de un partido'), 'se cuenta'], [T('lo que dura una canción'), 'se mide'], [T('número en la camiseta'), 'solo nombra']], ['solo nombra', 'se cuenta', 'se mide', 'se reparte'],
-          'Pregúntate si tendría sentido sumar dos de esas respuestas.', 'Los goles se cuentan, la duración se mide y la camiseta solo identifica.')]],
-      'Contar: frecuencia absoluta': [['Paso a paso: apilar respuestas',
-        mira('Para contar sin perderte, **apila**: cada respuesta de la lista sube un cuadro a su columna.', columnas, { k: 0, t: 0 }, 196, [
-          ['Doce personas dijeron cómo llegan al trabajo.', {}],
-          ['Tomo las primeras cuatro y cada una sube su columna.', { k: 4 }],
-          ['Marco las que ya usé para no contarlas dos veces.', { k: 8 }],
-          ['Al acabar la lista, las columnas muestran las frecuencias.', { k: 12 }],
-          ['Compruebo: las tres alturas suman las 12 respuestas.', { t: 1 }, '$6 + 4 + 2 = 12$'],
-        ], 'Una respuesta, un cuadro. Al final las columnas deben sumar el total de datos.'),
-        xpHaz('dibujo', 'Respuestas: rojo, verde, rojo, azul, verde, rojo, azul, rojo, rojo. Sube cada columna.', { dib: (v, K) => rayas(K, 50, 310, 150, 18, 6, 1) + barras(K, [v.a, v.b, v.c], { base: 150, u: 18, x0: 100, paso: 80, w: 48, nombres: ['rojo', 'verde', 'azul'], cls: i => ['fa', 'fg', 'ff'][i] }),
-          v: { a: 0, b: 0, c: 0 }, metas: { a: 5, b: 2, c: 2 }, alto: 180, manijas: [man('a', 100, 150, 18, 6), man('b', 180, 150, 18, 6), man('c', 260, 150, 18, 6)], pista: 'Cuenta un color cada vez. Las tres columnas deben sumar nueve.' },
-          'Rojo 5, verde 2 y azul 2: suman 9.')]],
-      'La parte del total: frecuencia relativa': [['Paso a paso: la tabla completa',
-        mira('Una **tabla de frecuencias** reúne cada respuesta, su cantidad y su parte. Completemos una.', tablaBebida, { a: 0, b: 0, c: 0, d: 0 }, 196, [
-          ['A 25 personas se les preguntó su bebida; faltan datos.', {}],
-          ['Para la relativa del agua divido su cantidad entre 25.', { a: 1 }, '$11 \\div 25 = 44\\,\\%$'],
-          ['Para la cantidad de avena saco el 20 % de 25.', { b: 1 }, '$0.20 \\cdot 25 = 5$'],
-          ['La leche es lo que falta para llegar al total.', { c: 1 }, '$25 - 11 - 5 = 9$'],
-          ['Y su relativa se calcula igual que las otras.', { d: 1 }, '$9 \\div 25 = 36\\,\\%$'],
-        ], 'Absoluta a relativa: dividir. Relativa a absoluta: multiplicar. La que falta: restar del total.'),
-        casillas('En 50 respuestas, 27 dijeron «sí» y las demás «no». Completa la tabla.', [[T('relativa de sí'), '54 %'], [T('cantidad de no'), '23'], [T('relativa de no'), '46 %']], ['54 %', '23', '46 %', '27 %', '77', '23 %'],
-          'Divide entre el total para la relativa y resta del total para la cantidad que falta.', '27 de 50 es 54 %; quedan 23, que son el 46 %.')],
-      ['Paso a paso: la barra del cien',
-        mira('La **barra del 100 %** es todo el grupo. Cada respuesta ocupa un pedazo igual a su porcentaje.', barraMusica, { k: 0, u: 0, s: 0, t: 0 }, 192, [
-          ['La barra completa representa a las 25 personas.', {}],
-          ['Salsa es 4 de 25: ocupa el 16 % del largo.', { k: 1 }, '$4 \\div 25 = 16\\,\\%$'],
-          ['Cumbia y rock siguen, uno a continuación del otro.', { k: 3 }],
-          ['El primer corte queda donde termina la salsa.', { u: 1 }],
-          ['El segundo no es 44: se suma salsa más cumbia.', { s: 1, t: 1 }, '$16 + 44 = 60$'],
-        ], 'Cada corte se pone en la suma de los porcentajes que quedan a su izquierda.'),
-        xpHaz('dibujo', 'De 20 personas, 3 toman té, 12 café y 5 agua. Pon los dos cortes, en ese orden.', { dib: (v, K) => K.t(170, 26, 'té · café · agua', 's') + cien(K, 66, [v.a, Math.max(0, v.b - v.a), 100 - v.b], {}) + [0, 50, 100].map(n => K.t(20 + 3 * n, 118, `${n} %`, 's tm')).join(''),
-          v: { a: 40, b: 50 }, metas: { a: 15, b: 75 }, alto: 232, manijas: [{ k: 'a', min: 0, max: 100, paso: 5, et: 'primer corte (%)' }, { k: 'b', min: 0, max: 100, paso: 5, et: 'segundo corte (%)' }], pista: 'Halla el porcentaje de té; para el segundo corte súmale el de café.' },
-          'Té es 15 % y café 60 %: los cortes van en 15 y en 75.')],
-      ['Paso a paso: hallar el total',
-        mira('A veces se conoce una **parte y su porcentaje**, y falta saber **cuántos** son en total.', todo, { k: 0, n: 0, a: 0, b: 0, t: 0 }, 192, [
-          ['Sé que 6 personas son el 30 % de las encuestadas.', {}],
-          ['Parto la barra en diez pedazos de 10 % cada uno.', { k: 3, a: 1 }],
-          ['Tres pedazos guardan 6 personas: cada uno guarda 2.', { n: 3, b: 1 }, '$6 \\div 3 = 2$'],
-          ['Todos los pedazos guardan lo mismo, también los que faltan.', { k: 10, n: 10 }],
-          ['El total son diez pedazos de 2: 20 personas.', { t: 1 }, '$10 \\cdot 2 = 20$'],
-        ], 'Halla cuánto vale un pedazo pequeño del porcentaje y multiplícalo hasta llegar al 100 %.'),
-        casillas('Halla el **total** en cada caso.', [[T('5 son el 10 %'), '50'], [T('7 son el 20 %'), '35'], [T('12 son el 40 %'), '30']], ['50', '35', '30', '70', '15', '48'],
-          'Averigua cuánto es el 10 % o el 20 % y repítelo hasta completar cien.', 'Totales: 50, 35 y 30.')]],
-      'Sumar hacia adelante: frecuencia acumulada': [['Paso a paso: la escalera',
-        mira('Los acumulados forman una **escalera**: cada escalón es el anterior **más** su propia fila.', escalera, { k: 0, t: 0 }, 200, [
-          ['La tabla cuenta cuántas veces por semana va la gente al mercado.', {}],
-          ['El primer escalón es solo su fila: 6 personas.', { k: 1 }, '$6$'],
-          ['El segundo guarda esas 6 y le pone 2 encima.', { k: 2, t: 1 }, '$6 + 2 = 8$'],
-          ['El tercero arranca en 8 y sube 7.', { k: 3 }, '$8 + 7 = 15$'],
-          ['El último llega a 18, que son todas las personas.', { k: 4 }, '$15 + 3 = 18$'],
-        ], 'Un acumulado nunca baja. El último es el total.'),
-        xpHaz('dibujo', 'Las filas tienen 2, 5 y 4 datos. Sube los tres escalones acumulados.', { dib: (v, K) => rayas(K, 50, 310, 160, 11, 12, 2) + barras(K, [v.a, v.b, v.c], { base: 160, u: 11, x0: 100, paso: 80, w: 48, nombres: ['fila 1', 'fila 2', 'fila 3'], num: i => [v.a, v.b, v.c][i] }),
-          v: { a: 0, b: 0, c: 0 }, metas: { a: 2, b: 7, c: 11 }, alto: 190, manijas: [man('a', 100, 160, 11, 12), man('b', 180, 160, 11, 12), man('c', 260, 160, 11, 12)], pista: 'Cada escalón suma su fila a lo que ya tenía el de antes.' },
-          'Escalones de 2, 7 y 11.')],
-      ['Paso a paso: preguntar a la acumulada',
-        mira('Las palabras importan: **como máximo**, **más de**, **exactamente** y **al menos** piden pedazos distintos.', motos, { q: 0 }, 196, [
-          ['Abajo está la acumulada: cuenta desde 0 hasta cada columna.', {}],
-          ['«Como máximo 1» es hasta 1: se lee directo.', { q: 1 }],
-          ['«Más de 1» es lo que queda después: se resta del total.', { q: 2 }, '$25 - 15 = 10$'],
-          ['«Exactamente 1» es una sola columna: se restan dos acumulados.', { q: 3 }, '$15 - 7 = 8$'],
-          ['«Al menos 1» es 1 o más: se quita solo la de 0.', { q: 4 }, '$25 - 7 = 18$'],
-        ], 'Como máximo: hasta ahí. Más de: lo que sobra. Exactamente: una resta. Al menos: incluye ese valor.'),
-        casillas('Para los valores 0, 1 y 2 los acumulados son 5, 13 y 21. Completa.', [[T('más de 0'), '16'], [T('exactamente 2'), '8'], [T('menos de 2'), '13']], ['16', '8', '13', '5', '21', '18'],
-          'Decide qué columnas entran en cada frase antes de restar.', 'Más de 0: $21 - 5 = 16$. Exactamente 2: $21 - 13 = 8$. Menos de 2: 13.')]],
-      'Más difícil: completar lo que falta': [['Paso a paso: escribir la solución',
-        mira('Una **solución** se escribe en renglones: cada uno halla un dato y lo usa el siguiente.', bus, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 210, [
-          ['De 30 estudiantes, 9 van en bus, 15 a pie y el resto en bici.', { a: 1 }],
-          ['Primero la frecuencia que falta, restando del total.', { b: 1 }, '$30 - 9 - 15 = 6$'],
-          ['Luego su frecuencia relativa, dividiendo entre el total.', { c: 1 }, '$6 \\div 30 = 0.2$'],
-          ['Por último se escribe como porcentaje.', { d: 1 }, '$0.2 = 20\\,\\%$'],
-          ['Revisa que cada renglón use un número que ya conoces.', { e: 1 }],
-        ], 'Cantidad que falta, luego dividir entre el total, luego pasar a porcentaje.'),
-        casillas('De 20 frutas, 7 son peras, 8 son mangos y el resto, limas.', [[T('limas'), '5'], [T('relativa de las limas'), '0.25'], [T('en porcentaje'), '25 %']], ['5', '0.25', '25 %', '0.5', '5 %', '15'],
-          'Resta del total, divide entre 20 y pasa a porcentaje.', 'Son 5 limas: $5 \\div 20 = 0.25 = 25\\,\\%$.')],
-      ['Errores comunes con las frecuencias',
-        mira('Cuatro **errores comunes**. Míralos despacio para no caer en ellos.', errores, { f1: 0, f2: 0, f3: 0, f4: 0, m1: '7 de 50 es 7 %', b1: '7 de 50 es 14 %', m2: 'relativa: 50 ÷ 10', b2: 'relativa: 10 ÷ 50', m3: 'acumular colores', b3: 'acumular con orden', m4: 'último: 12 de 9', b4: 'último: el total' }, 200, [
-          ['La cantidad no es el porcentaje: primero se divide.', { f1: 1 }, '$7 \\div 50 = 14\\,\\%$'],
-          ['Se divide la parte entre el total, no al revés.', { f2: 1 }],
-          ['Los colores no tienen orden: acumularlos no dice nada.', { f3: 1 }],
-          ['Ningún acumulado puede pasar del total de datos.', { f4: 1 }],
-          ['Revisa siempre: sumas igual al total y partes que dan 100 %.', { f1: 0.4, f2: 0.4 }],
-        ], 'Parte entre total, acumular solo con orden y el último acumulado igual al total.'),
-        casillas('En 9 días llovió 3. Los otros no. Completa con cuidado.', [[T('días sin lluvia'), '6'], [T('acumulado al final'), '9'], [T('la parte con lluvia'), '3/9']], ['6', '9', '3/9', '12', '9/3', '3 %'],
-          'La parte se escribe con lo que cuentas arriba y el total abajo.', 'Sin lluvia 6, en total 9 días, y la parte con lluvia es 3 de 9.')]],
-    },
-    practica: {
-      'Paso a paso: contar, medir o nombrar': ['fr-cuantitativas'], 'Paso a paso: apilar respuestas': ['fr-apila'], 'Paso a paso: la tabla completa': ['fr-tabla'],
-      'Paso a paso: la barra del cien': ['fr-corta'], 'Paso a paso: hallar el total': ['fr-muestra'], 'Paso a paso: escribir la solución': ['completa-solucion'], 'Errores comunes con las frecuencias': ['caza-error'],
-    },
-  });
-
-  // ============================================================================================ 2 · histogramas y líneas
-  const borde = (v, K) => {
-    const X = n => 30 + (n - 55) * 14;
-    let h = K.l(16, 92, 324, 92, 'lm');
-    for (let n = 55; n <= 75; n += 5) h += K.l(X(n), 86, X(n), 98, 'lm') + K.t(X(n), 116, n, 's');
-    h += K.f(v.t, K.r(X(60), 58, X(70) - X(60), 18, 'fa', 4) + K.t(X(65), 44, '[60, 70)', 'ta'));
-    h += K.f(v.a, K.c(X(59), 92, 6, 'fF') + K.t(X(59), 140, '59 no', 's tf'));
-    h += K.f(v.b, K.c(X(60), 92, 6, 'fo') + K.t(X(60) + 8, 160, '60 sí', 's to'));
-    h += K.f(v.c, K.c(X(65), 92, 6, 'fo') + K.t(X(65), 140, '65 sí', 's to'));
-    return h + K.f(v.d, K.c(X(70), 92, 6, 'fF') + K.t(X(70), 160, '70 no', 's tf'));
-  };
-  const EDAD = ['21', '34', '27', '40', '38', '22', '29', '31', '45', '26'];
-  const armar = (v, K) => {
-    const k = R(v.k), grupo = n => (n < 30 ? 0 : n < 40 ? 1 : 2);
-    const alt = [0, 1, 2].map(g => EDAD.filter((d, i) => grupo(+d) === g && g < k).length);
-    return chips(K, EDAD, 4, 10, 29, i => (grupo(+EDAD[i]) === k - 1 ? 'fg' : 'fc')) + rayas(K, 50, 310, 170, 20, 5, 1) + histo(K, alt, { x0: 62, w: 80, base: 170, u: 20, desde: 20, ancho: 10 }) + K.f(v.t, K.t(250, 66, '5 + 3 + 2 = 10', 'to'));
-  };
-  const PTS = [2, 3, 7, 9, 12, 13, 14, 18, 21, 26];
-  const probar = (v, K) => {
-    const w = [5, 10, 15][R(v.w)], n = 30 / w, c = Array.from({ length: n }, (_, i) => PTS.filter(d => d >= i * w && d < (i + 1) * w).length), X = d => 26 + d * 9.6;
-    let h = K.t(170, 16, `ancho ${w}`, 'ta') + K.l(16, 160, 324, 160, 'lm');
-    for (let d = 0; d <= 30; d += 5) h += K.t(X(d), 192, d, 's tm');
-    h += PTS.map(d => K.c(X(d) + 2, 172, 3.2, 'fG')).join('');
-    h += c.map((q, i) => K.r(X(i * w) + 1, 150 - q * 14, w * 9.6 - 2, q * 14, q === Math.max(...c) ? 'fg' : 'fa', 2) + K.t(X(i * w + w / 2), 145 - q * 14, q, 's')).join('');
-    return h + K.f(v.m, K.t(170, 34, `el más lleno tiene ${Math.max(...c)}`, 's tg'));
-  };
-  const puntos = (v, K) => {
-    const X = i => 70 + i * 60, Y = n => 160 - n * 3;
-    let h = K.l(46, 160, 320, 160, 'lm') + K.l(46, 20, 46, 160, 'lm');
-    for (let n = 10; n <= 40; n += 10) h += K.f(v.y, K.l(46, Y(n), 320, Y(n), 'ls') + K.t(38, Y(n) + 4, n, 's tm', 'end'));
-    h += [1, 2, 3, 4, 5].map((d, i) => K.f(v.x, K.t(X(i), 180, d, 's'))).join('') + K.f(v.x, K.t(180, 198, 'día', 's tm')) + K.f(v.y, K.t(16, 14, 'clientes', 's tm', 'start'));
-    h += K.f(v.g, K.l(X(2), 160, X(2), Y(30), 'lg d') + K.l(46, Y(30), X(2), Y(30), 'lg d'));
-    return h + K.f(v.p, K.c(X(2), Y(30), 6, 'fG') + K.t(X(2) + 54, Y(30) - 10, 'día 3: 30', 's tg'));
-  };
-  const serie = (v, K) => {
-    const vals = [40, 20, 30, 10], X = i => 110 + i * 62, Y = n => 176 - n * 2.5;
-    let h = tabla(K, [60, 110, 172, 234, 296], 18, [['día', 1, 2, 3, 4], ['panes', ...vals]], 24, (r, c) => (c === R(v.k) && c ? 'fg' : ''));
-    return h + rayas(K, 74, 320, 176, 2.5, 40, 10) + linea(K, vals, X, Y, { hasta: v.k, num: false }) + [1, 2, 3, 4].map((d, i) => K.t(X(i), 194, d, 's tm')).join('');
-  };
-  const subida = (v, K) => {
-    const vals = [12, 9, 14, 18, 17, 20], X = i => 40 + i * 52, Y = n => 150 - (n - 5) * 7;
-    let h = K.l(20, 160, 320, 160, 'lm') + linea(K, vals, X, Y, {}) + vals.map((_, i) => K.t(X(i), 178, i + 1, 's tm')).join('');
-    h += K.f(v.a, K.pl([[X(1), Y(9)], [X(2), Y(14)]], 'lg gr') + K.t(X(1), Y(9) + 18, 'empieza', 's tg'));
-    h += K.f(v.b, K.pl([[X(2), Y(14)], [X(3), Y(18)]], 'lg gr'));
-    h += K.f(v.c, K.pl([[X(3), Y(18)], [X(4), Y(17)]], 'lf gr') + K.t(X(4), Y(17) + 22, 'cae', 's tf'));
-    return h + K.f(v.d, K.l(X(1), 192, X(3), 192, 'lo gr') + K.t(X(2), 207, 'sin parar: 2 a 4', 's to'));
-  };
-  const formas = (v, K) => {
-    const vals = [30, 26, 26, 31, 22], X = i => 50 + i * 60, Y = n => 150 - (n - 15) * 6, q = R(v.q);
-    let h = K.l(20, 160, 320, 160, 'lm') + linea(K, vals, X, Y, {}) + vals.map((_, i) => K.t(X(i), 178, i + 1, 's tm')).join('');
-    if (q) h += K.pl([[X(q - 1), Y(vals[q - 1])], [X(q), Y(vals[q])]], vals[q] < vals[q - 1] ? 'lf gr' : vals[q] > vals[q - 1] ? 'lo gr' : 'lg gr');
-    return h + K.t(170, 200, ['mira un tramo a la vez', '1 a 2: baja', '2 a 3: igual', '3 a 4: sube', '4 a 5: baja'][q] || '', 'ta');
-  };
-  const vuelta = (v, K) => {
-    let h = rayas(K, 40, 190, 164, 16, 8, 1) + histo(K, [5, 8, 2], { x0: 46, w: 46, base: 164, u: 16, desde: 0, ancho: 20, cls: i => (R(v.f) === i + 1 ? 'fg' : 'fa') });
-    h += K.t(270, 24, 'tramo y datos', 's tm');
-    ['[0, 20): 5', '[20, 40): 8', '[40, 60): 2'].forEach((t, i) => { h += K.f(clip(v.k - i), caja(K, 214, 36 + i * 34, 112, 28, t, R(v.f) === i + 1 ? 'fg' : 'fc')); });
-    return h + K.f(v.t, caja(K, 214, 146, 112, 28, 'total: 15', 'fo')) + K.f(v.u, K.t(170, 206, '20 min o más: 8 + 2 = 10', 'ta'));
-  };
-  const escrito = (v, K) => {
-    let h = K.f(v.a, K.t(170, 20, '40 personas y tres tramos', 'b ta') + caja(K, 14, 34, 100, 32, '[0, 5): 14', 'fa') + caja(K, 120, 34, 100, 32, '[5, 10): 16', 'fg') + caja(K, 226, 34, 100, 32, '[10, 15): ?', 'fc'));
-    h += K.f(v.b, caja(K, 30, 78, 280, 30, 'último: 40 − 14 − 16 = 10', 'fc', ''));
-    h += K.f(v.c, caja(K, 30, 114, 280, 30, 'menos de 10: 14 + 16 = 30', 'fc', ''));
-    h += K.f(v.d, caja(K, 30, 150, 280, 30, 'su parte: 30 ÷ 40 = 75 %', 'fo', ''));
-    return h + K.f(v.e, K.t(170, 200, 'cada tramo mide 5', 's tm'));
-  };
-
-  xpDetalla('icf-ma-frecuencias-2', {
-    luego: {
-      'Intervalos: agrupar medidas': [['Paso a paso: los bordes',
-        mira('El error está en los **bordes**. Revisemos despacio quién entra en **[60, 70)**.', borde, { t: 0, a: 0, b: 0, c: 0, d: 0 }, 172, [
-          ['El intervalo va desde 60 hasta antes de 70.', { t: 1 }, '$[60, 70)$'],
-          ['59 es menor que 60: queda por fuera.', { a: 1 }],
-          ['60 está en el borde del corchete: entra.', { b: 1 }],
-          ['65 está entre los dos bordes: entra sin duda.', { c: 1 }],
-          ['70 está junto al paréntesis: pasa al intervalo siguiente.', { d: 1 }, '$[70, 80)$'],
-        ], 'Entra el número igual al borde del corchete y todos los mayores que sean menores que el otro borde.'),
-        xpHaz('fichas', 'Para el intervalo [5, 15), reparte los cuatro números.', { slots: [{ x: 87, y: 52, w: 158, h: 60, n: 2, et: 'entra' }, { x: 253, y: 52, w: 158, h: 60, n: 2, et: 'no entra' }], fichas: ['5', '15', '14', '4'], meta: [['5', '14'], ['15', '4']], alto: 104, pista: 'El borde del corchete entra y el del paréntesis no.' },
-          'Entran 5 y 14. Quedan fuera 4 y 15.')]],
-      'El histograma': [['Paso a paso: armar el histograma',
-        mira('Para armarlo, toma **un intervalo a la vez**, busca sus datos en la lista y sube su barra.', armar, { k: 0, t: 0 }, 196, [
-          ['Estas son las edades de 10 personas de un coro.', {}],
-          ['De 20 a menos de 30 hay cinco edades.', { k: 1 }, '$21, 27, 22, 29, 26$'],
-          ['De 30 a menos de 40 aparecen tres.', { k: 2 }, '$34, 38, 31$'],
-          ['De 40 a menos de 50 quedan dos.', { k: 3 }, '$40, 45$'],
-          ['Las barras suman las 10 personas: no se perdió ningún dato.', { t: 1 }],
-        ], 'Cada dato va a un solo tramo; al final las alturas suman la cantidad de datos.'),
-        xpHaz('dibujo', 'Datos: 2, 7, 12, 4, 15, 10, 8 y 11. Sube la barra de cada tramo de 5.', { dib: (v, K) => rayas(K, 40, 310, 150, 22, 5, 1) + histo(K, [v.a, v.b, v.c, v.d], { x0: 48, w: 64, base: 150, u: 22, ancho: 5 }),
-          v: { a: 0, b: 0, c: 0, d: 0 }, metas: { a: 2, b: 2, c: 3, d: 1 }, alto: 182, manijas: ['a', 'b', 'c', 'd'].map((k, i) => man(k, 80 + i * 64, 150, 22, 5)), pista: 'Busca en la lista los datos de cada tramo; el borde izquierdo entra.' },
-          'Las barras miden 2, 2, 3 y 1.')]],
-      'Cambiar el ancho': [['Paso a paso: escoger el ancho',
-        mira('Probemos **tres anchos** con los mismos 10 datos y miremos el intervalo **más lleno**.', probar, { w: 0, m: 0 }, 200, [
-          ['Cada punto de abajo es un dato entre 0 y 30.', {}],
-          ['Con ancho 5, el tramo más lleno reúne 3 datos.', { m: 1 }],
-          ['Con ancho 10 cada tramo abarca más: el más lleno tiene 4.', { w: 1 }],
-          ['Con ancho 15 quedan dos tramos y uno junta 7.', { w: 2 }],
-          ['Para lograr una cantidad exacta se prueba cada ancho y se cuenta.', { w: 1.01 }],
-        ], 'Entre más ancho el tramo, más datos puede reunir. Se comprueba contando.'),
-        xpHaz('dibujo', 'Datos: 1, 2, 4, 7, 8, 9, 10, 14, 17 y 22. Deja el tramo más lleno con 4.', { dib: (v, K) => { const w = [3, 6, 12][R(v.w)], X = d => 26 + d * 12; let h = K.t(170, 20, `ancho ${w}`, 'ta') + K.l(16, 90, 324, 90, 'lm'); for (let d = 0; d <= 24; d += w) h += K.l(X(d), 40, X(d), 98, 'lm d'); h += [0, 6, 12, 18, 24].map(d => K.t(X(d), 118, d, 's tm')).join(''); return h + [1, 2, 4, 7, 8, 9, 10, 14, 17, 22].map(d => K.c(X(d) + 2, 80, 3.5, 'fG')).join(''); },
-          v: { w: 0 }, metas: { w: 1 }, alto: 180, manijas: [{ k: 'w', min: 0, max: 2, paso: 1, et: 'ancho: 3, 6 o 12' }], pista: 'Cuenta los puntos que quedan entre dos cortes vecinos.' },
-          'Con ancho 6, el tramo de 6 a menos de 12 reúne 4 datos.')],
-      ['Desde cero: puntos en el tiempo',
-        mira('En una gráfica de líneas cada **punto** une dos cosas: **cuándo** (abajo) y **cuánto** (arriba).', puntos, { x: 0, y: 0, g: 0, p: 0 }, 206, [
-          ['La línea acostada marca el tiempo: aquí, los días.', { x: 1 }],
-          ['La línea parada marca la cantidad: aquí, los clientes.', { y: 1 }],
-          ['Para el día 3 subo desde su marca.', { g: 1 }],
-          ['Me detengo a la altura de 30: ahí va el punto.', { p: 1 }],
-          ['Leer es el camino contrario: del punto a cada eje.', { g: 0.4 }],
-        ], 'Un punto dice un momento y una cantidad: se ubica con los dos ejes.'),
-        xpHaz('dibujo', 'El día 4 llegaron 15 clientes. Mueve el punto a su **día** y a su **altura**.', { dib: (v, K) => { const X = d => 70 + (d - 1) * 60, Y = n => 110 - n * 2.2; let h = K.l(46, 110, 320, 110, 'lm') + K.l(46, 14, 46, 110, 'lm'); for (let n = 10; n <= 40; n += 10) h += K.l(46, Y(n), 320, Y(n), 'ls') + K.t(38, Y(n) + 4, n, 's tm', 'end'); for (let d = 1; d <= 5; d++) h += K.t(X(d), 128, d, 's'); return h + K.c(X(v.d), Y(v.n), 6, 'fG') + K.l(X(v.d), 110, X(v.d), Y(v.n), 'lg d'); },
-          v: { d: 1, n: 35 }, metas: { d: 4, n: 15 }, alto: 232, manijas: [{ k: 'd', min: 1, max: 5, paso: 1, et: 'día' }, { k: 'n', min: 0, max: 40, paso: 5, et: 'clientes' }], pista: 'Abajo se escoge cuándo ocurrió; a la izquierda se lee cuántos fueron.' },
-          'El punto queda sobre el día 4, a la altura de 15.')]],
-      'La gráfica de líneas': [['Paso a paso: dibujar la serie',
-        mira('Para dibujar una serie se pone **un punto por cada dato** de la tabla, en orden, y se unen.', serie, { k: 0 }, 200, [
-          ['La tabla anota los panes que sobraron en cuatro días.', {}],
-          ['Día 1: subo hasta 40 y pongo el punto.', { k: 1 }],
-          ['Día 2: ahora el punto queda en 20, más abajo.', { k: 2 }],
-          ['Día 3: sube hasta 30 y lo uno con el anterior.', { k: 3 }],
-          ['Día 4: baja a 10 y la serie queda completa.', { k: 4 }],
-        ], 'Un dato, un punto; se unen en el orden del tiempo.'),
-        xpHaz('dibujo', 'Dibuja la serie 25, 15 y 35: sube cada punto.', { dib: (v, K) => rayas(K, 60, 310, 160, 3, 40, 10) + linea(K, [v.a, v.b, v.c], i => 100 + i * 90, n => 160 - n * 3, { num: false }) + [1, 2, 3].map((d, i) => K.t(100 + i * 90, 180, d, 's tm')).join(''),
-          v: { a: 0, b: 0, c: 0 }, metas: { a: 25, b: 15, c: 35 }, alto: 192, manijas: ['a', 'b', 'c'].map((k, i) => man(k, 100 + i * 90, 160, 3, 40, 5)), pista: 'Las rayas van de 10 en 10: el 5 queda a medio camino.' },
-          'Los puntos quedan en 25, 15 y 35.')],
-      ['Paso a paso: encerrar una subida',
-        mira('**Subir sin parar** significa que cada punto queda **más alto** que el anterior. Busquemos ese tramo.', subida, { a: 0, b: 0, c: 0, d: 0 }, 214, [
-          ['La línea sube y baja a lo largo de seis días.', {}],
-          ['Después del día 2 empieza a subir.', { a: 1 }],
-          ['Sigue subiendo hasta el día 4.', { b: 1 }],
-          ['Del 4 al 5 cae: allí se acaba la racha.', { c: 1 }],
-          ['La subida más larga sin parar va del día 2 al 4.', { d: 1 }],
-        ], 'La racha llega hasta el último punto antes de que la línea deje de subir.'),
-        xpHaz('dibujo', 'Encierra el tramo más largo en que la línea sube sin parar.', { dib: (v, K) => { const vals = [25, 28, 33, 30, 26, 29], X = i => 45 + i * 50, Y = n => 120 - (n - 20) * 6; return K.l(20, 130, 320, 130, 'lm') + linea(K, vals, X, Y, {}) + vals.map((_, i) => K.t(X(i), 148, i + 1, 's tm')).join('') + K.l(X(v.a), 165, X(v.b), 165, 'lg gr') + K.t(170, 13, `de ${R(v.a) + 1} a ${R(v.b) + 1}`, 's tg'); },
-          v: { a: 3, b: 4 }, metas: { a: 0, b: 2 }, alto: 250, manijas: [{ k: 'a', min: 0, max: 5, paso: 1, et: 'desde el día', rot: v => `${R(v.a) + 1}` }, { k: 'b', min: 0, max: 5, paso: 1, et: 'hasta el día', rot: v => `${R(v.b) + 1}` }], pista: 'Cuenta cuántos pasos seguidos hacia arriba tiene cada racha.' },
-          'Sube dos pasos seguidos: del día 1 al día 3.')],
-      ['Paso a paso: subir, bajar o seguir',
-        mira('Un **tramo** es el pedazo entre dos puntos vecinos. Puede subir, bajar o quedar **plano**.', formas, { q: 0 }, 210, [
-          ['Cinco puntos forman cuatro tramos.', {}],
-          ['El primero termina más abajo de donde empieza: baja.', { q: 1 }, '$30 \\to 26$'],
-          ['El segundo va de 26 a 26: ni sube ni baja.', { q: 2 }, '$26 \\to 26$'],
-          ['El tercero termina más arriba: sube.', { q: 3 }, '$26 \\to 31$'],
-          ['El cuarto vuelve a bajar, y con más fuerza.', { q: 4 }, '$31 \\to 22$'],
-        ], 'Compara el final del tramo con su comienzo; si son iguales, no cambió.'),
-        casillas('Una serie vale 8, 8, 5 y 9. ¿Qué hace cada tramo?', [[T('de 8 a 8'), 'plano'], [T('de 8 a 5'), 'baja'], [T('de 5 a 9'), 'sube']], ['plano', 'baja', 'sube', 'salta'],
-          'Mira si el segundo número es mayor, menor o igual.', 'Plano, baja y sube.')]],
-      'Más difícil: lo que el histograma calla': [['Paso a paso: volver a la tabla',
-        mira('De un histograma se puede **reconstruir la tabla**: cada barra es un renglón.', vuelta, { f: 0, k: 0, t: 0, u: 0 }, 214, [
-          ['Los tramos miden 20 minutos y las barras tienen su altura.', {}],
-          ['La primera barra llega a 5: primer renglón.', { f: 1, k: 1 }],
-          ['La segunda llega a 8 y la tercera a 2.', { f: 2, k: 3 }],
-          ['El total es la suma de las alturas.', { f: 0, t: 1 }, '$5 + 8 + 2 = 15$'],
-          ['Una pregunta como «20 o más» suma las barras que sirven.', { u: 1 }, '$8 + 2 = 10$'],
-        ], 'Altura es frecuencia; el total y las preguntas salen sumando barras completas.'),
-        casillas('Un histograma tiene barras de 3, 9 y 6 en [0, 5), [5, 10) y [10, 15).', [[T('total'), '18'], [T('menos de 10'), '12'], [T('5 o más'), '15']], ['18', '12', '15', '9', '14', '30'],
-          'Decide qué barras cumplen y suma solo esas.', 'Total 18; menos de 10 son 12; de 5 en adelante son 15.')],
-      ['Paso a paso: escribir lo hallado',
-        mira('Resolver es encadenar: lo que **falta**, lo que se **junta** y qué **parte** representa.', escrito, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 210, [
-          ['De 40 personas se conocen dos barras.', { a: 1 }],
-          ['La tercera es lo que falta para el total.', { b: 1 }, '$40 - 14 - 16 = 10$'],
-          ['«Menos de 10» junta los dos primeros tramos.', { c: 1 }, '$14 + 16 = 30$'],
-          ['Su parte se halla dividiendo entre las 40.', { d: 1 }, '$30 \\div 40 = 75\\,\\%$'],
-          ['Y el ancho es la resta de dos bordes vecinos.', { e: 1 }, '$10 - 5 = 5$'],
-        ], 'Restar para completar, sumar para juntar y dividir para hallar la parte.'),
-        casillas('Son 20 datos: 6 en [0, 4), 9 en [4, 8) y el resto en [8, 12).', [[T('el resto'), '5'], [T('de 4 o más'), '14'], [T('ancho del tramo'), '4']], ['5', '14', '4', '15', '8', '12'],
-          'Primero completa la tabla; luego suma lo que se pide.', 'El resto son 5; de 4 o más, $9 + 5 = 14$; y el ancho es 4.')],
-      ['Errores comunes con intervalos',
-        mira('Cuatro **errores comunes** al leer intervalos y gráficas.', errores, { f1: 0, f2: 0, f3: 0, f4: 0, m1: '30 en [20, 30)', b1: '30 en [30, 40)', m2: 'barras separadas', b2: 'barras pegadas', m3: 'sumar los bordes', b3: 'sumar alturas', m4: 'dato exacto: sí', b4: 'solo su tramo' }, 200, [
-          ['El borde del paréntesis nunca entra en ese tramo.', { f1: 1 }],
-          ['En un histograma no se dejan huecos entre tramos seguidos.', { f2: 1 }],
-          ['Los números de abajo son bordes; los datos se cuentan arriba.', { f3: 1 }],
-          ['Una barra no revela cuánto vale cada dato.', { f4: 1 }],
-          ['Antes de responder, señala qué barras usa la pregunta.', { f1: 0.4, f2: 0.4 }],
-        ], 'Cuida el borde, pega las barras, suma alturas y no inventes datos exactos.'),
-        casillas('Completa sin caer en los errores.', [[T('tramo que recibe el 8'), '[8, 10)'], [T('alturas 4 y 3: total'), '7'], [T('hueco entre barras'), 'ninguno']], ['[8, 10)', '7', 'ninguno', '[6, 8)', '14', 'uno'],
-          'El número del borde va con su corchete y el total sale de las alturas.', 'El 8 abre [8, 10); son 7 datos y no hay huecos.')]],
-    },
-    practica: {
-      'Paso a paso: los bordes': ['fr-intervalo'], 'Paso a paso: armar el histograma': ['fr-histograma'], 'Paso a paso: escoger el ancho': ['fr-ancho'],
-      'Paso a paso: dibujar la serie': ['fr-linea'], 'Paso a paso: encerrar una subida': ['fr-corchete'], 'Paso a paso: escribir lo hallado': ['completa-solucion'], 'Errores comunes con intervalos': ['caza-error'],
-    },
-  });
-
-  // ============================================================================================ 3 · escoger y comparar gráficas
-  const decidir = (v, K) => {
-    const q = R(v.q), op = [['¿cambia con el tiempo?', 'líneas'], ['¿son partes de un todo?', 'circular'], ['¿son medidas en tramos?', 'histograma'], ['¿comparo categorías?', 'barras']];
-    let h = K.t(170, 18, 'cuatro preguntas para decidir', 's tm');
-    op.forEach(([p, g], i) => { const y = 30 + i * 40; h += caja(K, 14, y, 196, 32, p, q === i + 1 ? 'fg' : 'fc') + K.f(clip(v.k - i), K.ar(214, y + 16, 236, y + 16, 'lm') + caja(K, 240, y, 86, 32, g, 'fa')); });
-    return h + K.f(v.t, K.t(170, 206, 'la pregunta escoge la figura', 's to'));
-  };
-  const pasar = (v, K) => {
-    let h = K.t(90, 20, 'curso rojo', 's ta') + K.t(250, 20, 'curso azul', 's tg') + K.t(90, 42, '28 de 80', 'b') + K.t(250, 42, '18 de 25', 'b');
-    h += K.f(v.a, K.t(90, 70, '28 ÷ 80 = 0.35', 's')) + K.f(v.b, K.t(250, 70, '18 ÷ 25 = 0.72', 's'));
-    h += K.f(v.c, cien(K, 84, [35, 65], { x0: 20, w: 140, cls: ['fa', 'fc'], rot: i => (i ? '' : '35 %') }) + cien(K, 84, [72, 28], { x0: 180, w: 140, cls: ['fg', 'fc'], rot: i => (i ? '' : '72 %') }));
-    h += K.f(v.d, K.t(170, 144, '28 es más que 18…', 's tm'));
-    return h + K.f(v.e, K.t(170, 170, 'pero 72 % es más que 35 %', 'to'));
-  };
-  const puntosP = (v, K) => {
-    const X = n => 30 + n * 2.8;
-    let h = K.t(30, 20, 'antes: 35 %', 's ta', 'start') + K.r(X(0), 28, X(35) - X(0), 22, 'fa', 4) + K.t(30, 76, 'otro grupo: 72 %', 's tg', 'start') + K.r(X(0), 84, X(72) - X(0), 22, 'fg', 4);
-    h += K.f(v.a, K.l(X(35), 28, X(35), 126, 'lm d') + K.l(X(72), 84, X(72), 126, 'lm d'));
-    h += K.f(v.b, K.l(X(35), 122, X(35) + (X(72) - X(35)) * clip(v.b), 122, 'lf gr') + K.t(X(53.5), 144, '72 − 35 = 37', 'tf'));
-    h += K.f(v.c, K.t(170, 170, '37 puntos porcentuales', 'b to'));
-    return h + K.f(v.d, K.t(170, 194, 'no se dice «37 por ciento más»', 's tm'));
-  };
-  const ejeNuevo = (v, K) => {
-    const Y = k => 164 - k * 32;
-    let h = K.l(90, 20, 90, 164);
-    for (let k = 0; k <= 4; k++) h += K.l(86, Y(k), 300, Y(k), k ? 'ls' : 'lm') + (k % 2 === 0 ? K.t(70, Y(k) + 4, k * 40, '') : K.f(v.h, K.t(70, Y(k) + 4, k * 40, 'to')) + K.f(1 - v.h, K.t(70, Y(k) + 4, '?', 'tg')));
-    h += K.f(v.a, K.arc(112, (Y(0) + Y(2)) / 2, 32, 90, -90, 'lg gr') + K.t(176, Y(1) - 6, 'dos saltos: 80', 's tg'));
-    h += K.f(v.s, K.t(240, Y(2) - 8, 'cada salto: 40', 's ta'));
-    return h + K.f(v.f, K.t(190, 192, '0, 40, 80, 120, 160', 'b to'));
-  };
-  const apilar = (v, K) => {
-    let h = K.t(170, 18, 'curso 1: lee 4, juega 10, dibuja 6', 's') + K.r(20, 34, 300, 34, 'fc', 5);
-    h += K.f(v.a, cien(K, 34, [20], { h: 34, rot: () => '20 %' }));
-    h += K.f(v.b, K.r(80, 34, 150, 34, 'fg', 3) + K.t(155, 56, '50 %', 's')) + K.f(v.c, K.r(230, 34, 90, 34, 'ff', 3) + K.t(275, 56, '30 %', 's'));
-    h += K.f(v.d, K.l(80, 34, 80, 88, 'gr') + K.t(80, 104, 'corte 20', 's ta') + K.l(230, 34, 230, 88, 'gr') + K.t(230, 104, 'corte 70', 's tg'));
-    h += K.f(v.e, K.t(170, 128, 'curso 2: 50 % lee, 20 % juega', 's') + cien(K, 140, [50, 20, 30], { h: 30, rot: i => `${[50, 20, 30][i]} %` }));
-    return h + K.f(v.e, K.t(170, 194, 'se comparan pedazo a pedazo', 's tm'));
-  };
-  const pastel = (v, K) => {
-    const q = R(v.q), pc = [25, 50, 25];
-    let h = K.t(170, 16, 'mercado 20, aseo 10, bus 10', 's');
-    for (let i = 0, a = 0; i < 3; a += pc[i], i++) h += K.f(clip(v.k - i), K.sec(96, 106, 66, 90 - (a + pc[i]) * 3.6, 90 - a * 3.6, ['fa', 'fg', 'ff'][[1, 0, 2][i]]));
-    h += K.c(96, 106, 66, 'fn');
-    const t = ['aseo: 10 de 40', 'mercado: 20 de 40', 'bus: 10 de 40'], g = ['360 ÷ 4 = 90°', '360 ÷ 2 = 180°', '360 ÷ 4 = 90°'];
-    for (let i = 0; i < 3; i++) h += K.f(clip(v.k - i), K.t(184, 56 + i * 46, t[i], q === i + 1 ? 's tg' : 's', 'start') + K.t(184, 74 + i * 46, g[i], q === i + 1 ? 's tg' : 's ta', 'start'));
-    return h + K.f(v.t, K.t(170, 198, '90 + 180 + 90 = 360', 'to'));
-  };
-  const mismas = (v, K) => {
-    let h = K.t(170, 18, 'tabla: X 5, Y 15, Z 30', 'ta');
-    h += K.f(v.a, K.l(16, 130, 116, 130, 'lm') + barras(K, [5, 15, 30], { base: 130, u: 2.6, x0: 36, paso: 30, w: 22, cls: i => ['fa', 'fg', 'ff'][i], nombres: ['X', 'Y', 'Z'], num: i => [5, 15, 30][i] }));
-    h += K.f(v.b, K.t(232, 46, 'total 50', 's tm') + K.t(232, 68, 'X 10 %  Y 30 %  Z 60 %', 's'));
-    h += K.f(v.c, cien(K, 82, [10, 30, 60], { x0: 140, w: 184, h: 28, rot: i => `${[10, 30, 60][i]}` }));
-    h += K.f(v.d, torta(K, 232, 156, 34, [10, 30, 60], {}));
-    return h + K.f(v.e, K.t(90, 180, 'mismos datos,', 's to') + K.t(90, 198, 'tres dibujos', 's to'));
-  };
-  const frases = (v, K) => {
-    let h = K.t(20, 18, 'taller A: 40 personas', 's', 'start') + cien(K, 26, [25, 75], { cls: ['fa', 'fc'], rot: i => (i ? '' : '25 %') });
-    h += K.t(20, 80, 'taller B: 120 personas', 's', 'start') + cien(K, 88, [15, 85], { cls: ['fg', 'fc'], rot: i => (i ? '' : '15 %') });
-    h += K.f(v.a, caja(K, 20, 128, 148, 26, 'A: 10 personas', 'fa')) + K.f(v.b, caja(K, 174, 128, 148, 26, 'B: 18 personas', 'fg'));
-    h += K.f(v.c, K.t(170, 176, 'parte mayor en A: cierto', 's to')) + K.f(v.d, K.t(170, 196, 'más personas en A: falso', 's tf'));
-    return h;
-  };
-  const feria = (v, K) => {
-    let h = K.f(v.a, caja(K, 20, 14, 144, 34, 'C: 14 de 40', 'fa', '') + caja(K, 176, 14, 144, 34, 'D: 15 de 25', 'fg', ''));
-    h += K.f(v.b, caja(K, 40, 62, 260, 30, 'C: 14 ÷ 40 = 35 %', 'fc', ''));
-    h += K.f(v.c, caja(K, 40, 98, 260, 30, 'D: 15 ÷ 25 = 60 %', 'fc', ''));
-    h += K.f(v.d, caja(K, 40, 134, 260, 30, 'mayor parte: D', 'fc', ''));
-    return h + K.f(v.e, caja(K, 40, 170, 260, 30, '60 − 35 = 25 puntos', 'fo', ''));
-  };
-
-  xpDetalla('icf-ma-frecuencias-3', {
-    luego: {
-      'Una pregunta, una gráfica': [['Paso a paso: escoger la gráfica',
-        mira('Para escoger, hazle a la información **cuatro preguntas**. La que responda «sí» señala la figura.', decidir, { q: 0, k: 0, t: 0 }, 214, [
-          ['Si interesa un cambio a lo largo del tiempo, líneas.', { q: 1, k: 1 }],
-          ['Si son pedazos que juntos completan un total, circular.', { q: 2, k: 2 }],
-          ['Si son medidas agrupadas en intervalos, histograma.', { q: 3, k: 3 }],
-          ['Si se comparan cantidades de categorías, barras.', { q: 4, k: 4 }],
-          ['Una misma tabla puede admitir otra figura, pero una se lee mejor.', { q: 0, t: 1 }],
-        ], 'Tiempo: líneas. Partes: circular. Tramos de medida: histograma. Categorías: barras.'),
-        casillas('Escoge la figura para cada caso.', [[T('peso de una cría cada semana'), 'líneas'], [T('masas en tramos de 10 g'), 'histograma'], [T('pasaje en siete ciudades'), 'barras']], ['barras', 'líneas', 'histograma', 'circular'],
-          'Fíjate en si hay tiempo, tramos de medida o categorías.', 'Líneas para el tiempo, histograma para los tramos y barras para las ciudades.')]],
-      'Grupos de distinto tamaño': [['Paso a paso: de cantidades a porcentajes',
-        mira('Cambiar **cantidades por porcentajes** es medir a los dos grupos con la misma regla: de cada cien.', pasar, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 184, [
-          ['Dos cursos dicen cuántos traen botella de agua.', {}],
-          ['En el rojo divido 28 entre sus 80 estudiantes.', { a: 1 }, '$28 \\div 80 = 35\\,\\%$'],
-          ['En el azul divido 18 entre sus 25.', { b: 1 }, '$18 \\div 25 = 72\\,\\%$'],
-          ['Ahora las dos barras miden lo mismo: el 100 %.', { c: 1 }],
-          ['El rojo tiene más botellas, pero el azul una parte mayor.', { d: 1, e: 1 }],
-        ], 'Cada grupo se divide entre su propio total; luego se comparan los porcentajes.'),
-        casillas('En el grupo M, 17 de 50 cantan; en el N, 21 de 25.', [[T('porcentaje de M'), '34 %'], [T('porcentaje de N'), '84 %'], [T('parte mayor'), 'N']], ['34 %', '84 %', 'N', 'M', '17 %', '21 %'],
-          'No compares 17 con 21 todavía: primero divide cada uno entre su total.', 'M: $17 \\div 50 = 34\\,\\%$. N: $21 \\div 25 = 84\\,\\%$.')],
-      ['Paso a paso: puntos porcentuales',
-        mira('La resta de dos porcentajes se mide en **puntos porcentuales**.', puntosP, { a: 0, b: 0, c: 0, d: 0 }, 204, [
-          ['Un grupo llega a 35 % y el otro a 72 %.', {}],
-          ['Marco dónde termina cada porcentaje.', { a: 1 }],
-          ['La distancia entre las marcas sale restando.', { b: 1 }, '$72 - 35 = 37$'],
-          ['Se dice que hay 37 puntos porcentuales de diferencia.', { c: 1 }],
-          ['«37 % más» sería otra cuenta: por eso se dice «puntos».', { d: 1 }],
-        ], 'Puntos porcentuales: un porcentaje menos el otro. Primero calcula cada uno con su total.'),
-        casillas('En P aprueban 9 de 10; en Q, 31 de 50.', [[T('porcentaje de P'), '90 %'], [T('porcentaje de Q'), '62 %'], [T('puntos de diferencia'), '28']], ['90 %', '62 %', '28', '22', '31 %', '9 %'],
-          'Saca los dos porcentajes y solo entonces réstalos.', '$90 - 62 = 28$ puntos porcentuales.')]],
-      'El eje debe ser justo': [['Paso a paso: completar el eje',
-        mira('Si faltan números en un eje, se halla **cuánto vale cada salto** entre dos rayas.', ejeNuevo, { a: 0, s: 0, h: 0, f: 0 }, 200, [
-          ['El eje muestra 0, un hueco, 80, otro hueco y 160.', {}],
-          ['Del 0 al 80 hay dos saltos, no uno.', { a: 1 }],
-          ['80 repartido en dos saltos da 40 en cada uno.', { s: 1 }, '$80 \\div 2 = 40$'],
-          ['Los huecos se llenan sumando 40 a la raya de abajo.', { h: 1 }, '$0 + 40, \\; 80 + 40$'],
-          ['Reviso: de una raya a otra siempre hay 40.', { f: 1 }],
-        ], 'Salto = diferencia entre dos números escritos ÷ cantidad de saltos que los separan.'),
-        casillas('Un eje dice 0, ?, ?, 36 y ?, con rayas igual de separadas.', [[T('segunda raya'), '12'], [T('tercera raya'), '24'], [T('quinta raya'), '48']], ['12', '24', '48', '18', '9', '46'],
-          'Cuenta los saltos que hay desde el 0 hasta el 36.', 'Son tres saltos de 12: 0, 12, 24, 36 y 48.')]],
-      'Barras apiladas': [['Paso a paso: apilar dos grupos',
-        mira('Para apilar, convierte cada parte en **porcentaje** y pon los pedazos **uno tras otro**.', apilar, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 204, [
-          ['El curso 1 tiene 20 estudiantes. Leen 4: el 20 %.', { a: 1 }, '$4 \\div 20 = 20\\,\\%$'],
-          ['Juegan 10: ocupan la mitad de la barra.', { b: 1 }, '$10 \\div 20 = 50\\,\\%$'],
-          ['Dibujan 6: llenan el 30 % que queda.', { c: 1 }, '$6 \\div 20 = 30\\,\\%$'],
-          ['Los cortes van en las sumas: 20 y 70.', { d: 1 }, '$20 + 50 = 70$'],
-          ['Con otra barra debajo, los grupos se comparan de un vistazo.', { e: 1 }],
-        ], 'Cada barra usa el total de su grupo; el segundo corte suma los dos primeros porcentajes.'),
-        xpHaz('dibujo', 'De 10 personas, 6 prefieren playa, 3 campo y 1 ciudad. Pon los dos cortes.', { dib: (v, K) => K.t(170, 26, 'playa · campo · ciudad', 's') + cien(K, 66, [v.a, Math.max(0, v.b - v.a), 100 - v.b], {}) + [0, 50, 100].map(n => K.t(20 + 3 * n, 118, `${n} %`, 's tm')).join(''),
-          v: { a: 30, b: 70 }, metas: { a: 60, b: 90 }, alto: 232, manijas: [{ k: 'a', min: 0, max: 100, paso: 5, et: 'primer corte (%)' }, { k: 'b', min: 0, max: 100, paso: 5, et: 'segundo corte (%)' }], pista: 'Cada persona es una décima parte. El segundo corte junta playa y campo.' },
-          'Playa es 60 % y con campo llega a 90 %.')],
-      ['Paso a paso: la torta de tres partes',
-        mira('En la circular, cada gasto toma de los **360°** la misma parte que toma del total.', pastel, { q: 0, k: 0, t: 0 }, 208, [
-          ['El total es 40 mil y la vuelta completa mide 360°.', {}],
-          ['Aseo es la cuarta parte: le tocan 90 grados.', { q: 1, k: 1 }],
-          ['Mercado es la mitad: media vuelta.', { q: 2, k: 2 }],
-          ['Bus es otra cuarta parte: 90 grados más.', { q: 3, k: 3 }],
-          ['Los tres ángulos completan la vuelta.', { q: 0, t: 1 }, '$90 + 180 + 90 = 360$'],
-        ], 'Parte ÷ total, y esa fracción de 360° es el ángulo del sector.'),
-        casillas('El total es 40. Halla el ángulo de cada parte.', [[T('una parte de 5'), '45°'], [T('una parte de 25'), '225°'], [T('una parte de 8'), '72°']], ['45°', '225°', '72°', '25°', '200°', '8°'],
-          'Divide la parte entre 40 y toma esa fracción de 360.', '$5/40$ de 360 son 45°; $25/40$, 225°; y $8/40$, 72°.')],
-      ['Paso a paso: la misma tabla en otra figura',
-        mira('Una tabla se puede dibujar de **varias maneras**. Para reconocerlas, calcula sus partes.', mismas, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 206, [
-          ['La tabla tiene tres cantidades: 5, 15 y 30.', {}],
-          ['En barras se escriben las cantidades tal cual.', { a: 1 }],
-          ['El total es 50: saco el porcentaje de cada una.', { b: 1 }, '$5 \\div 50 = 10\\,\\%$'],
-          ['La apilada y la circular usan esos porcentajes.', { c: 1, d: 1 }],
-          ['Las tres figuras cuentan exactamente lo mismo.', { e: 1 }],
-        ], 'Dos figuras muestran los mismos datos si mantienen las mismas partes en las mismas categorías.'),
-        casillas('Una tabla dice X 6, Y 3 y Z 11. ¿Qué porcentaje es cada una?', [[T('X'), '30 %'], [T('Y'), '15 %'], [T('Z'), '55 %']], ['30 %', '15 %', '55 %', '6 %', '11 %', '60 %'],
-          'Suma las tres cantidades para hallar el total.', 'El total es 20: 30 %, 15 % y 55 %.')]],
-      'Más difícil: qué sostiene la figura': [['Paso a paso: partes o personas',
-        mira('Revisa cada frase: si habla de **partes**, usa el porcentaje; si habla de **personas**, usa el total.', frases, { a: 0, b: 0, c: 0, d: 0 }, 204, [
-          ['Dos talleres dicen qué parte llega en bicicleta.', {}],
-          ['En A es el 25 % de 40 personas: son 10.', { a: 1 }, '$0.25 \\cdot 40 = 10$'],
-          ['En B es el 15 % de 120: son 18.', { b: 1 }, '$0.15 \\cdot 120 = 18$'],
-          ['«La parte es mayor en A» es cierto: 25 supera a 15.', { c: 1 }],
-          ['«Hay más ciclistas en A» es falso: 10 es menos que 18.', { d: 1 }],
-        ], 'Una figura en porcentajes sostiene frases sobre partes; con los totales, también sobre personas.'),
-        casillas('En C, 50 % de 20 personas votan sí; en D, 30 % de 100. Responde.', [[T('sí en C'), '10'], [T('sí en D'), '30'], [T('juntos, sí de 120'), '40']], ['10', '30', '40', '80', '50', '15'],
-          'Convierte cada porcentaje en personas y solo después suma.', 'Son 10 y 30: en total 40 de 120, que no es el promedio de 50 % y 30 %.')],
-      ['Paso a paso: comparar y escribirlo',
-        mira('Una comparación completa tiene **dos porcentajes**, quién gana y por cuántos **puntos**.', feria, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 210, [
-          ['Dos jornadas cuentan cuántos puestos venden flores.', { a: 1 }],
-          ['Primero el porcentaje de la jornada C.', { b: 1 }, '$14 \\div 40 = 35\\,\\%$'],
-          ['Luego el de la jornada D.', { c: 1 }, '$15 \\div 25 = 60\\,\\%$'],
-          ['Se compara: la parte mayor es la de D.', { d: 1 }],
-          ['Y la distancia se da en puntos porcentuales.', { e: 1 }, '$60 - 35 = 25$'],
-        ], 'Dos divisiones, una comparación y una resta de porcentajes.'),
-        casillas('En E, 12 de 48 usan casco; en F, 18 de 40.', [[T('porcentaje de E'), '25 %'], [T('porcentaje de F'), '45 %'], [T('puntos que las separan'), '20']], ['25 %', '45 %', '20', '6', '12 %', '18 %'],
-          'Cada porcentaje con su total; la diferencia es una resta.', '25 % y 45 %: los separan 20 puntos.')],
-      ['Errores comunes al graficar',
-        mira('Cuatro **errores comunes** que cambian lo que una gráfica parece decir.', errores, { f1: 0, f2: 0, f3: 0, f4: 0, m1: 'comparar 20 y 30', b1: 'comparar partes', m2: 'barras desde 50', b2: 'barras desde 0', m3: '0, 10, 20, 50', b3: '0, 10, 20, 30', m4: 'torta que da 120 %', b4: 'torta: 100 %' }, 200, [
-          ['Con grupos distintos, las cantidades solas no deciden la parte.', { f1: 1 }],
-          ['Cortar el eje de las barras exagera las diferencias.', { f2: 1 }],
-          ['Rayas iguales con saltos distintos deforman las alturas.', { f3: 1 }],
-          ['Los sectores de un círculo deben sumar el 100 %.', { f4: 1 }],
-          ['Antes de creerle a una gráfica, lee el eje y los totales.', { f1: 0.4, f2: 0.4 }],
-        ], 'Revisa totales, el cero del eje, los saltos y que las partes sumen 100 %.'),
-        casillas('Revisa y completa.', [[T('45 + 35 + ? = 100'), '20 %'], [T('eje 0, ?, 18, 27'), '9'], [T('eje 0, 35, ?, 105'), '70']], ['20 %', '9', '70', '10', '30 %', '40'],
-          'Las partes suman cien y el eje avanza de a lo mismo.', 'Falta el 20 %, y en los ejes van el 9 y el 70.')]],
-    },
-    practica: {
-      'Paso a paso: escoger la gráfica': ['fr-elige'], 'Paso a paso: de cantidades a porcentajes': ['fr-porcientos'], 'Paso a paso: completar el eje': ['fr-eje'],
-      'Paso a paso: apilar dos grupos': ['fr-apilada'], 'Paso a paso: partes o personas': ['fr-sostiene'], 'Paso a paso: comparar y escribirlo': ['completa-solucion'], 'Errores comunes al graficar': ['caza-error'],
-    },
   });
 }
 ;
