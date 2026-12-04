@@ -15,7 +15,7 @@ PI_MUNDOS.push((() => {
       'Empieza en 2 cm y termina en 6.7 cm: mide $6.7 - 2 = 4.7$ cm. Leer solo la marca del final da 6.7, que no es su largo.',
       'Mira en qué marca empieza y en cuál termina: el largo es lo que hay entre las dos.'),
     x('elige-unidad', 'Algunas de estas medidas son razonables y otras imposibles. Toca **todas** las razonables.', {
-      casos: [{ t: 'Una puerta mide unos 2 m', si: true }, { t: 'Un lápiz pesa unos 5 kg', si: false, no: 'Un lápiz de 5 kg pesaría como una bolsa grande de arroz.' }, { t: 'Un vaso lleva unos 250 mL', si: true }, { t: 'Una clase dura unos 50 s', si: false, no: 'Una clase de 50 segundos no alcanzaría para empezar.' }, { t: 'Un río mide cientos de km', si: true }],
+      casos: [{ t: 'Una puerta mide unos 2 m', si: true }, { t: 'Un lápiz tiene 5 kg de masa', si: false, no: 'Un lápiz de 5 kg pesaría como una bolsa grande de arroz.' }, { t: 'Un vaso lleva unos 250 mL', si: true }, { t: 'Una clase dura unos 50 s', si: false, no: 'Una clase de 50 segundos no alcanzaría para empezar.' }, { t: 'Un río mide cientos de km', si: true }],
       falta: 'Falta una razonable: revísalas una por una.', ok: 'Cada medida con una unidad sensata.' },
       'Una puerta de 2 m, un vaso de 250 mL y un río de cientos de kilómetros son razonables. Un lápiz de 5 kg sería pesadísimo y una clase de 50 segundos, brevísima.',
       'Compara con algo conocido: una bolsa de arroz pesa 1 kg y una gaseosa pequeña, unos 350 mL.'),

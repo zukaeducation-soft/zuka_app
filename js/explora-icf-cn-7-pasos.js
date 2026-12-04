@@ -58,7 +58,7 @@
           ['El protón es positivo, el electrón negativo y el neutrón no tiene carga.', { z: 3, r: 'protón +, electrón −' }],
           ['Un elemento es una clase de átomo: carbono, oxígeno, hierro…', { z: 3, r: 'elemento: una clase de átomo' }],
         ], 'La materia está hecha de átomos: un núcleo con protones y neutrones, y electrones alrededor.'),
-        xpHaz('hoja', 'Subraya la frase **correcta** sobre las cargas del átomo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El protón es negativo.'], ['El electrón es negativo.'], ['El neutrón es positivo.']], pista: 'El núcleo es positivo por los protones, y el neutrón no tiene carga.' }, 'Protón positivo, electrón negativo, neutrón sin carga.')],
+        xpHaz('hoja', 'Subraya la frase **correcta** sobre las cargas del átomo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El protón es negativo.'], ['El electrón es negativo.'], ['El neutrón es positivo.']], pista: 'El núcleo es positivo. ¿Qué carga tiene la partícula que se mueve fuera de él?' }, 'Protón positivo, electrón negativo, neutrón sin carga.')],
     ],
     despues: [
       ['Más difícil: leer una casilla de la tabla',

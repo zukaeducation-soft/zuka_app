@@ -142,7 +142,7 @@
         ['Deja memoria para reconocer al virus.', { a: 1 }],
         ['Este solo sirve contra bacterias.', { b: 1 }],
         ['La gripa es un virus: no sirve.', { c: 1 }],
-        ['Y crea bacterias resistentes.', { d: 1 }],
+        ['Y favorece a las bacterias resistentes.', { d: 1 }],
         ['Si casi todos están protegidos, no circula.', { e: 1 }],
       ], 'Prevenir no es curar.'),
       xpHaz('hoja', 'Un niño tiene varicela, causada por un virus. Subraya lo que **no** sirve.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Reposo y líquidos'], ['Un antibiótico contra el virus'], ['No contagiar a otros']], pista: '¿Contra qué actúa el antibiótico?' }, 'Los antibióticos no actúan contra virus.')],

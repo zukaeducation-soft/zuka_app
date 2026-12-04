@@ -208,6 +208,11 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   mundo**, a línea fina, que se mueve despacio y se corre al pasar de paso; en `icf-ma-` la cuenta
   va en un visor. Mundo nuevo de Matemáticas = su motivo en `ATM.motivos` (la prueba lo exige). Siguen Ciencias, Inglés, Lectura
   y Sociales con el mismo método.
+- **Ciencias del Preicfes revisada y con atmósfera** (2026-12-04, spec `2026-12-04-ciencias-lista`, pruebas
+  `tests/atmosfera-ciencias.test.js`): segundo componente de la revisión (mismo método: un revisor por mundo; ninguna clave
+  equivocada, 28 correcciones). Motivos de fondo en `ATM.ciencias` (mundo nuevo de Ciencias = su motivo; la prueba lo exige).
+  La spec guarda, por mundo, lo que se pide sin enseñarse y dónde falta dinámica: es el insumo para **rehacer Ciencias**
+  (diez mundos aún sin `xpDetalla`; casi todos los ejercicios son de lectura). Siguen Inglés, Lectura y Sociales.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

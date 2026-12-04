@@ -34,10 +34,10 @@ test('la matemática del adorno también es cierta: dados con sus puntos y el cu
   assert.ok(ATM.svg('forma').includes('M120 400l-90 -120l120 -90l90 120'));   // lado 150 = la hipotenusa de catetos 120 y 90
 });
 
-test('solo las lecciones de Matemáticas del Preicfes llevan atmósfera', () => {
+test('las lecciones de Matemáticas llevan su atmósfera (las de Ciencias, en atmosfera-ciencias.test.js)', () => {
   assert.strictEqual(ATM.de('icf-ma-lineal-1'), 'lineal');
   assert.strictEqual(ATM.de('icf-ma-azar-4'), 'azar');
-  for (const id of ['icf-cn-movimiento-2', 'pu-cm-1', 'alg-0a', 'icf-ma-nada-1', null]) assert.strictEqual(ATM.de(id), null, String(id));
+  for (const id of ['icf-en-base-1', 'pu-cm-1', 'alg-0a', 'icf-ma-nada-1', null]) assert.strictEqual(ATM.de(id), null, String(id));
   assert.strictEqual(ATM.svg('nada'), '');
 });
 

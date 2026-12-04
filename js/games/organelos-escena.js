@@ -281,7 +281,7 @@
       h += hoja(K, 102, 106, 136, 0) + K.t(170, 60, p.noche ? 'noche' : 'mucha luz', 's tm');
       h += flechaGas(K, -1, R(v.o), 'oxígeno') + flechaGas(K, 1, R(v.c), 'CO₂');
       const bien = R(v.o) === solGas(p).o && R(v.c) === solGas(p).c;
-      return h + K.f(2 * f - 1, K.t(170, 160, bien ? 'así respira la hoja' : 'así no es', bien ? 'to' : 'tg'));
+      return h + K.f(2 * f - 1, K.t(170, 160, bien ? 'así pasan los gases' : 'así no es', bien ? 'to' : 'tg'));
     },
     aviso: (v, p) => (v.o === 2 || v.c === 2 ? 'Falta apuntar un gas: muévelo.' : p.noche ? 'Sin luz no hay fotosíntesis, pero la respiración sigue. ¿Qué gasta y qué suelta al respirar?' : 'Con buena luz la fotosíntesis le gana a la respiración. ¿Qué gasta la fotosíntesis y qué suelta?'),
     bien: (v, p) => (p.noche ? 'De noche solo respira: toma oxígeno y suelta CO₂.' : 'Con buena luz toma CO₂ y suelta oxígeno.'),

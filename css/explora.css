@@ -2137,14 +2137,14 @@
   .atm { inset: 0 0 0 auto; width: auto; height: 100%; aspect-ratio: 9 / 16; }
 }
 /* La escena con una sombra suave de su color y la cuenta en un visor. */
-.lesson[data-leccion^="icf-ma-"] .xp-svg.xd { box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--c-ink) 70%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
-.lesson[data-leccion^="icf-ma-"] .xp-read:not(:empty) { position: relative; justify-self: center; align-self: center; width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px 18px 8px;
+.lesson[data-leccion^="icf-ma-"] .xp-svg.xd, .lesson[data-leccion^="icf-cn-"] .xp-svg.xd { box-shadow: 0 18px 40px -26px color-mix(in srgb, var(--c-ink) 70%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+.lesson[data-leccion^="icf-ma-"] .xp-read:not(:empty), .lesson[data-leccion^="icf-cn-"] .xp-read:not(:empty) { position: relative; justify-self: center; align-self: center; width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px 18px 8px;
   border: 1px solid color-mix(in srgb, var(--c-ink) 26%, var(--line)); border-radius: 12px; background: color-mix(in srgb, var(--card) 82%, transparent); font-variant-numeric: tabular-nums; }
-.lesson[data-leccion^="icf-ma-"] .xp-read:not(:empty)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; border-radius: 2px;
+.lesson[data-leccion^="icf-ma-"] .xp-read:not(:empty)::after, .lesson[data-leccion^="icf-cn-"] .xp-read:not(:empty)::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px; border-radius: 2px;
   background: linear-gradient(90deg, transparent, var(--c-ink), transparent); opacity: .7; }
-.lesson[data-leccion^="icf-ma-"] .xp-read.swap::after { animation: atm-visor .6s var(--mk-llega, cubic-bezier(.2,.8,.2,1)); }
+.lesson[data-leccion^="icf-ma-"] .xp-read.swap::after, .lesson[data-leccion^="icf-cn-"] .xp-read.swap::after { animation: atm-visor .6s var(--mk-llega, cubic-bezier(.2,.8,.2,1)); }
 @keyframes atm-visor { from { transform: scaleX(.15); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lesson[data-leccion^="icf-ma-"] .xp-read.swap::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lesson[data-leccion^="icf-ma-"] .xp-read.swap::after, .lesson[data-leccion^="icf-cn-"] .xp-read.swap::after { animation: none; } }
 
 /* La figura del problema dentro de la hoja (figura.dib, js/explora-lectura.js): ocupa todo el ancho de la hoja, como una escena. */
 .hj-hoja .hj-fig-xd { margin-inline: -10px; margin-bottom: 10px; }

@@ -4,7 +4,7 @@
   const reto = (id, after, level, title, strategy, problem, steps, answer, wrap) => GYM_RETOS.push({ id: `gym-i-${id}`, after, level, title, strategy, problem, answer, wrap,
     steps: steps.map(([t, coach, game, q, params, explain, hints, note]) => ({ title: t, coach, ex: play(game, q, params, explain, { hint: hints[0] }), hints, note })) });
 
-  reto('medir-1', ['icf-cn-medir-1', 'icf-cn-medir-2'], 2, 'El laboratorio del colegio', 'Unidades e instrumentos', 'Un grupo mide un cristal y pesa una muestra antes de anotar los datos.', [
+  reto('medir-1', ['icf-cn-medir-1', 'icf-cn-medir-2'], 2, 'El laboratorio del colegio', 'Unidades e instrumentos', 'Un grupo mide un cristal y halla la masa de una muestra antes de anotar los datos.', [
     ['El cristal', 'Resta la marca del comienzo de la del final.', 'regla-mide',
       'El cristal está sobre la regla y empieza en **1.5 cm**. ¿Cuánto mide, en centímetros?', { a: 15, b: 62, max: 80, et: 'cristal' }, '$6.2 - 1.5 = 4.7$ cm.',
       ['Mira en qué marca empieza y en cuál termina.', 'Es la diferencia de las dos marcas.'], '6.2 − 1.5 = 4.7'],

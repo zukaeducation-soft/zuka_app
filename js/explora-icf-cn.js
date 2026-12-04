@@ -105,7 +105,7 @@
   xpLec('icf-cn-indaga-2', [
     ['Leer la tendencia',
       xpMira('dibujo', 'Empecemos por la idea: más que un dato suelto, importa **hacia dónde van** todos.', { dib: puntos, v: { n: 0, l: 0, q: 0 }, alto: 200 }, [
-        ['Con una cucharada de sal, el hielo tarda 40 minutos.', { n: 1 }],
+        ['Con una cucharada de sal, el hielo tarda 40 minutos en derretirse.', { n: 1 }],
         ['Con dos, 34; con tres, 28; con cuatro, 22.', { n: 4 }],
         ['Todos bajan: a más sal, menos tiempo.', { l: 1 }],
         ['Y bajan parejo: 6 minutos por cucharada.', {}, '$40 - 34 = 6 \\qquad 28 - 22 = 6$'],

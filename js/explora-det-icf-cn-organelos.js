@@ -272,7 +272,7 @@
           ['La luz no es materia: la hoja la capta para usar su energía.', { k: 4 }],
           ['La glucosa no entra: la fabrica la planta. El oxígeno no entra por este proceso: sale.', { t: 'glucosa y oxígeno: salidas' }],
         ], 'Raíz: agua y sales. Hoja: CO₂ y luz.'),
-        xpHaz('fichas', 'Si se tapan los estomas de una hoja, pon qué **deja de entrar** y qué **no cambia** por la raíz.', { slots: fila('ya no entra', 'sigue entrando'), fichas: ['CO₂', 'agua', 'glucosa'], meta: ['CO₂', 'agua'], alto: 96, pista: 'Los estomas son poros del aire; la raíz sigue en el suelo.' }, 'Sin estomas abiertos no entra CO₂; el agua sigue por la raíz.')]],
+        xpHaz('fichas', 'Si se tapan los estomas de una hoja, pon qué **deja de entrar** por ella y qué **entra por la raíz**.', { slots: fila('ya no entra', 'entra por la raíz'), fichas: ['CO₂', 'agua', 'glucosa'], meta: ['CO₂', 'agua'], alto: 96, pista: 'Los estomas son poros del aire; la raíz sigue en el suelo.' }, 'Sin estomas abiertos no entra CO₂. El agua entra por la raíz, aunque sube más despacio.')]],
       'El cloroplasto y la clorofila': [['Paso a paso: qué células son verdes',
         xpMira('dibujo', 'No todas las células de una planta hacen fotosíntesis: solo las que tienen **cloroplastos**.', { dib: oficios([['hoja', 'sí, muchísimos', 'fo'], ['tallo verde', 'sí', 'fo'], ['raíz', 'no: sin luz', 'fg'], ['semilla seca', 'no está activa', 'fg']], 'parte', '¿fotosíntesis?'), v: { k: 0, t: '' }, alto: 202 }, [
           ['Las hojas son las campeonas: sus células tienen muchos cloroplastos.', { k: 1 }],
@@ -310,7 +310,7 @@
           ['Otra forma celulosa, con la que se construyen las paredes: la madera tiene mucha.', { k: 4 }],
           ['Para fabricar proteínas usa además las sales minerales del suelo.', { t: 'las sales ayudan a construir' }],
         ], 'La glucosa sirve para energía, reserva (almidón) y construcción (celulosa).'),
-        xpHaz('fichas', 'Una zanahoria **guarda** alimento y un tronco **crece** firme. Pon qué molécula forma cada cosa.', { slots: fila('reserva', 'pared'), fichas: ['almidón', 'celulosa', 'oxígeno'], meta: ['almidón', 'celulosa'], alto: 96, pista: 'Una es alimento guardado; la otra, material de construcción.' }, 'La reserva es almidón y las paredes son de celulosa.')],
+        xpHaz('fichas', 'Una yuca **guarda** alimento y un tronco **crece** firme. Pon qué molécula forma cada cosa.', { slots: fila('reserva', 'pared'), fichas: ['almidón', 'celulosa', 'oxígeno'], meta: ['almidón', 'celulosa'], alto: 96, pista: 'Una es alimento guardado; la otra, material de construcción.' }, 'La reserva es almidón y las paredes son de celulosa.')],
       ['Errores que quitan puntos',
         xpMira('dibujo', 'Antes del examen, los errores más comunes sobre la **fotosíntesis**.', { dib: malBien([['come tierra', 'fabrica su alimento'], ['no respira', 'respira siempre'], ['la raíz hace azúcar', 'lo hace lo verde'], ['libera CO₂ al sol', 'libera oxígeno']]), v: { f1: 0, f2: 0, f3: 0, f4: 0 }, alto: 190 }, [
           ['Error 1: decir que la planta come tierra.', { f1: 1 }],
@@ -338,7 +338,7 @@
       ['Desde cero: ¿qué trae un plato?',
         xpMira('dibujo', 'Un **nutriente** es una sustancia de la comida que el cuerpo **usa**. Mira un almuerzo.', { dib: oficios([['arroz y papa', 'carbohidratos', 'fg'], ['fríjol y pollo', 'proteínas', 'ff'], ['aguacate', 'grasas', 'fa'], ['ensalada', 'vitaminas y fibra', 'fo']], 'alimento', 'aporta sobre todo'), v: { k: 0, t: '' }, alto: 202 }, [
           ['El arroz y la papa aportan sobre todo carbohidratos.', { k: 1 }],
-          ['El fríjol y el pollo, sobre todo proteínas.', { k: 2 }],
+          ['El fríjol y el pollo, mucha proteína.', { k: 2 }],
           ['El aguacate, sobre todo grasas.', { k: 3 }],
           ['La ensalada trae vitaminas, minerales y fibra, que ayuda al intestino.', { k: 4 }],
           ['Casi todo alimento mezcla varios nutrientes, y el agua también cuenta.', { t: 'y no olvides el agua' }],

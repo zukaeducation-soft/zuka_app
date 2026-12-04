@@ -3066,7 +3066,7 @@ xpLec('icf-sc-modelos-2', [
   xpLec('icf-cn-indaga-2', [
     ['Leer la tendencia',
       xpMira('dibujo', 'Empecemos por la idea: más que un dato suelto, importa **hacia dónde van** todos.', { dib: puntos, v: { n: 0, l: 0, q: 0 }, alto: 200 }, [
-        ['Con una cucharada de sal, el hielo tarda 40 minutos.', { n: 1 }],
+        ['Con una cucharada de sal, el hielo tarda 40 minutos en derretirse.', { n: 1 }],
         ['Con dos, 34; con tres, 28; con cuatro, 22.', { n: 4 }],
         ['Todos bajan: a más sal, menos tiempo.', { l: 1 }],
         ['Y bajan parejo: 6 minutos por cucharada.', {}, '$40 - 34 = 6 \\qquad 28 - 22 = 6$'],
@@ -4554,7 +4554,7 @@ const OGX = (() => {
         ['A las tres horas volvió cerca del comienzo.', { n: 4 }],
         ['No importa que suba: importa que vuelva.', {}],
       ], 'Homeostasis: ante un cambio, el cuerpo vuelve a su valor.'),
-      xpHaz('hoja', 'Temperatura de tres personas tras correr, al inicio y una hora después. Subraya a quien **no** recuperó el equilibrio.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['36.5 → 37.8 → 36.6'], ['36.6 → 38.9 → 38.7'], ['36.4 → 37.5 → 36.5']], pista: 'Esa volvió a su valor del comienzo.' }, 'B sigue en 38.7: no volvió.')],
+      xpHaz('hoja', 'Temperatura de tres personas al inicio, tras correr y una hora después. Subraya a quien **no** recuperó el equilibrio.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['36.5 → 37.8 → 36.6'], ['36.6 → 38.9 → 38.7'], ['36.4 → 37.5 → 36.5']], pista: 'Esa volvió a su valor del comienzo.' }, 'B sigue en 38.7: no volvió.')],
     ['El cuerpo se avisa',
       xpMira('dibujo', 'Segunda idea: hay un **aviso**, una **respuesta** y un **efecto**.', { dib: aviso, v: { n: 0, t: 0.75, c: 0, az: 0 }, alto: 226 }, [
         ['Primero ocurre un cambio: hace frío.', { n: 1, t: 0.4 }],
@@ -5378,7 +5378,7 @@ const OGX = (() => {
       ], 'Más calor, menos gas. Lo semejante disuelve a lo semejante.'),
       xpHaz('hoja', 'Una fábrica vierte agua caliente, sin químicos, a un río y los peces sufren. Subraya por qué.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['El agua caliente tiene más oxígeno.'], ['El agua caliente disuelve a los peces.'], ['En agua más caliente cabe menos oxígeno.']], pista: 'Con los gases es al revés.' }, 'Al calentarse, el río pierde oxígeno.')],
     ['Ahora sí, un problema',
-      xpHaz('fichas', 'En 100 g de agua caben 40 g a 20 °C y 70 g a 60 °C. Se disuelven 70 g a 60 °C y se enfría con un cristal. Pon lo disuelto y lo que se cristaliza.', { slots: fila('disuelto', 'cristales'), fichas: ['40', '30', '70', '110', '20'], meta: ['40', '30'], alto: 96, pista: 'A 20 °C solo caben los de esa temperatura.' }, '$70 - 40 = 30$ se cristalizan.')],
+      xpHaz('fichas', 'En 100 g de agua caben 40 g a 20 °C y 70 g a 60 °C. Se disuelven 70 g a 60 °C y se enfría a 20 °C con un cristal. Pon lo disuelto y lo que se cristaliza.', { slots: fila('disuelto', 'cristales'), fichas: ['40', '30', '70', '110', '20'], meta: ['40', '30'], alto: 96, pista: 'A 20 °C solo caben los de esa temperatura.' }, '$70 - 40 = 30$ se cristalizan.')],
   ], 'Hasta cuánto, qué apura, qué aumenta y qué pasa con los gases.');
 }
 ;
@@ -5547,7 +5547,7 @@ const OGX = (() => {
         ['Esta cree que el papel atrapa lo disuelto.', { luz: [0], nota: { 0: 'disuelto no' } }],
         ['Esta lo voltea: la arena es la que no pasa.', { luz: [2], nota: { 2: 'al revés' } }],
         ['Esta acierta en el papel, pero su razón es falsa.', { luz: [3], nota: { 3: 'razón falsa' } }],
-        ['Arena en el papel; agua dulce en el vaso: es la respuesta.', { luz: [1], nota: { 1: 'correcta' } }],
+        ['Arena en el papel; agua con azúcar en el vaso: es la respuesta.', { luz: [1], nota: { 1: 'correcta' } }],
       ], 'Un filtro detiene granos, nunca lo que está disuelto.'),
       xpHaz('hoja', 'Se quiere sacar **agua para beber** de agua de mar. ¿Qué método da agua sin sal?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Filtrar con papel.'], ['Dejar reposar y decantar.'], ['Destilar y recoger el vapor enfriado.'], ['Evaporar al sol y guardar lo que queda.']], pista: 'La sal está disuelta. ¿Qué método se queda con el agua y deja la sal atrás?' }, 'El vapor deja la sal en el recipiente y se enfría como agua dulce.')],
     cierre: 'Puro o mezcla; cada diferencia tiene su aparato; el orden importa y lo disuelto no se filtra.',
@@ -6147,7 +6147,7 @@ const OGX = (() => {
           ['Se mide en julios: subir un kilo de arroz un metro pide unos 10 julios.', { k: 3 }, '$1 \\text{ kg} \\cdot 10 \\cdot 1 \\text{ m} = 10 \\text{ J}$'],
           ['No se crea ni se destruye: pasa de una forma a otra.', { k: 3, t: 'se transforma' }],
         ], 'Energía: lo que permite causar cambios. Se mide en julios y solo cambia de forma.'),
-        xpHaz('hoja', 'Subraya la frase correcta sobre la energía.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Se gasta y desaparece.'], ['Pasa de una forma a otra, como de la pila a la luz.'], ['Solo la tienen los seres vivos.']], pista: 'Cuando el bombillo apaga la pila, ¿la energía se acabó o se fue a otra parte?' }, 'La de la pila se vuelve luz y calor: cambia de forma.')],
+        xpHaz('hoja', 'Subraya la frase correcta sobre la energía.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Se gasta y desaparece.'], ['Pasa de una forma a otra, como de la pila a la luz.'], ['Solo la tienen los seres vivos.']], pista: 'Cuando el bombillo agota la pila, ¿la energía se acabó o se fue a otra parte?' }, 'La de la pila se vuelve luz y calor: cambia de forma.')],
     ],
     despues: [
       ['Más difícil: dónde va más rápido',
@@ -6376,7 +6376,7 @@ const OGX = (() => {
           ['El protón es positivo, el electrón negativo y el neutrón no tiene carga.', { z: 3, r: 'protón +, electrón −' }],
           ['Un elemento es una clase de átomo: carbono, oxígeno, hierro…', { z: 3, r: 'elemento: una clase de átomo' }],
         ], 'La materia está hecha de átomos: un núcleo con protones y neutrones, y electrones alrededor.'),
-        xpHaz('hoja', 'Subraya la frase **correcta** sobre las cargas del átomo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El protón es negativo.'], ['El electrón es negativo.'], ['El neutrón es positivo.']], pista: 'El núcleo es positivo por los protones, y el neutrón no tiene carga.' }, 'Protón positivo, electrón negativo, neutrón sin carga.')],
+        xpHaz('hoja', 'Subraya la frase **correcta** sobre las cargas del átomo.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['El protón es negativo.'], ['El electrón es negativo.'], ['El neutrón es positivo.']], pista: 'El núcleo es positivo. ¿Qué carga tiene la partícula que se mueve fuera de él?' }, 'Protón positivo, electrón negativo, neutrón sin carga.')],
     ],
     despues: [
       ['Más difícil: leer una casilla de la tabla',
@@ -6565,7 +6565,7 @@ const OGX = (() => {
         ['En una camada de cuatro puede salir otra cosa.', { b: 1 }],
         ['En cuatrocientas se acerca a cien.', { c: 1 }, '$400 \\div 4 = 100$'],
         ['También hay genes sin dominancia: flores rosadas.', { d: 1 }],
-        ['Y genes recesivos en el cromosoma X: más frecuentes en hombres.', { x: 1 }],
+        ['Y rasgos recesivos de genes del cromosoma X: se ven más en hombres.', { x: 1 }],
       ], 'Mientras más nacimientos, más se acerca.'),
       xpHaz('fichas', 'Dos Aa tienen 240 hijos (son plantas). Pon los recesivos y los dominantes que se esperan.', { slots: fila('recesivos', 'dominantes'), fichas: ['60', '180', '120', '80', '240'], meta: ['60', '180'], alto: 96, pista: 'La cuarta parte y el resto.' }, '$240 \\div 4 = 60$ y $240 - 60 = 180$.')],
     ['Ahora sí, un problema',
@@ -7967,8 +7967,8 @@ const OGX = (() => {
           ['Toda la materia tiene cargas positivas y negativas, en igual cantidad.', { r: 'neutra: iguales cargas' }],
           ['Al peinarte, la peinilla le quita electrones al pelo.', { q: 1, r: 'gana electrones' }],
           ['Queda con carga negativa de más: está cargada.', { q: 1, r: 'carga negativa' }],
-          ['Al acercarla, los papelitos saltan hacia ella: se atraen.', { q: 1, b: 1, a: 1, r: 'atracción' }],
-          ['Cargas iguales se repelen; distintas se atraen.', { q: 1, b: 1, a: 1, r: 'iguales se repelen' }],
+          ['El papel es neutro, pero sus cargas se acomodan: las positivas quedan más cerca y salta hacia ella.', { q: 1, b: 1, a: 1, r: 'atracción' }],
+          ['Cargas iguales se repelen; distintas se atraen.', { q: 1, b: 1, a: 1, r: 'distintas se atraen' }],
         ], 'Frotar pasa electrones de un cuerpo a otro y deja carga. Iguales se repelen y distintas se atraen.'),
         xpHaz('hoja', 'Dos peinillas se frotan con el mismo pelo y quedan negativas. Subraya qué hacen al acercarlas.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Se repelen.'], ['Se atraen.'], ['Nada, porque son de plástico.']], pista: 'Las dos tienen la misma carga.' }, 'Iguales se repelen.')],
     ],
@@ -8141,7 +8141,7 @@ const OGX = (() => {
         ['Deja memoria para reconocer al virus.', { a: 1 }],
         ['Este solo sirve contra bacterias.', { b: 1 }],
         ['La gripa es un virus: no sirve.', { c: 1 }],
-        ['Y crea bacterias resistentes.', { d: 1 }],
+        ['Y favorece a las bacterias resistentes.', { d: 1 }],
         ['Si casi todos están protegidos, no circula.', { e: 1 }],
       ], 'Prevenir no es curar.'),
       xpHaz('hoja', 'Un niño tiene varicela, causada por un virus. Subraya lo que **no** sirve.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Reposo y líquidos'], ['Un antibiótico contra el virus'], ['No contagiar a otros']], pista: '¿Contra qué actúa el antibiótico?' }, 'Los antibióticos no actúan contra virus.')],

@@ -21,7 +21,7 @@ PI_MUNDOS.push((() => {
     ['Tamaño', 'Crece al bajar y, en general, disminuye al avanzar.']), [
     x('pinta-tipos', 'Pinta cada dato con su partícula.', { doc: ATOMO, plumas: ['protón', 'neutrón', 'electrón'],
       ...P(['Decide qué elemento es.', 0, '¿Cuál da el número atómico?'], ['Está en el núcleo y no tiene carga.', 1, '¿Cuál es neutro?'], ['Es casi dos mil veces más liviano.', 2, '¿Cuál pesa menos?'], ['Cambia de número en un isótopo.', 1, '¿Qué distingue al carbono 12 del 14?'], ['Se gana o se pierde al formar un ion.', 2, '¿Qué cambia al volverse ion?']), bien: 'Identidad, masa y carga.' },
-      'El protón decide, el neutrón distingue isótopos y el electrón forma iones.', 'Relee los párrafos 2, 3 y 4: cada uno habla de una.'),
+      'El protón decide, el neutrón distingue isótopos y el electrón forma iones.', 'Relee los párrafos 1 a 4: el primero las presenta y los otros hablan cada uno de una.'),
     x('genero-o-cita', '¿Es un **isótopo** o un **ion** del átomo neutro?', { doc: ATOMO, rot: ['isótopo', 'ion'],
       ...F(['Carbono con 8 neutrones', 0, '¿Cambian los neutrones o los electrones?'], ['Sodio con 10 electrones', 1, '¿Cambian los neutrones o los electrones?'], ['Cloro que ganó un electrón', 1, '¿Cambian los neutrones o los electrones?'], ['Hidrógeno con un neutrón más', 0, '¿Cambian los neutrones o los electrones?']), bien: 'Neutrones o electrones.' },
       'El carbono y el hidrógeno cambian neutrones; el sodio y el cloro, electrones.', 'Mira qué partícula es distinta de la del átomo neutro.'),

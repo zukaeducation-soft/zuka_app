@@ -147,7 +147,7 @@ const PI_LABS = (() => {
     world: 'icf-cn-materia', id: 'icf-lab-flotar', lab: true, title: 'Flotar y medir', resumen: 'Cuatro misiones: masa, volumen y densidad.', tras: 'icf-cn-materia-1',
     ex: [
       flot('¿Un bloque **más pesado** se hunde? Con un material que **flote en agua**, mete en la probeta **3 tamaños** distintos, **sin cambiar el material**.',
-        { meta: 'v', usa: ['m', 'v'], ini: bloque, frase: 'Un bloque más grande del mismo material, aunque pese más,', ops: ['se hunde', 'flota con la misma parte bajo el agua', 'flota, pero con una parte mayor bajo el agua'], va: 1 },
+        { meta: 'v', usa: ['m', 'v'], ini: bloque, frase: 'Un bloque más grande del mismo material, aunque pese más,', ops: ['se hunde', 'flota con el mismo porcentaje bajo el agua', 'flota, pero con un porcentaje mayor bajo el agua'], va: 1 },
         'Al crecer el bloque crecen en la misma proporción la masa y el volumen. Por eso la madera queda 60 % bajo el agua tanto si pesa 12 g como si pesa 60 g.',
         'Escoge un material que se quede arriba, cambia únicamente el tamaño y mete cada bloque en la probeta. Compara la última columna.'),
       flot('Ahora, en agua, mete **3 materiales del mismo tamaño**, con alguno que **flote** y alguno que **se hunda**. Ten presente que **cada cm³ de agua tiene 1 g**.',

@@ -109,7 +109,7 @@
         ['En una camada de cuatro puede salir otra cosa.', { b: 1 }],
         ['En cuatrocientas se acerca a cien.', { c: 1 }, '$400 \\div 4 = 100$'],
         ['También hay genes sin dominancia: flores rosadas.', { d: 1 }],
-        ['Y genes recesivos en el cromosoma X: más frecuentes en hombres.', { x: 1 }],
+        ['Y rasgos recesivos de genes del cromosoma X: se ven más en hombres.', { x: 1 }],
       ], 'Mientras más nacimientos, más se acerca.'),
       xpHaz('fichas', 'Dos Aa tienen 240 hijos (son plantas). Pon los recesivos y los dominantes que se esperan.', { slots: fila('recesivos', 'dominantes'), fichas: ['60', '180', '120', '80', '240'], meta: ['60', '180'], alto: 96, pista: 'La cuarta parte y el resto.' }, '$240 \\div 4 = 60$ y $240 - 60 = 180$.')],
     ['Ahora sí, un problema',
