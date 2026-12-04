@@ -1508,6 +1508,50 @@
 /* fin del mundo cuentas */
 
 /* ── mundo base: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Enteros · «edificio de noche»: cielo frío arriba que se oscurece hacia los sótanos, con ventanas tenues. */
+.lesson[data-leccion="icf-ma-base-1"] .xp-svg.xd {
+  background: radial-gradient(circle at 18% 14%, color-mix(in srgb, var(--brand) 22%, transparent) 0 1.5px, transparent 2px) 0 0 / 46px 38px,
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 14%, var(--bg)) 0%, var(--card) 55%, color-mix(in srgb, var(--ink) 6%, var(--bg)) 100%);
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-base-1"] .xp-svg.xd {
+  background: radial-gradient(circle at 18% 14%, color-mix(in srgb, var(--brand) 30%, transparent) 0 1.5px, transparent 2px) 0 0 / 46px 38px,
+    linear-gradient(180deg, color-mix(in srgb, var(--brand) 16%, var(--card)) 0%, var(--card) 55%, color-mix(in srgb, var(--ink) 9%, var(--card)) 100%);
+}
+/* Fracciones · «cocina de Rosa»: mantel de cuadros cálidos, suave para no tapar las barras. */
+.lesson[data-leccion="icf-ma-base-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fire) 8%, transparent) 50%, transparent 50%) 0 0 / 28px 28px,
+    linear-gradient(0deg, color-mix(in srgb, var(--fire) 8%, transparent) 50%, transparent 50%) 0 0 / 28px 28px,
+    color-mix(in srgb, var(--gold) 6%, var(--card));
+  border-radius: 18px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-base-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fire) 11%, transparent) 50%, transparent 50%) 0 0 / 28px 28px,
+    linear-gradient(0deg, color-mix(in srgb, var(--fire) 11%, transparent) 50%, transparent 50%) 0 0 / 28px 28px,
+    color-mix(in srgb, var(--gold) 8%, var(--card));
+}
+/* Decimales y porcentaje · «tirilla de caja»: papel de recibo con renglones finos y borde punteado arriba. */
+.lesson[data-leccion="icf-ma-base-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--mute) 18%, transparent) 21px 22px),
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 5%, var(--card)), var(--card));
+  border-top: 2px dashed color-mix(in srgb, var(--mute) 45%, transparent);
+  border-radius: 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-base-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--mute) 22%, transparent) 21px 22px),
+    linear-gradient(180deg, var(--card), color-mix(in srgb, var(--gold) 5%, var(--card)));
+}
+/* Orden y despeje · «pizarra del taller»: verde de tablero con un filete dorado. */
+.lesson[data-leccion="icf-ma-base-4"] .xp-svg.xd {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ok) 16%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ok) 12%, var(--bg));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 10px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-base-4"] .xp-svg.xd {
+  background: radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--ok) 14%, transparent), transparent 70%),
+    color-mix(in srgb, var(--ok) 9%, var(--card));
+}
 /* fin del mundo base */
 
 /* ── mundo proporcion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
