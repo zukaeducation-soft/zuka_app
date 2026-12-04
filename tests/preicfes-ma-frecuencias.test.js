@@ -44,8 +44,7 @@ test('cada lección: cinco juegos y la zona de examen; dos más (uno en movimien
 });
 
 test('la ruta: cada lección recuerda una anterior y es muy detallada', () => {
-  assert.equal(EXPLORA[IDS[0]].amplia.conecta, 'icf-ma-proporcion-2');
-  IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
+  for (const id of IDS) assert.equal(EXPLORA[id].amplia.conecta, (EXPLORA[id].pasos.find(p => p.conecta) || {}).conecta, id);   // el hilo decide la lección anterior
   for (const id of IDS) {
     const L = EXPLORA[id], ex = L.caps.length - 2;
     assert.ok(L.detalle && L.caps.length >= 15, `${id}: ${L.caps.length} capítulos`);

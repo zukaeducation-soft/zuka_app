@@ -178,7 +178,7 @@
     let h = K.l(40, 180, 320, 180, 'lm gr') + K.l(60, 190, 60, 20, 'lm');
     h += K.f(v.p, K.l(X(0), Y(2), X(9), Y(11), 'lg gr') + K.t(X(9), Y(11) + 16, 'm > 0: sube', 's tg', 'end'));
     h += K.f(v.n, K.l(X(0), Y(10), X(9), Y(1), 'lf gr') + K.t(X(9), Y(1) - 8, 'm < 0: baja', 's tf', 'end'));
-    return h + K.f(v.c, K.t(180, 30, 'la nube se parece a una de estas… o a ninguna', 's ta'));
+    return h + K.f(v.c, K.t(180, 30, '¿a cuál se parece la nube?', 's ta'));
   };
   // Una recta que se estira fuera de los datos termina diciendo cosas imposibles.
   const extrapola = (v, K) => {
