@@ -40,9 +40,13 @@
       admin: a => ({ resumen: MQ_RESUMEN, usuarios: MQ_US, codigos: MQ_COD, solicitudes: MQ_SOL, pagos: MQ_PAG }[a.p_accion] ?? []),
       tienda_admin: a => ({ conteo: { pedidos: 2, asesorias: 0 } }[a.p_accion] ?? []),
       institucion_admin: a => ({ lista: MQ_INST, conteo: { nuevas: 1 } }[a.p_accion] ?? {}),
+      // En línea: los tres primeros usan la app, dos están en pausa y el resto no está conectado.
+      admin_presencia: () => ({ ahora: new Date().toISOString(), filas: MQ_US.map((u, i) => ({ id: u.id, nombre: u.nombre, telefono: u.telefono, rol: u.rol || 'estudiante', ultima_vez: mqEn(-i),
+        visto: i < 5 ? new Date(Date.now() - [8, 20, 40, 60, 150][i] * 1000).toISOString() : i < 9 ? mqEn(-i / 6) : null, estado: i < 3 ? 'activo' : i < 5 ? 'pausa' : i < 9 ? 'activo' : null,
+        donde: ['leccion:pu-cm-1', 'home', 'gym', 'cursos', 'leccion:alg-0a'][i] || '' })) }),
     };
     const MQ_TABLAS = { cursos: MQ_CURSOS, productos: [], ajustes: [{ clave: 'whatsapp', valor: '573001234567' }] };
-    const consulta = t => { const q = { select: () => q, order: () => q, update: () => q, eq: () => q, then: ok => ok({ data: MQ_TABLAS[t] || [], error: null }) }; return q; };
+    const consulta = t => { const q = { select: () => q, order: () => q, update: () => q, eq: () => q, gte: () => q, then: ok => ok({ data: MQ_TABLAS[t] || [], count: t === 'presencia' ? 3 : null, error: null }) }; return q; };
     window.supabase = { createClient: () => ({
       auth: { getSession: async () => ({ data: { session: { user: { email: 'admin@zuka.co' } } } }), signOut: async () => {}, signInWithPassword: async () => ({}) },
       rpc: async (fn, a) => ({ data: MQ_RPC[fn] ? MQ_RPC[fn](a || {}) : null, error: null }), from: consulta,

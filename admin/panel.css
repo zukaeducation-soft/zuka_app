@@ -171,3 +171,16 @@ a.pn-tile:hover { border-color: var(--brand); }
   .pn-art .det, .pn-art > .fld:first-child { grid-column: 1 / -1; }
   .pn-art .pn-sw, .pn-art .pn-count { padding-bottom: 0; }
 }
+
+/* ── en línea (spec 2026-12-04-presencia-en-linea): punto de estado sobre las iniciales y en la píldora ── */
+.ln-av { position: relative; display: inline-grid; flex: none; }
+.ln-punto { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
+.ln-av .ln-punto { position: absolute; right: -2px; bottom: -2px; width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--card); }
+.ln-punto.linea { background: var(--ok); }
+.ln-punto.pausa { background: var(--gold); }
+.ln-punto.fuera { background: var(--card); border: 2px solid var(--mute); }
+.ln-est { gap: 6px; }
+.ln-hora { color: var(--mute); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pn-nav [data-linea] { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; font-size: 12px; font-weight: 600; color: var(--ok-ink); font-variant-numeric: tabular-nums; }
+.pn-nav [data-linea]::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.pn-nav [data-linea][hidden] { display: none; }

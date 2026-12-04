@@ -882,3 +882,12 @@ Informe y estado de cada hallazgo en `docs/auditoria-2026-11-26.md` (pruebas `te
 - **Errores de producción**: `js/errores.js` los manda a la tabla `errores_app` de Supabase (solo la lee el administrador; se mira en el editor de tablas). En `localhost` no manda nada.
 - `tools/servir.js` solo atiende a este computador (`--red` para probar desde el celular). Los informes de la skill `threat-model` van en `threat-model/`, fuera de git y de Vercel.
 - El banco de simulacros (`instituciones/banco.json`) son los mismos ejercicios de las lecciones: sus respuestas son públicas por diseño; lo que no se filtra son las preguntas que escribe el docente.
+
+## Presencia: quién está en línea (2026-12-04)
+
+Spec `2026-12-04-presencia-en-linea`, pruebas `tests/presencia.test.js`. El administrador ve en `/admin#enlinea` («En línea», bajo
+Personas) quién usa la app ahora, como en Teams: en línea, en pausa o no conectado. `js/presencia.js` (después de `cuenta.js`; el
+panel también lo carga) manda un latido cada 45 s con `presencia_marca` (`activo` / `pausa` / `fuera` y dónde está) y tiene las reglas
+puras (`presenciaEstado`: en línea hasta 100 s de un latido activo, pausa hasta 3 min, luego no conectado); el panel lee
+`admin_presencia()` cada 20 s y decide con la hora del servidor. En `localhost` no late (`?presencia` lo prueba). Migración
+`20261204000003_presencia.sql`: **pendiente de aplicar en Supabase**. Maqueta: `/tests/admin-maqueta.html#enlinea`.

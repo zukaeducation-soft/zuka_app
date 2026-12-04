@@ -84,6 +84,7 @@ const ICO = {
   asesorias: '<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/>', ventas: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', cursos: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
   tienda: '<path d="M5 8h14l1 12H4zM8.500 11V7a3.500 3.500 0 0 1 7 0v4"/>', ajustes: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', app: '<path d="M14 5h5v5M19 5l-8 8M11 6H5v13h13v-6"/>',
   instituciones: '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M9 10.500h.01M15 10.500h.01"/>',
+  enlinea: '<circle cx="12" cy="12" r="3"/><path d="M6.500 6.500a7.800 7.800 0 0 0 0 11M17.500 6.500a7.800 7.800 0 0 1 0 11"/>',
   plan: '<path d="M5 12l5 5 9-10"/>', prueba: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3 2"/>', vence: '<path d="M12 4l9 16H3zM12 10v4M12 17v.01"/>', uso: '<path d="M3 12h4l3-7 4 14 3-7h4"/>',
 };
 const ico = k => `<svg class="pn-i" viewBox="0 0 24 24" aria-hidden="true">${ICO[k] || ''}</svg>`;
@@ -227,6 +228,7 @@ async function entrar() {
   if (!ruta.lista) { ruta.lista = true; $$('[data-ico]').forEach(a => a.insertAdjacentHTML('afterbegin', ico(a.dataset.ico))); }
   addEventListener('hashchange', ruta);
   ruta(); tiendaConteo(); instConteo();
+  lineaConteo(); setInterval(() => { if (!document.hidden) lineaConteo(); }, 60000);
 }
 // Sin formulario propio (spec 2026-11-26-entrada-unica): se entra por la entrada única de la app, que trae de vuelta a la administración.
 async function login(salir) { if (salir) await sb.auth.signOut({ scope: 'local' }); location.replace('/?admin'); }
@@ -234,8 +236,9 @@ $('[data-salir]').onclick = async () => { await sb.auth.signOut({ scope: 'local'
 function ruta() {
   const [h, qs] = location.hash.slice(1).split('?'), [name, arg] = (h || 'inicio').split('/');
   filtrosDeUrl(name, qs);
+  clearInterval(lineaT);   // la lista en vivo solo consulta mientras se mira
   $$('.pn-nav a').forEach(a => { const on = a.getAttribute('href') === `#${name === 'estudiante' ? 'estudiantes' : name}`; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ({ inicio: vInicio, tablero: vTablero, estudiantes: vEstudiantes, estudiante: () => vEstudiante(arg), codigos: vCodigos, solicitudes: vSolicitudes, pedidos: vPedidos, asesorias: vAsesorias, tienda: vTienda, ventas: vVentas, aprendizaje: vAprendizaje, instituciones: vInstituciones, cursos: vCursos, ajustes: vAjustes }[name] || vInicio)();
+  ({ inicio: vInicio, tablero: vTablero, estudiantes: vEstudiantes, estudiante: () => vEstudiante(arg), codigos: vCodigos, solicitudes: vSolicitudes, pedidos: vPedidos, asesorias: vAsesorias, tienda: vTienda, ventas: vVentas, aprendizaje: vAprendizaje, enlinea: vEnLinea, instituciones: vInstituciones, cursos: vCursos, ajustes: vAjustes }[name] || vInicio)();
   scrollTo(0, 0);
 }
 // Los filtros viven en la dirección (#estudiantes?estado=pago&q=ana): al recargar o compartir el enlace se ve lo mismo.
@@ -601,6 +604,67 @@ function vAprendizaje() {
         duros.map(x => `<tr><td class="pn-main">${esc(titulo(x.leccion))}<span class="pn-sub">${esc(x.leccion)}</span></td>${td('Ejercicio', esc(x.juego))}${td('Vistos', n(x.vistos), 'pn-num')}${td('A la primera', pct(x.primera, x.vistos), 'pn-num')}${td('Al segundo', pct(x.segunda, x.vistos), 'pn-num')}${td('Fallados', pct(x.fallados, x.vistos), 'pn-num')}${td('Dejados', pct(x.dejados, x.vistos), 'pn-num')}${td('Con pista', pct(x.pistas, x.vistos), 'pn-num')}</tr>`),
         'Aún no hay medidas. Aparecen cuando los estudiantes resuelven ejercicios en la app publicada.')}`;
     $('[data-csv]', view).onclick = () => csv('zuka-aprendizaje', ['Lección', 'Id', 'Ejercicio', 'Vistos', 'A la primera', 'Al segundo', 'Fallados', 'Dejados', 'Con pista'], duros.map(x => [titulo(x.leccion), x.leccion, x.juego, x.vistos, x.primera, x.segunda, x.fallados, x.dejados, x.pistas]));
+  });
+}
+// ---------- en línea (spec 2026-12-04-presencia-en-linea) ----------
+// Quién usa la app ahora, como en Teams: en línea, en pausa o no conectado. La app manda un latido (js/presencia.js) y aquí
+// se lee cada 20 s; el estado se decide con la hora del servidor.
+let lineaT = null;
+const filL = { ver: '', q: '' };
+const LINEA = { linea: ['En línea', 'ok'], pausa: ['En pausa', 'warn'], fuera: ['No conectado', ''] };
+const LINEA_TOPE = 100;   // de los no conectados solo se listan los más recientes (o los que se busquen)
+const haceRato = (iso, ahora) => {
+  if (!iso) return 'Nunca';
+  const s = Math.max(0, Math.round((ahora - Date.parse(iso)) / 1000));
+  return s < 60 ? 'Hace un momento' : s < 3600 ? `Hace ${Math.floor(s / 60)} min` : s < 86400 ? `Hace ${Math.floor(s / 3600)} h` : hace(iso);
+};
+async function lineaLee() {
+  const r = await sb.rpc('admin_presencia');
+  if (r.error) throw (/PGRST202|42883/.test(r.error.code || '') ? new Error('La presencia aún no está activa en la base: falta aplicar la migración 20261204000003_presencia.sql en Supabase.') : r.error);
+  const ahora = Date.parse(r.data.ahora) || Date.now();
+  return { ahora, filas: (r.data.filas || []).map(f => ({ ...f, e: presenciaEstado(f, ahora) })) };
+}
+function lineaInsignia(n) { const x = $('.pn-nav [data-linea]'); if (!x) return; x.textContent = n || ''; x.hidden = !n; x.setAttribute('aria-label', `${n} en línea`); }
+async function lineaConteo() {
+  const r = await sb.from('presencia').select('usuario', { count: 'exact', head: true }).eq('estado', 'activo').gte('visto', new Date(Date.now() - PRES_LINEA).toISOString());
+  if (!r.error) lineaInsignia(r.count || 0);
+}
+function vEnLinea() {
+  carga(async () => { const [d, lec, de] = await Promise.all([lineaLee(), cargaLecciones().catch(() => []), instAdm('de_estudiantes').catch(() => ({}))]); return { d, lec, de }; }, ({ d, lec, de }) => {
+    const titulo = id => (lec.find(x => x.id === id) || {}).titulo;
+    view.innerHTML = `<div class="pn-head"><h1>En línea</h1><span class="ln-hora" data-hora role="status"></span></div>
+      <p class="pn-state" style="text-align:left">Quién está usando la app en este momento. Se actualiza solo cada 20 segundos.</p>
+      <div class="ini-ks c3 ln-cifras" role="group" aria-label="Personas por estado"></div>
+      <div class="pn-chips" role="radiogroup" aria-label="Estado"></div>
+      <div class="pn-filters"><label class="fld"><span>Buscar</span><input type="search" name="q" placeholder="Nombre o celular" value="${esc(filL.q)}"></label></div>
+      <p class="pn-count"></p><div class="pn-list"></div>`;
+    const pinta = () => {
+      const c = presenciaCuenta(d.filas, d.ahora), q = filL.q.trim().toLowerCase();
+      lineaInsignia(c.linea);
+      $('[data-hora]', view).textContent = `Actualizado a las ${new Date().toLocaleTimeString('es-CO', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}`;
+      $('.ln-cifras', view).innerHTML = iniK('', c.linea, 'En línea', 'Usando la app ahora', '', 'usuarios', 'var(--ok)') + iniK('', c.pausa, 'En pausa', 'App abierta, sin actividad', '', 'reloj', 'var(--gold)') + iniK('', c.fuera, 'No conectados', 'Con la app cerrada', '', 'entrar', 'var(--mute)');
+      $('.pn-chips', view).innerHTML = [['', 'Todos', d.filas.length], ...Object.entries(LINEA).map(([k, v]) => [k, v[0], c[k]])].map(([k, t, n]) => `<label><input type="radio" name="ver" value="${k}"${filL.ver === k ? ' checked' : ''}><span>${t} <b>${n}</b></span></label>`).join('');
+      $$('.pn-chips input', view).forEach(x => { x.onchange = () => { filL.ver = x.value; pinta(); }; });
+      const orden = { linea: 0, pausa: 1, fuera: 2 };
+      let rows = d.filas.filter(f => (!filL.ver || f.e === filL.ver) && (!q || `${f.nombre} ${f.telefono}`.toLowerCase().includes(q))).sort((a, b) => orden[a.e] - orden[b.e]);
+      const total = rows.length, fuera = rows.filter(f => f.e === 'fuera');
+      if (!q && fuera.length > LINEA_TOPE) rows = [...rows.filter(f => f.e !== 'fuera'), ...fuera.slice(0, LINEA_TOPE)];
+      $('.pn-count', view).textContent = rows.length < total ? `${total} personas. De las no conectadas se muestran las ${LINEA_TOPE} que entraron hace menos; busca por nombre para ver a las demás.` : `${total} ${total === 1 ? 'persona' : 'personas'}`;
+      $('.pn-list', view).innerHTML = tabla([{ t: 'Persona' }, { t: 'Estado' }, { t: 'Qué hace' }, { t: 'Última señal' }], rows.map(f => `<tr data-id="${f.id}">
+        <td class="pn-main"><span class="pn-per"><span class="ln-av">${avatar(f.nombre)}<i class="ln-punto ${f.e}" aria-hidden="true"></i></span><span><a href="#estudiante/${f.id}">${esc(f.nombre || 'Sin nombre')}</a>${f.rol && f.rol !== 'estudiante' ? ` <span class="pill">${esc(f.rol[0].toUpperCase() + f.rol.slice(1))}</span>` : de[f.id] ? ` <span class="pill ok">${esc(de[f.id])}</span>` : ''}<span class="pn-sub">${esc(f.telefono || 'Sin celular')}</span></span></span></td>
+        ${td('Estado', `<span class="pill ${LINEA[f.e][1]} ln-est"><i class="ln-punto ${f.e}" aria-hidden="true"></i>${LINEA[f.e][0]}</span>`)}
+        ${td('Qué hace', f.e === 'fuera' ? '—' : esc(presenciaDondeTexto(f.donde, titulo) || (f.e === 'pausa' ? 'Con la app abierta' : 'Usando la app')))}
+        ${td('Última señal', f.e === 'linea' ? 'Ahora' : haceRato(f.visto || f.ultima_vez, d.ahora))}</tr>`),
+        d.filas.length ? 'Nadie coincide con el filtro.' : 'Aún no hay cuentas.');
+      filas();
+    };
+    $('[name=q]', view).oninput = e => { filL.q = e.target.value; pinta(); };
+    pinta();
+    clearInterval(lineaT);
+    lineaT = setInterval(async () => {
+      if (document.hidden || !$('.ln-cifras', view)) return;
+      try { d = await lineaLee(); if ($('.ln-cifras', view)) pinta(); } catch (e) { /* se intenta otra vez en 20 s */ }
+    }, 20000);
   });
 }
 function vVentas() {
