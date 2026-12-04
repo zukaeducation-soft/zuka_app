@@ -37,7 +37,7 @@ window.__tacto = (() => {
   function resuelve(estado) {
     const svg = document.querySelector('.lesson .xt-svg'), name = svg.closest('.xg').className.match(/xg-([a-z-]+)/)[1];
     const e = todos().map(q => q[1]).find(q => q.game === name), g = GAMES[name], p = e.params;
-    if (g.suelta) { const s = [...document.querySelectorAll('.xp-dots i')].findIndex(i => i.classList.contains('now')), t = p.tiros[Math.max(0, s)], a = g.asa(t, p), x = estado ?? g.meta(t, p), de = a.en(a.ini, t, p), a2 = a.en(x, t, p); pt(svg, 'pointerdown', de[0], de[1], g.alto); pt(svg, 'pointermove', a2[0], a2[1], g.alto); pt(svg, 'pointerup', a2[0], a2[1], g.alto); return `${name}: ${x}`; }
+    if (g.suelta) { const s = [...document.querySelectorAll('.xp-dots i')].findIndex(i => i.classList.contains('now')), t = p.tiros[Math.max(0, s)], a = g.asa(t, p), x = estado ?? g.meta(t, p), de = a.en(a.ini, t, p), a2 = a.en(x, t, p), H = typeof g.alto === 'function' ? g.alto(p) : g.alto; pt(svg, 'pointerdown', de[0], de[1], H); pt(svg, 'pointermove', a2[0], a2[1], H); pt(svg, 'pointerup', a2[0], a2[1], H); return `${name}: ${x}`; }
     const H = g.alto(p), sol = estado || (g.ensayo ? g.solve(p).v : g.solve(p)); let cur = g.ensayo ? { ...GAMES[name].ini(p).v, ...(window.__tactoV || {}) } : g.ini(p);
     xpManijas({ alto: H, manijas: g.manijas(p) }).forEach(m => {
       const a = m.en(cur, p), fin = { ...cur }; m.ks.forEach(k => { fin[k] = sol[k]; });
@@ -57,7 +57,7 @@ window.__tacto = (() => {
       await hasta(() => document.querySelector('.clip-skip')); document.querySelector('.clip-skip')?.click();
       if (!await hasta(() => document.querySelector('.lesson .xt-svg'))) { out.push([e.game, 'no se montó']); continue; }
       const g = GAMES[e.game];
-      if (g.suelta) for (let k = 0; k < e.params.tiros.length; k++) { resuelve(); await hasta(() => !document.querySelector('.lesson .xp-nota')?.textContent || /Justo|todos|Comprueba/.test(document.querySelector('.lesson .xp-nota').textContent), 6000); await w(2400); }
+      if (g.suelta) for (let k = 0; k < e.params.tiros.length; k++) { resuelve(); await hasta(() => /Siguiente|todos|Comprueba|Otra vez/.test(document.querySelector('.lesson .xp-nota')?.textContent || ''), 15000); await w(300); }
       else resuelve();
       const btn = () => [...document.querySelectorAll('.lesson button')].find(b => /Comprobar/.test(b.textContent));
       if (!await hasta(() => btn() && !btn().disabled, 9000)) { out.push([e.game, `no deja comprobar: ${document.querySelector('.lesson .xp-nota')?.textContent || ''}`]); continue; }
