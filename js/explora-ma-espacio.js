@@ -94,7 +94,20 @@
      ['Es una traslación: misma forma, otro lugar. Así se leerán las gráficas que siguen.', { h: -1, k: 2 }]],
     'Trasladar una gráfica es correr todos sus puntos lo mismo, igual que una figura.'), prepara: 'icf-ma-curvas-1' };
 
+  // La muestra vieja «Desde cero» (explora-icf-ma-11-pasos.js): su primer momento repite la conexión que ya hace el paso
+  // `conecta`, y el encuadre del boceto la recortaba casi cuadrada (a 375 px la escena pasaba de 370 px y la idea no cabía).
+  // Una franja invisible y ancha a la altura de la figura ensancha el marco: la figura se ve igual, la escena queda más baja.
+  const ancha = (cx, cy) => viejo => {
+    const franja = `<rect data-liso x="${cx - 125}" y="${cy}" width="250" height="1" fill="none" stroke="none"/>`;
+    const envuelve = f => (typeof f === 'function' ? (v, K, ...r) => f(v, K, ...r) + franja : f);
+    const q = { ...viejo, momentos: viejo.momentos.slice(1) };
+    if (q.en) q.en = { ...q.en, dib: envuelve(q.en.dib) };
+    if (q.dib) q.dib = envuelve(q.dib);
+    return q;
+  };
+
   xpCambia('icf-ma-espacio-1', {
+    'Para mover figuras hay que saber': ancha(170, 110),
     '^': conecta1,
     'Pon la imagen de (2, −1)': refl1,
     'Pon la imagen de (0, 5)': giro1,
@@ -177,6 +190,7 @@
     'Ancho, fondo y altura: tres números ubican cualquier cubo, y eso son las coordenadas en 3D.'), prepara: 'icf-ma-espacio-3' };
 
   xpCambia('icf-ma-espacio-2', {
+    'Un cuerpo sólido tiene **caras**': ancha(153, 122),
     '^': conecta2,
     'Una caja de zapatos es un prisma rectangular': caja2,
     'Una columna tiene torres de 4, 2 y 1': vista2,
