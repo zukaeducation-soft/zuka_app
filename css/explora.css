@@ -1555,6 +1555,38 @@
 /* fin del mundo base */
 
 /* ── mundo proporcion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Razones y escalas · «mesa del cartógrafo»: papel con curvas de nivel concéntricas y un margen de regla. */
+.lesson[data-leccion="icf-ma-proporcion-1"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 82% 18%, transparent 0 21px, color-mix(in srgb, var(--gold) 13%, transparent) 21px 22px), repeating-radial-gradient(circle at 12% 92%, transparent 0 17px, color-mix(in srgb, var(--brand) 10%, transparent) 17px 18px), color-mix(in srgb, var(--gold) 6%, var(--card));
+  border-radius: 6px; outline: 1px dashed color-mix(in srgb, var(--gold) 40%, transparent); outline-offset: -6px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-proporcion-1"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 82% 18%, transparent 0 21px, color-mix(in srgb, var(--gold) 26%, transparent) 21px 22px), repeating-radial-gradient(circle at 12% 92%, transparent 0 17px, color-mix(in srgb, var(--brand) 20%, transparent) 17px 18px), color-mix(in srgb, var(--gold) 9%, white);
+}
+/* Porcentajes y cambios · «la tienda»: papel de factura con renglones, margen y el borde de arriba picado. */
+.lesson[data-leccion="icf-ma-proporcion-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--bad) 30%, transparent) 22px 23px, transparent 23px), repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--c) 12%, transparent) 21px 22px), color-mix(in srgb, var(--c) 5%, var(--card));
+  border-radius: 2px 2px 12px 12px; border-top: 3px dotted color-mix(in srgb, var(--c) 45%, transparent);
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-proporcion-2"] .xp-svg.xd {
+  background: linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--bad) 34%, transparent) 22px 23px, transparent 23px), repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--c) 22%, transparent) 21px 22px), white;
+}
+/* Regla de tres · «la obra»: concreto punteado con franjas de seguridad en el borde de abajo. */
+.lesson[data-leccion="icf-ma-proporcion-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--gold) 34%, transparent) 0 10px, transparent 10px 20px) bottom / 100% 8px no-repeat, radial-gradient(color-mix(in srgb, var(--ink) 7%, transparent) 1px, transparent 1.5px) 0 0 / 9px 9px, color-mix(in srgb, var(--ink) 4%, var(--card));
+  border-radius: 10px 10px 2px 2px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-proporcion-3"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--gold) 55%, transparent) 0 10px, transparent 10px 20px) bottom / 100% 8px no-repeat, radial-gradient(color-mix(in srgb, var(--ink) 12%, transparent) 1px, transparent 1.5px) 0 0 / 9px 9px, color-mix(in srgb, var(--ink) 3%, white);
+}
+/* Tasas · «la carretera»: asfalto con la línea del centro a trazos y bermas arriba y abajo. */
+.lesson[data-leccion="icf-ma-proporcion-4"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 30%, transparent) 0 18px, transparent 18px 34px) center / 100% 2px no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--c) 18%, transparent) 0 4px, transparent 4px calc(100% - 4px), color-mix(in srgb, var(--c) 18%, transparent) calc(100% - 4px)), color-mix(in srgb, var(--ink) 9%, var(--bg));
+  border-radius: 16px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-proporcion-4"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--gold) 50%, transparent) 0 18px, transparent 18px 34px) center / 100% 2px no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--c) 26%, transparent) 0 4px, transparent 4px calc(100% - 4px), color-mix(in srgb, var(--c) 26%, transparent) calc(100% - 4px)), color-mix(in srgb, var(--ink) 6%, white);
+}
 /* fin del mundo proporcion */
 
 /* ── mundo potencias: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
