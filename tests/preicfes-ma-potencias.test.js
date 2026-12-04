@@ -17,11 +17,11 @@ const U = C.units.find(u => u.world === 'icf-ma-potencias');
 const IDS = ['icf-ma-potencias-1', 'icf-ma-potencias-2', 'icf-ma-potencias-3'];
 const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 
-test('el mundo va después de Conteo y antes de Áreas, con sus tres lecciones del temario y su lámina', () => {
+test('el mundo va después de Proporción y antes de Números (hilo 2026-12-03), con sus tres lecciones del temario y su lámina', () => {
   assert.ok(U, 'falta el mundo');
   const mat = C.units.filter(u => u.block === 'matematicas').map(u => u.world);
-  assert.equal(mat.indexOf('icf-ma-potencias'), mat.indexOf('icf-ma-azar') + 1);
-  assert.equal(mat.indexOf('icf-ma-medida'), mat.indexOf('icf-ma-potencias') + 1);
+  assert.equal(mat.indexOf('icf-ma-potencias'), mat.indexOf('icf-ma-proporcion') + 1);
+  assert.equal(mat.indexOf('icf-ma-numeros'), mat.indexOf('icf-ma-potencias') + 1);
   assert.equal(U.title, 'Potencias, Raíces y Plano');
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.ok(!C.soon.some(s => s.world === 'icf-ma-potencias'), 'ya no sale «En preparación»');
@@ -36,10 +36,8 @@ test('cada «Tu turno» se responde sobre la escena: la A–D solo en «Así lo 
   }
 });
 
-test('la ruta sigue: la primera recuerda los enteros, cada una la anterior, y Áreas recuerda el cuadrado', () => {
-  assert.equal(EXPLORA['icf-ma-potencias-1'].amplia.conecta, 'icf-ma-base-1');
-  IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
-  assert.equal(EXPLORA['icf-ma-medida-1'].amplia.conecta, 'icf-ma-potencias-1');
+test('la ruta sigue el hilo: cada lección recuerda la que le dice su paso «conecta»', () => {
+  for (const id of IDS) assert.equal(EXPLORA[id].amplia.conecta, (EXPLORA[id].pasos.find(p => p.conecta) || {}).conecta, id);   // el hilo (2026-12-03) decide la lección anterior
 });
 
 const NUEVOS = ['patio-cuadrado', 'saltos-de-diez', 'ubica-punto', 'mide-tramo'];

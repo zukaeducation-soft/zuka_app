@@ -39,6 +39,8 @@ function xpCambia(id, cambios) {
     });
     L.pasos.splice(i, quita, ...lista);
   }
+  const hilo = L.pasos.find(p => p.conecta);   // la lección que recuerda el paso del hilo es la que cuenta como anterior
+  if (hilo && L.amplia) L.amplia.conecta = hilo.conecta;
   XP_CAMBIA[id] = (XP_CAMBIA[id] || 0) + 1;
 }
 
