@@ -293,3 +293,5 @@ threat-model/
 # Llaves de API: nunca al repositorio
 gemini api keys.txt
 *api*key*.txt
+
+graphify-out/
