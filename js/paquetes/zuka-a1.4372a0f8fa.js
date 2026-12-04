@@ -1053,16 +1053,18 @@ const BLOCK_ART_BASE = {
   'preuda/razonamiento': artSvg(`
     ${[[32, 22], [19, 28.5], [45, 28.5], [32, 35], [32, 8], [19, 14.5], [45, 14.5]].map(([x, y]) => ART_CUBE(x, y)).join('')}
     ${ART_CUBE(32, 17, ART_C.pale, ART_C.sun, ART_C.sunDeep)}`),
-  // Comprensión lectora: un texto con una frase subrayada bajo la lupa.
+  // Comprensión lectora: los dos textos largos del examen, uno detrás del otro, con una frase subrayada y la lupa encima.
   'preuda/lectura': artSvg(`
-    <path d="M32 57C24 52 14 51 5 53V13c9-2 19-1 27 4z" fill="${ART_C.deep}"/>
-    <path d="M32 57c8-5 18-6 27-4V13c-9-2-19-1-27 4z" fill="${ART_C.blue}"/>
-    <path d="M32 17v40" stroke="${ART_C.soft}" stroke-width="2"/>
-    <path d="M10 21.5c6-.8 11 0 16 2M10 37.5c6-.8 11 0 16 2M10 45.5c5-.6 8-.2 11 .8M38 23.5c5-2 10-2.8 16-2" fill="none" stroke="${ART_C.pale}" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M10 29.5c6-.8 11 0 16 2" fill="none" stroke="${ART_C.sun}" stroke-width="4" stroke-linecap="round"/>
-    <path d="M49.5 46.5l9 10" stroke="${ART_C.sunDeep}" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="43" cy="38" r="11" fill="${ART_C.deep}" stroke="${ART_C.sun}" stroke-width="4"/>
-    <path d="M38 35.5h10M38 41h6" stroke="${ART_C.pale}" stroke-width="2.5" stroke-linecap="round"/>`),
+    <rect x="20" y="5" width="34" height="46" rx="4" fill="${ART_C.deep}" transform="rotate(9 37 28)"/>
+    <path d="M27 14h20M27 21h20M27 28h14" stroke="${ART_C.soft}" stroke-width="2.2" stroke-linecap="round" transform="rotate(9 37 28)"/>
+    <rect x="9" y="12" width="34" height="46" rx="4" fill="${ART_C.deep}"/>
+    <rect x="6" y="9" width="34" height="46" rx="4" fill="${ART_C.blue}"/>
+    <path d="M12 17h12" stroke="${ART_C.pale}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M12 25h22M12 41h9M12 48h7" stroke="${ART_C.pale}" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M12 33h18" stroke="${ART_C.sun}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M50.5 51.5l8 9" stroke="${ART_C.sunDeep}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="43" cy="43" r="11" fill="${ART_C.deep}" stroke="${ART_C.sun}" stroke-width="4"/>
+    <path d="M37.5 40.5h11M37.5 46h7" stroke="${ART_C.pale}" stroke-width="2.6" stroke-linecap="round"/>`),
   // Preicfes · Matemáticas: barras de datos sobre sus ejes, la línea de tendencia que sube y π.
   'preicfes/matematicas': artSvg(`
     <rect x="17" y="41" width="10" height="15" rx="2" fill="${ART_C.deep}"/><rect x="15" y="39" width="10" height="17" rx="2" fill="${ART_C.soft}"/>
@@ -1118,6 +1120,8 @@ const BLOCK_ART_BASE = {
 };
 // Un componente puede llevar su propio tono de la gama (y con él se tiñe su tarjeta); si no, usa la paleta del curso.
 const BLOCK_PAL = {
+  'preuda/razonamiento': ART_PAL.preuda,    // lima + azul (el del curso)
+  'preuda/lectura': ART_PAL.trig,           // cian + azul
   'preicfes/matematicas': ART_PAL.calc,     // azul + turquesa
   'preicfes/lectura': ART_PAL.trig,         // cian + azul
   'preicfes/sociales': ART_PAL.preicfes,    // turquesa + azul
