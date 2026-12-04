@@ -11,6 +11,8 @@
   const N = x => String(n2(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '\\,');    // en TeX: 80\,000
   const mira = (texto, dib, v, alto, momentos, idea) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
   const haz = (texto, o, idea) => xpHaz('dibujo', texto, o, idea);
+  // Casilleros en fila para los pasos de fichas (completar la cuenta o devolverse del resultado al dato).
+  const fila = (...et) => et.map((e, i) => ({ x: 340 * (i + 1) / (et.length + 1), y: 46, w: 84, et: e }));
   const asaV = (k, x, y0, u, min, max, paso, base = 0) => ({ k, min, max, paso, cara: 'v', en: v => [x, y0 - (v[k] - base) * u], de: (px, y) => base + (y0 - y) / u });
   const asaH = (k, y, x0, u, min, max, paso, base = 0) => ({ k, min, max, paso, cara: 'h', en: v => [x0 + (v[k] - base) * u, y], de: px => base + (px - x0) / u });
 
@@ -52,15 +54,6 @@
     h += K.f(v.s, K.cota(128, 146, 320, 146, 'interés: 90 000', 'tg'));
     return h + K.f(v.f, K.t(170, 196, 'se devuelven 840 000', 'b to'));
   };
-  // Monedas de un mes: la barra del interés total, con una raya por mes.
-  const monedas = (v, K) => {
-    const y = i => 180 - i * 1.6;
-    let h = K.l(130, 180, 230, 180, 'lm') + K.l(140, 180, 140, 30, 'lm');
-    for (let i = 0; i <= 90; i += 45) h += K.t(132, y(i) + 4, i, 's tm', 'end');
-    for (let i = 9; i <= 90; i += 9) h += K.l(214, y(i), 222, y(i), 'lm');
-    h += K.r(150, y(v.i), 60, 180 - y(v.i), 'fg', 3) + K.t(270, 60, `${P(v.i * 1000)}`, 'b tg') + K.t(270, 80, 'de interés', 's tm');
-    return h + K.t(270, 120, '1 raya = 1 mes', 's tm') + K.t(60, 196, 'miles de pesos', 's tm', 'start');
-  };
   // Interés simple con cada cuenta: 360 000 al 3 % mensual, 8 meses.
   const simple = (v, K) => {
     let h = K.f(v.d, K.r(14, 60, 96, 70, 'fa', 4) + K.t(62, 99, '360 000', 'b') + K.t(62, 150, '3 % mensual', 's tm') + K.t(62, 168, '8 meses', 's tm'));
@@ -69,13 +62,6 @@
     for (let i = 0; i < 8; i++) h += K.f(lim(v.n - i), K.r(126 + (i % 4) * 50, 58 + Math.floor(i / 4) * 40, 46, 34, 'fg', 3) + K.t(149 + (i % 4) * 50, 80 + Math.floor(i / 4) * 40, '10 800', 's'));
     h += K.f(lim(v.n - 7), K.cota(126, 150, 322, 150, '8 · 10 800 = 86 400', 'tg'));
     return h + K.f(v.f, K.t(170, 196, 'total: 446 400 pesos', 'b to') + K.l(30, 182, 310, 182, 'lm'));
-  };
-  // La torre del préstamo: se arma un mes y la torre pone los cuatro.
-  const torre = (v, K) => {
-    let h = K.l(20, 200, 320, 200, 'lm') + K.r(40, 200 - 2 * v.i, 60, 2 * v.i, 'fg', 2) + K.t(70, 214, 'un mes', 's tm');
-    h += K.r(180, 172, 100, 28, 'fa', 3) + K.t(230, 191, '650 000', 's');
-    for (let k = 0; k < 4; k++) h += K.r(180, 172 - 2 * v.i * (k + 1), 100, 2 * v.i, 'fg', 2) + (v.i > 4 ? K.l(180, 172 - 2 * v.i * (k + 1), 280, 172 - 2 * v.i * (k + 1), 'lm') : '');
-    return h + K.t(230, 160 - 8 * v.i, `${P(650000 + 4000 * v.i)}`, 'b') + K.t(70, 30, `${v.i} 000 al mes`, 's tg');
   };
   // Compuesto año por año: 600 000 al 5 % anual. Lo de antes (azul) y lo nuevo (oro).
   const SAL = [600000, 630000, 661500, 694575], cY = s => 180 - (s - 560000) * 0.0012;
@@ -169,13 +155,11 @@
           ['El interés total junta los tres pedazos.', { s: 1 }, '$3 \\cdot 30\\,000 = 90\\,000$'],
           ['Al final se devuelve el capital más el interés.', { f: 1 }, '$750\\,000 + 90\\,000 = 840\\,000$'],
         ], 'La tasa viene con su período; el interés de un período se repite tantas veces como períodos quepan.'),
-        haz('Se prestan **900 000** pesos al **1 %** mensual durante **7** meses. Sube la barra hasta el **interés total**.', {
-          dib: monedas, v: { i: 0 }, alto: 206, metas: { i: 63 },
-          manijas: [asaV('i', 180, 180, 1.6, 0, 90, 3)],
-          lee: v => `$${N(v.i * 1000)} \\div 9\\,000 = ${n2(v.i / 9)}\\text{ meses}$`,
-          dice: v => (v.i === 63 ? 'Siete meses de 9 000 pesos: 63 000 de interés.' : v.i === 9 ? 'Eso es un solo mes.' : v.i === 0 ? 'Saca el 1 % de 900 000 y piensa en cuántos meses.' : ''),
-          pista: 'El 1 % se saca corriendo el punto dos lugares. Luego cuenta los meses.' },
-        '1 % de 900 000 = 9 000 por mes; en 7 meses, 63 000 pesos.')],
+        xpHaz('fichas', 'Se prestan **900 000** pesos al **1 %** mensual durante **7** meses. Pon el interés de **un mes**, el **interés total** y lo que se **devuelve** al final.', {
+          slots: fila('un mes', 'interés total', 'se devuelve'), fichas: ['9 000', '63 000', '963 000', '90 000', '630 000', '909 000'],
+          meta: ['9 000', '63 000', '963 000'], alto: 96,
+          pista: 'El 1 % se saca corriendo el punto dos lugares. Luego cuenta los meses y no olvides el capital.' },
+        '1 % de 900 000 = 9 000 por mes; en 7 meses, 63 000 pesos; se devuelven 963 000.')],
     ],
     luego: {
       'Simple: suma lo mismo': [['Paso a paso: el interés simple, cuenta por cuenta',
@@ -186,13 +170,11 @@
           ['Con interés simple cada mes cobra lo mismo: ocho bloques iguales.', { n: 8 }, '$8 \\cdot 10\\,800 = 86\\,400$'],
           ['Lo que se paga al final es capital más interés.', { f: 1 }, '$360\\,000 + 86\\,400 = 446\\,400$'],
         ], 'Interés simple: el interés de un período por el número de períodos; al final, capital más interés.'),
-        haz('Se prestan **650 000** pesos al **2 %** mensual simple durante **4** meses. Sube el bloque de **un mes**: la torre pone los cuatro sola.', {
-          dib: torre, v: { i: 0 }, alto: 222, metas: { i: 13 },
-          manijas: [asaV('i', 70, 200, 2, 0, 20, 1)],
-          lee: v => `$650\\,000 + 4 \\cdot ${N(v.i * 1000)} = ${N(650000 + 4000 * v.i)}$`,
-          dice: v => (v.i === 13 ? 'Eso: 13 000 por mes, 52 000 en cuatro meses.' : v.i === 2 ? 'Ese 2 es la tasa, no el interés: es el 2 % de 650 000.' : v.i === 0 ? 'Halla el 1 % de 650 000 y piensa en el 2 %.' : ''),
-          pista: 'El 1 % de 650 000 se saca corriendo el punto; el 2 % es el doble.' },
-        '2 % de 650 000 = 13 000 al mes; en 4 meses, 52 000: se deben 702 000 pesos.')]],
+        xpHaz('fichas', 'Un préstamo de **650 000** pesos al **2 %** mensual simple cobró **52 000** pesos de interés. Pon el interés de **un mes** y cuántos **meses** duró.', {
+          slots: fila('un mes', 'meses'), fichas: ['13 000', '4', '1 300', '40', '26 000', '2'],
+          meta: ['13 000', '4'], alto: 96,
+          pista: 'El 1 % de 650 000 se saca corriendo el punto; el 2 % es el doble. Luego mira cuántas veces cabe en 52 000.' },
+        '2 % de 650 000 = 13 000 al mes; 52 000 ÷ 13 000 = 4 meses.')]],
       'Compuesto: multiplica': [['Paso a paso: el compuesto, año por año',
         mira('Ahora el compuesto, **año por año**: cada año se saca el porcentaje de **lo que ya hay**.', comp, { k: 0, i: 0, f: 0 }, 206, [
           ['Se ahorran 600 000 pesos al 5 % anual compuesto.', {}],
@@ -290,14 +272,6 @@
     h += K.f(v.d, K.t(20 + 766.5 * u, 126, 'IVA: 133 000', 's tg'));
     return h + K.f(v.e, VV.flecha(90, 156, 250, 156, 'lg gr', { fluye: true }) + K.t(170, 148, '· 1.19', 'tg') + K.t(170, 184, '700 000 · 1.19 = 833 000', 's to'));
   };
-  // Un recibo de 952 000: la base y su IVA encima, contra la raya del total.
-  const recibo = (v, K) => {
-    const u = 0.3, X = m => 20 + m * u;
-    let h = K.l(X(952), 30, X(952), 120, 'lf d') + K.t(X(952), 24, '952 000', 's tf', 'end');
-    h += K.r(X(0), 56, X(v.b) - X(0), 36, 'fa', 3) + K.r(X(v.b), 56, 0.19 * v.b * u, 36, 'fg', 3);
-    h += K.t((X(0) + X(v.b)) / 2, 79, `base ${P(v.b * 1000)}`, 's') + K.t(X(v.b) + 0.095 * v.b * u, 112, 'IVA', 's tg');
-    return h + K.t(170, 160, `con IVA: ${P(R(v.b * 1190))}`, 'b ta');
-  };
   // Descuento sobre el precio actual: 160 000, 25 % y luego 10 %.
   const actual = (v, K) => {
     const u = 1.8, fila = (y, total, queda, et) => K.r(20, y, queda * u, 28, 'fa', 3) + K.r(20 + queda * u, y, (total - queda) * u, 28, 'ff d', 3) + K.t(20 + queda * u / 2, y + 19, et, 's');
@@ -306,14 +280,6 @@
     h += K.f(v.c, K.l(20 + 120 * u, 66, 20 + 120 * u, 166, 'la d') + K.t(20, 122, '10 % de 120 000, no de 160 000', 's ta', 'start'));
     h += K.f(v.d, fila(130, 120, 108, '108 000'));
     return h + K.f(v.e, K.t(170, 190, 'rebaja total: 52 000, un 32.5 %', 'b to'));
-  };
-  // El morral: 50 000, 20 % y luego 30 %. La aguja marca el precio final.
-  const morral = (v, K) => {
-    const X = m => 20 + m * 5.6;
-    let h = K.r(X(0), 40, X(50) - X(0), 30, 'fc', 3) + K.t(X(50), 32, '50 000', 's tm', 'end');
-    h += K.r(X(0), 90, X(v.p) - X(0), 30, 'fa', 3) + K.l(X(v.p), 80, X(v.p), 130, 'lg gr');
-    for (let m = 0; m <= 50; m += 5) h += K.l(X(m), 74, X(m), 80, 'lm');
-    return h + K.t(170, 160, `precio final: ${P(v.p * 1000)}`, 'b ta') + K.t(170, 180, `${R(100 - 2 * v.p)} % menos`, 's tm');
   };
   // La cuota mes a mes: deuda de 1 500 000 al 2 % con abono fijo de 500 000.
   const cuota = (v, K) => {
@@ -394,13 +360,11 @@
           ['El IVA es lo que sobra del total.', { d: 1 }, '$833\\,000 - 700\\,000 = 133\\,000$'],
           ['Se comprueba al revés: 700 000 por 1.19 da 833 000.', { e: 1 }, '$700\\,000 \\cdot 1.19 = 833\\,000$'],
         ], 'Total con IVA ÷ 1.19 = base; el IVA es el total menos la base. Se comprueba multiplicando.'),
-        haz('Un recibo con IVA del **19 %** suma **952 000** pesos. Corre la base: encima va su 19 %. Para cuando toque justo la raya.', {
-          dib: recibo, v: { b: 700 }, alto: 176, metas: { b: 800 },
-          manijas: [asaH('b', 74, 20, 0.3, 700, 860, 4)],
-          lee: v => `$${N(v.b * 1000)} \\cdot 1.19 = ${N(R(v.b * 1190))}$`,
-          dice: v => (v.b === 800 ? 'Eso: la base es 800 000 y el IVA, 152 000.' : v.b >= 768 && v.b <= 776 ? 'Quitaste el 19 % del total, pero el 19 % va sobre la base: te quedas corto.' : v.b < 800 ? 'Con su IVA todavía no llega a la raya.' : 'Con su IVA se pasa de la raya.'),
-          pista: 'El total es el 119 % de la base: divide entre 1.19.' },
-        '952 000 ÷ 1.19 = 800 000 pesos; el IVA es 152 000.')]],
+        xpHaz('fichas', 'Un recibo con IVA del **19 %** suma **952 000** pesos. Pon entre qué número se **divide** el total, el precio **sin IVA** y el **IVA**.', {
+          slots: fila('se divide entre', 'sin IVA', 'IVA'), fichas: ['1.19', '800 000', '152 000', '0.19', '771 120', '180 880'],
+          meta: ['1.19', '800 000', '152 000'], alto: 96,
+          pista: 'El total es el 119 % de la base: el 19 % se sacó de la base, no del total.' },
+        '952 000 ÷ 1.19 = 800 000 pesos; el IVA es 152 000. Quitar el 19 % del total daría 771 120, que se queda corto.')]],
       'Descuento sobre descuento': [['Paso a paso: un descuento sobre el precio actual',
         mira('Cada descuento se calcula sobre el **precio actual**, el que quedó después del anterior. Con cada cuenta escrita:', actual, { a: 0, b: 0, c: 0, d: 0, e: 0 }, 200, [
           ['Unos zapatos de 160 000 pesos tienen 25 % de descuento.', { a: 1 }],
@@ -409,13 +373,11 @@
           ['El 10 % de 120 000 son 12 000: quedan 108 000.', { d: 1 }, '$120\\,000 \\cdot 0.9 = 108\\,000$'],
           ['En total se rebajan 52 000: un 32.5 %, no un 35 %.', { e: 1 }, '$0.75 \\cdot 0.9 = 0.675$'],
         ], 'El segundo descuento se saca de lo que quedó: se multiplican las partes que quedan.'),
-        haz('Un morral de **50 000** pesos tiene **20 %** de descuento y después otro **30 %** sobre lo que queda. Corre la aguja al precio final.', {
-          dib: morral, v: { p: 50 }, alto: 192, metas: { p: 28 },
-          manijas: [asaH('p', 105, 20, 5.6, 20, 50, 1)],
-          lee: v => `$50\\,000 \\to ${N(v.p * 1000)}$`,
-          dice: v => (v.p === 28 ? 'Eso: 50 000, luego 40 000 y al final 28 000 pesos.' : v.p === 25 ? 'Sumaste 20 % y 30 %: el 30 % se saca de 40 000, no de 50 000.' : v.p === 40 ? 'Ese es el precio tras el primer descuento; falta el segundo.' : v.p === 50 ? 'Primero saca el 20 % de 50 000.' : ''),
-          pista: 'Haz el primer descuento, mira cuánto quedó y saca el segundo de ahí.' },
-        '50 000 · 0.8 = 40 000 y 40 000 · 0.7 = 28 000 pesos: un 44 % menos.')]],
+        xpHaz('fichas', 'Un morral bajó **20 %** y luego **30 %** sobre lo que quedaba: quedó en **28 000** pesos. Pon el precio tras la **primera** rebaja y el de **antes**.', {
+          slots: fila('tras el 20 %', 'de antes'), fichas: ['40 000', '50 000', '36 400', '56 000', '33 600', '45 500'],
+          meta: ['40 000', '50 000'], alto: 96,
+          pista: 'Devuélvete un descuento a la vez: los 28 000 son el 70 % de lo que había tras el primero.' },
+        '28 000 ÷ 0.7 = 40 000 y 40 000 ÷ 0.8 = 50 000 pesos: sumar 20 % y 30 % no sirve para devolverse.')]],
       'La cuota': [['Paso a paso: la cuota, mes a mes',
         mira('Un crédito con **abono fijo**, mes a mes: la cuota es el interés de lo que se debe **más** el abono.', cuota, { k: 0, d: 0, e: 0 }, 206, [
           ['Se deben 1 500 000 pesos al 2 % mensual, con un abono fijo de 500 000.', {}],

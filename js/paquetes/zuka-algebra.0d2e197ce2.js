@@ -1,5 +1,146 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/games/mueve-parabola.js
+// Mueve la parábola (polinomio cuadrático): arriba está la ecuación en forma estándar y abajo una
+// parábola propia en una cuadrícula. Se toca o se arrastra sobre la cuadrícula para poner el vértice
+// (salta a puntos enteros) y con − / + se cambia a (pasos de 0.5, sin el 0) hasta que la parábola sea
+// la de la ecuación. No hay parábola fantasma: el vértice sale de completar el cuadrado.
+// params = { rounds: [{ a, b, c }] }   state = { vals: [{ a, h, k }] }
+
+GAMES['mueve-parabola'] = (() => {
+  const RANGE = 6;
+  const clean = v => { const r = Math.round(v * 1e9) / 1e9; return r === 0 ? 0 : r; };
+  const vertexOf = r => ({ h: clean(-r.b / (2 * r.a)), k: clean(r.c - r.b * r.b / (4 * r.a)) });
+  const coef = a => (a === 1 ? '' : a === -1 ? '-' : String(a));
+  const signed = v => (v > 0 ? ` + ${v}` : v < 0 ? ` - ${-v}` : '');
+  function texStd(r) {
+    const bx = r.b === 0 ? '' : `${r.b > 0 ? ' + ' : ' - '}${Math.abs(r.b) === 1 ? '' : Math.abs(r.b)}x`;
+    return `y = ${coef(r.a)}x^2${bx}${signed(r.c)}`;
+  }
+  function texVertex(v) {
+    const sq = v.h === 0 ? 'x^2' : `(x ${v.h > 0 ? '-' : '+'} ${Math.abs(v.h)})^2`;
+    return `y = ${coef(v.a)}${sq}${signed(v.k)}`;
+  }
+  const txt = s => s.replace(/\^2/g, '²').replace(/ - /g, ' − ').replace(/= -/, '= −').replace(/\(x - /, '(x − ');
+  const same = (v, r) => { const t = vertexOf(r); return !!v && v.a === r.a && v.h === t.h && v.k === t.k; };
+
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => same(state.vals?.[i], r));
+    return { ok, solution: params.rounds.map(r => `$${texStd(r)} = ${texVertex({ a: r.a, ...vertexOf(r) }).slice(4)}$`).join(' · ') };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const vals = params.rounds.map(() => ({ a: 1, h: 0, k: 0 })), touched = params.rounds.map(() => false);
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], box = null, minus = null, plus = null;
+    const inside = (b, x, y) => b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * 52, y: 8, w: 44, h: 30 }));
+      const side = Math.min(w - 24, h - 190);
+      box = { x: (w - side) / 2, y: 82, w: side, h: side };
+      minus = { x: w - 150, y: box.y + side + 12, w: 44, h: 38 };
+      plus = { x: w - 56, y: box.y + side + 12, w: 44, h: 38 };
+    }
+    const X = x => box.x + (x + RANGE + 0.5) * box.w / (2 * RANGE + 1);
+    const Y = y => box.y + (RANGE + 0.5 - y) * box.h / (2 * RANGE + 1);
+    const toGrid = (px, py) => ({
+      h: Math.max(-RANGE, Math.min(RANGE, Math.round((px - box.x) * (2 * RANGE + 1) / box.w - RANGE - 0.5))),
+      k: Math.max(-RANGE, Math.min(RANGE, Math.round(RANGE + 0.5 - (py - box.y) * (2 * RANGE + 1) / box.h))),
+    });
+    const ready = () => api.ready(touched.every(Boolean));
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+      function fit(s, x, y, sz, maxW) {
+        p.textSize(sz);
+        while (sz > 9 && p.textWidth(s) > maxW) { sz -= 1; p.textSize(sz); }
+        p.text(s, x, y);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], v = vals[cur], good = same(v, r);
+        tabs.forEach((t, i) => {
+          const ok = same(vals[i], params.rounds[i]);
+          const col = locked ? (ok ? C.ok : C.bad) : i === cur ? C.brand : touched[i] ? C.Z : C.line;
+          p.stroke(col); p.strokeWeight(i === cur ? 2.5 : 1.5); p.fill(C.card); p.rect(t.x, t.y, t.w, t.h, 8);
+          p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(i + 1, t.x + t.w / 2, t.y + t.h / 2);
+        });
+        p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD);
+        fit(txt(texStd(r)), W / 2, 62, 20, W - 24);
+
+        // Cuadrícula con ejes.
+        p.stroke(locked ? (good ? C.ok : C.bad) : C.line); p.strokeWeight(locked ? 2.5 : 1.5); p.fill(C.card); p.rect(box.x, box.y, box.w, box.h, 10);
+        p.strokeWeight(1);
+        for (let k = -RANGE; k <= RANGE; k++) {
+          p.stroke(k === 0 ? C.mute : C.line);
+          p.line(X(k), box.y + 4, X(k), box.y + box.h - 4); p.line(box.x + 4, Y(k), box.x + box.w - 4, Y(k));
+        }
+        p.noStroke(); p.fill(C.mute); p.textSize(9); p.textStyle(p.NORMAL); p.textAlign(p.CENTER, p.TOP);
+        for (const k of [-4, -2, 2, 4]) {
+          const s = String(k).replace('-', '−');
+          p.text(s, X(k), Y(0) + 2); p.textAlign(p.RIGHT, p.CENTER); p.text(s, X(0) - 3, Y(k)); p.textAlign(p.CENTER, p.TOP);
+        }
+        // La parábola propia, recortada a la cuadrícula.
+        p.noFill(); p.stroke(locked ? (good ? C.ok : C.bad) : C.I); p.strokeWeight(3);
+        p.drawingContext.save(); p.drawingContext.beginPath(); p.drawingContext.rect(box.x, box.y, box.w, box.h); p.drawingContext.clip();
+        p.beginShape();
+        for (let s = 0; s <= 160; s++) { const x = -RANGE - 0.5 + s * (2 * RANGE + 1) / 160, y = v.a * (x - v.h) ** 2 + v.k; if (Math.abs(y) < 40) p.vertex(X(x), Y(y)); }
+        p.endShape();
+        p.drawingContext.setLineDash([5, 5]); p.stroke(C.mute); p.strokeWeight(1.5); p.line(X(v.h), box.y, X(v.h), box.y + box.h); p.drawingContext.setLineDash([]);
+        p.drawingContext.restore();
+        p.noStroke(); p.fill(C.N); p.circle(X(v.h), Y(v.k), 16);
+        p.fill(C.bg); p.circle(X(v.h), Y(v.k), 6);
+
+        // a con − / + y la forma canónica en vivo.
+        p.noStroke(); p.fill(C.mute); p.textAlign(p.LEFT, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text('a · abertura', 14, minus.y + 19);
+        p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textSize(17); p.text(String(v.a).replace('-', '−'), (minus.x + minus.w + plus.x) / 2, minus.y + 19);
+        [[minus, '−'], [plus, '+']].forEach(([b, s]) => {
+          p.stroke(locked ? C.line : C.Z); p.strokeWeight(1.5); p.fill(C.card); p.rect(b.x, b.y, b.w, b.h, 9);
+          p.noStroke(); p.fill(locked ? C.mute : C.ink); p.textSize(20); p.text(s, b.x + b.w / 2, b.y + b.h / 2);
+        });
+        p.fill(C.ink); p.textStyle(p.BOLD);
+        fit(`${txt(texVertex(v))}   vértice (${v.h}, ${v.k})`.replace(/-(\d)/g, '−$1'), W / 2, minus.y + 62, 15, W - 24);
+        if (locked && !good) { p.fill(C.ok); fit(`era ${txt(texVertex({ a: r.a, ...vertexOf(r) }))}`, W / 2, H - 10, 12, W - 24); }
+      };
+
+      function moveTo() {
+        const g = toGrid(p.mouseX, p.mouseY), v = vals[cur];
+        if (g.h !== v.h || g.k !== v.k) { v.h = g.h; v.k = g.k; api.sfx?.tap?.(); }
+        touched[cur] = true; ready();
+      }
+      let dragging = false;
+      p.mousePressed = () => {
+        const t = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (t >= 0) { cur = t; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        if (inside(box, p.mouseX, p.mouseY)) { dragging = true; moveTo(); return false; }
+        const d = inside(minus, p.mouseX, p.mouseY) ? -1 : inside(plus, p.mouseX, p.mouseY) ? 1 : 0;
+        if (!d) return;
+        const v = vals[cur];
+        v.a = Math.max(-3, Math.min(3, v.a + d * 0.5));
+        if (v.a === 0) v.a = d * 0.5;   // a = 0 no es parábola: se salta
+        touched[cur] = true; api.sfx?.tap?.(); ready();
+        return false;
+      };
+      p.mouseDragged = () => { if (dragging && !locked) { moveTo(); return false; } };
+      p.mouseReleased = () => { dragging = false; };
+    }, 1.5);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ vals: vals.map(v => ({ ...v })) }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create, vertexOf, texStd, texVertex, RANGE };
+})();
+;
 //#archivo js/games/balanza-exponencial.js
 // Balanza exponencial (ecuaciones exponenciales y logarítmicas): cada lado de la ecuación cuelga de un
 // platillo. Con − / + o arrastrando el cursor se cambia x; cada platillo muestra su valor y el brazo se
@@ -715,6 +856,56 @@ GAMES['sigma-indices'] = (() => {
   return game;
 })();
 ;
+//#archivo js/games/bloques-polinomio.js
+// Arma el polinomio (Álgebra, alg-23a; spec 2026-11-18-algebra-revision): un polinomio se escribe con bloques. Cuadrados
+// x², barras x y cuadritos 1; los rojos son negativos. Se arrastran bloques de la bandeja a la mesa (y fuera de ella para
+// quitarlos); un bloque y su opuesto se anulan. Rondas 'arma': construir el polinomio pedido; rondas 'suma': la mesa ya
+// tiene P y hay que agregarle Q, y queda P + Q.
+// params = { rounds: [{ mode: 'arma' | 'suma', P?, Q?, target? }] }   (coeficientes [x², x, 1])   state = { rounds: [{ c: [a, b, c] }] }
+GAMES['bloques-polinomio'] = (() => {
+  const goal = r => (r.mode === 'suma' ? r.P.map((v, i) => v + r.Q[i]) : r.target);
+  let ok = (s, r) => s.c.join() === goal(r).join();
+  const poly = c => { const t = []; [[c[0], 'x^2'], [c[1], 'x'], [c[2], '']].forEach(([v, x]) => { if (!v) return; const a = Math.abs(v), body = x ? (a === 1 ? x : a + x) : String(a); t.push((v < 0 ? '-' : t.length ? '+' : '') + body); }); return t.length ? t.join(' ') : '0'; };
+  const SRC = [[2, false], [1, false], [0, false], [2, true], [1, true], [0, true]];
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.25,
+    init: r => ({ c: r.mode === 'suma' ? [...r.P] : [0, 0, 0] }),
+    ok,
+    answered: (s, r) => s.c.join() !== (r.mode === 'suma' ? r.P : [0, 0, 0]).join(),
+    solution: r => poly(goal(r)),
+    prompt: r => (r.mode === 'suma' ? `Suma $${poly(r.Q)}$ al polinomio de la mesa` : `Arma $${poly(r.target)}$ con bloques`),
+    foot: () => 'Arrastra bloques a la mesa; un bloque y su opuesto se anulan',
+    layout(G) { G.mat = { x: 12, y: 96, w: G.W - 24, h: G.H * 0.42 }; G.trayY = G.mat.y + G.mat.h + 14; G.u = 40; G.s = 14; G.fb = { x: 12, y: G.H - 72, w: G.W - 24, h: 46 }; },
+    enter(G) { G.drag = null; },
+    draw(G) {
+      const { p, C, r, mat, u, s } = G, c = G.locked && !ok(G.s, r) ? goal(r) : G.s.c;
+      p.stroke(C.line); p.strokeWeight(1); p.fill(RK.al(p, C.card, 200)); p.rect(mat.x, mat.y, mat.w, mat.h, 14);
+      let x = mat.x + 10, y = mat.y + 10, rowH = 0; G.onMat = [];
+      [2, 1, 0].forEach(k => { const n = Math.abs(c[2 - k]); for (let i = 0; i < n; i++) { const [w, h] = RK.tileSize(k, u, s); if (x + w > mat.x + mat.w - 8) { x = mat.x + 10; y += rowH + 6; rowH = 0; } G.onMat.push({ k, neg: c[2 - k] < 0, x, y, w, h }); RK.tile(p, C, k, x, y, u, s, c[2 - k] < 0); x += w + 5; rowH = Math.max(rowH, h); } });
+      G.src = SRC.map(([k, neg], i) => { const [w, h] = RK.tileSize(k, u, s); const bx = 16 + (i % 3) * ((G.W - 32) / 3), by = G.trayY + Math.floor(i / 3) * 50; RK.tile(p, C, k, bx, by, u, s, neg); return { k, neg, x: bx, y: by, w, h }; });
+      if (G.drag) RK.tile(p, C, G.drag.k, G.drag.x - 12, G.drag.y - 12, u, s, G.drag.neg, { lift: true });
+      RK.strip(p, C, G.fb, `$${poly(c)}$`, { kicker: 'En la mesa', col: G.locked || ok(G.s, r) ? C.ok : C.brand, size: 19 });
+    },
+    press(G, x, y) {
+      const q = G.src.find(q => hitBox({ x: q.x - 4, y: q.y - 4, w: q.w + 8, h: q.h + 8 }, x, y));
+      if (q) { G.drag = { k: q.k, neg: q.neg, from: 'tray', x, y }; return true; }
+      const m = (G.onMat || []).find(q => hitBox(q, x, y));
+      if (m) { G.drag = { k: m.k, neg: m.neg, from: 'mat', x, y }; return true; }
+      return false;
+    },
+    drag(G, x, y) { if (!G.drag) return false; G.drag.x = x; G.drag.y = y; return true; },
+    release(G, x, y) {
+      const d = G.drag; G.drag = null; if (!d) return;
+      const inMat = hitBox(G.mat, x, y), i = 2 - d.k, v = d.neg ? -1 : 1;
+      if (d.from === 'tray' && inMat) { G.s.c[i] += v; G.touch(); } else if (d.from === 'mat' && !inMat) { G.s.c[i] -= v; G.touch(); }
+    },
+    demo(G) { const q = G.src?.[1]; return q ? { from: { x: q.x + 6, y: q.y + 16 }, to: { x: G.mat.x + G.mat.w / 2, y: G.mat.y + G.mat.h / 2 }, text: 'Arrastra bloques a la mesa', ty: G.mat.y + 14 } : null; },
+    peek: G => ({ src: G.src, mat: G.mat }),
+  });
+  return Object.assign(game, { goal, poly });
+})();
+;
 //#archivo js/games/resta-voltea.js
 // Restar polinomios (Álgebra, alg-23a; spec 2026-11-18-algebra-revision): restar Q es sumar su opuesto, que es Q con
 // todos los bloques volteados. En la mesa está P; abajo están los bloques de Q. Cada bloque se arrastra primero al
@@ -1119,6 +1310,61 @@ GAMES['modulo-circulo'] = (() => {
   });
   game.move = (G, x, y) => { const R = Math.max(1, Math.min(15, Math.round(Math.hypot(G.M.iX(x), G.M.iY(y))))); if (R !== G.s.R || !G.touched[G.cur]) { G.s.R = R; G.touch(); } };
   return Object.assign(game, { need });
+})();
+;
+//#archivo js/games/despeja-x.js
+// Despeja x (Álgebra, alg-1; spec 2026-11-18-algebra-revision): resolver es aplicar la misma operación a los dos lados.
+// La ecuación ax + b = c (o x/a + b = c) está escrita; abajo hay tarjetas de operaciones. Se arrastra una tarjeta sobre
+// la ecuación y se aplica a los dos lados: la ecuación cambia. Hay que dejar x sola. Se puede deshacer arrastrando la
+// ecuación hacia abajo.
+// params = { rounds: [{ a, b, c, div?, cards: [[op, v], …] }] }   (op '+' o '×')   state = { rounds: [{ steps: [índices de tarjeta] }] }
+GAMES['despeja-x'] = (() => {
+  // La ecuación es k·x + m = n (k puede ser fracción).
+  const start = r => ({ k: r.div ? 1 / r.a : r.a, m: r.b, n: r.c });
+  const apply = (e, [op, v]) => (op === '+' ? { k: e.k, m: e.m + v, n: e.n + v } : { k: e.k * v, m: e.m * v, n: e.n * v });
+  const state = (s, r) => s.steps.reduce((e, i) => apply(e, r.cards[i]), start(r));
+  let ok = (s, r) => { const e = state(s, r); return Math.abs(e.k - 1) < 1e-9 && Math.abs(e.m) < 1e-9; };
+  const fmt = v => RK.num(Math.round(v * 1e6) / 1e6);
+  const lhs = e => { const k = Math.abs(e.k - 1) < 1e-9 ? 'x' : Math.abs(e.k + 1) < 1e-9 ? '-x' : `${fmt(e.k)}x`; return Math.abs(e.m) < 1e-9 ? k : `${k} ${e.m < 0 ? '-' : '+'} ${fmt(Math.abs(e.m))}`; };
+  const answer = r => { const steps = [], e0 = start(r); const iPlus = r.cards.findIndex(([op, v]) => op === '+' && Math.abs(v + e0.m) < 1e-9); if (e0.m && iPlus >= 0) steps.push(iPlus); const iMul = r.cards.findIndex(([op, v]) => op === '×' && Math.abs(v * e0.k - 1) < 1e-9); if (Math.abs(e0.k - 1) > 1e-9 && iMul >= 0) steps.push(iMul); return { steps }; };
+  const lab = ([op, v]) => (op === '+' ? `${v < 0 ? '-' : '+'}\\,${fmt(Math.abs(v))}` : `\\times\\,${fmt(v)}`);
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.1,
+    init: () => ({ steps: [] }),
+    ok,
+    answered: s => s.steps.length > 0,
+    solution: r => { const e = state(answer(r), r); return `x = ${fmt(e.n).replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2')}`; },
+    prompt: r => `Despeja x en $${lhs(start(r))} = ${fmt(r.c)}$`,
+    foot: () => 'Arrastra una tarjeta a la ecuación: se aplica a los dos lados',
+    layout(G) { G.eq = { x: 16, y: 106, w: G.W - 32, h: 64 }; G.cardY = G.H * 0.55; G.fb = { x: 12, y: G.H - 76, w: G.W - 24, h: 48 }; },
+    enter(G) { G.drag = null; },
+    draw(G) {
+      const { p, C, r } = G, s = G.locked && !ok(G.s, r) ? answer(r) : G.s, e = state(s, r);
+      p.stroke(C.brand); p.strokeWeight(1.5); p.fill(RK.al(p, C.brand, 20)); p.rect(G.eq.x, G.eq.y, G.eq.w, G.eq.h, 12);
+      TK.label(p, C, `$${lhs(e)} = ${fmt(e.n)}$`, G.W / 2, G.eq.y + G.eq.h / 2, C.ink, 22, G.eq.w - 20);
+      TK.label(p, C, s.steps.length ? `pasos: ${s.steps.map(i => r.cards[i][0] === '+' ? `${r.cards[i][1] < 0 ? '−' : '+'}${Math.abs(r.cards[i][1])}` : `×${fmt(r.cards[i][1]).replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2')}`).join('  ')}` : 'aún sin pasos', G.W / 2, G.eq.y + G.eq.h + 16, C.mute, 11, G.W - 30);
+      const w = Math.min(70, (G.W - 24) / r.cards.length - 6);
+      G.cards = r.cards.map((c, i) => ({ i, x: G.W / 2 - (r.cards.length * (w + 6) - 6) / 2 + i * (w + 6), y: G.cardY, w, h: 40 }));
+      G.cards.forEach(b => { if (G.drag?.i !== b.i) RK.chip(p, C, b, `$${lab(r.cards[b.i])}$`, { size: 14 }); });
+      if (G.drag) RK.chip(p, C, { x: G.drag.x - w / 2, y: G.drag.y - 20, w, h: 40 }, `$${lab(r.cards[G.drag.i])}$`, { on: true, size: 14 });
+      RK.strip(p, C, G.fb, VELO.on ? '$\\text{lo mismo a los dos lados}$' : ok(s, r) ? `$x = ${fmt(e.n)}$` : '$\\text{deja la x sola}$', { kicker: 'Lo mismo a los dos lados', col: G.locked || ok(G.s, r) ? C.ok : C.brand, size: 19 });
+    },
+    press(G, x, y) {
+      const b = (G.cards || []).find(b => hitBox(b, x, y)); if (b) { G.drag = { i: b.i, x, y }; return true; }
+      if (hitBox(G.eq, x, y) && G.s.steps.length) { G.drag = { i: -1, x, y }; return true; }
+      return false;
+    },
+    drag(G, x, y) { if (!G.drag) return false; G.drag.x = x; G.drag.y = y; return true; },
+    release(G, x, y) {
+      const d = G.drag; G.drag = null; if (!d) return;
+      if (d.i === -1) { if (y > G.eq.y + G.eq.h + 30) { G.s.steps.pop(); G.touch(); } return; }
+      if (hitBox({ x: G.eq.x, y: G.eq.y - 20, w: G.eq.w, h: G.eq.h + 40 }, x, y) && G.s.steps.length < 4) { G.s.steps.push(d.i); G.touch(); }
+    },
+    demo(G) { const b = G.cards?.[0]; return b ? { from: { x: b.x + b.w / 2, y: b.y + 20 }, to: { x: G.W / 2, y: G.eq.y + 30 }, text: 'Arrastra una tarjeta a la ecuación', ty: G.cardY + 60 } : null; },
+    peek: G => ({ cards: G.cards, eq: G.eq }),
+  });
+  return Object.assign(game, { answer, state });
 })();
 ;
 //#archivo js/games/simetria-parabola.js
@@ -1626,6 +1872,53 @@ GAMES['evalua-racional'] = (() => {
   return Object.assign(game, { answer });
 })();
 ;
+//#archivo js/games/denominador-comun.js
+// El denominador común (Álgebra, alg-25b; spec 2026-11-18-algebra-revision): el mínimo común denominador lleva cada
+// factor de los denominadores, con la mayor potencia que aparece. Arriba están las dos fracciones con sus denominadores
+// factorizados; abajo, fichas de factores. Se arrastran a la caja del común denominador las fichas justas.
+// params = { rounds: [{ d1: [factores], d2: [factores], chips: [factores] }] }   state = { rounds: [{ box: [índices] }] }
+GAMES['denominador-comun'] = (() => {
+  const lcd = r => { const o = [...r.d1], rest = [...r.d2]; r.d1.forEach(f => { const i = rest.indexOf(f); if (i >= 0) rest.splice(i, 1); }); return [...o, ...rest]; };
+  let ok = (s, r) => s.box.map(i => r.chips[i]).sort().join('|') === lcd(r).sort().join('|');
+  const answer = r => { const used = new Set(); return { box: lcd(r).map(f => { const i = r.chips.findIndex((c, k) => c === f && !used.has(k)); used.add(i); return i; }) }; };
+  // Producto de factores con potencias: ['x', 'x', 'x+1'] → x^{2}(x+1).
+  const mul = fs => { const n = new Map(); fs.forEach(f => n.set(f, (n.get(f) || 0) + 1)); return [...n].map(([f, k]) => `${f.length > 2 ? `(${f})` : f}${k > 1 ? `^{${k}}` : ''}`).join(''); };
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.1,
+    init: () => ({ box: [] }),
+    ok,
+    answered: s => s.box.length > 0,
+    solution: r => mul(lcd(r)),
+    prompt: r => `Común denominador de $\\dfrac{1}{${mul(r.d1)}}$ y $\\dfrac{1}{${mul(r.d2)}}$`,
+    foot: () => 'Arrastra a la caja los factores justos',
+    layout(G) { G.box = { x: 16, y: 112, w: G.W - 32, h: 64 }; G.cy = G.H * 0.56; G.fb = { x: 12, y: G.H - 72, w: G.W - 24, h: 46 }; },
+    enter(G) { G.drag = null; },
+    draw(G) {
+      const { p, C, r } = G, s = G.locked && !ok(G.s, r) ? answer(r) : G.s;
+      p.stroke(C.brand); p.strokeWeight(1.4); p.fill(RK.al(p, C.brand, 18)); p.rect(G.box.x, G.box.y, G.box.w, G.box.h, 12);
+      TK.label(p, C, 'común denominador', G.box.x + 70, G.box.y - 10, C.mute, 10, 140);
+      G.spots = [];
+      s.box.forEach((i, j) => G.spots.push({ i, inBox: true, x: G.box.x + 8 + j * 66, y: G.box.y + 14, w: 60, h: 36 }));
+      const free = r.chips.map((_, i) => i).filter(i => !s.box.includes(i));
+      const fw = Math.min(60, (G.W - 24) / Math.max(1, free.length) - 6); free.forEach((i, j) => G.spots.push({ i, x: G.W / 2 - (free.length * (fw + 6) - 6) / 2 + j * (fw + 6), y: G.cy, w: fw, h: 36 }));
+      G.spots.forEach(q => { if (G.drag?.i !== q.i) RK.chip(p, C, q, `$${r.chips[q.i]}$`, { on: q.inBox, col: C.mint, size: q.w < 56 ? 11 : 13 }); });
+      if (G.drag) RK.chip(p, C, { x: G.drag.x - 30, y: G.drag.y - 18, w: 60, h: 36 }, `$${r.chips[G.drag.i]}$`, { on: true, size: 13 });
+      RK.strip(p, C, G.fb, s.box.length ? `$${mul(s.box.map(i => r.chips[i]))}$` : '$\\text{caja vacía}$', { col: G.locked || ok(G.s, r) ? C.ok : C.brand, size: 18 });
+    },
+    press(G, x, y) { const q = (G.spots || []).find(q => hitBox(q, x, y)); if (!q) return false; G.drag = { i: q.i, inBox: !!q.inBox, x, y }; return true; },
+    drag(G, x, y) { if (!G.drag) return false; G.drag.x = x; G.drag.y = y; return true; },
+    release(G, x, y) {
+      const d = G.drag; G.drag = null; if (!d) return;
+      const inB = hitBox({ x: G.box.x - 8, y: G.box.y - 16, w: G.box.w + 16, h: G.box.h + 32 }, x, y), b = G.s.box;
+      if (!d.inBox && inB && b.length < 4) { b.push(d.i); G.touch(); } else if (d.inBox && !inB) { b.splice(b.indexOf(d.i), 1); G.touch(); }
+    },
+    demo(G) { const q = G.spots?.find(q => !q.inBox); return q ? { from: { x: q.x + 30, y: q.y + 18 }, to: { x: G.box.x + 40, y: G.box.y + 32 }, text: 'Arrastra a la caja', ty: G.cy + 56 } : null; },
+    peek: G => ({ spots: G.spots, box: G.box }),
+  });
+  return Object.assign(game, { lcd, answer, mul });
+})();
+;
 //#archivo js/games/resta-fracciones.js
 // El signo menos de la resta (Álgebra, alg-25b; spec 2026-11-18-algebra-revision): al restar una fracción, el menos afecta
 // a TODO su numerador; la que se suma no cambia. Sobre el común denominador están A − (B) + (C); se arrastra el signo menos
@@ -1762,6 +2055,48 @@ GAMES['dos-compras'] = (() => {
   });
   game.move = (G, x) => { const v = RK.pick(x, 30, G.W - 30, G.r.max) + 1, j = G.grab; if (v !== G.s.p[j] || !G.touched[G.cur]) { G.s.p[j] = v; G.touch(); } };
   return Object.assign(game, { answer });
+})();
+;
+//#archivo js/games/corte-parabola-recta.js
+// La recta que corta la parábola (Álgebra, alg-102; spec 2026-11-18-algebra-revision): en un sistema no lineal los cortes
+// son los x donde las dos expresiones de y coinciden: al igualarlas queda una cuadrática. La pendiente de la recta está
+// fija; se arrastra su altura n hasta que pase por el corte marcado. Entonces aparece el otro corte y la cuadrática
+// factorizada.
+// params = { rounds: [{ a, m, x0 }] }   (parábola y = a·x², recta y = m·x + n)   state = { rounds: [{ n }] }   (entero de −8 a 12)
+GAMES['corte-parabola-recta'] = (() => {
+  const V = { x0: -5, x1: 5, y0: -8, y1: 14 };
+  const need = r => r.a * r.x0 ** 2 - r.m * r.x0;
+  let ok = (s, r) => s.n === need(r);
+  const other = r => r.m / r.a - r.x0;
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.2,
+    init: r => ({ n: need(r) === 0 ? 2 : 0 }),
+    ok,
+    solution: r => `n = ${need(r)}: corta en x = ${r.x0} y x = ${RK.num(other(r))}`,
+    prompt: r => `Sube o baja $y = ${r.m === 0 ? '' : `${r.m === 1 ? '' : r.m === -1 ? '-' : r.m}x + `}n$ hasta que corte a $y = ${r.a === 1 ? '' : r.a}x^2$ en $x = ${r.x0}$`,
+    foot: () => 'Arrastra la recta arriba o abajo',
+    layout(G) { G.b = { x: 16, y: 100, w: G.W - 32, h: G.H * 0.56 }; G.fb = { x: 12, y: G.H - 72, w: G.W - 24, h: 46 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r } = G, n = G.locked && !ok(G.s, r) ? need(r) : G.s.n, M = G.M = RK.plane(p, C, G.b, V, { step: 1 });
+      RK.curve(p, G.b, M, V, x => r.a * x * x, C.sky, 2.6);
+      RK.curve(p, G.b, M, V, x => r.m * x + n, ok({ n }, r) ? C.ok : C.coral, 2.6);
+      p.noFill(); p.stroke(C.brand); p.strokeWeight(2); p.drawingContext.setLineDash([4, 3]); p.line(M.X(r.x0), G.b.y, M.X(r.x0), G.b.y + G.b.h); p.drawingContext.setLineDash([]);
+      // Cortes reales: raíces de a·x² − m·x − n = 0.
+      const D = r.m * r.m + 4 * r.a * n;
+      if (D >= 0) [(r.m + Math.sqrt(D)) / (2 * r.a), (r.m - Math.sqrt(D)) / (2 * r.a)].forEach(x => { if (x >= V.x0 && x <= V.x1) drawDot(p, C, M.X(x), M.Y(r.a * x * x), 11, ok({ n }, r) ? C.ok : C.ink); });
+      RK.knob(p, C, M.X(V.x1 - 0.6), M.Y(r.m * (V.x1 - 0.6) + n), C.coral);
+      const q = `${r.a === 1 ? '' : r.a}x^2${r.m === 0 ? '' : ` ${r.m < 0 ? '+' : '-'} ${Math.abs(r.m) === 1 ? '' : Math.abs(r.m)}x`}${n === 0 ? '' : ` ${n > 0 ? '-' : '+'} ${Math.abs(n)}`} = 0`;
+      RK.strip(p, C, G.fb, ok({ n }, r) ? `$${q}:\\ x = ${r.x0},\\ x = ${RK.num(other(r))}$` : `$${q}$`, { kicker: 'Igualar las dos y y pasar todo a un lado', col: G.locked || ok(G.s, r) ? C.ok : C.brand, size: 15 });
+    },
+    press(G, x, y) { if (!hitBox(G.b, x, y)) return false; G.grab = true; G.y0 = y; G.n0 = G.s.n; return true; },
+    drag(G, x, y) { if (!G.grab) return false; const d = G.M.iY(y) - G.M.iY(G.y0), n = Math.max(-8, Math.min(12, Math.round(G.n0 + d))); if (n !== G.s.n || !G.touched[G.cur]) { G.s.n = n; G.touch(); } return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.M.X(3), y: G.M.Y(G.s.n + 3 * G.r.m) }, to: { x: G.M.X(3), y: G.M.Y(G.s.n + 3 * G.r.m + 3) }, text: 'Arrastra la recta', ty: G.b.y + 16 }),
+    peek: G => ({ b: G.b, M: G.M }),
+  });
+  return Object.assign(game, { need });
 })();
 ;
 //#archivo js/games/parciales-tapar.js

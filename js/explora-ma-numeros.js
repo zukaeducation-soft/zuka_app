@@ -11,6 +11,11 @@
     return s;
   };
   const primer = (txt, conecta) => old => ({ ...old, conecta, momentos: old.momentos.map((m, i) => (i ? m : { ...m, dice: txt })) });
+  // «Así lo pregunta el examen»: la figura del problema va en la hoja (en `en` de la muestra o en el paso «Tu turno»);
+  // `fig` en un momento la redibuja con ese n.
+  const conFigura = (figura, figs = {}) => old => (old.tipo === 'muestra'
+    ? { ...old, en: { ...old.en, figura }, momentos: old.momentos.map((m, i) => (figs[i] ? { ...m, fig: figs[i] } : m)) }
+    : { ...old, figura });
 
   // ═════════════ Lección 1 · el museo de escalas ═════════════
   // La regla del museo: de lo diminuto a lo enorme, cada raya es una potencia de diez.
@@ -48,6 +53,25 @@
     const cx = x0 + v.c * 34 - 2;
     return s + K.l(cx, 80, cx, 88, 'lf') + K.c(cx, 78, 4.5, 'fF');
   };
+  // La figura del examen: dos tamaños en la regla del museo (de 10⁻⁷ a 10⁻¹ m). a y b: [nombre, corto, número, exponente];
+  // n = 1 los números de adelante, 2 las potencias, 3 olvidar la potencia, 4 dividir al revés, 5 la respuesta.
+  const escalaFig = (a, b) => (K, n) => {
+    const X = q => 30 + (q + 7) / 6 * 280, lg = o => o[3] + Math.log10(o[2]), xa = X(lg(a)), xb = X(lg(b));
+    const fmt = q => String(Number(q.toPrecision(4)));
+    let s = K.t(90, 16, `${a[1]}: ${a[2]} · 10${sup(a[3])} m`, 's ta') + K.t(250, 16, `${b[1]}: ${b[2]} · 10${sup(b[3])} m`, 's tg');
+    s += K.r(24, 66, 292, 14, 'fc', 7);
+    for (let e = -7; e <= -1; e++) s += K.l(X(e), 62, X(e), 84, 'lm') + K.t(X(e), 100, `10${sup(e)}`, 's tm');
+    s += K.l(xa, 56, xa, 66, 'lm') + K.t(xa, 52, a[0], 's ta') + K.c(xa, 73, 6, 'fa');
+    s += K.l(xb, 42, xb, 66, 'lm') + K.t(xb, 38, b[0], 's tg') + K.c(xb, 73, 6, 'fg');
+    const veces = b[2] / a[2], pot = b[3] - a[3];
+    if (n === 1) s += K.t(170, 136, `adelante: ${b[2]} ÷ ${a[2]} = ${fmt(veces)}`, 's ta');
+    if (n === 2) s += K.l(X(a[3]), 112, X(b[3]), 112, 'lg gr') + K.l(X(a[3]), 107, X(a[3]), 117, 'lg') + K.l(X(b[3]), 107, X(b[3]), 117, 'lg')
+      + K.t(170, 136, `potencias: 10${sup(b[3])} ÷ 10${sup(a[3])} = 10${sup(pot)}`, 's tg');
+    if (n === 3) { const xg = X(lg(a) + Math.log10(veces)); s += K.c(xg, 73, 5, 'ff') + K.ar(xa, 112, xg, 112, 'lf') + K.t(170, 136, `solo × ${fmt(veces)}: no alcanza al ${b[1]}`, 's tf'); }
+    if (n === 4) s += K.ar(xb, 112, xa, 112, 'lf') + K.t(170, 136, `al revés: ${a[2]} · 10${sup(a[3])} ÷ (${b[2]} · 10${sup(b[3])}) = ${fmt(1 / (veces * 10 ** pot))}`, 's tf');
+    if (n === 5) s += K.ar(xa, 112, xb, 112, 'lo') + K.t(170, 136, `× ${fmt(veces)} y × 10${sup(pot)}: ${fmt(veces * 10 ** pot)} veces`, 's to');
+    return s;
+  };
 
   xpCambia('icf-ma-numeros-1', {
     '^': xpMira('dibujo', 'La curadora del **museo de escalas** ordena sus piezas en una regla donde cada raya es diez veces la anterior.', { dib: reglaMuseo, v: { k: 0, t: '' }, alto: 146 }, [
@@ -79,6 +103,8 @@
       lee: v => `$40\\,000 = ${(40000 / 10 ** (5 - v.c)).toString()} \\cdot 10^{${5 - v.c}}$`,
       dice: v => `La coma corrió ${5 - v.c} lugares a la izquierda.`,
     }, '$40\\,000 = 4 \\cdot 10^4$: cada lugar a la izquierda sube el exponente en uno.'),
+    'Una célula mide': conFigura({ alto: 148, alt: 'Una regla de potencias de diez con la célula entre 10⁻⁵ y 10⁻⁴ m y el grano de arena entre 10⁻⁴ y 10⁻³ m.', dib: escalaFig(['célula', 'célula', 2, -5], ['grano de arena', 'grano', 5, -4]) }, { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 }),
+    'Un glóbulo rojo mide': conFigura({ alto: 148, alt: 'Una regla de potencias de diez con el glóbulo rojo entre 10⁻⁶ y 10⁻⁵ m y la hormiga entre 10⁻³ y 10⁻² m.', dib: escalaFig(['glóbulo rojo', 'glóbulo', 8, -6], ['hormiga', 'hormiga', 4, -3]) }),
     '$': xpMira('dibujo', 'La curadora cerró la sala: cada pieza quedó en su potencia. En la escalera del museo esas fracciones vuelven, cada vez más pequeñas.', { dib: reglaMuseo, v: { k: 5, t: '' }, alto: 146 }, [
       ['Fracción, decimal o potencia: el mismo número se puede escribir de varias formas.', { t: 'mismo número, otra forma' }],
       ['Para comparar, todo a decimal; para lo enorme o lo diminuto, potencias de diez.', { t: 'comparar: a decimal' }],
@@ -167,6 +193,23 @@
     if (v.u) s += K.l(47, 150 - 9 * 3.4, 30 + 5 * 44 + 17, 150 - (9 + 5 * v.d) * 3.4, 'la d');   // las puntas en línea recta
     return s + K.t(30 + 5 * 44 + 17, 150 - (9 + 5 * v.d) * 3.4 - 6, Math.round(9 + 5 * v.d), 'b tg') + rail(K, 40, 300, 192, 5);
   };
+  // Las figuras del examen. La tira: n = 0 solo la tira; 1 los tres primeros dobleces; 2 resalta el tercero; 3 sigue
+  // achicándose hacia cero.
+  const tiraFig = (K, n) => {
+    const x0 = 140, u = 85, ET = ['sin doblar', '1 doblez', '2 dobleces', '3 dobleces', '4 dobleces'];
+    let s = '';
+    const filas = n === 0 ? 1 : n === 3 ? 5 : 4;
+    for (let k = 0; k < filas; k++) {
+      const y = 14 + k * 22, L = 2 / 2 ** k, on = n === 2 && k === 3;
+      s += K.t(14, y + 11, n === 0 ? 'la tira: 2 m' : `${ET[k]}: ${L} m`, on ? 's tg' : 's ta', 'start') + K.r(x0, y, L * u, 14, on ? 'fg' : 'fa', 3);
+    }
+    if (n === 0) s += K.l(x0 + u, 8, x0 + u, 36, 'lf d') + K.t(170, 66, 'se dobla por la mitad, una y otra vez', 's tm');
+    if (n === 2) s += K.t(170, 128, 'tras el tercer doblez: 0.25 m, no 0.5 m', 's tg');
+    if (n === 3) s += K.t(170, 136, 'cada doblez, la mitad: se acerca a 0', 's to');
+    return s;
+  };
+  const tanqueFig = K => K.r(40, 18, 90, 104, 'fa', 6) + K.l(34, 70, 136, 70, 'lf d') + K.ar(85, 124, 85, 140, 'la')
+    + K.t(150, 46, 'hoy: 80 litros', 'b ta', 'start') + K.t(150, 76, 'cada semana se va', 's tm', 'start') + K.t(150, 94, 'la mitad de lo que hay', 's tm', 'start');
   const ronda = (v, K) => {
     let s = K.l(20, 140, 320, 140, 'lm gr');
     for (let n = 1; n <= 4; n++) { const q = 5 * v.r ** (n - 1), h = Math.min(110, q * 1.6), x = 50 + (n - 1) * 66; s += K.r(x, 140 - h, 40, h, n === 4 ? 'fg' : 'fa', 3) + K.t(x + 20, 132 - h, q, 's') + K.t(x + 20, 156, `ronda ${n}`, 's tm'); }
@@ -196,6 +239,8 @@
       manijas: [{ k: 'r', min: 1, max: 5, paso: 1, cara: 'h', en: v => [40 + (v.r - 1) * 65, 186], de: x => (x - 40) / 65 + 1 }],
       lee: v => `$5 \\cdot ${v.r}^3 = ${5 * v.r ** 3}$`, dice: v => `Se multiplica por ${v.r} en cada ronda.`,
     }, 'De la ronda 1 a la 4 hay tres multiplicaciones: $5 \\cdot 2^3 = 40$.'),
+    'Una tira de papel de 2 m': conFigura({ alto: 146, alt: 'Una tira de papel de 2 m que se dobla por la mitad una y otra vez.', dib: tiraFig }, { 0: 1, 1: 2, 2: 1, 3: 3 }),
+    'Un tanque pierde la mitad': conFigura({ alto: 144, alt: 'Un tanque lleno con 80 litros; cada semana se va la mitad de lo que hay.', dib: tanqueFig }),
     '2, 6, 10, 14…': xpHaz('dibujo', 'En la sucesión 2, 6, 10, 14… arrastra cuántos términos sumar hasta que la suma llegue a **72**.', {
       dib: pilas, v: { n: 1 }, alto: 210, metas: { n: 6 },
       manijas: [{ k: 'n', min: 1, max: 9, paso: 1, cara: 'h', en: v => [40 + (v.n - 1) * 32.5, 196], de: x => (x - 40) / 32.5 + 1 }],

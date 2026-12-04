@@ -96,6 +96,9 @@
         manijas: [barra('x', 1, 5.5, -12, 15), barra('y', 2, 5.5, -12, 15)],
         dice: v => (v.x === 9 ? 'Pagó más de lo que tenía: el saldo queda bajo el cero.' : '') },
       'Pagar más de lo que hay deja una deuda: 15 − 24 = −9. Y −9 + 20 = 11.'),
+    'Ahora sales de $1$': xpHaz('fichas', 'Sales de $1$ y llegas a $-5$. Pon en la caja lo que **sumaste**.',
+      { slots: [{ x: 170, y: 28, w: 110, et: 'sumaste' }], fichas: ['−6', '6', '−4', '4', '−5'], meta: ['−6'], alto: 84, pista: 'Cuenta los pasos de 1 a −5 y mira hacia qué lado caminaste.' },
+      'De 1 a −5 se baja 6: $1 + (-6) = -5$. Bajar es sumar un negativo.'),
     '$': xpHaz('dibujo', 'A veces el ascensor se para **entre dos pisos**. Ese medio piso es un número con pedazos: una fracción, la próxima lección. **Déjalo** entre el 1 y el 2.',
       { prepara: 'icf-ma-base-2', dib: edificio(1.5), v: { p: 0 }, metas: { p: 1.5 }, alto: 210, manijas: [{ ...asc, paso: 0.5 }], lee: v => `$${tex(v.p)}$` },
       'Entre dos enteros caben pedazos: medio piso más arriba del 1 es 1.5.'),
@@ -168,6 +171,9 @@
         manijas: [{ k: 'a', min: 1, max: 6, paso: 1, cara: 'h', en: v => [TX(4 * v.a), 73], de: x => (x - 30) / 44 },
           { k: 'b', min: 1, max: 4, paso: 1, cara: 'h', en: v => [TX(6 * v.b), 133], de: x => (x - 30) / 66 }] },
       'El primer múltiplo común de 4 y 6 es 12: ese pedazo sirve para cuartos y sextos a la vez.'),
+    'De un viaje de 28 km': xpHaz('fichas', 'De un viaje de 28 km ya recorriste tres cuartos. Pon cuánto es **un cuarto** y cuánto **llevas**.',
+      { slots: [{ x: 100, y: 28, w: 90, et: 'un cuarto' }, { x: 240, y: 28, w: 90, et: 'llevas' }], fichas: ['7 km', '21 km', '4 km', '12 km', '14 km'], meta: ['7 km', '21 km'], alto: 84, pista: 'Primero reparte el viaje en 4 partes iguales; después toma tres de ellas.' },
+      '$28 \\div 4 = 7$ km es un cuarto, y tres cuartos son $3 \\cdot 7 = 21$ km.'),
     '$': xpHaz('dibujo', 'En la próxima lección las fracciones se escriben con **punto**: un cuarto de kilo es 0.25 kg. **Llena la bolsa** hasta un cuarto de kilo.',
       { prepara: 'icf-ma-base-3', dib: bolsa, v: { k: 0 }, metas: { k: 25 }, alto: 150, manijas: [{ k: 'k', min: 0, max: 100, paso: 5, cara: 'h', en: v => [BX(v.k), 83], de: x => (x - 40) / 2.6 }] },
       'Un cuarto es 25 de cada 100: 0.25.'),
@@ -196,13 +202,6 @@
   const antes = (v, K) => K.t(30, 40, 'antes', 's tm', 'start') + K.r(30, 46, (v.a - 3000) * 0.07, 24, 'fa', 3) + K.t(30 + (v.a - 3000) * 0.07 + 18, 63, `${v.a}`, 's', 'start')
     + K.t(30, 108, 'después de subir 25 %', 's tm', 'start') + K.r(30, 114, 2000 * 0.07, 24, 'fg', 3) + K.t(30 + 2000 * 0.07 + 6, 131, '5000', 's', 'start')
     + K.t(170, 180, `${v.a} · 1.25 = ${tex(v.a * 1.25)}`, 's ta');
-  // Un aumento: la barra del precio y, debajo, el trozo que se le pega, a otra escala (en miles).
-  const aumento = (v, K) => {
-    let h = K.t(30, 34, 'precio: 2 500 mil', 's tm', 'start') + K.r(30, 40, 250, 22, 'fa', 3) + K.r(280, 40, v.a * 0.1, 22, 'fg', 2);
-    h += K.t(60, 96, 'el aumento, de cerca (en miles)', 's tm', 'start') + K.r(60, 104, v.a, 22, 'fg', 3) + K.l(60, 130, 260, 130, 'lm');
-    for (let k = 0; k <= 200; k += 25) h += K.l(60 + k, 130, 60 + k, 134 + (k % 50 ? 0 : 3), 'lm') + (k % 50 ? '' : K.t(60 + k, 150, `${k}`, 's tm'));
-    return h + K.t(170, 176, `nuevo precio: ${2500 + v.a} mil`, 's ta');
-  };
   // Lo que se paga de cada 100 con descuento (prepara la lección de porcentajes).
   const paga = (v, K) => {
     let h = '';
@@ -216,8 +215,8 @@
       'Una mitad son cinco décimos: 0.5. Un decimal es una fracción de 10, 100 o 1 000.'),
     'Un lápiz cuesta 1.8 mil': viejo => ({ ...viejo, texto: viejo.texto.replace('Corre el punto', '**Arrastra el punto**'),
       manijas: viejo.manijas.map(m => ({ k: m.k, min: m.min, max: m.max, paso: m.paso, cara: 'h', en: v => [170 + v.k * 26, 76], de: x => (x - 170) / 26 })) }),
-    'el **factor** que baja': viejo => ({ ...viejo, texto: viejo.texto.replace('Mueve la barra', 'Arrastra la punta de la barra'),
-      manijas: viejo.manijas.map(m => ({ k: m.k, min: m.min, max: m.max, paso: m.paso, cara: 'h', en: v => [70 + v.b * 1.4, 91], de: x => (x - 70) / 1.4 })) }),
+    'el **factor** que baja': xpHaz('cien', 'Un precio se multiplicó por **0.65**. **Pinta** lo que se sigue pagando de cada 100 y mira cuánto bajó.', { meta: 65 },
+      'Multiplicar por 0.65 es pagar 65 de cada 100: el precio bajó 35 %.'),
     'sube 40 %': xpHaz('dibujo', 'Un precio de 100 **sube 40 %** y después **baja 50 %**. **Arrastra cada barra** a lo que vale tras su cambio.',
       { dib: dosCambios(['sube 40 %', 'baja 50 %']), v: { x: 100, y: 100 }, metas: { x: 140, y: 70 }, alto: 180,
         manijas: [{ k: 'x', min: 0, max: 150, paso: 5, cara: 'h', en: v => [SX(v.x), 99], de: x => (x - 40) / 1.7 }, { k: 'y', min: 0, max: 150, paso: 5, cara: 'h', en: v => [SX(v.y), 151], de: x => (x - 40) / 1.7 }],
@@ -227,9 +226,7 @@
       { dib: antes, v: { a: 3500 }, metas: { a: 4000 }, alto: 194, manijas: [{ k: 'a', min: 3000, max: 6000, paso: 250, cara: 'h', en: v => [30 + (v.a - 3000) * 0.07, 58], de: x => 3000 + (x - 30) / 0.07 }],
         dice: v => (v.a === 3750 ? 'Quitarle 25 % a 5 000 no devuelve el precio de antes.' : '') },
       'Para volver se divide entre el factor: 5 000 ÷ 1.25 = 4 000.'),
-    'Un computador de 2 500 000 sube 4 %': xpHaz('dibujo', 'Un computador de 2 500 000 sube 4 %. **Estira el trozo** del aumento, que se ve de cerca y en miles.',
-      { dib: aumento, v: { a: 25 }, metas: { a: 100 }, alto: 188, manijas: [{ k: 'a', min: 0, max: 200, paso: 25, cara: 'h', en: v => [60 + v.a, 115], de: x => x - 60 }],
-        lee: v => `$\\tfrac{${v.a}}{2\\,500} = ${tex(v.a / 2500)}$`, dice: v => (v.a === 25 ? 'Eso es el 1 %: falta.' : v.a === 40 ? 'Eso es 4 mil: el 4 % se saca de 2 500 mil.' : '') },
+    'Un computador de 2 500 000 sube 4 %': xpHaz('cien', 'Un computador de 2 500 000 sube 4 %. **Pinta** el 4 % y mira de cuánto es el aumento.', { meta: 4, total: 2500000 },
       'El 4 % de 2 500 000 es 100 000: el precio nuevo es 2 600 000, o sea, 2 500 000 · 1.04.'),
     '$': xpHaz('dibujo', 'En **Porcentajes y cambios** usarás mucho el factor. Una camisa tiene 20 % de descuento: **pinta** lo que se paga de cada 100.',
       { prepara: 'icf-ma-proporcion-2', dib: paga, v: { k: 0 }, metas: { k: 80 }, alto: 146,

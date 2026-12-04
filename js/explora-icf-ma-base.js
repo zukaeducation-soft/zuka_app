@@ -255,6 +255,74 @@
     return h + K.f(v.e, e + K.t(170, 208, '2(x + 6): dos veces todo', 's tf'));
   };
 
+  // ------------------------------------------------- la figura del problema en «Así lo pregunta el examen» (escena hoja)
+  // Un pozo o el mar: la superficie es el 0. ver[n] = cuántos movimientos dibuja la figura n (con 0 solo se listan).
+  const pozo = o => (K, n) => {
+    const Y = q => 22 + (o.techo - q) * o.u, ver = (o.ver || [0])[n] || 0;
+    let h = K.r(70, Y(0), 252, Y(o.lo) - Y(0) + 8, o.fondo || 'fz', 0) + K.l(62, Y(0), 322, Y(0), 'gr') + K.t(320, Y(0) - 6, o.arriba, 's tm', 'end');
+    for (let q = 0; q >= o.lo; q -= o.cada) h += K.l(64, Y(q), 72, Y(q), 'lm') + K.t(58, Y(q) + 4, sg(q), `s ${q ? 'tm' : 'ta'}`, 'end');
+    let en = o.desde, x = 130;
+    h += K.c(x, Y(en), 7, 'fG') + K.t(x - 12, Y(en) + 4, o.quien, 's ta', 'end');
+    if (!ver) return h + o.movs.map((m, i) => VV.chip(268, Y(o.desde) - 30 + i * 30 - (o.movs.length - 2) * 15, `${m > 0 ? 'sube' : 'baja'} ${Math.abs(m)} m`, 'fc')).join('');
+    o.movs.slice(0, ver).forEach(m => {
+      const x2 = x + 40;
+      h += K.l(x, Y(en), x2, Y(en), 'lm d') + VV.flecha(x2, Y(en), x2, Y(en + m), m > 0 ? 'la gr' : 'lf gr') +
+        K.t(x2 + 7, (Y(en) + Y(en + m)) / 2 + 4, `${m > 0 ? '+' : '−'}${Math.abs(m)}`, `s ${m > 0 ? 'ta' : 'tf'}`, 'start');
+      en += m; x = x2;
+    });
+    return h + K.c(x, Y(en), 5, 'fA') + K.t(x + 30, Y(en) + 4, `${sg(en)} m`, 's', 'start');
+  };
+  // El dinero de Pedro en una barra (miles): 0 los datos, 1 el libro, 2 el tercio del total (trampa), 3 el tercio de lo que quedó.
+  const pedro = (K, n) => {
+    const X = m => 30 + m * 280 / 36, y = 40, H = 32;
+    let h = K.t(170, 24, '36 000 pesos', 's ta') + K.r(X(0), y, X(36) - X(0), H, 'fc', 4);
+    if (n === 2) {
+      for (const m of [12, 24]) h += K.l(X(m), y - 4, X(m), y + H + 4, 'lf d');
+      h += K.r(X(0), y, X(12) - X(0), H, 'ff', 4) + K.t(X(6), y + 21, '12 000', 's') + K.t(170, y + H + 24, 'un tercio de los 36 000: no', 's tf');
+      return h;
+    }
+    for (const m of [9, 18, 27]) h += K.l(X(m), y, X(m), y + H, n === 3 && m > 9 ? 'ls' : 'lm');
+    if (!n) return h + K.t(170, y + H + 24, 'libro: 1/4 · comida: 1/3 de lo que queda', 's tm');
+    h += K.r(X(0), y, X(9) - X(0), H, 'fg', 4) + K.t(X(4.5), y + 21, 'libro', 's');
+    if (n === 1) return h + K.cota(X(9), y + H + 14, X(36), y + H + 14, 'quedan 27 000', 'ta');
+    for (const m of [18, 27]) h += K.l(X(m), y - 4, X(m), y + H + 4, 'la d');
+    return h + K.r(X(9), y, X(18) - X(9), H, 'fa', 4) + K.t(X(13.5), y + 21, 'comida', 's') + K.cota(X(18), y + H + 14, X(36), y + H + 14, 'quedan 18 000', 'to');
+  };
+  // La huerta de 48 m² (una casilla es 1 m²): la mitad con maíz; lo que queda, sin marcar.
+  const huerta = K => {
+    let h = K.t(122, 20, 'maíz: la mitad', 's tg') + K.t(218, 20, 'lo que queda', 's tm');
+    for (let i = 0; i < 48; i++) { const c = i % 8, f = Math.floor(i / 8); h += K.r(74 + c * 24 + 1, 28 + f * 16 + 1, 22, 14, c < 4 ? 'fg' : 'fc', 2); }
+    return h + K.t(170, 146, '48 m² · fríjol: 1/3 de lo que queda', 's tm');
+  };
+  // El precio del televisor: 0 los datos; después, la barra de `factor` con lo que hace cada opción.
+  const tele = (K, n) => {
+    if (n) return factor([{}, { b: 75, t: 'se queda el 75 %' }, { b: 25, t: '× 0.25: solo el descuento' }, { b: 125, t: '× 1.25: así sube' }, { b: 75, t: '1 200 000 · 0.75 = 900 000' }][n], K);
+    let h = K.r(70, 30, 140, 30, 'fa', 4) + K.t(64, 50, 'antes', 's tm', 'end') + K.t(216, 50, '1 200 000', 's', 'start');
+    for (let k = 1; k < 4; k++) h += K.l(70 + 35 * k, 30, 70 + 35 * k, 60, 'lm');
+    return h + K.t(170, 96, 'baja 25 %', 'b tg') + K.t(170, 122, 'cada rayita: 25 %', 's tm');
+  };
+  // El sueldo de antes y el de ahora, con el pedazo que se le suma (sin decir cuánto da).
+  const sueldo = K => K.r(70, 30, 140, 30, 'fa', 4) + K.t(64, 50, 'antes', 's tm', 'end') + K.t(216, 50, '2 000 000', 's', 'start') +
+    K.r(70, 80, 140, 30, 'fc', 4) + K.r(210, 80, 8.4, 30, 'fg', 2) + K.t(64, 100, 'ahora', 's tm', 'end') + K.t(226, 100, '¿?', 'b tg', 'start') +
+    K.t(214, 130, '+6 % del de antes', 's tg');
+  // Lo fijo y lo repetido hasta lo que se pagó. ver[n]: 0 los datos, 1 repartir sin quitar lo fijo, 2 la cuenta buena.
+  const pedido = o => (K, n) => {
+    const X = m => 24 + m * 290 / o.max, y = 40, H = 26, modo = (o.ver || [0])[n] || 0, bloque = (a, cls, et) => K.r(X(a) + 1, y, X(o.cada) - X(0) - 2, H, cls, 3) + (et ? K.t(X(a + o.cada / 2), y - 6, et, 's ta') : ''), corto = o.corto || o.rot;
+    let h = K.l(X(o.total), y - 10, X(o.total), y + H + 6, 'lg d') + K.t(X(o.total) + 4, y - 16, `pagó ${o.rot(o.total)}`, 's tg', 'end');
+    h += K.t(24, y + H + 24, `${o.etF}: ${o.rot(o.fijo)}, una vez`, 's tm', 'start') + K.t(24, y + H + 42, `${o.etC}: ${o.rot(o.cada)} cada uno`, 's tm', 'start');
+    if (modo === 1) {
+      const k = o.total / o.cada;
+      for (let i = 0; i < Math.floor(k); i++) h += bloque(i * o.cada, 'ff');
+      return h + K.r(X(Math.floor(k) * o.cada) + 1, y, X(o.total) - X(Math.floor(k) * o.cada) - 1, H, 'ff d', 3) + K.t(170, y + H + 64, `${o.rot(o.total)} ÷ ${o.rot(o.cada)} = ${String(Math.round(k * 100) / 100)}: sin quitar lo fijo`, 's tf');
+    }
+    h += K.r(X(0), y, X(o.fijo) - X(0), H, 'fz', 3) + K.t(X(o.fijo / 2), y + 17, corto(o.fijo), 's');
+    if (!modo) return h + bloque(o.fijo, 'fa', corto(o.cada)) + K.t(X(o.fijo + o.cada) + 16, y + 18, '…', 'b tm');
+    const k = (o.total - o.fijo) / o.cada;
+    for (let i = 0; i < k; i++) h += bloque(o.fijo + i * o.cada, 'fa', i ? '' : corto(o.cada));
+    return h + K.t(170, y + H + 64, `${o.rot(o.fijo)} + ${k} · ${o.rot(o.cada)} = ${o.rot(o.total)}`, 's to');
+  };
+  const pesos = m => String(Math.round(m * 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+
   // ------------------------------------------------------------------------------------------- 1 · enteros: deber y tener
   xpLec('icf-ma-base-1', [
     ['Subir y bajar',
@@ -325,14 +393,16 @@
         xpHaz('recta', 'Una cava estaba a $-6$ °C y una ventana abierta la dejó en $3$ °C. Lleva la ficha y mide cuánto subió.', { modo: 'distancia', min: -8, max: 8, ancla: -6, desde: -6, meta: 3 }, 'De $-6$ a $3$ hay $3 - (-6) = 9$ grados.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un minero está a 50 m bajo tierra. Sube 20 m y luego baja dos veces 15 m cada vez. Con respecto a la superficie, queda en:', { letras: ABCD, paras: [['−80 m'], ['−45 m'], ['−60 m'], ['60 m']] }, [
-        ['Escribe todo con signo: bajo tierra es −50; subir suma y bajar resta.', {}, '$-50 + 20 = -30$'],
+      xpMira('hoja', 'Un minero está a 50 m bajo tierra. Sube 20 m y luego baja dos veces 15 m cada vez. Con respecto a la superficie, queda en:', { letras: ABCD, paras: [['−80 m'], ['−45 m'], ['−60 m'], ['60 m']],
+        figura: { alto: 170, alt: 'Un pozo de mina con la superficie en 0 y el minero a −50 m; sube 20 m y baja dos veces 15 m.', dib: pozo({ techo: 6, lo: -70, cada: 10, u: 1.8, arriba: 'superficie', desde: -50, quien: 'minero', movs: [20, -15, -15], ver: [0, 1, 2, 3] }) } }, [
+        ['Escribe todo con signo: bajo tierra es −50; subir suma y bajar resta.', { fig: 1 }, '$-50 + 20 = -30$'],
         ['La A olvidó la subida: −50 − 30 = −80.', { luz: [0], nota: { 0: 'sin la subida' } }],
-        ['Bajar dos veces 15 es bajar 30. La B baja una sola vez.', { luz: [1], nota: { 1: 'una sola bajada' } }],
+        ['Bajar dos veces 15 es bajar 30. La B baja una sola vez.', { luz: [1], nota: { 1: 'una sola bajada' }, fig: 2 }],
         ['La D olvidó el signo: 60 m sería por encima del suelo.', { luz: [3], nota: { 3: 'sin signo' } }],
-        ['−30 − 30 = −60. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$-50 + 20 - 2 \\cdot 15 = -60$'],
+        ['−30 − 30 = −60. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 3 }, '$-50 + 20 - 2 \\cdot 15 = -60$'],
       ], 'Escribe cada movimiento con su signo y haz uno a la vez; las bajadas repetidas se multiplican.'),
-      xpHaz('hoja', 'Un pez está en $-12$ m. Sube 5 m y luego baja 9 m. Toca dónde queda.', { modo: 'toca', letras: ABCD, meta: [3], paras: [['−26 m'], ['2 m'], ['−8 m'], ['−16 m']], pista: 'Subir acerca al cero y bajar aleja. Haz un movimiento a la vez.' }, '$-12 + 5 = -7$ y $-7 - 9 = -16$ m.')],
+      xpHaz('hoja', 'Un pez está en $-12$ m. Sube 5 m y luego baja 9 m. Toca dónde queda.', { modo: 'toca', letras: ABCD, meta: [3], paras: [['−26 m'], ['2 m'], ['−8 m'], ['−16 m']], pista: 'Subir acerca al cero y bajar aleja. Haz un movimiento a la vez.',
+        figura: { alto: 170, alt: 'El mar con la superficie en 0 y un pez a −12 m; sube 5 m y luego baja 9 m.', dib: pozo({ techo: 3, lo: -16, cada: 4, u: 7, arriba: 'superficie', desde: -12, quien: 'pez', movs: [5, -9] }) } }, '$-12 + 5 = -7$ y $-7 - 9 = -16$ m.')],
     cierre: 'El signo dice el lado; sumar mueve, restar va al revés, multiplicar repite y una diferencia cuenta los dos tramos.',
   });
 
@@ -396,14 +466,16 @@
         xpHaz('barras', 'Quedaron 24 naranjas y se regalan dos tercios de ellas. Marca lo regalado.', { meta: [2, 3], d: 3, total: 24 }, 'Cada tercio son 8: se regalan $\\tfrac23 \\text{ de } 24 = 16$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pedro tiene 36 000 pesos. Gasta un cuarto en un libro y luego un tercio de lo que le queda en comida. ¿Cuánto le queda?', { letras: ABCD, paras: [['9 000'], ['15 000'], ['18 000'], ['27 000']] }, [
-        ['Un cuarto de 36 000 son 9 000: después del libro quedan 27 000.', {}, '$36\\,000 - 9\\,000 = 27\\,000$'],
+      xpMira('hoja', 'Pedro tiene 36 000 pesos. Gasta un cuarto en un libro y luego un tercio de lo que le queda en comida. ¿Cuánto le queda?', { letras: ABCD, paras: [['9 000'], ['15 000'], ['18 000'], ['27 000']],
+        figura: { alto: 120, alt: 'Una barra de 36 000 pesos partida en cuartos: un cuarto para el libro y un tercio de lo que queda para la comida.', dib: pedro } }, [
+        ['Un cuarto de 36 000 son 9 000: después del libro quedan 27 000.', { fig: 1 }, '$36\\,000 - 9\\,000 = 27\\,000$'],
         ['La D se queda ahí: olvidó la comida.', { luz: [3], nota: { 3: 'falta un gasto' } }],
-        ['La B saca el tercio de los 36 000, no de lo que quedaba.', { luz: [1], nota: { 1: 'tercio del total' } }],
-        ['La A es lo que costó la comida, no lo que le queda.', { luz: [0], nota: { 0: 'lo gastado' } }],
+        ['La B saca el tercio de los 36 000, no de lo que quedaba.', { luz: [1], nota: { 1: 'tercio del total' }, fig: 2 }],
+        ['La A es lo que costó la comida, no lo que le queda.', { luz: [0], nota: { 0: 'lo gastado' }, fig: 3 }],
         ['Un tercio de 27 000 son 9 000: quedan 18 000. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$27\\,000 - 9\\,000 = 18\\,000$'],
       ], 'Haz un gasto a la vez y fíjate de qué cantidad se saca cada fracción.'),
-      xpHaz('hoja', 'Una huerta de 48 m² siembra la mitad con maíz y un tercio de lo que queda con fríjol. Toca cuántos m² tienen fríjol.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['16 m²'], ['8 m²'], ['24 m²'], ['4 m²']], pista: 'El tercio se saca de lo que quedó sin maíz, no de los 48.' }, 'Sin maíz quedan 24 m² y un tercio de 24 son 8 m².')],
+      xpHaz('hoja', 'Una huerta de 48 m² siembra la mitad con maíz y un tercio de lo que queda con fríjol. Toca cuántos m² tienen fríjol.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['16 m²'], ['8 m²'], ['24 m²'], ['4 m²']], pista: 'El tercio se saca de lo que quedó sin maíz, no de los 48.',
+        figura: { alto: 156, alt: 'Una huerta de 48 casillas de 1 m²: la mitad sembrada con maíz y la otra mitad sin sembrar.', dib: huerta } }, 'Sin maíz quedan 24 m² y un tercio de 24 son 8 m².')],
     cierre: 'Una fracción parte en iguales; con pedazos del mismo tamaño se compara y se suma, y «de lo que queda» se saca de lo que quedó.',
   });
 
@@ -467,14 +539,16 @@
         xpHaz('fichas', 'Tras subir 25 %, un pasaje quedó en 5 000. Pon el factor y el precio de antes.', { slots: fila('factor', 'antes'), fichas: ['1.25', '4 000', '0.75', '3 750', '1.025'], meta: ['1.25', '4 000'], alto: 96, pista: 'Subir 25 % es multiplicar por 1.25. Para volver, divide entre ese factor.' }, '$5\\,000 \\div 1.25 = 4\\,000$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un televisor costaba 1 200 000 pesos y bajó 25 %. ¿Cuál cuenta da el precio nuevo?', { letras: ABCD, paras: [['1 200 000 · 0.25'], ['1 200 000 − 25'], ['1 200 000 · 0.75'], ['1 200 000 · 1.25']] }, [
-        ['Bajar 25 % es quedarse con el 75 % del precio.', {}, '$100\\,\\% - 25\\,\\% = 75\\,\\%$'],
-        ['La A calcula solo el descuento: 300 000.', { luz: [0], nota: { 0: 'solo el descuento' } }],
+      xpMira('hoja', 'Un televisor costaba 1 200 000 pesos y bajó 25 %. ¿Cuál cuenta da el precio nuevo?', { letras: ABCD, paras: [['1 200 000 · 0.25'], ['1 200 000 − 25'], ['1 200 000 · 0.75'], ['1 200 000 · 1.25']],
+        figura: { alto: 140, alt: 'La barra del precio de antes, 1 200 000, partida en cuartos de 25 %; el precio baja 25 %.', dib: tele } }, [
+        ['Bajar 25 % es quedarse con el 75 % del precio.', { fig: 1 }, '$100\\,\\% - 25\\,\\% = 75\\,\\%$'],
+        ['La A calcula solo el descuento: 300 000.', { luz: [0], nota: { 0: 'solo el descuento' }, fig: 2 }],
         ['La B resta 25 pesos: un porcentaje no se resta como número suelto.', { luz: [1], nota: { 1: 'resta 25' } }],
-        ['La D sube el precio en vez de bajarlo.', { luz: [3], nota: { 3: 'sube' } }],
-        ['La C multiplica por 0.75: 900 000. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$1\\,200\\,000 \\cdot 0.75 = 900\\,000$'],
+        ['La D sube el precio en vez de bajarlo.', { luz: [3], nota: { 3: 'sube' }, fig: 3 }],
+        ['La C multiplica por 0.75: 900 000. Es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 4 }, '$1\\,200\\,000 \\cdot 0.75 = 900\\,000$'],
       ], 'Bajar un porcentaje es multiplicar por lo que queda; subirlo, por 1 más el cambio.'),
-      xpHaz('hoja', 'Un sueldo de 2 000 000 sube 6 %. Toca el sueldo nuevo.', { modo: 'toca', letras: ABCD, meta: [0], paras: [['2 120 000'], ['2 006 000'], ['120 000'], ['2 600 000']], pista: 'Subir 6 % es multiplicar por 1.06. Ojo: 6 % es 0.06, no 0.6.' }, '$2\\,000\\,000 \\cdot 1.06 = 2\\,120\\,000$.')],
+      xpHaz('hoja', 'Un sueldo de 2 000 000 sube 6 %. Toca el sueldo nuevo.', { modo: 'toca', letras: ABCD, meta: [0], paras: [['2 120 000'], ['2 006 000'], ['120 000'], ['2 600 000']], pista: 'Subir 6 % es multiplicar por 1.06. Ojo: 6 % es 0.06, no 0.6.',
+        figura: { alto: 140, alt: 'La barra del sueldo de antes, 2 000 000, y la de ahora, con un pedacito más del 6 % del de antes.', dib: sueldo } }, '$2\\,000\\,000 \\cdot 1.06 = 2\\,120\\,000$.')],
     cierre: 'Correr el punto multiplica o divide por 10; un porcentaje es un decimal y subir o bajar es multiplicar por un factor.',
   });
 
@@ -538,14 +612,16 @@
         xpHaz('fichas', '«El triple de un número, menos 4, da 26.» Pon la ecuación y el número.', { slots: fila('ecuación', 'número'), fichas: ['3x − 4 = 26', '3(x − 4) = 26', '10', '12', '22'], meta: ['3x − 4 = 26', '10'], alto: 96, pista: 'Primero el triple y después se quitan 4. Para deshacer: suma 4 y reparte entre 3.' }, '$3x - 4 = 26$, $3x = 30$ y $x = 10$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una tienda cobra 4 000 pesos de domicilio y 2 500 por cada libra de arroz. Un pedido costó 19 000. ¿Cuántas libras se pidieron?', { letras: ABCD, paras: [['7.6'], ['6'], ['9.2'], ['15 000']] }, [
+      xpMira('hoja', 'Una tienda cobra 4 000 pesos de domicilio y 2 500 por cada libra de arroz. Un pedido costó 19 000. ¿Cuántas libras se pidieron?', { letras: ABCD, paras: [['7.6'], ['6'], ['9.2'], ['15 000']],
+        figura: { alto: 140, alt: 'Una barra hasta los 19 000 pagados: el domicilio de 4 000 y libras de 2 500 una tras otra.', dib: pedido({ fijo: 4, cada: 2.5, total: 19, max: 20, rot: pesos, etF: 'domicilio', etC: 'libras', ver: [0, 1, 2] }) } }, [
         ['La cuenta es 4 000 + 2 500 L = 19 000: el domicilio se paga una sola vez.', {}, '$4\\,000 + 2\\,500L = 19\\,000$'],
-        ['La A divide 19 000 entre 2 500 sin quitar el domicilio.', { luz: [0], nota: { 0: 'sin quitar' } }],
-        ['La C suma el domicilio en vez de quitarlo.', { luz: [2], nota: { 2: 'suma' } }],
+        ['La A divide 19 000 entre 2 500 sin quitar el domicilio.', { luz: [0], nota: { 0: 'sin quitar' }, fig: 1 }],
+        ['La C suma el domicilio en vez de quitarlo.', { luz: [2], nota: { 2: 'suma' }, fig: 0 }],
         ['La D quitó el domicilio, pero olvidó repartir entre 2 500.', { luz: [3], nota: { 3: 'sin dividir' } }],
-        ['19 000 − 4 000 = 15 000 y 15 000 ÷ 2 500 = 6. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$L = 6$'],
+        ['19 000 − 4 000 = 15 000 y 15 000 ÷ 2 500 = 6. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 2 }, '$L = 6$'],
       ], 'Escribe la ecuación con lo fijo y lo que se repite; después quita lo fijo y reparte.'),
-      xpHaz('hoja', 'Una academia cobra 50 mil de inscripción y 80 mil por mes. Alguien pagó 370 mil. Toca cuántos meses.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['5'], ['4.6'], ['4'], ['320']], pista: 'Quita primero la inscripción, que se paga una vez; después reparte entre lo de cada mes.' }, '$370 - 50 = 320$ y $320 \\div 80 = 4$ meses.')],
+      xpHaz('hoja', 'Una academia cobra 50 mil de inscripción y 80 mil por mes. Alguien pagó 370 mil. Toca cuántos meses.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['5'], ['4.6'], ['4'], ['320']], pista: 'Quita primero la inscripción, que se paga una vez; después reparte entre lo de cada mes.',
+        figura: { alto: 140, alt: 'Una barra hasta los 370 mil pagados: la inscripción de 50 mil y un primer mes de 80 mil; los demás meses no se ven.', dib: pedido({ fijo: 50, cada: 80, total: 370, max: 400, rot: m => `${m} mil`, corto: m => `${m}`, etF: 'inscripción', etC: 'meses' }) } }, '$370 - 50 = 320$ y $320 \\div 80 = 4$ meses.')],
     cierre: 'Una letra es un número que falta; la cuenta va por capas y para despejar se deshace al revés, igual a los dos lados.',
   });
 }

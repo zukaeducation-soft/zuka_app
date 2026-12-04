@@ -418,8 +418,10 @@ xpCambia('icf-ma-proporcion-1', {
   'Mueve el punto y escribe': simHaz('pr-cinta', 'Multiplicar por 100 corre el punto dos lugares. Estira la cinta hasta **2.5 m** y mira los centímetros.', { mueve: ['m'], hasta: (c, v) => v.m === 2.5, sol: { m: 2.5 } }, 'Por 10, por 100 o por 1 000: el punto corre a la derecha tantos lugares como ceros.'),
   'Pasa **3.5 m**': simHaz('pr-cinta', 'El cartógrafo mide con una cinta. Estírala hasta que marque **350 cm** y mira cuántos metros son.', { mueve: ['m'], hasta: (c, v) => v.m === 3.5, sol: { m: 3.5 } }, 'Un metro tiene 100 cm: de metros a centímetros se multiplica por 100.'),
   'Reparte 60 en razón 1 : 4': simHaz('pr-reparto', 'Reparte **60** en razón **1 : 4**: pon el corte de la barra.', { v: { a: 1, b: 4, T: 60, c: 0 }, mueve: ['c'], hasta: (c, v) => v.c === 12, sol: { c: 12 } }, 'Para repartir en razón a : b se cuentan a + b partes iguales y se halla cuánto vale una.'),
-  'Una limonada lleva **6** vasos': simHaz('pr-reparto', 'Una limonada lleva **6** vasos de agua por cada **5** de jugo y hacen falta **55** vasos. Corta: agua a la izquierda.', { v: { a: 6, b: 5, T: 55, c: 0 }, mueve: ['c'], hasta: (c, v) => v.c === 30, sol: { c: 30 } }, 'Con el total se cuentan las partes: 55 entre 11 partes da 5 por parte.'),
-  'Se reparten **70** kilómetros': simHaz('pr-reparto', 'Con tres partes el primer corte separa una de las otras dos. Reparte **70** en **2 : 3 : 5**: la primera contra las demás va **2 : 8**.', { v: { a: 2, b: 8, T: 70, c: 0 }, mueve: ['c'], hasta: (c, v) => v.c === 14, sol: { c: 14 } }, 'Con tres partes se cuentan todas (2 + 3 + 5 = 10) y cada corte cae en múltiplos de una parte.'),
+  'Una limonada lleva **6** vasos': simHaz('pr-reparto', 'Una limonada lleva **6** vasos de agua por cada **5** de jugo y hacen falta **55** vasos. Corta: agua a la izquierda.', { v: { a: 6, b: 5, T: 55, c: 0 }, mueve: ['c'], hasta: (c, v) => v.c === 30, sol: { c: 30 },
+    predice: { q: 'Con 55 vasos en razón 6 : 5, cada parte vale…', ops: ['5 vasos', '11 vasos', '6 vasos'], bien: 0, porque: 'Son 6 + 5 = 11 partes iguales: 55 ÷ 11 = 5 vasos cada una, y el agua lleva 6 partes.' } }, 'Con el total se cuentan las partes: 55 entre 11 partes da 5 por parte.'),
+  'Se reparten **70** kilómetros': simHaz('pr-reparto', 'Con tres partes el primer corte separa una de las otras dos. Reparte **70** en **2 : 3 : 5**: la primera contra las demás va **2 : 8**.', { v: { a: 2, b: 8, T: 70, c: 0 }, mueve: ['c'], hasta: (c, v) => v.c === 14, sol: { c: 14 },
+    predice: { q: 'Para repartir 70 en razón 2 : 3 : 5, una parte vale…', ops: ['7', '35', '10'], bien: 0, porque: 'Son 2 + 3 + 5 = 10 partes iguales: cada una vale 70 ÷ 10 = 7.' } }, 'Con tres partes se cuentan todas (2 + 3 + 5 = 10) y cada corte cae en múltiplos de una parte.'),
   '**Fer** puso **20** mil': simHaz('pr-receta', 'La receta va **2** de harina por **3** de leche. Ya echaste **10** tazas de harina: multiplica la receta hasta igualarlas y lee la leche.', { mueve: ['k'], hasta: (c, v) => v.k === 5, sol: { k: 5 } }, 'Si conoces una parte, cuentas cuántas veces cabe su número de la razón y multiplicas las otras.'),
   'Plano 1 : 50': simHaz('pr-plano', 'Plano a escala **1 : 50**. Una puerta mide **2 m** de alto: dibújala con su altura en el plano.', { mueve: ['cm'], hasta: (c, v) => v.cm === 4, sol: { cm: 4 } }, 'En escala 1 : 50, cada centímetro del plano son 50 cm de verdad: medio metro.'),
   'Escala **1 : 40 000**': simHaz('pr-plano', 'Otro plano, ahora a escala **1 : 25**. La misma puerta de **2 m**: dibújala con su altura en este plano.', { v: { esc: 25, real: 200, cm: 0 }, mueve: ['cm'], hasta: (c, v) => v.cm === 8, sol: { cm: 8 } }, 'Medida real = medida del dibujo × la escala; al revés se divide: 200 ÷ 25 = 8 cm.'),
@@ -533,6 +535,98 @@ prCapitulo('icf-ma-proporcion-4', 'Paso a paso: salir más tarde', 'Trabajar jun
       predice: { q: 'Abiertas las dos, ¿cuánto tardan?', ops: ['9 horas: 3 + 6', 'Menos de 3 horas', '4.5 horas: el promedio'], bien: 1, porque: 'En una hora llenan 1/3 + 1/6 = 1/2 del tanque: tardan 2 horas.' } },
     'En una hora llenan $\\tfrac13 + \\tfrac16 = \\tfrac12$ del tanque: el tanque entero, en 2 horas.'),
 ]);
+
+// «Así lo pregunta el examen»: la figura del problema en la hoja (figura.dib(K, n)), con las piezas de las escenas del mundo. Muestra
+// los datos del enunciado; en la muestra, `fig` en un momento resalta el dato del que habla. En «Tu turno» no delata la opción.
+const PRF = (() => {
+  const gente = (K, x, y, cls = 'fA') => K.c(x, y - 15, 4, cls) + K.r(x - 4, y - 10, 8, 10, cls, 3);
+  const carro = (K, x, y, cls = 'fA') => K.r(x - 15, y - 9, 30, 10, cls, 3) + K.r(x - 8, y - 15, 16, 7, cls, 3) + K.c(x - 8, y + 2, 3.5, 'fk') + K.c(x + 8, y + 2, 3.5, 'fk');
+  const bandera = (K, x, y, cls = 'fG') => K.l(x, y, x, y - 26, '') + K.p([[x, y - 26], [x + 15, y - 21], [x, y - 15]], cls);
+  const regla = (K, X, y, n) => { let s = K.l(X(0), y, X(n), y, 'lm'); for (let c = 0; c <= n; c++) s += K.l(X(c), y - 6, X(c), y, 'lm') + K.t(X(c), y + 15, c, 's tm'); return s + K.t(X(n) + 10, y + 15, 'cm', 's tm', 'start'); };
+  // Lección 1, muestra: dos parques en el mapa, la regla y la escala. 1 · un centímetro del mapa; 2 · la escalera de unidades.
+  const mapa = (K, n) => {
+    const X = c => 52 + c * 38;
+    let s = K.r(8, 6, 324, 122, 'fc', 6) + K.pl([[184, 8], [174, 40], [190, 70], [182, 90]], 'la d') + K.t(22, 28, 'escala 1 : 20 000', 's ta', 'start');
+    s += K.l(X(0), 70, X(6), 70, 'lm d') + [0, 6].map(c => K.c(X(c), 70, 9, 'fG') + K.t(X(c), 52, 'parque', 's tg')).join('');
+    s += regla(K, X, 104, 6);
+    if (n === 1) s += K.l(X(0), 99, X(1), 99, 'la gr') + K.t(170, 150, '1 cm del mapa = 20 000 cm de verdad', 's ta');
+    if (n === 2) s += K.t(60, 154, 'cm', 's ta') + K.ar(76, 150, 150, 150, 'lm') + K.t(113, 142, '÷ 100', 's tm') + K.t(170, 154, 'm', 's ta')
+      + K.ar(184, 150, 262, 150, 'lm') + K.t(223, 142, '÷ 1 000', 's tm') + K.t(280, 154, 'km', 's ta');
+    return s;
+  };
+  // Lección 1, «Tu turno»: el plano de una pieza a escala 1 : 200 y la pared que mide 4.5 cm en la regla.
+  const plano = K => {
+    const X = c => 40 + c * 40;
+    let s = K.r(X(0), 30, X(4.5) - X(0), 70, 'fc', 0) + K.pl([[X(0), 30], [X(4.5), 30], [X(4.5), 100], [X(0), 100], [X(0), 30]], 'gr');
+    s += K.l(X(0), 100, X(4.5), 100, 'la gr') + K.t((X(0) + X(4.5)) / 2, 90, '4.5 cm', 's ta') + K.t(236, 26, 'plano 1 : 200', 's tm', 'start');
+    return s + regla(K, X, 124, 5);
+  };
+  // Lección 2: tres barras de precio (o de salario). n = 1 · los valores de verdad; 2 · lo que daría sumar los porcentajes.
+  const barras = (K, filas, vals, n) => {
+    const x0 = 40, w = x => x * 2.2;
+    let s = '';
+    filas.forEach((et, i) => {
+      const y = 28 + i * 42;
+      s += K.t(x0, y - 6, et, 's tm', 'start');
+      if (!i || (n && vals)) s += K.r(x0, y, w(i ? vals[i] : 100), 20, i ? 'fa' : 'fG', 3) + (vals && n ? K.t(x0 + w(i ? vals[i] : 100) + 6, y + 15, `${simMil(vals[i] * 1000)}`, 's', 'start') : '');
+      else s += K.r(x0, y, w(100), 20, 'fc', 3) + K.t(x0 + w(50), y + 15, '?', 's tm');
+    });
+    if (n === 2) s += K.l(x0 + w(50), 68, x0 + w(50), 92, 'lf d') + K.l(x0 + w(50), 110, x0 + w(50), 134, 'lf d') +K.t(x0 + w(50), 150, 'si se sumaran: 50 000', 's tf');
+    return s;
+  };
+  // Lección 3, muestra: 4 pintores en 6 horas y 8 pintores en ? horas. 1 · las 12 horas de Sofía; 2 · el mismo trabajo, en 3 horas.
+  const pintores = (K, n) => {
+    const u = 13, x0 = 140, celdas = (y, k, cls) => Array.from({ length: k }, (_, i) => K.r(x0 + i * u, y, u - 2, 14, cls, 2)).join('');
+    let s = K.t(20, 22, '4 pintores', 's tm', 'start') + K.t(20, 80, '8 pintores', 's tm', 'start');
+    for (let i = 0; i < 4; i++) s += gente(K, 26 + i * 14, 58);
+    for (let i = 0; i < 8; i++) s += gente(K, 26 + i * 14, 116, 'fG');
+    s += celdas(44, 6, 'fg') + K.t(x0 + 6 * u + 4, 55, '6 h', 's ta', 'start');
+    if (n === 1) s += celdas(102, 12, 'fc') + K.t(x0 + 12 * u + 4, 113, '12 h', 's tf', 'start') + K.t(170, 146, 'con más pintores, ¿más horas?', 's tf');
+    else if (n === 2) s += celdas(102, 3, 'fg') + K.t(x0 + 3 * u + 4, 113, '3 h', 's to', 'start') + K.t(170, 146, '4 · 6 = 24 = 8 · 3', 's ta');
+    else s += K.t(x0 + 4, 113, '? h', 's tm', 'start');
+    return s;
+  };
+  // Lección 3, «Tu turno»: el mismo camino a 60 km/h en 3 horas y a 90 km/h en ? horas.
+  const camino = K => [[50, 'fA', '60 km/h · 3 h'], [112, 'fG', '90 km/h · ? h']].map(([y, cls, et]) =>
+    K.t(30, y - 24, et, 's tm', 'start') + K.r(24, y - 4, 286, 16, 'fz', 4) + K.l(30, y + 4, 304, y + 4, 'ls d') + carro(K, 46, y + 2, cls) + bandera(K, 312, y + 12)).join('');
+  // Lección 4, muestra: el bus de A a B a 60 km/h, que sale a las 6:00. 1 · lo que no se sabe: cuántos km hay.
+  const bus = (K, n) => {
+    let s = K.r(30, 70, 280, 24, 'fz', 4) + K.l(36, 82, 304, 82, 'ls d') + K.c(30, 82, 7, 'fG') + K.c(310, 82, 7, 'fG') + K.t(30, 112, 'A', 's') + K.t(310, 112, 'B', 's');
+    s += carro(K, 66, 84, 'fA') + K.t(66, 60, '60 km/h', 's ta') + K.c(170, 34, 13, 'fc') + K.l(170, 34, 170, 43, 'la') + K.l(170, 34, 170, 24, 'lm') + K.c(170, 34, 1.6, 'fk') + K.t(190, 38, 'sale a las 6:00', 's tm', 'start');
+    if (n === 1) s += K.cota(30, 126, 310, 126, '¿cuántos km hay de A a B?', 'tf');
+    return s;
+  };
+  // Lección 4, «Tu turno»: 500 000 pesos de un lado y los dólares que se reciben del otro.
+  const billetes = K => {
+    let s = '';
+    for (let i = 0; i < 6; i++) s += K.r(34, 92 - i * 10, 84, 9, 'fg', 2);
+    for (let i = 0; i < 3; i++) s += K.r(226, 92 - i * 10, 76, 9, 'fc', 2);
+    return s + K.t(76, 120, '500 000 pesos', 's tg') + K.ar(132, 70, 208, 70, 'lm') + K.t(264, 52, '?', 'b tm') + K.t(264, 120, '¿cuántos dólares?', 's ta');
+  };
+  return { mapa, plano, barras, pintores, camino, bus, billetes };
+})();
+// Pone la figura en la muestra (en `en`) y marca los momentos que la redibujan; en «Tu turno», en el paso.
+const prFig = (figura, fig = {}) => viejo => (viejo.tipo === 'muestra'
+  ? { ...viejo, en: { ...viejo.en, figura }, momentos: viejo.momentos.map((m, i) => (fig[i] ? { ...m, fig: fig[i] } : m)) }
+  : { ...viejo, figura });
+xpCambia('icf-ma-proporcion-1', {
+  'dos parques quedan a 6 cm': prFig({ alto: 164, alt: 'Mapa con dos parques a 6 cm en la regla y la escala 1 : 20 000.', dib: PRF.mapa }, { 0: 1, 3: 2 }),
+  'una pared mide 4.5 cm': prFig({ alto: 148, alt: 'Plano a escala 1 : 200 con una pared que mide 4.5 cm en la regla.', dib: PRF.plano }),
+});
+xpCambia('icf-ma-proporcion-2', {
+  'Pedro dice que en total': prFig({ alto: 158, alt: 'El precio, el precio después de rebajar 30 % y después de rebajar otro 20 %.',
+    dib: (K, n) => PRF.barras(K, ['precio', 'después de − 30 %', 'después de − 20 % del rebajado'], [100, 70, 56], n) }, { 1: 1, 3: 2, 5: 1 }),
+  'Juan dice que en total': prFig({ alto: 130, alt: 'El salario, después de subir 10 % un año y después de subir otro 10 %.',
+    dib: K => PRF.barras(K, ['salario', 'año 1: + 10 %', 'año 2: + 10 % más'], null, 0) }),
+});
+xpCambia('icf-ma-proporcion-3', {
+  'Sofía calcula para 8': prFig({ alto: 156, alt: 'Cuatro pintores tardan 6 horas; ocho pintores, ? horas.', dib: PRF.pintores }, { 1: 1, 4: 2 }),
+  'Leo calcula a 90': prFig({ alto: 136, alt: 'El mismo camino a 60 km/h en 3 horas y a 90 km/h en ? horas.', dib: PRF.camino }),
+});
+xpCambia('icf-ma-proporcion-4', {
+  'cuánto tarda un bus de A a B': prFig({ alto: 152, alt: 'Un bus en la vía de A a B, a 60 km/h, que sale a las 6:00.', dib: PRF.bus }, { 1: 1 }),
+  'cuántos dólares se reciben por 500 000': prFig({ alto: 132, alt: 'Billetes de 500 000 pesos y una pila de dólares que no se sabe.', dib: PRF.billetes }),
+});
 
 // Los ejercicios nuevos, cada uno detrás del capítulo que lo prepara.
 EXPLORA['icf-ma-proporcion-1'].practica = {

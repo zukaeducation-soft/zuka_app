@@ -137,13 +137,20 @@
       lee: v => `$100 \\cdot ${v.h} = ${100 * v.h}$ cm³`, dice: () => 'Cada centímetro de alto guarda una capa de cien.', pista: 'Un litro son mil centímetros cúbicos; reparte entre la base.',
     }, 'Un litro es un cubo de 10 cm de lado: mil centímetros cúbicos.'),
     'Cada capa es de 4 por 3. Apila': mano('v', v => [178.66, 142 - 20 * v.c], (x, y) => (142 - y) / 20),
-    'Una caja tiene fondo de **5 por 5**': xpHaz('dibujo', 'Una caja tiene fondo de **5 por 6** cubitos y debe llevar **120**. Apila las capas.', {
-      dib: (v, K) => K.caja([170, 220], 10, 5, 6, v.c, 'fa') + K.t(24, 40, `${30 * v.c} cubitos`, 'ta', 'start'),
-      v: { c: 1 }, metas: { c: 4 }, alto: 232,
-      manijas: [{ k: 'c', min: 1, max: 8, paso: 1, cara: 'v', en: v => [isoX([170, 220], 10, 5), 200 - v.c * 10], de: (x, y) => (200 - y) / 10 }],
-      lee: v => `$30 \\cdot ${v.c} = ${30 * v.c}$`, dice: () => 'Cada capa tiene treinta.', pista: 'Halla cuántos cubitos tiene una capa y cuántas capas caben en el total.',
-    }, 'Capas que faltan: el total repartido entre los cubitos de una capa.'),
-    'Un vaso de **radio 4** debe tener': mano('v', v => [170, 140 - 13 * v.h], (x, y) => (140 - y) / 13),
+    // Pregunta inversa: las capas ya están puestas; lo que falta es el fondo.
+    'Una caja tiene fondo de **5 por 5**': xpHaz('dibujo', 'Una caja de **4 capas** debe llevar **120** cubitos y su fondo tiene **5** de frente. Arrastra el fondo hacia atrás hasta que quepan.', {
+      dib: (v, K) => K.caja([200, 220], 10, 5, v.b, 4, 'fa') + K.t(24, 40, `${20 * v.b} cubitos`, 'ta', 'start') + K.t(24, 60, `fondo 5 por ${v.b}`, 's tg', 'start'),
+      v: { b: 2 }, metas: { b: 6 }, alto: 232,
+      manijas: [{ k: 'b', min: 1, max: 9, paso: 1, cara: 'h', en: v => XPK.iso([200, 220], 10, 0, v.b, 0), de: x => (200 - x) / (10 * 0.866) }],
+      lee: v => `$5 \\cdot ${v.b} \\cdot 4 = ${20 * v.b}$`, dice: () => 'Cada fila del fondo, en las 4 capas, suma veinte.', pista: 'Reparte los cubitos entre las capas: eso es una capa. Luego mira cuántas filas de 5 tiene.',
+    }, 'Si faltan el largo o el ancho, se reparte el volumen entre lo que sí se sabe: aquí, 120 entre 4 capas y entre 5.'),
+    // Pregunta inversa: la altura está dada; se busca el radio (otro mando del mismo vaso).
+    'Un vaso de **radio 4** debe tener': xpHaz('dibujo', 'Un vaso de **5 de alto** debe tener **80π** de volumen. Arrastra el borde de su base hasta el **radio** que necesita.', {
+      dib: (v, K) => { const R = v.r * 13, yb = 176, H = 65, yt = yb - H, el = (y, cls) => `<ellipse class="xf ${cls}" cx="150" cy="${y}" rx="${R}" ry="${N(R * 0.3)}"/>`; return el(yb, 'fa') + K.r(150 - R, yt, 2 * R, H, 'fc', 0) + el(yt, 'fc') + K.l(150 - R, yt, 150 - R, yb, 'lm') + K.l(150 + R, yt, 150 + R, yb, 'lm') + K.l(150, yb, 150 + R, yb, 'lg gr') + K.t(150 + R / 2, yb + 20, `r = ${v.r}`, 's tg') + K.t(150 - R - 8, yt + H / 2 + 4, 'alto 5', 's tm', 'end') + K.r(240, 20, 90, 44, 'fc', 6) + K.t(285, 37, `base ${v.r * v.r}π`, 's tg') + K.t(285, 55, `vaso ${5 * v.r * v.r}π`, 's ta'); },
+      v: { r: 1 }, metas: { r: 4 }, alto: 214,
+      manijas: [{ k: 'r', min: 1, max: 6, paso: 1, cara: 'h', en: v => [150 + v.r * 13, 176], de: x => (x - 150) / 13 }],
+      lee: v => `$\\pi \\cdot ${v.r}^2 \\cdot 5 = ${5 * v.r * v.r}\\pi$`, dice: () => 'Primero piensa cuánto debe medir la base.', pista: 'Reparte el volumen entre la altura: eso mide la base. Después busca el radio que al cuadrado da ese número.',
+    }, 'Volumen entre altura da la base; y de la base, π r², sale el radio.'),
     'Vacía **un** cono lleno en un cilindro': mano('v', v => [235, 125 - 5 * v.n], (x, y) => (125 - y) / 5),
     'Una pirámide de base cuadrada de lado **5**': xpHaz('dibujo', 'Una pirámide de base cuadrada de lado **6** debe tener volumen **84**. Sube su punta.', {
       dib: (v, K) => { const H = v.h * 15; return K.r(128, 210 - H, 84, H, 'fn d', 0) + K.p([[128, 210], [212, 210], [170, 210 - H]], 'fa') + K.t(170, 226, 'lado 6', 's tm') + K.t(220, 214 - H / 2, `${v.h}`, 's tg', 'start') + K.r(238, 24, 92, 44, 'fc', 6) + K.t(284, 41, `caja ${36 * v.h}`, 's tm') + K.t(284, 59, `pirámide ${12 * v.h}`, 's ta'); },

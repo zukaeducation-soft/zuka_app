@@ -39,6 +39,47 @@
     return h + K.t(170, 24, v.t || 'la olla entera', 's tm') + K.t(170, 168, v.lab || '', 'ta');
   };
 
+  // La figura de cada problema de «Así lo pregunta el examen» (escena hoja, lienzo de 340 × 150): los datos del enunciado.
+  // Barras con su eje y su dato encima; `on` resalta barras y `lin` traza niveles ([valor, clase]) de los que habla un momento.
+  const FB = 126, FH = 100;
+  const figBarras = (K, o) => {
+    const n = o.vals.length, w = 240 / n, Y = x => FB - x / o.hi * FH;
+    let h = '';
+    for (let k = 0; k <= o.hi; k += o.st) h += K.l(70, Y(k), 320, Y(k), k ? 'ls' : 'lm') + K.t(62, Y(k) + 4, k, 's tm', 'end');
+    o.vals.forEach((x, i) => {
+      const cx = 80 + (i + 0.5) * w;
+      h += K.r(cx - w / 2 + 12, Math.min(Y(x), FB - 2), w - 24, Math.max(2, FB - Y(x)), (o.on || []).includes(i) ? 'fA' : 'fa', 3);
+      // Con niveles trazados, el dato va dentro de su barra (si cabe) para que la línea no lo tache.
+      h += K.t(cx, FB + 16, o.rot[i], 's') + K.t(cx, o.lin && FB - Y(x) >= 20 ? Y(x) + 15 : Math.min(Y(x), FB - 2) - 6, x, 's tm');
+    });
+    (o.lin || []).forEach(([y, c]) => { h += K.l(70, Y(y), 320, Y(y), `${c} d`) + K.t(324, Y(y) + 4, y, `s t${c.slice(1)}`, 'start'); });
+    return h + (o.nota ? K.t(195, 14, o.nota, 's tg') : '');
+  };
+  const helados = (K, n) => figBarras(K, { vals: [30, 45, 36], rot: ['abril', 'mayo', 'junio'], hi: 50, st: 10,
+    ...([{}, { on: [0, 1], nota: 'subieron 15 helados' }, { on: [1, 2], nota: 'lo de antes: 45' }, { on: [1], nota: 'la más alta: mayo' }, { on: [0, 1], nota: '15 sobre 30' }][n] || {}) });
+  const goles = (K, n) => figBarras(K, { vals: [2, 0, 3, 0, 5], rot: ['1.º', '2.º', '3.º', '4.º', '5.º'], hi: 6, st: 2,
+    ...([{ nota: 'goles en cada partido' }, { lin: [[2, 'lg']], nota: '10 ÷ 5 = 2 por partido' }, { lin: [[2, 'lg'], [3, 'lo']], nota: 'Luis dice más de 3; el promedio es 2' }, { on: [0, 2, 4], nota: 'A reparte solo entre 3 partidos' }, { on: [1, 3], nota: 'el 0 es la moda, otra medida' }][n] || {}) });
+  // El municipio y la tienda de bicicletas: quién podía salir en la muestra. n = 1 la tienda, 2 un sorteo en todo el
+  // municipio, 3 solo los que no usan bicicleta.
+  const SORTEO = [2, 9, 15, 20, 27, 31, 38, 44, 49, 56];
+  const pueblo = (K, n) => {
+    let h = K.r(10, 22, 214, 118, 'fc', 10) + K.t(117, 15, n === 2 ? 'sorteo en todo el municipio' : 'el municipio', `s ${n === 2 ? 'tg' : 'tm'}`);
+    for (let i = 0; i < 60; i++) {
+      const x = 26 + (i % 12) * 16.5, y = 38 + Math.floor(i / 12) * 22, bici = (i * 5) % 9 < 2;
+      h += K.c(x, y, 5, bici ? 'fG' : 'fc') + ((n === 2 && SORTEO.includes(i)) || (n === 3 && !bici && i % 3 === 0) ? K.c(x, y, 8.5, 'fn') : '');
+    }
+    h += K.r(240, 22, 90, 118, 'fc', 10) + K.t(285, 15, 'la tienda', `s ${n === 1 ? 'tg' : 'tm'}`);
+    for (let j = 0; j < 16; j++) h += K.c(256 + (j % 4) * 19, 44 + Math.floor(j / 4) * 24, 5, j === 9 ? 'fc' : 'fG');
+    if (n === 1) h += [[236, 18, 334, 18], [334, 18, 334, 144], [334, 144, 236, 144], [236, 144, 236, 18]].map(([a, b, c, d]) => K.l(a, b, c, d, 'lg d')).join('');
+    return h + K.c(20, 158, 5, 'fG') + K.t(30, 162, 'usa bicicleta', 's', 'start') + K.c(132, 158, 5, 'fc') + K.t(142, 162, 'no usa', 's', 'start') + K.t(285, 162, '120 encuestados', 's tm');
+  };
+  // La ciudad y sus trabajadores, por lugar de trabajo; los encuestados salen de un solo lugar.
+  const ciudad = K => ['banco', 'fábrica', 'comercio', 'campo'].map((et, b) => {
+    let h = K.r(10 + b * 82, 24, 76, 100, 'fc', 8) + K.t(48 + b * 82, 16, et, 's tm');
+    for (let i = 0; i < 12; i++) h += K.c(25 + b * 82 + (i % 3) * 23, 42 + Math.floor(i / 3) * 22, 5, 'fa') + (b === 0 ? K.c(25 + (i % 3) * 23, 42 + Math.floor(i / 3) * 22, 8.5, 'fn') : '');
+    return h;
+  }).join('') + K.t(48, 142, 'encuestados', 's tg') + K.t(212, 142, 'trabajadores de la ciudad', 's tm');
+
   // ---------------------------------------------------------------------- escenas vivas (spec 2026-11-30-explicaciones-vivas)
   const clip = x => Math.max(0, Math.min(1, x));
   const mez = (a, b, t) => a + (b - a) * clip(t);
@@ -120,14 +161,14 @@
           lee: v => `$\\text{enero} = ${v.a}$`, dice: v => (v.a === 15 ? 'Ahora arranca donde dice la tabla.' : `Enero está en ${v.a}; mira la tabla.`) }, 'Enero en 15: sube 15 y baja 5, como la tabla.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Se vendieron 30 helados en abril, 45 en mayo y 36 en junio. ¿Cuál afirmación es **correcta**?', { letras: ['A', 'B', 'C', 'D'], paras: [['De abril a mayo las ventas subieron el 15 %.'], ['De abril a mayo las ventas subieron el 50 %.'], ['De mayo a junio bajaron el 25 %, porque 9 es la cuarta parte de 36.'], ['Junio fue el mes de más ventas.']] }, [
+      xpMira('hoja', 'Se vendieron 30 helados en abril, 45 en mayo y 36 en junio. ¿Cuál afirmación es **correcta**?', { figura: { alto: 150, alt: 'Barras de helados vendidos: abril 30, mayo 45 y junio 36.', dib: helados }, letras: ['A', 'B', 'C', 'D'], paras: [['De abril a mayo las ventas subieron el 15 %.'], ['De abril a mayo las ventas subieron el 50 %.'], ['De mayo a junio bajaron el 25 %, porque 9 es la cuarta parte de 36.'], ['Junio fue el mes de más ventas.']] }, [
         ['Primero se lee qué pide: un cambio en porcentaje, comparado con lo de antes.', {}],
-        ['A confunde unidades con porcentaje: subieron 15 helados, no el 15 %.', { luz: [0], nota: { 0: 'unidades' } }],
-        ['C divide entre 36, lo de después. Lo de antes era 45: bajó el 20 %.', { luz: [2], nota: { 2: 'base mala' } }],
-        ['D no cuadra con la tabla: mayo, con 45, vendió más que junio.', { luz: [3], nota: { 3: 'mal leída' } }],
-        ['B: subieron 15 sobre 30, la mitad. Es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$\\tfrac{15}{30} = 50\\,\\%$'],
+        ['A confunde unidades con porcentaje: subieron 15 helados, no el 15 %.', { luz: [0], nota: { 0: 'unidades' }, fig: 1 }],
+        ['C divide entre 36, lo de después. Lo de antes era 45: bajó el 20 %.', { luz: [2], nota: { 2: 'base mala' }, fig: 2 }],
+        ['D no cuadra con la tabla: mayo, con 45, vendió más que junio.', { luz: [3], nota: { 3: 'mal leída' }, fig: 3 }],
+        ['B: subieron 15 sobre 30, la mitad. Es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 4 }, '$\\tfrac{15}{30} = 50\\,\\%$'],
       ], 'Haz tu propia cuenta y compara cada opción con ella.'),
-      xpHaz('hoja', 'Un parque recibió 80 visitantes el sábado y 60 el domingo. Subraya la afirmación **correcta**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El domingo llegaron un 20 % menos.'], ['Bajaron un 33 %, porque 20 es la tercera parte de 60.'], ['Bajaron un 25 %.'], ['El domingo llegaron más visitantes.']], pista: 'Compara lo que bajó con lo que había antes del cambio, no con lo de después.' }, 'Bajaron 20 sobre 80: el 25 %.')],
+      xpHaz('hoja', 'Un parque recibió 80 visitantes el sábado y 60 el domingo. Subraya la afirmación **correcta**.', { modo: 'toca', figura: { alto: 150, alt: 'Barras de visitantes del parque: sábado 80 y domingo 60.', dib: K => figBarras(K, { vals: [80, 60], rot: ['sábado', 'domingo'], hi: 100, st: 20 }) }, letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El domingo llegaron un 20 % menos.'], ['Bajaron un 33 %, porque 20 es la tercera parte de 60.'], ['Bajaron un 25 %.'], ['El domingo llegaron más visitantes.']], pista: 'Compara lo que bajó con lo que había antes del cambio, no con lo de después.' }, 'Bajaron 20 sobre 80: el 25 %.')],
     cierre: 'Fila y columna para leer, escala para medir y el cambio siempre sobre lo de antes.',
   });
 
@@ -157,14 +198,14 @@
         xpHaz('fichas', 'Un grupo de 20 personas promedia 60 kg y otro de 5 promedia 80 kg. Pon el total de kilos y el promedio de las 25.', { slots: [{ x: 110, y: 46, w: 90, et: 'total (kg)' }, { x: 230, y: 46, w: 90, et: 'promedio' }], fichas: ['1600', '64', '70', '140', '320'], meta: ['1600', '64'], alto: 96, pista: 'No promedies 60 y 80: los grupos tienen distinta cantidad de personas.' }, '$1\\,200 + 400 = 1\\,600$ y $1\\,600 \\div 25 = 64$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un equipo hizo 2, 0, 3, 0 y 5 goles en cinco partidos. Luis afirma que su promedio es **más de 3** goles por partido. ¿Tiene razón?', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 2 + 3 + 5 = 10, y 10 entre los 3 partidos con gol da más de 3.'], ['Sí, porque el dato mayor es 5 y el promedio se acerca al mayor.'], ['No, porque los 10 goles se reparten entre los 5 partidos: 2 por partido.'], ['No, porque la moda es 0, y ese es el promedio.']] }, [
-        ['Antes de leer los porqués, haz tu cuenta: 10 goles entre 5 partidos.', {}, '$10 \\div 5 = 2$'],
-        ['Con 2 ya sabes que Luis no tiene razón: las dos del Sí caen.', { luz: [0, 1], nota: { 0: 'es No', 1: 'es No' } }],
-        ['A divide entre 3, pero los partidos en cero también cuentan. Promedio mal dividido.', { luz: [0], nota: { 0: 'mal dividido' } }],
-        ['D dice No, pero con otra medida: la moda es el dato que más se repite.', { luz: [3], nota: { 3: 'otra medida' } }],
-        ['C dice No y además hace la cuenta completa. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+      xpMira('hoja', 'Un equipo hizo 2, 0, 3, 0 y 5 goles en cinco partidos. Luis afirma que su promedio es **más de 3** goles por partido. ¿Tiene razón?', { figura: { alto: 150, alt: 'Barras de goles en cinco partidos: 2, 0, 3, 0 y 5.', dib: goles }, letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 2 + 3 + 5 = 10, y 10 entre los 3 partidos con gol da más de 3.'], ['Sí, porque el dato mayor es 5 y el promedio se acerca al mayor.'], ['No, porque los 10 goles se reparten entre los 5 partidos: 2 por partido.'], ['No, porque la moda es 0, y ese es el promedio.']] }, [
+        ['Antes de leer los porqués, haz tu cuenta: 10 goles entre 5 partidos.', { fig: 1 }, '$10 \\div 5 = 2$'],
+        ['Con 2 ya sabes que Luis no tiene razón: las dos del Sí caen.', { luz: [0, 1], nota: { 0: 'es No', 1: 'es No' }, fig: 2 }],
+        ['A divide entre 3, pero los partidos en cero también cuentan. Promedio mal dividido.', { luz: [0], nota: { 0: 'mal dividido' }, fig: 3 }],
+        ['D dice No, pero con otra medida: la moda es el dato que más se repite.', { luz: [3], nota: { 3: 'otra medida' }, fig: 4 }],
+        ['C dice No y además hace la cuenta completa. Es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 1 }],
       ], 'Decide el Sí o el No con tu cuenta y luego revisa los porqués.'),
-      xpHaz('hoja', 'Cuatro primos tienen 8, 9, 9 y 30 años. Ana dice que la mediana los describe mejor que el promedio. ¿Tiene razón? Subraya la respuesta.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['No, porque el promedio siempre es la mejor medida.'], ['Sí: la mediana es 9 y casi todos están cerca de 9; el 30 jala el promedio a 14.'], ['Sí, porque la mediana es 14.'], ['No, porque el promedio es 9.']], pista: 'Calcula las dos medidas y mira cuál queda cerca de la mayoría de los primos.' }, 'Mediana 9, promedio $56 \\div 4 = 14$: el 30 jala el promedio.')],
+      xpHaz('hoja', 'Cuatro primos tienen 8, 9, 9 y 30 años. Ana dice que la mediana los describe mejor que el promedio. ¿Tiene razón? Subraya la respuesta.', { modo: 'toca', figura: { alto: 150, alt: 'Barras de las edades de los cuatro primos: 8, 9, 9 y 30 años.', dib: K => figBarras(K, { vals: [8, 9, 9, 30], rot: ['1.º', '2.º', '3.º', '4.º'], hi: 40, st: 10, nota: 'edad de cada primo' }) }, letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['No, porque el promedio siempre es la mejor medida.'], ['Sí: la mediana es 9 y casi todos están cerca de 9; el 30 jala el promedio a 14.'], ['Sí, porque la mediana es 14.'], ['No, porque el promedio es 9.']], pista: 'Calcula las dos medidas y mira cuál queda cerca de la mayoría de los primos.' }, 'Mediana 9, promedio $56 \\div 4 = 14$: el 30 jala el promedio.')],
     cierre: 'Promedio: todo entre cuántos son, contando los ceros. Mediana: el centro. Grupos: se juntan los totales.',
   });
 
@@ -195,14 +236,14 @@
         xpHaz('fichas', 'Una ciudad tiene 30 000 jóvenes. Se sortean 200 y 50 montan bicicleta a diario. Pon el porcentaje y cuántos jóvenes se estiman.', { slots: [{ x: 110, y: 46, w: 90, et: 'porcentaje' }, { x: 230, y: 46, w: 90, et: 'en la ciudad' }], fichas: ['25 %', '7 500', '50 %', '15 000', '250'], meta: ['25 %', '7 500'], alto: 96, pista: 'Halla qué parte de los 200 son los 50 y saca esa misma parte de 30 000.' }, '$\\tfrac{50}{200} = 25\\,\\%$ y el 25 % de 30 000 es 7 500.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', '¿La gente de un municipio quiere una ciclovía? Se preguntó a 120 personas en una tienda de bicicletas. ¿Por qué eso no sirve para todo el municipio?', { letras: ['A', 'B', 'C', 'D'], paras: [['Porque 120 personas son muy pocas para cualquier encuesta.'], ['Porque en esa tienda casi todos usan bicicleta y es de esperar que quieran la ciclovía.'], ['Porque debieron preguntar solo a quienes no tienen bicicleta.'], ['Porque una ciclovía cuesta mucho dinero.']] }, [
+      xpMira('hoja', '¿La gente de un municipio quiere una ciclovía? Se preguntó a 120 personas en una tienda de bicicletas. ¿Por qué eso no sirve para todo el municipio?', { figura: { alto: 172, alt: 'El municipio, con pocos que usan bicicleta, y la tienda, donde casi todos la usan.', dib: pueblo }, letras: ['A', 'B', 'C', 'D'], paras: [['Porque 120 personas son muy pocas para cualquier encuesta.'], ['Porque en esa tienda casi todos usan bicicleta y es de esperar que quieran la ciclovía.'], ['Porque debieron preguntar solo a quienes no tienen bicicleta.'], ['Porque una ciclovía cuesta mucho dinero.']] }, [
         ['La pregunta no es si la ciclovía es buena: es por qué falla la muestra.', {}],
         ['D puede ser cierto, pero no habla de la muestra. Queda fuera de la pregunta.', { luz: [3], nota: { 3: 'fuera' } }],
-        ['A culpa al tamaño. Pocas personas bien sorteadas sí pueden servir.', { luz: [0], nota: { 0: 'tamaño' } }],
-        ['C propone otro grupo cargado: cambia un sesgo por otro.', { luz: [2], nota: { 2: 'otro sesgo' } }],
-        ['B señala quiénes quedaron dentro: gente que ya usa bicicleta. Es la correcta.', { luz: [1], nota: { 1: 'correcta' } }],
+        ['A culpa al tamaño. Pocas personas bien sorteadas sí pueden servir.', { luz: [0], nota: { 0: 'tamaño' }, fig: 2 }],
+        ['C propone otro grupo cargado: cambia un sesgo por otro.', { luz: [2], nota: { 2: 'otro sesgo' }, fig: 3 }],
+        ['B señala quiénes quedaron dentro: gente que ya usa bicicleta. Es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 1 }],
       ], 'Una muestra falla cuando solo deja entrar a un tipo de personas.'),
-      xpHaz('hoja', 'Para saber cuánto gastan en almuerzo los trabajadores de una ciudad, se preguntó a 300 empleados de un banco. ¿Por qué no representa? Subraya.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Porque se debió preguntar a 3 000 personas.'], ['Porque los empleados de un banco no se parecen a todos los trabajadores en lo que ganan y gastan.'], ['Porque el almuerzo cambia de precio cada día.'], ['Porque solo se debía preguntar a quienes almuerzan en casa.']], pista: 'Pregúntate quiénes podían salir en esa muestra y quiénes nunca.' }, 'Solo entraron empleados de un banco: la muestra está cargada.')],
+      xpHaz('hoja', 'Para saber cuánto gastan en almuerzo los trabajadores de una ciudad, se preguntó a 300 empleados de un banco. ¿Por qué no representa? Subraya.', { modo: 'toca', figura: { alto: 150, alt: 'Trabajadores de la ciudad en cuatro lugares; los encuestados son todos del banco.', dib: ciudad }, letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Porque se debió preguntar a 3 000 personas.'], ['Porque los empleados de un banco no se parecen a todos los trabajadores en lo que ganan y gastan.'], ['Porque el almuerzo cambia de precio cada día.'], ['Porque solo se debía preguntar a quienes almuerzan en casa.']], pista: 'Pregúntate quiénes podían salir en esa muestra y quiénes nunca.' }, 'Solo entraron empleados de un banco: la muestra está cargada.')],
     cierre: 'La muestra sirve si todos podían salir; de ella se estima un porcentaje, nunca una causa.',
   });
 }

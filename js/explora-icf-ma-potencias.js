@@ -154,6 +154,49 @@
     return K.f(v.g, h) + K.f(v.est, VV.chip(170, 192, '2 800 · 19 ≈ 3 000 · 20', 'fc', 'tg'));
   };
 
+  // ------------------------------------------------------------- figuras de «Así lo pregunta el examen» (escena hoja)
+  // Un terreno cuadrado con su área y la cerca punteada alrededor. n = 0 solo los datos; 1 el lado; 2 un solo lado; 3 los cuatro.
+  const lote = (area, lado, u) => (K, n) => {
+    const x0 = 120, y0 = 28, L = 100, x1 = x0 + L, y1 = y0 + L, f = 8;
+    let h = K.r(x0, y0, L, L, 'fg', 4) + K.t(x0 + L / 2, y0 + L / 2 + 6, area, 'b tg');
+    h += K.l(x0 - f, y0 - f, x1 + f, y0 - f, 'lm d') + K.l(x1 + f, y0 - f, x1 + f, y1 + f, 'lm d') + K.l(x1 + f, y1 + f, x0 - f, y1 + f, 'lm d') + K.l(x0 - f, y1 + f, x0 - f, y0 - f, 'lm d');
+    const s = `${lado} ${u}`;
+    if (!n) return h + K.t(170, 162, 'lado: ?', 's tm');
+    if (n === 2) return h + K.l(x0, y1, x1, y1, 'la gr') + K.t(170, 154, s, 'b ta') + K.t(170, 178, 'un solo lado', 's tf');
+    if (n === 1) return h + K.t(170, 154, s, 'b ta') + K.t(x0 - 14, y0 + L / 2 + 5, s, 'b ta', 'end');
+    h += K.l(x0, y0, x1, y0, 'lg gr') + K.l(x1, y0, x1, y1, 'lg gr') + K.l(x1, y1, x0, y1, 'lg gr') + K.l(x0, y1, x0, y0, 'lg gr');
+    return h + K.t(x0 - 14, y0 + L / 2 + 5, lado, 'b tg', 'end') + K.t(x1 + 14, y0 + L / 2 + 5, lado, 'b tg', 'start') + K.t(170, y0 - 12, lado, 's tg') + K.t(170, 154, lado, 's tg') + K.t(170, 178, `4 · ${lado} = ${4 * lado} ${u}`, 'b to');
+  };
+  // Las cifras de un número en casillas, con el punto donde está escrito (pt = cifras antes del punto).
+  const casillasNum = (K, dig, pt, y, W = 28) => {
+    const x0 = 170 - dig.length * W / 2;
+    let h = '';
+    [...dig].forEach((c, i) => { h += K.r(x0 + i * W + 2, y, W - 4, 30, c === '0' ? 'fc' : 'fa', 5) + K.t(x0 + i * W + W / 2, y + 21, c, 'b'); });
+    return { h: h + K.c(x0 + pt * W, y + 34, 4.5, 'fA'), x0 };
+  };
+  // La Tierra y Marte con la distancia, y sus cifras. n = 1 el punto corre 7 lugares (3, con el resultado); n = 2 solo seis ceros.
+  const marte = (K, n) => {
+    let h = K.c(34, 36, 16, 'fa') + K.t(34, 70, 'Tierra', 's tm') + K.c(306, 36, 11, 'ff') + K.t(306, 70, 'Marte', 's tm');
+    h += K.l(58, 36, 290, 36, 'lm d') + K.t(174, 26, '55 000 000 km', 's ta');
+    const W = 28, { h: c, x0 } = casillasNum(K, '55000000', n % 2 ? 1 : 8, 86, W);
+    h += c;
+    if (n % 2) { for (let j = 0; j < 7; j++) h += K.arc(x0 + (7.5 - j) * W, 120, 12, 180, 360, 'lg'); h += K.t(170, 154, n === 3 ? '7 lugares: 5.5 · 10⁷' : '7 lugares', 'b tg'); }
+    if (n === 2) h += `<rect class="xl lf gr" x="${x0 + 2 * W}" y="82" width="${6 * W}" height="38" rx="6"/>` + K.t(170, 154, 'seis ceros, pero el punto corre 7', 's tf');
+    return h;
+  };
+  // Una franja del plano, de x = −7 a 3, con dos puntos a la misma altura.
+  const franja = (K, A, B) => {
+    const X = x => 30 + (x + 7) * 28, Y = y => 96 - y * 28;
+    let h = '';
+    for (let x = -7; x <= 3; x++) h += K.l(X(x), Y(-0.2), X(x), Y(2.5), x ? 'lr' : 'lm');
+    for (let y = 0; y <= 2; y++) h += K.l(X(-7) - 6, Y(y), X(3) + 6, Y(y), y ? 'lr' : 'lm');
+    for (const x of [-6, -4, -2, 2]) h += K.t(X(x), Y(0) + 17, M(x), 's tm');
+    h += K.t(X(0) - 5, Y(1) + 4, '1', 's tm', 'end') + K.t(X(0) - 5, Y(2) + 4, '2', 's tm', 'end');
+    h += K.t(X(3) + 10, Y(0) + 4, 'x', 's tm', 'start') + K.t(X(0) + 8, Y(2.5) + 4, 'y', 's tm', 'start');
+    for (const [x, y] of [A, B]) h += K.c(X(x), Y(y), 5, 'fa') + K.t(X(x), Y(y) - 10, `(${M(x)}, ${M(y)})`, 's ta');
+    return h;
+  };
+
   // ------------------------------------------------------------------------------------- 1 · cuadrado y raíz cuadrada
   xpLec('icf-ma-potencias-1', [
     ['La raíz es el lado',
@@ -222,14 +265,16 @@
         xpHaz('fichas', 'Pon los **dos** números que al cuadrado dan **100**.', { slots: fila('el positivo', 'el negativo'), fichas: ['10', '−10', '50', '−50'], meta: ['10', '−10'], alto: 96, pista: 'Piensa qué número por sí mismo da 100 y no olvides el negativo.' }, '$10^2 = 100$ y $(-10)^2 = 100$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un jardín cuadrado tiene un área de 144 m². Para ponerle una cerca alrededor se necesitan:', { letras: ABCD, paras: [['12 m'], ['36 m'], ['48 m'], ['72 m']] }, [
-        ['Primero el lado: qué número por sí mismo da 144.', {}, '$\\sqrt{144} = 12$'],
-        ['La A se queda con un solo lado: la cerca rodea los cuatro.', { luz: [0], nota: { 0: 'un solo lado' } }],
-        ['La B parte el área entre 4: eso no da ningún lado.', { luz: [1], nota: { 1: '144 ÷ 4' } }],
+      xpMira('hoja', 'Un jardín cuadrado tiene un área de 144 m². Para ponerle una cerca alrededor se necesitan:', { letras: ABCD, paras: [['12 m'], ['36 m'], ['48 m'], ['72 m']],
+        figura: { alto: 188, alt: 'Un jardín cuadrado de 144 m² con una cerca punteada alrededor; el lado no se conoce.', dib: lote('144 m²', 12, 'm') } }, [
+        ['Primero el lado: qué número por sí mismo da 144.', { fig: 1 }, '$\\sqrt{144} = 12$'],
+        ['La A se queda con un solo lado: la cerca rodea los cuatro.', { luz: [0], nota: { 0: 'un solo lado' }, fig: 2 }],
+        ['La B parte el área entre 4: eso no da ningún lado.', { luz: [1], nota: { 1: '144 ÷ 4' }, fig: 1 }],
         ['La D parte el área entre 2: tampoco.', { luz: [3], nota: { 3: '144 ÷ 2' } }],
-        ['Cuatro lados de 12 son 48 m. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$4 \\cdot 12 = 48$'],
+        ['Cuatro lados de 12 son 48 m. La C es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 3 }, '$4 \\cdot 12 = 48$'],
       ], 'El área da el lado con la raíz; la cerca suma los cuatro lados.'),
-      xpHaz('hoja', 'Una baldosa cuadrada tiene 81 cm² de área. Toca su perímetro.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['9 cm'], ['36 cm'], ['20.25 cm'], ['18 cm']], pista: 'Saca primero el lado con la raíz y luego suma los cuatro lados.' }, '$\\sqrt{81} = 9$ y $4 \\cdot 9 = 36$ cm.')],
+      xpHaz('hoja', 'Una baldosa cuadrada tiene 81 cm² de área. Toca su perímetro.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['9 cm'], ['36 cm'], ['20.25 cm'], ['18 cm']],
+        figura: { alto: 188, alt: 'Una baldosa cuadrada de 81 cm² con su borde punteado; el lado no se conoce.', dib: lote('81 cm²', 9, 'cm') }, pista: 'Saca primero el lado con la raíz y luego suma los cuatro lados.' }, '$\\sqrt{81} = 9$ y $4 \\cdot 9 = 36$ cm.')],
     cierre: 'El cuadrado es un área y la raíz, su lado; el signo depende del paréntesis; si el lado se multiplica, el área crece al cuadrado.',
   });
 
@@ -299,14 +344,16 @@
         xpHaz('fichas', 'Multiplica $(2 \\cdot 10^4) \\cdot (4 \\cdot 10^6)$: pon cada parte.', { slots: fila('números', 'potencias', 'resultado'), fichas: ['8', '10¹⁰', '8 · 10¹⁰', '6', '10²⁴', '8 · 10²⁴'], meta: ['8', '10¹⁰', '8 · 10¹⁰'], alto: 96, pista: 'Multiplica 2 por 4 y suma los exponentes 4 y 6.' }, '$2 \\cdot 4 = 8$ y $10^{4+6} = 10^{10}$: $8 \\cdot 10^{10}$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'La distancia de la Tierra a Marte, en su punto más cercano, es de unos 55 000 000 km. En notación científica es:', { letras: ABCD, paras: [['55 · 10⁶ km'], ['5.5 · 10⁷ km'], ['5.5 · 10⁶ km'], ['5.5 · 10⁻⁷ km']] }, [
-        ['Corremos el punto hasta dejar un solo número antes: 5.5.', {}, '$5.5$'],
+      xpMira('hoja', 'La distancia de la Tierra a Marte, en su punto más cercano, es de unos 55 000 000 km. En notación científica es:', { letras: ABCD, paras: [['55 · 10⁶ km'], ['5.5 · 10⁷ km'], ['5.5 · 10⁶ km'], ['5.5 · 10⁻⁷ km']],
+        figura: { alto: 166, alt: 'La Tierra y Marte separados por 55 000 000 km, y las cifras de ese número en casillas.', dib: marte } }, [
+        ['Corremos el punto hasta dejar un solo número antes: 5.5.', { fig: 1 }, '$5.5$'],
         ['La A vale lo mismo, pero 55 no está entre 1 y 10.', { luz: [0], nota: { 0: 'no es científica' } }],
-        ['La C contó solo los seis ceros: el punto corrió siete lugares.', { luz: [2], nota: { 2: 'un lugar menos' } }],
+        ['La C contó solo los seis ceros: el punto corrió siete lugares.', { luz: [2], nota: { 2: 'un lugar menos' }, fig: 2 }],
         ['La D tiene el exponente negativo: sería un número pequeñísimo.', { luz: [3], nota: { 3: 'signo' } }],
-        ['Siete lugares: 5.5 por diez a la 7. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$55\\,000\\,000 = 5.5 \\cdot 10^7$'],
+        ['Siete lugares: 5.5 por diez a la 7. La B es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 3 }, '$55\\,000\\,000 = 5.5 \\cdot 10^7$'],
       ], 'Corre el punto hasta dejar un solo número antes y cuenta los lugares; si el número es pequeño, el exponente es negativo.'),
-      xpHaz('hoja', 'Toca cómo se escribe $0.00008$ en notación científica.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['8 · 10⁵'], ['8 · 10⁻⁴'], ['8 · 10⁻⁵'], ['0.8 · 10⁻⁴']], pista: 'Cuenta los lugares que corre el punto hasta quedar después del 8.' }, 'El punto corre 5 lugares: $8 \\cdot 10^{-5}$.')],
+      xpHaz('hoja', 'Toca cómo se escribe $0.00008$ en notación científica.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['8 · 10⁵'], ['8 · 10⁻⁴'], ['8 · 10⁻⁵'], ['0.8 · 10⁻⁴']],
+        figura: { alto: 110, alt: 'Las cifras de 0.00008 en casillas, con el punto después del primer cero.', dib: K => K.t(170, 30, '0.00008', 'b ta') + casillasNum(K, '000008', 1, 54).h }, pista: 'Cuenta los lugares que corre el punto hasta quedar después del 8.' }, 'El punto corre 5 lugares: $8 \\cdot 10^{-5}$.')],
     cierre: 'El exponente cuenta los ceros o los lugares del punto; para comparar, se restan los exponentes.',
   });
 
@@ -379,14 +426,20 @@
         xpHaz('dibujo', 'Arrastra el punto al **medio** entre $(-3, 2)$ y $(5, -4)$.', { dib: plano, v: pv({ x: 0, y: 0, oculto: 1, pts: [[-3, 2, ''], [5, -4, '']] }), metas: { x: 1, y: -1 }, alto: 196, manijas: libre(), lee: v => `$(${v.x}, ${v.y})$` }, '$\\tfrac{-3 + 5}{2} = 1$ y $\\tfrac{2 - 4}{2} = -1$: $(1, -1)$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En un plano, el punto A = (−2, 3) se traslada 4 unidades a la derecha y 5 hacia abajo. Queda en:', { letras: ABCD, paras: [['(−6, 8)'], ['(2, 8)'], ['(2, −2)'], ['(3, −1)']] }, [
-        ['A la derecha se suma a la x: −2 + 4 = 2.', {}, '$-2 + 4 = 2$'],
+      xpMira('hoja', 'En un plano, el punto A = (−2, 3) se traslada 4 unidades a la derecha y 5 hacia abajo. Queda en:', { letras: ABCD, paras: [['(−6, 8)'], ['(2, 8)'], ['(2, −2)'], ['(3, −1)']],
+        figura: { alto: 190, alt: 'El plano cartesiano con el punto A en (−2, 3).', dib: (K, n) => plano(pv([
+          { oculto: 1, pts: [[-2, 3, 'A']] },
+          { x: 2, y: 3, cam: [-2, 3], oculto: 1, pts: [[-2, 3, 'A']] },
+          { x: 2, y: -2, cam: [-2, 3], et: '(2, −2)', pts: [[-2, 3, 'A']] },
+          { x: 3, y: -1, cam: [-2, 3], et: '(3, −1)', pts: [[-2, 3, 'A']] }][n] || {}), K) } }, [
+        ['A la derecha se suma a la x: −2 + 4 = 2.', { fig: 1 }, '$-2 + 4 = 2$'],
         ['La A movió todo al revés: restó a la x y sumó a la y.', { luz: [0], nota: { 0: 'al revés' } }],
         ['La B bajó sumando: hacia abajo se resta.', { luz: [1], nota: { 1: 'abajo suma' } }],
-        ['La D mezcló los movimientos: sumó 5 a la x y restó 4 a la y.', { luz: [3], nota: { 3: 'mezcló' } }],
-        ['3 − 5 = −2: queda en (2, −2). La C es la correcta.', { luz: [2], nota: { 2: 'correcta' } }, '$(2, -2)$'],
+        ['La D mezcló los movimientos: sumó 5 a la x y restó 4 a la y.', { luz: [3], nota: { 3: 'mezcló' }, fig: 3 }],
+        ['3 − 5 = −2: queda en (2, −2). La C es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 2 }, '$(2, -2)$'],
       ], 'Derecha suma a la x, abajo resta a la y: un movimiento para cada coordenada.'),
-      xpHaz('hoja', 'Toca la distancia entre $(-6, 1)$ y $(2, 1)$.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['4'], ['8'], ['−8'], ['6']], pista: 'Tienen la misma y: resta las x con su signo.' }, '$2 - (-6) = 8$.')],
+      xpHaz('hoja', 'Toca la distancia entre $(-6, 1)$ y $(2, 1)$.', { modo: 'toca', letras: ABCD, meta: [1], paras: [['4'], ['8'], ['−8'], ['6']],
+        figura: { alto: 124, alt: 'Una franja del plano con los puntos (−6, 1) y (2, 1) a la misma altura.', dib: K => franja(K, [-6, 1], [2, 1]) }, pista: 'Tienen la misma y: resta las x con su signo.' }, '$2 - (-6) = 8$.')],
     cierre: 'Primero x, de lado; luego y, de alto. Moverse suma o resta, reflejar cambia un signo y una distancia que cruza el cero suma dos tramos.',
   });
 }

@@ -6,8 +6,6 @@
   // Los pasos que se cambian son los de la versión ampliada (js/explora-det-icf-ma-azar.js); sin ella no hay nada que cambiar.
   if (typeof XP_DETALLE === 'undefined' || !XP_DETALLE['icf-ma-azar-1']) return;
   const R = Math.round;
-  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  const sup = e => String(e).split('').map(d => SUP[+d]).join('');
   const fact = n => (n <= 1 ? 1 : n * fact(n - 1));
   const riel = (K, x0, x1, y, n) => {
     let s = K.l(x0, y, x1, y, 'lm gr');
@@ -86,14 +84,8 @@
     s += K.t(92, 86, 10 - x, 'b ta') + K.t(cb + 18, 86, 7 - x, 'b tg') + (x ? K.t((cb - 46 + 178) / 2, 86, x, 'b') : '');
     return s + K.t(170, 182, `10 + 7 − ${x} = ${17 - x}`, 'b');
   };
-  const preguntas = (v, K) => {
-    const n = R(v.n), N = 2 ** n;
-    let s = '';
-    for (let i = 0; i < N; i++) s += K.r(196 + (i % 8) * 16, 14 + Math.floor(i / 8) * 16, 13, 13, i ? 'fa' : 'ff', 2);
-    s += K.t(20, 36, `${n} preguntas`, 's tm', 'start') + K.t(20, 62, `formas: 2${sup(n)} = ${N}`, 's', 'start');
-    s += K.t(20, 86, 'todo «no»: 1', 's tf', 'start') + K.t(20, 112, `al menos un «sí»: ${N - 1}`, 's ta', 'start');
-    return s + riel(K, 40, 240, 166, 5);
-  };
+  // Las ocho formas de responder tres preguntas de sí (S) o no (N), en desorden: solo una no tiene ningún «sí».
+  const FORMAS = ['SNS', 'NNS', 'SSS', 'NSN', 'NNN', 'SSN', 'NSS', 'SNN'];
   const placa = (v, K) => {
     const n = R(v.n), c = 15;
     let s = K.t(30, 20, 'la fila y la columna de la A', 's tm', 'start');
@@ -135,10 +127,15 @@
       dib: venn, v: { x: 0 }, alto: 196, metas: { x: 3 }, manijas: [man('x', 0, 7, 250, -14, 146)],
       lee: v => `$10 + 7 - ${v.x} = ${17 - v.x}$`, dice: v => (v.x ? `Hay ${v.x} en el cruce: al sumar se contaron dos veces.` : 'Sin cruce, nadie hace las dos cosas.'),
     }, 'Los del cruce se cuentan dos veces al sumar: $10 + 7 - 3 = 14$.'),
-    'Ahora son **tres** preguntas': xpHaz('dibujo', 'Un formulario tiene preguntas de sí o no. Hay **31** formas de responder con **al menos un** «sí». Arrastra cuántas preguntas tiene.', {
-      dib: preguntas, v: { n: 1 }, alto: 182, metas: { n: 5 }, manijas: [man('n', 1, 6, 40, 40, 166)],
-      lee: v => `$2^{${v.n}} - 1 = ${2 ** v.n - 1}$`, dice: v => `${2 ** v.n} formas, y una sola es toda de «no».`,
-    }, '$2^5 = 32$ formas y solo una es toda de «no»: $32 - 1 = 31$.'),
+    'Ahora son **tres** preguntas': xpHaz('rejilla', 'Un formulario tiene **3** preguntas de sí (S) o no (N). Toca **todas** las formas de responder que tienen **al menos un** «sí».', {
+      f: 2, c: 4, celda: i => FORMAS[i], meta: FORMAS.map((x, i) => (x.includes('S') ? i : -1)).filter(i => i >= 0),
+      lee: c => `$${c.filter(x => x === 1).length} \\text{ de } 2^3 = 8$`, dice: c => `${c.filter(x => x === 1).length} formas marcadas.`,
+      pista: 'Busca la única forma que no sirve: la que no tiene ninguna S.',
+    }, '$2^3 = 8$ formas y solo NNN no tiene ningún «sí»: $8 - 1 = 7$. Al menos uno es todo menos ninguno.'),
+    'Un tablero de luces puede quedar': xpHaz('hoja', 'Un tablero de luces que se prenden o se apagan puede quedar de **128** maneras. Toca el renglón donde está el error.', {
+      modo: 'toca', meta: [1], paras: [['Cada luz tiene 2 opciones: prendida o apagada.'], ['Con n luces hay 2 · n maneras de dejar el tablero.'], ['Entonces 2 · n = 128 y el tablero tiene 64 luces.']],
+      pista: 'Pon una luz más: ¿las maneras aumentan en 2 o se duplican?',
+    }, 'Cada luz nueva duplica las maneras: son $2^n$, no $2 \\cdot n$. $2^7 = 128$: el tablero tiene 7 luces.'),
     'Una placa lleva 2 letras': xpHaz('dibujo', 'Una placa lleva **2** letras que se pueden repetir. Las que tienen **al menos una A** son **11**. Arrastra cuántas letras hay.', {
       dib: placa, v: { n: 2 }, alto: 184, metas: { n: 6 }, manijas: [man('n', 2, 8, 60, 15, 168)],
       lee: v => `$${v.n}^2 - ${v.n - 1}^2 = ${2 * v.n - 1}$`, dice: v => `Todas menos las que no tienen A: ${v.n * v.n} menos ${(v.n - 1) ** 2}.`,
@@ -203,14 +200,6 @@
     let p = 1; for (let i = 0; i < k; i++) p *= 8 - i;
     return s + riel(K, 84, 308, 120, 4) + K.t(170, 150, `${Array.from({ length: k }, (_, i) => 8 - i).join(' · ')} = ${p}`, 'b ta');
   };
-  const danzas = (v, K) => {
-    const n = R(v.n);
-    let s = '';
-    for (let i = 0; i < n; i++) s += K.c(30 + i * 28, 24, 8, 'fa');
-    s += riel(K, 114, 282, 46, 6);
-    for (let i = 0; i < 4; i++) s += K.r(44 + i * 66, 70, 52, 40, 'fg', 6) + K.t(70 + i * 66, 96, n - i, 'b') + K.t(70 + i * 66, 126, `${i + 1}.º`, 's tm');
-    return s + K.t(170, 154, `${n} · ${n - 1} · ${n - 2} · ${n - 3} = ${n * (n - 1) * (n - 2) * (n - 3)}`, 'b ta');
-  };
   const capitanes = (v, K) => {
     const n = R(v.n);
     let s = '';
@@ -269,10 +258,10 @@
       dib: premios, v: { k: 1 }, alto: 160, metas: { k: 3 }, manijas: [man('k', 1, 5, 84, 56, 120)],
       lee: v => `$${Array.from({ length: v.k }, (_, i) => 8 - i).join(' \\cdot ')}$`, dice: v => `${v.k} premios: se multiplica bajando desde 8.`,
     }, '$8 \\cdot 7 \\cdot 6 = 336$: se multiplica bajando y se para en el último premio.'),
-    '**Seis** danzas': xpHaz('dibujo', 'Cuatro premios **distintos** se reparten entre unas danzas y hay **360** maneras. Arrastra cuántas danzas hay.', {
-      dib: danzas, v: { n: 4 }, alto: 166, metas: { n: 6 }, manijas: [man('n', 4, 10, 114, 28, 46)],
-      lee: v => `$${v.n} \\cdot ${v.n - 1} \\cdot ${v.n - 2} \\cdot ${v.n - 3} = ${v.n * (v.n - 1) * (v.n - 2) * (v.n - 3)}$`, dice: v => `Con ${v.n} danzas, el primer premio tiene ${v.n} opciones.`,
-    }, '$6 \\cdot 5 \\cdot 4 \\cdot 3 = 360$: cuatro factores, bajando desde 6.'),
+    '**Seis** danzas': xpHaz('hoja', 'Cuatro premios **distintos** se reparten entre **6** danzas, uno por danza. Toca el renglón donde está el error.', {
+      modo: 'toca', meta: [2], paras: [['Los premios son distintos: importa cuál recibe cada danza.'], ['El primer premio tiene 6 danzas posibles; el segundo, 5.'], ['Para los cuatro premios: 6 · 5 · 4 · 3 · 2 · 1 = 720 maneras.']],
+      pista: '¿Cuántos puestos hay que llenar? Cuenta cuántos factores hacen falta.',
+    }, 'Solo hay 4 premios: se para en el cuarto factor, $6 \\cdot 5 \\cdot 4 \\cdot 3 = 360$. Seguir hasta 1 llenaría puestos que no existen.'),
     'Hay **182** maneras': xpHaz('dibujo', 'Elegir capitán y suplente se puede de **182** maneras. Arrastra cuántas personas hay.', {
       dib: capitanes, v: { n: 2 }, alto: 162, metas: { n: 14 }, manijas: [man('n', 2, 16, 48, 18, 46)],
       lee: v => `$${v.n} \\cdot ${v.n - 1} = ${v.n * (v.n - 1)}$`, dice: v => `${v.n} para capitán y ${v.n - 1} para suplente.`,
@@ -342,13 +331,6 @@
     s += K.t(70, 148, 'A: 5 de 8', 's tf') + K.t(230, 148, `B: 10 de ${10 + g}`, 's tf');
     return s + riel(K, 170, 314, 172, 12);
   };
-  const escala = (v, K) => {
-    const p = R(v.p);
-    let s = '';
-    for (let i = 1; i <= 6; i++) s += K.r(54 + (i - 1) * 40, 20, 30, 36, 'fg', 5) + K.t(69 + (i - 1) * 40, 44, i, 's');
-    s += riel(K, 40, 298, 104, 6) + K.t(40, 130, '0', 's tm') + K.t(298, 130, '1', 's tm') + K.t(60, 150, 'imposible', 's tm') + K.t(278, 150, 'seguro', 's tm');
-    return s + K.c(40 + p * 43, 104, 8, 'fF');
-  };
   const tarjetas = (v, K) => {
     const n = R(v.n), m = Math.floor(n / 3);
     let s = '';
@@ -400,10 +382,10 @@
       dib: dosUrnas, v: { g: 0 }, alto: 186, metas: { g: 6 }, manijas: [man('g', 0, 12, 170, 12, 172)],
       lee: v => `$\\tfrac58 \\text{ y } \\tfrac{10}{${10 + v.g}}$`, dice: v => `B tiene ${10 + v.g} bolas y 10 son naranjas.`,
     }, 'B tiene el doble de naranjas: necesita el doble de bolas, $\\tfrac{10}{16} = \\tfrac58$.'),
-    'Una tarjeta del 1 al 5': xpHaz('dibujo', 'Tarjetas del **1 al 6**. Arrastra el punto de la escala hasta la probabilidad de sacar un número **menor que 7**.', {
-      dib: escala, v: { p: 0 }, alto: 160, metas: { p: 6 }, manijas: [man('p', 0, 6, 40, 43, 104)],
-      lee: v => `$\\tfrac{${v.p}}{6}$`, dice: v => (v.p === 6 ? 'Todas las tarjetas sirven: es seguro.' : `El punto marca ${v.p} de 6.`),
-    }, 'Todas son menores que 7: probabilidad 1, lo seguro. Lo imposible vale 0.'),
+    'Una tarjeta del 1 al 5': xpHaz('hoja', 'Se saca una tarjeta de un mazo numerado del **1 al 6**. Toca las **dos** que tienen probabilidad **1**: las seguras.', {
+      modo: 'toca', meta: [0, 3], paras: [['Sale un número menor que 7.'], ['Sale un 7.'], ['Sale un número par.'], ['Sale un número mayor que 0.']],
+      pista: 'Seguro es que sirven las 6 tarjetas. Revisa cada frase con todas, del 1 al 6.',
+    }, 'Menor que 7 y mayor que 0 sirven las 6 tarjetas: $\\tfrac66 = 1$, seguro. Sacar un 7 es imposible (0) y un par es $\\tfrac36$.'),
     'Tarjetas del **1 al 8**': xpHaz('dibujo', 'Las tarjetas van del 1 a un número entre **10** y **14**. Arrastra hasta que sacar un múltiplo de 3 tenga probabilidad exacta $\\tfrac13$.', {
       dib: tarjetas, v: { n: 10 }, alto: 120, metas: { n: 12 }, manijas: [man('n', 10, 14, 244, 23, 66)],
       lee: v => `$\\tfrac{${Math.floor(v.n / 3)}}{${v.n}}$`, dice: v => `Del 1 al ${v.n} hay ${Math.floor(v.n / 3)} múltiplos de 3.`,
@@ -567,4 +549,114 @@
     'Paso a paso: escoger dentro de un grupo': ['completa-solucion'],
     'Errores que quitan puntos': ['caza-error'],
   };
+
+  // ═════════════ «Así lo pregunta el examen»: la figura del problema ═════════════
+  // Los pasos se escriben en js/explora-icf-ma-3-pasos.js; aquí solo se les añade la figura con las piezas de cada escena. En la
+  // muestra, un momento con `fig` la redibuja para señalar el dato del que habla; en «Tu turno» solo hay datos, nunca la respuesta.
+  const conFig = (figura, figs = []) => viejo => ({ ...viejo, ...(viejo.tipo === 'muestra'
+    ? { en: { ...viejo.en, figura }, momentos: viejo.momentos.map((m, i) => (figs[i] == null ? m : { ...m, fig: figs[i] })) }
+    : { figura }) });
+
+  // 1 · El menú: 3 sopas, 5 platos y 2 postres; un almuerzo lleva uno de cada grupo.
+  const MENU = [['sopas', 3, 'fa'], ['platos', 5, 'fg'], ['postres', 2, 'ff']], MX = [58, 170, 282];
+  const menu = (K, n) => {
+    let s = '';
+    MENU.forEach(([et, k, c], g) => {
+      s += K.r(MX[g] - 52, 10, 104, 84, 'fc', 10) + K.t(MX[g], 30, `${et}: ${k}`, 's tm');
+      for (let i = 0; i < k; i++) {
+        const x = MX[g] - (k - 1) * 9 + i * 18, on = n === 2 || (n === 1 && i === 0);
+        s += g === 2 ? copa(K, x, 64, on ? 'fA' : c) : K.c(x, 62, 7, on ? 'fA' : c);
+      }
+    });
+    if (n === 1) s += K.pl([[MX[0] - 18, 62], [MX[1] - 36, 62]], 'la') + K.pl([[MX[1] - 36, 62], [MX[2] - 9, 60]], 'la') + K.t(170, 124, 'un almuerzo: una sopa, un plato y un postre', 's ta');
+    if (n === 2) s += K.t(170, 124, 'una sola cosa de todo el menú: 3 + 5 + 2', 's tf');
+    if (n === 3) s += K.t(114, 70, '·', 'b') + K.t(226, 70, '·', 'b') + K.t(170, 124, '3 · 5 · 2 = 30 almuerzos', 'b to');
+    return s;
+  };
+  // 1 · De la casa al colegio: 3 caminos a pie o 2 rutas de bus.
+  const viaje = K => {
+    let s = '';
+    for (let i = 0; i < 3; i++) s += K.pl([[50, 64], [170, 52 - i * 16], [290, 64]], 'la');
+    for (let j = 0; j < 2; j++) s += K.pl([[50, 76], [170, 92 + j * 16], [290, 76]], 'lg d');
+    s += K.c(38, 70, 13, 'fz') + K.r(290, 56, 30, 28, 'fz', 4) + K.t(38, 102, 'casa', 's tm') + K.t(305, 102, 'colegio', 's tm');
+    return s + K.t(250, 16, 'a pie: 3 caminos', 's ta') + K.t(170, 134, 'en bus: 2 rutas', 's tg');
+  };
+  xpCambia('icf-ma-azar-1', {
+    'Un restaurante ofrece 3 sopas': conFig({ alto: 140, alt: 'El menú: 3 sopas, 5 platos fuertes y 2 postres', dib: menu }, [1, 2, 0, 3, 3]),
+    'Para ir al colegio, Ana': conFig({ alto: 142, alt: 'De la casa al colegio: 3 caminos a pie arriba y 2 rutas de bus abajo', dib: viaje }),
+  });
+
+  // 2 · Ocho estudiantes y dos puestos iguales: A y B es la misma pareja que B y A.
+  const curso8 = (K, n) => {
+    let s = '';
+    for (let i = 0; i < 8; i++) s += K.c(30 + i * 40, 22, 12, n >= 1 && i < 2 ? 'fA' : 'fa') + K.t(30 + i * 40, 27, 'ABCDEFGH'[i], 's');
+    [110, 230].forEach((x, j) => { s += K.r(x - 34, 48, 68, 34, 'fg', 8) + (n >= 1 ? K.t(x, 70, 'AB'[j], 'b') : ''); });
+    if (n === 0) s += K.t(170, 108, 'dos puestos con los mismos deberes', 's tm');
+    if (n === 1) s += K.t(170, 108, 'A y B es la misma pareja que B y A', 's tf');
+    if (n === 2) s += K.t(170, 108, 'con orden: 8 · 7 = 56', 's tm') + K.t(170, 130, 'cada pareja salió 2 veces: 56 ÷ 2 = 28', 's to');
+    return s;
+  };
+  // 2 · Seis canciones y tres cupos iguales del concurso.
+  const canciones = K => {
+    let s = '';
+    for (let i = 0; i < 6; i++) s += K.r(26 + i * 50, 10, 38, 38, 'fa', 6) + K.t(45 + i * 50, 35, `♪${i + 1}`, 's');
+    [90, 170, 250].forEach(x => { s += K.r(x - 30, 66, 60, 34, 'fc d', 8) + K.t(x, 88, 'cupo', 's tm'); });
+    return s + K.t(170, 124, 'tres cupos iguales: no hay primero ni último', 's tg');
+  };
+  xpCambia('icf-ma-azar-2', {
+    'De 8 estudiantes se escogen 2': conFig({ alto: 140, alt: 'Ocho estudiantes, de la A a la H, y dos puestos iguales', dib: curso8 }, [0, 1, 1, 1, 1, 2]),
+    'De 6 canciones, una emisora': conFig({ alto: 134, alt: 'Seis canciones y tres cupos iguales para el concurso', dib: canciones }),
+  });
+
+  // 3 · La ruleta de 8 casillas: 3 azules, 4 rojas y 1 verde. `n` enciende un color: 1 verde, 2 azul, 3 rojo y azul.
+  const RUL = [['azul', 3, 'fa'], ['roja', 4, 'ff'], ['verde', 1, 'fo']];
+  const ruleta8 = (K, n) => {
+    const luz = [[0, 1, 2], [2], [0], [0, 1]][n];
+    let s = '', i = 0;
+    RUL.forEach(([, k, c], g) => { for (let j = 0; j < k; j++, i++) s += K.sec(88, 76, 60, 90 - i * 45, 90 - (i + 1) * 45, luz.includes(g) ? c : 'fc'); });
+    s += K.c(88, 76, 5, 'fk') + K.p([[82, 6], [94, 6], [88, 18]], 'fz');
+    RUL.forEach(([et, k, c], g) => { s += K.r(184, 28 + g * 32, 16, 16, luz.includes(g) ? c : 'fc', 3) + K.t(208, 41 + g * 32, `${et}: ${k} ${k === 1 ? 'casilla' : 'casillas'}`, 's', 'start'); });
+    const dice = ['', 'verde: 1 de 8 casillas, no 1 de 3 colores', 'azul: 3 de 8, no 3 de 5', 'roja: 4 de 8 · azul: 3 de 8'][n];
+    return s + (dice ? K.t(170, 156, dice, n === 3 ? 's to' : 's tf') : '');
+  };
+  // 3 · La caja de lápices: 5 negros, 3 rojos y 2 azules.
+  const LAP = [['negros', 5, 'fz'], ['rojos', 3, 'ff'], ['azules', 2, 'fa']];
+  const lapices = K => {
+    let s = K.r(18, 16, 304, 92, 'fc', 10), i = 0;
+    LAP.forEach(([et, k, c]) => {
+      const x0 = 40 + i * 28;
+      for (let j = 0; j < k; j++, i++) { const x = 40 + i * 28; s += K.r(x, 46, 14, 52, c, 3) + K.p([[x, 46], [x + 14, 46], [x + 7, 30]], c); }
+      s += K.t(x0 + (k * 28 - 14) / 2, 128, `${et}: ${k}`, 's tm');
+    });
+    return s;
+  };
+  xpCambia('icf-ma-azar-3', {
+    'Una ruleta tiene 8 casillas iguales: 3 azules': conFig({ alto: 164, alt: 'Ruleta de 8 casillas iguales: 3 azules, 4 rojas y 1 verde', dib: ruleta8 }, [0, 1, 2, 0, 3]),
+    'Una caja tiene 5 lápices negros': conFig({ alto: 140, alt: 'Una caja con 5 lápices negros, 3 rojos y 2 azules', dib: lapices }),
+  });
+
+  // 4 · La encuesta: 80 personas, 30 del campo y 12 del campo con moto; lo que el enunciado no dice queda en «?».
+  const encuesta = (K, n) => {
+    const X = [130, 200, 270], Y = [50, 84, 118];
+    const val = [['12', '?', '30'], ['?', '?', n === 3 ? '50' : '?'], ['?', '?', '80']];
+    const luz = [[], [[0, 0], [2, 2]], [[0, 2], [2, 2]], [[0, 0], [1, 2]], [[0, 0], [0, 2]]][n];
+    let s = K.t(X[0], 28, 'moto', 's tm') + K.t(X[1], 28, 'sin moto', 's tm') + K.t(X[2], 28, 'total', 's tm');
+    ['campo', 'ciudad', 'total'].forEach((et, f) => {
+      s += K.t(56, Y[f] + 6, et, 's tm');
+      val[f].forEach((d, c) => { const on = luz.some(([a, b]) => a === f && b === c); s += K.r(X[c] - 28, Y[f] - 14, 56, 28, on ? (n === 4 ? 'fo' : 'ff') : 'fc', 4) + K.t(X[c], Y[f] + 6, d, d === '?' ? 's tm' : 's'); });
+    });
+    const dice = ['', '12 de 80: divide entre todos', '30 de 80: vivir en el campo', '12 de 50: el grupo de la ciudad', '12 de las 30 personas del campo'][n];
+    return s + (dice ? K.t(170, 154, dice, n === 4 ? 's to' : 's tf') : '');
+  };
+  // 4 · La caja de jugos: 4 de mora y 2 de lulo; se sacan dos sin devolver.
+  const jugos = K => {
+    let s = K.r(16, 22, 232, 76, 'fc', 10);
+    for (let i = 0; i < 6; i++) { const x = 30 + i * 36; s += K.r(x, 40, 30, 46, i < 4 ? 'fa' : 'fg', 4) + K.l(x + 20, 40, x + 24, 30, 'lm'); }
+    [262, 300].forEach((x, j) => { s += K.r(x, 34, 30, 46, 'fc d', 4) + K.t(x + 15, 96, `${j + 1}.º`, 's tm'); });
+    return s + K.t(99, 118, 'mora: 4', 's ta') + K.t(207, 118, 'lulo: 2', 's tg') + K.t(296, 118, 'sin devolver', 's tm');
+  };
+  xpCambia('icf-ma-azar-4', {
+    'Se encuestó a 80 personas': conFig({ alto: 162, alt: 'Tabla de la encuesta: 12 del campo con moto, 30 del campo y 80 en total', dib: encuesta }, [0, 1, 2, 3, 4]),
+    'En una caja hay 4 jugos de mora': conFig({ alto: 128, alt: 'Una caja con 4 jugos de mora y 2 de lulo, y dos puestos para sacar dos sin devolver', dib: jugos }),
+  });
 })();

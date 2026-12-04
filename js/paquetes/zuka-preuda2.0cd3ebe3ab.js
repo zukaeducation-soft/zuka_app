@@ -1,5 +1,797 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/explora-pu-in.js
+// Preuniversitario · lectura, mundo 4 «Inferencia» (Explora): pu-in-1 a pu-in-4. Textos cortos propios.
+xpLec('pu-in-1', [
+  ['Leer entre líneas',
+    xpMira('hoja', 'Empecemos por la idea: **inferir** es ver lo que el texto no dice, pero deja ver.', { paras: [['Cerró el paraguas', 'y se quitó los lentes llenos de vaho.', 'Dejó un charco en la entrada.']] }, [
+      ['Nadie dice qué tiempo hacía.', {}],
+      ['Pero hay un paraguas…', { luz: [0], sello: { 0: 'pista' } }],
+      ['…unos lentes llenos de vaho…', { luz: [1], sello: { 1: 'pista' } }],
+      ['…y un charco. Tres pistas para lo mismo: venía de la lluvia.', { luz: [2], sello: { 2: 'pista' } }],
+      ['Eso es inferir: las pistas están en la página.', { luz: [0, 1, 2] }],
+      ['El sentido de una palabra también se infiere de lo que la rodea.', {}],
+    ], 'Una inferencia se apoya en pistas del texto: se puede señalar con el dedo.'),
+    xpHaz('hoja', 'Subraya las **dos** pistas de que Marta **no esperaba** visita.', { modo: 'toca', meta: [1, 2], paras: [['Tocaron el timbre a las ocho.', 'Marta escondió los platos sucios.', 'Salió a abrir en pantuflas.'], ['Era su prima.', 'Traía un pan bajo el brazo.']], pista: 'Alguna de las subrayadas no muestra a Marta sorprendida. Busca lo que ella hace.' }, 'Lo que alguien hace deja ver lo que no dice.')],
+  ['Inferencia o suposición',
+    xpMira('hoja', 'Segunda idea: si la idea no tiene pista, es **suposición**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Iván revisa el correo cada cinco minutos y no toca el almuerzo.'], ['Está pendiente de una respuesta.'], ['Lo van a despedir.'], ['Está enamorado.']] }, [
+      ['Arriba está lo que se ve.', { luz: [0] }],
+      ['Que espera una respuesta se apoya en que revisa una y otra vez.', { luz: [0, 1], nota: { 1: 'inferencia' } }],
+      ['Que lo van a despedir: no hay pista del trabajo.', { luz: [2], nota: { 2: 'suposición' } }],
+      ['Que está enamorado: podría ser, pero lo pone uno.', { luz: [3], nota: { 3: 'suposición' } }],
+      ['Que sea posible no basta: hace falta la pista.', { luz: [0] }],
+    ], 'Si para sostenerla tienes que agregar algo tuyo, ya no es inferencia.'),
+    xpHaz('hoja', 'Texto: «El perro duerme junto a la puerta desde que Leo viajó». **Tacha** las dos suposiciones.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['El perro espera a Leo.'], ['Leo no va a volver.'], ['El perro está apegado a Leo.'], ['Nadie más cuida al perro.']], pista: 'Alguna de las tachadas sí tiene pista: la puerta y el viaje.' }, 'La puerta es la pista: lo demás sobra.')],
+  ['Gestos y cadenas',
+    xpMira('hoja', 'Tercera idea: los relatos **muestran** lo que se siente y encadenan hechos.', { paras: [['Cerró la fábrica de la esquina.', 'Desde entonces,', 'la cafetería abre solo medio día.'], ['El dueño limpia mesas que ya están limpias.']] }, [
+      ['Primero pasó algo: cerró la fábrica.', { luz: [0], nota: { 0: 'cadena' } }],
+      ['«Desde entonces» une ese hecho con el que sigue.', { luz: [1] }],
+      ['Abre menos: se deduce que tiene menos clientes.', { luz: [2] }],
+      ['Y el gesto: limpia lo limpio. Está inquieto, aunque no lo diga.', { luz: [3], nota: { 1: 'gesto' } }],
+      ['Un cambio también se muestra: alguien bota lo que antes guardaba.', {}],
+      ['Pregunta siempre: ¿qué siente quien hace eso?', { luz: [3] }],
+    ], '«Desde entonces» encadena hechos; un gesto deja ver lo que se siente.'),
+    xpHaz('hoja', 'Subraya el gesto que muestra que Sofía está **nerviosa**.', { modo: 'toca', meta: [2], paras: [['Sofía llegó temprano al teatro.', 'Se sentó en la tercera fila.', 'Dobló el programa hasta volverlo un cuadrito.'], ['Había unas cien personas.', 'A las ocho se apagaron las luces.']], pista: 'Esa cuenta un hecho, pero no deja ver nervios. Busca qué hace con las manos.' }, 'Las manos hablan.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Texto: «Tomás bajó el precio dos veces y ya no canta al abrir el puesto». Subraya lo que **se infiere**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Tomás va a cerrar.'], ['A Tomás no le está yendo bien.'], ['Tomás perdió la voz.'], ['Los vecinos son tacaños.']], pista: 'Esa agrega algo que no tiene pista. Busca la que junta el precio y el canto.' }, 'Dos pistas, una inferencia.')],
+], 'Pista en la página: inferencia. Sin pista: suposición. Y los gestos hablan.');
+
+xpLec('pu-in-2', [
+  ['Lo que se da por hecho',
+    xpMira('hoja', 'Empecemos por la idea: un **presupuesto** es lo que la frase da por cierto sin decirlo.', { paras: [['Julia dejó de fumar.'], ['Volvió a llover.'], ['Ya es hora de que arreglen el puente.']] }, [
+      ['«Dejó de fumar»: si antes no fumara, la frase no tendría sentido.', { luz: [0], nota: { 0: 'antes fumaba' } }],
+      ['«Volvió a llover»: da por hecho que ya había llovido.', { luz: [1], nota: { 1: 'ya había llovido' } }],
+      ['«Ya es hora»: da por hecho que no lo han arreglado.', { luz: [2], nota: { 2: 'sigue dañado' } }],
+      ['Nadie lo afirma: se cuela sin discutirse.', {}],
+      ['La prueba: ¿qué tiene que ser cierto para que se pueda decir así?', {}],
+    ], 'Presupuesto: lo que tiene que ser cierto para que la frase tenga sentido.'),
+    xpHaz('hoja', 'Pon al margen lo que da por hecho cada frase.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['antes vivía allí', 'ya había ganado', 'aún no llega'], meta: [1, 2, 0], paras: [['Ganó otra vez.'], ['Todavía la esperan.'], ['Ya no vive en el puerto.']], pista: 'Alguno no va ahí. Pregunta qué tuvo que pasar antes.' }, '«Otra vez», «todavía» y «ya no» cargan con algo de antes.')],
+  ['Las palabras delatoras',
+    xpMira('hoja', 'Segunda idea: hay palabras que casi siempre **cargan** un presupuesto.', { letras: ['A', 'B', 'C', 'D'], paras: [['por fin…', 'todavía…', 'ya no…'], ['otra vez…', 'volver a…', 'dejar de…'], ['Los reparan, como hacían sus abuelos.'], ['El pueblo sí sabe esperar.']] }, [
+      ['«Por fin», «todavía», «ya no»: algo venía de antes.', { luz: [0, 1, 2] }],
+      ['«Otra vez», «volver a», «dejar de»: se repite o se corta.', { luz: [3, 4, 5] }],
+      ['Sin palabra de la lista: «como hacían sus abuelos» supone años.', { luz: [6], nota: { 2: 'comparación' } }],
+      ['Y el «sí» que insiste responde a alguien que lo duda.', { luz: [7], nota: { 3: 'insiste' } }],
+      ['Verbos como «saber» también: «sabe lo que vale» lo da por cierto.', {}],
+      ['El examen lo dice así: da por sentado, supone, presupone.', {}],
+    ], 'Busca «por fin», «todavía», «ya no», «dejar de»… y también comparaciones, un «sí» que insiste o «saber».'),
+    xpHaz('hoja', 'Subraya las **dos** oraciones que dan algo por hecho.', { modo: 'toca', meta: [1, 3], paras: [['El teatro tiene cien sillas.', 'Por fin le pusieron techo.'], ['La entrada cuesta cinco mil.', 'La obra volvió a empezar tarde.']], pista: 'Alguna de las subrayadas solo informa. Busca las palabras que cargan con algo de antes.' }, '«Por fin» y «volvió a» traen historia.')],
+  ['Dar por hecho no es decir',
+    xpMira('hoja', 'Tercera idea: no confundas lo que **dice**, lo que **supone** y lo que no está.', { letras: ['1', 'a', 'b', 'c'], paras: [['La ludoteca dejó de cerrar los lunes.'], ['Antes cerraba los lunes.'], ['Ahora abre los lunes.'], ['Abre hasta la noche.']] }, [
+      ['Arriba está la frase.', { luz: [0] }],
+      ['Que ahora abre los lunes es lo que dice.', { luz: [0, 2], nota: { 2: 'lo dice' } }],
+      ['Que antes cerraba lo da por hecho.', { luz: [0, 1], nota: { 1: 'lo supone' } }],
+      ['Hasta qué hora: ni lo dice ni lo supone.', { luz: [3], nota: { 3: 'no está' } }],
+      ['Criticar una parte tampoco es rechazarlo todo.', {}],
+      ['Una razón sostiene lo que se pide; un dato suelto, no.', {}],
+    ], 'Lo que dice está escrito; lo que supone, tiene que ser cierto; lo demás no está.'),
+    xpHaz('hoja', 'Frase: «El coro sigue ensayando en el garaje». **Tacha** las dos que ni dice ni supone.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['El coro ya ensayaba en el garaje.'], ['El garaje es pequeño.'], ['El coro canta mal.'], ['El coro ensaya hoy en el garaje.']], pista: 'Alguna de las tachadas sale de «sigue». ¿Qué tiene que ser cierto?' }, '«Sigue» dice que ahora y supone que antes.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«La paciencia de los vecinos es más corta de lo que cree el alcalde». Subraya lo que **da por sentado**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Los vecinos son pacientes.'], ['El alcalde es impaciente.'], ['El alcalde cree que tienen alguna paciencia.'], ['Los vecinos van a protestar.']], pista: 'Esa no hace falta para que la comparación tenga sentido. ¿Qué cree el alcalde?' }, 'Una comparación también presupone.')],
+], 'Pregunta qué tiene que ser cierto para que se diga así: eso es lo que se da por hecho.');
+
+xpLec('pu-in-3', [
+  ['Encadenar hechos',
+    xpMira('hoja', 'Empecemos por la idea: una causa **empuja** a la siguiente, como fichas de dominó.', { paras: [['Se secó la quebrada.'], ['Los molinos se quedaron sin agua.'], ['Los molineros buscaron otro oficio.'], ['El pan empezó a llegar de lejos.']] }, [
+      ['Cuatro hechos. ¿Cuál empuja a cuál?', {}],
+      ['Sin quebrada, los molinos se paran.', { luz: [0, 1], nota: { 0: 'empieza' } }],
+      ['Sin molinos, los molineros se van a otra cosa.', { luz: [1, 2] }],
+      ['Sin molineros, el pan viene de lejos.', { luz: [2, 3], nota: { 3: 'termina' } }],
+      ['«Por eso», «con menos», «desde entonces» marcan la cadena.', {}],
+      ['Y «porque» presenta la causa al revés: después del efecto.', {}],
+    ], 'De cada hecho pregunta qué tuvo que pasar antes. «Por eso» trae el efecto; «porque», la causa.'),
+    xpHaz('hoja', 'Pon al margen el lugar de cada hecho en la cadena.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['primero', 'segundo', 'tercero'], meta: [1, 2, 0], paras: [['La bodega se inundó.'], ['Se dañaron los libros.'], ['Se rompió un tubo.']], pista: 'Alguno no va ahí. ¿Qué tuvo que pasar antes de que la bodega se inundara?' }, 'El tubo, el agua, los libros.')],
+  ['Después no es por',
+    xpMira('hoja', 'Segunda idea: que algo pase **después** no prueba que pase **por** eso.', { paras: [['Estrenó zapatos y ganó el partido.'], ['Pintaron el puente y ese mes subió el arroz.'], ['Apagaron la estufa y se enfrió la sopa.']] }, [
+      ['¿Ganó por los zapatos? Solo pasó después.', { luz: [0], nota: { 0: 'coincide' } }],
+      ['¿El arroz subió por la pintura? Tampoco.', { luz: [1], nota: { 1: 'coincide' } }],
+      ['¿La sopa se enfrió por apagar la estufa? Sí: eso la mantenía caliente.', { luz: [2], nota: { 2: 'causa' } }],
+      ['La prueba: quita lo primero. ¿Lo segundo habría pasado igual?', {}],
+      ['Si algo empezó antes, lo de después no pudo causarlo.', {}],
+    ], 'Quita el primer hecho: si lo segundo pasaría igual, solo coinciden.'),
+    xpHaz('hoja', 'Subraya la oración en la que hay una **causa** de verdad.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Compró un cuaderno rojo y pasó el examen.'], ['Cambió la luna y se dañó la nevera.'], ['Dejó la puerta abierta y entró el gato.'], ['Cantó un gallo y salió el sol.']], pista: 'Quita lo primero de esa: lo segundo habría pasado igual.' }, 'Con la puerta cerrada, el gato no entra.')],
+  ['Nombrar no es afirmar',
+    xpMira('hoja', 'Tercera idea: un texto a veces nombra una causa para **descartarla**.', { paras: [['Hay quien culpa al colegio del ruido.'], ['Pero el ruido empezó antes de que abriera.'], ['Lo que cambió fue la ruta de los camiones.']] }, [
+      ['«Hay quien culpa»: no lo dice el autor, lo dicen otros.', { luz: [0], nota: { 0: 'lo que otros creen' } }],
+      ['«Pero»: la desmiente. Empezó antes.', { luz: [1], nota: { 1: 'lo desmiente' } }],
+      ['Y pone la causa de fondo.', { luz: [2], nota: { 2: 'la causa' } }],
+      ['Una opción que culpe al colegio sería falsa, aunque esté nombrado.', { luz: [0], tacha: [0] }],
+      ['Para descartarla, se señala la oración que la contradice.', { luz: [1] }],
+      ['Que la ruta causó ruido se puede apoyar con hechos; un dato suelto no ayuda.', {}],
+    ], '«Hay quien culpa… pero»: el autor nombra una causa para negarla.'),
+    xpHaz('hoja', 'Subraya la oración con la causa que el autor **sí** acepta.', { modo: 'toca', meta: [2], paras: [['Dicen que el lago se secó por los pescadores.', 'Sin embargo, ellos se habían ido años antes.'], ['El agua se desvió para regar las fincas.', 'Hoy queda un barrizal.']], pista: 'Esa la dicen otros, la niega el autor o es la consecuencia.' }, 'Entre «dicen que» y «sin embargo», busca lo que el autor afirma.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«La tienda cerró en mayo; las ventas venían cayendo desde enero, cuando abrieron la plaza». **Tacha** las dos causas que **no** sirven.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [1, 2], paras: [['La plaza le quitó clientes.'], ['Mayo es un mal mes.'], ['El cierre hizo caer las ventas.']], pista: 'Alguna de las tachadas sí encaja: mira qué pasó en enero.' }, 'Lo que pasó después (el cierre) no pudo causar lo de antes.')],
+], 'Encadena hechos del texto, desconfía de lo que solo pasó después y distingue nombrar de afirmar.');
+
+xpLec('pu-in-4', [
+  ['Mostrar, no nombrar',
+    xpMira('hoja', 'Empecemos por la idea: en un relato, lo que se siente casi nunca se **nombra**: se **muestra**.', { letras: ['A', 'B', 'C', 'D'], paras: [['Estoy muy triste.'], ['Dejó su silla en el mismo sitio, aunque estorbaba.'], ['Infló el pecho al oír su nombre.'], ['Se encogió de hombros: «Ya qué».']] }, [
+      ['«Estoy triste» lo nombra: no hay nada que descubrir.', { luz: [0], nota: { 0: 'lo nombra' } }],
+      ['Dejar la silla de alguien que no está: nostalgia.', { luz: [1], nota: { 1: 'nostalgia' } }],
+      ['Inflar el pecho: orgullo.', { luz: [2], nota: { 2: 'orgullo' } }],
+      ['«Ya qué»: resignación, aceptar lo que no se puede cambiar.', { luz: [3], nota: { 3: 'resignación' } }],
+      ['También están el desdén (creer algo poca cosa) y la reserva (callarlo).', {}],
+    ], 'Nostalgia, orgullo, resignación, desdén, reserva: cada una deja su huella en lo que se hace.'),
+    xpHaz('hoja', 'Pon al margen lo que deja ver cada gesto.', { modo: 'margen', rotulos: ['desdén', 'nostalgia', 'reserva'], meta: [1, 2, 0], paras: [['Huele cada tanto el abrigo de su abuelo.'], ['«Nada, estoy bien», dice, y cambia de tema.'], ['«Eso lo hace cualquiera», dijo sin mirar.']], pista: 'Alguno no va ahí. ¿Quién extraña, quién calla y quién desprecia?' }, 'El gesto dice lo que la persona no.')],
+  ['Los motivos',
+    xpMira('hoja', 'Segunda idea: el **motivo** se ve en lo que se hace y en lo que se guarda.', { paras: [['Ahorró dos años en un tarro.'], ['Compró el violín de segunda.'], ['Lo dejó en la cama de su hermana', 'sin nota.']] }, [
+      ['Dos años de ahorro: algo le importa mucho.', { luz: [0] }],
+      ['Un violín: ya se sabe qué quería.', { luz: [1] }],
+      ['En la cama de su hermana: el motivo es ella.', { luz: [2], nota: { 2: 'lo hizo por ella' } }],
+      ['Sin nota: no busca que le den las gracias.', { luz: [3] }],
+      ['La respuesta se apoya en una frase, no en lo que uno sentiría.', {}],
+      ['Y lo que se calla («nadie lo admite») también es pista.', {}],
+    ], 'El motivo se prueba con una frase del texto, no con lo que uno habría sentido.'),
+    xpHaz('hoja', 'Subraya la oración que prueba que **no valoró** el regalo.', { modo: 'toca', meta: [2], paras: [['Le regalaron un reloj de pared.', 'Era de madera y sonaba cada hora.'], ['Nunca lo sacó de la caja.', 'Un día lo pidió su vecina.']], pista: 'Esa cuenta el regalo o lo que pasó después. Busca qué hizo con él.' }, 'La prueba está en lo que hizo con él.')],
+  ['Seguir el hilo del relato',
+    xpMira('hoja', 'Tercera idea: para entender, hay que saber **qué ya se contó** y **a qué apunta** cada palabra.', { paras: [['Mi abuelo tenía un bote azul.'], ['En ese bote aprendí a remar.'], ['Hoy está en el patio, boca abajo.', 'Lo cubre una lona.']] }, [
+      ['Se presenta el bote: «un bote».', { luz: [0], nota: { 0: 'se presenta' } }],
+      ['«Ese bote» ya es conocido: va después.', { luz: [1], nota: { 1: 'se retoma' } }],
+      ['«Hoy» trae el presente.', { luz: [2], nota: { 2: 'hoy' } }],
+      ['«Lo cubre»: ¿qué? El bote, que está boca abajo.', { luz: [3] }],
+      ['Lo que sigue ayuda: una lona cubre un bote, no un patio.', { luz: [2, 3] }],
+      ['El sentido de una palabra también sale de lo que la rodea.', {}],
+    ], '«Ese», «lo» y «hoy» dicen qué ya se contó; lo que sigue ayuda a decidir.'),
+    xpHaz('hoja', 'Subraya aquello a lo que apunta «**lo**».', { modo: 'toca', unidos: true, quietos: [0, 2, 4, 5], meta: [1], paras: [['Guardó ', 'el sombrero', ' en ', 'la repisa', '. ', 'Cada domingo se lo pone para salir.']], pista: 'Reemplaza: ¿se pondría la repisa para salir?' }, 'Lo que sigue dice qué se puede poner uno.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Subraya la oración que deja ver que el padre está **orgulloso**.', { modo: 'toca', meta: [3], paras: [['Le entregaron el diploma a las seis.', 'El padre llegó tarde, con el uniforme puesto.'], ['«¿Y eso para qué sirve?», preguntó.', 'Esa noche lo colgó en la pared de la sala.']], pista: 'Esa cuenta lo que pasó o lo que dijo. Busca lo que hizo con el diploma.' }, 'Dijo una cosa; hizo otra. El gesto pesa más.')],
+], 'Busca el gesto, señala la frase y no pongas lo que sentirías tú.');
+;
+//#archivo js/explora-pu-vo.js
+// Preuniversitario · lectura, mundo 5 «Vocabulario en contexto» (Explora): pu-vo-1 a pu-vo-4. Textos cortos propios.
+xpLec('pu-vo-1', [
+  ['La prueba del reemplazo',
+    xpMira('hoja', 'Empecemos por la idea: el sinónimo bueno es el que **encaja en la oración**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Presentó una propuesta sólida y la aprobaron.'], ['Presentó una propuesta dura y la aprobaron.'], ['Presentó una propuesta pesada y la aprobaron.'], ['Presentó una propuesta bien fundada y la aprobaron.']] }, [
+      ['¿Qué quiere decir «sólida» aquí?', { luz: [0] }],
+      ['«Dura» es un sentido de sólida, pero la oración se vuelve rara.', { luz: [1], tacha: [1] }],
+      ['«Pesada»: tampoco es eso.', { luz: [2], tacha: [2] }],
+      ['«Bien fundada»: por eso la aprobaron. Encaja.', { luz: [0, 3], nota: { 3: 'encaja' } }],
+      ['Se reemplaza y se lee la oración entera, hasta el final.', {}],
+    ], 'Reemplaza, lee la oración completa y quédate con la que dice lo mismo.'),
+    xpHaz('hoja', '«Fue una respuesta **seca**: dijo no y colgó». Subraya la palabra que encaja.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['árida'], ['deshidratada'], ['cortante'], ['delgada']], pista: 'Ponla en la oración: ¿una respuesta puede ser así? Mira «dijo no y colgó».' }, 'Lo que sigue en la oración confirma el sentido.')],
+  ['Verbos concretos, ideas',
+    xpMira('hoja', 'Segunda idea: a veces un verbo de **cosas** se usa con **ideas**.', { paras: [['Con un dato derribó la mentira.'], ['Cocinaron el plan durante meses.'], ['El rumor apagó el entusiasmo.']] }, [
+      ['Nadie tumba paredes ni prende una estufa aquí.', {}],
+      ['Derribar una idea: mostrar que es falsa.', { luz: [0], nota: { 0: 'mostrar que es falsa' } }],
+      ['Cocinar un plan: prepararlo con calma.', { luz: [1], nota: { 1: 'preparar con calma' } }],
+      ['Apagar el entusiasmo: hacer que se acabe.', { luz: [2], nota: { 2: 'acabar' } }],
+      ['Se aplica la misma prueba: reemplazar y leer.', {}],
+    ], 'Piensa qué hace el verbo con una cosa y busca lo parecido con una idea.'),
+    xpHaz('hoja', 'Pon al margen lo que quiere decir cada verbo.', { modo: 'margen', rotulos: ['aclarar', 'detener', 'aumentar'], meta: [1, 0, 2], paras: [['Frenó los rumores con un comunicado.'], ['Despejó las dudas de todos.'], ['El video alimentó la polémica.']], pista: 'Alguno no va ahí. ¿Qué hace un freno, qué pasa cuando se despeja, qué hace un alimento?' }, 'De la cosa a la idea.')],
+  ['Ni al pie de la letra ni de más',
+    xpMira('hoja', 'Tercera idea: al entender una frase, cuida **hasta dónde** llega.', { letras: ['1', 'a', 'b', 'c'], paras: [['«El coro me enseñó a oír», dice Rita.'], ['Le curó los oídos.'], ['Aprendió a prestar atención a los demás.'], ['Ahora oye todo lo que pasa en el mundo.']] }, [
+      ['Rita no habla de sus oídos.', { luz: [0] }],
+      ['«Le curó»: al pie de la letra, se queda corta.', { luz: [1], nota: { 1: 'corta' } }],
+      ['«Todo lo que pasa en el mundo»: exagera.', { luz: [3], nota: { 3: 'de más' } }],
+      ['Prestar atención a los demás: en un coro se aprende eso.', { luz: [2], nota: { 2: 'justa' } }],
+      ['Y una bisagra como «porque» o «sin embargo» también ajusta lo dicho.', {}],
+      ['Lo que se dice con otras palabras sigue siendo el mismo hecho.', {}],
+    ], 'La justa recoge lo que el texto cuenta: ni literal ni exagerada.'),
+    xpHaz('hoja', '«La montaña le bajó los humos». Subraya la versión **justa**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Allá arriba no hay humo.'], ['Subirla lo volvió menos presumido.'], ['Nunca volvió a creer en sí mismo.']], pista: 'Esa la toma al pie de la letra o la exagera.' }, 'Ni el humo de verdad ni un cambio total.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«Su explicación fue **clara** y hasta los más pequeños entendieron». Tacha las dos que **no** encajan.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 3], paras: [['blanca'], ['sencilla'], ['fácil de seguir'], ['transparente como el agua del río']], pista: 'Alguna de las tachadas sí explica que los pequeños entendieran.' }, 'El final de la oración decide.')],
+], 'Reemplaza, lee hasta el final y cuida hasta dónde llega.');
+
+xpLec('pu-vo-2', [
+  ['Una palabra, varios sentidos',
+    xpMira('hoja', 'Empecemos por la idea: la misma palabra cambia de sentido; la **oración** elige.', { letras: ['A', 'B', 'C'], paras: [['Se le rompió la hoja del cuchillo.'], ['Cayó una hoja del árbol.'], ['Firmó la última hoja.']] }, [
+      ['Tres veces «hoja». Tres cosas distintas.', {}],
+      ['«Del cuchillo»: es la parte que corta.', { luz: [0], nota: { 0: 'filo' } }],
+      ['«Del árbol»: es parte de una planta.', { luz: [1], nota: { 1: 'de una planta' } }],
+      ['«Firmó»: es de papel.', { luz: [2], nota: { 2: 'de papel' } }],
+      ['Las palabras vecinas eligen el sentido. Eso se llama polisemia.', {}],
+    ], 'Mira las palabras vecinas: ellas eligen el sentido.'),
+    xpHaz('hoja', 'Pon al margen qué es «**cabo**» en cada oración.', { modo: 'margen', rotulos: ['militar', 'punta de tierra', 'extremo o final'], meta: [1, 2, 0], paras: [['El barco rodeó el cabo.'], ['Al cabo de un rato volvió.'], ['El cabo saludó al sargento.']], pista: 'Alguno no va ahí. ¿Quién saluda, qué se rodea y qué llega al final?' }, 'El verbo de cada oración decide.')],
+  ['El sentido más común',
+    xpMira('hoja', 'Segunda idea: la opción trampa es el sentido **más común**, que no es el del texto.', { letras: ['1', 'a', 'b'], paras: [['El jurado falló a favor de la niña.'], ['El jurado se equivocó.'], ['El jurado decidió.']] }, [
+      ['«Falló»: lo primero que uno piensa es «se equivocó».', { luz: [0] }],
+      ['Pero «a favor de» no va con equivocarse.', { luz: [0, 1], tacha: [1] }],
+      ['Fallar, en un jurado, es decidir.', { luz: [0, 2], nota: { 2: 'encaja' } }],
+      ['El sentido más común es la trampa favorita.', {}],
+      ['Desconfía de la primera que se te ocurra y haz la prueba.', {}],
+    ], 'El sentido más común suele ser la trampa: pruébalo en la oración.'),
+    xpHaz('hoja', '«El actor hizo un **papel** difícil». Subraya el sentido que tiene ahí.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['hoja para escribir'], ['documento'], ['billete'], ['personaje']], pista: 'Esa es otra clase de papel. ¿Qué hace un actor?' }, 'Quién lo hace también elige el sentido.')],
+  ['Lo que retoma y lo que aclara',
+    xpMira('hoja', 'Tercera idea: para entender, mira también qué **retoma** cada palabra y qué hace cada **signo**.', { paras: [['El pueblo hizo una minga:', 'todos pusieron un día de trabajo.'], ['Con ese esfuerzo,', 'abrieron el camino.'], ['Los dueños de la finca,', 'que viven lejos,', 'no ayudaron; nadie contó con ellos.']] }, [
+      ['Los dos puntos aclaran qué es una minga.', { luz: [0, 1], nota: { 0: 'aclara' } }],
+      ['«Ese esfuerzo» retoma lo anterior: va después.', { luz: [2], nota: { 1: 'retoma' } }],
+      ['La coma abre una aclaración que se puede quitar.', { luz: [5], nota: { 2: 'aclaración' } }],
+      ['«Ellos»: los dueños, no el pueblo.', { luz: [4, 6] }],
+      ['«Al cabo de», «mientras tanto» ordenan en el tiempo.', {}],
+      ['Y un hecho trae otro: el esfuerzo abre el camino.', { luz: [2, 3] }],
+    ], '«Ese…» retoma, los dos puntos aclaran y la coma puede abrir algo que se quita.'),
+    xpHaz('hoja', 'Subraya la oración que **solo puede ir después** de otra.', { modo: 'toca', meta: [2], paras: [['Los vecinos pintaron la cancha.', 'En la cuadra viven treinta familias.'], ['Con ese arreglo volvieron los torneos.', 'Los sábados hay mercado en la plaza.']], pista: 'Esa no retoma nada con «ese». Busca la que da algo por contado.' }, '«Ese arreglo» necesita un arreglo ya contado.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«La **corriente** se fue a las ocho y prendimos velas». Tacha los dos sentidos que **no** son.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 1], paras: [['agua que corre'], ['moda de pensamiento'], ['electricidad']], pista: 'Alguna de las tachadas es justo la que obliga a prender velas.' }, 'Las velas eligieron el sentido.')],
+], 'Mira las vecinas, desconfía del sentido más común y sigue lo que se retoma.');
+
+xpLec('pu-vo-3', [
+  ['No es la suma de las palabras',
+    xpMira('hoja', 'Empecemos por la idea: en una **frase hecha**, el sentido no sale de sumar las palabras.', { paras: [['Pedro se durmió en los laureles.'], ['A Ana se le fueron las luces.'], ['A Luis le tomaron el pelo con la rifa.']] }, [
+      ['Aquí no hay laureles, ni luces, ni pelo.', {}],
+      ['Dormirse en los laureles: confiarse y dejar de esforzarse.', { luz: [0], nota: { 0: 'se confió' } }],
+      ['Irse las luces: no poder pensar.', { luz: [1], nota: { 1: 'se bloqueó' } }],
+      ['Tomar el pelo: burlarse de alguien.', { luz: [2], nota: { 2: 'se burlaron de él' } }],
+      ['El sentido está en la situación, no en las palabras sueltas.', {}],
+    ], 'No sumes las palabras: mira qué está pasando.'),
+    xpHaz('hoja', 'Pon al margen lo que quiere decir cada expresión.', { modo: 'margen', rotulos: ['fingir no ver', 'acertar', 'excederse'], meta: [1, 2, 0], paras: [['Dio en el clavo: halló la falla al primer intento.'], ['Se le fue la mano: le echó sal tres veces.'], ['Hizo la vista gorda: los vio copiar y siguió de largo.']], pista: 'Alguno no va ahí. Lo que va después de los dos puntos lo explica.' }, 'Lo que sigue a los dos puntos da el sentido.')],
+  ['El contexto la explica',
+    xpMira('hoja', 'Segunda idea: si no conoces la expresión, **la situación** la explica.', { paras: [['Probó una llave, probó otra', 'y volvió a la primera:', 'daba palos de ciego.'], ['No decía nada;', 'su hermana le dijo: «suelte la lengua».']] }, [
+      ['«Daba palos de ciego». ¿Qué será?', { luz: [2] }],
+      ['Lo que pasó antes fue probar sin saber.', { luz: [0, 1], nota: { 0: 'probar sin saber' } }],
+      ['«Suelte la lengua». No decía nada…', { luz: [3, 4] }],
+      ['…así que soltar la lengua es hablar.', { luz: [4], nota: { 1: 'hablar' } }],
+      ['No hace falta saber de dónde viene.', {}],
+      ['Las comillas traen palabras exactas; sin ellas, es con otras palabras.', {}],
+    ], 'Busca antes o después la situación que la explica.'),
+    xpHaz('hoja', '«Sacó la mejor nota: **se lució**». Subraya lo que explica la expresión.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['brilló en la oscuridad'], ['lo hizo muy bien'], ['se cansó'], ['apagó la luz']], pista: 'Esa la toma al pie de la letra o no va con la nota.' }, 'La nota explica el lucirse.')],
+  ['Exagerar para decir',
+    xpMira('hoja', 'Tercera idea: muchas expresiones **exageran**. No se leen al pie de la letra.', { letras: ['A', 'B', 'C'], paras: [['Es más viejo que el agua.'], ['Me lo dijo mil veces.'], ['Caminó dos horas hasta la escuela.']] }, [
+      ['Nadie es más viejo que el agua: exagera para decir «muy viejo».', { luz: [0], nota: { 0: 'exagera' } }],
+      ['Nadie contó mil veces: quiere decir «muchas».', { luz: [1], nota: { 1: 'exagera' } }],
+      ['Dos horas sí se caminan: al pie de la letra.', { luz: [2], nota: { 2: 'tal cual' } }],
+      ['Exagerar así se llama hipérbole.', {}],
+      ['La prueba: imagínalo tal cual. Si es imposible, es una manera de decir.', {}],
+      ['Y lo que alguien dice deja ver su ánimo: vergüenza, desánimo, conformidad.', {}],
+    ], 'Imagínalo tal cual: si es imposible, es una manera de decir.'),
+    xpHaz('hoja', '**Tacha** las dos que **no** se leen al pie de la letra.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 2], paras: [['Tengo un hambre de lobo.'], ['Comí a las doce.'], ['Se me vino el mundo encima.'], ['El plato estaba frío.']], pista: 'Alguna de las tachadas sí pudo pasar tal cual.' }, 'Ni lobo ni mundo: exageraciones.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«Le dieron la noticia y **se quedó de una pieza**». Subraya lo que pasó.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['No se rompió.'], ['Se alegró mucho.'], ['Se sorprendió tanto que no pudo moverse.'], ['Siguió caminando.']], pista: 'Esa la toma al pie de la letra o no va con quedarse quieto.' }, 'De una pieza, como una estatua.')],
+], 'No sumes las palabras; mira la situación y prueba si es posible tal cual.');
+
+xpLec('pu-vo-4', [
+  ['Las piezas',
+    xpMira('hoja', 'Empecemos por la idea: muchas palabras están hechas de **piezas** con sentido.', { letras: ['A', 'B', 'C', 'D'], paras: [['bio', 'logía'], ['in', 'vis', 'ible'], ['sub', 'marino'], ['micro', 'scopio']] }, [
+      ['Bio- es vida y -logía, estudio: estudio de la vida.', { luz: [0, 1], nota: { 0: 'estudio de la vida' } }],
+      ['In- niega, vis- es ver, -ible es «que se puede».', { luz: [2, 3, 4], nota: { 1: 'que no se puede ver' } }],
+      ['Sub- quiere decir debajo.', { luz: [5, 6], nota: { 2: 'debajo del mar' } }],
+      ['Micro- quiere decir pequeño.', { luz: [7, 8], nota: { 3: 'para ver lo pequeño' } }],
+      ['Otras: anti- contra, inter- entre, foto- luz, -voro que come, -fobia rechazo, aud- oír.', {}],
+      ['Una palabra nueva se parte y se arma.', {}],
+    ], 'Parte la palabra: comienzo, raíz y final. Busca otras que tengan la misma pieza.'),
+    xpHaz('hoja', 'Pon al margen lo que significa cada palabra.', { modo: 'margen', rotulos: ['que come hierba', 'contra el robo', 'debajo del suelo'], meta: [1, 2, 0], paras: [['antirrobo'], ['subsuelo'], ['herbívoro']], pista: 'Alguno no va ahí. Anti- es contra, sub- es debajo y -voro es que come.' }, 'Con las piezas se deduce lo que nunca se ha visto.')],
+  ['Piezas que engañan',
+    xpMira('hoja', 'Segunda idea: a veces la pieza **engaña**, y manda el contexto.', { letras: ['A', 'B', 'C'], paras: [['Va a rehacer la tarea.'], ['Le gusta recordar a su abuela.'], ['El regalo es para ti.']] }, [
+      ['Rehacer: hacer otra vez. Aquí re- ayuda.', { luz: [0], nota: { 0: 'otra vez' } }],
+      ['Recordar no es «cordar» otra vez: es traer a la memoria.', { luz: [1], nota: { 1: 'engaña' } }],
+      ['Regalo no es «galo» otra vez.', { luz: [2], nota: { 2: 'engaña' } }],
+      ['La prueba: quita la pieza y agrega «otra vez». ¿Dice lo mismo?', {}],
+      ['Si no encaja en la oración, manda el contexto.', {}],
+    ], 'Prueba la lectura por piezas en la oración; si no encaja, manda el contexto.'),
+    xpHaz('hoja', '**Tacha** las dos palabras en que re- **no** es «otra vez».', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['reescribir'], ['resolver un problema'], ['rellenar el vaso'], ['respetar una regla']], pista: 'Alguna de las tachadas sí es hacer algo otra vez.' }, 'Escribir y llenar se repiten; resolver y respetar, no.')],
+  ['El texto también ayuda',
+    xpMira('hoja', 'Tercera idea: muchas veces el texto **traduce** la palabra difícil.', { paras: [['Es un animal nocturno:', 'sale cuando oscurece.'], ['Son insectívoros, es decir,', 'comen insectos.'], ['Podría servir de medicina;', 'en cambio, la raíz es venenosa.']] }, [
+      ['Los dos puntos traducen «nocturno».', { luz: [0, 1], nota: { 0: 'traduce' } }],
+      ['«Es decir» también traduce.', { luz: [2, 3], nota: { 1: 'traduce' } }],
+      ['«Podría» no es «ya sirve»: cuida el verbo.', { luz: [4] }],
+      ['«En cambio» compara dos cosas distintas.', { luz: [5], nota: { 2: 'compara' } }],
+      ['Nombrar algo para comparar no es decir que esté ahí.', {}],
+      ['Y un proceso se sigue paso a paso.', {}],
+    ], '«Es decir» y los dos puntos traducen; «podría» no asegura; «en cambio» compara.'),
+    xpHaz('hoja', 'Subraya el trozo que **traduce** «perenne».', { modo: 'toca', meta: [1], paras: [['Es un árbol perenne, es decir,', 'no pierde las hojas en todo el año.'], ['Crece junto al agua', 'y da una sombra fresca.']], pista: 'Ese no explica la palabra. Busca lo que va después de «es decir».' }, 'El propio texto suele dar la clave.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«Una planta **fotófila** no crece bajo techo». Subraya lo que significa (foto-, luz; -fila, que ama).', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['que sale en fotos'], ['que le teme a la luz'], ['que forma filas'], ['que necesita mucha luz']], pista: 'Esa suena parecido, pero no va con las piezas ni con «bajo techo».' }, 'Piezas y contexto dicen lo mismo: ahí no hay duda.')],
+], 'Parte la palabra, arma el sentido y pruébalo en la oración.');
+;
+//#archivo js/explora-pu-ap.js
+// Preuniversitario · lectura, mundo 6 «Aplicación y analogía» (Explora): pu-ap-1 y pu-ap-2. Textos cortos propios.
+xpLec('pu-ap-1', [
+  ['Sacar el principio',
+    xpMira('hoja', 'Empecemos por la idea: para llevar una idea a otro caso, primero se saca el **principio**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Rosa anota cada gasto; desde entonces gasta menos.'], ['Rosa tiene una libreta.'], ['Lo que se mide, mejora.'], ['Todo el que anota se vuelve rico.']] }, [
+      ['Este es el caso.', { luz: [0] }],
+      ['La libreta es un detalle: no sirve para otro tema.', { luz: [1], nota: { 1: 'el caso' } }],
+      ['«Se vuelve rico» dice más de lo que muestra el caso.', { luz: [3], nota: { 3: 'de más' } }],
+      ['«Lo que se mide, mejora»: sirve para gastos, sueño o entrenamientos.', { luz: [2], nota: { 2: 'principio' } }],
+      ['El principio no nombra a Rosa ni su libreta.', { luz: [2] }],
+    ], 'El principio dice lo mismo sin nombrar el caso, y no exagera.'),
+    xpHaz('hoja', '«El equipo ensayó la jugada lenta cien veces; en el partido le salió rápida». Subraya el **principio**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['El equipo ganó el partido.'], ['Cien es un buen número.'], ['Lo que se practica despacio sale bien deprisa.'], ['Practicar hace perfecto todo.']], pista: 'Esa se queda en el caso, agrega algo o exagera.' }, 'Sirve también para un músico o para un cirujano.')],
+  ['La estructura, no el tema',
+    xpMira('hoja', 'Segunda idea: el caso nuevo puede ser de **otro tema**; importa la estructura.', { letras: ['1', 'a', 'b', 'c'], paras: [['Principio: quien avisa a tiempo evita un daño mayor.'], ['El conductor llama al taller al primer ruido.'], ['La vecina cuenta que anoche llovió.'], ['Una salvavidas pita al ver la primera ola grande.']] }, [
+      ['Dos piezas: avisar pronto y evitar algo peor.', { luz: [0] }],
+      ['El conductor: aviso temprano y daño evitado. Cumple.', { luz: [1], nota: { 1: 'cumple' } }],
+      ['La vecina cuenta algo, pero no evita nada.', { luz: [2], nota: { 2: 'no cumple' } }],
+      ['La salvavidas: otro tema, la misma estructura. Cumple.', { luz: [3], nota: { 3: 'cumple' } }],
+      ['Que se parezca el tema no basta; que cambie no importa.', {}],
+      ['Un dato apoya la idea, la debilita o simplemente no pesa.', {}],
+    ], 'Busca las piezas del principio en el caso. Si falta una, no se cumple.'),
+    xpHaz('hoja', 'Principio: **repartir una carga la hace liviana**. Tacha los dos casos que **no** lo cumplen.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['Diez vecinos cargan el piano.'], ['Un atleta levanta más cada mes.'], ['Cada quien estudia un capítulo y lo explica.'], ['Compran un piano más pequeño.']], pista: 'Alguna de las tachadas sí reparte algo entre varios.' }, 'Un piano o un libro: se reparte la carga.')],
+  ['Del caso al límite',
+    xpMira('hoja', 'Tercera idea: un texto va **del caso a la idea**, y a veces le pone un **límite**.', { paras: [['En la esquina, todos cruzan por el mismo hueco.'], ['Ponerle una reja no sirvió.'], ['La idea va más allá de esa esquina:', 'la gente busca lo fácil.'], ['Eso no quiere decir que todo se valga.']] }, [
+      ['Primero presenta lo que pasa.', { luz: [0], nota: { 0: 'presenta' } }],
+      ['Después cuenta lo que no funcionó.', { luz: [1], nota: { 1: 'lo que falló' } }],
+      ['«Va más allá»: de ahí sale la idea general.', { luz: [2], nota: { 2: 'la idea' } }],
+      ['Los dos puntos anuncian en qué consiste.', { luz: [3] }],
+      ['«Eso no quiere decir»: le pone un límite.', { luz: [4], nota: { 3: 'un límite' } }],
+      ['Las comillas a veces solo presentan un nombre especial.', {}],
+    ], '«Va más allá» saca la idea; «eso no significa» le pone un límite.'),
+    xpHaz('hoja', 'Subraya la oración que le pone un **límite** a la idea.', { modo: 'toca', meta: [3], paras: [['Los gatos eligen la caja y no la cama cara.', 'La idea sirve para muchos regalos.'], ['A veces lo sencillo gusta más.', 'Pero no todo lo barato gusta.']], pista: 'Esa cuenta el caso o dice la idea. Busca la que la frena.' }, 'Todo principio tiene un hasta dónde.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Principio: **un error visto a tiempo enseña**. Subraya el caso que lo cumple.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Esconden la nota mala.'], ['Revisan el examen y anotan en qué fallaron.'], ['El profesor no corrige.'], ['Nadie falló.']], pista: 'A ese le falta una pieza: que el error se vea o que enseñe.' }, 'Error, verlo y aprender: las tres piezas.')],
+], 'Saca el principio, busca sus piezas en el caso y respeta sus límites.');
+
+xpLec('pu-ap-2', [
+  ['La misma relación',
+    xpMira('hoja', 'Empecemos por la idea: en una **analogía**, la relación es la misma a los dos lados.', { letras: ['1', 'a', 'b', 'c'], paras: [['Remo es a bote como…'], ['pedal es a bicicleta'], ['agua es a río'], ['bote es a lago']] }, [
+      ['Primero se dice la relación con un verbo.', { luz: [0] }],
+      ['El remo mueve al bote.', { luz: [0], nota: { 0: 'mueve' } }],
+      ['El pedal mueve a la bicicleta: es la misma.', { luz: [1], nota: { 1: 'mueve' } }],
+      ['El agua forma el río: es otra relación.', { luz: [2], nota: { 2: 'forma' } }],
+      ['El bote flota en el lago: otra, aunque haya agua.', { luz: [3], nota: { 3: 'flota en' } }],
+      ['El tema parecido engaña; el verbo no.', {}],
+    ], 'Di la relación con un verbo y prueba el mismo verbo al otro lado.'),
+    xpHaz('hoja', '«**Llave es a puerta** como…». Subraya la que conserva la relación.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['puerta es a casa'], ['madera es a puerta'], ['contraseña es a celular'], ['ventana es a pared']], pista: 'La llave abre la puerta. ¿En esa, la primera abre la segunda?' }, 'Lo que abre y lo abierto.')],
+  ['Tipos de relación',
+    xpMira('hoja', 'Segunda idea: hay relaciones que se repiten mucho.', { letras: ['A', 'B', 'C', 'D'], paras: [['ladrillo y muro'], ['pincel y pintora'], ['chispa e incendio'], ['cachorro y perro']] }, [
+      ['El ladrillo es parte del muro: parte y todo.', { luz: [0], nota: { 0: 'parte y todo' } }],
+      ['La pintora usa el pincel: herramienta y quien la usa.', { luz: [1], nota: { 1: 'herramienta y quien la usa' } }],
+      ['La chispa trae el incendio: causa y efecto.', { luz: [2], nota: { 2: 'causa y efecto' } }],
+      ['El cachorro llega a ser perro: etapa y lo que llega a ser.', { luz: [3], nota: { 3: 'etapa y lo que llega a ser' } }],
+      ['Antes de mirar opciones, nombra la relación.', {}],
+    ], 'Parte y todo, herramienta y usuario, causa y efecto, etapa y lo que llega a ser.'),
+    xpHaz('hoja', 'Pon al margen la relación de cada pareja.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['causa y efecto', 'herramienta y quien la usa', 'parte y todo'], meta: [2, 0, 1], paras: [['pétalo y flor'], ['frío y escarcha'], ['tijera y peluquero']], pista: 'Alguno no va ahí. Arma una oración corta con cada pareja.' }, 'Una oración corta dice la relación.')],
+  ['Hasta dónde llega',
+    xpMira('hoja', 'Tercera idea: una comparación **explica**, pero siempre tiene un **límite**.', { paras: [['La memoria es como una bodega:', 'ahí se guarda lo vivido.'], ['Así como una bodega se llena, la memoria también.'], ['Pero una bodega no cambia lo que guarda,', 'y la memoria sí.']] }, [
+      ['Se presenta la comparación.', { luz: [0], nota: { 0: 'compara' } }],
+      ['«Así como… también» dice en qué se parecen.', { luz: [2], nota: { 1: 'se parecen' } }],
+      ['«Pero» señala en qué falla: el límite.', { luz: [3, 4], nota: { 2: 'el límite' } }],
+      ['Que tenga un límite no la vuelve inútil.', {}],
+      ['Una explicación avanza con «primero», «detrás», «después».', {}],
+      ['Y «por eso» trae lo que resulta.', {}],
+    ], '«Así como… también» dice en qué se parecen; «pero», en qué no.'),
+    xpHaz('hoja', 'Subraya la oración que dice el **límite** de la comparación.', { modo: 'toca', meta: [2], paras: [['Un libro es como un viaje.', 'Los dos llevan a otra parte.'], ['Solo que del libro se puede volver en un segundo.', 'Por eso se lee en el bus.']], pista: 'Esa dice en qué se parecen o qué resulta. Busca la diferencia.' }, '«Solo que» también pone límites.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«**Borrador es a novela** como…». Tacha las dos que **no** conservan la relación.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['boceto es a pintura'], ['lápiz es a escritor'], ['plano es a edificio'], ['capítulo es a novela']], pista: 'Alguna de las tachadas sí es una etapa de lo que llega a ser.' }, 'Antes fue borrador, boceto o plano.')],
+], 'Di la relación con un verbo, nómbrala y cuida el límite de la comparación.');
+;
+//#archivo js/explora-pu-fu.js
+// Preuniversitario · lectura, mundo 7 «Fuentes y voces» (Explora): pu-fu-1 y pu-fu-2. Textos cortos propios.
+xpLec('pu-fu-1', [
+  ['Directa e indirecta',
+    xpMira('hoja', 'Empecemos por la idea: las palabras de otro se **copian** o se **cuentan**.', { paras: [['«El mar está cansado», dice la buzo.'], ['La buzo dice que el mar está cansado.'], ['Según la buzo, el mar está cansado.'], ['Dijo que el mar estaba «como de lata».']] }, [
+      ['Comillas y palabras exactas: cita directa.', { luz: [0], nota: { 0: 'directa' } }],
+      ['«Dice que…»: se cuenta. Cita indirecta.', { luz: [1], nota: { 1: 'indirecta' } }],
+      ['«Según…» también cuenta con otras palabras.', { luz: [2], nota: { 2: 'indirecta' } }],
+      ['A veces solo se copia una expresión, dentro de la oración de otro.', { luz: [3], nota: { 3: 'solo una expresión' } }],
+      ['Las comillas prometen: esto lo dijo tal cual.', {}],
+    ], 'Comillas: palabras exactas. «Que» o «según»: contadas por quien escribe.'),
+    xpHaz('hoja', '**Tacha** las dos citas **indirectas**.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['«Me iré al alba», anunció.'], ['Anunció que se iría al alba.'], ['«¿Y el perro?», preguntó.'], ['Según su tía, se fue temprano.']], pista: 'Alguna de las tachadas copia las palabras exactas. Mira las comillas.' }, 'Sin comillas, alguien lo cuenta a su manera.')],
+  ['Quién habla y quién escribe',
+    xpMira('hoja', 'Segunda idea: la voz de quien **escribe** no es la de quienes **cita**.', { paras: [['El doctor Paz sostiene que hay que dormir más.'], ['La entrenadora admite que no siempre se puede.'], ['Me parece que los dos tienen razón a medias.']] }, [
+      ['«Sostiene»: es la idea del doctor.', { luz: [0], nota: { 0: 'el doctor' } }],
+      ['«Admite»: la entrenadora reconoce algo que no le conviene.', { luz: [1], nota: { 1: 'la entrenadora' } }],
+      ['«Me parece»: ahora habla quien escribe.', { luz: [2], nota: { 2: 'el autor' } }],
+      ['Cada párrafo suele presentar a su voz en la primera oración.', {}],
+      ['«Eso» puede apuntar a un hecho completo, y «su», a quien habla.', {}],
+      ['Antes de atribuir una idea, busca su marca.', {}],
+    ], '«Yo», «creo», «me parece», «a mi modo de ver» son de quien escribe. Lo demás tiene otro dueño.'),
+    xpHaz('hoja', 'Pon al margen de quién es cada idea.', { modo: 'margen', rotulos: ['el autor', 'el panadero', 'la inspectora'], meta: [2, 1, 0], paras: [['Faltan extintores, afirma la inspectora.'], ['«Los compro el lunes», prometió el panadero.'], ['Creo que el lunes es tarde.']], pista: 'Alguno no va ahí. Busca el verbo y la primera persona.' }, 'La primera persona sin comillas es de quien escribe.')],
+  ['Lo que concluye el autor',
+    xpMira('hoja', 'Tercera idea: al final, el autor dice **su tesis**, y hay datos que la mueven.', { paras: [['Unos quieren más buses;', 'otros, más calles.'], ['No se trata de buses o calles,', 'sino de viajar menos.'], ['Quien trabaja cerca no necesita ni lo uno ni lo otro.']] }, [
+      ['Primero, las voces que discuten.', { luz: [0, 1], nota: { 0: 'las voces' } }],
+      ['«No se trata de… sino de…»: ahí está la tesis.', { luz: [2, 3], nota: { 1: 'la tesis' } }],
+      ['Un dato que la favorece, la apoya.', { luz: [4], nota: { 2: 'la apoya' } }],
+      ['Si un estudio dijera que nadie quiere vivir cerca, la debilitaría.', {}],
+      ['El color de los buses no le haría nada.', {}],
+      ['Un resumen guarda el tema, las voces y la tesis.', { luz: [2, 3] }],
+    ], '«No… sino…» suele decir la tesis. Un dato la apoya, la debilita o no pesa.'),
+    xpHaz('hoja', 'Tesis: «Hay que **sembrar árboles** en la avenida». Subraya el dato que la **debilita**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['La sombra baja la temperatura.'], ['La avenida tiene tres carriles.'], ['Las raíces romperían el tubo del agua.'], ['A la gente le gusta caminar con sombra.']], pista: 'Ese la apoya o no le hace nada. Busca el que daría una razón para no hacerlo.' }, 'Debilitar es dar una razón en contra.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Subraya la oración con la **tesis del autor**.', { modo: 'toca', meta: [3], paras: [['«El circo educa», dice un payaso.', 'Una maestra opina que distrae.'], ['Los dos hablan de niños distintos.', 'A mi juicio, depende de qué circo se lleve.']], pista: 'Esa es de otra voz o prepara el terreno. Busca la primera persona.' }, '«A mi juicio» abre la tesis.')],
+], 'Distingue lo copiado de lo contado, a quien habla de quien escribe, y busca la tesis.');
+
+xpLec('pu-fu-2', [
+  ['Tres posturas',
+    xpMira('hoja', 'Empecemos por la idea: frente a un tema se está **a favor**, **en contra** o se **matiza**.', { paras: [['Sí: el tren hace falta ya.'], ['No: el tren destruirá el bosque.'], ['Sí, pero por la orilla y de noche no.']] }, [
+      ['Tres voces sobre un tren.', {}],
+      ['«Sí»: esta voz está a favor.', { luz: [0], nota: { 0: 'a favor' } }],
+      ['«No»: esta voz está en contra.', { luz: [1], nota: { 1: 'en contra' } }],
+      ['«Sí, pero»: acepta con condiciones. Matiza.', { luz: [2], nota: { 2: 'matizada' } }],
+      ['Alguien puede estar a favor y aun así pedir algo: mira qué quiere al final.', {}],
+      ['Y querer cerrar casi todo es estar en contra, aunque no diga «todo».', {}],
+    ], 'A favor, en contra o sí, pero con condiciones.'),
+    xpHaz('hoja', 'Pon al margen la postura sobre el **horario nocturno**.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['matizada', 'a favor', 'en contra'], meta: [2, 0, 1], paras: [['Nadie debería estudiar a esa hora.'], ['Está bien, si hay transporte de regreso.'], ['Es lo mejor que han hecho.']], pista: 'Alguno no va ahí. Busca el «si» que pone una condición.' }, 'La condición es la huella del matiz.')],
+  ['La cita de afuera',
+    xpMira('hoja', 'Segunda idea: el examen trae una **cita que no está** y pregunta qué le hace a la tesis.', { letras: ['1', 'a', 'b', 'c'], paras: [['Tesis: el mercado debe cerrar a las seis.'], ['«Después de las seis hay más robos.»'], ['«A las siete llega la mitad de los clientes.»'], ['«El mercado tiene techo de zinc.»']] }, [
+      ['Se compara con la tesis, no con un detalle.', { luz: [0] }],
+      ['Más robos: le da la razón. Apoya.', { luz: [0, 1], nota: { 1: 'apoya' } }],
+      ['Se perderían clientes: le quita razón. Debilita.', { luz: [0, 2], nota: { 2: 'debilita' } }],
+      ['El techo: habla del mercado, pero no de la hora.', { luz: [3], nota: { 3: 'no pesa' } }],
+      ['Si la tesis tiene dos partes, basta con que toque una.', {}],
+    ], 'Supón que la cita es cierta: ¿la tesis queda más fuerte, más débil o igual?'),
+    xpHaz('hoja', 'Tesis: «Los murales del parque deben **conservarse**». Subraya la cita que **apoya**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['«Los pintaron en una noche.»'], ['«Desde que están, hay más visitantes.»'], ['«Tapan las grietas que hay que reparar.»'], ['«El parque tiene dos entradas.»']], pista: 'Esa debilita o no pesa. ¿Cuál daría una razón para dejarlos?' }, 'Apoyar es dar una razón.')],
+  ['Cómo se matiza',
+    xpMira('hoja', 'Tercera idea: matizar tiene **sus palabras**, y hay que leer el verbo.', { paras: [['El plan es bueno, aunque se queda corto.'], ['Reconozco que costará, pero vale la pena.'], ['Propone cobrar la entrada;', 'por eso habrá dinero para cuidar.'], ['Antes talaban; ahora guían.']] }, [
+      ['«Aunque» acepta y frena.', { luz: [0], nota: { 0: 'sí, pero' } }],
+      ['«Reconozco… pero» admite algo y sigue.', { luz: [1], nota: { 1: 'sí, pero' } }],
+      ['«Propone» no es «hizo». Cuida el verbo.', { luz: [2] }],
+      ['«Por eso» trae lo que resulta.', { luz: [3] }],
+      ['De comparar «antes» con «ahora» se deduce un cambio.', { luz: [4], nota: { 3: 'se deduce' } }],
+      ['«La mayor parte» no es «todo»: una opción que exagera es falsa.', {}],
+    ], '«Aunque», «pero», «reconozco»: matiz. «Propone» no es «hizo» ni «la mayor parte» es «todo».'),
+    xpHaz('hoja', 'Subraya la oración que **matiza**.', { modo: 'toca', meta: [2], paras: [['El festival atrae a miles.', 'Los hoteles se llenan.'], ['Es una fiesta, aunque deja mucha basura.', 'Dura tres días.']], pista: 'Esa solo informa. Busca la que acepta y frena a la vez.' }, 'Aceptar y frenar: eso es matizar.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Tesis: «Las visitas al faro **necesitan guía**». Tacha las dos citas que **no** la apoyan.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 2], paras: [['«El faro mide veinte metros.»'], ['«Sin guía, la mitad se pierde.»'], ['«Con o sin guía, todos llegan bien.»'], ['«Con guía, hay menos caídas.»']], pista: 'Alguna de las tachadas sí da una razón para llevar guía.' }, 'Una no pesa y la otra debilita.')],
+], 'Ubica la postura, compara cada cita con la tesis y lee con cuidado los verbos.');
+;
+//#archivo js/explora-pu-cn.js
+// Preuniversitario · lectura, mundo 8 «Conectores y función de partes» (Explora): pu-cn-1 y pu-cn-2. Textos cortos propios.
+xpLec('pu-cn-1', [
+  ['Lo que anuncia un conector',
+    xpMira('hoja', 'Empecemos por la idea: un **conector** avisa qué viene.', { letras: ['A', 'B', 'C', 'D', 'E'], paras: [['Llovió; sin embargo, salimos.'], ['Llovió; por lo tanto, no salimos.'], ['Llovió. Además, hacía frío.'], ['Llevamos de todo; por ejemplo, botas.'], ['No salimos porque llovía.']] }, [
+      ['«Sin embargo»: viene algo contra lo esperado. Contraste.', { luz: [0], nota: { 0: 'contraste' } }],
+      ['«Por lo tanto»: viene lo que resulta. Consecuencia.', { luz: [1], nota: { 1: 'consecuencia' } }],
+      ['«Además», «por otra parte»: suman.', { luz: [2], nota: { 2: 'suma' } }],
+      ['«Por ejemplo»: viene un caso.', { luz: [3], nota: { 3: 'ejemplo' } }],
+      ['«Porque»: viene la causa.', { luz: [4], nota: { 4: 'causa' } }],
+      ['Y «en suma», «en conclusión» recogen lo dicho.', {}],
+    ], 'Contraste, consecuencia, suma, ejemplo, causa y conclusión: el conector dice qué esperar.'),
+    xpHaz('hoja', 'Pon al margen lo que anuncia cada conector.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['contraste', 'suma', 'consecuencia'], meta: [2, 0, 1], paras: [['Se fue la luz; por eso cerraron.'], ['Es pequeño; no obstante, cabe todo.'], ['Es barato. Asimismo, dura más.']], pista: 'Alguno no va ahí. ¿Resulta, choca o se agrega?' }, '«No obstante» contrasta y «asimismo» suma.')],
+  ['Oponer y rectificar',
+    xpMira('hoja', 'Segunda idea: después de un **no**, «al contrario» **rectifica**.', { letras: ['A', 'B', 'C'], paras: [['Es caro, pero dura.'], ['No es caro; al contrario, es regalado.'], ['El problema no es el ruido; es, más bien, la hora.']] }, [
+      ['«Pero»: las dos ideas siguen en pie. Es caro y dura.', { luz: [0], nota: { 0: 'opone' } }],
+      ['«No es caro; al contrario…»: la primera se cae.', { luz: [1] }],
+      ['Se niega una y se pone otra: rectifica.', { luz: [1], nota: { 1: 'rectifica' } }],
+      ['«Más bien», «antes bien» y «sino» hacen lo mismo.', { luz: [2], nota: { 2: 'rectifica' } }],
+      ['La pista es el «no» de la primera parte.', {}],
+      ['Por eso ahí no cabe «sin embargo»: no hay nada a qué oponerse.', {}],
+    ], 'Oponer deja dos ideas en pie; rectificar niega una y pone otra en su lugar.'),
+    xpHaz('hoja', 'Subraya la oración que **rectifica**.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['Estudió, pero no pasó.'], ['Aunque llovía, jugaron.'], ['No fue un error, sino una broma.'], ['Llegó tarde; sin embargo, entró.']], pista: 'En esa siguen en pie las dos ideas. Busca la que niega una y pone otra.' }, '«No… sino…»: el rectificador más corto.')],
+  ['Lo que necesita un conector',
+    xpMira('hoja', 'Tercera idea: un conector **necesita** algo antes, y lo que sigue al contraste **pesa más**.', { paras: [['Dicen que el bus es lento.', 'Sin embargo, hoy llegó primero.'], ['Las razones son dos.'], ['En primer lugar, tiene carril propio.', 'Por otra parte, no busca parqueo.']] }, [
+      ['Lo que sigue a «sin embargo» suele ser lo que importa.', { luz: [1] }],
+      ['«Las razones» explican algo ya dicho.', { luz: [2], nota: { 1: 'explica lo anterior' } }],
+      ['«Por otra parte» solo va después de otra razón.', { luz: [3, 4], nota: { 2: 'razones' } }],
+      ['«Esto no quiere decir» frena algo que se acaba de decir.', {}],
+      ['Así se ordena un texto desordenado.', {}],
+      ['Y frenar no es negar: se le baja el volumen.', {}],
+    ], 'Cada conector pide algo antes. Después del contraste viene lo que más pesa.'),
+    xpHaz('hoja', 'Subraya la oración que el autor quiere que **más pese**.', { modo: 'toca', meta: [2], paras: [['El parque es bonito y tiene árboles.', 'Los domingos se llena.'], ['Sin embargo, no hay un solo baño.', 'Lo abrieron hace un año.']], pista: 'Esa prepara el terreno o agrega un dato. ¿Qué viene después del contraste?' }, 'El contraste señala lo importante.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«Estaba cansado; ___ siguió». Tacha los dos conectores que **no** sirven.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['sin embargo,'], ['por lo tanto,'], ['no obstante,'], ['por ejemplo,']], pista: 'Alguno de los tachados sí marca que seguir va contra lo esperado.' }, 'Seguir cansado va contra lo esperado: contraste.')],
+], 'Pregunta qué anuncia, si opone o rectifica, y qué necesita antes.');
+
+xpLec('pu-cn-2', [
+  ['Lo que hace un párrafo',
+    xpMira('hoja', 'Empecemos por la idea: cada parte **hace** algo en el argumento, y eso tiene nombre.', { paras: [['Pongamos un caso: la calle del puerto.'], ['Es verdad que había baches.'], ['Pero los baches no se arreglan con semáforos.'], ['En suma, hacía falta pavimento.']] }, [
+      ['Un caso que muestra la idea: ejemplifica o ilustra.', { luz: [0], nota: { 0: 'ejemplifica' } }],
+      ['«Es verdad que»: acepta algo del otro lado. Concede.', { luz: [1], nota: { 1: 'concede' } }],
+      ['«Pero»: muestra que no se sostiene. Refuta o desmonta.', { luz: [2], nota: { 2: 'refuta' } }],
+      ['«En suma»: recoge lo dicho. Concluye.', { luz: [3], nota: { 3: 'concluye' } }],
+      ['«Es decir» traduce: dice de frente lo que quedó escondido.', {}],
+      ['Las primeras palabras suelen delatar la función.', {}],
+    ], 'Ejemplificar, conceder, refutar, concluir: busca la marca en el comienzo.'),
+    xpHaz('hoja', 'Pon al margen qué hace cada oración.', { modo: 'margen', rotulos: ['concluye', 'concede', 'ejemplifica'], meta: [1, 2, 0], paras: [['Con razón se dice que cuesta.'], ['Por ejemplo, un pueblo vecino ahorró la mitad.'], ['En definitiva, conviene.']], pista: 'Alguno no va ahí. ¿Acepta, muestra un caso o recoge?' }, '«Con razón» acepta algo del otro lado.')],
+  ['Matizar y relativizar',
+    xpMira('hoja', 'Segunda idea: se **matiza** lo propio y se **relativiza** lo ajeno.', { letras: ['A', 'B'], paras: [['No digo que la música sobre;', 'digo que tape las voces.'], ['Puede que vengan más turistas,', 'pero eso dice poco del barrio.']] }, [
+      ['«No digo que…»: le pone límite a su propia crítica.', { luz: [0] }],
+      ['Es lo suyo: matiza.', { luz: [0, 1], nota: { 0: 'matiza lo propio' } }],
+      ['«Puede que…»: acepta un dato del otro.', { luz: [2] }],
+      ['«Pero eso dice poco»: le quita peso. Relativiza.', { luz: [2, 3], nota: { 1: 'relativiza lo ajeno' } }],
+      ['La pregunta es: ¿de quién es la idea que se limita?', {}],
+    ], '¿De quién es la idea que se limita? Propia: matiza. Ajena: relativiza.'),
+    xpHaz('hoja', 'Subraya la oración que **matiza lo propio**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Tal vez suban las ventas, pero importa poco.'], ['No estoy en contra de los perros, sino de que anden sueltos.'], ['Es posible que guste; eso no lo hace útil.']], pista: 'En esa se acepta algo del otro y se le quita peso. Busca dónde alguien aclara su propia postura.' }, 'Quien matiza aclara hasta dónde llega lo suyo.')],
+  ['Los signos',
+    xpMira('hoja', 'Tercera idea: los **signos** también hacen cosas.', { unidos: true, paras: [['Llegó el ', '«gran»', ' cambio: un semáforo.'], ['Vende frutas ', '—mango, lulo, guama—', ' en la esquina.'], ['Cualquiera puede ir ', '(si paga antes)', '.']] }, [
+      ['Comillas sobre «gran»: el autor no lo cree. Son irónicas.', { luz: [1], nota: { 0: 'ironía' } }],
+      ['Rayas: meten una lista de ejemplos.', { luz: [4], nota: { 1: 'ejemplos' } }],
+      ['Paréntesis: guardan una condición o aclaración.', { luz: [7], nota: { 2: 'condición' } }],
+      ['A veces lo que va en el paréntesis es lo más importante.', { luz: [7] }],
+      ['La ironía dice bonito lo grave; la burla muestra lo ridículo.', {}],
+      ['Y otras frases reconocen lo cierto o señalan un daño.', {}],
+    ], 'Comillas irónicas, rayas que meten ejemplos, paréntesis que guardan condiciones.'),
+    xpHaz('hoja', 'Subraya el trozo en que el autor **no cree** lo que dice la palabra.', { modo: 'toca', unidos: true, quietos: [0, 2, 4], meta: [3], paras: [['Abrieron la sede ', '(a las seis)', '. La ', '«comodidad»', ' de dos sillas para cien personas.']], pista: 'Ese aclara la hora. Busca la palabra que se contradice con lo que sigue.' }, 'Dos sillas para cien: la palabra no se sostiene.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Subraya la oración que **concede**.', { modo: 'toca', meta: [1], paras: [['El tranvía debe volver.', 'Sin duda, los rieles cuestan.'], ['Aun así, duran cincuenta años.', 'Por ejemplo, los de 1930 siguen ahí.']], pista: 'Esa defiende, responde o ilustra. Busca dónde se acepta algo en contra.' }, '«Sin duda» acepta antes de responder.')],
+], 'Nombra lo que hace cada parte, pregunta de quién es la idea y lee los signos.');
+;
+//#archivo js/explora-pu-ag.js
+// Preuniversitario · lectura, mundo 9 «Argumentación, intención y tono» (Explora): pu-ag-1 a pu-ag-3. Textos cortos propios.
+xpLec('pu-ag-1', [
+  ['Qué y por qué',
+    xpMira('hoja', 'Empecemos por la idea: la **tesis** dice **qué** se defiende; los argumentos, **por qué**.', { paras: [['Muchos llegan con hambre a clase.'], ['Sostengo que el colegio debe dar desayuno.'], ['Quien desayuna se concentra mejor.'], ['Además, cuesta menos que repetir un año.']] }, [
+      ['La primera prepara el terreno.', { luz: [0] }],
+      ['«Sostengo que»: ahí está lo que se defiende. La tesis.', { luz: [1], nota: { 1: 'tesis: qué' } }],
+      ['¿Por qué? Porque se concentra mejor. Argumento.', { luz: [2], nota: { 2: 'por qué' } }],
+      ['¿Por qué más? Porque cuesta menos. Otro argumento.', { luz: [3], nota: { 3: 'por qué' } }],
+      ['La prueba: responde «¿qué?» o responde «¿por qué?».', {}],
+    ], 'Tesis: ¿qué defiende? Argumento: ¿por qué?'),
+    xpHaz('hoja', 'Subraya la **tesis**.', { modo: 'toca', meta: [2], paras: [['El río pasa a dos cuadras.', 'Nadie lo mira.'], ['La ciudad debería abrir un paseo en la orilla.', 'Caminar baja el estrés.']], pista: 'Esa prepara el terreno o responde «¿por qué?».' }, 'Lo que se defiende, no las razones.')],
+  ['Tipos de argumento',
+    xpMira('hoja', 'Segunda idea: las razones pueden ser de **varias clases**.', { letras: ['A', 'B', 'C', 'D', 'E'], paras: [['Ocho de cada diez lo prefieren.'], ['En Tunja lo hicieron y bajó el ruido.'], ['Según la física Ana Gil, funciona.'], ['Quitar el freno no hace mejor un carro.'], ['Si hay sombra, la gente camina más.']] }, [
+      ['Cifras: argumento de datos.', { luz: [0], nota: { 0: 'datos' } }],
+      ['Un caso con nombre: ejemplo.', { luz: [1], nota: { 1: 'ejemplo' } }],
+      ['Habla un experto: argumento de autoridad.', { luz: [2], nota: { 2: 'autoridad' } }],
+      ['Una comparación con otra cosa: analogía.', { luz: [3], nota: { 3: 'analogía' } }],
+      ['Una cosa trae otra: causa.', { luz: [4], nota: { 4: 'causa' } }],
+    ], 'Datos, ejemplo, autoridad, analogía y causa.'),
+    xpHaz('hoja', 'Pon al margen el tipo de cada argumento.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['analogía', 'datos', 'autoridad'], meta: [2, 0, 1], paras: [['Lo recomienda la pediatra Luz Rey.'], ['Una ciudad sin parques es una casa sin ventanas.'], ['El 40 % no tiene carro.']], pista: 'Alguno no va ahí. Busca un experto, una comparación y una cifra.' }, 'Cada clase tiene su huella.')],
+  ['La objeción y su respuesta',
+    xpMira('hoja', 'Tercera idea: un buen texto nombra lo que diría **el otro lado** y le responde.', { paras: [['Hay quien piensa que el desayuno es tarea de la casa.'], ['Algunas casas, sin duda, pueden.'], ['Las loncheras vacías de los lunes cuentan el resto.']] }, [
+      ['«Se dirá que» o «Hay quien piensa»: la objeción.', { luz: [0], nota: { 0: 'objeción' } }],
+      ['«Sin duda», «admito que»: concede una parte.', { luz: [1], nota: { 1: 'concesión' } }],
+      ['Y responde con un hecho, sin decir «pero».', { luz: [2], nota: { 2: 'respuesta' } }],
+      ['La respuesta puede refutar o quitarle peso (relativizar).', {}],
+      ['Un dato apoya la tesis, la debilita o no pesa.', {}],
+      ['Al final, el texto suele volver a la tesis.', {}],
+    ], '«Hay quien piensa» objeta, «sin duda» concede y un hecho puede responder sin «pero».'),
+    xpHaz('hoja', 'Subraya la **concesión**.', { modo: 'toca', meta: [1], paras: [['Dirán que sale caro.', 'Admito que el primer año cuesta.'], ['Desde el segundo, se paga solo.', 'Por eso hay que empezar ya.']], pista: 'Esa objeta, responde o concluye. Busca dónde acepta una parte.' }, '«Admito que» acepta una parte.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Tesis: «Hay que **cerrar al tráfico** la calle los domingos». Tacha los dos datos que **no** la apoyan.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['En otra ciudad, las ventas subieron.'], ['La calle tiene doce cuadras.'], ['Los niños juegan sin peligro.'], ['El hospital quedaría sin acceso.']], pista: 'Alguna de las tachadas sí da una razón para cerrarla.' }, 'Uno no pesa y el otro la debilita.')],
+], 'Qué defiende, por qué, qué diría el otro lado y cómo se le responde.');
+
+xpLec('pu-ag-2', [
+  ['Para qué escribe',
+    xpMira('hoja', 'Empecemos por la idea: la **intención** es para qué se escribe.', { letras: ['A', 'B', 'C', 'D'], paras: [['El tren sale a las seis y cuesta tres mil.'], ['Súbase al tren: llegará antes y contaminará menos.'], ['Prometieron tren y entregaron un anuncio.'], ['¿Qué perdemos cuando dejamos de esperar un tren?']] }, [
+      ['Datos y ya: informar.', { luz: [0], nota: { 0: 'informar' } }],
+      ['Invita a hacer algo: persuadir.', { luz: [1], nota: { 1: 'persuadir' } }],
+      ['Señala un defecto: criticar.', { luz: [2], nota: { 2: 'criticar' } }],
+      ['Piensa en voz alta: reflexionar.', { luz: [3], nota: { 3: 'reflexionar' } }],
+      ['Los bordes ya dan una pista: una columna de humor no informa a secas.', {}],
+    ], 'Informar, persuadir, criticar o reflexionar: ¿qué quiere lograr en quien lee?'),
+    xpHaz('hoja', 'Pon al margen la intención de cada oración.', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['criticar', 'informar', 'persuadir'], meta: [1, 2, 0], paras: [['El museo abre a las nueve.'], ['Venga: no se arrepentirá.'], ['Gastaron en la puerta lo que faltaba para los cuadros.']], pista: 'Alguno no va ahí. ¿Da un dato, invita o señala un defecto?' }, 'El mismo museo sirve para tres intenciones.')],
+  ['El tono',
+    xpMira('hoja', 'Segunda idea: el **tono** es la actitud, y se oye hasta en un adverbio.', { paras: [['El informe, curiosamente, se perdió.'], ['Por fortuna, había copia.'], ['Una oficina ejemplar: abre una hora al mes.'], ['Entiendo a quien se cansó de esperar.']] }, [
+      ['«Curiosamente» no agrega un dato: sospecha.', { luz: [0], nota: { 0: 'sospecha' } }],
+      ['«Por fortuna» muestra alivio.', { luz: [1], nota: { 1: 'alivio' } }],
+      ['«Ejemplar», pero abre una hora: dice lo contrario. Ironía.', { luz: [2], nota: { 2: 'ironía' } }],
+      ['Y aquí comprende: el tono cambia según de quién se habla.', { luz: [3], nota: { 3: 'comprensión' } }],
+      ['La prueba: quita la palabra. Si el dato queda, solo había actitud.', {}],
+    ], 'Quita el adverbio: si el dato sigue, lo que perdiste era la actitud del autor.'),
+    xpHaz('hoja', 'Subraya la palabra que **solo** muestra actitud.', { modo: 'toca', unidos: true, quietos: [0, 2, 4, 6], meta: [3], paras: [['El bus pasó ', 'dos veces', ' y, ', 'lamentablemente', ', las ', 'dos', ' iba lleno.']], pista: 'Si quitas esa, se pierde un dato. Busca la que solo dice lo que le parece.' }, 'Sin «lamentablemente», el hecho queda completo.')],
+  ['Comillas con intención',
+    xpMira('hoja', 'Tercera idea: las **comillas** también tienen intención, y cada párrafo, una función.', { paras: [['Ofrecen viajes «sin sorpresas».'], ['En su contrato no está la palabra «devolución».'], ['No me burlo de quien compra.'], ['Antes de pagar, pregunte quién responde.']] }, [
+      ['Copia la promesa y toma distancia.', { luz: [0], nota: { 0: 'con distancia' } }],
+      ['Aquí muestra una palabra que falta.', { luz: [1], nota: { 1: 'lo que no dicen' } }],
+      ['«No me burlo»: aclara a quién no critica.', { luz: [2], nota: { 2: 'aclara' } }],
+      ['Y termina con un consejo.', { luz: [3], nota: { 3: 'aconseja' } }],
+      ['Criticar un método no es burlarse de quien cae en él.', {}],
+      ['La ironía se prueba: debajo del elogio hay un problema.', {}],
+    ], 'Comillas que toman distancia o muestran lo que falta. Y criticar algo no es burlarse de las personas.'),
+    xpHaz('hoja', 'Subraya la oración **irónica**.', { modo: 'toca', meta: [1], paras: [['El ascensor lleva un mes dañado.', 'Excelente servicio: así hacemos ejercicio.'], ['Los vecinos firmaron una carta.', 'Nadie ha respondido.']], pista: 'Esa cuenta un hecho. Busca el elogio que no puede ser en serio.' }, 'Elogiar lo dañado: dice lo contrario.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '«Por supuesto, el puente se cayó **otra vez**». Tacha los dos tonos que **no** tiene.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['alegre'], ['crítico'], ['neutral']], pista: 'Alguno de los tachados sí se oye en «por supuesto» y «otra vez».' }, 'Se esperaba lo peor: eso es criticar.')],
+], 'Para qué escribe, con qué actitud, y de quién habla en cada frase.');
+
+xpLec('pu-ag-3', [
+  ['Comprobar o valorar',
+    xpMira('hoja', 'Empecemos por la idea: un **hecho** se puede **comprobar**; una **opinión** **valora**.', { letras: ['A', 'B', 'C'], paras: [['El puente mide 80 metros.'], ['El puente es horrible.'], ['El puente se abrió en 1960.']] }, [
+      ['Se puede medir: es un hecho.', { luz: [0], nota: { 0: 'hecho' } }],
+      ['¿Con qué se mide lo horrible? Opinión.', { luz: [1], nota: { 1: 'opinión' } }],
+      ['Hay un registro: es un hecho.', { luz: [2], nota: { 2: 'hecho' } }],
+      ['«Mejor», «peor», «lamentable», «a mi juicio» suelen delatar opinión.', {}],
+      ['Pero la prueba es otra: ¿se puede verificar?', {}],
+    ], 'Pregunta: si alguien lo duda, ¿hay a dónde ir a mirar?'),
+    xpHaz('hoja', '**Tacha** las dos opiniones.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['El mercado cierra a las dos.'], ['Cerrar a las dos es absurdo.'], ['Es el mercado más acogedor.'], ['Hay cuarenta puestos.']], pista: 'Alguna de las tachadas se puede ir a comprobar.' }, 'La hora y los puestos se verifican.')],
+  ['Opiniones escondidas',
+    xpMira('hoja', 'Segunda idea: hay opiniones **sin** palabra que las delate, y hechos con palabras que **parecen** valorar.', { letras: ['A', 'B', 'C', 'D'], paras: [['El plan es acertado y ya es hora de aplicarlo.'], ['Nada ha unido tanto al pueblo.'], ['Es un suelo rico en hierro.'], ['Buena parte, el 45 %, vive lejos.']] }, [
+      ['«Acertado», «ya es hora»: juzga y exige. Opinión.', { luz: [0], nota: { 0: 'opinión' } }],
+      ['«Tanto» no se puede medir: opinión.', { luz: [1], nota: { 1: 'opinión' } }],
+      ['«Rico en hierro» se mide en un laboratorio: hecho.', { luz: [2], nota: { 2: 'hecho' } }],
+      ['«Buena parte», con su cifra: hecho.', { luz: [3], nota: { 3: 'hecho' } }],
+      ['No mires la palabra sola: mira la oración.', {}],
+      ['Y hay palabras que opinan calladas, como «mendigar» por «pedir».', {}],
+    ], 'No basta la palabra: «rico en» describe y «ya es hora» opina.'),
+    xpHaz('hoja', 'Subraya la oración que es un **hecho**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Tienen toda la razón en protestar.'], ['Es el árbol más alto: mide veinte metros.'], ['Hace falta que alguien responda.']], pista: 'Esa juzga o exige. ¿Cuál se puede ir a medir?' }, '«Más alto», aquí, se mide en metros.')],
+  ['Hechos que apoyan opiniones',
+    xpMira('hoja', 'Tercera idea: los textos mezclan los dos, y un **hecho** es lo que **prueba**.', { paras: [['Prestó ocho mil juegos el año pasado.'], ['Es la ludoteca más querida.'], ['Quienes jugaban allí hoy la atienden.'], ['Ojalá la arreglen pronto.']] }, [
+      ['Un dato: se puede revisar.', { luz: [0], nota: { 0: 'hecho' } }],
+      ['Una valoración apoyada en ese dato.', { luz: [1], nota: { 1: 'opinión' } }],
+      ['Otro hecho: prueba que formó gente.', { luz: [2], nota: { 2: 'hecho' } }],
+      ['Un deseo: también es opinión.', { luz: [3], nota: { 3: 'opinión' } }],
+      ['Si comparas dos cifras, también deduces hechos.', {}],
+      ['Una crónica cuenta hechos y de paso opina.', {}],
+    ], 'Para probar hace falta un hecho; la opinión se apoya en él.'),
+    xpHaz('hoja', 'Subraya el hecho que **prueba** que el coro crece.', { modo: 'toca', meta: [2], paras: [['El coro canta precioso.', 'Todos lo admiran.'], ['Pasó de nueve a treinta voces en un año.', 'Merece una sala mejor.']], pista: 'Esa valora o desea. Busca lo que se puede contar.' }, 'Nueve y treinta: se cuentan.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Subraya la **opinión** que no usa «mejor», «peor» ni «debería».', { modo: 'toca', meta: [3], paras: [['La feria dura tres días.', 'Vienen artesanos de ocho pueblos.'], ['El año pasado llovió dos tardes.', 'Ninguna fiesta se le compara.']], pista: 'Esa se puede verificar. ¿Cuál no tiene con qué medirse?' }, 'No hay cómo medir «ninguna se le compara».')],
+], 'Verificar es la prueba. Y las palabras, solas, engañan.');
+;
+//#archivo js/explora-pu-dt.js
+// Preuniversitario · lectura, mundo 10 «Lectura de dos textos» (Explora): pu-dt-1 y pu-dt-2. Textos cortos propios.
+xpLec('pu-dt-1', [
+  ['En los dos o en uno',
+    xpMira('hoja', 'Empecemos por la idea: una **coincidencia** tiene que estar en **los dos** textos.', { letras: ['1', '2', 'a', 'b', 'c'], paras: [['Los patios con árboles refrescan; hay que cuidarlos.'], ['Los patios con árboles ensucian; hay que cuidarlos con turnos.'], ['Hay que cuidarlos.'], ['Refrescan.'], ['Ensucian.']] }, [
+      ['Dos textos sobre lo mismo, con enfoques distintos.', { luz: [0, 1] }],
+      ['«Hay que cuidarlos» está en los dos: coincidencia.', { luz: [0, 1, 2], nota: { 2: 'los dos' } }],
+      ['«Refrescan» solo está en el primero.', { luz: [0, 3], nota: { 3: 'solo el 1' } }],
+      ['«Ensucian», solo en el segundo.', { luz: [1, 4], nota: { 4: 'solo el 2' } }],
+      ['El enfoque: uno mira lo que dan y otro lo que quitan.', {}],
+    ], 'Busca cada idea en los dos. Si solo está en uno, es diferencia.'),
+    xpHaz('hoja', 'Texto 1: «Leer en papel cansa menos y se recuerda más». Texto 2: «Leer en papel se recuerda más, pero pesa». Subraya la **coincidencia**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Cansa menos.'], ['Se recuerda más.'], ['Pesa.']], pista: 'Esa está solo en uno. Búscala en el otro texto.' }, 'Coincidir: estar en los dos.')],
+  ['Uno explica al otro',
+    xpMira('hoja', 'Segunda idea: a veces un texto **explica** lo que el otro solo afirma.', { letras: ['1', 'a', 'b', 'c'], paras: [['Texto 1: los niños se duermen en la tercera clase.'], ['Texto 2: el almuerzo se sirve a las diez y da sueño.'], ['Texto 2: los niños se duermen en clase.'], ['Texto 2: las clases duran una hora.']] }, [
+      ['El primero cuenta algo, pero no dice por qué.', { luz: [0] }],
+      ['«El almuerzo da sueño»: esa es la causa. Lo explica.', { luz: [0, 1], nota: { 1: 'lo explica' } }],
+      ['Repetir no es explicar.', { luz: [2], nota: { 2: 'repite' } }],
+      ['Un dato que no toca la causa, tampoco.', { luz: [3], nota: { 3: 'no toca la causa' } }],
+      ['La prueba: pon «porque» entre los dos.', { luz: [0, 1] }],
+      ['Y no hace falta que los autores estén de acuerdo.', {}],
+    ], 'Pon «porque» entre los dos: si tiene sentido, uno explica al otro.'),
+    xpHaz('hoja', 'Texto 1: «En esa calle hay menos accidentes». Subraya lo que lo **explica**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['En esa calle casi no hay choques.'], ['La calle tiene nombre de pájaro.'], ['Allá pusieron reductores de velocidad.']], pista: 'Esa repite o no toca la causa. Prueba con «porque».' }, 'Menos accidentes porque van más despacio.')],
+  ['Con qué se sostiene',
+    xpMira('hoja', 'Tercera idea: también se compara **con qué** respalda cada texto lo que dice.', { paras: [['Varios estudios señalan que puede servir.'], ['Una maestra cuenta que le funcionó.'], ['Yo lo he visto en mi taller.']] }, [
+      ['«Estudios», «puede»: investigación y cautela.', { luz: [0], nota: { 0: 'investigación' } }],
+      ['Lo que cuenta otra persona.', { luz: [1], nota: { 1: 'lo cuenta otro' } }],
+      ['«Yo», «mi taller»: experiencia propia.', { luz: [2], nota: { 2: 'experiencia del autor' } }],
+      ['Es una diferencia de respaldo, no de tema.', {}],
+      ['Y los textos se unen con «en cambio», «del mismo modo», «por eso».', {}],
+    ], 'Investigación, lo que cuenta otro o experiencia propia: mira la persona y la cautela.'),
+    xpHaz('hoja', 'Pon al margen el respaldo de cada oración.', { modo: 'margen', rotulos: ['experiencia propia', 'lo cuenta otro', 'investigación'], meta: [1, 2, 0], paras: [['Mi vecino dice que su huerta mejoró.'], ['Una encuesta a mil hogares lo confirma.'], ['En mi huerta, el abono tardó un mes.']], pista: 'Alguno no va ahí. ¿Habla «yo», habla otro o habla un estudio?' }, 'La primera persona delata la experiencia.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Texto 1: «El tren une y contamina poco». Texto 2: «El tren une, pero parte el bosque». **Tacha** las dos que no son coincidencia.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['Contamina poco.'], ['Une a la gente.'], ['Parte el bosque.']], pista: 'Alguna de las tachadas sí está en los dos textos.' }, 'Solo una idea está en ambos.')],
+], 'Busca en los dos, prueba con «porque» y compara los respaldos.');
+
+xpLec('pu-dt-2', [
+  ['La tesis como lente',
+    xpMira('hoja', 'Empecemos por la idea: para saber qué **diría** un autor, se usa **su tesis** como lente.', { letras: ['1', 'a', 'b', 'c'], paras: [['Autora: los museos deberían ser gratis.'], ['«Cobremos solo a los turistas.»'], ['«Que entre quien quiera, sin boleta.»'], ['«Subamos la entrada.»']] }, [
+      ['Esta es su tesis.', { luz: [0] }],
+      ['«Sin boleta»: encaja con su tesis.', { luz: [0, 2], nota: { 2: 'lo diría' } }],
+      ['«Subamos»: contradice su tesis.', { luz: [3], nota: { 3: 'no lo diría' } }],
+      ['«Solo a los turistas»: tampoco; pidió gratis, sin excepción.', { luz: [1], nota: { 1: 'no lo diría' } }],
+      ['No puede contradecir lo que ya dijo.', {}],
+    ], 'Pon la frase frente a la tesis: si la contradice, no lo diría.'),
+    xpHaz('hoja', 'Tesis: «Las tareas deben hacerse **en clase**». Subraya lo que **diría** ese autor.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['«Más tareas para el fin de semana.»'], ['«Guarden los últimos veinte minutos para practicar aquí.»'], ['«Los papás deben ayudar por la noche.»']], pista: 'Esa manda la tarea para la casa: contradice su tesis.' }, 'Lo que diría cabe dentro de su tesis.')],
+  ['Conceder, proponer, rechazar',
+    xpMira('hoja', 'Segunda idea: mira qué **sostiene**, qué **concede** y qué **rechaza** cada autor.', { paras: [['El taxi es más cómodo.'], ['Por supuesto, cuesta más.'], ['Los críticos dicen que es inseguro;'], ['pero esa crítica es vieja.'], ['Propongo compartirlo.']] }, [
+      ['Lo que sostiene: es idea suya.', { luz: [0], nota: { 0: 'sostiene' } }],
+      ['«Por supuesto», «no niego»: lo concede. También vale como idea suya.', { luz: [1], nota: { 1: 'concede' } }],
+      ['«Los críticos dicen»: no es de él.', { luz: [2], nota: { 2: 'lo dicen otros' } }],
+      ['«Pero» la rechaza: no está de acuerdo.', { luz: [3], nota: { 3: 'la rechaza' } }],
+      ['«Propongo»: ofrece una salida.', { luz: [4], nota: { 4: 'propone' } }],
+      ['Con eso se oye su tono: tajante, conciliador, propositivo…', {}],
+    ], 'Lo que concede cuenta como suyo; lo que «los críticos dicen» y él rechaza, no.'),
+    xpHaz('hoja', 'Subraya la idea que **no** se le puede atribuir al autor.', { modo: 'toca', meta: [2], paras: [['El barco es lento.', 'No niego que es bonito.'], ['Hay quienes dicen que es gratis;', 'se equivocan.'], ['Propongo un puente.']], pista: 'Esa la sostiene, la concede o la propone. Busca la que dicen otros.' }, '«Hay quienes dicen» y «se equivocan»: no es suya.')],
+  ['Un tercero en la discusión',
+    xpMira('hoja', 'Tercera idea: alguien puede tomar ideas de los dos para **discutir con uno**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Tesis del Uno: todos deben ir en bicicleta.'], ['Dos: muchos viven en lomas.'], ['Uno: admito que bajo la lluvia es difícil.'], ['Uno: la bicicleta no contamina.']] }, [
+      ['Un vecino quiere argumentos contra el Uno.', { luz: [0] }],
+      ['Las lomas: idea del Dos que choca. Le sirve.', { luz: [1], nota: { 1: 'le sirve' } }],
+      ['La lluvia: la concede el propio Uno. También le sirve.', { luz: [2], nota: { 2: 'le sirve' } }],
+      ['No contaminar favorece al Uno: no le sirve.', { luz: [3], nota: { 3: 'no le sirve' } }],
+      ['Un dato apoya, debilita o no pesa frente a esa tesis.', {}],
+      ['No importa de qué texto salga.', {}],
+    ], 'Sirve lo que su autor sostiene o concede y choca con la tesis.'),
+    xpHaz('hoja', 'Tesis del Uno: «El colegio debe empezar a las seis». **Tacha** las dos que no sirven **contra** ella.', { modo: 'tacha', letras: ['A', 'B', 'C'], meta: [0, 2], paras: [['Uno: así queda la tarde libre.'], ['Dos: a esa hora nadie se concentra.'], ['Dos: el colegio tiene dos pisos.']], pista: 'Alguna de las tachadas sí choca con empezar a las seis.' }, 'Una la favorece y otra no pesa.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Autor: «Los perros deben ir **sueltos en parques cercados**». Subraya lo que diría ante «perros siempre con correa».', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['«De acuerdo: siempre con correa.»'], ['«Que anden sueltos por la calle.»'], ['«En un parque con cerca, la correa sobra.»']], pista: 'Esa contradice su tesis o dice más de lo que él pidió.' }, 'Ni se contradice ni exagera.')],
+], 'Su tesis es el lente; lo que concede es suyo; lo que rechaza, no.');
+;
+//#archivo js/explora-pu-rf.js
+// Preuniversitario · lectura, mundo 11 «Referencia y cohesión» (Explora): pu-rf-1 y pu-rf-2. Textos cortos propios.
+xpLec('pu-rf-1', [
+  ['El referente',
+    xpMira('hoja', 'Empecemos por la idea: un **pronombre** reemplaza algo ya dicho, su **referente**.', { unidos: true, paras: [['Nora guardó ', 'la carta', ' en ', 'el cajón', '. Después ', 'la', ' buscó y no ', 'lo', ' pudo abrir.']] }, [
+      ['«La buscó». ¿Qué buscó? Se mira hacia atrás.', { luz: [5] }],
+      ['«Buscó la carta»: femenino y con sentido.', { luz: [1, 5] }],
+      ['«No lo pudo abrir». Masculino: el cajón.', { luz: [3, 7] }],
+      ['La prueba: reemplaza y lee toda la oración.', {}],
+      ['Género y número ayudan; el sentido decide.', { luz: [1, 3] }],
+    ], 'Busca hacia atrás, reemplaza y lee: si tiene sentido, ese es.'),
+    xpHaz('hoja', 'Subraya el referente de «**ellos**».', { modo: 'toca', unidos: true, quietos: [1, 3, 5], meta: [2], paras: [['Las maestras', ' recibieron a ', 'los abuelos del barrio', ' en ', 'la cancha', '; ellos contaron historias.']], pista: 'Ese no concuerda: «ellos» es masculino y plural.' }, 'Masculino y plural: solo uno concuerda.')],
+  ['Este y aquel',
+    xpMira('hoja', 'Segunda idea: «**este**» es lo más cercano y «**aquel**», lo más lejano.', { unidos: true, paras: [['Compró ', 'un violín', ' y ', 'un tambor', '; ', 'este', ' suena fuerte, ', 'aquel', ' suena dulce.']] }, [
+      ['Dos cosas nombradas en orden.', { luz: [1, 3] }],
+      ['«Este»: la más cercana hacia atrás. El tambor.', { luz: [3, 5] }],
+      ['«Aquel»: la más lejana. El violín.', { luz: [1, 7] }],
+      ['El sentido lo confirma: el tambor suena fuerte.', { luz: [3, 5] }],
+      ['«Esto último» es lo último de una lista.', {}],
+      ['Y «eso» puede apuntar a un hecho completo.', {}],
+    ], 'Este, el cercano; aquel, el lejano; esto último, el final de la lista.'),
+    xpHaz('hoja', '«Hablaron la jueza y la testigo; **aquella** preguntó y **esta** respondió». Pon al margen quién es cada una.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['la testigo', 'la jueza'], meta: [1, 0], paras: [['aquella'], ['esta']], pista: 'Alguna no va ahí. Cuenta hacia atrás: ¿cuál está más cerca?' }, 'La jueza, primero y lejos; la testigo, cerca.')],
+  ['Lo que da por contado',
+    xpMira('hoja', 'Tercera idea: «**la** aplicación», «**en cambio**» o «**al día siguiente**» dan algo por contado.', { paras: [['Dos hermanas tienen un molino.'], ['La mayor madruga;', 'la menor, en cambio, trasnocha.'], ['Una tarde el molino se dañó', 'porque se partió el eje.'], ['Al día siguiente lo arreglaron juntas.']] }, [
+      ['«Un molino»: se presenta.', { luz: [0], nota: { 0: 'se presenta' } }],
+      ['«En cambio» se opone a lo anterior: va después.', { luz: [1, 2] }],
+      ['«El molino»: ya es conocido.', { luz: [3], nota: { 2: 'ya conocido' } }],
+      ['«Porque»: el eje partido es la causa.', { luz: [3, 4] }],
+      ['«Al día siguiente» ¿de cuál? Del daño.', { luz: [5], nota: { 3: 'después' } }],
+      ['Una idea del relato también se lleva a otros casos: se buscan sus piezas.', {}],
+    ], '«Un» presenta, «el» retoma; «en cambio» y «al día siguiente» van después de algo.'),
+    xpHaz('hoja', 'Subraya la oración que **no puede ir de primera**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['Un pescador encontró una botella.'], ['El pescador, en cambio, no quiso abrirla.'], ['En el puerto vive una niña curiosa.']], pista: 'Esa presenta a alguien: puede abrir el relato. Busca la que da algo por contado.' }, '«El» y «en cambio» piden algo antes.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', 'Subraya aquello a lo que apunta «**eso**».', { modo: 'toca', unidos: true, quietos: [0, 2, 4], meta: [3], paras: [['Cuentan que ', 'el capitán', ' ', 'regaló su barco', '; eso nadie lo esperaba.']], pista: 'Ese es una persona. ¿Qué fue lo que nadie esperaba?' }, '«Eso» apuntó a un hecho completo.')],
+], 'Hacia atrás, reemplaza y lee; este cerca, aquel lejos.');
+
+xpLec('pu-rf-2', [
+  ['Otro nombre para lo mismo',
+    xpMira('hoja', 'Empecemos por la idea: para no repetir, se **sustituye** con otra palabra.', { paras: [['El gato subió al techo.'], ['El felino miró abajo.'], ['El animal no se movió.'], ['El «rey del barrio» se durmió.']] }, [
+      ['Primero aparece con su nombre.', { luz: [0], nota: { 0: 'el gato' } }],
+      ['«El felino» es el mismo gato, con otra palabra.', { luz: [1], nota: { 1: 'el gato' } }],
+      ['«El animal» es más general: sigue siendo él.', { luz: [2], nota: { 2: 'el gato' } }],
+      ['Un apodo entre comillas también.', { luz: [3], nota: { 3: 'el gato' } }],
+      ['Es una sustitución: cuatro nombres, un solo gato.', {}],
+    ], 'Sinónimo, palabra más general o apodo: nombres distintos para lo mismo.'),
+    xpHaz('hoja', 'Pon al margen a quién nombra cada expresión: «El tren llevaba carbón para la reina».', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['el carbón', 'la reina', 'el tren'], meta: [1, 2, 0], paras: [['la soberana'], ['el largo gusano de hierro'], ['el mineral negro']], pista: 'Alguno no va ahí. ¿Cuál es una persona, cuál una máquina y cuál se quema?' }, 'Lo que se dice de cada uno lo delata.')],
+  ['Lo que se calla',
+    xpMira('hoja', 'Segunda idea: la **elipsis** calla lo que ya se dijo, y la **coma** guarda su lugar.', { unidos: true, paras: [['Ana estudia Medicina; Juan', ',', ' Derecho.'], ['Unos trajeron pan; otros', ',', ' queso.']] }, [
+      ['«Juan, Derecho». ¿Qué falta?', { luz: [0] }],
+      ['«Estudia». Ya se dijo: no se repite.', { luz: [0, 2] }],
+      ['La coma ocupa su lugar.', { luz: [1] }],
+      ['«Otros, queso»: falta «trajeron».', { luz: [3, 4, 5] }],
+      ['Para entenderla, se busca en la primera mitad.', {}],
+    ], 'Lo que falta está en la primera mitad; la coma guarda su puesto.'),
+    xpHaz('hoja', '«Los lunes hay teatro; los martes, cine». Subraya lo que se **calló**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['los lunes'], ['hay'], ['teatro']], pista: 'Ponlo en vez de la coma: «los martes … cine».' }, 'Los martes hay cine.')],
+  ['Contar en orden y unir',
+    xpMira('hoja', 'Tercera idea: «el primero», «la segunda» se **cuentan** en el orden en que se nombró.', { unidos: true, paras: [['Tiene ', 'cabras', ', ', 'un horno', ' y ', 'una moto', '.'], ['Las primeras dan leche; el segundo, pan; la tercera lo lleva al pueblo.'], ['Por eso vive bien; sin embargo, trabaja mucho.']] }, [
+      ['Tres cosas, en orden.', { luz: [1, 3, 5] }],
+      ['Las primeras: las cabras, en plural.', { luz: [1, 7] }],
+      ['El segundo: el horno, masculino. La tercera: la moto.', { luz: [3, 5, 7] }],
+      ['«Por eso» trae lo que resulta; «sin embargo», lo que choca.', { luz: [8] }],
+      ['Un «pero» necesita algo antes, y un balance va al final.', {}],
+      ['Un dato apoya una tesis, la debilita o no pesa.', {}],
+    ], 'Cuenta en orden y confirma con el género y el número.'),
+    xpHaz('hoja', '«Sembró maíz, papa y ají; **el último** picó y **la segunda** se heló». Pon al margen qué es cada uno.', { modo: 'margen', letras: ['A', 'B'], rotulos: ['el ají', 'la papa'], meta: [0, 1], paras: [['el último'], ['la segunda']], pista: 'Alguno no va ahí. Cuenta en orden y mira el género.' }, 'Tercero y segunda: el orden manda.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '**Tacha** las dos oraciones que **no** nombran al río.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['El río creció; la corriente rugía.'], ['El puente aguantó.'], ['El gigante marrón se llevó la cerca.'], ['Los vecinos miraban.']], pista: 'Alguna de las tachadas sí nombra al río con otras palabras.' }, '«Corriente» y «gigante marrón»: el mismo río.')],
+], 'Otro nombre, un silencio o un número de orden: todos apuntan a algo ya dicho.');
+;
+//#archivo js/explora-pu-lf.js
+// Preuniversitario · lectura, mundo 12 «Lenguaje figurado» (Explora): pu-lf-1 y pu-lf-2. Textos cortos propios.
+xpLec('pu-lf-1', [
+  ['Cuatro figuras',
+    xpMira('hoja', 'Empecemos por la idea: una **figura** dice una cosa para hacer ver otra.', { letras: ['A', 'B', 'C', 'D'], paras: [['Sus ojos eran dos faroles.'], ['Sus ojos brillaban como faroles.'], ['El mar susurraba su nombre.'], ['Te lo dije un millón de veces.']] }, [
+      ['«Eran faroles»: dice que A es B. Metáfora.', { luz: [0], nota: { 0: 'metáfora' } }],
+      ['«Como faroles»: con «como». Comparación.', { luz: [1], nota: { 1: 'comparación' } }],
+      ['El mar no susurra: se le da algo humano. Personificación.', { luz: [2], nota: { 2: 'personificación' } }],
+      ['Un millón de veces: exagera. Hipérbole.', { luz: [3], nota: { 3: 'hipérbole' } }],
+      ['Busca «como»; si no está, mira si es, si es humano o si exagera.', {}],
+    ], 'Es: metáfora. Como: comparación. Humano: personificación. Exagera: hipérbole.'),
+    xpHaz('hoja', 'Pon al margen la figura de cada frase.', { modo: 'margen', letras: ['A', 'B', 'C', 'D'], rotulos: ['hipérbole', 'metáfora', 'personificación', 'comparación'], meta: [3, 2, 0, 1], paras: [['Duerme como un tronco.'], ['La luna espía por la ventana.'], ['Esperé siglos.'], ['Tu risa es un cascabel.']], pista: 'Alguno no va ahí. Busca «como», algo humano, una exageración y un «es».' }, 'Cada figura tiene su seña.')],
+  ['Qué quiere decir',
+    xpMira('hoja', 'Segunda idea: el examen pregunta qué **significa** la figura, no solo su nombre.', { letras: ['1', 'a', 'b', 'c'], paras: [['El pueblo se quitó el sombrero ante ella.'], ['Todos usaban sombrero.'], ['El pueblo la admiró.'], ['El pueblo la nombró reina para siempre.']] }, [
+      ['No se trata de sombreros.', { luz: [0] }],
+      ['«Todos usaban»: al pie de la letra.', { luz: [1], nota: { 1: 'al pie de la letra' } }],
+      ['«Reina para siempre»: le agrega.', { luz: [3], nota: { 3: 'de más' } }],
+      ['Quitarse el sombrero es un gesto de admiración: justa.', { luz: [0, 2], nota: { 2: 'justa' } }],
+      ['Se traduce la imagen sin agregarle nada.', {}],
+    ], 'Pregunta qué hay de cierto detrás de la imagen y dilo sin agregar.'),
+    xpHaz('hoja', '«El invierno se quedó a vivir en la casa». Subraya lo que **quiere decir**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['Un señor llamado Invierno se mudó.'], ['Nadie volverá a sentir calor.'], ['En la casa hace mucho frío.']], pista: 'Esa la toma al pie de la letra o le agrega.' }, 'El frío que no se va.')],
+  ['Dónde se esconde',
+    xpMira('hoja', 'Tercera idea: a veces la figura va en un **inciso**, y la crónica la usa para pintar cada hora.', { paras: [['El trueno, ese viejo gruñón, despertó.'], ['Nadie duerme: la noche tiene ojos.'], ['A las seis ya se calmó.'], ['Pero quien lo oyó no lo olvida.']] }, [
+      ['La coma abre otro nombre: una metáfora.', { luz: [0] }],
+      ['Los dos puntos anuncian la razón, dicha con una imagen.', { luz: [1] }],
+      ['«A las seis» ordena en el tiempo.', { luz: [2], nota: { 2: 'después' } }],
+      ['El «Pero» cierra y vuelve al comienzo.', { luz: [3], nota: { 3: 'cierra' } }],
+      ['Para resumir, las imágenes se quitan: queda lo que cambia.', {}],
+    ], 'La coma puede abrir una metáfora; los dos puntos, su razón. En el resumen no van.'),
+    xpHaz('hoja', 'Subraya el trozo que es **otro nombre** del faro.', { modo: 'toca', meta: [1], paras: [['El faro,', 'ese dedo de luz,', 'señala el puerto.'], ['Abajo duermen los barcos.']], pista: 'Ese no es otro nombre del faro. Busca entre las comas.' }, 'El inciso guardaba la metáfora.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '**Tacha** las dos frases que **no** tienen personificación.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 3], paras: [['El camino es largo.'], ['El reloj nos regaña.'], ['La lluvia tocó a la puerta.'], ['Corre como el viento.']], pista: 'Alguna de las tachadas le da algo humano a una cosa.' }, 'Regañar y tocar la puerta son cosas de gente.')],
+], 'Nombra la figura, tradúcela y no le agregues.');
+
+xpLec('pu-lf-2', [
+  ['Decir lo contrario',
+    xpMira('hoja', 'Empecemos por la idea: la **ironía** dice lo contrario de lo que se piensa, y los **hechos** la delatan.', { paras: [['Llegó con dos horas de retraso.', '«Qué puntual», le dijeron.'], ['La gotera cayó sobre el piano.', '«Qué buen gusto musical tiene.»']] }, [
+      ['Un hecho: llegó tarde.', { luz: [0], nota: { 0: 'hecho y elogio' } }],
+      ['«Qué puntual» choca con el hecho.', { luz: [0, 1] }],
+      ['Se piensa lo contrario: es ironía.', { luz: [1] }],
+      ['Aquí también: nadie elogia de verdad una gotera.', { luz: [2, 3], nota: { 1: 'hecho y elogio' } }],
+      ['Compara siempre lo que se dice con lo que pasa.', {}],
+    ], 'Si lo que se dice choca con lo que pasa, es ironía.'),
+    xpHaz('hoja', 'Subraya la frase **irónica**.', { modo: 'toca', meta: [1], paras: [['El plato llegó frío y sin cubiertos.', '«Aquí sí saben atender.»'], ['El mesero pidió disculpas.', 'Volvimos a los diez minutos.']], pista: 'Esa cuenta un hecho. Busca el elogio que choca con él.' }, 'Frío y sin cubiertos: no saben atender.')],
+  ['La ironía sutil',
+    xpMira('hoja', 'Segunda idea: en un texto serio la ironía puede ser **sutil**: está en el **tono**.', { letras: ['A', 'B', 'C'], paras: [['Anunció, con aire de gran noticia, una reunión más.'], ['Cargaba el formulario como quien carga una reliquia.'], ['Llegó la «solución»: otro letrero.']] }, [
+      ['No hay un hecho que la contradiga.', { luz: [0] }],
+      ['Pero el tono solemne no va con algo tan pequeño.', { luz: [0], nota: { 0: 'tono solemne' } }],
+      ['Comparar un formulario con una reliquia también se burla.', { luz: [1], nota: { 1: 'comparación' } }],
+      ['Y unas comillas toman distancia.', { luz: [2], nota: { 2: 'comillas' } }],
+      ['La pregunta: ¿el autor se lo cree o toma distancia?', {}],
+    ], 'La sutil no dice lo contrario de un hecho: pone un tono que no va con el asunto.'),
+    xpHaz('hoja', 'Subraya la ironía **sutil**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [2], paras: [['«Qué silencio», dijo entre los pitos.'], ['El bus pasó a las ocho.'], ['Estrenó, con la solemnidad de un presidente, su nuevo lápiz.']], pista: 'Esa dice lo contrario de un hecho o solo informa.' }, 'Demasiada solemnidad para un lápiz.')],
+  ['Lo que de verdad piensa',
+    xpMira('hoja', 'Tercera idea: detrás del elogio hay una **tesis escondida**.', { paras: [['Qué veloz es nuestro correo:', 'la carta tardó nueve meses.'], ['¿Para qué apurarse?', 'Las noticias también saben esperar.']] }, [
+      ['«Veloz»: dale la vuelta.', { luz: [0] }],
+      ['Nueve meses es un dato. Lo dice en serio.', { luz: [1], nota: { 0: 'elogio y dato' } }],
+      ['La pregunta no espera respuesta: es retórica.', { luz: [2], nota: { 1: 'pregunta retórica' } }],
+      ['Lo que piensa: el correo es muy lento.', { luz: [0, 1, 2, 3] }],
+      ['Los datos se pesan contra esa tesis, no contra el elogio.', {}],
+      ['Un inciso, como «veloces como son», también puede ser irónico.', {}],
+    ], 'Dale la vuelta al elogio: ahí está la tesis. Los datos van en serio.'),
+    xpHaz('hoja', '«Felicito al arquitecto: puso la puerta **a dos metros del suelo**». Subraya lo que **piensa** el autor.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [1], paras: [['La puerta es hermosa.'], ['La puerta está mal puesta.'], ['El arquitecto ganó un premio.']], pista: 'Esa se queda en el elogio o agrega algo. Dale la vuelta.' }, 'El dato desarma el elogio.')],
+  ['Ahora sí, un problema',
+    xpHaz('hoja', '**Tacha** las dos oraciones que van **en serio**.', { modo: 'tacha', meta: [1, 3], paras: [['Bendito sea el ascensor.', 'Lleva tres meses dañado.'], ['Nos mantiene delgados y unidos.', 'Vivo en el piso doce.']], letras: ['A', 'B'], pista: 'Alguna de las tachadas es un elogio que choca con los hechos.' }, 'Los datos van en serio; el elogio, no.')],
+], 'Compara con los hechos, oye el tono y dale la vuelta al elogio.');
+;
 //#archivo js/explora-det-pu-el.js
 // Lecciones muy detalladas del mundo «pu-el» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 // Preuniversitario · Estrategias de lectura, para quien casi no sabe nada: cada palabra se explica antes de usarse, cada capítulo

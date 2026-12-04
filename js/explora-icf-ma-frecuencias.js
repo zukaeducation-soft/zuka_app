@@ -50,6 +50,49 @@ const FRX = {
 {
   const { ABCD, N, clip, fila, caja, chips, tabla, rayas, barras, histo, cien, torta, linea } = FRX, R = Math.round;
 
+  // Figuras de «Así lo pregunta el examen»: los datos del enunciado dibujados (n: lo que resalta cada momento).
+  const figCine = {
+    alto: 150, alt: 'Cincuenta personas en dos filas; dieciséis están marcadas porque prefieren el cine.',
+    dib: (K, n) => {
+      let h = K.t(170, 18, '50 personas · marcadas: prefieren cine', 's tm');
+      for (let i = 0; i < 50; i++) h += K.c(38 + (i % 25) * 11, 36 + Math.floor(i / 25) * 16, 4.2, i < 16 ? (n === 1 ? 'fg' : 'fa') : 'fc');
+      if (n >= 1) h += K.t(170, 84, '16 marcadas: la cantidad, no la parte', n === 1 ? 's tg' : 's tm');
+      if (n >= 2) h += K.r(20, 96, 300, 26, 'fc', 3) + cien(K, 96, [32], { h: 26, rot: () => '16 de 50' }) + K.t(20, 140, '0', 's tm', 'start') + K.t(320, 140, 'todo el grupo: 50', 's tm', 'end');
+      return h;
+    },
+  };
+  const figEdades = {
+    alto: 146, alt: 'Barras de un equipo por edad: 6 jugadores de 15 años, 10 de 16 y 4 de 17.',
+    dib: K => K.t(14, 16, 'jugadores por edad', 's tm', 'start') + K.l(60, 120, 280, 120, 'lm') + barras(K, [6, 10, 4], { base: 120, u: 9, x0: 100, paso: 70, w: 46, nombres: ['15 años', '16 años', '17 años'], num: i => [6, 10, 4][i] }),
+  };
+  // Histograma de edades: 1 marca el 20; 2, 3 y 4 encienden lo que suma cada trampa; 5, lo que pide la frase.
+  const figHistoEdades = {
+    alto: 148, alt: 'Histograma de edades: 9 personas de 10 a menos de 20 años, 15 de 20 a menos de 30 y 6 de 30 a menos de 40.',
+    dib: (K, n) => {
+      const enc = { 2: [1], 3: [0, 1], 4: [0], 5: [1, 2] }[n] || [];
+      let h = K.t(14, 16, 'personas por edad', 's tm', 'start');
+      h += histo(K, [9, 15, 6], { x0: 70, w: 66, base: 118, u: 6, desde: 10, ancho: 10, cls: i => (enc.includes(i) ? (n === 5 ? 'fg' : 'ff') : 'fa'), num: i => [9, 15, 6][i] });
+      if (n >= 1) h += K.l(136, 30, 136, 124, 'lf d') + K.t(330, 16, 'desde el 20 →', n === 1 ? 's tf' : 's tm', 'end');
+      return h;
+    },
+  };
+  const figTiempos = {
+    alto: 148, alt: 'Histograma de tiempos: 8 personas de 30 a menos de 40 minutos, 12 de 40 a menos de 50 y 5 de 50 a menos de 60.',
+    dib: K => K.t(14, 16, 'tiempos, en minutos', 's tm', 'start') + histo(K, [8, 12, 5], { x0: 70, w: 66, base: 118, u: 6.5, desde: 30, ancho: 10, num: i => [8, 12, 5][i] }),
+  };
+  // Dos jornadas: 0 y 1, las cantidades (1 resalta la trampa de compararlas); 2, cada una contra su total.
+  const figJornadas = {
+    alto: 150, alt: 'Dos barras: en la jornada A van 45 de 90 estudiantes y en la B, 36 de 48.',
+    dib: (K, n) => {
+      if (n >= 2) return K.t(20, 24, 'A: 45 de 90', 's', 'start') + K.r(20, 32, 300, 22, 'fc', 3) + cien(K, 32, [50], { h: 22, rot: () => '50 %' }) +
+        K.t(20, 80, 'B: 36 de 48', 's', 'start') + K.r(20, 88, 300, 22, 'fc', 3) + cien(K, 88, [75], { h: 22, cls: ['fg'], rot: () => '75 %' }) + K.t(170, 138, 'cada barra estirada a su propio total', 's tm');
+      const fl = n === 1 ? 'ff' : 'fa';
+      return K.t(20, 24, 'A: 45 de 90', 's', 'start') + K.r(20, 32, 270, 22, 'fc', 3) + K.r(20, 32, 135, 22, fl, 3) +
+        K.t(20, 80, 'B: 36 de 48', 's', 'start') + K.r(20, 88, 144, 22, 'fc', 3) + K.r(20, 88, 108, 22, fl, 3) +
+        (n === 1 ? K.t(320, 138, 'solo cantidades: 45 es más que 36', 's tf', 'end') : '');
+    },
+  };
+
   // =================================================================================================== 1 · variables y frecuencias
   const variable = (v, K) => {
     let h = K.f(v.a, K.c(60, 44, 18, 'fa') + K.t(60, 84, 'Lola', 's') + K.c(170, 44, 18, 'fg') + K.t(170, 84, 'Teo', 's') + K.c(280, 44, 18, 'ff') + K.t(280, 84, 'Nina', 's'));
@@ -168,14 +211,14 @@ const FRX = {
           '$0.35 \\cdot 40 = 14$, $18 \\div 40 = 0.45$ y $40 - 14 - 18 = 8$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En un grupo de 50 personas, 16 prefieren el cine. ¿Cuál es la frecuencia relativa de «cine»?', { letras: ABCD, paras: [['16'], ['0.32'], ['0.16'], ['32']] }, [
+      xpMira('hoja', 'En un grupo de 50 personas, 16 prefieren el cine. ¿Cuál es la frecuencia relativa de «cine»?', { letras: ABCD, paras: [['16'], ['0.32'], ['0.16'], ['32']], figura: figCine }, [
         ['Piden la parte del total: 16 de 50 personas.', {}, '$16 \\div 50$'],
-        ['La A es la frecuencia absoluta: solo cuenta.', { luz: [0], nota: { 0: 'absoluta' } }],
+        ['La A es la frecuencia absoluta: solo cuenta.', { luz: [0], nota: { 0: 'absoluta' }, fig: 1 }],
         ['La C trata el 16 como si fuera de cada cien.', { luz: [2], nota: { 2: 'sin dividir' } }],
         ['La D confunde 0.32 con 32: una parte no pasa de 1.', { luz: [3], nota: { 3: 'es 32 %' } }],
-        ['16 entre 50 da 0.32. La correcta es la B.', { luz: [1], nota: { 1: 'correcta' } }, '$16 \\div 50 = 0.32$'],
+        ['16 entre 50 da 0.32. La correcta es la B.', { luz: [1], nota: { 1: 'correcta' }, fig: 2 }, '$16 \\div 50 = 0.32$'],
       ], 'Lee si piden cantidad, parte del total o suma hasta un valor.'),
-      xpHaz('hoja', 'Edades de un equipo: 6 tienen 15 años, 10 tienen 16 y 4 tienen 17. ¿Qué porcentaje tiene 16 años o menos?', { modo: 'toca', letras: ABCD, meta: [1], paras: [['50 %'], ['80 %'], ['16 %'], ['20 %']], pista: '«16 o menos» junta dos edades. Después compara con todo el equipo.' }, '$6 + 10 = 16$ de $20$: el 80 %.')],
+      xpHaz('hoja', 'Edades de un equipo: 6 tienen 15 años, 10 tienen 16 y 4 tienen 17. ¿Qué porcentaje tiene 16 años o menos?', { modo: 'toca', letras: ABCD, meta: [1], paras: [['50 %'], ['80 %'], ['16 %'], ['20 %']], figura: figEdades, pista: '«16 o menos» junta dos edades. Después compara con todo el equipo.' }, '$6 + 10 = 16$ de $20$: el 80 %.')],
     cierre: 'Variable, dato, frecuencia absoluta, relativa y acumulada: con esas cinco palabras se arma cualquier tabla.',
   });
 
@@ -302,14 +345,14 @@ const FRX = {
           'Se sabe lo que usa tramos completos; el 7 y el 8 quedan dentro de un tramo.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un histograma de edades muestra 9 personas en [10, 20), 15 en [20, 30) y 6 en [30, 40). ¿Cuántas tienen 20 o más?', { letras: ABCD, paras: [['15'], ['24'], ['21'], ['9']] }, [
-        ['«20 o más» toma los tramos que empiezan en 20 o después.', {}],
-        ['La A mira solo un tramo y olvida el último.', { luz: [0], nota: { 0: 'a medias' } }],
-        ['La B suma los dos primeros tramos.', { luz: [1], nota: { 1: '9 + 15' } }],
-        ['La D cuenta a quienes tienen menos de 20.', { luz: [3], nota: { 3: 'al revés' } }],
-        ['15 más 6 son 21. La correcta es la C.', { luz: [2], nota: { 2: 'correcta' } }, '$15 + 6 = 21$'],
+      xpMira('hoja', 'Un histograma de edades muestra 9 personas en [10, 20), 15 en [20, 30) y 6 en [30, 40). ¿Cuántas tienen 20 o más?', { letras: ABCD, paras: [['15'], ['24'], ['21'], ['9']], figura: figHistoEdades }, [
+        ['«20 o más» toma los tramos que empiezan en 20 o después.', { fig: 1 }],
+        ['La A mira solo un tramo y olvida el último.', { luz: [0], nota: { 0: 'a medias' }, fig: 2 }],
+        ['La B suma los dos primeros tramos.', { luz: [1], nota: { 1: '9 + 15' }, fig: 3 }],
+        ['La D cuenta a quienes tienen menos de 20.', { luz: [3], nota: { 3: 'al revés' }, fig: 4 }],
+        ['15 más 6 son 21. La correcta es la C.', { luz: [2], nota: { 2: 'correcta' }, fig: 5 }, '$15 + 6 = 21$'],
       ], 'Decide qué tramos cumplen la frase antes de sumar.'),
-      xpHaz('hoja', 'Tiempos de carrera: 8 personas en [30, 40) min, 12 en [40, 50) y 5 en [50, 60). Toca cuántas tardan menos de 50.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['12'], ['17'], ['20'], ['25']], pista: 'Junta todos los tramos que terminan en 50 o antes.' }, '$8 + 12 = 20$ personas.')],
+      xpHaz('hoja', 'Tiempos de carrera: 8 personas en [30, 40) min, 12 en [40, 50) y 5 en [50, 60). Toca cuántas tardan menos de 50.', { modo: 'toca', letras: ABCD, meta: [2], paras: [['12'], ['17'], ['20'], ['25']], figura: figTiempos, pista: 'Junta todos los tramos que terminan en 50 o antes.' }, '$8 + 12 = 20$ personas.')],
     cierre: 'Corchete incluye, paréntesis no; el histograma cuenta por tramos y la línea muestra el cambio.',
   });
 
@@ -435,10 +478,10 @@ const FRX = {
           'A tiene 20 lectores y B tiene 30, pero la parte es mayor en A.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'En la jornada A, 45 de 90 estudiantes van a un taller; en la B, 36 de 48. ¿Qué es cierto?', { letras: ABCD, paras: [['La parte es mayor en A'], ['La parte es mayor en B'], ['Las dos partes son iguales'], ['No se puede comparar']] }, [
+      xpMira('hoja', 'En la jornada A, 45 de 90 estudiantes van a un taller; en la B, 36 de 48. ¿Qué es cierto?', { letras: ABCD, paras: [['La parte es mayor en A'], ['La parte es mayor en B'], ['Las dos partes son iguales'], ['No se puede comparar']], figura: figJornadas }, [
         ['Antes de mirar las opciones, calculo las dos partes.', {}, '$45 \\div 90 = 50\\,\\%, \\; 36 \\div 48 = 75\\,\\%$'],
-        ['La A se deja llevar porque 45 es más que 36.', { luz: [0], nota: { 0: 'miró cantidades' } }],
-        ['La C no hizo las divisiones.', { luz: [2], nota: { 2: '50 ≠ 75' } }],
+        ['La A se deja llevar porque 45 es más que 36.', { luz: [0], nota: { 0: 'miró cantidades' }, fig: 1 }],
+        ['La C no hizo las divisiones.', { luz: [2], nota: { 2: '50 ≠ 75' }, fig: 2 }],
         ['La D olvida que con porcentajes sí se compara.', { luz: [3], nota: { 3: 'sí se puede' } }],
         ['75 % es mayor que 50 %: la correcta es la B.', { luz: [1], nota: { 1: 'correcta' } }],
       ], 'Calcula cada parte con su total y solo entonces compara.'),

@@ -74,6 +74,74 @@
     return h + K.t(170, 30, v.t || '', 'ta');
   };
 
+  // ── Figuras de «Así lo pregunta el examen» (escena hoja): los datos del enunciado, no la respuesta. n la cambia por momentos.
+  const vara = (K, x1, y1, x2, y2, cls, w = 6) => `<line class="xl ${cls}" x1="${K.n(x1)}" y1="${K.n(y1)}" x2="${K.n(x2)}" y2="${K.n(y2)}" style="stroke-width:${w}"/>`;
+  // Palitos de 4, 6 y 11 cm (24 px por cm). n = 1: el 4 y el 6 en fila bajo el 11; n = 2: el 6 al final del 11 y el 4 frente a lo que queda.
+  const palitos = (K, n) => {
+    const x0 = 40, u = 24, X = c => x0 + c * u;
+    let s = vara(K, X(0), 30, X(11), 30, 'la') + K.t(X(5.5), 20, '11 cm', 's ta');
+    if (n === 1) {
+      return s + vara(K, X(0), 74, X(4), 74, 'lm') + vara(K, X(4), 74, X(10), 74, 'lg') + K.t(X(2), 64, '4', 's tm') + K.t(X(7), 64, '6', 's tg')
+        + K.l(X(10), 74, X(11), 74, 'lf d') + K.t(X(10.5), 96, 'falta 1', 's tf') + K.t(X(5), 96, '4 + 6 = 10', 's tm');
+    }
+    if (n === 2) {
+      return s + vara(K, X(5), 66, X(11), 66, 'lg') + K.t(X(8), 56, '6', 's tg') + K.l(X(0), 66, X(5), 66, 'lm d') + K.t(X(2.5), 56, 'quedan 5', 's tm')
+        + vara(K, X(0), 102, X(4), 102, 'lm') + K.t(X(2), 92, '4', 's tm') + K.t(X(7), 106, '4 es menor que 5', 's tf');
+    }
+    return s + vara(K, X(0), 66, X(6), 66, 'lg') + K.t(X(3), 56, '6 cm', 's tg') + vara(K, X(0), 102, X(4), 102, 'lm') + K.t(X(2), 92, '4 cm', 's tm');
+  };
+  // Triángulo con 50° y 75° en la base: los lados se dibujan solo un trecho; el tercer ángulo queda arriba, sin dibujar.
+  const dosAngulos = K => {
+    const A = [60, 124], B = [280, 124], P = K.at(A[0], A[1], 74, 50), Q = K.at(B[0], B[1], 74, 105), P2 = K.at(A[0], A[1], 104, 50), Q2 = K.at(B[0], B[1], 104, 105);
+    return K.l(30, A[1], 310, A[1], 'lm') + vara(K, A[0], A[1], B[0], B[1], 'la', 4) + vara(K, A[0], A[1], P[0], P[1], 'la', 4) + vara(K, B[0], B[1], Q[0], Q[1], 'la', 4)
+      + K.l(P[0], P[1], P2[0], P2[1], 'lm d') + K.l(Q[0], Q[1], Q2[0], Q2[1], 'lm d') + K.ang(A, B, P, 22, '50°', 'fg', 's tg') + K.ang(B, A, Q, 22, '75°', 'fg', 's tg')
+      + K.c(A[0], A[1], 3.5, 'fk') + K.c(B[0], B[1], 3.5, 'fk') + K.t(170, 148, 'el tercer ángulo queda arriba: ?', 's tm');
+  };
+  // Tabla de 25 dm contra un muro, con el pie a 7 dm (5 px por dm). n = 1: la altura de 26 que no cabe; n = 2: el ángulo recto y la altura de 24.
+  const tabla = (K, n) => {
+    const y = 140, mx = 250, u = 5, pie = mx - 7 * u, top = y - 24 * u;
+    let s = K.r(mx, 10, 12, y - 10, 'fz', 0) + K.l(20, y, 310, y, 'la gr') + vara(K, pie, y, mx, top, 'la', 5) + K.c(mx, top, 3.5, 'fk');
+    s += K.t(226, 78, '25 dm', 's ta', 'end') + K.cota(pie, y + 8, mx, y + 8, '7 dm');
+    if (n === 1) s += K.l(mx - 6, y, mx - 6, y - 26 * u, 'lf d') + K.t(mx - 12, y - 26 * u + 4, '¿26?', 's tf', 'end');
+    if (n === 2) s += K.pl([[mx - 9, y], [mx - 9, y - 9], [mx, y - 9]], 'lm');
+    return s + K.t(mx + 18, 80, n === 2 ? 'altura 24' : 'altura ?', n === 2 ? 's tg' : 's tm', 'start');
+  };
+  // Pantalla de 24 por 10 (10 px por unidad) con su diagonal por medir.
+  const pantalla = K => K.r(50, 20, 240, 100, 'fn', 4) + K.l(50, 120, 290, 20, 'la d') + K.t(160, 58, '?', 'ta')
+    + K.cota(50, 130, 290, 130, '24') + K.cota(300, 20, 300, 120, '10');
+  // Dos terrenos de la misma forma, el grande con el lado triple. n = 1: el grande hecho de 9 pequeños; n = 2: solo 3 de ellos, en fila.
+  const terrenos = (K, n) => {
+    const w = 48, h = 30, gx = 160, gy = 30;
+    let s = K.r(40, 90, w, h, 'fg', 2) + K.t(64, 109, '40 m²', 's') + K.cota(40, 128, 88, 128, 'lado');
+    s += K.r(gx, gy, 3 * w, 3 * h, 'fa', 2) + K.cota(gx, 128, gx + 3 * w, 128, 'el triple');
+    if (!n) return s + K.t(gx + 1.5 * w, gy + 1.5 * h + 6, '?', 'b');
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      if (n === 2 && j !== 2) continue;
+      s += K.r(gx + i * w + 2, gy + j * h + 2, w - 4, h - 4, 'fg', 2) + K.t(gx + i * w + w / 2, gy + j * h + h / 2 + 5, '40', 's');
+    }
+    return s + (n === 2 ? K.t(gx + 1.5 * w, 20, 'tres copias: solo una fila', 's tf') : '');
+  };
+  // Dos tanques de la misma forma: el grande, del doble de alto.
+  const tanques = K => K.l(20, 140, 320, 140, 'lm') + K.caja([70, 140], 24, 1, 1, 1, 'fg', false) + K.caja([200, 140], 48, 1, 1, 1, 'fa', false)
+    + K.t(70, 160, '50 litros', 's tg') + K.t(200, 160, '¿cuántos litros?', 's ta') + K.t(98, 124, 'alto', 's tm', 'start') + K.t(248, 104, 'doble de alto', 's tm', 'start');
+  // El árbol visto a 30 m con 35° (5 px por m). n = 1: el adyacente; n = 2: también el opuesto; n = 3: la hipotenusa, que no se conoce.
+  const arbol = (K, n) => {
+    const y = 136, O = [40, y], T = [190, y], top = [190, 31];
+    let s = K.l(14, y, 326, y, 'la gr') + K.r(186, 64, 8, y - 64, 'fz', 1) + K.c(190, 51, 20, 'fg') + K.l(O[0], O[1], top[0], top[1], n === 3 ? 'lf' : 'lm d');
+    s += K.ang(O, T, top, 28, '35°', 'fg', 's tg') + K.c(O[0], O[1], 4, 'fk') + K.cota(O[0], y + 8, T[0], y + 8, '30 m');
+    if (n >= 1) s += vara(K, O[0], y, T[0], y, 'lg', 4) + K.t(130, y - 6, 'adyacente', 's tg');
+    if (n >= 2) s += vara(K, 218, y, 218, top[1], 'la', 3);
+    if (n === 3) s += K.t(86, 60, 'hipotenusa: ?', 's tf');
+    return s + K.t(226, 96, n >= 2 ? 'h, opuesto' : 'h', n >= 2 ? 's ta' : 'ta', 'start');
+  };
+  // La antena con su cuerda de 50 m a 60° del suelo.
+  const antena = K => {
+    const y = 140, B = [230, y], top = [230, 19], P = [160, y];
+    return K.l(14, y, 326, y, 'la gr') + vara(K, B[0], B[1], top[0], top[1], 'la', 4) + K.c(top[0], top[1], 4, 'fk') + K.l(P[0], P[1], top[0], top[1], 'lg')
+      + K.pl([[B[0] - 9, y], [B[0] - 9, y - 9], [B[0], y - 9]], 'lm') + K.ang(P, B, top, 26, '60°', 'fg', 's tg') + K.c(P[0], P[1], 3.5, 'fk')
+      + K.t(186, 76, '50 m', 's tg', 'end') + K.t(240, 84, 'h', 'ta', 'start');
+  };
+
   xpAmplia('icf-ma-forma-1', {
     conecta: 'icf-ma-medida-2',
     desde: [
@@ -102,15 +170,15 @@
         xpHaz('fichas', 'Una recta corta dos paralelas y uno de los ángulos mide 70°. Pon las dos medidas que aparecen en los ocho ángulos.', { slots: fila('iguales a él', 'los otros'), fichas: ['70°', '110°', '20°', '90°', '140°'], meta: ['70°', '110°'], alto: 96, pista: 'Los vecinos sobre una recta completan media vuelta.' }, 'Cuatro miden 70° y cuatro, $180 - 70 = 110^\\circ$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Pablo tiene palitos de 4 cm, 6 cm y 11 cm y dice que con ellos arma un triángulo. ¿Tiene razón?', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 4 + 6 + 11 = 21, que es un número grande.'], ['Sí, porque 11 − 6 = 5 y 4 es menor que 5.'], ['No, porque 4 + 6 = 10, que no alcanza a 11.'], ['No, porque los tres lados deben ser iguales.']] }, [
+      xpMira('hoja', 'Pablo tiene palitos de 4 cm, 6 cm y 11 cm y dice que con ellos arma un triángulo. ¿Tiene razón?', { figura: { alto: 120, alt: 'Tres palitos de 11, 6 y 4 cm', dib: palitos }, letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 4 + 6 + 11 = 21, que es un número grande.'], ['Sí, porque 11 − 6 = 5 y 4 es menor que 5.'], ['No, porque 4 + 6 = 10, que no alcanza a 11.'], ['No, porque los tres lados deben ser iguales.']] }, [
         ['Prueba clave: los dos lados cortos juntos deben pasar al largo.', {}],
-        ['4 + 6 = 10, menos que 11: los cortos no alcanzan. Es No.', {}, '$4 + 6 = 10 < 11$'],
-        ['A suma los tres: ese número no decide nada.', { luz: [0], nota: { 0: 'no decide' } }],
-        ['B hace una resta cierta, pero que 4 sea menor que 5 dice justo que no cierra.', { luz: [1], nota: { 1: 'concluye mal' } }],
-        ['D exige lados iguales: eso es solo el triángulo equilátero.', { luz: [3], nota: { 3: 'falso' } }],
-        ['C compara los cortos con el largo. Es la correcta.', { luz: [2], nota: { 2: 'correcta' } }],
+        ['4 + 6 = 10, menos que 11: los cortos no alcanzan. Es No.', { fig: 1 }, '$4 + 6 = 10 < 11$'],
+        ['A suma los tres: ese número no decide nada.', { luz: [0], nota: { 0: 'no decide' }, fig: 0 }],
+        ['B hace una resta cierta, pero que 4 sea menor que 5 dice justo que no cierra.', { luz: [1], nota: { 1: 'concluye mal' }, fig: 2 }],
+        ['D exige lados iguales: eso es solo el triángulo equilátero.', { luz: [3], nota: { 3: 'falso' }, fig: 0 }],
+        ['C compara los cortos con el largo. Es la correcta.', { luz: [2], nota: { 2: 'correcta' }, fig: 1 }],
       ], 'Haz la prueba con los dos lados cortos antes de leer los porqués.'),
-      xpHaz('hoja', 'Un triángulo tiene ángulos de 50° y 75°. Marta dice que el tercero es obtuso. ¿Tiene razón? Subraya.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Sí, porque 50 + 75 = 125, que pasa de 90.'], ['No, porque el tercero mide 55°, menos de 90.'], ['Sí, porque todo triángulo tiene un ángulo obtuso.'], ['No, porque el tercero mide 125°.']], pista: 'Halla primero el tercer ángulo: los tres suman 180°.' }, '$180 - 125 = 55^\\circ$: es agudo.')],
+      xpHaz('hoja', 'Un triángulo tiene ángulos de 50° y 75°. Marta dice que el tercero es obtuso. ¿Tiene razón? Subraya.', { figura: { alto: 156, alt: 'Un triángulo con 50° y 75° en la base; el tercer ángulo queda arriba', dib: dosAngulos }, modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Sí, porque 50 + 75 = 125, que pasa de 90.'], ['No, porque el tercero mide 55°, menos de 90.'], ['Sí, porque todo triángulo tiene un ángulo obtuso.'], ['No, porque el tercero mide 125°.']], pista: 'Halla primero el tercer ángulo: los tres suman 180°.' }, '$180 - 125 = 55^\\circ$: es agudo.')],
     cierre: 'Vuelta 360°, recta 180°; entre paralelas, dos medidas; y los lados cortos deben pasar al largo.',
   });
 
@@ -151,14 +219,14 @@
           lee: v => `$8^2 + ${v.h}^2 = ${64 + v.h * v.h}$ y $17^2 = 289$`, dice: () => 'La altura parte la base en dos de 8: mira uno solo de los dos triángulos.' }, '$\\sqrt{289 - 64} = \\sqrt{225} = 15$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Una tabla de 25 dm se apoya en un muro, con el pie a 7 dm. Juan halla la altura: 1) 25² + 7² = 674; 2) √674 ≈ 26; 3) llega a 26 dm. ¿Dónde está el error?', { letras: ['A', 'B', 'C', 'D'], paras: [['En el paso 1: la tabla es la hipotenusa, así que se resta: 625 − 49 = 576.'], ['En el paso 2: la raíz de 674 no se acerca a 26.'], ['En el paso 3: debió dar la respuesta en metros.'], ['No hay error.']] }, [
+      xpMira('hoja', 'Una tabla de 25 dm se apoya en un muro, con el pie a 7 dm. Juan halla la altura: 1) 25² + 7² = 674; 2) √674 ≈ 26; 3) llega a 26 dm. ¿Dónde está el error?', { figura: { alto: 172, alt: 'Una tabla de 25 dm apoyada en un muro, con el pie a 7 dm', dib: tabla }, letras: ['A', 'B', 'C', 'D'], paras: [['En el paso 1: la tabla es la hipotenusa, así que se resta: 625 − 49 = 576.'], ['En el paso 2: la raíz de 674 no se acerca a 26.'], ['En el paso 3: debió dar la respuesta en metros.'], ['No hay error.']] }, [
         ['Antes de los pasos: ¿puede la altura ser mayor que la tabla misma?', {}],
-        ['No: la tabla es la hipotenusa, el lado más largo. 26 dm no puede ser.', { luz: [3], nota: { 3: 'no cuadra' } }],
-        ['B revisa la raíz, pero la de 674 sí es casi 26: esa cuenta está bien.', { luz: [1], nota: { 1: 'cuenta bien' } }],
+        ['No: la tabla es la hipotenusa, el lado más largo. 26 dm no puede ser.', { luz: [3], nota: { 3: 'no cuadra' }, fig: 1 }],
+        ['B revisa la raíz, pero la de 674 sí es casi 26: esa cuenta está bien.', { luz: [1], nota: { 1: 'cuenta bien' }, fig: 0 }],
         ['C cambia la unidad, y eso no arregla el error.', { luz: [2], nota: { 2: 'no arregla' } }],
-        ['El error está en el paso 1: para un cateto se resta. Da 24 dm.', { luz: [0], nota: { 0: 'correcta' } }, '$\\sqrt{625 - 49} = \\sqrt{576} = 24$'],
+        ['El error está en el paso 1: para un cateto se resta. Da 24 dm.', { luz: [0], nota: { 0: 'correcta' }, fig: 2 }, '$\\sqrt{625 - 49} = \\sqrt{576} = 24$'],
       ], 'Antes de seguir los pasos, revisa que la hipotenusa quede como el lado más largo.'),
-      xpHaz('hoja', 'Una pantalla mide 24 de ancho y 10 de alto. Ana halla la diagonal: 1) 24 + 10 = 34; 2) 34² = 1 156; 3) la diagonal es 34. ¿Dónde está el error?', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0], paras: [['En el paso 1: se suman los cuadrados, 576 + 100 = 676, y la diagonal es 26.'], ['En el paso 2: 34² no es 1 156.'], ['En el paso 3: la diagonal es 1 156.'], ['No hay error.']], pista: 'Recuerda qué se suma en Pitágoras: ¿los lados o sus cuadrados?' }, '$\\sqrt{576 + 100} = \\sqrt{676} = 26$.')],
+      xpHaz('hoja', 'Una pantalla mide 24 de ancho y 10 de alto. Ana halla la diagonal: 1) 24 + 10 = 34; 2) 34² = 1 156; 3) la diagonal es 34. ¿Dónde está el error?', { figura: { alto: 156, alt: 'Una pantalla de 24 de ancho y 10 de alto con su diagonal', dib: pantalla }, modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [0], paras: [['En el paso 1: se suman los cuadrados, 576 + 100 = 676, y la diagonal es 26.'], ['En el paso 2: 34² no es 1 156.'], ['En el paso 3: la diagonal es 1 156.'], ['No hay error.']], pista: 'Recuerda qué se suma en Pitágoras: ¿los lados o sus cuadrados?' }, '$\\sqrt{576 + 100} = \\sqrt{676} = 26$.')],
     cierre: 'Busca el ángulo recto: hipotenusa al cuadrado es la suma; un cateto, la resta.',
   });
 
@@ -190,15 +258,15 @@
         xpHaz('fichas', 'Un lado de un triángulo mide 20 y una paralela a la base lo corta a 5 de la punta. La base mide 16. Pon el factor y la base del triángulo pequeño.', { slots: fila('factor', 'base pequeña'), fichas: ['1/4', '4', '1/3', '5.3', '12'], meta: ['1/4', '4'], alto: 96, pista: 'Compara 5 con el lado completo, no con el trozo que queda abajo.' }, '$\\tfrac{5}{20} = \\tfrac14$ y $16 \\cdot \\tfrac14 = 4$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Dos terrenos tienen la misma forma y el lado del grande es el triple. El pequeño mide 40 m². ¿Cuánto mide el grande?', { letras: ['A', 'B', 'C', 'D'], paras: [['120 m², porque el lado es el triple.'], ['360 m², porque el área crece por 3².'], ['43 m², porque 40 + 3.'], ['1 080 m², porque 40 · 27.']] }, [
+      xpMira('hoja', 'Dos terrenos tienen la misma forma y el lado del grande es el triple. El pequeño mide 40 m². ¿Cuánto mide el grande?', { figura: { alto: 152, alt: 'Un terreno de 40 m² y otro de la misma forma con el lado triple', dib: terrenos }, letras: ['A', 'B', 'C', 'D'], paras: [['120 m², porque el lado es el triple.'], ['360 m², porque el área crece por 3².'], ['43 m², porque 40 + 3.'], ['1 080 m², porque 40 · 27.']] }, [
         ['Piden un área: el factor de los lados no sirve tal cual.', {}],
-        ['Si los lados se triplican, el área crece por 3 por 3: nueve veces.', {}, '$3^2 = 9$'],
-        ['A usa el factor de los lados: multiplica solo una vez.', { luz: [0], nota: { 0: 'k, no k²' } }],
-        ['C suma el factor, y en semejanza se multiplica.', { luz: [2], nota: { 2: 'suma' } }],
+        ['Si los lados se triplican, el área crece por 3 por 3: nueve veces.', { fig: 1 }, '$3^2 = 9$'],
+        ['A usa el factor de los lados: multiplica solo una vez.', { luz: [0], nota: { 0: 'k, no k²' }, fig: 2 }],
+        ['C suma el factor, y en semejanza se multiplica.', { luz: [2], nota: { 2: 'suma' }, fig: 0 }],
         ['D usa 3 al cubo: eso sería un volumen, no un área.', { luz: [3], nota: { 3: 'volumen' } }],
-        ['B: 40 por 9, 360 m². Es la correcta.', { luz: [1], nota: { 1: 'correcta' } }, '$40 \\cdot 9 = 360$'],
+        ['B: 40 por 9, 360 m². Es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 1 }, '$40 \\cdot 9 = 360$'],
       ], 'Largo por k, área por k², volumen por k³.'),
-      xpHaz('hoja', 'Dos tanques tienen la misma forma y el grande mide el doble de alto. El pequeño guarda 50 litros. Subraya lo que guarda el grande.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['100 litros'], ['200 litros'], ['400 litros'], ['52 litros']], pista: 'Litros son volumen. ¿Cuántas veces se multiplica el factor 2 en un volumen?' }, 'El volumen crece por $2^3 = 8$: $50 \\cdot 8 = 400$.')],
+      xpHaz('hoja', 'Dos tanques tienen la misma forma y el grande mide el doble de alto. El pequeño guarda 50 litros. Subraya lo que guarda el grande.', { figura: { alto: 170, alt: 'Dos tanques de la misma forma; el grande, del doble de alto', dib: tanques }, modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['100 litros'], ['200 litros'], ['400 litros'], ['52 litros']], pista: 'Litros son volumen. ¿Cuántas veces se multiplica el factor 2 en un volumen?' }, 'El volumen crece por $2^3 = 8$: $50 \\cdot 8 = 400$.')],
     cierre: 'Misma forma, mismo factor: lados por k, área por k², volumen por k³, lado completo con lado completo.',
   });
 
@@ -229,15 +297,15 @@
         xpHaz('fichas', 'Un triángulo de 30°, 60° y 90° tiene hipotenusa 10. Pon el cateto opuesto a 30° y el seno de 30° en decimal.', { slots: fila('opuesto a 30°', 'sen 30°'), fichas: ['5', '0.5', '10', '0.3', '8.66'], meta: ['5', '0.5'], alto: 96, pista: 'Frente a 30° está la mitad de la hipotenusa.' }, 'La mitad de 10 es 5, y $\\tfrac{5}{10} = 0.5$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'A 30 m de un árbol, su punta se ve con un ángulo de 35° sobre el suelo. ¿Cuál expresión da la altura h del árbol?', { letras: ['A', 'B', 'C', 'D'], paras: [['h = 30 · tan 35°'], ['h = 30 · sen 35°'], ['h = 30 ÷ tan 35°'], ['h = tan 35° ÷ 30']] }, [
-        ['Ubica lo que tienes desde el ángulo: los 30 m son el cateto adyacente.', {}],
-        ['Lo que buscas, la altura, está enfrente del ángulo: es el opuesto.', {}],
+      xpMira('hoja', 'A 30 m de un árbol, su punta se ve con un ángulo de 35° sobre el suelo. ¿Cuál expresión da la altura h del árbol?', { figura: { alto: 168, alt: 'Un árbol de altura h visto a 30 m con un ángulo de 35°', dib: arbol }, letras: ['A', 'B', 'C', 'D'], paras: [['h = 30 · tan 35°'], ['h = 30 · sen 35°'], ['h = 30 ÷ tan 35°'], ['h = tan 35° ÷ 30']] }, [
+        ['Ubica lo que tienes desde el ángulo: los 30 m son el cateto adyacente.', { fig: 1 }],
+        ['Lo que buscas, la altura, está enfrente del ángulo: es el opuesto.', { fig: 2 }],
         ['La razón que une opuesto y adyacente es la tangente.', {}, '$\\tan 35^\\circ = \\tfrac{h}{30}$'],
-        ['B usa el seno, que necesita la hipotenusa, y no la tienes.', { luz: [1], nota: { 1: 'sin hipotenusa' } }],
-        ['C y D despejan mal: si h entre 30 da la tangente, h queda multiplicando.', { luz: [2, 3], nota: { 2: 'despeje', 3: 'despeje' } }],
+        ['B usa el seno, que necesita la hipotenusa, y no la tienes.', { luz: [1], nota: { 1: 'sin hipotenusa' }, fig: 3 }],
+        ['C y D despejan mal: si h entre 30 da la tangente, h queda multiplicando.', { luz: [2, 3], nota: { 2: 'despeje', 3: 'despeje' }, fig: 2 }],
         ['A multiplica 30 por la tangente. Es la correcta.', { luz: [0], nota: { 0: 'correcta' } }],
       ], 'Nombra los lados desde el ángulo y escoge la razón que une lo que tienes con lo que buscas.'),
-      xpHaz('hoja', 'Una cuerda de 50 m va de la punta de una antena al suelo y forma 60° con el suelo. Subraya la expresión de la altura h de la antena.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['h = 50 · tan 60°'], ['h = 50 · cos 60°'], ['h = 50 · sen 60°'], ['h = 50 ÷ sen 60°']], pista: 'La cuerda es la hipotenusa. ¿La altura está enfrente del ángulo o junto a él?' }, 'Opuesto entre hipotenusa es el seno: $h = 50 \\cdot \\operatorname{sen} 60^\\circ$.')],
+      xpHaz('hoja', 'Una cuerda de 50 m va de la punta de una antena al suelo y forma 60° con el suelo. Subraya la expresión de la altura h de la antena.', { figura: { alto: 156, alt: 'Una antena de altura h con una cuerda de 50 m a 60° del suelo', dib: antena }, modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [2], paras: [['h = 50 · tan 60°'], ['h = 50 · cos 60°'], ['h = 50 · sen 60°'], ['h = 50 ÷ sen 60°']], pista: 'La cuerda es la hipotenusa. ¿La altura está enfrente del ángulo o junto a él?' }, 'Opuesto entre hipotenusa es el seno: $h = 50 \\cdot \\operatorname{sen} 60^\\circ$.')],
     cierre: 'Dividir lados da razones que solo dependen del ángulo; nombra desde θ y escoge la que une lo que tienes.',
   });
 }

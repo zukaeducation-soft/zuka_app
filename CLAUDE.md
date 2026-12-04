@@ -202,7 +202,7 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
 - **Matemáticas del Preicfes revisada y con atmósfera** (pedido del 2026-12-04, spec `2026-12-04-matematicas-lista`, pruebas
   `tests/atmosfera.test.js`): primer componente de la revisión de contenido para usar el curso con estudiantes reales. Método: un
   revisor por mundo resuelve todo sin mirar la clave, verifica la explicación armada y corrige lo claramente mal (ninguna clave
-  estaba equivocada; unas 60 correcciones de avisos, enunciados y orden). Segunda entrega el mismo día: «Desde cero» de Finanzas, evaluaciones de Dispersión, Lineal y Finanzas con juegos de su mundo, simulacros con tablas y lo que se pedía sin enseñar; lo que sigue abierto está en la sección 3 de la spec.
+  estaba equivocada; unas 60 correcciones de avisos, enunciados y orden). Segunda entrega el mismo día: «Desde cero» de Finanzas, evaluaciones de Dispersión, Lineal y Finanzas con juegos de su mundo, simulacros con tablas y lo que se pedía sin enseñar; y tercera: las 17 evaluaciones con juegos de su mundo, «Así lo pregunta el examen» con la figura del problema (`figura: { alto, alt, dib: (K, n) }` en la escena `hoja`, momentos con `fig`), mecánicas variadas y `otro` en los tiros de `XG.suelta`; lo menor que queda está en la sección 3 de la spec.
   Diseño: `js/explora-atmosfera.js` (`ATM`, después de `explora-viva.js`) pone detrás de la explicación un **motivo propio por
   mundo**, a línea fina, que se mueve despacio y se corre al pasar de paso; en `icf-ma-` la cuenta
   va en un visor. Mundo nuevo de Matemáticas = su motivo en `ATM.motivos` (la prueba lo exige). Siguen Ciencias, Inglés, Lectura

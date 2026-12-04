@@ -68,7 +68,7 @@ const posiciones = (g, p) => g.manijas(p).reduce((out, m) => {
 
 test('juegos fr- de la evaluación y los retos: puros, con guía, una sola respuesta y sin números rotos', () => {
   const l = usos();
-  assert.ok(new Set(l.map(e => e.game)).size >= 6, 'la evaluación y los retos siguen usando varios');
+  assert.ok(new Set(l.map(e => e.game)).size >= 3, 'los retos siguen usando varios (la evaluación usa desde el 2026-12-04 los juegos de las lecciones)');
   for (const e of l) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
     assert.ok(g.xp && GUIDES[e.game], `${e.game} sin guía`);

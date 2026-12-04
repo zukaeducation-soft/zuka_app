@@ -1,5 +1,106 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/games/dibuja-intervalo.js
+// Dibuja el intervalo (lección 1.1): dos asas sobre la recta que se arrastran (ajuste a enteros);
+// tocar un asa alterna extremo lleno (incluido) / vacío (excluido). El conjunto se muestra en notación.
+// params = { min, max, a, b, aClosed, bClosed, set (texto) }
+// state = { left, right, leftClosed, rightClosed }  (las asas pueden cruzarse; se normalizan al calificar)
+
+GAMES['dibuja-intervalo'] = (() => {
+  const norm = s => (s.left <= s.right
+    ? s
+    : { left: s.right, right: s.left, leftClosed: s.rightClosed, rightClosed: s.leftClosed });
+
+  function grade(state, params) {
+    const s = norm({ left: 0, right: 0, ...state });
+    const ok = s.left === params.a && s.right === params.b && s.leftClosed === params.aClosed && s.rightClosed === params.bClosed;
+    const br = (c, side) => (side === 'l' ? (c ? '[' : '(') : (c ? ']' : ')'));
+    return { ok, solution: `$${br(params.aClosed, 'l')}${params.a},\\ ${params.b}${br(params.bClosed, 'r')}$` };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { left: params.min + 1, right: params.max - 1, leftClosed: true, rightClosed: true };
+    let locked = false, map = null, lineY = 0, W = 0, drag = null, moved = false;
+    const R = 13;
+
+    function layout(w, h) { W = w; lineY = h * 0.55; map = lineMap(params.min, params.max, 26, w - 26); }
+    const handleX = k => map.toPx(st[k]);
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => {
+        p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h);
+        // Las asas ya forman un intervalo válido: se puede comprobar desde que el lienzo existe.
+        api.ready(true);
+      };
+      p.onResize = () => layout(size.w, size.h);
+
+      function handle(x, closed, color) {
+        p.stroke(color); p.strokeWeight(3); p.fill(closed ? color : C.bg); p.circle(x, lineY, R * 2);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const lo = Math.min(st.left, st.right), hi = Math.max(st.left, st.right);
+        // Enunciado y notación que se va armando.
+        drawKicker(p, C, 'Dibuja el conjunto', W / 2, 16, { center: true });
+        p.noStroke(); p.textAlign(p.CENTER, p.TOP); p.textStyle(p.BOLD);
+        p.fill(C.ink); p.textSize(22); p.text(params.set, W / 2, 28);
+        const s = norm(st), br = (c, side) => (side === 'l' ? (c ? '[' : '(') : (c ? ']' : ')'));
+        drawPill(p, C, `${br(s.leftClosed, 'l')}${s.left}, ${s.right}${br(s.rightClosed, 'r')}`.replace(/-/g, '−'), W / 2, 78, C.sun, 18);
+        // Segmento sombreado y recta.
+        p.noStroke(); p.fill(C.sun + '73'); p.rect(map.toPx(lo), lineY - 12, map.toPx(hi) - map.toPx(lo), 24, 6);
+        p.stroke(C.ink); p.strokeWeight(3); p.line(map.toPx(params.min) - 6, lineY, map.toPx(params.max) + 6, lineY);
+        p.textAlign(p.CENTER, p.TOP); p.textSize(13); p.textStyle(p.BOLD);
+        for (let v = params.min; v <= params.max; v++) {
+          p.stroke(v === 0 ? C.sun : C.ink); p.strokeWeight(2); p.line(map.toPx(v), lineY - 7, map.toPx(v), lineY + 7);
+          p.noStroke(); p.fill(v === 0 ? C.N : v < 0 ? C.I : C.ink); p.text(String(v).replace('-', '−'), map.toPx(v), lineY + 14);
+        }
+        if (locked) {
+          // La respuesta correcta en verde, bajo las asas del estudiante.
+          p.stroke(C.ok); p.strokeWeight(5); p.line(map.toPx(params.a), lineY + 40, map.toPx(params.b), lineY + 40);
+          p.stroke(C.ok); p.strokeWeight(3); p.fill(params.aClosed ? C.ok : C.bg); p.circle(map.toPx(params.a), lineY + 40, 18);
+          p.fill(params.bClosed ? C.ok : C.bg); p.circle(map.toPx(params.b), lineY + 40, 18);
+        }
+        p.stroke(C.brand); p.strokeWeight(5); p.line(map.toPx(lo), lineY, map.toPx(hi), lineY);
+        const good = grade(st, params).ok;
+        handle(handleX('left'), st.leftClosed, locked ? (good ? C.ok : C.bad) : (drag === 'left' ? C.ink : C.brand));
+        handle(handleX('right'), st.rightClosed, locked ? (good ? C.ok : C.bad) : (drag === 'right' ? C.ink : C.brand));
+        p.noStroke(); p.fill(C.mute); p.textSize(12); p.textAlign(p.CENTER, p.TOP);
+        p.text('Arrastra las asas · toca una para llenarla o vaciarla', W / 2, lineY + 60 + (locked ? 10 : 0));
+      };
+
+      p.mousePressed = () => {
+        if (locked) return;
+        const k = ['left', 'right'].sort((a, b) => Math.abs(p.mouseX - handleX(a)) - Math.abs(p.mouseX - handleX(b)))
+          .find(k => Math.hypot(p.mouseX - handleX(k), p.mouseY - lineY) < R + 10);
+        if (k) { drag = k; moved = false; return false; }
+      };
+      p.mouseDragged = () => {
+        if (!drag) return;
+        const v = Math.round(Math.max(params.min, Math.min(params.max, map.toVal(p.mouseX))));
+        if (v !== st[drag]) { st[drag] = v; moved = true; }
+        return false;
+      };
+      p.mouseReleased = () => {
+        if (!drag) return;
+        if (!moved) { st[drag + 'Closed'] = !st[drag + 'Closed']; api.sfx?.tap?.(); }
+        drag = null;
+        return false;
+      };
+    }, 0.8);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ ...st }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create };
+})();
+;
 //#archivo js/games/distancia-justa.js
 // Distancia justa (lección 1.1): con `a` fijo en la recta, colocar `b` de modo que |b − a| = d.
 // Una "cuerda" entre ambos muestra la distancia en vivo; hay dos respuestas válidas (a + d y a − d).
@@ -1260,6 +1361,140 @@ GAMES['cuerdas-iguales'] = (() => {
   }
 
   return { grade, create, target };
+})();
+;
+//#archivo js/games/laser-recta.js
+// El láser (cálculo, ecuación de la recta): un rayo láser recto atraviesa el plano y hay dos cristales.
+// Tres perillas lo controlan: «sube» y «avanza» (la pendiente m = sube/avanza, que se ve como un
+// escalón dibujado en el corte con el eje y) y el corte b con el eje y. Hay que alinearlo para que
+// atraviese los dos cristales: entonces brillan. La ecuación y = mx + b se escribe en vivo.
+// params = { rounds: [{ P: [x, y], Q: [x, y] }] }   state = { vals: [{ rise, run, b }] }
+
+GAMES['laser-recta'] = (() => {
+  const RANGE = 6;
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  const num = v => String(v).replace('-', '−');
+  function lineText(v) {
+    const g = gcd(Math.abs(v.rise), v.run) || 1, n = v.rise / g, d = v.run / g;
+    const bTxt = v.b > 0 ? ` + ${num(v.b)}` : v.b < 0 ? ` − ${num(-v.b)}` : '';
+    if (n === 0) return `y = ${num(v.b)}`;
+    const mx = d === 1 ? (n === 1 ? 'x' : n === -1 ? '−x' : `${num(n)}x`) : `${n < 0 ? '−' : ''}${Math.abs(n)}/${d} x`;
+    return `y = ${mx}${bTxt}`;
+  }
+  let hits = (v, P) => Math.abs(P[1] - (v.rise / v.run * P[0] + v.b)) < 1e-9;
+  let fits = (v, r) => !!v && hits(v, r.P) && hits(v, r.Q);
+  function texOf(r) {
+    let n = r.Q[1] - r.P[1], d = r.Q[0] - r.P[0];
+    if (d < 0) { n = -n; d = -d; }
+    const g = gcd(Math.abs(n), d) || 1; n /= g; d /= g;
+    const b = Math.round((r.P[1] - n / d * r.P[0]) * 1e9) / 1e9;
+    const m = n === 0 ? '' : d === 1 ? (n === 1 ? 'x' : n === -1 ? '-x' : `${n}x`) : `${n < 0 ? '-' : ''}\\tfrac{${Math.abs(n)}}{${d}}x`;
+    const bt = n === 0 ? `${b}` : b > 0 ? ` + ${b}` : b < 0 ? ` - ${-b}` : '';
+    return `y = ${m}${bt}`;
+  }
+
+  fits = velo(fits);
+  hits = velo(hits);
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => !!state.vals?.[i] && fits(state.vals[i], r));
+    return { ok, solution: params.rounds.map(r => `$${texOf(r)}$`).join(' · ') };
+  }
+
+  const KNOBS = [
+    { key: 'rise', step: 1, min: -6, max: 6, name: 'sube' },
+    { key: 'run', step: 1, min: 1, max: 6, name: 'avanza' },
+    { key: 'b', step: 0.5, min: -6, max: 6, name: 'corte b' },
+  ];
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const vals = params.rounds.map(() => ({ rise: 1, run: 1, b: 0 })), touched = params.rounds.map(() => false);
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], box = null, rows = [];
+    const inside = (b, x, y) => b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const n = 2 * RANGE + 1;
+    const X = x => box.x + (x + RANGE + 0.5) / n * box.w, Y = y => box.y + (RANGE + 0.5 - y) / n * box.h;
+
+    function layout() {
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * 52, y: 8, w: 44, h: 30 }));
+      const side = Math.min(W - 24, H - 200);
+      box = { x: (W - side) / 2, y: 76, w: side, h: side };
+      const y0 = box.y + side + 10;
+      rows = KNOBS.map((k, i) => ({ k, y: y0 + i * 40, minus: { x: W - 150, y: y0 + i * 40, w: 42, h: 34 }, plus: { x: W - 54, y: y0 + i * 40, w: 42, h: 34 } }));
+    }
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); W = size.w; H = size.h; layout(); };
+      p.onResize = () => { W = size.w; H = size.h; layout(); };
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], v = vals[cur], ok = fits(v, r), mm = v.rise / v.run;
+        tabs.forEach((tb, i) => {
+          const g = fits(vals[i], params.rounds[i]);
+          const col = locked ? (g ? C.ok : C.bad) : i === cur ? C.brand : touched[i] ? C.Z : C.line;
+          p.stroke(col); p.strokeWeight(i === cur ? 2.5 : 1.5); p.fill(C.card); p.rect(tb.x, tb.y, tb.w, tb.h, 8);
+          p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(i + 1, tb.x + tb.w / 2, tb.y + tb.h / 2);
+        });
+        p.noStroke(); p.fill(ok ? C.ok : C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(20); p.text(lineText(v), W / 2, 58);
+        // Plano.
+        p.stroke(C.line); p.strokeWeight(1.5); p.fill(C.card); p.rect(box.x, box.y, box.w, box.h, 10);
+        for (let k = -RANGE; k <= RANGE; k++) { p.stroke(C.line); p.strokeWeight(0.6); p.line(X(k), box.y + 2, X(k), box.y + box.h - 2); p.line(box.x + 2, Y(k), box.x + box.w - 2, Y(k)); }
+        p.stroke(C.mute); p.strokeWeight(1.5); p.line(X(0), box.y + 2, X(0), box.y + box.h - 2); p.line(box.x + 2, Y(0), box.x + box.w - 2, Y(0));
+        // Rayo (recortado al plano) con resplandor.
+        const xa = -RANGE - 0.5, xb = RANGE + 0.5;
+        p.drawingContext.save(); p.drawingContext.beginPath(); p.drawingContext.rect(box.x, box.y, box.w, box.h); p.drawingContext.clip();
+        const col = locked ? (ok ? C.ok : C.bad) : ok ? C.ok : C.I;
+        p.stroke(col); p.strokeWeight(9); p.drawingContext.globalAlpha = 0.25; p.line(X(xa), Y(mm * xa + v.b), X(xb), Y(mm * xb + v.b));
+        p.drawingContext.globalAlpha = 1; p.strokeWeight(2.5); p.line(X(xa), Y(mm * xa + v.b), X(xb), Y(mm * xb + v.b));
+        // Escalón de la pendiente desde el corte con el eje y.
+        p.stroke(C.N); p.strokeWeight(2); p.drawingContext.setLineDash([4, 4]);
+        p.line(X(0), Y(v.b), X(v.run), Y(v.b)); p.line(X(v.run), Y(v.b), X(v.run), Y(v.b + v.rise)); p.drawingContext.setLineDash([]);
+        p.drawingContext.restore();
+        p.noStroke(); p.fill(C.N); p.circle(X(0), Y(v.b), 9);
+        // Cristales.
+        [r.P, r.Q].forEach(Pt => {
+          const x = X(Pt[0]), y = Y(Pt[1]), lit = hits(v, Pt);
+          p.stroke(C.ink); p.strokeWeight(1.5); p.fill(lit && !VELO.on ? C.ok : C.Z);
+          p.quad(x, y - 11, x + 8, y, x, y + 11, x - 8, y);
+          p.noStroke(); p.fill(C.ink); p.textSize(11); p.textStyle(p.BOLD); p.textAlign(p.CENTER, p.BOTTOM);
+          p.text(`(${num(Pt[0])}, ${num(Pt[1])})`, Math.max(box.x + 28, Math.min(box.x + box.w - 28, x)), y - 13);
+        });
+        if (locked && !ok) { p.noStroke(); p.fill(C.ok); p.textSize(13); p.textAlign(p.CENTER, p.TOP); p.text(`era ${texOf(r).replace(/\\tfrac\{(\d+)\}\{(\d+)\}/, '$1/$2 ').replace(/-/g, '−')}`, W / 2, box.y + box.h - 22); }
+        rows.forEach(row => {
+          const K = row.k;
+          p.noStroke(); p.fill(C.mute); p.textAlign(p.LEFT, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(K.name, 14, row.y + 17);
+          p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textSize(16); p.text(num(v[K.key]), W - 81, row.y + 17);
+          [[row.minus, '−'], [row.plus, '+']].forEach(([b, s]) => {
+            p.stroke(locked ? C.line : C.Z); p.strokeWeight(1.5); p.fill(C.card); p.rect(b.x, b.y, b.w, b.h, 9);
+            p.noStroke(); p.fill(locked ? C.mute : C.ink); p.textSize(18); p.text(s, b.x + b.w / 2, b.y + b.h / 2);
+          });
+        });
+      };
+
+      p.mousePressed = () => {
+        const tb = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (tb >= 0) { cur = tb; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        for (const row of rows) {
+          const d = inside(row.minus, p.mouseX, p.mouseY) ? -1 : inside(row.plus, p.mouseX, p.mouseY) ? 1 : 0;
+          if (!d) continue;
+          const K = row.k, v = vals[cur];
+          v[K.key] = Math.max(K.min, Math.min(K.max, +(v[K.key] + d * K.step).toFixed(2)));
+          touched[cur] = true; api.sfx?.tap?.(); api.ready(touched.every(Boolean));
+          return false;
+        }
+      };
+    }, 1.6);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ vals: vals.map(v => ({ ...v })) }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create, lineText };
 })();
 ;
 //#archivo js/games/rieles-paralelos.js

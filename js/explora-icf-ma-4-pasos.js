@@ -45,6 +45,45 @@
     return h + K.f(v.r, r);
   };
 
+  // ---------------------------------------------- figuras de «Así lo pregunta el examen» (escena hoja: dib(K, n), 340 de ancho)
+  // Rectángulo de w por h metros a escala u, con sus medidas. n: 1 cubre (área), 2 resalta dos lados, 3 rodea los cuatro.
+  const lote = (w, h, u, cuenta) => (K, n) => {
+    const W = w * u, H = h * u, x = 170 - W / 2, y = 22;
+    let s = K.r(x, y, W, H, n === 1 ? 'fa' : 'fc', 0) + K.pl([[x, y], [x + W, y], [x + W, y + H], [x, y + H], [x, y]], 'lm');
+    if (n === 2) s += K.pl([[x, y + H], [x + W, y + H], [x + W, y]], 'lf gr');
+    if (n === 3) s += K.pl([[x, y], [x + W, y], [x + W, y + H], [x, y + H], [x, y]], 'lg gr');
+    if (n && cuenta) s += K.t(170, y + H / 2 + 5, cuenta[n - 1], 's ta');
+    return s + K.t(170, y + H + 18, `${w} m`, 's tg') + K.t(x - 8, y + H / 2 + 4, `${h} m`, 's tg', 'end');
+  };
+  // Cuadrado de lado `lado` con un círculo de diámetro d en el centro. n: 1 radio y diámetro, 2 lo que sobra.
+  const placa = (lado, d, u, unidad, cl = ['fc', 'fn']) => (K, n) => {
+    const S = lado * u, x = 170 - S / 2, y = 10, R = d * u / 2, cy = y + S / 2;
+    let s = K.r(x, y, S, S, n === 2 ? 'fa' : cl[0], 0) + K.c(170, cy, R, n === 2 ? 'fc' : cl[1]) + K.c(170, cy, R, 'fn lm') + K.pl([[x, y], [x + S, y], [x + S, y + S], [x, y + S], [x, y]], 'lm');
+    if (n === 1) s += K.l(170 - R, cy, 170 + R, cy, 'lf gr') + K.l(170, cy, 170, cy - R, 'lg gr') + K.t(174, cy - R / 2 + 4, `r = ${d / 2}`, 's tg', 'start') + K.t(170, cy + 18, `d = ${d}`, 's tf');
+    else if (n === 2) s += K.t(x - 8, y + 16, 'sobra', 's ta', 'end');
+    else s += K.l(170 - R, cy, 170 + R, cy, 'lm d') + K.t(170, R < 30 ? cy - R - 6 : cy - 6, `${d} ${unidad}`, 's tg');
+    return s + K.t(170, y + S + 18, `${lado} ${unidad}`, 's tg');
+  };
+  // Tanque cilíndrico de radio 1 m y alto 2 m. n: 1 el 2 es la altura, 2 un cono adentro, 3 la base por la altura.
+  const tanque = (K, n) => {
+    const cx = 170, yb = 132, rx = 44, ry = 12, H = 92, yt = yb - H;
+    const el = (y, cls) => `<ellipse class="xf ${cls}" cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}"/>`;
+    let s = el(yb, n === 3 ? 'fa' : 'fc') + K.r(cx - rx, yt, 2 * rx, H, 'fc', 0) + el(yt, 'fc') + K.l(cx - rx, yt, cx - rx, yb, 'lm') + K.l(cx + rx, yt, cx + rx, yb, 'lm');
+    s += `<ellipse class="xl lm" cx="${cx}" cy="${yb}" rx="${rx}" ry="${ry}"/>`;
+    if (n === 2) s += K.pl([[cx - rx, yt], [cx, yb], [cx + rx, yt]], 'lf d') + K.t(cx, yt + 34, 'cono', 's tf');
+    s += K.l(cx, yb, cx + rx, yb, 'lg gr') + K.t(cx + rx / 2, yb + ry + 16, '1 m', 's tg');
+    s += K.l(cx + rx + 16, yt, cx + rx + 16, yb, n === 1 ? 'lf gr' : 'lm') + K.t(cx + rx + 22, (yt + yb) / 2 + 4, n === 1 ? '2 m de alto' : '2 m', n === 1 ? 's tf' : 's tg', 'start');
+    if (n === 3) s += K.t(cx - rx - 10, yb + 4, 'base', 's ta', 'end');
+    return s;
+  };
+  // Piscina de 5 por 3 por 1.2 m en isométrica.
+  const piscina = K => {
+    const o = [168, 132], u = 22, I = (x, y, z) => K.iso(o, u, x, y, z);
+    const mid = (P, Q, dx, dy) => [(P[0] + Q[0]) / 2 + dx, (P[1] + Q[1]) / 2 + dy];
+    const a = mid(I(0, 0, 0), I(5, 0, 0), 8, 16), b = mid(I(0, 0, 0), I(0, 3, 0), -10, 16), c = mid(I(0, 3, 0), I(0, 3, 1.2), -8, 4);
+    return K.caja(o, u, 5, 3, 1.2, 'ag2', false) + K.t(a[0], a[1], '5 m', 's tg') + K.t(b[0], b[1], '3 m', 's tg') + K.t(c[0], c[1], '1.2 m', 's tg', 'end');
+  };
+
   xpAmplia('icf-ma-medida-1', {
     conecta: 'icf-ma-potencias-1',
     desde: [
@@ -71,15 +110,15 @@
         xpHaz('fichas', 'Una baldosa mide 50 cm por 50 cm. Pon su área en cm² y cuántas baldosas cubren **1 m²**.', { slots: fila('área (cm²)', 'en 1 m²'), fichas: ['2 500', '4', '100', '2', '250'], meta: ['2 500', '4'], alto: 96, pista: 'Un metro cuadrado tiene 10 000 cm². ¿Cuántas veces cabe la baldosa?' }, '$50 \\cdot 50 = 2\\,500$ y $10\\,000 \\div 2\\,500 = 4$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un lote rectangular mide 20 m por 10 m. Para cercarlo con una vuelta de alambre, Lucía compra 200 m. ¿Hizo bien la cuenta?', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 20 · 10 = 200.'], ['No, porque la cerca rodea el lote: 2 · (20 + 10) = 60 m.'], ['No, porque bastan 30 m: 20 + 10.'], ['Sí, porque un lote grande necesita mucho alambre.']] }, [
+      xpMira('hoja', 'Un lote rectangular mide 20 m por 10 m. Para cercarlo con una vuelta de alambre, Lucía compra 200 m. ¿Hizo bien la cuenta?', { letras: ['A', 'B', 'C', 'D'], paras: [['Sí, porque 20 · 10 = 200.'], ['No, porque la cerca rodea el lote: 2 · (20 + 10) = 60 m.'], ['No, porque bastan 30 m: 20 + 10.'], ['Sí, porque un lote grande necesita mucho alambre.']], figura: { alto: 140, alt: 'Un lote rectangular de 20 m por 10 m.', dib: lote(20, 10, 9, ['20 · 10: cubre', '20 + 10: dos lados', '20 + 10 + 20 + 10']) } }, [
         ['Antes de leer las opciones: cercar es rodear, así que se pide el perímetro.', {}],
         ['Se suman los cuatro lados: 60 m. Entonces la respuesta es No.', {}, '$20 + 10 + 20 + 10 = 60$'],
-        ['A multiplica: eso es el área, la superficie, en metros cuadrados.', { luz: [0], nota: { 0: 'es el área' } }],
-        ['C suma solo dos lados: le falta la otra mitad del borde.', { luz: [2], nota: { 2: 'dos lados' } }],
-        ['D da una razón que suena bien, pero no sale de ninguna cuenta.', { luz: [3], nota: { 3: 'sin cuenta' } }],
-        ['B rodea los cuatro lados. Es la correcta.', { luz: [1], nota: { 1: 'correcta' } }],
+        ['A multiplica: eso es el área, la superficie, en metros cuadrados.', { luz: [0], nota: { 0: 'es el área' }, fig: 1 }],
+        ['C suma solo dos lados: le falta la otra mitad del borde.', { luz: [2], nota: { 2: 'dos lados' }, fig: 2 }],
+        ['D da una razón que suena bien, pero no sale de ninguna cuenta.', { luz: [3], nota: { 3: 'sin cuenta' }, fig: 0 }],
+        ['B rodea los cuatro lados. Es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 3 }],
       ], 'Decide primero si la situación pide rodear o cubrir.'),
-      xpHaz('hoja', 'Un salón de 8 m por 5 m se cubrirá con baldosas de 1 m². Diego dice que necesita 26 baldosas. ¿Tiene razón? Subraya.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Sí, porque 2 · (8 + 5) = 26.'], ['No, necesita 40, porque cubrir es contar cuadros: 8 · 5.'], ['No, necesita 13: 8 + 5.'], ['Sí, porque las baldosas se ponen por el borde.']], pista: 'Las baldosas cubren todo el piso. ¿Eso es rodear o cubrir?' }, 'Cubrir es área: $8 \\cdot 5 = 40$ baldosas.')],
+      xpHaz('hoja', 'Un salón de 8 m por 5 m se cubrirá con baldosas de 1 m². Diego dice que necesita 26 baldosas. ¿Tiene razón? Subraya.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Sí, porque 2 · (8 + 5) = 26.'], ['No, necesita 40, porque cubrir es contar cuadros: 8 · 5.'], ['No, necesita 13: 8 + 5.'], ['Sí, porque las baldosas se ponen por el borde.']], figura: { alto: 140, alt: 'Un salón rectangular de 8 m por 5 m.', dib: lote(8, 5, 18) }, pista: 'Las baldosas cubren todo el piso. ¿Eso es rodear o cubrir?' }, 'Cubrir es área: $8 \\cdot 5 = 40$ baldosas.')],
     cierre: 'Rodear suma lados en metros; cubrir cuenta cuadros en m²; y 1 m² son 10 000 cm².',
   });
 
@@ -110,15 +149,15 @@
         xpHaz('fichas', 'Un tapete redondo mide **4 m de diámetro**. Pon su radio y su área, contada en π.', { slots: fila('radio (m)', 'área (en π)'), fichas: ['2', '4', '16', '8', '1'], meta: ['2', '4'], alto: 96, pista: 'Parte el diámetro en dos y eleva ese número al cuadrado.' }, 'Radio 2: $\\pi \\cdot 2^2 = 4\\pi$ m².')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'A una lámina cuadrada de 10 cm de lado se le recorta el círculo más grande posible. ¿Cuál expresión da el área que **sobra**, en cm²?', { letras: ['A', 'B', 'C', 'D'], paras: [['100 − 25π'], ['100 − 100π'], ['40 − 10π'], ['100 − 10π']] }, [
+      xpMira('hoja', 'A una lámina cuadrada de 10 cm de lado se le recorta el círculo más grande posible. ¿Cuál expresión da el área que **sobra**, en cm²?', { letras: ['A', 'B', 'C', 'D'], paras: [['100 − 25π'], ['100 − 100π'], ['40 − 10π'], ['100 − 10π']], figura: { alto: 158, alt: 'Una lámina cuadrada de 10 cm de lado con el círculo más grande que cabe adentro.', dib: placa(10, 10, 12, 'cm') } }, [
         ['Sobra el cuadrado menos el círculo: hay que hallar las dos áreas.', {}],
         ['El cuadrado de lado 10 tiene 100 cm².', {}, '$10 \\cdot 10 = 100$'],
-        ['El círculo más grande toca los cuatro lados: su diámetro es 10 y su radio, 5.', {}],
+        ['El círculo más grande toca los cuatro lados: su diámetro es 10 y su radio, 5.', { fig: 1 }],
         ['B usa 10 como radio: confunde el radio con el diámetro.', { luz: [1], nota: { 1: 'diámetro' } }],
         ['C resta bordes y D usa π por el diámetro, la fórmula del borde. No son áreas.', { luz: [2, 3], nota: { 2: 'bordes', 3: 'borde' } }],
-        ['A resta π por 5 al cuadrado. Es la correcta.', { luz: [0], nota: { 0: 'correcta' } }, '$100 - 25\\pi \\approx 21.5$'],
+        ['A resta π por 5 al cuadrado. Es la correcta.', { luz: [0], nota: { 0: 'correcta' }, fig: 2 }, '$100 - 25\\pi \\approx 21.5$'],
       ], 'En una figura compuesta, halla cada pieza con su fórmula y luego suma o resta.'),
-      xpHaz('hoja', 'Un parque cuadrado de 20 m de lado tiene en el centro una fuente redonda de **6 m de diámetro**. Subraya el área de prado que queda, en m².', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['400 − 36π'], ['400 − 9π'], ['80 − 6π'], ['400 − 6π']], pista: 'La fuente da el diámetro. ¿Qué número va al cuadrado en el área del círculo?' }, 'Radio 3: $400 - 9\\pi$ m² de prado.')],
+      xpHaz('hoja', 'Un parque cuadrado de 20 m de lado tiene en el centro una fuente redonda de **6 m de diámetro**. Subraya el área de prado que queda, en m².', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['400 − 36π'], ['400 − 9π'], ['80 − 6π'], ['400 − 6π']], figura: { alto: 158, alt: 'Un parque cuadrado de 20 m de lado con una fuente redonda de 6 m de diámetro en el centro.', dib: placa(20, 6, 6, 'm', ['su', 'ag']) }, pista: 'La fuente da el diámetro. ¿Qué número va al cuadrado en el área del círculo?' }, 'Radio 3: $400 - 9\\pi$ m² de prado.')],
     cierre: 'El radio es la mitad del diámetro; el área usa el radio al cuadrado, y lo compuesto se suma o se resta.',
   });
 
@@ -148,15 +187,15 @@
         xpHaz('fichas', 'Un tanque de **2 m³** se llena con baldes de 10 litros. Pon los litros del tanque y cuántos baldes hacen falta.', { slots: fila('litros', 'baldes'), fichas: ['2 000', '200', '20', '2 000 000', '20 000'], meta: ['2 000', '200'], alto: 96, pista: 'Cada metro cúbico son 1 000 litros. Después reparte en baldes de 10.' }, '$2 \\cdot 1\\,000 = 2\\,000$ L y $2\\,000 \\div 10 = 200$.')],
     ],
     examen: ['Así lo pregunta el examen',
-      xpMira('hoja', 'Un tanque cilíndrico tiene 1 m de radio y 2 m de alto. ¿Cuántos litros le caben? Usa $\\pi \\approx 3.14$.', { letras: ['A', 'B', 'C', 'D'], paras: [['6.28 litros'], ['6 280 litros'], ['25 120 litros'], ['2 093 litros']] }, [
+      xpMira('hoja', 'Un tanque cilíndrico tiene 1 m de radio y 2 m de alto. ¿Cuántos litros le caben? Usa $\\pi \\approx 3.14$.', { letras: ['A', 'B', 'C', 'D'], paras: [['6.28 litros'], ['6 280 litros'], ['25 120 litros'], ['2 093 litros']], figura: { alto: 166, alt: 'Un tanque cilíndrico de 1 m de radio y 2 m de alto.', dib: tanque } }, [
         ['Cilindro: área de la base por la altura. La base es un círculo de radio 1.', {}],
         ['Base: π por 1 al cuadrado, 3.14 m². Por 2 de alto: 6.28 m³.', {}, '$3.14 \\cdot 1^2 \\cdot 2 = 6.28$'],
         ['A deja metros cúbicos y los llama litros: unidades mezcladas.', { luz: [0], nota: { 0: 'unidades' } }],
-        ['C usa 2 como radio: confunde el radio con el diámetro.', { luz: [2], nota: { 2: 'diámetro' } }],
-        ['D toma un tercio, como si fuera un cono. Pero es un cilindro.', { luz: [3], nota: { 3: 'es un cono' } }],
-        ['Cada metro cúbico son 1 000 litros: 6 280 litros. B es la correcta.', { luz: [1], nota: { 1: 'correcta' } }],
+        ['C usa 2 como radio: confunde el radio con el diámetro.', { luz: [2], nota: { 2: 'diámetro' }, fig: 1 }],
+        ['D toma un tercio, como si fuera un cono. Pero es un cilindro.', { luz: [3], nota: { 3: 'es un cono' }, fig: 2 }],
+        ['Cada metro cúbico son 1 000 litros: 6 280 litros. B es la correcta.', { luz: [1], nota: { 1: 'correcta' }, fig: 3 }],
       ], 'Calcula el volumen en m³ y conviértelo a litros al final.'),
-      xpHaz('hoja', 'Una piscina mide 5 m de largo, 3 m de ancho y 1.2 m de hondo. Subraya cuántos litros le caben.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['18 litros'], ['18 000 litros'], ['9.2 litros'], ['1 800 litros']], pista: 'Multiplica las tres medidas en metros y fíjate en la unidad del resultado.' }, '$5 \\cdot 3 \\cdot 1.2 = 18$ m³, que son 18 000 litros.')],
+      xpHaz('hoja', 'Una piscina mide 5 m de largo, 3 m de ancho y 1.2 m de hondo. Subraya cuántos litros le caben.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['18 litros'], ['18 000 litros'], ['9.2 litros'], ['1 800 litros']], figura: { alto: 150, alt: 'Una piscina de 5 m de largo, 3 m de ancho y 1.2 m de hondo.', dib: piscina }, pista: 'Multiplica las tres medidas en metros y fíjate en la unidad del resultado.' }, '$5 \\cdot 3 \\cdot 1.2 = 18$ m³, que son 18 000 litros.')],
     cierre: 'Volumen es base por altura en cubitos; 1 L = 1 000 cm³ y 1 m³ = 1 000 L.',
   });
 }

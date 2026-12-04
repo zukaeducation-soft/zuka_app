@@ -29,6 +29,65 @@
   const raya = (k, o) => ({ k, min: 0, max: o.xm, paso: 1, cara: 'h', en: v => [X(v[k], o.xm), 44], de: x => (x - 52) / 256 * o.xm });
   const cursor = (K, x, o, fs) => K.l(X(x, o.xm), 44, X(x, o.xm), 176, 'lm d') + fs.map(([f, c]) => (f(x) <= o.ym ? K.c(X(x, o.xm), Y(f(x), o.ym), 5, c) : '')).join('');
   const rotulo = (K, f, o, t, cls) => { let x = o.xm; while (f(x) > o.ym && x > 0) x -= o.xm / 60; return K.t(Math.min(X(x, o.xm) + 4, 300), Y(f(x), o.ym) - 6, t, cls, 'start'); };
+  // «Así lo pregunta el examen»: la figura del problema (escena `hoja`, figura.dib(K, n)). Un depósito que empieza lleno hasta
+  // `nivel` (de `cap`) y pierde `sale` por unidad; a la derecha, las unidades 0, 1 y 2. Con `vals`, n dibuja la idea de un momento:
+  // 1 el signo (baja), 2 el punto de partida, 3 el cambio parejo, 4 los tres valores.
+  const deposito = (K, o, n = 0) => {
+    const y0 = 160, h = 124, lv = y0 - o.nivel / o.cap * h, cx = [208, 254, 300], cy = y => y0 - y / o.cap * h, pila = o.forma === 'pila';
+    let s = pila ? K.r(54, 26, 32, 10, 'fz', 3) + K.r(30, 36, 80, 124, 'fz', 10) + K.r(36, lv, 68, y0 - 6 - lv, 'fa', 6)
+      : K.r(30, 30, 80, 130, 'fz', 6) + K.r(32, lv, 76, y0 - 2 - lv, 'fa', 4) + K.r(64, 160, 12, 8, 'fz', 2);
+    s += K.l(110, lv, 122, lv, 'lm') + K.t(126, lv + 4, o.rot, 's ta', 'start');
+    s += K.ar(150, 112, 150, 140, n === 1 ? 'lf gr' : 'lm') + K.t(150, 158, o.sale, `s ${n === 1 ? 'tf' : 'tm'}`) + K.t(150, 174, `cada ${o.ud}`, `s ${n === 1 ? 'tf' : 'tm'}`);
+    s += K.l(186, y0, 322, y0, 'lm') + cx.map((x, i) => K.t(x, y0 + 16, i, 's tm')).join('') + K.t(322, y0 + 32, o.uds, 's tm', 'end');
+    const v = o.vals || [];
+    if (n === 1) s += K.ar(cx[0], cy(o.nivel) + 4, cx[2], cy(o.nivel) + 40, 'lf d') + K.t(cx[2], cy(o.nivel) - 2, 'baja', 's tf', 'end');
+    if (n === 2) s += K.c(cx[0], cy(v[0]), 6, 'fG') + K.t(cx[0] + 10, cy(v[0]) - 8, `empieza en ${v[0]}`, 's tg', 'start');
+    if (n === 3) s += [0, 1].map(i => K.t((cx[i] + cx[i + 1]) / 2, y0 - 30, `−${o.paso}`, 's ta')).join('') + K.t(254, 40, 'cada vez lo mismo', 's tm');
+    if (n === 4) s += v.map((y, i) => K.r(cx[i] - 12, cy(y), 24, y0 - cy(y), 'fg', 3) + K.t(cx[i], cy(y) - 6, y, 's tg')).join('');
+    else s += cx.map((x, i) => (n === 2 && !i ? '' : K.t(x, y0 - 30, '?', 'b tm'))).join('');
+    return s;
+  };
+  // El recibo de la lavandería: arriba lo que dice el aviso; abajo, con n, lo que cobraría cada opción por 2 kilos.
+  const LAV = [null,
+    ['A', [[6000, 'fg', 'kilo 1'], [6000, 'fg', 'kilo 2'], [2500, 'fa']], 'tf'],
+    ['C', [[8500, 'fc', 'kilo 1'], [8500, 'fc', 'kilo 2']], 'tf'],
+    ['D', [[6000, 'fg'], [2500, 'fa']], 'tf'],
+    ['B', [[6000, 'fg'], [2500, 'fa', 'kilo 1'], [2500, 'fa', 'kilo 2']], 'to']];
+  const lavanderia = (K, n = 0) => {
+    const u = 17, x0 = 24;
+    let s = K.t(x0, 22, 'el servicio, una vez', 's tm', 'start') + K.r(x0, 30, 6 * u, 26, 'fg', 4) + K.t(x0 + 3 * u, 48, '6 000', 's')
+      + K.t(x0 + 130, 22, 'por cada kilo', 's tm', 'start') + K.r(x0 + 130, 30, 2.5 * u, 26, 'fa', 4) + K.t(x0 + 130 + 1.25 * u, 48, '2 500', 's')
+      + K.t(316, 48, '× k kilos', 's tm', 'end');
+    if (!n) return s + K.t(170, 110, 'C = ?', 'b tm');
+    const [op, bl, cl] = LAV[n], tot = bl.reduce((a, b) => a + b[0], 0);
+    s += K.t(x0, 92, `opción ${op} con 2 kilos`, 's tm', 'start') + K.t(316, 92, `= ${mil(tot)}`, `s ${cl}`, 'end');
+    let x = x0;
+    bl.forEach(([w, c, et]) => { s += K.r(x, 100, w / 1000 * u - 2, 26, c, 4) + K.t(x + w / 2000 * u, 118, mil(w), 's') + (et ? K.t(x + w / 2000 * u, 142, et, 's tm') : ''); x += w / 1000 * u; });
+    if (n === 3) s += K.t(170, 142, 'con 1 kilo o con 10, lo mismo', 's tf');
+    return s;
+  };
+  // Los dos planes de Ana: las rectas y la raya de sus 30 minutos; con n, los cobros en 30 (1) y el empate en 40 (2).
+  const PE = { xm: 60, ym: 60000, sx: 10, sy: 15000, ex: 'minutos', ey: 'pesos' };
+  const planA = x => 20000 + 500 * x, planB = x => 1000 * x;
+  const planesAna = (K, n = 0) => {
+    let s = plano(K, PE) + curva(K, planA, PE, 'la gr') + K.t(X(60, 60) - 4, Y(planA(60), 60000) + 16, 'A', 's ta', 'end') + curva(K, planB, PE, 'lg gr') + K.t(X(56, 60) - 6, Y(planB(56), 60000), 'B', 's tg', 'end');
+    s += K.l(X(30, 60), 40, X(30, 60), 176, 'lm d') + K.t(X(30, 60), 36, 'Ana: 30 min', 's tm');
+    if (n === 1) s += K.c(X(30, 60), Y(planA(30), 60000), 5, 'fa') + K.t(X(30, 60) - 8, Y(planA(30), 60000) - 6, '35 000', 's ta', 'end')
+      + K.c(X(30, 60), Y(planB(30), 60000), 5, 'fG') + K.t(X(30, 60) + 8, Y(planB(30), 60000) + 14, '30 000', 's tg', 'start');
+    if (n === 2) s += K.c(X(40, 60), Y(40000, 60000), 7, 'fF') + K.t(X(40, 60) + 10, Y(40000, 60000) + 16, 'empate en 40', 's tf', 'start');
+    return s;
+  };
+  // Los dos talleres de Luis: lo que dice cada aviso y las 5 horas que necesita (sin rectas: no se delata cuál cobra menos).
+  const talleres = K => {
+    let s = '';
+    [['TALLER X', 'fijo: 30 000', '10 000 por hora', 14], ['TALLER Y', 'sin fijo', '18 000 por hora', 176]].forEach(([n, a, b, x]) => {
+      s += K.r(x, 12, 150, 66, 'fc', 8) + K.r(x, 12, 150, 22, 'fz', 8) + K.t(x + 75, 28, n, 's tc') + K.t(x + 12, 52, a, 's', 'start') + K.t(x + 12, 70, b, 's tm', 'start');
+    });
+    const hx = h => 30 + h * 35;
+    s += K.r(hx(0), 112, hx(5) - hx(0), 16, 'fa', 8) + K.t((hx(0) + hx(5)) / 2, 104, 'Luis: 5 horas', 's ta') + K.l(hx(0), 138, hx(8), 138, 'lm');
+    for (let h = 0; h <= 8; h++) s += K.l(hx(h), 134, hx(h), 142, 'lm') + K.t(hx(h), 158, h, 's tm');
+    return s + K.t(hx(8), 176, 'horas', 's tm', 'end');
+  };
 
   // ───────────────────────────────────────────────────────────────── lineal-1: el agua (la muestra; solo el hilo)
   const balde = (v, K) => {
@@ -52,6 +111,11 @@
       manijas: [{ k: 'b', min: 0, max: 30, paso: 1, cara: 'v', en: v => [X(0, 8), Y(v.b, 60)], de: (x, y) => (176 - y) / 144 * 60 }],
       lee: v => `$${v.b} + 5 \\cdot 3 = ${v.b + 15}$`, dice: () => 'La recta tiene que pasar por el punto del minuto 3.',
     }, 'Devolverse 3 minutos de 5 litros: $27 - 15 = 12$. Ese punto de partida es lo fijo de una ecuación.'), prepara: 'icf-ma-lineal-2' },
+    'Un tanque tiene 50 litros y pierde': v => ({ ...v, momentos: v.momentos.map((m, i) => ({ ...m, fig: i })),
+      en: { ...v.en, figura: { alto: 200, alt: 'Un tanque con 50 litros que pierde 5 litros cada minuto, y los minutos 0, 1 y 2 por llenar',
+        dib: (K, n) => deposito(K, { cap: 60, nivel: 50, rot: '50 L', sale: '−5 L', ud: 'minuto', uds: 'minutos', paso: 5, vals: [50, 45, 40] }, n) } } }),
+    'Un celular tiene 90 %': v => ({ ...v, figura: { alto: 200, alt: 'Una batería al 90 % que pierde 4 % cada hora, y las horas 0, 1 y 2 por llenar',
+      dib: K => deposito(K, { forma: 'pila', cap: 100, nivel: 90, rot: '90 %', sale: '−4 %', ud: 'hora', uds: 'horas' }) } }),
   });
 
   // ───────────────────────────────────────────────────────────────── lineal-2: el taxi de noche de Don Elkin
@@ -132,6 +196,10 @@
       manijas: [{ k: 'm', min: 0, max: 16, paso: 1, cara: 'h', en: v => [X(v.m, 16), Y(200000 + 4000 * v.m, 280000)], de: x => (x - 52) / 256 * 16 }],
       lee: v => `$200\\,000 + 4\\,000 \\cdot ${v.m} = ${tmil(200000 + 4000 * v.m)}$`, dice: v => `Van ${v.m} meses.`,
     }, 'Faltan 40 000, y $40\\,000 \\div 4\\,000 = 10$ meses. El interés simple también es una recta.'), prepara: 'icf-ma-finanzas-1' },
+    'Una lavandería cobra 6 000': v => ({ ...v, momentos: v.momentos.map((m, i) => ({ ...m, fig: [0, 0, 1, 2, 3, 4][i] })),
+      en: { ...v.en, figura: { alto: 152, alt: 'El aviso de la lavandería: 6 000 una vez por el servicio y 2 500 por cada kilo', dib: (K, n) => lavanderia(K, n) } } }),
+    'Un tanque tiene 800 litros': v => ({ ...v, figura: { alto: 200, alt: 'Un tanque con 800 litros al que se le sacan 25 litros cada día, y los días 0, 1 y 2 por llenar',
+      dib: K => deposito(K, { cap: 1000, nivel: 800, rot: '800 L', sale: '−25 L', ud: 'día', uds: 'días' }) } }),
   });
 
   // ───────────────────────────────────────────────────────────────── lineal-3: Valentina elige plan de celular
@@ -177,10 +245,10 @@
       dib: compara(P8, c => 6 * c, c => 30 + c, 'c'), v: { c: 0 }, metas: { c: 7 }, alto: 204, manijas: [raya('c', P8)],
       lee: v => `$A = ${6 * v.c};\\; B = ${30 + v.c}$`, dice: () => 'Empatar no es ganar: B tiene que quedar por debajo.',
     }, 'Empatan en 6 clases (36 y 36). Desde la séptima, B queda abajo: 37 contra 42.'),
-    'A: 25 fijos y 2 por GB': xpHaz('dibujo', 'A: **25 fijos** y **2 por GB**. B: **5 por GB**, sin fijo. Arrastra la raya al **último** GB en que B todavía es más barato.', {
-      dib: compara(P9, g => 25 + 2 * g, g => 5 * g, 'g'), v: { g: 0 }, metas: { g: 8 }, alto: 204, manijas: [raya('g', P9)],
-      lee: v => `$A = ${25 + 2 * v.g};\\; B = ${5 * v.g}$`, dice: () => 'B empieza abajo; busca hasta dónde le dura la ventaja.',
-    }, 'El empate cae en $25 \\div 3 \\approx 8.3$ GB: con 8, B cobra 40 y A 41; con 9, ya gana A.'),
+    'A: 25 fijos y 2 por GB': xpHaz('fichas', 'Valentina usará **6 GB**. A: **25 fijos** y **2 por GB**. B: **5 por GB**, sin fijo. Pon lo que cobra cada plan con sus 6 GB y cuál le conviene.', {
+      slots: ['A con 6 GB', 'B con 6 GB', 'conviene'].map((et, i) => ({ x: 85 * (i + 1), y: 46, w: 80, et })), fichas: ['37', '30', 'B', 'A', '162'], meta: ['37', '30', 'B'], alto: 96,
+      pista: 'Calcula los dos cobros con los 6 GB que usará: el fijo se paga una sola vez.',
+    }, 'A: $25 + 2 \\cdot 6 = 37$; B: $5 \\cdot 6 = 30$. Con 6 GB le conviene B; con 9 GB o más, ya ganaría A.'),
     'Comprar una impresora cuesta 240': xpHaz('dibujo', 'Valentina tiene el Fijo: **10 000** y **500 por GB**. Un plan nuevo no cobra fijo. Arrastra su recta para que los dos **empaten en 8 GB**.', {
       dib: (v, K) => plano(K, PA) + curva(K, fijo, PA, 'lg gr') + rotulo(K, fijo, PA, 'Fijo', 's tg') + K.l(X(8, 10), 44, X(8, 10), 176, 'lm d') + K.t(X(8, 10), 38, '8 GB', 's tm')
         + K.l(X(0, 10), Y(0, 24000), X(10, 10), Y(v.e, 24000), 'la gr'),
@@ -192,5 +260,8 @@
       dib: compara(PB, h => 2 ** h, h => 40 + 10 * h, 'h'), v: { h: 0 }, metas: { h: 7 }, alto: 204, manijas: [raya('h', PB)],
       lee: v => `$2^{${v.h}} = ${2 ** v.h};\\; 40 + 10 \\cdot ${v.h} = ${40 + 10 * v.h}$`, dice: () => 'La curva A empieza abajo, pero cada hora se duplica.',
     }, 'En 6 horas: 64 contra 100; en 7: 128 contra 110. Lo que se duplica termina ganándole a cualquier recta.'), prepara: 'icf-ma-curvas-2' },
+    'Plan A: 20 000 fijos': v => ({ ...v, momentos: v.momentos.map((m, i) => ({ ...m, fig: [0, 1, 1, 1, 2, 1][i] })),
+      en: { ...v.en, figura: { alto: 200, alt: 'Las rectas de los planes A y B, con una raya en los 30 minutos que habla Ana', dib: (K, n) => planesAna(K, n) } } }),
+    'Taller X: 30 000': v => ({ ...v, figura: { alto: 184, alt: 'Los avisos de los talleres X y Y, y las 5 horas que necesita Luis', dib: K => talleres(K) } }),
   });
 }

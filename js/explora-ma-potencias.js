@@ -155,6 +155,29 @@
   // ── Lección 3 · El plano cartesiano: la ciudad en cuadrícula ─────────────────────────────────────────────────────────────
   const P3 = 'icf-ma-potencias-3';
   const PX = x => 170 + x * 22, PY = y => 150 - y * 17;
+  // Dos «Tu turno» de arrastrar el punto pasan a pregunta inversa: el punto ya está en el mapa y se escriben sus coordenadas
+  // con fichas, en el orden (x, y). Mapa de −6 a 6 como el de la explicación detallada.
+  const QX = x => 170 + x * 15, QY = y => 105 - y * 15, MN = n => String(n).replace('-', '−');
+  const mapaPar = pinta => K => {
+    let h = '';
+    for (let i = -6; i <= 6; i++) h += K.l(QX(i), QY(-6), QX(i), QY(6), i ? 'lr' : 'lm') + K.l(QX(-6), QY(i), QX(6), QY(i), i ? 'lr' : 'lm');
+    for (const i of [-4, -2, 2, 4]) h += K.t(QX(i), QY(0) + 13, MN(i), 's tm') + K.t(QX(0) - 5, QY(i) + 4, MN(i), 's tm', 'end');
+    h += K.t(QX(6) + 5, QY(0) + 4, 'x', 's tm', 'start') + K.t(QX(0) + 9, QY(6) + 9, 'y', 's tm', 'start');
+    return h + pinta(K) + K.t(100, 232, '(', 'B') + K.t(170, 236, ',', 'B') + K.t(240, 232, ')', 'B');
+  };
+  const pto = (K, x, y, s, dx, dy, a = 'start') => K.c(QX(x), QY(y), 4.5, 'fa') + K.t(QX(x) + dx, QY(y) + dy, s, 's ta', a);
+  const par = (texto, pinta, fichas, meta, pista, idea) => xpHaz('fichas', texto, { slots: [{ x: 135, y: 224, w: 56 }, { x: 205, y: 224, w: 56 }], fichas, meta, alto: 250, pista, fondo: mapaPar(pinta) }, idea);
+  cambia(P3, [
+    ['La piscina del barrio está en $(2, -5)$', par('La **piscina** del barrio está marcada en el mapa. Pon sus coordenadas: primero la x, después la y.',
+      K => pto(K, 2, -5, 'piscina', 8, 4), ['2', '−5', '5', '−2'], ['2', '−5'],
+      'El primer número dice cuánto se camina de lado desde el origen; el segundo, de alto. Abajo es negativo.',
+      '2 a la derecha y 5 hacia abajo: la piscina está en (2, −5).')],
+    ['A, B y C son tres esquinas seguidas. Arrastra', par('A, B y C son tres esquinas seguidas de un rectángulo. Completa las coordenadas de la cuarta esquina, **D**.',
+      K => K.pl([[5, 4], [-2, 4], [-2, 1]].map(([x, y]) => [QX(x), QY(y)]), 'la gr') + pto(K, 5, 4, 'A', 8, -7) + pto(K, -2, 4, 'B', -9, -7, 'end') + pto(K, -2, 1, 'C', -9, 14, 'end'),
+      ['5', '1', '−2', '4'], ['5', '1'],
+      'Desde C se repite el camino de B a A. D se queda en la misma línea parada que A y en la misma acostada que C.',
+      'De B a A se avanzan 7 a la derecha; desde C se llega a D = (5, 1): la x de A y la y de C.')],
+  ]);
   xpCambia(P3, {
     '^': { ...banderas('Como con los exponentes en una regla, aquí también se cuentan saltos: desde **−2**, da **5** pasos a la derecha sobre el eje x.',
       { lo: -6, hi: 6, paso: 1, cada: 2, ini: -2, ks: ['x'], et: ['aquí'], metas: { x: 3 }, pista: 'Cuenta de uno en uno desde el −2, pasando por el cero.' },

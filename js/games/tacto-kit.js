@@ -134,9 +134,10 @@ Object.assign(XG, (() => {
       listo: (s, p) => s.n >= p.tiros.length || s.fallos >= MAXF,
       ok: (s, p) => s.n >= p.tiros.length && s.fallos < MAXF,
       sol: p => ({ n: p.tiros.length, fallos: 0 }),
-      tira(s, x, p) {
+      // `t`: el tiro que se jugó de verdad (tras un fallo se repite con otros datos, `otro`).
+      tira(s, x, p, t) {
         if (s.n >= p.tiros.length || s.fallos >= MAXF) return s;
-        return x === d.meta(p.tiros[s.n], p) ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
+        return x === d.meta(t || p.tiros[s.n], p) ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
       },
       texto: p => p.tiros.map(t => d.cuenta(t, p)).join('; '),
       suelta: true, vive: !!d.vive, asa: (t, p) => d.asa(t, p), meta: (t, p) => d.meta(t, p), dib: (t, x, K, p, f) => d.dib(t, x, K, p, f), falla: (t, x, p) => d.falla(t, x, p), alto: d.alto,
@@ -145,8 +146,8 @@ Object.assign(XG, (() => {
         stage.innerHTML = '<div class="xg-pide"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona xg-tacto"></div>';
         const [pide, dots, box] = stage.children, svg = lona(box, H, 'Escena: arrastra y suelta, o usa las flechas y Enter');
         svg.style.overflow = 'hidden'; svg.style.touchAction = 'none';
-        let x = 0, m = null, vuela = false, dedo = null, movio = false, tocado = false, off = [0, 0];
-        const tiro = () => p.tiros[Math.min(ui.s.n, p.tiros.length - 1)];
+        let x = 0, m = null, vuela = false, dedo = null, movio = false, tocado = false, off = [0, 0], alt = null;
+        const tiro = () => alt || p.tiros[Math.min(ui.s.n, p.tiros.length - 1)];
         const quieto = () => ui.locked || vuela || G.listo(ui.s, p);
         const punto = () => { dots.innerHTML = p.tiros.map((_, k) => `<i class="${k < ui.s.n ? 'done' : k === ui.s.n ? 'now' : ''}"></i>`).join(''); };
         const pinta = (f = 0) => {
@@ -165,13 +166,14 @@ Object.assign(XG, (() => {
           vuela = true; ui.nota('');
           corre(t, v, () => {
             if (ui.locked) return;
-            const antes = ui.s, s = G.tira(antes, v, p), bien = s.n > antes.n;
+            const antes = ui.s, s = G.tira(antes, v, p, t), bien = s.n > antes.n;
             ui.set(s); bien ? XS.merge() : XS.nope();
             ui.lee(bien ? d.cuenta(t, p) : '');
             ui.nota(bien ? (s.n >= p.tiros.length ? 'Ya están todos. Comprueba.' : 'Justo.') : d.falla(t, v, p), !bien);
             if (!bien && s.fallos >= MAXF) ui.espera(1700, () => !ui.locked && ui.nota('Se acabaron los intentos. Comprueba para ver cómo era.', true));
             if (G.listo(s, p)) { vuela = false; return punto(); }
-            ui.espera(2000, () => { vuela = false; ui.lee(''); ui.nota(bien ? 'Siguiente.' : 'Otra vez: ya no puedes fallar más.'); pone(); });
+            // El tiro fallado ya mostró dónde caía: se repite con otros datos, si el ejercicio los trae.
+            ui.espera(2000, () => { alt = bien ? null : (t.otro || alt); vuela = false; ui.lee(''); ui.nota(bien ? 'Siguiente.' : alt ? 'Ahora con otros datos: ya no puedes fallar más.' : 'Otra vez: ya no puedes fallar más.'); pone(); });
           });
         }
         svg.onpointerdown = e => {

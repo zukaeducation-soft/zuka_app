@@ -56,12 +56,26 @@ Decisiones de autor aplicadas después (21): ver el informe de la entrega en el 
 - **Libro**: los 14 cuadros `e0-N` que no se dibujaban (`docs/libros/arte/escenas.mjs` corrige el índice `de` cuando la
   lección ganó pasos).
 
-**Siguen abiertos:**
+**Cerrados el 2026-12-04** (tercera entrega, «Cerrar lo que falta»; un agente por mundo, 17):
 
-- **Evaluaciones de otros mundos** con juegos viejos de p5 de otro estilo.
-- **Repetición de mecánica** dentro de una lección («sube la barra», «lleva la marca») y los capítulos «Así lo pregunta el
-  examen», que son texto sin escena: es la fase 2 de `2026-12-04-aprendizaje-activo`.
-- `XG.suelta`: tras fallar, tres juegos de Curvas dicen dónde caía el tiro y repiten el mismo tiro.
+- **Las 17 evaluaciones usan los juegos de las lecciones de su mundo** (unos 110 ítems cambiados, con datos nuevos; las
+  preguntas A–D se quedaron). Ningún juego se repite dentro de una evaluación. Salieron de la app los juegos viejos que ya
+  nadie usa (`node tools/juegos-en-uso.js --quita`).
+- **«Así lo pregunta el examen» con la figura del problema**: la escena `hoja` acepta
+  `figura: { alto, alt, dib: (K, n) => SVG }` (`js/explora-lectura.js`), dibujada con las piezas `XPK` de las escenas
+  `dibujo`; en la muestra, un momento con `fig: n` la redibuja para señalar la trampa o la correcta. Puesta en las 56
+  lecciones, salvo unos pocos «Tu turno» verbales donde cualquier dibujo delataría la respuesta (frecuencias 3, números 2,
+  argumentación 2). **Lección nueva de Matemáticas = su capítulo de examen con figura.**
+- **Mecánicas repetidas**: donde había tres o más «Tu turno» seguidos con el mismo gesto se cambiaron hasta dos por lección
+  (pregunta inversa, cazar el error, fichas, `predice`). La prueba `tests/ma-hilo.test.js` limita fichas y casillas por
+  lección: varias lecciones quedaron en el tope.
+- **`XG.suelta`** (`js/games/tacto-kit.js`): un tiro puede traer `otro` (datos de repuesto); tras fallar, el tiro se repite
+  con ellos, porque la escena ya mostró dónde caía. Puesto en `atrapa-balde`, `boya-tiempo` y `canica-ejes`.
+
+**Siguen abiertos (menores):** dos textos de lineal pasan de 170 letras (lineal-1 paso 4, lineal-3 paso 14); en medida y
+forma un `review` de la evaluación no describe exactamente el ítem nuevo; ayudantes de dibujo sin uso (`P9`, `ruedas`); la
+figura del «Tu turno» de datos-3 se acerca a la opción correcta. Las figuras nuevas se miraron en galería (claro y oscuro),
+no una por una dentro de la lección.
 
 ## 4. Diseño: la atmósfera de cada mundo
 

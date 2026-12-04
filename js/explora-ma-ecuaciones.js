@@ -379,4 +379,113 @@
         lee: v => `$140 + 25 \\cdot ${v.n} = ${140 + 25 * v.n}$`, dice: v => `${v.n} ${v.n === 1 ? 'caja' : 'cajas'}.` },
       'Quedan $500 - 140 = 360$ kg y $360 \\div 25 = 14.4$: caben 14 cajas; la parte decimal no completa otra.'), prepara: 'icf-ma-lineal-3' },
   });
+
+  // ───────────────────────────────────────── «Así lo pregunta el examen»: la figura del problema sobre la hoja
+  // La muestra lleva `en.figura` y algunos momentos `fig` (redibujan con ese n); el «Tu turno» lleva `figura` con los datos
+  // del enunciado y nada que delate la opción. Las preguntas, opciones y claves siguen en js/explora-icf-ma-7-pasos.js.
+  const conFig = (figura, fig) => viejo => ({ ...viejo, en: { ...viejo.en, figura }, momentos: viejo.momentos.map((m, i) => (fig[i] != null ? { ...m, fig: fig[i] } : m)) });
+  const turnoFig = figura => viejo => ({ ...viejo, figura });
+  const libreta = (K, x, y, et) => K.r(x, y, 26, 38, 'fa', 3) + K.l(x + 5, y + 3, x + 5, y + 35, 'lm') + K.t(x + 15, y + 24, et, 's');
+
+  // 1 · Lina: un estuche una vez y c cuadernos repetidos.
+  const lina = (K, n) => {
+    let s = K.r(18, 40, 84, 36, 'fg', 8) + K.l(26, 49, 94, 49, 'lm') + K.t(60, 68, '6 mil', 's') + K.t(60, 94, 'un estuche', 's tm');
+    [128, 162, 196].forEach(x => { s += libreta(K, x, 38, '4'); });
+    s += K.t(240, 62, '…', 'b') + K.t(190, 94, 'c cuadernos de 4 mil', 's tm');
+    s += K.r(262, 38, 68, 42, 'fc', 6) + K.t(296, 55, 'total', 's tm') + K.t(296, 72, '30 mil', 's ta');
+    if (n >= 1) s += K.t(60, 114, 'una sola vez', 's tg') + K.t(190, 114, 'se repite c veces', 's ta');
+    if (n >= 2) s += K.r(18, 124, 60, 22, 'fg', 3) + K.t(48, 140, '6', 's') + K.r(80, 124, 240, 22, 'fa', 3) + K.t(200, 140, '4 · c', 's');
+    return s;
+  };
+  // 1 · Tu turno: la moto en el taller y su cuenta.
+  const moto = K => {
+    let s = K.c(40, 92, 15, 'fz') + K.c(112, 92, 15, 'fz') + K.c(40, 92, 5, 'fc') + K.c(112, 92, 5, 'fc');
+    s += K.p([[40, 92], [62, 66], [100, 66], [112, 92]], 'fa') + K.r(56, 58, 32, 8, 'fz', 4) + K.l(100, 66, 108, 50, 'la') + K.l(102, 50, 116, 50, 'la');
+    s += K.r(150, 10, 180, 104, 'fc', 6);
+    [['revisión', '15 mil', 32], ['cada repuesto', '9 mil', 54], ['repuestos', 'r', 76]].forEach(([a, b, y], i) => { s += K.t(162, y, a, i === 2 ? 's tm' : 's', 'start') + K.t(320, y, b, i === 2 ? 's ta' : 's', 'end'); });
+    return s + K.l(162, 86, 320, 86, 'lm') + K.t(162, 104, 'total', 's', 'start') + K.t(320, 104, '51 mil', 's ta', 'end');
+  };
+
+  // 2 · El rectángulo de ancho x y largo «el doble más 4»; cada momento resalta lo que mide una opción.
+  const R2 = { x0: 90, y0: 34, w: 160, h: 56 };
+  const marco2 = (K, n) => {
+    const { x0, y0, w, h } = R2, X = x0 + w, Y = y0 + h, larg = n === 5 ? '6' : n >= 1 ? '2x + 4' : 'el doble del ancho, más 4', anch = n === 5 ? '1' : 'x';
+    let s = n === 3 ? K.r(x0, y0, w, h, 'su', 2) + K.t(x0 + w / 2, y0 + h / 2 + 5, 'área', 's ta') : '';
+    s += K.pl([[x0, y0], [X, y0], [X, Y], [x0, Y], [x0, y0]], 'lm');
+    const lado = { arr: [x0, y0, X, y0], izq: [x0, y0, x0, Y], aba: [x0, Y, X, Y], der: [X, y0, X, Y] };
+    const luz = n === 2 ? ['arr', 'izq'] : n === 4 || n === 5 ? ['arr', 'izq', 'aba', 'der'] : n === 6 ? ['arr', 'aba'] : [];
+    luz.forEach(k => { const [a, b, c, d] = lado[k]; s += K.l(a, b, c, d, 'la gr'); });
+    s += K.t(x0 + w / 2, y0 - 9, larg, n >= 1 ? 's ta' : 's') + K.t(x0 - 9, y0 + h / 2 + 4, anch, 's', 'end');
+    if (n >= 4) s += K.t(x0 + w / 2, Y + 18, larg, 's ta') + K.t(X + 9, y0 + h / 2 + 4, anch, 's', 'start');
+    const pie = { 2: 'un ancho y un largo: medio borde', 6: 'solo los dos largos', 4: 'x + (2x + 4) + x + (2x + 4)', 5: '1 + 6 + 1 + 6 = 14' }[n];
+    return s + (pie ? K.t(170, 136, pie, n === 6 ? 's tf' : 's ta') : '');
+  };
+  // 2 · Tu turno: la huerta, con sus medidas tal como las dice el enunciado.
+  const huerta = K => K.r(96, 34, 150, 52, 'fc', 2) + K.pl([[96, 34], [246, 34], [246, 86], [96, 86], [96, 34]], 'lm') +
+    K.t(171, 24, 'largo: el triple del ancho, menos 2', 's') + K.t(87, 64, 'x', 's', 'end') + K.t(171, 106, 'huerta', 's tm');
+
+  // 3 · Dos compras de arepas y gaseosas; los totales a la derecha de cada una.
+  const arepa = (K, x, y, et = '') => K.c(x, y, 10, 'fg') + (et ? K.t(x, y + 4, et, 's') : '');
+  const gaseosa = (K, x, y, et = '') => K.r(x - 6, y - 12, 12, 26, 'fa', 3) + K.r(x - 3, y - 17, 6, 6, 'fa', 1) + (et ? K.t(x, y + 26, et, 's ta') : '');
+  const compras = (K, n) => {
+    let s = K.t(170, 14, 'a: precio de la arepa · g: precio de la gaseosa', 's tm');
+    [[2, 3, 13, 'a', '2a + 3g'], [1, 2, 8, 'b', 'a + 2g']].forEach(([na, ng, t, , ec], k) => {
+      const y = 28 + k * 54;
+      s += K.r(10, y, 192, 44, 'fc', 6) + (n === 1 ? K.r(132, y + 8, 66, 28, 'su', 4) : '');
+      for (let i = 0; i < na; i++) s += arepa(K, 32 + i * 26, y + 22, n >= 3 ? '2' : '');
+      for (let j = 0; j < ng; j++) s += gaseosa(K, 84 + j * 18, y + 22, '');
+      s += K.t(194, y + 29, `${t} mil`, 'b', 'end');
+      if (n >= 2) s += K.t(212, y + 27, `${ec} = ${t}`, 's ta', 'start');
+      if (n >= 3) s += K.t(84 + (ng - 1) * 9, y + 42, `g = 3`, 's ta');
+    });
+    return s + (n === 1 ? K.t(170, 140, 'cada compra con su propio total', 's tg') : '');
+  };
+  // 3 · Tu turno: nueve cosas sin abrir y los dos precios.
+  const bolsa9 = K => {
+    let s = '';
+    for (let i = 0; i < 9; i++) s += K.r(14 + i * 22, 26, 20, 28, 'fn d', 4) + K.t(24 + i * 22, 45, '?', 's tm');
+    s += K.t(112, 74, '9 cosas', 's tm');
+    s += K.arc(234, 34, 8, 0, 360, 'la') + K.t(248, 39, 'manilla 2 mil', 's', 'start');
+    s += K.c(232, 66, 6, 'fa') + K.r(236, 64, 12, 4, 'fa', 1) + K.t(248, 71, 'llavero 1 mil', 's', 'start');
+    return s + K.t(170, 104, 'pagaron 14 mil en total', 's ta');
+  };
+
+  // 4 · La regla de estaturas de 100 a 200 cm; la banda y los aros salen con la explicación.
+  const H4 = h => 30 + (h - 100) * 2.8;
+  const estatura = (K, n) => {
+    let s = K.t(170, 18, 'estatura en centímetros', 's tm');
+    if (n === 3) s += K.r(H4(100), 64, H4(120) - H4(100), 12, 'ff d', 2) + K.r(H4(190), 64, H4(200) - H4(190), 12, 'ff d', 2);
+    if (n === 1 || n === 2) s += K.r(H4(120), 64, H4(190) - H4(120), 12, 'fa', 2);
+    s += K.l(20, 70, 320, 70, 'lm');
+    for (let h = 100; h <= 200; h += 10) s += K.l(H4(h), 65, H4(h), 75, 'lm') + (h % 20 || h === 120 ? '' : K.t(H4(h), 94, h, 's tm'));
+    s += K.t(H4(120), 48, '120', 's tg') + K.t(H4(190), 48, '190', 's tg') + K.l(H4(120), 52, H4(120), 62, 'lg') + K.l(H4(190), 52, H4(190), 62, 'lg');
+    if (n === 1 || n === 2) s += K.c(H4(120), 70, 7, 'fA') + K.c(H4(190), 70, 7, n === 2 ? 'ff' : 'fc');
+    const pie = { 1: '120 entra · 190 no entra', 2: 'con 190 justos no se sube', 3: 'los que no pueden subir' }[n];
+    return s + (pie ? K.t(170, 116, pie, n === 1 ? 's ta' : 's tf') : '');
+  };
+  // 4 · Tu turno: la recta de las edades con los dos bordes del enunciado, sin decir cuál entra.
+  const E4 = e => 30 + (e - 8) * 23;
+  const edades = K => {
+    let s = K.t(170, 18, 'edad en años', 's tm') + K.l(20, 60, 320, 60, 'lm');
+    for (let e = 8; e <= 20; e++) s += K.l(E4(e), 55, E4(e), 65, 'lm') + (e === 12 || e === 17 ? '' : K.t(E4(e), 84, e, 's tm'));
+    [12, 17].forEach(e => { s += K.l(E4(e), 34, E4(e), 66, 'lg d') + K.t(E4(e), 84, e, 's tg'); });
+    return s + K.t(E4(12), 30, 'más de 12', 's tg', 'end') + K.t(E4(17), 30, 'como máximo 17', 's tg', 'start');
+  };
+
+  xpCambia('icf-ma-ecuaciones-1', {
+    'Lina pagó 30 mil': conFig({ alto: 156, alt: 'Un estuche de 6 mil, varios cuadernos de 4 mil y un total de 30 mil.', dib: lina }, { 1: 1, 4: 2 }),
+    'revisar la moto': turnoFig({ alto: 120, alt: 'Una moto y la cuenta del taller: revisión 15 mil, cada repuesto 9 mil, r repuestos, total 51 mil.', dib: moto }),
+  });
+  xpCambia('icf-ma-ecuaciones-2', {
+    'el largo es el doble del ancho más 4': conFig({ alto: 146, alt: 'Un rectángulo de ancho x cuyo largo es el doble del ancho más 4.', dib: marco2 }, { 0: 1, 1: 2, 2: 3, 3: 6, 4: 4, 5: 5 }),
+    'Una huerta mide x de ancho': turnoFig({ alto: 116, alt: 'Una huerta rectangular de ancho x; el largo es el triple del ancho menos 2.', dib: huerta }),
+  });
+  xpCambia('icf-ma-ecuaciones-3', {
+    'Dos arepas y tres gaseosas': conFig({ alto: 150, alt: 'Dos compras: dos arepas y tres gaseosas por 13 mil; una arepa y dos gaseosas por 8 mil.', dib: compras }, { 1: 1, 4: 2, 5: 3 }),
+    'manillas (m)': turnoFig({ alto: 114, alt: 'Nueve cosas sin abrir, manillas de 2 mil y llaveros de 1 mil, pagadas con 14 mil.', dib: bolsa9 }),
+  });
+  xpCambia('icf-ma-ecuaciones-4', {
+    'medir **al menos** 120 cm': conFig({ alto: 126, alt: 'Una regla de estaturas de 100 a 200 cm con marcas en 120 y en 190.', dib: estatura }, { 1: 1, 3: 2, 4: 3, 5: 1 }),
+    'Una tarifa es para quienes': turnoFig({ alto: 96, alt: 'Una recta de edades de 8 a 20 años con marcas en 12 y en 17.', dib: edades }),
+  });
 })();

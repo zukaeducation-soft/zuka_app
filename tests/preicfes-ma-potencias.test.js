@@ -49,7 +49,8 @@ const posiciones = (g, p, s) => {
   return out;
 };
 test('juegos nuevos: puros, con guía, una sola respuesta y sin decir el resultado antes de comprobar', () => {
-  const usos = [...U.lessons.flatMap(todo), ...U.exam.items.map(i => i.ex)].filter(e => NUEVOS.includes(e.game));
+  // Desde el 2026-12-04 la evaluación usa los juegos de las lecciones: estos cuatro quedan en los retos del gimnasio.
+  const usos = [...U.lessons.flatMap(todo), ...U.exam.items.map(i => i.ex), ...get(ctx, 'GYM_RETOS').flatMap(r => r.steps.map(s => s.ex))].filter(e => NUEVOS.includes(e.game));
   assert.equal(new Set(usos.map(e => e.game)).size, NUEVOS.length);
   for (const e of usos) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);

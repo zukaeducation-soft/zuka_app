@@ -45,6 +45,12 @@
     posiciones(K, ['millar', 'centena', 'decena', 'unidad'], [v.m > 0.5 ? '2' : '', v.c > 0.5 ? '3' : '', v.d > 0.5 ? '0' : '', v.u > 0.5 ? '9' : ''], 64, v.u > 0.5 ? 3 : v.d > 0.5 ? 2 : v.c > 0.5 ? 1 : v.m > 0.5 ? 0 : -1) +
     K.f(v.u, K.t(170, 150, '2 309', 'B to'));
   const ruedas = (v, K) => posiciones(K, ['millar', 'centena', 'decena', 'unidad'], [R(v.m), R(v.c), R(v.d), R(v.u)], 18, -1, 70);
+  // El 0 que faltaba en 572 («cinco mil setecientos dos»): se corre entre las columnas y la escena escribe el número que queda.
+  const ceroFalta = (v, K) => {
+    const z = R(v.z), d = ['5', '7', '2']; d.splice(z, 0, '0');
+    return posiciones(K, ['millar', 'centena', 'decena', 'unidad'], d, 26, z, 70) + K.t(65 + z * 70, 128, 'el 0', 's tg') +
+      K.t(170, 154, z ? `queda escrito ${mil(Number(d.join('')))}` : 'queda escrito 0572', 'ta');
+  };
   const rectaIntro = (v, K) => {
     const X = i => 24 + i * 29.2, y = 92, esc = v.k > 5 ? 10 : 1;
     let h = K.f(v.a, rayas(K, y, 10) + Array.from({ length: 11 }, (_, i) => K.t(X(i), y + 24, i * esc, 's')).join(''));
@@ -128,9 +134,9 @@
           ['Nadie nombró decenas: en esa columna pongo 0.', { d: 1 }, '$0$'],
           ['«Nueve» son 9 unidades. El número queda 2 309.', { u: 1 }, '$2\\,309$'],
         ], 'Cada pedazo de la frase llena una columna; las que no se nombran llevan 0.'),
-        xpHaz('dibujo', 'Forma «cinco mil setecientos dos» moviendo las cuatro perillas.', { dib: ruedas, v: { m: 0, c: 0, d: 0, u: 0 }, metas: { m: 5, c: 7, d: 0, u: 2 }, alto: 250,
-          manijas: [{ k: 'm', min: 0, max: 9, paso: 1, et: 'millar' }, { k: 'c', min: 0, max: 9, paso: 1, et: 'centena' }, { k: 'd', min: 0, max: 9, paso: 1, et: 'decena' }, { k: 'u', min: 0, max: 9, paso: 1, et: 'unidad' }],
-          lee: v => `$${v.m}\\,${v.c}${v.d}${v.u}$`, dice: v => (v.d ? 'La frase no nombra decenas.' : 'Revisa cada pedazo de la frase.') }, 'Cinco mil setecientos dos es 5 702: no hay decenas.')],
+        xpHaz('dibujo', 'Para «cinco mil setecientos dos» alguien escribió 572: le faltó el 0. Lleva el 0 a la columna donde va.', { dib: ceroFalta, v: { z: 3 }, metas: { z: 2 }, alto: 166,
+          manijas: [{ k: 'z', min: 0, max: 3, paso: 1, r: 13, cara: 'h', en: v => [65 + v.z * 70, 96], de: x => (x - 65) / 70 }],
+          dice: v => (v.z === 2 ? 'Sin decenas: el 0 guarda ese puesto.' : v.z === 3 ? 'Así hay 2 decenas, y la frase no nombra decenas.' : v.z === 1 ? 'Así no quedan setecientos.' : 'Un número no empieza en 0.') }, 'Cinco mil setecientos dos es 5 702: no hay decenas.')],
         ['Desde cero: la recta numérica',
           xpMira('dibujo', 'Una **recta numérica** pone los números en fila, a la misma distancia uno de otro.', { dib: rectaIntro, v: { a: 0, f: 0, k: 0, p: 0, s: 0 }, alto: 164 }, [
             ['Sobre una línea se ponen rayitas igual de separadas.', { a: 1 }],

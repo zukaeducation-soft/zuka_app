@@ -399,6 +399,484 @@ GAMES['arma-triangulo'] = (() => {
   return { grade, create, ratio };
 })();
 ;
+//#archivo js/games/mide-altura.js
+// Mide la altura (trigonometría, medición indirecta): un edificio, un árbol o un faro de altura conocida.
+// Con elevación se arrastra al topógrafo por el suelo hasta que vea la cima con el ángulo pedido; con
+// depresión, el vigía está arriba del faro y se arrastra el barco. El ángulo y la distancia se ven en
+// vivo, a escala. Rondas con pestañas.
+// params = { rounds: [{ kind: 'edificio' | 'arbol' | 'faro', h, angle, mode?: 'elev' | 'dep', maxD }] }
+// state = { ds: [metros | null] }
+
+GAMES['mide-altura'] = (() => {
+  const angleAt = (h, d) => Math.atan2(h, d) * 180 / Math.PI;
+  const STEP = 0.1;   // metros: arrastrar acerca, los botones − / + afinan
+  const NAMES = { edificio: 'la azotea del edificio', arbol: 'la copa del árbol', faro: 'el barco desde el faro' };
+
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => state.ds?.[i] != null && Math.abs(angleAt(r.h, state.ds[i]) - r.angle) <= 1);
+    const solution = params.rounds.map(r => `$d = \\frac{${r.h}}{\\tan ${r.angle}^\\circ} \\approx ${(r.h / Math.tan(r.angle * Math.PI / 180)).toFixed(2)}$ m`).join(' · ');
+    return { ok, solution };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { ds: params.rounds.map(() => null) };
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], btns = [], groundY = 0, objX = 0, s = 1, drag = false;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * 52, y: 8, w: 44, h: 30 }));
+      groundY = h - 92; objX = w - 46;
+      btns = [{ d: STEP, x: 12, y: h - 38, w: 40, h: 30, t: '−' }, { d: -STEP, x: w - 52, y: h - 38, w: 40, h: 30, t: '+' }];
+    }
+    const scaleFor = r => Math.min((objX - 24) / r.maxD, (groundY - 110) / r.h);
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const ready = () => api.ready(st.ds.every(d => d !== null));
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function object(r, topY) {
+        const x = objX;
+        if (r.kind === 'edificio') {
+          p.noStroke(); p.fill(C.line); p.rect(x - 18, topY, 36, groundY - topY, 3);
+          p.fill(C.N + '88'); for (let y = topY + 8; y < groundY - 10; y += 14) { p.rect(x - 12, y, 8, 7); p.rect(x + 4, y, 8, 7); }
+        } else if (r.kind === 'arbol') {
+          p.noStroke(); p.fill('#8A5A3B'); p.rect(x - 5, topY + (groundY - topY) * 0.45, 10, (groundY - topY) * 0.55);
+          p.fill(C.Q); p.circle(x, topY + (groundY - topY) * 0.32, (groundY - topY) * 0.64);
+        } else {
+          p.noStroke(); p.fill(C.ink); p.quad(x - 12, groundY, x + 12, groundY, x + 7, topY, x - 7, topY);
+          p.fill(C.I); for (let k = 1; k <= 3; k++) p.rect(x - 11 + k, groundY - k * (groundY - topY) / 4, 22 - 2 * k, 8);
+          p.fill(C.N); p.circle(x, topY - 6, 12);
+        }
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], dep = r.mode === 'dep', d = st.ds[cur];
+        s = scaleFor(r);
+        const topY = groundY - r.h * s, good = !VELO.on && d !== null && Math.abs(angleAt(r.h, d) - r.angle) <= 1;
+        tabs.forEach((t, i) => {
+          const di = st.ds[i], ok = di !== null && Math.abs(angleAt(params.rounds[i].h, di) - params.rounds[i].angle) <= 1;
+          const col = locked ? (ok ? C.ok : C.bad) : i === cur ? C.brand : di !== null ? C.Z : C.line;
+          p.stroke(col); p.strokeWeight(i === cur ? 2.5 : 1.5); p.fill(C.card); p.rect(t.x, t.y, t.w, t.h, 8);
+          p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(i + 1, t.x + t.w / 2, t.y + t.h / 2);
+        });
+        p.noStroke(); p.fill(C.ink); p.textStyle(p.BOLD); p.textSize(14); p.textAlign(p.LEFT, p.TOP);
+        p.text(dep ? `Mueve el barco hasta que el vigía lo vea ${r.angle}° por debajo de la horizontal` : `Camina hasta ver ${NAMES[r.kind]} a ${r.angle}° de elevación`, 12, 44, W - 24, 44);
+
+        // Suelo o mar, el objeto y su altura.
+        p.noStroke(); p.fill(dep ? C.Z + '33' : C.line + '66'); p.rect(0, groundY, W, H - groundY);
+        p.stroke(C.mute); p.strokeWeight(2); p.line(0, groundY, W, groundY);
+        object(r, topY);
+        p.noStroke(); p.fill(C.I); p.textStyle(p.BOLD); p.textSize(12); p.textAlign(p.RIGHT, p.CENTER);
+        p.text(`${r.h} m`, objX - 24, (topY + groundY) / 2);
+
+        // El observador (o el barco) en la distancia elegida.
+        const dd = d ?? r.maxD * 0.5, x = objX - dd * s, col = locked ? (good ? C.ok : C.bad) : C.brand;
+        if (dep) {
+          p.noStroke(); p.fill(col); p.quad(x - 16, groundY + 4, x + 16, groundY + 4, x + 11, groundY + 14, x - 11, groundY + 14);
+          p.stroke(col); p.strokeWeight(2); p.line(x, groundY + 4, x, groundY - 14);
+          p.stroke(C.mute); p.strokeWeight(1.5); p.drawingContext.setLineDash([5, 5]); p.line(objX, topY, 12, topY); p.drawingContext.setLineDash([]);
+          p.stroke(C.N); p.strokeWeight(2.5); p.line(objX, topY, x, groundY);
+          const a = Math.atan2(groundY - topY, objX - x);
+          p.noFill(); p.stroke(C.N); p.strokeWeight(2.5); p.arc(objX, topY, 70, 70, Math.PI, Math.PI + a);
+        } else {
+          p.stroke(col); p.strokeWeight(3);
+          p.line(x, groundY, x, groundY - 22); p.line(x, groundY - 22, x - 7, groundY - 12); p.line(x, groundY - 22, x + 7, groundY - 12);
+          p.line(x, groundY, x - 6, groundY + 0); p.noStroke(); p.fill(col); p.circle(x, groundY - 28, 11);
+          p.stroke(C.N); p.strokeWeight(2.5); p.line(x, groundY, objX, topY);
+          p.noFill(); p.arc(x, groundY, 70, 70, -Math.atan2(groundY - topY, objX - x), 0);
+        }
+        // Cinta métrica y lecturas.
+        p.stroke(C.Z); p.strokeWeight(3); p.line(x, groundY + 28, objX, groundY + 28);
+        p.noStroke(); p.fill(C.Z); p.textStyle(p.BOLD); p.textSize(12); p.textAlign(p.CENTER, p.TOP);
+        p.text(d === null ? 'arrastra' : `d = ${d} m`, (x + objX) / 2, groundY + 34);
+        const ang = angleAt(r.h, dd);
+        p.fill(d === null ? C.mute : locked && !good ? C.ok : good ? C.ok : C.ink); p.textSize(15); p.textAlign(p.CENTER, p.CENTER);
+        const want = (r.h / Math.tan(r.angle * Math.PI / 180)).toFixed(1);
+        // Entre los botones − y + caben unos 170 px: lectura corta.
+        p.text(d === null ? `meta: ${r.angle}°` : locked && !good ? `era d ≈ ${want} m` : `θ = ${ang.toFixed(1)}° · meta ${r.angle}°`, W / 2, H - 23);
+        btns.forEach(b => {
+          p.stroke(locked ? C.line : C.Z); p.strokeWeight(1.5); p.fill(C.card); p.rect(b.x, b.y, b.w, b.h, 9);
+          p.noStroke(); p.fill(locked ? C.mute : C.ink); p.textStyle(p.BOLD); p.textSize(18); p.text(b.t, b.x + b.w / 2, b.y + b.h / 2);
+        });
+      };
+
+      const clampD = (r, v) => Math.max(STEP, Math.min(r.maxD, +(Math.round(v / STEP) * STEP).toFixed(1)));
+      const place = () => { const r = params.rounds[cur]; st.ds[cur] = clampD(r, (objX - p.mouseX) / s); ready(); };
+      p.mousePressed = () => {
+        const t = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (t >= 0) { cur = t; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        const b = btns.find(b => inside(b, p.mouseX, p.mouseY));
+        if (b) { const r = params.rounds[cur]; st.ds[cur] = clampD(r, (st.ds[cur] ?? r.maxD * 0.5) + b.d); ready(); api.sfx?.tap?.(); return false; }
+        if (p.mouseY < groundY - 60 || p.mouseY > groundY + 50 || p.mouseX > objX - 4) return;
+        drag = true; place(); return false;
+      };
+      p.mouseDragged = () => { if (!drag) return; place(); return false; };
+      p.mouseReleased = () => { if (!drag) return; drag = false; api.sfx?.tap?.(); return false; };
+    }, 1.05);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ ds: [...st.ds] }),
+      lock() { locked = true; drag = false; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create, angleAt, STEP };
+})();
+;
+//#archivo js/games/atrapa-punto.js
+// Atrapa el punto (trigonometría, circunferencia unitaria): los 16 puntos notables (múltiplos de 30° y
+// de 45°) están marcados; se toca el que cumple la pista de cada ronda: coordenadas exactas, un ángulo en
+// radianes o un valor con signo. Al tocar se ve el ángulo, nunca las coordenadas. Rondas con pestañas.
+// params = { rounds: [{ prompt, angles: [grados aceptados] }] }   state = { picks: [grados | null] }
+
+GAMES['atrapa-punto'] = (() => {
+  const POINTS = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330];
+
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => r.angles.includes(state.picks?.[i]));
+    return { ok, solution: params.rounds.map(r => `${r.prompt} → ${r.angles.map(a => `${a}°`).join(' o ')}`).join(' · ') };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { picks: params.rounds.map(() => null) };
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], cx = 0, cy = 0, R = 0, pulse = 0;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * 52, y: 8, w: 44, h: 30 }));
+      R = Math.min(w * 0.38, h * 0.28); cx = w / 2; cy = 92 + R;
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const ready = () => api.ready(st.picks.every(v => v !== null));
+    const pt = deg => [cx + R * Math.cos(deg * Math.PI / 180), cy - R * Math.sin(deg * Math.PI / 180)];
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], pick = st.picks[cur];
+        tabs.forEach((t, i) => {
+          const v = st.picks[i], ok = params.rounds[i].angles.includes(v);
+          const col = locked ? (ok ? C.ok : C.bad) : i === cur ? C.brand : v !== null ? C.Z : C.line;
+          p.stroke(col); p.strokeWeight(i === cur ? 2.5 : 1.5); p.fill(C.card); p.rect(t.x, t.y, t.w, t.h, 8);
+          p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(i + 1, t.x + t.w / 2, t.y + t.h / 2);
+        });
+        p.noStroke(); p.fill(C.mute); p.textStyle(p.NORMAL); p.textSize(12); p.textAlign(p.CENTER, p.CENTER); p.text('Atrapa el punto donde', W / 2, 52);
+        p.fill(C.N); p.textStyle(p.BOLD); p.textSize(19); p.text(r.prompt, W / 2, 74);
+
+        // Ejes, circunferencia y guías de cuadrante.
+        p.stroke(C.line); p.strokeWeight(1.5); p.line(cx - R - 16, cy, cx + R + 16, cy); p.line(cx, cy - R - 16, cx, cy + R + 16);
+        p.noFill(); p.stroke(C.line); p.strokeWeight(2); p.circle(cx, cy, 2 * R);
+        p.noStroke(); p.fill(C.mute); p.textSize(10); p.textStyle(p.NORMAL);
+        p.text('1', cx + R + 8, cy + 10); p.text('−1', cx - R - 10, cy + 10); p.text('1', cx + 9, cy - R - 6); p.text('−1', cx + 11, cy + R + 8);
+        // El radio al punto elegido.
+        if (pick !== null) { const [x, y] = pt(pick); p.stroke(locked ? (r.angles.includes(pick) ? C.ok : C.bad) : C.brand); p.strokeWeight(3); p.line(cx, cy, x, y); }
+        POINTS.forEach(a => {
+          const [x, y] = pt(a), sel = a === pick, right = locked && r.angles.includes(a);
+          if (right && !sel) { p.noFill(); p.stroke(C.ok); p.strokeWeight(3); p.drawingContext.setLineDash([4, 3]); p.circle(x, y, 26); p.drawingContext.setLineDash([]); }
+          if (sel) { p.noFill(); p.stroke(locked ? (r.angles.includes(a) ? C.ok : C.bad) : C.brand); p.strokeWeight(3); p.circle(x, y, 26 + 6 * pulse); }
+          p.noStroke(); p.fill(sel ? (locked ? (r.angles.includes(a) ? C.ok : C.bad) : C.brand) : a % 90 === 0 ? C.mute : C.Z); p.circle(x, y, sel ? 14 : 11);
+        });
+        pulse = Math.max(0, pulse - 0.06);
+        p.noStroke(); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(16);
+        p.fill(pick === null ? C.mute : C.ink);
+        p.text(pick === null ? 'Toca uno de los puntos' : `elegiste θ = ${pick}°`, W / 2, cy + R + 36);
+        if (locked && !r.angles.includes(pick)) { p.fill(C.ok); p.textSize(13); p.text(`era ${r.angles.map(a => `${a}°`).join(' o ')}`, W / 2, cy + R + 58); }
+      };
+
+      p.mousePressed = () => {
+        const t = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (t >= 0) { cur = t; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        let best = null, bd = 26;
+        POINTS.forEach(a => { const [x, y] = pt(a), d = Math.hypot(p.mouseX - x, p.mouseY - y); if (d < bd) { bd = d; best = a; } });
+        if (best === null) return;
+        st.picks[cur] = best; pulse = 1; api.sfx?.tap?.(); ready();
+        return false;
+      };
+    }, 1.32);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ picks: [...st.picks] }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create, POINTS };
+})();
+;
+//#archivo js/games/noria.js
+// La noria (trigonometría, signos y ángulo de referencia): se gira la noria arrastrando la cabina
+// dorada (de 15° en 15°) hasta un ángulo que cumpla la condición de la ronda: signos de sen, cos o tan,
+// o un ángulo de referencia en cierto cuadrante. Suele haber varias respuestas. La altura de la cabina
+// (seno) y su avance (coseno) se ven en vivo. Rondas con pestañas.
+// params = { rounds: [{ prompt, sen?: '+' | '-', cos?, tan?, ref? }] }   state = { angles: [grados | null] }
+
+GAMES['noria'] = (() => {
+  const norm = d => ((d % 360) + 360) % 360;
+  function refOf(deg) {
+    const d = norm(deg);
+    return d <= 90 ? d : d <= 180 ? 180 - d : d <= 270 ? d - 180 : 360 - d;
+  }
+  const sgn = v => (Math.abs(v) < 1e-9 ? 0 : Math.sign(v));
+  function fits(deg, cond) {
+    const t = deg * Math.PI / 180, vals = { sen: Math.sin(t), cos: Math.cos(t), tan: Math.abs(Math.cos(t)) < 1e-9 ? NaN : Math.tan(t) };
+    for (const k of ['sen', 'cos', 'tan']) {
+      if (!cond[k]) continue;
+      const s = sgn(vals[k]);
+      if (!(cond[k] === '+' ? s > 0 : s < 0)) return false;
+    }
+    return cond.ref == null || refOf(deg) === cond.ref;
+  }
+  const valid = cond => Array.from({ length: 24 }, (_, k) => k * 15).filter(a => fits(a, cond));
+
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => state.angles?.[i] != null && fits(state.angles?.[i], r));
+    return { ok, solution: params.rounds.map(r => `${r.prompt}: por ejemplo ${valid(r).slice(0, 3).map(a => `${a}°`).join(', ')}`).join(' · ') };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { angles: params.rounds.map(() => null) };
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], cx = 0, cy = 0, R = 0, drag = false, spin = 0;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * 52, y: 8, w: 44, h: 30 }));
+      R = Math.min(w * 0.33, h * 0.27); cx = w / 2; cy = 92 + R;
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const ready = () => api.ready(st.angles.every(a => a !== null));
+    const pt = (deg, r = R) => [cx + r * Math.cos(deg * Math.PI / 180), cy - r * Math.sin(deg * Math.PI / 180)];
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], a = st.angles[cur] ?? 0, good = st.angles[cur] !== null && fits(a, r);
+        let dSpin = ((a - spin) % 360 + 540) % 360 - 180;   // camino corto entre el ángulo dibujado y el elegido
+        spin += dSpin * 0.2;
+        tabs.forEach((t, i) => {
+          const v = st.angles[i], ok = v !== null && fits(v, params.rounds[i]);
+          const col = locked ? (ok ? C.ok : C.bad) : i === cur ? C.brand : v !== null ? C.Z : C.line;
+          p.stroke(col); p.strokeWeight(i === cur ? 2.5 : 1.5); p.fill(C.card); p.rect(t.x, t.y, t.w, t.h, 8);
+          p.noStroke(); p.fill(C.ink); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(13); p.text(i + 1, t.x + t.w / 2, t.y + t.h / 2);
+        });
+        p.noStroke(); p.fill(C.N); p.textStyle(p.BOLD); p.textSize(15); p.textAlign(p.CENTER, p.TOP);
+        p.text(r.prompt, 12, 44, W - 24, 40);
+
+        // Estructura, ejes y cuadrantes.
+        p.stroke(C.line); p.strokeWeight(3); p.line(cx, cy, cx - R * 0.7, cy + R + 22); p.line(cx, cy, cx + R * 0.7, cy + R + 22);
+        p.stroke(C.line); p.strokeWeight(1); p.drawingContext.setLineDash([4, 5]); p.line(cx - R - 18, cy, cx + R + 18, cy); p.line(cx, cy - R - 18, cx, cy + R + 18); p.drawingContext.setLineDash([]);
+        p.noStroke(); p.fill(C.mute); p.textSize(11); p.textStyle(p.BOLD); p.textAlign(p.CENTER, p.CENTER);
+        [['I', 45], ['II', 135], ['III', 225], ['IV', 315]].forEach(([q, d]) => { const [x, y] = pt(d, R * 0.45); p.text(q, x, y); });
+        p.noFill(); p.stroke(C.ink + '99'); p.strokeWeight(3); p.circle(cx, cy, 2 * R);
+        for (let k = 0; k < 8; k++) { const [x, y] = pt(spin + k * 45); p.stroke(C.line); p.strokeWeight(1.5); p.line(cx, cy, x, y); }
+        for (let k = 1; k < 8; k++) { const [x, y] = pt(spin + k * 45); p.noStroke(); p.fill(C.Z + '99'); p.rect(x - 9, y - 4, 18, 14, 4); }
+        // Cabina dorada: su altura (seno, rosa) y su avance (coseno, azul).
+        const [hx, hy] = pt(spin);
+        p.stroke(C.I); p.strokeWeight(4); p.line(hx, cy, hx, hy);
+        p.stroke(C.Z); p.strokeWeight(4); p.line(cx, cy, hx, cy);
+        const col = locked ? (good ? C.ok : C.bad) : C.N;
+        p.noStroke(); p.fill(col); p.rect(hx - 13, hy - 6, 26, 20, 5); p.fill(C.bg); p.rect(hx - 8, hy - 2, 16, 7, 2);
+        p.noFill(); p.stroke(C.N); p.strokeWeight(2.5); p.arc(cx, cy, 40, 40, -norm(spin) * Math.PI / 180, 0);
+        // Lecturas.
+        const t = a * Math.PI / 180, y0 = cy + R + 40, f = v => (Math.abs(v) < 0.005 ? '0.00' : v.toFixed(2).replace('-', '−'));
+        p.noStroke(); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(16); p.fill(st.angles[cur] === null ? C.mute : C.ink);
+        p.text(st.angles[cur] === null ? 'arrastra la cabina dorada' : `θ = ${norm(a)}°   ·   referencia ${refOf(a)}°`, W / 2, y0);
+        p.textSize(13); p.fill(C.I); p.text(`sen θ = ${f(Math.sin(t))}`, W / 2 - 70, y0 + 24);
+        p.fill(C.Z); p.text(`cos θ = ${f(Math.cos(t))}`, W / 2 + 70, y0 + 24);
+        if (locked && !good) { p.fill(C.ok); p.text(`por ejemplo ${valid(r).slice(0, 3).map(v => `${v}°`).join(', ')}`, W / 2, y0 + 46); }
+      };
+
+      const place = () => { let d = Math.atan2(cy - p.mouseY, p.mouseX - cx) * 180 / Math.PI; if (d < 0) d += 360; st.angles[cur] = Math.round(d / 15) * 15 % 360; ready(); };
+      p.mousePressed = () => {
+        const t = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (t >= 0) { cur = t; spin = st.angles[t] ?? 0; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        const d = Math.hypot(p.mouseX - cx, p.mouseY - cy);
+        if (d > R * 0.3 && d < R + 34) { drag = true; place(); return false; }
+      };
+      p.mouseDragged = () => { if (!drag) return; place(); return false; };
+      p.mouseReleased = () => { if (!drag) return; drag = false; api.sfx?.tap?.(); return false; };
+    }, 1.25);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ angles: [...st.angles] }),
+      lock() { locked = true; drag = false; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create, fits, refOf };
+})();
+;
+//#archivo js/games/sintoniza-onda.js
+// Sintoniza la onda (trigonometría, gráficas): en la pantalla de un osciloscopio está la onda fantasma
+// (punteada) y la tuya; cada manija (a amplitud, b frecuencia, c desfase en
+// cuartos de π, d altura) se mueve tu onda hasta que coincida. Vale cualquier forma equivalente
+// (−3 sen(x − π) es 3 sen x). Rondas con pestañas.
+// params = { rounds: [{ fn: 'sen' | 'cos', target: { a, b, cq, d }, knobs: ['a', 'b', 'c', 'd'] }] }
+// state = { vals: [{ a, b, cq, d }] }   (c = cq · π/4)
+
+GAMES['sintoniza-onda'] = (() => {
+  const F = { sen: Math.sin, cos: Math.cos };
+  const evalAt = (fn, v, x) => v.a * F[fn](v.b * x - v.cq * Math.PI / 4) + v.d;
+  let same = (fn, u, v) => { for (let k = 0; k <= 96; k++) { const x = k * 4 * Math.PI / 96; if (Math.abs(evalAt(fn, u, x) - evalAt(fn, v, x)) > 1e-6) return false; } return true; };
+  const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
+  const num = v => String(v);
+
+  function cTex(cq) {
+    const n = Math.abs(cq), g = gcd(n, 4), top = n / g, den = 4 / g;
+    if (den === 1) return top === 1 ? '\\pi' : `${top}\\pi`;
+    return `\\tfrac{${top === 1 ? '' : top}\\pi}{${den}}`;
+  }
+  function texOf(fn, v) {
+    const f = fn === 'sen' ? '\\operatorname{sen}' : '\\cos';
+    const coef = v.a === 1 ? '' : v.a === -1 ? '-' : num(v.a);
+    const inner = v.b === 1 ? 'x' : `${num(v.b)}x`;
+    const body = v.cq === 0 ? `${f} ${inner}` : `${f}\\left(${inner} ${v.cq > 0 ? '-' : '+'} ${cTex(v.cq)}\\right)`;
+    const tail = v.d > 0 ? ` + ${num(v.d)}` : v.d < 0 ? ` - ${num(-v.d)}` : '';
+    return `y = ${coef}${body}${tail}`;
+  }
+  // cq · π/4 escrito simplificado: 2 → π/2, −4 → −π.
+  function piTxt(cq) {
+    if (cq === 0) return '0';
+    const n = Math.abs(cq), g = gcd(n, 4), top = n / g, den = 4 / g;
+    return (cq < 0 ? '−' : '') + (den === 1 ? (top === 1 ? 'π' : `${top}π`) : `${top === 1 ? '' : top}π/${den}`);
+  }
+  // La misma fórmula para el lienzo (sin TeX).
+  function txtOf(fn, v) {
+    const n = Math.abs(v.cq), g = gcd(n, 4), top = n / g, den = 4 / g;
+    const c = den === 1 ? (top === 1 ? 'π' : `${top}π`) : `${top === 1 ? '' : top}π/${den}`;
+    const coef = v.a === 1 ? '' : v.a === -1 ? '−' : num(v.a).replace('-', '−');
+    const inner = v.b === 1 ? 'x' : `${num(v.b)}x`;
+    const body = v.cq === 0 ? `${fn} ${inner}` : `${fn}(${inner} ${v.cq > 0 ? '−' : '+'} ${c})`;
+    const tail = v.d > 0 ? ` + ${num(v.d)}` : v.d < 0 ? ` − ${num(-v.d)}` : '';
+    return `y = ${coef}${body}${tail}`;
+  }
+
+  same = velo(same);
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => !!state.vals?.[i] && same(r.fn, state.vals?.[i], r.target));
+    return { ok, solution: params.rounds.map(r => `$${texOf(r.fn, r.target)}$`).join(' · ') };
+  }
+
+  const KNOBS = {
+    a: { key: 'a', step: 0.5, min: -3, max: 3, name: 'a · amplitud' },
+    b: { key: 'b', step: 0.5, min: 0.5, max: 4, name: 'b · frecuencia' },
+    c: { key: 'cq', step: 1, min: -8, max: 8, name: 'c · fase' },
+    d: { key: 'd', step: 0.5, min: -2, max: 2, name: 'd · altura' },
+  };
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const st = { vals: params.rounds.map(() => ({ a: 1, b: 1, cq: 0, d: 0 })) };
+    const touched = params.rounds.map(() => false);
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [], scr = null, rows = [], drag = null;
+
+    function layout(w, h) {
+      W = w; H = h;
+      tabs = roundTabs(params.rounds.length, w);
+      scr = { x: 12, y: 48, w: w - 24, h: Math.min(h * .62, h - 97 - 38 * params.rounds[cur].knobs.length) };
+      const y0 = scr.y + scr.h + 52;
+      rows = params.rounds[cur].knobs.map((k, i) => {
+        const K = KNOBS[k];
+        return { k, rail: practiceTrack(113, w - 59, y0 + i * 34, K.min, K.max, K.step) };
+      });
+    }
+    const ready = () => api.ready(touched.every(Boolean));
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function wave(fn, v, col, weight, dashed) {
+        const X = x => scr.x + 10 + (x / (2 * Math.PI)) * (scr.w - 20), Y = y => scr.y + scr.h / 2 - y * (scr.h - 16) / 8;
+        p.noFill(); p.stroke(col); p.strokeWeight(weight);
+        if (dashed) p.drawingContext.setLineDash([7, 6]);
+        p.beginShape();
+        for (let k = 0; k <= 160; k++) { const x = k * 2 * Math.PI / 160; p.vertex(X(x), Math.max(scr.y + 2, Math.min(scr.y + scr.h - 2, Y(evalAt(fn, v, x))))); }
+        p.endShape(); p.drawingContext.setLineDash([]);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = params.rounds[cur], v = st.vals[cur], good = same(r.fn, v, r.target);
+        drawTabs(p, C, tabs, cur, i => {
+          const ok = same(params.rounds[i].fn, st.vals[i], params.rounds[i].target);
+          return locked ? (ok ? C.ok : C.bad) : i === cur ? C.brand : touched[i] ? C.Z : C.line;
+        });
+        // Pantalla del osciloscopio: cuadrícula, eje y las dos ondas.
+        drawPracticePanel(p, scr, C.card, good ? C.ok : locked ? C.bad : C.line, 12);
+        p.stroke(C.line); p.strokeWeight(1);
+        for (let k = 1; k < 4; k++) { const x = scr.x + 10 + k * (scr.w - 20) / 4; p.line(x, scr.y + 6, x, scr.y + scr.h - 6); }
+        for (let k = -3; k <= 3; k++) { const y = scr.y + scr.h / 2 - k * (scr.h - 16) / 8; p.stroke(k === 0 ? C.mute : C.line); p.line(scr.x + 6, y, scr.x + scr.w - 6, y); }
+        p.noStroke(); p.fill(C.mute); p.textSize(10); p.textStyle(p.NORMAL); p.textAlign(p.CENTER, p.TOP);
+        ['π/2', 'π', '3π/2'].forEach((t, k) => p.text(t, scr.x + 10 + (k + 1) * (scr.w - 20) / 4, scr.y + scr.h / 2 + 3));
+        p.textAlign(p.LEFT, p.CENTER); p.text('3', scr.x + 4, scr.y + scr.h / 2 - 3 * (scr.h - 16) / 8); p.text('−3', scr.x + 4, scr.y + scr.h / 2 + 3 * (scr.h - 16) / 8);
+        wave(r.fn, r.target, C.mute, 3, true);
+        wave(r.fn, v, locked ? (good ? C.ok : C.bad) : r.fn === 'sen' ? C.I : C.Z, 3.5, false);
+        p.noStroke(); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.BOLD); p.textSize(17); p.fill(good ? C.ok : C.ink);
+        fitText(p, `$${texOf(r.fn, v)}$`, W / 2, scr.y + scr.h + 21, W - 34, 17, 27);
+        rows.forEach(row => {
+          const K = KNOBS[row.k], val = v[K.key];
+          drawPracticeTrack(p, C, row.rail, val, K.name, row.k === 'c' ? piTxt(val) : negTxt(val), C.brand, drag === row);
+        });
+        if (locked && !good) { p.noStroke(); p.fill(C.ok); p.textSize(12); p.textStyle(p.BOLD); p.textAlign(p.CENTER, p.CENTER); p.text(`era ${txtOf(r.fn, r.target)}`, W / 2, H - 12); }
+      };
+
+      const move = x => {
+        const K = KNOBS[drag.k], v = st.vals[cur];
+        let next = drag.rail.value(x);
+        if (K.key === 'a' && next === 0) next = x < drag.rail.x(0) ? -K.step : K.step;
+        if (!touched[cur] || next !== v[K.key]) {
+          v[K.key] = next; touched[cur] = true; api.sfx?.tap?.(); ready();
+        }
+      };
+      p.mousePressed = () => {
+        if (!inCanvas(p)) return;
+        const t = tabs.findIndex(t => hitBox(t, p.mouseX, p.mouseY));
+        if (t >= 0) { cur = t; drag = null; layout(W, H); api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        drag = rows.find(row => row.rail.hit(p.mouseX, p.mouseY));
+        if (drag) { move(p.mouseX); return false; }
+      };
+      p.mouseDragged = () => { if (drag && !locked) { move(p.mouseX); return false; } };
+      p.mouseReleased = () => { drag = null; };
+    }, 1.35, () => {
+      if (locked || !rows.length) return null;
+      return rows[0].rail.gesture(st.vals[cur][KNOBS[rows[0].k].key]);
+    });
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ vals: st.vals.map(v => ({ ...v })) }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+      demo: m.demo,
+      peek: () => ({ W, H, rails: rows.map(({ k, rail }) => ({ key: KNOBS[k].key, from: { x: rail.x(st.vals[cur][KNOBS[k].key]), y: rail.y }, to: { x: rail.x(params.rounds[cur].target[KNOBS[k].key]), y: rail.y } })) }),
+    };
+  }
+
+  return { grade, create, texOf, demo: true };
+})();
+;
 //#archivo js/games/canon-inverso.js
 // El cañón inverso (trigonometría, funciones inversas): un cañón en el centro de la circunferencia
 // unitaria solo puede girar dentro del RANGO de la inversa (media vuelta derecha para sen⁻¹ y tan⁻¹,
@@ -2056,6 +2534,52 @@ GAMES['rueda-rodante'] = (() => {
       return true;
     },
     peek: G => ({ solve: [...TK.steps(G.st, G.s.n, G.item.n), G.go], wrong: G.s.n === G.item.n ? null : G.go }),
+  });
+})();
+// Juego con `questGame` y las ayudas `TK` del kit (spec 2026-11-22-trigonometria-juegos).   params = { rounds: [{ title, items }], lives? }   state = { done: [n] }
+;
+//#archivo js/games/toca-lados.js
+// Toca los lados (Trigonometría, trig-1; con csc, sec y cot en trig-42c): el triángulo sale girado o volteado y hay que mirar desde θ.
+// Se toca primero el lado de arriba de la fracción y luego el de abajo. item = { fn, t (0–7: volteos), len: [op, ady, hip] }
+GAMES['toca-lados'] = (() => {
+  const PAIR = { sen: [0, 2], cos: [1, 2], tan: [0, 1], csc: [2, 0], sec: [2, 1], cot: [1, 0] };
+  return questGame({
+    aspect: 1.3,
+    init: () => ({ pick: [] }),
+    ok: (s, it) => s.pick.join() === PAIR[it.fn].join(),
+    answer: it => ({ pick: [...PAIR[it.fn]] }),
+    solution: it => `$${TK.FN[it.fn]}\\theta = \\tfrac{${it.len[PAIR[it.fn][0]]}}{${it.len[PAIR[it.fn][1]]}}$`,
+    prompt: it => `Arma $${TK.FN[it.fn]}\\theta$: toca el lado de arriba y luego el de abajo`,
+    foot: () => 'Mira desde θ: el opuesto queda al frente; la hipotenusa, frente al ángulo recto',
+    no: () => 'Esos dos lados forman otra razón',
+    retry: G => { G.s.pick = []; },
+    layout(G) {
+      const it = G.item, t = it.t || 0, k = Math.max(0.4, Math.min(1, it.len[0] / it.len[1])), kx = Math.max(0.4, Math.min(1, it.len[1] / it.len[0]));
+      const w = Math.min(G.W - 110, G.bottom - G.top - 96, 180), h = w, x0 = (G.W - w) / 2, y0 = G.top + 58;
+      const P = ([u, v]) => { if (t & 4) [u, v] = [v, u]; if (t & 1) u = 1 - u; if (t & 2) v = 1 - v; return [x0 + u * w, y0 + v * h]; };
+      const A = P([(1 - kx) / 2, 1]), B = P([(1 + kx) / 2, 1]), T = P([(1 + kx) / 2, 1 - k]);
+      G.A = A; G.B = B; G.T = T; G.seg = [[B, T], [A, B], [A, T]]; G.cen = [(A[0] + B[0] + T[0]) / 3, (A[1] + B[1] + T[1]) / 3];
+    },
+    draw(G) {
+      const { p, C, s, item: it, A, B, T, seg, cen } = G, col = i => (s.pick[0] === i ? C.sky : s.pick[1] === i ? C.coral : C.ink);
+      const show = i => (s.pick[i] == null ? '\\square' : it.len[s.pick[i]]);
+      TK.label(p, C, `$${TK.FN[it.fn]}\\theta = \\tfrac{${show(0)}}{${show(1)}}$`, G.W / 2, G.top + 26, G.solved ? C.ok : C.ink, 22, G.W - 40);
+      p.noStroke(); p.fill(C.card); p.triangle(...A, ...B, ...T);
+      seg.forEach(([a, b], i) => { p.stroke(col(i)); p.strokeWeight(s.pick.includes(i) ? 6 : 3); p.line(...a, ...b); });
+      // Ángulo recto y θ.
+      const u = (a, b, d) => { const n = Math.hypot(b[0] - a[0], b[1] - a[1]); return [a[0] + (b[0] - a[0]) / n * d, a[1] + (b[1] - a[1]) / n * d]; };
+      const q1 = u(B, A, 12), q2 = u(B, T, 12); p.noFill(); p.stroke(C.mute); p.strokeWeight(1.5); p.quad(...B, ...q1, q1[0] + q2[0] - B[0], q1[1] + q2[1] - B[1], ...q2);
+      const th = u(A, cen, 30); drawDot(p, C, A[0], A[1], 9, C.N); TK.label(p, C, 'θ', th[0], th[1], C.N, 17, 30);
+      seg.forEach(([a, b], i) => TK.sideLabel(p, C, it.len[i], a, b, cen, col(i)));
+    },
+    press(G, x, y) {
+      const s = G.s, i = TK.hitSeg(G.seg, x, y);
+      if (i < 0 || s.pick.includes(i)) return i >= 0;
+      s.pick.push(i); G.api.sfx?.tap?.();
+      if (s.pick.length === 2) G.submit();
+      return true;
+    },
+    peek: G => ({ solve: PAIR[G.item.fn].filter(i => !G.s.pick.includes(i) || G.s.pick.length === 0).map(i => TK.mid(...G.seg[i])) }),
   });
 })();
 // Juego con `questGame` y las ayudas `TK` del kit (spec 2026-11-22-trigonometria-juegos).   params = { rounds: [{ title, items }], lives? }   state = { done: [n] }
