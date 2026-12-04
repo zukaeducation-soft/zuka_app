@@ -1966,6 +1966,41 @@
 /* fin del mundo dispersion */
 
 /* ── mundo azar: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Sumar o multiplicar · «heladería de la feria»: toldo de rayas arriba y mostrador frío abajo. */
+.lesson[data-leccion="icf-ma-azar-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fire) 16%, transparent) 0 22px, transparent 22px 44px) top / 100% 16px no-repeat, linear-gradient(180deg, color-mix(in srgb, var(--brand) 6%, var(--card)), color-mix(in srgb, var(--brand) 12%, var(--card)));
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-azar-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fire) 22%, transparent) 0 22px, transparent 22px 44px) top / 100% 16px no-repeat, linear-gradient(180deg, var(--card), color-mix(in srgb, var(--brand) 9%, var(--card)));
+}
+
+/* Permutaciones y combinaciones · «carpa de premios»: lona en gajos que se abren desde el centro, con un foco dorado. */
+.lesson[data-leccion="icf-ma-azar-2"] .xp-svg.xd {
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 70%), repeating-conic-gradient(from 180deg at 50% -20%, color-mix(in srgb, var(--fire) 7%, transparent) 0 6deg, transparent 6deg 12deg), var(--card);
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-azar-2"] .xp-svg.xd {
+  background: radial-gradient(ellipse 60% 50% at 50% 0%, color-mix(in srgb, var(--gold) 24%, transparent), transparent 70%), repeating-conic-gradient(from 180deg at 50% -20%, color-mix(in srgb, var(--fire) 9%, transparent) 0 6deg, transparent 6deg 12deg), var(--card);
+}
+
+/* Probabilidad simple · «ruleta nocturna»: cielo oscuro con luces de feria a lo lejos. */
+.lesson[data-leccion="icf-ma-azar-3"] .xp-svg.xd {
+  background: radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--gold) 30%, transparent) 0 1.5px, transparent 2.5px) 0 0 / 46px 38px, radial-gradient(ellipse 80% 60% at 50% 110%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, var(--card)), var(--card));
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-azar-3"] .xp-svg.xd {
+  background: radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--gold) 34%, transparent) 0 1.5px, transparent 2.5px) 0 0 / 46px 38px, radial-gradient(ellipse 80% 60% at 50% 110%, color-mix(in srgb, var(--brand) 12%, transparent), transparent 70%), var(--card);
+}
+
+/* Tablas y eventos dependientes · «libreta de doble entrada»: cuadrícula fina con el margen rojo del cuaderno. */
+.lesson[data-leccion="icf-ma-azar-4"] .xp-svg.xd {
+  background: linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--fire) 30%, transparent) 22px 23px, transparent 23px) , repeating-linear-gradient(0deg, color-mix(in srgb, var(--ink) 8%, transparent) 0 1px, transparent 1px 18px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 5%, transparent) 0 1px, transparent 1px 18px), var(--card);
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-azar-4"] .xp-svg.xd {
+  background: linear-gradient(90deg, transparent 0 22px, color-mix(in srgb, var(--fire) 36%, transparent) 22px 23px, transparent 23px) , repeating-linear-gradient(0deg, color-mix(in srgb, var(--brand) 14%, transparent) 0 1px, transparent 1px 18px), repeating-linear-gradient(90deg, color-mix(in srgb, var(--brand) 8%, transparent) 0 1px, transparent 1px 18px), var(--card);
+}
 /* fin del mundo azar */
 
 /* ── mundo argumenta: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
