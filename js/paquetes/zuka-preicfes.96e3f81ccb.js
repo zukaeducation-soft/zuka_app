@@ -9562,7 +9562,8 @@ const MAARG = (() => {
     pie: 'Arrastra la barra de consumo del celular.', alto: () => 244,
     ini: () => ({ x: 2 }),
     asas: p => [{ k: 'x', min: 0, max: p.max, paso: 1, teclaH: true, cara: XG.asa.h, en: v => [40 + v.x * 240 / p.max, 206], de: x => (x - 40) * p.max / 240 }],
-    ok: (v, p) => p.a[0] + p.a[1] * v.x > p.c[0] + p.c[1] * v.x, sol: p => ({ x: p.sol }), texto: p => `más de ${N((p.c[0] - p.a[0]) / (p.a[1] - p.c[1]))} horas`,
+    ok: (v, p) => { const caro = x => p.a[0] + p.a[1] * x > p.c[0] + p.c[1] * x; return caro(v.x) && !caro(v.x - 1); },   // la primera hora entera en que cae
+    sol: p => ({ x: p.sol }), texto: p => `${p.sol} horas, la primera después de ${N((p.c[0] - p.a[0]) / (p.a[1] - p.c[1]))}`,
     vivo: v => `${v.x} horas en el mes.`,
     dib(v, K, p, f) {
       const A = p.a[0] + p.a[1] * v.x, B = p.c[0] + p.c[1] * v.x, top = Math.max(A, B, 1);
