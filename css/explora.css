@@ -1879,6 +1879,40 @@
 /* fin del mundo datos */
 
 /* ── mundo dispersion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Rango y desviación · «campo de tiro»: anillos de diana muy tenues que se abren desde arriba a la derecha y pasto abajo. */
+.lesson[data-leccion="icf-ma-dispersion-1"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 92% 14%, transparent 0 22px, color-mix(in srgb, var(--gold) 10%, transparent) 22px 24px), linear-gradient(180deg, color-mix(in srgb, var(--c) 6%, var(--card)) 0%, color-mix(in srgb, var(--ok) 12%, var(--card)) 100%);
+  border-radius: 50px 14px 14px 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-dispersion-1"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 92% 14%, transparent 0 22px, color-mix(in srgb, var(--gold) 18%, transparent) 22px 24px), linear-gradient(180deg, var(--card) 0%, color-mix(in srgb, var(--ok) 14%, var(--card)) 100%);
+}
+/* Percentiles y cajas · «control de calidad»: franjas de seguridad arriba, banda transportadora abajo y luz de fábrica. */
+.lesson[data-leccion="icf-ma-dispersion-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--gold) 22%, transparent) 0 8px, transparent 8px 16px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 10%, transparent) 0 2px, transparent 2px 22px) bottom / 100% 10px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 7%, var(--card)), var(--card));
+  border-radius: 6px; outline: 1px dashed color-mix(in srgb, var(--gold) 45%, transparent); outline-offset: -4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-dispersion-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--gold) 34%, transparent) 0 8px, transparent 8px 16px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--ink) 14%, transparent) 0 2px, transparent 2px 22px) bottom / 100% 10px no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--ink) 4%, var(--card)), var(--card));
+}
+/* Correlación · «estadio de noche»: dos reflectores que bajan sobre la cancha y las líneas de las pistas. */
+.lesson[data-leccion="icf-ma-dispersion-3"] .xp-svg.xd {
+  background: radial-gradient(ellipse 40% 55% at 12% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 88% 0%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--fire) 9%, transparent) 31px 32px),
+    color-mix(in srgb, var(--bg) 70%, var(--card));
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-dispersion-3"] .xp-svg.xd {
+  background: radial-gradient(ellipse 40% 55% at 12% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 88% 0%, color-mix(in srgb, var(--brand) 22%, transparent), transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 31px, color-mix(in srgb, var(--fire) 14%, transparent) 31px 32px),
+    var(--card);
+}
 /* fin del mundo dispersion */
 
 /* ── mundo azar: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
