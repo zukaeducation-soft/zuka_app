@@ -21,6 +21,10 @@ const direccionError = d => [['nombre', 'Escribe quién recibe.'], ['telefono', 
 
 // ---------- datos ----------
 // Tienda.* se llena al entrar (artículos, envíos y libros son públicos; lo demás es de la cuenta).
+// Libros a la vista (pedido del 2026-12-04: por ahora no). `venta`: la tienda ofrece libros (paquetes, pestaña y sección);
+// `ocultos`: cursos cuyos libros no salen dentro del curso. La portada tiene su propio interruptor (PZ_VER en js/presentacion.js).
+const LIBROS_VER = { venta: false, ocultos: ['preicfes'] };
+const artConLibros = a => ((a.da || {}).fisicos || (a.da || {}).libros || []).length > 0;
 const Tienda = { arts: [], envios: [], libros: [], mios: [], propios: [], saldo: { general: 0, universidad: 0, grupo: 0 }, pedidos: [], carro: {}, vista: 'todo', cargada: false };
 async function tiendaCarga() {
   if (!Cuenta.sb) return false;
@@ -30,7 +34,7 @@ async function tiendaCarga() {
   Tienda.libros = l.data.sort((x, y) => x.id - y.id);
   // Lo digital no se vende hasta que sus libros estén subidos y publicados.
   const listo = x => (x.da.libros || []).every(id => Tienda.libros.some(b => b.id === id && libroListo(b)));
-  Tienda.arts = a.data.filter(x => x.activo && x.precio != null && !libroSuelto(x) && listo(x)).sort(orden);
+  Tienda.arts = a.data.filter(x => x.activo && x.precio != null && !libroSuelto(x) && listo(x) && (LIBROS_VER.venta || !artConLibros(x))).sort(orden);
   Tienda.envios = e.data.filter(x => x.activo).sort(orden);
   Tienda.cargada = true;
   return tiendaMios();
@@ -145,7 +149,7 @@ function tiendaCursoHTML(c) {
   return `<article class="td-curso" data-curso="${esc(c.id)}" style="--c:${c.color};${tiendaColor(c.id)}"><div class="td-escena luz">${accesoPill(a)}<span class="td-artes">${courseArt(c, 'xl')}</span></div>
     <div class="td-cont"><h3>${esc(c.name)}</h3><p>${esc(c.tagline || '')}</p>
       <p class="td-datos"><span><b>${c.units.length}</b> ${c.units.length === 1 ? 'mundo' : 'mundos'}</span><span><b>${lessonsOf(c).length}</b> lecciones</span><span><b>${ex}</b> ejercicios</span></p>
-      ${cursoTraeLibros(c.id) ? '<p class="td-incluye">Incluye sus libros digitales mientras dure el curso.</p>' : ''}
+      ${LIBROS_VER.venta && cursoTraeLibros(c.id) ? '<p class="td-incluye">Incluye sus libros digitales mientras dure el curso.</p>' : ''}
       ${tiendaTrae(c.id) ? `<p class="td-incluye">Incluye el curso de ${esc(tiendaTrae(c.id))}.</p>` : ''}
       <div class="td-mundos" tabindex="0" role="group" aria-label="Mundos de ${esc(c.name)}">${c.units.slice(0, 14).map(u => { const w = WORLDS[u.world] || { name: u.title }; return `<figure><span class="world-art" aria-hidden="true">${w.art || ''}</span><figcaption>${esc(w.name)}</figcaption></figure>`; }).join('')}${c.units.length > 14 ? `<p>y ${c.units.length - 14} más</p>` : ''}</div>
       ${ps.length > 1 ? `<div class="td-dur" role="radiogroup" aria-label="Duración de ${esc(c.name)}">${ps.map(p => `<button type="button" role="radio" aria-checked="${p === sel}" data-dur="${esc(p.id)}" data-de="${esc(c.id)}">${mesesTexto(p.meses)}</button>`).join('')}</div>` : ''}
@@ -375,7 +379,7 @@ function tiendaVistaHTML() {
     return `${tiendaHeroHTML()}${tiendaConfiaHTML()}${Tienda.cargada ? '' : silueta('tarjetas', 3)}`
       + tiendaSec('Paquetes', tiendaLista('td-paqs', tiendaDe('paquete').map(tiendaPaqHTML).join('')), '', 'Todo junto sale mejor.')
       + tiendaSec('Cursos', tiendaCursosHTML(), 'cursos', 'Elige el tiempo y empieza hoy.')
-      + tiendaSec('Libros', tiendaBandas(), 'libros', 'Los del Preuniversitario en un paquete: impresos en tu casa o digitales en la app. Con el curso, los digitales ya vienen.')
+      + tiendaSec('Libros', LIBROS_VER.venta && tiendaBandas(), 'libros', 'Los del Preuniversitario en un paquete: impresos en tu casa o digitales en la app. Con el curso, los digitales ya vienen.')
       + tiendaSec('Asesorías', tiendaDe('asesoria').length ? `<div class="td-dialhueco">${tiendaDialHTML()}</div>` : '', 'asesorias', 'Una hora con un profe, sobre lo que más te cuesta.');
   }
   if (Tienda.vista === 'cursos') {
@@ -405,7 +409,8 @@ function tiendaPinta(foco = '', mueve = true) {
   if (Tienda.cargada && !Tienda.leido && typeof S !== 'undefined') { Tienda.leido = true; if (!carroItems().length) Tienda.carro = carroLimpio(S.carro, Tienda.arts); }
   const el = view, y = $('.tienda', el) ? el.scrollTop : 0;
   const porPagar = Tienda.pedidos.filter(p => p.estado === 'pendiente').length;
-  const V = [['todo', 'Todo'], ['cursos', 'Cursos'], ['libros', 'Libros'], ['asesorias', 'Asesorías'], ['pedidos', `Mis pedidos${porPagar ? ` (${porPagar})` : ''}`]];
+  const V = [['todo', 'Todo'], ['cursos', 'Cursos'], ['libros', 'Libros'], ['asesorias', 'Asesorías'], ['pedidos', `Mis pedidos${porPagar ? ` (${porPagar})` : ''}`]].filter(v => LIBROS_VER.venta || v[0] !== 'libros');
+  if (!LIBROS_VER.venta && Tienda.vista === 'libros') Tienda.vista = 'todo';
   const tabs = $('.td-tabs', el)?.scrollLeft || 0, FILAS = '.td-paqs, .td-cursos, .td-libros, .td-mundos', corrido = el.dataset.vista === Tienda.vista ? [...el.querySelectorAll(FILAS)].map(x => x.scrollLeft) : [];
   el.dataset.vista = Tienda.vista;
   el.innerHTML = `<div class="tienda"><header class="td-head"><h1 tabindex="-1">Tienda</h1><span class="td-carritohueco">${tiendaCarritoBtn()}</span></header>
@@ -524,8 +529,6 @@ function librosHTML() {
     <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-leer="${l.id}" aria-label="${esc(l.titulo)}: leer">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>Leer</small></button>`).join('')}</div></section>`;
 }
 // Los libros de un componente: arriba de sus mundos y, en versión corta, en su tarjeta. Se leen de un toque, o se ve la muestra.
-// LIBROS_VER.ocultos: cursos cuyos libros no se muestran por ahora dentro del curso (pedido del 2026-12-04: el Preicfes).
-const LIBROS_VER = { ocultos: ['preicfes'] };
 function libroBloqueHTML(block, corto = false) {
   if (!block || !block.libros || cuentaDeColegio()) return '';
   const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l) && !LIBROS_VER.ocultos.includes(l.curso)).map(l => {

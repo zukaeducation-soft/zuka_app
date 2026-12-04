@@ -3,6 +3,7 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('fs'), path = require('path');
 const { loadScripts, get } = require('./load'), read = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 const ctx = loadScripts(['js/marca.js', 'js/presentacion.js']), html = get(ctx, 'presentacionHTML');
+get(ctx, 'PZ_VER').libros = true;   // se prueba la portada con libros; hoy van apagados (tests/componentes-compactos.test.js)
 const u = n => Array.from({ length: n }, () => ({ title: 'm', lessons: [1, 2] }));
 const preuda = { id: 'preuda', name: 'Preuniversitario UdeA', color: '#a3e635', units: u(3) }, preicfes = { id: 'preicfes', name: 'Preicfes Saber 11', color: '#e879f9', units: u(2) };
 const lamina = (h, n) => (h.match(new RegExp(`<div class="pz-lamina [^"]*"[^>]*aria-label="${n}">[\\s\\S]*?(?=<div class="pz-lamina |<div class="pz-in pz-controles)`)) || [''])[0];

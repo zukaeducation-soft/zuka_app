@@ -58,3 +58,26 @@ test('los libros del Preicfes no se muestran por ahora dentro del curso; los dem
   assert.equal(card({ id: 'matematicas', name: 'Matemáticas', libros: [5] }, true), '');
   assert.match(card({ id: 'razonamiento', name: 'Razonamiento lógico', libros: [1] }), /data-leer="1"/);
 });
+
+test('por ahora la tienda no ofrece libros: ni artículos con libros, ni pestaña, ni sección, ni «incluye sus libros»', () => {
+  const t = loadScripts(['js/acceso.js', 'js/tienda.js']), con = get(t, 'artConLibros'), js = read('js/tienda.js');
+  assert.equal(get(t, 'LIBROS_VER').venta, false);
+  assert.equal(con({ da: { fisicos: [1, 2, 3, 4] } }), true); assert.equal(con({ da: { libros: [5] } }), true); assert.equal(con({ da: { cursos: ['preicfes'] } }), false); assert.equal(con({}), false);
+  assert.match(js, /listo\(x\) && \(LIBROS_VER\.venta \|\| !artConLibros\(x\)\)/, 'no entran al catálogo');
+  assert.match(js, /\.filter\(v => LIBROS_VER\.venta \|\| v\[0\] !== 'libros'\)/, 'sin pestaña');
+  assert.match(js, /tiendaSec\('Libros', LIBROS_VER\.venta && tiendaBandas\(\)/, 'sin sección');
+  assert.match(js, /LIBROS_VER\.venta && cursoTraeLibros\(c\.id\)/);
+});
+
+test('por ahora la portada no anuncia libros: ni lámina, ni tarjeta, ni sección, ni pregunta, ni enlace', () => {
+  const p = loadScripts(['js/marca.js', 'js/presentacion.js']), html = get(p, 'presentacionHTML');
+  const u = n => Array.from({ length: n }, () => ({ title: 'm', lessons: [1, 2] }));
+  const cs = [{ id: 'preuda', name: 'Preuniversitario UdeA', color: '#a3e635', units: u(3) }, { id: 'preicfes', name: 'Preicfes Saber 11', color: '#e879f9', units: u(2) }];
+  assert.equal(get(p, 'PZ_VER').libros, false);
+  const h = html(cs, { todos: cs });
+  assert.doesNotMatch(h, /pz-libros|pz-prog-lib|Libros con tu curso|libros-estudiantes|#pz-libros|Libros impresos/);
+  assert.doesNotMatch(h, /[Ll]ibros?/, 'ninguna mención');
+  assert.doesNotMatch(h, />false<|false<\/|undefined/);
+  get(p, 'PZ_VER').libros = true;
+  assert.match(html(cs, { todos: cs }), /id="pz-libros"/, 'con el interruptor vuelven');
+});

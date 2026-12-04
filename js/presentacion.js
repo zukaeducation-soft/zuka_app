@@ -74,7 +74,7 @@ const PZ_MUNDOS = 12;   // mundos a la vista por curso; los demás se cuentan
 // Cada etapa nombra los cursos que la sirven; el que aún no está publicado sale como «Muy pronto».
 const PZ_ETAPAS = [
   { id: 'colegio', name: 'Colegio', h: 'Llega con bases', p: 'Cierra los vacíos desde cero, con la idea antes que la fórmula.', cursos: ['aritmetica', 'algebra', 'trig', 'preicfes'] },
-  { id: 'admision', name: 'Admisión', h: 'Presenta el examen sabiendo qué esperar', p: 'Razonamiento lógico y comprensión lectora, explicados paso a paso y con la forma en que se preguntan.', cursos: ['preuda'], mas: [{ t: 'Libros impresos' }, { t: 'Asesorías' }] },
+  { id: 'admision', name: 'Admisión', h: 'Presenta el examen sabiendo qué esperar', p: 'Razonamiento lógico y comprensión lectora, explicados paso a paso y con la forma en que se preguntan.', cursos: ['preuda'], mas: [{ t: 'Libros impresos', libros: true }, { t: 'Asesorías' }] },
   { id: 'semestres', name: 'Semestres', h: 'Que las matemáticas no te frenen la carrera', p: 'Temas que siguen el programa de la Universidad de Antioquia y ejercicios para llegar preparado al parcial.', cursos: ['aritmetica', 'algebra', 'trig', 'calc', 'geo'], mas: [{ t: 'Asesorías' }] },
   { id: 'grado', name: 'Grado', h: 'Alguien a quien preguntarle', p: 'Cálculo, Física y Álgebra Lineal, con asesorías virtuales de una hora para cuando una materia se ponga difícil.', cursos: ['int', 'lin', 'fis'], mas: [{ t: 'Asesorías de universidad' }] },
 ];
@@ -99,10 +99,12 @@ const pzCamino = (cursos, todos) => `<div class="pz-ruta" data-en="1">
         <span class="pz-ruta-yo" aria-hidden="true"></span>
         <div role="tablist" aria-label="Etapas">${PZ_ETAPAS.map((e, i) => `<button type="button" role="tab" id="pz-et-${i}" aria-controls="pz-ep-${i}" aria-selected="${i === 1}" tabindex="${i === 1 ? 0 : -1}" style="left:${PZ_PARADAS[i] * 100}%;top:${(pzCaminoY(PZ_PARADAS[i]) * 100).toFixed(1)}%"><i></i><span>${e.name}</span></button>`).join('')}</div></div>
       <div class="pz-ruta-txt">${PZ_ETAPAS.map((e, i) => `<div role="tabpanel" id="pz-ep-${i}" aria-labelledby="pz-et-${i}" class="pz-ep${i === 1 ? ' on' : ''}"${i === 1 ? '' : ' inert'}><h3>${e.h}</h3><p>${e.p}</p>
-        <ul>${pzCursosDe(e, cursos, todos).map(({ c, listo }) => `<li style="--c:${c.color}"${listo ? '' : ' class="pronto"'}>${pzEsc(c.name)}${listo ? '' : '<small>Muy pronto</small>'}</li>`).join('')}${(e.mas || []).map(m => (!m.si || cursos.some(c => m.si.includes(c.id)) ? `<li>${m.t}</li>` : `<li class="pronto">${m.t}<small>Muy pronto</small></li>`)).join('')}</ul></div>`).join('')}</div></div>`;
+        <ul>${pzCursosDe(e, cursos, todos).map(({ c, listo }) => `<li style="--c:${c.color}"${listo ? '' : ' class="pronto"'}>${pzEsc(c.name)}${listo ? '' : '<small>Muy pronto</small>'}</li>`).join('')}${(e.mas || []).filter(m => PZ_VER.libros || !m.libros).map(m => (!m.si || cursos.some(c => m.si.includes(c.id)) ? `<li>${m.t}</li>` : `<li class="pronto">${m.t}<small>Muy pronto</small></li>`)).join('')}</ul></div>`).join('')}</div></div>`;
 
 // ---- programas (spec 2026-11-24-portada-programas; referencia de estructura: instruimos.com) ----
 // Los libros que acompañan a cada curso (el que aún no está publicado sale como «Muy pronto»).
+// PZ_VER.libros: la portada anuncia los libros (lámina, tarjeta, sección, pregunta y enlace). Por ahora no (pedido del 2026-12-04).
+const PZ_VER = { libros: false };
 const PZ_LIBROS = [['preuda', 'Preuniversitario UdeA', '4 libros de razonamiento lógico y comprensión lectora.'], ['preicfes', 'Preicfes Saber 11', '5 libros, uno por cada prueba.']];
 // Lo que cada curso es para el estudiante. `tag`: su etiqueta; `meta`: para qué sirve; `trae`: además de las lecciones.
 const PZ_PROG = {
@@ -190,11 +192,11 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
     return tarjeta({ color: p.color || c.color, cls: `pz-prog-${c.id}`, fig: p.foto || (PZ_PROG[c.id] ? celu(c.id) : art(c)), name: c.name, tag: p.tag, frase: p.meta, pr: `curso:${c.id}`, ir: 'prueba',
       datos: [plural((c.units || []).length, 'mundo', 'mundos'), plural(pzLessons(c), 'lección', 'lecciones'), p.trae] });
   }).concat([
-    tarjeta({ color: '#f5c451', cls: 'pz-prog-lib', fig: '<img src="brand/libros-estudiantes.webp" alt="Dos estudiantes leen el libro PreICFES de Zuka" width="1400" height="788" loading="lazy">', name: 'Libros con tu curso', tag: 'Digitales incluidos', pr: '', ir: '#pz-libros', frase: 'Los del Preuniversitario UdeA y el Preicfes vienen con el curso. En papel, bajo pedido.', datos: ['UdeA: 4 libros', 'Preicfes: 5 libros'] }),
+    PZ_VER.libros && tarjeta({ color: '#f5c451', cls: 'pz-prog-lib', fig: '<img src="brand/libros-estudiantes.webp" alt="Dos estudiantes leen el libro PreICFES de Zuka" width="1400" height="788" loading="lazy">', name: 'Libros con tu curso', tag: 'Digitales incluidos', pr: '', ir: '#pz-libros', frase: 'Los del Preuniversitario UdeA y el Preicfes vienen con el curso. En papel, bajo pedido.', datos: ['UdeA: 4 libros', 'Preicfes: 5 libros'] }),
     tarjeta({ color: '#ff8a7a', cls: 'pz-prog-ase', fig: PZ_TUTOR, name: 'Tutorías individuales', tag: 'Por horas', pr: 'art:asesoria', ir: '#pz-tutorias', frase: 'Resuelve uno a uno lo que se te puso difícil.', datos: ['Una hora virtual', 'Tú eliges los temas, el día y la hora'] }),
     tarjetaFund,
     `<article class="pz-prog-inst pz-rev"><div><p class="pz-prog-k">Colegios e instituciones</p><h3>Zuka para todo tu colegio</h3><p class="pz-prog-f">Cupos para tus estudiantes, un portal para ver cómo van y capacitación para tu equipo.</p><span class="pz-prog-b"><a class="btn sm" href="instituciones/">Cotizar</a><button class="btn sm ghost" type="button" data-pz-ir="#pz-inst">Ver precios</button></span></div>${pzInstMini()}</article>`,
-  ]).join('');
+  ]).filter(Boolean).join('');
   const tutorias = `<section class="pz-franja pz-tutorias" id="pz-tutorias"><div class="pz-in pz-tut-g">
       <div class="pz-tut-txt pz-rev"><p class="pz-somos-k">Tutorías individuales</p><h2>Una persona para lo que <em>se te puso difícil</em></h2>
         <p class="pz-lead">Asesorías virtuales uno a uno: llegas con tu duda y la resuelven contigo, paso a paso.</p>
@@ -218,7 +220,7 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
   });
   const mancha = f => `<div class="pz-mancha" data-inclina="7" aria-hidden="true">${f}</div>`;
   const laminas = [
-    lamina('#78e600', 'Zuka, tu aliado', `<h1>Tu aliado para <em>entrar</em> a la universidad y <em>terminarla</em></h1><p class="pz-lead">Cursos que se juegan, libros y asesorías para preparar la admisión y sacar adelante las matemáticas de la carrera.</p>
+    lamina('#78e600', 'Zuka, tu aliado', `<h1>Tu aliado para <em>entrar</em> a la universidad y <em>terminarla</em></h1><p class="pz-lead">${PZ_VER.libros ? 'Cursos que se juegan, libros y asesorías' : 'Cursos que se juegan y asesorías'} para preparar la admisión y sacar adelante las matemáticas de la carrera.</p>
       <div class="pz-ctas">${empieza()}<button class="btn ghost" type="button" data-pz-ir="#pz-programas">Ver programas</button></div>`, '<div class="pz-mancha pz-foto" data-inclina="5"><img src="brand/estudiantes.webp" alt="Cuatro estudiantes universitarios conversan en el campus" width="1200" height="885" fetchpriority="high"></div>', 'pz-lam-foto'),
     lamina('#fdeee0', 'Estudia desde cualquier lugar', `<h2>Estudia desde cualquier lugar, <em>a tu ritmo</em></h2><p class="pz-lead">Desde tu celular, computador o tablet. Entras con el mismo código y tu avance te sigue.</p>
       <div class="pz-ctas">${empieza()}<button class="btn ghost" type="button" data-pz-ir="#pz-dudas">Cómo funciona</button></div>`, `<div class="pz-disp"><img class="pz-disp-f" src="brand/dispositivos.webp" alt="Una estudiante sonríe con su computador en un parque" width="1072" height="694" loading="lazy">
@@ -230,11 +232,11 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
       <div class="pz-ctas"><button class="btn main brand" type="button" data-pz="info" data-que="las tutorías individuales">Quiero una tutoría</button><button class="btn ghost" type="button" data-pz-ir="#pz-tutorias">Ver cómo son</button></div>`, '<div class="pz-mancha pz-foto" data-inclina="5"><img src="brand/tutoria-profe.webp" alt="Un tutor de Zuka explica derivadas en una sesión virtual" width="1400" height="788" loading="lazy"></div>', 'pz-lam-lado pz-lam-tutor'),
     ...(hayFund ? [lamina(PZ_FUND_C, PZ_FUND_N, `<p class="pz-lam-k">Primeros semestres</p><h2>Fundamentación en Ingeniería y Ciencias</h2><p class="pz-lead">Matemáticas, cálculo y física desde cero y a tu ritmo. Estadística, muy pronto.</p>${mazo}
       <div class="pz-ctas"><button class="btn main brand" type="button" data-pz="info" data-que="los cursos de ${PZ_FUND_N}">Quiero inscribirme</button><button class="btn ghost" type="button" data-pz-ir="#pz-fundamentacion">Ver los cursos</button></div>`, `<div class="pz-mancha pz-foto pz-foto-ing" data-inclina="5">${foto}</div>`, 'pz-lam-fund')] : []),
-    lamina('#f5e6c0', 'Libros con tu curso', `<p class="pz-lam-k">Preuniversitario UdeA y Preicfes</p><h2>Tus libros vienen <em>con el curso</em></h2><p class="pz-lead">Se incluyen en digital cuando compras el curso. ¿Los prefieres en papel? Pídelos impresos.</p>
+    PZ_VER.libros && lamina('#f5e6c0', 'Libros con tu curso', `<p class="pz-lam-k">Preuniversitario UdeA y Preicfes</p><h2>Tus libros vienen <em>con el curso</em></h2><p class="pz-lead">Se incluyen en digital cuando compras el curso. ¿Los prefieres en papel? Pídelos impresos.</p>
       <div class="pz-ctas"><button class="btn main brand" type="button" data-pz="info" data-que="los libros impresos">Pedir impresos</button><button class="btn ghost" type="button" data-pz-ir="#pz-libros">Conocerlos</button></div>`, '<div class="pz-mancha pz-foto" data-inclina="5"><img src="brand/libros-estudiantes.webp" alt="Dos estudiantes leen el libro PreICFES de Zuka en una biblioteca" width="1400" height="788" loading="lazy"></div>', 'pz-lam-lado pz-lam-libros'),
     lamina('#bfe3ff', 'Zuka para instituciones', `<p class="pz-lam-k">Colegios e instituciones</p><h2>Zuka para todo tu colegio</h2><p class="pz-lead">Cupos para tus estudiantes, un portal donde ves cómo va cada uno y capacitación para tu equipo.</p>
       <div class="pz-ctas"><a class="btn main brand" href="instituciones/">Cotizar</a><button class="btn ghost" type="button" data-pz-ir="#pz-inst">Ver precios</button></div>`, `<div class="pz-mini" data-inclina="8">${pzInstMini()}</div>`, 'pz-lam-inst'),
-  ];
+  ].filter(Boolean);
   const menu = [['#pz-programas', 'Programas'], ['#pz-tutorias', 'Tutorías'], ['#pz-somos', 'Quiénes somos'], ['#pz-ruta', 'Tu camino'], ['#pz-como', 'Cómo se aprende'], ['#pz-inst', 'Instituciones'], ['#pz-dudas', 'Preguntas']];
   return `<header class="pz-bar"><div class="pz-in"><span class="pz-logo">${logo}</span>
       <nav class="pz-nav" id="pz-nav" aria-label="Secciones">${menu.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
@@ -254,7 +256,7 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
       </div>
     </section>
     <section class="pz-sec pz-in pz-programas" id="pz-programas">
-      <header class="pz-head pz-rev"><h2>Elige por dónde <em>empiezas</em></h2><p>Cursos, libros, asesorías y un plan para colegios.</p><div class="pz-carril-ctl" aria-label="Ver más programas"><button class="pz-fl pz-ant" type="button" data-carril="-1" aria-label="Programas anteriores">${pzI('fl')}</button><button class="pz-fl pz-sig" type="button" data-carril="1" aria-label="Más programas">${pzI('fl')}</button></div></header>
+      <header class="pz-head pz-rev"><h2>Elige por dónde <em>empiezas</em></h2><p>${PZ_VER.libros ? 'Cursos, libros, asesorías' : 'Cursos, asesorías'} y un plan para colegios.</p><div class="pz-carril-ctl" aria-label="Ver más programas"><button class="pz-fl pz-ant" type="button" data-carril="-1" aria-label="Programas anteriores">${pzI('fl')}</button><button class="pz-fl pz-sig" type="button" data-carril="1" aria-label="Más programas">${pzI('fl')}</button></div></header>
       <div class="pz-progs" data-carril-de="programas">${progs}</div>
       ${prontos.length ? `<p class="pz-prontos"><b>Muy pronto</b>${prontos.map(c => `<span style="--c:${c.color}">${pzEsc(c.name)}</span>`).join('')}</p>` : ''}
     </section>
@@ -284,18 +286,18 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
         <button class="pz-clips-p" type="button" aria-pressed="false">Pausar los videos</button></div>
     </section>
     ${pzInstHTML(cursos)}
-    <section class="pz-sec pz-in pz-libros" id="pz-libros">
+    ${PZ_VER.libros ? `<section class="pz-sec pz-in pz-libros" id="pz-libros">
       <figure class="pz-libros-foto pz-rev"><img src="brand/libros-estudiantes.webp" alt="Dos estudiantes leen juntos el libro PreICFES de Zuka en una biblioteca" width="1400" height="788" loading="lazy"></figure>
       <div class="pz-libros-txt pz-rev"><h2>Tus libros vienen <em>con el curso</em></h2>
         <p>Al comprar el Preuniversitario UdeA o el Preicfes, sus libros se incluyen en digital para leerlos en la app. ¿Los prefieres en papel? También puedes pedirlos impresos.</p>
         <ul class="pz-libros-dos">${PZ_LIBROS.map(([id, n, t]) => `<li><b>${n}${cursos.some(c => c.id === id) ? '' : '<small>Muy pronto</small>'}</b><span>${t}</span></li>`).join('')}</ul>
         <div class="pz-ctas"><button class="btn main" type="button" data-pz="info" data-que="los libros impresos">Pedir impresos</button><button class="btn ghost" type="button" data-pz-ir="#pz-programas">Ver cursos</button></div></div>
-    </section>
+    </section>` : ''}
     <section class="pz-sec pz-in pz-dudas" id="pz-dudas">
       <h2 class="pz-rev">Preguntas frecuentes</h2>
       <div class="pz-faq pz-rev">
         <details open><summary>¿Qué puedo hacer gratis?</summary><p>El primer mundo del curso, con un código de prueba que pides por WhatsApp. Para seguir, compras el curso y se activa en tu mismo código.</p></details>
-        <details><summary>¿Los libros vienen con el curso?</summary><p>Sí. Los libros del Preuniversitario UdeA y del Preicfes se incluyen en digital cuando compras el curso. Si además los quieres impresos, pídelos por WhatsApp.</p></details>
+        ${PZ_VER.libros ? '<details><summary>¿Los libros vienen con el curso?</summary><p>Sí. Los libros del Preuniversitario UdeA y del Preicfes se incluyen en digital cuando compras el curso. Si además los quieres impresos, pídelos por WhatsApp.</p></details>' : ''}
         <details><summary>¿Hay tutorías individuales?</summary><p>Sí. Son virtuales, uno a uno y de una hora: eliges la materia, los temas, el día y la hora.</p></details>
         <details><summary>¿Necesito saber mucho para empezar?</summary><p>No. Los cursos empiezan desde cero, y casi todos los ejercicios traen una pista.</p></details>
         <details><summary>¿Sirve en el celular y en el computador?</summary><p>Sí. Funciona en el navegador de los dos y también se instala como una app, sin pasar por la tienda.</p>${install}</details>
@@ -307,7 +309,7 @@ function presentacionHTML(lista, { worlds = {}, install = '', todos = lista } = 
       <div class="pz-ctas">${empieza()}<button class="btn ghost" type="button" data-pz="login">Ya tengo código</button></div></div></div></section>
     </main>
     <footer class="pz-foot"><div class="pz-in"><div class="pz-foot-m"><span class="pz-logo">${logo}</span><small>Potencia tu mente</small></div>
-      <nav aria-label="Programas"><b>Programas</b>${orden.map(c => `<a href="#pz-programas">${pzEsc(c.name)}</a>`).join('')}<a href="#pz-libros">Libros</a><a href="#pz-tutorias">Tutorías individuales</a></nav>
+      <nav aria-label="Programas"><b>Programas</b>${orden.map(c => `<a href="#pz-programas">${pzEsc(c.name)}</a>`).join('')}${PZ_VER.libros ? '<a href="#pz-libros">Libros</a>' : ''}<a href="#pz-tutorias">Tutorías individuales</a></nav>
       <nav aria-label="Zuka"><b>Zuka</b>${menu.slice(2).map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}</nav>
       <div class="pz-foot-c"><b>Escríbenos</b>${info('', 'con', 'WhatsApp')}<button type="button" data-pz="login">Entrar a la plataforma</button></div>
       <small class="pz-foot-c2">© 2026 Zuka</small></div></footer>

@@ -7,6 +7,7 @@ const { ROOT, loadScripts, get } = require('./load');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const ctx = loadScripts(['js/marca.js', 'js/presentacion.js']);
+get(ctx, 'PZ_VER').libros = true;   // se prueba la portada con libros; hoy van apagados (tests/componentes-compactos.test.js)
 const toca = get(ctx, 'presentacionToca');
 
 test('sale en la web sin instalar y sin sesión; no en la app instalada ni con sesión', () => {
