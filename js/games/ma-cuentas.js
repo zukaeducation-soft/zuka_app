@@ -594,7 +594,7 @@ const MCU = (() => {
   // parezca lo más posible. Solo se ve el marco: las baldosas se ponen al comprobar.
   const PB = { x0: 112, y0: 34, u: 16 };
   const patioOk = (w, p) => { w = R(w); if (w < 1 || p.n % w || w * w === p.n) return false; const dif = q => Math.abs(q - p.n / q), m = Math.min(...divs(p.n).filter(q => q * q !== p.n).map(dif)); return dif(w) === m; };
-  XG.tacto('patio-baldosas', {
+  XG.tacto('patio-rectangulos', {
     guia: [['drag', 'Corre el borde derecho del patio para escoger cuántas baldosas van en cada fila.', { tile: '▦', slot: 'borde' }]],
     pie: 'Escoge el ancho del patio.', alto: () => 236,
     ini: () => ({ w: 1 }),

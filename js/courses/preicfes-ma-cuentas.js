@@ -118,7 +118,7 @@ PI_MUNDOS.push((() => {
       { hasta: 50, tamices: [2, 3, 5, 7, 11, 13, 17, 19, 23] },
       'Basta con 2, 3, 5 y 7: todo compuesto hasta 50 tiene un divisor primo cuyo cuadrado no pasa de 50. El 11 ya da $11 \\cdot 11 = 121$.',
       'Piensa en el compuesto más pequeño que tacharía cada tamiz por primera vez: es ese primo multiplicado por sí mismo.'),
-    x('patio-baldosas', 'Un patio rectangular se arma con **36 baldosas** cuadradas, todas, sin cortar ni dejar huecos. El patio **no puede ser cuadrado** y debe parecerse **lo más posible** a un cuadrado. Escoge cuántas baldosas van en cada fila.',
+    x('patio-rectangulos', 'Un patio rectangular se arma con **36 baldosas** cuadradas, todas, sin cortar ni dejar huecos. El patio **no puede ser cuadrado** y debe parecerse **lo más posible** a un cuadrado. Escoge cuántas baldosas van en cada fila.',
       { n: 36, max: 12, varias: 2 },
       'Las parejas son 1 · 36, 2 · 18, 3 · 12, 4 · 9 y 6 · 6. Sin el cuadrado, la más pareja es 4 por 9 (o 9 por 4).',
       'El ancho tiene que dividir exacto al total. Entre los que dividen, el patio más parejo es el de los dos lados más cercanos entre sí.'),

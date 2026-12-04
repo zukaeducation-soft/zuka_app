@@ -238,7 +238,7 @@
     'Errores comunes en las cuentas': ['caza-error'],
   };
   EXPLORA['icf-ma-cuentas-3'].practica = {
-    'Paso a paso: todos los rectángulos': ['patio-baldosas'], 'Paso a paso: saltos que coinciden': ['engranajes-coinciden'], 'Reglas para saber sin dividir': ['candado-divisible'],
+    'Paso a paso: todos los rectángulos': ['patio-rectangulos'], 'Paso a paso: saltos que coinciden': ['engranajes-coinciden'], 'Reglas para saber sin dividir': ['candado-divisible'],
     'Paso a paso: tachar la criba': ['tamiz-primos'], 'Paso a paso: el trozo más largo': ['corta-tablas'], 'Paso a paso: cuándo vuelven a coincidir': ['completa-solucion'],
     'Errores comunes con primos y divisores': ['caza-error'],
   };
