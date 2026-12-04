@@ -22,28 +22,25 @@
     }
     return h;
   };
+  // Los seres vivos son las ilustraciones naturalistas de BIO (js/explora-bio.js). Estos ayudantes conservan el sitio, el tamaño
+  // y el sentido de los tonos que usaban las escenas (roja, rosada y blanca; verde y pardo; rojo y amarillo…).
+  const VAR = { flor: { fF: 'roja', ff: 'rosada', fc: 'blanca' }, tomate: { fF: 'rojo', fG: 'amarillo' }, salta: { fo: 'verde', fg: 'pardo' },
+    caracol: { fg: 'dorado', ff: 'rojizo', fv: 'morado', fo: 'verde' }, liebre: { fc: 'blanca', fg: 'parda' } };
   // Flor de cinco pétalos con su tallo.
-  const flor = (K, x, y, cls, s = 1) => K.l(x, y + 8 * s, x, y + 34 * s, 'lo gr') + el(x + 7 * s, y + 24 * s, 7 * s, 3 * s, 'fo')
-    + [0, 72, 144, 216, 288].map(g => { const [px, py] = K.at(x, y, 9 * s, g + 90); return K.c(px, py, 7 * s, cls) + aro(px, py, 7 * s, 7 * s, 'lm'); }).join('') + K.c(x, y, 4.5 * s, 'fG');
+  const flor = (K, x, y, cls, s = 1) => BIO.en(x, y, 1.3 * s, 'flor', { v: VAR.flor[cls], tallo: 18 });
   // Tomate con su cáliz.
-  const tomate = (K, x, y, r, cls) => K.c(x, y, r, cls) + aro(x, y, r, r, 'lm') + K.p([[x - r * 0.45, y - r * 0.85], [x, y - r * 0.55], [x + r * 0.45, y - r * 0.85], [x, y - r * 1.2]], 'fo');
+  const tomate = (K, x, y, r, cls) => BIO.en(x, y, r / 12, 'tomate', VAR.tomate[cls]);
   // Saltamontes de perfil.
-  const salta = (K, x, y, cls, s = 1) => el(x, y, 9 * s, 3.6 * s, cls) + aro(x, y, 9 * s, 3.6 * s, 'lm') + K.c(x + 9 * s, y - 1.5 * s, 2.8 * s, cls) + aro(x + 9 * s, y - 1.5 * s, 2.8 * s, 2.8 * s, 'lm')
-    + K.pl([[x - 3 * s, y], [x - 8 * s, y - 8 * s], [x - 12 * s, y + 5 * s]], 'lm') + K.l(x + 3 * s, y + 3 * s, x + 5 * s, y + 7 * s, 'lm');
+  const salta = (K, x, y, cls, s = 1) => BIO.en(x + s, y - s, 0.64 * s, 'saltamontes', VAR.salta[cls]);
   // Ave pequeña que caza.
-  const ave = (K, x, y) => el(x, y, 13, 8, 'fv') + K.c(x + 12, y - 7, 6, 'fv') + K.p([[x + 17, y - 8], [x + 26, y - 5], [x + 17, y - 3]], 'fG') + K.c(x + 13.5, y - 8.5, 1.3, 'fk')
-    + K.p([[x - 11, y - 3], [x - 24, y - 9], [x - 22, y + 3]], 'fv') + K.l(x - 2, y + 8, x - 2, y + 15, 'lm') + K.l(x + 4, y + 8, x + 4, y + 15, 'lm');
+  const ave = (K, x, y) => BIO.en(x, y, 1, 'pajaro');
   // Caracol: concha en espiral y cuerpo.
-  const caracol = (K, x, y, r, cls) => el(x + r * 0.5, y + r * 0.9, r * 1.5, r * 0.36, 'fc') + aro(x + r * 0.5, y + r * 0.9, r * 1.5, r * 0.36, 'lm') + K.l(x + r * 1.7, y + r * 0.7, x + r * 2.1, y - r * 0.1, 'lm')
-    + K.c(x, y, r, cls) + aro(x, y, r, r, 'lm') + aro(x, y, r * 0.55, r * 0.55, 'lm') + K.c(x, y, r * 0.16, 'fk');
+  const caracol = (K, x, y, r, cls) => BIO.en(x + r * 0.5, y + r * 0.15, r / 10, 'caracol', VAR.caracol[cls]);
   // Liebre sentada.
-  const liebre = (K, x, y, cls) => el(x, y, 15, 10, cls) + aro(x, y, 15, 10, 'lm') + K.c(x + 14, y - 9, 7, cls) + aro(x + 14, y - 9, 7, 7, 'lm') + el(x + 11, y - 22, 2.6, 8, cls) + aro(x + 11, y - 22, 2.6, 8, 'lm')
-    + el(x + 17, y - 22, 2.6, 8, cls) + aro(x + 17, y - 22, 2.6, 8, 'lm') + K.c(x - 15, y + 2, 3.5, 'fc') + K.c(x + 16, y - 10, 1.2, 'fk');
+  const liebre = (K, x, y, cls) => BIO.en(x + 1, y - 6.5, 1.18, 'liebre', VAR.liebre[cls]);
   // Pez, con patas si hace falta, y anfibio.
-  const pez = (K, x, y, patas) => el(x, y, 20, 7, 'fa') + aro(x, y, 20, 7, 'lm') + K.p([[x - 19, y], [x - 30, y - 7], [x - 30, y + 7]], 'fa') + K.c(x + 13, y - 2, 1.3, 'fk')
-    + (patas ? K.pl([[x + 8, y + 6], [x + 10, y + 12], [x + 15, y + 12]], 'la gr') + K.pl([[x - 8, y + 6], [x - 6, y + 12], [x - 1, y + 12]], 'la gr') : K.p([[x + 4, y + 6], [x + 10, y + 12], [x, y + 11]], 'fa'));
-  const anfibio = (K, x, y) => el(x, y, 18, 6, 'fo') + aro(x, y, 18, 6, 'lm') + K.c(x + 18, y - 2, 6, 'fo') + aro(x + 18, y - 2, 6, 6, 'lm') + K.c(x + 20, y - 4, 1.3, 'fk') + K.pl([[x - 17, y], [x - 30, y + 3]], 'lo gr')
-    + [[-10, 1], [8, 1], [-10, -1], [8, -1]].map(([dx, s]) => K.pl([[x + dx, y + 4 * s], [x + dx + 3, y + 11 * s], [x + dx + 8, y + 11 * s]], 'lo gr')).join('');
+  const pez = (K, x, y, patas) => BIO.en(x - 4, y, 1.3, 'pez', { v: 'azul', patas });
+  const anfibio = (K, x, y) => BIO.en(x - 3, y - 1, 1.3, 'anfibio');
   // Lo que se cree frente a lo que pasa: cuatro situaciones dibujadas, que aparecen de una en una (v.k).
   const casos = lista => (v, K) => lista.map(([cree, pasa, dib], i) => {
     const x0 = 6 + (i % 2) * 166, y0 = 6 + Math.floor(i / 2) * 108, cx = x0 + 81;

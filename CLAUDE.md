@@ -218,7 +218,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   (`js/explora-det-icf-cn-<mundo>.js`): cada lección enseña antes lo que sus ejercicios piden y lleva tres «Tu turno» o más
   que se responden moviendo la escena. Un mundo declara sus simulaciones en su propio archivo (`SIM.modelos['<mundo>-…']`,
   unas 45 nuevas; lista en la spec) y suma sus pasos `simula` a `XP_SUMA` al final. Mundo nuevo de Ciencias = así. Falta:
-  cambiar los ejercicios de lectura por juegos de ciencia, hilo entre lecciones y biología realista en Ecosistemas y Herencia.
+  cambiar los ejercicios de lectura por juegos de ciencia e hilo entre lecciones. **Seres vivos con el kit `BIO`**
+  (`js/explora-bio.js`, pruebas `tests/bio.test.js`): 36 ilustraciones naturalistas con volumen y variantes de color; un ser
+  vivo nuevo en biología se dibuja con `BIO.<nombre>(variante)`, nunca como silueta de un tono. Van en un grupo `data-bio`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

@@ -33,6 +33,12 @@ const VIVA = (() => {
   function entra(el, turno) {
     if (FIJAS.test(el.tagName) || !el.animate) return turno;
     if (/\bdrag\b/.test(el.getAttribute('class') || '')) return turno;   // la ficha que va en el dedo no «nace»
+    if (el.hasAttribute('data-bio')) {   // una ilustración de BIO (un ser vivo) entra entera, no pieza por pieza
+      el.setAttribute('data-xv', '');
+      const a = el.animate([{ opacity: 0, scale: '0.7' }, { opacity: 1, scale: '1' }], { duration: 420, delay: Math.min(turno * 26, 620), easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'backwards' });
+      a.onfinish = () => el.removeAttribute('data-xv');
+      return turno + 1;
+    }
     if (el.tagName === 'g') { for (const h of el.children) turno = entra(h, turno); return turno; }
     const delay = Math.min(turno * 26, 620), cls = el.getAttribute('class') || '';
     const trazo = /^(line|path|polyline)$/.test(el.tagName) && /\bxl\b/.test(cls) && !/\b(d|xv-fluye)\b/.test(cls) && !el.hasAttribute('stroke-dasharray');

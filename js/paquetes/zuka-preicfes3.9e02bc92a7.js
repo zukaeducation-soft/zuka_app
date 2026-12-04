@@ -4511,37 +4511,15 @@ xpLec('icf-en-inferencia-2', [
   const mil = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, ' ');
 
   // ------------------------------------------------------------------------------------------------- seres y cosas
-  // Cada uno mira a la derecha y cabe en una caja de unos 44 × 34 alrededor de (0, 0).
+  // Cada uno mira a la derecha y cabe en una caja de unos 44 × 34 alrededor de (0, 0). Son las ilustraciones naturalistas de
+  // BIO (js/explora-bio.js); aquí solo se traducen los tonos que usaban las escenas a sus variantes de color.
+  const DE_TONO = { fa: 'azul', fz: 'gris', ff: 'rojo', fg: 'dorado' };
   const B = {
-    pasto: () => P('M-13 12Q-15 -2 -19 -9M-7 12Q-7 -6 -10 -14M0 12Q1 -9 0 -17M7 12Q9 -5 13 -12M13 12Q16 0 20 -5', 'xl lo gr') + P('M-18 12L20 12', 'xl lo'),
-    mata: () => P('M0 14Q-1 2 0 -12', 'xl lo gr') + P('M0 4Q-12 2 -15 -7Q-4 -8 0 4Z', 'xf fo') + P('M0 -1Q12 -3 15 -12Q4 -13 0 -1Z', 'xf fo') + P('M0 -10Q-7 -14 -6 -21Q2 -18 0 -10Z', 'xf fo'),
-    alga: () => P('M-8 13Q-14 4 -8 -3T-9 -16M0 13Q6 4 0 -4T1 -18M8 13Q3 6 9 0T8 -12', 'xl lo gr'),
-    arbol: () => P('M-3 16L-2 0L2 0L3 16Z', 'xf fg') + P('M-10 3C-20 3 -21 -9 -13 -12C-13 -25 13 -25 13 -12C21 -9 20 3 10 3Z', 'xf fo'),
-    grillo: () => P('M-6 2L-13 -8L-17 6M2 4L5 10M8 3L12 9', 'xl lg') + P(O(0, 1, 11, 5), 'xf fg') + P(O(12, -1, 4), 'xf fg') + P('M14 -4Q18 -12 22 -11M13 -5Q14 -13 18 -15', 'xl lg') + P(O(13.5, -2, 1), 'xf fk'),
-    rana: () => P('M-10 6Q-18 4 -17 12L-9 11M10 6Q18 4 17 12L9 11', 'xl lo') + P(O(0, 3, 13, 8), 'xf fo') + P(O(-6, -5, 4) + O(6, -5, 4), 'xf fo') + P(O(-6, -5, 1.6) + O(6, -5, 1.6), 'xf fk') + P('M-5 5Q0 8 5 5', 'xl lo'),
-    pez: (c = 'fa') => P('M17 0Q5 -11 -9 -2L-18 -9L-18 9L-9 2Q5 11 17 0Z', `xf ${c}`) + P('M3 -6L-4 -13L-7 -5Z', `xf ${c}`) + P(O(10, -2, 1.5), 'xf fk') + P('M5 -5Q2 0 5 5', 'xl lm'),
-    garza: () => P('M-2 6L-4 20M3 6L5 20', 'xl lm') + P('M6 -2Q16 -12 9 -24', 'xl lm gr') + P(O(-1, 1, 11, 6), 'xf fz') + P('M-12 1L-20 6L-10 5Z', 'xf fz') + P(O(9, -25, 3.2), 'xf fz') + P('M11 -27L24 -23L11 -23Z', 'xf fg') + P(O(10, -26, 0.9), 'xf fk'),
-    ave: (c = 'fz') => P('M-24 -5Q-11 -14 -2 -3Q9 -14 24 -5Q11 -1 3 5L0 13L-3 5Q-11 -1 -24 -5Z', `xf ${c}`) + P(O(0, -7, 4.2), `xf ${c}`) + P('M3 -8L9 -6L3 -5Z', 'xf fg'),
-    culebra: () => P('M-20 8Q-14 -6 -7 4T7 4T17 -4', 'xl lf gr') + P(O(18, -5, 3), 'xf ff') + P('M21 -5L25 -7M21 -5L25 -3', 'xl lf'),
-    raton: () => P('M-11 4Q-21 5 -23 -5', 'xl lm') + P(O(0, 2, 11, 7), 'xf fz') + P(O(11, 3, 5.5, 4.5), 'xf fz') + P(O(9, -4, 3.6), 'xf fz') + P(O(13, 2, 1), 'xf fk') + P('M-5 9L-5 12M5 9L5 12', 'xl lm'),
-    cuy: () => P('M-7 7L-7 11M7 7L7 11', 'xl lg') + P(O(0, 1, 13, 8), 'xf fg') + P(O(11, -1, 6, 5.5), 'xf fg') + P(O(8, -6, 2.6, 2), 'xf fg') + P(O(14, -2, 1), 'xf fk'),
-    chiguiro: () => P('M-9 7L-9 14M-3 8L-3 14M6 8L6 14M11 6L11 14', 'xl lg gr') + P(O(0, 0, 15, 9), 'xf fg') + P('M9 -8Q22 -12 23 -2Q22 4 12 3Z', 'xf fg') + P(O(12, -10, 2.2), 'xf fg') + P(O(17, -5, 1.1), 'xf fk'),
-    hipo: () => P('M-10 7L-10 13M-3 8L-3 13M6 8L6 13M12 6L12 13', 'xl lm gr') + P(O(0, 0, 17, 10), 'xf fz') + P('M10 -9Q26 -11 27 -1Q26 7 13 5Z', 'xf fz') + P(O(11, -11, 2), 'xf fz') + P(O(16, -6, 1.1) + O(24, -4, 0.8), 'xf fk'),
-    vaca: () => P('M-10 7L-10 16M-4 8L-4 16M6 8L6 16M11 7L11 16', 'xl lm gr') + P(O(0, 0, 15, 9), 'xf fc') + P('M11 -7L22 -9L24 -1L15 2Z', 'xf fc') + P(O(-4, -2, 4, 3) + O(5, 3, 3, 2), 'xf fz') + P('M14 -9L13 -13M19 -10L21 -14', 'xl lm') + P(O(20, -5, 1), 'xf fk'),
-    hongo: () => P('M-4 13L-3 1L3 1L4 13Z', 'xf fc') + P('M-15 1Q0 -21 15 1Z', 'xf ff') + P(O(-5, -6, 1.6) + O(4, -9, 1.6) + O(6, -3, 1.4), 'xf fc'),
-    bacteria: () => P('M-7 -3h14a3 3 0 0 1 0 6h-14a3 3 0 0 1 0 -6Z', 'xf fv') + P('M7 0q5 -4 9 0', 'xl lm'),
-    hormiga: () => P('M-4 1L-8 7M0 1L0 8M4 1L8 7M6 -2L10 -7', 'xl lm') + P(O(-5, 0, 3) + O(0, 0, 2.4) + O(5, -1, 3), 'xf fk'),
-    garrapata: () => P('M-5 -2L-11 -6M-6 1L-12 2M-5 3L-10 8M5 -2L11 -6M6 1L12 2M5 3L10 8', 'xl lf') + P(O(0, 1, 6, 5), 'xf ff') + P(O(0, -5, 2), 'xf ff'),
-    abeja: () => P(O(-2, -7, 6, 3.4) + O(5, -7, 5, 3), 'xf fc') + P(O(0, 0, 9, 5.5), 'xf fg') + P('M-3 -5L-3 5M2 -5.4L2 5.4', 'xl lm') + P(O(7, -1, 1), 'xf fk'),
-    flor: () => P('M0 4L0 18', 'xl lo gr') + P(O(0, -9, 4.5) + O(-7, -3, 4.5) + O(7, -3, 4.5) + O(-4, 5, 4.5) + O(4, 5, 4.5), 'xf ff') + P(O(0, -1, 3.6), 'xf fG'),
-    sol: () => P(O(0, 0, 9), 'xf fG') + P('M0 -13L0 -18M0 13L0 18M-13 0L-18 0M13 0L18 0M-9 -9L-13 -13M9 -9L13 -13M-9 9L-13 13M9 9L13 13', 'xl lg'),
-    nube: () => P('M-14 9C-22 9 -22 -2 -13 -3C-12 -14 6 -15 9 -5C19 -7 22 9 13 9Z', 'xf fc'),
-    gota: () => P('M0 -12Q9 2 6 7A7 7 0 0 1 -6 7Q-9 2 0 -12Z', 'xf fa'),
-    piedra: () => P('M-14 8Q-16 -4 -5 -8Q8 -11 14 0Q17 8 8 9Z', 'xf fz'),
-    termo: () => P('M-3 -14a3 3 0 0 1 6 0L3 4a6 6 0 1 1 -6 0Z', 'xf fc') + P(O(0, 9, 3.6), 'xf fF') + P('M0 6L0 -6', 'xl lf gr'),
-    hoja: () => P('M-22 0C-10 -17 12 -17 24 0C12 17 -10 17 -22 0Z', 'xf fo') + P('M-20 0L22 0M-6 0L2 -9M-6 0L2 9M6 0L13 -7M6 0L13 7', 'xl lo'),
-    fuego: () => P('M0 -16Q10 -4 7 4A8 8 0 0 1 -8 4Q-10 -2 -4 -8Q-3 -2 0 -3Q2 -8 0 -16Z', 'xf fF'),
-    persona: () => P(O(0, -12, 5), 'xf fa') + P('M-7 14L-6 -4Q0 -8 6 -4L7 14Z', 'xf fa'),
+    ...Object.fromEntries(['pasto', 'mata', 'alga', 'arbol', 'grillo', 'rana', 'garza', 'culebra', 'lombriz', 'raton', 'cuy', 'chiguiro', 'hipo', 'vaca', 'hongo', 'bacteria', 'hormiga', 'garrapata',
+      'abeja', 'hoja', 'persona', 'sol', 'nube', 'gota', 'piedra', 'termo', 'fuego'].map(k => [k, o => BIO[k](o)])),
+    pez: (c = 'fa') => BIO.pez(DE_TONO[c] || 'azul'),
+    ave: (c = 'fz') => BIO.rapaz(DE_TONO[c] || 'gris'),
+    flor: () => `<g transform="translate(0 -1)">${BIO.flor({ v: 'rosada', tallo: 11 })}</g>`,
   };
   const ser = (K, x, y, tipo, nombre, s = 1, arg) => en(x, y, s, B[tipo](arg)) + (nombre ? K.t(x, y + 16 * s + 12, nombre, 's') : '');
 
@@ -4584,14 +4562,14 @@ xpLec('icf-en-inferencia-2', [
 
   // Bioacumulación: una sustancia que no se degrada ni se bota. En este modelo cada nivel concentra diez veces lo del anterior,
   // porque para hacer 1 kg de cuerpo se comen cerca de 10 kg del nivel de abajo: la energía se va, la sustancia se queda.
-  const BIO = [['alga', 'algas'], ['pez', 'sardina'], ['pez', 'bagre'], ['ave', 'águila']];
+  const ACUM = [['alga', 'algas'], ['pez', 'sardina'], ['pez', 'bagre'], ['ave', 'águila']];
   SIM.modelos['ecosistemas-bio'] = {
     alto: 172, v: { d: 2, n: 1 },
     mandos: { d: { min: 1, max: 5, paso: 1, et: 'Sustancia en las algas (mg en cada kg)' }, n: { min: 1, max: 4, paso: 1, et: 'Nivel que miras' } },
     calc: v => ({ conc: [0, 1, 2, 3].map(k => v.d * 10 ** k), mira: v.d * 10 ** (v.n - 1) }),
     dib(v, K, c) {
       let h = '';
-      BIO.forEach(([fig, nom], k) => {
+      ACUM.forEach(([fig, nom], k) => {
         const x = 50 + k * 80, aqui = k === v.n - 1, puntos = Math.min(36, Math.round([1, 3, 8, 20][k] * (0.6 + v.d * 0.2)));
         h += en(x, 24, k === 2 ? 1 : 0.8, B[fig](k === 2 ? 'fz' : k === 3 ? 'fg' : 'fa')) + K.t(x, 54, nom, `s${aqui ? '' : ' tm'}`) + K.r(x - 28, 62, 56, 56, aqui ? 'fa' : 'fc', 8);
         for (let j = 0; j < puntos; j++) { const q = (j * 7) % 36; h += K.c(x - 21 + (q % 6) * 8.4, 69 + Math.floor(q / 6) * 8.4, 2.4, 'fF'); }
@@ -4955,7 +4933,7 @@ xpLec('icf-en-inferencia-2', [
     const ini = v.ini || 25, q = v.q || 16, g = Math.round(v.g ?? ini - q);
     let h = P('M20 130Q40 56 90 56Q140 56 160 130Z', 'xf fg') + K.t(90, 150, `al empezar: ${ini} kg`, 's');
     h += paso(K, v, 2, K.ar(166, 106, 194, 106, 'lm') + P('M200 130Q215 84 260 84Q305 84 320 130Z', 'xf fg') + K.t(260, 150, `quedan ${q} kg`, 's'));
-    h += paso(K, v, 3, P('M240 78q5 -6 0 -12M280 78q5 -6 0 -12', 'xl lf') + en(258, 40, 1.7, B.nube()) + K.t(262, 46, `${g} kg`, 's') + K.t(176, 30, 'CO₂ y vapor', 's tf'));
+    h += paso(K, v, 3, P('M240 78q5 -6 0 -12M280 78q5 -6 0 -12', 'xl lf') + en(258, 40, 1.7, B.nube({ vapor: true })) + K.t(262, 46, `${g} kg`, 's') + K.t(176, 30, 'CO₂ y vapor', 's tf'));
     return h + (v.suma ? K.t(170, 174, `${q} + ${g} = ${q + g} kg`, q + g === ini ? 'to' : 'tf') : '');
   };
   const errSauce = cree(K => en(87, 80, 1.5, B.mata()) + K.p([[67, 102], [107, 102], [102, 124], [72, 124]], 'fg') + K.ar(87, 122, 87, 104, 'lf gr') + K.t(87, 142, 'masa: de la tierra', 's tf'),
@@ -5203,7 +5181,7 @@ xpLec('icf-en-inferencia-2', [
           ], 'Mutualismo: + y +. Comensalismo: + y 0. Parasitismo: + y −, sin matar a quien lo sostiene.'),
           sig('Una rémora viaja pegada a un tiburón y come lo que a él le sobra; al tiburón le da igual. Pon lo que le pasa a **cada uno**.', 'la rémora', () => B.pez('fa'), 'el tiburón', () => B.pez('fz'), { a: 1, b: 0 },
             'Uno consigue comida y transporte; el otro ni se entera.', 'La rémora gana y el tiburón ni gana ni pierde: comensalismo.'),
-          sig('Una lombriz vive en el intestino de un niño y le quita parte de lo que come. Pon lo que le pasa a **cada uno**.', 'la lombriz', () => B.culebra(), 'el niño', () => B.persona(), { a: 1, b: -1 },
+          sig('Una lombriz vive en el intestino de un niño y le quita parte de lo que come. Pon lo que le pasa a **cada uno**.', 'la lombriz', () => B.lombriz(), 'el niño', () => B.persona(), { a: 1, b: -1 },
             'Uno se alimenta gracias al otro, y el otro queda con menos.', 'La lombriz gana y el niño pierde, sin que ella lo mate: parasitismo.')],
         ['Usar lo mismo o comerse: competencia y depredación',
           xpMira('dibujo', 'Faltan dos relaciones en las que **no** hace falta vivir pegados: en una se necesita lo mismo y en la otra uno se come al otro.', { dib: dos, alto: 188 }, [
@@ -6986,28 +6964,25 @@ xpLec('icf-en-inferencia-2', [
     }
     return h;
   };
+  // Los seres vivos son las ilustraciones naturalistas de BIO (js/explora-bio.js). Estos ayudantes conservan el sitio, el tamaño
+  // y el sentido de los tonos que usaban las escenas (roja, rosada y blanca; verde y pardo; rojo y amarillo…).
+  const VAR = { flor: { fF: 'roja', ff: 'rosada', fc: 'blanca' }, tomate: { fF: 'rojo', fG: 'amarillo' }, salta: { fo: 'verde', fg: 'pardo' },
+    caracol: { fg: 'dorado', ff: 'rojizo', fv: 'morado', fo: 'verde' }, liebre: { fc: 'blanca', fg: 'parda' } };
   // Flor de cinco pétalos con su tallo.
-  const flor = (K, x, y, cls, s = 1) => K.l(x, y + 8 * s, x, y + 34 * s, 'lo gr') + el(x + 7 * s, y + 24 * s, 7 * s, 3 * s, 'fo')
-    + [0, 72, 144, 216, 288].map(g => { const [px, py] = K.at(x, y, 9 * s, g + 90); return K.c(px, py, 7 * s, cls) + aro(px, py, 7 * s, 7 * s, 'lm'); }).join('') + K.c(x, y, 4.5 * s, 'fG');
+  const flor = (K, x, y, cls, s = 1) => BIO.en(x, y, 1.3 * s, 'flor', { v: VAR.flor[cls], tallo: 18 });
   // Tomate con su cáliz.
-  const tomate = (K, x, y, r, cls) => K.c(x, y, r, cls) + aro(x, y, r, r, 'lm') + K.p([[x - r * 0.45, y - r * 0.85], [x, y - r * 0.55], [x + r * 0.45, y - r * 0.85], [x, y - r * 1.2]], 'fo');
+  const tomate = (K, x, y, r, cls) => BIO.en(x, y, r / 12, 'tomate', VAR.tomate[cls]);
   // Saltamontes de perfil.
-  const salta = (K, x, y, cls, s = 1) => el(x, y, 9 * s, 3.6 * s, cls) + aro(x, y, 9 * s, 3.6 * s, 'lm') + K.c(x + 9 * s, y - 1.5 * s, 2.8 * s, cls) + aro(x + 9 * s, y - 1.5 * s, 2.8 * s, 2.8 * s, 'lm')
-    + K.pl([[x - 3 * s, y], [x - 8 * s, y - 8 * s], [x - 12 * s, y + 5 * s]], 'lm') + K.l(x + 3 * s, y + 3 * s, x + 5 * s, y + 7 * s, 'lm');
+  const salta = (K, x, y, cls, s = 1) => BIO.en(x + s, y - s, 0.64 * s, 'saltamontes', VAR.salta[cls]);
   // Ave pequeña que caza.
-  const ave = (K, x, y) => el(x, y, 13, 8, 'fv') + K.c(x + 12, y - 7, 6, 'fv') + K.p([[x + 17, y - 8], [x + 26, y - 5], [x + 17, y - 3]], 'fG') + K.c(x + 13.5, y - 8.5, 1.3, 'fk')
-    + K.p([[x - 11, y - 3], [x - 24, y - 9], [x - 22, y + 3]], 'fv') + K.l(x - 2, y + 8, x - 2, y + 15, 'lm') + K.l(x + 4, y + 8, x + 4, y + 15, 'lm');
+  const ave = (K, x, y) => BIO.en(x, y, 1, 'pajaro');
   // Caracol: concha en espiral y cuerpo.
-  const caracol = (K, x, y, r, cls) => el(x + r * 0.5, y + r * 0.9, r * 1.5, r * 0.36, 'fc') + aro(x + r * 0.5, y + r * 0.9, r * 1.5, r * 0.36, 'lm') + K.l(x + r * 1.7, y + r * 0.7, x + r * 2.1, y - r * 0.1, 'lm')
-    + K.c(x, y, r, cls) + aro(x, y, r, r, 'lm') + aro(x, y, r * 0.55, r * 0.55, 'lm') + K.c(x, y, r * 0.16, 'fk');
+  const caracol = (K, x, y, r, cls) => BIO.en(x + r * 0.5, y + r * 0.15, r / 10, 'caracol', VAR.caracol[cls]);
   // Liebre sentada.
-  const liebre = (K, x, y, cls) => el(x, y, 15, 10, cls) + aro(x, y, 15, 10, 'lm') + K.c(x + 14, y - 9, 7, cls) + aro(x + 14, y - 9, 7, 7, 'lm') + el(x + 11, y - 22, 2.6, 8, cls) + aro(x + 11, y - 22, 2.6, 8, 'lm')
-    + el(x + 17, y - 22, 2.6, 8, cls) + aro(x + 17, y - 22, 2.6, 8, 'lm') + K.c(x - 15, y + 2, 3.5, 'fc') + K.c(x + 16, y - 10, 1.2, 'fk');
+  const liebre = (K, x, y, cls) => BIO.en(x + 1, y - 6.5, 1.18, 'liebre', VAR.liebre[cls]);
   // Pez, con patas si hace falta, y anfibio.
-  const pez = (K, x, y, patas) => el(x, y, 20, 7, 'fa') + aro(x, y, 20, 7, 'lm') + K.p([[x - 19, y], [x - 30, y - 7], [x - 30, y + 7]], 'fa') + K.c(x + 13, y - 2, 1.3, 'fk')
-    + (patas ? K.pl([[x + 8, y + 6], [x + 10, y + 12], [x + 15, y + 12]], 'la gr') + K.pl([[x - 8, y + 6], [x - 6, y + 12], [x - 1, y + 12]], 'la gr') : K.p([[x + 4, y + 6], [x + 10, y + 12], [x, y + 11]], 'fa'));
-  const anfibio = (K, x, y) => el(x, y, 18, 6, 'fo') + aro(x, y, 18, 6, 'lm') + K.c(x + 18, y - 2, 6, 'fo') + aro(x + 18, y - 2, 6, 6, 'lm') + K.c(x + 20, y - 4, 1.3, 'fk') + K.pl([[x - 17, y], [x - 30, y + 3]], 'lo gr')
-    + [[-10, 1], [8, 1], [-10, -1], [8, -1]].map(([dx, s]) => K.pl([[x + dx, y + 4 * s], [x + dx + 3, y + 11 * s], [x + dx + 8, y + 11 * s]], 'lo gr')).join('');
+  const pez = (K, x, y, patas) => BIO.en(x - 4, y, 1.3, 'pez', { v: 'azul', patas });
+  const anfibio = (K, x, y) => BIO.en(x - 3, y - 1, 1.3, 'anfibio');
   // Lo que se cree frente a lo que pasa: cuatro situaciones dibujadas, que aparecen de una en una (v.k).
   const casos = lista => (v, K) => lista.map(([cree, pasa, dib], i) => {
     const x0 = 6 + (i % 2) * 166, y0 = 6 + Math.floor(i / 2) * 108, cx = x0 + 81;

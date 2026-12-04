@@ -65,9 +65,25 @@ en el navegador a 375 px en claro y oscuro. **No** se recorrió cada lección en
 
 Pendiente de esta etapa:
 
-- Ecosistemas y Herencia dibujan los organismos con siluetas planas, no con `XLAB`: menos realistas de lo pedido.
 - En un deslizador con valores de texto («verde», «no hay») la palabra no cabe en la perilla.
 - En computador (1024 × 768) algunos pasos con predicción son más altos que la pantalla.
 - Cifras ilustrativas, no medidas: constantes de enfriamiento, 720 en Coulomb, ×10 de bioacumulación, curvas de glucosa.
 - Las cajas negra, gris y blanca de `energia-cajas` llevan su color escrito (tienen que verse iguales en los dos temas).
 - Las explicaciones nuevas no tienen voz y los libros dibujados no las conocen.
+
+## Biología real (mismo día)
+
+El usuario pidió primero la biología realista. Kit **`BIO`** (`js/explora-bio.js`, después de `explora-lab.js`; pruebas
+`tests/bio.test.js`): 36 ilustraciones naturalistas por código, con anatomía reconocible, colores naturales, volumen y
+sombra de contacto, centradas en (0, 0) y mirando a la derecha en una caja de unos 44 × 34. `BIO.<nombre>(variante)` y
+`BIO.en(x, y, s, nombre, variante)`.
+
+- Plantas y hongos: pasto, mata, alga, arbol, hoja, flor (cinco colores), tomate (tres), hongo.
+- Pequeños: saltamontes (verde, pardo), grillo, hormiga, garrapata, abeja, bacteria, lombriz, caracol (cinco conchas).
+- Vertebrados: pez (seis colores, con patas), rana, anfibio, culebra, garza, rapaz, pajaro, raton, cuy, chiguiro, hipo,
+  vaca, liebre (blanca, parda), persona. Cosas: sol, nube, gota, piedra, termo, fuego.
+
+Ecosistemas y Herencia ya dibujan con él (sus bancos de figuras son delegados finos). Cada figura va en un grupo
+`data-bio` y `VIVA` la hace entrar entera, no pieza por pieza. **Un ser vivo nuevo en una lección de biología = una figura
+de `BIO`**, no una silueta de un tono. Es vectorial con volumen, no fotografía; a escala menor que 1 la bacteria y el
+saltamontes casi no se distinguen, y las patas de chigüiro, hipopótamo y vaca son algo rígidas.
