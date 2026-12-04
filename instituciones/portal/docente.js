@@ -1,13 +1,14 @@
 // Docente responsable de un componente del Preicfes (spec 2026-11-25-docente-responsable): su componente, cada estudiante, simulacros
 // y avisos; y, para el gestor, quién responde por cada componente. Va antes de portal.js, que pone los ayudantes ($, esc, D, api…).
 // La base (función docencia) decide qué ve cada quien; aquí solo se pinta.
-let X = null, B = null, vivo = 0;
+let X = null, B = null, vivo = 0, DG = new Map();   // DG: diagnóstico de entrada de cada estudiante
 const K = { comp: '', grupo: '', modo: 'lista', orden: 'atencion' }, det = new Map();   // det: simulacros ya abiertos
 const doc = async (a, p = {}) => { if (DEMO) return (await demo)(`doc:${a}`, p); const { data, error } = await sb.rpc('docencia', { p_accion: a, p: INST ? { ...p, institucion: INST } : p }); if (error) throw error; return data; };
 // Sin la migración en la base (o sin Preicfes en el contrato) el portal sigue como antes.
 async function cargaDocencia() {
   if (!D.cursos.some(c => c.id === 'preicfes')) { X = null; return; }
   try { [X, B] = await Promise.all([doc('datos'), BANCO]); } catch (e) { if (!/PGRST202|42883/.test(e.code || '')) throw e; X = null; }
+  DG = new Map(X ? (await diagnosticos()).map(d => [d.estudiante, d]) : []);
   if (!B) X = null;
   // El docente responsable solo ve lo suyo: el Preicfes y las lecciones de sus componentes, en todas las vistas.
   if (X && !gestor() && X.asignaciones.length) {
@@ -90,7 +91,7 @@ function vComponente() {
     ${!c.filas.length ? `<section class="po-vacio">${ico('estudiantes')}<h2>Aún no hay estudiantes con Preicfes aquí</h2><p>${gestor() ? 'Asígnales el curso Preicfes en Estudiantes.' : 'Pídele al gestor que los registre en tus grupos.'}</p></section>` : `
     ${abiertos.map(s => { const t = tocaA(s).filter(e => ids.has(e.id)).length, k = resu(s).filter(r => r[2] === 1 && ids.has(r[1])).length; return `<a class="pd-vivo" href="#simulacro/${s.id}"><span class="pd-punto" aria-hidden="true"></span><span><b>${esc(s.titulo)}</b> está abierto hasta el ${hora(s.cierra)}</span><b>${k} de ${t}</b></a>`; }).join('')}
     <div class="bi-kpis">${biKpi({ t: 'Avance del grupo', v: pc(c.prom), sub: `${c.filas.length} estudiantes · ${c.entraron} ya entraron`, ico: 'copa', col: 'var(--z4)' })}${biKpi({ t: 'Estudiaron (28 días)', v: `${c.activos}<small> de ${c.filas.length}</small>`, d: biDelta(c.activos, c.activosAntes), sub: `${Math.round(c.min / c.filas.length)} min por estudiante, en todo Zuka`, ico: 'usuarios', col: 'var(--z1)' })}${biKpi({ t: 'Promedio en simulacros', v: conNota.length ? prom(conNota.map(x => x.nota)) : '—', sub: conNota.length ? `${plural(conNota.length, 'simulacro', 'simulacros')}, sobre 100` : 'Aún no hay', ico: 'meta', col: 'var(--z2)' })}${biKpi({ t: 'Necesitan atención', v: al.length, sub: 'hoy', ico: 'alerta', col: '#f59e0b' })}</div>
-    ${saber ? sbTablero(saber) : ''}${biComp(c, zs)}${salonH(zs)}
+    ${saber ? sbTablero(saber) : ''}${biComp(c, zs)}${salonH(zs)}${diagCompH(comp, c.filas)}
     <div class="pn-dash"><section class="pn-card"><div class="pn-head"><h2>Cómo van en los simulacros</h2></div>${conNota.length ? `<ol class="pd-col">${conNota.slice(-8).map(x => `<li><a href="#simulacro/${x.s.id}" aria-label="${esc(x.s.titulo)}: promedio ${x.nota}, ${x.k} de ${x.n} lo presentaron"><i style="--h:${x.nota}%"><b>${x.nota}</b><s class="${nivel(x.nota)}"></s></i><span>${esc(x.s.titulo)}</span><small>${x.k} de ${x.n}</small></a></li>`).join('')}</ol>` : '<p class="pn-count">Asigna el primero para saber de dónde parten.</p>'}</section>
       <section class="pn-card po-ayuda"><div class="pn-head"><h2>Atención hoy</h2><span class="pn-count">${al.length}</span></div>${al.length ? `<ul>${al.slice(0, 6).map(x => `<li>${avatar(x.e.nombre)}<span><a href="#alumno/${x.e.id}">${esc(x.e.nombre)}</a><small>${esc(x.e.grupo)} · ${esc(x.por.t)}</small></span></li>`).join('')}</ul>${al.length > 6 ? '<button class="link-btn" type="button" data-todos>Ver todos en la lista</button>' : ''}` : '<p class="pn-count">Todos van bien.</p>'}</section></div>
     <section class="pn-card"><div class="pn-head"><h2>Avance por mundo</h2><span class="pn-count">Toca uno para ver quién falta</span></div>${constelaH(ms, av)}</section>
@@ -125,6 +126,48 @@ function dlgMundo(m, c, comp) {
   });
 }
 
+// ---------- diagnóstico de entrada (spec 2026-12-03-diagnostico-preicfes) ----------
+// Lo presenta el estudiante en la app al entrar al Preicfes; sin la migración en la base, el portal sigue como antes.
+async function diagnosticos() {
+  try { if (DEMO) return await (await demo)('doc:diagnosticos', {}); const { data, error } = await sb.rpc('diagnosticos_ver', { p: INST ? { institucion: INST } : {} }); if (error) throw error; return data || []; }
+  catch (e) { if (!/PGRST202|42883/.test(e.code || '')) console.warn('diagnósticos', e.message); return []; }
+}
+const DG_RITMO = { agil: 'Ágil y preciso', pausado: 'Preciso pero pausado', impulsivo: 'Rápido pero impreciso', bases: 'Necesita bases', equilibrado: 'A buen ritmo' };
+const DG_RUTA = { bases: 'Bases', nucleo: 'Núcleo', mixta: 'Núcleo y profundización', profundiza: 'Profundización' };
+const DG_COMP = { interpretacion: 'Interpretación y representación', formulacion: 'Formulación y ejecución', argumentacion: 'Argumentación', local: 'Contenidos locales', global: 'Sentido global', evaluar: 'Reflexionar y evaluar', pensamiento: 'Pensamiento social', perspectivas: 'Análisis de perspectivas', sistemico: 'Pensamiento sistémico', uso: 'Uso del conocimiento', explicacion: 'Explicación de fenómenos', indagacion: 'Indagación', lexico: 'Léxico', comunicacion: 'Comunicación', lectura: 'Lectura de textos' };
+const DG_NIV = ['', 'Nivel 1 · necesita bases', 'Nivel 2 · núcleo', 'Nivel 3 · núcleo y profundización', 'Nivel 4 · profundización'];
+// Lo escribe el estudiante desde su app: aquí todo se vuelve número o texto escapado, y lo que no tiene forma se descarta.
+const dgN = v => (Number.isFinite(+v) ? Math.round(+v) : null), dgT = (o, k) => (Object.hasOwn(o, k) ? o[k] : '—');
+function dgLimpia(p) {
+  if (!p || typeof p !== 'object') return null;
+  const nivel = dgN(p.nivel); if (!(nivel >= 1 && nivel <= 4)) return null;
+  const comp = Object.entries(p.comp && typeof p.comp === 'object' ? p.comp : {}).filter(([, v]) => Array.isArray(v) && v.length === 2 && v.every(x => dgN(x) != null)).map(([k, v]) => [k, dgN(v[0]), dgN(v[1])]);
+  const fallos = Object.entries(p.fallos && typeof p.fallos === 'object' ? p.fallos : {}).filter(([, v]) => dgN(v) != null).map(([k, v]) => [k, dgN(v)]);
+  return { nivel, puntaje: dgN(p.puntaje) ?? 0, lo: dgN(p.lo) ?? 0, hi: dgN(p.hi) ?? 0, etiqueta: String(p.etiqueta || `Nivel ${nivel}`), confiable: p.confiable !== false, ruta: dgT(DG_RUTA, p.ruta), ritmo: dgT(DG_RITMO, p.ritmo), comp, fallos, at: p.at };
+}
+const dgDe = (id, comp) => dgLimpia(DG.get(id)?.resumen?.pruebas?.[comp]);
+// En el componente: cuántos hay en cada nivel y quiénes, para armar grupos de trabajo.
+function diagCompH(comp, filas) {
+  const xs = filas.map(e => ({ e, p: dgDe(e.id, comp) })), con = xs.filter(x => x.p), dudosos = con.filter(x => !x.p.confiable);
+  if (!filas.length) return '';
+  const fila = n => { const ys = con.filter(x => x.p.nivel === n).sort((a, b) => a.p.puntaje - b.p.puntaje); return `<li><div class="pd-dgn"><span class="pd-nota n${n}">${ys.length}</span><b>${DG_NIV[n]}</b>${barra(con.length ? ys.length / con.length : 0, `n${n}`)}</div>${ys.length ? `<p class="pd-dgq">${ys.map(x => `<a href="#alumno/${x.e.id}">${esc(x.e.nombre)}</a> <small>${x.p.etiqueta === `Nivel ${n}` ? x.p.puntaje : `${esc(x.p.etiqueta)} · ${x.p.puntaje}`}${x.p.confiable ? '' : ' · poco confiable'}</small>`).join(', ')}</p>` : ''}</li>`; };
+  return `<section class="pn-card pd-dg"><div class="pn-head"><h2>Diagnóstico de entrada</h2><span class="pn-count">${con.length} de ${filas.length} lo presentaron</span></div>
+    ${con.length ? `<ul class="pd-dgl">${[1, 2, 3, 4].map(fila).join('')}</ul><p class="pn-count">Úsalo para armar grupos: el nivel 1 empieza por los mundos de base; el 4 va a profundización y simulacros.${dudosos.length ? ` ${plural(dudosos.length, 'resultado sale', 'resultados salen')} poco confiable${dudosos.length === 1 ? '' : 's'} (respondió muy rápido o al azar): pídeles repetir esa sección.` : ''}</p>${con.length < filas.length ? `<p class="pn-count">Faltan: ${xs.filter(x => !x.p).map(x => esc(x.e.nombre)).join(', ')}.</p>` : ''}`
+      : '<p class="pn-count">Aún nadie lo presenta. Al entrar al Preicfes en la app, cada estudiante encuentra su diagnóstico de entrada: 12 preguntas por prueba, sin reloj.</p>'}</section>`;
+}
+// En la ficha: su nivel, su ruta, su ritmo y sus competencias en este componente, y su perfil en las cinco pruebas.
+function diagAlumnoH(id, comp) {
+  const d = DG.get(id), r = d?.resumen, p = dgDe(id, comp), ent = dgLimpia(d?.entrada?.[comp]), gl = dgN(r?.global);
+  if (!r) return `<section class="pn-card pd-dg"><h2>Diagnóstico de entrada</h2><p class="pn-count">Aún no lo presenta.</p></section>`;
+  const otras = ['lectura', 'matematicas', 'sociales', 'ciencias', 'ingles'].map(k => [k, dgDe(id, k)]).filter(([, x]) => x), nom = k => cNombre(k), pf = r.perfil && typeof r.perfil === 'object' ? r.perfil : {};
+  return `<section class="pn-card pd-dg"><div class="pn-head"><h2>Diagnóstico de entrada</h2>${gl != null ? `<span class="pn-count">Global estimado <b>${gl}</b> de 500</span>` : ''}</div>
+    ${p ? `<div class="pd-dgh"><span class="pd-nota n${p.nivel}">${esc(p.etiqueta)}</span><div><p><b>${p.puntaje}</b> de 100, entre ${p.lo} y ${p.hi}${ent && ent.at !== p.at ? ` · al entrar: ${ent.puntaje}` : ''}${p.confiable ? '' : ' · <span class="po-mal">poco confiable</span>'}</p><p>Ruta: <b>${esc(p.ruta)}</b> · Ritmo: <b>${esc(p.ritmo)}</b></p></div></div>
+      <ul class="pd-temas">${p.comp.map(([k, ok, n]) => `<li><span><b>${esc(dgT(DG_COMP, k))}</b><small>${ok} de ${n}</small></span>${barra(n ? ok / n : 0)}<b>${n ? pc(ok / n) : '—'}</b></li>`).join('')}</ul>
+      ${p.fallos.length ? `<p class="pn-count">Para reforzar: ${[...p.fallos].sort((a, b) => b[1] - a[1]).map(([m]) => esc(mundoN(m))).join(', ')}.</p>` : ''}` : `<p class="pn-count">Aún no presenta la sección de ${esc(nom(comp))}.</p>`}
+    ${otras.length ? `<p class="pn-count">En las demás: ${otras.filter(([k]) => k !== comp).map(([k, x]) => `${esc(nom(k))} ${esc(x.etiqueta)}`).join(' · ') || '—'}.</p>` : ''}
+    <p class="pn-count">${pf.grado ? `Grado ${pf.grado === 'egresado' ? 'terminado' : esc(pf.grado)}` : ''}${/^\d{4}-\d{2}$/.test(pf.examen || '') ? ` · examen en ${esc(new Date(`${pf.examen}-15T12:00:00Z`).toLocaleDateString('es-CO', { month: 'long', year: 'numeric', timeZone: 'UTC' }))}` : ''}${dgN(pf.horas) ? ` · ${dgN(pf.horas)} h por semana` : ''}${dgN(pf.meta) ? ` · meta ${dgN(pf.meta)}` : ''}</p></section>`;
+}
+
 // ---------- un estudiante en el componente ----------
 const OBS = { nota: 'Nota', logro: 'Logro', compromiso: 'Compromiso', llamada: 'Hablé con su familia' };
 async function vAlumno(id) {
@@ -141,7 +184,7 @@ async function vAlumno(id) {
     <div class="pd-acciones">${vig() ? '<button class="btn main" type="button" data-ob>Escribir observación</button><button class="btn ghost" type="button" data-av>Enviarle un aviso</button>' : ''}<button class="btn ghost" type="button" data-inf>Informe para la familia</button></div>
     ${e.alerta ? `<p class="po-aviso mal">${e.alerta.t}.</p>` : ''}
     <div class="po-kpis"><section class="pn-card po-cupos">${aro(e.avance, pc(e.avance), 'de avance')}<div><p><b>${e.hechas}</b> de ${e.total} lecciones</p><p>Su grupo: <b>${pc(c.prom)}</b></p></div></section><section class="pn-card po-k"><span>Promedio en simulacros</span><b>${pr ?? '—'}</b><em>${ns.length ? plural(ns.length, 'presentado', 'presentados') : 'Aún no presenta'}${fa ? `, faltó a ${fa}` : ''}</em></section><section class="pn-card po-k"><span>Tiempo (28 días)</span><b>${e.min}<small> min</small></b><em>${plural(e.dias || 0, 'día', 'días')}, en todo Zuka</em></section><section class="pn-card po-k"><span>Aciertos en ejercicios</span><b>${e.aciertos == null ? '—' : `${e.aciertos} %`}</b><em>en todo Zuka</em></section></div>
-    ${SB ? sbPerfilH(id, cs.map(x => x.id), e.nombre) : ''}
+    ${SB ? sbPerfilH(id, cs.map(x => x.id), e.nombre) : ''}${diagAlumnoH(id, comp)}
     <div class="pn-dash"><section class="pn-card"><h2>Simulacros</h2>${ns.length ? `<div class="pd-ley2"><span><i class="yo"></i>${esc(e.nombre.split(' ')[0])}</span><span><i class="gr"></i>Promedio de todos</span></div><ul class="pd-comp">${[...ns].reverse().map(x => { const m = media(x.s); return `<li><a href="#simulacro/${x.s.id}"><span><b>${esc(x.s.titulo)}</b><small>${hora(x.s.cierra)} · ${mmss(x.r[4])}${x.r[5] ? ` · salió ${plural(x.r[5], 'vez', 'veces')}` : ''}</small></span><span class="pd-par" role="img" aria-label="${x.nota} frente a ${m} en promedio"><i class="yo" style="width:${x.nota}%"></i><i class="gr" style="width:${m}%"></i></span><b>${x.nota}</b></a></li>`; }).join('')}</ul>` : '<p class="pn-count">Cuando presente uno, aquí se compara con el promedio.</p>'}<h2>Por tema</h2><div data-tema>${ns.length ? skFilas(3) : '<p class="pn-count">Sale de sus simulacros.</p>'}</div></section>
       <section class="pn-card"><h2>Observaciones</h2>${obs.length ? `<ul class="pd-obs">${obs.map(o => `<li><p><b>${OBS[o.tipo]}</b>${gestor() ? ` · ${esc(cNombre(o.componente))}` : ''}</p><p>${esc(o.texto)}</p><p class="pn-count">${esc(o.autor)} · ${hora(o.en)}${o.mia ? ` · <button class="link-btn" type="button" data-bo="${o.id}">Borrar</button>` : ''}</p></li>`).join('')}</ul>` : '<p class="pn-count">Sin observaciones. El estudiante no las ve.</p>'}<h2>Metas</h2>${metas.length ? `<ul class="po-grupos">${metas.map(({ m, n }) => `<li><div><span><b>${esc(m.titulo)}</b><small>hasta el ${fecha(m.hasta)}</small></span>${barra(n / m.lecciones.length)}<b>${n}/${m.lecciones.length}</b></div></li>`).join('')}</ul>` : '<p class="pn-count">Sin metas en este componente.</p>'}</section></div>
     <section class="pn-card"><h2>Su perfil por mundo</h2>${radarH(cc.mundos.filter(m => !m.extra).map(m => { const ls = D.lecciones.filter(l => m.lecciones.includes(l.id)), f = x => (ls.length ? ls.filter(l => c.hechas.get(x.id)?.has(l.id)).length / ls.length : 0); return { t: m.nombre, a: f(e), g: g.reduce((t, x) => t + f(x), 0) / g.length }; }), e.nombre.split(' ')[0])}</section>

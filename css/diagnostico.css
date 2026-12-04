@@ -1,0 +1,63 @@
+/* Diagnóstico de entrada del Preicfes (spec 2026-12-03-diagnostico-preicfes) */
+.dg-card { --n1: var(--bad); --n2: var(--gold); --n3: var(--brand); --n4: var(--ok); border: 1px solid color-mix(in srgb, var(--brand) 45%, var(--line)); border-radius: 18px; padding: 16px; margin: 0 0 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--brand) 9%, var(--card)), var(--card) 60%); }
+.dg-card header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.dg-card h2 { font-family: var(--display); font-weight: 500; font-size: 21px; margin: 2px 0 0; line-height: 1.2; }
+.dg-p { color: var(--mute); font-size: 14.5px; line-height: 1.5; margin: 8px 0 12px; }
+.dg-gl { font-family: var(--display); font-weight: 500; font-size: 34px; line-height: 1; text-align: right; color: var(--brand); }
+.dg-gl small { display: block; font-family: inherit; font-size: 12px; color: var(--mute); margin-top: 4px; }
+.dg-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+.dg-chip { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.dg-chip small { color: var(--mute); font-size: 12.5px; }
+.dg-chip.ok { border-color: color-mix(in srgb, var(--ok) 55%, var(--line)); } .dg-chip.ok small { color: var(--ok-ink); }
+.dg-chip.cur { border-color: var(--brand); } .dg-chip.cur small { color: var(--brand); }
+.dg-acc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; } .dg-acc .btn { flex: 1 1 200px; }
+.dg-niv { display: grid; gap: 6px; margin-top: 12px; }
+.dg-niv button { min-height: 44px; display: grid; grid-template-columns: minmax(0, 9.5em) minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; padding: 6px 2px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.dg-niv b { font-weight: 600; text-align: right; font-size: 13.5px; }
+.dg-bar { display: block; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.dg-bar s { display: block; height: 100%; border-radius: inherit; background: var(--brand); text-decoration: none; }
+.dg-bar.n1 s { background: var(--n1, var(--bad)); } .dg-bar.n2 s { background: var(--n2, var(--gold)); } .dg-bar.n3 s { background: var(--n3, var(--brand)); } .dg-bar.n4 s { background: var(--n4, var(--ok)); }
+
+/* presentación */
+.dg .dg-n { color: var(--mute); font-size: 14px; white-space: nowrap; }
+.dg-prog { height: 3px; background: color-mix(in srgb, var(--ink) 8%, transparent); } .dg-prog i { display: block; height: 100%; background: var(--brand); transition: width .3s; }
+.simu-ops .dg-nose { display: block; margin-top: 2px; width: 100%; text-align: center; padding: 12px; border-radius: 14px; border: 1.5px dashed var(--line); background: none; color: var(--mute); font: inherit; font-size: 15.5px; cursor: pointer; }
+.simu-ops .dg-nose[aria-checked="true"] { border-style: solid; border-color: var(--ink); color: var(--ink); background: color-mix(in srgb, var(--ink) 7%, var(--card)); }
+.dg-nose:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* resultados e informe */
+.dg-rev { --n1: var(--bad); --n2: var(--gold); --n3: var(--brand); --n4: var(--ok); }
+.dg-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; margin-bottom: 18px; }
+.dg-head p { margin: 4px 0; line-height: 1.5; }
+.dg-nivel { display: grid; place-items: center; text-align: center; min-width: 108px; padding: 14px 10px; border-radius: 18px; border: 1.5px solid var(--brand); }
+.dg-nivel small { color: var(--mute); font-size: 12.5px; } .dg-nivel b { font-family: var(--display); font-weight: 500; font-size: 30px; line-height: 1.1; }
+.dg-nivel.n1 { border-color: var(--n1); } .dg-nivel.n2 { border-color: var(--n2); } .dg-nivel.n3 { border-color: var(--n3); } .dg-nivel.n4 { border-color: var(--n4); }
+.dg-pt b { font-family: var(--display); font-size: 24px; font-weight: 500; } .dg-pt small { color: var(--mute); font-size: 13px; display: block; }
+.dg-sig { color: var(--mute); font-size: 14.5px; }
+.dg-comp { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.dg-comp li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 34%) 4em; gap: 10px; align-items: center; font-size: 14.5px; }
+.dg-comp b { text-align: right; font-weight: 600; font-size: 13.5px; }
+.dg-nota { color: var(--mute); font-size: 13px; line-height: 1.45; }
+.dg-dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; } .dg-dos h3 { margin-top: 0; } .dg-dos p { line-height: 1.5; margin: 4px 0; }
+.dg-alerta { padding: 10px 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--bad) 50%, var(--line)); background: color-mix(in srgb, var(--bad) 8%, var(--card)); color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+.dg-mal { color: var(--bad-ink); }
+.dg-tw { max-width: 100%; overflow-x: auto; }
+.dg-tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.dg-tabla th, .dg-tabla td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dg-tabla thead th { color: var(--mute); font-weight: 500; font-size: 12.5px; }
+.dg-tabla small { color: var(--mute); }
+.dg-pill { display: inline-block; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--line); font-size: 13px; white-space: nowrap; }
+.dg-pill.n1 { border-color: var(--n1); } .dg-pill.n2 { border-color: var(--n2); } .dg-pill.n3 { border-color: var(--n3); } .dg-pill.n4 { border-color: var(--n4); }
+.dg-rutas { padding-left: 18px; line-height: 1.5; font-size: 14.5px; } .dg-rutas li { margin: 4px 0; }
+.dg-sem { list-style: none; padding: 0; display: grid; gap: 8px; }
+.dg-sem details { border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; background: var(--card); }
+.dg-sem summary { cursor: pointer; font-weight: 600; } .dg-sem summary small { color: var(--mute); font-weight: 400; margin-left: 6px; }
+.dg-sem ul { padding-left: 16px; margin: 8px 0 2px; font-size: 14.5px; line-height: 1.6; } .dg-sem ul small { color: var(--mute); }
+.dg-perfil .dg-l { margin: 14px 0 6px; font-weight: 600; font-size: 15px; } .dg-perfil .dg-l small { color: var(--mute); font-weight: 400; }
+.dg-op { display: flex; flex-wrap: wrap; gap: 6px; }
+.dg-op button { min-height: 44px; padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14.5px; cursor: pointer; }
+.dg-op [aria-checked="true"] { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 14%, var(--card)); }
+.dg-sel { width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
+.dg-perfil .btn.main { margin-top: 18px; }
+.dg-pie { display: flex; gap: 8px; } .dg-pie .btn { flex: 1; }
+@media (max-width: 420px) { .dg-head { grid-template-columns: 1fr; } .dg-nivel { justify-self: start; } .dg-niv button { grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr) 3.8em; font-size: 13.5px; } .dg-tabla { font-size: 13px; } .dg-tabla :is(th, td):nth-child(4) { display: none; } }

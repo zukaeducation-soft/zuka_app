@@ -20,6 +20,9 @@ niveles, comparativo por curso, horarios de uso, alertas y ranking.
 
 ## Prueba diagnóstica (`icf-diag`, `js/diagnostico-icf.js`)
 
+> **Reemplazada el 2026-12-03** por el diagnóstico de entrada (spec `2026-12-03-diagnostico-preicfes`): prueba adaptativa de 12
+> preguntas por prueba, con ruta y plan. Sus puntajes siguen llegando a `S.simIcf['icf-diag']`, así que el panel no cambia.
+
 - Cinco áreas de **8 preguntas A–D originales**, dos por nivel de dificultad, **12 minutos por área** (una hora; se puede hacer por
   partes). Usa el motor de los simulacros.
 - **Un solo intento** por área (es la línea de partida); después solo se revisa.

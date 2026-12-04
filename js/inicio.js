@@ -123,7 +123,7 @@ function renderHome() {
       <button class="btn brand sm" data-install>Instalar</button>
       <button class="icon-btn" data-hide-install aria-label="Ocultar">${ICON.x}</button>
     </section>` : ''}
-    ${simDiagInicioHTML()}${simulacrosHTML()}${metasHTML()}
+    ${diagIcfInicioHTML()}${simulacrosHTML()}${metasHTML()}
     <section class="hm-cursos"><div class="hm-fila"><h2 class="home-h2">Cursos</h2><div class="hm-filtros" role="group" aria-label="Filtrar cursos">${HM_FILTROS.filter(f => cursosVisibles().some(c => hmPasa(c, f[0]))).map(f => `<button type="button" data-hm="${f[0]}" aria-pressed="${f[0] === hmFiltro}">${f[1]}</button>`).join('')}</div></div>
       <div class="home-courses"></div></section>
     ${hmSigueHTML(mine)}

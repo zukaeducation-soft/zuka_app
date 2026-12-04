@@ -47,7 +47,7 @@ const DATOS = [
   ['geo', /^js\/courses\/(geometria|vectorial)/],
   ['euc', /^js\/courses\/euclidiana/],
   ['preuda', /^js\/courses\/preuda/],
-  ['preicfes', /^js\/courses\/preicfes/],
+  ['preicfes', /^js\/(courses\/preicfes|diagnostico-icf-)/],   // con las preguntas del diagnóstico de entrada
 ];
 // Cursos que viven en los archivos de otro y comparten su paquete de datos: Aritmética se reparte desde Álgebra
 // (js/curso-aritmetica.js).

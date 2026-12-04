@@ -4,7 +4,7 @@
 
 const ESTADO_MAPAS = ['saved', 'likes', 'watched', 'guides'];
 const ESTADO_CAMPOS = ['reinicio', 'name', 'xp', 'correct', 'answered', 'streak', 'maxStreak', 'lastDay', 'goal', 'course', 'lastLesson', 'misCursos', 'libros',
-  'today', 'tourDone', 'carne', 'days', 'exams', 'gym', 'simIcf', ...ESTADO_MAPAS];
+  'today', 'tourDone', 'carne', 'days', 'exams', 'gym', 'simIcf', 'diagIcf', ...ESTADO_MAPAS];
 
 const estadoToma = s => Object.fromEntries(ESTADO_CAMPOS.filter(k => s[k] !== undefined && s[k] !== null).map(k => [k, s[k]]));
 
@@ -37,13 +37,28 @@ function estadoSimulacros(a, b) {
   })));
   return r;
 }
+// Diagnóstico de entrada (S.diagIcf, spec 2026-12-03-diagnostico-preicfes): también es un registro. Por prueba queda el resultado
+// más nuevo; de cada sección a medias, la que lleva más respuestas; de la entrada, la más vieja. Un estado vacío (lo crea pintar la
+// tarjeta) nunca borra el del otro dispositivo. Pura.
+function estadoDiag(a, b) {
+  if (!a || !b) return a || b;
+  const r = { ...b, ...a, pruebas: {}, curso: {}, entrada: {} };
+  for (const x of [b, a]) {
+    for (const [k, v] of Object.entries(x.pruebas || {})) if (v && (!r.pruebas[k] || (v.at || 0) >= (r.pruebas[k].at || 0))) r.pruebas[k] = v;
+    for (const [k, v] of Object.entries(x.entrada || {})) if (v && (!r.entrada[k] || (v.at || 0) < (r.entrada[k].at || 0))) r.entrada[k] = v;
+  }
+  for (const x of [b, a]) for (const [k, v] of Object.entries(x.curso || {})) if (v && (v.resp || []).length >= (r.curso[k]?.resp || []).length) r.curso[k] = v;
+  r.perfil = a.perfil || b.perfil; r.invitado = !!(a.invitado || b.invitado);
+  if (!r.perfil) delete r.perfil;
+  return r;
+}
 // `local` manda en las preferencias; en lo ganado, lo mejor de los dos. Si uno reinició su progreso después, manda ese.
 // Pura.
 function estadoMezcla(local, nube) {
   // Solo los campos de hoy: lo que guardó una versión vieja (p. ej. `tutorias`, que ya vive en la base) no vuelve.
   const solo = x => Object.fromEntries(ESTADO_CAMPOS.filter(k => x && x[k] !== undefined).map(k => [k, x[k]]));
   const a = solo(local), b = solo(nube);
-  const sim = a.simIcf || b.simIcf ? { simIcf: estadoSimulacros(a.simIcf, b.simIcf) } : {};
+  const sim = { ...(a.simIcf || b.simIcf ? { simIcf: estadoSimulacros(a.simIcf, b.simIcf) } : {}), ...(a.diagIcf || b.diagIcf ? { diagIcf: estadoDiag(a.diagIcf, b.diagIcf) } : {}) };
   if ((a.reinicio || 0) !== (b.reinicio || 0) && nube && local) return { ...((a.reinicio || 0) > (b.reinicio || 0) ? a : b), ...sim };
   const r = { ...b, ...a, ...sim };
   const max = k => { const v = Math.max(Number(a[k]) || 0, Number(b[k]) || 0); if (a[k] !== undefined || b[k] !== undefined) r[k] = v; };

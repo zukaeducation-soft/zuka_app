@@ -449,8 +449,8 @@ Spec `2026-11-25-instituciones`, pruebas `tests/instituciones.test.js`. `/instit
 
 Spec `2026-11-30-tamizaje-saber11`, pruebas `tests/saber11.test.js`. `js/saber11.js` (app y portal): escala 0–100 y global 0–500,
 niveles por prueba (`SABER_CORTES`; los de Inglés no están confirmados en un documento del Icfes), promedio nacional 2025 (se cambia
-con la fila `saber11_nacional` de `ajustes`) y `saberRadar`. Prueba diagnóstica `PI_DIAG` (`js/diagnostico-icf.js`: 8 preguntas por
-área, un intento, sin candado). `S.simIcf` sube en `estado_app`; el colegio ve el **primer intento**. Portal:
+con la fila `saber11_nacional` de `ajustes`) y `saberRadar`. La prueba diagnóstica de 8 preguntas por área que había aquí **la
+reemplazó el 2026-12-03 el diagnóstico de entrada** (ver abajo), que sigue escribiendo en `S.simIcf['icf-diag']` para estas gráficas. `S.simIcf` sube en `estado_app`; el colegio ve el **primer intento**. Portal:
 `instituciones/portal/saber.js` (radar por estudiante, evolución, niveles, comparativo, horarios, alertas y ranking; el docente
 solo sus componentes) sobre la función `inst_saber` (migración `20261130000003_saber11.sql`, **aplicada el 2026-11-30**; las
 horas de uso se anotan desde ese día).
@@ -464,6 +464,8 @@ Desde 1000 px la app va con `zoom` en `body` (0.8 desde 1200 px; la landing no; 
 - **Sin avisos en vivo en las evaluaciones** (`tests/velo-examen.test.js`): `velo(ok)` y `VELO.on` (kit.js) callan la comprobación mientras se dibuja con `data-examen`; un juego nuevo por rondas pone `ok = velo(ok);` antes de `roundsGame`, y su texto neutro no debe decir que está mal (`VELO.on ? …`).
 
 - **Simulacros del Preicfes del estudiante** (spec `2026-11-26-simulacros-preicfes`, pruebas `tests/simulacros-icf.test.js`): en la pantalla del curso, cinco pruebas de 24 preguntas A–D nuevas por simulacro, reloj de 48 min por prueba, revisión explicada y global de 0 a 500. Motor `js/simulacros-icf.js`, datos `js/simulacro-icf-N.js`. Distintos de los que asigna el docente (`js/simulacros.js`).
+
+- **Diagnóstico de entrada del Preicfes** (spec `2026-12-03-diagnostico-preicfes`, pruebas `tests/diagnostico-icf.test.js`): tarjeta arriba de los componentes del curso. Por prueba, multietapa de 12 preguntas (enrutadora `e` de 6; con 0–3 aciertos módulo `b`, con 4–6 `a`), Rasch/EAP → puntaje 0–100 con intervalo, nivel con los cortes del examen, competencias, confiabilidad (muy rápidas o misma letra), ritmo y ruta (`bases`, `nucleo`, `mixta`, `profundiza`); con las cinco, global y plan semanal hasta el mes del examen. Motor y pantallas `js/diagnostico-icf.js` (estado `S.diagIcf`, en `ESTADO_CAMPOS`), bancos `js/diagnostico-icf-<prueba>.js` (`PI_DIAG.<prueba>`, 18 preguntas escritas solo para esto, correcta primero, que no sea la más larga en más de 5), estilos `css/diagnostico.css`. El resumen sin respuestas sube con `diagnostico_guardar` a `inst_diagnosticos` (migración `20261203000001_diagnostico.sql`, valida la forma con `privado.diagnostico_valido`) y el portal lo muestra con `diagnosticos_ver` (ficha del estudiante y niveles del componente; `docente.js` limpia todo con `dgLimpia`). Niveles con la escala de `saber11.js` (`saberNivel`), radar frente al país en el informe y, al terminar cada sección, su puntaje en `S.simIcf['icf-diag']` (`diagAlPanel`: el primer intento queda como partida) para las gráficas de `inst_saber`. Las preguntas van en el paquete de datos del Preicfes (`DATOS` de `tools/empaquetar.js`); `js/carga.js` envuelve `diagAbre` y `diagResultado` para bajarlas antes. Los mundos base aún no están en el curso: las rutas los saltan.
 
 ## Interfaz de la lección
 

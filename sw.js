@@ -8,7 +8,7 @@
 // justo al instalar una versión nueva la app no se queda sin juegos ni fórmulas.
 // Spec: docs/superpowers/specs/2026-11-24-configuracion-rapida-segura.md
 
-const VERSION = 'zuka-v518';
+const VERSION = 'zuka-v519';
 // Los scripts van en paquetes (js/paquetes, los arma tools/empaquetar.js con la lista de index.html). El nombre de cada
 // uno lleva la huella de su contenido, así que nunca cambia: se guardan en su propia caché (PAQUETES), que no se borra
 // al cambiar de versión, y una versión nueva solo baja los que no estaban. ARRANQUE es lo que la página pide al abrir;
@@ -17,15 +17,15 @@ const VERSION = 'zuka-v518';
 // al abrir el curso (y queda guardado para usarlo sin conexión). Al actualizar se renueva el de los cursos que ya estaban,
 // y esa renovación es parte de la instalación: activar sin ella borraría la copia y el curso dejaría de abrir sin conexión.
 // <paquetes> Generado por tools/empaquetar.js: no editar a mano.
-const ARRANQUE = ["js/paquetes/zuka-a1.adc241d647.js","js/paquetes/zuka-a2.8b552236bd.js","js/paquetes/zuka-a3.ef72f77022.js","js/paquetes/zuka-a4.6caab91dc9.js","js/paquetes/zuka-a5.7705474805.js","js/paquetes/zuka-a6.a2dc30818c.js"];
+const ARRANQUE = ["js/paquetes/zuka-a1.adc241d647.js","js/paquetes/zuka-a2.8b552236bd.js","js/paquetes/zuka-a3.ef72f77022.js","js/paquetes/zuka-a4.6991329179.js","js/paquetes/zuka-a5.d6cecb2329.js","js/paquetes/zuka-a6.9e9a398d28.js"];
 const DIFERIDOS = ["js/paquetes/zuka-comun.4f5d7ce97d.js","js/paquetes/zuka-comun2.d98204b89f.js","js/paquetes/zuka-comun3.4d6a17e34b.js","js/paquetes/zuka-comun4.f4ee97260f.js","js/paquetes/zuka-comun5.85b3c654e4.js","js/paquetes/zuka-aritmetica.3df19715a3.js","js/paquetes/zuka-algebra.bc21a30b5d.js","js/paquetes/zuka-trig.40c8618f02.js","js/paquetes/zuka-calc.ad6b9ff729.js","js/paquetes/zuka-geo.49b8864a1b.js","js/paquetes/zuka-euc.8a88ec47dc.js","js/paquetes/zuka-preuda.6cf2d17d29.js","js/paquetes/zuka-preuda2.9bbf66b3da.js","js/paquetes/zuka-preicfes.96e3f81ccb.js","js/paquetes/zuka-preicfes2.294f5ca84b.js","js/paquetes/zuka-preicfes3.01797ec0b0.js","js/paquetes/zuka-preicfes4.e646561d63.js"];
-const DATOS = ["js/paquetes/zuka-d-algebra.8125ab2edc.js","js/paquetes/zuka-d-trig.ce05103a8c.js","js/paquetes/zuka-d-calc.4e2c34fa82.js","js/paquetes/zuka-d-geo.e3c7b6cb5f.js","js/paquetes/zuka-d-euc.57a4efce56.js","js/paquetes/zuka-d-preuda.89769afd1c.js","js/paquetes/zuka-d-preicfes.3e5bd7fa83.js","js/paquetes/zuka-d-otros.4344e2616d.js"];
+const DATOS = ["js/paquetes/zuka-d-algebra.8125ab2edc.js","js/paquetes/zuka-d-trig.ce05103a8c.js","js/paquetes/zuka-d-calc.4e2c34fa82.js","js/paquetes/zuka-d-geo.e3c7b6cb5f.js","js/paquetes/zuka-d-euc.57a4efce56.js","js/paquetes/zuka-d-preuda.89769afd1c.js","js/paquetes/zuka-d-preicfes.691afdc59c.js","js/paquetes/zuka-d-otros.4344e2616d.js"];
 // </paquetes>
 const PAQUETES = 'zuka-paquetes-v1';
 const esPaquete = ruta => /\/js\/paquetes\/zuka-[\w-]+\.[0-9a-f]{10}\.js$/.test(ruta);
 const deCurso = url => (/zuka-(d-[a-z0-9]+)\.[0-9a-f]{10}\.js/.exec(url) || [])[1];
 const SHELL = [
-  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css', 'css/marca-ui.css',
+  './', 'index.html', 'manifest.json', 'css/styles.css', 'css/examen.css', 'css/explora.css', 'css/discontinuo.css', 'css/presentacion.css', 'css/clave.css', 'css/acceso.css', 'css/tienda.css', 'css/escritorio.css', 'css/tutorias.css', 'css/inicio.css', 'css/perfil.css', 'css/marca-ui.css', 'css/diagnostico.css',
   'js/paquetes/lista.js',
   'icons/zuka-color-192.png', 'icons/zuka-color-512.png', 'icons/zuka-color-maskable-512.png', 'icons/zuka-color-apple-180.png', 'icons/zuka-color-favicon-48.png', 'icons/zuka-color-favicon.svg',
   'brand/pago-breb.png', 'brand/libros/1.webp', 'brand/libros/2.webp', 'brand/libros/3.webp', 'brand/libros/4.webp', 'brand/logo-light.svg', 'brand/logo-dark.svg', 'brand/cerebro.svg',

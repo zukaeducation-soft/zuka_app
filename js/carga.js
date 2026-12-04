@@ -167,6 +167,12 @@ if (typeof simIcfAbre === 'function') {   // los simulacros del Preicfes: sus pr
   const abreSimulacro = simIcfAbre;
   simIcfAbre = function () { return CARGA.abre('preicfes', {}, () => abreSimulacro.apply(this, arguments)); };
 }
+// El diagnóstico de entrada: sus preguntas (js/diagnostico-icf-*.js) van con el contenido del Preicfes.
+for (const n of ['diagAbre', 'diagResultado']) {
+  if (typeof globalThis[n] !== 'function') continue;
+  const f = globalThis[n];
+  globalThis[n] = function () { return CARGA.abre('preicfes', {}, () => f.apply(this, arguments)); };
+}
 // Al abrir un curso se baja lo suyo con la pantalla ya pintada: sus lecciones abren en el acto y quedan para usarlas sin
 // conexión. Sin avisos: si falla, lo dirá la lección al abrirla.
 if (typeof renderLearn === 'function') {

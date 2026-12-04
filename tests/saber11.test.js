@@ -52,48 +52,17 @@ test('radar: cinco ejes en el orden de la referencia, una línea por serie y nad
 });
 
 const SOURCE = /icfes|saber 11|saber11|cuadernillo|simulacro|examen de (estado|admisi)|20(1\d|2\d)-[12]|\b20(19|21|22|24|25)\b/i;
-test('diagnóstico: cinco áreas de 8 preguntas originales, 12 minutos cada una', () => {
-  const D = A('PI_DIAG'), C = A('COURSES').find(c => c.id === 'preicfes');
-  assert.equal(D.id, 'icf-diag'); assert.equal(D.minutos, 12); assert.equal(D.diag, true);
-  assert.deepEqual(Object.keys(D.pruebas).sort(), [...PR].sort());
-  const otras = new Set(A('PI_SIMULACROS').flatMap(s => PR.flatMap(p => s.pruebas[p].map(q => q.q))));
-  for (const p of PR) {
-    const L = D.pruebas[p], mundos = new Set(C.units.filter(u => u.block === p).map(u => u.world)), letras = [0, 0, 0, 0];
-    assert.equal(L.length, 8, p);
-    L.forEach((q, i) => {
-      const id = `${p} ${i + 1}`;
-      assert.ok(mundos.has(q.m), `${id}: mundo ${q.m}`);
-      assert.equal(q.o.length, 4, id); assert.equal(new Set(q.o.map(o => o.toLowerCase())).size, 4, `${id}: opciones repetidas`);
-      assert.ok(Number.isInteger(q.r) && q.r >= 0 && q.r < 4, id); letras[q.r]++;
-      assert.ok(q.e.length > 30, `${id}: explicación`);
-      assert.ok(!otras.has(q.q), `${id}: ya está en un simulacro`);
-      if (q.d != null) assert.ok(D.textos[q.d], id);
-      assert.doesNotMatch([q.q, ...q.o, q.e].join(' '), SOURCE, id);
-      // Dos signos de pesos en una misma frase se dibujarían como una fórmula: entre $…$ solo va TeX.
-      for (const t of [q.q, ...q.o, q.e]) for (const m of t.matchAll(/\$([^$]*)\$/g)) assert.match(m[1], /^\\/, `${id}: «${m[0]}»`);
-    });
-    assert.ok(letras.every(n => n >= 1 && n <= 3), `${p}: claves ${letras}`);
-  }
-  assert.equal(A('simIcfDe')('icf-diag'), D);
-  assert.equal(A('simMin')(D, 'lectura'), 12);
+test('el tamizaje viejo de 8 preguntas ya no existe: lo reemplazó el diagnóstico de entrada (spec 2026-12-03)', () => {
+  assert.equal(A('simIcfDe')('icf-diag'), undefined);
+  assert.equal(A('PI_DIAG').id, undefined);
 });
 
-test('diagnóstico: ni el puesto ni el largo delatan la respuesta', () => {
-  const D = A('PI_DIAG'), L = PR.flatMap(p => D.pruebas[p]);
-  assert.equal(new Set(PR.map(p => D.pruebas[p].map(q => q.r).join())).size, 5, 'cada área con su propio orden');
-  assert.ok(new Set(PR.map(p => D.pruebas[p][0].r)).size > 1);
-  const larga = L.filter(q => q.o.every((o, j) => j === q.r || o.length < q.o[q.r].length)).length;
-  assert.ok(larga <= 14, `la correcta es la más larga en ${larga} de 40`);
-});
-
-test('se guarda el primer intento y el diagnóstico no se repite', () => {
+test('se guarda el primer intento de cada simulacro', () => {
   const S = {}; app.S = S; app.save = () => {};
-  const D = A('PI_DIAG'), cal = A('simIcfCalifica'), s = A('PI_SIMULACROS')[0];
+  const cal = A('simIcfCalifica'), s = A('PI_SIMULACROS')[0];
   cal(s, 'lectura', s.pruebas.lectura.map(() => -1)); cal(s, 'lectura', s.pruebas.lectura.map(q => q.r));
   const r = S.simIcf[s.id].lectura;
   assert.equal(r.first.pct, 0); assert.equal(r.last.pct, 100); assert.equal(r.best, 100);
-  cal(D, 'lectura', D.pruebas.lectura.map(q => q.r)); cal(D, 'lectura', D.pruebas.lectura.map(() => -1));
-  assert.equal(S.simIcf['icf-diag'].lectura.last.pct, 100, 'el segundo envío del diagnóstico no cuenta');
   assert.equal(A('simPrimero')(S.simIcf[s.id].lectura).pct, 0);
   assert.equal(A('simPrimero')({ best: 80, last: { pct: 70, at: 5 } }).pct, 70, 'lo guardado antes de este cambio');
 });

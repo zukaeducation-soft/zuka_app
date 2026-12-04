@@ -74,6 +74,7 @@ function demoDocencia(B, D, az, hoy) {
   return { api: async (a, p, doc) => {
     if (a === 'datos') { const suyo = c => !doc || X.asignaciones.some(y => y.gestor === 2 && y.componente === c); return structuredClone({ ...X, asignaciones: X.asignaciones.filter(y => !doc || y.gestor === 2), simulacros: X.simulacros.filter(s => suyo(s.componente)).map(s => ({ ...s, mio: !doc || s.grupos.every(g => X.asignaciones.some(y => y.gestor === 2 && y.componente === s.componente && y.grupo === g)) })), avisos: X.avisos.filter(s => suyo(s.componente)) }); }
     if (a === 'simulacro') return structuredClone(det[p.id]);
+    if (a === 'diagnosticos') return demoDiagnosticos(D, az);
     if (a === 'asignar') { X.asignaciones = X.asignaciones.filter(y => !(y.componente === p.componente && p.grupos.includes(y.grupo))); const g = D.equipo.find(y => y.id === +p.gestor); if (g) { p.grupos.forEach(grupo => X.asignaciones.push({ componente: p.componente, grupo, gestor: g.id, nombre: g.nombre })); if (g.papel === 'docente') g.grupos = [...new Set([...g.grupos, ...p.grupos])]; } }
     if (a === 'simulacro_crear') return { ok: true, id: crea({ ...p, abre: bog(p.abre), cierra: bog(p.cierra) }, D.yo.nombre, true) };
     if (a === 'simulacro_editar') { const s = X.simulacros.find(y => y.id === +p.id); ['titulo', 'muestra'].forEach(c => { if (p[c]) s[c] = p[c]; }); ['abre', 'cierra'].forEach(c => { if (p[c]) s[c] = bog(p[c]); }); }
@@ -83,4 +84,20 @@ function demoDocencia(B, D, az, hoy) {
     if (a === 'aviso_guardar') X.avisos.unshift({ id: Date.now(), grupos: [], estudiante: null, ...p, autor: D.yo.nombre, en: new Date().toISOString(), mio: true }); if (a === 'aviso_borrar') X.avisos = X.avisos.filter(o => o.id !== +p.id);
     return { ok: true };
   } };
+}
+
+// Diagnósticos de entrada de ejemplo (spec 2026-12-03-diagnostico-preicfes): casi todos los de 11.º, con niveles variados.
+function demoDiagnosticos(D, az) {
+  const PR = ['lectura', 'matematicas', 'sociales', 'ciencias', 'ingles'], CP = { matematicas: ['interpretacion', 'formulacion', 'argumentacion'], lectura: ['local', 'global', 'evaluar'], sociales: ['pensamiento', 'perspectivas', 'sistemico'], ciencias: ['uso', 'explicacion', 'indagacion'], ingles: ['lexico', 'comunicacion', 'lectura'] };
+  const MU = { matematicas: ['icf-ma-proporcion', 'icf-ma-datos', 'icf-ma-azar', 'icf-ma-forma'], lectura: ['icf-lc-literal', 'icf-lc-argumento'], sociales: ['icf-sc-constitucion', 'icf-sc-economia'], ciencias: ['icf-cn-indaga', 'icf-cn-movimiento'], ingles: ['icf-en-dialogos', 'icf-en-largo'] };
+  const cortes = { lectura: [35, 50, 65], matematicas: [35, 50, 70], sociales: [40, 55, 70], ciencias: [40, 55, 70] }, RT = ['agil', 'pausado', 'impulsivo', 'bases', 'equilibrado', 'equilibrado'];
+  return D.estudiantes.filter(e => e.activo && e.cursos.includes('preicfes') && az() > 0.15).map(e => {
+    const base = 30 + ((e.id * 37) % 45), pruebas = {};
+    PR.forEach(pr => { const pt = Math.max(5, Math.min(95, Math.round(base + (az() - 0.5) * 30))), k = pr === 'ingles' ? [47, 57, 67].filter(c => pt > c).length : 0;
+      const nivel = pr === 'ingles' ? Math.min(4, k + 1) : 1 + cortes[pr].filter(c => pt > c).length;
+      pruebas[pr] = { puntaje: pt, lo: pt - 9, hi: pt + 9, nivel, etiqueta: pr === 'ingles' ? ['Pre A1', 'A1', 'A2', 'B1'][k] : `Nivel ${nivel}`, ritmo: RT[Math.floor(az() * RT.length)], confiable: az() > 0.1, comp: Object.fromEntries(CP[pr].map(c => { const n = 4; return [c, [Math.min(n, Math.round(n * pt / 100 + (az() - 0.5) * 2)), n]]; })), fallos: Object.fromEntries(MU[pr].filter(() => az() < 0.5).map(m => [m, 1 + Math.floor(az() * 2)])), ruta: ['', 'bases', 'nucleo', 'mixta', 'profundiza'][nivel], mod: nivel >= 3 ? 'a' : 'b', at: Date.now() };
+    });
+    const gl = Math.round(5 * (3 * (pruebas.lectura.puntaje + pruebas.matematicas.puntaje + pruebas.sociales.puntaje + pruebas.ciencias.puntaje) + pruebas.ingles.puntaje) / 13);
+    return { estudiante: e.id, resumen: { v: 1, perfil: { grado: '11', examen: '2027-08', horas: [2, 4, 6, 8][e.id % 4], meta: 0 }, pruebas, global: gl }, entrada: pruebas, en: new Date().toISOString() };
+  });
 }

@@ -88,7 +88,7 @@ async function cargaSaber(p = {}) {
     if (r) SB = { ...r, nacional: saberNacional(r.nacional), u: sbUltimos(r.resultados || []) };
   } catch (e) { if (cambia) throw e; if (!/PGRST202|42883/.test(e.code || '')) console.error(e); }   // sin la migración (o si falla), el portal sigue como antes
 }
-const sbTitulo = prueba => SB.titulos?.[prueba] || (prueba === 'icf-diag' ? 'Prueba diagnóstica' : prueba.replace(/^icf-sim-(\d+)$/, 'Simulacro $1'));
+const sbTitulo = prueba => SB.titulos?.[prueba] || (prueba === 'icf-diag' ? 'Diagnóstico de entrada' : prueba.replace(/^icf-sim-(\d+)$/, 'Simulacro $1'));
 
 // Promedio por área de lo más reciente de estos estudiantes.
 const sbPromedios = gente => Object.fromEntries(SB_TODAS.map(c => [c, sbMedia(gente.map(e => SB.u.get(e.id)?.[c]?.v).filter(v => v != null))]));
