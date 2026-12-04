@@ -36,6 +36,12 @@
 
   XG.juego('parentesis-justo', {
     toks, valor,
+    ensaya: true,
+    errores: [
+      { si: (s, p) => s.a >= 0 && s.b > s.a,
+        dice: (s, p) => `Con el paréntesis ahí la cuenta da ${XG.menos(valor(toks(s, p)))}, y debía dar ${XG.menos(p.meta)}. El paréntesis obliga a hacer primero lo de adentro: piensa qué operación necesitas adelantar para acercarte.`,
+        ej(p) { const g = sol(p), n = numeros(p); for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if ((a !== g.a || b !== g.b) && valor(toks({ a, b }, p)) !== p.meta) return { a, b }; return { a: 0, b: 0 }; } },
+    ],
     ini: () => ({ a: -1, b: -1 }),
     listo: s => s.a >= 0 && s.b > s.a,
     ok: (s, p) => s.a >= 0 && s.b > s.a && valor(toks(s, p)) === p.meta,
@@ -98,10 +104,12 @@
           ui.espera(550, () => { pinta(i); XS.pop(); ui.espera(650, () => { const par = t[i - 2] === '(' && t[i + 2] === ')'; t = aplica(t, i); pinta(-1, par ? i - 2 : i - 1); XS.merge(); paso(); }); });
         })();
       }
-      return ok => {
+      return (ok, prueba) => {
         ui.nota('');
         corre(ui.s, v => {
           if (ok) return ui.nota('Primero el paréntesis; después, lo de afuera.');
+          if (prueba) { ex.classList.remove('done'); ex.querySelectorAll('.new').forEach(x => x.classList.remove('new')); }   // el verde es de la respuesta buena
+          if (prueba) return ui.nota(`Ahí da ${XG.menos(v)}, no ${XG.menos(p.meta)}.`);
           ui.nota(`Ahí da ${XG.menos(v)}. Mira dónde iba.`);
           ui.espera(1500, () => { ex.classList.remove('done'); corre(sol(p), () => {}); });
         });

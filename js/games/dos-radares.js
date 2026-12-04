@@ -1,6 +1,13 @@
 // Dos radares (spec 2026-11-24-ejercicios-explora): cada radar dice a qué distancia está el barco, pero no de qué lado.
 // Se deja el barco donde los dos tienen razón. params = { min, max, desde, radares: [{ v, d }] }   state = { v, movido }
 XG.juego('dos-radares', {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => p.radares.filter(r => Math.abs(s.v - r.v) === r.d).length === 1,
+      dice: 'Ahí un radar tiene razón, pero el otro no. Cada radar deja dos lugares posibles, uno a cada lado suyo: mira el del otro lado.',
+      ej(p) { for (const r of p.radares) for (const v of [r.v - r.d, r.v + r.d]) if (v >= p.min && v <= p.max && p.radares.some(q => Math.abs(v - q.v) !== q.d)) return { v, movido: true }; return { v: p.desde, movido: true }; } },
+    { si: () => true, dice: 'Ahí ningún radar tiene razón. Empieza por uno solo: cuenta sus pasos hacia un lado y hacia el otro, y marca los dos lugares.' },
+  ],
   ini: p => ({ v: p.desde, movido: false }),
   listo: s => !!s.movido,
   ok: (s, p) => p.radares.every(r => Math.abs(s.v - r.v) === r.d),
@@ -9,7 +16,7 @@ XG.juego('dos-radares', {
   monta(stage, p, ui) {
     stage.innerHTML = `<div class="xg-tags">${p.radares.map((r, k) => `<span class="xg-tag r${k}"><i></i>Radar en ${XG.menos(r.v)}: a <b>${r.d}</b> pasos</span>`).join('')}</div><div class="xg-lona"></div>`;
     const R = XG.recta(stage.lastChild, { min: p.min, max: p.max, rotulos: [p.min, 0, p.max, ...p.radares.map(r => r.v)], alto: 190, y: 120 });
-    let c = p.desde, tocado = false, dedo = null, stop = null;
+    let c = ui.s.v, tocado = !!ui.s.movido, dedo = null, stop = null;
     const radar = (r, k) => `<path class="xg-radar r${k}" d="M${R.X(r.v)} ${R.y - 4} l-9 -20 h18 z"/><circle class="xg-radar r${k}" cx="${R.X(r.v)}" cy="${R.y}" r="4.5"/>`;
     R.bajo.innerHTML = p.radares.map(radar).join('');
     R.svg.setAttribute('tabindex', '0'); R.svg.setAttribute('role', 'slider'); R.svg.setAttribute('aria-label', 'Posición del barco'); R.svg.setAttribute('aria-valuemin', p.min); R.svg.setAttribute('aria-valuemax', p.max);
@@ -25,7 +32,11 @@ XG.juego('dos-radares', {
     R.svg.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k || ui.locked) return; e.preventDefault(); e.stopPropagation(); tocado = true; stop?.(); pon(ui.s.v + k); c = ui.s.v; draw(); };
     ui.limpia(() => stop?.());
     draw(); ui.nota('Arrastra el barco. Los radares no dicen de qué lado está.');
-    return ok => {
+    return (ok, prueba) => {
+      if (prueba) {   // primer fallo: solo se miden las distancias desde donde quedó el barco
+        stop?.(); c = ui.s.v; draw(); ui.nota('Estas son las distancias desde donde lo dejaste.');
+        return ui.lee(p.radares.map(r => `$|{${ui.s.v}} - ${XG.par(r.v)}| = ${Math.abs(ui.s.v - r.v)}$`).join(' $\\;$ '));
+      }
       const { v } = GAMES['dos-radares'].solve(p);
       stop?.(); c = ui.s.v; ui.nota('Cada radar marca sus dos lugares.');
       const rama = (r, k, t) => [-1, 1].map(s => {

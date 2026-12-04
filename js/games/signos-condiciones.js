@@ -2,6 +2,18 @@
 // la SUMA negativa a la vez, dejando al menos un número positivo. Los resultados quedan tapados hasta comprobar.
 // params = { factores }   state = { neg: [bool], tocado }
 XG.juego('signos-condiciones', {
+  ensaya: true,
+  errores: [
+    { si: s => s.neg.every(Boolean) && s.neg.length % 2 === 0,
+      dice: 'Con todos negativos faltó la tercera condición: tiene que quedar al menos un número positivo.',
+      ej: p => ({ neg: p.factores.map(() => true), tocado: true }) },
+    { si: s => s.neg.filter(Boolean).length % 2 === 1,
+      dice: 'Dejaste una cantidad impar de signos menos, y así el producto sale negativo. Los menos se cancelan por parejas.',
+      ej: p => ({ neg: p.factores.map((_, i) => !i), tocado: true }) },
+    { si: (s, p) => p.factores.reduce((a, f, i) => a + (s.neg[i] ? -f : f), 0) >= 0,
+      dice: 'El producto ya sale positivo, pero la suma no alcanza a ser negativa. Para eso los negativos tienen que pesar más que los positivos: escoge cuáles llevan el menos.',
+      ej(p) { const n = p.factores.length; for (let m = 1; m < 1 << n; m++) { const neg = p.factores.map((_, i) => !!(m >> i & 1)); if (neg.filter(Boolean).length % 2 === 0 && p.factores.reduce((a, f, i) => a + (neg[i] ? -f : f), 0) >= 0) return { neg, tocado: true }; } return { neg: p.factores.map(() => false), tocado: true }; } },
+  ],
   ini: p => ({ neg: p.factores.map(() => false), tocado: false }),
   listo: s => !!s.tocado,
   vals: (s, p) => p.factores.map((f, i) => (s.neg[i] ? -f : f)),
@@ -51,9 +63,9 @@ XG.juego('signos-condiciones', {
         fin?.(v);
       });
     }
-    return ok => {
+    return (ok, prueba) => {
       muestra(v => {
-        if (ok) return;
+        if (ok || prueba) return;
         const todos = v.every(x => x < 0);
         ui.espera(1500, () => {
           if (todos) ui.nota('Cumple las dos, pero faltó dejar un número positivo. Así sí:');

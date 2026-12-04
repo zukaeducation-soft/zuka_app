@@ -11,7 +11,8 @@ const PU_DIEZ = [];
   // Zona de examen (js/games/examen-kit.js). En `err` la corrección buena va primero en `fixes`: el juego las revuelve.
   const sol = (q, lines, extra, explain, hint) => play('completa-solucion', 'Completa la solución: arrastra cada ficha a su hueco.', { q, lines, extra }, explain, { hint });
   const err = (q, steps, wrong, fixes, explain, hint) => play('caza-error', 'Encuentra el paso equivocado y corrígelo.', { q, steps, wrong, fixes, fix: 0 }, explain, { hint });
-  const opc = (q, options, answer, explain, hint) => play('opcion-examen', 'Así sale en el examen.', { q, options, answer }, explain, { hint });
+  // `porque[i]`: por qué la opción i no es (se dice en el primer fallo, sin revelar la buena).
+  const opc = (q, options, answer, explain, hint, porque) => play('opcion-examen', 'Así sale en el examen.', porque ? { q, options, answer, porque } : { q, options, answer }, explain, { hint });
   const diez = world => { if (!PU_DIEZ.includes(world)) PU_DIEZ.push(world); };
   const setLesson = (id, list) => { L(id).ex = list.map((e, i) => ({ ...e, canvasGuide: true, motion: i === list.length - 1 })); };
   // Evaluación del mundo: [lección, nota de repaso, ejercicio]. La pista corta se completa con la nota de repaso.

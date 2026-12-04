@@ -2045,6 +2045,15 @@ function startLesson(c, l) {
   const queue = buildQueue(ruta);
   const total = queue.length, t0 = Date.now();
   let pos = 0, solved = 0, mistakes = 0, handle = null, player = null, finished = false, clipTimer = null;
+  // Aprendizaje activo (spec 2026-12-04, piloto): el primer fallo no muestra la solución; dice por qué esa idea falla y deja
+  // intentar otra vez. `intento` = fallos en el ejercicio que está en pantalla; `enCurso`, ese ejercicio mientras no se cierra.
+  const activo = activoEn(l.id);
+  let intento = 0, pista = false, enCurso = null, listo = false, espera = false, previo = '';
+  const foto = () => { try { return JSON.stringify(handle?.state?.() ?? null); } catch (e) { return ''; } };
+  // Tras «Intentar otra vez», «Comprobar» espera a que la respuesta cambie de verdad: la misma no se califica dos veces.
+  const igual = () => espera && !!handle && foto() === previo;
+  const suelta = () => { if (espera && handle) btn.disabled = !listo || igual(); };
+  const mide = (ex, que) => { if (typeof medidaAnota === 'function') medidaAnota(l.id, ex.type === 'play' ? ex.game : ex.type, que); };
 
   const ov = $('#overlay');
   ov.innerHTML = `<div class="lesson${conExplora ? ' xp-lesson' : ''}${lecCls(c)}" style="${lecVars(c)}">
@@ -2082,6 +2091,9 @@ function startLesson(c, l) {
       return ask({ title: '¿Salir de la lección?', text: 'Perderás el progreso de esta lección.', ok: 'Salir', cancel: 'Seguir aprendiendo', danger: true })
         .then(yes => { if (yes && lessonClose === close) { finished = true; close(to); } });
     }
+    if (enCurso && !S.unlockAll) mide(enCurso, { dejo: true, fallos: intento, pista });   // se fue con un ejercicio a medias
+    enCurso = null;
+    if (typeof medidaSube === 'function') medidaSube();
     teardown(); Narrator.stop();
     document.removeEventListener('keydown', onKey);
     ov.classList.remove('open'); ov.innerHTML = '';
@@ -2090,6 +2102,7 @@ function startLesson(c, l) {
     go(typeof to === 'string' ? to : back);
   }
   lessonClose = close;
+  for (const t of ['pointerup', 'keyup', 'click']) body.addEventListener(t, () => setTimeout(suelta, 0));   // por si un juego no avisa su cambio
   ov.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => close(); });
 
   // `pos` es la tarea actual. `review` es el video que se vuelve a ver al deslizar hacia
@@ -2158,7 +2171,7 @@ function startLesson(c, l) {
       return q >= 0 ? showReview(queue[q].n) : step();
     }
     if (queue[pos].k === 'clip') return $('.clip-skip', root).click();
-    if (fb.classList.contains('show')) return $('.btn', fb).click();
+    if (fb.classList.contains('show')) return fb.classList.contains('casi') ? undefined : $('.btn', fb).click();
     toast('Responde el ejercicio para continuar');
     body.classList.remove('nudge'); void body.offsetWidth; body.classList.add('nudge');
   }
@@ -2176,7 +2189,7 @@ function startLesson(c, l) {
   function jump(d) {
     if (finished) return;
     fb.classList.remove('show');
-    review = -1;
+    review = -1; enCurso = null;
     pos = Math.max(0, Math.min(queue.length - 1, pos + d));
     step();
   }
@@ -2210,17 +2223,64 @@ function startLesson(c, l) {
       showClip(item.n, () => { solved++; pos++; step(); });
     } else {
       const ex = ruta.ex[item.i];
-      btn.textContent = 'Comprobar'; btn.disabled = true;
-      handle = renderExercise(body, ex, ok => { btn.disabled = !ok; });
-      const q = conExplora && typeof xpPalabras === 'function' ? body.querySelector('.ex-q') : null;
-      if (q) q.innerHTML = xpPalabras(ex.q, 22);   // el enunciado entra como el de la explicación
-      btn.onclick = () => check(ex, item);
+      intento = 0; pista = false; enCurso = ex;
+      monta(ex, item);
     }
+  }
+
+  // Pone el ejercicio en pantalla (también al «Empezar de nuevo», sin tocar la cuenta de intentos).
+  function monta(ex, item) {
+    handle?.destroy?.(); handle = null;
+    listo = false; espera = false;
+    btn.textContent = 'Comprobar'; btn.disabled = true;
+    handle = renderExercise(body, ex, ok => { listo = !!ok; btn.disabled = !ok || igual(); });
+    const q = conExplora && typeof xpPalabras === 'function' ? body.querySelector('.ex-q') : null;
+    if (q) q.innerHTML = xpPalabras(ex.q, 22);   // el enunciado entra como el de la explicación
+    body.querySelector('.hint-open')?.addEventListener('click', () => { pista = true; });
+    btn.onclick = () => check(ex, item);
+  }
+
+  const cierraAviso = () => {
+    fb.classList.remove('show'); root.classList.remove('fb-open'); body.style.paddingBottom = '';
+    ov.tabIndex = -1; ov.focus({ preventScroll: true });
+  };
+
+  // Primer fallo en una lección del piloto: la escena ensaya lo que respondió el estudiante, el aviso dice por qué esa idea
+  // falla y se puede intentar otra vez. Ni se muestra la buena, ni se pierde vida, ni se repite el ejercicio al final.
+  function casi(ex, item) {
+    intento = 1; mistakes++;   // cuenta para la precisión y la «lección perfecta», aunque no quite vida
+    const fijo = sinReintento(ex);   // los de tiros ya gastaron sus intentos: solo se empiezan de nuevo
+    const dice = errorTipico(ex, handle.state?.()) || 'Algo no cuadra todavía. Vuelve al enunciado y mira qué hace tu respuesta en la escena.';
+    if (!fijo) handle.ensaya?.();
+    conExplora ? XS.nope() : Sfx.bad();
+    fb.className = 'feedback show casi';
+    fb.innerHTML = `<div class="fb-in">
+      <div class="fb-head" id="fb-que"><span class="fb-icon">${ICON.bulb}</span><h4>Todavía no</h4></div>
+      <p class="fb-exp" id="fb-sol">${conExplora ? xpPalabras(dice, 14) : tex(dice)}</p>
+      <div class="fb-dos">${fijo ? '' : '<button class="btn" data-otra aria-describedby="fb-que fb-sol">Intentar otra vez</button>'}<button class="btn${fijo ? '' : ' ghost'}" data-nuevo>Empezar de nuevo</button></div></div>`;
+    root.classList.add('fb-open');
+    $('.btn', fb).focus({ preventScroll: true });
+    body.style.paddingBottom = `${Math.max(0, fb.offsetHeight - $('.lesson-foot', ov).offsetHeight) + 24}px`;
+    const pulsa = () => body.querySelector('.hint-open:not([hidden])')?.classList.add('hint-late');
+    const otra = $('[data-otra]', fb);
+    if (otra) otra.onclick = () => {
+      cierraAviso();
+      // «Comprobar» espera a que se cambie algo: la misma respuesta no se comprueba dos veces.
+      previo = foto(); espera = previo !== 'null' && previo !== '';   // sin estado que comparar no se puede esperar
+      btn.disabled = espera || !listo;
+      handle.sigue?.();
+      pulsa();
+    };
+    $('[data-nuevo]', fb).onclick = () => { cierraAviso(); monta(ex, item); pulsa(); };
   }
 
   function check(ex, item) {
     const r = handle.check();
+    if (!r.ok && activo && !intento) return casi(ex, item);
+    const porque = activo && !r.ok ? errorTipico(ex, handle.state?.()) : '';
     handle.lock(r.ok);
+    if (!S.unlockAll) mide(ex, { fallos: intento + (r.ok ? 0 : 1), ok: r.ok, pista });
+    enCurso = null;
     S.answered++;
     if (r.ok) { S.correct++; solved++; conExplora ? XS.idea() : Sfx.ok(); }
     else { mistakes++; loseHeart(); queue.push(item); conExplora ? XS.nope() : Sfx.bad(); }
@@ -2229,6 +2289,8 @@ function startLesson(c, l) {
     fb.innerHTML = `<div class="fb-in">
       <div class="fb-head" id="fb-que"><span class="fb-icon">${r.ok ? ICON.check : ICON.x}</span><h4>${r.ok ? PRAISE[Math.floor(Math.random() * PRAISE.length)] : 'Incorrecto'}</h4></div>
       ${r.ok ? '' : `<p class="fb-label">La respuesta correcta es:</p><div class="fb-sol" id="fb-sol">${tex(window.katex && typeof texify === 'function' ? texify(r.solution) : r.solution)}</div>`}
+      ${porque ? `<p class="fb-exp fb-por">${conExplora ? xpPalabras(porque, 14) : tex(porque)}</p>` : ''}
+      ${activo && r.ok && ex.explain ? '<p class="fb-label">Por qué funciona</p>' : ''}
       ${ex.explain ? `<p class="fb-exp">${conExplora ? xpPalabras(ex.explain, 14) : tex(ex.explain)}</p>` : ''}
       <button class="btn" aria-describedby="fb-que fb-sol">${r.ok ? 'Continuar' : 'Entendido'}</button></div>`;
     root.classList.add('fb-open');
@@ -2245,7 +2307,8 @@ function startLesson(c, l) {
   }
 
   function finish() {
-    finished = true;
+    finished = true; enCurso = null;
+    if (typeof medidaSube === 'function') medidaSube();
     const first = !isDone(l), perfect = mistakes === 0;
     const xp = (first ? 10 : 5) + (perfect ? 5 : 0);
     S.done[l.id] = true; addXP(xp);
@@ -2303,7 +2366,7 @@ function startLesson(c, l) {
 
   function onKey(e) {
     if (e.key === 'Enter') {
-      const target = fb.classList.contains('show') ? $('.btn', fb) : !btn.disabled && btn;
+      const target = fb.classList.contains('show') ? (fb.contains(document.activeElement) && document.activeElement.closest('.btn')) || $('.btn', fb) : !btn.disabled && btn;
       if (target) { e.preventDefault(); target.click(); }
     } else if (/^[1-9]$/.test(e.key) && e.target.tagName !== 'INPUT' && !fb.classList.contains('show')) {
       handle?.key?.(e.key);

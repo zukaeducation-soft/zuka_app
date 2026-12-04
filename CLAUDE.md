@@ -179,6 +179,15 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `XG.suelta` o `vive`), ninguno repetido en el curso; explicación cambiada con `xpCambia` en `js/explora-ma-<mundo>.js` y un ambiente
   por lección en el bloque `/* ── mundo <mundo> … */` de `css/explora.css`. Las evaluaciones y los gimnasios viejos aún usan los juegos
   anteriores. Siguen, en este orden: Ciencias, Inglés, Lectura y Sociales con el mismo enfoque.
+- **El error enseña y se mide** (pedido del 2026-12-04, con Brilliant de referencia; spec `2026-12-04-aprendizaje-activo`, sección
+  «Estado»; pruebas `tests/aprendizaje-activo.test.js`). Piloto en `pu-cm-1`, `icf-ma-lineal-1`, `alg-0a` y `trig-41a`
+  (`ACTIVO_PILOTO` en `js/exercises.js`): el primer fallo no muestra la respuesta ni quita vida; la escena ensaya lo que respondió
+  el estudiante (`ensaya: true` y `fin(ok, prueba)` en los juegos `XG`), el aviso «Todavía no» dice por qué esa idea falla
+  (`errores: [{ si, dice, ej }]` en el juego o el ejercicio; si no, el `aviso` del armazón) y deja «Intentar otra vez» o «Empezar
+  de nuevo»; al segundo fallo sale la solución. Un mensaje de error nunca trae la respuesta. `js/medida.js` cuenta por lección y
+  juego (a la primera, al segundo, fallado, dejado, con pista; sin datos del estudiante) y `/admin#aprendizaje` lo muestra;
+  migración `20261204000002_medida_ejercicios.sql`, **pendiente de aplicar en Supabase**. Faltan las fases 2 a 6 de la spec y pasar
+  las demás lecciones (añadir el id al piloto y escribir lo que pida la prueba).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

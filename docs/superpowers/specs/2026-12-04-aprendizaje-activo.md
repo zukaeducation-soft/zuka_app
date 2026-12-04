@@ -1,7 +1,44 @@
 # Aprendizaje activo: lo que Zuka toma de Brilliant (2026-12-04)
 
 Pedido del usuario: tener en cuenta cómo enseña Brilliant (resumen que pegó en la conversación) para mejorar las
-lecciones, y un plan para llevarlo a Zuka. **Es un plan: nada de esto está hecho todavía.**
+lecciones, y un plan para llevarlo a Zuka. Lo que ya está hecho va en «Estado»; lo demás es plan.
+
+## Estado (2026-12-04)
+
+El usuario aprobó empezar con las **fases 0 y 1 en las cuatro lecciones piloto**. Hechas (pruebas
+`tests/aprendizaje-activo.test.js`); las fases 2 a 6 siguen siendo plan.
+
+**Fase 1, cómo quedó.** `ACTIVO_PILOTO` (`js/exercises.js`) lista las lecciones con el formato nuevo; `activoEn(id)`.
+En `startLesson` (`js/app.js`):
+
+- **Primer fallo** → `casi()`: aviso «Todavía no» (clase `.feedback.casi`, color de la marca, no rojo) con el mensaje
+  de `errorTipico(ex, estado)`. No muestra la solución, no quita vida y no repite el ejercicio al final. Botones
+  «Intentar otra vez» (la escena sigue con lo que el estudiante tenía; «Comprobar» espera a que cambie algo) y
+  «Empezar de nuevo». La pista late.
+- **Segundo fallo** → lo de siempre («Incorrecto», la respuesta, la explicación), más el porqué de ese error.
+- **Acierto** → la explicación lleva el rótulo «Por qué funciona».
+- Los juegos con intentos propios (`sinReintento`: `tiros`, `tira`, `intentos`) solo ofrecen «Empezar de nuevo».
+- Evaluaciones, gimnasio y las demás lecciones no cambian.
+
+**Errores típicos.** `errores: [{ si(estado, params), dice: texto | (estado, params) → texto, ej(params) }]` en el
+juego (`GAMES[x].errores`) o en el ejercicio (`ex.errores`); si ninguno aplica se usa el `aviso` del armazón. `ej` da
+un estado de ejemplo que cae en ese error: la prueba comprueba que el mensaje sale, que no trae la respuesta y que el
+ejemplo está mal resuelto. En la zona de examen: `completa-solucion` dice en qué renglón mirar, `caza-error` distingue
+paso equivocado de corrección equivocada y `opcion-examen` acepta `porque[i]` (sexto argumento de `opc`).
+
+**Ensayo.** Un juego `XG.juego` con `ensaya: true` recibe `fin(ok, prueba)`: con `prueba` ejecuta en la escena lo que
+respondió el estudiante, deja su nota y **se detiene antes de mostrar la buena**. `sigue()` vuelve a montar la escena
+con el mismo estado, así que `monta` debe dibujar desde `ui.s`. Ya lo hacen los armazones `figura`, `rotula`, `tacto`,
+`marca` y `conPerillas` y los siete juegos de `pu-cm-1`.
+
+**Fase 0, cómo quedó.** `js/medida.js` junta en el equipo, por lección y juego: vistos, a la primera, al segundo
+intento, fallados, con pista y dejados (sin nada del estudiante), y lo sube sumado con `medida_guardar` al terminar o
+dejar la lección. No mide en `localhost` ni en modo revisión. Tabla `medida_ejercicios` (migración
+`20261204000002_medida_ejercicios.sql`, **pendiente de aplicar en Supabase**: hasta entonces la app no guarda nada y no
+falla) y pantalla **Aprendizaje** en `/admin#aprendizaje` (últimos 30 días, primero lo que más se falla o se deja).
+
+**Para pasar otra lección al formato:** añadir su id a `ACTIVO_PILOTO`, correr la prueba y escribir los `errores` (o
+`aviso`) y el `ensaya` que pida para sus juegos.
 
 ## 1. Lo que Zuka ya hace (no se rehace)
 

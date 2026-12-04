@@ -19,7 +19,7 @@ Object.assign(XG, (() => {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
-      figura: true, manijas: p => d.manijas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '', dib: (v, K, p, f) => d.dib(v, K, p, f), alto: p => d.alto(p),
+      figura: true, ensaya: true, manijas: p => d.manijas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '', dib: (v, K, p, f) => d.dib(v, K, p, f), alto: p => d.alto(p),
       monta(stage, p, ui) {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.manijas(p) });
         stage.innerHTML = '<div class="xg-lona"></div>';
@@ -76,11 +76,12 @@ Object.assign(XG, (() => {
         svg.style.touchAction = 'none';
         pinta(); ui.nota(d.pie || 'Arrastra el punto que brilla.');
         const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
-        return ok => {
+        return (ok, prueba) => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
           revela(() => {
             if (ok) { XS.merge(); return ui.nota(d.bien(v, p)); }
             XS.nope(); ui.nota(d.aviso(v, p));
+            if (prueba) return;
             ui.espera(2600, () => {
               const a = { ...v }, b = d.sol(p);
               ui.muestra(b); ui.lee('');
@@ -115,7 +116,7 @@ Object.assign(XG, (() => {
       ok: (s, p) => bien(s, p).every(Boolean),
       sol: p => ({ q: d.metas(p).map(m => [m]) }),
       texto: p => d.texto(p),
-      rotula: true, slots: p => d.slots(p), fichas, metas: p => d.metas(p), aviso: (s, p) => d.aviso(s.q, p), bien: p => d.bien(p), fondo: (K, p, f) => d.fondo(K, p, f), alto: p => d.alto(p),
+      rotula: true, ensaya: true, slots: p => d.slots(p), fichas, metas: p => d.metas(p), aviso: (s, p) => d.aviso(s.q, p), bien: p => d.bien(p), fondo: (K, p, f) => d.fondo(K, p, f), alto: p => d.alto(p),
       monta(stage, p, ui) {
         stage.innerHTML = '<div class="xg-lona xg-rot"></div>';
         const box = stage.firstChild, slots = d.slots(p);
@@ -128,7 +129,7 @@ Object.assign(XG, (() => {
         monta(ui.s); ui.limpia(() => esc?.());
         ui.nota('Arrastra cada ficha a su lugar, o tócala.');
         box.addEventListener('keydown', e => { if (!ui.locked && e.target.closest('.xfi-ch') && /^(Enter| |Arrow.*)$/.test(e.key)) e.stopPropagation(); });
-        return ok => {
+        return (ok, prueba) => {
           box.inert = true;
           const s = { q: ui.s.q.map(l => [...l]) }, juicio = bien(s, p), MV = XG.ROTULA?.[name];
           monta(s); ui.nota('');
@@ -169,6 +170,7 @@ Object.assign(XG, (() => {
             cuenta(s.q);
             if (ok) { XS.merge(); return ui.nota(d.bien(p)); }
             XS.nope(); ui.nota(d.aviso(s.q, p));
+            if (prueba) return;
             ui.espera(2800, () => corrige());
           })));
           // Las fichas buenas vuelan a su lugar y las otras vuelven a la bandeja.

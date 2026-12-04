@@ -3,6 +3,9 @@
 //   XG.juego(nombre, { ini(p), listo(s, p), ok(s, p), sol(p), texto(p), monta(stage, p, ui) → fin(ok) })
 // Todo es puro menos `monta`. La escena no dice el resultado mientras se responde; `fin(ok)` (al comprobar) ejecuta la
 // respuesta del estudiante y, si no sirve, muestra la buena.
+// Aprendizaje activo (spec 2026-12-04): un juego con `ensaya: true` recibe `fin(ok, prueba)`; con `prueba` ejecuta la
+// respuesta del estudiante, dice qué pasó y se detiene ahí, sin mostrar la buena. `sigue()` vuelve a montar la escena con
+// lo que el estudiante tenía puesto (por eso `monta` dibuja desde `ui.s`, no desde `ini`).
 const XG = (() => {
   const menos = n => String(n).replace('-', '−');
   const par = n => (n < 0 ? `(${n})` : `${n}`);
@@ -19,7 +22,7 @@ const XG = (() => {
         root.className = `xg xg-${name}`;
         root.innerHTML = '<div class="xp-stage"></div><div class="xp-read" aria-live="polite"></div><p class="xp-nota" role="status"></p>';
         host.appendChild(root);
-        const [stage, read, nota] = root.children;
+        let [stage, read, nota] = root.children;
         let s = ini(p), locked = false, vivo = true;
         const stops = new Set();
         // Las teclas con que se maneja el juego no siguen a la lección (allá Enter comprueba y las flechas cambian de ejercicio).
@@ -27,7 +30,7 @@ const XG = (() => {
           if (!locked && e.target.closest('button, summary, [role=button], [role=slider], [role=switch]') && /^(Enter| |Arrow.*)$/.test(e.key)) e.stopPropagation();
         });
         const ui = {
-          root, stage, p, api,
+          root, get stage() { return stage; }, p, api,
           get s() { return s; },
           get locked() { return locked; },
           set(n) { if (locked) return; s = n; api.ready(!!listo(s, p)); },
@@ -48,11 +51,27 @@ const XG = (() => {
           const sobra = r.bottom - f.top, arriba = r.top - body.getBoundingClientRect().top;
           if (sobra > 0) body.scrollBy({ top: Math.min(sobra, Math.max(0, arriba)) / zk(), behavior: still() ? 'auto' : 'smooth' });
         };
-        const fin = monta(stage, p, ui);
+        let fin = monta(stage, p, ui);
         return {
           loaded: Promise.resolve(),
           getState: () => s,
           lock(okk) { if (locked) return; locked = true; root.classList.add('fin'); fin(okk); ui.espera(160, aLaVista); },
+          // Primer fallo: la escena corre lo que puso el estudiante y se queda ahí.
+          ensaya() {
+            if (locked || !GAMES[name].ensaya) return false;
+            locked = true; root.classList.add('prueba'); fin(false, true); ui.espera(160, aLaVista);
+            return true;
+          },
+          // Otro intento: escena nueva (sin los oyentes ni las animaciones de la anterior) con el mismo estado.
+          sigue() {
+            if (!root.classList.contains('prueba')) return;
+            stops.forEach(f => f()); stops.clear();
+            root.classList.remove('prueba'); locked = false;
+            const nueva = stage.cloneNode(false); stage.replaceWith(nueva); stage = nueva;
+            read.dataset.t = ''; read.innerHTML = ''; nota.dataset.t = ''; nota.innerHTML = ''; nota.classList.remove('aviso');
+            fin = monta(stage, p, ui);
+            api.ready(!!listo(s, p));
+          },
           destroy() { vivo = false; stops.forEach(f => f()); root.remove(); },
           peek: () => ({ state: s, solve: sol(p) }),
         };
@@ -118,22 +137,23 @@ const XG = (() => {
     juego(name, {
       ini: p => Object.fromEntries(d.campos(p).map(c => [c.k, c.ini])),
       listo: (s, p) => d.listo(s, p), ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: d.texto,
-      campos: d.campos, aviso: d.aviso, cuadro: (s, p, f) => d.cuadro(s, p, f), quieta: p => d.quieta(p),
+      ensaya: true, campos: d.campos, aviso: d.aviso, cuadro: (s, p, f) => d.cuadro(s, p, f), quieta: p => d.quieta(p),
       monta(stage, p, ui) {
         stage.innerHTML = '<div class="xg-lona"></div><div class="xg-perillas"></div>';
         const [lona, per] = stage.children, campos = d.campos(p);
         lona.innerHTML = `<svg class="xp-svg xb" viewBox="0 0 340 ${d.alto}" role="img" aria-label="Escena del ejercicio"></svg>`;
         const svg = lona.firstChild;
         svg.innerHTML = d.quieta(p);
-        const ps = campos.map(c => perilla(ui, per, { ...c, v: c.ini, on: v => ui.set({ ...ui.s, [c.k]: v }) }));
+        const ps = campos.map(c => perilla(ui, per, { ...c, v: ui.s[c.k], on: v => ui.set({ ...ui.s, [c.k]: v }) }));
         ui.nota(campos.length > 1 ? 'Mueve las perillas. La escena responde al comprobar.' : 'Mueve la perilla. La escena responde al comprobar.');
         const corre = (s, fin) => { ui.lee(''); ui.tween(0, 1, d.ms || 1200, f => { svg.innerHTML = d.cuadro(s, p, f); }, () => { svg.innerHTML = d.cuadro(s, p, 1); ui.lee(d.lee?.(s, p) || ''); fin(); }); };
-        return ok => {
+        return (ok, prueba) => {
           const s = ui.s;
           ui.nota('');
           corre(s, () => {
             if (ok) return ui.nota(d.bien(s, p));
             ui.nota(d.aviso(s, p));
+            if (prueba) return;
             ui.espera(2300, () => { const b = d.sol(p); campos.forEach((c, k) => ps[k].set(b[c.k])); corre(b, () => ui.nota(d.bien(b, p))); });
           });
         };

@@ -58,7 +58,7 @@ Object.assign(XG, (() => {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
-      figura: true, tacto: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
+      figura: true, tacto: true, ensaya: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
       vivo: (s, p) => d.vivo?.(s, p) || '', dib: (v, K, p, f, mem = {}) => d.dib(v, K, p, f, mem), alto: p => d.alto(p),
       monta(stage, p, ui) {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = {};
@@ -110,11 +110,12 @@ Object.assign(XG, (() => {
         pinta(); ui.nota('');   // la instrucción la da la guía sobre el juego (d.pie queda para lectores de pantalla)
         if (d.vive) late(ui, mem, () => { if (dedo == null) pinta(); });
         const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
-        return ok => {
+        return (ok, prueba) => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
           revela(() => {
             if (ok) { XS.merge(); return ui.nota(d.bien(v, p)); }
             XS.nope(); ui.nota(d.aviso(v, p), true);
+            if (prueba) return;
             ui.espera(2600, () => {
               const a = { ...v }, b = d.sol(p);
               ui.muestra(b); ui.lee('');

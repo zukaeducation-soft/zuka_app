@@ -43,7 +43,10 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
     opc('Un submarino está a 120 m bajo el nivel del mar. Sube 45 m y después baja tres veces seguidas 20 m cada vez. Con respecto al nivel del mar, su posición final es:',
       ['$-95$ m', '$-15$ m', '$-135$ m', '$135$ m'], 2,
       '$-120 + 45 = -75$ y luego $-75 - 3 \\cdot 20 = -75 - 60 = -135$. Bajo el nivel del mar la posición es negativa.',
-      'Escribe la profundidad con signo menos; subir suma y bajar resta. Las tres bajadas iguales son un producto.'),
+      'Escribe la profundidad con signo menos; subir suma y bajar resta. Las tres bajadas iguales son un producto.',
+      ['Ahí el submarino bajó 20 m una sola vez, y el enunciado dice que fueron tres veces seguidas.',
+        'Ahí las tres bajadas se contaron como si acercaran a la superficie. Bajar aleja del nivel del mar.', '',
+        'Mira el signo: el submarino nunca salió del agua, así que su posición sigue bajo el nivel del mar.']),
   ]);
 
   setLesson('pu-cm-2', [

@@ -2,6 +2,16 @@
 // el aro con la cadena volteada (veces negativas). La cadena no se ve hasta comprobar.
 // params = { min, max, cada, tope, meta }   state = { a, b }
 XG.juego('taller-saltos', {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => s.a * s.b === p.meta && s.b > 0,
+      dice: 'Cae en el aro, pero sin dar la vuelta. La cadena solo se voltea cuando las veces son negativas: piensa qué signo necesita entonces el salto para terminar del mismo lado.',
+      ej(p) { const g = GAMES['taller-saltos'].solve(p); return { a: -g.a, b: -g.b }; } },
+    { si: (s, p) => s.a * s.b === -p.meta,
+      dice: 'El tamaño está bien, pero termina al otro lado del 0. Con veces negativas la cadena se voltea: mira hacia dónde apuntaba antes de girar.',
+      ej(p) { const g = GAMES['taller-saltos'].solve(p); return { a: -g.a, b: g.b }; } },
+    { si: () => true, dice: 'La cadena no termina en el aro. Lo que mide cada salto, repetido las veces que digas, tiene que dar justo la distancia del 0 al aro.' },
+  ],
   ini: () => ({ a: 1, b: 0 }),
   listo: s => s.a !== 0 && s.b !== 0,
   ok: (s, p) => s.b < 0 && s.a * s.b === p.meta,
@@ -35,10 +45,11 @@ XG.juego('taller-saltos', {
         });
       })();
     }
-    return ok => {
+    return (ok, prueba) => {
       const { a, b } = ui.s;
       corre(a, b, aviso => {
         if (ok) return ui.nota('Saltos negativos, veces negativas: dos menos, y cae del lado positivo.');
+        if (prueba) return ui.nota(aviso || (a * b === p.meta ? 'Cae en el aro, pero sin dar la vuelta.' : `Cae en ${XG.menos(a * b)}.`));
         const g = GAMES['taller-saltos'].solve(p);
         ui.nota(aviso || (a * b === p.meta ? 'Cae en el aro, pero sin dar la vuelta. Mira una que sí la da.' : `Cae en ${XG.menos(a * b)}. Mira una que sí llega.`));
         ui.espera(1700, () => { pa.set(g.a); pb.set(g.b); ui.lee(''); corre(g.a, g.b, () => ui.nota('Saltos negativos, veces negativas: cae del lado positivo.')); });

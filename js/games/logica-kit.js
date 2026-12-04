@@ -120,7 +120,7 @@ Object.assign(XG, (() => {
   function marca(name, d) {
     const arr = (is, p) => d.sitios(p).map((_, i) => is.includes(i));
     XG.juego(name, {
-      marca: true, sitios: p => d.sitios(p), cara: (K, p, i, on) => d.cara(K, p, i, on), fondo: (K, p) => d.fondo?.(K, p) || '', alto: p => d.alto(p), aviso: (s, p) => d.aviso(s.on, p), cumple: (s, p) => d.cumple?.(s.on, p),
+      marca: true, ensaya: true, sitios: p => d.sitios(p), cara: (K, p, i, on) => d.cara(K, p, i, on), fondo: (K, p) => d.fondo?.(K, p) || '', alto: p => d.alto(p), aviso: (s, p) => d.aviso(s.on, p), cumple: (s, p) => d.cumple?.(s.on, p),
       ini: p => ({ on: arr([], p) }),
       listo: (s, p) => (p.cuantos ? s.on.filter(Boolean).length === p.cuantos : s.on.some(Boolean)),
       ok: (s, p) => (d.vale ? !!d.vale(s.on, p) : arr(d.sol(p), p).every((x, i) => x === s.on[i])),
@@ -173,7 +173,7 @@ Object.assign(XG, (() => {
           svg.querySelector(`[data-i="${m ? (i + m + st.length) % st.length : i}"]`).focus();
         };
         draw(); ui.nota(d.pie || 'Toca todos los que cumplen. Otro toque los quita.');
-        return ok => {
+        return (ok, prueba) => {
           ui.nota('');
           draw();   // ya calificado: los sitios dejan de ser botones
           buena = ok ? [...ui.s.on] : arr(d.sol(p), p);
@@ -185,6 +185,7 @@ Object.assign(XG, (() => {
           });
           function otra() {
             XS.nope(); ui.nota(d.aviso(ui.s.on, p));
+            if (prueba) return;
             ui.espera(2800, () => {
               const antes = new Set(marcados()), b = { on: arr(d.sol(p), p) };
               ui.muestra(b); vistos.clear(); b.on.forEach((x, i) => { if (x && antes.has(i) && !d.vale) vistos.add(i); }); draw(); ui.nota('');

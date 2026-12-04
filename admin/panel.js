@@ -1,7 +1,7 @@
 if ('currentCSSZoom' in Element.prototype) document.documentElement.dataset.compacta = '';   // interfaz compacta (css/styles.css)
 // Panel de administración de Zuka (/admin). Todo lo que muestra o cambia pasa por la función admin(p_accion, p) de la base,
 // que comprueba es_admin() y deja rastro: esta página no guarda nada y sin rol admin no recibe datos.
-// Vistas por ancla: #inicio, #estudiantes, #estudiante/<id>, #codigos, #solicitudes, #ventas, #cursos, #ajustes.
+// Vistas por ancla: #inicio, #estudiantes, #estudiante/<id>, #codigos, #solicitudes, #ventas, #aprendizaje, #cursos, #ajustes.
 // Spec: docs/superpowers/specs/2026-11-24-acceso-por-codigo.md
 
 const sb = window.supabase ? window.supabase.createClient(SUPA_URL, SUPA_KEY) : null;
@@ -78,7 +78,7 @@ function csv(nombre, cab, filas) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 const ICO = {
-  tablero: '<path d="M4 4v16h16M8 15l4-5 3 3 5-7"/>',
+  tablero: '<path d="M4 4v16h16M8 15l4-5 3 3 5-7"/>', aprendizaje: '<path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3zM9 19h6M10 21.500h4"/>',
   inicio: '<path d="M4 13h6V4H4zM14 20h6V4h-6zM4 20h6v-4H4z"/>', estudiantes: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c0-3.500 3-5.500 6.500-5.500s6.500 2 6.500 5.500M16 5a3.500 3.500 0 0 1 0 6.500M18 15c2.200.7 3.500 2.500 3.500 5"/>',
   codigos: '<circle cx="8" cy="15" r="4.500"/><path d="M11.500 11.500L20 3M17 6l3 3M14 9l2 2"/>', solicitudes: '<path d="M4 5h16v11H9l-5 4zM9 10h6"/>', pedidos: '<path d="M3.500 8L12 3.500 20.500 8v8L12 20.500 3.500 16zM3.500 8L12 12.500 20.500 8M12 12.500v8"/>',
   asesorias: '<rect x="4" y="5" width="16" height="15" rx="2.500"/><path d="M4 10h16M8 3v4M16 3v4"/>', ventas: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>', cursos: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11"/>',
@@ -235,7 +235,7 @@ function ruta() {
   const [h, qs] = location.hash.slice(1).split('?'), [name, arg] = (h || 'inicio').split('/');
   filtrosDeUrl(name, qs);
   $$('.pn-nav a').forEach(a => { const on = a.getAttribute('href') === `#${name === 'estudiante' ? 'estudiantes' : name}`; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-  ({ inicio: vInicio, tablero: vTablero, estudiantes: vEstudiantes, estudiante: () => vEstudiante(arg), codigos: vCodigos, solicitudes: vSolicitudes, pedidos: vPedidos, asesorias: vAsesorias, tienda: vTienda, ventas: vVentas, instituciones: vInstituciones, cursos: vCursos, ajustes: vAjustes }[name] || vInicio)();
+  ({ inicio: vInicio, tablero: vTablero, estudiantes: vEstudiantes, estudiante: () => vEstudiante(arg), codigos: vCodigos, solicitudes: vSolicitudes, pedidos: vPedidos, asesorias: vAsesorias, tienda: vTienda, ventas: vVentas, aprendizaje: vAprendizaje, instituciones: vInstituciones, cursos: vCursos, ajustes: vAjustes }[name] || vInicio)();
   scrollTo(0, 0);
 }
 // Los filtros viven en la dirección (#estudiantes?estado=pago&q=ana): al recargar o compartir el enlace se ve lo mismo.
@@ -570,6 +570,39 @@ function vSolicitudes() {
 }
 
 // ---------- 6. ventas ----------
+// ── Aprendizaje (spec 2026-12-04-aprendizaje-activo, fase 0): qué pasa en cada ejercicio. Cuentas de la tabla
+// `medida_ejercicios` (js/medida.js), sumadas en los últimos 30 días. Sin nombres: no se guarda de quién es cada cuenta.
+// Pura: junta las filas de varios días por lección y juego.
+function aprendeJunta(filas) {
+  const m = new Map();
+  for (const f of filas) {
+    const k = `${f.leccion}|${f.juego}`, x = m.get(k) || { leccion: f.leccion, juego: f.juego, vistos: 0, primera: 0, segunda: 0, fallados: 0, pistas: 0, dejados: 0 };
+    for (const c of ['vistos', 'primera', 'segunda', 'fallados', 'pistas', 'dejados']) x[c] += f[c] || 0;
+    m.set(k, x);
+  }
+  return [...m.values()];
+}
+function vAprendizaje() {
+  carga(async () => {
+    const desde = new Date(Date.now() - 30 * DIA_MS).toISOString().slice(0, 10);
+    const [r, lec] = await Promise.all([sb.from('medida_ejercicios').select('*').gte('dia', desde).limit(20000), cargaLecciones()]);
+    if (r.error) throw r.error;
+    return { filas: aprendeJunta(r.data), lec };
+  }, ({ filas, lec }) => {
+    const titulo = id => (lec.find(x => x.id === id) || {}).titulo || id;
+    const tot = filas.reduce((t, x) => ({ vistos: t.vistos + x.vistos, primera: t.primera + x.primera, segunda: t.segunda + x.segunda, fallados: t.fallados + x.fallados, pistas: t.pistas + x.pistas, dejados: t.dejados + x.dejados }), { vistos: 0, primera: 0, segunda: 0, fallados: 0, pistas: 0, dejados: 0 });
+    const n = v => v.toLocaleString('es-CO');
+    // Con pocos intentos un porcentaje engaña: los ejercicios con menos de 5 vistos van al final.
+    const duros = [...filas].sort((a, b) => (b.vistos >= 5) - (a.vistos >= 5) || (b.fallados + b.dejados) / b.vistos - (a.fallados + a.dejados) / a.vistos || b.vistos - a.vistos);
+    view.innerHTML = `<div class="pn-head"><h1>Aprendizaje</h1><button class="btn ghost" type="button" data-csv>Descargar Excel</button></div>
+      <p class="pn-state" style="text-align:left">Qué pasa en cada ejercicio de las lecciones, en los últimos 30 días. Son cuentas sumadas: no dicen de quién es cada intento.</p>
+      <div class="ini-ks c4" role="group" aria-label="Cifras de aprendizaje">${iniK('', n(tot.vistos), 'Ejercicios vistos', `${n(filas.length)} ejercicios distintos`, '', 'libro', 'var(--z1)')}${iniK('', pct(tot.primera, tot.vistos), 'A la primera', `${n(tot.primera)} veces`, '', 'meta', 'var(--z3)')}${iniK('', pct(tot.segunda, tot.vistos), 'Al segundo intento', `${n(tot.segunda)} veces`, '', 'tendencia', 'var(--z2)')}${iniK('', pct(tot.fallados + tot.dejados, tot.vistos), 'Fallados o dejados', `${n(tot.fallados)} fallados, ${n(tot.dejados)} dejados`, tot.fallados + tot.dejados > tot.vistos / 3 ? 'mal' : '', 'alerta', 'var(--gold)')}</div>
+      ${tabla([{ t: 'Lección' }, { t: 'Ejercicio' }, { t: 'Vistos', n: 1 }, { t: 'A la primera', n: 1 }, { t: 'Al segundo', n: 1 }, { t: 'Fallados', n: 1 }, { t: 'Dejados', n: 1 }, { t: 'Con pista', n: 1 }],
+        duros.map(x => `<tr><td class="pn-main">${esc(titulo(x.leccion))}<span class="pn-sub">${esc(x.leccion)}</span></td>${td('Ejercicio', esc(x.juego))}${td('Vistos', n(x.vistos), 'pn-num')}${td('A la primera', pct(x.primera, x.vistos), 'pn-num')}${td('Al segundo', pct(x.segunda, x.vistos), 'pn-num')}${td('Fallados', pct(x.fallados, x.vistos), 'pn-num')}${td('Dejados', pct(x.dejados, x.vistos), 'pn-num')}${td('Con pista', pct(x.pistas, x.vistos), 'pn-num')}</tr>`),
+        'Aún no hay medidas. Aparecen cuando los estudiantes resuelven ejercicios en la app publicada.')}`;
+    $('[data-csv]', view).onclick = () => csv('zuka-aprendizaje', ['Lección', 'Id', 'Ejercicio', 'Vistos', 'A la primera', 'Al segundo', 'Fallados', 'Dejados', 'Con pista'], duros.map(x => [titulo(x.leccion), x.leccion, x.juego, x.vistos, x.primera, x.segunda, x.fallados, x.dejados, x.pistas]));
+  });
+}
 function vVentas() {
   carga(async () => { const [g, r] = await Promise.all([admin('pagos'), admin('resumen')]); return { g, r }; }, ({ g, r }) => {
     const mes = fechaInput(new Date().toISOString()).slice(0, 7), tot = r.ventas_mes.find(x => x.mes === mes);

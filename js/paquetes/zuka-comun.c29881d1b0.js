@@ -4428,7 +4428,14 @@ const EXQ = (() => {
   }
 
   // ── completa-solucion ──────────────────────────────────────────────────────────────────────────────────────────────
+  // Renglón (desde 1) en que cae cada hueco, para decir dónde mirar sin decir qué va.
+  const renglones = params => params.lines.flatMap((l, i) => Array((l.split(BL).length - 1) / 2).fill(i + 1));
   const completa = {
+    errores: [
+      { si: (s, p) => blanksOf(p).some((b, i) => s?.fill?.[i] !== b),
+        dice(s, p) { const bl = blanksOf(p), r = [...new Set(renglones(p).filter((_, i) => s?.fill?.[i] !== bl[i]))]; return `Revisa ${r.length === 1 ? `el renglón ${r[0]}` : `los renglones ${r.join(' y ')}`}: lo que pusiste ahí no sale de esa cuenta. Hazla aparte y compara; entre las fichas hay errores típicos.`; },
+        ej(p) { const bl = blanksOf(p), otra = (p.extra || [])[0] ?? bl[1] ?? null; return { fill: bl.map((b, i) => (i ? b : otra)) }; } },
+    ],
     grade(state, params) {
       const bl = blanksOf(params);
       return { ok: bl.every((b, i) => state?.fill?.[i] === b), solution: params.lines.map(l => l.replace(BL, '$1')).join(' · ') };
@@ -4481,6 +4488,14 @@ const EXQ = (() => {
 
   // ── caza-error ─────────────────────────────────────────────────────────────────────────────────────────────────────
   const caza = {
+    errores: [
+      { si: (s, p) => s?.line !== p.wrong,
+        dice: (s, p) => `El paso ${(s?.line ?? 0) + 1} sí se justifica: haz esa cuenta por tu lado y verás que da lo que dice. El error está en otro paso.`,
+        ej: p => ({ line: (p.wrong + 1) % p.steps.length, fix: p.fix }) },
+      { si: (s, p) => s?.line === p.wrong && s?.fix !== p.fix,
+        dice: 'El error sí está en ese paso, pero esa corrección tampoco sale. Rehaz solo la cuenta de ese paso, despacio, y compara con las fichas.',
+        ej: p => ({ line: p.wrong, fix: (p.fix + 1) % p.fixes.length }) },
+    ],
     grade(state, params) {
       return { ok: state?.line === params.wrong && state?.fix === params.fix, solution: `El error está en el paso ${params.wrong + 1}. Debía ser: ${params.fixes[params.fix]}` };
     },
@@ -4526,6 +4541,11 @@ const EXQ = (() => {
   // ── opcion-examen ──────────────────────────────────────────────────────────────────────────────────────────────────
   const L = 'ABCD';
   const opcion = {
+    errores: [
+      { si: (s, p) => s?.pick !== p.answer,
+        dice: (s, p) => p.porque?.[s?.pick] || 'Esa opción es a la que se llega con un tropiezo en el camino. Tapa las opciones, vuelve al enunciado y haz la cuenta paso a paso; después compara.',
+        ej: p => ({ pick: (p.answer + 1) % p.options.length }) },
+    ],
     grade(state, params) { return { ok: state?.pick === params.answer, solution: `${L[params.answer]}. ${params.options[params.answer]}` }; },
     solve: params => ({ pick: params.answer }),
     create(host, params, api) {
@@ -4744,6 +4764,14 @@ const LAB = (() => {
 // donde vive. params = { min, max, rotulos, fichas: [{ t: TeX, v }] }   state = { en: [posición | null] }
 // cuelga-porcientos y cuelga-decimales: lo mismo en una recta de 0 a 1 partida en `den` marcas (v se da en marcas).
 for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.juego(name, {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => !p.den && p.fichas.some((f, i) => f.v !== 0 && s.en[i] === -f.v),
+      dice: 'Una ficha quedó al otro lado del 0, a la misma distancia. Un menos delante voltea el número; las barras de valor absoluto le quitan el signo a lo de adentro, y eso se hace primero.',
+      ej: p => ({ en: p.fichas.map((f, i) => (i ? f.v : -f.v)) }) },
+    { si: () => true,
+      dice: (s, p) => { const n = p.fichas.filter((f, i) => s.en[i] !== f.v).length; return `${n === 1 ? 'Una ficha no está' : `${n} fichas no están`} donde vive${n === 1 ? '' : 'n'}. Calcula cada una por separado, de adentro hacia afuera, y cuenta las marcas desde un número que sí esté escrito.`; } },
+  ],
   ini: p => ({ en: p.fichas.map(() => null) }),
   listo: s => s.en.every(v => v != null),
   ok: (s, p) => p.fichas.every((f, i) => s.en[i] === f.v),
@@ -4825,9 +4853,10 @@ for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.j
       if (v >= p.min && v <= p.max) pon(i, v);
     };
     draw(); ui.nota(p.pie || 'Cada marca es un número entero.');
-    return ok => {
+    return (ok, prueba) => {
       estado = p.fichas.map((f, i) => (ui.s.en[i] === f.v ? 'bien' : 'mal'));
       draw();
+      if (prueba) return ui.nota('Las rojas no viven ahí.');
       ui.nota(ok ? 'Cada una en su lugar.' : 'Las rojas se van a su lugar.');
       if (!ok) ui.espera(1100, () => { ui.muestra({ en: p.fichas.map(f => f.v) }); estado = estado.map(() => 'bien'); XS.merge(); draw(); });
     };
@@ -4838,6 +4867,13 @@ for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.j
 // Dos radares (spec 2026-11-24-ejercicios-explora): cada radar dice a qué distancia está el barco, pero no de qué lado.
 // Se deja el barco donde los dos tienen razón. params = { min, max, desde, radares: [{ v, d }] }   state = { v, movido }
 XG.juego('dos-radares', {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => p.radares.filter(r => Math.abs(s.v - r.v) === r.d).length === 1,
+      dice: 'Ahí un radar tiene razón, pero el otro no. Cada radar deja dos lugares posibles, uno a cada lado suyo: mira el del otro lado.',
+      ej(p) { for (const r of p.radares) for (const v of [r.v - r.d, r.v + r.d]) if (v >= p.min && v <= p.max && p.radares.some(q => Math.abs(v - q.v) !== q.d)) return { v, movido: true }; return { v: p.desde, movido: true }; } },
+    { si: () => true, dice: 'Ahí ningún radar tiene razón. Empieza por uno solo: cuenta sus pasos hacia un lado y hacia el otro, y marca los dos lugares.' },
+  ],
   ini: p => ({ v: p.desde, movido: false }),
   listo: s => !!s.movido,
   ok: (s, p) => p.radares.every(r => Math.abs(s.v - r.v) === r.d),
@@ -4846,7 +4882,7 @@ XG.juego('dos-radares', {
   monta(stage, p, ui) {
     stage.innerHTML = `<div class="xg-tags">${p.radares.map((r, k) => `<span class="xg-tag r${k}"><i></i>Radar en ${XG.menos(r.v)}: a <b>${r.d}</b> pasos</span>`).join('')}</div><div class="xg-lona"></div>`;
     const R = XG.recta(stage.lastChild, { min: p.min, max: p.max, rotulos: [p.min, 0, p.max, ...p.radares.map(r => r.v)], alto: 190, y: 120 });
-    let c = p.desde, tocado = false, dedo = null, stop = null;
+    let c = ui.s.v, tocado = !!ui.s.movido, dedo = null, stop = null;
     const radar = (r, k) => `<path class="xg-radar r${k}" d="M${R.X(r.v)} ${R.y - 4} l-9 -20 h18 z"/><circle class="xg-radar r${k}" cx="${R.X(r.v)}" cy="${R.y}" r="4.5"/>`;
     R.bajo.innerHTML = p.radares.map(radar).join('');
     R.svg.setAttribute('tabindex', '0'); R.svg.setAttribute('role', 'slider'); R.svg.setAttribute('aria-label', 'Posición del barco'); R.svg.setAttribute('aria-valuemin', p.min); R.svg.setAttribute('aria-valuemax', p.max);
@@ -4862,7 +4898,11 @@ XG.juego('dos-radares', {
     R.svg.onkeydown = e => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!k || ui.locked) return; e.preventDefault(); e.stopPropagation(); tocado = true; stop?.(); pon(ui.s.v + k); c = ui.s.v; draw(); };
     ui.limpia(() => stop?.());
     draw(); ui.nota('Arrastra el barco. Los radares no dicen de qué lado está.');
-    return ok => {
+    return (ok, prueba) => {
+      if (prueba) {   // primer fallo: solo se miden las distancias desde donde quedó el barco
+        stop?.(); c = ui.s.v; draw(); ui.nota('Estas son las distancias desde donde lo dejaste.');
+        return ui.lee(p.radares.map(r => `$|{${ui.s.v}} - ${XG.par(r.v)}| = ${Math.abs(ui.s.v - r.v)}$`).join(' $\\;$ '));
+      }
       const { v } = GAMES['dos-radares'].solve(p);
       stop?.(); c = ui.s.v; ui.nota('Cada radar marca sus dos lugares.');
       const rama = (r, k, t) => [-1, 1].map(s => {
@@ -4889,6 +4929,15 @@ XG.juego('dos-radares', {
 // Arma el viaje (spec 2026-11-24-ejercicios-explora): con dos cartas de sumar o restar se va de `desde` a `meta`. La ficha no
 // se mueve hasta comprobar. params = { min, max, desde, meta, cartas: [{ t: '- (-8)', d: 8 }] }   state = { en: [carta | null, …] }
 XG.juego('arma-viaje', {
+  ensaya: true,
+  errores: [
+    // Una carta se leyó al revés: cambiándola por su contraria el viaje sí llega.
+    { si: (s, p) => { const en = s.en.filter(i => i != null); if (en.length < 2) return false; const t = p.desde + en.reduce((a, i) => a + p.cartas[i].d, 0); return t !== p.meta && en.some(i => t - 2 * p.cartas[i].d === p.meta); },
+      dice: 'Una de tus cartas camina al revés de lo que crees. Restar un negativo avanza hacia la derecha; sumar un negativo retrocede.',
+      ej(p) { const g = GAMES['arma-viaje'].solve(p).en; for (const k of [0, 1]) { const j = p.cartas.findIndex((c, i) => !g.includes(i) && c.d === -p.cartas[g[k]].d); if (j >= 0) return { en: g.map((x, i) => (i === k ? j : x)) }; } return { en: [g[0], p.cartas.findIndex((c, i) => !g.includes(i))] }; } },
+    { si: () => true,
+      dice: (s, p) => { const t = s.en.filter(i => i != null).reduce((a, i) => a + p.cartas[i].d, 0), f = p.meta - p.desde; return `De ${XG.menos(p.desde)} a ${XG.menos(p.meta)} hay ${Math.abs(f)} pasos hacia la ${f > 0 ? 'derecha' : 'izquierda'}; tus dos cartas juntas mueven ${Math.abs(t)} hacia la ${t >= 0 ? 'derecha' : 'izquierda'}.`; } },
+  ],
   ini: () => ({ en: [null, null] }),
   listo: s => s.en.every(i => i != null),
   ok: (s, p) => s.en.every(i => i != null) && s.en[0] !== s.en[1] && p.desde + s.en.reduce((t, i) => t + p.cartas[i].d, 0) === p.meta,
@@ -4921,7 +4970,7 @@ XG.juego('arma-viaje', {
       },
     });
     draw(); ui.nota('Elige dos cartas. La ficha caminará cuando compruebes.');
-    return ok => {
+    return (ok, prueba) => {
       const corre = (en, despues) => {
         let t = `${p.desde}`;
         ui.lee(`$${t}$`);
@@ -4931,6 +4980,7 @@ XG.juego('arma-viaje', {
       ui.nota('');
       corre(ui.s.en, (x, fuera) => {
         if (ok) return ui.nota('Llegó justo al aro.');
+        if (prueba) return ui.nota(fuera ? 'Con esas cartas se sale de la recta.' : `Con esas cartas llega a ${XG.menos(x)}.`);
         ui.nota(fuera ? 'Con esas cartas se sale de la recta. Mira las que sí sirven.' : `Con esas cartas llega a ${XG.menos(x)}. Mira las que sí sirven.`);
         ui.espera(1500, () => corre(GAMES['arma-viaje'].solve(p).en, () => XS.merge()));
       });
@@ -4943,6 +4993,16 @@ XG.juego('arma-viaje', {
 // el aro con la cadena volteada (veces negativas). La cadena no se ve hasta comprobar.
 // params = { min, max, cada, tope, meta }   state = { a, b }
 XG.juego('taller-saltos', {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => s.a * s.b === p.meta && s.b > 0,
+      dice: 'Cae en el aro, pero sin dar la vuelta. La cadena solo se voltea cuando las veces son negativas: piensa qué signo necesita entonces el salto para terminar del mismo lado.',
+      ej(p) { const g = GAMES['taller-saltos'].solve(p); return { a: -g.a, b: -g.b }; } },
+    { si: (s, p) => s.a * s.b === -p.meta,
+      dice: 'El tamaño está bien, pero termina al otro lado del 0. Con veces negativas la cadena se voltea: mira hacia dónde apuntaba antes de girar.',
+      ej(p) { const g = GAMES['taller-saltos'].solve(p); return { a: -g.a, b: g.b }; } },
+    { si: () => true, dice: 'La cadena no termina en el aro. Lo que mide cada salto, repetido las veces que digas, tiene que dar justo la distancia del 0 al aro.' },
+  ],
   ini: () => ({ a: 1, b: 0 }),
   listo: s => s.a !== 0 && s.b !== 0,
   ok: (s, p) => s.b < 0 && s.a * s.b === p.meta,
@@ -4976,10 +5036,11 @@ XG.juego('taller-saltos', {
         });
       })();
     }
-    return ok => {
+    return (ok, prueba) => {
       const { a, b } = ui.s;
       corre(a, b, aviso => {
         if (ok) return ui.nota('Saltos negativos, veces negativas: dos menos, y cae del lado positivo.');
+        if (prueba) return ui.nota(aviso || (a * b === p.meta ? 'Cae en el aro, pero sin dar la vuelta.' : `Cae en ${XG.menos(a * b)}.`));
         const g = GAMES['taller-saltos'].solve(p);
         ui.nota(aviso || (a * b === p.meta ? 'Cae en el aro, pero sin dar la vuelta. Mira una que sí la da.' : `Cae en ${XG.menos(a * b)}. Mira una que sí llega.`));
         ui.espera(1700, () => { pa.set(g.a); pb.set(g.b); ui.lee(''); corre(g.a, g.b, () => ui.nota('Saltos negativos, veces negativas: cae del lado positivo.')); });
@@ -4993,6 +5054,18 @@ XG.juego('taller-saltos', {
 // la SUMA negativa a la vez, dejando al menos un número positivo. Los resultados quedan tapados hasta comprobar.
 // params = { factores }   state = { neg: [bool], tocado }
 XG.juego('signos-condiciones', {
+  ensaya: true,
+  errores: [
+    { si: s => s.neg.every(Boolean) && s.neg.length % 2 === 0,
+      dice: 'Con todos negativos faltó la tercera condición: tiene que quedar al menos un número positivo.',
+      ej: p => ({ neg: p.factores.map(() => true), tocado: true }) },
+    { si: s => s.neg.filter(Boolean).length % 2 === 1,
+      dice: 'Dejaste una cantidad impar de signos menos, y así el producto sale negativo. Los menos se cancelan por parejas.',
+      ej: p => ({ neg: p.factores.map((_, i) => !i), tocado: true }) },
+    { si: (s, p) => p.factores.reduce((a, f, i) => a + (s.neg[i] ? -f : f), 0) >= 0,
+      dice: 'El producto ya sale positivo, pero la suma no alcanza a ser negativa. Para eso los negativos tienen que pesar más que los positivos: escoge cuáles llevan el menos.',
+      ej(p) { const n = p.factores.length; for (let m = 1; m < 1 << n; m++) { const neg = p.factores.map((_, i) => !!(m >> i & 1)); if (neg.filter(Boolean).length % 2 === 0 && p.factores.reduce((a, f, i) => a + (neg[i] ? -f : f), 0) >= 0) return { neg, tocado: true }; } return { neg: p.factores.map(() => false), tocado: true }; } },
+  ],
   ini: p => ({ neg: p.factores.map(() => false), tocado: false }),
   listo: s => !!s.tocado,
   vals: (s, p) => p.factores.map((f, i) => (s.neg[i] ? -f : f)),
@@ -5042,9 +5115,9 @@ XG.juego('signos-condiciones', {
         fin?.(v);
       });
     }
-    return ok => {
+    return (ok, prueba) => {
       muestra(v => {
-        if (ok) return;
+        if (ok || prueba) return;
         const todos = v.every(x => x < 0);
         ui.espera(1500, () => {
           if (todos) ui.nota('Cumple las dos, pero faltó dejar un número positivo. Así sí:');
@@ -5063,6 +5136,15 @@ XG.juego('signos-condiciones', {
 // Potencia con signo (spec 2026-11-24-ejercicios-explora): se arma ±(±b)^e para que valga `meta` llevando un menos adentro del
 // paréntesis. El valor no se ve hasta comprobar. params = { base, max, meta }   state = { fuera, dentro, e, tocado }
 XG.juego('potencia-signo', {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => !!s.dentro && (s.fuera ? -1 : 1) * (-p.base) ** s.e === -p.meta,
+      dice: 'El tamaño está bien, pero el signo salió al revés. Cuenta los menos de adentro: ¿quedan todos en pareja o sobra uno? El menos de afuera se aplica al final, sobre ese resultado.',
+      ej(p) { const g = GAMES['potencia-signo'].solve(p); return { ...g, fuera: !g.fuera }; } },
+    { si: (s, p) => Math.abs(p.base ** s.e) !== Math.abs(p.meta),
+      dice: (s, p) => `El tamaño no coincide. Olvida los signos un momento: ¿cuántas veces hay que multiplicar el ${p.base} por sí mismo para llegar a ${Math.abs(p.meta)}?`,
+      ej(p) { const g = GAMES['potencia-signo'].solve(p); return { ...g, e: g.e > 1 ? g.e - 1 : 2 }; } },
+  ],
   ini: () => ({ fuera: false, dentro: false, e: 1 }),
   valor: (s, p) => (s.fuera ? -1 : 1) * (s.dentro ? -p.base : p.base) ** s.e,
   listo: s => !!s.dentro,
@@ -5085,7 +5167,7 @@ XG.juego('potencia-signo', {
       pot.querySelector(`[data-k="${k}"]`).focus({ preventScroll: true });
       ui.nota(ui.s.dentro ? '' : 'Falta el menos de adentro.');
     };
-    const pe = XG.perilla(ui, per, { et: 'Exponente', min: 1, max: p.max, v: 1, lee: () => '', on: e => { ui.set({ ...ui.s, e }); draw(); } });
+    const pe = XG.perilla(ui, per, { et: 'Exponente', min: 1, max: p.max, v: ui.s.e, lee: () => '', on: e => { ui.set({ ...ui.s, e }); draw(); } });
     draw(); ui.nota('Toca los menos para encenderlos y arrastra el exponente.');
     // Escribe los factores, los empareja de a dos y al final aplica el menos de afuera.
     function corre(s, fin) {
@@ -5105,9 +5187,10 @@ XG.juego('potencia-signo', {
         });
       })();
     }
-    return ok => {
+    return (ok, prueba) => {
       corre(ui.s, v => {
         if (ok) return ui.nota('El menos de afuera se aplica al final.');
+        if (prueba) return ui.nota(`Vale ${XG.menos(v)}, no ${XG.menos(p.meta)}.`);
         ui.nota(`Vale ${XG.menos(v)}, no ${XG.menos(p.meta)}. Mira la que sí.`);
         ui.espera(1500, () => { const g = G.solve(p); ui.muestra(g); ui.lee(''); pe.set(g.e); draw(); corre(g, () => {}); });
       });
@@ -5154,6 +5237,12 @@ XG.juego('potencia-signo', {
 
   XG.juego('parentesis-justo', {
     toks, valor,
+    ensaya: true,
+    errores: [
+      { si: (s, p) => s.a >= 0 && s.b > s.a,
+        dice: (s, p) => `Con el paréntesis ahí la cuenta da ${XG.menos(valor(toks(s, p)))}, y debía dar ${XG.menos(p.meta)}. El paréntesis obliga a hacer primero lo de adentro: piensa qué operación necesitas adelantar para acercarte.`,
+        ej(p) { const g = sol(p), n = numeros(p); for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) if ((a !== g.a || b !== g.b) && valor(toks({ a, b }, p)) !== p.meta) return { a, b }; return { a: 0, b: 0 }; } },
+    ],
     ini: () => ({ a: -1, b: -1 }),
     listo: s => s.a >= 0 && s.b > s.a,
     ok: (s, p) => s.a >= 0 && s.b > s.a && valor(toks(s, p)) === p.meta,
@@ -5216,10 +5305,12 @@ XG.juego('potencia-signo', {
           ui.espera(550, () => { pinta(i); XS.pop(); ui.espera(650, () => { const par = t[i - 2] === '(' && t[i + 2] === ')'; t = aplica(t, i); pinta(-1, par ? i - 2 : i - 1); XS.merge(); paso(); }); });
         })();
       }
-      return ok => {
+      return (ok, prueba) => {
         ui.nota('');
         corre(ui.s, v => {
           if (ok) return ui.nota('Primero el paréntesis; después, lo de afuera.');
+          if (prueba) { ex.classList.remove('done'); ex.querySelectorAll('.new').forEach(x => x.classList.remove('new')); }   // el verde es de la respuesta buena
+          if (prueba) return ui.nota(`Ahí da ${XG.menos(v)}, no ${XG.menos(p.meta)}.`);
           ui.nota(`Ahí da ${XG.menos(v)}. Mira dónde iba.`);
           ui.espera(1500, () => { ex.classList.remove('done'); corre(sol(p), () => {}); });
         });
@@ -6028,7 +6119,7 @@ Object.assign(XG, (() => {
       ini: p => d.ini(p),
       listo: (s, p) => !igual(d.ini(p), s),
       ok: (s, p) => d.ok(s, p), sol: p => d.sol(p), texto: p => d.texto(p),
-      figura: true, tacto: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
+      figura: true, tacto: true, ensaya: true, vive: !!d.vive, manijas: p => d.asas(p), aviso: (s, p) => d.aviso(s, p), bien: (s, p) => d.bien(s, p), lee: (s, p) => d.lee?.(s, p) || '',
       vivo: (s, p) => d.vivo?.(s, p) || '', dib: (v, K, p, f, mem = {}) => d.dib(v, K, p, f, mem), alto: p => d.alto(p),
       monta(stage, p, ui) {
         const H = d.alto(p), ms = xpManijas({ alto: H, manijas: d.asas(p) }), mem = {};
@@ -6080,11 +6171,12 @@ Object.assign(XG, (() => {
         pinta(); ui.nota('');   // la instrucción la da la guía sobre el juego (d.pie queda para lectores de pantalla)
         if (d.vive) late(ui, mem, () => { if (dedo == null) pinta(); });
         const revela = fin => ui.tween(0, 1, d.ms || 1300, pinta, () => { pinta(1); ui.lee(d.lee?.(v, p) || ''); fin(); });
-        return ok => {
+        return (ok, prueba) => {
           dedo = act = null; svg.classList.remove('drag'); ui.nota('');
           revela(() => {
             if (ok) { XS.merge(); return ui.nota(d.bien(v, p)); }
             XS.nope(); ui.nota(d.aviso(v, p), true);
+            if (prueba) return;
             ui.espera(2600, () => {
               const a = { ...v }, b = d.sol(p);
               ui.muestra(b); ui.lee('');

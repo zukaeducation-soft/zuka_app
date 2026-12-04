@@ -2,6 +2,14 @@
 // donde vive. params = { min, max, rotulos, fichas: [{ t: TeX, v }] }   state = { en: [posición | null] }
 // cuelga-porcientos y cuelga-decimales: lo mismo en una recta de 0 a 1 partida en `den` marcas (v se da en marcas).
 for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.juego(name, {
+  ensaya: true,
+  errores: [
+    { si: (s, p) => !p.den && p.fichas.some((f, i) => f.v !== 0 && s.en[i] === -f.v),
+      dice: 'Una ficha quedó al otro lado del 0, a la misma distancia. Un menos delante voltea el número; las barras de valor absoluto le quitan el signo a lo de adentro, y eso se hace primero.',
+      ej: p => ({ en: p.fichas.map((f, i) => (i ? f.v : -f.v)) }) },
+    { si: () => true,
+      dice: (s, p) => { const n = p.fichas.filter((f, i) => s.en[i] !== f.v).length; return `${n === 1 ? 'Una ficha no está' : `${n} fichas no están`} donde vive${n === 1 ? '' : 'n'}. Calcula cada una por separado, de adentro hacia afuera, y cuenta las marcas desde un número que sí esté escrito.`; } },
+  ],
   ini: p => ({ en: p.fichas.map(() => null) }),
   listo: s => s.en.every(v => v != null),
   ok: (s, p) => p.fichas.every((f, i) => s.en[i] === f.v),
@@ -83,9 +91,10 @@ for (const name of ['recta-muda', 'cuelga-porcientos', 'cuelga-decimales']) XG.j
       if (v >= p.min && v <= p.max) pon(i, v);
     };
     draw(); ui.nota(p.pie || 'Cada marca es un número entero.');
-    return ok => {
+    return (ok, prueba) => {
       estado = p.fichas.map((f, i) => (ui.s.en[i] === f.v ? 'bien' : 'mal'));
       draw();
+      if (prueba) return ui.nota('Las rojas no viven ahí.');
       ui.nota(ok ? 'Cada una en su lugar.' : 'Las rojas se van a su lugar.');
       if (!ok) ui.espera(1100, () => { ui.muestra({ en: p.fichas.map(f => f.v) }); estado = estado.map(() => 'bien'); XS.merge(); draw(); });
     };

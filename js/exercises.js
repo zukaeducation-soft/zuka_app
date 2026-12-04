@@ -173,8 +173,35 @@ EX.play = (area, ex, ready) => {
     destroy: () => { disposed = true; inst?.destroy(); },
     demo: () => inst?.demo?.(),
     guideHost: box,
+    // Aprendizaje activo: el estado para diagnosticar el error, y el ensayo (la escena ejecuta la respuesta sin mostrar la buena).
+    state: () => inst?.getState?.(),
+    ensaya: () => !!inst?.ensaya?.(),
+    sigue: () => inst?.sigue?.(),
   };
 };
+
+// ── Aprendizaje activo (spec 2026-12-04-aprendizaje-activo) ──────────────────────────────────────────────────────────
+// Fase 1, en prueba en cuatro lecciones: al primer fallo no se muestra la solución; se dice por qué esa idea falla y se
+// deja corregir. Las demás lecciones siguen como estaban hasta que el usuario apruebe el piloto.
+const ACTIVO_PILOTO = new Set(['pu-cm-1', 'icf-ma-lineal-1', 'alg-0a', 'trig-41a']);
+const activoEn = id => ACTIVO_PILOTO.has(id);
+
+// Pura. El mensaje del error típico en que cae el estado `s`: primero los `errores` del ejercicio, luego los del juego
+// ([{ si(s, p), dice | dice(s, p), ej(p) → estado de ejemplo }]) y, si no, el `aviso` de su armazón. '' si no hay.
+function errorTipico(ex, s) {
+  const g = ex && ex.type === 'play' ? GAMES[ex.game] : null;
+  if (!g || s == null) return '';
+  for (const e of [...(ex.errores || []), ...(g.errores || [])]) {
+    try { if (e.si(s, ex.params)) return String(typeof e.dice === 'function' ? e.dice(s, ex.params) : e.dice || ''); } catch (er) { /* un error mal escrito no tumba la lección */ }
+  }
+  try { return String((g.aviso && g.aviso(s, ex.params)) || ''); } catch (er) { return ''; }
+}
+
+// Pura. Juegos que ya traen sus intentos dentro (tiros, lanzamientos): al fallar no queda nada por ajustar, se empiezan de nuevo.
+function sinReintento(ex) {
+  const g = ex && ex.type === 'play' ? GAMES[ex.game] : null;
+  return !!(g && (g.tiros || g.tira || g.intentos));
+}
 
 // Pista: un botón bajo el enunciado que, al tocarlo, deja ver un empujón (sin regalar la respuesta).
 function hintBlock(ex) {

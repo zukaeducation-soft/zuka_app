@@ -4638,7 +4638,10 @@ PU_JUEGOS.push(({ setLesson, setExam, sol, err, opc, diez }) => {
     opc('Un submarino está a 120 m bajo el nivel del mar. Sube 45 m y después baja tres veces seguidas 20 m cada vez. Con respecto al nivel del mar, su posición final es:',
       ['$-95$ m', '$-15$ m', '$-135$ m', '$135$ m'], 2,
       '$-120 + 45 = -75$ y luego $-75 - 3 \\cdot 20 = -75 - 60 = -135$. Bajo el nivel del mar la posición es negativa.',
-      'Escribe la profundidad con signo menos; subir suma y bajar resta. Las tres bajadas iguales son un producto.'),
+      'Escribe la profundidad con signo menos; subir suma y bajar resta. Las tres bajadas iguales son un producto.',
+      ['Ahí el submarino bajó 20 m una sola vez, y el enunciado dice que fueron tres veces seguidas.',
+        'Ahí las tres bajadas se contaron como si acercaran a la superficie. Bajar aleja del nivel del mar.', '',
+        'Mira el signo: el submarino nunca salió del agua, así que su posición sigue bajo el nivel del mar.']),
   ]);
 
   setLesson('pu-cm-2', [
@@ -4866,7 +4869,8 @@ const PU_DIEZ = [];
   // Zona de examen (js/games/examen-kit.js). En `err` la corrección buena va primero en `fixes`: el juego las revuelve.
   const sol = (q, lines, extra, explain, hint) => play('completa-solucion', 'Completa la solución: arrastra cada ficha a su hueco.', { q, lines, extra }, explain, { hint });
   const err = (q, steps, wrong, fixes, explain, hint) => play('caza-error', 'Encuentra el paso equivocado y corrígelo.', { q, steps, wrong, fixes, fix: 0 }, explain, { hint });
-  const opc = (q, options, answer, explain, hint) => play('opcion-examen', 'Así sale en el examen.', { q, options, answer }, explain, { hint });
+  // `porque[i]`: por qué la opción i no es (se dice en el primer fallo, sin revelar la buena).
+  const opc = (q, options, answer, explain, hint, porque) => play('opcion-examen', 'Así sale en el examen.', porque ? { q, options, answer, porque } : { q, options, answer }, explain, { hint });
   const diez = world => { if (!PU_DIEZ.includes(world)) PU_DIEZ.push(world); };
   const setLesson = (id, list) => { L(id).ex = list.map((e, i) => ({ ...e, canvasGuide: true, motion: i === list.length - 1 })); };
   // Evaluación del mundo: [lección, nota de repaso, ejercicio]. La pista corta se completa con la nota de repaso.

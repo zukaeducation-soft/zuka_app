@@ -74,7 +74,14 @@ const EXQ = (() => {
   }
 
   // ── completa-solucion ──────────────────────────────────────────────────────────────────────────────────────────────
+  // Renglón (desde 1) en que cae cada hueco, para decir dónde mirar sin decir qué va.
+  const renglones = params => params.lines.flatMap((l, i) => Array((l.split(BL).length - 1) / 2).fill(i + 1));
   const completa = {
+    errores: [
+      { si: (s, p) => blanksOf(p).some((b, i) => s?.fill?.[i] !== b),
+        dice(s, p) { const bl = blanksOf(p), r = [...new Set(renglones(p).filter((_, i) => s?.fill?.[i] !== bl[i]))]; return `Revisa ${r.length === 1 ? `el renglón ${r[0]}` : `los renglones ${r.join(' y ')}`}: lo que pusiste ahí no sale de esa cuenta. Hazla aparte y compara; entre las fichas hay errores típicos.`; },
+        ej(p) { const bl = blanksOf(p), otra = (p.extra || [])[0] ?? bl[1] ?? null; return { fill: bl.map((b, i) => (i ? b : otra)) }; } },
+    ],
     grade(state, params) {
       const bl = blanksOf(params);
       return { ok: bl.every((b, i) => state?.fill?.[i] === b), solution: params.lines.map(l => l.replace(BL, '$1')).join(' · ') };
@@ -127,6 +134,14 @@ const EXQ = (() => {
 
   // ── caza-error ─────────────────────────────────────────────────────────────────────────────────────────────────────
   const caza = {
+    errores: [
+      { si: (s, p) => s?.line !== p.wrong,
+        dice: (s, p) => `El paso ${(s?.line ?? 0) + 1} sí se justifica: haz esa cuenta por tu lado y verás que da lo que dice. El error está en otro paso.`,
+        ej: p => ({ line: (p.wrong + 1) % p.steps.length, fix: p.fix }) },
+      { si: (s, p) => s?.line === p.wrong && s?.fix !== p.fix,
+        dice: 'El error sí está en ese paso, pero esa corrección tampoco sale. Rehaz solo la cuenta de ese paso, despacio, y compara con las fichas.',
+        ej: p => ({ line: p.wrong, fix: (p.fix + 1) % p.fixes.length }) },
+    ],
     grade(state, params) {
       return { ok: state?.line === params.wrong && state?.fix === params.fix, solution: `El error está en el paso ${params.wrong + 1}. Debía ser: ${params.fixes[params.fix]}` };
     },
@@ -172,6 +187,11 @@ const EXQ = (() => {
   // ── opcion-examen ──────────────────────────────────────────────────────────────────────────────────────────────────
   const L = 'ABCD';
   const opcion = {
+    errores: [
+      { si: (s, p) => s?.pick !== p.answer,
+        dice: (s, p) => p.porque?.[s?.pick] || 'Esa opción es a la que se llega con un tropiezo en el camino. Tapa las opciones, vuelve al enunciado y haz la cuenta paso a paso; después compara.',
+        ej: p => ({ pick: (p.answer + 1) % p.options.length }) },
+    ],
     grade(state, params) { return { ok: state?.pick === params.answer, solution: `${L[params.answer]}. ${params.options[params.answer]}` }; },
     solve: params => ({ pick: params.answer }),
     create(host, params, api) {
