@@ -1503,6 +1503,31 @@
 /* fin del mundo finanzas */
 
 /* ── mundo medida: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Perímetro y área · «el jardín»: tierra abajo, cielo verde arriba y hileras de surcos finas. */
+.lesson[data-leccion="icf-ma-medida-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 31px, color-mix(in srgb, var(--ok) 7%, transparent) 31px 32px), linear-gradient(180deg, color-mix(in srgb, var(--ok) 6%, var(--card)) 0%, var(--card) 60%, color-mix(in srgb, var(--gold) 12%, var(--card)) 100%);
+  border-radius: 14px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-medida-1"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 31px, color-mix(in srgb, var(--ok) 12%, transparent) 31px 32px), linear-gradient(180deg, color-mix(in srgb, var(--ok) 10%, var(--card)) 0%, var(--card) 60%, color-mix(in srgb, var(--gold) 18%, var(--card)) 100%);
+}
+/* Figuras compuestas y círculos · «la pista»: tartán cálido con líneas de carril curvas desde una esquina. */
+.lesson[data-leccion="icf-ma-medida-2"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 0% 100%, transparent 0 22px, color-mix(in srgb, var(--fire) 8%, transparent) 22px 23px), linear-gradient(160deg, color-mix(in srgb, var(--fire) 10%, var(--card)), var(--card) 70%);
+  border-radius: 18px;
+}
+.lesson[data-leccion="icf-ma-medida-2"] .xp-svg.xd .xl { stroke-linecap: round; }
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-medida-2"] .xp-svg.xd {
+  background: repeating-radial-gradient(circle at 0% 100%, transparent 0 22px, color-mix(in srgb, var(--fire) 14%, transparent) 22px 23px), linear-gradient(160deg, color-mix(in srgb, var(--fire) 12%, var(--card)), var(--card) 70%);
+}
+/* Volumen y capacidad · «la piscina»: azulejos cuadrados y una luz de agua que baja desde arriba. */
+.lesson[data-leccion="icf-ma-medida-3"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 8%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(0deg, color-mix(in srgb, var(--brand) 8%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(180deg, color-mix(in srgb, var(--brand) 14%, var(--card)), var(--card) 75%);
+  border-radius: 10px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-medida-3"] .xp-svg.xd {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(0deg, color-mix(in srgb, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 22px 22px, linear-gradient(180deg, color-mix(in srgb, var(--brand) 16%, var(--card)), var(--card) 75%);
+}
 /* fin del mundo medida */
 
 /* ── mundo forma: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
