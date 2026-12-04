@@ -111,6 +111,11 @@ const WORLDS = (() => {
       ${C(66, 30, 14, INK, 1.2)}${L('M66 30V20M66 30l7 4', TEAL, 1.5)}${L('M92 20h18v18h-18zM92 20l6-5h18l-6 5M116 15v18l-6 5', TEAL, 1)}
       ${T(28, 42, 'm', TEAL, 11)}${T(132, 42, 'kg', INK, 10)}`) },
 
+    'ari-problemas': { name: 'Problemas de Todos los Días', art: plate('ari-problemas', LIME, `
+      ${[[50, 30], [66, 46], [82, 22], [98, 42]].map(([x, y]) => F(`M${x} ${y}h12v${64 - y}h-12z`, LIME, .22) + L(`M${x} ${y}h12v${64 - y}h-12z`, INK, .9)).join('')}
+      ${L('M44 64H116', INK, 1.1)}${L('M44 35H116', LIME, 1.4)}${L('M46 35h4M112 35h4', LIME, .6)}
+      ${T(28, 30, 'x̄', LIME, 12)}${T(132, 32, 'Σ ÷ n', INK, 7)}${T(132, 52, '%', LIME, 10)}`) },
+
     potencias: { name: 'Exponentes y Radicales', art: plate('potencias', VIOLET, `
       ${[[48, .1], [24, .18], [12, .3], [6, .5]].map(([s, o]) => F(`M52 ${66 - s}h${s}v${s}h-${s}z`, VIOLET, o) + L(`M52 ${66 - s}h${s}v${s}h-${s}z`, s === 48 ? VIOLET : INK, s === 48 ? 1.3 : .8)).join('')}
       ${[[6, '1'], [12, '2'], [24, '4'], [48, '8']].map(([s, t]) => T(52 + s, 73, t, INK, 5.5)).join('')}

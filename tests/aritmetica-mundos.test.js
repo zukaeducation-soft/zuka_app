@@ -15,9 +15,11 @@ const exp = [...html.matchAll(/src="(js\/explora[^"]*)"/g)].map(m => m[1]).filte
 const ctx = loadScripts(['js/art.js', ...all, ...exp]);
 const GAMES = get(ctx, 'GAMES'), GUIDES = get(ctx, 'GUIDES'), EXPLORA = get(ctx, 'EXPLORA'), WORLDS = get(ctx, 'WORLDS');
 const COURSES = get(ctx, 'COURSES'), DONE = get(ctx, 'ARI_HECHOS'), TEMARIO = get(ctx, 'ARI_TEMARIO'), GYM = get(ctx, 'GYM_RETOS');
+const REHECHOS = get(ctx, 'ARI_REHECHOS').map(r => r.world);
 const C = COURSES.find(c => c.id === 'aritmetica');
 const SOLO = process.env.ARI || '';
-const NUEVOS = () => C.units.filter(u => /^ari-/.test(u.world) && (!SOLO || u.world === SOLO));
+// Los mundos propios y los heredados que ya se rehicieron (spec 2026-12-03-aritmetica-revision).
+const NUEVOS = () => C.units.filter(u => (/^ari-/.test(u.world) || REHECHOS.includes(u.world)) && (!SOLO || u.world === SOLO));
 const lessons = () => NUEVOS().flatMap(u => u.lessons.map(l => [u, l]));
 const SOURCE = /instruimos|icfes|udea|simulacro|cuadernillo|examen de admisi|arcila|colmayor|\bITM\b/i;
 const K = get(ctx, 'XPK');
@@ -26,14 +28,16 @@ const malo = s => /NaN|undefined|Infinity|\[object|(width|height|r)="-/.test(s);
 const J = e => e.game + JSON.stringify({ ...e.params, autoDemo: undefined });
 
 // Estado: los mundos que ya deben estar hechos. Al terminar todos, la lista los nombra.
-const HECHOS = ['ari-operar', 'ari-divisibilidad', 'ari-signos', 'ari-fracciones', 'ari-decimales', 'ari-logaritmos', 'ari-medidas'];
+const HECHOS = ['ari-operar', 'ari-divisibilidad', 'ari-signos', 'ari-fracciones', 'ari-decimales', 'ari-logaritmos', 'ari-medidas', 'ari-problemas'];
+const HEREDADOS = ['conjuntos', 'numeros', 'razones', 'potencias'];
 
 test('los mundos propios están hechos y en el orden del curso', () => {
   for (const w of HECHOS.filter(w => !SOLO || w === SOLO)) assert.ok(DONE.includes(w), `${w} sin terminar`);
-  assert.equal(TEMARIO.length, 7);
-  const orden = ['conjuntos', 'ari-operar', 'ari-divisibilidad', 'ari-signos', 'ari-fracciones', 'ari-decimales', 'numeros', 'razones', 'potencias', 'ari-logaritmos', 'ari-medidas'];
+  for (const w of HEREDADOS.filter(w => !SOLO || w === SOLO)) assert.ok(REHECHOS.includes(w), `${w} sin rehacer`);
+  assert.equal(TEMARIO.length, 8);
+  const orden = ['conjuntos', 'ari-operar', 'ari-divisibilidad', 'ari-signos', 'ari-fracciones', 'ari-decimales', 'numeros', 'razones', 'potencias', 'ari-logaritmos', 'ari-medidas', 'ari-problemas'];
   assert.equal(C.units.map(u => u.world).join(), orden.filter(w => !/^ari-/.test(w) || DONE.includes(w)).join());
-  for (const u of NUEVOS()) {
+  for (const u of NUEVOS().filter(u => /^ari-/.test(u.world))) {
     const t = TEMARIO.find(t => t[0] === u.world);
     assert.equal(u.title, t[1]);
     assert.equal(u.lessons.map(l => l.title).join('|'), t[2].join('|'), u.world);
@@ -71,7 +75,7 @@ test('cada lección: ocho ejercicios con escena, todos distintos, el último en 
 
 test('evaluaciones: dos preguntas por lección, con escena, nota de repaso y sin repetir los ejercicios', () => {
   for (const u of NUEVOS()) {
-    assert.equal(u.exam.id, `exam-${u.world}`);
+    if (/^ari-/.test(u.world)) assert.equal(u.exam.id, `exam-${u.world}`);
     assert.ok(u.exam.minutes >= 8);
     const vistos = new Set(u.lessons.flatMap(l => l.ex.map(J)));
     for (const l of u.lessons) {

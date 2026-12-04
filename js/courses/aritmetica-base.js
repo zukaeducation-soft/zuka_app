@@ -13,7 +13,12 @@ const ARI_TEMARIO = [
   ['ari-decimales', 'Decimales', ['Décimas, centésimas y milésimas', 'Sumar y restar decimales', 'Multiplicar y dividir decimales', 'Fracciones, decimales y notación científica']],
   ['ari-logaritmos', 'Logaritmos desde Cero', ['Qué es un logaritmo', 'Leyes de los logaritmos', 'Potencias, raíces y logaritmos juntos']],
   ['ari-medidas', 'Magnitudes y Medidas', ['Longitud, masa y capacidad', 'Área y volumen', 'Tiempo y velocidad']],
+  ['ari-problemas', 'Problemas de Todos los Días', ['El promedio', 'Repartos proporcionales', 'Interés simple', 'Problemas de varios pasos']],
 ];
+// Mundos que vinieron de Álgebra y se rehicieron al estándar de los propios (spec 2026-12-03-aritmetica-revision):
+// [{ world, lessons: [{ id, clip: { scenes }, ex }], items }]. js/curso-aritmetica.js cambia sus ejercicios, sus escenas
+// de respaldo y las preguntas de su evaluación; conservan id, título, video y el id de la evaluación.
+const ARI_REHECHOS = [];
 const ARI = (() => {
   const KIND = 'Aritmética';
   // Mundo con su evaluación: items = [[lección, nota de repaso, ejercicio]]; 1.5 minutos por pregunta.
@@ -26,5 +31,7 @@ const ARI = (() => {
     ARI_HECHOS.push(world);
     return { world, title: fila[1], lessons, exam };
   };
-  return { ...ICF, mundo, KIND };
+  // Rehacer un mundo heredado: mismas lecciones (por id), ejercicios y evaluación nuevos.
+  const rehace = (world, lessons, items) => { ARI_REHECHOS.push({ world, lessons, items }); return world; };
+  return { ...ICF, mundo, rehace, KIND };
 })();
