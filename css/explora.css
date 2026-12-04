@@ -1876,6 +1876,30 @@
 /* fin del mundo frecuencias */
 
 /* ── mundo datos: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* Leer gráficas · «papel prensa»: columnas de periódico con su regla fina y un filete arriba, como una página de El Vigía. */
+.lesson[data-leccion="icf-ma-datos-1"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 30%, transparent) 0 2px, transparent 2px 5px, color-mix(in srgb, var(--ink) 14%, transparent) 5px 6px, transparent 6px) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 84px, color-mix(in srgb, var(--ink) 8%, transparent) 84px 85px), color-mix(in srgb, var(--ink) 5%, var(--card));
+  border-radius: 2px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-datos-1"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 2px, transparent 2px 5px, color-mix(in srgb, var(--ink) 25%, transparent) 5px 6px, transparent 6px) 0 0 / 100% 100% no-repeat, repeating-linear-gradient(90deg, transparent 0 84px, color-mix(in srgb, var(--ink) 12%, transparent) 84px 85px), color-mix(in srgb, var(--gold) 6%, white);
+}
+/* Promedio y mediana · «estadio»: franjas de césped cortado y la luz de los reflectores desde arriba. */
+.lesson[data-leccion="icf-ma-datos-2"] .xp-svg.xd {
+  background: radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--gold) 16%, transparent), transparent 62%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--ok) 7%, var(--card)) 0 42px, color-mix(in srgb, var(--ok) 13%, var(--card)) 42px 84px);
+  border-radius: 22px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-datos-2"] .xp-svg.xd {
+  background: radial-gradient(ellipse at 50% -20%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 62%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--ok) 8%, white) 0 42px, color-mix(in srgb, var(--ok) 15%, white) 42px 84px);
+}
+/* Muestras · «planilla de encuesta»: renglones de formulario con su margen y una esquina de sello. */
+.lesson[data-leccion="icf-ma-datos-3"] .xp-svg.xd {
+  background: radial-gradient(circle at calc(100% - 26px) 24px, transparent 13px, color-mix(in srgb, var(--c) 30%, transparent) 13px 14px, transparent 14px), linear-gradient(90deg, transparent 0 30px, color-mix(in srgb, var(--bad) 22%, transparent) 30px 31px, transparent 31px), repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--c) 11%, transparent) 21px 22px), color-mix(in srgb, var(--c) 4%, var(--card));
+  border-radius: 8px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-datos-3"] .xp-svg.xd {
+  background: radial-gradient(circle at calc(100% - 26px) 24px, transparent 13px, color-mix(in srgb, var(--c) 45%, transparent) 13px 14px, transparent 14px), linear-gradient(90deg, transparent 0 30px, color-mix(in srgb, var(--bad) 30%, transparent) 30px 31px, transparent 31px), repeating-linear-gradient(180deg, transparent 0 21px, color-mix(in srgb, var(--c) 18%, transparent) 21px 22px), color-mix(in srgb, var(--c) 3%, white);
+}
 /* fin del mundo datos */
 
 /* ── mundo dispersion: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
