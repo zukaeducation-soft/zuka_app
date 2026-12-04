@@ -245,3 +245,17 @@ test('los archivos de cada mundo vienen con la app, en su lugar, y sin colores f
 test('xpCambia encontró cada paso que quería cambiar', () => {
   assert.deepEqual([...get(ctx, 'XP_CAMBIA_FALLA')], []);
 });
+
+test('todas las 56 lecciones de Matemáticas están rehechas', () => {
+  assert.equal(REHECHAS.join(), RUTA.join());
+});
+
+// Una orden de TeX con la barra sencilla en una cadena JS se pierde (\d → d) o se vuelve un control (\t, \f).
+test('el TeX de los ejercicios no perdió sus barras', () => {
+  const ord = new RegExp('(^|[^A-Za-z' + String.fromCharCode(92, 92) + '])(cdot|div|frac|tfrac|dfrac|times|sqrt)(?![a-z])');
+  for (const id of RUTA) for (const e of todo(leccion(id))) {
+    const s = JSON.stringify(e.params) + (e.explain || '') + (e.hint || '');
+    assert.ok(!/[\t\f\b\v]/.test(JSON.stringify(e).replace(/\[tfbv]/g, '')) && !/\[fbv]/.test(JSON.stringify(e)), `${id} ${e.game}: carácter de control`);
+    for (const m of s.match(/\$[^$]*\$/g) || []) assert.ok(!ord.test(m), `${id} ${e.game}: orden de TeX sin barra: ${m}`);
+  }
+});
