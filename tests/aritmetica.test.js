@@ -46,7 +46,7 @@ test('Aritmética va antes de Álgebra y cada uno tiene sus mundos', () => {
 
 test('no se pierde ninguna lección, ninguna se repite y cada mundo conserva su evaluación', () => {
   assert.equal(ids(MUDADOS()).length, 19);
-  assert.equal(ids(A).length, 19 + 28);
+  assert.equal(ids(A).length, 19 + 32);
   assert.equal(ids(L).length, 24);
   const todas = Array.from(COURSES).flatMap(ids);
   assert.equal(new Set(todas).size, todas.length);
@@ -81,7 +81,7 @@ test('tiene color propio, figura, paleta de juegos y sale en los filtros y en la
 test('el catálogo: las lecciones mudadas cambian de curso y la prueba abre el primer mundo de cada uno', () => {
   const rows = J(get(ctx, 'catalogo(COURSES, [], () => null)'));
   const de = c => rows.filter(r => r.curso === c);
-  assert.equal(de('aritmetica').filter(r => r.tipo === 'leccion').length, 19 + 28);
+  assert.equal(de('aritmetica').filter(r => r.tipo === 'leccion').length, 19 + 32);
   assert.equal(de('algebra').filter(r => r.tipo === 'leccion').length, 24);
   const prueba = c => de(c).filter(r => r.prueba && r.tipo === 'leccion').map(r => r.id).join(' ');
   assert.equal(prueba('aritmetica'), 'alg-0a alg-0b alg-0c');
@@ -185,7 +185,8 @@ test('la migración de la base: curso, lecciones, primer mundo, permisos e insti
   const de = t => [...t.matchAll(/'((?:alg|exam-alg|resumen|jefe-alg)-[\w-]+)'/g)].map(m => m[1]).sort().join(' ');
   const rows = J(get(ctx, 'catalogo(COURSES, [], u => u.world)'));
   assert.equal(de(bloque('mudadas')), rows.filter(r => r.curso === 'aritmetica' && !/ari-/.test(r.id)).map(r => r.id).sort().join(' '));
-  const nuevas = [...bloque('nuevas').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1]);
+  const nuevas = [...bloque('nuevas').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1])
+  nuevas.push(...[...read('supabase/migrations/20261203000001_aritmetica_problemas.sql').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1]));   // el mundo de problemas llegó después (revisión del 2026-12-03)
   for (const r of rows.filter(r => /ari-/.test(r.id) && r.tipo !== 'resumen')) assert.ok(nuevas.includes(r.id), `${r.id} sin fila en la migración`);
   assert.equal(de(bloque('primer mundo')), rows.filter(r => r.curso === 'algebra' && r.prueba).map(r => r.id).sort().join(' '));
   assert.match(sql, /insert into public\.cursos/);

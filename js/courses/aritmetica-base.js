@@ -13,7 +13,7 @@ const ARI_TEMARIO = [
   ['ari-decimales', 'Decimales', ['Décimas, centésimas y milésimas', 'Sumar y restar decimales', 'Multiplicar y dividir decimales', 'Fracciones, decimales y notación científica']],
   ['ari-logaritmos', 'Logaritmos desde Cero', ['Qué es un logaritmo', 'Leyes de los logaritmos', 'Potencias, raíces y logaritmos juntos']],
   ['ari-medidas', 'Magnitudes y Medidas', ['Longitud, masa y capacidad', 'Área y volumen', 'Tiempo y velocidad']],
-  ['ari-problemas', 'Problemas de Todos los Días', ['El promedio', 'Repartos proporcionales', 'Interés simple', 'Problemas de varios pasos']],
+  ['ari-problemas', 'Problemas del Día a Día', ['El promedio', 'Repartos proporcionales', 'Interés simple', 'Problemas de varios pasos']],
 ];
 // Mundos que vinieron de Álgebra y se rehicieron al estándar de los propios (spec 2026-12-03-aritmetica-revision):
 // [{ world, lessons: [{ id, clip: { scenes }, ex }], items }]. js/curso-aritmetica.js cambia sus ejercicios, sus escenas

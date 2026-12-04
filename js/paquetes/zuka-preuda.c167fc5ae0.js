@@ -1,5 +1,121 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
+//#archivo js/games/cuadricula-cien.js
+// Pinta el porcentaje (lección 1.3): una cuadrícula de 10 × 10 que se pinta arrastrando el dedo.
+// Tres rondas («35 %», «3/4», «0,08»): hay que dejar pintadas exactamente las casillas que pide
+// cada una (por ciento = de cada 100).
+// params = { rounds: [{ ask, count }] }   state = { counts: (número | null)[] }
+
+GAMES['cuadricula-cien'] = (() => {
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => state.counts[i] === r.count);
+    const asks = params.rounds.map(r => r.ask), counts = params.rounds.map(r => r.count);
+    const list = a => a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1];
+    return { ok, solution: `${list(asks)} son ${list(counts)} casillas de 100` };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette;
+    const N = params.rounds.length;
+    const cells = params.rounds.map(() => new Array(100).fill(false));
+    const st = { counts: params.rounds.map(() => null) };
+    let locked = false, W = 0, H = 0, round = 0, paint = null, grid = null, tabs = [], nextBtn = null;
+
+    function layout(w, h) {
+      W = w; H = h;
+      const size = Math.min(w - 24, h - 130);
+      grid = { x: (w - size) / 2, y: 60, s: size, c: size / 10 };
+      tabs = params.rounds.map((_, i) => ({ x: 12 + i * ((w - 24) / N), y: 8, w: (w - 24) / N - 6, h: 40 }));
+      nextBtn = { x: grid.x + grid.s - 150, y: grid.y + grid.s + 12, w: 150, h: 34 };
+    }
+    const inside = (b, x, y) => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
+    const cellAt = (x, y) => {
+      const i = Math.floor((x - grid.x) / grid.c), j = Math.floor((y - grid.y) / grid.c);
+      return i >= 0 && i < 10 && j >= 0 && j < 10 ? j * 10 + i : -1;
+    };
+    const count = k => cells[k].filter(Boolean).length;
+    function setCell(idx, v) {
+      if (idx < 0 || cells[round][idx] === v) return;
+      cells[round][idx] = v;
+      st.counts[round] = count(round);
+      api.ready(st.counts.every(c => c !== null));
+    }
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function mini(k, x, y, s) {
+        for (let i = 0; i < 100; i++) {
+          p.fill(cells[k][i] ? C.N : C.line); p.noStroke();   // C.N: en el tema claro el sol casi no se distingue de lo vacío
+          p.rect(x + (i % 10) * s, y + Math.floor(i / 10) * s, s - 0.6, s - 0.6);
+        }
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        // Pestañas de ronda (con miniatura de las rondas ya tocadas).
+        tabs.forEach((t, i) => {
+          const good = st.counts[i] === params.rounds[i].count;
+          const col = locked ? (good ? C.ok : C.bad) : i === round ? C.brand : C.line;
+          p.stroke(col); p.strokeWeight(i === round ? 2.5 : 1.5); p.fill(C.card); p.rect(t.x, t.y, t.w, t.h, 10);
+          p.noStroke(); p.fill(i === round || locked ? C.ink : C.mute); p.textAlign(p.LEFT, p.CENTER); p.textStyle(p.BOLD); p.textSize(14);
+          p.text(params.rounds[i].ask, t.x + 10, t.y + t.h / 2);
+          if (st.counts[i] !== null) mini(i, t.x + t.w - 34, t.y + 5, 3);
+        });
+        // Cuadrícula.
+        const g = cells[round];
+        for (let i = 0; i < 100; i++) {
+          const x = grid.x + (i % 10) * grid.c, y = grid.y + Math.floor(i / 10) * grid.c;
+          p.stroke(C.line); p.strokeWeight(1); p.fill(g[i] ? C.sun : C.card);
+          p.rect(x, y, grid.c, grid.c, 3);
+        }
+        const n = count(round), good = n === params.rounds[round].count;
+        const col = locked ? (good ? C.ok : C.bad) : C.N;
+        p.noStroke(); p.fill(col); p.textAlign(p.LEFT, p.CENTER); p.textStyle(p.BOLD); p.textSize(18);
+        p.text(`${n} de 100`, grid.x + 2, nextBtn.y + nextBtn.h / 2);
+        if (!locked && round < N - 1) {
+          drawTile(p, C, nextBtn, 'Siguiente ronda →', { fill: C.sky, size: 14 });
+        }
+        p.fill(C.mute); p.textSize(11); p.textAlign(p.CENTER, p.CENTER); p.textStyle(p.NORMAL);
+        p.text(locked && !good ? `Eran ${params.rounds[round].count} casillas` : 'Arrastra el dedo para pintar; vuelve a pasar para borrar', W / 2, H - 12);
+      };
+
+      p.mousePressed = () => {
+        if (locked) return;
+        const t = tabs.findIndex(t => inside(t, p.mouseX, p.mouseY));
+        if (t >= 0) { round = t; api.sfx?.tap?.(); return false; }
+        if (round < N - 1 && inside(nextBtn, p.mouseX, p.mouseY)) { round++; api.sfx?.tap?.(); return false; }
+        const idx = cellAt(p.mouseX, p.mouseY);
+        if (idx < 0) return;
+        paint = !cells[round][idx];
+        setCell(idx, paint);
+        return false;
+      };
+      p.mouseDragged = () => {
+        if (locked || paint === null) return;
+        setCell(cellAt(p.mouseX, p.mouseY), paint);
+        return false;
+      };
+      p.mouseReleased = () => {
+        if (paint === null) return;
+        paint = null;
+        api.sfx?.tap?.();
+        return false;
+      };
+    }, 1.15);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ counts: [...st.counts] }),
+      lock() { locked = true; paint = null; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create };
+})();
+;
 //#archivo js/games/rueda-porcentaje.js
 // La rueda del porcentaje (lección 1.3): un pastel marcado en unidades del total (170, 180, 240)
 // y una aguja que se gira; el sector sombreado dice cuántas unidades cubre y hay que dejarlo
@@ -338,6 +454,60 @@ GAMES['lupa-densidad'] = (() => {
   }
 
   return { grade, create, zoomView, between };
+})();
+;
+//#archivo js/games/solapa-cardinal.js
+// Solapa los conjuntos (Álgebra 0, alg-0c; spec 2026-11-18-algebra-revision): el cardinal de la unión. A y B tienen
+// sus puntos (personas); al arrastrar B sobre A, algunos puntos pasan a la zona común y la cuenta se escribe sola:
+// n(A ∪ B) = n(A) + n(B) − n(A ∩ B). Hay que solapar justo lo que hace falta para que la unión tenga el total dado.
+// params = { rounds: [{ a, b, total, A, B }] }   (A, B: qué cuenta cada conjunto)   state = { rounds: [{ k }] }   (k = n(A ∩ B))
+GAMES['solapa-cardinal'] = (() => {
+  const need = r => r.a + r.b - r.total;
+  // Puntos repartidos en un óvalo (rejilla que llena la zona).
+  function dots(p, n, cx, cy, rx, ry, col) {
+    const cols = Math.max(1, Math.ceil(Math.sqrt(n * rx / ry))), rows = Math.ceil(n / cols);
+    p.noStroke(); p.fill(col);
+    for (let i = 0; i < n; i++) { const c = i % cols, rr = Math.floor(i / cols); p.circle(cx + (c - (cols - 1) / 2) * Math.min(14, (2 * rx) / cols), cy + (rr - (rows - 1) / 2) * Math.min(14, (2 * ry) / rows), 7); }
+  }
+  const game = roundsGame({
+    aspect: 1.2,
+    init: () => ({ k: 1 }),
+    ok: (s, r) => s.k === need(r),
+    solution: r => `n(A ∩ B) = ${r.a} + ${r.b} − ${r.total} = ${need(r)}`,
+    prompt: r => `${r.a} ${r.A}, ${r.b} ${r.B}: en total son ${r.total}. Solapa B`,
+    foot: () => 'Arrastra B: lo que comparten queda en la zona común',
+    layout(G) { const W = G.W, H = G.H; G.cy = H * 0.46; G.R = Math.min(W * 0.25, H * 0.2); G.fb = { x: 12, y: H - 88, w: W - 24, h: 54 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r } = G, [SA, SB] = SK.sets(C), good = !VELO.on && G.s.k === need(r), k = G.locked && !good ? need(r) : G.s.k, m = Math.min(r.a, r.b);
+      // La distancia entre centros sale de k: sin compartir, separados; todo compartido, el menor adentro del mayor.
+      const R = G.R, f = m ? k / m : 0, d = 2 * R * (1 - f) + 0.15 * R * f, ax = G.W / 2 - d / 2, bx = G.W / 2 + d / 2;
+      G.bx = bx;
+      SK.membrane(p, C, ax, G.cy, R, R * 0.85, SA.line, { fill: 26 }); SK.membrane(p, C, bx, G.cy, R, R * 0.85, SB.line, { fill: 26 });
+      SK.tag(p, C, 'A', ax - R * 0.7, G.cy - R * 0.85, SA); SK.tag(p, C, 'B', bx + R * 0.7, G.cy - R * 0.85, SB);
+      const lensW = Math.max(0, 2 * R - d) / 2;
+      dots(p, r.a - k, ax - lensW / 2 - R * 0.15, G.cy, Math.max(12, (R - lensW) * 0.6), R * 0.55, SA.line);
+      dots(p, r.b - k, bx + lensW / 2 + R * 0.15, G.cy, Math.max(12, (R - lensW) * 0.6), R * 0.55, SB.line);
+      if (k) dots(p, k, (ax + bx) / 2, G.cy, Math.max(8, lensW * 0.7), R * 0.6, C.brand);
+      TK.label(p, C, `${r.a - k}`, ax - R * 0.55, G.cy + R * 0.95, SA.ink, 12, 40);
+      TK.label(p, C, `${k}`, (ax + bx) / 2, G.cy + R * 0.95, C.ink, 12, 40);
+      TK.label(p, C, `${r.b - k}`, bx + R * 0.55, G.cy + R * 0.95, SB.ink, 12, 40);
+      const u = r.a + r.b - k;
+      SK.formal(p, C, G.fb, `$n(A \\cup B) = ${r.a} + ${r.b} - ${k} = ${u}$`, { kicker: `Meta: ${r.total}`, col: G.locked ? C.ok : u === r.total && !VELO.on ? C.ok : SB.line, size: 17 });
+    },
+    press(G, x, y) { if (Math.abs(y - G.cy) > G.R * 1.1 || x < G.W * 0.3) return false; G.grab = true; game.move(G, x); return true; },
+    drag(G, x) { if (!G.grab) return false; game.move(G, x); return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.bx, y: G.cy }, to: { x: G.bx - G.R * 0.6, y: G.cy }, text: 'Arrastra B sobre A', ty: G.cy - G.R - 22 }),
+    peek: G => ({ cy: G.cy, R: G.R, need: need(G.r) }),
+  });
+  // El dedo fija dónde está B; de ahí sale cuántos puntos comparten.
+  game.move = (G, x) => {
+    const r = G.r, m = Math.min(r.a, r.b), R = G.R, d = Math.max(0.15 * R, Math.min(2 * R, 2 * (x - G.W / 2))), f = (2 * R - d) / (2 * R - 0.15 * R);
+    const k = Math.max(0, Math.min(m, Math.round(f * m)));
+    if (k !== G.s.k || !G.touched[G.cur]) { G.s.k = k; G.touch(); }
+  };
+  return Object.assign(game, { need });
 })();
 ;
 //#archivo js/games/fila-pistas.js
@@ -2786,6 +2956,84 @@ GAMES['arbol-potencia'] = (() => {
   return { ...game, powersOf };
 })();
 ;
+//#archivo js/games/pinta-personas.js
+// Pinta a las personas (Álgebra, porcentajes). Un grupo de personitas que no son 100 (20, 25, 40, 8): se tocan para
+// pintarlas hasta tener el porcentaje pedido. El porcentaje es «de cada 100», así que hay que pasarlo a este total:
+// parte = total · p / 100. Tocar una pintada la despinta.
+// params = { rounds: [{ total, pct, what }] }   state = { painted: [número | null por ronda] }
+
+GAMES['pinta-personas'] = (() => {
+  const want = r => (r.total * r.pct) / 100;
+  const okRound = (k, r) => k === want(r);
+
+  function grade(state, params) {
+    const ok = params.rounds.every((r, i) => okRound(state.painted?.[i], r));
+    return { ok, solution: params.rounds.map(r => `${want(r)} de ${r.total}`).join(' · ') };
+  }
+
+  function create(host, params, api) {
+    const C = api.palette, R = params.rounds;
+    const P = R.map(r => Array(r.total).fill(false)), touched = R.map(() => false);
+    let locked = false, W = 0, H = 0, cur = 0, tabs = [];
+
+    function layout(w, h) { W = w; H = h; tabs = roundTabs(R.length, w); }
+    // Cuadrícula de la ronda actual (se calcula igual al dibujar y al tocar, aunque aún no se haya redibujado).
+    function grid() {
+      const r = R[cur], cols = r.total <= 8 ? 4 : r.total <= 25 ? 5 : 8, rows = Math.ceil(r.total / cols);
+      const top = 98, bot = H - 52, cw = (W - 24) / cols, ch = (bot - top) / rows;
+      return { cols, cw, ch, s: Math.min(cw, ch) * 0.82,
+        cells: Array.from({ length: r.total }, (_, i) => ({ x: 12 + (i % cols) * cw, y: top + Math.floor(i / cols) * ch, w: cw, h: ch })) };
+    }
+    const count = i => P[i].filter(Boolean).length;
+
+    const m = mountSketch(host, (p, size) => {
+      p.setup = () => { p.createCanvas(size.w, size.h); p.textFont('system-ui'); layout(size.w, size.h); };
+      p.onResize = () => layout(size.w, size.h);
+
+      function person(x, y, s, col) {
+        p.noStroke(); p.fill(col);
+        p.circle(x, y - s * 0.28, s * 0.38);
+        p.rect(x - s * 0.24, y - s * 0.06, s * 0.48, s * 0.46, s * 0.2, s * 0.2, s * 0.06, s * 0.06);
+      }
+
+      p.draw = () => {
+        p.background(C.bg);
+        const r = R[cur], k = count(cur), good = okRound(k, r);
+        drawTabs(p, C, tabs, cur, i => (locked ? (okRound(count(i), R[i]) ? C.ok : C.bad) : i === cur ? C.brand : touched[i] ? C.Q : C.line));
+        p.textAlign(p.CENTER, p.CENTER); p.noStroke(); p.fill(C.ink); p.textStyle(p.BOLD);
+        fitText(p, `Pinta al ${String(r.pct)} % del grupo`, W / 2, 56, W - 24, 15);
+        p.fill(C.mute); p.textStyle(p.NORMAL); fitText(p, `${r.total} personas · ${r.what}`, W / 2, 78, W - 24, 12);
+        // Personas en una cuadrícula que llena el espacio
+        const { s, cells } = grid(), shown = locked && !good ? want(r) : null;
+        cells.forEach((c, i) => {
+          const on = shown == null ? P[cur][i] : i < shown;
+          person(c.x + c.w / 2, c.y + c.h / 2, s, on ? (locked ? C.ok : C.sun) : C.mute);
+        });
+        const msg = locked && !good ? `Eran ${want(r)} de ${r.total}` : `pintadas: ${k} de ${r.total}`;
+        p.fill(locked ? C.ok : C.ink); p.textStyle(p.BOLD); fitText(p, msg, W / 2, H - 26, W - 24, 15);
+      };
+
+      p.mousePressed = () => {
+        const x = p.mouseX, y = p.mouseY;
+        const tb = tabs.findIndex(b => hitBox(b, x, y));
+        if (tb >= 0) { cur = tb; api.sfx?.tap?.(); return false; }
+        if (locked) return;
+        const i = grid().cells.findIndex(c => hitBox(c, x, y));
+        if (i >= 0) { P[cur][i] = !P[cur][i]; touched[cur] = true; api.ready(touched.every(Boolean)); api.sfx?.tap?.(); return false; }
+      };
+    }, 1.35);
+
+    return {
+      loaded: m.ready,
+      getState: () => ({ painted: P.map((row, i) => (touched[i] ? row.filter(Boolean).length : null)) }),
+      lock() { locked = true; },
+      destroy: () => m.remove(),
+    };
+  }
+
+  return { grade, create };
+})();
+;
 //#archivo js/games/preuda-cuentas-escena.js
 // Ejercicios de «Las Cuatro Cuentas» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
 // la tabla, platos y grupos de la división, y puntos decimales. Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta) y
@@ -3311,6 +3559,68 @@ GAMES['arbol-potencia'] = (() => {
     ayuda: 'Arrastra «solo», o toca un hueco: el dibujo tacha lo que la frase deja por fuera.',
   });
 }
+;
+//#archivo js/games/corta-igual.js
+// Corta igual (Preuniversitario UdeA, pu-cm-2; spec 2026-11-18-preuda-mundo-1): por qué hace falta un denominador
+// común. Dos barras del mismo largo muestran a/b y c/d con pedazos de distinto tamaño: así no se pueden juntar. Un
+// deslizador recorta las dos barras en n pedacitos iguales; si n no es múltiplo de los dos denominadores, los cortes
+// nuevos no caen sobre los viejos (se ven en rojo). Cuando encajan en las dos, la tercera barra junta (o quita) los
+// pedacitos y el juego escribe la cuenta: «1/2 + 1/3 = 3/6 + 2/6 = 5/6». Vale cualquier denominador común.
+// params = { rounds: [{ a: [num, den], b: [num, den], op?: '+' | '-' }] }   state = { rounds: [{ n }] }
+GAMES['corta-igual'] = (() => {
+  const MAXN = 24, U = 1.5;   // la barra de la suma puede pasar de 1: caben hasta 1.5 unidades
+  const fits = (r, n) => n % r.a[1] === 0 && n % r.b[1] === 0;
+  const lcm = (a, b) => { let n = Math.max(a, b); while (n % a || n % b) n++; return n; };
+  const sign = r => (r.op === '-' ? -1 : 1);
+  const pieces = (r, n) => [r.a[0] * n / r.a[1], r.b[0] * n / r.b[1]];
+  const text = (r, n) => { const [x, y] = pieces(r, n); return `${r.a[0]}/${r.a[1]} ${r.op === '-' ? '−' : '+'} ${r.b[0]}/${r.b[1]} = ${x}/${n} ${r.op === '-' ? '−' : '+'} ${y}/${n} = ${x + sign(r) * y}/${n}`; };
+  const game = roundsGame({
+    aspect: 1.36,
+    init: () => ({ n: 1 }),
+    ok: (s, r) => s.n > 1 && fits(r, s.n),
+    solution: r => text(r, lcm(r.a[1], r.b[1])),
+    prompt: r => `Recorta las dos barras en pedacitos iguales para ${r.op === '-' ? 'restar' : 'sumar'}`,
+    foot: (r, s) => (s.n === 1 ? 'Los pedazos son de distinto tamaño: así no se pueden juntar' : fits(r, s.n) ? (s.n === lcm(r.a[1], r.b[1]) ? 'Encajan en las dos: es el denominador común más pequeño' : `Encajan; también sirve ${lcm(r.a[1], r.b[1])}, que es más pequeño`) : 'Los cortes nuevos no caen sobre los viejos'),
+    layout(G) { G.x0 = 20; G.uw = (G.W - 40) / U; G.slY = G.H - 62; G.px = n => 26 + (n - 1) / (MAXN - 1) * (G.W - 52); },
+    enter(G) { G.dragging = false; },
+    draw(G) {
+      const { p, C, r, s, x0, uw } = G, ok = !VELO.on && fits(r, s.n), n = s.n;
+      TK.label(p, C, ok && n > 1 ? text(r, n) : `${r.a[0]}/${r.a[1]} ${r.op === '-' ? '−' : '+'} ${r.b[0]}/${r.b[1]}`, G.W / 2, 108, G.locked ? (ok ? C.ok : C.bad) : ok && n > 1 ? C.ok : C.ink, 17, G.W - 20);
+      const bar = (y, fr, col, lab) => {
+        p.noStroke(); p.fill(col); p.rect(x0, y, uw * fr[0] / fr[1], 34, 5);
+        p.noFill(); p.stroke(C.ink); p.strokeWeight(2); p.rect(x0, y, uw, 34, 5);
+        for (let k = 1; k < fr[1]; k++) p.line(x0 + uw * k / fr[1], y, x0 + uw * k / fr[1], y + 34);
+        // Los cortes nuevos: finos; en rojo los que no caen sobre un corte viejo cuando no encaja.
+        if (n > 1) for (let k = 1; k < n; k++) { const old = (k * fr[1]) % n === 0; if (old) continue; p.stroke(n % fr[1] ? C.bad : C.bg); p.strokeWeight(1.5); p.line(x0 + uw * k / n, y + 2, x0 + uw * k / n, y + 32); }
+        TK.label(p, C, lab, x0 + uw + 26, y + 17, n > 1 && n % fr[1] ? C.bad : C.mute, 13, 60);
+      };
+      bar(138, r.a, C.sky, n > 1 && n % r.a[1] === 0 ? `${r.a[0] * n / r.a[1]}/${n}` : `${r.a[0]}/${r.a[1]}`);
+      bar(186, r.b, C.coral, n > 1 && n % r.b[1] === 0 ? `${r.b[0] * n / r.b[1]}/${n}` : `${r.b[0]}/${r.b[1]}`);
+      // La barra del resultado: aparece cuando los pedacitos son del mismo tamaño.
+      const y = 248;
+      p.noFill(); p.stroke(C.line); p.strokeWeight(2); p.rect(x0, y, uw, 34, 5);
+      if (ok && n > 1) {
+        const [a, b] = pieces(r, n), w = uw / n, tot = a + sign(r) * b;
+        for (let k = 0; k < (r.op === '-' ? a : a + b); k++) { const gone = r.op === '-' && k >= tot; p.stroke(C.bg); p.strokeWeight(1.5); p.fill(gone ? C.line : k < a ? C.sky : C.coral); p.rect(x0 + k * w, y, w, 34, 3); if (gone) { p.stroke(C.bad); p.strokeWeight(2); p.line(x0 + k * w + 3, y + 4, x0 + (k + 1) * w - 3, y + 30); } }
+        TK.label(p, C, `${tot}/${n}`, x0 + uw + 26, y + 17, C.ok, 14, 60);
+      } else TK.label(p, C, 'todavía no se pueden juntar', x0 + uw / 2, y + 17, C.mute, 12, uw - 10);
+      // Deslizador: en cuántos pedacitos se recorta cada barra.
+      const sy = G.slY;
+      p.stroke(C.line); p.strokeWeight(6); p.line(G.px(1), sy, G.px(MAXN), sy);
+      for (let k = 1; k <= MAXN; k++) { p.stroke(C.bg); p.strokeWeight(1.5); p.line(G.px(k), sy - 3, G.px(k), sy + 3); if (k === 1 || k % 2 === 0) { p.noStroke(); p.fill(C.mute); p.textStyle(p.BOLD); p.textSize(9); p.textAlign(p.CENTER, p.CENTER); p.text(k, G.px(k), sy + 24); } }
+      TK.label(p, C, 'pedacitos por barra', G.W / 2, sy - 26, C.mute, 11, 200);
+      p.stroke(n === 1 ? C.mute : ok ? C.ok : C.bad); p.strokeWeight(3); p.fill(C.cream); p.circle(G.px(n), sy, 30);
+      p.noStroke(); p.fill(inkOn(C.cream, C.ink)); p.textStyle(p.BOLD); p.textSize(13); p.textAlign(p.CENTER, p.CENTER); p.text(n, G.px(n), sy + 1);
+    },
+    press(G, x, y) { if (Math.abs(y - G.slY) > 30) return false; G.dragging = true; game.setN(G, x); return true; },
+    drag(G, x) { if (!G.dragging) return false; game.setN(G, x); return true; },
+    release(G) { G.dragging = false; },
+    demo: G => ({ from: { x: G.px(G.s.n), y: G.slY }, to: { x: G.px(G.s.n < 8 ? 10 : 4), y: G.slY }, text: 'Arrastra: recorta las barras en pedacitos', ty: G.slY - 50 }),
+    peek: G => ({ slY: G.slY, px: [...Array(MAXN).keys()].map(i => G.px(i + 1)) }),
+  });
+  game.setN = (G, x) => { const n = Math.max(1, Math.min(MAXN, Math.round(1 + (x - 26) / (G.W - 52) * (MAXN - 1)))); if (n !== G.s.n || !G.touched[G.cur]) { G.s.n = n; G.touch(); } };
+  return Object.assign(game, { fits, lcm, text });
+})();
 ;
 //#archivo js/games/suma-poligono.js
 // Parte el polígono (Preuniversitario UdeA, pu-ge-1; spec 2026-11-18-preuda-geometria): por qué los ángulos de un

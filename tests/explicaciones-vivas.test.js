@@ -95,19 +95,16 @@ for (const w of VIVOS) {
 }
 
 // ------------------------------------------------------------------------------------------------ los demás cursos
-// Ninguna explicación de estos cursos es solo texto o fichas. DIBUJADAS: las que lo eran y ahora son un dibujo (se les exige
+// Ninguna explicación de estos cursos es solo texto o fichas. Las 19 lecciones de Álgebra que pasaron a Aritmética y se
+// rehicieron (spec 2026-12-03-aritmetica-revision) ya no tienen excepciones aquí. DIBUJADAS: las que lo eran y ahora son un dibujo (se les exige
 // figura, dos cambios o más y rótulos cortos). BARRAS: dibujos hechos solo de rectángulos (barras, rejillas, áreas), revisados.
 const CURSOS = {
   'Álgebra': { id: /^alg-/,
-    DIBUJADAS: `alg-0b:4 alg-11b:4 alg-12c:0 alg-12c:4 alg-12e:0 alg-12f:0 alg-12f:2 alg-12f:4 alg-13c:4 alg-13b:4
-      alg-21a:4 alg-21b:2 alg-21b:4 alg-22a:2 alg-22a:4 alg-22b:0 alg-22b:2 alg-22b:4
-      alg-14b:2 alg-14c:4 alg-14d:0 alg-14d:4 alg-15:0 alg-15:2 alg-15:4
-      alg-23a:2 alg-3:4 alg-24c:2 alg-24c:4 alg-24b:4 alg-23c:2 alg-1:2 alg-4:4
-      alg-23b:0 alg-23b:2 alg-23b:4 alg-92:4 alg-93:4
-      alg-25a:2 alg-25b:0 alg-25b:2 alg-25b:4 alg-101:2 alg-101:4 alg-102:2 alg-102:4 alg-72:4 alg-73:0 alg-73:2 alg-73:4`,
-    BARRAS: `alg-11b:0 alg-11b:2 alg-12:2 alg-12:4 alg-12b:0 alg-12b:2 alg-13:0 alg-13:2 alg-13:4 alg-13b:0 alg-13b:2 alg-13c:2
-      alg-13d:0 alg-13d:2 alg-13d:4 alg-14:0 alg-14b:0 alg-14b:4 alg-14c:0 alg-14d:2 alg-21a:0 alg-22a:0 alg-23a:0 alg-23a:4
-      alg-24b:0 alg-24b:2 alg-3:0 alg-4a:2 alg-71:4 alg-72:2` },
+    DIBUJADAS: `alg-13b:4 alg-14b:2 alg-14c:4 alg-14d:0 alg-14d:4 alg-15:0 alg-15:2 alg-15:4 alg-23a:2 alg-3:4 alg-24c:2
+      alg-24c:4 alg-24b:4 alg-23c:2 alg-1:2 alg-4:4 alg-23b:0 alg-23b:2 alg-23b:4 alg-92:4 alg-93:4 alg-25a:2
+      alg-25b:0 alg-25b:2 alg-25b:4 alg-101:2 alg-101:4 alg-102:2 alg-102:4 alg-72:4 alg-73:0 alg-73:2 alg-73:4`,
+    BARRAS: `alg-13b:0 alg-13b:2 alg-14:0 alg-14b:0 alg-14b:4 alg-14c:0 alg-14d:2 alg-23a:0 alg-23a:4 alg-24b:0 alg-24b:2
+      alg-3:0 alg-4a:2 alg-71:4 alg-72:2` },
   'Trigonometría': { id: /^trig-/,
     DIBUJADAS: `trig-42c:0 trig-43b:4 trig-45:4 trig-4:2 trig-47b:0 trig-47b:2 trig-47b:4 trig-48a:2 trig-48a:4 trig-48b:0 trig-48b:2
       trig-49:2 trig-49:4 trig-46b:2 trig-152:4 trig-153:0` },

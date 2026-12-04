@@ -4,9 +4,10 @@
 //   __ari.galeria('ari-fracciones', 'light')  rejilla con esas escenas, para mirarlas de un vistazo
 //   await __ari.monta('ari-fracciones')       monta cada juego de verdad (lección, evaluación y gimnasio) y devuelve errores
 window.__ari = (() => {
-  const curso = () => COURSES.find(c => c.id === 'aritmetica');
+  const curso = () => COURSES.find(c => c.id === 'aritmetica') || COURSE_ARITMETICA;   // en local puede no estar en la lista (borrador)
   const suyos = world => {
-    const us = curso().units.filter(u => /^ari-/.test(u.world) && (!world || u.world === world));
+    const rehechos = typeof ARI_REHECHOS === 'undefined' ? [] : ARI_REHECHOS.map(r => r.world);
+    const us = curso().units.filter(u => (/^ari-/.test(u.world) || rehechos.includes(u.world)) && (!world || u.world === world));
     const ids = new Set(us.flatMap(u => u.lessons.map(l => l.id)));
     return [...us.flatMap(u => [...u.lessons.flatMap(l => l.ex.map(e => [l.id, e])), ...u.exam.items.map(it => [`examen ${it.lesson}`, it.ex])]),
       ...GYM_RETOS.filter(r => /^gym-a-/.test(r.id) && (!world || r.after.some(a => ids.has(a)))).flatMap(r => r.steps.map(s => [r.id, s.ex]))];

@@ -3019,6 +3019,7 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-ari-decimales.js
 //#convertido js/gimnasio-ari-logaritmos.js
 //#convertido js/gimnasio-ari-medidas.js
+//#convertido js/gimnasio-ari-problemas.js
 //#convertido js/gimnasio-icf.js
 //#convertido js/gimnasio-icf-cuentas.js
 //#convertido js/gimnasio-icf-frecuencias.js

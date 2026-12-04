@@ -14,7 +14,8 @@ const P = g => EX.find(x => x.e.game === g).e.params;
 
 test('hay ejercicios de tocar y las dos tablas nombran solo a ellos', () => {
   assert.ok(EX.length >= 90);
-  for (const t of ['MUEVE', 'PRUEBA']) for (const g in XG[t]) assert.ok(EX.some(x => x.e.game === g), `${t}: ${g}`);
+  const TODOS = [...get(ctx, 'COURSES').flatMap(c => c.units), ...get(ctx, 'ARI_MUNDOS')].flatMap(u => u.lessons).flatMap(l => l.ex);   // Aritmética también los usa
+  for (const t of ['MUEVE', 'PRUEBA']) for (const g in XG[t]) assert.ok(TODOS.some(e => e.game === g && GAMES[g]?.marca), `${t}: ${g}`);
   assert.ok(html.indexOf('marca-mueve.js') > html.lastIndexOf('-escena.js'), 'va después de las escenas');
 });
 

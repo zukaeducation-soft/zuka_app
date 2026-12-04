@@ -32,7 +32,7 @@ El curso tiene 11 mundos y 47 lecciones (specs `2026-12-01-curso-aritmetica` y `
 | 8 | Razones, proporciones y porcentajes | `alg-12`…`alg-13d` | **rehecho** al estándar |
 | 9 | Potenciación y radicación | `alg-21a`…`alg-22b` | **rehecho** al estándar |
 | 10–11 | Logaritmos · Medidas | 6 | se quedan |
-| 12 | **Problemas de Todos los Días** (`ari-problemas`, nuevo) | `ari-problemas-1`…`-4`: El promedio · Repartos proporcionales · Interés simple · Problemas de varios pasos | **nuevo** |
+| 12 | **Problemas del Día a Día** (`ari-problemas`, nuevo) | `ari-problemas-1`…`-4`: El promedio · Repartos proporcionales · Interés simple · Problemas de varios pasos | **nuevo** |
 
 Conjuntos sigue de primero: es el primer mundo de prueba en la base (código de prueba) y el lenguaje de ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ.
 
@@ -52,7 +52,7 @@ Los mundos 2 a 6 ya enseñan a operar; este mundo mira **el sistema completo** y
 - `alg-12d` orden: reglas de la desigualdad (multiplicar por un negativo la voltea), **intervalos** y distancia
   |a − b| como tolerancia.
 
-### Problemas de Todos los Días (nuevo)
+### Problemas del Día a Día (nuevo)
 
 - `ari-problemas-1` El promedio: nivelar torres, la suma total, el dato que falta, el que entra o sale, el ponderado.
 - `ari-problemas-2` Repartos proporcionales: directo (a más aporte, más recibe), por partes, inverso (a más faltas,
