@@ -92,7 +92,8 @@
   const vennCuenta = (v, K) => {
     let s = K.r(20, 10, 300, 128, 'fn', 8) + K.c(130, 74, 54, 'fa') + K.c(210, 74, 54, 'fg');
     s += K.t(78, 30, 'dibujo: 14', 's ta') + K.t(262, 30, 'robótica: 11', 's tg');
-    s += K.t(104, 80, 14 - v.i, 'b') + K.t(170, 80, v.i, 'b') + K.t(236, 80, 11 - v.i, 'b');
+    const i = Math.round(v.i);
+    s += K.t(104, 80, 14 - i, 'b') + K.t(170, 80, i, 'b') + K.t(236, 80, 11 - i, 'b');
     return s + rail(K, 40, 304, 172, 11) + K.t(40, 158, 'los de los dos', 's tm', 'start');
   };
   const OPS = ['P ∪ Q', 'P ∩ Q', 'P − Q', 'Q − P'];
@@ -110,7 +111,7 @@
     let s = K.t(X(0), 30, 'cine: 28', 's ta', 'start') + K.r(X(0), 36, 28 * u, 24, 'fa', 4);
     s += K.t(X(v.o), 82, 'teatro: 22', 's tg', 'start') + K.r(X(v.o), 88, 22 * u, 24, 'fg', 4);
     const cub = Math.max(28, v.o + 22);
-    return s + K.l(X(0), 126, X(cub), 126, 'lf gr') + K.t(X(cub) + 4, 130, `cubierto: ${cub}`, 's tm', 'start');
+    return s + K.l(X(0), 126, X(cub), 126, 'lf gr') + K.t(X(cub), 120, `cubierto: ${cub}`, 's tm', 'end');
   };
   const TP = { C: [150, 84, 62], r: 24 };
   const tpPos = v => [54 + 16 * v.i, 26 + 8 * v.j];
@@ -143,9 +144,9 @@
       manijas: [{ k: ['i', 'j'], min: [0, 0], max: [12, 16], paso: [1, 1], cara: 'xy', en: v => tpPos(v), de: (x, y) => [(x - 54) / 16, (y - 26) / 8] }],
       dice: v => (tpDentro(v) ? 'Nadie de teatro queda fuera de canto.' : 'Hay gente de teatro que no canta: así no.'),
     }, '«Todos los de teatro cantan»: el círculo de teatro va entero dentro del de canto.'),
-    '$': xpMira('dibujo', 'La encuestadora cierra la feria con el diagrama lleno. Cada zona es un grupo que se puede contar sin repetir.', { dib: vennCuenta, v: { i: 6 }, alto: 186 }, [
-      ['Del centro hacia afuera: primero los de los dos, luego los de un solo club.', {}],
-      ['La unión suma los dos grupos y quita una vez a los repetidos.', {}, '$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$'],
+    '$': xpMira('dibujo', 'La encuestadora cierra la feria con el diagrama lleno. Cada zona es un grupo que se puede contar sin repetir.', { dib: vennCuenta, v: { i: 0 }, alto: 186 }, [
+      ['Del centro hacia afuera: primero los de los dos, luego los de un solo club.', { i: 3 }],
+      ['La unión suma los dos grupos y quita una vez a los repetidos.', { i: 6 }, '$n(A \\cup B) = n(A) + n(B) - n(A \\cap B)$'],
       ['En «Probabilidad simple», cada zona dividida entre el total es la probabilidad de caer en ella.', {}],
       ['Un diagrama bien lleno es la mitad de un problema de probabilidad.', {}],
     ], 'Contar sin repetir prepara la probabilidad: casos de la zona entre el total.'),
@@ -163,7 +164,8 @@
   const escalon = (v, K) => {
     let s = K.l(20, 150, 320, 150, 'lm gr');
     for (let n = 1; n <= 6; n++) { const h = 9 + (n - 1) * v.d, x = 30 + (n - 1) * 44; s += K.r(x, 150 - h * 3.4, 34, h * 3.4, n === 6 ? 'fg' : 'fa', 2) + K.t(x + 17, 166, n, 's tm'); }
-    return s + K.t(30 + 5 * 44 + 17, 150 - (9 + 5 * v.d) * 3.4 - 6, 9 + 5 * v.d, 'b tg') + rail(K, 40, 300, 192, 5);
+    if (v.u) s += K.l(47, 150 - 9 * 3.4, 30 + 5 * 44 + 17, 150 - (9 + 5 * v.d) * 3.4, 'la d');   // las puntas en línea recta
+    return s + K.t(30 + 5 * 44 + 17, 150 - (9 + 5 * v.d) * 3.4 - 6, Math.round(9 + 5 * v.d), 'b tg') + rail(K, 40, 300, 192, 5);
   };
   const ronda = (v, K) => {
     let s = K.l(20, 140, 320, 140, 'lm gr');
@@ -199,9 +201,9 @@
       manijas: [{ k: 'n', min: 1, max: 9, paso: 1, cara: 'h', en: v => [40 + (v.n - 1) * 32.5, 196], de: x => (x - 40) / 32.5 + 1 }],
       lee: v => `$S_{${v.n}} = ${2 * v.n * v.n}$`, dice: v => `Se suman los primeros ${v.n} términos.`,
     }, 'El término 6 es 22 y la suma de seis es $\\tfrac{6 \\cdot (2 + 22)}{2} = 72$: el término no es la suma.'),
-    '$': xpMira('dibujo', 'La pelota llegó al pie de la escalera. Sus escalones sumaban de a lo mismo: dibujados, quedan en línea recta.', { dib: escalon, v: { d: 4 }, alto: 206 }, [
-      ['Una sucesión aritmética sube lo mismo en cada paso.', {}],
-      ['Si se unen las puntas de los escalones, queda una recta.', {}],
+    '$': xpMira('dibujo', 'La pelota llegó al pie de la escalera. Sus escalones sumaban de a lo mismo: dibujados, quedan en línea recta.', { dib: escalon, v: { d: 2, u: 0 }, alto: 206 }, [
+      ['Una sucesión aritmética sube lo mismo en cada paso.', { d: 4 }],
+      ['Si se unen las puntas de los escalones, queda una recta.', { u: 1 }],
       ['En «Pendiente como razón de cambio», ese salto fijo es la pendiente de la recta.', {}],
       ['Y el primer escalón dice desde dónde arranca.', {}],
     ], 'Aritmética = recta: el salto es la pendiente.'),

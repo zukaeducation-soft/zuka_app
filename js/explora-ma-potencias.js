@@ -10,10 +10,10 @@
   // Cambia el paso cuyo texto (sin «Tu turno.») empieza así; `vez` elige entre pasos que empiezan igual. Conserva su capítulo y
   // su «Tu turno.».
   const cambia = (id, lista) => {
-    const L = EXPLORA[id], turno = '**Tu turno.** ', sin = p => (p.texto || '').replace(turno, '');
+    const L = EXPLORA[id]; if (!L) return void XP_CAMBIA_FALLA.push(`${id} no tiene explicación`); const turno = '**Tu turno.** ', sin = p => (p.texto || '').replace(turno, '');
     for (const [ini, nuevo, vez = 0] of lista) {
       const hay = L.pasos.map((p, k) => (p.tipo !== 'muestra' && sin(p).startsWith(ini) ? k : -1)).filter(k => k >= 0);
-      if (hay.length <= vez) throw new Error(`cambia: «${ini}» no está en ${id}`);
+      if (hay.length <= vez) { XP_CAMBIA_FALLA.push(`cambia: «${ini}» no está en ${id}`); continue; }
       const viejo = L.pasos[hay[vez]], q = { ...nuevo, cap: viejo.cap };
       if ((viejo.texto || '').startsWith(turno) && !q.texto.startsWith(turno)) q.texto = turno + q.texto;
       L.pasos.splice(hay[vez], 1, q);

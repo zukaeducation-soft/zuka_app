@@ -108,7 +108,7 @@
   // ───────────────────────────────────────── lección 2 · el taller de don Efra
   const taller = (v, K) => {
     let s = K.f(v.a, cuadro(K, 30, 40, 54) + K.t(57, 72, 'x²', 'b') + K.r(100, 40, 14, 54, 'fg', 2) + K.t(107, 110, 'x', 's tm') + cuadro(K, 128, 80, 14, 'ff') + K.t(135, 110, '1', 's tm'));
-    s += K.f(v.b, K.t(30, 132, 'cuadrado de lado x · barra de x por 1 · cuadrito', 's tm', 'start'));
+    s += K.f(v.b, K.t(30, 132, 'x²: cuadrado · x: barra · 1: cuadrito', 's tm', 'start'));
     if (v.c > 0.01) {
       let g = cuadro(K, 170, 40, 40) + cuadro(K, 214, 40, 40);
       for (let i = 0; i < 3; i++) g += K.r(258 + i * 14, 40, 10, 40, 'fg', 2);

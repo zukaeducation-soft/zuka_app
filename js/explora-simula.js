@@ -12,6 +12,7 @@
 const SIM = { modelos: {} };
 const XP_SUMA = {};   // lecciones con práctica añadida (el empaquetador las reconoce por aquí)
 const XP_CAMBIA = {};   // lecciones con pasos cambiados por xpCambia (también las reconoce el empaquetador)
+const XP_CAMBIA_FALLA = [];   // lo que xpCambia no pudo cambiar: ma-hilo exige que quede vacía
 
 // Cambia pasos de una explicación ya escrita (spec 2026-12-03-ma-hilo), sin tocar su archivo. La clave es un trozo del texto
 // del paso viejo que aparece en un solo paso; el valor, el paso nuevo, una lista (para meter pasos antes o después) o una
@@ -19,13 +20,13 @@ const XP_CAMBIA = {};   // lecciones con pasos cambiados por xpCambia (también 
 // con «Tu turno.», el nuevo también. La clave '^' añade al principio (después de la primera explicación) y '$', antes del cierre.
 function xpCambia(id, cambios) {
   const L = EXPLORA[id];
-  if (!L) throw new Error(`xpCambia: ${id} no tiene explicación`);
+  if (!L) return void XP_CAMBIA_FALLA.push(`${id} no tiene explicación`);   // una prueba que carga solo parte de las explicaciones
   const turno = '**Tu turno.** ';
   for (const [clave, nuevo] of Object.entries(cambios)) {
     let i, quita = 1;
     if (clave === '^') { i = 1; quita = 0; } else if (clave === '$') { i = L.pasos.findIndex(p => p.tipo === 'cierre'); quita = 0; if (i < 0) i = L.pasos.length; } else {
       const hay = L.pasos.map((p, k) => ((p.texto || '').includes(clave) ? k : -1)).filter(k => k >= 0);
-      if (hay.length !== 1) throw new Error(`xpCambia: «${clave}» aparece en ${hay.length} pasos de ${id}`);
+      if (hay.length !== 1) { XP_CAMBIA_FALLA.push(`«${clave}» aparece en ${hay.length} pasos de ${id}`); continue; }
       i = hay[0];
     }
     const viejo = quita ? L.pasos[i] : null, cap = viejo ? viejo.cap : (L.pasos[Math.max(0, i - 1)] || {}).cap || 0;

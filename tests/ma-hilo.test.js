@@ -241,3 +241,7 @@ test('los archivos de cada mundo vienen con la app, en su lugar, y sin colores f
   }
   ['tacto-kit.js', 'pendiente-tacto.js', 'pitagoras-tacto.js', 'trayectoria-tacto.js'].forEach(f => assert.ok(!/#[0-9a-fA-F]{3,6}\b/.test(read(`js/games/${f}`)), `${f}: sin colores fijos`));
 });
+
+test('xpCambia encontró cada paso que quería cambiar', () => {
+  assert.deepEqual([...get(ctx, 'XP_CAMBIA_FALLA')], []);
+});
