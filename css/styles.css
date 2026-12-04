@@ -226,32 +226,45 @@ body[data-tab=clips] #tabbar button.on .i { color: #fff; background: rgba(255, 2
 .world-map .trail path { stroke-width: 1.5; }
 /* Componentes de un curso (c.blocks, Preuniversitario UdeA): al entrar se elige uno (renderComponents en js/app.js). */
 .comp-title { margin: 26px 2px 10px; font-family: var(--display); font-weight: 500; font-size: 20px; color: var(--ink); }
-.comp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-.comp-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 24px; border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); background: var(--card); }
-.comp-card.here { border-color: var(--c, var(--brand)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--brand)) var(--halo), transparent); }
-/* portada: la figura del componente sobre su plato, el texto al lado y «Ver mundos» abajo; todo es un botón */
-.comp-open { display: grid; grid-template-columns: 92px minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px 14px; width: 100%; padding: 18px 16px 14px; text-align: left; color: var(--ink);
-  background: radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--c) 22%, var(--card)), var(--card) 68%); }
-.comp-open:focus-visible, .comp-mundo:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; }
-.comp-esc { position: relative; align-self: start; height: 96px; }
-.comp-plato { --pl: var(--c); --pl-pozo: color-mix(in srgb, var(--c) 34%, var(--card)); position: absolute; left: 50%; bottom: 8px; width: 84px; height: 30px; translate: -50% 0; }
-.comp-esc > .cart, .comp-esc > .comp-n { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; transition: translate .4s cubic-bezier(.2, 1.4, .4, 1); }
-.comp-esc > .cart { width: 64px; height: 64px; filter: drop-shadow(0 8px 8px rgba(4, 10, 30, .35)); } .comp-esc > .cart svg { width: 100%; height: 100%; }
-.comp-n { font-family: var(--display); font-size: 44px; font-weight: 600; line-height: 1; color: var(--ink); }
+.comp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.comp-card { min-width: 0; overflow: hidden; border-radius: 20px; border: 1px solid color-mix(in srgb, var(--c) 24%, var(--line)); background: var(--card); transition: border-color var(--mk-medio, .2s); }
+.comp-card.abre { border-color: color-mix(in srgb, var(--c) 62%, var(--line)); }
+.comp-card.here { box-shadow: 0 0 0 1px color-mix(in srgb, var(--c, var(--brand)) var(--halo), transparent); }
+/* cabecera: una fila compacta con la figura del componente sobre su plato, el nombre, de qué trata y el avance. Tocarla despliega el panel */
+.comp-open { display: grid; grid-template-columns: 66px minmax(0, 1fr) 28px; align-items: center; gap: 12px; width: 100%; padding: 10px 12px 10px 10px; text-align: left; color: var(--ink);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--c) 17%, var(--card)), var(--card) 64%); }
+.comp-open:focus-visible, .comp-mundo:focus-visible, .comp-entrar:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; }
+.comp-esc { position: relative; height: 70px; }
+.comp-plato { --pl: var(--c); --pl-pozo: color-mix(in srgb, var(--c) 34%, var(--card)); position: absolute; left: 50%; bottom: 5px; width: 60px; height: 21px; translate: -50% 0; }
+.comp-esc > .cart, .comp-esc > .comp-n { position: absolute; left: 50%; bottom: 13px; translate: -50% 0; transition: translate .4s cubic-bezier(.2, 1.4, .4, 1), rotate .4s cubic-bezier(.2, 1.4, .4, 1); }
+.comp-esc > .cart { width: 54px; height: 54px; filter: drop-shadow(0 6px 6px rgba(4, 10, 30, .32)); } .comp-esc > .cart svg { width: 100%; height: 100%; }
+.comp-card.abre .comp-esc > .cart, .comp-card.abre .comp-n { translate: -50% -3px; rotate: -3deg; }
+.comp-n { font-family: var(--display); font-size: 34px; font-weight: 600; line-height: 1; color: var(--ink); }
 .comp-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.comp-body small { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--c-ink); }
-.comp-body b { font-family: var(--display); font-weight: 500; font-size: 22px; line-height: 1.2; overflow-wrap: anywhere; }
-.comp-desc { font-size: 13.5px; line-height: 1.35; color: var(--mute); }
-.comp-stats { font-size: 13px; font-weight: 600; margin-top: 4px; }
-.comp-prog { display: flex; align-items: center; gap: 8px; }
+.comp-body b { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.2; }
+.comp-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; line-height: 1.35; color: var(--mute); }
+.comp-prog { display: flex; align-items: center; gap: 8px; margin-top: 3px; }
 .comp-prog .mini-bar { flex: 1; }
-.comp-prog small { color: var(--mute); letter-spacing: 0; text-transform: none; }
-.comp-go { grid-column: 1 / -1; align-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0; }
-.comp-next { flex: 1 1 150px; min-width: 0; font-size: 13.5px; line-height: 1.3; color: var(--mute); }
-.comp-entrar { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: color-mix(in srgb, var(--c) 16%, var(--card)); font-size: 14.5px; font-weight: 600; }
+.comp-prog small { font-size: 12.5px; font-variant-numeric: tabular-nums; color: var(--mute); letter-spacing: 0; text-transform: none; }
+.comp-flecha { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: var(--mute); transition: rotate var(--mk-lento, .32s) var(--mk-llega, ease-out), background-color var(--mk-medio, .2s); }
+.comp-flecha svg { width: 18px; height: 18px; }
+.comp-card.abre .comp-flecha { rotate: 180deg; color: var(--ink); background: color-mix(in srgb, var(--c) 22%, transparent); }
+/* panel: cerrado mide cero y no recibe foco; abierto muestra lo que sigue, «Ver mundos» y los mundos del componente */
+.comp-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows var(--mk-lento, .32s) var(--mk-llega, ease-out), visibility 0s var(--mk-lento, .32s); }
+.comp-card.abre .comp-panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.comp-in { min-height: 0; overflow: hidden; }
+.comp-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; min-width: 0; padding: 10px 12px 12px 14px; border-top: 1px solid var(--line); }
+.comp-next { flex: 1 1 150px; display: grid; gap: 2px; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.comp-next small { font-size: 12.5px; font-weight: 400; color: var(--mute); }
+.comp-entrar { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--c) 55%, var(--line)); background: color-mix(in srgb, var(--c) 16%, var(--card)); color: var(--ink); font-size: 14.5px; font-weight: 600; }
 .comp-entrar svg { width: 18px; height: 18px; transition: translate .2s; }
-@media (hover: hover) { .comp-open:hover .comp-entrar { border-color: var(--c); } }
-@media (hover: hover) and (prefers-reduced-motion: no-preference) { .comp-open:hover .comp-esc > .cart, .comp-open:hover .comp-n { translate: -50% -6px; } .comp-open:hover .comp-entrar svg { translate: 4px 0; } }
+@keyframes comp-sube { from { opacity: 0; translate: 0 8px; } }
+.comp-card.abre .comp-mundo { animation: comp-sube var(--mk-lento, .32s) var(--mk-llega, ease-out) backwards; }
+.comp-card.abre .comp-mundo:nth-child(2) { animation-delay: 40ms; } .comp-card.abre .comp-mundo:nth-child(3) { animation-delay: 80ms; } .comp-card.abre .comp-mundo:nth-child(4) { animation-delay: 120ms; }
+.comp-card.abre .comp-mundo:nth-child(5) { animation-delay: 160ms; } .comp-card.abre .comp-mundo:nth-child(n + 6) { animation-delay: 200ms; }
+@media (hover: hover) { .comp-card:not(.abre):hover { border-color: color-mix(in srgb, var(--c) 48%, var(--line)); } .comp-open:hover .comp-flecha { color: var(--ink); } .comp-entrar:hover { border-color: var(--c); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .comp-card:not(.abre) .comp-open:hover .comp-esc > .cart, .comp-card:not(.abre) .comp-open:hover .comp-n { translate: -50% -3px; } .comp-entrar:hover svg { translate: 4px 0; } }
+@media (prefers-reduced-motion: reduce) { .comp-panel, .comp-flecha, .comp-esc > .cart, .comp-esc > .comp-n { transition: none; } .comp-card.abre .comp-mundo { animation: none; } }
 /* mundos: en el celular una fila que se desliza; en computador, rejilla */
 .comp-mundos { display: flex; gap: 4px; padding: 12px 40px 12px 10px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent); overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); }
 .comp-mundos::-webkit-scrollbar { display: none; }

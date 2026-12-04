@@ -249,7 +249,8 @@ const KB = l => l.reduce((n, f) => n + archivos[f].length, 0) / 1024;
 test('el arranque pesa la sexta parte que antes (9.75 MB): sin juegos, sin explicaciones y sin el contenido de los cursos', () => {
   // 2026-11-30: de 6053 a 1555 KB al sacar el contenido de los cursos, los retos y los simulacros. Un mundo nuevo suma
   // al arranque solo su esqueleto (3 a 8 KB): si esto falla, algo con contenido volvió a quedarse en el arranque.
-  assert.ok(KB(lista.arranque) < 1750, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
+  // 2026-12-04: tope de 1750 a 1800 KB por interfaz (figuras de los componentes del Preicfes y su pantalla), no por contenido.
+  assert.ok(KB(lista.arranque) < 1800, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
   const dentro = lista.arranque.flatMap(dentroDe);
   assert.deepEqual(dentro.filter(f => f.startsWith('js/games/') || /^js\/explora/.test(f)).sort(), [...EN_ARRANQUE].sort());
   assert.deepEqual(dentro.filter(f => f.startsWith('js/courses/') || f === 'js/data.js' || /^js\/alg-practica/.test(f)), ['js/courses/preicfes-base.js'], 'el contenido de los cursos va en sus paquetes de datos');

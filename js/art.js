@@ -171,6 +171,67 @@ const BLOCK_ART_BASE = {
     <path d="M49.5 46.5l9 10" stroke="${ART_C.sunDeep}" stroke-width="6" stroke-linecap="round"/>
     <circle cx="43" cy="38" r="11" fill="${ART_C.deep}" stroke="${ART_C.sun}" stroke-width="4"/>
     <path d="M38 35.5h10M38 41h6" stroke="${ART_C.pale}" stroke-width="2.5" stroke-linecap="round"/>`),
+  // Preicfes · Matemáticas: barras de datos sobre sus ejes, la línea de tendencia que sube y π.
+  'preicfes/matematicas': artSvg(`
+    <rect x="17" y="41" width="10" height="15" rx="2" fill="${ART_C.deep}"/><rect x="15" y="39" width="10" height="17" rx="2" fill="${ART_C.soft}"/>
+    <rect x="31" y="31" width="10" height="25" rx="2" fill="${ART_C.deep}"/><rect x="29" y="29" width="10" height="27" rx="2" fill="${ART_C.blue}"/>
+    <rect x="45" y="21" width="10" height="35" rx="2" fill="${ART_C.deep}"/><rect x="43" y="19" width="10" height="37" rx="2" fill="${ART_C.soft}"/>
+    <path d="M8 7v50h52" fill="none" stroke="${ART_C.pale}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 31L34 21L48 10" fill="none" stroke="${ART_C.sun}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="20" cy="31" r="3.6" fill="${ART_C.sun}" stroke="${ART_C.sunDeep}" stroke-width="1.5"/><circle cx="34" cy="21" r="3.6" fill="${ART_C.sun}" stroke="${ART_C.sunDeep}" stroke-width="1.5"/>
+    <circle cx="48" cy="10" r="4.6" fill="${ART_C.sun}" stroke="${ART_C.sunDeep}" stroke-width="1.5"/>
+    <path d="M14.5 12.5h11M17.5 12.5v9M22.5 12.5v9" fill="none" stroke="${ART_C.pale}" stroke-width="2.6" stroke-linecap="round"/>`),
+  // Preicfes · Lectura Crítica: la hoja con una frase resaltada y, bajo la lupa, la cita que se examina.
+  'preicfes/lectura': artSvg(`
+    <rect x="11" y="9" width="36" height="50" rx="4" fill="${ART_C.deep}"/>
+    <rect x="8" y="6" width="36" height="50" rx="4" fill="${ART_C.blue}"/>
+    <path d="M14 14h13" stroke="${ART_C.pale}" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M14 22h24M14 38h10M14 46h8" stroke="${ART_C.pale}" stroke-width="2.2" stroke-linecap="round" opacity=".85"/>
+    <path d="M14 30h20" stroke="${ART_C.sun}" stroke-width="5" stroke-linecap="round"/>
+    <path d="M52 50l8 9" stroke="${ART_C.sunDeep}" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="44" cy="41" r="11.5" fill="${ART_C.deep}" stroke="${ART_C.sun}" stroke-width="4"/>
+    <path d="M38 46v-5a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v5zM45.5 46v-5a5 5 0 0 1 5-5v3a2 2 0 0 0-2 2h2v5z" fill="${ART_C.pale}"/>`),
+  // Preicfes · Sociales y Ciudadanas: el mundo con sus meridianos y, delante, el edificio de las instituciones.
+  'preicfes/sociales': artSvg(`
+    <circle cx="41" cy="23" r="19" fill="${ART_C.deep}" stroke="${ART_C.soft}" stroke-width="2.5"/>
+    <ellipse cx="41" cy="23" rx="8" ry="19" fill="none" stroke="${ART_C.soft}" stroke-width="2"/>
+    <path d="M22 23h38M25.5 13h31M25.5 33h31" stroke="${ART_C.soft}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M33 14c3-3 8-2 9 1s-2 5-1 8 5 2 5 6" fill="none" stroke="${ART_C.pale}" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+    <rect x="6" y="54" width="42" height="6" rx="2" fill="${ART_C.deep}"/>
+    <rect x="4" y="52" width="42" height="6" rx="2" fill="${ART_C.blue}"/>
+    ${[9, 18, 27, 36].map(x => `<rect x="${x}" y="37" width="5.5" height="15" rx="1.5" fill="${ART_C.pale}"/>`).join('')}
+    <rect x="6" y="33" width="38" height="4.5" rx="1.5" fill="${ART_C.blue}"/>
+    <path d="M4 33L25 19L46 33z" fill="${ART_C.sun}" stroke="${ART_C.sunDeep}" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="25" cy="28" r="2.4" fill="${ART_C.sunDeep}"/>`),
+  // Preicfes · Ciencias Naturales: un matraz que burbujea (química), una hoja (biología) y un átomo (física).
+  'preicfes/ciencias': artSvg(`
+    <path d="M28 12h12v13l13 26a5 5 0 0 1-4.5 7H19.5A5 5 0 0 1 15 51l13-26z" fill="${ART_C.deep}" transform="translate(2 2)"/>
+    <path d="M28 12h12v13l13 26a5 5 0 0 1-4.5 7H19.5A5 5 0 0 1 15 51l13-26z" fill="${ART_C.pale}" fill-opacity=".28" stroke="${ART_C.pale}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M22.5 40h23l5.6 11.2a3 3 0 0 1-2.7 4.3H19.6a3 3 0 0 1-2.7-4.3z" fill="${ART_C.blue}"/>
+    <path d="M22.5 40h23" stroke="${ART_C.soft}" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="25.5" y="8" width="17" height="5" rx="2.5" fill="${ART_C.soft}"/>
+    <circle cx="29" cy="48" r="3" fill="${ART_C.sun}"/><circle cx="39" cy="50.5" r="2.2" fill="${ART_C.sun}"/><circle cx="35" cy="33" r="2.4" fill="${ART_C.sun}"/><circle cx="33" cy="22" r="1.8" fill="${ART_C.sun}"/>
+    <path d="M3 27c0-9 6-14 15-14 0 9-5 15-13 15z" fill="${ART_C.soft}"/><path d="M5.5 26.5L14 17" stroke="${ART_C.deep}" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="52" cy="17" rx="10" ry="4.2" fill="none" stroke="${ART_C.sun}" stroke-width="2" transform="rotate(35 52 17)"/>
+    <ellipse cx="52" cy="17" rx="10" ry="4.2" fill="none" stroke="${ART_C.sun}" stroke-width="2" transform="rotate(-35 52 17)"/>
+    <circle cx="52" cy="17" r="2.8" fill="${ART_C.sunDeep}"/>`),
+  // Preicfes · Inglés: dos globos de diálogo, el saludo en inglés y su respuesta.
+  'preicfes/ingles': artSvg(`
+    <path d="M14 10h26a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H24l-9 8v-8.2A8 8 0 0 1 6 30V18a8 8 0 0 1 8-8z" fill="${ART_C.deep}" transform="translate(2.5 2.5)"/>
+    <path d="M14 10h26a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8H24l-9 8v-8.2A8 8 0 0 1 6 30V18a8 8 0 0 1 8-8z" fill="${ART_C.blue}"/>
+    <text x="27" y="29.5" text-anchor="middle" font-family="Plus Jakarta Sans, Jost, sans-serif" font-size="14" font-weight="800" fill="#082344">Hi!</text>
+    <path d="M36 37h17a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7v6l-7-6H36a7 7 0 0 1-7-7v-6a7 7 0 0 1 7-7z" fill="${ART_C.sunDeep}" transform="translate(1.5 1.5)"/>
+    <path d="M36 37h17a7 7 0 0 1 7 7v6a7 7 0 0 1-7 7v6l-7-6H36a7 7 0 0 1-7-7v-6a7 7 0 0 1 7-7z" fill="${ART_C.sun}"/>
+    <circle cx="38" cy="47" r="2.3" fill="#082344"/><circle cx="44.5" cy="47" r="2.3" fill="#082344"/><circle cx="51" cy="47" r="2.3" fill="#082344"/>`),
 };
-const BLOCK_ART = Object.fromEntries(Object.entries(BLOCK_ART_BASE).map(([k, svg]) => [k, artTint(svg, ART_PAL[k.split('/')[0]])]));
+// Un componente puede llevar su propio tono de la gama (y con él se tiñe su tarjeta); si no, usa la paleta del curso.
+const BLOCK_PAL = {
+  'preicfes/matematicas': ART_PAL.calc,     // azul + turquesa
+  'preicfes/lectura': ART_PAL.trig,         // cian + azul
+  'preicfes/sociales': ART_PAL.preicfes,    // turquesa + azul
+  'preicfes/ciencias': ART_PAL.preuda,      // lima + azul
+  'preicfes/ingles': ART_PAL.lin,           // azul cielo + turquesa
+};
+const blockTinta = (c, b) => (BLOCK_PAL[`${c.id}/${b.id}`] || {}).blue || c.color;
+const BLOCK_ART = Object.fromEntries(Object.entries(BLOCK_ART_BASE).map(([k, svg]) => [k, artTint(svg, BLOCK_PAL[k] || ART_PAL[k.split('/')[0]])]));
 const blockArt = (c, b) => (BLOCK_ART[`${c.id}/${b.id}`] ? `<span class="cart lg" aria-hidden="true">${BLOCK_ART[`${c.id}/${b.id}`]}</span>` : '');

@@ -393,31 +393,44 @@ function soonHTML(c, block) {
   return !l.length ? '' : `<section class="soon"><h2>En preparación</h2><p>Los mundos que siguen en este componente.</p><ol>${l.map((u, i) =>
     `<li><small>${u.antes ? `Base, antes de ${esc(u.antes)}` : `Mundo ${n0 + l.slice(0, i + 1).filter(x => !x.antes).length}`} · ${esc(u.area)}</small><b>${esc(u.title)}</b><span>${u.lessons.map(esc).join(' · ')}</span></li>`).join('')}</ol></section>`;
 }
+// Cada componente es una fila compacta (figura, nombre, avance) que se despliega al tocarla: adentro, lo que sigue,
+// «Ver mundos» y sus mundos. Solo hay una abierta; al entrar, la del componente donde se iba (compAbre la recuerda).
+let compAbre = null;
 function renderComponents(c) {
   const ls = lessonsOf(c), doneN = ls.filter(isDone).length;
   const lastL = ls.find(l => l.id === S.lastLesson), last = lastL && blockOf(c, lastL), cur = currentLesson(c);
+  if (compAbre?.course !== c.id) compAbre = { course: c.id, id: last || (cur && blockOf(c, cur)) || c.blocks[0].id };
   view.innerHTML = `<div class="learn cv" style="--c:${c.color}">
     <div class="cv-side">${courseHeadHTML(c)}
     ${cur ? continueCardHTML(c, cur, ls.filter(l => blockOf(c, l) === blockOf(c, cur))) : ''}${accesoAvisoHTML(c)}</div>
     <div class="cv-main">${diagIcfHTML(c)}<h2 class="comp-title">Elige un componente</h2>
     <div class="comp-list">${c.blocks.map((b, k) => {
       const bl = ls.filter(l => blockOf(c, l) === b.id), d = bl.filter(isDone).length, nw = c.units.filter(u => u.block === b.id).length;
-      const nxt = currentLesson(c, b.id), here = b.id === last;
-      return `<article class="comp-card${here ? ' here' : ''}">
-        <button class="comp-open" data-block="${b.id}" type="button"
+      const nxt = currentLesson(c, b.id), here = b.id === last, abre = b.id === compAbre.id, pronto = soonOf(c, b).length;
+      return `<article class="comp-card${here ? ' here' : ''}${abre ? ' abre' : ''}" style="--c:${blockTinta(c, b)}">
+        <button class="comp-open" data-comp="${b.id}" type="button" aria-expanded="${abre}" aria-controls="comp-p-${b.id}"
           aria-label="Componente ${k + 1}: ${esc(b.name)}. ${nw} ${nw === 1 ? 'mundo' : 'mundos'}, ${d} de ${bl.length} lecciones${here ? ', aquí ibas' : ''}">
           <span class="comp-esc" aria-hidden="true"><span class="comp-plato"><i class="pl-lado"></i><span class="pl-cara"></span></span>${blockArt(c, b) || `<span class="comp-n">${k + 1}</span>`}</span>
-          <span class="comp-body"><small>Componente ${k + 1}${here ? ' · aquí ibas' : ''}</small><b>${esc(b.name)}</b><span class="comp-desc">${esc(b.desc)}</span>
-            <span class="comp-stats">${nw} ${nw === 1 ? 'mundo' : 'mundos'} · ${bl.length} lecciones${soonOf(c, b).length ? ` · ${soonOf(c, b).length} en preparación` : ''}</span>
+          <span class="comp-body"><b>${esc(b.name)}</b><span class="comp-desc">${esc(b.desc)}</span>
             <span class="comp-prog"><span class="mini-bar"><i style="width:${(d / bl.length) * 100}%"></i></span><small>${d}/${bl.length}</small></span></span>
-          <span class="comp-go"><span class="comp-next">${nxt ? `${d ? 'Sigue' : 'Empieza'}: ${esc(nxt.title)}` : soonOf(c, b).length ? 'Al día con lo publicado' : 'Componente completado'}</span><span class="comp-entrar">Ver mundos ${ICON.right}</span></span></button>
-        ${compMundosHTML(c, b)}
-        ${libroBloqueHTML(b, true)}</article>`;
+          <span class="comp-flecha" aria-hidden="true">${ICON.down}</span></button>
+        <div class="comp-panel" id="comp-p-${b.id}"><div class="comp-in">
+          <div class="comp-go"><span class="comp-next"><small>${nw} ${nw === 1 ? 'mundo' : 'mundos'} · ${bl.length} lecciones${pronto ? ` · ${pronto} en preparación` : ''}${here ? ' · aquí ibas' : ''}</small>${nxt ? `${d ? 'Sigue' : 'Empieza'}: ${esc(nxt.title)}` : pronto ? 'Al día con lo publicado' : 'Componente completado'}</span>
+            <button class="comp-entrar" data-block="${b.id}" type="button">Ver mundos ${ICON.right}</button></div>
+          ${compMundosHTML(c, b)}
+          ${libroBloqueHTML(b, true)}</div></div></article>`;
     }).join('')}</div>
     ${doneN === ls.length && !soonOf(c).length ? `<div class="course-done">${ICON.star}<div><b>¡Curso completado!</b><p>Repasa cualquier lección o prueba otro curso.</p></div></div>` : ''}
     ${simIcfHTML(c)}</div>
     ${gymFabHTML(c, courseLevelUi(c, null, { done: S.done, last: S.lastLesson }))}
   </div>`;
+  view.querySelectorAll('[data-comp]').forEach(b => b.onclick = () => {   // se despliega aquí mismo; tocar la abierta la cierra
+    compAbre = { course: c.id, id: compAbre.id === b.dataset.comp ? '' : b.dataset.comp };
+    view.querySelectorAll('.comp-card').forEach(card => {
+      const h = $('.comp-open', card), on = h.dataset.comp === compAbre.id;
+      card.classList.toggle('abre', on); h.setAttribute('aria-expanded', on);
+    });
+  });
   view.querySelectorAll('[data-block]').forEach(b => b.onclick = () => {
     openBlock = { course: c.id, id: b.dataset.block }; renderLearn(); $('[data-back]', view)?.focus({ preventScroll: true });
   });

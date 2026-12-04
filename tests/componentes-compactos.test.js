@@ -1,0 +1,60 @@
+// «Elige un componente» compacta e interactiva (pedido del 2026-12-04): cada componente es una fila con su figura
+// propia que se despliega al tocarla; los libros del Preicfes no se muestran por ahora.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { ROOT, loadScripts, get } = require('./load');
+const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+
+const ctx = loadScripts(['js/art.js', 'js/courses/preicfes-base.js']);
+const BLOQUES = get(ctx, 'PI_BLOCKS');
+
+test('cada componente del Preicfes tiene su figura, distinta, con su propia paleta de la gama', () => {
+  const B = get(ctx, 'BLOCK_ART'), PAL = get(ctx, 'BLOCK_PAL'), marca = Object.values(get(ctx, 'ART_PAL'));
+  const figs = BLOQUES.map(b => B[`preicfes/${b.id}`] || '');
+  BLOQUES.forEach((b, i) => {
+    const pal = PAL[`preicfes/${b.id}`];
+    assert.match(figs[i], /^<svg viewBox="0 0 64 64"/, `${b.id} sin figura`);
+    assert.ok(pal && marca.includes(pal), `${b.id}: paleta de la identidad`);
+    const libres = ['#082344', '#ffffff'];   // tinta de la marca y blanco, para letras y brillos
+    for (const col of figs[i].match(/#[0-9a-fA-F]{6}/g)) assert.ok(Object.values(pal).includes(col) || libres.includes(col), `${b.id}: ${col}`);
+  });
+  assert.equal(new Set(figs).size, BLOQUES.length, 'ninguna repetida');
+  assert.equal(new Set(BLOQUES.map(b => PAL[`preicfes/${b.id}`].blue)).size, BLOQUES.length, 'cada componente con su tono');
+});
+
+test('el color de la tarjeta es el del componente y, si no tiene, el del curso', () => {
+  const tinta = get(ctx, 'blockTinta');
+  assert.equal(tinta({ id: 'preicfes', color: '#000000' }, { id: 'ciencias' }), get(ctx, 'BLOCK_PAL')['preicfes/ciencias'].blue);
+  assert.equal(tinta({ id: 'otro', color: '#123456' }, { id: 'x' }), '#123456');
+});
+
+test('la tarjeta es una fila que se despliega: cabecera con aria-expanded, panel aparte y «Ver mundos» adentro', () => {
+  const app = read('js/app.js'), r = app.slice(app.indexOf('function renderComponents(c) {'), app.indexOf('function renderLearn() {'));
+  assert.match(r, /class="comp-open" data-comp="\$\{b\.id\}"[^>]*aria-expanded="\$\{abre\}"[^>]*aria-controls=/);
+  assert.match(r, /<\/button>\s*<div class="comp-panel"/, 'el panel va fuera del botón: no hay botones anidados');
+  assert.match(r, /class="comp-entrar" data-block="\$\{b\.id\}"/);
+  assert.match(r, /style="--c:\$\{blockTinta\(c, b\)\}"/);
+  assert.doesNotMatch(r, /<small>Componente \$\{k \+ 1\}/, 'sin rótulo encima del nombre');
+  assert.match(r, /compAbre = /, 'recuerda cuál quedó abierto');
+});
+
+test('el panel cerrado no recibe foco y la apertura respeta «reducir movimiento»', () => {
+  const css = read('css/styles.css');
+  assert.match(css, /\.comp-panel \{[^}]*grid-template-rows: 0fr[^}]*visibility: hidden/);
+  assert.match(css, /\.comp-card\.abre \.comp-panel \{[^}]*grid-template-rows: 1fr[^}]*visibility: visible/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.comp-panel[^}]*transition: none/);
+});
+
+test('los libros del Preicfes no se muestran por ahora dentro del curso; los demás sí', () => {
+  const t = loadScripts(['js/acceso.js', 'js/tienda.js']);
+  t.esc = x => String(x); t.cuentaEsAdmin = () => false; t.cuentaDeColegio = () => false;
+  const T = get(t, 'Tienda'), card = get(t, 'libroBloqueHTML');
+  const libro = { id: 5, curso: 'preicfes', titulo: 'Pensar con números', publicado: true, version: 1, paginas: 279, muestra: 8 };
+  T.libros = [libro, { ...libro, id: 1, curso: 'preuda', titulo: 'Número y forma' }];
+  assert.ok(get(t, 'LIBROS_VER').ocultos.includes('preicfes'));
+  assert.equal(card({ id: 'matematicas', name: 'Matemáticas', libros: [5] }), '');
+  assert.equal(card({ id: 'matematicas', name: 'Matemáticas', libros: [5] }, true), '');
+  assert.match(card({ id: 'razonamiento', name: 'Razonamiento lógico', libros: [1] }), /data-leer="1"/);
+});

@@ -524,9 +524,11 @@ function librosHTML() {
     <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-leer="${l.id}" aria-label="${esc(l.titulo)}: leer">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>Leer</small></button>`).join('')}</div></section>`;
 }
 // Los libros de un componente: arriba de sus mundos y, en versión corta, en su tarjeta. Se leen de un toque, o se ve la muestra.
+// LIBROS_VER.ocultos: cursos cuyos libros no se muestran por ahora dentro del curso (pedido del 2026-12-04: el Preicfes).
+const LIBROS_VER = { ocultos: ['preicfes'] };
 function libroBloqueHTML(block, corto = false) {
   if (!block || !block.libros || cuentaDeColegio()) return '';
-  const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l)).map(l => {
+  const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l) && !LIBROS_VER.ocultos.includes(l.curso)).map(l => {
     const mio = libroMio(l.id), nota = mio ? `${l.paginas} páginas` : corto ? 'Muestra gratis' : 'Completo al comprar el curso';
     return `<button type="button" class="td-del-bloque" data-leer="${l.id}">${tiendaPortada(l.id)}
       <span>${corto ? '' : `<small>Libro de ${esc(block.name)}</small>`}<b>${esc(l.titulo)}</b><small>${nota}</small><em>${mio ? 'Leer' : 'Ver muestra'}</em></span></button>`;

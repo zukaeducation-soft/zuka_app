@@ -153,6 +153,7 @@ test('cada componente del Preicfes tiene el libro de su área y cada uno del Pre
 test('las tarjetas del componente: leer lo propio, la muestra a quien no lo tiene, y nada si no se puede abrir o es de colegio', () => {
   ctx.esc = x => String(x); ctx.cuentaEsAdmin = () => false; ctx.cuentaDeColegio = () => false;
   const T = f('Tienda'), card = f('libroBloqueHTML'), antes = { libros: T.libros, propios: T.propios, mios: T.mios };
+  f('LIBROS_VER').ocultos = [];   // los del Preicfes están ocultos por ahora (tests/componentes-compactos.test.js)
   const libro = { id: 5, curso: 'preicfes', titulo: 'Pensar con números', publicado: true, version: 1, paginas: 279, muestra: 8 };
   const bloque = { id: 'matematicas', name: 'Matemáticas', libros: [5] };
   T.libros = [libro]; T.mios = []; T.propios = [{ curso: 'preicfes', tipo: 'pago', hasta: '2999-01-01T00:00:00Z' }];
