@@ -8254,36 +8254,6 @@ const FRX = {
   });
 }
 ;
-//#archivo js/explora-det-icf-cn-atomo.js
-// Lecciones muy detalladas del mundo «icf-cn-atomo» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-celula.js
-// Lecciones muy detalladas del mundo «icf-cn-celula» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-cts.js
-// Lecciones muy detalladas del mundo «icf-cn-cts» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-ecosistemas.js
-// Lecciones muy detalladas del mundo «icf-cn-ecosistemas» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-electrico.js
-// Lecciones muy detalladas del mundo «icf-cn-electrico» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-energia.js
-// Lecciones muy detalladas del mundo «icf-cn-energia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-gases.js
-// Lecciones muy detalladas del mundo «icf-cn-gases» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-herencia.js
-// Lecciones muy detalladas del mundo «icf-cn-herencia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-ondas.js
-// Lecciones muy detalladas del mundo «icf-cn-ondas» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-cn-reacciones.js
-// Lecciones muy detalladas del mundo «icf-cn-reacciones» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-icf-en-corto.js
 // Lecciones muy detalladas del mundo «icf-en-corto» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;
