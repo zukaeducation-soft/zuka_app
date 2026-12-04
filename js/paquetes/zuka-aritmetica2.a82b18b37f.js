@@ -1907,7 +1907,7 @@
         ['De cada pareja sale un solo factor, porque √(2 · 2) = 2.', { sale: 1, r: 'salen un 2 y un 3' }],
         ['Afuera queda 2 · 3 = 6 y adentro el 2 que no tenía pareja.', { r: '√72 = 6√2' }],
         ['Atajo: 72 = 36 · 2, y 36 es un cuadrado perfecto: √36 = 6.', { t: 'el cuadrado perfecto más grande', r: '√72 = √36 · √2 = 6√2' }],
-        ['Comprobación: 6√2 ≈ 6 · 1.41 = 8.49, y √72 ≈ 8.49. Coinciden.', { r: '6√2 ≈ 8.49 ≈ √72' }],
+        ['Comprobación: 6√2 ≈ 6 · 1.414 ≈ 8.49, y √72 ≈ 8.49. Coinciden.', { r: '6√2 ≈ 8.49 ≈ √72' }],
       ], 'De cada pareja de factores iguales sale uno; lo que no tiene pareja se queda adentro.'),
       xpHaz('casillas', 'Simplifica al máximo.', { filas: [{ tex: '$\\sqrt{50}$', r: '5√2' }, { tex: '$\\sqrt{20}$', r: '2√5' }, { tex: '$\\sqrt{80}$', r: '4√5' }], fichas: ['5√2', '2√5', '4√5', '25√2', '10√2', '2√20'], pista: 'Busca el cuadrado perfecto más grande que divide a cada número.' }, '50 = 25 · 2, 20 = 4 · 5 y 80 = 16 · 5.')],
     ['Sumar radicales semejantes',

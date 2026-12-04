@@ -84,7 +84,7 @@ punto y miles con espacio.
   antes. Los juegos, en `js/games/ari-escena-<mundo>.js` con prefijos `cj-`, `rr-`, `rz-`, `pt-` (y `pb-` el mundo nuevo).
 - El mundo nuevo es un mundo propio más (`ARI_TEMARIO`, lámina en `js/worlds.js`, gimnasio `js/gimnasio-ari-problemas.js`).
 - Los ejercicios viejos de `alg-practica.js` quedan escritos pero ya no se ven en Aritmética.
-- Base de datos: `supabase/migrations/20261203000001_aritmetica_problemas.sql` añade las cinco filas del mundo nuevo a
+- Base de datos: `supabase/migrations/20261204000001_aritmetica_problemas.sql` añade las cinco filas del mundo nuevo a
   `lecciones` (sin video).
 
 ## Pruebas

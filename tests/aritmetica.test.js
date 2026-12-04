@@ -186,7 +186,7 @@ test('la migración de la base: curso, lecciones, primer mundo, permisos e insti
   const rows = J(get(ctx, 'catalogo(COURSES, [], u => u.world)'));
   assert.equal(de(bloque('mudadas')), rows.filter(r => r.curso === 'aritmetica' && !/ari-/.test(r.id)).map(r => r.id).sort().join(' '));
   const nuevas = [...bloque('nuevas').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1])
-  nuevas.push(...[...read('supabase/migrations/20261203000001_aritmetica_problemas.sql').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1]));   // el mundo de problemas llegó después (revisión del 2026-12-03)
+  nuevas.push(...[...read('supabase/migrations/20261204000001_aritmetica_problemas.sql').matchAll(/'((?:exam-)?ari-[\w-]+)'/g)].map(m => m[1]));   // el mundo de problemas llegó después (revisión del 2026-12-03)
   for (const r of rows.filter(r => /ari-/.test(r.id) && r.tipo !== 'resumen')) assert.ok(nuevas.includes(r.id), `${r.id} sin fila en la migración`);
   assert.equal(de(bloque('primer mundo')), rows.filter(r => r.curso === 'algebra' && r.prueba).map(r => r.id).sort().join(' '));
   assert.match(sql, /insert into public\.cursos/);

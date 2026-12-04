@@ -12,7 +12,8 @@
   const figura = (nombre, d) => { XG.figura(nombre, d); ariGuia(nombre, 'figura'); };
   const rotula = (nombre, d) => { XG.rotula(nombre, { fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), aviso: avisa, bien: p => p.ok, ...d }); ariGuia(nombre, 'rotula'); };
   const marca = (nombre, d) => { XG.marca(nombre, d); ariGuia(nombre, 'marca'); };
-  const tiros = (nombre, d) => { XG.tiros(nombre, d); ariGuia(nombre, 'tiros'); };
+  const conTex = s => (/\$/.test(s) || !/[\\^_]/.test(s) ? s : `$${s}$`);   // la cuenta va a tex(): sin $…$ saldría escrita con barras
+  const tiros = (nombre, d) => { XG.tiros(nombre, d.cuenta ? { ...d, cuenta: (...a) => conTex(String(d.cuenta(...a))) } : d); ariGuia(nombre, 'tiros'); };
   // Barra partida en d partes iguales; se llenan n a partir de la parte `desde`.
   const barra = (K, x, y, w, h, d, n, cls = 'fa', desde = 0) => {
     let s = K.r(x, y, w, h, 'fc', 4);

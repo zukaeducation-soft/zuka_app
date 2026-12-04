@@ -5056,7 +5056,7 @@ ARI_MUNDOS.push((() => {
     x('pt-cociente', 'Cancela factores iguales arriba y abajo. Arrastra el **exponente** que queda en cada división.', {
       filas: [{ b: 'x', a: 9, c: 4 }, { b: '10', a: 6, c: 6 }, { b: '2', a: 3, c: 5 }], metas: ['5', '0', '−2'], fichas: ['5', '0', '−2', '13', '1', '2'],
       mira: ['Cada factor de abajo se cancela con uno de arriba: cuenta los que sobran arriba.', 'Si arriba y abajo hay los mismos, se cancelan todos: queda 1, que es la potencia de exponente 0.', 'Si sobran abajo, el exponente es arriba menos abajo y queda negativo.'],
-      trampas: { '0:13': 'Al dividir se restan los exponentes, no se suman.', '1:1': 'x¹ sería la base sola; aquí no sobra ningún factor: el exponente es 0.', '2:2': 'Arriba menos abajo: 3 − 5 da negativo, porque sobran factores abajo.' }, ok: 'Dividir resta exponentes: arriba menos abajo.' },
+      trampas: { '0:13': 'Al dividir se restan los exponentes, no se suman.', '1:1': '10¹ sería la base sola; aquí no sobra ningún factor: el exponente es 0.', '2:2': 'Arriba menos abajo: 3 − 5 da negativo, porque sobran factores abajo.' }, ok: 'Dividir resta exponentes: arriba menos abajo.' },
       '$\\tfrac{x^9}{x^4} = x^{9 - 4} = x^5$; $\\tfrac{10^6}{10^6} = 10^0 = 1$; $\\tfrac{2^3}{2^5} = 2^{-2} = \\tfrac14$.',
       'Tacha un factor de arriba por cada uno de abajo. El exponente que queda es arriba menos abajo, aunque dé cero o negativo.'),
     x('pt-paquetes', 'Hay **4** paquetes y cada uno trae $2^3$. Escribe todo como **una sola** potencia de 2: $(2^3)^4 = 2^{\\square}$.', { b: 2, a: 3, c: 4, max: 16 },

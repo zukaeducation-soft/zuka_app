@@ -1869,7 +1869,8 @@ GAMES['persecucion'] = (() => {
   const figura = (nombre, d) => { XG.figura(nombre, d); ariGuia(nombre, 'figura'); };
   const rotula = (nombre, d) => { XG.rotula(nombre, { fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), aviso: avisa, bien: p => p.ok, ...d }); ariGuia(nombre, 'rotula'); };
   const marca = (nombre, d) => { XG.marca(nombre, d); ariGuia(nombre, 'marca'); };
-  const tiros = (nombre, d) => { XG.tiros(nombre, d); ariGuia(nombre, 'tiros'); };
+  const conTex = s => (/\$/.test(s) || !/[\\^_]/.test(s) ? s : `$${s}$`);   // la cuenta va a tex(): sin $…$ saldría escrita con barras
+  const tiros = (nombre, d) => { XG.tiros(nombre, d.cuenta ? { ...d, cuenta: (...a) => conTex(String(d.cuenta(...a))) } : d); ariGuia(nombre, 'tiros'); };
   // Barra partida en d partes iguales; se llenan n a partir de la parte `desde`.
   const barra = (K, x, y, w, h, d, n, cls = 'fa', desde = 0) => {
     let s = K.r(x, y, w, h, 'fc', 4);
@@ -4645,7 +4646,8 @@ GAMES['persecucion'] = (() => {
   const avisa = (q, p) => { const i = p.metas.findIndex((m, k) => q[k][0] !== m); return p.trampas?.[`${i}:${q[i][0]}`] || p.mira[i]; };
   const figura = (nombre, d) => { XG.figura(nombre, d); ariGuia(nombre, 'figura'); };
   const rotula = (nombre, d) => { XG.rotula(nombre, { fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), aviso: avisa, bien: p => p.ok, ...d }); ariGuia(nombre, 'rotula'); };
-  const tiros = (nombre, d) => { XG.tiros(nombre, d); ariGuia(nombre, 'tiros'); };
+  const conTex = s => (/\$/.test(s) || !/[\\^_]/.test(s) ? s : `$${s}$`);   // la cuenta va a tex(): sin $…$ saldría escrita con barras
+  const tiros = (nombre, d) => { XG.tiros(nombre, d.cuenta ? { ...d, cuenta: (...a) => conTex(String(d.cuenta(...a))) } : d); ariGuia(nombre, 'tiros'); };
   // Manijas sobre la figura: a lo largo de una pista horizontal o vertical.
   const pista = (k, min, max, paso, x0, x1, y, rot) => ({ k, min, max, paso, rot, en: v => [x0 + (v[k] - min) * (x1 - x0) / (max - min), y], de: x => min + (x - x0) * (max - min) / (x1 - x0) });
   const alza = (k, min, max, paso, yb, yt, x, rot) => ({ k, min, max, paso, rot, en: v => [x, yb - (v[k] - min) * (yb - yt) / (max - min)], de: (x, y) => min + (yb - y) * (max - min) / (yb - yt) });
@@ -5424,7 +5426,8 @@ GAMES['persecucion'] = (() => {
   const figura = (nombre, d) => { XG.figura(nombre, d); ariGuia(nombre, 'figura'); };
   const rotula = (nombre, d) => { XG.rotula(nombre, { fichas: p => p.fichas, metas: p => p.metas, texto: p => p.metas.join('; '), aviso: avisa, bien: p => p.ok, ...d }); ariGuia(nombre, 'rotula'); };
   const marca = (nombre, d) => { XG.marca(nombre, d); ariGuia(nombre, 'marca'); };
-  const tiros = (nombre, d) => { XG.tiros(nombre, d); ariGuia(nombre, 'tiros'); };
+  const conTex = s => (/\$/.test(s) || !/[\\^_]/.test(s) ? s : `$${s}$`);   // la cuenta va a tex(): sin $…$ saldría escrita con barras
+  const tiros = (nombre, d) => { XG.tiros(nombre, d.cuenta ? { ...d, cuenta: (...a) => conTex(String(d.cuenta(...a))) } : d); ariGuia(nombre, 'tiros'); };
   // Signo radical de x0 a x1 con la línea de arriba en y (alto h).
   const radical = (K, x0, x1, y, h, cls = 'gr') => K.pl([[x0 - 18, y + h * 0.55], [x0 - 12, y + h * 0.45], [x0 - 6, y + h], [x0, y], [x1, y]], cls);
   // Ficha redonda con un número.

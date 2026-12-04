@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadScripts, get, ROOT } = require('./load');
 
-const all = require('./load').enRepo(require('./load').htmlRepo()).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|acceso|alg-practica|curso-aritmetica/.test(f));
+const all = require('./load').enRepo(require('./load').htmlRepo()).filter(f => /content|games\/|courses\/|data\.js|worlds|guia|acceso|alg-practica|curso-aritmetica|explora/.test(f));
 const ctx = loadScripts(['js/art.js', ...all]);
 const C = get(ctx, 'COURSES').find(c => c.id === 'aritmetica');
 const ALG = get(ctx, 'COURSES').find(c => c.id === 'algebra');
@@ -55,8 +55,27 @@ test('ningún juego se repite entre lecciones de los mundos rehechos y el nuevo'
 });
 
 test('la migración añade las lecciones del mundo nuevo', () => {
-  const sql = fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261203000001_aritmetica_problemas.sql'), 'utf8');
+  const sql = fs.readFileSync(path.join(ROOT, 'supabase/migrations/20261204000001_aritmetica_problemas.sql'), 'utf8');
   for (const l of C.units.at(-1).lessons) assert.match(sql, new RegExp(`'${l.id}', 'leccion', 'aritmetica', '${l.title}'`));
   assert.match(sql, /'exam-ari-problemas', 'evaluacion', 'aritmetica'/);
   assert.match(sql, /on conflict \(id\) do/);
+});
+
+test('las lecciones rehechas intercalan los ejercicios entre los capítulos de la explicación', () => {
+  const xpRuta = get(ctx, 'xpRuta');
+  for (const w of REHECHOS) for (const l of C.units.find(u => u.world === w).lessons) {
+    const r = xpRuta(l);
+    assert.ok((r.more || []).length > 0, `${l.id}: la explicación entera y luego los ejercicios`);
+    assert.equal(r.ex.length, l.ex.length, `${l.id}: no se pierde ningún ejercicio`);
+  }
+});
+
+test('lo que leen los juegos de tiros es TeX entre $…$, nunca con barras a la vista', () => {
+  const G = get(ctx, 'GAMES'), malas = [];
+  for (const u of C.units) for (const e of [...u.lessons.flatMap(l => l.ex), ...u.exam.items.map(i => i.ex)]) {
+    if (!e.params || !e.params.tiros || !G[e.game]) continue;
+    const s = String(G[e.game].grade(G[e.game].solve(e.params), e.params).solution);
+    if (/\\[a-z,]/.test(s.replace(/\$[^$]*\$/g, ''))) malas.push(`${e.game}: ${s.slice(0, 60)}`);
+  }
+  assert.deepEqual(malas, []);
 });

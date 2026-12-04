@@ -812,7 +812,7 @@ function xpReparte(def, ex) {
 // siguiente metida en la cola (`more`, content.js). Las demás lecciones salen igual.
 function xpRuta(l) {
   const def = EXPLORA[l.id];
-  if (!def || l.lab || !XP_RUTA.test(l.id) || !l.ex?.length) return l;
+  if (!def || l.lab || !(XP_RUTA.test(l.id) || def.practica) || !l.ex?.length) return l;   // con `practica` también (Aritmética rehecha, ids alg-)
   const ex = [], cortes = [], more = [];
   xpReparte(def, l.ex).forEach((lista, k) => {
     ex.push(...lista);
