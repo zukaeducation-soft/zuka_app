@@ -8867,8 +8867,8 @@ EXPLORA['icf-ma-proporcion-4'].practica = {
     let s = '';
     for (let i = 0; i < 9; i++) s += K.r(14 + i * 22, 26, 20, 28, 'fn d', 4) + K.t(24 + i * 22, 45, '?', 's tm');
     s += K.t(112, 74, '9 cosas', 's tm');
-    s += K.arc(234, 34, 8, 0, 360, 'la') + K.t(248, 39, 'manilla 2 mil', 's', 'start');
-    s += K.c(232, 66, 6, 'fa') + K.r(236, 64, 12, 4, 'fa', 1) + K.t(248, 71, 'llavero 1 mil', 's', 'start');
+    s += K.arc(234, 34, 8, 0, 360, 'la') + K.t(256, 39, 'manilla 2 mil', 's', 'start');
+    s += K.c(232, 66, 6, 'fa') + K.r(236, 64, 12, 4, 'fa', 1) + K.t(256, 71, 'llavero 1 mil', 's', 'start');
     return s + K.t(170, 104, 'pagaron 14 mil en total', 's ta');
   };
 

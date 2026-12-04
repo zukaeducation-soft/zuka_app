@@ -2145,3 +2145,7 @@
 .lesson[data-leccion^="icf-ma-"] .xp-read.swap::after { animation: atm-visor .6s var(--mk-llega, cubic-bezier(.2,.8,.2,1)); }
 @keyframes atm-visor { from { transform: scaleX(.15); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .lesson[data-leccion^="icf-ma-"] .xp-read.swap::after { animation: none; } }
+
+/* La figura del problema dentro de la hoja (figura.dib, js/explora-lectura.js): ocupa todo el ancho de la hoja, como una escena. */
+.hj-hoja .hj-fig-xd { margin-inline: -10px; margin-bottom: 10px; }
+.hj-hoja .hj-fig-xd svg { display: block; width: 100%; height: auto; }

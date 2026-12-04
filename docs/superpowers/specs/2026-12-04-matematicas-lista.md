@@ -74,8 +74,12 @@ Decisiones de autor aplicadas después (21): ver el informe de la entrega en el 
 
 **Siguen abiertos (menores):** dos textos de lineal pasan de 170 letras (lineal-1 paso 4, lineal-3 paso 14); en medida y
 forma un `review` de la evaluación no describe exactamente el ítem nuevo; ayudantes de dibujo sin uso (`P9`, `ruedas`); la
-figura del «Tu turno» de datos-3 se acerca a la opción correcta. Las figuras nuevas se miraron en galería (claro y oscuro),
-no una por una dentro de la lección.
+figura del «Tu turno» de datos-3 se acerca a la opción correcta.
+
+**Figuras del capítulo de examen revisadas (2026-12-04):** un robot abrió las 106 dentro de la lección real, a 375 px y en
+los dos temas (textos fuera del lienzo, encimados, letra pequeña, rellenos sin color) y luego se miraron todas en rejilla.
+Corregido: la figura ocupa todo el ancho de la hoja (antes la letra quedaba en 9.6 px), un número que se salía en
+Espacio 3 y un icono encima de su rótulo en Ecuaciones 3.
 
 ## 4. Diseño: la atmósfera de cada mundo
 
