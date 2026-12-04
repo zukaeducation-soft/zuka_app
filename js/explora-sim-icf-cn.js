@@ -121,12 +121,12 @@ xpSuma('icf-cn-gases-1', {
 // ------------------------------------------------------------------------------------------- Movimiento: fuerzas y equilibrio
 xpSuma('icf-cn-movimiento-2', {
   'Juntar las fuerzas': [
-    simHaz('fuerzas', 'Alguien empuja a la derecha con 8 N. Ajusta el **empuje a la izquierda** hasta dejar el bloque en equilibrio.',
+    ilHaz('empuje', 'Alguien empuja a la derecha con 8 N. Ajusta el **empuje a la izquierda** hasta dejar el carrito en equilibrio.',
       { v: { F1: 8, F2: 2, m: 2 }, mueve: ['F2'], hasta: c => c.neta === 0, sol: { F2: 8 } },
       'Equilibrio no es que no haya fuerzas: es que se anulan y la neta vale cero.'),
   ],
   'Fuerza, masa y aceleración': [
-    simHaz('fuerzas', 'La fuerza neta es de 8 N. Sube la **masa** de 2 kg a 4 kg y mira la aceleración.',
+    ilHaz('empuje', 'La fuerza neta es de 8 N. Sube la **masa** de 2 kg a 4 kg con más pesas y mira la aceleración.',
       { v: { F1: 8, F2: 0, m: 2 }, mueve: ['m'], hasta: (c, v) => v.m === 4, sol: { m: 4 },
         predice: { q: 'Con la misma fuerza neta, si la masa se duplica, la aceleración…', ops: ['baja a la mitad', 'se duplica', 'no cambia'], bien: 0,
           porque: 'La misma fuerza repartida en el doble de masa acelera la mitad.' } },

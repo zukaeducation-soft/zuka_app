@@ -2030,3 +2030,75 @@
   background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 22%, white) 0 10px, transparent 10px), repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--gold) 16%, transparent) 25px 26px), color-mix(in srgb, var(--gold) 9%, white);
 }
 /* fin del mundo argumenta */
+
+/* ---- Ilustraciones con volumen y movimiento (js/explora-ilustra.js, spec 2026-12-04-ilustraciones-vivas) ----
+   Cada familia de color es una rampa de la gama de la marca: 1 claro (cara de arriba), 2 base (frente), 3 sombra (costado)
+   y t tinta (bordes y pastillas). La luz viene de arriba a la izquierda. Tema oscuro primero; el claro, abajo. */
+.il {
+  --il-papel: var(--bg);
+  --il-a1: color-mix(in srgb, var(--z-azul) 62%, white); --il-a2: var(--z-azul); --il-a3: color-mix(in srgb, var(--z-azul) 70%, black); --il-at: color-mix(in srgb, var(--z-azul) 38%, black); --il-ax: color-mix(in srgb, var(--z-azul) 45%, white);
+  --il-b1: color-mix(in srgb, var(--z-cian) 60%, white); --il-b2: var(--z-cian); --il-b3: color-mix(in srgb, var(--z-cian) 68%, black); --il-bt: color-mix(in srgb, var(--z-cian) 36%, black); --il-bx: color-mix(in srgb, var(--z-cian) 70%, white);
+  --il-c1: color-mix(in srgb, var(--z-turquesa) 58%, white); --il-c2: var(--z-turquesa); --il-c3: color-mix(in srgb, var(--z-turquesa) 66%, black); --il-ct: color-mix(in srgb, var(--z-turquesa) 34%, black); --il-cx: color-mix(in srgb, var(--z-turquesa) 70%, white);
+  --il-d1: color-mix(in srgb, var(--z-lima) 56%, white); --il-d2: var(--z-lima); --il-d3: color-mix(in srgb, var(--z-lima) 64%, black); --il-dt: color-mix(in srgb, var(--z-lima) 32%, black); --il-dx: color-mix(in srgb, var(--z-lima) 72%, white);
+  --il-n1: color-mix(in srgb, var(--z-profundo) 46%, white); --il-n2: color-mix(in srgb, var(--z-profundo) 66%, white); --il-n3: color-mix(in srgb, var(--z-profundo) 88%, white); --il-nt: var(--z-profundo); --il-nx: color-mix(in srgb, var(--z-profundo) 14%, white);
+  --il-suelo: color-mix(in srgb, var(--z-profundo) 78%, white); --il-som: black;
+}
+:root[data-theme="light"] .il {
+  --il-a1: color-mix(in srgb, var(--z-azul) 52%, white); --il-b1: color-mix(in srgb, var(--z-cian) 50%, white); --il-c1: color-mix(in srgb, var(--z-turquesa) 48%, white); --il-d1: color-mix(in srgb, var(--z-lima) 46%, white);
+  --il-ax: color-mix(in srgb, var(--z-azul) 82%, black); --il-bx: color-mix(in srgb, var(--z-cian) 52%, black); --il-cx: color-mix(in srgb, var(--z-turquesa) 50%, black); --il-dx: color-mix(in srgb, var(--z-lima) 44%, black);
+  --il-n1: color-mix(in srgb, var(--z-profundo) 14%, white); --il-n2: color-mix(in srgb, var(--z-profundo) 30%, white); --il-n3: color-mix(in srgb, var(--z-profundo) 52%, white); --il-nx: var(--z-profundo);
+  --il-suelo: color-mix(in srgb, var(--z-profundo) 12%, white); --il-som: var(--z-profundo);
+}
+.xp-svg.il { display: block; touch-action: pan-y; cursor: default; overflow: hidden; border-radius: 14px; }
+.il-caja { gap: 8px; }
+.il-a1 { fill: var(--il-a1); } .il-a2 { fill: var(--il-a2); } .il-a3 { fill: var(--il-a3); } .il-at { fill: var(--il-at); } .il-ats { stroke: var(--il-at); }
+.il-b1 { fill: var(--il-b1); } .il-b2 { fill: var(--il-b2); } .il-b3 { fill: var(--il-b3); } .il-bt { fill: var(--il-bt); } .il-bts { stroke: var(--il-bt); }
+.il-c1 { fill: var(--il-c1); } .il-c2 { fill: var(--il-c2); } .il-c3 { fill: var(--il-c3); } .il-ct { fill: var(--il-ct); } .il-cts { stroke: var(--il-ct); }
+.il-d1 { fill: var(--il-d1); } .il-d2 { fill: var(--il-d2); } .il-d3 { fill: var(--il-d3); } .il-dt { fill: var(--il-dt); } .il-dts { stroke: var(--il-dt); }
+.il-n1 { fill: var(--il-n1); } .il-n2 { fill: var(--il-n2); } .il-n3 { fill: var(--il-n3); } .il-nt { fill: var(--il-nt); } .il-nts { stroke: var(--il-nt); }
+.il-ats, .il-bts, .il-cts, .il-dts, .il-nts { stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.il-som { fill: var(--il-som); }
+.il-gan, .il-ran { fill: none; } .il-ran { stroke-width: 1; opacity: .7; }
+.il-tor { fill: var(--il-nt); }
+.il-bri { fill: white; opacity: .3; }
+.il-bri.il-lin { fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; }
+.il-sue .il-n1 { fill: var(--il-suelo); }
+.il-riel { fill: var(--il-n2); }
+.il-reg { fill: none; stroke: var(--il-nx); stroke-width: 1.2; opacity: .7; }
+.il-rn { fill: var(--il-nx); font: 600 12px/1 var(--display); text-anchor: middle; font-variant-numeric: tabular-nums; opacity: .85; }
+.il-ru { text-anchor: end; }
+.il-tx { font: 700 13.5px/1 var(--display); text-anchor: middle; fill: var(--il-nx); paint-order: stroke; stroke: var(--il-papel); stroke-width: 3.5px; stroke-linejoin: round; font-variant-numeric: tabular-nums; }
+.il-tx.il-iz { text-anchor: start; } .il-tx.il-de { text-anchor: end; }
+.il-tx.il-ax { fill: var(--il-ax); } .il-tx.il-bx { fill: var(--il-bx); } .il-tx.il-cx { fill: var(--il-cx); } .il-tx.il-dx { fill: var(--il-dx); }
+.il-dat .il-tx { font-size: 13.5px; }
+.il-pas rect { opacity: .92; }
+.il-pt { fill: white; font: 700 12.5px/1 var(--display); text-anchor: middle; }
+.il-halo { fill: var(--il-papel); stroke: var(--il-papel); stroke-linecap: round; stroke-linejoin: round; }
+.il-h5 { fill: none; stroke-width: 8; } .il-h3 { stroke-width: 4; }
+.il-av, .il-bv, .il-cv, .il-dv, .il-nv { fill: none; stroke-width: 4; stroke-linecap: round; }
+.il-av { stroke: var(--il-ax); } .il-bv { stroke: var(--il-bx); } .il-cv { stroke: var(--il-cx); } .il-dv { stroke: var(--il-dx); } .il-nv { stroke: var(--il-nx); }
+.il-ap { fill: var(--il-ax); } .il-bp { fill: var(--il-bx); } .il-cp { fill: var(--il-cx); } .il-dp { fill: var(--il-dx); } .il-np { fill: var(--il-nx); }
+.il-mar { fill: var(--il-dx); stroke: var(--il-papel); stroke-width: 1.2; }
+.il-fan { fill: none; stroke: var(--il-nx); stroke-width: 1.2; stroke-dasharray: 2 2; opacity: .6; }
+.il-cue path { fill: none; stroke-linecap: round; }
+.il-cu0 { stroke: var(--il-nt); stroke-width: 5; } .il-cu1 { stroke: var(--il-n2); stroke-width: 3.4; } .il-cu2 { stroke: var(--il-n1); stroke-width: 1.4; stroke-dasharray: 3 4; }
+/* Lo que se arrastra: zona de toque grande y transparente, y un perno a la vista. */
+.il-asa { touch-action: none; cursor: grab; outline: none; }
+.il.drag .il-asa { cursor: grabbing; }
+.il-toque { fill: transparent; }
+.il-perno { fill: var(--il-papel); stroke: var(--brand); stroke-width: 2.5; transition: r var(--mk-rapido, .2s); }
+.il-perno2 { fill: var(--brand); }
+.il-asa:hover .il-perno, .il.drag .il-perno { r: 9px; }
+.il-asa:focus-visible .il-perno { stroke-width: 4; }
+.il-pista { pointer-events: none; animation: ilPista calc(var(--mk-lento, .4s) * 3) ease-in-out infinite; }
+.il-pista path { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.il-pista text { fill: var(--brand); font: 700 13px/1 var(--display); text-anchor: middle; paint-order: stroke; stroke: var(--il-papel); stroke-width: 3px; }
+@keyframes ilPista { 0%, 100% { translate: -5px 0; } 50% { translate: 5px 0; } }
+@media (prefers-reduced-motion: reduce) { .il-pista { animation: none; } }
+.il-mandos { width: 100%; max-width: 440px; display: grid; gap: 4px; }
+.il-mando { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; min-height: 46px; font: 600 13.5px/1.2 var(--display); color: var(--ink); }
+.il-mando input { grid-column: 1; width: 100%; height: 28px; accent-color: var(--brand); touch-action: pan-y; }
+.il-mando span { grid-column: 1 / -1; color: var(--mute); }
+.il-mando b { grid-column: 2; grid-row: 2; min-width: 2ch; text-align: right; font-size: 17px; font-variant-numeric: tabular-nums; }
+.il-caja.xs-espera { opacity: .45; }
+.il .il-gan { stroke: var(--il-nx); stroke-width: 1.6; }

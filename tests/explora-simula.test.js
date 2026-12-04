@@ -114,7 +114,7 @@ test('cada paso con simulación se puede cumplir con sus mandos y no nace cumpli
 });
 
 test('las simulaciones están en Ciencias y en Sociales', () => {
-  const con = (id, sim) => pasos(id, p => p.tipo === 'simula' && p.sim === sim).length;
+  const con = (id, sim) => pasos(id, p => (p.tipo === 'simula' && p.sim === sim) || (p.tipo === 'vive' && sim === 'fuerzas' && p.mundo === 'empuje')).length;
   const cn = [['icf-cn-electrico-1', 'circuito'], ['icf-cn-ondas-1', 'onda'], ['icf-cn-materia-1', 'calienta'], ['icf-cn-materia-1', 'flota'], ['icf-cn-reacciones-3', 'ph'],
     ['icf-cn-reacciones-3', 'neutraliza'], ['icf-cn-herencia-1', 'punnett'], ['icf-cn-ecosistemas-1', 'piramide'], ['icf-cn-gases-1', 'gas'], ['icf-cn-movimiento-2', 'fuerzas'], ['icf-cn-energia-1', 'energia']];
   for (const [id, sim] of cn) assert.ok(con(id, sim) >= 1, `${id} usa ${sim}`);
@@ -125,7 +125,7 @@ test('lo añadido es práctica dentro de un capítulo que ya explicaba la idea',
   assert.ok(Object.keys(XP_SUMA).length >= 12);
   for (const id of Object.keys(XP_SUMA)) {
     const L = EXPLORA[id], ult = L.caps.length - 1;
-    const nuevos = L.pasos.filter(p => ['simula', 'mapa', 'charla', 'letrero'].includes(p.tipo) || p.linea);
+    const nuevos = L.pasos.filter(p => ['simula', 'vive', 'mapa', 'charla', 'letrero'].includes(p.tipo) || p.linea);
     assert.equal(nuevos.length, XP_SUMA[id], id);
     for (const p of nuevos) {
       assert.ok(p.cap < ult, `${id}: no va en el problema final`);

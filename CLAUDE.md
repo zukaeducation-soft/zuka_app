@@ -188,6 +188,17 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   juego (a la primera, al segundo, fallado, dejado, con pista; sin datos del estudiante) y `/admin#aprendizaje` lo muestra;
   migración `20261204000002_medida_ejercicios.sql`, **aplicada en Supabase el 2026-12-04** (con permiso del usuario). Faltan las fases 2 a 6 de la spec y pasar
   las demás lecciones (añadir el id al piloto y escribir lo que pida la prueba).
+- **Ilustraciones con volumen y movimiento** (pedido del 2026-12-04, con las «directivas estilo Brilliant» del usuario y las reglas
+  de oficio de la skill `anatomy`; spec `2026-12-04-ilustraciones-vivas`, pruebas `tests/ilustra.test.js`). Kit `IL`
+  (`js/explora-ilustra.js`, después de `explora-simula-2.js`; estilos `.il*` al final de `css/explora.css`): piezas con sombra de
+  contacto, tres tonos y brillo (`caja`, `pelota`, `rueda`, `carro`, `pesa`, `cuerda`, `flecha`, `suelo` con regla en metros), por
+  familias de color `a b c d n` que salen de `--z-azul` … `--z-profundo` (**ni el JS ni ese bloque de CSS escriben un color**), y
+  movimiento (`IL.suave`, `IL.resorte`, `IL.bucle`, que se detiene solo, `IL.particulas`). Paso **`vive`** (`ilHaz`, mismas opciones
+  que `simHaz`): un mundo `IL.mundos[n]` que corre con la física de verdad (`ini`, `paso`, `dib`), se manipula sobre el dibujo
+  (`asas`: se arrastra la punta de una flecha), deja marcas de estroboscopio y la corrida anterior como fantasma. El objeto es la
+  explicación: un aparato reconocible con piezas que pertenecen al mecanismo (en `empuje`, cada pesa del carrito es 1 kg). Muestra
+  en `icf-cn-movimiento-2`; **espera el visto bueno del usuario** para pasar más lecciones (lista en la spec). Para abrir un paso
+  suelto en el navegador: `XP_MEM[id] = { memo: {}, estados: [], hechos: […], i }` antes de `startLesson`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,
