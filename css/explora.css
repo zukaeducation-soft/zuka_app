@@ -1943,4 +1943,29 @@
 /* fin del mundo azar */
 
 /* ── mundo argumenta: el ambiente de cada lección (data-leccion), en tema oscuro y claro ── */
+/* ¿Es correcto el razonamiento? · «pizarra del detective»: corcho cálido con la luz de una lámpara en una esquina. */
+.lesson[data-leccion="icf-ma-argumenta-1"] .xp-svg.xd {
+  background: radial-gradient(90% 80% at 12% 8%, color-mix(in srgb, var(--gold) 16%, var(--card)) 0%, transparent 60%), repeating-radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--fire) 7%, var(--bg)) 0 3px, color-mix(in srgb, var(--fire) 4%, var(--bg)) 3px 7px);
+  border-radius: 6px;
+  outline: 1px solid color-mix(in srgb, var(--fire) 22%, transparent);
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-argumenta-1"] .xp-svg.xd {
+  background: radial-gradient(90% 80% at 12% 8%, color-mix(in srgb, var(--gold) 14%, white) 0%, transparent 60%), repeating-radial-gradient(circle at 70% 60%, color-mix(in srgb, var(--fire) 8%, white) 0 3px, color-mix(in srgb, var(--fire) 4%, white) 3px 7px);
+}
+/* Contraejemplos · «tribunal»: columnas de mármol a contraluz y el estrado al fondo. */
+.lesson[data-leccion="icf-ma-argumenta-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 46px, color-mix(in srgb, var(--brand) 8%, transparent) 46px 58px), linear-gradient(180deg, color-mix(in srgb, var(--brand) 18%, var(--card)) 0%, var(--card) 70%, color-mix(in srgb, var(--brand) 14%, var(--card)) 100%);
+  border-radius: 14px 14px 4px 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-argumenta-2"] .xp-svg.xd {
+  background: repeating-linear-gradient(90deg, transparent 0 46px, color-mix(in srgb, var(--brand) 9%, transparent) 46px 58px), linear-gradient(180deg, color-mix(in srgb, var(--brand) 10%, white) 0%, white 70%, color-mix(in srgb, var(--brand) 12%, white) 100%);
+}
+/* ¿Alcanza la información? · «expediente»: carpeta de cartulina con renglones y la pestaña arriba. */
+.lesson[data-leccion="icf-ma-argumenta-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 14%, var(--bg)) 0 10px, transparent 10px), repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--gold) 9%, transparent) 25px 26px), color-mix(in srgb, var(--gold) 6%, var(--bg));
+  border-radius: 4px 18px 4px 4px;
+}
+:root[data-theme="light"] .lesson[data-leccion="icf-ma-argumenta-3"] .xp-svg.xd {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 22%, white) 0 10px, transparent 10px), repeating-linear-gradient(180deg, transparent 0 25px, color-mix(in srgb, var(--gold) 16%, transparent) 25px 26px), color-mix(in srgb, var(--gold) 9%, white);
+}
 /* fin del mundo argumenta */
