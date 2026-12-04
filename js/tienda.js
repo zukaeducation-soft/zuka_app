@@ -22,8 +22,8 @@ const direccionError = d => [['nombre', 'Escribe quién recibe.'], ['telefono', 
 // ---------- datos ----------
 // Tienda.* se llena al entrar (artículos, envíos y libros son públicos; lo demás es de la cuenta).
 // Libros a la vista (pedido del 2026-12-04: por ahora no). `venta`: la tienda ofrece libros (paquetes, pestaña y sección);
-// `ocultos`: cursos cuyos libros no salen dentro del curso. La portada tiene su propio interruptor (PZ_VER en js/presentacion.js).
-const LIBROS_VER = { venta: false, ocultos: ['preicfes'] };
+// `ocultos`: cursos cuyos libros no salen dentro del curso ni en «Mis libros». La portada tiene su propio interruptor (PZ_VER en js/presentacion.js).
+const LIBROS_VER = { venta: false, ocultos: ['preicfes', 'preuda'] };
 const artConLibros = a => ((a.da || {}).fisicos || (a.da || {}).libros || []).length > 0;
 const Tienda = { arts: [], envios: [], libros: [], mios: [], propios: [], saldo: { general: 0, universidad: 0, grupo: 0 }, pedidos: [], carro: {}, vista: 'todo', cargada: false };
 async function tiendaCarga() {
@@ -523,7 +523,7 @@ function tiendaListo(p) {
 // ---------- libros dentro de la app ----------
 // «Mis libros» en «Tú». Dentro del curso, cada componente muestra los suyos (libroBloqueHTML).
 function librosHTML() {
-  const ls = Tienda.libros.filter(l => libroListo(l) && libroTengo(l.id));
+  const ls = Tienda.libros.filter(l => libroListo(l) && libroTengo(l.id) && !LIBROS_VER.ocultos.includes(cursoLibro(l)));
   if (!ls.length) return '';
   return `<section class="td-estante"><div class="acct-head"><h2>Mis libros</h2></div>
     <div class="td-fila-libros">${ls.map(l => `<button type="button" class="td-lomo" data-leer="${l.id}" aria-label="${esc(l.titulo)}: leer">${tiendaPortada(l.id)}<b>${esc(l.titulo)}</b><small>Leer</small></button>`).join('')}</div></section>`;
@@ -531,7 +531,7 @@ function librosHTML() {
 // Los libros de un componente: arriba de sus mundos y, en versión corta, en su tarjeta. Se leen de un toque, o se ve la muestra.
 function libroBloqueHTML(block, corto = false) {
   if (!block || !block.libros || cuentaDeColegio()) return '';
-  const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l) && !LIBROS_VER.ocultos.includes(l.curso)).map(l => {
+  const cartas = block.libros.map(id => Tienda.libros.find(x => x.id === id)).filter(l => l && libroListo(l) && !LIBROS_VER.ocultos.includes(cursoLibro(l))).map(l => {
     const mio = libroMio(l.id), nota = mio ? `${l.paginas} páginas` : corto ? 'Muestra gratis' : 'Completo al comprar el curso';
     return `<button type="button" class="td-del-bloque" data-leer="${l.id}">${tiendaPortada(l.id)}
       <span>${corto ? '' : `<small>Libro de ${esc(block.name)}</small>`}<b>${esc(l.titulo)}</b><small>${nota}</small><em>${mio ? 'Leer' : 'Ver muestra'}</em></span></button>`;

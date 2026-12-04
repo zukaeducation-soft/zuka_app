@@ -47,7 +47,7 @@ test('el panel cerrado no recibe foco y la apertura respeta «reducir movimiento
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{[^}]*\.comp-panel[^}]*transition: none/);
 });
 
-test('los libros del Preicfes no se muestran por ahora dentro del curso; los demás sí', () => {
+test('los libros no se muestran por ahora dentro de los cursos ni en «Mis libros»; con la lista vacía vuelven', () => {
   const t = loadScripts(['js/acceso.js', 'js/tienda.js']);
   t.esc = x => String(x); t.cuentaEsAdmin = () => false; t.cuentaDeColegio = () => false;
   const T = get(t, 'Tienda'), card = get(t, 'libroBloqueHTML');
@@ -56,7 +56,11 @@ test('los libros del Preicfes no se muestran por ahora dentro del curso; los dem
   assert.ok(get(t, 'LIBROS_VER').ocultos.includes('preicfes'));
   assert.equal(card({ id: 'matematicas', name: 'Matemáticas', libros: [5] }), '');
   assert.equal(card({ id: 'matematicas', name: 'Matemáticas', libros: [5] }, true), '');
+  assert.equal(card({ id: 'razonamiento', name: 'Razonamiento lógico', libros: [1] }), '');
+  T.mios = [{ libro: 1 }, { libro: 5 }]; assert.equal(get(t, 'librosHTML')(), '', '«Mis libros» tampoco');
+  get(t, 'LIBROS_VER').ocultos = [];
   assert.match(card({ id: 'razonamiento', name: 'Razonamiento lógico', libros: [1] }), /data-leer="1"/);
+  assert.match(get(t, 'librosHTML')(), /Mis libros[\s\S]*data-leer="5"[\s\S]*data-leer="1"/);
 });
 
 test('por ahora la tienda no ofrece libros: ni artículos con libros, ni pestaña, ni sección, ni «incluye sus libros»', () => {
