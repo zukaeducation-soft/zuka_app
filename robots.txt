@@ -1,0 +1,6 @@
+# Google y los demás buscadores pueden leer la portada y la app.
+# Los paneles privados no tienen nada que indexar.
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /instituciones/portal/

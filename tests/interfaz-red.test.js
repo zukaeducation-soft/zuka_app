@@ -134,7 +134,7 @@ test('la app se llama solo Zuka y sus iconos tienen nombre propio (los viejos qu
   const m = JSON.parse(read('manifest.json'));
   assert.equal(m.name, 'Zuka');
   assert.equal(m.short_name, 'Zuka');
-  assert.match(index, /<title>Zuka<\/title>/);
+  assert.match(index, /<title>Zuka( · [^<]+)?<\/title>/, 'el título empieza por Zuka (lo demás es para Google)');
   assert.doesNotMatch(index + read('manifest.json'), /en clips/i);
   for (const i of [...m.icons, ...m.shortcuts.flatMap(s => s.icons || [])]) {
     assert.match(i.src, /^icons\/zuka-/);
