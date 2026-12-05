@@ -12,6 +12,9 @@ const DICHO = {
     'La multiplicación y la división están en la misma capa: entre ellas va primero la que está más a la izquierda. Toca en orden.',
   'Un detalle: en $-3^2$ la potencia va antes que el menos, que está **afuera**. En $(-3)^2$ se eleva todo. Toca cada resultado.':
     'Un detalle: en menos tres al cuadrado, sin paréntesis, la potencia va antes que el menos, que está afuera. Con el menos tres entre paréntesis, se eleva todo. Toca cada resultado.',
+  // alg-0b
+  'Con $B = \\{2, 3, 5, 7\\}$, pon $\\subseteq$ o $\\not\\subset$.':
+    'B es el conjunto dos, tres, cinco y siete. Marca si cada uno está contenido en B, o no lo está.',
 };
 
 function tex(src) {
@@ -22,10 +25,14 @@ function tex(src) {
   s = s.replace(/\^2\b/g, ' al cuadrado').replace(/\^3\b/g, ' al cubo').replace(/\^\{?(\w+)\}?/g, ' a la $1');
   s = s.replace(/\|([^|]+)\|/g, ' valor absoluto de $1, ');
   s = s.replace(/\\text\{\s*([^{}]*)\}/g, ' $1 ');
+  s = s.replace(/\\not\s*\\subset(?:eq)?|\\nsubseteq/g, ' no está contenido en ');   // ⊄ antes que ⊆
   const pal = { cdot: ' por ', times: ' por ', div: ' entre ', pi: ' pi ', theta: ' theta ', in: ' pertenece a ', notin: ' no pertenece a ',
-    quad: ', ', ',': ' ', ' ': ' ', le: ' menor o igual que ', ge: ' mayor o igual que ', neq: ' distinto de ' };
-  s = s.replace(/\\(notin|in|cdot|times|div|pi|theta|quad|le|ge|neq|,| )/g, (m, w) => pal[w] ?? ' ');
-  s = s.replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}]/g, ' ').replace(/\\\{|\\\}/g, ' ');
+    quad: ', ', ',': ' ', ' ': ' ', le: ' menor o igual que ', ge: ' mayor o igual que ', neq: ' distinto de ',
+    subseteq: ' está contenido en ', subset: ' está contenido en ', cup: ' unión ', cap: ' intersección ',
+    emptyset: ' conjunto vacío ', varnothing: ' conjunto vacío ' };
+  s = s.replace(/\\(notin|in|cdot|times|div|pi|theta|quad|le|ge|neq|subseteq|subset|cup|cap|emptyset|varnothing|,| )(?![a-zA-Z])/g, (m, w) => pal[w] ?? ' ');
+  // Las llaves de conjunto (\{ \}) antes que las de agrupar: si no, queda la barra sola y la voz dice «barra invertida».
+  s = s.replace(/\\\{|\\\}/g, ' ').replace(/\\[a-zA-Z]+/g, ' ').replace(/[{}]/g, ' ').replace(/\\/g, ' ');
   return s;
 }
 

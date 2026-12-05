@@ -3,7 +3,7 @@
 # petición, y le pasa a cada frase la anterior y la siguiente para que la entonación encadene.
 # Uso (desde la raíz del repositorio, con el Python de video/.venv-audio):
 #   node tools/explora-frases.js alg-0a > media/voz/alg-0a/frases.json
-#   video/.venv-audio/Scripts/python.exe -X utf8 tools/explora-voz-eleven.py alg-0a
+#   video/.venv-audio/Scripts/python.exe -X utf8 tools/explora-voz-eleven.py alg-0a [nilton|sofia]
 # Deja media/voz/<lección>/<clave>.m4a y voz.json; se suben con node tools/subir-voz.js <lección>.
 # Lo ya generado no se vuelve a pedir. Llave: ELEVENLABS_API_KEY o ~/.zuka/elevenlabs_key.txt (nunca en el repositorio).
 import hashlib, json, os, subprocess, sys, time, urllib.error, urllib.request
@@ -11,7 +11,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, soundfile as sf
 
-MODEL, VOICE = 'eleven_v4_turbo', '57Zk2fTHX6fnrs8DtTnO'   # Nilton - Deep Colombian Narrator
+MODEL = 'eleven_v4_turbo'
+# Voces colombianas de la cuenta; la lección elige una con el segundo argumento (por defecto Nilton). Una lección = una voz.
+VOCES = {'nilton': '57Zk2fTHX6fnrs8DtTnO',    # Nilton - Deep Colombian Narrator (alg-0a)
+         'sofia': 'b2htR0pMe28pYwCY9gnP'}     # Sofía - Natural and Conversational (alg-0b, pedido del 2026-12-05)
+VOICE = VOCES['nilton']
 AJUSTES = {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.0, 'speed': 1.0}
 ROOT = Path(__file__).resolve().parent.parent
 KEYFILE = Path.home() / '.zuka' / 'elevenlabs_key.txt'
@@ -94,4 +98,7 @@ def main(lid):
     print(f'Listo: {len(man)} frases, {seg:.0f} s de voz ({seg / 60:.1f} min) en {out}', flush=True)
 
 if __name__ == '__main__':
+    if len(sys.argv) > 2:
+        if sys.argv[2] not in VOCES: sys.exit('Voces: ' + ', '.join(VOCES))
+        VOICE = VOCES[sys.argv[2]]
     main(sys.argv[1] if len(sys.argv) > 1 else 'alg-0a')
