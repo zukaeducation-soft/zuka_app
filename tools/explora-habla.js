@@ -92,7 +92,7 @@ function hablar(txt) {
   s = s.replace(/([\p{L}\p{N}])?\|(?!\s)([^|]{0,30}[^|\s])\|/gu,
     (m, antes, x) => `${antes ? antes + ' ' : ''}${/^[A-Z]{2}$/.test(x) ? 'la longitud de' : 'valor absoluto de'} ${x}`);
   s = s.replace(/\)\s*\(/g, ') por (');                                    // (−3)(−4): se multiplica
-  s = s.replace(/π\/2\b/g, 'pi medios').replace(/(\d*)π\/(\d+)/g, (m, a, b) => `${a ? a + ' ' : ''}pi sobre ${b}`).replace(/π/g, 'pi');
+  s = s.replace(/π\/2\b/g, 'pi medios').replace(/(\d*)π\/(\d+)/g, (m, a, b) => `${a ? a + ' ' : ''}pi sobre ${b}`).replace(/(\d)π/g, '$1 pi').replace(/π/g, 'pi');
   s = s.replace(/[−-](?=\s*[\d(a-zA-Zπ])/g, ' menos ').replace(/−/g, ' menos ');   // «queda −.»: el signo solo
   s = s.replace(/\+/g, ' más ').replace(/=/g, ' igual a ').replace(/</g, ' menor que ').replace(/>/g, ' mayor que ');
   s = s.replace(/[·×]/g, ' por ').replace(/÷/g, ' entre ').replace(/∈/g, ' pertenece a ').replace(/∉/g, ' no pertenece a ');
