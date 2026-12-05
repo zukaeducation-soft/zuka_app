@@ -20,6 +20,7 @@ AJUSTES = {'stability': 0.5, 'similarity_boost': 0.75, 'style': 0.0, 'speed': 1.
 ROOT = Path(__file__).resolve().parent.parent
 KEYFILE = Path.home() / '.zuka' / 'elevenlabs_key.txt'
 HILOS = 3
+COSTO = []
 
 def api_key():
     k = os.environ.get('ELEVENLABS_API_KEY', '').strip() or (KEYFILE.read_text(encoding='utf8').strip() if KEYFILE.exists() else '')
@@ -38,10 +39,11 @@ def tts(key, texto, antes, despues):
                                      headers={'xi-api-key': key, 'Content-Type': 'application/json; charset=utf-8'})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
+                COSTO.append(int(r.headers.get('character-cost') or 0))   # créditos que cobró ElevenLabs
                 return r.read()
         except urllib.error.HTTPError as e:
             msg = e.read().decode('utf8', 'replace')[:300]
-            if e.code == 401 and 'quota' in msg: sys.exit('Se acabaron los créditos de ElevenLabs (sigue donde iba al recargar): ' + msg)
+            if e.code in (401, 402) and 'quota' in msg: sys.exit('Se acabaron los créditos de ElevenLabs (sigue donde iba al recargar): ' + msg)
             if e.code in (401, 403): sys.exit('La llave no sirve: ' + msg)
             if e.code in (429, 500, 502, 503) and intento < 5:
                 s = 5 * 2 ** intento; print(f'  error {e.code}; reintento en {s} s', flush=True); time.sleep(s); continue
@@ -95,7 +97,7 @@ def main(lid):
     for g in out.glob('*.m4a'):
         if g.name not in vivos: g.unlink()   # audios de frases que ya no existen o de otra voz
     seg = sum(v['d'] for v in man.values())
-    print(f'Listo: {len(man)} frases, {seg:.0f} s de voz ({seg / 60:.1f} min) en {out}', flush=True)
+    print(f'Listo: {len(man)} frases, {seg:.0f} s de voz ({seg / 60:.1f} min), {sum(COSTO)} créditos en {out}', flush=True)
 
 if __name__ == '__main__':
     if len(sys.argv) > 2:

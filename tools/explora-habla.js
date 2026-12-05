@@ -22,8 +22,9 @@ function tex(src) {
   s = s.replace(/\\tfrac\{\\pi\}\{2\}|\\frac\{\\pi\}\{2\}/g, ' pi medios ');
   s = s.replace(/\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}/g, ' $1 sobre $2 ');
   s = s.replace(/\^\\circ/g, ' grados');
-  s = s.replace(/\^2\b/g, ' al cuadrado').replace(/\^3\b/g, ' al cubo').replace(/\^\{?(\w+)\}?/g, ' a la $1');
+  s = s.replace(/\^2\b/g, ' al cuadrado').replace(/\^3\b/g, ' al cubo').replace(/\^\{?(-?\w+)\}?/g, ' a la $1');
   s = s.replace(/\|([^|]+)\|/g, ' valor absoluto de $1, ');
+  s = s.replace(/\\sqrt\{([^{}]*)\}/g, ' raíz de $1 ').replace(/\\approx/g, ' es aproximadamente ');
   s = s.replace(/\\text\{\s*([^{}]*)\}/g, ' $1 ');
   s = s.replace(/\\not\s*\\subset(?:eq)?|\\nsubseteq/g, ' no está contenido en ');   // ⊄ antes que ⊆
   const pal = { cdot: ' por ', times: ' por ', div: ' entre ', pi: ' pi ', theta: ' theta ', in: ' pertenece a ', notin: ' no pertenece a ',
@@ -59,6 +60,23 @@ function cantidades(s) {
   return s.replace(/(?<![\d.\/])(\d+)\/(\d+)(?![\d.\/])/g, (m, a, b) => (PARTE[b] ? `${NUM[a] ?? a} ${PARTE[b]}${a === '1' ? '' : 's'}` : `${a} sobre ${b}`));
 }
 
+// Símbolos escritos sin TeX (Matemáticas del Preicfes, 2026-12-05): cuando la frase habla del signo, se nombra el signo;
+// si no, se dice lo que significa. Exponentes en superíndice y unidades al cuadrado. Las llaves de un conjunto escrito sin TeX
+// se dejan: la voz las calla, y cambiarlas por «el conjunto» dañaba las frases de Teoría de Conjuntos.
+const SUP = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-' };
+const SIGNO = { '≈': 'aproximado', '≠': 'distinto', '%': 'por ciento', '√': 'raíz' };
+function simbolos(s) {
+  s = s.replace(/(signo|con)\s+([≈≠%√])/g, (m, a, x) => `${a === 'con' ? 'con el signo' : a} de ${SIGNO[x]}`);
+  s = s.replace(/≈/g, ' es aproximadamente ').replace(/≠/g, ' es distinto de ').replace(/%/g, ' por ciento');
+  s = s.replace(/√\s*(\d+)/g, 'raíz de $1').replace(/√/g, ' raíz ');
+  s = s.replace(/\b(cm|m|km)([²³])/g, (m, u, e) => `${{ cm: 'centímetros', m: 'metros', km: 'kilómetros' }[u]} ${e === '²' ? 'cuadrados' : 'cúbicos'}`);
+  s = s.replace(/\s*([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, e) => {
+    const n = [...e].map(c => SUP[c]).join('');
+    return n === '2' ? ' al cuadrado' : n === '3' ? ' al cubo' : ` a la ${n.replace('-', 'menos ')}`;
+  });
+  return s.replace(/\^\s*/g, ' a la ');
+}
+
 // Lo que se dice. Las fórmulas pasan por `tex` y luego todo por los símbolos comunes.
 function hablar(txt) {
   if (DICHO[txt]) return DICHO[txt];
@@ -69,6 +87,7 @@ function hablar(txt) {
     .replace(/^Eso es todo lo que construiste\. Con estas ideas ya puedes con los ejercicios\.$/, 'Muy bien, ya tienes lo que necesitas. Vamos a practicar.');
   s = s.replace(/\$([^$]+)\$/g, (m, f) => tex(f));
   s = cantidades(s);
+  s = simbolos(s);
   // Barras escritas sin TeX (no la raya suelta de «[A | I]»): |AB| es la longitud de un segmento; lo demás, valor absoluto.
   s = s.replace(/([\p{L}\p{N}])?\|(?!\s)([^|]{0,30}[^|\s])\|/gu,
     (m, antes, x) => `${antes ? antes + ' ' : ''}${/^[A-Z]{2}$/.test(x) ? 'la longitud de' : 'valor absoluto de'} ${x}`);
