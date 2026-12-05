@@ -1,34 +1,20 @@
 // Preicfes · Inglés · mundo 1 «Avisos y Vocabulario» (spec 2026-11-20-curso-preicfes): las primeras partes de la prueba de inglés:
 // qué dice un aviso, dónde se vería y qué palabra corresponde a una descripción. Las instrucciones van en español, como en el
-// examen; los textos, en inglés. Cada lección trabaja un texto original en 7 juegos LEC y un juego en movimiento; la evaluación,
-// otros avisos con preguntas A–D. Textos escritos para Zuka.
+// examen; los textos, en inglés. Desde la spec 2026-12-05-ingles-idiomas cada lección tiene doce ejercicios cortos de idioma,
+// con más peso en leer avisos, completar y responder (es un mundo de examen), dos para el gimnasio y la pregunta A–D de la
+// práctica; la evaluación, otros avisos con preguntas A–D. Textos escritos para Zuka.
 PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, preg } = ICF;
+  const { leccion, mundo, x, opc, preg } = ICF;
+  // Ejercicios de idioma (js/games/idioma-kit.js), con los enunciados fijos de cada tipo.
+  const arma = (modo, dice, frase, extra, explain, hint, otras) => x('en-arma', modo === 'escucha' ? 'Escucha y arma lo que oíste' : 'Traduce esta frase',
+    { modo, ...(dice ? { dice } : {}), frase, ...(otras ? { otras } : {}), extra }, explain, hint);
+  const parejas = (pares, explain, hint) => x('en-parejas', 'Toca las parejas', { pares }, explain, hint);
+  const hueco = (q, lines, extra, es, explain, hint) => x('en-hueco', q, { lines, extra, es }, explain, hint);
+  const dialogo = (d, explain, hint) => x('en-dialogo', '¿Qué respondes?', d, explain, hint);
+  const lee = (q, d, explain, hint) => x('en-lee', q, d, explain, hint);
+  const habla = (frase, es, explain, hint) => x('en-habla', 'Dilo en voz alta', { frase, es }, explain, hint);
 
-  const AVISOS = {
-    id: 'icf-avisos', title: 'Notices around town',
-    paras: [
-      'SCHOOL LIBRARY. Please return books by Friday. Students who return books late cannot borrow new ones for two weeks. If you need more time, ask the librarian before the date on your card.',
-      'CITY PARK. No cycling on the grass. Bicycles must stay on the path, and dogs must be on a lead at all times. The park closes at 7 p.m. from November to February.',
-      'DANGER: WET FLOOR. The cleaning team is working in this area. Please use the stairs on the left until the floor is dry. Thank you for your patience.',
-      'SCIENCE MUSEUM. Free entry for students on Wednesdays. Show your student card at the ticket office. Groups of more than ten people must book their visit one week before.',
-      'BUS STATION. The 8:15 bus to the airport is cancelled today because of the storm. Passengers can take the 9:00 bus with the same ticket. We are sorry for any problems this may cause.',
-      'LOST AND FOUND. Did you lose a blue jacket in the gym on Monday? Come to the main office before 3 p.m. and describe it to collect it. Things that nobody collects go to charity after one month.',
-    ],
-  };
-
-  const MERCADO = {
-    id: 'icf-mercado', title: 'Saturday at the market',
-    ficha: { autor: 'Students of an English class', fuente: 'School magazine', fecha: 'June 2026' },
-    paras: [
-      'Every Saturday morning, the main square of San Rafael changes. At six o\'clock, farmers from the mountains arrive in old trucks full of potatoes, oranges, cheese and fresh flowers. By seven, the square is full of tables, voices and the smell of coffee.',
-      'Doña Rosa has sold vegetables here for thirty years. She grows everything on her small farm, two hours away, without chemicals. "People come back because they know where their food comes from," she says. Her daughter Camila helps her now, and she uses a phone to take payments, so customers do not need cash.',
-      'Next to them, a young baker called Julián sells bread made with corn and cheese. He started with one basket two years ago. Now he bakes three hundred pieces every Friday night, and he usually sells everything before ten o\'clock.',
-      'The market is not only a place to shop. Children run between the tables, old friends meet for breakfast, and on the first Saturday of the month a band plays music in the square. For many families, it is the most important day of the week.',
-      'However, life is not easy for the farmers. Transport is expensive, and when it rains the roads become dangerous. Some young people prefer to move to the city. "If nobody buys from us, the farms will disappear," Doña Rosa explains. That is why the town council now gives free stalls to farmers who come every week.',
-    ],
-  };
-
+  // Situación: los avisos de un pueblo (colegio, parque, piscina, museo, estación) y dónde se verían.
   const l1 = leccion('icf-en-avisos-1', 'Signs and notices', [
     sc(6, 'La prueba de inglés empieza con avisos cortos: hay que saber **qué dicen** y **dónde se verían**. No hace falta entender cada palabra, sino la idea.', { title: 'Avisos cortos' }),
     sc(7, 'Las palabras que mandan: **No** + verbo en -ing prohíbe («No smoking»); **must** obliga («You must wear a helmet»); **Please** pide con cortesía («Please close the door»).', { title: 'Prohibir, obligar, pedir' }),
@@ -36,34 +22,51 @@ PI_MUNDOS.push((() => {
     sc(7, 'Las palabras de tiempo cambian todo: «until» (hasta), «before» (antes de), «after» (después de), «from … to …» (de … a …).', { title: 'Hasta, antes, después' }),
     sc(6, 'Truco del examen: lee la opción y vuelve al aviso. Una opción que agrega algo que el aviso no dice es incorrecta, aunque suene lógica.', { title: 'Volver al aviso' }),
   ], [
-    x('donde-mirar', 'Where can you read this? Lleva cada pregunta al aviso donde la buscarías.', { doc: AVISOS,
-      ...F(['When can a student go in for free?', 3, 'Busca el lugar que cobra entrada.'], ['Where can I ride my bike?', 1, 'Busca un lugar al aire libre.'], ['What can I do if my bus does not leave?', 4, 'Busca el lugar de donde salen los viajes.']),
-      luz: [[2, 'Bicycles must stay on the path'], [4, 'Free entry for students on Wednesdays'], [5, 'Passengers can take the 9:00 bus']], bien: 'The first words say the place.' },
-      'Las primeras palabras de cada aviso dicen el lugar: museo (free entry), parque (bike) y estación (bus).', 'Lee solo el lugar con el que empieza cada aviso y piensa qué se hace ahí.'),
-    x('genero-o-cita', 'Is it a **rule** you must follow or just **information**?', { doc: AVISOS, rot: ['a rule', 'information'],
-      ...F(['Dogs must be on a lead', 0, 'Mira el verbo: «must», ¿cuenta u obliga?'], ['The park closes at 7 p.m.', 1, '¿Te pide hacer algo o te dice una hora?'], ['No cycling on the grass', 0, '«No» + «-ing», ¿informa o prohíbe?'], ['The 8:15 bus is cancelled', 1, '¿Te pide hacer algo o te cuenta lo que pasa?'], ['Please return books by Friday', 0, '«Please» + verbo, ¿cuenta algo o pide algo?']), bien: '«Must», «no -ing» and «please» tell you what to do.' },
-      '«Must», «No cycling» y «Please return» piden u obligan; «closes» y «is cancelled» solo dan información.', 'Fíjate en el verbo: ¿le dice al lector qué hacer o le cuenta algo?'),
-    x('sella-parrafo', 'All these things are in the notices, **EXCEPT**: Ata cada opción a su aviso.', { doc: AVISOS,
-      ...T(['Use a different way because the floor is wet', 2, 'Busca «stairs» y «dry».'], ['Describe a jacket to get it back', 5, 'Busca «lost» y «collect».'], ['Book early if your group is big', 3, 'Busca «groups» y «ten people».'], ['Buy food at the museum', 6, 'El museo está. ¿Dice algo de comida?']),
-      luz: [[3, 'use the stairs on the left'], [4, 'Groups of more than ten people'], [6, 'describe it to collect it']], bien: 'The option with no notice is the answer.' },
-      'El piso mojado está en el aviso 3, la chaqueta en el 6 y los grupos en el 4; de comida no hay nada.', 'Busca la acción de cada opción, no solo el lugar que nombra.'),
-    x('cambia-palabra', 'Put the word that means the same. Sobran dos.', { doc: AVISOS, frases: [[1, 'Please ', 'return', ' books by Friday'], [2, 'The park ', 'closes', ' at 7 p.m.'], [6, 'Things that nobody ', 'collects', ' go to charity']],
-      ...F(['give back', 0, 'What do you do with a library book at the end?'], ['shuts', 1, 'At 7 p.m. you cannot go in any more: what happens?'], ['picks up', 2, 'What does the owner do with a lost thing?'], ['buy', null, 'In a library you do not pay for the books.'], ['starts', null, 'It is the end of the day, not the beginning.']), bien: 'Same meaning, different word.' },
-      '«Return» es «give back», «close» es «shut» y «collect» es «pick up»: la oración dice lo mismo.', 'Pon cada palabra en la oración y mira si el aviso sigue pidiendo lo mismo.'),
-    x('dice-deduce', 'Does it say it, can you deduce it, or is it not there?', { doc: AVISOS, nums: [4, 5], rot: ['it says so', 'you can deduce it', 'it does not say'],
-      ...F(['Students need a card for free entry.', 0, 'Léela junto a «Show your student card».'], ['On Mondays students pay to enter.', 1, 'Si es gratis los miércoles, ¿qué pasa otro día?'], ['The old ticket is good for the 9:00 bus.', 0, 'Léela junto a «with the same ticket».'], ['The 9:00 bus is more expensive.', 2, 'Busca si el aviso habla de precios.']),
-      luz: [[4, 'Show your student card'], [4, 'on Wednesdays'], [5, 'with the same ticket']], bien: 'Written, deduced or not there.' },
-      'La tarjeta y el tiquete están escritos; lo del lunes se deduce; el precio del bus de las 9 no aparece.', 'Busca primero si está escrito. Si no, pregunta qué frase del aviso te lleva a esa idea.'),
-    x('voz-de-la-fuente', 'Where can you see these notices? Átalos.', { ayuda: 'Tira un hilo desde cada frase hasta la tarjeta que le toca, o toca la frase y luego la tarjeta.', doc: AVISOS, portadas: [['In a hospital', 'place'], ['In a swimming pool', 'place'], ['In a restaurant', 'place'], ['In a classroom', 'place']],
-      ...T(['Please turn off your phone near the patients', 0, 'Busca a quién hay que cuidar.'], ['Shower before you get in the water', 1, 'Busca dónde te mojas.'], ['Ask the waiter for the menu', 2, 'Busca quién trabaja ahí.'], ['Clean the board after the lesson', 3, 'Busca qué objeto se limpia.']), bien: 'One word shows the place.' },
-      '«Patients», «water», «waiter» y «board» delatan el lugar: hospital, piscina, restaurante y salón.', 'En cada aviso hay una palabra que solo tiene sentido en un lugar. Encuéntrala.'),
-    x('descarta-prueba', 'These sentences are false. Ata cada una a la oración que la desmiente.', { doc: AVISOS, nums: [1, 2, 6], pregunta: 'It is true', queda: 'The library, the park and the office have rules about time.',
-      ...T(['If you are late, you can borrow more books.', 2, 'Busca «late» y «borrow».'], ['You can ride on the grass.', [5, 6], 'Busca «cycling» o «bicycles».'], ['Lost things stay in the office for ever.', 11, 'Busca «one month».']), bien: 'One sentence is enough to say no.' },
-      'Quien devuelve tarde no puede prestar, no se puede montar en el pasto y lo no reclamado se dona al mes.', 'Busca la palabra clave de cada frase y lee completa la oración donde está.'),
-    x('tacha-resumen', 'Cross out the **two** sentences that are not important to understand the notices.', { doc: AVISOS, lineas: ['Return books on time.', 'The jacket is blue.', 'Keep bikes on the path.', 'Students enter the museum free on Wednesdays.', 'There is a storm today.', 'Lost things are in the main office.'], ...S([1, 4], { 0: 'It is the rule of the library.', 2: 'It is the rule of the park.', 3: 'It is the offer of the museum.', 5: 'It says where to go.' }), bien: 'Rules and places stay; details go.' },
-      'El color de la chaqueta y la tormenta son detalles; las reglas y los lugares son el mensaje del aviso.', 'Pregunta qué necesita saber quien lee el aviso para saber qué hacer.'),
+    parejas([['exit', 'dib:exit'], ['wet floor', 'dib:wet-floor'], ['no smoking', 'dib:no-smoking'], ['closed', 'dib:closed'], ['stairs', 'dib:stairs']],
+      'Son los avisos más comunes: salida, piso mojado, no fumar, cerrado y escaleras.', 'Escucha cada aviso y busca el dibujo que muestra esa idea.'),
+    parejas([['staff only', 'solo empleados'], ['out of order', 'no funciona'], ['until', 'hasta'], ['must', 'tiene que'], ['please', 'por favor'], ['open', 'abierto']],
+      '«Staff only» y «out of order» se ven en todas partes; «must» obliga, «please» pide y «until» marca hasta cuándo.', 'Empieza por las dos frases de tres palabras: una es de una puerta y otra de una máquina.'),
+    lee('Lee el aviso y responde', { texto: { tipo: 'aviso', t: 'Please turn off your phone. The patients need to rest.' },
+      q: 'Where can you see this notice?', opciones: ['In a hospital', 'In a swimming pool', 'In a restaurant', 'In a classroom'], answer: 0,
+      porque: { 1: 'En una piscina nadie es paciente.', 2: 'En un restaurante hay clientes, no pacientes.', 3: 'En un salón hay estudiantes.' } },
+      '«Patients» son pacientes: solo tiene sentido en un lugar donde se cuida a los enfermos.', 'Busca la palabra que solo encaja en un lugar y piensa quiénes descansan ahí.'),
+    lee('Lee el aviso y responde', { texto: { tipo: 'aviso', titulo: 'SCIENCE MUSEUM', t: 'Free entry for students on Wednesdays.\nPlease show your student card at the ticket office.\nGroups of more than ten must book one week before.' },
+      q: 'What do students need for free entry?', opciones: ['Their student card', 'A ticket from their school', 'A group of ten people', 'Money for the ticket office'], answer: 0,
+      porque: { 1: 'El aviso no habla de un tiquete del colegio.', 2: 'Lo de los grupos es para reservar, no para entrar gratis.', 3: 'La entrada es gratis.' } },
+      'El aviso pide mostrar el carné de estudiante en la taquilla para la entrada gratis de los miércoles.', 'Lee la línea que empieza con «Please» justo después de la entrada gratis.'),
+    arma('escucha', null, 'You must wear a helmet here.', ['wears', "mustn't", 'to'],
+      '«Must» obliga y después va el verbo sin «to»: «must wear». «Helmet» es casco.', 'Escucha la palabra que obliga; el verbo que la sigue va tal cual.'),
+    hueco('Completa el aviso', ['SWIMMING POOL', 'Children under ten [[must]] swim with an adult.', 'The pool is [[closed]] [[until]] Monday for repairs.'], ['must to', 'closing', 'at'], 'Piscina. Los niños menores de diez tienen que nadar con un adulto. La piscina está cerrada hasta el lunes por arreglos.',
+      '«Must» va sin «to»; «closed until Monday» es cerrada hasta el lunes.', 'Después de la palabra que obliga no va «to»; y piensa cómo se dice «hasta» un día.'),
+    hueco('Completa el aviso', ['DANGER: [[wet]] floor.', 'Please [[use]] the stairs [[until]] the floor is dry.'], ['dry', 'using', 'for'], 'Peligro: piso mojado. Por favor, use las escaleras hasta que el piso esté seco.',
+      'El peligro es el piso mojado, «wet»; «please» va con el verbo normal, «use», y «until» es hasta que.', 'El aviso advierte de un peligro; después de «please» el verbo va sin cambios.'),
+    arma('es-en', 'Esta puerta es solo para empleados.', 'This door is for staff only.', ['are', 'in', 'staffs'],
+      '«Staff only» es solo empleados; «the door» es una sola cosa: «is».', 'Busca las dos palabras que se ven en las puertas de las oficinas.'),
+    arma('en-es', 'Please keep your bags with you.', 'Por favor, mantén tus maletas contigo.', ['deja', 'sus'],
+      '«Please keep» pide mantener algo; «with you» es contigo.', '«Keep» no es dejar: es lo contrario.', ['Mantén tus maletas contigo, por favor.']),
+    dialogo({ lugar: 'En un centro comercial', turnos: [['Tu amigo', 'The elevator is out of order. What can we do?']],
+      opciones: ['We can use the stairs.', 'We can use the elevator.', 'We must to wait here.', 'It is order out.'], answer: 0,
+      porque: { 1: 'Si no funciona, no se puede usar.', 2: 'Después de «must» no va «to».', 3: 'La frase está desordenada.' } },
+      '«Out of order» es que no funciona: hay que subir por las escaleras.', 'Piensa qué quiere decir que una máquina esté «out of order».'),
+    lee('Lee el aviso y responde', { texto: { tipo: 'aviso', titulo: 'LOST AND FOUND', t: 'Did you lose a blue jacket in the gym on Monday? Come to the main office before 3 p.m. and describe it. Things that nobody collects go to charity after one month.' },
+      q: 'What must you do to get the jacket back?', opciones: ['Describe it at the main office', 'Pay at the gym', 'Wait for one month', 'Call the gym on Monday'], answer: 0,
+      porque: { 1: 'El aviso no habla de pagar.', 2: 'Si esperas un mes, la chaqueta se dona.', 3: 'El lunes es cuando se perdió.' } },
+      'El aviso pide ir a la oficina principal antes de las 3 y describir la chaqueta.', 'Busca la oración que empieza con «Come» y lee las dos acciones que pide.'),
+    habla('This machine is out of order.', 'Esta máquina no funciona.',
+      '«Out of order» es no funciona, y se dice de corrido, como una sola idea.', 'Escúchala despacio; las tres últimas palabras van juntas.'),
+    // gimnasio
+    lee('Lee el aviso y responde', { texto: { tipo: 'aviso', titulo: 'BUS STATION', t: 'The 8:15 bus to the airport is cancelled today because of the storm. Passengers can take the 9:00 bus with the same ticket.' },
+      q: 'A passenger has a ticket for the 8:15 bus. What can she do?', opciones: ['Take the 9:00 bus with her ticket', 'Buy a new ticket for the 9:00 bus', 'Travel at 8:15 after the storm', 'Ask for her money back'], answer: 0,
+      porque: { 1: 'El aviso dice que sirve el mismo tiquete.', 2: 'El bus de las 8:15 no sale.', 3: 'El aviso no habla de devolver dinero.' } },
+      'El bus de las 8:15 se canceló y los pasajeros pueden tomar el de las 9:00 con el mismo tiquete.', 'Lee qué pasa con el bus de las 8:15 y qué dice la segunda oración sobre el tiquete.'),
+    hueco('Completa el aviso', ['STAFF ONLY. Visitors [[must]] not go in.', 'Shop hours: open from 9 a.m. [[until]] 6 p.m. Closed on Sundays.'], ['must to', 'at', "mustn't"], 'Solo empleados. Los visitantes no pueden entrar. Horario de la tienda: abierta de 9 a. m. a 6 p. m. Cerrada los domingos.',
+      '«Must not» prohíbe (ya trae el «not» escrito) y «from … until …» dice desde y hasta.', 'En la primera línea el «not» ya está escrito; en la segunda falta la palabra que cierra el horario.'),
+    opc('You see this notice: «Please do not feed the animals.» Where are you?', ['At a zoo', 'At a bank', 'At a library', 'At a cinema'], 0,
+      '«Feed the animals» es dar de comer a los animales: es un aviso de un zoológico.', 'Busca la palabra que dice qué hay en ese lugar.'),
   ]);
+  Object.assign(l1, { palabras: ['must', 'please', 'closed', 'until', 'staff only', 'out of order'] });
 
+  // Situación: el mercado del sábado en un pueblo: personas, cosas y lugares descritos sin decir la palabra.
   const l2 = leccion('icf-en-avisos-2', 'Words and meanings', [
     sc(6, 'Otra parte del examen da una **descripción** en inglés y pide la palabra: «This person makes bread» → «baker».', { title: 'De la descripción a la palabra' }),
     sc(7, 'Las profesiones se reconocen por lo que la persona **hace**: «a farmer grows food», «a nurse helps doctors», «a driver takes you from one place to another».', { title: 'Lo que hace cada uno' }),
@@ -71,33 +74,52 @@ PI_MUNDOS.push((() => {
     sc(7, 'Una palabra se entiende por su oración: en «the roads become dangerous», «dangerous» tiene que ser algo malo que causa la lluvia.', { title: 'El contexto ayuda' }),
     sc(6, 'Palabras que cambian el sentido: «however» (sin embargo), «because» (porque), «so» (así que), «but» (pero).', { title: 'Bisagras en inglés' }),
   ], [
-    x('antes-de-leer', 'The text is covered. Con sus bordes, completa la apuesta. Sobran fichas.', { doc: MERCADO, frase: 'It is about [0], to [1]. It is [2].', rot: ['what topic?', 'what for?', 'what kind of text?'],
-      ...F(['a market day', 0, 'Read the title again: which word names the topic?'], ['describe a place', 1, 'Who writes it, and why would they write for a school magazine?'], ['a magazine article', 2, 'Look at the source.'], ['a football match', null, 'There is no sport in the title.'], ['sell a car', null, 'A school magazine is not for that.'], ['a poem', null, 'The source and the authors do not say that.']),
-      luz: [[1, 'the main square of San Rafael changes'], [4, 'The market is not only a place to shop']], bien: 'Title, author and source gave it away.' },
-      'El título habla de un mercado y la fuente es una revista escolar: un artículo que describe un lugar.', 'Lee por separado el título, quién escribe y dónde se publica.'),
-    x('voz-de-la-fuente', 'Match each description with its word. Átalas.', { ayuda: 'Tira un hilo desde cada frase hasta la tarjeta que le toca, o toca la frase y luego la tarjeta.', doc: MERCADO, portadas: [['basket', 'a thing'], ['farmer', 'a person'], ['square', 'a place'], ['cash', 'a thing']],
-      ...T(['You carry bread or fruit in it', 0, 'Is it a person, a place or a thing?'], ['This person grows food', 1, 'Is it a person, a place or a thing?'], ['An open place in the middle of a town', 2, 'Is it a person, a place or a thing?'], ['Coins and notes', 3, 'You use it to pay: what is it?']), bien: 'First the kind of word, then the meaning.' },
-      '«You carry… in it» es un objeto, «this person» una persona, «an open place» un lugar; monedas y billetes, «cash».', 'Decide primero si la descripción es de una persona, un lugar o una cosa.'),
-    x('cambia-palabra', 'Put the word that means the same. Sobran dos.', { doc: MERCADO, frases: [[2, 'so customers do not ', 'need', ' cash'], [3, 'He ', 'started', ' with one basket'], [4, 'old friends ', 'meet', ' for breakfast']],
-      ...F(['have to use', 0, 'They can pay with a phone: what is not necessary?'], ['began', 1, 'It was the first thing he did two years ago.'], ['get together', 2, 'What do friends do when they eat with each other?'], ['finished', null, 'He still works: it is not the end.'], ['sell', null, 'Friends are there to eat, not to do business.']), bien: 'Same meaning in the same place.' },
-      '«Need» es «have to use», «start» es «begin» y «meet» es «get together»: la oración no cambia.', 'Pon cada opción en la oración y léela entera antes de decidir.'),
-    x('tira-referente', 'What do these words refer to? Átalas.', { doc: MERCADO, texto: 'Next to |the farmers|, |a young baker| called Julián sells |bread| made with corn. He started with |one basket|, and now he bakes it every Friday night.',
-      ...T(['«He»', 1, 'Put it in the sentence: who started?'], ['«it»', 2, 'Put it in the sentence: what can you bake?']), bien: '«He» is a person; «it» is a thing.' },
-      '«He» apunta a una persona, el panadero; «it» apunta a lo que se hornea, el pan.', '«He» es para un hombre y «it» para una cosa. Prueba cada opción en la oración.'),
-    x('mapa-margen', 'What does each paragraph do? Sobra una nota.', { doc: MERCADO,
-      ...F(['shows how the day begins', 0, 'Look for the hours of the morning.'], ['presents a farmer', 1, 'Look for a woman and her vegetables.'], ['presents a baker', 2, 'Look for bread and Friday nights.'], ['says why the market is special', 3, 'Look for music and old friends.'], ['explains a problem and a help', 4, 'Look for «However».'], ['gives a recipe', null, 'Nobody explains how to cook something.']),
-      luz: [[1, 'At six o\'clock'], [2, 'vegetables'], [5, 'However']], bien: 'Beginning, two people, what makes it special and a problem.' },
-      'El texto muestra cómo empieza el día, presenta a dos personas, dice qué lo hace especial y cierra con un problema.', 'Lee la primera oración de cada párrafo y pregunta para qué sirve.'),
-    x('linea-vida', 'Put each fact in its moment.', { doc: MERCADO, rot: ['before', 'now', 'the future'],
-      ...F(['He had one basket', 0, 'Is the verb in the past or in the present?'], ['He bakes three hundred pieces', 1, 'Look at the word «Now».'], ['He sells everything before ten', 1, 'Look at the word «usually».'], ['Farms will disappear if nobody buys', 2, 'Look at the word «will».']),
-      luz: [[3, 'He started with one basket two years ago'], [3, 'Now he bakes'], [5, 'the farms will disappear']], bien: 'The verb tells you when.' },
-      '«Started» está en pasado, «bakes» y «sells» en presente y «will disappear» en futuro: el verbo dice cuándo.', 'Mira el verbo y palabras como «ago», «now» o «will».'),
-    x('pista-tipo', 'Match each clue with its sentence.', { doc: MERCADO, lineas: ['By seven, the square is full of tables.', 'For many families, it is the most important day.', 'Transport is expensive.', 'The town council now gives free stalls.'],
-      ...T(['a time', 0, 'Look for an hour.'], ['an opinion of people', 1, 'Look for what people feel about the day.'], ['a problem', 2, 'Look for something that makes life difficult.'], ['a solution', 3, 'Look for a help that somebody gives.']), bien: 'Time, opinion, problem and solution.' },
-      '«By seven» es la hora, «most important» es lo que sienten, «expensive» es un problema y «free stalls» una ayuda.', 'Busca en cada oración una palabra que muestre hora, opinión, dificultad o ayuda.'),
-    x('tacha-resumen', 'Cross out the **two** sentences that are only details.', { doc: MERCADO, lineas: ['Every Saturday farmers sell in the square.', 'The trucks are old.', 'People trust the food they buy there.', 'It is also a place to meet.', 'Julián uses cheese.', 'Life is hard for farmers, so the town helps them.'], ...S([1, 4], { 0: 'It says what happens and when.', 2: 'It is why people come back.', 3: 'It is the other reason to go.', 5: 'It is the problem and the help.' }), bien: 'Main ideas stay; details go.' },
-      'Los camiones viejos y el queso son detalles: sin ellos se entiende qué es el mercado y qué problema tiene.', 'Quita cada oración y mira si todavía se entiende de qué trata el texto.'),
+    parejas([['farmer', 'campesino'], ['baker', 'panadero'], ['customer', 'cliente'], ['cash', 'efectivo'], ['basket', 'canasta'], ['square', 'plaza']],
+      'Son las palabras del mercado: quién vende, quién compra, con qué se paga, en qué se carga y dónde pasa.', 'Separa primero las personas de las cosas y del lugar.'),
+    arma('escucha', null, 'The baker sells bread with cheese.', ['sell', 'farmer', 'in'],
+      '«The baker» es una persona: el verbo lleva -s, «sells».', 'Escucha quién vende: es una sola persona, así que mira la terminación del verbo.'),
+    lee('Lee la definición y responde', { texto: { tipo: 'nota', t: 'This person grows food on a farm.' },
+      q: 'Which word is it?', opciones: ['farmer', 'baker', 'customer', 'driver'], answer: 0,
+      porque: { 1: 'Esa persona hace pan; no cultiva.', 2: 'Esa persona compra.', 3: 'Esa persona maneja.' } },
+      '«Grows food on a farm» es cultivar comida en una finca: un campesino.', 'Fíjate en el verbo de la definición: dice qué hace la persona.'),
+    arma('es-en', 'El panadero vende todo antes de las diez.', 'The baker sells everything before ten.', ['sell', 'after', 'at'],
+      'Una persona lleva -s en el verbo («sells») y «before» es antes de.', 'El panadero es uno solo; para «antes de» hay una palabra corta.'),
+    lee('Lee la definición y responde', { texto: { tipo: 'nota', t: 'You carry bread or fruit in it.' },
+      q: 'Which word is it?', opciones: ['a basket', 'a square', 'cash', 'a farmer'], answer: 0,
+      porque: { 1: 'Es un lugar: no se carga.', 2: 'Es dinero.', 3: 'Es una persona.' } },
+      '«You carry… in it» describe una cosa donde se lleva algo: una canasta.', 'Decide primero si la definición habla de una persona, un lugar o una cosa.'),
+    arma('escucha', null, 'He started with one basket two years ago.', ['starts', 'baskets', 'since'],
+      '«Started» es pasado y «two years ago» es hace dos años: ya pasó.', 'Escucha la palabra del final: dice hace cuánto pasó.'),
+    hueco('Completa la frase', ['Doña Rosa grows vegetables in the mountains. [[She]] sells [[them]] in the square.'], ['He', 'it', 'They'], 'Doña Rosa cultiva verduras en las montañas. Las vende en la plaza.',
+      '«She» apunta a doña Rosa y «them» a las verduras, que son varias.', 'Mira quién vende y qué vende: una mujer y varias cosas.'),
+    hueco('Completa la frase', ['Customers do not [[need]] cash [[because]] Camila takes payments with her phone.'], ['so', 'needs', 'however'], 'Los clientes no necesitan efectivo porque Camila recibe pagos con su celular.',
+      'Después de «do not» el verbo va sin -s; «because» da la razón de que no haga falta efectivo.', 'La segunda parte explica la primera: busca la palabra que da una razón.'),
+    arma('en-es', 'However, transport is expensive.', 'Sin embargo, el transporte es caro.', ['porque', 'barato'],
+      '«However» es sin embargo: anuncia algo que va en contra de lo anterior. «Expensive» es caro.', '«However» no da una razón: anuncia un contraste.'),
+    lee('Lee el texto y responde', { texto: { tipo: 'texto', titulo: 'Saturday at the market',
+      t: 'Every Saturday morning, farmers arrive in the main square of San Rafael with potatoes, oranges, cheese and flowers. Doña Rosa has sold vegetables here for thirty years. People come back because they know where their food comes from. Next to her, a young baker called Julián sells bread made with corn and cheese.\nHowever, life is not easy for the farmers. Transport is expensive, and when it rains the roads become dangerous. Some young people prefer to move to the city.' },
+      q: 'What is the problem for the farmers?', opciones: ['Transport is expensive and the roads are dangerous', 'They have no customers', 'The square is too small', 'The baker sells their food'], answer: 0,
+      porque: { 1: 'El texto dice que la gente vuelve a comprarles.', 2: 'El texto no habla del tamaño de la plaza.', 3: 'El panadero vende su propio pan.' } },
+      'El segundo párrafo empieza con «However» y cuenta el problema: el transporte es caro y las vías se vuelven peligrosas.', 'Busca la palabra que anuncia un contraste y lee lo que viene después.'),
+    dialogo({ lugar: 'En el mercado, el sábado', turnos: [['Doña Rosa', 'Good morning! Do you want some oranges?']],
+      opciones: ['Yes, please. Can I pay with my phone?', 'Yes, please. Can I pays with my phone?', 'Yes, I want. Can I paying with my phone?', 'No, thank. I want they.'], answer: 0,
+      porque: { 1: 'Después de «can» el verbo no lleva -s.', 2: 'Después de «can» el verbo va normal.', 3: 'Se dice «thanks» y el pronombre no va así.' } },
+      'Se acepta con «Yes, please» y después de «can» el verbo va normal: «Can I pay…?».', 'Revisa el verbo que va después de «can» en cada opción.'),
+    habla('I usually pay in cash at the market.', 'Normalmente pago en efectivo en el mercado.',
+      '«In cash» es en efectivo; «usually» va antes del verbo.', 'Escúchala despacio y fíjate en la palabra que va antes del verbo.'),
+    // gimnasio
+    lee('Lee el texto y responde', { texto: { tipo: 'texto', t: 'Life is not easy for the farmers. However, they love their work. "If nobody buys from us, the farms will disappear," Doña Rosa explains. That is why the town council now gives free stalls to farmers who come to the square every week.' },
+      q: 'Why does the town council give free stalls?', opciones: ['To help the farms continue', 'Because the farmers are rich', 'Because the square is new', 'To sell more bread'], answer: 0,
+      porque: { 1: 'El texto no dice eso de los campesinos.', 2: 'El texto no habla de una plaza nueva.', 3: 'El texto no habla del pan.' } },
+      '«That is why» une la ayuda con lo que dice doña Rosa: si nadie les compra, las fincas desaparecen.', 'Busca «That is why» y mira a qué oración anterior responde.'),
+    dialogo({ lugar: 'En el puesto de pan', turnos: [['Julián', 'I started with one basket. Now I bake three hundred pieces every Friday.'], ['Tú', 'Wow! Do you sell everything?'], ['Julián', 'Yes, usually before ten.']],
+      opciones: ['So you are a very busy baker!', 'So you are a very busy farmer!', 'So you is a very busy baker!', 'So you are a very busy customer!'], answer: 0,
+      porque: { 1: 'Julián no cultiva: hornea.', 2: 'Con «you» va otra forma de «to be».', 3: 'Julián vende, no compra.' } },
+      'Julián hornea y vende pan: es un panadero; y con «you» va «are».', 'Piensa qué hace Julián todos los viernes y qué forma de «to be» va con «you».'),
+    opc('«This person brings food to your table in a restaurant.» Which word is it?', ['a waiter', 'a farmer', 'a baker', 'a customer'], 0,
+      'Quien lleva la comida a la mesa en un restaurante es un mesero, «waiter».', 'Busca la persona que trabaja en un restaurante atendiendo las mesas.'),
   ]);
+  Object.assign(l2, { palabras: ['farmer', 'baker', 'customer', 'cash', 'basket', 'square', 'however', 'because'] });
 
   const TERMINAL = {
     id: 'icf-terminal', title: 'Notices at the bus station',

@@ -1,156 +1,161 @@
 // Preicfes · Inglés · mundo base «El Verbo Paso a Paso» (spec 2026-11-30-preicfes-en-verbos): el puente entre Avisos y
-// Gramática. Presente simple, presente continuo y pasado. Las instrucciones, pistas y explicaciones van en español; los textos,
-// en inglés sencillo. Cada lección trabaja un texto original con ocho juegos (siete en la lección, uno en el gimnasio); la
-// evaluación usa otro texto con preguntas A–D.
+// Gramática. Presente simple, presente continuo y pasado. Desde la spec 2026-12-05-ingles-idiomas cada lección tiene doce
+// ejercicios cortos de idioma (fichas, audio, parejas, huecos, diálogos, lectura y voz) con su vocabulario repetido, dos para el
+// gimnasio y la pregunta A–D de la práctica. Instrucciones, pistas y explicaciones en español; las frases, en inglés sencillo.
+// La evaluación usa otro texto con preguntas A–D.
 PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, S, preg, guion } = ICF;
-
-  const TIO = {
-    id: 'icf-en-tio', title: "My uncle's day",
-    ficha: { autor: 'Daniela, a student', fuente: 'Class notebook', fecha: 'April 2026' },
-    paras: [
-      'My uncle Pedro lives in a small town. He is a bus driver, and he loves his job. Every day he gets up at five o\'clock. His house has a green door and a small garden. He lives with his wife and his son.',
-      'First, he drinks a cup of coffee. Then he walks to the bus station. He never goes by car because the station is near his house. On the way, he says hello to his neighbours.',
-      "He drives from six to two. He usually has lunch with the other drivers. They talk and laugh a lot. My uncle doesn't eat fast food. His bus goes to three villages and the market. At noon he stops for twenty minutes.",
-      'In the afternoon he always plays football with his son. His son is nine and he runs very fast. On Fridays they visit my grandmother, and she cooks fish soup for them.',
-      "At night Pedro reads the news on his phone. He sometimes watches a film, but he doesn't go to bed late. He says, \"A driver needs a good sleep.\" Then he turns off the light.",
-    ],
-  };
-
-  const SABADO = {
-    id: 'icf-en-sabado', title: 'A busy Saturday',
-    ficha: { autor: 'Andrés', fuente: 'Message to a friend', fecha: 'June 2026' },
-    paras: [
-      'Hi, Julia! It is Saturday morning and my house is very busy today. I usually sleep late on Saturdays, but today I am helping my family. We want to finish before lunch. Outside, the sun is shining.',
-      'Right now my mum is painting the kitchen. She is wearing an old shirt and a big hat. She is singing because she likes the new colour. The windows are open. The new colour is a soft green.',
-      'My dad is not painting. He is fixing the bicycle in the garden. He fixes things every weekend, but today he is working slowly because it is hot. A neighbour is giving him some tools. My dad is whistling a song.',
-      'My sisters are making lemonade. Ana is cutting the lemons and Luisa is looking for the sugar. They normally watch cartoons at this time. The floor is getting sticky!',
-      'And me? I am writing to you! I am also taking care of the dog. He is sleeping under the table. What are you doing today? Please send me a photo. My friends are probably still asleep.',
-    ],
-  };
-
-  const FINCA = {
-    id: 'icf-en-finca', title: 'Last weekend at the farm',
-    ficha: { autor: 'Carolina', fuente: 'School blog', fecha: 'July 2026' },
-    paras: [
-      "Last weekend I visited my grandparents' farm. The weather was sunny and the air was fresh. My cousins were there too, so I was very happy. We arrived on Friday night. The farm is two hours from the city.",
-      'On Saturday morning we got up early. My grandfather showed us the cows, and I milked one for the first time. It was difficult! Then we drank the warm milk. The cow looked at me and did not move.',
-      "After lunch we walked to the river. We swam for an hour and ate mangoes under a big tree. My cousin Tomás lost one of his shoes. We looked for it, but we didn't find it. He walked home with one bare foot.",
-      "In the evening my grandmother cooked rice with chicken. We didn't watch television. Instead, my grandfather told old stories about the town. The stories were funny and a little scary. My cousins laughed a lot.",
-      "On Sunday we went home. Did I want to leave? No, I didn't. My grandmother gave us cheese and bananas. I still think about that river. The trip back was long and quiet.",
-    ],
-  };
+  const { leccion, mundo, x, opc, preg, guion } = ICF;
+  // Ejercicios de idioma (js/games/idioma-kit.js), con los enunciados fijos de cada tipo.
+  const arma = (modo, dice, frase, extra, explain, hint, otras) => x('en-arma', modo === 'escucha' ? 'Escucha y arma lo que oíste' : 'Traduce esta frase',
+    { modo, ...(dice ? { dice } : {}), frase, ...(otras ? { otras } : {}), extra }, explain, hint);
+  const parejas = (pares, explain, hint) => x('en-parejas', 'Toca las parejas', { pares }, explain, hint);
+  const imagen = (palabra, opciones, answer, explain, hint) => x('en-imagen', `¿Cuál es «${palabra}»?`, { palabra, opciones, answer }, explain, hint);
+  const hueco = (q, lines, extra, es, explain, hint) => x('en-hueco', q, { lines, extra, es }, explain, hint);
+  const dialogo = (d, explain, hint) => x('en-dialogo', '¿Qué respondes?', d, explain, hint);
+  const lee = (q, d, explain, hint) => x('en-lee', q, d, explain, hint);
+  const habla = (frase, es, explain, hint) => x('en-habla', 'Dilo en voz alta', { frase, es }, explain, hint);
 
   // ------------------------------------------------------------------------------------------------------------ 1 · every day
+  // Situación: la rutina de Pedro, un conductor de bus de pueblo, y la de la familia de quien estudia.
   const l1 = leccion('icf-en-verbos-1', 'Every day', guion(
     ['Lo de siempre', 'Para lo que pasa **siempre o por costumbre** se usa el presente simple: «I walk», «We play».'],
     ['La -s', 'Con **he**, **she** o **it** el verbo lleva **-s**: «He walks», «She goes».'],
     ['Do y does', 'Para preguntar y negar se usan **do** o **does**: «Does he drive?», «She doesn\'t swim».'],
     ['Qué tan seguido', '**Always** siempre, **usually** casi siempre, **sometimes** a veces y **never** nunca.']), [
-    x('genero-o-cita', '¿Con qué sujetos va cada forma del verbo?', { doc: TIO, rot: ['I, you, we, they', 'he, she, it'],
-      ...F(['walk', 0, 'Esta forma no tiene -s.'], ['walks', 1, 'Mira la terminación del verbo.'], ['drive', 0, 'Esta forma no tiene -s.'], ['goes', 1, 'Mira bien cómo termina.'], ['cooks', 1, 'Mira la terminación del verbo.'], ['play', 0, 'Esta forma no tiene -s.']),
-      bien: 'La -s va solo con he, she o it.' },
-      '«Walks», «goes» y «cooks» llevan -s y van con he, she o it; las otras van con I, you, we y they.', 'Busca la letra que se agrega al final del verbo cuando habla una tercera persona.'),
-    x('pon-verbo', 'Mueve cada perilla hasta que el verbo quede bien, **según el texto**.', { doc: TIO,
-      filas: [{ antes: 'Every day my uncle', topes: ['get', 'gets', 'getting'], va: 1, despues: "up at five o'clock." }, { antes: 'The drivers', topes: ['talks', 'talking', 'talk'], va: 2, despues: 'a lot.' }, { antes: 'At night Pedro', topes: ['reads', 'read', 'reading'], va: 0, despues: 'the news.' }],
-      mira: ['«My uncle» es una sola persona: revisa la terminación.', '«The drivers» son varios: revisa si lleva -s.', '«Pedro» es una sola persona: revisa la terminación.'],
-      bien: 'Uno solo: con -s; varios: sin -s.' },
-      'Quedan «gets», «talk» y «reads»: con una persona el verbo lleva -s y con varias, no.', 'Cuenta primero si el sujeto es una persona o varias.'),
-    x('llena-hueco', 'Completa **según el texto** con la palabra que ayuda al verbo.', { doc: TIO, lineas: [['', 'your uncle live in a town?'], ['My uncle', 'eat fast food.'], ['', 'the drivers talk a lot?'], ['The drivers', 'eat alone: they have lunch together.']],
-      ...F(['Does', 0, '¿Qué palabra pregunta por una sola persona?'], ["doesn't", 1, '¿Qué palabra niega cuando es una sola persona?'], ['Do', 2, '¿Qué palabra pregunta por varias personas?'], ["don't", 3, '¿Qué palabra niega cuando son varios?'], ['Is', null, '«Is» no ayuda a verbos como «live» o «eat».']),
-      bien: 'Does y doesn\'t con uno; do y don\'t con varios.' },
-      '«Does your uncle…?», «My uncle doesn\'t eat», «Do the drivers…?» y «The drivers don\'t eat alone».', 'Mira si el sujeto es uno o varios y si la oración pregunta o niega.'),
-    x('cambia-tipo', 'Convierte la afirmación en **pregunta** y contéstala **según el texto**.', { doc: TIO, de: 'Afirmación', antes: 'Your uncle drives a bus.', frase: '[0] your uncle drive a bus? Yes, he [1].', rot: ['empieza la pregunta', 'respuesta corta'],
-      ...F(['Does', 0, 'Pregunta por una sola persona.'], ['does', 1, 'La respuesta corta repite la palabra que ayuda.'], ['Do', null, '«Do» es para I, you, we y they.'], ['do', null, '«Do» no va con «he».'], ['drives', null, 'El verbo principal ya está en la pregunta.']),
-      bien: 'La respuesta corta repite «does».' },
-      'La pregunta es «Does your uncle drive a bus?» y la respuesta, «Yes, he does».', 'Recuerda que en la pregunta el verbo principal queda sin -s.'),
-    x('frecuencia', 'Mueve la perilla hasta la palabra que dice **qué tan seguido** Pedro ve una película.', { doc: TIO, quien: 'Pedro watches a film…', dias: [0, 1, 0, 0, 0, 1, 0], meta: 'sometimes' },
-      'Solo hay película dos de los siete días: eso es «sometimes», a veces.', 'Cuenta en cuántos de los siete días hay una marca.'),
-    x('subraya-rasgo', 'Subraya la oración del párrafo 2 que dice que Pedro **no** va en carro.', { doc: TIO, nums: [2], n: 1, va: ['2.2'],
-      mira: { '2.0': 'Dice qué toma primero.', '2.1': 'Dice a dónde camina, pero no habla del carro.', '2.3': 'Dice a quién saluda.' }, bien: '«He never goes by car» niega con «never».', falta: 'Busca la oración con la palabra del carro.' },
-      'La oración «He never goes by car» dice que nunca va en carro.', 'Busca la palabra «car» y mira qué palabra de frecuencia la acompaña.'),
-    x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: TIO, nums: [3, 4], rot: ['lo dice', 'se deduce', 'no aparece'],
-      ...F(['Pedro has lunch with the drivers.', 0, 'Busca «lunch».'], ['Pedro has time for his son after work.', 1, '¿A qué hora termina de manejar y qué hace después?'], ['His son goes to school by bus.', 2, '¿Algún párrafo habla del colegio del niño?'], ['His son runs very fast.', 0, 'Busca «fast» en el párrafo 4.']),
-      luz: [[3, 'He drives from six to two'], [4, 'he always plays football']], bien: 'Escrito, pensado con pistas o ausente.' },
-      'El almuerzo y la velocidad del niño están escritos; que tiene tiempo para su hijo se deduce del horario; el colegio no aparece.', 'Para cada frase busca la palabra principal en los párrafos 3 y 4.'),
-    x('sella-parrafo', 'Todo está en el texto, **EXCEPTO** una cosa. Ata cada frase a su párrafo o a «No está».', { doc: TIO,
-      ...T(['He gets up very early.', 0, 'Busca a qué hora se levanta.'], ['He says hello to people.', 1, 'Busca «hello».'], ['His bus goes to the market.', 2, 'Busca «market».'], ['He works on Saturday nights.', 5, '¿Algún párrafo habla de los sábados?']),
-      luz: [[1, "he gets up at five o'clock"], [2, 'says hello to his neighbours'], [3, 'the market']], bien: 'De los sábados no se dice nada.' },
-      'El madrugón, el saludo y el mercado están en los párrafos 1, 2 y 3; no se habla de trabajar los sábados.', 'Busca la palabra clave de cada frase en el texto.'),
+    imagen('driver', ['driver', 'teacher', 'chef', 'nurse'], 0,
+      '«Driver» es conductor: la persona que maneja un bus, un taxi o un camión, como Pedro.', 'Piensa en quién va detrás del volante de un vehículo.'),
+    arma('escucha', null, 'I usually have breakfast at seven.', ['has', 'in', 'am'],
+      '«I usually have breakfast» es casi siempre desayuno; con «I» el verbo va sin -s, y «at seven» dice la hora.', 'Con «I» el verbo no lleva -s; la palabra de frecuencia va antes del verbo y la hora, al final.'),
+    hueco('Completa la frase', ['My sister [[works]] at a hospital.', 'My parents [[work]] at a school.'], ['working', 'to work'], 'Mi hermana trabaja en un hospital. Mis papás trabajan en un colegio.',
+      'Una sola persona («my sister») lleva el verbo con -s; varias («my parents»), sin -s.', 'Cuenta en cada línea si el sujeto es una persona o varias.'),
+    arma('es-en', 'Mi tío se levanta temprano.', 'My uncle gets up early.', ['get', 'is', 'in'],
+      '«My uncle» es una sola persona: el verbo lleva -s, «gets up». «Early» es temprano y va al final.', 'Tu tío es uno solo: revisa la terminación del verbo de levantarse.'),
+    hueco('Completa la conversación', ['— [[Does]] your brother walk to school?', '— No, he [[doesn\'t]]. He takes the bus.'], ['Do', "don't", 'Is'], '—¿Tu hermano camina al colegio? —No. Toma el bus.',
+      'Para una sola persona se pregunta con «Does» y se responde corto con «doesn\'t»; «Is» no ayuda a un verbo como «walk».', 'El hermano es uno solo: la palabra que ayuda a preguntar y la de la respuesta corta tienen que ir con él.'),
+    arma('escucha', null, 'Does your mother cook every day?', ['Do', 'cooks', 'is'],
+      'La pregunta empieza con «Does» porque la mamá es una sola persona, y «cook» queda sin -s. «Every day» es todos los días.', 'Escucha la palabra del comienzo: pregunta por una sola persona y el verbo queda sin -s.'),
+    arma('es-en', 'Mi papá no trabaja los sábados.', "My dad doesn't work on Saturdays.", ['works', "don't", 'in'],
+      'Una persona se niega con «doesn\'t» y el verbo queda sin -s: «doesn\'t work». Los días van con «on».', 'Después de la palabra que niega, el verbo queda sin cambios; los días llevan una palabra corta antes.'),
+    parejas([['always', 'siempre'], ['usually', 'casi siempre'], ['sometimes', 'a veces'], ['never', 'nunca'], ['early', 'temprano'], ['breakfast', 'desayuno']],
+      'Always, usually, sometimes y never dicen qué tan seguido; early es temprano y breakfast, el desayuno.', 'Empieza por las palabras de frecuencia: van de todos los días a ninguno.'),
+    arma('en-es', 'We never eat fast food.', 'Nosotros nunca comemos comida rápida.', ['siempre', 'come'],
+      '«Never» es nunca y ya niega la frase; «fast food» es comida rápida.', 'Busca la palabra que dice qué tan seguido y no olvides que ya trae la negación.', ['Nunca comemos comida rápida.']),
+    dialogo({ lugar: 'En el colegio, a la hora del descanso', turnos: [['Camila', 'How do you go to school?']],
+      opciones: ['I sometimes walk, and sometimes I take the bus.', 'I sometimes walks to school.', 'Yes, I do.', "At seven o'clock."], answer: 0,
+      porque: { 1: 'Con «I» el verbo va sin -s.', 2: '«How» no se responde con sí o no.', 3: 'Eso responde cuándo, no cómo.' } },
+      '«How» pregunta cómo; la respuesta dice el modo de ir y usa el verbo sin -s porque habla de «I».', 'Fíjate en la primera palabra de la pregunta: pide una manera, no una hora ni un sí.'),
+    lee('Lee el texto y responde', { texto: { tipo: 'texto', titulo: "My uncle's day",
+      t: "My uncle Pedro is a bus driver. Every day he gets up at five o'clock and has breakfast early: coffee and bread.\nHe works from six to two. He never goes to work by car, because the station is near his house. He usually has lunch with the other drivers.\nIn the afternoon he always plays football with his son. At night he sometimes watches a film, but he doesn't go to bed late." },
+      q: 'Según el texto, ¿qué hace Pedro a las diez de la mañana?', opciones: ['Maneja su bus', 'Juega fútbol con su hijo', 'Duerme en su casa', 'Almuerza con su familia'], answer: 0,
+      porque: { 1: 'El fútbol es por la tarde.', 2: 'Se levanta a las cinco.', 3: 'Almuerza con los otros conductores.' } },
+      'Trabaja de seis a dos y es conductor de bus: a las diez está manejando. No está escrito así, pero se deduce del horario.', 'Busca desde qué hora y hasta qué hora trabaja, y mira dónde cae la mañana.'),
+    habla('I always get up early.', 'Siempre me levanto temprano.',
+      '«Always» va antes del verbo; con «I», «get up» va sin -s.', 'Escucha primero la frase despacio y fíjate dónde va la palabra de frecuencia.'),
+    // gimnasio
+    arma('es-en', '¿Tu hermano juega fútbol todos los días?', 'Does your brother play football every day?', ['Do', 'plays', 'in'],
+      'Una persona pregunta con «Does» y el verbo queda sin -s: «play». «Every day» va al final.', 'Empieza por la palabra que ayuda a preguntar por una sola persona.'),
+    dialogo({ lugar: 'Chat con un amigo', turnos: [['Tomás', 'What time does your mom get up?'], ['Tú', 'She gets up at five.'], ['Tomás', 'Wow, that is early! Does she have breakfast at home?']],
+      opciones: ["No, she doesn't. She eats at work.", "No, she don't. She eats at work.", "No, she isn't. She eats at work.", "No, she doesn't. She eat at work."], answer: 0,
+      porque: { 1: 'Con «she» se niega de otra forma.', 2: 'La pregunta se hizo con «Does», no con «is».', 3: 'En la segunda frase, «she» pide el verbo con -s.' } },
+      'A «Does she…?» se responde «No, she doesn\'t»; y en «She eats», con «she», el verbo lleva -s.', 'Revisa dos cosas: la respuesta corta repite la palabra de la pregunta y la segunda frase habla de ella.'),
+    opc('Completa: «Every day, my brother ___ to school by bike.»', ['go', 'goes', 'going', 'is go'], 1,
+      '«My brother» es una sola persona y «every day» es costumbre: presente simple con -es, «goes».', 'Piensa si es costumbre o algo de ahora, y cuántas personas hacen la acción.'),
   ]);
+  Object.assign(l1, { palabras: ['always', 'usually', 'sometimes', 'never', 'breakfast', 'early', 'does', "doesn't", 'every', 'works'] });
 
   // ------------------------------------------------------------------------------------------------------------- 2 · right now
+  // Situación: un sábado ocupado en casa; Andrés le cuenta a su amiga por mensajes lo que hace cada uno.
   const l2 = leccion('icf-en-verbos-2', 'Right now', guion(
     ['Lo que pasa ahora', 'Para lo que está pasando **ahora** se usa **am / is / are** + verbo con **-ing**: «I am eating».'],
     ['La -ing', 'Al verbo se le agrega **-ing**; a veces cambia un poco: «make → making», «run → running».'],
     ['Negar y preguntar', 'Se niega con **not** y se pregunta poniendo **am / is / are** primero.'],
     ['Ahora o siempre', '**Right now** va con -ing; **every day** va con el presente simple.']), [
-    x('llena-hueco', 'Completa con **am**, **is** o **are**.', { doc: SABADO, lineas: [['I', 'helping my family.'], ['My mum', 'painting the kitchen.'], ['My sisters', 'making lemonade.']],
-      ...F(['am', 0, '¿Cuál va solo con «I»?'], ['is', 1, '¿Cuál va con una sola persona?'], ['are', 2, '¿Cuál va con varias personas?'], ['do', null, '«Do» no acompaña a un verbo con -ing.'], ['be', null, '«Be» no va así después del sujeto.']), bien: 'Se usa «am» con «I», «is» con una persona y «are» con varias.' },
-      'Quedan «I am helping», «My mum is painting» y «My sisters are making».', 'Mira si el sujeto es «I», una persona o varias.'),
-    x('pon-verbo', 'Mueve cada perilla hasta la forma que dice lo que pasa **ahora**.', { doc: SABADO,
-      filas: [{ antes: 'Right now Ana is', topes: ['cut', 'cutting', 'cuts'], va: 1, despues: 'the lemons.' }, { antes: 'The dog is', topes: ['sleeping', 'sleep', 'sleeps'], va: 0, despues: 'under the table.' }, { antes: 'Luisa is', topes: ['look', 'looks', 'looking'], va: 2, despues: 'for the sugar.' }],
-      mira: ['Después de «is», el verbo necesita una terminación especial.', 'Después de «is», revisa la terminación del verbo.', 'Después de «is» falta una terminación.'], bien: 'Is + verbo con -ing.' },
-      'Quedan «cutting», «sleeping» y «looking»: después de «is» va el verbo con -ing.', 'Fíjate en la palabra que está antes del hueco: pide una terminación.'),
-    x('cambia-tipo', 'Haz la **pregunta** sobre el papá y contéstala **según el texto**.', { doc: SABADO, de: 'Afirmación', antes: 'Your mum is painting the kitchen.', frase: '[0] your dad painting the kitchen? No, he [1].', rot: ['empieza la pregunta', 'respuesta corta'],
-      ...F(['Is', 0, 'El verbo «to be» pasa al comienzo.'], ["isn't", 1, 'El texto dice que él no pinta.'], ['Does', null, '«Does» no va con un verbo en -ing.'], ["doesn't", null, '«Doesn\'t» no responde una pregunta con «is».'], ['are', null, '«Are» es para varias personas.']),
-      bien: 'La respuesta corta usa «isn\'t».' },
-      'La pregunta es «Is your dad painting the kitchen?» y, como él no pinta, se responde «No, he isn\'t».', 'Busca en el párrafo 3 qué dice de la pintura y repite el verbo que empieza la pregunta.'),
-    x('linea-tiempo', '¿Cuándo pasa lo que dice la oración? Arrastra la marca.', { doc: SABADO, frase: 'My dad fixes things at weekends.', meta: 'usually' },
-      '«Fixes» está en presente simple: es una costumbre, así que va en «usually».', 'Mira si el verbo lleva -ing o es una costumbre que se repite.'),
-    x('genero-o-cita', '¿Pasa **ahora mismo** o es una **costumbre**?', { doc: SABADO, rot: ['ahora mismo', 'costumbre'],
-      ...F(['She is singing.', 0, 'Mira el verbo: ¿tiene -ing?'], ['I sleep late on Saturdays.', 1, 'Habla de lo que hace en general.'], ['Ana is cutting the lemons.', 0, 'Mira «is» + -ing.'], ['They watch cartoons.', 1, 'Mira: el verbo no tiene -ing.'], ['He fixes things.', 1, 'La -s sin «is» es presente simple.']),
-      bien: '«Is / are» + -ing es ahora.' },
-      'Las oraciones con «is» y -ing pasan ahora; las de presente simple son costumbres.', 'Busca «am, is, are» seguidos de un verbo con -ing.'),
-    x('mapa-margen', 'Pon al margen de qué habla cada párrafo.', { doc: SABADO,
-      ...F(['el saludo y el plan', 0, 'Es el párrafo que empieza saludando.'], ['lo que hace la mamá', 1, 'Busca la palabra «mum».'], ['lo que hace el papá', 2, 'Busca la palabra «dad».'], ['lo que hacen las hermanas', 3, 'Busca «sisters».'], ['lo que hace Andrés', 4, 'Es el párrafo que dice «And me?».'], ['el almuerzo de la familia', null, 'Ningún párrafo cuenta el almuerzo.']),
-      bien: 'Cada párrafo presenta a alguien.' },
-      'El texto saluda, y luego cuenta lo que hacen la mamá, el papá, las hermanas y Andrés.', 'Mira de quién habla cada párrafo y qué está haciendo.'),
-    x('descarta-prueba', 'Estas tres frases son falsas. Ata cada una a la oración que la desmiente.', { doc: SABADO, nums: [4], pregunta: 'Es verdad', queda: 'The sisters are making lemonade today.',
-      ...T(['The sisters are painting.', 0, 'Busca qué están haciendo las hermanas.'], ['Luisa is cutting the lemons.', 1, 'Busca quién corta los limones.'], ['The sisters never watch cartoons.', 2, 'Busca qué ven normalmente.']), bien: 'Cada frase tiene su oración que la desmiente.' },
-      'Las hermanas hacen limonada, quien corta es Ana y normalmente sí ven dibujos animados.', 'Busca en cada oración el nombre y el verbo de la frase falsa.'),
-    x('donde-mirar', 'De cada párrafo solo ves el comienzo. Lleva cada pregunta al párrafo donde la buscarías.', { doc: SABADO,
-      ...F(['What is the mum wearing?', 1, 'Busca el comienzo que habla de la persona de la pregunta.'], ['What is the dad fixing?', 2, 'Busca el comienzo que habla de la persona de la pregunta.'], ['Who is cutting the lemons?', 3, 'Piensa quiénes preparan una bebida con limones.']),
-      luz: [[2, 'an old shirt'], [3, 'the bicycle'], [4, 'Ana is cutting']], bien: 'El comienzo anuncia de quién se habla.' },
-      'La ropa de la mamá está en el párrafo 2, la bicicleta del papá en el 3 y los limones en el 4.', 'Piensa de qué persona o de qué cosa habla cada pregunta.'),
+    imagen('kitchen', ['bathroom', 'kitchen', 'bed', 'sofa'], 1,
+      '«Kitchen» es la cocina: el lugar de la casa donde se prepara la comida.', 'Piensa en el lugar de la casa donde están la estufa y las ollas.'),
+    hueco('Completa la frase', ['I [[am]] writing to you.', 'My mum [[is]] painting the kitchen.', 'My sisters [[are]] making lemonade.'], ['be', 'do'], 'Te estoy escribiendo. Mi mamá está pintando la cocina. Mis hermanas están haciendo limonada.',
+      '«I» va con «am», una persona con «is» y varias con «are»; después viene el verbo con -ing.', 'Mira en cada línea si el sujeto es «I», una persona o varias.'),
+    parejas([['painting', 'pintando'], ['cooking', 'cocinando'], ['sleeping', 'durmiendo'], ['watching', 'mirando'], ['right now', 'ahora mismo'], ['today', 'hoy']],
+      'La terminación -ing es como «-ando» o «-iendo» en español: painting, pintando; sleeping, durmiendo.', 'Busca primero la acción de cada verbo; la terminación -ing equivale a «-ando» o «-iendo».'),
+    arma('es-en', 'El perro está durmiendo debajo de la mesa.', 'The dog is sleeping under the table.', ['sleeps', 'are', 'on'],
+      'El perro es uno: «is» más el verbo con -ing, «is sleeping». «Under» es debajo de.', 'Lo que pasa ahora lleva dos piezas: una forma de «to be» y el verbo con -ing.'),
+    arma('escucha', null, "My sisters aren't watching TV.", ["isn't", 'watch', "don't"],
+      'Varias personas se niegan con «aren\'t» y el verbo sigue con -ing: «aren\'t watching».', 'Escucha quiénes son: varias personas. El verbo conserva su terminación.'),
+    arma('es-en', 'Hoy no estoy cocinando.', 'I am not cooking today.', ["i'm", 'cook', "don't"],
+      'Con «I» se niega «am not» (o «I\'m not») y el verbo sigue con -ing; «today» va al final.', 'Con «I» la negación va pegada a «am», no a «do».', ["I'm not cooking today."]),
+    hueco('Completa la conversación', ['— [[Is]] your dad painting the kitchen?', "— No, he [[isn't]]. He is fixing his bike."], ['Does', "doesn't", "aren't"], '—¿Tu papá está pintando la cocina? —No. Está arreglando su bicicleta.',
+      'Con -ing, la pregunta empieza con «Is» y la respuesta corta repite esa palabra: «No, he isn\'t».', 'La pregunta lleva un verbo con -ing: empieza con una forma de «to be», no con «does».'),
+    arma('en-es', 'My mum is painting the kitchen today.', 'Mi mamá está pintando la cocina hoy.', ['pinta', 'ayer'],
+      '«Is painting» es «está pintando»: pasa ahora, no es costumbre.', 'La forma con -ing se dice en español con «está» y un verbo en «-ando».', ['Hoy mi mamá está pintando la cocina.']),
+    lee('Lee el mensaje y responde', { texto: { tipo: 'mensaje', titulo: 'Andrés',
+      t: "Hi, Julia! It's Saturday and my house is very busy today. Right now my mum is painting the kitchen. My dad isn't painting: he is fixing his bike in the garden. My sisters aren't watching cartoons today; they are making lemonade. The dog is sleeping under the table. What are you doing?" },
+      q: '¿Qué está haciendo el papá de Andrés?', opciones: ['Pintando la cocina', 'Arreglando su bicicleta', 'Haciendo limonada', 'Durmiendo debajo de la mesa'], answer: 1,
+      porque: { 0: 'Eso lo hace la mamá: el mensaje dice que él no pinta.', 2: 'Eso lo hacen las hermanas.', 3: 'Ese es el perro.' } },
+      'El mensaje dice «My dad isn\'t painting: he is fixing his bike»: está arreglando su bicicleta en el jardín.', 'Busca la oración que habla del papá y lee lo que viene después de los dos puntos.'),
+    dialogo({ lugar: 'Por teléfono, un sábado', turnos: [['Julia', 'Are you watching TV right now?']],
+      opciones: ["No, I'm not. I'm helping my family.", "No, I don't. I help my family.", 'Yes, I watching TV.', "No, I isn't."], answer: 0,
+      porque: { 1: 'La pregunta empieza con «Are», no con «Do».', 2: 'Falta la forma de «to be».', 3: 'Con «I» no se usa esa forma.' } },
+      'A «Are you…?» se responde con «I\'m not» y lo que pasa ahora va con «am» más -ing.', 'Mira con qué palabra empieza la pregunta y qué forma de «to be» va con «I».'),
+    arma('escucha', null, 'Are your friends playing football right now?', ['Is', 'play', 'do'],
+      'Varios amigos: la pregunta empieza con «Are» y el verbo va con -ing. «Right now» es ahora mismo.', 'Escucha cómo empieza: es una pregunta de algo que pasa ahora, sobre varias personas.'),
+    habla('We are painting the kitchen today.', 'Hoy estamos pintando la cocina.',
+      '«We are» va con el verbo en -ing: «are painting».', 'Escúchala despacio y fíjate en las dos piezas del verbo.'),
+    // gimnasio
+    hueco('Completa la frase', ['My dad usually [[fixes]] bikes on Sundays, but right now he [[is]] [[sleeping]] on the sofa.'], ['fixed', 'sleeps', 'are'], 'Mi papá casi siempre arregla bicicletas los domingos, pero ahora mismo está durmiendo en el sofá.',
+      '«Usually» pide presente simple con -es («fixes»); «right now» pide «is» más -ing («is sleeping»).', 'Hay dos momentos en la frase: una costumbre y lo que pasa ahora. Cada uno pide su forma.'),
+    dialogo({ lugar: 'Chat con tu prima', turnos: [['Sara', 'Hi! What are you doing?'], ['Tú', "I'm cooking rice with my dad."], ['Sara', 'Cool! Is your sister cooking too?']],
+      opciones: ["No, she isn't. She's watching a film.", "No, she doesn't. She watches a film.", "No, she isn't. She watching a film.", "Yes, she isn't."], answer: 0,
+      porque: { 1: 'La pregunta se hizo con «Is».', 2: 'A la segunda frase le falta una pieza del verbo.', 3: '«Yes» y una negación no van juntos.' } },
+      'A «Is she…?» se responde «No, she isn\'t», y lo que hace ahora es «She\'s watching», con las dos piezas.', 'Revisa la respuesta corta y que la segunda frase tenga «to be» y el verbo con -ing.'),
+    opc('Completa: «Look! The children ___ in the park right now.»', ['play', 'plays', 'are playing', 'is playing'], 2,
+      '«Right now» y «Look!» dicen que pasa ahora; «the children» son varios: «are playing».', 'Piensa si es algo que pasa ahora y cuántos hacen la acción.'),
   ]);
+  Object.assign(l2, { palabras: ['right now', 'painting', 'cooking', 'sleeping', 'watching', "isn't", "aren't", 'kitchen', 'today'] });
 
   // ------------------------------------------------------------------------------------------------------------- 3 · yesterday
+  // Situación: un fin de semana en la finca de los abuelos, contado el lunes en el colegio.
   const l3 = leccion('icf-en-verbos-3', 'Yesterday', guion(
     ['Was y were', 'El pasado de «to be» es **was** (I, he, she, it) y **were** (you, we, they).'],
     ['La -ed', 'Muchos verbos forman el pasado con **-ed**: «play → played».'],
     ['Los irregulares', 'Otros cambian: **buy → bought**, **see → saw**, **take → took**.'],
     ['Did', 'Para preguntar y negar en pasado se usa **did**: «Did you go?», «He didn\'t call».']), [
-    x('llena-hueco', 'Completa **según el texto** con el pasado de «to be».', { doc: FINCA, lineas: [['The weather', 'sunny.'], ['My cousins', 'there too.'], ['The stories', 'boring.'], ['The milk', 'cold: it was warm.']],
-      ...F(['was', 0, '¿Cuál va con una sola cosa y dice que sí?'], ['were', 1, '¿Cuál va con varias personas y dice que sí?'], ["weren't", 2, '¿Cuál niega algo de varias cosas?'], ["wasn't", 3, '¿Cuál niega algo de una sola cosa?'], ['is', null, '«Is» es presente y el texto habla del pasado.']),
-      bien: 'Was y wasn\'t con uno; were y weren\'t con varios.' },
-      '«The weather was sunny», «My cousins were there», «The stories weren\'t boring» y «The milk wasn\'t cold».', 'Mira si hablas de uno o varios y si la frase afirma o niega lo que cuenta el texto.'),
-    x('pon-verbo', 'Mueve cada perilla hasta el **pasado** de cada verbo.', { doc: FINCA,
-      filas: [{ antes: 'Last weekend I', topes: ['visit', 'visited', 'visits'], va: 1, despues: "my grandparents' farm." }, { antes: 'After lunch we', topes: ['walked', 'walk', 'walking'], va: 0, despues: 'to the river.' }, { antes: 'Last Saturday my grandmother', topes: ['cooks', 'cooking', 'cooked'], va: 2, despues: 'rice with chicken.' }],
-      mira: ['Habla de la semana pasada: revisa la terminación.', 'Habla de algo que ya pasó: revisa la terminación.', '«Last Saturday» es el sábado pasado: revisa la terminación.'], bien: 'El pasado regular termina en -ed.' },
-      'Quedan «visited», «walked» y «cooked»: los tres forman el pasado con -ed.', 'Las palabras de tiempo dicen que ya pasó: busca la terminación del pasado.'),
-    x('genero-o-cita', '¿El pasado es **regular** (con -ed) o **irregular**?', { doc: FINCA, rot: ['regular', 'irregular'],
-      ...F(['visited', 0, 'Mira cómo termina.'], ['went', 1, 'Mira bien cómo termina.'], ['showed', 0, 'Mira cómo termina.'], ['swam', 1, 'Mira bien cómo termina.'], ['looked', 0, 'Mira cómo termina.'], ['ate', 1, 'Mira bien cómo termina.']),
-      bien: 'Regular: -ed. Irregular: cambia de otra forma.' },
-      '«Visited», «showed» y «looked» terminan en -ed; «went», «swam» y «ate» cambian por completo.', 'Fíjate solo en cómo termina cada verbo: ¿lleva -ed o cambia?'),
-    x('pasos-del-proceso', 'Ordena lo que pasó el fin de semana.', { doc: FINCA, que: 'el fin de semana', de: 'En la finca', fija: 1, ini: [0, 3, 1, 4, 2],
-      tiras: ['They got up early.', 'They saw the cows.', 'They swam in the river.', 'Grandfather told stories.', 'They went home.'],
-      mira: ['Es lo primero del sábado.', 'Pasa en la mañana del sábado, antes del almuerzo.', 'Pasa después del almuerzo.', 'Pasa por la noche del sábado.', 'Es lo del domingo.'], bien: 'Sábado por la mañana, tarde, noche y domingo.' },
-      'Se levantaron temprano, vieron las vacas, nadaron, oyeron cuentos y el domingo volvieron a casa.', 'Usa las palabras de tiempo del texto: morning, after lunch, evening y Sunday.'),
-    x('linea-tiempo', '¿Cuándo pasa lo que dice la oración? Arrastra la marca.', { doc: FINCA, frase: 'We swam for an hour.', meta: 'in the past' },
-      '«Swam» es el pasado de «swim»: ya pasó, así que va en «in the past».', 'Piensa si «swam» es presente, pasado o algo que pasa ahora.'),
-    x('dice-deduce', '¿El texto la **dice**, se **deduce** (se sabe juntando pistas) o **no aparece**?', { doc: FINCA, nums: [3, 4], rot: ['lo dice', 'se deduce', 'no aparece'],
-      ...F(['Tomás lost a shoe.', 0, 'Busca «lost».'], ['They were together in the evening.', 1, '¿Qué hicieron en vez de ver televisión?'], ['The river was very cold.', 2, '¿Algún párrafo habla del frío del río?'], ["They didn't watch television.", 0, 'Busca «television».']),
-      luz: [[3, 'lost one of his shoes'], [4, 'my grandfather told old stories']], bien: 'Escrito, pensado con pistas o ausente.' },
-      'El zapato y la televisión están escritos; que pasaron la noche juntos se deduce de los cuentos; el frío no aparece.', 'Busca cada palabra principal en los párrafos 3 y 4.'),
-    x('sella-parrafo', 'Todo pasó en el texto, **EXCEPTO** una cosa. Ata cada frase a su párrafo o a «No está».', { doc: FINCA,
-      ...T(['Carolina milked a cow.', 1, 'Busca «milked».'], ['They ate mangoes.', 2, 'Busca «mangoes».'], ['The grandfather told stories.', 3, 'Busca «stories».'], ['They bought a horse.', 5, '¿Algún párrafo habla de un caballo?']),
-      luz: [[2, 'I milked one'], [3, 'ate mangoes'], [4, 'told old stories']], bien: 'Del caballo no se dice nada.' },
-      'La vaca, los mangos y los cuentos están en los párrafos 2, 3 y 4; nadie compró un caballo.', 'Busca la palabra clave de cada frase en el texto.'),
-    x('tira-referente', 'Ata cada pronombre a aquello de lo que habla.', { doc: FINCA, texto: '|My grandfather| showed us |the cows|. They were very big. He told us old stories. |My grandmother| cooked rice, and she gave us cheese.',
-      ...T(['«He», en «He told us old stories»', 0, '«He» es un hombre.'], ['«They», en «They were very big»', 1, '«They» sirve para varios animales.'], ['«she», en «she gave us cheese»', 2, '«She» es una mujer.']), bien: 'He, they y she apuntan hacia atrás.' },
-      '«He» es el abuelo, «they» son las vacas y «she» es la abuela.', 'Mira si el pronombre habla de un hombre, de una mujer o de varios.'),
+    imagen('cow', ['horse', 'cow', 'pig', 'dog'], 1,
+      '«Cow» es vaca: el animal de la finca que da leche.', 'Piensa en el animal que se ordeña en una finca.'),
+    hueco('Completa la frase', ['Last weekend the weather [[was]] sunny, and my cousins [[were]] at the farm too.'], ['is', 'are'], 'El fin de semana pasado hizo sol, y mis primos también estaban en la finca.',
+      '«Last weekend» pide pasado: «was» con una cosa (el clima) y «were» con varias personas (los primos).', 'La frase habla de algo que ya pasó; después cuenta si es una cosa o varias.'),
+    arma('escucha', null, "The river wasn't cold.", ['was', "weren't", 'is'],
+      'El río es uno solo y la frase niega en pasado: «wasn\'t».', 'Escucha si la frase dice que sí o que no, y cuenta cuántos ríos hay.'),
+    arma('es-en', 'El fin de semana pasado visité a mis abuelos.', 'Last weekend I visited my grandparents.', ['visit', 'was', 'on'],
+      '«Visit» forma el pasado con -ed: «visited». «Last weekend» puede ir al comienzo o al final.', 'La frase ya pasó: busca el verbo con la terminación del pasado.', ['I visited my grandparents last weekend.']),
+    parejas([['went', 'fue'], ['swam', 'nadó'], ['ate', 'comió'], ['visited', 'visitó'], ['saw', 'vio'], ['yesterday', 'ayer']],
+      'Went, swam, ate y saw son pasados irregulares (de go, swim, eat y see); visited es regular, con -ed.', 'Piensa en el verbo normal de cada pasado: go, swim, eat, visit, see.'),
+    arma('escucha', null, 'We swam in the river and ate mangoes.', ['swim', 'eated', 'was'],
+      '«Swam» y «ate» son los pasados irregulares de «swim» y «eat»: no llevan -ed.', 'Los dos verbos que oyes son irregulares: ninguno termina en -ed.'),
+    hueco('Completa la conversación', ['— [[Did]] you find the shoe?', "— No, we [[didn't]]. We looked for it all afternoon."], ['Do', "don't", 'Were'], '—¿Encontraron el zapato? —No. Lo buscamos toda la tarde.',
+      'En pasado se pregunta con «Did» y se responde corto con «didn\'t»; el verbo «find» queda normal.', 'La historia ya pasó: la palabra que ayuda a preguntar y a negar tiene que ser la del pasado.'),
+    arma('es-en', 'Ayer no vimos televisión.', "We didn't watch TV yesterday.", ['watched', "don't", 'saw'],
+      'Para negar en pasado se usa «didn\'t» y el verbo vuelve a su forma normal: «didn\'t watch».', 'Después de la negación del pasado, el verbo no lleva -ed.', ["Yesterday we didn't watch TV."]),
+    arma('en-es', 'My grandfather told us a funny story.', 'Mi abuelo nos contó una historia divertida.', ['un', 'cuento', 'divertido', 'cuenta'],
+      '«Told» es el pasado de «tell», contar; «funny» es divertido.', '«Told» está en pasado: en español va «contó», no «cuenta».', ['Mi abuelo nos contó un cuento divertido.']),
+    lee('Lee el texto y responde', { texto: { tipo: 'texto', titulo: 'Last weekend at the farm',
+      t: "Last weekend I visited my grandparents' farm. The weather was sunny and my cousins were there too. On Saturday we got up early and I milked a cow for the first time.\nAfter lunch we walked to the river. We swam for an hour and ate mangoes under a big tree. My cousin Tomás lost one of his shoes in the water. We looked for it, but we didn't find it, so he walked home with one bare foot." },
+      q: '¿Por qué Tomás caminó a casa con un pie descalzo?', opciones: ['Perdió un zapato en el río', 'Le dolía un pie', 'Sus zapatos estaban mojados', 'Le regaló un zapato a su primo'], answer: 0,
+      porque: { 1: 'El texto no habla de dolor.', 2: 'El texto no dice eso de sus zapatos.', 3: 'Nadie regaló nada.' } },
+      '«Tomás lost one of his shoes in the water… we didn\'t find it»: perdió un zapato y no lo encontraron.', 'Busca la oración que habla de Tomás y lee también las dos que siguen.'),
+    dialogo({ lugar: 'El lunes, en el colegio', turnos: [['Profe', 'Did you go to the farm last weekend?']],
+      opciones: ['Yes, I did. It was great!', 'Yes, I do. It is great!', 'Yes, I did. It were great!', "No, I didn't went."], answer: 0,
+      porque: { 1: 'La pregunta está en pasado.', 2: 'Con «it» el pasado de «to be» es otro.', 3: 'Después de la negación del pasado, el verbo va normal.' } },
+      'A «Did you…?» se responde «Yes, I did», y con «it» el pasado de «to be» es «was».', 'La pregunta habla del fin de semana pasado: la respuesta tiene que seguir en pasado.'),
+    habla('We went to the river yesterday.', 'Ayer fuimos al río.',
+      '«Went» es el pasado irregular de «go».', 'Escúchala despacio y fíjate en el verbo: es un pasado sin -ed.'),
+    // gimnasio
+    arma('es-en', '¿Tus primos nadaron en el río ayer?', 'Did your cousins swim in the river yesterday?', ['swam', 'Do', 'was'],
+      'En la pregunta en pasado va «Did» y el verbo queda normal: «swim», no «swam».', 'La palabra del pasado ya está al comienzo: el verbo no necesita cambiar.'),
+    hueco('Completa la frase', ['Last weekend we [[went]] to the farm. My cousin [[lost]] a shoe, and we [[didn\'t]] find it. The stories [[were]] funny.'], ['go', 'losed', 'was'], 'El fin de semana pasado fuimos a la finca. Mi primo perdió un zapato y no lo encontramos. Los cuentos fueron divertidos.',
+      '«Went» y «lost» son pasados irregulares, «didn\'t» niega en pasado y «were» va con varias cosas.', 'Todo pasó el fin de semana: revisa cuáles verbos son irregulares y cuántas cosas eran divertidas.'),
+    opc('Completa: «Yesterday my sister ___ a cake for my birthday.»', ['makes', 'made', 'make', 'making'], 1,
+      '«Yesterday» pide pasado, y el pasado de «make» es irregular: «made».', 'La palabra del comienzo dice cuándo pasó; busca la forma de ese tiempo.'),
   ]);
+  Object.assign(l3, { palabras: ['was', 'were', 'visited', 'went', 'swam', 'ate', 'did', "didn't", 'yesterday', 'last weekend'] });
 
   // ------------------------------------------------------------------------------------------------------------- evaluación
   const MARTA = {

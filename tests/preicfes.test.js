@@ -93,6 +93,8 @@ test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distinto
   for (const [u, l] of lessons()) {
     assert.ok(EXPLORA[l.id], `${l.id} sin explicación`);
     const ex = [...l.ex.filter(e => !ZONA.includes(e.game)), ...l.gym, ...l.ex.filter(e => ZONA.includes(e.game)), ...l.simu];
+    // Inglés como app de idiomas (spec 2026-12-05-ingles-idiomas): sus ejercicios los revisa tests/en-idioma.test.js.
+    if (ex.every(e => /^en-/.test(e.game) || e.game === 'opcion-examen')) continue;
     const games = ex.map(e => e.game), diez = DIEZ.includes(u.block), base = diez ? ex.slice(0, -3) : ex;
     assert.equal(new Set(games).size, games.length, `${l.id}: juego repetido (${games})`);
     if (diez) { assert.equal(games.slice(-3).join(), ZONA.join(), l.id); assert.ok(games.length >= 9 && games.length <= 11, l.id); } else assert.equal(games.length, 8, l.id);

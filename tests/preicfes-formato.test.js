@@ -34,8 +34,10 @@ test('cada lección intercala la explicación con sus ejercicios y la cubre ente
 test('cada lección: siete ejercicios distintos y nunca más de dos seguidos', () => {
   for (const [u, l] of lessons()) {
     const g = l.ex.map(e => e.game);
-    assert.equal(l.ex.length, 7, `${l.id}: ${g}`);
-    assert.equal(new Set(g).size, 7, `${l.id}: juego repetido`);
+    // Inglés como app de idiomas (spec 2026-12-05-ingles-idiomas): doce ejercicios cortos, con tipos que se repiten.
+    const idioma = g.every(x => /^en-/.test(x));
+    assert.equal(l.ex.length, idioma ? 12 : 7, `${l.id}: ${g}`);
+    if (!idioma) assert.equal(new Set(g).size, 7, `${l.id}: juego repetido`);
     assert.ok(!g.includes('opcion-examen'), `${l.id}: la A–D va al simulacro`);
     assert.ok(!l.ex.some(e => e.params.tiros), `${l.id}: el de movimiento va al gimnasio`);
     const r = xpRuta(l), h = r.ex.map(e => e.game);

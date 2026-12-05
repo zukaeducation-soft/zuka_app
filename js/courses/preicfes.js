@@ -12,7 +12,7 @@ function piFormato(l) {
   const ex = l.ex, simu = ex.filter(e => e.game === 'opcion-examen'), zona = ex.filter(e => PI_ZONA.has(e.game));
   const tiros = ex.filter(e => e.params?.tiros && !simu.includes(e) && !zona.includes(e));
   const juegos = ex.filter(e => !simu.includes(e) && !zona.includes(e) && !tiros.includes(e));
-  const k = Math.max(1, PI_EN_LECCION - zona.length), queda = [...juegos.slice(0, k), ...zona];
+  const k = Math.max(1, (l.enLeccion || (l.ex.every(e => /^en-/.test(e.game) || e.game === 'opcion-examen') ? 12 : PI_EN_LECCION)) - zona.length), queda = [...juegos.slice(0, k), ...zona];
   return { ...l, ex: queda, gym: [...juegos.slice(k), ...tiros], simu };
 }
 // En el mapa, cada componente va en el orden de su ruta (PI_TEMARIO), no en el orden en que se cargan los archivos.

@@ -229,6 +229,15 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   ambiente** (como Matemáticas): cada lección recuerda una anterior (`conecta`) y prepara una posterior (`prepara`) con un paso
   que se mueve, en `js/explora-cn-<mundo>.js` (`xpCambia`, después de `explora-sim-icf-cn-2.js`), y tiene su fondo en el bloque
   `/* ── mundo cn-<mundo> … */` de `css/explora.css`; robot `tests/robot-hilo.js` (`__hilo.revisa()`, `__hilo.galeria()`). Lo dudoso de cada mundo está en la sección «Estado» de la spec.
+- **Inglés del Preicfes como una app de idiomas** (pedido del 2026-12-05: «que las lecciones queden como» una app de idiomas
+  conocida, solo de referencia de ritmo, nunca su marca ni su aspecto; spec `2026-12-05-ingles-idiomas`, pruebas
+  `tests/en-idioma.test.js` con `EN=<mundo>` y `tests/idioma.test.js`): las 24 lecciones tienen **12 ejercicios cortos** (`piFormato`
+  deja 12 cuando todos son `en-`), 2 de gimnasio y la A–D; reparto fijo (traducir, escuchar y armar, parejas, dibujos, huecos,
+  diálogo, lectura y una frase en voz alta) y `palabras` de la lección, que vuelven en 3 ejercicios o más. Kit HTML
+  `js/games/idioma-kit.js` (`EN`; juegos `en-arma`, `en-parejas`, `en-imagen`, `en-hueco`, `en-dialogo`, `en-lee`, `en-habla`; voz
+  del navegador y micrófono, con «saltar»), dibujos de tarjeta `js/games/idioma-dibujos.js` (`ENI_NOMBRES`, `ENI`; solo clases de
+  color `k1`…`kb`) y estilos `css/idioma.css`. Enunciados fijos por tipo («Traduce esta frase», «Escucha y arma lo que oíste»…).
+  Las evaluaciones y los retos del gimnasio siguen con los juegos viejos.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

@@ -18,7 +18,7 @@ const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const retos = () => get(ctx, 'GYM_RETOS').filter(r => /^gym-i-palabras/.test(r.id));
 const usos = () => [...U.lessons.flatMap(todo), ...retos().flatMap(r => r.steps.map(s => s.ex))];
 const propios = () => usos().filter(e => e.game.startsWith('ew-'));
-const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|puedes|toca|arrastra|queda|cada)\b/i;
+const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|puedes|toca|arrastra|queda|cada|traduce|esta|frase|dilo|en)\b/i;
 
 test('el mundo va entre «Primeros Pasos» y los verbos, con sus cuatro lecciones, lámina y evaluación', () => {
   assert.ok(U, 'falta el mundo');
@@ -36,15 +36,15 @@ test('la ruta: cada lección recuerda la anterior', () => {
   IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
 });
 
-test('veinte juegos como mucho, propios y reutilizados: siete en la lección y uno en el gimnasio, ninguno A–D', () => {
+// Desde el 2026-12-05 (spec 2026-12-05-ingles-idiomas) las lecciones son ejercicios cortos de idioma (los revisa
+// tests/en-idioma.test.js); los juegos propios «ew-» que quedan son los del gimnasio.
+test('cada lección: doce ejercicios de idioma, dos en el gimnasio y la A–D; las palabras con dibujos', () => {
   for (const l of U.lessons) {
-    assert.equal(l.ex.length, 7, l.id);
-    assert.equal(l.gym.length, 1, l.id);
-    assert.equal(new Set(todo(l).map(e => e.game)).size, 8, l.id);
-    assert.ok(!todo(l).some(e => e.game === 'opcion-examen'), l.id);
-    assert.ok(todo(l).filter(e => e.game.startsWith('ew-')).length >= 4, l.id);
+    assert.equal(l.ex.length, 12, l.id);
+    assert.equal(l.gym.length, 2, l.id);
+    assert.ok(todo(l).every(e => /^en-/.test(e.game) || e.game === 'opcion-examen'), `${l.id}: quedan juegos de lectura`);
+    assert.ok(l.ex.some(e => e.game === 'en-imagen' || (e.game === 'en-parejas' && e.params.pares.some(p => String(p[1]).startsWith('dib:')))), `${l.id}: sin dibujos`);
   }
-  assert.equal(new Set(propios().map(e => e.game)).size, 19);
 });
 
 test('instrucciones, pistas, explicaciones y avisos de los ejercicios van en español', () => {
@@ -98,7 +98,7 @@ test('las cuentas: horas de las tomas y la ruta del mapa', () => {
     assert.equal(p.meta.join(), [p.inicio + p.cada, p.inicio + 2 * p.cada].join());
   }
   // Desde el terminal (1, 0) mirando arriba: dos cuadras, izquierda y una cuadra.
-  assert.equal(JSON.stringify(GAMES['ew-mapa'].solve(U.lessons[3].ex.find(e => e.game === 'ew-mapa').params)), '{"x":0,"y":2}');
+  assert.equal(JSON.stringify(GAMES['ew-mapa'].solve({ meta: { x: 0, y: 2 }, lugar: 'el museo' })), '{"x":0,"y":2}');
 });
 
 // Los ejemplos de la explicación no calcan lo que piden los ejercicios.
@@ -109,6 +109,14 @@ test('la explicación no regala las respuestas', () => {
     'icf-en-palabras-3': ['cold and rainy', 'green sweater', 'black trousers', 'brown jacket', 'red umbrella', 'yellow T-shirt', 'pink cap', 'blue shorts', 'white sandals'],
     'icf-en-palabras-4': ['plays the guitar', 'half past five', 'twelve thousand', 'number fourteen', 'between the library', 'carries a tray', 'drives a tractor', 'next to the bakery'],
   };
+  // Lo que piden los ejercicios de idioma (2026-12-05).
+  const idioma = {
+    'icf-en-palabras-1': ['a bottle of milk and some rice', 'an apple and some eggs', 'bread and an apple', 'the rice is cheap today', 'chicken with salad', 'a glass of juice', 'how much is the milk'],
+    'icf-en-palabras-2': ['i am sick and i have a fever', 'my tooth hurts', 'my ears hurt', 'my head hurts today', 'every six hours', 'raise your right hand', 'right eye with your left hand', 'my left knee hurts'],
+    'icf-en-palabras-3': ['red t-shirt', 'my jacket is black', 'hot and sunny', 'cold and rainy today', 'put on my socks', 'put on your jacket', 'so i put on my jacket'],
+    'icf-en-palabras-4': ['the bank is next to the museum', 'the library is next to the bank', 'go straight on and turn left', "leaves at seven o'clock", 'play football in the park', 'the church is on the square', 'where is the library'],
+  };
+  for (const id of IDS) calcos[id].push(...idioma[id]);
   for (const id of IDS) {
     const t = JSON.stringify(EXPLORA[id].pasos).toLowerCase();
     for (const c of calcos[id]) assert.ok(!t.includes(c.toLowerCase()), `${id}: «${c}»`);
@@ -126,6 +134,9 @@ test('ningún ejercicio llega antes de enseñar sus palabras', () => {
     if (e.game === 'ew-oficios') return p.tarjetas.map(t => t.replace(/^The /, ''));
     if (e.game === 'pasos-del-proceso') return p.tiras;
     if (e.game === 'ew-clima') return [p.frase];
+    // Ejercicios de idioma: las palabras de las parejas y la del dibujo.
+    if (e.game === 'en-parejas') return p.pares.map(x => x[0]);
+    if (e.game === 'en-imagen') return [p.palabra];
     return [];
   };
   let sabidas = '';
@@ -159,7 +170,7 @@ test('los «Tu turno» dibujados o con fichas no nacen cumplidos y la práctica 
 });
 
 test('la evaluación usa otro texto, con tres preguntas A–D por lección y las letras repartidas', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id), ev = U.exam.items;
+  const textos = U.lessons.flatMap(todo).filter(e => e.params.doc).map(e => e.params.doc.id), ev = U.exam.items;
   assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
   for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
   for (let k = 0; k < 4; k++) assert.equal(ev.filter(it => it.ex.params.answer === k).length, 3, 'ABCD'[k]);

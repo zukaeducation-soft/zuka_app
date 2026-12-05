@@ -18,7 +18,7 @@ const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const retos = () => get(ctx, 'GYM_RETOS').filter(r => /^gym-i-primeros/.test(r.id));
 const usos = () => [...U.lessons.flatMap(todo), ...retos().flatMap(r => r.steps.map(s => s.ex))];
 // Palabras que solo salen si una pista o un aviso quedó en inglés.
-const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|encima|debajo|puedes|debes|muchos|permite|turno)\b/i;
+const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|encima|debajo|puedes|debes|muchos|permite|turno|traduce|esta|frase|dilo|en)\b/i;
 
 test('el mundo base abre Inglés, con sus cuatro lecciones del temario y su lámina', () => {
   assert.ok(U, 'falta el mundo');
@@ -42,47 +42,22 @@ test('instrucciones, pistas, explicaciones y avisos van en español', () => {
   for (const id of IDS) for (const p of EXPLORA[id].pasos) for (const t of [p.texto, p.idea, p.pista, ...(p.momentos || []).map(m => m.dice)].filter(Boolean)) assert.ok(ESPAÑOL.test(t), `${id}: «${t}»`);
 });
 
-test('los textos de la base son cortos y los primeros ejercicios muestran solo una parte', () => {
-  for (const l of U.lessons) {
-    const d = l.ex[0].params.doc, n = d.paras.join(' ').split(/\s+/).filter(Boolean).length;
-    assert.ok(n >= 180 && n <= 240, `${l.id}: ${n} palabras`);
+// Desde el 2026-12-05 (spec 2026-12-05-ingles-idiomas) las lecciones son ejercicios cortos de idioma: lo de cada lección lo
+// revisa tests/en-idioma.test.js; aquí queda lo propio de la base.
+test('la base lee avisos y mensajes cortos, y cada lección tiene su situación', () => {
+  const textos = U.lessons.map(l => todo(l).filter(e => e.game === 'en-lee').map(e => e.params.texto.t));
+  for (const [i, l] of U.lessons.entries()) {
+    assert.ok(todo(l).every(e => /^en-/.test(e.game) || e.game === 'opcion-examen'), `${l.id}: quedan juegos de lectura`);
+    assert.ok(textos[i].length >= 1, `${l.id}: sin lectura`);
+    for (const t of textos[i]) { const n = t.split(/\s+/).length; assert.ok(n >= 20 && n <= 130, `${l.id}: lectura de ${n} palabras`); }
   }
-});
-
-test('los «Tu turno» se hacen sobre la escena; los dibujados se pueden cumplir y no nacen cumplidos', () => {
-  for (const id of IDS) {
-    const L = EXPLORA[id], ex = L.caps.length - 2;
-    for (const p of L.pasos) if (p.tipo !== 'muestra' && p.cap !== ex) assert.ok(!(p.letras || []).length, `${id}: «${p.texto}» trae opciones con letras`);
-    for (const p of L.pasos) if (p.modo === 'margen') {
-      assert.equal(new Set(p.meta).size, p.meta.length, `${id}: «${p.texto}» repite una nota`);
-      assert.ok(p.meta.some((m, i) => m !== i), `${id}: «${p.texto}» se resuelve en orden`);
-    }
-    for (const p of L.pasos.filter(q => q.tipo === 'dibujo')) {
-      assert.equal(XP.dibujo.ok(XP.dibujo.ini(p), p), false, `${id}: «${p.texto}» nace cumplido`);
-      assert.equal(XP.dibujo.ok(XP.dibujo.sol(p), p), true, `${id}: «${p.texto}» no se puede cumplir`);
-    }
-  }
-  const claves = IDS.map(id => { const L = EXPLORA[id]; return String(L.pasos.find(p => p.cap === L.caps.length - 2 && p.tipo !== 'muestra').meta); });
-  assert.equal(new Set(claves).size, 4, claves.join());
-});
-
-test('cada lección trabaja su propio texto con ocho juegos y un cierre distinto', () => {
-  const pide = { 'icf-en-base-1': ['llena-hueco', 'tira-referente', 'cambia-tipo'], 'icf-en-base-2': ['numero-ingles', 'reloj-ingles', 'llena-hueco'],
-    'icf-en-base-3': ['pon-gato', 'llena-hueco', 'genero-o-cita'], 'icf-en-base-4': ['portadas', 'llena-hueco', 'pinta-tipos'] };
-  assert.equal(new Set(U.lessons.map(l => l.ex[0].params.doc?.id || l.ex[1].params.doc.id)).size, 4);
-  for (const l of U.lessons) {
-    const g = todo(l).map(e => e.game);
-    assert.equal(new Set(g).size, 8, l.id);
-    for (const x of pide[l.id]) assert.ok(g.includes(x), `${l.id}: falta ${x}`);
-  }
-  assert.equal(new Set(U.lessons.map(l => l.ex.at(-1).game)).size, 4);
+  assert.equal(new Set(textos.flat()).size, textos.flat().length, 'una lectura repetida entre lecciones');
 });
 
 const FIGURAS = ['numero-ingles', 'reloj-ingles', 'pon-gato'];
 test('juegos nuevos: puros, con guía y una sola respuesta, sin dar la respuesta en la escena', () => {
   for (const n of [...FIGURAS, 'llena-hueco']) {
-    const lista = usos().filter(x => x.game === n);
-    assert.ok(lista.length, `${n} sin usar`);
+    const lista = usos().filter(x => x.game === n);   // los que siguen en el gimnasio
     for (const e of lista) {
       const g = GAMES[n], p = e.params, s = g.solve(p);
       assert.ok(GUIDES[n], `${n} sin guía`);
@@ -102,7 +77,7 @@ test('juegos nuevos: puros, con guía y una sola respuesta, sin dar la respuesta
 });
 
 test('la evaluación usa otro texto, con tres preguntas A–D por lección y las letras repartidas', () => {
-  const textos = U.lessons.map(l => l.ex.find(e => e.params.doc).params.doc.id), ev = U.exam.items;
+  const textos = U.lessons.flatMap(todo).filter(e => e.params.doc).map(e => e.params.doc.id), ev = U.exam.items;
   assert.equal(ev.length, 12);
   assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
   for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);

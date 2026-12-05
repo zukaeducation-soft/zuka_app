@@ -17,7 +17,7 @@ const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const retos = () => get(ctx, 'GYM_RETOS').filter(r => /^gym-i-verbos/.test(r.id));
 const usos = () => [...U.lessons.flatMap(todo), ...retos().flatMap(r => r.steps.map(s => s.ex))];
 // Palabras que solo salen si algo quedó escrito solo en inglés.
-const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|puedes|debes|pregunta|pasado|ahora|son|revisa|lleva|va|solo|habla|esa|dice|yo|nosotros|estoy|negar|preguntar|pasa|quedan|queda|ir|comer|comprar|ver)\b/i;
+const ESPAÑOL = /[áéíóúñ¿¡]|\b(el|la|los|las|que|de|una?|con|por|para|no|se|es|su|qué|mira|busca|y|del|al|puedes|debes|pregunta|pasado|ahora|son|revisa|lleva|va|solo|habla|esa|dice|yo|nosotros|estoy|negar|preguntar|pasa|quedan|queda|ir|comer|comprar|ver|esta|frase|traduce|escucha|completa|lee|responde|dilo|voz|toca|parejas)\b/i;
 
 test('el mundo base va entre Everyday Words y Avisos, con sus tres lecciones del temario y su lámina', () => {
   assert.ok(U, 'falta el mundo');
@@ -62,24 +62,25 @@ test('los «Tu turno» se hacen sobre la escena; la práctica del examen usa tre
   assert.equal(new Set(claves).size, 3, claves.join());
 });
 
-test('cada lección trabaja su propio texto con ocho juegos, cierra distinto y usa el verbo que se mueve', () => {
-  const pide = { 'icf-en-verbos-1': ['pon-verbo', 'frecuencia', 'cambia-tipo'], 'icf-en-verbos-2': ['pon-verbo', 'linea-tiempo', 'llena-hueco'],
-    'icf-en-verbos-3': ['pon-verbo', 'linea-tiempo', 'pasos-del-proceso'] };
-  assert.equal(new Set(U.lessons.map(l => l.ex[0].params.doc.id)).size, 3);
+// Desde la spec 2026-12-05-ingles-idiomas las lecciones son de ejercicios cortos de idioma (el reparto lo revisa
+// tests/en-idioma.test.js); aquí: cada lección practica su propio tiempo verbal y lee su propio texto.
+test('cada lección practica su tiempo verbal con ejercicios de idioma y lee su propio texto', () => {
+  const tiempo = { 'icf-en-verbos-1': /\b(does|doesn't|always|usually|never|gets|works)\b/i, 'icf-en-verbos-2': /\b(am|is|are|isn't|aren't|not) \w+ing\b/i,
+    'icf-en-verbos-3': /\b(was|wasn't|were|did|didn't|visited|went|swam|ate|told)\b/i };
+  const lecturas = U.lessons.map(l => l.ex.find(e => e.game === 'en-lee').params.texto.t);
+  assert.equal(new Set(lecturas).size, 3);
   for (const l of U.lessons) {
-    const g = todo(l).map(e => e.game);
-    assert.equal(new Set(g).size, 8, l.id);
-    for (const x of pide[l.id]) assert.ok(g.includes(x), `${l.id}: falta ${x}`);
-    const d = l.ex[0].params.doc, n = d.paras.join(' ').split(/\s+/).filter(Boolean).length;
-    assert.ok(n >= 180 && n <= 240, `${l.id}: ${n} palabras`);
+    assert.ok(l.ex.every(e => e.game.startsWith('en-')), l.id);
+    const armadas = l.ex.filter(e => e.game === 'en-arma' && e.params.modo !== 'en-es');
+    assert.ok(armadas.filter(e => tiempo[l.id].test(e.params.frase)).length >= 3, `${l.id}: pocas frases con su tiempo verbal`);
   }
-  assert.equal(new Set(U.lessons.map(l => l.ex.at(-1).game)).size, 3);
 });
 
 test('juegos nuevos: puros, con guía, una sola respuesta y ninguno nace resuelto', () => {
+  // Los juegos propios del mundo siguen en el gimnasio (las lecciones ya son de ejercicios de idioma).
+  assert.ok(usos().some(x => ['pon-verbo', 'linea-tiempo'].includes(x.game)), 'el gimnasio dejó de usar los juegos del mundo');
   for (const n of ['pon-verbo', 'frecuencia', 'linea-tiempo']) {
     const lista = usos().filter(x => x.game === n);
-    assert.ok(lista.length, `${n} sin usar`);
     for (const e of lista) {
       const g = GAMES[n], p = e.params, s = g.solve(p);
       assert.ok(GUIDES[n], `${n} sin guía`);
@@ -97,7 +98,7 @@ test('juegos nuevos: puros, con guía, una sola respuesta y ninguno nace resuelt
 });
 
 test('la evaluación usa otro texto, con tres preguntas A–D por lección y sin patrón en las letras', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id), ev = U.exam.items;
+  const textos = U.lessons.flatMap(todo).map(e => e.params.doc?.id).filter(Boolean), ev = U.exam.items;
   assert.equal(ev.length, 9);
   assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
   for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
