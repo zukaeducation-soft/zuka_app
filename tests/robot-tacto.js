@@ -35,7 +35,7 @@ window.__tacto = (() => {
   }
   const pt = (svg, tipo, x, y, H) => { const r = svg.getBoundingClientRect(); svg.dispatchEvent(new PointerEvent(tipo, { pointerId: 7, bubbles: true, clientX: r.left + x * r.width / 340, clientY: r.top + y * r.height / H })); };
   function resuelve(estado) {
-    const svg = document.querySelector('.lesson .xt-svg'), name = svg.closest('.xg').className.match(/xg-([a-z-]+)/)[1];
+    const svg = document.querySelector('.lesson .xt-svg'), name = svg.closest('.xg').className.match(/xg-([a-z0-9-]+)/)[1];
     const e = todos().map(q => q[1]).find(q => q.game === name), g = GAMES[name], p = e.params;
     if (g.suelta) { const s = [...document.querySelectorAll('.xp-dots i')].findIndex(i => i.classList.contains('now')), t = p.tiros[Math.max(0, s)], a = g.asa(t, p), x = estado ?? g.meta(t, p), de = a.en(a.ini, t, p), a2 = a.en(x, t, p), H = typeof g.alto === 'function' ? g.alto(p) : g.alto; pt(svg, 'pointerdown', de[0], de[1], H); pt(svg, 'pointermove', a2[0], a2[1], H); pt(svg, 'pointerup', a2[0], a2[1], H); return `${name}: ${x}`; }
     const H = g.alto(p), sol = estado || (g.ensayo ? g.solve(p).v : g.solve(p)); let cur = g.ensayo ? { ...GAMES[name].ini(p).v, ...(window.__tactoV || {}) } : g.ini(p);

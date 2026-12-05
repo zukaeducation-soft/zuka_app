@@ -53,7 +53,8 @@ test('los «Tu turno» se hacen sobre la escena; los dibujados se pueden cumplir
   assert.equal(new Set(claves).size, 3, claves.join());
 });
 
-const NUEVOS = ['arma-molecula', 'cuenta-atomos', 'llena-frasco', 'cuenta-clases', 'agita-particulas', 'flecha-calor', 'temperatura-final'];
+// Los que siguen en la evaluación y el gimnasio; los de las lecciones (js/games/cn-particulas.js) los revisa tests/cn-hilo.test.js.
+const NUEVOS = ['arma-molecula', 'cuenta-atomos', 'llena-frasco', 'flecha-calor', 'temperatura-final'];
 const todas = (g, p, base) => {
   let out = [{ ...base }];
   for (const m of g.manijas(p)) {

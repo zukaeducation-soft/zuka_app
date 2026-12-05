@@ -46,7 +46,7 @@ test('la ruta sigue: la base empieza desde cero e Indagación la recuerda', () =
   assert.equal(EXPLORA['icf-cn-indaga-1'].amplia.conecta, 'icf-cn-medir-4');
 });
 
-const NUEVOS = ['regla-mide', 'probeta-desplaza', 'llena-probeta', 'balanza-masa', 'peso-planeta', 'pon-dato', 'caida-cuadrado'];
+const NUEVOS = ['regla-mide', 'probeta-desplaza', 'balanza-masa', 'peso-planeta', 'pon-dato', 'caida-cuadrado'];
 const posiciones = (g, p, s) => {
   const [m] = g.manijas(p), ks = [].concat(m.k), mn = [].concat(m.min), mx = [].concat(m.max), ps = [].concat(m.paso);
   let out = [{ ...s }];

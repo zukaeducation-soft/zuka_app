@@ -35,10 +35,10 @@ test('el mundo va entre la célula y las reacciones, con cuatro lecciones, lámi
   assert.equal(U.exam.items.length, 12);
 });
 
-test('cada lección: cinco juegos y la zona de examen; dos más y uno en movimiento en el gimnasio; un reto de cada nivel', () => {
+test('cada lección: cinco juegos y la zona de examen; uno más y el de movimiento en el gimnasio; un reto de cada nivel', () => {
   for (const l of U.lessons) {
     assert.equal(l.ex.length, 7, l.id);
-    assert.equal(l.gym.length, 3, l.id);
+    assert.equal(l.gym.length, 2, l.id);
     assert.equal(l.gym.filter(e => e.params.tiros).length, 1, `${l.id}: uno en movimiento`);
     assert.equal(l.simu.length, 1, l.id);
   }
@@ -66,9 +66,9 @@ const posiciones = (g, p) => g.manijas(p).reduce((out, m) => {
   return out;
 }, [g.ini(p)]);
 
-test('juegos propios: treinta y dos, puros, con guía, una sola respuesta y sin números rotos', () => {
+test('juegos og- que siguen en la evaluación y el gimnasio: doce, puros, con guía, una sola respuesta y sin números rotos', () => {
   const l = usos();
-  assert.equal(new Set(l.map(e => e.game)).size, 32);
+  assert.equal(new Set(l.map(e => e.game)).size, 12);
   for (const e of l) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
     assert.ok(g.xp && GUIDES[e.game], `${e.game} sin guía`);
@@ -133,24 +133,24 @@ test('las cuentas: lo que dicen los datos es lo que da la ciencia y la matemáti
     if (g === 'og-ecuacion' || g === 'og-ciclo') assert.equal(p.metas.join(), 'glucosa,oxígeno,CO₂,agua');
     if (g === 'og-lampara') { const s = GAMES[g].solve(p); assert.equal(s[['a', 'b', 'c'][p.cuentas.indexOf(Math.max(...p.cuentas))]], 1, 'más burbujas, más cerca'); }
   }
-  const sol = g => U.lessons.flatMap(todo).find(e => e.game === g);
-  const de = g => JSON.stringify(GAMES[g].solve(sol(g).params));
-  assert.equal(de('og-caben'), '{"n":10}');
-  assert.equal(de('og-corredor'), '{"a":2}');
-  assert.equal(de('og-plato'), '{"a":2,"h":2,"g":1}');
-  assert.equal(de('og-dia-noche'), '{"o":0,"c":1}');
-  assert.equal(de('og-temperatura'), '{"t0":1,"t1":2,"t2":0}');
-  assert.equal(de('og-convierte'), '{"pared":1,"vacuola":1,"cloroplasto":1,"flagelo":0,"nucleo2":0}');
+  // Las lecciones usan desde el 2026-12-04 los juegos `organelos-` de js/games/cn-organelos.js (los revisa tests/cn-hilo.test.js).
+  const lec = g => U.lessons.flatMap(todo).find(e => e.game === `organelos-${g}`).params;
+  let p = lec('escala-micras'); assert.equal(p.g % p.kb, 0); assert.ok(p.g * p.kc < p.max);
+  for (const t of lec('fila-caben').tiros) assert.equal(t.W % t.b, 0, t.q);
+  p = lec('pista-oxigeno'); const c = (p.b[1] * p.min - p.total) / (p.b[1] - p.a[1]); assert.ok(Number.isInteger(c) && c > 0 && c < p.min);
+  assert.equal(lec('regla-seis').co2 % 6, 0);
+  for (const t of lec('bomba-oxigeno').tiros) assert.ok(t.g != null || t.o % 6 === 0, t.q);
+  p = lec('frasco-equilibrio'); assert.ok(p.da !== p.gasta && p.da <= p.max && p.gasta <= p.max);
+  p = lec('reserva-almidon'); assert.ok(p.fab > p.resp && p.r0 + p.dias.filter(Boolean).length * (p.fab - p.resp) <= p.max);
+  p = lec('lampara-ritmo'); for (const t of p.tiros) assert.equal(p.tabla.filter(q => q * t.min === t.total).length, 1, t.q);
+  p = lec('sirve-plato'); assert.equal([0, 1, 2].map(j => p.com.reduce((a, q, i) => a + q.da[j] * p.va[i], 0)).join(), p.meta.join());
+  for (const t of lec('enzima-cortes').tiros) assert.equal((t.n - 1) % t.v, 0, t.q);
 });
 
-test('en la reacción valen los dos órdenes de cada lado y no el lado cambiado', () => {
-  for (const nombre of ['og-ecuacion', 'og-entradas', 'og-ciclo']) {
-    const g = GAMES[nombre], p = U.lessons.flatMap(todo).find(e => e.game === nombre).params, [a, b, c, d] = p.metas;
-    const q = l => ({ q: l.map(x => [x]) });
-    assert.equal(g.grade(q([b, a, d, c]), p).ok, true, nombre);
-    assert.equal(g.grade(q([a, c, b, d]), p).ok, false, nombre);
-    assert.equal(g.grade(q([a, a, c, d]), p).ok, false, nombre);
-  }
+test('las lecciones: siete juegos organelos- cada una, ninguno repetido y ninguno og-', () => {
+  const l = U.lessons.map(x => todo(x).map(e => e.game).filter(g => !/^(completa-solucion|caza-error|opcion-examen)$/.test(g)));
+  for (const g of l) { assert.equal(g.length, 7); assert.ok(g.every(n => n.startsWith('organelos-') && GAMES[n] && GUIDES[n]), g.join()); }
+  assert.equal(new Set(l.flat()).size, 28);
 });
 
 test('claves de las preguntas A–D', () => {
