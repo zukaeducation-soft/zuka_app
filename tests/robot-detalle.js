@@ -35,6 +35,7 @@ window.__det = (() => {
     return mal;
   }
   return {
+    mide,
     ver(id, i, k = 99) { monta(id, i, k); },
     revisa(pref) {
       const mal = []; let n = 0;

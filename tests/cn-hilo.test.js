@@ -242,6 +242,70 @@ test('cada reto del gimnasio de Ciencias se juega con juegos del mundo, con dato
   }
 });
 
+// Hilo y ambiente (tercera entrega, como Matemáticas en la spec 2026-12-03-ma-hilo, secciones 1 y 3).
+const ENMANO = s => (s.tipo === 'dibujo' && (s.manijas || []).some(m => m.en)) || s.tipo === 'simula' || s.tipo === 'vive';
+
+test('el hilo se ve en la explicación: cada lección recuerda una anterior y dice para qué sirve después, con la escena en la mano', () => {
+  for (const id of REHECHAS) {
+    const pasos = EXPLORA[id].pasos, con = pasos.filter(s => s.conecta), pre = pasos.filter(s => s.prepara);
+    if (puesto(id) > 0) {
+      assert.ok(con.length >= 1, `${id}: falta el paso que conecta con algo ya visto (conecta: 'icf-cn-…')`);
+      con.forEach(s => { assert.ok(puesto(s.conecta) >= 0 && puesto(s.conecta) < puesto(id), `${id}: conecta con ${s.conecta}, que no viene antes en la ruta`); assert.ok(pasos.indexOf(s) < pasos.length / 2, `${id}: la conexión va al principio`); });
+      assert.equal(EXPLORA[id].amplia?.conecta ?? con[0].conecta, con[0].conecta, `${id}: la lección anterior de «Desde cero» no es la del hilo`);
+    }
+    if (puesto(id) < RUTA.length - 1) {
+      assert.ok(pre.length >= 1, `${id}: falta el paso que dice para qué sirve después (prepara: 'icf-cn-…')`);
+      pre.forEach(s => assert.ok(puesto(s.prepara) > puesto(id), `${id}: prepara ${s.prepara}, que no viene después en la ruta`));
+    }
+    for (const s of [...con, ...pre]) {
+      assert.ok(s.texto && s.texto.length >= 40 && s.texto.length <= 260, `${id}: el paso del hilo dice algo concreto (${(s.texto || '').length} letras)`);
+      assert.ok(ENMANO(s), `${id}: el paso del hilo (${s.conecta || s.prepara}) se responde moviendo la escena`);
+      assert.ok(s.idea && s.idea.length >= 30, `${id}: el paso del hilo cierra con su idea`);
+      if (s.tipo !== 'dibujo') {
+        const t = get(ctx, 'XP')[s.tipo];
+        if (t && t.sol) { const p = { ...s }; assert.equal(t.ok({ ...t.sol(p), pred: s.predice ? s.predice.bien : null }, p), true, `${id}: el paso del hilo no se puede cumplir`); assert.equal(t.ok(t.ini(p), p), false, `${id}: el paso del hilo ya empieza resuelto`); }
+        continue;
+      }
+      for (const v of [s.v, { ...s.v, ...s.metas }]) assert.ok(!MALO.test(s.dib(v, XPK) + (s.lee ? s.lee(v) : '')), `${id}: el dibujo del hilo se rompe con ${JSON.stringify(v)}`);
+      for (const [k, meta] of Object.entries(s.metas || {})) {
+        const m = s.manijas.find(q => q.k === k);
+        assert.ok(m && meta >= m.min && meta <= m.max && Math.abs(((meta - m.min) / (m.paso || 1)) % 1) < 1e-9, `${id}: la meta ${k} = ${meta} no se alcanza con la manija`);
+      }
+      assert.ok(Object.keys(s.metas || {}).some(k => s.metas[k] !== s.v[k]), `${id}: el paso del hilo ya empieza resuelto`);
+    }
+  }
+  assert.deepEqual([...get(ctx, 'XP_CAMBIA_FALLA')], []);
+});
+
+test('cada lección de Ciencias tiene su ambiente propio, en los dos temas, sin colores fijos, y ninguno se repite', () => {
+  const css = read('css/explora.css'), vistos = {};
+  for (const id of REHECHAS) {
+    const m = css.match(new RegExp(`\\.lesson\\[data-leccion="${id}"\\] \\.xp-svg\\.xd \\{([^}]*)\\}`));
+    assert.ok(m, `ambiente de ${id}`);
+    assert.ok(new RegExp(`\\[data-theme="light"\\][^{]*\\[data-leccion="${id}"\\]`).test(css), `ambiente claro de ${id}`);
+    const firma = m[1].replace(/\s+/g, ' ').trim();
+    assert.ok(!vistos[firma], `${id} copia el ambiente de ${vistos[firma]}`);
+    vistos[firma] = id;
+  }
+  for (const w of MUNDOS) {
+    const a = css.indexOf(`/* ── mundo cn-${corto(w)}:`), b = css.indexOf(`/* fin del mundo cn-${corto(w)} */`);
+    assert.ok(a >= 0 && b > a, `bloque de ambientes de ${w}`);
+    const bloque = css.slice(a, b);
+    assert.ok(!/#[0-9a-fA-F]{3,6}\b|rgba?\(|hsla?\(/.test(bloque.replace(/\/\*[\s\S]*?\*\//g, '')), `${w}: los ambientes usan las variables de la marca, no colores fijos`);
+    assert.ok(!/animation/.test(bloque), `${w}: el ambiente es quieto`);
+  }
+});
+
+test('los archivos del hilo de Ciencias vienen con la app, después de las simulaciones', () => {
+  const pos = f => html.indexOf(`src="${f}"`);
+  for (const w of MUNDOS) {
+    const f = `js/explora-cn-${corto(w)}.js`;
+    assert.ok(pos(f) > pos('js/explora-sim-icf-cn-2.js') && pos(f) > pos('js/explora-det-icf-cn-cts.js'), f);
+    const s = read(f);
+    assert.ok(!s.startsWith("'use strict'") && !/#[0-9a-fA-F]{3,6}\b/.test(s), `${f}: sin colores fijos`);
+  }
+});
+
 test('todas las lecciones de Ciencias están rehechas', { skip: !!SOLO }, () => {
   assert.equal(REHECHAS.join(), RUTA.join());
 });

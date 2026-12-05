@@ -225,8 +225,10 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `tests/cn-hilo.test.js`, una sola con `CN=<mundo>`): las 44 lecciones cambiaron los juegos de leer un texto por 7 juegos
   propios de `XG.tacto`, `XG.ensayo` o `XG.suelta` (como Matemáticas), en `js/games/cn-<mundo>.js` con nombres `<mundo>-…`;
   `practica` de cada `explora-det-icf-cn-<mundo>.js` los nombra. Las evaluaciones también usan los juegos del mundo (datos
-  nuevos) y los retos del gimnasio van en `js/gimnasio-icf-cn-<mundo>.js` (reemplazan por id a los viejos). Faltan el hilo
-  entre lecciones y un ambiente por lección. Lo dudoso de cada mundo está en la sección «Estado» de la spec.
+  nuevos) y los retos del gimnasio van en `js/gimnasio-icf-cn-<mundo>.js` (reemplazan por id a los viejos). **Hilo y
+  ambiente** (como Matemáticas): cada lección recuerda una anterior (`conecta`) y prepara una posterior (`prepara`) con un paso
+  que se mueve, en `js/explora-cn-<mundo>.js` (`xpCambia`, después de `explora-sim-icf-cn-2.js`), y tiene su fondo en el bloque
+  `/* ── mundo cn-<mundo> … */` de `css/explora.css`; robot `tests/robot-hilo.js` (`__hilo.revisa()`, `__hilo.galeria()`). Lo dudoso de cada mundo está en la sección «Estado» de la spec.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

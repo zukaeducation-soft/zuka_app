@@ -30,9 +30,10 @@ test('el mundo base va entre Indagación y Materia, con sus tres lecciones y su 
 });
 
 test('la ruta sigue: recuerda Indagación, y Materia y el Átomo recuerdan las partículas', () => {
-  assert.equal(EXPLORA['icf-cn-particulas-1'].amplia.conecta, 'icf-cn-indaga-2');
-  IDS.slice(1).forEach((id, i) => assert.equal(EXPLORA[id].amplia.conecta, IDS[i], id));
-  assert.equal(EXPLORA['icf-cn-materia-1'].amplia.conecta, 'icf-cn-particulas-3');
+  // Desde el hilo de Ciencias (js/explora-cn-<mundo>.js) la lección que se recuerda la decide su paso conecta: una anterior.
+  const RUTA = get(ctx, 'PI_TEMARIO').ciencias.flatMap(([w, , ls]) => ls.map((_, i) => `${w}-${i + 1}`));
+  for (const id of [...IDS, 'icf-cn-materia-1', 'icf-cn-atomo-1']) assert.ok(RUTA.indexOf(EXPLORA[id].amplia.conecta) >= 0 && RUTA.indexOf(EXPLORA[id].amplia.conecta) < RUTA.indexOf(id), id);
+  assert.equal(EXPLORA['icf-cn-particulas-2'].amplia.conecta, 'icf-cn-particulas-1');
   assert.equal(EXPLORA['icf-cn-atomo-1'].amplia.conecta, 'icf-cn-particulas-1');
 });
 

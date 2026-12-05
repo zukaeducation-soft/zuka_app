@@ -80,3 +80,21 @@ Pendiente, anotado por los agentes que escribieron cada mundo:
   `-quita-uno`, `-anillos-flotan`, `-brujulas-iman`); textos fijos de dos juegos no cambian con los datos (`ecosistemas-carga`
   dice «la sabana», `ecosistemas-laguna-verde` dice «abono»); los archivos `gimnasio-icf-medir.js`, `-particulas.js` y
   `-organelos.js` quedaron vacíos.
+
+## Hilo y ambiente (2026-12-05, tercera entrega)
+
+Pedido del usuario: «Hilo y ambientes», lo que quedaba de la sección 4. Mismo molde que Matemáticas (`2026-12-03-ma-hilo`,
+secciones 1 y 3), sobre la ruta de `PI_TEMARIO.ciencias`:
+
+- **Hilo**: cada lección tiene, después del primer paso, uno con `conecta: '<lección anterior>'` («Ya sabes…»: recuerda lo que
+  esta lección de verdad necesita, con la escena de aquella) y, antes del cierre, uno con `prepara: '<lección posterior>'`. Los
+  dos se responden moviendo la escena (`dibujo` con manijas sobre la figura o `simula`), con texto de 40 a 260 letras y su
+  idea. Van en `js/explora-cn-<mundo>.js` (uno por mundo, después de `explora-sim-icf-cn-2.js`) con `xpCambia`; el paso
+  `conecta` decide también la lección anterior de «Desde cero» (`amplia.conecta`).
+- **Ambiente**: cada lección tiene su fondo propio en la escena de la explicación (`.lesson[data-leccion="…"] .xp-svg.xd`, en
+  los dos temas), dentro del bloque `/* ── mundo cn-<mundo>: … */ … /* fin del mundo cn-<mundo> */` de `css/explora.css`; solo
+  variables de la marca, quieto (sin animación) y suave. Convive con el motivo del mundo (`ATM.ciencias`).
+- Pruebas: `tests/cn-hilo.test.js` («el hilo se ve en la explicación…», «cada lección de Ciencias tiene su ambiente
+  propio…», «los archivos del hilo…»): conecta antes y prepara después en la ruta, en la primera mitad, escena en la mano,
+  meta alcanzable que no es el inicio, dibujo sin números rotos, `XP_CAMBIA_FALLA` vacía; ambientes distintos y sin colores
+  fijos.

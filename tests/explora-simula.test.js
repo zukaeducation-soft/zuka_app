@@ -125,7 +125,7 @@ test('lo añadido es práctica dentro de un capítulo que ya explicaba la idea',
   assert.ok(Object.keys(XP_SUMA).length >= 12);
   for (const id of Object.keys(XP_SUMA)) {
     const L = EXPLORA[id], ult = L.caps.length - 1;
-    const nuevos = L.pasos.filter(p => ['simula', 'vive', 'mapa', 'charla', 'letrero'].includes(p.tipo) || p.linea);
+    const nuevos = L.pasos.filter(p => (['simula', 'vive', 'mapa', 'charla', 'letrero'].includes(p.tipo) || p.linea) && !p.conecta && !p.prepara);   // el hilo (xpCambia) no es práctica añadida
     assert.equal(nuevos.length, XP_SUMA[id], id);
     for (const p of nuevos) {
       assert.ok(p.cap < ult, `${id}: no va en el problema final`);
