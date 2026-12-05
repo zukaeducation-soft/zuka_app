@@ -74,7 +74,34 @@ function simbolos(s) {
     const n = [...e].map(c => SUP[c]).join('');
     return n === '2' ? ' al cuadrado' : n === '3' ? ' al cubo' : ` a la ${n.replace('-', 'menos ')}`;
   });
-  return s.replace(/\^\s*/g, ' a la ');
+  s = s.replace(/\^\s*/g, ' a la ');
+  return ciencia(s);
+}
+
+// Química y física (Ciencias del Preicfes, 2026-12-05). Una fórmula con subíndices se lee como en clase: CO₂ «ce o dos»,
+// C₆H₁₂O₆ «ce seis hache doce o seis», NaCl «ene a ce ele». La flecha de una reacción «produce»; los huecos «?» de un
+// ejercicio se callan; λ es lambda, Ω ohmios, V voltios y A amperios después de un número.
+const LETRA = { A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'efe', G: 'ge', H: 'hache', I: 'i', J: 'jota', K: 'ka', L: 'ele',
+  M: 'eme', N: 'ene', O: 'o', P: 'pe', Q: 'cu', R: 'erre', S: 'ese', T: 'te', U: 'u', V: 'uve', W: 'uve doble', X: 'equis', Y: 'ye', Z: 'zeta' };
+const SUB = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9' };
+const FORMULAS = ['NaCl', 'HCl', 'NaOH', 'KOH', 'KCl', 'CaO', 'NaHCO', 'CaCO'];
+function formula(f) {
+  return f.match(/[A-Z][a-z]?|[₀-₉]+/g).map(p => /[₀-₉]/.test(p) ? letras(+[...p].map(c => SUB[c]).join(''))
+    : [...p].map(c => LETRA[c.toUpperCase()]).join(' ')).join(' ');
+}
+function ciencia(s) {
+  s = s.replace(/(^|[\s:→])\?(?=\s*[A-Z])/g, '$1 ');
+  // Un símbolo de dos letras suelto en una reacción (Al + O₂, Na + Cl₂): si no, «Al» suena a la palabra «al».
+  // Solo en una reacción (con flecha) y nunca en palabras como «El» o «La».
+  if (s.includes('→')) s = s.replace(/(?<![\p{L}])[A-Z][a-z](?![\p{L}₀-₉])(?=\s*[+→])|(?<=[+→]\s*)[A-Z][a-z](?![\p{L}₀-₉])/gu,
+    f => (/^(El|La|Lo|Le|Si|No|Ya|Es|Un|Se|Ni|Mi|Tu|Yo)$/.test(f) ? f : formula(f)));
+  s = s.replace(/(flecha|signo)\s*→/g, '$1');
+  s = s.replace(/(?<![\p{L}])((?:[A-Z][a-z]?[₀-₉]*)*[A-Z][a-z]?[₀-₉]+(?:[A-Z][a-z]?[₀-₉]*)*)(?![\p{L}])/gu, f => formula(f));
+  s = s.replace(new RegExp(`(?<![\\p{L}])(${FORMULAS.join('|')})(?![\\p{L}])`, 'gu'), f => formula(f));
+  s = s.replace(/(^|[\s:→])\?(?=\s*[A-Z])/g, '$1 ').replace(/\s*[→⟶]\s*/g, ' produce ');
+  s = s.replace(/([A-Za-z])_\{?(\d)\}?/g, '$1 $2');
+  s = s.replace(/λ/g, 'lambda').replace(/(\d)\s*Ω/g, '$1 ohmios').replace(/Ω/g, ' ohmios ');
+  return s.replace(/(\d)\s?V\b/g, '$1 voltios').replace(/(\d)\s?A\b(?![\p{L}])/gu, '$1 amperios');
 }
 
 // Lo que se dice. Las fórmulas pasan por `tex` y luego todo por los símbolos comunes.
