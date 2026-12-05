@@ -4670,6 +4670,80 @@ GAMES['pinta-personas'] = (() => {
   return { grade, create };
 })();
 ;
+//#archivo js/games/lanza-ficha.js
+// Lanza la ficha (spec 2026-11-24-ejercicios-explora; en movimiento): sale una operación y la ficha espera en su primer número.
+// Se estira el impulso (sentido y número de pasos) y al soltar la ficha sale saltando. Tres tiros; se perdona un fallo.
+// params = { min, max, tope, tiros: [{ t: '-5 - (-9)', desde, d }] }   state = { n: tiros hechos, fallos }
+// lanza-fraccion: lo mismo con `den`: cada marca es 1/den (desde y d se dan en marcas).
+(() => {
+  const MAXF = 2;
+  const mcd = (a, b) => (b ? mcd(b, a % b) : Math.abs(a));
+  const val = (x, p) => { if (!p.den) return `${x}`; const g = mcd(x, p.den) || 1, n = x / g, d = p.den / g; return d === 1 ? `${n}` : `\\tfrac{${n}}{${d}}`; };
+  for (const name of ['lanza-ficha', 'lanza-fraccion', 'lanza-porciento', 'lanza-potencia']) XG.juego(name, {
+    ini: () => ({ n: 0, fallos: 0 }),
+    listo: (s, p) => s.n >= p.tiros.length || s.fallos >= MAXF,
+    ok: (s, p) => s.n >= p.tiros.length && s.fallos < MAXF,
+    sol: p => ({ n: p.tiros.length, fallos: 0 }),
+    tira(s, k, p) {
+      if (s.n >= p.tiros.length || s.fallos >= MAXF) return s;
+      return k === p.tiros[s.n].d ? { ...s, n: s.n + 1 } : { ...s, fallos: s.fallos + 1 };
+    },
+    texto: p => p.tiros.map(t => `$${t.t} = ${t.res || val(t.desde + t.d, p)}$`).join(', '),
+    monta(stage, p, ui) {
+      const G = GAMES[name], cara = x => (p.den ? '' : x);
+      stage.innerHTML = '<div class="xg-op-grande"></div><div class="xp-dots" aria-hidden="true"></div><div class="xg-lona"></div><div class="xg-perillas"></div>';
+      const [op, dots, lona, per] = stage.children;
+      const R = XG.recta(lona, { min: p.min, max: p.max, alto: 150, ...(p.marcas ? { rotulos: Object.keys(p.marcas).map(Number), et: v => p.marcas[v] } : p.cada ? { cada: p.cada } : p.den ? { rotulos: [0, p.den / 2, p.den, p.den * 1.5], et: v => ({ 0: '0', [p.den / 2]: '1/2', [p.den]: '1', [p.den * 1.5]: '3/2' })[v] } : {}) });
+      let vuela = false;
+      const tiro = () => p.tiros[Math.min(ui.s.n, p.tiros.length - 1)];
+      const quieta = (x, cls) => { R.din.innerHTML = XG.ficha(R.X(x), R.y, cara(x), cls); };
+      const pone = () => {
+        dots.innerHTML = p.tiros.map((_, k) => `<i class="${k < ui.s.n ? 'done' : k === ui.s.n ? 'now' : ''}"></i>`).join('');
+        op.innerHTML = tex(`$${tiro().t}$`); quieta(tiro().desde); pe?.set(0);
+      };
+      let pe = null;
+      pe = XG.perilla(ui, per, { et: 'Impulso', min: p.piso ?? -p.tope, max: p.tope, v: 0, quieta: () => vuela || G.listo(ui.s, p),
+        lee: v => (v ? `${Math.abs(v)} ${p.den ? (Math.abs(v) === 1 ? p.unidad[0] : p.unidad[1]) : Math.abs(v) === 1 ? 'paso' : 'pasos'} a la ${v > 0 ? 'derecha' : 'izquierda'}` : 'estira y suelta'), on() {}, suelta: lanza });
+      function lanza(k) {
+        if (!k || vuela || G.listo(ui.s, p)) return;
+        vuela = true;
+        const t = tiro(), dir = Math.sign(k), n = Math.abs(k);
+        let i = 0, estela = '';
+        ui.nota('');
+        (function brinco() {
+          const a = t.desde + dir * i, b = a + dir;
+          if (i >= n || b < p.min || b > p.max) return cae(t.desde + dir * i, i < n);
+          i++;
+          ui.tween(0, 1, 170, u => {
+            const x = R.X(a) + (R.X(b) - R.X(a)) * u, y = R.y - 26 * 4 * u * (1 - u);
+            R.din.innerHTML = estela + XG.ficha(x, y, cara(u < 0.5 ? a : b), dir < 0 ? 'flip' : '');
+          }, () => { estela += XG.arco(R.X(a), R.X(b), R.y, 11, `xp-hop${dir < 0 ? ' flip' : ''}`); XS.hop(i); brinco(); });
+        })();
+        function cae(x, fuera) {
+          const antes = ui.s, s = G.tira(antes, k, p), bien = s.n > antes.n;
+          ui.set(s);
+          R.din.innerHTML = estela + `<circle class="xp-ring${bien ? ' good' : ' bad'}" cx="${R.X(x)}" cy="${R.y}" r="20"/>` + XG.ficha(R.X(x), R.y, cara(x));
+          bien ? XS.merge() : XS.nope();
+          ui.lee(bien ? `$${t.t} = ${t.res || val(x, p)}$` : '');
+          const sentido = Math.sign(t.d) !== dir;
+          ui.nota(bien ? (s.n >= p.tiros.length ? 'Ya están todos. Comprueba.' : 'Ahí es.')
+            : fuera ? 'Se salió de la recta.' : sentido ? 'Era hacia el otro lado.' : n < Math.abs(t.d) ? `Faltaron ${p.unidad?.[1] || 'pasos'}.` : `Sobraron ${p.unidad?.[1] || 'pasos'}.`, !bien);
+          if (!bien && s.fallos >= MAXF) ui.espera(1500, () => !ui.locked && ui.nota('Se acabaron los intentos. Comprueba para ver cómo era.', true));
+          if (G.listo(s, p)) { vuela = false; dots.innerHTML = p.tiros.map((_, j) => `<i class="${j < s.n ? 'done' : ''}"></i>`).join(''); return; }
+          ui.espera(1700, () => { vuela = false; ui.lee(''); ui.nota(bien ? 'Siguiente tiro.' : 'Otra vez: ya no puedes fallar más.'); pone(); });
+        }
+      }
+      pone(); ui.nota(p.pie || 'Estira el impulso hacia donde va la operación y suelta.');
+      return ok => {
+        ui.nota(ok ? 'Todos en su lugar.' : 'Mira cómo era.');
+        if (ok) return;
+        const t = tiro();
+        ui.espera(400, () => { ui.lee(`$${t.t} = ${t.res || val(t.desde + t.d, p)}$`); XG.camina(ui, R, t.desde, [t], { cara }); });
+      };
+    },
+  });
+})();
+;
 //#archivo js/games/preuda-cuentas-escena.js
 // Ejercicios de «Las Cuatro Cuentas» (pu-ct-1 a pu-ct-4) con escenas: billetes y monedas, columnas que llevan y rompen, rectángulos de
 // la tabla, platos y grupos de la división, y puntos decimales. Armazones en figura-kit, logica-kit, conteo-escena (XG.cuenta) y
@@ -5745,6 +5819,393 @@ GAMES['capas-operacion'] = (() => {
     },
   }), { parse, legal, why, apply, show, value });
 })();
+;
+//#archivo js/explora-pu-cm-2.js
+// Preuniversitario · pu-cm-2 «Fracciones»: explicación interactiva (spec 2026-11-23-explora-leccion-interactiva; escena «barras»
+// en js/explora-numeros.js). Cada capítulo abre explicando, sigue «tu turno» y el problema va al final. Los ejemplos no son los
+// de los ejercicios de la lección (tabla de quintos, 6/9, entre 1/2 y 3/5, 11/12, 7/8 − 1/2, 1/3 de 3/4, 3/5 = 21, 1/4 + 2/3…).
+EXPLORA['pu-cm-2'] = {
+  caps: ['Partes iguales', 'Fracciones equivalentes', 'Comparar y sumar', 'La fracción de una cantidad', 'Ahora sí, un problema'],
+  pasos: [
+    // ---- Partes iguales ----
+    { cap: 0, tipo: 'muestra', escena: 'barras', en: {},
+      texto: 'Mira esta barra: con ella vas a descubrir **qué es una fracción**.',
+      momentos: [
+        { barras: [{ n: 0, d: 1 }], dice: 'Está entera, todavía sin cortar. Una fracción aparece cuando la partimos en pedazos iguales.' },
+        { barras: [{ n: 0, d: 8 }], dice: 'Aquí la cortamos en 8. Ese número se escribe abajo y se llama **denominador**.' },
+        { barras: [{ n: 3, d: 8 }], cuenta: '$\\tfrac38$', dice: 'Si tomamos 3 pedazos, el 3 va arriba: es el **numerador**. Tenemos tres octavos.' },
+        { barras: [{ n: 8, d: 8 }], cuenta: '$\\tfrac88 = 1$', dice: '¿Y si los tomamos todos? Volvemos a la barra completa: ocho octavos son 1.' },
+        { barras: [{ n: 3, d: 8 }], cuenta: '$\\tfrac38$', dice: 'Eso sí, los pedazos deben ser iguales; con uno más grande, no sabríamos cuánto es tres octavos.' },
+      ],
+      idea: 'El denominador dice en cuántas partes **iguales** se corta; el numerador, cuántas se toman.' },
+    { cap: 0, tipo: 'barras', meta: [4, 7], d: 7,
+      texto: '**Tu turno.** Esta barra viene cortada en séptimos. Arrastra sobre ella hasta tomar cuatro.',
+      idea: 'Cuatro de siete partes iguales: $\\tfrac47$.' },
+
+    // ---- Fracciones equivalentes ----
+    { cap: 1, tipo: 'muestra', escena: 'barras', en: {},
+      texto: 'Dos fracciones pueden verse muy distintas y valer **la misma cantidad**. Fíjate.',
+      momentos: [
+        { barras: [{ n: 1, d: 2, label: '1/2' }], cuenta: '$\\tfrac12$', dice: 'Aquí tenemos media barra, o sea, un medio.' },
+        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 2, d: 4, label: '2/4' }], cuenta: '$\\tfrac12 = \\tfrac24$',
+          dice: 'Cortamos cada mitad en dos. Ahora son dos cuartos, pero ¡mide exactamente lo mismo!' },
+        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 2, d: 4, label: '2/4' }, { n: 4, d: 8, label: '4/8' }], cuenta: '$\\tfrac12 = \\tfrac24 = \\tfrac48$',
+          dice: 'Otro corte más y quedan cuatro octavos. Multiplicar arriba y abajo por lo mismo no cambia el valor.' },
+        { barras: [{ n: 10, d: 12, label: '10/12' }, { n: 5, d: 6, label: '5/6' }], cuenta: '$\\tfrac{10}{12} = \\tfrac56$',
+          dice: 'Simplificar es devolverse: si dividimos arriba y abajo entre 2, diez doceavos se vuelven cinco sextos.' },
+      ],
+      idea: 'Multiplicar o dividir arriba y abajo por el mismo número da una fracción **equivalente**: la misma cantidad.' },
+    { cap: 1, tipo: 'barras', meta: [1, 3], d: 3, cortar: true, dpide: 12,
+      texto: '**Tu turno.** ¿Cómo se vería un tercio en una barra de 12 pedazos? Córtala con la regla de abajo y llénala.',
+      idea: 'Un tercio son cuatro doceavos: $\\tfrac13 = \\tfrac{4}{12}$.' },
+
+    // ---- Comparar y sumar ----
+    { cap: 2, tipo: 'muestra', escena: 'barras', en: {},
+      texto: 'Para comparar o sumar fracciones hay un truco: usar **partes del mismo tamaño**.',
+      momentos: [
+        { barras: [{ n: 5, d: 6, label: '5/6' }, { n: 4, d: 5, label: '4/5' }], dice: '¿Cuál es mayor, 5/6 o 4/5? A simple vista cuesta decidir, porque los pedazos no miden igual.' },
+        { barras: [{ n: 25, d: 30, label: '25/30' }, { n: 24, d: 30, label: '24/30' }], cuenta: '$\\tfrac56 = \\tfrac{25}{30} \\quad \\tfrac45 = \\tfrac{24}{30}$',
+          dice: 'Cortemos las dos barras en treinta partes iguales. Ahora basta con contar: 25 contra 24.' },
+        { barras: [{ n: 25, d: 30, label: '25/30' }, { n: 24, d: 30, label: '24/30' }], cuenta: '$\\tfrac56 > \\tfrac45$',
+          dice: 'Gana 5/6, por muy poquito. Un atajo es multiplicar en cruz: 5 por 5 da 25, y 4 por 6 da 24.' },
+        { barras: [{ n: 1, d: 2, label: '1/2' }, { n: 1, d: 3, label: '1/3' }], cuenta: '$\\tfrac12 + \\tfrac13$',
+          dice: 'Con la suma ocurre igual: un medio y un tercio no se pueden juntar así, porque son pedazos distintos.' },
+        { barras: [{ n: 3, d: 6, label: '3/6' }, { n: 2, d: 6, label: '2/6' }, { n: 5, d: 6, label: '5/6' }], cuenta: '$\\tfrac36 + \\tfrac26 = \\tfrac56$',
+          dice: 'En sextos sale fácil: tres más dos, cinco sextos. Sumar arriba y abajo daría 2/5, y eso está mal.' },
+      ],
+      idea: 'Para comparar o sumar, primero partes del mismo tamaño (el mismo denominador); luego se cuentan.' },
+    { cap: 2, tipo: 'barras', meta: [7, 10], d: 2, cortar: true,
+      texto: '**Tu turno.** Suma un medio y un quinto. Busca un corte en el que quepan los dos y llena el resultado.',
+      idea: 'En décimos: $\\tfrac12 + \\tfrac15 = \\tfrac{5}{10} + \\tfrac{2}{10} = \\tfrac{7}{10}$.' },
+
+    // ---- La fracción de una cantidad ----
+    { cap: 3, tipo: 'muestra', escena: 'barras', en: {},
+      texto: 'Ahora la barra va a valer algo. Así se calcula **la fracción de una cantidad**.',
+      momentos: [
+        { barras: [{ n: 0, d: 1, total: 20 }], dice: 'Imagina que son 20 dulces y quieres tres cuartos. ¿Cuántos te tocan?' },
+        { barras: [{ n: 0, d: 4, total: 20 }], cuenta: '$20 \\div 4 = 5$', dice: 'Los repartimos en 4 grupos iguales: quedan 5 en cada uno.' },
+        { barras: [{ n: 3, d: 4, total: 20 }], cuenta: '$\\tfrac34 \\text{ de } 20 = 3 \\cdot 5 = 15$',
+          dice: 'Tomas 3 grupos: son 15 dulces. Dividimos entre el de abajo y multiplicamos por el de arriba.' },
+        { barras: [{ n: 3, d: 4, total: 20 }], cuenta: '$\\tfrac34 \\cdot 20 = \\tfrac{60}{4} = 15$',
+          dice: 'Si prefieres, multiplica primero y divide después: llegas al mismo resultado.' },
+      ],
+      idea: 'La fracción de una cantidad: se divide entre el denominador y se multiplica por el numerador.' },
+    { cap: 3, tipo: 'barras', meta: [5, 6], d: 6, total: 42,
+      texto: '**Tu turno.** En un viaje de 42 km ya recorriste cinco sextos. Marca esa parte y descubre cuántos kilómetros llevas.',
+      idea: 'Cada sexto son 7 km: $\\tfrac56 \\text{ de } 42 = 35$.' },
+
+    // ---- Ahora sí, un problema ----
+    { cap: 4, tipo: 'barras', meta: [2, 3], d: 1, cortar: true, total: 24,
+      texto: 'Ana se lleva dos tercios de una cinta de 24 m. Corta la cinta y toma su parte: ¿cuántos metros le tocan?',
+      idea: 'Cada tercio son 8 m: Ana se lleva $\\tfrac23 \\text{ de } 24 = 16$ m.' },
+    { cap: 4, tipo: 'cierre', clave: 'pu-cm-2', real: '',
+      texto: 'Eso es todo lo que construiste. Con estas ideas ya puedes con los ejercicios.',
+      idea: 'Partes iguales, fracciones equivalentes, comparar y sumar con el mismo denominador, y la fracción de una cantidad.' },
+  ],
+};
+;
+//#archivo js/explora-pu-cm-3.js
+// Preuniversitario · pu-cm-3 «Decimales y porcentajes»: explicación interactiva (spec 2026-11-23-explora-leccion-interactiva;
+// escena «cien» en js/explora-numeros.js). Los ejemplos no son los de los ejercicios de la lección (2/5, 0.625, 5/6, 21 de 60,
+// 75 % de 16, 15 % de 40, 25 % de 120, 3/5, el 80 % y el 45 % de una elección, el tanque con 14 litros…).
+EXPLORA['pu-cm-3'] = {
+  caps: ['De cada 100', 'Fracción, decimal y porcentaje', 'El porcentaje de una cantidad', 'Subir y bajar', 'Ahora sí, un problema'],
+  pasos: [
+    // ---- De cada 100 ----
+    { cap: 0, tipo: 'muestra', escena: 'cien', en: {},
+      texto: '¿Qué significa **por ciento**? Significa «de cada 100», y aquí lo vas a ver.',
+      momentos: [
+        { k: 0, dice: 'Esta cuadrícula tiene 100 casillas y todas juntas forman el total.' },
+        { k: 30, cuenta: '$30\\,\\%$', dice: 'Si pintamos 30, tenemos el 30 por ciento. Así de simple.' },
+        { k: 100, cuenta: '$100\\,\\% = 1$', dice: 'Cuando se pintan todas llegamos al 100 %, que es el total completo.' },
+        { k: 50, cuenta: '$50\\,\\% = \\tfrac12$', dice: 'Y con 50 casillas pintadas queda justo la mitad: el 50 %.' },
+      ],
+      idea: 'Por ciento es «de cada 100»: el $100\\,\\%$ es el total.' },
+    { cap: 0, tipo: 'cien', meta: 45,
+      texto: '**Tu turno.** Ahora pinta el 45 %, arrastrando sobre la cuadrícula.',
+      idea: '45 de cada 100 casillas: $45\\,\\%$.' },
+
+    // ---- Fracción, decimal y porcentaje ----
+    { cap: 1, tipo: 'muestra', escena: 'cien', en: {},
+      texto: 'Lo curioso es que una misma cantidad se puede escribir de **tres formas**.',
+      momentos: [
+        { k: 20, cuenta: '$\\tfrac15 = \\tfrac{20}{100} = 20\\,\\%$', dice: 'Un quinto de la cuadrícula ocupa 20 casillas, o sea, el 20 %.' },
+        { k: 20, cuenta: '$20\\,\\% = 0.20$', dice: 'También son 20 centésimas. Con decimales se escribe 0.20, que es lo mismo que 0.2.' },
+        { k: 36, cuenta: '$\\tfrac{9}{25} = \\tfrac{36}{100} = 36\\,\\%$', dice: '¿Y si son 9 de cada 25? Multiplicamos los dos números por 4 y quedan 36 de cada 100: el 36 %.' },
+        { k: 36, cuenta: '$9 \\div 25 = 0.36$', dice: 'Dividir también sirve: 9 entre 25 da 0.36. Corremos el punto dos lugares y sale 36 %.' },
+      ],
+      idea: 'Fracción, decimal y porcentaje son tres formas de lo mismo: $\\tfrac15 = 0.2 = 20\\,\\%$.' },
+    { cap: 1, tipo: 'cien', meta: 65,
+      texto: '**Tu turno.** Intenta pintar 13 de cada 20 casillas de la cuadrícula. ¿Qué porcentaje es?',
+      idea: '$\\tfrac{13}{20} = \\tfrac{65}{100} = 65\\,\\%$.' },
+
+    // ---- El porcentaje de una cantidad ----
+    { cap: 2, tipo: 'muestra', escena: 'cien', en: {},
+      texto: 'Veamos cómo sacar **el porcentaje de una cantidad**. Digamos que la cuadrícula vale 50 000 pesos.',
+      momentos: [
+        { k: 100, cuenta: '$50\\,000 \\div 100 = 500$', dice: 'Repartimos ese dinero entre las 100 casillas, y a cada una le tocan 500 pesos.' },
+        { k: 10, cuenta: '$10\\,\\% \\text{ de } 50\\,000 = 5\\,000$', dice: 'Para el 10 % tomamos 10 casillas: 5 000 pesos. Es la décima parte del total.' },
+        { k: 15, cuenta: '$15\\,\\% = 5\\,000 + 2\\,500 = 7\\,500$', dice: 'Con eso armamos el 15 %: al 10 % le sumamos su mitad, el 5 %. Son 7 500 pesos.' },
+        { k: 15, cuenta: '$0.15 \\cdot 50\\,000 = 7\\,500$', dice: 'Hay un camino directo: escribir el porcentaje como decimal y multiplicarlo por la cantidad.' },
+        { k: 25, cuenta: '$12 \\div 48 = 0.25 = 25\\,\\%$', dice: 'Al revés también funciona. ¿Qué porcentaje es 12 de 48? Dividimos 12 entre 48: da 0.25, el 25 %.' },
+      ],
+      idea: 'El porcentaje de una cantidad: el porcentaje en decimal por la cantidad. El $10\\,\\%$ corre el punto.' },
+    { cap: 2, tipo: 'cien', meta: 30, total: 240,
+      texto: '**Tu turno.** Esta vez la cuadrícula vale 240. Pinta el 30 % y mira cuánto es.',
+      idea: '$0.30 \\cdot 240 = 72$.' },
+
+    // ---- Subir y bajar ----
+    { cap: 3, tipo: 'muestra', escena: 'cien', en: {},
+      texto: 'Los precios suben y bajan todo el tiempo. Vas a ver que **subir y bajar** un porcentaje es multiplicar.',
+      momentos: [
+        { k: 100, dice: 'Unos tenis cuestan 200 000 pesos y les hacen un descuento del 20 %.' },
+        { k: 100, quita: 20, cuenta: '$200\\,000 \\cdot 0.8 = 160\\,000$', dice: 'Quitamos 20 casillas y queda el 80 %. Por eso, bajar un 20 % es multiplicar por 0.8.' },
+        { k: 80, cuenta: '$\\times 1.1$', dice: 'Después, el precio sube un 10 %. Ojo: ese 10 % sale del precio rebajado, no del original.' },
+        { k: 88, cuenta: '$0.8 \\cdot 1.1 = 0.88$', dice: 'El 10 % de 80 son 8 casillas, y quedamos en 88 %. ¡No es lo mismo que bajar 10!' },
+        { k: 80, cuenta: '$160\\,000 \\div 0.8 = 200\\,000$', dice: '¿Cómo volver al precio original? Si 160 000 es el 80 %, dividimos entre 0.8.' },
+        { k: 100, cuenta: '$80 \\cdot 1.25 = 100$', dice: 'Y para volver de 80 a 100 se suben 20, la cuarta parte de 80: un 25 %, ¡no un 20 %!' },
+      ],
+      idea: 'Bajar un porcentaje es multiplicar por menos de 1; subir, por más de 1. Los cambios seguidos se multiplican.' },
+    { cap: 3, tipo: 'cien', meta: 60, k: 100,
+      texto: '**Tu turno.** Una batería llena pierde el 40 % de su carga. Deja pintado solo lo que queda.',
+      idea: 'Perder el $40\\,\\%$ deja el $60\\,\\%$: se multiplica por $0.6$.' },
+
+    // ---- Ahora sí, un problema ----
+    { cap: 4, tipo: 'cien', meta: 55, total: 600,
+      texto: 'De 600 hinchas en el estadio, el 55 % llevaba la camiseta local. La cuadrícula representa a los 600: pinta ese porcentaje. ¿Cuántos son?',
+      idea: 'Cada casilla son 6 hinchas: $0.55 \\cdot 600 = 330$.' },
+    { cap: 4, tipo: 'cierre', clave: 'pu-cm-3', real: '',
+      texto: 'Eso es todo lo que construiste. Con estas ideas ya puedes con los ejercicios.',
+      idea: 'De cada 100, las tres formas de escribirlo, el porcentaje de una cantidad y subir o bajar multiplicando.' },
+  ],
+};
+;
+//#archivo js/explora-pu-cm-4.js
+// Preuniversitario · pu-cm-4 «Potencias, raíces y estimación»: explicación interactiva (spec
+// 2026-11-23-explora-leccion-interactiva; escena «potencia» en js/explora-numeros.js). Los ejemplos no son los de los
+// ejercicios de la lección (81 por reenvíos, la torre del 2 con 2⁶, 3⁵/3³, 0.36 m², 20, √30, 25 y −27, 2⁹·5⁶, 3⁴·3²/(3²)³, 90 cm²…).
+EXPLORA['pu-cm-4'] = {
+  caps: ['Multiplicar repetido', 'Al cuadrado: un área', 'Contar factores', 'Raíces', 'Ahora sí, un problema'],
+  pasos: [
+    // ---- Multiplicar repetido ----
+    { cap: 0, tipo: 'muestra', escena: 'potencia', en: { base: 2 },
+      texto: '¿Qué es una potencia? Es **multiplicar repetido**: el mismo número, varias veces.',
+      momentos: [
+        { base: 2, e: 1, cuenta: '$2^1 = 2$', dice: 'Tomemos el 2. Uno solo son dos puntos.' },
+        { base: 2, e: 3, cuenta: '$2^3 = 2 \\cdot 2 \\cdot 2 = 8$', dice: 'Si multiplicamos 2 por 2 por 2, los puntos se van duplicando y llegan a 8. Eso es 2 a la 3.' },
+        { base: 2, e: 5, cuenta: '$2^5 = 32$', dice: 'Cada 2 que se agrega duplica todo lo anterior. Con cinco, ya vamos en 32.' },
+        { base: 2, e: 3, cuenta: '$2^3 \\neq 2 \\cdot 3$', dice: 'Ojo: 2 a la 3 no es lo mismo que 2 por 3. Da 8, no 6.' },
+        { base: 5, e: 0, cuenta: '$5^0 = 1$', dice: 'Y si el exponente es cero, todavía no hemos multiplicado nada: queda el 1 del que partimos.' },
+      ],
+      idea: 'Una potencia es multiplicar repetido: $b^n$ son $n$ factores iguales a $b$. Y $b^0 = 1$.' },
+    { cap: 0, tipo: 'potencia', base: 3, meta: 3, max: 5,
+      texto: '**Tu turno.** Ahora arrastra el exponente hasta que el 3 llegue a 27.',
+      idea: 'Tres treses: $3^3 = 27$.' },
+
+    // ---- Al cuadrado: un área ----
+    { cap: 1, tipo: 'muestra', escena: 'potencia', en: { modo: 'lado' },
+      texto: 'La expresión **al cuadrado** viene de una figura: el área de un cuadrado con ese lado.',
+      momentos: [
+        { s: 3, cuenta: '$3^2 = 9$', dice: 'Este tiene lado 3: son 3 filas de 3 casillas, 9 en total. Por eso 3 al cuadrado es 9.' },
+        { s: 6, cuenta: '$6^2 = 36$', dice: 'Al duplicar el lado, de 3 a 6, uno esperaría el doble de casillas. Pero son 36, ¡el cuádruple!' },
+        { s: 10, cuenta: '$10^2 = 100$', dice: 'Con lado 10 llegamos a 100 casillas. El área siempre es lado por lado.' },
+        { s: 9, cuenta: '$(3 \\cdot 3)^2 = 9 \\cdot 9 = 81$', dice: '¿Y al triplicar el lado, de 3 a 9? Pasamos de 9 casillas a 81: nueve veces más área.' },
+        { s: 3, cuenta: '$0.3^2 = 0.09$', dice: 'También sirve con decimales. Si las 100 casillas valen 1, un lado de 0.3 cubre 9: el área es 0.09.' },
+      ],
+      idea: 'Elevar al cuadrado es el área de un cuadrado: $n^2 = n \\cdot n$.' },
+    { cap: 1, tipo: 'potencia', modo: 'lado', meta: 7, max: 10,
+      texto: '**Tu turno.** Mueve el lado hasta que el cuadrado tenga 49 casillas.',
+      idea: 'Lado 7: $7^2 = 49$.' },
+
+    // ---- Contar factores ----
+    { cap: 2, tipo: 'muestra', escena: 'potencia', en: { base: 2 },
+      texto: 'Las leyes de las potencias no hay que memorizarlas: **salen de contar**.',
+      momentos: [
+        { base: 2, grupos: [3, 4], cuenta: '$2^3 \\cdot 2^4$', dice: 'Mira estos dos grupos: en uno el 2 está tres veces; en el otro, cuatro.' },
+        { base: 2, grupos: [3, 4], junta: true, cuenta: '$2^3 \\cdot 2^4 = 2^7$', dice: 'Cuando los multiplicamos se juntan, y el 2 queda siete veces. Por eso se suman los exponentes.' },
+        { base: 5, grupos: [2, 2, 2], cuenta: '$(5^2)^3$', dice: 'Veamos otro caso: tres grupos iguales, y en cada uno el 5 está dos veces.' },
+        { base: 5, grupos: [2, 2, 2], junta: true, cuenta: '$(5^2)^3 = 5^6$', dice: 'Tres grupos de dos son seis. Al elevar una potencia, los exponentes se multiplican.' },
+      ],
+      idea: 'Con la misma base, al multiplicar potencias los exponentes se suman; al elevar una potencia, se multiplican.' },
+    { cap: 2, tipo: 'casillas', filas: [{ tex: '$3^2 \\cdot 3^5$', r: '3⁷' }, { tex: '$(7^2)^4$', r: '7⁸' }], fichas: ['3¹⁰', '7⁸', '3⁷', '7⁶'],
+      pista: 'Cuenta los factores: en el primero se juntan, en el segundo hay grupos iguales.',
+      texto: '**Tu turno.** Toca la ficha de cada resultado. Basta con contar los factores, sin calcular nada.',
+      idea: '$3^2 \\cdot 3^5 = 3^7$ y $(7^2)^4 = 7^8$.' },
+
+    // ---- Raíces ----
+    { cap: 3, tipo: 'muestra', escena: 'potencia', en: { modo: 'lado' },
+      texto: 'Hagamos la pregunta al revés: eso es la **raíz cuadrada**.',
+      momentos: [
+        { s: 1, dice: 'Esta vez conocemos el área, 81 casillas, y queremos saber cuánto mide el lado.' },
+        { s: 9, ms: 1800, cuenta: '$\\sqrt{81} = 9$', dice: 'Hacemos crecer el cuadrado hasta las 81 casillas, y el lado mide 9. Esa es la raíz de 81.' },
+        { s: 8, cuenta: '$8^2 = 64 < 70$', dice: 'Probemos con la raíz de 70. Un lado de 8 da 64 casillas: todavía no alcanza.' },
+        { s: 9, cuenta: '$64 < 70 < 81$', dice: 'Uno de 9 da 81 y se pasa. Entonces la raíz de 70 está entre 8 y 9, más cerca del 8.' },
+        { s: 6, cuenta: '$\\sqrt{0.36} = 0.6$', dice: 'Para la raíz de 0.36 pintamos 36 casillas de 100. El lado mide 6 décimas: la raíz es 0.6.' },
+        { s: 10, cuenta: '$71 \\cdot 19 \\approx 70 \\cdot 20 = 1\\,400$', dice: 'Estimar también ayuda. En vez de 71 por 19, pensamos en 70 por 20: da cerca de 1 400.' },
+      ],
+      idea: 'La raíz cuadrada busca el lado: $\\sqrt{81} = 9$ porque $9^2 = 81$. Si no es exacta, se acorrala entre dos cuadrados.' },
+    { cap: 3, tipo: 'potencia', modo: 'lado', meta: 8, max: 10,
+      texto: '**Tu turno.** Encuentra la raíz de 64: mueve el lado hasta que el cuadrado tenga 64 casillas.',
+      idea: '$\\sqrt{64} = 8$ porque $8^2 = 64$.' },
+
+    // ---- Ahora sí, un problema ----
+    { cap: 4, tipo: 'potencia', base: 10, meta: 5, max: 7,
+      texto: 'En un juego, cada nivel multiplica los puntos por 10 y se empieza con 1. ¿Cuántos niveles hay que pasar para llegar a 100 000? Arrastra.',
+      idea: 'Cinco veces por 10: $10^5 = 100\\,000$, un 1 con cinco ceros.' },
+    { cap: 4, tipo: 'cierre', clave: 'pu-cm-4', real: '',
+      texto: 'Eso es todo lo que construiste. Con estas ideas ya puedes con los ejercicios.',
+      idea: 'Multiplicar repetido, el cuadrado como área, contar factores y la raíz como la pregunta al revés.' },
+  ],
+};
+;
+//#archivo js/explora-pu-cm-1.js
+// Preuniversitario · pu-cm-1 «Enteros, signos y jerarquía»: explicación interactiva que reemplaza el video
+// (spec 2026-11-23-explora-leccion-interactiva; tipos de paso en js/explora.js). Primero se explica y después se pide:
+// cada capítulo abre con una explicación animada (`muestra`), sigue «tu turno» con la misma escena, y el problema va
+// al final. Los ejemplos no repiten los de los ejercicios de la lección (js/courses/preuda-r-calculo.js).
+EXPLORA['pu-cm-1'] = {
+  caps: ['La recta', 'Sumar y restar', 'El menos da la vuelta', 'Las capas', 'Ahora sí, un problema'],
+  pasos: [
+    // ---- La recta ----
+    { cap: 0, tipo: 'muestra', escena: 'recta', en: { modo: 'llegar', min: -8, max: 8, desde: 0 },
+      texto: 'Empecemos por la idea: **dónde viven los enteros**. Piensa en un termómetro acostado.',
+      momentos: [
+        { de: 0, a: 0, marcas: [0], dice: 'El 0 es como el punto donde el agua se congela: la frontera entre dos lados.' },
+        { de: 0, a: 5, ms: 1800, zona: 'pos', dice: 'Si la temperatura sube, avanzamos a la derecha: 1, 2, 3… Son los **positivos**.' },
+        { de: 5, a: -5, ms: 2600, zona: 'ambas', dice: 'Si baja del 0, seguimos a la izquierda: −1, −2, −3… Son los **negativos**.' },
+        { de: -5, a: -5, zona: 'ambas', marcas: [-5, -2], cuenta: '$-5 < -2$', dice: '¿Qué es más frío, −5 o −2? −5: está más lejos del 0, hacia la izquierda.' },
+        { de: -5, a: -5, zona: 'ambas', cuenta: '$-5 < -2 < 0 < 3$', dice: 'Regla de oro: en la recta, el **menor** es siempre el que está más a la izquierda.' },
+      ],
+      idea: 'A la izquierda del 0 están los negativos; a la derecha, los positivos. Es menor el que está más a la izquierda.' },
+    { cap: 0, tipo: 'recta', modo: 'llegar', min: -8, max: 8, desde: 3, meta: -2,
+      texto: '**Tu turno.** Arrastra la ficha hasta $-2$.',
+      idea: 'Cada entero tiene su lugar: $-2$ está dos pasos a la izquierda del 0.' },
+    { cap: 0, tipo: 'muestra', escena: 'recta', en: { modo: 'espejo', min: -8, max: 8, desde: 1 },
+      texto: 'Segunda idea: **el opuesto**. Imagina que en el 0 hay un espejo.',
+      momentos: [
+        { de: 1, a: 4, ms: 1400, cuenta: '$-(4) = -4$', dice: 'Cada número tiene un reflejo al otro lado del espejo. El reflejo del 4 es −4.' },
+        { de: 4, a: 4, marcas: [4, -4], cuenta: '$-(4) = -4$', dice: '4 y −4 están a 4 pasos del 0, uno a cada lado. Se llaman **opuestos**.' },
+        { de: 4, a: -6, ms: 2400, cuenta: '$-(-6) = 6$', dice: 'El reflejo de −6 es 6. Por eso −(−6) = 6: el reflejo de un reflejo vuelve al original.' },
+        { de: -6, a: 0, ms: 1600, cuenta: '$-(0) = 0$', dice: '¿Y el 0? Está justo sobre el espejo: es su propio opuesto.' },
+        { de: 0, a: 3, ms: 1300, cuenta: '$3 + (-3) = 0$', dice: 'Un número más su opuesto siempre da 0: ir 3 pasos y volver 3 deja en el mismo sitio.' },
+      ],
+      idea: 'Un número y su opuesto están igual de lejos del 0 y suman 0. Dos menos se cancelan: $-(-6) = 6$.' },
+    { cap: 0, tipo: 'recta', modo: 'espejo', min: -8, max: 8, desde: 2, meta: 5,
+      texto: '**Tu turno.** Mueve la ficha y déjala donde su reflejo caiga en $5$.',
+      idea: 'El opuesto de $-5$ es $5$: $-(-5) = 5$.' },
+    { cap: 0, tipo: 'muestra', escena: 'recta', en: { modo: 'distancia', min: -8, max: 8, ancla: -2, desde: -2 },
+      texto: 'Tercera idea: **la distancia**. Cuántos pasos hay que caminar de un número a otro.',
+      momentos: [
+        { de: -2, a: 3, ms: 2000, cuenta: '$|3 - (-2)| = 5$', dice: 'Caminemos de −2 a 3 y contemos cada paso que da la ficha.' },
+        { de: 3, a: 3, marcas: [0], cuenta: '$|3 - (-2)| = 5$', dice: 'Son 2 pasos hasta el 0 y 3 más del otro lado: 5 en total. Cruzar el 0 no cuesta nada extra.' },
+        { de: 3, a: 3, cuenta: '$|3 - (-2)| = 5$', dice: 'Se escribe con barras, |3 − (−2)|. Las barras dicen: «cuenta los pasos, sin importar el sentido».' },
+        { de: 3, a: -6, ms: 2400, cuenta: '$|{-6} - (-2)| = 4$', dice: 'Hacia la izquierda también se cuentan pasos: de −2 a −6 hay 4.' },
+        { de: -6, a: -6, cuenta: '$|{-6} - (-2)| = 4$', dice: 'Por eso una distancia **nunca es negativa**: los pasos se cuentan, no se deben.' },
+      ],
+      idea: 'La distancia es cuántos pasos separan dos números. Se escribe con barras y nunca es negativa.' },
+    { cap: 0, tipo: 'recta', modo: 'distancia', min: -8, max: 8, ancla: -3, desde: -3, meta: 4,
+      texto: '**Tu turno.** Arrastra la ficha desde $-3$ hasta $4$ y mira cuántos pasos recorre.',
+      idea: 'De $-3$ a $4$ hay 7 pasos: $|4 - (-3)| = 7$.' },
+    { cap: 0, tipo: 'recta', modo: 'dos', min: -8, max: 8, ancla: 1, dist: 4, metas: [-3, 5],
+      texto: 'Como la distancia se cuenta hacia los dos lados, a 4 pasos del $1$ hay **dos** lugares. Toca los dos.',
+      idea: 'A una misma distancia hay dos lugares: $1 - 4$ y $1 + 4$, uno a cada lado del 1.' },
+
+    // ---- Sumar y restar ----
+    { cap: 1, tipo: 'muestra', escena: 'recta', en: { modo: 'salto', min: -8, max: 8, desde: -4 },
+      texto: 'Ahora las operaciones. **Sumar es caminar** por la recta.',
+      momentos: [
+        { de: -4, a: -4, cuenta: '$-4$', dice: 'Salimos de −4. El número que sumamos dice hacia dónde y cuánto caminar.' },
+        { de: -4, a: 1, ms: 1800, cuenta: '$-4 + 5 = 1$', dice: 'Sumar 5, un positivo, es dar 5 pasos a la **derecha**: llegamos a 1.' },
+        { de: 1, a: -4, ms: 1000, cuenta: '$-4$', dice: 'Volvamos al punto de partida, el −4.' },
+        { de: -4, a: -7, ms: 1500, cuenta: '$-4 + (-3) = -7$', dice: 'Sumar −3, un negativo, es dar 3 pasos a la **izquierda**: llegamos a −7.' },
+        { de: -7, a: -7, cuenta: '$-4 + (-3) = -7$', dice: 'El signo dice el sentido y el número, cuántos pasos. Como ganar o gastar dinero.' },
+      ],
+      idea: 'Sumar es moverse: un positivo lleva a la derecha y un negativo, a la izquierda.' },
+    { cap: 1, tipo: 'recta', modo: 'salto', min: -8, max: 8, desde: -4, suma: 6, meta: 2,
+      texto: '**Tu turno.** Sales de $-4$: arrastra la ficha para sumar $6$.',
+      idea: 'Seis pasos a la derecha: $-4 + 6 = 2$.' },
+    { cap: 1, tipo: 'recta', modo: 'salto', min: -8, max: 8, desde: 2, suma: -5, meta: -3,
+      texto: 'Ahora suma $-5$ saliendo de $2$.',
+      idea: 'Cinco pasos a la izquierda: $2 + (-5) = -3$.' },
+    { cap: 1, tipo: 'muestra', escena: 'recta', en: { modo: 'salto', min: -8, max: 8, desde: 3 },
+      texto: '¿Y restar? **Restar es caminar al revés** de lo que harías al sumar.',
+      momentos: [
+        { de: 3, a: 3, cuenta: '$3$', dice: 'Partimos de 3. Sumar 5 nos llevaría 5 pasos a la derecha…' },
+        { de: 3, a: -2, ms: 1800, cuenta: '$3 - 5 = -2$', dice: '…así que restar 5 es ir 5 pasos al revés, a la izquierda: llegamos a −2.' },
+        { de: -2, a: 3, ms: 1000, cuenta: '$3$', dice: 'Volvamos al 3. Ahora la pregunta difícil: ¿qué es restar −4?' },
+        { de: 3, a: 7, ms: 1700, cuenta: '$3 - (-4) = 7$', dice: 'Sumar −4 iría a la izquierda. Restarlo es al revés: 4 pasos a la **derecha**.' },
+        { de: 7, a: 7, marcas: [7], cuenta: '$3 - (-4) = 7$', dice: 'Piénsalo como dinero: si te perdonan una deuda de 4, tu saldo **sube** 4.' },
+        { de: 7, a: 7, cuenta: '$3 - (-4) = 3 + 4 = 7$', dice: 'La regla: restar es sumar el opuesto. Dos menos seguidos se vuelven un más.' },
+      ],
+      idea: 'Restar es sumar el opuesto. Restar un negativo sube: $3 - (-4) = 3 + 4 = 7$.' },
+    { cap: 1, tipo: 'recta', modo: 'salto', min: -8, max: 8, desde: 3, resta: 7, meta: -4,
+      texto: '**Tu turno.** Haz $3 - 7$ con la ficha.',
+      idea: 'Siete pasos a la izquierda: $3 - 7 = 3 + (-7) = -4$.' },
+    { cap: 1, tipo: 'recta', modo: 'salto', min: -8, max: 8, desde: -2, resta: -6, meta: 4,
+      texto: 'Y ahora $-2 - (-6)$: sal de $-2$ y camina al revés de sumar $-6$.',
+      idea: 'Quitar seis deudas es ganar seis: $-2 - (-6) = -2 + 6 = 4$.' },
+
+    // ---- El menos da la vuelta ----
+    { cap: 2, tipo: 'muestra', escena: 'saltos', en: { a: -3, min: -15, max: 15, meta: 12, desde: 1 },
+      texto: 'Multiplicar. La idea: **repetir saltos iguales**, como una rana que siempre salta lo mismo.',
+      momentos: [
+        { de: -3, a: -3, cuenta: '$(-3) \\cdot 1 = -3$', dice: 'Este salto mide −3: tres pasos hacia la izquierda.' },
+        { de: -3, a: -12, ms: 2200, cuenta: '$(-3) \\cdot 4 = -12$', dice: 'Multiplicar por 4 es repetir el mismo salto 4 veces. Mira cada salto.' },
+        { de: -12, a: -12, cuenta: '$(-3) \\cdot 4 = -12$', dice: 'Es como deber 3 a cuatro amigos: en total debes 12.' },
+        { de: -12, a: 12, ms: 3000, cuenta: '$(-3) \\cdot (-4) = 12$', dice: 'Ahora las veces son −4. El menos de las veces hace que toda la cadena **dé la vuelta** en el 0.' },
+        { de: 12, a: 12, cuenta: '$(-3) \\cdot (-4) = 12$', dice: 'Dar la vuelta a algo negativo lo vuelve positivo: menos por menos da más.' },
+      ],
+      idea: 'Multiplicar es repetir saltos. Multiplicar por un negativo **da la vuelta** en el 0: $(-3)(-4) = 12$.' },
+    { cap: 2, tipo: 'saltos', a: 2, min: -12, max: 12, meta: -8,
+      texto: '**Tu turno.** Cada salto mide $2$. Lleva la punta hasta el aro.',
+      idea: 'Cuatro saltos de $2$ y una vuelta: $2 \\cdot (-4) = -8$.' },
+    { cap: 2, tipo: 'saltos', a: -4, min: -16, max: 16, meta: 12,
+      texto: 'Ahora los saltos miden $-4$. Lleva la punta hasta el aro.',
+      idea: 'Tres saltos de $-4$ y una vuelta: $(-4)(-3) = 12$.' },
+    { cap: 2, tipo: 'muestra', escena: 'signos', en: { factores: [2, 3, 2], menos: 9 },
+      texto: 'Con varios factores, **cada signo menos es una vuelta**. Mira cómo cambia el resultado.',
+      momentos: [
+        { dice: 'Multiplicamos 2 · 3 · 2. Sin signos menos nadie da la vuelta: el producto es positivo.' },
+        { i: 0, dice: 'Un menos: el producto da una vuelta y queda mirando al lado negativo.' },
+        { i: 1, dice: 'Dos menos: dos vueltas. Una deshace la otra y vuelve a ser positivo.' },
+        { i: 2, dice: 'Tres menos: otra vuelta más. Negativo otra vez.' },
+        { dice: 'No importa **cuál** factor sea negativo, sino **cuántos**: par da positivo, impar da negativo.' },
+      ],
+      idea: 'Número **par** de signos menos: positivo. Número **impar**: negativo.' },
+    { cap: 2, tipo: 'signos', factores: [2, 3, 1, 2], menos: 3,
+      texto: '**Tu turno.** Toca los factores para volverlos negativos y deja **tres** signos menos.',
+      idea: 'Tres signos menos, impar: el producto es negativo.' },
+
+    // ---- Las capas ----
+    { cap: 3, tipo: 'muestra', escena: 'capas', en: { expr: '5 + 3 * ( 2 - 6 ) ^ 2' },
+      texto: 'Última idea: en una cuenta larga **el orden importa**. Se resuelve por capas, como pelar una cebolla.',
+      momentos: [
+        { cuenta: '$2 - 6 = -4$', dice: 'Primero, lo que está dentro del paréntesis: es una caja que se abre antes que todo.' },
+        { cuenta: '$(-4)^2 = 16$', dice: 'Luego, la potencia. El menos está dentro del paréntesis, así que también se eleva.' },
+        { cuenta: '$3 \\cdot 16 = 48$', dice: 'Después, multiplicaciones y divisiones: 3 por 16 da 48.' },
+        { cuenta: '$5 + 48 = 53$', dice: 'Al final, sumas y restas. Si hubieras sumado 5 + 3 primero, saldría otro número.' },
+      ],
+      idea: 'Primero paréntesis, luego potencias, después × y ÷, y al final + y −.' },
+    { cap: 3, tipo: 'capas', expr: '6 + 2 * ( 1 - 4 ) ^ 2',
+      texto: '**Tu turno.** Toca la operación que va primero; el resultado se funde solo. Sigue hasta que quede un número.',
+      idea: 'Capa por capa: $6 + 2 \\cdot (1 - 4)^2 = 6 + 2 \\cdot 9 = 24$.' },
+    { cap: 3, tipo: 'capas', expr: '18 / 3 * 2 - 7',
+      texto: '× y ÷ están en la **misma** capa: entre ellas va primero la que está más a la izquierda. Toca en orden.',
+      idea: 'En $18 \\div 3 \\cdot 2$ va primero la división, por estar a la izquierda: da $12$, no $3$.' },
+    { cap: 3, tipo: 'casillas', filas: [{ tex: '$-3^2$', r: '−9' }, { tex: '$(-3)^2$', r: '9' }], fichas: ['9', '−6', '−9', '6'],
+      pista: 'Mira si el menos está dentro del paréntesis: solo entonces se eleva.',
+      texto: 'Un detalle: en $-3^2$ la potencia va antes que el menos, que está **afuera**. En $(-3)^2$ se eleva todo. Toca cada resultado.',
+      idea: 'En $(-3)^2$ el menos está adentro y se eleva: $9$. En $-3^2$ se queda afuera: $-9$.' },
+
+    // ---- Ahora sí, un problema ----
+    { cap: 4, tipo: 'recta', modo: 'distancia', min: -8, max: 8, ancla: -2, desde: -2, meta: 6,
+      texto: 'Un equipo empezó el torneo con diferencia de gol $-2$ y lo terminó con $+6$. ¿En cuánto mejoró? Mídelo con la ficha.',
+      idea: 'De $-2$ a $6$ hay $|6 - (-2)| = 8$: el equipo mejoró en 8 goles.' },
+    { cap: 4, tipo: 'cierre', clave: 'gol', real: '8',
+      texto: 'Eso es todo lo que construiste. Con estas ideas ya puedes con los ejercicios.',
+      idea: 'Enteros en la recta, opuestos, distancia, sumar y restar, signos y capas.' },
+  ],
+};
 ;
 //#archivo js/explora-pu-ct-1.js
 // Preuniversitario · pu-ct-1 «Sumar y restar por columnas» (Explora muy detallada, spec 2026-12-01-lecciones-detalladas): para quien
@@ -9693,297 +10154,3 @@ xpLec('pu-el-2', [
   ['Ahora sí, un problema',
     xpHaz('hoja', 'Subraya la oración que dice la **idea central** de todo el texto.', { modo: 'toca', meta: [4], paras: [['El museo abre hasta tarde los jueves.', 'Ese día entran más estudiantes que en toda la semana.'], ['Además, la mitad llega sin que nadie se lo haya pedido.', 'Una guía cuenta que algunos vuelven con sus abuelos.'], ['Cuando el horario se acomoda a la gente, la gente va al museo.']], pista: 'Esa vale para una parte. Busca la que explica por igual los dos primeros párrafos.' }, 'La idea central del texto reúne las ideas de sus párrafos.')],
 ], 'Una idea por párrafo, una nota al margen que diga qué hace, y para el resumen solo lo que sostiene.');
-;
-//#archivo js/explora-pu-el-3.js
-// Preuniversitario · pu-el-3 «Tiempo y preguntas EXCEPTO» (Explora). Textos cortos propios.
-{
-  // Barra de minutos: l lectura, q preguntas, r repaso; m: la pregunta difícil que se come el resto.
-  const barra = (v, K) => {
-    const T = v.t, X = x => 24 + 292 * x / T, tr = (a, b, cls, s) => (b - a > 0.1 ? K.r(X(a), 70, X(b) - X(a), 46, cls, 6) + (b - a > 1.6 ? K.t(X((a + b) / 2), 98, s, 's') : '') : '');
-    let h = K.r(24, 70, 292, 46, 'fn', 6) + tr(0, v.l, 'fa', 'leer') + tr(v.l, v.l + v.q, 'fg', v.m > 0.5 ? '' : 'responder') + tr(v.l + v.q, v.l + v.q + v.r, 'fA', v.m > 0.5 ? '' : 'repasar') + K.f(v.m, K.r(X(v.l), 70, (X(T) - X(v.l)) * v.m, 46, 'fF', 6) + K.t(X(v.l) + (X(T) - X(v.l)) / 2, 98, 'una sola pregunta', 's'));
-    for (let k = 0; k <= T; k += T > 12 ? 2 : 1) h += K.l(X(k), 120, X(k), 126, 'lm') + (k % (T > 12 ? 4 : 2) === 0 ? K.t(X(k), 142, k, 's tm') : '');
-    return h + K.t(170, 46, `${T} minutos`, 's ta');
-  };
-  xpLec('pu-el-3', [
-    ['El tiempo',
-      xpMira('dibujo', 'Empecemos por la idea: el tiempo se **reparte antes** de empezar.', { dib: barra, v: { t: 18, l: 0, q: 0, r: 0, m: 0 }, alto: 160 }, [
-        ['Un texto con ocho preguntas y 18 minutos para todo.', {}],
-        ['Primero, una lectura completa: cinco minutos.', { l: 5 }],
-        ['Después, las preguntas, volviendo siempre al texto: once minutos.', { q: 11 }],
-        ['Y dos minutos para repasar las que quedaron marcadas.', { r: 2 }],
-        ['El error es quedarse en una difícil: se come el tiempo de las demás.', { m: 1 }],
-        ['Mejor: marcarla, seguir y volver al final con el tiempo que quede.', { m: 0 }],
-      ], 'Leer una vez, responder volviendo al texto, marcar la difícil y no dejar nada en blanco.'),
-      xpHaz('dibujo', 'Tienes **12** minutos. Deja **4** para leer y **1** para repasar; lo demás es para responder. Mueve los dos deslizadores.', { dib: (v, K) => barra({ t: 12, l: v.l, q: v.q, r: 12 - v.l - v.q, m: 0 }, K), v: { l: 1, q: 3 }, alto: 260, manijas: [{ k: 'l', min: 1, max: 6, paso: 1, et: 'minutos para leer' }, { k: 'q', min: 2, max: 8, paso: 1, et: 'minutos para responder', limita: v => v.l + v.q <= 12 }], metas: { l: 4, q: 7 }, limita: v => v.l + v.q <= 12 }, 'La mayor parte del tiempo es para responder con el texto a la vista.')],
-    ['Volver al párrafo',
-      xpMira('hoja', 'Segunda idea: en una pregunta **EXCEPTO**, tres opciones están en el texto y una no.', { letras: ['1', '2', 'a', 'b', 'c', 'd'], paras: [['El faro se encendía con aceite y lo cuidaba una familia.'], ['Hoy funciona con energía solar y se vigila a distancia.'], ['tenía cuidadores'], ['usaba aceite'], ['recibe turistas'], ['usa energía solar']] }, [
-        ['«Del faro se dice todo lo siguiente, EXCEPTO». Se subraya la palabra que manda.', {}],
-        ['Tenía cuidadores: está en el párrafo 1. Se descarta.', { luz: [0, 2], tacha: [2], nota: { 2: 'párrafo 1' } }],
-        ['Usaba aceite: también en el párrafo 1. Se descarta.', { luz: [0, 3], tacha: [3], nota: { 3: 'párrafo 1' } }],
-        ['Energía solar: está en el párrafo 2. Se descarta.', { luz: [1, 5], tacha: [5], nota: { 5: 'párrafo 2' } }],
-        ['Recibe turistas: puede ser cierto, pero el texto no lo dice.', { luz: [4], nota: { 4: 'en ninguno' } }],
-        ['La que se queda sin párrafo es la respuesta.', { luz: [4] }],
-      ], 'En EXCEPTO cada opción busca su párrafo. La que no lo encuentra es la respuesta.'),
-      xpHaz('hoja', '«Todo lo siguiente se dice de la laguna, EXCEPTO». **Tacha** las tres opciones que sí tienen párrafo.', { modo: 'tacha', letras: ['1', '2', 'a', 'b', 'c', 'd'], quietos: [0, 1], meta: [2, 4, 5], paras: [['La laguna se alimenta de tres quebradas y en ella anidan patos.'], ['Desde hace un año está prohibido pescar.'], ['anidan aves'], ['se puede nadar'], ['recibe agua de quebradas'], ['no se puede pescar']], pista: 'Alguna de las tachadas no está en el texto. Vuelve a los párrafos 1 y 2 y busca cada una.' }, 'Que algo suene lógico no basta: tiene que estar escrito.')],
-    ['La intrusa disfrazada',
-      xpMira('hoja', 'Tercera idea: si la pregunta nombra **un párrafo**, solo vale lo que está ahí.', { letras: ['1', '2', 'a', 'b', 'c'], paras: [['El páramo guarda agua en su musgo y la suelta poco a poco.'], ['Las quemas y el ganado lo secan; por eso hay guardas.'], ['guarda agua'], ['hay guardas'], ['las quemas le hacen daño']] }, [
-        ['«Según el párrafo 2, se dice todo, EXCEPTO». La orden nombra un párrafo.', { luz: [1] }],
-        ['Que hay guardas y que las quemas dañan está ahí: se descartan.', { tacha: [3, 4], luz: [1] }],
-        ['Guarda agua sí está en el texto, pero en el párrafo 1.', { luz: [0, 2], nota: { 2: 'otro párrafo' } }],
-        ['Como la orden pide el 2, esa es la respuesta, aunque suene conocida.', { luz: [2] }],
-        ['Ojo: «lo dice» es estar escrito; «se deduce» es tener que pensarlo con lo escrito.', { limpia: true }],
-        ['Que da agua aun después de la lluvia no está escrito: se deduce de «poco a poco».', { luz: [0] }],
-        ['Y una opción falsa se desmiente con una oración que diga lo contrario.', {}],
-      ], 'Lo que está en otro párrafo no cuenta. Y deducir es sacar algo de lo escrito, sin inventar.'),
-      xpHaz('hoja', 'Marca al margen: ¿el texto lo dice, se deduce de él o no está? El texto: «La panadería abre a las cinco; a las siete ya no hay pan».', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['no está', 'se deduce', 'lo dice'], meta: [1, 2, 0], paras: [['El pan se vende rápido.'], ['La panadería abre a las cinco.'], ['El pan es barato.']], pista: 'Alguno no va ahí. Pregúntate: ¿está escrito, sale de lo escrito o habría que inventarlo?' }, 'Escrito, deducido o inventado: tres cosas distintas.')],
-    ['Ahora sí, un problema',
-      xpHaz('hoja', '«Según el **párrafo 1**, el taller hace todo lo siguiente, EXCEPTO». Subraya la respuesta.', { modo: 'toca', letras: ['1', '2', 'a', 'b', 'c'], quietos: [0, 1], meta: [3], paras: [['En el taller reparan radios viejos y enseñan a soldar.'], ['Los sábados regalan piezas sueltas a los colegios.'], ['dar clases de soldadura'], ['donar piezas'], ['arreglar aparatos']], pista: 'Esa sí está en el párrafo 1, quizá con otras palabras. Busca la que solo aparece en otro lado.' }, 'La orden manda: primero qué pide y dónde; después, las opciones.')],
-  ], 'Reparte el tiempo, lee la orden, lleva cada opción a su párrafo y no dejes nada en blanco.');
-}
-;
-//#archivo js/explora-pu-tt-1.js
-// Preuniversitario · pu-tt-1 «Tipologías» (Explora). Textos cortos propios.
-xpLec('pu-tt-1', [
-  ['Cuatro maneras',
-    xpMira('hoja', 'Empecemos por la idea: con las palabras se pueden hacer **cuatro cosas** distintas.', { letras: ['A', 'B', 'C', 'D'], paras: [['Anoche un búho entró al dormitorio y nadie pudo dormir.'], ['El búho es pequeño, pardo y tiene los ojos amarillos.'], ['El búho gira la cabeza porque sus ojos no se mueven.'], ['El colegio debería conservar el árbol viejo, porque allí vive el búho.']] }, [
-      ['Cuatro oraciones sobre el mismo búho. Cada una hace algo distinto.', {}],
-      ['La primera cuenta algo que pasó: narra. Se nota en el tiempo y en la acción.', { luz: [0], nota: { 0: 'narra' } }],
-      ['La segunda muestra cómo es: describe. Se nota en colores y formas.', { luz: [1], nota: { 1: 'describe' } }],
-      ['La tercera dice cómo funciona: explica. También se llama expositiva.', { luz: [2], nota: { 2: 'explica' } }],
-      ['La cuarta pide algo y da una razón: argumenta. «Debería» la delata.', { luz: [3], nota: { 3: 'argumenta' } }],
-    ], 'Narrar es contar; describir, mostrar; explicar, decir cómo funciona; argumentar, defender.'),
-    xpHaz('hoja', 'Pon al margen qué hace cada oración.', { modo: 'margen', letras: ['A', 'B', 'C', 'D'], rotulos: ['explica', 'argumenta', 'narra', 'describe'], meta: [3, 2, 1, 0], paras: [['La feria huele a naranja y está llena de toldos verdes.'], ['El domingo se cayó un toldo y todos corrieron a levantarlo.'], ['Los toldos deberían ir amarrados, porque el viento es fuerte.'], ['El toldo se infla porque el aire entra por debajo.']], pista: 'Alguno no va ahí. Pregunta: ¿cómo es?, ¿qué pasó?, ¿qué hay que hacer? o ¿cómo funciona?' }, 'La misma feria sirve para narrar, describir, explicar o argumentar.')],
-  ['Las pistas',
-    xpMira('hoja', 'Segunda idea: cada tipología deja **pistas en las palabras**.', { paras: [['Primero se calienta el agua;', 'después se agrega la sal', 'y al final se apaga.'], ['Llegó tarde, saludó y se sentó.'], ['Es una casa baja, azul, con olor a madera.'], ['Vale la pena arreglarla porque aún sirve.']] }, [
-      ['Cuatro trozos. Busquemos la pista de cada uno.', {}],
-      ['«Primero», «después», «al final»: pasos en orden. Explica un proceso.', { luz: [0, 1, 2], nota: { 0: 'pasos' } }],
-      ['«Llegó», «saludó», «se sentó»: acciones en pasado. Narra.', { luz: [3], nota: { 1: 'acciones pasadas' } }],
-      ['«Baja», «azul», «olor»: lo que se ve y se huele. Describe.', { luz: [4], nota: { 2: 'sensaciones' } }],
-      ['«Vale la pena… porque»: un juicio y su razón. Argumenta.', { luz: [5], nota: { 3: 'juicio y razón' } }],
-      ['Si cambias la pista, cambia la tipología: «arregló la casa» ya narra.', {}],
-    ], 'Pasos: explica. Acciones en pasado: narra. Sensaciones: describe. «Debería» o «porque» con un juicio: argumenta.'),
-    xpHaz('hoja', 'Subraya las **dos** oraciones que narran.', { modo: 'toca', meta: [1, 3], paras: [['La laguna es redonda y oscura.', 'Mi tío la cruzó a nado una sola vez.', 'El fondo se oscurece porque la luz no llega.'], ['Salió temblando y no quiso volver.', 'Deberían poner un aviso en la orilla.']], pista: 'Alguna de las subrayadas no cuenta una acción que ya pasó. Busca los verbos en pasado con alguien que hace algo.' }, 'Narrar necesita que pase algo en el tiempo.')],
-  ['Se mezclan',
-    xpMira('hoja', 'Tercera idea: un texto mezcla tipologías, pero **una manda**.', { paras: [['El parque tiene bancas rotas y una fuente seca.'], ['El mes pasado se cayó un niño.'], ['Las bancas se pudren porque nadie las pinta.'], ['Por eso, el barrio debería adoptar el parque.']] }, [
-      ['Este texto empieza describiendo el parque.', { luz: [0], nota: { 0: 'describe' } }],
-      ['Después narra una caída.', { luz: [1], nota: { 1: 'narra' } }],
-      ['Y explica por qué se dañan las bancas.', { luz: [2], nota: { 2: 'explica' } }],
-      ['Al final pide: todo lo anterior estaba para llegar ahí.', { luz: [3], nota: { 3: 'argumenta' } }],
-      ['Por eso predomina la argumentación: es el propósito de todo el texto.', { luz: [3] }],
-      ['Una crónica también mezcla: relata, describe, da voz a testigos y a veces cierra con una postura.', {}],
-    ], 'Predomina la tipología que organiza todo el texto, no la que ocupa más renglones.'),
-    xpHaz('hoja', 'Subraya la oración que dice el **propósito de todo** el texto.', { modo: 'toca', meta: [3], paras: [['La panadería de la esquina abre a las cuatro.', 'Ayer se quedó sin harina y cerró a las siete.'], ['El pan se endurece porque pierde agua.'], ['Conviene comprarle a ella, para que no desaparezca.']], pista: 'Esa sirve a una parte. Busca aquello para lo que se dijeron las demás.' }, 'Pregunta para qué está cada parte: casi siempre, todas sirven a una.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'De estas cuatro oraciones, dos **explican** el eco y dos son de otra tipología. **Tacha** esas dos.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['El sonido choca contra la montaña y regresa.'], ['Aquella tarde mi hermana gritó su nombre tres veces.'], ['Todos deberíamos gritar al menos una vez en un cañón.'], ['Si la pared está muy cerca, el eco no se distingue del grito.']], pista: 'Alguna de las tachadas sí dice cómo funciona el eco. Busca la que cuenta y la que pide.' }, 'Explicar es decir cómo funciona, sin contar ni pedir.')],
-], 'Narrar, describir, explicar y argumentar: busca la pista en las palabras y pregunta cuál manda en todo el texto.');
-;
-//#archivo js/explora-pu-tt-2.js
-// Preuniversitario · pu-tt-2 «Géneros del examen» (Explora). Textos cortos propios.
-xpLec('pu-tt-2', [
-  ['Quién habla y para qué',
-    xpMira('hoja', 'Empecemos por la idea: el **género** se reconoce por quién habla y para qué.', { letras: ['A', 'B', 'C', 'D', 'E'], paras: [['Yo vi crecer el puerto desde mi ventana.'], ['Cerrar el puerto fue un error.'], ['El agua sube dos veces al día por la atracción de la Luna.'], ['A las cinco de la mañana, el muelle ya olía a café.'], ['—¿Extraña el mar? —Todos los días.']] }, [
-      ['Alguien cuenta lo que vivió, en primera persona: testimonio.', { luz: [0], nota: { 0: 'testimonio' } }],
-      ['Alguien juzga algo de actualidad y firma: artículo de opinión.', { luz: [1], nota: { 1: 'opinión' } }],
-      ['Se explica ciencia para quien no es experto: texto divulgativo.', { luz: [2], nota: { 2: 'divulgativo' } }],
-      ['Se relata con hora y lugar: crónica.', { luz: [3], nota: { 3: 'crónica' } }],
-      ['Preguntas y respuestas, dos voces: entrevista.', { luz: [4], nota: { 4: 'entrevista' } }],
-      ['Y un ensayo reflexiona con calma alrededor de una tesis.', {}],
-    ], 'Testimonio: lo vivido. Opinión: un juicio. Divulgación: ciencia. Crónica: hora y lugar. Entrevista: dos voces.'),
-    xpHaz('hoja', 'Pon al margen el género de cada fragmento.', { modo: 'margen', letras: ['A', 'B', 'C', 'D'], rotulos: ['crónica', 'divulgativo', 'opinión', 'testimonio'], meta: [1, 3, 0, 2], paras: [['La miel no se daña porque tiene muy poca agua.'], ['Yo aprendí a nadar el año de la creciente.'], ['Era mediodía en la plaza y el desfile aún no llegaba.'], ['Subir el pasaje sin mejorar los buses es una burla.']], pista: 'Alguno no va ahí. ¿Explica, cuenta su propia vida, relata con hora y lugar, o juzga?' }, 'La voz y el propósito dicen el género.')],
-  ['Dos voces y sus signos',
-    xpMira('hoja', 'Segunda idea: en una entrevista, los **signos** dicen quién habla.', { paras: [['Sara Díaz arregla relojes hace veinte años.'], ['—¿Por qué relojes?'], ['—Por una razón: me gusta oír que algo vuelve a andar.'], ['—¿Y cuáles prefiere?', '—Los viejos.']] }, [
-      ['El periodista presenta: habla de ella como «ella».', { luz: [0], nota: { 0: 'periodista' } }],
-      ['La raya da el turno. Aquí pregunta el periodista.', { luz: [1], nota: { 1: 'periodista' } }],
-      ['Otra raya: ahora responde Sara, en primera persona.', { luz: [2], nota: { 2: 'Sara' } }],
-      ['Los dos puntos anuncian lo que viene: cuál es la razón.', { luz: [2] }],
-      ['Los signos de pregunta abren y cierran lo que se pregunta.', { luz: [3] }],
-      ['A veces la raya cambia en el mismo renglón: cambia la voz.', { luz: [4] }],
-    ], 'La raya da el turno, los dos puntos anuncian y los de pregunta encierran lo que se pregunta.'),
-    xpHaz('hoja', 'Subraya las **dos** oraciones que dice la entrevistada.', { modo: 'toca', meta: [2, 4], paras: [['Elena Ruiz pinta murales desde niña.', '—¿Qué es lo más difícil?', '—Esperar a que el muro se seque.'], ['Se ríe y mira sus manos.', '—Yo nunca aprendí a esperar.']], pista: 'Alguna de las subrayadas no es suya: alguien la presenta, la mira o le pregunta. Busca sus respuestas.' }, 'Quien presenta, describe o pregunta es el periodista.')],
-  ['A qué apunta una palabra',
-    xpMira('hoja', 'Tercera idea: palabras como «ese», «ella» o «lo» **apuntan** a algo ya nombrado.', { unidos: true, paras: [['Sara compró ', 'un reloj', ' y ', 'una lupa', '. ', 'Lo', ' abrió con cuidado y con ', 'ella', ' buscó la pieza rota.']] }, [
-      ['«Lo abrió». ¿Qué abrió? Hay que volver atrás.', { luz: [5] }],
-      ['Se prueba cada opción: «abrió un reloj» tiene sentido.', { luz: [1, 5] }],
-      ['«Lo» es masculino y singular, como «un reloj».', { luz: [1, 5] }],
-      ['«Con ella buscó»: femenino y sirve para mirar. Apunta a la lupa.', { luz: [3, 7] }],
-      ['Dos palabras pueden apuntar a lo mismo, o cada una a algo distinto.', {}],
-      ['Reemplaza, lee la oración entera y revisa que concuerde.', {}],
-    ], 'Para saber a qué apunta una palabra, pon cada opción en su lugar y lee toda la oración.'),
-    xpHaz('hoja', 'Subraya aquello a lo que apunta «**esta**».', { modo: 'toca', unidos: true, meta: [3], quietos: [0, 2, 4, 5, 6], paras: [['El taller tiene ', 'un banco', ' junto a ', 'una ventana', '. Por ', 'esta', ' entra la luz de la mañana.']], pista: 'Prueba: ¿por un banco entra la luz?' }, 'Concuerda en género y, sobre todo, tiene sentido.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'El género anticipa las preguntas. De un **testimonio** sobre una mudanza, tacha las dos preguntas que **no** esperarías.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 3], paras: [['¿Qué sintió al dejar su casa?'], ['¿Cuál es la fórmula para calcular la carga?'], ['¿Por qué tuvo que irse?'], ['¿Qué ley propone el autor?']], pista: 'Alguna de las tachadas sí se responde con una vida contada. Busca las que pedirían ciencia o una postura.' }, 'En un testimonio se pregunta por lo vivido: qué sintió y por qué pasó.')],
-], 'Quién habla y para qué dicen el género; los signos, los turnos; y cada «ese» o «lo» apunta a algo ya dicho.');
-;
-//#archivo js/explora-pu-tt-3.js
-// Preuniversitario · pu-tt-3 «Estructura y testimonio» (Explora). Textos cortos propios.
-xpLec('pu-tt-3', [
-  ['Cómo está armado',
-    xpMira('hoja', 'Empecemos por la idea: un texto está **armado por piezas**, y cada una cumple un papel.', { paras: [['El parque debería cerrar más tarde.'], ['De noche es cuando la gente sale del trabajo.'], ['Algunos dicen que es peligroso.'], ['Pero donde hay luz y gente, hay menos peligro.']] }, [
-      ['Este texto argumenta. Veamos sus piezas.', {}],
-      ['Lo que defiende es la tesis.', { luz: [0], nota: { 0: 'tesis' } }],
-      ['La razón que la apoya es un argumento.', { luz: [1], nota: { 1: 'argumento' } }],
-      ['Lo que dirían otros en contra es el contraargumento.', { luz: [2], nota: { 2: 'contraargumento' } }],
-      ['Y la respuesta lo contesta: «pero…».', { luz: [3], nota: { 3: 'respuesta' } }],
-      ['Un texto que cuenta una vida se arma distinto: antes, cambio y después.', {}],
-    ], 'Argumentar: tesis, argumento, contraargumento y respuesta. Contar una vida: antes, cambio y después.'),
-    xpHaz('hoja', 'Pon al margen el papel de cada oración.', { modo: 'margen', rotulos: ['contraargumento', 'tesis', 'respuesta', 'argumento'], meta: [1, 3, 0, 2], paras: [['El salón debería tener plantas.'], ['Las plantas refrescan el aire.'], ['Hay quienes creen que ensucian.'], ['Sin embargo, basta regarlas con cuidado.']], pista: 'Alguno no va ahí. ¿Qué se pide, con qué razón, qué dicen otros y cómo se les contesta?' }, 'Cada pieza responde a otra: por eso el orden importa.')],
-  ['La voz del testimonio',
-    xpMira('hoja', 'Segunda idea: el testimonio suena a **alguien que habla** de su vida.', { paras: [['Yo salí del pueblo a los quince.', 'Uno a esa edad no sabe nada, ¿sí me entiende?'], ['Un día llegó una carta.', 'Entonces decidí volver.'], ['Ahora siembro otra vez.']] }, [
-      ['«Yo salí»: primera persona. Quien habla lo vivió.', { luz: [0], nota: { 0: 'antes' } }],
-      ['«Uno», «¿sí me entiende?»: así se habla. Son marcas de oralidad.', { luz: [1], sello: { 1: 'oralidad' } }],
-      ['«Uno» parece cualquiera, pero habla de sí misma.', { luz: [1] }],
-      ['«Un día» marca el momento del cambio.', { luz: [2, 3], nota: { 1: 'cambio' } }],
-      ['«Ahora» marca el después.', { luz: [4], nota: { 2: 'después' } }],
-      ['Las palabras de tiempo ordenan la vida que se cuenta.', {}],
-    ], 'Primera persona, marcas de oralidad como «uno» y palabras de tiempo que ordenan la vida.'),
-    xpHaz('hoja', 'Subraya las **dos** oraciones con marcas de oralidad.', { modo: 'toca', meta: [1, 3], paras: [['Yo manejaba un bus escolar.', 'Mire, uno ahí aprende a tener paciencia.'], ['Los niños subían en la misma esquina.', 'Eran terribles, pues, pero qué se le va a hacer.']], pista: 'Alguna de las subrayadas no tiene muletillas del habla. Léelas en voz alta: ¿en cuáles parece que te conversan?' }, 'Las marcas de oralidad dejan oír la voz.')],
-  ['Género o cita',
-    xpMira('hoja', 'Tercera idea: «testimonio» puede ser **todo el texto** o solo **una cita** adentro.', { letras: ['A', 'B'], paras: [['Yo fui telegrafista treinta años.', 'Mandé miles de mensajes que nunca leí.'], ['La oficina de telégrafos debería ser un museo.', '«Yo mandé miles de mensajes», cuenta Ana Vega.', 'Esa memoria merece un techo.']] }, [
-      ['En A habla la misma persona de principio a fin.', { luz: [0, 1] }],
-      ['Todo el texto es su voz: el género es testimonio.', { luz: [0, 1], nota: { 0: 'testimonio' } }],
-      ['En B escribe otra persona, que defiende algo.', { luz: [2, 4] }],
-      ['Solo deja hablar un momento a Ana: es una cita testimonial.', { luz: [3], sello: { 3: 'cita' } }],
-      ['B sigue siendo un texto de opinión, aunque tenga una cita.', { nota: { 1: 'opinión con una cita' } }],
-      ['A veces quien habla pregunta sin esperar respuesta: es una pregunta retórica.', {}],
-    ], 'El género lo da quien habla en todo el texto. Una pregunta retórica no pide un dato: señala algo.'),
-    xpHaz('hoja', 'Subraya la **pregunta retórica**: la que no espera que le contesten.', { modo: 'toca', meta: [3], paras: [['«¿Qué hora es?», le preguntó al vecino.', '«¿Me ayuda con la maleta?», dijo después.'], ['Había perdido el bus, el dinero y los papeles.', '«¿Y ahora quién podría creerme?», pensó en voz alta.']], pista: 'Esa no pregunta, o alguien puede contestarla con un dato o con un gesto. Busca la que no espera contestación.' }, 'Si una respuesta sonaría rara, la pregunta es retórica.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Subraya la **cita testimonial** de este artículo.', { modo: 'toca', meta: [2], paras: [['El molino de agua lleva dos siglos en pie.', 'Cerrarlo sería perder una escuela.'], ['«Yo aprendí a contar con los bultos de maíz», dice Pedro, el molinero.', 'Su historia es la de muchos.', 'Por eso hay que cuidarlo.']], pista: 'Esa la dice quien escribe el artículo. Busca dónde habla en primera persona alguien que lo vivió.' }, 'La cita deja oír al testigo; el artículo sigue siendo de quien lo escribe.')],
-], 'Mira cómo está armado el texto, quién habla en todo y quién solo en una cita.');
-;
-//#archivo js/explora-pu-ie.js
-// Preuniversitario · lectura, mundo 3 «Información explícita» (Explora): pu-ie-1 a pu-ie-4. Textos cortos propios.
-xpLec('pu-ie-1', [
-  ['La palabra clave',
-    xpMira('hoja', 'Empecemos por la idea: «según el texto» pide un dato **escrito**. No se recuerda: se busca.', { paras: [['El faro se encendió por primera vez en 1907.'], ['Lo cuidaban dos familias que se turnaban cada mes.'], ['Su luz se ve a 30 kilómetros.']] }, [
-      ['Pregunta: ¿cada cuánto se turnaban? No respondas de memoria.', {}],
-      ['Se saca una palabra clave: «turnaban».', {}],
-      ['Se pasa la vista buscando solo eso.', { luz: [1], nota: { 1: 'turnos' } }],
-      ['Ahí está: cada mes. El dato queda señalado.', { luz: [1] }],
-      ['Si preguntan por una fecha o una distancia, la pista es un número.', { luz: [0, 2] }],
-    ], 'Saca una palabra clave de la pregunta (un nombre, una cifra) y vuelve al texto a buscarla.'),
-    xpHaz('hoja', 'Subraya la oración que responde: ¿**cuánto** pesa la campana?', { modo: 'toca', meta: [2], paras: [['La campana llegó en un barco en 1820.', 'La subieron entre cuarenta hombres.'], ['Pesa novecientos kilos.', 'Suena dos veces al día.']], pista: 'Esa trae un dato, pero de otra cosa. La palabra clave es «pesa».' }, 'El dato está escrito: solo hay que encontrarlo.')],
-  ['Datos que se juntan',
-    xpMira('hoja', 'Segunda idea: a veces la respuesta necesita **dos datos** de oraciones distintas.', { paras: [['Al torneo llegaron 48 equipos.', 'La lluvia obligó a cambiar de cancha.'], ['De ellos, 30 venían de otros municipios.']] }, [
-      ['Pregunta: ¿cuántos equipos eran del mismo municipio?', {}],
-      ['Nadie lo dice en una sola oración.', {}],
-      ['Aquí está el total.', { luz: [0], sello: { 0: 'total' } }],
-      ['Y aquí los que venían de afuera.', { luz: [2], sello: { 2: 'de afuera' } }],
-      ['Se juntan: 48 menos 30 son 18.', { luz: [0, 2] }],
-      ['La lluvia es cierta, pero no hace falta.', { luz: [1] }],
-    ], 'Si no está en una oración, mira si sale de juntar dos. Lo demás se deja quieto.'),
-    xpHaz('hoja', 'Subraya las **dos** oraciones que se juntan para saber cuántos años duró abierto el teatro.', { modo: 'toca', meta: [0, 3], paras: [['El teatro abrió en 1931.', 'Tenía doscientas sillas rojas.'], ['Allí cantó una vez una niña del barrio.', 'Cerró sus puertas en 1986.']], pista: 'Alguna de las subrayadas no habla de cuándo abrió ni de cuándo cerró.' }, 'Un comienzo y un final: dos datos, una respuesta.')],
-  ['Ni más ni menos que lo escrito',
-    xpMira('hoja', 'Tercera idea: al volver, se compara **verbo por verbo**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Los vecinos pidieron un semáforo y la oficina prometió estudiarlo.'], ['Los vecinos pidieron un semáforo.'], ['La oficina instaló un semáforo.'], ['La oficina dijo que lo estudiaría.']] }, [
-      ['Arriba, lo que dice el texto. Abajo, tres opciones.', { luz: [0] }],
-      ['«Pidieron» está tal cual.', { luz: [0, 1], nota: { 1: 'lo dice' } }],
-      ['«Instaló» no es «prometió estudiar». Cambió el verbo.', { luz: [0, 2], tacha: [2] }],
-      ['«Dijo que lo estudiaría» usa otras palabras para lo mismo.', { luz: [0, 3], nota: { 3: 'lo mismo' } }],
-      ['Una opción falsa se descarta con la oración que la contradice.', { luz: [0] }],
-      ['Y si algo no está escrito pero sale de lo escrito, se deduce.', {}],
-    ], '«Pidió» no es «logró». Compara el verbo de la opción con el del texto.'),
-    xpHaz('hoja', 'El texto: «El club **propuso** abrir los lunes». **Tacha** las dos opciones que no dice.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [0, 3], paras: [['El club abre los lunes.'], ['El club hizo una propuesta.'], ['Se planteó abrir los lunes.'], ['Los lunes el club se llena.']], pista: 'Alguna de las tachadas sí sale de «propuso abrir los lunes». Proponer no es hacer.' }, 'Proponer, pedir o prometer no es hacer.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Subraya la oración que responde: ¿**por qué** cambiaron de lugar la feria?', { modo: 'toca', meta: [3], paras: [['La feria del libro reúne a sesenta editoriales.', 'Este año se hizo en la plaza cubierta.'], ['Duró cuatro días y la entrada fue gratis.', 'La lluvia del año pasado había dañado muchas cajas.']], pista: 'Esa dice qué pasó, no por qué se cambió. Busca lo que había salido mal antes.' }, 'La pregunta dice qué clase de dato buscar: cuánto, cuándo o por qué.')],
-], 'Palabra clave, volver al texto, juntar si hace falta y comparar verbo por verbo.');
-
-xpLec('pu-ie-2', [
-  ['Lo mismo, con otras palabras',
-    xpMira('hoja', 'Empecemos por la idea: parafrasear es decir **lo mismo** con otras palabras.', { letras: ['1', 'a', 'b', 'c'], paras: [['Muchos jóvenes prefieren oír un podcast que leer el periódico.'], ['A bastantes muchachos les gusta más oír un podcast.'], ['Los jóvenes ya no leen.'], ['Los podcast duran media hora.']] }, [
-      ['Arriba, el original. ¿Cuál de las tres dice lo mismo?', { luz: [0] }],
-      ['«Muchos» es «bastantes» y «prefieren» es «les gusta más»: es fiel.', { luz: [0, 1], nota: { 1: 'fiel' } }],
-      ['«Ya no leen» dice más de lo dicho: exagera.', { luz: [2], nota: { 2: 'dice de más' } }],
-      ['La duración no estaba: agrega.', { luz: [3], nota: { 3: 'agrega' } }],
-      ['Cambian las palabras; lo que se dice, no.', { luz: [0, 1] }],
-    ], 'Una paráfrasis fiel no agrega ni quita: solo cambia las palabras.'),
-    xpHaz('hoja', 'Original: «Casi siempre llueve en abril». Subraya la paráfrasis **fiel**.', { modo: 'toca', meta: [1], letras: ['A', 'B', 'C', 'D'], paras: [['En abril llueve todos los días.'], ['La lluvia es habitual en abril.'], ['A veces llueve en abril.'], ['Abril es el mes más triste.']], pista: 'Esa cambia cuánto llueve o agrega algo. Busca la que conserve «casi siempre».' }, '«Casi siempre» y «habitual» miden lo mismo.')],
-  ['El alcance',
-    xpMira('hoja', 'Segunda idea: las trampas cambian **cuánto** o **hasta dónde**.', { letras: ['A', 'B', 'C'], paras: [['Algunos…', 'varios…', 'muchos…', 'todos.'], ['Puede…', 'suele…', 'siempre.'], ['Reduce…', 'elimina.']] }, [
-      ['Estas palabras miden. Van de menos a más.', {}],
-      ['De «algunos» a «todos» hay mucho trecho.', { luz: [0, 3], nota: { 0: 'cuántos' } }],
-      ['«Puede» o «suele» no es «siempre».', { luz: [4, 5, 6], nota: { 1: 'qué tan seguido' } }],
-      ['«Reduce» deja algo; «elimina» no deja nada.', { luz: [7, 8], nota: { 2: 'hasta dónde' } }],
-      ['Si la opción sube o baja de escalón, ya no es fiel.', {}],
-      ['Otra trampa: «sugiere» propone; «demuestra» asegura.', {}],
-    ], 'Cuida las palabras que miden: cuántos, qué tan seguido y hasta dónde.'),
-    xpHaz('hoja', 'Original: «El filtro **puede reducir** el ruido». **Tacha** las dos que cambian el alcance.', { modo: 'tacha', meta: [1, 2], letras: ['A', 'B', 'C', 'D'], paras: [['Con el filtro es posible que haya menos ruido.'], ['El filtro acaba con el ruido.'], ['El filtro siempre baja el ruido.'], ['Quizá el filtro disminuya el ruido.']], pista: 'Alguna de las tachadas conserva «puede» y «reducir». Busca la que asegura o la que elimina.' }, '«Puede» es quizá; «reducir» es menos, no nada.')],
-  ['Las bisagras también dicen',
-    xpMira('hoja', 'Tercera idea: al decirlo con otras palabras, se conserva **cómo se unen** las ideas.', { paras: [['El bus se varó;', 'por eso llegamos tarde.'], ['El bus se varó;', 'sin embargo, llegamos a tiempo.'], ['El bus se varó.', 'Además, llovía.'], ['Solo había una salida:', 'caminar.']] }, [
-      ['«Por eso»: lo segundo resulta de lo primero.', { luz: [0, 1], nota: { 0: 'resulta' } }],
-      ['«Sin embargo»: lo segundo va en contra de lo esperado.', { luz: [2, 3], nota: { 1: 'se opone o limita' } }],
-      ['«Además»: se suma otra cosa del mismo lado.', { luz: [4, 5], nota: { 2: 'suma' } }],
-      ['Los dos puntos anuncian lo que viene; las rayas meten una aclaración o ejemplos.', { luz: [6, 7], nota: { 3: 'anuncia' } }],
-      ['Cambiar la bisagra cambia lo que se dice, aunque las palabras sean las mismas.', {}],
-    ], '«Por eso» resulta, «sin embargo» limita y «además» suma: la paráfrasis conserva esa relación.'),
-    xpHaz('hoja', 'Pon al margen cómo se une lo segundo con lo primero.', { modo: 'margen', rotulos: ['se opone', 'resulta', 'suma'], meta: [1, 2, 0], paras: [['Dejó la ventana abierta; por eso se mojó el libro.'], ['Es barato. Además, dura años.'], ['Es viejo; sin embargo, funciona.']], pista: 'Alguno no va ahí. Mira la palabra que une las dos mitades.' }, 'La relación entre las ideas también se parafrasea.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Original: «Varios estudios **sugieren** que caminar **ayuda** a la memoria». Subraya la fiel.', { modo: 'toca', meta: [2], letras: ['A', 'B', 'C', 'D'], paras: [['Está demostrado que caminar da memoria.'], ['Todos los estudios recomiendan caminar.'], ['Algunas investigaciones apuntan a que caminar favorece la memoria.'], ['Sin caminar no hay memoria.']], pista: 'Esa asegura, generaliza o exagera. Busca la que propone sin asegurar.' }, 'Mismo número, misma seguridad, misma fuerza.')],
-], 'Otras palabras, el mismo alcance y la misma relación entre las ideas.');
-
-xpLec('pu-ie-3', [
-  ['Verdadero no es «dicho»',
-    xpMira('hoja', 'Empecemos por la idea: algo puede ser **verdad** y aun así **no estar en el texto**.', { letras: ['1', 'a', 'b', 'c'], paras: [['Los murciélagos de la cueva salen al anochecer y comen frutas.'], ['Salen cuando oscurece.'], ['Son mamíferos.'], ['Le temen a la luz.']] }, [
-      ['Arriba, todo lo que dice el texto.', { luz: [0] }],
-      ['«Salen cuando oscurece»: está, con otras palabras.', { luz: [0, 1], nota: { 1: 'lo dice' } }],
-      ['«Son mamíferos»: es verdad, pero aquí nadie lo dijo.', { luz: [2], nota: { 2: 'no lo dice' } }],
-      ['«Le temen a la luz»: suena lógico. Tampoco está.', { luz: [3], nota: { 3: 'no lo dice' } }],
-      ['La pregunta que salva: ¿dónde lo dice?', { luz: [0] }],
-    ], 'Para aceptar una opción, señala la frase que la dice. Si no puedes, no está.'),
-    xpHaz('hoja', 'Texto: «La tortuga vuelve cada año a la misma playa a poner sus huevos». **Tacha** las dos que **no** dice.', { modo: 'tacha', letras: ['A', 'B', 'C', 'D'], meta: [1, 2], paras: [['Regresa todos los años.'], ['Vive más de cien años.'], ['Está en peligro.'], ['Pone huevos en la playa.']], pista: 'Alguna de las tachadas sí está en el texto, aunque con otras palabras.' }, 'Que lo sepas tú no significa que lo diga el texto.')],
-  ['Los huecos que uno llena',
-    xpMira('hoja', 'Segunda idea: sin darnos cuenta, **llenamos huecos** con lo que sabemos.', { paras: [['Inés llegó empapada', 'y colgó el abrigo.'], ['Su tío usa hojas de sauce para el dolor,', 'como hacía su madre.']] }, [
-      ['Uno piensa: «Llovía». El texto no lo dice: pudo caer al río.', { luz: [0] }],
-      ['El texto solo dice que llegó empapada.', { luz: [0], sello: { 0: 'dicho' } }],
-      ['Uno piensa: «El sauce cura». El texto tampoco lo dice.', { luz: [2] }],
-      ['Dice que el tío lo usa, por tradición.', { luz: [2, 3], sello: { 3: 'dicho' } }],
-      ['Que alguien haga algo no prueba que funcione.', {}],
-      ['Advertir, pedir o creer no es asegurar.', {}],
-    ], 'Que alguien lo haga, lo crea o lo pida no es que el texto lo afirme.'),
-    xpHaz('hoja', 'Subraya la única opción que el texto **dice**: «Rosa le reza a la luna para que crezca su huerta».', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [3], paras: [['La luna hace crecer las plantas.'], ['La huerta de Rosa está creciendo.'], ['Rosa no usa abono.'], ['Rosa le pide algo a la luna.']], pista: 'Esa llena un hueco. El texto solo cuenta lo que hace Rosa y para qué.' }, 'El texto cuenta lo que hace Rosa, no que funcione.')],
-  ['En otro lugar o en ninguno',
-    xpMira('hoja', 'Tercera idea: antes de decir «no está», **se busca** en todo el texto.', { letras: ['1', '2', 'a', 'b', 'c'], paras: [['El taller abrió en una cochera.'], ['Hoy ocupa una bodega y tiene seis mesas.'], ['empezó en una cochera'], ['tiene seis mesas'], ['vende por internet']] }, [
-      ['«Según el párrafo 2, se dice todo, EXCEPTO».', { luz: [1] }],
-      ['Las seis mesas están ahí: se descarta.', { luz: [1, 3], tacha: [3] }],
-      ['La cochera está, pero en el párrafo 1.', { luz: [0, 2], nota: { 2: 'en otro' } }],
-      ['Vender por internet no está en ninguno.', { luz: [4], nota: { 4: 'en ninguno' } }],
-      ['Las dos quedan fuera del párrafo 2, por razones distintas.', { luz: [2, 4] }],
-      ['Para entender una palabra como «ninguno», se busca a quién apunta.', {}],
-    ], 'Está aquí, está en otro lado o no está: se decide buscando, no recordando.'),
-    xpHaz('hoja', 'Pon al margen dónde está cada opción. Párrafo 1: «Es un pan de yuca». Párrafo 2: «Se hornea en hojas».', { modo: 'margen', letras: ['A', 'B', 'C'], rotulos: ['en ninguno', 'en el 1', 'en el 2'], meta: [2, 0, 1], paras: [['Se cocina envuelto.'], ['Se come con queso.'], ['Se hace con yuca.']], pista: 'Alguno no va ahí. Busca cada opción en los dos párrafos del enunciado.' }, 'Buscar antes de descartar.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', 'Texto: «Dos alumnos cambiaron de mesa y dicen que piensan quedarse». Subraya lo que **sí** se puede afirmar.', { modo: 'toca', letras: ['A', 'B', 'C', 'D'], meta: [1], paras: [['Sus notas mejoraron.'], ['Quieren seguir en la mesa nueva.'], ['La mesa vieja era incómoda.'], ['El profesor los movió.']], pista: 'Para aceptar esa tendrías que agregar algo que el texto no dice.' }, 'Solo lo leído: lo demás lo puso uno.')],
-], 'Pregunta siempre: ¿dónde lo dice? Lo que solo suena bien se queda afuera.');
-
-xpLec('pu-ie-4', [
-  ['Cada idea tiene dueño',
-    xpMira('hoja', 'Empecemos por la idea: en un texto hablan **varias voces**, y cada idea tiene dueño.', { paras: [['Según la entrenadora, faltó descanso.'], ['«Nos sobró confianza», dijo el capitán.'], ['A mi juicio, las dos cosas son ciertas.']] }, [
-      ['Tres ideas sobre el mismo partido. ¿De quién es cada una?', {}],
-      ['«Según la entrenadora»: la idea es de ella.', { luz: [0], nota: { 0: 'la entrenadora' } }],
-      ['Comillas y «dijo»: son las palabras exactas del capitán.', { luz: [1], nota: { 1: 'el capitán' } }],
-      ['«A mi juicio»: habla quien escribe, el autor.', { luz: [2], nota: { 2: 'el autor' } }],
-      ['Otras marcas: sostiene, afirma, reconoce, a mi modo de ver.', {}],
-    ], '«Según», las comillas y verbos como «sostiene» dicen de quién es la idea; «a mi juicio», que es del autor.'),
-    xpHaz('hoja', 'Pon al margen de quién es cada idea.', { modo: 'margen', rotulos: ['el autor', 'la bióloga', 'el alcalde'], meta: [1, 2, 0], paras: [['El humedal se seca, sostiene la bióloga Paz.'], ['«Hay otras prioridades», respondió el alcalde.'], ['A mi modo de ver, sin agua no hay ninguna.']], pista: 'Alguno no va ahí. Busca el verbo o la marca junto a cada idea.' }, 'La marca manda: sin ella, la idea sería del autor.')],
-  ['La trampa de la voz',
-    xpMira('hoja', 'Segunda idea: el examen pone en boca de uno lo que dijo **otro**.', { letras: ['1', '2', 'a', 'b'], paras: [['Ruiz afirma que el tren es caro.'], ['Creo, en cambio, que es caro no tenerlo.'], ['El autor dice que el tren es caro.'], ['Ruiz dice que el tren es caro.']] }, [
-      ['Dos voces: la de Ruiz y la de quien escribe.', { luz: [0, 1] }],
-      ['La opción a: la idea está en el texto…', { luz: [0, 2] }],
-      ['…pero no es del autor. Es falsa, aunque suene conocida.', { luz: [2], tacha: [2] }],
-      ['La opción b le da la idea a su dueño.', { luz: [0, 3], nota: { 3: 'bien atribuida' } }],
-      ['«Creo» es del autor: él piensa otra cosa.', { luz: [1] }],
-      ['Por eso se revisan dos cosas: qué se dice y quién.', {}],
-    ], 'No basta con que la idea esté: tiene que ser de quien dice la opción.'),
-    xpHaz('hoja', 'Subraya la oración que podrías atribuir al **autor**.', { modo: 'toca', meta: [2], paras: [['Los taxistas alegan que perderán pasajeros.', 'Según un informe, hay menos trancones.'], ['Pienso que la ciudad gana tiempo para todos.', '«Ya era hora», comentó una ciclista.']], pista: 'Esa es de otra voz: mira «alegan», «según» o las comillas.' }, '«Pienso», «creo» y «a mi juicio» son del autor.')],
-  ['Quién va antes y quién después',
-    xpMira('hoja', 'Tercera idea: las **fechas** y las palabras que retoman ordenan lo que pasó.', { paras: [['En 2010 abrió la panadería.'], ['Dos años después llegó Luis,', 'el panadero de las trenzas.'], ['En 2015, Luis abrió la suya,', 'porque ya sabía el oficio.']] }, [
-      ['Una fecha escrita es el punto de partida.', { luz: [0], nota: { 0: '2010' } }],
-      ['«Dos años después» también es una fecha: 2012.', { luz: [1], nota: { 1: '2012' } }],
-      ['Si un párrafo nombra a Luis como conocido, va después de presentarlo.', { luz: [2, 3] }],
-      ['«Porque» dice qué trajo qué: es una cadena.', { luz: [3, 4], nota: { 2: '2015' } }],
-      ['Primero aprende, después abre. La causa va antes.', { luz: [1, 3] }],
-      ['Los dos puntos aclaran en qué consiste algo.', {}],
-    ], 'Cuenta desde la fecha escrita; quien se menciona como conocido ya apareció; la causa va antes.'),
-    xpHaz('hoja', 'Pon al margen el año de cada hecho.', { modo: 'margen', rotulos: ['2020', '2018', '2021'], meta: [1, 0, 2], paras: [['En 2018 se fundó el coro.'], ['Dos años después grabó un disco.'], ['Al año siguiente salió de gira.']], pista: 'Alguno no va ahí. Cuenta desde 2018, paso a paso.' }, '«Al año siguiente» se cuenta desde lo último que se dijo.')],
-  ['Ahora sí, un problema',
-    xpHaz('hoja', '«Según **la vecina**…» Subraya lo que dice ella y nadie más.', { modo: 'toca', meta: [3], paras: [['El parque estuvo cerrado un año.', 'La alcaldía asegura que fue por seguridad.'], ['«Fue por abandono», cuenta doña Luz, la vecina.', 'Según ella, los columpios llevaban meses rotos.'], ['Quizá las dos cosas sean ciertas.']], quietos: [2], pista: 'Esa es de otra voz. Busca a quién apunta «ella».' }, '«Según ella» retoma a la persona que se acaba de nombrar.')],
-], 'Qué se dice, quién lo dice y cuándo pasó: las tres cosas se revisan.');

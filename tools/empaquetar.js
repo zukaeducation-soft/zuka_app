@@ -30,6 +30,9 @@ const LISTA = `${DIR}/lista.js`;
 // Si falta uno, tests/paquetes.test.js lo dice: los datos de los cursos dejarían de ser los mismos.
 const EN_ARRANQUE = new Set(['js/games/kit.js', 'js/games/formula.js', 'js/games/arma-la-cuenta.js', 'js/games/explora-kit.js',
   'js/games/logica-kit.js', 'js/games/figura-kit.js', 'js/explora.js', 'js/explora-mate.js', 'js/explora-escenas.js']);
+// Listas que nombran lecciones entre comillas sin usar su código (js/explora-voces.js: qué lecciones tienen voz). Si se
+// contaran como dependencias, arrastrarían al común las explicaciones de esas lecciones (pasó con 30 de Ciencias, 2026-12-05).
+const SIN_DEPENDENCIAS = new Set(['js/explora-voces.js']);
 const esDiferido = f => (f.startsWith('js/games/') || /^js\/explora/.test(f)) && !EN_ARRANQUE.has(f);
 
 // DATOS DE LOS CURSOS (spec 2026-11-30-datos-por-curso). El contenido tampoco va en el arranque. En su lugar va un
@@ -192,6 +195,7 @@ function plan() {
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const deps = Object.fromEntries(dif.map(f => [f, new Set()]));
   for (const f of dif) {
+    if (SIN_DEPENDENCIAS.has(f)) continue;   // nombra lecciones entre comillas, pero no usa nada de nadie
     const t = txt[f];
     for (const n in decl) if (decl[n] !== f && new RegExp(`(^|[^\\w$.])${esc(n)}(?![\\w$])`).test(t)) deps[f].add(decl[n]);
     for (const a in apo) {
