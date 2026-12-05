@@ -205,6 +205,43 @@ test('las prácticas de la explicación nombran juegos que la lección tiene', (
   }
 });
 
+// Evaluaciones y gimnasio (segunda entrega): también con los juegos del mundo, con datos que no son los de la lección.
+const MUNDOS = T.ciencias.map(([w]) => w).filter(w => w.startsWith(SOLO.replace(/-$/, '')) || !SOLO);
+const GYM = get(ctx, 'GYM_RETOS');
+const corto = w => w.replace('icf-cn-', '');
+const unidad = w => C.units.find(u => (u.world || u.id) === w);
+const firma = e => { const { autoDemo, ...p } = e.params || {}; return `${e.game}|${JSON.stringify(p)}`; };
+const usosLeccion = w => unidad(w).lessons.flatMap(todo).map(firma);
+
+test('cada evaluación de Ciencias usa juegos de su mundo, sin repetir, con datos nuevos, y conserva sus preguntas A–D', () => {
+  for (const w of MUNDOS) {
+    const u = unidad(w), items = u.exam.items, ya = new Set(usosLeccion(w)), vistos = new Set();
+    const juegosEx = items.filter(it => it.ex.game !== 'opcion-examen');
+    assert.ok(items.some(it => it.ex.game === 'opcion-examen'), `${w}: sin pregunta A–D`);
+    for (const it of juegosEx) {
+      const g = it.ex.game;
+      assert.ok(MANO(g) && g.startsWith(corto(w) + '-'), `${w}: «${g}» no es un juego de manipulación del mundo`);
+      assert.ok(!vistos.has(g), `${w}: «${g}» se repite en la evaluación`); vistos.add(g);
+      assert.ok(!ya.has(firma(it.ex)), `${w}: «${g}» trae los mismos datos de la lección`);
+      assert.ok(it.review && it.ex.hint && it.ex.hint.length > 30, `${w}: «${g}» sin repaso o sin pista`);
+    }
+    for (const l of u.lessons) assert.ok(juegosEx.some(it => it.lesson === l.id), `${w}: ${l.id} sin juego en la evaluación`);
+  }
+});
+
+test('cada reto del gimnasio de Ciencias se juega con juegos del mundo, con datos nuevos', () => {
+  for (const w of MUNDOS) {
+    const retos = GYM.filter(r => r.after.some(a => a.startsWith(w + '-'))), ya = new Set(usosLeccion(w));
+    assert.ok(retos.some(r => r.level === 2) && retos.some(r => r.level === 3), `${w}: falta Fuerza o Élite`);
+    for (const r of retos) for (const s of r.steps) {
+      const g = s.ex.game;
+      assert.ok(MANO(g) && g.startsWith(corto(w) + '-'), `${r.id}: «${g}» no es un juego de manipulación del mundo`);
+      assert.ok(!ya.has(firma(s.ex)), `${r.id}: «${g}» trae los mismos datos de la lección`);
+      assert.ok(s.hints?.length >= 2 && s.note, `${r.id}: «${s.title}» sin pistas o sin nota`);
+    }
+  }
+});
+
 test('todas las lecciones de Ciencias están rehechas', { skip: !!SOLO }, () => {
   assert.equal(REHECHAS.join(), RUTA.join());
 });

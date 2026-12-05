@@ -182,6 +182,9 @@ function plan() {
   });
   const explora = corre("typeof EXPLORA === 'undefined' ? [] : Object.keys(EXPLORA)").filter(id => leccion[id]);
   for (const f of dif) for (const a of aporta[f] || []) { const m = a.match(/^(?:EXPLORA|XP_PASOS|XP_DETALLE|XP_SUMA|XP_CAMBIA)\.(.+)$/); if (m && leccion[m[1]]) de[f].add(leccion[m[1]]); }
+  // xpSuma('<lección>', …) añade pasos a una lección que quizá ya tenía entrada en XP_SUMA (no aparece como clave nueva):
+  // ese archivo también es del curso de la lección. Sin esto quedaba sin curso y arrastraba al común lo que nombra.
+  for (const f of dif) for (const m of txt[f].matchAll(/\bxp(?:Suma|Cambia|Detalla|Amplia)\(\s*'([\w-]+)'/g)) if (leccion[m[1]]) de[f].add(leccion[m[1]]);
   for (const [after, juegos] of corre("typeof GYM_RETOS === 'undefined' ? [] : GYM_RETOS.map(r => [r.after, r.steps.map(s => s.ex && s.ex.game).filter(Boolean)])")) {
     for (const id of after) for (const g of juegos) if (leccion[id] && de[dueño[g]]) de[dueño[g]].add(leccion[id]);
   }

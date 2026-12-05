@@ -17,7 +17,8 @@ const U = C.units.find(u => u.world === 'icf-cn-organelos');
 const IDS = [1, 2, 3, 4].map(i => `icf-cn-organelos-${i}`);
 const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const retos = () => get(ctx, 'GYM_RETOS').filter(r => /^gym-i-og-/.test(r.id));
-const usos = () => [...U.lessons.flatMap(todo), ...U.exam.items.map(i => i.ex), ...retos().flatMap(r => r.steps.map(s => s.ex))].filter(e => e.game.startsWith('og-'));
+// Desde el 2026-12-05 la evaluación y el gimnasio también se juegan con los juegos `organelos-` (con datos nuevos).
+const usos = () => [...U.exam.items.map(i => i.ex), ...retos().flatMap(r => r.steps.map(s => s.ex))].filter(e => e.game.startsWith('organelos-'));
 const malo = s => /NaN|undefined|Infinity|(width|height|r|rx|ry)="-/.test(s);
 
 test('el mundo va entre la célula y las reacciones, con cuatro lecciones, lámina y evaluación', () => {
@@ -66,9 +67,9 @@ const posiciones = (g, p) => g.manijas(p).reduce((out, m) => {
   return out;
 }, [g.ini(p)]);
 
-test('juegos og- que siguen en la evaluación y el gimnasio: doce, puros, con guía, una sola respuesta y sin números rotos', () => {
+test('juegos de la evaluación y el gimnasio: catorce organelos-, puros, con guía, una sola respuesta y sin números rotos', () => {
   const l = usos();
-  assert.equal(new Set(l.map(e => e.game)).size, 12);
+  assert.equal(new Set(l.map(e => e.game)).size, 14);
   for (const e of l) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
     assert.ok(g.xp && GUIDES[e.game], `${e.game} sin guía`);
@@ -82,12 +83,12 @@ test('juegos og- que siguen en la evaluación y el gimnasio: doce, puros, con gu
       for (const v of pos.filter(v => !g.grade(v, p).ok).slice(0, 80)) assert.ok(g.aviso(v, p)?.length > 12 && !/undefined|NaN/.test(g.aviso(v, p)), `${e.game}: aviso`);
       assert.ok(!/undefined|NaN/.test(g.bien(s, p)), e.game);
     }
-    if (g.rotula) {
-      for (const f of [0, 1]) assert.ok(!malo(g.fondo(XPK, p, f)), e.game);
-      assert.ok(!/undefined/.test(g.aviso({ q: p.metas.map((_, i) => [p.fichas.at(-1 - i)]) }, p)), e.game);
+    if (g.ensayo) for (const v of [g.ini(p).v, s.v]) {
+      for (const t of [0, 0.5, 1]) assert.ok(!malo(g.dib(v, XPK, p, t)), `${e.game} ${t}`);
+      assert.ok(!/undefined|NaN/.test(g.resultado(v, p)), e.game);
     }
-    if (g.tiros) for (const t of p.tiros) {
-      const o = g.perilla(t, p), m = g.meta(t, p);
+    if (g.suelta) for (const t of p.tiros) {
+      const o = g.asa(t, p), m = g.meta(t, p);
       assert.ok(Number.isInteger(m) && m > o.min && m < o.max, `${e.game}: la meta no es el tope (${t.q})`);
       for (let v = o.min; v <= o.max; v++) {
         assert.ok(!malo(g.dib(t, v, XPK, p, 1)), `${e.game} ${v}`);
@@ -114,37 +115,23 @@ test('ningún juego dice la respuesta mientras se responde', () => {
     if (!g.figura) continue;
     const antes = g.dib(g.solve(p), XPK, p, 0);
     assert.ok(!/✓|✗|así queda|así respira|se detiene:|completo|C \d+ · P/.test(antes), `${e.game}: ${antes.slice(0, 80)}`);
-    if (e.game === 'og-corredor') assert.ok(!/ × /.test(antes));
-    if (e.game === 'og-caben') assert.ok(!/ × /.test(antes) && antes.includes('en la mano'));
   }
 });
 
 test('las cuentas: lo que dicen los datos es lo que da la ciencia y la matemática', () => {
-  for (const e of usos()) {
-    const p = e.params, g = e.game;
-    if (g === 'og-caben') assert.equal(p.grande % p.chico, 0);
-    if (g === 'og-corredor') assert.equal(p.tabla.filter(([, r]) => r * p.min === p.total).length, 1);
-    if (g === 'og-mete') assert.equal(GAMES[g].solve(p).o, 6 * p.g);
-    if (g === 'og-sube-oxigeno' || g === 'og-burbujas') for (const t of p.tiros) {
-      const [a, op, b] = t.c.split(/ (\\cdot|\\div) /);
-      assert.equal(op === '\\cdot' ? a * b : a / b, t.r, t.q);
-    }
-    if (g === 'og-corta') for (const t of p.tiros) assert.equal(GAMES[g].meta(t, p), t.n / t.k - 1, t.q);
-    if (g === 'og-ecuacion' || g === 'og-ciclo') assert.equal(p.metas.join(), 'glucosa,oxígeno,CO₂,agua');
-    if (g === 'og-lampara') { const s = GAMES[g].solve(p); assert.equal(s[['a', 'b', 'c'][p.cuentas.indexOf(Math.max(...p.cuentas))]], 1, 'más burbujas, más cerca'); }
-  }
-  // Las lecciones usan desde el 2026-12-04 los juegos `organelos-` de js/games/cn-organelos.js (los revisa tests/cn-hilo.test.js).
-  const lec = g => U.lessons.flatMap(todo).find(e => e.game === `organelos-${g}`).params;
-  let p = lec('escala-micras'); assert.equal(p.g % p.kb, 0); assert.ok(p.g * p.kc < p.max);
-  for (const t of lec('fila-caben').tiros) assert.equal(t.W % t.b, 0, t.q);
-  p = lec('pista-oxigeno'); const c = (p.b[1] * p.min - p.total) / (p.b[1] - p.a[1]); assert.ok(Number.isInteger(c) && c > 0 && c < p.min);
-  assert.equal(lec('regla-seis').co2 % 6, 0);
-  for (const t of lec('bomba-oxigeno').tiros) assert.ok(t.g != null || t.o % 6 === 0, t.q);
-  p = lec('frasco-equilibrio'); assert.ok(p.da !== p.gasta && p.da <= p.max && p.gasta <= p.max);
-  p = lec('reserva-almidon'); assert.ok(p.fab > p.resp && p.r0 + p.dias.filter(Boolean).length * (p.fab - p.resp) <= p.max);
-  p = lec('lampara-ritmo'); for (const t of p.tiros) assert.equal(p.tabla.filter(q => q * t.min === t.total).length, 1, t.q);
-  p = lec('sirve-plato'); assert.equal([0, 1, 2].map(j => p.com.reduce((a, q, i) => a + q.da[j] * p.va[i], 0)).join(), p.meta.join());
-  for (const t of lec('enzima-cortes').tiros) assert.equal((t.n - 1) % t.v, 0, t.q);
+  // Las lecciones usan desde el 2026-12-04 los juegos `organelos-` de js/games/cn-organelos.js (los revisa tests/cn-hilo.test.js);
+  // la evaluación y el gimnasio, desde el 2026-12-05, con otros datos: se revisan todos los usos.
+  const cada = g => [...U.lessons.flatMap(todo), ...usos()].filter(e => e.game === `organelos-${g}`).map(e => e.params);
+  for (const p of cada('escala-micras')) { assert.equal(p.g % p.kb, 0); assert.ok(p.g * p.kc < p.max); }
+  for (const p of cada('fila-caben')) for (const t of p.tiros) assert.equal(t.W % t.b, 0, t.q);
+  for (const p of cada('pista-oxigeno')) { const c = (p.b[1] * p.min - p.total) / (p.b[1] - p.a[1]); assert.ok(Number.isInteger(c) && c > 0 && c < p.min); }
+  for (const p of cada('regla-seis')) assert.equal(p.co2 % 6, 0);
+  for (const p of cada('bomba-oxigeno')) for (const t of p.tiros) assert.ok(t.g != null || t.o % 6 === 0, t.q);
+  for (const p of cada('frasco-equilibrio')) assert.ok(p.da !== p.gasta && p.da <= p.max && p.gasta <= p.max);
+  for (const p of cada('reserva-almidon')) assert.ok(p.fab > p.resp && p.r0 + p.dias.filter(Boolean).length * (p.fab - p.resp) <= p.max);
+  for (const p of cada('lampara-ritmo')) for (const t of p.tiros) assert.equal(p.tabla.filter(q => q * t.min === t.total).length, 1, t.q);
+  for (const p of cada('sirve-plato')) assert.equal([0, 1, 2].map(j => p.com.reduce((a, q, i) => a + q.da[j] * p.va[i], 0)).join(), p.meta.join());
+  for (const p of cada('enzima-cortes')) for (const t of p.tiros) assert.equal((t.n - 1) % t.v, 0, t.q);
 });
 
 test('las lecciones: siete juegos organelos- cada una, ninguno repetido y ninguno og-', () => {

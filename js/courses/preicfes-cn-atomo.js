@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
 
-  const ATOMO = {
-    id: 'icf-atomo', title: 'La casa vacía de la materia',
-    ficha: { autor: 'Profesora de química', fuente: 'Guía de décimo grado', fecha: 'Febrero de 2026' },
-    paras: [
-      'Todo lo que tocas está hecho de átomos. Cada átomo tiene un núcleo diminuto, con protones, de carga positiva, y neutrones, sin carga. Alrededor se mueven los electrones, de carga negativa y casi dos mil veces más livianos que un protón. Si el núcleo fuera una canica en el centro de un estadio, los electrones andarían por las gradas. En medio no hay nada.',
-      'El número de protones se llama número atómico y decide qué elemento es: con 6 protones es carbono; con 7, nitrógeno. No importa lo demás. El número de masa suma protones y neutrones. Un átomo neutro tiene tantos electrones como protones.',
-      'Dos átomos del mismo elemento pueden tener distinto número de neutrones: son isótopos. El carbono 12 tiene 6 neutrones y el carbono 14 tiene 8. Químicamente se comportan casi igual. El carbono 14 es inestable: con el tiempo se transforma y emite radiación, y por eso sirve para calcular la edad de restos antiguos.',
-      'Un átomo que gana o pierde electrones se vuelve un ion. El sodio pierde uno con facilidad y queda con carga +1: 11 protones y 10 electrones. El cloro gana uno y queda con carga −1. Al formarse un ion cambian los electrones; el núcleo no, así que sigue siendo el mismo elemento.',
-      'La tabla periódica ordena los elementos por su número atómico. Las columnas son grupos: los elementos de un mismo grupo tienen igual número de electrones en su última capa y por eso se parecen. Las filas son periodos. Al bajar por un grupo, los átomos son más grandes, porque tienen más capas; al avanzar por un periodo, en general, son más pequeños, porque el núcleo atrae con más fuerza.',
-      'A la izquierda y en el centro están los metales, que tienden a perder electrones; a la derecha, los no metales, que tienden a ganarlos. Los gases nobles, en la última columna, tienen completa su última capa y casi no reaccionan. El modelo también ha cambiado: Dalton imaginó esferas; Thomson descubrió el electrón; Rutherford, el núcleo; Bohr propuso niveles de energía.',
-    ],
-  };
   const l1 = leccion('icf-cn-atomo-1', 'El átomo y la tabla periódica', guion(
     ['Tres partículas', 'Protones y neutrones en el núcleo; electrones alrededor.'],
     ['¿Qué elemento es?', 'Lo decide el número de protones. Isótopo: otros neutrones. Ion: otros electrones.'],
@@ -41,18 +29,6 @@ PI_MUNDOS.push((() => {
     opc('Dos elementos de un mismo grupo de la tabla se parecen químicamente porque tienen:', ['El mismo número de protones', 'El mismo número de capas', 'Los mismos electrones en la última capa', 'La misma masa'], 2, 'Los electrones de la última capa deciden cómo reaccionan.', 'Piensa qué comparten los de una columna.'),
   ]);
 
-  const ENLACE = {
-    id: 'icf-enlace', title: 'Cuatro polvos sin nombre',
-    ficha: { autor: 'Grupo de laboratorio', fuente: 'Bitácora de química', fecha: 'Marzo de 2026' },
-    paras: [
-      'Los átomos se unen porque juntos quedan más estables. La mayoría busca completar ocho electrones en su última capa. Hay tres maneras principales de lograrlo y cada una deja su huella en las propiedades de la sustancia.',
-      'En el enlace iónico, un metal le entrega electrones a un no metal. Quedan iones de cargas opuestas que se atraen y forman una red ordenada. Por eso las sales son duras, se funden a temperaturas altas y, disueltas o fundidas, conducen la electricidad: sus iones pueden moverse. Sólidas no la conducen, porque los iones están fijos.',
-      'En el enlace covalente, dos no metales comparten electrones. Si los comparten por igual, como en el oxígeno del aire, el enlace es apolar. Si uno atrae más, como el oxígeno en el agua, queda un lado un poco negativo y otro un poco positivo: es polar. Muchas sustancias covalentes se funden a temperaturas bajas y no conducen.',
-      'En el enlace metálico, los átomos sueltan sus electrones más externos, que se mueven por toda la pieza como un mar. Eso explica que los metales conduzcan bien la electricidad y el calor, y que se puedan doblar sin romperse.',
-      'El grupo recibió cuatro polvos o granos sin nombre y los probó. A se fundió a 801 °C, se disolvió en agua y su disolución encendió el bombillo. B se fundió a 186 °C, se disolvió y no lo encendió. C no se disolvió en agua, se fundió a 63 °C y no condujo. D no se disolvió, brillaba, y encendió el bombillo estando sólido.',
-      'Con la tabla de la profesora los identificaron: sal, azúcar, parafina y limadura de aluminio. Nadie los probó con la lengua. No fue solo por seguridad: las propiedades que se miden dicen más que el sabor. El color, en cambio, no ayudó: tres eran blancos y solo el enlace los distinguía.',
-    ],
-  };
   const l2 = leccion('icf-cn-atomo-2', 'Tipos de enlace', guion(
     ['Iónico', 'Un metal entrega electrones a un no metal: sales.'],
     ['Covalente', 'Dos no metales comparten: por igual (apolar) o no (polar).'],
@@ -81,23 +57,17 @@ PI_MUNDOS.push((() => {
     err('Alguien explica por qué se dobla un alambre de cobre.', ['El cobre tiene enlace metálico', 'Sus electrones forman un mar', 'Como sus iones están fijos, se rompe al doblarlo'], 2, ['Como el mar de electrones se acomoda, las capas se deslizan sin romperse', 'Como comparte electrones por parejas, se vuelve líquido', 'Como no tiene electrones, se estira'], 'El mar de electrones mantiene unida la pieza al deslizarse.', '¿Qué hace el mar de electrones cuando se mueve una capa?'),
     opc('Una sustancia no conduce sólida, se funde a 850 °C y, fundida, conduce. Su enlace es:', ['Iónico', 'Covalente apolar', 'Metálico', 'Covalente polar'], 0, 'Iones fijos en el sólido y móviles al fundirse: iónico.', 'Compara con lo que hace la sal.')]);
 
-  const FUEGO = {
-    id: 'icf-pirotecnia', title: 'Los colores de la pólvora',
-    paras: [
-      'Cada color de un fuego artificial viene de un metal: el sodio da amarillo; el cobre, verde azulado; el estroncio, rojo; el bario, verde.',
-      'Al calentarse, los electrones del átomo suben a niveles de mayor energía. Cuando regresan, sueltan esa energía en forma de luz.',
-      'Como cada elemento tiene sus propios niveles, cada uno emite sus propios colores: son como una huella digital. Así se sabe de qué están hechas las estrellas.',
-      'Los metales se usan en forma de sales, porque son más estables y fáciles de manejar que el metal puro. El sodio puro, por ejemplo, reacciona con violencia con el agua.',
-      'El helio se descubrió así: en 1868 se vio en la luz del Sol un color que no correspondía a ningún elemento conocido. Décadas después se encontró en la Tierra.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: FUEGO, ...p }, e, { hint: h });
   return mundo('icf-cn-atomo', 'Átomo y Enlaces', 'ciencias', [l1, l2], [
-    ['icf-cn-atomo-1', 'Cada elemento tiene sus propios niveles de energía.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué metal da el rojo?', [1]], ['¿Por qué se emite luz?', [2]], ['¿Cómo se descubrió el helio?', [5]]] }, 'El rojo está en el 1, la luz en el 2 y el helio en el 5.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-atomo-1', 'La luz emitida identifica al elemento.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['El sodio da amarillo.', 0], ['La luz de una estrella permite saber si tiene sodio.', 1], ['Con la luz se podría saber qué metal lleva un cohete.', 1], ['El bario es el metal más caro.', 2]] }, 'El sodio está escrito; la estrella y el cohete se deducen; el precio no.', 'Une los párrafos 1 y 3.')],
-    ['icf-cn-atomo-1', 'Los electrones suben y bajan de nivel.', opc('La luz de un fuego artificial se produce cuando los electrones:', ['Salen del núcleo', 'Regresan a un nivel de menor energía', 'Se vuelven protones', 'Se detienen'], 1, 'Al regresar sueltan energía en forma de luz.', 'Relee qué pasa cuando regresan.')],
-    ['icf-cn-atomo-2', 'Las sales son compuestos iónicos, más estables que el metal.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Un elemento se comporta distinto solo que unido a otros.', cards: [['El cloro es tóxico, pero en la sal se come', true], ['El sodio reacciona con agua, la sal no', true], ['El agua caliente se enfría', false], ['Un cable se dobla', false]] }, 'Cloro y sodio cambian al unirse; enfriarse y doblarse no cambian la sustancia.', 'Busca casos en que el elemento está solo y luego unido.')],
-    ['icf-cn-atomo-2', 'Metal con no metal: enlace iónico.', pl('intruso-excepto', 'La opción que no es razón para usar sales', { ask: 'Se usan sales en la pólvora por todo esto, EXCEPTO:', cards: [['Son más estables', [4]], ['Son más fáciles de manejar', [4]], ['El metal puro puede ser peligroso', [4]], ['Apagan los colores', null]] }, 'Las tres primeras están en el párrafo 4; los colores no se apagan.', 'Busca cada razón en el párrafo de las sales.')],
+    ['icf-cn-atomo-1', 'Un isótopo cambia los neutrones y un ion cambia los electrones; los protones dicen qué elemento es.', x('atomo-isotopo-ion', 'El oxígeno tiene **8** protones. El átomo del dibujo es oxígeno neutro, con número de masa **16**. Conviértelo en el ion óxido de **oxígeno 18**, con carga **2−**.', { nom: 'oxígeno', sim: 'O', p0: 8, n0: 8, e0: 8, masa: 18, carga: -2, min: { p: 3, n: 4, e: 4 } },
+      'Los protones no se tocan: siguen siendo 8. Neutrones: $18 - 8 = 10$. Carga $2-$: dos electrones más que protones, $8 + 2 = 10$ electrones.', 'El número de masa cuenta protones y neutrones juntos; la carga negativa dice cuántos electrones sobran frente a los protones.')],
+    ['icf-cn-atomo-1', 'El periodo cuenta las capas y el ion dice cuántos electrones le faltaban a la última para tener ocho.', x('atomo-casilla-tabla', 'Un fertilizante lleva un elemento cuyo átomo tiene **3 capas** de electrones y que, para completar la última, forma un ion de carga **2−**. Lleva el marcador a su casilla en la tabla.', { capas: 3, carga: -2 },
+      'Tres capas: periodo 3. Un ion $2-$ ganó dos electrones para llegar a ocho: tenía seis en la última capa, y eso es el grupo 16. Es el azufre.', 'La fila de la tabla dice cuántas capas tiene el átomo; la carga negativa, cuántos electrones le faltaban para tener ocho afuera.')],
+    ['icf-cn-atomo-1', 'Los electrones suben y bajan de nivel.', opc('La luz de un fuego artificial se produce cuando los electrones:', ['Salen del núcleo', 'Regresan a un nivel de menor energía', 'Se vuelven protones', 'Se detienen'], 1, 'Al regresar sueltan energía en forma de luz.', 'Piensa qué hace un electrón con la energía que le sobra cuando vuelve a un nivel más bajo.')],
+    ['icf-cn-atomo-2', 'La diferencia en cuánto jalan los dos átomos decide si el enlace es apolar, polar o iónico.', x('atomo-jala-par', 'La sal de mesa, el oxígeno del aire y el amoníaco: cada átomo trae escrito con cuánta fuerza **jala** los electrones del enlace. Deja cada par donde de verdad queda: en el **centro**, **corrido** hacia un átomo o **dentro** de él.', { pares: [{ a: 'Na', b: 'Cl', ja: 0.9, jb: 3.2 }, { a: 'O', b: 'O', ja: 3.4, jb: 3.4, ini: 1 }, { a: 'H', b: 'N', ja: 2.2, jb: 3.0 }] },
+      'Sodio y cloro: $3.2 - 0.9 = 2.3$, el cloro se queda con el electrón (iónico). Oxígeno con oxígeno: $3.4 - 3.4 = 0$, par al centro (apolar). Hidrógeno y nitrógeno: $3.0 - 2.2 = 0.8$, par corrido hacia el nitrógeno (polar).', 'Resta las dos fuerzas en cada pareja: sin diferencia nadie gana, con poca el par se corre y con mucha uno se queda con él.')],
+    ['icf-cn-atomo-2', 'Conduce lo que tiene cargas que se mueven: iones sueltos o un mar de electrones.', x('atomo-probador-bombillo', 'En el laboratorio hay sal **fundida** en un crisol, azúcar **en grano**, alcohol **puro** y una lámina de **aluminio**. Predice con cuáles **enciende** el bombillo: sube la ficha a «sí» donde creas que enciende y lanza el probador.', { muestras: [{ n: ['sal', 'fundida'], tipo: 'ion', est: 'liq' }, { n: ['azúcar', 'en grano'], tipo: 'mol', est: 'solido' }, { n: ['alcohol', 'puro'], tipo: 'mol', est: 'liq' }, { n: ['lámina de', 'aluminio'], tipo: 'metal', est: 'solido' }],
+      bien: 'La sal fundida tiene iones que se mueven y el aluminio, un mar de electrones: conducen. El azúcar y el alcohol están hechos de moléculas sin carga, sólidas o líquidas.' },
+      'Enciende con la sal fundida (al fundirse, sus iones quedan libres) y con el aluminio (electrones libres). El azúcar y el alcohol son moleculares: no tienen cargas que se muevan, ni sólidos ni líquidos.', 'Para que pase corriente tiene que haber cargas libres. Pregúntate en cada muestra si tiene iones o electrones, y si se pueden mover.')],
     ['icf-cn-atomo-2', 'En una sal, el metal entrega electrones.', opc('En el cloruro de estroncio, el estroncio (metal) y el cloro (no metal) se unen porque:', ['Comparten electrones por igual', 'Sueltan un mar de electrones', 'No tienen electrones', 'El metal entrega electrones al no metal'], 3, 'Metal con no metal: enlace iónico.', 'Pregunta qué hace un metal frente a un no metal.')],
   ]);
 })());

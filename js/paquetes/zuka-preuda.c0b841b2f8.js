@@ -2725,6 +2725,77 @@ GAMES['maquina-regla'] = (() => {
   return Object.assign(game, { answer });
 })();
 ;
+//#archivo js/games/grafica-kit.js
+// Kit de las gráficas (Preuniversitario, mundo «Tablas y gráficas»; spec 2026-11-18-preuda-razonamiento-completo): ejes con
+// rayas de escala y barras, para los juegos de leer, armar y comparar datos.
+// GRAF.axes(p, C, b, lo, hi, step) → Y(v)   dibuja la escala de lo a hi con una raya cada step
+// GRAF.bars(p, C, b, vals, labs, Y, o) → columnas [{ x, w, cx }]   o = { col(i), lo (piso), hl: [índices resaltados] }
+// GRAF.colAt(cols, x) → índice de la columna bajo x (o −1)
+const GRAF = (() => {
+  function axes(p, C, b, lo, hi, step) {
+    const Y = v => b.y + b.h - (v - lo) / (hi - lo) * b.h;
+    for (let v = lo; v <= hi + 1e-9; v += step) {
+      const y = Y(v);
+      p.stroke(RK.al(p, C.line, v === lo ? 220 : 90)); p.strokeWeight(1); p.line(b.x, y, b.x + b.w, y);
+      TK.label(p, C, String(Math.round(v * 100) / 100), b.x - 14, y, C.mute, 9, 26);
+    }
+    p.stroke(C.line); p.line(b.x, b.y, b.x, b.y + b.h);
+    return Y;
+  }
+  function bars(p, C, b, vals, labs, Y, o = {}) {
+    const n = vals.length, w = b.w / n, lo = o.lo ?? 0;
+    return vals.map((v, i) => {
+      const x = b.x + i * w + w * 0.18, bw = w * 0.64, top = Y(Math.max(v, lo)), hl = o.hl?.includes(i);
+      p.noStroke(); p.fill(o.col ? o.col(i) : hl ? C.brand : C.sky); p.rect(x, top, bw, Y(lo) - top, 3, 3, 0, 0);
+      if (labs) TK.label(p, C, labs[i], x + bw / 2, b.y + b.h + 13, hl ? C.brand : C.ink, 10, w);
+      return { x, w: bw, cx: x + bw / 2, top };
+    });
+  }
+  const colAt = (cols, x) => cols.findIndex(c => x >= c.x - 8 && x <= c.x + c.w + 8);
+  return { axes, bars, colAt };
+})();
+;
+//#archivo js/games/lee-barras.js
+// Leer una gráfica de barras (Preuniversitario, pu-gr-1 y pu-gr-3; spec 2026-11-18-preuda-razonamiento-completo): la escala
+// manda. Se ve una gráfica de barras (a veces con el eje que no empieza en cero) y una pregunta (el valor de una barra, la
+// diferencia entre dos o el total). Se desliza el marcador de abajo hasta la respuesta; las barras de la pregunta se resaltan.
+// params = { rounds: [{ bars: [[rótulo, valor]], lo, hi, step, q: 'val' | 'diff' | 'sum', a, b?, max, tstep }] }
+// state = { rounds: [{ i }] }   (respuesta = i · tstep)
+GAMES['lee-barras'] = (() => {
+  const ans = r => { const v = r.bars.map(b => b[1]); return r.q === 'sum' ? v.reduce((a, c) => a + c, 0) : r.q === 'diff' ? Math.abs(v[r.a] - v[r.b]) : v[r.a]; };
+  const n = r => Math.round(r.max / r.tstep) + 1;
+  let ok = (s, r) => s.i * r.tstep === ans(r);
+  const ask = r => (r.q === 'sum' ? '¿Cuánto suman todas las barras?' : r.q === 'diff' ? `¿Cuánto más tiene ${r.bars[r.a][0]} que ${r.bars[r.b][0]}?` : `¿Cuánto tiene ${r.bars[r.a][0]}?`);
+  ok = velo(ok);
+  const game = roundsGame({
+    aspect: 1.25,
+    init: r => ({ i: ans(r) === 0 ? 1 : 0 }),
+    ok,
+    solution: r => `${ans(r)}`,
+    prompt: ask,
+    foot: () => 'Desliza el marcador hasta la respuesta',
+    layout(G) { G.b = { x: 44, y: 96, w: G.W - 60, h: G.H - 266 }; G.tY = G.H - 104; G.fb = { x: 12, y: G.H - 66, w: G.W - 24, h: 44 }; },
+    enter(G) { G.grab = false; },
+    draw(G) {
+      const { p, C, r } = G, s = G.locked && !ok(G.s, r) ? { i: ans(r) / r.tstep } : G.s, good = ok(s, r), lo = r.lo ?? 0;
+      const Y = GRAF.axes(p, C, G.b, lo, r.hi, r.step);
+      const hl = r.q === 'sum' ? r.bars.map((_, i) => i) : r.q === 'diff' ? [r.a, r.b] : [r.a];
+      GRAF.bars(p, C, G.b, r.bars.map(b => b[1]), r.bars.map(b => b[0]), Y, { lo, hl });
+      if (lo > 0) TK.label(p, C, `el eje empieza en ${lo}`, G.b.x + G.b.w / 2, G.b.y + G.b.h + 30, C.coral, 9, G.b.w);
+      const N = n(r);
+      G.X = RK.track(p, C, 30, G.W - 30, G.tY, N, s.i, k => (k % Math.ceil(N / 6) === 0 ? String(k * r.tstep) : null), good ? C.ok : C.brand);
+      RK.strip(p, C, G.fb, `$${s.i * r.tstep}$`, { kicker: good ? 'lectura correcta' : 'tu respuesta', col: G.locked || good ? C.ok : C.brand, size: 18 });
+    },
+    press(G, x, y) { if (Math.abs(y - G.tY) > 28) return false; G.grab = true; game.move(G, x); return true; },
+    drag(G, x) { if (!G.grab) return false; game.move(G, x); return true; },
+    release(G) { G.grab = false; },
+    demo: G => ({ from: { x: G.X(G.s.i), y: G.tY }, to: { x: G.X(G.s.i) + 60, y: G.tY }, text: 'Desliza el marcador', ty: G.tY - 30 }),
+    peek: G => ({ tY: G.tY }),
+  });
+  game.move = (G, x) => { const i = RK.pick(x, 30, G.W - 30, n(G.r)); if (i !== G.s.i || !G.touched[G.cur]) { G.s.i = i; G.touch(); } };
+  return Object.assign(game, { answer: r => ({ i: ans(r) / r.tstep }) });
+})();
+;
 //#archivo js/games/mayor-subida.js
 // El tramo que más sube (Preuniversitario, pu-gr-1; spec 2026-11-18-preuda-razonamiento-completo): una gráfica de línea en el
 // tiempo. Se arrastra la franja de lupa sobre un tramo (de un punto al siguiente) y el juego dice cuánto cambió ahí, en

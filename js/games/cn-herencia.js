@@ -241,6 +241,7 @@ const CNHER = (() => {
 
   // La fábrica de gametos: tantas mitosis seguidas y, al final, meiosis o no. Las células se dividen de verdad.
   const fab = (v, p, k) => { const m = ri(v.m, 0, 4), e = ri(v.e, 0, 1), S = m + 2 * e, q = k == null ? S : Math.min(S, k); return { m, e, S, n: 2 ** Math.min(q, m) * (q > m ? 2 ** (q - m) : 1), c: q > m ? p.n / 2 : p.n, fin: q >= S }; };
+  const mitosisDe = p => Math.round(Math.log2(p.meta / 4));   // mitosis antes de la meiosis para llegar a p.meta gametos
   XG.ensayo('herencia-fabrica-gametos', {
     guia: [['drag', 'Escoge cuántas mitosis seguidas y si al final hay meiosis; toca ▶ y mira dividirse las células.', AHI]],
     pie: 'Programa las divisiones y lánzalas.', alto: () => 236, ms: 2600,
@@ -249,9 +250,9 @@ const CNHER = (() => {
     asas: () => [stop('m', 100, 40, 182, 5), stop('e', 100, 40, 214, 2)],
     logra: (v, p) => { const r = fab(v, p); return r.e === 1 && r.n === p.meta; },
     resultado: (v, p) => { const r = fab(v, p); return `Salieron ${r.n} células con ${r.c} cromosomas cada una: ${r.e ? 'son gametos' : 'no son gametos, son copias de la primera'}.`; },
-    sol: () => ({ m: 1, e: 1 }), texto: () => 'una mitosis y, al final, meiosis',
+    sol: p => ({ m: mitosisDe(p), e: 1 }), texto: p => (mitosisDe(p) === 1 ? 'una mitosis y, al final, meiosis' : `${mitosisDe(p)} mitosis seguidas y, al final, meiosis`),
     aviso: () => 'Solo la meiosis hace gametos, y de cada célula saca cuatro. Calcula cuántas células deben entrar a la meiosis y llega a ese número con mitosis.',
-    bien: (v, p) => `Una mitosis deja 2 células de ${p.n}; cada una hace meiosis y da 4 gametos de ${p.n / 2}: 2 × 4 = 8 gametos.`,
+    bien: (v, p) => { const m = mitosisDe(p), c = 2 ** m; return m === 1 ? `Una mitosis deja 2 células de ${p.n}; cada una hace meiosis y da 4 gametos de ${p.n / 2}: 2 × 4 = 8 gametos.` : `${m} mitosis seguidas dejan ${c} células de ${p.n}; cada una hace meiosis y da 4 gametos de ${p.n / 2}: ${c} × 4 = ${c * 4} gametos.`; },
     lee: (v, p) => { const r = fab(v, p); return `$2^{${r.m}}${r.e ? ' \\cdot 4' : ''} = ${r.n}$ células de ${r.c} cromosomas`; },
     dib(v, K, p, t, mem) {
       const r0 = fab(v, p), r = t > 0 ? fab(v, p, t >= 1 ? r0.S : Math.floor(t * r0.S + 1e-6)) : fab(v, p, 0);

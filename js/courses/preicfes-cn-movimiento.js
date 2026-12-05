@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
 
-  const CARRO = {
-    id: 'icf-carrito', title: 'Dos carritos y un cronómetro',
-    ficha: { autor: 'Curso de física de grado once', fuente: 'Bitácora de laboratorio', fecha: 'Marzo de 2026' },
-    paras: [
-      'Para describir un movimiento hay que decir desde dónde se mide, en qué lugar está el objeto y en qué momento. La posición es ese lugar; la velocidad dice cuánto cambia la posición en cada segundo, y hacia dónde; la aceleración, cuánto cambia la velocidad en cada segundo.',
-      'El curso soltó dos carritos sobre rieles y anotó su posición cada segundo. El carrito A, movido por un motor, estuvo en 0, 20, 40, 60 y 80 centímetros. El carrito B, que bajaba por una rampa, en 0, 5, 20, 45 y 80.',
-      'Los dos llegaron a los 80 centímetros en cuatro segundos, así que su velocidad media fue la misma: 20 centímetros por segundo. Sin embargo, no se movieron igual. A recorrió 20 centímetros en cada segundo: su velocidad fue constante. B recorrió 5, luego 15, luego 25 y luego 35: cada segundo avanzó 10 más que en el anterior, es decir, su velocidad aumentó siempre en la misma cantidad.',
-      'Al dibujar la posición contra el tiempo, la gráfica de A es una recta; la de B, una curva que se empina. En la gráfica de A la inclinación es la velocidad: si fuera más empinada, A sería más rápido. Un tramo horizontal significaría que está quieto, no que va por un camino plano.',
-      'Un estudiante afirmó que, como las dos gráficas se cruzan a los cuatro segundos, en ese momento iban a la misma velocidad. Su compañera lo corrigió: el cruce solo dice que están en el mismo lugar. En ese instante, la curva de B es más empinada; B iba más rápido.',
-      'Para terminar, pusieron a A en sentido contrario. La posición pasó de 80 a 0 en cuatro segundos, y la velocidad fue de −20 centímetros por segundo. El signo menos no significa que vaya más despacio: indica el sentido.',
-    ],
-  };
   const l1 = leccion('icf-cn-movimiento-1', 'Posición, velocidad y aceleración', guion(
     ['Tres preguntas', 'Posición: dónde está. Velocidad: cuánto cambia la posición por segundo. Aceleración: cuánto cambia la velocidad.'],
     ['La recta y la curva', 'En la gráfica de posición, una recta es velocidad constante; una curva, velocidad que cambia.'],
@@ -41,18 +29,6 @@ PI_MUNDOS.push((() => {
     opc('Dos atletas corren 100 metros en 14 segundos. La primera va siempre a la misma velocidad; la segunda empieza despacio y acelera. Es correcto afirmar que:', ['Tienen la misma velocidad media', 'La segunda recorrió más distancia', 'La primera tuvo mayor aceleración', 'En todo momento fueron igual de rápidas'], 0, 'Misma distancia en el mismo tiempo: misma media, aunque en cada instante fueran distinto.', 'La velocidad media solo mira la distancia total y el tiempo total.'),
   ]);
 
-  const CAJA = {
-    id: 'icf-caja', title: 'La caja que no se quería mover',
-    ficha: { autor: 'Equipo de un taller de mecánica', fuente: 'Cartilla para aprendices', fecha: 'Abril de 2026' },
-    paras: [
-      'Una fuerza es un empujón o un jalón. Se mide en newtons y tiene dirección: no es lo mismo empujar hacia la derecha que hacia arriba. Cuando sobre un objeto actúan varias fuerzas, lo que importa es la fuerza neta, es decir, lo que resulta al juntarlas.',
-      'En el taller hay una caja de 20 kilogramos. Dos aprendices la empujan hacia la derecha con 50 y 30 newtons, y el piso la frena con 80. La fuerza neta es cero. La caja, que estaba quieta, sigue quieta. Si ya venía moviéndose, seguiría a la misma velocidad: con fuerza neta cero, un objeto no cambia su movimiento.',
-      'Esto sorprende, porque estamos acostumbrados a que todo se detenga. Pero lo que detiene a una caja que se suelta es el roce, que también es una fuerza. Sobre una pista de hielo, donde el roce es pequeño, la misma caja avanza mucho más con el mismo empujón.',
-      'Después, los aprendices empujaron con 140 newtons en total. Ahora la fuerza neta era de 60 hacia la derecha, y la caja aceleró 3 metros por segundo cada segundo. Con el doble de fuerza neta habría acelerado el doble; con el doble de masa y la misma fuerza, la mitad. Esa relación se escribe: fuerza neta igual a masa por aceleración.',
-      'Uno de los aprendices preguntó por qué le dolían las manos si era él quien empujaba. La respuesta es que las fuerzas vienen por pares: cuando empujas la caja, la caja te empuja a ti con la misma fuerza y en sentido contrario. No se anulan, porque actúan sobre objetos distintos: una sobre la caja y la otra sobre ti.',
-      'Por último, pesaron la caja. El peso es la fuerza con que la Tierra la atrae, unos 200 newtons; la masa, 20 kilogramos, es la cantidad de materia. En la Luna, la masa sería la misma y el peso, cerca de la sexta parte.',
-    ],
-  };
   const l2 = leccion('icf-cn-movimiento-2', 'Fuerzas y equilibrio', guion(
     ['Fuerza neta', 'Las fuerzas se juntan: hacia el mismo lado se suman; en sentidos contrarios se restan.'],
     ['Neta cero', 'El objeto no cambia su movimiento: quieto sigue quieto; si se mueve, sigue igual.'],
@@ -80,18 +56,6 @@ PI_MUNDOS.push((() => {
     opc('Un paracaidista cae a velocidad constante. Las fuerzas que actúan sobre él son el peso, hacia abajo, y la resistencia del aire, hacia arriba. Se puede afirmar que:', ['El peso es mayor, porque baja', 'No actúa ninguna fuerza', 'La resistencia del aire es mayor', 'Las dos fuerzas son iguales, porque su velocidad no cambia'], 3, 'Velocidad constante es fuerza neta cero: el peso y la resistencia se equilibran, aunque se mueva hacia abajo.', 'Pregunta si su movimiento cambia, no si se mueve.'),
   ]);
 
-  const LUNA = {
-    id: 'icf-gravedad', title: 'Por qué la Luna no se cae',
-    ficha: { autor: 'Observatorio de un colegio', fuente: 'Boletín de astronomía', fecha: 'Mayo de 2026' },
-    paras: [
-      'Todos los objetos con masa se atraen. A esa atracción se le llama gravedad. Es más fuerte cuanto mayores son las masas y más débil cuanto más lejos están. Por eso notamos la de la Tierra, que es enorme, y no la de una silla.',
-      'Cerca del suelo, todos los objetos caen con la misma aceleración si el aire no estorba: cada segundo su velocidad aumenta unos 10 metros por segundo. En un tubo al vacío, una pluma y una moneda llegan al tiempo. En el aire, la pluma se demora, no porque pese menos, sino porque el aire la frena más en proporción a su peso.',
-      'El grupo soltó una bola desde una torre y, con una cámara, calculó su velocidad: 0 al comienzo, 10 a un segundo, 20 a los dos y 30 a los tres metros por segundo. Luego soltó otra del doble de masa. Los valores fueron los mismos, dentro del error de la cámara.',
-      'Si la Tierra atrae a la Luna, ¿por qué no se cae? Porque además de caer se mueve de lado. Imaginemos una montaña muy alta y una bola lanzada cada vez con más velocidad: primero cae cerca; después, más lejos; con la velocidad justa, cae siguiendo la curva de la Tierra y nunca llega al suelo. Eso es una órbita: caer sin alcanzar el piso.',
-      'La gravedad también explica las mareas. La Luna atrae más el agua del lado que le queda cerca que el centro de la Tierra, y menos el agua del lado opuesto. Esa diferencia estira los océanos y forma dos abultamientos; al girar la Tierra, cada costa pasa por ellos dos veces al día, más o menos.',
-      'El peso cambia con el lugar porque depende de la gravedad. Una persona de 60 kilogramos pesa unos 600 newtons en la Tierra y unos 100 en la Luna. Su masa es la misma en los dos sitios. Los astronautas de una estación flotan no porque allá no haya gravedad, sino porque ellos y la estación caen juntos.',
-    ],
-  };
   const l3 = leccion('icf-cn-movimiento-3', 'Gravedad', guion(
     ['Se atraen', 'Más masa, más atracción; más lejos, menos.'],
     ['Caer', 'Sin aire, todo cae igual: unos 10 m/s más cada segundo.'],
@@ -119,35 +83,21 @@ PI_MUNDOS.push((() => {
     opc('Un satélite da vueltas alrededor de la Tierra con los motores apagados. No cae al suelo porque:', ['A esa altura no hay gravedad', 'Se mueve de lado tan rápido que cae siguiendo la curva de la Tierra', 'El aire lo sostiene', 'Pesa muy poco'], 1, 'La gravedad lo hace caer todo el tiempo, pero su velocidad lateral lo mantiene en órbita.', 'Recuerda la bola lanzada desde la montaña.'),
   ]);
 
-  const FRENO = {
-    id: 'icf-frenado', title: 'Cuánto tarda en parar una moto',
-    paras: [
-      'Un grupo estudió la distancia que recorre una moto desde que el conductor ve un obstáculo hasta que se detiene. Esa distancia tiene dos partes: la de reacción, mientras el conductor decide frenar, y la de frenado, mientras la moto pierde velocidad.',
-      'En pavimento seco, a 10 metros por segundo, la de reacción fue de 10 metros y la de frenado, de 7. A 20 metros por segundo, la de reacción fue de 20 y la de frenado, de 28. Al duplicar la velocidad, la reacción se duplicó y el frenado se cuadruplicó.',
-      'Repitieron la prueba en pavimento mojado. La reacción fue igual; el frenado casi se duplicó, porque el roce entre la llanta y el piso es menor.',
-      'También probaron con un pasajero. La moto, con más masa, necesitó más fuerza para frenar en la misma distancia; con la misma fuerza de frenos, se detuvo más adelante.',
-      'El grupo concluyó que mirar el celular, que aumenta el tiempo de reacción, y la lluvia, que reduce el roce, alargan la distancia por razones distintas, y que sus efectos se suman.',
-    ],
-  };
-  const MARTE = {
-    id: 'icf-marte', title: 'Una piedra en tres mundos',
-    paras: [
-      'Una misma piedra de 6 kilogramos se lleva, en un relato, a la Tierra, a Marte y a la Luna. Su masa no cambia en el viaje, porque tiene la misma cantidad de materia.',
-      'Su peso sí cambia: unos 60 newtons en la Tierra, 22 en Marte y 10 en la Luna, porque la gravedad es distinta en cada lugar.',
-      'Al soltarla desde la misma altura, sin aire, tarda más en la Luna que en la Tierra, pues allá gana menos velocidad en cada segundo.',
-      'Si en la Luna se suelta además una pluma, las dos llegan al tiempo: sin aire, la masa no cambia la caída.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: FRENO, ...p }, e, { hint: h });
   return mundo('icf-cn-movimiento', 'Movimiento y Fuerzas', 'ciencias', [l1, l2, l3], [
-    ['icf-cn-movimiento-1', 'A velocidad constante, la distancia crece parejo con el tiempo.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué dos partes tiene la distancia?', [1]], ['¿Qué pasó al duplicar la velocidad?', [2]], ['¿Qué cambia con la lluvia?', [3]]] }, 'Las partes están en el 1, la velocidad en el 2 y la lluvia en el 3.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-movimiento-1', 'Compara cómo cambia una cantidad cuando otra se duplica.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Al duplicar la velocidad, el frenado se cuadruplicó.', 0], ['A 20 m/s el total en seco fue de 48 metros.', 1], ['A 30 m/s la moto se cae.', 2], ['A 10 m/s el total en seco fue de 17 metros.', 1]] }, 'Lo del frenado está escrito; $20 + 28 = 48$ y $10 + 7 = 17$ se deducen; lo de 30 m/s no aparece.', 'Suma las dos partes cuando haga falta.')],
-    ['icf-cn-movimiento-1', 'Distancia es velocidad por tiempo.', opc('Durante la reacción la moto sigue a velocidad constante. A 20 m/s recorrió 20 m; el tiempo de reacción fue de:', ['0.5 s', '20 s', '2 s', '1 s'], 3, '$20 \\div 20 = 1$ segundo.', 'Divide la distancia entre la velocidad.')],
-    ['icf-cn-movimiento-2', 'El roce es una fuerza que frena.', pl('intruso-excepto', 'Pregunta EXCEPTO', { ask: 'Alargan la distancia total todas estas, EXCEPTO:', cards: [['El pavimento mojado', [3, 5]], ['Llevar un pasajero', [4]], ['Mirar el celular', [5]], ['Pintar la moto de rojo', null]] }, 'La lluvia está en el 3 y el 5, el pasajero en el 4 y el celular en el 5; el color no aparece.', 'Busca cada opción como causa.')],
-    ['icf-cn-movimiento-2', 'Con más masa hace falta más fuerza para el mismo cambio.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Con la misma fuerza, un objeto con más masa tarda más en cambiar su movimiento.', cards: [['Un camión lleno frena más lejos que vacío con los mismos frenos.', true], ['Una carreta cargada arranca más despacio con el mismo caballo.', true], ['Una bombilla alumbra más con más corriente.', false], ['Una planta crece más con agua.', false]] }, 'El camión y la carreta tienen más masa y la misma fuerza; las otras no hablan de fuerza y masa.', 'Busca casos donde cambie la masa y no la fuerza.')],
-    ['icf-cn-movimiento-2', 'Fuerza neta es masa por aceleración.', opc('Si la moto lleva el doble de masa y los frenos hacen la misma fuerza, su desaceleración es:', ['El doble', 'La mitad', 'Igual', 'Cero'], 1, 'Con la misma fuerza y el doble de masa, la aceleración es la mitad.', 'Usa fuerza igual a masa por aceleración.')],
-    ['icf-cn-movimiento-3', 'La masa no cambia con el lugar; el peso, sí.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { doc: MARTE, labels: ['dice lo que no cambia: la masa', 'compara el peso en tres lugares', 'compara cómo cae en dos lugares', 'compara dos objetos que caen', 'cuenta cómo se hizo el viaje'], key: [0, 1, 2, 3] }, 'Masa, peso, caída en dos lugares y caída de dos objetos; el viaje no se narra.', 'Mira qué se compara en cada párrafo.')],
-    ['icf-cn-movimiento-3', 'Sin aire, la masa no cambia la caída; la gravedad del lugar, sí.', pl('resume-parrafo', 'Cada párrafo en una frase', { doc: MARTE, paras: [2, 3, 4], options: ['El peso depende de la gravedad del lugar.', 'Con menos gravedad, la caída es más lenta.', 'Sin aire, objetos de distinta masa caen igual.', 'En la Luna la piedra tiene menos masa.', 'La pluma cae más lento por ser liviana.'], key: [0, 1, 2] }, 'El 2 habla del peso, el 3 de la gravedad al caer y el 4 de la masa. Las otras dos contradicen el texto.', 'El resumen no puede contradecir el párrafo.')],
-    ['icf-cn-movimiento-3', 'En la Luna el peso es menor y la masa es la misma.', opc('Si la misma moto estuviera en la Luna, es correcto afirmar que:', ['Tendría menos masa y el mismo peso', 'No tendría masa ni peso', 'Tendría la misma masa y menos peso', 'Tendría el mismo peso y más masa'], 2, 'La masa es la cantidad de materia; el peso depende de la gravedad, que allá es menor.', 'Separa lo que depende del lugar de lo que no.')],
+    ['icf-cn-movimiento-1', 'El signo de la velocidad dice el sentido; al ir al encuentro, se acercan la suma de las rapideces.', x('movimiento-encuentro', 'Por un pasillo recto van dos carritos a control remoto, uno hacia el otro. A sale de **0 m** a **7 m/s**; B sale de **150 m** a **−3 m/s**. Pon la bandera donde se cruzan y lánzalos.', { L: 150, va: 7, vb: 3, paso: 5 },
+      'B viene de regreso. Entre los dos se acercan $7 + 3 = 10$ m cada segundo: los 150 m se acaban en $150 \\div 10 = 15$ s. En ese tiempo A avanza $7 \\cdot 15 = 105$ m.', 'El signo menos solo dice hacia dónde va B. Halla cuántos metros se acercan entre los dos cada segundo y cuántos segundos tardan.')],
+    ['icf-cn-movimiento-1', 'En una gráfica de velocidad, ir parejo es una línea horizontal y acelerar es subir.', x('movimiento-velocimetro', 'Un bus del colegio va parejo a **4 m/s** durante **3 s**; luego gana **4 m/s cada segundo** durante **3 s**, y después sigue parejo **2 s** más. Arma su gráfica de **velocidad** y lánzalo.', { v0: 4, ym: 20, paso: 2, tramos: [[3, 0], [3, 4], [2, 0]] },
+      'Parejo: la velocidad se queda en 4 m/s (horizontal). Después gana $4 \\cdot 3 = 12$ m/s: llega a $4 + 12 = 16$ m/s. Parejo otra vez: sigue en 16 m/s.', 'Ir parejo no es ir a cero: la línea se queda a la altura de la rapidez que trae. Ganar velocidad cada segundo hace que la línea suba.')],
+    ['icf-cn-movimiento-1', 'Distancia es velocidad por tiempo.', opc('Mientras el conductor reacciona, una moto sigue a velocidad constante de 20 m/s y recorre 20 m. El tiempo de reacción fue de:', ['0.5 s', '20 s', '2 s', '1 s'], 3, '$20 \\div 20 = 1$ segundo.', 'Divide la distancia entre la velocidad.')],
+    ['icf-cn-movimiento-2', 'Para la misma aceleración, la fuerza crece las mismas veces que la masa.', x('movimiento-doble-masa', 'Al carrito A, de **3 kg**, lo empujan con **9 N**. El carrito B tiene **5 kg**. Escoge la fuerza sobre B para que acelere **igual** que A y lanza la carrera. No hay roce.', { ma: 3, fa: 9, mb: 5, max: 30, paso: 1 },
+      'A acelera $9 \\div 3 = 3$ m/s². Para acelerar lo mismo, B necesita $5 \\cdot 3 = 15$ N.', 'Primero halla cuánto acelera A repartiendo su fuerza entre su masa; luego piensa qué fuerza da esa aceleración con la masa de B.')],
+    ['icf-cn-movimiento-2', 'De la aceleración sale la fuerza neta; el roce es lo que le falta al empuje.', x('movimiento-roce-oculto', 'Arrastran un baúl de **20 kg** con **100 N** hacia la derecha. Las fotos del velocímetro muestran su velocidad cada segundo. Estira la flecha del **roce** que explica esas fotos.', { m: 20, emp: 100, vs: [0, 1.5, 3, 4.5], max: 100, paso: 5 },
+      'Gana 1.5 m/s cada segundo: la fuerza neta es $20 \\cdot 1.5 = 30$ N. El roce se lleva el resto del empuje: $100 - 30 = 70$ N hacia la izquierda.', 'Con lo que gana el baúl de una foto a la siguiente y su masa sale la fuerza neta. Compárala con el empuje para ver cuánto se pierde.')],
+    ['icf-cn-movimiento-2', 'Fuerza neta es masa por aceleración.', opc('Una moto frena con cierta fuerza. Si sube un pasajero y la masa se duplica, pero los frenos hacen la misma fuerza, su desaceleración es:', ['El doble', 'La mitad', 'Igual', 'Cero'], 1, 'Con la misma fuerza y el doble de masa, la aceleración es la mitad.', 'Usa fuerza igual a masa por aceleración.')],
+    ['icf-cn-movimiento-3', 'Al caer desde el reposo, la distancia es la velocidad media por el tiempo.', x('movimiento-pozo', 'Sueltas una piedra en un pozo muy hondo y toca el agua a los **4 s**. Sin aire, gana **10 m/s** cada segundo. Pon el nivel del agua donde debe estar y suelta la piedra.', { T: 4, max: 85, paso: 5 },
+      'Llega con $4 \\cdot 10 = 40$ m/s. Partió de 0, así que su velocidad media fue $(0 + 40) \\div 2 = 20$ m/s: en 4 s bajó $20 \\cdot 4 = 80$ m.', 'La piedra va cada vez más rápido: usa la velocidad media entre la del comienzo y la de la llegada, y multiplícala por el tiempo.')],
+    ['icf-cn-movimiento-3', 'La masa no cambia con el lugar; el peso, sí.', x('movimiento-bascula-luna', 'Un vehículo explorador tiene **48 kg** de masa y pesa **480 N** en la Tierra. En la Luna el peso es la **sexta parte**. Pon lo que marcarían allá la balanza y el dinamómetro.', { m: 48, mmax: 60, mpaso: 4, wmax: 500, wpaso: 10 },
+      'La masa es la cantidad de materia y no cambia con el viaje: 48 kg. El peso es la fuerza con que lo atraen: $480 \\div 6 = 80$ N.', 'Decide cuál de las dos medidas depende de la gravedad del lugar y cuál no; solo a esa le aplicas la sexta parte.')],
+    ['icf-cn-movimiento-3', 'En la Luna el peso es menor y la masa es la misma.', opc('Si una moto se llevara a la Luna, es correcto afirmar que:', ['Tendría menos masa y el mismo peso', 'No tendría masa ni peso', 'Tendría la misma masa y menos peso', 'Tendría el mismo peso y más masa'], 2, 'La masa es la cantidad de materia; el peso depende de la gravedad, que allá es menor.', 'Separa lo que depende del lugar de lo que no.')],
   ]);
 })());

@@ -1,530 +1,5 @@
 // Generado por tools/empaquetar.js: no editar a mano.
 ;
-//#archivo js/explora-det-icf-cn-movimiento.js
-// Lecciones muy detalladas del mundo «icf-cn-movimiento» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-// Ciencias · «Movimiento y Fuerzas», para quien casi no sabe nada: cada palabra, unidad y cuenta se explica antes de usarse,
-// hay un ejemplo resuelto despacio antes de cada ejercicio y los ejercicios van entre un concepto y otro. Ejemplos propios.
-{
-  const R = Math.round;
-
-  // ------------------------------------------------------------------------------------------------- piezas compartidas
-  // Tabla «mal / bien»: cada fila aparece con v.f1, v.f2…
-  const malBien = filas => (v, K) => {
-    let h = K.t(89, 20, 'mal', 's tf') + K.t(251, 20, 'bien', 's to');
-    filas.forEach(([m, b], i) => {
-      const y = 54 + i * 40;
-      h += K.r(10, y - 22, 158, 32, 'fc d', 8) + K.r(172, y - 22, 158, 32, 'fc d', 8);
-      h += K.f(v[`f${i + 1}`], K.r(10, y - 22, 158, 32, 'ff', 8) + K.t(89, y - 2, m, 's') + K.r(172, y - 22, 158, 32, 'fo', 8) + K.t(251, y - 2, b, 's'));
-    });
-    return h;
-  };
-  // Renglones con una tarjeta de color: cada uno aparece con v[clave]. filas: [clave, texto, color].
-  const renglones = (filas, o = {}) => (v, K) => {
-    const paso = o.paso || 38, alto = paso - 6;
-    let h = '';
-    filas.forEach(([k, s, f], i) => {
-      const y = 8 + i * paso;
-      h += K.r(14, y, 312, alto, 'fc d', 8) + K.f(v[k], K.r(14, y, 312, alto, f || 'fa', 8) + K.t(170, y + alto / 2 + 4, s, 's'));
-    });
-    return h;
-  };
-
-  // ======================================================================= 1 · posición, velocidad y aceleración
-  {
-    // Las tres cuentas.
-    const cuentas = (v, K) => {
-      let h = '';
-      [8, 62, 116].forEach(y => { h += K.r(8, y, 324, 46, 'fc d', 10); });
-      h += K.f(v.a, K.t(170, 184, 'm: metro · s: segundo', 's ta'));
-      h += K.f(v.b, K.t(58, 36, 'restar', 's tm') + K.t(200, 36, '19 m − 7 m = 12 m', 'tg'));
-      h += K.f(v.c, K.t(58, 90, 'multiplicar', 's tm') + K.t(200, 90, '3 veces 4 m = 12 m', 'ta'));
-      h += K.f(v.d, K.t(58, 144, 'dividir', 's tm') + K.t(200, 144, '32 m ÷ 8 = 4 m', 'to'));
-      return h + K.f(v.e, K.t(170, 206, 'cambiar, juntar y repartir', 's tg'));
-    };
-    // Velocidad y aceleración en un bus.
-    const velAc = (v, K) => {
-      let h = K.t(170, 20, 'velocidad: metros cada segundo, m/s', 's ta');
-      h += K.f(v.a, K.t(170, 40, 'también km/h: kilómetros cada hora', 's tg'));
-      h += K.f(v.b, K.r(20, 50, 300, 28, 'ff', 8) + K.t(170, 69, 'aceleración: cambio de velocidad', 's'));
-      [[62, 'antes', '4 m/s', 'c'], [170, '1 s después', '6 m/s', 'c'], [278, 'al frenar', '3 m/s', 'd']].forEach(([x, r, s, k], i) => {
-        h += K.f(k === 'c' ? v.c - i : v.d, VV.carro(x, 130, { w: 54, tono: i === 2 ? 'ff' : 'fa' }) + K.t(x, 150, r, 's tm') + K.t(x, 170, s, ''));
-      });
-      h += K.l(14, 130, 326, 130, 'lm');
-      return h + K.f(v.e, K.t(170, 196, '¿avanza, o cambia su rapidez?', 's to'));
-    };
-    // Dos patinadoras.
-    const patines = (v, K) => {
-      let h = '';
-      [0, 1, 2, 3].forEach(i => { h += K.t(100 + i * 68, 18, `${i} s`, 's tm'); });
-      const fila = (y, nom, datos, saltos, f, g, tono) => {
-        let s = K.t(34, y + 19, nom, 's');
-        datos.forEach((d, i) => { s += K.r(72 + i * 68, y, 56, 28, 'fc d', 6) + K.f(f, K.r(72 + i * 68, y, 56, 28, tono, 6) + K.t(100 + i * 68, y + 19, `${d} m`, 's')); });
-        saltos.forEach((d, i) => { s += K.f(g, K.t(134 + i * 68, y + 46, `+${d}`, 's tg')); });
-        return s;
-      };
-      h += fila(28, 'Pili', [0, 12, 20, 24], [12, 8, 4], v.a, v.a, 'fa');
-      h += fila(90, 'Queta', [0, 5, 10, 15], [5, 5, 5], v.b, v.b, 'fg');
-      h += K.f(v.c, K.t(170, 160, 'Pili: cada salto baja 4 m', 's tg'));
-      h += K.f(v.d, K.t(170, 182, 'media: Pili 8 m/s · Queta 5 m/s', 's ta'));
-      return h + K.f(v.e, K.t(170, 206, 'mira la media y cada segundo', 's to'));
-    };
-    // Distancia, velocidad y tiempo.
-    const dvt = (v, K) => {
-      let h = '';
-      [8, 62, 116].forEach(y => { h += K.r(8, y, 324, 46, 'fc d', 10); });
-      h += K.f(v.a, K.t(170, 27, 'distancia = velocidad × tiempo', 's tm') + K.t(170, 47, '4 m/s × 7 s = 28 m', 'ta'));
-      h += K.f(v.c, K.t(170, 81, 'tiempo = distancia ÷ velocidad', 's tm') + K.t(170, 101, '45 m ÷ 9 m/s = 5 s', 'tg'));
-      h += K.f(v.d, K.t(170, 135, 'velocidad = distancia ÷ tiempo', 's tm') + K.t(170, 155, '84 km ÷ 1.5 h = 56 km/h', 'to'));
-      h += K.f(v.b * (1 - v.c), K.t(170, 92, '¿cuántas veces cabe?', 's tg'));
-      return h + K.f(v.e, K.t(170, 190, 'km con horas: km/h; m con s: m/s', 's ta'));
-    };
-    // Un robot sobre una regla.
-    const robot = (v, K) => {
-      const X = c => 30 + c * 18;
-      let h = K.l(X(0), 100, X(15.6), 100, 'lm') + [0, 3, 6, 9, 12, 15].map(c => K.l(X(c), 95, X(c), 105, 'lm') + K.t(X(c), 124, c, 's tm')).join('') + K.t(316, 142, 'cm', 's tm');
-      [0, 3, 6, 9].forEach((c, i) => { h += K.f(v.a, K.c(X(c), 100, 8, 'fa') + K.t(X(c), 78, `${i} s`, 's')); });
-      h += K.f(v.b, K.c(X(6), 100, 10, 'fG') + K.t(X(6), 56, '6 cm', 's tg'));
-      h += K.f(v.c, K.c(X(12), 100, 8, 'fo') + K.t(X(12), 78, '4 s', 's to') + K.ar(X(9), 40, X(12), 40, 'lo') + K.t(X(12), 28, 'si sigue igual: +3', 's to'));
-      h += K.f(v.d, K.t(170, 164, '«si sigue igual»: una condición', 's ta'));
-      return h + K.f(v.e, K.t(170, 188, '¿de qué color es? no se puede saber', 's tf'));
-    };
-    // Tres gráficas de posición, una a la vez.
-    const grafica = (v, K) => {
-      const g = VV.ejes(56, 160, 200, 118, { xmax: 3, ymax: 30, xp: 1, yp: 10, xl: 'segundos', yl: 'posición (m)' });
-      const P = (a, b) => [g.px(a), g.py(b)], op = k => Math.max(0, 1 - Math.abs(v.p - k));
-      let h = g.h;
-      h += K.f(op(1), K.pl([P(0, 0), P(3, 30)], 'la gr') + K.pl([P(0, 14), P(3, 23)], 'lg gr') + K.c(...P(2, 20), 6, 'fo') + K.t(264, g.py(30) + 4, 'Lola', 's ta', 'start') + K.t(264, g.py(23) + 4, 'Beto', 's tg', 'start'));
-      h += K.f(op(1) * v.n, K.t(298, 110, 'Lola: más', 's ta') + K.t(298, 126, 'inclinada', 's ta'));
-      h += K.f(op(2), K.pl([P(0, 15), P(3, 15)], 'lg gr') + K.t(298, g.py(15) + 4, 'quieto', 's tg'));
-      h += K.f(op(3), K.pl([P(0, 25), P(3, 4)], 'lf gr') + K.t(298, 118, 'regresa', 's tf'));
-      return h + K.f(v.e, K.t(170, 218, 'signo: sentido; número: rapidez', 's to'));
-    };
-    // Una aceleración en dos pasos.
-    const acelera = (v, K) => {
-      let h = '';
-      [6, 12, 18, 24, 30].forEach((s, i) => {
-        const x = 14 + i * 64, punta = i === 0 || i === 4, f = punta ? v.a : v.e;
-        h += K.t(x + 28, 20, `${i} s`, 's tm') + K.r(x, 30, 56, 36, 'fc d', 8) + K.f(f, K.r(x, 30, 56, 36, punta ? 'fa' : 'fo', 8) + K.t(x + 28, 53, s, ''));
-      });
-      h += K.t(170, 86, 'velocidad en m/s', 's tm');
-      h += K.f(v.b, K.t(170, 116, 'cambio: 30 − 6 = 24 m/s', 'tg'));
-      h += K.f(v.c, K.t(170, 144, 'en 4 s: 24 ÷ 4 = 6', 'ta'));
-      h += K.f(v.d, K.t(170, 176, '6 m/s²: gana 6 m/s cada segundo', 's to'));
-      return h + K.f(v.e, K.t(170, 200, 'comprobado: sube de 6 en 6', 's tm'));
-    };
-
-    xpDetalla('icf-cn-movimiento-1', {
-      antes: [
-        ['Desde cero: restar, multiplicar y repartir',
-          xpMira('dibujo', 'Para describir un viaje bastan **metros**, **segundos** y tres cuentas: **restar**, **multiplicar** y **dividir**.', { dib: cuentas, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 216 }, [
-            ['Metro, m: más o menos un paso largo. Segundo, s: lo que dura un latido.', { a: 1 }],
-            ['Restar dice cuánto cambió algo: de 7 m a 19 m se avanzaron 12 m.', { b: 1 }, '$19 - 7 = 12$'],
-            ['Multiplicar junta partes iguales: tres tramos de 4 m son 12 m.', { c: 1 }, '$3 \\times 4 = 12$'],
-            ['Dividir reparte en partes iguales: 32 m en 8 tramos dan 4 m cada uno.', { d: 1 }, '$32 \\div 8 = 4$'],
-            ['Con esas tres cuentas se resuelve todo lo que sigue.', { e: 1 }],
-          ], 'Restar: cuánto cambió. Multiplicar: juntar partes iguales. Dividir: repartir.'),
-          xpHaz('casillas', 'Pon el resultado de cada cuenta.', { filas: [{ tex: 'de $5$ m a $26$ m', r: '21 m' }, { tex: '$6$ tramos de $7$ m', r: '42 m' }, { tex: '$40$ m en $5$ partes', r: '8 m' }], fichas: ['21 m', '42 m', '8 m', '31 m', '13 m', '35 m'], pista: 'Decide en cada fila si hay que ver un cambio, juntar o repartir.' }, '$26 - 5 = 21$, $6 \\times 7 = 42$ y $40 \\div 5 = 8$.')],
-      ],
-      luego: {
-        'Más rápido o más lento': [['Paso a paso: velocidad o aceleración',
-          xpMira('dibujo', '**Velocidad** y **aceleración** suenan parecido y no son lo mismo. Mira un bus segundo a segundo.', { dib: velAc, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 206 }, [
-            ['Velocidad: cuánto cambia la posición en cada segundo. Se mide en m/s.', {}],
-            ['El velocímetro usa km/h, kilómetros cada hora: también es velocidad.', { a: 1 }],
-            ['Aceleración: cuánto cambia la velocidad en cada segundo.', { b: 1 }],
-            ['Un bus va a 4 m/s y un segundo después a 6: ganó 2 m/s.', { c: 2 }],
-            ['Frenar también es acelerar: si baja a 3 m/s, su velocidad cambió.', { d: 1 }],
-            ['Pregunta: ¿hablan de avanzar, o de ganar o perder rapidez?', { e: 1 }],
-          ], 'Velocidad: qué tan rápido va. Aceleración: cómo va cambiando esa rapidez.'),
-          xpHaz('dibujo', 'Un tren va a **8 m/s** y gana **3 m/s** cada segundo. Pon su velocidad a los **4 s**.', { dib: (v, K) => { let h = K.l(20, 84, 320, 84, 'lm') + VV.carro(170, 84, { w: 70 }) + K.t(170, 24, 'al comienzo: 8 m/s', 's tm') + K.t(170, 44, 'cada segundo: 3 m/s más', 's tg'); return h + K.t(170, 118, `a los 4 s: ${R(v.v)} m/s`, 'b ta'); }, v: { v: 8 }, metas: { v: 20 }, alto: 190,
-            manijas: [{ k: 'v', min: 0, max: 32, paso: 1, et: 'velocidad a los 4 s (m/s)' }], pista: 'Suma la ganancia una vez por cada segundo que pasa.' }, '$8 + 4 \\times 3 = 20$ m/s.')]],
-        'Media y signo': [
-          ['Paso a paso: comparar dos movimientos',
-            xpMira('dibujo', 'Dos patinadoras anotan **dónde van** cada segundo. Para compararlas se **resta** cada posición con la anterior.', { dib: patines, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 216 }, [
-              ['Arriba de cada columna está el segundo en que se miró.', {}],
-              ['Pili: 0, 12, 20 y 24 m. Avanza 12, luego 8 y luego 4.', { a: 1 }],
-              ['Queta: 0, 5, 10 y 15 m. Avanza 5 en cada segundo: velocidad constante.', { b: 1 }],
-              ['Pili avanza cada segundo 4 m menos que en el anterior: va frenando.', { c: 1 }],
-              ['La media es todo entre todo: Pili, 24 entre 3; Queta, 15 entre 3.', { d: 1 }, '$24 \\div 3 = 8$ y $15 \\div 3 = 5$'],
-              ['Compara las dos cosas: la media y lo que pasa en cada segundo.', { e: 1 }],
-            ], 'Resta posiciones seguidas: saltos iguales, velocidad constante; saltos que cambian, hay aceleración.'),
-            xpHaz('casillas', 'Una ciclista va en **0, 5, 15 y 30 m** en los segundos 0, 1, 2 y 3.', { filas: [{ tex: 'cuánto crece cada salto', r: '5 m' }, { tex: 'avance del último segundo', r: '15 m' }, { tex: 'velocidad media', r: '10 m/s' }], fichas: ['5 m', '15 m', '10 m/s', '30 m', '7.5 m', '15 m/s'], pista: 'Primero resta las posiciones vecinas; para la media usa todo el recorrido y todo el tiempo.' }, 'Saltos de 5, 10 y 15 m; media $30 \\div 3 = 10$ m/s.')],
-          ['Paso a paso: distancia, tiempo o velocidad',
-            xpMira('dibujo', 'En un viaje a velocidad constante van juntos tres datos. Con **dos** de ellos se calcula el **tercero**.', { dib: dvt, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 204 }, [
-              ['Los tres datos son distancia, velocidad y tiempo.', {}],
-              ['Distancia: velocidad por tiempo. A 4 m/s durante 7 s son 28 m.', { a: 1 }, '$4 \\times 7 = 28$'],
-              ['Si falta el tiempo, pregunta cuántas veces cabe la velocidad en la distancia.', { b: 1 }],
-              ['45 m a 9 m/s: 45 entre 9 son 5 segundos.', { c: 1 }, '$45 \\div 9 = 5$'],
-              ['Si falta la velocidad, reparte: 84 km en 1.5 h son 56 km/h.', { d: 1 }, '$84 \\div 1.5 = 56$'],
-              ['Las unidades se acompañan: kilómetros con horas, metros con segundos.', { e: 1 }],
-            ], 'Distancia = velocidad × tiempo. Para el tiempo o la velocidad, divide la distancia.'),
-            xpHaz('casillas', 'Completa el dato que falta en cada viaje.', { filas: [{ tex: '$6$ m/s por $11$ s: distancia', r: '66 m' }, { tex: '$54$ m a $6$ m/s: tiempo', r: '9 s' }, { tex: '$130$ km en $2$ h: velocidad', r: '65 km/h' }], fichas: ['66 m', '9 s', '65 km/h', '17 m', '324 s', '260 km/h'], pista: 'La distancia se halla multiplicando; las otras dos, repartiendo la distancia.' }, '$6 \\times 11 = 66$, $54 \\div 6 = 9$ y $130 \\div 2 = 65$.')],
-          ['Paso a paso: sacar un dato de una serie',
-            xpMira('dibujo', 'Una **serie** de posiciones tiene datos escritos y otros que se pueden **deducir**, si se cuentan bien los segundos.', { dib: robot, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-              ['La primera posición es la de salida: corresponde al segundo 0.', {}],
-              ['Un robot va en 0, 3, 6 y 9 cm en los segundos 0, 1, 2 y 3.', { a: 1 }],
-              ['A los 2 s estaba en 6 cm: sale de emparejar cada dato con su segundo.', { b: 1 }],
-              ['Suma 3 cada segundo: a los 4 s estaría en 12 cm.', { c: 1 }, '$9 + 3 = 12$'],
-              ['Eso vale «si sigue igual»: es una deducción con una condición.', { d: 1 }],
-              ['El color del robot no está escrito ni sale de esos números.', { e: 1 }],
-            ], 'Empieza a contar en el segundo 0; deducir es calcular con los datos, no imaginar.'),
-            xpHaz('dibujo', 'Una tortuga de juguete va en **0, 4, 8 y 12 cm** (segundos 0 a 3). Si sigue igual, ¿dónde está a los **6 s**?', { dib: (v, K) => { const X = c => 30 + c * 7; let h = K.l(X(0), 78, X(40), 78, 'lm') + [0, 10, 20, 30, 40].map(c => K.l(X(c), 73, X(c), 83, 'lm') + K.t(X(c), 102, c, 's tm')).join(''); [0, 4, 8, 12].forEach((c, i) => { h += K.c(X(c), 78, 6, 'fa') + K.t(X(c), 60, i, 's'); }); return h + K.c(X(v.d), 78, 8, 'fG') + K.t(170, 26, `a los 6 s: ${R(v.d)} cm`, 'b tg') + K.t(170, 124, 'puntos: segundos 0 a 3 · regla en cm', 's tm'); }, v: { d: 12 }, metas: { d: 24 }, alto: 196,
-              manijas: [{ k: 'd', min: 12, max: 40, paso: 2, et: 'posición a los 6 s (cm)' }], pista: 'Halla cuánto suma cada segundo y cuenta cuántos segundos faltan desde el 3.' }, '$12 + 3 \\times 4 = 24$ cm.')],
-        ],
-        'Más difícil: la gráfica de velocidad': [
-          ['Paso a paso: leer sin engañarse',
-            xpMira('dibujo', 'Una gráfica de **posición** no es un dibujo del camino. Practica con tres situaciones que suelen confundir.', { dib: grafica, v: { p: 0, n: 0, e: 0 }, alto: 226 }, [
-              ['En posición contra tiempo, cada punto dice dónde estaba en ese instante.', {}],
-              ['Las líneas de Lola y Beto se cruzan a los 2 s: mismo lugar, 20 m.', { p: 1 }],
-              ['La de Lola está más inclinada: iba más rápido, aunque estuvieran juntos.', { n: 1 }],
-              ['Una línea horizontal dice que la posición no cambia. No muestra la forma del piso.', { p: 2 }],
-              ['Una línea que baja es un regreso: la velocidad lleva signo menos.', { p: 3 }],
-              ['El signo dice el sentido; qué tan rápido va lo dice el número.', { e: 1 }],
-            ], 'Cruce: mismo lugar. Inclinación: rapidez. Horizontal: quieto. Signo menos: sentido de regreso.'),
-            xpHaz('hoja', 'En una gráfica de posición, una línea recta baja de 30 m a 10 m en 4 s. Toca las **dos** frases ciertas.', { modo: 'toca', meta: [0, 2], paras: [['Se devuelve, acercándose al punto cero'], ['Baja por una loma'], ['Cada segundo se acerca 5 m al cero'], ['Va frenando, porque la línea baja']], pista: 'Resta las dos posiciones y fíjate en que la línea es recta.' }, '$30 - 10 = 20$ m en 4 s: 5 m cada segundo, de regreso.')],
-          ['Paso a paso: calcular una aceleración',
-            xpMira('dibujo', 'La **aceleración** se halla en dos pasos: cuánto **cambió** la velocidad y en cuántos **segundos**.', { dib: acelera, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 212 }, [
-              ['Solo se necesitan la velocidad del comienzo, la del final y el tiempo.', {}],
-              ['Una moto pasa de 6 m/s a 30 m/s en 4 segundos.', { a: 1 }],
-              ['Paso 1, restar: de 6 a 30 la velocidad cambió 24 m/s.', { b: 1 }, '$30 - 6 = 24$'],
-              ['Paso 2, repartir ese cambio en los 4 segundos: 6 en cada uno.', { c: 1 }, '$24 \\div 4 = 6$'],
-              ['Se escribe 6 m/s², que se lee metros por segundo al cuadrado.', { d: 1 }],
-              ['Comprueba sumando de 6 en 6: 6, 12, 18, 24 y 30.', { e: 1 }],
-            ], 'Aceleración = (velocidad final − inicial) ÷ tiempo; m/s² quiere decir m/s en cada segundo.'),
-            xpHaz('casillas', 'Un bus pasa de **4 m/s** a **18 m/s** en **7 s**.', { filas: [{ tex: 'cambio de velocidad', r: '14 m/s' }, { tex: 'aceleración', r: '2 m/s²' }], fichas: ['14 m/s', '2 m/s²', '22 m/s', '7 m/s²', '98 m/s²'], pista: 'Primero resta las dos velocidades; después reparte en los segundos.' }, '$18 - 4 = 14$ y $14 \\div 7 = 2$.')],
-          ['Errores al describir un movimiento',
-            xpMira('dibujo', 'Antes del final, **cuatro errores** muy comunes al describir un viaje.', { dib: malBien([['rápido es acelerar', 'acelerar es cambiar'], ['metro 30: va rápido', '30 m es un lugar'], ['tiempo ÷ distancia', 'distancia ÷ tiempo'], ['signo menos: lento', 'menos: el sentido']]), v: { f1: 0, f2: 0, f3: 0, f4: 0 }, alto: 190 }, [
-              ['Error 1: creer que ir rápido es acelerar. Rápido y parejo: aceleración cero.', { f1: 1 }],
-              ['Error 2: confundir posición con velocidad. «En 30 m» no dice qué tan rápido va.', { f2: 1 }],
-              ['Error 3: calcular la velocidad dividiendo el tiempo entre la distancia.', { f3: 1 }],
-              ['Error 4: creer que una velocidad con signo menos es lenta.', { f4: 1 }],
-              ['Antes de responder, di qué mide cada número y mira su unidad.', {}],
-            ], 'Distingue lugar, velocidad y cambio de velocidad; el signo menos solo señala el sentido.'),
-            xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Un ciclista que pasa de 3 m/s a 9 m/s está acelerando'], ['Quien está en el metro 90 va más rápido que quien está en el 10'], ['40 m en 8 s son 5 m cada segundo'], ['A −7 m/s se va más lento que a 2 m/s']], pista: 'Separa lugar, rapidez y sentido en cada frase.' }, 'Cambiar de velocidad es acelerar, y $40 \\div 8 = 5$.')],
-        ],
-      },
-      practica: {
-        'Paso a paso: velocidad o aceleración': ['movimiento-viaje-grafica'],
-        'Paso a paso: comparar dos movimientos': ['movimiento-estrobo'],
-        'Paso a paso: distancia, tiempo o velocidad': ['movimiento-encuentro'],
-        'Paso a paso: sacar un dato de una serie': ['movimiento-media-ciclista'],
-        'Paso a paso: leer sin engañarse': ['movimiento-cruce-no-es'],
-        'Paso a paso: calcular una aceleración': ['completa-solucion'],
-        'Errores al describir un movimiento': ['caza-error'],
-      },
-      cierre: 'Posición es lugar; velocidad, cuánto cambia el lugar; aceleración, cuánto cambia la velocidad. Lee siempre los ejes.',
-    });
-  }
-
-  // ====================================================================================== 2 · fuerzas y equilibrio
-  {
-    // Flechas, newtons, kilogramos y roce.
-    const palabrasF = (v, K) => {
-      let h = '';
-      [[8, 8], [174, 8], [8, 100], [174, 100]].forEach(([x, y]) => { h += K.r(x, y, 158, 84, 'fc d', 10); });
-      h += K.f(v.a, K.ar(30, 32, 80, 32, 'la gr') + K.ar(30, 56, 140, 56, 'lg gr') + K.t(87, 80, 'más larga, más fuerza', 's'));
-      h += K.f(v.b, K.c(253, 40, 15, 'ff') + K.l(253, 25, 258, 16, 'lo gr') + K.t(253, 80, 'manzana: cerca de 1 N', 's'));
-      h += K.f(v.c, K.p([[66, 118], [108, 118], [120, 154], [54, 154]], 'fg') + K.t(87, 142, '2 kg', 's') + K.t(87, 172, 'masa: kilogramos', 's'));
-      h += K.f(v.d, K.l(190, 146, 316, 146, 'lm') + K.r(242, 120, 42, 26, 'fa', 4) + K.ar(242, 133, 194, 133, 'lf gr') + K.t(263, 112, 'resbala →', 's tm') + K.t(253, 172, 'roce: va en contra', 's tf'));
-      return h + K.f(v.e, K.t(170, 208, 'm/s²: m/s que cambian cada segundo', 's ta'));
-    };
-    // ¿Cambia el movimiento?
-    const cambia = renglones([['a', 'sigue quieto: fuerza neta cero', 'fo'], ['b', 'recto y siempre igual: neta cero', 'fo'], ['c', 'arranca o frena: neta distinta de cero', 'ff'], ['d', 'toma una curva: neta distinta de cero', 'ff'], ['e', 'pregunta: ¿cambia su movimiento?', 'fa']]);
-    // Un caso y una regla.
-    const regla = (v, K) => {
-      let h = '';
-      [['a', 'b', '«Sara arrastró un cajón de 15 kg.»', 'caso', 'fz'], ['a', 'c', '«Su cajón apenas avanzó.»', 'caso', 'fz'], ['a', 'd', '«Un piso rugoso frena más.»', 'regla', 'fo']].forEach(([k, k2, s, r, f], i) => {
-        const y = 10 + i * 50;
-        h += K.r(8, y, 250, 40, 'fc d', 8) + K.f(v[k], K.t(133, y + 25, s, 's')) + K.f(v[k2], K.r(266, y + 6, 68, 28, f, 8) + K.t(300, y + 25, r, 's'));
-      });
-      return h + K.f(v.e, K.t(170, 182, 'regla: vale para cualquiera', 's to'));
-    };
-    // Una canica en dos pisos.
-    const canica = (v, K) => {
-      let h = K.f(v.a, K.r(30, 8, 280, 28, 'fg', 8) + K.t(170, 27, '«el piso rugoso frena más»', 's'));
-      h += K.t(44, 66, 'baldosa', 's tm') + K.l(84, 72, 320, 72, 'lm gr') + K.t(44, 110, 'tapete', 's tm') + K.pl(Array.from({ length: 48 }, (_, i) => [84 + i * 5, 116 + (i % 2) * 5]), 'lm');
-      h += K.c(96 + 190 * v.b, 64, 7, 'fA') + K.c(96 + 70 * v.b + 120 * v.c, 108, 7, 'fA');
-      h += K.f(v.b * (1 - v.c), K.t(170, 144, 'más lejos en baldosa: apoya', 's to'));
-      h += K.f(v.c, K.t(170, 144, 'igual en los dos: debilita', 's tf'));
-      h += K.f(v.d, K.t(170, 166, 'la canica era azul: no pesa', 's tm'));
-      return h + K.f(v.e, K.ar(250, 188, 196, 188, 'lf gr') + K.t(100, 192, 'roce, en contra', 's tf'));
-    };
-    // Restar, triplicar, pesar.
-    const pesar = (v, K) => {
-      let h = '';
-      [8, 62, 116].forEach(y => { h += K.r(8, y, 324, 46, 'fc d', 10); });
-      h += K.f(v.a, K.t(170, 27, 'empujón 90 N, roce 25 N en contra', 's') + K.t(170, 47, 'neta: 90 − 25 = 65 N', 'ta'));
-      h += K.f(v.b, K.t(170, 81, 'la neta pasa de 20 N a 60 N', 's') + K.t(170, 101, 'aceleración: 3 veces', 'tg'));
-      h += K.f(v.c, K.t(90, 135, 'Tierra: 1 kg', 's') + K.t(90, 155, 'pesa 10 N', 'to'));
-      h += K.f(v.d, K.t(250, 135, 'Luna: 1 kg', 's') + K.t(250, 155, 'cerca de 1.6 N', 'tf'));
-      return h + K.f(v.e, K.t(170, 188, 'la masa sigue siendo 1 kg', 's ta'));
-    };
-    // Cuatro ideas con su caso.
-    const ideas = renglones([['a', 'masa y aceleración: morral lleno', 'fa'], ['b', 'pares: tú y la patineta se empujan', 'fg'], ['c', 'roce: la alfombra frena la ficha', 'ff'], ['d', 'peso y masa: en la Luna pesa menos', 'fo'], ['e', '¿rapidez, par, piso o lugar?', 'fc']]);
-    // De dos fuerzas a la aceleración.
-    const carrito = (v, K) => {
-      let h = K.l(20, 92, 320, 92, 'lm') + K.r(140, 56, 60, 36, 'fa', 5) + K.t(170, 79, '50 kg', 's');
-      h += K.f(v.a, K.ar(200, 74, 304, 74, 'lg gr') + K.t(262, 52, '260 N', 's tg') + K.ar(140, 74, 90, 74, 'lf gr') + K.t(106, 52, '60 N', 's tf'));
-      h += K.f(v.b, K.t(170, 122, 'neta: 260 − 60 = 200 N', 'tg'));
-      h += K.f(v.c, K.t(170, 150, '200 ÷ 50 = 4', 'ta'));
-      h += K.f(v.d, K.t(170, 178, 'acelera 4 m/s²', 'to'));
-      return h + K.f(v.e, K.t(170, 202, 'primero se juntan las fuerzas', 's tm'));
-    };
-
-    xpDetalla('icf-cn-movimiento-2', {
-      antes: [
-        ['Desde cero: flechas, kilos y newtons',
-          xpMira('dibujo', 'Para hablar de fuerzas usarás **flechas**, la unidad **newton**, la **masa** en kilogramos y la palabra **roce**.', { dib: palabrasF, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 218 }, [
-            ['Una fuerza se dibuja con una flecha: la punta dice hacia dónde.', {}],
-            ['Una flecha más larga representa una fuerza más grande.', { a: 1 }],
-            ['Se mide en newtons, N. Sostener una manzana pide cerca de 1 N.', { b: 1 }],
-            ['La masa es cuánta materia tiene algo y se mide en kilogramos, kg.', { c: 1 }],
-            ['El roce es una fuerza que se opone a que una cosa resbale sobre otra.', { d: 1 }],
-            ['Acelerar es cambiar la velocidad. La aceleración se mide en m/s².', { e: 1 }],
-          ], 'Flecha: dirección y tamaño. Newtons para la fuerza, kilogramos para la masa.'),
-          xpHaz('dibujo', 'Dibuja sobre la caja una fuerza de **30 N hacia la izquierda**. Cada marca vale 10 N.', { dib: (v, K) => { let h = K.l(20, 96, 320, 96, 'ls'); for (let k = 1; k <= 6; k++) h += K.l(200 + k * 20, 90, 200 + k * 20, 102, 'lm') + K.l(140 - k * 20, 90, 140 - k * 20, 102, 'lm'); h += K.r(140, 52, 60, 44, 'fa', 6); if (v.f > 0) h += K.ar(200, 74, 200 + v.f * 2, 74, 'lg gr'); if (v.f < 0) h += K.ar(140, 74, 140 + v.f * 2, 74, 'lg gr'); return h + K.t(170, 28, 'la flecha es la fuerza', 's tm') + K.t(170, 124, 'cada marca: 10 N', 's tm'); }, v: { f: 20 }, metas: { f: -30 }, alto: 190,
-            manijas: [{ k: 'f', min: -60, max: 60, paso: 10, et: 'arrastra: punta de la flecha', rot: () => '' }], pista: 'Primero decide hacia qué lado apunta y después cuenta las marcas desde la caja.' }, 'La flecha sale hacia la izquierda y llega a la tercera marca: 30 N.')],
-      ],
-      luego: {
-        'Juntar las fuerzas': [
-          ['Paso a paso: ¿cambia el movimiento?',
-            xpMira('dibujo', 'La **fuerza neta** es cero justo cuando el movimiento **no cambia**: ni su rapidez ni su dirección.', { dib: cambia, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-              ['Un movimiento cambia si cambia la rapidez o cambia la dirección.', {}],
-              ['Una maleta que sigue quieta no cambia: fuerza neta cero.', { a: 1 }],
-              ['Si algo va recto y siempre igual de rápido, tampoco cambia: neta cero.', { b: 1 }],
-              ['Si arranca o frena, cambia la rapidez: la neta no es cero.', { c: 1 }],
-              ['En una curva a igual rapidez cambia la dirección: tampoco es cero.', { d: 1 }],
-              ['No preguntes si se mueve: pregunta si su movimiento está cambiando.', { e: 1 }],
-            ], 'Quieto o recto y parejo: neta cero. Arrancar, frenar o girar: neta distinta de cero.'),
-            xpHaz('hoja', 'Toca los **dos** casos en que la fuerza neta **no** es cero.', { modo: 'toca', meta: [0, 2], paras: [['Una silla de la rueda de la feria da vueltas siempre igual de rápido'], ['Un cuadro cuelga quieto de una puntilla'], ['Una pelota lanzada hacia arriba sube cada vez más lento'], ['Un avión vuela recto y siempre igual de rápido']], pista: 'Busca dónde cambia la rapidez o la dirección.' }, 'La silla cambia de dirección todo el tiempo y la pelota cambia de rapidez.')],
-          ['Paso a paso: la regla y el caso',
-            xpMira('dibujo', 'En un texto, una oración puede contar un **caso** o dar una **regla** que sirve para cualquiera.', { dib: regla, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 192 }, [
-              ['Un caso cuenta lo que le pasó a una persona o a un objeto.', {}],
-              ['Mira tres oraciones sobre una tarde de trasteo.', { a: 1 }],
-              ['«Sara arrastró un cajón de 15 kg» nombra a Sara y a su cajón: caso.', { b: 1 }],
-              ['«Su cajón apenas avanzó» sigue hablando de ese cajón: caso.', { c: 1 }],
-              ['«Un piso rugoso frena más» vale en general, no solo para Sara: regla.', { d: 1 }],
-              ['La regla no usa nombres ni medidas del cuento: habla de cualquiera.', { e: 1 }],
-            ], 'Caso: lo que pasó aquí. Regla: lo que vale para cualquier objeto en esa situación.'),
-            xpHaz('hoja', 'Toca la oración que es una **regla**.', { modo: 'toca', meta: [2], paras: [['La bicicleta de Juan tiene las llantas bajas'], ['Juan tardó 20 minutos en llegar al colegio'], ['Cuanta más masa tiene un objeto, más fuerza cuesta arrancarlo igual de rápido']], pista: 'Busca la que no habla de una persona ni de un día en particular.' }, 'Habla de cualquier objeto: es una regla.')],
-          ['Paso a paso: el roce frena',
-            xpMira('dibujo', 'Sin fuerzas en contra, lo que se mueve **sigue**. En la vida diaria casi siempre hay **roce**, y por eso algo se frena.', { dib: canica, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 204 }, [
-              ['Vamos a poner a prueba una idea con una canica en dos pisos.', {}],
-              ['Idea: «el piso rugoso frena más». La canica sale con igual empujón.', { a: 1 }],
-              ['Si llega más lejos en la baldosa que en el tapete, la idea gana apoyo.', { b: 1 }],
-              ['Si llegara igual de lejos en los dos, la idea quedaría debilitada.', { c: 1 }],
-              ['Que la canica sea azul no dice nada sobre el freno: no pesa.', { d: 1 }],
-              ['Lo que la frena es el roce, una fuerza que va contra su movimiento.', { e: 1 }],
-            ], 'Un dato apoya, debilita o no pesa; el roce es la fuerza que frena lo que resbala o rueda.'),
-            xpHaz('hoja', 'Idea: «con más empujón neto, la misma caja acelera más». Pon qué hace cada dato.', { modo: 'margen', rotulos: ['la apoya', 'la debilita', 'no pesa'], meta: [2, 0, 1], paras: [['La caja era de cartón café'], ['Con el doble de empujón neto aceleró más'], ['Con empujones netos distintos aceleró siempre igual']], pista: 'Supón cierto cada dato y mira si la idea sale ganando.' }, 'El color no pesa, acelerar más la apoya y acelerar igual la debilita.')],
-        ],
-        'Fuerza, masa y aceleración': [['Paso a paso: restar, triplicar y pesar',
-          xpMira('dibujo', 'Tres cuentas frecuentes: **restar** fuerzas contrarias, ver qué pasa si la fuerza **crece** y no confundir **peso** con **masa**.', { dib: pesar, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-            ['Cada tarjeta muestra una de las tres ideas.', {}],
-            ['Con 90 N de empujón y 25 N de roce en contra, la neta es 65 N.', { a: 1 }, '$90 - 25 = 65$'],
-            ['Misma masa y neta tres veces mayor: la aceleración también se triplica.', { b: 1 }, '$60 \\div 20 = 3$'],
-            ['El peso es la fuerza con que la Tierra atrae algo: unos 10 N por kilogramo.', { c: 1 }],
-            ['En la Luna ese jalón es unas seis veces menor: el peso baja.', { d: 1 }],
-            ['La masa, la materia que tiene, no cambia al viajar.', { e: 1 }],
-          ], 'La aceleración crece como la fuerza neta; el peso depende del lugar y la masa no.'),
-          xpHaz('casillas', 'A una caja de **18 kg** la empujan con **75 N** y el roce es de **30 N**.', { filas: [{ tex: 'fuerza neta', r: '45 N' }, { tex: 'su peso en la Tierra', r: '180 N' }, { tex: 'su masa en la Luna', r: '18 kg' }], fichas: ['45 N', '180 N', '18 kg', '105 N', '3 kg', '30 N'], pista: 'Resta las fuerzas contrarias, usa 10 N por kilogramo y piensa qué no cambia al viajar.' }, '$75 - 30 = 45$, $18 \\times 10 = 180$ y la masa sigue en 18 kg.')]],
-        'Fuerzas por pares': [['Paso a paso: cada idea con su caso',
-          xpMira('dibujo', 'Cuatro ideas explican casi todos los casos de fuerzas. Aprende a **reconocer** cada una en una situación.', { dib: ideas, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-            ['Lee la situación y busca qué es lo que cambia o quién actúa.', {}],
-            ['Un morral lleno cuesta más arrancarlo que vacío: masa y aceleración.', { a: 1 }],
-            ['Al saltar de una patineta la empujas y ella te empuja: fuerzas en pares.', { b: 1 }],
-            ['Una ficha desliza menos en alfombra que en vidrio: es el roce.', { c: 1 }],
-            ['La misma piedra marca menos en un resorte en la Luna: peso, no masa.', { d: 1 }],
-            ['Fíjate si hablan de rapidez, de dos cuerpos, del piso o del lugar.', { e: 1 }],
-          ], 'Rapidez con distinta masa, dos cuerpos que se empujan, un piso que frena o un peso que cambia.'),
-          xpHaz('hoja', 'Pon al margen la idea que explica cada caso.', { modo: 'margen', rotulos: ['pares de fuerzas', 'roce', 'masa y aceleración'], meta: [2, 0, 1], paras: [['Un carrito lleno de mercado arranca más despacio con el mismo empujón'], ['Una nadadora empuja la pared y sale impulsada'], ['Los frenos aprietan el aro y la bicicleta se detiene']], pista: 'Pregunta si cambia la carga, si dos cuerpos se empujan o si algo se opone al deslizar.' }, 'Carga: masa y aceleración. Pared: par de fuerzas. Frenos: roce.')]],
-        'Más difícil: equilibrio no es acción y reacción': [
-          ['Paso a paso: de las fuerzas a la aceleración',
-            xpMira('dibujo', 'Para hallar una **aceleración** con dos fuerzas: primero la **neta** y después se **divide** entre la masa.', { dib: carrito, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 214 }, [
-              ['La cuenta final es la fuerza neta dividida entre la masa.', {}],
-              ['Un carro de 50 kg recibe 260 N hacia adelante y 60 N hacia atrás.', { a: 1 }],
-              ['Van en sentidos contrarios, así que se restan: quedan 200 N.', { b: 1 }, '$260 - 60 = 200$'],
-              ['Esa neta se reparte en la masa: 200 entre 50 son 4.', { c: 1 }, '$200 \\div 50 = 4$'],
-              ['Acelera 4 m/s²: cada segundo gana 4 m/s.', { d: 1 }],
-              ['No dividas una sola fuerza: antes junta todas las que actúan.', { e: 1 }],
-            ], 'Aceleración = fuerza neta ÷ masa; las fuerzas contrarias se restan primero.'),
-            xpHaz('dibujo', 'Un carro de **40 kg** recibe **150 N** hacia adelante. Pon el **roce** que lo deja acelerando a **2 m/s²**.', { dib: (v, K) => K.l(20, 92, 320, 92, 'lm') + K.r(140, 56, 60, 36, 'fa', 5) + K.t(170, 79, '40 kg', 's') + K.ar(200, 74, 290, 74, 'lg gr') + K.t(262, 52, '150 N', 's tg') + K.ar(140, 74, 140 - v.r * 0.6, 74, 'lf gr') + K.t(84, 52, `roce: ${R(v.r)} N`, 's tf') + K.t(170, 124, 'aceleración que se busca: 2 m/s²', 's tm'), v: { r: 20 }, metas: { r: 70 }, alto: 200,
-              manijas: [{ k: 'r', min: 0, max: 100, paso: 10, et: 'roce (N)' }], pista: 'Halla primero qué fuerza neta necesita esa aceleración y luego cuánto hay que restarle a la de adelante.' }, '$40 \\times 2 = 80$ N de neta, y $150 - 80 = 70$ N de roce.')],
-          ['Errores sobre las fuerzas',
-            xpMira('dibujo', 'Antes del final, **cuatro errores** muy comunes sobre las fuerzas.', { dib: malBien([['neta cero: quieto', 'quieto o parejo'], ['contrarias se suman', 'se restan'], ['masa ÷ fuerza', 'fuerza ÷ masa'], ['peso en kilogramos', 'peso en newtons']]), v: { f1: 0, f2: 0, f3: 0, f4: 0 }, alto: 190 }, [
-              ['Error 1: creer que neta cero es estar quieto. También puede ir parejo.', { f1: 1 }],
-              ['Error 2: sumar fuerzas contrarias. Las que van al revés se restan.', { f2: 1 }],
-              ['Error 3: dividir la masa entre la fuerza. Es la fuerza entre la masa.', { f3: 1 }],
-              ['Error 4: dar el peso en kilogramos. Es una fuerza y va en newtons.', { f4: 1 }],
-              ['Antes de calcular, dibuja las flechas y di sobre qué objeto actúa cada una.', {}],
-            ], 'Dibuja las flechas, di sobre quién actúa cada una y usa la unidad correcta.'),
-            xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Sobre un barco que avanza recto y parejo, la fuerza neta es de 0 N'], ['50 N a la derecha y 20 N a la izquierda dan una neta de 70 N'], ['Si 6 kg reciben una neta de 30 N, aceleran 5 m/s²'], ['Un paquete de arroz tiene un peso de 5 kg']], pista: 'Revisa el sentido de las fuerzas, el orden de la división y las unidades.' }, 'Recto y parejo es neta cero, y $30 \\div 6 = 5$.')],
-        ],
-      },
-      practica: {
-        'Paso a paso: ¿cambia el movimiento?': ['movimiento-contra-neta'],
-        'Fuerza, masa y aceleración': ['movimiento-doble-masa'],
-        'Paso a paso: restar, triplicar y pesar': ['movimiento-ascensor'],
-        'Fuerzas por pares': ['movimiento-pares'],
-        'Paso a paso: cada idea con su caso': ['movimiento-roce-oculto'],
-        'Paso a paso: de las fuerzas a la aceleración': ['completa-solucion'],
-        'Errores sobre las fuerzas': ['caza-error'],
-      },
-      cierre: 'Junta las fuerzas: neta cero no cambia el movimiento; la neta entre la masa da la aceleración; los pares actúan en cuerpos distintos.',
-    });
-  }
-
-  // ================================================================================================= 3 · gravedad
-  {
-    // Cinco palabras.
-    const palabrasG = renglones([['a', 'masa: la materia de algo, en kg', 'fa'], ['b', 'fuerza: empujón o jalón, en N', 'fg'], ['c', 'velocidad: metros cada segundo, m/s', 'fo'], ['d', 'vacío: un lugar sin aire', 'fz'], ['e', 'el aire frena lo que pasa por él', 'ff']]);
-    // De qué depende la atracción.
-    const depende = (v, K) => {
-      let h = '';
-      const par = (y, r, d, grosor, rot, tono) => K.c(60, y, r, tono) + K.c(60 + d, y, 7, 'fa') + K.ar(60 + d - 10, y, 60 + r + 5, y, grosor) + K.t(284, y + 4, rot, 's');
-      h += K.f(v.a, par(34, 24, 110, 'lg gr', 'más masa: más', 'fg'));
-      h += K.f(v.a, par(80, 11, 110, 'lm', 'menos masa', 'fg'));
-      h += K.f(v.b, par(122, 11, 170, 'ls', 'más lejos', 'fg'));
-      h += K.f(v.c, K.r(8, 142, 324, 34, 'fc', 8) + K.t(170, 163, '«Medimos cuánto tarda en caer…»', 's'));
-      h += K.f(v.d, K.t(170, 196, '¿quién midió? mira ese comienzo', 's tg'));
-      return h + K.f(v.e, K.t(170, 216, '«medimos» y «midió»: lo mismo', 's ta'));
-    };
-    // Una piedra en dos lugares: datos para una tesis.
-    const luna = renglones([['a', 'tesis: en la Luna se tarda más en caer', 'fg'], ['b', 'tardó más en la Luna: apoya', 'fo'], ['c', 'tardó igual en los dos: debilita', 'ff'], ['d', 'la piedra era gris: no pesa', 'fz'], ['e', 'supón el dato y mira la balanza', 'fa']]);
-    // Un bulto en un resorte.
-    const bulto = (v, K) => {
-      const col = (x, lugar, peso, largo, f, g) => K.l(x - 30, 14, x + 30, 14, 'gr') + K.pl([[x, 14], [x - 8, 14 + largo * 0.25], [x + 8, 14 + largo * 0.5], [x - 8, 14 + largo * 0.75], [x, 14 + largo]], 'lm') +
-        K.f(f, K.r(x - 34, 14 + largo, 68, 38, 'fg', 8) + K.t(x, 14 + largo + 24, '25 kg', 's')) + K.f(g, K.t(x, 144, peso, 'b ta')) + K.t(x, 166, lugar, 's tm');
-      let h = col(90, 'Tierra', '250 N', 58, v.a, v.b) + col(250, 'Luna', 'cerca de 42 N', 22, v.c, v.d);
-      return h + K.f(v.e, K.t(170, 196, 'ciencias: 25 kg es la masa', 's to'));
-    };
-    // Tres chorros de una manguera sostenida de lado.
-    const manguera = (v, K) => {
-      let h = K.r(14, 44, 46, 12, 'fz', 4) + K.l(36, 56, 36, 170, 'lm') + K.l(10, 170, 326, 170, 'lm');
-      const chorro = (largo, cls, f) => {
-        const n = Math.max(0.001, Math.min(1, f)), pts = [];
-        for (let i = 0; i <= 20; i++) { const q = n * i / 20; pts.push([62 + largo * q, 50 + 115 * q * q]); }
-        return K.f(f * 4, K.pl(pts, cls) + K.c(pts[20][0], pts[20][1], 5, 'fA'));
-      };
-      h += chorro(60, 'lm gr', v.a) + chorro(130, 'lg gr', v.b) + chorro(225, 'la gr', v.c);
-      h += K.f(v.a, K.t(122, 190, '2 m/s', 's tm')) + K.f(v.b, K.t(192, 190, '4 m/s', 's tg')) + K.f(v.c, K.t(287, 190, '7 m/s', 's ta'));
-      h += K.f(v.d, K.t(230, 30, 'la gravedad baja los tres', 's tf'));
-      return h + K.f(v.e, K.t(170, 212, 'más velocidad de lado: más lejos', 's to'));
-    };
-    // Una frase, un hecho.
-    const frase = renglones([['a', '«solo hay gravedad sobre lo que cae»', 'fg'], ['b', 'un libro quieto en la mesa pesa', 'fa'], ['c', 'peso es gravedad: la frase es falsa', 'fo'], ['d', '«el libro es de papel»: otro tema', 'fz'], ['e', 'prueba: mismo tema, idea contraria', 'fc']]);
-    // La velocidad crece parejo.
-    const caida = (v, K) => {
-      let h = K.l(34, 150, 320, 150, 'lm') + K.t(40, 16, 'velocidad (m/s)', 's tm', 'start');
-      for (let i = 0; i <= 6; i++) {
-        const x = 50 + i * 42, alto = i * 17;
-        h += K.t(x, 168, `${i} s`, 's tm');
-        h += K.f(v.a, K.r(x - 13, 150 - alto * v.a, 26, alto * v.a, 'fa', 3));
-        if (i === 0 || i === 6) h += K.f(v.b, K.t(x, 142 - alto, i * 10, 's tg'));
-      }
-      h += K.f(v.d, K.l(34, 99, 320, 99, 'lg d') + K.t(100, 90, 'media: 30', 's tg'));
-      h += K.f(v.c, K.t(170, 190, '(0 + 60) ÷ 2', 'ta'));
-      return h + K.f(v.e, K.t(170, 212, 'sin contar el freno del aire', 's tm'));
-    };
-
-    xpDetalla('icf-cn-movimiento-3', {
-      antes: [
-        ['Desde cero: las palabras de la caída',
-          xpMira('dibujo', 'Para entender por qué caen las cosas se necesitan unas pocas palabras: **masa**, **fuerza**, **velocidad**, **vacío** y **aire**.', { dib: palabrasG, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-            ['Estas cinco palabras te van a acompañar en toda la lección.', {}],
-            ['Masa es la materia que tiene algo. Se mide en kilogramos, kg.', { a: 1 }],
-            ['Fuerza es un empujón o un jalón. Se mide en newtons, N.', { b: 1 }],
-            ['Velocidad es cuántos metros avanza algo en cada segundo: m/s.', { c: 1 }],
-            ['Vacío es un lugar sin aire, como un tubo al que una bomba se lo sacó.', { d: 1 }],
-            ['El aire estorba: empuja contra las cosas que lo atraviesan.', { e: 1 }],
-          ], 'Masa en kg, fuerza en N, velocidad en m/s; vacío es sin aire.'),
-          xpHaz('hoja', 'Pon al margen qué se está diciendo en cada frase.', { modo: 'margen', rotulos: ['velocidad', 'masa', 'fuerza'], meta: [1, 0, 2], paras: [['Un bulto de cemento tiene 50 kg'], ['Una piedra baja 15 metros cada segundo'], ['Halas una cuerda con 80 N']], pista: 'Mira la unidad de cada número.' }, 'Kilogramos: masa. Metros cada segundo: velocidad. Newtons: fuerza.')],
-      ],
-      luego: {
-        'Desde cero: qué es la gravedad': [['Paso a paso: de qué depende',
-          xpMira('dibujo', 'La gravedad es más fuerte o más débil según **dos cosas**. Y en un texto, esas ideas se buscan por los **comienzos**.', { dib: depende, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 226 }, [
-            ['La atracción entre dos cuerpos depende de sus masas y de la distancia.', {}],
-            ['Con más masa, la atracción es mayor: la Tierra jala más que un cerro.', { a: 1 }],
-            ['Si los cuerpos se alejan, la atracción se debilita.', { b: 1 }],
-            ['En un texto, las primeras palabras de un párrafo anuncian su tema.', { c: 1 }],
-            ['Si preguntan quién midió, busca el comienzo que habla de medir.', { d: 1 }],
-            ['No tiene que ser la palabra exacta: basta que hable de lo mismo.', { e: 1 }],
-          ], 'Más masa, más atracción; más distancia, menos. En un texto, empieza por los comienzos.'),
-          xpHaz('hoja', 'Toca las **dos** frases ciertas sobre la gravedad.', { modo: 'toca', meta: [0, 2], paras: [['Entre dos libros hay atracción, aunque no se note'], ['Cuanto más lejos están dos cuerpos, más fuerte se atraen'], ['A igual distancia, un planeta con más masa que la Tierra atraería más'], ['Solo la Tierra puede atraer cosas']], pista: 'Piensa en las dos cosas de las que depende y en quiénes se atraen.' }, 'Todo lo que tiene masa atrae, y más cuanta más masa tiene.')]],
-        'Caer igual': [['Paso a paso: pruebas a favor y en contra',
-          xpMira('dibujo', 'Una **tesis** es una idea que se defiende. Cada dato puede **apoyarla**, **debilitarla** o **no pesar**.', { dib: luna, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-            ['Imagina que se suelta una piedra en la Luna y otra igual en la Tierra.', {}],
-            ['Tesis: desde la misma altura, en la Luna se tarda más en caer.', { a: 1 }],
-            ['Dato: la piedra tardó más en la Luna que en la Tierra. Apoya.', { b: 1 }],
-            ['Dato: tardó lo mismo en los dos lugares. Eso la debilita.', { c: 1 }],
-            ['Dato: la piedra era gris. No dice nada de la caída: no pesa.', { d: 1 }],
-            ['Para decidir, supón que el dato es cierto y mira a qué lado empuja.', { e: 1 }],
-          ], 'Apoya si confirma lo que la tesis anuncia; debilita si muestra lo contrario.'),
-          xpHaz('hoja', 'Tesis: «el aire frena a las hojas que caen». Pon qué hace cada dato.', { modo: 'margen', rotulos: ['la apoya', 'la debilita', 'no pesa'], meta: [1, 2, 0], paras: [['La hoja tardó igual con aire que sin aire'], ['La hoja era de un árbol de mango'], ['En un tubo sin aire, la hoja cayó más rápido']], pista: 'Si el aire frena, piensa qué debería pasar al quitarlo.' }, 'Igual con aire y sin aire la debilita, el mango no pesa y caer más rápido sin aire la apoya.')]],
-        'Masa y peso': [['Paso a paso: ¿masa o peso?',
-          xpMira('dibujo', 'Para separar **masa** y **peso** haz dos preguntas: ¿en qué **unidad** va? y ¿**cambia** con el lugar?', { dib: bulto, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 208 }, [
-            ['Vamos a colgar un bulto de arroz de un resorte.', {}],
-            ['El bulto tiene 25 kg. Kilogramos: es su masa.', { a: 1 }],
-            ['En la Tierra el resorte marca 250 N. Newtons: es su peso.', { b: 1 }, '$25 \\times 10 = 250$'],
-            ['En la Luna el bulto sigue teniendo 25 kg.', { c: 1 }],
-            ['Pero el resorte marcaría cerca de 42 N, la sexta parte.', { d: 1 }, '$250 \\div 6 \\approx 42$'],
-            ['En casa se dice «pesa 25 kilos», pero en ciencias esa es su masa.', { e: 1 }],
-          ], 'Masa: kilogramos, igual en todas partes. Peso: newtons, cambia con la gravedad.'),
-          xpHaz('casillas', 'Una mochila tiene **8 kg**. En la Luna, escoge el número entero más cercano.', { filas: [{ tex: 'su peso en la Tierra', r: '80 N' }, { tex: 'su masa en la Luna', r: '8 kg' }, { tex: 'su peso en la Luna', r: '13 N' }], fichas: ['80 N', '8 kg', '13 N', '48 kg', '480 N', '1.3 kg'], pista: 'Usa 10 N por kilogramo en la Tierra y recuerda cuántas veces menor es el jalón en la Luna.' }, '$8 \\times 10 = 80$ N y $80 \\div 6$ es cerca de 13 N; la masa no cambia.')]],
-        'Orbitar es caer': [['Paso a paso: ordenar lanzamientos',
-          xpMira('dibujo', 'Lo que sale **de lado** desde cierta altura también cae. Su velocidad de salida decide **qué tan lejos** llega.', { dib: manguera, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 222 }, [
-            ['Se sostiene una manguera de lado, siempre a la misma altura.', {}],
-            ['Con el agua saliendo a 2 m/s, el chorro toca el piso cerca.', { a: 1 }],
-            ['Si sale a 4 m/s, alcanza más distancia antes de tocar el piso.', { b: 1 }],
-            ['A 7 m/s llega todavía más lejos.', { c: 1 }],
-            ['La gravedad baja los tres chorros; cambia cuánto avanzan de lado.', { d: 1 }],
-            ['Para ordenar, pregunta qué salió con más velocidad de lado.', { e: 1 }],
-          ], 'A más velocidad de lado, cae más lejos; ninguno deja de caer.'),
-          xpHaz('hoja', 'Tres piedras se lanzan de lado desde la misma roca. Pon dónde cae cada una.', { modo: 'margen', rotulos: ['la más cerca', 'en el medio', 'la más lejos'], meta: [2, 0, 1], paras: [['Sale a 12 m/s'], ['Sale a 3 m/s'], ['Sale a 8 m/s']], pista: 'Ordena primero las tres velocidades.' }, 'La de 3 cae más cerca, la de 8 en medio y la de 12 más lejos.')]],
-        'Más difícil: con aire, la forma importa': [
-          ['Paso a paso: desmentir una frase',
-            xpMira('dibujo', '**Desmentir** es mostrar un hecho que choca de frente con una frase. Así se descubre que es falsa.', { dib: frase, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 200 }, [
-              ['Toma la frase y fíjate en su palabra más fuerte.', {}],
-              ['Frase: «la gravedad solo actúa sobre lo que va cayendo».', { a: 1 }],
-              ['Hecho: un libro quieto sobre la mesa tiene peso.', { b: 1 }],
-              ['El peso es gravedad, y el libro no cae: la frase es falsa.', { c: 1 }],
-              ['«El libro es de papel» es verdad, pero no toca lo que dice la frase.', { d: 1 }],
-              ['Una buena prueba habla del mismo asunto y dice lo contrario.', { e: 1 }],
-            ], 'Busca un hecho sobre el mismo asunto que no pueda ser cierto junto con la frase.'),
-            xpHaz('hoja', 'Frase falsa: «lo que cae lleva siempre la misma velocidad». Toca el hecho que la **desmiente**.', { modo: 'toca', meta: [1], paras: [['La piedra que soltaron era gris'], ['Una piedra soltada baja cada vez más rápido'], ['La piedra cayó en el patio']], pista: 'Pregunta cuál de los hechos no deja que la frase sea cierta.' }, 'Si baja cada vez más rápido, su velocidad no es siempre la misma.')],
-          ['Paso a paso: velocidad final y media',
-            xpMira('dibujo', 'Si algo **se suelta** y el aire no cuenta, parte de **0** y gana unos **10 m/s** cada segundo.', { dib: caida, v: { a: 0, b: 0, c: 0, d: 0, e: 0 }, alto: 222 }, [
-              ['Una roca se suelta desde un acantilado y cae durante 6 segundos.', {}],
-              ['Cada barra es su velocidad: sube de 10 en 10.', { a: 1 }],
-              ['Empieza en 0 y llega a 6 veces 10: 60 m/s.', { b: 1 }, '$6 \\times 10 = 60$'],
-              ['Si crece parejo, la velocidad media está justo entre la primera y la última.', { c: 1 }],
-              ['Se suman las dos y se divide entre 2: la media es 30 m/s.', { d: 1 }, '$(0 + 60) \\div 2 = 30$'],
-              ['Esto no cuenta el aire, que en caídas largas sí frena.', { e: 1 }],
-            ], 'Velocidad final: 10 por los segundos. Media, si crece parejo: (inicial + final) ÷ 2.'),
-            xpHaz('casillas', 'En un tubo muy alto y sin aire, una moneda se suelta y cae **7 segundos**.', { filas: [{ tex: 'velocidad al soltarla', r: '0 m/s' }, { tex: 'velocidad al final', r: '70 m/s' }, { tex: 'velocidad media', r: '35 m/s' }], fichas: ['0 m/s', '70 m/s', '35 m/s', '7 m/s', '17 m/s', '10 m/s'], pista: 'Piensa cómo empieza, cuánto gana por segundo y qué número queda a mitad de camino.' }, 'Parte de 0, llega a $7 \\times 10 = 70$ y la media es $70 \\div 2 = 35$.')],
-          ['Errores sobre la gravedad',
-            xpMira('dibujo', 'Antes del final, **cuatro errores** muy comunes sobre la gravedad.', { dib: malBien([['en órbita no hay', 'hay, y se orbita'], ['lo pesado gana', 'en vacío, empatan'], ['peso en kilogramos', 'peso en newtons'], ['sale ya con rapidez', 'soltado, parte de 0']]), v: { f1: 0, f2: 0, f3: 0, f4: 0 }, alto: 190 }, [
-              ['Error 1: creer que arriba, en órbita, no hay gravedad. Sin ella no habría órbita.', { f1: 1 }],
-              ['Error 2: creer que en el vacío gana lo más pesado. Llegan al tiempo.', { f2: 1 }],
-              ['Error 3: escribir el peso en kilogramos. Es una fuerza: newtons.', { f3: 1 }],
-              ['Error 4: creer que algo soltado sale ya con velocidad. Empieza en cero.', { f4: 1 }],
-              ['Y distingue siempre la caída sin aire de la caída con aire.', {}],
-            ], 'Hay gravedad en órbita; sin aire todo cae igual; el peso va en newtons.'),
-            xpHaz('hoja', 'Toca las **dos** frases correctas.', { modo: 'toca', meta: [0, 2], paras: [['Una llave soltada, sin contar el aire, va a cerca de 10 m/s al cumplir 1 s'], ['Un satélite ya no siente la gravedad de la Tierra'], ['En un tubo sin aire, una tuerca y un corcho soltados juntos llegan a la par'], ['El peso de un perro es de 12 kg']], pista: 'Revisa cómo empieza una caída, qué mantiene una órbita y las unidades.' }, 'Parte de cero y gana 10 m/s por segundo; sin aire la masa no cambia la caída.')],
-        ],
-      },
-      practica: {
-        'Paso a paso: ¿masa o peso?': ['movimiento-bascula-luna'],
-        'Orbitar es caer': ['movimiento-cabina-cae'],
-        'Paso a paso: ordenar lanzamientos': ['movimiento-canon-orbita'],
-        'Más difícil: con aire, la forma importa': ['movimiento-pluma-moneda'],
-        'Paso a paso: velocidad final y media': ['movimiento-pozo', 'completa-solucion'],
-        'Errores sobre la gravedad': ['caza-error'],
-      },
-      cierre: 'La gravedad atrae según masa y distancia; sin aire todo cae igual; la masa no cambia, el peso sí; orbitar es caer.',
-    });
-  }
-}
-;
 //#archivo js/explora-det-icf-cn-ondas.js
 // Lecciones muy detalladas del mundo «icf-cn-ondas» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 // Ciencias · «Ondas, Luz y Sonido», para quien no sabe nada de física: cada palabra (cresta, λ, hercio, normal, foco…) se
@@ -8487,5 +7962,661 @@
       'Más difícil: leer un experimento': ['completa-solucion'],
       'Errores que quitan puntos': ['caza-error'],
     },
+  });
+}
+;
+//#archivo js/explora-det-icf-en-palabras.js
+// Lecciones muy detalladas del mundo «icf-en-palabras» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección. Para
+// quien no sabe nada de inglés: la explicación va en español, cada palabra en inglés se presenta con su sentido y cómo suena,
+// los ejercicios van intercalados (`practica`) y los ejemplos son distintos de los de los ejercicios. Ningún ejercicio sale
+// antes de que sus palabras se hayan enseñado.
+{
+  const filas = ps => ps.map(p => [].concat(p));
+  const mira = (texto, paras, momentos, idea) => xpMira('hoja', texto, { paras: filas(paras) },
+    momentos.map(([dice, luz = [], nota, tacha]) => [dice, { luz, ...(nota ? { nota } : {}), ...(tacha ? { tacha } : {}) }]), idea);
+  const margen = (texto, rotulos, meta, paras, pista, idea) => xpHaz('hoja', texto, { modo: 'margen', rotulos, meta, paras: filas(paras), pista }, idea);
+  const toca = (texto, meta, paras, pista, idea) => xpHaz('hoja', texto, { modo: 'toca', meta, paras: filas(paras), pista }, idea);
+  const mDib = (dib, texto, v, momentos, idea, alto) => xpMira('dibujo', texto, { dib, v, alto }, momentos, idea);
+
+  // ------------------------------------------------------------------------------------------------ dibujos
+  // El reloj de las tomas: v.n pastillas ya puestas, cada v.c horas desde las v.i.
+  const tomas = (v, K) => {
+    const X = h => 24 + h / 24 * 292;
+    let h = K.r(24, 76, 292, 14, 'fc', 7);
+    for (let t = 0; t <= 24; t += 4) h += K.l(X(t), 72, X(t), 94, 'lm') + K.t(X(t), 112, t, 's tm');
+    for (let k = 0; k < Math.round(v.n); k++) { const x = X(v.i + k * v.c); h += K.l(x, 52, x, 76, 'lm') + K.c(x, 40, 12, k ? 'fg' : 'fo') + K.t(x, 45, k + 1, 's'); }
+    return h + K.t(170, 20, v.t || '', 's tm') + K.t(170, 146, v.r || '', 'b ta');
+  };
+  // El tiquete: v.n renglones llenos.
+  const TIQ = [['Day', 'Monday'], ['Leaves', 'quarter past three'], ['Arrives', 'nine o\'clock'], ['Price', 'fifteen thousand'], ['Seat', 'thirty']];
+  const boleta = (v, K) => {
+    let h = K.r(14, 8, 312, 178, 'fc', 14) + K.t(170, 30, v.t || 'Bus ticket', 'b ta');
+    TIQ.forEach(([a, b], i) => { const y = 58 + i * 27; h += K.t(34, y, a, 's tm', 'start') + K.l(120, y + 5, 306, y + 5, 'ls') + (i < v.n ? K.t(212, y, b, 's tg') : ''); });
+    return h;
+  };
+  // La calle de los edificios: v.n edificios ya nombrados.
+  const CALLE = [['bank'], ['church'], ['restaurant']];
+  const calle = (v, K) => {
+    let h = K.l(12, 118, 328, 118, 'lm gr');
+    CALLE.forEach(([t], i) => { const x = 28 + i * 102; h += K.r(x, 46 - (i % 2) * 12, 80, 72 + (i % 2) * 12, i < v.n ? 'fa' : 'fc', 6) + K.r(x + 32, 94, 16, 24, 'fc', 2) + K.t(x + 40, 140, i < v.n ? t : '?', 'b'); });
+    return h + K.t(170, 18, v.r || '', 's ta');
+  };
+
+  // El cielo con termómetro: v.c 0 sol, 1 nubes, 2 lluvia, 3 viento; v.t 0 frío … 3 mucho calor.
+  const nube = (K, x, y) => K.c(x - 22, y + 4, 15, 'fz sn') + K.c(x, y - 8, 21, 'fz sn') + K.c(x + 23, y + 4, 15, 'fz sn') + K.r(x - 24, y + 2, 48, 17, 'fz sn', 8);
+  const cielo2 = (v, K) => {
+    const c = Math.round(v.c), t = Math.max(0, Math.min(3, v.t));
+    let h = K.r(12, 8, 248, 132, 'fc', 14);
+    if (c === 0) h += K.c(136, 72, 28, 'fG') + [0, 60, 120, 180, 240, 300].map(g => K.l(...K.at(136, 72, 36, g), ...K.at(136, 72, 50, g), 'lg gr')).join('');
+    if (c === 1) h += nube(K, 100, 62) + nube(K, 180, 88);
+    if (c === 3) h += [46, 74, 102].map((y, i) => K.pl([[40 + i * 14, y], [180, y], [200, y - 10], [186, y - 20]], 'la gr')).join('');
+    h += K.r(292, 12, 18, 112, 'fc', 9) + K.r(296, 118 - (t + 1) * 25, 10, (t + 1) * 25, 'fF', 4) + K.c(301, 128, 13, 'fF');
+    return h + K.t(170, 168, v.r || '', 'b tg');
+  };
+  // Un recorrido en cuadras: v.x (columna 0..2) y v.y (fila 0..2) donde va la persona.
+  const cuadras = (v, K) => {
+    const X = x => 80 + x * 90, Y = y => 170 - y * 66;
+    let h = '';
+    for (let x = 0; x < 3; x++) h += K.l(X(x), Y(0), X(x), Y(2), 'ls gr');
+    for (let y = 0; y < 3; y++) h += K.l(X(0), Y(y), X(2), Y(y), 'ls gr');
+    h += K.c(X(1), Y(0), 6, 'fo') + K.c(X(v.x), Y(v.y), 12, 'fg');
+    return h + K.t(170, 200, v.r || '', 'b tg') + K.t(X(1) + 18, Y(0) + 4, 'salida', 's tm', 'start');
+  };
+
+  // ====================================================================================================== 1 · food
+  xpDetalla('icf-en-palabras-1', {
+    antes: [
+      ['Desde cero: ir de compras',
+        mira('Empecemos desde cero. **Hacer mercado** es comprar la comida. Estas son las palabras del lugar.', [['market', 'shop'], ['food', 'week'], ['shopping list']], [
+          ['«Market», que suena «márket», es el mercado. «Shop», «shop», es tienda.', [0, 1]],
+          ['«Food», «fud», es la comida, y «week», «uik», la semana.', [2, 3]],
+          ['«Shopping list», «shóping list», es la lista del mercado.', [4]],
+          ['«Today» ya la conoces: es hoy.', []],
+          ['Con estas cinco ya sabes dónde, qué y para cuándo.', [0, 2, 4]],
+        ], 'market mercado, shop tienda, food comida, week semana, shopping list lista de compras.'),
+        mira('Lo que **hace** la gente en el mercado se dice con estos verbos.', [['We need food.'], ['She buys bread.'], ['The list says:', 'two onions.'], ['We do not need', 'sugar.']], [
+          ['«Need», «nid», es necesitar: necesitamos comida.', [0]],
+          ['«Buy», «bai», es comprar. Con «she» lleva «s»: ella compra pan.', [1]],
+          ['«The list says» es: la lista dice. «Says», «ses».', [2, 3]],
+          ['«Do not need» es: no necesitamos. «Sugar», «shúgar», es azúcar.', [4, 5]],
+          ['«Do not» niega el verbo; lo que viene después no se compra.', [4]],
+        ], 'need necesitar, buy comprar, says dice, do not need no necesitar.'),
+        mira('Tres palabras para **describir** el mercado y la comida.', [['big', 'busy'], ['fresh', 'sweet'], ['The market is busy.']], [
+          ['«Big», «big», es grande, y «busy», «bízi», lleno de gente.', [0, 1]],
+          ['«Fresh», «fresh», es fresco: recién cogido.', [2]],
+          ['«Sweet», «suit», es dulce, como una fruta madura.', [3]],
+          ['«The market is busy»: el mercado está lleno de gente.', [4]],
+        ], 'big grande, busy con mucha gente, fresh fresco, sweet dulce.'),
+        margen('Pon al margen qué quiere decir cada una.', ['necesitamos', 'la semana', 'comprar'], [1, 2, 0], ['week', 'buy', 'we need'], 'Una es de tiempo y dos son de lo que se hace.', 'Week semana, buy comprar y we need necesitamos.')],
+    ],
+    luego: {
+      'Frutas y verduras': [
+        ['Paso a paso: leer una lista',
+          mira('Una lista dice **cuántos** y **qué**. Primero va el número y después la cosa.', [['The list:'], ['two mangoes,', 'five onions,'], ['a bottle of water,', 'a bag of beans']], [
+            ['Los números ya los viste: one, two, three, four, five.', []],
+            ['«Two mangoes» son dos mangos; «five onions», cinco cebollas.', [1, 2]],
+            ['«A bottle of», «a bótel ov», es una botella de: agua, leche o jugo.', [3]],
+            ['«A bag of», «a bag ov», es una bolsa de: fríjoles, arroz o papas.', [4]],
+            ['«A bottle» es una sola botella, aunque tenga mucha agua.', [3]],
+            ['Lo que la lista no nombra, no se compra.', [1, 2, 3, 4]],
+          ], 'El número va antes de la cosa; a bottle of y a bag of cuentan una botella o una bolsa.'),
+          mira('Más cosas para beber y algunas que van en **recipientes**.', [['juice', 'water', 'coffee'], ['orange juice'], ['a cup of tea', 'a glass of water'], ['a box of eggs']], [
+            ['«Juice», «yus», es jugo; «water», «uóter», agua; «coffee», «cófi», café.', [0, 1, 2]],
+            ['«Orange juice» es jugo de naranja: primero la fruta.', [3]],
+            ['«A cup of», una taza de; «tea», «ti», es té.', [4]],
+            ['«A glass of», un vaso de. «Glass» suena «glas».', [5]],
+            ['«A box of», una caja de: una caja de huevos.', [6]],
+          ], 'juice jugo, water agua, coffee café, tea té; cup taza, glass vaso, box caja.'),
+          margen('Pon al margen lo que pide cada renglón.', ['un vaso de leche', 'seis zanahorias', 'una bolsa de azúcar'], [1, 2, 0], ['six carrots', 'a bag of sugar', 'a glass of milk'], 'Mira el primer pedazo: número, bolsa o vaso.', 'Seis zanahorias, una bolsa de azúcar y un vaso de leche.'),
+          toca('«three oranges and a bottle of juice». Toca **lo que compras**.', [1, 2], ['one orange', 'three oranges', 'a bottle of juice', 'a bag of juice'], 'Revisa el número y el recipiente.', 'Tres naranjas y una botella de jugo.')],
+      ],
+      'Contar la comida': [
+        ['Paso a paso: elegir a, an o some',
+          mira('Para escoger **a**, **an** o **some** haz dos preguntas.', [['___ egg', '___ carrot'], ['___ lemons', '___ sugar']], [
+            ['Primera pregunta: ¿es una sola cosa o varias?', []],
+            ['«Egg» es una y empieza con sonido de vocal: «an egg».', [0], { 0: 'an' }],
+            ['«Carrot» es una y empieza con consonante: «a carrot».', [1], { 0: 'a' }],
+            ['«Lemons», limones, son varios: «some lemons».', [2], { 1: 'some' }],
+            ['«Sugar» no se cuenta: «some sugar», un poco de azúcar.', [3], { 1: 'some' }],
+          ], 'Una con vocal: an. Una con consonante: a. Varias o sin contar: some.'),
+          mira('Cuidado: a veces la **palabra del medio** decide.', [['a bag of onions'], ['an apple pie'], ['some cheese'], ['a big egg']], [
+            ['«A bag of onions»: se cuenta la bolsa, una sola, así que «a».', [0]],
+            ['«An apple pie», un pastel de manzana: sigue «apple», vocal, y va «an».', [1]],
+            ['«Cheese», queso, no se cuenta: «some cheese».', [2]],
+            ['«A big egg»: lo que sigue es «big», que empieza con b: «a».', [3]],
+          ], 'Mira la palabra que va justo después de a o an.'),
+          margen('Escoge a, an o some para cada una.', ['some', 'an', 'a'], [1, 2, 0], ['___ orange', '___ mango', '___ carrots'], 'Cuenta y escucha el primer sonido.', 'An orange, a mango y some carrots.'),
+          toca('Toca las que están **bien** escritas.', [0, 3], ['some water', 'a onion', 'an carrots', 'an egg'], 'Revisa el número y el sonido con que empieza.', '«Some water» y «an egg» están bien.')],
+      ],
+      'En la tienda: precios': [
+        ['Paso a paso: leer un precio',
+          mira('En Colombia los precios van en **miles**. En inglés: **thousand**.', [['one thousand', 'six thousand'], ['seven thousand pesos'], ['The bread costs', 'nine thousand pesos.']], [
+            ['«Thousand», «záusand», es mil. «One thousand» es mil.', [0]],
+            ['El número va antes: «six thousand» es seis mil.', [1]],
+            ['«Seven thousand pesos»: siete mil pesos.', [2]],
+            ['«Costs», «costs», es cuesta. El pan cuesta nueve mil.', [3, 4]],
+            ['Para leer un precio, busca la palabra antes de «thousand».', [1, 2, 4]],
+          ], 'thousand es mil; el número de antes dice cuántos miles.'),
+          mira('Después se **paga** y se agradece.', [['The mangoes are', 'one thousand pesos.'], ['They are cheap.'], ['He pays.'], ['Thank you!']], [
+            ['«Are» va con varios: los mangos valen mil pesos.', [0, 1]],
+            ['«They are cheap»: son baratos.', [2]],
+            ['«Pay», «péi», es pagar: él paga.', [3]],
+            ['«Thank you», «zenk yu», es gracias.', [4]],
+            ['«Then», luego, une lo que pasa después: paga y luego da las gracias.', [3, 4]],
+          ], 'pay pagar, thank you gracias, are + cosas en plural.'),
+          margen('Pon al margen cuánto vale cada cosa.', ['$7 000', '$6 000', '$1 000'], [1, 0, 2], ['The cheese is six thousand pesos.', 'The coffee is seven thousand pesos.', 'The lemon is one thousand pesos.'], 'Busca la palabra del número antes de «thousand».', 'Six es 6, seven es 7 y one es 1 mil.'),
+          toca('«The juice is eight thousand pesos.» Toca cuánto vale.', [2], ['$18 000', '$800', '$8 000'], '«Eight» es ocho.', '«Eight thousand» son ocho mil.')],
+        ['Paso a paso: pedir en la mesa',
+          mira('En un restaurante se **pide** con cortesía.', [['restaurant', 'waiter'], ['table', 'hungry'], ['I would like', 'a salad, please.'], ["I'd like a salad."]], [
+            ['«Restaurant» es restaurante y «waiter», «uéiter», mesero.', [0, 1]],
+            ['«Table», «téibol», es mesa, y «hungry», con hambre.', [2, 3]],
+            ['«I would like», «ai ud laik», es quisiera.', [4, 5]],
+            ['Corto: «I\'d like», «aid laik». Es lo mismo.', [6]],
+            ['«Please», «plis», es por favor, y va al final.', [5]],
+          ], 'restaurant, waiter mesero, table mesa, hungry con hambre; I would like es quisiera.'),
+          mira('Antes de pedir, hay que **sentarse**.', [['They sit', 'at a small table.'], ['At home,', 'she helps.'], ['This week']], [
+            ['«Sit», «sit», es sentarse: «they sit», ellos se sientan.', [0]],
+            ['«A small table», una mesa pequeña: «small», «smol».', [1]],
+            ['«At home» es en casa.', [2]],
+            ['«Helps», «jelps», ayuda: ella ayuda.', [3]],
+            ['«This week», «dis uik», es esta semana.', [4]],
+          ], 'sit sentarse, small pequeña, at home en casa, helps ayuda, this week esta semana.'),
+          mira('Los **platos** y cómo decir lo que **no** quieres.', [['chicken', 'fish', 'meat'], ['soup', 'salad', 'rice'], ['rice with chicken'], ['No meat,', 'thank you.']], [
+            ['«Chicken», «chíken», es pollo; «fish», «fish», pescado; «meat», «mit», carne.', [0, 1, 2]],
+            ['«Soup», «sup», sopa; «salad», «sálad», ensalada.', [3, 4, 5]],
+            ['«With», «uiz», es con: «rice with chicken», arroz con pollo.', [6]],
+            ['«No meat» quiere decir sin carne: no la traigan.', [7, 8]],
+            ['«His mother» es la mamá de él; «Andrés and his mother», dos pedidos.', []],
+          ], 'chicken pollo, fish pescado, meat carne, soup sopa, salad ensalada, with con, no sin.'),
+          margen('«I\'d like meat with potatoes. No soup, thank you.» Pon al margen si se sirve.', ['sí, la pide', 'no la quiere', 'sí, con la carne'], [2, 0, 1], ['potatoes', 'meat', 'soup'], 'La palabra «No» quita una comida; «with» la acompaña.', 'La carne con papas se sirve; la sopa no.'),
+          toca('Toca la forma **más cortés** de pedir un té.', [2], [['Tea!'], ['I want tea.'], ["I'd like a cup of tea, please."]], 'Busca «please» y la expresión que quiere decir quisiera.', '«I\'d like…, please» es la forma cortés.')],
+      ],
+      'Más difícil: dónde se guarda': [
+        ['Paso a paso: preguntar al comprar',
+          mira('Dos preguntas útiles al comprar: el **precio** y **pedir** algo.', [['How much', 'is', 'the cheese?'], ['How much', 'are', 'the mangoes?']], [
+            ['Primero «How much», cuánto.', [0, 3]],
+            ['Después el verbo: «is» para una sola cosa.', [1]],
+            ['«Are» para varias cosas: los mangos.', [4]],
+            ['Al final la cosa por la que preguntas.', [2, 5]],
+            ['El orden es siempre: How much, is o are, la cosa.', [0, 1, 2]],
+          ], 'How much + is (una) o are (varias) + la cosa.'),
+          mira('Para **pedir**: **Can I have…?** quiere decir «¿me da…?».', [['Can I', 'have', 'a bottle of water,', 'please?']], [
+            ['«Can I», «ken ai», es ¿puedo?', [0]],
+            ['«Have», «jav», aquí es llevar o tomar.', [1]],
+            ['Después, lo que quieres: una botella de agua.', [2]],
+            ['Al final se pone «please», por favor.', [3]],
+            ['Después de «can» el verbo va sin «s»: «have».', [1]],
+          ], 'Can I have + lo que quieres + please.'),
+          xpHaz('fichas', 'Arma la pregunta del precio de **las zanahorias**.', { slots: [{ x: 62, y: 50, w: 110 }, { x: 160, y: 50, w: 64 }, { x: 268, y: 50, w: 128 }], fichas: ['How much', 'are', 'the carrots?', 'is'], meta: ['How much', 'are', 'the carrots?'], alto: 100, pista: 'Las zanahorias son varias.' }, '«How much are the carrots?»'),
+          toca('Toca la petición **bien** armada.', [1], [['I can have a tea?'], ['Can I have a tea, please?'], ['Can I has a tea?']], 'Empieza con «Can I» y el verbo va sin «s».', '«Can I have a tea, please?»')],
+        ['Errores comunes',
+          mira('Tres errores que se repiten. Mira bien cada **par**.', [['How much', 'How many'], ['an apple', 'a apple'], ['two mango', 'two mangoes']], [
+            ['Para el precio se usa «How much», no «How many» (cuántos).', [0], { 0: 'precio: much' }],
+            ['Antes de sonido de vocal va «an», no «a».', [2], { 1: 'an' }],
+            ['Con dos o más la palabra lleva «s» o «es»: «two mangoes».', [5], { 2: 'plural' }],
+            ['«I like» es me gusta; «I would like» es quisiera.', []],
+            ['«I do not like carrots»: no me gustan las zanahorias. «Favourite», favorito.', []],
+          ], 'How much para precio, an antes de vocal, plural con s; like gustar y would like quisiera.'),
+          margen('Pon al margen qué quiere decir.', ['mi favorita', 'no me gusta', 'quisiera'], [2, 0, 1], ['I would like soup.', 'My favourite fruit is the mango.', 'I do not like fish.'], 'Busca «would», «favourite» y «not».', 'Would like quisiera, favourite favorita, do not like no me gusta.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: leer una lista': ['ew-canasta', 'genero-o-cita'],
+      'Paso a paso: elegir a, an o some': ['llena-hueco'],
+      'Paso a paso: leer un precio': ['ew-precios'],
+      'Paso a paso: pedir en la mesa': ['ew-pedido'],
+      'Más difícil: dónde se guarda': ['ew-nevera'],
+      'Paso a paso: preguntar al comprar': ['ew-frase'],
+    },
+    cierre: 'Ya sabes hacer mercado en inglés: listas, cantidades, precios, pedidos y preguntas.',
+  });
+
+  // ====================================================================================================== 2 · body
+  xpDetalla('icf-en-palabras-2', {
+    antes: [
+      ['Desde cero: sentirse mal',
+        mira('Empecemos desde cero. A veces el cuerpo **no está bien**. Estas palabras lo cuentan.', [['sick', 'healthy'], ['Monday morning'], ['school nurse'], ['busy']], [
+          ['«Sick», «sik», es enfermo. Lo contrario es «healthy», «jélzi», sano.', [0, 1]],
+          ['«Monday morning» es el lunes por la mañana.', [2]],
+          ['«School nurse», la enfermera del colegio. «Nurse», «ners», ya la conoces.', [3]],
+          ['«Busy», ocupada: tiene mucho que hacer.', [4]],
+          ['«Mrs. Lara» es la señora Lara.', []],
+        ], 'sick enfermo, healthy sano, school nurse enfermera del colegio, busy ocupada.'),
+        mira('Lo que **pasa** en la enfermería.', [['Many students', 'wait.'], ['They sit', 'on the chairs.'], ['near her door'], ['She asks.', 'He says.']], [
+          ['«Many», «méni», es muchos; «wait», «uéit», esperar.', [0, 1]],
+          ['«Sit», «sit», es sentarse: se sientan en las sillas.', [2, 3]],
+          ['«Near her door», «nir», cerca de su puerta.', [4]],
+          ['«Ask», «ask», es preguntar, y «say», decir: ella pregunta, él dice.', [5, 6]],
+          ['«Her» es de ella y «his», de él.', [4]],
+        ], 'many muchos, wait esperar, sit sentarse, near cerca, ask preguntar, say decir.'),
+        mira('La pregunta de la enfermera y las **respuestas** típicas.', [['What is the matter?'], ['I am sick.'], ['I am very hot.'], ['I cannot walk well.', 'because…']], [
+          ['«What is the matter?», «uót is de máter», es ¿qué te pasa?', [0]],
+          ['«I am sick»: estoy enfermo.', [1]],
+          ['«I am very hot»: tengo mucho calor. «Hot» también es caliente.', [2]],
+          ['«Cannot walk well»: no puedo caminar bien. «Because», «bicós», es porque.', [3, 4]],
+          ['«Comes in» es entra: «Luis comes in», Luis entra.', []],
+        ], 'What is the matter? ¿qué te pasa?; hot caliente; cannot no poder; because porque.'),
+        margen('Pon al margen qué quiere decir.', ['porque', 'sano', 'esperar'], [2, 0, 1], ['wait', 'because', 'healthy'], 'Una es una acción, otra une dos ideas y otra es lo contrario de enfermo.', 'Wait esperar, because porque y healthy sano.')],
+    ],
+    luego: {
+      'Las partes del cuerpo': [
+        ['Paso a paso: nombrar cada parte',
+          mira('Del **cuello** a las **manos**, parte por parte.', [['neck', 'shoulder', 'back'], ['arm', 'hand', 'finger'], ['stomach'], ['leg', 'knee', 'foot']], [
+            ['«Shoulder», «shóulder», es hombro, y «back», «bak», la espalda.', [1, 2]],
+            ['«Finger», «fínguer», es un dedo de la mano.', [5]],
+            ['«Knee», «ni», es la rodilla: la «k» no suena.', [8]],
+            ['«Arm» y «hand» van juntos: la mano termina el brazo.', [3, 4]],
+            ['Abajo: «leg», pierna; «knee», rodilla; «foot», pie.', [7, 8, 9]],
+          ], 'neck cuello, shoulder hombro, back espalda, finger dedo, knee rodilla (la k no suena).'),
+          mira('Truco: aprende cada parte con **algo que hace**.', [['I see', 'with my eyes.'], ['I hear', 'with my ears.'], ['I write', 'with my hand.'], ['I walk', 'with my legs.']], [
+            ['«I see», «ai si», veo: con los ojos, «eyes».', [0, 1]],
+            ['«I hear», «ai jir», oigo: con las orejas, «ears».', [2, 3]],
+            ['«I write», «ai ráit», escribo: con la mano, «hand».', [4, 5]],
+            ['«I walk», camino: con las piernas, «legs».', [6, 7]],
+            ['Haz el movimiento y di la palabra en voz alta.', []],
+          ], 'Une cada parte con su acción: ver, oír, escribir y caminar.'),
+          margen('Pon al margen qué parte es.', ['rodilla', 'hombro', 'dedo'], [1, 2, 0], ['shoulder', 'finger', 'knee'], 'Una dobla la pierna, otra une el brazo y otra está en la mano.', 'Shoulder hombro, finger dedo y knee rodilla.'),
+          toca('Toca las partes que **no** están en la pierna.', [1, 3], ['knee', 'neck', 'foot', 'back'], 'Dos de estas quedan arriba de la cintura.', '«Neck», cuello, y «back», espalda, no son de la pierna.')],
+      ],
+      'Me duele': [
+        ['Paso a paso: hurt o hurts',
+          mira('Escoger **hurt** o **hurts**: cuenta cuántas partes duelen.', [['My back', '___.'], ['Her legs', '___.'], ['His eye', '___.']], [
+            ['«My back» es una espalda: «My back hurts».', [0, 1], { 0: 'hurts' }],
+            ['«Her legs», sus piernas, son dos: «Her legs hurt».', [2, 3], { 1: 'hurt' }],
+            ['«His eye», un ojo: «His eye hurts».', [4, 5], { 2: 'hurts' }],
+            ['«Teeth» y «feet» son plurales, aunque no lleven «s».', []],
+            ['Entonces con ellos va «hurt».', []],
+          ], 'Una parte: hurts. Varias (también teeth y feet): hurt.'),
+          mira('Los **nombres de los males** van con **I have a**.', [['a headache', 'a toothache'], ['a stomach ache'], ['a cough', 'a cold'], ['He has', 'a cold.']], [
+            ['«Headache» es dolor de cabeza; «toothache», «túzeik», dolor de muela.', [0, 1]],
+            ['«Stomach ache», dolor de estómago. «Ache», «éik», es dolor.', [2]],
+            ['«Cough», «cof», es tos; «cold», «cóuld», gripa o resfriado.', [3, 4]],
+            ['«Fever», «fíver», es fiebre: también va con «I have a».', []],
+            ['Con he o she se dice «has»: «He has a cold».', [5, 6]],
+          ], 'I have a headache, a toothache, a cough, a cold o a fever; he y she: has.'),
+          margen('Pon al margen qué siente.', ['dolor de muela', 'tos', 'gripa'], [1, 2, 0], ['I have a cough.', 'I have a cold.', 'I have a toothache.'], '«Tooth» es muela o diente.', 'Cough tos, cold gripa y toothache dolor de muela.'),
+          toca('Toca la oración correcta: duelen **los dedos**.', [2], [['My finger hurt.'], ['My fingers hurts.'], ['My fingers hurt.']], 'Son varios dedos.', '«My fingers hurt».')],
+      ],
+      'Quién atiende': [
+        ['Paso a paso: ¿a quién voy?',
+          mira('Haz una pregunta: ¿son los **dientes**, estoy **enfermo** o quiero **comprar**?', [['teeth', '→ dentist'], ['I am ill.', '→ doctor'], ['I want to buy…', '→ pharmacist']], [
+            ['Dientes y muelas van donde el «dentist».', [0, 1]],
+            ['Si te sientes mal en todo el cuerpo, va el «doctor».', [2, 3]],
+            ['«Ill» es otra palabra para enfermo.', [2]],
+            ['«I want to buy» es quiero comprar: va donde el «pharmacist».', [4, 5]],
+            ['«Everybody», «évribodi», es todos: la enfermera ayuda a todos.', []],
+          ], 'Dientes: dentist. Enfermo: doctor. Comprar remedios: pharmacist.'),
+          mira('Los **remedios** que se compran.', [['medicine', 'pill'], ['syrup', 'a box of pills'], ['ice']], [
+            ['«Medicine», «médisin», es remedio.', [0]],
+            ['«Pill», «pil», es pastilla, y «syrup», «sírop», jarabe.', [1, 2]],
+            ['«A box of pills», una caja de pastillas.', [3]],
+            ['«Ice», «áis», es hielo: baja la hinchazón de un golpe.', [4]],
+            ['«Help», ayudar, «give», dar y «put», poner: lo que hace la enfermera.', []],
+          ], 'medicine remedio, pill pastilla, syrup jarabe, ice hielo.'),
+          margen('Pon al margen a quién vas.', ['pharmacist', 'dentist', 'doctor'], [1, 2, 0], ['My teeth are bad.', 'I feel very ill.', 'I need to buy pills.'], 'Dientes, todo el cuerpo o comprar.', 'Dientes: dentist; mal: doctor; comprar: pharmacist.'),
+          toca('Toca lo que se **toma con cuchara**.', [1], ['pill', 'syrup', 'ice'], 'Es un líquido para la tos.', '«Syrup», jarabe.')],
+        ['Paso a paso: la receta y la hora',
+          mira('La receta dice **cada cuánto** se toma el remedio.', [['Take one pill', 'every three hours.'], ['once a day'], ['twice a day'], ['after lunch', 'before dinner']], [
+            ['«Take» es toma; «every», «évri», es cada: cada tres horas.', [0, 1]],
+            ['«Once», «uáns», es una vez: una vez al día.', [2]],
+            ['«Twice», «tuáis», dos veces.', [3]],
+            ['«After», «áfter», después; «before», «bifór», antes.', [4, 5]],
+            ['Tres veces es «three times».', []],
+          ], 'every cada; once una vez, twice dos veces; after después, before antes.'),
+          mDib(tomas, 'Se **cuenta** desde la primera toma, sumando el mismo número de horas.', { n: 0, i: 8, c: 4, t: '', r: '' }, [
+            ['«Every four hours», cada cuatro horas, empezando a las 8:00.', { t: 'every four hours', n: 0 }],
+            ['La primera pastilla es a las 8:00.', { n: 1, r: '8:00' }],
+            ['Cuatro horas más: 12:00.', { n: 2, r: '8:00 + 4 = 12:00' }],
+            ['Se suman otras cuatro horas y salen las 16:00.', { n: 3, r: '12:00 + 4 = 16:00' }],
+            ['Para saber la siguiente, suma las horas otra vez.', { r: '8:00 · 12:00 · 16:00' }],
+          ], 'Suma el número de horas desde cada toma para hallar la siguiente.', 160),
+          mira('Otras palabras de la receta del médico.', [['Tomorrow', 'sees'], ['first pill', 'rest'], ['Drink water.'], ['in bed', 'breakfast and dinner']], [
+            ['«Tomorrow», «tumórou», es mañana (el día que sigue).', [0]],
+            ['«The doctor sees Luis»: el médico atiende a Luis.', [1]],
+            ['«First», primera; «rest», descansar.', [2, 3]],
+            ['«Drink», tomar un líquido: «Drink water».', [4]],
+            ['«In bed», en cama; «breakfast», desayuno, y «dinner», comida de la noche.', [5, 6]],
+          ], 'tomorrow mañana, sees atiende, rest descansar, drink tomar, breakfast desayuno, dinner cena.'),
+          margen('Pon al margen cuántas veces.', ['2 veces al día', '3 veces al día', '1 vez al día'], [2, 0, 1], ['Take it once a day.', 'Take it twice a day.', 'Take it three times a day.'], 'Once, twice y three times.', 'Once 1, twice 2 y three times 3.')],
+      ],
+      'Más difícil: las órdenes del cuerpo': [
+        ['Paso a paso: obedecer una orden',
+          mira('Tres verbos de **movimiento** y los dos **lados**.', [['raise', 'bend', 'put'], ['left', 'right'], ['Raise your left hand.']], [
+            ['«Raise», «réis», es levantar.', [0]],
+            ['«Bend», «bend», es doblar.', [1]],
+            ['«Put», poner: «put your hand on your back».', [2]],
+            ['«Left», «left», izquierda, y «right», «ráit», derecha.', [3, 4]],
+            ['«Raise your left hand»: levanta tu mano izquierda.', [5]],
+          ], 'raise levanta, bend dobla, put pon; left izquierda, right derecha.'),
+          mira('Lee la orden en **tres pasos**: verbo, lado y parte.', [['Put', 'your right', 'hand', 'on your stomach.']], [
+            ['Primero el verbo: «Put», pon.', [0]],
+            ['Luego el lado: «your right», tu derecha.', [1]],
+            ['Después la parte: «hand», mano.', [2]],
+            ['Y dónde: «on your stomach», sobre el estómago.', [3]],
+            ['Junto: pon tu mano derecha en el estómago.', [0, 1, 2, 3]],
+          ], 'Verbo, lado, parte y lugar: así se lee una orden.'),
+          mira('En el gimnasio, la orden se da al **grupo** y después se lavan las manos.', [['gym', 'other students'], ['The teacher says:'], ['Then', 'they wash', 'their hands.']], [
+            ['«Gym», «yim», es el gimnasio; «other», «áder», los otros.', [0, 1]],
+            ['«The teacher says»: el profesor dice.', [2]],
+            ['«Then», luego; «wash», «uósh», lavar.', [3, 4]],
+            ['«Their hands», las manos de ellos.', [5]],
+            ['«Some water» es un poco de agua: «drink some water».', []],
+          ], 'gym gimnasio, other otros, wash lavar, their de ellos.'),
+          margen('Pon al margen qué pide cada orden.', ['dobla el brazo derecho', 'levanta el pie izquierdo', 'toca tu espalda'], [1, 0, 2], ['Raise your left foot.', 'Bend your right arm.', 'Touch your back.'], 'Mira el verbo y luego el lado.', 'Raise levanta, bend dobla y touch toca.'),
+          toca('Toca la orden: **dobla la rodilla derecha**.', [1], [['Raise your right knee.'], ['Bend your right knee.'], ['Bend your left arm.']], 'Doblar es «bend»; derecha, «right».', '«Bend your right knee».')],
+        ['Errores comunes',
+          mira('Tres confusiones muy comunes. Compara cada **par**.', [['left', 'right'], ['hand', 'head'], ['tooth', 'teeth']], [
+            ['«Left» es izquierda y «right», derecha. Míralas bien antes de moverte.', [0, 1]],
+            ['«Hand» es mano y «head», cabeza: se parecen pero no son iguales.', [2, 3]],
+            ['Un diente es «tooth»; varios, «teeth».', [4, 5]],
+            ['En inglés se dice «my», «your» o «his» antes de la parte.', []],
+            ['No digas «The head hurts me»: di «My head hurts».', []],
+          ], 'left/right, hand/head, tooth/teeth: míralas con cuidado.'),
+          margen('Pon al margen qué es cada palabra.', ['cabeza', 'dientes', 'mano'], [2, 0, 1], ['hand', 'head', 'teeth'], 'Dos se parecen: mira las letras del medio.', 'Hand mano, head cabeza y teeth dientes.')],
+      ],
+    },
+    practica: {
+      'Paso a paso: nombrar cada parte': ['ew-silueta', 'genero-o-cita'],
+      'Paso a paso: hurt o hurts': ['ew-duele', 'llena-hueco'],
+      'Paso a paso: ¿a quién voy?': ['ew-atiende'],
+      'Paso a paso: la receta y la hora': ['ew-pastillas'],
+      'Paso a paso: obedecer una orden': ['ew-muneco'],
+    },
+    cierre: 'Ya puedes decir qué te duele, buscar ayuda, leer una receta y seguir órdenes.',
+  });
+
+  // ====================================================================================================== 3 · clothes
+  xpDetalla('icf-en-palabras-3', {
+    antes: [
+      ['Desde cero: el cielo y la ropa',
+        mira('Empecemos desde cero. La ropa depende del **clima**: del calor o del frío.', [['It is hot.'], ['It is cold.'], ['The weather', 'is different.'], ['trip']], [
+          ['«It is hot», «it is jot»: hace calor.', [0]],
+          ['«It is cold», «cóuld»: hace frío.', [1]],
+          ['«Weather», «uéder», es el clima; «different», diferente.', [2, 3]],
+          ['«Trip», «trip», es un viaje corto o paseo.', [4]],
+          ['Cuando viajas a otra ciudad, el clima cambia y la ropa también.', [4]],
+        ], 'hot calor, cold frío, weather clima, different diferente, trip viaje.'),
+        mira('Estas palabras cuentan un **viaje**.', [['My family', 'is on a trip.'], ['On Friday', 'we are in Neiva.'], ['because', 'I need']], [
+          ['«My family», mi familia; «is on a trip», está de viaje.', [0, 1]],
+          ['«On Friday», el viernes, estamos en Neiva.', [2, 3]],
+          ['«We» ya lo viste: es nosotros.', [3]],
+          ['«Because», porque, da la razón.', [4]],
+          ['«I need», necesito: lo que hace falta llevar.', [5]],
+        ], 'family familia, because porque, I need necesito, on + día.'),
+        toca('Toca la frase que dice que hace **frío**.', [1], [['It is hot.'], ['It is cold.'], ['It is a trip.']], 'La palabra del frío empieza con «c».', '«It is cold».')],
+    ],
+    luego: {
+      'La ropa': [
+        ['Paso a paso: vestir a alguien',
+          mira('Cada prenda va en una **parte** del cuerpo.', [['head:', 'cap, hat'], ['top:', 'shirt, sweater'], ['legs:', 'trousers, skirt'], ['feet:', 'socks, shoes']], [
+            ['En la cabeza: «cap», gorra, o «hat», «jat», sombrero.', [0, 1]],
+            ['Arriba: camiseta, camisa, saco o chaqueta.', [2, 3]],
+            ['En las piernas: pantalón, pantaloneta o falda.', [4, 5]],
+            ['En los pies: medias, zapatos, botas o sandalias.', [6, 7]],
+            ['«Sandals», «sándals», son sandalias; «dress», «dres», un vestido.', []],
+          ], 'Cabeza: cap, hat. Arriba: shirt, sweater. Piernas: trousers, skirt. Pies: shoes, sandals.'),
+          mira('Algunas prendas del **frío** y de la **lluvia**.', [['gloves', 'scarf'], ['raincoat', 'umbrella'], ['sunglasses', 'swimsuit']], [
+            ['«Gloves», «glavs», son guantes, y «scarf», «scarf», bufanda.', [0, 1]],
+            ['«Raincoat», «réinkout», impermeable; «umbrella», «ambréla», paraguas.', [2, 3]],
+            ['«Sunglasses», gafas de sol, y «swimsuit», «suímsut», vestido de baño.', [4, 5]],
+            ['«Rain» es lluvia y «coat» abrigo: abrigo para la lluvia.', [2]],
+          ], 'gloves guantes, scarf bufanda, raincoat impermeable, umbrella paraguas, sunglasses gafas de sol.'),
+          margen('Pon al margen dónde se pone.', ['en las manos', 'en los pies', 'en el cuello'], [1, 2, 0], ['boots', 'scarf', 'gloves'], 'Una es para los dedos, otra para caminar y otra para el cuello.', 'Boots pies, scarf cuello y gloves manos.'),
+          mira('Algunas prendas van en **pareja** y siempre se escriben en plural.', [['shoes', 'socks', 'boots'], ['gloves', 'sunglasses'], ['two pairs of socks'], ['trousers', 'shorts']], [
+            ['«Shoes», «socks» y «boots» llegan de a dos: llevan «s».', [0, 1, 2]],
+            ['«Gloves» y «sunglasses» también.', [3, 4]],
+            ['Para contar parejas se usa «pairs of», «pérs ov», pares de.', [5]],
+            ['«Two pairs of socks» son dos pares de medias.', [5]],
+            ['«Trousers» y «shorts» son una sola prenda, pero se dicen en plural.', [6, 7]],
+          ], 'Zapatos, medias y guantes van en pares; trousers y shorts se dicen en plural.'),
+          toca('Toca las prendas de las **piernas**.', [0, 2], ['skirt', 'hat', 'trousers', 'scarf'], 'Van de la cintura hacia abajo.', 'Skirt y trousers van en las piernas.')],
+      ],
+      'Los colores': [
+        ['Paso a paso: color y prenda',
+          mira('Para entender un pedido, primero la **prenda** y después su **color**.', [['a grey skirt'], ['red boots'], ['a blue sweater'], ['a long dress']], [
+            ['«A grey skirt»: la cosa es falda; el color, gris.', [0]],
+            ['«Red boots»: botas rojas. Con plural no lleva «a».', [1]],
+            ['«A blue sweater»: un saco azul.', [2]],
+            ['«A long dress»: un vestido largo; «long», largo, va igual que un color.', [3]],
+            ['La última palabra es la cosa; las de antes la describen.', [0, 1, 2, 3]],
+          ], 'La cosa va al final: primero color o forma, después la prenda.'),
+          mira('Con «she» o «he», también se usa **takes**: lleva consigo.', [['She takes', 'a white scarf.'], ['He takes', 'a black umbrella.'], ['the jacket']], [
+            ['«Takes», «téiks», es lleva: ella lleva consigo.', [0]],
+            ['«A white scarf» es una bufanda blanca.', [1]],
+            ['«He takes a black umbrella»: él lleva un paraguas negro.', [2, 3]],
+            ['«The» es el o la: «the jacket», la chaqueta.', [4]],
+          ], 'takes quiere decir lleva consigo: el color va antes de la cosa.'),
+          mira('A veces hay **varias** prendas en una sola oración.', [['She wears', 'a white shirt,', 'pink shorts', 'and brown shoes.']], [
+            ['«She wears»: ella lleva puesto. Con «she», «wears» con «s».', [0]],
+            ['«A white shirt» es una camisa blanca.', [1]],
+            ['«Pink shorts» es una pantaloneta rosada.', [2]],
+            ['«And», y, antes del último: zapatos café.', [3]],
+            ['Cada color pertenece solo a la prenda que sigue.', [1, 2, 3]],
+          ], 'Cada color describe solo la prenda que viene justo después.'),
+          margen('¿De qué color es cada prenda? «a black hat, green socks and a yellow jacket»', ['amarilla', 'negro', 'verdes'], [1, 2, 0], ['the hat', 'the socks', 'the jacket'], 'El color está justo antes de la prenda.', 'Hat negro, socks verdes y jacket amarilla.'),
+          xpHaz('fichas', 'Arma: **unos zapatos negros**.', { slots: [{ x: 110, y: 50, w: 110 }, { x: 230, y: 50, w: 110 }], fichas: ['black', 'shoes', 'brown'], meta: ['black', 'shoes'], alto: 100, pista: 'Primero va el color.' }, '«Black shoes»: color y después cosa.')],
+      ],
+      'El clima': [
+        ['Paso a paso: leer el clima',
+          mira('Dos palabras juntas: cómo se **siente** y qué pasa en el **cielo**.', [['warm', 'cool'], ['It is warm', 'and cloudy.'], ['It is cool', 'and windy.']], [
+            ['«Warm», «uorm», tibio o cálido; «cool», «cul», fresco.', [0, 1]],
+            ['«It is warm and cloudy»: está cálido y nublado.', [2, 3]],
+            ['La primera palabra habla del aire; la segunda, del cielo.', [2, 3]],
+            ['«It is cool and windy»: está fresco y ventoso.', [4, 5]],
+            ['«And», y, une las dos.', [3, 5]],
+          ], 'warm cálido, cool fresco; la frase dice temperatura y cielo.'),
+          mDib(cielo2, 'La misma frase se puede **ver** en un dibujo.', { c: 0, t: 0, r: '' }, [
+            ['«Warm and sunny»: calor suave y sol.', { c: 0, t: 2, r: 'warm and sunny' }],
+            ['«Cool and cloudy»: fresco y con nubes.', { c: 1, t: 1, r: 'cool and cloudy' }],
+            ['«Hot and windy»: mucho calor y viento.', { c: 3, t: 3, r: 'hot and windy' }],
+            ['El termómetro sube con «hot» y baja con «cold».', { c: 1, t: 1, r: 'cold < cool < warm < hot' }],
+          ], 'De menos a más calor: cold, cool, warm, hot.', 180),
+          margen('Pon al margen qué clima es.', ['frío y con viento', 'cálido y con sol', 'fresco y con nubes'], [1, 2, 0], ['It is warm and sunny.', 'It is cool and cloudy.', 'It is cold and windy.'], 'Mira las dos palabras de cada frase.', 'Warm cálido, cool fresco y cold frío.'),
+          toca('Toca la palabra **más caliente**.', [3], ['cold', 'cool', 'warm', 'hot'], 'Ordénalas de frío a calor.', '«Hot» es la más caliente.')],
+        ['Paso a paso: empacar la maleta',
+          mira('**Pack** es empacar: meter la ropa en la **maleta**.', [['suitcase', 'small', 'full'], ['I pack', 'my scarf.'], ['I do not pack', 'my skirt,'], ['because', 'it is big.']], [
+            ['«Suitcase», «sútkeis», maleta; «small», pequeña; «full», llena.', [0, 1, 2]],
+            ['«I pack my scarf»: empaco mi bufanda.', [3, 4]],
+            ['«I do not pack my skirt»: no empaco mi falda.', [5, 6]],
+            ['Lo que va después de «do not pack» se queda en casa.', [5, 6]],
+            ['«Two pairs of», dos pares de: «two pairs of gloves».', []],
+          ], 'pack empacar, suitcase maleta, small pequeña, full llena; do not pack no empaco.'),
+          mira('Una lista larga con **comas** y «**or**».', [['I pack', 'a hat, gloves and a scarf.'], ['I do not pack', 'my shorts', 'or my sandals.']], [
+            ['Las comas separan las cosas que sí van.', [0, 1]],
+            ['«And» agrega la última.', [1]],
+            ['Con «do not», la «or» suma otra cosa que tampoco va.', [2, 4]],
+            ['Ni pantaloneta ni sandalias se empacan.', [3, 4]],
+          ], 'Con do not, or quiere decir que tampoco va esa otra cosa.'),
+          margen('«I pack my boots. I do not pack my cap.» ¿Dónde va cada cosa?', ['en casa', 'en la maleta'], [1, 0], ['boots', 'cap'], 'Busca «do not» antes de cada una.', 'Las botas van; la gorra se queda.')],
+      ],
+      'Más difícil: vestirse paso a paso': [
+        ['Paso a paso: las preguntas y órdenes',
+          mira('Así se **pregunta** por el clima y así se **manda** a vestirse.', [['What is', 'the weather like?'], ['It is', 'rainy.'], ['Put on', 'your raincoat.'], ['Do not take off', 'your gloves.']], [
+            ['«What is the weather like?»: ¿cómo está el clima?', [0, 1]],
+            ['La respuesta: «It is rainy».', [2, 3]],
+            ['«Put on your raincoat»: ponte el impermeable.', [4, 5]],
+            ['«Do not take off your gloves»: no te quites los guantes.', [6, 7]],
+            ['«Mum», mamá, y «airport», «érport», aeropuerto.', []],
+          ], 'What is the weather like? pregunta el clima; put on ponte; do not take off no te quites.'),
+          mira('Verbos de la mañana: **gets dressed** y **puts on**.', [['My sister', 'gets dressed', 'quickly.'], ['She puts on', 'her skirt.'], ['little', 'slowly']], [
+            ['«Gets dressed»: se viste. Con ella o él lleva «s».', [0, 1, 2]],
+            ['«Puts on her skirt»: se pone la falda.', [3, 4]],
+            ['«Little», pequeño o menor: «little brother».', [5]],
+            ['«Slowly», «slóuli», despacio; «quickly», rápido.', [6, 2]],
+            ['«Your town», tu pueblo; «here», aquí.', []],
+          ], 'gets dressed se viste, puts on se pone, little pequeño, slowly despacio.'),
+          margen('Pon al margen qué quiere decir.', ['ponte los zapatos', 'no te quites el saco', '¿cómo está el clima?'], [2, 1, 0], ['What is the weather like?', 'Do not take off your sweater.', 'Put on your shoes.'], 'Mira cuál es pregunta y cuál lleva «Do not».', 'Pregunta por el clima, prohíbe quitar y pide ponerse.')],
+        ['Errores comunes',
+          mira('Tres errores que se repiten con la ropa.', [['a shirt blue', 'a blue shirt'], ['a trousers', 'trousers'], ['I wear', 'She wears']], [
+            ['El color va antes: «a blue shirt».', [1], { 0: 'bien' }],
+            ['«Trousers» ya es plural: sin «a».', [3], { 1: 'bien' }],
+            ['Con «I», «wear»; con «she», «wears».', [4, 5]],
+            ['«It is» sirve para el clima: «It is sunny», no «Is sunny».', []],
+          ], 'Color antes de la cosa; trousers sin a; she wears con s.'),
+          toca('Toca la frase **bien** escrita.', [2], [['She wear a dress.'], ['She wears a dress green.'], ['She wears a green dress.']], 'Revisa la «s» y el orden del color.', '«She wears a green dress».')],
+      ],
+    },
+    practica: {
+      'Paso a paso: color y prenda': ['ew-viste', 'ew-pinta'],
+      'Paso a paso: leer el clima': ['genero-o-cita', 'ew-clima'],
+      'Paso a paso: empacar la maleta': ['ew-maleta'],
+      'Más difícil: vestirse paso a paso': ['pasos-del-proceso'],
+      'Paso a paso: las preguntas y órdenes': ['llena-hueco'],
+    },
+    cierre: 'Ya puedes nombrar la ropa y los colores, hablar del clima y vestirte en orden.',
+  });
+
+  // ====================================================================================================== 4 · town
+  xpDetalla('icf-en-palabras-4', {
+    antes: [
+      ['Desde cero: salir de la casa',
+        mira('Empecemos desde cero. Salir al **pueblo** trae palabras nuevas.', [['Welcome!'], ['visit'], ['holiday'], ['to find', 'To find the bank…']], [
+          ['«Welcome», «uélcom», es bienvenidos.', [0]],
+          ['«Visit», «vísit», visitar: ir a conocer.', [1]],
+          ['«Holiday», «jólidei», vacaciones o día de fiesta.', [2]],
+          ['«To find» es para encontrar: «To find the bank», para encontrar el banco.', [3, 4]],
+          ['«On holiday», de vacaciones.', [2]],
+        ], 'welcome bienvenidos, visit visitar, holiday vacaciones, to find para encontrar.'),
+        mira('Para contar y **ordenar** cosas en la calle.', [['four places'], ['first', 'second'], ['next', 'on the left'], ['weekend', 'fun']], [
+          ['«Places», «pléises», son lugares.', [0]],
+          ['«First», primero; «second», «sécond», segundo.', [1, 2]],
+          ['«Next», siguiente; «on the left», a la izquierda.', [3, 4]],
+          ['«Weekend», «uíkend», fin de semana, y «fun», «fan», divertido.', [5, 6]],
+          ['«Today», hoy, ya la conoces.', []],
+        ], 'places lugares, first primero, second segundo, next siguiente, weekend fin de semana, fun divertido.'),
+        toca('Toca la palabra que quiere decir **fin de semana**.', [2], ['holiday', 'place', 'weekend'], 'Tiene la palabra «week».', '«Weekend» es fin de semana.')],
+    ],
+    luego: {
+      'Los lugares del pueblo': [
+        ['Paso a paso: quién está al lado',
+          mira('Los lugares se **ubican** con tres expresiones.', [['next to'], ['between'], ['opposite'], ['The park is', 'next to the bank.']], [
+            ['«Next to», «nekst tu», es al lado de.', [0]],
+            ['«Between», «bituín», es entre: en medio de dos.', [1]],
+            ['«Opposite», «óposit», al frente.', [2]],
+            ['«The park is next to the bank»: el parque está al lado del banco.', [3, 4]],
+            ['«On the square», en la plaza.', []],
+          ], 'next to al lado de, between entre, opposite al frente, on the square en la plaza.'),
+          mDib(calle, 'Para saber el orden de una calle, **empieza por el primero**.', { n: 0, r: '' }, [
+            ['«The bank is the first building on the left»: el primero es el banco.', { n: 1, r: 'first building: el primer edificio' }],
+            ['«The church is next to the bank»: sigue la iglesia.', { n: 2, r: 'next to: al lado' }],
+            ['El restaurante queda al otro lado de la iglesia.', { n: 3 }],
+            ['Entonces la iglesia está «between» el banco y el restaurante.', { r: 'between: en medio' }],
+          ], 'Pon primero el que da la posición y luego los que se ubican respecto a él.', 156),
+          mira('Cómo leer una oración de **lugar**: qué se ubica, la expresión y la referencia.', [['The church', 'is', 'opposite', 'the bank.'], ['The cinema', 'is', 'next to', 'the park.']], [
+            ['Primero, lo que quieres ubicar: «The church», la iglesia.', [0]],
+            ['Luego «is», que aquí quiere decir está o queda.', [1]],
+            ['Después la expresión de lugar: «opposite», al frente de.', [2]],
+            ['Al final, el sitio que sirve de guía: «the bank», el banco.', [3]],
+            ['Igual con «The cinema is next to the park»: el cine queda junto al parque.', [4, 5, 6, 7]],
+          ], 'Qué se ubica + is + expresión de lugar + referencia.'),
+          mira('Dos lugares más que ya conoces: **bakery** y **drugstore**.', [['bakery', 'drugstore'], ['cinema', 'library'], ['Green Street']], [
+            ['«Bakery», «béikeri», panadería; «drugstore», droguería.', [0, 1]],
+            ['«Cinema», cine, y «library», biblioteca.', [2, 3]],
+            ['«Green Street» es el nombre de una calle: calle Verde.', [4]],
+            ['«Building» es edificio: «the first building», el primer edificio.', []],
+          ], 'bakery panadería, drugstore droguería, cinema cine, library biblioteca.'),
+          margen('«The museum is between the park and the square.» ¿Quién es quién?', ['en medio', 'a un lado', 'al otro lado'], [1, 0, 2], ['the park', 'the museum', 'the square'], '«Between» marca al que queda en medio.', 'El museo queda en medio del parque y la plaza.')],
+      ],
+      'Cómo llegar': [
+        ['Paso a paso: seguir un recorrido',
+          mira('Un recorrido tiene **pasos**. Lee uno a la vez.', [['Start at', 'the school.'], ['Pass', 'the first corner.'], ['At the second corner,'], ['Walk to', 'the next corner.']], [
+            ['«Start at the school»: empieza en el colegio.', [0, 1]],
+            ['«Pass», «pas», es pasar de largo: no gires ahí.', [2, 3]],
+            ['«At the second corner»: en la segunda esquina.', [4]],
+            ['«Walk to the next corner»: camina hasta la esquina siguiente.', [5, 6]],
+            ['«Bus station», «bas stéishon», el terminal de buses.', []],
+          ], 'start empieza, pass pasa de largo, at en, walk camina, next la siguiente.'),
+          mDib(cuadras, 'Sigue este ejemplo **paso a paso** en el mapa.', { x: 1, y: 0, r: '' }, [
+            ['«Go straight on»: avanza hasta la primera esquina.', { y: 1, r: 'first corner' }],
+            ['«Turn right»: en esa esquina, a la derecha.', { x: 2, r: 'turn right' }],
+            ['«Turn left» y camina: ahora subes otra cuadra.', { y: 2, r: 'turn left' }],
+            ['Cada instrucción te mueve una vez.', { r: 'una orden, un movimiento' }],
+          ], 'Haz una instrucción a la vez y mira hacia dónde vas.', 210),
+          mira('Cuidado con la derecha y la izquierda al **subir** por el mapa.', [['go up ↑'], ['left ←'], ['right →']], [
+            ['Si caminas hacia arriba, tu izquierda es la del mapa.', [0, 1]],
+            ['Y tu derecha es la derecha del mapa.', [2]],
+            ['Gira primero en tu mente y después mueve al viajero.', []],
+            ['«The museum is there»: el museo está ahí, donde terminas.', []],
+          ], 'Subiendo por el mapa, left es la izquierda y right la derecha de la pantalla.'),
+          mira('Las mismas órdenes en una **conversación** para pedir ayuda en la calle.', [['Excuse me,', 'where is the park?'], ['Go straight on', 'and turn left.'], ['It is on your right.'], ['Thank you!']], [
+            ['«Excuse me», «ecskiús mi», es disculpe: así empiezas a preguntar.', [0]],
+            ['«Where is the park?» pregunta dónde queda el parque.', [1]],
+            ['La respuesta junta dos órdenes con «and».', [2, 3]],
+            ['«It is on your right»: queda a tu derecha.', [4]],
+            ['Y se agradece: «Thank you».', [5]],
+          ], 'Excuse me, where is…? para preguntar; on your left o right dice a qué lado queda.'),
+          toca('«Pass the first corner.» ¿Qué haces ahí? Tócalo.', [1], [['Giro a la izquierda.'], ['Sigo derecho sin girar.'], ['Me detengo ahí.']], '«Pass» es pasar de largo.', 'En esa esquina sigues derecho.')],
+      ],
+      'El viaje en bus': [
+        ['Paso a paso: leer un tiquete',
+          mDib(boleta, 'Un tiquete tiene **renglones**. Cada uno responde una pregunta.', { n: 0, t: '' }, [
+            ['«Day» es el día: Monday, lunes.', { n: 1 }],
+            ['«Leaves» es la hora de salida: las 3:15.', { n: 2 }],
+            ['«Arrives» es la llegada: las 9:00.', { n: 3 }],
+            ['«Price», «práis», es el precio: quince mil.', { n: 4 }],
+            ['«Seat» es el puesto: el treinta.', { n: 5 }],
+          ], 'Day día, Leaves salida, Arrives llegada, Price precio, Seat puesto.', 196),
+          mira('La hora y los números del tiquete: **repaso**.', [['quarter past', 'half past'], ['thirteen 13', 'thirty 30'], ['to the city', 'number']], [
+            ['«Quarter past»: y cuarto. «Half past»: y media.', [0, 1]],
+            ['«Thirteen» es 13 y «thirty», 30. Escucha el final.', [2, 3]],
+            ['«City», «síti», ciudad: «the bus to the city», el bus a la ciudad.', [4]],
+            ['«Number», número: «seat number three», puesto número tres.', [5]],
+            ['Los miles: «twenty thousand» es veinte mil.', []],
+          ], '-teen son del 13 al 19; -ty son las decenas; city ciudad.'),
+          margen('Pon al margen qué dato es.', ['precio', 'hora de salida', 'puesto'], [1, 0, 2], ['It leaves at one.', 'It costs two thousand pesos.', 'Your seat is six.'], 'Leaves, costs y seat dan la pista.', 'Leaves salida, costs precio y seat puesto.')],
+      ],
+      'Más difícil: ratos libres y oficios': [
+        ['Paso a paso: la agenda del fin de semana',
+          mira('El tiempo libre se cuenta con **el momento** y la **actividad**.', [['On Monday morning'], ['she swims.'], ['In the evening'], ['she watches TV.']], [
+            ['Primero el momento: «On Monday morning».', [0]],
+            ['Después la persona y la acción, con «s».', [1]],
+            ['«In the evening», al anochecer.', [2]],
+            ['«Watch TV», «uóch tiví», ver televisión.', [3]],
+            ['«Morning», mañana; «afternoon», tarde.', []],
+          ], 'Momento y actividad: con he o she el verbo lleva s.'),
+          mira('Más **actividades** del fin de semana.', [['play football', 'play the drums'], ['ride a bike', 'visit grandma'], ['go to the cinema', 'listen to music']], [
+            ['«Play football», jugar fútbol; «play the drums», tocar batería.', [0, 1]],
+            ['«Ride a bike», «raid a baik», montar en bici.', [2]],
+            ['«Visit grandma», visitar a la abuela.', [3]],
+            ['«Go to the cinema», ir a cine.', [4]],
+            ['«Listen to music», «lísen», escuchar música.', [5]],
+          ], 'play jugar o tocar, ride montar, go to the cinema ir a cine, listen to escuchar.'),
+          margen('Pon al margen cuándo lo hace Rosa. «Saturday morning: she dances. Sunday evening: she reads.»', ['el domingo al anochecer', 'el sábado en la mañana'], [1, 0], ['she dances', 'she reads'], 'Mira qué momento va antes de cada verbo.', 'Baila el sábado y lee el domingo.')],
+        ['Paso a paso: oficios y herramientas',
+          mira('Primero las **cosas** con las que se trabaja.', [['tray', 'books'], ['tractor', 'bus'], ['pan']], [
+            ['«Tray», «tréi», es la bandeja.', [0]],
+            ['«Books», que suena «bucs», son los libros.', [1]],
+            ['«Tractor», «tráctor», es el tractor, y «bus», «bas», el bus.', [2, 3]],
+            ['«Pan», «pen», es una olla o sartén: no es el pan de comer.', [4]],
+            ['El pan de comer es «bread».', [4]],
+          ], 'tray bandeja, books libros, tractor, bus, pan olla (bread es pan de comer).'),
+          mira('Y ahora los **verbos** del trabajo y dos oficios más.', [['carry', 'drive'], ['love', 'work'], ['cook', 'police officer']], [
+            ['«Carry», «kéri», es llevar en las manos.', [0]],
+            ['«Drive», que suena «dráiv», es manejar un vehículo.', [1]],
+            ['«Love», amar o encantar, y «work», trabajar.', [2, 3]],
+            ['«Cook», «cuk», es cocinar y también cocinero.', [4]],
+            ['«Police officer», que suena «polís ófiser», es policía.', [5]],
+          ], 'carry llevar, drive manejar, love encantar, work trabajar, cook cocinero, police officer policía.'),
+          margen('Pon al margen qué oficio es.', ['campesina', 'mesero', 'cocinero'], [1, 2, 0], ['a waiter', 'a cook', 'a farmer'], 'Uno sirve mesas, otro cocina y otra trabaja la tierra.', 'Waiter mesero, cook cocinero y farmer campesina.')],
+        ['Errores comunes',
+          mira('Tres confusiones del pueblo y del viaje.', [['library', 'bookshop'], ['leave', 'arrive'], ['turn left', 'turn right']], [
+            ['«Library» presta libros; «bookshop» los vende.', [0, 1]],
+            ['«Leave» es salir y «arrive», llegar: son contrarios.', [2, 3]],
+            ['«Left» y «right» cambian todo el camino.', [4, 5]],
+            ['Con una sola persona los verbos llevan «s»: «He plays».', []],
+            ['«The bus leaves», «it arrives»: con «s».', [2, 3]],
+          ], 'library presta, bookshop vende; leave salir, arrive llegar.'),
+          toca('Toca la frase **bien** escrita.', [1], [['He play the drums.'], ['He plays the drums.'], ['He playing the drums.']], 'Con «he» el verbo lleva una letra más.', '«He plays the drums».')],
+      ],
+    },
+    practica: {
+      'Paso a paso: quién está al lado': ['ew-letreros'],
+      'Paso a paso: seguir un recorrido': ['ew-mapa'],
+      'Paso a paso: leer un tiquete': ['ew-tiquete'],
+      'Paso a paso: la agenda del fin de semana': ['ew-agenda'],
+      'Paso a paso: oficios y herramientas': ['genero-o-cita', 'ew-oficios'],
+      'Errores comunes': ['llena-hueco'],
+    },
+    cierre: 'Ya puedes ubicarte en un pueblo, viajar en bus, contar tu fin de semana y hablar de oficios.',
   });
 }

@@ -58,3 +58,25 @@ Pendiente, anotado por los agentes que escribieron cada mundo:
 - Las células de `celula` son dibujos propios (no `XLAB` ni `BIO`); el maíz, la gallina y la bromelia de ecosistemas usan
   figuras cercanas de `BIO`.
 - Textos de lectura que quedaron declarados sin uso en `js/courses/preicfes-cn-*.js` (`FRIJOL`, `PENDULO`, `ATOMO`, `CARRO`…).
+
+## Evaluaciones y gimnasio (2026-12-05, segunda entrega)
+
+- **Las 16 evaluaciones** cambiaron sus ítems de lectura (`donde-buscar`, `lupa-evidencia`, `caso-nuevo`…) por juegos del
+  mundo con datos nuevos (de 4 a 8 por evaluación; cada lección tiene al menos uno; ninguno se repite). Las preguntas A–D se
+  quedaron; las que nombraban un texto que ya no se muestra se reescribieron para entenderse solas. Se borraron los textos
+  de lectura que quedaron sin uso.
+- **Los 32 retos del gimnasio** (Fuerza y Élite de cada mundo) se reescribieron con dos o tres pasos de juegos del mundo
+  que forman un solo problema, en `js/gimnasio-icf-cn-<mundo>.js` (uno por mundo, después de `gimnasio-icf-12.js`): cada
+  reto conserva el id, el nivel y las lecciones del viejo y lo reemplaza; los viejos se borraron de los archivos
+  compartidos `gimnasio-icf-*.js`.
+- Salieron de la app los 14 juegos que ya nadie usa (`node tools/juegos-en-uso.js --quita`).
+- Pruebas: `tests/cn-hilo.test.js` («cada evaluación…» y «cada reto del gimnasio…»: juegos del mundo, sin repetir, datos
+  distintos de los de la lección). Robot: `__tacto.probar(lección, ejercicios)` juega una lista con sus propios datos.
+- `tools/empaquetar.js`: un archivo que llama `xpSuma('<lección>', …)` es del curso de esa lección. Antes,
+  `explora-sim-icf-cn-2.js` quedaba sin curso (sus lecciones ya tenían entrada en `XP_SUMA`) y arrastraba al común las
+  explicaciones y los juegos de Ciencias.
+- Pendiente: en algunos retos el hilo es solo la situación (un resultado no pasa al paso siguiente: `mov-2`, `elec-2`);
+  algunos juegos de escena fija no aceptan otros datos y no salen en evaluación ni gimnasio (`electrico-pendulos`,
+  `-quita-uno`, `-anillos-flotan`, `-brujulas-iman`); textos fijos de dos juegos no cambian con los datos (`ecosistemas-carga`
+  dice «la sabana», `ecosistemas-laguna-verde` dice «abono»); los archivos `gimnasio-icf-medir.js`, `-particulas.js` y
+  `-organelos.js` quedaron vacíos.

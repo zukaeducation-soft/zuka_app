@@ -224,8 +224,9 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
 - **Ciencias del Preicfes con ejercicios que se manipulan** (2026-12-05, spec `2026-12-04-ciencias-ejercicios`, pruebas
   `tests/cn-hilo.test.js`, una sola con `CN=<mundo>`): las 44 lecciones cambiaron los juegos de leer un texto por 7 juegos
   propios de `XG.tacto`, `XG.ensayo` o `XG.suelta` (como Matemáticas), en `js/games/cn-<mundo>.js` con nombres `<mundo>-…`;
-  `practica` de cada `explora-det-icf-cn-<mundo>.js` los nombra. Evaluaciones y gimnasios siguen con los juegos viejos; faltan
-  el hilo entre lecciones y un ambiente por lección. Lo dudoso de cada mundo está en la sección «Estado» de la spec.
+  `practica` de cada `explora-det-icf-cn-<mundo>.js` los nombra. Las evaluaciones también usan los juegos del mundo (datos
+  nuevos) y los retos del gimnasio van en `js/gimnasio-icf-cn-<mundo>.js` (reemplazan por id a los viejos). Faltan el hilo
+  entre lecciones y un ambiente por lección. Lo dudoso de cada mundo está en la sección «Estado» de la spec.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

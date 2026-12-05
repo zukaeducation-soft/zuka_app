@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, sol, err, opc, guion } = ICF;
 
-  const CASA = {
-    id: 'icf-casa-luz', title: 'La casa que se quedó a oscuras',
-    ficha: { autor: 'Club de ciencias', fuente: 'Cuaderno de laboratorio', fecha: 'Marzo de 2026' },
-    paras: [
-      'Una corriente eléctrica es carga que se mueve por un conductor. Para que circule hace falta un camino cerrado y algo que la empuje, como una pila. Ese empuje se llama voltaje y se mide en voltios; la corriente, en amperios. Si el camino se corta en cualquier punto, como cuando se abre un interruptor, la carga deja de circular.',
-      'Todo conductor se opone un poco al paso de la carga: es su resistencia, que se mide en ohmios. La ley de Ohm dice que el voltaje es la corriente por la resistencia. Con la misma pila, si la resistencia se duplica, la corriente se reduce a la mitad. Un alambre largo y delgado resiste más que uno corto y grueso del mismo metal.',
-      'En serie hay un solo camino. La corriente es la misma en todos los elementos y el voltaje se reparte. Las resistencias se suman. Si un bombillo se quema, se apagan todos: así eran las luces de Navidad de antes.',
-      'En paralelo cada elemento tiene su propio camino. Todos reciben el mismo voltaje y la corriente se reparte. Si uno se apaga, los demás siguen. Las casas se conectan así. Cada aparato que se enchufa abre otro camino, y la corriente total aumenta.',
-      'Cuando la corriente total es demasiado grande, los cables se calientan y puede haber un incendio. Para evitarlo, un interruptor automático de la caja corta el paso. Un cortocircuito es un camino casi sin resistencia: la corriente se dispara en un instante. Por eso nunca se deben juntar los dos cables pelados de un enchufe.',
-      'La potencia dice cuánta energía se gasta en cada segundo: es el voltaje por la corriente, y se mide en vatios. Un bombillo de 10 vatios encendido cien horas gasta lo mismo que una ducha de 5 000 vatios en doce minutos: un kilovatio hora. Eso es lo que se cobra en el recibo.',
-    ],
-  };
   const l1 = leccion('icf-cn-electrico-1', 'Circuitos', guion(
     ['Corriente', 'Carga que se mueve por un camino cerrado.'],
     ['Ohm', 'Voltaje es corriente por resistencia.'],
@@ -41,18 +29,6 @@ PI_MUNDOS.push((() => {
     opc('En una casa se enchufan más aparatos a la misma red. El interruptor automático corta el paso porque:', ['El voltaje bajó a cero', 'La corriente total aumentó demasiado', 'La resistencia de cada aparato aumentó', 'Los aparatos quedaron en serie'], 1, 'Cada aparato abre otro camino y la corriente total crece.', 'Piensa qué le pasa a la corriente total con cada aparato.'),
   ]);
 
-  const GLOBO = {
-    id: 'icf-globo-iman', title: 'El globo, el imán y la brújula',
-    ficha: { autor: 'Club de ciencias', fuente: 'Feria escolar', fecha: 'Abril de 2026' },
-    paras: [
-      'Al frotar un globo con lana, pasan electrones de la lana al globo. El globo queda con carga negativa y la lana, con positiva. No se creó carga: solo se movió de un lado a otro.',
-      'Las cargas del mismo signo se repelen y las de signo contrario se atraen. La fuerza crece si las cargas son mayores y disminuye mucho con la distancia: al doble de distancia, la fuerza es cuatro veces menor. Es la ley de Coulomb.',
-      'El globo cargado también atrae pedacitos de papel que no tienen carga. Las cargas del papel se acomodan: las positivas quedan un poco más cerca del globo y las negativas, más lejos. Como la atracción actúa desde más cerca, gana. Por la misma razón, un globo frotado se queda pegado a la pared durante un buen rato.',
-      'Un imán tiene dos polos, norte y sur. Los polos iguales se repelen y los distintos se atraen. Si se parte, cada pedazo vuelve a tener los dos: hasta ahora nadie ha podido separar un polo solo. Un imán atrae hierro, níquel y cobalto, pero no cobre, aluminio ni plástico.',
-      'La Tierra se comporta como un imán enorme, y la brújula es una aguja imantada que se alinea con ella. Una corriente también produce magnetismo: en 1820, Oersted vio que una aguja se movía cerca de un cable. Un alambre enrollado en un clavo de hierro, con corriente, es un electroimán: se puede prender y apagar.',
-      'Lo contrario también ocurre: al mover un imán cerca de una bobina aparece corriente en ella. Se llama inducción, y con ella funcionan los generadores de las hidroeléctricas: el agua mueve imanes o bobinas y así se empujan los electrones. Electricidad y magnetismo resultaron ser dos caras de lo mismo. Si el imán se queda quieto, en cambio, no aparece ninguna corriente: hace falta que algo cambie.',
-    ],
-  };
   const l2 = leccion('icf-cn-electrico-2', 'Cargas e imanes', guion(
     ['Cargas', 'Iguales se repelen y distintas se atraen; no se crean.'],
     ['Coulomb', 'Al doble de distancia, la cuarta parte de la fuerza.'],
@@ -80,23 +56,19 @@ PI_MUNDOS.push((() => {
     opc('Para hacer más fuerte un electroimán, lo más adecuado es:', ['Cambiar el clavo de hierro por uno de plástico', 'Quitar la pila', 'Dar menos vueltas de alambre', 'Dar más vueltas de alambre'], 3, 'Con más vueltas, la misma corriente produce más magnetismo.', 'Piensa qué cambio aumenta el efecto de la corriente.'),
   ]);
 
-  const TREN = {
-    id: 'icf-tren-iman', title: 'El tren que flota',
-    paras: [
-      'Algunos trenes no ruedan: flotan. Debajo llevan electroimanes, y en la vía hay otros. Al encenderlos con los polos adecuados, el tren queda suspendido a unos centímetros, sin tocar el riel.',
-      'Como no hay roce con la vía, casi todo lo que lo frena es el aire. Algunos han pasado de 600 kilómetros por hora en pruebas.',
-      'Para avanzar, los electroimanes de la vía cambian de polo muchas veces por segundo: los de adelante atraen al tren y los de atrás lo empujan. Cambiar el polo es fácil: basta invertir el sentido de la corriente.',
-      'Para frenar se hace lo contrario. En ese momento los imanes del tren se mueven frente a las bobinas de la vía y producen corriente, que se devuelve a la red.',
-      'El problema es el costo. La vía entera lleva bobinas, y algunos modelos usan superconductores: materiales que, muy fríos, no tienen resistencia y conducen corrientes enormes sin calentarse.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: TREN, ...p }, e, { hint: h });
   return mundo('icf-cn-electrico', 'Electricidad y Magnetismo', 'ciencias', [l1, l2], [
-    ['icf-cn-electrico-1', 'Sin resistencia, la corriente no calienta.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Por qué es tan veloz?', [2]], ['¿Cómo se invierte un polo?', [3]], ['¿Qué es un superconductor?', [5]]] }, 'La velocidad está en el 2, el polo en el 3 y el superconductor en el 5.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-electrico-1', 'La resistencia calienta.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Los superconductores no tienen resistencia.', 0], ['Un cable con resistencia se calienta con mucha corriente.', 1], ['Al frenar, el tren devuelve energía.', 1], ['El tren es de color blanco.', 2]] }, 'El superconductor está escrito; el cable y la energía se deducen; el color no aparece.', 'Piensa qué pasaría si hubiera resistencia.')],
+    ['icf-cn-electrico-1', 'En paralelo cada rama recibe todo el voltaje y la batería entrega la suma de las corrientes de las ramas.', x('electrico-paralelo-agujas', 'La batería de **12 V** de una moto alimenta **en paralelo** la luz delantera, de **6 Ω**, y la luz trasera, de **8 Ω**. Sube cada barra hasta lo que marca su medidor: la corriente de cada luz y la que entrega la batería.', { V: 12, R1: 6, R2: 8, max: 8, paso: 0.5 },
+      'Cada luz recibe los 12 V completos: $12 \\div 6 = 2$ A y $12 \\div 8 = 1.5$ A. La batería entrega la suma: $2 + 1.5 = 3.5$ A.', 'Cada rama está conectada sola a la batería. Divide su voltaje entre la resistencia de esa rama y piensa qué pasa por la batería, que las alimenta a las dos.')],
+    ['icf-cn-electrico-1', 'La energía es la potencia por el tiempo en horas: un aparato potente gasta en minutos lo que uno pequeño en muchas horas.', x('electrico-balanza-kwh', 'En una casa, la ducha eléctrica es de **3 000 W** y cada baño dura **20 minutos**. Desliza las horas que tendría que estar encendido un televisor de **80 W** para gastar la misma energía que un baño.', { Pd: 3000, min: 20, Pt: 80, max: 14, paso: 0.5 },
+      '20 minutos son $\\tfrac{1}{3}$ de hora: el baño gasta $3\\,000 \\div 3 = 1\\,000$ Wh, o sea 1 kWh. El televisor gasta lo mismo en $1\\,000 \\div 80 = 12.5$ horas.', 'Pasa los minutos del baño a horas antes de multiplicar por los vatios. Después busca cuántas horas del televisor completan esa misma energía.')],
     ['icf-cn-electrico-1', 'Voltaje es corriente por resistencia.', opc('Con el mismo voltaje, si la resistencia de una bobina baja a la cuarta parte, la corriente:', ['Baja a la cuarta parte', 'No cambia', 'Se hace cuatro veces mayor', 'Se duplica'], 2, 'El producto no cambia: cuatro veces menos resistencia es cuatro veces más corriente.', 'Aplica la ley de Ohm con el voltaje fijo.')],
-    ['icf-cn-electrico-2', 'Un electroimán funciona con corriente: se prende y se apaga.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Una corriente produce magnetismo que se puede prender y apagar.', cards: [['El timbre con electroimán', true], ['La grúa de chatarra', true], ['El imán de la nevera', false], ['Un globo frotado', false]] }, 'Timbre y grúa usan corriente; el de la nevera es permanente y el globo es carga quieta.', 'Busca dónde hay corriente que se enciende.')],
-    ['icf-cn-electrico-2', 'Un imán que se mueve produce corriente.', pl('intruso-excepto', 'La opción que no aparece en el texto', { ask: 'Del tren se dice todo esto, EXCEPTO:', cards: [['No roza la vía', [2]], ['Los de adelante lo atraen', [3]], ['Devuelve corriente al frenar', [4]], ['Lleva ruedas de caucho', null]] }, 'Las tres primeras están en el 2, el 3 y el 4; la última no.', 'Busca cada una en su párrafo.')],
-    ['icf-cn-electrico-2', 'Imán que se mueve frente a una bobina: inducción.', opc('La corriente que el tren devuelve al frenar se explica por:', ['La inducción', 'La ley de Coulomb', 'El roce con la vía', 'La carga estática'], 0, 'Imanes que se mueven frente a bobinas producen corriente: inducción.', '¿Qué se mueve frente a las bobinas?')],
+    ['icf-cn-electrico-2', 'La fuerza entre dos cargas cambia con la distancia multiplicada por sí misma; la carga cuenta una sola vez.', x('electrico-suelta-carga', 'Dos esferas de icopor forradas en papel aluminio se cargaron igual. Suelta la esfera móvil a la distancia en que la fuerza es la pedida. Puedes fallar **una** vez.', { tiros: [
+      { q: 'A **3 cm** las esferas se repelen con fuerza **36**. Suelta la esfera móvil donde la fuerza sea **4**.', d0: 3, F0: 36, F: 4, d: 9, cuenta: '$36 \\div 4 = 9 = 3 \\cdot 3$: al triple, $3 \\cdot 3 = 9$ cm' },
+      { q: 'A **10 cm** se repelen con fuerza **5**. Suéltala donde la fuerza sea **20**.', d0: 10, F0: 5, F: 20, d: 5, cuenta: '$20 \\div 5 = 4 = 2 \\cdot 2$: a la mitad, $10 \\div 2 = 5$ cm' },
+      { q: 'A **4 cm** se repelían con fuerza **18**. Ahora la esfera móvil tiene **9 veces** la carga de antes. Suéltala donde la fuerza vuelva a ser **18**.', d0: 4, F0: 18, k: 9, F: 18, d: 12, cuenta: 'con 9 veces la carga, $18 \\cdot 9 = 162$; para dividir entre $9 = 3 \\cdot 3$, al triple: 12 cm' }] },
+      'La fuerza va con la distancia al cuadrado y al contrario: para dividirla entre 9 se triplica la distancia y para multiplicarla por 4 se acerca a la mitad. Si la carga crece 9 veces, la fuerza también, y hay que alejar al triple para compensarla.', 'Mira cuántas veces debe cambiar la fuerza y busca qué número multiplicado por sí mismo da ese cambio: ese es el cambio de la distancia.')],
+    ['icf-cn-electrico-2', 'Solo aparece corriente mientras el imán se mueve dentro de la bobina; su rapidez y su fuerza la multiplican.', x('electrico-induce-brillo', 'En una linterna de agitar, un imán que entra y sale **a paso lento** de la bobina prende el bombillo con brillo **1**. El brillo crece en la misma proporción que la rapidez del imán y que su fuerza. Pon el brillo de los otros tres montajes.', { max: 6, casos: [{ f: 3, r: 1, t: ['imán triple de fuerte,', 'a paso lento'] }, { f: 1, r: 0, t: ['el mismo imán,', 'quieto adentro'] }, { f: 2, r: 3, t: ['doble de fuerte y', 'triple de rápido'] }] },
+      'Triple de fuerte a paso lento: $3 \\cdot 1 = 3$. El imán quieto no cambia nada dentro de la bobina: brillo 0. Doble de fuerte y triple de rápido: $2 \\cdot 3 = 6$.', 'La corriente aparece solo mientras algo cambia dentro de la bobina. Mira primero cuál imán se mueve y luego aplica cada multiplicación sobre la anterior.')],
+    ['icf-cn-electrico-2', 'Imán que se mueve frente a una bobina: inducción.', opc('Un tren de levitación magnética frena moviendo sus imanes frente a las bobinas de la vía, y en ellas aparece corriente que se devuelve a la red. Esa corriente se explica por:', ['La inducción', 'La ley de Coulomb', 'El roce con la vía', 'La carga estática'], 0, 'Imanes que se mueven frente a bobinas producen corriente: inducción.', '¿Qué se mueve frente a las bobinas?')],
   ]);
 })());

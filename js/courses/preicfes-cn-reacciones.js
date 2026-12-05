@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, S, sol, err, opc, guion } = ICF;
 
-  const FRASCO = {
-    id: 'icf-frasco-cerrado', title: 'El frasco que no cambió de peso',
-    ficha: { autor: 'Club de ciencias', fuente: 'Cuaderno de laboratorio', fecha: 'Marzo de 2026' },
-    paras: [
-      'En un cambio físico, la sustancia sigue siendo la misma: el hielo derretido es agua. En un cambio químico, o reacción, unas sustancias se convierten en otras con propiedades distintas. Las que se gastan se llaman reactivos; las que aparecen, productos.',
-      'Hay señales que hacen sospechar una reacción: sale un gas, cambia el color, aparece un sólido en un líquido, se libera o se absorbe calor. Son pistas, no pruebas. El agua que hierve también suelta burbujas, y no es una reacción: el vapor sigue siendo agua.',
-      'El club quemó un trozo de madera en una balanza. La masa bajó de 50 a 4 gramos y alguien dijo que el resto se había destruido. Después echaron vinagre y bicarbonato en un frasco con tapa. Salió gas y, sin embargo, la balanza marcó lo mismo antes y después. Cuando abrieron la tapa, la masa bajó.',
-      'La explicación es que en una reacción los átomos no se crean ni se destruyen: se sueltan de unos y se unen a otros. Por eso la masa total se conserva. La madera parecía perder masa porque los gases se iban; y con un clavo ocurre lo contrario: al oxidarse pesa más, porque se le unen átomos de oxígeno del aire.',
-      'Una ecuación química cuenta esa historia. A la izquierda de la flecha van los reactivos; a la derecha, los productos. Debe haber los mismos átomos de cada clase en los dos lados. Para lograrlo se cambian los coeficientes, que dicen cuántas moléculas hay; nunca los subíndices, porque eso cambiaría la sustancia: el agua es H₂O y el agua oxigenada, H₂O₂.',
-      'Las reacciones pueden clasificarse. En una síntesis, varias sustancias forman una sola. En una descomposición, una sola da varias. En una combustión, una sustancia se une con oxígeno y libera energía en forma de calor y luz. Si la reacción libera calor es exotérmica; si lo absorbe, endotérmica. Encender una estufa es lo primero; la compresa que se enfría al golpearla, lo segundo. Las plantas también absorben energía, la del Sol, para formar azúcar.',
-    ],
-  };
   const l1 = leccion('icf-cn-reacciones-1', 'Reacciones y conservación', guion(
     ['Físico o químico', 'En una reacción aparecen sustancias nuevas.'],
     ['La masa se conserva', 'Los átomos no se crean ni se destruyen: se reacomodan.'],
@@ -45,18 +33,6 @@ PI_MUNDOS.push((() => {
     opc('Una vela encendida dentro de un frasco sellado se apaga a los pocos segundos. Si se pesa el frasco completo antes y después, la masa:', ['Es la misma, porque nada entra ni sale', 'Disminuye, porque la vela se gastó', 'Aumenta, porque se forma humo', 'Disminuye, porque el oxígeno desaparece'], 0, 'Los átomos siguen dentro del frasco: la masa se conserva.', 'Piensa si algún átomo salió del frasco.'),
   ]);
 
-  const RECETA = {
-    id: 'icf-receta-moles', title: 'La receta de los átomos',
-    ficha: { autor: 'Profesora de química', fuente: 'Hoja de clase', fecha: 'Abril de 2026' },
-    paras: [
-      'Para hacer un sándwich se necesitan dos panes y una tajada de queso. Con diez panes y cuatro tajadas salen cuatro sándwiches: se acaba el queso y sobran dos panes. El queso es lo que limita. En química pasa lo mismo, pero no se cuentan panes sino moléculas.',
-      'Las moléculas son demasiado pequeñas para contarlas una por una. Por eso se cuentan por paquetes llamados moles. Un mol tiene 6.02 · 10²³ partículas, así como una docena tiene doce. Un mol de cualquier sustancia tiene el mismo número de partículas, pero no pesa lo mismo: una docena de huevos no pesa lo que una docena de sandías.',
-      'La masa molar dice cuántos gramos pesa un mol. Se obtiene sumando las masas de los átomos: si el hidrógeno pesa 1 y el oxígeno 16, un mol de agua, H₂O, pesa 18 gramos. Con 36 gramos de agua se tienen dos moles.',
-      'La ecuación balanceada es la receta. En N₂ + 3H₂ → 2NH₃, un mol de nitrógeno necesita tres moles de hidrógeno y produce dos de amoníaco. Los coeficientes dan proporciones entre moles, no entre gramos: un mol de nitrógeno pesa 28 gramos y tres de hidrógeno, apenas 6. Suman 34, que es justo lo que pesan los dos moles de amoníaco.',
-      'El reactivo que se acaba primero se llama reactivo límite y decide cuánto producto sale. El otro queda en exceso. Si hay dos moles de nitrógeno y tres de hidrógeno, el hidrógeno alcanza solo para gastar un mol de nitrógeno: salen dos moles de amoníaco y sobra un mol de nitrógeno. El límite no es siempre el que pesa menos, ni el que tiene menos moles: depende de la receta.',
-      'En la vida real casi nunca sale todo lo calculado. Parte se pierde, parte no reacciona. El rendimiento compara lo que se obtuvo con lo que se esperaba: si se calculaban 20 gramos y salieron 15, fue del 75 %. Las fábricas gastan mucho dinero para subirlo unos pocos puntos.',
-    ],
-  };
   const l2 = leccion('icf-cn-reacciones-2', 'Estequiometría', guion(
     ['El mol', 'Un paquete de partículas, como la docena.'],
     ['La receta', 'Los coeficientes dan proporciones entre moles.'],
@@ -84,18 +60,6 @@ PI_MUNDOS.push((() => {
     opc('Si en $C + O_2 \\to CO_2$ se queman 36 g de carbono (C = 12, O = 16), la masa de $CO_2$ que se produce es:', ['36 g', '44 g', '96 g', '132 g'], 3, '36 g son 3 moles: 3 moles de $CO_2$ pesan $3 \\cdot 44 = 132$ g.', 'Pasa los gramos de carbono a moles.'),
   ]);
 
-  const PH = {
-    id: 'icf-repollo', title: 'El repollo que cambia de color',
-    ficha: { autor: 'Club de ciencias', fuente: 'Feria escolar', fecha: 'Mayo de 2026' },
-    paras: [
-      'El jugo del repollo morado cambia de color según lo que se le eche. Con limón se vuelve rojo; con agua pura queda morado; con jabón, verde. Una sustancia que hace eso se llama indicador.',
-      'Los ácidos, como el limón o el vinagre, liberan iones de hidrógeno, H⁺, cuando están en agua. Las bases, como el jabón o la leche de magnesia, liberan iones OH⁻ o atrapan los H⁺. Los ácidos suaves saben agrios y las bases se sienten jabonosas, pero probar o tocar una sustancia desconocida es peligroso: los ácidos y las bases fuertes queman.',
-      'El pH mide qué tan ácida es una disolución. Va, por lo general, de 0 a 14: menos de 7 es ácida, 7 es neutra y más de 7 es básica. La escala no avanza de uno en uno, sino por diez: una disolución de pH 3 tiene diez veces más H⁺ que una de pH 4 y cien veces más que una de pH 5.',
-      'El club midió varias cosas. El jugo de limón marcó 2; el café, 5; la leche, 6.5; la sangre ronda 7.4; el agua con jabón, 10; el blanqueador, 12. Al agregarle agua al jugo de limón, el pH subió hacia 7, pero por más agua que echaron nunca pasó de 7.',
-      'Cuando un ácido y una base se mezclan en la proporción justa, se neutralizan: los H⁺ y los OH⁻ forman agua, y queda una sal. Por eso un antiácido, que es una base suave, alivia la acidez del estómago, y por eso se echa cal a los suelos muy ácidos. Si se echa base de más, la mezcla queda básica.',
-      'El pH importa en todas partes. La sangre tiene sustancias que impiden que cambie mucho, porque con pocas décimas de más o de menos el cuerpo falla. La lluvia normal tiene pH cercano a 5.6, porque disuelve dióxido de carbono; la lluvia ácida, por gases de fábricas y carros, puede bajar de 4.5 y daña hojas, lagos y estatuas de mármol.',
-    ],
-  };
   const l3 = leccion('icf-cn-reacciones-3', 'Ácidos, bases y pH', guion(
     ['Ácidos y bases', 'Los ácidos liberan H⁺; las bases, OH⁻ o atrapan H⁺.'],
     ['La escala', 'Menos de 7 ácida, 7 neutra, más de 7 básica; cada paso es por 10.'],
@@ -123,26 +87,21 @@ PI_MUNDOS.push((() => {
     opc('La muestra P tiene pH 2 y la muestra Q, pH 4. Es correcto afirmar que:', ['Q es el doble de ácida que P', 'P es cien veces más ácida que Q', 'P es el doble de ácida que Q', 'Las dos son básicas'], 1, 'Dos pasos de pH: $10 \\cdot 10 = 100$ veces.', 'Cada paso de la escala es por diez.'),
   ]);
 
-  const ARREPA = {
-    id: 'icf-levadura', title: 'Por qué crece el pan',
-    paras: [
-      'Las levaduras son hongos diminutos que se alimentan del azúcar de la masa. Sin oxígeno, transforman cada molécula de azúcar en dos de alcohol y dos de dióxido de carbono. La ecuación es C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂.',
-      'El gas queda atrapado en la masa y la infla. Si la masa se deja en un recipiente abierto, pierde un poco de masa, porque parte del gas se escapa; en uno cerrado, la balanza no cambia.',
-      'En el horno, el alcohol se evapora, las burbujas se agrandan con el calor y las levaduras mueren. La corteza se dora por otras reacciones entre azúcares y proteínas.',
-      'Hay otra forma de inflar: el polvo de hornear. Trae bicarbonato, que es una base, y un ácido seco. Al mojarse reaccionan y sueltan dióxido de carbono. Con exceso de bicarbonato la torta queda con sabor a jabón.',
-      'Una panadera pesó: con 180 gramos de azúcar, que es un mol, esperaba 88 gramos de dióxido de carbono, que son dos moles. Obtuvo 66, porque no toda el azúcar alcanzó a fermentar.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: ARREPA, ...p }, e, { hint: h });
   return mundo('icf-cn-reacciones', 'Reacciones y Cantidades', 'ciencias', [l1, l2, l3], [
-    ['icf-cn-reacciones-1', 'En la fermentación aparecen sustancias nuevas.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué produce la levadura?', [1]], ['¿Por qué cambia la masa en un recipiente abierto?', [2]], ['¿Cuánto gas se obtuvo?', [5]]] }, 'Los productos están en el 1, el recipiente en el 2 y lo obtenido en el 5.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-reacciones-1', 'Los átomos se conservan.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Cada azúcar da dos moléculas de dióxido de carbono.', 0], ['En un recipiente cerrado el gas sigue adentro.', 1], ['En un recipiente abierto, una parte de los átomos de la mezcla pasa al aire.', 1], ['La levadura es de color café.', 2]] }, 'Las dos moléculas están escritas; lo del gas se deduce; el color no aparece.', 'Une el párrafo 2 con la conservación de la masa.')],
-    ['icf-cn-reacciones-1', 'Evaporarse es un cambio físico.', opc('Según el texto, en el horno ocurren cambios físicos y químicos. Un cambio físico es:', ['El dorado de la corteza', 'La fermentación', 'La evaporación del alcohol', 'La reacción del bicarbonato'], 2, 'El alcohol evaporado sigue siendo alcohol.', 'Busca dónde no aparece una sustancia nueva.')],
-    ['icf-cn-reacciones-2', 'Los coeficientes son la receta.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Se obtuvo menos producto del que permitía la receta.', cards: [['Se esperaban 40 g y salieron 30', true], ['Parte del reactivo no reaccionó', true], ['Salió justo lo calculado', false], ['Se pesó el frasco vacío', false]] }, '30 de 40 y lo que no reaccionó muestran un rendimiento menor; los otros no.', 'Busca casos en que salga menos de lo esperado.')],
-    ['icf-cn-reacciones-2', 'La masa de los productos viene de los reactivos.', pl('intruso-excepto', 'La opción que no aparece en el texto', { ask: 'Del dióxido de carbono se dice todo esto, EXCEPTO:', cards: [['Infla la masa', [2]], ['También lo suelta el polvo de hornear', [4]], ['Se esperaban 88 gramos', [5]], ['Huele a limón', null]] }, 'Las tres primeras están en el 2, el 4 y el 5; la última no.', 'Busca cada una en su párrafo.')],
-    ['icf-cn-reacciones-2', 'Rendimiento: obtenido sobre esperado.', opc('El rendimiento de la fermentación que midió la panadera fue del:', ['75 %', '22 %', '66 %', '133 %'], 0, 'Se divide lo obtenido: $66 \\div 88 = 0.75$.', 'Divide lo que obtuvo entre lo que esperaba.')],
-    ['icf-cn-reacciones-3', 'Ácido y base reaccionan.', pl('resume-parrafo', 'Cada párrafo en una frase', { paras: [4, 3], options: ['Un ácido y una base sueltan el gas que infla.', 'El calor termina el trabajo.', 'El bicarbonato es un ácido.', 'El horno enfría la masa.'], key: [0, 1] }, 'El 4 habla del polvo de hornear; el 3, del horno; las otras dicen lo contrario.', 'El resumen no puede contradecir el párrafo.')],
-    ['icf-cn-reacciones-3', 'Con base de más, la mezcla queda básica.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { labels: ['presenta la reacción', 'explica qué pasa con la masa', 'cuenta lo que hace el horno', 'muestra otra forma de inflar', 'da una medición', 'compara panaderías'], key: [0, 1, 2, 3, 4] }, 'Reacción, masa, horno, otra forma y medición; no hay panaderías.', 'Mira qué agrega cada párrafo.')],
-    ['icf-cn-reacciones-3', 'El sabor a jabón delata una base.', opc('La torta con exceso de bicarbonato sabe a jabón porque:', ['Quedó ácida', 'Se evaporó el alcohol', 'Murió la levadura', 'Quedó básica'], 3, 'El bicarbonato sobrante es una base.', 'Recuerda qué clase de sustancia es el bicarbonato.')],
+    ['icf-cn-reacciones-1', 'Coeficiente por subíndice: cada molécula aporta los átomos que dice su fórmula.', x('reacciones-cuenta-atomos', 'Al respirar sacas dióxido de carbono, $CO_2$, y vapor de agua, $H_2O$. En una muestra de aire exhalado debe haber exactamente **3 átomos de carbono** y **10 átomos de oxígeno**. Pon moléculas de cada una hasta lograrlo.', { mols: [{ f: 'CO₂', at: [['C', 1], ['O', 2]] }, { f: 'H₂O', at: [['H', 2], ['O', 1]] }], meta: { C: 3, O: 10 }, max: 6, sol: { a: 3, b: 4 } },
+      'El carbono solo está en el $CO_2$: hacen falta 3 moléculas, que ya traen $3 \\cdot 2 = 6$ oxígenos. Los $10 - 6 = 4$ que faltan los ponen cuatro aguas: $4 \\cdot 1 = 4$.', 'El oxígeno está en las dos sustancias: decide primero la que lleva el átomo que solo aparece en una de ellas.')],
+    ['icf-cn-reacciones-1', 'La masa se conserva: lo que entra (también el oxígeno del aire) es lo que sale.', x('reacciones-humo-pesa', 'Una vela de **20 g** arde hasta que solo queda **2 g** de pabilo y cera sin quemar. Mientras ardía tomó **62 g** de oxígeno del aire. Sube la barra hasta la masa de los **gases** (dióxido de carbono y vapor de agua) que salieron.', { a: ['vela', 20], b: ['oxígeno', 62], c: ['resto', 2], max: 100, paso: 2 },
+      'Entran $20 + 62 = 82$ g. Si quedan 2 g sobre la mesa, los gases se llevaron $82 - 2 = 80$ g: cuatro veces lo que pesaba la vela, porque cargan el oxígeno que se le unió.', 'Que la vela casi desaparezca no quiere decir que su masa se destruyó: suma también lo que llegó del aire.')],
+    ['icf-cn-reacciones-1', 'Evaporarse es un cambio físico.', opc('Al hornear pan ocurren cambios físicos y químicos: la levadura fermenta el azúcar, el alcohol que produjo se evapora, la corteza se dora y el polvo de hornear suelta gas. Un cambio físico es:', ['El dorado de la corteza', 'La fermentación', 'La evaporación del alcohol', 'La reacción del polvo de hornear'], 2, 'El alcohol evaporado sigue siendo alcohol.', 'Busca dónde no aparece una sustancia nueva.')],
+    ['icf-cn-reacciones-2', 'Gramos a moles: primero la masa de un mol, luego cuántos caben.', x('reacciones-gramos-moles', 'La cal agrícola es carbonato de calcio, $CaCO_3$ (**Ca = 40, C = 12, O = 16**). En una bolsa hay **300 g**. Arma cuánto pesa **un mol** y cuántos moles hay en la bolsa, y lanza la cuchara.', { f: 'CaCO₃', nom: 'cal', at: [['Ca', 1], ['C', 1], ['O', 3]], m: { Ca: 40, C: 12, O: 16 }, g: 300, mmin: 60, mmax: 120, nmax: 8 },
+      'Un mol pesa $40 + 12 + 3 \\cdot 16 = 100$ g. En 300 g caben $300 \\div 100 = 3$ paquetes: hay 3 moles.', 'Son dos pasos: el paquete de un mol (cuenta cada oxígeno de la fórmula) y después cuántos paquetes caben en la bolsa.')],
+    ['icf-cn-reacciones-2', 'Los coeficientes son una receta que se repite.', x('reacciones-receta-oxido', 'Un bus de hidrógeno funciona con una celda que hace $2H_2 + O_2 \\to 2H_2O$. En un trayecto gasta **12 moles** de hidrógeno. Sube las barras: los moles de $O_2$ que se gastan y los de $H_2O$ que salen por el escape.', { eq: '2H₂ + O₂ → 2H₂O', co: [2, 1, 2], hay: 12, nom: ['H₂', 'O₂', 'H₂O'], max: 14 },
+      'En 12 de hidrógeno la receta cabe $12 \\div 2 = 6$ veces: se gastan $6 \\cdot 1 = 6$ moles de $O_2$ y salen $6 \\cdot 2 = 12$ de agua.', 'No todo va de uno a uno: averigua cuántas veces se repite la receta con el hidrógeno que se gastó.')],
+    ['icf-cn-reacciones-2', 'Rendimiento: obtenido sobre esperado.', opc('En una fermentación, una panadera esperaba obtener 88 g de dióxido de carbono y obtuvo 66 g. El rendimiento fue del:', ['75 %', '22 %', '66 %', '133 %'], 0, 'Se divide lo obtenido: $66 \\div 88 = 0.75$.', 'Divide lo que obtuvo entre lo que esperaba.')],
+    ['icf-cn-reacciones-3', 'Diluir sube el pH un paso por cada diez, pero nunca pasa de 7.', x('reacciones-diluye-limon', 'El vinagre de la cocina tiene pH **3**. Cada vez que el agua multiplica el volumen por **10**, quedan diez veces menos H⁺ en cada sorbo. Marca el pH al llevarlo a **1 000 veces** su volumen y el pH (redondeado) con **muchísima** agua más, y echa el agua.', { nom: 'vinagre', ph: 3, veces: 1000 },
+      'Mil veces son tres dieces: el pH sube tres pasos, hasta 6. Con muchísima agua sigue subiendo, pero se frena en 7: el agua es neutra y no vuelve básico a un ácido.', 'Escribe mil como dieces multiplicados; y para la segunda marca piensa qué pH tiene el agua sola.')],
+    ['icf-cn-reacciones-3', 'En la neutralización el pH salta cuando se emparejan todos los H⁺; con base de más, termina básica.', x('reacciones-curva-neutraliza', 'En el laboratorio hay un vaso con ácido clorhídrico diluido, de pH cercano a **1**. Se le va echando hidróxido de sodio: hacen falta **20** mL para emparejar todos sus H⁺, y se echan **32** mL en total. Arma la curva: dónde da el **salto** y dónde **termina**.', { ph0: 1, justo: 20, total: 32 },
+      'El pH casi no cambia hasta los 20 mL; ahí se acaban los H⁺ libres y salta. Los $32 - 20 = 12$ mL que se echan después sobran: la mezcla termina básica.', 'Ubica el momento en que la base alcanza justo para todos los H⁺ y piensa qué hacen los mililitros que llegan después.')],
+    ['icf-cn-reacciones-3', 'El sabor a jabón delata una base.', opc('Una torta hecha con exceso de bicarbonato de sodio sabe a jabón porque:', ['Quedó ácida', 'Se evaporó el alcohol', 'Murió la levadura', 'Quedó básica'], 3, 'El bicarbonato sobrante es una base.', 'Recuerda qué clase de sustancia es el bicarbonato.')],
   ]);
 })());

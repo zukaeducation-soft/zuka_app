@@ -185,7 +185,7 @@ const CNREA = (() => {
     logra: (v, p) => !quFalla(v, p),
     resultado(v, p) { const q = quFalla(v, p); return q ? `No cuadra el ${q[0] === 'C' ? 'carbono' : q[0] === 'H' ? 'hidrógeno' : 'oxígeno'}: entran ${r1(q[1])} átomos y salen ${r1(q[2])}.` : 'Combustión completa: todos los átomos quedaron en CO₂ y en agua.'; },
     sol: p => ({ c: p.C, h: p.H / 2, o: (2 * p.C + p.H / 2) / 2 }),
-    texto: p => `${p.f} + ${(2 * p.C + p.H / 2) / 2}O₂ → ${p.C}CO₂ + ${p.H / 2}H₂O`,
+    texto: p => { const k = n => (n === 1 ? '' : n); return `${p.f} + ${k((2 * p.C + p.H / 2) / 2)}O₂ → ${k(p.C)}CO₂ + ${k(p.H / 2)}H₂O`; },
     aviso: () => 'Ve en orden: primero el carbono, luego el hidrógeno y de último el oxígeno, que está repartido en los dos productos.',
     bien: (v, p) => `${p.C} C dan ${p.C} CO₂; ${p.H} H dan ${p.H / 2} H₂O; oxígenos: ${2 * p.C} + ${p.H / 2} = ${2 * p.C + p.H / 2}, o sea ${(2 * p.C + p.H / 2) / 2} O₂.`,
     dib(v, K, p, t, mem) {
@@ -524,7 +524,7 @@ const CNREA = (() => {
       if (d * k < 0 || d === 0) return `${quien} quedó del lado equivocado: tener más H⁺ es ser más ácido, y lo más ácido tiene el pH más bajo.`;
       return `${quien} va hacia ese lado, pero no ahí: cada paso de la escala vale por diez. Cuenta cuántos dieces hay que multiplicar para llegar al número.`;
     },
-    bien: (v, p) => `${mil(10 ** Math.abs(p.kb))} son ${Math.abs(p.kb)} dieces: B va ${Math.abs(p.kb)} pasos hacia lo ${p.kb > 0 ? 'básico' : 'ácido'}. ${mil(10 ** Math.abs(p.kc))} son ${Math.abs(p.kc)} dieces: C va ${Math.abs(p.kc)} pasos hacia lo ${p.kc > 0 ? 'básico' : 'ácido'}.`,
+    bien: (v, p) => [['B', p.kb], ['C', p.kc]].map(([q, k]) => { const n = Math.abs(k); return n === 1 ? `10 es un solo diez: ${q} va un paso hacia lo ${k > 0 ? 'básico' : 'ácido'}.` : `${mil(10 ** n)} son ${n} dieces: ${q} va ${n} pasos hacia lo ${k > 0 ? 'básico' : 'ácido'}.`; }).join(' '),
   });
 
   // Diluir no es neutralizar: se predice el pH del jugo tras echarle agua (un paso por cada vez que el volumen se multiplica por

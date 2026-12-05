@@ -235,7 +235,7 @@ const CNATOMO = (() => {
   XG.suelta('atomo-octeto-suelta', {
     guia: [['drag', 'Lleva la ficha a la izquierda para quitar electrones o a la derecha para ponerlos, y suéltala.', { tile: '●', slot: 'ahí' }]],
     alto: 236, ms: 1500, pie: 'Quita o pon electrones y suelta.',
-    asa: t => ({ min: t.z - 4, max: t.z + 4, paso: 1, ini: t.z, cara: XG.asa.h, en: x => [OC.cx + (x - t.z) * OC.u, OC.y], de: px => t.z + (px - OC.cx) / OC.u }),
+    asa: t => ({ min: Math.max(0, t.z - 4), max: t.z + 4, paso: 1, ini: t.z, cara: XG.asa.h, en: x => [OC.cx + (x - t.z) * OC.u, OC.y], de: px => t.z + (px - OC.cx) / OC.u }),
     meta: t => ocMeta(t.z),
     dib(t, x, K, p, f) {
       const e = R(x), cs = capas(e), u = cs[cs.length - 1] || 0, ok = e === ocMeta(t.z), q = t.z - e;

@@ -36,7 +36,7 @@ window.__tacto = (() => {
   const pt = (svg, tipo, x, y, H) => { const r = svg.getBoundingClientRect(); svg.dispatchEvent(new PointerEvent(tipo, { pointerId: 7, bubbles: true, clientX: r.left + x * r.width / 340, clientY: r.top + y * r.height / H })); };
   function resuelve(estado) {
     const svg = document.querySelector('.lesson .xt-svg'), name = svg.closest('.xg').className.match(/xg-([a-z0-9-]+)/)[1];
-    const e = todos().map(q => q[1]).find(q => q.game === name), g = GAMES[name], p = e.params;
+    const e = (window.__tactoE && window.__tactoE.game === name) ? window.__tactoE : todos().map(q => q[1]).find(q => q.game === name), g = GAMES[name], p = e.params;
     if (g.suelta) { const s = [...document.querySelectorAll('.xp-dots i')].findIndex(i => i.classList.contains('now')), t = p.tiros[Math.max(0, s)], a = g.asa(t, p), x = estado ?? g.meta(t, p), de = a.en(a.ini, t, p), a2 = a.en(x, t, p), H = typeof g.alto === 'function' ? g.alto(p) : g.alto; pt(svg, 'pointerdown', de[0], de[1], H); pt(svg, 'pointermove', a2[0], a2[1], H); pt(svg, 'pointerup', a2[0], a2[1], H); return `${name}: ${x}`; }
     const H = g.alto(p), sol = estado || (g.ensayo ? g.solve(p).v : g.solve(p)); let cur = g.ensayo ? { ...GAMES[name].ini(p).v, ...(window.__tactoV || {}) } : g.ini(p);
     xpManijas({ alto: H, manijas: g.manijas(p) }).forEach(m => {
@@ -49,10 +49,11 @@ window.__tacto = (() => {
   }
   const w = ms => new Promise(r => setTimeout(r, ms));
   const hasta = async (f, ms = 15000) => { for (let t = 0; t < ms; t += 60) { if (f()) return true; await w(60); } return false; };
-  async function probar(leccion) {
+  // `__tacto.probar(lección, ejercicios?)`: con `ejercicios` (los de una evaluación o un reto) juega esos, con sus propios datos.
+  async function probar(leccion, lista) {
     const c = curso(), l = c.units.flatMap(u => u.lessons).find(q => q.id === leccion), out = [];
-    for (const e of [...l.ex, ...(l.gym || [])].filter(q => GAMES[q.game]?.tacto || GAMES[q.game]?.suelta || GAMES[q.game]?.ensayo)) {
-      window.__tactoV = null;
+    for (const e of (lista || [...l.ex, ...(l.gym || [])]).filter(q => GAMES[q.game]?.tacto || GAMES[q.game]?.suelta || GAMES[q.game]?.ensayo)) {
+      window.__tactoV = null; window.__tactoE = e;
       startLesson(c, { ...l, clip: { scenes: l.clip.scenes }, ex: [e], more: [] });
       await hasta(() => document.querySelector('.clip-skip')); document.querySelector('.clip-skip')?.click();
       if (!await hasta(() => document.querySelector('.lesson .xt-svg'))) { out.push([e.game, 'no se montó']); continue; }

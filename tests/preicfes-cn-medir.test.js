@@ -53,9 +53,26 @@ const posiciones = (g, p, s) => {
   ks.forEach((k, i) => { const n = []; for (const o of out) for (let x = mn[i]; x <= mx[i] + 1e-9; x += ps[i] ?? ps[0]) n.push({ ...o, [k]: Math.round(x * 1000) / 1000 }); out = n; });
   return out;
 };
-test('juegos nuevos: puros, con guía, una sola respuesta y sin decir el resultado antes de comprobar', () => {
-  const usos = [...U.lessons.flatMap(todo), ...U.exam.items.map(i => i.ex), ...get(ctx, 'GYM_RETOS').filter(r => /gym-i-medir/.test(r.id)).flatMap(r => r.steps.map(s => s.ex))].filter(e => NUEVOS.includes(e.game));
-  assert.equal(new Set(usos.map(e => e.game)).size, NUEVOS.length);
+// La evaluación y el gimnasio del mundo ya se juegan con los juegos de manipulación de js/games/cn-medir.js (spec
+// 2026-12-04-ciencias-ejercicios); los seis juegos de antes siguen en el repositorio y se prueban con sus propios datos.
+const VIEJOS = [
+  ['regla-mide', { a: 45, b: 82, max: 100, et: 'clip' }], ['probeta-desplaza', { antes: 30, despues: 42, max: 50, paso: 2 }],
+  ['balanza-masa', { pesas: [200, 100, 100, 20], max: 800, paso: 20 }], ['peso-planeta', { m: 10, g: 3.7, lugar: 'Marte', max: 50, paso: 1 }],
+  ['pon-dato', { xm: 6, ym: 24, sx: 1, sy: 3, ex: 'hora', ey: '°C', x: 4, y: 18, otros: [[0, 9], [2, 12]] }], ['caida-cuadrado', { k: 5, t: 4, max: 100, paso: 5 }]];
+test('evaluación y gimnasio con los juegos de manipulación del mundo, que tienen solución y no ganan de entrada', () => {
+  const usos = [...U.exam.items.map(i => i.ex), ...get(ctx, 'GYM_RETOS').filter(r => /gym-i-medir/.test(r.id)).flatMap(r => r.steps.map(s => s.ex))].filter(e => e.game !== 'opcion-examen');
+  for (const e of usos) {
+    const g = GAMES[e.game], p = e.params;
+    assert.ok(e.game.startsWith('medir-') && (g.tacto || g.ensayo || g.suelta), `${e.game} no es de manipulación`);
+    assert.ok(!NUEVOS.includes(e.game), e.game);
+    if (g.suelta) { let s = g.ini(p); p.tiros.forEach(t => { s = g.tira(s, g.meta(t, p), p); }); assert.equal(g.grade(s, p).ok, true, e.game); }
+    else assert.equal(g.grade(g.solve(p), p).ok, true, e.game);
+    assert.equal(g.grade(g.ini(p), p).ok, false, e.game);
+  }
+});
+
+test('juegos de antes: puros, con guía, una sola respuesta y sin decir el resultado antes de comprobar', () => {
+  const usos = VIEJOS.map(([game, params]) => ({ game, params }));
   for (const e of usos) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
     assert.ok(GUIDES[e.game], `${e.game} sin guía`);

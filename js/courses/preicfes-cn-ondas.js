@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, sol, err, opc, guion } = ICF;
 
-  const CUERDA = {
-    id: 'icf-cuerda', title: 'Lo que viaja y lo que se queda',
-    ficha: { autor: 'Club de ciencias', fuente: 'Cuaderno de laboratorio', fecha: 'Marzo de 2026' },
-    paras: [
-      'Una onda es una perturbación que viaja. Lleva energía de un lugar a otro, pero no lleva la materia: un corcho en un estanque sube y baja mientras la onda pasa, y se queda casi en el mismo sitio. Las que necesitan un medio, como el sonido o las olas, se llaman mecánicas; la luz no lo necesita: es electromagnética y cruza el vacío.',
-      'Si el medio vibra de lado a lado mientras la onda avanza, como una cuerda sacudida, es transversal. Si vibra en la misma dirección en que avanza, como un resorte que se aprieta y se suelta, es longitudinal. El sonido en el aire es de esta última clase: zonas apretadas y zonas sueltas que viajan.',
-      'Para describirla se mide la amplitud, que es cuánto se aparta del centro; la longitud de onda, que es la distancia entre dos crestas seguidas, y la frecuencia, que es cuántas vibraciones ocurren en un segundo y se mide en hertz. El periodo es lo que tarda una vibración: si hay cinco por segundo, cada una tarda un quinto de segundo.',
-      'La rapidez es la longitud de onda multiplicada por la frecuencia. La pone el medio, no quien produce la onda: en el aire, a unos 20 °C, el sonido viaja a cerca de 340 metros por segundo, sea grave o agudo. Por eso, si la frecuencia se duplica, la longitud de onda se reduce a la mitad. En el agua, el sonido va más de cuatro veces más rápido que en el aire.',
-      'En el sonido, la frecuencia es el tono: más frecuencia, más agudo. La amplitud es la intensidad: más amplitud, más fuerte. Los humanos oímos, más o menos, de 20 a 20 000 hertz; los perros llegan más arriba. Lo que pasa de nuestro límite se llama ultrasonido.',
-      'En la luz visible, la frecuencia es el color: el rojo tiene la menor y el violeta, la mayor. En el vacío todos los colores van igual de rápido, a unos 300 000 kilómetros por segundo. Por eso se ve el rayo antes de oír el trueno: contar los segundos y multiplicarlos por 340 da, más o menos, la distancia en metros.',
-    ],
-  };
   const l1 = leccion('icf-cn-ondas-1', 'Frecuencia y longitud', guion(
     ['Qué viaja', 'La energía; la materia vibra y se queda.'],
     ['Transversal y longitudinal', 'Vibra de lado o en la misma dirección.'],
@@ -41,18 +29,6 @@ PI_MUNDOS.push((() => {
     opc('En una cuerda se aumenta solo la amplitud de la onda, sin cambiar la cuerda ni la frecuencia. Entonces:', ['La onda transporta más energía', 'La onda viaja más rápido', 'La longitud de onda se duplica', 'El periodo se reduce'], 0, 'La rapidez la pone la cuerda; más amplitud es más energía.', 'Piensa qué depende del medio y qué no.'),
   ]);
 
-  const ESPEJO = {
-    id: 'icf-espejo', title: 'Rebotar, doblarse o quedarse',
-    ficha: { autor: 'Club de ciencias', fuente: 'Cuaderno de laboratorio', fecha: 'Abril de 2026' },
-    paras: [
-      'Cuando una onda llega a una superficie pueden pasar tres cosas: que rebote, que siga del otro lado o que sea absorbida. Casi siempre ocurre un poco de cada una. Un vidrio deja pasar la mayor parte de la luz y devuelve una pequeña parte: por eso, de noche, nos vemos en la ventana.',
-      'Al rebotar, o reflejarse, el ángulo con que sale es igual al ángulo con que llega. Los dos se miden desde la normal, una línea perpendicular a la superficie. En un espejo los rayos salen ordenados y forman una imagen; en una hoja de papel, que es rugosa, salen en todas direcciones.',
-      'El eco es el sonido reflejado. Si grito frente a un cerro y el eco vuelve a los dos segundos, el sonido hizo ida y vuelta: el cerro está a la mitad de los 680 metros que recorrió. Los murciélagos y los barcos usan esa idea con ultrasonido. En una sala llena de cortinas casi no hay eco, porque las telas lo absorben.',
-      'Al pasar de un medio a otro, la onda cambia de rapidez y, si entra inclinada, de dirección. Eso es la refracción. Cuando la luz pasa del aire al agua, va más despacio y se acerca a la normal; al salir del agua al aire, se aleja. Si llega derecha, sobre la normal, no se desvía.',
-      'Por la refracción, un lápiz metido en un vaso parece partido y una moneda en el fondo parece más cerca de la superficie. La frecuencia no cambia al pasar de un medio a otro; la longitud de onda, sí. Como cada color se desvía un poco distinto, un prisma, o una gota de lluvia, separa la luz blanca: de ahí sale el arcoíris.',
-      'Si la luz va del agua hacia el aire y llega muy inclinada, ya no puede salir: se refleja toda hacia adentro. Se llama reflexión total interna. Con ella funciona la fibra óptica, un hilo de vidrio por el que la luz viaja rebotando y lleva los mensajes de internet a miles de kilómetros.',
-    ],
-  };
   const l2 = leccion('icf-cn-ondas-2', 'Reflexión y refracción', guion(
     ['Tres destinos', 'Rebotar, pasar o ser absorbida.'],
     ['Reflexión', 'Sale con el mismo ángulo con que llega, desde la normal.'],
@@ -80,23 +56,16 @@ PI_MUNDOS.push((() => {
     opc('Una moneda en el fondo de una piscina parece más cerca de la superficie porque, al salir del agua, la luz:', ['Se refleja toda', 'Se acerca a la normal', 'Se absorbe', 'Se aleja de la normal'], 3, 'Al pasar al aire va más rápido y se aleja de la normal: el ojo la ve más arriba.', 'Piensa en qué medio va más rápido.'),
   ]);
 
-  const ECO = {
-    id: 'icf-ecografia', title: 'Ver con sonido',
-    paras: [
-      'Una ecografía usa ultrasonido: sonido de millones de hertz, muy por encima de lo que oímos. Un aparato que se apoya en la piel envía pulsos cortos y escucha lo que vuelve.',
-      'Cada vez que el pulso pasa de un tejido a otro, una parte se refleja y otra sigue. Un computador mide cuánto tarda cada eco y calcula a qué profundidad está la superficie que lo devolvió.',
-      'Entre la piel y el aparato se pone un gel. Sin él quedaría una capa de aire, y el aire devuelve casi todo el ultrasonido: nada entraría al cuerpo.',
-      'Con más frecuencia se ven detalles más pequeños, pero el sonido se absorbe más y no llega tan hondo. Por eso se usa una frecuencia alta para el cuello y una más baja para el abdomen.',
-      'Si la superficie que refleja se mueve, como la sangre, el eco vuelve con una frecuencia un poco distinta. Con ese cambio se calcula qué tan rápido va la sangre.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: ECO, ...p }, e, { hint: h });
   return mundo('icf-cn-ondas', 'Ondas, Luz y Sonido', 'ciencias', [l1, l2], [
-    ['icf-cn-ondas-1', 'Ultrasonido: más frecuencia de la que oímos.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Para qué sirve el gel?', [3]], ['¿Qué cambia con la frecuencia?', [4]], ['¿Cómo se mide la sangre?', [5]]] }, 'El gel está en el 3, la frecuencia en el 4 y la sangre en el 5.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-ondas-1', 'El tiempo del eco da la profundidad.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['El aire devuelve casi todo el ultrasonido.', 0], ['Un eco que tarda más viene de más hondo.', 1], ['Para ver hondo conviene una frecuencia menor.', 1], ['El gel es de color azul.', 2]] }, 'Lo del aire está escrito; lo del eco y la hondura se deducen; el color no aparece.', 'Une lo que tarda el eco con la profundidad.')],
-    ['icf-cn-ondas-1', 'No oímos por encima de unos 20 000 Hz.', opc('El paciente no oye los pulsos de la ecografía porque:', ['Son muy suaves', 'Su frecuencia es mayor que la que oímos', 'Son electromagnéticos', 'No hay gel'], 1, 'Son millones de hertz; oímos hasta unos 20 000.', 'Compara la frecuencia del aparato con la que oímos.')],
-    ['icf-cn-ondas-2', 'El tiempo del eco da la distancia.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Se halla una distancia con el tiempo que tarda un eco.', cards: [['El murciélago que encuentra un insecto', true], ['El barco que mide la profundidad', true], ['La linterna que alumbra un cuarto', false], ['El termómetro que marca la fiebre', false]] }, 'El murciélago y el barco usan ecos; la linterna y el termómetro, no.', 'Busca casos en que algo va, rebota y vuelve.')],
-    ['icf-cn-ondas-2', 'En cada cambio de medio, una parte se refleja.', pl('intruso-excepto', 'La opción que no aparece en el texto', { ask: 'Del ultrasonido se dice todo esto, EXCEPTO:', cards: [['Una parte se refleja y otra sigue', [2]], ['El aire lo devuelve casi todo', [3]], ['Se absorbe más con más frecuencia', [4]], ['Viaja en el vacío', null]] }, 'Las tres primeras están en el 2, el 3 y el 4; la última no.', 'Busca cada una en su párrafo.')],
+    ['icf-cn-ondas-1', 'El periodo es lo que tarda una vibración: el tiempo repartido entre las vibraciones.', x('ondas-destello-corcho', 'En el lago, el corcho de una caña de pescar sube y baja con las olas. El registro muestra su movimiento durante **4 s**. Ajusta la lámpara para que destelle **una vez por cada vibración**, siempre con el corcho arriba. El primer destello sale en el segundo 0.', { n: 5, t: 4, max: 2, paso: 0.1 },
+      'En 4 s hay 5 vibraciones: $5 \\div 4 = 1.25$ por segundo (1.25 Hz). Cada una tarda $4 \\div 5 = 0.8$ s: ese es el periodo, y cada cuánto debe destellar la lámpara.', 'Cuenta en el registro cuántas vibraciones completas caben en todo el tiempo. Lo que buscas es cuánto tarda una sola, no cuántas hay por segundo.')],
+    ['icf-cn-ondas-1', 'Al pasar a otro medio la frecuencia no cambia: la longitud de onda crece con la rapidez.', x('ondas-dos-cuerdas', 'En la clase de educación física amarran una cuerda **gruesa**, donde la onda viaja a **3 m/s**, a una **delgada**, donde viaja a **7.5 m/s**. En la gruesa se ve cuánto mide cada onda. Estira la regla hasta lo que mide **una onda en la delgada**.', { v1: 3, v2: 7.5, lam1: 2 },
+      'En la gruesa cada onda mide 2 m: $f = 3 \\div 2 = 1.5$ ondas por segundo. Por el nudo pasan las mismas ondas por segundo, así que en la delgada $\\lambda = 7.5 \\div 1.5 = 5$ m.', 'Al cruzar el nudo hay una medida que se conserva. Hállala con los datos de la cuerda gruesa y úsala con la rapidez de la delgada.')],
+    ['icf-cn-ondas-1', 'No oímos por encima de unos 20 000 Hz.', opc('En una ecografía, el aparato envía pulsos de sonido de varios millones de hertz, y el paciente no los oye. Esto se debe a que:', ['Son muy suaves', 'Su frecuencia es mayor que la que oímos', 'Son electromagnéticos', 'No viajan por el cuerpo'], 1, 'Son millones de hertz; los humanos oímos más o menos hasta 20 000 Hz.', 'Compara la frecuencia del aparato con la que oímos.')],
+    ['icf-cn-ondas-2', 'Cada eco hace ida y vuelta: la distancia a la pared es la mitad del recorrido.', x('ondas-eco-canon', 'Tomás aplaude en un callejón entre dos muros que están a **1 020 m** uno del otro. El sonido va a **340 m/s** y él oye dos ecos: uno a los **2 s** y otro a los **4 s**. Lleva a Tomás al sitio desde donde aplaudió.', { w: 1020, t1: 2, t2: 4, v: 340, paso: 10, ini: 500 },
+      'En 2 s el sonido recorre $340 \\cdot 2 = 680$ m de ida y vuelta: ese muro está a $680 \\div 2 = 340$ m. En 4 s recorre 1 360 m: el otro está a 680 m. Y $340 + 680 = 1\\,020$.', 'Cada eco fue hasta un muro y volvió. Halla cuánto recorrió el sonido en cada tiempo y qué parte de ese recorrido es la distancia al muro.')],
+    ['icf-cn-ondas-2', 'En la reflexión, el rayo sale con el mismo ángulo con que llega.', x('ondas-laser-espejo', 'En el laboratorio hay un espejo acostado en el piso. Lleva la mira al punto del espejo adonde debe apuntar el láser para que el **rebote** dé en el centro del **blanco** de la pared. Todos los cuadros miden lo mismo.', { xl: 2, hl: 5, xt: 10, ht: 3 },
+      'El rayo baja y sube con la misma inclinación, así que lo que avanza en cada tramo va como las alturas: 5 y 3. Los 8 cuadros entre el láser y la pared se reparten en $8 \\cdot \\tfrac{5}{8} = 5$ antes del rebote y 3 después: hay que apuntar a 5 cuadros del pie del láser.', 'El rayo baja y sube con la misma inclinación. Compara la altura desde la que baja con la altura a la que sube y reparte la distancia en esa proporción.')],
     ['icf-cn-ondas-2', 'El eco va y vuelve.', opc('Un pulso viaja a 1 500 m/s dentro del cuerpo y su eco vuelve en 0.0001 s. La superficie que lo reflejó está a:', ['15 cm', '30 cm', '7.5 cm', '1.5 cm'], 2, 'Recorre 0.15 m en ida y vuelta: 7.5 cm.', 'Halla lo que recorre en total y pártelo en dos.')],
   ]);
 })());

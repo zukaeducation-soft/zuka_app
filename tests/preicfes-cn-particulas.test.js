@@ -53,28 +53,18 @@ test('los «Tu turno» se hacen sobre la escena; los dibujados se pueden cumplir
   assert.equal(new Set(claves).size, 3, claves.join());
 });
 
-// Los que siguen en la evaluación y el gimnasio; los de las lecciones (js/games/cn-particulas.js) los revisa tests/cn-hilo.test.js.
-const NUEVOS = ['arma-molecula', 'cuenta-atomos', 'llena-frasco', 'flecha-calor', 'temperatura-final'];
-const todas = (g, p, base) => {
-  let out = [{ ...base }];
-  for (const m of g.manijas(p)) {
-    const ks = [].concat(m.k), mn = [].concat(m.min), mx = [].concat(m.max), ps = [].concat(m.paso);
-    ks.forEach((k, i) => { const n = []; for (const o of out) for (let x = mn[i]; x <= mx[i] + 1e-9; x += ps[i] ?? ps[0]) n.push({ ...o, [k]: Math.round(x * 1000) / 1000 }); out = n; });
-  }
-  return out;
-};
-test('juegos nuevos: puros, con guía, se pueden cumplir, no nacen cumplidos y no dibujan huecos', () => {
-  const U2 = usos().filter(e => NUEVOS.includes(e.game));
-  assert.equal(new Set(U2.map(e => e.game)).size, NUEVOS.length);
+// La evaluación y el gimnasio se juegan con los juegos del mundo (js/games/cn-particulas.js), con otros datos: tienen
+// solución, no nacen resueltos y no dibujan huecos. El resto lo revisa tests/cn-hilo.test.js.
+test('evaluación y gimnasio: juegos del mundo que se pueden cumplir, no nacen cumplidos y no dibujan huecos', () => {
+  const U2 = [...U.exam.items.map(i => i.ex), ...retos().flatMap(r => r.steps.map(s => s.ex))].filter(e => e.game !== 'opcion-examen');
+  assert.ok(U2.length >= 12);
   for (const e of U2) {
     const g = GAMES[e.game], p = e.params, s = g.solve(p);
-    assert.ok(GUIDES[e.game], `${e.game} sin guía`);
+    assert.ok(e.game.startsWith('particulas-') && GUIDES[e.game], `${e.game}: no es del mundo o no tiene guía`);
     assert.equal(g.grade(s, p).ok, true, e.game);
     assert.equal(g.grade(g.ini(p), p).ok, false, e.game);
-    for (const v of [g.ini(p), s]) for (const f of [0, 0.5, 1]) assert.ok(!/NaN|undefined|Infinity/.test(g.dib(v, XPK, p, f)), `${e.game} ${f}`);
-    // Los de armar o poner algo «entre» admiten varias respuestas; los demás, una sola.
-    const n = todas(g, p, s).filter(v => g.grade(v, p).ok).length;
-    if (['llena-frasco', 'agita-particulas'].includes(e.game)) assert.ok(n >= 1, e.game); else assert.equal(n, 1, `${e.game}: ${n} respuestas`);
+    if (g.suelta) for (const t of p.tiros) { const a = g.asa(t, p), m = g.meta(t, p); assert.ok(m >= a.min && m <= a.max && m !== a.ini, e.game); }
+    else for (const v of [g.ini(p), s]) for (const f of [0, 0.5, 1]) assert.ok(!/NaN|undefined|Infinity/.test(g.dib(g.ensayo ? v.v : v, XPK, p, f)), `${e.game} ${f}`);
   }
 });
 

@@ -29,12 +29,4 @@
     ['La balanza', 'Mira a quién deja por fuera.', 'balanza-tesis', 'Idea: «la propuesta A es la mejor para todos los barrios». ¿Qué hace cada dato?', { doc: BUSES, tesis: 'A es la mejor para todos los barrios', ...F(['Los barrios altos quedarían sin ruta.', 1, '¿Es mejor para todos?'], ['En una ciudad parecida, al competir llegaron rutas a todos los barrios.', 0, '¿A quiénes llegó?'], ['Los buses son verdes.', 2, '¿Cambia algo?']), bien: '«Todos» es mucho decir.' }, 'Quedar sin ruta la debilita; que llegara a todos la apoya; el color no pesa.', ['Fíjate en la palabra todos de la idea.', 'Busca a quiénes beneficia y a quiénes no.'], 'Barrios altos: en contra']],
     'Tres lógicas; A deja por fuera a los barrios altos.', 'Pregunta quién decide, quién paga y quién queda por fuera.');
 
-  reto('onda-1', ['icf-cn-ondas-1'], 2, 'La cuerda del gimnasio', 'Frecuencia y longitud', 'Se sacude una cuerda gruesa. Mide su onda.', [
-    ['La frecuencia', 'Cuenta y reparte.', 'cuenta-vibraciones', 'El dibujo muestra lo que vibró un punto en **5 s**. Mueve su **frecuencia**.', { n: 10, t: 5, max: 10 }, '10 vibraciones en 5 s: 2 Hz.', ['Cuenta las vibraciones completas del dibujo.', 'Repártelas entre los segundos.'], '10 ÷ 5 = 2 Hz'],
-    ['La longitud', 'El producto da la rapidez.', 'largo-onda', 'La onda viaja a **10 m/s** con esos **2 Hz**. Mueve su **longitud de onda**.', { v: 10, f: 2, max: 12, u: 'm' }, '$10 \\div 2 = 5$ m.', ['La longitud por la frecuencia da la rapidez.', 'Divide la rapidez entre la frecuencia.'], '10 ÷ 2 = 5 m']],
-    'Vibra a 2 Hz y cada onda mide 5 m.', 'Vibraciones por segundo y producto igual a la rapidez.');
-  reto('onda-2', ['icf-cn-ondas-2'], 3, 'El cañón y el espejo', 'Ida y vuelta, igual ángulo', 'Un eco en un cañón y un rayo en un espejo.', [
-    ['El eco', 'Fue y volvió.', 'eco-distancia', 'A **340 m/s**, el eco vuelve a los **5 s**. Mueve la distancia a la pared.', { v: 340, t: 5, max: 1800, paso: 10 }, '$340 \\cdot 5 = 1\\,700$; la mitad, 850 m.', ['Halla todo lo que recorrió el sonido.', 'Recuerda que recorrió el camino dos veces.'], '1 700 ÷ 2 = 850 m'],
-    ['El espejo', 'Se mide desde la normal.', 'refleja-angulo', 'Un rayo llega formando **65° con el espejo**. Mueve el que sale, **desde la normal**.', { g: 25, con: true }, '$90 - 65 = 25°$, y sale igual.', ['Pasa primero el ángulo a la normal.', 'El espejo y la normal forman un ángulo recto.'], '90 − 65 = 25°']],
-    'La pared está a 850 m y el rayo sale a 25° de la normal.', 'Parte el recorrido y mide desde la normal.');
 }

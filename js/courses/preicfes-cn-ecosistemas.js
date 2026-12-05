@@ -2,18 +2,6 @@
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, F, T, P, S, sol, err, opc, guion } = ICF;
 
-  const LAGUNA = {
-    id: 'icf-laguna', title: 'Quién se come a quién en la laguna',
-    ficha: { autor: 'Grupo ecológico escolar', fuente: 'Guía de campo', fecha: 'Febrero de 2026' },
-    paras: [
-      'En la laguna de Chircal, las algas y las plantas fabrican su alimento con la luz del sol: son productores. Los caracoles y los renacuajos comen algas: son consumidores primarios. Las mojarras se comen a los renacuajos: son consumidoras secundarias. La garza, que se come a las mojarras, es consumidora terciaria.',
-      'La flecha de una cadena trófica va de quien es comido hacia quien come, porque muestra hacia dónde pasa la energía: alga → renacuajo → mojarra → garza. Varias cadenas que se cruzan forman una red. La garza también come caracoles; en esa cadena es consumidora secundaria.',
-      'Los hongos y las bacterias descomponen hojas, heces y animales muertos. No están al final de la fila: reciben materia de todos los niveles y devuelven al agua nutrientes que las algas vuelven a usar. La materia da vueltas; la energía, no.',
-      'El grupo calculó la energía de cada nivel por metro cuadrado al año: algas, 8 000 kilocalorías; consumidores primarios, 800; mojarras, 80; garzas, 8. De un nivel al siguiente pasa, más o menos, la décima parte. El resto se gasta en respirar, moverse y mantenerse vivos, y sale en forma de calor, o queda en partes que nadie se come.',
-      'Por eso hay muchas algas y pocas garzas, y por eso las cadenas casi nunca tienen más de cinco eslabones: no queda energía para uno más. También por eso alimentar a una población con granos exige menos terreno que alimentarla con carne de animales que comieron granos.',
-      'Un verano alguien soltó truchas que se comieron casi todos los renacuajos. Las algas, casi sin quien las comiera, cubrieron la laguna de verde. De noche, al respirar y descomponerse, gastaron el oxígeno, y en la mañana aparecieron mojarras muertas. Cambiar un solo eslabón movió toda la red.',
-    ],
-  };
   const l1 = leccion('icf-cn-ecosistemas-1', 'Cadenas y pirámides tróficas', guion(
     ['Niveles', 'Productores, consumidores primarios, secundarios, terciarios; y descomponedores.'],
     ['La flecha', 'Va hacia quien come: por ahí pasa la energía.'],
@@ -57,18 +45,6 @@ PI_MUNDOS.push((() => {
     opc('Un insecticida que no se degrada se acumula en los organismos. La mayor concentración se espera en:', ['Las algas', 'Los renacuajos', 'Las garzas, que comen muchos organismos contaminados', 'El agua'], 2, 'Cada nivel come muchos del anterior y guarda lo que no se degrada: arriba se concentra.', 'Piensa cuántas mojarras come una garza y cuántos renacuajos comió cada mojarra.'),
   ]);
 
-  const CICLO = {
-    id: 'icf-compost', title: 'El cuaderno del compost',
-    ficha: { autor: 'Huerta escolar', fuente: 'Cuaderno de observación', fecha: 'Marzo de 2026' },
-    paras: [
-      'Los átomos de la Tierra son casi siempre los mismos: lo que cambia es dónde están y con quién se juntan. El carbono que hoy está en una hoja estuvo ayer en el aire. A ese ir y venir entre los seres vivos, el aire, el agua y el suelo se le llama ciclo.',
-      'En el ciclo del carbono, las plantas toman dióxido de carbono del aire y, con agua y luz, fabrican azúcares y liberan oxígeno: es la fotosíntesis. Plantas, animales, hongos y bacterias usan esos azúcares y devuelven dióxido de carbono al aire: es la respiración. Quemar leña, carbón o gasolina también lo devuelve, pero mucho más rápido, y desde depósitos que tardaron millones de años en formarse.',
-      'El nitrógeno es casi cuatro quintas partes del aire y, sin embargo, las plantas no pueden usarlo así. Necesitan que ciertas bacterias, muchas de ellas en las raíces del fríjol y otras leguminosas, lo conviertan en formas que se disuelven en el suelo. Otras bacterias hacen lo contrario y lo regresan al aire.',
-      'La huerta hizo una prueba. En la cama A sembró maíz; en la B, maíz con fríjol; en la C, maíz con abono químico. Las tres recibieron la misma agua y la misma luz. A los tres meses, las matas medían en promedio 140, 168 y 175 centímetros. En el agua que escurrió de C había nueve veces los nitratos de A; en la de B, casi los mismos de A.',
-      'Ese exceso llega a la quebrada y alimenta las algas, que crecen sin control; al morir, las bacterias que las descomponen consumen el oxígeno. La cama B creció casi lo mismo que C sin ese problema: el nitrógeno del fríjol se va soltando despacio.',
-      'Con los restos de la cosecha hicieron compost. Los descomponedores calentaron la pila hasta 58 °C: era su respiración. La masa bajó de 40 a 22 kilogramos. No se destruyó: casi todo lo que falta se fue al aire como dióxido de carbono y vapor de agua.',
-    ],
-  };
   const l2 = leccion('icf-cn-ecosistemas-2', 'Ciclos de la materia', guion(
     ['La materia circula', 'Los mismos átomos pasan por aire, agua, suelo y seres vivos.'],
     ['Carbono', 'La fotosíntesis lo toma del aire; la respiración y la quema lo devuelven.'],
@@ -108,18 +84,6 @@ PI_MUNDOS.push((() => {
     opc('Para reducir los nitratos que llegan a la quebrada sin perder mucho crecimiento del maíz, la huerta debería:', ['Doblar el abono químico', 'Sembrar maíz con fríjol', 'Quitar toda el agua', 'Sembrar solo maíz'], 1, 'B creció casi lo mismo que C sin el exceso de nitratos.', 'Compara las alturas y lo que escurre de cada cama.'),
   ]);
 
-  const ISLA = {
-    id: 'icf-parejas', title: 'Vecinos obligados',
-    ficha: { autor: 'Reserva natural «El Roble»', fuente: 'Cartilla para visitantes', fecha: 'Abril de 2026' },
-    paras: [
-      'Ninguna especie vive sola. En un mismo árbol de la reserva se cruzan al menos cinco maneras de convivir, y se distinguen por una pregunta: ¿quién gana, quién pierde y a quién le da igual?',
-      'En el mutualismo ganan los dos. El colibrí toma néctar y lleva polen de una flor a otra. Los hongos de las raíces le dan agua y minerales al roble y reciben azúcares. En el comensalismo uno gana y al otro le da igual: una bromelia se apoya en una rama alta para recibir luz sin quitarle nada al árbol.',
-      'En el parasitismo uno gana y el otro pierde, casi siempre sin morir de inmediato. El muérdago hunde sus raíces en la rama y le roba savia. En la depredación el que gana mata: el gavilán caza ratones. La competencia es distinta: pierden los dos, porque gastan energía disputando lo mismo, como dos aves que buscan el mismo hueco para anidar.',
-      'Los depredadores y sus presas suben y bajan juntos, con un poco de retraso. La reserva contó cada año ratones y gavilanes: 400 y 8; 700 y 10; 500 y 18; 250 y 12. Cuando hay muchos ratones, los gavilanes crían más; cuando hay muchos gavilanes, los ratones disminuyen; y entonces los gavilanes, sin comida, también.',
-      'Todo lugar tiene un límite. La capacidad de carga es el número de individuos que un ambiente puede sostener con su comida, su agua y su espacio. Una población que la supera agota los recursos y baja.',
-      'Hace cinco años llegó una rana de otro país. No tenía depredadores en la reserva y comía los mismos insectos que las ranas de aquí. Hoy, de cada diez ranas que se oyen de noche, siete son las nuevas. Es una especie invasora: no por ser extranjera, sino por crecer desplazando a las demás. La reserva no propone acabarlas de golpe, porque ya hay culebras que se alimentan de ellas.',
-    ],
-  };
   const l3 = leccion('icf-cn-ecosistemas-3', 'Relaciones entre especies', guion(
     ['La pregunta', '¿Quién gana, quién pierde y a quién le da igual?'],
     ['Nombres', 'Mutualismo, comensalismo, parasitismo, depredación y competencia.'],
@@ -165,26 +129,35 @@ PI_MUNDOS.push((() => {
     opc('Si una enfermedad acaba con la mayoría de los ratones, lo más probable a corto plazo es que los gavilanes:', ['Aumenten, porque hay más espacio', 'No cambien, porque comen plantas', 'Se vuelvan productores', 'Disminuyan o busquen otra presa'], 3, 'Sin su alimento, bajan o cambian de presa.', 'Mira qué pasa con los gavilanes cuando hay pocos ratones.'),
   ]);
 
-  const BOSQUE = {
-    id: 'icf-lobos', title: 'El regreso de las dantas',
-    paras: [
-      'La danta es el mamífero terrestre más grande de nuestras selvas. Come hojas y frutos y, al caminar, reparte las semillas en sus heces, a veces a varios kilómetros.',
-      'En un bosque donde desaparecieron por la caza, los árboles de semilla grande dejaron de nacer lejos de sus padres. Los brotes, apiñados, competían por la luz y casi todos morían.',
-      'Hace diez años soltaron quince dantas con collar de rastreo. Hoy son treinta y dos. En las parcelas que visitan hay cinco veces más brotes de semilla grande que en las que no.',
-      'Las heces también alimentan a escarabajos que entierran el abono y airean el suelo. Los escarabajos son comida de aves y ranas.',
-      'El bosque tiene espacio y frutos para unas cuarenta dantas. Los guardias calculan que se llegará a ese número en pocos años y que después la población se mantendrá cerca de él.',
-    ],
-  };
-  const pl = (g, q, p, e, h) => play(g, q, { doc: BOSQUE, ...p }, e, { hint: h });
   return mundo('icf-cn-ecosistemas', 'Ecosistemas y Energía', 'ciencias', [l1, l2, l3], [
-    ['icf-cn-ecosistemas-1', 'La danta come hojas y frutos: es consumidora primaria.', pl('donde-buscar', '¿A qué párrafo vuelves para responder?', { cards: [['¿Qué come la danta?', [1]], ['¿Cuántas dantas hay hoy?', [3]], ['¿Quién come escarabajos?', [4]]] }, 'La dieta está en el 1, el número en el 3 y los escarabajos en el 4.', 'Busca la palabra clave de cada pregunta.')],
-    ['icf-cn-ecosistemas-1', 'Una cadena sigue a quien come a quien.', pl('lupa-evidencia', '¿Lo dice, se deduce o no lo dice?', { cards: [['Los escarabajos son comida de aves.', 0], ['Con más dantas, las ranas pueden tener más comida.', 1], ['Las dantas que soltaron llevaban collar de rastreo.', 0], ['Las ranas comen semillas.', 2]] }, 'Aves y collar están escritos; lo de las ranas se deduce por los escarabajos; las semillas no.', 'Sigue la cadena: danta, heces, escarabajo, rana.')],
-    ['icf-cn-ecosistemas-1', 'Los consumidores primarios comen productores.', opc('En este bosque, la danta ocupa el nivel de:', ['Productor', 'Consumidor secundario', 'Consumidor primario', 'Descomponedor'], 2, 'Come hojas y frutos: se alimenta de productores.', 'Mira de qué se alimenta la danta.')],
-    ['icf-cn-ecosistemas-2', 'El abono devuelve materia al suelo.', pl('caso-nuevo', 'La idea del texto, en otros casos', { principle: 'Los restos de unos seres vuelven al suelo y sirven a otros.', cards: [['Hojas secas que se pudren y abonan un árbol', true], ['Estiércol que fertiliza un cultivo', true], ['La luz del sol que calienta una piedra', false], ['El agua que se evapora de un charco', false]] }, 'Hojas y estiércol devuelven materia; la piedra y el charco no son restos de seres vivos.', 'Busca restos de seres vivos que otro aprovecha.')],
-    ['icf-cn-ecosistemas-2', 'Enterrar el abono mantiene los nutrientes en el suelo.', pl('resume-parrafo', 'Cada párrafo en una frase', { paras: [4, 5], options: ['Las heces alimentan escarabajos que mejoran el suelo.', 'El bosque sostiene a unas cuarenta dantas.', 'Los escarabajos dañan el suelo.', 'La población crecerá sin parar.'], key: [0, 1] }, 'El 4 habla de los escarabajos y el 5 del límite; las otras dicen lo contrario.', 'El resumen no puede contradecir el párrafo.')],
-    ['icf-cn-ecosistemas-2', 'La materia circula: lo que uno desecha, otro lo usa.', opc('Los escarabajos ayudan al ciclo de la materia porque:', ['Crean nutrientes de la nada', 'Hacen fotosíntesis', 'Destruyen el carbono', 'Llevan al suelo los nutrientes de las heces'], 3, 'Entierran las heces y sus nutrientes quedan disponibles.', 'Piensa adónde va el abono.')],
-    ['icf-cn-ecosistemas-3', 'Los brotes apiñados compiten por la luz.', pl('intruso-excepto', 'La opción que no corresponde a la danta', { ask: 'Según el texto, las dantas hacen todo esto, EXCEPTO:', cards: [['Comer frutos', [1]], ['Repartir semillas', [1]], ['Alimentar escarabajos', [4]], ['Cazar ranas', null]] }, 'Comer, repartir y alimentar están en el texto; cazar ranas no.', 'Busca cada acción en el texto.')],
-    ['icf-cn-ecosistemas-3', 'Capacidad de carga: cuántos sostiene el lugar.', pl('mapa-del-texto', 'Ponle a cada párrafo lo que hace', { labels: ['presenta al animal', 'cuenta qué pasó sin él', 'muestra datos del regreso', 'sigue otro efecto en la red', 'explica hasta dónde crecerá', 'enseña a cazar dantas'], key: [0, 1, 2, 3, 4] }, 'Presenta, cuenta la ausencia, da datos, sigue la red y explica el límite.', 'Mira qué agrega cada párrafo.')],
-    ['icf-cn-ecosistemas-3', 'Cerca del límite, la población deja de crecer.', opc('Los guardias esperan que la población se mantenga cerca de cuarenta porque:', ['Las dantas dejan de respirar', 'Es la capacidad de carga del bosque', 'Los collares lo impiden', 'Las ranas se las comen'], 1, 'El bosque tiene espacio y frutos para unas cuarenta.', 'Relee el último párrafo.')],
+    ['icf-cn-ecosistemas-1', 'En cada paso de la cadena llega cerca de la décima parte de la energía.', x('ecosistemas-potrero', 'Cada hectárea de un arrozal guarda **20 000 kJ** al día en las plantas. La cadena es arroz → ratón → culebra → búho, y de un nivel al siguiente pasa la décima parte. La pareja de búhos necesita **150 kJ** al día. Deja el arrozal más pequeño que les alcance.',
+      { porHa: 20000, pide: 150, max: 12, cadena: ['arroz', 'ratón', 'culebra', 'búho'], caza: 'búho', bio: ['pasto', 'raton', 'culebra', 'rapaz'], o: 'pardo' },
+      'Del arroz al búho hay tres pasos: $20\\,000 \\to 2\\,000 \\to 200 \\to 20$ kJ por hectárea. Con 7 ha le llegan 140 kJ, que no alcanzan; con 8 ha, 160 kJ, y ya alcanza.',
+      'Cuenta las flechas entre el arroz y el búho: en cada una queda la décima parte. Halla lo que le llega de una sola hectárea y compáralo con lo que pide.')],
+    ['icf-cn-ecosistemas-1', 'En una red, quitar un eslabón cambia a los que se lo comían, a su comida y sigue más allá.', x('ecosistemas-quita', 'En una ciénaga, el **caracol** y el **pato** comen algas, la **mojarra** come caracoles y la **garza** pesca mojarras. Una enfermedad acabó con **todos los caracoles**. Predice qué le pasa a cada especie marcada.',
+      { nodos: [{ n: 'algas', b: 'alga', x: 60, y: 196 }, { n: 'caracoles', b: 'caracol', x: 60, y: 110 }, { n: 'mojarras', b: 'pez', o: 'plata', x: 170, y: 80 }, { n: 'garzas', b: 'garza', x: 260, y: 50 }, { n: 'patos', b: 'pajaro', x: 220, y: 170 }],
+        lazos: [[0, 1], [1, 2], [2, 3], [0, 4]], fuera: 1, efecto: [1, 0, -1, -1, 1], pide: [0, 2, 3, 4], rotulo: 'Ya no hay caracoles en la ciénaga',
+        porque: 'Sin caracoles, las algas se libran de quien las raspaba y los patos tienen más comida. La mojarra pierde su presa, y con menos mojarras la garza también baja: el cambio sube por la cadena.' },
+      'Las algas aumentan porque nadie las raspa, y con más algas los patos tienen más comida. La mojarra pierde su presa y disminuye; con menos mojarras, la garza también disminuye: el efecto viaja por los lazos.',
+      'Empieza por la comida del caracol y por quien se lo comía. Después sigue cada flecha un paso más: quien come a un animal que escasea también lo siente.')],
+    ['icf-cn-ecosistemas-1', 'Los consumidores primarios comen productores.', opc('La danta, el mamífero terrestre más grande de nuestras selvas, se alimenta de hojas y frutos. En la cadena trófica del bosque ocupa el nivel de:', ['Productor', 'Consumidor secundario', 'Consumidor primario', 'Descomponedor'], 2, 'Come hojas y frutos: se alimenta de productores, así que es consumidora primaria.', 'Mira de qué se alimenta la danta y en qué nivel está eso.')],
+    ['icf-cn-ecosistemas-2', 'Las bacterias de las leguminosas reponen el nitrógeno que el maíz gasta.', x('ecosistemas-rotacion', 'El suelo de una parcela tiene **1** unidad de nitrógeno. El **maíz** solo se da si hay **4** o más, y gasta **3**. El **fríjol**, con las bacterias de sus raíces, le suma **3**. Planea cuatro temporadas con **dos** cosechas buenas de maíz, sin repetir siembra en temporadas seguidas.',
+      { n0: 1, fija: 3, pide: 4, gasta: 3, meta: 2 },
+      'El fríjol sube el suelo de 1 a 4; el maíz se da y lo deja en $4 - 3 = 1$; otro fríjol lo vuelve a subir a 4 y el segundo maíz también se da. Sin el fríjol, el maíz nunca encontraría lo que pide.',
+      'Con lo que tiene el suelo hoy, el maíz no se da. Piensa qué siembra deja el suelo más rico de lo que lo encontró y cuántas veces hace falta antes de cada maíz.')],
+    ['icf-cn-ecosistemas-2', 'El agua vuelve al aire por evaporación y por la transpiración de las plantas.', x('ecosistemas-tala', 'En otra vereda, cada árbol grande suelta al aire **200 L** de vapor al día por sus hojas, y la laguna evapora **900 L**. Para que siga lloviendo deben subir **3 100 L** diarios. Deja en pie los árboles justos: ni uno más.',
+      { arboles: 18, porArbol: 200, laguna: 900, pide: 3100 },
+      'La laguna ya pone 900 L; faltan $3\\,100 - 900 = 2\\,200$ L, que a 200 L por árbol son 11 árboles. Con 10 subirían 2 900 L: no alcanza.',
+      'El vapor sube de dos fuentes. Descuenta primero lo que pone la laguna y reparte lo que falta entre lo que suelta cada árbol.')],
+    ['icf-cn-ecosistemas-2', 'La materia circula: lo que uno desecha, otro lo usa.', opc('Los escarabajos peloteros entierran las heces de los animales del bosque. Ayudan al ciclo de la materia porque:', ['Crean nutrientes de la nada', 'Hacen fotosíntesis', 'Destruyen el carbono', 'Llevan al suelo los nutrientes de las heces'], 3, 'Entierran las heces y sus nutrientes quedan en el suelo, disponibles para las plantas.', 'Piensa adónde van las heces enterradas y quién usa después lo que tienen.')],
+    ['icf-cn-ecosistemas-3', 'Capacidad de carga: el pasto es uno y se reparte entre las especies que lo comen.', x('ecosistemas-carga', 'Un humedal llanero de **12 ha** sostiene **5** chigüiros por hectárea, pero ya pastan en él **4 vacas**, y cada vaca come lo de **4** chigüiros. Suelta la manada que se mantiene sin crecer ni bajar.',
+      { ha: 12, por: 5, vacas: 4, vale: 4, max: 80, paso: 2 },
+      'Todo el humedal daría para $12 \\cdot 5 = 60$ chigüiros, pero las vacas ya se comen lo de $4 \\cdot 4 = 16$. Quedan 44: esa es la capacidad de carga que les toca.',
+      'Halla para cuántos chigüiros daría todo el pasto y descuenta la parte que ya se comen las vacas, contando cada vaca como varios chigüiros.')],
+    ['icf-cn-ecosistemas-3', 'Una especie invasora sin enemigos crece y desplaza a las nativas.', x('ecosistemas-invasora', 'A un estanque con **88** sardinatas nativas llegan **3** tilapias, que se duplican cada año. El estanque no da para más de **152** peces en total: cuando se llena, las nativas pierden su lugar. Marca el primer año en que las invasoras son mayoría y cuántas nativas quedan ese año.',
+      { inv: 3, nat: 88, cap: 152, max: 7 },
+      'Las tilapias pasan de 3 a 6, 12, 24, 48 y 96. En el año 4 todavía son menos que las 88 nativas; en el año 5 son 96 y a las nativas solo les quedan $152 - 96 = 56$ puestos.',
+      'Duplica año por año y compara con las nativas. Cuando la suma pase del tope del estanque, a las nativas solo les queda lo que sobra.')],
+    ['icf-cn-ecosistemas-3', 'Cerca de la capacidad de carga, la población deja de crecer.', opc('Un bosque tiene frutos y espacio para unas cuarenta dantas, y hoy viven treinta y dos. Los guardabosques esperan que la población crezca y luego se mantenga cerca de cuarenta porque:', ['Las dantas dejan de respirar', 'Es la capacidad de carga del bosque', 'Los collares lo impiden', 'Las ranas se las comen'], 1, 'El bosque solo tiene frutos y espacio para unas cuarenta: esa es su capacidad de carga.', 'Piensa qué frena a una población cuando la comida y el espacio ya no alcanzan para más.')],
   ]);
 })());
