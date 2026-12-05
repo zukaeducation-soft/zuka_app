@@ -846,6 +846,7 @@ function exploraPlayer(host, lesson, course, opts) {
   const lista = fuentes.reduce((antes, [base, f]) => antes.then(j => j
     || xpPide(base + f, 5000).then(r => (r.ok ? r.json() : null)).then(x => { if (x) vozBase = base; return x; }).catch(() => null)), Promise.resolve(null)).then(j => {
     voces = j;
+    if (j) host.querySelector('.xp-ia')?.removeAttribute('hidden');   // OpenAI pide avisar que la voz es generada con IA
     if (j && !muerto) Object.keys(j).slice(0, 8).forEach(t => XS.carga(vozBase + j[t].f));   // las primeras frases, listas de una vez
   }).catch(() => {});
   // El audio de una frase; si su fuente falla, se busca la misma frase (por su texto) en la copia propia.
@@ -880,7 +881,7 @@ function exploraPlayer(host, lesson, course, opts) {
   host.innerHTML = `<div class="explora">
     <header class="xp-top">
       <div class="xp-segs">${def.caps.map(() => '<i><b></b></i>').join('')}</div>
-      <div class="xp-meta"><span class="xp-cap"></span><button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
+      <div class="xp-meta"><span class="xp-cap"></span><span class="xp-ia" hidden title="La narración de esta lección se generó con inteligencia artificial">Voz con IA</span><button type="button" class="xp-snd" aria-label="Sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button><button type="button" class="xp-ideas" aria-label="Ideas que llevas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 13h12M8 8h8"/></svg><b>0</b></button></div>
     </header>
     <div class="xp-step"><p class="xp-text"></p><div class="xp-stage"></div><div class="xp-read"></div><p class="xp-nota" role="status"></p>
       <div class="xp-idea" aria-live="polite"><span>Idea</span><p></p></div></div>

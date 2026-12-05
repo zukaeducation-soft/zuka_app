@@ -150,6 +150,8 @@
 /* ---- más vida (2026-11-23): sonido, estela, adornos por momento, texto palabra a palabra ---- */
 .xp-meta { gap: 6px; }
 .xp-meta .xp-cap { margin-right: auto; }
+.xp-ia { font-size: 12px; color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.xp-ia[hidden] { display: none; }
 .xp-snd { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
 .xp-snd svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .xp-snd .off, .xp-snd.mute .on { display: none; }

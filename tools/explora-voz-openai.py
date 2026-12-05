@@ -1,5 +1,5 @@
-# Voz de una explicación Explora con OpenAI (gpt-4o-mini-tts, voz «echo»): la que eligió el usuario el 2026-12-05,
-# masculina, grave y con acento latino. Hace lo mismo que tools/explora-voz.py (Gemini), pero una frase por petición:
+# Voz de una explicación Explora con OpenAI (gpt-4o-mini-tts, voz «cedar», una de las dos que recomienda OpenAI): la que
+# eligió el usuario el 2026-12-05, masculina, grave, con acento latino y un poco más rápida que la primera prueba. Hace lo mismo que tools/explora-voz.py (Gemini), pero una frase por petición:
 # con la cuenta de pago no hay cuota que ahorrar y así no hay que cortar tandas en los silencios.
 # Uso (desde la raíz del repositorio, con el Python de video/.venv-audio):
 #   node tools/explora-frases.js icf-ma-base-4 > media/voz/icf-ma-base-4/frases.json
@@ -11,9 +11,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import numpy as np, soundfile as sf
 
-MODEL, VOICE = 'gpt-4o-mini-tts', 'echo'
-INSTR = ('Voz masculina grave y cálida, español latinoamericano con acento colombiano, ritmo pausado y claro, '
-         'como un profesor explicando con calma.')
+MODEL, VOICE, SPEED = 'gpt-4o-mini-tts', 'cedar', 1.1
+INSTR = ('Voz masculina grave y cálida, español latinoamericano con acento colombiano. Ritmo ágil y natural, '
+         'como un profesor entusiasta que explica con claridad, sin pausas largas.')
 ROOT = Path(__file__).resolve().parent.parent
 KEYFILE = Path.home() / '.zuka' / 'openai_key.txt'
 HILOS = 4
@@ -24,10 +24,10 @@ def api_key():
     return k
 
 def clave(h):
-    return hashlib.sha1(f'{MODEL}|{VOICE}|{INSTR}|{h}'.encode()).hexdigest()[:12]
+    return hashlib.sha1(f'{MODEL}|{VOICE}|{SPEED}|{INSTR}|{h}'.encode()).hexdigest()[:12]
 
 def tts(key, texto):
-    cuerpo = json.dumps({'model': MODEL, 'voice': VOICE, 'input': texto, 'instructions': INSTR, 'response_format': 'wav'}).encode('utf8')
+    cuerpo = json.dumps({'model': MODEL, 'voice': VOICE, 'input': texto, 'instructions': INSTR, 'speed': SPEED, 'response_format': 'wav'}).encode('utf8')
     for intento in range(6):
         req = urllib.request.Request('https://api.openai.com/v1/audio/speech', data=cuerpo, method='POST',
                                      headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json; charset=utf-8'})

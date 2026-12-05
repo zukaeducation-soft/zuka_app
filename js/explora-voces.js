@@ -1,5 +1,6 @@
 // GENERADO por tools/subir-voz.js: no editar a mano. Lecciones narradas → su lista de audios en Bunny (EXPLORA_VOZ).
 const EXPLORA_VOCES = {
+  "alg-0a": "voz-e667d496d00a.json",
   "icf-ma-base-1": "voz-4cfaec6adebd.json",
   "icf-ma-base-2": "voz-af56e86d3cb8.json",
   "icf-ma-base-3": "voz-ae2545a52dd4.json",
