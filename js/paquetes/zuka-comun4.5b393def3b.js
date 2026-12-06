@@ -4029,33 +4029,6 @@
   });
 }
 ;
-//#archivo js/explora-det-icf-sc-economia.js
-// Lecciones muy detalladas del mundo «icf-sc-economia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-fuentes.js
-// Lecciones muy detalladas del mundo «icf-sc-fuentes» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-geografia.js
-// Lecciones muy detalladas del mundo «icf-sc-geografia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-historia.js
-// Lecciones muy detalladas del mundo «icf-sc-historia» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-modelos.js
-// Lecciones muy detalladas del mundo «icf-sc-modelos» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-mundo.js
-// Lecciones muy detalladas del mundo «icf-sc-mundo» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-participacion.js
-// Lecciones muy detalladas del mundo «icf-sc-participacion» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-perspectivas.js
-// Lecciones muy detalladas del mundo «icf-sc-perspectivas» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
-//#archivo js/explora-det-icf-sc-sistemico.js
-// Lecciones muy detalladas del mundo «icf-sc-sistemico» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
-;
 //#archivo js/explora-det-pu-ag.js
 // Lecciones muy detalladas del mundo «pu-ag» (spec 2026-12-01-lecciones-detalladas): un xpDetalla por lección.
 ;

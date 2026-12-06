@@ -1,90 +1,133 @@
-// Preicfes · Sociales y Ciudadanas · mundo 8 «Territorio y Ambiente» (spec 2026-11-25-preicfes-estructura). Textos escritos para Zuka.
+// Preicfes · Sociales y Ciudadanas · mundo 8 «Territorio y Ambiente» (spec 2026-11-25-preicfes-estructura; mapas reales y juegos sc-
+// de la spec 2026-12-06-sociales-mapas). Lugares y cifras reales de Colombia; las cifras redondeadas dicen su fuente.
 PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+  const { leccion, mundo, x, preg, guion } = ICF;
 
-  const REGIONES = {
-    id: 'icf-regiones', title: 'Un país en seis pedazos que se tocan',
-    ficha: { autor: 'Cuaderno de geografía', fuente: 'Colección «Territorios»', fecha: 'Febrero de 2026' },
-    paras: [
-      'Colombia suele dividirse en seis regiones naturales: Caribe, Pacífica, Andina, Orinoquía, Amazonía e Insular. La división mira el relieve, el clima y la vegetación. No es una reja: hay municipios con un pie en cada lado, y la gente, los ríos y las mercancías las cruzan todos los días.',
-      'La cordillera de los Andes entra por el sur y se abre en tres ramales. Por eso, cerca de la línea del ecuador, el clima depende sobre todo de la altura: cada mil metros que se suben, la temperatura baja unos seis grados. En un viaje de dos horas se pasa del plátano al frailejón. En la Andina vive la mayor parte de la población, aunque ocupa cerca de la cuarta parte del territorio.',
-      'La Amazonía y la Orinoquía, juntas, son más de la mitad del país y tienen menos de una décima parte de sus habitantes. El Pacífico es uno de los lugares más lluviosos del mundo; La Guajira, en el Caribe, es casi un desierto. La densidad de población, que es el número de habitantes por kilómetro cuadrado, cambia muchísimo de un lugar a otro.',
-      'Un mapa no muestra todo: escoge. El mapa político muestra límites; el físico, montañas y ríos; el temático, un solo asunto, como las lluvias o el desempleo. La escala dice cuánto se redujo la realidad. En un mapa 1 : 1 000 000, un centímetro son diez kilómetros. Con una escala más grande, por ejemplo 1 : 10 000, cabe menos territorio y se ven más detalles.',
-      'La población también se mueve. A mediados del siglo XX, la mayoría de los colombianos vivía en el campo; hoy, unas tres de cada cuatro personas viven en ciudades. Unos migraron buscando trabajo o estudio; muchos otros huyeron de la violencia. Las ciudades crecieron rápido y sin plan, y en sus bordes surgieron barrios levantados por sus propios habitantes.',
-      'Además, la población envejece. Las familias tienen menos hijos y la gente vive más años. En las pirámides de población, la base se encoge y la parte alta se ensancha. Eso obliga a pensar en más cuidados y pensiones, y en menos salones de primaria. Un dibujo de barras puede anunciar, con veinte años de ventaja, lo que una sociedad va a necesitar.',
-    ],
+  const REGIONES = ['Caribe', 'Andina', 'Pacífica', 'Orinoquía', 'Amazonía', 'Insular'];
+  const ANDINA = ['CO-ANT', 'CO-BOY', 'CO-CAL', 'CO-CAU', 'CO-CUN', 'CO-DC', 'CO-HUI', 'CO-NAR', 'CO-NSA', 'CO-QUI', 'CO-RIS', 'CO-SAN', 'CO-TOL', 'CO-VAC'];
+  const OTRAS = {
+    'CO-ATL': 'Caribe', 'CO-BOL': 'Caribe', 'CO-CES': 'Caribe', 'CO-COR': 'Caribe', 'CO-LAG': 'Caribe', 'CO-MAG': 'Caribe', 'CO-SUC': 'Caribe',
+    'CO-CHO': 'Pacífica',
+    'CO-ARA': 'Orinoquía', 'CO-CAS': 'Orinoquía', 'CO-MET': 'Orinoquía', 'CO-VID': 'Orinoquía',
+    'CO-AMA': 'Amazonía', 'CO-CAQ': 'Amazonía', 'CO-GUA': 'Amazonía', 'CO-GUV': 'Amazonía', 'CO-PUT': 'Amazonía', 'CO-VAU': 'Amazonía',
   };
+  // Densidad aproximada (habitantes por km², proyecciones del DANE redondeadas): 1 menos de 5 … 5 más de 500.
+  const DENS = {
+    'CO-DC': 5, 'CO-ATL': 5, 'CO-SAP': 5, 'CO-QUI': 4, 'CO-RIS': 4, 'CO-VAC': 4, 'CO-ANT': 4, 'CO-CUN': 4, 'CO-CAL': 4,
+    'CO-SAN': 3, 'CO-BOL': 3, 'CO-SUC': 3, 'CO-COR': 3, 'CO-MAG': 3, 'CO-CES': 3, 'CO-LAG': 3, 'CO-NSA': 3, 'CO-BOY': 3, 'CO-TOL': 3, 'CO-HUI': 3, 'CO-NAR': 3, 'CO-CAU': 3,
+    'CO-CHO': 2, 'CO-MET': 2, 'CO-CAS': 2, 'CO-ARA': 2, 'CO-PUT': 2, 'CO-VID': 1, 'CO-CAQ': 1, 'CO-GUV': 1, 'CO-GUA': 1, 'CO-VAU': 1, 'CO-AMA': 1,
+  };
+  const LEY_DENS = [{ t: 'menos de 5', k: 1 }, { t: '5 a 20', k: 2 }, { t: '20 a 100', k: 3 }, { t: '100 a 500', k: 4 }, { t: 'más de 500', k: 5 }];
+
+  // ── Lección 1: regiones, mapas y población ──────────────────────────────────────────────────────────────────────────────
   const l1 = leccion('icf-sc-geografia-1', 'Regiones, mapas y población', guion(
     ['Seis regiones', 'Caribe, Pacífica, Andina, Orinoquía, Amazonía e Insular.'],
     ['Altura y clima', 'Cerca del ecuador, la temperatura depende de la altura.'],
     ['Mapas', 'Político, físico, temático; y la escala.'],
     ['Población', 'Densidad, migración del campo a la ciudad y envejecimiento.']), [
-    x('pinta-tipos', 'Pinta cada dato con su región.', { doc: REGIONES, plumas: ['Andina', 'Caribe', 'Pacífica'],
-      ...P(['Vive la mayor parte de la población.', 0, 'Busca qué región concentra la gente.'], ['Tiene un lugar casi desértico.', 1, 'Busca dónde está La Guajira.'], ['Es de los lugares más lluviosos.', 2, 'Busca el que casi siempre se moja.'], ['La cruzan tres ramales de cordillera.', 0, 'Busca dónde se abren los Andes.']), bien: 'Gente, desierto y lluvia.' },
-      'La Andina concentra gente y cordilleras, el Caribe tiene La Guajira y el Pacífico, la lluvia.', 'Busca el nombre de la región junto a cada dato.'),
-    x('pista-tipo', 'Ata cada necesidad al mapa que la resuelve.', { doc: REGIONES, lineas: ['mapa político', 'mapa físico', 'mapa temático', 'mapa a escala 1 : 10 000'],
-      ...T(['ver los límites de un departamento', 0, '¿Cuál muestra límites?'], ['ver montañas y ríos', 1, '¿Cuál muestra el relieve?'], ['ver dónde llueve más', 2, '¿Cuál muestra un solo asunto?'], ['ver las calles de un barrio', 3, '¿Cuál deja ver más detalles?']), bien: 'Cada mapa escoge.' },
-      'Límites en el político, relieve en el físico, lluvias en el temático y detalle en la escala grande.', 'Piensa qué elige mostrar cada uno de esos mapas.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que diga lo mismo que el texto.', { doc: REGIONES, filas: [{ antes: 'Al subir mil metros, la temperatura', topes: ['sube seis grados', 'no cambia', 'baja unos seis grados'], va: 2 }, { antes: 'En 1 : 1 000 000, un centímetro son', topes: ['un kilómetro', 'diez kilómetros', 'mil kilómetros'], va: 1 }, { antes: 'Hoy viven en ciudades', topes: ['tres de cada cuatro', 'uno de cada cuatro', 'todos'], va: 0 }], mira: ['Relee lo que pasa con la altura.', 'Relee el ejemplo de la escala.', 'Relee cómo se movió la población.'], luz: [[2, 'baja unos seis grados'], [4, 'diez kilómetros'], [5, 'tres de cada cuatro']], bien: 'Baja, diez y tres de cuatro.' },
-      'Baja unos seis grados, un centímetro son diez kilómetros y tres de cada cuatro viven en ciudades.', 'Busca en el texto la oración exacta de cada perilla.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: REGIONES, nums: [2, 3], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['La Andina ocupa cerca de la cuarta parte del territorio.', 0, 'Léela junto al párrafo 2.'], ['La densidad de la Amazonía es baja.', 1, 'Compara su tamaño con sus habitantes.'], ['A 2 000 metros hace unos doce grados menos que al nivel del mar.', 1, 'Multiplica lo que baja por cada mil metros.'], ['En la Amazonía no hay ciudades.', 2, '¿Tener poca gente es no tener ciudades?']),
-      luz: [[2, 'la cuarta parte'], [3, 'menos de una décima parte'], [2, 'unos seis grados']], bien: 'Comparar y multiplicar.' },
-      'La cuarta parte está escrita; la densidad y los doce grados se deducen; lo de las ciudades no.', 'Haz la comparación o la cuenta con los datos.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: REGIONES, nums: [1, 4, 6], pregunta: 'Queda en pie', queda: 'La población del país envejece.',
-      ...T(['Las regiones son fronteras que nadie cruza.', 2, 'Busca qué dice que no es.'], ['Un buen mapa muestra todo.', 3, 'Busca qué hace un mapa.'], ['Las familias tienen cada vez más hijos.', [9, 10], 'Busca qué pasa con los hijos.']), bien: 'No es reja, escoge y menos hijos.' },
-      'La división no es una reja, un mapa escoge y las familias tienen menos hijos.', 'Saca la palabra clave: fronteras, todo, hijos.'),
-    x('genero-o-cita', '¿Es una migración **por decisión** o **forzada**?', { doc: REGIONES, rot: ['por decisión', 'forzada'],
-      ...F(['Se fue a estudiar a Cali', 0, '¿Podía quedarse?'], ['Huyó de un grupo armado', 1, '¿Podía quedarse?'], ['Buscó un mejor empleo', 0, '¿Podía quedarse?'], ['Una amenaza la sacó de su finca', 1, '¿Podía quedarse?']), bien: 'Elegir o huir.' },
-      'Estudio y empleo son decisiones; el grupo armado y la amenaza obligan.', 'Pregunta si la persona podía quedarse sin peligro.'),
-    x('balanza-tesis', 'Idea: «esta ciudad necesitará más cuidado para mayores». ¿Qué hace cada dato?', { doc: REGIONES, tesis: 'Necesitará más cuidado para mayores',
-      ...F(['La parte alta de su pirámide se ensancha.', 0, '¿Qué edades están arriba?'], ['Llegan miles de familias jóvenes con bebés.', 1, '¿Hacia qué edades crece?'], ['Su escudo tiene un cóndor.', 2, '¿Habla de edades?']), bien: 'La pirámide anuncia.' },
-      'Ensancharse arriba la apoya; familias jóvenes la debilitan; el escudo no pesa.', 'Piensa qué edades de la población crecen con cada dato.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: REGIONES, lineas: ['El país se divide en seis regiones que se cruzan.', 'El frailejón crece arriba.', 'La altura y la lluvia cambian mucho entre lugares.', 'Los mapas escogen qué mostrar.', 'Hay barrios en los bordes.', 'La población se concentra, se mueve y envejece.'], ...S([1, 4], { 0: 'Es la idea del comienzo.', 2: 'Es el contraste natural.', 3: 'Es la idea sobre los mapas.', 5: 'Es la idea sobre la población.' }), bien: 'Regiones, contrastes, mapas y población.' },
-      'El frailejón y los bordes son detalles; lo demás resume.', 'Deja lo que sirve para explicar el país en general.'),
+    x('sc-pinta', 'La región Andina y la Insular ya están pintadas. Pinta los demás departamentos con el color de su región natural.', {
+      base: 'colombia', cats: REGIONES, meta: OTRAS, fijos: { ...Object.fromEntries(ANDINA.map(id => [id, 'Andina'])), 'CO-SAP': 'Insular' }, capas: { rios: true } },
+      'Las llanuras del norte son Caribe; el Chocó, Pacífica; los Llanos del oriente, Orinoquía; la selva del sur, Amazonía.',
+      'Usa los ríos de guía: los del oriente bajan al Orinoco y los del sur, al Amazonas; al norte está el mar Caribe.'),
+    x('sc-ruta', 'Viaja por la carretera que sube desde Honda, junto al río Magdalena, hasta el Nevado del Ruiz: une las paradas de la más caliente a la más fría. Sobra un lugar que no está en esa vía.', {
+      base: 'colombia', caja: ['CO-CAL', 'CO-TOL', 'CO-RIS', 'CO-CUN'], lugares: [
+        { id: 'honda', t: 'Honda · 28 °C', p: { lon: -74.74, lat: 5.2 } }, { id: 'fresno', t: 'Fresno · 20 °C', p: { lon: -75.04, lat: 5.15 } },
+        { id: 'manizales', t: 'Manizales · 17 °C', en: 'Manizales' }, { id: 'ruiz', t: 'Nevado del Ruiz · bajo 0 °C', p: { lon: -75.32, lat: 4.89 } }],
+      orden: ['honda', 'fresno', 'manizales', 'ruiz'], extra: [{ id: 'ibague', t: 'Ibagué · 22 °C', en: 'Ibagué' }] },
+      'De Honda, a unos 230 m, se sube a Fresno, a Manizales y al nevado, a más de 5 000 m: cada piso térmico es más frío porque está más alto.',
+      'Cerca del ecuador la temperatura baja con la altura: ordena de la parada más caliente a la más fría y siguiendo la carretera.'),
+    x('sc-ubica', 'Arrastra cada lugar al departamento donde queda. Una ficha no es de Colombia.', {
+      base: 'colombia', fichas: [{ t: 'Caño Cristales, el río de cinco colores', a: 'CO-MET' }, { t: 'Parque Amacayacu, en la selva', a: 'CO-AMA' },
+        { t: 'Cabo de la Vela, en el desierto', a: 'CO-LAG' }, { t: 'Nuquí, donde llegan las ballenas', a: 'CO-CHO' }, { t: 'Laguna de Tota', a: 'CO-BOY' }, { t: 'Volcán Galeras', a: 'CO-NAR' }],
+      extra: [{ t: 'Lago Titicaca' }] },
+      'Caño Cristales está en la Macarena (Meta), Amacayacu cerca de Leticia, el Cabo de la Vela en La Guajira, Nuquí en el Chocó, Tota en Boyacá y Galeras sobre Pasto.',
+      'Piensa en el paisaje de cada ficha: desierto al norte, selva al sur, costa del Pacífico, cordillera y la sierra de la Macarena al pie de los Llanos.'),
+    x('sc-causa', 'Arma la cadena de cómo crecieron las ciudades colombianas. El primer eslabón ya está; sobra un hecho que solo coincidió en el tiempo.', { modo: 'cadena', fija: [0], cadena: [
+      'La violencia y la falta de tierra golpean el campo', 'Muchas familias campesinas se van a las ciudades', 'Las ciudades crecen rápido por los bordes',
+      'Aparecen barrios sin agua ni transporte suficientes', 'Las alcaldías deben llevar servicios a esos barrios'],
+      trampas: ['Llega la televisión a Colombia'] },
+      'El campo expulsa, las familias migran, la ciudad crece por la periferia sin planes y luego hay que llevar servicios. La televisión llegó en esos años, pero no causó la migración.',
+      'Pregunta en cada eslabón: ¿esto pasó porque pasó lo anterior? Un invento de la época no empuja a nadie a irse del campo.'),
+    x('sc-red', 'Ubica cada efecto en su dimensión y traza 3 flechas: dos salen de la llegada de familias y una sale de la tala.', { problema: 'Una ciudad intermedia que crece sin planear',
+      dimensiones: ['Económica', 'Social', 'Ambiental'], efectos: [
+        { t: 'Llegan miles de familias del campo buscando empleo', d: 1 }, { t: 'Se tala el bosque de las laderas para construir casas', d: 2 },
+        { t: 'Hay más deslizamientos en cada invierno', d: 2 }, { t: 'Crece el trabajo informal en las calles', d: 0 }],
+      aristas: [[0, 1], [1, 2], [0, 3]] },
+      'La llegada de familias es social y empuja a construir en las laderas y al rebusque; la tala, ambiental, deja el suelo suelto y vienen los deslizamientos.',
+      'Lee el enunciado como un mapa de flechas: busca cuál efecto tiene dos salidas y cuál provoca un peligro en invierno.'),
+    x('sc-grafica', 'Compara la población por grupos de edad en dos censos y pon cada afirmación en su caja.', { tipo: 'barras', titulo: 'Población de Colombia por grupos de edad (% del total)', unidad: '%',
+      etiquetas: ['0 a 14 años', '15 a 64 años', '65 años o más'], series: [{ nombre: '1985', valores: [37, 59, 4] }, { nombre: '2018', valores: [23, 68, 9] }],
+      fuente: 'DANE, censos de 1985 y 2018 (cifras redondeadas)',
+      afirmaciones: [{ t: 'La parte de mayores de 65 años más que se duplicó.', v: 'apoya' }, { t: 'Los menores de 15 años ganaron peso en la población.', v: 'contradice' },
+        { t: 'En 2018 la mayoría de la gente tenía entre 15 y 64 años.', v: 'apoya' }, { t: 'Las familias tienen menos hijos porque estudiar es más caro.', v: 'nodice' }] },
+      'Los mayores pasaron de 4 % a 9 % y los niños bajaron de 37 % a 23 %: el país envejece. La gráfica no dice por qué hay menos hijos.',
+      'Compara las dos barras de cada grupo. Para las razones, pregunta si alguna barra mide un porqué.'),
+    x('sc-tematico', 'Lee el mapa de densidad y pon cada afirmación en su caja.', { base: 'colombia', titulo: 'Habitantes por kilómetro cuadrado',
+      fuente: 'Proyecciones del DANE (clases redondeadas)', leyenda: LEY_DENS, datos: DENS,
+      afirma: [{ t: 'Bogotá y el Atlántico están en la clase más densa.', v: 'si' }, { t: 'Los departamentos amazónicos tienen pocos habitantes por kilómetro cuadrado.', v: 'si' },
+        { t: 'El Vichada tiene poca gente porque sus suelos son pobres.', v: 'no' }, { t: 'El Chocó tiene más densidad que Antioquia.', v: 'falso' }] },
+      'El mapa muestra cuánta gente hay por km² en cada lugar, no por qué; y el Chocó está en una clase más clara que Antioquia.',
+      'Un mapa temático muestra un solo dato. Si una frase da una razón, busca si el mapa la dibuja en alguna parte.'),
   ]);
 
-  const PARAMO = {
-    id: 'icf-paramo-agua', title: 'El agua que nace en la neblina',
-    ficha: { autor: 'Cuaderno de geografía', fuente: 'Colección «Territorios»', fecha: 'Marzo de 2026' },
-    paras: [
-      'Los recursos naturales se dividen en renovables, como el agua, el bosque o el viento, que pueden recuperarse si se usan con medida, y no renovables, como el petróleo o el carbón, que tardan millones de años en formarse. Que algo sea renovable no quiere decir que sea infinito: un bosque talado más rápido de lo que crece se acaba igual.',
-      'Los páramos son un buen ejemplo. Están por encima de los tres mil metros, más o menos, y casi la mitad de los que hay en el mundo está en Colombia. Sus plantas atrapan la neblina y sus suelos la guardan como una esponja. De allí viene buena parte del agua que toman las ciudades. Un frailejón crece alrededor de un centímetro al año: si se arranca uno de dos metros, se arrancan dos siglos.',
-      'En los páramos también vive gente, muchas veces desde antes de que existieran las leyes que los protegen. Siembran papa, tienen vacas, abren caminos. Prohibirles todo de un día para otro los deja sin sustento; permitirles todo seca el agua de millones. Por eso la ley habla de reconversión: ayudarlos a cambiar, poco a poco, a actividades que no dañen el suelo.',
-      'El desarrollo sostenible busca satisfacer las necesidades de hoy sin quitarles a las generaciones futuras la posibilidad de satisfacer las suyas. Tiene tres patas: la económica, la social y la ambiental. Si una falla, la mesa se cae. Una mina que da empleo y envenena un río cojea; una reserva que protege un río y expulsa a sus habitantes, también.',
-      'El cambio climático lo complica todo. La quema de combustibles y la tala aumentan los gases que retienen calor en la atmósfera. Colombia emite una parte pequeña del total mundial, pero es muy vulnerable: hay glaciares que se derriten, costas que se inundan, sequías y lluvias más fuertes. En el país, la mayor fuente de esas emisiones no son las fábricas: es la deforestación y el uso de la tierra.',
-      'Las decisiones sobre el territorio nunca son solo técnicas. Alguien gana y alguien pierde, y no siempre quien pierde está sentado a la mesa. La consulta previa, las audiencias públicas y los planes de ordenamiento existen para que se oiga a los que viven allí. Un mapa con todos los recursos marcados y ninguna casa dibujada es un mapa peligroso.',
-    ],
-  };
+  // ── Lección 2: recursos, ambiente y desarrollo ──────────────────────────────────────────────────────────────────────────
   const l2 = leccion('icf-sc-geografia-2', 'Recursos, ambiente y desarrollo', guion(
     ['Renovables y no', 'Renovable no es infinito: depende de la velocidad a la que se use.'],
     ['Páramos', 'Fábricas de agua donde también vive gente.'],
     ['Sostenible', 'Tres patas: económica, social y ambiental.'],
     ['Clima y decisiones', 'Emitimos poco, somos vulnerables y la deforestación pesa mucho.']), [
-    x('genero-o-cita', '¿Es un recurso **renovable** o **no renovable**?', { doc: PARAMO, rot: ['renovable', 'no renovable'],
-      ...F(['El viento', 0, '¿Se recupera pronto?'], ['El carbón', 1, '¿Se recupera pronto?'], ['Un bosque', 0, '¿Se recupera pronto?'], ['El petróleo', 1, '¿Se recupera pronto?'], ['El agua', 0, '¿Se recupera pronto?']), bien: 'Años o millones de años.' },
-      'Viento, bosque y agua se recuperan; carbón y petróleo tardan millones de años.', 'Pregunta cuánto tarda en volver a formarse.'),
-    x('pinta-tipos', 'Pinta cada efecto con la pata del desarrollo que toca.', { doc: PARAMO, plumas: ['económica', 'social', 'ambiental'],
-      ...P(['Se crean empleos.', 0, '¿Habla de dinero, de la gente o de la naturaleza?'], ['Se envenena un río.', 2, '¿Habla de dinero, de la gente o de la naturaleza?'], ['Se expulsa a una comunidad.', 1, '¿Habla de dinero, de la gente o de la naturaleza?'], ['Aumentan las ventas.', 0, '¿Habla de dinero, de la gente o de la naturaleza?'], ['Se recupera el suelo.', 2, '¿Habla de dinero, de la gente o de la naturaleza?']), bien: 'Dinero, gente y naturaleza.' },
-      'Empleos y ventas son económicos; la comunidad, social; río y suelo, ambientales.', 'Di quién o qué gana o pierde con cada efecto.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a la oración que la desmiente.', { doc: PARAMO, nums: [1, 3, 5], pregunta: 'Queda en pie', queda: 'El páramo se puede proteger sin expulsar a su gente.',
-      ...T(['Lo renovable nunca se acaba.', 1, 'Busca qué pasa si se usa muy rápido.'], ['En los páramos no vive nadie.', 2, 'Busca quién vive allí.'], ['Lo que más emite el país son las fábricas.', 9, 'Busca la mayor fuente.']), bien: 'Se acaba, vive gente y deforestación.' },
-      'Un bosque talado muy rápido se acaba, en los páramos vive gente y la mayor fuente es la deforestación.', 'Saca la palabra clave: nunca, nadie, fábricas.'),
-    x('voz-de-la-fuente', 'Ata cada preocupación a quien la tendría.', { ayuda: 'Tira un hilo desde cada preocupación hasta quien la tendría.', doc: PARAMO, portadas: [['Campesina del páramo', 'actor'], ['Acueducto de la ciudad', 'actor'], ['Empresa minera', 'actor'], ['Comunidad consultada', 'actor']],
-      ...T(['perder su siembra de papa', 0, '¿Quién vive de la tierra?'], ['que disminuya el agua', 1, '¿Quién la lleva a las casas?'], ['no poder extraer', 2, '¿Quién busca minerales?'], ['que no se oiga su voz', 3, '¿Para quién existe la consulta?']), bien: 'Cada actor, su interés.' },
-      'La campesina teme por su siembra, el acueducto por el agua, la empresa por extraer y la comunidad por ser oída.', 'Piensa qué perdería cada uno si se decide sin él.'),
-    x('cambia-palabra', 'Pon en cada hueco lo que dice lo mismo. Sobran dos.', { doc: PARAMO, frases: [[3, 'la ley habla de ', 'reconversión', ''], [5, 'es muy ', 'vulnerable', ''], [4, 'envenena un río ', 'cojea', '']],
-      ...F(['cambio gradual de actividad', 0, '¿Qué busca la ley con los campesinos?'], ['fácil de afectar', 1, '¿Qué le pasa al país con el clima?'], ['está incompleta', 2, '¿Qué le falta a esa mesa?'], ['expulsión', null, 'Es lo contrario de lo que busca la ley.'], ['muy fuerte', null, 'Es lo contrario de lo que le pasa.']), bien: 'El contexto las explica.' },
-      'Reconversión es cambiar poco a poco, vulnerable es fácil de afectar y cojear es estar incompleta.', 'Lee el ejemplo que da el texto alrededor.'),
-    x('balanza-tesis', 'Propuesta: «prohibir toda siembra en el páramo desde mañana». ¿Qué hace cada dato?', { doc: PARAMO, tesis: 'Prohibir toda siembra desde mañana',
-      ...F(['El ganado y la siembra secan el suelo que guarda agua.', 0, '¿Es una razón a favor?'], ['Trescientas familias viven solo de esa siembra.', 1, '¿A quién deja sin sustento?'], ['Donde se ayudó a cambiar, el agua se recuperó sin expulsar a nadie.', 1, '¿Hacía falta prohibir de golpe?'], ['Las papas son amarillas.', 2, '¿Cambia la decisión?']), bien: 'Proteger sí, ¿de golpe?' },
-      'El suelo la apoya; las familias y el cambio gradual la debilitan; el color no pesa.', 'Pregunta si el dato hace más o menos conveniente prohibir ya.'),
-    x('comprueba-apuesta', 'Subraya en el párrafo 4 la oración que **define** el desarrollo sostenible.', { doc: PARAMO, nums: [4], apuesta: 'Hoy sí, sin quitarle a mañana.', ...S(['4.0'], { '4.1': 'Dice cuáles son sus partes.', '4.2': 'Dice qué pasa si falta una.', '4.3': 'Da ejemplos que cojean.' }), bien: 'Necesidades de hoy y de mañana.' },
-      'La primera oración lo define: satisfacer lo de hoy sin quitarles a las generaciones futuras.', 'Busca la oración que dice qué es lo que busca.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: PARAMO, lineas: ['Renovable no significa infinito.', 'La neblina es blanca.', 'Los páramos dan agua y allí vive gente.', 'Lo sostenible cuida economía, sociedad y ambiente.', 'Hay vacas.', 'Las decisiones deben oír a quienes viven en el territorio.'], ...S([1, 4], { 0: 'Es la primera idea.', 2: 'Es el ejemplo central.', 3: 'Es el concepto.', 5: 'Es el cierre.' }), bien: 'Recursos, páramo, sostenible y voces.' },
-      'La neblina blanca y las vacas son detalles; lo demás resume.', 'Deja lo que usarías para evaluar otro proyecto.'),
+    x('sc-ubica', 'Arrastra cada lugar de energía o minería a su departamento. Una ficha no es de Colombia.', {
+      base: 'colombia', fichas: [{ t: 'Mina de carbón del Cerrejón', a: 'CO-LAG' }, { t: 'Parque eólico Jepírachi, de viento', a: 'CO-LAG' },
+        { t: 'Campo petrolero Caño Limón', a: 'CO-ARA' }, { t: 'Hidroeléctrica de Hidroituango', a: 'CO-ANT' }, { t: 'Minas de esmeraldas de Muzo', a: 'CO-BOY' },
+        { t: 'Mina de sal de Zipaquirá', a: 'CO-CUN' }],
+      extra: [{ t: 'Salar de Atacama' }] },
+      'La Guajira tiene carbón y viento; Arauca, petróleo junto a Venezuela; Antioquia, la mayor hidroeléctrica; Boyacá, esmeraldas; Cundinamarca, la sal de Zipaquirá.',
+      'Dos fichas van al mismo departamento del extremo norte, uno con mucho viento. El petróleo de la frontera queda en los Llanos del norte.'),
+    x('sc-ruta', 'Sigue el río Magdalena desde donde nace hasta donde llega al mar. Sobra una ciudad que no queda sobre él.', {
+      base: 'colombia', lugares: [
+        { id: 'nace', t: 'Laguna de la Magdalena (nacimiento)', p: { lon: -76.6, lat: 1.93 } }, { id: 'neiva', t: 'Neiva', en: 'Neiva' },
+        { id: 'honda', t: 'Honda', p: { lon: -74.74, lat: 5.2 } }, { id: 'barranca', t: 'Barrancabermeja', p: { lon: -73.85, lat: 7.07 } },
+        { id: 'boca', t: 'Bocas de Ceniza, Barranquilla', en: 'Barranquilla' }],
+      orden: ['nace', 'neiva', 'honda', 'barranca', 'boca'], extra: [{ id: 'villavo', t: 'Villavicencio', en: 'Villavicencio' }] },
+      'El Magdalena nace en el macizo, en el sur, pasa por Neiva, Honda y Barrancabermeja y desemboca en Bocas de Ceniza. Villavicencio está en los Llanos.',
+      'El río corre de sur a norte entre dos cordilleras; una de las ciudades queda al otro lado de la cordillera Oriental.'),
+    x('sc-causa', 'Ordena causas y consecuencias de lo que pasa con los glaciares. Sobra un hecho que solo coincidió.', { modo: 'ramas',
+      hecho: 'Los glaciares de Colombia han perdido la mayor parte de su hielo',
+      causas: ['El planeta se calienta por los gases de efecto invernadero', 'Cada año cae menos nieve de la que se derrite'],
+      consecuencias: ['Algunos nevados ya se quedaron sin hielo', 'Cambia el agua que reciben páramos y ríos de alta montaña'],
+      trampas: ['En esos años se eligen nuevos alcaldes en Caldas'] },
+      'El calentamiento hace que se derrita más hielo del que se forma; por eso algunos nevados desaparecieron y la montaña cambia su agua.',
+      'Las causas explican por qué se pierde el hielo; las consecuencias, qué pasa después. Una elección no derrite nada.'),
+    x('sc-mercado', 'Un fenómeno de El Niño fuerte baja el agua de los embalses. Mueve la curva que cambia en el mercado de la energía.', { modo: 'corre', bien: 'energía eléctrica',
+      hecho: 'Un fenómeno de El Niño fuerte baja el agua de los embalses de las hidroeléctricas.', curva: 'oferta', dir: -1 },
+      'Con menos agua, las hidroeléctricas producen menos: la oferta se corre a la izquierda y la energía tiende a encarecerse. Un recurso renovable también se agota si falta.',
+      'Pregunta si cambió lo que la gente quiere consumir o lo que se puede producir con el agua que queda.'),
+    x('sc-grafica', 'Lee la deforestación en Colombia en algunos años y pon cada afirmación en su caja.', { tipo: 'barras', titulo: 'Bosque talado en Colombia (miles de hectáreas, años escogidos)',
+      unidad: 'mil ha', etiquetas: ['2014', '2016', '2017', '2018', '2020', '2023'], series: [{ nombre: 'Deforestación', valores: [140, 179, 220, 197, 172, 79] }],
+      fuente: 'IDEAM, monitoreo de bosques (cifras redondeadas)',
+      afirmaciones: [{ t: 'El año más alto de la serie fue 2017.', v: 'apoya' }, { t: 'En 2023 se taló menos de la mitad que en 2017.', v: 'apoya' },
+        { t: 'Entre 2018 y 2020 la deforestación subió.', v: 'contradice' }, { t: 'La caída de 2023 se debió a la vigilancia militar.', v: 'nodice' }] },
+      '2017 tiene la barra más alta (220); 79 es menos de la mitad de 220; de 2018 a 2020 bajó de 197 a 172. Las razones de la caída no salen en la gráfica.',
+      'Para «menos de la mitad», divide la barra más alta entre dos y compara. Una razón no se puede leer en una barra.'),
+    x('sc-red', 'Ubica cada efecto en su dimensión y traza 4 flechas: una llega a las dragas, dos salen de ellas y una sale del mercurio.', { problema: 'Minería ilegal de oro en un río del Chocó',
+      dimensiones: ['Económica', 'Social', 'Ambiental', 'Política'], efectos: [
+        { t: 'Dragas sacan oro sin permiso', d: 0 }, { t: 'El mercurio contamina el agua y los peces', d: 2 }, { t: 'Las familias del río se enferman', d: 1 },
+        { t: 'Grupos armados cobran por dejar trabajar las dragas', d: 3 }, { t: 'El río cambia de cauce y se llena de lodo', d: 2 }],
+      aristas: [[3, 0], [0, 1], [0, 4], [1, 2]] },
+      'El control armado sostiene las dragas; ellas contaminan con mercurio y cambian el cauce; el mercurio enferma a la gente. Un problema toca todas las dimensiones.',
+      'Empieza por quién permite que funcionen las dragas; luego sigue lo que hacen al río y, al final, a las personas.'),
+    x('sc-actores', 'Se propone una regla para un páramo donde se siembra papa. Lee lo que busca cada actor y marca si acepta.', { modo: 'acepta', lugar: 'bosque',
+      propuesta: 'En el páramo no habrá nuevos cultivos; quienes ya siembran cambiarán poco a poco de actividad y recibirán un pago por cuidar el agua.',
+      actores: [{ nombre: 'Familias papicultoras', rol: 'aceptan cambiar solo si reciben un ingreso mientras tanto', persona: { pelo: 'canas', ropa: 't', piel: 1 } },
+        { nombre: 'Acueducto de la ciudad', rol: 'quiere proteger el agua que llega a la ciudad', persona: { pelo: 'corto', ropa: 'p', gafas: true } },
+        { nombre: 'Vendedor de agroquímicos', rol: 'vive de vender insumos para la papa', persona: { pelo: 'corto', ropa: 'a', cara: 'serio' } },
+        { nombre: 'Corporación ambiental', rol: 'apoya solo si alguien vigila que no se amplíen los cultivos', persona: { pelo: 'largo', ropa: 'l' } }],
+      acepta: ['si', 'si', 'no', 'condicion'] },
+      'La propuesta ya trae el pago que piden las familias, así que aceptan; el acueducto gana; el vendedor pierde clientes; la corporación pide vigilancia, que la propuesta no menciona.',
+      'Compara cada condición con lo que la propuesta ya ofrece: si ya está incluida, la condición se cumple.'),
   ]);
 
+  // ── Evaluación ──────────────────────────────────────────────────────────────────────────────────────────────────────────
   const PUERTO = {
     id: 'icf-puerto', title: 'El puerto de Bahía Mangle',
     paras: [
@@ -98,10 +141,33 @@ PI_MUNDOS.push((() => {
   const Q = preg(PUERTO, 'sociales');
   return mundo('icf-sc-geografia', 'Territorio y Ambiente', 'sociales', [l1, l2], [
     ['icf-sc-geografia-1', 'Un mapa temático muestra un solo asunto.', Q('El mapa de biodiversidad y el físico muestran cosas distintas del mismo punto porque:', ['Uno está equivocado', 'Cada mapa escoge qué representar', 'Son de países distintos', 'Tienen el mismo tema'], 1, 'Uno muestra la profundidad y otro, el criadero: cada uno escoge.', 'Relee qué se ve en cada mapa en el párrafo 1.')],
-    ['icf-sc-geografia-1', 'Un mapa puede dejar por fuera a la gente.', Q('El mapa de las piangueras es importante porque:', ['Es más bonito', 'Está a una escala menor', 'Muestra usos y nombres que los planos de la empresa no incluían', 'Fue hecho por el gobierno'], 2, 'Ninguno de esos sitios aparecía en los planos de la empresa.', 'Relee el final del párrafo 3 del texto.')],
-    ['icf-sc-geografia-1', 'La población y su trabajo dependen del territorio.', Q('El dato de que dos de cada tres adultos viven de la pesca o la piangua permite deducir que:', ['El puerto afectaría el sustento de la mayoría', 'Nadie quiere el puerto', 'El municipio es muy rico', 'Todos son pescadores'], 0, 'Si el manglar se pierde, se afecta la actividad de la mayoría.', 'Une ese dato con lo que pasaría con el manglar.')],
+    ['icf-sc-geografia-1', 'Cada región natural tiene sus ciudades: el Caribe al norte, los Llanos al oriente, la selva al sur.', x('sc-ubica', 'Arrastra cada capital a su departamento. Una ficha no es una capital colombiana.', {
+      base: 'colombia', fichas: [{ t: 'Montería', a: 'Montería' }, { t: 'Quibdó', a: 'Quibdó' }, { t: 'Puerto Carreño', a: 'Puerto Carreño' }, { t: 'Mitú', a: 'Mitú' }, { t: 'Pasto', a: 'Pasto' }],
+      extra: [{ t: 'Quito' }] },
+      'Montería es del Caribe (Córdoba), Quibdó del Pacífico (Chocó), Puerto Carreño de la Orinoquía (Vichada), Mitú de la Amazonía (Vaupés) y Pasto de los Andes (Nariño).',
+      'Ubica primero las regiones: una capital está junto al Orinoco, otra en la selva del oriente amazónico y otra en el sur andino, cerca de la frontera.')],
+    ['icf-sc-geografia-1', 'Un país que envejece tiene la base de su pirámide cada vez más angosta.', x('sc-grafica', 'Lee la pirámide de un municipio y pon cada afirmación en su caja.', { tipo: 'piramide',
+      titulo: 'Población de un municipio cafetero por edad (% del total)', etiquetas: ['0–14', '15–29', '30–44', '45–59', '60–74', '75+'],
+      series: [{ nombre: 'Hombres', valores: [8, 9, 10, 11, 8, 3] }, { nombre: 'Mujeres', valores: [7, 8, 10, 12, 9, 5] }], fuente: 'datos de práctica',
+      afirmaciones: [{ t: 'Hay menos niños que adultos de 45 a 59 años.', v: 'apoya' }, { t: 'La base de la pirámide es la parte más ancha.', v: 'contradice' },
+        { t: 'Entre los mayores de 75 hay más mujeres que hombres.', v: 'apoya' }, { t: 'Los jóvenes se fueron a estudiar a la ciudad.', v: 'nodice' }] },
+      'Los niños suman 15 % y el grupo de 45 a 59, 23 %; la base es angosta y arriba hay más mujeres. La pirámide no dice por qué faltan jóvenes.',
+      'Suma hombres y mujeres de cada grupo para comparar; para el porqué, pregunta si alguna barra lo muestra.')],
     ['icf-sc-geografia-2', 'Sostenible: tres patas.', Q('El acuerdo final se acerca al desarrollo sostenible porque:', ['Elimina el puerto', 'Da el máximo de empleos', 'Busca equilibrar empleo, comunidad y manglar', 'Siembra en otra bahía'], 2, 'Menos empleos pero con formación, sin talar el manglar y con la comunidad.', 'Revisa qué pasa con cada pata.')],
-    ['icf-sc-geografia-2', 'Compensar en otro lugar puede no reemplazar.', Q('La advertencia de la bióloga cuestiona la compensación porque:', ['Sembrar es ilegal', 'La otra bahía es más grande', 'Los manglares no existen', 'El daño es aquí y ahora; la recuperación, lejos y en quince años'], 3, 'El manglar nuevo estaría a sesenta kilómetros y tardaría años.', 'Compara dónde y cuándo se pierde y dónde y cuándo se recupera.')],
-    ['icf-sc-geografia-2', 'La consulta previa busca oír a quienes viven en el territorio.', Q('La consulta previa permitió en este caso:', ['Que el gobierno decidiera solo', 'Que se prohibiera pescar', 'Que la empresa se fuera del país', 'Que la comunidad aportara información y cambiara el proyecto'], 3, 'Las piangueras llevaron su mapa y el proyecto cambió.', 'Compara el proyecto del comienzo con el acuerdo.')],
+    ['icf-sc-geografia-2', 'Los recursos tienen lugar: dónde está una reserva decide quién gana y quién paga.', x('sc-tematico', 'Toca los departamentos donde la mayor parte del territorio es selva amazónica.', {
+      base: 'colombia', titulo: 'Bosque natural por departamento (aproximado)', fuente: 'IDEAM (clases redondeadas)',
+      leyenda: [{ t: 'poco bosque', k: 1 }, { t: 'algo de bosque', k: 2 }, { t: 'mucho bosque', k: 3 }, { t: 'casi todo bosque', k: 4 }],
+      datos: { 'CO-AMA': 4, 'CO-VAU': 4, 'CO-GUA': 4, 'CO-GUV': 3, 'CO-CAQ': 3, 'CO-PUT': 3, 'CO-CHO': 4, 'CO-VID': 2, 'CO-MET': 2, 'CO-ANT': 2, 'CO-NAR': 2, 'CO-CAU': 2,
+        'CO-ATL': 1, 'CO-CES': 1, 'CO-COR': 1, 'CO-SUC': 1, 'CO-BOL': 1, 'CO-MAG': 1, 'CO-LAG': 1, 'CO-CUN': 1, 'CO-DC': 1, 'CO-BOY': 1, 'CO-TOL': 1, 'CO-HUI': 1,
+        'CO-CAL': 1, 'CO-RIS': 1, 'CO-QUI': 1, 'CO-VAC': 1, 'CO-SAN': 1, 'CO-NSA': 1, 'CO-ARA': 1, 'CO-CAS': 1, 'CO-SAP': 1 },
+      cumple: ['CO-AMA', 'CO-VAU', 'CO-GUA'] },
+      'Amazonas, Vaupés y Guainía están en la clase más alta y son amazónicos. El Chocó también es casi todo bosque, pero es selva del Pacífico.',
+      'Necesitas dos condiciones: la clase más oscura y estar en la región amazónica. Uno de los oscuros queda en el occidente.')],
+    ['icf-sc-geografia-2', 'Cuidar el agua tiene pasos: conocer, acordar, cambiar y vigilar.', x('sc-camino', 'Ordena cómo se protege un páramo que da agua a varios municipios. Sobra un paso que va contra la idea.', { titulo: 'Proteger un páramo',
+      pasos: ['Se mide hasta dónde llega el páramo en el mapa', 'Se reúnen las familias que viven allí y los municipios que reciben el agua', 'Se acuerda qué actividades cambian y cómo se pagan',
+        'Se pasa poco a poco a otras actividades', 'Se vigila que el páramo no vuelva a cultivarse'],
+      extra: ['Se saca a todas las familias sin hablar con ellas'] },
+      'Primero se delimita, luego se sientan todos, se acuerda, se cambia gradualmente y se vigila. Sacar a la gente sin acuerdo rompe la pata social.',
+      'Piensa en las tres patas: un paso deja por fuera a la gente que vive en el páramo.')],
   ]);
 })());

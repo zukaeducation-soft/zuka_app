@@ -146,34 +146,50 @@
   });
 
   // ---------------------------------------------------------------------------------------------- 2 · el mapa de Colombia
+  // Sobre el mapa real (paso territorio, js/explora-territorio.js): la cámara se acerca, se encienden departamentos y vecinos.
+  const REGS = {
+    Caribe: ['CO-ATL', 'CO-BOL', 'CO-CES', 'CO-COR', 'CO-LAG', 'CO-MAG', 'CO-SUC'],
+    Andina: ['CO-ANT', 'CO-BOY', 'CO-CAL', 'CO-CAU', 'CO-CUN', 'CO-DC', 'CO-HUI', 'CO-NAR', 'CO-NSA', 'CO-QUI', 'CO-RIS', 'CO-SAN', 'CO-TOL', 'CO-VAC'],
+    Pacífica: ['CO-CHO'], Orinoquía: ['CO-ARA', 'CO-CAS', 'CO-MET', 'CO-VID'], Amazonía: ['CO-AMA', 'CO-CAQ', 'CO-GUA', 'CO-GUV', 'CO-PUT', 'CO-VAU'], Insular: ['CO-SAP'],
+  }, REGK = { Caribe: 'k1', Andina: 'k2', Pacífica: 'k3', Orinoquía: 'k4', Amazonía: 'k5', Insular: 'k6' };
+  const DEP = r => Object.fromEntries(REGS[r].map(id => [id, REGK[r]]));
   xpLec('icf-sc-bases-2', [
     ['Los puntos cardinales',
-      xpMira('dibujo', 'La **rosa de los vientos** dice dónde queda cada punto cardinal. Casi siempre, el **norte** está arriba.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
-        ['La rosa marca el norte con una N: arriba.', { rosa: 1, t: 'N = norte' }],
-        ['Abajo queda el sur.', { rosa: 1, t: 'S = sur' }],
-        ['A la derecha, el oriente o este; a la izquierda, el occidente u oeste.', { rosa: 1, t: 'E = oriente · O = occidente' }],
-        ['Entre dos puntos hay direcciones intermedias: arriba a la derecha es el nororiente.', { rosa: 1, t: 'N + E = nororiente' }],
-      ], 'Con el norte arriba: abajo el sur, a la derecha el oriente y a la izquierda el occidente.'),
-      xpHaz('dibujo', 'Arrastra el barco al océano que queda al **occidente** de Colombia.', { dib: mapa, v: MV({ rosa: 1, punto: 1, barco: 1, x: 200, y: 100 }), cumple: v => v.x <= 112 && v.y >= 76 && v.y <= 158, sol: { x: 80, y: 120 }, alto: 244,
-        manijas: arrastra, dice: v => (v.x <= 112 && v.y >= 76 && v.y <= 158 ? 'Está al occidente, en el mar.' : v.x > 112 ? 'El occidente está a la izquierda.' : 'Busca la costa de la izquierda, a la altura del país.') }, 'El occidente queda a la izquierda: allí está el océano Pacífico.')],
+      terrHaz({ texto: 'La **rosa de los vientos** dice dónde queda cada punto cardinal. Casi siempre, el **norte** está arriba.',
+        idea: 'Con el norte arriba: abajo el sur, a la derecha el oriente y a la izquierda el occidente.', base: 'colombia', capas: { rosa: true },
+        momentos: [
+          { dice: 'La rosa marca el norte con una N: arriba. Allí está Punta Gallinas, en La Guajira.', marcas: [{ lon: -71.67, lat: 12.46, t: 'norte', icono: 'estrella' }] },
+          { dice: 'Abajo queda el sur: Leticia, junto al río Amazonas.', marcas: [{ en: 'Leticia', t: 'sur', icono: 'estrella' }] },
+          { dice: 'A la derecha, el oriente o este; a la izquierda, el occidente u oeste, sobre el Pacífico.', marcas: [{ lon: -67.6, lat: 3.9, t: 'oriente', icono: 'estrella' }, { lon: -78.8, lat: 1.8, t: 'occidente', icono: 'estrella' }] },
+          { dice: 'Entre dos puntos hay direcciones intermedias: arriba a la derecha es el nororiente.', enciende: ['CO-ARA'] },
+        ] }),
+      terrHaz({ texto: 'Toca el país vecino que queda al **oriente** de Colombia.', idea: 'El oriente queda a la derecha del mapa: allí está Venezuela.',
+        base: 'mundo', caja: 'suramerica', enciende: ['COL'], meta: ['VEN'], pide: 'El oriente es la derecha del mapa, con el norte arriba.',
+        notas: { PAN: 'Panamá queda arriba y a la izquierda: al noroccidente.', BRA: 'Brasil queda abajo y a la derecha: al suroriente.', ECU: 'Ecuador queda al suroccidente.', PER: 'Perú queda al sur.' } })],
     ['Colombia en el mapa',
-      xpMira('dibujo', 'Con la rosa de los vientos, el mapa de Colombia dice qué mares y qué países tiene alrededor.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
-        ['Al norte, el mar Caribe.', { rosa: 1, mares: 1, t: 'norte: Caribe' }],
-        ['Al occidente, el océano Pacífico: Colombia tiene costas en los dos.', { rosa: 1, mares: 1, t: 'occidente: Pacífico' }],
-        ['Por tierra: al oriente, Venezuela; al suroriente, Brasil.', { rosa: 1, mares: 1, vecinos: 1, t: 'cinco vecinos' }],
-        ['Al sur, Perú; al suroccidente, Ecuador; al noroccidente, Panamá.', { rosa: 1, mares: 1, vecinos: 1, t: 'Perú, Ecuador y Panamá' }],
-      ], 'Colombia: Caribe al norte, Pacífico al occidente y cinco vecinos alrededor.'),
+      terrHaz({ texto: 'En el mapa de Suramérica se ve qué mares y qué países tiene Colombia alrededor.', idea: 'Colombia: Caribe al norte, Pacífico al occidente y cinco vecinos alrededor.',
+        base: 'mundo', caja: 'suramerica',
+        momentos: [
+          { dice: 'Este es Colombia, en la esquina del noroccidente de Suramérica.', enciende: ['COL'] },
+          { dice: 'Al norte, el mar Caribe; al occidente, el océano Pacífico: tiene costas en los dos.', caja: ['COL', 'PAN', 'VEN', 'ECU'] },
+          { dice: 'Por tierra: al oriente, Venezuela; al suroriente, Brasil.', pinta: { VEN: 'k2', BRA: 'k2' }, nombres: ['VEN', 'BRA'] },
+          { dice: 'Al sur, Perú; al suroccidente, Ecuador; al noroccidente, Panamá.', pinta: { PER: 'k3', ECU: 'k3', PAN: 'k3' }, nombres: ['PER', 'ECU', 'PAN'] },
+        ] }),
       xpHaz('fichas', 'Pon a cada vecino donde queda.', { slots: fila('al oriente', 'al sur', 'al noroccidente'), fichas: ['Venezuela', 'Perú', 'Panamá', 'Chile', 'Bolivia'], meta: ['Venezuela', 'Perú', 'Panamá'], alto: 96, pista: 'Mira el mapa con la rosa: el oriente queda a la derecha.' }, 'Venezuela al oriente, Perú al sur y Panamá al noroccidente.')],
     ['Regiones y departamentos',
-      xpMira('dibujo', 'Por su naturaleza, Colombia tiene **seis regiones**. Por su organización, **departamentos** y un Distrito Capital.', { dib: mapa, v: MV({ rosa: 1 }), alto: 244 }, [
-        ['Al norte, la región Caribe; por el centro, la Andina, con sus montañas.', { rosa: 1, reg: 1, t: 'Caribe y Andina' }],
-        ['Junto al Pacífico, la región Pacífica.', { rosa: 1, reg: 1, t: 'Pacífica' }],
-        ['Al oriente, las llanuras de la Orinoquía; al sur, la selva de la Amazonía.', { rosa: 1, reg: 1, t: 'Orinoquía y Amazonía' }],
-        ['Y las islas, como San Andrés, forman la región Insular.', { rosa: 1, reg: 1, isla: 1, t: 'Insular' }],
-        ['Además hay 32 departamentos y Bogotá, el Distrito Capital, marcado con una estrella.', { rosa: 1, ciu: 1, conv: 1, t: 'la estrella es la capital' }],
-      ], 'Seis regiones naturales y 32 departamentos con el Distrito Capital, Bogotá.'),
-      xpHaz('dibujo', 'Arrastra el punto a la región **Amazonía**, la selva del sur del país.', { dib: mapa, v: MV({ rosa: 1, punto: 1, x: 150, y: 60 }), cumple: v => amazonia(v), sol: { x: 192, y: 172 }, alto: 244,
-        manijas: arrastra, dice: v => (amazonia(v) ? 'Está en la Amazonía.' : !dentro(v.x, v.y) ? 'Ese punto quedó fuera de Colombia.' : latDe(v.y) >= 2.5 ? 'La Amazonía queda más al sur.' : 'Más al oriente, lejos de las montañas.') }, 'La Amazonía ocupa el sur del país, junto a Brasil y Perú.')],
+      terrHaz({ texto: 'Por su naturaleza, Colombia tiene **seis regiones**. Por su organización, **departamentos** y un Distrito Capital.',
+        idea: 'Seis regiones naturales y 32 departamentos con el Distrito Capital, Bogotá.', base: 'colombia',
+        momentos: [
+          { dice: 'Al norte, la región Caribe, con sus llanuras y playas.', pinta: DEP('Caribe') },
+          { dice: 'Por el centro, la Andina: las tres cordilleras, donde vive la mayoría de la gente.', pinta: DEP('Andina') },
+          { dice: 'Junto al Pacífico, la región Pacífica: el Chocó, una de las zonas más lluviosas del mundo.', pinta: DEP('Pacífica') },
+          { dice: 'Al oriente, las llanuras de la Orinoquía; al sur, la selva de la Amazonía.', pinta: { ...DEP('Orinoquía'), ...DEP('Amazonía') } },
+          { dice: 'Las islas de San Andrés y Providencia forman la región Insular.', pinta: DEP('Insular'), nombres: ['CO-SAP'] },
+          { dice: 'Cada pedazo con su borde es un departamento: son 32, más Bogotá, el Distrito Capital.', apaga: true, capas: { capitales: true }, enciende: ['CO-DC'] },
+        ] }),
+      terrHaz({ texto: 'Toca los **tres** departamentos de la Amazonía que tienen frontera con **Brasil**.', idea: 'Guainía, Vaupés y Amazonas limitan con Brasil.',
+        base: 'colombia', caja: 'Amazonía', pinta: DEP('Amazonía'), meta: ['CO-GUA', 'CO-VAU', 'CO-AMA'], pide: 'Brasil queda al suroriente: busca los departamentos del borde derecho de abajo.',
+        notas: { 'CO-CAQ': 'Caquetá es de la Amazonía, pero no llega a la frontera.', 'CO-PUT': 'Putumayo limita con Ecuador y Perú, no con Brasil.', 'CO-GUV': 'Guaviare queda en el interior: no toca ninguna frontera.', 'CO-VID': 'Vichada es de la Orinoquía y limita con Venezuela.' } })],
     ['Ahora sí, un problema',
       xpHaz('fichas', 'En un mapa, **1 cm = 100 km**. Bogotá y Medellín están a **2.4 cm**. Pon la distancia real.', { slots: fila('distancia real'), fichas: ['240 km', '24 km', '102.4 km', '2.4 km'], meta: ['240 km'], alto: 96, pista: 'La escala se multiplica: centímetros por lo que vale cada uno.' }, '$2.4 \\cdot 100 = 240$ km, en línea recta.')],
   ], 'Norte arriba; Caribe al norte, Pacífico al occidente y cinco vecinos; seis regiones; la escala se multiplica.');
@@ -182,23 +198,27 @@
     conecta: 'icf-sc-bases-1',
     desde: [
       ['Desde cero: qué es un mapa',
-        xpMira('dibujo', 'Un **mapa** es un dibujo de un territorio visto desde arriba y hecho más pequeño. Trae ayudas para leerlo.', { dib: mapa, v: MV({}), alto: 244 }, [
-          ['La línea de tiempo ordenaba hechos. El mapa ordena lugares.', { t: 'Mapa de Colombia' }],
-          ['Este dibujo es Colombia vista desde arriba: el título dice qué muestra.', { t: 'el título: qué muestra' }],
-          ['La rosa de los vientos dice dónde está el norte.', { rosa: 1, t: 'la orientación' }],
-          ['El cuadro de convenciones explica los símbolos: punto, ciudad; estrella, capital.', { rosa: 1, ciu: 1, conv: 1, t: 'las convenciones' }],
-          ['La escala dice cuánto mide de verdad cada centímetro.', { rosa: 1, ciu: 1, conv: 1, escala: 1, t: 'la escala' }],
-        ], 'Un mapa trae título, orientación, convenciones y escala.'),
+        terrHaz({ texto: 'Un **mapa** es un dibujo de un territorio visto desde arriba y hecho más pequeño. Trae ayudas para leerlo.',
+          idea: 'Un mapa trae título, orientación, convenciones y escala.', base: 'colombia', capas: { rosa: false, escala: false, rios: false },
+          momentos: [
+            { dice: 'La línea de tiempo ordenaba hechos. El mapa ordena lugares: esto es Colombia vista desde arriba.' },
+            { dice: 'El título dice qué muestra: este es un mapa de los departamentos de Colombia.', capas: { rotulos: true } },
+            { dice: 'La rosa de los vientos dice dónde está el norte.', capas: { rosa: true } },
+            { dice: 'Las convenciones explican los símbolos: aquí, cada punto es una capital y la línea azul, un río.', capas: { capitales: true, rios: true } },
+            { dice: 'La escala dice cuánto mide de verdad cada pedazo del mapa.', capas: { escala: true } },
+          ] }),
         xpHaz('fichas', 'Pon cada ayuda del mapa en lo que hace.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'dice qué muestra', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'señala el norte', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'explica símbolos', ex: -166, ey: 5 }], fichas: ['el título', 'la rosa de los vientos', 'las convenciones', 'la escala'], meta: ['el título', 'la rosa de los vientos', 'las convenciones'], alto: 168, pista: 'Una de las cuatro ayudas sobra: piensa qué hace cada una.' }, 'Título, rosa de los vientos y convenciones; la escala mide distancias.')],
     ],
     despues: [
       ['Más difícil: dónde queda una cosa respecto a otra',
-        xpMira('dibujo', 'Las direcciones se dicen **respecto a un lugar**: Leticia está al suroriente de Bogotá, pero al oriente de Ecuador.', { dib: mapa, v: MV({ rosa: 1, ciu: 1 }), alto: 244 }, [
-          ['Pon el dedo en Bogotá, la estrella.', { rosa: 1, ciu: 1, t: 'desde Bogotá' }],
-          ['Leticia está abajo y a la derecha de Bogotá.', { rosa: 1, ciu: 1, t: 'abajo y a la derecha' }],
-          ['Abajo es sur y a la derecha es oriente: Leticia queda al suroriente de Bogotá.', { rosa: 1, ciu: 1, t: 'suroriente' }],
-          ['Barranquilla, en cambio, está arriba: al norte de Bogotá.', { rosa: 1, ciu: 1, t: 'Barranquilla: norte' }],
-        ], 'Para decir dónde queda algo, primero fija desde dónde miras y luego combina norte o sur con oriente u occidente.'),
+        terrHaz({ texto: 'Las direcciones se dicen **respecto a un lugar**: Leticia está al suroriente de Bogotá, pero al oriente de Ecuador.',
+          idea: 'Para decir dónde queda algo, primero fija desde dónde miras y luego combina norte o sur con oriente u occidente.', base: 'colombia', capas: { rosa: true },
+          momentos: [
+            { dice: 'Pon el dedo en Bogotá, la capital.', marcas: [{ en: 'Bogotá', t: 'Bogotá', icono: 'ciudad' }] },
+            { dice: 'Leticia está abajo y a la derecha de Bogotá.', marcas: [{ en: 'Leticia', t: 'Leticia', icono: 'ciudad' }], ruta: { por: ['Bogotá', 'Leticia'], k: 2 } },
+            { dice: 'Abajo es sur y a la derecha es oriente: Leticia queda al suroriente de Bogotá.', enciende: ['CO-AMA'] },
+            { dice: 'Barranquilla, en cambio, está arriba: al norte de Bogotá.', marcas: [{ en: 'Barranquilla', t: 'Barranquilla', icono: 'puerto' }], ruta: { por: ['Bogotá', 'Barranquilla'], k: 1 } },
+          ] }),
         xpHaz('fichas', 'Mirando desde Bogotá, pon dónde queda cada ciudad.', { slots: [{ x: 236, y: 28, w: 190, h: 40, et: 'Barranquilla', ex: -166, ey: 5 }, { x: 236, y: 78, w: 190, h: 40, et: 'Leticia', ex: -166, ey: 5 }, { x: 236, y: 128, w: 190, h: 40, et: 'Cali', ex: -166, ey: 5 }], fichas: ['al norte', 'al suroriente', 'al suroccidente', 'al nororiente'], meta: ['al norte', 'al suroriente', 'al suroccidente'], alto: 168, pista: 'Mira el mapa: arriba es norte, abajo sur, derecha oriente e izquierda occidente.' }, 'Barranquilla al norte, Leticia al suroriente y Cali al suroccidente de Bogotá.')],
     ],
     examen: ['Así lo pregunta el examen',

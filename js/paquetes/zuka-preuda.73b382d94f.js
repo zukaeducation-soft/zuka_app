@@ -2127,50 +2127,6 @@ GAMES['reloj-espejo'] = (() => {
   return Object.assign(game, { answer: r => ({ t: real(r) }) });
 })();
 ;
-//#archivo js/games/sucesion-kit.js
-// Kit de las sucesiones (Preuniversitario, mundo «Secuencias y patrones»; spec 2026-11-18-preuda-razonamiento-completo): un
-// juego de «el término que sigue»: se ven los términos como barras y fichas, y se arrastra la altura de la barra que falta
-// (el valor que se propone). Cada juego da su propia escena de ayuda (diferencias, sumas, colores por posición).
-// o = { aspect, prompt(r), foot, terms(r) → [números] (con null en el que falta), need(r), range(r) → [mín, máx] del valor, extra(G), fmt(v) → rótulo, noBars }
-const SUC = (() => {
-  function nextGame(o) {
-    const ok = velo((s, r) => s.v === o.need(r));
-    const game = roundsGame({
-      aspect: o.aspect || 1.25,
-      init: r => { const [lo] = o.range(r); return { v: o.need(r) === lo ? lo + 1 : lo }; },
-      ok,
-      solution: r => (o.fmt ? o.fmt(o.need(r)) : `${o.need(r)}`),
-      prompt: o.prompt,
-      foot: () => o.foot || 'Arrastra la barra que falta hasta su valor',
-      layout(G) { G.b = { x: 20, y: 110, w: G.W - 40, h: G.H - 270 }; G.fb = { x: 12, y: G.H - 66, w: G.W - 24, h: 44 }; },
-      enter(G) { G.grab = false; },
-      draw(G) {
-        const { p, C, r } = G, s = G.locked && !ok(G.s, r) ? { v: o.need(r) } : G.s, good = ok(s, r), T = o.terms(r), n = T.length, b = G.b, [lo0, hi] = o.range(r), lo = Math.min(0, lo0), Y = v => b.y + b.h - (v - lo) / (hi - lo) * b.h, w = b.w / n, y0 = Y(0);
-        G.miss = T.indexOf(null); G.Y = Y; G.lo = lo; G.hi = hi; G.vlo = lo0;
-        p.stroke(C.line); p.strokeWeight(1); p.line(b.x, y0, b.x + b.w, y0);
-        T.forEach((t, i) => {
-          const v = t == null ? s.v : t, x = b.x + i * w + w * 0.2, col = o.color ? o.color(C, i, r) : C.sky;
-          if (!o.noBars) { p.noStroke(); p.fill(t == null ? (good ? C.ok : C.brand) : col); p.rect(x, Math.min(y0, Y(v)), w * 0.6, Math.abs(Y(v) - y0), 3); }
-          TK.label(p, C, o.fmt ? o.fmt(v) : String(v), x + w * 0.3, Y(v) + (v >= 0 ? -10 : 10), t == null ? C.brand : C.ink, 11, w);
-        });
-        o.extra?.({ ...G, s, T: T.map(t => (t == null ? s.v : t)) });
-        const mx = b.x + G.miss * w + w / 2; RK.knob(p, C, mx, Y(s.v), C.brand); G.kx = mx;
-        RK.strip(p, C, G.fb, good ? `$\\text{sigue: ${o.fmt ? o.fmt(o.need(r)) : o.need(r)}}$` : `$\\text{¿${o.fmt ? o.fmt(s.v) : s.v}?}$`, { col: G.locked || good ? C.ok : C.brand, size: 17 });
-      },
-      // Arrastre relativo: cada 8 px desde donde se tocó es una unidad (en el celular la barra es corta y las unidades, muchas);
-      // un toque sin arrastrar sube o baja una unidad según se toque por encima o por debajo de la punta.
-      press(G, x, y) { const w = G.b.w / o.terms(G.r).length; if (Math.abs(x - G.kx) > w * 0.6 + 10 || !hitBox({ x: G.b.x, y: G.b.y - 20, w: G.b.w, h: G.b.h + 40 }, x, y)) return false; G.grab = { y0: y, v0: G.s.v, moved: false }; return true; },
-      drag(G, x, y) { if (!G.grab) return false; if (Math.abs(y - G.grab.y0) > 4) G.grab.moved = true; game.set(G, G.grab.v0 + Math.round((G.grab.y0 - y) / 8)); return true; },
-      release(G, x, y) { if (G.grab && !G.grab.moved) game.set(G, G.s.v + (y < G.Y(G.s.v) ? 1 : -1)); G.grab = null; },
-      demo: G => ({ from: { x: G.kx, y: G.Y(G.s.v) }, to: { x: G.kx, y: G.Y(G.s.v) - 40 }, text: 'Arrastra la barra', ty: G.b.y + 10 }),
-      peek: G => ({ b: G.b, kx: G.kx }),
-    });
-    game.set = (G, raw) => { const v = Math.max(G.vlo, Math.min(G.hi, raw)); if (v !== G.s.v || !G.touched[G.cur]) { G.s.v = v; G.touch(); } };
-    return Object.assign(game, { answer: r => ({ v: o.need(r) }) });
-  }
-  return { nextGame };
-})();
-;
 //#archivo js/games/diferencias-escalera.js
 // Las diferencias de las diferencias (Preuniversitario, pu-se-1; spec 2026-11-18-preuda-razonamiento-completo): si las
 // diferencias no son iguales, a veces lo son las diferencias de las diferencias (como en los cuadrados). Se arrastra el
@@ -5088,6 +5044,33 @@ GAMES['pinta-personas'] = (() => {
   });
 })();
 ;
+//#archivo js/games/lectura-explicita-escena.js
+// Ejercicios de lectura sobre la hoja · mundo 3, «Información explícita» (spec 2026-11-24-lectura-explora). Van por datos.
+{
+  const { esc, completo, zona, zonas, regla } = HOJA;
+  // Paráfrasis: la perilla recorre palabras que miden hasta que la oración dice lo mismo que el texto.
+  regla('ajusta-alcance', { tras: p => completo(p.docs || p.doc, p.luz) });
+  // La palabra tachada se cambia por otra que dice lo mismo en esa oración.
+  zonas('cambia-palabra', {
+    rot: (p, i) => `«${p.frases[i][2]}»`,
+    escena: p => `<div class="hj-pares">${p.frases.map(([n, a, w, b], i) => `<p><small>párrafo ${n}</small>${esc(a)}<s>${esc(w)}</s> ${zona(i, '¿…?', 'en-linea', `en vez de ${w}`)}${esc(b)}</p>`).join('')}</div>${completo(p.docs || p.doc)}`,
+    ayuda: 'Pon cada ficha en vez de la palabra tachada.',
+  });
+}
+;
+//#archivo js/games/lectura-argumento-escena.js
+// Ejercicios de lectura sobre la hoja · balanza de una tesis (spec 2026-11-24-lectura-explora). Va por datos.
+{
+  const { esc, completo, zona, zonas } = HOJA;
+  // La tesis está en el fiel: lo que se pone a cada lado solo pesa por cuánto hay (no dice si va bien).
+  zonas('balanza-tesis', {
+    varias: true, rot: (p, i) => ['la apoya', 'la debilita', 'no pesa'][i],
+    escena: p => `<div class="hj-balanza"><p class="hj-tesis"><small>la tesis</small>${esc(p.tesis)}</p><div class="hj-brazo"></div><div class="hj-platos"><div><small>la apoya</small>${zona(0, '', '', 'la apoya')}</div><div><small>la debilita</small>${zona(1, '', '', 'la debilita')}</div></div></div><div class="hj-suelo"><small>no pesa</small>${zona(2, '', '', 'no pesa')}</div>${p.doc?.paras ? completo(p.docs || p.doc) : ''}`,
+    vivo(root, p, s) { const n = z => s.en.filter(x => x === z).length; root.querySelector('.hj-balanza').style.setProperty('--g', Math.max(-2, Math.min(2, n(1) - n(0)))); },
+    ayuda: 'Supón que cada dato es cierto y llévalo a su plato.',
+  });
+}
+;
 //#archivo js/games/lectura-oracion-escena.js
 // Ejercicios de «La Oración y sus Signos» (mundo pu-oracion, Preuniversitario): quién hace qué, dónde termina una idea y las
 // palabras que voltean la frase. Armazones de hoja-kit.js y tres escenas propias sobre XG.juego (interruptor-no, mueve-coma,
@@ -5401,31 +5384,6 @@ GAMES['corta-igual'] = (() => {
   });
   game.setN = (G, x) => { const n = Math.max(1, Math.min(MAXN, Math.round(1 + (x - 26) / (G.W - 52) * (MAXN - 1)))); if (n !== G.s.n || !G.touched[G.cur]) { G.s.n = n; G.touch(); } };
   return Object.assign(game, { fits, lcm, text });
-})();
-;
-//#archivo js/games/geo-kit.js
-// Piezas de dibujo de los juegos de geometría del Preuniversitario UdeA (spec 2026-11-18-preuda-geometria). Va después
-// de kit.js. Los ángulos van en grados, en sentido antihorario desde la derecha, como en el cuaderno.
-const GEO = (() => {
-  const rad = d => d * Math.PI / 180;
-  // Punto a distancia r de (x, y) en la dirección d.
-  const at = (x, y, r, d) => [x + r * Math.cos(rad(d)), y - r * Math.sin(rad(d))];
-  // Dirección (0 a 360) en la que queda (x, y) visto desde (x0, y0).
-  const angOf = (x0, y0, x, y) => (Math.atan2(y0 - y, x - x0) * 180 / Math.PI + 360) % 360;
-  const snap = (v, s) => Math.round(v / s) * s;
-  // Sector de a0 a a1 (a0 < a1) con su medida escrita afuera: así se «ve» un ángulo.
-  function wedge(p, C, x, y, r, a0, a1, col, label, lr) {
-    if (a1 - a0 < 0.5) return;
-    const c = p.color(col); c.setAlpha(80);
-    p.noStroke(); p.fill(c); p.arc(x, y, 2 * r, 2 * r, -rad(a1), -rad(a0), p.PIE);
-    p.noFill(); p.stroke(col); p.strokeWeight(2); p.arc(x, y, 2 * r, 2 * r, -rad(a1), -rad(a0));
-    if (label != null) { const [lx, ly] = at(x, y, lr ?? r + 15, (a0 + a1) / 2); TK.label(p, C, String(label), lx, ly, col, 13, 64); }
-  }
-  // Recta que pasa por (x, y) con dirección d, de largo 2·len.
-  function line(p, x, y, len, d, col, w = 3) { const [a, b] = at(x, y, len, d), [c, e] = at(x, y, len, d + 180); p.stroke(col); p.strokeWeight(w); p.line(a, b, c, e); }
-  // Manija para arrastrar: un punto con aro.
-  function knob(p, C, x, y, col) { p.stroke(col); p.strokeWeight(3); p.fill(C.cream); p.circle(x, y, 22); }
-  return { rad, at, angOf, snap, wedge, line, knob };
 })();
 ;
 //#archivo js/games/tijera-angulos.js

@@ -6436,33 +6436,6 @@ for (const [k, v] of Object.entries(LC.JUEGOS)) GAMES[k] = v;
   toca('subraya-rasgo', { modo: 'subraya', claves: p => p.nums.flatMap(n => oraciones(p, n).map((_, i) => `${n}.${i}`)), texto: p => p.va.map(k => { const [n, i] = k.split('.'); return `«${oraciones(p, +n)[+i]}»`; }).join(' · '), escena: (p, T) => suya(p, T) + doc(p) });
 }
 ;
-//#archivo js/games/lectura-explicita-escena.js
-// Ejercicios de lectura sobre la hoja · mundo 3, «Información explícita» (spec 2026-11-24-lectura-explora). Van por datos.
-{
-  const { esc, completo, zona, zonas, regla } = HOJA;
-  // Paráfrasis: la perilla recorre palabras que miden hasta que la oración dice lo mismo que el texto.
-  regla('ajusta-alcance', { tras: p => completo(p.docs || p.doc, p.luz) });
-  // La palabra tachada se cambia por otra que dice lo mismo en esa oración.
-  zonas('cambia-palabra', {
-    rot: (p, i) => `«${p.frases[i][2]}»`,
-    escena: p => `<div class="hj-pares">${p.frases.map(([n, a, w, b], i) => `<p><small>párrafo ${n}</small>${esc(a)}<s>${esc(w)}</s> ${zona(i, '¿…?', 'en-linea', `en vez de ${w}`)}${esc(b)}</p>`).join('')}</div>${completo(p.docs || p.doc)}`,
-    ayuda: 'Pon cada ficha en vez de la palabra tachada.',
-  });
-}
-;
-//#archivo js/games/lectura-argumento-escena.js
-// Ejercicios de lectura sobre la hoja · balanza de una tesis (spec 2026-11-24-lectura-explora). Va por datos.
-{
-  const { esc, completo, zona, zonas } = HOJA;
-  // La tesis está en el fiel: lo que se pone a cada lado solo pesa por cuánto hay (no dice si va bien).
-  zonas('balanza-tesis', {
-    varias: true, rot: (p, i) => ['la apoya', 'la debilita', 'no pesa'][i],
-    escena: p => `<div class="hj-balanza"><p class="hj-tesis"><small>la tesis</small>${esc(p.tesis)}</p><div class="hj-brazo"></div><div class="hj-platos"><div><small>la apoya</small>${zona(0, '', '', 'la apoya')}</div><div><small>la debilita</small>${zona(1, '', '', 'la debilita')}</div></div></div><div class="hj-suelo"><small>no pesa</small>${zona(2, '', '', 'no pesa')}</div>${p.doc?.paras ? completo(p.docs || p.doc) : ''}`,
-    vivo(root, p, s) { const n = z => s.en.filter(x => x === z).length; root.querySelector('.hj-balanza').style.setProperty('--g', Math.max(-2, Math.min(2, n(1) - n(0)))); },
-    ayuda: 'Supón que cada dato es cierto y llévalo a su plato.',
-  });
-}
-;
 //#archivo js/games/icf-modales-escena.js
 // Preicfes · Inglés · mundo «Advice, Rules and If» (spec 2026-12-01-preicfes-en-modales): consejo y obligación, condición y
 // resultado, y voz pasiva. Se mueve un medidor, se encienden causas, se escoge un camino, se abren puertas o se arrastran
@@ -6812,6 +6785,31 @@ const MD = (() => {
     'pasos-despeje': (K, p, v, f) => [0, 1, 2].map(i => crece(K, [282, 30 + i * 50], [282, 66 + i * 50], paso(f, i, 3), 'la gr')).join(''),
     'ciclo-ultima': (K, p, v, f) => [0, 1, 2, 3].map(i => { const q = paso(f, i, 4), a = 28 + i * 56; return q > 0 && q < 1 ? K.t(mezcla(a, a + 56, q), 58 - 14 * Math.sin(Math.PI * q), '× 2', 's ta') : ''; }).join(''),
   };
+})();
+;
+//#archivo js/games/geo-kit.js
+// Piezas de dibujo de los juegos de geometría del Preuniversitario UdeA (spec 2026-11-18-preuda-geometria). Va después
+// de kit.js. Los ángulos van en grados, en sentido antihorario desde la derecha, como en el cuaderno.
+const GEO = (() => {
+  const rad = d => d * Math.PI / 180;
+  // Punto a distancia r de (x, y) en la dirección d.
+  const at = (x, y, r, d) => [x + r * Math.cos(rad(d)), y - r * Math.sin(rad(d))];
+  // Dirección (0 a 360) en la que queda (x, y) visto desde (x0, y0).
+  const angOf = (x0, y0, x, y) => (Math.atan2(y0 - y, x - x0) * 180 / Math.PI + 360) % 360;
+  const snap = (v, s) => Math.round(v / s) * s;
+  // Sector de a0 a a1 (a0 < a1) con su medida escrita afuera: así se «ve» un ángulo.
+  function wedge(p, C, x, y, r, a0, a1, col, label, lr) {
+    if (a1 - a0 < 0.5) return;
+    const c = p.color(col); c.setAlpha(80);
+    p.noStroke(); p.fill(c); p.arc(x, y, 2 * r, 2 * r, -rad(a1), -rad(a0), p.PIE);
+    p.noFill(); p.stroke(col); p.strokeWeight(2); p.arc(x, y, 2 * r, 2 * r, -rad(a1), -rad(a0));
+    if (label != null) { const [lx, ly] = at(x, y, lr ?? r + 15, (a0 + a1) / 2); TK.label(p, C, String(label), lx, ly, col, 13, 64); }
+  }
+  // Recta que pasa por (x, y) con dirección d, de largo 2·len.
+  function line(p, x, y, len, d, col, w = 3) { const [a, b] = at(x, y, len, d), [c, e] = at(x, y, len, d + 180); p.stroke(col); p.strokeWeight(w); p.line(a, b, c, e); }
+  // Manija para arrastrar: un punto con aro.
+  function knob(p, C, x, y, col) { p.stroke(col); p.strokeWeight(3); p.fill(C.cream); p.circle(x, y, 22); }
+  return { rad, at, angOf, snap, wedge, line, knob };
 })();
 ;
 //#archivo js/games/ari-kit.js

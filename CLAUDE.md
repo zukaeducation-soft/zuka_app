@@ -248,6 +248,19 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `lc-titular`, `lc-balanza`, `lc-voces`, `lc-ordena`, `lc-detective`, `lc-tijera`, `lc-lupa`, `lc-esquema`; sin avisos en vivo),
   estilos `css/lectura-viva.css`, personas de los cómics con `DIB.persona` (`pc: 3` es canoso), muestras `tests/lc-muestras.js`,
   galería `tests/robot-lc.js`. Evaluación: una A–D por lección y dos `lc-`; gimnasio en `js/gimnasio-icf-lc-<mundo>.js`.
+- **Sociales del Preicfes con mapas reales, líneas de tiempo y escenas** (pedido del 2026-12-03, hecho el 2026-12-06; spec
+  `2026-12-06-sociales-mapas`, pruebas `tests/sc-viva.test.js` con `SC=<mundo>`, `tests/sc-mapa.test.js` y `tests/sc-kit.test.js`):
+  mapas guardados en la app con datos libres (`tools/sc-geo.py` → `js/games/sc-geo.js` `SC_GEO`, generado: 33 departamentos reales,
+  ríos, capitales, vecinos y 221 países en Equal Earth; relieve y altura en `brand/mapas/*.webp`, fuentes en `brand/mapas/FUENTES.md`).
+  Kit de mapas `js/games/sc-mapa-kit.js` (`SCM.carta`, juegos `sc-ubica`, `sc-pinta`, `sc-ruta`, `sc-tematico`; estilos
+  `css/sociales-mapas.css`) y kit `js/games/sc-kit.js` (**`SOC`**, no `SC`; juegos `sc-linea`, `sc-causa`, `sc-red`, `sc-poder`,
+  `sc-puerta`, `sc-actores`, `sc-fuente`, `sc-mercado`, `sc-grafica`, `sc-urna`, `sc-camino`; iconos `SOC.ICONOS`; estilos
+  `css/sociales.css`); muestras `tests/sc-mapa-muestras.js` y `tests/sc-muestras.js`, galerías `tests/robot-sc-mapa.js` y
+  `tests/robot-sc.js`. Paso de Explora **`territorio`** (`js/explora-territorio.js`, `terrHaz`): un mapa real por momentos (encender,
+  acercar, rutas, marcas) y, con `meta`, «Tu turno» de tocar el mapa; las explicaciones de historia y mapas lo usan. Cada lección: 7
+  juegos `sc-` distintos; evaluación con una A–D y dos `sc-` por lección más las A–D viejas de `js/courses/preicfes-sc-repaso.js`;
+  gimnasio en `js/gimnasio-icf-sc-<mundo>.js`. En el navegador, para probar, quitar `#landing` del todo (ocultarlo deja `#overlay`
+  inerte por `tapa.js`).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

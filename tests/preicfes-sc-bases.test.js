@@ -44,14 +44,13 @@ test('los «Tu turno» dibujados se pueden cumplir y no nacen cumplidos (la marc
   }
 });
 
-test('el mapa: la Amazonía es dentro del país y al sur; el barco no se queda sobre Ecuador', () => {
-  const ps = EXPLORA['icf-sc-bases-2'].pasos.filter(q => q.tipo === 'dibujo' && q.cumple);
-  const amz = ps.find(q => /Amazonía/.test(q.texto)), barco = ps.find(q => /barco/.test(q.texto));
-  assert.equal(amz.cumple({ x: 172, y: 194 }), false, 'un punto en Perú');
-  assert.equal(amz.cumple({ x: 230, y: 140 }), true, 'el Guainía también es Amazonía');
-  assert.equal(amz.cumple({ x: 166, y: 104 }), false, 'Bogotá no');
-  assert.equal(barco.cumple({ x: 100, y: 170 }), false, 'sobre la placa de Ecuador');
-  assert.equal(barco.cumple({ x: 80, y: 120 }), true);
+test('el mapa real: los «Tu turno» de territorio piden lugares que existen y la Amazonía con Brasil es la correcta', () => {
+  const SC_GEO = get(ctx, 'SC_GEO'), ps = EXPLORA['icf-sc-bases-2'].pasos.filter(q => q.tipo === 'territorio');
+  assert.ok(ps.length >= 2, 'al menos dos «Tu turno» sobre el mapa');
+  for (const p of ps) for (const id of p.meta) assert.ok(XP.territorio.ok({ sel: p.meta }, p) && JSON.stringify(SC_GEO).includes(`"${id}"`), `${id} no está en el mapa`);
+  const brasil = ps.find(q => /Brasil/.test(q.texto));
+  assert.equal([...brasil.meta].sort().join(), 'CO-AMA,CO-GUA,CO-VAU');
+  assert.equal(XP.territorio.ok({ sel: ['CO-AMA', 'CO-CAQ'] }, brasil), false);
 });
 
 test('la ruta sigue: la base empieza desde cero y Constitución y Estado la recuerda', () => {
@@ -65,16 +64,23 @@ test('las cuentas del tiempo y del mapa que piden los ejercicios', () => {
   for (const [a, s] of [[1556, 16], [1810, 19], [1930, 20], [1991, 20], [1700, 17], [1701, 18], [2001, 21], [1926, 20]]) assert.equal(siglo(a), s, `${a}`);
   assert.equal(1819 - 1810, 9);
   assert.equal(1991 - 1886, 105);
-  const l2 = U.lessons[1], esc = todo(l2).find(e => e.game === 'ajusta-alcance');
-  assert.equal(esc.params.filas[0].topes[esc.params.filas[0].va], '150 km');
-  assert.equal(esc.params.filas[1].topes[esc.params.filas[1].va], '200 km');
+  const l1 = U.lessons[0], l2 = U.lessons[1];
+  const fuente = l1.ex.find(e => e.game === 'sc-fuente').params;
+  assert.equal(fuente.answer.join(), `siglo ${'XIX'},década de 1850,${1886 - 1851} años`);
+  const pinta = l1.ex.find(e => e.game === 'sc-pinta').params, sig = { 'siglo XVIII': 18, 'siglo XIX': 19, 'siglo XX': 20 };
+  for (const [a, pa] of [[1776, 'USA'], [1810, 'COL'], [1903, 'PAN'], [1981, 'BLZ']]) assert.equal(sig[pinta.meta[pa]], siglo(a), pa);
+  const dist = l2.ex.find(e => e.game === 'sc-grafica').params;
+  assert.equal(dist.series[0].valores[dist.etiquetas.indexOf('Barranquilla')] / 100, 7);
 });
 
-test('la evaluación usa otro texto, con tres preguntas A–D por lección y las respuestas repartidas', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id), ev = U.exam.items;
-  assert.equal(new Set(textos).size, 3);
-  assert.equal(ev.length, 9);
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  for (let k = 0; k < 4; k++) assert.ok(ev.filter(it => it.ex.params.answer === k).length <= 3, `demasiadas en la ${'ABCD'[k]}`);
+test('la evaluación usa otro texto: por lección preguntas A–D y dos juegos del mundo', () => {
+  const ev = U.exam.items;
+  for (const id of IDS) {
+    const its = ev.filter(it => it.lesson === id);
+    assert.ok(its.filter(it => it.ex.game === 'pregunta-examen').length >= 1, id);   // más las A–D conservadas (preicfes-sc-repaso.js)
+    assert.ok(its.filter(it => /^sc-/.test(it.ex.game)).length >= 2, id);
+  }
+  const preg = ev.filter(it => it.ex.game === 'pregunta-examen');
+  assert.ok(preg.every(it => it.ex.params.doc.id === 'icf-feria-siglo'));
+  assert.ok(new Set(preg.map(it => it.ex.params.answer)).size >= 2, 'las respuestas no van todas en la misma letra');
 });

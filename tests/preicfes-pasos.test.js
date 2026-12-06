@@ -47,7 +47,9 @@ for (const b of Object.keys(T)) {
       const dibs = L.pasos.filter(q => q.tipo === 'dibujo' || q.escena === 'dibujo');
       if (FOTO.includes(b)) {
         const fotos = dibs.filter(p => /class="xlab"/.test(D(p)({ ...V(p), ...((p.momentos || [])[0] || {}).v }, XPK)));
-        assert.ok(fotos.length >= 1, 'sin ilustración realista');
+        // El mapa real (paso territorio, spec 2026-12-06-sociales-mapas) también es una ilustración realista.
+        const terr = L.pasos.some(p => p.tipo === 'territorio' || p.escena === 'territorio');
+        assert.ok(fotos.length >= 1 || terr, 'sin ilustración realista');
       }
       for (const p of dibs) {
         for (const m of p.momentos || [{ v: {} }]) assert.ok(!/NaN|undefined/.test(D(p)({ ...V(p), ...m.v }, XPK)), `dibujo con huecos: ${p.texto}`);

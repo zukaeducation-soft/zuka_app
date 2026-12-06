@@ -44,11 +44,14 @@ test('la ruta sigue: Constitución → Derechos → Participación', () => {
   assert.equal(EXPLORA['icf-sc-participacion-1'].amplia.conecta, 'icf-sc-ciudadania-2');
 });
 
-test('la evaluación usa otro texto, con tres preguntas A–D por lección y las respuestas repartidas', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id), ev = U.exam.items;
-  assert.equal(new Set(textos).size, 3);
-  assert.equal(ev.length, 9);
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  for (let k = 0; k < 4; k++) assert.ok(ev.filter(it => it.ex.params.answer === k).length <= 3, `demasiadas en la ${'ABCD'[k]}`);
+test('la evaluación usa otro texto: por lección preguntas A–D y dos juegos del mundo', () => {
+  const ev = U.exam.items;
+  for (const id of IDS) {
+    const its = ev.filter(it => it.lesson === id);
+    assert.ok(its.filter(it => it.ex.game === 'pregunta-examen').length >= 1, id);   // más las A–D conservadas (preicfes-sc-repaso.js)
+    assert.ok(its.filter(it => /^sc-/.test(it.ex.game)).length >= 2, id);
+  }
+  const preg = ev.filter(it => it.ex.game === 'pregunta-examen');
+  assert.ok(preg.every(it => it.ex.params.doc.id === 'icf-jornada-documentos'));
+  assert.ok(new Set(preg.map(it => it.ex.params.answer)).size >= 2, 'las respuestas no van todas en la misma letra');
 });
