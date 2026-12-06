@@ -120,9 +120,9 @@
       xpMira('hoja', 'Entre las **altas cortes**, tres conviene conocer primero: cada una decide un tipo de caso.', { paras: [['Corte Constitucional:', 'cuida la Constitución y revisa tutelas.'], ['Corte Suprema de Justicia:', 'la más alta en lo penal, lo civil y lo laboral.'], ['Consejo de Estado:', 'demandas contra decisiones de las autoridades.']] }, [
         ['Si una ley parece ir contra la Constitución, decide la Corte Constitucional.', { luz: [0, 1], nota: { 0: 'la Constitución' } }],
         ['Un delito, un contrato o un despido pueden llegar, al final, a la Corte Suprema.', { luz: [2, 3], nota: { 1: 'justicia ordinaria' } }],
-        ['Si alguien demanda una decisión de una autoridad, decide el Consejo de Estado.', { luz: [4, 5], nota: { 2: 'el Estado es parte' } }],
+        ['Una demanda contra una autoridad empieza en un juzgado administrativo y puede llegar al Consejo de Estado.', { luz: [4, 5], nota: { 2: 'el Estado es parte' } }],
         ['Pregúntate de qué se trata el caso antes de pensar en la corte.', {}],
-      ], 'Constitucional: la Constitución. Suprema: lo penal, civil y laboral. Consejo de Estado: demandas contra las autoridades.'),
+      ], 'Constitucional: la Constitución. Suprema: lo penal, civil y laboral. Consejo de Estado: cabeza de las demandas contra las autoridades.'),
       xpHaz('hoja', 'Pon al margen qué alta corte decide cada caso.', { modo: 'margen', rotulos: ['Consejo de Estado', 'Corte Constitucional', 'Corte Suprema de Justicia'], meta: [1, 2, 0], paras: [['Una ley parece ir contra la Constitución.'], ['Un caso de un robo llega a la corte más alta de lo penal.'], ['Alguien demanda una decisión de una gobernación.']], pista: 'Primero mira de qué trata el caso: la Constitución, un delito o una decisión del Estado.' }, 'La ley dudosa va a la Corte Constitucional, el robo a la Corte Suprema y la demanda contra la gobernación al Consejo de Estado.')],
     ['Las elecciones y los documentos',
       xpMira('dibujo', 'Para que el voto sea confiable existe la **organización electoral**: la Registraduría y el Consejo Nacional Electoral.', { dib: ventanilla, v: VV({}), alto: 210 }, [

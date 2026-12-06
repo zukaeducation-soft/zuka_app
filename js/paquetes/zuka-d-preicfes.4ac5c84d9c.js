@@ -2193,7 +2193,7 @@ PI_MUNDOS.push((() => {
   // ------------------------------------------------------------------------- 2 · el Estado completo: niveles, cortes y Registraduría
   const l2 = leccion('icf-sc-ciudadania-2', 'El Estado completo: niveles, cortes y Registraduría', guion(
     ['Tres niveles', 'Nacional: presidente y Congreso (leyes). Departamental: gobernador y asamblea (ordenanzas). Municipal: alcalde y concejo (acuerdos).'],
-    ['Las altas cortes', 'Entre las altas cortes, la **Corte Constitucional** cuida la Constitución; la **Corte Suprema** es la más alta en lo penal, civil y laboral; el **Consejo de Estado** decide demandas contra decisiones de las autoridades.'],
+    ['Las altas cortes', 'Entre las altas cortes, la **Corte Constitucional** cuida la Constitución; la **Corte Suprema** es la más alta en lo penal, civil y laboral; el **Consejo de Estado** es la cabeza de la justicia que decide las demandas contra las autoridades (casi siempre empiezan en juzgados y tribunales administrativos y pueden llegar a él).'],
     ['Las elecciones', 'La **Registraduría** organiza las elecciones y expide la tarjeta de identidad y la cédula; el **Consejo Nacional Electoral** vigila a los partidos y las campañas.'],
     ['A quién acudir', 'Cada asunto tiene su lugar: lo del municipio, a la alcaldía; lo del departamento, a la gobernación; una ley contra la Constitución, a la Corte Constitucional.']), [
     x('sc-poder', 'Lleva cada autoridad o norma a su nivel del Estado.', { modo: 'niveles', fichas: [
@@ -2214,7 +2214,7 @@ PI_MUNDOS.push((() => {
         { nombre: 'Un senador', t: 'Es investigado y juzgado por un delito.', p: 1, persona: { pelo: 'canas', ropa: 'a', gafas: true } },
         { nombre: 'Doña Blanca', t: 'Su tutela por un tratamiento médico es escogida para revisión.', p: 0, persona: { pelo: 'canas', ropa: 't', piel: 1 } },
         { nombre: 'Un trabajador', t: 'Lleva hasta la última instancia su pleito por un despido.', p: 1, persona: { pelo: 'corto', ropa: 'p', piel: 2 } }] },
-      'Las leyes contra la Constitución y la revisión de tutelas van a la Corte Constitucional; los delitos de los congresistas y los pleitos laborales, a la Corte Suprema; la demanda contra una alcaldía, al Consejo de Estado.',
+      'Las leyes contra la Constitución y la revisión de tutelas van a la Corte Constitucional; los delitos de los congresistas y los pleitos laborales, a la Corte Suprema; la demanda contra una alcaldía, a la justicia administrativa, que encabeza el Consejo de Estado.',
       'Mira de qué trata cada caso: la Constitución, un delito o un pleito entre personas, o una decisión de una autoridad.'),
     x('sc-fuente', 'Un afiche de la organización electoral. ¿Qué prueba y qué no?', { modo: 'prueba',
       fuente: { tipo: 'afiche', titulo: 'Tu cédula, tu voz', ficha: { autor: 'Registraduría Nacional del Estado Civil', fecha: '2026', lugar: 'Colombia' },
@@ -2345,7 +2345,7 @@ PI_MUNDOS.push((() => {
         casos: [{ nombre: 'La comunidad', t: 'Demanda la decisión de la gobernación que negó el arreglo de la vía.', p: 2, persona: { pelo: 'largo', ropa: 't', piel: 2 } },
           { nombre: 'Un líder', t: 'Pide que se revise una tutela sobre la lengua en la escuela.', p: 0, persona: { pelo: 'corto', ropa: 'c', piel: 2 } },
           { nombre: 'Un comerciante', t: 'Lleva hasta la última instancia un pleito civil por la venta de un terreno.', p: 1, persona: { pelo: 'canas', ropa: 'a' } }] },
-        'La demanda contra la gobernación va al Consejo de Estado; la revisión de tutelas, a la Corte Constitucional; el pleito civil, a la Corte Suprema.',
+        'La demanda contra la gobernación va a la justicia administrativa, cuya cabeza es el Consejo de Estado; la revisión de tutelas, a la Corte Constitucional; el pleito civil, a la Corte Suprema.',
         'Pregúntate si el problema es con una autoridad, con la Constitución o entre particulares.')],
     ['icf-sc-ciudadania-3', 'Antes de un proyecto que afecte a un grupo étnico en su territorio, hay consulta previa.',
       Q('Si una empresa quisiera abrir una mina en el resguardo, primero tendría que:', ['avisarle a la Registraduría', 'hacer una consulta previa con la comunidad', 'comprar el territorio', 'pedirle permiso solo al alcalde'], 1,
@@ -2363,7 +2363,7 @@ PI_MUNDOS.push((() => {
       x('sc-ubica', 'Otros pueblos de Colombia. Suelta cada uno donde vive la mayor parte de su gente. Una ficha no es de Colombia.', { base: 'colombia',
         fichas: [{ t: 'Pueblo arhuaco, Sierra Nevada', a: 'CO-CES' }, { t: 'Pueblo kamëntsá, valle de Sibundoy', a: 'CO-PUT' }, { t: 'Pueblo sikuani, llanuras del oriente', a: 'CO-VID' }, { t: 'Pueblo zenú, sabanas del Caribe', a: 'CO-COR' }],
         extra: [{ t: 'Pueblo aymara, lago Titicaca' }] },
-        'Los arhuacos tienen su centro en Nabusímake (Cesar), en la Sierra Nevada; los kamëntsá, en el valle de Sibundoy (Putumayo); los sikuani, en el Vichada; y los zenúes, en Córdoba. Los aymaras viven en Bolivia y Perú.',
+        'Los arhuacos tienen su centro en Nabusímake (Cesar), en la Sierra Nevada; los kamëntsá, en el valle de Sibundoy (Putumayo); los sikuani, en el Vichada; y los zenúes, en las sabanas de Córdoba y Sucre (aquí se ubican en Córdoba, donde está su resguardo mayor). Los aymaras viven en Bolivia y Perú.',
         'Usa la pista de paisaje de cada ficha: sierra, valle andino al sur, llanos o sabanas.')],
   ]);
 })());
@@ -6748,7 +6748,7 @@ PI_MUNDOS.push((() => {
         { nombre: 'La alcaldesa', t: 'Quiere cerrar un parque, pero no puede porque ninguna norma se lo permite.', p: 0, persona: { pelo: 'largo', ropa: 'a', gafas: true } },
         { nombre: 'Doña Fanny', t: 'Recibe un subsidio para que su nieto no deje el colegio por falta de transporte.', p: 1, persona: { pelo: 'canas', ropa: 't', cara: 'feliz' } },
         { nombre: 'El presidente', t: 'Una ley que él impulsó se cae porque la Corte Constitucional dice que viola la Constitución.', p: 2, persona: { pelo: 'corto', ropa: 'a' } },
-        { nombre: 'Un policía', t: 'No puede entrar a una casa sin una orden escrita de un juez.', p: 0, persona: { pelo: 'corto', ropa: 'p', piel: 1 } },
+        { nombre: 'Un policía', t: 'No puede entrar a una casa sin orden de un juez, salvo casos como sorprender un delito.', p: 0, persona: { pelo: 'corto', ropa: 'p', piel: 1 } },
         { nombre: 'Andrés', t: 'Vive en una vereda donde el Estado lleva agua potable y una escuela gratuita.', p: 1, persona: { pelo: 'corto', ropa: 'c', piel: 2 } }] },
       'Cuando la autoridad solo puede hacer lo que la norma permite, es Estado de derecho; cuando el Estado garantiza transporte, agua o escuela, es Estado social; cuando una rama frena a otra, es separación de poderes.',
       'Para cada caso pregúntate: ¿alguien obedece una regla, el Estado da algo para vivir dignamente o un poder frena a otro?'),

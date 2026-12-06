@@ -112,10 +112,9 @@ Sigue dudoso:
   - censo de 1985 por edades;
   - Palenque reconocido en 1713;
   - Nariño imprime los Derechos en 1793 (otras fuentes dicen 1794).
-- Simplificaciones:
-  - el Consejo de Estado aparece como el lugar donde se demanda a las autoridades;
-  - el pueblo zenú solo en Córdoba (también vive en Sucre);
-  - «la policía no entra sin orden judicial», que tiene excepciones como la flagrancia.
+- Las tres simplificaciones jurídicas se corrigieron el mismo día: las demandas contra las autoridades empiezan en la justicia
+  administrativa y pueden llegar al Consejo de Estado; los zenúes viven en Córdoba y Sucre; la policía puede entrar sin orden en
+  casos como la flagrancia.
 - Las cartas, periódicos y volantes de época son recreaciones, y lo dicen.
 - Regiones naturales por departamento aproximadas (solo el Chocó cuenta como Pacífica).
 - Faltan ríos que Natural Earth no trae (Guaviare, Sinú, San Jorge, Arauca).

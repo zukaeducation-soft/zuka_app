@@ -20,7 +20,7 @@ PI_MUNDOS.push((() => {
         { nombre: 'La alcaldesa', t: 'Quiere cerrar un parque, pero no puede porque ninguna norma se lo permite.', p: 0, persona: { pelo: 'largo', ropa: 'a', gafas: true } },
         { nombre: 'Doña Fanny', t: 'Recibe un subsidio para que su nieto no deje el colegio por falta de transporte.', p: 1, persona: { pelo: 'canas', ropa: 't', cara: 'feliz' } },
         { nombre: 'El presidente', t: 'Una ley que él impulsó se cae porque la Corte Constitucional dice que viola la Constitución.', p: 2, persona: { pelo: 'corto', ropa: 'a' } },
-        { nombre: 'Un policía', t: 'No puede entrar a una casa sin una orden escrita de un juez.', p: 0, persona: { pelo: 'corto', ropa: 'p', piel: 1 } },
+        { nombre: 'Un policía', t: 'No puede entrar a una casa sin orden de un juez, salvo casos como sorprender un delito.', p: 0, persona: { pelo: 'corto', ropa: 'p', piel: 1 } },
         { nombre: 'Andrés', t: 'Vive en una vereda donde el Estado lleva agua potable y una escuela gratuita.', p: 1, persona: { pelo: 'corto', ropa: 'c', piel: 2 } }] },
       'Cuando la autoridad solo puede hacer lo que la norma permite, es Estado de derecho; cuando el Estado garantiza transporte, agua o escuela, es Estado social; cuando una rama frena a otra, es separación de poderes.',
       'Para cada caso pregúntate: ¿alguien obedece una regla, el Estado da algo para vivir dignamente o un poder frena a otro?'),
