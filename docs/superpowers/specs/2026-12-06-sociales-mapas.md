@@ -81,12 +81,42 @@ docentes sigue con 81 de Sociales). Los 24 retos del gimnasio, en `js/gimnasio-i
 `SOC` (no `SC`: ese nombre ya lo usa `js/viz.js`); iconos en `SOC.ICONOS`. `sc-puerta` y `sc-poder` aceptan `ayuda`, `aviso` y
 `lema` para no hablar siempre de «mecanismos» o de «el poder público».
 
-Dudoso o pendiente:
-- Datos redondeados o de memoria que conviene que revise un docente: porcentajes étnicos del censo 2018 (con su polémica de
-  subconteo), participación electoral, inflación 2013–2018, pobreza, deforestación del IDEAM, exportaciones, clases de los mapas
-  temáticos (densidad, población indígena, pobreza multidimensional, café, oro de aluvión), lista de consultas populares,
-  coordenadas aproximadas (Marquetalia, Bojayá, Puente Real, Armero), cifras de muertos de las bananeras según cada fuente y de la
-  Violencia, curules agrupadas de la Asamblea de 1991. Las cartas, periódicos y volantes de época son recreaciones y lo dicen.
+Verificación de datos (2026-12-06, cuatro revisores, uno por cada tres mundos): unas 30 correcciones. Las principales:
+- Plazos y normas:
+  - el derecho de petición para pedir documentos o información tiene 10 días hábiles, no 15 (Ley 1755 de 2015, art. 14);
+  - las hidroeléctricas pagan transferencias a los municipios, no regalías (Ley 99 de 1993, art. 45);
+  - un parque se reemplaza por otro de características iguales o mejores (Decreto 1504 de 1998).
+- Pobreza:
+  - el mapa departamental de pobreza multidimensional quedó con las cifras del DANE (ECV 2018);
+  - la pobreza monetaria de 2023 quedó en 34,6 %, la cifra que revisó el DANE.
+- Mapas:
+  - Putumayo pasó a la clase de menos de 20 % de población indígena;
+  - el oro de aluvión se explota en 13 a 15 departamentos.
+- Historia:
+  - la Gran Colombia nació en Angostura (1819);
+  - el tratado Urrutia-Thomson se firmó en 1914 y se ratificó en 1921;
+  - Mandela fue arrestado en 1962;
+  - Galán fue el único candidato asesinado antes de la séptima papeleta;
+  - en Panamá en 1903, el ferrocarril no llevó a las tropas;
+  - el telegrama de las bananeras se envió horas después de los hechos;
+  - la Constitución de Rionegro no se votó popularmente;
+  - la educación quedó bajo la Iglesia por la Constitución de 1886 y el Concordato.
+
+Confirmados, entre otros: exportaciones de 2023, deforestación del IDEAM, clases de densidad, plebiscito de 2016, curules de 1991,
+consultas populares y umbrales de la Ley 1757, independencias de África y coordenadas.
+
+Sigue dudoso:
+- Datos confirmados solo de memoria, sin consultar la fuente en la sesión:
+  - inflación 2013–2018;
+  - pobreza monetaria 2018 y 2020;
+  - censo de 1985 por edades;
+  - Palenque reconocido en 1713;
+  - Nariño imprime los Derechos en 1793 (otras fuentes dicen 1794).
+- Simplificaciones:
+  - el Consejo de Estado aparece como el lugar donde se demanda a las autoridades;
+  - el pueblo zenú solo en Córdoba (también vive en Sucre);
+  - «la policía no entra sin orden judicial», que tiene excepciones como la flagrancia.
+- Las cartas, periódicos y volantes de época son recreaciones, y lo dicen.
 - Regiones naturales por departamento aproximadas (solo el Chocó cuenta como Pacífica).
 - Faltan ríos que Natural Earth no trae (Guaviare, Sinú, San Jorge, Arauca).
 - En el paso `territorio` con una `caja` pequeña, el primer cuadro sale un instante muy ampliado y luego se acomoda.

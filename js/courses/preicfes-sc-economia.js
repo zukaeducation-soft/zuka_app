@@ -66,11 +66,12 @@ PI_MUNDOS.push((() => {
   ]);
 
   // ── Lección 2 · Inflación, desempleo y pobreza ────────────────────────────────────────────────────────────────────────────
-  // Pobreza multidimensional del censo de 2018 (DANE), en clases aproximadas: 1 menos de 15 %, 2 de 15 a 25 %, 3 de 25 a 35 %,
-  // 4 de 35 a 50 %, 5 más de 50 %.
+  // Pobreza multidimensional por departamento en 2018 (DANE, Encuesta de Calidad de Vida 2018; total nacional 19,6 %), en clases:
+  // 1 menos de 15 %, 2 de 15 a 25 %, 3 de 25 a 35 %, 4 de 35 a 50 %, 5 más de 50 %.
   const IPM = {
-    'CO-DC': 1, 'CO-VAC': 1, 'CO-SAP': 1, 'CO-QUI': 1, 'CO-RIS': 1, 'CO-CAL': 1, 'CO-CUN': 1, 'CO-SAN': 2, 'CO-ANT': 2, 'CO-ATL': 2, 'CO-BOY': 2, 'CO-MET': 2, 'CO-TOL': 2, 'CO-HUI': 2, 'CO-CAS': 2, 'CO-NSA': 3, 'CO-ARA': 3, 'CO-BOL': 3, 'CO-CES': 3, 'CO-SUC': 3, 'CO-NAR': 3, 'CO-CAU': 3, 'CO-MAG': 3,
-    'CO-CAQ': 3, 'CO-COR': 4, 'CO-PUT': 4, 'CO-GUV': 4, 'CO-AMA': 4, 'CO-CHO': 4, 'CO-LAG': 5, 'CO-VAU': 5, 'CO-GUA': 5, 'CO-VID': 5,
+    'CO-DC': 1, 'CO-SAP': 1, 'CO-CUN': 1, 'CO-RIS': 1, 'CO-SAN': 1, 'CO-VAC': 1, 'CO-CAL': 2, 'CO-MET': 2, 'CO-QUI': 2, 'CO-BOY': 2, 'CO-ANT': 2, 'CO-CAS': 2, 'CO-HUI': 2, 'CO-ATL': 2, 'CO-TOL': 2,
+    'CO-PUT': 3, 'CO-CAU': 3, 'CO-CAQ': 3, 'CO-NSA': 3, 'CO-ARA': 3, 'CO-BOL': 3, 'CO-CES': 3, 'CO-GUV': 3, 'CO-NAR': 3, 'CO-AMA': 3,
+    'CO-COR': 4, 'CO-MAG': 4, 'CO-SUC': 4, 'CO-CHO': 4, 'CO-LAG': 5, 'CO-VID': 5, 'CO-VAU': 5, 'CO-GUA': 5,
   };
   const leyIPM = [{ t: 'menos de 15 %', k: 1 }, { t: '15 a 25 %', k: 2 }, { t: '25 a 35 %', k: 3 }, { t: '35 a 50 %', k: 4 }, { t: 'más de 50 %', k: 5 }];
   const l2 = leccion('icf-sc-economia-2', 'Inflación, desempleo y pobreza', guion(
@@ -115,7 +116,7 @@ PI_MUNDOS.push((() => {
       'El sueldo fijo alcanza para menos, los billetes guardados pierden, la deuda a tasa fija pesa menos y el banco central responde con la tasa.',
       'Piensa qué tiene cada uno —un sueldo, unos billetes, una deuda o una herramienta— y si su valor cambia con los precios.'),
     x('sc-tematico', 'Lee el mapa de la pobreza multidimensional por departamento y pon cada afirmación en su caja.',
-      { base: 'colombia', titulo: 'Pobreza multidimensional por departamento', fuente: 'DANE, censo de 2018 (clases aproximadas)', leyenda: leyIPM, datos: IPM,
+      { base: 'colombia', titulo: 'Pobreza multidimensional por departamento', fuente: 'DANE, Encuesta de Calidad de Vida 2018', leyenda: leyIPM, datos: IPM,
         afirma: [{ t: 'La Guajira está entre los departamentos con más pobreza multidimensional.', v: 'si' },
           { t: 'Bogotá tiene menos pobreza multidimensional que el Chocó.', v: 'si' },
           { t: 'En el oriente amazónico la pobreza es alta porque la gente no quiere trabajar.', v: 'no' },
@@ -242,7 +243,7 @@ PI_MUNDOS.push((() => {
     ['icf-sc-economia-2', 'Una gráfica de pobreza no muestra la desigualdad.',
       x('sc-grafica', 'Pobreza monetaria y multidimensional en Colombia. Pon cada afirmación en su bandeja.',
         { tipo: 'barras', titulo: 'Pobreza en Colombia (% de personas)', unidad: '%', etiquetas: ['2018', '2020', '2023'],
-          series: [{ nombre: 'Monetaria', valores: [34.7, 42.5, 33.0] }, { nombre: 'Multidimensional', valores: [19.6, 18.1, 12.1] }], fuente: 'DANE (cifras redondeadas)',
+          series: [{ nombre: 'Monetaria', valores: [34.7, 42.5, 34.6] }, { nombre: 'Multidimensional', valores: [19.6, 18.1, 12.1] }], fuente: 'DANE (cifras redondeadas; la monetaria de 2023, en su cifra revisada)',
           afirmaciones: [{ t: 'La pobreza monetaria era mayor en 2020 que en 2018.', v: 'apoya' },
             { t: 'En 2023 había más pobreza multidimensional que en 2018.', v: 'contradice' },
             { t: 'En 2023 el país era menos desigual que en 2018.', v: 'nodice' }] },

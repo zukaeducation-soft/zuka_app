@@ -60,8 +60,8 @@
           { t: 'Mandela, condenado a cadena perpetua', a: 1964, icono: 'casa' },
           { t: 'Levantamiento estudiantil de Soweto', a: 1976, icono: 'grupo' },
           { t: 'Mandela sale libre', a: 1990, icono: 'persona' }] },
-        'Ley en 1948, represión en Sharpeville (1960), Mandela preso desde 1964, estudiantes en Soweto (1976) y libertad en 1990, tras 27 años de cárcel.',
-        ['Mandela pasó 27 años preso: resta y cruza las dos fechas.', 'Soweto queda entre los dos hechos de Mandela.'], 'Cinco fechas, una lucha.'],
+        'Ley en 1948, represión en Sharpeville (1960), Mandela condenado en 1964 (estaba preso desde 1962), estudiantes en Soweto (1976) y libertad en 1990, tras 27 años de cárcel.',
+        ['Mandela fue arrestado en 1962 y estuvo 27 años preso: la condena llegó dos años después del arresto.', 'Soweto queda entre los dos hechos de Mandela.'], 'Cinco fechas, una lucha.'],
       ['Ley, resistencia y presión', 'Pregunta quién actúa: el gobierno, la gente de adentro o los países de afuera.', 'sc-puerta', 'Lleva cada hecho a su puerta.',
         { puertas: [{ t: 'Segregación por ley', sub: 'lo impone el gobierno' }, { t: 'Resistencia de adentro', sub: 'la gente se organiza' }, { t: 'Presión de afuera', sub: 'otros países actúan' }],
           casos: [

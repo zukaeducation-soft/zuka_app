@@ -10,7 +10,7 @@ PI_MUNDOS.push((() => {
     { nombre: 'Pescadora de Honda', rol: 'vive de lo que da el río', persona: { ropa: 't', pelo: 'largo', piel: 1 } },
     { nombre: 'Empresa de energía', rol: 'construye la represa', persona: { ropa: 'p', gafas: true } },
     { nombre: 'Campesino del Huila', rol: 'su finca queda donde irá el embalse', persona: { ropa: 'l', pelo: 'canas', cara: 'serio' } },
-    { nombre: 'Gobernación', rol: 'administra el departamento', persona: { ropa: 'a', pelo: 'corto', piel: 2 } },
+    { nombre: 'Alcaldía del municipio', rol: 'administra el municipio donde irá la obra', persona: { ropa: 'a', pelo: 'corto', piel: 2 } },
   ];
   const l1 = leccion('icf-sc-perspectivas-1', 'Actores de un conflicto', guion(
     ['Actores', 'En un conflicto hay varios actores: personas, grupos, empresas, autoridades.'],
@@ -22,8 +22,8 @@ PI_MUNDOS.push((() => {
         frases: [{ t: 'Si el río ya no crece como antes, el bocachico no sube y se acaba la subienda.', de: 0 },
           { t: 'La represa dará luz a miles de hogares y podremos vender energía.', de: 1 },
           { t: 'Esta tierra era de mi papá: con lo que me paguen no compro otra igual.', de: 2 },
-          { t: 'Las regalías alcanzarían para pavimentar las vías del sur del departamento.', de: 3 }] },
-      'Cada actor habla de lo que gana o pierde: la pesca, la venta de energía, la finca y las regalías. Eso es su interés, aunque todos hablen de la misma obra.',
+          { t: 'Lo que la represa le transfiera al municipio alcanzaría para pavimentar las vías.', de: 3 }] },
+      'Cada actor habla de lo que gana o pierde: la pesca, la venta de energía, la finca y las transferencias que paga la hidroeléctrica al municipio. Eso es su interés, aunque todos hablen de la misma obra.',
       'Lee el rol de cada persona y pregúntate qué gana o qué pierde con la represa.'),
     x('sc-fuente', 'Toca las dos frases del discurso que dicen el **interés** de los pescadores, no su posición.',
       { modo: 'toca', idea: 'Lo que de verdad necesitan los pescadores: su interés, no la consigna que gritan.',
@@ -68,17 +68,19 @@ PI_MUNDOS.push((() => {
           { t: 'El embalse inunda bosques y vegas del río', d: 2 },
           { t: 'Familias campesinas pierden las tierras que cultivaban', d: 0 },
           { t: 'Esas familias se van a vivir a otros pueblos', d: 1 },
-          { t: 'La empresa paga regalías al departamento', d: 0 },
+          { t: 'La empresa paga transferencias a los municipios de la zona', d: 0 },
           { t: 'Los afectados piden a las autoridades revisar la licencia ambiental', d: 3 }],
         aristas: [[0, 1], [1, 2], [1, 4]] },
-      'La inundación (ambiental) quita tierras (económica); perder la tierra obliga a irse (social) y lleva a reclamar ante las autoridades (política). Las regalías pasan al tiempo, pero no causan esos efectos.',
+      'La inundación (ambiental) quita tierras (económica); perder la tierra obliga a irse (social) y lleva a reclamar ante las autoridades (política). Las transferencias pasan al tiempo, pero no causan esos efectos.',
       'Empieza por lo que hace el agua y sigue qué le pasa a quien vivía allí. No todo efecto se une con otro.'),
   ]);
 
   // ── Lección 2 · Cosmovisiones y prejuicios ───────────────────────────────────────────────────────────────────────────────
-  const INDIGENA = { 'CO-VAU': 3, 'CO-GUA': 3, 'CO-VID': 3, 'CO-AMA': 3, 'CO-LAG': 2, 'CO-CAU': 2, 'CO-PUT': 2 };
+  const INDIGENA = { 'CO-VAU': 3, 'CO-GUA': 3, 'CO-VID': 3, 'CO-AMA': 3, 'CO-LAG': 2, 'CO-CAU': 2 };
+  // Censo 2018 (DANE, «Grupos étnicos», 2019): Vaupés 81,7 %, Guainía 74,9 %, Vichada 58,2 %, Amazonas 57,7 %, La Guajira 47,8 %,
+  // Cauca 24,8 %, Putumayo 17,9 %, Nariño 15,5 %, Chocó 15,0 %; los demás, menos.
   ['CO-ANT', 'CO-ARA', 'CO-ATL', 'CO-BOL', 'CO-BOY', 'CO-CAL', 'CO-CAQ', 'CO-CAS', 'CO-CES', 'CO-CHO', 'CO-COR', 'CO-CUN', 'CO-DC', 'CO-GUV', 'CO-HUI', 'CO-MAG',
-    'CO-MET', 'CO-NAR', 'CO-NSA', 'CO-QUI', 'CO-RIS', 'CO-SAN', 'CO-SAP', 'CO-SUC', 'CO-TOL', 'CO-VAC'].forEach(id => { INDIGENA[id] = 1; });
+    'CO-MET', 'CO-NAR', 'CO-NSA', 'CO-PUT', 'CO-QUI', 'CO-RIS', 'CO-SAN', 'CO-SAP', 'CO-SUC', 'CO-TOL', 'CO-VAC'].forEach(id => { INDIGENA[id] = 1; });
   const l2 = leccion('icf-sc-perspectivas-2', 'Cosmovisiones y prejuicios', guion(
     ['Cosmovisión', 'Es la manera de ver el mundo: fe, oficio, edad, experiencia.'],
     ['Prejuicio', 'Un juicio hecho antes de conocer y aplicado a todo un grupo.'],
@@ -102,7 +104,7 @@ PI_MUNDOS.push((() => {
     x('sc-linea', 'Colombia tardó en reconocer a todos como iguales. Ubica cada hecho en su año.',
       { modo: 'ubica', desde: 1840, hasta: 2000, tol: 3, hechos: [
         { t: 'Se aprueba la ley que abolió la esclavitud', a: 1851, icono: 'cadena' },
-        { t: 'Las mujeres votan por primera vez en el país', a: 1957, icono: 'urna' },
+        { t: 'Las mujeres votan por primera vez en unas votaciones nacionales', a: 1957, icono: 'urna' },
         { t: 'La nueva Constitución reconoce un país pluriétnico y multicultural', a: 1991, icono: 'libro' },
         { t: 'Una ley reconoce derechos a las comunidades negras', a: 1993, icono: 'balanza' }] },
       'La abolición se aprobó en 1851; las mujeres votaron por primera vez en el plebiscito de 1957; la Constitución de 1991 reconoció la diversidad y la Ley 70 de 1993, a las comunidades negras.',

@@ -99,7 +99,7 @@ PI_MUNDOS.push((() => {
         consecuencias: ['El Tratado de Versalles castiga duramente a Alemania (1919)', 'Caen los imperios austrohúngaro, otomano y ruso'],
         trampas: ['Se inaugura el canal de Panamá'] },
       'La rivalidad por colonias y las alianzas convirtieron un atentado en Sarajevo en una guerra mundial, que terminó con imperios caídos y una paz dura para Alemania. El canal abrió en agosto de 1914: misma fecha, otra historia.',
-      'El canal y la guerra empezaron el mismo mes: pregunta si uno tuvo que ver con el otro.'),
+      'El canal y la guerra empezaron casi al mismo tiempo: pregunta si uno tuvo que ver con el otro.'),
     x('sc-ubica', 'La Guerra Fría no fue fría en todas partes. Suelta cada hecho en su país. Uno no tiene lugar.',
       { base: 'mundo', fichas: [
         { t: 'Guerra con un batallón colombiano (1950–1953)', a: 'KOR' }, { t: 'Muro que partió una capital (1961)', a: 'DEU' }, { t: 'Crisis de los misiles (1962)', a: 'CUB' },

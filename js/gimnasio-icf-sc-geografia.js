@@ -48,10 +48,10 @@
       ['Lugares del agua', 'Antes de hablar de la represa, ubica otros lugares donde el agua y la gente se cruzan.', 'sc-ubica',
         'Arrastra cada lugar a su departamento. Una ficha no es de Colombia.', { base: 'colombia', fichas: [
           { t: 'Represa de Urrá, sobre el río Sinú', a: 'CO-COR' }, { t: 'Ciénaga Grande de Santa Marta', a: 'CO-MAG' },
-          { t: 'Páramo de Sumapaz, el más grande del mundo', a: 'CO-DC' }, { t: 'Desierto de la Tatacoa', a: 'CO-HUI' }],
+          { t: 'Localidad de Sumapaz, en el páramo más grande del mundo', a: 'CO-DC' }, { t: 'Desierto de la Tatacoa', a: 'CO-HUI' }],
           extra: [{ t: 'Represa de las Tres Gargantas' }] },
-        'Urrá está en Córdoba; la Ciénaga Grande, en el Magdalena; Sumapaz es zona rural de Bogotá; la Tatacoa, en el Huila. Tres Gargantas está en China.',
-        ['El Sinú corre por un departamento del Caribe al occidente del Magdalena.', 'El páramo más grande queda dentro del distrito de la capital.'],
+        'Urrá está en Córdoba; la Ciénaga Grande, en el Magdalena; la localidad de Sumapaz es zona rural de Bogotá (el páramo sigue hacia Cundinamarca, Meta y Huila); la Tatacoa, en el Huila. Tres Gargantas está en China.',
+        ['El Sinú corre por un departamento del Caribe al occidente del Magdalena.', 'Una localidad es una parte de un distrito: piensa en la capital.'],
         'El agua une lugares muy distintos: ciénagas, páramos, ríos y desiertos.'],
       ['Los efectos', 'La represa trae beneficios y costos. Ponlos en su lugar.', 'sc-red',
         'Ubica cada efecto en su dimensión y traza la única flecha de causa a efecto.', { problema: 'Una represa sobre un río del Caribe',

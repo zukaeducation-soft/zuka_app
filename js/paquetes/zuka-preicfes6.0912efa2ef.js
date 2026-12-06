@@ -3015,7 +3015,7 @@
             ['Las dos clases de tierra tienen algo en común: son de la comunidad, no de una persona.', { luz: [0, 1] }],
           ], 'Resguardo: tierra indígena común. Título colectivo: tierra común de comunidades negras. Consulta: antes.'),
           xpHaz('hoja', 'Pon al margen el derecho de cada caso.', { modo: 'margen', rotulos: ['consulta previa', 'resguardo', 'título colectivo'], meta: [0, 2, 1], paras: [['Los wayuu piden que los oigan antes de instalar molinos de viento en su tierra.'], ['En el Pacífico, cuarenta familias negras figuran juntas como dueñas de un terreno.'], ['Las tierras de los nasa en el Cauca son de toda la comunidad, no de cada familia.']], pista: 'Busca el «antes», y luego mira de qué pueblo es cada tierra.' },
-            'Escuchar antes es consulta; la tierra negra común es título colectivo; la emberá, resguardo.')],
+            'Escuchar antes es consulta; la tierra negra común es título colectivo; la nasa, resguardo.')],
         ['Paso a paso: desmentir sobre la consulta',
           xpMira('hoja', 'Para **desmentir**, busca la oración que habla de lo mismo y no puede ser cierta junto a la apuesta.', { letras: ['?', '1', '2', '3'], paras: [['«La consulta previa se hace cuando la obra ya terminó».'], ['La obra del puerto duraría varios años.'], ['Al grupo se le pregunta antes de decidir el proyecto.'], ['Muchas comunidades viven cerca del mar.']] }, [
             ['La apuesta pone la pregunta al final de la obra.', { luz: [0], nota: { 0: 'apuesta' } }],
@@ -3926,7 +3926,7 @@
           'Recuerda qué pensaba cada partido sobre la Iglesia y la educación.', 'Separar la escuela de la Iglesia era una idea liberal.')]],
       'El péndulo': [['Cómo se cambiaba una constitución',
         mira('En el siglo XIX, una constitución nueva casi siempre llegaba **después de una guerra**: la escribía el bando ganador.', [
-          '1885: los conservadores y los liberales moderados ganan una guerra civil.', 'Un consejo de delegados, uno o dos por estado, escribe la nueva constitución.', '1886: nace la República de Colombia, central y católica.', 'Esa constitución dura hasta 1991.'], [
+          '1885: los conservadores y los liberales moderados ganan una guerra civil.', 'Un consejo de delegados, dos por estado, escribe la nueva constitución.', '1886: nace la República de Colombia, central y católica.', 'Esa constitución dura hasta 1991.'], [
           ['En 1885 Rafael Núñez, apoyado por conservadores, ganó la guerra contra los liberales radicales.', L(0, 'guerra')],
           ['Núñez anunció que la constitución de Rionegro había dejado de existir.', L(0, 'fin de Rionegro')],
           ['No hubo elecciones para escribir la nueva: lo hizo un consejo de delegados elegido por los ganadores.', L(1, 'consejo')],
@@ -3942,12 +3942,12 @@
           idea: 'La Gran Colombia se partió en 1830 y Panamá se separó en 1903, tras una guerra y un tratado rechazado.',
           base: 'mundo', caja: ['COL', 'VEN', 'ECU', 'PAN'],
           momentos: [
-            { dice: '1821, Villa del Rosario: nace la Gran Colombia. Hoy serían cuatro países.', pinta: { COL: 'k1', VEN: 'k1', ECU: 'k1', PAN: 'k1' }, marcas: [{ lon: -72.47, lat: 7.83, t: 'Villa del Rosario', fecha: '1821', icono: 'bandera' }] },
+            { dice: '1821, Villa del Rosario: el Congreso da su constitución a la Gran Colombia. Hoy serían cuatro países.', pinta: { COL: 'k1', VEN: 'k1', ECU: 'k1', PAN: 'k1' }, marcas: [{ lon: -72.47, lat: 7.83, t: 'Villa del Rosario', fecha: '1821', icono: 'bandera' }] },
             { dice: '1830: Venezuela y Ecuador se separan. Bolívar muere ese diciembre en Santa Marta, enfermo y derrotado.', pinta: { VEN: 'k2', ECU: 'k2' }, marcas: [{ lon: -74.2, lat: 11.24, t: 'Santa Marta', fecha: 'dic 1830', icono: 'estrella' }] },
             { dice: 'Queda la Nueva Granada, con Panamá. En el siglo XIX cambia de nombre y de constitución varias veces.' },
             { dice: '1899 a 1902: la Guerra de los Mil Días deja decenas de miles de muertos y un Estado quebrado.', marcas: [{ lon: -73.2, lat: 7.12, t: 'Palonegro', fecha: '1900', icono: 'batalla' }] },
             { dice: '1903: el Senado rechaza el tratado del canal. El 3 de noviembre, Panamá se separa con apoyo de Estados Unidos.', pinta: { PAN: 'k3' }, marcas: [{ lon: -79.52, lat: 8.98, t: 'Panamá', fecha: '3 nov 1903', icono: 'bandera' }] },
-            { dice: 'La consecuencia: el canal abre en 1914 y Colombia recibe 25 millones de dólares por un tratado de 1921.', marcas: [{ lon: -79.92, lat: 9.25, t: 'canal', fecha: '1914', icono: 'barco' }] },
+            { dice: 'La consecuencia: el canal abre en 1914 y Colombia recibe 25 millones de dólares por un tratado ratificado en 1921.', marcas: [{ lon: -79.92, lat: 9.25, t: 'canal', fecha: '1914', icono: 'barco' }] },
           ] }),
         terrHaz({ texto: 'Toca el territorio que Colombia perdió en 1903.', idea: 'Panamá se separó en 1903; Venezuela y Ecuador ya se habían ido en 1830.',
           base: 'mundo', caja: ['COL', 'VEN', 'ECU', 'PAN'], meta: ['PAN'], pide: 'Busca el istmo por donde hoy pasan los barcos de un océano al otro.',
@@ -4276,13 +4276,13 @@
     luego: {
       'Dejar de ser colonia': [['Paso a paso: la India y la no violencia',
         mira('Paso a paso: la India era la colonia más grande del Reino Unido. Se liberó con una idea poco común: **resistir sin violencia**.', [
-          'Gandhi propone no obedecer leyes injustas, pero sin armas.', '1930: la marcha de la sal, unos 380 kilómetros a pie hasta el mar.', 'Boicot a la tela británica: la gente teje la suya.', '1947: independencia, y el país se parte en India y Pakistán.'], [
+          'Gandhi propone no obedecer leyes injustas, pero sin armas.', '1930: la marcha de la sal, unos 385 kilómetros a pie hasta el mar.', 'Boicot a la tela británica: la gente teje la suya.', '1947: independencia, y el país se parte en India y Pakistán.'], [
           ['Gandhi decía que se podía vencer a un imperio sin disparar, desobedeciendo leyes injustas.', L(0, 'no violencia')],
           ['Los británicos tenían el monopolio de la sal y le cobraban impuesto. Hasta los más pobres la pagaban.', L(1, 'la sal')],
           ['En 1930 Gandhi caminó con miles de personas hasta el mar y tomó sal sin pagar. Miles fueron presos.', L(1, 'desobedecer')],
           ['También dejaron de comprar tela británica y tejieron la suya en ruecas caseras.', L(2, 'boicot')],
           ['En 1947 la India se independizó, pero se partió en dos países, India y Pakistán.', L(3, '1947')],
-          ['La sorpresa amarga: la partición dejó millones de desplazados y cientos de miles de muertos.', L(3, 'partición')],
+          ['La sorpresa amarga: la partición desplazó a más de diez millones y dejó cientos de miles de muertos.', L(3, 'partición')],
           ['Su método inspiró después a otros movimientos, como el de los derechos civiles en Estados Unidos.', {}],
         ], 'Gandhi resistió sin violencia: la marcha de la sal y el boicot. La India se independizó en 1947 y se partió.'),
         toca('Subraya qué tenían en común la marcha de la sal y el boicot a la tela británica.', [

@@ -19,7 +19,7 @@ PI_MUNDOS.push((() => {
       casos: [
         { nombre: 'La alcaldesa', t: 'Quiere cerrar un parque, pero no puede porque ninguna norma se lo permite.', p: 0, persona: { pelo: 'largo', ropa: 'a', gafas: true } },
         { nombre: 'Doña Fanny', t: 'Recibe un subsidio para que su nieto no deje el colegio por falta de transporte.', p: 1, persona: { pelo: 'canas', ropa: 't', cara: 'feliz' } },
-        { nombre: 'El presidente', t: 'Una ley suya se cae porque una corte dice que viola la Constitución.', p: 2, persona: { pelo: 'corto', ropa: 'a' } },
+        { nombre: 'El presidente', t: 'Una ley que él impulsó se cae porque la Corte Constitucional dice que viola la Constitución.', p: 2, persona: { pelo: 'corto', ropa: 'a' } },
         { nombre: 'Un policía', t: 'No puede entrar a una casa sin una orden escrita de un juez.', p: 0, persona: { pelo: 'corto', ropa: 'p', piel: 1 } },
         { nombre: 'Andrés', t: 'Vive en una vereda donde el Estado lleva agua potable y una escuela gratuita.', p: 1, persona: { pelo: 'corto', ropa: 'c', piel: 2 } }] },
       'Cuando la autoridad solo puede hacer lo que la norma permite, es Estado de derecho; cuando el Estado garantiza transporte, agua o escuela, es Estado social; cuando una rama frena a otra, es separación de poderes.',
@@ -95,7 +95,7 @@ PI_MUNDOS.push((() => {
     x('sc-causa', 'Arma el mapa del fallo: dos causas arriba y dos consecuencias abajo. Sobra un hecho que pasó ese mismo mes.', { modo: 'ramas',
       hecho: 'Una jueza ordena al colegio recibir a Valentina',
       causas: ['La familia presentó una acción de tutela', 'La educación de una niña es un derecho fundamental'],
-      consecuencias: ['Valentina empieza a estudiar en el colegio', 'La secretaría de educación debe construir la rampa'],
+      consecuencias: ['Valentina empieza a estudiar en el colegio', 'El colegio debe construir la rampa en tres meses'],
       trampas: ['Ese mes se eligió la nueva personera estudiantil'] },
       'El juez actuó porque alguien presentó la tutela y porque estaba en juego un derecho fundamental; el fallo hizo que Valentina estudiara y obligó a construir la rampa. La elección de la personera coincidió en el tiempo, pero no tuvo que ver.',
       'Una causa explica por qué hubo fallo; una consecuencia ocurre gracias al fallo. Lo que solo coincide en el tiempo no es ninguna de las dos.'),
@@ -127,7 +127,7 @@ PI_MUNDOS.push((() => {
       'En un municipio de la sabana, la alcaldía presentó al concejo un proyecto para vender el lote del parque El Recreo a una constructora. Con ese dinero, explicó el alcalde, se terminaría el hospital, cuya obra está detenida hace dos años por falta de recursos. El concejo debía decidir en tres semanas.',
       'Los vecinos del parque reaccionaron de inmediato. Para ellos, El Recreo es el único espacio verde del barrio, el lugar donde juegan los niños y se reúnen los adultos mayores. «Nos están pidiendo escoger entre la salud y el aire», dijo la presidenta de la junta de acción comunal en una sesión abierta del concejo. Al día siguiente, más de dos mil vecinos firmaron una carta para pedir que el lote siguiera siendo un parque y que el hospital se financiara de otra manera.',
       'Los comerciantes de la zona, en cambio, apoyaron la venta: el nuevo conjunto de vivienda traería clientes y empleo. Y los médicos del municipio recordaron que, mientras el hospital siga cerrado, los pacientes graves deben viajar dos horas hasta la capital del departamento, y que algunos no alcanzan a llegar a tiempo.',
-      'Un grupo de vecinos presentó una acción popular ante un juez. Argumentaron que el espacio público es un derecho colectivo y que la ley exige que un parque no pierda su destino sin ser reemplazado por otro de igual área en la misma zona. El juez ordenó suspender la venta mientras estudiaba el caso. La alcaldía respondió que respetaría la decisión, pero insistió en que el hospital no podía esperar mucho más.',
+      'Un grupo de vecinos presentó una acción popular ante un juez. Argumentaron que el espacio público es un derecho colectivo y que la norma exige que un parque no pierda su destino sin ser reemplazado por otro de dimensiones y características iguales o mejores. El juez ordenó suspender la venta mientras estudiaba el caso. La alcaldía respondió que respetaría la decisión, pero insistió en que el hospital no podía esperar mucho más.',
       'Mientras tanto, varios concejales propusieron otra salida: buscar recursos del departamento para el hospital y declarar el parque como zona protegida. La discusión sigue abierta, pero el caso dejó una lección: en una democracia, los conflictos entre intereses legítimos se resuelven con reglas, y cada parte tiene herramientas para hacerse oír.',
     ],
   };
@@ -163,11 +163,11 @@ PI_MUNDOS.push((() => {
           { nombre: 'Los vecinos', t: 'Una obra tala sin permiso los árboles del separador de la avenida.', p: 2, persona: { pelo: 'corto', ropa: 'c', piel: 1 } }] },
         'Conocer documentos de la alcaldía es un derecho de petición; la diálisis toca la vida de una persona, tutela; los árboles del espacio público son de todos, acción popular.',
         'Pregunta en cada caso si se busca información, si está en juego algo vital de una persona o si el daño es para la comunidad entera.')],
-    ['icf-sc-constitucion-2', 'El derecho de petición tiene un camino y un plazo: quince días hábiles por regla general.',
+    ['icf-sc-constitucion-2', 'El derecho de petición tiene un camino y un plazo: quince días hábiles por regla general y diez si se piden documentos o información.',
       x('sc-camino', 'Ordena el camino de un derecho de petición. Sobra una estación.', {
-        titulo: 'Pedir información a la alcaldía', pasos: ['La junta escribe una solicitud respetuosa', 'La radica en la alcaldía y guarda el número de radicado', 'La alcaldía tiene, por regla general, quince días hábiles', 'La alcaldía responde de fondo lo que se preguntó'],
+        titulo: 'Pedir información a la alcaldía', pasos: ['La junta escribe una solicitud respetuosa', 'La radica en la alcaldía y guarda el número de radicado', 'Como pide documentos e información, la alcaldía tiene diez días hábiles', 'La alcaldía responde de fondo lo que se preguntó'],
         extra: ['La junta contrata un abogado para firmar la solicitud'] },
-        'Se escribe la solicitud, se radica, corre el plazo y la autoridad responde de fondo. El derecho de petición no necesita abogado.',
+        'Se escribe la solicitud, se radica, corre el plazo (diez días hábiles para documentos e información; quince es la regla general) y la autoridad responde de fondo. El derecho de petición no necesita abogado.',
         'Piensa qué tiene que existir antes de que empiece a correr un plazo.')],
   ]);
 })());

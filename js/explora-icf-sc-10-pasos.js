@@ -35,7 +35,7 @@
           ['Ni legal ni legítimo: solo fuerza.', { luz: [3], nota: { 3: 'ninguno' } }],
           ['Trampa: creer que legal y legítimo siempre van juntos.', {}],
         ], 'Legal: según la norma. Legítimo: aceptado como justo. Pueden ir juntos, separados o faltar los dos.'),
-        xpHaz('hoja', 'La esclavitud fue legal en Colombia hasta 1851. Subraya lo **correcto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Ser legal no la volvía justa: muchos la rechazaban ya entonces.'], ['Era legítima, porque era legal.'], ['Era ilegal desde 1810.']], pista: 'Una opción confunde legal con legítimo y otra cambia la fecha.' }, 'Legal no es lo mismo que justo o aceptado.')],
+        xpHaz('hoja', 'La esclavitud fue legal en Colombia hasta que la abolió la ley de 1851. Subraya lo **correcto**.', { modo: 'toca', letras: ['A', 'B', 'C'], meta: [0], paras: [['Ser legal no la volvía justa: muchos la rechazaban ya entonces.'], ['Era legítima, porque era legal.'], ['Era ilegal desde 1810.']], pista: 'Una opción confunde legal con legítimo y otra cambia la fecha.' }, 'Legal no es lo mismo que justo o aceptado.')],
     ],
     examen: ['Así lo pregunta el examen',
       xpMira('hoja', 'Pregunta típica: un caso y **«¿qué concepto lo describe mejor?»**. Las opciones son palabras que se confunden.', { letras: ['A', 'B', 'C', 'D'], paras: [['Poder por la fuerza, sin legitimidad.'], ['Gobierno legítimo, porque la gente obedece.'], ['Estado de derecho, porque hay reglas.'], ['Nación, porque viven juntos.']] }, [

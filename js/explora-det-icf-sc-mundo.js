@@ -193,13 +193,13 @@
     luego: {
       'Dejar de ser colonia': [['Paso a paso: la India y la no violencia',
         mira('Paso a paso: la India era la colonia más grande del Reino Unido. Se liberó con una idea poco común: **resistir sin violencia**.', [
-          'Gandhi propone no obedecer leyes injustas, pero sin armas.', '1930: la marcha de la sal, unos 380 kilómetros a pie hasta el mar.', 'Boicot a la tela británica: la gente teje la suya.', '1947: independencia, y el país se parte en India y Pakistán.'], [
+          'Gandhi propone no obedecer leyes injustas, pero sin armas.', '1930: la marcha de la sal, unos 385 kilómetros a pie hasta el mar.', 'Boicot a la tela británica: la gente teje la suya.', '1947: independencia, y el país se parte en India y Pakistán.'], [
           ['Gandhi decía que se podía vencer a un imperio sin disparar, desobedeciendo leyes injustas.', L(0, 'no violencia')],
           ['Los británicos tenían el monopolio de la sal y le cobraban impuesto. Hasta los más pobres la pagaban.', L(1, 'la sal')],
           ['En 1930 Gandhi caminó con miles de personas hasta el mar y tomó sal sin pagar. Miles fueron presos.', L(1, 'desobedecer')],
           ['También dejaron de comprar tela británica y tejieron la suya en ruecas caseras.', L(2, 'boicot')],
           ['En 1947 la India se independizó, pero se partió en dos países, India y Pakistán.', L(3, '1947')],
-          ['La sorpresa amarga: la partición dejó millones de desplazados y cientos de miles de muertos.', L(3, 'partición')],
+          ['La sorpresa amarga: la partición desplazó a más de diez millones y dejó cientos de miles de muertos.', L(3, 'partición')],
           ['Su método inspiró después a otros movimientos, como el de los derechos civiles en Estados Unidos.', {}],
         ], 'Gandhi resistió sin violencia: la marcha de la sal y el boicot. La India se independizó en 1947 y se partió.'),
         toca('Subraya qué tenían en común la marcha de la sal y el boicot a la tela británica.', [

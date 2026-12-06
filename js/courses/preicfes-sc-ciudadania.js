@@ -24,9 +24,9 @@ PI_MUNDOS.push((() => {
       'El certificado y la respuesta a la petición se pueden exigir (derechos); pagar impuestos y proteger el ambiente son obligaciones (deberes); prestar la bicicleta o esperar a una amiga se hace por voluntad (favores).',
       'Pregúntate quién está obligado: si te lo deben a ti, se exige; si te toca a ti, se cumple; si nadie lo está, se agradece.'),
     x('sc-camino', 'Ordena lo que hizo Camila para recibir su certificado. Sobra una estación.', {
-      titulo: 'De «el favor» al derecho', pasos: ['La funcionaria le dice que vuelva otro día, «a ver si le hace el favor»', 'Camila se entera de que el certificado es un derecho', 'Escribe una petición respetuosa y la radica', 'La secretaría tiene, por regla general, quince días hábiles', 'Le entregan el certificado'],
+      titulo: 'De «el favor» al derecho', pasos: ['La funcionaria le dice que vuelva otro día, «a ver si le hace el favor»', 'Camila se entera de que el certificado es un derecho', 'Escribe una petición respetuosa y la radica', 'Como pide un documento, la secretaría tiene diez días hábiles', 'Le entregan el certificado'],
       extra: ['Camila le lleva un regalo a la funcionaria para que la atienda'] },
-      'Primero la negativa disfrazada de favor, luego Camila conoce su derecho, presenta la petición, corre el plazo y recibe el certificado. Un regalo convertiría su derecho en un favor comprado.',
+      'Primero la negativa disfrazada de favor, luego Camila conoce su derecho, presenta la petición, corre el plazo (diez días hábiles cuando se pide un documento) y recibe el certificado. Un regalo convertiría su derecho en un favor comprado.',
       'Antes de reclamar, Camila tuvo que saber que podía hacerlo. Y un plazo solo corre después de pedir.'),
     x('sc-fuente', 'El artículo 95 de la Constitución. Toca los trozos que sostienen la idea.', { modo: 'toca', idea: 'Tener derechos trae responsabilidades: no se puede abusar de ellos.',
       fuente: { tipo: 'constitucion', titulo: 'Constitución Política de Colombia, artículo 95', ficha: { autor: 'Asamblea Nacional Constituyente', fecha: '1991', lugar: 'Bogotá' },

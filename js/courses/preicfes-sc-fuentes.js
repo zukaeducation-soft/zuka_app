@@ -20,9 +20,9 @@ PI_MUNDOS.push((() => {
       { modo: 'contexto', fuente: { tipo: 'carta', titulo: 'Telegrama al Ministerio de Guerra', ficha: { autor: 'Jefe militar de la zona bananera', fecha: '6 de diciembre de 1928', lugar: 'Ciénaga, Magdalena' },
         texto: ['Anoche la tropa disolvió en la plaza una reunión de huelguistas.', 'Los revoltosos se habían negado a retirarse.', 'El orden quedó restablecido en la zona.'] },
         casillas: ['Quién la hizo', 'Cuándo', '¿Primaria o secundaria?'],
-        answer: ['El jefe militar de la zona', 'Al día siguiente de los hechos', 'Primaria: la hizo alguien de la época'],
+        answer: ['El jefe militar de la zona', 'Horas después de los hechos', 'Primaria: la hizo alguien de la época'],
         extra: ['Un historiador de hoy', 'Secundaria: estudia la época después'] },
-      'La escribió el jefe militar, un día después, desde el lugar: es primaria. Su punto de vista es el del gobierno: llama «revoltosos» a los huelguistas y no dice cuántos murieron.',
+      'La escribió el jefe militar horas después del tiroteo de la madrugada del 6 de diciembre, desde el lugar: es primaria. Su punto de vista es el del gobierno: llama «revoltosos» a los huelguistas y no dice cuántos murieron.',
       'Mira la ficha de la fuente: quién la firma y qué fecha lleva. Luego piensa si quien la hizo vivió los hechos.'),
     x('sc-linea', 'Estas fuentes hablan de la huelga de las bananeras de 1928. Ubica en la línea cuándo se produjo cada una.',
       { modo: 'ubica', desde: 1920, hasta: 1980, tol: 2, hechos: [
@@ -58,7 +58,7 @@ PI_MUNDOS.push((() => {
         series: [{ nombre: 'Muertos', valores: [47, 1000, 3000] }], fuente: 'cifra que da cada fuente',
         afirmaciones: [{ t: 'Las fuentes no coinciden en el número de muertos.', v: 'apoya' }, { t: 'La novela da la cifra más alta.', v: 'apoya' },
           { t: 'El informe militar da la cifra más alta.', v: 'contradice' }, { t: 'La cifra del cable diplomático es la verdadera.', v: 'nodice' }] },
-      'El militar dio 47, el cable de la embajada habló de más de mil y la novela, que es ficción, de tres mil. La gráfica muestra que no coinciden, no cuál acierta: eso exige comparar con más fuentes.',
+      'El jefe militar reconoció 47, un cable de la embajada de EE. UU. de enero de 1929 habló de más de mil y la novela, que es ficción, de tres mil; los historiadores aún discuten la cifra. La gráfica muestra que no coinciden, no cuál acierta: eso exige comparar con más fuentes.',
       'La gráfica compara lo que dice cada fuente; no dice cuál tiene razón. Piensa en quién la hizo y para qué.'),
   ]);
 

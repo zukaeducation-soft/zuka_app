@@ -15,7 +15,7 @@
           { t: 'El tatarabuelo marcha con los comuneros', a: 1781, icono: 'grupo' },
           { t: 'El bisabuelo pelea en el Puente de Boyacá', a: 1819, icono: 'espada' },
           { t: 'Una abuela queda libre por la ley de abolición', a: 1852, icono: 'balanza' },
-          { t: 'El abuelo vota la constitución federal', a: 1863, icono: 'libro' },
+          { t: 'El abuelo lee la nueva constitución federal de Rionegro', a: 1863, icono: 'libro' },
           { t: 'El padre cae preso en la Guerra de los Mil Días', a: 1900, icono: 'casa' }] },
         'Comuneros (1781), Boyacá (1819), la abolición que rigió desde el 1 de enero de 1852, Rionegro (1863) y los Mil Días (1899–1902): cinco generaciones, cinco momentos.',
         ['Empieza por la batalla del 7 de agosto.', 'Una ley puede aprobarse un año y empezar a regir el siguiente: fíjate en la palabra «queda libre».'], 'Un siglo en cinco abuelos.'],

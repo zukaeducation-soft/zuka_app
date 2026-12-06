@@ -154,7 +154,7 @@ PI_MUNDOS.push((() => {
       'Se presenta, pasa cuatro debates, se publica y pasa otros cuatro con mayoría absoluta; la Corte revisa vicios de trámite si lo demandan. El presidente no lo objeta.',
       'Cuenta los debates: son ocho en total, partidos en dos períodos, y entre uno y otro el texto se da a conocer.'),
     x('sc-causa', 'Arma la cadena que llevó a la Constitución de 1991. El primer eslabón ya está; sobra un hecho que solo coincidió en el tiempo.', { modo: 'cadena', fija: [0], cadena: [
-      'La violencia crece y asesinan a varios candidatos presidenciales', 'Estudiantes proponen votar una «séptima papeleta» por una constituyente',
+      'La violencia crece y en 1989 asesinan al candidato presidencial Luis Carlos Galán','Estudiantes proponen votar una «séptima papeleta» por una constituyente',
       'En las elecciones de marzo de 1990 millones depositan esa papeleta', 'En diciembre de 1990 se eligen los miembros de la asamblea', 'El 4 de julio de 1991 se proclama la nueva Constitución'],
       trampas: ['Colombia juega el Mundial de fútbol de Italia'] },
       'La crisis movió a los estudiantes, la papeleta mostró el apoyo, se eligió la asamblea y esta escribió la Constitución. El Mundial fue el mismo año, pero no causó nada.',

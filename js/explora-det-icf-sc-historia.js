@@ -120,7 +120,7 @@
           'Recuerda qué pensaba cada partido sobre la Iglesia y la educación.', 'Separar la escuela de la Iglesia era una idea liberal.')]],
       'El péndulo': [['Cómo se cambiaba una constitución',
         mira('En el siglo XIX, una constitución nueva casi siempre llegaba **después de una guerra**: la escribía el bando ganador.', [
-          '1885: los conservadores y los liberales moderados ganan una guerra civil.', 'Un consejo de delegados, uno o dos por estado, escribe la nueva constitución.', '1886: nace la República de Colombia, central y católica.', 'Esa constitución dura hasta 1991.'], [
+          '1885: los conservadores y los liberales moderados ganan una guerra civil.', 'Un consejo de delegados, dos por estado, escribe la nueva constitución.', '1886: nace la República de Colombia, central y católica.', 'Esa constitución dura hasta 1991.'], [
           ['En 1885 Rafael Núñez, apoyado por conservadores, ganó la guerra contra los liberales radicales.', L(0, 'guerra')],
           ['Núñez anunció que la constitución de Rionegro había dejado de existir.', L(0, 'fin de Rionegro')],
           ['No hubo elecciones para escribir la nueva: lo hizo un consejo de delegados elegido por los ganadores.', L(1, 'consejo')],
@@ -136,12 +136,12 @@
           idea: 'La Gran Colombia se partió en 1830 y Panamá se separó en 1903, tras una guerra y un tratado rechazado.',
           base: 'mundo', caja: ['COL', 'VEN', 'ECU', 'PAN'],
           momentos: [
-            { dice: '1821, Villa del Rosario: nace la Gran Colombia. Hoy serían cuatro países.', pinta: { COL: 'k1', VEN: 'k1', ECU: 'k1', PAN: 'k1' }, marcas: [{ lon: -72.47, lat: 7.83, t: 'Villa del Rosario', fecha: '1821', icono: 'bandera' }] },
+            { dice: '1821, Villa del Rosario: el Congreso da su constitución a la Gran Colombia. Hoy serían cuatro países.', pinta: { COL: 'k1', VEN: 'k1', ECU: 'k1', PAN: 'k1' }, marcas: [{ lon: -72.47, lat: 7.83, t: 'Villa del Rosario', fecha: '1821', icono: 'bandera' }] },
             { dice: '1830: Venezuela y Ecuador se separan. Bolívar muere ese diciembre en Santa Marta, enfermo y derrotado.', pinta: { VEN: 'k2', ECU: 'k2' }, marcas: [{ lon: -74.2, lat: 11.24, t: 'Santa Marta', fecha: 'dic 1830', icono: 'estrella' }] },
             { dice: 'Queda la Nueva Granada, con Panamá. En el siglo XIX cambia de nombre y de constitución varias veces.' },
             { dice: '1899 a 1902: la Guerra de los Mil Días deja decenas de miles de muertos y un Estado quebrado.', marcas: [{ lon: -73.2, lat: 7.12, t: 'Palonegro', fecha: '1900', icono: 'batalla' }] },
             { dice: '1903: el Senado rechaza el tratado del canal. El 3 de noviembre, Panamá se separa con apoyo de Estados Unidos.', pinta: { PAN: 'k3' }, marcas: [{ lon: -79.52, lat: 8.98, t: 'Panamá', fecha: '3 nov 1903', icono: 'bandera' }] },
-            { dice: 'La consecuencia: el canal abre en 1914 y Colombia recibe 25 millones de dólares por un tratado de 1921.', marcas: [{ lon: -79.92, lat: 9.25, t: 'canal', fecha: '1914', icono: 'barco' }] },
+            { dice: 'La consecuencia: el canal abre en 1914 y Colombia recibe 25 millones de dólares por un tratado ratificado en 1921.', marcas: [{ lon: -79.92, lat: 9.25, t: 'canal', fecha: '1914', icono: 'barco' }] },
           ] }),
         terrHaz({ texto: 'Toca el territorio que Colombia perdió en 1903.', idea: 'Panamá se separó en 1903; Venezuela y Ecuador ya se habían ido en 1830.',
           base: 'mundo', caja: ['COL', 'VEN', 'ECU', 'PAN'], meta: ['PAN'], pide: 'Busca el istmo por donde hoy pasan los barcos de un océano al otro.',
