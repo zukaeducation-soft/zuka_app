@@ -110,6 +110,83 @@ test('la explicación pone los ejercicios entre sus capítulos', () => {
   }
 });
 
+// ── Evaluaciones y gimnasio con los juegos de idioma (segunda entrega, 2026-12-05) ───────────────────────────────────────
+// Por lección, la evaluación trae dos ejercicios de idioma nuevos y una pregunta A–D sobre el texto del mundo (la forma del
+// examen real). Sin parejas ni voz en la evaluación: las parejas avisan en vivo y el micrófono no es justo en una prueba.
+const GYM = get(ctx, 'GYM_RETOS');
+const unidades = C.units.filter(u => u.block === 'ingles' && u.lessons.some(l => l.id.startsWith(SOLO)));
+const EN_EXAMEN = ['en-arma', 'en-hueco', 'en-dialogo', 'en-lee', 'en-imagen'];
+// Lo que se responde en un ejercicio: si una frase o un texto de la lección vuelve igual en la evaluación o el gimnasio, se repite.
+const huella = e => {
+  const p = e.params || {};
+  return [p.frase, p.texto && p.texto.t, p.lines && p.lines.join(' '), p.turnos && p.turnos.map(t => t[1]).join(' ')].filter(Boolean).map(s => EN.norm(s));
+};
+const revisa = (e, id) => {
+  const g = GAMES[e.game], p = e.params;
+  assert.ok(g, id);
+  assert.equal(g.grade(g.solve(p), p).ok, true, `${id}: la solución gana`);
+  assert.ok(e.hint && e.hint.length >= 20 && e.explain && e.explain.length >= 20, `${id}: pista y explicación`);
+  if (e.game === 'en-arma') {
+    const f = EN.fichas(p.frase), extra = (p.extra || []).map(EN.norm);
+    assert.ok(extra.length >= 2 && extra.length <= 5 && extra.every(x => !f.includes(x)), `${id}: fichas que sobran`);
+    for (const o of p.otras || []) assert.ok(EN.fichas(o).every(w => f.includes(w) || extra.includes(w)), `${id}: «${o}» no se arma`);
+    assert.ok(!e.hint.toLowerCase().includes(EN.norm(p.frase)), `${id}: la pista trae la frase`);
+  }
+  if (e.game === 'en-hueco') (p.extra || []).forEach(x => assert.ok(!EN.huecos(p).includes(x), `${id}: «${x}» sobra y va en un hueco`));
+  if (['en-imagen', 'en-dialogo', 'en-lee'].includes(e.game)) {
+    assert.ok(p.opciones.length >= 3 && p.opciones.length <= 4 && new Set(p.opciones).size === p.opciones.length, `${id}: opciones`);
+    const r = String(p.nombres?.[p.answer] ?? p.opciones[p.answer]).toLowerCase();
+    assert.ok(r.length < 4 || !e.hint.toLowerCase().includes(r), `${id}: la pista trae la respuesta`);
+  }
+  if (e.game === 'en-imagen') p.opciones.forEach(o => assert.ok(NOMBRES.includes(o), `${id}: no hay dibujo «${o}»`));
+  if (e.game === 'en-parejas') p.pares.forEach(([, b]) => String(b).startsWith('dib:') && assert.ok(NOMBRES.includes(String(b).slice(4)), `${id}: no hay dibujo «${b}»`));
+};
+
+test('la evaluación de cada mundo: por lección, dos ejercicios de idioma nuevos y una pregunta del examen sobre el texto', () => {
+  for (const u of unidades) {
+    const vistos = new Set(u.lessons.flatMap(l => todo(l).flatMap(huella)));
+    for (const l of u.lessons) {
+      const its = u.exam.items.filter(it => it.lesson === l.id), id = `exam ${l.id}`;
+      const en = its.filter(it => /^en-/.test(it.ex.game));
+      assert.ok(en.length >= 2, `${id}: ${en.length} ejercicios de idioma (mínimo 2)`);
+      assert.ok(its.some(it => it.ex.game === 'pregunta-examen'), `${id}: una pregunta A–D sobre el texto del mundo`);
+      for (const it of en) {
+        assert.ok(EN_EXAMEN.includes(it.ex.game), `${id}: ${it.ex.game} no va en una evaluación`);
+        assert.ok(it.review && it.review.length >= 15, `${id}: nota de repaso`);
+        revisa(it.ex, `${id} · ${it.ex.game}`);
+        huella(it.ex).forEach(h => assert.ok(!vistos.has(h), `${id}: «${h.slice(0, 50)}» ya sale en la lección`));
+      }
+    }
+    assert.ok(new Set(u.exam.items.filter(it => /^en-/.test(it.ex.game)).map(it => it.ex.game)).size >= 3, `${u.world}: la evaluación mezcla al menos tres tipos`);
+  }
+});
+
+test('el gimnasio de cada mundo: un reto de Fuerza y uno de Élite, con pasos de idioma y textos nuevos', () => {
+  for (const u of unidades) {
+    const ids = u.lessons.map(l => l.id);
+    const retos = GYM.filter(r => r.after.some(a => ids.includes(a)));
+    assert.deepEqual(retos.map(r => r.level).sort().join(), '2,3', `${u.world}: niveles`);
+    const vistos = new Set(u.lessons.flatMap(l => todo(l).flatMap(huella)));
+    for (const r of retos) {
+      assert.ok(r.steps.length >= 3, `${r.id}: ${r.steps.length} pasos (mínimo 3)`);
+      assert.ok(r.problem.length >= 40 && r.answer && r.wrap, `${r.id}: problema, respuesta y cierre`);
+      for (const s of r.steps) {
+        const id = `${r.id} · ${s.title}`;
+        assert.ok(/^en-/.test(s.ex.game) && s.ex.game !== 'en-habla', `${id}: ${s.ex.game}`);
+        assert.ok(s.hints.length >= 2 && s.coach && s.note, `${id}: dos pistas, guía y nota`);
+        revisa(s.ex, id);
+        huella(s.ex).forEach(h => assert.ok(!vistos.has(h), `${id}: «${h.slice(0, 50)}» ya sale en la lección`));
+      }
+    }
+  }
+});
+
+test('los 22 retos de Inglés conservan su id', { skip: SOLO !== 'icf-en-' }, () => {
+  const ids = ['notice-1', 'notice-2', 'chat-1', 'chat-2', 'gram-1', 'gram-2', 'corto-1', 'corto-2', 'largo-1', 'largo-2', 'vocab-1', 'vocab-2', 'infer-1', 'infer-2',
+    'modales-1', 'modales-2', 'palabras-1', 'palabras-2', 'primeros-1', 'primeros-2', 'verbos-1', 'verbos-2'];
+  ids.forEach(i => assert.equal(GYM.filter(r => r.id === `gym-i-${i}`).length, 1, i));
+});
+
 test('todas las lecciones de Inglés están rehechas', { skip: SOLO !== 'icf-en-' }, () => {
   assert.equal(REHECHAS.map(l => l.id).join(), lecciones.map(l => l.id).join());
 });

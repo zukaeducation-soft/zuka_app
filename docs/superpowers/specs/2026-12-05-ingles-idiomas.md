@@ -68,12 +68,17 @@ inglés lo pone el navegador).
 
 Hecho (2026-12-05): las 24 lecciones de los 11 mundos de Inglés tienen 12 ejercicios cortos de idioma, 2 en el gimnasio y la A–D;
 cada una declara sus `palabras` (6 a 14), que salen en al menos 3 ejercicios, y su `practica` reparte los 12 entre los capítulos.
-Kit `js/games/idioma-kit.js` (siete juegos `en-`), dibujos `js/games/idioma-dibujos.js` (151), estilos `css/idioma.css`. Las
-evaluaciones y los retos del gimnasio viejos no cambiaron (siguen con los juegos de lectura anteriores).
+Kit `js/games/idioma-kit.js` (siete juegos `en-`), dibujos `js/games/idioma-dibujos.js` (151), estilos `css/idioma.css`.
+
+Segunda entrega (2026-12-05): **evaluaciones y gimnasio**. En la evaluación de cada mundo, por lección, una pregunta A–D sobre el
+texto del mundo (la forma del examen real) y dos o tres ejercicios de idioma nuevos (`en-arma`, `en-hueco`, `en-dialogo`, `en-lee`,
+`en-imagen`; sin parejas, que avisan en vivo, ni micrófono). Los 22 retos del gimnasio se reemplazan por id en
+`js/gimnasio-icf-en-<mundo>.js` (mismo id, nivel y lecciones): 3 o 4 pasos de idioma sobre una misma situación. Datos nuevos:
+`tests/en-idioma.test.js` comprueba que ninguna frase, texto o diálogo repita los de las lecciones.
 
 Dudoso o pendiente:
 - `icf-en-corto` no tiene versión `xpDetalla`: su `practica` va sobre los capítulos de la explicación ampliada.
 - Algunos `en-hueco` podrían admitir otra ficha gramatical; se acotaron con renglones de contexto.
 - La prueba de vocabulario no reconoce una palabra justo después de `\n` (queda pegada a la «n» en el JSON).
 - La voz del navegador (`speechSynthesis`) y el micrófono dependen del equipo; sin ellos, «Dilo en voz alta» se puede saltar.
-- Siguiente: evaluaciones y gimnasio con los juegos `en-`, y la voz grabada para las frases en inglés.
+- Siguiente: la voz grabada para las frases en inglés.

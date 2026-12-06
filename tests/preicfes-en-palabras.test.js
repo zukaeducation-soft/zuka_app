@@ -169,11 +169,15 @@ test('los «Tu turno» dibujados o con fichas no nacen cumplidos y la práctica 
   }
 });
 
-test('la evaluación usa otro texto, con tres preguntas A–D por lección y las letras repartidas', () => {
+// Desde el 2026-12-05 la evaluación mezcla, por lección, una pregunta A–D sobre otro texto con ejercicios de idioma nuevos
+// (los revisa tests/en-idioma.test.js).
+test('la evaluación usa otro texto: una pregunta A–D por lección, las letras repartidas, y lo demás de idioma', () => {
   const textos = U.lessons.flatMap(todo).filter(e => e.params.doc).map(e => e.params.doc.id), ev = U.exam.items;
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  for (let k = 0; k < 4; k++) assert.equal(ev.filter(it => it.ex.params.answer === k).length, 3, 'ABCD'[k]);
+  const ad = ev.filter(it => it.ex.game === 'pregunta-examen');
+  assert.ok(ad.every(it => !textos.includes(it.ex.params.doc.id)));
+  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' || /^en-/.test(it.ex.game)));
+  for (const id of IDS) assert.equal(ad.filter(it => it.lesson === id).length, 1, id);
+  assert.equal(new Set(ad.map(it => it.ex.params.answer)).size, 4, 'ABCD');
 });
 
 test('el gimnasio tiene un reto de Fuerza y uno de Élite', () => {

@@ -237,7 +237,8 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   `js/games/idioma-kit.js` (`EN`; juegos `en-arma`, `en-parejas`, `en-imagen`, `en-hueco`, `en-dialogo`, `en-lee`, `en-habla`; voz
   del navegador y micrófono, con «saltar»), dibujos de tarjeta `js/games/idioma-dibujos.js` (`ENI_NOMBRES`, `ENI`; solo clases de
   color `k1`…`kb`) y estilos `css/idioma.css`. Enunciados fijos por tipo («Traduce esta frase», «Escucha y arma lo que oíste»…).
-  Las evaluaciones y los retos del gimnasio siguen con los juegos viejos.
+  Evaluaciones: por lección una A–D sobre el texto del mundo y 2–3 ejercicios `en-` nuevos (sin parejas ni voz); gimnasio en
+  `js/gimnasio-icf-en-<mundo>.js` (reemplaza por id los 22 retos viejos, pasos `en-` sobre una situación, datos que no repiten la lección).
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

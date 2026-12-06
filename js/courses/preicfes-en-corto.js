@@ -120,10 +120,34 @@ PI_MUNDOS.push((() => {
   };
   const Q = preg(PIANO, 'ingles');
   return mundo('icf-en-corto', 'Textos Cortos', 'ingles', [l1, l2], [
-    ['icf-en-corto-1', 'Un mensaje tiene un propósito: pedir, avisar, invitar.', Q('The note on the piano invited people to:', ['Buy the piano', 'Play the piano', 'Clean the piano', 'Move the piano'], 1, '«Play me. I am free» invita a tocarlo; «free» es que no cuesta.', 'Lee la nota que está entre comillas.')],
     ['icf-en-corto-1', 'Busca qué hay que hacer y cuándo.', Q('When the red light turns on, people must:', ['Leave the station', 'Play louder', 'Wait for a minute without playing', 'Buy a ticket'], 2, '«You stop playing for a minute»: hay que parar un minuto.', 'Lee la última oración del párrafo 3.')],
     ['icf-en-corto-2', 'La idea principal vale para todo el texto.', Q('What is the text mainly about?', ['A train company that loses money', 'An old man who can\'t play', 'A cleaner who leaves her job', 'How a piano changed life at a station'], 3, 'Todo el texto cuenta lo que pasó en la estación desde que apareció el piano.', 'Busca la opción que sirve para los cuatro párrafos.')],
-    ['icf-en-corto-2', 'La razón está junto a «because».', Q('The company wanted to take the piano away because:', ['Some passengers could not hear the announcements', 'The piano was too old', 'Marta played every night', 'The trains were late'], 0, '«Because some passengers could not hear the announcements».', 'Busca «because» en el párrafo 3.')],
-    ['icf-en-corto-2', 'Lo que no se puede señalar, el texto no lo dice.', Q('Which of these does the text NOT say?', ['Marta gives free lessons', 'The old man plays a waltz', 'Students played before class', 'The piano was made in France'], 3, 'Las clases, el vals y los estudiantes están; de dónde es el piano no se dice.', 'Busca cada opción: una no aparece.')],
+    // Ejercicios de idioma nuevos (spec 2026-12-05-ingles-idiomas): otros mensajes, otra biblioteca que viaja.
+    ['icf-en-corto-1', 'Un mensaje avisa, pide o invita: el propósito sale de lo que pide hacer.',
+      lee({ tipo: 'nota', titulo: 'NOTE ON THE DOOR', t: 'Dear neighbours, the water will be off tomorrow from 8 a.m. to 1 p.m. because of repairs. Please keep some water in bottles.\nRegards, Building Administration' },
+        'Why did the administration write the note?', ['To warn neighbours about the water', 'To invite neighbours to a meeting', 'To ask for money for repairs', 'To sell water bottles'], 0,
+        'La nota avisa que mañana no habrá agua y pide guardar agua en botellas: es un aviso.', 'Lee qué pasará mañana y qué piden que hagan los vecinos.',
+        { porque: { 1: 'La nota no habla de ninguna reunión.', 2: 'Habla de arreglos, pero no pide dinero.', 3: 'Pide guardar agua, no comprarla.' } })],
+    ['icf-en-corto-1', '«Can\'t» y «can» cambian todo el mensaje; lo que se pide va en el futuro.',
+      hueco(CF, ['Hi Tomás! I [[can\'t]] play football [[tomorrow]] because I have a cold.', 'Please [[bring]] my ball back on Saturday. Thanks!'], ['yesterday', 'brings', 'can'],
+        '¡Hola, Tomás! No puedo jugar fútbol mañana porque tengo gripa. Por favor, devuélveme el balón el sábado. ¡Gracias!',
+        'Con gripa no se puede jugar: «can\'t». «Can\'t play» habla de algo que viene: «tomorrow». Después de «please» va el verbo sin -s: «bring».', 'Piensa qué hace alguien con gripa y si el partido ya pasó o todavía no.')],
+    ['icf-en-corto-1', 'Un correo formal saluda con «Dear» y el nombre de la persona.',
+      arma('escucha', null, 'Dear Ms Rojas, I can\'t come to class today.', ['comes', 'tomorrow', 'at'],
+        '«Dear Ms Rojas» saluda con respeto; después de «can\'t» el verbo va sin -s: «come».', 'Escucha el saludo formal y el verbo que va después de la negación.')],
+    ['icf-en-corto-2', 'La causa de lo que alguien hace suele ir antes de «so».',
+      lee({ tipo: 'texto', titulo: 'The boat library', t: 'In the villages along the Atrato River there are no roads, so Doña Carmen takes books by boat. She visits five villages every month. The children choose two books each and keep them for four weeks. When the books come back wet, she dries them on the roof of her boat.' },
+        'Why does Doña Carmen travel by boat?', ['Because there are no roads', 'Because she likes rivers', 'Because the books are wet', 'Because the children live on the boat'], 0,
+        '«There are no roads, so Doña Carmen takes books by boat»: lo que va antes de «so» es la causa.', 'Busca la palabra «so»: lo que va antes explica el viaje.',
+        { porque: { 1: 'El texto no habla de sus gustos.', 2: 'Los libros mojados son un problema del viaje, no su causa.', 3: 'Los niños viven en las veredas.' } })],
+    ['icf-en-corto-2', 'La respuesta da el dato que pide la pregunta: «how long» pide una duración.',
+      charla([['Periodista', 'How long can the children keep the books?']],
+        ['For four weeks, and then I come back.', 'Every month, by boat.', 'Five villages.', 'Because there are no roads.'], 0,
+        '«How long» pide una duración: cuatro semanas.', 'Mira qué dato pide la pregunta: ¿un lugar, una razón o un tiempo?',
+        { yo: 'Doña Carmen', lugar: 'Una entrevista en la radio', porque: { 1: 'Eso dice cada cuánto va ella, no cuánto tiempo los guardan.', 2: 'Eso es un número de lugares.', 3: 'Eso es una razón.' } })],
+    ['icf-en-corto-2', 'Los plurales y el contexto: un bote llega por el río.',
+      hueco(CF, ['The [[children]] were waiting by the [[river]] when the boat arrived.'], ['child', 'road', 'library'],
+        'Los niños estaban esperando junto al río cuando llegó el bote.',
+        '«Were» pide un plural: «children». Un bote llega por el agua: «river».', 'El verbo «were» dice si son uno o varios; y piensa por dónde llega un bote.')],
   ]);
 })());

@@ -171,6 +171,7 @@ test('gimnasio: cada mundo hecho tiene un reto de Fuerza y uno de Élite, con es
   }
   for (const r of R) r.steps.forEach((s, i) => {
     const id = `${r.id} paso ${i + 1}`, g = GAMES[s.ex.game], p = s.ex.params;
+    if (/^en-/.test(s.ex.game)) return; // los juegos de idioma de Inglés se revisan en tests/en-idioma.test.js
     assert.equal(g?.xp, true, id); assert.equal(g.grade(g.solve(p), p).ok, true, id); assert.equal(g.grade(g.ini(p), p).ok, false, id);
     assert.ok(!L.has(s.ex.game + J(p)), `${id} repite un ejercicio`);
     revisa(id, s.ex);
@@ -226,7 +227,8 @@ test('evaluaciones: un juego de cada clase por lección en los mundos de diez; p
       assert.ok(!['completa-solucion', 'caza-error', ...BORING].includes(it.ex.game), `${u.world}: ${it.ex.game}`);
       const r = it.ex.params.rounds;
       if (Array.isArray(r)) assert.equal(r.length, 1, `${u.world}: ${it.ex.game}`);
-      if (!diez) {
+      // Inglés: además de la A–D, ejercicios de idioma (los revisa tests/en-idioma.test.js).
+      if (!diez && !(u.block === 'ingles' && /^en-/.test(it.ex.game))) {
         assert.equal(it.ex.game, 'pregunta-examen', u.world);
         for (const d of docsOf(it.ex.params)) assert.ok(!lessonDocs.has(d.id), `${u.world}: la evaluación repite ${d.id}`);
       }
@@ -235,7 +237,7 @@ test('evaluaciones: un juego de cada clase por lección en los mundos de diez; p
       const g = u.exam.items.map(it => it.ex.game).filter(x => x !== 'opcion-examen');
       assert.equal(new Set(g).size, g.length, `${u.world}: juego repetido en la evaluación`);
     } else {
-      const d = u.exam.items[0].ex.params.doc;
+      const d = u.exam.items.find(it => it.ex.game === 'pregunta-examen').ex.params.doc;
       assert.ok(words(d) >= (d.piezas ? 120 : u.block === 'ingles' ? 150 : 300), `${u.world}: texto de evaluación corto`);
     }
   }

@@ -3139,6 +3139,17 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-icf-cn-ondas.js
 //#convertido js/gimnasio-icf-cn-electrico.js
 //#convertido js/gimnasio-icf-cn-cts.js
+//#convertido js/gimnasio-icf-en-base.js
+//#convertido js/gimnasio-icf-en-palabras.js
+//#convertido js/gimnasio-icf-en-verbos.js
+//#convertido js/gimnasio-icf-en-modales.js
+//#convertido js/gimnasio-icf-en-avisos.js
+//#convertido js/gimnasio-icf-en-gramatica.js
+//#convertido js/gimnasio-icf-en-dialogos.js
+//#convertido js/gimnasio-icf-en-corto.js
+//#convertido js/gimnasio-icf-en-vocabulario.js
+//#convertido js/gimnasio-icf-en-largo.js
+//#convertido js/gimnasio-icf-en-inferencia.js
 //#convertido js/gimnasio-gva-1.js
 //#convertido js/gimnasio-gva-2.js
 //#convertido js/gimnasio-gva-3.js

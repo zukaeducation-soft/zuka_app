@@ -2,7 +2,7 @@
 // qué dice un aviso, dónde se vería y qué palabra corresponde a una descripción. Las instrucciones van en español, como en el
 // examen; los textos, en inglés. Desde la spec 2026-12-05-ingles-idiomas cada lección tiene doce ejercicios cortos de idioma,
 // con más peso en leer avisos, completar y responder (es un mundo de examen), dos para el gimnasio y la pregunta A–D de la
-// práctica; la evaluación, otros avisos con preguntas A–D. Textos escritos para Zuka.
+// práctica; la evaluación, por lección una pregunta A–D sobre otros avisos y dos o tres ejercicios de idioma nuevos. Textos escritos para Zuka.
 PI_MUNDOS.push((() => {
   const { leccion, mundo, x, opc, preg } = ICF;
   // Ejercicios de idioma (js/games/idioma-kit.js), con los enunciados fijos de cada tipo.
@@ -136,20 +136,35 @@ PI_MUNDOS.push((() => {
     ['icf-en-avisos-1', 'Un aviso da información concreta: búscala en él antes de elegir.',
       Q('According to the notices, buses to the coast now leave from:', ['Platform 4', 'Window 2', 'Platform 6', 'The café'], 2,
         'El aviso del andén 4 dice que está cerrado por reparaciones y que los buses a la costa salen ahora del andén 6.', 'Lee el aviso PLATFORM 4 completo: dice dónde salen ahora los buses.')],
-    ['icf-en-avisos-1', '«Please keep» pide algo y «will be removed» dice lo que pasa si no se cumple.',
-      Q('What does the WAITING ROOM notice ask you to do?', ['Give your bags to the driver', 'Leave your bags with security', 'Eat only in the café', 'Keep your bags with you'], 3,
-        'El aviso pide tener las maletas con uno todo el tiempo; las que se dejan solas se las lleva seguridad. No obliga a comer en la cafetería.', 'Mira qué pasa con las maletas que se dejan solas.')],
-    ['icf-en-avisos-1', 'Las condiciones de un aviso deben cumplirse todas.',
-      Q('The TICKETS notice says that students:', ['Always travel free', 'Pay half price on weekdays if they show their card', 'Can buy tickets from the driver', 'Pay half price only on Sundays'], 1,
-        'Pagan la mitad de lunes a viernes mostrando el carné. Los conductores no venden tiquetes y nadie viaja gratis.', 'Busca dos condiciones en el aviso: qué días y qué deben mostrar.')],
-    ['icf-en-avisos-2', 'Una palabra se entiende por lo que la rodea en el aviso.',
-      Q('In the CAFÉ notice, "discount" means:', ['Less money to pay', 'A bigger cup', 'A free sandwich', 'A later closing time'], 0,
-        'Si traes tu propio vaso te cobran un 10 % menos por las bebidas calientes: «discount» es pagar menos.', 'Fíjate en el «10 %»: ¿qué le pasa al precio si traes tu vaso?')],
     ['icf-en-avisos-2', '«It» apunta a algo dicho antes que concuerda con él.',
       Q('In the LOST TICKETS notice, the word "it" in "without it" refers to:', ['Your ticket', 'Your ID', 'Window 2', 'The bus'], 1,
         'Para dar un tiquete nuevo hace falta el documento: «without it» es sin tu ID. Por eso dicen que lo lleves siempre.', 'Pregúntate qué hay que llevar a la ventanilla 2 para recibir un tiquete nuevo.')],
-    ['icf-en-avisos-2', 'Muchas palabras del examen describen el estado de un lugar.',
-      Q('"Closed for repairs" means that Platform 4:', ['Is very busy', 'Is only for students', 'Is being fixed', 'Is a new platform'], 2,
-        '«Repairs» son arreglos: el andén está cerrado mientras lo arreglan.', 'Piensa por qué cerrarían un andén hasta una fecha.')],
+    // Ejercicios de idioma nuevos (spec 2026-12-05-ingles-idiomas): otros avisos, otro mercado.
+    ['icf-en-avisos-1', 'Un aviso puede dar una regla general y una excepción: lee a quién va cada parte.',
+      lee('Lee el aviso y responde', { texto: { tipo: 'aviso', titulo: 'CITY LIBRARY', t: 'The lift is out of order today. Please use the stairs on the left.\nVisitors in wheelchairs can ask a member of staff for help at the front desk.' },
+        q: 'What should a visitor in a wheelchair do?', opciones: ['Ask for help at the front desk', 'Use the stairs on the left', 'Wait in the lift', 'Go to another library'], answer: 0,
+        porque: { 1: 'Las escaleras son para los demás visitantes.', 2: 'El ascensor no funciona hoy.', 3: 'El aviso no manda a nadie a otra biblioteca.' } },
+        'La segunda línea es para quien va en silla de ruedas: puede pedir ayuda a un empleado en la recepción.', 'Busca la línea que habla de las sillas de ruedas y lee qué pueden pedir.')],
+    ['icf-en-avisos-1', '«Must» va sin «to» y «closed from … until …» dice desde cuándo y hasta cuándo.',
+      hueco('Completa el aviso', ['PARK RULES', 'Dogs [[must]] stay on a lead.', 'The playground is [[closed]] from 6 p.m. [[until]] 7 a.m.'], ['must to', 'close', 'since'],
+        'Reglas del parque. Los perros deben ir con correa. El parque infantil está cerrado de 6 p. m. a 7 a. m.',
+        '«Must» obliga y va sin «to»; un lugar está «closed» (cerrado) y «from … until …» marca el horario.', 'Después de la palabra que obliga no va «to»; y piensa cómo se dice «hasta» una hora.')],
+    ['icf-en-avisos-1', '«Staff only» es solo empleados: la respuesta cortés pide otra salida.',
+      dialogo({ lugar: 'En la puerta de la sala de profesores', turnos: [['Portero', 'Sorry, this room is for staff only.']],
+        opciones: ['Oh, sorry. Where can students wait?', 'Thanks, I am staff only.', 'OK, I must to go out.', 'Yes, the room is out of order.'], answer: 0,
+        porque: { 1: 'Tú no trabajas ahí: eres estudiante.', 2: 'Después de «must» no va «to».', 3: 'Nadie habló de algo dañado.' } },
+        'El portero dice que solo entran empleados: se pide disculpa y se pregunta dónde se puede esperar.', 'El portero te dice que no puedes entrar: responde con cortesía y pregunta otra cosa.')],
+    ['icf-en-avisos-2', 'Una definición dice qué hace la persona: el verbo decide la palabra.',
+      lee('Lee la definición y responde', { texto: { tipo: 'nota', t: 'This person buys things in a shop or at a market.' },
+        q: 'Which word is it?', opciones: ['customer', 'baker', 'farmer', 'basket'], answer: 0,
+        porque: { 1: 'Esa persona hace pan y lo vende.', 2: 'Esa persona cultiva.', 3: 'Es una cosa, no una persona.' } },
+        '«Buys things» es comprar: la persona que compra es un cliente.', 'Lee el verbo de la definición: ¿esa persona vende, hace o compra?')],
+    ['icf-en-avisos-2', '«Because» da la razón; «so» trae el resultado.',
+      hueco('Completa la frase', ['At the fruit stall, Don Hernán only takes [[cash]] [[because]] his phone is very old.'], ['basket', 'so', 'however'],
+        'En el puesto de frutas, don Hernán solo recibe efectivo porque su celular es muy viejo.',
+        'Con lo que se paga es el efectivo, «cash»; y la segunda parte explica la primera, así que va «because».', 'Lo primero es con qué se paga; lo segundo explica por qué no usa el celular.')],
+    ['icf-en-avisos-2', 'Una sola persona hace la acción: el verbo lleva -s.',
+      arma('es-en', 'La panadera trabaja en la plaza los domingos.', 'The baker works in the square on Sundays.', ['work', 'farmer', 'sunday'],
+        '«The baker» es una sola persona: «works». «En la plaza» es «in the square» y «los domingos», «on Sundays».', 'Una sola persona hace la acción: revisa la terminación del verbo y el plural del día.', ['On Sundays the baker works in the square.'])],
   ]);
 })());

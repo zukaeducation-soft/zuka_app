@@ -29,7 +29,7 @@ test('el mundo va entre los verbos y los avisos, con sus tres lecciones, lámina
   assert.equal(U.lessons.map(l => l.id).join(), IDS.join());
   assert.equal(U.lessons.map(l => l.title).join('|'), 'Should and have to|If and will|It is made');
   assert.ok(get(ctx, 'WORLDS')['icf-en-modales'].art.includes('data-style="neon"'));
-  assert.equal(U.exam.items.length, 12);
+  assert.ok(U.exam.items.length >= 9, 'evaluación');
 });
 
 test('la ruta: cada lección recuerda la anterior y los avisos recuerdan este mundo', () => {
@@ -40,7 +40,7 @@ test('la ruta: cada lección recuerda la anterior y los avisos recuerdan este mu
 
 // Desde la spec 2026-12-05-ingles-idiomas las lecciones son de ejercicios cortos de idioma (el reparto lo revisa
 // tests/en-idioma.test.js); los juegos propios md- siguen en el gimnasio.
-test('las lecciones son de ejercicios de idioma, cada una con su estructura y su texto; los juegos md- quedan en el gimnasio', () => {
+test('las lecciones son de ejercicios de idioma, cada una con su estructura y su texto; desde el 2026-12-05 el gimnasio también es de idioma', () => {
   const forma = { 'icf-en-modales-1': /\b(have to|has to|don't have to|mustn't|should|shouldn't)\b/i, 'icf-en-modales-2': /\b(if|will|won't|might)\b/i,
     'icf-en-modales-3': /\b(is|are|was|were|be) (made|wrapped|roasted|served|opened|allowed|sold|grown)\b/i };
   for (const l of U.lessons) {
@@ -49,7 +49,6 @@ test('las lecciones son de ejercicios de idioma, cada una con su estructura y su
     assert.ok(frases.filter(f => forma[l.id].test(f)).length >= 3, `${l.id}: pocas frases con su estructura`);
   }
   assert.equal(new Set(U.lessons.map(l => l.ex.find(e => e.game === 'en-lee').params.texto.t)).size, 3);
-  assert.ok(propios().length >= 2, 'el gimnasio dejó de usar los juegos md-');
 });
 
 test('instrucciones, pistas, explicaciones y avisos de los ejercicios van en español', () => {
@@ -139,8 +138,8 @@ test('ningún ejercicio llega antes de enseñar sus palabras, y los textos queda
     for (const w of palabras(textoDe(def, def.pasos.length - 1))) vistas.add(w);
     for (const w of palabras(l.ex.filter(e => e.params.doc).flatMap(e => e.params.doc.paras).join(' '))) if (!conocida(vistas, w)) faltan.push(`${l.id} texto: ${w}`);
   }
-  for (const w of palabras(U.exam.items[0].ex.params.doc.paras.join(' '))) if (!conocida(vistas, w)) faltan.push(`evaluación: ${w}`);
-  for (const r of retos()) for (const { ex } of r.steps) for (const w of palabras([...ex.params.doc.paras, ...pide(ex)].join(' '))) if (!conocida(vistas, w)) faltan.push(`${r.id}: ${w}`);
+  for (const w of palabras(U.exam.items.find(it => it.ex.params.doc).ex.params.doc.paras.join(' '))) if (!conocida(vistas, w)) faltan.push(`evaluación: ${w}`);
+  for (const r of retos()) for (const { ex } of r.steps) for (const w of palabras([...(ex.params.doc?.paras || []), ...pide(ex)].join(' '))) if (!conocida(vistas, w)) faltan.push(`${r.id}: ${w}`);
   assert.equal([...new Set(faltan)].join('\n'), '');
 });
 
@@ -164,7 +163,7 @@ test('la explicación no regala las respuestas y nada se calca', () => {
     if (expl.includes(limpio(c))) malas.push(c);
   }
   const gym = limpio(JSON.stringify(retos().map(r => r.steps.map(s => [s.ex.params.oraciones, s.ex.params.casos, s.ex.params.fichas, s.ex.params.cruces]))));
-  const ev = limpio(U.exam.items.map(it => [it.ex.params.q, ...it.ex.params.options].join(' . ')).join(' . '));
+  const ev = limpio(U.exam.items.map(it => [it.ex.params.q, ...(it.ex.params.options || it.ex.params.opciones || [])].join(' . ')).join(' . '));
   for (const e of U.lessons.flatMap(todo)) for (const f of frases(e)) for (const [donde, t] of [['gimnasio', gym], ['evaluación', ev]]) if (t.includes(limpio(f))) malas.push(`${donde}: ${f}`);
   assert.equal(malas.join('\n'), '');
 });
@@ -196,13 +195,15 @@ test('los dibujos de la explicación no se salen del lienzo ni traen letra de p�
   }
 });
 
-test('la evaluación usa otro texto, con cuatro preguntas A–D por lección y las letras repartidas sin patrón', () => {
+// Desde el 2026-12-05 la evaluación mezcla, por lección, una pregunta A–D sobre otro texto con ejercicios de idioma nuevos
+// (los revisa tests/en-idioma.test.js).
+test('la evaluación usa otro texto: una pregunta A–D por lección con letras distintas, y lo demás de idioma', () => {
   const textos = U.lessons.flatMap(todo).map(e => e.params.doc?.id).filter(Boolean), ev = U.exam.items;
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 4, id);
-  const k = ev.map(it => it.ex.params.answer);
-  for (let l = 0; l < 4; l++) assert.equal(k.filter(x => x === l).length, 3, 'ABCD'[l]);
-  assert.ok(!/0123|1230|2301|3012/.test(k.join('')), `patrón: ${k.join('')}`);
+  const ad = ev.filter(it => it.ex.game === 'pregunta-examen');
+  assert.ok(ad.every(it => !textos.includes(it.ex.params.doc.id)));
+  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' || /^en-/.test(it.ex.game)));
+  for (const id of IDS) assert.equal(ad.filter(it => it.lesson === id).length, 1, id);
+  assert.equal(new Set(ad.map(it => it.ex.params.answer)).size, 3, 'letras');
 });
 
 test('el gimnasio tiene un reto de Fuerza y uno de Élite', () => {

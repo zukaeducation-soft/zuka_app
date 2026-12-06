@@ -77,8 +77,7 @@ test('cada lección practica su tiempo verbal con ejercicios de idioma y lee su 
 });
 
 test('juegos nuevos: puros, con guía, una sola respuesta y ninguno nace resuelto', () => {
-  // Los juegos propios del mundo siguen en el gimnasio (las lecciones ya son de ejercicios de idioma).
-  assert.ok(usos().some(x => ['pon-verbo', 'linea-tiempo'].includes(x.game)), 'el gimnasio dejó de usar los juegos del mundo');
+  // Desde el 2026-12-05 el gimnasio también es de ejercicios de idioma: aquí se revisan los juegos del mundo donde aún se usen.
   for (const n of ['pon-verbo', 'frecuencia', 'linea-tiempo']) {
     const lista = usos().filter(x => x.game === n);
     for (const e of lista) {
@@ -97,14 +96,15 @@ test('juegos nuevos: puros, con guía, una sola respuesta y ninguno nace resuelt
   for (const e of usos().filter(x => x.game === 'linea-tiempo')) assert.ok(['in the past', 'usually', 'right now'].includes(e.params.meta), e.params.meta);
 });
 
-test('la evaluación usa otro texto, con tres preguntas A–D por lección y sin patrón en las letras', () => {
+// Desde el 2026-12-05 la evaluación mezcla, por lección, una pregunta A–D sobre otro texto con ejercicios de idioma nuevos
+// (los revisa tests/en-idioma.test.js).
+test('la evaluación usa otro texto: una pregunta A–D por lección con letras distintas, y lo demás de idioma', () => {
   const textos = U.lessons.flatMap(todo).map(e => e.params.doc?.id).filter(Boolean), ev = U.exam.items;
-  assert.equal(ev.length, 9);
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  const k = ev.map(it => it.ex.params.answer);
-  for (let l = 0; l < 4; l++) { const n = k.filter(x => x === l).length; assert.ok(n >= 1 && n <= 3, `${'ABCD'[l]}: ${n}`); }
-  assert.ok(!/0123|1230|2301|3012/.test(k.join('')), `patrón: ${k.join('')}`);
+  const ad = ev.filter(it => it.ex.game === 'pregunta-examen');
+  assert.ok(ad.every(it => !textos.includes(it.ex.params.doc.id)));
+  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' || /^en-/.test(it.ex.game)));
+  for (const id of IDS) assert.equal(ad.filter(it => it.lesson === id).length, 1, id);
+  assert.equal(new Set(ad.map(it => it.ex.params.answer)).size, 3, 'letras');
 });
 
 test('el gimnasio tiene un reto de Fuerza y uno de Élite', () => {
