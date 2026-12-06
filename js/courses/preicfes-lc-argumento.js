@@ -1,91 +1,143 @@
 // Preicfes · Lectura Crítica · mundo 3 «Tesis y Argumentos» (spec 2026-11-25-preicfes-estructura). Textos escritos para Zuka.
+// Lectura que se ve como la vida real (spec 2026-12-05-lectura-creativa): la lección 1 es una columna de opinión y la 2, un
+// debate; siete juegos lc- distintos por lección (el primero, «Lee a tu ritmo») y, en la evaluación, una A–D y dos juegos lc-.
 PI_MUNDOS.push((() => {
-  const { leccion, mundo, x, F, T, P, S, preg, guion } = ICF;
+  const { leccion, mundo, x, preg, guion } = ICF;
 
-  const RECREO = {
-    id: 'icf-recreo', title: 'Devuélvannos el recreo',
-    ficha: { autor: 'Camila Duarte, profesora', fuente: 'Columna de opinión de un diario regional', fecha: 'Abril de 2026' },
-    paras: [
+  // ── Lección 1: columna de opinión ──────────────────────────────────────────────────────────────────────────────────────
+  const RECREO = { forma: 'columna', titulo: 'Devuélvannos el recreo',
+    ficha: { autor: 'Camila Duarte', cargo: 'Profesora de un colegio público de Tunja', seccion: 'Opinión' },
+    partes: [
       'En muchos colegios el recreo se ha ido encogiendo sin que nadie lo decidiera en voz alta. Primero fueron cinco minutos para un anuncio; después, diez para recuperar una clase. Hoy hay jornadas de siete horas con un descanso que apenas alcanza para hacer la fila de la tienda. Sostengo que recortar el recreo no le gana tiempo al aprendizaje: se lo quita.',
       'La primera razón es que la atención se gasta. Cualquiera que haya dictado una sexta hora sabe que repetir una explicación a un grupo agotado toma más tiempo que darla una sola vez a un grupo despierto. Un estudio en escuelas rurales comparó dos horarios iguales, salvo por un segundo descanso de quince minutos: los cursos que lo tenían terminaron el mismo programa con menos tareas pendientes.',
       'La segunda razón es menos evidente. En el patio se aprende algo que no cabe en el tablero: ponerse de acuerdo sobre unas reglas, perder sin pelear, invitar a quien se quedó solo. Ningún taller de convivencia reemplaza esa práctica diaria, porque nadie aprende a negociar escuchando una charla sobre negociación.',
-      'Se dirá que los resultados de las pruebas son bajos y que cada minuto cuenta. Es una preocupación legítima; la comparto. Pero contar minutos no es lo mismo que aprovecharlos. Si de una hora de clase solo se aprovecha la mitad, quitar el descanso para añadir otra hora igual es echar agua en un balde roto.',
+      { cita: true, t: 'Contar minutos no es lo mismo que aprovecharlos.' },
+      'Se dirá que los resultados de las pruebas son bajos y que cada minuto cuenta. Es una preocupación legítima; la comparto. Pero si de una hora de clase solo se aprovecha la mitad, quitar el descanso para añadir otra hora igual es echar agua en un balde roto.',
       'También se dirá que en el recreo ocurren los conflictos. Es cierto que ocurren allí; no es cierto que el recreo los cause. Los conflictos llegan de la casa, del salón o del celular, y el patio es el lugar donde se ven. Cerrarlo para que no se vean se parece a romper el termómetro para bajar la fiebre.',
       'No pido recreos eternos. Pido dos descansos de veinte minutos, vigilados y con algo que hacer, y que durante un semestre se midan las tareas, las faltas y los conflictos. Si me equivoco, los datos lo dirán. Si no, habremos recuperado algo que nunca debimos gastar.',
-    ],
-  };
-  const l1 = leccion('icf-lc-argumento-1', 'Tesis y razones', guion(
+    ] };
+  const FRUTA = { forma: 'columna', titulo: 'Fruta en la tienda, por favor',
+    ficha: { autor: 'Mariana Ospina', cargo: 'Estudiante de grado 10', seccion: 'Opinión' },
+    partes: [
+      'En la tienda de mi colegio hay cuarenta clases de paquetes y ni una fruta. Quien quiere comer sano en el descanso tiene que traerlo de la casa.',
+      'Creo que la tienda debería vender fruta picada a buen precio. La razón es sencilla: sí la compraríamos. El mes pasado hicimos una encuesta en tres cursos y dos de cada tres estudiantes dijeron que pagarían por un vaso de mango o de papaya.',
+      'El tendero dice que la fruta se daña y que nadie la pide. Tiene razón en lo primero, pero no en lo segundo: nadie pide lo que nunca ha visto en la vitrina.',
+      'No propongo prohibir los paquetes. Propongo una prueba de un mes con fruta en la vitrina. Si no se vende, me callo; si se vende, ganamos todos.',
+    ] };
+  const l1 = Object.assign(leccion('icf-lc-argumento-1', 'Tesis y razones', guion(
     ['La tesis', 'Es lo que el autor quiere que aceptes. A veces la anuncia: «sostengo que», «creo que».'],
     ['Las razones', 'Responden por qué. Sin ellas la tesis es solo una opinión.'],
     ['El contraargumento', 'Es lo que dirían otros: «se dirá que…». El autor lo trae para responderlo.'],
     ['El ejemplo y la analogía', 'Un dato prueba; una comparación hace ver. No son lo mismo.']), [
-    x('subraya-tesis', 'Subraya la oración del párrafo 1 que dice lo que la columna va a **defender**.', { doc: RECREO, nums: [1], n: 1, va: ['1.3'], mira: { '1.0': 'Cuenta un cambio que se ha dado; todavía no defiende nada.', '1.1': 'Da dos casos de ese cambio.', '1.2': 'Describe lo que pasa hoy en las jornadas.' }, bien: '«Sostengo que» anuncia la tesis.' },
-      'La última oración empieza con «Sostengo que»: lo demás prepara el terreno.', 'Busca el verbo con el que la autora toma posición.'),
-    x('pieza-argumento', 'Ata cada pieza a la oración que cumple ese papel.', { doc: RECREO, lineas: ['Se dirá que cada minuto cuenta.', 'Recortar el recreo le quita tiempo al aprendizaje.', 'Contar minutos no es aprovecharlos.', 'Un grupo agotado necesita más explicaciones.'],
-      ...T(['tesis', 1, 'Es lo que se defiende en toda la columna.'], ['argumento', 3, 'Es una razón a favor de lo que se defiende.'], ['contraargumento', 0, 'Es lo que dirían quienes piensan distinto.'], ['respuesta al contraargumento', 2, 'Contesta a quienes piensan distinto.']), bien: 'Tesis, razón, objeción y respuesta.' },
-      'La tesis es lo defendido, el cansancio es una razón, «se dirá» trae la objeción y la diferencia entre contar y aprovechar la responde.', 'Pregunta en cada oración: ¿se defiende, se razona, se objeta o se contesta?'),
-    x('mapa-margen', 'Lleva al margen qué hace cada párrafo. Sobra una nota.', { doc: RECREO,
-      ...F(['presenta el problema y la tesis', 0, 'Busca «Sostengo».'], ['da una razón con un estudio', 1, 'Busca «La primera razón».'], ['da una razón de convivencia', 2, 'Busca «La segunda razón».'], ['responde a quien cuenta minutos', 3, 'Busca las pruebas y los minutos.'], ['responde a quien teme conflictos', 4, 'Busca «También se dirá».'], ['propone y se arriesga a medir', 5, 'Busca lo que pide.'], ['narra un recreo de su infancia', null, 'La autora no cuenta su infancia.']),
-      luz: [[1, 'Sostengo que'], [2, 'La primera razón'], [3, 'La segunda razón'], [4, 'Se dirá que'], [5, 'También se dirá'], [6, 'Pido dos descansos']], bien: 'Tesis, dos razones, dos respuestas y una propuesta.' },
-      'La columna anuncia su tesis, la apoya dos veces, responde dos objeciones y termina con una propuesta que se puede medir.', 'Lee los comienzos: «sostengo», «la primera», «se dirá», «pido».'),
-    x('pilares', 'El techo es la tesis. Lleva abajo lo que la sostiene y al patio lo que no.', { doc: RECREO, idea: 'Recortar el recreo le quita tiempo al aprendizaje',
-      ...F(['Con un segundo descanso quedaron menos tareas pendientes.', 0, '¿Muestra que descansar ayudó a avanzar?'], ['Un grupo cansado obliga a repetir.', 0, '¿Muestra que el cansancio gasta tiempo?'], ['En el patio se aprende a negociar.', 0, '¿Muestra un aprendizaje que se perdería?'], ['Hay fila en la tienda.', 1, 'Si no hubiera fila, ¿cambiaría la tesis?'], ['La columna salió en un diario regional.', 1, 'Si saliera en otro, ¿cambiaría la tesis?']), bien: 'Tres razones sostienen; dos datos sueltos, no.' },
-      'El estudio, el cansancio y la negociación sostienen la tesis; la fila y el diario no la tocan.', 'Quita cada oración y mira si la tesis queda igual de firme.'),
-    x('pinta-tipos', 'Pinta cada oración según lo que aporta.', { doc: RECREO, plumas: ['dato', 'comparación', 'opinión'],
-      ...P(['Los cursos con segundo descanso terminaron el programa.', 0, '¿Se midió, se compara con otra cosa o se juzga?'], ['Es echar agua en un balde roto.', 1, '¿Se midió, se compara con otra cosa o se juzga?'], ['Es una preocupación legítima.', 2, '¿Se midió, se compara con otra cosa o se juzga?'], ['Se parece a romper el termómetro.', 1, '¿Se midió, se compara con otra cosa o se juzga?'], ['Nunca debimos gastarlo.', 2, '¿Se midió, se compara con otra cosa o se juzga?']), bien: 'Medir, comparar y juzgar.' },
-      'El estudio se midió, el balde y el termómetro comparan, y «legítima» y «nunca debimos» juzgan.', 'Pregunta si la oración se podría comprobar con un registro.'),
-    x('talla-idea', 'Tres resúmenes del párrafo 5: pon cada uno en su talla.', { doc: RECREO, p: 5, rot: ['se queda en un detalle', 'justa', 'dice de más'],
-      ...F(['Algunos conflictos llegan del celular.', 0, 'Es cierto, pero ¿para qué lo dice?'], ['Los conflictos se ven en el recreo, pero no los causa.', 1, 'Compárala con las dos primeras oraciones.'], ['En el recreo nunca hay conflictos.', 2, 'Compara «nunca» con la segunda oración.']),
-      luz: [[5, 'no es cierto que el recreo los cause']], bien: 'Ocurrir en un lugar no es ser causado por él.' },
-      'El celular es un ejemplo; «nunca» contradice que la autora acepta que allí ocurren.', 'La idea justa vale para la concesión y para la respuesta.'),
-    x('bisagras', 'Pon en cada hueco la palabra que une las dos ideas. Sobran dos.', { doc: RECREO, pares: [['Es una preocupación legítima.', 'contar minutos no es aprovecharlos.'], ['Ningún taller reemplaza esa práctica,', 'nadie aprende a negociar oyendo una charla.'], ['Durante un semestre se medirá.', 'sabremos quién tenía razón.']],
-      ...F(['Pero', 0, 'Opone: ¿dónde se concede algo y luego se corrige?'], ['porque', 1, 'Da la razón: ¿dónde lo segundo explica lo primero?'], ['Así', 2, 'Trae el resultado: ¿dónde lo segundo sale de lo primero?'], ['Es decir,', null, 'Repetiría la misma idea: ninguna pareja repite.'], ['por ejemplo,', null, 'Daría un caso: ninguna segunda idea lo es.']), bien: 'Conceder, explicar y concluir.' },
-      'Se concede y se corrige, se explica por qué y se saca el resultado de medir.', 'Di con tus palabras qué hace la segunda idea.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: RECREO, lineas: ['Recortar el recreo le quita tiempo al aprendizaje.', 'La jornada tiene siete horas.', 'El cansancio hace repetir y el patio enseña a convivir.', 'Contar minutos no es aprovecharlos.', 'La fila es larga.', 'Propone dos descansos y medir.'], ...S([1, 4], { 0: 'Es la tesis de la columna.', 2: 'Son las dos razones.', 3: 'Es la respuesta a la objeción.', 5: 'Es la propuesta.' }), bien: 'Tesis, razones, respuesta y propuesta.' },
-      'Las horas y la fila describen; las demás arman el argumento.', 'Guarda lo que alguien necesitaría para discutir con la autora.'),
-  ]);
+    x('lc-ritmo', 'Lee a tu ritmo esta columna corta y di qué defiende su autora.', { doc: FRUTA, q: '¿Qué defiende la columna?',
+      opciones: ['Que la tienda escolar venda fruta a buen precio, porque los estudiantes sí la comprarían.', 'Que se prohíban los paquetes en la tienda del colegio.', 'Que el tendero tiene razón y la fruta no se vende.'], answer: 0,
+      porque: { 1: 'La autora dice lo contrario: no propone prohibir los paquetes.', 2: 'Le da razón en que la fruta se daña, no en que nadie la pida.' } },
+      'La tesis está en «Creo que la tienda debería vender fruta picada a buen precio», y la razón es que la encuesta muestra que sí la comprarían.',
+      'Fíjate en la oración que empieza con un verbo de opinión en primera persona: lo demás la apoya o responde al tendero.'),
+    x('lc-titular', 'Arma con dos fichas la tesis de la columna: de qué habla y qué defiende.', { doc: RECREO, rotulo: 'La tesis en dos piezas',
+      casillas: ['De qué habla', 'Qué defiende'], answer: ['Recortar el recreo', 'le quita tiempo al aprendizaje'], extra: ['La fila de la tienda', 'mejora los resultados'], detalles: ['La fila de la tienda'] },
+      'La columna habla del recreo recortado y defiende que recortarlo le quita tiempo al aprendizaje. La fila es un detalle y «mejora los resultados» dice lo contrario de la autora.',
+      'Busca la oración del primer párrafo donde la autora toma posición con un verbo en primera persona y pártela en dos.'),
+    x('lc-lupa', 'La autora usa una comparación. Suelta en la frase lo que quiere decir «balde roto» en esta columna.', { doc: RECREO,
+      frase: 'Quitar el descanso para añadir otra hora igual es echar agua en un balde roto.', palabra: 'balde roto',
+      opciones: ['una clase que solo se aprovecha a medias', 'un balde que el colegio tiene que comprar', 'un recreo sin vigilancia'], answer: 0,
+      porque: { 1: 'Nadie habla de comprar baldes: es una comparación, no una cosa real.', 2: 'La frase habla de añadir horas de clase, no del recreo.' } },
+      'Si de una hora solo se aprovecha la mitad, añadir otra igual es como echar agua a un balde con un hueco. Es una analogía: hace ver la idea, pero no la prueba.',
+      'Lee lo que dice justo antes, en la misma oración: ¿qué se pierde como el agua que se escapa por un hueco?'),
+    x('lc-voces', 'Una columna también trae lo que dirían otros. Lleva cada idea a quien la sostiene.', { doc: RECREO,
+      voces: [{ nombre: 'Camila Duarte', rol: 'Autora de la columna' }, { nombre: 'Quienes la critican', rol: 'Contraargumento' }],
+      citas: [{ t: 'Cada minuto cuenta para subir los resultados.', de: 1 }, { t: 'Recortar el recreo no le gana tiempo al aprendizaje.', de: 0 }, { t: 'En el recreo es donde ocurren los conflictos.', de: 1 }, { t: 'Los datos dirán si me equivoco.', de: 0 }] },
+      '«Se dirá que» y «También se dirá» presentan lo que piensan quienes critican: los minutos y los conflictos. La tesis y la apuesta por medir son de la autora.',
+      'Busca las dos oraciones que empiezan anunciando lo que otros dirían: lo que viene después no lo piensa la autora, lo responde.'),
+    x('lc-evidencia', 'Toca en la columna las frases que prueban la afirmación: todas y solo esas.', { doc: RECREO,
+      afirmacion: 'Para la autora, en el recreo también se aprende.', prueban: ['En el patio se aprende algo', 'Ningún taller de convivencia'] },
+      'La segunda razón dice que en el patio se aprende lo que no cabe en el tablero y que ningún taller reemplaza esa práctica. Las demás frases hablan del cansancio o de los minutos.',
+      'Busca la razón que la autora llama «menos evidente» y mira qué se aprende fuera del salón.'),
+    x('lc-esquema', 'Arma el mapa de la columna: arrastra a cada parte lo que hace en el argumento.', { doc: RECREO,
+      casillas: [{ parte: 0, rotulo: 'Párrafo 1' }, { parte: 1, rotulo: 'Párrafo 2' }, { parte: 4, rotulo: 'Párrafo 4' }, { parte: 6, rotulo: 'Último párrafo' }],
+      answer: ['presenta el problema y la tesis', 'da una razón con un estudio', 'responde a una objeción', 'propone algo que se puede medir'], extra: ['narra un recreo de su infancia'] },
+      'Abre con el problema y la tesis, la apoya con un estudio, responde a quien cuenta minutos y cierra con una propuesta que se puede comprobar. Ningún párrafo narra su infancia.',
+      'Lee cómo empieza cada parte: «Sostengo», «La primera razón», «Se dirá», «Pido». Cada comienzo delata su papel.'),
+    x('lc-detective', 'Marca las pistas del último párrafo y elige qué se puede concluir sobre la autora.', { doc: RECREO,
+      pistas: ['durante un semestre se midan', 'los datos lo dirán'],
+      conclusiones: ['Si la prueba saliera mal, la autora tendría que revisar su tesis.', 'La autora no cambiaría de idea, digan lo que digan los datos.', 'La autora quiere quitar la sexta hora de clase.'], answer: 0,
+      porque: { 1: 'Ella misma dice que los datos podrían mostrar que se equivoca.', 2: 'No propone quitar clases, sino cambiar los descansos.' } },
+      'Pide medir durante un semestre y dice que los datos dirán si se equivoca: acepta que una prueba en contra la obligaría a revisar lo que sostiene.',
+      'Busca en el último párrafo qué pide comprobar y qué dice que pasaría si no tuviera razón.'),
+  ]), { forma: 'columna' });
 
-  const ARBOL = {
-    id: 'icf-nativas', title: '¿Sembrar mil árboles en un día?',
-    ficha: { autor: 'Julián Mosquera, ingeniero forestal', fuente: 'Revista ambiental universitaria', fecha: 'Mayo de 2026' },
-    paras: [
-      'Cada año, por estas fechas, aparecen fotos de jornadas en las que se siembran mil árboles en una mañana. La gente suda, se ensucia, canta y sonríe. Yo he estado en varias, con botas prestadas, y guardo esas fotos con cariño. Por eso me cuesta decir lo que sigue: la mayoría de esas jornadas no siembra bosques.',
-      'Para saberlo, un equipo de la universidad volvió, tres años después, a veintidós lugares donde se había celebrado una siembra masiva. De cada cien árboles seguían vivos veintiocho. En los seis lugares donde una familia o una escuela se había encargado de regar y limpiar, vivían sesenta y cuatro. La diferencia no estaba en la especie ni en el suelo: estaba en que alguien volviera.',
-      'Hay un segundo problema. Para que la siembra sea rápida se escogen árboles que crecen rápido, casi siempre de una sola especie y traídos de otra parte. Un grupo de árboles iguales no es un bosque, del mismo modo que una bodega llena de ladrillos no es una casa. Faltan las relaciones: la planta que le da sombra a otra, el insecto que la poliniza, el hongo que le lleva agua.',
-      'Quienes organizan estas jornadas responden que, aunque muchos árboles mueran, la siembra educa. Tienen parte de razón. Una niña que planta un árbol mira distinto la montaña. Pero si al año siguiente vuelve y encuentra un palo seco, también aprende algo, y no es lo que queríamos enseñarle.',
-      'No propongo dejar de sembrar. Propongo cambiar la unidad de medida. En vez de contar cuántos árboles se plantaron, contemos cuántos viven a los tres años. Con esa sola pregunta, las jornadas serían más pequeñas, usarían especies nativas y tendrían un responsable por cada árbol. Algunas no se harían, y estaría bien: es mejor una cuadrilla que cuida doscientos árboles durante tres años que mil personas que no vuelven nunca.',
-      'Sembrar es un verbo que engaña: parece que termina cuando se tapa el hueco. En realidad, ahí apenas empieza.',
-    ],
-  };
-  const l2 = leccion('icf-lc-argumento-2', 'Fortalecer y debilitar', guion(
+  // ── Lección 2: debate ──────────────────────────────────────────────────────────────────────────────────────────────────
+  const SIEMBRA = { forma: 'debate', titulo: '¿Sembrar mil árboles en un día?',
+    ficha: { pregunta: '¿Sirven las jornadas de siembra masiva?', lados: ['Sí sirven', 'No así'] },
+    partes: [
+      { lado: 'm', quien: 'Moderadora', t: 'Bienvenidos al debate del foro ambiental del colegio. Cada equipo presenta su postura y luego responde al otro. Empieza el equipo que defiende las jornadas de siembra masiva.' },
+      { lado: 'a', quien: 'Equipo Sí', t: 'Cada año miles de voluntarios siembran mil árboles en una mañana. Esas jornadas sirven, porque reúnen a la comunidad y enseñan a cuidar la montaña. En nuestra última siembra participaron trescientas personas, y muchas nunca habían cogido una pala. Una niña que planta un árbol mira distinto el bosque toda la vida.' },
+      { lado: 'b', quien: 'Equipo No', t: 'Nadie duda de las buenas intenciones. Pero un equipo de la universidad volvió, tres años después, a veintidós lugares donde se había hecho una siembra masiva. De cada cien árboles seguían vivos veintiocho. En los seis lugares donde una familia o una escuela se encargó de regar, vivían sesenta y cuatro. La diferencia estaba en que alguien volviera.' },
+      { lado: 'a', quien: 'Equipo Sí', t: 'Veintidós lugares no son todo el país. Además, aunque muchos árboles mueran, la siembra educa. Si de cada cien sobreviven veintiocho, igual quedan árboles que antes no estaban.' },
+      { lado: 'b', quien: 'Equipo No', t: 'Hay un segundo problema. Para sembrar rápido se escogen árboles de una sola especie, traídos de otra parte. Un grupo de árboles iguales no es un bosque, del mismo modo que una bodega llena de ladrillos no es una casa. Y si la niña vuelve al año siguiente y encuentra un palo seco, también aprende algo, pero no lo que queríamos enseñarle.' },
+      { lado: 'm', quien: 'Moderadora', t: 'Para cerrar, cada equipo dice qué propone.' },
+      { lado: 'a', quien: 'Equipo Sí', t: 'Seguir con las jornadas y pedir a cada colegio que adopte un pedazo de lo sembrado.' },
+      { lado: 'b', quien: 'Equipo No', t: 'Contar cuántos árboles viven a los tres años, no cuántos se plantaron, y usar especies nativas con un responsable por cada árbol.' },
+    ] };
+  const CANCHA = { forma: 'debate', ficha: { pregunta: '¿Abrir la cancha del colegio los sábados?', lados: ['A favor', 'En contra'] },
+    partes: [
+      { lado: 'm', quien: 'Moderador', t: 'Hoy discutimos si la cancha del colegio debe abrirse los sábados para los jóvenes del barrio.' },
+      { lado: 'a', quien: 'Equipo A favor', t: 'En el barrio no hay otro lugar seguro para jugar, y los sábados muchos se quedan en la esquina sin nada que hacer. Cuando la junta abrió la cancha en vacaciones, hubo menos peleas en el parque, según la policía del cuadrante.' },
+      { lado: 'b', quien: 'Equipo En contra', t: 'La idea es buena, y nadie aquí está en contra del deporte. Pero alguien tiene que cuidar. El año pasado se robaron dos arcos y nadie respondió. Sin un responsable, el colegio pagará los daños y los estudiantes se quedarán sin cancha entre semana.' },
+      { lado: 'a', quien: 'Equipo A favor', t: 'Entonces que la junta de acción comunal firme un compromiso y ponga un cuidador los sábados.' },
+      { lado: 'b', quien: 'Equipo En contra', t: 'Con un cuidador, un horario fijo y alguien que responda por los arcos, estaríamos de acuerdo.' },
+    ] };
+  const CHISTE = { forma: 'comic', titulo: 'Un año después', ficha: { serie: 'Los de once' },
+    partes: [
+      { esc: { lugar: 'bosque', gente: [{ x: 80, ropa: 't', pelo: 'largo', piel: 1, cara: 'feliz', brazos: 'arriba' }, { x: 236, ropa: 'a', cara: 'feliz', brazos: 'saluda' }] },
+        globos: [{ t: 'Mayo: jornada de siembra.', tipo: 'cartucho' }, { t: '¡Mil árboles en una mañana!', quien: 0 }, { t: '¡Somos un bosque!', quien: 1 }] },
+      { esc: { lugar: 'parque', gente: [{ x: 80, ropa: 't', pelo: 'largo', piel: 1, cara: 'triste', brazos: 'senala' }, { x: 236, ropa: 'a', cara: 'sorpresa' }] },
+        globos: [{ t: 'Un año después, en el mismo lugar.', tipo: 'cartucho' }, { t: 'Casi todos están secos.', quien: 0 }, { t: 'Aquí nadie volvió a regar…', quien: 1 }] },
+      { esc: { lugar: 'aula', gente: [{ x: 80, ropa: 't', pelo: 'largo', piel: 1, cara: 'serio', brazos: 'piensa' }, { x: 236, ropa: 'a', cara: 'serio', brazos: 'cruza' }] },
+        globos: [{ t: '¡Entonces todas las siembras del país son inútiles!', quien: 1 }, { t: 'Espera.', quien: 0 }] },
+    ] };
+  const l2 = Object.assign(leccion('icf-lc-argumento-2', 'Fortalecer y debilitar', guion(
     ['Fortalecer', 'Un dato nuevo fortalece si hace más creíble la tesis.'],
     ['Debilitar', 'La debilita si muestra una excepción importante, una causa distinta o que la prueba falla.'],
     ['Ni lo uno ni lo otro', 'Muchos datos son ciertos y no pesan nada.'],
     ['Generalizar', 'De pocos casos no se concluye sobre todos: mira cuántos y cómo se escogieron.']), [
-    x('balanza-tesis', 'Tesis: los árboles sobreviven más si alguien los cuida. ¿Qué hace cada dato?', { doc: ARBOL, tesis: 'Los árboles sobreviven más si alguien los cuida',
-      ...F(['En otros diez lugares cuidados vivieron más de la mitad.', 0, '¿El cuidado volvió a servir?'], ['Donde se dejó de regar, murieron en un año.', 0, '¿Qué pasó al quitar el cuidado?'], ['Los lugares cuidados tenían, además, riego del municipio.', 1, '¿Podría deberse a otra causa?'], ['Las fotos se publicaron en redes.', 2, '¿Cambia cuántos árboles viven?']), bien: 'Otra causa posible debilita.' },
-      'Repetir el resultado y quitar el cuidado apoyan; un riego aparte ofrece otra causa; las fotos no pesan.', 'Supón cierto cada dato: ¿creerías más o menos en que fue el cuidado?'),
-    x('subraya-tesis', 'Subraya la oración del párrafo 1 que dice lo que el autor va a **defender**.', { doc: ARBOL, nums: [1], n: 1, va: ['1.3'], mira: { '1.0': 'Cuenta lo que se ve cada año.', '1.1': 'Describe a la gente en las jornadas.', '1.2': 'Cuenta que él participó y les tiene cariño.' }, bien: 'Los dos puntos anuncian la tesis.' },
-      'Después de «lo que sigue» vienen los dos puntos y la tesis: la mayoría no siembra bosques.', 'Busca la oración que alguien podría discutir.'),
-    x('genero-o-cita', '¿El dato **fortalece** o **debilita** la tesis de que «una sola especie no hace un bosque»?', { doc: ARBOL, rot: ['fortalece', 'debilita'],
-      ...F(['Donde hay una sola especie hay menos aves', 0, '¿Muestra que faltan relaciones?'], ['Una plaga mató un cultivo de una sola especie', 0, '¿Le fue bien o mal a lo que es igual?'], ['Un bosque natural de una sola especie lleva siglos sano', 1, '¿Es un caso que contradice la tesis?'], ['En un plantío de pinos volvieron todos los insectos', 1, '¿Faltan o no las relaciones?']), bien: 'Un contraejemplo debilita.' },
-      'Menos aves y la plaga apoyan; un bosque sano de una especie y los insectos que vuelven la contradicen.', 'Compara cada dato con lo que la tesis diría que debe pasar.'),
-    x('descarta-prueba', 'Estas tres opciones son falsas. Ata cada una a una oración que la desmiente.', { doc: ARBOL, nums: [2, 4, 5], pregunta: 'Queda en pie', queda: 'El autor quiere medir los árboles que viven.',
-      ...T(['La diferencia se debió a la especie.', 3, 'Busca en qué estaba la diferencia.'], ['El autor cree que la siembra no educa nada.', [5, 6], 'Busca qué concede a los organizadores.'], ['El autor propone no sembrar más.', 8, 'Busca lo que dice que no propone.']), bien: 'Cada opción cae con una oración.' },
-      'La diferencia estaba en que alguien volviera, concede que tienen parte de razón y no propone dejar de sembrar.', 'Saca la palabra clave de cada opción y busca lo que el autor dice de ella.'),
-    x('dice-deduce', 'Lleva cada afirmación a su escalón.', { doc: ARBOL, nums: [2, 5], rot: ['lo dice', 'se deduce', 'ni lo dice ni se deduce'],
-      ...F(['Sin cuidado vivían 28 de cada 100.', 2, 'Mira bien: ¿el 28 es de los no cuidados o de todos los lugares?'], ['Se revisaron veintidós lugares.', 0, 'Léela junto a la primera oración del párrafo 2.'], ['Con la nueva medida habría jornadas más pequeñas.', 0, 'Léela junto a la propuesta del párrafo 5.'], ['Algunas jornadas de hoy dejarían pocos árboles vivos.', 1, '¿Por qué «algunas no se harían»?']),
-      luz: [[2, 'veintidós lugares'], [5, 'las jornadas serían más pequeñas']], bien: 'El 28 es de todos los lugares juntos.' },
-      'Los 22 lugares y el tamaño están escritos; que algunas no valgan se deduce; el 28 es del conjunto, no de los descuidados.', 'Revisa de qué grupo es cada número antes de aceptar la frase.'),
-    x('pista-tipo', 'Ata cada manera de convencer a su oración.', { doc: ARBOL, lineas: ['Yo he estado en varias y guardo esas fotos.', 'De cada cien seguían vivos veintiocho.', 'Una bodega de ladrillos no es una casa.', 'Tienen parte de razón.'],
-      ...T(['habla desde su experiencia', 0, 'Busca la primera persona.'], ['da una cifra', 1, 'Busca números.'], ['usa una analogía', 2, 'Busca una cosa comparada con otra.'], ['concede al contrario', 3, 'Busca dónde le reconoce algo a otros.']), bien: 'Experiencia, cifra, analogía y concesión.' },
-      'El autor combina su experiencia, un dato, una analogía y una concesión.', 'Pregunta con qué intenta convencer cada oración.'),
-    x('ajusta-alcance', 'Mueve cada perilla hasta que la conclusión no diga más que los datos.', { doc: ARBOL, filas: [{ antes: 'Los datos hablan de', topes: ['todas las siembras del país', 'veintidós lugares', 'un solo árbol'], va: 1 }, { antes: 'De las jornadas, el autor dice que no siembra bosques', topes: ['ninguna', 'la mitad', 'la mayoría'], va: 2 }, { antes: 'Propone contar los árboles', topes: ['vivos a los tres años', 'sembrados', 'vendidos'], va: 0 }], mira: ['Relee a cuántos lugares volvió el equipo.', 'Relee la última oración del párrafo 1.', 'Relee lo que propone contar en el párrafo 5.'], luz: [[2, 'veintidós lugares'], [1, 'la mayoría de esas jornadas'], [5, 'cuántos viven a los tres años']], bien: 'El alcance justo.' },
-      'Se estudiaron 22 lugares, se habla de la mayoría y se propone contar los que viven a los tres años.', 'Cuidado con «todas» y «ninguna»: compara con las palabras exactas.'),
-    x('tacha-resumen', 'Tacha las dos oraciones que sobran en el resumen.', { doc: ARBOL, lineas: ['La mayoría de las siembras masivas no hace bosque.', 'La gente suda.', 'Los árboles viven más si alguien vuelve.', 'Una sola especie no basta.', 'El autor guarda fotos.', 'Conviene contar los que viven.'], ...S([1, 4], { 0: 'Es la tesis del autor.', 2: 'Es la primera razón, con su estudio.', 3: 'Es la segunda razón.', 5: 'Es la propuesta.' }), bien: 'Tesis, dos razones y propuesta.' },
-      'El sudor y las fotos ambientan; lo demás es el argumento.', 'Deja lo que haría falta para discutir la propuesta.'),
-  ]);
+    x('lc-ritmo', 'Lee a tu ritmo este debate corto y di qué separa de verdad a los dos equipos.', { doc: CANCHA, q: '¿Qué separa de verdad a los dos equipos?',
+      opciones: ['Quién cuidaría la cancha y respondería por los daños.', 'Si el deporte les hace bien a los jóvenes del barrio.', 'Si la policía del cuadrante dice la verdad.'], answer: 0,
+      porque: { 1: 'Los dos equipos aceptan que la idea es buena; no discuten eso.', 2: 'Nadie pone en duda lo que dijo la policía.' } },
+      'El equipo en contra dice que «la idea es buena» y pide un responsable; al final, con un cuidador, estarían de acuerdo. El choque era quién cuida.',
+      'Mira en qué cede cada equipo y qué pide el que se opone para cambiar de opinión.'),
+    x('lc-voces', 'Lleva cada idea al equipo que la defiende en el debate.', { doc: SIEMBRA,
+      voces: [{ nombre: 'Equipo Sí', rol: 'Defiende las siembras masivas' }, { nombre: 'Equipo No', rol: 'Las critica' }],
+      citas: [{ t: 'La siembra educa aunque muchos árboles mueran.', de: 0 }, { t: 'Lo que cambia la supervivencia es que alguien vuelva.', de: 1 }, { t: 'Una sola especie no hace un bosque.', de: 1 }, { t: 'Cada colegio debería adoptar un pedazo de lo sembrado.', de: 0 }] },
+      'El Equipo Sí defiende que la siembra educa y propone que los colegios adopten lo sembrado; el Equipo No trae el estudio del cuidado y el problema de la especie única.',
+      'Relee los turnos por color: cada equipo repite su idea central al responder y al proponer.'),
+    x('lc-evidencia', 'Toca la frase en que un equipo pone en duda que el estudio valga para todos los casos.', { doc: SIEMBRA,
+      afirmacion: 'El Equipo Sí advierte que el estudio no permite hablar de todo el país.', prueban: ['Veintidós lugares no son todo el país'] },
+      'Al decir que veintidós lugares no son todo el país, el Equipo Sí señala el alcance del estudio: de pocos casos no se concluye sobre todos.',
+      'Busca la respuesta del Equipo Sí que menciona cuántos lugares se estudiaron.'),
+    x('lc-vineta', 'Un globo quedó vacío. Arrastra lo que responde la muchacha para frenar la conclusión de su amigo.', { modo: 'globo', doc: CHISTE, vineta: 2, globo: 1,
+      opciones: ['Espera: aquí se secaron, pero eso no prueba que pase igual en todas las siembras.', 'Espera: tienes razón, nunca más hay que sembrar.', 'Espera: los árboles se secan porque no les gusta la lluvia.'], answer: 0 },
+      'El amigo saca una conclusión sobre todo el país a partir de un solo lugar. Lo razonable es frenar la generalización: un caso no basta para hablar de todos.',
+      'Mira de cuántos lugares habla la historieta y de cuántos habla el amigo en su última frase.'),
+    x('lc-balanza', 'Suelta cada dato donde va: ¿hace más creíble la tesis, la debilita o no la toca?', { doc: SIEMBRA,
+      tesis: 'Las siembras masivas no hacen bosque si nadie vuelve a cuidar los árboles.',
+      datos: [{ t: 'En otros diez lugares cuidados por una escuela sobrevivió más de la mitad.', efecto: 'fortalece' }, { t: 'Los lugares cuidados tenían además un riego del municipio que los otros no tenían.', efecto: 'debilita' }, { t: 'Las fotos de la jornada tuvieron miles de reproducciones.', efecto: 'neutro' }, { t: 'Donde se dejó de regar, los árboles se secaron en un año.', efecto: 'fortalece' }] },
+      'Que el cuidado vuelva a funcionar y que al quitarlo mueran apoyan la tesis; un riego aparte ofrece otra causa y la debilita; las fotos no cambian cuántos árboles viven.',
+      'Supón que cada dato es cierto y pregúntate: ¿creería más o menos que fue el cuidado lo que salvó a los árboles?'),
+    x('lc-detective', 'Marca las dos cifras del estudio y elige la conclusión que se sostiene sin decir de más.', { doc: SIEMBRA,
+      pistas: ['De cada cien árboles seguían vivos veintiocho', 'vivían sesenta y cuatro'],
+      conclusiones: ['Donde alguien cuidó vivieron más del doble, aunque el estudio solo mira veintidós lugares.', 'En todo el país sobreviven veintiocho de cada cien árboles sembrados.', 'Los árboles cuidados vivieron porque eran de especies nativas.'], answer: 0,
+      porque: { 1: 'El estudio habla de veintidós lugares, no de todo el país.', 2: 'El debate no dice qué especies había en los lugares cuidados.' } },
+      'De veintiocho a sesenta y cuatro hay más del doble, y la conclusión se queda en lo que se midió: veintidós lugares, no el país entero.',
+      'Compara las dos cifras y fíjate de cuántos lugares salieron antes de aceptar una conclusión sobre todos.'),
+    x('lc-esquema', 'Arma el mapa del debate: ¿qué hace cada turno con la postura del otro?', { doc: SIEMBRA,
+      casillas: [{ parte: 1, rotulo: 'Equipo Sí, primer turno' }, { parte: 2, rotulo: 'Equipo No, primer turno' }, { parte: 3, rotulo: 'Equipo Sí, respuesta' }, { parte: 4, rotulo: 'Equipo No, respuesta' }],
+      answer: ['defiende las jornadas con su experiencia', 'trae un estudio que las pone en duda', 'objeta el alcance del estudio', 'suma otro problema con una analogía'], extra: ['cambia de tema sin responder'] },
+      'El Equipo Sí parte de su experiencia, el No responde con un estudio, el Sí le discute el alcance y el No añade la especie única con la bodega de ladrillos.',
+      'En cada turno pregúntate qué trae: una experiencia, un estudio, una objeción o una comparación.'),
+  ]), { forma: 'debate' });
 
+  // ── Evaluación ─────────────────────────────────────────────────────────────────────────────────────────────────────────
   const PANTALLA = {
     id: 'icf-partituras', title: 'Tocar sin partitura',
     paras: [
@@ -98,12 +150,43 @@ PI_MUNDOS.push((() => {
     ],
   };
   const Q = preg(PANTALLA, 'lectura');
+  const ROPA = { forma: 'blog', titulo: 'Un año sin comprar ropa nueva',
+    ficha: { blog: 'Vida en verde', autor: 'Sara Mejía', fecha: '2 de mayo', etiquetas: ['moda', 'consumo'], comentarios: 31, megusta: 120 },
+    partes: [
+      'Hace un año decidí no comprar ropa nueva y hoy sé que fue una buena decisión.',
+      'Creo que todos deberíamos comprar menos ropa, porque casi no usamos la mayoría de lo que compramos. Conté mis prendas: de ochenta, usaba veinte.',
+      'Algunos dirán que la ropa de segunda es fea. Yo encontré en una feria de trueque la chaqueta que más me elogian.',
+      'No pido dejar de vestirse bien. Pido revisar el armario antes de ir al centro comercial.',
+    ] };
+  const JORNADA = { forma: 'periodico', titulo: 'Estudiantes prefieren la jornada única',
+    ficha: { medio: 'El Diario Escolar', fecha: 'Lunes 4 de mayo', ciudad: 'Pereira', seccion: 'Educación' },
+    partes: [
+      'Nueve de cada diez estudiantes prefieren la jornada única, según una encuesta publicada ayer.',
+      'La encuesta se hizo en un solo colegio. Solo respondieron los cuarenta miembros del club de deportes, que entrenan en la tarde.',
+      'El rector anunció que pedirá la jornada única para toda la ciudad.',
+    ] };
   return mundo('icf-lc-argumento', 'Tesis y Argumentos', 'lectura', [l1, l2], [
     ['icf-lc-argumento-1', 'La tesis es lo que el autor quiere que aceptes, no el tema.', Q('La tesis del autor es que:', ['Las tabletas no deberían existir', 'Fue un error reemplazar por completo y de una vez las partituras de papel', 'El papel es mejor que cualquier aparato', 'El director mintió sobre el ahorro'], 1, 'Reconoce ventajas y critica que se hiciera «del todo y de una vez».', 'Busca la oración que empieza con «creo que».')],
-    ['icf-lc-argumento-1', 'Una concesión reconoce lo bueno de la otra postura.', Q('En el párrafo 4, al hablar de los compañeros con baja visión, el autor:', ['Concede un argumento a quienes defienden el cambio', 'Se burla de sus compañeros', 'Da una cifra para probar que las tabletas fallan', 'Contradice que existan las tabletas'], 0, 'Dice que es el mejor argumento que ha oído y que no lo discute: lo concede.', 'Fíjate en «no pienso discutirlo».')],
-    ['icf-lc-argumento-1', 'Una analogía o imagen hace ver una idea; no la prueba.', Q('La frase «nadie esperó nunca diez minutos a que se cargara el viento» sirve para:', ['Dar una cifra exacta de los ensayos', 'Mostrar con humor que las fallas de la tableta demoran más', 'Explicar cómo funciona una batería', 'Proponer ensayar en la calle'], 1, 'Compara las dos interrupciones con ironía: la del viento no obliga a esperar.', 'Piensa qué diferencia quiere hacer notar entre las dos fallas.')],
+    ['icf-lc-argumento-1', 'La tesis tiene dos piezas: de qué se habla y qué se defiende de eso.', x('lc-titular', 'Arma la tesis de este blog: de qué habla y qué defiende.', { doc: ROPA, rotulo: 'La tesis del blog',
+      casillas: ['De qué habla', 'Qué defiende'], answer: ['Comprar ropa', 'deberíamos hacerlo menos'], extra: ['La chaqueta de la feria', 'es muy divertido'], detalles: ['La chaqueta de la feria'] },
+      'La autora habla de comprar ropa y defiende que todos deberíamos comprar menos. La chaqueta es un ejemplo para responder a una objeción.',
+      'Busca la oración que empieza con un verbo de opinión y deja por fuera los ejemplos.')],
+    ['icf-lc-argumento-1', 'El contraargumento es lo que diría otro; el autor lo trae para responderlo.', x('lc-esquema', 'Arma el mapa del blog: ¿qué hace cada parte?', { doc: ROPA,
+      casillas: [{ parte: 1, rotulo: 'Segunda parte' }, { parte: 2, rotulo: 'Tercera parte' }, { parte: 3, rotulo: 'Última parte' }],
+      answer: ['da su tesis con una razón', 'responde a una objeción', 'aclara lo que propone'], extra: ['cuenta un viaje'] },
+      'En la segunda parte está la tesis con su razón (las prendas que no usa), en la tercera responde a quienes dicen que la ropa de segunda es fea y al final aclara qué pide.',
+      'Mira dónde aparece «Creo que», dónde «Algunos dirán» y dónde «No pido… Pido».')],
     ['icf-lc-argumento-2', 'Un dato fortalece si hace más creíble la razón.', Q('¿Cuál dato fortalecería más la razón del párrafo 2?', ['Las tabletas pesan menos que las carpetas', 'La banda tiene treinta músicos', 'Después de una actualización, ningún músico recuperó sus anotaciones', 'El director estudió en otra ciudad'], 2, 'La razón es que las marcas se borran: confirmarlo la fortalece.', 'Recuerda de qué trata el párrafo 2: ¿qué se pierde?')],
-    ['icf-lc-argumento-2', 'Debilita lo que muestra que la prueba no es confiable o que hay otra causa.', Q('¿Cuál dato debilitaría más la razón del párrafo 3?', ['El año anterior, con papel, hubo noventa interrupciones por hojas voladas o perdidas', 'Los ensayos eran los martes', 'El bombo es muy antiguo', 'Las tabletas son negras'], 0, 'Si con papel había más interrupciones, la lista de 41 ya no prueba que la tableta interrumpa más.', 'La razón compara interrupciones: ¿cuál dato cambia esa comparación?')],
-    ['icf-lc-argumento-2', 'Una conclusión no puede decir más que el texto.', Q('Del texto se puede concluir que el autor estaría de acuerdo con:', ['Prohibir las tabletas en los desfiles y en los ensayos', 'Que cada quien bote lo viejo', 'Copiar las marcas de las carpetas antes de cambiar de herramienta', 'Cambiar de director'], 2, 'Le preocupa la memoria que se pierde: copiar las marcas la conserva.', 'Busca la opción que cuida lo que el autor no quiere perder.')],
+    ['icf-lc-argumento-2', 'Una causa distinta debilita; un dato que no toca la tesis no pesa.', x('lc-balanza', 'Suelta cada dato donde va según lo que le hace a la tesis.', {
+      tesis: 'Las clases de música mejoran las notas de matemáticas.',
+      datos: [{ t: 'En un colegio, los estudiantes de la banda sacaron mejores notas de matemáticas que los demás.', efecto: 'fortalece' }, { t: 'Los de la banda ya tenían mejores notas antes de entrar a ella.', efecto: 'debilita' }, { t: 'La banda ensaya los martes y los jueves.', efecto: 'neutro' }] },
+      'Las mejores notas de la banda apoyan la tesis; si ya las tenían antes, la música no sería la causa; los días de ensayo no pesan.',
+      'Pregúntate qué vino primero en cada dato: ¿la música o las buenas notas?')],
+    ['icf-lc-argumento-2', 'De pocos casos, y escogidos, no se concluye sobre todos.', x('lc-detective', 'Marca las pistas sobre cómo se hizo la encuesta y elige la conclusión justa.', { doc: JORNADA,
+      pistas: ['en un solo colegio', 'Solo respondieron los cuarenta miembros'],
+      conclusiones: ['La encuesta no permite hablar por todos los estudiantes de la ciudad.', 'Toda la ciudad quiere la jornada única.', 'Al club de deportes no le gusta entrenar en la tarde.'], answer: 0,
+      porque: { 1: 'Se preguntó a cuarenta estudiantes de un club, no a la ciudad.', 2: 'La noticia no dice qué opinan de entrenar en la tarde.' } },
+      'Cuarenta estudiantes de un mismo club, en un solo colegio, no representan a toda la ciudad: el rector generaliza de más.',
+      'Fíjate en dónde y a quiénes se les preguntó antes de aceptar lo que anuncia el rector.')],
   ]);
 })());

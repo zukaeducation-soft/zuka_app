@@ -239,6 +239,15 @@ UdeA (Zarrazola, 2024), `C:\Users\User Acer\Documents\LIBRO DE ALGEBRA Y TRIGONO
   color `k1`…`kb`) y estilos `css/idioma.css`. Enunciados fijos por tipo («Traduce esta frase», «Escucha y arma lo que oíste»…).
   Evaluaciones: por lección una A–D sobre el texto del mundo y 2–3 ejercicios `en-` nuevos (sin parejas ni voz); gimnasio en
   `js/gimnasio-icf-en-<mundo>.js` (reemplaza por id los 22 retos viejos, pasos `en-` sobre una situación, datos que no repiten la lección).
+- **Lectura Crítica del Preicfes: leer bien, leer rápido y cada lección con su forma** (pedido del 2026-12-03, hecho el 2026-12-05;
+  spec `2026-12-05-lectura-creativa`, pruebas `tests/lc-kit.test.js` y `tests/lc-viva.test.js` con `LC=<mundo>`): cada una de las 27
+  lecciones presenta su texto en una forma de la vida real que no se repite (`forma`: revista, periódico, chat, cómic, poema,
+  debate…; tabla en la spec y `FORMAS` en la prueba) y usa 7 juegos `lc-` distintos, con **«Lee a tu ritmo»** (`lc-ritmo`: el texto
+  avanza frase a frase a la velocidad que elige el estudiante y se pliega; nunca califica por tiempo). Kit `js/games/lc-kit.js`
+  (`LC.doc(doc)` pinta las 27 formas; juegos `lc-ritmo`, `lc-vineta` con modos globo/orden/falta, `lc-evidencia`, `lc-puente`,
+  `lc-titular`, `lc-balanza`, `lc-voces`, `lc-ordena`, `lc-detective`, `lc-tijera`, `lc-lupa`, `lc-esquema`; sin avisos en vivo),
+  estilos `css/lectura-viva.css`, personas de los cómics con `DIB.persona` (`pc: 3` es canoso), muestras `tests/lc-muestras.js`,
+  galería `tests/robot-lc.js`. Evaluación: una A–D por lección y dos `lc-`; gimnasio en `js/gimnasio-icf-lc-<mundo>.js`.
 - **Cada ejercicio con pista** (`hint`) que oriente sin dar la respuesta.
 - **Entender, no mecanizar:** los juegos no deben exigir cálculos rápidos ni reflejos. Nada de responder antes de que
   algo llegue o se acabe; si algo avanza solo, se detiene y espera. El juego dibuja la idea del video (barras, áreas,

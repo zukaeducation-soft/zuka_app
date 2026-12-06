@@ -5473,8 +5473,795 @@ const DIB = (() => {
   // De la luz de un ejercicio, las partes dibujadas del párrafo n.
   const deLuz = (luz, n) => (luz || []).filter(l => l[0] === n && l[1][0] === '#').map(l => l[1].slice(1));
 
-  return { TIPOS, ESCENAS, pieza, marcas, deLuz };
+  // Piezas sueltas para otros kits (los cómics de js/games/lc-kit.js): personas, robot y algunos objetos, con tonos de piel y pelo.
+  const PIELES = [PIEL, '#c68a5e', '#8d6a58'], PELOS = ['#4a3222', '#1f1a17', '#7a5230', '#c9ccd6', '#b4532f'];
+  return { TIPOS, ESCENAS, pieza, marcas, deLuz, persona, robot, cabeza, gato, PIELES, PELOS, svg };
 })();
+;
+//#archivo js/games/lc-kit.js
+// Lectura Crítica del Preicfes que se ve como la vida real (spec 2026-12-05-lectura-creativa). Kit LC: pinta el texto de cada
+// lección en su forma (revista, periódico, chat, cómic…) y trae los 12 juegos lc-. Juegos HTML con el contrato de siempre, sin
+// avisos de acierto mientras se juega (sirven en las evaluaciones). Estilos en css/lectura-viva.css (raíz .lv); sin colores en
+// este archivo: los dibujos llevan clases y variables de la gama. Las personas de los cómics son DIB.persona (discontinuo-kit.js).
+//
+// ── El texto ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+//   doc = { forma, titulo?, ficha?: { … según la forma }, partes: [parte] }
+//   parte = 'texto' | { t: 'texto', sub?, cita?, quien?, lado?, hora?, min?, estrellas?, cifra?, icono?, barra?, tipo?, coro?,
+//                       moraleja?, acot?, p? }        (párrafo, mensaje, estrofa, paso, panel, intervención…)
+//         | { globos: [{ t, quien?: i, tipo?: 'dice'|'piensa'|'grita'|'susurra'|'cartucho'|'ono' }], esc, pie? }   (viñeta)
+//   En los textos: **negrita**, *cursiva*, «\n» parte versos o renglones y [[palabra]] marca un hueco (lc-puente).
+//   Unidades: cada parte se parte en frases (en las viñetas, un globo; en los poemas, un verso). Las referencias de los juegos
+//   (prueban, pistas, sobran) son índices de esas unidades en orden o un trozo del texto de la unidad: 'el río creció'.
+//   Con unidad: 'parte' las referencias son partes enteras (párrafos, viñetas, mensajes).
+//   esc (escena de una viñeta o ficha.esc) = nombre de DIB.ESCENAS | { lugar, noche?, gente: [{ x, ropa: 'a'|'c'|'t'|'l'|'p',
+//     pelo: 'corto'|'largo'|'canas'|'calvo', pc: 0-4, piel: 0-2, cara: 'feliz'|'serio'|'triste'|'sorpresa'|'grita'|'cerrados'|
+//     'abajo', gafas?, delantal?, brazos: 'normal'|'arriba'|'senala'|'senalaIzq'|'pecho'|'piensa'|'saluda'|'cruza', s?, espalda?,
+//     sentado?, robot? }], cosas: [{ t: 'mesa'|'ventana'|'puerta'|'reloj'|'taza'|'libro'|'celular'|'carta'|'lupa'|'arbol'|
+//     'lampara'|'cuadro'|'estante'|'pizarra'|'signo'|'huella'|'caja'|'planta'|'pajaro'|'gato'|'luna'|'nube'|'sol'|'edificio',
+//     x, y?, w?, h?, s?, texto? }] }      lugar: casa | calle | parque | aula | tienda | oficina | cocina | biblioteca | bosque | rio
+//
+// Fichas por forma (todas opcionales):
+//   revista { revista, numero, seccion, bajada, autor, esc }          divulgacion { seccion, autor, glosario: { término: def } }
+//   receta { tiempo, porciones, ingredientes: [] }                     reportaje { antetitulo, bajada, autor, lugar, esc, pie }
+//   periodico { medio, fecha, seccion, bajada, ciudad }                correo { de, para, asunto, fecha, firma }
+//   blog { blog, autor, fecha, etiquetas: [], comentarios, megusta }   folleto { lema, icono, contacto }
+//   entrevista { entrevistado, cargo, autor, bajada } (parte.quien 'P' pregunta, 'R' respuesta)
+//   comic-misterio { caso, autor }  comic { serie, autor }             afiche { lema, fecha, lugar, organiza, icono, esc }
+//   foro { foro, tema } (parte.quien, estrellas, fecha)               infografia { bajada, fuente } (parte.cifra, icono, barra)
+//   web { url, sitio, nav: [] } (parte.tipo 'texto'|'destacado'|'video'|'boton'|'lateral'|'comentario')
+//   cuento { autor, capitulo, esc }  fabula { autor, esc } (parte.moraleja)  leyenda { region, esc }
+//   poema { autor, tipo: 'poema'|'cancion', album } (parte.coro)       columna { autor, cargo, seccion } (parte.cita)
+//   debate { pregunta, lados: ['A favor', 'En contra'] } (parte.lado 'a'|'b'|'m', quien)
+//   discurso { orador, ocasion, lugar } (parte.acot)                    chat { grupo, miembros, yo, fecha } (parte.quien, hora)
+//   dialogo { personajes: [], lugar } (parte.quien, acot)              podcast { programa, episodio, duracion } (parte.quien, min)
+//   resenas { textos: [{ titulo, autor, medio, estrellas }, …] } (parte.lado 0|1)
+//   carta-editor { medio, textos: [{ titulo, firma }, { titulo, firma }] } (parte.lado 0 carta, 1 respuesta)
+//
+//   LC.doc(doc, o) → HTML.  o = { frases (unidades en <span data-f>), toca (unidades tocables), tocaParte, fr(n) → clase de la
+//     unidad n, cp(i) → clase de la parte i, orden: [i] (orden en que salen las partes), reemplaza(i) → HTML en lugar de la parte,
+//     contenido(i) → HTML dentro de la parte, hueco(k, palabra) → HTML del hueco k, globo(i, j) → HTML dentro del globo, clase }
+//
+// ── Los juegos ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+//   lc-ritmo     { doc, q, opciones, answer, porque?, ppm? }                                        state { pick, ppm }
+//   lc-vineta    modo 'globo' { doc, vineta, globo, opciones, answer }                              state { pick }
+//                modo 'orden' { doc, fija?: [i] }   (las viñetas en su orden bueno)                  state { orden: [i] }
+//                modo 'falta' { doc, vineta, opciones: [viñeta], answer }                           state { pick }
+//   lc-evidencia { doc, afirmacion, prueban: [ref], unidad? }                                       state { marcas: [n] }
+//   lc-puente    { doc (con [[conector]] en las partes), extra: [] }                                state { fill: [texto|null] }
+//   lc-titular   { doc?, casillas: ['Tema', 'Qué se dice'], answer: [], extra: [], detalles?: [] }  state { fill: [texto|null] }
+//   lc-balanza   { doc?, tesis, datos: [{ t, efecto: 'fortalece'|'debilita'|'neutro' }] }           state { pos: [efecto|null] }
+//   lc-voces     { doc?, voces: [{ nombre, rol }], citas: [{ t, de: i }] }                          state { asig: [i|null] }
+//   lc-ordena    { doc, fija?: [i] }   (las partes en su orden bueno)                                state { orden: [i] }
+//   lc-detective { doc, pistas: [ref], conclusiones, answer, unidad?, holgura?: 1, porque? }        state { marcas: [n], pick }
+//   lc-tijera    { doc, sobran: [ref], unidad? }                                                    state { tachadas: [n] }
+//   lc-lupa      { doc?, frase, palabra, opciones, answer }                                          state { pick }
+//   lc-esquema   { doc, casillas: [{ parte: i, rotulo? }], answer: [función], extra: [] }           state { fill: [texto|null] }
+//   Todos: errores [{ si, dice, ej }] sin la respuesta; LC.respuesta(juego, params) da la respuesta buena en texto corto.
+const LC = (() => {
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>');
+  const FORMAS = ['revista', 'divulgacion', 'receta', 'reportaje', 'periodico', 'correo', 'blog', 'folleto', 'entrevista', 'comic-misterio',
+    'afiche', 'foro', 'infografia', 'comic', 'web', 'cuento', 'fabula', 'poema', 'columna', 'debate', 'discurso', 'chat', 'leyenda',
+    'dialogo', 'podcast', 'resenas', 'carta-editor'];
+  const NOMBRES = { revista: 'Revista juvenil', divulgacion: 'Artículo de divulgación', receta: 'Receta', reportaje: 'Reportaje', periodico: 'Periódico',
+    correo: 'Correo electrónico', blog: 'Blog', folleto: 'Folleto', entrevista: 'Entrevista', 'comic-misterio': 'Cómic de misterio', afiche: 'Afiche',
+    foro: 'Foro de reseñas', infografia: 'Infografía', comic: 'Cómic', web: 'Página web', cuento: 'Cuento', fabula: 'Fábula', poema: 'Poema',
+    columna: 'Columna de opinión', debate: 'Debate', discurso: 'Discurso', chat: 'Chat', leyenda: 'Leyenda', dialogo: 'Diálogo', podcast: 'Podcast',
+    resenas: 'Dos reseñas', 'carta-editor': 'Carta al editor y respuesta' };
+
+  // ── el texto como datos ───────────────────────────────────────────────────────────────────────────────────────────────
+  const crudo = t => String(t ?? '').replace(/\[\[(.+?)\]\]/g, '$1');
+  const bruto = pa => (pa == null ? '' : typeof pa === 'string' ? pa : pa.globos ? pa.globos.map(g => g.t).join(' ') : String(pa.t ?? ''));
+  const texto = pa => crudo(bruto(pa));
+  const frasesDe = t => (String(t).match(/[^.!?…]+(?:[.!?…]+["»”)']*|$)/g) || []).map(s => s.trim()).filter(Boolean);
+  // Las unidades de una parte, con sus marcas [[ ]] todavía.
+  const trozosBrutos = pa => {
+    if (pa && typeof pa === 'object' && pa.globos) return pa.globos.map(g => String(g.t));
+    const t = bruto(pa);
+    return /\n/.test(t) ? t.split('\n').map(s => s.trim()).filter(Boolean) : frasesDe(t);
+  };
+  const partes = d => (d?.partes || []).map(texto);
+  const cuentaPal = t => String(t).split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  const palabras = d => cuentaPal(partes(d).join(' '));
+  const unidades = d => (d?.partes || []).flatMap((pa, p) => trozosBrutos(pa).map((t, k) => ({ p, k, t: crudo(t) })));
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+  const lista = (d, unidad) => (unidad === 'parte' ? partes(d).map((t, p) => ({ p, t })) : unidades(d));
+  // Referencias → índices de unidad (o de parte), sin repetir y en orden.
+  const ref = (d, refs, unidad) => {
+    const us = lista(d, unidad);
+    return [...new Set((refs || []).map(r => (typeof r === 'number' ? r : us.findIndex(u => norm(u.t).includes(norm(r))))))].filter(i => i >= 0 && i < us.length).sort((a, b) => a - b);
+  };
+  const huecosDe = d => (d?.partes || []).flatMap(pa => [...bruto(pa).matchAll(/\[\[(.+?)\]\]/g)].map(m => m[1]));
+  const igualSet = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+  const ordenado = a => [...new Set(a || [])].map(Number).sort((x, y) => x - y);
+
+  // Conectores y la relación que dibujan.
+  const RELACIONES = {
+    causa: ['porque', 'ya que', 'puesto que', 'debido a que', 'pues', 'dado que', 'gracias a que', 'a causa de'],
+    consecuencia: ['por eso', 'por lo tanto', 'así que', 'en consecuencia', 'por consiguiente', 'de modo que', 'por ende', 'de ahí que', 'entonces'],
+    contraste: ['pero', 'sin embargo', 'aunque', 'no obstante', 'en cambio', 'a pesar de', 'mientras que', 'por el contrario', 'sino'],
+    adicion: ['además', 'también', 'y', 'asimismo', 'incluso', 'más aún', 'de igual forma', 'por otra parte'],
+    ejemplo: ['por ejemplo', 'como', 'es decir', 'o sea', 'en otras palabras', 'tal como'],
+    tiempo: ['luego', 'después', 'primero', 'finalmente', 'antes', 'mientras', 'al final', 'cuando', 'más tarde'],
+    condicion: ['si', 'siempre que', 'a menos que', 'con tal de que', 'en caso de que'],
+  };
+  const REL_NOMBRE = { causa: 'causa', consecuencia: 'consecuencia', contraste: 'contraste', adicion: 'suma', ejemplo: 'ejemplo', tiempo: 'tiempo', condicion: 'condición', otra: 'unión' };
+  const relacion = c => { const n = norm(c); for (const [k, v] of Object.entries(RELACIONES)) if (v.some(x => norm(x) === n)) return k; return 'otra'; };
+
+  // Orden revuelto pero fijo (el mismo ejercicio siempre igual).
+  const semilla = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return h >>> 0; };
+  const mezcla = (n, sem) => {
+    // Fisher–Yates con un generador fijo por semilla (mulberry32): revuelve bien aun con pocas fichas, y nunca deja el orden
+    // original (las fichas buenas suelen ir primero en los datos).
+    let s = (sem >>> 0) || 1;
+    const azar = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const a = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(azar() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (n > 1 && a.every((v, i) => v === i)) a.push(a.shift());
+    return a;
+  };
+  // Un desorden que no sea el orden bueno; las partes fijas se quedan en su sitio.
+  const desorden = (n, sem, fijas = []) => {
+    const mov = Array.from({ length: n }, (_, i) => i).filter(i => !fijas.includes(i));
+    let m = mezcla(mov.length, sem).map(k => mov[k]);
+    if (m.length > 1 && m.every((x, k) => x === mov[k])) m = [...m.slice(1), m[0]];
+    let j = 0;
+    return Array.from({ length: n }, (_, i) => (fijas.includes(i) ? i : m[j++]));
+  };
+
+  // ── iconos (24 × 24, de trazo) ──────────────────────────────────────────────────────────────────────────────────────────
+  const ICONOS = {
+    persona: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6', gota: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',
+    libro: 'M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z', reloj: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    celular: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2', hoja: 'M5 19C5 9 11 4 20 4c0 9-5 15-15 15zM5 19l8-8',
+    rayo: 'M13 2 4 14h7l-1 8 9-12h-7z', casa: 'M3 11 12 3l9 8M5 9v12h14V9M10 21v-6h4v6', bus: 'M5 4h14v13H5zM5 11h14M8 20v-3M16 20v-3',
+    corazon: 'M12 20s-8-5-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z', estrella: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',
+    moneda: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15 9h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9M12 6v2M12 16v2', arbol: 'M12 22v-6M6 16h12l-6-13z',
+    grafica: 'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3', megafono: 'M3 10v4h3l7 4V6L6 10zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12', check: 'M5 12l5 5 9-10',
+    alerta: 'M12 3 2 20h20zM12 9v5M12 17h.01', pin: 'M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    plato: 'M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 3c-2 2-3 5-3 8h3v10', lupa: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM15 15l6 6',
+    micro: 'M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3', musica: 'M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+    calendario: 'M4 6h16v15H4zM4 10h16M8 3v5M16 3v5', mundo: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18',
+    sobre: 'M3 6h18v12H3zM3 6l9 7 9-7', play: 'M8 5v14l11-7z', comenta: 'M4 5h16v11H9l-5 4z', mano: 'M7 11V5a2 2 0 0 1 4 0v5M11 10V4a2 2 0 0 1 4 0v6M15 10V6a2 2 0 0 1 4 0v8a7 7 0 0 1-14 0v-2a2 2 0 0 1 4 0',
+    tijera: 'M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.5 7.5 20 19M8.5 16.5 20 5',
+  };
+  const ico = (n, cls = '') => (ICONOS[n] ? `<svg viewBox="0 0 24 24" class="lv-ico${cls ? ` ${cls.split(' ').map(w => `i-${w}`).join(' ')}` : ''}" aria-hidden="true" focusable="false"><path d="${ICONOS[n]}"/></svg>` : '');
+  const estrellas = n => (n == null ? '' : `<span class="lv-estrellas" role="img" aria-label="${n} de 5 estrellas">${[1, 2, 3, 4, 5].map(k => ico('estrella', k <= n ? 'on' : '')).join('')}</span>`);
+  const tono = s => 'abcde'[semilla(s) % 5];
+  const iniciales = s => String(s || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+  const ava = (nombre, cls = '') => `<span class="lv-ava t-${tono(nombre)}${cls ? ` ${cls}` : ''}" aria-hidden="true">${esc(iniciales(nombre))}</span>`;
+
+  // ── escenas (SVG con clases; las personas son DIB.persona) ─────────────────────────────────────────────────────────────
+  const r = (x, y, w, h, k, rx = 0, e = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" class="${k}" ${e}/>`;
+  const c = (x, y, rr, k, e = '') => `<circle cx="${x}" cy="${y}" r="${rr}" class="${k}" ${e}/>`;
+  const pa = (d, k, e = '') => `<path d="${d}" class="${k}" ${e}/>`;
+  const g = (x, y, s, dentro) => `<g transform="translate(${x} ${y}) scale(${s})">${dentro}</g>`;
+  const ROPA = { a: 'var(--z-azul)', c: 'var(--z-cian)', t: 'var(--z-turquesa)', l: 'var(--z-lima)', p: 'var(--z-profundo)' };
+  const BRAZOS = { normal: [[-22, -18], [22, -18]], arriba: [[-28, -84], [28, -84]], senala: [[-22, -18], [44, -52]], senalaIzq: [[-44, -52], [22, -18]],
+    pecho: [[-6, -32], [6, -32]], piensa: [[-22, -18], [8, -60]], saluda: [[-22, -18], [30, -88]], cruza: [[9, -30], [-9, -30]] };
+  const LUGARES = {
+    casa: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + pa('M0 126 H320', 's-linea'),
+    cocina: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + [0, 1, 2, 3, 4, 5, 6, 7].map(i => r(i * 40, 0, 40, 30, 's-baldosa', 0)).join('') + r(180, 86, 140, 40, 's-mueble') + r(176, 82, 148, 8, 's-c', 2) + pa('M0 126 H320', 's-linea'),
+    calle: () => r(0, 0, 320, 150, 's-cielo') + [[10, 40, 60], [80, 22, 54], [146, 50, 48], [206, 30, 56], [270, 46, 50]].map(([x, y, w]) => r(x, y, w, 120 - y, 's-edificio', 2) + [0, 1, 2].map(k => r(x + 8 + k * 16, y + 10, 8, 10, 's-vidrio')).join('')).join('') + r(0, 118, 320, 32, 's-gris') + pa('M0 134 H320', 's-linea', 'stroke-dasharray="14 10"'),
+    parque: () => r(0, 0, 320, 150, 's-cielo') + c(278, 28, 14, 's-sol') + r(0, 104, 320, 46, 's-pasto') + g(30, 108, 1, arbolG()) + g(292, 110, 0.9, arbolG()) + pa('M0 150 Q160 96 320 128', 's-camino'),
+    aula: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + r(70, 18, 180, 70, 's-p', 4) + r(66, 14, 188, 78, 's-marco', 6, 'fill="none"') + pa('M90 40 h60 M90 54 h90 M90 68 h40', 's-tiza') + pa('M0 126 H320', 's-linea'),
+    tienda: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + [24, 58, 92].map(y => r(10, y, 120, 5, 's-mueble') + [0, 1, 2, 3, 4].map(k => r(16 + k * 22, y - 18, 16, 18, ['s-a', 's-c', 's-t', 's-l', 's-p'][(k + y) % 5], 2)).join('')).join('') + r(190, 92, 120, 34, 's-mueble', 3) + pa('M0 126 H320', 's-linea'),
+    oficina: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + r(200, 16, 100, 70, 's-vidrio', 3) + pa('M250 16 V86 M200 50 H300', 's-linea') + r(196, 84, 108, 6, 's-mueble') + pa('M0 126 H320', 's-linea'),
+    biblioteca: () => r(0, 0, 320, 150, 's-pared') + r(0, 126, 320, 24, 's-piso') + [12, 214].map(x => r(x, 10, 94, 116, 's-mueble', 2) + [22, 52, 82].map(y => [0, 1, 2, 3, 4, 5].map(k => r(x + 6 + k * 14, y, 11, 24, ['s-a', 's-c', 's-t', 's-l', 's-claro', 's-p'][(k + y) % 6], 1)).join('')).join('')).join('') + pa('M0 126 H320', 's-linea'),
+    bosque: () => r(0, 0, 320, 150, 's-cielo') + r(0, 110, 320, 40, 's-pasto') + [[18, 1.1], [70, 0.8], [250, 1], [300, 1.2], [130, 0.6], [200, 0.7]].map(([x, s]) => g(x, 114, s, arbolG())).join(''),
+    rio: () => r(0, 0, 320, 150, 's-cielo') + r(0, 96, 320, 54, 's-pasto') + pa('M0 120 Q80 104 160 122 T320 116 V150 H0 Z', 's-agua') + pa('M30 132 h20 M120 138 h26 M220 130 h18', 's-ola'),
+  };
+  function arbolG() { return r(-4, -26, 8, 26, 's-tronco') + c(0, -42, 19, 's-copa') + c(-13, -31, 11, 's-copa2') + c(13, -31, 11, 's-copa2'); }
+  const COSAS = {
+    mesa: o => { const w = o.w || 110, x = o.x, y = o.y ?? 100; return r(x, y, w, 7, 's-mueble', 2) + r(x + 8, y + 7, 6, 126 - y - 7, 's-mueble') + r(x + w - 14, y + 7, 6, 126 - y - 7, 's-mueble'); },
+    ventana: o => r(o.x, o.y ?? 18, o.w || 70, o.h || 54, 's-vidrio', 3) + r(o.x, o.y ?? 18, o.w || 70, o.h || 54, 's-marco', 3, 'fill="none"') + pa(`M${o.x + (o.w || 70) / 2} ${o.y ?? 18} v${o.h || 54}`, 's-linea'),
+    puerta: o => r(o.x, o.y ?? 40, o.w || 44, 126 - (o.y ?? 40), 's-mueble', 3) + c(o.x + (o.w || 44) - 8, 88, 3, 's-l'),
+    reloj: o => c(o.x, o.y ?? 30, o.s ? 14 * o.s : 14, 's-blanco', 'stroke-width="2"') + c(o.x, o.y ?? 30, o.s ? 14 * o.s : 14, 's-marco', 'fill="none"') + pa(`M${o.x} ${(o.y ?? 30)} v-9 M${o.x} ${(o.y ?? 30)} l7 3`, 's-linea'),
+    taza: o => g(o.x, o.y ?? 100, o.s || 1, pa('M-8 -12 H8 V-3 Q8 2 3 2 H-3 Q-8 2 -8 -3 Z', 's-c') + pa('M8 -9 q7 0 5 6 q-2 3 -5 2', 's-linea') + pa('M-3 -17 q-3 -4 0 -7 M3 -17 q3 -4 0 -7', 's-vapor')),
+    libro: o => g(o.x, o.y ?? 100, o.s || 1, r(-14, -6, 28, 6, 's-a', 1) + r(-12, -11, 26, 5, 's-l', 1) + r(-13, -16, 24, 5, 's-t', 1)),
+    celular: o => g(o.x, o.y ?? 80, o.s || 1, r(-7, -13, 14, 26, 's-p', 3) + r(-5, -10, 10, 18, 's-vidrio', 1)),
+    carta: o => g(o.x, o.y ?? 100, o.s || 1, r(-14, -10, 28, 18, 's-blanco', 1) + pa('M-14 -10 L0 0 L14 -10', 's-linea') + r(-14, -10, 28, 18, 's-marco', 1, 'fill="none"')),
+    lupa: o => g(o.x, o.y ?? 60, o.s || 1, c(0, 0, 11, 's-vidrio') + c(0, 0, 11, 's-marco', 'fill="none" stroke-width="3"') + pa('M8 8 L20 20', 's-mango')),
+    arbol: o => g(o.x, o.y ?? 126, o.s || 1, arbolG()),
+    lampara: o => pa(`M${o.x} 0 V${(o.y ?? 30) - 10}`, 's-linea') + pa(`M${o.x - 16} ${o.y ?? 30} Q${o.x} ${(o.y ?? 30) - 22} ${o.x + 16} ${o.y ?? 30} Z`, 's-l') + `<ellipse cx="${o.x}" cy="${(o.y ?? 30) + 50}" rx="46" ry="40" class="s-luz"/>`,
+    cuadro: o => r(o.x, o.y ?? 20, o.w || 46, o.h || 34, 's-marco', 2, 'fill="none" stroke-width="3"') + r(o.x + 3, (o.y ?? 20) + 3, (o.w || 46) - 6, (o.h || 34) - 6, 's-cielo') + pa(`M${o.x + 4} ${(o.y ?? 20) + (o.h || 34) - 4} l12 -14 10 8 8 -6 10 12`, 's-t', 'stroke-width="0"'),
+    estante: o => r(o.x, o.y ?? 30, o.w || 80, 5, 's-mueble') + [0, 1, 2, 3].map(k => r(o.x + 6 + k * 16, (o.y ?? 30) - 20, 12, 20, ['s-a', 's-c', 's-t', 's-l'][k], 1)).join(''),
+    pizarra: o => r(o.x, o.y ?? 16, o.w || 120, o.h || 60, 's-p', 4) + (o.texto ? `<text x="${o.x + 10}" y="${(o.y ?? 16) + 24}" class="s-txt">${esc(o.texto)}</text>` : ''),
+    signo: o => `<text x="${o.x}" y="${o.y ?? 40}" class="s-signo">${esc(o.texto || '?')}</text>`,
+    huella: o => g(o.x, o.y ?? 140, o.s || 1, `<ellipse cx="0" cy="0" rx="5" ry="8" class="s-huella"/>` + [-5, -2, 2, 5].map((x, k) => c(x, -11 - (k % 3 === 0 ? 0 : 2), 1.8, 's-huella')).join('')),
+    caja: o => g(o.x, o.y ?? 126, o.s || 1, r(-18, -28, 36, 28, 's-carton', 2) + pa('M-18 -18 H18 M0 -28 V-18', 's-linea')),
+    planta: o => g(o.x, o.y ?? 126, o.s || 1, pa('M-9 -16 H9 L6 0 H-6 Z', 's-t') + pa('M0 -16 q-12 -12 -6 -26 M0 -16 q10 -14 4 -30 M0 -16 q0 -16 0 -22', 's-tallo')),
+    pajaro: o => g(o.x, o.y ?? 40, o.s || 1, `<ellipse cx="0" cy="0" rx="10" ry="7" class="s-a"/>` + c(8, -5, 5, 's-a') + pa('M12 -5 l6 2 -6 2 Z', 's-l') + pa('M-4 -2 q-8 -8 -12 2', 's-c') + c(9, -6, 1.2, 's-tinta')),
+    gato: o => g(o.x, o.y ?? 126, o.s || 0.8, `<ellipse cx="0" cy="-16" rx="17" ry="16" class="s-gato"/>` + c(0, -38, 12, 's-gato') + pa('M-11 -44 L-11 -58 L-2 -50 Z M11 -44 L11 -58 L2 -50 Z', 's-gato') + c(-4, -39, 2, 's-l') + c(4, -39, 2, 's-l') + pa('M15 -8 q20 4 16 -20', 's-cola')),
+    luna: o => c(o.x, o.y ?? 28, 12, 's-luna') + c((o.x) + 6, (o.y ?? 28) - 4, 10, 's-cielo'),
+    sol: o => c(o.x, o.y ?? 28, 13, 's-sol'),
+    nube: o => g(o.x, o.y ?? 30, o.s || 1, c(-12, 2, 9, 's-blanco') + c(0, -4, 12, 's-blanco') + c(13, 2, 9, 's-blanco') + r(-14, 2, 28, 9, 's-blanco', 4)),
+    edificio: o => r(o.x, o.y ?? 40, o.w || 50, 126 - (o.y ?? 40), 's-edificio', 2) + [0, 1].map(k => r(o.x + 8 + k * 20, (o.y ?? 40) + 10, 10, 12, 's-vidrio')).join(''),
+  };
+  // Las variables CSS en atributos de presentación se pasan a style, que todos los navegadores leen.
+  const vivo = s => s.replace(/<[^>]+>/g, tag => {
+    const vars = []; const t = tag.replace(/\s(fill|stroke)="(var\([^"]+\))"/g, (_, k, v) => { vars.push(`${k}:${v}`); return ''; });
+    return vars.length ? t.replace(/\s*(\/?)>$/, ` style="${vars.join(';')}"$1>`) : tag;
+  });
+  function persona(q) {
+    if (typeof DIB === 'undefined' || !DIB.persona) return '';
+    const y = q.y ?? 138, s = q.s ?? 1.1;
+    if (q.robot) return DIB.robot(q.x, y, s, { brazos: BRAZOS[q.brazos] || q.brazos });
+    return DIB.persona(q.x, y, s, { pelo: q.pelo || 'corto', c: ROPA[q.ropa] || ROPA.a, pc: DIB.PELOS?.[q.pc ?? 0], piel: DIB.PIELES?.[q.piel ?? 0],
+      cara: q.cara || 'feliz', gafas: q.gafas, delantal: q.delantal, brazos: BRAZOS[q.brazos] || q.brazos, espalda: q.espalda, sentado: q.sentado });
+  }
+  function escena(e, cls = '') {
+    if (!e) return '';
+    if (typeof e === 'string') return typeof DIB !== 'undefined' && DIB.ESCENAS?.[e] ? `<div class="lv-dib ${cls}">${DIB.ESCENAS[e]()}</div>` : '';
+    const L = LUGARES[e.lugar] || LUGARES.casa;
+    const dentro = L(e) + (e.cosas || []).map(o => (COSAS[o.t] ? COSAS[o.t](o) : '')).join('') + (e.gente || []).map(persona).join('');
+    return vivo(`<svg viewBox="0 0 320 150" class="lv-art${e.noche ? ' noche' : ''}${cls ? ` ${cls}` : ''}" aria-hidden="true" focusable="false">${dentro}</svg>`);
+  }
+
+  // ── LC.doc ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  function doc(d, o = {}) {
+    d = d || {};
+    const forma = FORMAS.includes(d.forma) ? d.forma : 'revista', ps = d.partes || [], f = d.ficha || {};
+    const offs = [], hoffs = []; let acc = 0, hacc = 0;
+    ps.forEach((x, i) => { offs[i] = acc; hoffs[i] = hacc; acc += trozosBrutos(x).length; hacc += (bruto(x).match(/\[\[/g) || []).length; });
+    const glos = forma === 'divulgacion' && f.glosario ? Object.keys(f.glosario).sort((a, b) => b.length - a.length) : [];
+    const glosa = h => {
+      if (!glos.length) return h;
+      const re = new RegExp(`(^|[^\\p{L}])(${glos.map(k => esc(k).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?=[^\\p{L}]|$)`, 'giu');
+      return h.replace(re, (m, a, w) => `${a}<dfn class="lv-dfn">${w}</dfn>`);
+    };
+    const linea = (s, nk) => String(s).split(/\[\[(.+?)\]\]/).map((seg, j) => (j % 2 ? (o.hueco ? o.hueco(nk(), seg) : esc(seg)) : glosa(fmt(seg)))).join('').replace(/\n/g, '<br>');
+    const fr = (n, inner, tag = 'span', cls = '') => `<${tag} class="lv-fr${cls ? ` ${cls}` : ''}${o.fr?.(n) ? ` ${o.fr(n)}` : ''}" data-f="${n}"${o.toca ? ' role="button" tabindex="0"' : ''}>${inner}</${tag}>`;
+    const cont = i => {
+      const cc = o.contenido?.(i);
+      if (cc != null) return cc;
+      let hk = hoffs[i]; const nk = () => hk++, x = ps[i], verso = /\n/.test(bruto(x));
+      if (!o.frases) return linea(bruto(x), nk);
+      return trozosBrutos(x).map((s, k) => fr(offs[i] + k, linea(s, nk))).join(verso ? '<br>' : ' ');
+    };
+    const ob = i => (ps[i] && typeof ps[i] === 'object' ? ps[i] : {});
+    // Una parte: su caja con data-p, su clase y lo que la decora (subtítulo, número, nombre…).
+    const P = (i, cls = '', antes = '', despues = '') => {
+      const rr = o.reemplaza?.(i);
+      if (rr != null) return rr;
+      const extra = [cls, o.cp?.(i), ob(i).sub ? 'con-sub' : ''].filter(Boolean).join(' ');
+      return `<div class="lv-p${extra ? ` ${extra}` : ''}" data-p="${i}"${o.tocaParte ? ' role="button" tabindex="0"' : ''}>${antes}${ob(i).sub ? `<h4 class="lv-sub">${fmt(ob(i).sub)}</h4>` : ''}${cont(i)}${despues}</div>`;
+    };
+    const orden = (o.orden || ps.map((_, i) => i)).filter(i => i < ps.length);
+    const todas = (cls = '', antes, despues) => orden.map((i, k) => P(i, typeof cls === 'function' ? cls(i, k) : cls, antes ? antes(i, k) : '', despues ? despues(i, k) : '')).join('');
+    const t = d.titulo ? fmt(d.titulo) : '';
+    const tit = (cls = 'lv-tit', tag = 'h3') => (t ? `<${tag} class="${cls}">${t}</${tag}>` : '');
+    const ilus = (e, pie) => (e ? `<figure class="lv-foto">${escena(e)}${pie ? `<figcaption>${fmt(pie)}</figcaption>` : ''}</figure>` : '');
+    // Viñetas: cartuchos arriba, globos con su cola hacia quien habla, la escena con sus onomatopeyas.
+    const vineta = (i, k, extra = '') => {
+      const rr = o.reemplaza?.(i);
+      if (rr != null) return rr;
+      const v = ob(i), gente = (v.esc && typeof v.esc === 'object' && v.esc.gente) || [];
+      const lado = gg => { const q = gente[gg.quien]; if (!q) return 'centro'; return q.x < 125 ? 'izq' : q.x > 195 ? 'der' : 'centro'; };
+      const gl = (v.globos || []).map((gg, j) => {
+        const tipo = gg.tipo || 'dice', n = offs[i] + j, ins = o.globo?.(i, j) ?? linea(gg.t, () => 0);
+        const cls = `lv-g ${tipo} ${tipo === 'cartucho' || tipo === 'ono' ? '' : lado(gg)}`;
+        return o.frases ? fr(n, ins, 'p', cls) : `<p class="${cls}">${ins}</p>`;
+      });
+      const de = re => (v.globos || []).map((gg, j) => [gg, j]).filter(([gg]) => re.test(gg.tipo || 'dice')).map(([, j]) => gl[j]).join('');
+      const extraCls = [extra, o.cp?.(i)].filter(Boolean).join(' ');
+      return `<figure class="lv-vin lv-p${extraCls ? ` ${extraCls}` : ''}" data-p="${i}"${o.tocaParte ? ' role="button" tabindex="0"' : ''}><span class="lv-vin-n" aria-hidden="true">${k + 1}</span>${de(/^cartucho$/)}<div class="lv-globos">${de(/^(dice|piensa|grita|susurra)$/)}</div><div class="lv-esc">${escena(v.esc)}${de(/^ono$/)}</div>${v.pie ? `<figcaption class="lv-vin-pie">${fmt(v.pie)}</figcaption>` : ''}</figure>`;
+    };
+    const vinetas = (cls = '') => orden.map((i, k) => vineta(i, k, cls)).join('');
+    const firma = s => (s ? `<p class="lv-firma">${fmt(s)}</p>` : '');
+    const chip = (s, i = '') => (s ? `<span class="lv-chip">${i ? ico(i) : ''}${fmt(s)}</span>` : '');
+
+    const F = {
+      revista: () => `<header class="lv-cab"><span class="lv-marca">${esc(f.revista || 'Órbita')}</span><span class="lv-num">${esc(f.numero || 'Edición juvenil')}</span></header>
+        ${f.seccion ? `<p class="lv-kicker">${esc(f.seccion)}</p>` : ''}${tit()}${f.bajada ? `<p class="lv-bajada">${fmt(f.bajada)}</p>` : ''}${ilus(f.esc)}
+        <div class="lv-cuerpo">${todas((i, k) => [k === 0 ? 'cap' : '', ob(i).cita ? 'lv-cita' : ''].join(' '))}</div>${firma(f.autor && `Por ${f.autor}`)}`,
+      divulgacion: () => `<header class="lv-cab">${ico('hoja')}<span>${esc(f.seccion || 'Ciencia para todos')}</span></header>${tit()}${firma(f.autor)}
+        <div class="lv-con-glos"><div class="lv-cuerpo">${todas()}</div>${glos.length ? `<aside class="lv-glos"><h4>Glosario</h4><dl>${Object.entries(f.glosario).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${fmt(v)}</dd>`).join('')}</dl></aside>` : ''}</div>`,
+      receta: () => `<header class="lv-cab">${ico('plato')}<span>Receta</span></header>${tit()}<div class="lv-meta">${chip(f.tiempo, 'reloj')}${chip(f.porciones, 'persona')}</div>
+        ${f.ingredientes ? `<div class="lv-ingr"><h4>Ingredientes</h4><ul>${f.ingredientes.map(x => `<li>${fmt(x)}</li>`).join('')}</ul></div>` : ''}
+        <h4 class="lv-pasos-t">Preparación</h4><div class="lv-pasos">${todas('lv-paso', (i, k) => `<span class="lv-paso-n" aria-hidden="true">${k + 1}</span>`)}</div>`,
+      reportaje: () => `${ilus(f.esc, f.pie)}${f.antetitulo ? `<p class="lv-kicker">${esc(f.antetitulo)}</p>` : ''}${tit()}${f.bajada ? `<p class="lv-bajada">${fmt(f.bajada)}</p>` : ''}
+        <p class="lv-byline">${f.autor ? `Texto: ${esc(f.autor)}` : 'Reportaje'}${f.lugar ? ` · ${ico('pin')}${esc(f.lugar)}` : ''}</p><div class="lv-cuerpo">${todas((i, k) => (k === 0 ? 'cap' : ''))}</div>`,
+      periodico: () => `<header class="lv-mancheta"><span>${esc(f.fecha || '')}</span><b>${esc(f.medio || 'El Diario Escolar')}</b><span>${esc(f.ciudad || '')}</span></header>
+        ${f.seccion ? `<p class="lv-seccion">${esc(f.seccion)}</p>` : ''}${tit()}${f.bajada ? `<p class="lv-bajada">${fmt(f.bajada)}</p>` : ''}<div class="lv-columnas">${todas((i, k) => (k === 0 ? 'lv-lead' : ''))}</div>`,
+      correo: () => `<div class="lv-ventana"><i></i><i></i><i></i><span>${ico('sobre')}Bandeja de entrada</span></div>
+        <div class="lv-campos">${ava(f.de || 'Remitente', 'grande')}<div><p><b>${esc(f.de || '')}</b>${f.fecha ? `<span class="lv-gris">${esc(f.fecha)}</span>` : ''}</p>${f.para ? `<p class="lv-gris">Para: ${esc(f.para)}</p>` : ''}</div></div>
+        <h3 class="lv-asunto">${t || esc(f.asunto || '')}</h3><div class="lv-cuerpo">${todas()}</div>${firma(f.firma)}`,
+      blog: () => `<header class="lv-cab"><span class="lv-marca">${esc(f.blog || 'Mi blog')}</span></header><div class="lv-autor">${ava(f.autor || 'Autor')}<div><b>${esc(f.autor || '')}</b><span class="lv-gris">${esc(f.fecha || '')}</span></div></div>
+        ${tit()}${f.etiquetas ? `<p class="lv-etiq">${f.etiquetas.map(x => `<span>#${esc(x)}</span>`).join('')}</p>` : ''}<div class="lv-cuerpo">${todas()}</div>
+        <footer class="lv-pie">${ico('corazon')}${esc(f.megusta ?? 0)} ${ico('comenta')}${esc(f.comentarios ?? 0)} comentarios</footer>`,
+      folleto: () => `<div class="lv-pliegos"><section class="lv-portada">${ico(f.icono || 'megafono', 'grande')}${tit()}${f.lema ? `<p class="lv-lema">${fmt(f.lema)}</p>` : ''}</section>
+        ${todas('lv-panel', i => (ob(i).icono ? ico(ob(i).icono, 'panel') : ''))}${f.contacto ? `<section class="lv-contacto">${ico('pin')}<p>${fmt(f.contacto)}</p></section>` : ''}</div>`,
+      entrevista: () => `<header class="lv-cab"><span class="lv-kicker">Entrevista</span></header><div class="lv-entrevistado">${ava(f.entrevistado || 'Invitado', 'grande')}<div>${tit()}<p class="lv-gris">${esc(f.entrevistado || '')}${f.cargo ? `, ${esc(f.cargo)}` : ''}</p></div></div>
+        ${f.bajada ? `<p class="lv-bajada">${fmt(f.bajada)}</p>` : ''}<div class="lv-cuerpo">${todas(i => (ob(i).quien === 'P' || ob(i).p ? 'lv-preg' : ob(i).quien ? 'lv-resp' : ''),
+          i => (ob(i).quien === 'P' || ob(i).p ? '<b class="lv-quien">Pregunta</b>' : ob(i).quien ? `<b class="lv-quien">${esc(ob(i).quien === 'R' ? (f.entrevistado || 'Respuesta').split(' ')[0] : ob(i).quien)}</b>` : ''))}</div>${firma(f.autor && `Entrevista de ${f.autor}`)}`,
+      'comic-misterio': () => `<header class="lv-cab"><span class="lv-caso">${ico('lupa')}${esc(f.caso || 'Caso abierto')}</span>${tit()}</header><div class="lv-tira">${vinetas()}</div>${firma(f.autor)}`,
+      afiche: () => `<div class="lv-cartel"><p class="lv-org">${esc(f.organiza || '')}</p>${tit('lv-tit lv-grande')}${f.lema ? `<p class="lv-lema">${fmt(f.lema)}</p>` : ''}${f.esc ? ilus(f.esc) : `<div class="lv-sello">${ico(f.icono || 'megafono')}</div>`}
+        <div class="lv-puntos">${todas('lv-punto', () => ico('check'))}</div><div class="lv-meta">${chip(f.fecha, 'calendario')}${chip(f.lugar, 'pin')}</div><div class="lv-recorte" aria-hidden="true">${'<i></i>'.repeat(6)}</div></div>`,
+      foro: () => `<header class="lv-cab"><span>${ico('comenta')}${esc(f.foro || 'Foro')}</span>${f.tema ? `<span class="lv-gris">› ${esc(f.tema)}</span>` : ''}</header>${tit()}
+        <div class="lv-hilo">${todas('lv-post', i => `<div class="lv-post-cab">${ava(ob(i).quien || 'Anónimo')}<b>${esc(ob(i).quien || 'Anónimo')}</b>${estrellas(ob(i).estrellas)}<span class="lv-gris">${esc(ob(i).fecha || '')}</span></div>`)}</div>`,
+      infografia: () => `${tit('lv-tit lv-centro')}${f.bajada ? `<p class="lv-bajada lv-centro">${fmt(f.bajada)}</p>` : ''}<div class="lv-tiles">${todas((i, k) => `lv-tile t-${'abcde'[k % 5]}`,
+        i => `${ob(i).icono ? ico(ob(i).icono, 'tile') : ''}${ob(i).cifra ? `<b class="lv-cifra">${fmt(ob(i).cifra)}</b>` : ''}`, i => (ob(i).barra != null ? `<span class="lv-barra" style="--w:${Math.max(0, Math.min(100, ob(i).barra))}%" aria-hidden="true"></span>` : ''))}</div>${f.fuente ? `<p class="lv-fuente">Fuente: ${fmt(f.fuente)}</p>` : ''}`,
+      comic: () => `<header class="lv-cab"><span class="lv-serie">${esc(f.serie || 'Historieta')}</span>${tit()}</header><div class="lv-tira">${vinetas()}</div>${firma(f.autor)}`,
+      web: () => `<div class="lv-nav"><i></i><i></i><i></i><span class="lv-url">${ico('mundo')}${esc(f.url || 'www.ejemplo.co')}</span></div>
+        <header class="lv-sitio"><b>${esc(f.sitio || 'Sitio')}</b>${f.nav ? `<nav>${f.nav.map(x => `<span>${esc(x)}</span>`).join('')}</nav>` : ''}</header>${tit()}
+        <div class="lv-web">${todas(i => `lv-w-${ob(i).tipo || 'texto'}`, i => (ob(i).tipo === 'video' ? `<span class="lv-video" aria-hidden="true">${ico('play')}</span>` : ob(i).tipo === 'comentario' ? ava(ob(i).quien || 'Visitante') + `<b class="lv-quien">${esc(ob(i).quien || 'Visitante')}</b>` : ''))}</div>`,
+      cuento: () => `<div class="lv-pagina">${f.capitulo ? `<p class="lv-capitulo">${esc(f.capitulo)}</p>` : ''}${tit()}${f.autor ? `<p class="lv-autor-c">${esc(f.autor)}</p>` : ''}${ilus(f.esc)}<div class="lv-cuerpo">${todas((i, k) => (k === 0 ? 'cap' : ''))}</div><p class="lv-folio" aria-hidden="true">— 7 —</p></div>`,
+      fabula: () => `<div class="lv-libro">${ilus(f.esc)}${tit()}${f.autor ? `<p class="lv-autor-c">${esc(f.autor)}</p>` : ''}<div class="lv-cuerpo">${todas(i => (ob(i).moraleja ? 'lv-moraleja' : ''), i => (ob(i).moraleja ? '<b class="lv-quien">Moraleja</b>' : ''))}</div></div>`,
+      poema: () => (f.tipo === 'cancion'
+        ? `<div class="lv-disco"><span class="lv-caratula">${ico('musica', 'grande')}</span><div>${tit()}<p class="lv-gris">${esc(f.autor || '')}${f.album ? ` · ${esc(f.album)}` : ''}</p><span class="lv-pista" aria-hidden="true"><i></i></span></div></div>`
+        : `${tit('lv-tit lv-centro')}`) + `<div class="lv-estrofas">${todas(i => (ob(i).coro ? 'lv-coro' : ''), i => (ob(i).coro ? '<b class="lv-quien">Coro</b>' : ''))}</div>${f.tipo !== 'cancion' ? firma(f.autor) : ''}`,
+      columna: () => `<header class="lv-cab"><span class="lv-kicker">${esc(f.seccion || 'Opinión')}</span></header><div class="lv-columnista">${ava(f.autor || 'Columnista', 'grande')}<div><b>${esc(f.autor || '')}</b><span class="lv-gris">${esc(f.cargo || '')}</span></div></div>${tit()}
+        <div class="lv-cuerpo">${todas(i => (ob(i).cita ? 'lv-cita' : ''))}</div>`,
+      debate: () => {
+        const lados = f.lados || ['A favor', 'En contra'];
+        return `<header class="lv-cab lv-centro"><span class="lv-kicker">Debate</span>${f.pregunta ? `<h3 class="lv-tit">${fmt(f.pregunta)}</h3>` : tit()}<div class="lv-bandos"><span class="b-a">${esc(lados[0])}</span><b>vs</b><span class="b-b">${esc(lados[1])}</span></div></header>
+          <div class="lv-turnos">${todas(i => `lv-turno l-${ob(i).lado || 'm'}`, i => `<b class="lv-quien">${esc(ob(i).quien || (ob(i).lado === 'a' ? lados[0] : ob(i).lado === 'b' ? lados[1] : 'Moderación'))}</b>`)}</div>`;
+      },
+      discurso: () => `<header class="lv-atril"><svg viewBox="0 0 120 70" class="lv-podio" aria-hidden="true">${pa('M30 70 L38 30 H82 L90 70 Z', 's-p')}${r(34, 24, 52, 8, 's-a', 2)}${pa('M60 24 V8', 's-linea')}${c(60, 6, 4, 's-l')}${pa('M44 46 h32', 's-linea')}</svg>
+        <div>${tit()}<p class="lv-gris">${esc(f.orador || '')}${f.ocasion ? ` · ${esc(f.ocasion)}` : ''}${f.lugar ? ` · ${esc(f.lugar)}` : ''}</p></div></header><div class="lv-cuerpo">${todas(i => (ob(i).acot ? 'lv-acot' : ''))}</div>`,
+      chat: () => `<div class="lv-movil"><div class="lv-estado" aria-hidden="true"><span>9:41</span><span>●●● ▮</span></div><header class="lv-grupo">${ava(f.grupo || 'Grupo')}<div><b>${esc(f.grupo || t || 'Chat')}</b><span>${esc(f.miembros || '')}</span></div></header>
+        <div class="lv-msjs">${f.fecha ? `<p class="lv-dia">${esc(f.fecha)}</p>` : ''}${todas(i => `lv-msj ${ob(i).quien && ob(i).quien === f.yo ? 'yo' : `t-${tono(ob(i).quien || '')}`}`,
+          i => (ob(i).quien && ob(i).quien !== f.yo ? `<b class="lv-quien">${esc(ob(i).quien)}</b>` : ''), i => (ob(i).hora ? `<small class="lv-hora">${esc(ob(i).hora)}</small>` : ''))}</div></div>`,
+      leyenda: () => `<div class="lv-pergamino">${f.region ? `<p class="lv-region">${esc(f.region)}</p>` : ''}${tit()}<span class="lv-orla" aria-hidden="true"></span>${ilus(f.esc)}<div class="lv-cuerpo">${todas((i, k) => (k === 0 ? 'cap' : ''))}</div><span class="lv-orla" aria-hidden="true"></span></div>`,
+      dialogo: () => `<header class="lv-cab"><span class="lv-kicker">Diálogo</span>${tit()}${f.personajes ? `<p class="lv-reparto">${f.personajes.map(x => `<span>${esc(x)}</span>`).join('')}</p>` : ''}${f.lugar ? `<p class="lv-acot">${fmt(f.lugar)}</p>` : ''}</header>
+        <div class="lv-guion">${todas(i => (ob(i).acot ? 'lv-acot' : 'lv-parla'), i => (ob(i).quien ? `<b class="lv-quien">${esc(ob(i).quien)}</b>` : ''))}</div>`,
+      podcast: () => `<div class="lv-player"><span class="lv-caratula">${ico('micro', 'grande')}</span><div><p class="lv-gris">${esc(f.programa || 'Podcast')}${f.episodio ? ` · ${esc(f.episodio)}` : ''}</p>${tit()}
+        <span class="lv-onda" aria-hidden="true">${Array.from({ length: 36 }, (_, k) => `<i style="--h:${20 + ((k * 37) % 70)}%"></i>`).join('')}</span><span class="lv-gris">${ico('play')}${esc(f.duracion || '')}</span></div></div>
+        <p class="lv-kicker">Transcripción</p><div class="lv-trans">${todas('lv-linea', i => `${ob(i).min ? `<small class="lv-min">${esc(ob(i).min)}</small>` : ''}${ob(i).quien ? `<b class="lv-quien">${esc(ob(i).quien)}</b>` : ''}`)}</div>`,
+      resenas: () => {
+        const tx = f.textos || [{}, {}];
+        return `${tit('lv-tit lv-centro')}<div class="lv-dos">${[0, 1].map(l => `<section class="lv-resena r-${l}"><header>${ava(tx[l]?.autor || `Reseña ${l + 1}`)}<div><b>${fmt(tx[l]?.titulo || `Reseña ${l + 1}`)}</b><span class="lv-gris">${esc(tx[l]?.autor || '')}${tx[l]?.medio ? ` · ${esc(tx[l].medio)}` : ''}</span>${estrellas(tx[l]?.estrellas)}</div></header>
+          ${orden.filter(i => (ob(i).lado || 0) === l).map(i => P(i)).join('')}</section>`).join('')}</div>`;
+      },
+      'carta-editor': () => {
+        const tx = f.textos || [{}, {}];
+        return `<header class="lv-mancheta chica"><b>${esc(f.medio || 'El Diario Escolar')}</b><span>Cartas de los lectores</span></header>${tit()}<div class="lv-cartas">${[0, 1].map(l => `<section class="lv-carta c-${l}"><p class="lv-kicker">${l ? 'Responde la redacción' : 'Carta'}</p>${tx[l]?.titulo ? `<h4 class="lv-sub">${fmt(tx[l].titulo)}</h4>` : ''}
+          ${orden.filter(i => (ob(i).lado || 0) === l).map(i => P(i)).join('')}${firma(tx[l]?.firma)}</section>`).join('')}</div>`;
+      },
+    };
+    return `<article class="lv-doc lv-f-${forma}${o.clase ? ` ${o.clase}` : ''}" data-forma="${forma}" aria-label="${esc(NOMBRES[forma])}${d.titulo ? `: ${esc(crudo(d.titulo))}` : ''}">${F[forma]()}</article>`;
+  }
+
+  // ── piezas comunes de los juegos ──────────────────────────────────────────────────────────────────────────────────────
+  const caja = (host, cls) => { const b = document.createElement('div'); b.className = `lv ${cls}`; host.appendChild(b); return b; };
+  const zoom = () => (typeof zk === 'function' ? zk() : 1);
+  const quieto = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fichaH = (i, html, cls = '') => `<button type="button" class="lv-ficha${cls ? ` ${cls}` : ''}" data-ficha="${i}">${html}</button>`;
+  const metaH = (m, inner, cls = '', label = '') => `<span class="lv-meta-h${cls ? ` ${cls}` : ''}" data-meta="${m}" role="button" tabindex="0"${label ? ` aria-label="${esc(label)}"` : ''}>${inner}</span>`;
+  // Arrastrar fichas (data-ficha) a metas (data-meta). El toque lo maneja cada juego con click.
+  function arrastre(b, soltar) {
+    let d = null, recien = false;
+    const bajo = e => { const el = document.elementFromPoint(e.clientX, e.clientY); const tt = el?.closest('[data-meta]'); return tt && b.contains(tt) ? tt : null; };
+    const down = e => { const fi = e.target.closest('[data-ficha]'); if (!fi || b.dataset.lock || (e.button != null && e.button > 0)) return; d = { fi, id: e.pointerId, x: e.clientX, y: e.clientY, mov: false, g: null }; };
+    const move = e => {
+      if (!d || e.pointerId !== d.id) return;
+      if (!d.mov && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) {
+        // Una asa arrastra toda su parte; el fantasma es una copia sin marcas.
+        const base = d.fi.classList.contains('lv-asa') ? d.fi.closest('[data-meta]') || d.fi : d.fi;
+        d.mov = true; d.g = base.cloneNode(true); d.g.classList.add('lv-fantasma'); d.g.querySelectorAll('[data-ficha],[data-meta]').forEach(x => { x.removeAttribute('data-ficha'); x.removeAttribute('data-meta'); }); d.g.removeAttribute('data-ficha'); d.g.removeAttribute('data-meta');
+        d.g.style.width = `${Math.min(base.getBoundingClientRect().width / zoom(), 300)}px`;
+        (b.closest('.lv-raiz') || document.body).appendChild(d.g); d.fi.classList.add('lv-alzada');
+        try { d.fi.setPointerCapture(d.id); } catch (_) { /* sin captura también sirve */ }
+      }
+      if (!d.mov) return;
+      e.preventDefault();
+      d.g.style.left = `${e.clientX / (typeof zk === 'function' ? zk() : 1)}px`; d.g.style.top = `${e.clientY / (typeof zk === 'function' ? zk() : 1)}px`;
+      const tt = bajo(e);
+      b.querySelectorAll('.lv-sobre').forEach(x => x !== tt && x.classList.remove('lv-sobre'));
+      if (tt && tt !== d.fi) tt.classList.add('lv-sobre');
+    };
+    const up = e => {
+      if (!d || e.pointerId !== d.id) return;
+      const was = d; d = null;
+      was.g?.remove(); was.fi.classList.remove('lv-alzada'); b.querySelectorAll('.lv-sobre').forEach(x => x.classList.remove('lv-sobre'));
+      if (!was.mov) return;
+      const tt = bajo(e);
+      recien = true; setTimeout(() => { recien = false; }, 60);
+      if (tt) soltar(+was.fi.dataset.ficha, +tt.dataset.meta, tt);
+    };
+    const key = e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]:not(button)')) { e.preventDefault(); e.target.click(); } };
+    b.addEventListener('pointerdown', down); b.addEventListener('pointermove', move); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('keydown', key);
+    return { recien: () => recien, quita() { b.removeEventListener('pointerdown', down); b.removeEventListener('pointermove', move); b.removeEventListener('pointerup', up); b.removeEventListener('pointercancel', up); b.removeEventListener('keydown', key); } };
+  }
+  const enunciado = (cls, html) => (html ? `<div class="lv-tarjeta ${cls}">${html}</div>` : '');
+
+  // Motor de fichas y metas. slots: una ficha por meta (fill[m] = ficha); cajas: muchas fichas por meta (en[ficha] = meta).
+  // cfg = { tipo, fichas: [html], metas: n, auto?, pinta(st, h) → HTML, estado(st) → state, sol: state de la solución → st }
+  function motor(host, cls, cfg, api) {
+    const b = caja(host, cls), n = cfg.fichas.length;
+    const st = cfg.tipo === 'slots' ? { fill: Array(cfg.metas).fill(-1) } : { en: Array(n).fill(-1) };
+    let sel = null, locked = false, sol = null;
+    const puesta = i => (cfg.tipo === 'slots' ? st.fill.indexOf(i) : st.en[i]);
+    const put = (i, m) => {
+      if (cfg.tipo === 'slots') { const ya = st.fill.indexOf(i); if (ya >= 0) st.fill[ya] = -1; st.fill[m] = i; } else st.en[i] = m;
+    };
+    const quitar = i => { if (cfg.tipo === 'slots') { const ya = st.fill.indexOf(i); if (ya >= 0) st.fill[ya] = -1; } else st.en[i] = -1; };
+    const h = {
+      ficha: (i, extra = '') => fichaH(i, cfg.fichas[i], [sel === i ? 'sel' : '', extra].filter(Boolean).join(' ')),
+      banco: () => `<div class="lv-banco" aria-label="Fichas">${Array.from({ length: n }, (_, k) => (cfg.orden ? cfg.orden[k] : k)).filter(i => puesta(i) < 0).map(i => h.ficha(i)).join('') || '<span class="lv-vacio">Todas las fichas están puestas.</span>'}</div>`,
+      meta: (m, vacio = '', extra = '', label = '') => {
+        const dentro = cfg.tipo === 'slots' ? (st.fill[m] >= 0 ? h.ficha(st.fill[m], 'puesta') : vacio) : st.en.map((mm, i) => (mm === m ? h.ficha(i, 'puesta') : '')).join('') || vacio;
+        const marca = locked && sol ? (cfg.tipo === 'slots' ? (st.fill[m] === sol.fill[m] ? ' bien' : ' mal') : '') : '';
+        return metaH(m, dentro, `${cfg.tipo === 'slots' && st.fill[m] >= 0 ? 'llena' : ''}${marca} ${extra}`.trim(), label);
+      },
+      st, locked: () => locked,
+    };
+    const render = () => { b.innerHTML = cfg.pinta(st, h); if (locked) b.dataset.lock = '1'; };
+    const listo = () => (cfg.listo ? cfg.listo(st) : cfg.tipo === 'slots' ? st.fill.every(x => x >= 0) : st.en.every(x => x >= 0));
+    const cambio = () => { api.sfx?.tap?.(); render(); api.ready(listo()); };
+    const dr = arrastre(b, (i, m) => { if (locked) return; put(i, m); sel = null; cambio(); });
+    b.addEventListener('click', e => {
+      if (locked || dr.recien()) return;
+      const fi = e.target.closest('[data-ficha]'), me = e.target.closest('[data-meta]');
+      if (fi) {
+        const i = +fi.dataset.ficha;
+        if (puesta(i) >= 0 && !(sel != null && me)) { quitar(i); sel = null; } else if (cfg.auto && cfg.tipo === 'slots' && st.fill.indexOf(-1) >= 0) { put(i, st.fill.indexOf(-1)); sel = null; } else sel = sel === i ? null : i;
+        cambio(); return;
+      }
+      if (me) { const m = +me.dataset.meta; if (sel != null) { put(sel, m); sel = null; } else if (cfg.tipo === 'slots' && st.fill[m] >= 0) quitar(st.fill[m]); cambio(); }
+    });
+    render();
+    return {
+      loaded: Promise.resolve(),
+      getState: () => cfg.estado(st),
+      lock() { locked = true; sol = cfg.sol(); Object.assign(st, JSON.parse(JSON.stringify(sol))); render(); },
+      destroy() { dr.quita(); b.remove(); },
+      peek: () => ({ st, solve: cfg.sol() }),
+    };
+  }
+
+  // ── lc-ritmo ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const PPM = { min: 120, max: 400, paso: 20 };
+  const ajusta = v => Math.max(PPM.min, Math.min(PPM.max, Math.round((+v || 200) / PPM.paso) * PPM.paso));
+  const eleccion = (p, extra) => ({
+    errores: [{ si: (s, pp) => s?.pick != null && s.pick !== pp.answer, dice: (s, pp) => pp.porque?.[s?.pick] || extra, ej: pp => ({ pick: (pp.answer + 1) % pp.opciones.length, ppm: 200 }) }],
+  });
+  const ritmo = {
+    ...eleccion(null, 'Esa respuesta no se apoya en lo que dice el texto. Prueba a leer más despacio y fíjate en la idea que se repite.'),
+    grade: (s, p) => ({ ok: s?.pick === p.answer, solution: String(p.opciones[p.answer]) }),
+    solve: p => ({ pick: p.answer, ppm: ajusta(p.ppm || 200) }),
+    ajusta, PPM,
+    create(host, p, api) {
+      const us = unidades(p.doc), pal = us.map(u => Math.max(1, cuentaPal(u.t))), total = pal.reduce((a, x) => a + x, 0);
+      const st = { pick: null, ppm: ajusta(p.ppm || (typeof S !== 'undefined' && S.ritmo) || 200) };
+      let fase = 'listo', k = -1, tm = null, locked = false;
+      const b = caja(host, 'lv-ritmo');
+      b.innerHTML = `<div class="lv-mando" role="group" aria-label="Lectura guiada">
+          <button type="button" class="lv-btn atras" aria-label="Frase anterior">${ico('play', 'giro')}</button>
+          <button type="button" class="lv-btn principal juega" aria-label="Empezar">${ico('play')}<span>Empezar</span></button>
+          <label class="lv-vel"><span>Velocidad <b class="lv-ppm">${st.ppm}</b> palabras por minuto</span><input type="range" min="${PPM.min}" max="${PPM.max}" step="${PPM.paso}" value="${st.ppm}" aria-label="Palabras por minuto"></label>
+        </div><div class="lv-avance" aria-hidden="true"><i></i></div><div class="lv-texto">${doc(p.doc, { frases: true })}</div>
+        <div class="lv-fin" hidden><p class="lv-dato" role="status"></p><p class="lv-q"></p><div class="lv-opts" role="radiogroup"></div><button type="button" class="lv-otra">Leer otra vez</button></div>`;
+      const $ = s => b.querySelector(s), frs = [...b.querySelectorAll('.lv-texto .lv-fr')];
+      const pinta = () => {
+        frs.forEach((el, i) => { el.classList.toggle('ahora', i === k); el.classList.toggle('leida', k >= 0 && i < k); el.classList.toggle('falta', k >= 0 && i > k); });
+        const jb = $('.juega');
+        jb.innerHTML = fase === 'lee' ? `<svg viewBox="0 0 24 24" class="lv-ico" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Pausa</span>` : `${ico('play')}<span>${fase === 'listo' ? 'Empezar' : 'Seguir'}</span>`;
+        jb.setAttribute('aria-label', fase === 'lee' ? 'Pausa' : 'Seguir leyendo');
+        $('.lv-avance i').style.width = `${Math.round(100 * pal.slice(0, Math.max(0, k + (fase === 'fin' ? 1 : 0))).reduce((a, x) => a + x, 0) / total)}%`;
+        if (k >= 0 && frs[k] && fase === 'lee') frs[k].scrollIntoView?.({ block: 'nearest', behavior: quieto() ? 'auto' : 'smooth' });
+      };
+      const opciones = () => {
+        $('.lv-opts').innerHTML = p.opciones.map((o, i) => {
+          const cc = locked ? (i === p.answer ? ' bien' : i === st.pick ? ' mal' : '') : i === st.pick ? ' sel' : '';
+          return `<button type="button" class="lv-opt${cc}" role="radio" aria-checked="${i === st.pick}" data-i="${i}">${fmt(o)}</button>`;
+        }).join('');
+      };
+      const termina = () => {
+        clearTimeout(tm); fase = 'fin'; k = us.length;
+        b.classList.add('plegado'); $('.lv-fin').hidden = false;
+        $('.lv-dato').textContent = `Leíste ${total} palabras a ${st.ppm} palabras por minuto. Ahora, sin mirar:`;
+        $('.lv-q').innerHTML = fmt(p.q); opciones(); pinta();
+        if (typeof S !== 'undefined' && S) { S.ritmo = st.ppm; if (typeof save === 'function') try { save(); } catch (_) { /* guardar no es esencial */ } }
+      };
+      const paso = () => {
+        clearTimeout(tm);
+        if (fase !== 'lee') return;
+        if (k >= us.length) { termina(); return; }
+        pinta();
+        tm = setTimeout(() => { k++; paso(); }, Math.max(600, (pal[k] / st.ppm) * 60000));
+      };
+      b.addEventListener('click', e => {
+        if (locked) return;
+        if (e.target.closest('.juega')) { if (fase === 'lee') { fase = 'pausa'; clearTimeout(tm); pinta(); } else if (fase !== 'fin') { if (k < 0) k = 0; fase = 'lee'; paso(); } api.sfx?.tap?.(); return; }
+        if (e.target.closest('.atras')) { if (fase === 'fin') return; k = Math.max(0, k - 1); if (fase === 'lee') paso(); else { fase = fase === 'listo' ? 'pausa' : fase; pinta(); } return; }
+        if (e.target.closest('.lv-otra')) { b.classList.remove('plegado'); $('.lv-fin').hidden = true; fase = 'pausa'; k = 0; pinta(); return; }
+        const o = e.target.closest('.lv-opt');
+        if (o) { st.pick = +o.dataset.i; api.sfx?.tap?.(); opciones(); api.ready(true); }
+      });
+      $('input[type=range]').addEventListener('input', e => { st.ppm = ajusta(e.target.value); $('.lv-ppm').textContent = st.ppm; if (fase === 'lee') paso(); });
+      pinta();
+      return {
+        loaded: Promise.resolve(),
+        getState: () => ({ ...st }),
+        lock() { locked = true; clearTimeout(tm); if (fase !== 'fin') termina(); opciones(); $('.lv-otra').hidden = true; b.dataset.lock = '1'; },
+        destroy() { clearTimeout(tm); b.remove(); },
+        peek: () => ({ fase, k, unidades: us.length, st, solve: p.answer, termina }),
+      };
+    },
+  };
+
+  // ── elegir con una ficha que se suelta en un solo hueco (lc-lupa, lc-vineta globo y falta) ──────────────────────────────
+  const unaFicha = (cls, fichas, pinta, p, api, host) => motor(host, cls, {
+    tipo: 'slots', metas: 1, auto: true, fichas, orden: mezcla(fichas.length, semilla(JSON.stringify(p).slice(0, 400))),
+    pinta, estado: s => ({ pick: s.fill[0] >= 0 ? s.fill[0] : null }), sol: () => ({ fill: [p.answer] }),
+  }, api);
+
+  // ── lc-vineta ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const reordenar = {
+    errores: [
+      { si: (s, p) => Array.isArray(s?.orden) && s.orden[0] !== 0, dice: () => 'El texto no arranca así: busca la parte que presenta la situación sin depender de nada anterior.', ej: p => ({ orden: (p.doc?.partes || []).map((_, i) => i).reverse() }) },
+      { si: (s, p) => Array.isArray(s?.orden) && s.orden[0] === 0 && s.orden.filter((x, i) => x !== i).length === 2, dice: () => 'Casi: dos partes están cambiadas. Busca las palabras que exigen algo antes (luego, por eso, al final, ella).', ej: p => { const n = (p.doc?.partes || []).length, o = Array.from({ length: n }, (_, i) => i); if (n > 2) [o[n - 1], o[n - 2]] = [o[n - 2], o[n - 1]]; return { orden: o }; } },
+      { si: (s, p) => Array.isArray(s?.orden) && !s.orden.every((x, i) => x === i), dice: () => 'El orden todavía no cuenta la historia completa: sigue el tiempo y las causas de una parte a la siguiente.', ej: p => ({ orden: (p.doc?.partes || []).map((_, i) => i).reverse() }) },
+    ],
+    grade: (s, p) => ({ ok: Array.isArray(s?.orden) && s.orden.length === (p.doc?.partes || []).length && s.orden.every((x, i) => x === i), solution: partes(p.doc).map((tt, i) => `${i + 1}. ${tt.length > 60 ? `${tt.slice(0, 57)}…` : tt}`).join(' ') }),
+    solve: p => ({ orden: (p.doc?.partes || []).map((_, i) => i) }),
+    create(host, p, api, cls = 'lv-ordena', titulo = 'Toca dos partes para cambiarlas de lugar, o arrastra una sobre otra.') {
+      const n = (p.doc?.partes || []).length, fijas = p.fija || [];
+      let orden = desorden(n, semilla(partes(p.doc).join('|')), fijas), sel = null, locked = false;
+      const b = caja(host, cls);
+      const render = () => {
+        b.innerHTML = `<p class="lv-ayuda">${titulo}</p>${doc(p.doc, {
+          orden, clase: 'lv-movible',
+          cp: i => [fijas.includes(i) ? 'fija' : '', sel === i ? 'sel' : '', locked ? 'bien' : ''].filter(Boolean).join(' '),
+        }).replace(/(<(?:div|figure) class="(?:lv-p|lv-vin lv-p)[^"]*" data-p="(\d+)")([^>]*>)/g, (m, a, i, z) => (fijas.includes(+i) || locked ? m
+          : `${a} data-meta="${i}" role="button" tabindex="0" aria-label="Parte en el lugar ${orden.indexOf(+i) + 1}"${z}<span class="lv-asa" data-ficha="${i}" aria-hidden="true"><svg viewBox="0 0 24 24" class="lv-ico"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/></svg></span>`))}`;
+        if (locked) b.dataset.lock = '1';
+      };
+      const cambia = (a, z) => { if (a === z || fijas.includes(a) || fijas.includes(z)) return; const ia = orden.indexOf(a), iz = orden.indexOf(z); [orden[ia], orden[iz]] = [orden[iz], orden[ia]]; api.sfx?.tap?.(); render(); api.ready(true); };
+      const dr = arrastre(b, (a, z) => { if (!locked) { sel = null; cambia(a, z); } });
+      b.addEventListener('click', e => {
+        if (locked || dr.recien()) return;
+        const el = e.target.closest('[data-meta]'); if (!el) return;
+        const i = +el.dataset.meta;
+        if (sel == null) { sel = i; render(); } else { const a = sel; sel = null; if (a === i) render(); else cambia(a, i); }
+      });
+      render(); api.ready(true);
+      return {
+        loaded: Promise.resolve(),
+        getState: () => ({ orden: [...orden] }),
+        lock() { locked = true; orden = orden.map((_, i) => i); render(); },
+        destroy() { dr.quita(); b.remove(); },
+        peek: () => ({ orden, solve: orden.map((_, i) => i) }),
+      };
+    },
+  };
+  const vinetaJ = {
+    errores: [
+      { si: (s, p) => p.modo === 'orden' && reordenar.errores.some(e => e.si(s, p)), dice: (s, p) => reordenar.errores.find(e => e.si(s, p)).dice(), ej: p => ({ orden: (p.doc?.partes || []).map((_, i) => i).reverse() }) },
+      { si: (s, p) => p.modo === 'falta' && s?.pick != null && s.pick !== p.answer, dice: () => 'Esa viñeta no une lo que pasa antes con lo que pasa después: mira qué cambia entre las dos de los lados.', ej: p => ({ pick: ((p.answer ?? 0) + 1) % (p.opciones?.length || 2) }) },
+      { si: (s, p) => p.modo !== 'orden' && p.modo !== 'falta' && s?.pick != null && s.pick !== p.answer, dice: () => 'Ese globo no encaja: mira la cara del personaje y lo que se responde en la viñeta siguiente.', ej: p => ({ pick: ((p.answer ?? 0) + 1) % (p.opciones?.length || 2) }) },
+    ],
+    grade: (s, p) => (p.modo === 'orden' ? reordenar.grade(s, p) : { ok: s?.pick === p.answer, solution: p.modo === 'falta' ? texto(p.opciones[p.answer]) : crudo(p.opciones[p.answer]) }),
+    solve: p => (p.modo === 'orden' ? reordenar.solve(p) : { pick: p.answer }),
+    create(host, p, api) {
+      if (p.modo === 'orden') return reordenar.create(host, p, api, 'lv-vineta orden', 'Las viñetas se revolvieron. Toca dos para cambiarlas de lugar, o arrastra una sobre otra.');
+      if (p.modo === 'falta') {
+        const mini = v => `<span class="lv-mini">${doc({ forma: p.doc.forma, partes: [v] }, { clase: 'mini' }).replace(/<span class="lv-vin-n"[^>]*>\d+<\/span>/, '')}</span>`;
+        return unaFicha('lv-vineta falta', p.opciones.map(mini), (st, h) => `<p class="lv-ayuda">Falta una viñeta. Arrastra (o toca) la que completa la historia.</p>${doc(p.doc, {
+          reemplaza: i => (i === p.vineta ? `<figure class="lv-vin lv-hueco-vin">${h.meta(0, '<span class="lv-q-grande" aria-hidden="true">?</span><span>Suelta aquí la viñeta</span>', '', 'Viñeta que falta')}</figure>` : null),
+        })}${h.locked() ? '' : h.banco()}`, p, api, host);
+      }
+      return unaFicha('lv-vineta globo', p.opciones.map(fmt), (st, h) => `<p class="lv-ayuda">Un globo quedó vacío. Arrastra (o toca) lo que dice el personaje.</p>${doc(p.doc, {
+        globo: (i, j) => (i === p.vineta && j === p.globo ? h.meta(0, '<span class="lv-vacio">…</span>', 'en-globo', 'Globo vacío') : null),
+      })}${h.locked() ? '' : h.banco()}`, p, api, host);
+    },
+  };
+
+  // ── marcar unidades del texto (lc-evidencia, lc-tijera, lc-detective) ─────────────────────────────────────────────────
+  function marcador(host, cls, p, api, o) {
+    const b = caja(host, cls), porParte = p.unidad === 'parte';
+    const st = { marcas: [], pick: null }; let locked = false;
+    const buenas = ref(p.doc, p[o.campo], p.unidad);
+    const render = () => {
+      const clase = n => { const m = st.marcas.includes(n); if (!locked) return m ? o.on : ''; return [m ? o.on : '', buenas.includes(n) ? 'bien' : m ? 'mal' : ''].filter(Boolean).join(' '); };
+      b.innerHTML = `${o.arriba ? o.arriba(st, locked) : ''}<div class="lv-texto">${doc(p.doc, porParte ? { tocaParte: !locked, cp: clase } : { frases: true, toca: !locked, fr: clase })}</div>${o.abajo ? o.abajo(st, locked) : ''}`;
+      if (locked) b.dataset.lock = '1';
+    };
+    b.addEventListener('click', e => {
+      if (locked) return;
+      const opt = e.target.closest('.lv-opt');
+      if (opt) { st.pick = +opt.dataset.i; api.sfx?.tap?.(); render(); api.ready(o.listo(st)); return; }
+      const el = e.target.closest(porParte ? '[data-p]' : '[data-f]');
+      if (!el || !b.querySelector('.lv-texto').contains(el)) return;
+      const n = +(porParte ? el.dataset.p : el.dataset.f);
+      st.marcas = st.marcas.includes(n) ? st.marcas.filter(x => x !== n) : [...st.marcas, n].sort((a, c2) => a - c2);
+      api.sfx?.tap?.(); render(); api.ready(o.listo(st));
+    });
+    b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]:not(button)')) { e.preventDefault(); e.target.click(); } });
+    render();
+    return {
+      loaded: Promise.resolve(),
+      getState: () => o.estado(st),
+      lock() { locked = true; render(); },
+      destroy() { b.remove(); },
+      peek: () => ({ st, solve: buenas }),
+    };
+  }
+  const textoRef = (p, campo) => { const us = lista(p.doc, p.unidad), i = ref(p.doc, p[campo], p.unidad)[0]; return i == null ? '' : us[i].t; };
+  const evidencia = {
+    errores: [
+      { si: (s, p) => (s?.marcas || []).some(n => !ref(p.doc, p.prueban, p.unidad).includes(n)), dice: () => 'Marcaste algo que habla del tema pero no prueba la afirmación: pregúntate si, sin esa frase, la afirmación perdería apoyo.', ej: p => { const b = ref(p.doc, p.prueban, p.unidad), n = lista(p.doc, p.unidad).length; return { marcas: ordenado([...b, Array.from({ length: n }, (_, i) => i).find(i => !b.includes(i))]) }; } },
+      { si: (s, p) => ref(p.doc, p.prueban, p.unidad).some(n => !(s?.marcas || []).includes(n)), dice: () => 'Falta al menos una frase que también la prueba: revisa todo el texto, no solo el primer párrafo.', ej: p => ({ marcas: ref(p.doc, p.prueban, p.unidad).slice(1) }) },
+    ],
+    grade: (s, p) => ({ ok: igualSet(ordenado(s?.marcas), ref(p.doc, p.prueban, p.unidad)), solution: ref(p.doc, p.prueban, p.unidad).map(i => `«${lista(p.doc, p.unidad)[i].t}»`).join(' ') }),
+    solve: p => ({ marcas: ref(p.doc, p.prueban, p.unidad) }),
+    create: (host, p, api) => marcador(host, 'lv-evidencia', p, api, {
+      campo: 'prueban', on: 'marca', listo: st => st.marcas.length > 0, estado: st => ({ marcas: [...st.marcas] }),
+      arriba: () => enunciado('lv-afirma', `<span class="lv-kicker">Afirmación</span><p>${fmt(p.afirmacion)}</p><small>Toca las frases del texto que la prueban: todas y solo esas.</small>`),
+    }),
+  };
+  const tijera = {
+    errores: [
+      { si: (s, p) => (s?.tachadas || []).some(n => !ref(p.doc, p.sobran, p.unidad).includes(n)), dice: () => 'Cortaste una idea que el resumen necesita: sin ella, ¿se entiende todavía de qué trata el texto?', ej: p => { const b = ref(p.doc, p.sobran, p.unidad), n = lista(p.doc, p.unidad).length; return { tachadas: ordenado([...b, Array.from({ length: n }, (_, i) => i).find(i => !b.includes(i))]) }; } },
+      { si: (s, p) => ref(p.doc, p.sobran, p.unidad).some(n => !(s?.tachadas || []).includes(n)), dice: () => 'Todavía sobra algo: los ejemplos, las repeticiones y los detalles no van en un resumen.', ej: p => ({ tachadas: ref(p.doc, p.sobran, p.unidad).slice(1) }) },
+    ],
+    grade: (s, p) => ({ ok: igualSet(ordenado(s?.tachadas), ref(p.doc, p.sobran, p.unidad)), solution: lista(p.doc, p.unidad).filter((_, i) => !ref(p.doc, p.sobran, p.unidad).includes(i)).map(u => u.t).join(' ') }),
+    solve: p => ({ tachadas: ref(p.doc, p.sobran, p.unidad) }),
+    create: (host, p, api) => marcador(host, 'lv-tijera', p, api, {
+      campo: 'sobran', on: 'tacha', listo: st => st.marcas.length > 0, estado: st => ({ tachadas: [...st.marcas] }),
+      arriba: () => enunciado('lv-afirma', `${ico('tijera', 'grande')}<p>Toca lo que sobra para que quede el resumen: ejemplos, repeticiones y detalles.</p>`),
+      abajo: st => { const us = lista(p.doc, p.unidad), q = us.filter((_, i) => !st.marcas.includes(i)); return `<p class="lv-contador" aria-live="polite">Queda un resumen de ${cuentaPal(q.map(u => u.t).join(' '))} palabras (de ${cuentaPal(us.map(u => u.t).join(' '))}).</p>`; },
+    }),
+  };
+  const opcionesH = (ops, pick, locked, answer) => `<div class="lv-opts" role="radiogroup">${ops.map((o, i) => `<button type="button" class="lv-opt${locked ? (i === answer ? ' bien' : i === pick ? ' mal' : '') : i === pick ? ' sel' : ''}" role="radio" aria-checked="${i === pick}" data-i="${i}">${fmt(o)}</button>`).join('')}</div>`;
+  const detective = {
+    errores: [
+      { si: (s, p) => s?.pick != null && s.pick !== p.answer, dice: (s, p) => p.porque?.[s.pick] || 'Esa conclusión va más allá de las pistas: elige la que se sigue de lo que marcaste, sin inventar nada.', ej: p => ({ marcas: ref(p.doc, p.pistas, p.unidad), pick: (p.answer + 1) % p.conclusiones.length }) },
+      { si: (s, p) => ref(p.doc, p.pistas, p.unidad).some(n => !(s?.marcas || []).includes(n)), dice: () => 'Falta marcar al menos una pista que sostiene la conclusión: un detective anota todas las que usa.', ej: p => ({ marcas: ref(p.doc, p.pistas, p.unidad).slice(1), pick: p.answer }) },
+      { si: (s, p) => (s?.marcas || []).length > ref(p.doc, p.pistas, p.unidad).length + (p.holgura ?? 1), dice: () => 'Marcaste frases que no son pistas de nada: quédate con las que de verdad llevan a la conclusión.', ej: p => ({ marcas: lista(p.doc, p.unidad).map((_, i) => i), pick: p.answer }) },
+    ],
+    grade: (s, p) => { const b = ref(p.doc, p.pistas, p.unidad), m = ordenado(s?.marcas); return { ok: s?.pick === p.answer && b.every(n => m.includes(n)) && m.length <= b.length + (p.holgura ?? 1), solution: `${crudo(p.conclusiones[p.answer])} Pistas: ${b.map(i => `«${lista(p.doc, p.unidad)[i].t}»`).join(' ')}` }; },
+    solve: p => ({ marcas: ref(p.doc, p.pistas, p.unidad), pick: p.answer }),
+    create: (host, p, api) => marcador(host, 'lv-detective', p, api, {
+      campo: 'pistas', on: 'pista', listo: st => st.marcas.length > 0 && st.pick != null, estado: st => ({ marcas: [...st.marcas], pick: st.pick }),
+      arriba: () => enunciado('lv-afirma', `${ico('lupa', 'grande')}<p>Toca las pistas en el texto. Después elige la conclusión que esas pistas sostienen.</p>`),
+      abajo: (st, locked) => `<div class="lv-libreta"><p class="lv-kicker">${ico('lupa')}Pistas marcadas: ${st.marcas.length}</p><p class="lv-q">¿Qué se puede concluir?</p>${opcionesH(p.conclusiones, st.pick, locked, p.answer)}</div>`,
+    }),
+  };
+
+  // ── lc-puente ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const RELICO = { causa: 'M20 12H4M10 6l-6 6 6 6', consecuencia: 'M4 12h16M14 6l6 6-6 6', contraste: 'M4 8h12l-3-3M20 16H8l3 3', adicion: 'M12 5v14M5 12h14', ejemplo: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v.01M12 11v6', tiempo: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', condicion: 'M9 9a3 3 0 1 1 4 2.8c-1 .5-1 1.2-1 2.2M12 17v.01', otra: 'M5 12h14' };
+  const relH = cc => { const k = relacion(cc); return `<span class="lv-rel r-${k}"><svg viewBox="0 0 24 24" class="lv-ico" aria-hidden="true"><path d="${RELICO[k]}"/></svg>${REL_NOMBRE[k]}</span>`; };
+  const puente = {
+    errores: [
+      { si: (s, p) => huecosDe(p.doc).some((h, i) => s?.fill?.[i] != null && relacion(s.fill[i]) !== relacion(h)), dice: () => 'Una unión pide otra relación: mira si lo que sigue es una causa, una consecuencia, un contraste o algo que se suma.', ej: p => { const hs = huecosDe(p.doc), o = (p.extra || []).find(x => relacion(x) !== relacion(hs[0])); return { fill: hs.map((h, i) => (i === 0 && o ? o : h)) }; } },
+      { si: (s, p) => huecosDe(p.doc).some((h, i) => s?.fill?.[i] != null && norm(s.fill[i]) !== norm(h)), dice: () => 'La relación va bien, pero esa palabra no encaja en la frase: revisa la puntuación y lo que va justo antes y después.', ej: p => { const hs = huecosDe(p.doc), o = (p.extra || []).find(x => relacion(x) === relacion(hs[0]) && norm(x) !== norm(hs[0])); return { fill: hs.map((h, i) => (i === 0 && o ? o : h)) }; } },
+    ],
+    grade: (s, p) => { const hs = huecosDe(p.doc); return { ok: hs.length > 0 && hs.every((h, i) => norm(s?.fill?.[i] ?? '') === norm(h)), solution: hs.join(' · ') }; },
+    solve: p => ({ fill: huecosDe(p.doc) }),
+    create(host, p, api) {
+      const hs = huecosDe(p.doc), fichas = [...hs, ...(p.extra || [])];
+      return motor(host, 'lv-puente', {
+        tipo: 'slots', metas: hs.length, auto: true, fichas: fichas.map(esc), orden: mezcla(fichas.length, semilla(hs.join('|'))),
+        pinta: (st, h) => `<p class="lv-ayuda">Arrastra (o toca) el conector que va en cada unión. Debajo se dibuja la relación que crea.</p>${doc(p.doc, {
+          hueco: k => `<span class="lv-union">${h.meta(k, '<span class="lv-vacio">conector</span>', '', `Unión ${k + 1}`)}${st.fill[k] >= 0 ? relH(fichas[st.fill[k]]) : ''}</span>`,
+        })}${h.locked() ? '' : h.banco()}`,
+        estado: st => ({ fill: st.fill.map(i => (i >= 0 ? fichas[i] : null)) }), sol: () => ({ fill: hs.map((_, i) => i) }),
+      }, api);
+    },
+  };
+
+  // ── lc-titular ────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const titular = {
+    errores: [
+      { si: (s, p) => p.answer.length === 2 && s?.fill?.[0] === p.answer[1] && s?.fill?.[1] === p.answer[0], dice: () => 'Las piezas sirven, pero están cruzadas: primero va de qué se habla y luego lo que se dice de eso.', ej: p => ({ fill: [...p.answer].reverse() }) },
+      { si: (s, p) => (s?.fill || []).some(x => (p.detalles || []).includes(x)), dice: () => 'Elegiste un detalle: el titular habla de todo el texto, no de un solo dato o ejemplo.', ej: p => ({ fill: p.answer.map((x, i) => (i === p.answer.length - 1 && p.detalles?.[0] ? p.detalles[0] : x)) }) },
+      { si: (s, p) => p.answer.some((x, i) => s?.fill?.[i] !== x), dice: () => 'Ese titular no recoge la idea de todo el texto: lee el título, la primera y la última frase y busca lo que se repite.', ej: p => ({ fill: p.answer.map((x, i) => (i === 0 && p.extra?.[0] ? p.extra[0] : x)) }) },
+    ],
+    grade: (s, p) => ({ ok: p.answer.every((x, i) => s?.fill?.[i] === x), solution: p.answer.join(' ') }),
+    solve: p => ({ fill: [...p.answer] }),
+    create(host, p, api) {
+      const fichas = [...p.answer, ...(p.extra || [])], cas = p.casillas || ['Tema', 'Qué se dice'];
+      return motor(host, 'lv-titular', {
+        tipo: 'slots', metas: p.answer.length, auto: true, fichas: fichas.map(fmt), orden: mezcla(fichas.length, semilla(p.answer.join('|'))),
+        pinta: (st, h) => `${p.doc ? `<div class="lv-texto">${doc(p.doc)}</div>` : ''}<div class="lv-portadilla"><p class="lv-kicker">${esc(p.rotulo || 'Arma el titular')}</p><div class="lv-casillas">${p.answer.map((_, m) => `<div class="lv-casilla">${h.meta(m, '<span class="lv-vacio">…</span>', '', cas[m] || `Casilla ${m + 1}`)}<small>${esc(cas[m] || '')}</small></div>`).join('')}</div></div>${h.locked() ? '' : h.banco()}`,
+        estado: st => ({ fill: st.fill.map(i => (i >= 0 ? fichas[i] : null)) }), sol: () => ({ fill: p.answer.map((_, i) => i) }),
+      }, api);
+    },
+  };
+
+  // ── lc-balanza ────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const EFECTOS = ['fortalece', 'debilita', 'neutro'], EF_NOMBRE = ['Fortalece', 'Debilita', 'No afecta'];
+  const balanza = {
+    errores: [
+      { si: (s, p) => p.datos.some((d, i) => d.efecto === 'neutro' && s?.pos?.[i] && s.pos[i] !== 'neutro'), dice: () => 'Uno de los datos habla del tema pero no toca la tesis: aunque fuera cierto, no la hace más ni menos creíble.', ej: p => ({ pos: p.datos.map(d => (d.efecto === 'neutro' ? 'fortalece' : d.efecto)) }) },
+      { si: (s, p) => p.datos.some((d, i) => d.efecto !== 'neutro' && s?.pos?.[i] && s.pos[i] !== d.efecto && s.pos[i] !== 'neutro'), dice: () => 'Hay un dato en el platillo contrario: pregúntate si, de ser cierto, la tesis queda más creíble o menos.', ej: p => ({ pos: p.datos.map(d => (d.efecto === 'fortalece' ? 'debilita' : d.efecto === 'debilita' ? 'fortalece' : d.efecto)) }) },
+      { si: (s, p) => p.datos.some((d, i) => s?.pos?.[i] !== d.efecto), dice: () => 'Algún dato que sí mueve la tesis quedó como si no la afectara: relee la tesis y compárala con el dato.', ej: p => ({ pos: p.datos.map(d => (d.efecto === 'neutro' ? d.efecto : 'neutro')) }) },
+    ],
+    grade: (s, p) => ({ ok: p.datos.every((d, i) => s?.pos?.[i] === d.efecto), solution: p.datos.map(d => `${EF_NOMBRE[EFECTOS.indexOf(d.efecto)]}: ${crudo(d.t)}`).join(' · ') }),
+    solve: p => ({ pos: p.datos.map(d => d.efecto) }),
+    create(host, p, api) {
+      return motor(host, 'lv-balanza', {
+        tipo: 'cajas', metas: 3, fichas: p.datos.map(d => fmt(d.t)), orden: mezcla(p.datos.length, semilla(p.tesis)),
+        pinta: (st, h) => {
+          const nF = st.en.filter(x => x === 0).length, nD = st.en.filter(x => x === 1).length, ang = Math.max(-16, Math.min(16, (nD - nF) * 6));
+          const plato = (x, k) => `<g class="lv-plato" style="transform:translate(${x}px,${k}px)">${pa('M-34 0 h68 l-10 12 h-48 Z', 's-plato')}${pa('M-30 0 L0 -34 L30 0', 's-hilo')}</g>`;
+          const dy = Math.sin(ang * Math.PI / 180) * 90;
+          return `${p.doc ? `<div class="lv-texto">${doc(p.doc)}</div>` : ''}<div class="lv-tesis"><span class="lv-kicker">Tesis</span><p>${fmt(p.tesis)}</p></div>
+            <svg viewBox="0 0 320 120" class="lv-fiel" aria-hidden="true">${pa('M160 112 V30 M138 112 h44', 's-poste')}<g style="transform:rotate(${ang}deg);transform-origin:160px 30px;transition:transform var(--mk-medio, .3s)">${pa('M70 30 H250', 's-brazo')}${c(160, 30, 6, 's-eje')}</g>
+            ${plato(70, 64 - dy)}${plato(250, 64 + dy)}<text x="70" y="${100 - dy}" class="s-rot">+ ${nF}</text><text x="250" y="${100 + dy}" class="s-rot">− ${nD}</text></svg>
+            <div class="lv-cajas">${EFECTOS.map((e, m) => `<div class="lv-caja c-${e}"><b>${EF_NOMBRE[m]}</b>${h.meta(m, '<span class="lv-vacio">Suelta aquí</span>', 'lv-zona', EF_NOMBRE[m])}</div>`).join('')}</div>${h.locked() ? '' : h.banco()}`;
+        },
+        estado: st => ({ pos: st.en.map(m => (m >= 0 ? EFECTOS[m] : null)) }), sol: () => ({ en: p.datos.map(d => EFECTOS.indexOf(d.efecto)) }),
+      }, api);
+    },
+  };
+
+  // ── lc-voces ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const voces = {
+    errores: [{ si: (s, p) => p.citas.some((cc, i) => s?.asig?.[i] !== cc.de), dice: () => 'Una cita está con quien no la dijo: mira las comillas, los dos puntos y el verbo que la presenta (afirma, cuenta, critica).', ej: p => ({ asig: p.citas.map((cc, i) => (i === 0 ? (cc.de + 1) % p.voces.length : cc.de)) }) }],
+    grade: (s, p) => ({ ok: p.citas.every((cc, i) => s?.asig?.[i] === cc.de), solution: p.citas.map(cc => `${p.voces[cc.de].nombre}: «${crudo(cc.t)}»`).join(' · ') }),
+    solve: p => ({ asig: p.citas.map(cc => cc.de) }),
+    create(host, p, api) {
+      return motor(host, 'lv-voces', {
+        tipo: 'cajas', metas: p.voces.length, fichas: p.citas.map(cc => `«${fmt(cc.t)}»`), orden: mezcla(p.citas.length, semilla(p.citas.map(cc => cc.t).join('|'))),
+        pinta: (st, h) => `${p.doc ? `<div class="lv-texto">${doc(p.doc)}</div>` : ''}<p class="lv-ayuda">Arrastra (o toca) cada cita hasta quien la dice.</p><div class="lv-quienes">${p.voces.map((v, m) => `<div class="lv-voz">${ava(v.nombre)}<div><b>${esc(v.nombre)}</b>${v.rol ? `<span class="lv-rol">${esc(v.rol)}</span>` : ''}</div>${h.meta(m, '<span class="lv-vacio">Suelta aquí sus palabras</span>', 'lv-zona', v.nombre)}</div>`).join('')}</div>${h.locked() ? '' : h.banco()}`,
+        estado: st => ({ asig: st.en.map(m => (m >= 0 ? m : null)) }), sol: () => ({ en: p.citas.map(cc => cc.de) }),
+      }, api);
+    },
+  };
+
+  // ── lc-lupa ───────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const lupa = {
+    errores: [{ si: (s, p) => s?.pick != null && s.pick !== p.answer, dice: (s, p) => p.porque?.[s.pick] || 'Ese significado existe, pero aquí no encaja: relee la frase con él y mira si conserva el sentido de lo que viene antes y después.', ej: p => ({ pick: (p.answer + 1) % p.opciones.length }) }],
+    grade: (s, p) => ({ ok: s?.pick === p.answer, solution: `${p.palabra}: ${crudo(p.opciones[p.answer])}` }),
+    solve: p => ({ pick: p.answer }),
+    create(host, p, api) {
+      const marca = h => { let hecho = false; return h.replace(new RegExp(`(>[^<]*?)(${p.palabra.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'i'), (m, a, w) => { if (hecho) return m; hecho = true; return `${a}<mark class="lv-pal">${w}</mark>`; }); };
+      const [antes, despues] = (() => { const i = p.frase.toLowerCase().indexOf(p.palabra.toLowerCase()); return i < 0 ? [p.frase + ' ', ''] : [p.frase.slice(0, i), p.frase.slice(i + p.palabra.length)]; })();
+      return unaFicha('lv-lupa', p.opciones.map(fmt), (st, h) => `${p.doc ? `<div class="lv-texto">${marca(doc(p.doc))}</div>` : ''}
+        <div class="lv-lente"><svg viewBox="0 0 24 24" class="lv-ico lupa-g" aria-hidden="true"><path d="${ICONOS.lupa}"/></svg><p class="lv-frase">${fmt(antes)}<mark class="lv-pal">${esc(p.palabra)}</mark>${fmt(despues)}</p>
+        <p class="lv-relee"><span class="lv-kicker">Se lee así</span>${fmt(antes)}${h.meta(0, '<span class="lv-vacio">suelta un significado</span>', 'en-frase', 'Significado')}${fmt(despues)}</p></div>${h.locked() ? '' : h.banco()}`, p, api, host);
+    },
+  };
+
+  // ── lc-esquema ────────────────────────────────────────────────────────────────────────────────────────────────────────
+  const esquema = {
+    errores: [
+      { si: (s, p) => p.answer.filter((x, i) => s?.fill?.[i] !== x).length === 2 && p.answer.every(x => (s?.fill || []).includes(x)), dice: () => 'Dos funciones están cruzadas: lee la primera y la última frase de cada parte y pregúntate qué hace (presenta, explica, da un ejemplo, concluye).', ej: p => { const f = [...p.answer]; [f[0], f[1]] = [f[1], f[0]]; return { fill: f }; } },
+      { si: (s, p) => p.answer.some((x, i) => s?.fill?.[i] !== x), dice: () => 'Alguna parte quedó con una función que no cumple: fíjate en para qué está ese párrafo, no solo en de qué habla.', ej: p => ({ fill: p.answer.map((x, i) => (i === 0 && p.extra?.[0] ? p.extra[0] : x)) }) },
+    ],
+    grade: (s, p) => ({ ok: p.answer.every((x, i) => s?.fill?.[i] === x), solution: p.casillas.map((cc, i) => `${cc.rotulo || `Parte ${cc.parte + 1}`}: ${p.answer[i]}`).join(' · ') }),
+    solve: p => ({ fill: [...p.answer] }),
+    create(host, p, api) {
+      const fichas = [...new Set([...p.answer, ...(p.extra || [])])], ts = partes(p.doc);
+      const corto = s => { const w = s.split(/\s+/); return w.length > 9 ? `${w.slice(0, 9).join(' ')}…` : s; };
+      return motor(host, 'lv-esquema', {
+        tipo: 'slots', metas: p.casillas.length, auto: true, fichas: fichas.map(fmt), orden: mezcla(fichas.length, semilla(p.answer.join('|'))),
+        pinta: (st, h) => `<div class="lv-texto">${doc(p.doc, { cp: i => `num n${i + 1}` })}</div><div class="lv-mapa"><p class="lv-raiz-m">${fmt(p.doc?.titulo || 'El texto')}</p><div class="lv-ramas">${p.casillas.map((cc, m) => `<div class="lv-rama"><b>${esc(cc.rotulo || `Párrafo ${cc.parte + 1}`)}</b><small>${esc(corto(ts[cc.parte] || ''))}</small>${h.meta(m, '<span class="lv-vacio">¿qué hace?</span>', '', `Función de ${cc.rotulo || `la parte ${cc.parte + 1}`}`)}</div>`).join('')}</div></div>${h.locked() ? '' : h.banco()}`,
+        estado: st => ({ fill: st.fill.map(i => (i >= 0 ? fichas[i] : null)) }), sol: () => ({ fill: p.answer.map(x => fichas.indexOf(x)) }),
+      }, api);
+    },
+  };
+
+  const ordena = { ...reordenar, create: (host, p, api) => reordenar.create(host, p, api) };
+  const JUEGOS = { 'lc-ritmo': ritmo, 'lc-vineta': vinetaJ, 'lc-evidencia': evidencia, 'lc-puente': puente, 'lc-titular': titular, 'lc-balanza': balanza,
+    'lc-voces': voces, 'lc-ordena': ordena, 'lc-detective': detective, 'lc-tijera': tijera, 'lc-lupa': lupa, 'lc-esquema': esquema };
+
+  // La respuesta buena en texto corto (para comprobar que la pista no la regala).
+  function respuesta(juego, p) {
+    switch (juego) {
+      case 'lc-ritmo': case 'lc-lupa': return crudo(p.opciones[p.answer]);
+      case 'lc-detective': return crudo(p.conclusiones[p.answer]);
+      case 'lc-vineta': return p.modo === 'orden' ? texto(p.doc?.partes?.[0]) : p.modo === 'falta' ? texto(p.opciones[p.answer]) : crudo(p.opciones[p.answer]);
+      case 'lc-ordena': return texto(p.doc?.partes?.[0]);
+      case 'lc-evidencia': return textoRef(p, 'prueban');
+      case 'lc-tijera': return textoRef(p, 'sobran');
+      case 'lc-puente': return huecosDe(p.doc).slice().sort((a, b) => b.length - a.length)[0] || '';
+      case 'lc-titular': return p.answer.join(' ');
+      case 'lc-balanza': return crudo((p.datos.find(d => d.efecto !== 'neutro') || p.datos[0]).t);
+      case 'lc-voces': return crudo(p.citas[0].t);
+      case 'lc-esquema': return p.answer[0];
+      default: return '';
+    }
+  }
+
+  return { FORMAS, NOMBRES, doc, escena, texto, partes, palabras, cuentaPal, unidades, frasesDe, ref, huecosDe, RELACIONES, relacion, respuesta, JUEGOS, ICONOS, ico, LUGARES, COSAS, desorden, mezcla };
+})();
+
+for (const [k, v] of Object.entries(LC.JUEGOS)) GAMES[k] = v;
 ;
 //#archivo js/games/lectura-escena.js
 // Ejercicios de lectura en los que el texto es la escena (spec 2026-11-24-lectura-explora). Mundo 1, «Estrategias de lectura».
@@ -9031,995 +9818,3 @@ const VV = (() => {
   };
   return P;
 })();
-;
-//#archivo js/explora-atmosfera.js
-// Atmósfera de la lección (spec 2026-12-04-matematicas-lista): detrás de la explicación, cada mundo de Matemáticas del Preicfes
-// lleva un motivo propio dibujado a línea fina (rectas que suben, parábolas, cubos, una balanza…) que se mueve muy despacio y
-// se desplaza un poco al pasar de paso. Es adorno: no lleva texto, no recibe toques y se queda quieto con «reducir movimiento».
-// Los colores salen de la lección (clases .atm-*, final de css/explora.css): aquí no se escribe ninguno.
-// Va después de explora-viva.js.
-const ATM = (() => {
-  const W = 360, H = 640;
-  const n = v => Math.round(v * 10) / 10;
-  const L = (x1, y1, x2, y2, c = '') => `<line class="atm-l ${c}" x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}"/>`;
-  const P = (d, c = '', at = '') => `<path class="atm-l ${c}"${at ? ' ' + at : ''} d="${d}"/>`;
-  const C = (x, y, r, c = 'atm-p', at = '') => `<circle class="${c}"${at ? ' ' + at : ''} cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`;
-  const R = (x, y, w, h, c = 'atm-l', at = '') => `<rect class="${c}"${at ? ' ' + at : ''} x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="2"/>`;
-  const G = (c, s, st = '') => `<g class="${c}"${st ? ` style="${st}"` : ''}>${s}</g>`;
-  const rep = (k, f) => Array.from({ length: k }, (_, i) => f(i)).join('');
-  // Azar que no cambia: la misma lámina cada vez.
-  const azar = s => () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const curva = (f, x0, x1, paso = 8) => { let d = ''; for (let x = x0; x <= x1; x += paso) d += `${d ? 'L' : 'M'}${n(x)} ${n(f(x))}`; return d; };
-  const cubo = (x, y, a) => { const h = a * 0.5, w = a * 0.87; return P(`M${n(x)} ${n(y)}l${n(w)} ${n(-h)}l${n(w)} ${n(h)}l${n(-w)} ${n(h)}zM${n(x)} ${n(y)}v${n(a)}l${n(w)} ${n(h)}l${n(w)} ${n(-h)}v${n(-a)}M${n(x + w)} ${n(y + h)}v${n(a)}`); };
-
-  // Los puntos de cada cara de un dado (del 1 al 5), sobre una cuadrícula de 3 × 3.
-  const CARAS = [[4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8]];
-
-  const motivos = {
-    // Valor posicional: columnas de bloques, cada una más alta que la anterior.
-    cuentas: () => rep(4, i => G('atm-respira', rep(3 + i * 2, j => R(40 + i * 84, 560 - j * 26 - i * 30, 46, 18)), `--atm-d:${i * 0.9}s`)),
-    // La recta numérica y sus saltos.
-    numeros: () => G('atm-deriva', L(-20, 470, 380, 470) + rep(13, i => L(i * 30, 462, i * 30, 478)) + rep(5, i => P(`M${60 + i * 60} 470q30 ${-58 - i * 10} 60 0`, 'atm-s'))) + rep(6, i => C(40 + i * 62, 150 + (i % 2) * 40, 3 + (i % 3))),
-    // Cuadrados que se duplican.
-    potencias: () => G('atm-gira', rep(5, i => R(180 - 12 * 2 ** i / 2, 330 - 12 * 2 ** i / 2, 12 * 2 ** i, 12 * 2 ** i)), 'transform-origin:180px 330px;--atm-t:140s'),
-    // Dos barras con las mismas partes: la misma razón a otra escala.
-    proporcion: () => G('atm-deriva', R(30, 150, 120, 16) + rep(3, i => L(60 + i * 30, 150, 60 + i * 30, 166)) + R(30, 500, 300, 40) + rep(3, i => L(105 + i * 75, 500, 105 + i * 75, 540)) + L(30, 166, 30, 500, 'atm-s') + L(150, 166, 330, 500, 'atm-s')),
-    // Cien casillas.
-    base: () => rep(10, i => rep(10, j => C(45 + i * 30, 185 + j * 30, (i + j) % 7 === 0 ? 4 : 1.6, (i * 3 + j) % 11 === 0 ? 'atm-p atm-respira' : 'atm-p'))),
-    // Rayitas de conteo que se vuelven barras.
-    frecuencias: () => rep(5, i => G('atm-respira', rep(4, j => L(34 + i * 64 + j * 9, 150, 34 + i * 64 + j * 9, 182)) + L(28 + i * 64, 178, 70 + i * 64, 154) + R(34 + i * 64, 560 - [70, 130, 190, 110, 50][i], 36, [70, 130, 190, 110, 50][i]), `--atm-d:${i * 0.7}s`)),
-    // Barras y la línea del centro.
-    datos: () => rep(7, i => R(28 + i * 46, 540 - [60, 120, 210, 260, 190, 110, 50][i], 30, [60, 120, 210, 260, 190, 110, 50][i])) + L(10, 540, 350, 540) + L(180, 240, 180, 560, 'atm-s atm-respira'),
-    // Una nube de puntos alrededor de una tendencia.
-    dispersion: () => { const r = azar(7); return L(20, 560, 340, 180, 'atm-s') + rep(34, i => { const x = 30 + r() * 300; return C(x, 570 - x * 1.15 + (r() - 0.5) * 150, 2.2 + r() * 2.4, i % 9 ? 'atm-p' : 'atm-p atm-respira'); }); },
-    // Dados y lo que cae.
-    azar: () => { const r = azar(11); return rep(5, i => { const x = 40 + r() * 250, y = 130 + i * 92, a = 44; return G('atm-flota', R(x, y, a, a) + CARAS[(i * 2) % 5].map(k => C(x + 11 + (k % 3) * 11, y + 11 + Math.floor(k / 3) * 11, 2.6)).join(''), `--atm-d:${i * 0.8}s`); }); },
-    // La regla y el transportador.
-    medida: () => L(24, 120, 24, 600) + rep(25, i => L(24, 120 + i * 20, i % 5 ? 34 : 44, 120 + i * 20)) + P('M70 520a130 130 0 0 1 260 0', 'atm-s') + G('atm-vaiven', L(200, 520, 290, 430), 'transform-origin:200px 520px') + rep(7, i => L(200 + 122 * Math.cos(Math.PI * (i + 1) / 8), 520 - 122 * Math.sin(Math.PI * (i + 1) / 8), 200 + 130 * Math.cos(Math.PI * (i + 1) / 8), 520 - 130 * Math.sin(Math.PI * (i + 1) / 8))),
-    // El triángulo rectángulo con sus tres cuadrados.
-    forma: () => G('atm-vaiven', P('M120 400h120v-90z') + R(120, 400, 120, 120) + R(240, 310, 90, 90) + P('M120 400l-90 -120l120 -90l90 120', 'atm-s'), 'transform-origin:180px 400px;--atm-a:3deg'),
-    // Cubos apilados, en isométrico.
-    espacio: () => G('atm-flota', cubo(96, 330, 56) + cubo(144.7, 358, 56) + cubo(144.7, 302, 56) + cubo(48, 420, 40) + cubo(232, 250, 34)),
-    // Rectas con la misma pendiente y una que la cambia.
-    lineal: () => G('atm-deriva', rep(6, i => L(-20, 660 - i * 70, 380, 380 - i * 70, i === 2 ? '' : 'atm-s')) + L(-20, 600, 380, 90) + rep(4, i => C(60 + i * 80, 558 - i * 56 + 0, 3))),
-    // La balanza: los dos lados pesan lo mismo.
-    ecuaciones: () => L(180, 300, 180, 520) + P('M130 520h100') + G('atm-vaiven', L(60, 300, 300, 300) + L(60, 300, 60, 360) + L(300, 300, 300, 360) + P('M30 360h60') + P('M270 360h60') + R(44, 334, 14, 24) + R(62, 334, 14, 24) + C(300, 346, 12, 'atm-l'), 'transform-origin:180px 300px;--atm-a:4deg'),
-    // Parábolas de una misma familia.
-    curvas: () => G('atm-deriva', rep(5, i => P(curva(x => 560 - (0.9 + i * 0.45) * (1 - ((x - 180) / (170 - i * 22)) ** 2) * 160, 180 - (170 - i * 22), 180 + (170 - i * 22)), i === 2 ? '' : 'atm-s')) + L(0, 560, 360, 560)),
-    // El dinero que crece cada período un poco más.
-    finanzas: () => P(curva(x => 560 - 46 * 1.0064 ** x, 10, 350)) + rep(7, i => G('atm-respira', R(22 + i * 46, 560 - 46 * 1.0064 ** (22 + i * 46), 30, 46 * 1.0064 ** (22 + i * 46), 'atm-l atm-s'), `--atm-d:${i * 0.5}s`)) + rep(3, i => C(280 + i * 14, 150 + i * 10, 15, 'atm-l')),
-    // Razones que llevan a una conclusión.
-    argumenta: () => { const N = [[90, 180], [270, 180], [180, 300], [90, 430], [270, 430], [180, 540]]; const E = [[0, 2], [1, 2], [2, 3], [2, 4], [3, 5], [4, 5]]; return E.map(([a, b]) => L(N[a][0], N[a][1] + 16, N[b][0], N[b][1] - 16, 'atm-s atm-fluye')).join('') + N.map(([x, y], i) => C(x, y, 16, i === 5 ? 'atm-l atm-respira' : 'atm-l')).join(''); },
-  };
-
-  // ── Ciencias Naturales (spec 2026-12-04-ciencias-lista): el aparato o la estructura de cada mundo. ──
-  const elip = (cx, cy, rx, ry, c = '') => P(`M${n(cx - rx)} ${n(cy)}a${n(rx)} ${n(ry)} 0 1 0 ${n(2 * rx)} 0a${n(rx)} ${n(ry)} 0 1 0 ${n(-2 * rx)} 0z`, c);
-  const polar = (cx, cy, r, g) => [cx + r * Math.cos(g * Math.PI / 180), cy + r * Math.sin(g * Math.PI / 180)];
-  const ciencias = {
-    // La probeta graduada con su menisco, una gota y la regla.
-    medir: () => P('M140 170v330a12 12 0 0 0 12 12h56a12 12 0 0 0 12 -12v-330') + rep(15, i => L(220, 200 + i * 20, i % 5 ? 208 : 198, 200 + i * 20)) + G('atm-respira', P('M141 330q39 12 78 0')) + G('atm-flota', P('M180 104q-13 22 0 28q13 -6 0 -28z')) + L(30, 584, 330, 584) + rep(16, i => L(30 + i * 20, 584, 30 + i * 20, i % 5 ? 576 : 568)),
-    // Tres tubos con distinto nivel (uno es el control), la lupa y la tabla de datos.
-    indaga: () => rep(3, i => P(`M${90 + i * 70} 300v150a16 16 0 0 0 32 0v-150`, i ? '' : 'atm-s') + L(86 + i * 70, 300, 126 + i * 70, 300) + L(90 + i * 70, 410 - i * 34, 122 + i * 70, 410 - i * 34)) + G('atm-flota', C(250, 180, 34, 'atm-l') + L(274, 204, 304, 234)) + rep(4, i => L(60, 522 + i * 22, 300, 522 + i * 22)) + L(140, 522, 140, 588) + L(220, 522, 220, 588),
-    // Moléculas de agua: un oxígeno y dos hidrógenos, a 104.5°.
-    particulas: () => [[80, 170], [262, 214], [150, 322], [284, 404], [88, 470], [212, 546]].map(([x, y], i) => { const g = i * 50, a = polar(x, y, 24, g + 37.75), b = polar(x, y, 24, g + 142.25); return G('atm-flota', L(x, y, a[0], a[1]) + L(x, y, b[0], b[1]) + C(x, y, 13, 'atm-l', 'data-a="O"') + C(a[0], a[1], 7, 'atm-l', 'data-a="H"') + C(b[0], b[1], 7, 'atm-l', 'data-a="H"'), `--atm-d:${i * 1.3}s`); }).join(''),
-    // Los tres estados: partículas en red, juntas y sueltas.
-    materia: () => { const r = azar(5); return rep(4, i => rep(6, j => C(105 + j * 30, 482 + i * 26, 9, 'atm-l'))) + G('atm-flota', rep(11, () => C(96 + r() * 168, 330 + r() * 90, 9, 'atm-l'))) + G('atm-deriva', rep(6, () => { const x = 70 + r() * 220, y = 130 + r() * 130, g = r() * 360, p = polar(x, y, 24, g); return C(x, y, 9, 'atm-l') + L(x, y, p[0], p[1], 'atm-s'); })); },
-    // Un lanzamiento: la posición a tiempos iguales y la velocidad en cada una.
-    movimiento: () => G('atm-deriva', P(curva(x => 520 - ((x - 30) / 38 * 8 - ((x - 30) / 38) ** 2) * 22, 30, 334, 4), 'atm-s') + rep(9, t => C(30 + t * 38, 520 - (t * 8 - t * t) * 22, 5) + L(30 + t * 38, 520 - (t * 8 - t * t) * 22, 49 + t * 38, 520 - (t * 8 - t * t) * 22 - (8 - 2 * t) * 5.5))) + L(0, 526, 360, 526),
-    // El átomo de sodio: 2, 8 y 1 electrones por capa.
-    atomo: () => C(180, 330, 11) + [2, 8, 1].map((k, c) => C(180, 330, 50 + c * 50, 'atm-l atm-s') + G('atm-gira', rep(k, e => { const p = polar(180, 330, 50 + c * 50, e * 360 / k + c * 25); return C(p[0], p[1], 4.5, 'atm-p', `data-capa="${c + 1}"`); }), `transform-origin:180px 330px;--atm-t:${90 + c * 60}s`)).join(''),
-    // El péndulo y la rampa: la energía cambia de forma.
-    energia: () => L(120, 150, 240, 150) + P('M89 400a266 266 0 0 0 182 0', 'atm-s') + G('atm-vaiven', L(180, 150, 180, 400) + C(180, 416, 16, 'atm-l'), 'transform-origin:180px 150px;--atm-a:14deg') + P('M30 500q80 120 170 70t130 -60') + L(30, 600, 330, 600) + rep(3, i => L(30 + i * 150, 600, 30 + i * 150, [500, 594, 524][i], 'atm-s')),
-    // La membrana: dos capas de fosfolípidos y un canal por donde pasa lo que no cabe entre ellos.
-    celula: () => rep(11, i => { const x = 20 + i * 32; return i === 5 ? R(166, 238, 28, 124) : C(x, 250, 9, 'atm-l') + L(x - 3, 259, x - 3, 294) + L(x + 3, 259, x + 3, 294) + C(x, 350, 9, 'atm-l') + L(x - 3, 341, x - 3, 306) + L(x + 3, 341, x + 3, 306); }) + G('atm-flota', C(180, 190, 4) + C(180, 300, 4) + C(180, 420, 4)) + rep(5, i => C(50 + i * 66, 150 + (i % 2) * 30, 3)) + rep(3, i => C(90 + i * 90, 470 + (i % 2) * 40, 3)),
-    // La mitocondria con sus crestas y el cloroplasto con sus pilas de tilacoides.
-    organelos: () => G('atm-flota', elip(180, 230, 124, 60) + rep(8, i => P(`M${96 + i * 24} ${i % 2 ? 186 : 274}v${i % 2 ? 52 : -52}`))) + G('atm-flota', elip(180, 450, 132, 64) + rep(4, i => G('atm-respira', rep(3, j => R(92 + i * 48, 430 + j * 13, 32, 8)), `--atm-d:${i * 0.8}s`)), '--atm-d:4s'),
-    // El matraz: burbujas que suben mientras la reacción avanza.
-    reacciones: () => P('M150 180h60M160 180v110l-70 190a14 14 0 0 0 12 20h156a14 14 0 0 0 12 -20l-70 -190v-110') + L(112, 420, 248, 420, 'atm-s') + rep(6, i => G('atm-flota', C(140 + (i * 37) % 84, 440 + (i * 23) % 44, 3 + (i % 3) * 1.5, 'atm-l'), `--atm-d:${i * 1.1}s`)) + L(60, 580, 300, 580, 'atm-fluye') + P('M290 572l10 8l-10 8'),
-    // La pirámide trófica: cada nivel recibe menos energía que el de abajo.
-    ecosistemas: () => rep(4, i => R(40 + i * 38, 520 - i * 70, 280 - i * 76, 56, 'atm-l', `data-nivel="${i}"`)) + rep(3, i => L(180, 518 - i * 70, 180, 508 - i * 70, 'atm-fluye')) + G('atm-respira', C(290, 130, 24, 'atm-l') + rep(8, i => { const a = polar(290, 130, 32, i * 45), b = polar(290, 130, 42, i * 45); return L(a[0], a[1], b[0], b[1]); })) + L(268, 152, 200, 300, 'atm-s atm-fluye'),
-    // El gas en su cilindro: el émbolo sube y baja con los choques.
-    gases: () => { const r = azar(3); return P('M110 160v380h140v-380') + G('atm-flota', L(110, 250, 250, 250) + L(180, 250, 180, 150) + L(150, 150, 210, 150)) + G('atm-deriva', rep(12, () => { const x = 126 + r() * 108, y = 290 + r() * 230, p = polar(x, y, 16, r() * 360); return C(x, y, 5) + L(x, y, p[0], p[1], 'atm-s'); })); },
-    // La doble hélice: dos hebras y los peldaños que las unen.
-    herencia: () => { const h = s => { let d = ''; for (let y = 90; y <= 570; y += 6) d += `${d ? 'L' : 'M'}${n(180 + s * 62 * Math.sin(y / 38))} ${y}`; return d; }; return G('atm-deriva', P(h(1), '', 'data-hebra') + P(h(-1), '', 'data-hebra') + rep(24, i => { const y = 96 + i * 20, w = 62 * Math.sin(y / 38); return Math.abs(w) < 14 ? '' : L(180 - w, y, 180 + w, y, i % 2 ? 'atm-s' : ''); })); },
-    // Tres ondas: a mayor frecuencia, menor longitud; y los frentes que salen de una fuente.
-    ondas: () => G('atm-deriva', rep(3, i => P(curva(x => 170 + i * 130 + 30 * Math.sin(x / (30 - i * 9)), -20, 380, 4), i === 1 ? '' : 'atm-s'))) + rep(4, i => G('atm-respira', C(300, 590, 20 + i * 28, 'atm-l'), `--atm-d:${i * 0.9}s`)),
-    // Un circuito cerrado: la pila, la resistencia y el bombillo; la corriente da la vuelta.
-    electrico: () => P('M70 220h220v240h-220z', 'atm-fluye', 'data-circuito') + L(168, 202, 168, 238) + L(186, 211, 186, 229) + P('M130 460l8 -12l14 24l14 -24l14 24l14 -24l14 24l8 -12') + G('atm-respira', C(290, 340, 20, 'atm-l') + P('M278 328l24 24M302 328l-24 24')) + rep(3, i => L(40, 540 + i * 26, 320, 540 + i * 26, 'atm-s')) + C(70, 340, 4),
-    // El planeta, un satélite que lo rodea y un engranaje: ciencia y tecnología sobre el mismo mundo.
-    cts: () => C(180, 320, 90, 'atm-l') + elip(180, 320, 38, 90, 'atm-s') + L(90, 320, 270, 320, 'atm-s') + P('M104 270q76 26 152 0M104 370q76 -26 152 0', 'atm-s') + C(180, 320, 140, 'atm-l atm-s') + G('atm-gira', R(312, 312, 16, 16) + L(304, 320, 296, 320) + L(328, 320, 336, 320), 'transform-origin:180px 320px;--atm-t:150s') + G('atm-gira', C(70, 560, 20, 'atm-l') + C(70, 560, 6) + rep(8, i => { const a = polar(70, 560, 20, i * 45), b = polar(70, 560, 30, i * 45); return L(a[0], a[1], b[0], b[1]); }), 'transform-origin:70px 560px;--atm-t:100s'),
-  };
-
-  const A = {
-    W, H, motivos, ciencias,
-    // El mundo de una lección de Matemáticas o de Ciencias del Preicfes («icf-ma-<mundo>-N», «icf-cn-<mundo>-N»), o null.
-    de: id => { const m = /^icf-(ma|cn)-([a-z]+)-\d+$/.exec(String(id)); return m && (m[1] === 'ma' ? motivos : ciencias)[m[2]] ? m[2] : null; },
-    svg: mundo => (motivos[mundo] || ciencias[mundo] ? `<svg class="atm" data-atm="${mundo}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="atm-capa">${(motivos[mundo] || ciencias[mundo])()}</g></svg>` : ''),
-    // Pone el motivo detrás de la explicación (una sola vez).
-    pon(root, id) {
-      const m = A.de(id);
-      if (!m || !root || root.querySelector('.atm')) return null;
-      root.insertAdjacentHTML('afterbegin', A.svg(m));
-      root.classList.add('con-atm');
-      return root.firstElementChild;
-    },
-    // Al cambiar de paso, el motivo se corre un poco: se siente que se avanza por un lugar.
-    mueve(root, i) { const s = root && root.querySelector('.atm-capa'); if (s) s.style.setProperty('--atm-x', -((i * 7) % 28) + 'px'); },
-  };
-  return A;
-})();
-;
-//#archivo js/explora-simula.js
-// Explora · simulaciones dentro de la explicación (spec 2026-12-01-preicfes-mejoras-aprendizaje). Va después de explora-viva.js.
-// El estudiante mueve una variable y la escena responde en vivo: el dibujo cambia, la cuenta se escribe sola (`lee`) y una
-// frase dice qué pasó (`dice`). Con `predice`, antes de mover nada elige qué cree que va a pasar; al llegar a la meta se le
-// dice si lo vio venir y por qué (predecir, mirar, explicar: así se corrige el error típico y no solo se marca).
-//   SIM.modelos[nombre] = { alto, v, mandos: { k: { min, max, paso, et, rot? } }, calc(v) → lo que se deduce,
-//                           dib(v, K, c) → SVG de 340 × alto, lee(v, c) → TeX, dice(v, c) → frase (≤ 110 letras) }
-//   simHaz(nombre, texto, { v, mueve: [mandos], hasta: (c, v) → bool, sol: { k: valor }, predice: { q, ops, bien, porque } }, idea)
-//   simMira(nombre, texto, v, momentos, idea)      la misma escena en una explicación que corre sola
-//   xpSuma(id, { 'Capítulo que ya está': [pasos] })  añade práctica al final de un capítulo de una lección ya escrita
-//   xpLinea(texto, { hitos: [[año, ficha]…], sobra, pista }, idea)   línea de tiempo que se arma arrastrando (Sociales)
-// El paso es de tipo `simula` y se dibuja con el motor de `dibujo` (manijas, teclado, VIVA): un modelo nuevo solo trae datos.
-const SIM = { modelos: {} };
-const XP_SUMA = {};   // lecciones con práctica añadida (el empaquetador las reconoce por aquí)
-const XP_CAMBIA = {};   // lecciones con pasos cambiados por xpCambia (también las reconoce el empaquetador)
-const XP_CAMBIA_FALLA = [];   // lo que xpCambia no pudo cambiar: ma-hilo exige que quede vacía
-
-// Cambia pasos de una explicación ya escrita (spec 2026-12-03-ma-hilo), sin tocar su archivo. La clave es un trozo del texto
-// del paso viejo que aparece en un solo paso; el valor, el paso nuevo, una lista (para meter pasos antes o después) o una
-// función (viejo) → paso | lista | null (null lo quita). Cada paso nuevo queda en el capítulo del viejo; si el viejo empezaba
-// con «Tu turno.», el nuevo también. La clave '^' añade al principio (después de la primera explicación) y '$', antes del cierre.
-function xpCambia(id, cambios) {
-  const L = EXPLORA[id];
-  if (!L) return void XP_CAMBIA_FALLA.push(`${id} no tiene explicación`);   // una prueba que carga solo parte de las explicaciones
-  const turno = '**Tu turno.** ';
-  for (const [clave, nuevo] of Object.entries(cambios)) {
-    let i, quita = 1;
-    if (clave === '^') { i = 1; quita = 0; } else if (clave === '$') { i = L.pasos.findIndex(p => p.tipo === 'cierre'); quita = 0; if (i < 0) i = L.pasos.length; } else {
-      const hay = L.pasos.map((p, k) => ((p.texto || '').includes(clave) ? k : -1)).filter(k => k >= 0);
-      if (hay.length !== 1) { XP_CAMBIA_FALLA.push(`«${clave}» aparece en ${hay.length} pasos de ${id}`); continue; }
-      i = hay[0];
-    }
-    const viejo = quita ? L.pasos[i] : null, cap = viejo ? viejo.cap : (L.pasos[Math.max(0, i - 1)] || {}).cap || 0;
-    const r = typeof nuevo === 'function' ? nuevo(viejo) : nuevo;
-    const lista = (Array.isArray(r) ? r : [r]).filter(Boolean).map(p => {
-      if (p === viejo) return p;
-      const q = { ...p, cap: p.cap ?? cap };
-      if (viejo && (viejo.texto || '').startsWith(turno) && q.texto && !q.texto.startsWith(turno) && q.tipo !== 'muestra') q.texto = turno + q.texto;
-      return q;
-    });
-    L.pasos.splice(i, quita, ...lista);
-  }
-  const hilo = L.pasos.find(p => p.conecta);   // la lección que recuerda el paso del hilo es la que cuenta como anterior
-  if (hilo && L.amplia) L.amplia.conecta = hilo.conecta;
-  XP_CAMBIA[id] = (XP_CAMBIA[id] || 0) + 1;
-}
-
-function xpSuma(id, porCap) {
-  const L = EXPLORA[id];
-  if (!L) throw new Error(`xpSuma: ${id} no tiene explicación`);
-  let n = 0;
-  for (const [titulo, nuevos] of Object.entries(porCap)) {
-    const c = L.caps.indexOf(titulo);
-    if (c < 0 || c === L.caps.length - 1) throw new Error(`xpSuma: ${id} no tiene el capítulo «${titulo}» (o es el problema final)`);
-    const fin = L.pasos.reduce((k, p, i) => (p.cap === c ? i : k), -1);
-    L.pasos.splice(fin + 1, 0, ...nuevos.map(p => ({ ...p, cap: c, texto: `**Tu turno.** ${p.texto}` })));
-    n += nuevos.length;
-  }
-  XP_SUMA[id] = (XP_SUMA[id] || 0) + n;
-}
-
-const simCasi = (a, b) => Math.abs(a - b) < 1e-9;
-const simX = x => String(Math.round(x * 100) / 100);                       // en TeX
-const simV = x => simX(x).replace('-', '−');                               // en pantalla
-const simMil = x => String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g, ' ');   // 10 000
-
-function simHaz(nombre, texto, o, idea) {
-  const M = SIM.modelos[nombre];
-  if (!M) throw new Error(`simHaz: no hay modelo «${nombre}»`);
-  const manijas = (o.mueve || Object.keys(M.mandos)).map(k => ({ k, ...M.mandos[k] }));
-  return { tipo: 'simula', sim: nombre, texto, idea, alto: M.alto + 54 * manijas.length + 6, sep: 54, v: { ...M.v, ...o.v }, manijas,
-    dib: (v, K) => M.dib(v, K, M.calc(v)), lee: v => M.lee(v, M.calc(v)), dice: v => M.dice(v, M.calc(v)),
-    cumple: v => !!o.hasta(M.calc(v), v), sol: o.sol, predice: o.predice || null };
-}
-function simMira(nombre, texto, v, momentos, idea) {
-  const M = SIM.modelos[nombre];
-  return xpMira('dibujo', texto, { alto: M.alto, v: { ...M.v, ...v }, dib: (x, K) => M.dib(x, K, M.calc(x)) }, momentos, idea);
-}
-
-XP.simula = {
-  ini: p => ({ v: { ...p.v }, pred: null }),
-  ok: (s, p) => (!p.predice || s.pred != null) && p.cumple(s.v),
-  sol: p => ({ v: { ...p.v, ...p.sol }, pred: p.predice ? p.predice.bien : null }),
-  lee: (s, p) => p.lee(s.v),
-  dice(s, p) {
-    if (p.predice && s.pred == null) return 'Antes de mover nada, elige qué crees que va a pasar.';
-    if (p.predice && p.cumple(s.v)) return `${s.pred === p.predice.bien ? 'Lo viste venir.' : 'No era eso.'} ${p.predice.porque}`;
-    return p.dice(s.v);
-  },
-};
-
-XPD.simula = (stage, p, s, api) => {
-  const pre = p.predice;
-  stage.innerHTML = `${pre ? `<div class="xs-pre"><p>${tex(pre.q)}</p><div class="xs-ops">${pre.ops.map((o, k) => `<button type="button" class="xs-op" data-k="${k}">${tex(o)}</button>`).join('')}</div></div>` : ''}<div class="xs-esc"></div>`;
-  const box = stage.lastElementChild;
-  const pinta = () => {
-    if (!pre) return;
-    const fin = XP.simula.ok(s, p);
-    stage.querySelectorAll('.xs-op').forEach((b, k) => {
-      b.classList.toggle('on', s.pred === k); b.disabled = s.pred != null;
-      b.classList.toggle('bien', fin && k === pre.bien); b.classList.toggle('mal', fin && s.pred === k && k !== pre.bien);
-    });
-    box.classList.toggle('xs-espera', s.pred == null); box.inert = s.pred == null;
-  };
-  const limpia = XPD.dibujo(box, p, { v: { ...s.v } }, { ...api, set(ns, vivo) { s = { ...s, v: ns.v }; api.set(s, vivo); if (!vivo) pinta(); } });
-  stage.onclick = e => {
-    const b = e.target.closest('.xs-op'); if (!b || s.pred != null) return;
-    s = { ...s, pred: +b.dataset.k }; xpTick(); XS.pop(); api.set(s); pinta();
-    box.querySelector('svg')?.focus?.({ preventScroll: true });
-  };
-  pinta();
-  return () => limpia?.();
-};
-
-// ------------------------------------------------------------------------------------------------- línea de tiempo
-// Los hitos van en su orden verdadero; las fichas salen revueltas. Los años ya están en la línea: se ordena por causa.
-function xpLinea(texto, o, idea) {
-  const n = o.hitos.length, w = Math.min(136, 480 / (n - 1) - 20), x = i => 50 + i * 240 / (n - 1), cx = i => xpClamp(x(i), w / 2 + 2, 338 - w / 2), y = i => (i % 2 ? 150 : 42);
-  const fichas = o.hitos.map((_, i) => o.hitos[(i + 2) % n][1]);   // revueltas, siempre igual
-  return xpHaz('fichas', texto, { linea: o.hitos, alto: 192, v: {}, pista: o.pista,
-    slots: o.hitos.map((h, i) => ({ x: cx(i), y: y(i), w, h: 40 })),
-    fichas: [...fichas, ...(o.sobra || [])], meta: o.hitos.map(h => h[1]),
-    fondo: K => K.ar(16, 96, 326, 96, 'lm') + o.hitos.map((h, i) => K.l(x(i), i % 2 ? 96 : 62, x(i), i % 2 ? 130 : 96, 'la') + K.c(x(i), 96, 4.5, 'fA')
-      + K.t(x(i), i % 2 ? 86 : 116, h[0], 's')).join(''),
-    lee: q => (q.every((l, i) => l[0] === o.hitos[i][1]) ? `De ${o.hitos[0][0]} a ${o.hitos[n - 1][0]}: $${o.hitos[n - 1][0] - o.hitos[0][0]}$ años` : '') }, idea);
-}
-
-// ------------------------------------------------------------------------------------------------------- modelos
-// Circuito de una pila y un bombillo: I = V / R, P = V · I.
-SIM.modelos.circuito = {
-  alto: 150, v: { V: 6, R: 3 },
-  mandos: { V: { min: 1, max: 12, paso: 1, et: 'Voltaje de la pila (V)' }, R: { min: 1, max: 6, paso: 1, et: 'Resistencia (Ω)' } },
-  calc: v => ({ I: v.V / v.R, P: v.V * v.V / v.R }),
-  dib(v, K, c) {
-    const luz = Math.min(1, c.I / 6), t = K.n(Math.max(0.22, 1.5 / c.I));
-    let h = `<path class="xl la xv-fluye" d="M60 122 L60 34 L280 34 L280 122 Z" style="animation-duration:${t}s"/>`;
-    h += K.r(46, 64, 28, 28, 'fop', 0) + K.l(46, 72, 74, 72) + K.l(53, 84, 67, 84, 'gr') + K.t(40, 83, `${v.V} V`, 's', 'end');
-    h += K.r(138, 26, 64, 16, 'fop', 0) + K.pl([[138, 34], [146, 26], [158, 42], [170, 26], [182, 42], [194, 26], [202, 34]], 'lf') + K.t(170, 16, `${v.R} Ω`, 's tf');
-    h += K.r(264, 62, 32, 32, 'fop', 0) + `<circle class="xf fG sn" cx="280" cy="78" r="${K.n(14 + 15 * luz)}" opacity="${K.n(0.12 + 0.4 * luz)}"/>` + K.c(280, 78, 13, 'fg');
-    h += K.t(170, 76, 'corriente', 's tm') + VV.num(170, 104, simV(c.I), 'A') + K.t(170, 140, `potencia ${simV(c.P)} W`, 's tm');
-    return h;
-  },
-  lee: (v, c) => `$I = \\dfrac{V}{R} = \\dfrac{${v.V}}{${v.R}} = ${simX(c.I)}\\ \\text{A}$`,
-  dice: (v, c) => (c.I >= 4 ? 'Mucha corriente: el bombillo brilla fuerte.' : c.I <= 1 ? 'Poca corriente: el bombillo apenas alumbra.' : 'Más voltaje empuja más; más resistencia estorba más.'),
-};
-
-// Onda en una cuerda donde siempre viaja a 8 m/s: λ = v / f. Se ven 8 m de cuerda.
-SIM.modelos.onda = {
-  alto: 150, v: { f: 2, A: 2 },
-  mandos: { f: { min: 1, max: 8, paso: 1, et: 'Frecuencia (ondas por segundo)' }, A: { min: 1, max: 4, paso: 1, et: 'Amplitud (cuadros)' } },
-  calc: v => ({ lam: 8 / v.f }),
-  dib(v, K, c) {
-    const X = m => 20 + m * 37.5, y0 = 70, u = 12;
-    let h = '';
-    for (let k = -4; k <= 4; k++) h += K.l(20, y0 + k * u, 320, y0 + k * u, k ? 'ls' : 'lm d');
-    const pts = []; for (let m = 0; m <= 8.001; m += 0.04) pts.push([X(m), y0 - v.A * u * Math.sin(2 * Math.PI * m / c.lam)]);
-    h += VV.curva(pts) + K.cota(X(0), 130, X(c.lam), 130, '') + K.t(Math.max(52, (X(0) + X(c.lam)) / 2), 147, `una onda: ${simV(c.lam)} m`, 's');
-    return h + K.t(320, 147, 'rapidez: 8 m/s', 's tm', 'end');
-  },
-  lee: (v, c) => `$\\lambda = \\dfrac{v}{f} = \\dfrac{8}{${v.f}} = ${simX(c.lam)}\\ \\text{m}$`,
-  dice: v => `En 8 m caben ${v.f} ${v.f === 1 ? 'onda' : 'ondas'}. La amplitud cambia la altura, no la longitud.`,
-};
-
-// Un bloque en agua: flota si su densidad (masa entre volumen) es menor que 1 g/cm³.
-SIM.modelos.flota = {
-  alto: 160, v: { m: 60, vol: 100 },
-  mandos: { m: { min: 20, max: 200, paso: 20, et: 'Masa del bloque (g)' }, vol: { min: 50, max: 200, paso: 50, et: 'Volumen del bloque (cm³)' } },
-  calc: v => ({ d: v.m / v.vol, hunde: v.m / v.vol > 1 }),
-  dib(v, K, c) {
-    const lado = 26 + v.vol * 0.17, sup = 60, fondo = 152, top = c.hunde ? fondo - lado : sup - lado * (1 - c.d);
-    let h = K.r(100, sup, 160, fondo - sup, 'fa sn', 0) + K.pl([[100, 40], [100, fondo], [260, fondo], [260, 40]]);
-    h += K.r(180 - lado / 2, top, lado, lado, c.hunde ? 'fz' : 'fg', 5) + K.t(180, top + lado / 2 + 5, `${v.m} g`, 's');
-    h += K.t(50, 62, 'densidad', 's tm') + VV.num(50, 92, simV(c.d)) + K.t(50, 110, 'g/cm³', 's tm');
-    return h + K.t(300, 120, 'agua:', 's tm') + K.t(300, 136, '1 g/cm³', 's tm');
-  },
-  lee: (v, c) => `$d = \\dfrac{m}{V} = \\dfrac{${v.m}}{${v.vol}} = ${simX(c.d)}\\ \\text{g/cm}^3$`,
-  dice: (v, c) => (c.hunde ? 'Más densa que el agua: se hunde hasta el fondo.' : simCasi(c.d, 1) ? 'Igual de densa que el agua: queda justo bajo la superficie.'
-    : `Menos densa que el agua: flota, con el ${Math.round(c.d * 100)} % bajo el agua.`),
-};
-
-// La escala de pH: cada unidad es un factor de 10.
-SIM.modelos.ph = {
-  alto: 150, v: { pH: 7 },
-  mandos: { pH: { min: 0, max: 14, paso: 1, et: 'pH de la sustancia' } },
-  calc: v => ({ veces: 10 ** Math.abs(7 - v.pH), lado: v.pH < 7 ? 'ácida' : v.pH > 7 ? 'básica' : 'neutra' }),
-  dib(v, K, c) {
-    let h = '';
-    for (let k = 0; k <= 14; k++) h += `<rect class="xf ${k < 7 ? 'fF' : k > 7 ? 'fA' : 'fo'} sn" x="${20 + k * 20}" y="98" width="19" height="18" rx="3" opacity="${k === 7 ? 1 : K.n(0.2 + 0.8 * Math.abs(k - 7) / 7)}"/>`;
-    const x = 29.5 + v.pH * 20;
-    h += K.p([[x - 7, 84], [x + 7, 84], [x, 95]], 'fk') + K.t(20, 136, '0 · muy ácido', 's tm', 'start') + K.t(170, 136, '7', 's tm') + K.t(320, 136, 'muy básico · 14', 's tm', 'end');
-    h += v.pH === 7 ? VV.num(170, 44, 'neutra') + K.t(170, 66, 'como el agua pura', 's tm')
-      : VV.num(170, 44, `× ${simMil(c.veces)}`, '', v.pH < 7 ? 'tf' : 'ta') + K.t(170, 66, `veces más ${c.lado} que el agua pura`, 's tm');
-    return h;
-  },
-  lee: v => (v.pH === 7 ? '$\\text{pH } 7$' : `$10^{${Math.abs(7 - v.pH)}} = ${simMil(10 ** Math.abs(7 - v.pH)).replace(/ /g, '\\,')}$`),
-  dice: (v, c) => (v.pH === 7 ? 'Ni ácida ni básica. Cada paso que te alejes del 7 multiplica por 10.' : `A ${Math.abs(7 - v.pH)} ${Math.abs(7 - v.pH) === 1 ? 'paso' : 'pasos'} del 7: un 10 por cada paso. Es ${c.lado}.`),
-};
-
-// Ácido más base: cada H⁺ se junta con un OH⁻ y forma agua. Lo que sobra decide.
-SIM.modelos.neutraliza = {
-  alto: 150, v: { ac: 6, ba: 0 },
-  mandos: { ac: { min: 1, max: 8, paso: 1, et: 'Gotas de ácido' }, ba: { min: 0, max: 10, paso: 1, et: 'Gotas de base' } },
-  calc: v => ({ sobra: v.ac - v.ba, agua: Math.min(v.ac, v.ba) }),
-  dib(v, K, c) {
-    const tono = c.sobra > 0 ? 'ff' : c.sobra < 0 ? 'fa' : 'fo';
-    let h = K.r(86, 50, 168, 90, `${tono} sn`, 0) + K.pl([[86, 30], [86, 140], [254, 140], [254, 30]]);
-    for (let i = 0; i < Math.max(v.ac, v.ba); i++) {
-      const x = 106 + (i % 5) * 32, y = 74 + Math.floor(i / 5) * 40, par = i < c.agua;
-      h += K.c(x, y, 13, par ? 'fo' : c.sobra > 0 ? 'fF' : 'fA') + K.t(x, y + 4, par ? 'H₂O' : c.sobra > 0 ? 'H⁺' : 'OH⁻', `s${par ? '' : ' tc'}`);
-    }
-    return h + K.t(170, 22, c.sobra > 0 ? `sobran ${c.sobra} H⁺: ácida` : c.sobra < 0 ? `sobran ${-c.sobra} OH⁻: básica` : 'no sobra nada: neutra', '');
-  },
-  lee: (v, c) => `$${v.ac}\\ \\text{H}^+ + ${v.ba}\\ \\text{OH}^- \\to ${c.agua}\\ \\text{H}_2\\text{O}$`,
-  dice: (v, c) => (c.sobra > 0 ? 'Cada gota de base apaga una de ácido. Todavía sobra ácido.' : c.sobra < 0 ? 'Te pasaste: ya no queda ácido y sobra base.' : 'Tantas de base como de ácido: todo se volvió agua (y sal).'),
-};
-
-// Cuadro de Punnett de un gen con dominancia completa. a, b: 0 = AA, 1 = Aa, 2 = aa.
-const SIM_GEN = ['AA', 'Aa', 'aa'];
-SIM.modelos.punnett = {
-  alto: 170, v: { a: 1, b: 1 },
-  mandos: { a: { min: 0, max: 2, paso: 1, et: 'Progenitor 1', rot: v => SIM_GEN[v.a] }, b: { min: 0, max: 2, paso: 1, et: 'Progenitor 2', rot: v => SIM_GEN[v.b] } },
-  calc(v) {
-    const hijos = [...SIM_GEN[v.a]].flatMap(x => [...SIM_GEN[v.b]].map(y => (x <= y ? x + y : y + x)));
-    return { hijos, dom: hijos.filter(g => g.includes('A')).length };
-  },
-  dib(v, K, c) {
-    const x0 = 96, y0 = 46, w = 62, hh = 52, A = [...SIM_GEN[v.a]], B = [...SIM_GEN[v.b]];
-    let h = K.t(x0 - 46, y0 + hh + 5, 'P1', 's tm') + K.t(x0 + w, 14, 'P2', 's tm');
-    B.forEach((g, j) => { h += K.t(x0 + (j + 0.5) * w, y0 - 10, g, 'b'); });
-    A.forEach((g, i) => { h += K.t(x0 - 16, y0 + (i + 0.5) * hh + 6, g, 'b'); });
-    c.hijos.forEach((g, k) => { const i = Math.floor(k / 2), j = k % 2; h += K.r(x0 + j * w + 2, y0 + i * hh + 2, w - 4, hh - 4, g.includes('A') ? 'fa' : 'ff', 8) + K.t(x0 + (j + 0.5) * w, y0 + (i + 0.5) * hh + 6, g, 'b'); });
-    return h + VV.num(284, 76, `${c.dom} de 4`) + K.t(284, 94, 'dominante', 's tm') + VV.num(284, 132, `${4 - c.dom} de 4`, '', 'tf') + K.t(284, 150, 'recesivo', 's tm');
-  },
-  lee: (v, c) => `$\\text{${SIM_GEN[v.a]}} \\times \\text{${SIM_GEN[v.b]}}$ · dominante $\\tfrac{${c.dom}}{4}$ · recesivo $\\tfrac{${4 - c.dom}}{4}$`,
-  dice: (v, c) => (c.dom === 4 ? 'Todos reciben al menos una A: todos muestran el rasgo dominante.' : c.dom === 0 ? 'Nadie tiene una A que dar: todos muestran el rasgo recesivo.'
-    : `De cada 4 hijos se esperan ${c.dom} con el rasgo dominante y ${4 - c.dom} con el recesivo.`),
-};
-
-// Pirámide de energía: a cada nivel le llega la décima parte del anterior.
-const SIM_NIVEL = ['Productores', 'Herbívoros', 'Carnívoros', 'Supercarnívoros'];
-SIM.modelos.piramide = {
-  alto: 170, v: { E: 10000, n: 1 },
-  mandos: { E: { min: 1000, max: 10000, paso: 1000, et: 'Energía que captan los productores (kJ)', rot: v => `${v.E / 1000}k` }, n: { min: 1, max: 4, paso: 1, et: 'Nivel que miras' } },
-  calc: v => ({ niv: [0, 1, 2, 3].map(k => v.E / 10 ** k), llega: v.E / 10 ** (v.n - 1) }),
-  dib(v, K, c) {
-    const cx = 216, an = [220, 164, 108, 62];
-    let h = '';
-    c.niv.forEach((e, k) => {
-      const y = 132 - k * 40, w = an[k];
-      h += K.r(cx - w / 2, y, w, 34, k === v.n - 1 ? 'fa' : 'fc', 7) + K.t(cx, y + 22, `${simMil(e)} kJ`, k === v.n - 1 ? '' : 's') + K.t(cx - w / 2 - 6, y + 22, SIM_NIVEL[k], `s${k === v.n - 1 ? '' : ' tm'}`, 'end');
-      if (k) h += K.t(cx + w / 2 + 8, y + 22, '÷ 10', 's tf', 'start');
-    });
-    return h;
-  },
-  lee: (v, c) => (v.n === 1 ? `$${simMil(v.E).replace(/ /g, '\\,')}\\ \\text{kJ}$` : `$${simMil(v.E).replace(/ /g, '\\,')}${' \\div 10'.repeat(v.n - 1)} = ${simMil(c.llega).replace(/ /g, '\\,')}\\ \\text{kJ}$`),
-  dice: (v, c) => (v.n === 1 ? 'Los productores captan la energía del sol. Sube de nivel y mira cuánta llega.' : `Al nivel ${v.n} llegan ${simMil(c.llega)} kJ: en cada paso solo pasa el 10 %; el resto sale como calor o no se come.`),
-};
-
-// Gas en un cilindro con pistón: P = (T / 300) · (8 / V) atm. A 300 K y 4 L, 2 atm.
-SIM.modelos.gas = {
-  alto: 150, v: { V: 4, T: 300 },
-  mandos: { V: { min: 1, max: 8, paso: 1, et: 'Volumen (L)' }, T: { min: 150, max: 600, paso: 150, et: 'Temperatura (K)' } },
-  calc: v => ({ P: v.T / 300 * 8 / v.V }),
-  dib(v, K, c) {
-    const x0 = 24, w = v.V * 27, cal = v.T >= 450;
-    let h = K.r(x0, 36, 232, 84, 'fc', 4) + K.r(x0, 36, w, 84, cal ? 'ff' : 'fa', 4);
-    h += VV.particulas(x0 + 4, 40, w - 8, 76, 10, { r: 3.5, t: K.n(1.5 * Math.sqrt(300 / v.T)), a: 14, tono: cal ? 'fF' : 'fA' });
-    h += K.r(x0 + w, 34, 10, 88, 'fz', 3) + K.l(x0 + w + 10, 78, 262, 78, 'gr') + K.t(x0 + 4, 140, `${v.V} L · ${v.T} K`, 's tm', 'start');
-    return h + K.t(302, 60, 'presión', 's tm') + VV.num(302, 90, simV(c.P)) + K.t(302, 108, 'atm', 's tm');
-  },
-  lee: (v, c) => `$P \\cdot V = ${simX(c.P)} \\cdot ${v.V} = ${simX(c.P * v.V)}$`,
-  dice: v => `A ${v.T} K, presión por volumen da ${simV(v.T / 300 * 8)} atm·L. Menos espacio, más choques.`,
-};
-
-// Dos empujes sobre un bloque: la fuerza neta entre la masa da la aceleración.
-SIM.modelos.fuerzas = {
-  alto: 150, v: { F1: 6, F2: 2, m: 2 },
-  mandos: { F1: { min: 0, max: 10, paso: 1, et: 'Empuje a la derecha (N)' }, F2: { min: 0, max: 10, paso: 1, et: 'Empuje a la izquierda (N)' }, m: { min: 1, max: 5, paso: 1, et: 'Masa del bloque (kg)' } },
-  calc: v => ({ neta: v.F1 - v.F2, a: (v.F1 - v.F2) / v.m }),
-  dib(v, K, c) {
-    const w = 36 + v.m * 8, y = 104;
-    let h = VV.suelo(y) + VV.bloque(170, y, w, 40, `${v.m} kg`);
-    if (v.F1) h += VV.flecha(170 + w / 2 + 2, y - 20, 170 + w / 2 + 2 + v.F1 * 9.5, y - 20, 'la') + K.t(170 + w / 2 + 6 + v.F1 * 4.7, y - 28, `${v.F1} N`, 's ta');
-    if (v.F2) h += VV.flecha(170 - w / 2 - 2, y - 20, 170 - w / 2 - 2 - v.F2 * 9.5, y - 20, 'lf') + K.t(170 - w / 2 - 6 - v.F2 * 4.7, y - 28, `${v.F2} N`, 's tf');
-    h += c.neta ? VV.flecha(170, 126, 170 + c.neta * 9.5, 126, 'lg') + K.t(170 + c.neta * 4.7, 144, `neta: ${Math.abs(c.neta)} N`, 's tg') : K.t(170, 140, 'fuerza neta: 0 N', 's tg');
-    return h + K.t(170, 26, `aceleración: ${simV(c.a)} m/s²`, '');
-  },
-  lee: (v, c) => `$a = \\dfrac{F_{\\text{neta}}}{m} = \\dfrac{${v.F1} - ${v.F2}}{${v.m}} = ${simX(c.a)}\\ \\text{m/s}^2$`,
-  dice: (v, c) => (c.neta === 0 ? 'Los empujes se anulan: el bloque no cambia su movimiento.' : `Gana el empuje a la ${c.neta > 0 ? 'derecha' : 'izquierda'}: el bloque acelera hacia allá.`),
-};
-
-// Un carro de 2 kg baja sin roce desde 10 m (g = 10): la potencial se vuelve cinética y la suma no cambia.
-SIM.modelos.energia = {
-  alto: 170, v: { h: 10 },
-  mandos: { h: { min: 0, max: 10, paso: 0.5, et: 'Altura del carro (m)' } },
-  calc: v => ({ Ep: 20 * v.h, Ec: 200 - 20 * v.h, vel: Math.sqrt(20 * (10 - v.h)) }),
-  dib(v, K, c) {
-    const Y = h => 150 - h * 11.5, X = h => 26 + Math.acos(xpClamp(2 * h / 10 - 1, -1, 1)) / Math.PI * 150;
-    const pts = []; for (let h = 10; h >= -0.001; h -= 0.25) pts.push([X(h), Y(h)]);
-    let h = K.pl([[14, Y(10)], ...pts, [196, Y(0)]], 'gr') + K.l(X(v.h), Y(v.h), X(v.h), 150, 'lm d') + K.l(14, 152, 196, 152, 'lm');
-    h += VV.bola(X(v.h), Y(v.h) - 10, 9, 'fA') + K.t(Math.min(170, X(v.h) + 16), Math.max(16, Y(v.h) - 16), `${simV(v.h)} m`, 's', 'start');
-    h += VV.barra(214, 44, 112, 12, c.Ep / 200, 'fG', 'Potencial', `${simV(c.Ep)} J`) + VV.barra(214, 92, 112, 12, c.Ec / 200, 'fA', 'Cinética', `${simV(c.Ec)} J`);
-    return h + K.t(214, 132, 'Total: 200 J', 's tm', 'start') + K.t(214, 152, `Rapidez: ${Math.round(c.vel * 10) / 10} m/s`, 's', 'start');
-  },
-  lee: (v, c) => `$E_p + E_c = ${simX(c.Ep)} + ${simX(c.Ec)} = 200\\ \\text{J}$`,
-  dice: v => (v.h === 10 ? 'Arriba y quieto: toda la energía es potencial.' : v.h === 0 ? 'Abajo: toda se volvió cinética. Va a su máxima rapidez.' : 'Lo que pierde de potencial lo gana de cinética: la suma no cambia.'),
-};
-
-// Hielo a −40 °C en la estufa: sube, se queda en 0 mientras se derrite, sube y se queda en 100 mientras hierve.
-SIM.modelos.calienta = {
-  alto: 170, v: { t: 0 },
-  mandos: { t: { min: 0, max: 12, paso: 1, et: 'Minutos en la estufa' } },
-  calc(v) {
-    const t = v.t, T = t <= 1 ? -40 + 40 * t : t <= 5 ? 0 : t <= 9 ? (t - 5) * 25 : 100;   // el hielo se calienta más rápido que el agua
-    return { T, plano: (t > 1 && t < 5) || t > 9, estado: t <= 1 ? 'sólido' : t < 5 ? 'se derrite' : t <= 9 ? 'líquido' : 'hierve',
-      sueltas: xpClamp(Math.round((t - 1) * 9 / 4), 0, 9), gas: xpClamp(Math.round((t - 9) * 3), 0, 9) };
-  },
-  dib(v, K, c) {
-    const T = t => SIM.modelos.calienta.calc({ t }).T, px = t => 160 + t * 13.5, py = g => 136 - (g + 20) * 0.78;
-    let h = K.pl([[18, 46], [18, 150], [112, 150], [112, 46]]);
-    for (let i = 0; i < 9 - c.sueltas; i++) h += K.c(42 + (i % 3) * 23, 136 - Math.floor(i / 3) * 23, 9, 'fa');
-    if (c.sueltas - c.gas > 0) h += VV.particulas(22, 96, 86, 50, c.sueltas - c.gas, { r: 8, a: 7, t: 2.2, tono: 'fa', semilla: 3 });
-    if (c.gas) h += VV.particulas(22, 50, 86, 50, c.gas, { r: 6, a: 16, t: 0.9, tono: 'ff', semilla: 7 });
-    h += K.t(65, 30, `${simV(c.T)} °C`, 'b') + K.t(65, 166, c.estado, 's tm');
-    h += K.l(160, 152, 326, 152, 'lm') + K.l(160, 152, 160, 30, 'lm') + K.l(160, py(0), 322, py(0), 'ls') + K.l(160, py(100), 322, py(100), 'ls');
-    h += K.t(154, py(0) + 4, '0', 's tm', 'end') + K.t(154, py(100) + 4, '100', 's tm', 'end') + K.t(326, 168, 'minutos', 's tm', 'end') + K.t(164, 24, '°C', 's tm', 'start');
-    const todo = [], hecho = [];
-    for (let t = 0; t <= 12; t++) { todo.push([px(t), py(T(t))]); if (t <= v.t) hecho.push([px(t), py(T(t))]); }
-    return h + K.pl(todo, 'lm d') + (hecho.length > 1 ? VV.curva(hecho) : '') + VV.punto(px(v.t), py(c.T), c.plano ? 'fG' : 'fA');
-  },
-  lee: (v, c) => `$${simX(c.T)}\\ ^{\\circ}\\text{C}$ · ${c.estado}`,
-  dice: (v, c) => (c.plano ? 'Tramo plano: el calor sigue entrando, pero se gasta en soltar las partículas.' : v.t === 5 ? 'Ya todo es líquido: desde aquí la temperatura vuelve a subir.'
-    : v.t === 9 ? 'Llegó a 100 °C: empieza a hervir.' : 'La temperatura sube: las partículas se agitan cada vez más.'),
-};
-
-// Mercado de un producto: se piden 12 − p (+ 2 por cada punto de ganas) y se ofrecen p (+ 2 por cada punto de cosecha).
-SIM.modelos.mercado = {
-  alto: 190, v: { p: 9, dem: 0, ofe: 0 },
-  mandos: { p: { min: 2, max: 10, paso: 1, et: 'Precio (miles de pesos)' }, dem: { min: -2, max: 2, paso: 1, et: 'Ganas de comprar' }, ofe: { min: -2, max: 2, paso: 1, et: 'Tamaño de la cosecha' } },
-  calc(v) {
-    const qd = Math.max(0, 12 - v.p + 2 * v.dem), qs = Math.max(0, v.p + 2 * v.ofe);
-    return { qd, qs, dif: qs - qd, eq: 6 + v.dem - v.ofe };
-  },
-  dib(v, K, c) {
-    const E = VV.ejes(52, 168, 250, 148, { xmax: 16, ymax: 12, xl: 'cantidad', yl: 'precio' });
-    const linea = f => { const l = []; for (let p = 0; p <= 12; p += 0.5) { const q = f(p); if (q >= 0 && q <= 16) l.push([E.px(q), E.py(p)]); } return l; };
-    const D = linea(p => 12 - p + 2 * v.dem), O = linea(p => p + 2 * v.ofe), y = E.py(v.p);
-    let h = E.h + VV.curva(D, 'lf gr') + VV.curva(O, 'la gr') + K.t(D.at(-1)[0] + 8, D.at(-1)[1] + 4, 'demanda', 's tf', 'start') + K.t(O[0][0] + 10, O[0][1] + (O[0][1] > 160 ? -6 : 4), 'oferta', 's ta', 'start');
-    h += K.l(52, y, 302, y, 'lm d') + K.t(46, y + 4, v.p, 's', 'end');
-    if (c.dif) h += K.l(E.px(c.qd), y, E.px(c.qs), y, 'lg gr') + K.t(xpClamp((E.px(c.qd) + E.px(c.qs)) / 2, 90, 280), y - 9, c.dif > 0 ? `sobran ${c.dif}` : `faltan ${-c.dif}`, 's tg');
-    return h + K.c(E.px(c.qd), y, 5.5, 'fF') + K.c(E.px(c.qs), y, 5.5, 'fA') + (c.dif ? '' : VV.punto(E.px(c.qs), y, 'fG'));
-  },
-  lee: (v, c) => `Se ofrecen $${c.qs}$ y se piden $${c.qd}$${c.dif ? ` · ${c.dif > 0 ? 'sobran' : 'faltan'} $${Math.abs(c.dif)}$` : ''}`,
-  dice: (v, c) => (c.dif > 0 ? 'Sobra producto: para venderlo, los vendedores bajan el precio.' : c.dif < 0 ? 'Falta producto: hay quien paga más, y el precio sube.' : 'Se ofrece justo lo que se pide: este es el precio de equilibrio.'),
-};
-;
-//#archivo js/explora-simula-2.js
-// Explora · segunda tanda de modelos del kit SIM (spec 2026-12-01-preicfes-mejoras-aprendizaje). Va después de explora-simula.js.
-
-// Mezclar agua caliente (80 °C) con fría (20 °C): la mezcla queda en el promedio que pesa cada cantidad.
-SIM.modelos.mezcla = {
-  alto: 160, v: { a: 2, b: 2 },
-  mandos: { a: { min: 1, max: 4, paso: 1, et: 'Vasos de agua caliente (80 °C)' }, b: { min: 1, max: 4, paso: 1, et: 'Vasos de agua fría (20 °C)' } },
-  calc: v => ({ T: (80 * v.a + 20 * v.b) / (v.a + v.b) }),
-  dib(v, K, c) {
-    const vaso = (x, n, cls, t) => K.r(x - 26, 132 - n * 22, 52, n * 22, `${cls} sn`, 0) + K.pl([[x - 26, 34], [x - 26, 132], [x + 26, 132], [x + 26, 34]]) + K.t(x, 150, t, 's tm');
-    const f = (c.T - 20) / 60;
-    let h = vaso(52, v.a, 'ff', '80 °C') + vaso(130, v.b, 'fa', '20 °C') + VV.flecha(166, 90, 206, 90, 'lm');
-    h += K.r(222, 132 - (v.a + v.b) * 11, 96, (v.a + v.b) * 11, 'fa sn', 0) + `<rect class="xf ff sn" x="222" y="${K.n(132 - (v.a + v.b) * 11)}" width="96" height="${(v.a + v.b) * 11}" opacity="${K.n(f)}"/>`;
-    return h + K.pl([[222, 34], [222, 132], [318, 132], [318, 34]]) + VV.num(270, 28, simV(c.T), '°C') + K.t(270, 150, 'la mezcla', 's tm');
-  },
-  lee: (v, c) => `$\\dfrac{${v.a} \\cdot 80 + ${v.b} \\cdot 20}{${v.a} + ${v.b}} = ${simX(c.T)}\\ ^{\\circ}\\text{C}$`,
-  dice: (v, c) => (v.a === v.b ? 'Cantidades iguales: queda justo en la mitad, 50 °C.' : `Hay más agua ${v.a > v.b ? 'caliente' : 'fría'}: la mezcla queda más cerca de ${v.a > v.b ? 80 : 20} °C.`),
-};
-
-// Ósmosis: una célula con 5 de sal por dentro. El agua va hacia donde hay más sal.
-SIM.modelos.osmosis = {
-  alto: 160, v: { fuera: 1 },
-  mandos: { fuera: { min: 0, max: 10, paso: 1, et: 'Sal en el agua de afuera' } },
-  calc: v => ({ neto: 5 - v.fuera, r: 34 + (5 - v.fuera) * 3.2 }),
-  dib(v, K, c) {
-    let h = K.r(20, 14, 200, 136, 'fc', 10) + VV.particulas(26, 20, 188, 124, v.fuera * 2, { r: 2.6, a: 4, t: 3, tono: 'fF', semilla: 5 });
-    h += K.c(120, 82, c.r, 'fa') + VV.particulas(120 - c.r * 0.6, 82 - c.r * 0.6, c.r * 1.2, c.r * 1.2, 10, { r: 2.6, a: 3, t: 3, tono: 'fF', semilla: 9 });
-    if (c.neto > 0) h += VV.flecha(34, 82, 120 - c.r - 4, 82, 'la') + VV.flecha(206, 82, 120 + c.r + 4, 82, 'la');
-    if (c.neto < 0) h += VV.flecha(120 - c.r - 2, 82, 30, 82, 'la') + VV.flecha(120 + c.r + 2, 82, 210, 82, 'la');
-    h += K.t(280, 40, 'sal adentro', 's tm') + VV.num(280, 68, '5') + K.t(280, 100, 'sal afuera', 's tm') + VV.num(280, 128, v.fuera, '', 'tf');
-    return h;
-  },
-  lee: (v, c) => (c.neto === 0 ? 'Igual de salado adentro y afuera' : `El agua ${c.neto > 0 ? 'entra' : 'sale'}: hay más sal ${c.neto > 0 ? 'adentro' : 'afuera'}`),
-  dice: (v, c) => (c.neto === 0 ? 'Entra tanta agua como sale: la célula conserva su tamaño.' : c.neto > 0 ? 'Afuera hay menos sal: el agua entra y la célula se hincha.' : 'Afuera hay más sal: el agua sale y la célula se arruga.'),
-};
-
-// Un rayo de luz llega a una superficie: se refleja con el mismo ángulo y, si abajo hay otro material, se dobla al entrar.
-SIM.modelos.rayo = {
-  alto: 170, v: { i: 30, n: 1 },
-  mandos: { i: { min: 10, max: 80, paso: 10, et: 'Ángulo con que llega (grados)' }, n: { min: 1, max: 2, paso: 0.5, et: 'Cuánto frena la luz el material de abajo' } },
-  calc: v => ({ refl: v.i, refr: v.n === 1 ? v.i : Math.round(Math.asin(Math.sin(v.i * Math.PI / 180) / v.n) * 18000 / Math.PI) / 100 }),
-  dib(v, K, c) {
-    const O = [170, 86], L = 74, g = a => a * Math.PI / 180;
-    const P = (a, s) => [O[0] + s * L * Math.sin(g(a)), O[1] - L * Math.cos(g(a))];   // punto arriba, a `a` grados de la normal
-    const A = P(v.i, -1), B = P(c.refl, 1), C = [O[0] + L * Math.sin(g(c.refr)), O[1] + L * Math.cos(g(c.refr))];
-    let h = K.r(20, 86, 300, 80, v.n > 1 ? 'fa sn' : 'fc sn', 0) + K.l(20, 86, 320, 86) + K.l(170, 8, 170, 164, 'lm d');
-    h += VV.flecha(A[0], A[1], O[0], O[1], 'lg') + K.t(A[0] - 6, A[1] + 4, 'llega', 's tm', 'end');
-    if (v.n > 1) h += VV.flecha(O[0], O[1], B[0], B[1], 'lg') + K.t(B[0] + 6, B[1] + 4, `rebota a ${simV(c.refl)}°`, 's', 'start');   // sin cambio de material no hay superficie que refleje
-    h += VV.flecha(O[0], O[1], C[0], C[1], v.n > 1 ? 'la' : 'lm') + K.t(Math.min(C[0] + 8, 250), Math.min(162, C[1] + 2), `sigue a ${Math.round(c.refr)}°`, 's', 'start');
-    return h + K.t(28, 104, v.n > 1 ? (v.n > 1.5 ? 'cristal denso' : 'vidrio') : 'aire', 's tm', 'start') + K.t(28, 78, 'aire', 's tm', 'start') + K.t(164, 162, 'normal', 's tm', 'end');
-  },
-  lee: (v, c) => (v.n === 1 ? `Llega a $${v.i}^{\\circ}$ y sigue derecho` : '') || `Llega a $${v.i}^{\\circ}$ · rebota a $${v.i}^{\\circ}$ · entra a $${Math.round(c.refr)}^{\\circ}$`,
-  dice: v => (v.n === 1 ? 'Abajo también hay aire: no hay superficie que la refleje ni la doble, y la luz sigue derecho.' : 'Al entrar a un material que la frena, la luz se acerca a la normal.'),
-};
-
-// Un átomo: los protones dicen qué elemento es; los neutrones, su masa; los electrones, su carga.
-const SIM_ELEM = ['', 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne'];
-const SIM_ELEMN = ['', 'hidrógeno', 'helio', 'litio', 'berilio', 'boro', 'carbono', 'nitrógeno', 'oxígeno', 'flúor', 'neón'];
-SIM.modelos.atomo = {
-  alto: 160, v: { p: 1, n: 0, e: 1 },
-  mandos: { p: { min: 1, max: 10, paso: 1, et: 'Protones' }, n: { min: 0, max: 10, paso: 1, et: 'Neutrones' }, e: { min: 0, max: 10, paso: 1, et: 'Electrones' } },
-  calc: v => ({ sim: SIM_ELEM[v.p], nombre: SIM_ELEMN[v.p], masa: v.p + v.n, carga: v.p - v.e }),
-  dib(v, K, c) {
-    const cx = 110, cy = 80, pos = (k, r0) => { const a = k * 2.4, r = r0 * Math.sqrt((k + 0.5) / 20); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
-    let h = `<circle class="xl lm d" cx="${cx}" cy="${cy}" r="46"/><circle class="xl lm d" cx="${cx}" cy="${cy}" r="66"/>`;
-    for (let k = 0; k < v.p + v.n; k++) { const q = pos(k, 30); h += K.c(q[0], q[1], 5.5, k < v.p ? 'fF' : 'fz'); }
-    for (let k = 0; k < v.e; k++) { const dentro = k < 2, m = dentro ? Math.min(2, v.e) : v.e - 2, a = (dentro ? k : k - 2) / m * 2 * Math.PI - 1.2, r = dentro ? 46 : 66; h += K.c(cx + r * Math.cos(a), cy + r * Math.sin(a), 4.5, 'fA'); }
-    const carga = c.carga === 0 ? '' : `${Math.abs(c.carga) > 1 ? Math.abs(c.carga) : ''}${c.carga > 0 ? '+' : '−'}`;
-    h += VV.num(268, 62, c.sim) + K.t(240, 44, c.masa, 's', 'end') + K.t(296, 44, carga, 's tf', 'start') + K.t(268, 86, c.nombre, 's tm');
-    return h + K.t(268, 112, `masa ${c.masa}`, 's') + K.t(268, 132, c.carga === 0 ? 'neutro' : `ion ${carga}`, `s${c.carga ? ' tf' : ''}`);
-  },
-  lee: (v, c) => `$^{${c.masa}}\\text{${c.sim}}$ · masa $${v.p} + ${v.n} = ${c.masa}$ · carga $${v.p} - ${v.e} = ${c.carga}$`,
-  dice: (v, c) => `Con ${v.p} ${v.p === 1 ? 'protón' : 'protones'} es ${c.nombre}. ${c.carga === 0 ? 'Tantos electrones como protones: neutro.' : c.carga > 0 ? 'Le faltan electrones: ion positivo.' : 'Le sobran electrones: ion negativo.'}`,
-};
-
-// Diluir: los gramos de soluto no cambian; al agregar agua baja la concentración.
-SIM.modelos.diluye = {
-  alto: 160, v: { g: 40, V: 2 },
-  mandos: { g: { min: 10, max: 60, paso: 10, et: 'Soluto (g)' }, V: { min: 1, max: 6, paso: 1, et: 'Volumen de la disolución (L)' } },
-  calc: v => ({ conc: v.g / v.V }),
-  dib(v, K, c) {
-    const top = 140 - v.V * 17;
-    let h = K.r(60, top, 110, v.V * 17, 'fc sn', 0) + `<rect class="xf fA sn" x="60" y="${top}" width="110" height="${v.V * 17}" opacity="${K.n(Math.min(0.9, 0.08 + c.conc / 70))}"/>`;
-    h += VV.particulas(64, top + 4, 102, v.V * 17 - 8, v.g / 5, { r: 2.6, a: 5, t: 2.6, tono: 'fk', semilla: 4 }) + K.pl([[60, 30], [60, 140], [170, 140], [170, 30]]);
-    for (let k = 1; k <= 6; k++) h += K.l(170, 140 - k * 17, 178, 140 - k * 17, 'lm') + (k % 2 ? '' : K.t(182, 144 - k * 17, `${k} L`, 's tm', 'start'));
-    return h + K.t(270, 50, 'concentración', 's tm') + VV.num(270, 82, simV(c.conc)) + K.t(270, 102, 'g por litro', 's tm') + K.t(115, 156, `${v.g} g de soluto`, 's');
-  },
-  lee: (v, c) => `$C = \\dfrac{\\text{soluto}}{\\text{volumen}} = \\dfrac{${v.g}}{${v.V}} = ${simX(c.conc)}\\ \\text{g/L}$`,
-  dice: v => `Los ${v.g} g siguen ahí: con más agua quedan más repartidos, y con menos, más juntos.`,
-};
-
-// Inflación: un salario de 10 canastas. Si los precios suben más que el salario, alcanza para menos.
-SIM.modelos.precios = {
-  alto: 160, v: { s: 0, i: 10 },
-  mandos: { s: { min: 0, max: 20, paso: 5, et: 'Cuánto sube el salario (%)' }, i: { min: 0, max: 20, paso: 5, et: 'Cuánto suben los precios (%)' } },
-  calc: v => ({ alcanza: Math.round(1000 * (100 + v.s) / (100 + v.i)) / 100 }),
-  dib(v, K, c) {
-    let h = VV.barra(30, 34, 170, 14, (100 + v.s) / 125, 'fA', 'Salario', `${100 + v.s}`) + VV.barra(30, 78, 170, 14, (100 + v.i) / 125, 'fF', 'Precio de 10 canastas', `${100 + v.i}`);
-    for (let k = 0; k < 12; k++) { const lleno = xpClamp(c.alcanza - k, 0, 1), x = 34 + k * 14.5; h += K.r(x, 118, 11, 22, 'fc', 3) + (lleno > 0 ? `<rect class="xf fG sn" x="${x}" y="${K.n(140 - 22 * lleno)}" width="11" height="${K.n(22 * lleno)}" rx="2"/>` : ''); }
-    return h + K.t(30, 110, 'Canastas que alcanzas a comprar', 's tm', 'start') + VV.num(272, 82, simV(c.alcanza), '', c.alcanza < 10 ? 'tf' : 'ta') + K.t(272, 102, 'canastas', 's tm') + K.t(272, 124, 'antes: 10', 's tm');
-  },
-  lee: (v, c) => `$10 \\times \\dfrac{${100 + v.s}}{${100 + v.i}} = ${simX(c.alcanza)}$ canastas`,
-  dice: (v, c) => (c.alcanza < 10 ? 'Los precios subieron más que el salario: hay más plata, pero alcanza para menos.' : c.alcanza > 10 ? 'El salario subió más que los precios: alcanza para más.' : 'Subieron igual: alcanza para lo mismo que antes.'),
-};
-
-// Interés: 100 mil pesos a una tasa anual. El simple suma lo mismo cada año; el compuesto multiplica.
-SIM.modelos.interes = {
-  alto: 180, v: { r: 10, t: 0 },
-  mandos: { t: { min: 0, max: 10, paso: 1, et: 'Años' }, r: { min: 5, max: 20, paso: 5, et: 'Tasa anual (%)' } },
-  calc: v => ({ simple: 100 + v.r * v.t, comp: Math.round(100 * (1 + v.r / 100) ** v.t * 10) / 10 }),
-  dib(v, K) {
-    const E = VV.ejes(46, 158, 200, 132, { xmax: 10, ymax: 700, xl: 'años' }), f = t => 100 * (1 + v.r / 100) ** t, s = t => 100 + v.r * t;
-    const S = [], C = []; for (let t = 0; t <= 10; t++) { S.push([E.px(t), E.py(s(t))]); C.push([E.px(t), E.py(f(t))]); }
-    let h = E.h + K.pl(S, 'lm d') + K.pl(C, 'lm d') + VV.curva(S.slice(0, v.t + 1), 'lg gr') + VV.curva(C.slice(0, v.t + 1), 'la gr');
-    h += K.c(E.px(v.t), E.py(s(v.t)), 5, 'fG') + K.c(E.px(v.t), E.py(f(v.t)), 5, 'fA') + K.l(46, E.py(200), 246, E.py(200), 'ls') + K.t(40, E.py(200) + 4, '200', 's tm', 'end') + K.t(40, E.py(100) + 4, '100', 's tm', 'end');
-    return h + K.t(294, 44, 'compuesto', 's ta') + VV.num(294, 72, simV(Math.round(f(v.t)))) + K.t(294, 108, 'simple', 's tg') + VV.num(294, 136, simV(s(v.t)), '', 'tg');
-  },
-  lee: (v, c) => `Simple: $100 + ${v.r} \\cdot ${v.t} = ${c.simple}$ · compuesto: $100 \\cdot ${simX(1 + v.r / 100)}^{${v.t}} = ${simX(c.comp)}$`,
-  dice: (v, c) => (v.t === 0 ? 'Año cero: los dos empiezan en 100 mil. Avanza los años.' : v.t === 1 ? 'El primer año ganan lo mismo. La diferencia aparece después.' : `El compuesto ya le lleva ${simV(Math.round((c.comp - c.simple) * 10) / 10)} mil al simple: gana interés sobre el interés.`),
-};
-
-// Cinco datos en una recta: cuatro quietos (4, 5, 6, 7) y uno que se mueve. La media se deja jalar; la mediana, casi no.
-SIM.modelos.media = {
-  alto: 150, v: { x: 8 },
-  mandos: { x: { min: 0, max: 20, paso: 1, et: 'El quinto dato' } },
-  calc(v) { const d = [4, 5, 6, 7, v.x].sort((a, b) => a - b); return { media: (22 + v.x) / 5, mediana: d[2] }; },
-  dib(v, K, c) {
-    const X = x => 30 + x * 14;
-    let h = K.l(30, 100, 310, 100, 'lm');
-    for (let x = 0; x <= 20; x += 5) h += K.l(X(x), 96, X(x), 104, 'lm') + K.t(X(x), 120, x, 's tm');
-    for (const x of [4, 5, 6, 7]) h += K.c(X(x), 88, 7, 'fz');
-    h += K.c(X(v.x), [4, 5, 6, 7].includes(v.x) ? 72 : 88, 7, 'fF');
-    h += K.l(X(c.media), 36, X(c.media), 100, 'la') + K.t(xpClamp(X(c.media), 60, 280), 28, `media ${simV(c.media)}`, 's ta');
-    return h + K.l(X(c.mediana), 52, X(c.mediana), 100, 'lg d') + K.t(xpClamp(X(c.mediana), 60, 280), 144, `mediana ${c.mediana}`, 's tg');
-  },
-  lee: (v, c) => `$\\dfrac{4 + 5 + 6 + 7 + ${v.x}}{5} = ${simX(c.media)}$ · el del centro: $${c.mediana}$`,
-  dice: (v, c) => (v.x > 9 ? 'Un dato lejano jala la media hacia él; la mediana sigue en el centro del grupo.' : v.x < 3 ? 'Un dato muy bajo también jala la media; la mediana casi no se entera.' : 'Con los datos juntos, la media y la mediana quedan cerca.'),
-};
-;
-//#archivo js/explora-ilustra.js
-// Explora · ilustraciones con volumen y movimiento (spec 2026-12-04-ilustraciones-vivas). Va después de explora-simula-2.js.
-// Kit `IL`: piezas que devuelven SVG (340 de ancho) en estilo plano con volumen: cada objeto lleva sombra de contacto, tres
-// tonos (cara de arriba clara, frente medio, costado oscuro: la luz viene de arriba a la izquierda) y un brillo. Los colores
-// los pone css/explora.css por familia (a azul, b cian, c turquesa, d lima, n neutro): aquí no hay ningún color escrito.
-//   IL.caja, IL.pelota, IL.rueda, IL.carro, IL.pesa, IL.cuerda, IL.flecha, IL.suelo, IL.sombra, IL.txt, IL.pastilla, IL.iso
-//   IL.suave (suavizado exponencial), IL.resorte, IL.bucle (un solo bucle que se detiene solo), IL.particulas, IL.punto
-// Paso `vive`: un MUNDO que corre con la física de verdad y se manipula sobre el dibujo (se arrastra la punta de una flecha;
-// los parámetros van en deslizadores). Lo que se ve coincide con los números que se muestran.
-//   IL.mundos[nombre] = { alto, dura, v, mandos, asas: { k: { en(v, vis) → [x, y], de(x, y, v) → valor } }, calc(v),
-//                         ini(v) → estado, paso(estado, v, dt) → ¿sigue?, dib(estado, v, vis, o) → SVG, lee, dice, voz(v) }
-//   ilHaz(nombre, texto, { v, mueve, hasta, sol, predice }, idea)     mismas opciones que simHaz
-const IL = { mundos: {}, W: 340 };
-{
-  const n = x => +(+x).toFixed(1);
-  const num = (x, d = 1) => String(Math.round(x * 10 ** d) / 10 ** d).replace('-', '−');   // decimales con punto, como en toda la app
-  IL.num = num;
-
-  // ------------------------------------------------------------------------------------------------------- piezas
-  // Sombra de contacto: se encoge y se aclara cuando el objeto sube `h` px.
-  IL.sombra = (x, y, w, h = 0) => `<ellipse class="il-som" cx="${n(x)}" cy="${n(y)}" rx="${n(w / 2 * (1 - Math.min(0.6, h / 120)))}" ry="${n(Math.max(1.5, w / 11) * (1 - Math.min(0.5, h / 140)))}" opacity="${n(0.24 * (1 - Math.min(0.7, h / 100)) * 100) / 100}"/>`;
-  // Texto con halo del color del papel: se lee sobre cualquier cosa.
-  IL.txt = (x, y, s, cls = '') => `<text class="il-tx${cls ? ` ${cls}` : ''}" x="${n(x)}" y="${n(y)}">${s}</text>`;
-  IL.pastilla = (x, y, s, fam = 'n') => { const w = 14 + String(s).length * 7.2; return `<g class="il-pas"><rect class="il-${fam}t" x="${n(x - w / 2)}" y="${n(y - 9)}" width="${n(w)}" height="18" rx="9"/><text class="il-pt" x="${n(x)}" y="${n(y + 4)}">${s}</text></g>`; };
-  // Caja con volumen: (cx, base) es el centro de su apoyo. `d` = cuánto se ve la cara de arriba y el costado.
-  IL.caja = (cx, base, w, h, fam = 'n', etiqueta = '', d = 8) => {
-    const x = cx - w / 2, y = base - h, t = `il-${fam}t`;
-    return `<g class="il-obj">${IL.sombra(cx + d / 2, base + 2, w + d + 8)}`
-      + `<polygon class="il-${fam}3 ${t}s" points="${n(x + w)},${n(y)} ${n(x + w + d)},${n(y - d)} ${n(x + w + d)},${n(base - d)} ${n(x + w)},${n(base)}"/>`
-      + `<polygon class="il-${fam}1 ${t}s" points="${n(x)},${n(y)} ${n(x + d)},${n(y - d)} ${n(x + w + d)},${n(y - d)} ${n(x + w)},${n(y)}"/>`
-      + `<rect class="il-${fam}2 ${t}s" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" rx="3"/>`
-      + `<path class="il-${fam}3" d="M${n(x + 5)} ${n(base - 5)} L${n(x + w - 5)} ${n(y + 5)} l0 5 L${n(x + 5)} ${n(base)}z" opacity=".45"/>`
-      + `<rect class="il-bri" x="${n(x + 4)}" y="${n(y + 3.5)}" width="${n(w - 8)}" height="4" rx="2"/>`
-      + (etiqueta ? IL.pastilla(cx, y + h / 2, etiqueta, fam) : '') + '</g>';
-  };
-  // Pelota a `altura` px del suelo (x, y = centro): la sombra queda en el suelo.
-  IL.pelota = (x, y, r, fam = 'b', altura = 0) => `<g class="il-obj">${IL.sombra(x, y + r + altura, r * 2.2, altura)}`
-    + `<circle class="il-${fam}2 il-${fam}ts" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/>`
-    + `<path class="il-${fam}3" d="M${n(x + r * 0.71)} ${n(y - r * 0.71)} A${n(r)} ${n(r)} 0 0 1 ${n(x - r * 0.71)} ${n(y + r * 0.71)} A${n(r * 1.35)} ${n(r * 1.35)} 0 0 0 ${n(x + r * 0.71)} ${n(y - r * 0.71)}z" opacity=".7"/>`
-    + `<ellipse class="il-bri" cx="${n(x - r * 0.35)}" cy="${n(y - r * 0.42)}" rx="${n(r * 0.3)}" ry="${n(r * 0.2)}" transform="rotate(-35 ${n(x - r * 0.35)} ${n(y - r * 0.42)})"/></g>`;
-  // Polea o rueda: los rayos giran con `ang` (radianes). Si la cuerda corre s, ang = s / r.
-  IL.rueda = (x, y, r, ang = 0, fam = 'n') => {
-    let rayos = '';
-    for (let i = 0; i < 4; i++) { const a = ang + i * Math.PI / 4; rayos += `<line class="il-${fam}ts" x1="${n(x - Math.cos(a) * r * 0.78)}" y1="${n(y - Math.sin(a) * r * 0.78)}" x2="${n(x + Math.cos(a) * r * 0.78)}" y2="${n(y + Math.sin(a) * r * 0.78)}"/>`; }
-    return `<g class="il-obj"><circle class="il-${fam}3 il-${fam}ts" cx="${n(x)}" cy="${n(y)}" r="${n(r)}"/><circle class="il-${fam}1" cx="${n(x)}" cy="${n(y)}" r="${n(r * 0.8)}"/>${rayos}`
-      + `<circle class="il-${fam}2 il-${fam}ts" cx="${n(x)}" cy="${n(y)}" r="${n(r * 0.24)}"/><path class="il-bri il-lin" d="M${n(x - r * 0.62)} ${n(y - r * 0.5)} A${n(r * 0.8)} ${n(r * 0.8)} 0 0 1 ${n(x + r * 0.1)} ${n(y - r * 0.79)}"/></g>`;
-  };
-  // Carrito de laboratorio: plataforma con bisel, ranura, tornillos, dos ganchos y ruedas que giran `ang`. Tapa en base − 28.
-  IL.carro = (cx, base, w, ang = 0, fam = 'n') => {
-    const R = 9, h = 16, d = 7, x = cx - w / 2, y = base - R - 3 - h, t = `il-${fam}ts`, gy = y + h / 2;
-    const gancho = (gx, s) => `<path class="il-gan ${t}" d="M${n(gx)} ${n(gy)} h${n(s * 5)} a3.6 3.6 0 1 ${s > 0 ? 1 : 0} ${n(s * 0.1)} 0.1"/>`;
-    return `<g class="il-obj">${IL.sombra(cx + 3, base + 2, w + 22)}${gancho(x, -1)}${gancho(x + w + d * 0.4, 1)}`
-      + IL.rueda(x + 16, base - R, R, ang, fam) + IL.rueda(x + w - 16, base - R, R, ang, fam)
-      + `<polygon class="il-${fam}3 ${t}" points="${n(x + w)},${n(y)} ${n(x + w + d)},${n(y - d)} ${n(x + w + d)},${n(y + h - d)} ${n(x + w)},${n(y + h)}"/>`
-      + `<polygon class="il-${fam}1 ${t}" points="${n(x)},${n(y)} ${n(x + d)},${n(y - d)} ${n(x + w + d)},${n(y - d)} ${n(x + w)},${n(y)}"/>`
-      + `<rect class="il-${fam}2 ${t}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${h}" rx="3"/>`
-      + `<rect class="il-bri" x="${n(x + 4)}" y="${n(y + 2.4)}" width="${n(w - 8)}" height="2.4" rx="1.2"/>`
-      + `<path class="il-ran ${t}" d="M${n(x + 12)} ${n(y + h - 4)} H${n(x + w - 12)}"/>`
-      + [[x + 5.5, y + 8.5], [x + w - 5.5, y + 8.5]].map(([a, b]) => `<circle class="il-tor" cx="${n(a)}" cy="${n(b)}" r="1.5"/>`).join('') + '</g>';
-  };
-  // Pesa de laboratorio (cilindro ranurado) apoyada en `base`.
-  IL.pesa = (cx, base, w, h = 7, fam = 'n') => {
-    const x = cx - w / 2, y = base - h, t = `il-${fam}ts`;
-    return `<g class="il-obj"><path class="il-${fam}2 ${t}" d="M${n(x)} ${n(y)} v${h} a${n(w / 2)} 3 0 0 0 ${n(w)} 0 v${-h}z"/>`
-      + `<path class="il-${fam}3" d="M${n(x + w * 0.66)} ${n(y + 1)} v${n(h + 1.3)} a${n(w / 2)} 3 0 0 0 ${n(w * 0.34)} -2.6 v${n(-h + 0.6)}z" opacity=".8"/>`
-      + `<rect class="il-bri" x="${n(x + w * 0.14)}" y="${n(y + 2.4)}" width="${n(w * 0.1)}" height="${n(Math.max(0, h - 3.4))}" rx="1"/>`
-      + `<ellipse class="il-${fam}1 ${t}" cx="${n(cx)}" cy="${n(y)}" rx="${n(w / 2)}" ry="3"/><path class="il-ran ${t}" d="M${n(cx - 1.6)} ${n(y - 2)} L${n(cx + 4)} ${n(y + 2.7)}"/></g>`;
-  };
-  // Cuerda de tres capas; el trenzado se desliza `desp` px en el sentido del trazo.
-  IL.cuerda = (d, desp = 0, fam = 'n') => `<g class="il-cue"><path class="il-${fam}t il-cu0" d="${d}"/><path class="il-${fam}2 il-cu1" d="${d}"/><path class="il-${fam}1 il-cu2" d="${d}" stroke-dashoffset="${n(-desp)}"/></g>`;
-  // Vector: cuerpo con halo debajo, punta triangular y largo proporcional a la magnitud. De cero no se dibuja.
-  IL.flecha = (x, y, dx, dy, fam = 'a', etiqueta = '', arriba = true) => {
-    const L = Math.hypot(dx, dy);
-    if (L < 1) return '';
-    const ux = dx / L, uy = dy / L, p = Math.min(11, L * 0.6), bx = x + dx - ux * p, by = y + dy - uy * p, a = 5.5;
-    const punta = `${n(x + dx)},${n(y + dy)} ${n(bx - uy * a)},${n(by + ux * a)} ${n(bx + uy * a)},${n(by - ux * a)}`;
-    const cuerpo = `M${n(x)} ${n(y)} L${n(bx)} ${n(by)}`;
-    return `<g class="il-fle"><path class="il-halo il-h5" d="${cuerpo}"/><polygon class="il-halo il-h3" points="${punta}"/><path class="il-${fam}v" d="${cuerpo}"/><polygon class="il-${fam}p" points="${punta}"/>`
-      + (etiqueta ? IL.txt(x + dx / 2 - uy * 0, y + dy / 2 + (arriba ? -9 : 18), etiqueta, `il-${fam}x`) : '') + '</g>';
-  };
-  // Suelo con regla en metros. `x0` = metro que cae en el borde izquierdo; `ppm` = píxeles por metro (escala fija).
-  IL.suelo = (y, x0 = 0, ppm = 10, ancho = IL.W) => {
-    let marcas = '', nums = '';
-    for (let m = Math.ceil(x0); m <= x0 + ancho / ppm; m++) {
-      const x = (m - x0) * ppm, larga = m % 5 === 0;
-      marcas += `M${n(x)} ${n(y + 10)} v${larga ? 9 : 5}`;
-      if (larga) nums += `<text class="il-rn" x="${n(x)}" y="${n(y + 31)}">${String(m).replace('-', '−')}</text>`;
-    }
-    return `<g class="il-sue"><rect class="il-n1" x="0" y="${n(y)}" width="${ancho}" height="36"/><rect class="il-riel" x="0" y="${n(y)}" width="${ancho}" height="10"/><rect class="il-bri" x="0" y="${n(y)}" width="${ancho}" height="2.5"/><line class="il-nts" x1="0" y1="${n(y + 10)}" x2="${ancho}" y2="${n(y + 10)}"/><path class="il-reg" d="${marcas}"/>${nums}`
-      + `<text class="il-rn il-ru" x="${ancho - 6}" y="${n(y + 31)}">m</text><line class="il-nts" x1="0" y1="${n(y)}" x2="${ancho}" y2="${n(y)}"/></g>`;
-  };
-  // Isometría: de (x, y, z) al plano. x' = (x − y)·0,866 ; y' = (x + y)·0,5 − z.
-  IL.iso = (x, y, z = 0) => [(x - y) * 0.866, (x + y) * 0.5 - z];
-
-  // ---------------------------------------------------------------------------------------------------- movimiento
-  // Suavizado exponencial: lo que cambia con un control crece sin saltos.
-  IL.suave = (v, objetivo, dt, k = 12) => v + (objetivo - v) * (1 - Math.exp(-dt * k));
-  // Resorte amortiguado sobre o = { x, v }.
-  IL.resorte = (o, objetivo, dt, k = 70, c = 16) => { o.v += (k * (objetivo - o.x) - c * o.v) * dt; o.x += o.v * dt; return o; };
-  // Un solo bucle: `tick(dt)` devuelve si algo sigue moviéndose; cuando no, el bucle se apaga hasta el próximo kick().
-  IL.bucle = (tick, raf = typeof requestAnimationFrame === 'function' ? requestAnimationFrame : null) => {
-    let activo = false, vivo = true, antes = null;
-    const cuadro = t => {
-      if (!vivo) return void (activo = false);
-      const dt = antes == null ? 1 / 60 : Math.min(0.033, Math.max(0, (t - antes) / 1000));
-      antes = t;
-      if (tick(dt)) raf(cuadro); else { activo = false; antes = null; }
-    };
-    return {
-      kick() { if (activo || !vivo || !raf) return; activo = true; antes = null; raf(cuadro); },
-      para() { vivo = false; },
-      activo: () => activo,
-    };
-  };
-  // Partículas con vida y gravedad (polvo, chispas). Con «reducir movimiento» no se sueltan.
-  IL.particulas = () => {
-    let ps = [];
-    return {
-      suelta(x, y, cuantas, o = {}) {
-        if (typeof xpStill === 'function' && xpStill()) return;
-        for (let i = 0; i < cuantas && ps.length < 60; i++) ps.push({ x, y, vx: (o.vx || 0) + (Math.random() - 0.5) * (o.abre || 30), vy: -(o.sube || 26) * Math.random(), r: 1.4 + Math.random() * 2, t: 0, T: 0.35 + Math.random() * 0.4, fam: o.fam || 'n' });
-      },
-      paso(dt) { for (const p of ps) { p.t += dt; p.vy += 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } ps = ps.filter(p => p.t < p.T); return ps.length > 0; },
-      dib: () => ps.map(p => `<circle class="il-${p.fam}3" cx="${n(p.x)}" cy="${n(p.y)}" r="${n(p.r * (1 - p.t / p.T * 0.5))}" opacity="${n((1 - p.t / p.T) * 60) / 100}"/>`).join(''),
-    };
-  };
-  // Del dedo a las coordenadas del viewBox (por proporción: no le afecta el zoom de la app en computador).
-  IL.punto = (svg, e) => { const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal; return { x: (e.clientX - r.left) / r.width * vb.width, y: (e.clientY - r.top) / r.height * vb.height }; };
-
-  // ----------------------------------------------------------------------------------------------------------- mundos
-  // Empuje: un carrito de laboratorio con pesas de 1 kg sobre una pista con regla, y dos fuerzas en sus ganchos. a = F neta / m; corre 3 s y deja marcas cada 0,5 s (estroboscopio).
-  // La cámara sigue al carrito: lo que corre es la regla de la pista y giran sus ruedas. 12 px = 1 m.
-  // El carrito se toma sin masa: toda la masa son sus pesas.
-  const F = SIM.modelos.fuerzas, PPM = 12, CX = 170, Y = 172, KF = 10;
-  const AN = 86, GY = Y - 20, PH = 10.6, tope = m => Y - 35 - m * PH;   // ancho del carrito, altura de los ganchos y tapa de la última pesa
-  const DICE = (v, c) => (c.neta === 0 ? 'Los empujes se anulan: el carrito no cambia su movimiento.' : `Gana el empuje a la ${c.neta > 0 ? 'derecha' : 'izquierda'}: el carrito acelera hacia allá.`);
-  IL.mundos.empuje = {
-    alto: 236, dura: 3, v: { ...F.v }, mandos: { ...F.mandos, m: { ...F.mandos.m, et: 'Pesas de 1 kg sobre el carrito' } }, calc: F.calc, lee: F.lee, dice: DICE,
-    voz: v => `Carrito con ${v.m} kilos: ${v.F1} newtons hacia la derecha y ${v.F2} hacia la izquierda.`,
-    asas: {
-      F1: { en: (v, vis) => [CX + AN / 2 + 12 + vis.F1 * KF, GY], de: x => (x - CX - AN / 2 - 12) / KF, lado: 1 },
-      F2: { en: (v, vis) => [CX - AN / 2 - 9 - vis.F2 * KF, GY], de: x => (CX - AN / 2 - 9 - x) / KF, lado: -1 },
-    },
-    ini: () => ({ t: 0, x: 0, vel: 0, marcas: [0], prox: 0.5 }),
-    paso(e, v, dt) {
-      const a = (v.F1 - v.F2) / v.m, T = IL.mundos.empuje.dura;
-      dt = Math.min(dt, T - e.t);
-      e.x += e.vel * dt + a * dt * dt / 2; e.vel += a * dt; e.t += dt;
-      while (e.t >= e.prox - 1e-9 && e.prox <= T + 1e-9) { e.marcas.push(a * e.prox * e.prox / 2); e.prox += 0.5; }   // parte del reposo: la marca va donde estaba en ese instante exacto
-      return e.t < T - 1e-9;
-    },
-    dib(e, v, vis, o = {}) {
-      const sx = m => CX + (m - e.x) * PPM, neta = vis.F1 - vis.F2, arriba = tope(vis.m);
-      const dentro = x => x > -6 && x < IL.W + 6;
-      let s = IL.suelo(Y, e.x - CX / PPM, PPM);
-      for (const m of o.fantasma || []) if (dentro(sx(m))) s += `<circle class="il-fan" cx="${n(sx(m))}" cy="${Y + 5}" r="3"/>`;
-      for (const m of e.marcas) if (dentro(sx(m))) s += `<circle class="il-mar" cx="${n(sx(m))}" cy="${Y + 5}" r="3.6"/>`;
-      s += (o.polvo || '') + IL.carro(CX, Y, AN, e.x * PPM / 9);
-      // Cada pesa es 1 kg: la masa se ve. La que está entrando crece desde la tapa de la anterior.
-      for (let i = 0; i < Math.ceil(vis.m - 0.02); i++) { const k = Math.min(1, vis.m - i); s += IL.pesa(CX + 3, Y - 31.5 - i * PH, 44 - (i % 2) * 6, 9.6 * k, 'n'); }
-      s += IL.pastilla(CX + 3, Y + 46, `${v.m} kg`, 'n');
-      s += IL.flecha(CX + AN / 2 + 12, GY, vis.F1 * KF, 0, 'a', vis.F1 > 0.5 ? `${v.F1} N` : '', false);
-      s += IL.flecha(CX - AN / 2 - 9, GY, -vis.F2 * KF, 0, 'c', vis.F2 > 0.5 ? `${v.F2} N` : '', false);
-      if (Math.abs(neta) > 0.3) s += IL.flecha(CX + 3 - neta * KF / 2, arriba - 14, neta * KF, 0, 'd', `neta ${Math.abs(v.F1 - v.F2)} N`);
-      else s += IL.txt(CX + 3, arriba - 10, 'neta 0 N', 'il-dx');
-      // Datos en vivo: lo que marca la regla es lo que dicen los números.
-      s += `<g class="il-dat">${IL.txt(14, 22, `t = ${num(e.t)} s`, 'il-iz')}${IL.txt(CX, 22, `v = ${num(e.vel)} m/s`)}${IL.txt(IL.W - 14, 22, `x = ${num(e.x)} m`, 'il-de')}</g>`;
-      return s;
-    },
-    // Polvo detrás del carrito mientras se mueve.
-    humo(e, v, vis, P) { if (Math.abs(e.vel) > 1 && Math.random() < 0.5) P.suelta(CX - Math.sign(e.vel) * (AN / 2 - 8), Y - 2, 1, { vx: -Math.sign(e.vel) * 40, abre: 18, sube: 22 }); },
-  };
-
-  // ------------------------------------------------------------------------------------------------------- el paso
-  function ilHaz(nombre, texto, o, idea) {
-    const M = IL.mundos[nombre];
-    if (!M) throw new Error(`ilHaz: no hay mundo «${nombre}»`);
-    const mueve = o.mueve || Object.keys(M.mandos), barras = mueve.filter(k => !(M.asas || {})[k]);
-    return { tipo: 'vive', mundo: nombre, texto, idea, alto: M.alto + 50 * barras.length, v: { ...M.v, ...o.v }, mueve, barras,
-      lee: v => M.lee(v, M.calc(v)), dice: v => M.dice(v, M.calc(v)), cumple: v => !!o.hasta(M.calc(v), v), sol: o.sol, predice: o.predice || null };
-  }
-  IL.haz = ilHaz;
-  globalThis.ilHaz = ilHaz;
-
-  XP.vive = { ...XP.simula };
-
-  XPD.vive = (stage, p, s, api) => {
-    const M = IL.mundos[p.mundo], pre = p.predice, quieto = xpStill();
-    const asas = p.mueve.filter(k => M.asas[k]);
-    const rango = k => M.mandos[k];
-    stage.innerHTML = `${pre ? `<div class="xs-pre"><p>${tex(pre.q)}</p><div class="xs-ops">${pre.ops.map((o, k) => `<button type="button" class="xs-op" data-k="${k}">${tex(o)}</button>`).join('')}</div></div>` : ''}
-      <div class="xs-esc il-caja"><svg class="xp-svg il" viewBox="0 0 ${IL.W} ${M.alto}" role="group"><g class="il-esc" aria-hidden="true"></g><g class="il-asas">${asas.map(k => `<g class="il-asa" data-k="${k}" tabindex="0" role="slider" aria-label="${rango(k).et}" aria-valuemin="${rango(k).min}" aria-valuemax="${rango(k).max}"><circle class="il-toque" r="30"/><circle class="il-perno" r="7.5"/><circle class="il-perno2" r="3"/></g>`).join('')}<g class="il-pista" aria-hidden="true"><path d="M-9 0 h18 M-9 0 l5 -4 M-9 0 l5 4 M9 0 l-5 -4 M9 0 l-5 4"/><text y="18">Arrastra</text></g></g></svg>
-      <div class="il-mandos">${p.barras.map(k => `<label class="il-mando"><span>${rango(k).et}</span><input type="range" data-k="${k}" min="${rango(k).min}" max="${rango(k).max}" step="${rango(k).paso}"><b></b></label>`).join('')}</div></div>`;
-    const box = stage.lastElementChild, svg = box.querySelector('svg'), capa = svg.querySelector('.il-esc'), pista = svg.querySelector('.il-pista');
-    let v = { ...s.v }, vis = { ...v }, e = M.ini(v), corre = false, fantasma = null, dedo = null, cual = null, usado = false, corrido = 0;
-    const P = IL.particulas();
-
-    function draw() {
-      capa.innerHTML = M.dib(e, v, vis, { fantasma, polvo: P.dib() });
-      svg.setAttribute('aria-label', `${M.voz(v)} ${M.dice(v, M.calc(v))}`);
-      asas.forEach((k, i) => {
-        const g = svg.querySelector(`.il-asa[data-k="${k}"]`), [x, y] = M.asas[k].en(v, vis);
-        g.setAttribute('transform', `translate(${n(x)} ${n(y)})`); g.setAttribute('aria-valuenow', v[k]); g.setAttribute('aria-valuetext', `${v[k]}: ${rango(k).et}`);
-        if (!i) pista.setAttribute('transform', `translate(${n(x)} ${n(y - 34)})`);
-      });
-      pista.style.display = usado || !asas.length ? 'none' : '';
-      for (const inp of box.querySelectorAll('.il-mando input')) { inp.value = v[inp.dataset.k]; inp.nextElementSibling.textContent = v[inp.dataset.k]; }
-    }
-    const B = IL.bucle(dt => {
-      let mueve = false;
-      for (const k in v) { vis[k] = IL.suave(vis[k], v[k], dt); if (Math.abs(vis[k] - v[k]) > 0.01) mueve = true; else vis[k] = v[k]; }
-      if (corre) { corre = M.paso(e, v, dt); M.humo?.(e, v, vis, P); }
-      const polvo = P.paso(dt);
-      draw();
-      return mueve || corre || polvo;
-    });
-    // Suelta el mundo desde el principio; la corrida anterior queda como fantasma para comparar.
-    function suelta() {
-      if (e.marcas.length > 1) fantasma = e.marcas;
-      e = M.ini(v);
-      if (quieto) { vis = { ...v }; let i = 0; while (M.paso(e, v, 1 / 60) && i++ < 2000); draw(); return; }
-      corre = true; B.kick();
-    }
-    const pon = (k, x, fin) => {
-      const r = rango(k), dec = (String(r.paso).split('.')[1] || '').length, val = xpClamp(+(Math.round(x / r.paso) * r.paso).toFixed(dec), r.min, r.max), cambia = val !== v[k];
-      if (cambia) { if (e.marcas.length > 1) fantasma = e.marcas; v = { ...v, [k]: val }; corre = false; e = M.ini(v); XS.tick(val); xpTick(); }
-      if (cambia || fin) { s = { ...s, v: { ...v } }; api.set(s, !fin); }
-      if (fin) suelta(); else if (quieto) { vis = { ...v }; draw(); } else B.kick();
-    };
-    const pinta = () => {
-      if (!pre) return;
-      const fin = XP.vive.ok(s, p);
-      stage.querySelectorAll('.xs-op').forEach((b, k) => {
-        b.classList.toggle('on', s.pred === k); b.disabled = s.pred != null;
-        b.classList.toggle('bien', fin && k === pre.bien); b.classList.toggle('mal', fin && s.pred === k && k !== pre.bien);
-      });
-      box.classList.toggle('xs-espera', s.pred == null); box.inert = s.pred == null;
-    };
-
-    svg.onpointerdown = ev => {
-      const g = ev.target.closest('.il-asa');
-      if (!g || dedo != null) return;
-      dedo = ev.pointerId; cual = g.dataset.k; usado = true;
-      try { svg.setPointerCapture(dedo); } catch (er) { /* sin captura */ }
-      svg.classList.add('drag'); ev.preventDefault();
-      // El asa no salta al dedo: se guarda a qué distancia la tomaron.
-      const q = IL.punto(svg, ev); corrido = M.asas[cual].de(q.x, q.y, v) - v[cual]; draw();
-    };
-    svg.onpointermove = ev => { if (ev.pointerId !== dedo) return; const q = IL.punto(svg, ev); pon(cual, M.asas[cual].de(q.x, q.y, v) - corrido, false); };
-    svg.onpointerup = svg.onpointercancel = ev => {
-      if (ev.pointerId !== dedo) return;
-      dedo = null; svg.classList.remove('drag'); pon(cual, v[cual], true); pinta();
-    };
-    svg.onkeydown = ev => {
-      const g = ev.target.closest('.il-asa'), lado = g ? M.asas[g.dataset.k].lado || 1 : 1, d = { ArrowRight: lado, ArrowUp: 1, ArrowLeft: -lado, ArrowDown: -1 }[ev.key];   // la flecha mueve el asa hacia donde apunta
-      if (!g || !d) return;
-      ev.preventDefault(); ev.stopPropagation(); usado = true;
-      const k = g.dataset.k; pon(k, v[k] + d * rango(k).paso, true); pinta();
-    };
-    box.querySelector('.il-mandos').oninput = ev => { const k = ev.target.dataset.k; if (k) pon(k, +ev.target.value, false); };
-    box.querySelector('.il-mandos').onchange = ev => { const k = ev.target.dataset.k; if (k) { pon(k, +ev.target.value, true); pinta(); } };
-    stage.onclick = ev => {
-      const b = ev.target.closest('.xs-op'); if (!b || s.pred != null) return;
-      s = { ...s, pred: +b.dataset.k }; xpTick(); XS.pop(); api.set(s); pinta(); suelta();
-    };
-    pinta(); draw();
-    if (!pre || s.pred != null) suelta();   // de entrada se ve qué pasa con los valores que trae
-    return () => { B.para(); svg.onpointerdown = svg.onpointermove = svg.onpointerup = svg.onpointercancel = svg.onkeydown = null; };
-  };
-}
-;
-//#archivo js/explora-mapa.js
-// Explora · mapa de argumento (spec 2026-12-01-preicfes-mejoras-aprendizaje). Va después de explora-simula.js.
-// El texto se lee arriba, oración por oración, y abajo se arma su esqueleto: la tesis, las razones que la sostienen («porque»),
-// lo que diría quien no está de acuerdo («aunque») y la respuesta («pero»). Se toca una oración y luego su casilla, o se arrastra.
-//   { oraciones: [{ t, rol, nota }] }   rol: 'tesis' | 'razon' | 'objecion' | 'respuesta', o nada si no entra al mapa (el tema,
-//   un ejemplo, un adorno): esas llevan `nota`, que dice por qué no sostienen nada. Al llenar el mapa con algo fuera de sitio,
-//   esa casilla tiembla, se explica el error y la oración vuelve al texto.
-const XP_ROL = { tesis: ['Tesis', 'lo que se quiere que aceptes'], razon: ['Razón', 'porque'], objecion: ['Contraargumento', 'aunque'], respuesta: ['Respuesta', 'pero'] };
-const xpMapaNodos = p => Object.keys(XP_ROL).flatMap(r => p.oraciones.filter(o => o.rol === r).map(() => r));
-
-XP.mapa = {
-  ini: p => ({ n: xpMapaNodos(p).map(() => -1) }),
-  ok(s, p) {
-    const N = xpMapaNodos(p);
-    return new Set(s.n).size === N.length && N.every((r, i) => s.n[i] >= 0 && p.oraciones[s.n[i]].rol === r);
-  },
-  sol(p) {
-    const usadas = new Set();
-    return { n: xpMapaNodos(p).map(r => { const k = p.oraciones.findIndex((o, i) => o.rol === r && !usadas.has(i)); usadas.add(k); return k; }) };
-  },
-  lee: () => '',
-  dice(s, p) {
-    const f = s.n.filter(x => x < 0).length;
-    if (f === s.n.length) return 'Toca una oración y luego su casilla del mapa, o arrástrala hasta ella.';
-    if (f) return f === 1 ? 'Falta una casilla.' : `Faltan ${f} casillas.`;
-    return XP.mapa.ok(s, p) ? 'Lee el mapa de arriba abajo: así se sostiene la tesis.' : 'Algo quedó fuera de sitio.';
-  },
-  // Por qué la oración k no va en una casilla de rol r.
-  falla(p, k, r) {
-    const o = p.oraciones[k];
-    if (o.nota) return o.nota;
-    return { tesis: 'Esa es la tesis: lo que el texto quiere que aceptes. Va arriba.', razon: 'Esa responde «¿por qué?»: es una razón que sostiene la tesis.',
-      objecion: 'Eso es lo que diría quien no está de acuerdo: un contraargumento.', respuesta: 'Esa contesta al contraargumento: va después del «pero».' }[o.rol]
-      || `Esa oración no es ${XP_ROL[r][0].toLowerCase()}: no sostiene nada, solo acompaña.`;
-  },
-};
-
-XPD.mapa = (stage, p, s, api) => {
-  const N = xpMapaNodos(p), esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  let sel = null, malas = [], timer = 0, dedo = null, arrastro = false;
-  stage.innerHTML = `<div class="xm"><p class="xm-texto">${p.oraciones.map((o, k) => `<button type="button" class="xm-o" data-o="${k}"><b>${k + 1}</b>${esc(o.t)}</button>`).join(' ')}</p>
-    <div class="xm-mapa">${N.map((r, i) => `<div class="xm-rama r-${r}">${r === 'tesis' ? '' : `<i>${XP_ROL[r][1]}</i>`}<button type="button" class="xm-nodo" data-n="${i}"><span class="xm-rol">${XP_ROL[r][0]}</span><span class="xm-en"></span></button></div>`).join('')}</div></div>`;
-  const root = stage.firstChild;
-  // En el celular el mapa puede quedar más abajo que la pantalla: lo que sigue se trae a la vista.
-  const mira = q => root.querySelector(q)?.scrollIntoView?.({ block: 'nearest', behavior: xpStill() ? 'auto' : 'smooth' });
-  function pinta() {
-    root.querySelectorAll('.xm-o').forEach(b => { const k = +b.dataset.o; b.classList.toggle('usada', s.n.includes(k)); b.classList.toggle('sel', sel === k); b.setAttribute('aria-pressed', sel === k); });
-    root.querySelectorAll('.xm-nodo').forEach(b => {
-      const i = +b.dataset.n, k = s.n[i];
-      b.classList.toggle('llena', k >= 0); b.classList.toggle('mal', malas.includes(i));
-      b.lastElementChild.innerHTML = k >= 0 ? `<b>${k + 1}</b>${esc(p.oraciones[k].t)}` : '';
-      b.setAttribute('aria-label', `${XP_ROL[N[i]][0]}: ${k >= 0 ? p.oraciones[k].t : 'vacía'}`);
-    });
-    root.classList.toggle('lleva', sel != null);
-  }
-  // Lo que quedó fuera de sitio sigue a la vista, con su explicación, hasta el siguiente toque; entonces vuelve al texto.
-  const marca = () => { malas = N.map((r, j) => (s.n[j] >= 0 && p.oraciones[s.n[j]].rol === r ? -1 : j)).filter(j => j >= 0); api.nota(XP.mapa.falla(p, s.n[malas[0]], N[malas[0]])); };
-  const devuelve = () => { if (!malas.length) return; s = { n: s.n.map((x, j) => (malas.includes(j) ? -1 : x)) }; malas = []; api.nota(''); api.set(s); };
-  function pon(k, i) {
-    devuelve();
-    const n = s.n.map(x => (x === k ? -1 : x));
-    if (i >= 0) n[i] = k;
-    sel = null; s = { n }; xpTick(); XS.pop(); api.nota(''); api.set(s); pinta();
-    if (n.includes(-1)) mira('.xm-o:not(.usada)');
-    if (!n.includes(-1) && !XP.mapa.ok(s, p)) {
-      XS.nope(); marca(); pinta();
-      root.closest('.xp-step')?.querySelector('.xp-nota')?.scrollIntoView?.({ block: 'nearest' });   // la explicación del error, a la vista
-    }
-  }
-  root.onclick = e => {
-    if (arrastro) { arrastro = false; return; }
-    const o = e.target.closest('.xm-o'), nodo = e.target.closest('.xm-nodo');
-    if (o) { const k = +o.dataset.o; if (malas.length) { devuelve(); pinta(); } if (s.n.includes(k)) return pon(k, -1); sel = sel === k ? null : k; XS.tick(2); pinta(); if (sel != null) mira('.xm-nodo:not(.llena)'); return; }
-    if (!nodo) return;
-    const i = +nodo.dataset.n;
-    if (sel != null) pon(sel, i); else if (malas.length) { devuelve(); pinta(); } else if (s.n[i] >= 0) pon(s.n[i], -1);
-  };
-  // Arrastrar una oración hasta su casilla.
-  root.onpointerdown = e => { const b = e.target.closest('.xm-o'); if (!b || dedo || s.n.includes(+b.dataset.o)) return; dedo = { id: e.pointerId, k: +b.dataset.o, b, x: e.clientX, y: e.clientY, g: null }; };
-  const mueve = e => {
-    if (!dedo || e.pointerId !== dedo.id) return;
-    if (!dedo.g) {
-      if (Math.hypot(e.clientX - dedo.x, e.clientY - dedo.y) < 8) return;
-      dedo.g = document.createElement('div'); dedo.g.className = 'xm-fantasma'; dedo.g.textContent = `${dedo.k + 1} · ${p.oraciones[dedo.k].t}`;
-      document.body.appendChild(dedo.g); dedo.b.classList.add('sel');
-    }
-    e.preventDefault();
-    dedo.g.style.left = `${e.clientX / zk()}px`; dedo.g.style.top = `${e.clientY / zk()}px`;   // píxeles de la interfaz (zoom en computador)
-    const q = document.elementFromPoint(e.clientX, e.clientY)?.closest('.xm-nodo');
-    root.querySelectorAll('.sobre').forEach(x => x !== q && x.classList.remove('sobre'));
-    if (q && root.contains(q)) q.classList.add('sobre');
-    const st = root.closest('.xp-step'), r = st?.getBoundingClientRect();
-    if (r) { if (e.clientY < r.top + 46) st.scrollTop -= 8; else if (e.clientY > r.bottom - 46) st.scrollTop += 8; }
-  };
-  const deja = e => {
-    if (!dedo || e.pointerId !== dedo.id) return;
-    const d = dedo; dedo = null;
-    root.querySelectorAll('.sobre').forEach(x => x.classList.remove('sobre'));
-    if (!d.g) return;
-    d.g.remove(); arrastro = true; setTimeout(() => { arrastro = false; }, 60);
-    const q = e.type === 'pointercancel' ? null : document.elementFromPoint(e.clientX, e.clientY)?.closest('.xm-nodo');
-    if (q && root.contains(q)) pon(d.k, +q.dataset.n); else pinta();
-  };
-  window.addEventListener('pointermove', mueve, { passive: false }); window.addEventListener('pointerup', deja); window.addEventListener('pointercancel', deja);
-  pinta();
-  if (!s.n.includes(-1) && !XP.mapa.ok(s, p)) setTimeout(() => { marca(); pinta(); }, 0);   // se volvió a un mapa lleno y equivocado: se explica otra vez
-  return () => { clearTimeout(timer); dedo?.g?.remove(); window.removeEventListener('pointermove', mueve); window.removeEventListener('pointerup', deja); window.removeEventListener('pointercancel', deja); };
-};

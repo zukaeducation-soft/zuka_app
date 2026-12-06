@@ -43,24 +43,37 @@ test('la ruta sigue: la base empieza desde cero y Lo que Dice el Texto recuerda 
   assert.equal(EXPLORA['icf-lc-literal-1'].amplia.conecta, 'icf-lc-bases-4');
 });
 
-test('cada lección trabaja su propio texto y la evaluación otro, con tres preguntas A–D por lección', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id);
+// Rehecho con la spec 2026-12-05-lectura-creativa: cada lección presenta su texto en su forma y lo trabaja con siete juegos lc-;
+// la evaluación conserva una pregunta A–D por lección sobre otro texto y suma dos juegos lc- sobre textos nuevos.
+test('cada lección trabaja su propio texto en su forma y la evaluación otro, con una A–D y dos juegos por lección', () => {
+  const textos = U.lessons.map(l => l.ex.find(e => e.params.doc?.forma === l.forma).params.doc.titulo);
   assert.equal(new Set(textos).size, 4, 'un texto por lección');
-  const ev = U.exam.items;
-  assert.equal(ev.length, 12);
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen'));
-  assert.ok(ev.every(it => !textos.includes(it.ex.params.doc.id)), 'la evaluación usa otro texto');
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  // Las respuestas no caen siempre en la misma letra.
-  for (let k = 0; k < 4; k++) assert.ok(ev.filter(it => it.ex.params.answer === k).length <= 4, `demasiadas respuestas en la ${'ABCD'[k]}`);
+  assert.equal(U.lessons.map(l => l.forma).join(), 'revista,divulgacion,receta,reportaje');
+  const ev = U.exam.items, delMundo = new Set(U.lessons.flatMap(l => todo(l).map(e => e.params.doc?.titulo)).filter(Boolean));
+  for (const id of IDS) {
+    const mias = ev.filter(it => it.lesson === id);
+    assert.equal(mias.filter(it => it.ex.game === 'pregunta-examen').length, 1, `${id}: una A–D`);
+    assert.equal(mias.filter(it => /^lc-/.test(it.ex.game)).length, 2, `${id}: dos juegos lc-`);
+    mias.filter(it => /^lc-/.test(it.ex.game)).forEach(it => assert.ok(!delMundo.has(it.ex.params.doc?.titulo), `${id}: la evaluación repite un texto de la lección`));
+  }
+  assert.ok(ev.filter(it => it.ex.game === 'pregunta-examen').every(it => it.ex.params.doc.id === 'icf-lancha'), 'las A–D van sobre otro texto');
 });
 
 test('los ejercicios de cada lección usan juegos distintos y piden lo que enseña su explicación', () => {
-  const pide = { 'icf-lc-bases-1': ['subraya-tesis', 'talla-idea', 'arma-titulo'], 'icf-lc-bases-2': ['cambia-palabra', 'tira-referente', 'pista-tipo'],
-    'icf-lc-bases-3': ['bisagras', 'genero-o-cita', 'pinta-tipos'], 'icf-lc-bases-4': ['mapa-margen', 'donde-mirar', 'sella-parrafo'] };
+  const pide = { 'icf-lc-bases-1': ['lc-ritmo', 'lc-titular', 'lc-tijera', 'lc-detective'], 'icf-lc-bases-2': ['lc-ritmo', 'lc-lupa', 'lc-voces', 'lc-esquema'],
+    'icf-lc-bases-3': ['lc-ritmo', 'lc-puente', 'lc-lupa', 'lc-ordena'], 'icf-lc-bases-4': ['lc-ritmo', 'lc-esquema', 'lc-tijera', 'lc-detective'] };
   for (const l of U.lessons) {
     const g = todo(l).map(e => e.game);
-    assert.equal(new Set(g).size, 8, l.id);
+    assert.equal(new Set(g).size, g.length, l.id);
+    assert.ok(g.length >= 7, l.id);
     for (const x of pide[l.id]) assert.ok(g.includes(x), `${l.id}: falta ${x}`);
   }
+});
+
+test('«Leer rápido sin perderte»: capítulo de icf-lc-bases-1 con una explicación que corre sola y «Tu turno»', () => {
+  const L = EXPLORA['icf-lc-bases-1'], k = L.caps.indexOf('Leer rápido sin perderte');
+  assert.ok(k > 0, 'falta el capítulo');
+  const pasos = L.pasos.filter(p => p.cap === k);
+  assert.ok(pasos.some(p => p.tipo === 'muestra'), 'sin explicación');
+  assert.ok(pasos.filter(p => p.tipo !== 'muestra').length >= 2, 'sin «Tu turno»');
 });

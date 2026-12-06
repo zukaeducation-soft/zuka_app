@@ -51,43 +51,44 @@ test('la ruta sigue: la base recuerda Cómo se Arma un Texto y Tesis recuerda he
   assert.equal(EXPLORA['icf-lc-argumento-1'].amplia.conecta, 'icf-lc-inferir-3');
 });
 
-test('cada lección trabaja su propio texto con ocho juegos que piden lo que enseña', () => {
-  const pide = { 'icf-lc-inferir-1': ['suma-pistas', 'dice-deduce', 'ajusta-alcance'], 'icf-lc-inferir-2': ['portadas', 'cambia-tipo', 'mapa-margen'],
-    'icf-lc-inferir-3': ['quita-opinion', 'genero-o-cita', 'pinta-voces'] };
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id);
+// Desde la spec 2026-12-05-lectura-creativa cada lección tiene su forma (cómic de misterio, afiche, foro), siete juegos distintos con
+// «Lee a tu ritmo» (los revisa también tests/lc-viva.test.js) y la evaluación, por lección, una A–D y dos juegos lc-.
+test('cada lección trabaja su propio texto, en su forma, con siete juegos que piden lo que enseña', () => {
+  const pide = { 'icf-lc-inferir-1': ['lc-vineta', 'lc-evidencia', 'lc-detective'], 'icf-lc-inferir-2': ['portadas', 'lc-titular', 'lc-esquema'],
+    'icf-lc-inferir-3': ['quita-opinion', 'lc-voces', 'lc-balanza'] };
+  const textos = U.lessons.map(l => l.ex.find(e => e.params.doc?.forma === l.forma).params.doc.titulo);
   assert.equal(new Set(textos).size, 3);
   for (const l of U.lessons) {
     const g = todo(l).map(e => e.game);
-    assert.equal(new Set(g).size, 8, l.id);
+    assert.equal(new Set(g).size, 7, l.id);
     for (const x of pide[l.id]) assert.ok(g.includes(x), `${l.id}: falta ${x}`);
   }
   // El cierre no es siempre el mismo juego.
   assert.equal(new Set(U.lessons.map(l => l.ex.at(-1).game)).size, 3);
 });
 
-test('juegos nuevos: puros, con guía y sin acertar con las fichas que sobran o con las palabras que son hechos', () => {
+test('quita-opinion: puro, con guía, y sin acertar con las palabras que son hechos', () => {
   const usos = [...U.lessons.flatMap(todo), ...retos().flatMap(r => r.steps.map(s => s.ex))];
-  for (const n of ['suma-pistas', 'quita-opinion']) {
-    const e = usos.find(x => x.game === n), g = GAMES[n], p = e.params, s = g.solve(p);
-    assert.ok(GUIDES[n], `${n} sin guía`);
-    assert.equal(g.grade(s, p).ok, true, n); assert.equal(g.grade(g.ini(p), p).ok, false, n);
-  }
-  const S = usos.find(x => x.game === 'suma-pistas').params;
-  assert.equal(S.va.filter(v => v === 0).length, 2, 'dos pistas');
-  assert.equal(S.va.filter(v => v === 1).length, 1, 'una deducción');
-  assert.ok(S.va.filter(v => v == null).length >= 2, 'sobran fichas');
-  const Q = usos.find(x => x.game === 'quita-opinion').params, g = GAMES['quita-opinion'];
-  const resto = g.grade(g.solve(Q), Q).solution;
-  for (const i of Q.va) assert.ok(!resto.includes(Q.texto.split('|')[i]), 'la opinión se va');
+  const n = 'quita-opinion', e = usos.find(x => x.game === n), g = GAMES[n], p = e.params, s = g.solve(p);
+  assert.ok(GUIDES[n], `${n} sin guía`);
+  assert.equal(g.grade(s, p).ok, true, n); assert.equal(g.grade(g.ini(p), p).ok, false, n);
+  const resto = g.grade(s, p).solution;
+  for (const i of p.va) assert.ok(!resto.includes(p.texto.split('|')[i]), 'la opinión se va');
   assert.ok(!/ {2}| ,| \./.test(resto), `la oración queda limpia: ${resto}`);
 });
 
-test('la evaluación usa otro texto, con tres preguntas A–D por lección y las letras repartidas', () => {
-  const textos = U.lessons.map(l => l.ex[0].params.doc.id), ev = U.exam.items;
+test('la evaluación usa otro texto: por lección una pregunta A–D y dos juegos lc-, con las letras repartidas', () => {
+  const ev = U.exam.items, docs = U.lessons.flatMap(l => l.ex.map(e => e.params.doc?.titulo || e.params.doc?.title)).filter(Boolean);
   assert.equal(ev.length, 9);
-  assert.ok(ev.every(it => it.ex.game === 'pregunta-examen' && !textos.includes(it.ex.params.doc.id)));
-  for (const id of IDS) assert.equal(ev.filter(it => it.lesson === id).length, 3, id);
-  for (let k = 0; k < 4; k++) { const n = ev.filter(it => it.ex.params.answer === k).length; assert.ok(n >= 1 && n <= 3, `letra ${'ABCD'[k]}: ${n}`); }
+  for (const id of IDS) {
+    const suyas = ev.filter(it => it.lesson === id);
+    assert.equal(suyas.length, 3, id);
+    assert.equal(suyas.filter(it => it.ex.game === 'pregunta-examen').length, 1, id);
+    assert.equal(suyas.filter(it => /^lc-/.test(it.ex.game) && it.ex.game !== 'lc-ritmo').length, 2, id);
+  }
+  assert.ok(ev.every(it => !docs.includes(it.ex.params.doc?.titulo || it.ex.params.doc?.title)), 'otro texto');
+  const letras = ev.filter(it => it.ex.game === 'pregunta-examen').map(it => it.ex.params.answer);
+  assert.equal(new Set(letras).size, 3, letras.join());
 });
 
 test('el gimnasio tiene un reto de Fuerza y uno de Élite con textos cortos nuevos', () => {

@@ -3150,6 +3150,16 @@ if (CARGA.P && typeof S !== 'undefined') {
 //#convertido js/gimnasio-icf-en-vocabulario.js
 //#convertido js/gimnasio-icf-en-largo.js
 //#convertido js/gimnasio-icf-en-inferencia.js
+//#convertido js/gimnasio-icf-lc-bases.js
+//#convertido js/gimnasio-icf-lc-literal.js
+//#convertido js/gimnasio-icf-lc-estructura.js
+//#convertido js/gimnasio-icf-lc-inferir.js
+//#convertido js/gimnasio-icf-lc-discontinuo.js
+//#convertido js/gimnasio-icf-lc-literario.js
+//#convertido js/gimnasio-icf-lc-argumento.js
+//#convertido js/gimnasio-icf-lc-evalua.js
+//#convertido js/gimnasio-icf-lc-filosofico.js
+//#convertido js/gimnasio-icf-lc-comparar.js
 //#convertido js/gimnasio-gva-1.js
 //#convertido js/gimnasio-gva-2.js
 //#convertido js/gimnasio-gva-3.js

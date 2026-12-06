@@ -95,6 +95,8 @@ test('cada lección tiene su explicación y sus ejercicios dibujados: 8 distinto
     const ex = [...l.ex.filter(e => !ZONA.includes(e.game)), ...l.gym, ...l.ex.filter(e => ZONA.includes(e.game)), ...l.simu];
     // Inglés como app de idiomas (spec 2026-12-05-ingles-idiomas): sus ejercicios los revisa tests/en-idioma.test.js.
     if (ex.every(e => /^en-/.test(e.game) || e.game === 'opcion-examen')) continue;
+    // Lectura con su forma (spec 2026-12-05-lectura-creativa): sus ejercicios lc- los revisa tests/lc-viva.test.js.
+    if (l.forma) continue;
     const games = ex.map(e => e.game), diez = DIEZ.includes(u.block), base = diez ? ex.slice(0, -3) : ex;
     assert.equal(new Set(games).size, games.length, `${l.id}: juego repetido (${games})`);
     if (diez) { assert.equal(games.slice(-3).join(), ZONA.join(), l.id); assert.ok(games.length >= 9 && games.length <= 11, l.id); } else assert.equal(games.length, 8, l.id);
@@ -171,7 +173,7 @@ test('gimnasio: cada mundo hecho tiene un reto de Fuerza y uno de Élite, con es
   }
   for (const r of R) r.steps.forEach((s, i) => {
     const id = `${r.id} paso ${i + 1}`, g = GAMES[s.ex.game], p = s.ex.params;
-    if (/^en-/.test(s.ex.game)) return; // los juegos de idioma de Inglés se revisan en tests/en-idioma.test.js
+    if (/^(en|lc)-/.test(s.ex.game)) return; // idioma: tests/en-idioma.test.js; lectura con su forma: tests/lc-viva.test.js
     assert.equal(g?.xp, true, id); assert.equal(g.grade(g.solve(p), p).ok, true, id); assert.equal(g.grade(g.ini(p), p).ok, false, id);
     assert.ok(!L.has(s.ex.game + J(p)), `${id} repite un ejercicio`);
     revisa(id, s.ex);
@@ -228,7 +230,8 @@ test('evaluaciones: un juego de cada clase por lección en los mundos de diez; p
       const r = it.ex.params.rounds;
       if (Array.isArray(r)) assert.equal(r.length, 1, `${u.world}: ${it.ex.game}`);
       // Inglés: además de la A–D, ejercicios de idioma (los revisa tests/en-idioma.test.js).
-      if (!diez && !(u.block === 'ingles' && /^en-/.test(it.ex.game))) {
+      // Lectura con su forma: además de la A–D, juegos lc- sobre otros textos (los revisa tests/lc-viva.test.js).
+      if (!diez && !(u.block === 'ingles' && /^en-/.test(it.ex.game)) && !/^lc-/.test(it.ex.game)) {
         assert.equal(it.ex.game, 'pregunta-examen', u.world);
         for (const d of docsOf(it.ex.params)) assert.ok(!lessonDocs.has(d.id), `${u.world}: la evaluación repite ${d.id}`);
       }

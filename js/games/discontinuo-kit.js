@@ -216,5 +216,7 @@ const DIB = (() => {
   // De la luz de un ejercicio, las partes dibujadas del párrafo n.
   const deLuz = (luz, n) => (luz || []).filter(l => l[0] === n && l[1][0] === '#').map(l => l[1].slice(1));
 
-  return { TIPOS, ESCENAS, pieza, marcas, deLuz };
+  // Piezas sueltas para otros kits (los cómics de js/games/lc-kit.js): personas, robot y algunos objetos, con tonos de piel y pelo.
+  const PIELES = [PIEL, '#c68a5e', '#8d6a58'], PELOS = ['#4a3222', '#1f1a17', '#7a5230', '#c9ccd6', '#b4532f'];
+  return { TIPOS, ESCENAS, pieza, marcas, deLuz, persona, robot, cabeza, gato, PIELES, PELOS, svg };
 })();

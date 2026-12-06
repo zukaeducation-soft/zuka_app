@@ -18,7 +18,9 @@ const todo = l => [...l.ex, ...(l.gym || []), ...(l.simu || [])];
 const EJ = [...U.lessons.flatMap(l => todo(l).map(e => [l.id, e])), ...U.exam.items.map(it => [`examen ${it.lesson}`, it.ex]),
   ...get(ctx, 'GYM_RETOS').filter(r => /^gym-i-disco-/.test(r.id)).flatMap(r => r.steps.map(s => [r.id, s.ex]))];
 const DOCS = new Map(EJ.filter(([, e]) => e.params.doc?.paras).map(([, e]) => [e.params.doc.id, e.params.doc]));
-const IDS = ['icf-ducha', 'icf-robot', 'icf-mercado', 'icf-cartel', 'gym-icf-nevera', 'gym-icf-tira'];
+// Desde la spec 2026-12-05-lectura-creativa el gimnasio del mundo usa los juegos lc- (js/gimnasio-icf-lc-discontinuo.js) y cada
+// lección conserva un juego viejo sobre su texto dibujado: quedan los cuatro textos del mundo.
+const IDS = ['icf-ducha', 'icf-robot', 'icf-mercado', 'icf-cartel'];
 const plano = s => String(s).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
 const cuenta = (h, t) => h.split(t).length - 1;
 const roto = h => /undefined|NaN|\[object|(?:width|height|r)="-/.test(h);
@@ -91,7 +93,6 @@ test('lo que se pregunta se ve en el dibujo', () => {
   assert.match(h('icf-mercado', 5), /data-m="verde"/);
   assert.deepEqual(DOCS.get('icf-cartel').piezas.map(z => z.t).join(), 'cartel,tabla,carta,carta,linea,notita');
   assert.match(h('icf-cartel', 4), /dib-carta azul/);
-  assert.match(h('gym-icf-tira', 2), /data-m="tapa"/);
 });
 
 test('lo que se enciende y las frases que se cambian caben en un letrero o son una parte dibujada', () => {
@@ -107,7 +108,7 @@ test('lo que se enciende y las frases que se cambian caben en un letrero o son u
     }
     for (const [k, a, w, b] of p.frases || []) assert.ok(d.piezas[k - 1].f.some(f => f.includes(a + w + b)), `${id}: «${a}${w}${b}»`);
   }
-  assert.ok(n >= 25, `${n} luces`);
+  assert.ok(n >= 5, `${n} luces`); // con los juegos lc- quedan las luces de «mapa-margen»
 });
 
 test('la hoja dibuja las piezas: letreros como oraciones, luz encendida y trozos que se tocan', () => {
@@ -225,9 +226,6 @@ test('pistas y letreros dicen lo que se ve', () => {
   // en la viñeta en blanco y negro lo que se enciende y lo que se toca conserva su color
   assert.match(CSS(), /\.dib-vineta\.bn \.dib-art, \.dib-vineta\.bn \.dib-cartela \{[^}]*grayscale\(1\)/);
   assert.doesNotMatch(CSS(), /\.dib-vineta\.bn \{[^}]*filter/);
-  // los dos consumos que se comparan se escriben igual
-  const filas = DOCS.get('gym-icf-nevera').piezas[1].f;
-  assert.ok(filas.includes('Consumo al mes (kilovatios): 40') && filas.includes('Modelo anterior: 65'), filas.join());
 });
 
 test('las letras de los dibujos no bajan de 12 px', () => {
