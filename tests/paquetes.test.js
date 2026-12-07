@@ -250,13 +250,15 @@ test('el arranque pesa la sexta parte que antes (9.75 MB): sin juegos, sin expli
   // 2026-11-30: de 6053 a 1555 KB al sacar el contenido de los cursos, los retos y los simulacros. Un mundo nuevo suma
   // al arranque solo su esqueleto (3 a 8 KB): si esto falla, algo con contenido volvió a quedarse en el arranque.
   // 2026-12-04: tope de 1750 a 1800 KB por interfaz (figuras de los componentes del Preicfes y su pantalla), no por contenido.
-  assert.ok(KB(lista.arranque) < 1800, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
+  // 2026-12-07: tope de 1800 a 1900 KB: entran dos cursos nuevos (Álgebra Lineal y Cálculo Integral) con su esqueleto y 10 láminas.
+  assert.ok(KB(lista.arranque) < 1900, `el arranque pesa ${KB(lista.arranque).toFixed(0)} KB`);
   const dentro = lista.arranque.flatMap(dentroDe);
   assert.deepEqual(dentro.filter(f => f.startsWith('js/games/') || /^js\/explora/.test(f)).sort(), [...EN_ARRANQUE].sort());
   assert.deepEqual(dentro.filter(f => f.startsWith('js/courses/') || f === 'js/data.js' || /^js\/alg-practica/.test(f)), ['js/courses/preicfes-base.js'], 'el contenido de los cursos va en sus paquetes de datos');
   assert.deepEqual(P.arranque.filter(f => /^js\/(gimnasio-|simulacro-icf-)/.test(f)), [], 'los retos y los simulacros van con su curso');
   const esq = P.esqueletos.reduce((n, e) => n + e.txt.length, 0);
-  assert.ok(esq < 480 * 1024, `los esqueletos pesan ${(esq / 1024).toFixed(0)} KB`);
+  // 2026-12-07: de 480 a 540 KB por los esqueletos de Álgebra Lineal (37 lecciones) y Cálculo Integral.
+  assert.ok(esq < 540 * 1024, `los esqueletos pesan ${(esq / 1024).toFixed(0)} KB`);
   assert.ok(KB(JUEGOS) > 2500 && KB(DATOS) > 2500, 'casi no quedó nada diferido');
 });
 
@@ -267,9 +269,9 @@ test('hay un paquete de juegos por curso y uno común, y uno de datos por curso;
   // El contenido de un curso se baja una vez, al abrirlo. Si un curso llega al tope, partir sus datos por componente.
   for (const f of DATOS) assert.ok(archivos[f].length < 3072 * 1024, `${f}: ${(archivos[f].length / 1024).toFixed(0)} KB`);
   assert.ok(KB(COMUN) < KB(JUEGOS) / 3, 'casi todo cayó en el común: el reparto por curso no está sirviendo');
-  // Los cursos pequeños que define data.js comparten un paquete de datos.
-  assert.equal(lista.datos.fis, lista.datos.lin);
+  // Los cursos pequeños que define data.js comparten un paquete de datos; Álgebra Lineal (2026-12-07) ya tiene el suyo.
   assert.match(lista.datos.fis, /zuka-d-otros\./);
+  assert.match(lista.datos.lin, /zuka-d-lin\./);
 });
 
 test('un archivo de datos, de retos o de juegos que falle al cargarse en Node detiene la herramienta', () => {
@@ -325,7 +327,8 @@ test('el arranque solo carga sin errores, con los mismos cursos en el mismo orde
 });
 
 test('el esqueleto es el curso completo sin enunciados: mismas unidades, lecciones, videos, y de cada ejercicio su tipo y su juego', () => {
-  const resumen = `JSON.stringify(COURSES.map(c => ({ ...c, practica: c.practica && Object.entries(c.practica).map(([k, l]) => k + l.map(x => x.m + x.r).join()), units: c.units.map(u => ({ ...u,
+  const resumen = `JSON.stringify(COURSES.map(c => ({ ...c, practica: c.practica && Object.entries(c.practica).map(([k, l]) => k + l.map(x => x.m + x.r).join()),
+    pruebas: c.pruebas && c.pruebas.map(P => [P.id, P.tipo, P.n, P.title, P.minutes, P.lessons.join(), P.items.map(i => i.lesson + ':' + i.ex.type + ':' + (i.ex.game || '')).join()].join('|')), units: c.units.map(u => ({ ...u,
     lessons: u.lessons.map(l => ({ id: l.id, title: l.title, n: l.ex.length, ex: l.ex.map(e => e.type + ':' + (e.game || '')).join(), bunny: [l.clip, ...(l.more || [])].map(k => k && (k.bunny || '') + '|' + (k.duration ?? '') + '|' + (k.after ?? '') + '|' + (k.scenes || []).reduce((s, x) => s + x.d, 0)).join() })),
     exam: u.exam && { id: u.exam.id, title: u.exam.title, minutes: u.exam.minutes, items: u.exam.items.map(i => i.lesson + ':' + i.ex.type + ':' + (i.ex.game || '')) },
     boss: u.boss && { id: u.boss.id, title: u.boss.title, n: u.boss.ex.length },

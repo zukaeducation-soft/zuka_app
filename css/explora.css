@@ -2776,3 +2776,12 @@
     var(--card);
 }
 /* fin del mundo cn-cts */
+
+/* ── Álgebra Lineal: piezas del kit LK (js/games/lin-kit.js) ── */
+.xd .xf.fAi { fill: var(--c-ink); stroke: var(--c-ink); }
+.xd .xf.fO { fill: var(--ok); stroke: var(--ok); }
+.xd .xf.fh { fill: color-mix(in srgb, var(--c-ink) 13%, transparent); stroke: none; }
+.xd .xf.fhg { fill: color-mix(in srgb, var(--gold) 16%, transparent); stroke: none; }
+.xd .xf.fho { fill: color-mix(in srgb, var(--ok) 16%, transparent); stroke: none; }
+.xd .xl.lk-cb { stroke: var(--ink); stroke-width: 1.7; }
+.xd .xl.gv { stroke-width: 2.6; }

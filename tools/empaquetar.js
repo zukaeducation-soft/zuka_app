@@ -49,6 +49,8 @@ const DATOS = [
   ['calc', /^js\/courses\/calculo/],
   ['geo', /^js\/courses\/(geometria|vectorial)/],
   ['euc', /^js\/courses\/euclidiana/],
+  ['int', /^js\/courses\/integral/],
+  ['lin', /^js\/courses\/lineal/],
   ['preuda', /^js\/courses\/preuda/],
   ['preicfes', /^js\/(courses\/preicfes|diagnostico-icf-)/],   // con las preguntas del diagnóstico de entrada
 ];

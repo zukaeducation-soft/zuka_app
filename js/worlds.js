@@ -277,6 +277,68 @@ const WORLDS = (() => {
       ${[48, 56, 64, 72, 80, 88, 96, 104].map(x => { const y = 66 - (14 + 30 * Math.sin((x + 4 - 44) / 72 * Math.PI)); return F(`M${x} 66V${r2(y)}H${x + 8}V66Z`, TEAL, .25) + L(`M${x} 66V${r2(y)}H${x + 8}V66`, TEAL, .7); }).join('')}
       ${L(fn(x => 66 - (14 + 30 * Math.sin((x - 44) / 72 * Math.PI)), 44, 116), INK, 1.5)}
       ${T(48, 74, 'a', INK, 5.5)}${T(112, 74, 'b', INK, 5.5)}${T(28, 40, '∫', INK, 18)}`) },
+    // La función área: lo acumulado desde a hasta x crece al ritmo de la altura f(x).
+    'int-tfc': { name: 'El Teorema Fundamental', art: plate('int-tfc', TEAL, `
+      ${axes(44, 66, 36, 140, 8, 72)}
+      ${F(`M48 66${fn(x => 66 - (18 + 22 * Math.sin((x - 44) / 30)), 48, 96).replace(/^M/, 'L')}L96 66Z`, TEAL, .25)}
+      ${L(fn(x => 66 - (18 + 22 * Math.sin((x - 44) / 30)), 44, 118), INK, 1.5)}
+      ${L(`M96 66V${r2(66 - (18 + 22 * Math.sin(52 / 30)))}`, TEAL, 1.4)}
+      ${T(48, 74, 'a', INK, 5.5)}${T(96, 74, 'x', TEAL, 5.5)}${T(70, 58, 'A(x)', INK, 5.5)}${T(128, 22, "A′ = f", TEAL, 6.5)}`) },
+
+    // Partes: el rectángulo uv partido por la curva en ∫v du y ∫u dv.
+    'int-tecnicas': { name: 'Técnicas de Integración', art: plate('int-tecnicas', TEAL, `
+      ${axes(44, 68, 40, 124, 10, 72)}
+      ${F(`M52 68${fn(x => 68 - 6 - 46 * ((x - 52) / 56) ** 1.6, 52, 108).replace(/^M/, 'L')}L108 68Z`, TEAL, .25)}
+      ${F(`M44 62${fn(x => 68 - 6 - 46 * ((x - 52) / 56) ** 1.6, 52, 108).replace(/^M/, 'L')}L44 16Z`, INK, .1)}
+      ${L(fn(x => 68 - 6 - 46 * ((x - 52) / 56) ** 1.6, 52, 108), INK, 1.5)}
+      ${Ld('M108 68V16H44')}
+      ${T(84, 60, '∫v du', TEAL, 5.5)}${T(62, 28, '∫u dv', INK, 5.5)}${T(130, 14, 'uv', TEAL, 7)}`) },
+    // Impropias: el área que se alarga sin fin bajo 1/x² y se queda finita.
+    'int-impropias': { name: 'Integrales Impropias', art: plate('int-impropias', TEAL, `
+      ${axes(40, 66, 36, 150, 6, 70)}
+      ${F(`M54 66${fn(x => 66 - 30000 / ((x - 26) ** 2), 54, 150).replace(/^M/, 'L')}L150 66Z`, TEAL, .25)}
+      ${L(fn(x => 66 - 30000 / ((x - 26) ** 2), 50, 150), INK, 1.5)}
+      ${Ld('M54 66V12')}${A(118, 56, 146, 56, TEAL, 1)}
+      ${T(54, 74, '1', INK, 5.5)}${T(130, 50, '→ ∞', TEAL, 6)}${T(96, 26, 'área finita', INK, 6)}`) },
+    // Volúmenes: la curva gira alrededor del eje y deja discos.
+    'int-volumen': { name: 'Áreas y Sólidos', art: plate('int-volumen', TEAL, `
+      ${Ld('M34 42H136')}
+      ${L(fn(x => 42 - (6 + 22 * Math.sqrt((x - 44) / 72)), 44, 116), INK, 1.5)}
+      ${L(fn(x => 42 + (6 + 22 * Math.sqrt((x - 44) / 72)), 44, 116), INK, 1.1)}
+      ${[56, 72, 88, 104].map(x => { const r = 6 + 22 * Math.sqrt((x - 44) / 72); return `<ellipse cx="${x}" cy="42" rx="${r2(r * .28)}" ry="${r2(r)}" stroke="${TEAL}" stroke-width="1" fill="${TEAL}" fill-opacity=".14"/>`; }).join('')}
+      ${A(128, 22, 128, 32, TEAL, .9)}${T(130, 16, 'πR²', TEAL, 6.5)}${T(80, 74, 'V = ∫ A(x) dx', INK, 6)}`) },
+    // Polares: una rosa de tres pétalos y un sector de ángulo dθ.
+    'int-curvas': { name: 'Paramétricas y Polares', art: plate('int-curvas', TEAL, `
+      ${Ld('M40 42H120M80 6V78')}
+      ${L(par(t => [80 + 32 * Math.cos(3 * t) * Math.cos(t), 42 - 32 * Math.cos(3 * t) * Math.sin(t)], 0, Math.PI, 120), INK, 1.4)}
+      ${F(`M80 42L${r2(80 + 32 * Math.cos(.12))} ${r2(42 - 32 * Math.sin(.12) * Math.cos(.36))}L${r2(80 + 30 * Math.cos(.3) * Math.cos(.9))} ${r2(42 - 30 * Math.cos(.9) * Math.sin(.3))}Z`, TEAL, .35)}
+      ${T(132, 20, '½∫r² dθ', TEAL, 6.5)}${T(46, 74, 'r = cos 3θ', INK, 5.5, 'start')}`) },
+    // Física: un resorte que se estira y la fuerza kx que crece.
+    'int-fisica': { name: 'Trabajo, Presión y Masa', art: plate('int-fisica', TEAL, `
+      ${L('M40 20V44', INK, 1.2)}
+      ${L('M40 32' + Array.from({ length: 9 }, (_, i) => `L${44 + i * 5} ${i % 2 ? 26 : 38}`).join('') + 'L92 32', TEAL, 1.1)}
+      ${L('M92 24H104V40H92Z', INK, 1.2)}${A(104, 32, 120, 32, CORAL, 1.2)}${T(126, 30, 'F', CORAL, 6)}
+      ${axes(48, 70, 44, 124, 48, 72)}${F('M48 70L112 52V70Z', TEAL, .25)}${L('M48 70L112 52', INK, 1.3)}
+      ${T(80, 78, 'W = ∫ kx dx', INK, 5.5)}`) },
+    // Sucesiones: puntos aₙ que se acercan a su límite dentro de la banda.
+    'int-sucesiones': { name: 'Sucesiones', art: plate('int-sucesiones', TEAL, `
+      ${axes(40, 70, 36, 140, 8, 72)}
+      ${F('M40 30H136V38H40Z', TEAL, .14)}${Ld('M40 34H136', TEAL)}
+      ${Array.from({ length: 12 }, (_, i) => D(48 + i * 7.6, 34 + 26 * (i % 2 ? -1 : 1) * 0.72 ** i, 1.6, i > 5 ? TEAL : INK)).join('')}
+      ${T(142, 36, 'L', TEAL, 7)}${T(70, 18, 'aₙ → L', INK, 6)}`) },
+    // Series: la pila de sumas parciales que sube hacia 1 (½ + ¼ + ⅛ …).
+    'int-series': { name: 'Series y Convergencia', art: plate('int-series', TEAL, `
+      ${L('M44 70H116', INK, .8)}${Ld('M40 14H120', TEAL)}
+      ${[0, 1, 2, 3, 4, 5].map(i => { const y0 = 70 - 56 * (1 - .5 ** i), y1 = 70 - 56 * (1 - .5 ** (i + 1)); return F(`M${48 + i * 11} 70V${r2(y1)}H${56 + i * 11}V70Z`, TEAL, .16 + i * .05) + L(`M${48 + i * 11} ${r2(y0)}V${r2(y1)}H${56 + i * 11}`, INK, .9); }).join('')}
+      ${T(126, 16, '1', TEAL, 7)}${T(80, 8, 'Σ 1/2ⁿ', INK, 6)}`) },
+    // Taylor: polinomios que se pegan cada vez más a sen x cerca de 0.
+    'int-taylor': { name: 'Series de Taylor', art: plate('int-taylor', TEAL, `
+      ${axes(80, 42, 36, 124, 6, 78)}
+      ${L(fn(x => 42 - 24 * Math.sin((x - 80) / 14), 36, 124), INK, 1.6)}
+      ${L(fn(x => 42 - 24 * ((x - 80) / 14), 62, 98), TEAL, .9)}
+      ${L(fn(x => { const t = (x - 80) / 14; return 42 - 24 * (t - t ** 3 / 6); }, 48, 112), TEAL, .9)}
+      ${L(fn(x => { const t = (x - 80) / 14; return 42 - 24 * (t - t ** 3 / 6 + t ** 5 / 120); }, 40, 120), TEAL, 1.1)}
+      ${T(132, 16, 'Tₙ(x)', TEAL, 6.5)}${T(44, 74, 'sen x', INK, 5.5, 'start')}`) },
 
     // ---------- Álgebra lineal ----------
     lineal: { name: 'Transformaciones Lineales', art: plate('lineal', VIOLET, `
@@ -286,6 +348,49 @@ const WORLDS = (() => {
       ${F('M80 42L96 38L104 22L88 26Z', VIOLET, .28)}
       ${A(80, 42, 96, 38, INK, 1.5)}${A(80, 42, 88, 26, VIOLET, 1.5)}
       ${T(100, 46, 'T(e₁)', INK, 5.5, 'start')}${T(84, 20, 'T(e₂)', VIOLET, 5.5)}`) },
+
+    // Álgebra Lineal (spec 2026-12-07-curso-algebra-lineal): una lámina por mundo.
+    'lin-vectores': { name: 'Vectores en ℝⁿ', art: plate('lin-vectores', SKY, `
+      ${Ld('M30 66H130M50 6V76')}
+      ${Ld('M98 54L110 22', INK, .7)}${Ld('M62 34L110 22', INK, .7)}
+      ${A(50, 66, 98, 54, INK, 1.4)}${A(50, 66, 62, 34, INK, 1.4)}${A(50, 66, 110, 22, SKY, 1.6)}
+      ${T(98, 64, 'u', INK, 7)}${T(56, 30, 'v', INK, 7)}${T(116, 18, 'u + v', SKY, 6.5, 'start')}`) },
+    'lin-sistemas': { name: 'Sistemas Lineales', art: plate('lin-sistemas', SKY, `
+      ${L('M48 14H44V66H48M112 14H116V66H112', INK, 1)}${L('M98 16V64', INK, .6)}
+      ${[0, 1, 2].map(i => [0, 1, 2, 3].map(j => (j < i ? T(56 + j * 14, 28 + i * 16, '0', INK, 6) : j === i ? C(56 + j * 14, 26 + i * 16, 4, SKY, 1.1) + T(56 + j * 14, 28 + i * 16, '1', SKY, 6) : T(56 + j * 14, 28 + i * 16, '•', INK, 6))).join('') + T(106, 28 + i * 16, '•', INK, 6)).join('')}
+      ${L('M49 34H63V50H77V66', SKY, 1.1)}${T(80, 76, '[A | b]', INK, 5.5)}`) },
+    'lin-matrices': { name: 'Álgebra de Matrices', art: plate('lin-matrices', SKY, `
+      ${L('M38 22H35V58H38M66 22H69V58H66', INK, .9)}${L('M80 22H77V58H80M108 22H111V58H108', INK, .9)}
+      ${F('M37 26H67V36H37Z', SKY, .3)}${F('M86 24H96V56H86Z', SKY, .3)}
+      ${[0, 1, 2].map(i => [0, 1, 2].map(j => D(43 + j * 9, 31 + i * 11, 1.3, INK) + D(85 + j * 9, 29 + i * 11, 1.3, INK)).join('')).join('')}
+      ${T(73, 44, '·', INK, 9)}${L('M114 40H122', INK, .8)}${C(130, 40, 4.5, SKY, 1.1)}${D(130, 40, 2, SKY)}${T(91, 70, 'AB', INK, 6)}`) },
+    'lin-determinantes': { name: 'Determinantes', art: plate('lin-determinantes', SKY, `
+      ${F('M56 62L92 56L104 30L68 36Z', SKY, .18)}${F('M68 36L104 30L112 14L76 20Z', SKY, .3)}${F('M92 56L104 30L112 14L100 40Z', SKY, .12)}
+      ${L('M56 62L92 56L100 40L112 14L76 20L68 36Z', SKY, 1)}${L('M68 36L104 30L92 56M104 30L112 14', SKY, .7)}
+      ${Ld('M56 62L64 46L100 40M64 46L76 20', INK, .6)}
+      ${A(56, 62, 92, 56)}${A(56, 62, 68, 36)}${A(56, 62, 64, 46)}${T(40, 30, 'det', INK, 7)}`) },
+    'lin-espacios': { name: 'Espacios Vectoriales', art: plate('lin-espacios', SKY, `
+      ${F('M36 54L84 66L124 34L76 22Z', SKY, .2)}${L('M36 54L84 66L124 34L76 22Z', SKY, .9)}
+      ${Ld('M80 44V8', INK, .7)}${A(80, 44, 104, 48, INK, 1.3)}${A(80, 44, 92, 30, INK, 1.3)}${A(80, 44, 66, 56, SKY, 1.3)}
+      ${D(80, 44, 1.8, INK)}${T(118, 56, 'W', SKY, 8)}${T(58, 18, 'V', INK, 8)}`) },
+    'lin-bases': { name: 'Base y Dimensión', art: plate('lin-bases', SKY, `
+      ${[-2, -1, 0, 1, 2].map(k => L(`M${r2(80 + k * 16 - 24)} ${r2(40 + k * 4 + 30)}L${r2(80 + k * 16 + 24)} ${r2(40 + k * 4 - 30)}`, INK, .45) + L(`M${r2(80 - 40 + k * 8)} ${r2(40 - 10 - k * 15)}L${r2(80 + 40 + k * 8)} ${r2(40 + 10 - k * 15)}`, INK, .45)).join('')}
+      ${A(80, 40, 96, 44, SKY, 1.5)}${A(80, 40, 88, 25, SKY, 1.5)}${D(112, 33, 2.2, INK)}
+      ${Ld('M80 40L112 33', INK, .7)}${T(100, 52, 'b₁', SKY, 6)}${T(84, 21, 'b₂', SKY, 6)}${T(118, 30, '[x]_B', INK, 5.5, 'start')}`) },
+    'lin-propios': { name: 'Valores y Vectores Propios', art: plate('lin-propios', SKY, `
+      ${Ld('M36 66L124 14', SKY, .7)}${Ld('M40 22L120 58', INK, .5)}
+      ${A(80, 40, 120, 16.4, SKY, 1.6)}${A(80, 40, 96, 30.6, INK, 1.4)}
+      ${A(80, 40, 68, 22, INK, .9)}${A(80, 40, 58, 22, INK, .7)}
+      ${T(98, 38, 'v', INK, 7)}${T(124, 26, 'Av = λv', SKY, 6, 'start')}`) },
+    'lin-ortogonal': { name: 'Ortogonalidad', art: plate('lin-ortogonal', SKY, `
+      ${L('M34 62L128 30', INK, .9)}${A(50, 56.5, 98, 18)}${A(50, 56.5, 93, 41.8, SKY, 1.6)}
+      ${Ld('M98 18L93 41.8', INK, .8)}${L('M88.2 43.4L89.2 38.7L94 37', INK, .7)}
+      ${T(90, 14, 'v', INK, 7)}${T(84, 54, 'proy', SKY, 6)}${T(128, 24, 'W', INK, 7)}`) },
+    'lin-espectral': { name: 'Diagonalización Ortogonal', art: plate('lin-espectral', SKY, `
+      ${Ld('M38 64L122 16M58 10L102 70', INK, .6)}
+      ${L(par(t => [80 + 34 * Math.cos(t) * 0.866 - 14 * Math.sin(t) * 0.5, 40 - 34 * Math.cos(t) * 0.5 - 14 * Math.sin(t) * 0.866], 0, 2 * Math.PI, 64), SKY, 1.4)}
+      ${A(80, 40, 106, 25, SKY, 1.3)}${A(80, 40, 87, 52, SKY, 1.3)}
+      ${T(110, 22, 'q₁', SKY, 6, 'start')}${T(90, 62, 'q₂', SKY, 6, 'start')}${T(24, 72, 'xᵀAx', INK, 6, 'start')}`) },
 
     // ---------- Preuniversitario UdeA · Razonamiento lógico ----------
     'pu-cuentas': { name: 'Las Cuatro Cuentas', art: plate('pu-cuentas', TEAL, `

@@ -92,7 +92,7 @@ test('reglas de ui-ux-pro-max: contraste, toque, cifras y movimiento con fichas 
   // la tinta oscura de las fichas (#0b0d1a) se lee sobre el color de cada curso y de cada mundo
   const { loadScripts } = require('./load');
   const tintas = read('js/app.js').match(/const MUNDO_TINTAS = \[([^\]]+)\]/)[1].match(/#[0-9a-f]{6}/g);
-  const cursos = ['js/courses/algebra.js', 'js/courses/calculo.js', 'js/courses/euclidiana.js', 'js/courses/geometria.js', 'js/courses/preicfes.js', 'js/courses/preuda.js', 'js/courses/trig.js', 'js/curso-aritmetica.js', 'js/data.js']
+  const cursos = ['js/courses/algebra.js', 'js/courses/calculo.js', 'js/courses/euclidiana.js', 'js/courses/geometria.js', 'js/courses/preicfes.js', 'js/courses/preuda.js', 'js/courses/trig.js', 'js/curso-aritmetica.js', 'js/data.js', 'js/courses/integral-base.js', 'js/courses/lineal-base.js']
     .flatMap(f => [...read(f).matchAll(/id: '\w+', level: [^\n]*?color: '(#[0-9a-f]{6})'/g)].map(m => m[1]));
   assert.ok(cursos.length >= 11, `colores de curso: ${cursos.length}`);
   for (const c of [...tintas, ...cursos]) assert.ok(ratio('#0b0d1a', c) >= 4.5, `tinta oscura sobre ${c}: ${ratio('#0b0d1a', c).toFixed(2)}`);

@@ -10,7 +10,7 @@ const MOTOR = ['js/explora.js', 'js/explora-angulo.js', 'js/explora-numeros.js',
 const contenido = fs.readdirSync(path.join(ROOT, 'js')).filter(f => /^explora-.+\.js$/.test(f) && !MOTOR.includes(`js/${f}`)).map(f => `js/${f}`);
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 contenido.sort((a, b) => html.indexOf(`src="${a}"`) - html.indexOf(`src="${b}"`));   // en el orden de carga de la app
-const ctx = loadScripts([...MOTOR, ...contenido]);
+const ctx = loadScripts([...MOTOR, 'js/games/int-kit.js', ...contenido]);   // el kit de Cálculo Integral dibuja también sus explicaciones
 const XP = get(ctx, 'XP'), EXPLORA = get(ctx, 'EXPLORA'), K = get(ctx, 'XPK'), manijas = get(ctx, 'xpManijas'), paso = get(ctx, 'xpPaso');
 
 const TAM = { s: 12, b: 18, B: 26 };
